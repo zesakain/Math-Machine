@@ -113569,6 +113569,4104 @@ Kredit sumber aktual: R4 Ch12 hlm.230–243, Ch15 hlm.303–323, Ch18 hlm.339–
 
 [Kembali ke peta Calculus I](books/calculus-1/README.md).
 
+### Bab 7.1 A — Makna turunan: ekstremum, teorema nilai rata-rata, dan bentuk fungsi
+
+Kita sudah bisa menghitung turunan. Sekarang kita ingin menggunakan turunan untuk menjawab pertanyaan tentang fungsi asal.
+
+Dari informasi bahwa suatu gradien positif, nol, atau negatif, kapan kita dapat menyimpulkan bahwa grafik naik, turun, atau mencapai nilai ekstrem? Mengapa kecepatan sesaat nol pada seluruh interval berarti benda tidak bergerak? Mengapa menghitung beberapa titik saja belum cukup untuk memastikan bentuk grafik?
+
+Bab ini menjawab pertanyaan tersebut melalui teorema dan bukti, bukan sekadar heuristik gambar. Kita telah melihat pembuktian ringkas teorema nilai rata-rata pada bab trigonometri sebagai alat yang diperlukan di sana. Sekarang kita mengembangkan seluruh syarat dan konsekuensinya secara sistematis.
+
+#### 1. Ekstremum lokal dan global, serta teorema Fermat
+
+##### 1.1 Titik ekstrem tidak sama dengan nilai ekstrem
+
+Misalkan $f:D\to\mathbb R$ dan $A\subseteq D$.
+
+Titik $c\in A$ disebut titik maksimum global $f$ pada $A$ jika
+
+```math
+f(x)\le f(c)\quad\text{untuk setiap }x\in A.
+```
+
+Titik $c$ disebut titik minimum global jika
+
+```math
+f(x)\ge f(c)\quad\text{untuk setiap }x\in A.
+```
+
+Nilai maksimum atau minimum adalah **keluaran** $f(c)$; titik tempat nilai itu dicapai adalah **masukan** $c$.
+
+Sebuah fungsi bisa mempunyai beberapa titik maksimum dengan nilai maksimum yang sama. Sebagai contoh, $f(x)=-(x^2-4)^2$ mempunyai maksimum nol di $x=-2$ dan $x=2$.
+
+Ekstremum lokal hanya membandingkan titik di sebuah lingkungan. Titik $c$ disebut maksimum lokal relatif terhadap $D$ jika ada $\delta\gt 0$ sehingga
+
+```math
+f(x)\le f(c)\qquad
+(x\in D,\ |x-c|\lt \delta).
+```
+
+Untuk minimum lokal, tanda pertidaksamaan dibalik. Jika pertidaksamaan ketat bagi semua $x\ne c$ dalam lingkungan itu, ekstremumnya disebut **ketat** (*strict*).
+
+- **Ekstremum** berasal dari Latin *extremus*, paling luar atau paling ujung.
+- **Lokal** berasal dari *locus*, tempat; suatu lingkungan dekat titik.
+- **Global** merujuk pada keseluruhan himpunan yang sedang dipertimbangkan.
+
+Kita membolehkan ekstremum lokal di endpoint relatif terhadap domain. Karena itu, fungsi $f(x)=x$ pada $[0,1]$ mempunyai minimum global sekaligus lokal di $0$, dan maksimum global sekaligus lokal di $1$.
+
+Fungsi konstan mempunyai maksimum dan minimum tidak ketat di setiap titik. Ia tidak memiliki ekstremum ketat pada interval yang memuat lebih dari satu titik di tiap lingkungan.
+
+##### 1.2 Teorema Fermat: ekstremum interior yang diferensiabel
+
+**Teorema.** Jika $c$ adalah titik dalam domain interval, $f$ mempunyai ekstremum lokal di $c$, dan $f$ diferensiabel di $c$, maka
+
+```math
+f'(c)=0.
+```
+
+Pierre de Fermat adalah salah satu tokoh yang mengembangkan cara mencari ekstremum melalui garis singgung. Teorema ini memberikan versi tepat dari intuisi bahwa puncak atau dasar yang mulus mempunyai garis singgung mendatar.
+
+**Bukti maksimum lokal.** Dalam suatu lingkungan $c$, berlaku $f(c+h)\le f(c)$.
+
+Untuk $h\gt 0$,
+
+```math
+\frac{f(c+h)-f(c)}h\le0.
+```
+
+Untuk $h\lt 0$, pembagian oleh bilangan negatif membalik ketaksamaan:
+
+```math
+\frac{f(c+h)-f(c)}h\ge0.
+```
+
+Karena $f'(c)$ ada, limit dari kedua sisi harus sama. Limit kanan tidak lebih dari nol; limit kiri tidak kurang dari nol. Jadi nilai bersama hanya bisa nol.
+
+Untuk minimum lokal, gunakan hasil yang sama pada $-f$.
+
+Bukti hanya memerlukan diferensiabilitas di titik ekstrem serta definisi ekstrem lokal. Tidak diperlukan kontinuitas turunan di sekitarnya.
+
+##### 1.3 Hipotesis tidak boleh dihilangkan
+
+Teorema Fermat tidak mengatakan bahwa setiap ekstremum mempunyai turunan nol dalam semua keadaan.
+
+**Endpoint.** Fungsi $x$ pada $[0,1]$ memiliki ekstremum di kedua endpoint dan turunan satu sisi satu.
+
+Memang, di endpoint kiri yang merupakan minimum, turunan kanan (jika ada) harus nonnegatif; di endpoint kanan yang merupakan minimum, turunan kiri harus nonpositif. Hanya satu bagian bukti Fermat tersedia. Untuk maksimum, tanda dibalik.
+
+**Titik tak diferensiabel.** Fungsi $|x|$ mempunyai minimum global di nol, tetapi tidak mempunyai turunan di nol.
+
+**Titik stasioner tanpa ekstremum.** Fungsi $x^3$ mempunyai turunan nol di $0$, namun mengambil nilai negatif di kiri dan positif di kanan. Tidak ada maksimum maupun minimum lokal di sana.
+
+Dengan demikian, $f'(c)=0$ adalah syarat perlu bagi ekstremum interior yang diferensiabel, **bukan** syarat cukup.
+
+Istilah **stasioner** digunakan untuk titik diferensiabel yang turunannya nol. Dalam sebagian buku, termasuk penggunaan istilah *critical point* tertentu, kata "kritis" hanya merujuk pada titik stasioner. Buku lain memasukkan titik yang turunannya tidak ada.
+
+Kita akan menggunakan istilah **titik kritis interior** untuk masukan domain bagian dalam tempat $f'=0$ atau tempat turunan biasa tidak ada. Jika hanya salah satu jenis dimaksud, kita menyebutkannya secara eksplisit.
+
+Lubang domain bukan titik kritis karena titik tersebut bukan anggota domain.
+
+##### 1.4 Pencarian ekstremum global pada interval tertutup
+
+Jika $f$ kontinu pada interval tertutup $[a,b]$, teorema nilai ekstrem menjamin maksimum dan minimum global tercapai.
+
+Semua titik tempat nilai tersebut dicapai termasuk salah satu kategori:
+
+1. endpoint $a,b$;
+2. titik dalam yang turunannya nol;
+3. titik dalam yang turunannya tidak ada.
+
+Bila daftar kategori tersebut berhingga, evaluasi fungsi pada setiap kandidat. Nilai terbesar dan terkecil dari daftar itu adalah ekstremum global.
+
+Contoh:
+
+```math
+f(x)=x^3-3x,\qquad x\in[-2,3].
+```
+
+Turunannya
+
+```math
+f'(x)=3x^2-3=3(x-1)(x+1).
+```
+
+Titik stasioner $\pm1$ termasuk dalam interval. Tidak ada titik dalam yang gagal diferensiabel. Maka kandidat adalah $-2,-1,1,3$.
+
+| Masukan | Keluaran |
+|---:|---:|
+| $-2$ | $-2$ |
+| $-1$ | $2$ |
+| $1$ | $-2$ |
+| $3$ | $18$ |
+
+Minimum global adalah $-2$, dicapai pada $x=-2$ dan $x=1$. Maksimum global $18$, dicapai di endpoint kanan.
+
+Perhatikan bahwa nilai pada titik stasioner tidak otomatis menang. Endpoint dapat memberi nilai terbaik, bahkan beberapa titik dapat sama-sama optimal.
+
+Jika domain terbuka atau tak terbatas, kita harus membuktikan keberadaan ekstremum sebelum memakai strategi perbandingan kandidat. Penurunan rumus saja tidak menjamin pencarian selesai.
+
+Contoh: $f(x)=1/(4-x^2)$ pada $(-2,2)$ mempunyai satu titik stasioner $x=0$. Ketika $x\to\pm2$ dari dalam domain, nilai menuju $+\infty$. Jadi tidak ada maksimum. Minimum global ada karena $4-x^2\le4$ dan penyebut positif, sehingga $f(x)\ge1/4=f(0)$.
+
+##### 1.5 Extremum pada fungsi potongan dan fungsi terputus
+
+Perhatikan
+
+```math
+g(x)=|x-1|,\qquad x\in[-1,4].
+```
+
+Turunan tidak ada di $x=1$. Tidak ada titik stasioner lain. Namun nilai minimum nol jelas tercapai tepat di titik nondiferensiabel tersebut. Dua endpoint memberi $g(-1)=2$ dan $g(4)=3$, sehingga maksimum tiga.
+
+Bahkan fungsi terputus bisa mempunyai ekstremum lokal. Misalkan $h(x)=x$ untuk $x\ne0$ dan $h(0)=10$. Dalam lingkungan $(-1,1)$, semua nilai di luar nol lebih kecil dari sepuluh. Jadi nol maksimum lokal ketat, meskipun fungsi tidak kontinu di nol.
+
+Ini memperjelas kedudukan teorema Fermat: ia adalah pernyataan tentang ekstremum yang dapat diturunkan, tidak mencakup setiap bentuk fungsi.
+
+#### 2. Teorema Rolle: keberadaan garis singgung horizontal
+
+##### 2.1 Pernyataan dan pembuktian
+
+**Teorema Rolle.** Misalkan $a\lt b$, $f$ kontinu pada $[a,b]$, diferensiabel pada $(a,b)$, dan $f(a)=f(b)$. Maka ada $c\in(a,b)$ dengan $f'(c)=0$.
+
+Nama teorema ini menghormati Michel Rolle. Intuisinya: bila grafik yang cukup teratur mulai dan berakhir pada ketinggian sama, ada titik di antaranya dengan garis singgung horizontal.
+
+Buktinya menggunakan dua hasil terdahulu:
+
+- kontinu pada $[a,b]$ menjamin kedua ekstremum global tercapai;
+- ekstremum yang terjadi di bagian dalam dan diferensiabel mempunyai turunan nol.
+
+Jika $f$ konstan pada $[a,b]$, semua titik dalam memiliki turunan nol.
+
+Jika tidak konstan, ada titik $x$ dengan $f(x)\ne f(a)=f(b)$.
+
+- Bila $f(x)\gt f(a)$, maksimum global tidak mungkin hanya dicapai di endpoint. Ada titik maksimum di bagian dalam, sehingga turunannya nol.
+- Bila $f(x)\lt f(a)$, gunakan titik minimum global yang berada di bagian dalam.
+
+Maka selalu ada $c\in(a,b)$ dengan turunan nol.
+
+Tidak diperlukan turunan di endpoint. Kedua endpoint hanya perlu memenuhi kontinuitas satu sisi sebagai bagian dari kontinuitas relatif pada interval tertutup.
+
+##### 2.2 Contoh dan kontra­contoh
+
+Contoh $f(x)=(x-2)(x-6)$ pada $[2,6]$ mempunyai nilai endpoint nol. Turunannya
+
+```math
+f'(x)=2x-8.
+```
+
+Titik yang dijamin Rolle adalah $x=4$.
+
+Namun teorema tidak menjamin hanya ada satu titik semacam itu. Jika $f(x)=\sin(3x)$ pada $[0,2\pi]$, endpoint sama-sama nol, dan ada beberapa titik dengan gradien nol.
+
+Jika fungsi tidak diferensiabel di bagian dalam, hasil dapat gagal. Fungsi $f(x)=|x|$ pada $[-1,1]$ kontinu dan mempunyai nilai endpoint sama, tetapi tidak memiliki turunan nol di bagian dalam. Turunan tidak ada di nol.
+
+Jika kontinuitas pada endpoint dibuang, hasil juga dapat gagal. Definisikan pada $[0,1]$:
+
+```math
+f(0)=1,\qquad f(x)=x\quad\text{bagi }0\lt x\le1.
+```
+
+Nilai endpoint satu, turunan pada bagian dalam selalu satu. Tidak ada turunan nol.
+
+Jika endpoint tidak sama, fungsi $f(x)=x$ pada $[0,1]$ menyediakan kontra­contoh.
+
+Ketiga syarat tersebut tidak boleh diganti begitu saja dengan "grafiknya tampak mulus".
+
+#### 3. Teorema nilai rata-rata: menghubungkan perubahan lokal dan global
+
+##### 3.1 Pernyataan
+
+**Teorema nilai rata-rata** (*Mean Value Theorem*, MVT, atau teorema Lagrange).
+
+Jika $a\lt b$, $f$ kontinu pada $[a,b]$ dan diferensiabel pada $(a,b)$, maka ada $c\in(a,b)$ dengan
+
+```math
+\boxed{f'(c)=\frac{f(b)-f(a)}{b-a}.}
+```
+
+Ruas kanan adalah gradien sekan antara dua endpoint. Ruas kiri adalah suatu gradien singgung di bagian dalam.
+
+Kita tidak mengatakan bahwa turunan sama dengan gradien sekan pada setiap titik, atau bahwa titik $c$ selalu berada tepat di tengah. Teorema hanya menjamin setidaknya satu titik.
+
+##### 3.2 Pembuktian dengan mengurangi garis sekan
+
+Buat konstanta
+
+```math
+m=\frac{f(b)-f(a)}{b-a}.
+```
+
+Persamaan garis sekan melalui $(a,f(a))$ dan $(b,f(b))$ adalah
+
+```math
+L(x)=f(a)+m(x-a).
+```
+
+Definisikan selisih grafik dengan garis sekan:
+
+```math
+H(x)=f(x)-L(x).
+```
+
+Fungsi $H$ kontinu pada $[a,b]$ dan diferensiabel pada $(a,b)$, sebab $L$ merupakan fungsi affine. Pada kedua endpoint,
+
+```math
+H(a)=f(a)-f(a)=0,
+```
+
+```math
+H(b)=f(b)-[f(a)+m(b-a)]=0.
+```
+
+Jadi teorema Rolle berlaku pada $H$. Ada $c\in(a,b)$ dengan $H'(c)=0$.
+
+Karena
+
+```math
+H'(c)=f'(c)-m,
+```
+
+maka $f'(c)=m$. Ini menyelesaikan bukti.
+
+Secara epistemologis, MVT adalah jembatan dari data yang diketahui pada seluruh interval (perbedaan dua nilai) ke laju perubahan sesaat pada sebuah titik yang keberadaannya dijamin.
+
+##### 3.3 Contoh mencari titik yang dijamin
+
+Untuk $f(x)=x^2$ pada $[1,5]$, gradien sekan
+
+```math
+\frac{25-1}{5-1}=6.
+```
+
+Turunan $2x$. Maka salah satu, dan dalam contoh ini satu-satunya, titik MVT adalah $c=3$.
+
+Untuk $f(x)=x^3$ pada $[-2,1]$,
+
+```math
+m=\frac{1-(-8)}{1-(-2)}=3.
+```
+
+Persamaan $3c^2=3$ memberi $c=\pm1$. Namun hanya $c=-1$ berada dalam interval **terbuka** $(-2,1)$. Titik $c=1$ adalah endpoint, bukan titik yang dijamin.
+
+Bagi $f(x)=x^3$ pada $[-1,1]$, gradien sekan satu, sehingga terdapat dua titik MVT, yaitu $\pm1/\sqrt3$.
+
+##### 3.4 Makna laju sesaat
+
+Jika $s:[t_0,t_1]\to\mathbb R$ adalah posisi dalam satu dimensi, kontinu pada interval waktu dan diferensiabel di bagian dalam, maka ada waktu $c$ dengan
+
+```math
+s'(c)=\frac{s(t_1)-s(t_0)}{t_1-t_0}.
+```
+
+Ini berarti kecepatan sesaat sama dengan kecepatan rata-rata perpindahan pada suatu saat.
+
+Contoh: posisi sebuah troli tercatat berpindah 24 meter ke arah positif selama 6 detik, dan model posisi memenuhi hipotesis MVT. Maka pada suatu waktu bagian dalam interval, kecepatan sesaat tepat $4$ m/s.
+
+Perhatikan bahwa kecepatan rata-rata menggunakan perpindahan bertanda, bukan selalu jarak total yang ditempuh. Jika troli bergerak maju dan mundur, jarak total dapat lebih besar daripada perpindahan. Tidak sah menggantikan salah satunya tanpa memeriksa model gerak.
+
+##### 3.5 MVT dengan nilai batas berupa limit
+
+Bila $f$ diferensiabel pada $(a,b)$ dan mempunyai limit satu sisi berhingga di kedua endpoint, kita dapat mendefinisikan fungsi baru pada $[a,b]$ dengan mengisi kedua endpoint menggunakan limitnya.
+
+Fungsi perluasan kontinu pada $[a,b]$, dan tetap diferensiabel pada bagian dalam. MVT memberi
+
+```math
+f'(c)=
+\frac{\lim_{x\to b^-} f(x)-\lim_{x\to a^+}f(x)}{b-a}.
+```
+
+Rumus ini menggunakan nilai endpoint hasil perluasan, bukan nilai yang mungkin salah ditetapkan sebelumnya.
+
+#### 4. Turunan nol, turunan yang sama, dan batas perubahan
+
+##### 4.1 Turunan nol di setiap titik pada interval
+
+Jika fungsi $f$ kontinu pada sebuah interval (termasuk endpoint yang termuat) dan $f'(x)=0$ pada semua titik dalamnya, maka $f$ konstan pada interval tersebut.
+
+Ambil sembarang $u\lt v$ yang berada dalam interval. MVT pada $[u,v]$ menghasilkan
+
+```math
+f(v)-f(u)=f'(c)(v-u)=0.
+```
+
+Jadi semua nilai fungsi sama.
+
+Hasil ini membutuhkan seluruh interval sebagai tempat perbandingan. Contoh pada domain $\mathbb R\setminus\{0\}$:
+
+```math
+f(x)=
+\begin{cases}
+1,&x\lt 0,\\
+3,&x\gt 0.
+\end{cases}
+```
+
+Turunan nol di setiap titik domain, tetapi fungsi bukan konstan pada keseluruhan domain. Ia konstan pada setiap komponen intervalnya.
+
+Jadi "turunan nol" berarti konstan **pada interval yang terhubung**, bukan pasti satu konstanta untuk domain terpecah.
+
+Ada juga konsekuensi limit di ekor: andaikan $f$ diferensiabel pada suatu interval kanan tak terbatas, $f(x)$ mempunyai limit real berhingga ketika $x\to+\infty$, dan limit $f'(x)$ ada berhingga. Maka limit turunan itu harus nol.
+
+Bila limit turunan adalah $L\gt 0$, terdapat $A$ sedemikian hingga $f'(x)\gt L/2$ bagi $x\gt A$. Untuk $x\gt A+1$, MVT memberi $f(x)-f(A+1)\gt (L/2)(x-A-1)$, bertentangan dengan limit berhingga $f$. Untuk $L\lt 0$, gunakan $-f$.
+
+Keberadaan limit $f$ saja tidak menjamin limit $f'$ ada. Contoh $f(x)=\sin(x^2)/x$ bagi $x\gt 0$; fungsi menuju nol ketika $x\to\infty$, tetapi
+
+```math
+f'(x)=2\cos(x^2)-\frac{\sin(x^2)}{x^2}.
+```
+
+Pada barisan $x_n=\sqrt{2n\pi}$ turunannya dua, sedangkan pada $y_n=\sqrt{(2n+1)\pi}$ turunannya negatif dua. Jadi limit turunan tidak ada.
+
+##### 4.2 Dua fungsi dengan turunan sama
+
+Misalkan $f$ dan $g$ kontinu pada interval yang sama dan diferensiabel pada bagian dalam dengan $f'(x)=g'(x)$.
+
+Maka
+
+```math
+(f-g)'(x)=f'(x)-g'(x)=0.
+```
+
+Dari hasil sebelumnya, ada konstanta $C$ sehingga $f(x)=g(x)+C$ pada interval tersebut.
+
+Sebagai contoh, jika $f'(x)=6x^2$ pada seluruh real, fungsi $P(x)=2x^3$ juga memiliki turunan yang sama. Akibatnya
+
+```math
+f(x)=2x^3+C.
+```
+
+Jika tambahan $f(1)=7$, maka $2+C=7$, jadi $C=5$.
+
+Kita belum membutuhkan definisi integral untuk memperoleh keluarga fungsi dengan turunan yang diketahui. MVT sudah menjelaskan mengapa jawaban suatu masalah pemulihan turunan hanya berbeda sebesar konstanta pada interval.
+
+Untuk turunan tingkat lebih tinggi, langkah tersebut dapat diulang. Jika $f''(x)=4$, maka $f'(x)-4x$ konstan, sehingga $f'(x)=4x+C_1$. Selanjutnya $f(x)=2x^2+C_1x+C_2$.
+
+Contoh gerak dalam satu dimensi dengan percepatan konstan $a$ menghasilkan
+
+```math
+v(t)=at+v_0,\qquad
+s(t)=\frac12at^2+v_0t+s_0.
+```
+
+Kedua konstanta awal mempunyai makna fisik berbeda: posisi dan kecepatan awal. Pernyataan ini berlaku selama model percepatan konstan sesuai keadaan yang dibicarakan.
+
+##### 4.3 Membatasi perubahan fungsi dari batas turunan
+
+Jika $m\le f'(x)\le M$ pada bagian dalam interval, maka untuk $u\lt v$ di interval tersebut, MVT memberikan
+
+```math
+m(v-u)\le f(v)-f(u)\le M(v-u).
+```
+
+Jika hanya diketahui $|f'(x)|\le K$, maka
+
+```math
+|f(v)-f(u)|\le K|v-u|.
+```
+
+Ketaksamaan ini berlaku untuk kedua urutan masukan. Sifat tersebut dikenal sebagai **Lipschitz** dengan konstanta $K$, dinamai dari Rudolf Lipschitz.
+
+Misalnya $f(x)=\sqrt x$ pada $[4,9]$. Karena $f'(x)=1/(2\sqrt x)$, berlaku
+
+```math
+\frac16\le f'(x)\le\frac14.
+```
+
+Untuk perubahan $x$ dari $5$ ke $5{,}4$, kita memperoleh
+
+```math
+\frac{0{,}4}{6}
+\le \sqrt{5{,}4}-\sqrt5
+\le\frac{0{,}4}{4}.
+```
+
+Tidak perlu mengetahui dua akar itu hingga banyak angka desimal. Batas turunan menghasilkan batas perubahan secara langsung.
+
+##### 4.4 Lipschitz lokal bukan Lipschitz global
+
+Jika $f$ diferensiabel di $a$, hasil bagi selisih mendekati suatu nilai berhingga. Karena itu hasil bagi tersebut terbatas dalam suatu lingkungan:
+
+```math
+|f(a+h)-f(a)|\le K|h|.
+```
+
+Ini adalah batas Lipschitz **relatif terhadap titik acuan $a$**, bukan otomatis batas untuk setiap pasangan masukan dalam seluruh lingkungan.
+
+Sebaliknya, fungsi $|x|$ memenuhi $||x|-|y||\le |x-y|$ pada seluruh real, tetapi tidak diferensiabel di nol.
+
+Ada pula fungsi yang diferensiabel pada interval tertutup dan tidak Lipschitz pada seluruh interval. Misalkan
+
+```math
+g(x)=
+\begin{cases}
+x^2\sin(1/x^2),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Di nol, rasio selisih $x\sin(1/x^2)$ menuju nol, sehingga $g'(0)=0$. Untuk $x\ne0$,
+
+```math
+g'(x)=2x\sin(1/x^2)-\frac2x\cos(1/x^2).
+```
+
+Ambil $x_n=1/\sqrt{2n\pi}$. Di sana suku pertama nol dan suku kedua $-2/x_n$, yang besar nilai mutlaknya tak terbatas.
+
+Jika $g$ Lipschitz pada $[0,1]$ dengan konstanta $K$, setiap hasil bagi selisih pada titik dalam mempunyai nilai mutlak paling besar $K$, dan limitnya pun harus demikian. Tetapi turunan tak terbatas pada barisan titik dalam. Kontradiksi.
+
+Jadi diferensiabilitas di setiap titik saja tidak cukup untuk Lipschitz pada seluruh interval. Keterbatasan turunan adalah syarat cukup yang kita gunakan sebelumnya.
+
+Lebih umum, jika
+
+```math
+|f(x)-f(y)|\le C|x-y|^\alpha,
+```
+
+untuk semua pasangan masukan pada interval dan $\alpha\gt 0$, fungsi kontinu seragam. Bila $\alpha\gt 1$, hasil bagi selisih di titik dalam dibatasi oleh $C|h|^{\alpha-1}\to0$. Jadi turunannya nol pada semua titik dalam, dan MVT menunjukkan fungsi konstan.
+
+##### 4.5 Membandingkan fungsi melalui turunannya
+
+Jika $f'(x)\gt g'(x)$ di setiap titik dalam interval, maka $H=f-g$ memiliki turunan positif. Untuk $a\lt x$,
+
+```math
+f(x)-g(x)\gt f(a)-g(a).
+```
+
+Jika $f(a)=g(a)$, diperoleh $f(x)\gt g(x)$ untuk $x\gt a$ dan $f(x)\lt g(x)$ untuk $x\lt a$.
+
+Tanpa nilai awal, kesimpulan bahwa $f(x)\gt g(x)$ pada seluruh sisi kanan tidak sah. Contoh $f(x)=x-100$, $g(x)=0$, turunan $f'=1\gt 0=g'$, tetapi $f(1)\lt g(1)$.
+
+Jika $f'\ge g'$ di seluruh interval, perbedaan tidak menurun. Jika selain itu $f'(x_0)\gt g'(x_0)$ di satu titik interior, $H'(x_0)\gt 0$ menjamin $H$ naik relatif terhadap titik acuannya. Dengan monotoni lemah pada seluruh interval, perbedaan menjadi ketat melampaui kenaikan tersebut.
+
+Contoh penerapan: setiap fungsi $f$ dengan $f'(x)=1/x$ pada $(0,\infty)$ dan $f(1)=0$ memenuhi
+
+```math
+f(xy)=f(x)+f(y),\qquad x,y\gt 0.
+```
+
+Untuk $y$ tetap positif, fungsi $H(x)=f(xy)-f(x)$ mempunyai turunan $y/(xy)-1/x=0$. Jadi $H$ konstan dalam $x$. Pada $x=1$, nilainya $f(y)$. Identitas diperoleh tanpa mengasumsikan rumus eksplisit bagi $f$.
+
+#### 5. Monotoni: tanda turunan dan syarat interval
+
+##### 5.1 Empat jenis monotoni
+
+Kita gunakan istilah dengan arti berikut, untuk semua $u\lt v$ dalam himpunan yang dibicarakan.
+
+| Istilah | Hubungan nilai |
+|---|---|
+| Naik ketat | $f(u)\lt f(v)$ |
+| Tidak menurun | $f(u)\le f(v)$ |
+| Turun ketat | $f(u)\gt f(v)$ |
+| Tidak meningkat | $f(u)\ge f(v)$ |
+
+Sebagian buku memakai "increasing" untuk naik ketat, sebagian lain memakai arti tidak menurun. Kita selalu menyatakan jenisnya untuk menghindari kebingungan.
+
+##### 5.2 Tanda turunan sepanjang interval
+
+Jika $f'(x)\gt 0$ di setiap titik dalam interval dan $f$ kontinu pada endpoint yang termuat, maka $f$ naik ketat pada interval itu.
+
+Untuk $u\lt v$, MVT memberi
+
+```math
+f(v)-f(u)=f'(c)(v-u)\gt 0.
+```
+
+Jika $f'(x)\ge0$, hasil sama dengan tanda tidak ketat, sehingga $f$ tidak menurun.
+
+Bila $f'\lt 0$, fungsi turun ketat; bila $f'\le0$, fungsi tidak meningkat. Gunakan fungsi $-f$ untuk pembuktian simetris.
+
+Sebaliknya, jika fungsi diferensiabel dan tidak menurun, maka $f'(x)\ge0$ pada bagian dalam. Untuk $h\gt 0$, pembilang hasil bagi selisih nonnegatif; untuk $h\lt 0$, pembilang nonpositif dan penyebut negatif sehingga hasil bagi juga nonnegatif. Limitnya nonnegatif.
+
+Jika naik ketat, turunannya masih mungkin nol di beberapa titik. Misalnya $x^3$ naik ketat di seluruh real, tetapi turunannya nol di $0$. Jadi $f'\gt 0$ cukup, bukan perlu, untuk monotoni ketat.
+
+Kriteria yang juga berguna: jika $f'\ge0$ pada interval dan setiap subinterval nontrivial memuat sebuah titik dengan $f'(x)\gt 0$, maka $f$ naik ketat. Sebab jika ada $u\lt v$ dengan $f(u)=f(v)$, sifat tidak menurun memaksa fungsi konstan pada $[u,v]$, bertentangan dengan keberadaan turunan positif di bagian dalamnya.
+
+##### 5.3 Endpoint dan pemisahan domain
+
+Bila fungsi naik ketat pada $(a,b)$ dan kontinu pada $a,b$, ia naik ketat pada $[a,b]$. Untuk menunjukkan $f(a)\lt f(v)$ bagi $a\lt v$, pilih $t$ sedikit di kiri $v$ dan di kanan $a$. Monotoni serta kontinuitas di $a$ memberi $f(a)\le f(t)\lt f(v)$. Endpoint kanan serupa.
+
+Namun domain harus diperiksa. Fungsi $1/x$ memiliki turunan negatif di seluruh domainnya, tetapi tidak turun ketat pada domain terpecah $\mathbb R\setminus\{0\}$. Ia turun ketat pada masing-masing interval $(-\infty,0)$ dan $(0,\infty)$.
+
+Kita tidak dapat menerapkan MVT antara masukan $-1$ dan $1$ karena segmen penghubung memuat nol di luar domain.
+
+##### 5.4 Turunan positif di satu titik
+
+Bila $f'(a)\gt 0$, definisi turunan memberikan hasil bagi selisih positif untuk semua $h\ne0$ yang cukup kecil. Maka
+
+```math
+f(a+h)\gt f(a)\quad(h\gt 0),
+\qquad f(a+h)\lt f(a)\quad(h\lt 0).
+```
+
+Ini berarti nilai di sekitar titik acuan berada pada sisi ketinggian yang tepat. Tetapi belum berarti setiap pasangan titik dalam lingkungan itu terurut secara naik.
+
+Jika turunan juga kontinu di $a$, maka $f'$ tetap positif dalam lingkungan cukup kecil; sekarang teorema monotoni memberi naik ketat pada seluruh lingkungan.
+
+Tanpa kontinuitas turunan, hal itu bisa gagal. Ambil
+
+```math
+f(x)=
+\begin{cases}
+\frac12x+x^2\sin(1/x),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Di nol, hasil bagi menuju $1/2$, sehingga $f'(0)\gt 0$. Tetapi untuk $x\ne0$,
+
+```math
+f'(x)=\frac12+2x\sin(1/x)-\cos(1/x).
+```
+
+Pada $x_n=1/(2n\pi)$, turunan $-1/2$. Pada $y_n=1/((2n+1)\pi)$, turunannya $3/2$. Kedua barisan menuju nol.
+
+Maka tidak ada lingkungan nol tempat fungsi naik ketat, karena setiap lingkungan memuat titik dengan turunan negatif.
+
+Kasus yang lebih halus memakai koefisien $1$ menggantikan $1/2$:
+
+```math
+g(x)=x+x^2\sin(1/x),\qquad g(0)=0.
+```
+
+Turunan di nol satu. Apakah fungsi naik di sekitar nol? Tidak.
+
+Untuk $N=2n\pi$, pilih $\varepsilon=1/N$, dan $v=N-\varepsilon$. Ambil $x=1/v$. Maka
+
+```math
+g'(x)=1-\cos\varepsilon-\frac{2\sin\varepsilon}{v}.
+```
+
+Untuk $\varepsilon$ cukup kecil, $1-\cos\varepsilon\le\varepsilon^2/2$ dan $\sin\varepsilon\gt \varepsilon/2$, melalui ketaksamaan dan limit trig yang sudah diperoleh. Karena $v\lt N=1/\varepsilon$, berlaku $\varepsilon/v\gt \varepsilon^2$.
+
+Jadi
+
+```math
+g'(1/v)\lt \frac{\varepsilon^2}{2}-\varepsilon^2\lt 0.
+```
+
+Titik-titik ini menuju nol. Maka fungsi tetap tidak naik dalam setiap lingkungan nol.
+
+Jika koefisien awal diganti $A\gt 1$, maka
+
+```math
+A+2x\sin(1/x)-\cos(1/x)\ge A-1-2|x|,
+```
+
+yang positif bila $x$ cukup dekat nol. Jadi pada $A\gt 1$ fungsi benar-benar naik dalam suatu lingkungan.
+
+Contoh ini memperlihatkan mengapa tanda turunan harus diketahui pada suatu interval, bukan hanya di titik acuan.
+
+#### 6. Uji turunan pertama dan sketsa grafik
+
+##### 6.1 Dari tanda ke klasifikasi ekstremum lokal
+
+Misalkan $c$ titik dalam domain dan $f$ kontinu di $c$. Anggap $f$ diferensiabel di suatu lingkungan kiri dan kanan (turunan boleh tidak ada tepat di $c$).
+
+- Jika $f'\gt 0$ segera di kiri dan $f'\lt 0$ segera di kanan, maka $c$ maksimum lokal ketat.
+- Jika $f'\lt 0$ segera di kiri dan $f'\gt 0$ segera di kanan, maka $c$ minimum lokal ketat.
+- Jika tanda ketat sama pada kedua sisi, titik $c$ bukan maksimum atau minimum lokal.
+
+Bukti: teorema monotoni pada kedua sisi, diperpanjang melalui kontinuitas di $c$, membandingkan semua titik dekat dengan $f(c)$. Misalnya, pada kasus maksimum, nilai naik hingga $c$ dan turun setelah $c$. Jadi setiap nilai dekat selain $c$ lebih rendah.
+
+Kontinuitas pada $c$ sangat penting. Tanpa itu, nilai di titik sambungan bisa ditetapkan sembarangan dan pola turunan di kedua sisi tidak menentukan ekstremum pada titik.
+
+Jika tanda hanya lemah, dapat muncul ekstremum tidak ketat atau bagian datar. Jika tanda tidak konsisten pada setiap lingkungan, uji ini tidak memberi kesimpulan; kita perlu memeriksa definisi ekstremum langsung atau metode lain.
+
+##### 6.2 Sketsa sebuah polinomial
+
+Pertimbangkan
+
+```math
+P(x)=x^3-12x.
+```
+
+**Domain dan simetri.** Domain $\mathbb R$. Fungsi ganjil karena $P(-x)=-P(x)$.
+
+**Akar.** $P(x)=x(x^2-12)$ memberi $x=0,\pm2\sqrt3$.
+
+**Turunan.**
+
+```math
+P'(x)=3x^2-12=3(x-2)(x+2).
+```
+
+Titik stasioner $-2,2$. Tabel tanda:
+
+| Interval | $(-\infty,-2)$ | $(-2,2)$ | $(2,\infty)$ |
+|---|---|---|---|
+| Tanda $P'$ | $+$ | $-$ | $+$ |
+| Gerak grafik | naik | turun | naik |
+
+Maka $-2$ maksimum lokal, dengan $P(-2)=16$; $2$ minimum lokal, dengan $P(2)=-16$.
+
+Suku utama $x^3$ memberi $P(x)\to-\infty$ ketika $x\to-\infty$, dan $P(x)\to+\infty$ ketika $x\to+\infty$. Jadi kedua ekstremum lokal bukan maksimum/minimum global.
+
+Kita kini memiliki cukup informasi untuk sketsa yang mempertahankan titik potong, bentuk naik/turun, simetri, dan perilaku jauh. Sketsa bukan pengganti bukti: tabel tanda dan limit memastikan ciri-ciri itu.
+
+##### 6.3 Sketsa polinomial dengan titik stasioner tambahan
+
+Misalkan
+
+```math
+Q(x)=x^4-8x^2.
+```
+
+Ia genap, akar pada $x=0,\pm2\sqrt2$, dan
+
+```math
+Q'(x)=4x(x-2)(x+2).
+```
+
+| Interval | $(-\infty,-2)$ | $(-2,0)$ | $(0,2)$ | $(2,\infty)$ |
+|---|---|---|---|---|
+| Tanda | $-$ | $+$ | $-$ | $+$ |
+
+Titik $\pm2$ merupakan minimum lokal dengan nilai $16-32=-16$, sedangkan nol maksimum lokal dengan nilai nol.
+
+Karena
+
+```math
+Q(x)=(x^2-4)^2-16,
+```
+
+minimum global juga $-16$ pada $\pm2$. Tidak ada maksimum global sebab $Q(x)\to+\infty$ pada kedua ekor.
+
+Untuk polinomial $R(x)=x^5$, turunan $5x^4\ge0$ dan nol hanya di nol. Grafik naik ketat pada seluruh real, tidak mempunyai ekstremum di nol. Ini contoh titik stasioner tanpa pergantian tanda.
+
+##### 6.4 Sketsa fungsi rasional dengan kutub dan asimtot
+
+Ambil
+
+```math
+F(x)=x-2+\frac4{x-2},
+\qquad x\ne2.
+```
+
+**Domain.** Keluarkan $x=2$. Fungsi mempunyai dua cabang interval.
+
+**Asimtot.** Selisih dari garis $y=x-2$ adalah $4/(x-2)$, menuju nol ketika $x\to\pm\infty$. Jadi garis tersebut asimtot miring. Ketika $x\to2^-$, $F(x)\to-\infty$; ketika $x\to2^+$, $F(x)\to+\infty$. Garis $x=2$ asimtot vertikal.
+
+**Akar.** Jika $F(x)=0$, maka $(x-2)^2+4=0$, tidak ada akar real.
+
+**Turunan.**
+
+```math
+F'(x)=1-\frac4{(x-2)^2}
+=\frac{x(x-4)}{(x-2)^2}.
+```
+
+| Interval | $(-\infty,0)$ | $(0,2)$ | $(2,4)$ | $(4,\infty)$ |
+|---|---|---|---|---|
+| Tanda $F'$ | $+$ | $-$ | $-$ | $+$ |
+
+Titik $0$ maksimum lokal dengan nilai $-4$; titik $4$ minimum lokal dengan nilai $4$. Titik $2$ bukan kandidat ekstremum, karena berada di luar domain.
+
+Cabang kiri mempunyai jangkauan $(-\infty,-4]$, dan cabang kanan $[4,\infty)$; ini mengikuti monotoni dan limit pada ujung cabang. Grafik juga mempunyai simetri pusat di $(2,0)$ karena $F(2+t)=t+4/t$ bersifat ganjil terhadap $t$.
+
+##### 6.5 Lubang domain dan kandidat yang tidak termasuk
+
+Misalkan
+
+```math
+G(x)=\frac{x^2-4}{x-2},\qquad x\ne2.
+```
+
+Secara aljabar $G(x)=x+2$ bagi $x\ne2$. Turunan pada seluruh domain satu. Grafik adalah garis $y=x+2$ dengan lubang di $(2,4)$.
+
+Tidak boleh memasukkan $x=2$ ke daftar titik kritis atau ekstremum, sebab fungsi asal tidak memiliki nilai di sana.
+
+Pembatalan faktor mengubah ekspresi tetapi tidak otomatis memperluas domain. Kita pernah membahas hal ini pada Precalculus, dan sekarang konsekuensinya muncul lagi ketika menghitung turunan serta ekstremum.
+
+##### 6.6 Ekstremum lokal tanpa pola tanda sederhana
+
+Definisikan
+
+```math
+F(x)=
+\begin{cases}
+x^4\sin^2(1/x),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Semua nilai nonnegatif, sehingga nol merupakan minimum global (tidak ketat).
+
+Namun setiap lingkungan kanan nol memuat titik dengan nilai nol dan titik positif di antaranya. Fungsi tidak dapat tidak menurun pada suatu lingkungan kanan nol; bila demikian, sesudah suatu nilai positif ia tidak boleh kembali ke nol. Demikian pula ia tidak mempunyai pola turun sederhana pada sisi kiri.
+
+Turunan di nol adalah limit $h^3\sin^2(1/h)=0$. Untuk $x\ne0$,
+
+```math
+F'(x)=4x^3\sin^2(1/x)-2x^2\sin(1/x)\cos(1/x).
+```
+
+Besar $F'(x)/x$ dibatasi oleh $4|x|^2+2|x|$, sehingga $F''(0)=0$. Kita akan melihat bahwa keadaan ini sama sekali tidak bertentangan dengan uji turunan kedua.
+
+##### 6.7 Ekstremum ketat pada fungsi yang tidak biasa
+
+Fungsi Thomae mempunyai maksimum lokal ketat pada setiap titik rasional $a=p/q$. Untuk membuktikannya, pada suatu interval terbatas di sekitar $a$ hanya ada berhingga banyak rasional dengan penyebut paling besar $q$. Pilih lingkungan yang menghindari semua titik tersebut selain $a$. Semua nilai fungsi lain di lingkungan itu kurang dari $1/q$.
+
+Pada setiap titik irasional nilai nol dan fungsi tidak pernah negatif, sehingga ia menjadi minimum global serta lokal tidak ketat. Ia bukan minimum ketat karena setiap lingkungan juga mengandung irasional lain dengan nilai nol.
+
+Menariknya, bahkan fungsi kontinu yang tidak konstan tidak mungkin mempunyai ekstremum lokal (maksimum atau minimum) pada setiap titik suatu interval.
+
+Argumen berikut menggunakan kelengkapan real dan himpunan rasional yang terhitung. Untuk setiap maksimum lokal di titik dalam, pilih dua bilangan rasional yang mengapitnya di dalam lingkungan maksimum. Nilai maksimum lokal itu adalah maksimum fungsi pada interval tertutup dengan endpoint rasional tersebut. Hanya ada terhitung banyak pasangan rasional; karena tiap pasangan menentukan satu nilai maksimum, himpunan **nilai** maksimum lokal paling banyak terhitung. Demikian juga himpunan nilai minimum lokal. Endpoint yang termuat menambah paling banyak dua nilai.
+
+Jika fungsi kontinu tidak konstan pada interval, IVT memaksa citranya memuat suatu interval nontrivial yang tidak terhitung. Jadi tidak semua titik dapat menjadi ekstremum lokal. Jika semua titik adalah maksimum atau minimum lokal, fungsi harus konstan.
+
+Tanpa asumsi kontinuitas, masih ada batas terhadap **ekstremum ketat**. Untuk setiap maksimum lokal ketat pada interior suatu interval, pilih pasangan rasional $p\lt q$ yang mengapitnya dan berada di dalam lingkungan maksimum ketat. Pada $[p,q]$, titik tersebut adalah maksimum ketat satu-satunya. Karena itu dua titik berbeda tidak bisa menggunakan pasangan rasional yang sama. Hanya ada terhitung banyak pasangan rasional. Maka setiap fungsi pada interval nontrivial memiliki paling banyak terhitung banyak titik maksimum lokal ketat, dan serupa untuk minimum lokal ketat. Jadi tidak mungkin setiap titik pada sebuah interval real nontrivial merupakan maksimum lokal ketat, bahkan tanpa kontinuitas.
+
+#### 7. Rolle berulang, jumlah akar, dan keunikan solusi
+
+##### 7.1 Akar fungsi dan akar turunan
+
+Jika $f$ kontinu pada $[a,b]$ dan diferensiabel pada $(a,b)$, dan ia mempunyai $k$ akar berbeda
+
+```math
+a\le x_1\lt x_2\lt \cdots\lt x_k\le b,
+```
+
+maka untuk setiap pasangan bertetangga $x_i,x_{i+1}$, teorema Rolle memberi suatu akar turunan di antara keduanya. Interval-interval terbuka tersebut tidak saling tumpang tindih, sehingga akar turunan yang didapat berbeda.
+
+Kesimpulan: $f'$ mempunyai setidaknya $k-1$ akar berbeda pada interval bagian dalam.
+
+Dengan pengulangan, bila $f$ $n$ kali diferensiabel pada bagian dalam dan kontinu pada interval tertutup, serta memiliki $n+1$ akar berbeda di interval tersebut, maka $f^{(n)}$ mempunyai setidaknya satu akar bagian dalam.
+
+Kita menggunakan Rolle pertama pada segmen antara akar fungsi; setelah itu akar turunan berada di bagian dalam domain, tempat diferensiabilitas yang lebih tinggi menjamin kontinuitas yang diperlukan bagi pengulangan.
+
+##### 7.2 Batas jumlah akar polinomial
+
+Sebelumnya kita telah membuktikan secara aljabar bahwa polinomial real tak nol berderajat $n$ memiliki paling banyak $n$ akar berbeda. Sekarang Rolle memberi pembuktian lain.
+
+Basis derajat nol: konstanta tak nol tidak memiliki akar.
+
+Andaikan klaim benar untuk derajat $n-1$. Jika polinomial derajat $n$ mempunyai lebih dari $n$ akar berbeda, teorema Rolle memaksa turunannya memiliki lebih dari $n-1$ akar berbeda. Tetapi turunan adalah polinomial berderajat $n-1$, bertentangan dengan hipotesis induksi.
+
+Jadi paling banyak $n$ akar berbeda.
+
+Akibatnya, polinomial tidak konstan berderajat $n$ memiliki paling banyak $n-1$ titik stasioner, sehingga tabel tanda memerlukan paling banyak $n$ interval terbuka di antara dan di luar titik-titik tersebut. Sebagian titik stasioner tidak memisahkan dua arah monotoni yang berbeda, jadi jumlah bagian monoton maksimal yang nyata bisa lebih kecil.
+
+##### 7.3 Banyak perpotongan dan titik ekstrem
+
+Jika dua polinomial berbeda $P,Q$ memiliki derajat masing-masing $m,n$, perpotongan grafiknya memenuhi $P(x)-Q(x)=0$. Selisihnya polinomial tak nol dengan derajat paling besar $\max(m,n)$, sehingga paling banyak sebanyak itu perpotongan berbeda.
+
+Syarat **berbeda** penting. Bila $P=Q$, grafiknya berimpit dan mempunyai tak berhingga titik perpotongan. Jika koefisien tertinggi sama dan saling membatalkan, batas sebenarnya dapat lebih kecil.
+
+Untuk dua polinomial berbeda yang derajatnya sama dengan $n$, kita dapat membangun tepat $n$ perpotongan: pilih
+
+```math
+Q(x)=x^n,\qquad
+P(x)=x^n+\prod_{j=1}^n(x-j).
+```
+
+Keduanya berderajat $n$ dan persamaan perpotongan memiliki tepat $n$ akar berbeda $1,\ldots,n$.
+
+Untuk $m\gt n$, pilih $Q(x)=x^n$ dan $P(x)=Q(x)+\prod_{j=1}^m(x-j)$. Perpotongannya tepat $m$. Bila $m=n=0$, dua konstanta berbeda tidak berpotongan.
+
+##### 7.4 Paritas maksimum/minimum polinomial
+
+Misalkan polinomial $P$ berderajat $n\ge1$, dengan koefisien utama positif.
+
+Jika $n$ ganjil, turunannya berderajat genap dengan koefisien utama positif. Jadi tanda $P'$ positif pada kedua ekor.
+
+Jika $n$ genap, turunannya berderajat ganjil positif. Tanda $P'$ negatif pada ekor kiri dan positif pada ekor kanan.
+
+Tiap maksimum lokal polinomial tak konstan membutuhkan perubahan tanda $P'$ dari positif ke negatif. Tiap minimum lokal membutuhkan perubahan negatif ke positif. Alasannya: akar turunan terisolasi dan tanda turunan konstan di setiap interval di antara akar. Uji turunan pertama dapat diterapkan.
+
+Jika $n$ ganjil, jumlah maksimum lokal sama dengan jumlah minimum lokal. Jika $n$ genap, jumlah minimum lokal satu lebih banyak daripada maksimum lokal.
+
+Jika semua titik stasioner nondegenerat, artinya $P''(c)\ne0$ di tiap titik stasioner, semua akar $P'$ adalah sederhana dan tanda berubah pada semuanya. Bila jumlahnya $k$, maka $n-1-k$ genap, yakni $n-k$ ganjil.
+
+Kita juga dapat membangun polinomial dengan jumlah pergantian tanda yang diinginkan. Jika $0\le k\lt n$ dan $n-1-k$ genap, pilih
+
+```math
+Q(x)=\prod_{j=1}^k(x-j)(1+x^2)^{(n-1-k)/2}.
+```
+
+Polinomial $Q$ berderajat $n-1$ dengan tepat $k$ akar real sederhana. Ambil polinomial $P$ yang turunannya $Q$, misalnya dengan menaikkan pangkat masing-masing suku satu dan membagi dengan pangkat baru. Polinomial $P$ berderajat $n$ dan mempunyai tepat $k$ ekstremum lokal dengan tipe bergantian menurut tanda ekor.
+
+##### 7.5 Keunikan akar menggunakan tanda turunan
+
+Persamaan
+
+```math
+x^3+x=4
+```
+
+mempunyai solusi di $(1,2)$ karena nilai fungsi selisih negatif pada $1$ dan positif pada $2$.
+
+Untuk keunikan, fungsi $f(x)=x^3+x-4$ memiliki turunan $3x^2+1\gt 0$ pada seluruh real. Jika ia mempunyai dua akar berbeda, Rolle memberi titik dengan turunan nol di antaranya, mustahil. Maka ada tepat satu akar real.
+
+Keberadaan dan keunikan merupakan dua langkah berbeda. IVT memberi yang pertama, Rolle atau monotoni ketat memberi yang kedua.
+
+Contoh fungsi $g(x)=x^2-\cos x$. Jika $|x|\gt 1$, $x^2\gt 1\ge\cos x$, sehingga tidak ada akar. Pada $(0,1]$,
+
+```math
+g'(x)=2x+\sin x\gt 0.
+```
+
+Karena $g(0)=-1$ dan $g(1)=1-\cos1\gt 0$, ada tepat satu akar positif. Fungsi genap, sehingga ada pula tepat satu akar negatif. Tidak ada akar di nol. Jadi tepat dua akar real.
+
+##### 7.6 Titik tetap yang unik
+
+Ingat teorema dari Bab 3.1 B: fungsi kontinu $F:[a,b]\to[a,b]$ mempunyai titik tetap.
+
+Jika tambahan $F$ diferensiabel pada bagian dalam dan $F'(x)\ne1$ di semua titik dalam, maka titik tetapnya unik.
+
+Andaikan ada dua titik tetap $u\lt v$. Fungsi $H(x)=F(x)-x$ mempunyai nol di $u,v$. Rolle memberi $H'(c)=0$ di antara keduanya, yaitu $F'(c)=1$, kontradiksi.
+
+Hipotesis tersebut cukup tetapi tidak perlu. Misalnya $F(x)=x-x^3/2$ pada $[-1,1]$ memetakan interval ke dirinya, mempunyai tepat satu titik tetap nol, tetapi $F'(0)=1$.
+
+##### 7.7 Satu akibat Rolle berulang bagi interpolasi
+
+Misalkan $x_0,\ldots,x_n$ titik berbeda pada $[a,b]$, $P$ polinomial derajat paling besar $n$ yang menyamai $f$ pada semua titik itu, dan $f$ cukup mulus (kontinu di interval tertutup dan $n+1$ kali diferensiabel di interior).
+
+Definisikan
+
+```math
+W(t)=\prod_{j=0}^n(t-x_j).
+```
+
+Untuk titik $x\in[a,b]$ yang bukan salah satu $x_j$, $W(x)\ne0$. Buat fungsi
+
+```math
+H(t)=f(t)-P(t)
+-\frac{f(x)-P(x)}{W(x)}W(t).
+```
+
+Ia bernilai nol di semua titik interpolasi dan juga di $t=x$. Jadi $H$ mempunyai $n+2$ akar berbeda.
+
+Rolle berulang memberi $c\in(a,b)$ dengan $H^{(n+1)}(c)=0$. Karena $P^{(n+1)}=0$ dan $W^{(n+1)}=(n+1)!$,
+
+```math
+0=f^{(n+1)}(c)
+-\frac{f(x)-P(x)}{W(x)}(n+1)!.
+```
+
+Maka
+
+```math
+f(x)-P(x)=
+\frac{f^{(n+1)}(c)}{(n+1)!}
+\prod_{j=0}^n(x-x_j).
+```
+
+Jika $x$ merupakan titik interpolasi, ruas kiri dan produk nol sehingga kesamaan langsung benar tanpa membagi dengan $W(x)$.
+
+Ini memberikan informasi tentang galat interpolasi yang sebelumnya tidak tersedia hanya dari keunikan polinomial interpolasi. Kita harus mempunyai batas turunan tingkat $n+1$ untuk menghasilkan batas galat numerik.
+
+#### 8. Uji turunan kedua
+
+##### 8.1 Pernyataan dan bukti
+
+Misalkan $f$ diferensiabel pada suatu lingkungan $a$, $f'(a)=0$, dan $f''(a)$ ada.
+
+Jika $f''(a)\gt 0$, maka $a$ adalah minimum lokal ketat. Jika $f''(a)\lt 0$, maka $a$ maksimum lokal ketat.
+
+Bukti memakai definisi turunan kedua:
+
+```math
+f''(a)=\lim_{h\to0}
+\frac{f'(a+h)-f'(a)}h
+=\lim_{h\to0}\frac{f'(a+h)}h.
+```
+
+Andaikan $f''(a)\gt 0$. Karena limit positif, bagi $h$ tidak nol yang cukup kecil, berlaku
+
+```math
+\frac{f'(a+h)}h\gt 0.
+```
+
+Jika $h\gt 0$, maka $f'(a+h)\gt 0$. Jika $h\lt 0$, maka $f'(a+h)\lt 0$. Jadi tanda turunan pertama berpindah dari negatif ke positif ketika melewati $a$. Uji turunan pertama menunjukkan minimum lokal ketat.
+
+Kasus $f''(a)\lt 0$ dilakukan dengan membalik tanda, sehingga maksimum lokal ketat.
+
+Bukti ini hanya membutuhkan keberadaan turunan kedua di $a$ dan diferensiabilitas pada lingkungan, bukan kontinuitas $f''$ di semua titik sekitar.
+
+##### 8.2 Contoh penerapan
+
+Untuk
+
+```math
+f(x)=x^3-9x^2+24x,
+```
+
+turunan pertama
+
+```math
+f'(x)=3x^2-18x+24=3(x-2)(x-4).
+```
+
+Titik stasioner $2,4$. Turunan kedua $f''(x)=6x-18$.
+
+```math
+f''(2)=-6\lt 0,\qquad f''(4)=6\gt 0.
+```
+
+Maka $x=2$ maksimum lokal dengan nilai
+
+```math
+f(2)=8-36+48=20,
+```
+
+dan $x=4$ minimum lokal dengan nilai
+
+```math
+f(4)=64-144+96=16.
+```
+
+Sebagai polinomial derajat ganjil, fungsi tidak mempunyai maksimum atau minimum global pada seluruh garis real. Jadi hasil uji turunan kedua harus diberi label **lokal**.
+
+##### 8.3 Syarat perlu pada ekstremum yang dapat diturunkan dua kali
+
+Jika $f$ mempunyai minimum lokal di titik dalam $a$ dan $f''(a)$ ada, maka
+
+```math
+f''(a)\ge0.
+```
+
+Sebab Fermat memberi $f'(a)=0$. Jika $f''(a)\lt 0$, uji turunan kedua memberi maksimum lokal ketat, bertentangan dengan keberadaan minimum lokal. Jadi nilai negatif mustahil.
+
+Demikian pula maksimum lokal memberikan $f''(a)\le0$.
+
+Tanda tidak ketat penting. Kita tidak boleh menyimpulkan seluruh minimum mempunyai $f''(a)\gt 0$.
+
+##### 8.4 Jika turunan kedua nol
+
+Bandingkan:
+
+```math
+f(x)=x^4,\qquad
+g(x)=-x^4,\qquad
+h(x)=x^5.
+```
+
+Ketiganya mempunyai $f'(0)=0$ (dengan notasi masing-masing) dan turunan kedua di nol sama dengan nol.
+
+Namun:
+
+- $x^4$ mempunyai minimum global ketat di nol.
+- $-x^4$ mempunyai maksimum global ketat di nol.
+- $x^5$ tidak mempunyai ekstremum lokal di nol.
+
+Jadi $f''(a)=0$ membuat uji turunan kedua **tidak menentukan hasil**. Kesimpulan tidak otomatis "titik infleksi". Konsep titik infleksi dan perubahan kekonveksan akan dibahas pada bab tersendiri.
+
+Pada keadaan ini, gunakan uji tanda turunan pertama apabila memungkinkan, atau bandingkan nilai fungsi langsung.
+
+##### 8.5 Sebuah contoh ekstremum yang tidak dapat sekadar diklasifikasi
+
+Jika $f(x)=x^4\sin^2(1/x)$ untuk $x\ne0$ dan $f(0)=0$, kita telah membuktikan bahwa $f'(0)=f''(0)=0$. Meskipun demikian, nol adalah minimum karena semua nilai nonnegatif.
+
+Tidak ada keharusan fungsi naik monoton setelah titik minimum. Syarat pertama atau kedua yang menjadi tes **cukup** tidak harus menjadi syarat **perlu**.
+
+Ini penting dalam pekerjaan optimasi: sebuah metode bisa gagal menentukan tipe titik, tetapi fungsi tersebut masih mungkin mempunyai solusi optimum. Kegagalan metode dan ketiadaan solusi adalah dua hal berbeda.
+
+##### 8.6 Menggabungkan teorema untuk batas percepatan matematis
+
+Pertimbangkan fungsi posisi $s$ yang kontinu pada $[0,1]$, dua kali diferensiabel di interior, dengan $s'(t)$ kontinu pada $[0,1]$ melalui nilai ujung yang ditentukan. Syarat awal dan akhir:
+
+```math
+s(0)=0,\quad s(1)=1,\qquad s'(0)=s'(1)=0.
+```
+
+Buktikan bahwa ada $t\in(0,1)$ dengan $|s''(t)|\gt 4$.
+
+Andaikan $|s''(t)|\le4$ bagi semua $t$. Terapkan MVT pada $v=s'$ antara nol dan $t$, serta antara $t$ dan satu:
+
+```math
+v(t)\le4t,\qquad v(t)\le4(1-t).
+```
+
+Maka $v(t)\le4\min(t,1-t)$.
+
+Definisikan fungsi pembanding
+
+```math
+B(t)=
+\begin{cases}
+2t^2,&0\le t\le1/2,\\
+1-2(1-t)^2,&1/2\le t\le1.
+\end{cases}
+```
+
+Kedua nilai di $1/2$ sama, dan turunan kiri-kanan juga sama dengan dua. Jadi $B$ diferensiabel, dengan $B'=4\min(t,1-t)$.
+
+Karena $B'\ge s'$, fungsi $B-s$ tidak menurun. Namun $B(0)-s(0)=0$ dan $B(1)-s(1)=0$. Fungsi yang tidak menurun dan memiliki kedua nilai ujung sama harus konstan; jadi $s=B$.
+
+Tetapi $B$ tidak memiliki turunan kedua di $1/2$: turunan kedua dari kiri empat, dari kanan negatif empat. Ini bertentangan dengan asumsi bahwa $s$ dua kali diferensiabel di seluruh bagian dalam interval.
+
+Jadi harus ada titik dengan $|s''(t)|\gt 4$.
+
+Kita memperoleh batas yang ketat dari kondisi posisi dan kecepatan awal-akhir, tanpa menebak bentuk fungsi atau menggunakan integral yang belum diajarkan.
+
+#### 9. Latihan bertahap
+
+##### A. Ekstremum, Fermat, dan Rolle
+
+1. Tentukan ekstremum global dan lokal $f(x)=-(x^2-1)^2$ pada $\mathbb R$; bedakan titik dan nilai.
+2. Buktikan bahwa jika $f$ mempunyai minimum lokal di titik dalam $a$ dan diferensiabel di sana, maka $f'(a)=0$.
+3. Berikan contoh minimum lokal di endpoint yang mempunyai turunan kanan berhingga dan tidak nol.
+4. Berikan contoh titik stasioner yang bukan ekstremum lokal.
+5. Untuk $f(x)=x^3-3x$ pada $[-3,1]$, tentukan maksimum dan minimum global dengan membandingkan semua kandidat.
+6. Untuk $f(x)=|x+2|$ pada $[-4,1]$, tentukan ekstremum global.
+7. Fungsi $f(x)=1/(9-x^2)$ didefinisikan pada $(-3,3)$. Tentukan keberadaan ekstremum globalnya.
+8. Buat fungsi diskontinu yang mempunyai maksimum lokal ketat di $x=2$.
+9. Terapkan Rolle pada $f(x)=(x+2)(x-4)$ di $[-2,4]$. Temukan titik yang dijamin.
+10. Berikan fungsi yang kontinu pada interval tertutup dan memiliki endpoint sama tetapi tidak memiliki turunan nol di bagian dalam.
+11. Berikan fungsi yang diferensiabel di interior dan memiliki nilai endpoint sama tetapi melanggar kesimpulan Rolle karena gagal kontinuitas di endpoint.
+
+##### B. MVT, turunan nol, batas perubahan
+
+12. Buktikan MVT dari Rolle melalui pengurangan garis sekan.
+13. Temukan semua titik MVT untuk $f(x)=x^3$ pada $[-2,2]$.
+14. Temukan titik MVT untuk $f(x)=x^2+2x$ pada $[1,4]$.
+15. Posisi troli $s(t)$ kontinu pada $[1,5]$ dan diferensiabel pada bagian dalam, dengan $s(1)=3$, $s(5)=19$ meter. Apa yang dapat disimpulkan?
+16. Jelaskan contoh mengapa teorema "turunan nol berarti fungsi konstan" memerlukan interval.
+17. Jika $f'(x)=4x^3-2$ dan $f(1)=8$, tentukan $f(x)$ pada seluruh real.
+18. Jika $f''(x)=6$ dan $f'(0)=-2$, $f(0)=5$, tentukan fungsi.
+19. Jika $2\le f'(x)\le5$ pada $(1,3)$ dan $f$ kontinu pada $[1,3]$, berikan batas $f(3)-f(1)$.
+20. Gunakan MVT untuk memberi batas $\sqrt{26}-5$ tanpa menghitung akar dengan kalkulator.
+21. Buktikan $|f(x)-f(y)|\le K|x-y|$ jika $|f'|\le K$ pada interior sebuah interval dan $f$ kontinu pada interval.
+22. Berikan contoh fungsi Lipschitz yang tidak dapat diturunkan di nol.
+23. Jelaskan mengapa $f(x)=x^2\sin(1/x^2)$ untuk $x\ne0$, $f(0)=0$, diferensiabel pada $[0,1]$ tetapi tidak Lipschitz pada seluruh interval tersebut.
+24. Jika $|f(x)-f(y)|\le 3|x-y|^{3/2}$ untuk semua pasangan dalam interval, buktikan $f$ konstan.
+25. Misalkan $f(a)=g(a)$ dan $f'(x)\gt g'(x)$ pada interval. Buktikan ketaksamaan nilai pada kedua sisi $a$.
+
+##### C. Monotoni dan uji tanda
+
+26. Buktikan bahwa fungsi diferensiabel yang tidak menurun mempunyai turunan nonnegatif.
+27. Berikan contoh fungsi naik ketat tetapi memiliki turunan nol pada suatu titik.
+28. Jelaskan mengapa tanda turunan $1/x$ tidak membuat fungsi turun ketat pada keseluruhan domain terpecah.
+29. Buktikan bahwa bila $f'\gt 0$ pada $(a,b)$ dan $f$ kontinu pada $[a,b]$, fungsi naik ketat pada seluruh interval tertutup.
+30. Untuk $f(x)=\frac12x+x^2\sin(1/x)$ bagi $x\ne0$, $f(0)=0$, buktikan $f'(0)=1/2$ tetapi tidak naik pada lingkungan nol mana pun.
+31. Tentukan akar, titik stasioner, tanda turunan, dan ekstremum lokal $P(x)=x^3-27x$.
+32. Tentukan informasi sketsa grafik $Q(x)=x^4-18x^2$ termasuk simetri, akar, ekstremum, dan perilaku jauh.
+33. Analisis cabang, asimtot dan ekstremum $F(x)=x+1+9/(x+1)$ pada $x\ne-1$.
+34. Analisis $G(x)=(x^2-9)/(x-3)$ pada domain aslinya. Apakah $x=3$ titik kritis?
+35. Untuk $h(x)=x^5$, gunakan uji tanda turunan pertama untuk menjelaskan status stasioner di nol.
+36. Misalkan fungsi $h$ kontinu di $c$, turun ketat segera di kiri, dan naik ketat segera di kanan. Buktikan bahwa $c$ merupakan minimum lokal ketat.
+37. Buat fungsi yang turun di kiri dan naik di kanan nol tetapi tidak minimum di nol karena nilai khusus terputus.
+38. Jelaskan mengapa fungsi $x^4\sin^2(1/x)$, diisi nol pada nol, mempunyai minimum di nol meskipun tidak naik pada setiap lingkungan kanan nol.
+
+##### D. Rolle berulang, hitungan dan keunikan
+
+39. Buktikan polinomial derajat tujuh tidak dapat mempunyai delapan akar real berbeda.
+40. Jika fungsi $f$ kontinu pada $[0,4]$, tiga kali diferensiabel pada $(0,4)$, dan memiliki empat akar berbeda dalam interval, buktikan $f'''$ bernilai nol di suatu titik dalam.
+41. Buktikan dua polinomial berbeda berderajat paling besar empat bertemu di paling banyak empat titik. Mengapa syarat berbeda penting?
+42. Buat dua polinomial berderajat tiga dan lima yang bertemu tepat lima kali.
+43. Untuk polinomial berderajat enam dengan koefisien utama positif, jika terdapat dua maksimum lokal, berapa minimum lokalnya?
+44. Buat polinomial berderajat lima yang mempunyai dua titik stasioner nondegenerat dan klasifikasikan kedua ekstremum.
+45. Buktikan persamaan $x^3+2x=7$ mempunyai tepat satu akar melalui IVT dan Rolle atau monotoni.
+46. Buktikan fungsi $x^2-\cos x$ mempunyai tepat dua akar real.
+47. Jika $F:[0,4]\to[0,4]$ kontinu dan $F'$ ada serta tidak pernah sama dengan satu di $(0,4)$, buktikan ada tepat satu titik tetap.
+48. Ambil $f(x)=x^3$ dan polinomial interpolasi affine $P(x)=x$ di titik $0,1$. Cari nilai $c$ yang memenuhi rumus galat interpolasi pada $x=1/2$.
+
+##### E. Turunan kedua, kasus batas, dan integrasi konsep
+
+49. Gunakan uji turunan kedua untuk mengklasifikasikan titik stasioner $f(x)=x^3-6x^2+9x+1$.
+50. Gunakan uji turunan kedua pada $g(x)=x^4-2x^2$.
+51. Berikan tiga fungsi yang memiliki $f'(0)=f''(0)=0$, masing-masing dengan minimum, maksimum, dan tanpa ekstremum di nol.
+52. Buktikan bahwa jika $f''(a)$ ada dan $a$ maksimum lokal interior, maka $f''(a)\le0$.
+53. Buktikan jika $f''(a)\gt 0$ dan $f'(a)=0$, titik $a$ minimum lokal ketat, tanpa mengasumsikan $f''$ kontinu di lingkungan $a$.
+54. Tentukan semua maksimum lokal ketat dan minimum global fungsi Thomae seperti didefinisikan pada bab terdahulu.
+55. Jika $f'$ kontinuitas di $a$ dan $f'(a)\gt 0$, buktikan $f$ naik ketat dalam suatu lingkungan $a$.
+56. Untuk $g(x)=2x+x^2\sin(1/x)$, $g(0)=0$, buktikan ia naik ketat pada lingkungan nol yang cukup kecil.
+57. Buktikan bila fungsi kontinu pada interval dan setiap titiknya merupakan maksimum lokal atau minimum lokal, maka fungsi itu konstan.
+58. Untuk posisi $s$ yang memenuhi kondisi pada bagian 8.6, jelaskan mengapa batas $|s''|\le4$ memaksa kontradiksi.
+59. Jika $f'(x)=1/x$ pada $(0,\infty)$ dan $f(1)=0$, buktikan $f(xy)=f(x)+f(y)$.
+60. Buktikan bahwa $P(x)=x^{2n}$ untuk bilangan bulat $n\ge2$ mempunyai minimum global ketat di nol meskipun uji turunan kedua tidak menentukan hasil di nol.
+
+#### 10. Pembahasan latihan
+
+1. Karena $f(x)\le0$, maksimum global nol pada $x=\pm1$. Turunan $-4x(x^2-1)$. Tanda pada interval yang dipisahkan $-1,0,1$ adalah $+,-,+,-$, sehingga $\pm1$ maksimum lokal ketat dan nol minimum lokal ketat, dengan nilai $-1$. Pada ekor, fungsi menuju $-\infty$, sehingga tidak ada minimum global.
+2. Di sekitar $a$, pembilang $f(a+h)-f(a)\ge0$. Bila $h\gt 0$ rasio nonnegatif; bila $h\lt 0$ nonpositif. Karena limit dua sisi sama, nilainya nol.
+3. $f(x)=x$ pada $[0,2]$, minimum di nol dengan turunan kanan satu.
+4. $f(x)=x^3$, $f'(0)=0$; di kiri nilainya negatif dan kanan positif.
+5. Kandidat $-3,-1,1$ (titik stasioner $\pm1$, dengan $1$ juga endpoint). Nilai masing-masing $-18,2,-2$. Maksimum dua di $-1$; minimum $-18$ di $-3$.
+6. Minimum nol di $-2$. Nilai endpoint kiri dua dan kanan tiga, sehingga maksimum tiga di $1$.
+7. Penyebut positif dan paling besar sembilan, sehingga $f(x)\ge1/9=f(0)$. Nilai menuju tak berhingga pada kedua endpoint terbuka, jadi tidak ada maksimum.
+8. Tetapkan $f(x)=x$ bagi $x\ne2$ dan $f(2)=10$. Pada lingkungan $(1,3)$ semua nilai lain lebih kecil dari sepuluh.
+9. Nilai endpoint sama-sama nol. Turunan $2x-2$, sehingga titik Rolle $x=1$.
+10. $|x|$ pada $[-1,1]$ kontinu dan endpoint sama, tetapi turunan tidak nol di titik tempat ia ada dan tidak ada di nol.
+11. Tetapkan $f(0)=2$, $f(x)=2x$ bagi $0\lt x\le1$. Endpoint keduanya dua; turunan interior dua. Fungsi terputus di nol.
+12. Dengan $m=(f(b)-f(a))/(b-a)$, definisikan $H(x)=f(x)-[f(a)+m(x-a)]$. Fungsi $H$ kontinu pada interval tertutup, diferensiabel di interior dan kedua endpoint nol. Rolle memberi $H'(c)=0$, yakni $f'(c)=m$.
+13. Gradien sekan $(8-(-8))/4=4$. Syarat $3c^2=4$, sehingga $c=\pm2/\sqrt3$; kedua titik masuk $(-2,2)$.
+14. Nilai endpoint $3$ dan $24$; gradien sekan $21/3=7$. Turunan $2x+2$, jadi $c=5/2$.
+15. Gradien sekan $16/4=4$ m/s. Oleh MVT, ada waktu $c\in(1,5)$ dengan kecepatan sesaat $4$ m/s.
+16. Fungsi yang bernilai satu di $(-\infty,0)$ dan dua di $(0,\infty)$ memiliki turunan nol di seluruh domainnya tetapi bukan satu konstanta. Tiap komponen interval tetap konstan.
+17. $F(x)=x^4-2x+C$, karena calon tersebut memiliki turunan yang benar dan selisih terhadap $f$ konstan. Dari $F(1)=1-2+C=8$, kita peroleh $C=9$.
+18. $f'(x)=6x+C_1$ dan $C_1=-2$. Maka $f(x)=3x^2-2x+C_2$ dengan $C_2=5$.
+19. Dari MVT, $f(3)-f(1)=2f'(c)$ untuk $1\lt c\lt 3$. Jadi $4\le f(3)-f(1)\le10$.
+20. Terapkan MVT pada akar di $[25,26]$. Turunannya $1/(2\sqrt x)$, sehingga
+
+```math
+\frac1{2\sqrt{26}}\lt \sqrt{26}-5\lt \frac1{10}.
+```
+
+Jika ingin batas yang hanya bilangan rasional, gunakan $\sqrt{26}\lt 6$ sehingga $1/12\lt \sqrt{26}-5\lt 1/10$.
+
+21. Jika $x\lt y$, MVT memberi $f(y)-f(x)=f'(c)(y-x)$. Ambil nilai mutlak, lalu gunakan $|f'(c)|\le K$. Urutan masukan lain ditangani dengan menukarnya.
+22. $f(x)=|x|$ Lipschitz dengan konstanta satu melalui ketaksamaan segitiga terbalik, tetapi turunan kiri-kanan di nol berbeda.
+23. Di nol, hasil bagi $x\sin(1/x^2)\to0$. Pada $x\gt 0$, turunan $2x\sin(1/x^2)-(2/x)\cos(1/x^2)$. Untuk $x_n=1/\sqrt{2n\pi}$, turunan $-2/x_n$ tak terbatas. Jika Lipschitz global dengan konstanta $K$, semua turunan pada interior harus dibatasi oleh $K$ dari limit hasil bagi. Kontradiksi.
+24. Pada titik dalam, untuk $h\ne0$ besar hasil bagi paling besar $3|h|^{1/2}\to0$. Jadi turunan nol. Ketaksamaan semula juga menjamin kontinuitas (termasuk ujung). MVT memberi fungsi konstan.
+25. Selisih $H=f-g$ berturunan positif, sehingga naik ketat. $H(a)=0$, maka $H(x)\gt 0$ bagi $x\gt a$ dan $H(x)\lt 0$ bagi $x\lt a$.
+26. Untuk $h\gt 0$, pembilang nonnegatif; untuk $h\lt 0$, pembilang nonpositif dan penyebut negatif. Kedua rasio nonnegatif. Limit yang ada juga nonnegatif.
+27. $x^3$ naik ketat pada real, tetapi $f'(0)=0$.
+28. MVT tidak bisa diterapkan antara masukan berbeda tanda karena segmennya memuat nol di luar domain. Pada masing-masing cabang fungsi turun ketat, tetapi $f(-1)=-1\lt 1=f(1)$ menunjukkan bukan turun ketat pada domain penuh.
+29. Untuk sembarang $a\le u\lt v\le b$, pembatasan fungsi pada $[u,v]$ memenuhi MVT. Peroleh $f(v)-f(u)=f'(c)(v-u)\gt 0$. Jadi naik ketat termasuk endpoint.
+30. Di nol, hasil bagi $1/2+x\sin(1/x)\to1/2$. Untuk $x_n=1/(2n\pi)$, turunan $1/2+2x_n\sin(2n\pi)-\cos(2n\pi)=-1/2$. Barisan masuk setiap lingkungan nol, sehingga fungsi tidak dapat naik di lingkungan itu.
+31. Akar $x=0,\pm3\sqrt3$. Turunan $3(x^2-9)$, titik stasioner $\pm3$. Tanda $+,-,+$. Maksimum lokal $P(-3)=54$, minimum lokal $P(3)=-54$. Tidak ada ekstremum global karena ekor menuju $\mp\infty$.
+32. Fungsi genap. Akar $0,\pm3\sqrt2$. Turunan $4x(x-3)(x+3)$, tanda $-,+,-,+$. Minimum lokal di $\pm3$ bernilai $81-162=-81$, maksimum lokal di nol bernilai nol. Kuadrat sempurna $Q=(x^2-9)^2-81$ membuktikan minimum global $-81$. Kedua ekor menuju $+\infty$.
+33. Domain $x\ne-1$. Asimtot vertikal $x=-1$ dengan limit kiri $-\infty$, kanan $+\infty$. Asimtot miring $y=x+1$. Turunan $1-9/(x+1)^2$ memiliki nol ketika $x=-4,2$. Tanda positif pada $(-\infty,-4)$ dan $(2,\infty)$, negatif pada $(-4,-1)$ dan $(-1,2)$. Maksimum lokal $F(-4)=-6$, minimum lokal $F(2)=6$. Fungsi tidak memiliki akar.
+34. Sama dengan $x+3$ ketika $x\ne3$. Grafik garis dengan lubang $(3,6)$; turunan satu pada domain, tidak ada titik kritis. $3$ bukan anggota domain, sehingga bukan titik kritis.
+35. Turunan $5x^4$ positif untuk setiap $x\ne0$. Tanda sama di kedua sisi nol, maka nol bukan ekstremum, meskipun stasioner.
+36. Pada sisi kiri, nilai sebelum $c$ lebih besar dari atau sama dengan nilai limit di $c$, karena fungsi turun ketat. Dengan memilih titik perantara antara $x\lt c$ dan $c$, diperoleh ketaksamaan ketat terhadap nilai di $c$ (kontinuitas). Pada sisi kanan, gunakan naik ketat. Jadi semua titik dekat selain $c$ lebih tinggi.
+37. $f(x)=|x|$ bagi $x\ne0$, tetapi $f(0)=5$. Turunan negatif di kiri dan positif di kanan. Namun nol maksimum lokal ketat karena nilai dekatnya di bawah lima. Syarat kontinu pada uji tanda gagal.
+38. Fungsi nonnegatif dan nilai nol di nol. Pada setiap lingkungan kanan nol, $x=1/(n\pi)$ memberi nilai nol dan $x=1/(\pi/2+n\pi)$ memberi nilai positif. Nilai mendatar nol berulang seusai nilai positif, sehingga tidak ada interval kanan yang tidak menurun.
+39. Jika polinomial derajat tujuh mempunyai delapan akar berbeda, Rolle memberi sedikitnya tujuh akar berbeda dari turunan berderajat enam. Ini bertentangan dengan batas jumlah akar polinomial derajat enam (diperoleh melalui induksi).
+40. Dari empat akar, Rolle memberi tiga akar $f'$. Dari tiga akar itu, Rolle pada $f'$ memberi dua akar $f''$. Rolle sekali lagi memberi akar $f'''$. Semua segmen setelah langkah pertama berada dalam interior, tempat syarat regularitas cukup.
+41. Selisih polinomial berbeda adalah polinomial tak nol derajat paling besar empat, sehingga mempunyai paling banyak empat akar berbeda. Jika kedua polinomial identik, setiap masukan memberi perpotongan.
+42. Ambil $Q(x)=x^3$ dan $P(x)=x^3+(x-1)(x-2)(x-3)(x-4)(x-5)$. Derajat $3$ dan $5$; selisih nol tepat pada lima integer tersebut.
+43. Karena derajat genap dan koefisien utama positif, tanda turunan pada ekor kiri negatif dan ekor kanan positif. Pergantian tanda maksimum/minimum bergantian, dimulai dan diakhiri minimum. Maka jumlah minimum $2+1=3$.
+44. Pilih $P'(x)=(x-1)(x+1)(1+x^2)=x^4-1$. Ambil $P(x)=x^5/5-x$. Titik stasioner $\pm1$. $P''(x)=4x^3$ memberi negatif di $-1$ (maksimum) dan positif di $1$ (minimum), nondegenerat.
+45. Untuk $f(x)=x^3+2x-7$, nilai di $1$ adalah $-4$ dan di $2$ adalah $5$, sehingga akar ada. Turunan $3x^2+2\gt 0$, sehingga naik ketat atau, secara ekuivalen, Rolle menghalangi dua akar. Jadi tepat satu.
+46. Jika $|x|\gt 1$, $x^2-\cos x\gt 0$. Pada $(0,1]$, turunan $2x+\sin x\gt 0$. Nilai di nol negatif satu, nilai di satu positif, sehingga tepat satu akar positif dalam $(0,1)$. Fungsi genap memberi tepat satu negatif. Nol bukan akar.
+47. Fungsi $H(x)=F(x)-x$ kontinu, $H(0)\ge0$ dan $H(4)\le0$. IVT (atau endpoint nol) memberi titik tetap. Jika ada dua, Rolle pada $H$ memberi $F'(c)-1=0$, bertentangan dengan hipotesis.
+48. $P(1/2)=1/2$, $f(1/2)=1/8$, selisih $-3/8$. Produk $(x-0)(x-1)=(1/2)(-1/2)=-1/4$. Karena $f''(c)=6c$, rumus memberi $-3/8=3c(-1/4)=-3c/4$. Jadi $c=1/2$, di dalam $(0,1)$.
+49. $f'(x)=3x^2-12x+9=3(x-1)(x-3)$. Turunan kedua $6x-12$, negatif di $1$ dan positif di $3$. Maksimum lokal di $1$ bernilai $5$, minimum lokal di $3$ bernilai satu.
+50. $g'(x)=4x(x-1)(x+1)$; titik stasioner $-1,0,1$. Turunan kedua $12x^2-4$: positif di $\pm1$ (minimum lokal, nilai $-1$) dan negatif di nol (maksimum lokal, nilai nol).
+51. $x^4$ minimum, $-x^4$ maksimum, $x^5$ bukan ekstremum. Ketiganya memiliki turunan pertama dan kedua nol di nol.
+52. Fermat memberi $f'(a)=0$. Jika $f''(a)\gt 0$, uji turunan kedua memaksa minimum lokal ketat, bertentangan dengan maksimum lokal. Jadi $f''(a)\le0$.
+53. Karena $f''(a)=\lim_{h\to0}f'(a+h)/h\gt 0$, rasio positif bagi $h$ cukup kecil dan tidak nol. Jadi turunan pertama negatif di kiri dan positif di kanan. Diferensiabilitas di lingkungan memberi kontinuitas, maka uji tanda membuktikan minimum lokal ketat. Tidak diperlukan kontinuitas $f''$.
+54. Pada rasional $p/q$, pilih lingkungan yang menjauhi semua rasional lain dengan penyebut $\le q$. Nilai di sana lebih kecil dari $1/q$, sehingga semua rasional maksimum lokal ketat. Semua irasional bernilai nol dan fungsi nonnegatif, sehingga minimum global. Setiap lingkungan irasional mengandung rasional bernilai positif dan irasional lain bernilai nol; bukan maksimum lokal ketat atau minimum ketat.
+55. Kontinuitas $f'$ di $a$ memberi lingkungan dengan $f'(x)\gt f'(a)/2\gt 0$. MVT memberi naik ketat pada lingkungan tersebut.
+56. Untuk $x\ne0$,
+
+```math
+g'(x)=2+2x\sin(1/x)-\cos(1/x)\ge1-2|x|.
+```
+
+Bila $|x|\lt 1/2$, ini positif. Di nol turunan dua. Maka turunan positif pada seluruh $(-1/2,1/2)$; fungsi naik ketat menurut MVT.
+57. Untuk setiap ekstremum lokal interior, pilih endpoint rasional yang mengapit titik di dalam lingkungan ekstremumnya. Nilai ekstremum tersebut merupakan maksimum atau minimum di sebuah interval dengan endpoint rasional. Hanya terhitung banyak pasangan rasional, tiap interval memiliki satu nilai maksimum dan satu nilai minimum. Jadi himpunan keluaran ekstremum lokal terhitung (endpoint domain menambah paling banyak dua). Jika setiap titik merupakan salah satunya, citra fungsi terhitung. Tetapi jika fungsi kontinu dan tidak konstan pada interval, IVT memastikan citranya memuat interval tak terhitung. Kontradiksi.
+58. Andaikan $|s''|\le4$. MVT memberi $s'(t)\le4t$ dan $s'(t)\le4(1-t)$. Fungsi pembanding $B(t)=2t^2$ di kiri $1/2$, dan $1-2(1-t)^2$ di kanan, mempunyai $B'\ge s'$ dan nilai endpoint sama dengan $s$. Maka $B-s$ tidak menurun dengan nilai ujung sama, sehingga identik nol. Tetapi $B$ tidak dapat diturunkan dua kali di $1/2$. Kontradiksi.
+59. Untuk $y\gt 0$ tetap, turunkan $f(xy)-f(x)$ terhadap $x$: $y/(xy)-1/x=0$. Jadi fungsi konstan pada $(0,\infty)$. Nilainya di $x=1$ adalah $f(y)-f(1)=f(y)$. Hasil terbukti.
+60. $P(x)=x^{2n}\gt 0=P(0)$ bagi $x\ne0$. Jadi minimum global ketat di nol. Turunan pertama dan kedua di nol keduanya nol karena $2n\ge4$, sehingga uji turunan kedua tidak memberikan informasi.
+
+#### 11. Evaluasi mandiri Bab 7.1 A
+
+Setiap soal bernilai empat poin. Nyatakan hipotesis, metode, dan batas kesimpulan.
+
+1. Nyatakan dan buktikan teorema Fermat untuk maksimum interior yang diferensiabel. Berikan contoh yang menunjukkan kebalikan teorema salah.
+2. Tentukan maksimum dan minimum global $f(x)=x^3-12x$ pada $[-3,4]$. Periksa endpoint dan semua titik kritis.
+3. Buktikan teorema Rolle melalui EVT dan Fermat, lalu berikan kontra­contoh saat syarat diferensiabilitas interior gagal.
+4. Buktikan MVT dari Rolle dengan fungsi selisih garis sekan. Terapkan pada $f(x)=x^2-3x$ di $[1,5]$ dan cari titik MVT.
+5. Buktikan fungsi dengan turunan nol di setiap titik dalam interval dan kontinu pada interval tersebut adalah konstan. Jelaskan kasus domain terpecah. Tentukan $f(x)$ jika $f''(x)=12x^2$ dan $f'(0)=3$, $f(0)=1$.
+6. Jika $|f'(x)|\le4$ pada interior $[a,b]$ dan fungsi kontinu pada interval itu, buktikan batas perubahan $|f(y)-f(x)|\le4|y-x|$. Gunakan untuk memberi batas nilai $f(2{,}1)$ jika $2,2{,}1\in[a,b]$ dan $f(2)=7$.
+7. Analisis domain, asimtot dan ekstremum lokal dari $g(x)=x-1+1/(x-1)$ pada domain aslinya. Gunakan uji turunan pertama dan jangan menganggap kutub sebagai titik kritis.
+8. Buktikan melalui Rolle bahwa persamaan $x^5+x=2$ mempunyai tepat satu solusi real. Berikan juga alasan keberadaan solusi.
+9. Buktikan uji turunan kedua untuk minimum lokal ketat. Berikan contoh bahwa turunan kedua nol tidak menentukan jenis ekstremum.
+10. Untuk polinomial $P$ berderajat genap dengan koefisien utama positif, jelaskan hubungan jumlah maksimum dan minimum lokal. Buat contoh berderajat empat dengan tepat satu maksimum lokal dan dua minimum lokal.
+
+#### 12. Kunci evaluasi
+
+1. Jika $a$ maksimum lokal interior, pembilang $f(a+h)-f(a)$ tidak positif dalam lingkungan. Hasil bagi kanan tidak positif dan hasil bagi kiri tidak negatif. Karena kedua limit sama dengan turunan berhingga, nilainya nol. Kebalikan salah untuk $f(x)=x^3$ di nol, karena turunan nol tetapi nilai di kiri dan kanan memiliki tanda berbeda.
+
+2. Turunan $3(x^2-4)$ nol di $\pm2$. Kandidat $-3,-2,2,4$. Nilai:
+
+```math
+f(-3)=9,\qquad f(-2)=16,\qquad
+f(2)=-16,\qquad f(4)=16.
+```
+
+Minimum $-16$ di $2$, maksimum $16$ di $-2$ dan $4$.
+
+3. Jika kontinu pada $[a,b]$, EVT memberi maksimum dan minimum. Jika fungsi konstan, semua titik dalam memiliki turunan nol. Jika tidak dan endpoint bernilai sama, salah satu ekstremum memiliki nilai berbeda dari endpoint, sehingga terjadi di interior. Fermat memberi turunan nol. Kontracontoh: $|x|$ pada $[-1,1]$ memenuhi kontinuitas dan endpoint sama, tetapi tidak diferensiabel di nol dan tidak punya turunan nol.
+
+4. Ambil $m=(f(b)-f(a))/(b-a)$ dan $H(x)=f(x)-[f(a)+m(x-a)]$. Kedua endpoint $H$ nol, sehingga Rolle memberi $H'(c)=0$, yakni $f'(c)=m$. Pada contoh, $f(1)=-2$, $f(5)=10$, sehingga $m=3$. Turunan $2x-3$, dan $2c-3=3$ memberi $c=3\in(1,5)$.
+
+5. Untuk sembarang $u\lt v$ dalam interval, MVT memberi $f(v)-f(u)=f'(c)(v-u)=0$. Pada domain terpecah, hanya setiap komponen interval dijamin mempunyai konstanta sendiri. Dari $f''(x)=12x^2$, $f'(x)=4x^3+C_1$ dengan $C_1=3$. Maka $f(x)=x^4+3x+C_2$ dengan $C_2=1$.
+
+6. Bila $x\lt y$, MVT memberi $f(y)-f(x)=f'(c)(y-x)$. Ambil nilai mutlak dan gunakan batas turunan; urutan sebaliknya cukup tukar titik. Untuk contoh,
+
+```math
+|f(2{,}1)-7|\le4(0{,}1)=0{,}4
+```
+
+sehingga $6{,}6\le f(2{,}1)\le7{,}4$.
+
+7. Domain $x\ne1$. Asimtot vertikal $x=1$, limit kiri $-\infty$ dan kanan $+\infty$. Asimtot miring $y=x-1$. Turunan $1-1/(x-1)^2=x(x-2)/(x-1)^2$. Tanda positif pada $(-\infty,0)$ dan $(2,\infty)$, negatif pada $(0,1)$ dan $(1,2)$. Maksimum lokal $g(0)=-2$ dan minimum lokal $g(2)=2$. Kutub bukan anggota domain.
+
+8. Fungsi $f(x)=x^5+x-2$ kontinu, $f(0)=-2$ dan $f(2)=32$, sehingga IVT memberi akar. Turunannya $5x^4+1\gt 0$. Jika ada dua akar berbeda, Rolle memaksa turunannya nol di antaranya, bertentangan. Maka tepat satu (dalam contoh ini $x=1$).
+
+9. Asumsikan $f'(a)=0$ dan $f''(a)\gt 0$. Definisi turunan kedua memberi $f'(a+h)/h\gt 0$ untuk $h$ cukup kecil dan tidak nol. Maka turunan kiri negatif, kanan positif. Kontinuitas dan uji turunan pertama memberikan minimum ketat. Turunan kedua nol tidak menentukan hasil: $x^4$ minimum, $-x^4$ maksimum, $x^5$ bukan ekstremum, seluruhnya memiliki turunan pertama/kedua nol di nol.
+
+10. Tanda turunan polinomial derajat genap positif adalah negatif pada ekor kiri dan positif pada ekor kanan. Maksimum lokal dan minimum lokal terjadi ketika tanda berubah dan mereka bergantian; pergantian pertama dari negatif ke positif menghasilkan minimum, dan pergantian terakhir juga minimum. Maka jumlah minimum satu lebih banyak dari maksimum. Contoh $P(x)=x^4-2x^2$ memiliki turunan $4x(x-1)(x+1)$, tanda $-,+,-,+$ pada empat interval. Minimum lokal di $-1,1$ dan maksimum lokal di nol.
+
+**Gerbang penguasaan:** capai minimal 32 dari 40 poin. Jika soal 1–3 belum benar, ulangi syarat interior, titik tak diferensiabel, endpoint, EVT, serta Rolle. Jika soal 4–6 belum benar, ulangi pembuktian melalui garis sekan dan konsekuensi MVT. Jika soal 7–10 belum benar, ulangi pemisahan domain, tabel tanda, keunikan akar, dan keterbatasan uji turunan kedua.
+
+#### 13. Atribusi dan batas pembahasan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 11 hlm. cetak 188–218 (PDF 207–237) dibaca penuh. Landasan: ekstremum lokal/global dan Fermat (188–192), Rolle/MVT (192–194), turunan nol/selisih/tanda dan sketsa (195–201), uji kedua (201–203), serta keluarga soal terkait keterbatasan turunan, Lipschitz, keunikan akar, paritas ekstrem, interpolasi, monotoni lokal dan global, dan ekstremum tidak biasa (205–218). Teorema ekstensi turunan hlm. 203, Darboux, Cauchy MVT, l'Hôpital dan Appendix kekonveksan, akan dipelajari terpisah. Aplikasi optimasi geometri dan biaya disusun pada unit optimasi berikutnya; tidak diklaim selesai dalam bab ini.
+- **R3:** Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998. Bab X hlm. cetak 103–115 (PDF 110–122) diperiksa langsung sebelumnya, dan Bab XI hlm. cetak 116–131 (PDF 123–138) dibaca penuh. Konsep gradien, metode mencari kandidat stasioner, membedakan minimum/maksimum, domain dan cusp merupakan landasan. Pemeriksaan beberapa sampel numerik bukan bukti ekstremum; kita membuktikan syarat melalui teorema Fermat, EVT, MVT dan tanda turunan. Keluarga optimasi ukuran bangun, serta laju terkait, diperdalam pada bab aplikasi yang sesuai.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, 1996. Bab VIII §2–3, hlm. cetak 414–433 (PDF 439–458), diperiksa melalui OCR scan. Interpretasi gradien dan turunan kedua, sketsa dan batas penentuan ekstremum merupakan referensi pendukung. Kekonveksan/geometri titik infleksi dibahas tersendiri; turunan kedua nol tidak dipakai untuk menyimpulkan infleksi.
+- Penjelasan, contoh numerik, latihan, dan solusi disusun secara orisinal dan tidak menyalin urutan soal sumber.
+
+### Bab 7.1 B — Darboux, teorema nilai rata-rata Cauchy dan aturan L'Hôpital
+
+Teorema nilai rata-rata biasa menghubungkan perubahan fungsi pada sebuah selang dengan turunan pada suatu titik di dalamnya. Pada bagian ini kita akan memperluas hubungan tersebut: bagaimana mengetahui turunan pada titik yang sebelumnya belum diketahui, apakah turunan dapat meloncat, dan kapan perbandingan dua turunan memberi perbandingan dua fungsi.
+
+#### 7.1 B.1 — Ekstensi turunan melalui limit turunan
+
+##### Pernyataan dan alasan hipotesis
+
+Misalkan $f$ kontinu di $a$ serta terdiferensiasi pada suatu lingkungan berlubang di sekitar $a$. Jika
+
+```math
+\lim_{x\to a}f'(x)=L\in\mathbb R,
+```
+
+maka $f$ juga terdiferensiasi di $a$ dan $f'(a)=L$.
+
+Ini adalah teorema ekstensi turunan: *ekstensi* berasal dari Latin *extendere*, merentangkan. Kita tidak mendefinisikan turunan secara sembarang di titik yang hilang, melainkan membuktikan bahwa turunan yang sebenarnya ada dan memiliki nilai tertentu.
+
+Kontinuitas $f$ di pusat penting. Diferensiabilitas di semua titik lain tidak mengatakan apa-apa tentang nilai $f(a)$.
+
+##### Bukti epsilon–delta melalui MVT
+
+Pilih sembarang $h$ tak nol yang cukup kecil. Fungsi $f$ kontinu pada selang tertutup di antara $a$ dan $a+h$, dan terdiferensiasi pada bagian dalamnya: titik selain $a$ kontinu karena diferensiabel, dan $a$ kontinu menurut hipotesis.
+
+Teorema nilai rata-rata (*mean value theorem*, disingkat MVT) memberi $c_h$ di antara kedua ujung, secara ketat, sehingga
+
+```math
+\frac{f(a+h)-f(a)}h=f'(c_h).
+```
+
+Untuk setiap toleransi $\varepsilon\gt 0$, dari limit $f'$ ambil $\delta\gt 0$ sehingga
+
+```math
+0\lt |x-a|\lt \delta\Longrightarrow |f'(x)-L|\lt \varepsilon.
+```
+
+Perkecil radius bila perlu agar semua titik yang digunakan termasuk lingkungan diferensiabilitas. Jika $0\lt |h|\lt \delta$ maka $0\lt |c_h-a|\lt |h|\lt \delta$, sehingga
+
+```math
+\left|\frac{f(a+h)-f(a)}h-L\right|
+=|f'(c_h)-L|\lt \varepsilon.
+```
+
+Ini persis definisi turunan di $a$. Tidak perlu bahwa titik $c_h$ tunggal, dapat dipilih secara kontinu, atau mempunyai formula eksplisit.
+
+##### Contoh dan noncontoh
+
+1. Definisikan $f(x)=x^3\sin(2/x)$ untuk $x\ne0$ dan $f(0)=0$. Kontinuitas di nol mengikuti $|f(x)|\le|x|^3$. Pada $x\ne0$,
+
+```math
+f'(x)=3x^2\sin(2/x)-2x\cos(2/x).
+```
+
+Nilainya menuju nol. Jadi teorema memastikan $f'(0)=0$ serta $f'$ kontinu di nol.
+
+2. Definisikan $g(x)=4x+2$ untuk $x\ne0$ dan $g(0)=0$. Turunan pada semua titik selain nol adalah 4. Tetapi $g$ tidak kontinu di nol dan tidak terdiferensiasi di sana. Hipotesis pusat gagal.
+
+3. Definisikan $u(x)=x^2\cos(1/x)$ jika $x\ne0$ dan $u(0)=0$. Turunan di nol ada dan nol, sebab $|u(h)/h|\le|h|$. Turunan di luar nol adalah $2x\cos(1/x)+\sin(1/x)$, yang tidak mempunyai limit saat $x\to0$. Jadi diferensiabilitas tidak memaksa kontinuitas turunan; kebalikan teorema tidak berlaku.
+
+Ada versi satu sisi: jika $f$ kontinu di $a$ relatif terhadap sisi kanan dan terdiferensiasi di $(a,a+r)$, serta $f'(x)\to L$ saat $x\to a^+$, maka hasil bagi turunan dari kanan menuju $L$. Buktinya sama dengan MVT untuk $h\gt 0$. Versi kiri memakai $h\lt 0$. Jika limit turunan satu sisi adalah $+\infty$ atau $-\infty$, argumen MVT yang sama menunjukkan hasil bagi selisih satu sisi menuju tak hingga dengan tanda yang sama, bukan turunan hingga.
+
+##### Satu akibat yang penting
+
+Jika $f$ terdiferensiasi di seluruh lingkungan termasuk $a$, dan $f'$ memiliki dua limit satu sisi yang hingga, maka keduanya sama dengan $f'(a)$. Jadi $f'$ tidak mungkin mengalami diskontinuitas loncat dari satu nilai hingga ke nilai hingga yang lain, ataupun diskontinuitas yang hanya disebabkan nilai pusat salah.
+
+Bahkan jika kita mengizinkan limit satu sisi tak hingga, satu sisi yang menuju tak hingga akan memaksa hasil bagi selisih satu sisi ikut menuju tak hingga, bertentangan dengan diferensiabilitas hingga $f'(a)$. Karena itu jika $f'$ diskontinu di titik tetapi $f'(a)$ ada, dua limit satu sisi dalam arti luas tidak dapat keduanya ada.
+
+**Rujukan:** R4, Bab 11 hlm. 203 (Teorema 7), soal 61 hlm. 214; contoh osilasi juga mengembangkan Bab 9–10.
+
+#### 7.1 B.2 — Teorema Darboux
+
+Teorema Darboux dinamai dari matematikawan Gaston Darboux. Ia menyatakan sifat nilai antara bagi turunan, bahkan ketika fungsi turunan itu sendiri tidak kontinu.
+
+##### Tanda pada ujung minimum
+
+Jika $f$ kontinu pada $[a,b]$, memiliki turunan kanan hingga di $a$ dan minimum global di $a$, maka $f'_+(a)\ge0$. Untuk $h\gt 0$ kecil, $f(a+h)-f(a)\ge0$, sehingga pembagian dengan $h$ mempertahankan tanda; ambil limit.
+
+Jika minimum di $b$, dengan turunan kiri hingga, maka $f'_-(b)\le0$ karena hasil bagi dengan $h\lt 0$ membalik tanda.
+
+Sekarang jika $f'_+(a)\lt 0\lt f'_-(b)$, minimum global tidak mungkin di salah satu ujung. Teorema nilai ekstrem menjamin minimum dicapai di suatu titik interior, dan Fermat menyatakan turunannya nol. Kita memperoleh titik $c\in(a,b)$ dengan $f'(c)=0$.
+
+Jika tanda ujung berlawanan arah, gunakan maksimum atau terapkan hasil tadi pada $-f$.
+
+##### Pernyataan dan pembuktian
+
+Misalkan $f$ terdiferensiasi pada interval terbuka yang memuat $[a,b]$, dan $\lambda$ terletak secara ketat di antara $f'(a)$ dan $f'(b)$. Maka terdapat $c\in(a,b)$ dengan $f'(c)=\lambda$.
+
+Jika $f'(a)\lt \lambda\lt f'(b)$, definisikan $F(x)=f(x)-\lambda x$. Fungsi $F$ kontinu pada $[a,b]$ dan diferensiabel pada interior, dengan $F'(a)\lt 0\lt F'(b)$. Hasil sebelumnya menjamin $F'(c)=0$. Artinya $f'(c)-\lambda=0$.
+
+Jika $f'(a)\gt \lambda\gt f'(b)$, gunakan $-F$. Selesai.
+
+Tidak ada asumsi kontinuitas $f'$. Kita hanya memakai kontinuitas fungsi asal $f$ (sebagai akibat diferensiabilitas), teorema nilai ekstrem, dan syarat Fermat. Ini menunjukkan mengapa grafik fungsi turunan lebih terikat daripada grafik fungsi sembarang.
+
+##### Apa yang dibuktikan dan tidak dibuktikan
+
+Ambil fungsi bertangga $v(x)=-2$ untuk $x\lt 0$ dan $v(x)=3$ untuk $x\ge0$. Jika $v$ merupakan turunan suatu fungsi yang diferensiabel pada seluruh interval melintasi nol, maka Darboux mewajibkan $v$ mengambil nilai 0 di antara dua titik dengan nilai −2 dan 3. Tidak ada nilai demikian. Karena itu $v$ tidak mungkin menjadi turunan pada interval tersebut.
+
+Namun fungsi turunan bisa berosilasi. Contoh $u'$ pada bagian sebelumnya mendekati berbagai nilai di sekitar nol; Darboux menyatakan setiap nilai antara dua nilai aktual tetap harus tercapai di antara titik terkait.
+
+Darboux tidak menjamin monotonisitas, kontinuitas, ataupun bahwa solusi $f'(c)=\lambda$ tunggal. Fungsi $f(x)=x^4-x^2$ mempunyai turunan $4x^3-2x$ dengan beberapa akar; nilai nol muncul di tiga titik berbeda.
+
+##### Tanda turunan dan titik
+
+Jika $f'(a)\gt 0$ dan $f'$ kontinu di $a$, maka pada suatu interval terbuka sekitar $a$ semua turunan positif, sehingga MVT memberi fungsi meningkat ketat di interval itu.
+
+Akan tetapi $f'(a)\gt 0$ sendiri hanya menjamin kenaikan relatif terhadap pusat: hasil bagi selisih dekat $a$ positif. Jadi $f(a+h)\gt f(a)$ untuk $h\gt 0$ kecil dan $f(a+h)\lt f(a)$ untuk $h\lt 0$ kecil. Ini tidak menjamin setiap dua titik di lingkungan terurut sesuai fungsi.
+
+Contoh $F(x)=x/2+x^2\sin(1/x)$ untuk $x\ne0$ dan $F(0)=0$. Turunan di nol $1/2\gt 0$, tetapi untuk $x=1/(2\pi n)$, $F'(x)=-1/2$, dan untuk $x=1/((2n+1)\pi)$, $F'(x)=3/2$. Titik-titik kedua jenis mendekati nol. Tidak ada interval terbuka yang memuat nol pada mana fungsi meningkat ketat, sebab keberadaan turunan negatif pada suatu titik menentang kenaikan di interval itu.
+
+Kasus batas dengan suku linear $ax$ dapat diperiksa lebih tajam. Bila $a\gt 1$, 
+
+```math
+F_a'(x)=a+2x\sin(1/x)-\cos(1/x)
+\ge a-1-2|x|\gt 0
+```
+
+untuk $0\lt |x|\lt (a-1)/2$. Bersama $F_a'(0)=a\gt 0$, MVT memberi kenaikan pada lingkungan tersebut.
+
+Bila $a=1$, nilai tepat pada $x=1/(2\pi n)$ hanya nol, bukan penyangkal. Gunakan $y_n=2\pi n-1/(\pi n)$ sehingga $y_n=Y-2/Y$ dengan $Y=2\pi n\to\infty$. Pada $x_n=1/y_n$,
+
+```math
+\begin{aligned}
+F_1'(x_n)
+&=1-\cos(2/Y)-\frac{2\sin(2/Y)}{Y-2/Y}.
+\end{aligned}
+```
+
+Kalikan dengan $Y^2$. Dari limit trig $[1-\cos z]/z^2\to1/2$ dan $\sin z/z\to1$, suku pertama menuju 2 dan suku kedua menuju 4. Maka $Y^2F_1'(x_n)\to-2$, sehingga $F_1'(x_n)\lt 0$ untuk $n$ cukup besar. Jadi kasus $a=1$ masih gagal monoton di lingkungan nol. Metode ini merupakan penyangkalan eksplisit, bukan mengandalkan gambar.
+
+##### Nilai mutlak dan diferensiabilitas
+
+Satu akibat menarik: jika $f$ kontinu di $a$ dan $|f|$ terdiferensiasi di $a$, maka $f$ juga terdiferensiasi di $a$.
+
+Jika $f(a)\ne0$, kontinuitas menjaga tanda, jadi dekat $a$, fungsi $f$ sama dengan $|f|$ atau $-|f|$. Jika $f(a)=0$, fungsi $|f|$ mempunyai minimum di $a$, sehingga turunannya nol (Fermat). Ini berarti $|f(a+h)|/h\to0$. Maka
+
+```math
+\left|\frac{f(a+h)-f(a)}h\right|
+=\frac{|f(a+h)|}{|h|}\longrightarrow0.
+```
+
+Jadi $f'(a)=0$. Kontinuitas asal tidak boleh dibuang: fungsi bernilai 1 untuk rasional dan −1 untuk irasional mempunyai nilai mutlak konstan namun tidak kontinu maupun terdiferensiasi di titik mana pun.
+
+**Rujukan:** R4, Bab 11 soal 60–61 hlm. 214; soal 62, 67–69 hlm. 215–217 (nilai mutlak, perilaku lokal, osilasi).
+
+#### 7.1 B.3 — Teorema nilai rata-rata Cauchy
+
+Cauchy MVT dinamai dari Augustin-Louis Cauchy. Berbeda dari MVT biasa yang memakai selisih masukan sebagai pembagi, hasil ini memperbandingkan dua perubahan fungsi.
+
+##### Bentuk produk
+
+Jika $f,g$ kontinu pada $[a,b]$, terdiferensiasi pada $(a,b)$, dan $a\lt b$, maka ada $c\in(a,b)$ sehingga
+
+```math
+(f(b)-f(a))g'(c)=(g(b)-g(a))f'(c).
+```
+
+Bukti: definisikan
+
+```math
+H(x)=(g(b)-g(a))(f(x)-f(a))
+-(f(b)-f(a))(g(x)-g(a)).
+```
+
+Fungsi $H$ kontinu pada selang tertutup, terdiferensiasi di interior, dan $H(a)=H(b)=0$. Teorema Rolle memberi $H'(c)=0$ untuk suatu $c\in(a,b)$. Diferensiasi $H$ memberi persamaan yang diinginkan.
+
+Dengan $g(x)=x$, bentuk ini kembali menjadi MVT biasa.
+
+##### Bentuk rasio dan syarat pembagi
+
+Jika $g(b)-g(a)\ne0$ dan $g'(c)\ne0$ pada titik saksi, kita boleh membagi untuk memperoleh
+
+```math
+\frac{f(b)-f(a)}{g(b)-g(a)}
+=\frac{f'(c)}{g'(c)}.
+```
+
+Syarat yang mudah diperiksa adalah $g'(x)\ne0$ untuk semua $x\in(a,b)$. Ini menjamin $g(b)\ne g(a)$ lewat Rolle. Syarat yang lebih lemah juga cukup: $g(b)\ne g(a)$ dan $f',g'$ tidak pernah sama-sama nol pada titik yang sama. Jika pada saksi $c$ kita mempunyai $g'(c)=0$, bentuk produk memaksa $f'(c)=0$, bertentangan dengan syarat tambahan.
+
+Tanpa syarat, bentuk produk tetap berlaku tetapi bentuk rasio bisa tidak didefinisikan. Ambil $f(x)=x^3$ dan $g(x)=x^2$ pada $[-1,1]$. Selisih $g$ nol. Bentuk produk menuntut $2g'(c)=0$, sehingga $c=0$. Di titik itu $g'=0$, jadi tidak ada hak memakai bentuk rasio.
+
+Contoh sah: $f(x)=x^3$, $g(x)=x^2$ pada $[1,2]$. Selisih kedua fungsi 7 dan 3. Rasio turunan $3c^2/(2c)=3c/2$. Maka $c=14/9\in(1,2)$.
+
+##### Ketaksamaan dari rasio turunan
+
+Jika $g'(x)\gt 0$ dan $m\le f'(x)/g'(x)\le M$ pada seluruh interior, bentuk rasio menunjukkan
+
+```math
+m(g(b)-g(a))\le f(b)-f(a)\le M(g(b)-g(a)).
+```
+
+Karena $g'(x)\gt 0$, MVT memberi $g(b)-g(a)\gt 0$; pengalian tidak membalik tanda. Jika $g'\lt 0$, rasio tetap terikat tetapi saat dikalikan selisih $g$ negatif, arah pertidaksamaan berbalik.
+
+Contoh: untuk $f(x)=\sqrt{x}$, $g(x)=x$, pada $[9,10]$, turunan $f$ antara $1/(2\sqrt{10})$ dan $1/6$. Maka
+
+```math
+\frac{1}{2\sqrt{10}}\le\sqrt{10}-3\le\frac16.
+```
+
+Batas sederhana itu diperoleh tanpa menghitung desimal $\sqrt{10}$.
+
+Variasi lain: dengan $g'$ tidak nol di seluruh interior, terapkan Rolle pada $K(x)=(f(x)-f(a))(g(b)-g(x))$. Nilai $K$ di dua ujung nol. Di suatu $c$ interior,
+
+```math
+0=f'(c)(g(b)-g(c))-(f(c)-f(a))g'(c).
+```
+
+Karena $g'$ tidak nol, $g$ tidak dapat memiliki dua nilai yang sama pada dua titik berbeda (Rolle). Jadi $g(b)-g(c)\ne0$ dan $g'(c)\ne0$. Maka $f'(c)/g'(c)=(f(c)-f(a))/(g(b)-g(c))$. Ini bukan teorema yang sama dengan membagi MVT biasa untuk $f$ dan $g$ secara terpisah; titik saksi bersama diperoleh dari fungsi auxiliary.
+
+##### Wronskian dan rasio konstan
+
+Nama *Wronskian* berasal dari Józef Maria Hoene-Wroński. Untuk dua fungsi terdiferensiasi, gunakan konvensi
+
+```math
+W(f,g)=f g'-f'g.
+```
+
+Jika Wronskian identik nol pada suatu interval dan $g$ tidak nol di interval itu, aturan hasil bagi memberi
+
+```math
+(f/g)'=\frac{f'g-fg'}{g^2}=-W(f,g)/g^2=0.
+```
+
+Dari MVT, $f/g$ konstan pada interval. Jika $f(a)=0$ dan $g(a)\ne0$, kontinuitas $g$ memberi lingkungan di mana $g$ tidak nol; rasio tersebut nol di $a$ sehingga $f$ identik nol di lingkungan itu.
+
+Jika $g$ memiliki akar, kita tidak boleh membagi pada akarnya dan tidak dapat menyimpulkan satu konstanta global dari konstanta pada masing-masing komponen tanpa syarat tambahan. Sebagai contoh, $g(x)=x^2$ dan $f(x)=x^2$ untuk $x\ge0$, $f(x)=2x^2$ untuk $x\lt 0$ sama-sama diferensiabel dengan Wronskian nol, tetapi tidak ada konstanta tunggal $C$ yang memenuhi $f=Cg$ pada seluruh garis.
+
+**Rujukan:** R4, Bab 11 hlm. 204–205 (Teorema 8), soal 35 hlm. 210, 47–50 hlm. 212. MVT biasa dapat diterapkan pula setelah mengisi ujung menggunakan limit satu sisi hingga jika fungsi awal hanya didefinisikan di interior.
+
+#### 7.1 B.4 — Aturan L'Hôpital dan bentuk tak tentu
+
+Nama L'Hôpital merujuk pada Guillaume de l'Hôpital; aturan ini merupakan konsekuensi Cauchy MVT, bukan aturan diferensiasi hasil bagi.
+
+##### Bentuk nol dibagi nol
+
+Misalkan $f,g$ terdiferensiasi pada suatu lingkungan berlubang di sekitar $a$, dengan $g'(x)\ne0$ di sana. Jika
+
+```math
+\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0,\qquad
+\lim_{x\to a}\frac{f'(x)}{g'(x)}=L,
+```
+
+maka
+
+```math
+\lim_{x\to a}\frac{f(x)}{g(x)}=L.
+```
+
+Di sini $L$ boleh real hingga, $+\infty$, atau $-\infty$ (dengan definisi limit tak hingga yang sudah dipelajari). Jika $L$ tak hingga, kesimpulan adalah divergensi terarah, bukan keberadaan limit real hingga.
+
+**Bukti.** Isi atau sementara ganti nilai pusat menjadi $f(a)=g(a)=0$. Ini tidak mengubah limit berlubang dan menjamin kontinuitas kedua fungsi di pusat.
+
+Untuk $x\ne a$ cukup dekat, $g(x)\ne0$: jika $g(x)=g(a)=0$, Rolle akan memberi titik antara dengan $g'=0$, bertentangan dengan hipotesis.
+
+Cauchy MVT pada selang dengan ujung $a,x$ sekarang memberi $c_x$ di antara keduanya sehingga
+
+```math
+\frac{f(x)}{g(x)}
+=\frac{f'(c_x)}{g'(c_x)},\qquad
+0\lt |c_x-a|\lt |x-a|.
+```
+
+Jika limit rasio turunan adalah real $L$, bagi setiap epsilon ambil delta dari definisi limit rasio turunan. Setiap $x$ berjarak kurang dari delta menghasilkan $c_x$ juga berjarak kurang dari delta, sehingga galat rasio asal dari $L$ kurang dari epsilon.
+
+Jika limit rasio turunan adalah $+\infty$, untuk setiap batas $N\gt 0$ ambil delta yang membuat rasio turunan lebih besar dari $N$ di jendela berlubang. Rasio asal identik dengan salah satu nilai itu, jadi lebih besar dari $N$. Versi $-\infty$ menggunakan batas negatif. Argumen seluruh sisi atau hanya satu sisi identik dengan memilih selang yang sesuai.
+
+##### Contoh yang sah
+
+```math
+\lim_{x\to1}\frac{x^3-1}{x^2-1}
+=\lim_{x\to1}\frac{3x^2}{2x}=\frac32.
+```
+
+Kedua fungsi asal menuju nol, turunannya ada di jendela, $2x\ne0$ dekat 1, dan rasio turunannya mempunyai limit $3/2$.
+
+Formula dapat pula diperoleh lewat faktorisasi; aturan L'Hôpital bukan cara wajib.
+
+Untuk contoh trig, setelah turunan sinus dan kosinus telah dibuktikan di CI06,
+
+```math
+\lim_{x\to0}\frac{1-\cos(3x)}{x^2}
+=\lim_{x\to0}\frac{3\sin(3x)}{2x}
+=\lim_{x\to0}\frac{9\cos(3x)}2=\frac92.
+```
+
+Penerapan kedua sah karena rasio pertama kembali berbentuk $0/0$, penyebut turunannya 2 tidak nol, dan rasio kedua menuju nilai hingga. Jangan memakai aturan ini untuk *membuktikan* limit $\sin h/h$ yang sebelumnya dibutuhkan untuk memperoleh turunan sinus; itu penalaran sirkular.
+
+##### Kapan harus berhenti mendiferensiasi?
+
+Pertimbangkan
+
+```math
+\lim_{x\to2}\frac{x^3+x-10}{x^2-3x+2}.
+```
+
+Pembilang dan penyebut menuju nol. Setelah satu langkah,
+
+```math
+\frac{3x^2+1}{2x-3}\longrightarrow13.
+```
+
+Penyebut baru mendekati 1, maka hukum limit biasa sudah cukup. Jika seseorang mendiferensiasi lagi menjadi $6x/2$ dan menyatakan hasil 6, itu salah: bentuk $13/1$ bukan bentuk tak tentu.
+
+Selalu periksa kondisi setelah setiap langkah. Aturan L'Hôpital memperbandingkan **limit** dari dua rasio, bukan menyatakan dua rasio tersebut sama untuk semua $x$.
+
+Rumus ini berbeda dari aturan turunan hasil bagi. $(f/g)'=(f'g-fg')/g^2$ berlaku di kondisi diferensiabilitas; L'Hôpital tidak mencari $(f/g)'$.
+
+##### Limit di tak hingga untuk bentuk nol dibagi nol
+
+Untuk $x\to+\infty$, ganti $x=1/t$, dengan $t\to0^+$. Fungsi baru $F(t)=f(1/t)$ dan $G(t)=g(1/t)$ menuju nol. Aturan rantai memberi
+
+```math
+\frac{F'(t)}{G'(t)}
+=\frac{f'(1/t)(-1/t^2)}{g'(1/t)(-1/t^2)}
+=\frac{f'(1/t)}{g'(1/t)}.
+```
+
+Faktor pemantara tidak nol untuk $t\ne0$. Hipotesis ekor $g'\ne0$ menjamin $G'\ne0$ dekat nol. Jadi teori satu sisi menghasilkan aturan yang sama di $+\infty$. Untuk $x\to-\infty$, gunakan $t\to0^-$. Limit rasio turunan boleh hingga atau tak hingga sesuai bukti tadi.
+
+Contoh:
+
+```math
+\lim_{x\to+\infty}
+\frac{\sin(1/x)}{1/x}
+=\lim_{x\to+\infty}\frac{(-1/x^2)\cos(1/x)}{-1/x^2}=1.
+```
+
+Teorema memberi hasil setelah turunan sinus tersedia; limit yang sama lebih dahulu telah dibuktikan dengan geometri.
+
+##### Bentuk tak hingga dibagi tak hingga
+
+Asumsikan pada suatu ekor $x\to+\infty$ fungsi-fungsi terdiferensiasi, $g'$ tak nol, $g(x)\to+\infty$ atau $-\infty$, dan rasio turunan menuju $L$ (hingga atau tak hingga). Khususnya ini mencakup kasus ketika $f$ juga menuju tak hingga dengan tanda apa pun. Bahkan limit $f$ sendiri tidak dibutuhkan untuk bukti berikut.
+
+Pilih titik tetap $r$ cukup jauh di ekor agar rasio turunan mendekati $L$ untuk seluruh $x\gt r$. Untuk $x\gt r$, Cauchy MVT memberi
+
+```math
+A(x)=\frac{f(x)-f(r)}{g(x)-g(r)}
+=\frac{f'(c_x)}{g'(c_x)}
+```
+
+dengan $r\lt c_x\lt x$. Penyebut tidak nol oleh Rolle. Karena seluruh ekor melewati titik $r$, $A(x)$ memenuhi toleransi yang sama untuk setiap $x\gt r$.
+
+Tuliskan
+
+```math
+\frac{f(x)}{g(x)}
+=A(x)\left(1-\frac{g(r)}{g(x)}\right)+\frac{f(r)}{g(x)}.
+```
+
+Faktor dalam tanda kurung menuju 1, suku terakhir menuju nol. Jika $L$ hingga, untuk toleransi $\varepsilon$ pilih $r$ sehingga $|A(x)-L|\lt \varepsilon/4$ untuk $x\gt r$. Kemudian pilih $x$ cukup besar agar faktor pertama mendekati 1 (dengan nilai mutlak di bawah 2), galat faktor dari 1 kurang dari $\varepsilon/[4(|L|+1)]$, dan suku terakhir bernilai mutlak kurang dari $\varepsilon/4$. Ketaksamaan segitiga menjamin galat rasio asal dari $L$ kurang dari epsilon.
+
+Jika $L=+\infty$, untuk sembarang batas $N\gt 0$ pilih $r$ sehingga $A(x)\gt 2(N+1)$. Untuk $x$ cukup besar, faktor pertama lebih besar dari $1/2$ dan suku terakhir bernilai mutlak kurang dari 1. Maka rasio asal lebih besar dari $N$. Untuk $-\infty$, pakai rasio turunan lebih kecil dari $-2(N+1)$ dan faktor positif yang sama.
+
+Untuk $x\to-\infty$ lakukan refleksi $x=-t$. Untuk titik hingga dari kanan atau kiri dengan $g\to\pm\infty$, pilih $r$ tetap di sisi yang sama cukup dekat dengan pusat, lalu ambil $x$ di antara $r$ dan pusat. Titik saksi Cauchy terletak di lingkungan yang sama, dan persamaan aljabar tetap berlaku. Untuk limit dua sisi terapkan masing-masing sisi lalu cocokkan hasil. Dengan demikian seluruh kombinasi tanda tak hingga pada pembilang maupun penyebut ditangani oleh argumen yang sama.
+
+Contoh:
+
+```math
+\lim_{x\to+\infty}\frac{x^2+2x}{3x^2-7}
+=\lim_{x\to+\infty}\frac{2x+2}{6x}=\frac13.
+```
+
+Kondisi ekor terpenuhi; setelah pembagian turunan, hukum limit biasa memberikan hasil.
+
+##### Bentuk lain harus diubah terlebih dahulu
+
+Bentuk $0\cdot\infty$ dan $\infty-\infty$ tidak langsung masuk hipotesis.
+
+Misalnya untuk $x\gt 0$, $x\to0^+$, fungsi logaritma yang telah dipelajari memberi $x\ln x=\ln x/(1/x)$. Penyebut menuju $+\infty$, pembilang menuju $-\infty$, turunan rasio adalah $(1/x)/(-1/x^2)=-x\to0$. Jadi limitnya nol.
+
+Untuk $\sqrt{x^2+5x}-x$ saat $x\to+\infty$, kedua suku menuju tak hingga. Pasangan sekawan lebih sederhana:
+
+```math
+\sqrt{x^2+5x}-x
+=\frac{5x}{\sqrt{x^2+5x}+x}
+=\frac{5}{\sqrt{1+5/x}+1}\longrightarrow\frac52
+```
+
+pada ekor $x\gt 0$. Tidak perlu L'Hôpital.
+
+Untuk bentuk pangkat tak tentu $u(x)^{v(x)}$ dengan $u(x)\gt 0$, ubah menjadi $\exp(v(x)\ln u(x))$. Jika eksponen memiliki limit hingga, kontinuitas eksponensial memberikan hasil; variannya di tak hingga memakai limit eksponensial yang sudah diketahui. Contohnya $(1+2/x)^x$ menuju $e^2$ saat $x\to+\infty$: pangkat log sama dengan $\ln(1+2/x)/(1/x)$ dan rasio turunan memberi $2/(1+2/x)\to2$.
+
+##### Hasil rasio bisa ada walau rasio turunan tidak
+
+Ambil $f(x)=x^2\sin(1/x)$ untuk $x\ne0$ dan $f(0)=0$, $g(x)=x$. Rasio asal $x\sin(1/x)$ menuju nol. Rasio turunannya $2x\sin(1/x)-\cos(1/x)$ tidak mempunyai limit.
+
+Jadi L'Hôpital adalah teorema dengan syarat cukup, bukan cara untuk membuktikan bahwa limit tidak ada jika rasio turunan tidak berlimit. Bila cara ini gagal, kembali ke aljabar, teorema apit, atau definisi limit.
+
+##### Menghitung turunan lewat limit rasio
+
+Misalkan $g(0)=g'(0)=0$ dan $g''(0)$ ada. Definisikan $F(x)=g(x)/x$ untuk $x\ne0$ dan $F(0)=0$. Kita ingin $F'(0)$:
+
+```math
+F'(0)=\lim_{h\to0}\frac{g(h)}{h^2}.
+```
+
+Karena $g$ kontinu di 0 dan $2h\ne0$ untuk $h\ne0$, L'Hôpital pada bentuk $0/0$ memberi
+
+```math
+\lim_{h\to0}\frac{g(h)}{h^2}
+=\lim_{h\to0}\frac{g'(h)}{2h}
+=\frac{g''(0)}2.
+```
+
+Limit kanan ada menurut definisi turunan $g'$ di nol. Jadi $F'(0)$ ada dengan nilai setengah dari $g''(0)$. Tidak harus mengandaikan $g''$ kontinu di sekitar nol.
+
+##### Panduan pemilihan metode
+
+1. Tentukan domain dan arah limit.
+2. Cek apakah limit tiap fungsi dan bentuk aljabarnya diketahui.
+3. Bila penyebut mendekati bukan nol, langsung pakai hukum hasil bagi.
+4. Bila bentuk $0/0$ atau $\infty/\infty$, cek faktorisasi atau sekawan; bila memilih L'Hôpital, pastikan diferensiabilitas lokal dan penyebut turunan tidak nol.
+5. Setelah setiap langkah, periksa bentuk tak tentu lagi sebelum mengulang.
+6. Jika rasio turunan gagal, jangan menyimpulkan limit asal gagal.
+7. Hindari penggunaan turunan yang sebelumnya diturunkan dari limit yang sedang Anda coba buktikan.
+
+**Rujukan:** R4, Bab 11 hlm. 204–205, 212–214 (soal 51–57); Bab 11 Teorema 7 juga merupakan kasus khusus dengan penyebut $x-a$. Kasus tak hingga dan satu sisi di atas dibuktikan melalui substitusi serta perbandingan diferensial yang sah.
+
+
+#### Latihan bertingkat
+
+
+##### A — Ekstensi dan Darboux
+
+1. Fungsi $f(x)=x^4\cos(3/x)$ untuk $x\ne0$ dan $f(0)=0$. Gunakan teorema ekstensi untuk menemukan $f'(0)$.
+2. Jika $f$ kontinu di 4, terdiferensiasi dekat 4 selain pusat, dan $f'(x)\to -7$, apa kesimpulan? Jelaskan syarat.
+3. Berikan kontra-contoh untuk membuktikan kontinuitas di pusat tidak boleh dibuang.
+4. Jika turunan kiri dan kanan pada lingkungan berlubang mendekati 1 dan 3, serta $f$ kontinu di pusat, apakah $f$ terdiferensiasi di pusat?
+5. Jika $f$ terdiferensiasi di semua titik interval dan $f'$ memiliki limit satu sisi hingga di $a$, berapa nilai limit tersebut?
+6. Fungsi terdiferensiasi pada interval yang memuat $[-2,4]$, $f'(-2)=-5$ dan $f'(4)=9$. Apa yang dijamin untuk nilai 7?
+7. Bisakah fungsi bernilai 4 untuk $x\le1$, dan −1 untuk $x\gt 1$, menjadi turunan suatu fungsi terdiferensiasi pada $\mathbb R$?
+8. Jika $f$ terdiferensiasi di $a$ dan $f'(a)=2$, tetapi tidak diketahui kontinuitas $f'$, jaminan tanda apa yang tetap berlaku?
+9. Jika $f$ kontinu di 1, $f(1)=0$ dan turunan $|f|$ ada di 1, tentukan $f'(1)$.
+
+##### B — Cauchy MVT dan Wronskian
+
+10. Gunakan Cauchy MVT untuk $f(x)=x^4$, $g(x)=x^2$ pada $[1,3]$. Temukan satu saksi.
+11. Jelaskan mengapa bentuk rasio Cauchy MVT tidak tersedia untuk $f=x$, $g=x^2$ pada $[-2,2]$.
+12. Jika $g'(x)\lt 0$ dan $2\le f'/g'\le6$ pada interior, berikan bentuk ketaksamaan untuk $f(b)-f(a)$.
+13. Gunakan MVT untuk membatasi $\sqrt{17}-4$ antara dua bilangan sederhana.
+14. Jika $W(f,g)=0$ pada $(1,4)$ dan $g$ tidak nol di sana, $f(2)=6$, $g(2)=3$, tentukan $f$ dalam $g$.
+
+##### C — L'Hôpital dan bentuk tak tentu
+
+15. Hitung $\lim_{x\to3}(x^2-9)/(x^3-27)$ dengan aturan yang sah.
+16. Hitung $\lim_{x\to0}(1-\cos(4x))/x^2$.
+17. Hitung $\lim_{x\to1}(x^4-1)/(x^2-3x+2)$ dan jelaskan kenapa tidak boleh mendiferensiasi dua kali.
+18. Hitung $\lim_{x\to0^+}x^2\ln x$ dengan mengubah bentuk.
+19. Hitung $\lim_{x\to+\infty}(5x^3-x)/(2x^3+4)$.
+20. Hitung $\lim_{x\to-\infty}(x^2-7)/(3x^2+x)$.
+21. Hitung $\lim_{x\to0^+}(x/x^3)$ dan jelaskan versi L'Hôpital yang berlaku.
+22. Hitung $\lim_{x\to0^-}(\sin x/x^2)$.
+23. Hitung $\lim_{x\to+\infty}(1+5/x)^x$.
+24. Diketahui $g(0)=g'(0)=0$ dan $g''(0)=12$. Isi $F(0)=0$, $F(x)=g(x)/x$ untuk $x\ne0$. Cari $F'(0)$.
+25. Beri contoh limit rasio asal ada walau rasio turunan tidak berlimit.
+
+#### Kunci dan pembahasan
+
+1. Kontinuitas karena galat $\le |x|^4$. Turunan luar $4x^3\cos(3/x)+3x^2\sin(3/x)\to0$. Jadi $f'(0)=0$.
+
+2. MVT pada selang antara 4 dan $4+h$ memberi hasil bagi selisih sama dengan $f'(c_h)$, dengan $c_h\to4$. Maka $f'(4)=-7$.
+
+3. $f(x)=2x+7$ saat $x\ne0$, $f(0)=1$. Turunan luar 2 tetapi fungsi tidak kontinu, sehingga tidak terdiferensiasi di pusat.
+
+4. Tidak. Versi satu sisi ekstensi menjamin turunan kiri 1 dan kanan 3; keduanya tidak sama.
+
+5. Harus $f'(a)$, dari versi satu sisi MVT dan kesamaan turunan kiri/kanan dengan turunan biasa.
+
+6. Ada $c\in(-2,4)$ dengan $f'(c)=7$ oleh Darboux; bukan jaminan ketunggalan.
+
+7. Tidak; Darboux pada interval yang melintasi 1 menuntut nilai antara, misalnya 0, padahal tidak ada.
+
+8. Hasil bagi selisih dekat pusat positif. Maka untuk $h\gt 0$ kecil, $f(a+h)\gt f(a)$, dan untuk $h\lt 0$ kecil, $f(a+h)\lt f(a)$. Tidak otomatis monoton di seluruh lingkungan.
+
+9. Minimum $|f|$ di 1 memberi turunannya nol. Galat hasil bagi $f$ sama mutlak dengan galat hasil bagi $|f|$, jadi $f'(1)=0$.
+
+10. Selisih 80 dan 8, rasio 10. Rasio turunan $4c^3/(2c)=2c^2$, sehingga $c=\sqrt5$ di (1,3).
+
+11. Selisih $g=0$, bentuk produk menghasilkan $4g'(c)=0$ sehingga $c=0$; rasio turunan di sana juga tidak terdefinisi.
+
+12. Karena $\Delta g\lt 0$, pengalian membalik tanda: $6\Delta g\le\Delta f\le2\Delta g$.
+
+13. Pada $[16,17]$ turunan akar antara $1/(2\sqrt{17})$ dan $1/8$, jadi $1/(2\sqrt{17})\le\sqrt{17}-4\le1/8$. Bahkan $1/(2\sqrt{17})\gt 1/10$ karena $\sqrt{17}\lt 5$.
+
+14. Rasio $f/g$ punya turunan nol dan konstan. Di 2 bernilai 2; jadi $f=2g$.
+
+15. Bentuk $0/0$, penyebut turunan $3x^2\ne0$ dekat 3. Rasio turunan $2x/(3x^2)$ menuju $2/9$.
+
+16. Bentuk awal dan setelah satu langkah keduanya $0/0$. Rasio kedua $16\cos(4x)/2$ menuju 8.
+
+17. Rasio pertama $4x^3/(2x-3)\to-4$. Bentuk tidak lagi tak tentu.
+
+18. Tulis $\ln x/(1/x^2)$, pembilang menuju −∞, penyebut +∞. Rasio turunan $(1/x)/(-2/x^3)=-x^2/2\to0$.
+
+19. Bentuk ∞/∞. Rasio turunan $(15x^2-1)/(6x^2)\to5/2$.
+
+20. Bentuk ∞/∞ walau variabel menuju −∞. Rasio $2x/(6x+1)\to1/3$.
+
+21. Bentuk $0/0$, rasio turunan $1/(3x^2)\to+\infty$. Jadi limit asal $+\infty$, bukan limit real hingga.
+
+22. Bentuk $0/0$, penyebut turunan $2x\ne0$ di sisi kiri. Rasio $\cos x/(2x)\to-\infty$, sehingga limit $-\infty$.
+
+23. Logarithm pangkat $\ln(1+5/x)/(1/x)$ berbentuk $0/0$; rasio turunan $5/(1+5/x)\to5$. Kontinuitas exp memberi $e^5$.
+
+24. Hasil bagi selisih $g(h)/h^2$. L'Hôpital memberi limit $g'(h)/(2h)=g''(0)/2=6$.
+
+25. $f(x)=x^2\cos(1/x)$ dan $g(x)=x$ dekat nol; rasio asal $x\cos(1/x)\to0$, rasio turunan $2x\cos(1/x)+\sin(1/x)$ tidak berlimit.
+
+
+#### Catatan sumber
+
+- R4, Michael Spivak, *Calculus*, edisi keempat, Bab 11 hlm. 188–218; bagian ini terutama Teorema 7–9, hlm. 203–205, soal 35, 47–61, hlm. 210, 212–214, serta soal 62 dan 67–69 hlm. 215–217. Formulasi locator mengacu pada halaman cetak, bukan nomor PDF.
+- Semua pembuktian, contoh angka dan latihan ditulis ulang secara orisinal. Pokok teorema ekstrem dan sketsa sudah berada pada bagian awal Bab 7; konveksitas dan evaluasi integratif disusul bagian D.
+
+### Bab 7.1 C — Konveksitas, kekonkavan, infleksi dan evaluasi
+
+Kenaikan atau penurunan memberitahu arah perubahan nilai fungsi. Namun dua fungsi yang sama-sama naik dapat memiliki bentuk sangat berbeda: satu semakin curam, satu semakin landai. Konveksitas menyediakan bahasa dan teorema untuk membedakan perilaku tersebut.
+
+#### 7.1 C.1 — Sekan, penyangga tangen dan konveksitas
+
+##### Definisi dan konvensi
+
+Kata *convex* berasal dari Latin *convexus*, melengkung ke luar. Kata *concave* berasal dari *concavus*, cekung atau berongga. Arah kelengkungan grafik bisa membingungkan bila hanya melihat kata sehari-hari. Karena itu kita memakai definisi pertidaksamaan.
+
+Misalkan $I$ interval real dan $f:I\to\mathbb R$. Fungsi $f$ **konveks (lemah)** jika untuk setiap $x,y\in I$ serta $0\le t\le1$,
+
+```math
+f((1-t)x+ty)\le(1-t)f(x)+tf(y).
+```
+
+Ruas kanan adalah ketinggian sekan yang menghubungkan dua titik grafik pada absis $(1-t)x+ty$. Grafik fungsi tidak berada di atas sekan itu.
+
+Fungsi **konveks ketat** (*strictly convex*) bila pertidaksamaan tersebut ketat untuk $x\ne y$ dan $0\lt t\lt 1$. Syarat nilai berbeda diperlukan karena bila $x=y$, kedua ruas selalu sama.
+
+Spivak memakai istilah *convex* untuk konveks ketat dan menyebut konveks lemah terpisah dalam soal 11 Lampiran. Di Math-Machine kita menggunakan konvensi yang banyak dipakai saat ini: kata konveks tanpa tambahan berarti lemah; kata ketat berarti versi pertidaksamaan ketat. Ini merupakan pilihan terminologi, bukan perbedaan hasil matematis.
+
+Untuk $f(x)=x^2$,
+
+```math
+(1-t)x^2+ty^2-((1-t)x+ty)^2
+=t(1-t)(x-y)^2.
+```
+
+Selisih positif jika $x\ne y$ dan $0\lt t\lt 1$, sehingga $x^2$ konveks ketat. Fungsi affine $f(x)=mx+c$ selalu memiliki kesamaan, jadi konveks lemah tetapi bukan konveks ketat jika interval memuat dua titik berbeda.
+
+##### Kemiringan tiga sekan
+
+Untuk $a\lt b\lt c$ dalam interval, definisikan $s(a,b)=(f(b)-f(a))/(b-a)$.
+
+Pernyataan konveks ekuivalen dengan
+
+```math
+s(a,b)\le s(a,c)\le s(b,c).
+```
+
+Buktinya: gunakan $b=(1-t)a+tc$ dengan $t=(b-a)/(c-a)$. Definisi memberi
+
+```math
+f(b)\le\frac{c-b}{c-a}f(a)+\frac{b-a}{c-a}f(c).
+```
+
+Kurangi $f(a)$ dan bagi dengan $b-a\gt 0$ untuk memperoleh $s(a,b)\le s(a,c)$. Pada sisi lain, pindahkan $f(b)$ dan bagi dengan $c-b\gt 0$ untuk memperoleh $s(a,c)\le s(b,c)$.
+
+Sebaliknya, jika kemiringan tiga sekan memenuhi urutan tersebut, ketaksamaan pertama dapat diubah kembali menjadi sekan berada di atas atau pada grafik, yaitu definisi untuk $a,b,c$. Kasus ujung atau titik sama langsung.
+
+Konveks ketat setara dengan versi ketat kedua pertidaksamaan untuk setiap tiga titik berbeda.
+
+Konsekuensinya: jika $f(a)\lt f(b)$ untuk $a\lt b$, maka fungsi naik ketat di kanan $b$. Sebab $s(a,b)\gt 0$ membatasi kemiringan bagi sekan-sekan selanjutnya dari bawah. Jika $f(a)\gt f(b)$, fungsi turun ketat di kiri $a$. Tidak mungkin fungsi konveks memiliki puncak interior yang terisolasi dan turun di kedua sisi.
+
+Pada kasus konveks ketat, fungsi dapat meningkat pada seluruh interval, menurun pada seluruh interval, atau mempunyai lembah dengan bagian menurun lalu meningkat (bila titik peralihan ada di domain). Untuk konveks lemah, bagian minimum dapat berupa interval datar. Urutan kemiringan sekan memberi ini tanpa harus mengandaikan turunan. Jika ada tiga titik yang membentuk pola nilai naik lalu turun, sekan kedua negatif padahal sekan pertama positif, bertentangan dengan urutan. Lebih umum, jika ada sebuah plateau setelah kenaikan, sekan bernilai nol juga bertentangan dengan kemiringan sebelumnya positif. Argumen serupa untuk bagian kiri.
+
+##### Hubungan dengan turunan pertama
+
+Jika $f$ terdiferensiasi pada interval terbuka, konveksitas mengakibatkan $f'$ tidak menurun.
+
+Ambil $a\lt b$. Untuk $h\gt 0$ cukup kecil dengan $a+h\lt b$, urutan sekan memberi $s(a,a+h)\le s(a,b)$. Ambil limit $h\to0^+$, sehingga $f'(a)\le s(a,b)$.
+
+Untuk $k\gt 0$ kecil, urutan sekan memberi $s(a,b)\le s(b-k,b)$. Ambil limit $k\to0^+$; maka $s(a,b)\le f'(b)$.
+
+```math
+f'(a)\le s(a,b)\le f'(b).
+```
+
+Jadi $f'$ tidak menurun.
+
+Sebaliknya, jika $f'$ tidak menurun, untuk $a\lt b\lt c$ gunakan MVT pada $[a,b]$ dan $[b,c]$. Ada $u\in(a,b),v\in(b,c)$ dengan $s(a,b)=f'(u)$, $s(b,c)=f'(v)$. Karena $u\lt v$, $s(a,b)\le s(b,c)$. Mengingat $s(a,c)$ adalah rata-rata berbobot positif dari dua kemiringan tersebut, diperoleh urutan sekan yang diperlukan. Jadi $f$ konveks.
+
+Untuk versi ketat:
+
+- Jika $f'$ meningkat ketat, langkah MVT memberi kemiringan berurutan secara ketat sehingga $f$ konveks ketat.
+- Jika $f$ konveks ketat, $f'$ tidak menurun. Jika $f'(a)=f'(b)$ untuk $a\lt b$, turunan harus konstan pada $[a,b]$. MVT membuat $f$ affine pada interval itu, bertentangan dengan pertidaksamaan ketat. Jadi $f'$ meningkat ketat.
+
+Kita tidak memerlukan kontinuitas $f'$ sebagai asumsi. Bahkan ketika $f'$ tidak ditetapkan kontinu di awal, turunan monoton yang benar-benar merupakan turunan mempunyai sifat Darboux, sehingga tidak dapat meloncat. Pada interval terbuka, $f'$ dari fungsi konveks diferensiabel ternyata kontinu: fungsi monoton memiliki limit satu sisi hingga di setiap titik interior (dibatasi oleh nilai titik tetangga), dan Darboux memaksa keduanya sama dengan nilai pusat.
+
+##### Tangen sebagai garis penyangga
+
+*Supporting line* atau garis penyangga adalah garis yang menyentuh grafik dan seluruh grafik berada pada satu sisi yang sesuai.
+
+Untuk fungsi konveks terdiferensiasi pada interval, berlaku
+
+```math
+f(x)\ge f(a)+f'(a)(x-a).
+```
+
+Jika $x\gt a$, ini berasal dari $s(a,x)\ge f'(a)$ setelah mengalikan dengan $x-a\gt 0$. Jika $x\lt a$, gunakan $s(x,a)\le f'(a)$ dan susun ulang. Grafik berada di atas atau pada tangennya.
+
+Jika konveks ketat, ketaksamaan ketat untuk $x\ne a$: MVT menghasilkan titik perantara dan turunan yang meningkat ketat. Sebaliknya, jika untuk setiap $a$ tangennya merupakan penyangga di bawah, ambil $a\lt b$ dan gunakan tangen pada kedua ujung. Diperoleh $f'(a)\le s(a,b)\le f'(b)$. Jadi turunan tidak menurun dan fungsi konveks. Jika kedua penyangga ketat pada titik lain, $f'(a)\lt f'(b)$, sehingga konveks ketat.
+
+Pada $f(x)=x^2$ di $a=2$, tangen $y=4+4(x-2)$. Selisih $x^2-(4x-4)=(x-2)^2\ge0$. Ini verifikasi langsung sifat penyangga.
+
+Tangen tunggal tidak harus mendukung fungsi yang tidak konveks. Untuk $f(x)=x^3$ di nol, tangen $y=0$ melewati grafik dan tidak berada di satu sisi.
+
+##### Relasi dengan turunan kedua
+
+Jika $f$ mempunyai turunan kedua pada interval dan $f''\ge0$, MVT pada $f'$ memastikan bahwa $f'$ tidak menurun, maka $f$ konveks. Jika $f''\gt 0$ di seluruh interval, $f'$ meningkat ketat sehingga fungsi konveks ketat.
+
+Konveks ketat **tidak memerlukan** $f''\gt 0$ di setiap titik. Contoh $x^4$ konveks ketat karena $f'(x)=4x^3$ meningkat ketat, tetapi $f''(0)=0$.
+
+Untuk fungsi dua kali terdiferensiasi yang konveks, $f'$ tidak menurun sehingga hasil bagi selisihnya tidak negatif (dari kedua sisi). Jika limitnya ada, $f''\ge0$. Jadi pada tingkat lemah kedua kondisi ekivalen apabila turunan kedua ada pada seluruh interval.
+
+##### Fungsi konveks lemah tanpa segmen lurus
+
+Jika fungsi konveks lemah tidak konveks ketat, ada $a\lt b\lt c$ dengan tepat kesamaan pada sekan dari $a$ ke $c$ di titik $b$. Maka $s(a,b)=s(b,c)=m$.
+
+Untuk $d\in(a,b)$, urutan sekan memberi $s(a,d)\le s(d,b)\le s(b,c)=m$. Karena rata-rata berbobot dari $s(a,d)$ dan $s(d,b)$ sama dengan $s(a,b)=m$, kedua kemiringan harus sama dengan $m$. Jadi $f$ affine pada $[a,b]$. Argumen bagi $d\in(b,c)$ sama, dengan kemiringan minimal $m$. Fungsi affine pada seluruh $[a,c]$.
+
+Sebaliknya, jika grafik memuat segmen lurus pada interval nontrivial, pertidaksamaan ketat gagal di sana. Jadi konveks lemah adalah konveks ketat tepat ketika tidak ada segmen affine nontrivial di grafik.
+
+**Rujukan:** R4, Bab 11 Lampiran hlm. 219–224, soal 3 dan 5 hlm. 227, soal 11 hlm. 228. R3 Bab X–XI hlm. 103–131 menyediakan intuisi kemiringan grafis dan extrema tetapi bukan pengganti definisi dan bukti Lampiran.
+
+#### 7.1 C.2 — Kekonkavan, infleksi dan sifat global tangen
+
+##### Kekonkavan
+
+Fungsi $f$ **konkaf** (*concave*) jika $-f$ konveks. Definisi sekan dibalik:
+
+```math
+f((1-t)x+ty)\ge(1-t)f(x)+tf(y).
+```
+
+Pada fungsi konkaf terdiferensiasi, turunan tidak meningkat; tangen berada di atas atau pada grafik. Semua pembuktian konveks dapat ditransfer melalui penggantian $f$ dengan $-f$. Jika $f''\le0$ pada seluruh interval, fungsi konkaf; jika $f''\lt 0$, kekonkavan ketat.
+
+Fungsi affine sekaligus konveks dan konkaf lemah. Tidak perlu memaksa satu label eksklusif pada bagian garis lurus.
+
+##### Infleksi dan dua konvensi
+
+Kata *infleksi* berasal dari Latin *inflectere*, membengkokkan atau melengkungkan. Dalam pengertian grafik modern, titik infleksi pada titik interior kontinu adalah tempat konveksitas berubah menjadi kekonkavan atau sebaliknya di kedua sisi.
+
+Dalam Lampiran Spivak, definisi memakai perilaku garis tangen yang menyeberangi grafik pada titik kontak. Untuk fungsi dengan tangen pada titik itu dan konveksitas ketat di satu sisi serta kekonkavan ketat di sisi lain, kedua ciri tersebut konsisten.
+
+Pada wilayah fungsi yang berosilasi tanpa pola kelengkungan yang tetap, garis tangen dapat menyeberangi grafik tanpa memastikan ada satu interval konveks dan satu interval konkaf di dua sisinya. Karena itu kita akan menyebut konvensi yang dipakai saat diperlukan.
+
+Contoh jelas: $f(x)=x^3$, $f''(x)=6x$ negatif untuk $x\lt 0$ dan positif untuk $x\gt 0$. Fungsi konkaf di kiri dan konveks di kanan, tangen di nol adalah sumbu horizontal yang menyeberangi grafik.
+
+Contoh pembeda: $f(x)=x^4$. Turunan kedua di nol nol, tetapi positif di kedua sisi. Grafik tetap konveks dan tangen tidak menyeberang. Jadi persamaan $f''(a)=0$ saja bukan bukti infleksi.
+
+Turunan kedua tidak harus ada di titik infleksi. Ambil $f(x)=x|x|$. Untuk $x\gt 0$, $f=x^2$ sehingga $f''=2$; untuk $x\lt 0$, $f=-x^2$ sehingga $f''=-2$. Turunan di nol ada dan nol, namun turunan kedua tidak ada. Grafik berubah dari konkaf ke konveks.
+
+##### Sketsa dengan dua orde turunan
+
+Analisis $f(x)=1/(1+2x^2)$.
+
+Domain seluruh garis, fungsi genap, selalu positif, dan menuju nol saat $|x|\to\infty$. Turunan
+
+```math
+f'(x)=-\frac{4x}{(1+2x^2)^2}
+```
+
+positif pada $x\lt 0$, nol di 0, dan negatif pada $x\gt 0$. Jadi fungsi meningkat sampai maksimum global 1 di nol, lalu menurun menuju nol.
+
+Turunan kedua
+
+```math
+f''(x)=\frac{4(6x^2-1)}{(1+2x^2)^3}.
+```
+
+Penyebut positif. Pembilang nol di $x=\pm1/\sqrt6$. Ia positif di luar interval antara kedua akar, dan negatif di dalam.
+
+Maka grafik konveks pada $(-\infty,-1/\sqrt6)$ dan $(1/\sqrt6,\infty)$, konkaf pada $(-1/\sqrt6,1/\sqrt6)$, dan mempunyai dua titik infleksi pada $(\pm1/\sqrt6,3/4)$. Tangen menyeberang di titik-titik tersebut.
+
+Fakta bahwa fungsi menuju nol tidak berarti nol dicapai. Dengan $f(x)\gt 0$ untuk semua $x$, infimum global adalah nol tetapi tidak ada minimum global. Perhatikan perbedaan antara arah grafik, kelengkungan, nilai batas dan pencapaian ekstrem.
+
+##### Teorema tangen berpotongan tunggal
+
+Jika $f$ terdiferensiasi pada interval terbuka $I$, dan setiap garis tangen hanya berpotongan dengan grafik di titik kontaknya, maka fungsi itu konveks ketat atau konkaf ketat pada seluruh interval.
+
+Buktinya terdiri dari dua langkah.
+
+**Pertama:** tidak ada garis lurus yang memuat tiga titik berbeda pada grafik. Andaikan $a\lt b\lt c$ demikian, sehingga $s(a,b)=s(a,c)$. Definisikan $u(x)=(f(x)-f(a))/(x-a)$ pada $[b,c]$. Fungsi $u$ kontinu dan terdiferensiasi di interior karena penyebut tidak nol.
+
+Rolle dengan $u(b)=u(c)$ memberi $u'(r)=0$ untuk suatu $r\in(b,c)$. Aturan hasil bagi memberi $f'(r)=(f(r)-f(a))/(r-a)$, artinya tangen di $r$ melewati titik $(a,f(a))$. Ini adalah kontak kedua yang dilarang. Kontradiksi.
+
+**Kedua:** definisikan ukuran tanda tiga titik $D(a,b,c)=s(a,b)-s(a,c)$. Karena tidak ada tiga titik segaris, $D$ tidak pernah nol untuk $a\lt b\lt c$ di dalam $I$.
+
+Ambil dua tripel terurut $(a_0,b_0,c_0)$ dan $(a_1,b_1,c_1)$. Hubungkan dengan koordinat interpolasi:
+
+```math
+a_t=(1-t)a_0+ta_1,\quad
+b_t=(1-t)b_0+tb_1,\quad
+c_t=(1-t)c_0+tc_1
+\quad(0\le t\le1).
+```
+
+Karena semua titik berada dalam interval dan selisihnya merupakan rata-rata berbobot dari selisih positif, $a_t\lt b_t\lt c_t$ untuk seluruh $t$. Kontinuitas $f$ membuat fungsi $t\mapsto D(a_t,b_t,c_t)$ kontinu (penyebutnya tidak nol). Jika tanda $D$ berbeda pada dua tripel, teorema nilai antara memaksa nol di tengah, mustahil.
+
+Maka semua tripel memiliki tanda yang sama. Jika $D\lt 0$, kita memperoleh urutan sekan konveks ketat. Jika $D\gt 0$, urutan konkaf ketat. Jadi fungsi harus termasuk salah satu jenis itu di seluruh interval.
+
+Ini hasil yang lebih kuat daripada klaim bahwa tangen fungsi konveks ketat hanya menyentuh sekali. Hipotesis harus berlaku untuk **setiap** tangen, bukan hanya pada satu titik.
+
+##### Aplikasi lain: perubahan kurvatur pada fungsi positif menurun
+
+Misalkan $f$ dua kali terdiferensiasi pada $[0,\infty)$ (turunan sisi kanan pada ujung), $f(x)\gt 0$, $f$ menurun ketat, dan $f'(0)=0$. Kita buktikan ada $c\gt 0$ dengan $f''(c)=0$.
+
+Karena $f$ menurun ketat, MVT memberi suatu $u\gt 0$ dengan $f'(u)\lt 0$. Andaikan $f'(x)\le f'(u)\lt 0$ untuk seluruh $x\gt u$. MVT pada $[u,x]$ kemudian memberi $f(x)\le f(u)+f'(u)(x-u)$, yang menjadi negatif untuk $x$ besar. Ini bertentangan dengan $f\gt 0$.
+
+Jadi ada $v\gt u$ dengan $f'(v)\gt f'(u)$. Fungsi $f'$ kontinu pada $[0,v]$ karena terdiferensiasi (dan turunan sisi kanan kedua di 0 memastikan kontinuitas relatif di ujung). Nilai $f'(u)$ lebih rendah dari nilai kedua ujung: $f'(0)=0$ dan $f'(v)\gt f'(u)$. Minimum global $f'$ dicapai di interior; Fermat memberi $f''(c)=0$.
+
+Teorema ini menjamin nol turunan kedua, bukan otomatis perubahan tanda di titik tersebut. Contoh yang memenuhi syarat dan memang memiliki infleksi adalah $f(x)=1/(1+x^2)$ pada $[0,\infty)$.
+
+Ketiga asumsi penting. Untuk $1-x^2$, positif gagal dan turunan kedua selalu −2. Untuk $x^2+1$, penurunan gagal dan turunan kedua selalu 2. Untuk $1/(x+1)$ pada domain tersebut, syarat $f'(0)=0$ gagal dan turunan kedua selalu positif.
+
+**Rujukan:** R4, Bab 11 Lampiran hlm. 224–226, Teorema 4, soal 1–2 dan 6 hlm. 227.
+
+#### 7.1 C.3 — Komposisi, Jensen dan titik tengah
+
+##### Komposisi konveks
+
+Misalkan $g:I\to J$ konveks dan $f:J\to\mathbb R$ konveks serta tidak menurun, dengan $I,J$ interval. Maka $f\circ g$ konveks.
+
+Untuk $0\le t\le1$, konveksitas $g$ memberi $g((1-t)x+ty)\le(1-t)g(x)+tg(y)$. Titik ruas kanan berada di $J$ karena $J$ interval. Monotonisitas $f$ lalu memberi
+
+```math
+\begin{aligned}
+f(g((1-t)x+ty))
+&\le f((1-t)g(x)+tg(y))\\
+&\le (1-t)f(g(x))+tf(g(y)).
+\end{aligned}
+```
+
+Ketaksamaan terakhir dari konveksitas $f$. Urutan hipotesis tidak boleh diabaikan. Bila fungsi luar menurun, langkah pertama dapat berbalik arah.
+
+Untuk fungsi dua kali terdiferensiasi, $(f\circ g)''=(f''\circ g)(g')^2+(f'\circ g)g''$. Jika $f'',g''\ge0$ serta $f'\ge0$, kedua suku tidak negatif. Ini pembuktian alternatif, tetapi memerlukan regularitas tambahan.
+
+Contoh: $f(u)=u^2$ pada $[0,\infty)$, $g(x)=(x-1)^2+3$ pada $\mathbb R$. Fungsi luar meningkat dan konveks pada domain nilai $g$, sehingga komposisi konveks. Turunan kedua langsung juga positif.
+
+Kebalikan urutan belum tentu berhasil: pada $I=[0,1]$, ambil $f(x)=x^2$ yang meningkat dan konveks, serta $g(u)=(u-1)^2$ konveks pada $[0,1]$ tetapi menurun. Komposisi $g\circ f=(x^2-1)^2$ memiliki turunan kedua $12x^2-4$, negatif dekat nol. Jadi tidak konveks pada interval penuh.
+
+##### Dari titik tengah ke bobot semua real
+
+Konveksitas menjamin
+
+```math
+f((x+y)/2)\le[f(x)+f(y)]/2.
+```
+
+Apakah satu pengujian titik tengah cukup? Jika fungsi kontinu dan ketaksamaan titik tengah berlaku bagi semua $x,y$ dalam interval, jawabannya ya.
+
+Buktikan terlebih dahulu untuk bobot dyadik, yaitu $k/2^n$. Kata *dyadik* berasal dari Yunani *dyas*, pasangan atau dua.
+
+Untuk $n=0$, bobot hanya 0 dan 1, kesamaan. Andaikan ketaksamaan berlaku bagi semua bobot dengan penyebut $2^n$. Bobot dengan penyebut $2^{n+1}$ yang pembilangnya genap adalah kasus lama. Bobot pembilang ganjil adalah titik tengah dua bobot tetangga yang berasal dari tahap lama.
+
+Misalnya bila bobot itu $t=(2k+1)/2^{n+1}$, dua tetangganya $s=k/2^n$ dan $r=(k+1)/2^n$. Titik interpolasi dengan bobot $t$ adalah titik tengah dari dua titik interpolasi berbobot $s,r$. Terapkan ketaksamaan titik tengah, lalu gunakan dua ketaksamaan induksi; koefisien hasil merupakan rata-rata dan kembali tepat $t$.
+
+Maka ketaksamaan konveks berlaku pada semua bobot dyadik. Untuk bobot real $t\in[0,1]$, pilih bobot dyadik $t_n\to t$. Kontinuitas memberi limit ruas kiri dan kanan, sehingga ketaksamaan tetap benar. Jadi $f$ konveks.
+
+Jika fungsi kontinu memenuhi ketaksamaan titik tengah ketat untuk titik berbeda, argumen ini memberi konveksitas lemah (limit ketaksamaan ketat dapat menjadi kesamaan). Namun segmen affine tidak mungkin ada karena akan menghasilkan kesamaan pada titik tengahnya. Dari teorema sebelumnya, fungsi konveks ketat.
+
+Tanpa asumsi regularitas seperti kontinuitas, bukti menuju bobot real ini tidak tersedia. Jangan mengklaim semua fungsi yang memenuhi ketaksamaan titik tengah pasti konveks pada bobot real hanya dengan pembulatan desimal.
+
+##### Ketaksamaan Jensen
+
+Ketaksamaan Jensen dinamai dari Johan Jensen. Ia menggeneralisasi dua bobot menjadi sembarang jumlah hingga bobot yang tidak negatif dengan jumlah 1.
+
+Jika $f$ konveks pada interval $I$, $x_1,\ldots,x_n\in I$, dan $p_i\ge0$ dengan $\sum_i p_i=1$, maka
+
+```math
+f\left(\sum_{i=1}^np_ix_i\right)
+\le\sum_{i=1}^np_if(x_i).
+```
+
+Rata-rata berbobot terletak di antara titik terkecil dan terbesar: kalikan $\min_i x_i\le x_i\le\max_i x_i$ dengan $p_i\ge0$ lalu jumlahkan. Jadi seluruh argumen berada dalam domain interval.
+
+Bukti induksi: untuk dua bobot, definisi. Abaikan bobot nol, dan anggap $n\ge3$. Tulis $t=p_1+\cdots+p_{n-1}\in(0,1)$ dan
+
+```math
+z=\frac1t\sum_{i=1}^{n-1}p_ix_i\in I.
+```
+
+Karena $p_n=1-t$, pertidaksamaan dua titik memberi
+
+```math
+f(tz+(1-t)x_n)\le tf(z)+(1-t)f(x_n).
+```
+
+Hipotesis induksi pada bobot $p_i/t$ memberi $tf(z)\le\sum_{i=1}^{n-1}p_if(x_i)$. Gabungkan untuk memperoleh Jensen.
+
+Jika $f$ konveks ketat dan semua bobot positif, kesamaan terjadi tepat bila semua $x_i$ sama. Buktinya dengan induksi: jika nilai dalam kelompok pertama tidak semuanya sama maka langkah induksi ketat; jika semua sama namun berbeda dari $x_n$, pertidaksamaan dua titik ketat. Bila semua sama, kesamaan langsung.
+
+Untuk fungsi konkaf, terapkan Jensen pada $-f$ untuk mendapatkan arah kebalikan. Untuk fungsi konveks lemah, kesamaan dapat terjadi juga pada titik-titik berbeda jika fungsi affine pada selang yang memuatnya.
+
+Contoh $f(x)=x^2$ dan bobot $1/4,1/2,1/4$ pada titik $-2,1,4$. Rata-rata berbobot $1$, kuadratnya 1; rata-rata kuadrat adalah $4/4+1/2+16/4=11/2$. Maka $1\le11/2$. Ketaksamaan ketat karena titik berbeda dan bobot semuanya positif.
+
+Contoh dengan fungsi konkaf $\ln x$ pada $x\gt 0$ (karena turunan kedua $-1/x^2\lt 0$). Jensen memberi $\ln((x+y)/2)\ge(\ln x+\ln y)/2$. Karena eksponensial meningkat, $(x+y)/2\ge\sqrt{xy}$, ketaksamaan AM–GM. Persamaan terjadi tepat saat $x=y$. Ini merupakan pembuktian kalkulus dari hasil yang juga telah kita pelajari pada Precalculus.
+
+##### Satu aplikasi sekan dan Bernoulli
+
+Jika $f$ konveks dan $f(0)=0$, untuk $0\lt x\lt y$ dalam domain, urutan kemiringan memberi $f(x)/x=s(0,x)\le s(0,y)=f(y)/y$. Pada konveks ketat, pertidaksamaan ketat. Tanpa nilai pusat nol, sifat ini tidak otomatis: $f(x)=1+x^2$ konveks ketat tetapi $f(x)/x=x+1/x$ turun pada $(0,1)$.
+
+Untuk $f(x)=(1+x)^n$ di $x\gt -1$, $n$ bilangan bulat $n\ge2$, turunan kedua $n(n-1)(1+x)^{n-2}\gt 0$. Tangen di 0 bernilai $1+nx$, sehingga $(1+x)^n\gt 1+nx$ bila $x\ne0$ dan $x\gt -1$. Untuk $n=1$, fungsi affine sehingga selalu kesamaan; syarat ini harus disebut. Ini adalah ketaksamaan Bernoulli dalam versi yang diperoleh dari garis penyangga.
+
+**Rujukan:** R4, Bab 11 soal 64–65 hlm. 215 dan Lampiran, soal 3–5, 7–8 hlm. 227–228. Bentuk Jensen lemah dan syarat kesamaan disesuaikan dengan konvensi Math-Machine.
+
+#### 7.1 C.4 — Interior, ujung, turunan satu sisi dan epigraf
+
+##### Turunan satu sisi pada fungsi konveks
+
+Andaikan $f$ konveks, bernilai real hingga pada interval terbuka $I$. Pada setiap titik interior $a$, turunan kiri dan kanan hingga selalu ada, meskipun tidak harus sama.
+
+Untuk $h\gt 0$ kecil, $s(a,a+h)$ tidak menurun bila $h$ bertambah, menurut urutan tiga sekan. Tetapkan titik $l\lt a\lt r$ di interval. Untuk $a+h\lt r$,
+
+```math
+s(l,a)\le s(a,a+h)\le s(a,r).
+```
+
+Jadi ketika $h\downarrow0$, kemiringan sekan kanan monoton dan terbatas atas/bawah oleh bilangan hingga. Dari kelengkapan, limitnya ada dan hingga; inilah $f'_+(a)$.
+
+Demikian pula kemiringan $s(a-h,a)$ meningkat menuju supremum ketika $h\downarrow0$, dengan batas yang sama. Limitnya $f'_-(a)$ hingga. Karena $s(a-h,a)\le s(a,a+k)$ untuk $h,k\gt 0$, di limit diperoleh
+
+```math
+f'_-(a)\le f'_+(a).
+```
+
+Untuk $a\lt b$ interior, urutan sekan dan limit lokal juga memberi
+
+```math
+f'_+(a)\le s(a,b)\le f'_-(b).
+```
+
+Akibatnya fungsi turunan kanan dan turunan kiri masing-masing tidak menurun. Bila kedua turunan satu sisi di $a$ sama, turunan biasa ada; bila berbeda, grafik mempunyai sudut.
+
+Contoh $f(x)=|x|$ konveks: dari kiri nol, kemiringannya −1; dari kanan +1, sehingga turunan biasa tidak ada di nol. Konveksitas tidak menjamin kemulusan semua titik.
+
+##### Kontinuitas interior
+
+Dari pembatasan sekan oleh bilangan hingga, untuk $h\gt 0$ cukup kecil,
+
+```math
+|f(a+h)-f(a)|=h|s(a,a+h)|
+\le h\max(|s(l,a)|,|s(a,r)|).
+```
+
+Untuk $h\lt 0$, gunakan kemiringan sekan kiri dan batas yang sama. Maka galat menuju nol. Jadi fungsi konveks lemah yang bernilai real hingga **selalu kontinu di setiap titik interior**.
+
+Tidak perlu mengasumsikan kontinuitas secara terpisah di interior setelah kita mengetahui konveksitas. Ini berbeda dari bukti konveks dari titik tengah saja, yang pada tahap lebih awal membutuhkan kondisi regularitas tambahan.
+
+##### Turunan satu sisi dan kontinuitas turunannya
+
+Pada interior, tulis $R(a)=f'_+(a)$ dan $L(a)=f'_-(a)$.
+
+Untuk $x\gt a$ dekat $a$, kita mempunyai $R(x)\ge R(a)$. Tetapkan $b\gt a$ yang lebih kanan dari $x$. Urutan sekan memberi $R(x)\le s(x,b)$. Ketika $x\to a^+$, kontinuitas interior memberi $s(x,b)\to s(a,b)$. Jadi limit kanan $R$ berada di antara $R(a)$ dan $s(a,b)$ untuk setiap $b\gt a$. Ketika $b\downarrow a$, $s(a,b)\to R(a)$. Maka
+
+```math
+\lim_{x\to a^+}R(x)=R(a).
+```
+
+Untuk $x\lt a$, $R(x)\le s(x,a)$, dan ketika $x\to a^-$, batas kanan menuju $L(a)$. Untuk batas sebaliknya, tetap pilih $b\lt a$ dengan $b\lt x$. Kemiringan $s(b,x)\le L(x)\le R(x)$. Ketika $x\to a^-$, lalu $b\uparrow a$, diperoleh limit kiri $R$ sekurang-kurangnya $L(a)$. Jadi
+
+```math
+\lim_{x\to a^-}R(x)=L(a).
+```
+
+Kedua limit ada hingga karena $R$ monoton lokal dan dibatasi oleh sekan di lingkungan. Dengan demikian $R$ kontinu di $a$ jika dan hanya jika $R(a)=L(a)$, yaitu tepat ketika $f$ terdiferensiasi di $a$. Pernyataan analog untuk $L$ dengan arah kiri dan kanan bertukar.
+
+##### Menyatukan dua bagian konveks
+
+Misalkan $f$ konveks pada $[a,b]$, $g$ konveks pada $[b,c]$, $f(b)=g(b)$ dan kedua turunan satu sisi ujung yang relevan hingga dengan $f'_-(b)\le g'_+(b)$.
+
+Untuk titik $x\lt b\lt y$,
+
+```math
+s_f(x,b)\le f'_-(b)\le g'_+(b)\le s_g(b,y).
+```
+
+Sekan lintas sambungan $s_h(x,y)$ dari fungsi gabungan adalah rata-rata berbobot dari dua sekan tersebut, sehingga terletak di antara keduanya.
+
+Untuk sebarang tiga titik $r\lt s\lt t$, jika seluruhnya di satu bagian, urutan sekan sudah diketahui. Jika $r\lt s\le b\lt t$, kemiringan $s_h(r,s)\le s_f(s,b)$ bila $s\lt b$; sekan lintas dari $s$ ke $t$ adalah rata-rata antara $s_f(s,b)$ dan $s_g(b,t)$, yang tidak kurang dari $s_f(s,b)$. Jika $s=b$, langsung dari ketaksamaan lintas. Kasus $r\lt b\le s\lt t$ simetris. Maka $s_h(r,s)\le s_h(s,t)$ pada semua kasus, dan fungsi gabungan konveks.
+
+Contoh $h(x)=x^2$ pada $x\le1$ dan $h(x)=4x-3$ pada $x\ge1$. Nilai sambung 1; kemiringan kiri 2, kanan 4. Fungsi gabungan konveks lemah, bukan konveks ketat di bagian garis lurus. Jika bagian kanan diganti $x$ (nilai sambung masih 1), kemiringan kanan 1 kurang dari kiri 2; konveksitas gagal.
+
+##### Kontinuitas pada ujung domain
+
+Pada interval tertutup $[a,b]$, fungsi konveks bernilai real hingga mungkin tidak kontinu di ujung. Contoh
+
+```math
+f(x)=
+\begin{cases}
+3,&x=0,\\
+0,&0\lt x\le1.
+\end{cases}
+```
+
+Setiap pasangan yang tidak menyertakan nol menghasilkan kesamaan; pasangan yang menyertakan nol mempunyai sekan dengan ketinggian tak negatif, sedangkan grafik interior nol. Fungsi konveks, tetapi $\lim_{x\to0^+}f(x)=0\ne f(0)=3$.
+
+Secara umum dekat ujung kiri $a$, nilai interior mempunyai limit satu sisi hingga. Untuk melihatnya, tetap ambil $a\lt u\lt v\lt b$. Batas atas $f(x)$ untuk $a\lt x\lt u$ diperoleh dari sekan $[a,u]$, dan batas bawah dari urutan $s(x,u)\le s(u,v)$, yaitu $f(x)\ge f(u)-(u-x)s(u,v)$. Kedua batas hingga pada lingkungan tersebut.
+
+Selain itu, $s(x,u)$ tidak menurun ketika $x$ meningkat menuju $u$. Ketika $x\downarrow a$, slope tersebut monoton dan terbatas hingga (karena $f(x)$ terbatas dan $u-x$ menjauh dari nol), sehingga memiliki limit hingga. Dari $f(x)=f(u)-(u-x)s(x,u)$, limit $f(x)$ juga ada hingga.
+
+Dari sekan antara $a$ dan $u$, ketika $x\downarrow a$, batas atas sekan menuju $f(a)$. Maka
+
+```math
+\lim_{x\to a^+}f(x)\le f(a).
+```
+
+Jadi ketidaklanjutan di ujung kiri hanya boleh berupa nilai ujung yang lebih tinggi dari limit interior. Argumen cermin untuk kanan memberi $\lim_{x\to b^-}f(x)\le f(b)$. Menurunkan nilai ujung ke bawah limit dapat melanggar konveksitas. Untuk fungsi konkaf, semua arah ketaksamaan dibalik.
+
+Turunan satu sisi di ujung tidak harus hingga, bahkan jika fungsi kontinu. Contoh $-\sqrt{x}$ konveks pada $[0,1]$, tetapi turunan kanan di 0 menuju $-\infty$. Oleh sebab itu teorema turunan satu sisi hingga di atas hanya untuk titik interior.
+
+##### Dua fungsi konveks ketat dengan titik temu teratur
+
+Ambil $f(x)=x^2$ dan $g(x)=x^2+\epsilon\sin^2(\pi x)$ pada $\mathbb R$, dengan $0\lt \epsilon\lt 1/\pi^2$. Kedua fungsi konveks ketat: $f''=2\gt 0$ dan
+
+```math
+g''(x)=2+2\epsilon\pi^2\cos(2\pi x)\gt 0
+```
+
+karena $1-\epsilon\pi^2\gt 0$. Mereka sama tepat ketika $\sin(\pi x)=0$, yakni $x$ bilangan bulat. Jadi dua fungsi konveks ketat dapat memiliki tak hingga banyak titik potong; jangan mengacaukan ini dengan teorema tentang setiap garis tangen menyentuh satu grafik.
+
+##### Epigraf
+
+*Epigraph* berasal dari Yunani *epi*, di atas, dan *graphein*, menulis. Epigraf fungsi $f:I\to\mathbb R$ adalah himpunan titik bidang di atas atau pada grafik:
+
+```math
+E_f=\{(x,y):x\in I,\ y\ge f(x)\}.
+```
+
+Himpunan bagian bidang disebut konveks jika ia mengandung seluruh segmen yang menghubungkan setiap dua anggotanya.
+
+Klaim: $E_f$ konveks jika dan hanya jika $f$ konveks lemah.
+
+Jika $f$ konveks, ambil dua titik $(x_1,y_1),(x_2,y_2)\in E_f$. Untuk $0\le t\le1$,
+
+```math
+\begin{aligned}
+(1-t)y_1+ty_2
+&\ge(1-t)f(x_1)+tf(x_2)\\
+&\ge f((1-t)x_1+tx_2).
+\end{aligned}
+```
+
+Absis ruas gabungan berada di $I$, sehingga setiap titik segmen termasuk epigraf. Sebaliknya, jika epigraf konveks, pilih dua titik pada grafik sendiri, yaitu $(x_i,f(x_i))$. Setiap titik pada segmennya termasuk epigraf, sehingga definisi konveks fungsi terpenuhi.
+
+Bukti hanya memberikan konveksitas **lemah**, tidak ketat. Bahkan epigraf sebuah fungsi konveks ketat tetap memuat garis vertikal yang seluruh titiknya berada di epigraf.
+
+Misalnya $f(x)=x^2$ mempunyai epigraf konveks. Untuk $g(x)=-x^2$, ambil titik grafik $(-1,-1)$ dan $(1,-1)$. Titik tengah $(0,-1)$ berada di bawah $g(0)=0$, sehingga epigraf tidak konveks. Sebaliknya hipograf (himpunan di bawah grafik) dari fungsi konkaf merupakan himpunan konveks, melalui tanda berlawanan.
+
+**Rujukan:** R4, Bab 11 Lampiran soal 9–13 hlm. 228–229 (turunan satu sisi, kekompakan domain interior/ujung, konveksitas lemah, titik potong teratur dan epigraf). Pembuktian dan contoh disusun ulang dengan konvensi ketaksamaan yang telah dinyatakan.
+
+
+#### Latihan konveksitas
+
+
+##### A — Konveksitas dan kekonkavan
+
+1. Menurut konvensi Math-Machine, apakah fungsi $f(x)=4x-2$ konveks ketat?
+2. Buktikan $f(x)=3x^2-2x+7$ konveks ketat langsung dengan definisi.
+3. Untuk $f(x)=x^2$ dan $a=-2,b=1,c=4$, hitung tiga sekan dan periksa urutannya.
+4. Buktikan fungsi $f(x)=x^4+2$ konveks ketat meskipun turunan kedua nol di 0.
+5. Tentukan konveksitas $f(x)=-x^2+4x$ pada $\mathbb R$.
+6. Cari garis penyangga tangen $f(x)=2x^2+1$ pada $a=3$ dan buktikan langsung.
+7. Jika $f$ terdiferensiasi dan $f'(a)=f'(b)$ pada $a\lt b$, serta $f$ konveks, apa bentuk $f$ di $[a,b]$?
+8. Bisa tidak fungsi mempunyai $f''(a)=0$ tetapi tidak ada infleksi?
+9. Bisa tidak fungsi mempunyai infleksi tetapi turunan kedua tidak ada di titik infleksi?
+10. Analisis kekonkavan $f(x)=x^4-6x^2$.
+11. Analisis konveksitas $f(x)=1/(1+x^2)$ serta titik infleksi.
+12. Tentukan konveksitas dan nilai infleksi $f(x)=x^3+3x^2+2$.
+13. Jika garis lurus memotong grafik fungsi terdiferensiasi pada tiga absis berbeda, buktikan terdapat tangen yang berpotongan lagi dengan grafik.
+14. Beri contoh fungsi konveks ketat positif menurun pada $[0,\infty)$ yang tidak memenuhi $f'(0)=0$ dan tidak punya nol turunan kedua.
+
+##### B — Komposisi dan Jensen
+
+15. Buktikan $f(x)=(x^2+2)^2$ konveks dengan komposisi dan periksa turunan kedua.
+16. Beri contoh komposisi dua fungsi konveks yang tidak konveks karena fungsi luar menurun pada daerah relevan.
+17. Buktikan ketaksamaan bobot $3/4$ dari ketaksamaan titik tengah saja.
+18. Mengapa perturbasi bobot dari dyadik ke real dengan kontinuitas tidak otomatis mempertahankan tanda ketat?
+19. Gunakan Jensen untuk kuadrat pada titik $-1,2,5$ dengan bobot $1/2,1/4,1/4$.
+20. Dengan fungsi $\sqrt{x}$ pada $x\gt 0$, gunakan Jensen pada bobot $1/3$ untuk titik 1,4,16.
+21. Untuk $f(x)=x^3$ pada $x\ge0$, buktikan $f(x)/x$ meningkat pada $(0,\infty)$ tanpa mendiferensiasi rasio.
+22. Dari tangen $f(x)=(1+x)^5$ di 0, buktikan ketaksamaan Bernoulli pada $x\gt -1$.
+
+##### C — Interior, ujung dan epigraf
+
+23. Tentukan turunan satu sisi $f(x)=|x-3|+2x$ di $a=3$.
+24. Jika $f$ konveks pada interval terbuka yang memuat 1, 2, 4, dengan $f(1)=0$, $f(2)=3$, $f(4)=11$, batasi turunan kiri/kanan di 2.
+25. Mengapa fungsi konveks real hingga kontinu di interior?
+26. Fungsi $f(x)=x^2$ pada $[0,2]$ dan $g(x)=mx+4-2m$ pada $[2,4]$. Nilai sambung cocok. Untuk $m$ mana gabungan konveks?
+27. Berikan contoh fungsi konveks pada $[0,2]$ yang tidak kontinu di ujung kanan.
+28. Dapatkah fungsi konveks real hingga di $[0,1]$ memiliki $f(0)\lt \lim_{x\to0^+}f(x)$?
+29. Buktikan $f(x)=x^2$ memiliki epigraf konveks dengan menghitung selisih bobot dua titik.
+30. Apakah hipograf $f(x)=x^2$ konveks?
+31. Cari batas epsilon positif agar $g(x)=x^2+\epsilon\sin^2(2\pi x)$ konveks ketat, dan titik temu dengan $f=x^2$.
+32. Jika $R=f'_+$ dari fungsi konveks interior, apa hubungan limit kiri $R$ di $a$ dengan $f'_-(a)$?
+33. Misalkan $f$ konveks pada interval terbuka dan $f'_+$ kontinu di $a$. Apakah $f$ terdiferensiasi di $a$?
+
+#### Kunci latihan konveksitas
+
+1. Tidak, setiap bobot memberi kesamaan. Fungsi affine konveks dan konkaf lemah.
+
+2. Selisih ruas kanan dan kiri adalah $3t(1-t)(x-y)^2\gt 0$ untuk $x\ne y$, $0\lt t\lt 1$, karena suku affine saling membatalkan.
+
+3. $s(a,b)=(-3)/3=-1$, $s(a,c)=12/6=2$, $s(b,c)=15/3=5$. Urutan ketat benar.
+
+4. $f'=4x^3$ meningkat ketat pada seluruh garis, sehingga teorema konveks ketat berlaku.
+
+5. $f''=-2\lt 0$; konkaf ketat.
+
+6. $f(3)=19$, $f'(3)=12$, tangen $T=19+12(x-3)=12x-17$. Selisih $2x^2+1-T=2(x-3)^2\ge0$.
+
+7. $f'$ tidak menurun dan memiliki nilai ujung sama, sehingga konstan di seluruh interval. MVT membuat $f$ affine di sana.
+
+8. Bisa, $f(x)=(x-a)^6$ memiliki turunan kedua nol di $a$ namun konveks ketat di seluruh garis.
+
+9. Bisa, $f(x)=x|x|$ konkaf di kiri dan konveks di kanan; turunan ada di nol tetapi turunan kedua tidak.
+
+10. $f''=12x^2-12$, negatif pada $(-1,1)$ dan positif di luar. Infleksi pada $x=\pm1$ dengan nilai $-5$.
+
+11. $f''=2(3x^2-1)/(1+x^2)^3$. Fungsi konkaf di $(-1/\sqrt3,1/\sqrt3)$ dan konveks di luar. Titik infleksi $(\pm1/\sqrt3,3/4)$.
+
+12. $f''=6x+6$, negatif pada $x\lt -1$, positif pada $x\gt -1$. Infleksi $(-1,4)$.
+
+13. Untuk $a\lt b\lt c$ segaris, gunakan $u(x)=(f(x)-f(a))/(x-a)$ pada $[b,c]$. Rolle memberi $u'(r)=0$ sehingga $f'(r)=s(a,r)$; tangen di $r$ melewati titik $(a,f(a))$.
+
+14. $f(x)=1/(x+2)$, $f'(0)=-1/4$, $f''=2/(x+2)^3\gt 0$.
+
+15. $g=x^2+2$ konveks bernilai positif; $u^2$ konveks meningkat pada domain positif. Maka komposisi konveks. $f''=12x^2+8\gt 0$.
+
+16. Ambil $g(x)=x^2$ untuk $x\in[-1,1]$, fungsi luar $f(u)=(u-2)^2$ pada $[0,1]$. Komposisi $(x^2-2)^2$ punya $f''$ komposisi $12x^2-8\lt 0$ dekat 0.
+
+17. Tulis titik $x/4+3y/4$ sebagai titik tengah $y$ dan $(x+y)/2$. Terapkan ketaksamaan dua kali: $f(x/4+3y/4)\le[f(y)+f((x+y)/2)]/2\le f(x)/4+3f(y)/4$.
+
+18. Limit suku positif dapat menjadi nol. Contoh $1/n\gt 0$ tetapi limit 0. Jadi mula-mula simpulkan versi lemah, lalu gunakan larangan segmen affine bila ketaksamaan titik tengah ketat.
+
+19. Rata-rata $-1/2+2/4+5/4=5/4$, kuadrat $25/16$. Rata-rata kuadrat $1/2+4/4+25/4=31/4$. Maka $25/16\lt 31/4$.
+
+20. Fungsi akar konkaf; rata-rata titik 7, rata-rata akar $(1+2+4)/3=7/3$. Maka $\sqrt7\ge7/3$, ketat karena ketiga titik berbeda.
+
+21. $f(0)=0$ dan $f'$ meningkat ketat di $[0,\infty)$, sehingga konveks ketat. Urutan kemiringan sekan dari 0 memberi hasil.
+
+22. $f''=20(1+x)^3\gt 0$, jadi tangen $1+5x$ berada di bawah grafik, ketat untuk $x\ne0$.
+
+23. Kiri $-1+2=1$, kanan $1+2=3$. Keduanya hingga dan berurutan, namun tidak sama.
+
+24. $s(1,2)=3$, $s(2,4)=4$. Maka $3\le f'_-(2)\le f'_+(2)\le4$.
+
+25. Kemiringan sekan lokal di sekitar $a$ dibatasi oleh sekan menuju dua titik tetap $l\lt a\lt r$. Galat fungsi $\le C|h|$, menuju nol.
+
+26. Turunan kiri di 2 adalah 4, kanan $m$. Syarat sambung $m\ge4$ cukup. Jika $m\lt 4$, urutan kemiringan dekat titik sambung gagal, maka syarat perlu juga.
+
+27. $f(x)=0$ untuk $x\lt 2$, $f(2)=5$. Sekan antara titik interior memenuhi kesamaan; bila memakai ujung, sekan tidak negatif dan interior nol, sehingga konveks. Limit kiri di 2 nol.
+
+28. Tidak. Dari pertidaksamaan sekan antara 0 dan sebuah titik tetap interior, ketika $x\downarrow0$ didapat limit interior $\le f(0)$.
+
+29. Untuk $y_i\ge x_i^2$, tinggi gabungan minimal $(1-t)x_1^2+tx_2^2$. Selisih dari $((1-t)x_1+tx_2)^2$ adalah $t(1-t)(x_1-x_2)^2\ge0$.
+
+30. Tidak. Titik $(-2,4)$ dan $(2,4)$ berada di grafik, tetapi titik tengah $(0,4)$ di atas $f(0)=0$ sehingga bukan hipograf.
+
+31. $g''=2+8\epsilon\pi^2\cos(4\pi x)$, jadi cukup $0\lt \epsilon\lt 1/(4\pi^2)$. Kesamaan dengan $f$ ketika $2\pi x=k\pi$, yakni $x=k/2$ untuk bilangan bulat $k$.
+
+32. Limit kiri $R$ adalah $f'_-(a)$, melalui batas $s(b,x)\le R(x)\le s(x,a)$ saat $b\lt x\lt a$, diikuti $x\to a^-$ dan $b\uparrow a$.
+
+33. Ya. Limit kiri fungsi turunan kanan sama dengan $f'_-(a)$, dan kontinuitas membuatnya sama dengan $f'_+(a)$. Maka dua turunan satu sisi sama.
+
+#### 7.1 C.5 — Evaluasi integratif Bab 7
+
+Selesaikan tanpa membuka kunci. Pada soal bukti nyatakan hipotesis setiap teorema yang digunakan, bukan hanya namanya; pada soal sketsa nyatakan domain, interval monoton, titik ekstrem dan konveksitas bila diminta.
+
+1. Cari semua kandidat ekstrem $f(x)=x^3-3x$ pada $[-3,2]$, lalu nilai ekstrem global.
+2. Cari titik minimum global dan jelaskan apakah Fermat berlaku untuk $f(x)=|x-2|$ pada $[-1,5]$.
+3. Buktikan tidak boleh membuang kontinuitas di ujung dari Rolle: buat contoh pada $[0,1]$.
+4. Gunakan Rolle untuk menunjukkan bahwa persamaan $x^5+2x=7$ memiliki tepat satu solusi real.
+5. Untuk $f(x)=3x^2-x$ pada $[1,3]$, cari titik MVT.
+6. Jika $f'(x)=g'(x)$ pada interval dan $f(2)=4,g(2)=9$, simpulkan hubungan fungsi.
+7. Jika $|f(x)-f(y)|\le3|x-y|^2$ untuk semua $x,y$ di suatu interval, buktikan $f$ konstan.
+8. Jika $f$ terdiferensiasi pada $(0,\infty)$, $|f'|\le4$, dan $f(1)=7$, beri batas untuk $f(3.5)$.
+9. Cari interval monoton dan ekstrem lokal $f(x)=x^3-12x$.
+10. Apakah $f''(0)=0$ cukup mengidentifikasi ekstrem? Beri tiga contoh pembeda dengan $f'(0)=0$.
+11. Polinomial bukan nol derajat 5 memiliki berapa akar real berbeda paling banyak? Jelaskan via Rolle.
+12. Jika $f:[0,1]\to[0,1]$ kontinu dan terdiferensiasi di interior, $f'(x)\ne1$, buktikan ada tepat satu titik tetap.
+13. Jika $f$ kontinu di 0 dan terdiferensiasi pada lingkungan berlubang, serta $f'(x)\to6$, carilah $f'(0)$.
+14. Bisa tidak $f'$ mempunyai nilai −1 untuk semua $x\lt 0$ dan 1 untuk semua $x\gt 0$ pada lingkungan fungsi yang terdiferensiasi di nol?
+15. Jika $f'(1)=8$ dan $f'(4)=-2$ untuk fungsi diferensiabel pada interval yang memuat keduanya, jamin nilai turunan 5.
+16. Gunakan Cauchy MVT untuk $f=x^3$, $g=x$ pada $[0,3]$ dan cari saksi.
+17. Hitung $\lim_{x\to2}(x^4-16)/(x^2-4)$ dengan L'Hôpital dan faktorisasi.
+18. Hitung $\lim_{x\to+\infty}\ln x/x$ dengan pemeriksaan hipotesis.
+19. Hitung $\lim_{x\to0^+} x\ln(2x)$.
+20. Untuk $f(x)=2/(1+x^2)$, tentukan lokasi maksimum global, interval konveks/konkaf dan infleksi.
+21. Cari tangen penyangga $f(x)=x^2-4x$ di 3, dan sisa fungsi dari tangen.
+22. Gunakan Jensen untuk fungsi kuadrat pada $x=1,y=7$ dengan bobot $3/4$ dan $1/4$.
+23. Sambungkan $f(x)=x^2-1$ pada $[-1,1]$ dengan $g(x)=m(x-1)$ pada $[1,3]$. Kapan konveks dan kapan terdiferensiasi di sambungan?
+24. Berikan contoh fungsi kontinu dan terbatas pada interval tertutup yang tidak terbatas tetapi tidak seragam kontinu. Mengapa hal seperti ini tidak mungkin terjadi pada interval tertutup **dan** terbatas?
+25. Optimisasi: keliling persegi panjang $36$ m. Tentukan panjang dan lebar yang memaksimalkan luas.
+26. Frasa 'f naik di a' tidak sama dengan 'f naik pada suatu lingkungan a'. Buktikan dengan contoh $F(x)=x/3+x^2\sin(1/x)$, $F(0)=0$.
+27. Jika $f$ kontinu pada interval tertutup dan setiap titik adalah maksimum lokal, tunjukkan $f$ konstan.
+28. Jika $f$ kontinu pada $[a,b]$ dan terdiferensiasi $n$ kali di interior, dengan nol pada $n+1$ titik berbeda, buktikan ada titik yang memenuhi $f^{(n)}=0$.
+29. Jika $f$ mempunyai limit real hingga pada $x\to+\infty$ dan $f'(x)\to L$ hingga, buktikan $L=0$.
+30. Jika $f$ kontinu dan memiliki lokal minimum atau maksimum pada setiap titik interval, tetapi tidak konstan, jelaskan cara memperoleh kontradiksi dengan interval bersarang.
+
+#### Pembahasan evaluasi integratif
+
+1. Kandidat ujung −3,2 dan stasioner −1,1. Nilai masing-masing −18,2,2,−2. Maksimum 2 dicapai pada −1 dan 2; minimum −18 pada −3.
+
+2. Minimum 0 di 2; fungsi tidak terdiferensiasi di titik sudut itu, maka hipotesis Fermat tidak tersedia. Maksimum 3 di kedua ujung.
+
+3. $f(x)=x$ pada $0\le x\lt 1$, $f(1)=0$. Nilai ujung sama dan turunannya 1 di interior, namun fungsi tidak kontinu di 1.
+
+4. Fungsi $F(x)=x^5+2x-7$ kontinu, $F(1)=-4$ dan $F(2)=29$, jadi akar ada. Jika dua akar berbeda, Rolle memberi $F'=0$ di antaranya, tetapi $5x^4+2\gt 0$. Kontradiksi.
+
+5. Selisih nilai 24−2=22, dibagi 2 menghasilkan 11. $f'=6x-1$, maka $c=2$.
+
+6. $(f-g)'=0$. MVT menjadikan selisih konstan pada interval; nilainya −5 di 2. Maka $f=g-5$.
+
+7. Untuk $x$ interior, hasil bagi selisih bernilai mutlak $\le3|h|\to0$, sehingga $f'=0$. Ketaksamaan awal memastikan kontinuitas di seluruh domain termasuk ujung; MVT memberi konstan.
+
+8. MVT memberi $|f(3.5)-7|\le 4\cdot2.5=10$. Maka $-3\le f(3.5)\le17$.
+
+9. $f'=3(x-2)(x+2)$ positif pada $(-\infty,-2)$ dan $(2,\infty)$, negatif di antaranya. Maksimum lokal $f(-2)=16$, minimum lokal $f(2)=-16$. Tidak ada ekstrem global di seluruh garis.
+
+10. Tidak. $x^4$ punya minimum, $-x^4$ punya maksimum, $x^3$ tidak memiliki ekstrem lokal, semua memiliki dua turunan nol di pusat.
+
+11. Paling banyak 5; bila 6 atau lebih, Rolle berulang memaksa turunan ke-5 memiliki akar, padahal turunan tersebut konstanta tidak nol.
+
+12. Untuk $F=f-x$, $F(0)\ge0$ dan $F(1)\le0$, jadi IVT memberi akar. Jika dua akar, Rolle memberi $F'=0$, yakni $f'=1$, kontradiksi.
+
+13. Dari teorema ekstensi MVT, $f'(0)=6$.
+
+14. Tidak. Versi satu sisi ekstensi akan memberi hasil bagi kiri −1 dan kanan 1, bertentangan diferensiabilitas. Darboux juga melarang lompatan demikian.
+
+15. Darboux memberi suatu $c\in(1,4)$ dengan $f'(c)=5$ tanpa asumsi kontinuitas turunan.
+
+16. Rasio perubahan $27/3=9$. Turunan rasio $3c^2=9$ memberi $c=\sqrt3\in(0,3)$.
+
+17. Rasio turunan $4x^3/(2x)=2x^2\to8$. Faktorisasi memberi $x^2+4$ pada jendela berlubang, limit 8.
+
+18. Bentuk ∞/∞, penyebut turunan 1 tidak nol; rasio $1/x\to0$. Maka limit 0.
+
+19. Ubah menjadi $\ln(2x)/(1/x)$, bentuk −∞/+∞. Rasio turunan $(1/x)/(-1/x^2)=-x\to0$.
+
+20. $f'=-4x/(1+x^2)^2$, maksimum 2 di 0. $f''=4(3x^2-1)/(1+x^2)^3$, konkaf di $(-1/\sqrt3,1/\sqrt3)$, konveks di luar, infleksi $(\pm1/\sqrt3,3/2)$.
+
+21. $f(3)=-3$, $f'(3)=2$, $T=2x-9$. Sisa $x^2-6x+9=(x-3)^2\ge0$.
+
+22. Rata-rata $5/2$, kuadrat $25/4$. Rata-rata kuadrat $3/4+49/4=13$. Ketaksamaan $25/4\lt 13$.
+
+23. Nilai sambung nol. Konveks jika dan hanya jika $m\ge2$. Terdiferensiasi tepat jika $m=2$.
+
+24. $f(x)=\sin(x^2)$ pada $[0,\infty)$ mempunyai pasangan $x_n=\sqrt{2\pi n+\pi/2}$, $y_n=\sqrt{2\pi n+3\pi/2}$ dengan jarak menuju nol dan galat keluaran 2. Heine–Cantor menjamin fungsi kontinu pada interval tertutup dan terbatas seragam kontinu, jadi contoh tersebut tidak bisa dipindahkan ke interval kompak.
+
+25. Dengan $x$ panjang, sisi lain $18-x$, domain $[0,18]$ untuk kasus batas degenerat. Luas $18x-x^2$, turunan $18-2x=0$ di 9, kedua ujung bernilai 0, maksimum 81 m² saat persegi sisi 9 m.
+
+26. $F'(0)=1/3\gt 0$ menjamin kenaikan terhadap pusat. Pada $x_n=1/(2\pi n)$, $F'(x_n)=-2/3\lt 0$, sehingga tidak monoton meningkat pada lingkungan mana pun di sekitar nol.
+
+27. Andaikan ada $p\lt q$ dengan $f(p)\lt f(q)$. Pilih $T$ di antaranya dan ambil nol terakhir dari $f(x)-T$ di $[p,q]$, ada karena himpunan level tak kosong, tertutup dan terbatas. Di kanannya hingga q, fungsi lebih besar dari $T$ oleh IVT; jadi titik itu bukan maksimum lokal. Jika nilai menurun dari kiri ke kanan, cerminkan interval. Kontradiksi.
+
+28. Urutkan titik nol. Rolle pada setiap selang berturutan memberi sedikitnya $n$ titik nol $f'$. Ulangi pada selang antara titik nol turunan; setiap turunan terdiferensiasi berikutnya pada interior dan karena itu kontinu pada selang-selang tertutup yang dipakai. Setelah $n$ kali tersisa sedikitnya satu nol $f^{(n)}$.
+
+29. MVT pada $[x,x+1]$ memberi $f(x+1)-f(x)=f'(c_x)$ untuk $c_x\in(x,x+1)$. Ruas kiri menuju nol sementara $c_x\to\infty$, sehingga $L=0$.
+
+30. Ambil $[p,q]$ dengan nilai ujung berbeda, refleksikan tanda fungsi jika perlu. Dengan IVT, ganti oleh subinterval dengan ujung $u,v$ sehingga $f(u)\lt f(x)\lt f(v)$ untuk seluruh interior: pilih pertama kalinya level atas tercapai lalu terakhir kalinya level bawah tercapai sebelumnya. Kontinuitas seragam memungkinkan membagi interval ke bagian lebih pendek dari setengah panjangnya dengan osilasi nilai kurang dari setengah beda ujung. Setelah memperhitungkan kenaikan bersih, ada salah satu bagian **yang tidak menyentuh ujung** dengan nilai kanan lebih besar dari kiri: dua bagian ujung secara bersama tidak dapat menjelaskan seluruh kenaikan karena masing-masing osilasi kurang dari separuh. Terapkan pemilihan level kembali pada bagian itu. Ulangi untuk memperoleh interval bersarang yang panjangnya menuju nol dan masing-masing terletak ketat di interior sebelumnya, dengan nilai interior di antara nilai ujung. Titik bersama berada di interior setiap interval, dan mempunyai titik di sekelilingnya dengan nilai fungsi lebih kecil serta lebih besar seberapa dekat pun. Ia bukan ekstrem lokal, kontradiksi.
+
+
+#### Cek penguasaan
+
+Anda siap lanjut apabila dapat membedakan ekstrem lokal dan global, menggunakan Fermat, Rolle dan MVT hanya ketika hipotesis terpenuhi, membuktikan kenaikan dan ketunggalan akar, mengenali contoh penyangkal, menerapkan Cauchy dan L'Hôpital tanpa membagi nol, serta menentukan konveksitas melalui kemiringan sekan, turunan, Jensen dan penyangga tangen. Ingat bahwa fungsi kontinu pada interval tertutup-terbatas memberikan jaminan global; titik ujung dan domain terputus perlu penanganan khusus.
+
+#### Catatan sumber
+
+- R4, Michael Spivak, *Calculus*, edisi keempat, Bab 11 hlm. 188–218 dan Lampiran hlm. 219–229. Definisi konveks dari Lampiran disesuaikan secara eksplisit (lemah/ketat). Semua keluarga soal Lampiran 1–13 direpresentasikan oleh contoh, latihan atau pembuktian di sini; konstruksi P12 dan epigraf P13 dibahas tersendiri.
+- R3, Silvanus P. Thompson, *Calculus Made Easy*, revisi Martin Gardner, Bab X–XI hlm. 103–131 untuk penafsiran kemiringan, extrema, sketsa, dan pemodelan geometri sederhana. Optimalisasi dan model lanjut diteruskan pada Bab 8. Tidak ada salinan soal referensi; semua data dan konteks latihan disusun baru.
+
+### Bab 8.1 A — Optimisasi dan geometri: menemukan pilihan terbaik
+
+#### 8.1 A.1 Optimisasi bukan hanya menyelesaikan f′=0
+
+Optimisasi (*optimization*) berasal dari Latin *optimus*, terbaik. Dalam matematika kita mencari nilai terbesar atau terkecil dari suatu fungsi tujuan pada himpunan pilihan yang diperbolehkan. Fungsi tujuan dan himpunan pilihan harus ditentukan terlebih dahulu; tanpa keduanya, kata terbaik tidak memiliki arti yang jelas.
+
+Misalnya, sebuah kotak dapat dirancang untuk volume terbesar dengan bahan tetap, atau untuk penggunaan bahan terkecil dengan volume tetap. Kedua pertanyaan berbeda. Ukuran, batas fisik, dan komponen yang dihitung sebagai bahan menentukan fungsi yang harus dioptimalkan.
+
+Kita akan menggunakan prosedur:
+
+1. Nyatakan besaran tujuan dalam satuan yang sesuai, misalnya area dalam m².
+2. Identifikasi kendala dan domain fisik. Nyatakan apakah ukuran nol diperbolehkan dan apakah semua pilihan dapat diwujudkan.
+3. Eliminasi kendala bila mungkin agar fungsi tujuan bergantung pada satu variabel.
+4. Periksa kontinuitas, titik stasioner (turunan nol), titik turunan gagal, dan batas domain.
+5. Gunakan EVT (teorema nilai ekstrem), tanda turunan, konveksitas, ketaksamaan, atau limit untuk **membuktikan** pilihan terbaik.
+6. Kembalikan nilai variabel ke semua ukuran fisik dan verifikasi satuan serta kendala.
+
+Kata *stationary* berkaitan dengan Latin *stare*, berdiri. Titik stasioner berarti gradien/turunan nol pada titik yang dapat diturunkan. Ia bukan sinonim ekstremum. Fungsi $x^3$ mempunyai turunan nol di nol, tetapi tidak memiliki maksimum atau minimum lokal di sana.
+
+#### 8.1 A.2 Dari kandidat ke keputusan global
+
+Jika $f$ kontinu pada interval tertutup terbatas $[a,b]$, EVT menjamin maksimum dan minimum global tercapai. Setiap ekstremum di titik interior yang terdiferensialkan harus stasioner (teorema Fermat). Maka cari semua titik interior dengan $f'=0$ atau turunan tidak ada, ditambah kedua ujung.
+
+Jika himpunan kandidat berhingga, evaluasi fungsi tujuan di semua kandidat dan bandingkan. Bila ada tak terhingga kandidat, kita membutuhkan argumen struktur; jangan menganggap daftar kandidat selalu berhingga.
+
+Contoh: $f(x)=x^3-3x$ pada $[-2,3]$.
+
+```math
+f'(x)=3(x^2-1).
+```
+
+Kandidat interior $x=-1,1$, ujung $-2,3$. Nilainya:
+
+| $x$ | $f(x)$ |
+| ---: | ---: |
+| $-2$ | $-2$ |
+| $-1$ | $2$ |
+| $1$ | $-2$ |
+| $3$ | $18$ |
+
+Maksimum global 18 pada $x=3$, minimum global $-2$ pada $x=-2$ dan $x=1$. Maksimum lokal di $-1$ bukan maksimum global.
+
+Contoh nondiferensial: $f(x)=|x-2|$ pada $[0,3]$. Kandidat interior $2$ bukan titik turunan nol: turunan justru gagal. Minimum nol di $2$, maksimum 2 di $0$. Mengabaikan sudut membuat solusi minimum hilang.
+
+Pada fungsi bagian $g(x)=x^2$ untuk $x\ne1$, $g(1)=-4$, diskontinuitas ada di 1. Jika domain $[0,2]$, minimum di 1, maksimum 4 di 2; ini dapat dicek langsung, bukan membuktikan lewat EVT yang hipotesisnya gagal. Bahkan fungsi tak kontinu pada interval tertutup dapat tidak mencapai supremum, misalnya $H(x)=x$ untuk $0\le x\lt 1$, $H(1)=0$, supremumnya 1 tanpa maksimum.
+
+##### Rata-rata dan median sebagai hasil optimisasi
+
+Diberikan pengukuran real $a_1,\ldots,a_n$, carilah angka $x$ yang meminimalkan jumlah kuadrat galat.
+
+```math
+S(x)=\sum_{i=1}^n(x-a_i)^2.
+```
+
+Menurunkan dan menyetarakan ke nol memberi
+
+```math
+S'(x)=2nx-2\sum_i a_i=0
+\quad\Longrightarrow\quad
+x=\bar a=\frac1n\sum_i a_i.
+```
+
+Karena $S''=2n\gt 0$ dan S kuadratik, ini minimum global tunggal. Pembuktian aljabar bahkan lebih kuat:
+
+```math
+S(x)=S(\bar a)+n(x-\bar a)^2.
+```
+
+Suku silang hilang karena $\sum_i(\bar a-a_i)=0$. Jadi meminimalkan jumlah galat kuadrat mempunyai makna yang konkret: memilih rata-rata aritmetika.
+
+Untuk jumlah galat mutlak
+
+```math
+T(x)=\sum_i|x-a_i|,
+```
+
+urutan data berbeda perannya. Urutkan $a_1\le\cdots\le a_n$. Pada interval terbuka yang tidak memuat data, misalkan tepat $j$ data berada di kiri x. Suku-suku tersebut memiliki kemiringan 1, sisanya $-1$, sehingga $T'(x)=2j-n$. Sewaktu melewati data, kemiringan naik. Jika n ganjil, minimum di median $a_{(n+1)/2}$. Jika n genap, seluruh interval $[a_{n/2},a_{n/2+1}]$ meminimalkan T (interval bisa menyusut menjadi satu titik).
+
+Dengan pengukuran 1, 4, 5, rata-rata $10/3$ adalah minimizer kuadrat, median 4 minimizer absolut. Tidak ada satu nilai “terbaik” tanpa memilih cara mengukur galat.
+
+#### 8.1 A.3 Optimisasi bentuk dengan kendala panjang
+
+##### Persegi panjang dengan keliling tetap
+
+Misalkan pagar dengan panjang total $P\gt 0$ dipakai untuk empat sisi persegi panjang. Tetapkan lebar $x$ dan panjang $y=P/2-x$, dengan $0\lt x\lt P/2$. Luas
+
+```math
+A(x)=x(P/2-x).
+```
+
+Pada perluasan tertutup $[0,P/2]$, luas kontinu; di kedua ujung luas nol. Turunan $A'(x)=P/2-2x$, sehingga kandidat $x=P/4$. Nilainya $P^2/16\gt 0$, lebih baik dari ujung degenerasi. Jadi maksimum tercapai pada persegi dengan sisi $P/4$.
+
+Kita juga dapat melengkapkan kuadrat: $A(x)=P^2/16-(x-P/4)^2$. Ini membuktikan maksimum global langsung.
+
+Jika satu sisi sudah disediakan dinding sehingga pagar hanya tiga sisi, kendalanya berubah menjadi $2x+y=P$. Luas $x(P-2x)$ maksimum pada $x=P/4$, $y=P/2$. Persegi tidak lagi optimal. Perbedaan berasal dari kendala, bukan perbedaan kalkulus.
+
+##### Persegi panjang terinskripsi pada lingkaran
+
+Misalkan persegi panjang terletak pada lingkaran jari-jari $R\gt 0$ dengan semua sudut menyentuh lingkaran. Diagonalnya diameter $2R$; jika sisi-sisinya x,y, maka $x^2+y^2=4R^2$. Luas $A=xy$ dengan x,y positif.
+
+Karena akar kuadrat meningkat pada bilangan nonnegatif, memaksimalkan $A$ sama dengan memaksimalkan $A^2=x^2(4R^2-x^2)$. Ambil $u=x^2$, $0\lt u\lt 4R^2$. Fungsi $4R^2u-u^2$ maksimum pada $u=2R^2$. Maka $x=y=\sqrt2R$, luas maksimum $2R^2$.
+
+Transformasi kuadrat hanya aman bila besaran nonnegatif, seperti area atau jarak. Untuk fungsi bertanda, maksimum f tidak selalu maksimum $f^2$.
+
+##### Segitiga dengan keliling tetap
+
+Jika panjang tali $P\gt 0$ membentuk segitiga nondegenerat dengan sisi a,b,c, semikeliling $p=P/2$. Heron memberi
+
+```math
+A^2=p(p-a)(p-b)(p-c).
+```
+
+Ketiga faktor $p-a,p-b,p-c$ positif dan jumlahnya p. AM-GM memberi produknya paling besar $(p/3)^3$ dengan kesamaan ketika semuanya sama. Jadi a=b=c=P/3, dan luas maksimal $\sqrt3P^2/36$. Ini bukti global tanpa harus mendiferensialkan fungsi dua variabel.
+
+Kendala pertidaksamaan segitiga penting: kita tidak boleh memberikan arti luas pada tiga angka yang tidak bisa membentuk segitiga.
+
+##### Persegi di dalam persegi
+
+Untuk persegi luar sisi L, letakkan persegi dalam berpusat sama dan berotasi $\theta\in[0,\pi/2]$ terhadap sisi luar, dengan keempat sudut menyentuh sisi-sisi persegi luar. Proyeksi lebar persegi sisi s adalah $s(\cos\theta+\sin\theta)$. Maka $s=L/(\cos\theta+\sin\theta)$.
+
+Meminimalkan s atau luasnya setara dengan memaksimalkan $\cos\theta+\sin\theta=\sqrt2\cos(\theta-\pi/4)$, yang maksimum $\sqrt2$ pada $\theta=\pi/4$. Luas minimal $L^2/2$. Asumsi semua sudut menyentuh sisi berbeda memastikan persegi tidak dapat sekadar menyusut bebas ke satu titik.
+
+#### 8.1 A.4 Bentuk tiga dimensi: volume, luas, dan asumsi penutup
+
+##### Silinder tertutup dengan volume tetap
+
+Ambil silinder tegak berjari-jari r dan tinggi h positif, volume tetap $V\gt 0$ dan luas bahan **termasuk** dua tutup bulat.
+
+```math
+V=\pi r^2h,\qquad S=2\pi r^2+2\pi rh.
+```
+
+Eliminasi h: $h=V/(\pi r^2)$, sehingga
+
+```math
+S(r)=2\pi r^2+\frac{2V}{r},\qquad r\gt 0.
+```
+
+Pada kedua ujung terbuka ($r\to0^+$ dan $r\to\infty$), S menuju $+\infty$. Turunan
+
+```math
+S'(r)=4\pi r-\frac{2V}{r^2}
+=\frac{4\pi r^3-2V}{r^2}
+```
+
+negatif sebelum $r_*=(V/(2\pi))^{1/3}$ dan positif sesudahnya. MVT menjamin S menurun lalu meningkat, sehingga minimum global tunggal. Pada r tersebut, $V=2\pi r^3$ sehingga $h=2r$.
+
+Jika silinder tanpa tutup atas, luas menjadi $\pi r^2+2V/r$. Kondisi optimal $2\pi r^3=2V$, sehingga $h=r$. Menggunakan hasil “tinggi dua kali radius” untuk wadah tanpa tutup salah karena fungsi tujuan berbeda.
+
+##### Kerucut dari segitiga siku-siku
+
+Segitiga siku-siku dengan hipotenusa panjang tetap L diputar terhadap salah satu sisi siku-siku sehingga terbentuk kerucut tegak tinggi h dan jari-jari r. Kendalanya $r^2+h^2=L^2$, $0\lt h\lt L$. Volume
+
+```math
+V(h)=\frac{\pi}{3}(L^2-h^2)h.
+```
+
+Turunan $\pi(L^2-3h^2)/3$ berubah tanda dari positif ke negatif pada $h=L/\sqrt3$. Kedua ujung degenerasi volume nol; kandidat interior memberi maksimum global. Radius $r=L\sqrt{2/3}$.
+
+##### Silinder di dalam kerucut
+
+Ambil kerucut tegak tinggi H dan radius dasar R. Silinder memiliki sumbu sama, dasar pada bidang dasar kerucut dan lingkaran atas menyentuh sisi kerucut. Dari segitiga sebangun, $h=H(1-r/R)$ dengan $0\lt r\lt R$.
+
+- **Volume:** $V=\pi H r^2(1-r/R)$. Turunannya $\pi H r(2-3r/R)$, maksimum pada $r=2R/3$ dan $h=H/3$.
+- **Luas selimut:** $S=2\pi H r(1-r/R)$, maksimum pada $r=R/2$ dan $h=H/2$.
+- **Luas total:** $S_{\mathrm{total}}=2\pi r^2+2\pi rh$. Jika H=R, ia menyederhana menjadi $2\pi Rr$, yang meningkat ketat pada $(0,R)$. Supremumnya $2\pi R^2$ ketika $r\to R^-$, tetapi tidak tercapai oleh silinder bertinggi positif.
+
+Kasus terakhir menunjukkan bahwa bentuk optimum tidak selalu ada. Kita tidak boleh memasukkan tinggi nol sebagai “silinder” tanpa mengubah domain fisik. Jika bentuk degenerasi diperbolehkan, nilai batas bisa tercapai sebagai model matematika yang berbeda.
+
+##### Silinder dan kerucut di dalam bola
+
+Ambil bola radius R, silinder tegak bersumbu melalui pusat bola, dengan setengah tinggi z&gt;0, radius r&gt;0 dan kedua lingkaran tepi menyentuh bola. Pythagoras memberi $r^2+z^2=R^2$.
+
+Volume $V=2\pi z(R^2-z^2)$ maksimum pada $z=R/\sqrt3$, $r=R\sqrt{2/3}$, dengan tanda turunan seperti pada contoh kerucut sebelumnya.
+
+Luas selimut $S_{\mathrm{selimut}}=4\pi rz$, maksimum pada $r=z=R/\sqrt2$ karena kendala kuadrat dan AM–GM. Luas total $S_{\mathrm{total}}=2\pi r^2+4\pi rz$ berbeda. Tetapkan $t=z/r\gt 0$ sehingga $r^2=R^2/(1+t^2)$:
+
+```math
+S_{\mathrm{total}}(t)=2\pi R^2\frac{1+2t}{1+t^2}.
+```
+
+Turunan pecahan sebanding $1-t-t^2$, sehingga maksimum global terjadi pada $t=(\sqrt5-1)/2$; turunan positif sebelum dan negatif sesudah. Ini memberi $r=R/\sqrt{1+t^2}$ dan $h=2tr$.
+
+Untuk kerucut dalam bola dengan puncak di titik atas bola, tinggi h diukur ke arah bidang alas yang tegak lurus sumbu melalui pusat. Nilai tinggi antara 0 dan $2R$, dan $r^2=R^2-(R-h)^2=2Rh-h^2$. Volume
+
+```math
+V(h)=\frac{\pi}{3}(2Rh^2-h^3)
+```
+
+mempunyai turunan $\frac{\pi}{3}h(4R-3h)$; maksimum pada $h=4R/3$ dan $r=2\sqrt2R/3$. Verifikasi ujung-ujung degenerasi memberi nol. Semua bentuk ini berdasarkan geometri ideal; toleransi bahan, tebal dinding, dan batas manufaktur dapat mengubah optimum.
+
+#### 8.1 A.5 Jarak, lintasan, refleksi, dan refraksi
+
+##### Jarak titik ke garis
+
+Untuk titik $P=(u,v)$ dan garis $y=mx+b$, kandidat titik kaki $Q=(x,mx+b)$. Kuadrat jarak
+
+```math
+D^2(x)=(x-u)^2+(mx+b-v)^2.
+```
+
+Fungsi ini kuadratik dengan koefisien utama $1+m^2\gt 0$. Turunannya nol tepat ketika
+
+```math
+x-u+m(mx+b-v)=0,
+\quad x_*=\frac{u+m(v-b)}{1+m^2}.
+```
+
+Ini minimum global, dan secara geometris kondisi tersebut menyatakan vektor $Q-P$ ortogonal terhadap arah garis $(1,m)$. Untuk garis umum $Ax+By+C=0$, $(A,B)\ne(0,0)$, vektor normalnya $(A,B)$; proyeksi tegak lurus memberi jarak
+
+```math
+d=\frac{|Au+Bv+C|}{\sqrt{A^2+B^2}}.
+```
+
+Nilai mutlak penting karena jarak tidak negatif. Rumus ini berlaku juga pada garis vertikal. Bila kita meminimalkan jarak ke **ruas** garis yang dibatasi, kaki proyeksi mungkin berada di luar ruas; ujung-ujung perlu diperiksa.
+
+##### Hukum refleksi dari lintasan terpendek
+
+Dalam bidang, ambil titik $P=(0,a)$ dan $Q=(L,b)$ dengan a,b,L positif, serta garis cermin horizontal $y=0$. Jalur dari P lewat $X=(x,0)$ ke Q mempunyai panjang
+
+```math
+\ell(x)=\sqrt{x^2+a^2}+\sqrt{(L-x)^2+b^2}.
+```
+
+Jika titik pantul bebas pada seluruh garis, $\ell\to+\infty$ saat $|x|\to+\infty$. Turunan
+
+```math
+\ell'(x)=\frac{x}{\sqrt{x^2+a^2}}-\frac{L-x}{\sqrt{(L-x)^2+b^2}}.
+```
+
+Untuk $x\lt 0$, turunan negatif; untuk $x\gt L$, positif. Di interval $(0,L)$, turunan kedua adalah
+
+```math
+\ell''(x)=\frac{a^2}{(x^2+a^2)^{3/2}}
++\frac{b^2}{((L-x)^2+b^2)^{3/2}}\gt 0.
+```
+
+Jadi $\ell'$ meningkat ketat, berubah tanda antara 0 dan L. Akar tunggal adalah minimum global.
+
+Sudut masuk dan pantul terhadap **normal** (garis tegak lurus cermin) adalah $\alpha,\beta$, dengan $\sin\alpha=x/\sqrt{x^2+a^2}$ dan $\sin\beta=(L-x)/\sqrt{(L-x)^2+b^2}$. Kondisi stasioner memberi $\sin\alpha=\sin\beta$, sehingga $\alpha=\beta$ pada rentang sudut lancip. Ini hukum refleksi dalam model lintasan terpendek.
+
+Pembuktian geometri alternatif: cerminkan P ke $(0,-a)$. Panjang dari P ke X sama dengan panjang dari bayangan ke X. Jumlah dua ruas dari bayangan ke Q paling kecil bila membentuk garis lurus (ketaksamaan segitiga). Titik perpotongan garis dengan cermin memiliki $x_*=La/(a+b)$. Kedua metode cocok.
+
+##### Refraksi: ketika kecepatan di kedua medium berbeda
+
+Sekarang P dan Q berada di sisi berlawanan batas lurus antara dua medium homogen, dengan laju rambat positif tetap $v_1,v_2$. Ambil $P=(0,a)$, $Q=(L,-b)$, dan titik potong X di garis batas. Model optika geometris meminimalkan waktu:
+
+```math
+\mathcal T(x)=\frac{\sqrt{x^2+a^2}}{v_1}
++\frac{\sqrt{(L-x)^2+b^2}}{v_2}.
+```
+
+Turunan kedua positif, sehingga argumen minimum global seperti sebelumnya berlaku. Kondisi turunan nol:
+
+```math
+\frac{\sin\alpha}{v_1}=\frac{\sin\beta}{v_2}.
+```
+
+Jika didefinisikan indeks bias $n_i=c/v_i$ terhadap laju acuan c yang sama, didapat $n_1\sin\alpha=n_2\sin\beta$ (hukum Snell). Sudut terhadap normal, bukan permukaan. Saat cepat rambat sama, kondisi memberi arah lurus; saat $v_2\lt v_1$, sudut di medium kedua lebih kecil terhadap normal.
+
+Penurunan ini memakai asumsi dua medium homogen, batas lurus, titik penyeberangan bebas, dan model prinsip waktu minimum. Kita tidak menyimpulkan semua lintasan cahaya selalu minimum global dalam konfigurasi sembarang; batas geometris, refleksi total internal, dan optika gelombang memerlukan kondisi lain.
+
+##### Model lintasan gabungan
+
+Pada danau bulat radius R, anggap titik keberangkatan dan tujuan saling berseberangan, perahu dapat mendarat pada tepi di antara keduanya, dan orang mendayung dengan laju $v_r\gt 0$ serta berjalan di busur dengan laju $v_w\gt 0$. Parameter $\theta\in[0,\pi]$ adalah sudut pusat antara titik awal dan titik pendaratan.
+
+Panjang jalur $D=2R\sin(\theta/2)+R(\pi-\theta)$. Turunannya $R(\cos(\theta/2)-1)\le0$. Panjang terbesar dicapai dengan berjalan seluruh busur, terkecil dengan mendayung diameter.
+
+Waktu total
+
+```math
+T(\theta)=\frac{2R\sin(\theta/2)}{v_r}
++\frac{R(\pi-\theta)}{v_w}.
+```
+
+Turunan kedua $-R\sin(\theta/2)/(2v_r)\le0$; fungsi konkaf pada interval ini. Jadi minimum terjadi pada salah satu ujung: waktu seluruh dayung $2R/v_r$, atau seluruh jalan $\pi R/v_w$. Titik stasioner interior, jika ada, justru maksimum waktu. Fungsi tujuan “lihat sebanyak mungkin pemandangan” di sini diproksi dengan panjang perjalanan, bukan ukuran subjektif yang telah terbukti.
+
+#### 8.1 A.6 Optimisasi bentuk dan posisi dengan sudut
+
+##### Sektor lingkaran
+
+Sektor jari-jari R dengan sudut pusat $\theta$ radian memiliki luas tetap $A\gt 0$, dengan $0\lt \theta\le2\pi$. Untuk sektor dengan dua sisi radial sebagai bagian pagar, secara fisik pilih $0\lt \theta\lt 2\pi$. Rumus panjang pagar $P=2R+R\theta$, dan $A=R^2\theta/2$ memberi
+
+```math
+P(R)=2R+\frac{2A}{R},
+\qquad R\gt \sqrt{A/\pi}.
+```
+
+Turunan $2-2A/R^2$ berubah tanda dari negatif ke positif di $R=\sqrt A$, yang memenuhi domain. Maka minimum global untuk model sektor bersisi radial dicapai pada $\theta=2$ radian, dengan $P=4\sqrt A$.
+
+Jika $\theta=2\pi$ diizinkan sebagai lingkaran utuh **tanpa pagar radial**, fungsi tujuan berubah di titik tersebut: keliling lingkaran $2\sqrt{\pi A}$, bukan $2R+2\pi R$. Ia lebih kecil dari $4\sqrt A$. Bentuk optimum bergantung pada definisi pagar.
+
+##### Trapesium dalam setengah lingkaran
+
+Ambil setengah lingkaran radius R dan trapesium dengan alas bawah sepanjang diameter $2R$, alas atas sejajar diameter dan kedua ujung menyentuh busur. Jika setengah panjang alas atas x, tinggi $\sqrt{R^2-x^2}$ dengan $0\le x\le R$.
+
+```math
+A(x)=(R+x)\sqrt{R^2-x^2}.
+```
+
+Kuadrat area mempunyai turunan $2(R+x)^2(R-2x)$ (mengembangkan $(R+x)^2(R^2-x^2)$ dan memfaktorkan). Tanda positif sebelum $x=R/2$, negatif sesudahnya. Maksimum global terjadi pada $x=R/2$, tinggi $\sqrt3 R/2$, area $3\sqrt3R^2/4$. Jika alas bawah tidak ditetapkan tetapi boleh menjadi bagian diameter, memilih seluruh diameter tidak memperkecil area pada ketinggian tetap.
+
+##### Dua ruas bersudut siku-siku dalam lingkaran
+
+Ambil lingkaran berpusat asal radius R, dan titik P=(x,0) bergerak sepanjang diameter horizontal. Dua sinar dari P mengarah ke atas dengan vektor satuan $(1/\sqrt2,1/\sqrt2)$ dan $(-1/\sqrt2,1/\sqrt2)$, sehingga sudut keduanya tetap siku-siku. Panjang ruas sampai tepi lingkaran berturut-turut adalah
+
+```math
+t_\pm=\mp\frac{x}{\sqrt2}+\sqrt{R^2-x^2/2}.
+```
+
+Rumus didapat dengan mensubstitusikan koordinat $P+t v$ ke persamaan lingkaran dan memilih akar nonnegatif. Jumlah $t_++t_-=2\sqrt{R^2-x^2/2}$ maksimum di $x=0$, yaitu $2R$. Arah kedua sinar ditetapkan eksplisit; jika sudutnya ikut berotasi tanpa batas, persoalan pengoptimalannya berbeda.
+
+##### Poligon terinskripsi
+
+Untuk poligon cembung dengan n≥3 titik berbeda pada lingkaran radius R, urutkan titik menurut sudut putar. Misal selisih sudut berurutan $\theta_i\gt 0$ dengan $\sum_i\theta_i=2\pi$. Formula luas bertanda dari determinan memberi
+
+```math
+A=\frac{R^2}{2}\sum_{i=1}^n\sin\theta_i.
+```
+
+Formula berlaku walaupun pusat di luar poligon: suku dengan celah sudut besar dapat negatif, tetapi luas total orientasi berlawanan jarum jam positif. Perluasan ke domain kompak $\theta_i\ge0$, $\sum\theta_i=2\pi$ memungkinkan memakai EVT untuk fungsi kontinu pada simplex (atau ambil barisan maksimum dengan subbarisan konvergen; sifat kompak sudah dibahas dalam Precalculus).
+
+Jika dua celah bersebelahan $\alpha,\beta$ tidak sama dan $0\lt \alpha+\beta\lt 2\pi$, gantikan keduanya oleh rata-rata. Identitas
+
+```math
+\sin\alpha+\sin\beta
+=2\sin\frac{\alpha+\beta}{2}\cos\frac{\alpha-\beta}{2}
+\lt 2\sin\frac{\alpha+\beta}{2}
+```
+
+menunjukkan luas total meningkat. Jika semua celah nol kecuali satu bernilai $2\pi$, luas nol dan bukan maksimum (poligon beraturan memiliki luas positif). Pada kandidat maksimum lainnya, ada paling sedikit dua celah positif. Selama tidak semua celah sama, terdapat pasangan bersebelahan tidak sama dengan jumlah di antara 0 dan $2\pi$: bila dua celah positif berjumlah seluruh $2\pi$, pilih salah satu bersebelahan dengan celah nol (n≥3). Jadi maksimum tidak mungkin memiliki celah-celah tak sama. Semua $\theta_i=2\pi/n$.
+
+Kesimpulan: poligon beraturan memaksimalkan luas, dengan $A_{\max}=\tfrac12 nR^2\sin(2\pi/n)$. Untuk dua segitiga bersebelahan dengan jumlah sudut tetap $\alpha+\beta$ antara 0 dan $2\pi$, argumen yang sama memberi luas maksimal ketika kedua sudut sama.
+
+##### Benda kaku melewati koridor
+
+Dua koridor tegak lurus dengan lebar a,b&gt;0, lantai horizontal. Untuk batang tipis kaku dan tanpa tebal, pada orientasi lancip $\theta\in(0,\pi/2)$ ketika batang menyentuh sudut dalam, panjang terbesar yang tersedia untuk orientasi itu dalam model adalah
+
+```math
+L(\theta)=\frac a{\sin\theta}+\frac b{\cos\theta}.
+```
+
+Dasar geometri berasal dari dua segitiga siku-siku: panjang bagian batang yang melintasi lebar a adalah a/sin θ, bagian lainnya b/cos θ. Untuk memutar batang melalui semua orientasi, panjangnya tidak boleh melebihi **batas paling ketat** di sepanjang orientasi tersebut; maka kita minimalkan L, bukan memaksimalkannya.
+
+Diferensiasi memberi $L'= -a\cos\theta/\sin^2\theta+b\sin\theta/\cos^2\theta$. Kondisi nol setara $b\sin^3\theta=a\cos^3\theta$, atau $\tan^3\theta=a/b$. Karena tan meningkat pada rentang ini, kandidat tunggal, dan turunan berubah dari negatif ke positif. Kedua ujung menuju tak hingga.
+
+Dengan substitusi sin dan cos dari rasio tersebut,
+
+```math
+L_{\min}=(a^{2/3}+b^{2/3})^{3/2}.
+```
+
+Ini merupakan ambang panjang batang dalam model koridor tak terbatas, tanpa ketebalan, tanpa rintangan lain, dan gerakan yang dapat diatur pada tiap orientasi. Untuk koridor nyata dengan kusen, ketebalan, atau ruang terbatas, rumus itu tidak otomatis menjamin dapat lewat.
+
+##### Lipatan segitiga pada kertas
+
+Misalkan lebar lembar panjang adalah a. Sudut kanan bawah (a,0) dipindahkan dengan lipatan lurus ke (0,b) pada sisi kiri, dengan $b\gt 0$. Garis lipatan adalah pembagi tegak lurus ruas antara dua titik tersebut, melewati $(a/2,b/2)$ dan memiliki gradien a/b.
+
+Untuk **lipatan satu sudut berbentuk segitiga** yang memotong sisi bawah dan sisi kanan, diperlukan $0\lt b\le a$ dan panjang lembar melebihi titik potong pada sisi kanan. Titik potong bawah $((a^2-b^2)/(2a),0)$ dan kanan $(a,(a^2+b^2)/(2b))$. Panjang lipatan
+
+```math
+\ell(b)=\frac{(a^2+b^2)^{3/2}}{2ab}.
+```
+
+Untuk b&gt;0, turunan logaritmik
+
+```math
+\frac{\ell'(b)}{\ell(b)}
+=\frac{3b}{a^2+b^2}-\frac1b
+=\frac{2b^2-a^2}{b(a^2+b^2)}.
+```
+
+Tandanya negatif hingga $b=a/\sqrt2$, lalu positif. Panjang minimum $3\sqrt3 a/4$. Bila lembar terlalu pendek atau diizinkan lipatan yang melintasi dua sisi panjang sekaligus, himpunan lipatan dan masalah minimum berbeda; syarat segitiga tidak boleh disembunyikan.
+
+#### 8.1 A.7 Domain terbuka, tak terbatas, dan kegagalan pencapaian
+
+Pada interval terbuka, supremum atau infimum tidak harus tercapai. Contoh $f(x)=x$ pada $(0,1)$ mempunyai infimum 0 dan supremum 1, tetapi tidak memiliki minimum atau maksimum. Tidak ada alasan menambahkan ujung yang dikeluarkan domain.
+
+Sebaliknya $f(x)=x+1/x$ pada $(0,\infty)$ mempunyai minimum 2 di 1, walaupun domain terbuka dan tak terbatas. Buktinya $x+1/x-2=(x-1)^2/x\ge0$, atau gunakan tanda $1-1/x^2$. Supremumnya tidak berhingga, bukan maksimum.
+
+**Pemotongan ke interval kompak.** Jika f kontinu pada real dan $f(x)\to+\infty$ saat $x\to\pm\infty$, pilih nilai acuan $f(0)$. Ada M sehingga $f(x)\gt f(0)$ untuk $|x|\gt M$. EVT pada $[-M,M]$ memberi minimum yang tidak lebih dari $f(0)$; karena semua nilai di luar interval lebih besar, ia minimum global. Argumen berlaku pada polinom berderajat genap dengan koefisien utama positif.
+
+Untuk fungsi positif kontinu dengan $f(x)\to0$ di kedua arah tak hingga, pilih titik a dengan $f(a)\gt 0$. Di luar interval cukup besar, nilai lebih kecil dari $f(a)$; EVT memberi maksimum global di dalam interval. Infimum nol tidak tercapai karena fungsi positif. Contoh $1/(1+x^2)$ memiliki maksimum 1 dan infimum 0 tanpa minimum.
+
+##### Konveksitas memberi pemeriksaan global
+
+Untuk f terdiferensialkan pada interval dan turunan meningkat, f konveks. Jika $f'(c)=0$, turunan tidak positif di kiri c, tidak negatif di kanan c. Dengan MVT, fungsi menurun lalu meningkat secara nonketat. Ini cukup untuk minimum global di c. Konveksitas ketat atau tanda ketat pada kedua sisi memberikan keunikan. Namun hipotesis titik stasioner harus diperiksa: $e^x$ konveks ketat di seluruh real tetapi tidak memiliki minimum real.
+
+Fungsi $f(x)=x/(1+x^2)$ pada real memiliki turunan $(1-x^2)/(1+x^2)^2$, sehingga maksimum lokal di 1 dan minimum di −1. Limit di kedua arah nol; kedua nilai ekstrem juga global, masing-masing $1/2,-1/2$. Fungsi rasional dengan titik pole memerlukan analisis tiap komponen domain. Misalnya $x+1/(x-1)$ mempunyai domain x≠1; jika kita menemukan minimum pada x&gt;1, itu tidak berarti minimum global pada seluruh domain karena sisi kiri dapat tak berbatas bawah.
+
+Untuk fungsi yang tidak mulus, perhatikan topologi domain. Ambil kurva $(y-x^2)^2=x^5$. Domain real x≥0 dan dua cabang $y=x^2\pm x^{5/2}$. Pada x=0, kedua cabang menuju y=0, dan keduanya positif pada x&gt;0 cukup kecil. Jadi titik asal merupakan minimum lokal relatif kurva terhadap koordinat y, meskipun cabangnya tidak memiliki lingkungan dua sisi di x. Pada cabang bawah, turunan $2x-\tfrac52x^{3/2}$ nol pada x=0 dan $x=(4/5)^2$; titik kedua adalah maksimum lokal cabang tersebut, sementara pada cabang atas tidak demikian. Sebuah relasi dua cabang bukan satu fungsi tunggal sampai cabang dipilih. Ini memperbaiki kebiasaan lama yang mensyaratkan tetangga kiri dan kanan bagi setiap ekstremum, termasuk endpoint.
+
+#### 8.1 A.8 Latihan bertingkat
+
+Dalam setiap masalah optimisasi, tuliskan fungsi tujuan, domain pilihan, kandidat (termasuk ujung dan titik nonsmooth), kemudian bukti global. Hasil ukuran tanpa alasan optimum belum merupakan jawaban yang lengkap.
+1. Cari maksimum/minimum $f=x^2-4x+1$ pada [0,5].
+2. Untuk $f=|x+1|$ pada [−3,2], tentukan ekstrem dan alasan perlu memeriksa titik nondiferensial.
+3. Cari minimum $f=x^4$ pada R. Apakah uji turunan kedua positif diperlukan?
+4. Fungsi $f(x)=1/x$ pada domain (0,∞). Apakah maksimum atau minimum tercapai?
+5. Temukan minimum jumlah kuadrat galat data 2,3,10.
+6. Minimalkan jumlah galat mutlak data 1,4,6,9.
+7. Untuk $a\gt 0$, tunjukkan $F(x)=1/(1+|x|)+1/(1+|x-a|)$ maksimum pada x=0 atau a.
+8. Perimeter 48 m untuk persegi panjang tertutup. Berapa ukuran dan luas terbesar?
+9. Pagar 36 m tiga sisi persegi panjang di dekat dinding; cari panjang dan lebar serta luas maksimum.
+10. Lingkaran radius 5 cm. Cari area maksimum persegi panjang terinskripsi.
+11. Keliling segitiga tetap 24 cm; berapa luas maksimum?
+12. Persegi dalam memiliki sudut menyentuh tiap sisi persegi luar sisi 10. Tentukan luas minimumnya.
+13. Silinder tertutup volume $54\pi$ cm³; tentukan radius, tinggi dan luas minimum.
+14. Silinder tanpa tutup volume $64\pi$ cm³; tentukan ukuran luas minimum.
+15. Segitiga siku-siku dengan hipotenusa $6\sqrt3$ cm menghasilkan kerucut. Temukan h/r terbaik untuk volume.
+16. Silinder inskripsi kerucut dengan R=9, H=12 cm. Tentukan radius/tinggi untuk memaksimalkan volume.
+17. Untuk kerucut yang sama, tentukan silinder luas selimut maksimum.
+18. Jika R=H=10 cm, apakah luas total silinder positif-tinggi di dalam kerucut mempunyai maksimum?
+19. Bola R=6 cm. Cari volume maksimum silinder inskripsi dan h/r.
+20. Bola R=4 cm. Cari kerucut inskripsi volume terbesar.
+21. Jarak titik (2,1) ke garis y=2x+3. Cari kaki proyeksi dan panjangnya.
+22. Tentukan jarak (−2,4) ke garis 3x+4y−5=0.
+23. Jarak titik (3,4) ke ruas sumbu x dari x=0 hingga x=1. Apakah kaki tegak lurus solusi?
+24. Cermin horizontal, P=(0,2) dan Q=(9,4). Cari titik pantul minimum dan panjang lintasan.
+25. Pada model dua medium, v2=v1/2. Jika sudut masuk α=30°, cari sin β dan jelaskan.
+26. Danau radius 2 km; laju dayung 4 km/jam, jalan 8 km/jam. Pilih rute waktu minimum model seberang.
+27. Sektor luas A=36 m² dengan dua pagar radial. Tentukan R, θ, perimeter minimal.
+28. Apabila lingkaran penuh tanpa pagar radial juga diizinkan pada A=36, bandingkan total pagar.
+29. Trapesium dalam setengah lingkaran R=8 cm dengan alas penuh diameter. Cari ukuran area maksimum.
+30. Dua ruas siku-siku dengan arah seperti A.6 pada radius 7 cm. Carilah panjang total maksimal.
+31. Poligon segi enam beraturan inskripsi R=3 cm: berapa area maksimum semua segi enam inskripsi?
+32. Dua koridor lebar 3 m dan 4 m; nyatakan ambang panjang batang tipis.
+33. Kertas lebar a=8 cm, lipatan segitiga satu sudut seperti A.6. Berapa b optimum dan panjang lipatan?
+34. Buktikan $f(x)=x^4-3x^2+2$ memiliki minimum global tanpa menilai grafik.
+35. Untuk $f(x)=1/(1+x^4)$ pada real, apa supremum/infimum?
+36. Untuk kurva relasi $y^2=x^3$, periksa ekstrem y di titik asal relatif seluruh kurva.
+
+#### 8.1 A.9 Solusi latihan
+
+1. Turunan $2x-4=0$ di 2. f(0)=1, f(2)=−3, f(5)=6; minimum −3, maksimum 6.
+2. f(−1)=0 minimum; f(−3)=2, f(2)=3 maksimum. Turunan tidak ada di −1 tetapi titik interior ini kandidat.
+3. Minimum 0 pada x=0 dari nonnegativitas; f''(0)=0, sehingga uji turunan kedua tidak menyelesaikan namun minimum tetap ada.
+4. Menurun ketat; tak terbatas di atas, infimum 0 tidak tercapai.
+5. Rata-rata 5. Galat kuadrat $9+4+25=38$ (minimum global).
+6. Setiap x∈[4,6] meminimalkan, dengan jumlah 10. Kemiringan nol di antara dua median.
+7. Di $x\lt 0$ kedua suku meningkat, di $x\gt a$ keduanya menurun. Di $[0,a]$ fungsi $1/(1+x)+1/(1+a-x)$ konveks ketat (kedua turunan kedua positif), jadi maksimum pada ujung; nilai $1+1/(1+a)$.
+8. Sisi 12 m, luas 144 m². Gunakan kuadrat lengkap atau tanda turunan.
+9. Lebar tegak dinding 9 m, sisi sejajar dinding 18 m; luas 162 m².
+10. Sisi masing-masing $5\sqrt2$ cm dan luas 50 cm².
+11. Segitiga sama sisi 8 cm; luas $16\sqrt3$ cm² dari Heron dan AM–GM.
+12. Rotasi 45°, sisi $10/\sqrt2$, luas 50.
+13. r=(V/(2π))^(1/3)=3 cm, h=6 cm, S=$54\pi$ cm².
+14. r=(V/π)^(1/3)=4 cm, h=4 cm, S=$48\pi$ cm².
+15. h=6 cm, r=$6\sqrt2$ cm; volume $144\pi$ cm³.
+16. r=6 cm, h=4 cm, volume $144\pi$ cm³.
+17. r=4,5 cm, h=6 cm, selimut $54\pi$ cm².
+18. Tidak; $S=20\pi r$ pada $0\lt r\lt 10$, supremum 200π cm² tidak tercapai.
+19. z=2√3 cm, h=4√3 cm, r=2√6 cm. V=$96\sqrt3\pi$ cm³.
+20. h=16/3 cm, r=8√2/3 cm, volume $2048\pi/81$ cm³.
+21. x_*=(2+2(1−3))/5=−2/5, y=11/5. Jarak $|2(2)-1+3|/\sqrt5=6/\sqrt5$.
+22. $|-6+16-5|/5=1$.
+23. Proyeksi x=3 di luar ruas. Minimum di (1,0), jarak √20=2√5.
+24. Refleksi P ke (0,−2), titik potong x=9·2/(2+4)=3, panjang $\sqrt{9^2+6^2}=3\sqrt{13}$.
+25. Hukum refraksi $\sin\beta=(v_2/v_1)\sin\alpha=1/4$; β lancip lebih kecil dari α, dalam asumsi batas dua medium.
+26. Dayung diameter waktu 4/4=1 jam. Jalan setengah busur waktu 2π/8=π/4 jam, lebih cepat; interior tidak dapat minimum karena konkaf.
+27. R=√A=6 m, θ=2 rad, panjang 24 m.
+28. Keliling lingkaran $12\sqrt\pi\lt 24$, sehingga lebih hemat daripada sektor radial; beda aturan pagar.
+29. Setengah alas atas x=4 cm, tinggi $4\sqrt3$ cm, alas bawah 16 cm, atas 8 cm, area $48\sqrt3$ cm².
+30. P di pusat; total 14 cm.
+31. $(6/2)9\sin(\pi/3)=27\sqrt3/2$ cm².
+32. $(3^{2/3}+4^{2/3})^{3/2}$ m, dari minimum orientasi; asumsi koridor ideal.
+33. b=$4\sqrt2$ cm, panjang minimum $6\sqrt3$ cm, asumsikan panjang kertas cukup.
+34. f→∞ pada kedua arah; EVT setelah membatasi interval. f'=$2x(2x^2-3)$ dengan titik 0, ±√(3/2). f(0)=2 dan f(±√(3/2))=−1/4; minimum global −1/4.
+35. Maksimum/supremum 1 di 0, infimum 0 tidak tercapai; f positif dan menuju nol kedua arah.
+36. Domain x≥0, dua cabang y=±x^(3/2) memberi nilai positif dan negatif arbitrer dekat asal. Asal bukan ekstrem y pada seluruh relasi, tetapi menjadi minimum cabang atas dan maksimum cabang bawah relatif domain cabangnya.
+
+#### 8.1 A.10 Evaluasi penguasaan
+
+1. Maksimalkan $f=x(10-x)$ pada (0,6), periksa endpoint terbuka.
+2. Diberikan empat angka 2,5,7,14. Bandingkan minimizer galat kuadrat dan absolut.
+3. Silinder tertutup volume $128\pi$ cm³, cari ukuran minimum luas dan buktikan global.
+4. Buktikan bentuk kerucut volume maksimum dalam bola radius R mempunyai tinggi 4R/3.
+5. P=(0,3), Q=(8,1), cermin y=0. Tentukan titik refleksi minimum dengan bukti geometris.
+6. Dua koridor masing-masing lebar 2 m. Turunkan panjang ambang model batang.
+7. Tentukan maksimum luas trapesium terinskripsi setengah lingkaran radius 4 dengan alas bawah diameter.
+8. Jelaskan mengapa silinder h&gt;0 dalam kerucut R=H tidak mempunyai maksimum luas total.
+
+#### 8.1 A.11 Kunci evaluasi
+
+1. Stasioner x=5, f=25, maksimum global dari kuadrat lengkap. Infimum 0 saat x→0⁺ tidak tercapai; x→6 menghasilkan 24, bukan minimum.
+2. Rata-rata 7 meminimalkan kuadrat; semua x∈[5,7] meminimalkan absolut. Bukti kuadrat lengkap dan kemiringan bagian.
+3. S=2πr²+256π/r. Turunan memiliki nol r=4, tanda negatif lalu positif; h=8, S=96π. Kedua batas menuju ∞.
+4. $V(h)=\pi h^2(2R-h)/3$, h∈[0,2R]; turunan πh(4R−3h)/3 positif lalu negatif, ujung nol. Maksimum di 4R/3.
+5. Cerminkan P=(0,−3); segmen ke Q memotong y=0 pada x=6. Jumlah ruas paling pendek adalah segmen lurus dengan panjang √(64+16)=4√5.
+6. L=2/sin θ+2/cos θ, turunan nol θ=π/4, negatif lalu positif. Ambang $4\sqrt2$ m.
+7. A=(4+x)√(16−x²), A²'=$2(4+x)^2(4-2x)$, maksimum x=2, tinggi $2\sqrt3$, area $12\sqrt3$.
+8. S=2πRr pada r∈(0,R), meningkat; batas 2πR² hanya tercapai jika r=R,h=0 yang melanggar domain.
+
+Target pribadi 7 dari 8 benar dengan rumus, asumsi, domain dan alasan. Ulangi contoh yang terkait dengan jawaban salah; evaluasi CI08 lengkap menyusul.
+
+#### 8.1 A.12 Kredit dan batas sumber
+
+- R4 Michael Spivak, *Calculus* edisi keempat (2008), Ch7 pp.122–132 dan Ch11 pp.188–218, dibaca langsung: jaminan ekstrem, Fermat, tanda turunan dan kondisi global, khususnya latihan 4–20 pp.206–208 (rata-rata/median, jarak, refleksi, bentuk ideal, sektor, danau, poligon, lipatan, koridor), teknik pemodelan dan interval terbuka; pembuktian umum MVT, konveksitas, sketsa, L'Hôpital dan galat sudah atau akan dipelajari dalam unit terkait. Tidak mengklaim seluruh latihan Ch11 diselesaikan di sini.
+- R3 Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Bab XI pp.116–131, dibaca langsung: pencarian ekstrem, contoh polinom/rasional dan fungsi bercabang, luas persegi panjang/segitiga, persegi terinskripsi, kerucut/silinder/bola. Definisi ekstrem relatif endpoint/cusp diperiksa; kasus degenerasi dan batas terbuka dibedakan secara eksplisit.
+- R7 Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?* edisi kedua (1996), VIII §3 pp.427–433, berdasarkan audit OCR halaman aktual tim penulis sebelumnya: aturan turunan dan contoh refleksi/refraksi. Semua model, pembuktian, latihan dan angka ditulis ulang secara orisinal dengan asumsi dinyatakan.
+
+### Bab 8.1 B — Laju terkait, kinematika, dan model eksponensial
+
+#### 8.1 B.1 Laju yang saling terhubung
+
+Laju terkait (*related rates*) adalah perubahan beberapa besaran terhadap waktu yang dihubungkan oleh suatu persamaan model. Kita mengetahui laju satu besaran dan ingin menentukan laju besaran lain pada saat tertentu.
+
+Pertama tentukan variabel yang berubah. Misalnya $r(t)$ adalah radius dalam sentimeter dan $A(t)$ luas daerah dalam sentimeter persegi. Jika $A=\pi r^2$ selalu benar, kita boleh menurunkan identitas terhadap waktu.
+
+```math
+\frac{dA}{dt}=2\pi r(t)\,\frac{dr}{dt}.
+```
+
+Ketergantungan pada t ditulis eksplisit untuk menunjukkan alasan aturan rantai. Mengganti nilai r dengan angka tetap sebelum menurunkan dapat membuat laju hilang secara salah.
+
+Prosedur:
+
+1. Gambar atau deskripsikan hubungan geometris dan arah positif.
+2. Nyatakan nilai sesaat dan laju yang diketahui, masing-masing dengan satuan.
+3. Tulis persamaan yang berlaku pada seluruh lingkungan waktu, bukan hanya satu nilai sesaat.
+4. Turunkan terhadap waktu, mempertahankan variabel yang belum konstan.
+5. Masukkan data sesaat, selesaikan laju yang ditanya, dan periksa bahwa pembagi tak nol serta domain masih sah.
+6. Tafsirkan tanda. Negatif berarti perubahan menuju arah berlawanan dengan konvensi, bukan selalu kesalahan.
+
+#### 8.1 B.2 Lingkaran, bola, dan batas kesebangunan
+
+Misalkan sebuah bola mengembang selalu berbentuk bola, dengan volume $V=\frac43\pi r^3$ serta luas permukaan $S=4\pi r^2$. Dari aturan rantai,
+
+```math
+V'=4\pi r^2r',\qquad S'=8\pi rr'.
+```
+
+Pada r&gt;0, jika diketahui $V'$, kita dapat mengeliminasi $r'$:
+
+```math
+S'=\frac2r V'.
+```
+
+Contoh: pada saat r=5 cm dan volume meningkat $50\ \mathrm{cm}^3/\mathrm s$, laju permukaan $20\ \mathrm{cm}^2/\mathrm s$. Laju radius $50/(100\pi)=1/(2\pi)$ cm/s. Tidak boleh memperkirakan volume meningkat dengan r' saja tanpa faktor area.
+
+Jika $A=\pi r^2$ adalah luas penampang besar melalui pusat bola, $A'=2\pi rr'$. Maka $V'/A'=2r$ saat $A'\ne0$; identitas $V'=2rA'$ juga berlaku jika laju keduanya nol. Misal luas penampang turun 7 cm²/s saat r=4 cm, volume turun 56 cm³/s. Perhitungan ini mengasumsikan penampang pusat, bukan sembarang potongan bidang.
+
+##### Dua lingkaran konsentris
+
+Misalkan radius luar R(t), radius dalam r(t), dan luas gelang selalu tetap K:
+
+```math
+\pi(R^2-r^2)=K.
+```
+
+Turunkan terhadap waktu: $2\pi RR'-2\pi rr'=0$. Jadi $rr'=RR'$ pada r,R&gt;0. Dalam model ini jika luas lingkaran luar bertambah $18\pi$ cm²/s, luas lingkaran dalam juga bertambah sebesar itu. Saat r=3 cm, $r'=18\pi/(6\pi)=3$ cm/s, keliling dalam berubah dengan laju $2\pi r'=6\pi$ cm/s.
+
+Jika K hanya diketahui bernilai tertentu **pada saat itu** tetapi mungkin berubah, turunannya bukan otomatis nol. Hubungan laju di atas bergantung pada luas gelang benar-benar konstan dalam selang waktu.
+
+##### Silinder dan bentuk yang tidak selalu sebangun
+
+Silinder tegak memiliki radius r(t), tinggi h(t), volume $V=\pi r^2h$. Kedua ukuran dapat berubah independen. Dengan aturan hasil kali,
+
+```math
+V'=2\pi rh\,r'+\pi r^2h'.
+```
+
+Jika pada satu saat h=3r, tidak berarti h'=3r'. Hubungan laju itu hanya berlaku jika h=3r secara identik di sekitar waktu tersebut.
+
+Pada silinder tertutup yang tetap sebangun dengan h=3r, kita punya $S=2\pi r^2+2\pi rh=8\pi r^2$ dan $V=3\pi r^3$. Turunannya $S'=16\pi rr'$, $V'=9\pi r^2r'$. Jika $S'=32\pi$ cm²/s saat r=4 cm, $r'=1/2$ cm/s dan $V'=72\pi$ cm³/s.
+
+Untuk bentuk berbeda, misal reservoir berbentuk frustum dengan dasar persegi sisi p dan dinding melebar 1 satuan horizontal ke setiap sisi per kenaikan tinggi 1, sisi permukaan air pada kedalaman h adalah p+2h. Volume air dari rumus frustum
+
+```math
+V(h)=\frac h3\left[p^2+p(p+2h)+(p+2h)^2\right]
+=p^2h+2ph^2+\frac43h^3.
+```
+
+Turunannya $(p+2h)^2h'$. Jika p=6 m, kedalaman 2 m dan air masuk dengan laju neto 3 m³/menit tanpa perubahan bentuk tangki, maka $h'=3/100=0,03$ m/menit. Laju naik berbanding terbalik dengan luas permukaan air sesaat; model tidak mengasumsikan laju tinggi tetap.
+
+#### 8.1 B.3 Jarak bergerak, tangga, bayangan, dan sudut
+
+Misal dua titik bergerak $P(t)=(p_x(t),p_y(t))$ dan $Q(t)=(q_x(t),q_y(t))$. Tentukan $\Delta x=p_x-q_x$ dan $\Delta y=p_y-q_y$. Jarak $d=\sqrt{(\Delta x)^2+(\Delta y)^2}$.
+
+Jika d(t)&gt;0, mendiferensialkan $d^2$ memberi
+
+```math
+d'=\frac{\Delta x\,\Delta x'+\Delta y\,\Delta y'}d.
+```
+
+Pembagi d tidak boleh nol. Ketika kedua titik berimpit, jarak dapat membentuk cusp dan turunan mungkin gagal, meskipun koordinat-koordinat masing-masing halus.
+
+Contoh: pada satu saat $P=(4,0)$ m bergerak ke kanan 2 m/s dan $Q=(0,3)$ m bergerak ke atas 1 m/s. Maka $\Delta x=4,\Delta y=-3,\Delta x'=2,\Delta y'=-1,d=5$. Laju jarak $(8+3)/5=11/5$ m/s, positif (menjauh).
+
+
+**Laju dari kelajuan sepanjang kurva.** Misalkan Q bergerak mengikuti kurva $y=\sqrt{3x}$ untuk x&gt;0, dengan arah x meningkat. Pada saat $Q=(3,3)$, laju komponen berhubungan $y'=\frac{3}{2\sqrt{3x}}x'=\frac12x'$. Jika kelajuannya $\sqrt5$ m/s, maka $\sqrt{(x')^2+(x'/2)^2}=\sqrt5$, sehingga $x'=2,\ y'=1$ m/s. Jika arah tidak diberikan, kedua tanda kebalikan juga mungkin; kelajuan sendiri bukan vektor kecepatan.
+
+Pada saat tersebut titik P=(8,0) m bergerak ke kanan 1 m/s. Selisih P−Q adalah (5,−3), dan selisih kecepatan (−1,−1). Maka laju jarak $[-5+3]/\sqrt{34}=-2/\sqrt{34}$ m/s. Ini menegaskan perlunya menentukan arah gerak sebelum memasukkan besar kelajuan.
+
+##### Tangga bersandar
+
+Sebuah tangga panjang 10 m menyandar pada dinding tegak. Jarak kaki x(t) dari dinding dan tinggi ujung y(t) di dinding memenuhi $x^2+y^2=100$, x,y&gt;0. Turunkan terhadap waktu:
+
+```math
+xx'+yy'=0\quad\Longrightarrow\quad y'=-\frac{x}{y}x'.
+```
+
+Saat x=6 m, y=8 m, kaki menjauh dengan laju 0,5 m/s, sehingga ujung atas turun dengan laju bertanda $-3/8$ m/s. Rumus ini hanya berlaku ketika y&gt;0. Di dekat y=0 idealisasi bahwa kaki bergerak dengan laju tetap dapat memerlukan laju ujung yang tak terbatas; jangan menginterpretasikan singularitas model sebagai gerak nyata.
+
+##### Bayangan dengan segitiga sebangun
+
+Lampu titik pada tiang tinggi H&gt;h&gt;0, seseorang tinggi h berjalan menjauh dari tiang dengan jarak x(t). Misal panjang bayangan s(t) di luar kaki orang itu. Dengan bidang datar dan sinar garis lurus, $H/(x+s)=h/s$.
+
+```math
+s=\frac{h}{H-h}x,\qquad s'=\frac{h}{H-h}x'.
+```
+
+Laju ujung bayangan terhadap tiang adalah $x'+s'=Hx'/(H-h)$, berbeda dari laju panjang bayangan. Jika H=6 m, h=1,5 m, x'=1,2 m/s, maka s'=0,4 m/s dan ujung bayangan bergerak 1,6 m/s. Model menganggap ketinggian tetap dan tidak ada penumbra.
+
+##### Sudut dan jarak pandang
+
+Pengamat berada a meter dari kaki menara, mengukur sudut elevasi $\theta$ (radian) ke sebuah benda yang naik vertikal pada ketinggian y(t). Hubungan $\tan\theta=y/a$ memberi
+
+```math
+\sec^2\theta\,\theta'=\frac{y'}a,
+\qquad \theta'=\frac{ay'}{a^2+y^2}.
+```
+
+Saat a=12 m, y=5 m, benda naik 2 m/s, laju sudut $24/169$ rad/s. Mengubah radian per detik ke derajat per detik memerlukan faktor $180/\pi$.
+
+Jika pengamat juga bergerak sehingga a=a(t), aturan hasil bagi memberi $\theta'=(ay'-ya')/(a^2+y^2)$. Persamaan pertama bukan tepat untuk pengamat bergerak; pilih model yang benar.
+
+#### 8.1 B.4 Kecepatan, percepatan, jerk, dan gerak satu dimensi
+
+Dalam satu dimensi, posisi s(t) relatif terhadap titik nol dan arah yang dipilih. Kecepatan $v=s'$ bertanda; kelajuan $|v|$ nonnegatif. Percepatan $a=v'=s''$ menyatakan perubahan kecepatan per satuan waktu. Turunan percepatan $j=a'=s'''$ lazim dinamai *jerk* (sentakan, perubahan percepatan); satuannya m/s³ ketika posisi meter dan waktu detik.
+
+- v&gt;0 berarti bergerak searah koordinat positif.
+- $v\lt 0$ berarti sebaliknya.
+- v=0 sesaat tidak membuktikan benda benar-benar diam sepanjang interval.
+- a&gt;0 berarti kecepatan bertanda meningkat; kelajuan dapat menurun jika v negatif.
+- j=0 berarti percepatan konstan pada interval bila semua hipotesis turunan nol berlaku.
+
+Contoh: $s(t)=t^3-6t^2+9t$ m untuk t≥0 dalam rentang model. Maka
+
+```math
+v(t)=3(t-1)(t-3),\quad
+a(t)=6t-12,\quad j(t)=6.
+```
+
+v positif pada $0\le t\lt 1$ dan $t\gt 3$, negatif pada $1\lt t\lt 3$. Jadi arah berbalik di t=1 dan t=3, masing-masing posisi 4 m dan 0 m. Pada t=2, a=0 tetapi v=−3 m/s. Ini menunjukkan percepatan nol tidak sama dengan kecepatan nol.
+
+Antara t=0 dan t=4, s(0)=0, s(1)=4, s(3)=0, s(4)=4. Perpindahan 4 m, jarak tempuh 12 m karena arah tetap pada tiap subinterval yang telah diperiksa. Kecepatan rata-rata 1 m/s, kelajuan rata-rata 3 m/s.
+
+Untuk gerak satu dimensi yang tidak mempunyai jumlah interval arah berhingga, definisi jarak tempuh memerlukan variasi total atau integral kelajuan; kita tidak menyimpulkan rumus umum integral sebelum FTC dan teori integral tersedia.
+
+##### Grafik posisi, kecepatan, percepatan
+
+Untuk model polinom tadi, grafik s memiliki garis singgung horizontal di t=1,3 dan titik belok di t=2. Grafik v berbentuk parabola, minimum di t=2. Grafik a garis lurus memotong sumbu pada t=2; grafik j garis mendatar 6. Hubungan ini dapat dicek dengan menggambar kurva pada perangkat lunak atau kertas, tetapi tanda dan kesimpulan analitis berasal dari turunan.
+
+Untuk fungsi posisi bagian yang memiliki sudut di sambungan, v dapat gagal ada. Sebaliknya posisi yang terdiferensialkan sekali tidak menjamin percepatan ada di setiap waktu: ambil s(t)=(t-t_0)|t-t_0| sebagai contoh lokal; v=2|t-t_0|, turunan v gagal di t=t_0.
+
+#### 8.1 B.5 Percepatan konstan dan waktu kejadian
+
+Jika $s''(t)=a_0$ konstanta pada interval bersambung dan kondisi awal s(0)=s_0 serta v(0)=v_0, maka $(v-a_0t)'=0$. Teorema turunan nol yang telah dibuktikan memberi $v(t)=v_0+a_0t$. Sekali lagi turunan dari $s-v_0t-\frac12a_0t^2$ nol. Evaluasi awal memberi
+
+```math
+s(t)=s_0+v_0t+\frac12a_0t^2.
+```
+
+Ini menggunakan antiturunan polinom yang telah diketahui dan teorema konstanta, bukan teori integral yang belum diajarkan. Identitas energi kinematik
+
+```math
+v(t)^2-v_0^2=2a_0(s(t)-s_0)
+```
+
+mengikuti substitusi kedua rumus dan ekspansi kuadrat. Jika percepatan tidak konstan, rumus ini tidak berlaku secara otomatis.
+
+Pada model jatuh ideal dengan arah atas positif, $a_0=-g$ dan g&gt;0 tetap. Anggap bola ringan dilempar ke atas pada tinggi awal 1,5 m, kecepatan awal 8 m/s, g=10 m/s² sebagai model ideal. Posisi $s(t)=1,5+8t-5t^2$, v=8−10t. Di t=0,8 s v=0; karena posisi naik sebelum dan turun sesudahnya, tinggi maksimum $1,5+6,4-3,2=4,7$ m, percepatan masih −10 m/s².
+
+Untuk mengetahui saat menyentuh lantai s=0, selesaikan $5t^2-8t-1,5=0$. Akar positifnya $(8+\sqrt{94})/10$ s, kira-kira 1,77 s; akar negatif di luar rentang model t≥0. Kecepatan ketika mencapai lantai $-\sqrt{94}$ m/s. Setelah menyentuh lantai persamaan gerak tanpa kontak tersebut tidak berlaku; model tumbukan baru dibutuhkan.
+
+Pada model hambatan udara diabaikan, bola yang dilempar miring dapat dianalisis dengan dua koordinat: satu komponen berkecepatan horizontal tetap dan satu komponen berpercepatan vertikal $-g$. Inilah alasan lintasan di dalam model adalah parabola. Sebagai contoh bola yang dilempar dari lantai datar dan kembali pada tinggi yang sama, jika laju awal tetap $v_0$ dan sudut terhadap horizontal $\alpha\in(0,\pi/2)$, koordinat ideal $X(t)=v_0\cos\alpha\,t$, $Y(t)=v_0\sin\alpha\,t-gt^2/2$. Eliminasi t menunjukkan $Y=X\tan\alpha-gX^2/(2v_0^2\cos^2\alpha)$. Waktu kembali ke lantai $2v_0\sin\alpha/g$; jarak horizontal ideal $v_0^2\sin(2\alpha)/g$. Pada model bola tanpa hambatan, lantai setinggi titik awal, dan laju awal tetap, jarak terbesar terjadi pada $\alpha=\pi/4$ karena sinus paling besar 1. Model olahraga nyata dapat berbeda akibat drag, putaran, ketinggian, dan ketidakpastian laju lempar.
+
+##### Kecepatan sudut dan periode rotasi
+
+Jika $\theta(t)$ adalah sudut radian suatu roda relatif orientasi awal, kecepatan sudut $\omega(t)=\theta'(t)$, percepatan sudut $\alpha(t)=\theta''(t)$. Jerk sudut adalah $\theta'''$ (rad/s³). Untuk radius tetap R, panjang busur bertanda $s=R\theta$, dan kecepatan tangensial bertanda $s'=R\omega$.
+
+Misalkan $\theta(t)=2+4t-t^3$ rad. $\omega=4-3t^2$, $\alpha=-6t$. Pada t=0, posisi sudut bukan nol: orientasi awal 2 rad. Roda berhenti seketika ketika $t=2/\sqrt3$ s (untuk t≥0), kemudian arah berubah. Jumlah revolusi netto dari t=0 ke t adalah $[\theta(t)-2]/(2\pi)$; untuk putaran total tanpa tanda, perlu memisahkan interval sebelum dan sesudah perubahan arah.
+
+Untuk rotasi seragam $\omega$ konstan bukan nol, waktu satu revolusi adalah $T=2\pi/|\omega|$. Jika $\omega(t)$ berubah, rumus ini tidak memberikan periode global; hanya skala waktu yang terkait dengan laju sudut saat itu.
+
+#### 8.1 B.6 Model eksponensial: parameter, kalibrasi, dan fit
+
+Kita telah membuktikan di CI06 bahwa persamaan $y'=ky$ pada interval bersambung bersama kondisi awal y(0)=y_0 mempunyai solusi $y=y_0e^{kt}$. Sekarang kita mengerjakan masalah **balik**: dari pengukuran kita memperkirakan parameter model lalu memeriksa apakah model layak.
+
+Misalkan model $P(t)=Ae^{rt}$, P positif, A&gt;0. Diberikan dua pengukuran $(t_1,P_1)$ dan $(t_2,P_2)$ dengan $t_1\ne t_2$ serta $P_i\gt 0$.
+
+```math
+r=\frac{\ln(P_2/P_1)}{t_2-t_1},
+\qquad A=P_1 e^{-rt_1}.
+```
+
+Rasio di dalam log tidak berdimensi jika kedua pengukuran mempunyai satuan sama. Laju r mempunyai satuan waktu$^{-1}$.
+
+Contoh: bahan terukur 80 unit pada jam ke-2, dan 50 unit pada jam ke-5. Parameter $r=\ln(50/80)/3\approx-0,156668$ per jam. A=$80e^{-2r}\approx109,44$ unit. Model memprediksi pada jam ke-8 jumlah $50(50/80)=31,25$ unit.
+
+Jika pengukuran ketiga pada jam ke-8 adalah 34 unit, model yang cocok tepat dengan dua data tidak cocok tepat dengan ketiga. Residu (nilai observasi dikurangi prediksi) adalah 2,75 unit. Itu bukan bukti bahwa model pasti salah atau pasti benar: perlu mempertimbangkan ketelitian alat, variabilitas, dan asumsi laju tetap.
+
+##### Waktu paruh, waktu penggandaan dan konstanta waktu
+
+Untuk peluruhan $Q(t)=Q_0e^{-kt}$, k&gt;0,
+
+```math
+T_{1/2}=\ln2/k,\qquad \tau=1/k.
+```
+
+Setelah 3 waktu paruh, fraksi tersisa $2^{-3}=1/8$. Setelah 3 konstanta waktu, fraksi tersisa $e^{-3}\approx0,0498$. Jangan menyamakan kedua ukuran tersebut. Pada pertumbuhan positif r, waktu penggandaan $\ln2/r$. Jika r=0, jumlah konstan, tidak mengganda dari nilai awal yang positif.
+
+Dari pengukuran muatan Q turun dari 40 ke 24 unit dalam 12 menit, k=$\ln(40/24)/12$ menit$^{-1}$, sekitar 0,04257. Jika ingin dalam detik$^{-1}$, bagi 60. Waktu paruh sekitar 16,28 menit. Ketelitian angka keluaran harus sesuai data masukan.
+
+##### Kesetimbangan pendinginan
+
+Model $T'= -k(T-M)$, k&gt;0, lingkungan M konstan. Nilai kesetimbangan M menyebabkan turunan nol. Solusi
+
+```math
+T(t)=M+(T_0-M)e^{-kt}
+```
+
+mendekati M dari atas atau bawah, tergantung tanda selisih awal. Untuk T_0≠M, model tidak mencapai M persis pada waktu berhingga karena $e^{-kt}\gt 0$. Menanyakan “berapa lama hingga suhu sama persis dengan lingkungan?” tidak mempunyai jawaban waktu berhingga dalam model ini. Pertanyaan yang terukur adalah kapan $|T-M|\le\varepsilon$.
+
+Misalkan M=22°C, T_0=82°C, dan setelah 5 menit suhu 52°C. Selisih dari lingkungan turun dari 60 ke 30°C, jadi k=$\ln2/5$ per menit. Waktu untuk mencapai selisih paling besar 3°C memenuhi $60e^{-kt}\le3$, sehingga $t\ge\ln20/k$ atau sekitar 21,61 menit. Jika kita menghitung rasio suhu absolut 52/82, bukannya rasio selisih, hasil k salah.
+
+Jika M tidak diketahui tetapi terdapat tiga pengukuran berjarak waktu sama $\Delta t\gt 0$, dengan model $T_j=M+Bq^j$ dan $q=e^{-k\Delta t}$, maka
+
+```math
+q=\frac{T_2-T_1}{T_1-T_0},\qquad
+M=\frac{T_1-qT_0}{1-q}.
+```
+
+Ini mensyaratkan $T_1\ne T_0$ dan q≠1. Untuk pendinginan/pemanasan stabil dengan k&gt;0, q harus antara 0 dan 1. Data yang menghasilkan q negatif atau q≥1 tidak sesuai persis dengan model kesetimbangan tetap tersebut.
+
+Contoh: T_0=100, T_1=68, T_2=52 pada interval waktu sama. q=(-16)/(-32)=1/2, M=(68-50)/(1/2)=36°C. Maka k=ln2/$\Delta t$. Jika ada ketidakpastian kecil pada selisih data, estimasi q dan M sensitif bila penyebut hampir nol. Ini alasan tidak memakai kalibrasi tiga titik secara buta.
+
+##### Fit: memilih parameter dari banyak data
+
+Kata *fit* di sini berarti memilih parameter agar kurva model cukup sesuai dengan pengamatan; ia tidak berarti menjamin kurva persis melalui semua titik.
+
+Untuk pengamatan positif $P_i$, ambil $z_i=\ln(P_i/P_{\rm ref})$ dengan acuan satuan $P_{\rm ref}\gt 0$ yang tetap. Model eksponensial setara garis $z=b+rt$, dengan $b=\ln(A/P_{\rm ref})$. Jika memilih galat kuadrat di ruang log, kita meminimalkan
+
+```math
+S(b,r)=\sum_i(z_i-b-rt_i)^2.
+```
+
+Untuk r tetap, Bab A.2 memberi $b=\bar z-r\bar t$, sebab kita mencari konstanta terbaik bagi data $z_i-rt_i$. Substitusikan:
+
+```math
+S(r)=\sum_i\big[(z_i-\bar z)-r(t_i-\bar t)\big]^2.
+```
+
+Ini kuadratik terhadap r. Turunkan dan setarakan ke nol:
+
+```math
+r=\frac{\sum_i(t_i-\bar t)(z_i-\bar z)}
+{\sum_i(t_i-\bar t)^2},
+\qquad b=\bar z-r\bar t.
+```
+
+Penyebut positif jika ada minimal dua waktu berbeda. Turunan kedua S terhadap r adalah dua kali penyebut, sehingga solusi memberikan minimum global tunggal pada ruang log. Kemudian $A=P_{\rm ref}e^b$.
+
+Contoh pengukuran P=10,21,39 pada t=0,1,2, dengan acuan 1 unit. Data log kira-kira 2,302585;3,044522;3,663562. $\bar t=1$, $\bar z\approx3,003556$. Rumus memberi r=$(3,663562-2,302585)/2\approx0,6804885$, b≈2,323068. A≈10,207. Model memprediksi P(1)≈20,16, bukan 21. Ini bukan kesalahan pembulatan; metode kompromi terhadap ketiga data.
+
+Fit di ruang log meminimalkan deviasi log, bukan galat kuadrat pada skala P asli. Untuk data nol atau negatif, log transformasi tidak dapat digunakan. Model dengan keadaan akhir nonnol harus menggeser kesetimbangan terlebih dahulu dan memastikan tanda selisih; jika M tidak diketahui dan ingin menaksir semua parameter bersama, masalahnya berbeda. CI08 lanjut akan membandingkan residu, keandalan estimasi, dan interpretasi dengan lebih sistematis.
+
+#### 8.1 B.7 Latihan bertingkat
+
+Beri tanda pada laju, tulis satuannya, dan nyatakan asumsi yang menghubungkan variabel. Jika memakai hasil fit, sebutkan ruang galat yang diminimalkan.
+1. Pada r=3 cm, radius lingkaran meningkat 2 cm/s. Berapa laju luas?
+2. Bola radius 4 m bertambah radius 0,2 m/s. Berapa laju volume dan luas permukaan?
+3. Bola radius 6 cm mengecil dengan laju volume −36 cm³/s. Cari laju permukaan.
+4. Gelang luas konstan, area luar bertambah $12\pi$ cm²/s. Radius dalam 2 cm. Cari keliling laju.
+5. Silinder berbentuk sebangun h=2r. Pada r=3 m, r'=0,1 m/s, tentukan V' dan S' (tertutup).
+6. Silinder radius 4 cm, tinggi 7 cm, r'=0,2 cm/s, h'=−0,1 cm/s. Cari V'.
+7. Reservoir frustum dengan dasar p=4 m; sisi permukaan p+2h. Pada h=1 m, debit neto 1,8 m³/menit. Cari laju naik.
+8. Tangga 13 m, pada x=5 m kaki menjauh 0,6 m/s. Cari laju y.
+9. Jika kaki tangga mencapai x=L, mengapa y'=−xx'/y tidak boleh langsung dipakai?
+10. P=(3,0) m ke kanan 4 m/s, Q=(0,4) m ke bawah 2 m/s. Laju jarak?
+11. Tiang 8 m, tinggi orang 2 m, berjalan menjauh 1,5 m/s. Cari laju panjang bayangan dan laju ujung.
+12. Pengamat a=20 m, benda tinggi y=15 m naik 3 m/s. Cari laju sudut elevasi.
+13. s(t)=2t³−3t²+t. Cari v,a,j pada t=2 s (meter).
+14. s(t)=t²−8t+5, t≥0. Tentukan waktu balik arah dan posisi.
+15. Model sebelumnya: perpindahan, jarak dan rata-rata dari t=2 ke 6.
+16. Jika v(t)=−4+2t, apakah a positif berarti kelajuan selalu naik?
+17. s''=−8 m/s², s(0)=3 m, v(0)=4 m/s. Tentukan model s(t).
+18. Untuk model sebelumnya, kapan tinggi maksimum dan berapa nilainya?
+19. Untuk model sebelumnya, kapan mencapai s=0 pada t≥0?
+20. Roda sudut θ(t)=1+2t+t² rad, radius 0,5 m. Tentukan ω dan laju tangensial t=2.
+21. Roda ω=−4π rad/s konstan. Berapa waktu satu putaran?
+22. P(t)=Ae^{rt}; P(0)=120, P(4)=150. Cari r dan P(8).
+23. Bahan peluruhan berwaktu paruh 6 jam. Hitung fraksi tersisa pada 15 jam.
+24. Q(0)=50, Q(10)=30, t menit. Cari k dalam model turun eksponensial.
+25. Jika k=0,2 per jam, berapa konstanta waktu dan waktu paruh?
+26. T_0=70°C, M=20°C; setelah 4 menit suhu 45°C. Cari suhu setelah 8 menit.
+27. Model pendinginan dengan k=ln2/4, M=20, T0=70. Berapa waktu agar beda suhu ≤1°C?
+28. Tiga pengukuran berjarak sama: T0=90,T1=62,T2=48. Cari M dan q.
+29. Tiga data 100,90,60 pada interval waktu sama. Apakah model pendinginan stabil dengan M konstan cocok persis?
+30. Fit log untuk data t=0,1,2 dan P=2,4,8. Tentukan r,A.
+31. Data t=0,1,2, P=2,5,8. Fit log menggunakan formula Bab B.6. Apakah cocok di semua titik?
+32. Mengapa fit log tidak dapat diterapkan pada P=0 atau P negatif?
+
+#### 8.1 B.8 Solusi latihan
+
+1. $2\pi rr'=12\pi$ cm²/s.
+2. V'=$4\pi(16)(0,2)=12{,}8\pi$ m³/s; S'=$8\pi(4)(0,2)=6{,}4\pi$ m²/s.
+3. S'=2V'/r=−12 cm²/s.
+4. r'=12π/(4π)=3 cm/s; keliling berubah $6\pi$ cm/s.
+5. V=2πr³, V'=$5{,}4\pi$ m³/s; S=6πr², S'=$3{,}6\pi$ m²/s.
+6. $2\pi(4)(7)(0,2)+\pi(16)(-0,1)=9{,}6\pi$ cm³/s.
+7. h'=1,8/(4+2)^2=0,05 m/menit.
+8. y=12 m, y'=−5·0,6/12=−0,25 m/s.
+9. y=0 membuat pembagi nol, sehingga rumus tidak sah; singularitas atau laju tak berhingga model perlu diperiksa.
+10. Δx=3, Δy=−4, Δx'=4, Δy'=2, d=5. d'=(12−8)/5=0,8 m/s.
+11. s'=2/6·1,5=0,5 m/s, ujung 2 m/s.
+12. θ'=20·3/(400+225)=60/625=0,096 rad/s.
+13. v=6t²−6t+1=13 m/s; a=12t−6=18 m/s²; j=12 m/s³.
+14. v=2t−8 berubah negatif ke positif di t=4, s(4)=−11 m.
+15. s(2)=s(6)=−7, s(4)=−11. Perpindahan 0, jarak 8 m, rata-rata kecepatan 0 m/s, kelajuan 2 m/s.
+16. Tidak. Dari t=0 ke 2, v negatif meningkat ke nol, kelajuan turun dari 4 ke 0.
+17. s=3+4t−4t², v=4−8t.
+18. t=0,5 s, s=3+2−1=4 m; v berganti tanda positif ke negatif.
+19. 4t²−4t−3=0 memberi t=(4+8)/8=1,5 s; akar negatif ditolak.
+20. ω=2+2t=6 rad/s; Rω=3 m/s.
+21. T=2π/|−4π|=1/2 s.
+22. r=ln(5/4)/4 per satuan waktu; P(8)=120(5/4)^2=187,5.
+23. $2^{-15/6}=2^{-5/2}$, sekitar 0,1768.
+24. $k=\ln(5/3)/10$ menit⁻¹.
+25. τ=5 jam; T=5 ln2 jam≈3,47.
+26. Selisih 50 menjadi 25 lalu 12,5; T(8)=32,5°C.
+27. $50e^{-kt}\le1$, t≥ln50/k≈22,58 menit.
+28. q=(−14)/(−28)=1/2. M=(62−45)/(1/2)=34°C.
+29. q=(−30)/(−10)=3, tidak dalam (0,1), sehingga tidak.
+30. z=ln2,2ln2,3ln2; garis tepat z=ln2+t ln2. r=ln2, A=2.
+31. r=(ln8−ln2)/2=ln2; b=(ln2+ln5+ln8)/3−ln2=(ln(80))/3−ln2. A=$\sqrt[3]{80}/2\approx2,154$. Prediksi t=1 sekitar 4,309≠5, jadi bukan interpolasi tepat.
+32. Log real atas nonpositif tidak terdefinisi; pilih model lain atau metode galat asli. Jangan mengganti data tanpa alasan.
+
+#### 8.1 B.9 Evaluasi penguasaan
+
+1. Bola radius 3 cm dengan V'=18π cm³/s. Temukan r' dan S'.
+2. Tangga 17 m pada x=8 m dan x'=0,3 m/s, cari y' dan tanda.
+3. Dua titik P=(5,0),Q=(0,12) dengan kecepatan P=(2,0), Q=(0,−1) m/s. Temukan d'.
+4. s=t³−3t² untuk 0≤t≤3. Kapan berbalik arah, berapa jarak dan perpindahan?
+5. s''=−10, v(0)=6, s(0)=2, cari s dan tinggi maksimum model vertikal.
+6. Muatan 100 unit turun menjadi 70 dalam 7 jam. Cari k dan prediksi setelah 14 jam.
+7. Tiga pengukuran suhu berjarak sama 80,50,35. Tentukan q,M dan prediksi pengukuran keempat.
+8. Diberikan waktu semua sama dan beberapa P positif, apakah fit log menentukan r unik?
+
+#### 8.1 B.10 Kunci evaluasi
+
+1. $r'=18\pi/(36\pi)=0,5$ cm/s, S'=$2V'/r=12\pi$ cm²/s.
+2. y=15 m; y'=−8·0,3/15=−0,16 m/s (turun).
+3. d=13, Δ=(5,−12), Δ'=(2,1). d'=(10−12)/13=−2/13 m/s; mendekat.
+4. v=3t(t−2), negatif di (0,2), positif sesudah. Balik t=2; s(0)=0,s(2)=−4,s(3)=0. Jarak 8 m, perpindahan 0.
+5. s=2+6t−5t², maksimum di t=0,6 s, tinggi 3,8 m.
+6. k=ln(10/7)/7 jam⁻¹, Q(14)=100(0,7)^2=49 unit.
+7. q=(−15)/(−30)=1/2, M=(50−40)/(1/2)=20°C, berikutnya 20+(35−20)/2=27,5°C.
+8. Tidak; penyebut Σ(t_i−t̄)²=0. Data tidak memuat perubahan terhadap waktu. Hanya kombinasi b+rt̄ dapat diestimasi.
+
+Target pribadi 7 dari 8 benar dengan rumus, asumsi, domain dan alasan. Ulangi contoh yang terkait dengan jawaban salah; evaluasi CI08 lengkap menyusul.
+
+#### 8.1 B.11 Kredit dan batas sumber
+
+- R4 Michael Spivak, *Calculus* edisi keempat (2008), Ch9–11 pp.149–218 (khususnya Ch10 pp.182–183 untuk laju terkait lingkaran, bola dan jarak; Ch11 pp.209–210 untuk posisi/percepatan) serta Ch18 problems pp.351–362 (model pertumbuhan, pendinginan, peluruhan, karakterisasi laju): dibaca langsung sebelumnya dan diperiksa kembali untuk materi ini.
+- R3 Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Preliminary 3 pp.30–34, Bab VII–VIII pp.79–93, Bab IX–XI pp.94–131, dan Bab XIV pp.150–174, dibaca langsung: variasi waktu dan satuan, rantai dan laju terkait, sudut, tangga, silinder sebangun, penggabungan majemuk, konstanta waktu, penyerapan, peluruhan, model respons. Metode fit log dibuktikan orisinal dari minimisasi galat kuadrat, bukan mengklaim prosedur statistika umum sumber.
+- R7 Courant–Robbins, revisi Stewart, *What Is Mathematics?* edisi kedua (1996), VIII §3 pp.427–433 audit halaman OCR tim penulis. Model fisik memerlukan asumsi; hasil matematis tidak otomatis menjamin prediksi nyata. Pembahasan galat linier/fit/residu lanjutan, metode Newton, ODE harmonik, dan evaluasi CI08 menyeluruh dilanjutkan pada unit CI08.07–12; integral kelajuan/variasi tak hingga ditunda sampai integral.
+
+### Bab 8.1 C — Linearisasi, kendali galat, Newton dan model yang dapat diuji
+
+Pada bagian sebelumnya kita mempelajari cara menyelesaikan persoalan optimisasi dan perubahan yang terkait. Sekarang orientasinya sedikit berubah. Kita ingin mengetahui bukan hanya **berapa** nilai perkiraan, tetapi juga **mengapa** perkiraan itu dapat dipercaya, dan **sejauh mana**.
+
+Contoh: cepat menghitung akar kuadrat dekat bilangan kuadrat sempurna berguna. Tetapi bila hasil mendekati ambang keputusan, angka perkiraan tanpa batas galat belum cukup.
+
+#### 8.1 C.1 — Linearisasi dan diferensial
+
+Kata *linear* berasal dari Latin *linea*, garis. Linearisasi adalah menggunakan sebuah fungsi afin untuk mendekati fungsi asli di sekitar titik acuan $a$. Turunan memberi fungsi pendekatan
+
+```math
+L(x)=f(a)+f'(a)(x-a).
+```
+
+Bila $f$ diferensiabel di $a$, definisi turunan menyatakan
+
+```math
+f(a+h)=f(a)+f'(a)h+r(h),
+\quad\text{dengan}\quad
+\lim_{h\to0}\frac{r(h)}{h}=0.
+```
+
+Di sini $r(h)$ adalah **residu** atau sisa (Latin *residuum*, yang tertinggal). Sisa dibagi $h$ mengecil menuju nol. Notasi $r(h)=o(h)$ berarti klaim limit ini, bukan sekadar bahwa $r(h)$ kecil.
+
+Dalam notasi diferensial, untuk kenaikan masukan $dx=h$ kita menuliskan $dy=f'(a)dx$. Perubahan aktual adalah $\Delta y=f(a+h)-f(a)$, yang tidak selalu sama dengan $dy$.
+
+**Contoh akar kuadrat.** Kita akan memperkirakan $\sqrt{102}$. Ambil $f(x)=\sqrt x$, $a=100$, $h=2$. Kita tahu $f(100)=10$ dan $f'(100)=1/20$. Maka
+
+```math
+\sqrt{102}\approx10+\frac2{20}=10{,}1.
+```
+
+Pythagoras tidak diperlukan di sini; kita memakai kemiringan grafik akar kuadrat dekat $100$.
+
+Apakah angka tepat lebih besar atau lebih kecil? Karena $10{,}1^2=102{,}01\gt 102$, diperoleh $\sqrt{102}\lt 10{,}1$. Kita boleh memperhalus informasi ini dengan teorema nilai rata-rata.
+
+#### 8.1 C.2 — Batas perubahan dan galat linear
+
+Jika $f$ kontinu pada $[a,b]$ dan diferensiabel dalam $(a,b)$, teorema nilai rata-rata memberi $f(b)-f(a)=f'(c)(b-a)$ untuk suatu $c$ di antara $a,b$.
+
+Jika $|f'|\le M$ pada interval interior, diperoleh
+
+```math
+|f(b)-f(a)|\le M|b-a|.
+```
+
+Ini mengendalikan perubahan fungsi berdasarkan batas kepekaannya. Dalam bahasa model, ketidakpastian masukan sebesar $\varepsilon_x$ mengakibatkan ketidakpastian keluaran paling besar $M\varepsilon_x$, selama seluruh interval antara dua masukan memenuhi batas turunan itu.
+
+##### Membatasi sisa linear
+
+Andaikan $f$ dua kali diferensiabel pada interval yang memuat $a$ dan $a+h$, serta $|f''(x)|\le K$ pada interior interval itu.
+
+Pertama, sebuah bukti yang singkat. Terapkan MVT pada $F(x)=f(x)-f(a)-f'(a)(x-a)$. Karena $F(a)=0$,
+
+```math
+F(a+h)=[f'(c)-f'(a)]h
+```
+
+untuk $c$ di antara $a,a+h$. Terapkan MVT lagi pada $f'$:
+
+```math
+|f'(c)-f'(a)|\le K|c-a|\le K|h|.
+```
+
+Jadi $|r(h)|\le Kh^2$. Ini sudah memberi jaminan kuadratik.
+
+Kita dapat memperoleh konstanta yang lebih baik dengan pembuktian dua kali Rolle. Bila $h\ne0$, tetapkan
+
+```math
+A=\frac{f(a+h)-f(a)-f'(a)h}{h^2}
+```
+
+dan definisikan
+
+```math
+G(x)=f(x)-f(a)-f'(a)(x-a)-A(x-a)^2.
+```
+
+Karena $G(a)=G(a+h)=0$, Teorema Rolle memberi titik $c$ di antara keduanya dengan $G'(c)=0$. Selain itu, dari definisi $G'(a)=0$. Terapkan Rolle kembali pada $G'$ di antara $a,c$. Ada $\xi$ di dalam interval awal dengan
+
+```math
+G''(\xi)=f''(\xi)-2A=0.
+```
+
+Karena $A=f''(\xi)/2$, kita memperoleh
+
+```math
+\boxed{f(a+h)=f(a)+f'(a)h+\tfrac12 f''(\xi)h^2}
+```
+
+dan akibatnya
+
+```math
+\boxed{|r(h)|\le\frac K2 h^2}.
+```
+
+Untuk $h=0$, ketaksamaan jelas benar. Bukti ini merupakan kasus orde kedua dari sisa yang kelak kita perluas dalam Calculus II. Tidak ada deret Taylor tak hingga yang diasumsikan.
+
+##### Contoh batas yang dapat dipercaya
+
+Untuk $\sqrt{102}$, $f''(x)=-1/(4x^{3/2})$. Pada $[100,102]$, nilai mutlaknya paling banyak $1/4000$. Maka
+
+```math
+|\sqrt{102}-10{,}1|
+\le\frac1{2\cdot4000}\cdot 2^2
+=\frac1{2000}=0{,}0005.
+```
+
+Kita juga tahu galat bertanda negatif. Jadi
+
+```math
+10{,}0995\le\sqrt{102}\le10{,}1.
+```
+
+Sekarang angka perkiraan disertai interval yang dijamin benar oleh pembuktian.
+
+##### Contoh batas pengukuran
+
+Diketahui jari-jari lingkaran $r$ berada di antara $10$ dan $10{,}1$ cm. Luas $A(r)=\pi r^2$. Karena $A'(r)=2\pi r$, batas turunan pada interval itu $20{,}2\pi$. Perubahan luas maksimum yang dijamin oleh MVT:
+
+```math
+|A(10{,}1)-A(10)|\le20{,}2\pi\cdot0{,}1=2{,}02\pi.
+```
+
+Perubahan linear di $10$ ialah $2\pi$. Sisa eksak kuadrat $\pi(0{,}1)^2=0{,}01\pi$, sehingga perubahan sebenarnya $2{,}01\pi$. MVT batasnya sedikit longgar, tetapi jaminan berlaku untuk setiap radius dalam interval.
+
+#### 8.1 C.3 — Lipschitz dan Hölder: ukuran kontrol galat
+
+Rudolf Lipschitz dan Otto Hölder adalah matematikawan yang namanya digunakan untuk kelas ketaksamaan perubahan fungsi.
+
+Untuk fungsi pada himpunan $D$, kita sebut fungsi memenuhi **ketaksamaan Hölder eksponen $\alpha\gt 0$** dengan konstanta $C\ge0$ bila
+
+```math
+|f(x)-f(y)|\le C|x-y|^\alpha
+\quad\text{untuk semua }x,y\in D.
+```
+
+Kasus $\alpha=1$ disebut kondisi Lipschitz. Sumber R4 memakai istilah Lipschitz of order $\alpha$ untuk semua eksponen, sedangkan penggunaan modern sering menyebut Hölder bila $0\lt \alpha\lt 1$.
+
+Ketaksamaan ini menyatakan batas keluaran bagi setiap pasangan masukan. Pengetahuan tersebut lebih kuat daripada hanya mengamati kemiringan di satu titik.
+
+##### Kontrol pada satu titik berbeda dari kontrol semua pasangan
+
+Jika $f$ diferensiabel di $a$, hasil bagi beda menuju nilai hingga $f'(a)$. Maka ada radius $\delta\gt 0$ dengan
+
+```math
+\left|\frac{f(x)-f(a)}{x-a}\right|\le |f'(a)|+1
+\quad(0\lt |x-a|\lt \delta).
+```
+
+Perkalian dengan $|x-a|$ menghasilkan kontrol Lipschitz terhadap titik acuan $a$. Namun ini belum menjamin batas untuk dua titik sembarang $x,y$ dekat $a$; syarat tersebut lebih kuat.
+
+Penyangkal arah balik: $|x|$ memenuhi Lipschitz dengan konstanta $1$, karena
+
+```math
+\big||x|-|y|\big|\le|x-y|.
+```
+
+Akan tetapi fungsi ini tidak diferensiabel di nol.
+
+Jika $f$ diferensiabel pada interval dengan batas $|f'|\le M$, MVT membuktikan Lipschitz pada interval. Sebaliknya, bila fungsi Lipschitz dan diferensiabel pada suatu titik interior, pembagian ketaksamaan dengan $|h|$ dan pengambilan limit menunjukkan $|f'(x)|\le M$ di titik tersebut.
+
+Ini membantu membangun contoh kegagalan. Fungsi
+
+```math
+f(x)=\begin{cases}
+x^2\sin(1/x^2),&x\ne0,\\
+0,&x=0
+\end{cases}
+```
+
+kontinu dan diferensiabel pada $[-1,1]$, termasuk nol (hasil bagi beda di nol dibatasi $|x|$). Namun untuk $x\ne0$,
+
+```math
+f'(x)=2x\sin(1/x^2)-\frac2x\cos(1/x^2).
+```
+
+Ambil $x_n=1/\sqrt{2\pi n}$. Turunannya di sana $-2/x_n$ yang tak terbatas mutlak. Karena fungsi Lipschitz yang diferensiabel harus punya turunan terbatas, $f$ tidak Lipschitz pada interval itu. Diferensiabilitas di semua titik interval tertutup saja tidak cukup.
+
+##### Hölder dan kontinuitas seragam
+
+Jika $|f(x)-f(y)|\le C|x-y|^\alpha$ dengan $\alpha\gt 0$ pada seluruh domain, maka untuk $C\gt 0$ pilih
+
+```math
+\delta=(\varepsilon/C)^{1/\alpha}.
+```
+
+Semua pasangan dengan $|x-y|\lt \delta$ memenuhi $|f(x)-f(y)|\lt \varepsilon$. Jadi fungsi kontinu seragam. Jika $C=0$, fungsi konstan pada domain dan radius sebarang bekerja.
+
+Contoh: pada $[0,\infty)$, akar kuadrat memenuhi
+
+```math
+|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}.
+```
+
+Bukti untuk $x\ge y$: $(\sqrt x-\sqrt y)^2=x+y-2\sqrt{xy}\le x-y$ karena $\sqrt{xy}\ge y$. Ambil akar kedua sisi. Kasus $x\lt y$ cukup tukar peran. Jadi Hölder eksponen $1/2$ dengan konstanta $1$.
+
+Fungsi ini tidak Lipschitz pada $[0,1]$: untuk $x\gt 0$ dengan $y=0$, rasio $\sqrt x/x=1/\sqrt x$ tak terbatas saat $x\to0^+$.
+
+##### Eksponen lebih besar dari satu dan domain interval
+
+Jika Hölder dengan $\alpha\gt 1$ pada interval, fungsi harus konstan. Kita tidak perlu mengasumsikan diferensiabilitas.
+
+Bagi interval $[x,y]$ menjadi $n$ bagian sama panjang dengan titik $x_j$. Ketaksamaan segitiga memberi
+
+```math
+\begin{aligned}
+|f(y)-f(x)|
+&\le\sum_{j=1}^n|f(x_j)-f(x_{j-1})|\\
+&\le nC\left(\frac{|y-x|}{n}\right)^\alpha\\
+&=C|y-x|^\alpha n^{1-\alpha}.
+\end{aligned}
+```
+
+Karena $\alpha\gt 1$, ruas kanan menuju nol. Maka $f(x)=f(y)$ untuk sebarang pasangan di interval.
+
+Kondisi interval diperlukan. Pada domain dua titik $\{0,1\}$, fungsi $f(0)=0,f(1)=1$ memenuhi ketaksamaan dengan $C=1$ dan setiap eksponen positif, tetapi tidak konstan.
+
+#### 8.1 C.4 — Metode Newton untuk mendekati akar
+
+Kita ingin menyelesaikan $f(x)=0$, tetapi tidak memiliki bentuk aljabar sederhana bagi akarnya. Metode Newton, juga dikenal sebagai Newton–Raphson, memakai garis tangen untuk memperkirakan letak akar berikutnya.
+
+Ambil tebakan $x_n$ dan andaikan $f'(x_n)\ne0$. Linearisasi di $x_n$:
+
+```math
+L_n(x)=f(x_n)+f'(x_n)(x-x_n).
+```
+
+Cari titik potong garis tersebut dengan sumbu horizontal:
+
+```math
+0=f(x_n)+f'(x_n)(x_{n+1}-x_n).
+```
+
+Maka iterasi yang diperoleh ialah
+
+```math
+\boxed{x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}}.
+```
+
+Ini adalah aturan mendapat **tebakan baru**, bukan jaminan akar telah ditemukan. Bukti konvergensi harus dipisahkan dari derivasi rumus.
+
+##### Contoh menghitung akar
+
+Untuk $f(x)=x^2-7$, akar positif $r=\sqrt7$. Dengan $x_0=3$,
+
+```math
+x_{n+1}=\frac12\left(x_n+\frac7{x_n}\right).
+```
+
+Tebakan pertama $x_1=(3+7/3)/2=8/3$. Tebakan berikutnya
+
+```math
+x_2=\frac12\left(\frac83+\frac{21}8\right)
+=\frac{127}{48}.
+```
+
+Nilai cepat mendekati $\sqrt7$ karena akar ini sederhana dan tebakan awal positif dekat akar. Secara khusus, bila $x\gt 0$,
+
+```math
+\frac12(x+7/x)-\sqrt7=\frac{(x-\sqrt7)^2}{2x}\ge0.
+```
+
+Setelah satu langkah, tebakan tidak kurang dari akar. Jika $x\ge\sqrt7$, maka $7/x\le x$, sehingga langkah berikutnya tidak lebih besar dari tebakan sekarang. Barisan positif turun dan dibatasi bawah oleh akar; kelengkapan real memberi limit, dan persamaan iterasi kontinu memastikan limit adalah $\sqrt7$. Jadi untuk kasus ini kita bahkan membuktikan konvergensi dari setiap tebakan awal positif.
+
+##### Kondisi konvergensi lokal yang dapat dibuktikan
+
+Misalkan $f$ diferensiabel pada lingkungan akar $r$, $f(r)=0$, $f'(r)\ne0$, dan $f'$ kontinu di $r$.
+
+Ketika $x$ dekat $r$, pilih $c$ di antara $r,x$ menurut MVT:
+
+```math
+f(x)=f'(c)(x-r).
+```
+
+Tuliskan galat setelah satu iterasi $N(x)=x-f(x)/f'(x)$:
+
+```math
+N(x)-r=(x-r)\frac{f'(x)-f'(c)}{f'(x)}.
+```
+
+Karena $f'$ kontinu di $r$, untuk suatu radius yang cukup kecil, baik $f'(x)$ maupun $f'(c)$ berbeda dari $f'(r)$ paling banyak $|f'(r)|/8$. Maka
+
+```math
+|f'(x)|\ge\frac78|f'(r)|,\quad
+|f'(x)-f'(c)|\le\frac14|f'(r)|.
+```
+
+Akibatnya
+
+```math
+|N(x)-r|\le\frac27|x-r|.
+```
+
+Ini adalah kontrol kontraksi terhadap akar. Jika tebakan awal berada dalam radius tersebut, galat setelah setiap langkah tidak tumbuh dan tetap berada dalam radius; dengan induksi, 
+
+```math
+|x_n-r|\le(2/7)^n|x_0-r|\to0.
+```
+
+Kita telah membuktikan konvergensi lokal tanpa mengasumsikan algoritme selalu berhasil.
+
+##### Konvergensi kuadratik bila turunan kedua terbatas
+
+Jika tambahan $|f''|\le K$ dan $|f'|\ge m\gt 0$ pada interval yang memuat akar dan iterasi, sisa linear dari B.2 di titik $x$ menuju $r$ memberi
+
+```math
+0=f(x)+f'(x)(r-x)+R,\qquad
+|R|\le\frac K2|r-x|^2.
+```
+
+Maka
+
+```math
+|N(x)-r|=\frac{|R|}{|f'(x)|}
+\le\frac{K}{2m}|x-r|^2.
+```
+
+Jika syarat terpenuhi, galat kecil berlipat kuadrat. Ini alasan metode Newton sering memperbaiki banyak digit per langkah saat sudah dekat akar sederhana. Tidak berarti kecepatannya demikian dari semua tebakan atau untuk akar berulang.
+
+##### Kapan metode gagal?
+
+- **Penyebut nol.** Untuk $f(x)=x^3-1$ dengan $x_0=0$, turunan nol, sehingga langkah tidak terdefinisi.
+- **Siklus.** Untuk $f(x)=x^3-2x+2$, $N(0)=1$ dan $N(1)=0$. Tebakan awal nol berputar antara nol dan satu; keduanya bukan akar.
+- **Akar berulang.** Untuk $f(x)=(x-r)^m$ dengan $m\ge2$, dan $x\ne r$, dihitung $N(x)-r=(1-1/m)(x-r)$. Konvergensi linear, bukan kuadratik.
+
+Periksa domain dan nilai turunan sebelum setiap langkah. Bila tidak diketahui sisi aman, metode biseksi dengan perubahan tanda dapat menjadi alternatif yang lebih lambat namun mempunyai batas interval terjamin.
+
+#### 8.1 C.5 — Residu model, estimasi dan ketidakpastian
+
+Model matematis adalah representasi dengan asumsi tentang bagaimana masukan dan keluaran saling berhubungan. Data tidak menentukan model unik tanpa informasi tambahan.
+
+Misalkan percobaan berlangsung dalam menit, dan hasil dicatat:
+
+| Waktu (menit) | Pengamatan (unit) |
+|---:|---:|
+| 0 | 2 |
+| 1 | 5 |
+| 2 | 10 |
+
+Model linear yang melalui titik pertama dan terakhir adalah $L(t)=2+4t$. Model kuadrat $Q(t)=t^2+2t+2$ melewati ketiga titik.
+
+Pada $t=1$, model linear menghasilkan 6, berbeda satu dari pengamatan. Model kuadrat menghasilkan 5, dengan residu nol. Namun ini tidak membuktikan model kuadrat benar bagi semua waktu.
+
+Definisikan residu pengamatan $r_i=y_i-M(t_i)$. Residu menunjukkan ketidakcocokan model dengan data pada titik yang diamati. Ia tidak sendirian menunjukkan mana yang lebih berlaku di masa depan.
+
+Sebagai contoh, fungsi
+
+```math
+R(t)=Q(t)+C\,t(t-1)(t-2)
+```
+
+dengan konstanta sembarang $C$ juga melewati ketiga pengamatan. Di luar data, nilai prediksinya bisa berbeda jauh. Ini adalah alasan melakukan validasi pada data lain dan mempertimbangkan asumsi fisik, bukan hanya kecocokan pada tiga titik.
+
+##### Membedakan galat absolut dan relatif
+
+Jika nilai acuan $v$ bukan nol dan perkiraan $\hat v$, maka
+
+```math
+\text{galat absolut}=|\hat v-v|,\qquad
+\text{galat relatif}=\frac{|\hat v-v|}{|v|}.
+```
+
+Galat absolut memiliki satuan yang sama dengan nilai acuan. Galat relatif tidak memiliki satuan. Ia tidak didefinisikan bila nilai acuan nol.
+
+Misalnya perkiraan luas $100{,}5$ cm persegi terhadap acuan $100$ cm persegi mempunyai galat absolut $0{,}5$ cm persegi dan relatif $0{,}005=0{,}5\%$. Galat absolut yang sama pada acuan $2$ cm persegi relatif jauh lebih besar, yaitu $25\%$.
+
+##### Membandingkan model pertumbuhan
+
+Misalkan dua pengukuran positif $P(0)=20$, $P(5)=40$. Bila mengasumsikan pertumbuhan linear, hasilnya $L(t)=20+4t$. Bila mengasumsikan pertumbuhan proporsional, $E(t)=20e^{kt}$ dan 
+
+```math
+k=\frac{\ln2}{5}.
+```
+
+Keduanya tepat pada dua pengamatan, tetapi pada $t=10$, model linear memberi $60$ sedangkan eksponensial $80$. Pada $t=15$, masing-masing $80$ dan $160$.
+
+Jika pengukuran berikutnya berada dekat $60$ pada menit 10, itu mendukung model linear dalam rentang tersebut; jika dekat $80$, mendukung model eksponensial. Tidak ada jaminan salah satu berlaku di luar rentang tanpa asumsi tambahan.
+
+Untuk data positif, kita dapat memeriksa model proporsional dengan melihat apakah $\ln P(t)$ mendekati fungsi linear waktu. Namun galat logaritmik tidak identik dengan galat pada skala asli, sehingga kriteria penilaian harus sesuai tujuan pengukuran.
+
+#### 8.1 C.6 — Persamaan diferensial dan model dinamis
+
+*Diferensial* berasal dari gagasan selisih atau perubahan. Suatu persamaan diferensial menghubungkan fungsi yang belum diketahui dengan satu atau lebih turunannya. Pada tahap ini, kita menggunakan model yang dapat diturunkan dan diverifikasi dengan alat Calculus I.
+
+##### Pertumbuhan, peluruhan dan kesetimbangan
+
+Model $y'=ky$ berarti laju perubahan sebanding dengan nilai sekarang. Solusinya pada interval yang memuat $t=0$ adalah $y(t)=y_0e^{kt}$.
+
+Untuk melihat keunikan, definisikan $z(t)=e^{-kt}y(t)$ bagi solusi sembarang. Maka
+
+```math
+z'(t)=e^{-kt}(y'-ky)=0.
+```
+
+MVT menunjukkan $z$ konstan, sehingga $z=y_0$. Bukti ini tidak membagi dengan $y$, maka solusi awal nol juga tercakup.
+
+Model menuju kesetimbangan bernilai $B$ dapat ditulis
+
+```math
+y'=-k(y-B),\qquad k\gt 0.
+```
+
+Substitusi $u=y-B$ memberi
+
+```math
+y(t)=B+(y_0-B)e^{-kt}.
+```
+
+Jika $y_0\gt B$, fungsi menurun menuju $B$; bila $y_0\lt B$, naik menuju $B$. Waktu yang dibutuhkan untuk mengurangi selisih terhadap kesetimbangan menjadi separuh adalah $\ln2/k$.
+
+##### Contoh model suhu dan batas waktu
+
+Misalkan suhu perangkat $90^\circ$C segera setelah beban dihentikan, dalam ruang bersuhu tetap $30^\circ$C. Model ideal memilih konstanta pendinginan $k=\ln2/8$ per menit, karena selisih suhu turun separuh setelah delapan menit.
+
+```math
+T(t)=30+60e^{-kt}.
+```
+
+Kapan suhu mencapai $45^\circ$C? Persamaan memberi $e^{-kt}=15/60=1/4$. Maka $t=(\ln4)/k=16$ menit. Model memprediksi suhu mendekati $30^\circ$C tetapi tidak melampauinya.
+
+Dengan diferensiasi, $T'=-60ke^{-kt}=-k(T-30)$, sehingga rumus memenuhi persamaan. Verifikasi ini perlu; menyelesaikan persamaan dan menaksir konstanta tidak boleh hanya berupa tebakan numerik.
+
+##### Osilasi harmonik
+
+Model ideal simpangan $q(t)$ yang memenuhi $q''+\omega^2 q=0$ dengan $\omega\gt 0$ memiliki solusi
+
+```math
+q(t)=a\cos(\omega t)+b\sin(\omega t).
+```
+
+Diferensiasi dua kali memverifikasi persamaan. Untuk kondisi awal $q(0)=q_0$, $q'(0)=v_0$, diperoleh $a=q_0,b=v_0/\omega$.
+
+Keunikan mengikuti energi selisih dua solusi: bila $w$ memiliki kondisi awal nol dan memenuhi persamaan yang sama, $E=(w')^2+\omega^2w^2$ memiliki turunan nol. MVT memberi $E$ konstan nol; maka $w=0$.
+
+Misalnya sistem ideal memiliki $\omega=2$ rad/detik, simpangan awal $3$ cm, dan kecepatan awal nol. Solusinya $q(t)=3\cos(2t)$ cm. Kecepatan $-6\sin(2t)$ cm/detik, percepatan $-12\cos(2t)$ cm/detik kuadrat. Periode $2\pi/\omega=\pi$ detik.
+
+Model ini mengabaikan redaman, gaya luar dan non-linearitas. Jika amplitudo pengamatan berkurang, persamaan harmonik ideal belum cukup, karena energi model tetap.
+
+#### Latihan bertingkat
+
+##### A — linearisasi dan batas
+
+1. Gunakan linearisasi di $x=64$ untuk menaksir $\sqrt{65}$.
+2. Beri batas galat kuadratik untuk soal 1 menggunakan batas mutlak turunan kedua pada $[64,65]$.
+3. Taksir $(1{,}02)^4$ dengan linearisasi di 1. Berapa sisa eksak jika dihitung dari binomial?
+4. Untuk soal 3, beri batas galat melalui $|f''|$ pada interval.
+5. Jika $|f'|\le7$ pada $[1,4]$, berikan batas $|f(3)-f(1{,}5)|$.
+6. Sebuah lingkaran memiliki radius antara 4 dan 4,05 m. Gunakan MVT untuk membatasi perubahan luas dari radius 4.
+7. Taksir $1/4{,}02$ dengan linearisasi dari $a=4$.
+8. Berikan batas galat dari turunan kedua untuk soal 7.
+9. Jika $f''$ tak negatif pada interval dan $f(a),f'(a)$ diketahui, buktikan sisa linear tidak negatif (dengan rumus Rolle dua kali).
+10. Apakah diferensiabilitas di satu titik menjamin sisa dibatasi oleh konstanta kali $h^2$? Beri contoh penyangkal.
+
+##### B — Lipschitz, Hölder dan bukti
+
+11. Buktikan $f(x)=5x-7$ Lipschitz pada seluruh real; tentukan konstanta yang sah.
+12. Buktikan $x^2$ Lipschitz pada $[-3,3]$ dengan konstanta 6.
+13. Mengapa $x^2$ tidak Lipschitz pada seluruh real?
+14. Buktikan $\sqrt x$ Hölder eksponen $1/2$ pada domain nonnegatif.
+15. Untuk soal 14, pilih radius seragam bagi toleransi $\varepsilon=0{,}02$.
+16. Misalkan $f$ Hölder eksponen $2/3$ dengan $C=4$. Berapa batas keluaran jika jarak masukan $0{,}008$?
+17. Beri contoh fungsi Lipschitz yang tidak diferensiabel di satu titik.
+18. Buktikan fungsi diferensiabel di $a$ mempunyai kontrol Lipschitz terhadap $a$ pada radius kecil.
+19. Buktikan fungsi $x^2\sin(1/x^2)$ diperluas nol di nol diferensiabel di nol tetapi gagal Lipschitz pada $[-1,1]$.
+20. Buktikan kondisi eksponen $3/2$ pada interval memaksa fungsi konstan.
+
+##### C — Newton dan keandalan
+
+21. Turunkan rumus Newton untuk $f(x)=x^2-10$; hitung dua langkah dari $x_0=3$ dengan pecahan eksak.
+22. Untuk soal 21, buktikan setelah satu langkah dari setiap tebakan awal positif, nilai iterasi tidak kurang dari $\sqrt{10}$.
+23. Untuk $f(x)=(x-4)^3$, hitung faktor galat setiap langkah, bila $x_n\ne4$.
+24. Beri contoh tebakan awal yang membuat Newton tidak terdefinisi.
+25. Verifikasi siklus $0\to1\to0$ untuk $f(x)=x^3-2x+2$.
+26. Misal Newton lokal memiliki batas $|e_{n+1}|\le0{,}4|e_n|$ dan galat awal paling besar 0,1. Berikan batas galat setelah empat langkah.
+27. Jika $|e_{n+1}|\le2|e_n|^2$, $|e_0|\le0{,}1$, berikan batas $|e_1|,|e_2|$.
+28. Tunjukkan mengapa nilai $f(x_n)$ yang kecil tidak selalu berarti $x_n$ dekat akar tanpa tambahan kontrol. Buat contoh dengan skala koefisien kecil.
+
+##### D — Model dan ODE
+
+29. Data $P(0)=30,P(2)=60$. Bandingkan model linear dan eksponensial pada $t=4$.
+30. Berikan tiga model berbeda yang melewati titik $(0,1)$ dan $(1,2)$.
+31. Perkiraan panjang 10,1 cm dan acuan 10 cm; hitung galat absolut dan relatif.
+32. Solusi $y'=-2y$, $y(0)=5$. Hitung $y(t)$ dan waktu paruh.
+33. Untuk $y'=-0{,}25(y-12)$, $y(0)=4$, hitung solusi. Apakah naik atau turun?
+34. Suhu awal 75 C, lingkungan 15 C, beda suhu paruh dalam 6 menit. Berapa waktu saat suhu 30 C menurut model?
+35. Verifikasi $q(t)=2\cos(3t)+\sin(3t)$ memenuhi $q''+9q=0$. Berapa nilai awal dan kecepatan awal?
+36. Model $q''+4q=0$, kondisi awal $q(0)=0$, $q'(0)=6$. Berikan solusi.
+37. Buktikan model harmonik ideal mempertahankan $E=(q')^2+\omega^2q^2$.
+38. Jelaskan alasan mengapa sinyal yang amplitudonya menurun dari periode ke periode tidak sesuai model harmonik ideal dengan parameter tetap.
+39. Untuk data $(0,1),(1,3),(2,5)$, buat model kuadrat atau polinomial non-linear yang juga melewati semua titik. Jelaskan implikasinya.
+40. Ketika pengamatan nilai waktu berbeda dengan prediksi, sebutkan tiga alasan yang berbeda: galat pengukuran, galat numerik dan asumsi model yang salah. Jelaskan cara membedakannya melalui percobaan.
+
+#### Pembahasan latihan
+
+**1.** $f(64)=8$, $f'(64)=1/16$, $h=1$. Perkiraan $8+1/16=8{,}0625$.
+
+**2.** $|f''|=1/(4x^{3/2})\le1/(4\cdot512)=1/2048$. Batas sisa $1/4096$, sekitar 0,0002442.
+
+**3.** $L=1+4(0{,}02)=1{,}08$. Sisa eksak $6(0{,}02)^2+4(0{,}02)^3+(0{,}02)^4=0{,}00243216$.
+
+**4.** $f''=12x^2$, sehingga $K=12(1{,}02)^2=12{,}4848$. Batas $K(0{,}02)^2/2=0{,}00249696$, lebih besar dari sisa eksak.
+
+**5.** $|f(3)-f(1{,}5)|\le7(1{,}5)=10{,}5$.
+
+**6.** $A' =2\pi r$, batas $8{,}1\pi$ pada interval. Batas perubahan adalah $8{,}1\pi(0{,}05)=0{,}405\pi$ meter persegi.
+
+**7.** $f(4)=1/4$, $f'(4)=-1/16$. Perkiraan $1/4-(0{,}02)/16=0{,}24875$.
+
+**8.** $f''=2/x^3$ dibatasi $2/64=1/32$. Batas $0{,}02^2/64=0{,}00000625$.
+
+**9.** Sisa $r(h)=f''(\xi)h^2/2\ge0$ karena kedua faktor tidak negatif. Ini tidak menyatakan sisa selalu positif jika turunan kedua bisa nol.
+
+**10.** $f(x)=|x|^{3/2}$ pada nol memiliki turunan nol. Sisa $|h|^{3/2}=o(h)$ tetapi rasio terhadap $h^2$ sama dengan $1/\sqrt{|h|}\to+\infty$. Jadi tidak ada konstanta kuadratik lokal.
+
+**11.** $|f(x)-f(y)|=5|x-y|$, konstanta 5.
+
+**12.** $|x^2-y^2|=|x-y||x+y|\le6|x-y|$ pada interval.
+
+**13.** Ambil $x=y+1$ dan biarkan $y\to+\infty$. Rasio $|(y+1)^2-y^2|=2y+1$ tidak terbatas.
+
+**14.** Untuk $x\ge y$, $(\sqrt x-\sqrt y)^2\le x-y$, karena $\sqrt{xy}\ge y$. Akar kedua sisi memberi hasil; tukar $x,y$ untuk urutan lain.
+
+**15.** $C=1,\alpha=1/2$. Pilih $\delta=\varepsilon^2=0{,}0004$.
+
+**16.** $0{,}008=(0{,}2)^3$. Pangkat $2/3$ menghasilkan $0{,}04$, lalu dikali 4: batas 0,16.
+
+**17.** $|x|$: ketaksamaan segitiga terbalik membuktikan Lipschitz konstanta satu; limit sisi hasil bagi beda di nol berbeda.
+
+**18.** Dari limit hasil bagi beda, ada radius dengan $|(f(x)-f(a))/(x-a)-f'(a)|\lt 1$ pada $x\ne a$. Maka $|f(x)-f(a)|\le(|f'(a)|+1)|x-a|$.
+
+**19.** Di nol $|f(x)/x|=|x\sin(1/x^2)|\le|x|$, jadi turunan nol. Di luar nol, $f'=2x\sin(1/x^2)-2\cos(1/x^2)/x$. Pada $x_n=1/\sqrt{2\pi n}$ nilai mutlaknya menuju tak hingga. Lipschitz akan memberi batas turunan di setiap titik interior; kontradiksi.
+
+**20.** Bagi $[x,y]$ menjadi $n$ bagian. Jumlah ketaksamaan memberi $|f(x)-f(y)|\le C|x-y|^{3/2}/\sqrt n$. Biarkan $n\to\infty$; kedua nilai sama.
+
+**21.** $x_{n+1}=(x_n+10/x_n)/2$. $x_1=(3+10/3)/2=19/6$, lalu
+
+```math
+x_2=\tfrac12(19/6+60/19)=721/228.
+```
+
+**22.** $N(x)-\sqrt{10}=(x-\sqrt{10})^2/(2x)\ge0$ untuk $x\gt 0$.
+
+**23.** $N(x)=x-(x-4)/3$, sehingga $N(x)-4=(2/3)(x-4)$. Konvergensi linear dengan faktor $2/3$. Hentikan ketika tepat akar.
+
+**24.** $f(x)=x^3-1$ dengan $x_0=0$, karena $f'(0)=0$.
+
+**25.** $N(0)=0-2/(-2)=1$; $N(1)=1-1/1=0$. Memang siklus, karena nilai fungsi tidak nol di kedua titik.
+
+**26.** Batas $0{,}1(0{,}4)^4=0{,}00256$.
+
+**27.** $|e_1|\le2(0{,}1)^2=0{,}02$, $|e_2|\le2(0{,}02)^2=0{,}0008$.
+
+**28.** Fungsi $f(x)=10^{-6}(x-100)$ mempunyai akar 100; pada $x=0$, nilai mutlak $0{,}0001$, cukup kecil tetapi jarak dari akar 100. Batas residu memerlukan batas bawah kepekaan atau informasi interval untuk dikonversi menjadi batas galat akar.
+
+**29.** Model linear $30+15t$, sehingga $L(4)=90$. Eksponensial $30e^{(\ln2)t/2}$, sehingga $E(4)=120$.
+
+**30.** Misalnya $1+t$, $1+t^2$, $2^t$. Semua memenuhi nilai di 0 dan 1, tetapi berbeda di titik lain.
+
+**31.** Absolut $0{,}1$ cm; relatif $0{,}1/10=0{,}01=1\%$.
+
+**32.** $y(t)=5e^{-2t}$, waktu paruh $\ln2/2$ dalam satuan waktu model.
+
+**33.** $y=12-8e^{-t/4}$. Karena $y'=2e^{-t/4}\gt 0$, meningkat menuju 12 dari bawah.
+
+**34.** $T-15=60e^{-(\ln2)t/6}$. Saat $T=30$, selisih tinggal 15 atau seperempat awal. Maka dua waktu paruh: 12 menit.
+
+**35.** Turunan $q'=-6\sin(3t)+3\cos(3t)$, turunan kedua $q''=-18\cos(3t)-9\sin(3t)=-9q$. Nilai awal 2, kecepatan awal 3.
+
+**36.** Dengan $\omega=2$, $q(t)=A\cos(2t)+B\sin(2t)$. Awal nol memberi $A=0$, kecepatan awal 6 memberi $2B=6$, jadi $q=3\sin(2t)$.
+
+**37.** $E'=2q'(q''+\omega^2q)=0$. MVT menunjukkan $E$ tetap pada interval.
+
+**38.** Selama persamaan ideal berlaku dan $\omega$ tetap, $E$ konstan; solusi sinusoidal mempunyai amplitudo tetap. Penyusutan amplitudo mengisyaratkan redaman, faktor lain atau kesalahan data; model perlu diverifikasi.
+
+**39.** Model linear $1+2t$ diperluas menjadi $1+2t+t(t-1)(t-2)$. Suku tambahan nol pada ketiga waktu, bukan nol pada umumnya. Kecocokan data pada titik terbatas tidak memastikan prediksi unik.
+
+**40.** Pengukuran dapat menyimpang karena instrumen atau variasi ulangan; ulangi pengamatan dengan alat/kalibrasi berbeda. Galat numerik berasal dari aproksimasi perhitungan; perketat toleransi, kecilkan langkah atau bandingkan metode dengan batas analitik. Asumsi salah berarti model tidak mewakili sistem meskipun pengukuran/perhitungan presisi; uji data di rentang berbeda dan model alternatif.
+
+#### Evaluasi bagian B
+
+1. Taksir $\sqrt{145}$ dari linearisasi di 144 dan batas galat.
+2. Jika $f''$ dibatasi mutlak 5 dan $|h|\le0{,}2$, berapa batas sisa linear?
+3. Buktikan $|x|^{1/2}$ Hölder eksponen $1/2$ pada seluruh real dengan konstanta satu, tetapi tidak Lipschitz pada interval yang memuat nol sebagai interior.
+4. Beri contoh fungsi diferensiabel pada interval kompak tapi tidak Lipschitz, dan jelaskan bukti.
+5. Turunkan Newton untuk $x^2-13$ dan hitung langkah dari $x_0=4$.
+6. Jelaskan asumsi konvergensi lokal Newton dan alasan tebakan di luar radius mungkin gagal.
+7. Jika model linear dan eksponensial memenuhi dua pengamatan, apakah ini memastikan prediksi yang sama untuk ketiga pengamatan? Beri contoh.
+8. Solusi $y'=3y$ dengan $y(0)=2$. Buktikan keunikan.
+9. Model $q''+16q=0$ dengan $q(0)=1,q'(0)=8$. Temukan dan verifikasi solusi.
+10. Beri contoh angka yang tampak presisi (banyak digit) tetapi tidak dapat dipercaya karena asumsi model salah.
+
+#### Kunci evaluasi
+
+**1.** $L=12+1/24$. Pada $[144,145]$, $|f''|\le1/(4\cdot1728)=1/6912$. Galat paling banyak $1/13824$.
+
+**2.** $|r(h)|\le5(0{,}2)^2/2=0{,}1$.
+
+**3.** Gunakan ketaksamaan akar untuk $u=|x|,v=|y|$, lalu $\big||x|-|y|\big|\le |x-y|$. Maka $|\sqrt{|x|}-\sqrt{|y|}|\le\sqrt{|x-y|}$. Dengan $y=0,x\to0^+$, rasio perubahan terhadap $|x|$ tak terbatas, sehingga tidak Lipschitz.
+
+**4.** Contoh $f(x)=x^2\sin(1/x^2)$ jika $x\ne0$ dan nol di nol. Diferensiabel di nol oleh apit, di titik nonnol oleh rantai. Turunan tak terbatas sepanjang $x_n=1/\sqrt{2\pi n}$. Pada fungsi Lipschitz dan diferensiabel, turunan wajib dibatasi.
+
+**5.** $N(x)=(x+13/x)/2$. Dari 4, $N(4)=(4+13/4)/2=29/8$.
+
+**6.** Akar $r$ sederhana, $f(r)=0,f'(r)\ne0$, $f'$ kontinu dekat $r$. Pilih radius agar $f'(x)$ tidak mendekati nol dan variasi turunan relatif cukup kecil. MVT kemudian membuktikan faktor kontraksi terhadap $r$. Di luar radius, penyebut mungkin nol, iterasi bisa berputar atau berpindah domain.
+
+**7.** Tidak. Contoh $L(t)=1+t$ dan $E(t)=2^t$ sama di 0 dan 1, tetapi pada 2 masing-masing 3 dan 4.
+
+**8.** $y(t)=2e^{3t}$. Untuk setiap solusi, $z=e^{-3t}y$ memiliki turunan nol. MVT menunjukkan $z$ konstan, dan $z(0)=2$, sehingga solusi unik.
+
+**9.** $\omega=4$, $q(t)=A\cos(4t)+B\sin(4t)$; $A=1,B=2$. Turunan kedua $-16\cos(4t)-32\sin(4t)=-16q$. Nilai awal 1 dan kecepatan awal 8.
+
+**10.** Misalkan dua data pertumbuhan dipasangkan dengan rumus eksponensial, kemudian prediksi waktu sangat jauh dicetak dengan 12 digit. Ketelitian aritmetika bukan bukti bahwa laju proporsional tetap; hambatan sumber daya dapat membuat prediksi salah jauh. Gunakan validasi data baru dan rentang asumsi, bukan jumlah digit.
+
+**Gerbang:** 32/40 dan dapat menjelaskan perbedaan nilai pendekatan, batas galat, konvergensi lokal dan kecocokan data dengan asumsi. Angka tanpa alasan bukan penguasaan.
+
+#### Catatan sumber
+
+R4 Michael Spivak, *Calculus*, Ch9 hlm.149–167 (definisi, pendekatan lokal), Ch11 hlm.192–218 khususnya problems36–37 hlm.210 (kontrol Lipschitz/Hölder, diferensiabel titik versus interval, eksponen lebih dari satu), problems45–46 hlm.211–212 (Rolle berulang dan sisa polinomial), Ch15 hlm.303–323 dan Ch18 hlm.339–362 (persamaan harmonik dan eksponensial). R3 Thompson–Gardner, *Calculus Made Easy*, Bab II–III hlm.41–50, X hlm.103–115, XI hlm.116–131, XIV–XV hlm.150–183 tentang perubahan, grafik, model, pertumbuhan proporsional, peluruhan dan gelombang. Sumber aktual tim telah dibaca.
+
+Metode Newton dalam naskah ini diturunkan secara orisinal dari tangen dan MVT, bukan dinyatakan sebagai salinan bagian tertentu dari sumber. Sisa kuadrat dibuktikan melalui Rolle; teori Taylor umum serta metode iteratif dan analisis konvergensi lanjut akan diperluas pada domain berikut bila sesuai.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
+### Bab 8.1 D — Evaluasi optimisasi, laju terkait, kontrol galat dan model
+
+Pada evaluasi ini, tujuan kita adalah membuat keputusan matematis yang dapat dibenarkan. Nilai turunan nol tidak cukup untuk menyatakan optimum, angka Newton tidak cukup untuk menyatakan akar, dan model yang cocok pada data belum tentu dapat dipercaya di luar rentang pengamatan.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama dengan empat poin per soal, total 96, dan empat tantangan tambahan. Tulis asumsi, domain serta satuan. Untuk soal optimisasi, buktikan bahwa kandidat memang optimum global pada domain yang dipilih.
+
+#### 2. Soal utama
+
+##### A — Optimisasi dan kendala
+
+1. Sebuah persegi panjang memiliki keliling 28 cm. Temukan luas maksimum dan ukurannya. Buktikan global.
+2. Sebuah wadah berbentuk silinder tertutup akan memiliki volume $16\pi$ cm kubik. Tentukan radius dan tinggi yang meminimumkan luas permukaan. Gunakan turunan dan batas perilaku pada domain.
+3. Tentukan jarak minimum dari titik $(1,4)$ ke garis $y=2x$. Buktikan menggunakan kuadrat jarak.
+4. Apakah $f(x)=1/x+x$ pada $(0,\infty)$ mencapai minimum atau maksimum global? Buktikan.
+5. Sebidang persegi panjang dibuat dengan sisi sejajar sumbu, berpusat di asal dan sudutnya menyentuh elips $x^2/9+y^2/4=1$. Tentukan luas maksimum.
+6. Diketahui tiga ukuran $2,5,12$. Temukan bilangan $m$ yang meminimalkan jumlah kuadrat selisih dari ketiga ukuran. Apakah pilihan sama bila jumlahnya nilai mutlak, bukan kuadrat?
+
+##### B — Laju terkait, gerak dan model
+
+7. Radius lingkaran meningkat 0,3 cm/detik. Hitung laju luas saat radius 6 cm.
+8. Volume bola meningkat $36\pi$ cm kubik/detik. Pada radius 3 cm, cari laju radius.
+9. Tangga 10 m bersandar pada dinding tegak. Kaki bergerak menjauh pada 0,2 m/detik. Saat kaki berjarak 6 m, berapa laju tinggi ujung atas? Apa tanda dan satuannya?
+10. Posisi benda pada garis $s(t)=t^3-6t^2+9t$ meter, untuk $0\le t\le4$ detik. Tentukan kecepatan dan percepatan, waktu kecepatan nol, serta jarak total selama interval.
+11. Model populasi $P(t)=100e^{kt}$ memenuhi $P(4)=200$. Temukan $k$ dan waktu saat $P=800$. Sebut satu alasan model ini mungkin gagal untuk waktu besar.
+12. Dua titik pengamatan suhu atau jumlah adalah $(0,50)$ dan $(5,100)$. Buat model linear dan eksponensial yang melewati kedua titik. Bandingkan prediksi pada $t=10$.
+
+##### C — Batas galat dan Newton
+
+13. Taksir $\sqrt{82}$ dengan linearisasi di 81, lalu beri batas galat kuadratik.
+14. Jika pada interval $|f'|\le6$ dan $|f''|\le8$, beri batas perubahan untuk kenaikan masukan 0,1 dan batas sisa linear.
+15. Buktikan $f(x)=x^2$ Lipschitz pada $[-4,4]$ tetapi tidak pada seluruh real.
+16. Buktikan fungsi Hölder dengan eksponen 2 pada suatu interval harus konstan; jelaskan mengapa domain interval penting.
+17. Derivasi Newton bagi $f(x)=x^2-17$ dari tangen dan hitung dua langkah dari $x_0=4$.
+18. Untuk $f(x)=x^3-2x+2$, tunjukkan kegagalan Newton dari $x_0=0$. Apakah ini membuktikan fungsi itu tak punya akar real?
+
+##### D — ODE, interpretasi galat dan model
+
+19. Suhu lingkungan 25 C, suhu awal 85 C. Dalam model pendinginan, selisih berkurang separuh dalam 10 menit. Hitung suhu pada 20 menit dan laju perubahan suhu ketika itu.
+20. Cari solusi $y'=-(y-5)/3$ dengan nilai awal $y(0)=14$. Verifikasi dan uraikan perilaku saat $t\to+\infty$.
+21. Temukan solusi harmonik $q''+25q=0$ dengan $q(0)=2,q'(0)=-5$, serta periodenya.
+22. Buktikan solusi soal 21 unik dengan argumen energi.
+23. Jika ketiga data $(0,2),(1,4),(2,6)$ dilalui oleh model linear, bangun sekurangnya satu polinomial non-linear yang juga melalui ketiganya. Mengapa kecocokan data tidak cukup sebagai bukti model?
+24. Jika $|f(x)|=10^{-5}$ pada suatu perkiraan akar, apakah galat akar pasti paling banyak $10^{-5}$? Berikan penyangkal dan kondisi tambahan yang akan membantu memberi batas galat.
+
+#### 3. Tantangan tambahan
+
+**T1.** Persegi panjang dengan sisi positif $x,y$ harus memiliki luas $A\gt 0$. Buktikan minimum keliling terjadi pada persegi. Gunakan kalkulus dan batas domain.
+
+**T2.** Andaikan $f$ mempunyai akar sederhana $r$, $f'(r)\ne0$, dan $f'$ kontinu pada lingkungan akar. Buktikan konvergensi lokal Newton dengan estimasi galat relatif terhadap $r$. Tambahkan batas kuadratik jika $|f''|\le K$ dan $|f'|\ge m\gt 0$ dalam interval.
+
+**T3.** Sebuah benda berpindah dua meter dalam empat detik, dimulai dan diakhiri dalam keadaan diam. Jika posisinya dua kali diferensiabel (turunan kecepatan kontinu tidak perlu, tetapi kecepatan harus kontinu sampai ujung), buktikan ada waktu ketika nilai mutlak percepatannya sekurang-kurangnya $0{,}5$ m/detik kuadrat. Normalisasikan waktu dan posisi, lalu gunakan MVT pada dua paruh interval.
+
+**T4.** Untuk sistem ideal $q''+\omega^2q=0$, $\omega\gt 0$, buktikan energi tetap. Kemudian jelaskan mengapa model $q''+cq'+\omega^2q=0$, $c\gt 0$, memiliki turunan energi tidak positif, tanpa mencoba menyelesaikan bentuk umum persamaan kedua.
+
+#### 4. Pembahasan A
+
+**1.** Jika sisi $x,y\gt 0$, keliling memberi $x+y=14$, jadi luas $A(x)=x(14-x)$ pada $(0,14)$. Turunan $14-2x$ nol tepat di 7, positif sebelumnya dan negatif sesudah. Nilai tersebut maksimum global; luas $49$ cm persegi dan sisi keduanya 7 cm.
+
+**2.** Volume $\pi r^2 h=16\pi$ memberi $h=16/r^2$ dengan $r\gt 0$. Luas permukaan termasuk kedua penutup:
+
+```math
+S(r)=2\pi r^2+2\pi rh=2\pi r^2+32\pi/r.
+```
+
+Turunan $4\pi r-32\pi/r^2$ nol ketika $r^3=8$, radius 2 cm. Turunan negatif untuk $r\lt 2$, positif untuk $r\gt 2$. Luas menuju tak hingga ketika $r\to0^+$ atau $r\to+\infty$, sehingga minimum global di radius 2. Tinggi $16/4=4$ cm.
+
+**3.** Titik pada garis $(x,2x)$. Kuadrat jarak ke $(1,4)$:
+
+```math
+D(x)=(x-1)^2+(2x-4)^2.
+```
+
+$D'=2(x-1)+4(2x-4)=10x-18$. Maka minimum di $x=9/5$, dan $D''=10\gt 0$ pada seluruh real (kuadrat konveks). Titiknya $(9/5,18/5)$. Kuadrat jarak $16/25+4/25=4/5$; jarak $2/\sqrt5$.
+
+**4.** $f'(x)=1-1/x^2$, negatif pada $(0,1)$ dan positif pada $(1,\infty)$. Jadi minimum global $f(1)=2$. Tidak ada maksimum karena $f(x)\to+\infty$ saat $x\to0^+$ atau tak hingga.
+
+**5.** Ambil sudut persegi panjang pada kuadran pertama $(x,y)$, $0\lt x\lt 3$, $y=2\sqrt{1-x^2/9}$. Luas $4xy=8x\sqrt{1-x^2/9}$. Karena nonnegatif, memaksimumkannya setara memaksimumkan kuadrat $64x^2(1-x^2/9)$. Turunan kuadrat $128x(1-2x^2/9)$, positif sebelum $x=3/\sqrt2$, negatif sesudah. Luas mendekati nol pada kedua batas. Maka $x=3/\sqrt2$, $y=\sqrt2$, luas $4xy=12$ satuan persegi.
+
+**6.** Jumlah kuadrat $S(m)=(m-2)^2+(m-5)^2+(m-12)^2$. Turunan $6m-38$ nol ketika $m=19/3$. Turunan kedua 6 positif, dan kuadrat membuktikan minimum global di rata-rata. Untuk jumlah nilai mutlak, median 5 meminimumkan: jumlah turun sampai 5, naik sesudahnya, dilihat dari tanda tiap selisih. Jadi pilihan berbeda.
+
+#### 5. Pembahasan B
+
+**7.** $A=\pi r^2$ memberi $A'=2\pi r r'$. Saat $r=6,r'=0{,}3$, laju $3{,}6\pi$ cm persegi/detik.
+
+**8.** $V=4\pi r^3/3$, sehingga $V'=4\pi r^2r'$. Maka $r'=36\pi/(4\pi\cdot9)=1$ cm/detik.
+
+**9.** $x^2+y^2=100$, sehingga pada $x=6$ diperoleh $y=8$ (tinggi positif). Diferensiasi terhadap waktu $2xx'+2yy'=0$. Jadi $y'=-(6/8)(0{,}2)=-0{,}15$ m/detik; tanda negatif berarti ujung atas turun.
+
+**10.** 
+
+```math
+v(t)=3t^2-12t+9=3(t-1)(t-3),
+\qquad a(t)=6t-12.
+```
+
+Kecepatan nol pada $t=1,3$. Ia positif sebelum 1, negatif antara 1 dan 3, positif sesudah 3. Posisi $s(0)=0,s(1)=4,s(3)=0,s(4)=4$. Jarak total $4+4+4=12$ m, perpindahan $4$ m.
+
+**11.** Dari $200=100e^{4k}$, $k=\ln2/4$. Untuk 800, $e^{kt}=8$, sehingga $t=\ln8/k=12$. Model berasumsi laju pertumbuhan relatif konstan; fasilitas atau sumber daya terbatas dapat mengubahnya.
+
+**12.** $L(t)=50+10t$, $E(t)=50e^{(\ln2)t/5}$. Pada $t=10$, $L=150$, $E=200$. Kedua model memenuhi dua titik, tetapi prediksi di luar titik berbeda.
+
+#### 6. Pembahasan C
+
+**13.** $L=9+1/18$. Pada $[81,82]$, $|f''(x)|=1/(4x^{3/2})\le1/(4\cdot729)=1/2916$. Batas sisa $1/5832$. Jadi $\sqrt{82}$ berada dalam interval berpusat $9+1/18$ dengan radius $1/5832$.
+
+**14.** MVT memberi batas perubahan $6(0{,}1)=0{,}6$. Sisa linear dibatasi $8(0{,}1)^2/2=0{,}04$. Kedua batas adalah besaran berbeda.
+
+**15.** Untuk $x,y\in[-4,4]$, $|x^2-y^2|\le8|x-y|$. Di seluruh real, ambil $x=y+1$, rasio selisih $|2y+1|$ dapat dibuat sebesar mungkin. Jadi konstanta Lipschitz global tidak tersedia.
+
+**16.** Bagi $[x,y]$ menjadi $n$ bagian sama panjang; jumlahkan ketaksamaan Hölder dan gunakan segitiga: $|f(y)-f(x)|\le nC(|y-x|/n)^2=C|y-x|^2/n$. Limit nol memaksa sama. Jika domain hanya $\{0,1\}$, tidak tersedia titik pembagi; fungsi identitas di dua titik itu memenuhi ketaksamaan eksponen 2 dengan konstanta 1 tanpa konstan.
+
+**17.** Tangen pada tebakan $x_n$: $0=(x_n^2-17)+2x_n(x_{n+1}-x_n)$. Maka $x_{n+1}=(x_n+17/x_n)/2$. Dari 4, $x_1=(4+17/4)/2=33/8$. Kemudian
+
+```math
+x_2=\tfrac12(33/8+136/33)=2177/528.
+```
+
+**18.** $N(0)=0-2/(-2)=1$, $N(1)=1-1/1=0$. Iterasi berulang, bukan konvergen. Namun $f(-2)=-2$, $f(-1)=3$, maka IVT menjamin akar di $(-2,-1)$. Kegagalan metode bukan bukti ketiadaan akar.
+
+#### 7. Pembahasan D
+
+**19.** Konstanta $k=\ln2/10$ per menit. Model $T(t)=25+60e^{-kt}$. Pada 20 menit, selisih tinggal $60/4=15$, sehingga $T(20)=40$ C. Laju $T'(20)=-k(40-25)=-3\ln2/2$ derajat Celsius per menit.
+
+**20.** Ambil $u=y-5$, $u'=-u/3$, $u(0)=9$. Maka $y(t)=5+9e^{-t/3}$. Differensiasi memberi $y'=-3e^{-t/3}=-(y-5)/3$. Fungsi menurun menuju 5, tanpa melewatinya untuk waktu nonnegatif.
+
+**21.** $\omega=5$. Solusi $q=A\cos(5t)+B\sin(5t)$. Nilai awal memberi $A=2$, $5B=-5$, sehingga $q(t)=2\cos(5t)-\sin(5t)$. Periode $2\pi/5$.
+
+**22.** Selisih $w$ dari dua solusi dengan kondisi awal sama memenuhi persamaan homogen, dengan $w(0)=w'(0)=0$. 
+Definisikan $E=(w')^2+25w^2$. Turunannya $E'=2w'(w''+25w)=0$. Maka $E$ konstan nol oleh MVT. Karena kedua suku tidak negatif, $w=0$.
+
+**23.** Model asal $L(t)=2+2t$. Model $R(t)=2+2t+t(t-1)(t-2)$ juga melalui ketiga titik. Nilai prediksi pada waktu lain berbeda; data terbatas tidak membuktikan fungsi unik.
+
+**24.** Tidak. Ambil $f(x)=10^{-7}(x-100)$ dan perkiraan $x=0$. Residu $|f(0)|=10^{-5}$, tetapi galat akar 100. Jika akar $r$ dan $|f'(t)|\ge m\gt 0$ pada interval antara $x,r$, MVT memberi $|f(x)|=|f'(c)||x-r|\ge m|x-r|$, sehingga $|x-r|\le |f(x)|/m$. Batas bawah turunan yang valid dan letak akar perlu diketahui.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Kendala $xy=A$ dengan $x\gt 0$, $y=A/x$. Keliling $P(x)=2(x+A/x)$. $P'=2(1-A/x^2)$ negatif sebelum $\sqrt A$, positif sesudah. Keliling menuju tak hingga pada ujung nol dan tak hingga, sehingga minimum global pada $x=y=\sqrt A$.
+
+**T2.** Karena $f(r)=0$, MVT memberi $f(x)=f'(c)(x-r)$ untuk suatu $c$ di antara $x,r$. Maka galat Newton
+
+```math
+N(x)-r=(x-r)\frac{f'(x)-f'(c)}{f'(x)}.
+```
+
+Dari kontinuitas $f'$ dan $f'(r)\ne0$, pilih radius sehingga $|f'(t)-f'(r)|\le|f'(r)|/8$ untuk semua $t$ dalam radius. Maka pembilang rasio paling banyak $|f'(r)|/4$, penyebut setidaknya $7|f'(r)|/8$, sehingga galat baru dibatasi $(2/7)|x-r|$. Iterasi tetap dalam radius dan galat menuju nol.
+
+Jika tambahan batas $|f''|\le K$ berlaku, sisa linearisasi sekitar $x$ menuju $r$ dibatasi $K|x-r|^2/2$. Karena $|f'(x)|\ge m$, galat baru dibatasi $K|x-r|^2/(2m)$.
+
+**T3.** Misalkan posisi $s(t)$ meter pada $[0,4]$ detik dengan $s(4)-s(0)=2$ dan $s'(0)=s'(4)=0$. Normalisasikan
+
+```math
+u(\tau)=\frac{s(4\tau)-s(0)}2,\qquad 0\le\tau\le1.
+```
+
+Maka $u(0)=0,u(1)=1,u'(0)=u'(1)=0$ dan $u''(\tau)=8s''(4\tau)$.
+
+Andaikan $|u''(\tau)|\lt 4$ pada setiap titik interior. MVT pada $u'$ antara 0 dan $\tau$ memberi $|u'(\tau)|\lt 4\tau$. MVT antara $\tau$ dan 1 memberi $|u'(\tau)|\lt 4(1-\tau)$.
+
+Pada $[0,1/2]$, fungsi $F(\tau)=u(\tau)-2\tau^2$ memiliki turunan negatif di interior. Maka MVT memberi $F(1/2)\lt F(0)$, yakni $u(1/2)\lt 1/2$. Pada $[1/2,1]$, fungsi $G(\tau)=u(\tau)+2(1-\tau)^2$ juga memiliki turunan negatif di interior. Maka $G(1)\lt G(1/2)$, yakni $u(1/2)\gt 1/2$. Kontradiksi.
+
+Jadi ada setidaknya satu titik interior dengan $|u''(\tau)|\ge4$. Kembalikan satuan ke posisi asli: $|s''(4\tau)|\ge4/8=0{,}5$ m/detik kuadrat.
+
+Sumber R4 juga meminta bentuk ketat. Bila kita mengandaikan $|u''|\le4$, ketaksamaan yang sama memberi $u(1/2)\le1/2$ dan $u(1/2)\ge1/2$. Persamaan memaksa kedua fungsi pembantu monoton tadi konstan pada masing-masing paruh. Maka $u'(\tau)=4\tau$ sebelum tengah dan $u'(\tau)=4(1-\tau)$ sesudah tengah. Turunan kiri dan kanan $u'$ berbeda di tengah, bertentangan dengan dua kali diferensiabilitas. Dengan demikian ada titik dengan percepatan mutlak bahkan lebih besar dari $0{,}5$ dalam hipotesis ini.
+
+**T4.** Energi $E=(q')^2+\omega^2q^2$. Turunan
+
+```math
+E'=2q'(q''+\omega^2q).
+```
+
+Pada model tanpa redaman, $E'=0$ sehingga energi konstan. Untuk model redaman, relasi memberi $q''+\omega^2q=-cq'$, maka
+
+```math
+E'=-2c(q')^2\le0.
+```
+
+Dengan MVT, energi tidak meningkat pada interval. Jika $q'$ tidak nol pada suatu titik, laju energi pada titik itu negatif. Ini menunjukkan sifat model tanpa menyelesaikan ODE secara umum.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Minimal 77/96 dan minimal 17/24 pada tiap kelompok. Tantangan opsional tidak menutupi kekurangan kelompok. Bila beberapa soal optimisasi gagal, ulangi kandidat dan bukti global terlebih dahulu. Bila soal Newton atau galat gagal, ulangi perbedaan residu dan galat serta hipotesis MVT.
+
+Kredit sumber aktual: R4 Michael Spivak, *Calculus*, Ch7 pp122–132; Ch9–11 pp149–229, khususnya problems36–37 p210 (Lipschitz), problem42 p211 (percepatan), problems45–46 pp211–212 (Rolle berulang), Ch15 pp303–323 (harmonik), Ch18 pp339–362 (pertumbuhan, ODE). R3 Thompson–Gardner VII–XV hlm.79–183 dan pendahuluan terkait model. R7 VIII §3 hlm.427–433 OCR aktual tentang aturan dan optimisasi geometris. Seluruh soal dibuat orisinal dari konsep, dengan pembuktian dan data baru; metode Newton diturunkan dari definisi tangen dan MVT.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
 ## Linear Algebra
 
 [Peta domain](books/linear-algebra/README.md)

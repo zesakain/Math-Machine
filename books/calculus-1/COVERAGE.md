@@ -1,6 +1,6 @@
 # Audit cakupan Calculus I
 
-**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 80/147 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 107/147 unit memiliki naskah dan bukti yang tercatat.**
 
 Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1–6/Supplement aktual, §6 hlm.443–452 aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
 
@@ -16,12 +16,12 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI04 — Turunan dari definisi | 12 | 12 | 0 |
 | CI05 — Aturan diferensiasi dan rantai | 13 | 13 | 0 |
 | CI06 — Turunan trig, invers, log dan eksponensial | 16 | 16 | 0 |
-| CI07 — Signifikansi turunan, MVT dan bentuk grafik | 15 | 0 | 15 |
-| CI08 — Model, optimisasi, laju terkait dan aproksimasi | 12 | 0 | 12 |
+| CI07 — Signifikansi turunan, MVT dan bentuk grafik | 15 | 15 | 0 |
+| CI08 — Model, optimisasi, laju terkait dan aproksimasi | 12 | 12 | 0 |
 | CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 0 | 16 |
 | CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 0 | 13 |
 | CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 0 | 11 |
-| **Total** | **147** | **80** | **67** |
+| **Total** | **147** | **107** | **40** |
 
 Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi bab prasyarat, **pendalaman** menambah definisi formal, pembuktian, metode serta aplikasi, **asesmen** menyatukan seluruh keterampilan bab dengan latihan baru.
 
@@ -141,38 +141,38 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI07.01 | Ekstremum lokal/global, Fermat, ujung domain dan titik tak diferensiabel | pendalaman | R4 Ch11 hlm. 188–191; R3 Bab XI hlm. 116–131 | Terbuka |
-| CI07.02 | Rolle: hipotesis, pembuktian EVT/Fermat dan penyangkal | pendalaman | R4 Ch11 hlm. 192–194 | Terbuka |
-| CI07.03 | Mean Value Theorem dan bukti melalui fungsi selisih garis sekan | pendalaman | R4 Ch11 hlm. 192–194 | Terbuka |
-| CI07.04 | Turunan nol ⇒ konstan, turunan sama ⇒ beda konstan, interval/kondisi | pendalaman | R4 Ch11 hlm. 195–197,206–218 | Terbuka |
-| CI07.05 | Monotonitas ketat/lemah, syarat tanda turunan dan converse tidak umum | pendalaman | R4 Ch11 hlm. 195–198; R3 Bab XI hlm. 116–131 | Terbuka |
-| CI07.06 | Uji turunan pertama dengan tanda kiri/kanan, extrema dan sketsa rasional/polinomial | pendalaman | R4 Ch11 hlm. 195–203; R3 Bab XI hlm. 116–131 | Terbuka |
-| CI07.07 | Rolle berulang, hitungan akar polinomial/stasioner, akar/interseksi unik | pendalaman | R4 Ch11 hlm. 198,206–218 | Terbuka |
-| CI07.08 | Uji turunan kedua: bukti tanda, syarat perlu, ketidakpastian turunan kedua nol | pendalaman | R4 Ch11 hlm. 199–203; R3 Bab XI hlm. 116–131 | Terbuka |
-| CI07.09 | Ekstensi turunan lewat limit turunan pada sekitar titik; Darboux tanpa asumsi f′ kontinu | pendalaman | R4 Ch11 hlm. 203, problems 60–61 hlm. 216–218 | Terbuka |
-| CI07.10 | Cauchy MVT bentuk produk dan syarat bentuk rasio, Wronskian/ketaksamaan | pendalaman | R4 Ch11 hlm. 204–205,206–218 | Terbuka |
-| CI07.11 | L’Hôpital bentuk 0/0, bentuk lain dan arah satu sisi/∞, kontra-contoh hipotesis | pendalaman | R4 Ch11 hlm. 204–205, problems 51–57 hlm. 213–218 | Terbuka |
-| CI07.12 | Konveksitas lemah/ketat, kemiringan sekan, tangent support dan relasi dengan f′ | pendalaman | R4 Ch11 Appendix hlm. 219–224 | Terbuka |
-| CI07.13 | Kekonkavan, titik infleksi, tangent crossing, komposisi dan ketaksamaan Jensen | pendalaman | R4 Ch11 Appendix hlm. 224–229 | Terbuka |
-| CI07.14 | Konveksitas interior/endpoint, satu sisi turunan, epigraf, continuity caveats | pendalaman | R4 Ch11 Appendix problems hlm. 227–229 | Terbuka |
-| CI07.15 | Evaluasi Rolle/MVT, Darboux, L’Hôpital, sketsa dan konveksitas | asesmen | R4 Ch11 hlm. 188–229; R3 Bab XI hlm. 116–131 | Terbuka |
+| CI07.01 | Ekstremum lokal/global, Fermat, ujung domain dan titik tak diferensiabel | pendalaman | R4 Ch11 hlm. 188–191; R3 Bab XI hlm. 116–131 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.02 | Rolle: hipotesis, pembuktian EVT/Fermat dan penyangkal | pendalaman | R4 Ch11 hlm. 192–194 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.03 | Mean Value Theorem dan bukti melalui fungsi selisih garis sekan | pendalaman | R4 Ch11 hlm. 192–194 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.04 | Turunan nol ⇒ konstan, turunan sama ⇒ beda konstan, interval/kondisi | pendalaman | R4 Ch11 hlm. 195–197,206–218 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.05 | Monotonitas ketat/lemah, syarat tanda turunan dan converse tidak umum | pendalaman | R4 Ch11 hlm. 195–198; R3 Bab XI hlm. 116–131 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.06 | Uji turunan pertama dengan tanda kiri/kanan, extrema dan sketsa rasional/polinomial | pendalaman | R4 Ch11 hlm. 195–203; R3 Bab XI hlm. 116–131 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.07 | Rolle berulang, hitungan akar polinomial/stasioner, akar/interseksi unik | pendalaman | R4 Ch11 hlm. 198,206–218 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.08 | Uji turunan kedua: bukti tanda, syarat perlu, ketidakpastian turunan kedua nol | pendalaman | R4 Ch11 hlm. 199–203; R3 Bab XI hlm. 116–131 | Terbit: [CI07 A](ch07-01a-mean-value-extrema.md) |
+| CI07.09 | Ekstensi turunan lewat limit turunan pada sekitar titik; Darboux tanpa asumsi f′ kontinu | pendalaman | R4 Ch11 hlm. 203, problems 60–61 hlm. 214; problem 62 hlm. 215 (pengayaan) | Terbit: [CI07 B](ch07-01b-derivative-limits.md) |
+| CI07.10 | Cauchy MVT bentuk produk dan syarat bentuk rasio, Wronskian/ketaksamaan | pendalaman | R4 Ch11 hlm. 204–205, problems 35, 49–50 hlm. 210, 212 | Terbit: [CI07 B](ch07-01b-derivative-limits.md) |
+| CI07.11 | L’Hôpital bentuk 0/0, bentuk lain dan arah satu sisi/∞, kontra-contoh hipotesis | pendalaman | R4 Ch11 hlm. 204–205, problems 51–57 hlm. 212–214 | Terbit: [CI07 B](ch07-01b-derivative-limits.md) |
+| CI07.12 | Konveksitas lemah/ketat, kemiringan sekan, tangent support dan relasi dengan f′ | pendalaman | R4 Ch11 Appendix hlm. 219–224 | Terbit: [CI07 C](ch07-01c-convexity.md) |
+| CI07.13 | Kekonkavan, titik infleksi, tangent crossing, komposisi dan ketaksamaan Jensen | pendalaman | R4 Ch11 Appendix hlm. 224–229 | Terbit: [CI07 C](ch07-01c-convexity.md) |
+| CI07.14 | Konveksitas interior/endpoint, satu sisi turunan, epigraf, continuity caveats | pendalaman | R4 Ch11 Appendix problems hlm. 227–229 | Terbit: [CI07 C](ch07-01c-convexity.md) |
+| CI07.15 | Evaluasi Rolle/MVT, Darboux, L’Hôpital, sketsa dan konveksitas | asesmen | R4 Ch11 hlm. 188–229; R3 Bab XI hlm. 116–131 | Terbit: [CI07 C](ch07-01c-convexity.md) |
 
 ### CI08 — Model, optimisasi, laju terkait dan aproksimasi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI08.01 | Prosedur optimisasi: tujuan/kendala/domain, kandidat dan bukti global | pendalaman | R4 Ch11 hlm. 188–218; R3 Bab XI hlm. 116–131 | Terbuka |
-| CI08.02 | Optimisasi geometri panjang, luas, volume, jarak dan bentuk ideal tanpa asumsi tersembunyi | pendalaman | R4 Ch11 problem hlm. 206–218; R3 Bab XI hlm. 116–131; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI08.03 | Optimisasi pada interval terbuka/tidak terbatas, nonattainment dan konveksitas | pendalaman | R4 Ch7 hlm. 122–132; Ch11 hlm. 188–218 | Terbuka |
-| CI08.04 | Laju terkait: persamaan antarvariabel, satuan, geometri area/volume | pendalaman | R3 Pendahuluan3 hlm. 30–34; Bab IX–XI hlm. 94–131; R4 Ch10 problems hlm. 181–187; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI08.05 | Posisi, kecepatan, percepatan, jerk, arah balik, laju sudut dan waktu | pendalaman | R3 Bab VII–VIII hlm. 79–93; R4 Ch9–11 hlm. 149–218 | Terbuka |
-| CI08.06 | Model eksponensial: parameter, waktu paruh/konstanta, cooling/equilibrium dan fit | pendalaman | R4 Ch18 problem hlm. 351–362; R3 Bab XIV hlm. 150–174 | Terbuka |
-| CI08.07 | Linearisasi/tangen, diferensial dan batas galat melalui MVT | pendalaman | R4 Ch9 hlm. 149–167; Ch11 hlm. 192–218; R3 Bab II–III/X hlm. 41–50,103–115 | Terbuka |
-| CI08.08 | Kendali kesalahan pada langkah kecil, ketaksamaan Lipschitz dan Hölder | pendalaman | R4 Ch11 problem hlm. 206–218 | Terbuka |
-| CI08.09 | Newton untuk akar: derivasi tangen, kondisi konvergensi lokal dan penyangkal | pendalaman | R4 Ch9 hlm. 149–155; Ch11 hlm. 192–218 (fondasi tangen/MVT; derivasi orisinal) | Terbuka |
-| CI08.10 | Perbandingan model, grafik/residu, keandalan estimasi dan interpretasi hasil | pendalaman | R3 Bab XI/XIV hlm. 116–131,150–174; R4 Ch18 problems hlm. 351–362 | Terbuka |
-| CI08.11 | Penyelesaian awal persamaan diferensial proporsional dan harmonic, verifikasi solusi | pendalaman | R4 Ch15 hlm. 303–323; Ch18 hlm. 339–362; R3 XV hlm. 175–183 | Terbuka |
-| CI08.12 | Evaluasi optimisasi, laju terkait, linearisasi dan model | asesmen | R4 Ch10–11,18 hlm. 168–229,339–362; R3 VII–XV terkait | Terbuka |
+| CI08.01 | Prosedur optimisasi: tujuan/kendala/domain, kandidat dan bukti global | pendalaman | R4 Ch11 hlm. 188–218; R3 Bab XI hlm. 116–131 | Terbit: [CI08 A](ch08-01a-optimization-geometry.md) |
+| CI08.02 | Optimisasi geometri panjang, luas, volume, jarak dan bentuk ideal tanpa asumsi tersembunyi | pendalaman | R4 Ch11 problem hlm. 206–218; R3 Bab XI hlm. 116–131; R7 VIII §3 hlm. 427–433 | Terbit: [CI08 A](ch08-01a-optimization-geometry.md) |
+| CI08.03 | Optimisasi pada interval terbuka/tidak terbatas, nonattainment dan konveksitas | pendalaman | R4 Ch7 hlm. 122–132; Ch11 hlm. 188–218 | Terbit: [CI08 A](ch08-01a-optimization-geometry.md) |
+| CI08.04 | Laju terkait: persamaan antarvariabel, satuan, geometri area/volume | pendalaman | R3 Pendahuluan3 hlm. 30–34; Bab IX–XI hlm. 94–131; R4 Ch10 problems hlm. 181–187; R7 VIII §3 hlm. 427–433 | Terbit: [CI08 B](ch08-01b-related-rates-models.md) |
+| CI08.05 | Posisi, kecepatan, percepatan, jerk, arah balik, laju sudut dan waktu | pendalaman | R3 Bab VII–VIII hlm. 79–93; R4 Ch9–11 hlm. 149–218 | Terbit: [CI08 B](ch08-01b-related-rates-models.md) |
+| CI08.06 | Model eksponensial: parameter, waktu paruh/konstanta, cooling/equilibrium dan fit | pendalaman | R4 Ch18 problem hlm. 351–362; R3 Bab XIV hlm. 150–174 | Terbit: [CI08 B](ch08-01b-related-rates-models.md) |
+| CI08.07 | Linearisasi/tangen, diferensial dan batas galat melalui MVT | pendalaman | R4 Ch9 hlm. 149–167; Ch11 hlm. 192–218; R3 Bab II–III/X hlm. 41–50,103–115 | Terbit: [CI08 C](ch08-01c-linearization-newton.md) |
+| CI08.08 | Kendali kesalahan pada langkah kecil, ketaksamaan Lipschitz dan Hölder | pendalaman | R4 Ch11 problem hlm. 206–218 | Terbit: [CI08 C](ch08-01c-linearization-newton.md) |
+| CI08.09 | Newton untuk akar: derivasi tangen, kondisi konvergensi lokal dan penyangkal | pendalaman | R4 Ch9 hlm. 149–155; Ch11 hlm. 192–218 (fondasi tangen/MVT; derivasi orisinal) | Terbit: [CI08 C](ch08-01c-linearization-newton.md) |
+| CI08.10 | Perbandingan model, grafik/residu, keandalan estimasi dan interpretasi hasil | pendalaman | R3 Bab XI/XIV hlm. 116–131,150–174; R4 Ch18 problems hlm. 351–362 | Terbit: [CI08 C](ch08-01c-linearization-newton.md) |
+| CI08.11 | Penyelesaian awal persamaan diferensial proporsional dan harmonic, verifikasi solusi | pendalaman | R4 Ch15 hlm. 303–323; Ch18 hlm. 339–362; R3 XV hlm. 175–183 | Terbit: [CI08 C](ch08-01c-linearization-newton.md) |
+| CI08.12 | Evaluasi optimisasi, laju terkait, linearisasi dan model | asesmen | R4 Ch10–11,18 hlm. 168–229,339–362; R3 VII–XV terkait | Terbit: [CI08 D](ch08-01d-mastery.md) |
 
 ### CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann
 

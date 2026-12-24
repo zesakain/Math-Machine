@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**CI-v1 — 147 unit pedagogis pada 11 bab. 80 unit telah memiliki bukti.** [Peta cakupan lengkap dan ledger](COVERAGE.md), meliputi sumber, metode, pembuktian, latihan serta status aktual. Penyebut dirancang dari lingkup Calculus I dan tidak menghitung ulang Basic Math/Precalculus.
+**CI-v1 — 147 unit pedagogis pada 11 bab. 107 unit telah memiliki bukti.** [Peta cakupan lengkap dan ledger](COVERAGE.md), meliputi sumber, metode, pembuktian, latihan serta status aktual. Penyebut dirancang dari lingkup Calculus I dan tidak menghitung ulang Basic Math/Precalculus.
 
 - [CI 1.1 A — Perubahan, laju rata-rata dan garis sekan](ch01-01a-change-secant.md)
 - [CI 2.1 A — Limit formal dan hukum limit](ch02-01a-limit-definition-laws.md)
@@ -25,7 +25,14 @@
 - [CI 6.1 C — Eksponensial, logaritma dan hiperbolik](ch06-01c-exponential-logarithm.md)
 - [CI 6.1 D — Pertumbuhan, ODE dan fungsi datar](ch06-01d-growth-ode-flat.md)
 - [CI 6.1 E — Evaluasi integratif](ch06-01e-mastery.md)
-- **Berikutnya:** CI 7.1 A — Signifikansi turunan, teorema nilai rata-rata.
+- [CI 7.1 A — Ekstremum, Rolle dan nilai rata-rata](ch07-01a-mean-value-extrema.md)
+- [CI 7.1 B — Darboux, Cauchy dan L'Hôpital](ch07-01b-derivative-limits.md)
+- [CI 7.1 C — Konveksitas dan evaluasi](ch07-01c-convexity.md)
+- [CI 8.1 A — Optimisasi dan geometri](ch08-01a-optimization-geometry.md)
+- [CI 8.1 B — Laju terkait, kinematika dan model](ch08-01b-related-rates-models.md)
+- [CI 8.1 C — Linearisasi, batas galat, Newton dan model dinamis](ch08-01c-linearization-newton.md)
+- [CI 8.1 D — Evaluasi integratif](ch08-01d-mastery.md)
+- **Berikutnya:** CI 9.1 A — Integral tentu: partisi Darboux.
 
 ## Urutan bab
 

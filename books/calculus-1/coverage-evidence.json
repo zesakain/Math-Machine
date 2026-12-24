@@ -1166,5 +1166,354 @@
     ],
     "audit": "R4 Ch12,15,18, R3 XIII–XV, R7 VIII6 actual; cumulative proof and application: trig, inverse, implicit, log, exp compound limit, hyperbolic, ODE, flat and functional uniqueness. All new proofs/problems, no L'Hôpital/Taylor assumed.",
     "assessment": "32+4 original soal, 36 solusi; ambang 103/128 dan 23/32 per kelompok."
+  },
+  "CI07.01": {
+    "source_pages": "R4 Ch11 hlm. 188–191; R3 Bab XI hlm. 116–131",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "1. Ekstremum lokal dan global, serta teorema Fermat"
+      }
+    ],
+    "audit": "R4 Ch11, R3 XI aktual; global/local, Fermat proof dan endpoint/cusp, critical point vs candidate, examples.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.02": {
+    "source_pages": "R4 Ch11 hlm. 192–194",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "2. Teorema Rolle: keberadaan garis singgung horizontal"
+      }
+    ],
+    "audit": "R4 Ch11 aktual; EVT/Fermat proof, hipotesis continuity/differentiability and equality endpoints, counterexamples.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.03": {
+    "source_pages": "R4 Ch11 hlm. 192–194",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "3. Teorema nilai rata-rata: menghubungkan perubahan lokal dan global"
+      }
+    ],
+    "audit": "R4 Ch11 aktual; MVT proof subtract secant, conditions, geometry, examples/false variants.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.04": {
+    "source_pages": "R4 Ch11 hlm. 195–197,206–218",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "4. Turunan nol, turunan yang sama, dan batas perubahan"
+      }
+    ],
+    "audit": "R4 Ch11 aktual; zero derivative constant on interval, equal derivative difference constant, error estimate, derivative limit at infinity, Lipschitz caveats.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.05": {
+    "source_pages": "R4 Ch11 hlm. 195–198; R3 Bab XI hlm. 116–131",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "5. Monotoni: tanda turunan dan syarat interval"
+      }
+    ],
+    "audit": "R4 Ch11 and R3 XI aktual; strict/weak monotonicity, derivative sign sufficient vs necessary, false converses, disconnected domains and positive derivative only point.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.06": {
+    "source_pages": "R4 Ch11 hlm. 195–203; R3 Bab XI hlm. 116–131",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "6. Uji turunan pertama dan sketsa grafik"
+      }
+    ],
+    "audit": "R4 Ch11, R3 XI aktual; first derivative test, critical points, rational/polynomial graph, hole/asymptote, signs and extrema.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.07": {
+    "source_pages": "R4 Ch11 hlm. 198,206–218",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "7. Rolle berulang, jumlah akar, dan keunikan solusi"
+      }
+    ],
+    "audit": "R4 Ch11 aktual; repeated Rolle, counting roots/stationary points, polynomial parity/construction, unique intersections and interpolation remainder.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.08": {
+    "source_pages": "R4 Ch11 hlm. 199–203; R3 Bab XI hlm. 116–131",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01a-mean-value-extrema.md",
+        "heading": "8. Uji turunan kedua"
+      }
+    ],
+    "audit": "R4 Ch11, R3 XI actual; second derivative necessary/strict sufficient, zero inconclusive, acceleration lower bound rigorous.",
+    "assessment": "60 latihan +10 evaluasi, semua dengan pembahasan; 1063 ekspresi, audit identitas, hipotesis, proof dan numeric spot checks."
+  },
+  "CI07.09": {
+    "source_pages": "R4 Ch11 hlm. 203, problems 60–61 hlm. 214; problem 62 hlm. 215 (pengayaan)",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01b-derivative-limits.md",
+        "heading": "7.1 B.1 — Ekstensi turunan melalui limit turunan"
+      },
+      {
+        "path": "books/calculus-1/ch07-01b-derivative-limits.md",
+        "heading": "7.1 B.2 — Teorema Darboux"
+      }
+    ],
+    "audit": "R4 Ch11 p203, actual P60–61 p214/62 p215 corrected historical locators; extension proof MVT, Darboux via extrema f-cx without f' continuous, examples and barriers.",
+    "assessment": "25 latihan dengan solusi; 501 ekspresi/31 display, 23 symbolic independent checks."
+  },
+  "CI07.10": {
+    "source_pages": "R4 Ch11 hlm. 204–205, problems 35, 49–50 hlm. 210, 212",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01b-derivative-limits.md",
+        "heading": "7.1 B.3 — Teorema nilai rata-rata Cauchy"
+      }
+    ],
+    "audit": "R4 Ch11 pp204–205, P35 p210 and P49–50 p212 actual; product form proof, ratio hypotheses, Wronskian zero on local interval and quotient inequality.",
+    "assessment": "25 latihan dengan solusi; 501 ekspresi/31 display, 23 symbolic independent checks."
+  },
+  "CI07.11": {
+    "source_pages": "R4 Ch11 hlm. 204–205, problems 51–57 hlm. 212–214",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01b-derivative-limits.md",
+        "heading": "7.1 B.4 — Aturan L'Hôpital dan bentuk tak tentu"
+      }
+    ],
+    "audit": "R4 Ch11 pp204–205 and P51–57 pp212–214 actual; L'Hôpital 0/0, infinity, one-sided and extended limits, counterexamples, derived transformations.",
+    "assessment": "25 latihan dengan solusi; 501 ekspresi/31 display, 23 symbolic independent checks."
+  },
+  "CI07.12": {
+    "source_pages": "R4 Ch11 Appendix hlm. 219–224",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01c-convexity.md",
+        "heading": "7.1 C.1 — Sekan, penyangga tangen dan konveksitas"
+      }
+    ],
+    "audit": "R4 Ch11 Appendix219–224 actual; weak/strict conv with exact distinctions, secant slopes, tangent support, derivative monotone iff convex with no linear section strict, unique tangent converse.",
+    "assessment": "33 latihan konveksitas +30 integratif, seluruh solusi; 746 ekspresi/27 display dan 23 exact symbolic assertions."
+  },
+  "CI07.13": {
+    "source_pages": "R4 Ch11 Appendix hlm. 224–229",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01c-convexity.md",
+        "heading": "7.1 C.2 — Kekonkavan, infleksi dan sifat global tangen"
+      },
+      {
+        "path": "books/calculus-1/ch07-01c-convexity.md",
+        "heading": "7.1 C.3 — Komposisi, Jensen dan titik tengah"
+      }
+    ],
+    "audit": "R4 Ch11 Appendix224–229 actual; concavity, inflection caveat, tangent crossing, composition, finite weighted Jensen with equality, dyadic midpoint+continuity.",
+    "assessment": "33 latihan konveksitas +30 integratif, seluruh solusi; 746 ekspresi/27 display dan 23 exact symbolic assertions."
+  },
+  "CI07.14": {
+    "source_pages": "R4 Ch11 Appendix problems hlm. 227–229",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01c-convexity.md",
+        "heading": "7.1 C.4 — Interior, ujung, turunan satu sisi dan epigraf"
+      }
+    ],
+    "audit": "R4 Ch11 Appendix problems227–229 actual; one-sided derivatives, right derivative continuous one-sided, endpoint jumps finite limit, gluing, epigraph and strict convex intersection families.",
+    "assessment": "33 latihan konveksitas +30 integratif, seluruh solusi; 746 ekspresi/27 display dan 23 exact symbolic assertions."
+  },
+  "CI07.15": {
+    "source_pages": "R4 Ch11 hlm. 188–229; R3 Bab XI hlm. 116–131",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch07-01c-convexity.md",
+        "heading": "7.1 C.5 — Evaluasi integratif Bab 7"
+      },
+      {
+        "path": "books/calculus-1/ch07-01c-convexity.md",
+        "heading": "Pembahasan evaluasi integratif"
+      }
+    ],
+    "audit": "R4 Ch11 full & appendix actual, R3 XI; integrative all MVT/Darboux/L'Hôpital/convexity, no false hypotheses, new original problems.",
+    "assessment": "33 latihan konveksitas +30 integratif, seluruh solusi; 746 ekspresi/27 display dan 23 exact symbolic assertions."
+  },
+  "CI08.01": {
+    "source_pages": "R4 Ch11 hlm. 188–218; R3 Bab XI hlm. 116–131",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01a-optimization-geometry.md",
+        "heading": "8.1 A.1 Optimisasi bukan hanya menyelesaikan f′=0"
+      },
+      {
+        "path": "books/calculus-1/ch08-01a-optimization-geometry.md",
+        "heading": "8.1 A.2 Dari kandidat ke keputusan global"
+      }
+    ],
+    "audit": "R4 Ch11 actual, R3 XI actual; domain constraints, objective, endpoints, stationary/cusp, comparison, global proof, mean/median.",
+    "assessment": "36 latihan +8 evaluasi, pembahasan; 31 display and source math audit."
+  },
+  "CI08.02": {
+    "source_pages": "R4 Ch11 problem hlm. 206–218; R3 Bab XI hlm. 116–131; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01a-optimization-geometry.md",
+        "heading": "8.1 A.3 Optimisasi bentuk dengan kendala panjang"
+      },
+      {
+        "path": "books/calculus-1/ch08-01a-optimization-geometry.md",
+        "heading": "8.1 A.4 Bentuk tiga dimensi: volume, luas, dan asumsi penutup"
+      },
+      {
+        "path": "books/calculus-1/ch08-01a-optimization-geometry.md",
+        "heading": "8.1 A.5 Jarak, lintasan, refleksi, dan refraksi"
+      },
+      {
+        "path": "books/calculus-1/ch08-01a-optimization-geometry.md",
+        "heading": "8.1 A.6 Optimisasi bentuk dan posisi dengan sudut"
+      }
+    ],
+    "audit": "R4 Ch11 problems, R3 XI, R7 VIII3 actual; geometry length/area/volume, inscribed/corridor/sector/regular polygon, reflection/refraction, constraints and domain, implicit model assumptions.",
+    "assessment": "36 latihan +8 evaluasi, pembahasan; 31 display and source math audit."
+  },
+  "CI08.03": {
+    "source_pages": "R4 Ch7 hlm. 122–132; Ch11 hlm. 188–218",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01a-optimization-geometry.md",
+        "heading": "8.1 A.7 Domain terbuka, tak terbatas, dan kegagalan pencapaian"
+      }
+    ],
+    "audit": "R4 Ch7/11 actual; open domains and infinity, nonattainment, convexity and competing bounds, examples.",
+    "assessment": "36 latihan +8 evaluasi, pembahasan; 31 display and source math audit."
+  },
+  "CI08.04": {
+    "source_pages": "R3 Pendahuluan3 hlm. 30–34; Bab IX–XI hlm. 94–131; R4 Ch10 problems hlm. 181–187; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01b-related-rates-models.md",
+        "heading": "8.1 B.1 Laju yang saling terhubung"
+      },
+      {
+        "path": "books/calculus-1/ch08-01b-related-rates-models.md",
+        "heading": "8.1 B.2 Lingkaran, bola, dan batas kesebangunan"
+      },
+      {
+        "path": "books/calculus-1/ch08-01b-related-rates-models.md",
+        "heading": "8.1 B.3 Jarak bergerak, tangga, bayangan, dan sudut"
+      }
+    ],
+    "audit": "R3 Preliminary3 IX–XI, R4 Ch10 problems and R7 VIII3 actual; chain over time, circle/sphere, similar geometry, ladder/shadow/angular, distances and units.",
+    "assessment": "32 latihan +8 evaluasi, pembahasan; 20 math fences, outcome and unit audit."
+  },
+  "CI08.05": {
+    "source_pages": "R3 Bab VII–VIII hlm. 79–93; R4 Ch9–11 hlm. 149–218",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01b-related-rates-models.md",
+        "heading": "8.1 B.4 Kecepatan, percepatan, jerk, dan gerak satu dimensi"
+      },
+      {
+        "path": "books/calculus-1/ch08-01b-related-rates-models.md",
+        "heading": "8.1 B.5 Percepatan konstan dan waktu kejadian"
+      }
+    ],
+    "audit": "R3 VII–VIII and R4 Ch9–11 actual; velocity, acceleration, jerk, angular speed, sign reversal, distances, event time and assumptions.",
+    "assessment": "32 latihan +8 evaluasi, pembahasan; 20 math fences, outcome and unit audit."
+  },
+  "CI08.06": {
+    "source_pages": "R4 Ch18 problem hlm. 351–362; R3 Bab XIV hlm. 150–174",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01b-related-rates-models.md",
+        "heading": "8.1 B.6 Model eksponensial: parameter, kalibrasi, dan fit"
+      }
+    ],
+    "audit": "R4 Ch18 and R3 XIV actual; growth/decay, equilibrium, cooling, half-life/time constant, calibration with 2/3 points and original least squares log fit proof/limitations.",
+    "assessment": "32 latihan +8 evaluasi, pembahasan; 20 math fences, outcome and unit audit."
+  },
+  "CI08.07": {
+    "source_pages": "R4 Ch9 hlm. 149–167; Ch11 hlm. 192–218; R3 Bab II–III/X hlm. 41–50,103–115",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01c-linearization-newton.md",
+        "heading": "8.1 C.1 — Linearisasi dan diferensial"
+      },
+      {
+        "path": "books/calculus-1/ch08-01c-linearization-newton.md",
+        "heading": "8.1 C.2 — Batas perubahan dan galat linear"
+      }
+    ],
+    "audit": "R4 Ch9 Ch11 actual and R3 II–III/X; linearization differential vs exact, MVT bound, twice Rolle second order remainder, quantitative interval examples.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; independent algebra/numerical check, MVT/Rolle proofs and Newton nonconvergence."
+  },
+  "CI08.08": {
+    "source_pages": "R4 Ch11 problem hlm. 206–218",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01c-linearization-newton.md",
+        "heading": "8.1 C.3 — Lipschitz dan Hölder: ukuran kontrol galat"
+      }
+    ],
+    "audit": "R4 Ch11 pp210 problems36–37 actual; Lipschitz at point not pairwise, derivative bound, differentiable compact unbounded derivative counterexample, Hölder ⇒ uniform, alpha>1 interval proof, disconnected caveat.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; independent algebra/numerical check, MVT/Rolle proofs and Newton nonconvergence."
+  },
+  "CI08.09": {
+    "source_pages": "R4 Ch9 hlm. 149–155; Ch11 hlm. 192–218 (fondasi tangen/MVT; derivasi orisinal)",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01c-linearization-newton.md",
+        "heading": "8.1 C.4 — Metode Newton untuk mendekati akar"
+      }
+    ],
+    "audit": "R4 Ch9 tangent and Ch11 MVT foundations actual; original Newton derivation, local convergence simple root with continuous derivative, quadratic bound, cycles and flat slope/multiple roots failure, biseksi fallback.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; independent algebra/numerical check, MVT/Rolle proofs and Newton nonconvergence."
+  },
+  "CI08.10": {
+    "source_pages": "R3 Bab XI/XIV hlm. 116–131,150–174; R4 Ch18 problems hlm. 351–362",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01c-linearization-newton.md",
+        "heading": "8.1 C.5 — Residu model, estimasi dan ketidakpastian"
+      }
+    ],
+    "audit": "R3 XI/XIV R4 Ch18 actual; model residual and prediction ambiguity, absolute/relative errors, compare linear/exp and validation, no guarantee by precision.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; independent algebra/numerical check, MVT/Rolle proofs and Newton nonconvergence."
+  },
+  "CI08.11": {
+    "source_pages": "R4 Ch15 hlm. 303–323; Ch18 hlm. 339–362; R3 XV hlm. 175–183",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01c-linearization-newton.md",
+        "heading": "8.1 C.6 — Persamaan diferensial dan model dinamis"
+      }
+    ],
+    "audit": "R4 Ch15/18 and R3 XV actual; proportional/equilibrium uniqueness through MVT, cooling and units, harmonic solutions/energy uniqueness, limitations and verification.",
+    "assessment": "40 latihan +10 evaluasi and 50 full solutions; independent algebra/numerical check, MVT/Rolle proofs and Newton nonconvergence."
+  },
+  "CI08.12": {
+    "source_pages": "R4 Ch10–11,18 hlm. 168–229,339–362; R3 VII–XV terkait",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch08-01d-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-1/ch08-01d-mastery.md",
+        "heading": "3. Tantangan tambahan"
+      },
+      {
+        "path": "books/calculus-1/ch08-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R4 Ch10–11/18, R3 VII–XV source actual, integral evaluations on optimization, rates/kinematic, model, errors and Newton, ODE plus scaled acceleration bound via MVT; new problems.",
+    "assessment": "24+4 questions with 28 solutions, 77/96 and 17/24 per group."
   }
 }

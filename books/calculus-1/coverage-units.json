@@ -667,21 +667,21 @@
     "CI07.09": {
       "chapter": "CI07",
       "title": "Ekstensi turunan lewat limit turunan pada sekitar titik; Darboux tanpa asumsi f′ kontinu",
-      "source_pages": "R4 Ch11 hlm. 203, problems 60–61 hlm. 216–218",
+      "source_pages": "R4 Ch11 hlm. 203, problems 60–61 hlm. 214; problem 62 hlm. 215 (pengayaan)",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI07.10": {
       "chapter": "CI07",
       "title": "Cauchy MVT bentuk produk dan syarat bentuk rasio, Wronskian/ketaksamaan",
-      "source_pages": "R4 Ch11 hlm. 204–205,206–218",
+      "source_pages": "R4 Ch11 hlm. 204–205, problems 35, 49–50 hlm. 210, 212",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI07.11": {
       "chapter": "CI07",
       "title": "L’Hôpital bentuk 0/0, bentuk lain dan arah satu sisi/∞, kontra-contoh hipotesis",
-      "source_pages": "R4 Ch11 hlm. 204–205, problems 51–57 hlm. 213–218",
+      "source_pages": "R4 Ch11 hlm. 204–205, problems 51–57 hlm. 212–214",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
