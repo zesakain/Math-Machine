@@ -108568,6 +108568,5007 @@ Berikutnya, aturan diferensiasi akan dibuktikan dari definisi supaya kita dapat 
 
 [Kembali ke peta Calculus I](books/calculus-1/README.md).
 
+### Bab 5.1 A — Aturan dasar diferensiasi dan rantai
+
+#### 5.1 A.1 Dari definisi menuju metode yang dapat dipakai ulang
+
+Sebelumnya kita menghitung turunan langsung melalui kuosien perubahan. Cara itu melatih ketelitian dan tetap menjadi cara untuk menguji titik yang tidak biasa. Namun jika sebuah fungsi disusun dari banyak operasi, mengembangkan seluruh kuosien dapat sangat panjang.
+
+Tujuan bab ini adalah menurunkan aturan yang sah dari definisi. Kita dapat menggunakannya lagi nanti tanpa mengulang pembuktian setiap saat. Aturan bukan mantra simbol. Ia adalah teorema yang memuat hipotesis, langkah pembuktian, dan kesimpulan.
+
+Untuk sebuah fungsi $f$ dan titik $a$, singkatlah kuosien perubahan menjadi
+
+```math
+Q_f(a,h)=\frac{f(a+h)-f(a)}h,\qquad h\ne0.
+```
+
+Jika $f'(a)$ ada, kuosien tersebut menuju $f'(a)$. Kita juga sudah membuktikan bahwa keterdiferensialan mengakibatkan kontinuitas, sehingga $f(a+h)\to f(a)$. Kedua fakta ini akan sering dipakai.
+
+Pada seluruh pembuktian lokal anggap fungsi terdefinisi pada lingkungan titik yang disebutkan. Apabila suatu fungsi hanya terdefinisi pada satu sisi, versi satu sisi perlu dinyatakan dan diperiksa tersendiri.
+
+#### 5.1 A.2 Jumlah, selisih, dan kelipatan konstan
+
+Ambil dua fungsi $f,g$ yang terdiferensialkan di $a$. Untuk $h\ne0$,
+
+```math
+\begin{aligned}
+Q_{f+g}(a,h)
+&=\frac{f(a+h)+g(a+h)-f(a)-g(a)}h\\
+&=Q_f(a,h)+Q_g(a,h).
+\end{aligned}
+```
+
+Kedua kuosien di kanan memiliki limit berhingga, sehingga aturan jumlah limit memberi
+
+```math
+(f+g)'(a)=f'(a)+g'(a).
+```
+
+Untuk konstanta real $c$, kuosien perubahan $cf$ adalah $cQ_f(a,h)$. Maka
+
+```math
+(cf)'(a)=cf'(a).
+```
+
+Dari sini $(f-g)'=(f+(-g))'=f'-g'$. Aturan dapat diperluas kepada sembarang jumlah berhingga dengan induksi.
+
+Istilah *linearitas* merujuk pada sifat operasi yang mempertahankan kombinasi linear: penjumlahan dan perkalian dengan skalar tetap. Kata *linear* berakar pada Latin *linea*, garis. Operasi turunan disebut linear, bukan karena setiap fungsi hasil turunannya pasti garis, melainkan karena hubungan berikut.
+
+```math
+(\alpha f+\beta g)'(a)=\alpha f'(a)+\beta g'(a).
+```
+
+Syaratnya $\alpha,\beta$ konstan terhadap variabel diferensiasi. Jika $\alpha$ sendiri fungsi dari $x$, aturan ini tidak berlaku untuk $\alpha(x)f(x)$; itu kasus hasil kali.
+
+Konstanta memiliki turunan nol dan fungsi identitas $I(x)=x$ memiliki turunan 1: kuosiennya masing-masing selalu nol dan 1. Maka $f(x)=7x-3$ memiliki turunan 7.
+
+Contoh: untuk $P(x)=4x^4-3x^2+5x-9$, dengan aturan pangkat bulat positif dari bagian sebelumnya,
+
+```math
+P'(x)=16x^3-6x+5.
+```
+
+Perhatikan mengapa $-9$ hilang: bukan karena kecil, melainkan karena perubahan konstanta pada dua masukan selalu nol.
+
+##### Domain dan arah implikasi
+
+Domain dari $f+g$ adalah irisan domain kedua fungsi asli, kecuali kita secara eksplisit mendefinisikan perluasannya. Pada titik tempat kedua turunan ada, aturan menjamin turunan jumlah. Tidak berarti hanya pada titik-titik itu turunan jumlah bisa ada.
+
+Contoh: $f(x)=|x|$ dan $g(x)=-|x|$. Keduanya tidak terdiferensialkan di nol, tetapi $f+g=0$ terdiferensialkan di mana-mana. Yang dapat disimpulkan secara tepat: jika $f$ terdiferensialkan dan $f+g$ terdiferensialkan di titik yang sama, maka $g=(f+g)-f$ juga terdiferensialkan.
+
+Jika $c=0$, $cf$ menjadi fungsi nol pada domain $f$. Pada titik interiornya fungsi itu memiliki turunan nol walaupun $f$ gagal diturunkan di titik tersebut. Jangan membiarkan notasi $0\cdot f'$ yang tidak terdefinisi menghapus fakta ini.
+
+#### 5.1 A.3 Aturan hasil kali: mengapa dua suku?
+
+Hasil kali (*product*) berakar pada Latin *producere*, membawa keluar atau menghasilkan. Turunan hasil kali bukan hasil kali turunan.
+
+Ambil $f,g$ terdiferensialkan di $a$. Perubahan hasil kali adalah $f(a+h)g(a+h)-f(a)g(a)$. Kita menambahkan dan mengurangi $f(a)g(a+h)$ di pembilang.
+
+```math
+\begin{aligned}
+&f(a+h)g(a+h)-f(a)g(a)\\
+&=\big[f(a+h)-f(a)\big]g(a+h)\\
+&\quad+f(a)\big[g(a+h)-g(a)\big].
+\end{aligned}
+```
+
+Setelah membagi dengan $h$,
+
+```math
+Q_{fg}(a,h)=Q_f(a,h)g(a+h)+f(a)Q_g(a,h).
+```
+
+Karena $g$ terdiferensialkan, ia kontinu di $a$, sehingga $g(a+h)\to g(a)$. Aturan limit berhingga memberi
+
+```math
+(fg)'(a)=f'(a)g(a)+f(a)g'(a).
+```
+
+Inilah aturan hasil kali. Kontinuitas bukan hiasan dalam bukti; dibutuhkan agar nilai $g(a+h)$ boleh diganti dengan limit $g(a)$.
+
+##### Melihatnya melalui perubahan persegi panjang
+
+Untuk dua besaran $u,v$ yang berubah sebesar $\Delta u,\Delta v$, identitas aljabar tepat ialah
+
+```math
+\Delta(uv)=v\Delta u+u\Delta v+\Delta u\Delta v.
+```
+
+Di sini $u,v$ adalah nilai awal. Suku terakhir bukan nol untuk perubahan berhingga. Jika $u,v$ terdiferensialkan terhadap $x$, bagi dengan $h=\Delta x\ne0$:
+
+```math
+\frac{\Delta u\Delta v}{h}
+=\frac{\Delta u}{h}\Delta v\longrightarrow u'(a)\cdot0=0.
+```
+
+Jadi kita mendapatkan rumus yang sama dengan mengambil limit, bukan dengan menghilangkan bagian persegi kecil sebelum perhitungan selesai.
+
+##### Contoh dua metode
+
+Ambil $F(x)=(x^2+2)(3x-1)$. Aturan hasil kali memberi
+
+```math
+F'(x)=2x(3x-1)+3(x^2+2)=9x^2-2x+6.
+```
+
+Cek independen: kembangkan $F(x)=3x^3-x^2+6x-2$, lalu turunkan tiap suku. Hasilnya sama. Kedua metode sah pada seluruh real.
+
+Untuk melawan dugaan salah $(fg)'=f'g'$, ambil $f(x)=x$, $g(x)=4$. Fungsi hasil kali $4x$ memiliki turunan 4, sedangkan $f'g'=1\cdot0=0$.
+
+Dalam kondisi tertentu, hasil kali dapat terdiferensialkan walaupun salah satu faktor gagal. Contoh: $x|x|$ memiliki turunan nol di nol dari kuosien $|h|$. Tetapi $|x|$ tidak terdiferensialkan di nol. Aturan hasil kali tidak boleh langsung diterapkan di titik tersebut.
+
+Sebaliknya jika $fg$ dan $f$ terdiferensialkan serta $f(a)\ne0$, nanti aturan hasil bagi akan membuktikan $g=(fg)/f$ juga terdiferensialkan. Tanpa syarat bukan nol contoh di atas membantah kesimpulan ini.
+
+##### Hasil kali dari banyak faktor
+
+Untuk $n$ faktor $f_1,\ldots,f_n$ yang semua terdiferensialkan di $a$, rumusnya
+
+```math
+\left(\prod_{i=1}^n f_i\right)'(a)
+=\sum_{i=1}^n f_i'(a)\prod_{\substack{1\le j\le n\\ j\ne i}} f_j(a).
+```
+
+Setiap suku menurunkan tepat satu faktor; faktor lain tetap.
+
+Bukti induksi. Untuk $n=1$, benar karena hasil kali kosong disepakati bernilai 1. Andaikan rumus berlaku untuk $n$ faktor. Tulis $P_n=f_1\cdots f_n$, lalu gunakan aturan dua faktor.
+
+```math
+(P_nf_{n+1})'=P_n'f_{n+1}+P_nf_{n+1}'.
+```
+
+Substitusikan bentuk $P_n'$ dari hipotesis induksi. Suku pertama memberi seluruh pilihan faktor yang diturunkan antara 1 hingga $n$, dan suku kedua menambahkan pilihan $n+1$. Maka rumus benar untuk $n+1$.
+
+Contoh tiga faktor:
+
+```math
+\big[(x+2)(x-1)(x^2+1)\big]'
+=(x-1)(x^2+1)+(x+2)(x^2+1)+2x(x+2)(x-1).
+```
+
+Untuk $x=1$, suku pertama dan ketiga nol, tetapi suku kedua bernilai 6. Faktor bernilai nol tidak membuat seluruh turunan hasil kali nol.
+
+#### 5.1 A.4 Resiprokal dan hasil bagi
+
+Kata *reciprocal* berakar pada Latin *reciprocus*, saling kembali atau bertimbal balik. Resiprokal fungsi $g$ di sini berarti $x\mapsto1/g(x)$, bukan fungsi invers $g^{-1}$ yang membalik argumen dan nilai.
+
+Misal $g$ terdiferensialkan di $a$ dan $g(a)\ne0$. Sebelum menulis kuosien perubahan resiprokal, kita harus memastikan penyebut tidak nol pada lingkungan kecil.
+
+Karena $g$ kontinu di $a$, ambil $\delta\gt 0$ sehingga $|g(a+h)-g(a)|\lt |g(a)|/2$ jika $|h|\lt \delta$. Ketaksamaan segitiga terbalik memberi
+
+```math
+|g(a+h)|\gt |g(a)|/2\gt 0.
+```
+
+Jadi resiprokal memang terdefinisi di sekitar $a$. Kini hitung
+
+```math
+\begin{aligned}
+\frac{1/g(a+h)-1/g(a)}h
+&=\frac{g(a)-g(a+h)}{h\,g(a+h)g(a)}\\
+&=-\frac{Q_g(a,h)}{g(a+h)g(a)}.
+\end{aligned}
+```
+
+Pembilang menuju $-g'(a)$, penyebut menuju $g(a)^2\ne0$. Maka
+
+```math
+\left(\frac1g\right)'(a)=-\frac{g'(a)}{g(a)^2}.
+```
+
+Kita tidak memanggil aturan hasil bagi untuk membuktikan resiprokal. Bukti ini justru menjadi bahan untuk aturan hasil bagi.
+
+Jika $f,g$ terdiferensialkan di $a$ serta $g(a)\ne0$, tulis $f/g=f\cdot(1/g)$. Aturan hasil kali dan resiprokal memberi
+
+```math
+\left(\frac fg\right)'(a)
+=\frac{f'(a)g(a)-f(a)g'(a)}{g(a)^2}.
+```
+
+Urutan pengurangan penting: turunan pembilang dikali penyebut **dikurangi** pembilang dikali turunan penyebut.
+
+Kata *quotient* berkaitan dengan Latin *quotiens*, berapa kali. Dalam diferensiasi, hasil bagi tetap tunduk pada domain pembagian asli.
+
+##### Contoh dan audit domain
+
+Misalkan $F(x)=(2x^2+1)/(x-3)$. Domain asal adalah $x\ne3$. Untuk semua titik dalam domain,
+
+```math
+F'(x)=\frac{4x(x-3)-(2x^2+1)}{(x-3)^2}
+=\frac{2x^2-12x-1}{(x-3)^2}.
+```
+
+Cek melalui pembagian polinom: $F(x)=2x+6+19/(x-3)$ pada domain asli. Turunannya $2-19/(x-3)^2$, sama dengan hasil di atas.
+
+Sekarang $G(x)=(x^2-1)/(x-1)$ memiliki domain $x\ne1$ dan bernilai $x+1$ pada domain itu. Turunannya 1 pada $x\ne1$, tetapi tidak ada $G'(1)$ karena $G(1)$ belum terdefinisi. Jika kita mendefinisikan fungsi baru $\widetilde G(x)=x+1$ pada seluruh real, barulah $\widetilde G'(1)=1$.
+
+Penyederhanaan yang menghasilkan ekspresi terdefinisi di lebih banyak titik tidak otomatis memperluas fungsi asal. Sebuah rumus turunan yang dapat dievaluasi secara aljabar di titik terlarang pun tidak membuktikan turunan fungsi semula di titik itu.
+
+#### 5.1 A.5 Pangkat bulat, polinomial, dan metode alternatif
+
+Di Bab 4 kita menggunakan binomial untuk membuktikan turunan $x^n$ ketika $n$ bilangan asli. Dengan aturan hasil kali sekarang ada pembuktian kedua yang lebih pendek.
+
+Kasus $n=1$ adalah fungsi identitas. Andaikan $(x^n)'=nx^{n-1}$. Karena $x^{n+1}=x^n x$,
+
+```math
+(x^{n+1})'=nx^{n-1}x+x^n=(n+1)x^n.
+```
+
+Induksi membuktikan aturan pangkat positif untuk semua real $x$.
+
+Untuk $n=-m$ dengan $m\gt 0$ bilangan asli, pada $x\ne0$ tulis $x^{-m}=1/x^m$. Aturan resiprokal memberi
+
+```math
+(x^{-m})'=-\frac{mx^{m-1}}{x^{2m}}
+=-mx^{-m-1}.
+```
+
+Jadi $(x^n)'=nx^{n-1}$ juga berlaku untuk eksponen bulat negatif, pada $x\ne0$.
+
+Untuk $n=0$, kita menggunakan fungsi konstan $P_0(x)=1$ pada seluruh real sebagai monomial nol derajat. Turunannya nol termasuk di $x=0$. Rumus $0x^{-1}$ bukan ekspresi sah di nol; tulis turunan sebagai fungsi nol, bukan perkalian oleh ekspresi yang tidak didefinisikan. Ini adalah konvensi fungsi polinom, bukan pernyataan bahwa setiap kemunculan $0^0$ memiliki nilai universal.
+
+##### Memilih metode yang lebih efisien
+
+1. **Perluasan:** $F(x)=(x-1)^2(x+2)=x^3-3x+2$, sehingga $F'=3x^2-3$.
+2. **Penyederhanaan pangkat:** pada $x\ne0$, $H(x)=(x^4+3x^2-2)/x^2=x^2+3-2x^{-2}$, sehingga $H'=2x+4x^{-3}$.
+3. **Hasil bagi:** fungsi $J(x)=(x^2+1)/(x^2+4)$ tidak memiliki pembagi nol pada real. Aturan memberi $J'=6x/(x^2+4)^2$.
+4. **Bentuk akar yang sudah terbukti:** $U(x)=x^2+\sqrt{x}$ memiliki turunan $2x+1/(2\sqrt{x})$ pada $x\gt 0$. Di $x=0$, kuosien kanan membesar tidak berhingga, sehingga tidak ada turunan kanan berhingga.
+
+Metode yang paling singkat bergantung pada bentuk fungsi dan tujuan. Bentuk hasil kali memudahkan evaluasi saat faktor nol, ekspansi dapat memudahkan koefisien, dan bentuk pangkat negatif mengurangi kebutuhan aturan hasil bagi.
+
+Rumus $(x^r)'=rx^{r-1}$ untuk eksponen rasional umum akan dibuktikan pada bab invers. Untuk saat ini akar persegi sudah memiliki bukti melalui rasionalisasi; kita boleh menggunakan produk atau rantai dengan fungsi tersebut pada domain yang sah. Tidak perlu memperlakukan deret binomial real sebagai fakta tanpa bukti.
+
+##### Cek satuan dan laju terhadap parameter
+
+Misalkan luas permukaan persegi panjang ditulis $A(t)=(10+t)(3+2t)$ dengan panjang dalam meter dan waktu detik. Koefisien waktu pertama ialah 1 m/s dan kedua 2 m/s. Turunan luas
+
+```math
+A'(t)=1(3+2t)+2(10+t)=23+4t
+```
+
+memiliki satuan m²/s. Pada $t=2$ s, nilainya 31 m²/s. Jika kita mengganti satu sisi oleh parameter tetap, suku yang mendiferensialkan sisi tersebut menjadi nol. Menentukan variabel bebas adalah bagian dari perhitungan. Mengubah variabel bebas menjadi besaran lain yang juga berubah merupakan persoalan berbeda. Contohnya jika $u=y^2$ dan $z=y^6$, pada cabang yang relevan kita dapat menyusun $z=u^3$ sehingga $dz/du=3u^2=3y^4$. Ini dapat diperiksa dari $dz/dy=6y^5$ dan $du/dy=2y$ saat $y\ne0$, tetapi membagi kedua laju saat $y=0$ tidak sah. Teorema turunan fungsi invers nanti menjelaskan kondisi umum untuk metode tersebut.
+
+#### 5.1 A.6 Komposisi dan aturan rantai: pembuktian yang tidak membagi nol
+
+Untuk fungsi $g:D\to E$ dan $f:E\to\mathbb R$, komposisi $f\circ g$ mengirim $x\mapsto f(g(x))$. *Composition* berasal dari Latin *componere*, menyusun bersama. Dalam praktik, domain efektifnya adalah titik $x$ pada domain $g$ yang hasil $g(x)$ berada pada domain $f$.
+
+Dua operasi yang namanya mirip berbeda:
+
+- Hasil kali: $(fg)(x)=f(x)g(x)$.
+- Komposisi: $(f\circ g)(x)=f(g(x))$.
+
+Aturan rantai menyatakan: jika $g$ terdiferensialkan di $a$, dan $f$ terdiferensialkan di $b=g(a)$, dengan komposisi terdefinisi di lingkungan yang diperlukan, maka
+
+```math
+(f\circ g)'(a)=f'(g(a))g'(a).
+```
+
+Perhatikan titik yang dipakai. Turunan luar dievaluasi di hasil dalam $b$, bukan selalu di $a$. Kondisi ini cukup menjamin hasil, bukan syarat perlu untuk setiap komposisi yang kebetulan terdiferensialkan.
+
+##### Usaha bukti yang tampak benar tetapi belum sah
+
+Kita mungkin ingin menulis
+
+```math
+\frac{f(g(a+h))-f(g(a))}h
+=\frac{f(g(a+h))-f(g(a))}{g(a+h)-g(a)}
+\frac{g(a+h)-g(a)}h.
+```
+
+Identitas tersebut hanya sah jika $h\ne0$ dan $g(a+h)\ne g(a)$. Masalahnya, $g$ dapat konstan di sekitar $a$, atau dapat mengambil nilai $g(a)$ berkali-kali sedekat mungkin dengan $a$.
+
+Contoh: $g(0)=0$ dan $g(x)=x^2\sin(1/x)$ untuk $x\ne0$. Kita sudah membuktikan $g'(0)=0$ melalui apit. Untuk $h_n=1/(n\pi)$, $g(h_n)=0=g(0)$. Jadi pembagi perubahan dalam nol pada masukan arbitrer dekat nol. Pembuktian yang memakai pembagian tanpa menangani keadaan ini tidak lengkap.
+
+##### Bukti lengkap dengan bantuan fungsi
+
+Misal $b=g(a)$. Definisikan fungsi pembantu pada perubahan argumen luar $u$:
+
+```math
+\Phi(u)=
+\begin{cases}
+\dfrac{f(b+u)-f(b)}u,&u\ne0,\\
+f'(b),&u=0.
+\end{cases}
+```
+
+Karena $f$ terdiferensialkan di $b$, $\Phi(u)\to f'(b)$ saat $u\to0$. Dengan definisi $\Phi(0)=f'(b)$, fungsi pembantu kontinu di nol.
+
+Di titik $u=0$, identitas berikut benar karena kedua sisi nol. Di $u\ne0$, identitas benar melalui perkalian biasa.
+
+```math
+f(b+u)-f(b)=u\Phi(u).
+```
+
+Sekarang pilih $u(h)=g(a+h)-g(a)$. Karena $g$ terdiferensialkan, ia kontinu; oleh sebab itu $u(h)\to0$. Secara eksplisit: untuk setiap $\varepsilon\gt 0$, kontinuitas $\Phi$ memberi $\eta\gt 0$ sehingga $|u|\lt \eta$ mengakibatkan $|\Phi(u)-f'(b)|\lt \varepsilon$, termasuk saat $u=0$. Kontinuitas $g$ lalu memberi $\delta\gt 0$ sehingga $|h|\lt \delta$ mengakibatkan $|u(h)|\lt \eta$.
+
+Jadi $\Phi(u(h))\to f'(b)$. Untuk $h\ne0$ kita hanya perlu membagi dengan $h$:
+
+```math
+\frac{f(g(a+h))-f(g(a))}h
+=\Phi(u(h))\,\frac{g(a+h)-g(a)}h.
+```
+
+Identitas ini sah juga ketika perubahan dalam nol! Mengambil limit kedua faktor memberikan
+
+```math
+(f\circ g)'(a)=f'(b)g'(a).
+```
+
+Itulah aturan rantai. Bukti menggunakan definisi turunan, kontinuitas akibat keterdiferensialan, serta teorema produk limit. Ia tidak memerlukan $\Delta g$ tak nol di setiap langkah.
+
+#### 5.1 A.7 Membaca komposisi secara bertingkat
+
+Untuk $F(x)=(2x^2+1)^5$, pilih $u(x)=2x^2+1$ dan $p(u)=u^5$. Maka $F=p\circ u$. Dari aturan rantai,
+
+```math
+F'(x)=5(2x^2+1)^4\cdot4x=20x(2x^2+1)^4.
+```
+
+Satu faktor berasal dari operasi luar, satu faktor dari perubahan dalam.
+
+Untuk $G(x)=1/(3x^2-2)^4$, pilih $u=3x^2-2$, fungsi luar $p(u)=u^{-4}$ dengan domain $u\ne0$. Domain asli $x\ne\pm\sqrt{2/3}$. Hasil
+
+```math
+G'(x)=-4(3x^2-2)^{-5}(6x)
+=-\frac{24x}{(3x^2-2)^5}.
+```
+
+Tanpa domain, rumus ini belum menjadi deskripsi fungsi turunan yang lengkap.
+
+##### Akar bertingkat dan titik yang harus diuji
+
+Untuk $H(x)=\sqrt{1+2x^2}$, bagian dalam selalu positif, sehingga
+
+```math
+H'(x)=\frac{1}{2\sqrt{1+2x^2}}4x
+=\frac{2x}{\sqrt{1+2x^2}}
+```
+
+pada seluruh real.
+
+Namun untuk $J(x)=\sqrt{x^4}$, fungsi sama dengan $x^2$ pada seluruh real (karena $x^2\ge0$). Aturan rantai memakai rumus turunan akar hanya ketika $x^4\gt 0$, jadi membuktikan $J'=2x$ untuk $x\ne0$. Di nol, hipotesis turunan luar gagal. Tetapi fungsi komposit tetap terdiferensialkan di sana melalui penyederhanaan $J=x^2$, dengan turunan nol. Tidak diterapkannya teorema bukan bukti bahwa kesimpulannya salah.
+
+Sebaliknya, untuk $\sqrt{x^2}=|x|$, titik nol benar-benar tidak terdiferensialkan. Rumus yang dipakai di titik nonnol tidak boleh diberi nilai sembarang di nol untuk mengklaim turunan.
+
+##### Tiga lapisan atau lebih
+
+Misalkan
+
+```math
+R(x)=\sqrt{1+(x^2-3)^4}.
+```
+
+Beri nama $u=x^2-3$, $v=1+u^4$, $w=\sqrt v$. Maka $v\ge1$, sehingga turunan luar selalu sah.
+
+```math
+\frac{du}{dx}=2x,\qquad
+\frac{dv}{du}=4u^3,\qquad
+\frac{dw}{dv}=\frac1{2\sqrt v}.
+```
+
+Gunakan aturan rantai dua kali:
+
+```math
+R'(x)=\frac{4x(x^2-3)^3}{\sqrt{1+(x^2-3)^4}}.
+```
+
+Cek di $x=0$: hasil 0 sesuai fakta fungsi genap yang terdiferensialkan. Cek semacam ini menemukan beberapa kesalahan, tetapi bukan pengganti bukti.
+
+Gabungkan rantai dengan hasil kali. Jika
+
+```math
+Q(x)=x^2(1+x^3)^4,
+```
+
+maka
+
+```math
+Q'(x)=2x(1+x^3)^4+12x^4(1+x^3)^3.
+```
+
+Pada contoh hasil bagi $S(x)=\sqrt{1+x^2}/(2-x)$, domain $x\ne2$. Turunkan pembilang dengan rantai dan gunakan hasil bagi:
+
+```math
+S'(x)=\frac{\dfrac{x(2-x)}{\sqrt{1+x^2}}+\sqrt{1+x^2}}{(2-x)^2}
+=\frac{2x+1}{\sqrt{1+x^2}(2-x)^2}.
+```
+
+Urutan penyederhanaan tidak boleh menghapus pengecualian $x=2$.
+
+##### Komposisi dan trigonometri
+
+Spivak menggunakan turunan sinus dan kosinus sebagai asumsi sementara pada bab aturan diferensiasi, lalu membuktikannya di bab trigonometri. Kita mengikuti pemisahan yang jujur: karena limit $\sin h/h$ dan $(\cos h-1)/h$ telah dipelajari, identitas penjumlahan sudut memberi langsung turunan sinus $\cos a$ dan kosinus $-\sin a$ melalui kuosien di titik $a$.
+
+Untuk kosinus, misalnya
+
+```math
+\frac{\cos(a+h)-\cos a}{h}
+=\cos a\frac{\cos h-1}{h}-\sin a\frac{\sin h}{h}
+\longrightarrow-\sin a.
+```
+
+Dengan dua hasil dasar yang sah, kita dapat berlatih rantai berikut:
+
+```math
+\begin{aligned}
+[\sin(x^2)]'&=2x\cos(x^2),\\
+[(\sin x)^2]'&=2\sin x\cos x,\\
+[\sin(\cos(x^3))]'&=-3x^2\sin(x^3)\cos(\cos(x^3)).
+\end{aligned}
+```
+
+Turunan fungsi trigonometri lainnya, invers trigonometri, eksponensial dan logaritma mendapatkan pembahasan sistematis tersendiri dalam CI06. Contoh ini memakai radian, dan hanya aturan yang telah dibuktikan.
+
+#### 5.1 A.8 Notasi Leibniz, evaluasi titik, dan parameter
+
+Jika $z=f(y)$ dan $y=g(x)$, penulisan Leibniz yang lazim adalah
+
+```math
+\frac{dz}{dx}=\frac{dz}{dy}\frac{dy}{dx}.
+```
+
+Notasi itu ringkas, tetapi maknanya harus dibaca tepat: $dz/dx$ di kiri adalah turunan fungsi komposit terhadap $x$; $dz/dy$ di kanan adalah turunan fungsi luar terhadap argumen $y$, dinilai pada $y=g(x)$.
+
+Penulisan lengkapnya adalah
+
+```math
+\frac{d}{dx}f(g(x))=
+\left.\frac{df(y)}{dy}\right|_{y=g(x)}\,g'(x).
+```
+
+Tidak ada pencoretan bebas simbol $dy$ yang berfungsi sebagai pembuktian. Bukti aturan rantai telah menunjukkan penanganan perubahan dalam nol. Secara historis Thompson memakai perubahan sangat kecil untuk menuntun intuisi; pendekatan modern kita mengganti pengabaian suku kecil dengan argumen limit yang lengkap.
+
+**Evaluasi versus diferensiasi.** Untuk $f(u)=u^4$ dan $g(x)=x^2+1$,
+
+```math
+f'(g(x))=4(x^2+1)^3,
+\qquad (f\circ g)'(x)=8x(x^2+1)^3.
+```
+
+Di $x=2$, keduanya masing-masing $500$ dan $2000$. Jangan menganggap $f'(g(x))$ sudah memuat perubahan $g$.
+
+Jika $f'(3)=4$, $g(2)=3$, $g'(2)=-5$, dan kedua fungsi memenuhi syarat keterdiferensialan pada titik terkait, maka $(f\circ g)'(2)=-20$. Kita tidak memerlukan formula global fungsi. Sebaliknya $f'(2)$ tidak membantu jika argumen fungsi luar adalah 3.
+
+Jika $f(x)=x^2$, $f'(f(x))=2x^2$, $(f\circ f)'(x)=4x^3$, dan $f(f'(x))=4x^2$. Ketiga ekspresi ini berbeda.
+
+##### Parameter tetap dan argumen yang berubah
+
+Untuk keluarga $F_c(x)=f(cx)$, $c$ dianggap tetap. Aturan rantai memberi $F_c'(x)=cf'(cx)$. Akan tetapi jika parameter dipilih sebagai fungsi $c=x$ **sebelum** menurunkan, fungsi baru adalah $H(x)=f(x^2)$, sehingga $H'(x)=2xf'(x^2)$.
+
+Menyetel $c=x$ setelah menghitung $F_c'$ memberikan $xf'(x^2)$, bukan turunan $H$. Operasi menetapkan parameter berubah tidak selalu bertukar dengan diferensiasi.
+
+##### Perubahan laju berlapis
+
+Misalkan indeks produksi $P(u)=u^3$ dan input $u(t)=2t+1$. Di $t=2$, $u=5$, laju $P'(5)=75$ satuan keluaran per satuan input, dan $u'(2)=2$ satuan input per detik. Aturan rantai memberi laju keluaran $150$ satuan keluaran per detik.
+
+Contoh berbeda: jika radius suatu cakram $r(t)=1+t^2$ cm, luasnya $A(t)=\pi r(t)^2$. Maka $A'(t)=2\pi r(t)r'(t)=4\pi t(1+t^2)$ cm²/s. Pada $t=2$, laju luas $40\pi$ cm²/s. Teorema menyatakan hubungan antarlaju; kita tidak mengasumsikan radius meningkat konstan.
+
+#### 5.1 A.9 Kesimpulan epistemologis
+
+Definisi turunan adalah landasan. Aturan jumlah, skalar, produk, resiprokal, hasil bagi, dan rantai adalah teorema yang telah dibuktikan dari definisi serta aturan limit. Rumus eksponen umum, aturan yang lebih lanjut dan aplikasi fisik memerlukan pembuktian atau asumsi masing-masing.
+
+Untuk menggunakan aturan dengan selamat, tanyakan:
+
+1. Apa domain fungsi asal, dan di mana titik yang diperiksa?
+2. Operasi terluar apa: jumlah, produk, bagi, atau komposisi?
+3. Apakah hipotesis aturan terpenuhi pada titik tersebut?
+4. Apakah konstanta benar-benar tetap terhadap variabel?
+5. Jika rumus tidak berlaku di suatu titik, dapatkah definisi atau penyederhanaan asli memberikan jawaban?
+
+#### 5.1 A.10 Latihan bertingkat
+
+Gunakan metode yang telah dibuktikan; untuk titik khusus dengan hipotesis gagal, uji kuosien perubahan atau jelaskan bahwa domain melarangnya. Semua sudut dalam radian.
+
+##### A — linearitas
+
+1. Cari turunan $5x^6-2x^3+4x-8$.
+2. Bila f'(2)=7 dan g'(2)=−3, cari $(4f-2g)'(2)$.
+3. Buktikan bahwa turunan $f(x)+C$ sama dengan turunan f pada titik yang sah.
+4. Apakah f dan g perlu terdiferensialkan bila jumlahnya terdiferensialkan?
+5. Jika f dan f+g terdiferensialkan di 4, dengan f'(4)=2 dan (f+g)'(4)=8, temukan g'(4).
+6. Jika $f$ tidak terdiferensialkan di 0 tetapi didefinisikan pada seluruh real, dapatkah $0f$ terdiferensialkan di 0?
+
+##### B — hasil kali
+
+7. Turunkan $(x^2+4)(2x-3)$ dengan dua metode.
+8. Turunkan $(x^3-1)(x^2+5)$.
+9. Untuk $F(x)=(x-3)(x^2+2)(x+1)$, cari F'(3) tanpa ekspansi.
+10. Turunkan $(x+1)^2(x-4)$ menggunakan tiga faktor.
+11. Jika f(1)=2, g(1)=−5, f'(1)=3, g'(1)=4, cari (fg)'(1).
+12. Buktikan aturan hasil kali dari tiga fungsi menggunakan aturan dua faktor.
+13. Untuk $f(x)=x|x|$, hitung f'(0). Mengapa aturan hasil kali bukan alasan langsung di titik ini?
+14. Persegi panjang memiliki sisi $2+3t$ dan $5-t$ meter. Dalam $0\le t\lt 5$, hitung laju luas pada t=1.
+
+##### C — resiprokal, hasil bagi, dan pangkat
+
+15. Turunkan $1/(4x+3)$ dan tentukan domain turunan.
+16. Jika g(0)=−2 dan g'(0)=6, hitung turunan resiprokal di 0.
+17. Turunkan $(3x+2)/(5x-1)$.
+18. Turunkan $(x^2+2)/(x^2-5)$.
+19. Untuk $H(x)=(x^2-4)/(x-2)$ apakah H'(2)=1?
+20. Jika $(fg)'(1)=9$, f(1)=3, g(1)=4, f'(1)=−1, dan fg serta f terdiferensialkan, temukan g'(1).
+21. Mengapa asumsi g(a)≠0 ditambah keterdiferensialan g menjamin resiprokal terdefinisi di sekitar a?
+22. Turunkan $x^{-5}$ dan $x^0$ sebagai fungsi polinom konstan.
+23. Turunkan $(x^5+2x^3-1)/x^3$ tanpa aturan hasil bagi.
+24. Turunkan $(x+3)/(x+1)$ dengan pembagian dan cek hasil bagi.
+
+##### D — komposisi bertingkat
+
+25. Turunkan $(3x-2)^7$.
+26. Turunkan $(x^2-4)^{-3}$ beserta domainnya.
+27. Turunkan $\sqrt{4x^2+9}$.
+28. Turunkan $\sqrt{x-4}$ dan tinjau x=4.
+29. Hitung turunan $\sqrt{x^8}$ pada semua titik yang sah.
+30. Turunkan $\sqrt{1+(2x-1)^6}$.
+31. Turunkan $(1+(x^2+1)^3)^4$ dengan tiga lapisan.
+32. Jika $F(x)=(2x+3)^4(x^2-1)$, cari F'(1).
+33. Turunkan $\sqrt{4+x^2}/(x+1)$ dan catat domain.
+34. Turunkan $1/\sqrt{9-x^2}$ pada domainnya.
+35. Jika $P(u)=u^3-2u$ dan $u(t)=t^2+4$, cari turunan komposit pada t=1.
+36. $y=(3+t)^{-2}$, $t=1/x$. Temukan dy/dx dan domain asli.
+37. $z=\sqrt{1+y^2}$, $y=u^2$, $u=2x-1$. Hitung dz/dx.
+
+##### E — evaluasi rantai dan aplikasi awal
+
+38. Turunkan $\sin(4x+x^2)$.
+39. Turunkan $(\cos x)^3$.
+40. Turunkan $\sin(\sin(3x))$.
+41. Turunkan $\cos(1/x)$ beserta domain.
+42. Turunkan $\sin x/(x^2+2)$.
+43. Turunkan $\sin^2(2x+1)$.
+44. Jika f'(−1)=2, g(4)=−1 dan g'(4)=−3, cari $(f\circ g)'(4)$.
+45. Untuk $f(x)=x^3$, bandingkan $f'(f(x))$ dan $(f\circ f)'(x)$.
+46. Untuk $F_c(x)=f(cx)$, jelaskan perbedaan turunan F_c dengan c konstan kemudian c=x, dan turunan $H(x)=f(x^2)$.
+47. Buktikan kasus aturan rantai ketika g konstan di sekitar a.
+48. Berikan fungsi dalam nonkonstan, terdiferensialkan di nol, tetapi $g(h)=g(0)$ untuk tak hingga masukan h dekat nol.
+49. Mengapa fungsi pembantu aturan rantai harus didefinisikan saat perubahan dalam nol?
+50. Luas lingkaran $A(t)=\pi r(t)^2$, $r(t)=2+3t$ cm. Cari laju luas saat t=1 s.
+51. Pada $t=2$ s, sisi kubus 4 cm dan berubah sebesar 0,5 cm/s. Berapa laju volume pada saat itu?
+52. Jika $y=f(u)$, $u=g(t)$, jelaskan mengapa $dy/du$ pada $u=g(t)$ bukan fungsi komposisi itu sendiri.
+
+#### 5.1 A.11 Solusi latihan
+
+1. $30x^5-6x^2+4$, seluruh real.
+2. $4(7)-2(-3)=34$.
+3. Selisih kuosien membatalkan C; hasil identik dengan kuosien f.
+4. Tidak. Ambil $f=|x|,g=-|x|$ di 0; jumlah nol, keduanya gagal.
+5. $g=(f+g)-f$ terdiferensialkan; hasil 6.
+6. Ya, $0f$ fungsi nol; turunannya nol dari definisi, bukan hasil operasi nol dengan turunan yang tidak ada.
+7. Produk: $2x(2x-3)+2(x^2+4)=6x^2-6x+8$. Ekspansi $2x^3-3x^2+8x-12$ memberi hasil sama.
+8. $3x^2(x^2+5)+2x(x^3-1)=5x^4+15x^2-2x$.
+9. Hanya suku yang menurunkan faktor pertama tersisa: $(9+2)(4)=44$.
+10. $2(x+1)(x-4)+(x+1)^2=(x+1)(3x-7)$.
+11. $3(-5)+2(4)=-7$.
+12. $(fgk)'=(fg)'k+fgk'=f'gk+fg'k+fgk'$.
+13. Kuosien $h|h|/h=|h|\to0$. Faktor $|x|$ tidak terdiferensialkan di nol.
+14. $3(5-t)-(2+3t)=13-6t$, sehingga 7 m²/s di 1 s.
+15. $-4/(4x+3)^2$ untuk $x\ne-3/4$.
+16. $-6/(-2)^2=-3/2$.
+17. $[3(5x-1)-5(3x+2)]/(5x-1)^2=-13/(5x-1)^2$, x≠1/5.
+18. $-14x/(x^2-5)^2$ pada $x\ne\pm\sqrt5$.
+19. Tidak, H belum terdefinisi di 2. Turunan pada domain x≠2 adalah 1.
+20. f(1) tidak nol, jadi g=(fg)/f terdiferensialkan. $9=-4+3g'(1)$ memberi $13/3$.
+21. Kontinuitas memberi $|g(a+h)-g(a)|\lt |g(a)|/2$, sehingga $|g(a+h)|\gt |g(a)|/2$.
+22. $-5x^{-6}$ untuk x≠0; fungsi konstan $x^0=1$ menurut konvensi polinom memiliki turunan nol pada seluruh real.
+23. Pada x≠0 bentuknya $x^2+2-x^{-3}$, sehingga $2x+3x^{-4}$.
+24. $1+2/(x+1)$ turunannya $-2/(x+1)^2$. Aturan hasil bagi memberi hasil sama; x≠−1.
+25. $21(3x-2)^6$.
+26. $-6x/(x^2-4)^4$, x≠±2.
+27. $4x/\sqrt{4x^2+9}$, seluruh real.
+28. $1/(2\sqrt{x-4})$ pada x&gt;4. Di 4, kuosien kanan $1/\sqrt h$ tidak berhingga.
+29. Fungsi sama $x^4$, turunannya $4x^3$ di seluruh real, termasuk 0; aturan rantai akar hanya langsung untuk x≠0.
+30. $6(2x-1)^5/\sqrt{1+(2x-1)^6}$, seluruh real.
+31. $24x(x^2+1)^2[1+(x^2+1)^3]^3$.
+32. Suku yang menurunkan faktor pertama mengandung faktor kedua nol; hasil $5^4\cdot2=1250$.
+33. $[x(x+1)-(4+x^2)]/[\sqrt{4+x^2}(x+1)^2]=(x-4)/[\sqrt{4+x^2}(x+1)^2]$, x≠−1.
+34. $x/(9-x^2)^{3/2}$ untuk −3&lt;x&lt;3. Akar positif karena penyebut tak nol.
+35. u=5, P'(5)=73, u'=2; hasil 146.
+36. $(-2)(3+1/x)^{-3}(-1/x^2)=2/[x^2(3+1/x)^3]$, x≠0,−1/3.
+37. $[y/\sqrt{1+y^2}](2u)(2)=4(2x-1)^3/\sqrt{1+(2x-1)^4}$.
+38. $(4+2x)\cos(4x+x^2)$.
+39. $-3\cos^2x\sin x$.
+40. $3\cos(\sin(3x))\cos(3x)$.
+41. $\sin(1/x)/x^2$ pada x≠0.
+42. $[(x^2+2)\cos x-2x\sin x]/(x^2+2)^2$.
+43. $4\sin(2x+1)\cos(2x+1)$.
+44. $2(-3)=-6$.
+45. $f'(f(x))=3x^6$; komposisi $x^9$ turunannya $9x^8$.
+46. Yang pertama $xf'(x^2)$, yang kedua $2xf'(x^2)$. Menyetel parameter sebelum diferensiasi membuatnya ikut berubah.
+47. Komposisi f(g(x)) konstan, sehingga turunannya nol. Jika f terdiferensialkan pada nilai konstan, produk sisi kanan juga nol karena g'(a)=0.
+48. $g(x)=x^2\sin(3/x)$ bila nonnol, $g(0)=0$. Apit memberi g'(0)=0; $h=3/(n\pi)$ memberi g(h)=0.
+49. Agar identitas $f(b+u)-f(b)=u\Phi(u)$ dan limit $\Phi(u(h))$ berlaku juga pada masukan dengan u(h)=0; tanpa itu kuosien pembantu tidak terdefinisi pada masukan tersebut.
+50. r=5 cm, r'=3 cm/s, $A'=2\pi(5)(3)=30\pi$ cm²/s.
+51. $V'=3s^2s'=3\cdot16\cdot0{,}5=24$ cm³/s.
+52. $dy/du$ menurunkan f terhadap argumen u dan mengevaluasi di g(t). $dy/dt$ mengukur perubahan komposit per t dan juga mengandung faktor g'(t).
+
+#### 5.1 A.12 Evaluasi penguasaan
+
+1. Buktikan aturan hasil kali langsung dari kuosien, dan tunjukkan letak penggunaan kontinuitas.
+2. Hitung turunan $(2x^2-1)(x^3+2)$ dengan hasil kali dan ekspansi.
+3. Hitung turunan $(5x^2+3)/(x^2-1)$ beserta domain asal.
+4. Turunkan $(x^4-x^2)/(x^2)$ dan jawab apakah turunan ada di 0.
+5. Turunkan $\sqrt{1+(3x^2-1)^4}$.
+6. Turunkan $x^3(2-x)^{-2}$, dan tentukan domain.
+7. Buktikan aturan rantai dengan membantu mengatasi perubahan dalam nol.
+8. Untuk $f(u)=u^5$ dan $g(x)=x^2+2$, hitung $f'(g(1))$ dan $(f\circ g)'(1)$.
+9. Hitung turunan $\cos(\sin(2x^2))$ dengan langkah bertingkat.
+10. Jika $g(x)=\sqrt{x^2}$ dan $h(x)=\sqrt{x^4}$, bandingkan keterdiferensialan di 0. Apakah kegagalan hipotesis rantai menyelesaikan pertanyaan?
+
+#### 5.1 A.13 Kunci evaluasi
+
+1. Pisahkan pembilang menjadi $[f(a+h)-f(a)]g(a+h)+f(a)[g(a+h)-g(a)]$. Bagi dengan h. Kontinuitas g dari keterdiferensialan memastikan $g(a+h)\to g(a)$. Produk kuosien memberi $f'g+fg'$.
+2. Produk $4x(x^3+2)+3x^2(2x^2-1)=10x^4-3x^2+8x$. Ekspansi $2x^5-x^3+4x^2-2$ memberi hasil sama.
+3. $[10x(x^2-1)-2x(5x^2+3)]/(x^2-1)^2=-16x/(x^2-1)^2$ untuk x≠±1.
+4. Sederhanakan menjadi x²−1 pada x≠0, turunan 2x pada domain itu. Tidak ada turunan di 0 karena fungsi asal belum didefinisikan.
+5. $12x(3x^2-1)^3/\sqrt{1+(3x^2-1)^4}$; domain seluruh real.
+6. $3x^2/(2-x)^2+2x^3/(2-x)^3=x^2(6-x)/(2-x)^3$, x≠2.
+7. Definisikan $\Phi(u)=[f(b+u)-f(b)]/u$ jika u≠0, $\Phi(0)=f'(b)$. Dari definisi turunan $\Phi$ kontinu di 0. $u(h)=g(a+h)-g(a)\to0$. Identitas kuosien komposit $\Phi(u(h))u(h)/h$ berlaku juga saat u(h)=0 karena kedua sisi nol. Limitnya $f'(g(a))g'(a)$.
+8. g(1)=3, f'(3)=5·81=405; g'(1)=2, jadi turunan komposit 810.
+9. u=2x², v=sin u, w=cos v; u'=4x, dv/du=cos u, dw/dv=−sin v. Hasil $-4x\cos(2x^2)\sin(\sin(2x^2))$.
+10. g=|x|, kuosien sisi ±1, gagal. h=x², kuosien h kecil menuju nol, turunannya 0. Pada keduanya turunan luar akar di 0 gagal, tetapi hanya g yang gagal diturunkan; periksa fungsi asli.
+
+Targetkan 8/10 termasuk bukti hasil kali, aturan rantai ketika perubahan dalam nol, dan audit domain. Jika belum dapat menjelaskan tiga hal itu, ulangi A.3, A.4 dan A.6. Penulisan naskah lengkap tidak menjamin penguasaan pembaca.
+
+#### 5.1 A.14 Kredit dan batas materi
+
+- R4: Michael Spivak, *Calculus*, edisi keempat (2008), Chapter 10, pp. 168–187, dibaca: dasar aturan diferensiasi, produk, kuosien, induksi pangkat, produk banyak faktor, bukti rantai melalui fungsi pembantu, latihan bertingkat, domain, dan notasi Leibniz. Bagian ini mengambil ruang lingkup CI05.01–07. Turunan tingkat tinggi, keteraturan osilatif, pembatalan lanjutan, akar berulang, pengayaan Schwarzian, konstruksi antiturunan dan asesmen seluruh bab dilanjutkan pada unit tersendiri, bukan diklaim tertutup oleh bagian ini.
+- R3: Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Chapters V–VI, pp. 59–78, dan Chapter IX, pp. 94–102, dibaca langsung: konstanta, hasil kali/bagi, strategi penggantian variabel, komposisi beberapa tingkat dan praktik. Penurunan melalui suku sangat kecil ditafsirkan dengan limit sah, bukan pembuangan suku berhingga; metode eksponen rasional umum dan latihan log/trig lanjut diperdalam setelah dasar terkait tersedia.
+- R7: Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua (1996), VIII §3 pp. 427–433, audit halaman lengkap tim penulis (OCR): hasil kali/bagi, komposisi, aturan turunan. §4 pp. 433–436 dipakai sebagai jembatan konseptual notasi diferensial dan bagian linear perubahan, dengan audit halaman tim. Bukti rantai menangani secara eksplisit perubahan dalam nol, agar pembagian oleh nol tidak terselubung. Materi rumus berulang, invers trig, eksponen rasional, refleksi/refraksi ditempatkan pada unit berikutnya yang sesuai. Seluruh rumus, narasi, contoh, dan latihan di bagian ini disusun ulang secara orisinal.
+
+### Bab 5.1 B — Turunan berulang, domain dan pembuktian struktur
+
+Kita telah mempelajari aturan diferensiasi dan aturan rantai. Pada bagian ini, kita akan menerapkan aturan tersebut berkali-kali, membuktikan rumus turunan orde tinggi, menguji batas berlakunya pada fungsi yang tidak mulus, dan menggunakan turunan untuk memahami akar polinomial.
+
+#### 5.1 B.1 — Turunan tingkat tinggi
+
+##### Turunan sebagai fungsi dan sebagai nilai
+
+Untuk $f(x)=2x^3-5x$, kita memperoleh $f'(x)=6x^2-5$. Turunan ini merupakan fungsi tersendiri, dengan domain tempat turunan $f$ ada.
+
+Nilai $f'(3)=49$ adalah sebuah bilangan. Sebaliknya, $f'(x^2)=6x^4-5$ adalah sebuah komposisi. Jangan mencampurnya dengan $(f(x^2))'=12x^5-10x$, yang memerlukan aturan rantai.
+
+Jika turunan $f'$ sendiri dapat diturunkan di $a$, kita menyebut hasilnya $f''(a)$, turunan kedua. Secara rekursif, $f^{(0)}=f$ dan $f^{(n+1)}=(f^{(n)})'$ pada titik yang memenuhi syarat. Kata *orde* berasal dari Latin *ordo*, urutan.
+
+Notasi Leibniz:
+
+```math
+\frac{d^2f}{dx^2}=\frac{d}{dx}\left(\frac{df}{dx}\right).
+```
+
+Ini bukan kuadrat turunan pertama. Sebagai contoh, untuk $f(x)=x^3$, turunan kedua $6x$, sedangkan kuadrat turunan pertama $9x^4$.
+
+Tanda kurung pada superskrip $f^{(n)}$ juga penting. $f^n$ biasanya berarti pangkat nilai fungsi, sementara $f^{(n)}$ adalah hasil diferensiasi berulang.
+
+##### Pangkat bulat dan faktorial
+
+Untuk $P(x)=x^m$ dengan $m$ bilangan bulat tidak negatif, aturan pangkat berulang memberi, untuk $0\le n\le m$,
+
+```math
+P^{(n)}(x)=\frac{m!}{(m-n)!}x^{m-n}.
+```
+
+Faktorial $m!=1\cdot2\cdots m$ untuk $m\ge1$, dan $0!=1$. Setelah $m$ kali diferensiasi kita memperoleh konstanta $m!$, kemudian semua turunan berorde lebih besar nol.
+
+Bukti induksi: rumus benar untuk $n=0$. Jika benar untuk $n\lt m$, turunkan satu kali. Faktor baru $m-n$ mengubah koefisien menjadi $m!/(m-n-1)!$ dan menurunkan pangkat satu tingkat. Jika $n=m$, turunan berikutnya adalah nol karena konstanta.
+
+Bagi $P(x)=4x^5-2x^3+9$, misalnya,
+
+```math
+\begin{aligned}
+P'(x)&=20x^4-6x^2,\\
+P''(x)&=80x^3-12x,\\
+P^{(3)}(x)&=240x^2-12,\\
+P^{(4)}(x)&=480x,\\
+P^{(5)}(x)&=480,\\
+P^{(6)}(x)&=0.
+\end{aligned}
+```
+
+Untuk pangkat negatif, domain tetap mengecualikan nol. Jika $m\ge1$ dan $x\ne a$,
+
+```math
+\frac{d^n}{dx^n}(x-a)^{-m}
+=(-1)^n\frac{(m+n-1)!}{(m-1)!}(x-a)^{-m-n}.
+```
+
+Buktikan dengan induksi memakai faktor baru $-m-n$. Tidak ada orde setelahnya yang identik nol.
+
+Contoh pecahan yang menarik ialah
+
+```math
+\frac1{x^2-4}=\frac14\left(\frac1{x-2}-\frac1{x+2}\right),\qquad x\ne\pm2.
+```
+
+Dari aturan pangkat negatif dan linearitas,
+
+```math
+\frac{d^n}{dx^n}\frac1{x^2-4}
+=\frac{(-1)^nn!}{4}
+\left((x-2)^{-n-1}-(x+2)^{-n-1}\right).
+```
+
+Kita tidak perlu mengulang aturan hasil bagi $n$ kali. Pemilihan representasi aljabar yang lebih sederhana sering menyingkat perhitungan tanpa mengubah fungsi pada domain asal.
+
+##### Koefisien binomial dari diferensiasi
+
+R7 menggunakan diferensiasi berulang untuk mendapatkan kembali koefisien binomial, bukan dengan menebak pola. Andaikan hasil ekspansi polinomial ditulis $(1+x)^m=\sum_{k=0}^m a_kx^k$ tanpa mengetahui koefisien. Ambil turunan orde $k$ lalu nilai di $x=0$. Ruas kiri memberi $m!/(m-k)!$, ruas kanan hanya menyisakan $k!a_k$ (semua suku dengan pangkat lebih kecil telah lenyap dan pangkat lebih tinggi bernilai nol). Jadi $a_k=m!/[k!(m-k)!]$.
+
+Ini pembuktian ulang formula koefisien yang sudah dikenal, menggunakan fakta bahwa polinomial hasil perkalian memiliki representasi unik dan aturan pangkat yang sudah dibuktikan dengan aturan produk. Jangan memakainya untuk membuktikan aturan pangkat apabila aturan pangkat itu sendiri sebelumnya kita buktikan dengan formula binomial yang belum dibuktikan.
+
+##### Simetri dan periodisitas
+
+Jika fungsi genap memenuhi $f(-x)=f(x)$ pada domain simetris, aturan rantai memberi $-f'(-x)=f'(x)$ pada tempat yang dapat diturunkan. Jadi turunannya ganjil. Jika $f$ ganjil, $f(-x)=-f(x)$, hasilnya $f'(-x)=f'(x)$: turunannya genap.
+
+Turunan tingkat tinggi berganti paritas setiap satu diferensiasi selama turunannya ada pada domain simetris. Fungsi yang identik nol sekaligus genap dan ganjil.
+
+Jika $f(x+T)=f(x)$ untuk semua $x$ yang relevan pada domain periodik, diferensiasi menghasilkan $f'(x+T)=f'(x)$. Dengan demikian periode $T$ tetap merupakan periode turunan yang ada, meski periode positif terkecil mungkin berubah atau tidak ada (misalnya turunan konstan).
+
+##### Rumus Leibniz untuk hasil kali
+
+Nama Leibniz diberikan untuk Gottfried Wilhelm Leibniz. Rumus berikut menggeneralisasi $(fg)'=f'g+fg'$.
+
+Jika $f,g$ mempunyai turunan sampai orde $n$ pada interval terbuka, maka
+
+```math
+(fg)^{(n)}(x)=
+\sum_{k=0}^{n}\binom nk f^{(k)}(x)g^{(n-k)}(x).
+```
+
+Koefisien binomial $\binom nk=n!/[k!(n-k)!]$ menghitung berapa kali pembagian diferensiasi yang sama muncul ketika kita membedakan dua faktor berulang kali.
+
+Untuk orde dua, terapkan aturan hasil kali pada kedua suku:
+
+```math
+(fg)''=f''g+2f'g'+fg''.
+```
+
+Untuk orde tiga:
+
+```math
+(fg)^{(3)}=f^{(3)}g+3f''g'+3f'g''+fg^{(3)}.
+```
+
+Bukti induksi umum: ketika $n=0$, identitas jelas. Andaikan rumus benar pada orde $n$. Turunkan setiap suku. Aturan hasil kali memberi dua jumlah:
+
+```math
+\begin{aligned}
+(fg)^{(n+1)}
+&=\sum_{k=0}^{n}\binom nk f^{(k+1)}g^{(n-k)}\\
+&\quad+\sum_{k=0}^{n}\binom nk f^{(k)}g^{(n+1-k)}.
+\end{aligned}
+```
+
+Pada jumlah pertama, ganti indeks $j=k+1$. Pada jumlah kedua, gunakan $j=k$. Pada indeks antara 1 dan $n$, koefisien yang terkumpul adalah $\binom n{j-1}+\binom nj=\binom{n+1}j$ (identitas Pascal). Dua suku ujung memiliki koefisien 1. Maka formula orde $n+1$ terbukti.
+
+Contoh: cari turunan kelima $u(x)=x^2/(x+1)$ untuk $x\ne-1$. Turunan $x^2$ setelah orde dua nol. Rumus Leibniz menyisakan hanya tiga suku:
+
+```math
+\begin{aligned}
+u^{(5)}(x)
+&=-\frac{120x^2}{(x+1)^6}
++\frac{240x}{(x+1)^5}
+-\frac{120}{(x+1)^4}\\
+&=-\frac{120}{(x+1)^6}.
+\end{aligned}
+```
+
+Penyederhanaan terakhir juga dapat diuji melalui $x^2/(x+1)=x-1+1/(x+1)$ di domain asal.
+
+Aturan untuk hasil kali $m$ faktor pada **orde pertama** juga dapat dibuktikan secara induksi: jumlahkan $m$ suku, tiap suku menurunkan satu faktor dan membiarkan yang lain. Untuk orde lebih tinggi dapat terjadi lebih banyak pilihan, sehingga rumus dua faktor adalah cara efisien mengelola pengelompokan.
+
+##### Aturan rantai berulang
+
+Andaikan $f,g$ mempunyai turunan yang dibutuhkan dan $g$ memetakan domain ke domain $f$. Kita tahu $(f\circ g)'=f'(g)g'$. Diferensiasi sekali lagi memberi
+
+```math
+(f\circ g)''=(f''\circ g)(g')^2+(f'\circ g)g''.
+```
+
+Diferensiasi ketiga:
+
+```math
+(f\circ g)^{(3)}
+=(f^{(3)}\circ g)(g')^3
++3(f''\circ g)g'g''
++(f'\circ g)g^{(3)}.
+```
+
+Jangan menerapkan $(f\circ g)^{(n)}=(f^{(n)}\circ g)g^{(n)}$, yang salah pada umumnya.
+
+Kita tidak harus mencari formula koefisien umum untuk membuktikan keberadaan semua turunan hingga orde $n$. Induksi yang berguna adalah: setiap turunan orde $k$ merupakan jumlah hingga dari hasil kali faktor-faktor seperti $f^{(j)}\circ g$ dan $g^{(i)}$, dengan $i,j\le k$. Ini benar pada orde satu. Jika belum mencapai orde $n$, turunkan setiap hasil kali; aturan rantai mengubah $f^{(j)}\circ g$ menjadi $(f^{(j+1)}\circ g)g'$, dan faktor $g^{(i)}$ menjadi $g^{(i+1)}$. Struktur tetap sama dan orde maksimal naik satu. Kesimpulan: komposisi fungsi yang terdiferensiasi $n$ kali pada domain yang sesuai juga terdiferensiasi $n$ kali.
+
+Contoh bersarang: $F(x)=\sqrt{1+(x^2-2x)^4}$. Letakkan $u=x^2-2x$, $v=1+u^4$. Karena $v\ge1$, akar mulus di seluruh garis. Maka
+
+```math
+F'(x)=\frac{1}{2\sqrt v}\,4u^3(2x-2)
+=\frac{2(x^2-2x)^3(2x-2)}{\sqrt{1+(x^2-2x)^4}}.
+```
+
+Rantai nilai pemantara berbeda dengan pembatalan pecahan. Dalam notasi $\frac{dz}{dx}=\frac{dz}{du}\frac{du}{dx}$, faktor pertama harus dinilai pada $u=g(x)$. Bentuk Leibniz memudahkan pencatatan warisan variabel, tetapi kebenarannya tetap berasal dari teorema rantai.
+
+##### Pratinjau laju terkait
+
+Jika radius lingkaran $r(t)$ berubah, luas $A(t)=\pi r(t)^2$. Pada saat $r=5$ cm dan $r'=2$ cm/s, aturan rantai memberi $A'=2\pi rr'=20\pi$ cm²/s.
+
+Jika itu irisan tengah sebuah bola, volumenya $V=\frac43\pi r^3$. Laju volume pada keadaan yang sama adalah $V'=4\pi r^2r'=200\pi$ cm³/s. Hubungan alternatif $V(A)=\frac43\pi(A/\pi)^{3/2}$ memberi $dV/dA=2r$ saat $r\gt 0$, sehingga $V'=2rA'$.
+
+Jika $R,r$ dua radius lingkaran konsentris dan luas cincin tetap, $\pi(R^2-r^2)=K$. Diferensiasi terhadap waktu menghasilkan $2\pi RR'=2\pi rr'$. Jadi laju kenaikan luas kedua lingkaran sama. Jika luas tumbuh sebesar $12\pi$ cm²/s dan radius kecil 3 cm, maka $r'=2$ cm/s dan laju keliling kecil $2\pi r'=4\pi$ cm/s.
+
+Kelak CI08 mengembangkan model laju terkait secara sistematis; di sini contoh ini dipakai untuk menguji aturan rantai, satuan, dan variabel tetap.
+
+**Rujukan:** R3, Bab V–IX hlm. 59–102, khususnya VII hlm. 79–82 dan IX hlm. 94–102; R4, Bab 9 hlm. 162–167, Bab 10 hlm. 168–187, soal 7–10, 18–21, 30, 32, 35. R7, VIII §3 hlm. 427–433, terutama hlm. 428–429 (aturan pangkat, koefisien binomial), 431–432 (komposisi dan turunan berulang); argumen rantai yang mengabaikan kenaikan dalam nol secara berselang-seling diperkuat oleh bukti R4 Ch10 hlm. 178–179 yang sudah digunakan di bagian sebelumnya. Latihan fungsi trig lengkap di CI06; aturan rantai dari bagian sebelumnya diterapkan di sini.
+
+#### 5.1 B.2 — Domain, nilai mutlak dan sambungan
+
+##### Formula turunan bukan perluasan domain otomatis
+
+Jika $f(x)=(x^2-9)/(x-3)$, domain asal mengecualikan $3$. Formula $f'(x)=1$ berlaku pada domain asal karena $f(x)=x+3$ ketika $x\ne3$. Formula tersebut tidak membuktikan bahwa $f'(3)$ ada.
+
+Untuk membuat turunan di 3, kita harus **mendefinisikan fungsi baru** dengan mengisi lubang: $F(3)=6$. Fungsi baru $F(x)=x+3$ pada seluruh garis memang mempunyai $F'(3)=1$. Perubahan domain/nilai adalah bagian dari definisi, bukan konsekuensi mekanis dari pembatalan.
+
+Aturan operasi turunan adalah aturan cukup: jika fungsi-fungsi faktor bisa diturunkan di titik, aturan menjamin turunannya. Ruas kiri suatu identitas turunan dapat mempunyai domain lebih luas daripada ruas kanan yang menggunakan turunan-turunan faktor secara terpisah.
+
+##### Akar bersarang dan titik batas
+
+Ambil $f(x)=\sqrt{9-x^2}$. Domain $[-3,3]$. Pada $(-3,3)$, aturan rantai memberi
+
+```math
+f'(x)=-\frac{x}{\sqrt{9-x^2}}.
+```
+
+Di $x=3$, formula penyebut nol. Periksa dari kiri dengan $h\lt 0$:
+
+```math
+\frac{f(3+h)-f(3)}{h}
+=\frac{\sqrt{-h(6+h)}}h
+=-\sqrt{\frac{6+h}{-h}}\longrightarrow-\infty.
+```
+
+Jadi tidak ada turunan sisi kiri hingga. Dengan konvensi biasa turunan dua sisi juga tidak tersedia di ujung. Ruas domain aslinya tetap sah sebagai fungsi.
+
+Sebaliknya, $\sqrt{x^4}=x^2$ pada seluruh garis. Formula rantai yang memuat $1/\sqrt{x^4}$ tidak sah di nol karena akar luar tidak terdiferensiasi di nol; tetapi fungsi komposit yang telah disederhanakan memiliki turunan nol di sana. Bandingkan $\sqrt{x^2}=\lvert x\rvert$, yang justru tidak terdiferensiasi di nol.
+
+Tanda akar selalu mengikuti definisi. Untuk $x\lt 0$, $\sqrt{x^2}=-x$, bukan $x$. Penyederhanaan yang menghilangkan tanda dapat menghasilkan turunan yang salah.
+
+##### Fungsi nilai mutlak dan maksimum
+
+Jika $f$ terdiferensiasi di $a$ dan $f(a)\ne0$, kontinuitas menjaga tanda $f$ dekat $a$. Secara lokal $|f|=f$ bila $f(a)\gt 0$, atau $|f|=-f$ bila $f(a)\lt 0$. Turunan ada, masing-masing $f'(a)$ atau $-f'(a)$.
+
+Jika $f(a)=0$, kita perlu memeriksa definisi:
+
+```math
+\frac{|f(a+h)|}{h}
+=\operatorname{sgn}(h)\left|\frac{f(a+h)-f(a)}h\right|\quad(h\ne0).
+```
+
+Limit dari kanan adalah $|f'(a)|$ dan dari kiri adalah $-|f'(a)|$. Kedua sisi setara jika dan hanya jika $f'(a)=0$. Dengan asumsi $f$ terdiferensiasi dan $f(a)=0$, kondisi untuk diferensiabilitas $|f|$ di titik adalah tepat $f'(a)=0$, dengan turunan nol.
+
+Untuk $m(x)=\max(f(x),g(x))$, jika $f,g$ terdiferensiasi di $a$ dan $f(a)\ne g(a)$, urutan terjaga oleh kontinuitas sehingga fungsi maksimum/minimum sama dengan salah satu fungsi lokal.
+
+Jika $f(a)=g(a)$, gunakan identitas
+
+```math
+\max(f,g)=\frac{f+g+|f-g|}{2},\qquad
+\min(f,g)=\frac{f+g-|f-g|}{2}.
+```
+
+Dari hasil nilai mutlak, maksimum dan minimum terdiferensiasi di titik ikat jika dan hanya jika $f'(a)=g'(a)$. Contoh $f=x$ dan $g=-x$ berpotongan dengan kemiringan berbeda; maksimum adalah $|x|$, tidak terdiferensiasi di nol.
+
+##### Sambungan potongan
+
+Fungsi potongan pada titik sambung $a$ memiliki turunan jika kedua cabang mempunyai nilai sambung konsisten serta hasil bagi selisih satu sisi menuju bilangan hingga yang sama. Untuk kontinuitas saja, nilai kedua sisi sudah cukup; untuk diferensiabilitas, kemiringan sisi juga harus berimpit.
+
+Ambil
+
+```math
+F(x)=
+\begin{cases}
+x^2+1,&x\le2,\\
+m(x-2)+n,&x\gt 2.
+\end{cases}
+```
+
+Kontinuitas di 2 menuntut $n=5$. Turunan kiri bernilai 4. Dengan nilai sambung 5, hasil bagi kanan adalah $m$. Jadi $F$ terdiferensiasi di 2 tepat jika $m=4,n=5$.
+
+Walaupun demikian, turunan kedua sisi kiri 2 dan sisi kanan nol; $F''(2)$ tidak ada. Kemiringan yang bertemu bukan berarti seluruh turunan orde lebih tinggi bertemu.
+
+Pembuktian serupa bekerja dengan fungsi bagian yang mempunyai limit satu sisi, bukan hanya polinomial. Kita tidak boleh hanya mencocokkan formula turunan di luar titik tanpa memeriksa nilai di pusat.
+
+##### Pembagian, pembatalan dan kontra-contoh
+
+Jika $f+g$ terdiferensiasi, belum tentu setiap faktor terdiferensiasi. Ambil $f=|x|$ dan $g=-|x|$: jumlahnya konstan nol, kedua suku tidak terdiferensiasi di nol.
+
+Jika $fg$ dan $f$ terdiferensiasi di $a$ serta $f(a)\ne0$, maka $g=(fg)/f$ terdiferensiasi di $a$ (kontinuitas memastikan penyebut tidak nol secara lokal). Bila $f(a)=0$, kesimpulan bisa gagal: $f=x$, $g=|x|$ menghasilkan produk $x|x|$ yang terdiferensiasi di nol.
+
+Sebaliknya, tidak mungkin menulis fungsi $x$ sebagai $f(x)g(x)$, dengan kedua faktor terdiferensiasi di nol dan $f(0)=g(0)=0$. Turunan produk di nol akan menjadi $f'(0)g(0)+f(0)g'(0)=0$, berbeda dari turunan fungsi $x$, yaitu 1.
+
+Jika $f\gt 0$ dan terdiferensiasi dua kali serta $(f')^2=f+4/f^2$, diferensiasi memberi
+
+```math
+2f'f''=\left(1-\frac{8}{f^3}\right)f'.
+```
+
+Pembatalan $f'$ **sah** karena persamaan asal menunjukkan $(f')^2=f+4/f^2\gt 0$. Maka $f''=\frac12-4/f^3$. Bila persamaan tidak menjamin $f'\ne0$, pembatalan harus dibatasi pada titik nonnol atau ditangani terpisah.
+
+**Rujukan:** R4, Bab 10 hlm. 181–184, soal 13–18 dan 31 hlm. 186; Bab 9 hlm. 163–167, soal 13, 28–29. R3, Bab VI dan IX hlm. 66–78, 94–102 (produk, hasil bagi, akar bersarang).
+
+#### 5.1 B.3 — Akar berulang, sisa garis tangen dan interpolasi Hermite
+
+##### Multiplicity
+
+*Multiplicity* atau multiplisitas berasal dari Latin *multiplex*, berlipat ganda. Untuk polinomial bukan nol $P$, suatu akar $a$ mempunyai multiplisitas $m\ge1$ tepat ketika
+
+```math
+P(x)=(x-a)^m Q(x),\qquad Q(a)\ne0.
+```
+
+Turunan produk memberi
+
+```math
+P'(x)=(x-a)^{m-1}\bigl(mQ(x)+(x-a)Q'(x)\bigr).
+```
+
+Faktor dalam tanda kurung bernilai $mQ(a)\ne0$ di $a$. Jadi untuk $m\ge2$, $a$ menjadi akar $P'$ bermultiplisitas tepat $m-1$. Untuk $m=1$, $P'(a)=Q(a)\ne0$.
+
+Maka $P(a)=P'(a)=0$ setara dengan keberadaan faktor $(x-a)^2$, yakni akar berulang dengan multiplisitas **setidaknya dua**, bukan harus tepat dua. Polinomial nol merupakan kasus khusus: semua nilai adalah nol, tetapi kita tidak memberikan multiplisitas hingga padanya.
+
+Dengan mengulang argumen ini, $P^{(k)}(a)=0$ untuk $0\le k\lt m$, sedangkan $P^{(m)}(a)=m!Q(a)\ne0$.
+
+Contoh: $P(x)=(x-2)^4(x+3)$. Akar 2 mempunyai multiplisitas 4, dan $P^{(4)}(2)=4!\cdot5=120$. Akar −3 sederhana, dengan $P'(-3)=(-5)^4=625$.
+
+Untuk $P(x)=Ax^2+Bx+C$ dengan $A\ne0$, akar berulang terjadi tepat ketika $B^2-4AC=0$. Memang $P'(a)=0$ memaksa $a=-B/(2A)$; substitusi memberi $P(a)=(4AC-B^2)/(4A)$. Grafik memiliki tangen horizontal pada akar ganda itu.
+
+##### Sisa garis tangen
+
+Garis tangen polinomial $P$ di $a$ ialah $T(x)=P(a)+P'(a)(x-a)$. Definisikan sisa
+
+```math
+R(x)=P(x)-T(x).
+```
+
+Karena $R(a)=R'(a)=0$, faktor $(x-a)^2$ membagi $R$. Ini merupakan klaim aljabar tentang polinomial, bukan tentang setiap fungsi terdiferensiasi.
+
+Untuk $P(x)=x^4$ di $a$, pengembangan sekitar $a$ atau pembagian polinomial menghasilkan
+
+```math
+R(x)=(x-a)^2(x^2+2ax+3a^2).
+```
+
+Namun tangen tidak harus memotong grafik hanya di satu titik. Ambil $P(x)=x^3-x^2$ di nol: $T(x)=0$ dan $R(x)=x^2(x-1)$; ada perpotongan lain di 1. Bahkan tangen dapat menyeberangi grafik pada titik singgung, seperti $P(x)=x^3$ di nol.
+
+Untuk fungsi terdiferensiasi umum, klaim selalu sah adalah $R(x)/(x-a)\to0$ saat $x\to a$, dari definisi turunan. Ini tidak menjamin faktor kuadrat dengan sisa terbatas: $f(x)=|x|^{3/2}$ di nol memiliki garis tangen nol, tetapi $|x|^{3/2}/x^2=1/\sqrt{|x|}$ tak terbatas.
+
+##### Tangen pada contoh nonpolinomial
+
+Untuk $f(x)=1/x$, $a\ne0$, garis tangen ialah $T(x)=2/a-x/a^2$. Menyamakan $1/x=T(x)$ lalu mengalikan dengan $xa^2$ (tidak nol pada domain) memberi $(x-a)^2=0$. Jadi hanya titik $a$ yang berpotongan.
+
+Untuk $f(x)=1/x^2$, garis tangen $T(x)=3/a^2-2x/a^3$. Persamaan titik potong menghasilkan
+
+```math
+2x^3-3ax^2+a^3=(x-a)^2(2x+a)=0.
+```
+
+Selain $a$, ada titik $x=-a/2$ di sisi lain sumbu vertikal.
+
+Untuk elips $x^2/A^2+y^2/B^2=1$, dengan $A,B\gt 0$, tangen di $(x_0,y_0)$ memiliki persamaan $xx_0/A^2+yy_0/B^2=1$. Bila $y_0\ne0$, ini didapat dari diferensiasi cabang akar; jika $y_0=0$, tangen vertikal dari pertukaran koordinat. Substitusikan persamaan itu dan kurangkan dua kali hubungan linear dari jumlah persamaan elips untuk titik $(x,y)$ dan $(x_0,y_0)$:
+
+```math
+\frac{(x-x_0)^2}{A^2}+\frac{(y-y_0)^2}{B^2}=0.
+```
+
+Hanya $(x,y)=(x_0,y_0)$ yang memenuhi. Kasus lingkaran termasuk di dalamnya.
+
+Untuk hiperbola $x^2/A^2-y^2/B^2=1$, tanda minus mengganti tanda plus. Hubungan tangen dan kurva memberi $(x-x_0)^2/A^2-(y-y_0)^2/B^2=0$. Artinya perpindahan memenuhi $(x-x_0)/A=\pm(y-y_0)/B$. Tetapi hubungan linear tangen juga menuntut $x_0(x-x_0)/A^2-y_0(y-y_0)/B^2=0$. Karena $|x_0/A|\gt |y_0/B|$, kedua hubungan hanya dapat berlaku pada perpindahan nol. Maka tangen hiperbola juga hanya bertemu kurva di titik tangen. Hasil ini berlaku pada conic tertentu, tidak pada semua grafik.
+
+##### Interpolasi Hermite: nilai dan kemiringan sekaligus
+
+Interpolasi berarti memasukkan nilai di antara data, dari Latin *interpolare*, mengubah atau menyisipkan. Interpolasi Hermite (nama matematikawan Charles Hermite) mencari polinomial yang memenuhi nilai dan turunan yang ditentukan pada titik-titik tertentu.
+
+Diberikan $n$ titik real berbeda $a_1,\ldots,a_n$ serta target nilai $v_i$ dan kemiringan $s_i$. Kita membuktikan adanya **tepat satu polinomial berderajat paling tinggi $2n-1$** yang memenuhi
+
+```math
+P(a_i)=v_i,\qquad P'(a_i)=s_i\quad(1\le i\le n).
+```
+
+Batas derajat adalah "paling tinggi", bukan "tepat". Semua target nol, misalnya, menghasilkan polinomial nol; ketentuan tepat derajat $2n-1$ tidak selalu mungkin.
+
+Bangun terlebih dahulu basis Lagrange:
+
+```math
+L_i(x)=\prod_{j\ne i}\frac{x-a_j}{a_i-a_j}.
+```
+
+Karena titik berbeda, penyebut tidak nol. Maka $L_i(a_i)=1$ dan $L_i(a_j)=0$ bagi $j\ne i$. Kuadrat $L_i^2$ memiliki akar setidaknya ganda pada semua titik selain $a_i$, jadi nilai dan turunannya nol di sana.
+
+Definisikan dua polinomial basis Hermite:
+
+```math
+\begin{aligned}
+H_i(x)&=(1-2L_i'(a_i)(x-a_i))L_i(x)^2,\\
+K_i(x)&=(x-a_i)L_i(x)^2.
+\end{aligned}
+```
+
+Keduanya berderajat paling tinggi $2n-1$. Pada $a_i$, $H_i(a_i)=1$ dan $K_i(a_i)=0$. Dengan aturan hasil kali, $H_i'(a_i)=-2L_i'(a_i)+2L_i'(a_i)=0$, sedangkan $K_i'(a_i)=1$. Pada titik lain, faktor kuadrat memastikan nilai dan turunan keduanya nol.
+
+Maka
+
+```math
+P(x)=\sum_{i=1}^n(v_iH_i(x)+s_iK_i(x))
+```
+
+memenuhi semua data. Untuk ketunggalan, andaikan $P$ dan $Q$ dua polinomial dengan data yang sama dan derajat maksimal $2n-1$. Selisihnya $P-Q$ mempunyai faktor $\prod_i(x-a_i)^2$ berderajat $2n$ bila bukan nol. Ini bertentangan dengan batas derajat, sehingga $P-Q=0$.
+
+Contoh dua titik: $P(0)=1$, $P'(0)=2$, $P(1)=4$, $P'(1)=-1$. Bentuk kubik $P(x)=1+2x+bx^2+cx^3$. Data di 1 mengharuskan $b+c=1$ dan $2b+3c=-3$. Eliminasi menghasilkan $c=-5,b=6$.
+
+Jadi $P(x)=1+2x+6x^2-5x^3$. Substitusi langsung ke empat data memverifikasinya. Suatu kurva polinomial dapat memenuhi posisi dan kemiringan target di ujung tanpa harus mengetahui bentuk di antara ujung terlebih dahulu.
+
+##### Akar di antara akar polinomial
+
+Misalkan $a\lt b$ adalah dua akar berturutan polinomial $P$ (tidak ada akar lain di $(a,b)$). Tulis $P=(x-a)^m(x-b)^nQ(x)$ dengan $m,n\ge1$ dan $Q$ tidak nol pada $[a,b]$. Karena kontinu dan tanpa akar, $Q(a),Q(b)$ bertanda sama.
+
+Turunkan dan faktorkan:
+
+```math
+P'(x)=(x-a)^{m-1}(x-b)^{n-1}H(x),
+```
+
+dengan
+
+```math
+H(x)=[m(x-b)+n(x-a)]Q(x)+(x-a)(x-b)Q'(x).
+```
+
+Di $a$, $H(a)=m(a-b)Q(a)$; di $b$, $H(b)=n(b-a)Q(b)$. Karena $a-b\lt 0\lt b-a$, nilainya bertanda berlawanan. Teorema nilai antara memberi $c\in(a,b)$ dengan $H(c)=0$. Maka $P'(c)=0$.
+
+Bukti ini berlaku untuk akar sederhana maupun berulang. Dengan demikian antara setiap dua akar berbeda yang berurutan terdapat akar turunan. Ini pratinjau teorema Rolle yang lebih umum; kita belum memakai Rolle untuk membuktikannya.
+
+Konstruksi jumlah akar turunan: untuk polinomial $P$ derajat $n\ge1$, kita dapat memilih terlebih dahulu polinomial $Q$ berderajat $n-1$ dengan jumlah akar real yang diinginkan, lalu mencari polinomial $P$ dengan $P'=Q$ dengan menaikkan pangkat masing-masing suku dan membagi oleh pangkat baru. Misalnya $Q$ punya $k$ akar sederhana yang ditentukan bila $n-1-k$ genap, melalui
+
+```math
+Q(x)=\left(\prod_{i=1}^k(x-i)\right)(x^2+1)^{(n-1-k)/2}.
+```
+
+Syarat $0\le k\le n-1$ dan $n-k$ ganjil membuat pangkat bulat tidak negatif. Faktor $x^2+1$ tidak mempunyai akar real. Untuk kasus $k=n-1$, pangkat terakhir nol; untuk $k=0$ dan $n$ ganjil, tidak ada akar. Untuk $n$ genap, contoh dengan $k=1$ selalu tersedia. Itu membuktikan keluarga konstruksi, bukan seluruh klasifikasi kemungkinan dengan akar berulang.
+
+Prinsip menaikkan pangkat memberi pula antiturunan polinomial (fungsi yang turunannya diketahui), sedangkan $x^{-m}$ untuk bulat $m\ge2$ mempunyai antiturunan $x^{1-m}/(1-m)$ pada domain $x\ne0$. Tidak ada jumlah hingga pangkat bulat yang turunannya $1/x$, karena turunan suku berpangkat nol adalah nol, dan pangkat yang lain tidak menghasilkan $x^{-1}$. Kesetaraan jumlah hingga berbeda pangkat dapat diperiksa dengan mengalikan suatu pangkat $x$ dan memakai ketunggalan koefisien polinomial. Antiturunan umum dan fungsi logaritma akan dibahas sesudahnya.
+
+**Rujukan:** R4, Bab 9 soal 1–2, 20 hlm. 163–166; Bab 10 soal 13–14, 22–27 hlm. 183–186. Hermite menggunakan konstruksi berderajat **paling tinggi** agar pernyataan tepat untuk semua data.
+
+#### 5.1 B.4 — Kegagalan konvers aturan dan orde regularitas
+
+##### Komposisi mulus dengan faktor tidak mulus
+
+Aturan rantai menyatakan kondisi cukup, bukan kebalikan. Ambil $F(u)=\sqrt[3]{u}$ dan $G(x)=x^3$. Fungsi $G$ terdiferensiasi di semua titik dan memetakan $\mathbb R$ pada $\mathbb R$. Komposisi $(F\circ G)(x)=x$ mulus di semua titik.
+
+Tetapi $F$ tidak mempunyai turunan hingga di nol, karena hasil bagi $h^{1/3}/h=|h|^{-2/3}$ menuju tak hingga. Pada $x=0$, turunan $G$ nol, sehingga teorema rantai dengan faktor $F'$ tidak memberikan sebuah formula; komposisi justru terdiferensiasi secara langsung.
+
+Contoh lain: $G(x)=|x|$, $F(u)=u^2$, menghasilkan $F\circ G=x^2$. Kali ini faktor dalam yang tidak terdiferensiasi di nol. Jadi keberadaan turunan komposisi tidak memaksa kedua faktor terdiferensiasi.
+
+Jika $G$ mempunyai invers lokal yang terdiferensiasi di $G(a)$, kita dapat menulis $F=(F\circ G)\circ G^{-1}$ dekat $G(a)$. Kini aturan rantai memang menjamin diferensiabilitas $F$ jika komposisi terdiferensiasi di $a$. Syarat tambahan lazim yang menjamin situasi itu ialah $G$ kontinu bijektif secara lokal pada interval dan $G'(a)\ne0$, bersama teorema turunan invers (CI06). Jangan memakai syarat nonnol saja tanpa memastikan cabang invers lokal tersedia pada ruang yang sedang digunakan.
+
+##### Faktor penghilang
+
+Jika $f(x)=xg(x)$ dan $g$ kontinu di nol, maka $f(0)=0$ dan hasil bagi selisih $f(h)/h=g(h)\to g(0)$. Jadi $f'(0)=g(0)$, meskipun $g'$ tidak diketahui.
+
+Sebaliknya, jika $f(0)=0$ dan $f'(0)$ ada, definisikan $g(x)=f(x)/x$ untuk $x\ne0$ serta $g(0)=f'(0)$. Maka $g$ kontinu di nol dan $f=xg$. Ini adalah bentuk ulang definisi turunan.
+
+Untuk fungsi pengali yang berosilasi, misalkan $g(0)=g'(0)=0$ dan $f(x)=g(x)\sin(3/x)$ untuk $x\ne0$, $f(0)=0$. Karena $|f(h)/h|\le|g(h)/h|\to0$, diperoleh $f'(0)=0$. Tidak diperlukan limit sinus yang berosilasi.
+
+##### Orde regularitas
+
+*Regularitas* berasal dari Latin *regularis*, menurut aturan. Dalam analisis, regularitas fungsi menunjukkan tingkat keberadaan dan kontinuitas turunannya. Notasi $C^k$ berarti fungsi mempunyai turunan sampai orde $k$ yang kontinu pada domain yang diperiksa. $C^0$ berarti kontinu; $C^\infty$ berarti semua orde turunan ada dan kontinu.
+
+Fungsi yang terdiferensiasi $k$ kali belum tentu termasuk $C^k$. Turunan berorde $k$ dapat ada tetapi diskontinu.
+
+Contoh pertama:
+
+```math
+f(x)=
+\begin{cases}
+x^2\sin(1/x),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Karena $|f(h)/h|\le|h|$, $f'(0)=0$. Pada $x\ne0$,
+
+```math
+f'(x)=2x\sin(1/x)-\cos(1/x).
+```
+
+Suku pertama menuju nol, suku kedua tidak berlimit. Jadi $f$ terdiferensiasi di seluruh garis, tetapi tidak $C^1$ di nol.
+
+Jika kita mengganti $x^2$ dengan $x^3$, turunan di luar nol menjadi $3x^2\sin(1/x)-x\cos(1/x)$ dan menuju nol. Turunan di nol tetap nol, sehingga $C^1$. Namun hasil bagi selisih bagi turunan adalah $3h\sin(1/h)-\cos(1/h)$, tidak berlimit. Jadi turunan kedua di nol tidak ada.
+
+Jika kita mengganti $x^2$ dengan $x^4$, turunan pertama di luar nol ialah $4x^3\sin(1/x)-x^2\cos(1/x)$. Turunan kedua di nol ada dan nol karena hasil bagi pertama tersebut dengan $h$ menuju nol. Di luar nol,
+
+```math
+f''(x)=12x^2\sin(1/x)-6x\cos(1/x)-\sin(1/x).
+```
+
+Suku terakhir berosilasi. Fungsi terdiferensiasi dua kali namun tidak $C^2$ di nol.
+
+##### Bukti pola osilasi umum
+
+Untuk bilangan bulat $p\gt 0$, definisikan $F_p(x)=x^p\sin(1/x)$ saat $x\ne0$, dan $F_p(0)=0$.
+
+Di luar nol, setelah $k$ kali diferensiasi, setiap suku memiliki bentuk $c x^{p-k-j}T(1/x)$, dengan $0\le j\le k$ dan $T$ salah satu sinus atau kosinus. Turunan dari faktor pangkat menurunkan pangkat satu; turunan faktor trig menurunkan pangkat dua serta mengganti sinus/kosinus dengan tanda tertentu. Ini membuktikan bentuk suku melalui induksi. Koefisien beberapa suku dapat nol; tetapi suku dengan pangkat terkecil $p-2k$ hanya terjadi jika pada setiap langkah kita menurunkan faktor trig. Koefisiennya selalu $\pm1$.
+
+Untuk $|x|\le1$ semua suku lain dapat dibatasi oleh konstanta dikali $|x|^{p-2k+1}$.
+
+Sekarang ambil $p=2n$, $n\ge1$. Pada orde $k=1,\ldots,n$, jika turunan orde $k-1$ di nol telah ada dan nol, hasil bagi selisih untuk turunan berikutnya dibatasi oleh konstanta kali $|h|^{p-2(k-1)-1}=|h|^{p-2k+1}$. Pangkat ini positif untuk $k\le n$, jadi limitnya nol. Dengan induksi semua turunan hingga orde $n$ ada di nol dan bernilai nol.
+
+Pada orde $n$ di luar nol, suku utama adalah $\pm T(1/x)$ berpangkat nol, dan suku lain menuju nol. Pilih dua barisan $x$ menuju nol yang membuat $T(1/x)$ masing-masing 1 dan −1; limit turunan orde $n$ tidak ada. Jadi $F_{2n}$ bukan $C^n$ di nol.
+
+Jika $p=2n+1$, argumentasi yang sama memberi semua turunan hingga orde $n$ di nol bernilai nol. Pada orde $n$ di luar nol, suku utama $\pm xT(1/x)$ dan semua suku lain mempunyai pangkat sedikitnya dua. Karena itu turunan orde $n$ kontinu di nol. Tetapi hasil bagi selisih turunan orde $n$ dengan $h$ berisi $\pm T(1/h)$ ditambah suku yang menuju nol. Ini tidak mempunyai limit. Jadi $F_{2n+1}$ adalah $C^n$ tetapi tidak mempunyai turunan orde $n+1$ di nol.
+
+##### Sambungan dengan daya berbeda
+
+Definisikan $P_n(x)=0$ untuk $x\lt 0$ dan $P_n(x)=x^n$ untuk $x\ge0$, $n\ge1$. Untuk orde $k\lt n$, turunan bagian kanan berupa $n!x^{n-k}/(n-k)!$ dan menuju nol di titik sambung; bagian kiri nol.
+
+Kita buktikan keberadaan turunan di nol secara induksi: bila turunan orde $k-1$ di nol adalah nol, hasil bagi kanan merupakan koefisien kali $h^{n-k}$ yang menuju nol untuk $k\lt n$; kiri nol. Jadi semua turunan orde $\lt n$ ada dan kontinu. Pada orde $n$, hasil bagi kanan adalah $n!$, kiri nol. Turunan itu tidak ada. Maka $P_n\in C^{n-1}$ tetapi tidak terdiferensiasi $n$ kali di nol.
+
+Begitu juga $|x|^3$ mempunyai turunan pertama $3x|x|$ dan kedua $6|x|$. Turunan ketiga di nol tidak ada. Fungsi ini $C^2$.
+
+**Rujukan:** R4, Bab 9 hlm. 157–167 (khususnya soal 13, 15–16, 28–29), Bab 10 hlm. 178–186 (eksperimen osilasi; soal 10–11, 17, 21, 28–29, 33–34), Bab 12 soal 10 hlm. 240 (syarat invers tambahan).
+
+
+#### Latihan bertingkat
+
+
+##### A — Orde tinggi, rantai dan laju terkait
+
+1. Jika $f(x)=x^4-3x$, bedakan $f'(x^2)$ dengan turunan $f(x^2)$.
+2. Hitung tiga turunan pertama $5x^4-2x^2+7$.
+3. Hitung turunan orde 6 dari $3x^8-7x^5$.
+4. Turunkan orde 4 dari $(x-2)^{-3}$ dan sebutkan domain.
+5. Cari turunan orde $n$ dari $1/(x^2-9)$.
+6. Untuk $(1+2x)^7$, hitung koefisien $x^4$ dengan turunan di nol.
+7. Jika $f$ genap dan mempunyai turunan sampai orde tiga, bagaimana paritas $f^{(3)}$?
+8. Jika $f$ periodik dengan periode $T$ dan terdiferensiasi dua kali, buktikan $T$ merupakan periode $f''$.
+9. Gunakan rumus Leibniz untuk menghitung $(x^2\sin x)^{(3)}$.
+10. Hitung turunan orde empat $x^2/(x+2)$ dengan pembagian dahulu dan periksa Leibniz.
+11. Jika $f'(2)=3$, $f''(2)=7$, $g(0)=2$, $g'(0)=4$, $g''(0)=-5$, hitung $(f\circ g)''(0)$.
+12. Jika $f^{(3)}(2)=2$ dan data sebelumnya tetap, serta $g^{(3)}(0)=1$, hitung $(f\circ g)^{(3)}(0)$.
+13. Turunkan $\sqrt{1+(x^2+3x)^6}$ pada seluruh garis.
+14. Cari turunan $(3x+\sqrt{1+x^2})^4$.
+15. Radius bola 2 cm dengan laju 3 cm/s. Hitung laju volumenya.
+16. Luas cincin konsentris tetap. Luas luar bertambah $20\pi$ cm²/s, radius kecil 5 cm. Hitung $r'$ dan laju keliling kecil.
+
+##### B — Domain dan sambungan
+
+17. Cari domain dan turunan $(x^2-16)/(x-4)$.
+18. Cari fungsi perluasan yang membuat contoh sebelumnya terdiferensiasi di 4.
+19. Bandingkan diferensiabilitas $\sqrt{x^6}$ dan $\sqrt{x^2}$ di nol.
+20. Cari turunan dan periksa ujung domain $\sqrt{16-x^2}$.
+21. Jika $f(a)=0$ dan $f'(a)=-4$, apakah $|f|$ terdiferensiasi?
+22. Jika $f(a)=g(a)$ dan $f'(a)=g'(a)=7$, cari turunan maksimum keduanya.
+23. Tentukan $m,n$ agar $F(x)=x^3$ untuk $x\le1$ dan $m(x-1)+n$ untuk $x\gt 1$ terdiferensiasi di 1.
+24. Periksa turunan kedua fungsi soal 23 di 1.
+25. Jika $fg$ dan $f$ terdiferensiasi dengan $f(a)=2$, buktikan $g$ terdiferensiasi.
+26. Jika $f\gt 0$, $(f')^2=f+9/f$, dan $f$ terdiferensiasi dua kali, hitung $f''$.
+
+##### C — Polinomial dan data Hermite
+
+27. Cari multiplisitas akar $3,-2$ dari $P=(x-3)^5(x+2)^2$.
+28. Untuk $P=(x+2)^3(x-4)^2$, hitung $P^{(3)}(-2)$.
+29. Kapan $2x^2+bx+8$ punya akar berulang?
+30. Cari sisa tangen $P=x^4$ di $a=1$ dan faktorkan.
+31. Tentukan titik potong lain garis tangen $1/x^2$ pada $a=4$.
+32. Cari tangen elips $x^2/9+y^2/4=1$ di $(0,2)$.
+33. Cari polinomial derajat paling tinggi tiga dengan $P(0)=2$, $P'(0)=0$, $P(1)=1$, $P'(1)=3$.
+34. Mengapa dua polinomial derajat paling tinggi lima yang setuju nilai dan turunan di tiga titik harus identik?
+35. Bangun polinomial derajat lima dengan turunan nol tepat di dua titik real.
+
+##### D — Regularitas dan argumen balik
+
+36. Beri faktor $xg(x)$ yang terdiferensiasi di 0 meski $g$ hanya kontinu di 0.
+37. Jika $f(0)=0,f'(0)=6$, isi fungsi $f(x)/x$ di 0 agar kontinu.
+38. Cari pasangan komposisi terdiferensiasi yang faktor luar tidak terdiferensiasi di titik relevan.
+39. Tentukan regularitas $x^5\sin(1/x)$ dengan pengisian nol di pusat.
+40. Tentukan regularitas $x^6\sin(1/x)$ dengan pengisian nol.
+41. Fungsi $P(x)=0$ untuk $x\lt 0$ dan $x^5$ untuk $x\ge0$. Tentukan orde tertinggi kontinuitas turunan dan apakah turunan kelima ada di nol.
+42. Jika $q(0)=q'(0)=0$, buktikan $f(x)=q(x)\cos(2/x)$, $f(0)=0$, terdiferensiasi di nol.
+43. Jelaskan mengapa $f(x)=|x|^{3/2}$ terdiferensiasi di nol tetapi sisa tangen dibagi $x^2$ tidak terbatas.
+44. Cari antiturunan polinomial dari $4x^3-6x+8$ dan semua contoh yang berbeda konstanta.
+45. Buktikan tidak ada fungsi Laurent hingga (jumlah hingga pangkat bulat) yang berturunan $1/x$ pada $x\gt 0$.
+
+#### Kunci dan pembahasan latihan
+
+1. $f'(x^2)=4x^6-3$. Turunan komposisi $8x^7-6x$.
+
+2. $20x^3-4x$, $60x^2-4$, $120x$.
+
+3. $3\cdot8!/2!\,x^2=60480x^2$; suku derajat lima lenyap.
+
+4. $3\cdot4\cdot5\cdot6/(x-2)^7=360/(x-2)^7$, domain $x\ne2$.
+
+5. Uraikan $1/6[(x-3)^{-1}-(x+3)^{-1}]$, maka $(-1)^nn!/6[(x-3)^{-n-1}-(x+3)^{-n-1}]$, domain $x\ne\pm3$.
+
+6. Turunan orde empat pada nol $7\cdot6\cdot5\cdot4\cdot2^4$. Bagi $4!$ menghasilkan $560$.
+
+7. Ganjil; paritas berganti pada setiap turunan.
+
+8. Turunkan $f(x+T)=f(x)$ dua kali. Karena turunan variabel dalam adalah 1, diperoleh $f''(x+T)=f''(x)$.
+
+9. $-x^2\cos x-6x\sin x+6\cos x$, dengan koefisien 1,3,3,1 dan turunan ketiga $x^2$ nol.
+
+10. Fungsi $x-2+4/(x+2)$, jadi $96/(x+2)^5$. Leibniz memberi $24x^2/(x+2)^5-48x/(x+2)^4+24/(x+2)^3$, yang menyederhana menjadi hasil sama.
+
+11. $7\cdot16+3(-5)=97$.
+
+12. $2\cdot64+3\cdot7\cdot4(-5)+3=128-420+3=-289$.
+
+13. $3(x^2+3x)^5(2x+3)/\sqrt{1+(x^2+3x)^6}$.
+
+14. $4(3x+\sqrt{1+x^2})^3(3+x/\sqrt{1+x^2})$.
+
+15. $4\pi\cdot2^2\cdot3=48\pi$ cm³/s.
+
+16. Luas kecil bertambah $20\pi$, jadi $2\pi\cdot5r'=20\pi$, $r'=2$ cm/s, keliling berubah $4\pi$ cm/s.
+
+17. Domain $x\ne4$. Fungsi identik $x+4$ lokal pada domain, turunan 1. Tidak ada turunan fungsi asal di 4.
+
+18. Isi $F(4)=8$. Maka $F(x)=x+4$ di seluruh garis dan $F'(4)=1$.
+
+19. Yang pertama $|x|^3$, terdiferensiasi di nol dengan turunan nol. Yang kedua $|x|$, hasil bagi kanan dan kiri ±1, tidak terdiferensiasi.
+
+20. Domain $[-4,4]$; pada interior $-x/\sqrt{16-x^2}$. Pada ujung kanan hasil bagi dari kiri menuju $-\infty$, pada ujung kiri hasil bagi dari kanan menuju $+\infty$; tak ada turunan satu sisi hingga.
+
+21. Tidak. Hasil bagi kanan menuju 4, kiri menuju −4.
+
+22. $f-g$ bernilai nol dan berturunan nol, maka $|f-g|$ berturunan nol. Turunan maksimum $(7+7)/2=7$.
+
+23. Kontinuitas $n=1$, kemiringan kiri 3 sehingga $m=3$.
+
+24. Turunan pertama kiri $3x^2$, kanan 3. Hasil bagi turunan dari kiri menuju 6, kanan nol. Tidak ada turunan kedua.
+
+25. Kontinuitas $f$ menjamin tidak nol lokal. Terapkan aturan hasil bagi $g=(fg)/f$.
+
+26. Ruas kanan positif, jadi $f'\ne0$. Diferensiasi $2f'f''=(1-9/f^2)f'$ dan bagi, menghasilkan $f''=1/2-9/(2f^2)$.
+
+27. Pada $P$, 5 dan 2. Pada $P'$, 4 dan 1.
+
+28. $3!\cdot(-6)^2=216$.
+
+29. $b^2-4\cdot2\cdot8=0$, sehingga $b=\pm8$; akar berturut-turut $-2$ bila $b=8$ atau 2 bila $b=-8$.
+
+30. $T=1+4(x-1)=4x-3$; $P-T=x^4-4x+3=(x-1)^2(x^2+2x+3)$.
+
+31. Berdasarkan persamaan faktor $(x-a)^2(2x+a)=0$, titik lain memiliki $x=-2$, $y=1/4$.
+
+32. Persamaan tangen $y/2=1$, yaitu $y=2$. Substitusi ke elips memberi $x=0$.
+
+33. $P=2+bx^2+cx^3$, $b+c=-1$, $2b+3c=3$; $c=5,b=-6$. Jadi $2-6x^2+5x^3$.
+
+34. Selisih mempunyai enam faktor linear terhitung dengan multiplisitas. Jika bukan nol, derajat sedikitnya enam, kontradiksi.
+
+35. $Q(x)=(x-1)(x-2)(x^2+1)=x^4-3x^3+3x^2-3x+2$. Pilih $P=x^5/5-3x^4/4+x^3-3x^2/2+2x$; $P'=Q$ hanya berakar 1 dan 2.
+
+36. $g(x)=|x|$, $f=x|x|$. Dari faktor penghilang, $f'(0)=g(0)=0$.
+
+37. Definisikan nilainya 6 di 0; limit hasil bagi selisih adalah 6.
+
+38. $F(u)=\sqrt[3]{u}$, $G=x^3$; komposisi $x$, faktor luar tidak terdiferensiasi di 0.
+
+39. Karena $5=2\cdot2+1$, ia $C^2$ di seluruh garis tetapi turunan ketiga di nol tidak ada.
+
+40. Karena $6=2\cdot3$, turunan sampai orde tiga ada, tetapi yang ketiga diskontinu di nol. Fungsi $C^2$ tetapi bukan $C^3$.
+
+41. $C^4$. Hasil bagi bagi turunan kelima di nol dari kanan 120 dan kiri nol, sehingga tidak ada.
+
+42. $|f(h)/h|\le|q(h)/h|\to0$; turunan nol.
+
+43. Hasil bagi $|h|^{3/2}/h$ bernilai $\pm\sqrt{|h|}\to0$; tangen nol. Sisa dibagi kuadrat bernilai $1/\sqrt{|h|}\to\infty$.
+
+44. $P=x^4-3x^2+8x+C$ untuk setiap konstanta real $C$; turunannya selalu yang diminta.
+
+45. Turunan suku $cx^k$ adalah $ckx^{k-1}$. Pangkat −1 hanya bisa berasal dari $k=0$ tetapi koefisiennya nol. Semua suku berbeda pangkat independen, karena mengalikan pangkat yang sesuai menghasilkan identitas polinomial. Jadi koefisien $1/x$ mustahil 1.
+
+
+#### Catatan sumber
+
+- R4, Michael Spivak, *Calculus*, edisi keempat, Bab 9 hlm. 157–167 serta Bab 10 hlm. 168–187. Bagian ini khususnya mengembangkan soal 10–18, 20–34 Bab 10 dan soal tentang orde tinggi, akar, garis tangen, serta sambungan Bab 9. Soal Schwarzian 19 Bab 10 dan 13 Bab 12 dilanjutkan pada bagian D.
+- R3, Silvanus P. Thompson, *Calculus Made Easy*, revisi Martin Gardner, Bab V–IX hlm. 59–102, terutama turunan berulang, diferensiasi waktu, serta aturan rantai dan fungsi bertingkat. Aplikasi dinamika lengkap dan optimisasi memiliki bab tersendiri.
+- R7, Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, VIII §3 hlm. 427–433: teknik diferensiasi, binomial melalui turunan berulang, komposisi dan contoh yang relevan. Turunan invers/trig khusus dan optimisasi dibahas lanjut pada CI06–CI08.
+
+### Bab 5.1 C — Turunan Schwarzian dan evaluasi aturan diferensiasi
+
+Bagian ini memiliki dua tujuan. Pertama, kita menggunakan aturan turunan tingkat tinggi untuk membangun suatu operator yang tidak berperilaku persis seperti turunan biasa. Kedua, kita menguji penguasaan seluruh Bab 5.
+
+Turunan Schwarzian adalah pengayaan. Memahaminya membantu melihat bagaimana aturan rantai dapat menghasilkan struktur yang baru. Anda tidak perlu menghafal rumus ini untuk sekadar menghitung turunan fungsi sehari-hari.
+
+#### 5.1 C.1 — Operator Schwarzian dan komposisi
+
+##### Definisi, domain dan motivasi
+
+Nama *Schwarzian* berasal dari matematikawan Hermann Amandus Schwarz. Operator adalah aturan yang menerima objek matematika dan menghasilkan objek lain; kata ini berasal dari Latin *operari*, melakukan pekerjaan. Turunan biasa adalah operator yang menerima fungsi dan, pada domain yang relevan, menghasilkan fungsi turunannya.
+
+Jika $f$ terdiferensiasi tiga kali pada interval terbuka $I$ dan $f'$ tidak nol di interval itu, turunan Schwarzian didefinisikan sebagai
+
+```math
+\mathcal S f(x)=\frac{f^{(3)}(x)}{f'(x)}
+-\frac32\left(\frac{f''(x)}{f'(x)}\right)^2.
+```
+
+Syarat $f'(x)\ne0$ penting: ada dua pembagian oleh turunan pertama. Meskipun ketiga turunan ada di suatu titik, operator ini tidak didefinisikan oleh formula tersebut jika $f'$ nol di titik itu.
+
+Untuk fungsi affine $f(x)=ax+b$, $a\ne0$, turunan kedua dan ketiga nol, sehingga $\mathcal S f=0$. Untuk fungsi bukan linear $f(x)=x^2$ pada $x\ne0$, kita memperoleh
+
+```math
+\mathcal S f=0-\frac32\left(\frac2{2x}\right)^2
+=-\frac{3}{2x^2}.
+```
+
+Jangan menambahkan nilai di nol tanpa definisi baru. Yang sudah kita ketahui hanya bahwa rumus asal tidak terdefinisi di sana.
+
+Schwarzian mengukur kombinasi terpilih dari perubahan turunan fungsi, bukan sekadar turunan ketiga. Kita akan melihat bahwa beberapa transformasi yang mengubah turunan pertama dan kedua tetap tidak mengubah Schwarzian tertentu.
+
+##### Representasi yang memudahkan perhitungan
+
+Tentukan fungsi pemantara $P_f=f''/f'$. Dengan aturan hasil bagi,
+
+```math
+P_f'=\frac{f^{(3)}}{f'}-\left(\frac{f''}{f'}\right)^2.
+```
+
+Maka
+
+```math
+\mathcal S f=P_f'-\frac12 P_f^2.
+```
+
+Ini bukan definisi tambahan yang bersaing; kedua bentuk sama secara aljabar selama $f'$ tidak nol. Bentuk kedua mengurangi pengembangan rumus komposisi.
+
+##### Aturan rantai Schwarzian
+
+Ambil $g:J\to I$ dan $f:I\to\mathbb R$, masing-masing terdiferensiasi tiga kali, dengan $g'(x)\ne0$ dan $f'(g(x))\ne0$ pada interval yang digunakan. Maka turunan komposisi $h=f\circ g$ tidak nol karena $h'=(f'\circ g)g'$.
+
+Aturan rantai untuk operator ini menyatakan:
+
+```math
+\mathcal S(f\circ g)
+=((\mathcal S f)\circ g)(g')^2+\mathcal S g.
+```
+
+Mari turunkan, bukan sekadar menerima rumus tersebut.
+
+Dari turunan pertama dan kedua komposisi,
+
+```math
+\begin{aligned}
+P_h=\frac{h''}{h'}
+&=\frac{(f''\circ g)(g')^2+(f'\circ g)g''}
+{(f'\circ g)g'}\\
+&=(P_f\circ g)g'+P_g.
+\end{aligned}
+```
+
+Pembagian faktor $f'\circ g$ dan $g'$ di sini sah berdasarkan hipotesis.
+
+Turunkan hasil itu:
+
+```math
+P_h'=(P_f'\circ g)(g')^2+(P_f\circ g)g''+P_g'.
+```
+
+Sementara kuadratnya adalah
+
+```math
+P_h^2=(P_f\circ g)^2(g')^2
++2(P_f\circ g)g'P_g+P_g^2.
+```
+
+Kurangkan separuh kuadrat dari turunan. Dua suku campuran
+$(P_f\circ g)g''$ dan $(P_f\circ g)g'P_g$ persis sama, karena $g'P_g=g''$. Mereka saling membatalkan.
+
+```math
+\begin{aligned}
+P_h'-\tfrac12P_h^2
+&=\left((P_f'-\tfrac12P_f^2)\circ g\right)(g')^2
++(P_g'-\tfrac12P_g^2)\\
+&=((\mathcal S f)\circ g)(g')^2+\mathcal S g.
+\end{aligned}
+```
+
+Bukti ini hanya memakai aturan hasil bagi, produk, rantai, dan aljabar. Bentuk koefisien $3/2$ pada definisi menjadi masuk akal karena ia menghasilkan pembatalan suku campuran yang tepat.
+
+##### Contoh: pangkat dan komposisi
+
+Untuk $f(x)=x^m$, $m$ bilangan bulat tak nol, pada domain $x\ne0$, $P_f=(m-1)/x$. Maka
+
+```math
+\mathcal S f=-\frac{m-1}{x^2}-\frac{(m-1)^2}{2x^2}
+=\frac{1-m^2}{2x^2}.
+```
+
+Fungsi $x$ dan $1/x$ memiliki Schwarzian nol pada domain masing-masing; pangkat lain pada umumnya tidak.
+
+Coba komposisi $f(x)=x^2$, $g(x)=x^3$ untuk $x\gt 0$. Aturan Schwarzian memberi
+
+```math
+\begin{aligned}
+\mathcal S(f\circ g)
+&=-\frac{3}{2x^6}(3x^2)^2-\frac4{x^2}\\
+&=-\frac{35}{2x^2}.
+\end{aligned}
+```
+
+Komposisinya $x^6$. Rumus pangkat memberi $(1-36)/(2x^2)$, sesuai hasil.
+
+#### 5.1 C.2 — Transformasi pecahan linear dan invers
+
+##### Transformasi Möbius
+
+Nama Möbius berasal dari August Ferdinand Möbius. Dalam pembahasan satu variabel real ini, transformasi pecahan linear berbentuk
+
+```math
+M(x)=\frac{ax+b}{cx+d},\qquad ad-bc\ne0,\quad cx+d\ne0.
+```
+
+Syarat $ad-bc\ne0$ disebut kondisi nondegenerat: koefisien tidak menghasilkan fungsi konstan setelah penyederhanaan. Besaran $ad-bc$ disebut determinan matriks koefisien $2\times2$, istilah yang nantinya diperdalam pada Aljabar Linear.
+
+Aturan hasil bagi memberi
+
+```math
+M'(x)=\frac{ad-bc}{(cx+d)^2}.
+```
+
+Karena pembilang tidak nol, $M'$ tidak nol pada domain. Dua turunan berikutnya:
+
+```math
+M''(x)=-\frac{2c(ad-bc)}{(cx+d)^3},
+\qquad
+M^{(3)}(x)=\frac{6c^2(ad-bc)}{(cx+d)^4}.
+```
+
+Tetapi Schwarzian-nya nol:
+
+```math
+\mathcal SM
+=\frac{6c^2}{(cx+d)^2}-\frac32\frac{4c^2}{(cx+d)^2}
+=0.
+```
+
+Kasus $c=0$ termasuk dalam perhitungan ini, dengan $d\ne0$ dari syarat determinan. Bila determinan nol, formula menjadi fungsi konstan pada domain tak kosong dan turunannya nol; Schwarzian dengan definisi di atas tidak tersedia, sehingga kita tidak boleh menyimpulkan nol lewat pembagian yang tidak sah.
+
+##### Invariansi komposisi dari luar
+
+*Invarian* berarti sesuatu yang tetap dalam perubahan tertentu; dari Latin *in* (tidak) dan *variare* (berubah). Jika $g(x)$ berada dalam domain $M$ dan $g'(x)\ne0$ serta semua turunan dibutuhkan ada, aturan rantai memberi
+
+```math
+\mathcal S(M\circ g)=((\mathcal S M)\circ g)(g')^2+\mathcal Sg=\mathcal Sg.
+```
+
+Jadi mengganti keluaran $g$ lewat transformasi pecahan linear nondegenerat tidak mengubah Schwarzian, pada domain komposisi yang memenuhi syarat.
+
+Sebaliknya, menempatkan transformasi sebagai fungsi dalam memberi
+
+```math
+\mathcal S(g\circ M)=((\mathcal Sg)\circ M)(M')^2.
+```
+
+Ini tidak selalu identik dengan $\mathcal Sg$ sebagai fungsi $x$. Ada substitusi dan faktor kuadrat turunan. Perbedaan urutan komposisi tetap penting.
+
+Contoh: $g(x)=x^3$ pada $x\gt 0$ dan $M(u)=(2u+1)/(u+3)$. Determinan $6-1=5$, dan penyebut positif bila $u\gt 0$. Maka $\mathcal S(M\circ g)=-4/x^2$ tanpa mendiferensiasi pecahan bersarang tiga kali.
+
+Jika $M(x)=2x+1$ dan ditempatkan di dalam $g$, pada $x\gt -1/2$ berlaku $\mathcal S(g\circ M)=-16/(2x+1)^2$. Ini bukan $-4/x^2$ pada domain bersama.
+
+Invariansi ini tidak menyatakan bahwa posisi, kemiringan, atau semua kurva hasil transformasi tidak berubah. Hanya operator Schwarzian dalam komposisi luar yang dijamin identik.
+
+##### Schwarzian invers
+
+Misalkan $f$ bijektif dari sebuah interval terbuka $I$ ke interval terbuka $J$, terdiferensiasi tiga kali, $f'$ tidak nol, dan invers $g=f^{-1}:J\to I$ kontinu. Dalam CI06 kita akan membuktikan teorema turunan invers secara umum. Di sini kita hanya memerlukan bentuknya pada kondisi eksplisit di atas.
+
+Dari $f(g(y))=y$, jika $y\ne y_0$, bijektivitas memastikan $g(y)\ne g(y_0)$. Maka hasil bagi selisih invers dapat dibalik:
+
+```math
+\frac{g(y)-g(y_0)}{y-y_0}
+=\frac{1}{
+\dfrac{f(g(y))-f(g(y_0))}{g(y)-g(y_0)}}.
+```
+
+Kontinuitas $g$ membuat $g(y)\to g(y_0)$. Penyebut menuju $f'(g(y_0))\ne0$, jadi
+
+```math
+g'(y)=\frac1{f'(g(y))}.
+```
+
+Turunan ini tidak nol. Dengan aturan rantai dan hasil bagi di interval tersebut, jika $f$ mempunyai turunan sampai orde tiga, diferensiasi formula ini dua kali menjamin keberadaan $g''$ dan $g^{(3)}$. Sebagai contoh,
+
+```math
+g''(y)=-\frac{f''(g(y))}{[f'(g(y))]^3}.
+```
+
+Jadi penerapan aturan Schwarzian pada identitas sah. Karena $\mathcal S(\operatorname{id})=0$,
+
+```math
+0=\mathcal S(f\circ g)=((\mathcal Sf)\circ g)(g')^2+\mathcal Sg.
+```
+
+Maka
+
+```math
+\mathcal S(f^{-1})(y)
+=-\frac{(\mathcal S f)(f^{-1}(y))}
+{[f'(f^{-1}(y))]^2}.
+```
+
+Rumus tersebut bukan hanya perubahan tanda. Evaluasi pada titik invers serta skala penyebut wajib diperhatikan.
+
+Contoh: $f(x)=x^2$ pada $(0,\infty)$, invers $g(y)=\sqrt y$. Dengan $\mathcal Sf(x)=-3/(2x^2)$, $f'(x)=2x$,
+
+```math
+\mathcal Sg(y)=
+-\frac{-3/(2y)}{4y}=\frac{3}{8y^2}.
+```
+
+Verifikasi langsung: $g'=(1/2)y^{-1/2}$, $g''=-(1/4)y^{-3/2}$, dan $g^{(3)}=(3/8)y^{-5/2}$. Maka rasio turunan ketiga terhadap pertama $3/(4y^2)$; kuadrat rasio turunan kedua terhadap pertama $1/(4y^2)$. Hasil $3/(8y^2)$.
+
+Jika $f(x)=x^3$ pada seluruh garis, ia bijektif dan invers kontinu, tetapi $f'(0)=0$. Invers akar kubik tidak mempunyai turunan hingga di nol. Oleh sebab itu rumus Schwarzian invers tidak berlaku di nol.
+
+##### Batas klaim
+
+Rumus di atas membuktikan bahwa transformasi pecahan linear nondegenerat mempunyai Schwarzian nol, bukan otomatis bahwa setiap fungsi berschwarzian nol adalah transformasi semacam itu. Arah sebaliknya memerlukan argumen tambahan; kita tidak mengklaimnya di sini. Begitu pula tidak ada kesimpulan langsung mengenai dinamika suatu sistem hanya dari tanda Schwarzian tanpa hipotesis dan teorema lain.
+
+**Rujukan:** R4, Bab 10 soal 19 hlm. 184 dan Bab 12 soal 6, 11–13 hlm. 240. Pembuktian dengan fungsi pemantara $P_f$ serta contoh numerik dibuat orisinal. Syarat invers, domain dan koefisien $3/2$ mengikuti definisi Schwarzian sumber.
+
+#### Latihan pengayaan Schwarzian
+
+1. Tentukan domain Schwarzian dan nilainya untuk $f(x)=5x-4$.
+2. Hitung $\mathcal Sf$ untuk $f(x)=x^4$ pada $x\ne0$.
+3. Hitung $\mathcal Sf$ untuk $f(x)=x^{-2}$ pada $x\ne0$.
+4. Hitung langsung $P_f$ dan $\mathcal Sf$ untuk $f(x)=(3x+7)/(x-2)$.
+5. Apakah transformasi $M(x)=(2x+6)/(x+3)$ mempunyai Schwarzian nol pada domainnya? Jelaskan.
+6. Jika $g(x)=x^4$ pada $x\gt 0$ dan $M(u)=1/(u+1)$, tentukan $\mathcal S(M\circ g)$.
+7. Jika $g(x)=x^4$ pada $x\gt 0$ dan $M(x)=3x+2$, tentukan $\mathcal S(g\circ M)$ pada $x\gt -2/3$.
+8. Gunakan komposisi untuk menghitung $\mathcal S(x^8)$ melalui $x^2$ dan $x^4$ pada $x\gt 0$.
+9. Gunakan invers untuk mencari Schwarzian akar pangkat tiga pada $y\gt 0$.
+10. Mengapa rumus invers untuk $f(x)=x^4$ di seluruh garis tidak dapat langsung diterapkan?
+
+#### Kunci latihan Schwarzian
+
+1. $f'=5\ne0$ di seluruh garis, $f''=f^{(3)}=0$, sehingga $\mathcal Sf=0$.
+2. Rumus pangkat memberi $(1-16)/(2x^2)=-15/(2x^2)$.
+3. Rumus pangkat dengan $m=-2$ memberi $(1-4)/(2x^2)=-3/(2x^2)$.
+4. Determinan $3(-2)-7=-13\ne0$. $M'=-13/(x-2)^2$, $M''=26/(x-2)^3$. Maka $P_f=-2/(x-2)$, $P_f'=2/(x-2)^2$, dan $P_f'-P_f^2/2=0$ pada $x\ne2$.
+5. Tidak terdefinisi: penyebut mengecualikan −3, tetapi fungsi sama dengan 2 pada domain, sehingga $M'=0$.
+6. Determinan transformasi $\begin{pmatrix}0&1\\1&1\end{pmatrix}$ adalah −1. Dengan invariansi luar, $-15/(2x^2)$.
+7. Karena $M'=3$, hasil $9[-15/(2(3x+2)^2)]=-135/(2(3x+2)^2)$.
+8. Ambil $f(u)=u^2$, $g(x)=x^4$. Hasil $[-3/(2x^8)](4x^3)^2-15/(2x^2)=-63/(2x^2)$, cocok dengan rumus pangkat.
+9. Untuk $f=x^3$ pada $x\gt 0$, $\mathcal Sf=-4/x^2$, $f'=3x^2$. Maka $\mathcal S f^{-1}(y)=4/(9y^2)$.
+10. Fungsi $x^4$ tidak injektif di seluruh garis dan $f'(0)=0$. Perlu pembatasan cabang (misalnya $x\gt 0$) dan syarat turunan tidak nol sebelum memakai formula.
+
+#### 5.1 C.3 — Evaluasi integratif Bab 5
+
+Evaluasi ini menyatukan aturan jumlah, produk, hasil bagi, pangkat, rantai, domain, turunan berulang, aplikasi laju dan kritik terhadap pembuktian. Kerjakan tanpa melihat kunci. Jangan menganggap rumus formal cukup bila titik yang diminta berada di luar domain pelaksanaannya.
+
+Pada soal trig, Anda boleh memakai aturan dasar yang telah diturunkan dari limit trig dan aturan jumlah/rantai, atau jika belum dikuasai, gunakan sebagai data yang diberikan: $(\sin x)'=\cos x$ dan $(\cos x)'=-\sin x$ pada radian. Bab 6 akan mengembangkan fungsi transenden lebih mendalam.
+
+1. Turunkan $p(x)=7x^5-4x^3+9x-2$.
+2. Gunakan aturan produk untuk $f(x)=(x^3+2)(4x^2-1)$.
+3. Turunkan $f(x)=(3x^2+1)/(x^2-4)$ dan tentukan domain turunannya.
+4. Cari turunan $\frac{1}{(2x-3)^4}$ pada domainnya.
+5. Turunkan $y=\sqrt{3+(x^2+1)^3}$ serta periksa domain.
+6. Turunkan $F(x)=\sin((x^2+2)^3)$ dalam radian.
+7. Turunkan $F(x)=\cos(2\sin(x^2))$.
+8. Turunkan $F(x)=(\sin(3x))^2/(1+x^2)$.
+9. Jika $f(x+2)=x^4+3x$, tentukan $f'(5)$ dan $f'(x+2)$.
+10. Jika $f(x)=x^3+1$, tentukan $f'(f(x))$ dan $(f\circ f)'(x)$.
+11. Bukti rantai tidak boleh membagi $g(a+h)-g(a)$ jika nol. Mengapa teorema tetap benar?
+12. Diketahui $f'(2)=5$, $f''(2)=6$, $g(1)=2$, $g'(1)=-2$, $g''(1)=3$. Tentukan turunan pertama dan kedua komposisi di 1.
+13. Luas persegi panjang berubah karena panjang $l=8$ cm, lebar $w=3$ cm, dengan $l'=2$ cm/s dan $w'=-1$ cm/s. Hitung laju luas.
+14. Dua benda bergerak pada garis horizontal dan vertikal dengan koordinat $A=(u(t),0)$ dan $B=(0,v(t))$. Jika pada suatu saat $u=6$, $v=8$, $u'=1$, $v'=-2$ (cm,s), hitung laju jaraknya.
+15. Bola bertambah volume $36\pi$ cm³/s saat radius 3 cm. Hitung laju radius dan luas irisan tengah.
+16. Tentukan nilai $m,n$ agar fungsi $f(x)=2x^2-1$ untuk $x\le2$, dan $m(x-2)+n$ untuk $x\gt 2$ terdiferensiasi di 2.
+17. Buktikan $f(x)=(x^3-8)/(x-2)$ tidak mempunyai turunan di 2 dalam definisi asal, kemudian tentukan turunan perluasan kontinu di sana.
+18. Untuk $f(x)=x^2/(x+4)$, tentukan turunan orde empat.
+19. Hitung turunan ketiga $(x^3\cos x)$ memakai Leibniz.
+20. Tentukan turunan ketiga $P=(x-1)^3(x+5)^4$ di 1 tanpa mengembangkan semuanya.
+21. Cari polinomial derajat paling tinggi tiga dengan $P(0)=-1$, $P'(0)=2$, $P(1)=3$, $P'(1)=0$.
+22. Beri kontra-contoh aturan balik: jika $fg$ terdiferensiasi, maka $f$ dan $g$ terdiferensiasi.
+23. Tentukan regularitas $x^8\sin(1/x)$ dengan nilai nol di pusat.
+24. Buktikan jika suatu polinomial $P$ dan garis tangen memiliki perpotongan di titik $a$, selisih mereka mempunyai faktor $(x-a)^2$.
+25. Hitung $\mathcal S(M\circ g)$ untuk $M(u)=(4u-2)/(u+1)$, $g=x^5$ pada $x\gt 0$.
+
+#### Pembahasan evaluasi integratif
+
+1. Linearitas dan pangkat memberi $p'(x)=35x^4-12x^2+9$.
+
+2. $f'=3x^2(4x^2-1)+8x(x^3+2)=20x^4-3x^2+16x$.
+
+3. Penyebut tidak nol untuk $x\ne\pm2$. Aturan bagi memberi $(6x(x^2-4)-2x(3x^2+1))/(x^2-4)^2=-26x/(x^2-4)^2$.
+
+4. Rantai pangkat negatif: $-8(2x-3)^{-5}$, domain $x\ne3/2$.
+
+5. Isi akar minimal 4 sehingga domain seluruh garis dan rantai sah. Turunan $3x(x^2+1)^2/\sqrt{3+(x^2+1)^3}$.
+
+6. $F'=6x(x^2+2)^2\cos((x^2+2)^3)$.
+
+7. $F'=-4x\cos(x^2)\sin(2\sin(x^2))$.
+
+8. $F'=[6\sin(3x)\cos(3x)(1+x^2)-2x\sin^2(3x)]/(1+x^2)^2$; domain seluruh garis.
+
+9. Dengan $u=x+2$, $f(u)=(u-2)^4+3(u-2)$, sehingga $f'(5)=4\cdot3^3+3=111$ dan $f'(x+2)=4x^3+3$.
+
+10. Yang pertama $3(x^3+1)^2$; yang kedua $9x^2(x^3+1)^2$.
+
+11. Bentuk fungsi galat $\Phi(u)=[f(u)-f(g(a))]/[u-g(a)]$ saat $u\ne g(a)$ dan $\Phi(g(a))=f'(g(a))$. Diferensiabilitas $f$ membuatnya kontinu di pusat. Identitas hasil bagi selisih komposisi $\Phi(g(a+h))(g(a+h)-g(a))/h$ berlaku juga saat kenaikan dalam nol; limitnya $f'(g(a))g'(a)$.
+
+12. Pertama $5(-2)=-10$; kedua $6(-2)^2+5(3)=39$.
+
+13. $A'=l'w+lw'=6-8=-2$ cm²/s. Luas mengecil walaupun panjang meningkat.
+
+14. $D=\sqrt{u^2+v^2}=10$, $D'=(uu'+vv')/D=(6-16)/10=-1$ cm/s.
+
+15. $V'=4\pi r^2r'=36\pi r'$, jadi $r'=1$ cm/s dan $A'=2\pi rr'=6\pi$ cm²/s.
+
+16. Kontinuitas $n=7$; turunan kiri 8 sehingga $m=8$. Turunan kedua tidak ada karena turunan kedua satu sisi masing-masing 4 dan 0.
+
+17. Fungsi asal tidak terdefinisi di 2. Pada domainnya sama dengan $x^2+2x+4$. Isi nilai 12 di 2 untuk memperoleh polinomial penuh; turunannya di 2 adalah 6.
+
+18. Pembagian memberi $x-4+16/(x+4)$ pada $x\ne-4$. Turunan orde empat $384/(x+4)^5$.
+
+19. $6\cos x-18x\sin x-9x^2\cos x+x^3\sin x$.
+
+20. Akar bermultiplisitas tiga, $P^{(3)}(1)=3!6^4=7776$.
+
+21. $P=-1+2x+bx^2+cx^3$, $b+c=2$, $2b+3c=-2$. Jadi $c=-6,b=8$, hasil $-1+2x+8x^2-6x^3$.
+
+22. $f=g=|x|$, produk $x^2$ terdiferensiasi di 0, tetapi kedua faktor tidak.
+
+23. Sesuai $8=2\cdot4$, turunan hingga keempat ada, tetapi keempat tidak kontinu di nol. Fungsi $C^3$ bukan $C^4$.
+
+24. Untuk tangen $T(x)=P(a)+P'(a)(x-a)$, selisih $R=P-T$ memenuhi $R(a)=R'(a)=0$. Jika $R$ bukan nol, kriteria multiplisitas memberi faktor tersebut; polinomial nol juga habis dibagi.
+
+25. Determinannya $4+2=6\ne0$, penyebut positif. Schwarzian transformasi nol; hasil sama dengan $\mathcal Sg=(1-25)/(2x^2)=-12/x^2$.
+
+
+#### Cek penguasaan
+
+Anda siap maju apabila dapat menghitung turunan komposisi bertingkat tanpa tertukar dengan evaluasi fungsi turunan, menjaga syarat domain setiap langkah, membuktikan aturan rantai termasuk kenaikan pemantara yang nol, mengelola turunan berulang, menjelaskan contoh penyangkal, serta menyelesaikan laju terkait sederhana dengan unit yang tepat. Untuk polinomial, Anda juga harus dapat memeriksa multiplisitas akar dan syarat interpolasi. Schwarzian merupakan pengayaan; Anda boleh membaca ulang setelah menguasai turunan invers.
+
+#### Referensi
+
+- R4, Michael Spivak, *Calculus*, edisi keempat, Bab 10 hlm. 168–187 dan Bab 12 hlm. 239–243. Fokus Schwarzian: soal 19 hlm. 184 dan soal 13 hlm. 240. Keluarga evaluasi integratif menggabungkan aturan-aturan bab, komposisi, laju terkait sederhana, nilai mutlak, domain, Leibniz dan fungsi patologis.
+- R3, Silvanus P. Thompson, *Calculus Made Easy*, revisi Martin Gardner, Bab V–IX hlm. 59–102; R7, Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, VIII §3 hlm. 427–433 (aturan diferensiasi). Soal, contoh angka, dan solusi di bagian ini dibuat orisinal, bukan salinan soal referensi.
+
+### Bab 6.1 A — Turunan trigonometri, fungsi invers, dan pangkat rasional
+
+Kita sudah memiliki definisi turunan serta aturan diferensiasi. Sekarang kita akan membangun lebih banyak fungsi yang dapat diturunkan. Pembuktian tidak hanya berisi daftar rumus: setiap rumus memerlukan domain yang tepat, sudut dengan ukuran yang tepat, serta cabang invers yang jelas.
+
+Kita menggunakan identitas trigonometri yang telah dibuktikan secara geometri pada Precalculus, hukum limit, teorema nilai antara, teorema ekstrem pada interval tertutup, dan aturan rantai.
+
+#### 1. Turunan sinus dan kosinus dari limit trigonometri
+
+##### 1.1 Mengapa satuan sudut menentukan hasil
+
+Untuk lingkaran berjari-jari $r$, sudut pusat dalam radian didefinisikan melalui rasio panjang busur $s$ terhadap radius:
+
+```math
+\theta=\frac{s}{r}.
+```
+
+Dalam lingkaran satuan, panjang busur yang bersesuaian dengan sudut $\theta$ adalah $|\theta|$, dengan arah sudut dinyatakan melalui tanda. Satu putaran penuh bernilai $2\pi$ radian atau $360^\circ$.
+
+Istilah **radian** berasal dari *radius*. Ia mengukur sudut berdasarkan geometri lingkaran, bukan berdasarkan pembagian arbitrer satu putaran menjadi 360 bagian. Karena panjang busur dan radius memiliki satuan panjang yang sama, radian merupakan ukuran tak berdimensi.
+
+Jika kita membangun fungsi real
+
+```math
+S(x)=\sin x,
+```
+
+kita menggunakan ukuran radian secara baku. Fungsi yang menerima masukan numerik dalam derajat adalah fungsi lain:
+
+```math
+S_{\mathrm{deg}}(x)=\sin\left(\frac{\pi x}{180}\right).
+```
+
+Keduanya memberikan koordinat lingkaran dari sudut yang bersesuaian. Namun untuk nilai masukan numerik yang sama, mereka umumnya menghasilkan keluaran berbeda. Turunannya pun tidak identik.
+
+##### 1.2 Pengapitan geometri
+
+Untuk $0\lt h\lt \pi/2$, pertimbangkan lingkaran satuan dengan pusat $O=(0,0)$, titik $A=(1,0)$ dan titik $B=(\cos h,\sin h)$. Perpanjang sinar $OB$ sampai memotong garis vertikal $x=1$ di titik $C=(1,\tan h)$.
+
+Ketiga daerah bertingkat adalah:
+
+1. segitiga $OAB$ di dalam juring;
+2. juring lingkaran dengan sudut $h$;
+3. segitiga $OAC$ yang memuat juring.
+
+Luas segitiga pertama adalah $\sin h/2$. Luas segitiga ketiga adalah $\tan h/2$. Dalam geometri yang telah dipelajari, luas juring lingkaran satuan adalah $h/2$ jika $h$ dalam radian.
+
+Maka
+
+```math
+\frac{\sin h}2\lt \frac h2\lt \frac{\tan h}2.
+```
+
+Kalikan dengan dua:
+
+```math
+\sin h\lt h\lt \tan h.
+```
+
+Semua besaran yang diperlukan positif. Dari $\tan h=\sin h/\cos h$, kita mendapatkan
+
+```math
+\cos h\lt \frac{\sin h}{h}\lt 1.
+```
+
+Ketika $h\to0^+$, $\cos h\to1$. Teorema apit memberikan limit kanan bernilai satu. Karena $\sin(-h)=-\sin h$, rasio $\sin h/h$ genap pada domain berlubangnya. Limit kiri sama dengan limit kanan.
+
+Jadi
+
+```math
+\boxed{\lim_{h\to0}\frac{\sin h}{h}=1.}
+```
+
+Bukti ini menggunakan rumus luas juring dari geometri, bukan turunan sinus atau integral. Dengan kata lain, prosesnya tidak berputar secara logis.
+
+R4 juga menyusun trigonometri secara lebih analitis: luas juring didefinisikan melalui
+
+```math
+A(u)=\frac{u\sqrt{1-u^2}}2+
+\int_u^1\sqrt{1-t^2}\,dt.
+```
+
+Kemudian kosinus pada $[0,\pi]$ ditentukan sebagai invers fungsi $2A$. Pendekatan tersebut mengandalkan integral dan Teorema Fundamental Kalkulus. Kita sengaja tidak menggunakannya sebagai pembuktian saat ini, karena integral belum dikembangkan pada urutan Calculus I kita. Hubungan itu akan dibuktikan setelah FTC.
+
+##### 1.3 Limit kedua yang diperlukan
+
+Gunakan identitas
+
+```math
+1-\cos h=2\sin^2(h/2).
+```
+
+Untuk $h\ne0$,
+
+```math
+\frac{1-\cos h}{h}
+=\sin(h/2)\frac{\sin(h/2)}{h/2}.
+```
+
+Faktor pertama menuju nol, faktor kedua menuju satu. Maka
+
+```math
+\lim_{h\to0}\frac{1-\cos h}{h}=0.
+```
+
+Kita juga mendapatkan
+
+```math
+\lim_{h\to0}\frac{1-\cos h}{h^2}
+=\frac12.
+```
+
+Buktinya:
+
+```math
+\frac{1-\cos h}{h^2}
+=\frac12\left(\frac{\sin(h/2)}{h/2}\right)^2.
+```
+
+Karena kedua limit di atas berasal dari pengapitan geometri, kita dapat menggunakannya untuk memperoleh turunan tanpa memakai aturan l'Hôpital. Menggunakan l'Hôpital sebelum turunan sinus diketahui akan menjadi pembuktian melingkar.
+
+##### 1.4 Turunan sinus dari definisi
+
+Identitas penjumlahan sudut memberikan
+
+```math
+\sin(x+h)=\sin x\cos h+\cos x\sin h.
+```
+
+Maka
+
+```math
+\begin{aligned}
+\frac{\sin(x+h)-\sin x}{h}
+&=\sin x\frac{\cos h-1}{h}
++\cos x\frac{\sin h}{h}.
+\end{aligned}
+```
+
+Ketika $h\to0$, faktor limit pertama menuju nol, dan faktor limit kedua menuju satu. Karena $x$ ditahan tetap,
+
+```math
+\boxed{\frac{d}{dx}\sin x=\cos x.}
+```
+
+Ini berlaku untuk setiap $x\in\mathbb R$.
+
+Cara lain yang digunakan R3 adalah identitas selisih dua sinus:
+
+```math
+\sin(x+h)-\sin x
+=2\cos(x+h/2)\sin(h/2).
+```
+
+Bagi dengan $h$, lalu gunakan kontinuitas kosinus dan limit $\sin(h/2)/(h/2)$. Hasilnya juga $\cos x$.
+
+##### 1.5 Turunan kosinus dari definisi
+
+Gunakan
+
+```math
+\cos(x+h)=\cos x\cos h-\sin x\sin h.
+```
+
+Maka
+
+```math
+\frac{\cos(x+h)-\cos x}{h}
+=\cos x\frac{\cos h-1}{h}
+-\sin x\frac{\sin h}{h}.
+```
+
+Ambil limit:
+
+```math
+\boxed{\frac{d}{dx}\cos x=-\sin x.}
+```
+
+Tanda negatif sangat penting. Kosinus pada $(0,\pi)$ memang turun karena sinus positif di sana.
+
+##### 1.6 Bila masukan dinyatakan dalam derajat
+
+Gunakan aturan rantai pada $S_{\mathrm{deg}}(x)=\sin(\pi x/180)$:
+
+```math
+S_{\mathrm{deg}}'(x)
+=\frac{\pi}{180}\cos\left(\frac{\pi x}{180}\right).
+```
+
+Definisikan juga $C_{\mathrm{deg}}(x)=\cos(\pi x/180)$. Maka
+
+```math
+C_{\mathrm{deg}}'(x)
+=-\frac{\pi}{180}\sin\left(\frac{\pi x}{180}\right).
+```
+
+Sebagai contoh, gradien fungsi sinus derajat di $x=0$ adalah $\pi/180$, bukan satu.
+
+Hubungan limitnya pun berbeda:
+
+```math
+\lim_{h\to0}\frac{\sin(\pi h/180)}h
+=\frac{\pi}{180}.
+```
+
+Faktor $\pi/180$ adalah konversi perubahan numerik derajat ke radian di dalam aturan rantai.
+
+
+##### Alat pembuktian sementara: turunan nol dan tanda turunan
+
+Teorema nilai rata-rata akan dikaji sistematis pada Bab 7. Untuk beberapa pembuktian di bab ini, kita memerlukan konsekuensinya. Kita buktikan alat tersebut secara singkat sekarang agar argumen kita tidak bergantung pada teorema yang belum dijelaskan.
+
+Jika fungsi $F$ kontinu pada $[a,b]$, diferensiabel pada $(a,b)$, dan $F(a)=F(b)$, ada suatu $c\in(a,b)$ dengan $F'(c)=0$. Jika fungsi konstan, langsung benar. Jika tidak, teorema nilai ekstrem menjamin adanya maksimum atau minimum yang berbeda dari nilai endpoint, sehingga ia dicapai di bagian dalam interval. Pada maksimum dalam, hasil bagi selisih dari kanan tidak positif dan dari kiri tidak negatif; karena keduanya menuju nilai sama, turunannya nol. Argumen minimum serupa.
+
+Untuk fungsi $f$ dengan hipotesis kontinuitas/diferensiabilitas yang sama, kurangi garis sekan:
+
+~~~math
+F(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a).
+~~~
+
+Sekarang $F(a)=F(b)=0$, sehingga ada $c\in(a,b)$ dengan $F'(c)=0$. Maka
+
+~~~math
+f'(c)=\frac{f(b)-f(a)}{b-a}.
+~~~
+
+Ini teorema nilai rata-rata (*Mean Value Theorem*, MVT). Untuk fungsi yang diferensiabel pada sebuah interval, jika $f'=0$ di seluruh interior, teorema tersebut memberi $f(u)=f(v)$ bagi sembarang $u\lt v$ dalam interval (termasuk ujung jika fungsi kontinu di sana). Jadi fungsi konstan. Jika $f'\gt 0$ di seluruh interior, ia naik ketat; jika $f'\lt 0$, turun ketat.
+
+Bab 7 akan membahas lebih rinci hipotesis, titik ekstrem tak diferensiabel, versi Cauchy, konsekuensi lain, dan contoh penyangkal. Pembuktian ringkas ini hanya memasok alat yang kita perlukan saat ini.
+
+#### 2. Turunan tangen, kotangen, sekan, dan kosekan
+
+##### 2.1 Domain sebelum aturan
+
+Kita telah memiliki enam fungsi trigonometri pokok. Empat di antaranya didefinisikan melalui pembagian.
+
+```math
+\tan x=\frac{\sin x}{\cos x},\qquad
+\sec x=\frac1{\cos x}.
+```
+
+Domain keduanya adalah
+
+```math
+\{x\in\mathbb R:x\ne\pi/2+k\pi,\ k\in\mathbb Z\}.
+```
+
+Kotangen dan kosekan:
+
+```math
+\cot x=\frac{\cos x}{\sin x},\qquad
+\csc x=\frac1{\sin x},
+```
+
+dengan domain $\mathbb R\setminus\{k\pi:k\in\mathbb Z\}$.
+
+Istilah **tangen** dan **sekan** juga dipakai dalam geometri garis dan lingkaran. Istilah **kotangen** dan **kosekan** menggunakan awalan *co-* untuk menunjukkan hubungan dengan sudut komplementer.
+
+Setiap turunan di bawah hanya berlaku pada domain fungsi asalnya. Ekspresi hasil turunan yang dapat disederhanakan tidak memberi izin menambah titik yang semula dikeluarkan.
+
+##### 2.2 Tangen
+
+Gunakan aturan hasil bagi:
+
+```math
+\begin{aligned}
+(\tan x)'
+&=\frac{(\cos x)(\cos x)-(\sin x)(-\sin x)}
+{\cos^2x}\\
+&=\frac{\cos^2x+\sin^2x}{\cos^2x}\\
+&=\frac1{\cos^2x}.
+\end{aligned}
+```
+
+Jadi
+
+```math
+\boxed{(\tan x)'=\sec^2x.}
+```
+
+Perhatikan bahwa turunannya positif pada seluruh cabang yang terdefinisi. Dengan teorema nilai rata-rata, tangen naik ketat pada setiap interval
+
+```math
+(k\pi-\pi/2,\ k\pi+\pi/2).
+```
+
+Ia tidak naik ketat pada seluruh domain terpecah karena tiap lompatan antar cabang.
+
+Cara langsung tanpa aturan hasil bagi memakai identitas
+
+```math
+\tan(x+h)-\tan x
+=\frac{\sin h}{\cos(x+h)\cos x}.
+```
+
+Setelah dibagi $h$ dan diambil limit, hasilnya sama. Identitas ini berlaku dalam lingkungan $x$ yang menjauh dari nol kosinus.
+
+##### 2.3 Kotangen, sekan, dan kosekan
+
+Untuk kotangen,
+
+```math
+\begin{aligned}
+(\cot x)'
+&=\frac{(-\sin x)\sin x-\cos x\cos x}{\sin^2x}\\
+&=-\frac1{\sin^2x}=-\csc^2x.
+\end{aligned}
+```
+
+Untuk sekan, gunakan aturan resiprokal:
+
+```math
+(\sec x)'=-\frac{-\sin x}{\cos^2x}
+=\sec x\tan x.
+```
+
+Untuk kosekan,
+
+```math
+(\csc x)'=-\frac{\cos x}{\sin^2x}
+=-\csc x\cot x.
+```
+
+Rangkuman:
+
+| Fungsi | Turunan | Syarat masukan |
+|---|---|---|
+| $\sin x$ | $\cos x$ | semua real |
+| $\cos x$ | $-\sin x$ | semua real |
+| $\tan x$ | $\sec^2x$ | $\cos x\ne0$ |
+| $\cot x$ | $-\csc^2x$ | $\sin x\ne0$ |
+| $\sec x$ | $\sec x\tan x$ | $\cos x\ne0$ |
+| $\csc x$ | $-\csc x\cot x$ | $\sin x\ne0$ |
+
+Jangan menghafal enam rumus sebagai fakta terpisah. Sinus dan kosinus merupakan fondasi; empat lainnya dapat dikonstruksi dari aturan hasil bagi dan resiprokal.
+
+##### 2.4 Komposisi trigonometri
+
+Jika $u$ diferensiabel di $x$, aturan rantai memberikan
+
+```math
+\frac{d}{dx}\sin(u(x))=\cos(u(x))u'(x),
+```
+
+dan rumus sejenis untuk fungsi trigonometri lain.
+
+Contoh:
+
+```math
+\frac{d}{dx}\cos(3x^2-2)
+=-6x\sin(3x^2-2).
+```
+
+Contoh kedua:
+
+```math
+\frac{d}{dx}[\tan(2x+1)]^3
+=6\tan^2(2x+1)\sec^2(2x+1).
+```
+
+Domain:
+
+```math
+2x+1\ne\pi/2+k\pi.
+```
+
+Pangkat tiga berlaku terhadap nilai tangen, bukan terhadap sudut. Bandingkan dengan
+
+```math
+\frac{d}{dx}\tan(3(2x+1))
+=6\sec^2(6x+3).
+```
+
+Keduanya berbeda fungsi, berbeda domain, dan berbeda turunan.
+
+Contoh ketiga:
+
+```math
+F(x)=\sqrt{1+2\cot^2x}.
+```
+
+Karena $1+2\cot^2x\ge1$, akar selalu menerima masukan positif ketika kotangen terdefinisi. Turunannya
+
+```math
+F'(x)
+=\frac{-2\cot x\csc^2x}{\sqrt{1+2\cot^2x}},
+\qquad x\ne k\pi.
+```
+
+Jalur komposisinya: $x\mapsto\cot x\mapsto 1+2(\cot x)^2\mapsto\sqrt{1+2(\cot x)^2}$. Menuliskan jalur membantu ketika terdapat beberapa lapis fungsi.
+
+#### 3. Turunan tingkat tinggi dan identitas diferensial harmonik
+
+##### 3.1 Siklus empat turunan
+
+Untuk sinus,
+
+```math
+\sin x\;\longrightarrow\;\cos x
+\;\longrightarrow\;-\sin x
+\;\longrightarrow\;-\cos x
+\;\longrightarrow\;\sin x.
+```
+
+Untuk kosinus,
+
+```math
+\cos x\;\longrightarrow\;-\sin x
+\;\longrightarrow\;-\cos x
+\;\longrightarrow\;\sin x
+\;\longrightarrow\;\cos x.
+```
+
+Maka untuk setiap bilangan bulat $n\ge0$,
+
+```math
+\frac{d^n}{dx^n}\sin x=\sin(x+n\pi/2),
+\qquad
+\frac{d^n}{dx^n}\cos x=\cos(x+n\pi/2).
+```
+
+Pembuktiannya dengan induksi. Basis $n=0$ adalah fungsi semula. Bila rumus benar pada tahap $n$, diferensiasi menggeser fase dengan tambahan $\pi/2$ melalui $\cos t=\sin(t+\pi/2)$ atau $-\sin t=\cos(t+\pi/2)$.
+
+Contoh: turunan ke-23 sinus sama dengan turunan ketiga karena $23=4\cdot5+3$, sehingga $-\cos x$.
+
+##### 3.2 Fase, amplitudo, dan frekuensi
+
+Pertimbangkan gelombang
+
+```math
+y(t)=A\sin(\omega t+\phi),
+```
+
+dengan konstanta real $A,\omega,\phi$.
+
+- $A$ adalah faktor amplitudo; amplitudo nonnegatif adalah $|A|$.
+- $\omega$ adalah frekuensi sudut.
+- $\phi$ adalah fase awal.
+- Jika $A\ne0$ dan $\omega\ne0$, periode positif terkecil $T=2\pi/|\omega|$.
+
+Jika $t$ dalam detik, frekuensi biasa $\nu=1/T$ dalam hertz (putaran per detik), dan $|\omega|=2\pi\nu$. Simbol fase dan frekuensi sudut dinyatakan dalam ukuran radian.
+
+Turunan pertama dan kedua:
+
+```math
+y'(t)=A\omega\cos(\omega t+\phi),
+```
+
+```math
+y''(t)=-A\omega^2\sin(\omega t+\phi)
+=-\omega^2y(t).
+```
+
+Dengan demikian
+
+```math
+\boxed{y''+\omega^2y=0.}
+```
+
+Contoh: $y(t)=3\sin(4t-\pi/6)$ meter. Amplitudo $3$ m, frekuensi sudut $4$ rad/s, periode $\pi/2$ s. Kecepatan $12\cos(4t-\pi/6)$ m/s dan percepatan $-48\sin(4t-\pi/6)$ m/s². Pada $t=0$, posisi $-3/2$ dan kecepatan $6\sqrt3$.
+
+Jika $A=0$ atau $\omega=0$, fungsi konstan. Ia memiliki setiap bilangan positif sebagai periode, bukan satu periode positif terkecil.
+
+##### 3.3 Identitas diferensial sebagai karakterisasi
+
+Tidak hanya benar bahwa sinus dan kosinus memenuhi persamaan $y''+y=0$. Mereka juga membentuk seluruh solusi dua kali diferensiabel dari persamaan ini.
+
+Buktikan terlebih dahulu keunikan solusi nol.
+
+Misalkan fungsi $u$ dua kali diferensiabel pada interval yang memuat $0$, dan memenuhi
+
+```math
+u''+u=0,\qquad u(0)=0,\qquad u'(0)=0.
+```
+
+Pertimbangkan besaran
+
+```math
+E(x)=u'(x)^2+u(x)^2.
+```
+
+Turunannya
+
+```math
+E'(x)=2u'(x)u''(x)+2u(x)u'(x)
+=2u'(x)[u''(x)+u(x)]=0.
+```
+
+Teorema nilai rata-rata menunjukkan bahwa $E$ konstan pada interval. Karena $E(0)=0$, kita memperoleh
+
+```math
+u'(x)^2+u(x)^2=0.
+```
+
+Kedua kuadrat nonnegatif, sehingga $u(x)=0$ di seluruh interval.
+
+Sekarang misalkan $y''+y=0$ dan $y(0)=a,\ y'(0)=b$. Bentuk
+
+```math
+v(x)=a\cos x+b\sin x
+```
+
+memenuhi persamaan dan kondisi awal yang sama. Selisih $u=y-v$ memenuhi kasus solusi nol. Maka
+
+```math
+\boxed{y(x)=a\cos x+b\sin x.}
+```
+
+Ini adalah pembuktian keberadaan dan keunikan untuk persamaan khusus tersebut. Kita telah membangun solusi eksplisit dan membuktikan tidak ada solusi lain dengan kondisi awal sama, tanpa mengandalkan teorema persamaan diferensial umum.
+
+Untuk $\omega\ne0$, persamaan $y''+\omega^2y=0$ diselesaikan oleh
+
+```math
+y(t)=a\cos(\omega t)+\frac b\omega\sin(\omega t)
+```
+
+dengan $y(0)=a$ dan $y'(0)=b$. Argumen energi serupa memakai $u'^2+\omega^2u^2$.
+
+Jika $\omega=0$, persamaan menjadi $y''=0$. Teorema nilai rata-rata menyatakan $y'$ konstan, sehingga $y(t)=a+bt$. Jangan mengganti $\omega=0$ langsung ke rumus yang mengandung $b/\omega$.
+
+##### 3.4 Identitas penjumlahan dapat diperoleh kembali dari turunan
+
+Pada bagian 1 kita memakai identitas penjumlahan dari geometri untuk membuktikan turunan. Sekarang, setelah turunan tersedia, kita dapat memeriksa ketertautan lebih dalam antara persamaan diferensial dan identitas itu.
+
+Untuk suatu konstanta $c$, definisikan $F(x)=\sin(x+c)$. Fungsi ini memenuhi
+
+```math
+F''+F=0,\qquad F(0)=\sin c,\qquad F'(0)=\cos c.
+```
+
+Dari karakterisasi solusi,
+
+```math
+F(x)=\sin c\cos x+\cos c\sin x.
+```
+
+Maka
+
+```math
+\sin(x+c)=\sin x\cos c+\cos x\sin c.
+```
+
+Bukti yang sama untuk $\cos(x+c)$ menghasilkan identitas penjumlahan kosinus.
+
+Ini bukan pembuktian awal yang independen dalam urutan kita, karena pembuktian turunan memakai identitas geometri. Ia menjadi jalur alternatif bila turunan sinus dan kosinus terlebih dahulu diperoleh melalui definisi integral atau persamaan diferensial.
+
+##### 3.5 Mengubah kombinasi menjadi satu gelombang
+
+Untuk konstanta $a,b$, bentuk
+
+```math
+a\cos x+b\sin x
+```
+
+dapat ditulis sebagai $R\cos(x-\phi)$ dengan $R=\sqrt{a^2+b^2}$, dan jika $R\gt 0$, pilih fase $\phi$ agar
+
+```math
+\cos\phi=\frac aR,\qquad\sin\phi=\frac bR.
+```
+
+Identitas kosinus selisih memberikan kesamaan tersebut. Jika $a=b=0$, fungsi konstan nol dan fase bebas.
+
+Sebagai contoh,
+
+```math
+3\cos x+4\sin x=5\cos(x-\phi),
+\qquad \cos\phi=3/5,\quad\sin\phi=4/5.
+```
+
+Amplitudo lima, periode $2\pi$. Gradien maksimum bernilai lima dan gradien minimum negatif lima; maksimum nilai fungsi juga lima, tetapi kejadian kedua maksimum tidak harus pada masukan yang sama.
+
+#### 4. Fungsi invers kontinu dan injektif pada interval
+
+##### 4.1 Invers sebagai fungsi yang membalik pasangan
+
+Ingat dari Precalculus: sebuah fungsi $f:I\to\mathbb R$ adalah injektif jika
+
+```math
+x_1\ne x_2\Longrightarrow f(x_1)\ne f(x_2).
+```
+
+Citra $f(I)=\{f(x):x\in I\}$. Jika $f$ injektif, fungsi invers $g:f(I)\to I$ ditentukan dengan
+
+```math
+g(f(x))=x\quad(x\in I),\qquad
+f(g(y))=y\quad(y\in f(I)).
+```
+
+Notasi $g=f^{-1}$ berarti invers fungsional, bukan $1/f$. Misalnya invers $x^3$ adalah $\sqrt[3]x$; resiprokalnya adalah $1/x^3$, fungsi yang sangat berbeda.
+
+Istilah **injektif** berasal dari Latin *iniicere*, memasukkan. Setiap keluaran berasal dari paling banyak satu masukan. **Invers** berasal dari *invertere*, membalik. Secara geometris grafik invers diperoleh dengan menukar pasangan $(x,y)$ menjadi $(y,x)$, yaitu pencerminan terhadap garis $y=x$.
+
+Untuk komposisi dua fungsi injektif dengan domain-kodomain yang cocok,
+
+```math
+(f\circ g)^{-1}=g^{-1}\circ f^{-1}.
+```
+
+Urutannya terbalik. Kita harus membatalkan operasi yang terakhir dilakukan terlebih dahulu.
+
+##### 4.2 Kontinu dan injektif pada interval berarti monoton ketat
+
+**Teorema.** Jika $f$ kontinu dan injektif pada sebuah interval $I$, maka ia naik ketat atau turun ketat.
+
+Bukti dimulai dengan tiga titik $a\lt b\lt c$ dalam $I$. Karena injektif, ketiga nilai berbeda. Kita klaim $f(b)$ pasti berada ketat di antara $f(a)$ dan $f(c)$.
+
+Jika $f(a)\lt f(c)$ tetapi $f(b)\lt f(a)$, maka IVT pada $[b,c]$ memberi titik $t\in(b,c)$ dengan $f(t)=f(a)$, melanggar injektivitas.
+
+Jika $f(b)\gt f(c)$, IVT pada $[a,b]$ memberi titik dengan nilai $f(c)$, juga melanggar injektivitas.
+
+Maka
+
+```math
+f(a)\lt f(b)\lt f(c)
+```
+
+ketika $f(a)\lt f(c)$. Jika urutan endpoint dibalik, terapkan argumen pada $-f$. Dengan demikian, setiap tiga titik terurut memiliki nilai yang urutannya juga konsisten.
+
+Pilih dua titik sembarang $p\lt q$ pada interval. Jika $f(p)\lt f(q)$, maka dengan menyusun titik $p,q$ bersama sembarang $u\lt v$ dalam urutan naik, dan menerapkan sifat tiga titik pada rangkaian yang bertumpang tindih, seluruh urutan nilai harus searah dengan $f(p)\lt f(q)$. Jadi $f(u)\lt f(v)$. Jika $f(p)\gt f(q)$, seluruh arah turun.
+
+Untuk interval yang hanya terdiri atas satu titik, sifat naik/turun ketat berlaku secara vakum; invers satu titik trivial.
+
+Perhatikan pentingnya interval. Fungsi yang kontinu dan injektif pada domain terpecah belum tentu monoton pada seluruh domain.
+
+##### 4.3 Citra interval dan status endpoint
+
+Karena $f$ kontinu, IVT menjamin citra sebuah interval juga interval.
+
+Jika $f$ naik ketat dan $I=[a,b]$, maka
+
+```math
+f(I)=[f(a),f(b)].
+```
+
+Jika turun ketat, citra $[f(b),f(a)]$.
+
+Jika $I=(a,b)$ dan $f$ naik ketat, definisikan
+
+```math
+L=\inf f(I),\qquad U=\sup f(I),
+```
+
+dengan $L,U$ boleh tak berhingga sesuai sifat citra.
+
+Setiap $y$ yang ketat di antara kedua batas dapat dijepit oleh dua nilai fungsi. IVT menjamin ia diambil. Tidak ada nilai endpoint berhingga yang dapat diambil, karena selalu ada titik lebih kiri dan lebih kanan yang memberi nilai lebih kecil dan lebih besar. Jadi $f(I)=(L,U)$.
+
+Jika salah satu endpoint domain termasuk, nilai yang bersesuaian juga termasuk pada citra. Jika interval tidak terbatas, gunakan infimum/supremum atau limit ujung yang sesuai; tidak ada masukan real bernama $\infty$ yang dapat ditambahkan.
+
+Contoh: $f(x)=1/x$ pada $(0,2]$ menurun ketat. Nilai terkecil $1/2$ tercapai di $2$, sedangkan keluaran dapat arbitrer besar dekat nol. Citra $[1/2,\infty)$.
+
+Contoh lain: $f(x)=x/(1+|x|)$ pada $\mathbb R$ naik ketat dan kontinu, dengan citra $(-1,1)$. Invers tidak didefinisikan pada $\pm1$.
+
+##### 4.4 Invers kontinu melalui pengapitan
+
+**Teorema.** Jika $f$ kontinu dan injektif pada sebuah interval $I$, maka $g=f^{-1}$ kontinu pada citra $J=f(I)$.
+
+Bukti untuk $f$ naik ketat. Ambil $y_0=f(x_0)$, dan toleransi $\varepsilon\gt 0$ untuk keluaran invers, yakni untuk $|g(y)-x_0|$.
+
+Bila $x_0$ titik dalam $I$, pilih $p,q\in I$ dengan
+
+```math
+x_0-\varepsilon\lt p\lt x_0\lt q\lt x_0+\varepsilon.
+```
+
+Naik ketat memberikan
+
+```math
+f(p)\lt f(x_0)\lt f(q).
+```
+
+Pilih
+
+```math
+\delta=\min\{y_0-f(p),\,f(q)-y_0\}\gt 0.
+```
+
+Jika $y\in J$ dan $|y-y_0|\lt \delta$, maka $f(p)\lt y\lt f(q)$. Karena invers juga naik ketat (ini langsung dari urutan dari fungsi asal),
+
+```math
+p\lt g(y)\lt q.
+```
+
+Akibatnya $|g(y)-x_0|\lt \varepsilon$. Jadi invers kontinu.
+
+Pada endpoint kiri yang termasuk di $I$, hanya diperlukan pembatas dari kanan; dari kiri, masukan invers yang lebih kecil tidak ada di $J$. Demikian pula pada endpoint kanan. Untuk fungsi turun ketat, urutan pertidaksamaan berbalik atau kita gunakan fungsi $-f$.
+
+Inilah bukti pengapitan invers berdasarkan urutan, bukan berdasarkan tampilan gambar yang dicerminkan.
+
+##### 4.5 Kontracontoh untuk domain bukan interval
+
+Ambil $I=(0,1)\cup\{2\}$ dan fungsi
+
+```math
+f(x)=
+\begin{cases}
+x,&0\lt x\lt 1,\\
+1,&x=2.
+\end{cases}
+```
+
+Fungsi kontinu relatif terhadap $I$, termasuk di titik terisolasi $2$, dan injektif. Citranya $(0,1]$.
+
+Namun inversnya $g(y)=y$ untuk $0\lt y\lt 1$ dan $g(1)=2$. Ketika $y\to1^-$, limit invers adalah satu, bukan dua.
+
+Jadi asumsi interval pada teorema tidak bisa dibuang sembarangan.
+
+#### 5. Turunan fungsi invers: bukti yang tidak melingkar
+
+##### 5.1 Rumus dan syaratnya
+
+**Teorema turunan invers.** Misalkan $f$ kontinu dan injektif pada interval $I$, $a$ titik dalam $I$, dan $f$ diferensiabel di $a$ dengan $f'(a)\ne0$. Tuliskan $b=f(a)$ dan $g=f^{-1}$.
+
+Maka $g$ diferensiabel di $b$ dan
+
+```math
+\boxed{g'(b)=\frac1{f'(a)}
+=\frac1{f'(g(b))}.}
+```
+
+Jika endpoint yang termasuk diperiksa, rumus berlaku pada turunan satu sisi yang bersesuaian asalkan turunan $f$ berhingga tidak nol pada sisi itu. Bila $f$ turun, sisi domain fungsi dan sisi domain invers bertukar.
+
+##### 5.2 Bukti langsung
+
+Karena $g$ kontinu, bila $h\to0$ dengan $b+h$ dalam domain invers, bilangan
+
+```math
+k=g(b+h)-g(b)
+```
+
+menuju nol. Jika $h\ne0$, injektivitas memastikan $k\ne0$.
+
+Kita mempunyai
+
+```math
+g(b+h)=a+k,
+\qquad f(a+k)=b+h.
+```
+
+Maka $h=f(a+k)-f(a)$. Hasil bagi selisih invers menjadi
+
+```math
+\begin{aligned}
+\frac{g(b+h)-g(b)}h
+&=\frac{k}{f(a+k)-f(a)}\\
+&=\frac1{\dfrac{f(a+k)-f(a)}{k}}.
+\end{aligned}
+```
+
+Ketika $h\to0$, $k\to0$. Penyebut dalam bentuk resiprokal menuju $f'(a)\ne0$. Hukum limit resiprokal menghasilkan
+
+```math
+\lim_{h\to0}\frac{g(b+h)-g(b)}h=\frac1{f'(a)}.
+```
+
+Jadi turunan invers ada dan memenuhi rumus.
+
+Mengapa tidak mulai dengan mendiferensiasi $f(g(y))=y$? Jika kita melakukan itu, aturan rantai mengandaikan bahwa $g$ sudah diferensiabel. Padahal yang hendak kita buktikan justru diferensiabilitas $g$. Setelah teorema di atas dibuktikan, identitas rantai
+
+```math
+f'(g(y))g'(y)=1
+```
+
+dapat digunakan sebagai pemeriksaan atau untuk menghitung turunannya.
+
+##### 5.3 Jika turunan fungsi asal nol
+
+Jika $f'(a)=0$, fungsi invers tidak mungkin memiliki turunan real berhingga di $b=f(a)$ (dengan hipotesis kontinuitas dan injektivitas yang sama).
+
+Dari hasil bagi langsung, rasio invers adalah resiprokal dari rasio $f$. Rasio $f$ menuju nol dan tidak bernilai nol ketika $k\ne0$ karena $f$ injektif. Maka nilai mutlak resiprokalnya meningkat tanpa batas. Tidak mungkin ada turunan berhingga.
+
+Contoh paling sederhana adalah $f(x)=x^3$ pada $\mathbb R$. Turunan di nol adalah nol. Invers $g(y)=\sqrt[3]y$ memiliki gradien sekan yang menuju $+\infty$ di nol, seperti telah dihitung sebelumnya.
+
+Sebaliknya, jika rumus turunan fungsi asal tidak ada di suatu titik, kita tidak bisa langsung menyimpulkan bahwa invers juga tidak dapat diturunkan di sana. Contoh $f(x)=\sqrt[3]x$ tidak mempunyai turunan berhingga di nol, tetapi inversnya $x^3$ diferensiabel dengan turunan nol.
+
+##### 5.4 Menghitung tanpa rumus eksplisit invers
+
+Misalkan
+
+```math
+f(x)=x^5+2x+1.
+```
+
+Fungsi ini kontinu dan naik ketat pada seluruh $\mathbb R$ karena
+
+```math
+f'(x)=5x^4+2\gt 0.
+```
+
+Suku utama memastikan citranya $\mathbb R$. Maka invers ada dan kontinu.
+
+Untuk mencari $g'(4)$, kita tidak perlu menyelesaikan persamaan derajat lima secara umum. Cukup perhatikan $f(1)=4$.
+
+```math
+g'(4)=\frac1{f'(1)}
+=\frac1{5+2}=\frac17.
+```
+
+Untuk keluaran umum $y$, kita dapat menulis
+
+```math
+g'(y)=\frac1{5g(y)^4+2}.
+```
+
+Ekspresi tersebut lengkap sebagai turunan dalam bentuk fungsi invers, walaupun $g(y)$ belum dinyatakan lewat rumus akar elementer.
+
+##### 5.5 Contoh pecahan linear dan cabangnya
+
+Misalkan
+
+```math
+f(x)=\frac{2x+1}{x-3},
+\qquad x\ne3.
+```
+
+Karena determinan koefisien $2(-3)-1=-7\ne0$, persamaan $y=f(x)$ dapat dipecahkan untuk $x$:
+
+```math
+y(x-3)=2x+1
+\quad\Longrightarrow\quad
+x=\frac{3y+1}{y-2}.
+```
+
+Jadi $g(y)=(3y+1)/(y-2)$ dengan $y\ne2$.
+
+Walaupun domain asal bukan interval tunggal, kita dapat menerapkan teorema pada masing-masing komponennya. Turunan fungsi asal $-7/(x-3)^2$, tidak pernah nol pada komponennya.
+
+Turunan eksplisit invers
+
+```math
+g'(y)=-\frac7{(y-2)^2}
+```
+
+cocok dengan $1/f'(g(y))$ sebab $g(y)-3=7/(y-2)$.
+
+Perhatikan bahwa nilai yang dikeluarkan dari domain invers ($y=2$) berbeda dari titik yang dikeluarkan dari domain asal ($x=3$).
+
+#### 6. Turunan pangkat rasional dan akar melalui invers
+
+##### 6.1 Akar sebagai invers fungsi pangkat
+
+Untuk bilangan bulat $n\ge2$:
+
+- bila $n$ genap, fungsi $p(x)=x^n$ harus dibatasi pada $[0,\infty)$ untuk mendapat akar nonnegatif sebagai invers;
+- bila $n$ ganjil, fungsi $p(x)=x^n$ naik ketat pada seluruh $\mathbb R$ dan inversnya $y^{1/n}$ untuk semua real.
+
+Pada titik $a\ne0$, $p'(a)=na^{n-1}\ne0$. Teorema turunan invers memberikan
+
+```math
+\frac{d}{dy}y^{1/n}
+=\frac1{n(y^{1/n})^{n-1}}
+=\frac1n y^{1/n-1},
+```
+
+untuk $y\gt 0$, dan juga $y\lt 0$ jika $n$ ganjil.
+
+Contoh untuk $f(x)=\sqrt[5]{x}$ pada $x=-32$: akar kelima $-2$, sehingga
+
+```math
+f'(-32)=\frac1{5(-2)^4}=\frac1{80}.
+```
+
+Kita telah menghitung turunan akar dari identitas beda pangkat pada bab sebelumnya. Teorema ini menyediakan cara kedua yang lebih umum.
+
+##### 6.2 Pangkat rasional, pecahan dalam bentuk sederhana
+
+Tuliskan $r=p/q$ dengan $p$ integer dan $q\gt 0$ integer, dan pecahan disederhanakan.
+
+Untuk $x\gt 0$, definisikan
+
+```math
+x^{p/q}=(x^{1/q})^p.
+```
+
+Karena turunan akar dan aturan pangkat integer diketahui, aturan rantai memberikan
+
+```math
+\begin{aligned}
+\frac{d}{dx}x^{p/q}
+&=p(x^{1/q})^{p-1}\,
+\frac1q x^{1/q-1}\\
+&=\frac pq x^{p/q-1}.
+\end{aligned}
+```
+
+Bagi $q$ ganjil, rumus juga berlaku di $x\lt 0$ karena akar ganjil real tersedia dan turunan akar pada titik itu berhingga. Eksponen $p\lt 0$ menambahkan syarat bahwa basis tidak nol.
+
+Untuk $q$ genap (pecahan sudah disederhanakan), basis negatif tidak diperbolehkan dalam sistem bilangan real. Untuk $p\gt 0$, nol diperbolehkan sebagai nilai fungsi; untuk $p\lt 0$, nol tidak diperbolehkan.
+
+Mengapa perlu menyederhanakan pecahan? Karena $2/6=1/3$. Jika kita membaca $(-8)^{2/6}$ dengan sembarangan sebagai akar keenam dari $(-8)^2$, hasilnya $2$, sementara definisi berpangkat $1/3$ memberi $-2$. Kita memilih definisi konsisten berdasarkan pecahan sederhana dan akar real yang tepat.
+
+##### 6.3 Apa yang terjadi di nol?
+
+Misalkan $r=p/q\gt 0$. Nilai $f(0)=0$. Rasio perubahan di nol adalah $h^r/h$ pada sisi domain yang tersedia.
+
+- Bila $r\gt 1$, nilai mutlak rasio adalah $|h|^{r-1}\to0$. Turunan berhingga nol dari sisi yang tersedia, dan dua sisi jika domain mencakup keduanya.
+- Bila $r=1$, rasio satu.
+- Bila $0\lt r\lt 1$, nilai mutlak rasio menuju tak berhingga. Tidak ada turunan real berhingga.
+- Bila $r\lt 0$, fungsi tidak didefinisikan di nol.
+
+Untuk eksponen nol, gunakan fungsi konstan satu dengan konvensi yang telah dinyatakan bila domain mencakup nol; turunannya nol. Jangan menyubstitusikan nol ke bentuk $0\cdot x^{-1}$.
+
+Jika eksponen bukan rasional, definisi pada basis positif akan dibangun melalui eksponensial dan logaritma:
+
+```math
+x^r=\exp(r\ln x).
+```
+
+Definisi itu dan pembuktian turunannya merupakan materi lanjutan. Memperluas definisi basis negatif ke semua eksponen real tidak sah secara otomatis.
+
+##### 6.4 Contoh campuran dan domain
+
+Untuk
+
+```math
+F(x)=\frac1{\sqrt[3]{x-2}},
+```
+
+domain real adalah $\mathbb R\setminus\{2\}$. Dengan aturan pangkat rasional dan rantai,
+
+```math
+F'(x)=-\frac13(x-2)^{-4/3}.
+```
+
+Untuk
+
+```math
+G(x)=\sqrt{x^2+4},
+```
+
+masukan akar selalu positif. Turunannya $x/\sqrt{x^2+4}$ pada seluruh $\mathbb R$.
+
+Untuk
+
+```math
+H(x)=\sqrt{x^2-4},
+```
+
+domain adalah $(-\infty,-2]\cup[2,\infty)$. Turunannya $x/\sqrt{x^2-4}$ hanya pada $|x|\gt 2$. Pada $x=2$, hasil bagi kanan membesar tanpa batas; pada $x=-2$, hasil bagi kiri juga tidak memiliki limit berhingga.
+
+Perbedaan domain fungsi dan domain turunan merupakan konsekuensi nyata dari definisi, bukan sekadar formalitas.
+
+#### 7. Turunan invers trigonometri dan syarat cabang
+
+##### 7.1 Cabang utama
+
+Sinus tidak injektif pada seluruh garis real. Untuk mendefinisikan invers, kita memilih cabang utama. Begitu pula kosinus dan tangen.
+
+| Fungsi invers | Cabang fungsi asal (sudut) | Domain fungsi invers |
+|---|---|---|
+| $\arcsin$ | $[-\pi/2,\pi/2]$ | $[-1,1]$ |
+| $\arccos$ | $[0,\pi]$ | $[-1,1]$ |
+| $\arctan$ | $(-\pi/2,\pi/2)$ | $\mathbb R$ |
+
+Awalan **arc-** mengingatkan bahwa keluaran adalah sudut yang menentukan busur pada lingkaran satuan. Nilai $\arcsin x$ adalah sudut utama yang sinusnya $x$, bukan nilai $1/\sin x$.
+
+Pada cabang utama, fungsi asal kontinu dan monoton ketat. Jadi inversnya kontinu berkat teorema sebelumnya. Turunan dapat ditentukan di titik tempat turunan fungsi asal tidak nol.
+
+##### 7.2 Arcsin
+
+Tuliskan $y=\arcsin x$, berarti $x=\sin y$, dengan $-\pi/2\le y\le\pi/2$.
+
+Untuk $-1\lt x\lt 1$, sudut $y$ berada ketat di dalam cabang, sehingga $\cos y\gt 0$. Teorema turunan invers memberikan
+
+```math
+\frac{dy}{dx}=\frac1{\cos y}.
+```
+
+Dari $\sin^2y+\cos^2y=1$,
+
+```math
+\cos y=\sqrt{1-\sin^2y}=\sqrt{1-x^2}.
+```
+
+Akar positif dipilih karena kita tahu sudutnya berada dalam cabang utama. Maka
+
+```math
+\boxed{(\arcsin x)'=\frac1{\sqrt{1-x^2}}},
+\qquad -1\lt x\lt 1.
+```
+
+Di $x=\pm1$, fungsi arcsin terdefinisi tetapi tidak memiliki turunan satu sisi berhingga. Fungsi asal sinus memiliki turunan nol di endpoint sudut $\pm\pi/2$, dan hasil bagi invers menjadi resiprokal dari hasil bagi yang menuju nol.
+
+##### 7.3 Arccos
+
+Tuliskan $y=\arccos x$, berarti $x=\cos y$, $0\le y\le\pi$.
+
+Untuk $-1\lt x\lt 1$, $0\lt y\lt \pi$ dan $\sin y\gt 0$. Turunan kosinus di $y$ adalah $-\sin y$, sehingga
+
+```math
+\boxed{(\arccos x)'=-\frac1{\sqrt{1-x^2}}},
+\qquad -1\lt x\lt 1.
+```
+
+Tanda negatif cocok dengan fungsi arccos yang turun ketat.
+
+Sama seperti arcsin, fungsi terdefinisi di kedua endpoint, tetapi tidak memiliki turunan berhingga dari sisi domain.
+
+##### 7.4 Arctan
+
+Tuliskan $y=\arctan x$, berarti $x=\tan y$, dengan $-\pi/2\lt y\lt \pi/2$.
+
+Karena turunan tangen $\sec^2 y=1+\tan^2y$,
+
+```math
+\boxed{(\arctan x)'=\frac1{1+x^2}}
+\qquad(x\in\mathbb R).
+```
+
+Tidak ada penyebut nol. Turunannya berhingga positif di setiap bilangan real.
+
+Arctan sendiri terbatas antara $-\pi/2$ dan $\pi/2$ tetapi tetap injektif. Tidak ada kontradiksi: fungsi yang mengambil nilai dalam interval terbatas dapat tetap mengambil tak berhingga banyak nilai berbeda.
+
+##### 7.5 Arccot, arcsec, dan arccsc
+
+Konvensi untuk ketiga fungsi ini tidak selalu sama antar buku, jadi kita tetapkan cabang secara eksplisit.
+
+**Arccot.** Pilih invers kotangen pada $(0,\pi)$, sehingga domain arccot seluruh $\mathbb R$ dan hasilnya $(0,\pi)$. Karena turunan kotangen $-\csc^2y=-(1+\cot^2y)$,
+
+```math
+(\operatorname{arccot}x)'=-\frac1{1+x^2}.
+```
+
+Dengan konvensi ini, $\operatorname{arccot}x=\pi/2-\arctan x$.
+
+**Arcsec.** Pilih invers sekan pada $[0,\pi]\setminus\{\pi/2\}$. Domain inversnya $(-\infty,-1]\cup[1,\infty)$. Untuk $|x|\gt 1$, jika $y=\operatorname{arcsec}x$, maka $\sec y=x$ dan $\tan^2y=x^2-1$.
+
+Pada cabang utama tersebut, $\sec y$ dan $\tan y$ memiliki tanda yang sama. Maka
+
+```math
+\sec y\tan y=|x|\sqrt{x^2-1}.
+```
+
+Jadi
+
+```math
+(\operatorname{arcsec}x)'=
+\frac1{|x|\sqrt{x^2-1}}.
+```
+
+**Arccsc.** Pilih invers kosekan pada $[-\pi/2,0)\cup(0,\pi/2]$. Domain inversnya $(-\infty,-1]\cup[1,\infty)$. Pada bagian dalam cabang, $\csc y$ dan $\cot y$ mempunyai tanda sama; maka turunan fungsi asal $-\csc y\cot y=-|x|\sqrt{x^2-1}$.
+
+```math
+(\operatorname{arccsc}x)'=
+-\frac1{|x|\sqrt{x^2-1}}.
+```
+
+Kedua rumus terakhir tidak berlaku di $x=\pm1$ sebagai turunan berhingga. Untuk membuktikan kontinuitas dan turunan invers pada domain terpecah ini, kita menggunakan masing-masing cabang interval, bukan menerapkan teorema interval langsung kepada domain yang terpisah.
+
+##### 7.6 Cabang lain dapat membalik tanda turunan
+
+Misalkan kita ingin membalik fungsi sinus pada interval naik $[2k\pi-\pi/2,2k\pi+\pi/2]$. Inversnya
+
+```math
+g(x)=2k\pi+\arcsin x.
+```
+
+Turunannya sama dengan fungsi arcsin utama pada $-1\lt x\lt 1$.
+
+Sebaliknya, pada interval turun $[\pi/2+2k\pi,3\pi/2+2k\pi]$, inversnya
+
+```math
+h(x)=\pi+2k\pi-\arcsin x,
+```
+
+dan turunannya $-1/\sqrt{1-x^2}$.
+
+Jadi sekadar mengetahui $y$ adalah "sudut dengan sinus $x$" tidak cukup untuk menentukan turunan. Kita harus tahu cabang yang dipilih.
+
+Panjang maksimum interval tempat sinus bisa injektif ialah $\pi$. Karena sinus naik atau turun dari satu ekstrem ke ekstrem bertetangga selama jarak $\pi$, interval tersebut memang bisa dipilih. Jika interval memiliki panjang lebih besar dari $\pi$, salah satu ekstrem berada di interior. Titik-titik di kiri dan kanan ekstrem yang berjarak sama memberikan nilai sinus sama. Maka injektivitas gagal.
+
+Argumen ini juga menunjukkan mengapa endpoint ekstrem boleh disertakan untuk keberadaan invers, walaupun turunan invers di endpoint tersebut tidak berhingga.
+
+##### 7.7 Perbedaan komposisi kiri dan kanan
+
+Kita selalu mempunyai
+
+```math
+\sin(\arcsin x)=x,\qquad -1\le x\le1.
+```
+
+Namun $\arcsin(\sin x)=x$ hanya jika $x$ berada pada cabang utama $[-\pi/2,\pi/2]$. Sebagai contoh,
+
+```math
+\arcsin(\sin(5\pi/6))=\arcsin(1/2)=\pi/6.
+```
+
+Untuk $0\le x\le\pi$,
+
+```math
+\arcsin(\cos x)=\frac\pi2-x,
+```
+
+karena $\pi/2-x$ berada di cabang utama arcsin. Untuk $-\pi/2\le x\le\pi/2$,
+
+```math
+\arccos(\sin x)=\frac\pi2-x.
+```
+
+Di luar interval tersebut, ekspresi harus disesuaikan agar hasil tetap berada pada citra cabang utama.
+
+Sebagai contoh lebih lanjut, kita dapat menulis
+
+```math
+\sin(\arctan x)=\frac{x}{\sqrt{1+x^2}},
+\qquad
+\cos(\arctan x)=\frac1{\sqrt{1+x^2}}.
+```
+
+Buktinya: jika $y=\arctan x$, $\tan y=x$, dan $\cos y\gt 0$. Dari $\sec^2y=1+x^2$ kita mendapatkan kosinus positifnya, lalu sinus adalah $x\cos y$.
+
+##### 7.8 Identitas penjumlahan invers dan batasnya
+
+Dari identitas tangen,
+
+```math
+\tan(u+v)=\frac{\tan u+\tan v}{1-\tan u\tan v}
+```
+
+asalkan tangen yang terlibat terdefinisi dan penyebut tidak nol.
+
+Dengan $u=\arctan x$, $v=\arctan y$, jika $xy\lt 1$, maka
+
+```math
+\arctan x+\arctan y
+=\arctan\left(\frac{x+y}{1-xy}\right).
+```
+
+Alasannya, $\cos(u+v)=\cos u\cos v(1-xy)\gt 0$. Karena $u+v\in(-\pi,\pi)$, nilai ini berada dalam $(-\pi/2,\pi/2)$ ketika kosinus positif.
+
+Bila $xy=1$, jumlah sudut adalah $\pi/2$ atau $-\pi/2$ menurut tanda $x,y$; penyebut pecahan nol sehingga identitas pecahan tidak dipakai.
+
+Bila $xy\gt 1$, kedua bilangan bertanda sama dan jumlah sudut berada di luar cabang utama. Jika $x,y\gt 0$, kita perlu menambahkan $\pi$ pada nilai arctan dari pecahan. Jika keduanya negatif, kurangi $\pi$.
+
+Untuk arcsin, identitas penjumlahan sinus menghasilkan
+
+```math
+\sin(u+v)=x\sqrt{1-y^2}+y\sqrt{1-x^2},
+\qquad
+u=\arcsin x,\quad v=\arcsin y.
+```
+
+Maka $\arcsin$ dari ruas kanan sama dengan $u+v$ **jika** $u+v\in[-\pi/2,\pi/2]$. Tanpa syarat ini, operasi mengambil arcsin hanya memberikan sudut utama dengan sinus yang sama, bukan otomatis jumlah sudut semula.
+
+##### 7.9 Contoh campuran dan titik yang memerlukan perhatian
+
+Untuk
+
+```math
+F(x)=\arctan(\sqrt x),
+```
+
+domain $[0,\infty)$. Pada $x\gt 0$, aturan rantai memberi
+
+```math
+F'(x)=\frac1{2\sqrt x(1+x)}.
+```
+
+Di $x=0$, rumus tidak boleh dipakai. Dari $\arctan z/z\to1$ ketika $z\to0$ (karena turunan arctan di nol adalah satu),
+
+```math
+\frac{\arctan\sqrt h}{h}
+=\frac{\arctan\sqrt h}{\sqrt h}\frac1{\sqrt h}
+\to+\infty
+\quad(h\to0^+).
+```
+
+Jadi turunan kanan berhingga tidak ada.
+
+Untuk
+
+```math
+G(x)=\arcsin\left(\frac1{\sqrt{1+x^2}}\right),
+```
+
+seluruh real berada pada domain fungsi. Ketika $x\ne0$, aturan rantai memberi
+
+```math
+G'(x)
+=\frac{-x}{(1+x^2)^{3/2}}
+\frac1{\sqrt{1-\frac1{1+x^2}}}
+=-\frac{x}{|x|(1+x^2)}.
+```
+
+Mengapa muncul $|x|$? Karena $\sqrt{x^2}=|x|$. Ini bukan $x$ pada seluruh real.
+
+Pada $x=0$, aturan rantai dengan turunan arcsin tidak dapat digunakan. Namun dengan identitas cabang,
+
+```math
+G(x)=\frac\pi2-\arctan|x|.
+```
+
+Rasio selisih di nol menuju $-1$ dari kanan dan $1$ dari kiri. Jadi fungsi tidak diferensiabel di nol.
+
+Sebaliknya, menggabungkan fungsi luar yang tidak diferensiabel dengan fungsi dalam yang sangat datar dapat menghasilkan komposisi diferensiabel. Contoh $\arcsin(1-x^4)$ dekat nol. Untuk membuktikan turunan di nol tanpa aturan rantai, tulis $u=\pi/2-\arcsin(1-x^4)$, sehingga $u\to0^+$ dan $\cos u=1-x^4$. Karena $(1-\cos u)/u^2\to1/2$,
+
+```math
+\frac{x^4}{u^2}\to\frac12
+\quad\Longrightarrow\quad
+\frac{u}{|x|}\to0.
+```
+
+Penjelasan langkah terakhir: $u^2/x^4\to2$, sehingga $u/|x|^2\to\sqrt2$ dan kalikan dengan $|x|\to0$. Dengan demikian hasil bagi selisih $-u/x$ menuju nol. Komposisi mempunyai turunan nol di titik itu.
+
+Ini memperlihatkan bahwa jika syarat aturan rantai tidak berlaku, kita tidak boleh langsung menyatakan komposisi tidak diferensiabel. Yang hilang adalah jaminan rumus, bukan otomatis keberadaan turunan.
+
+#### 8. Latihan bertahap
+
+##### A. Limit dan turunan trig
+
+1. Dari $\sin h\lt h\lt \tan h$ bagi $0\lt h\lt \pi/2$, turunkan pengapitan untuk $\sin h/h$ dan jelaskan pendekatan dari kiri.
+2. Hitung $\lim_{h\to0}\sin(5h)/h$.
+3. Hitung $\lim_{h\to0}(1-\cos(3h))/h^2$.
+4. Buktikan turunan sinus dari identitas selisih dua sinus.
+5. Buktikan turunan kosinus dari identitas penjumlahan.
+6. Hitung turunan $f(x)=\sin(\pi x/180)$ pada $x=60$.
+7. Hitung turunan $g(x)=\cos(\pi x/180)$ pada $x=30$.
+8. Hitung $\lim_{x\to\infty}x\sin(4/x)$.
+9. Buktikan $\lim_{x\to0}\sin(\pi x/180)/x=\pi/180$.
+10. Jelaskan mengapa aturan l'Hôpital belum boleh dipakai untuk membuktikan limit dasar $\sin h/h$ dalam jalur pembuktian kita.
+
+##### B. Empat fungsi trig lainnya dan rantai
+
+11. Buktikan turunan tangen dari aturan hasil bagi.
+12. Buktikan turunan kotangen dan nyatakan domainnya.
+13. Buktikan turunan sekan dan kosekan.
+14. Hitung turunan $f(x)=\tan(3x-2)$ dan domainnya.
+15. Hitung turunan $g(x)=\sec^2(2x)$ dan domainnya.
+16. Hitung turunan $h(x)=\cot(x^2+1)$ dan nyatakan titik yang perlu dikeluarkan.
+17. Hitung turunan $f(x)=\sin^3(2x)$.
+18. Hitung turunan $g(x)=\cos(2x)^3$ (pangkat tiga di luar kosinus); bandingkan dengan $\cos(8x^3)$.
+19. Hitung turunan $y=\sqrt{2+\tan^2x}$ dengan domain.
+20. Untuk $x\in(-\pi/2,\pi/2)$, buktikan tangen naik ketat menggunakan turunannya dan MVT.
+
+##### C. Gelombang dan persamaan harmonik
+
+21. Hitung turunan ke-29 sinus dan turunan ke-14 kosinus.
+22. Hitung $y',y''$ untuk $y(t)=4\cos(3t+\pi/3)$. Tentukan amplitudo, periode dan frekuensi biasa.
+23. Untuk $y(t)=2\sin(2\pi t)$ meter, hitung posisi, kecepatan dan percepatan pada $t=1/4$ detik.
+24. Tunjukkan bahwa $y=3\cos(5t)-2\sin(5t)$ memenuhi $y''+25y=0$.
+25. Buktikan bahwa jika $u''+9u=0$ dan $u(0)=u'(0)=0$, maka $u=0$ pada interval domain.
+26. Selesaikan $y''+4y=0$ dengan $y(0)=5$, $y'(0)=-6$.
+27. Selesaikan $y''=0$ dengan $y(0)=2$, $y'(0)=-1$.
+28. Nyatakan $5\cos x+12\sin x$ sebagai $R\cos(x-\phi)$ dengan syarat fase yang tepat.
+29. Gunakan karakterisasi persamaan $y''+y=0$ untuk memperoleh identitas $\cos(x+c)$.
+30. Untuk $y(t)=7\sin(0\cdot t+\phi)$, jelaskan status periode terkecil dan turunannya.
+
+##### D. Kontinuitas dan turunan invers
+
+31. Buktikan bahwa invers $f(x)=x^3+1$ pada seluruh real ada dan tentukan rumusnya.
+32. Tentukan citra dan domain invers $f(x)=x^2$ pada $[-3,0]$; tuliskan inversnya.
+33. Tentukan citra $f(x)=1/(x-1)$ pada $(1,4]$ dan monotoni invers.
+34. Buat contoh fungsi kontinu dan injektif pada domain bukan interval tetapi invers tidak kontinu.
+35. Buktikan bahwa untuk fungsi kontinu injektif pada interval, nilai fungsi di antara tiga titik terurut berada di antara nilai fungsi kedua endpoint.
+36. Jelaskan pilihan $\delta$ dalam bukti kontinuitas invers untuk fungsi naik ketat di titik dalam.
+37. Jika $f(x)=x^3+4x$ dan $g=f^{-1}$, cari $g'(5)$ tanpa mencari rumus aljabar invers.
+38. Untuk $f(x)=3x-7$, temukan turunan invers melalui rumus langsung dan melalui teorema.
+39. Buktikan bahwa invers $f(x)=x^5$ tidak memiliki turunan berhingga di nol.
+40. Tentukan turunan invers $f(x)=x^2$ pada cabang $[0,\infty)$, termasuk status endpoint.
+41. Tentukan invers $f(x)=(4x+3)/(x-2)$ dan turunan invers pada domain.
+42. Jelaskan mengapa mendiferensiasi $f(g(y))=y$ saja bukan bukti keberadaan turunan $g$.
+
+##### E. Pangkat rasional
+
+43. Hitung turunan $x^{1/7}$ di $x=-128$.
+44. Hitung turunan $x^{5/3}$ di $x=-8$.
+45. Hitung turunan $x^{-2/5}$ di $x=-32$.
+46. Tentukan domain fungsi dan domain turunan $\sqrt[4]{x-3}$.
+47. Apakah fungsi $x^{7/3}$ diferensiabel di nol? Buktikan dari definisi.
+48. Apakah fungsi $x^{2/3}$ diferensiabel di nol? Periksa kedua sisi.
+49. Jelaskan mengapa $(-27)^{2/6}$ harus dibaca sesuai definisi pecahan sederhana, dan hitung nilainya.
+50. Hitung turunan $f(x)=(x^2+1)^{-3/2}$.
+
+##### F. Invers trigonometri dan komposisi
+
+51. Hitung $\frac{d}{dx}\arcsin(2x)$ dan domain turunan.
+52. Hitung $\frac{d}{dx}\arccos(x^2)$ pada domain tempat rumus rantai sah; jelaskan endpoint.
+53. Hitung turunan $\arctan(3x^2+2)$.
+54. Hitung turunan arcsec dan arccsc di $x=-2$ dengan cabang utama yang dipakai bab ini.
+55. Tentukan $\arcsin(\sin(7\pi/6))$ dan $\arccos(\cos(5\pi/3))$.
+56. Tentukan $\sin(\arctan(-3))$ dan $\cos(\arctan(-3))$.
+57. Tentukan $\arctan 2+\arctan 3$ dalam bentuk arctan dari bilangan rasional dengan koreksi cabang.
+58. Tentukan $\arcsin(1/2)+\arcsin(\sqrt3/2)$ dan periksa apakah identitas penjumlahan dari bagian 7.8 sah.
+59. Hitung turunan $f(x)=\arctan(\arcsin x)$ dan domain.
+60. Hitung turunan $f(x)=\arcsin(1/\sqrt{1+x^2})$ untuk $x\ne0$ dan buktikan status turunan di nol.
+
+#### 9. Pembahasan latihan
+
+1. Dari $\sin h\lt h$, rasio kurang dari satu. Dari $h\lt \tan h=\sin h/\cos h$, rasio lebih besar dari $\cos h$. Karena $\cos h\to1$, limit kanan satu. Fungsi rasio genap, sehingga limit kiri sama.
+2. $\sin(5h)/h=5[\sin(5h)/(5h)]\to5$.
+3. $(1-\cos3h)/h^2=9[(1-\cos3h)/(3h)^2]\to9/2$.
+4. Hasil bagi $2\cos(x+h/2)\sin(h/2)/h=\cos(x+h/2)[\sin(h/2)/(h/2)]$. Limitnya $\cos x$.
+5. Hasil bagi $\cos x(\cos h-1)/h-\sin x\sin h/h$. Limit $-\sin x$.
+6. Turunan $(\pi/180)\cos(\pi x/180)$; di $60$ nilainya $\pi/360$.
+7. Turunan $-(\pi/180)\sin(\pi x/180)$; di $30$ nilainya $-\pi/360$.
+8. Tulis $x\sin(4/x)=4[\sin(4/x)/(4/x)]\to4$.
+9. Substitusi $u=\pi x/180$. Rasio menjadi $(\pi/180)(\sin u/u)\to\pi/180$.
+10. Aturan l'Hôpital memerlukan turunan pembilang, yaitu turunan sinus, yang sedang hendak dibuktikan dengan limit ini. Memakainya akan mengasumsikan hasil yang hendak dibuktikan.
+11. Aturan hasil bagi memberikan $(\cos^2x+\sin^2x)/\cos^2x=\sec^2x$, pada $\cos x\ne0$.
+12. Pembilang turunan $-\sin^2x-\cos^2x=-1$, penyebut $\sin^2x$. Hasil $-\csc^2x$, dengan $x\ne k\pi$.
+13. $(1/\cos x)'=\sin x/\cos^2x=\sec x\tan x$ dan $(1/\sin x)'=-\cos x/\sin^2x=-\csc x\cot x$, masing-masing pada domain asal.
+14. $3\sec^2(3x-2)$; domain $3x-2\ne\pi/2+k\pi$, atau $x\ne(2+\pi/2+k\pi)/3$.
+15. $4\sec^2(2x)\tan(2x)$; domain $2x\ne\pi/2+k\pi$.
+16. $-2x\csc^2(x^2+1)$; keluarkan titik yang memenuhi $x^2+1=k\pi$, yakni $x=\pm\sqrt{k\pi-1}$ bagi integer $k\ge1$.
+17. $6\sin^2(2x)\cos(2x)$.
+18. $-6\cos^2(2x)\sin(2x)$. Fungsi pembanding $\cos(8x^3)$ memiliki turunan $-24x^2\sin(8x^3)$.
+19. $\tan x\sec^2x/\sqrt{2+\tan^2x}$; domain $x\ne\pi/2+k\pi$.
+20. Pada interval tersebut, $\sec^2x\gt 0$. MVT untuk sembarang $u\lt v$ dalam interval memberi $\tan v-\tan u=\sec^2(c)(v-u)\gt 0$.
+21. $29\equiv1\pmod4$, turunan sinus $\cos x$. $14\equiv2\pmod4$, turunan kosinus $-\cos x$.
+22. $y'=-12\sin(3t+\pi/3)$, $y''=-36\cos(3t+\pi/3)$. Amplitudo empat, periode $2\pi/3$, frekuensi $3/(2\pi)$.
+23. Posisi $2\sin(\pi/2)=2$ m. Kecepatan $4\pi\cos(\pi/2)=0$. Percepatan $-8\pi^2\sin(\pi/2)=-8\pi^2$ m/s².
+24. Diferensiasi dua kali memberi $y''=-75\cos(5t)+50\sin(5t)=-25y$, sehingga identitas berlaku.
+25. $E=u'^2+9u^2$ memiliki turunan $2u'(u''+9u)=0$. Karena $E(0)=0$ dan interval terhubung, MVT memberi $E=0$. Kedua kuadrat nonnegatif sehingga $u=0$.
+26. $\omega=2$. Solusi $5\cos(2t)-3\sin(2t)$. Nilai awal lima, turunan awal $-6$, dan turunan kedua $-4$ kali fungsi. Keunikan dari argumen energi.
+27. $y''=0$ memaksa $y'$ konstan dengan nilai $-1$. Maka $y=2-t$.
+28. $R=\sqrt{25+144}=13$. Pilih $\phi$ sehingga $\cos\phi=5/13,\sin\phi=12/13$, misalnya sudut di kuadran pertama. Identitas kosinus memberi hasil.
+29. $F(x)=\cos(x+c)$ memenuhi $F''+F=0$ serta $F(0)=\cos c$, $F'(0)=-\sin c$. Karakterisasi memberi $\cos x\cos c-\sin x\sin c$.
+30. Fungsi konstan $7\sin\phi$. Turunan nol. Semua bilangan positif merupakan periode, sehingga periode positif terkecil tidak ada.
+31. $x^3+1$ kontinu naik ketat dan mengambil seluruh real; invers $g(y)=\sqrt[3]{y-1}$.
+32. $x^2$ turun ketat pada $[-3,0]$, citra $[0,9]$. Invers $-\sqrt y$ pada $[0,9]$.
+33. Fungsi menurun ketat. Ketika $x\to1^+$, nilai menuju $+\infty$, sedangkan $f(4)=1/3$. Citra dan domain invers $[1/3,\infty)$; invers menurun.
+34. Gunakan $f(x)=x$ pada $(-1,0)$ dan $f(1)=0$ pada domain $(-1,0)\cup\{1\}$. Fungsi injektif dan kontinu relatif, tetapi invers di nol bernilai satu, sedangkan limit dari kiri nol.
+35. Misalkan $a\lt b\lt c$ dan $f(a)\lt f(c)$. Jika $f(b)\lt f(a)$, IVT pada $[b,c]$ memberi prapeta tambahan dari $f(a)$. Jika $f(b)\gt f(c)$, IVT pada $[a,b]$ memberi prapeta tambahan dari $f(c)$. Keduanya mustahil; kesamaan pun melanggar injektivitas. Jadi $f(a)\lt f(b)\lt f(c)$. Urutan terbalik dibuktikan dengan $-f$.
+36. Untuk toleransi $\varepsilon$, pilih $p,q$ dalam interval dengan $x_0-\varepsilon\lt p\lt x_0\lt q\lt x_0+\varepsilon$. Pilih $\delta=\min\{f(x_0)-f(p),f(q)-f(x_0)\}\gt 0$. Masukan invers yang berjarak kurang dari $\delta$ dari $f(x_0)$ berada di antara $f(p)$ dan $f(q)$, sehingga hasil invers di antara $p,q$ dan berada dalam toleransi.
+37. $f(1)=5$ dan $f'(1)=3+4=7$. Fungsi naik pada seluruh real, sehingga $g'(5)=1/7$.
+38. Invers $g(y)=(y+7)/3$ memiliki turunan $1/3$. Teorema juga memberi $g'(y)=1/f'(g(y))=1/3$.
+39. $f'(0)=0$ dan $f$ kontinu injektif. Rasio invers di nol adalah $h^{1/5}/h$ dengan besar $|h|^{-4/5}$, yang membesar tanpa batas. Tidak ada turunan berhingga.
+40. Invers $\sqrt y$, domain $[0,\infty)$. Turunan $1/(2\sqrt y)$ bagi $y\gt 0$. Di $0$ hasil bagi kanan $1/\sqrt h$ divergen.
+41. $y(x-2)=4x+3$ memberi $x=(2y+3)/(y-4)$, domain $y\ne4$. Turunan melalui aturan hasil bagi $[2(y-4)-(2y+3)]/(y-4)^2=-11/(y-4)^2$. Untuk memakai teorema invers, tangani setiap cabang interval secara terpisah.
+42. Aturan rantai mensyaratkan $g$ diferensiabel. Menggunakannya untuk membuktikan diferensiabilitas $g$ mengasumsikan kesimpulan. Bukti yang sah memakai hasil bagi invers, kontinuitas invers, dan turunan asal tidak nol.
+43. Akar ketujuh $-128$ adalah $-2$. Turunan invers pangkat tujuh $1/(7(-2)^6)=1/448$.
+44. $(5/3)x^{2/3}$; pada $x=-8$ akar kubik $-2$, sehingga $(5/3)\cdot4=20/3$.
+45. Turunan $(-2/5)x^{-7/5}$. Akar kelima $-32$ adalah $-2$, maka $x^{-7/5}=(-2)^{-7}=-1/128$. Hasil $( -2/5)(-1/128)=1/320$.
+46. Domain $[3,\infty)$. Turunan $(1/4)(x-3)^{-3/4}$ bagi $x\gt 3$. Di $3$ hasil bagi kanan divergen; domain turunan $(3,\infty)$.
+47. Karena $x^{7/3}$ didefinisikan melalui akar kubik pada seluruh real, hasil bagi di nol adalah $h^{7/3}/h=(\sqrt[3]h)^4\to0$, sehingga turunan nol.
+48. Untuk $h\gt 0$, hasil bagi $h^{-1/3}\to+\infty$; untuk $h\lt 0$ hasil bagi negatif dengan besar $|h|^{-1/3}\to\infty$. Tidak ada turunan berhingga di nol.
+49. $2/6=1/3$, maka menurut definisi akar pangkat real yang konsisten, nilainya $\sqrt[3]{-27}=-3$. Mengambil akar keenam dari kuadrat menghasilkan $3$, sebuah operasi lain yang tidak identik pada basis negatif.
+50. $-\frac32(x^2+1)^{-5/2}\cdot2x=-3x/(x^2+1)^{5/2}$ pada seluruh real.
+51. Turunan $2/\sqrt{1-4x^2}$ bagi $|x|\lt 1/2$. Fungsi asal menerima $|x|\le1/2$, tetapi endpoint tidak berhingga.
+52. Pada $|x|\lt 1$, turunan $-2x/\sqrt{1-x^4}$. Fungsi asal terdefinisi pada $[-1,1]$. Di $x=\pm1$, perubahan masukan fungsi dalam $x^2$ terhadap $x$ memiliki turunan tak nol, sehingga hasil bagi komposisi membesar tanpa batas karena turunan satu sisi arccos di satu tak berhingga. Tidak ada turunan berhingga di endpoint.
+53. $6x/[1+(3x^2+2)^2]$ pada seluruh real.
+54. Arcsec: $1/(2\sqrt3)$. Arccsc: $-1/(2\sqrt3)$. Faktor $|x|=2$, bukan $-2$.
+55. $\sin(7\pi/6)=-1/2$, maka arcsin $=-\pi/6$. $\cos(5\pi/3)=1/2$, maka arccos $=\pi/3$.
+56. $\sin(\arctan(-3))=-3/\sqrt{10}$ dan $\cos(\arctan(-3))=1/\sqrt{10}$.
+57. $xy=6\gt 1$ dan keduanya positif. Jumlahnya $\pi+\arctan[(2+3)/(1-6)]=\pi+\arctan(-1)=3\pi/4$.
+58. Jumlah $\pi/6+\pi/3=\pi/2$, masih berada di endpoint cabang utama. Argumen arcsin dari identitas adalah $(1/2)(1/2)+(\sqrt3/2)(\sqrt3/2)=1$, sehingga hasil benar $\arcsin1=\pi/2$.
+59. Pada $|x|\lt 1$,
+
+```math
+f'(x)=\frac1{[1+(\arcsin x)^2]\sqrt{1-x^2}}.
+```
+
+Domain fungsi $[-1,1]$, domain turunan $(-1,1)$. Di endpoint, turunan arctan terhadap sudut keluaran arcsin berhingga positif, sehingga hasil bagi komposisi tetap divergen (dengan mengambil limit faktor hasil bagi), tidak memiliki turunan berhingga.
+
+60. Untuk $x\ne0$, $f'(x)=-x/[|x|(1+x^2)]$. Gunakan identitas $f(x)=\pi/2-\arctan|x|$. Turunan kanan di nol $-1$, kiri $1$. Jadi titik nol tidak diferensiabel meskipun fungsi kontinu.
+
+#### 10. Evaluasi mandiri Bab 6.1 A
+
+Tiap soal bernilai empat poin. Periksa cabang dan domain terlebih dahulu; pada bukti, pastikan alasan pembatas penting dicantumkan.
+
+1. Buktikan limit $\sin h/h\to1$ melalui geometri, kemudian gunakan identitas penjumlahan untuk membuktikan $(\sin x)'=\cos x$ dan $(\cos x)'=-\sin x$.
+2. Hitung $\frac d{dx}\sqrt{1+\tan^2(2x)}$. Jelaskan mengapa penyederhanaan menjadi $\sec(2x)$ tidak sah pada seluruh domain.
+3. Suatu osilator mengikuti $y(t)=2\cos(6t)+3\sin(6t)$. Buktikan persamaan diferensialnya, tentukan $y(0),y'(0)$ dan periode terkecil.
+4. Buktikan dengan argumen energi bahwa solusi dua kali diferensiabel dari $y''+16y=0$ dengan $y(0)=0$, $y'(0)=4$ adalah unik dan berikan solusinya.
+5. Buktikan bahwa fungsi kontinu injektif pada interval naik ketat atau turun ketat, kemudian jelaskan pengapitan untuk membuktikan kontinuitas invers di titik dalam.
+6. Buktikan teorema turunan invers secara langsung dari hasil bagi selisih, tanpa mengasumsikan invers sudah diferensiabel. Gunakan untuk mencari turunan invers $f(x)=x^7+5x$ di keluaran $6$.
+7. Hitung turunan $x^{-3/5}$ pada $x=-32$ dan jelaskan domain realnya. Tunjukkan perilaku di nol.
+8. Turunkan rumus arcsin, arccos, dan arctan dari turunan fungsi asal dan cabang utamanya. Jelaskan mengapa arcsin tidak mempunyai turunan berhingga di endpoint.
+9. Hitung $\arctan(-2)+\arctan(-3)$ dengan koreksi cabang. Hitung pula $\arcsin(\sin(3\pi/4))$.
+10. Untuk $f(x)=\arcsin(1-x^4)$ pada domain realnya, temukan domain fungsi, turunan pada titik tempat aturan rantai berlaku, dan buktikan dari definisi turunan di nol ada meskipun turunan fungsi luar di satu tidak berhingga.
+
+#### 11. Kunci evaluasi
+
+1. Pada $0\lt h\lt \pi/2$, luas segitiga dalam, juring, dan segitiga luar memberi $\sin h\lt h\lt \tan h$. Susun menjadi $\cos h\lt \sin h/h\lt 1$, sehingga limit kanan satu dan karena genap, limit kiri sama. Identitas $1-\cos h=2\sin^2(h/2)$ memberi $(1-\cos h)/h\to0$. Gunakan identitas penjumlahan untuk menyederhanakan hasil bagi kedua fungsi. Untuk sinus, hasil bagi sama dengan $\sin x(\cos h-1)/h+\cos x\sin h/h$, menuju $\cos x$. Untuk kosinus, hasil bagi $\cos x(\cos h-1)/h-\sin x\sin h/h$, menuju $-\sin x$.
+
+2. Domain $\cos(2x)\ne0$. Turunan dari aturan rantai
+
+```math
+\frac{2\tan(2x)\sec^2(2x)}{\sqrt{1+\tan^2(2x)}}.
+```
+
+Karena $1+\tan^2(2x)=\sec^2(2x)$, akar tersebut sama dengan $|\sec(2x)|$, bukan selalu $\sec(2x)$. Hasil bisa ditulis $2\tan(2x)|\sec(2x)|$.
+
+3. $y'=-12\sin(6t)+18\cos(6t)$, $y''=-72\cos(6t)-108\sin(6t)=-36y$. Jadi $y''+36y=0$. $y(0)=2$, $y'(0)=18$. Karena amplitudo $\sqrt{13}\gt 0$ dan $\omega=6$, periode $\pi/3$.
+
+4. Kandidat $y(t)=\sin(4t)$ memenuhi persamaan, $y(0)=0$, $y'(0)=4$. Jika ada solusi lain, selisih $u$ memenuhi $u''+16u=0$ dan kondisi awal nol. Besaran $u'^2+16u^2$ memiliki turunan nol, sehingga konstan nol. Maka $u=0$. Solusi unik adalah $\sin(4t)$.
+
+5. Untuk tiga titik $a\lt b\lt c$, jika nilai tengah tidak berada di antara kedua endpoint, IVT pada salah satu subinterval memberi prapeta tambahan suatu endpoint, kontradiksi dengan injektivitas. Sifat ini memaksa urutan nilai konsisten untuk setiap koleksi titik terurut, sehingga fungsi naik atau turun ketat. Untuk kasus naik, ambil titik $p\lt x_0\lt q$ dalam jarak $\varepsilon$ dari $x_0$. Nilai $f(p)\lt f(x_0)\lt f(q)$. Pilih $\delta$ minimum selisih positif terhadap kedua batas keluaran. Setiap $y$ dalam domain invers yang memenuhi $|y-f(x_0)|\lt \delta$ mempunyai $p\lt f^{-1}(y)\lt q$, sehingga invers kontinu. Kasus turun sama melalui pembalikan urutan.
+
+6. Untuk $b=f(a)$ dan $k=g(b+h)-a$, kontinuitas $g$ memastikan $k\to0$. Injektivitas memastikan $k\ne0$ jika $h\ne0$, dan $h=f(a+k)-f(a)$. Hasil bagi invers adalah resiprokal dari hasil bagi $f$ pada $a$; karena limit penyebut $f'(a)\ne0$, limit invers ada dan sama dengan $1/f'(a)$. Pada $f(x)=x^7+5x$, $f(1)=6$, $f'(1)=7+5=12$. Karena fungsi naik ketat dan mencakup seluruh real, turunan invers di $6$ adalah $1/12$.
+
+7. Pecahan $-3/5$ sederhana dengan penyebut ganjil. Domain $\mathbb R\setminus\{0\}$. Turunan $(-3/5)x^{-8/5}$. Akar kelima $-32$ adalah $-2$, sehingga nilai turunan $(-3/5)(-2)^{-8}=-3/1280$. Fungsi asal tidak terdefinisi pada nol; karenanya tidak ada turunan di sana. Nilai fungsi membesar tanpa batas dalam nilai mutlak ketika mendekati nol.
+
+8. Untuk $y=\arcsin x$, $\sin y=x$ dan $\cos y=\sqrt{1-x^2}\gt 0$ bagi $|x|\lt 1$. Maka turunan $1/\sqrt{1-x^2}$. Untuk $y=\arccos x$, $\cos y=x$ dan $\sin y=\sqrt{1-x^2}\gt 0$ dalam cabang; turunan $-1/\sqrt{1-x^2}$. Untuk $y=\arctan x$, $\tan y=x$ dan $\sec^2y=1+x^2$, sehingga turunan $1/(1+x^2)$. Pada endpoint arcsin, turunan sinus pada sudut bersangkutan nol. Hasil bagi invers memiliki besar yang divergen ketika mendekat dari sisi domain, jadi tidak ada turunan berhingga.
+
+9. Karena hasil kali kedua masukan $6\gt 1$ dan tandanya negatif, jumlah berada di $(-\pi,-\pi/2)$. Pecahan $(x+y)/(1-xy)=(-5)/(-5)=1$. Maka jumlah $\arctan1-\pi=-3\pi/4$. Arcsin dari $\sin(3\pi/4)=\sqrt2/2$ adalah $\pi/4$.
+
+10. Syarat $-1\le1-x^4\le1$ memberi $|x|\le2^{1/4}$. Pada $0\lt |x|\lt 2^{1/4}$, aturan rantai memberi
+
+```math
+f'(x)=\frac{-4x^3}{\sqrt{1-(1-x^4)^2}}
+=\frac{-4x}{\sqrt{2-x^4}},
+```
+
+karena $\sqrt{x^4}=x^2$ dan $x\ne0$. Di nol, ambil $u=\pi/2-f(x)\ge0$, sehingga $u\to0$ dan $x^4=1-\cos u$. Dari limit $(1-\cos u)/u^2\to1/2$, diperoleh $u/|x|^2\to\sqrt2$. Maka
+
+```math
+\left|\frac{f(x)-f(0)}x\right|
+=\frac{u}{|x|}=\frac{u}{|x|^2}|x|\to0.
+```
+
+Jadi $f'(0)=0$. Pada kedua endpoint luar $|x|=2^{1/4}$, fungsi dalam memiliki turunan tak nol, sedangkan arcsin tidak memiliki turunan berhingga di $-1$. Hasil bagi satu sisi divergen, sehingga tidak ada turunan berhingga di endpoint.
+
+**Gerbang penguasaan:** target minimal 32 dari 40 poin. Soal 1–2 menguji fondasi radian, turunan dan domain. Soal 3–4 menguji tingkat tinggi dan karakterisasi harmonik. Soal 5–7 menguji teorema invers dan eksponen. Soal 8–10 menguji cabang invers dan situasi khusus ketika hipotesis aturan rantai gagal.
+
+#### 12. Atribusi dan batas pembahasan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 12 hlm. cetak 230–243 (PDF 249–262) dibaca penuh, landasan injektivitas, monotoni, citra, kontinuitas invers, bukti turunan invers, akar dan pangkat rasional. Bab 15 hlm. cetak 303–323 (PDF 322–342) dibaca penuh; khususnya definisi trig, turunan, identitas harmonik dan keunikan, invers trig, serta Problem 27 hlm. 320–321 tentang pengapitan geometri. Jalur integral juring hlm. 305–307 dan jalur integral invers/arc length hlm. 315 serta Problems 28–29 hlm. 321 tidak diklaim selesai: pembuktian juring dibawa ke pembahasan FTC, sedangkan panjang busur dan integral tak wajar ke pembahasan yang relevan. Keluarga latihan l'Hôpital, grafik ekstrem, integral trig, Fourier, dan masalah persamaan diferensial lanjut dibahas dalam bab domain terkait. Bab 18 hlm. 339–362 merupakan referensi untuk turunan eksponensial/logaritma berikutnya, bukan penutupan pada bab ini.
+- **R3:** Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy*, 1998. Bab IV hlm. cetak 51–58 (PDF 58–65), Bab XIII hlm. 147–149 (PDF 154–156), Bab XV hlm. 175–183 (PDF 182–190) dibaca langsung. Landasan aturan pangkat, metode invers, turunan trig dan campuran, serta fase, frekuensi dan turunan harmonik. Manipulasi melalui infinitesimal diganti argumen limit dan aturan rantai yang sah. Turunan log trig/eksponensial trig dan fungsi hiperbolik dari Bab XV diteruskan setelah fondasi eksponensial-logaritma.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996. Bab VI hlm. 307–309 mengenai limit trigonometri, dan Bab VIII §2–3 hlm. cetak 421–433 (PDF 446–458), diperiksa melalui OCR sumber scan. Landasan limit radian, sinus, kosinus, aturan invers, akar, komposisi dan fungsi trig invers; kondisi domain, cabang, dan nonnol pada bukti invers dibuat eksplisit.
+- Contoh, latihan, solusi, tabel dan pembuktian sintesis disusun secara orisinal. Identitas matematika dan teorema yang digunakan diberi pembuktian atau rujukan fondasi; latihan tidak menyalin susunan soal buku sumber.
+
+### Bab 6.1 B — Diferensiasi implisit, turunan kedua dan cabang reguler
+
+Pada bagian A kita mempelajari fungsi invers, kontinuitasnya dan syarat memperoleh turunan. Sekarang kita memanfaatkan gagasan itu untuk membaca persamaan seperti lingkaran, yang tidak langsung memberikan satu rumus keluaran untuk setiap masukan.
+
+Ada dua masalah yang harus dipisahkan.
+
+1. **Keberadaan:** apakah relasi menentukan sebuah fungsi pada interval tertentu? Apakah fungsi itu diferensiabel?
+2. **Perhitungan:** bila fungsi diferensiabel yang memenuhi relasi sudah ada, berapakah turunannya?
+
+Kita tidak boleh memakai hasil perhitungan untuk diam-diam menganggap keberadaan telah dibuktikan.
+
+#### 6.1 B.1 — Relasi, cabang dan makna implisit
+
+Kata *implisit* berasal dari Latin *implicitus*, yang berarti terlipat atau terjalin di dalam. Kebalikan istilahnya ialah *eksplisit* (Latin *explicitus*, dibentangkan). Persamaan eksplisit $y=x^2-1$ langsung memberikan $y$ dari $x$. Persamaan implisit 
+
+```math
+x^2+y^2=25
+```
+
+hanya menyatakan hubungan yang harus dipenuhi koordinat.
+
+Untuk $|x|\lt 5$, ada dua nilai $y$ yang mungkin. Jadi, persamaan itu **bukan** grafik sebuah fungsi tunggal bila kita mempertahankan seluruh lingkaran.
+
+Namun kita dapat membuat dua fungsi:
+
+```math
+f_+(x)=\sqrt{25-x^2},\qquad
+f_-(x)=-\sqrt{25-x^2}.
+```
+
+Keduanya memiliki domain tertutup $[-5,5]$, tetapi diferensiabel dengan turunan real hingga pada interval terbuka $(-5,5)$.
+
+Kata *cabang* (*branch*) ialah gambaran sebuah bagian kurva yang dapat dipilih tanpa harus memilih seluruh relasi. Bagi matematika, cabang fungsi harus mempunyai tepat satu keluaran bagi setiap masukan dalam domain yang ditentukan.
+
+Di dalam interval $(-5,5)$, fungsi kontinu yang memenuhi $y^2=25-x^2$ tidak dapat berganti tanda. Alasannya nilai kanan positif, sehingga $y$ tidak nol. Jika tanda berubah, teorema nilai antara memaksa $y=0$ di suatu titik. Itu kontradiksi.
+
+Dengan demikian, bila kita menuntut sebuah fungsi kontinu pada interval penuh, tepat ada dua cabang tersebut. Ini lebih kuat daripada sekadar menyebut rumus dengan tanda $\pm$.
+
+#### 6.1 B.2 — Menurunkan relasi sesudah memilih cabang
+
+Ambil salah satu cabang diferensiabel $y=f(x)$ yang memenuhi lingkaran tadi. Maka identitas
+
+```math
+x^2+[f(x)]^2=25
+```
+
+berlaku untuk semua $x$ pada interval. Diferensiasikan kedua sisi.
+
+1. Turunan $x^2$ adalah $2x$.
+2. Turunan $[f(x)]^2$ adalah $2f(x)f'(x)$, berdasarkan aturan rantai.
+3. Turunan konstanta $25$ adalah nol.
+
+Maka
+
+```math
+2x+2f(x)f'(x)=0.
+```
+
+Pada titik yang memiliki $f(x)\ne0$, pembagian sah:
+
+```math
+f'(x)=-\frac{x}{f(x)}.
+```
+
+Dalam penulisan Leibniz, rumus itu sering ditulis sebagai $dy/dx=-x/y$. Ingat bahwa $y$ di sini singkatan dari $f(x)$, bukan variabel bebas saat diferensiasi terhadap $x$.
+
+**Periksa dengan rumus eksplisit.** Untuk cabang atas,
+
+```math
+f_+'(x)=-\frac{x}{\sqrt{25-x^2}}=-\frac{x}{f_+(x)}.
+```
+
+Untuk cabang bawah,
+
+```math
+f_-'(x)=\frac{x}{\sqrt{25-x^2}}=-\frac{x}{f_-(x)}.
+```
+
+Rumus implisit sama tetapi nilainya berbeda antara cabang. Pada $x=3$, dua titik lingkaran adalah $(3,4)$ dan $(3,-4)$. Kemiringan di titik atas $-3/4$, titik bawah $3/4$.
+
+Di titik $(5,0)$, pembagian tidak sah. Bahkan, andaikan terdapat fungsi diferensiabel $f$ pada sebuah lingkungan $5$, dengan $f(5)=0$ yang memenuhi lingkaran. Diferensiasi identitas akan memberi $10+0\cdot f'(5)=0$, kontradiksi. Pada lingkaran, titik ini mempunyai arah tangen vertikal. Cabang dapat dipandang sebagai $x$ fungsi dari $y$ di sana, bukan sebagai $y$ fungsi diferensiabel terhadap $x$ pada lingkungan titik itu.
+
+#### 6.1 B.3 — Keberadaan fungsi melalui invers
+
+Perhatikan relasi
+
+```math
+y^5+2y+x=0.
+```
+
+Kita tidak mencoba menuliskan $y$ dengan radikal. Definisikan
+
+```math
+G(t)=-t^5-2t.
+```
+
+Relasi setara dengan $x=G(y)$. Fungsi $G$ kontinu di seluruh real.
+
+Untuk $u\lt v$, selisih $v^5-u^5$ positif karena pangkat ganjil naik ketat. Juga $2(v-u)\gt 0$. Maka $G(v)\lt G(u)$. Jadi $G$ turun ketat dan injektif.
+
+Saat $t\to+\infty$, $G(t)\to-\infty$; saat $t\to-\infty$, $G(t)\to+\infty$. Teorema nilai antara menunjukkan citra $G$ seluruh real. Karena itu invers $f=G^{-1}$ tersedia pada seluruh real.
+
+Turunan $G'(t)=-5t^4-2$ tidak pernah nol. Teorema turunan invers memberi
+
+```math
+f'(x)=\frac{1}{G'(f(x))}
+=-\frac1{5[f(x)]^4+2}.
+```
+
+Sekarang kita boleh melakukan diferensiasi implisit secara aman: diferensiabilitas telah dibuktikan.
+
+```math
+5[f(x)]^4 f'(x)+2f'(x)+1=0.
+```
+
+Menyelesaikan untuk $f'(x)$ memberi rumus yang sama.
+
+Di $x=-3$, relasi menghasilkan $f(-3)=1$. Maka $f'(-3)=-1/7$. Kita menghitungnya tanpa menemukan bentuk eksplisit invers.
+
+##### Relasi tidak selalu mempunyai satu cabang global
+
+Misalkan
+
+```math
+y^3-4y=x.
+```
+
+Definisikan $H(t)=t^3-4t$, dengan $H'(t)=3t^2-4$. Titik stasioner adalah $\pm 2/\sqrt3$.
+
+Untuk menganalisis cabang secara ketat di bab ini, kita dapat membuktikan monoton pada masing-masing interval secara aljabar. Metode tanda turunan sebagai teorema datang pada CI07. Untuk $u\lt v$,
+
+```math
+H(v)-H(u)=(v-u)(u^2+uv+v^2-4).
+```
+
+Jika $u,v\ge2/\sqrt3$ dan berbeda, maka $u^2+uv+v^2\gt 4$, sehingga $H$ naik ketat. Hal yang sama berlaku untuk $u,v\le-2/\sqrt3$, karena kuadrat dan hasil kali keduanya mempunyai batas bawah yang sesuai. Jika $u,v\in[-2/\sqrt3,2/\sqrt3]$ dan berbeda, maka jumlah itu kurang dari $4$; jadi $H$ turun ketat di interval tengah.
+
+Tetapkan $r=2/\sqrt3$ dan $M=16/(3\sqrt3)$. Dengan substitusi, $H(-r)=M$ dan $H(r)=-M$.
+
+- Cabang kiri: $t\in(-\infty,-r)$, citra $(-\infty,M)$.
+- Cabang tengah: $t\in(-r,r)$, citra $(-M,M)$.
+- Cabang kanan: $t\in(r,\infty)$, citra $(-M,\infty)$.
+
+Di setiap interval terbuka itu $H'$ tidak nol. Semua invers cabang diferensiabel. Pada $x\in(-M,M)$, ada tiga nilai $y$ yang berbeda. Di $x=0$, misalnya, tiga solusi adalah $-2,0,2$.
+
+Untuk setiap cabang, rumus turunannya sama dalam notasi implisit:
+
+```math
+y'=\frac1{3y^2-4}.
+```
+
+Pada nilai $y=\pm r$, penyebut nol, sehingga rumus tidak memberikan turunan hingga. Identitas diferensial $(3y^2-4)y'=1$ justru menolak keberadaan turunan hingga pada titik kritis tersebut untuk masing-masing cabang yang mencapainya.
+
+Tidak semua persamaan mempunyai solusi real. Contohnya $x^2+y^2=-9$. Kedua kuadrat tidak negatif, sehingga tidak ada pasangan real, apalagi fungsi untuk didiferensiasikan.
+
+#### 6.1 B.4 — Relasi polinomial dua variabel
+
+Misalkan relasi
+
+```math
+P(x,y)=0
+```
+
+dengan $P$ polinomial dua variabel. Andaikan sudah diketahui cabang $y=f(x)$ yang diferensiabel dan memenuhi identitas ini pada interval.
+
+Untuk menghitung turunannya, kita dapat membedakan secara formal dua arah perubahan:
+
+- $P_x(x,y)$: turunkan polinomial terhadap $x$ sementara $y$ dianggap tetap.
+- $P_y(x,y)$: turunkan polinomial terhadap $y$ sementara $x$ dianggap tetap.
+
+Kedua simbol ini disebut koefisien turunan parsial. *Parsial* dari Latin *pars*, bagian; artinya kita melihat kontribusi satu variabel saja. Teori multi-variabel yang lengkap belum diperlukan. Pada monomial $x^m y^n$, aturan hasil kali dan rantai biasa membuktikan
+
+```math
+\frac d{dx}\left(x^m[f(x)]^n\right)
+=mx^{m-1}[f(x)]^n+x^mn[f(x)]^{n-1}f'(x),
+```
+
+dengan suku dari pangkat nol dipahami sebagai nol. Menjumlahkan identitas monomial membuktikan
+
+```math
+P_x(x,f(x))+P_y(x,f(x))f'(x)=0.
+```
+
+Jika $P_y$ tidak nol di titik yang hendak dianalisis, kita boleh menulis
+
+```math
+f'(x)=-\frac{P_x(x,f(x))}{P_y(x,f(x))}.
+```
+
+**Batas epistemologis.** Rumus ini adalah konsekuensi dari asumsi cabang diferensiabel. Ia bukan bukti lengkap teorema fungsi implisit. Untuk relasi polinomial, syarat $P_y\ne0$ memang bagian dari teorema yang lebih umum tentang keberadaan cabang lokal, tetapi pembuktiannya menuntut materi analisis tambahan. Di sini kita buktikan keberadaan melalui invers atau formula eksplisit ketika memungkinkan; dalam latihan relasi umum, kita menyatakan asumsi cabang secara terang.
+
+##### Contoh tangen pada kurva
+
+Andaikan cabang diferensiabel melalui $(1,2)$ memenuhi
+
+```math
+x^2+xy+y^3=11.
+```
+
+Periksa titik: $1+2+8=11$.
+
+Diferensiasikan identitas:
+
+```math
+2x+y+xy'+3y^2y'=0.
+```
+
+Kumpulkan suku yang memuat $y'$.
+
+```math
+(x+3y^2)y'=-(2x+y).
+```
+
+Di titik $(1,2)$, koefisien $x+3y^2=13$ tidak nol. Maka $y'=-4/13$. Persamaan tangen pada cabang yang diasumsikan ialah
+
+```math
+y-2=-\frac4{13}(x-1).
+```
+
+Contoh ini menghitung kemiringan dengan aturan rantai dan hasil kali. Ia tidak menyatakan seluruh kurva adalah satu fungsi.
+
+##### Titik singular dan kekurangan rumus
+
+Kata *singular* berasal dari Latin *singularis*, bersifat sendiri atau khusus. Dalam konteks ini, kita menyebut titik relasi polinomial singular bila kedua koefisien $P_x$ dan $P_y$ nol.
+
+Relasi $y^2-x^2=0$ mempunyai titik singular $(0,0)$. Tetapi ia memuat dua cabang halus $y=x$ dan $y=-x$, yang mempunyai turunan berbeda di nol.
+
+Sebaliknya, relasi $y^2=x^3$ juga singular di nol, dengan dua cabang $y=\pm x^{3/2}$ pada $x\ge0$; keduanya memiliki turunan kanan nol di nol, tidak memiliki lingkungan domain dua sisi di sana. Pada $y^2+x^2=0$, satu-satunya solusi real adalah titik asal, tanpa interval cabang.
+
+Dari persamaan diferensial $0+0\cdot y'=0$ kita tidak dapat menemukan nilai turunan atau menyimpulkan ada atau tidaknya cabang. Kita harus memeriksa relasi aslinya.
+
+Jika $P_y=0$ dan $P_x\ne0$, identitas diferensial langsung menolak turunan hingga $y'$ pada cabang diferensiabel. Jika keduanya nol, identitas tidak menentukan apa-apa. Kedua situasi berbeda.
+
+#### 6.1 B.5 — Turunan kedua fungsi invers
+
+Andaikan $f$ dua kali diferensiabel pada interval terbuka, injektif, dan $f'(u)\ne0$ di setiap titik pada interval. Misalkan $g=f^{-1}$ pada citra interval.
+
+Dari teorema invers,
+
+```math
+g'(x)=\frac1{f'(g(x))}.
+```
+
+Gunakan aturan rantai dan resiprokal. Karena penyebut tidak nol, berlaku
+
+```math
+g''(x)=-\frac{f''(g(x))g'(x)}{[f'(g(x))]^2}.
+```
+
+Substitusi kembali rumus $g'$:
+
+```math
+\boxed{g''(x)=-\frac{f''(g(x))}{[f'(g(x))]^3}}.
+```
+
+Letak evaluasi penting. Turunan kedua fungsi asal dinilai pada $g(x)$, bukan pada masukan $x$ fungsi invers.
+
+**Contoh.** Ambil $f(t)=t^3+t$, injektif dan surjektif seperti pembuktian monoton sebelumnya. $f'(t)=3t^2+1$ selalu positif dan $f''(t)=6t$. Karena $f(1)=2$, maka $g(2)=1$.
+
+```math
+g'(2)=\frac1{4},\qquad
+g''(2)=-\frac6{4^3}=-\frac3{32}.
+```
+
+Kita tidak perlu mengetahui formula eksplisit $g$ untuk memperoleh kedua nilai ini.
+
+##### Turunan ketiga dan induksi keteraturan
+
+Andaikan $f$ tiga kali diferensiabel dengan kondisi nonnol yang sama. Diferensiasikan rumus turunan kedua:
+
+```math
+g'''(x)=
+\frac{3[f''(g(x))]^2-f'''(g(x))f'(g(x))}
+{[f'(g(x))]^5}.
+```
+
+Langkahnya: turunan pembilang $-f''(g(x))$ adalah $-f'''(g(x))g'(x)$; turunan faktor $[f'(g(x))]^{-3}$ adalah $-3[f'(g(x))]^{-4}f''(g(x))g'(x)$. Setelah menjumlahkan dua kontribusi dan mengganti $g'=1/f'(g)$, rumus di atas diperoleh.
+
+Jika $f$ memiliki turunan hingga tingkat $k$ pada interval dan $f'$ tidak nol, maka $g$ juga memiliki turunan hingga tingkat $k$. Bukti induksi: kasus $k=1$ adalah teorema turunan invers. Pada tahap berikutnya, setiap rumus tingkat sebelumnya merupakan jumlah dan hasil kali komposisi turunan-turunan $f$ dengan $g$, serta pangkat negatif dari $f'\circ g$. Semua faktor dapat diturunkan satu kali lagi menurut aturan rantai dan hasil kali selama turunan $f$ berikutnya tersedia dan penyebut tidak nol.
+
+Jika turunan $f$ sampai tingkat $k$ juga kontinu, maka hasil yang sama untuk kontinuitas turunan $g$ mengikuti hukum kontinuitas, komposisi dan resiprokal. Ini adalah pernyataan yang lebih kuat: adanya turunan tidak otomatis memberi kontinuitas turunan.
+
+Sebagai pemeriksaan, $f(t)=t^2$ pada $(0,\infty)$ punya invers $g(x)=\sqrt x$. Rumus kedua menghasilkan
+
+```math
+g''(x)=-\frac2{(2\sqrt x)^3}=-\frac1{4x^{3/2}}.
+```
+
+Rumus ketiga memberi $3/(8x^{5/2})$. Kedua hasil cocok dengan perhitungan pangkat rasional.
+
+#### 6.1 B.6 — Diferensiasi implisit tingkat kedua
+
+Kembali ke lingkaran $x^2+y^2=25$ pada cabang diferensiabel di $(-5,5)$. Dari bagian awal,
+
+```math
+2x+2yy'=0.
+```
+
+Cabang sebenarnya dua kali diferensiabel karena rumus akar pada interval interior. Maka kita boleh menurunkan sekali lagi. Aturan hasil kali pada $yy'$ menghasilkan dua suku:
+
+```math
+2+2(y')^2+2yy''=0.
+```
+
+Susun ulang, untuk $y\ne0$:
+
+```math
+y''=-\frac{1+(y')^2}{y}.
+```
+
+Karena $y'=-x/y$, maka
+
+```math
+\begin{aligned}
+y''&=-\frac{1+x^2/y^2}{y}\\
+&=-\frac{y^2+x^2}{y^3}\\
+&=-\frac{25}{y^3}.
+\end{aligned}
+```
+
+Pada $(3,4)$, $y''=-25/64$; pada $(3,-4)$, $y''=25/64$. Ini memberi perbedaan bentuk kelengkungan atas dan bawah; pembacaan teorema konveksitas akan datang pada CI07.
+
+##### Contoh kubik
+
+Relasi $x^3+y^3=16$ menentukan satu fungsi $y=\sqrt[3]{16-x^3}$ pada seluruh real. Fungsi dapat didiferensiasikan dua kali di tempat $y\ne0$.
+
+Turunan pertama:
+
+```math
+3x^2+3y^2y'=0
+\quad\Longrightarrow\quad y'=-\frac{x^2}{y^2}.
+```
+
+Turunan kedua dari identitas pertama:
+
+```math
+6x+6y(y')^2+3y^2y''=0.
+```
+
+Maka
+
+```math
+y''=-\frac{2x+2y(y')^2}{y^2}
+=-\frac{2x(x^3+y^3)}{y^5}
+=-\frac{32x}{y^5}.
+```
+
+Di $(2,2)$, yang memenuhi relasi, $y'=-1$, $y''=-2$.
+
+Di titik $y=0$ dengan $x=\sqrt[3]{16}$, rumus tidak berlaku. Asumsi turunan hingga akan bertentangan dengan $3x^2+3y^2y'=0$; memang cabang tidak diferensiabel secara hingga di situ.
+
+##### Rumus umum untuk polinomial
+
+Andaikan cabang $y=f(x)$ dua kali diferensiabel, dan $P_y\ne0$ di titik. Diferensiasikan $P_x+P_y y'=0$ sepanjang cabang. Untuk polinomial, diferensiasi formal monomial memastikan $P_{xy}=P_{yx}$.
+
+```math
+P_{xx}+2P_{xy}y'+P_{yy}(y')^2+P_y y''=0.
+```
+
+Jadi
+
+```math
+y''=-\frac{P_{xx}+2P_{xy}y'+P_{yy}(y')^2}{P_y}.
+```
+
+Semua koefisien dievaluasi pada pasangan $(x,y)$ di cabang tersebut. Jangan menganggap $y$ tetap ketika menurunkan seluruh identitas; ia hanya dianggap tetap dalam definisi koefisien parsial.
+
+##### Peta kasus
+
+| Situasi | Langkah sah |
+|---|---|
+| Persamaan eksplisit atau invers cabang yang diketahui reguler | Buktikan domain, diferensiabilitas, lalu gunakan relasi |
+| Relasi umum dengan cabang diferensiabel sebagai asumsi | Hitung $y'$ bila $P_y\ne0$ |
+| $P_y=0$ dan $P_x\ne0$ | Turunan hingga dalam arah $y=f(x)$ tidak mungkin |
+| $P_y=P_x=0$ | Periksa sendiri kemungkinan cabang; rumus tidak memutuskan |
+| Turunan kedua diperlukan | Pastikan dua kali diferensiabel dan gunakan hasil kali/rantai |
+
+#### Latihan bertingkat
+
+##### A — Memilih cabang dan relasi
+
+1. Jelaskan mengapa $x^2+y^2=49$ bukan grafik fungsi tunggal; nyatakan dua cabang kontinu pada $(-7,7)$.
+2. Pada relasi $y^2=9-x^2$, mungkinkah cabang kontinu berganti dari positif ke negatif di dalam $(-3,3)$?
+3. Apakah relasi $x^2+2y^2=-1$ mempunyai fungsi implisit real?
+4. Buktikan relasi $y^3+4y+x=0$ menentukan satu fungsi diferensiabel pada seluruh real melalui invers.
+5. Untuk relasi soal 4, hitung $f'(5)$, karena $f(5)=-1$.
+6. Relasi $y^3-3y=x$. Buktikan pembatasan $y$ ke masing-masing interval $(-\infty,-1)$, $(-1,1)$, $(1,\infty)$ menghasilkan tiga invers cabang dan tuliskan citra intervalnya.
+7. Untuk relasi soal 6, temukan semua $y$ saat $x=0$ dan turunan tiap cabang.
+8. Pada relasi $y^2=x^2$, buat dua cabang diferensiabel di nol dan tentukan turunannya.
+9. Pada relasi $x^2+y^2=0$, jelaskan mengapa identitas diferensial di nol tidak menjamin cabang.
+10. Beri contoh relasi yang cabangnya dapat dipandang sebagai $x$ fungsi $y$, tetapi bukan sebagai $y$ fungsi dua sisi diferensiabel di titik itu.
+
+##### B — Perhitungan turunan pertama
+
+Di relasi umum yang tidak secara eksplisit menentukan cabang, **andaikan** ada cabang diferensiabel melalui titik yang dimaksud. Jangan mengklaim keberadaan hanya dari perhitungan.
+
+11. Untuk $x^2+y^2=100$, hitung gradien pada $(6,8)$.
+12. Untuk $x^2+y^2=100$, hitung gradien pada $(6,-8)$.
+13. Tentukan tangen dan normal pada $(3,2)$ untuk relasi $x^2+2y^2=17$.
+14. Untuk $y^3+2y=3x$, turunkan $y'$ dan hitung pada $(1,1)$.
+15. Untuk $x^3+y^3=9$, tentukan gradien pada $(1,2)$.
+16. Untuk $xy+y^2=6$, hitung gradien pada $(1,2)$.
+17. Untuk $x^2y+y^3=10$, tentukan gradien pada $(1,2)$.
+18. Hitung tangen relasi $2x^3+x^2y+xy^2+y^3=7$ di $(1,1)$.
+19. Untuk $y^4+xy=18$, temukan gradien pada $(1,2)$.
+20. Pada relasi $x^2+y^2=16$, tunjukkan bahwa turunan hingga $y'$ di $(4,0)$ bertentangan dengan identitas diferensial.
+
+##### C — Invers tingkat tinggi
+
+21. Misalkan $g$ invers $f(t)=t^3+2t$. Hitung $g'(3)$ dan $g''(3)$.
+22. Untuk invers pada soal 21, hitung $g'''(3)$.
+23. Gunakan rumus turunan kedua invers untuk membuktikan $(\sqrt[3]x)''=-2/(9x^{5/3})$ ketika $x\ne0$.
+24. Untuk $f(t)=(t+1)^2$ pada $t\gt -1$, hitung kedua turunan invers pada $x=4$.
+25. Andaikan $f$ tiga kali diferensiabel, $f(2)=7$, $f'(2)=3$, $f''(2)=4$, $f'''(2)=5$ dan mempunyai invers reguler. Hitung $g'(7),g''(7),g'''(7)$.
+26. Jelaskan mengapa $f(t)=t^3$ tidak memenuhi asumsi turunan invers di nol.
+27. Fungsi $f$ dua kali diferensiabel, naik ketat, dan $f'(t)\gt 0$. Jika $f''(t)\gt 0$ di setiap titik, tentukan tanda $g''$.
+28. Buktikan bila invers injektif memiliki turunan taknol pada suatu lingkungan citra dan kontinu, fungsi asal memiliki turunan di titik terkait. Gunakan teorema invers terhadap fungsi invers.
+
+##### D — Turunan kedua implisit dan batas
+
+29. Turunkan $y''$ untuk $x^2+y^2=36$ pada cabang reguler.
+30. Hitung $y'$ dan $y''$ pada $(\sqrt{27},3)$ dalam soal 29.
+31. Untuk relasi $x^3+y^3=35$, hitung $y'$ dan $y''$ pada $(3,2)$.
+32. Untuk $y^3+2y+x=0$, temukan $y''$ dalam bentuk $y$.
+33. Pada soal 32, hitung kedua turunan saat $(x,y)=(-3,1)$.
+34. Jika $xy=12$ dan $x\ne0$, hitung $y'$ dan $y''$ secara implisit. Periksa dengan rumus eksplisit.
+35. Untuk $x^2+3y^2=13$, hitung $y''$ pada $(1,2)$.
+36. Beri contoh dua cabang pada titik singular yang memiliki turunan berbeda; jelaskan mengapa rumus rasio tidak boleh dipakai.
+37. Relasi $y^2=x^3$. Cari turunan kanan cabang atas di nol dari definisi; apakah cabang mempunyai turunan biasa dua sisi?
+38. Untuk $x^2+y^2=1$ pada titik $(0,1)$, verifikasi rumus umum $P_{xx},P_{xy},P_{yy}$ untuk $y''$.
+39. Andaikan $f$ dua kali diferensiabel dan $f(f(x))=x$ pada suatu interval yang dipetakan ke dirinya sendiri. Turunkan dua persamaan yang mengikat $f',f''$.
+40. Dari soal 39, buktikan apabila $f(a)=a$, maka $[f'(a)]^2=1$. Apa yang dapat disimpulkan tentang $f''(a)$ jika $f'(a)=1$ atau $-1$?
+
+#### Solusi latihan
+
+##### A
+
+**1.** Per masukan interior terdapat dua nilai $\pm\sqrt{49-x^2}$. Keduanya kontinu dan diferensiabel di interior, tetapi seluruh relasi memiliki lebih dari satu keluaran.
+
+**2.** Tidak. $9-x^2\gt 0$ di interior, sehingga $y$ tidak pernah nol. IVT melarang perubahan tanda tanpa nol.
+
+**3.** Tidak. Kedua suku kiri tidak negatif.
+
+**4.** Definisikan $G(t)=-t^3-4t$. Ia kontinu, turun ketat berdasarkan selisih kubik dan suku linear, dan tak terbatas di kedua arah yang berlawanan. Jadi bijektif dari real ke real. $G'(t)=-3t^2-4$ selalu tidak nol; inversnya diferensiabel dan memenuhi relasi.
+
+**5.** Rumus invers atau diferensiasi implisit memberi $f'(x)=-1/(3f(x)^2+4)$. Pada $x=5,f=-1$, hasil $-1/7$.
+
+**6.** Selisih $(v-u)(u^2+uv+v^2-3)$ untuk $u\lt v$. Di dua interval luar, faktor kedua positif; interval tengah negatif. Maka fungsi $H(t)=t^3-3t$ naik, turun, naik pada masing-masing interval. Karena $H(-1)=2,H(1)=-2$ dan limit di tak hingga diketahui, citra berturut-turut $(-\infty,2)$, $(-2,2)$, $(-2,\infty)$.
+
+**7.** Faktorisasi $y(y^2-3)=0$ memberi $y=-\sqrt3,0,\sqrt3$. Rumus $y'=1/(3y^2-3)$ memberi $1/6,-1/3,1/6$.
+
+**8.** $y=x$ dan $y=-x$ masing-masing memenuhi relasi; turunan di nol adalah $1$ dan $-1$.
+
+**9.** Hanya $(0,0)$ yang memenuhi relasi. Jadi tidak ada fungsi pada interval taktrivial yang seluruh titik grafiknya memenuhi relasi tersebut. Persamaan $0=0$ hasil diferensiasi formal tidak menjadi alasan adanya cabang.
+
+**10.** Lingkaran satuan di $(1,0)$. Cabang $x=\sqrt{1-y^2}$ diferensiabel untuk $|y|\lt 1$, tetapi tidak ada fungsi $y=f(x)$ berdiferensiabel pada lingkungan $x=1$ yang memenuhi relasi tersebut. Di kanan $1$ tidak ada solusi; di titik sendiri identitas diferensial akan menuntut $2=0$ untuk turunan hingga.
+
+##### B
+
+**11.** $y'=-x/y=-6/8=-3/4$.
+
+**12.** $y'=-6/(-8)=3/4$.
+
+**13.** Diferensiasi $2x+4yy'=0$ memberi $y'=-x/(2y)=-3/4$. Tangen $y-2=-(3/4)(x-3)$, normal $y-2=(4/3)(x-3)$.
+
+**14.** $(3y^2+2)y'=3$, sehingga $y'=3/(3y^2+2)$; di $(1,1)$ nilainya $3/5$.
+
+**15.** $y'=-x^2/y^2=-1/4$.
+
+**16.** $y+(x+2y)y'=0$; di $(1,2)$ hasil $-2/5$.
+
+**17.** $2xy+(x^2+3y^2)y'=0$. Di $(1,2)$, hasil $-4/13$.
+
+**18.** Koefisien formal $P_x=6x^2+2xy+y^2$, $P_y=x^2+2xy+3y^2$. Di $(1,1)$, $P_x=9$ dan $P_y=6$. Maka $y'=-3/2$, tangen $y-1=-(3/2)(x-1)$. Namun cek syarat terlebih dahulu: pada $(1,1)$, kiri sama dengan $2+1+1+1=5$, bukan $7$. Jadi titik bukan bagian kurva dan **tidak ada tangen relasi yang diminta di titik itu**. Nilai formal $-3/2$ hanya berlaku bila ruas kanan adalah 5. Ini jebakan pengecekan titik.
+
+**19.** $y+(4y^3+x)y'=0$. Pada $(1,2)$, $16+2=18$ benar. Gradien $-2/33$.
+
+**20.** $2x+2yy'=0$ akan menjadi $8+0\cdot y'=0$, kontradiksi.
+
+##### C
+
+**21.** $f(1)=3$, $f'(1)=5$, $f''(1)=6$. Maka $g'(3)=1/5$, $g''(3)=-6/125$.
+
+**22.** $f'''=6$. Pembilang rumus ketiga $3\cdot6^2-6\cdot5=78$, penyebut $5^5=3125$. Jadi $g'''(3)=78/3125$.
+
+**23.** $f(t)=t^3$ sehingga $f'(t)=3t^2$ dan $f''(t)=6t$. Pada $t=\sqrt[3]x\ne0$,
+
+```math
+g''(x)=-\frac{6t}{27t^6}=-\frac2{9t^5}
+=-\frac2{9x^{5/3}}.
+```
+
+Dalam rumus terakhir, untuk $x\lt 0$ pangkat rasional bermakna melalui akar kubik real. Titik nol dikecualikan.
+
+**24.** $f(1)=4$, $f'(1)=4$, $f''(1)=2$. Jadi $g'(4)=1/4$, $g''(4)=-1/32$.
+
+**25.** $g(7)=2$. Rumus-rumus memberi $1/3,-4/27$ dan $(48-15)/243=11/81$.
+
+**26.** $f'(0)=0$, sehingga rumus invers akan membagi nol; invers akar kubik memang memiliki hasil bagi beda $|h|^{-2/3}$ menuju tak hingga, bukan turunan real hingga.
+
+**27.** Rumus $g''=-f''(g)/[f'(g)]^3$ memiliki pembilang negatif, penyebut positif. Maka $g''\lt 0$.
+
+**28.** Letakkan $g=f^{-1}$. Karena $g$ mempunyai turunan taknol dan asumsi lokal teorema invers dipenuhi (khususnya cabang kontinu dan injektif pada interval), invers $g^{-1}=f$ diferensiabel di titik citra, dengan $f'(a)=1/g'(f(a))$. Ini bukan penggunaan kebalikan aturan tanpa syarat.
+
+##### D
+
+**29.** $y'=-x/y$ dan $y''=-(1+(y')^2)/y=-36/y^3$.
+
+**30.** Titiknya memenuhi $27+9=36$. $y'=-\sqrt{27}/3=-\sqrt3$; $y''=-36/27=-4/3$.
+
+**31.** $27+8=35$. $y'=-9/4$, $y''=-2x(35)/y^5=-210/32=-105/16$.
+
+**32.** $(3y^2+2)y'=-1$. Turunkan lagi: $(3y^2+2)y''+6y(y')^2=0$. Dengan mengganti $y'$, diperoleh
+
+```math
+y''=-\frac{6y}{(3y^2+2)^3}.
+```
+
+**33.** Pada $y=1$, hasil $y'=-1/5$, $y''=-6/125$.
+
+**34.** $y+xy'=0$, sehingga $y'=-y/x$. Turunkan: $2y'+xy''=0$, sehingga $y''=2y/x^2=24/x^3$. Cocok dengan $y=12/x$ yang turunannya $-12/x^2$ dan $24/x^3$ pada domain taknol.
+
+**35.** $2x+6yy'=0$, jadi $y'=-x/(3y)$. Turunan kedua dari identitas memberikan $2+6(y')^2+6yy''=0$. Pada $(1,2)$, $y'=-1/6$ sehingga
+
+```math
+y''=-\frac{2+6/36}{12}=-\frac{13}{72}.
+```
+
+**36.** Relasi $P=y^2-x^2=0$ di nol memiliki dua cabang $y=\pm x$ dengan turunan $1$ dan $-1$. $P_y=0$, sehingga rasio formal tidak boleh digunakan. Persamaan diferensial di titik ini hanyalah $0=0$.
+
+**37.** Cabang atas $f(x)=x^{3/2}$ pada $x\ge0$. Hasil bagi beda kanan $h^{3/2}/h=\sqrt h$ menuju nol. Tidak ada turunan biasa pada lingkungan dua sisi karena domain berakhir di nol.
+
+**38.** $P=x^2+y^2-1$, sehingga $P_{xx}=2,P_{xy}=0,P_{yy}=2,P_y=2y$. Pada $(0,1)$, $y'=0$, maka $y''=-2/2=-1$.
+
+**39.** Aturan rantai atas identitas $f(f(x))=x$ memberi
+
+```math
+f'(f(x))f'(x)=1.
+```
+
+Turunkan lagi, menggunakan aturan hasil kali:
+
+```math
+f''(f(x))[f'(x)]^2+f'(f(x))f''(x)=0.
+```
+
+**40.** Substitusi $x=a$ dan $f(a)=a$ memberi $[f'(a)]^2=1$. Dalam persamaan kedua, kita memperoleh $f''(a)(1+f'(a))=0$. Jika $f'(a)=1$, maka $f''(a)=0$. Jika $f'(a)=-1$, persamaan kedua tidak menentukan nilai $f''(a)$.
+
+#### Evaluasi bagian B
+
+1. Relasi $y^3+6y=x$ menentukan satu fungsi pada seluruh real. Buktikan melalui invers dan cari turunan pertama.
+2. Untuk relasi soal 1, hitung turunan pertama dan kedua pada $(x,y)=(7,1)$.
+3. Temukan gradien tangen $x^2+xy+y^2=7$ di $(1,2)$, bila ada cabang reguler.
+4. Tentukan dua titik di $x=2$ yang memenuhi $x^2+y^2=13$. Hitung turunan dan turunan kedua setiap cabang.
+5. Bedakan $P_y=0,P_x\ne0$ dari $P_x=P_y=0$ dalam masalah turunan implisit.
+6. Misalkan $g$ invers $t^3+3t$. Cari $g'(4)$ dan $g''(4)$.
+7. Misal $f(0)=2,f'(0)=-2,f''(0)=3,f'''(0)=4$ dan $f$ memiliki invers reguler. Hitung $g'''(2)$.
+8. Relasi $y^2=x^2$ mempunyai dua cabang yang tidak halus di nol bila tanda dapat berganti. Berikan satu dan buktikan.
+9. Untuk $x^3+y^3=28$, hitung $y''$ di $(1,3)$; jelaskan syarat.
+10. Benar atau salah: “Jika $P_x=P_y=0$ pada sebuah titik dalam relasi, maka tidak terdapat cabang diferensiabel yang melalui titik itu.” Buktikan jawaban.
+
+#### Kunci evaluasi
+
+**1.** $G(t)=t^3+6t$ kontinu, naik ketat (selisih kubik dan linear), citra real dari limit kedua ujung dan IVT. $G'\gt 0$. Inversnya $y=f(x)$ diferensiabel dengan $y'=1/(3y^2+6)$.
+
+**2.** Pada $(7,1)$, $y'=1/9$. Diferensiasi $(3y^2+6)y'=1$ memberi $(3y^2+6)y''+6y(y')^2=0$. Hasil $y''=-6/9^3=-2/243$.
+
+**3.** $1+2+4=7$. $(x+2y)y'=-(2x+y)$, sehingga $y'=-4/5$. Tangen $y-2=-(4/5)(x-1)$.
+
+**4.** $y=\pm3$. Turunan pertama $-x/y$ ialah $-2/3$ dan $2/3$. Turunan kedua $-13/y^3$ ialah $-13/27$ dan $13/27$.
+
+**5.** Jika $P_y=0,P_x\ne0$, asumsi turunan hingga akan menuntut $P_x=0$, kontradiksi. Jika keduanya nol, identitas diferensial hanya memberi $0=0$, sehingga turunan bisa ada dengan berbagai nilai atau tidak ada, tergantung relasi.
+
+**6.** $f(1)=4$, $f'(1)=6$, $f''(1)=6$. Hasil $g'(4)=1/6$, $g''(4)=-6/216=-1/36$.
+
+**7.** $g(2)=0$. Rumus ketiga memberi $(3\cdot3^2-4(-2))/(-2)^5=35/(-32)=-35/32$.
+
+**8.** Salah satu cabang ialah $y=|x|$ dan yang lain $y=-|x|$. Masing-masing memenuhi relasi; pada nol hasil bagi beda memiliki limit sisi berlawanan sehingga gagal diferensiabel.
+
+**9.** $1+27=28$ benar. Karena $y=3$ taknol, cabang akar kubik dua kali diferensiabel secara lokal. Rumus $y''=-2x(28)/y^5$ memberi $-56/243$.
+
+**10.** Salah. Relasi $P=y^2-x^2$ pada titik $(0,0)$ memenuhi $P_x=P_y=0$, tetapi dua cabang $y=x$ dan $y=-x$ diferensiabel. Jadi koefisien nol tidak menentukan status cabang.
+
+**Gerbang penguasaan:** minimal 32/40, dan jangan melanjutkan sebelum memahami perbedaan antara membuktikan cabang dan menghitung turunannya. Bila salah pada nomor 1 atau 5, ulangi B.3–B.4. Bila salah pada 2, 6, 7 atau 9, ulangi B.5–B.6 beserta aturan rantai dan hasil kali.
+
+#### Sumber dan batas
+
+- R4 Michael Spivak, *Calculus*, edisi keempat (2008), Ch12 hlm.239–243 (PDF258–262), problems 8–21 tentang turunan kedua invers, tingkat tinggi, keberadaan fungsi implisit melalui invers, lingkaran, kubik, tangen pada relasi umum, notasi Leibniz. Bagian aktual dibaca. Seluruh contoh dan latihan di sini dirancang baru; hasil antiturunan fungsi invers problem21 akan dibahas CI10, dan Schwarzian telah ditempatkan di CI05.
+- R3 Silvanus P. Thompson dengan Martin Gardner, *Calculus Made Easy* (1998), Bab X hlm.103–115 (PDF110–122), kemiringan tangen dan interpretasi geometri. Konsep diferensial historis dipahami dengan turunan berhingga, tidak dengan pembagian oleh nol.
+
+Teorema fungsi implisit umum dalam analisis multivariabel, turunan parsial lengkap dan kelengkungan parametrik tidak diklaim tercakup dalam bagian ini.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
+### Bab 6.1 C — Eksponensial alamiah, logaritma, dan fungsi hiperbolik
+
+#### 6.1 C.1 Definisi yang telah kita miliki
+
+Precalculus membangun pangkat real dengan basis positif, eksponensial kontinu dan logaritma sebagai inversnya. Kita telah membuktikan keberadaan bilangan $e$ sebagai batas atas terkecil jumlah parsial faktorial, serta kesetaraan dengan limit barisan majemuk:
+
+```math
+e=\sup_{m\ge0}\sum_{k=0}^m\frac1{k!}
+=\lim_{n\to\infty}\left(1+\frac1n\right)^n.
+```
+
+
+Sebagai pengingat bukti barisan bulat yang diperlukan, binomial memberi
+
+```math
+B_n=2+\sum_{j=2}^n\frac1{j!}\prod_{i=0}^{j-1}\left(1-\frac in\right).
+```
+
+Untuk setiap $j$ tetap dengan $j\le n$, seluruh faktor nonnegatif dan tidak berkurang saat $n$ bertambah satu. Selain itu muncul suku positif tambahan pada $B_{n+1}$. Jadi $B_n$ meningkat ketat. Faktor produk paling besar 1, dan $j!\ge2^{j-1}$ untuk $j\ge1$. Maka $B_n\le\sum_{j=0}^n1/j!\lt 3$ melalui jumlah geometri berhingga. Kelengkapan real menjamin limit supremumnya. Identitas dengan supremum jumlah faktorial mengikuti karena untuk setiap indeks akhir tetap $m$, $B_n$ lebih besar atau sama dengan jumlah $m+1$ suku pertamanya yang pada $n\to\infty$ menuju $\sum_{j=0}^m1/j!$. Oleh sebab itu limit $B_n$ merupakan batas atas semua jumlah parsial, sedangkan $B_n\le e$ dari ketaksamaan pertama; kedua batas memaksa limit sama dengan e.
+
+Kita akan menggunakan hasil tersebut dan sifat pangkat real yang telah dibangun, **bukan** mengasumsikan bahwa turunan eksponensial adalah eksponensial. Batas $2\lt e\lt 3$ dan estimasi faktorial telah dibuktikan dalam PC 6.1 C. Nilai sekitar 2,71828 hanya pendekatan.
+
+Spivak memilih konstruksi logaritma dari integral $\int_1^x dt/t$ terlebih dahulu. Karena integral baru disusun dalam CI09–10, kita mengambil jalur klasik dari problem 32 Chapter 18, yang memakai limit majemuk. Sesudah teorema fundamental kalkulus dibuktikan, kita akan menghubungkan kedua konstruksi. Ini menjaga urutan logis.
+
+Kata *exponent* berkaitan dengan Latin *exponere*, menempatkan keluar atau menerangkan. Kata *logarithm* berasal dari unsur Yunani *logos* (rasio/perhitungan) dan *arithmos* (bilangan). Nama tersebut merupakan konteks sejarah; definisinya berasal dari invers pangkat. John Napier mengembangkan logaritma untuk membantu perhitungan perkalian melalui penjumlahan. Logaritma alamiah modern tidak identik dengan normalisasi historis Napier.
+
+#### 6.1 C.2 Memperluas limit majemuk dari indeks bulat ke real
+
+Limit barisan $B_n=(1+1/n)^n\to e$ belum langsung membuktikan limit fungsi real $(1+1/t)^t$ saat $t\to+\infty$. Bila $t$ real besar, ambil $n=\lfloor t\rfloor$, sehingga $n\le t\lt n+1$. Semua basis di bawah lebih besar dari 1.
+
+```math
+\left(1+\frac1{n+1}\right)^n
+\le \left(1+\frac1t\right)^t
+\le \left(1+\frac1n\right)^{n+1}.
+```
+
+Pembatas kiri sama dengan $B_{n+1}/(1+1/(n+1))$, menuju $e$. Pembatas kanan sama dengan $B_n(1+1/n)$, juga menuju $e$. Teorema apit menyelesaikan limit positif.
+
+Dengan substitusi $h=1/t$, diperoleh limit dari kanan:
+
+```math
+\lim_{h\to0^+}(1+h)^{1/h}=e.
+```
+
+Untuk arah kiri, tulis $h=-u$ dengan $0\lt u\lt 1$, dan $v=u/(1-u)\gt 0$. Karena $1/(1-u)=1+v$ dan $1/u=1/v+1$,
+
+```math
+(1-u)^{-1/u}=(1+v)^{1/v}(1+v).
+```
+
+Ketika $u\to0^+$, $v\to0^+$, sehingga produknya menuju $e\cdot1=e$. Jadi
+
+```math
+\boxed{\lim_{h\to0}(1+h)^{1/h}=e.}
+```
+
+Domain $1+h\gt 0$ terpenuhi untuk semua $h$ cukup dekat nol, tetapi $h=0$ sendiri tidak digunakan. Dengan $h=1/t$, kita juga memperoleh limit $(1+1/t)^t=e$ saat $t\to-\infty$.
+
+##### Laju majemuk umum
+
+Untuk konstanta real $a$, jika $a\ne0$, tulis $u=a/n$. Bagi $n$ cukup besar, $1+a/n\gt 0$, dan
+
+```math
+\left(1+\frac an\right)^n=\left[(1+u)^{1/u}\right]^a\longrightarrow e^a.
+```
+
+Jika $a=0$, hasil selalu 1. Kontinuitas pangkat real sebagai fungsi basis positif membenarkan limit di ruas kanan. Argumen sama berlaku jika $n$ diganti variabel real $t\to+\infty$ atau $t\to-\infty$ dengan basis akhirnya positif.
+
+Contoh: $(1-3/n)^n\to e^{-3}$, meskipun untuk indeks kecil basis dapat negatif atau nol; limit hanya membutuhkan ekor yang sah.
+
+Sumber menyajikan bentuk limit sebagai model pertumbuhan proporsional. Perlu dicatat bahwa $\lim$ bukan “langkah dengan $n=\infty$”. Tidak ada satu operasi pembagian berhingga yang sama dengan pembagian oleh bilangan tak hingga.
+
+#### 6.1 C.3 Turunan logaritma tanpa menggunakan turunan eksponensial
+
+Untuk basis $b\gt 0$, $b\ne1$, definisikan $\log_b$ sebagai invers $x\mapsto b^x$. Kita telah memiliki kontinuitas dan hukum $\log_b(uv)=\log_bu+\log_bv$ dari Precalculus, bukan dari turunan.
+
+Definisikan $\ln x=\log_e x$ pada $x\gt 0$. Karena kontinuitas logaritma di $e$ dan teorema majemuk,
+
+```math
+\lim_{h\to0}\frac{\ln(1+h)}h
+=\lim_{h\to0}\ln\big((1+h)^{1/h}\big)
+=\ln e=1.
+```
+
+Kita belum menurunkan $\ln$ atau $\exp$ untuk mendapatkan hasil ini. Inilah alasan pembuktiannya tidak melingkar.
+
+Untuk titik tetap $a\gt 0$ dan $h\ne0$ cukup kecil,
+
+```math
+\begin{aligned}
+\frac{\ln(a+h)-\ln a}h
+&=\frac{\ln(1+h/a)}h\\
+&=\frac1a\frac{\ln(1+h/a)}{h/a}.
+\end{aligned}
+```
+
+Substitusi $u=h/a\to0$ memberi
+
+```math
+\boxed{(\ln x)'=\frac1x\quad(x\gt 0).}
+```
+
+Jika $b\gt 0,\ b\ne1$, perubahan basis $\log_b x=\ln x/\ln b$ menghasilkan
+
+```math
+(\log_b x)'=\frac1{x\ln b}.
+```
+
+Untuk $b\lt 1$, $\ln b\lt 0$, sehingga turunan basis tersebut negatif. Log basis 1 tidak ada karena fungsi $1^x$ konstan, tidak injektif.
+
+##### Mengapa e adalah basis alamiah?
+
+Jika kita memakai basis lain, turunan logaritmanya memiliki faktor $1/\ln b$. Tepat satu basis $b$ menghasilkan turunan $1/x$ untuk semua $x\gt 0$: harus $\ln b=1$; injektivitas $\ln$ memberi $b=e$. Ini arti tidak arbitrernya pilihan basis alamiah.
+
+Pada konstruksi integral Spivak, keunikan $e$ muncul sebagai solusi $\int_1^e dt/t=1$. Kelak kita akan membuktikan bahwa integral tersebut sama dengan $\ln e$ melalui FTC; saat ini tidak menggunakan fakta yang belum dibuktikan.
+
+#### 6.1 C.4 Turunan eksponensial dan pangkat real
+
+Fungsi $\exp(x)=e^x$ adalah invers $\ln$. Domain $\ln$ adalah $(0,\infty)$, citranya seluruh real, dan turunannya $1/x\ne0$. Teorema turunan invers yang sudah dibuktikan secara non-sirkular kini berlaku.
+
+```math
+\exp'(x)=\frac1{\ln'(\exp(x))}
+=\exp(x).
+```
+
+Dengan demikian $\exp(0)=1$ dan $\exp'=\exp$ merupakan **kesimpulan** dari konstruksi ini, bukan premisnya. Kita juga memperoleh keunikan basis yang turunannya sama dengan fungsinya: untuk basis $b\gt 0$, $b^x=\exp(x\ln b)$, sehingga
+
+```math
+(b^x)'=(\ln b)b^x.
+```
+
+Jika ini sama dengan $b^x$ pada satu titik, bagi dengan $b^x\gt 0$ memperoleh $\ln b=1$, jadi $b=e$. Kasus $b=1$ memiliki turunan 0.
+
+Identitas pangkat real dapat dituliskan ulang dengan $\exp$ dan $\ln$:
+
+```math
+b^{x+y}=b^xb^y,\qquad
+(b^x)^y=b^{xy},\qquad
+(ab)^x=a^xb^x\quad(a,b\gt 0).
+```
+
+Masing-masing mengikuti hukum tambah eksponensial atau tambah logaritma, yang telah dibangun melalui perpangkatan real. Basis negatif tidak termasuk konstruksi ini; sebagian pangkat rasional basis negatif telah memiliki definisi tersendiri.
+
+Untuk eksponen real tetap $r$, pada basis $x\gt 0$ definisikan $x^r=\exp(r\ln x)$. Aturan rantai memberi
+
+```math
+(x^r)'=\exp(r\ln x)\frac r x=rx^{r-1}.
+```
+
+Ini melengkapi aturan pangkat real yang belum kita gunakan sebelumnya. Pada titik $x=0$ atau basis negatif, formula tidak otomatis berlaku karena definisi logaritma positif tidak berlaku; gunakan definisi pangkat rasional/ekstensi serta periksa titik khusus.
+
+##### Limit akar dan perubahan basis
+
+Dari turunan $\exp$ di nol, kita memiliki
+
+```math
+\lim_{u\to0}\frac{e^u-1}{u}=1.
+```
+
+Untuk $b\gt 0$, tulis
+
+```math
+n(b^{1/n}-1)
+=(\ln b)\frac{e^{(\ln b)/n}-1}{(\ln b)/n}.
+```
+
+Jika $b\ne1$, hasil menuju $\ln b$; bila $b=1$, ruas kiri nol. Ini adalah limit penting dari akar ke-n, bukan sekadar pernyataan $b^{1/n}\to1$.
+
+Juga $\lim_{x\to+\infty}x\ln(1+c/x)=c$ dengan substitusi $u=c/x$ untuk $c\ne0$; kasus nol langsung.
+
+Untuk perubahan eksponensial bertipe pangkat tak tentu, ubah ke $\exp$. Contoh:
+
+```math
+(1+2h)^{3/h}
+=\exp\left(6\frac{\ln(1+2h)}{2h}\right)\longrightarrow e^6.
+```
+
+Tidak perlu aturan L'Hôpital atau teori deret Taylor untuk contoh ini.
+
+#### 6.1 C.5 Grafis, pertumbuhan, dan hubungan logaritma
+
+Pada Precalculus kita menunjukkan $\exp$ meningkat ketat, bernilai positif, mendekati nol saat $x\to-\infty$, dan membesar saat $x\to+\infty$. Sebagai pengingat, $e^n\ge1+n(e-1)\to+\infty$ melalui Bernoulli untuk bilangan bulat $n$, lalu gunakan monotonicitas untuk real. Hubungan $e^{-x}=1/e^x$ memberi sisi negatif. Maka logaritma, sebagai invers, tidak terbatas ke atas ketika argumen menuju $+\infty$, dan tidak terbatas ke bawah ketika argumen menuju $0^+$.
+
+Garis $y=0$ adalah asimtot mendatar $\exp$ di arah negatif; garis $x=0$ adalah asimtot tegak $\ln$ dari kanan. Grafis $\ln$ dan $\exp$ saling cermin terhadap garis $y=x$ pada skala sumbu setara.
+
+Hukum $\ln(ab)=\ln a+\ln b$ juga mempunyai pembuktian menggunakan turunan (sesudah kita membuktikan teorema turunan nol pada interval, di Bab 6.1 D). Tetapkan $b\gt 0$ dan $F(x)=\ln(bx)-\ln x$. Turunannya $b/(bx)-1/x=0$ pada interval positif. Maka $F(x)$ konstan; evaluasi di $x=1$ memberi konstanta $\ln b$. Pembuktian ini independen terhadap hukum log yang sebelumnya diperoleh dari perpangkatan.
+
+Perubahan basis berguna untuk komputasi tangan:
+$\log_{10}x=(\ln x)/(\ln10)$, dengan $\ln10\approx2,302585$.
+Jangan menggunakan perkiraan 2,302585 sebagai persamaan tepat.
+
+Contoh asal-usul historis: dalam model Napier, jika jarak tersisa dari suatu titik akhir adalah $s(t)\gt 0$ dan berubah menurut $s'=-s$, maka $s(t)=L e^{-t}$ (akan dibuktikan dengan persamaan diferensial). Sebuah ukuran perjalanan lain yang bergerak dengan laju tetap $L$ mempunyai nilai $Lt=L\ln(L/s)$. Rumus ini memiliki tanda dan skala berbeda dari $\ln s$ modern.
+
+Logaritma dapat irasional. Misalnya jika $\log_{10}2=p/q$ rasional dengan bilangan bulat $p,q\gt 0$, maka $10^p=2^q$. Tetapi ruas kiri mengandung faktor prima 5, sedangkan ruas kanan tidak. Ini bertentangan dengan faktorisasi prima unik; jadi $\log_{10}2$ irasional.
+
+
+##### Pengayaan: eksponensial konveks dan logaritma konkaf
+
+Ketaksamaan $e^t\ge1+t$ untuk setiap real $t$ dapat diperoleh dari Bernoulli pada basis $1+t/n\gt 0$ saat $n$ besar. Karena $(1+t/n)^n\ge1+t$ dan ruas kiri menuju $e^t$, hasilnya terbukti. Ketaksamaan ketat untuk $t\ne0$: jika $t\le-1$, jelas $e^t\gt 0\ge1+t$; jika $t\gt -1$ dan $t\ne0$, gunakan $(1+t/(2n))^n\ge1+t/2\gt 0$, lalu kuadratkan dan ambil limit. Hasil $e^t\ge(1+t/2)^2=1+t+t^2/4\gt 1+t$.
+
+Dengan menulis $t=\ln z$ untuk $z\gt 0$, kita memperoleh $\ln z\le z-1$, dengan kesamaan hanya $z=1$.
+
+Misalkan $z_1,\ldots,z_n\gt 0$, bobot $p_i\gt 0$ dan $\sum p_i=1$. Definisikan rata-rata aritmetika berbobot $A=\sum p_i z_i\gt 0$. Menggunakan ketaksamaan log pada masing-masing rasio $z_i/A$,
+
+```math
+\sum_i p_i\ln(z_i/A)\le\sum_i p_i(z_i/A-1)=0.
+```
+
+Sifat log memberi $\sum_i p_i\ln z_i\le\ln A$. Ambil eksponensial pada kedua sisi untuk memperoleh rata-rata geometri berbobot:
+
+```math
+\prod_i z_i^{p_i}\le\sum_i p_i z_i.
+```
+
+Kesamaan memerlukan seluruh $z_i=A$, karena semua bobot positif. Jika $p_i=1/n$, kita mendapatkan kembali ketaksamaan AM-GM biasa. Ini juga merupakan bentuk ketaksamaan konkavitas log: log dari rata-rata tidak lebih kecil dari rata-rata log.
+
+Untuk melihat konveksitas eksponensial, ambil bilangan real $t_i$, bobot sama seperti di atas, dan $B=\sum_i p_i t_i$. Ketaksamaan $e^{t_i-B}\ge1+t_i-B$ memberikan
+
+```math
+\sum_i p_i e^{t_i}\ge e^B[1+\sum_i p_i(t_i-B)]=e^B.
+```
+
+Khusus dua bobot ini adalah ketaksamaan konveksitas. Kata *convex* berasal dari Latin *convexus* (melengkung keluar) dan *concave* dari *concavus* (berongga). Definisi umum dan hubungan dengan turunan diperdalam pada CI07. Versi integral ketaksamaan Jensen memerlukan bahwa fungsi dan logaritmanya terintegralkan dengan tepat; kita tidak mengklaim bukti versi integral dari hasil berhingga ini saja.
+
+#### 6.1 C.6 Diferensiasi logaritmik
+
+Bila $F(x)\gt 0$ pada suatu lingkungan titik dan terdiferensialkan, aturan rantai memberikan
+
+```math
+(\ln F(x))'=\frac{F'(x)}{F(x)}.
+```
+
+Kuosien ini dinamai turunan logaritmik. Mengalikan kembali dengan $F(x)$ memperoleh turunan biasa. Metode ini bermanfaat ketika fungsi positif berbentuk hasil kali, hasil bagi, atau pangkat yang sulit dikembangkan.
+
+Contoh pada $x\gt 0$:
+
+```math
+Y(x)=\frac{(x+1)^3\sqrt{x^2+4}}{x^2}.
+```
+
+Semua faktor positif. Ambil logaritma:
+
+```math
+\ln Y=3\ln(x+1)+\tfrac12\ln(x^2+4)-2\ln x.
+```
+
+Turunkan kedua sisi:
+
+```math
+\frac{Y'}Y=\frac3{x+1}+\frac{x}{x^2+4}-\frac2x.
+```
+
+Maka
+
+```math
+Y'=Y\left(\frac3{x+1}+\frac{x}{x^2+4}-\frac2x\right).
+```
+
+Domain asli sesungguhnya lebih luas dari $x\gt 0$; untuk mendeskripsikan seluruh domain perlu menilai tanda $Y$ dan menangani titik nol secara terpisah.
+
+##### Logaritma nilai mutlak
+
+Untuk $x\ne0$, $\ln|x|$ didefinisikan. Jika $x\gt 0$ turunannya $1/x$; jika $x\lt 0$, tulis $\ln(-x)$, turunkan dengan rantai sehingga $(-1)/(-x)=1/x$.
+
+Lebih umum, jika $f$ terdiferensialkan di $a$ dan $f(a)\ne0$, kontinuitas memastikan tanda $f$ tetap pada lingkungan kecil. Maka
+
+```math
+(\ln|f|)'(a)=\frac{f'(a)}{f(a)}.
+```
+
+Ini memungkinkan diferensiasi logaritmik pada interval tempat fungsi asal negatif maupun positif, asalkan tidak nol. Jika $f(a)=0$, metode tidak sah di $a$. Fungsi asal masih mungkin terdiferensialkan; periksa langsung atau gunakan aturan biasa.
+
+Contoh: $G(x)=(x-3)^2/(x+1)$ untuk $x\ne-1$. Jika $x\ne3,-1$,
+
+```math
+\ln|G|=2\ln|x-3|-\ln|x+1|,
+\qquad G'=G\left(\frac2{x-3}-\frac1{x+1}\right).
+```
+
+Di $x=3$, logaritma gagal tetapi fungsi asal terdiferensialkan. Aturan hasil bagi memberi $G'(3)=0$. Setelah menyederhanakan, rumus turunan biasa menjadi $(x-3)(x+5)/(x+1)^2$ pada seluruh domain asli $x\ne-1$.
+
+##### Pangkat dengan basis dan eksponen berubah
+
+Misal $u(x)\gt 0$ dan $v(x)$ terdiferensialkan. Definisikan $Y=u^v=\exp(v\ln u)$. Turunkan bagian dalam dengan aturan hasil kali, lalu luar dengan aturan eksponensial:
+
+```math
+Y'=u^v\left(v'\ln u+v\frac{u'}u\right).
+```
+
+Rumus ini mencakup basis tetap maupun eksponen tetap sebagai kasus khusus. Untuk basis negatif berubah, logaritma real tidak tersedia; tidak ada perluasan buta rumus ini.
+
+Contoh $Y=x^x$, $x\gt 0$:
+
+```math
+\ln Y=x\ln x,\qquad Y'=x^x(\ln x+1).
+```
+
+Fungsi asli punya kandidat minimum di $x=e^{-1}$, karena tanda $\ln x+1$ berubah dari negatif ke positif; pembuktian umum hubungan tanda turunan dan monotonitas akan disusun dalam CI07. Di sini hasil tanda merupakan persiapan grafik.
+
+Contoh lain $Z=(2+x^2)^{\sin x}$ pada seluruh real:
+
+```math
+Z'=Z\left[\cos x\ln(2+x^2)+\frac{2x\sin x}{2+x^2}\right].
+```
+
+Jika $Z=(\sin x)^{\cos x}$, domain real menurut konstruksi log ialah $\sin x\gt 0$. Pengecualian tidak hilang hanya karena pada beberapa titik eksponen kebetulan bilangan bulat.
+
+##### Komposisi log dan eksponensial bertingkat
+
+Untuk $F(x)=e^{e^{x^2}}$, turunkan lapisan luar, tengah, dan dalam:
+
+```math
+F'(x)=e^{e^{x^2}}\,e^{x^2}\,2x.
+```
+
+Untuk $G(x)=\ln(1+\ln(1+e^x))$, semua argumen log positif. Hasil
+
+```math
+G'(x)=\frac{e^x}{(1+e^x)[1+\ln(1+e^x)]}.
+```
+
+Untuk $(\ln x)^{\ln x}$, domain konstruksi tersebut $x\gt 1$ sebab basis $\ln x$ harus positif. Ambil logaritma sekali lagi: $\ln Y=\ln x\,\ln(\ln x)$. Turunannya $Y'=\frac Yx[\ln(\ln x)+1]$.
+
+Contoh $\ln(\cos x)$ hanya berlaku ketika $\cos x\gt 0$. Turunannya $-\tan x$ di domain itu. Fungsi $\ln|\cos x|$ memiliki turunan yang sama pada domain lebih luas yaitu $\cos x\ne0$. Domain kedua fungsi berbeda walaupun rumus turunannya sama pada bagian yang bersesuaian.
+
+#### 6.1 C.7 Fungsi hiperbolik
+
+Istilah *hyperbola* berakar pada Yunani *hyperbolē*, melampaui. Fungsi hiperbolik diberi nama karena $\cosh^2x-\sinh^2x=1$, yaitu hubungan titik-titik pada hiperbola satuan $X^2-Y^2=1$, bukan lingkaran $X^2+Y^2=1$.
+
+Definisi:
+
+```math
+\sinh x=\frac{e^x-e^{-x}}2,\qquad
+\cosh x=\frac{e^x+e^{-x}}2,
+\qquad\tanh x=\frac{\sinh x}{\cosh x}.
+```
+
+Semua terdefinisi pada seluruh real, karena $\cosh x\gt 0$. Faktanya $\cosh x\ge1$ dengan kesamaan hanya ketika $x=0$, dari $u+1/u\ge2$ untuk $u\gt 0$.
+
+Hitung identitas utama dengan mengembangkan kuadrat:
+
+```math
+\cosh^2x-\sinh^2x
+=\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=1.
+```
+
+Membagi dengan $\cosh^2x$ menghasilkan $1-\tanh^2x=1/\cosh^2x$. Sudut hiperbolik ini bukan sudut lingkaran biasa. Interpretasi luas hiperbolik $x/2$ seperti gambar sumber memerlukan integral; kita tunda sampai pembahasan integral yang sah.
+
+Hukum tambah mengikuti $e^{x+y}=e^xe^y$:
+
+```math
+\begin{aligned}
+\sinh(x+y)&=\sinh x\cosh y+\cosh x\sinh y,\\
+\cosh(x+y)&=\cosh x\cosh y+\sinh x\sinh y .
+\end{aligned}
+```
+
+Untuk memeriksa tanda kedua, kalikan masing-masing bentuk eksponensial: suku silang $e^{x-y}$ dan $e^{y-x}$ terhapus saat dua hasil kali dijumlahkan. Yang tersisa adalah $(e^{x+y}+e^{-(x+y)})/2$.
+
+Dengan turunan $e^x$ dan $e^{-x}$:
+
+```math
+(\sinh x)'=\cosh x,\quad
+(\cosh x)'=\sinh x,\quad
+(\tanh x)'=\frac1{\cosh^2x}.
+```
+
+Turunan tangen hiperbolik diperoleh dari hasil bagi: pembilang turunan adalah $\cosh^2 x-\sinh^2x=1$, penyebut $\cosh^2x$.
+
+Jika kita mendefinisikan $\operatorname{sech}x=1/\cosh x$, $\operatorname{csch}x=1/\sinh x$, $\operatorname{coth}x=\cosh x/\sinh x$, aturan resiprokal dan hasil bagi memberi
+
+```math
+\begin{aligned}
+(\operatorname{sech}x)'&=-\operatorname{sech}x\tanh x,\\
+(\operatorname{csch}x)'&=-\operatorname{csch}x\operatorname{coth}x,\\
+(\operatorname{coth}x)'&=-\operatorname{csch}^2x .
+\end{aligned}
+```
+
+Dua fungsi terakhir memiliki domain $x\ne0$. $\operatorname{sech}$ terdefinisi pada seluruh real.
+
+##### Monoton dan invers hiperbolik
+
+$\sinh$ meningkat ketat dari $-\infty$ ke $+\infty$: jika $x\lt y$, maka $e^x\lt e^y$ dan $-e^{-x}\lt -e^{-y}$, sehingga jumlah meningkat. $\tanh x=(e^{2x}-1)/(e^{2x}+1)$ juga meningkat ketat, karena transformasi $(u-1)/(u+1)$ meningkat untuk $u\gt 0$ melalui perbandingan silang; citranya $(-1,1)$. Untuk $\cosh$, simetri genap membuatnya tidak injektif pada seluruh real. Restriksi ke $[0,\infty)$ meningkat ketat: untuk $1\le u\lt v$, $(v+1/v)-(u+1/u)=(v-u)(1-1/(uv))\gt 0$; gunakan $u=e^x$.
+
+Invers hiperbolik menggunakan nama $\operatorname{arsinh}$, $\operatorname{arcosh}$, $\operatorname{artanh}$ (juga ditulis $\sinh^{-1}$ dll., dengan arti fungsi invers bukan resiprokal). Domain masing-masing ialah $\mathbb R$, $[1,\infty)$, dan $(-1,1)$.
+
+Untuk menyelesaikan $x=\sinh y$, ambil $u=e^y\gt 0$. Persamaan menjadi $u^2-2xu-1=0$. Dari dua akar, hanya $u=x+\sqrt{x^2+1}$ positif. Maka
+
+```math
+\operatorname{arsinh}x=\ln(x+\sqrt{x^2+1}).
+```
+
+Untuk $x=\cosh y$ dengan $y\ge0$, $u=e^y\ge1$, dan $u^2-2xu+1=0$. Pilih $u=x+\sqrt{x^2-1}$ (di $x=1$ kedua akar sama). Maka
+
+```math
+\operatorname{arcosh}x=\ln(x+\sqrt{x^2-1})\quad(x\ge1).
+```
+
+Untuk $x=\tanh y$, tulis $x=(e^{2y}-1)/(e^{2y}+1)$. Selesaikan $e^{2y}=(1+x)/(1-x)\gt 0$ pada $|x|\lt 1$. Jadi
+
+```math
+\operatorname{artanh}x=\frac12\ln\frac{1+x}{1-x}.
+```
+
+Dengan teorema turunan invers dan identitas hiperbolik, $\cosh(\operatorname{arsinh}x)=\sqrt{1+x^2}$ karena cosh positif; $\sinh(\operatorname{arcosh}x)=\sqrt{x^2-1}$ karena argumen arcosh nonnegatif. Maka
+
+```math
+\begin{aligned}
+(\operatorname{arsinh}x)'&=\frac1{\sqrt{1+x^2}}\quad(x\in\mathbb R),\\
+(\operatorname{arcosh}x)'&=\frac1{\sqrt{x^2-1}}\quad(x\gt 1),\\
+(\operatorname{artanh}x)'&=\frac1{1-x^2}\quad(|x|\lt 1).
+\end{aligned}
+```
+
+Mengapa arcosh tidak mempunyai turunan kanan berhingga di 1? Karena cosh'(0)=sinh 0=0. Untuk $h\gt 0$, ambil $k=\operatorname{arcosh}(1+h)\gt 0$ sehingga $k\to0^+$. Kuosien invers ialah $k/(\cosh k-1)$, kebalikan dari $(\cosh k-\cosh0)/k\to0^+$, jadi menuju $+\infty$.
+
+Dekomposisi aljabar $\frac1{1-x^2}=\frac12(\frac1{1-x}+\frac1{1+x})$ dapat dipakai untuk memeriksa turunan artanh secara langsung dari formula log. Antiturunan dan integral tentu yang memanfaatkan ketiga invers di atas ditunda sampai CI10.
+
+#### 6.1 C.8 Latihan bertingkat
+
+Gunakan basis positif dalam pangkat real berubah. Jelaskan domain dan periksa titik yang dikeluarkan metode logaritmik. Tidak perlu menggunakan aturan L'Hôpital.
+1. $\lim_{n\to\infty}(1+4/n)^n$.
+2. $\lim_{n\to\infty}(1-2/n)^n$.
+3. $\lim_{t\to-\infty}(1+5/t)^t$.
+4. $\lim_{h\to0}(1-3h)^{2/h}$.
+5. $\lim_{h\to0}\ln(1+7h)/h$.
+6. $\lim_{n\to\infty}n(5^{1/n}-1)$.
+7. $\lim_{n\to\infty}n((1/4)^{1/n}-1)$.
+8. Jelaskan mengapa definisi e dari barisan saja belum cukup untuk limit real t.
+9. Buktikan $(\ln x)'=1/x$ tanpa memakai turunan exp.
+10. Turunkan $\log_3 x$ dan $\log_{1/2}x$.
+11. Turunkan $e^{5x-2}$.
+12. Turunkan $7^{x^2}$.
+13. Turunkan $x^{\sqrt2}$ pada domain yang dibenarkan konstruksi real.
+14. Turunkan $\ln(3-x^2)$.
+15. Turunkan $\ln|3-x^2|$.
+16. Turunkan $\ln(\sin(2x))$.
+17. Turunkan $e^{\sqrt{1+x^2}}$.
+18. Turunkan $\ln(2+\ln(1+e^{3x}))$.
+19. Cari turunan $Y=(x+2)^4/(x^3)$ untuk x&gt;0 dengan logaritmik.
+20. Cari turunan $Y=(x-1)^3/(x+2)$ pada domain asli.
+21. Turunkan $Y=(1+x^2)^{3x}$.
+22. Turunkan $x^{\sin x}$ pada x&gt;0.
+23. Turunkan $(\cos x)^{\tan x}$ dengan syarat domain.
+24. Turunkan $(\ln x)^3$ dan bedakan dari $(\ln x)^{\ln x}$.
+25. Turunkan $\exp(\exp(2x))$.
+26. Jika $\ln Y=2x-\ln(1+x^2)$, tentukan Y' untuk Y&gt;0.
+27. Buktikan $\cosh x\ge1$ dengan aljabar.
+28. Buktikan $\cosh^2x-\sinh^2x=1$ dari definisi.
+29. Turunkan $\sinh(4x^2)$.
+30. Turunkan $\ln(\cosh x)$.
+31. Turunkan $\tanh(2x+1)$.
+32. Turunkan $\operatorname{arsinh}(x^2)$ dan catat domain.
+33. Turunkan $\operatorname{arcosh}(2x)$, dan tinjau ujung domain.
+34. Turunkan $\operatorname{artanh}(3x)$ beserta domain.
+35. Selesaikan $\sinh y=3$ untuk y real.
+36. Selesaikan $\cosh y=5/3$ untuk y≥0.
+37. Selesaikan $\tanh y=-1/2$.
+38. Jelaskan mengapa $\log_{10}3$ irasional.
+
+#### 6.1 C.9. Solusi latihan
+
+1. $e^4$ melalui limit majemuk dengan a=4.
+2. $e^{-2}$; basis positif bagi n&gt;2.
+3. $e^5$; substitusi u=5/t menuju nol dari kiri.
+4. Tulis $\exp[-6\ln(1-3h)/(-3h)]\to e^{-6}$.
+5. 7 dari limit log alamiah dan skala.
+6. $\ln5$, dari turunan exp di nol.
+7. $\ln(1/4)=-\ln4$.
+8. Barisan bulat bukan semua t real. Apit dengan $n=\lfloor t\rfloor$: $B_{n+1}/(1+1/(n+1))\le(1+1/t)^t\le B_n(1+1/n)$, keduanya menuju e.
+9. Limit $\ln(1+h)/h=\ln((1+h)^{1/h})\to1$, lalu kuosien di a&gt;0 ialah $a^{-1}\ln(1+h/a)/(h/a)$.
+10. $1/(x\ln3)$ dan $1/(x\ln(1/2))$, x&gt;0.
+11. $5e^{5x-2}$.
+12. $2x(\ln7)7^{x^2}$.
+13. $\sqrt2 x^{\sqrt2-1}$ pada x&gt;0.
+14. $-2x/(3-x^2)$ untuk $|x|\lt \sqrt3$.
+15. $-2x/(3-x^2)$ untuk $x\ne\pm\sqrt3$.
+16. $2\cot(2x)$ hanya saat sin(2x)&gt;0.
+17. $xe^{\sqrt{1+x^2}}/\sqrt{1+x^2}$, semua real.
+18. $3e^{3x}/[(1+e^{3x})(2+\ln(1+e^{3x}))]$, semua real.
+19. $Y'=Y[4/(x+2)-3/x]$.
+20. Untuk x≠1,−2 gunakan $Y[3/(x-1)-1/(x+2)]$, menyederhana ke $(x-1)^2(2x+7)/(x+2)^2$. Di x=1 aturan hasil bagi memberi 0; domain lengkap x≠−2.
+21. $Y'=Y[3\ln(1+x^2)+6x^2/(1+x^2)]$.
+22. $x^{\sin x}(\cos x\ln x+\sin x/x)$.
+23. Saat cos x&gt;0, turunan $Y[\sec^2x\ln(\cos x)-\tan^2x]$.
+24. Pertama $3(\ln x)^2/x$ pada x&gt;0; kedua $Y[\ln(\ln x)+1]/x$ pada x&gt;1.
+25. $2e^{2x}e^{e^{2x}}$.
+26. $Y'=Y(2-2x/(1+x^2))$, dengan $Y=e^{2x}/(1+x^2)$.
+27. Tulis u=e^x&gt;0. $(u-1)^2\ge0$ memberi $u+1/u\ge2$; kesamaan u=1, x=0.
+28. Kurangi kuadrat: $(e^x+e^{-x})^2-(e^x-e^{-x})^2=4e^xe^{-x}=4$; bagi 4.
+29. $8x\cosh(4x^2)$.
+30. $\sinh x/\cosh x=\tanh x$, semua real.
+31. $2/\cosh^2(2x+1)$.
+32. $2x/\sqrt{1+x^4}$ pada semua real.
+33. $2/\sqrt{4x^2-1}$ untuk x&gt;1/2. Domain asli x≥1/2, turunan kanan di 1/2 tidak berhingga.
+34. $3/(1-9x^2)$ untuk $|x|\lt 1/3$.
+35. $e^y=3+\sqrt{10}$, jadi $y=\ln(3+\sqrt{10})$.
+36. $e^y=5/3+4/3=3$ sehingga y=ln3; cabang negatif juga −ln3 bila tanpa restriksi.
+37. $e^{2y}=(1/2)/(3/2)=1/3$ sehingga $y=-\frac12\ln3$.
+38. Jika $p/q$ rasional positif, $10^p=3^q$ bertentangan dengan faktorisasi prima.
+
+#### 6.1 C.10. Evaluasi penguasaan
+
+1. Hitung $\lim_{h\to0}(1+5h)^{-2/h}$ dan jelaskan basis.
+2. Dari limit majemuk dan teori invers, buktikan turunan exp di a tanpa mengasumsikan exp'=exp.
+3. Hitung turunan $H(x)=\ln|x^2-9|$.
+4. Hitung turunan $(x^2+3)^{x^2}$ dan tentukan domain.
+5. Hitung turunan $\ln(1+e^{x^3})$.
+6. Jika $F=(x-2)^2(x+1)$, gunakan logaritmik lalu tentukan F'(2), dengan mengingat domain metode.
+7. Buktikan turunan tanh dari definisi eksponensial.
+8. Selesaikan tanh y = 2/3 dan hitung turunan artanh di 2/3.
+
+#### 6.1 C.11. Kunci evaluasi
+
+1. Basis positif saat h dekat 0. Log ekspresi $-2\ln(1+5h)/h\to-10$, hasil $e^{-10}$.
+2. Log kontinuitas memberi $\ln(1+h)/h\to\ln e=1$. Kuosien log di b&gt;0 memberi ln'(b)=1/b. Invers exp pada ln'(exp(a))≠0 memberi exp'(a)=1/[1/exp(a)]=exp(a).
+3. $2x/(x^2-9)$ pada x≠±3.
+4. $Y'=Y[2x\ln(x^2+3)+2x^3/(x^2+3)]$; basis positif semua real.
+5. $3x^2e^{x^3}/(1+e^{x^3})$.
+6. Untuk x≠2,−1, F'=F[2/(x-2)+1/(x+1)]=$3x(x-2)$. Aturan produk memberi F'(2)=0 dan F'(-1)=9; fungsi polinom domain seluruh real.
+7. Sinh'=cosh, cosh'=sinh, hasil bagi $(\cosh^2-\sinh^2)/\cosh^2=1/\cosh^2$.
+8. $y=\frac12\ln5$. Turunan $1/(1-4/9)=9/5$.
+
+Kerjakan kembali soal yang gagal beserta alasan syarat dan domain sebelum melanjutkan; target pribadi minimal 7 dari 8 evaluasi benar. Evaluasi lengkap CI06 akan disusun terpisah.
+
+#### 6.1 C.12 Kredit dan batas materi
+
+- R4 Michael Spivak, *Calculus* edisi keempat (2008), Ch18 pp. 339–362 (dibaca langsung): pp.339–351 konstruksi exp/log, dan problem 1–20, 32–39,49 pp.351–362 sesuai topik. Jalur integral, masalah integral, L'Hôpital, Jensen/konveksitas serta deret Taylor belum digunakan sebagai dasar; ditempatkan di tahap terkait. Pembuktian jalur klasik dari problem 32 disusun ulang dari hasil PC6.1 C.
+- R3 Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Ch XIV pp.150–174, Ch XV pp.175–183 (dibaca langsung). Notasi majemuk, turunan log, pangkat berubah, dan identitas hiperbolik ditulis dengan kontrol domain dan limit; contoh/latihan baru.
+- R7 Courant–Robbins, revisi Stewart, *What Is Mathematics?* edisi kedua (1996), VIII §6 pp.443–452, berdasarkan audit halaman lengkap OCR tim penulis: log dan exp, hukum log, e, limit majemuk, turunan, logaritmik, hiperbolik. Jalur integral dan deret log ditunda hingga teorema fundamental dan Calc II. Rumus, narasi dan soal disusun secara orisinal.
+
+### Bab 6.1 D — Pertumbuhan, persamaan diferensial, dan fungsi datar
+
+#### 6.1 D.1 Perbandingan pertumbuhan dengan limit
+
+Kita telah membuktikan turunan eksponensial dan logaritma tanpa integral. Sekarang kita memakai teorema itu untuk memahami laju pertumbuhan dan persamaan yang menyatakan hubungan antara suatu fungsi dengan turunannya.
+
+Namun kita mulai dengan hasil asimtotik yang tidak memerlukan kalkulus lanjut. Kata *asimtotik* berasal dari Yunani *asymptōtos*, tidak berjumpa; sekarang artinya perilaku ketika argumen mendekati batas tertentu, misalnya tak hingga.
+
+Precalculus telah membuktikan bahwa eksponensial basis tetap $b\gt 1$ mengalahkan setiap pangkat positif tetap. Untuk meninjau bukti, misal $m\ge0$ bilangan bulat, $k\gt 0$ dan $n$ bilangan asli. Dari ekspansi binomial, dengan $c=e^k-1\gt 0$,
+
+```math
+e^{kn}=(1+c)^n\ge \binom n{m+1}c^{m+1}.
+```
+
+Untuk $n\ge2(m+1)$, setiap faktor dalam $n(n-1)\cdots(n-m)$ paling sedikit $n/2$. Maka
+
+```math
+\frac{e^{kn}}{n^m}\ge
+\frac{c^{m+1}}{2^{m+1}(m+1)!}n\longrightarrow+\infty.
+```
+
+Untuk $x$ real besar, pilih $n=\lfloor x\rfloor$. Karena $e^{kx}\ge e^{kn}$ dan $x^m\le(n+1)^m$, diperoleh limit yang sama; faktor $n^m/(n+1)^m\to1$. Untuk pangkat real tetap $r\gt 0$, pilih $m$ bilangan bulat dengan $m\ge r$, dan gunakan $x^r\le x^m$ ketika $x\ge1$.
+
+Kesimpulan yang akan kita perlukan:
+
+```math
+\lim_{x\to+\infty}x^r e^{-kx}=0\quad(k\gt 0),
+\qquad
+\lim_{x\to+\infty}\frac{(\ln x)^r}{x^k}=0\quad(r,k\gt 0).
+```
+
+Pernyataan kedua mengikuti pernyataan pertama dengan $u=\ln x$, sehingga $x=e^u$ dan $u\to+\infty$. Mengganti $x=1/t$ memberikan $t^k|\ln t|^r\to0$ ketika $t\to0^+$.
+
+Contoh: $x^x=\exp(x\ln x)$ pada $x\gt 0$ menuju 1 ketika $x\to0^+$ karena $x\ln x\to0$. Sebaliknya $x^x/e^{5x}=\exp[x(\ln x-5)]$ menuju tak hingga saat $x\to+\infty$.
+
+##### Klasifikasi pertumbuhan
+
+Untuk $f,g$ positif pada akhirnya dan keduanya menuju $+\infty$, katakan $f$ tumbuh lebih cepat dari $g$ bila $f/g\to+\infty$. Katakan orde pertumbuhan sama bila $f/g\to C$ dengan $0\lt C\lt \infty$. Tidak semua pasangan fungsi dapat dibandingkan dengan tiga kategori tersebut.
+
+Misalnya $f(x)=x(2+\sin x)$ dan $g(x)=x$ untuk $x\gt 0$. Keduanya menuju tak hingga, tetapi rasionya $2+\sin x$ berosilasi antara 1 dan 3. Tidak ada kategori rasio-limit yang berlaku.
+
+Jika $f/g\to+\infty$, maka $(f+g)/f=1+g/f\to1$. Penambahan bagian lebih lambat tidak mengubah orde dominan. Jika $\ln f/\ln g\ge c\gt 1$ untuk semua $x$ cukup besar, maka $f/g\ge g^{c-1}\to+\infty$. Syarat log berguna untuk membandingkan pangkat bertingkat.
+
+Contoh urutan bertahap dari yang lambat:
+
+```math
+\ln x,\quad(\ln x)^3,\quad x,\quad x^2,\quad x^2\ln x,\quad e^x,\quad e^{3x},\quad x^x.
+```
+
+Setiap rasio fungsi sebelah kanan terhadap sebelah kirinya menuju tak hingga. Sebaliknya $x^2+\ln x$ mempunyai orde sama dengan $x^2$, dan $\ln(5x)$ mempunyai orde sama dengan $\ln x$.
+
+Untuk fungsi seperti $(\ln x)^x$, tulis sebagai $\exp(x\ln\ln x)$ pada $x\gt 1$. Ia tumbuh lebih cepat daripada $e^{cx}$ untuk konstanta $c$, karena $\ln\ln x\to+\infty$, tetapi lebih lambat daripada $x^x=\exp(x\ln x)$.
+
+Tidak ada fungsi kontinu yang tumbuh paling cepat di antara semua fungsi kontinu yang menuju tak hingga. Bahkan untuk setiap daftar $g_1,g_2,\ldots$ fungsi kontinu, kita dapat membangun fungsi kontinu $F$ yang mendominasi tiap anggota dengan magnitudo. Untuk setiap bilangan bulat $n\ge1$, tetapkan
+
+```math
+M_n=1+n+n\max_{\substack{1\le i\le n\\ n-1\le x\le n+1}}|g_i(x)|.
+```
+
+Maksimum ada dan berhingga melalui kontinuitas pada interval kompak. Hubungkan titik $(n,M_n)$ oleh garis lurus, dan definisikan $F$ kontinu secara konstan di bawah 1. Untuk $x\in[n,n+1]$ dan $i\le n$, kedua nilai ujung $M_n,M_{n+1}$ paling sedikit $1+n+n|g_i(x)|$, sehingga interpolasinya juga. Maka $F(x)/(1+|g_i(x)|)\ge n$ dan menuju tak hingga untuk tiap $i$ tetap. Tidak ada klaim tentang pertumbuhan suatu integral dari fungsi ini; integral belum dibangun.
+
+#### 6.1 D.2 Lemma turunan nol tanpa mengasumsikan teorema nilai rata-rata
+
+Persamaan diferensial di bawah memerlukan fakta bahwa fungsi dengan turunan nol pada interval bersambung harus konstan. Teorema nilai rata-rata penuh akan datang dalam CI07, sehingga kita buktikan kasus khusus ini secara mandiri.
+
+**Lemma.** Jika $F$ kontinu pada $[p,q]$ dan terdiferensialkan di $(p,q)$ dengan $F'=0$ di sana, maka $F$ konstan pada interval itu.
+
+Pilih dahulu dua titik interior sembarang $u\lt v$. Andaikan $F(u)\ne F(v)$; tanpa mengurangi umum, jika perlu ganti $F$ menjadi $-F$ agar kemiringan sekan $s=(F(v)-F(u))/(v-u)\gt 0$.
+
+Belah interval $[u,v]$ menjadi dua bagian sama panjang. Kemiringan sekan interval besar adalah rata-rata kemiringan kedua interval kecil, maka sedikitnya satu interval kecil memiliki kemiringan setidaknya $s$. Pilih interval itu, lalu ulangi. Kita mendapatkan interval tertutup bersarang $[u_n,v_n]\subseteq[u,v]$, panjang $(v-u)/2^n\to0$, dengan semua kemiringan setidaknya $s$.
+
+Dari kelengkapan/nested interval yang sudah dibuktikan, ada titik bersama tunggal $c\in[u,v]\subset(p,q)$. Karena $F'(c)=0$, untuk $\varepsilon=s/2$ ada $\delta\gt 0$ sehingga
+
+```math
+|F(t)-F(c)|\le\varepsilon|t-c|
+\quad\text{bila }|t-c|\lt \delta .
+```
+
+Ketaksamaan juga benar pada $t=c$. Untuk $n$ cukup besar, kedua ujung interval dekat $c$; karena $u_n\le c\le v_n$,
+
+```math
+\begin{aligned}
+|F(v_n)-F(u_n)|
+&\le|F(v_n)-F(c)|+|F(c)-F(u_n)|\\
+&\le\varepsilon[(v_n-c)+(c-u_n)]\\
+&=\varepsilon(v_n-u_n).
+\end{aligned}
+```
+
+Maka magnitudo kemiringan paling besar $\varepsilon=s/2$, kontradiksi. Jadi $F(u)=F(v)$ untuk semua titik interior. Kontinuitas pada kedua ujung memperluas kesamaan ke $p,q$.
+
+Bukti tersebut juga berlaku pada interval terbuka atau tak terbatas dengan memilih sembarang subinterval tertutup di dalamnya. Jika domain terpisah menjadi beberapa interval, konstanta bisa berbeda pada tiap komponen; jangan menyimpulkan satu konstanta secara global tanpa syarat interval bersambung.
+
+
+##### Pengayaan: kapan dua pangkat saling bertukar?
+
+Kita dapat memperkuat lemma pembelahan interval tadi menjadi kasus ketat tanda turunan tanpa memakai MVT penuh. Jika $F'(c)\gt 0$ di setiap titik interior, tidak mungkin $F(u)\ge F(v)$ untuk dua titik interior $u\lt v$. Jika sekan awal bernilai $s\le0$, pilih pada setiap pembelahan subinterval yang kemiringannya tidak melebihi $s$. Interval bersarang menuju titik interior $c$. Karena $F'(c)\gt 0$, untuk $t$ dekat $c$ dan $t\ne c$, kuosien di $c$ lebih besar dari $F'(c)/2\gt 0$. Untuk interval kecil $u_n\le c\le v_n$, kemiringan merupakan rata-rata berbobot kuosien dari kiri dan kanan di $c$ (jika salah satu ujung sama dengan $c$, gunakan kuosien ujung lain). Maka ia positif, kontradiksi. Dengan menerapkan hasil pada $-F$, tanda negatif menghasilkan fungsi menurun ketat. Ini cukup untuk contoh berikut; pembuktian MVT umum tetap pada bab CI07.
+
+Untuk $x,y\gt 0$, persamaan $x^y=y^x$ ekuivalen dengan
+
+```math
+y\ln x=x\ln y,\quad \frac{\ln x}x=\frac{\ln y}y .
+```
+
+Definisikan $K(x)=\ln x/x$. Turunannya
+
+```math
+K'(x)=\frac{1-\ln x}{x^2}.
+```
+
+Karena log meningkat, $K$ meningkat ketat di $(0,e)$ dan menurun ketat di $(e,\infty)$. Ia bernilai nol di 1, negatif pada $(0,1)$, positif pada $(1,\infty)$, serta $K(e)=1/e$ maksimum. Limit di tak hingga nol (dominasi D.1), dan di $0^+$ negatif tak hingga karena $\ln x\lt 0$ untuk x kecil serta magnitudo $|\ln x|/x$ membesar.
+
+Untuk $0\lt x\le1$ atau $x=e$, satu-satunya solusi positif $y$ adalah $y=x$. Untuk $1\lt x\lt e$, terdapat tepat satu $y\gt e$ dengan nilai $K(y)=K(x)$, karena kontinuitas, limit ujung 0, dan monotonitas ketat. Untuk $x\gt e$, terdapat tepat satu $1\lt y\lt e$ dengan sifat yang sama. Dengan demikian relasi terdiri dari diagonal $y=x$ dan dua cabang yang saling dipertukarkan oleh refleksi pada diagonal, mendekati pertemuan $(e,e)$ karena $K(x)\to1/e$ dan cabang menurun kontinu yang mempunyai nilai maksimum batas $K(e)=1/e$; titik pertemuan itu sendiri juga memenuhi relasi.
+
+Sebagai contoh, jika $x,y$ bilangan asli dan $x\lt y$, maka mereka harus memenuhi $1\lt x\lt e\lt y$. Karena $2\lt e\lt 3$, satu-satunya kandidat x ialah 2. Nilai y=4 memenuhi $2^4=4^2$, dan keunikan cabang membuktikan tidak ada pasangan bilangan asli lainnya selain pertukaran ini dan pasangan diagonal. Untuk membandingkan $e^\pi$ dengan $\pi^e$, gunakan $\pi\gt e$ (dari $\pi\gt 3\gt e$) dan $K(\pi)\lt K(e)$, sehingga $e\ln\pi\lt \pi$, lalu $\pi^e\lt e^\pi$.
+
+Definisikan cabang $y=g(x)\gt e$ ketika $1\lt x\lt e$. Tulis $g=K_2^{-1}\circ K_1$, dengan $K_1$ restriksi K pada $(1,e)$ dan $K_2$ restriksi K pada $(e,\infty)$. Keduanya injektif kontinu dan $K_2'(g(x))\ne0$, sehingga teorema turunan invers dan rantai memberi
+
+```math
+g'(x)=\frac{K'(x)}{K'(g(x))}
+=\frac{g(x)^2(1-\ln x)}{x^2(1-\ln g(x))}\lt 0.
+```
+
+Ini bukan diferensiasi implisit yang mengasumsikan keberadaan cabang; cabang dan keterdiferensialannya sudah dibuktikan dengan invers restriksi. Pada pertemuan $x=e$, formula tersebut tidak langsung berlaku karena penyebut nol.
+
+#### 6.1 D.3 Persamaan diferensial orde pertama dan keunikan
+
+Persamaan diferensial (*differential equation*) adalah hubungan yang melibatkan fungsi tak diketahui dan satu atau lebih turunannya. Orde ialah turunan tertinggi yang muncul. Dalam persamaan $y'=cy$, orde satu dan $c$ konstan.
+
+Kita sudah memiliki satu kandidat solusi $y(x)=Ke^{cx}$, $K$ konstanta. Substitusi membuktikan bahwa $y'=cKe^{cx}=cy$.
+
+Sekarang buktikan bahwa **setiap** solusi real terdiferensialkan di suatu interval bersambung berbentuk demikian. Misal $y'=cy$, dan definisikan $G(x)=y(x)e^{-cx}$. Turunannya
+
+```math
+G'(x)=y'(x)e^{-cx}-cy(x)e^{-cx}=0.
+```
+
+Lemma D.2 memberi $G(x)=K$ konstan, sehingga
+
+```math
+\boxed{y(x)=Ke^{cx}.}
+```
+
+Bukti ini tidak pernah membagi oleh $y$. Jadi ia juga menangani solusi nol dan titik saat $y(x)=0$.
+
+Jika diketahui kondisi awal $y(x_0)=y_0$, maka $K=y_0e^{-cx_0}$ dan solusi tunggal adalah
+
+```math
+y(x)=y_0e^{c(x-x_0)}.
+```
+
+Kata *keunikan* berarti tidak ada dua fungsi berbeda yang memenuhi persamaan dan data awal pada interval yang sama, bukan hanya kita menemukan satu kandidat.
+
+Pendekatan yang memakai $\ln|y|$ juga mungkin pada interval yang tidak memiliki nol: $(\ln|y|)'=c$, sehingga $|y|=Ke^{cx}$, $K\gt 0$. Namun ini tidak langsung menangani solusi nol maupun melintasi titik nol. Bukti faktor pengali di atas lebih kuat dan singkat.
+
+Lebih umum, jika $H$ terdiferensialkan dan $y'=H'(x)y$, maka $(ye^{-H})'=0$ sehingga $y=Ke^{H(x)}$. Kita memakai fungsi $H$ yang telah diberikan, bukan mengasumsikan setiap koefisien kontinu sudah memiliki antiturunan (hal itu akan dibuktikan dalam bab integral).
+
+##### Karakterisasi eksponensial dan logaritma kontinu
+
+Misal $F:\mathbb R\to\mathbb R$ kontinu dan memenuhi $F(x+y)=F(x)F(y)$. Jika $F(0)=0$, maka $F(x)=F(x)F(0)=0$ untuk semua $x$. Jika tidak, $F(0)=F(0)^2$ memaksa $F(0)=1$. Maka $F(x)F(-x)=1$, sehingga tak nol; dan $F(x)=F(x/2)^2\gt 0$.
+
+Ambil $b=F(1)\gt 0$. Induksi memberi $F(n)=b^n$ untuk bilangan bulat positif, dan aturan invers memberi bilangan bulat negatif. Untuk $p/q$ rasional, $q\gt 0$, berlaku $F(p/q)^q=F(p)=b^p$; karena nilai positif, $F(p/q)=b^{p/q}$. Kepadatan rasional dan kontinuitas memperluas ke semua real: $F(x)=b^x$. Tanpa kontinuitas, kesimpulan ini tidak otomatis sah.
+
+Jika ditambah $F'=F$, untuk kasus bukan nol kita sudah membuktikan $F=e^x$. Kasus nol juga memenuhi. Sebaliknya, jika sebuah solusi bukan nol dari $F'=F$ dianggap sebagai titik awal, konstruk faktor pengali atau lemma turunan nol menunjukkan fungsi tak pernah nol, dan normalisasi $F(0)=1$ memaksa solusi eksponensial. Jadi karakterisasi itu konsisten dengan definisi majemuk sebelumnya, bukan alasan untuk membuktikan majemuk dengan mengasumsikan turunannya.
+
+Untuk fungsi kontinu $L:(0,\infty)\to\mathbb R$ dengan $L(xy)=L(x)+L(y)$, pertimbangkan $A(t)=L(e^t)$. Maka $A(s+t)=A(s)+A(t)$. Induksi, invers, dan pembagian bulat memberi $A(r)=rA(1)$ pada rasional $r$; kontinuitas memberi $A(t)=tA(1)$ pada real. Karena $t=\ln x$, diperoleh $L(x)=L(e)\ln x$, termasuk fungsi nol.
+
+#### 6.1 D.4 Pertumbuhan dan peluruhan sebagai model
+
+Jika persediaan $P(t)\gt 0$ diasumsikan berubah dengan laju sebanding dengan jumlah yang sedang ada, $P'=rP$ dengan $r$ konstan, solusi adalah
+
+```math
+P(t)=P_0e^{rt}.
+```
+
+Satuan $r$ adalah kebalikan satuan waktu, sehingga eksponen $rt$ tidak berdimensi. Untuk model pertumbuhan, $r\gt 0$; peluruhan memiliki $r=-k\lt 0$ dengan $k\gt 0$.
+
+Pada model pertumbuhan diskret, membagi interval waktu $t$ menjadi $n$ bagian dan memakai faktor $1+rt/n$ pada tiap bagian memberi $P_n(t)=P_0(1+rt/n)^n$. Limit majemuk dari Bab C menunjukkan $P_n(t)\to P_0e^{rt}$. Ini menghubungkan model majemuk dengan persamaan laju kontinu. Keduanya memakai asumsi bahwa faktor pertumbuhan hanya bergantung jumlah saat ini dan laju nominal tetap.
+
+**Contoh pertumbuhan.** Populasi awal 700 unit, laju model $r=0,04$ per jam. Setelah 10 jam, model memberi $700e^{0,4}\approx1044,28$ unit. Waktu penggandaan $T$ memenuhi $e^{0,04T}=2$, sehingga $T=\ln2/0,04\approx17,33$ jam.
+
+Jika nominal bunga 6% setahun, modal Rp1.000.000, tanpa tambahan/penarikan/biaya dan dengan penggabungan kontinu selama tiga tahun, model nominal memberi $10^6e^{0,18}$ rupiah. Ini ilustrasi matematika, bukan pernyataan hasil investasi aktual atau anjuran finansial.
+
+##### Peluruhan, waktu paruh, dan konstanta waktu
+
+Model $Q'= -kQ$ dengan $k\gt 0$ memiliki solusi $Q(t)=Q_0e^{-kt}$. Jika $Q_0\gt 0$, waktu paruh (*half-life*) $T_{1/2}$ ditetapkan dari $Q(t+T_{1/2})=Q(t)/2$.
+
+```math
+T_{1/2}=\frac{\ln2}{k}.
+```
+
+Konstanta waktu $\tau=1/k$ adalah waktu hingga jumlah tersisa $1/e$ dari jumlah awal. Kedua ukuran berbeda: $T_{1/2}=\tau\ln2$.
+
+Misalnya $Q(0)=120$ unit dan $Q(4)=90$ unit, dengan waktu dalam menit. Maka $90/120=e^{-4k}$ memberi $k=\ln(4/3)/4$ per menit. Waktu paruh $4\ln2/\ln(4/3)\approx9,64$ menit. Kita tidak perlu mengestimasi laju hanya dari selisih aritmetika; model proporsional memerlukan log rasio.
+
+Pada model radioaktivitas, peluruhan rata-rata sebanding jumlah inti yang belum meluruh. Persamaan ini adalah model statistik; ia tidak menentukan saat meluruhnya satu atom.
+
+##### Pendinginan Newton, sinyal, dan penyerapan
+
+Jika suhu lingkungan konstan $M$ dan suhu benda $T(t)$ mengikuti model $T'=-k(T-M)$, definisikan selisih $U=T-M$. Karena $M$ konstan, $U'=T'=-kU$. Solusi adalah
+
+```math
+T(t)=M+(T_0-M)e^{-kt}.
+```
+
+Berlaku pula untuk benda yang mula-mula lebih dingin dari lingkungan: $T_0-M\lt 0$, sehingga suhu mendekati $M$ dari bawah. Jika $M$ berubah terhadap waktu atau laju perpindahan panas tidak proporsional, model ini tidak otomatis berlaku.
+
+Contoh: $M=25^\circ\mathrm C$, $T_0=85^\circ\mathrm C$, dan setelah 6 menit $T=55^\circ\mathrm C$. Selisih awal 60°C turun menjadi 30°C, jadi $k=\ln2/6$ menit$^{-1}$. Setelah 12 menit suhu 40°C. Perhatikan bahwa waktu paruh berlaku pada **selisih suhu**, bukan suhu absolut.
+
+Model muatan yang bocor dapat memakai $Q_0e^{-t/\tau}$. Model pengisian atau respon tingkat pertama dengan nilai akhir $I_\infty$ sering berbentuk $I(t)=I_\infty(1-e^{-t/\tau})$ dan memenuhi $I'=(I_\infty-I)/\tau$. Pada $t=\tau$, nilai awal nol telah mencapai fraksi $1-1/e$ dari nilai akhir. Model ini mengasumsikan sistem linear sederhana, bukan setiap rangkaian atau perangkat.
+
+Untuk intensitas cahaya melalui medium homogen, model $I(L)=I_0e^{-\mu L}$ dengan $\mu\gt 0$ satuan panjang$^{-1}$ mengganti waktu dengan ketebalan. Jika intensitas turun menjadi 0,8 dari asal pada 2 cm, maka $\mu=-\ln(0,8)/2$ cm$^{-1}$. Ketebalan yang tersisa separuh ialah $\ln2/\mu$.
+
+Damping gelombang dapat memiliki faktor amplitudo $e^{-kt}$ yang dikalikan sinus. Jika misalnya $y(t)=Ae^{-kt}\sin(\omega t)$, maka $|y(t)|\le|A|e^{-kt}\to0$ untuk $k\gt 0$. Perhatikan: $y$ tidak harus memenuhi $y'=-ky$, karena faktor sinus juga berubah. Model proporsional berlaku untuk amplop amplitudo yang diasumsikan, bukan otomatis untuk perpindahan lengkap.
+
+#### 6.1 D.5 Pengayaan: persamaan diferensial linear orde lebih tinggi
+
+Bagian ini memperlihatkan hubungan eksponensial dengan persamaan linear, tetapi belum mengembangkan teori persamaan diferensial umum. Misal $P(z)=a_nz^n+\cdots+a_1z+a_0$ polinom dengan koefisien tetap. Operator linear terdiferensial
+
+```math
+P(D)y=a_n y^{(n)}+\cdots+a_1y'+a_0y
+```
+
+adalah kombinasi linear turunan. Simbol $D$ berarti operasi menurunkan fungsi, bukan bilangan real yang dapat diganti sembarang.
+
+Jika $y=e^{\lambda x}$, induksi memberi $y^{(j)}=\lambda^j e^{\lambda x}$. Maka $P(D)y=P(\lambda)e^{\lambda x}$. Jadi setiap akar real $\lambda$ dari polinom karakteristik memberi sebuah solusi $e^{\lambda x}$ dari $P(D)y=0$.
+
+Jika akar memiliki multiplisitas $r$, fungsi $x^j e^{\lambda x}$ juga solusi untuk $0\le j\lt r$. Untuk membuktikannya, aturan produk memberi $(D-\lambda)(e^{\lambda x}u)=e^{\lambda x}u'$. Dengan induksi,
+
+```math
+(D-\lambda)^r(e^{\lambda x}u)=e^{\lambda x}u^{(r)}.
+```
+
+Pilih $u=x^j$, $j\lt r$, sehingga turunan ke-$r$ nol. Karena $P(z)=(z-\lambda)^rR(z)$ dan semua kombinasi operator turunan berkoefisien tetap saling komutatif pada fungsi yang cukup terdiferensialkan, $P(D)y=R(D)(D-\lambda)^ry=0$. Linearitas menjamin kombinasi linear solusi juga solusi.
+
+Kita belum membuktikan bahwa daftar solusi ini lengkap untuk setiap persamaan orde $n$ atau akar kompleks. Kasus akar kompleks, struktur ruang solusi umum, dan teorema keberadaan-keunikan lengkap diletakkan pada tingkat lanjut.
+
+Untuk kasus $y''-y=0$, pembuktian keunikan dapat dibuat eksplisit. Definisikan $u=y'+y$ dan $v=y'-y$, maka $u'=u$ dan $v'=-v$. Dari D.3, $u=Ae^x$ dan $v=Be^{-x}$. Selisihnya $u-v=2y$, sehingga
+
+```math
+y=C_1e^x+C_2e^{-x}.
+```
+
+Dari $y(0)=y_0,\ y'(0)=v_0$, dapatkan $C_1=(y_0+v_0)/2$, $C_2=(y_0-v_0)/2$. Ini merupakan pembuktian lengkap bahwa semua solusi kasus tersebut berbentuk demikian, bukan hanya verifikasi dua solusi. Bentuk ekuivalennya $y=y_0\cosh x+v_0\sinh x$.
+
+Jika $y^{(n)}=y^{(n-1)}$ untuk $n\ge2$, tetapkan $w=y^{(n-1)}$, maka $w'=w$, sehingga $w=Ce^x$. Turunan ke-$(n-1)$ dari $y-Ce^x$ nol. Dengan lemma D.2 berulang, hasilnya polinom derajat paling tinggi $n-2$. Jadi $y=Ce^x+P_{n-2}(x)$.
+
+Jika $y^{(n)}=y^{(n-2)}$, $n\ge2$, ambil $w=y^{(n-2)}$ sehingga $w''=w$. Solusi berbentuk $Ae^x+Be^{-x}$; menyusun turunan asal memberi $y=C_1e^x+C_2e^{-x}+P_{n-3}(x)$, dengan istilah polinom absen ketika $n=2$. Faktor tanda $(-1)^{n-2}$ yang muncul dalam turunan $e^{-x}$ diserap ke dalam konstanta bebas. Pembuktian polinom melalui induksi: jika $H^{(m)}=0$ pada interval, $H^{(m-1)}$ konstan. Kurangkan monomial dengan koefisien yang menghasilkan konstanta itu pada orde $m-1$, lalu ulang hingga $H$ tersisa konstan.
+
+#### 6.1 D.6 Fungsi halus tak hingga yang datar di satu titik
+
+Keteraturan dan analitik adalah dua hal yang berbeda. Fungsi disebut $C^\infty$ jika semua turunan berorde bilangan bulat tak negatif ada dan kontinu. Disebut **datar** (*flat*) di $a$ jika seluruh turunan di sana bernilai nol termasuk fungsi itu sendiri.
+
+Definisikan
+
+```math
+F(x)=
+\begin{cases}
+e^{-1/x^2},&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Kita akan membuktikan $F^{(k)}(0)=0$ untuk semua $k\ge0$, bukan hanya menunjukkan beberapa turunan pertama.
+
+##### Estimasi dominasi dekat nol
+
+Untuk setiap bilangan bulat $m\ge0$,
+
+```math
+\lim_{x\to0}|x|^{-m}e^{-1/x^2}=0.
+```
+
+Substitusi $u=1/x^2\to+\infty$ mengubah ekspresi menjadi $u^{m/2}e^{-u}$, yang menuju nol menurut D.1. Jika $P(z)$ polinom, setiap suku $P(1/x)$ adalah kelipatan pangkat $1/x$, sehingga $e^{-1/x^2}P(1/x)\to0$. Ini juga benar setelah dikalikan $1/x$ karena hanya meningkatkan pangkat berhingga.
+
+##### Induksi bentuk turunan
+
+Di $x\ne0$, klaim untuk setiap $k\ge0$ ada polinom $P_k$ dengan
+
+```math
+F^{(k)}(x)=e^{-1/x^2}P_k(1/x).
+```
+
+Untuk $k=0$, ambil $P_0=1$. Andaikan rumus berlaku untuk $k$ pada $x\ne0$. Aturan produk dan rantai memberi
+
+```math
+\frac{d}{dx}[e^{-1/x^2}P_k(1/x)]
+=e^{-1/x^2}\big[2x^{-3}P_k(1/x)-x^{-2}P_k'(1/x)\big].
+```
+
+Tulis $z=1/x$, lalu definisikan $P_{k+1}(z)=2z^3P_k(z)-z^2P_k'(z)$. Ini memang polinom. Jadi bentuknya berlaku untuk semua $k$ pada titik nonnol.
+
+Kita sekaligus melakukan induksi pada nol. Untuk $k=0$, $F(0)=0$ sesuai definisi. Jika $F^{(k)}(0)=0$ dan rumus nonnol telah dibuktikan, kuosien perubahan untuk memperoleh turunan berikutnya di nol adalah
+
+```math
+\frac{F^{(k)}(h)-F^{(k)}(0)}h
+=\frac{e^{-1/h^2}P_k(1/h)}h.
+```
+
+Limitnya nol berdasarkan estimasi dominasi, sehingga $F^{(k+1)}(0)=0$. Turunan ke-$(k+1)$ juga kontinu di nol, sebab rumus di titik nonnol berupa eksponensial dikali polinom $1/x$, yang limitnya nol. Di luar nol semua fungsi penyusun halus. Maka $F$ memang $C^\infty$.
+
+##### Bahkan osilasi tak berhingga dapat dibuat sangat halus
+
+Definisikan $G(x)=e^{-1/x^2}\sin(1/x)$ untuk $x\ne0$, dan $G(0)=0$. Pada $x\ne0$, setiap turunan memiliki bentuk
+
+```math
+G^{(k)}(x)
+=e^{-1/x^2}\big[A_k(1/x)\sin(1/x)+B_k(1/x)\cos(1/x)\big]
+```
+
+dengan $A_k,B_k$ polinom. Pada $k=0$ ambil $A_0=1,B_0=0$. Untuk $z=1/x$, aturan produk memberi rekurensi
+
+```math
+\begin{aligned}
+A_{k+1}(z)&=2z^3A_k(z)-z^2 A_k'(z)+z^2B_k(z),\\
+B_{k+1}(z)&=2z^3B_k(z)-z^2 B_k'(z)-z^2A_k(z).
+\end{aligned}
+```
+
+Alasannya $dz/dx=-z^2$, turunan sinus memberi $-z^2\cos z$, dan turunan kosinus memberi $z^2\sin z$. Jadi kedua polinom tetap berhingga derajat.
+
+Magnitudo sinus/kosinus paling besar 1; estimasi dominasi sama berlaku. Dengan induksi yang sama, setiap turunan $G^{(k)}(0)=0$ dan setiap fungsi turunan kontinu. Padahal $G$ memiliki nol-nol sebanyak tak hingga dan berganti tanda arbitrer dekat nol, misalnya pada $x=1/(\pi/2+2n\pi)$ dan $x=1/(3\pi/2+2n\pi)$ yang memberi tanda berlawanan.
+
+##### Halus tidak sama dengan analitik
+
+Kata *analytic* berasal dari Yunani *analysis*, penguraian. Dalam pengertian fungsi real, analitik pada titik berarti ada lingkungan tempat fungsi sama dengan deret pangkat konvergen yang berpusat di titik itu; koefisiennya akan dibuktikan sama dengan $F^{(k)}(a)/k!$ melalui teori deret dan diferensiasi suku demi suku pada Calculus II.
+
+Jika fungsi datar di nol tadi analitik, semua koefisien deret Taylor di nol harus nol. Deret dengan semua koefisien nol memberikan fungsi nol pada lingkungan. Tetapi $F(x)\gt 0$ untuk setiap $x\ne0$, sehingga tidak mungkin sama dengan deret tersebut di lingkungan nol.
+
+Kesimpulan ini membedakan keberadaan turunan tak hingga dengan kemampuan merekonstruksi fungsi dari seluruh nilai turunannya di satu titik. Definisi formal dan pembuktian teorema koefisien deret akan dilengkapi pada Calculus II; di sini kita telah membuktikan seluruh regularitas dan kondisi datarnya secara eksplisit.
+
+##### Mengapa penalaran deret perlu hati-hati?
+
+Dari persamaan $y'=y$, Thompson memotivasi deret formal
+
+```math
+1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots.
+```
+
+Jika kita mengandaikan suatu ekspansi pangkat yang dapat diturunkan suku per suku, perbandingan koefisien memaksa bentuk faktorial. Ini alasan intuitif, bukan bukti bahwa ekspansinya memang konvergen ke eksponensial untuk semua real atau boleh diturunkan demikian. Bukti analitik lengkap akan menyusul. Pada $x=1$, kesamaan jumlah faktorial dengan $e$ sudah terbukti di Precalculus tanpa teorema deret umum.
+
+Serupa, deret geometri berhingga dapat ditulis $1/(1+t)=1-t+\cdots+(-t)^n+(-t)^{n+1}/(1+t)$ untuk $t\ne-1$. Integrasi dan pengendalian sisa untuk memperoleh deret logaritma akan disusun setelah FTC dan teori deret, bukan dipakai di sini sebagai jalan pintas.
+
+#### 6.1 D.7 Latihan bertingkat
+
+Tentukan dulu apakah pernyataan membutuhkan hipotesis interval, domain positif, atau asumsi model fisika. Untuk pembuktian fungsi datar, jangan cukup menghitung dua turunan pertama.
+1. $\lim_{x\to\infty}x^6e^{-2x}$.
+2. $\lim_{x\to\infty}(\ln x)^4/x^{1/2}$.
+3. $\lim_{x\to0^+}x^2|\ln x|^5$.
+4. Bandingkan orde $x^3+2\ln x$ dan $x^3$.
+5. Urutkan $e^{2x}, (\ln x)^4,x^3,x^x$ dari pertumbuhan lambat ke cepat.
+6. Apakah $f=x(3+\cos x)$ dan g=x selalu dapat dibandingkan berdasarkan limit rasio?
+7. Jika $\ln f\ge2\ln g$ untuk g positif dan g→∞, buktikan f/g→∞.
+8. Untuk daftar g_i kontinu, mengapa memilih M_n dari maksimum interval [n−1,n+1] cukup pada interpolasi?
+9. Jika $y'=4y$ dan y(0)=3, cari y.
+10. Jika $y'=-2y$ dan y(1)=5, cari y.
+11. Untuk $y'=3y,y(2)=0$, buktikan y nol.
+12. Selesaikan $y'=(2x+1)y$, y(0)=4.
+13. Pada domain terpisah $(-\infty,0)\cup(0,\infty)$, apakah $y'=0$ memaksa satu konstanta?
+14. Jika F kontinu dan F(x+y)=F(x)F(y) serta F(1)=4, cari F(3/2).
+15. Jika L kontinu pada x&gt;0, L(xy)=L(x)+L(y), L(e)=3, cari L(x).
+16. Model populasi P0=200, r=0,1/jam; cari P setelah 5 jam.
+17. Model P tumbuh dengan r=0,02/menit. Cari waktu dua kali lipat.
+18. Model peluruhan berwaktu paruh 8 hari. Cari konstanta peluruhan dan fraksi tersisa setelah 24 hari.
+19. Q turun dari 50 ke 40 unit dalam 9 menit; cari k dan konstanta waktu.
+20. Jika $T_0=10^\circ C$, lingkungan 30°C, k=ln2/5 per menit, cari suhu setelah 10 menit.
+21. Respon $I(t)=15(1-e^{-t/4})$ ampere, t detik. Cari I'(t) serta nilai saat t=4.
+22. Intensitas turun separuh pada 5 cm. Cari intensitas awal sebagai fraksi setelah 15 cm.
+23. Jika $y=2e^{-3t}\cos(5t)$, apakah y'=-3y?
+24. Tunjukkan $y=e^{2x}$ memenuhi $y''-4y=0$.
+25. Untuk karakteristik $(z-3)^2$, tunjukkan $xe^{3x}$ menyelesaikan persamaan terkait.
+26. Selesaikan $y''-y=0$, y(0)=4 dan y'(0)=2.
+27. Selesaikan semua $y'''=y''$.
+28. Selesaikan $y^{(4)}=y''$.
+29. Untuk F datar dari D.6, temukan P1(z) dan P2(z).
+30. Buktikan $\lim_{h\to0} e^{-1/h^2}/h^5=0$.
+31. Jika $G=e^{-1/x^2}\sin(1/x)$ pada x≠0, cari A1,B1 dalam rekurensi D.6.
+32. Buktikan F dari D.6 memiliki turunan pertama dan kedua nol di titik 0 tanpa memakai rumus nonnol pada titik itu.
+33. Mengapa seluruh turunan nol di 0 tidak menyatakan F nol dekat 0?
+34. Berikan dua barisan masukan positif mendekati nol yang membuat G bertanda berlawanan.
+35. Model historis Napier dengan panjang L=10, s(t)=10e^{-t}, perjalanan kedua q(t)=10t. Nyatakan q sebagai fungsi s.
+
+#### 6.1 D.8. Solusi latihan
+
+1. 0; eksponensial mengalahkan pangkat.
+2. 0 dengan u=ln x.
+3. 0, substitusi u=−ln x; hasil $u^5e^{-2u}$.
+4. Rasio menuju 1, orde sama.
+5. $(\ln x)^4,x^3,e^{2x},x^x$; logaritma lebih lambat daripada pangkat, pangkat lebih lambat daripada eksponensial tetap, dan eksponensial tetap lebih lambat daripada $\exp(x\ln x)$.
+6. Tidak. Rasio 3+cos x berosilasi antara 2 dan 4.
+7. Eksponensial menjaga urutan, f≥g², sehingga f/g≥g→∞.
+8. Pada x∈[n,n+1], kedua interval yang dipakai M_n,M_(n+1) memuat x; untuk i≤n, kedua ujung ≥n(1+|g_i(x)|), dan kombinasi convex mempertahankan batas.
+9. $3e^{4x}$.
+10. $5e^{-2(x-1)}$.
+11. $(ye^{-3x})'=0$; lemma konstanta memberi $ye^{-3x}=0$ pada interval.
+12. Gunakan H=x²+x; $y=4e^{x^2+x}$.
+13. Tidak. Contoh $y=1$ untuk $x\lt 0$, $y=2$ untuk $x\gt 0$; tiap komponen konstan.
+14. $4^{3/2}=8$ dari sifat rasional dan positif.
+15. $L(x)=3\ln x$.
+16. $200e^{0,5}$ unit, sekitar 329,74.
+17. $\ln2/0,02\approx34,66$ menit.
+18. k=ln2/8 hari⁻¹; tiga waktu paruh, fraksi 1/8.
+19. $k=\ln(5/4)/9$ menit⁻¹ dan $\tau=9/\ln(5/4)$ menit.
+20. $30-20(1/2)^2=25^\circ C$.
+21. $I'=15e^{-t/4}/4$ A/s; $I(4)=15(1-1/e)$ A.
+22. Fraksi tersisa $e^{-(\ln2/5)15}=1/8$.
+23. Tidak umumnya. $y'=-6e^{-3t}\cos(5t)-10e^{-3t}\sin(5t)$.
+24. $y''=4e^{2x}=4y$.
+25. $(D-3)(xe^{3x})=e^{3x}$, aplikasi kedua memberi 0; persamaannya $y''-6y'+9y=0$.
+26. $y=3e^x+e^{-x}$, atau $4\cosh x+2\sinh x$.
+27. $y''=Ce^x$ memberi $y=Ce^x+Ax+B$, lemma turunan nol dua kali.
+28. $y''=Ae^x+Be^{-x}$, sehingga $y=Ae^x+Be^{-x}+Cx+D$.
+29. P0=1, P1=2z³; P2=2z³(2z³)−z²(6z²)=4z⁶−6z⁴.
+30. Magnitudo $u^{5/2}e^{-u}$ dengan u=h⁻²→∞; menuju nol.
+31. A0=1,B0=0 sehingga A1=2z³, B1=−z².
+32. Kuosien awal $e^{-1/h^2}/h$ menuju nol. Di luar 0, F'=2h⁻³e^{-1/h²}. Kuosien turunan di nol $2h^{-4}e^{-1/h^2}$ menuju nol.
+33. F=e^{-1/x²}&gt;0 untuk nonnol, seluruh turunan di nol nol melalui induksi. Rekonstruksi dari Taylor memerlukan analitik, bukan sekadar $C^\infty$.
+34. $x_n=1/(\pi/2+2n\pi)$ dan $y_n=1/(3\pi/2+2n\pi)$; faktor exp positif, sinus 1 dan −1.
+35. $t=\ln(10/s)$, jadi $q=10\ln(10/s)$. Domain $0\lt s\le10$ jika $t\ge0$.
+
+#### 6.1 D.9. Evaluasi penguasaan
+
+1. Buktikan $(\ln x)^5/x^2\to0$ saat x→∞ tanpa L'Hôpital.
+2. Buktikan $y'=cy,y(x_0)=y_0$ hanya mempunyai satu solusi pada interval bersambung.
+3. Model Q0=80 dan Q(3)=60 dengan waktu jam. Cari Q(6) serta waktu paruh.
+4. Benda mula-mula 90°C, lingkungan 20°C; selisih turun menjadi 1/e setelah 7 menit. Cari suhu setelah 14 menit.
+5. Selesaikan $y''-y=0$, dengan $y(0)=0,y'(0)=6$, serta alasan kelengkapan solusi.
+6. Tunjukkan $x^2e^{4x}$ menyelesaikan persamaan karakteristik $(z-4)^3$.
+7. Buktikan $F(x)=e^{-1/x^2}$ untuk x≠0, F(0)=0 mempunyai semua turunan nol di 0.
+8. Jika fungsi C∞ datar di 0 tetapi positif pada setiap x≠0, mengapa tidak mungkin analitik di 0?
+
+#### 6.1 D.10. Kunci evaluasi
+
+1. u=ln x→∞; rasio $u^5e^{-2u}\to0$ melalui dominasi exp terhadap pangkat.
+2. $(ye^{-cx})'=0$; lemma turunan nol memberi konstanta K, dari kondisi awal $K=y_0e^{-cx_0}$. Solusi $y=y_0e^{c(x-x_0)}$, tanpa membagi y.
+3. $e^{-3k}=3/4$; Q(6)=80(3/4)^2=45; $T_{1/2}=3\ln2/\ln(4/3)$ jam.
+4. τ=7 menit; $T(14)=20+70e^{-2}\approx29,47^\circ C$.
+5. Tetapkan $u=y'+y$, $v=y'-y$ sehingga u'=u, v'=-v; semua solusi berbentuk $Ae^x+Be^{-x}$. Kondisi awal A+B=0, A−B=6 memberi $3e^x-3e^{-x}=6\sinh x$.
+6. $(D-4)^3[e^{4x}x^2]=e^{4x}D^3x^2=0$; operator polinom terkait $D^3-12D^2+48D-64$.
+7. Induksi bentuk nonnol $F^{(k)}=e^{-1/x^2}P_k(1/x)$, $P_{k+1}=2z^3P_k-z^2P_k'$. Kuosien di nol jika turunan ke-k bernilai nol adalah $e^{-1/h^2}P_k(1/h)/h$, limit nol melalui dominasi. Kontinuitas setiap turunan mengikuti estimasi sama.
+8. Jika analitik, koefisien Taylor ditentukan turunan di 0, semuanya nol; deret akan bernilai nol di lingkungan, bertentangan dengan positif. Teori koefisien analitik diperdalam Calc II.
+
+Kerjakan kembali soal yang gagal beserta alasan syarat dan domain sebelum melanjutkan; target pribadi minimal 7 dari 8 evaluasi benar. Evaluasi lengkap CI06 akan disusun terpisah.
+
+#### 6.1 D.11 Kredit dan batas materi
+
+- R4 Michael Spivak, *Calculus* edisi keempat (2008), Ch18 pp.339–362 (dibaca langsung), khususnya pp.349–351 serta problem 21–23, 37–48 pp.355–362: persamaan diferensial, model, karakterisasi kontinu, dominasi asimtotik, induksi bentuk turunan fungsi datar dan osilatif, operator linear orde tinggi dengan batas teori. Masalah dengan integral dan Gronwall memerlukan FTC dan tidak diklaim selesai di sini; penggunaan Jensen, L'Hôpital, serta analitik/deret pangkat formal dilanjutkan pada bab yang sesuai.
+- R3 Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Ch XIV pp.150–174 (dibaca langsung), terutama pp.167–174: pertumbuhan, kurva log/eksp, peluruhan, waktu-paruh, konstanta waktu, penyerapan dan model respon. Asumsi model dan hukum matematika dibedakan.
+- R7 Courant–Robbins, revisi Stewart, *What Is Mathematics?* edisi kedua (1996), VIII §6 pp.443–452, berdasarkan audit halaman lengkap OCR tim penulis: makna exp dan log, ODE proporsional, hiperbolik dan motivasi deret. Teori deret formal ditunda. Semua contoh, latihan, dan argumen dalam bagian ini ditulis ulang secara orisinal.
+
+### Bab 6.1 E — Evaluasi trigonometri, invers, eksponensial dan logaritma
+
+Bab ini menguji metode diferensiasi yang telah kita buktikan. Rumus bukan kumpulan simbol yang berdiri sendiri: setiap rumus punya domain, hipotesis, serta makna perubahan.
+
+Kita akan menggabungkan empat rumpun materi. Untuk fungsi trig, gunakan radian kecuali sudut dinyatakan dalam derajat.
+
+#### 1. Petunjuk dan penilaian
+
+Ada 32 soal utama, empat poin setiap soal, total 128. Empat tantangan tambahan bersifat opsional. Beri alasan dari definisi atau teorema ketika dituntut. Jangan memakai L'Hôpital atau deret Taylor pada evaluasi ini; keduanya belum dibangun.
+
+#### 2. Soal utama
+
+##### Kelompok A — trigonometrik, invers trig dan harmonik
+
+1. Dari identitas jumlah sudut dan limit $\sin h/h\to1$, $(\cos h-1)/h\to0$, buktikan turunan $\sin x$.
+2. Jika sudut $u$ diukur dalam derajat, turunkan $\sin(\pi u/180)$ terhadap $u$. Jelaskan mengapa faktor $\pi/180$ penting.
+3. Hitung turunan $f(x)=\tan(3x^2)$ dan nyatakan domain.
+4. Hitung turunan $f(x)=\csc(2x)\cot(2x)$, dengan domain asli.
+5. Hitung turunan keenam $f(t)=4\cos(3t-\pi/6)$.
+6. Verifikasi $y(t)=A\sin(\omega t)+B\cos(\omega t)$ memenuhi $y''+\omega^2y=0$ untuk konstanta $A,B,\omega$. Jelaskan bagaimana menentukan $A$ dan $B$ jika $\omega\ne0$ dari $y(0)=u$, $y'(0)=v$.
+7. Turunkan $\arcsin x$ dengan invers sinus pada cabang utama. Apa yang terjadi di titik ujung $\pm1$?
+8. Hitung turunan $\arctan(x^2)+\arcsin(x/3)$ dan domain titik yang memiliki turunan dua sisi hingga.
+
+##### Kelompok B — invers dan relasi implisit
+
+9. Buktikan fungsi kontinu dan injektif pada interval harus monoton ketat menggunakan teorema nilai antara.
+10. Andaikan $f$ kontinu injektif pada interval terbuka, diferensiabel di $a$, $f'(a)\ne0$. Buktikan inversnya diferensiabel pada $b=f(a)$; jangan berasumsi invers sudah diferensiabel.
+11. Untuk $f(t)=t^5+t$, buktikan invers $g$ terdapat pada seluruh real dan hitung $g'(2)$ serta $g''(2)$.
+12. Hitung turunan $f(x)=x^{-2/3}$ pada domain realnya. Jelaskan makna pangkat rasional untuk masukan negatif.
+13. Jelaskan mengapa relasi $x^2+4y^2=20$ bukan fungsi keseluruhan. Tulis dua cabang dan cari gradien pada $(2,2)$.
+14. Untuk relasi soal 13, hitung $y''$ pada $(2,2)$ dan $(2,-2)$.
+15. Tentukan gradien tangen relasi $x^2y+xy^2=6$ pada $(1,2)$, bila cabang reguler melalui titik tersebut.
+16. Beri contoh titik singular relasi polinomial yang mempunyai dua cabang dengan turunan berbeda. Jelaskan mengapa rasio formal dari koefisien parsial tidak dapat digunakan.
+
+##### Kelompok C — eksponensial dan logaritma
+
+17. Dari definisi $e=\lim_{n\to\infty}(1+1/n)^n$, jelaskan bagaimana memperoleh $\lim_{h\to0}(1+h)^{1/h}=e$. Beri alasan untuk sisi negatif.
+18. Buktikan turunan $e^x$ melalui limit tersebut atau melalui apitan ekspresi kecil, tanpa menggunakan deret pangkat maupun turunan logaritma sebagai premis.
+19. Dari invers eksponensial, buktikan bahwa $(\ln x)'=1/x$ untuk $x\gt 0$. Jelaskan mengapa basis log harus positif dan bukan satu untuk mempunyai invers.
+20. Hitung turunan $f(x)=5^{2x-1}$ dan $g(x)=\log_3(1+x^2)$.
+21. Hitung turunan $f(x)=\ln|x^2-9|$ dan tuliskan domain.
+22. Pada $x\gt 0$, hitung turunan $f(x)=x^{\sin x}$. Jelaskan mengapa aturan pangkat dengan eksponen tetap tidak cukup.
+23. Jika $f(x)=(x^2+1)^4/(x^2-4)^3$ pada domainnya, gunakan diferensiasi logaritmik untuk menghitung $f'(x)/f(x)$.
+24. Buktikan bila $x\gt 0$ maka $x=\exp(\ln x)$, gunakan persamaan itu untuk menjelaskan $(x^\alpha)'=\alpha x^{\alpha-1}$ bagi $\alpha$ real tetap.
+
+##### Kelompok D — hiperbolik, model dan keteraturan
+
+25. Dari definisi eksponensial, buktikan $\cosh^2 x-\sinh^2 x=1$ dan turunan kedua fungsi hiperbolik dasar.
+26. Hitung turunan $\operatorname{artanh}(x)$ dan nyatakan domain realnya.
+27. Cari semua solusi diferensiabel $y'=ky$ dengan $y(0)=y_0$. Buktikan keunikan, juga pada $y_0=0$.
+28. Benda memiliki suhu $80^\circ$C pada waktu nol dalam ruangan $20^\circ$C; model pendinginan $T'=-(T-20)/10$. Hitung $T(t)$; tentukan suhu setelah 10 menit. Nyatakan asumsi model.
+29. Jumlah populasi menurut model $P(t)=P_0e^{kt}$, $k\gt 0$. Tentukan waktu penggandaan. Apakah hasil ini memastikan model berlaku selamanya?
+30. Buktikan $\lim_{t\to+\infty}t^m e^{-t}=0$ untuk bilangan bulat $m\ge0$ dengan batas bawah eksponensial dari binomial (atau hasil dominasi yang dibuktikan dalam bagian D).
+31. Definisikan $F(x)=e^{-1/x^2}$ jika $x\ne0$, dan $F(0)=0$. Buktikan $F$ terdiferensialkan di nol, dan $F'(0)=0$.
+32. Jelaskan bagaimana induksi membuktikan $F^{(k)}(0)=0$ untuk setiap $k$, walaupun $F(x)\gt 0$ jika $x\ne0$. Apa yang dapat disimpulkan mengenai penentuan fungsi oleh semua nilai turunan di satu titik?
+
+#### 3. Tantangan opsional
+
+**T1.** Misalkan $f:\mathbb R\to\mathbb R$ kontinu dan $f(x+y)=f(x)f(y)$ untuk semua real. Buktikan $f=0$ atau terdapat bilangan $a\gt 0$ dengan $f(x)=a^x$.
+
+**T2.** Buktikan keunikan solusi dua kali diferensiabel persamaan $y''+\omega^2y=0$ dengan syarat awal $y(0)=u,y'(0)=v$, untuk $\omega\ne0$. Gunakan energi selisih dua solusi, bukan menyebut teorema umum persamaan diferensial.
+
+**T3.** Buktikan setiap solusi dua kali diferensiabel dari $y''-y=0$ pada seluruh real mempunyai bentuk $Ae^x+Be^{-x}$. Gunakan fungsi pembantu $u=y'+y$ dan $v=y'-y$.
+
+**T4.** Definisikan $H(x)=e^{-1/x^2}\sin(1/x)$ untuk $x\ne0$ dan $H(0)=0$. Buktikan semua turunan di nol ada dan bernilai nol. Jelaskan mengapa osilasi tidak mengubah hasil.
+
+#### 4. Pembahasan A
+
+**1.** Identitas jumlah memberi
+
+```math
+\begin{aligned}
+\frac{\sin(x+h)-\sin x}{h}
+&=\sin x\frac{\cos h-1}{h}
++\cos x\frac{\sin h}{h}.
+\end{aligned}
+```
+
+Ambil limit melalui hukum jumlah dan kelipatan: suku pertama menuju nol dan kedua menuju $\cos x$. Jadi turunan sinus ialah kosinus.
+
+**2.** Hubungan derajat-radian adalah $\theta=\pi u/180$. Aturan rantai memberi
+
+```math
+\frac d{du}\sin(\pi u/180)
+=\frac\pi{180}\cos(\pi u/180).
+```
+
+Turunan terhadap derajat tidak sama dengan turunan terhadap radian karena satuan masukannya berbeda.
+
+**3.** Domain menuntut $\cos(3x^2)\ne0$. Turunan:
+
+```math
+f'(x)=6x\sec^2(3x^2).
+```
+
+Titik yang membuat $3x^2=\pi/2+n\pi$ dengan $n$ bulat dan ruas kanan nonnegatif harus dikecualikan.
+
+**4.** Domain $\sin(2x)\ne0$, yakni $x\ne n\pi/2$ untuk $n$ bulat. Aturan rantai dan produk memberi
+
+```math
+f'(x)=-2\csc(2x)\cot^2(2x)-2\csc^3(2x).
+```
+
+**5.** Setiap diferensiasi mengalikan amplitudo dengan $3$ dan menggeser kosinus sebesar $\pi/2$ (karena $\cos(\theta+\pi/2)=-\sin\theta$). Maka
+
+```math
+f^{(6)}(t)=4\cdot3^6\cos(3t-\pi/6+3\pi)
+=-2916\cos(3t-\pi/6).
+```
+
+**6.** $y'=\omega A\cos(\omega t)-\omega B\sin(\omega t)$, sehingga $y''=-\omega^2[A\sin(\omega t)+B\cos(\omega t)]$. Jadi persamaan dipenuhi. Pada nol, $B=u$ dan $\omega A=v$, sehingga $A=v/\omega$. Keunikan untuk seluruh solusi memerlukan pembuktian tersendiri (T2).
+
+**7.** Sinus pada $[-\pi/2,\pi/2]$ kontinu dan naik ketat, dengan citra $[-1,1]$. Untuk $-1\lt x\lt 1$, turunan sinus di $a=\arcsin x$ adalah $\cos a\gt 0$. Teorema invers memberi
+
+```math
+(\arcsin x)'=\frac1{\cos a}=\frac1{\sqrt{1-x^2}}.
+```
+
+Pada ujung, turunan fungsi sinus asal nol; tidak ada turunan real hingga dari invers pada sisi yang tersedia. Selain itu domain invers tidak memuat lingkungan dua sisi di ujung.
+
+**8.**
+
+```math
+f'(x)=\frac{2x}{1+x^4}+\frac1{\sqrt{9-x^2}}.
+```
+
+Domain fungsi adalah $[-3,3]$, titik turunan dua sisi $(-3,3)$. Suku arctan memiliki turunan hingga di kedua ujung, sehingga tidak dapat menghilangkan divergensi hasil bagi beda suku arcsin.
+
+#### 5. Pembahasan B
+
+**9.** Untuk setiap tiga titik $a\lt b\lt c$ pada interval, $f(b)$ harus terletak ketat di antara $f(a)$ dan $f(c)$. Jika $f(b)$ lebih besar daripada keduanya, pilih nilai di antara maksimum kedua nilai luar dan $f(b)$. IVT memaksa nilai itu dicapai di $(a,b)$ dan $(b,c)$, bertentangan injektivitas. Argumen serupa jika $f(b)$ lebih kecil.
+
+Pilih dua titik acuan $a\lt b$. Bila $f(a)\lt f(b)$, sifat tiga titik memaksa nilai-nilai di kiri $a$ lebih kecil dari $f(a)$, nilai di kanan $b$ lebih besar dari $f(b)$, dan nilai di antaranya terletak di antara. Untuk dua titik yang sama-sama berada di salah satu wilayah, terapkan sifat tiga titik lagi bersama salah satu titik acuan sehingga urutannya naik. Maka fungsi naik ketat pada seluruh interval. Bila $f(a)\gt f(b)$, terapkan argumen pada $-f$ sehingga $f$ turun ketat.
+
+**10.** Invers $g$ dari fungsi kontinu injektif pada interval adalah kontinu: nilai $f(a-\delta)$ dan $f(a+\delta)$ mengapit $b$ secara ketat (dengan urutan sesuai arah monoton). Pilih radius citra kurang dari kedua jarak positif itu; jika nilai citra dekat $b$, preimajnya harus berada dalam $(a-\delta,a+\delta)$.
+
+Karena itu, untuk $h\to0$ kecil dan $b+h$ dalam citra, $k=g(b+h)-a\to0$. Bila $h\ne0$, injektivitas mengakibatkan $k\ne0$. Dari identitas invers $h=f(a+k)-f(a)$:
+
+```math
+\frac{g(b+h)-g(b)}h=\frac{k}{f(a+k)-f(a)}
+=\frac1{[f(a+k)-f(a)]/k}.
+```
+
+Penyebut di limit menuju $f'(a)\ne0$. Maka $g'(b)=1/f'(a)$. Kita tidak pernah menggunakan turunan invers sebagai premis.
+
+**11.** $f$ kontinu dan naik ketat karena jumlah dua fungsi naik ketat; limit kedua ujung adalah tak hingga dengan tanda berlawanan. IVT memberi surjektivitas. $f'(t)=5t^4+1\gt 0$. Karena $f(1)=2$, $g(2)=1$. Maka
+
+```math
+g'(2)=\frac16,\qquad g''(2)=-\frac{20}{6^3}=-\frac5{54}.
+```
+
+**12.** Domain $x\ne0$. Definisikan $t=\sqrt[3]x$ (akar kubik real), $f=t^{-2}$. Untuk $x\ne0$, $t'=1/(3t^2)$. Aturan rantai memberi
+
+```math
+f'=-2t^{-3}\frac1{3t^2}
+=-\frac2{3t^5}=-\frac23 x^{-5/3}.
+```
+
+Pangkat dengan penyebut ganjil dapat diartikan pada masukan negatif melalui akar real ganjil. Tidak demikian untuk setiap pangkat real.
+
+**13.** Untuk $|x|\lt \sqrt{20}$ ada dua nilai $y=\pm\sqrt{20-x^2}/2$; kedua cabang diferensiabel di interior. Diferensiasi $2x+8yy'=0$ memberi $y'=-x/(4y)$. Pada $(2,2)$, hasil $-1/4$.
+
+**14.** Diferensiasi sekali lagi: $2+8(y')^2+8yy''=0$. Karena $x^2+4y^2=20$,
+
+```math
+y''=-\frac{1+4(y')^2}{4y}
+=-\frac{20}{16y^3}=-\frac5{4y^3}.
+```
+
+Pada titik atas $-5/32$, titik bawah $5/32$.
+
+**15.** Cek titik: $1^2\cdot2+1\cdot2^2=6$. Diferensiasi menghasilkan
+
+```math
+2xy+y^2+(x^2+2xy)y'=0.
+```
+
+Pada $(1,2)$, koefisien pembilang $8$, penyebut $5$. Gradien $-8/5$, dengan asumsi cabang diferensiabel melalui titik itu.
+
+**16.** Relasi $P(x,y)=y^2-x^2=0$ mempunyai $P_x=P_y=0$ di nol. Dua cabang $y=x$ dan $y=-x$ halus, dengan turunan $1,-1$. Rasio $-P_x/P_y$ di titik itu membagi nol; identitas diferensial hanya $0=0$.
+
+#### 6. Pembahasan C
+
+**17.** Untuk $h\gt 0$ kecil, letakkan $t=1/h$. Pilih bilangan bulat $n$ sehingga $n\le t\lt n+1$. Karena basis lebih besar dari satu dan perpangkatan monoton,
+
+```math
+(1+1/(n+1))^n
+\le (1+1/t)^t
+\le(1+1/n)^{n+1}.
+```
+
+Batas kiri dapat ditulis $(1+1/(n+1))^{n+1}/(1+1/(n+1))$; batas kanan menjadi $(1+1/n)^n(1+1/n)$. Kedua batas menuju $e$ menurut definisi, sehingga limit dari kanan $e$.
+
+Untuk $-1\lt h\lt 0$, ambil $k=-h/(1+h)\gt 0$. Maka $1+h=1/(1+k)$ dan $1/h=-(1+k)/k$. Karena itu
+
+```math
+(1+h)^{1/h}=(1+k)^{1/k}(1+k).
+```
+
+Saat $h\to0^-$, $k\to0^+$, sehingga limit dari kiri juga $e$.
+
+**18.** Gunakan apitan elementer dari limit majemuk. Untuk $0\lt h\lt 1$,
+
+```math
+1+h\le e^h\le\frac1{1-h}.
+```
+
+Batas bawah mengikuti Bernoulli pada $(1+h/n)^n\ge1+h$. Untuk batas atas, ekspansi binomial memberikan
+
+```math
+(1+h/n)^n\le\sum_{j=0}^n h^j
+\le\frac1{1-h},
+```
+
+karena $\binom nj/n^j\le1$. Limit $(1+h/n)^n\to e^h$ diperoleh dari nomor 17: $(1+h/n)^{n/h}\to e$, lalu perpangkatan tetap $h$ kontinu. Maka
+
+```math
+1\le\frac{e^h-1}h\le\frac1{1-h}.
+```
+
+Apitan memberi limit kanan $1$. Untuk $h=-t\lt 0$, $t\gt 0$:
+
+```math
+\frac{e^{-t}-1}{-t}
+=\frac{e^t-1}{te^t}\longrightarrow1.
+```
+
+Akhirnya hasil bagi beda di $x$ adalah $e^x(e^h-1)/h$, limit $e^x$. Tidak ada deret tak hingga yang dipakai sebagai definisi turunan.
+
+**19.** Eksponensial $E(t)=e^t$ bijektif dari real ke real positif. Pada $t=\ln x$, $E'(t)=e^t=x\gt 0$. Rumus invers memberi turunan $\ln x$ sama dengan $1/x$. Basis umum $a\gt 0,a\ne1$ memastikan $a^t$ terdefinisi kontinu pada real dan bijektif ke real positif (naik bila $a\gt 1$, turun bila $0\lt a\lt 1$). Basis satu memberi fungsi konstan; basis nol atau negatif tidak mendefinisikan fungsi eksponensial real kontinu pada seluruh real.
+
+**20.** $5^{2x-1}=\exp((2x-1)\ln5)$ sehingga $f'=2\ln5\cdot5^{2x-1}$. $g=\ln(1+x^2)/\ln3$ sehingga $g'=2x/((1+x^2)\ln3)$. Kedua domain real seluruhnya.
+
+**21.** Domain $x\ne\pm3$. Pada setiap interval tanpa nol pembilang, $\ln|u|$ memiliki turunan $u'/u$. Jadi
+
+```math
+f'(x)=\frac{2x}{x^2-9}.
+```
+
+Rumus tidak menambahkan kembali titik dilarang.
+
+**22.** Fungsinya positif. Tuliskan $x^{\sin x}=\exp(\sin x\ln x)$. Maka
+
+```math
+f'(x)=x^{\sin x}\left(\cos x\ln x+\frac{\sin x}{x}\right).
+```
+
+Eksponennya berubah bersama $x$, sehingga aturan untuk pangkat tetap kehilangan suku pertama.
+
+**23.** Domain real kecuali $\pm2$, dan $f\ne0$ untuk seluruh domain. Ambil $\ln|f|=4\ln(x^2+1)-3\ln|x^2-4|$. Diferensiasikan:
+
+```math
+\frac{f'}f=\frac{8x}{x^2+1}-\frac{6x}{x^2-4}.
+```
+
+**24.** Kesamaan $\exp(\ln x)=x$ ialah definisi fungsi invers pada citranya. Untuk $\alpha$ tetap, $x^\alpha=\exp(\alpha\ln x)$ bagi $x\gt 0$. Aturan rantai memberi
+
+```math
+(x^\alpha)'=e^{\alpha\ln x}\frac{\alpha}{x}
+=\alpha x^{\alpha-1}.
+```
+
+#### 7. Pembahasan D
+
+**25.** Dari definisi $\cosh x=(e^x+e^{-x})/2$ dan $\sinh x=(e^x-e^{-x})/2$, selisih kuadrat adalah $4e^xe^{-x}/4=1$. Diferensiasi memberi $(\sinh x)'=\cosh x$, $(\cosh x)'=\sinh x$. Turunan kedua masing-masing kembali ke fungsi asal: $(\sinh x)''=\sinh x$ dan $(\cosh x)''=\cosh x$. Kedua fungsi berbeda dari fungsi trig: identitas dasar adalah selisih, bukan jumlah kuadrat.
+
+**26.** $\tanh x=\sinh x/\cosh x$ naik ketat, dengan citra $(-1,1)$, dan turunan $1/\cosh^2 x=1-\tanh^2 x\gt 0$. Inversnya memberi
+
+```math
+(\operatorname{artanh}x)'=\frac1{1-x^2}
+\qquad(-1\lt x\lt 1).
+```
+
+**27.** Fungsi $y(t)=y_0e^{kt}$ memenuhi persamaan dan nilai awal. Untuk solusi sembarang, diferensiasikan $z(t)=e^{-kt}y(t)$; hasil $z'=e^{-kt}(y'-ky)=0$. Maka $z$ konstan pada interval (teorema turunan nol; pembuktiannya mengikuti CI07, atau pembuktian MVT singkat pada bagian A). Dari nilai awal, $z=y_0$. Tidak ada pembagian oleh $y$, sehingga argumentasi juga berlaku saat $y_0=0$.
+
+**28.** Letakkan $u=T-20$. Maka $u'=-u/10$, dengan $u(0)=60$. Hasilnya
+
+```math
+T(t)=20+60e^{-t/10}.
+```
+
+Pada 10 menit, $T(10)=20+60/e\approx42{,}07^\circ\text{C}$. Model mengasumsikan suhu ruang tetap dan laju perubahan sebanding dengan beda suhu, dengan konstanta laju $1/10$ per menit. Ini model ideal; kondisi lingkungan lain dapat mengubah hasil.
+
+**29.** Untuk $P_0\gt 0$, $P(t)=2P_0$ setara $kt=\ln2$, sehingga waktu penggandaan $\ln2/k$. Model pertumbuhan proporsional tidak menjamin sumber daya tak terbatas atau laju pertumbuhan tetap selamanya.
+
+**30.** Untuk tetap $t\ge0$, $(1+t/n)^n\to e^t$. Dengan memilih suku ke-$m+1$ dalam ekspansi binomial dan membiarkan $n\to\infty$,
+
+```math
+e^t\ge\frac{t^{m+1}}{(m+1)!}.
+```
+
+Ketika $t\gt 0$, $0\le t^me^{-t}\le(m+1)!/t\to0$. Ini tidak membutuhkan seri eksponensial, hanya satu suku binomial berhingga dan limit koefisien.
+
+**31.** Hasil bagi beda adalah $e^{-1/h^2}/h$ untuk $h\ne0$. Letakkan $t=1/h^2\to+\infty$. Nilai mutlak hasil bagi sama dengan $\sqrt t e^{-t}$, yang untuk $t\ge1$ tidak melebihi $t e^{-t}\to0$. Maka $F'(0)=0$.
+
+**32.** Untuk $x\ne0$, tulis $u=1/x$. Karena $u'=-u^2$,
+
+```math
+\frac d{dx}\big(e^{-u^2}P(u)\big)
+=e^{-u^2}\big(2u^3P(u)-u^2P'(u)\big).
+```
+
+Jadi turunan di luar nol berbentuk $e^{-u^2}P_k(u)$ dengan $P_k$ polinomial; mulai $P_0=1$. Jika turunan tingkat $k$ di nol bernilai nol, hasil bagi beda tingkat berikutnya bernilai $e^{-u^2}uP_k(u)$ dalam variabel $u=1/h$. Dominasi pada soal 30 menunjukkan limit nol karena eksponensial Gaussian menguasai setiap pangkat $|u|$. Maka turunan berikutnya ada di nol dan bernilai nol. Limit nilai turunan sendiri juga nol, sehingga semua tingkat kontinu.
+
+Fungsi ini dan fungsi nol memiliki semua nilai turunan sama di nol, tetapi berbeda pada setiap titik lain. Jadi sangat halus ($C^\infty$) tidak otomatis dapat direkonstruksi dari data turunan di satu titik; syarat analitik lebih kuat.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Dari persamaan, $f(0)=f(0)^2$ sehingga nilainya nol atau satu. Jika nol, $f(x)=f(x)f(0)=0$. Jika satu, $f(x)f(-x)=1$ sehingga tidak pernah nol. Juga $f(x)=[f(x/2)]^2\gt 0$. Tetapkan $a=f(1)\gt 0$.
+
+Untuk bulat $n$, identitas memberi $f(n)=a^n$. Untuk rasional $m/n,n\gt 0$, $f(m/n)^n=f(m)=a^m$; karena positif, $f(m/n)=a^{m/n}$. Ambil barisan rasional yang mendekati $x$ real. Kontinuitas $f$ dan fungsi $a^x$ memberi $f(x)=a^x$, termasuk $a=1$.
+
+**T2.** Jika ada dua solusi dengan syarat awal sama, selisihnya $w$ memenuhi $w''+\omega^2w=0$, $w(0)=w'(0)=0$. Definisikan
+
+```math
+E(t)=[w'(t)]^2+\omega^2[w(t)]^2.
+```
+
+Turunannya $E'=2w'(w''+\omega^2w)=0$, sehingga $E$ konstan dan $E(0)=0$. Kedua suku nonnegatif; karena $\omega\ne0$, $w=0$ pada seluruh interval yang memuat nol. Kedua solusi sama. Keberadaan telah diberikan oleh fungsi trig pada soal 6.
+
+**T3.** $u=y'+y$ memenuhi $u'=y''+y'=y+y'=u$. Demikian pula $v=y'-y$ memenuhi $v'=y''-y'=y-y'=-v$. Dari hasil soal 27, $u=C e^x$, $v=D e^{-x}$. Karena $y=(u-v)/2$, diperoleh bentuk $Ae^x+Be^{-x}$, dengan $A=C/2$, $B=-D/2$. Sebaliknya diferensiasi dua kali memeriksa setiap fungsi bentuk itu adalah solusi.
+
+**T4.** Pada $x\ne0$, ambil $u=1/x$, $u'=-u^2$. Setiap turunan dapat ditulis
+
+```math
+e^{-u^2}\big(P_k(u)\sin u+Q_k(u)\cos u\big),
+```
+
+dengan polinomial $P_k,Q_k$. Awalnya $P_0=1,Q_0=0$. Aturan hasil kali dan rantai mempertahankan bentuk: turunan eksponensial menghasilkan faktor $2u^3$, turunan polinomial memberi $-u^2P_k'$ atau $-u^2Q_k'$, dan turunan trig hanya menukar sin/cos dengan faktor $\pm u^2$. Maka bentuk berlaku untuk semua tingkat di luar nol.
+
+Jika turunan tingkat $k$ di nol bernilai nol, hasil bagi beda tingkat berikutnya adalah bentuk tersebut dikalikan $u$; nilai mutlak dibatasi eksponensial Gaussian kali polinomial pangkat $|u|$. Karena $|\sin u|,|\cos u|\le1$, dominasi pada soal 30 menekan seluruh hasil bagi ke nol. Induksi membuktikan hasil untuk setiap tingkat.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Ambang 103 dari 128, dengan minimal 23 dari 32 pada setiap kelompok. Tantangan opsional tidak menggantikan penguasaan grup. Ulangi bagian A untuk trig/invers, B untuk implisit, C dan D untuk eksponensial, logaritma, hiperbolik, model dan fungsi datar.
+
+Kredit sumber aktual: R4 Ch12 hlm.230–243, Ch15 hlm.303–323, Ch18 hlm.339–362, khususnya problem32 hlm.357–358 (limit majemuk), problems38–41 hlm.359–360 (fungsional/halus), problems43–47 hlm.360–362 (ODE dan pertumbuhan). R3 Thompson–Gardner Bab XIII–XV hlm.139–183, R7 VIII §§3,6 hlm.427–433,443–452 OCR aktual. Soal dan pembahasan dibuat baru, bukan salinan soal sumber. Pembuktian melalui integral dan deret yang membutuhkan bab berikutnya tidak digunakan sebagai premis.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
 ## Linear Algebra
 
 [Peta domain](books/linear-algebra/README.md)

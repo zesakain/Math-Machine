@@ -562,49 +562,49 @@
     "CI06.10": {
       "chapter": "CI06",
       "title": "Turunan exp dari limit majemuk dan pengapitan; e dari definisi PC10",
-      "source_pages": "R4 Ch18 hlm. 339–351, problem hlm. 351–362; R3 Bab XIV hlm. 150–174",
+      "source_pages": "R4 Ch18 hlm. 339–351, problem hlm. 351–362; R3 Bab XIV hlm. 150–174; R7 VIII §6 hlm. 443–452",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI06.11": {
       "chapter": "CI06",
       "title": "Turunan ln dari invers dan hubungan a^x; jalur integral disusun sesudah FTC",
-      "source_pages": "R4 Ch18 hlm. 339–351; R3 Bab XIV hlm. 158–174",
+      "source_pages": "R4 Ch18 hlm. 339–351; R3 Bab XIV hlm. 158–174; R7 VIII §6 hlm. 443–452",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI06.12": {
       "chapter": "CI06",
       "title": "Diferensiasi logaritmik, ln|f|, pangkat berpeubah dan basis umum",
-      "source_pages": "R4 Ch18 hlm. 339–362; R3 Bab XIV hlm. 158–174",
+      "source_pages": "R4 Ch18 hlm. 339–362; R3 Bab XIV hlm. 158–174; R7 VIII §6 hlm. 443–452",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI06.13": {
       "chapter": "CI06",
       "title": "Turunan fungsi hiperbolik dan invers hiperbolik dengan domain",
-      "source_pages": "R4 Ch18 problems hlm. 351–362; R3 Bab XV hlm. 182–183",
+      "source_pages": "R4 Ch18 problems hlm. 351–362; R3 Bab XV hlm. 182–183; R7 VIII §6 hlm. 443–452",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI06.14": {
       "chapter": "CI06",
       "title": "Persamaan f′=cf dan solusi/keunikan, model tumbuh/luruh sebagai asumsi",
-      "source_pages": "R4 Ch18 hlm. 349–362; R3 Bab XIV hlm. 167–174",
+      "source_pages": "R4 Ch18 hlm. 349–362; R3 Bab XIV hlm. 167–174; R7 VIII §6 hlm. 443–452",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI06.15": {
       "chapter": "CI06",
       "title": "Fungsi sangat halus dan datar, perbedaan regularitas dengan ekspansi analitik",
-      "source_pages": "R4 Ch18 hlm. 349–362; R4 Ch9–10 latihan terkait",
+      "source_pages": "R4 Ch18 hlm. 349–362; R4 Ch9–10 latihan terkait; R7 VIII §6 hlm. 443–452",
       "depth": "pendalaman",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },
     "CI06.16": {
       "chapter": "CI06",
       "title": "Evaluasi trig, invers, implisit, hiperbolik, exp dan log",
-      "source_pages": "R4 Ch12,15,18 hlm. 230–243,303–323,339–362; R3 XIII–XV hlm. 147–183",
+      "source_pages": "R4 Ch12,15,18 hlm. 230–243,303–323,339–362; R3 XIII–XV hlm. 147–183; R7 VIII §6 hlm. 443–452",
       "depth": "asesmen",
       "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
     },

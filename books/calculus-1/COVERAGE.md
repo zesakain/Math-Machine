@@ -1,10 +1,10 @@
 # Audit cakupan Calculus I
 
-**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 51/147 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 80/147 unit memiliki naskah dan bukti yang tercatat.**
 
-Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1/§5/Supplement aktual, §6 pembukaan aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
+Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1–6/Supplement aktual, §6 hlm.443–452 aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
 
-R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh kurva parametrik/polar, Bab 19 integrasi lanjut, Bab 20–26 deret dan aproksimasi, serta Bab 27–29 konstruksi real lanjutan, dialokasikan ke Calculus II atau pengayaan sesuai prasyarat. R3 Bab XII dan XXII kelengkungan, XVI turunan parsial, XX–XXI teknik integral dan persamaan diferensial lanjut, XXIII panjang busur dan aplikasi lanjutan tetap terbuka untuk Calculus II. R7 Bab VIII intro dan §1 hlm.398–413, §5 hlm.436–442, §2–4 hlm.414–436, §6 pembukaan hlm.443, Supplement hlm.462–468 telah diaudit OCR aktual; partisi geometri untuk pangkat rasional, primitive/FTC, dasar π/4 melalui integral arctan dan kerja menjadi bagian unit relevan. Deret Leibniz dengan bound, arc length, orde Taylor, persamaan diferensial dan contoh lanjut kembali dikaji pada Calc II; halaman VIII lain memerlukan audit aktual sebelum dipakai. Titik batas ini tidak menghapus cakupan buku sumber; ia menempatkannya dalam urutan yang dapat dipelajari.
+R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh kurva parametrik/polar, Bab 19 integrasi lanjut, Bab 20–26 deret dan aproksimasi, serta Bab 27–29 konstruksi real lanjutan, dialokasikan ke Calculus II atau pengayaan sesuai prasyarat. R3 Bab XII dan XXII kelengkungan, XVI turunan parsial, XX–XXI teknik integral dan persamaan diferensial lanjut, XXIII panjang busur dan aplikasi lanjutan tetap terbuka untuk Calculus II. R7 Bab VIII intro dan §1 hlm.398–413, §5 hlm.436–442, §2–4 hlm.414–436, §6 hlm.443–452, Supplement hlm.462–468 telah diaudit OCR aktual; partisi geometri untuk pangkat rasional, primitive/FTC, dasar π/4 melalui integral arctan dan kerja menjadi bagian unit relevan. Deret Leibniz dengan bound, arc length, orde Taylor, persamaan diferensial dan contoh lanjut kembali dikaji pada Calc II; halaman VIII lain memerlukan audit aktual sebelum dipakai. Titik batas ini tidak menghapus cakupan buku sumber; ia menempatkannya dalam urutan yang dapat dipelajari.
 
 ## Ringkasan
 
@@ -14,14 +14,14 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI02 — Limit fungsi dan aljabar pendekatan | 16 | 16 | 0 |
 | CI03 — Kontinuitas dan kelengkapan dalam analisis | 15 | 15 | 0 |
 | CI04 — Turunan dari definisi | 12 | 12 | 0 |
-| CI05 — Aturan diferensiasi dan rantai | 13 | 0 | 13 |
-| CI06 — Turunan trig, invers, log dan eksponensial | 16 | 0 | 16 |
+| CI05 — Aturan diferensiasi dan rantai | 13 | 13 | 0 |
+| CI06 — Turunan trig, invers, log dan eksponensial | 16 | 16 | 0 |
 | CI07 — Signifikansi turunan, MVT dan bentuk grafik | 15 | 0 | 15 |
 | CI08 — Model, optimisasi, laju terkait dan aproksimasi | 12 | 0 | 12 |
 | CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 0 | 16 |
 | CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 0 | 13 |
 | CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 0 | 11 |
-| **Total** | **147** | **51** | **96** |
+| **Total** | **147** | **80** | **67** |
 
 Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi bab prasyarat, **pendalaman** menambah definisi formal, pembuktian, metode serta aplikasi, **asesmen** menyatukan seluruh keterampilan bab dengan latihan baru.
 
@@ -102,40 +102,40 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI05.01 | Bukti turunan jumlah, selisih, kelipatan konstan dan domain | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.02 | Bukti hasil kali, n faktor dan peran kontinuitas | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.03 | Bukti resiprokal/hasil bagi dengan syarat penyebut dan domain asli | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.04 | Pangkat bulat negatif/nol, polinomial dan fungsi rasional dengan metode berbeda | pendalaman | R4 Ch10 hlm. 168–173,181–187; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.05 | Bukti aturan rantai: komposisi berjenis dan increment inner nol | pendalaman | R4 Ch10 hlm. 174–181; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.06 | Komposisi bersarang, penggantian parameter, evaluasi rantai dan domain | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.07 | Pembedaan notasi f′(g(x)), turunan komposisi dan diferensial historis | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.08 | Turunan kedua/tingkat tinggi dan rumus Leibniz umum dengan induksi | pendalaman | R4 Ch10 problem hlm. 181–187; R3 Bab VII hlm. 79–82; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI05.09 | Diferensiasi fungsi bagian/abs/nested radical: batas domain dan pembatalan yang menyesatkan | pendalaman | R4 Ch10 problem hlm. 181–187; R3 Bab V–IX hlm. 59–102 | Terbuka |
-| CI05.10 | Polinomial berakar berulang dan turunan, residu tangen, syarat Hermite | pendalaman | R4 Ch10 problem hlm. 181–187; Ch9 problem hlm. 157–167 | Terbuka |
-| CI05.11 | Komposisi tidak memaksa diferensiabilitas faktor, contoh osilasi dan orde regularitas | pendalaman | R4 Ch10 problem hlm. 181–187 | Terbuka |
-| CI05.12 | Pengayaan operator turunan: Schwarzian dan invarian komposisi/invers nondegenerat | pendalaman | R4 Ch10 problem hlm. 181–187; Ch12 problem hlm. 239–243 | Terbuka |
-| CI05.13 | Evaluasi aturan diferensiasi, rantai, domain dan turunan tingkat tinggi | asesmen | R4 Ch10 hlm. 168–187; R3 Bab V–IX hlm. 59–102 | Terbuka |
+| CI05.01 | Bukti turunan jumlah, selisih, kelipatan konstan dan domain | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 A](ch05-01a-rules-chain.md) |
+| CI05.02 | Bukti hasil kali, n faktor dan peran kontinuitas | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 A](ch05-01a-rules-chain.md) |
+| CI05.03 | Bukti resiprokal/hasil bagi dengan syarat penyebut dan domain asli | pendalaman | R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 A](ch05-01a-rules-chain.md) |
+| CI05.04 | Pangkat bulat negatif/nol, polinomial dan fungsi rasional dengan metode berbeda | pendalaman | R4 Ch10 hlm. 168–173,181–187; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 A](ch05-01a-rules-chain.md) |
+| CI05.05 | Bukti aturan rantai: komposisi berjenis dan increment inner nol | pendalaman | R4 Ch10 hlm. 174–181; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 A](ch05-01a-rules-chain.md) |
+| CI05.06 | Komposisi bersarang, penggantian parameter, evaluasi rantai dan domain | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 A](ch05-01a-rules-chain.md) |
+| CI05.07 | Pembedaan notasi f′(g(x)), turunan komposisi dan diferensial historis | pendalaman | R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 A](ch05-01a-rules-chain.md) |
+| CI05.08 | Turunan kedua/tingkat tinggi dan rumus Leibniz umum dengan induksi | pendalaman | R4 Ch10 problem hlm. 181–187; R3 Bab VII hlm. 79–82; R7 VIII §3 hlm. 427–433 | Terbit: [CI05 B](ch05-01b-higher-order.md) |
+| CI05.09 | Diferensiasi fungsi bagian/abs/nested radical: batas domain dan pembatalan yang menyesatkan | pendalaman | R4 Ch10 problem hlm. 181–187; R3 Bab V–IX hlm. 59–102 | Terbit: [CI05 B](ch05-01b-higher-order.md) |
+| CI05.10 | Polinomial berakar berulang dan turunan, residu tangen, syarat Hermite | pendalaman | R4 Ch10 problem hlm. 181–187; Ch9 problem hlm. 157–167 | Terbit: [CI05 B](ch05-01b-higher-order.md) |
+| CI05.11 | Komposisi tidak memaksa diferensiabilitas faktor, contoh osilasi dan orde regularitas | pendalaman | R4 Ch10 problem hlm. 181–187 | Terbit: [CI05 B](ch05-01b-higher-order.md) |
+| CI05.12 | Pengayaan operator turunan: Schwarzian dan invarian komposisi/invers nondegenerat | pendalaman | R4 Ch10 problem hlm. 181–187; Ch12 problem hlm. 239–243 | Terbit: [CI05 C](ch05-01c-schwarzian-assessment.md) |
+| CI05.13 | Evaluasi aturan diferensiasi, rantai, domain dan turunan tingkat tinggi | asesmen | R4 Ch10 hlm. 168–187; R3 Bab V–IX hlm. 59–102 | Terbit: [CI05 C](ch05-01c-schwarzian-assessment.md) |
 
 ### CI06 — Turunan trig, invers, log dan eksponensial
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI06.01 | Pembuktian turunan sinus dan kosinus dari limit trig, radian vs derajat | pendalaman | R4 Ch15 hlm. 303–315, problem 27 hlm. 315–323; R3 Bab XV hlm. 175–183 | Terbuka |
-| CI06.02 | Turunan tangen/kotangen/sekan/kosekan, domain dan rantai trig | pendalaman | R4 Ch15 hlm. 303–315; R3 Bab XV hlm. 175–183 | Terbuka |
-| CI06.03 | Turunan trig tingkat tinggi, gelombang fase/frekuensi dan identitas diferensial harmonik | pendalaman | R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183 | Terbuka |
-| CI06.04 | Invers kontinu dan injektif pada interval: monoton, citra, bracketing kontinuitas | pendalaman | R4 Ch12 hlm. 230–239; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI06.05 | Teorema turunan invers, bukti non-sirkular, titik f′ nol dan endpoint | pendalaman | R4 Ch12 hlm. 230–239; R3 Bab XIII hlm. 147–149; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI06.06 | Turunan pangkat rasional/akar, syarat eksponen dan basis negatif | pendalaman | R4 Ch12 hlm. 230–243; R3 Bab IV hlm. 51–58; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI06.07 | Turunan invers trig dan syarat cabang; endpoint serta komposisi campuran | pendalaman | R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183; R7 VIII §3 hlm. 427–433 | Terbuka |
-| CI06.08 | Diferensiasi implisit pada cabang reguler: relasi dan fungsi, singularitas | pendalaman | R4 Ch12 problems hlm. 239–243; R3 Bab X hlm. 103–115 | Terbuka |
-| CI06.09 | Turunan kedua implisit dan invers, evaluasi pada titik serta kondisi | pendalaman | R4 Ch12 problems hlm. 239–243 | Terbuka |
-| CI06.10 | Turunan exp dari limit majemuk dan pengapitan; e dari definisi PC10 | pendalaman | R4 Ch18 hlm. 339–351, problem hlm. 351–362; R3 Bab XIV hlm. 150–174 | Terbuka |
-| CI06.11 | Turunan ln dari invers dan hubungan a^x; jalur integral disusun sesudah FTC | pendalaman | R4 Ch18 hlm. 339–351; R3 Bab XIV hlm. 158–174 | Terbuka |
-| CI06.12 | Diferensiasi logaritmik, ln|f|, pangkat berpeubah dan basis umum | pendalaman | R4 Ch18 hlm. 339–362; R3 Bab XIV hlm. 158–174 | Terbuka |
-| CI06.13 | Turunan fungsi hiperbolik dan invers hiperbolik dengan domain | pendalaman | R4 Ch18 problems hlm. 351–362; R3 Bab XV hlm. 182–183 | Terbuka |
-| CI06.14 | Persamaan f′=cf dan solusi/keunikan, model tumbuh/luruh sebagai asumsi | pendalaman | R4 Ch18 hlm. 349–362; R3 Bab XIV hlm. 167–174 | Terbuka |
-| CI06.15 | Fungsi sangat halus dan datar, perbedaan regularitas dengan ekspansi analitik | pendalaman | R4 Ch18 hlm. 349–362; R4 Ch9–10 latihan terkait | Terbuka |
-| CI06.16 | Evaluasi trig, invers, implisit, hiperbolik, exp dan log | asesmen | R4 Ch12,15,18 hlm. 230–243,303–323,339–362; R3 XIII–XV hlm. 147–183 | Terbuka |
+| CI06.01 | Pembuktian turunan sinus dan kosinus dari limit trig, radian vs derajat | pendalaman | R4 Ch15 hlm. 303–315, problem 27 hlm. 315–323; R3 Bab XV hlm. 175–183 | Terbit: [CI06 A](ch06-01a-trig-inverse-derivatives.md) |
+| CI06.02 | Turunan tangen/kotangen/sekan/kosekan, domain dan rantai trig | pendalaman | R4 Ch15 hlm. 303–315; R3 Bab XV hlm. 175–183 | Terbit: [CI06 A](ch06-01a-trig-inverse-derivatives.md) |
+| CI06.03 | Turunan trig tingkat tinggi, gelombang fase/frekuensi dan identitas diferensial harmonik | pendalaman | R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183 | Terbit: [CI06 A](ch06-01a-trig-inverse-derivatives.md) |
+| CI06.04 | Invers kontinu dan injektif pada interval: monoton, citra, bracketing kontinuitas | pendalaman | R4 Ch12 hlm. 230–239; R7 VIII §3 hlm. 427–433 | Terbit: [CI06 A](ch06-01a-trig-inverse-derivatives.md) |
+| CI06.05 | Teorema turunan invers, bukti non-sirkular, titik f′ nol dan endpoint | pendalaman | R4 Ch12 hlm. 230–239; R3 Bab XIII hlm. 147–149; R7 VIII §3 hlm. 427–433 | Terbit: [CI06 A](ch06-01a-trig-inverse-derivatives.md) |
+| CI06.06 | Turunan pangkat rasional/akar, syarat eksponen dan basis negatif | pendalaman | R4 Ch12 hlm. 230–243; R3 Bab IV hlm. 51–58; R7 VIII §3 hlm. 427–433 | Terbit: [CI06 A](ch06-01a-trig-inverse-derivatives.md) |
+| CI06.07 | Turunan invers trig dan syarat cabang; endpoint serta komposisi campuran | pendalaman | R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183; R7 VIII §3 hlm. 427–433 | Terbit: [CI06 A](ch06-01a-trig-inverse-derivatives.md) |
+| CI06.08 | Diferensiasi implisit pada cabang reguler: relasi dan fungsi, singularitas | pendalaman | R4 Ch12 problems hlm. 239–243; R3 Bab X hlm. 103–115 | Terbit: [CI06 B](ch06-01b-implicit-inverse-second.md) |
+| CI06.09 | Turunan kedua implisit dan invers, evaluasi pada titik serta kondisi | pendalaman | R4 Ch12 problems hlm. 239–243 | Terbit: [CI06 B](ch06-01b-implicit-inverse-second.md) |
+| CI06.10 | Turunan exp dari limit majemuk dan pengapitan; e dari definisi PC10 | pendalaman | R4 Ch18 hlm. 339–351, problem hlm. 351–362; R3 Bab XIV hlm. 150–174; R7 VIII §6 hlm. 443–452 | Terbit: [CI06 C](ch06-01c-exponential-logarithm.md) |
+| CI06.11 | Turunan ln dari invers dan hubungan a^x; jalur integral disusun sesudah FTC | pendalaman | R4 Ch18 hlm. 339–351; R3 Bab XIV hlm. 158–174; R7 VIII §6 hlm. 443–452 | Terbit: [CI06 C](ch06-01c-exponential-logarithm.md) |
+| CI06.12 | Diferensiasi logaritmik, ln|f|, pangkat berpeubah dan basis umum | pendalaman | R4 Ch18 hlm. 339–362; R3 Bab XIV hlm. 158–174; R7 VIII §6 hlm. 443–452 | Terbit: [CI06 C](ch06-01c-exponential-logarithm.md) |
+| CI06.13 | Turunan fungsi hiperbolik dan invers hiperbolik dengan domain | pendalaman | R4 Ch18 problems hlm. 351–362; R3 Bab XV hlm. 182–183; R7 VIII §6 hlm. 443–452 | Terbit: [CI06 C](ch06-01c-exponential-logarithm.md) |
+| CI06.14 | Persamaan f′=cf dan solusi/keunikan, model tumbuh/luruh sebagai asumsi | pendalaman | R4 Ch18 hlm. 349–362; R3 Bab XIV hlm. 167–174; R7 VIII §6 hlm. 443–452 | Terbit: [CI06 D](ch06-01d-growth-ode-flat.md) |
+| CI06.15 | Fungsi sangat halus dan datar, perbedaan regularitas dengan ekspansi analitik | pendalaman | R4 Ch18 hlm. 349–362; R4 Ch9–10 latihan terkait; R7 VIII §6 hlm. 443–452 | Terbit: [CI06 D](ch06-01d-growth-ode-flat.md) |
+| CI06.16 | Evaluasi trig, invers, implisit, hiperbolik, exp dan log | asesmen | R4 Ch12,15,18 hlm. 230–243,303–323,339–362; R3 XIII–XV hlm. 147–183; R7 VIII §6 hlm. 443–452 | Terbit: [CI06 E](ch06-01e-mastery.md) |
 
 ### CI07 — Signifikansi turunan, MVT dan bentuk grafik
 

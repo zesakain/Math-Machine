@@ -787,5 +787,384 @@
     ],
     "audit": "Evaluasi lintas definisi, ekuivalensi, residual, tangent, one sided, regularity, domain, simetris, first principle dan gerak. R4 Ch9 aktual, R3 III–IV, VII–VIII,X and R7 VIII 2/4 audit.",
     "assessment": "24+4 soal dengan 28 pembahasan, 77/96 +17/24 per kelompok. Pembuktian, nilai, domain, sign, unit dan identitas diverifikasi."
+  },
+  "CI05.01": {
+    "source_pages": "R4 Ch10 hlm. 168–173; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01a-rules-chain.md",
+        "heading": "5.1 A.2 Jumlah, selisih, dan kelipatan konstan"
+      }
+    ],
+    "audit": "R4 Ch10, R3 V–VI dan R7 VIII3 aktual; bukti definisi dan hukum limit, domain dan operasi.",
+    "assessment": "52 latihan, 10 evaluasi dengan pembahasan terpisah; 43 blok formula, cek identitas/limit/domain."
+  },
+  "CI05.02": {
+    "source_pages": "R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01a-rules-chain.md",
+        "heading": "5.1 A.3 Aturan hasil kali: mengapa dua suku?"
+      }
+    ],
+    "audit": "R4 Ch10, R3 VI dan R7 VIII3 aktual; hasil kali dua faktor, kontinuitas, induksi n faktor dan pembatalan.",
+    "assessment": "52 latihan, 10 evaluasi dengan pembahasan terpisah; 43 blok formula, cek identitas/limit/domain."
+  },
+  "CI05.03": {
+    "source_pages": "R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01a-rules-chain.md",
+        "heading": "5.1 A.4 Resiprokal dan hasil bagi"
+      }
+    ],
+    "audit": "R4 Ch10, R3 VI dan R7 VIII3 aktual; singularitas, penyebut taknol lokal, bukti dari limit, domain asli.",
+    "assessment": "52 latihan, 10 evaluasi dengan pembahasan terpisah; 43 blok formula, cek identitas/limit/domain."
+  },
+  "CI05.04": {
+    "source_pages": "R4 Ch10 hlm. 168–173,181–187; R3 Bab V–VI hlm. 59–78; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01a-rules-chain.md",
+        "heading": "5.1 A.5 Pangkat bulat, polinomial, dan metode alternatif"
+      }
+    ],
+    "audit": "R4 Ch10, R3 V–VI, R7 VIII3 aktual; pangkat bulat negatif/nol, polinomial dan fungsi rasional, beberapa pendekatan.",
+    "assessment": "52 latihan, 10 evaluasi dengan pembahasan terpisah; 43 blok formula, cek identitas/limit/domain."
+  },
+  "CI05.05": {
+    "source_pages": "R4 Ch10 hlm. 174–181; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01a-rules-chain.md",
+        "heading": "5.1 A.6 Komposisi dan aturan rantai: pembuktian yang tidak membagi nol"
+      }
+    ],
+    "audit": "R4 Ch10, R3 IX dan R7 VIII3 actual; domain efektif, komposisi berjenis, fungsi helper dibangun pada increment nol, kontinuitas dan bukti limit lengkap.",
+    "assessment": "52 latihan, 10 evaluasi dengan pembahasan terpisah; 43 blok formula, cek identitas/limit/domain."
+  },
+  "CI05.06": {
+    "source_pages": "R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01a-rules-chain.md",
+        "heading": "5.1 A.7 Membaca komposisi secara bertingkat"
+      }
+    ],
+    "audit": "R4 Ch10, R3 IX dan R7 VIII3 aktual; nested radicals, parameter, rantai+produk/quotient, domain, kasus luar tidak diferensiabel.",
+    "assessment": "52 latihan, 10 evaluasi dengan pembahasan terpisah; 43 blok formula, cek identitas/limit/domain."
+  },
+  "CI05.07": {
+    "source_pages": "R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01a-rules-chain.md",
+        "heading": "5.1 A.8 Notasi Leibniz, evaluasi titik, dan parameter"
+      }
+    ],
+    "audit": "R4 Ch10, R3 IX dan R7 VIII3/4 aktual; evaluasi f'(g), perbedaan f'(g) dan (f∘g)', interpretasi diferensial, titik, parameter.",
+    "assessment": "52 latihan, 10 evaluasi dengan pembahasan terpisah; 43 blok formula, cek identitas/limit/domain."
+  },
+  "CI05.08": {
+    "source_pages": "R4 Ch10 problem hlm. 181–187; R3 Bab VII hlm. 79–82; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01b-higher-order.md",
+        "heading": "5.1 B.1 — Turunan tingkat tinggi"
+      }
+    ],
+    "audit": "R4 Ch10 problem, R3 VII, R7 VIII3 aktual; higher derivative dan Leibniz umum dengan induksi Pascal, evaluasi di titik.",
+    "assessment": "45 latihan dan solusi; 664 formula/36 display; 22 pemeriksaan independen SymPy serta audit bukti."
+  },
+  "CI05.09": {
+    "source_pages": "R4 Ch10 problem hlm. 181–187; R3 Bab V–IX hlm. 59–102",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01b-higher-order.md",
+        "heading": "5.1 B.2 — Domain, nilai mutlak dan sambungan"
+      }
+    ],
+    "audit": "R4 Ch10 problem dan R3 V–IX aktual; abs, fungsi bagian, nested radical, domain asli setelah pembatalan.",
+    "assessment": "45 latihan dan solusi; 664 formula/36 display; 22 pemeriksaan independen SymPy serta audit bukti."
+  },
+  "CI05.10": {
+    "source_pages": "R4 Ch10 problem hlm. 181–187; Ch9 problem hlm. 157–167",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01b-higher-order.md",
+        "heading": "5.1 B.3 — Akar berulang, sisa garis tangen dan interpolasi Hermite"
+      }
+    ],
+    "audit": "R4 Ch10 dan Ch9 problems aktual; multiplicity, P=P'=0, residu kuadrat, tangent, Hermite existence uniqueness degree at most 2n−1 (koreksi kondisi sumber).",
+    "assessment": "45 latihan dan solusi; 664 formula/36 display; 22 pemeriksaan independen SymPy serta audit bukti."
+  },
+  "CI05.11": {
+    "source_pages": "R4 Ch10 problem hlm. 181–187",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01b-higher-order.md",
+        "heading": "5.1 B.4 — Kegagalan konvers aturan dan orde regularitas"
+      }
+    ],
+    "audit": "R4 Ch10 problems aktual; composition converse, smooth vs singular, oscillatory counterexamples, x^m sin(1/x), cancellation.",
+    "assessment": "45 latihan dan solusi; 664 formula/36 display; 22 pemeriksaan independen SymPy serta audit bukti."
+  },
+  "CI05.12": {
+    "source_pages": "R4 Ch10 problem hlm. 181–187; Ch12 problem hlm. 239–243",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01c-schwarzian-assessment.md",
+        "heading": "5.1 C.1 — Operator Schwarzian dan komposisi"
+      },
+      {
+        "path": "books/calculus-1/ch05-01c-schwarzian-assessment.md",
+        "heading": "5.1 C.2 — Transformasi pecahan linear dan invers"
+      }
+    ],
+    "audit": "R4 Ch10 P19 dan Ch12 P6,11–13 actual; definisi Schwarzian, komposisi, pecahan linear, invariansi, inverse dengan asumsi domain/cabang nondegenerat. Bukti operator lengkap.",
+    "assessment": "10 latihan Schwarzian +25 integratif, solusi terpisah, 277 formula/23 display dan 23 pemeriksaan independen SymPy."
+  },
+  "CI05.13": {
+    "source_pages": "R4 Ch10 hlm. 168–187; R3 Bab V–IX hlm. 59–102",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch05-01c-schwarzian-assessment.md",
+        "heading": "5.1 C.3 — Evaluasi integratif Bab 5"
+      },
+      {
+        "path": "books/calculus-1/ch05-01c-schwarzian-assessment.md",
+        "heading": "Pembahasan evaluasi integratif"
+      }
+    ],
+    "audit": "Evaluasi CI05 lintas hasil kali, hasil bagi, chain, Leibniz, domain, akar berulang, Hermite dan regularitas; actual R4 Ch10, R3 V–IX.",
+    "assessment": "10 latihan Schwarzian +25 integratif, solusi terpisah, 277 formula/23 display dan 23 pemeriksaan independen SymPy."
+  },
+  "CI06.01": {
+    "source_pages": "R4 Ch15 hlm. 303–315, problem 27 hlm. 315–323; R3 Bab XV hlm. 175–183",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01a-trig-inverse-derivatives.md",
+        "heading": "1. Turunan sinus dan kosinus dari limit trigonometri"
+      }
+    ],
+    "audit": "R4 Ch15 actual, R3 XV dan R7 VI3 actual: sektor geometris dari PC, squeeze, identitas penjumlahan, derivasi sin/cos, konversi radian/derajat, proof integral ditunda CI10.",
+    "assessment": "60 latihan +10 evaluasi dan solusi; 941 ekspresi matematika, uji domain/negative rational powers, arcsec/arccsc dan nested arcsin."
+  },
+  "CI06.02": {
+    "source_pages": "R4 Ch15 hlm. 303–315; R3 Bab XV hlm. 175–183",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01a-trig-inverse-derivatives.md",
+        "heading": "2. Turunan tangen, kotangen, sekan, dan kosekan"
+      }
+    ],
+    "audit": "R4 Ch15 actual dan R3 XV, quotient/resiprocal dari sin/cos, domain, rantai dan titik tak terdefinisi.",
+    "assessment": "60 latihan +10 evaluasi dan solusi; 941 ekspresi matematika, uji domain/negative rational powers, arcsec/arccsc dan nested arcsin."
+  },
+  "CI06.03": {
+    "source_pages": "R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01a-trig-inverse-derivatives.md",
+        "heading": "3. Turunan tingkat tinggi dan identitas diferensial harmonik"
+      }
+    ],
+    "audit": "R4 Ch15 aktual, R3 XV actual; turunan berulang/cycle, fase/frekuensi, solusi harmonik dan keunikan via energi dan lemma konstanta/preview MVT.",
+    "assessment": "60 latihan +10 evaluasi dan solusi; 941 ekspresi matematika, uji domain/negative rational powers, arcsec/arccsc dan nested arcsin."
+  },
+  "CI06.04": {
+    "source_pages": "R4 Ch12 hlm. 230–239; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01a-trig-inverse-derivatives.md",
+        "heading": "4. Fungsi invers kontinu dan injektif pada interval"
+      }
+    ],
+    "audit": "R4 Ch12 and R7 VIII3 OCR: injektif kontinu⇒monoton ketat, citra interval, kontinuitas invers bracketing, contoh dan batas domain.",
+    "assessment": "60 latihan +10 evaluasi dan solusi; 941 ekspresi matematika, uji domain/negative rational powers, arcsec/arccsc dan nested arcsin."
+  },
+  "CI06.05": {
+    "source_pages": "R4 Ch12 hlm. 230–239; R3 Bab XIII hlm. 147–149; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01a-trig-inverse-derivatives.md",
+        "heading": "5. Turunan fungsi invers: bukti yang tidak melingkar"
+      }
+    ],
+    "audit": "R4 Ch12 R3 XIII dan R7 VIII3 actual: bukti noncircular menggunakan kontinuitas invers, inverse difference quotient, titik f'=0 dan domain ujung, kasus cabang.",
+    "assessment": "60 latihan +10 evaluasi dan solusi; 941 ekspresi matematika, uji domain/negative rational powers, arcsec/arccsc dan nested arcsin."
+  },
+  "CI06.06": {
+    "source_pages": "R4 Ch12 hlm. 230–243; R3 Bab IV hlm. 51–58; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01a-trig-inverse-derivatives.md",
+        "heading": "6. Turunan pangkat rasional dan akar melalui invers"
+      }
+    ],
+    "audit": "R4 Ch12, R3 IV, R7 VIII3 actual; invers akar, chain, pangkat rasional, domain dan basis negatif dengan denominator ganjil.",
+    "assessment": "60 latihan +10 evaluasi dan solusi; 941 ekspresi matematika, uji domain/negative rational powers, arcsec/arccsc dan nested arcsin."
+  },
+  "CI06.07": {
+    "source_pages": "R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183; R7 VIII §3 hlm. 427–433",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01a-trig-inverse-derivatives.md",
+        "heading": "7. Turunan invers trigonometri dan syarat cabang"
+      }
+    ],
+    "audit": "R4 Ch15, R3 XV, R7 VIII3 actual; enam cabang inverse trig, domain, endpoint, arcsec/arccsc sign, nested inverse trig, komposisi mungkin differentiable di singular.",
+    "assessment": "60 latihan +10 evaluasi dan solusi; 941 ekspresi matematika, uji domain/negative rational powers, arcsec/arccsc dan nested arcsin."
+  },
+  "CI06.08": {
+    "source_pages": "R4 Ch12 problems hlm. 239–243; R3 Bab X hlm. 103–115",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01b-implicit-inverse-second.md",
+        "heading": "6.1 B.1 — Relasi, cabang dan makna implisit"
+      },
+      {
+        "path": "books/calculus-1/ch06-01b-implicit-inverse-second.md",
+        "heading": "6.1 B.2 — Menurunkan relasi sesudah memilih cabang"
+      },
+      {
+        "path": "books/calculus-1/ch06-01b-implicit-inverse-second.md",
+        "heading": "6.1 B.3 — Keberadaan fungsi melalui invers"
+      },
+      {
+        "path": "books/calculus-1/ch06-01b-implicit-inverse-second.md",
+        "heading": "6.1 B.4 — Relasi polinomial dua variabel"
+      }
+    ],
+    "audit": "R4 Ch12 problems14–20 actual pp239–242, R3 X actual; cabang kontinu, lingkaran, quintic inverse, cubic split, impossible relation, conditional formal derivative for polynomial, singular vs nondegenerate, tangent; general IFT not assumed.",
+    "assessment": "40 latihan +10 evaluasi, solusi terpisah; audit relasi, invers, second derivative, domain dan bukti."
+  },
+  "CI06.09": {
+    "source_pages": "R4 Ch12 problems hlm. 239–243",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01b-implicit-inverse-second.md",
+        "heading": "6.1 B.5 — Turunan kedua fungsi invers"
+      },
+      {
+        "path": "books/calculus-1/ch06-01b-implicit-inverse-second.md",
+        "heading": "6.1 B.6 — Diferensiasi implisit tingkat kedua"
+      }
+    ],
+    "audit": "R4 Ch12 problems8–13,17 actual; second and third inverse, induction higher and continuity, twice differentiable explicit/implicit circle cubic, conditional formula, point evaluation, involution.",
+    "assessment": "40 latihan +10 evaluasi, solusi terpisah; audit relasi, invers, second derivative, domain dan bukti."
+  },
+  "CI06.10": {
+    "source_pages": "R4 Ch18 hlm. 339–351, problem hlm. 351–362; R3 Bab XIV hlm. 150–174; R7 VIII §6 hlm. 443–452",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01c-exponential-logarithm.md",
+        "heading": "6.1 C.1 Definisi yang telah kita miliki"
+      },
+      {
+        "path": "books/calculus-1/ch06-01c-exponential-logarithm.md",
+        "heading": "6.1 C.2 Memperluas limit majemuk dari indeks bulat ke real"
+      },
+      {
+        "path": "books/calculus-1/ch06-01c-exponential-logarithm.md",
+        "heading": "6.1 C.4 Turunan eksponensial dan pangkat real"
+      }
+    ],
+    "audit": "R4 Ch18 pp339–362 including P32, R3 XIV, R7 VIII6 actual; monotone bounded compound, real +/− squeeze, Euler e, exp proof without assuming integral/derivative, real powers.",
+    "assessment": "38 latihan +8 evaluasi, solusi terpisah, 42 blok matematika; audit limit majemuk, log dan exp tanpa ketergantungan sirkular."
+  },
+  "CI06.11": {
+    "source_pages": "R4 Ch18 hlm. 339–351; R3 Bab XIV hlm. 158–174; R7 VIII §6 hlm. 443–452",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01c-exponential-logarithm.md",
+        "heading": "6.1 C.3 Turunan logaritma tanpa menggunakan turunan eksponensial"
+      },
+      {
+        "path": "books/calculus-1/ch06-01c-exponential-logarithm.md",
+        "heading": "6.1 C.5 Grafis, pertumbuhan, dan hubungan logaritma"
+      }
+    ],
+    "audit": "R4 Ch18, R3 XIV, R7 VIII6 actual: log through elementary limit, inverse exp and reciprocal relation, log product/base, domain, integral definition reserved CI10; both valid routes explicit.",
+    "assessment": "38 latihan +8 evaluasi, solusi terpisah, 42 blok matematika; audit limit majemuk, log dan exp tanpa ketergantungan sirkular."
+  },
+  "CI06.12": {
+    "source_pages": "R4 Ch18 hlm. 339–362; R3 Bab XIV hlm. 158–174; R7 VIII §6 hlm. 443–452",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01c-exponential-logarithm.md",
+        "heading": "6.1 C.6 Diferensiasi logaritmik"
+      }
+    ],
+    "audit": "R4 Ch18, R3 XIV, R7 VIII6 actual: log absolute, products/quotient/variable exponent, x>0 base, negative branches and excluded zero, derivative relation.",
+    "assessment": "38 latihan +8 evaluasi, solusi terpisah, 42 blok matematika; audit limit majemuk, log dan exp tanpa ketergantungan sirkular."
+  },
+  "CI06.13": {
+    "source_pages": "R4 Ch18 problems hlm. 351–362; R3 Bab XV hlm. 182–183; R7 VIII §6 hlm. 443–452",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01c-exponential-logarithm.md",
+        "heading": "6.1 C.7 Fungsi hiperbolik"
+      }
+    ],
+    "audit": "R4 Ch18, R3 XV, R7 VIII6 actual: hyperbolic definitions, identities, derivatives all basic functions, inverse hyperbolic domain and branches.",
+    "assessment": "38 latihan +8 evaluasi, solusi terpisah, 42 blok matematika; audit limit majemuk, log dan exp tanpa ketergantungan sirkular."
+  },
+  "CI06.14": {
+    "source_pages": "R4 Ch18 hlm. 349–362; R3 Bab XIV hlm. 167–174; R7 VIII §6 hlm. 443–452",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01d-growth-ode-flat.md",
+        "heading": "6.1 D.1 Perbandingan pertumbuhan dengan limit"
+      },
+      {
+        "path": "books/calculus-1/ch06-01d-growth-ode-flat.md",
+        "heading": "6.1 D.2 Lemma turunan nol tanpa mengasumsikan teorema nilai rata-rata"
+      },
+      {
+        "path": "books/calculus-1/ch06-01d-growth-ode-flat.md",
+        "heading": "6.1 D.3 Persamaan diferensial orde pertama dan keunikan"
+      },
+      {
+        "path": "books/calculus-1/ch06-01d-growth-ode-flat.md",
+        "heading": "6.1 D.4 Pertumbuhan dan peluruhan sebagai model"
+      },
+      {
+        "path": "books/calculus-1/ch06-01d-growth-ode-flat.md",
+        "heading": "6.1 D.5 Pengayaan: persamaan diferensial linear orde lebih tinggi"
+      }
+    ],
+    "audit": "R4 Ch18 and R3 XIV, R7 VIII6 actual; growth dominance comparison/failure, lemma derivative zero, y'=ky uniqueness incl zero, models, Napier historical, cooling, half-life, functional equation, higher ODE boundaries; weighted AMGM and x^y=y^x.",
+    "assessment": "35 latihan +8 evaluasi dan solusi terpisah, 27 blok formula; audit bukti, model, growth/ODE dan regularitas."
+  },
+  "CI06.15": {
+    "source_pages": "R4 Ch18 hlm. 349–362; R4 Ch9–10 latihan terkait; R7 VIII §6 hlm. 443–452",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01d-growth-ode-flat.md",
+        "heading": "6.1 D.6 Fungsi halus tak hingga yang datar di satu titik"
+      }
+    ],
+    "audit": "R4 Ch18 P40/41 and Ch9–10 actual, R7 VIII6 source of exp; flat Gaussian and oscillatory, polynomial recurrence, dominance, induction of derivative values and continuity, contrast with analytic expansion.",
+    "assessment": "35 latihan +8 evaluasi dan solusi terpisah, 27 blok formula; audit bukti, model, growth/ODE dan regularitas."
+  },
+  "CI06.16": {
+    "source_pages": "R4 Ch12,15,18 hlm. 230–243,303–323,339–362; R3 XIII–XV hlm. 147–183; R7 VIII §6 hlm. 443–452",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch06-01e-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-1/ch06-01e-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-1/ch06-01e-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R4 Ch12,15,18, R3 XIII–XV, R7 VIII6 actual; cumulative proof and application: trig, inverse, implicit, log, exp compound limit, hyperbolic, ODE, flat and functional uniqueness. All new proofs/problems, no L'Hôpital/Taylor assumed.",
+    "assessment": "32+4 original soal, 36 solusi; ambang 103/128 dan 23/32 per kelompok."
   }
 }
