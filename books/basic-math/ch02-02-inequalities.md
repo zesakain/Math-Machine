@@ -27,7 +27,7 @@ Tujuan kita:
 
 Prasyarat: [1.3 A](ch01-03-equations.md), [1.4](ch01-04-logic.md), [2.1 A](ch02-01-real.md), [2.1 B](ch02-01b-laws.md) dan [2.1 C](ch02-01c-signed.md). Jika belum dapat menjelaskan mengapa produk dua negatif positif, baca kembali 2.1 B sebelum melanjutkan.
 
-Kredit akademik: [R1, Lang, Bab 3 §4, hlm. 75–82](../../REFERENCES.md#r1), khususnya definisi dan derivasi hukum urutan, representasi interval dan latihan; [R2, Ellis–Burzynski, §5.7, hlm. 313–321](../../REFERENCES.md#r2), relasi, aljabar, pertidaksamaan majemuk, aplikasi dan review; §7.2, hlm. 412–419, grafik persamaan dan pertidaksamaan satu variabel termasuk dasar dimensi. Bagian B akan menuntaskan pembuktian perkalian pasangan batas, invers, pangkat, perbandingan pecahan dan pertidaksamaan rasional/kuadrat dari R1. Seluruh contoh dan soal di bawah ditulis baru.
+Kredit akademik: [R1, Lang, Bab 3 §4, hlm. 75–82](../../REFERENCES.md#r1), khususnya definisi dan derivasi hukum urutan, representasi interval dan latihan; [R2, Ellis–Burzynski, §5.7, hlm. 313–321](../../REFERENCES.md#r2), relasi, aljabar, pertidaksamaan majemuk, aplikasi dan review; §7.2, hlm. 412–419, grafik persamaan dan pertidaksamaan satu variabel termasuk dasar dimensi. [Bagian B](ch02-02b-order-proofs.md) menuntaskan pembuktian perkalian pasangan batas, invers, pangkat, perbandingan pecahan dan pertidaksamaan rasional/kuadrat dari R1. Seluruh contoh dan soal di bawah ditulis baru.
 
 ## 2. Bahasa urutan dan kartu istilah
 
@@ -576,4 +576,4 @@ Pada jawaban interval di bawah ini, gambar mengikuti notasi: tanda kurung berart
 
 Target penguasaan: minimal 15/18, dengan nomor 2–4, 8–10 dan 15 benar secara alasan. Jika masih sering membalik tanda saat mengurangi atau gagal membalik saat membagi negatif, ulangi §3 dan dua contoh di §4 sebelum melanjutkan. Kecepatan menghitung tidak menggantikan pemeriksaan domain dan bukti.
 
-**Cakupan:** R2 §5.7 dan §7.2 dibahas lengkap sampai jenis latihan review. R1 §3.4 telah dibaca; konsep awal hlm. 75–79 dan pembuktian dasar diajarkan di sini. Seksi tersebut masih terbuka sampai Bagian B menuntaskan seluruh keluarga bukti produk berurutan, kebalikan, perbandingan silang, pangkat/akar monoton, perbandingan pecahan berbobot, serta rasional berdasarkan tanda penyebut dan kuadrat sederhana (hlm. 77–81).
+**Cakupan:** R2 §5.7 dan §7.2 dibahas lengkap sampai jenis latihan review. R1 §3.4 telah dibaca; konsep awal hlm. 75–79 dan pembuktian dasar diajarkan di sini. Seksi tersebut kini diaudit tuntas bersama [Bagian B](ch02-02b-order-proofs.md), yang membahas seluruh keluarga bukti produk berurutan, kebalikan, perbandingan silang, pangkat/akar monoton, perbandingan pecahan berbobot, serta rasional berdasarkan tanda penyebut dan kuadrat sederhana (hlm. 77–81).

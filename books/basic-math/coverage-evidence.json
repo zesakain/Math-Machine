@@ -1056,5 +1056,83 @@
       }
     ],
     "audit": "Definisi grafik sebagai himpunan solusi geometris, sumbu garis bilangan dengan label, posisi asal, ruang acuan 1,2,3,n koordinat dan konvensi sumbu tegak lurus, membedakan dimensi intrinsik dari dimensi ruang acuan, titik solusi persamaan tunggal termasuk pecahan/nol dan skala bukan satu, sinar/interval dan ujung inklusif/eksklusif pada pertidaksamaan linear/majemuk termasuk negatif, review pangkat hasil kali, faktor sekutu, penyelesaian pertidaksamaan dan substitusi dua peubah. Latihan 31–40, 49, 54–56, evaluasi 12–13 dan 17."
+  },
+  "R1 3.4": {
+    "source_pages": "R1 edisi 1971, Bab 3 §4 hlm. 75–82 (hlm. 79–82 diperiksa visual, semua 32 latihan, hlm. 82 kosong, Bab 4 mulai 83)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "2. Bahasa urutan dan kartu istilah"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "3. Mengapa hukum pertidaksamaan bekerja"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "4. Menyelesaikan pertidaksamaan secara sistematis"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "5. Garis bilangan sebagai grafik yang eksak"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "6. Pertidaksamaan majemuk: dua syarat pada saat yang sama"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-02-inequalities.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "2. Bukti perkalian dua pasang batas"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "3. Kebalikan positif dan perbandingan silang"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "4. Pangkat dan akar: urutan pada domain yang tepat"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "5. Pecahan gabungan: dari rasio menuju mediant berbobot"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "6. Pertidaksamaan rasional: domain sebelum operasi"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "7. Pertidaksamaan kuadrat sederhana dan jarak"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "8. Pedoman memilih metode"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      },
+      {
+        "path": "books/basic-math/ch02-02b-order-proofs.md",
+        "heading": "12. Ringkasan audit sumber"
+      }
+    ],
+    "audit": "Seluruh definisi urutan melalui kepositifan, representasi garis, relasi ketat/tak ketat; bukti IN1–3 dan tambah/kurang; empat interval dan sinar; keluarga latihan 1–8: produk positif ketat/nonnegatif, produk negatif ketat, invers, perkalian silang dua arah, pangkat 2–5 lalu induksi dan akar monoton, kedua batas mediant ketat (versi lemah juga), parameter positif dan perubahan r<s; latihan 9–18: penyelesaian linear semua kombinasi tanda/ruas; 19–24: hasil bagi linear/linear, banding konstanta, domain, dua kasus dan irisan lalu gabungan; 25–32: x² lebih kecil/lebih besar dari ambang kuadrat sempurna dan nonsempurna, dua sinar atau interval, plus batas nol/negatif dan versi tak ketat. A latihan 1–40, B latihan 1–55, evaluasi A/B, termasuk penyangkal syarat dan pembuktian yang melampaui sumber. Tidak ada klaim R1 §3 atau seluruh radikal selesai."
   }
 }
