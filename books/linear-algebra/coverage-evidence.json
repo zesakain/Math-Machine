@@ -1409,5 +1409,101 @@
     ],
     "audit": "Actual R5a §§5.5–5.6 pp162–184, R5b §§7.1,7.5 pp254–263,288–291. Cumulative spectral induction, SVD geometry/minimum-norm solution, inertia/Sylvester/Hilbert and generalized Rayleigh, independent exact numeric and proof checks.",
     "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.01": {
+    "source_pages": "R5a §5.7 hlm. 184–191",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01a-abstract-spaces.md",
+        "heading": "1. Aksioma ruang vektor atas suatu lapangan"
+      }
+    ],
+    "audit": "Actual R5a §5.7 pp184–191 all, axioms over field and consequences, space examples/nonexamples/nonstandard operations, matrix and polynomial spaces degree ≤n, basis/dimension, abstract rank-nullity, coordinate matrix and domain/codomain, derivative/antiderivative fixed basepoint, correction p188 basis labels, p189 derivative position, p191 missing integration divisions.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.02": {
+    "source_pages": "R5a §5.7 hlm. 184–191",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01a-abstract-spaces.md",
+        "heading": "2. Ruang matriks, ruang polinomial dan basis"
+      }
+    ],
+    "audit": "Actual R5a §5.7 pp184–191 all, axioms over field and consequences, space examples/nonexamples/nonstandard operations, matrix and polynomial spaces degree ≤n, basis/dimension, abstract rank-nullity, coordinate matrix and domain/codomain, derivative/antiderivative fixed basepoint, correction p188 basis labels, p189 derivative position, p191 missing integration divisions.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.03": {
+    "source_pages": "R5a §5.7 hlm. 184–191 (koreksi kolom basis p188)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01a-abstract-spaces.md",
+        "heading": "3. Transformasi linear antar ruang abstrak dan matriks dalam basis sebarang"
+      }
+    ],
+    "audit": "Actual R5a §5.7 pp184–191 all, axioms over field and consequences, space examples/nonexamples/nonstandard operations, matrix and polynomial spaces degree ≤n, basis/dimension, abstract rank-nullity, coordinate matrix and domain/codomain, derivative/antiderivative fixed basepoint, correction p188 basis labels, p189 derivative position, p191 missing integration divisions.",
+    "assessment": "52+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.04": {
+    "source_pages": "R5a §5.7 hlm. 184–191; CI09–10 integrasi prasyarat",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01b-legendre-projection.md",
+        "heading": "4. Produk dalam pada ruang fungsi (LA11.04)"
+      }
+    ],
+    "audit": "Actual R5a §§5.6–5.7 pp173–191 especially pp184,186–187,190–191, CI product rule and FTC. Integral inner product continuous definiteness proof, norms/orthogonal projection, weight conditions, GS Legendre P0–P4, Rodrigues rigorous endpoint/degree/orthogonality proof from product rule, P_n(1)=1 correction p191, norm derivation and Gram/Hilbert/finite optimal approximation. All source exercise families and explicit series boundary.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.05": {
+    "source_pages": "R5a §5.7 hlm. 184–191 (koreksi P_n(0)=1; errata author)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01b-legendre-projection.md",
+        "heading": "5. Polinomial Legendre melalui Gram–Schmidt (LA11.05)"
+      }
+    ],
+    "audit": "Actual R5a §§5.6–5.7 pp173–191 especially pp184,186–187,190–191, CI product rule and FTC. Integral inner product continuous definiteness proof, norms/orthogonal projection, weight conditions, GS Legendre P0–P4, Rodrigues rigorous endpoint/degree/orthogonality proof from product rule, P_n(1)=1 correction p191, norm derivation and Gram/Hilbert/finite optimal approximation. All source exercise families and explicit series boundary.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.06": {
+    "source_pages": "R5a §5.7 hlm. 190–191",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01b-legendre-projection.md",
+        "heading": "6. Rumus Rodrigues dan pembuktian ortogonalitas (LA11.06)"
+      }
+    ],
+    "audit": "Actual R5a §§5.6–5.7 pp173–191 especially pp184,186–187,190–191, CI product rule and FTC. Integral inner product continuous definiteness proof, norms/orthogonal projection, weight conditions, GS Legendre P0–P4, Rodrigues rigorous endpoint/degree/orthogonality proof from product rule, P_n(1)=1 correction p191, norm derivation and Gram/Hilbert/finite optimal approximation. All source exercise families and explicit series boundary.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.07": {
+    "source_pages": "R5a §§5.6–5.7 hlm. 173–191",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01b-legendre-projection.md",
+        "heading": "7. Matriks Gram dan koefisien pendekatan (LA11.07)"
+      }
+    ],
+    "audit": "Actual R5a §§5.6–5.7 pp173–191 especially pp184,186–187,190–191, CI product rule and FTC. Integral inner product continuous definiteness proof, norms/orthogonal projection, weight conditions, GS Legendre P0–P4, Rodrigues rigorous endpoint/degree/orthogonality proof from product rule, P_n(1)=1 correction p191, norm derivation and Gram/Hilbert/finite optimal approximation. All source exercise families and explicit series boundary.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "LA11.08": {
+    "source_pages": "R5a §5.7 hlm. 184–191",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch11-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch11-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch11-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R5a §5.7 pp184–191, weighted inner product and Legendre theorem; 20 main +4 challenges and separate solutions, proof and numeric exact independent checks, threshold 64/80 and 14/20 each group.",
+    "assessment": "20+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }

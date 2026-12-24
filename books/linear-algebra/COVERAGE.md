@@ -1,6 +1,6 @@
 # Audit cakupan Linear Algebra
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab, 121/147 unit telah memiliki bukti naskah.**
+**LA-v1 — 147 unit pedagogis dalam 13 bab, 129/147 unit telah memiliki bukti naskah.**
 
 Peta ini dibekukan dari pembacaan aktual sumber Korman, bukan sekadar daftar isi. Unit merupakan kelompok konsep, pembuktian, metode, kasus batas, serta keluarga latihan. Basic Math/Precalculus/Calculus I tidak dihitung ulang. Bagian yang menggunakan teori dasar adalah jembatan dan menambah struktur aljabar yang baru. Status terbit hanya berubah setelah naskah, sumber halaman, bukti dan latihan diperiksa.
 
@@ -60,10 +60,10 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 | LA08 — Produk dalam, ortogonalitas dan proyeksi | 10 | 10 | 0 |
 | LA09 — Gram–Schmidt, QR, ortogonal matrices dan least squares | 11 | 11 | 0 |
 | LA10 — Simetri, spectral theorem, SVD dan bentuk kuadratik | 15 | 15 | 0 |
-| LA11 — Ruang vektor abstrak dan ruang fungsi | 8 | 0 | 8 |
+| LA11 — Ruang vektor abstrak dan ruang fungsi | 8 | 8 | 0 |
 | LA12 — Jordan, matriks diskret dan jembatan dinamika | 14 | 0 | 14 |
 | LA13 — Sintesis geometris, batas sumber dan gerbang akhir | 4 | 0 | 4 |
-| **Total** | **147** | **121** | **26** |
+| **Total** | **147** | **129** | **18** |
 
 ## Rincian unit
 
@@ -242,14 +242,14 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA11.01 | Aksioma vector space over field, consequence proof zero/inverse, examples and nonexamples | pendalaman | R5a §5.7 hlm. 184–191 | Terbuka |
-| LA11.02 | Ruang matriks dan polinomial degree ≤n, basis/dimensi/coordinates (degree exactly n bukan ruang) | pendalaman | R5a §5.7 hlm. 184–191 | Terbuka |
-| LA11.03 | Linear maps antar ruang abstrak, matrix in arbitrary bases, derivative/integration fixed constant | pendalaman | R5a §5.7 hlm. 184–191 (koreksi kolom basis p188) | Terbuka |
-| LA11.04 | Inner product ruang polynomial/functions via proper integral, positivity continuous, projection | pendalaman | R5a §5.7 hlm. 184–191; CI09–10 integrasi prasyarat | Terbuka |
-| LA11.05 | Legendre polynomials via Gram–Schmidt, orthogonality, normalisasi P_n(1)=1 | pendalaman | R5a §5.7 hlm. 184–191 (koreksi P_n(0)=1; errata author) | Terbuka |
-| LA11.06 | Rodrigues' formula dan orthogonality proof n kali integrasi parsial (bukti khusus from product/FTC, teknik umum Calc II) | pendalaman | R5a §5.7 hlm. 190–191 | Terbuka |
-| LA11.07 | Gram matrices Hilbert, projection approximation dan koefisien Legendre contoh | pendalaman | R5a §§5.6–5.7 hlm. 173–191 | Terbuka |
-| LA11.08 | Evaluasi ruang abstrak, perubahan basis/matrix map, integrasi dan Legendre | asesmen | R5a §5.7 hlm. 184–191 | Terbuka |
+| LA11.01 | Aksioma vector space over field, consequence proof zero/inverse, examples and nonexamples | pendalaman | R5a §5.7 hlm. 184–191 | Terbit: [LA11 A](ch11-01a-abstract-spaces.md) |
+| LA11.02 | Ruang matriks dan polinomial degree ≤n, basis/dimensi/coordinates (degree exactly n bukan ruang) | pendalaman | R5a §5.7 hlm. 184–191 | Terbit: [LA11 A](ch11-01a-abstract-spaces.md) |
+| LA11.03 | Linear maps antar ruang abstrak, matrix in arbitrary bases, derivative/integration fixed constant | pendalaman | R5a §5.7 hlm. 184–191 (koreksi kolom basis p188) | Terbit: [LA11 A](ch11-01a-abstract-spaces.md) |
+| LA11.04 | Inner product ruang polynomial/functions via proper integral, positivity continuous, projection | pendalaman | R5a §5.7 hlm. 184–191; CI09–10 integrasi prasyarat | Terbit: [LA11 B](ch11-01b-legendre-projection.md) |
+| LA11.05 | Legendre polynomials via Gram–Schmidt, orthogonality, normalisasi P_n(1)=1 | pendalaman | R5a §5.7 hlm. 184–191 (koreksi P_n(0)=1; errata author) | Terbit: [LA11 B](ch11-01b-legendre-projection.md) |
+| LA11.06 | Rodrigues' formula dan orthogonality proof n kali integrasi parsial (bukti khusus from product/FTC, teknik umum Calc II) | pendalaman | R5a §5.7 hlm. 190–191 | Terbit: [LA11 B](ch11-01b-legendre-projection.md) |
+| LA11.07 | Gram matrices Hilbert, projection approximation dan koefisien Legendre contoh | pendalaman | R5a §§5.6–5.7 hlm. 173–191 | Terbit: [LA11 B](ch11-01b-legendre-projection.md) |
+| LA11.08 | Evaluasi ruang abstrak, perubahan basis/matrix map, integrasi dan Legendre | asesmen | R5a §5.7 hlm. 184–191 | Terbit: [LA11 C](ch11-01c-mastery.md) |
 
 ### LA12 — Jordan, matriks diskret dan jembatan dinamika
 

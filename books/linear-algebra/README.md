@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab; 121 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
+**LA-v1 — 147 unit pedagogis dalam 13 bab; 129 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
 
 - [LA 1.1 A — Sistem linear dan eliminasi Gaussian](ch01-01a-gaussian-elimination.md)
 - [LA 1.1 B — Vektor dan struktur sistem linear](ch01-01b-vector-system-structure.md)
@@ -37,7 +37,10 @@
 - [LA 10.1 B — Bentuk kuadratik, inersia dan Sylvester](ch10-01b-quadratic-inertia.md)
 - [LA 10.1 C — Hasil bagi Rayleigh, kongruensi dan generalized eigen](ch10-01c-generalized-eigen.md)
 - [LA 10.1 D — Evaluasi integratif spektral dan bentuk kuadratik](ch10-01d-mastery.md)
-- **Berikutnya:** LA 11.1 — Ruang vektor abstrak, integral dan polinomial Legendre.
+- [LA 11.1 A — Ruang abstrak, basis matriks/polinomial dan transformasi](ch11-01a-abstract-spaces.md)
+- [LA 11.1 B — Integral produk dalam, Legendre, Rodrigues dan proyeksi](ch11-01b-legendre-projection.md)
+- [LA 11.1 C — Evaluasi integratif ruang abstrak](ch11-01c-mastery.md)
+- **Berikutnya:** LA 12.1 — Jordan dan recurrence diskret.
 
 ## Urutan bab
 

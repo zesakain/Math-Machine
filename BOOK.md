@@ -146203,6 +146203,1599 @@ Target evaluasi: minimal 77 dari 96 poin serta minimal 17 dari 24 pada masing-ma
 
 Kredit sumber: R5a Philip Korman, *Lectures on Linear Algebra and its Applications* (15 Agustus 2023), §§5.5–5.6 hlm. 162–184; R5b manuskrip lengkap 20 Agustus 2023, §7.1 hlm. 254–263, §7.5 hlm. 288–291. Sumber tersebut menyediakan teori spektral, bentuk kuadratik, faktorisasi simetrik dan masalah eigen tergeneralisasi. Semua soal serta rangkaian pembuktian dalam evaluasi ini orisinal, dengan koreksi hipotesis terhadap sumber. Pseudoinvers dan bukti keunikan akar definit positif merupakan pengayaan yang diturunkan dari teori spektral dan SVD yang sudah dibangun.
 
+### Bab 11.1 A — Ruang vektor abstrak dan operator linear
+
+**Prasyarat:** basis, dimensi, inti dan citra dari bab terdahulu; turunan dan integral tentu dari Kalkulus I.
+
+#### 1. Aksioma ruang vektor atas suatu lapangan
+
+Vektor tidak selalu berbentuk daftar bilangan atau anak panah. Pertimbangkan dua polinomial $p(t)=2+3t$ dan $q(t)=1-t$. Kita dapat menjumlahkannya menjadi $3+2t$ atau mengalikan $p$ dengan skalar $4$. Hasilnya masih polinomial.
+
+Pertanyaan pokoknya bukan bentuk luar objek tersebut, melainkan operasi apa yang dapat dilakukan dan aturan apa yang dipatuhi.
+
+##### Istilah dan dasar pengetahuan
+
+*Vektor* berasal dari Latin *vector*, pembawa. Dalam geometri, vektor membawa perpindahan. Dalam aljabar linear, pengertian tersebut diperluas.
+
+*Abstrak* berasal dari Latin *abstrahere*, menarik atau memisahkan. Kita memisahkan aturan dari objek konkret. *Aksioma* berasal dari Yunani *axiōma*, sesuatu yang dianggap layak diterima. Aksioma merupakan titik awal penalaran, tidak sama dengan teorema yang diturunkan darinya.
+
+*Lapangan* (*field*) adalah sistem skalar yang memiliki aturan aritmetika tertentu, termasuk invers perkalian bagi setiap skalar tak nol. Bilangan real $\mathbb R$, rasional $\mathbb Q$ dan kompleks $\mathbb C$ merupakan lapangan. Bilangan bulat $\mathbb Z$ bukan lapangan karena, misalnya, invers perkalian $2$ bukan bilangan bulat.
+
+##### Definisi
+
+Misalkan $\mathbb F$ suatu lapangan. Ruang vektor $V$ atas $\mathbb F$ memiliki dua operasi:
+
+```math
++\colon V\times V\to V,\qquad
+\cdot\colon\mathbb F\times V\to V.
+```
+
+Operasi pertama menerima dua vektor. Operasi kedua menerima skalar dan vektor. Kedua hasil harus berada dalam $V$. Ini disebut sifat tertutup.
+
+Untuk setiap $u,v,w\in V$ dan $\alpha,\beta\in\mathbb F$, berlaku delapan aksioma:
+
+| Aksioma | Pernyataan |
+|---|---|
+| Penjumlahan komutatif | $u+v=v+u$ |
+| Penjumlahan asosiatif | $(u+v)+w=u+(v+w)$ |
+| Identitas aditif | Ada $0_V$ dengan $u+0_V=u$ |
+| Invers aditif | Ada $-u$ dengan $u+(-u)=0_V$ |
+| Identitas skalar | $1u=u$ |
+| Asosiativitas skalar | $(\alpha\beta)u=\alpha(\beta u)$ |
+| Distributif penjumlahan vektor | $\alpha(u+v)=\alpha u+\alpha v$ |
+| Distributif penjumlahan skalar | $(\alpha+\beta)u=\alpha u+\beta u$ |
+
+Skalar nol $0_{\mathbb F}$ berbeda jenis dari vektor nol $0_V$. Vektor nol bisa berupa matriks nol, fungsi nol, polinomial nol atau objek lain. Definisi tidak mengharuskan adanya panjang, sudut, urutan besar-kecil atau perkalian dua vektor. Struktur itu membutuhkan definisi tambahan.
+
+##### Ketunggalan identitas, pembatalan dan invers
+
+Andaikan $z,z'$ sama-sama identitas penjumlahan. Karena $z'$ identitas, $z+z'=z$. Karena $z$ identitas dan penjumlahan komutatif, $z+z'=z'$. Maka $z=z'$.
+
+Aksioma mengasumsikan keberadaan identitas. Ketunggalannya merupakan akibat yang kita buktikan.
+
+Jika $u+v=u+w$, tambahkan invers aditif $-u$:
+
+```math
+(-u)+(u+v)=(-u)+(u+w).
+```
+
+Asosiativitas memungkinkan kita menggabungkan $-u$ dan $u$. Kedua sisi menjadi $v=w$. Inilah hukum pembatalan.
+
+Jika $v,w$ invers aditif bagi $u$, maka $u+v=0_V=u+w$. Pembatalan membuktikan $v=w$.
+
+##### Tiga identitas penting
+
+Pertama, skalar nol kali vektor adalah vektor nol. Distributivitas memberi
+
+```math
+0_{\mathbb F}u=(0_{\mathbb F}+0_{\mathbb F})u
+=0_{\mathbb F}u+0_{\mathbb F}u.
+```
+
+Sisi kiri sama dengan $0_{\mathbb F}u+0_V$. Pembatalan memberi $0_{\mathbb F}u=0_V$.
+
+Kedua, skalar sembarang kali vektor nol menghasilkan vektor nol.
+
+```math
+\alpha0_V=\alpha(0_V+0_V)=\alpha0_V+\alpha0_V.
+```
+
+Pembatalan kembali memberi $\alpha0_V=0_V$.
+
+Ketiga, mengalikan dengan negatif satu memberi invers aditif.
+
+```math
+u+(-1)u=1u+(-1)u=(1-1)u=0_V.
+```
+
+Ketunggalan invers memberi $(-1)u=-u$.
+
+Jika $\alpha u=0_V$ dan $\alpha\ne0_{\mathbb F}$, invers perkalian tersedia:
+
+```math
+u=(\alpha^{-1}\alpha)u
+=\alpha^{-1}(\alpha u)=\alpha^{-1}0_V=0_V.
+```
+
+Jadi $\alpha u=0_V$ hanya mungkin jika skalar nol atau vektor nol. Langkah ini menggunakan sifat lapangan, bukan asumsi bahwa pembagian selalu boleh dilakukan.
+
+##### Contoh, bukan contoh dan uji subruang
+
+Garis $W=\{(2s,-s):s\in\mathbb R\}$ melalui asal merupakan ruang vektor dengan operasi koordinat biasa. Penjumlahan menggabungkan parameternya dan perkalian skalar mengalikan parameternya. Garis $y=2x+1$ tidak mempunyai vektor nol sehingga bukan subruang.
+
+Semua fungsi real pada domain tetap $X$ merupakan ruang vektor real dengan operasi titik demi titik.
+
+```math
+(f+g)(t)=f(t)+g(t),\qquad
+(\alpha f)(t)=\alpha f(t).
+```
+
+Setiap aksioma berlaku karena aturan bilangan real berlaku pada setiap titik. Fungsi kontinu pada interval tetap merupakan subruang, demikian pula fungsi terdiferensialkan. Kedua sifat dipertahankan oleh kombinasi linear. Fungsi tak negatif bukan subruang: $f(t)=1$ berada di dalamnya, tetapi $(-1)f$ tidak.
+
+Jika $W$ merupakan bagian dari ruang vektor $V$ dengan operasi yang diwarisi, kita tidak perlu membuktikan ulang setiap aksioma. Cukup buktikan $W$ tak kosong dan
+
+```math
+u,v\in W,\quad \alpha,\beta\in\mathbb F
+\quad\Longrightarrow\quad \alpha u+\beta v\in W.
+```
+
+Ambil salah satu unsur $w$ dan kalikan dengan nol untuk mendapat vektor nol. Pilihan $\alpha=\beta=1$ memberikan penutupan penjumlahan. Pilihan $\alpha=-1,\beta=0$ memberi invers.
+
+Himpunan kosong gagal karena tidak mempunyai vektor nol, meskipun syarat untuk setiap pasangan anggotanya benar secara kosong.
+
+##### Operasi bisa berbeda dari operasi biasa
+
+Pada himpunan bilangan real, definisikan operasi baru:
+
+```math
+u\oplus v=u+v-3,\qquad
+\alpha\odot u=3+\alpha(u-3).
+```
+
+Operasi sisi kanan adalah aritmetika biasa. Pemetaan $\phi(u)=u-3$ bijektif dan memenuhi
+
+```math
+\phi(u\oplus v)=\phi(u)+\phi(v),\qquad
+\phi(\alpha\odot u)=\alpha\phi(u).
+```
+
+Karena $\phi$ bijektif dan mempertahankan kedua operasi, semua aksioma dipindahkan dari ruang real biasa. Identitas aditif barunya $3$ sebab $u\oplus3=u$, dan invers aditif bagi $u$ ialah $6-u$.
+
+Artinya, menyebut himpunan saja belum menentukan ruang. Lapangan skalar dan kedua operasi juga perlu dinyatakan.
+
+#### 2. Ruang matriks, ruang polinomial dan basis
+
+Kombinasi linear, rentang, kebebasan linear dan basis dapat didefinisikan hanya dengan aksioma di atas.
+
+Daftar berurutan $B=(b_1,\dots,b_n)$ menjadi basis jika merentang $V$ dan bebas linear. Setiap $v$ dapat ditulis
+
+```math
+v=c_1b_1+\cdots+c_nb_n.
+```
+
+Koefisiennya unik: kurangkan dua penulisan, lalu kebebasan linear memaksa setiap selisih koefisien menjadi nol.
+
+```math
+[v]_B=\begin{bmatrix}c_1\\\vdots\\c_n\end{bmatrix}.
+```
+
+Vektor $v$ tidak bergantung pada basis. Kolom koordinat $[v]_B$ bergantung pada pilihan dan urutannya.
+
+*Basis* berasal dari Yunani *basis*, langkah atau landasan. *Dimensi* berasal dari Latin *dimensio*, pengukuran. Di ruang berdimensi hingga, dimensi ialah jumlah unsur dalam sembarang basis. Ketunggalan jumlah mengikuti teorema pertukaran basis, yang hanya memakai kombinasi linear.
+
+##### Ruang matriks
+
+$M_{m\times n}(\mathbb F)$ adalah semua matriks berukuran $m\times n$ dengan entri di $\mathbb F$. Penjumlahan dan perkalian skalar dilakukan per entri. Semua aksioma mengikuti aturan pada setiap entri. Vektor nolnya matriks semua entri nol.
+
+Perkalian dua matriks tidak diperlukan. Bahkan bila ukuran bukan persegi, perkalian dua matriks berukuran sama mungkin tidak terdefinisi.
+
+Definisikan $E_{ij}$ sebagai matriks yang bernilai $1$ pada posisi $(i,j)$ dan nol di tempat lain. Contoh:
+
+```math
+E_{11}=\begin{bmatrix}1&0\\0&0\end{bmatrix},
+\quad E_{12}=\begin{bmatrix}0&1\\0&0\end{bmatrix},
+```
+
+```math
+E_{21}=\begin{bmatrix}0&0\\1&0\end{bmatrix},
+\quad E_{22}=\begin{bmatrix}0&0\\0&1\end{bmatrix}.
+```
+
+Setiap matriks dapat ditulis
+
+```math
+A=\sum_{i=1}^m\sum_{j=1}^na_{ij}E_{ij}.
+```
+
+Ini membuktikan perentangan. Jika kombinasi $E_{ij}$ adalah nol, lihat entri $(i,j)$. Hanya satu matriks basis menyumbang pada posisi tersebut, sehingga koefisiennya harus nol. Berlaku untuk setiap posisi.
+
+```math
+\dim M_{m\times n}(\mathbb F)=mn.
+```
+
+Untuk $A=\begin{bmatrix}3&-1&4\\2&0&5\end{bmatrix}$, basis urutan baris $(E_{11},E_{12},E_{13},E_{21},E_{22},E_{23})$ memberikan koordinat $(3,-1,4,2,0,5)^T$. Urutan kolom memberikan $(3,2,-1,0,4,5)^T$. Objek aslinya sama.
+
+##### Basis matriks tidak standar
+
+Di $M_{2\times2}(\mathbb R)$, ambil
+
+```math
+F_1=E_{11}+E_{22},\quad F_2=E_{12},
+\quad F_3=E_{21},\quad F_4=E_{22}.
+```
+
+Tiga terakhir dan $F_1-F_4=E_{11}$ membentuk semua basis standar. Keempatnya merentang ruang dimensi empat, maka juga bebas linear.
+
+```math
+\begin{bmatrix}2&-3\\5&7\end{bmatrix}
+=2F_1-3F_2+5F_3+5F_4.
+```
+
+Koefisien terakhir $5$, bukan $7$, sebab $2F_1$ sudah menyumbang $2$ ke entri kanan bawah.
+
+Matriks simetris memenuhi $S^T=S$. Transpos linear, sehingga kombinasi linear matriks simetris tetap simetris. Basis untuk ukuran $2\times2$ ialah $E_{11},E_{22},E_{12}+E_{21}$.
+
+Untuk ukuran $n\times n$, terdapat $n$ entri diagonal dan $n(n-1)/2$ pasangan di luar diagonal. Matriks antisimetri memenuhi $K^T=-K$, sehingga diagonalnya nol di atas $\mathbb R$. Basisnya $E_{ij}-E_{ji}$ untuk $i\lt j$.
+
+```math
+\dim\operatorname{Sym}_n=\frac{n(n+1)}2,
+\qquad \dim\operatorname{Skew}_n=\frac{n(n-1)}2.
+```
+
+Setiap matriks persegi real terurai:
+
+```math
+A=\frac{A+A^T}2+\frac{A-A^T}2.
+```
+
+Suku pertama simetris, kedua antisimetri. Ketunggalan karena matriks yang sekaligus simetris dan antisimetri harus nol. Ini adalah contoh jumlah langsung subruang abstrak.
+
+Matriks invertibel bukan subruang: nol tidak invertibel. Bahkan $A$ dan $-A$ invertibel tetapi jumlahnya nol.
+
+##### Ruang polinomial
+
+Tuliskan $P_n(\mathbb F)$ untuk polinomial dengan derajat **paling tinggi** $n$, termasuk polinomial nol.
+
+```math
+p(t)=a_0+a_1t+\cdots+a_nt^n.
+```
+
+Polinomial derajat tepat $n$ bukan ruang: perkalian dengan nol menghasilkan polinomial nol, dan penjumlahan bisa menghapus suku tertinggi.
+
+*Polinomial* terbentuk dari unsur Yunani *poly-* (banyak) dan Latin *nomen* (nama), melalui istilah matematika historis. Secara modern ia adalah jumlah hingga suku pangkat bulat tak negatif.
+
+Basis standar:
+
+```math
+B=(1,t,t^2,\dots,t^n),\qquad\dim P_n=n+1.
+```
+
+Perentangan mengikuti definisi, kebebasan linear mengikuti ketunggalan koefisien. Pada real, kita dapat memandang polinomial sebagai fungsi pada interval panjang positif: jika dua polinomial sama pada interval, selisihnya memiliki tak berhingga akar, sehingga polinomial nol. Pada lapangan berhingga, polinomial formal dan fungsi pada semua anggota lapangan tidak selalu dapat diidentifikasi.
+
+Contoh $p(t)=7-2t+3t^3$ di $P_3$ memiliki koordinat $(7,-2,0,3)^T$. Jangan menghilangkan nol pada koordinat ketiga.
+
+##### Basis polinomial tidak standar
+
+Gunakan $C=(1,t-2,(t-2)^2)$ pada $P_2$. Jika kombinasi ketiganya nol, bandingkan koefisien $t^2$, kemudian $t$, kemudian konstanta. Semua koefisien kombinasi harus nol. Ada tiga unsur bebas di ruang dimensi tiga, maka basis.
+
+Untuk $p(t)=t^2+3t+1$, letakkan $s=t-2$.
+
+```math
+p(t)=(s+2)^2+3(s+2)+1=s^2+7s+11.
+```
+
+Maka $[p]_C=(11,7,1)^T$.
+
+Subruang $W=\{p\in P_3:p(2)=0\}$ tertutup terhadap kombinasi linear. Teorema faktor memberikan $p(t)=(t-2)q(t)$ untuk $q\in P_2$. Basisnya $(t-2,t(t-2),t^2(t-2))$. Kebebasan linear mengikuti karena perkalian dengan polinomial tak nol $t-2$ tidak menghasilkan nol kecuali faktor lain nol. Dimensi tiga.
+
+Himpunan $\{p\in P_3:p(2)=1\}$ bukan subruang, karena tidak memuat nol.
+
+##### Dimensi tak hingga
+
+Semua polinomial real $P$ membentuk ruang. Setiap daftar hingga polinomial mempunyai batas derajat maksimum $d$. Kombinasi linearnya tidak bisa menghasilkan $t^{d+1}$. Jadi tidak ada basis hingga.
+
+Daftar $1,t,t^2,\dots$ adalah basis aljabar tak hingga: setiap polinomial hanya memakai sejumlah hingga unsur, bukan deret tak hingga. Ruang fungsi kontinu pada interval panjang positif juga tidak berdimensi hingga, sebab mengandung semua monomial yang bebas linear.
+
+#### 3. Transformasi linear antar ruang abstrak dan matriks dalam basis sebarang
+
+Untuk dua ruang vektor $V,W$ di atas lapangan sama, peta $T:V\to W$ linear jika
+
+```math
+T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)
+```
+
+untuk semua vektor dan skalar. Definisi ekuivalen dengan aditivitas dan homogenitas masing-masing.
+
+*Transformasi* berakar pada Latin *transformare*, mengubah bentuk. *Linear* berasal dari Latin *linea*, garis. Pengertian modernnya adalah mempertahankan kombinasi linear, bukan sekadar menghasilkan garis.
+
+Linearitas memaksa
+
+```math
+T(0_V)=T(0_{\mathbb F}v)=0_{\mathbb F}T(v)=0_W.
+```
+
+Jika $T(0_V)\ne0_W$, peta tidak linear. Namun syarat nol saja tidak cukup. Peta $T(p)=p^2$ pada semua polinomial memenuhi $T(0)=0$, tetapi $T(2p)=4p^2$ tidak sama dengan $2T(p)=2p^2$ jika $p=1$.
+
+Jejak matriks $A\mapsto\operatorname{tr}(A)$ linear karena penjumlahan diagonal mematuhi kedua hukum. Peta $A\mapsto A+I$ tidak linear karena nol dikirim ke $I$.
+
+##### Inti dan citra
+
+```math
+\ker T=\{v\in V:T(v)=0_W\},\qquad
+\operatorname{im}T=\{T(v):v\in V\}.
+```
+
+Keduanya subruang pada ruang masing-masing. Misalkan $u,v\in\ker T$. Maka $T(\alpha u+\beta v)=0_W$. Untuk citra, $\alpha T(u)+\beta T(v)=T(\alpha u+\beta v)$ masih anggota citra.
+
+Jika domain berdimensi hingga, rank-nullity berlaku:
+
+```math
+\dim V=\dim\ker T+\dim\operatorname{im}T.
+```
+
+Buktinya: perluas basis inti menjadi basis domain. Citra unsur tambahan merentang citra; kombinasi nol dari citra unsur tambahan berarti kombinasi tersebut anggota inti. Kebebasan basis domain memaksa semua koefisiennya nol. Jadi citra unsur tambahan merupakan basis citra.
+
+Peta injektif tepat jika inti nol; surjektif tepat jika citra sama dengan kodomain.
+
+##### Matriks transformasi
+
+Misalkan basis terurut domain $B=(b_1,\dots,b_n)$ dan kodomain $C=(c_1,\dots,c_m)$. Tuliskan masukan $v=\sum_jx_jb_j$. Linearitas memberi
+
+```math
+T(v)=\sum_{j=1}^nx_jT(b_j).
+```
+
+Pemetaan koordinat juga linear karena representasi terhadap basis unik. Jadi
+
+```math
+[T(v)]_C=\sum_{j=1}^nx_j[T(b_j)]_C.
+```
+
+Bentuk matriks $m\times n$ dengan koordinat citra setiap unsur basis domain sebagai kolom.
+
+```math
+[T]_{C\leftarrow B}=
+\begin{bmatrix}[T(b_1)]_C&\cdots &[T(b_n)]_C\end{bmatrix}.
+```
+
+```math
+[T(v)]_C=[T]_{C\leftarrow B}[v]_B.
+```
+
+Panah pada indeks mengingatkan bahwa masukan menggunakan $B$ dan keluaran menggunakan $C$. Jangan mengganti $b_j$ dengan basis standar jika $B$ berbeda.
+
+##### Contoh operator matriks
+
+Misalkan
+
+```math
+T\left(\begin{bmatrix}a&b\\c&d\end{bmatrix}\right)
+=\begin{bmatrix}b&-a\\d&-c\end{bmatrix}.
+```
+
+Operator linear karena komponen keluarannya kombinasi linear dari entri masukan. Terhadap basis standar urutan baris, citra unsur basis:
+
+```math
+T(E_{11})=-E_{12},\ T(E_{12})=E_{11},
+\ T(E_{21})=-E_{22},\ T(E_{22})=E_{21}.
+```
+
+```math
+[T]=\begin{bmatrix}
+0&1&0&0\\-1&0&0&0\\0&0&0&1\\0&0&-1&0
+\end{bmatrix}.
+```
+
+Koordinat masukan $(2,3,4,5)^T$ dipetakan menjadi $(3,-2,5,-4)^T$. Susun kembali matriksnya, atau bandingkan dengan definisi langsung.
+
+##### Turunan sebagai operator linear
+
+Untuk $n\ge1$, definisikan $D:P_n\to P_{n-1}$ dengan $D(p)=p'$. Hukum turunan penjumlahan dan perkalian skalar membuktikan linearitas.
+
+Pada $P_3$ dan $P_2$ dengan basis pangkat menaik:
+
+| Masukan | Citra | Koordinat keluaran |
+|---|---|---|
+| $1$ | $0$ | $(0,0,0)^T$ |
+| $t$ | $1$ | $(1,0,0)^T$ |
+| $t^2$ | $2t$ | $(0,2,0)^T$ |
+| $t^3$ | $3t^2$ | $(0,0,3)^T$ |
+
+```math
+[D]=\begin{bmatrix}
+0&1&0&0\\0&0&2&0\\0&0&0&3
+\end{bmatrix}.
+```
+
+Untuk $p(t)=3+t-2t^2+4t^3$:
+
+```math
+[D]\begin{bmatrix}3\\1\\-2\\4\end{bmatrix}
+=\begin{bmatrix}1\\-4\\12\end{bmatrix}.
+```
+
+Hasilnya $p'(t)=1-4t+12t^2$.
+
+Inti $D$ adalah polinomial konstan, dimensi satu. Citra $D$ ialah seluruh $P_{n-1}$, karena setiap $t^k$ memiliki prapeta $t^{k+1}/(k+1)$ untuk $0\le k\le n-1$. Jadi surjektif tetapi tidak injektif.
+
+##### Integral dengan titik pangkal tetap
+
+Definisikan $J_a:P_n\to P_{n+1}$:
+
+```math
+(J_ap)(t)=\int_a^t p(s)\,ds.
+```
+
+Titik pangkal menentukan konstanta. Hukum linearitas integral membuktikan peta ini linear. Untuk $a=0$ dan $n=2$, citra basis $1,t,t^2$ adalah $t,t^2/2,t^3/3$.
+
+```math
+[J_0]=\begin{bmatrix}
+0&0&0\\1&0&0\\0&1/2&0\\0&0&1/3
+\end{bmatrix}.
+```
+
+Menambah konstanta tetap $K\ne0$ kepada setiap hasil akan menjadikan peta tidak linear: nol dikirim ke $K$. Integral tak tentu memberikan keluarga antiturunan, bukan satu fungsi unik. Memilih titik pangkal tetap menentukan fungsi yang unik.
+
+Untuk $a$ sebarang:
+
+```math
+J_a(t^k)=\frac{t^{k+1}-a^{k+1}}{k+1}.
+```
+
+Dari teorema dasar kalkulus, $DJ_ap=p$ sehingga inti $J_a$ nol. Citranya tepat subruang fungsi $q\in P_{n+1}$ dengan $q(a)=0$: syarat perlu karena integral dari $a$ sampai $a$ nol. Jika $q(a)=0$, maka $J_aDq=q-q(a)=q$, membuktikan syarat cukup.
+
+Jadi $J_a$ injektif, tidak surjektif ke seluruh $P_{n+1}$.
+
+Dua komposisi berbeda:
+
+```math
+DJ_ap=p,\qquad J_aDq=q-q(a).
+```
+
+Peta $Q=J_aD$ pada $P_{n+1}$ idempoten, sebab $Q^2q=Q(q-q(a))=q-q(a)=Qq$. Citra adalah polinomial yang nol di $a$, inti adalah konstanta. Ini proyeksi aljabar, belum tentu proyeksi ortogonal: konsep ortogonal membutuhkan hasil kali dalam yang akan dipelajari di bab berikut.
+
+##### Contoh basis tidak standar pada turunan
+
+Ambil $D:P_2\to P_1$ dengan $B=(1,t-1,(t-1)^2)$ dan $C=(1,2(t-1))$. Kedua daftar merupakan basis, sebagaimana dapat diperiksa dengan membandingkan koefisien.
+
+```math
+D(1)=0,\qquad D(t-1)=1,\qquad D((t-1)^2)=2(t-1).
+```
+
+```math
+[D]_{C\leftarrow B}=\begin{bmatrix}0&1&0\\0&0&1\end{bmatrix}.
+```
+
+Entri $2$ pada turunan kuadrat sudah terkandung dalam vektor basis kodomain kedua. Untuk $p=3+4(t-1)+5(t-1)^2$, koordinat masuk $(3,4,5)^T$ menjadi $(4,5)^T$. Kembali ke polinomial menghasilkan $4+10(t-1)$.
+
+##### Perubahan basis dan komposisi
+
+Jika $B'$ basis domain baru, $C'$ basis keluaran baru, tetapkan $S=[\operatorname{id}_V]_{B\leftarrow B'}$ dan $R=[\operatorname{id}_W]_{C\leftarrow C'}$. Keduanya invertibel sebagai perubahan koordinat.
+
+```math
+[T]_{C'\leftarrow B'}=R^{-1}[T]_{C\leftarrow B}S.
+```
+
+Ikuti perjalanan koordinat: dari $B'$ ke $B$, terapkan $T$, lalu dari $C$ ke $C'$. Jika domain dan kodomain sama serta perubahan basisnya sama, rumus menjadi similarity.
+
+```math
+[U\circ T]_{E\leftarrow B}=
+[U]_{E\leftarrow C}[T]_{C\leftarrow B}.
+```
+
+Basis keluaran $T$ harus cocok dengan basis masukan $U$ agar perkalian tersebut mewakili komposisi yang dimaksud.
+
+#### Ringkasan pemahaman
+
+Ruang vektor ditentukan oleh lapangan skalar, kedua operasi dan aksiomanya. Koordinat adalah representasi terhadap basis, bukan objek asli. Linearitas memungkinkan matriks menggambarkan operator antar ruang abstrak berdimensi hingga. Turunan dan integral dengan titik pangkal tetap memenuhi aturan linearitas, sehingga dapat dipelajari lewat inti, citra, komposisi dan representasi matriks.
+
+#### Latihan bertahap
+
+Kerjakan dahulu tanpa membaca jawaban. Untuk pertanyaan ruang vektor, nyatakan operasi dan lapangan yang digunakan. Untuk matriks representasi, tulis basis secara terurut.
+
+##### A. Struktur dan aksioma
+
+1. Buktikan $-0_V=0_V$.
+2. Buktikan $-(-u)=u$.
+3. Buktikan $-(u+v)=(-u)+(-v)$.
+4. Buktikan $(-\alpha)u=-(\alpha u)$.
+5. Jika $3u=3v$ di atas $\mathbb R$, buktikan $u=v$.
+6. Apakah $\mathbb Z$ dengan operasi biasa merupakan ruang vektor atas $\mathbb Q$?
+7. Apakah $\mathbb Q$ dengan operasi biasa merupakan ruang vektor atas $\mathbb Q$?
+8. Buktikan garis $\{(s,4s):s\in\mathbb R\}$ subruang.
+9. Apakah garis $\{(s,4s+2):s\in\mathbb R\}$ subruang?
+10. Apakah himpunan $\{(x,y):xy=0\}$ merupakan subruang real dari $\mathbb R^2$?
+11. Buktikan himpunan fungsi real genap pada $\mathbb R$ adalah subruang dari semua fungsi real.
+12. Apakah fungsi kontinu dengan $f(0)=2$ membentuk subruang?
+13. Untuk operasi geser $u\oplus v=u+v+4$ dan $\alpha\odot u=-4+\alpha(u+4)$, cari identitas aditif dan invers dari $7$.
+14. Buktikan operasi geser pada nomor 13 memenuhi aksioma ruang vektor melalui suatu bijeksi.
+15. Berapa dimensi $\mathbb C$ sebagai ruang atas $\mathbb R$, dan sebagai ruang atas $\mathbb C$? Jelaskan.
+
+##### B. Matriks dan polinomial
+
+16. Berapa dimensi $M_{3\times4}(\mathbb R)$?
+17. Tuliskan basis standar $M_{1\times3}(\mathbb R)$.
+18. Cari koordinat $\begin{bmatrix}1&7\\-2&4\\0&5\end{bmatrix}$ terhadap basis standar urutan baris.
+19. Cari koordinat matriks nomor 18 jika urutannya menurut kolom.
+20. Buktikan $E_{11}+E_{12},E_{12},E_{22}$ bebas linear.
+21. Apakah matriks nomor 20 merentang $M_{2\times2}$? Tambahkan satu unsur sehingga menjadi basis.
+22. Dengan tambahan $E_{21}$ sebagai unsur keempat, cari koordinat $\begin{bmatrix}2&-1\\6&4\end{bmatrix}$ terhadap basis nomor 21.
+23. Cari basis subruang matriks $2\times2$ dengan jejak nol.
+24. Berapa dimensi matriks segitiga atas berukuran $4\times4$?
+25. Tentukan basis matriks simetris berukuran $3\times3$.
+26. Uraikan $\begin{bmatrix}2&6\\-2&4\end{bmatrix}$ menjadi bagian simetris dan antisimetri.
+27. Apakah matriks $2\times2$ dengan determinan nol selalu membentuk subruang?
+28. Cari koordinat $4-3t^2+6t^4$ di $P_4$ terhadap basis standar.
+29. Buktikan himpunan polinomial berderajat tepat $3$ tidak tertutup terhadap penjumlahan.
+30. Cari koordinat $t^2+5t+2$ terhadap $(1,t+1,(t+1)^2)$.
+31. Buktikan $(1,t+1,t^2+2)$ adalah basis $P_2$.
+32. Cari koordinat $3t^2+2t+1$ terhadap basis nomor 31.
+33. Cari basis dan dimensi $\{p\in P_3:p(0)=p(1)=0\}$.
+34. Cari basis subruang polinomial genap di $P_5$.
+35. Buktikan ruang semua polinomial real tidak dapat direntang oleh empat polinomial sembarang.
+
+##### C. Operator linear
+
+36. Tentukan apakah $T:P_2\to\mathbb R$ dengan $T(p)=p(3)$ linear, kemudian cari matriksnya.
+37. Cari inti transformasi nomor 36.
+38. Tentukan apakah $T(p)=p(0)+1$ linear.
+39. Tentukan apakah $T(p)=p(1)^2$ linear. Jangan hanya memeriksa nol.
+40. Cari matriks transpos $T:M_{2\times2}\to M_{2\times2}$ dalam basis standar urutan baris.
+41. Cari dimensi inti operator pada $M_{2\times2}$ yang mengambil bagian antisimetri.
+42. Tuliskan matriks turunan $D:P_4\to P_3$ dalam basis standar.
+43. Gunakan matriks nomor 42 untuk menurunkan $2-3t+4t^2-t^4$.
+44. Cari matriks $D:P_2\to P_1$ terhadap basis $B=(1,t+2,(t+2)^2)$ dan $C=(1,t+2)$.
+45. Cari matriks $J_0:P_1\to P_2$ terhadap basis standar.
+46. Cari matriks $J_2:P_1\to P_2$ terhadap basis standar.
+47. Berikan basis citra $J_2$ dari nomor 46.
+48. Cari $J_2Dq$ untuk $q(t)=t^3-2t+7$. Apakah sama dengan $q$?
+49. Cari $DJ_2p$ untuk $p(t)=3t^2-4$.
+50. Cari matriks evaluasi $T(p)=(p(0),p(1))$ dari $P_2$ ke $\mathbb R^2$ dalam basis standar. Tentukan inti dan rank.
+51. Cari matriks operator $T(A)=A^T-A$ pada $M_{2\times2}$ dengan basis standar urutan baris.
+52. Peta $T:P_2\to P_2$ didefinisikan sebagai $Tp(t)=p(t+1)$. Cari matriks dalam basis standar, dan buktikan invertibel.
+
+#### Pembahasan latihan
+
+1. $0_V+0_V=0_V$, sehingga $0_V$ invers aditif dirinya sendiri. Ketunggalan invers menyelesaikan pembuktian.
+2. $(-u)+u=0_V$, jadi $u$ invers aditif $-u$.
+3. Tambahkan $(-u)+(-v)$ ke $u+v$, susun ulang dengan komutativitas/asosiativitas, hasil nol. Ketunggalan invers memberi kesamaan.
+4. $\alpha u+(-\alpha)u=(\alpha-\alpha)u=0_V$. Ketunggalan invers memberi hasil.
+5. Kalikan kedua sisi dengan $1/3$ sehingga $u=v$.
+6. Tidak. $1\in\mathbb Z$ tetapi $(1/2)1\notin\mathbb Z$.
+7. Ya. Kedua operasi tertutup dan sifat aritmetika lapangan $\mathbb Q$ memberi semua aksioma.
+8. Himpunan memuat nol. Kombinasi $\alpha(s,4s)+\beta(r,4r)$ sama dengan $(\alpha s+\beta r,4(\alpha s+\beta r))$, kembali di garis.
+9. Tidak, karena $(0,0)$ tidak memenuhi persamaan.
+10. Tidak. $(1,0)$ dan $(0,1)$ anggota tetapi jumlah $(1,1)$ bukan anggota.
+11. Fungsi nol genap. Jika $f,g$ genap, $(\alpha f+\beta g)(-t)=\alpha f(t)+\beta g(t)$, sehingga kombinasi genap.
+12. Tidak. Fungsi nol gagal memenuhi nilai $2$ di titik nol.
+13. Identitas $-4$. Untuk $7\oplus v=-4$ diperoleh $7+v+4=-4$, jadi $v=-15$.
+14. Gunakan $\phi(u)=u+4$. Peta bijektif, $\phi(u\oplus v)=u+v+8=\phi(u)+\phi(v)$ dan $\phi(\alpha\odot u)=\alpha\phi(u)$. Aksioma diwarisi.
+15. Basis real $(1,i)$, sebab setiap kompleks berbentuk $a+bi$ secara unik; dimensi dua. Basis kompleks $(1)$, dimensi satu.
+16. $3\cdot4=12$.
+17. $(E_{11},E_{12},E_{13})$, yaitu tiga matriks baris dengan satu angka satu dan lainnya nol.
+18. $(1,7,-2,4,0,5)^T$.
+19. $(1,-2,0,7,4,5)^T$.
+20. Jika $a(E_{11}+E_{12})+bE_{12}+cE_{22}=0$, entri kiri atas memberi $a=0$, kanan atas memberi $a+b=0$, kanan bawah $c=0$. Maka bebas.
+21. Tidak, semua entri kiri bawah nol. Tambah $E_{21}$ sehingga semua $E_{ij}$ terentang.
+22. Koefisien pertama $2$, kedua $-3$ karena $2-3=-1$, ketiga $4$, keempat $6$. Kolomnya $(2,-3,4,6)^T$.
+23. Basis $(E_{11}-E_{22},E_{12},E_{21})$. Matriks memiliki bentuk $\begin{bmatrix}a&b\\c&-a\end{bmatrix}$ dengan koefisien unik.
+24. $4+3+2+1=10$, sebanyak posisi di atas dan pada diagonal.
+25. $(E_{11},E_{22},E_{33},E_{12}+E_{21},E_{13}+E_{31},E_{23}+E_{32})$; keenam entri bebas menentukan matriks.
+26. Bagian simetris $\begin{bmatrix}2&2\\2&4\end{bmatrix}$, antisimetri $\begin{bmatrix}0&4\\-4&0\end{bmatrix}$; jumlah sama dengan masukan.
+27. Tidak. $E_{11}$ dan $E_{22}$ singular, tetapi jumlahnya identitas, invertibel.
+28. $(4,0,-3,0,6)^T$.
+29. Ambil $t^3+t$ dan $-t^3$. Jumlahnya $t$, bukan derajat tiga.
+30. Tulis $s=t+1$. Maka $t^2+5t+2=(s-1)^2+5(s-1)+2=s^2+3s-2$. Koordinat $(-2,3,1)^T$.
+31. Kombinasi nol $a+b(t+1)+c(t^2+2)=0$ memberi $c=0$, kemudian $b=0$, kemudian $a=0$. Tiga vektor bebas di $P_2$ menjadi basis.
+32. Koefisien kuadrat $3$, linear $2$. Konstanta tersumbang $2+6=8$, jadi koefisien pertama $-7$. Kolom $(-7,2,3)^T$.
+33. Teorema faktor memberi $p=t(t-1)(a+bt)$. Basis $(t(t-1),t^2(t-1))$, dimensi dua.
+34. Basis $(1,t^2,t^4)$ karena koefisien pangkat ganjil harus nol; dimensi tiga.
+35. Ambil $d$ sebagai derajat tertinggi empat polinomial yang tak nol (jika semuanya nol hasilnya jelas). Kombinasi linear tidak merentang $t^{d+1}$.
+36. Evaluasi pada titik tetap mempertahankan kombinasi linear. Matriksnya $\begin{bmatrix}1&3&9\end{bmatrix}$.
+37. $\ker T=\{(t-3)(a+bt):a,b\in\mathbb R\}$, basis $(t-3,t(t-3))$.
+38. Tidak; $T(0)=1$.
+39. Tidak. Pada $p=1$, $T(2p)=4$ sedangkan $2T(p)=2$.
+40. Transpos menukar koordinat kedua dan ketiga:
+```math
+[T]=\begin{bmatrix}1&0&0&0\\0&0&1&0\\0&1&0&0\\0&0&0&1\end{bmatrix}.
+```
+41. Inti adalah semua matriks simetris, dimensi tiga.
+42. Citra monomial menghasilkan
+```math
+[D]=\begin{bmatrix}0&1&0&0&0\\0&0&2&0&0\\0&0&0&3&0\\0&0&0&0&4\end{bmatrix}.
+```
+43. Koordinat hasil $(-3,8,0,-4)^T$, yaitu $-3+8t-4t^3$.
+44. Citra $0,1,2(t+2)$ memberi $\begin{bmatrix}0&1&0\\0&0&2\end{bmatrix}$.
+45. Kolom $t,t^2/2$ memberi $\begin{bmatrix}0&0\\1&0\\0&1/2\end{bmatrix}$.
+46. Kolom $t-2,(t^2-4)/2$ memberi $\begin{bmatrix}-2&-2\\1&0\\0&1/2\end{bmatrix}$.
+47. $(t-2,t^2-4)$, karena kedua citra basis bebas dan faktor skalar tak nol tidak mengubah rentang.
+48. $q(2)=8-4+7=11$, maka $J_2Dq=q-11=t^3-2t-4$, bukan $q$.
+49. Integral dari $2$ ke $t$ ialah $t^3-4t$ (nilai pada $2$ nol). Turunannya $3t^2-4=p$.
+50. Matriks $\begin{bmatrix}1&0&0\\1&1&1\end{bmatrix}$ mempunyai dua pivot. Inti polinomial nol di $0,1$, yaitu rentang $t(t-1)$. Rank dua.
+51. Citra $E_{11},E_{22}$ nol, citra $E_{12}=E_{21}-E_{12}$ dan citra $E_{21}=E_{12}-E_{21}$:
+```math
+[T]=\begin{bmatrix}0&0&0&0\\0&-1&1&0\\0&1&-1&0\\0&0&0&0\end{bmatrix}.
+```
+52. Citra $1,t+1,t^2+2t+1$, jadi
+```math
+[T]=\begin{bmatrix}1&1&1\\0&1&2\\0&0&1\end{bmatrix}.
+```
+Determinan satu. Alternatif: inversnya adalah penggeseran $p(t-1)$.
+
+#### Evaluasi mandiri
+
+Nilai setiap soal maksimum empat poin: satu untuk pemilihan definisi, dua untuk langkah, satu untuk kesimpulan. Target 32/40. Jika bagian aksioma belum dikuasai, kembali ke §1; jika gagal koordinat, ke §2; jika keliru citra basis atau domain, ke §3.
+
+1. Buktikan bahwa $\alpha u=\alpha v$ dengan $\alpha\ne0$ menghasilkan $u=v$. Jelaskan mengapa sifat lapangan penting.
+2. Periksa apakah fungsi terdiferensialkan dengan syarat $f'(0)=0$ membentuk subruang. Apakah dengan syarat $f'(0)=1$ juga?
+3. Jika operasi $u\oplus v=u+v-5$ dan $\alpha\odot u=5+\alpha(u-5)$, cari nol baru, invers aditif dari $9$, serta bijeksi yang menunjukkan ruang tersebut sah.
+4. Cari basis dan dimensi subruang matriks simetris $2\times2$ dengan jejak nol.
+5. Cari koordinat $2t^2-5t+4$ terhadap basis $(1,t-3,(t-3)^2)$.
+6. Cari matriks $T:P_2\to P_1$ dengan $Tp(t)=p'(t)+p(0)$ dalam basis standar. Tentukan inti dan citra.
+7. Cari matriks turunan $D:P_3\to P_2$ terhadap $B=(1,t,t^2,t^3)$ dan $C=(1,t,3t^2)$.
+8. Untuk $J_{-1}:P_1\to P_2$, cari matriks basis standar dan buktikan citra tepat subruang $q(-1)=0$.
+9. Untuk operator $T:P_2\to P_2$ dengan $T(p)=p-p(1)$, buktikan linear dan idempoten. Tentukan inti dan citra.
+10. Cari matriks $T:M_{2\times2}\to\mathbb R^2$ yang mengambil jumlah setiap baris terhadap basis domain $(E_{11}+E_{12},E_{12},E_{21},E_{22})$ dan basis standar kodomain. Gunakan untuk menghitung citra $\begin{bmatrix}3&4\\-1&5\end{bmatrix}$.
+
+#### Pembahasan evaluasi
+
+1. Karena $\alpha\ne0$, invers $\alpha^{-1}\in\mathbb F$ tersedia. Kalikan kedua sisi dengan $\alpha^{-1}$, gunakan asosiativitas skalar dan identitas satu untuk mendapatkan $u=v$. Tanpa invers dalam sistem skalar, langkah ini tidak otomatis sah.
+2. Fungsi nol memenuhi $f'(0)=0$. Hukum linearitas turunan memastikan $(\alpha f+\beta g)'(0)=0$ untuk dua anggota. Jadi subruang. Syarat $1$ tidak memuat fungsi nol, sehingga bukan subruang.
+3. Identitas $5$. Persamaan $9\oplus v=5$ memberi $9+v-5=5$ sehingga $v=1$. Peta $\phi(u)=u-5$ bijektif dan memindahkan kedua operasi ke aritmetika biasa.
+4. Matriksnya $\begin{bmatrix}a&b\\b&-a\end{bmatrix}$. Basis $(E_{11}-E_{22},E_{12}+E_{21})$, dimensi dua, karena representasi tersebut unik.
+5. Dengan $s=t-3$, $2(s+3)^2-5(s+3)+4=2s^2+7s+7$. Koordinat $(7,7,2)^T$.
+6. Citra $1,t,t^2$ berturut-turut $1,1,2t$. Maka
+```math
+[T]=\begin{bmatrix}1&1&0\\0&0&2\end{bmatrix}.
+```
+Inti terdiri dari $a+bt+ct^2$ dengan $a+b=0,c=0$, yaitu rentang $t-1$. Citra $P_1$ karena kedua vektor $1$ dan $2t$ berada di citra dan merentangnya.
+7. Citra $0,1,2t,3t^2$. Vektor terakhir sudah merupakan unsur basis keluaran ketiga. Jadi
+```math
+[D]=\begin{bmatrix}0&1&0&0\\0&0&2&0\\0&0&0&1\end{bmatrix}.
+```
+8. $J_{-1}(1)=t+1$, $J_{-1}(t)=(t^2-1)/2$. Maka
+```math
+[J_{-1}]=\begin{bmatrix}1&-1/2\\1&0\\0&1/2\end{bmatrix}.
+```
+Setiap keluaran nol di $-1$. Sebaliknya jika $q(-1)=0$, maka dengan $p=q'\in P_1$ berlaku $J_{-1}p=q-q(-1)=q$.
+9. Pengurangan evaluasi titik tetap merupakan peta linear. $T(p)(1)=0$ sehingga $T^2p=Tp-Tp(1)=Tp$. Inti konstanta, citra semua polinomial nol di $1$; setiap polinomial dengan syarat itu dipetakan ke dirinya.
+10. Citra basis pertama $(2,0)^T$, kedua $(1,0)^T$, ketiga dan keempat $(0,1)^T$. Jadi
+```math
+[T]=\begin{bmatrix}2&1&0&0\\0&0&1&1\end{bmatrix}.
+```
+Koordinat masukan terhadap basis tersebut $(3,1,-1,5)^T$, bukan $(3,4,-1,5)^T$. Perkalian menghasilkan $(7,4)^T$, sama dengan jumlah setiap baris.
+
+#### Sumber dan batas cakupan
+
+Rujukan utama R5a: Philip Korman, *Lectures on Linear Algebra and its Applications*, versi 15 Agustus 2023, §5.7 hlm. 184–191 (halaman PDF 190–197). Bagian aksioma dan ruang matriks/polinomial dibaca pada hlm. 184–186; transformasi dan matriksnya pada hlm. 187–189; keluarga latihan matriks, koordinat, turunan, integral, serta contoh peta linear/nonlinear pada hlm. 190–191.
+
+Penyajian, contoh dan soal di sini ditulis ulang secara orisinal. Bukti ketunggalan, pembatalan, dimensi tak hingga, operasi geser, subruang simetris dan proyeksi aljabar merupakan pendalaman pedagogis yang diturunkan dari aksioma, bukan kutipan contoh sumber.
+
+Tiga ketelitian pada sumber: ruang $P_n$ harus mencakup derajat paling tinggi $n$; rumus kolom pada hlm. 188 harus memakai $b_j$ dari basis domain yang dipilih, bukan otomatis basis standar; pada hlm. 189 koordinat turunan $t^3$ memiliki angka $3$ di posisi untuk $t^2$ sebagaimana matriks akhir sumber. Pada hlm. 191 rumus antiturunan tertulis tanpa pembagi pangkat, sedangkan matriks jawabannya benar. Bab ini memakai $\int t^k\,dt=t^{k+1}/(k+1)+C$ dengan konstanta ditetapkan oleh titik pangkal.
+
+Inner product fungsi, Gram–Schmidt polinomial, Legendre dan Rodrigues pada hlm. 186–187 serta 190–191 merupakan bagian tersendiri setelah dasar aljabar abstrak ini. Bab sekarang tidak mengklaim seluruh §5.7 selesai.
+
+### LA 11.1 B — Produk dalam fungsi, Legendre dan pendekatan ortogonal
+
+Sebelumnya kita memandang polinomial sebagai vektor melalui koefisiennya. Hari ini kita akan mengukur kemiripan berdasarkan nilai fungsi di suatu interval, bukan sekadar kemiripan antar-koefisien.
+
+Bayangkan dua grafik yang berbeda bentuk tetapi dekat di sepanjang interval. Kita ingin mendefinisikan jarak yang mempertimbangkan seluruh interval, bukan hanya satu titik. Integral kuadrat menyediakan ukuran tersebut.
+
+#### 4. Produk dalam pada ruang fungsi (LA11.04)
+
+##### Dari penjumlahan diskret menuju akumulasi kontinu
+
+Pada $\mathbb R^m$, produk titik menjumlahkan hasil perkalian komponen:
+
+```math
+\langle u,v\rangle=\sum_{j=1}^m u_jv_j.
+```
+
+Fungsi real $f$ dan $g$ pada interval $[a,b]$ memiliki banyak nilai yang dapat dibandingkan. Untuk fungsi kontinu dan $a\lt b$, definisikan
+
+```math
+\langle f,g\rangle=\int_a^b f(t)g(t)\,dt.
+```
+
+Kita memakai semua fungsi kontinu pada interval tertutup, atau suatu subruang seperti $\mathcal P_n$, ruang polinomial real berderajat paling tinggi $n$ beserta fungsi nol. Pada polinomial, menulis interval terbuka seperti $(-1,1)$ tidak mengubah integral kontinu yang dievaluasi di kedua batas.
+
+Istilah **produk dalam** (inner product) menunjuk pada operasi yang memasangkan dua vektor menjadi skalar dan memenuhi aksioma khusus. Etymologi tidak menggantikan definisi; yang menentukan kegunaannya adalah sifat matematis berikut.
+
+1. Bilinearitas real: integral linear, sehingga untuk skalar $\alpha,\beta$,
+
+```math
+\langle\alpha f+\beta h,g\rangle
+=\alpha\langle f,g\rangle+\beta\langle h,g\rangle.
+```
+
+2. Simetri: $f(t)g(t)=g(t)f(t)$, sehingga $\langle f,g\rangle=\langle g,f\rangle$.
+
+3. Definit positif: $\langle f,f\rangle=\int_a^bf(t)^2dt\ge0$. Lebih penting, kesamaan berarti $f$ identik nol.
+
+Untuk langkah ketiga, jika $f$ bukan fungsi nol, ada titik $t_0$ dengan $f(t_0)\ne0$. Kekontinuan menjamin $|f(t)|\ge |f(t_0)|/2$ pada sebagian interval dengan panjang positif (termasuk jika $t_0$ merupakan ujung). Karena kuadratnya positif pada interval tersebut, integralnya positif.
+
+Hipotesis kontinu tidak kosmetik. Untuk fungsi dengan nilai berbeda hanya di satu titik, integral Riemann kuadrat bisa nol walaupun fungsi itu tidak identik nol. Dalam teori lanjutan, fungsi seperti itu dikelompokkan berdasarkan kesamaan hampir di mana-mana, tetapi kita belum memerlukan konstruksi itu. Pada ruang fungsi kompleks, perlu konjugasi pada salah satu argumen untuk memperoleh produk dalam Hermitian; kita membatasi pembahasan real.
+
+##### Norma, jarak, dan ortogonalitas
+
+Dari produk dalam tadi diperoleh norma
+
+```math
+\|f\|=\sqrt{\int_a^b f(t)^2\,dt}
+```
+
+serta jarak $\|f-g\|$. Ketaksamaan Cauchy–Schwarz, segitiga dan Pythagoras berlaku dengan pembuktian aljabar di LA08: aksioma produk dalam yang mereka gunakan telah diverifikasi.
+
+Untuk interval $[-2,2]$, hitung norma fungsi $f(t)=t+1$.
+
+```math
+\|f\|^2=\int_{-2}^2(t+1)^2dt
+=\frac{16}{3}+4=\frac{28}{3}.
+```
+
+Suku $2t$ berintegral nol karena ganjil. Jadi normanya $\sqrt{28/3}$.
+
+Dua fungsi ortogonal jika produk dalamnya nol. Mereka tidak harus bernilai nol di titik yang sama. Pada interval $[-a,a]$ dengan $a\gt 0$, fungsi genap dan fungsi ganjil kontinu ortogonal karena produknya ganjil dan integral simetrisnya nol. Pada interval yang tidak simetris, kesimpulan tersebut bisa gagal.
+
+**Contoh.** Pada $[-1,1]$, $\langle x,x^2+3\rangle=0$, tetapi pada $[0,1]$,
+
+```math
+\langle x,x^2+3\rangle
+=\frac14+\frac32=\frac74.
+```
+
+Perubahan interval mengubah geometrinya.
+
+##### Proyeksi dan pendekatan
+
+Jika $g\ne0$, proyeksi $f$ ke garis $\operatorname{span}\{g\}$ adalah
+
+```math
+\Pi_gf=\frac{\langle f,g\rangle}{\langle g,g\rangle}g.
+```
+
+Pembilang mengukur kemiripan bertanda, penyebut memperbaiki skala $g$. Residu $f-\Pi_gf$ ortogonal terhadap $g$.
+
+Sebagai contoh baru, cari konstanta terbaik untuk mendekati $f(x)=x^2+2x$ di $[0,1]$. Karena $g(x)=1$ mempunyai norma kuadrat satu,
+
+```math
+\Pi_1f=\int_0^1(x^2+2x)dx=\frac43.
+```
+
+Untuk setiap konstanta $c$, Pythagoras memberikan
+
+```math
+\|f-c\|^2=\|f-4/3\|^2+(c-4/3)^2\|1\|^2.
+```
+
+Minimum unik tercapai di $c=4/3$. Hasil ini mengoptimalkan integral kuadrat kesalahan, bukan memaksa semua titik dekat dengan toleransi maksimum. Dua ukuran kesalahan itu berbeda.
+
+Jika $(q_0,\ldots,q_k)$ sebuah basis ortogonal dari subruang berhingga $W$, maka
+
+```math
+\Pi_Wf=\sum_{j=0}^k
+\frac{\langle f,q_j\rangle}{\|q_j\|^2}q_j.
+```
+
+Pembuktian: residu ortogonal terhadap setiap $q_j$, karena semua suku silang nol. Jadi residu ortogonal terhadap seluruh $W$. Untuk $w\in W$, pecah $f-w=(f-\Pi_Wf)+(\Pi_Wf-w)$. Pythagoras menjamin minimum unik.
+
+Kita tidak sedang membuktikan keberadaan proyeksi untuk setiap subruang takberhingga, hanya untuk subruang yang memiliki basis berhingga.
+
+##### Bobot
+
+Jika $w:[a,b]\to\mathbb R$ kontinu dan positif di seluruh interval, kita juga bisa mendefinisikan
+
+```math
+\langle f,g\rangle_w=\int_a^b w(x)f(x)g(x)\,dx.
+```
+
+Bobot memberi penting lebih besar pada bagian interval tertentu. Definit positif terbukti dengan argumen kontinuitas yang sama. Bobot negatif dapat membuat integral kuadrat berbobot negatif; bobot identik nol jelas tidak menentukan norma. Bobot taknegatif yang lenyap pada suatu subinterval dapat gagal memberi definit positif pada seluruh ruang fungsi kontinu.
+
+#### 5. Polinomial Legendre melalui Gram–Schmidt (LA11.05)
+
+##### Mengapa mengganti basis monomial?
+
+Basis $(1,x,x^2,\ldots,x^n)$ alami untuk menuliskan koefisien, tetapi tidak ortogonal terhadap produk dalam integral di $[-1,1]$. Misalnya
+
+```math
+\langle1,x^2\rangle=\frac23\ne0.
+```
+
+Gram–Schmidt mengubah basis menjadi keluarga ortogonal tanpa mengubah subruang yang dibentang pada setiap tahap. Pada tahap ke-$k$, kita mulai dari $x^k$ lalu kurangkan komponen dalam $\mathcal P_{k-1}$. Residu tetap mempunyai derajat $k$, karena suku yang dikurangkan berderajat kurang dari $k$.
+
+Keluarga yang berasal dari prosedur ini, dengan normalisasi nilai ujung $P_k(1)=1$, disebut **polinomial Legendre**, dinamai dari matematikawan Adrien-Marie Legendre. Normalisasi nilai ujung tidak sama dengan norma satu. Jika hendak membuat basis ortonormal, bagi lagi dengan $\|P_k\|$ masing-masing.
+
+##### Empat tahap pertama
+
+Untuk $k=0$, ambil $P_0(x)=1$.
+
+Untuk $k=1$, $x$ ortogonal terhadap $1$ karena ganjil. Maka $P_1(x)=x$.
+
+Untuk $k=2$, kurangkan proyeksi pada $1$ dan $x$. Perhitungannya:
+
+```math
+\frac{\langle x^2,1\rangle}{\langle1,1\rangle}=\frac13,
+\qquad
+\frac{\langle x^2,x\rangle}{\langle x,x\rangle}=0.
+```
+
+Residu $r_2=x^2-1/3$. Karena $r_2(1)=2/3$, skala menjadi
+
+```math
+P_2(x)=\frac32\left(x^2-\frac13\right)
+=\frac{3x^2-1}{2}.
+```
+
+Untuk $k=3$, fungsi $x^3$ ganjil, sehingga hanya perlu mengurangkan proyeksi pada $P_1=x$ dari keluarga sebelumnya. Hitung
+
+```math
+\frac{\langle x^3,x\rangle}{\langle x,x\rangle}
+=\frac{2/5}{2/3}=\frac35.
+```
+
+Residu $r_3=x^3-3x/5$ bernilai $2/5$ pada satu. Maka
+
+```math
+P_3(x)=\frac{5x^3-3x}{2}.
+```
+
+##### Tahap keempat yang lebih panjang
+
+Untuk $x^4$, bagian ganjil $P_1,P_3$ otomatis ortogonal. Hitung proyeksi pada $P_0$:
+
+```math
+\frac{\langle x^4,1\rangle}{\|1\|^2}=\frac15.
+```
+
+Untuk $P_2$, gunakan $\|P_2\|^2=2/5$, yang diperoleh dengan menguadratkan polinomial dan mengintegralkan. Pembilang
+
+```math
+\langle x^4,P_2\rangle
+=\frac12\int_{-1}^1(3x^6-x^4)dx
+=\frac{8}{35}.
+```
+
+Maka koefisiennya $(8/35)/(2/5)=4/7$. Residu
+
+```math
+r_4=x^4-\frac15-\frac47P_2
+=x^4-\frac67x^2+\frac3{35}.
+```
+
+Pada satu, $r_4(1)=8/35$. Dengan normalisasi,
+
+```math
+P_4(x)=\frac{35x^4-30x^2+3}{8}.
+```
+
+Perhatikan bahwa koefisien monomial dan koefisien basis Legendre tidak sama. Ekspansi $x^4$ tadi justru dapat dibaca kembali sebagai
+
+```math
+x^4=\frac15P_0+\frac47P_2+\frac8{35}P_4.
+```
+
+##### Apa yang menjamin normalisasi selalu dapat dilakukan?
+
+Pada polinomial hasil Gram–Schmidt dengan koefisien terdepan satu, belum cukup hanya mengatakan $r_n(1)$ pasti tidak nol tanpa bukti. Kita akan membangun polinomial Rodrigues yang ortogonal terhadap $\mathcal P_{n-1}$, berderajat $n$ dan bernilai satu di ujung.
+
+Ruang $\mathcal P_n\cap(\mathcal P_{n-1})^\perp$ berdimensi satu berdasarkan proyeksi ortogonal dan dimensi. Maka residu Gram–Schmidt sebanding dengan polinomial Rodrigues, dan nilai akhirnya tidak nol. Inilah alasan normalisasi $P_n(1)=1$ sah bagi semua $n$.
+
+#### 6. Rumus Rodrigues dan pembuktian ortogonalitas (LA11.06)
+
+Rumus ini dinamai dari Olinde Rodrigues. Alih-alih menghitung semua proyeksi terdahulu, kita memperoleh polinomial ke-$n$ melalui turunan berulang:
+
+```math
+P_n(x)=\frac{1}{2^n n!}
+\frac{d^n}{dx^n}(x^2-1)^n,\qquad n=0,1,2,\ldots.
+```
+
+Ketika $n=0$, rumus memberi $P_0=1$.
+
+**Langkah 1 — derajat.** Polinomial $(x^2-1)^n$ mempunyai derajat $2n$ dan koefisien terdepan satu. Setelah turunan ke-$n$, koefisien terdepan menjadi $(2n)!/n!$. Jadi $P_n$ berderajat $n$ dengan koefisien terdepan
+
+```math
+a_n=\frac{(2n)!}{2^n(n!)^2}\ne0.
+```
+
+**Langkah 2 — nilai ujung.** Faktorkan $(x^2-1)^n=(x-1)^n(x+1)^n$. Pada turunan ke-$n$ di $x=1$, semua suku aturan Leibniz lenyap kecuali suku yang memberikan seluruh $n$ turunan kepada $(x-1)^n$.
+
+Suku yang bertahan ialah $n!2^n$. Pembagian dengan $2^nn!$ memberi
+
+```math
+P_n(1)=1.
+```
+
+Karena bentuk awal genap, turunan ke-$n$ memiliki paritas $(-1)^n$, sehingga $P_n(-1)=(-1)^n$. Dalam sumber R5a petunjuk latihan 8 hlm.191 tertulis $P_n(0)=1$; ini salah, terlihat dari $P_1(0)=0$. Normalisasi yang benar ialah pada $1$, konsisten dengan hlm.187 dan rumus Rodrigues.
+
+**Langkah 3 — identitas integral khusus.** Dari aturan produk $(uv)'=u'v+uv'$ dan FTC, untuk polinomial $u,v$,
+
+```math
+\int_{-1}^1 uv'\,dx
+=[uv]_{-1}^1-\int_{-1}^1u'v\,dx.
+```
+
+Kita telah memperoleh identitas dari Calculus I. Di sini pemakaiannya khusus untuk polinomial; pembahasan teknik integrasi parsial umum tetap pada Calculus II.
+
+Ambil $q\in\mathcal P_{n-1}$. Dengan $F(x)=(x^2-1)^n$,
+
+```math
+\langle q,P_n\rangle
+=\frac1{2^nn!}\int_{-1}^1q(x)F^{(n)}(x)\,dx.
+```
+
+Setiap turunan $F^{(j)}$ dengan $0\le j\lt n$ lenyap di $x=\pm1$, karena masih memiliki faktor dari akar berkelipatan $n$. Pada pemindahan turunan pertama, suku batas $qF^{(n-1)}$ nol. Ulangi pemindahan hingga seluruh $n$ turunan berpindah ke $q$. Semua suku batas nol:
+
+```math
+\langle q,P_n\rangle
+=\frac{(-1)^n}{2^nn!}\int_{-1}^1q^{(n)}F\,dx=0.
+```
+
+Sebab $q$ berderajat kurang dari $n$, turunan ke-$n$ identik nol. Jadi Rodrigues menghasilkan polinomial ortogonal terhadap seluruh $\mathcal P_{n-1}$.
+
+**Langkah 4 — identifikasi.** Polinomial Rodrigues tidak nol dan ortogonal terhadap $\mathcal P_{n-1}$. Oleh keunikan arah komplemen berdimensi satu, ia merupakan kelipatan dari polinomial Gram–Schmidt ke-$n$. Normalisasi pada satu menyamakan keduanya. Ini membuktikan rumus, bukan sekadar memeriksa beberapa kasus pertama.
+
+##### Norma kuadrat Legendre
+
+Kita juga dapat memperoleh panjang setiap polinomial. Karena $P_n-a_nx^n$ berada dalam $\mathcal P_{n-1}$,
+
+```math
+\|P_n\|^2=a_n\langle P_n,x^n\rangle.
+```
+
+Pemindahan $n$ turunan seperti di atas memberikan
+
+```math
+\langle P_n,x^n\rangle=\frac1{2^n}\int_{-1}^1(1-x^2)^n\,dx.
+```
+
+Definisikan $I_n$ sebagai integral terakhir tanpa faktor $2^{-n}$. Turunan $x(1-x^2)^n$ berintegral nol untuk $n\ge1$, karena nilai ujung nol:
+
+```math
+0=I_n-2n\int_{-1}^1x^2(1-x^2)^{n-1}\,dx
+=(2n+1)I_n-2nI_{n-1}.
+```
+
+Dari $I_0=2$ dan recurrence ini,
+
+```math
+I_n=\frac{2^{2n+1}(n!)^2}{(2n+1)!}.
+```
+
+Kalikan dengan $a_n/2^n$ dan sederhanakan untuk memperoleh
+
+```math
+\|P_n\|^2=\frac2{2n+1}.
+```
+
+Basis ortonormal yang bersesuaian ialah $L_n=\sqrt{(2n+1)/2}\,P_n$. Formula norma ini pengayaan dari teori sumber, dengan pembuktian lengkap agar normalisasi tidak hanya dihafal.
+
+#### 7. Matriks Gram dan koefisien pendekatan (LA11.07)
+
+##### Jika basis tidak ortogonal
+
+Misalkan hendak mendekati $f$ dengan polinomial $p=c_0+c_1x+\cdots+c_kx^k$ pada $[0,1]$. Syarat residual ortogonal terhadap setiap monomial ialah
+
+```math
+\langle f-p,x^i\rangle=0,\qquad i=0,\ldots,k.
+```
+
+Maka koefisien memenuhi sistem $Gc=b$ dengan
+
+```math
+G_{ij}=\langle x^i,x^j\rangle
+=\frac1{i+j+1},\quad b_i=\langle f,x^i\rangle,
+\qquad 0\le i,j\le k.
+```
+
+Matriks $G$ adalah Hilbert dengan indeks mulai nol. Ini bukan matriks transformasi pemetaan $f\mapsto p$ untuk seluruh ruang fungsi; ia matriks Gram basis domain koefisien.
+
+Bukti definit positif: untuk $c\ne0$,
+
+```math
+c^TGc=\left\|\sum_{j=0}^kc_jx^j\right\|^2\gt 0,
+```
+
+oleh independensi monomial dan sifat produk dalam. Jadi sistem normal selalu mempunyai solusi unik untuk basis itu.
+
+**Contoh baru.** Dekati $f(x)=x^2+x^3$ dengan $a+bx$ pada $[0,1]$. Hitung
+
+```math
+\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}
+=\begin{pmatrix}7/12\\9/20\end{pmatrix}.
+```
+
+Persamaan pertama memberi $a=7/12-b/2$. Substitusi ke persamaan kedua:
+
+```math
+\frac{7}{24}+\frac{b}{12}=\frac9{20},
+\qquad b=\frac{19}{10}.
+```
+
+Maka $a=7/12-19/20=-11/30$. Periksa residual ortogonal pada $1,x$. Dari persamaan normal, pendekatan tersebut unik dalam ukuran integral kuadrat.
+
+##### Jika basis sudah ortogonal
+
+Pada $[-1,1]$, basis Legendre membuat matriks Gram diagonal:
+
+```math
+G_{ij}=\begin{cases}
+0,&i\ne j,\\
+2/(2i+1),&i=j.
+\end{cases}
+```
+
+Koefisien pendekatan oleh $\mathcal P_k$ menjadi
+
+```math
+c_j=\frac{2j+1}{2}\int_{-1}^1 f(x)P_j(x)\,dx.
+```
+
+Kita dapat menentukan tiap koefisien secara independen. Perubahan basis tidak mengubah polinomial peminimum, hanya membuat cara menentukan koefisien lebih sederhana.
+
+Untuk $f(x)=x^4+x^3$, cari proyeksi pada $\mathcal P_2$. Dari hasil ekspansi,
+
+```math
+x^4+x^3=
+\frac15P_0+\frac35P_1+\frac47P_2
++\frac25P_3+\frac8{35}P_4.
+```
+
+Buang komponen ortogonal $P_3,P_4$. Maka
+
+```math
+\Pi_{\mathcal P_2}f=\frac15+\frac35x+\frac47P_2(x)
+=\frac67x^2+\frac35x-\frac3{35}.
+```
+
+Kuadrat norma residual diperoleh dari ortogonalitas:
+
+```math
+\|f-\Pi_{\mathcal P_2}f\|^2
+=\frac4{25}\frac27+\frac{64}{1225}\frac29
+=\frac8{175}+\frac{128}{11025}.
+```
+
+Pengembangan berhingga ini eksak. Apabila $f$ bukan polinomial, tiap proyeksi $\mathcal P_k$ tetap sah jika integralnya terdefinisi dengan baik, tetapi pernyataan tentang konvergensi seri takhingga memerlukan teori tambahan. Tidak kita asumsikan di sini.
+
+##### Kesalahan dan diagnosis
+
+- **Menggunakan $\mathcal P_n$ sebagai polinomial berderajat tepat $n$.** Ruang ini mencakup derajat lebih rendah dan nol. Gram–Schmidt berjalan lewat rantai subruang.
+- **Menganggap ortogonalitas dua fungsi tidak pernah berubah.** Produk dalam tergantung interval dan bobot.
+- **Menganggap $P_n(1)=1$ berarti $\|P_n\|=1$.** Normalisasi nilai ujung dan norma berbeda.
+- **Mengambil koefisien sebagai integral saja.** Pada basis ortogonal tidak satuan, selalu bagi dengan norma kuadrat.
+- **Melewatkan suku batas Rodrigues.** Faktor kelipatan pada kedua ujung menjamin suku batas nol; tanpa itu pemindahan turunan bisa keliru.
+- **Menganggap proyeksi integral selalu cocok di semua titik.** Minimum mean-square bukan minimum maksimum dan bukan interpolasi.
+
+#### Latihan bertingkat
+
+##### A — Produk dalam, norma, dan proyeksi dasar
+
+**A1.** Hitung $\|x^2+1\|^2$ pada $[-1,1]$.
+
+**A2.** Hitung $\langle 1+x,1-x\rangle$ pada $[-1,1]$.
+
+**A3.** Periksa apakah $x^3$ dan $x^2+x^4$ ortogonal pada $[-2,2]$.
+
+**A4.** Hitung $\langle x^2,x^3\rangle$ pada $[0,2]$.
+
+**A5.** Tentukan norma fungsi konstan $-3$ di $[1,5]$.
+
+**A6.** Cari proyeksi $x^3$ pada $1$ di $[0,2]$.
+
+**A7.** Cari proyeksi $x^3$ pada $x$ di $[-2,2]$.
+
+**A8.** Cari proyeksi $x^2$ pada $x$ di $[0,1]$.
+
+**A9.** Apakah $\langle f,g\rangle=\int_0^1-fg$ merupakan produk dalam? Buktikan.
+
+**A10.** Jelaskan mengapa $\langle f,g\rangle=\int_0^1 xfg$ merupakan produk dalam pada fungsi kontinu, meskipun bobot lenyap di titik nol.
+
+##### B — Gram–Schmidt dan Legendre
+
+**B1.** Terapkan satu langkah Gram–Schmidt pada $(1,x^2)$ di $[-1,1]$.
+
+**B2.** Terapkan Gram–Schmidt pada $(1,x+3)$ di $[-1,1]$ dan normalisasi secara ortonormal.
+
+**B3.** Terapkan Gram–Schmidt pada $(1,2x-1,x^2+x)$ di $[-1,1]$. Berikan keluarga ortogonal tanpa perlu norma satu.
+
+**B4.** Hitung $\|P_0\|^2$, $\|P_1\|^2$, $\|P_2\|^2$ dengan integral.
+
+**B5.** Periksa secara langsung $\langle P_2,1\rangle=\langle P_2,x\rangle=0$.
+
+**B6.** Hitung $\langle P_3,x^3\rangle$.
+
+**B7.** Nyatakan $x^2+4x$ sebagai kombinasi Legendre.
+
+**B8.** Nyatakan $x^3-2x$ sebagai kombinasi Legendre.
+
+**B9.** Tentukan $\Pi_{\mathcal P_1}(x^3+x^2)$ pada $[-1,1]$.
+
+**B10.** Tentukan $\Pi_{\mathcal P_2}(2x^4-x)$ pada $[-1,1]$.
+
+##### C — Rodrigues, paritas dan norma
+
+**C1.** Hitung $P_0,P_1$ langsung dari Rodrigues.
+
+**C2.** Hitung $P_2$ langsung dari Rodrigues.
+
+**C3.** Hitung $P_5$ dari Rodrigues.
+
+**C4.** Hitung $P_5(1)$ dan $P_5(-1)$.
+
+**C5.** Tentukan koefisien terdepan $P_5$.
+
+**C6.** Jelaskan mengapa $P_n(0)=0$ untuk $n$ ganjil.
+
+**C7.** Tentukan $\|P_5\|^2$ dan normanya.
+
+**C8.** Hitung $I_2=\int_{-1}^1(1-x^2)^2dx$ melalui recurrence dan integral langsung.
+
+**C9.** Hitung $\langle P_4,x^4\rangle$ melalui koefisien terdepan dan norma.
+
+**C10.** Buktikan bahwa dua polinomial berderajat tepat $n$, keduanya ortogonal terhadap $\mathcal P_{n-1}$ dan bernilai satu di $1$, harus identik.
+
+##### D — Pendekatan dan Gram
+
+**D1.** Tulis matriks Gram basis $(1,x)$ pada $[-1,1]$.
+
+**D2.** Tulis matriks Gram basis $(1,x^2)$ pada $[0,1]$.
+
+**D3.** Buktikan matriks Gram pada D2 invertibel dan hitung determinannya.
+
+**D4.** Cari konstanta terbaik untuk mendekati $x^4$ di $[-1,1]$.
+
+**D5.** Cari pendekatan terbaik $a+bx$ bagi $x^2$ di $[0,1]$ melalui Gram.
+
+**D6.** Cari pendekatan terbaik $a+bx$ bagi $x^3$ di $[0,1]$.
+
+**D7.** Cari proyeksi $x^4$ pada $\operatorname{span}\{1,x^2\}$ di $[-1,1]$.
+
+**D8.** Cari kuadrat norma residu dari D4.
+
+**D9.** Cari kuadrat norma residu dari B9.
+
+**D10.** Jelaskan mengapa ekspansi Legendre dari $x^m$ berhenti pada $P_m$.
+
+##### E — Bukti dan kontraexample
+
+**E1.** Buktikan bahwa proyeksi pada suatu subruang berhingga linear.
+
+**E2.** Buktikan bahwa $\Pi_W^2=\Pi_W$.
+
+**E3.** Buktikan bahwa basis ortogonal nonnol bebas linear dalam ruang fungsi.
+
+**E4.** Berikan dua fungsi nonnol ortogonal pada $[-1,1]$, tetapi tidak ortogonal pada $[0,1]$, selain contoh dalam penjelasan.
+
+**E5.** Jika $f\in C[0,1]$ dan $\int_0^1 f^2=0$, buktikan $f=0$.
+
+**E6.** Berikan contoh fungsi tidak kontinu dengan integral kuadrat nol tetapi bukan fungsi nol.
+
+**E7.** Jika $q\in\mathcal P_2$, jelaskan mengapa $\langle q,P_4\rangle=0$ tanpa menghitung integral.
+
+**E8.** Mengapa $\langle P_n,P_m\rangle=0$ untuk $n\ne m$ mengikuti ortogonalitas terhadap semua polinomial berderajat kurang dari indeks itu?
+
+**E9.** Buktikan matriks Gram dari keluarga bebas linear pada ruang produk dalam definit positif.
+
+**E10.** Jika $\Pi_Wf$ merupakan proyeksi ortogonal, buktikan $\|f\|^2=\|\Pi_Wf\|^2+\|f-\Pi_Wf\|^2$.
+
+#### Pembahasan latihan
+
+##### A
+
+**A1.** Ekspansi memberi $x^4+2x^2+1$. Maka $\|x^2+1\|^2=2/5+4/3+2=56/15$.
+
+**A2.** Produk $1-x^2$, sehingga integral $2-2/3=4/3$.
+
+**A3.** Yang pertama ganjil dan yang kedua genap; produk ganjil. Integral pada interval simetris nol. Jadi ortogonal.
+
+**A4.** Integral $x^5$ dari nol hingga dua adalah $2^6/6=32/3$.
+
+**A5.** Norma kuadrat $9(5-1)=36$, sehingga normanya $6$.
+
+**A6.** Koefisien konstanta $[\int_0^2x^3dx]/2=4/2=2$. Proyeksi ialah fungsi konstan dua.
+
+**A7.** Koefisien $\int_{-2}^2x^4dx/\int_{-2}^2x^2dx=(64/5)/(16/3)=12/5$. Hasil $(12/5)x$.
+
+**A8.** Koefisien $\langle x^2,x\rangle/\|x\|^2=(1/4)/(1/3)=3/4$. Hasil $(3/4)x$.
+
+**A9.** Tidak: untuk $f=1$, $\langle f,f\rangle=-1$. Definit positif gagal.
+
+**A10.** Fungsi kontinu nonnol pasti nonnol pada sebagian interval sepanjang positif di dalam $(0,1]$. Karena bobot $x\gt 0$ di sana, integral $xf^2$ positif. Bilinearitas dan simetri jelas dari integral.
+
+##### B
+
+**B1.** Ambil $r_0=1$. Residu kedua $x^2-1/3$, karena koefisien proyeksi pada $1$ adalah $1/3$.
+
+**B2.** Setelah mengurangkan proyeksi tiga pada $1$, residu $x$. Norma masing-masing $\sqrt2$ dan $\sqrt{2/3}$; basis ortonormal $(1/\sqrt2,\sqrt{3/2}x)$.
+
+**B3.** Residu kedua $(2x-1)-(-1)=2x$. Pada $x^2+x$, proyeksi pada $1$ adalah $1/3$ dan pada $2x$ adalah $x$. Residu ketiga $x^2-1/3$. Keluarga $(1,2x,x^2-1/3)$ ortogonal dan nonnol.
+
+**B4.** $\|P_0\|^2=2$ dan $\|P_1\|^2=2/3$. Untuk $P_2$, integral kuadrat adalah $(9(2/5)-6(2/3)+2)/4=2/5$.
+
+**B5.** Integral $P_2$ ialah $(3(2/3)-2)/2=0$. Produk $xP_2$ ganjil, sehingga integral nol.
+
+**B6.** $\langle P_3,x^3\rangle=(5(2/7)-3(2/5))/2=4/35$.
+
+**B7.** $x^2=(2/3)P_2+(1/3)P_0$. Maka $(1/3)P_0+4P_1+(2/3)P_2$.
+
+**B8.** Dari $x^3=(2/5)P_3+(3/5)P_1$ diperoleh $(2/5)P_3-(7/5)P_1$.
+
+**B9.** Ambil komponen derajat paling tinggi satu dari ekspansi $x^3+x^2$. Hasil $(1/3)+(3/5)x$.
+
+**B10.** Ekspansi $2x^4-x=(2/5)P_0-P_1+(8/7)P_2+(16/35)P_4$. Proyeksi membuang $P_4$ dan menghasilkan $2/5-x+(8/7)P_2$.
+
+##### C
+
+**C1.** Untuk $n=0$, Rodrigues memberi satu. Untuk $n=1$, $\frac12(x^2-1)'=x$.
+
+**C2.** $(x^2-1)^2=x^4-2x^2+1$. Turunan kedua $12x^2-4$, dibagi $2^2\cdot2!=8$, menghasilkan $(3x^2-1)/2$.
+
+**C3.** Ekspansi yang bertahan setelah turunan kelima adalah $x^{10}-5x^8+10x^6$. Turunan kelima memberi $30240x^5-33600x^3+7200x$. Pembagi $2^5\cdot5!=3840$. Maka $P_5=(63x^5-70x^3+15x)/8$.
+
+**C4.** Di $1$, $(63-70+15)/8=1$. Karena ganjil, nilai di $-1$ ialah $-1$.
+
+**C5.** Dari C3, $63/8$. Rumus umum $(10)!/(2^5(5!)^2)$ memberi sama.
+
+**C6.** Rodrigues memberi paritas ganjil bagi indeks ganjil. Maka $P_n(0)=-P_n(0)$; hanya mungkin nol.
+
+**C7.** $\|P_5\|^2=2/11$, norma $\sqrt{2/11}$.
+
+**C8.** $I_1=(2/3)I_0=4/3$, $I_2=(4/5)I_1=16/15$. Secara langsung, $2-2(2/3)+2/5=16/15$.
+
+**C9.** $P_4$ memiliki koefisien terdepan $35/8$. Ortogonalitas memberi $\|P_4\|^2=(35/8)\langle P_4,x^4\rangle$. Jadi $\langle P_4,x^4\rangle=(8/35)(2/9)=16/315$.
+
+**C10.** Keduanya berada dalam komplemen satu dimensi $\mathcal P_n\cap(\mathcal P_{n-1})^\perp$. Jadi saling kelipatan. Nilai satu pada titik yang sama memaksa kelipatan itu satu.
+
+##### D
+
+**D1.** Matriks diagonal $\operatorname{diag}(2,2/3)$ karena $1,x$ ortogonal.
+
+**D2.** $G=\begin{pmatrix}1&1/3\\1/3&1/5\end{pmatrix}$.
+
+**D3.** Determinan $1/5-1/9=4/45\gt 0$. Selain itu, dua basis bebas linear menjamin Gram definit positif.
+
+**D4.** Konstanta $\int_{-1}^1x^4dx/\|1\|^2=(2/5)/2=1/5$.
+
+**D5.** Persamaan normal $a+b/2=1/3$, $a/2+b/3=1/4$. Substitusi memberi $b=1$, $a=-1/6$.
+
+**D6.** Persamaan normal $a+b/2=1/4$, $a/2+b/3=1/5$. Substitusi memberi $b=9/10$, $a=-1/5$.
+
+**D7.** Ruang itu sama dengan $\operatorname{span}\{P_0,P_2\}$. Proyeksi $1/5+(4/7)P_2=(6/7)x^2-3/35$.
+
+**D8.** $\|x^4-1/5\|^2=\|x^4\|^2-\|1/5\|^2=2/9-2/25=32/225$.
+
+**D9.** Residu $(2/5)P_3+(2/3)P_2$. Kuadrat norma $(4/25)(2/7)+(4/9)(2/5)=8/175+8/45=352/1575$.
+
+**D10.** Polinomial $x^m$ berada pada $\mathcal P_m$, dan $(P_0,\ldots,P_m)$ basis ruang itu karena independensi serta derajat. Semua koefisien lebih tinggi nol oleh ortogonalitas.
+
+##### E
+
+**E1.** Gunakan basis ortogonal nonnol $q_i$ dari $W$. Rumus $\Pi_Wf=\sum_i\langle f,q_i\rangle q_i/\|q_i\|^2$ linear oleh bilinearitas.
+
+**E2.** Karena $\Pi_Wf$ sudah dalam $W$, proyeksinya pada $W$ adalah dirinya, sehingga $\Pi_W(\Pi_Wf)=\Pi_Wf$.
+
+**E3.** Jika $\sum_i c_iq_i=0$, ambil produk dalam dengan $q_j$. Suku lain nol, menyisakan $c_j\|q_j\|^2=0$. Karena $q_j\ne0$, $c_j=0$ untuk setiap $j$.
+
+**E4.** Pilih $f=x$ dan $g=1$. Pada interval simetris integral $x$ nol. Pada $[0,1]$, integral $x$ ialah $1/2$.
+
+**E5.** Jika ada titik dengan $f(x_0)\ne0$, kekontinuan memberi interval dengan $f^2$ dibatasi positif dari bawah; integral positif, bertentangan dengan hipotesis. Jadi fungsi identik nol.
+
+**E6.** Ambil $f(1/2)=1$ dan nol pada titik lain dalam $[0,1]$. Fungsi Riemann-integrabel dengan integral kuadrat nol, tetapi tidak identik nol.
+
+**E7.** $q$ berderajat paling tinggi dua, sehingga berada dalam $\mathcal P_3$. Rodrigues menunjukkan $P_4$ ortogonal terhadap $\mathcal P_3$.
+
+**E8.** Jika $n\gt m$, maka $P_m\in\mathcal P_{n-1}$ dan ortogonal terhadap $P_n$. Jika $m\gt n$, tukar peran menggunakan simetri.
+
+**E9.** Jika $G_{ij}=\langle v_i,v_j\rangle$, maka $c^TGc=\|\sum_i c_iv_i\|^2$. Untuk $c\ne0$, independensi menyatakan vektor dalam norma bukan nol. Maka kuadrat norma positif.
+
+**E10.** Pecah $f=\Pi_Wf+(f-\Pi_Wf)$. Komponen pertama di $W$ dan kedua di $W^\perp$. Pythagoras memberi identitas.
+
+#### Evaluasi mandiri
+
+**M1.** Hitung $\|2x^2-x\|^2$ pada $[-1,1]$.
+
+**M2.** Tentukan proyeksi $x^4$ pada garis $\operatorname{span}\{x^2\}$ pada $[-1,1]$.
+
+**M3.** Gram–Schmidt pada $(1,x-2,x^2+2x)$ di $[-1,1]$: temukan keluarga ortogonal.
+
+**M4.** Tentukan $P_2,P_3$ dan nilai pada satu. Jelaskan perbedaan normalisasi itu dengan ortonormal.
+
+**M5.** Buktikan $P_4$ ortogonal terhadap $x^3$ dengan argumen Rodrigues (bukan sekadar paritas).
+
+**M6.** Tentukan $\|P_6\|^2$ serta nilai $P_6(-1)$.
+
+**M7.** Bentuk matriks Gram basis $(1,x,x^2)$ pada $[-1,1]$ dan buktikan definit positif.
+
+**M8.** Hitung proyeksi $x^3+x$ ke $\mathcal P_1$ pada $[0,1]$ melalui sistem normal.
+
+**M9.** Hitung kuadrat norma residu saat memproyeksikan $x^4$ ke $\mathcal P_2$ pada $[-1,1]$.
+
+**M10.** Jelaskan mengapa rumus Rodrigues membuktikan nilai ujung $P_n(1)=1$ dan bukan $P_n(0)=1$.
+
+#### Pembahasan evaluasi
+
+**M1.** Kuadrat $4x^4-4x^3+x^2$. Suku ganjil hilang; integral $8/5+2/3=34/15$.
+
+**M2.** Koefisien $\langle x^4,x^2\rangle/\|x^2\|^2=(2/7)/(2/5)=5/7$. Proyeksi $(5/7)x^2$.
+
+**M3.** Residu pertama $1$. Residu kedua $(x-2)-(-2)=x$. Pada ketiga, proyeksi pada $1$ ialah $1/3$ dan pada $x$ ialah $2x$. Maka keluarga $(1,x,x^2-1/3)$.
+
+**M4.** $P_2=(3x^2-1)/2$, $P_3=(5x^3-3x)/2$. Keduanya bernilai satu di satu. Norma masing-masing $\sqrt{2/5}$ dan $\sqrt{2/7}$, jadi belum ortonormal.
+
+**M5.** $P_4$ sebanding turunan keempat $(x^2-1)^4$. Pindahkan empat turunan ke $x^3$ menggunakan identitas produk–FTC. Semua suku batas lenyap karena $F,F',F'',F'''$ nol di kedua ujung. Turunan keempat $x^3$ nol, sehingga integral nol.
+
+**M6.** Norma kuadrat $2/(2(6)+1)=2/13$. Paritas genap dan $P_6(1)=1$ memberikan $P_6(-1)=1$.
+
+**M7.** Gram adalah
+
+```math
+G=\begin{pmatrix}2&0&2/3\\0&2/3&0\\2/3&0&2/5\end{pmatrix}.
+```
+
+Untuk koefisien nonnol $c$, bentuk kuadratiknya $\int_{-1}^1(c_0+c_1x+c_2x^2)^2dx\gt 0$, karena polinomial bukan nol dan kontinu. Matriks definit positif.
+
+**M8.** Untuk $x^3$, solusi D6 ialah $-1/5+(9/10)x$. Karena proyeksi linear dan $x\in\mathcal P_1$, hasil $-1/5+(19/10)x$. Verifikasi persamaan normal: $a+b/2=3/4$, $a/2+b/3=8/15$.
+
+**M9.** Residu $(8/35)P_4$. Norma kuadrat $(64/1225)(2/9)=128/11025$.
+
+**M10.** Faktorkan $(x-1)^n(x+1)^n$. Di $x=1$, hanya terma turunan yang memberikan semua $n$ turunan ke faktor pertama bertahan, bernilai $n!2^n$. Pembagi Rodrigues tepat $n!2^n$. Ini memberi nilai satu. Tidak ada alasan serupa pada nol; bahkan $P_1(0)=0$.
+
+#### Gerbang penguasaan dan kredit
+
+Anda siap ke evaluasi integratif jika dapat melakukan Gram–Schmidt pada tiga polinomial, mencari proyeksi dengan Gram atau basis ortogonal, dan menjelaskan mengapa setiap suku batas pada bukti Rodrigues lenyap. Pada evaluasi M1–M10, target minimal 8 benar dengan alasan, bukan hanya hasil angka.
+
+Sumber utama R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, versi pengguna 15 Agustus 2023, §5.7 hlm.184–191 (khususnya hlm.186–187 dan latihan hlm.190–191). R5a §5.6 hlm.173–184 memasok bukti matriks Hilbert definit positif (hlm.184). Source lengkap aktual telah dibaca; keluarga latihan norma, Gram–Schmidt, proyeksi dan Rodrigues seluruhnya tercakup dengan soal berbeda. R5c koreksi resmi penulis dan konsistensi internal §5.7 menetapkan normalisasi Legendre pada $1$. Bukti norma kuadrat umum, bobot, proyeksi terbaik dan batas fungsi tak kontinu ialah pengayaan yang diturunkan secara eksplisit. Materi ruang abstrak dan transformasi polinomial/matriks berada pada bagian A, sedangkan integrasi parsial umum dan deret takhingga masih milik Calculus II.
+
+### LA 11.1 C — Evaluasi ruang abstrak dan polinomial ortogonal
+
+Matriks hanyalah salah satu jenis objek yang bisa berada dalam ruang vektor. Polinomial juga dapat memiliki basis, koordinat, proyeksi dan jarak. Evaluasi ini menguji kemampuan menggunakan struktur abstrak tanpa keliru memperlakukan semua objek sebagai kolom real standar.
+
+#### 1. Petunjuk
+
+Empat kelompok utama berisi lima soal. Tunjukkan operasi yang digunakan, ruang asal dan tujuan, lalu dasar kesimpulan. Untuk integral, gunakan fungsi kontinu pada interval yang disebutkan dan hasil FTC yang sudah dipelajari. Pada soal Legendre, normalisasi yang dipakai adalah $P_n(1)=1$, bukan $P_n(0)=1$.
+
+#### 2. Soal utama
+
+##### A — Ruang vektor dan basis
+
+**A1.** Buktikan bahwa himpunan matriks simetris real $2\times2$ merupakan subruang dari seluruh matriks real $2\times2$. Temukan basis dan dimensi.
+
+**A2.** Apakah himpunan semua polinomial berderajat tepat tiga bersama polinomial nol merupakan ruang vektor? Berikan alasan.
+
+**A3.** Dalam aksioma ruang vektor, buktikan $0v=0_V$ dan $(-1)v=-v$. Bedakan nol skalar dengan nol vektor.
+
+**A4.** Tentukan koordinat $p(x)=7+5x+2x^2$ dalam basis $B=(1,1+x,1+x+x^2)$. Periksa rekonstruksi.
+
+**A5.** Dalam $\mathcal P_3$, cari basis dan dimensi subruang $W=\{p:p(1)=p(-1)=0\}$. Buktikan bahwa basis Anda benar.
+
+##### B — Pemetaan linear
+
+**B1.** Definisikan $T:\mathcal P_3\to\mathcal P_2$ oleh $T(p)=p'$. Buktikan linearitas, temukan matriks standar, kernel, citra dan rank.
+
+**B2.** Definisikan $J:\mathcal P_2\to\mathcal P_3$ oleh $(Jp)(x)=\int_1^x p(t)dt$. Buktikan linearitas dan injectivity. Apakah surjective? Jelaskan.
+
+**B3.** Jika $T:\mathcal P_1\to\mathcal P_1$ diberikan oleh $(Tp)(x)=p(2x+1)$, tentukan matriks terhadap basis $B=(1,1+x)$ pada domain dan codomain.
+
+**B4.** Pemetaan $S(p)=p+1$ pada $\mathcal P_2$ bukan linear. Buktikan melalui dua uji berbeda.
+
+**B5.** Definisikan $\Phi:\mathcal P_2\to\mathbb R^3$ dengan $\Phi(p)=(p(-1),p(0),p(1))^T$. Buktikan bijective, dan tentukan polinomial yang dipetakan ke $(2,1,4)^T$.
+
+##### C — Produk dalam dan proyeksi
+
+**C1.** Pada $\mathcal P_2$, definisikan $\langle f,g\rangle=\int_0^1f(x)g(x)dx$. Buktikan definit positif, dan hitung matriks Gram basis $(1,x,x^2)$.
+
+**C2.** Tentukan proyeksi ortogonal $x^2$ ke $\operatorname{span}\{1,x\}$ pada interval $[-1,1]$ dengan produk dalam integral. Hitung kuadrat norma residual.
+
+**C3.** Pada fungsi kontinu di $[0,1]$, apakah $\langle f,g\rangle=f(1)g(1)$ produk dalam? Jelaskan dengan counterexample.
+
+**C4.** Terapkan Gram–Schmidt pada $(1,x)$ untuk produk dalam $\langle f,g\rangle=\int_0^1fg$. Temukan dua polinomial ortonormal.
+
+**C5.** Definisikan $\langle f,g\rangle_w=\int_0^1 w(x)f(x)g(x)dx$ pada fungsi kontinu, dengan $w$ kontinu, $w(x)\gt 0$ untuk semua $x$. Jelaskan mengapa merupakan produk dalam. Apa yang berubah jika bobot identik nol di seluruh interval?
+
+##### D — Legendre dan pendekatan
+
+**D1.** Dengan produk dalam integral di $[-1,1]$, gunakan ortogonalitas terhadap $1,x$ serta normalisasi pada $x=1$ untuk membangun $P_2$.
+
+**D2.** Gunakan rumus Rodrigues untuk memperoleh $P_3$, lalu periksa $\langle P_3,x\rangle=0$ secara langsung.
+
+**D3.** Temukan koefisien ekspansi $x^3$ pada basis $(P_0,P_1,P_2,P_3)$.
+
+**D4.** Tentukan proyeksi $x^4$ pada $\operatorname{span}\{P_0,P_2\}$ dan kuadrat norma residualnya.
+
+**D5.** Mengapa rumus Rodrigues menghasilkan polinomial berderajat $n$ yang ortogonal terhadap polinomial berderajat kurang dari $n$? Jelaskan faktor batas pada setiap langkah integrasi parsial khusus.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan $\dim\mathcal P_n=n+1$ dan bahwa evaluasi pada $n+1$ titik real berbeda merupakan isomorfisme ke $\mathbb R^{n+1}$.
+
+**T2.** Buktikan $\|P_n\|^2=2/(2n+1)$ untuk produk dalam integral di $[-1,1]$ menggunakan rumus Rodrigues dan integrasi parsial khusus. Anda boleh menurunkan dahulu recurrence untuk $I_n=\int_{-1}^1(1-x^2)^n dx$.
+
+**T3.** Dengan produk dalam integral di $[0,1]$, cari proyeksi fungsi $f(x)=x^3$ ke $\mathcal P_1$ dan buktikan bahwa proyektor linear.
+
+**T4.** Misalkan $\mathcal P_n$ dilengkapi produk dalam integral pada $[-1,1]$. Untuk $T(p)=p'$ sebagai pemetaan $\mathcal P_n\to\mathcal P_n$, apakah $T$ self-adjoint? Berikan argumen untuk $n\ge1$, dan perlakukan $n=0$.
+
+#### 4. Pembahasan A
+
+**A1.** Matriks nol simetris. Jika $A^T=A$, $B^T=B$, dan $\alpha,\beta$ real, maka
+
+```math
+(\alpha A+\beta B)^T=\alpha A+\beta B.
+```
+
+Jadi tertutup terhadap kombinasi linear. Setiap matriks simetris berbentuk $\begin{pmatrix}a&b\\b&c\end{pmatrix}$ dan dapat ditulis unik sebagai
+
+```math
+a\begin{pmatrix}1&0\\0&0\end{pmatrix}
++b\begin{pmatrix}0&1\\1&0\end{pmatrix}
++c\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+```
+
+Ketiga matriks basis bebas linear berdasarkan entri berbeda; dimensi tiga.
+
+**A2.** Tidak. Polinomial $x^3$ dan $-x^3+x$ keduanya berderajat tiga, tetapi jumlahnya $x$ berderajat satu dan bukan nol. Jadi tidak tertutup terhadap penjumlahan. Sebaliknya, polinomial berderajat **paling tinggi** tiga, bersama nol, membentuk ruang vektor.
+
+**A3.** Dengan distributivitas skalar,
+
+```math
+0v=(0+0)v=0v+0v.
+```
+
+Tambahkan invers aditif dari $0v$ di kedua sisi; hasilnya $0v=0_V$. Selanjutnya
+
+```math
+v+(-1)v=(1-1)v=0v=0_V,
+```
+
+jadi $(-1)v$ adalah invers aditif dari $v$. Dua nol hidup dalam struktur berbeda, walaupun notasi sehari-hari sering sama.
+
+**A4.** Misalkan $p=a+b(1+x)+c(1+x+x^2)$. Cocokkan koefisien $x^2$, $x$, konstanta:
+
+```math
+c=2,\qquad b+c=5,\qquad a+b+c=7.
+```
+
+Maka $[p]_B=(2,3,2)^T$. Rekonstruksi $2+3(1+x)+2(1+x+x^2)=7+5x+2x^2$.
+
+**A5.** Teorema faktor memberi bahwa $p(1)=0$ berarti $x-1$ membagi $p$. Karena $p(-1)=0$ dan $-1$ berbeda dari $1$, faktor $x+1$ juga membagi hasil bagi. Jadi $p=(x^2-1)(a+bx)$, karena derajat paling tinggi tiga. Maka basisnya $(x^2-1,x^3-x)$, keduanya bebas karena koefisien pangkat tertinggi berbeda. Dimensi dua.
+
+#### 5. Pembahasan B
+
+**B1.** Turunan memenuhi $(\alpha p+\beta q)'=\alpha p'+\beta q'$. Terhadap basis domain $(1,x,x^2,x^3)$ dan tujuan $(1,x,x^2)$,
+
+```math
+[T]=\begin{pmatrix}0&1&0&0\\0&0&2&0\\0&0&0&3\end{pmatrix}.
+```
+
+Kernel adalah polinomial konstan. Citra seluruh $\mathcal P_2$, karena setiap polinomial berderajat paling tinggi dua memiliki antiturunan di $\mathcal P_3$. Jadi rank tiga dan nullity satu.
+
+**B2.** Linearitas integral memberi linearitas $J$. Jika $Jp=0$ sebagai fungsi, FTC memberi $(Jp)'=p=0$. Jadi injective. Namun semua polinomial citra memenuhi $(Jp)(1)=0$, sedangkan polinomial konstan satu tidak. Karena itu tidak surjective ke $\mathcal P_3$. Citra persis subruang polinomial yang lenyap di $1$: jika $q(1)=0$, pilih $p=q'$.
+
+**B3.** $T(1)=1$ memberi kolom $(1,0)^T$. Selanjutnya
+
+```math
+T(1+x)=2+2x=2(1+x).
+```
+
+Jadi kolom kedua $(0,2)^T$ dan matriks terhadap basis itu $\operatorname{diag}(1,2)$. Menggunakan koefisien terhadap $(1,x)$ untuk kolom kedua akan memberi representasi yang berbeda basis dan keliru untuk pertanyaan ini.
+
+**B4.** Pertama, $S(0)=1\ne0$, sedangkan semua pemetaan linear mengawetkan nol. Kedua, untuk $p=q=x$, $S(p+q)=2x+1$ tetapi $S(p)+S(q)=2x+2$. Jadi penjumlahan tidak diawetkan.
+
+**B5.** Evaluasi pada titik tetap linear. Jika $p$ dalam kernel, polinomial berderajat paling tinggi dua mempunyai tiga akar berbeda, sehingga $p=0$. Karena kedua ruang berdimensi tiga, injectivity memberikan surjectivity. Untuk data yang diberikan, tulis $p=a+bx+cx^2$. Dari $p(0)=1$, $a=1$. Persamaan lain $-b+c=1$, $b+c=3$ memberi $b=1,c=2$. Hasil $p(x)=1+x+2x^2$.
+
+#### 6. Pembahasan C
+
+**C1.** Bilinearitas dan simetri mengikuti integral. Untuk $p\ne0$ sebagai polinomial, ada titik interior tempat $p(x)\ne0$, sebab polinomial tidak dapat mempunyai takhingga akar kecuali identik nol. Kekontinuan memberi interval di mana $p(x)^2\gt 0$, sehingga $\langle p,p\rangle\gt 0$. Gram adalah
+
+```math
+G=\begin{pmatrix}
+1&1/2&1/3\\
+1/2&1/3&1/4\\
+1/3&1/4&1/5
+\end{pmatrix}.
+```
+
+Ini matriks Hilbert ukuran tiga, dan definit positif dari sifat Gram basis.
+
+**C2.** Pada interval simetris, $1$ dan $x$ ortogonal. Koefisien terhadap $1$ adalah $(2/3)/2=1/3$, sedangkan koefisien terhadap $x$ nol karena fungsi $x^3$ ganjil. Proyeksi $p=1/3$. Residual memenuhi
+
+```math
+\|x^2-1/3\|^2
+=\int_{-1}^1(x^2-1/3)^2dx
+=\frac25-\frac49+\frac29=\frac8{45}.
+```
+
+**C3.** Tidak definit positif. Fungsi $f(x)=1-x$ bukan fungsi nol, tetapi $f(1)=0$ dan $\langle f,f\rangle=0$. Ini bentuk bilinear semidefinit; tidak cukup untuk produk dalam pada seluruh ruang.
+
+**C4.** Norma $1$ pada interval ini adalah satu. Kurangkan proyeksi $x$ pada konstanta, yakni $1/2$. Lalu
+
+```math
+\|x-1/2\|^2=\int_0^1(x-1/2)^2dx=\frac1{12}.
+```
+
+Maka basis ortonormal $(1,\sqrt{12}(x-1/2))$. Verifikasi integral fungsi kedua nol dan integral kuadratnya satu.
+
+**C5.** Simetri dan bilinearitas diwarisi dari integral. Untuk $f$ nonnol, kekontinuan dan $w\gt 0$ memberi subinterval tempat $w(x)f(x)^2\gt 0$. Jadi $\langle f,f\rangle_w\gt 0$. Jika $w$ identik nol, setiap inner product bernilai nol, termasuk pada fungsi nonnol, sehingga gagal definit positif.
+
+#### 7. Pembahasan D
+
+**D1.** Tulis $P_2=ax^2+bx+c$. Ortogonal terhadap $x$ memberi $b=0$ karena bagian lain ganjil setelah dikalikan $x$. Ortogonal terhadap $1$ memberi $2a/3+2c=0$, atau $c=-a/3$. Syarat $P_2(1)=1$ memberi $2a/3=1$. Maka
+
+```math
+P_2(x)=\frac{3x^2-1}{2}.
+```
+
+**D2.** Rumus Rodrigues adalah
+
+```math
+P_3(x)=\frac{1}{2^3 3!}\frac{d^3}{dx^3}(x^2-1)^3=\frac{5x^3-3x}{2}.
+```
+
+Setelah dikalikan $x$,
+
+```math
+\langle P_3,x\rangle=\frac12\left(5\frac25-3\frac23\right)=0.
+```
+
+**D3.** Dari D2, $5x^3-3x=2P_3$. Karena $P_1=x$, kita punya
+
+```math
+x^3=\frac35P_1+\frac25P_3.
+```
+
+Koefisien terhadap $P_0,P_2$ adalah nol. Periksa dengan substitusi.
+
+**D4.** Rodrigues memberi $P_4=(35x^4-30x^2+3)/8$. Dari D1, $x^2=(2P_2+1)/3$. Maka
+
+```math
+x^4=\frac15 P_0+\frac47P_2+\frac8{35}P_4.
+```
+
+Karena keluarga Legendre ortogonal, proyeksi pada ruang yang diminta adalah $(1/5)P_0+(4/7)P_2$. Residual $(8/35)P_4$. Norma kuadrat $P_4$ adalah $2/9$ (T2 atau integrasi kuadrat langsung). Jadi $\|r\|^2=128/11025$.
+
+**D5.** Polinomial $(x^2-1)^n$ memiliki faktor $(x-1)^n(x+1)^n$. Oleh sebab itu, setiap turunan berorde kurang dari $n$ masih lenyap pada dua titik ujung. Rumus Rodrigues berdiferensiasi $n$ kali menghasilkan derajat $2n-n=n$ dengan koefisien terdepan nonnol. Untuk $q$ berderajat kurang dari $n$, gunakan aturan produk dan FTC untuk memindahkan turunan satu per satu pada integral
+
+```math
+\int_{-1}^1 q(x)\frac{d^n}{dx^n}(x^2-1)^n dx.
+```
+
+Setiap suku batas lenyap oleh sifat faktor tadi. Setelah $n$ langkah, integral berisi $q^{(n)}=0$, sehingga ortogonalitas terbukti. Ini derivasi khusus dari kalkulus dasar; teknik integrasi parsial umum dipelajari pada Calculus II.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Basis monomial $(1,x,\ldots,x^n)$ membentang $\mathcal P_n$ menurut definisi koefisien; independensi mengikuti keunikan koefisien polinomial. Dimensi $n+1$. Pemetaan evaluasi linear; kernel berisi polinomial yang lenyap di semua $n+1$ titik. Polinomial nonnol berderajat paling tinggi $n$ memiliki paling banyak $n$ akar berbeda. Jadi kernel nol, dan melalui rank-nullity pemetaan dengan dimensi domain sama dengan tujuan ialah bijective.
+
+**T2.** Tulis $a_n=(2n)!/(2^n(n!)^2)$, koefisien terdepan $P_n$ dari Rodrigues. Karena $P_n-a_nx^n$ berderajat kurang dari $n$ dan ortogonal pada $P_n$,
+
+```math
+\|P_n\|^2=a_n\int_{-1}^1 x^n P_n(x)dx.
+```
+
+Gunakan Rodrigues serta $n$ langkah integrasi parsial, dengan seluruh suku batas lenyap. Turunan $x^n$ ke-$n$ ialah $n!$; tanda $(-1)^n$ dibatalkan oleh $(x^2-1)^n=(-1)^n(1-x^2)^n$. Maka
+
+```math
+\int_{-1}^1 x^n P_n(x)dx=\frac{I_n}{2^n},
+\qquad I_n=\int_{-1}^1(1-x^2)^n dx.
+```
+
+Untuk $n\ge1$, integralkan turunan $x(1-x^2)^n$ yang nol di kedua ujung:
+
+```math
+0=I_n-2n\int_{-1}^1 x^2(1-x^2)^{n-1}dx
+=I_n-2n(I_{n-1}-I_n).
+```
+
+Jadi $I_n=2n I_{n-1}/(2n+1)$ dan $I_0=2$. Produk dapat ditulis $I_n=2^{2n+1}(n!)^2/(2n+1)!$. Kalikan dengan $a_n/2^n$:
+
+```math
+\|P_n\|^2
+=\frac{(2n)!}{2^{2n}(n!)^2}
+  \frac{2^{2n+1}(n!)^2}{(2n+1)!}
+=\frac2{2n+1}.
+```
+
+**T3.** Gunakan basis $1,x-1/2$ yang ortogonal dari C4. Koefisien pertama $\int_0^1x^3dx=1/4$. Untuk basis kedua, pembilang $\int_0^1x^3(x-1/2)dx=1/5-1/8=3/40$, penyebut $1/12$. Jadi koefisien $9/10$. Proyeksi
+
+```math
+p(x)=\frac14+\frac9{10}(x-1/2)=\frac9{10}x-\frac15.
+```
+
+Secara umum, proyektor ortogonal pada ruang dengan basis ortogonal tetap $q_i$ diberikan oleh
+
+```math
+\Pi f=\sum_i\frac{\langle f,q_i\rangle}{\langle q_i,q_i\rangle}q_i.
+```
+
+Karena inner product real linear pada argumen pertama dan penyebut tetap nonnol, $\Pi(\alpha f+\beta g)=\alpha\Pi f+\beta\Pi g$.
+
+**T4.** Untuk $n\ge1$, ambil $p=1,q=x$. Kita punya $Tp=0$ dan $Tq=1$. Maka $\langle Tp,q\rangle=0$, tetapi $\langle p,Tq\rangle=\int_{-1}^11dx=2$. Jadi bukan self-adjoint. Untuk $n=0$ turunan adalah pemetaan nol, yang self-adjoint.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target: minimum 64 dari 80 poin keseluruhan dan 14 dari 20 pada tiap kelompok. Jika salah mengidentifikasi ruang atau basis, ulangi kelompok A–B sebelum mencoba Legendre.
+
+Kredit: R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, versi pengguna 15 Agustus 2023, §5.7 hlm. 184–191, dengan §5.6 hlm. 173–184 untuk Hilbert Gram. R5c koreksi resmi penulis memisahkan normalisasi di titik $1$ dari salah ketik sumber. Evaluasi menggunakan latihan dan pembahasan orisinal; pembuktian integral khusus diturunkan dari Calculus I. Tidak mengklaim teknik integral umum Calculus II selesai.
+
 ## Calculus II
 
 [Peta domain](books/calculus-2/README.md)
