@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**CI-v1 — 147 unit pedagogis pada 11 bab. 35 unit telah memiliki bukti.** [Peta cakupan lengkap dan ledger](COVERAGE.md), meliputi sumber, metode, pembuktian, latihan serta status aktual. Penyebut dirancang dari lingkup Calculus I dan tidak menghitung ulang Basic Math/Precalculus.
+**CI-v1 — 147 unit pedagogis pada 11 bab. 39 unit telah memiliki bukti.** [Peta cakupan lengkap dan ledger](COVERAGE.md), meliputi sumber, metode, pembuktian, latihan serta status aktual. Penyebut dirancang dari lingkup Calculus I dan tidak menghitung ulang Basic Math/Precalculus.
 
 - [CI 1.1 A — Perubahan, laju rata-rata dan garis sekan](ch01-01a-change-secant.md)
 - [CI 2.1 A — Limit formal dan hukum limit](ch02-01a-limit-definition-laws.md)
@@ -12,7 +12,9 @@
 - [CI 2.1 C — Evaluasi limit fungsi](ch02-01c-mastery.md)
 - [CI 3.1 A — Kontinuitas lokal, hukum dan komposisi](ch03-01a-continuity-laws.md)
 - [CI 3.1 B — Teorema global fungsi kontinu](ch03-01b-global-theorems.md)
-- **Berikutnya:** CI 3.1 C — Kontinuitas seragam, kelengkapan dan gerbang evaluasi.
+- [CI 3.1 C — Kontinuitas seragam dan kelengkapan](ch03-01c-uniform-completeness.md)
+- [CI 3.1 D — Evaluasi integratif](ch03-01d-mastery.md)
+- **Berikutnya:** CI 4.1 A — Turunan dari definisi.
 
 ## Urutan bab
 

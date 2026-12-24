@@ -571,5 +571,65 @@
     ],
     "audit": "R4 Ch7 problems14–21 actual, R7 VI §§4–6 actual; norm maximum, rational-valued constant, square branches, exact odd preimage count and even impossibility under conditions, reciprocal shift, periodic extension and nonattainment, qualitative applications.",
     "assessment": "50 latihan,10 evaluasi,60 pembahasan;1.001+ formula audit dan cek numerik biseksi, proof actual."
+  },
+  "CI03.12": {
+    "source_pages": "R4 Ch8 Appendix hlm. 144–146",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01c-uniform-completeness.md",
+        "heading": "3.1 C.1 — Kontinuitas titik dan kontinuitas seragam"
+      }
+    ],
+    "audit": "R4 Ch8 Appendix aktual: definisi kuantor, radius eksplisit, counterexample pada domain tidak kompak, kegagalan kontrol global.",
+    "assessment": "45 latihan + 10 evaluasi dengan solusi terpisah; 4933 pemeriksaan radius/kontra-contoh dan audit pembuktian."
+  },
+  "CI03.13": {
+    "source_pages": "R4 Ch8 Appendix hlm. 144–146; R7 VI §§4–6 hlm. 310–321",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01c-uniform-completeness.md",
+        "heading": "3.1 C.2 — Aturan dan penyatuan interval"
+      },
+      {
+        "path": "books/calculus-1/ch03-01c-uniform-completeness.md",
+        "heading": "3.1 C.3 — Teorema Heine–Cantor dan peran kelengkapan"
+      }
+    ],
+    "audit": "R4 Ch8 Appendix 144–146, R7 VI §§4–6 aktual OCR: aturan produk terbatas dan komposisi, penyatuan, Heine–Cantor dengan LUB dan bisection, compactness.",
+    "assessment": "45 latihan + 10 evaluasi dengan solusi terpisah; 4933 pemeriksaan radius/kontra-contoh dan audit pembuktian."
+  },
+  "CI03.14": {
+    "source_pages": "R4 Ch8 hlm. 133–143, problem 20 hlm. 143; R7 VI §§4–6 hlm. 310–321",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01c-uniform-completeness.md",
+        "heading": "3.1 C.3 — Teorema Heine–Cantor dan peran kelengkapan"
+      },
+      {
+        "path": "books/calculus-1/ch03-01c-uniform-completeness.md",
+        "heading": "3.1 C.4 — Kelengkapan dan Lemma Matahari Terbit"
+      }
+    ],
+    "audit": "R4 Ch8 pp133–143, problem20 aktual dan R7 VI OCR 310–321: kelengkapan, compactness sequential/open cover, lemma matahari terbit, interval level, sign dan endpoint, kegagalan di rasional.",
+    "assessment": "45 latihan + 10 evaluasi dengan solusi terpisah; 4933 pemeriksaan radius/kontra-contoh dan audit pembuktian."
+  },
+  "CI03.15": {
+    "source_pages": "R4 Ch6–8 hlm. 115–146; R7 VI §§4–6 hlm. 310–321",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch03-01d-mastery.md",
+        "heading": "2. Soal utama (24 soal)"
+      },
+      {
+        "path": "books/calculus-1/ch03-01d-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-1/ch03-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Evaluasi seluruh CI03, 24 utama dan 4 tantangan: lokal, IVT, supremum, ekstrem, akar, titik tetap, seragam, compactness, kelengkapan dan lemmas, pembuktian baru.",
+    "assessment": "24+4 soal, 28 solusi lengkap; ambang 77/96 dan 17/24 per kelompok."
   }
 }

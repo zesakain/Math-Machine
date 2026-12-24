@@ -1,6 +1,6 @@
 # Audit cakupan Calculus I
 
-**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 35/147 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 39/147 unit memiliki naskah dan bukti yang tercatat.**
 
 Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1/§5/Supplement aktual, §6 pembukaan aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
 
@@ -12,7 +12,7 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 |---|---:|---:|---:|
 | CI01 — Perubahan sesaat: dari laju rata-rata ke tangen | 8 | 8 | 0 |
 | CI02 — Limit fungsi dan aljabar pendekatan | 16 | 16 | 0 |
-| CI03 — Kontinuitas dan kelengkapan dalam analisis | 15 | 11 | 4 |
+| CI03 — Kontinuitas dan kelengkapan dalam analisis | 15 | 15 | 0 |
 | CI04 — Turunan dari definisi | 12 | 0 | 12 |
 | CI05 — Aturan diferensiasi dan rantai | 13 | 0 | 13 |
 | CI06 — Turunan trig, invers, log dan eksponensial | 16 | 0 | 16 |
@@ -21,7 +21,7 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 0 | 16 |
 | CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 0 | 13 |
 | CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 0 | 11 |
-| **Total** | **147** | **35** | **112** |
+| **Total** | **147** | **39** | **108** |
 
 Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi bab prasyarat, **pendalaman** menambah definisi formal, pembuktian, metode serta aplikasi, **asesmen** menyatukan seluruh keterampilan bab dengan latihan baru.
 
@@ -76,10 +76,10 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 | CI03.09 | Aplikasi IVT/EVT: akar pangkat positif, polinomial ganjil/ekstrem genap, keberadaan persamaan | pendalaman | R4 Ch7 hlm. 127–130 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
 | CI03.10 | Akar, titik tetap, perpotongan kurva, nilai rasional, kesinambungan tanda | pendalaman | R4 Ch7 problem 5–13 hlm. 130–132 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
 | CI03.11 | Norma maksimum, ekstensi periodik, perhitungan jumlah prapeta dan kasus open interval | pendalaman | R4 Ch7 problem 14–21 hlm. 131–132 | Terbit: [CI03 B](ch03-01b-global-theorems.md) |
-| CI03.12 | Kontinuitas seragam vs titik, contoh eksplisit dan kegagalan | pendalaman | R4 Ch8 Appendix hlm. 144–146 | Terbuka |
-| CI03.13 | Bukti teorema kontinuitas seragam pada interval tertutup, aturan dan batas kompak | pendalaman | R4 Ch8 Appendix hlm. 144–146; R7 VI §§4–6 hlm. 310–321 | Terbuka |
-| CI03.14 | Kelengkapan sebagai dasar teorema analisis, Rising Sun Lemma dan aplikasi interval | pendalaman | R4 Ch8 hlm. 133–143, problem 20 hlm. 143; R7 VI §§4–6 hlm. 310–321 | Terbuka |
-| CI03.15 | Evaluasi kontinuitas, teorema global, supremum dan kontrol seragam | asesmen | R4 Ch6–8 hlm. 115–146; R7 VI §§4–6 hlm. 310–321 | Terbuka |
+| CI03.12 | Kontinuitas seragam vs titik, contoh eksplisit dan kegagalan | pendalaman | R4 Ch8 Appendix hlm. 144–146 | Terbit: [CI03 C](ch03-01c-uniform-completeness.md) |
+| CI03.13 | Bukti teorema kontinuitas seragam pada interval tertutup, aturan dan batas kompak | pendalaman | R4 Ch8 Appendix hlm. 144–146; R7 VI §§4–6 hlm. 310–321 | Terbit: [CI03 C](ch03-01c-uniform-completeness.md) |
+| CI03.14 | Kelengkapan sebagai dasar teorema analisis, Rising Sun Lemma dan aplikasi interval | pendalaman | R4 Ch8 hlm. 133–143, problem 20 hlm. 143; R7 VI §§4–6 hlm. 310–321 | Terbit: [CI03 C](ch03-01c-uniform-completeness.md) |
+| CI03.15 | Evaluasi kontinuitas, teorema global, supremum dan kontrol seragam | asesmen | R4 Ch6–8 hlm. 115–146; R7 VI §§4–6 hlm. 310–321 | Terbit: [CI03 D](ch03-01d-mastery.md) |
 
 ### CI04 — Turunan dari definisi
 
