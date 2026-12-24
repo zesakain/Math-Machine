@@ -6740,5 +6740,279 @@
       }
     ],
     "audit": "R8 Bab 1 §§1–2 hlm. 1–12 (PDF 13–24), kelanjutan refleksi eksperimen awal hlm. 13, Introduction ix–xii (PDF 9–12) dibaca ulang; visual 6–7,9–12. Audit silang Bab 5.1 dan 5.1 B mencakup LIN, PAR 1–3 dan konvensi inklusif, garis/ruas/sinar, kesamaan objek dan ukuran, kollinear/segitiga/sama kaki/sama sisi, DIST 1–2 dan SEG serta ketaksamaan/titik tengah/cakram/lingkaran, notasi sumber dan padanan, ray equality dan gabungan dua sinar sesama pangkal, paralel ruas berdasar penyangga, parameterisasi ruas dan keunikan jarak, semua keluarga konstruksi/eksperimen (ketaksamaan ketat, sama sisi, sama kaki, tangensi, gagal), batas dua lingkaran, jangkauan cakram, batas jarak dari dua jarak, pecahan panjang dan semua keluarga latihan iff dan konvers. Konvensi aksiomatis, batas kecukupan ketaksamaan dan pemisahan fakta empiris/teorema dipertahankan; kecukupan analitik diselesaikan pada geometri koordinat. 5.1 B menambah 30 latihan,10 evaluasi dan 40 solusi plus10 kunci evaluasi 5.1 lama; 6 titik perpotongan SVG diuji persamaan lingkaran, seluruh perhitungan sederhana dan alasan ditinjau. SVG orisinal valid XML; R8 1.3 tetap terbuka."
+  },
+  "R8 1.3": {
+    "source_pages": "13–29 (hingga heading §1.4)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "1. Satu pasangan sinar dapat menentukan dua daerah"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "2. Notasi dan orientasi: dua konvensi yang harus dibedakan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "3. Derajat, ukuran, dan perbandingan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "4. Penjumlahan, sudut pelengkap, dan pembagi sudut"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "5. Panjang busur dan luas juring"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "6. Busur derajat: mengukur dan menggambar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "7. Dua konstruksi jangka"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "8. Laboratorium sudut bertolak belakang dan busur keliling"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "9. Latihan visual dan latihan hitung"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "13. Remediasi dan batas materi"
+      }
+    ],
+    "audit": "R8 §1.3 hlm. 13–29 (PDF 25–41 hingga heading §1.4), R1 Bab 5 §§1–2 hlm. 107–120 (PDF 123–136 hingga heading §3) dibaca penuh; visual R8 22–28, R1 113–115,117,119–120. Dua daerah sudut, busur, nama vertex/konvensi R8 dan CCW R1, nol/penuh/lurus/siku/lancip/tumpul/refleks, ukuran/komparasi/derajat, juring via rasio luas, syarat skala, luas cakram sebagai asumsi, busur proporsional, juring di antara dua sudut, cincin dan juring cincin, lintang/bujur/meridian dan proyeksi bola, protractor pengukuran/drawing sudut kecil/besar, penamaan multi-sinar/estimasi jenis, penjumlahan dengan interior disjoint, suplementer/komplementer/bisektor, konstruksi jangka salin/bagi sudut termasuk orientasi dan SSS ditunda, eksperimen vertikal/sudut keliling/bisektor pasangan linear dan argumen sederhana, konvers sudut nol. Audit silang R1 5.1 dengan 5.1 A–B mencakup DIST/SEG 1–2, LIN dan sifat paralel, satuan length/area dan ketiga aksioma perp sebagai preview. Semua keluarga latihan R8 dan R1 termuat, bukti SSS/lingkaran/skala menunggu bab yang sesuai sumber; tidak ditandai lebih awal. 91 latihan,25 evaluasi,116 pembahasan;60 cek eksak panjang/luas/latitud/sudut, konsep dan konstruksi ditinjau. Empat SVG orisinal divalidasi XML."
+  },
+  "R1 5.1": {
+    "source_pages": "107–110 (hingga §5.2)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "1. Mengapa geometri memerlukan objek yang tidak bisa kita gambar secara sempurna?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "2. Kamus pertama: apa sebenarnya geometri?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "3. Satu garis melalui dua titik"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "4. Garis, ruas dan sinar garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "5. Garis berpotongan, sejajar, dan berimpit"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "6. Segitiga: tiga titik belum tentu cukup"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "7. Jarak adalah bilangan, panjang, dan kesamaan objek"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "8. Ketaksamaan segitiga: membandingkan jalan lurus dan jalan memutar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "9. Lingkaran bukan cakram"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "10. Laboratorium pengamatan tanpa komputasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "11. Latihan berjenjang"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "13. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "14. Ringkasan dan jembatan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01-points-lines-distance.md",
+        "heading": "Referensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "1. Sinar: titik pangkal memegang peran khusus"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "2. Paralel untuk ruas dan sinar, bukan hanya garis"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "3. Ruas sebagai interval: jarak unik dari titik awal"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "4. Konstruksi segitiga dengan penggaris dan jangka"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "5. Aplikasi batas jarak dan iff"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "6. Latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "7. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "8. Kunci evaluasi Bab 5.1 (buka sesudah kerjakan)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "9. Evaluasi tambahan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-01b-distance-constructions.md",
+        "heading": "10. Pembahasan evaluasi tambahan (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "1. Satu pasangan sinar dapat menentukan dua daerah"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "2. Notasi dan orientasi: dua konvensi yang harus dibedakan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "3. Derajat, ukuran, dan perbandingan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "4. Penjumlahan, sudut pelengkap, dan pembagi sudut"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "5. Panjang busur dan luas juring"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "6. Busur derajat: mengukur dan menggambar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "7. Dua konstruksi jangka"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "8. Laboratorium sudut bertolak belakang dan busur keliling"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "9. Latihan visual dan latihan hitung"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "13. Remediasi dan batas materi"
+      }
+    ],
+    "audit": "R8 §1.3 hlm. 13–29 (PDF 25–41 hingga heading §1.4), R1 Bab 5 §§1–2 hlm. 107–120 (PDF 123–136 hingga heading §3) dibaca penuh; visual R8 22–28, R1 113–115,117,119–120. Dua daerah sudut, busur, nama vertex/konvensi R8 dan CCW R1, nol/penuh/lurus/siku/lancip/tumpul/refleks, ukuran/komparasi/derajat, juring via rasio luas, syarat skala, luas cakram sebagai asumsi, busur proporsional, juring di antara dua sudut, cincin dan juring cincin, lintang/bujur/meridian dan proyeksi bola, protractor pengukuran/drawing sudut kecil/besar, penamaan multi-sinar/estimasi jenis, penjumlahan dengan interior disjoint, suplementer/komplementer/bisektor, konstruksi jangka salin/bagi sudut termasuk orientasi dan SSS ditunda, eksperimen vertikal/sudut keliling/bisektor pasangan linear dan argumen sederhana, konvers sudut nol. Audit silang R1 5.1 dengan 5.1 A–B mencakup DIST/SEG 1–2, LIN dan sifat paralel, satuan length/area dan ketiga aksioma perp sebagai preview. Semua keluarga latihan R8 dan R1 termuat, bukti SSS/lingkaran/skala menunggu bab yang sesuai sumber; tidak ditandai lebih awal. 91 latihan,25 evaluasi,116 pembahasan;60 cek eksak panjang/luas/latitud/sudut, konsep dan konstruksi ditinjau. Empat SVG orisinal divalidasi XML."
+  },
+  "R1 5.2": {
+    "source_pages": "110–120 (hingga §5.3)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "1. Satu pasangan sinar dapat menentukan dua daerah"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "2. Notasi dan orientasi: dua konvensi yang harus dibedakan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "3. Derajat, ukuran, dan perbandingan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "4. Penjumlahan, sudut pelengkap, dan pembagi sudut"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "5. Panjang busur dan luas juring"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "6. Busur derajat: mengukur dan menggambar"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "7. Dua konstruksi jangka"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "8. Laboratorium sudut bertolak belakang dan busur keliling"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "9. Latihan visual dan latihan hitung"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "11. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "12. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch05-02a-angles.md",
+        "heading": "13. Remediasi dan batas materi"
+      }
+    ],
+    "audit": "R8 §1.3 hlm. 13–29 (PDF 25–41 hingga heading §1.4), R1 Bab 5 §§1–2 hlm. 107–120 (PDF 123–136 hingga heading §3) dibaca penuh; visual R8 22–28, R1 113–115,117,119–120. Dua daerah sudut, busur, nama vertex/konvensi R8 dan CCW R1, nol/penuh/lurus/siku/lancip/tumpul/refleks, ukuran/komparasi/derajat, juring via rasio luas, syarat skala, luas cakram sebagai asumsi, busur proporsional, juring di antara dua sudut, cincin dan juring cincin, lintang/bujur/meridian dan proyeksi bola, protractor pengukuran/drawing sudut kecil/besar, penamaan multi-sinar/estimasi jenis, penjumlahan dengan interior disjoint, suplementer/komplementer/bisektor, konstruksi jangka salin/bagi sudut termasuk orientasi dan SSS ditunda, eksperimen vertikal/sudut keliling/bisektor pasangan linear dan argumen sederhana, konvers sudut nol. Audit silang R1 5.1 dengan 5.1 A–B mencakup DIST/SEG 1–2, LIN dan sifat paralel, satuan length/area dan ketiga aksioma perp sebagai preview. Semua keluarga latihan R8 dan R1 termuat, bukti SSS/lingkaran/skala menunggu bab yang sesuai sumber; tidak ditandai lebih awal. 91 latihan,25 evaluasi,116 pembahasan;60 cek eksak panjang/luas/latitud/sudut, konsep dan konstruksi ditinjau. Empat SVG orisinal divalidasi XML."
   }
 }
