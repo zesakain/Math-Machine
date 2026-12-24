@@ -2122,5 +2122,71 @@
       }
     ],
     "audit": "R2 §6.7 hlm. 378–383 dibaca utuh hingga heading §6.8 (PDF 386–391), jawaban relevan hlm. 406–407 dibaca tanpa menutup S6; hlm. 380–381, 383 dan 407 diperiksa visual. Ditutup setelah audit syarat pasangan jumlah/produk dari ekspansi, tanda lengkap, GCF konstan/bertanda/monomial, dua peubah dan pangkat tinggi, semua variasi soal termasuk sisa tanpa pasangan dan nonmonik, ketiga review (pengelompokan, selisih kuadrat/GCF, dan review 6.329 ternyata nonmonik meskipun rujukan §6.6; diselesaikan jembatan pemisahan tengah/pengelompokan). Bukti perlu/cukup, kelengkapan enumerasi, keunikan pasangan, kasus nol, akar ulang, pembuktian pasangan rasional harus integer pada monik integer, kelas real, penyelesaian kuadrat dan batas substitusi merupakan elaborasi orisinal. 112 latihan, 24 evaluasi, 136 pembahasan terpisah, 198 cek simbolik eksak dengan aritmetika koefisien/eksponen dan ekspansi SymPy, 594 substitusi eksak, 105 cek enumerasi terhadap pencarian menyeluruh dan 42 pemeriksaan manual formula; jawaban konseptual ditinjau."
+  },
+  "R2 6.8": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.8 hlm. 383–393 (PDF 391–401 sebelum §6.9; visual hlm. 384–385, 387, 389–390, 392–393); jawaban relevan hlm. 407–408 (visual 408)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "1. Pertanyaan baru: apa yang terjadi bila koefisien utama bukan 1?"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "2. Bahasa dan dasar bukti"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "3. Teorema tiga syarat dan persiapan GCF"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "4. Metode percobaan terarah: cari ujung, uji silang"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "5. Mengubah masalah menjadi satu pasangan: hubungan AC"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "6. Collect and discard: bukan membuang angka sembarangan"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "7. Batas kelas koefisien: kegagalan integer bukan kegagalan semua kelas"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "8. Banyak peubah, pangkat tinggi dan bentuk di luar pola"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "9. Empat konteks model: faktorkan trinomial tanpa menyamakan faktor dengan solusi"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "10. Lima review lintas materi"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "11. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "12. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "13. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "14. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-02e-nonmonic-trinomials.md",
+        "heading": "15. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §6.8 hlm. 383–393 dibaca utuh hingga heading §6.9 (PDF 391–401), jawaban relevan hlm. 407–408 dibaca tanpa menutup S6; visual hlm. 384–385, 387, 389–390, 392–393 dan 408. Ditutup setelah audit metode percobaan terarah, semua pasangan ujung dan penempatan silang, tanda/GCF awal, heuristik faktor tengah, collect–discard dengan pembagi tepat a, variasi mono/nonmonik, tinggi/multipeubah dan gagal, bentuk nonhomogen 6.380/6.382, empat konteks model (arus, persegi panjang, persegi sekonsentris, kotak tanpa tutup) pada tingkat faktorisasi dan seluruh lima review. Kekeliruan label koefisien 6.40 dan pengali 6.42 dikoreksi dari identitas, variabel celah sisi 6.371 dibedakan dari selisih panjang sisi. Bukti perlu/cukup AC, pengelompokan, primitivitas dan pembagian pengali, batas bentuk, kelas rasional/real, enumerasi lengkap dan model orisinal merupakan pendalaman. 107 latihan, 25 evaluasi, 132 pembahasan terpisah, 434 cek simbolik eksak, 1.302 substitusi, 208 pemeriksaan enumerasi dan 57 pemeriksaan rumus manual; soal konsep ditinjau terpisah."
   }
 }
