@@ -168660,6 +168660,3266 @@ Target 77/96 poin dan minimal 17/24 pada tiap kelompok. Jika belum bisa memilih 
 
 Kredit: R6 Zegarelli Ch11–12 hlm.243–282, R4 Spivak Ch23 hlm.471–498 dan R7 Courant–Robbins Supplement VIII §3 hlm.472–482. Semua soal dan solusi orisinal. Uji series hanya diterapkan dengan hipotesis, termasuk absolute/conditional dan finite product. Power series, Taylor representation dan heuristik PNT penuh tetap pada bab masing-masing.
 
+### Polinomial Taylor dan pengendalian galat
+
+Sebuah fungsi dapat sulit dihitung, walaupun turunannya memiliki pola sederhana. Polinomial jauh lebih mudah dievaluasi, dijumlahkan, dan diintegralkan. Kita akan membangun polinomial yang meniru perilaku fungsi di dekat sebuah titik, serta membuktikan seberapa besar kesalahannya.
+
+Poin penting: dalam bab ini kita berurusan dengan polinomial berhingga. Konvergensi deret pangkat tak hingga dan kesamaan deret dengan fungsi asal adalah dua persoalan terpisah.
+
+#### 1. Polinomial Taylor, keunikan, dan orde pendekatan
+
+##### Dari garis singgung ke polinomial
+
+Misalkan fungsi real $f$ terdiferensialkan di $a$. Kita sudah mengetahui pendekatan linear
+
+```math
+f(x)\approx f(a)+f'(a)(x-a).
+```
+
+Jika kita juga ingin meniru turunan kedua di $a$, bentuk polinomial kuadrat yang sesuai ialah
+
+```math
+P_2(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}2(x-a)^2.
+```
+
+Perhatikan faktor $1/2$. Bila kita mendiferensiasikan suku terakhir dua kali, faktor $2$ muncul dan membatalkan penyebut.
+
+Secara umum, jika turunan hingga orde $n$ di $a$ tersedia, definisikan
+
+```math
+P_{n,a}(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k.
+```
+
+Di sini $f^{(0)}=f$, dan $0!=1$. Polinomial ini berderajat paling tinggi $n$, bukan harus tepat $n$.
+
+Polinomial Taylor dinamai dari Brook Taylor. Kasus pusat $a=0$ sering disebut polinomial Maclaurin, menurut Colin Maclaurin.
+
+##### Bagaimana koefisien ditentukan?
+
+Misalkan $Q(x)=\sum_{k=0}^n c_k(x-a)^k$ dan kita menuntut $Q^{(j)}(a)=f^{(j)}(a)$ untuk setiap $j=0,\ldots,n$.
+
+Ketika kita mengambil turunan orde $j$ lalu substitusi $x=a$, suku dengan pangkat kurang dari $j$ hilang karena telah terdiferensiasi habis. Suku dengan pangkat lebih besar dari $j$ memiliki faktor $(x-a)$ yang masih tersisa dan bernilai nol.
+
+Hanya suku dengan pangkat tepat $j$ yang tersisa:
+
+```math
+Q^{(j)}(a)=j!c_j.
+```
+
+Maka $c_j=f^{(j)}(a)/j!$. Jadi ada tepat satu polinomial berderajat paling tinggi $n$ yang memenuhi persyaratan turunan tersebut.
+
+##### Arti pendekatan orde n
+
+Notasi
+
+```math
+g(x)=o((x-a)^n)\qquad(x\to a)
+```
+
+berarti $\lim_{x\to a}g(x)/(x-a)^n=0$. Simbol $o$ kecil dibaca *little-o*. Ia berarti galat menjadi kecil dibandingkan skala pangkat yang disebutkan.
+
+Untuk fungsi yang memiliki turunan hingga orde $n$ dalam lingkungan yang diperlukan, termasuk $f^{(n)}(a)$, berlaku pendekatan Taylor–Peano
+
+```math
+\boxed{f(x)=P_{n,a}(x)+o((x-a)^n).}
+```
+
+Tidak perlu asumsi turunan orde $n+1$ untuk pernyataan lokal ini.
+
+**Bukti induksi.** Untuk $n=0$, pernyataan adalah kontinuitas di $a$ (diasumsikan jika hanya membahas orde nol). Untuk $n=1$, pernyataan mengikuti definisi turunan.
+
+Andaikan pernyataan berlaku untuk orde $n-1$. Definisikan $g(x)=f(x)-P_{n,a}(x)$. Maka $g(a)=0$ dan, dengan identitas turunan polinomial Taylor,
+
+```math
+g'(x)=f'(x)-P_{n-1,a}^{\,f'}(x)=o((x-a)^{n-1}).
+```
+
+Untuk $x\ne a$ cukup dekat, teorema nilai rata-rata Cauchy pada $g$ dan $(x-a)^n$ memberi suatu $\xi$ di antara $a$ dan $x$:
+
+```math
+\frac{g(x)}{(x-a)^n}
+=\frac{g'(\xi)}{n(\xi-a)^{n-1}}.
+```
+
+Ruas kanan menuju nol karena $\xi\to a$ saat $x\to a$. Selesai.
+
+##### Keunikan berdasarkan orde kontak
+
+Bahkan tanpa menuntut persamaan turunan secara eksplisit, polinomial Taylor unik sebagai polinomial orde pendekatan.
+
+Andaikan dua polinomial $P,Q$ berderajat paling tinggi $n$ sama-sama memenuhi $f(x)-P(x)=o((x-a)^n)$ dan $f(x)-Q(x)=o((x-a)^n)$. Maka $P-Q=o((x-a)^n)$.
+
+Jika selisihnya tidak nol, ambil pangkat terendah $k\le n$ dengan koefisien bukan nol $c$. Berarti
+
+```math
+P(x)-Q(x)=(x-a)^k(c+o(1)).
+```
+
+Setelah dibagi $(x-a)^n$, hasil tidak mungkin menuju nol: jika $k=n$, limit $c\ne0$; jika $k\lt n$, besar hasil tak terbatas dekat $a$. Kontradiksi.
+
+Namun keberadaan pendekatan polinomial orde tinggi sendiri tidak otomatis membuktikan semua turunan tinggi ada. Contoh, definisikan $f(0)=0$ dan $f(x)=x^3\sin(1/x^2)$ untuk $x\ne0$. Karena $\lvert f(x)\rvert\le|x|^3$, berlaku $f(x)=o(x^2)$.
+
+Turunan pertama di nol ada dan bernilai nol. Untuk $x\ne0$,
+
+```math
+f'(x)=3x^2\sin(1/x^2)-2\cos(1/x^2).
+```
+
+Hasil bagi $(f'(x)-f'(0))/x$ tidak memiliki limit berhingga: misalnya pada $x_j=(2\pi j)^{-1/2}$, hasilnya $-2/x_j$. Maka $f''(0)$ tidak ada.
+
+Pendekatan orde dua dengan polinomial nol tetap ada. Ini menunjukkan arah implikasi yang tidak boleh dibalik.
+
+##### Contoh polinomial nonnol pusat
+
+Untuk $f(x)=\ln x$ dengan pusat $a=2$, turunan pertama, kedua, dan ketiga di 2 masing-masing $1/2,-1/4,1/4$. Jadi
+
+```math
+P_{3,2}(x)=\ln2+\frac{x-2}{2}-\frac{(x-2)^2}{8}
++\frac{(x-2)^3}{24}.
+```
+
+Pusat harus berada dalam domain fungsi; polinomial Taylor $\ln x$ tidak dapat didefinisikan dengan turunan di $a=0$ karena fungsi asal tidak terdefinisi di sana.
+
+#### 2. Turunan tingkat tinggi dan uji ekstrem lokal
+
+##### Turunan pertama yang tidak nol
+
+Andaikan $f^{(j)}(a)=0$ untuk setiap $1\le j\lt m$, tetapi $f^{(m)}(a)\ne0$. Pendekatan Taylor–Peano memberi
+
+```math
+f(x)-f(a)=\frac{f^{(m)}(a)}{m!}(x-a)^m+o((x-a)^m).
+```
+
+Setelah membagi dengan $(x-a)^m$, limitnya adalah konstanta bukan nol. Karena itu, cukup dekat dengan $a$, tanda selisih fungsi ditentukan oleh tanda konstanta tersebut dan pangkat $(x-a)^m$.
+
+- Jika $m$ genap dan turunannya positif, terdapat minimum lokal ketat.
+- Jika $m$ genap dan turunannya negatif, terdapat maksimum lokal ketat.
+- Jika $m$ ganjil, tanda selisih berbeda pada dua sisi; bukan ekstrem lokal.
+
+Contoh $f(x)=5+x^4-x^5$ pada nol. Turunan pertama sampai ketiga nol; turunan keempat $24\gt 0$. Minimum lokal ketat, walaupun uji turunan kedua tidak dapat memutuskan.
+
+Kata *ekstremum* berasal dari Latin *extremus*, paling ujung. Dalam kalkulus lokal, yang dimaksud tidak selalu nilai terbesar atau terkecil pada semua domain, melainkan pada suatu lingkungan titik.
+
+##### Ketika semua turunan nol
+
+Definisikan
+
+```math
+h(x)=\begin{cases}
+e^{-1/x^2},&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Untuk setiap bilangan bulat $k\ge0$, $|x|^{-k}e^{-1/x^2}\to0$ ketika $x\to0$. Alasannya: substitusi $t=1/x^2$ menghasilkan $t^{k/2}e^{-t}\to0$, karena eksponensial mengalahkan setiap pangkat tetap. Ini juga dapat dibuktikan dengan L'Hôpital berulang setelah membatasi oleh pangkat bulat.
+
+Setiap turunan $h$ pada $x\ne0$ berupa polinomial dalam $1/x$ dikali $e^{-1/x^2}$, melalui aturan hasil kali dan rantai. Dengan induksi, limit hasil bagi beda setiap turunan di nol tetap nol. Jadi $h$ mulus di seluruh real dan $h^{(k)}(0)=0$ untuk setiap $k$.
+
+Namun $h(x)\gt 0$ untuk semua $x\ne0$, sehingga nol minimum lokal ketat.
+
+Untuk $-h$, nol maksimum lokal ketat. Untuk $xh(x)$, nol bukan ekstrem karena tanda berbeda pada dua sisi. Ketiga fungsi memiliki semua koefisien Taylor di nol sama dengan nol.
+
+Ini membuktikan bahwa uji turunan tingkat tinggi tidak selalu memberikan keputusan. Bahkan jika semua turunan ada, fungsi tidak otomatis sama dengan jumlah tak hingga polinomial Taylor. Deret Taylor $h$ di nol adalah deret nol yang konvergen di mana-mana, tetapi berbeda dari $h$ di luar nol.
+
+##### Selisih simetris
+
+Penerapan lain pendekatan orde dua: jika $f''(a)$ ada dengan hipotesis Taylor–Peano setempat, jumlah ekspansi pada $a+h$ dan $a-h$ menghapus suku linear.
+
+```math
+\lim_{h\to0}\frac{f(a+h)+f(a-h)-2f(a)}{h^2}=f''(a).
+```
+
+Limit ini disebut turunan kedua simetris (atau turunan Schwarz kedua). Konversnya tidak umum. Untuk $f(x)=x|x|$, jumlah simetris di nol adalah nol, tetapi turunan kedua biasa tidak ada karena $f'(x)=2|x|$.
+
+Jika $a$ adalah maksimum lokal, limit simetris berhingga yang ada tidak dapat positif: kedua nilai fungsi di pembilang tidak melebihi $f(a)$ untuk $h$ kecil.
+
+Sifat ini bahkan memberi kriteria affine. Andaikan fungsi kontinu pada $[a,b]$, dan turunan simetris kedua nol di seluruh interior. Kurangi fungsi garis yang menghubungkan nilai kedua ujung, sehingga fungsi baru $g$ memiliki nilai nol di kedua ujung.
+
+Jika $g$ positif di suatu titik interior, pilih $\varepsilon\gt 0$ kecil sehingga $g(x)-\varepsilon(x-a)(b-x)$ masih positif di titik itu. Fungsi baru ini mencapai maksimum positif di interior, tetapi turunan simetris keduanya $2\varepsilon\gt 0$, kontradiksi. Terapkan argumen yang sama pada $-g$ untuk menyingkirkan kemungkinan nilai negatif. Maka $g=0$ dan fungsi awal affine.
+
+#### 3. Sisa Taylor dalam bentuk integral
+
+##### Mengukur galat secara eksak
+
+Definisikan sisa
+
+```math
+R_{n,a}(x)=f(x)-P_{n,a}(x).
+```
+
+Ini persamaan eksak, bukan taksiran. Galat pendekatan ialah $\lvert R_{n,a}(x)\rvert$.
+
+Misalkan $f$ memiliki turunan kontinu hingga orde $n+1$ pada interval tertutup antara $a$ dan $x$. Maka
+
+```math
+\boxed{
+R_{n,a}(x)=\frac1{n!}\int_a^x (x-t)^n f^{(n+1)}(t)\,dt.
+}
+```
+
+Jika $x\lt a$, integral memiliki orientasi terbalik; tanda dan pangkat $(x-t)$ harus dipertahankan.
+
+##### Bukti melalui integrasi parsial
+
+Untuk $n=0$, rumus adalah $f(x)-f(a)=\int_a^x f'(t)\,dt$, teorema dasar kalkulus.
+
+Untuk $n\ge1$, misalkan $I_n=\int_a^x (x-t)^n f^{(n+1)}(t)\,dt/n!$.
+
+Ambil dalam integrasi parsial $u=(x-t)^n/n!$ dan $dv=f^{(n+1)}(t)\,dt$. Maka
+
+```math
+I_n=-\frac{(x-a)^n}{n!}f^{(n)}(a)
++\frac1{(n-1)!}\int_a^x (x-t)^{n-1}f^{(n)}(t)\,dt.
+```
+
+Suku pada batas $t=x$ hilang karena $n\ge1$. Suku integral terakhir sama dengan $I_{n-1}$. Dengan mengulang hingga $I_0=f(x)-f(a)$, kita memperoleh $f(x)-P_{n,a}(x)$. Identitas orientasi integral juga berlaku ketika $x\lt a$.
+
+##### Bentuk tanpa kebingungan tanda
+
+Substitusi $t=a+u(x-a)$ memberi
+
+```math
+R_{n,a}(x)=\frac{(x-a)^{n+1}}{n!}
+\int_0^1(1-u)^n f^{(n+1)}(a+u(x-a))\,du.
+```
+
+Dengan demikian, tanda $x-a$ berada seluruhnya di faktor pangkat di luar integral. Ini berguna saat memperkirakan galat pada nilai negatif.
+
+Jika $\lvert f^{(n+1)}(t)\rvert\le M$ di antara $a$ dan $x$, maka
+
+```math
+\lvert R_{n,a}(x)\rvert\le
+\frac{M|x-a|^{n+1}}{(n+1)!}.
+```
+
+Batas ini belum menentukan tanda jika turunan dapat positif dan negatif.
+
+##### Contoh: fungsi polinomial
+
+Untuk $f(x)=x^4$, pusat $a=0$, orde $n=2$, polinomial Taylor nol. Turunan ketiga $24t$.
+
+```math
+R_{2,0}(x)=12\int_0^x (x-t)^2t\,dt=x^4.
+```
+
+Untuk $x\lt 0$, integran $t(x-t)^2$ negatif di antara $x$ dan nol, tetapi orientasi integral $0$ ke $x$ negatif. Hasil tetap $x^4\ge0$.
+
+#### 4. Sisa Lagrange dan Cauchy melalui teorema nilai rata-rata
+
+Bentuk integral memerlukan kontinuitas turunan orde $n+1$ agar integral biasa jelas. Bentuk sisa berikut memerlukan kondisi lebih lemah: $f$ memiliki turunan hingga orde $n$ kontinu pada interval tertutup antara $a$ dan $x$, dan turunan orde $n+1$ ada pada interior. Kita tidak menuntut kontinuitas turunan terakhir.
+
+Tetapkan $x\ne a$. Definisikan fungsi dengan pusat yang berubah, sedangkan titik evaluasi $x$ tetap:
+
+```math
+S(t)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(t)}{k!}(x-t)^k.
+```
+
+Maka $S(a)=R_{n,a}(x)$ dan $S(x)=0$.
+
+Diferensiasi jumlah berhingga: setiap turunan yang muncul dari $f^{(k)}(t)$ dibatalkan oleh turunan faktor pangkat pada suku indeks $k+1$. Hanya suku terakhir tersisa:
+
+```math
+S'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n.
+```
+
+##### Bentuk Lagrange
+
+Ambil $H(t)=(x-t)^{n+1}$. Turunannya $-(n+1)(x-t)^n$ tidak nol pada interior antara $a$ dan $x$.
+
+Teorema nilai rata-rata Cauchy memberi suatu $\xi$ di antara $a$ dan $x$ sehingga
+
+```math
+\frac{S(x)-S(a)}{H(x)-H(a)}
+=\frac{S'(\xi)}{H'(\xi)}.
+```
+
+Ruas kiri $R_{n,a}(x)/(x-a)^{n+1}$, ruas kanan $f^{(n+1)}(\xi)/(n+1)!$. Jadi
+
+```math
+\boxed{R_{n,a}(x)=
+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}.}
+```
+
+Sisa Lagrange dinamai dari Joseph-Louis Lagrange. Nilai $\xi$ dijamin ada, tetapi kita tidak dapat memilih sembarang nilai dalam interval dan mengklaim kesamaan.
+
+##### Bentuk Cauchy
+
+Gunakan teorema nilai rata-rata biasa langsung pada $S$. Untuk suatu $\eta$ yang berada di antara $a$ dan $x$,
+
+```math
+S(x)-S(a)=S'(\eta)(x-a).
+```
+
+Maka
+
+```math
+\boxed{
+R_{n,a}(x)=
+\frac{f^{(n+1)}(\eta)}{n!}(x-\eta)^n(x-a).
+}
+```
+
+Kedua bentuk sah pada interval terbalik. Titik $\eta$ tidak harus sama dengan $\xi$ pada sisa Lagrange.
+
+Bentuk Cauchy berguna bila turunan orde tinggi bergantung kuat pada lokasi titik sisa. Faktor $(x-\eta)^n$ memungkinkan hubungan antara posisi dan besar turunan diperhitungkan, alih-alih mengambil batas global yang terlalu kasar.
+
+##### Contoh tanda
+
+Ambil $f(x)=e^x$, pusat nol, $n=2$, $x\lt 0$. Bentuk Lagrange memberi $R_2(x)=e^\xi x^3/6$ untuk $\xi$ di antara $x$ dan nol. Karena $e^\xi\gt 0$ dan $x^3\lt 0$, polinomial kuadrat $1+x+x^2/2$ melebihi $e^x$ untuk $x\lt 0$.
+
+Ketika $x\gt 0$, sisa positif, sehingga polinomial berada di bawah fungsi.
+
+#### 5. Batas eksplisit untuk fungsi dasar dan pemilihan derajat
+
+##### Eksponensial
+
+Karena semua turunan $e^x$ sama dengan $e^x$, polinomial Maclaurin
+
+```math
+P_n(x)=\sum_{k=0}^n\frac{x^k}{k!}.
+```
+
+Pada $|x|\le r$, sisa Lagrange dibatasi oleh $e^r r^{n+1}/(n+1)!$. Untuk $x\le0$, batas yang lebih tajam memakai $e^\xi\le1$:
+
+```math
+|R_n(x)|\le\frac{|x|^{n+1}}{(n+1)!}.
+```
+
+Contoh untuk $x=-1/2$, gunakan orde $4$:
+
+```math
+P_4(-1/2)=\frac{233}{384},\qquad
+|R_4(-1/2)|\le\frac1{3840}.
+```
+
+Sisa negatif, jadi nilai fungsi berada antara $233/384-1/3840$ dan $233/384$.
+
+Untuk setiap $r$ tetap, batas $e^r r^{n+1}/(n+1)!$ menuju nol saat $n\to\infty$: rasio terhadap batas sebelumnya adalah $r/(n+1)$ dan akhirnya kurang dari $1/2$. Jadi di sini kita benar-benar dapat menjamin polinomial dengan derajat cukup tinggi mendekati fungsi pada interval tersebut.
+
+##### Sinus dan kosinus
+
+Dengan radian, turunan sinus dan kosinus berulang dalam siklus empat. Pada pusat nol,
+
+```math
+P_{2m+1}^{\sin}(x)=\sum_{k=0}^m\frac{(-1)^k x^{2k+1}}{(2k+1)!},
+\qquad
+P_{2m}^{\cos}(x)=\sum_{k=0}^m\frac{(-1)^k x^{2k}}{(2k)!}.
+```
+
+Karena koefisien berikutnya nol, polinomial sinus orde $2m+2$ sama dengan orde $2m+1$; polinomial kosinus orde $2m+1$ sama dengan orde $2m$.
+
+Gunakan orde yang lebih tinggi tersebut untuk mendapatkan batas tajam:
+
+```math
+|R_{2m+1}^{\sin}(x)|\le\frac{|x|^{2m+3}}{(2m+3)!},\qquad
+|R_{2m}^{\cos}(x)|\le\frac{|x|^{2m+2}}{(2m+2)!}.
+```
+
+Batas ini berlaku untuk seluruh real, karena setiap turunan sinus atau kosinus memiliki besar paling banyak satu.
+
+Contoh: pendekatan $\cos(1/2)$ dengan $1-x^2/2+x^4/24$ memberi $337/384$. Galat tidak melebihi $(1/2)^6/6!=1/46080$. Karena ini sisa orde lima dengan turunan keenam $-\cos\xi\lt 0$ pada interval $[0,1/2]$, pendekatan berada di atas nilai sebenarnya.
+
+##### Logaritma
+
+Untuk $f(x)=\ln(1+x)$, domain $x\gt -1$, dan untuk $k\ge1$,
+
+```math
+f^{(k)}(x)=\frac{(-1)^{k-1}(k-1)!}{(1+x)^k}.
+```
+
+Maka polinomial orde $n$ pada nol adalah
+
+```math
+P_n(x)=\sum_{k=1}^n\frac{(-1)^{k-1}x^k}{k}.
+```
+
+Untuk $0\le x\le1$, sisa Lagrange memenuhi $|R_n(x)|\le x^{n+1}/(n+1)$, dengan tanda $(-1)^n$ ketika $x\gt 0$.
+
+Untuk $-1\lt x\lt 0$, batas Lagrange yang sah adalah
+
+```math
+|R_n(x)|\le
+\frac{|x|^{n+1}}{(n+1)(1+x)^{n+1}}.
+```
+
+Ia dapat menjadi terlalu besar ketika $x$ mendekati $-1$.
+
+Batas yang lebih berguna berasal dari identitas geometri hingga
+
+```math
+\frac1{1+t}=\sum_{k=0}^{n-1}(-t)^k+\frac{(-t)^n}{1+t}.
+```
+
+Integrasikan dari $0$ ke $x$, sehingga $R_n(x)=\int_0^x(-t)^n/(1+t)\,dt$. Jika $-1\lt x\lt 0$, ambil $q=|x|$ dan ubah $t=-u$:
+
+```math
+R_n(x)=-\int_0^q\frac{u^n}{1-u}\,du,\qquad
+|R_n(x)|\le\frac{q^{n+1}}{(n+1)(1-q)}.
+```
+
+Ini menunjukkan semua sisa pada sisi negatif bernilai negatif dan batas menuju nol untuk setiap $q\lt 1$ tetap.
+
+##### Arctangent
+
+Daripada mendiferensiasikan $\arctan x$ berulang, gunakan penguraian geometri pada turunannya:
+
+```math
+\frac1{1+t^2}=\sum_{k=0}^m(-1)^k t^{2k}
++\frac{(-1)^{m+1}t^{2m+2}}{1+t^2}.
+```
+
+Integralkan pada interval berhingga:
+
+```math
+\arctan x=\sum_{k=0}^m\frac{(-1)^kx^{2k+1}}{2k+1}
++(-1)^{m+1}\int_0^x\frac{t^{2m+2}}{1+t^2}\,dt.
+```
+
+Integral sisa memiliki besar tidak melebihi $|x|^{2m+3}/(2m+3)$. Untuk $|x|\le1$, batas menuju nol saat $m\to\infty$; bila $|x|\gt 1$, batas ini tidak memberikan jaminan mendekati nol.
+
+Jika $x\gt 0$, tanda sisa $(-1)^{m+1}$. Jika $x\lt 0$, orientasi integral membalik tanda.
+
+##### Derajat dan toleransi
+
+Toleransi berasal dari Latin *tolerare*, menahan atau membiarkan. Dalam pendekatan numerik, toleransi $\varepsilon\gt 0$ menyatakan batas galat yang dapat diterima.
+
+Contoh: kita ingin memperkirakan $\sin(1/2)$ dengan galat kurang dari $10^{-5}$.
+
+Polinomial orde tiga memiliki batas $(1/2)^5/5!=1/3840$, lebih besar dari toleransi. Itu tidak membuktikan galat aktual melebihi toleransi; hanya berarti batas kita belum menjaminnya.
+
+Polinomial orde lima memiliki batas $(1/2)^7/7!=1/645120\lt 10^{-5}$. Maka
+
+```math
+\sin(1/2)\approx\frac12-\frac1{48}+\frac1{3840}
+=\frac{1841}{3840}.
+```
+
+Perkiraan ini disertai jaminan matematis; tidak sekadar membandingkan beberapa angka desimal.
+
+##### Aproksimasi integral dan kontrol turunan
+
+Jika $|f(x)-P_n(x)|\le\delta$ pada $[a,b]$, integrasi menjaga batas
+
+```math
+\left|\int_a^b f(x)\,dx-\int_a^b P_n(x)\,dx\right|
+\le(b-a)\delta.
+```
+
+Batas lebih tajam diperoleh dengan mengintegralkan batas galat yang bergantung pada $x$. Contoh:
+
+```math
+\left|\int_0^{1/2}e^{-x^2}\,dx-
+\int_0^{1/2}(1-x^2+x^4/2)\,dx\right|
+\le\int_0^{1/2}\frac{x^6}{6}dx=\frac1{5376}.
+```
+
+Substitusi argumen $u=-x^2$ pada batas eksponensial membuat pembuktian ini sah walaupun primitif fungsi tidak elementer.
+
+Taylor juga mengontrol turunan dari besaran fungsi. Misalkan $|f(x)|\le M_0$ dan $|f''(x)|\le M_2$ pada setengah garis $x\gt 0$. Taylor orde satu dari $x$ ke $x+h$, $h\gt 0$, memberi
+
+```math
+|f'(x)|\le\frac{2M_0}{h}+\frac{M_2h}{2}.
+```
+
+Jika kedua konstanta positif, pilih $h=2\sqrt{M_0/M_2}$ untuk memperoleh $|f'(x)|\le2\sqrt{M_0M_2}$. Bila salah satu nol, simpulan batas nol mengikuti langsung dari fungsi nol atau affine yang terbatas.
+
+Jika $f(x)\to0$ dan $f''$ terbatas, gunakan fakta bahwa $M_0$ pada ekor dapat dibuat arbitrer kecil dan ulangi estimasi tersebut pada ekor. Jadi $f'(x)\to0$. Jika $f$ dan $f''$ memiliki limit berhingga, argumen yang sama setelah mengurangi limit $f$ memberi $f'\to0$; limit $f''$ harus nol, sebab limit positif atau negatif bukan nol akan memaksa $f'$ tumbuh tanpa batas melalui teorema nilai rata-rata.
+
+Secara epistemologis, fakta bahwa polinomial Taylor cocok untuk suatu fungsi pada satu interval tidak memberikan hak untuk mengklaim cocok bagi semua fungsi. Bukti galat harus menyertakan pusat, interval, derajat, dan kondisi fungsi yang dipakai. Polinomial Taylor yang semakin tinggi tidak otomatis memperbaiki pendekatan pada sembarang titik.
+
+#### Latihan bertahap
+
+Gunakan radian untuk fungsi trigonometri. Untuk soal galat, tuliskan batas yang sah, bukan sekadar nilai galat perkiraan dari kalkulator.
+
+
+1. Tentukan polinomial Taylor orde dua $f(x)=x^3$ di $a=1$.
+2. Tentukan polinomial Taylor orde tiga $f(x)=x^4$ di $a=2$.
+3. Tentukan $P_{2,0}(x)$ untuk $e^{2x}$.
+4. Tentukan $P_{3,0}(x)$ untuk $\ln(1+2x)$.
+5. Tentukan $P_{3,\pi/2}(x)$ untuk $\sin x$.
+6. Tentukan $P_{4,0}(x)$ untuk $\cos x$.
+7. Tentukan $P_{2,4}(x)$ untuk $\sqrt x$.
+8. Jelaskan mengapa $P_{2,0}(x)$ untuk $f(x)=x^3$ berderajat kurang dari dua.
+9. Buktikan bahwa polinomial $c_0+c_1(x-a)+c_2(x-a)^2$ dengan turunan yang sama hingga orde dua mempunyai koefisien unik.
+10. Tentukan apakah $x^5=o(x^4)$ saat $x\to0$.
+11. Tentukan apakah $x^3=o(x^4)$ saat $x\to0$.
+12. Untuk $f(x)=x^3\cos(1/x^2)$ saat $x\ne0$ dan $f(0)=0$, tunjukkan $f=o(x^2)$. Apakah kesimpulan itu sendiri membuktikan $f''(0)$ ada?
+13. Klasifikasikan ekstrem lokal $f(x)=2+x^6$ di nol melalui turunan pertama bukan nol.
+14. Klasifikasikan $f(x)=2-x^8$ di nol.
+15. Klasifikasikan $f(x)=2+x^5$ di nol.
+16. Klasifikasikan $f(x)=3+x^4+5x^5$ di nol.
+17. Jelaskan mengapa $h(x)=e^{-1/x^2}$ untuk $x\ne0$, $h(0)=0$, tidak identik nol walaupun semua turunan di nol adalah nol.
+18. Tentukan sifat ekstrem lokal nol untuk $-h$ dan $xh$.
+19. Hitung turunan simetris kedua $f(x)=x|x|$ di nol.
+20. Hitung turunan simetris kedua $f(x)=2x^2+3x$ di $x=1$.
+21. Untuk maksimum lokal, jelaskan mengapa turunan simetris kedua berhingga yang ada tidak dapat positif.
+22. Hitung sisa integral untuk $f(x)=x^3,n=1,a=0$.
+23. Hitung sisa integral untuk $f(x)=x^3,n=2,a=1$ tanpa ekspansi polinomial penuh.
+24. Tentukan tanda $R_{1,0}(x)$ untuk $e^x$ pada $x\lt 0$ dari bentuk integral yang menggunakan $u$.
+25. Tentukan batas sisa orde satu $\sqrt x$ di pusat $a=4$ pada $x=5$.
+26. Tentukan batas sisa orde satu fungsi yang memenuhi $|f''(t)|\le6$ pada interval antara $a=3$ dan $x=2$.
+27. Untuk $f(x)=x^2$, $a=0,n=1$, periksa bahwa sisa Lagrange benar untuk sembarang $\xi$ dalam interval (kasus khusus karena turunan kedua konstan).
+28. Untuk $f(x)=x^3$, $a=0,n=1,x=2$, cari nilai $\xi$ yang memenuhi sisa Lagrange.
+29. Pada soal 28, tentukan nilai $\eta$ yang memenuhi sisa Cauchy.
+30. Jika $f^{(n+1)}\gt 0$ pada interval dan $x\lt a$, tentukan tanda sisa Lagrange untuk $n$ genap dan $n$ ganjil.
+31. Perkirakan $e^{-1}$ dengan $P_4$ dan beri batas galat.
+32. Perkirakan $e^{-1/2}$ dengan $P_3$ dan beri batas galat.
+33. Jika $|x|\le1$ dan $e\lt 3$, tentukan orde yang menjamin galat polinomial eksponensial kurang dari $0.001$.
+34. Tentukan batas galat untuk $\sin(1)$ dengan $x-x^3/6+x^5/120$.
+35. Tentukan batas galat untuk $\cos(-1/2)$ dengan $1-x^2/2$.
+36. Perkirakan $\cos(1/3)$ menggunakan polinomial orde empat dan nyatakan interval jaminannya.
+37. Cari derajat ganjil yang menjamin galat pendekatan $\sin(1)$ kurang dari $10^{-6}$.
+38. Tentukan $P_3(x)$ untuk $\ln(1+x)$ dan evaluasi di $x=1/2$.
+39. Nyatakan tanda sisa soal 38 dan batas absolutnya.
+40. Perkirakan $\ln(3/4)$ dengan polinomial orde tiga $\ln(1+x)$ dan beri batas galat menggunakan bentuk integral.
+41. Tentukan batas galat $\ln(1/2)$ melalui polinomial orde lima.
+42. Gunakan bentuk geometri hingga untuk turunan $\arctan x$ dan tuliskan sisa setelah $x-x^3/3$.
+43. Perkirakan $\arctan(1/2)$ dengan $x-x^3/3+x^5/5$ dan beri batas galat.
+44. Tentukan tanda sisa soal 43 ketika argumen $x$ diganti menjadi $-1/2$.
+45. Mengapa batas sisa arctangent $|x|^{2m+3}/(2m+3)$ tidak menjamin derajat tinggi membantu untuk $x=2$?
+46. Gunakan fungsi $e^{-x^2}$ dan $1-x^2$ untuk menghampiri integral pada $[0,1/2]$. Beri batas galat.
+47. Tentukan batas galat integral $\int_0^1\cos x\,dx$ bila fungsi diganti $1-x^2/2$.
+48. Bila $|f''|\le2$ dan $|f|\le8$ pada $x\gt 0$, gunakan estimasi Taylor untuk batas $|f'|$.
+49. Buktikan jika $f''\gt 0$ pada interval, grafik fungsi berada di atas garis singgung pada setiap titik lain di interval.
+50. Jelaskan mengapa mengetahui bahwa batas galat tertentu melebihi toleransi belum membuktikan pendekatan gagal.
+51. Berikan contoh fungsi mulus yang deret Taylornya di nol konvergen untuk seluruh $x$, tetapi bukan fungsi asal.
+52. Perkirakan $\sin(-1/2)$ dengan orde lima dan beri batas galat.
+53. Tentukan batas galat $e^{-0.2}$ melalui polinomial orde tiga.
+54. Misalkan $f(x)=\ln x$ pada $[1,2]$. Jelaskan pentingnya memilih pusat $a=1$ atau $a=2$ alih-alih nol.
+55. Jika $f'(a)=0$ dan $f''(a)$ tidak ada, tetapi turunan simetris kedua positif, apakah ini saja membuktikan minimum lokal ketat? Berikan alasan atau contoh.
+
+#### Pembahasan latihan
+
+1. Turunan di 1 adalah nilai $1$, turunan pertama $3$, dan kedua $6$. Maka $P_2=1+3(x-1)+3(x-1)^2$.
+2. $P_3=16+32(x-2)+24(x-2)^2+8(x-2)^3$.
+3. $1+2x+2x^2$.
+4. $2x-2x^2+8x^3/3$.
+5. Di $a=\pi/2$, nilai sinus $1$, turunan pertama dan ketiga nol, turunan kedua $-1$. Hasil $1-(x-\pi/2)^2/2$.
+6. $1-x^2/2+x^4/24$.
+7. $f(4)=2,f'(4)=1/4,f''(4)=-1/32$. Hasil $2+(x-4)/4-(x-4)^2/64$.
+8. Semua turunan hingga orde dua bernilai nol di nol, sehingga polinomial Taylor merupakan polinomial nol.
+9. Evaluasi fungsi di $a$ memberi $c_0=f(a)$, evaluasi turunan memberi $c_1=f'(a)$, dan evaluasi turunan kedua memberi $2c_2=f''(a)$. Semua ditentukan secara unik.
+10. Ya, karena $x^5/x^4=x\to0$.
+11. Tidak, hasil bagi $1/x$ tidak menuju nol.
+12. $|f(x)/x^2|\le|x|\to0$. Pendekatan orde dua tidak membuktikan adanya turunan kedua. Bahkan dalam contoh ini, $f'(x)=3x^2\cos(1/x^2)+2\sin(1/x^2)$ untuk $x\ne0$, dan $f'(0)=0$. Pada barisan $x_j=(\pi/2+2\pi j)^{-1/2}$, hasil bagi $f'(x_j)/x_j=2/x_j$ divergen.
+13. Turunan pertama tidak nol adalah turunan keenam, positif. Minimum lokal ketat.
+14. Orde delapan genap, turunan negatif. Maksimum lokal ketat.
+15. Orde lima ganjil, tanda selisih berbeda pada kedua sisi. Bukan ekstrem lokal.
+16. Turunan pertama tidak nol orde empat, bernilai $24\gt 0$. Minimum lokal ketat.
+17. Eksponensial positif untuk setiap $x\ne0$, sehingga fungsi bukan nol di luar pusat. Semua turunan nol karena eksponensial mengalahkan pangkat.
+18. $-h\lt 0$ di luar nol, sehingga maksimum ketat. $xh$ memiliki tanda bergantung sisi nol, sehingga bukan ekstrem.
+19. Selisih simetris $h|h|+(-h)|-h|=0$, sehingga limit nol.
+20. Selisih simetris langsung menghasilkan $4h^2$; limit $4$.
+21. Di maksimum lokal, kedua nilai fungsi pada $a\pm h$ tidak melebihi $f(a)$. Pembilang tidak positif dan penyebut $h^2\gt 0$.
+22. $f''(t)=6t$. Rumus memberi $\int_0^x6t(x-t)\,dt=x^3$.
+23. Turunan ketiga $6$. Maka $R=(6/2)\int_1^x(x-t)^2dt=(x-1)^3$.
+24. Dari bentuk yang dinormalisasi, $R_1(x)=x^2\int_0^1(1-u)e^{ux}du\gt 0$ untuk $x\ne0$.
+25. $f''(t)=-1/(4t^{3/2})$; pada $[4,5]$ besar maksimal $1/32$. Batas $1/64$.
+26. $|x-a|=1$, sehingga batas $6/2=3$.
+27. $P_1=0$, sisa $x^2$. Karena $f''(\xi)=2$, bentuk $2x^2/2=x^2$ untuk setiap $\xi$.
+28. Sisa aktual $8$. Bentuk Lagrange $6\xi(2)^2/2=12\xi$. Maka $\xi=2/3$.
+29. Bentuk Cauchy $6\eta(2-\eta)2=12\eta(2-\eta)=8$. Persamaan setara $\eta^2-2\eta+2/3=0$. Kedua akar $1\pm1/\sqrt3$ berada dalam $(0,2)$ dan masing-masing memenuhi identitas.
+30. Ketika $n$ genap, $n+1$ ganjil sehingga tanda negatif. Ketika $n$ ganjil, pangkat genap sehingga tanda positif.
+31. $P_4=1-1+1/2-1/6+1/24=3/8$, batas $1/120$. Karena sisa orde empat pada $x\lt 0$ negatif, nilai fungsi berada di antara $3/8-1/120$ dan $3/8$.
+32. $P_3=1-1/2+1/8-1/48=29/48$, batas $(1/2)^4/4!=1/384$. Sisa positif.
+33. Untuk $n=6$, batas $3/7!=1/1680\lt 0.001$. Jadi orde enam cukup. Ini adalah jaminan, bukan klaim bahwa orde enam selalu paling kecil untuk semua titik.
+34. Dengan memanfaatkan bahwa orde enam sama dengan orde lima, batas $1/7!=1/5040$.
+35. Orde tiga sama dengan orde dua, sehingga batas $(1/2)^4/4!=1/384$.
+36. $P_4=1-1/18+1/1944=1837/1944$. Galat maksimal $(1/3)^6/6!=1/524880$. Karena sisa negatif pada interval antara nol dan $1/3$, fungsi berada di $[1837/1944-1/524880,1837/1944]$.
+37. Orde tujuh memberi batas $1/9!\approx2.76\cdot10^{-6}$, belum memenuhi. Orde sembilan memberi $1/11!\lt 10^{-6}$, sehingga cukup.
+38. $P_3(x)=x-x^2/2+x^3/3$; pada $1/2$ hasil $5/12$.
+39. Sisa negatif karena $n=3$ dan argumen positif. Batas $(1/2)^4/4=1/64$.
+40. $x=-1/4$. $P_3=-1/4-1/32-1/192=-55/192$. Sisa negatif dengan batas $(1/4)^4/[4(3/4)]=1/768$.
+41. $x=-1/2$, $n=5$. Batas $(1/2)^6/[6(1/2)]=1/192$.
+42. $1/(1+t^2)=1-t^2+t^4/(1+t^2)$. Sisa $\int_0^x t^4/(1+t^2)\,dt$.
+43. $P=1/2-1/24+1/160=223/480$. Batas $(1/2)^7/7=1/896$. Sisa negatif.
+44. Suku sisa adalah $-\int_0^{-1/2}t^6/(1+t^2)\,dt$, positif karena orientasi terbalik.
+45. Untuk $x=2$, pembilang $2^{2m+3}$ tumbuh eksponensial dan penyebut linear. Batas tersebut tidak menuju nol; ia tidak menjamin galat kecil.
+46. Integral pendekatan $[x-x^3/3]_0^{1/2}=11/24$. Batas titik $x^4/2$, sehingga galat integral $\le\int_0^{1/2}x^4/2\,dx=1/320$.
+47. Batas titik $\lvert x\rvert^4/24$. Batas integral $\int_0^1x^4/24\,dx=1/120$.
+48. $M_0=8,M_2=2$ memberi batas $2\sqrt{8\cdot2}=8$.
+49. Taylor orde satu pada $a$ memberi $f(x)-f(a)-f'(a)(x-a)=f''(\xi)(x-a)^2/2\gt 0$ jika $x\ne a$, dengan turunan kedua ada di interval dan memenuhi kondisi teorema.
+50. Batas atas dapat terlalu longgar. Ia hanya menjamin hasil bila lebih kecil dari toleransi; jika lebih besar, galat aktual mungkin tetap kecil.
+51. Fungsi $h$ yang bernilai $e^{-1/x^2}$ di luar nol dan nol di pusat mempunyai semua koefisien nol, tetapi nilainya positif di luar pusat.
+52. Polinomial sinus ganjil: $-1841/3840$. Batas $1/645120$.
+53. $|R_3(-0.2)|\le(1/5)^4/4!=1/15000$.
+54. $\ln x$ terdefinisi dan halus di sekitar 1 dan 2, sehingga koefisiennya ada. Pusat nol tidak berada dalam domain, sehingga konstruksi Taylor di nol tidak berlaku.
+55. Tidak. Gunakan $f(x)=2x|x|+x^2$. Turunan pertama di nol adalah nol. Selisih simetris kedua bernilai $2$, namun untuk $x\lt 0$, $f(x)=-x^2\lt 0=f(0)$, dan untuk $x\gt 0$, $f(x)=3x^2\gt 0$. Turunan kedua biasa berbeda pada dua sisi, sehingga tidak ada ekstrem lokal.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Gunakan definisi dan pemberian batas yang eksplisit. Jangan menganggap keberadaan deret tak hingga sebagai prasyarat polinomial Taylor.
+
+1. Untuk $f(x)=x^5$ di pusat $a=1$, tentukan $P_{3,1}(x)$. Buktikan bahwa tidak ada polinomial lain berderajat paling tinggi tiga yang memiliki semua turunan hingga orde tiga sama di titik itu.
+2. Jika $P,Q$ keduanya polinomial berderajat paling tinggi dua dengan $f-P=o((x-a)^2)$ dan $f-Q=o((x-a)^2)$, buktikan $P=Q$.
+3. Tentukan ekstrem lokal $f(x)=7-2x^6+x^7$ di nol dengan pendekatan orde tinggi.
+4. Berikan contoh fungsi mulus dengan seluruh turunan nol di pusat namun tanpa ekstrem lokal di sana. Jelaskan.
+5. Turunkan rumus sisa integral melalui integrasi parsial dan jelaskan apa yang terjadi jika $x\lt a$.
+6. Turunkan sisa Lagrange melalui fungsi $S(t)=f(x)-\sum_{k=0}^n f^{(k)}(t)(x-t)^k/k!$ dan teorema nilai rata-rata Cauchy.
+7. Gunakan sisa Cauchy untuk $f(x)=x^3$, $a=0,n=2,x=1$ dan tentukan sebuah $\eta$ yang memenuhi identitas.
+8. Perkirakan $e^{-1/3}$ dengan polinomial orde tiga dan berikan batas galat serta tandanya.
+9. Perkirakan $\ln(2/3)$ melalui polinomial orde tiga $\ln(1+x)$ dan berikan batas galat menggunakan bentuk integral.
+10. Tentukan polinomial sinus dengan derajat yang menjamin aproksimasi $\sin(1/3)$ mempunyai galat kurang dari $10^{-6}$. Evaluasi polinomial tersebut secara eksak.
+
+#### Pembahasan evaluasi
+
+**1.** Koefisiennya dari turunan di satu: $1,5,10,10$. Jadi
+
+```math
+P_{3,1}(x)=1+5(x-1)+10(x-1)^2+10(x-1)^3.
+```
+
+Jika polinomial lain memiliki turunan yang sama sampai orde tiga, selisih keduanya memiliki nilai dan turunan hingga orde tiga nol di pusat. Menulis selisih sebagai jumlah pangkat $(x-1)^k$, setiap koefisien adalah turunannya yang bersesuaian dibagi $k!$, semuanya nol. Keunikan terbukti.
+
+**2.** Andaikan $P-Q$ bukan nol dan pangkat terendah dengan koefisien tak nol adalah $k\le2$. Selisih dibagi $(x-a)^2$ tidak dapat menuju nol karena berperilaku sebagai konstanta bukan nol jika $k=2$, atau besarnya divergen jika $k\lt 2$. Tetapi dari hipotesis selisih tersebut adalah $o((x-a)^2)$. Kontradiksi.
+
+**3.** $f(x)-7=x^6(-2+x)$. Turunan pertama yang tidak nol orde enam, dengan nilai $-2\cdot6!\lt 0$. Pangkat genap membuat $x^6\gt 0$ di luar nol, dan $-2+x\lt 0$ cukup dekat nol. Maka maksimum lokal ketat.
+
+**4.** Ambil $g(x)=xe^{-1/x^2}$ jika $x\ne0$, dan $g(0)=0$. Setiap turunan pada $x\ne0$ adalah perpaduan suku pangkat $x$ dan $1/x$ dikali eksponensial, sehingga dengan induksi hasil bagi beda di nol menuju nol. Semua turunan di nol nol. Namun tanda $g(x)$ sama dengan tanda $x$, jadi bukan maksimum maupun minimum lokal.
+
+**5.** Untuk $I_n=\int_a^x(x-t)^nf^{(n+1)}(t)\,dt/n!$, integrasi parsial memberi $I_n=I_{n-1}-(x-a)^n f^{(n)}(a)/n!$ untuk $n\ge1$. Karena $I_0=f(x)-f(a)$, induksi menghasilkan $I_n=f(x)-P_n(x)$. Ketika $x\lt a$, integral berorientasi terbalik dan rumus tetap sah; tidak boleh diganti dengan integral tak bertanda.
+
+**6.** Evaluasi batas: $S(a)=R_{n,a}(x)$, $S(x)=0$. Diferensiasi jumlah berhingga dan pembatalan suku berturutan memberi $S'(t)=-f^{(n+1)}(t)(x-t)^n/n!$. Ambil $H(t)=(x-t)^{n+1}$. Teorema nilai rata-rata Cauchy memberi
+
+```math
+\frac{R_{n,a}(x)}{(x-a)^{n+1}}=
+\frac{S'(\xi)}{H'(\xi)}=\frac{f^{(n+1)}(\xi)}{(n+1)!}.
+```
+
+Ini bentuk Lagrange, untuk suatu $\xi$ di interior antara pusat dan titik evaluasi.
+
+**7.** Sisa aktual $1$ karena polinomial orde dua nol. Bentuk Cauchy memberi $6(1-\eta)^2(1)/2=3(1-\eta)^2$. Samakan dengan satu. Karena $\eta\in(0,1)$, pilih $\eta=1-1/\sqrt3$.
+
+**8.** $P_3(-1/3)=1-1/3+1/18-1/162=58/81$. Batas sisa $\le(1/3)^4/4!=1/1944$. Tanda sisa positif karena turunan keempat eksponensial positif dan pangkat keempat positif.
+
+**9.** $x=-1/3$, sehingga $P_3=-1/3-1/18-1/81=-65/162$. Sisa negatif dan batas integral
+
+```math
+|R_3(-1/3)|\le
+\frac{(1/3)^4}{4(1-1/3)}=\frac1{216}.
+```
+
+Jadi nilai fungsi berada pada interval $[P_3-1/216,P_3]$.
+
+**10.** Orde tiga memberi batas $(1/3)^5/5!=1/29160$, belum cukup. Orde lima memberi batas $(1/3)^7/7!=1/11022480\lt 10^{-6}$. Evaluasi
+
+```math
+P_5(1/3)=\frac13-\frac1{162}+\frac1{29160}=\frac{9541}{29160}.
+```
+
+Batas sisa menjamin pendekatan ini dalam toleransi.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Ulangi soal 1–4 jika keunikan, orde kontak dan uji ekstrem belum dipahami. Ulangi soal 5–7 jika pusat $a$, titik evaluasi $x$, serta titik sisa $\xi$ masih tertukar. Soal 8–10 menuntut bukan hanya polinomial yang benar, tetapi juga sertifikat galat yang sah.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 20 hlm. 411–441: polinomial Taylor, pendekatan orde dan keunikan hlm. 411–420, remainder integral/Lagrange dan batas fungsi dasar hlm. 421–429, masalah tambahan mengenai sisa Cauchy, turunan simetris serta kendali turunan hlm. 430–441. R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 13 hlm. 283–304, terutama perbedaan polinomial hingga dan aproksimasi, serta batas sisa hlm. 300–304.
+
+Klaim bahwa setiap deret Taylor yang konvergen harus sama dengan fungsi asal (R6 hlm. 301) tidak berlaku secara umum; contoh penyangkal berupa fungsi datar di atas memperjelas syarat tambahan. Contoh dan latihan baru; pembuktian sisa Cauchy dan Lagrange memakai pusat bergerak sebagaimana gagasan R4. Deret binomial umum, radius konvergensi, operasi deret pangkat dan pemecahan persamaan diferensial melalui pendekatan polinomial akan dikembangkan pada bagian terkait, bukan dinyatakan selesai di sini.
+
+### 11.1 B. Menggunakan polinom Taylor dengan kendali galat
+
+Polinom Taylor bukan hanya daftar koefisien turunan. Kita dapat membangun polinom yang mendekati fungsi tertentu, melakukan operasi aljabar pada pendekatan tersebut, memperkirakan angka dan akar persamaan, serta menentukan kapan seluruh deret Taylor benar-benar mewakili fungsi.
+
+Bab ini sengaja memisahkan **polinom berhingga** dari **deret tak hingga**. Menghapus suku sisa tanpa alasan adalah salah satu kesalahan paling berbahaya dalam penggunaan Taylor.
+
+**Prasyarat:** polinom Taylor, formulasi sisa Peano/Lagrange dan integral dari bagian sebelumnya, deret geometrik berhingga, substitusi, kontinuitas, Teorema Nilai Rata-Rata, serta aturan turunan.
+
+**Rujukan:** R4, Michael Spivak, *Calculus*, Bab 20 hlm. 420–441, khususnya hlm. 420–430, soal 5–16,22–23,27–28; Bab 24 hlm. 499–525, khususnya hlm. 510–516 (batas antara polinom dengan representasi deret). R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 13 hlm. 291–304 (aproksimasi dan sisa Taylor). R7, Courant–Robbins, VIII Supplement §3 hlm. 472–482 (audit sumber tim, deret geometrik dan pendekatan deret). Contoh dan latihan disusun sendiri. Teori konvergensi seragam deret pangkat dan operasi suku demi suku berkembang tersendiri pada bab berikutnya.
+
+#### CII11.06 — Deret geometri berhingga, arctan dan logaritma
+
+##### Identitas, bukan dugaan atas deret
+
+Untuk setiap bilangan bulat $N\ge0$ dan $z\ne1$, identitas penjumlahan berhingga memberi
+
+```math
+\frac1{1-z}=\sum_{k=0}^{N}z^k+\frac{z^{N+1}}{1-z}.
+```
+
+Tidak ada syarat $|z|\lt 1$ untuk identitas berhingga. Syarat tersebut baru diperlukan jika suku sisa hendak dibuat nol ketika $N\to\infty$.
+
+Gunakan $z=-t^2$:
+
+```math
+\frac1{1+t^2}
+=\sum_{k=0}^{N}(-1)^k t^{2k}
++\frac{(-1)^{N+1}t^{2N+2}}{1+t^2}.
+```
+
+Karena ruas kanan jumlah berhingga ditambah satu fungsi sisa, seluruhnya dapat diintegralkan tanpa mempertukarkan limit dengan integral.
+
+##### Polinom arctan dan sisa eksak
+
+Turunan arctan principal adalah $1/(1+t^2)$ dan $\arctan0=0$. Integralkan identitas dari 0 ke $x$:
+
+```math
+\arctan x=
+\sum_{k=0}^{N}\frac{(-1)^k x^{2k+1}}{2k+1}
++R_N(x),
+\qquad
+R_N(x)=(-1)^{N+1}\int_0^x\frac{t^{2N+2}}{1+t^2}\,dt.
+```
+
+Karena $1+t^2\ge1$, untuk $x$ positif maupun negatif berlaku
+
+```math
+|R_N(x)|\le\frac{|x|^{2N+3}}{2N+3}.
+```
+
+Untuk $x\ge0$, tanda sisa sama dengan $(-1)^{N+1}$; pada $x\lt 0$, orientasi integral membalik tanda. Ketaksamaan ini cukup untuk membuktikan polinom tersebut adalah polinom Taylor hingga derajat $2N+1$ pada nol: sisanya $O(x^{2N+3})=o(x^{2N+1})$ dan koefisien unik dari bagian sebelumnya.
+
+Untuk $|x|\le1$, batas sisa menuju nol ketika $N\to\infty$. Dengan demikian representasi deret arctan sah pada seluruh $[-1,1]$.
+
+Jika $|x|\gt 1$, suku deret tidak menuju nol, karena $|x|^{2k+1}/(2k+1)$ membesar. Meski arctan didefinisikan pada seluruh real, deret Taylor pusat nol ini tidak mewakilinya di sana.
+
+##### Logaritma melalui identitas serupa
+
+Gunakan $z=-t$ sehingga
+
+```math
+\frac1{1+t}
+=\sum_{k=0}^{N}(-1)^k t^k+
+\frac{(-1)^{N+1}t^{N+1}}{1+t},
+\qquad t\gt -1.
+```
+
+Integralkan dari 0 ke $x\gt -1$:
+
+```math
+\ln(1+x)=
+\sum_{k=0}^{N}\frac{(-1)^k x^{k+1}}{k+1}
++(-1)^{N+1}\int_0^x\frac{t^{N+1}}{1+t}\,dt.
+```
+
+Untuk $x\ge0$, penyebut pada selang integrasi paling sedikit satu. Maka
+
+```math
+|R_N(x)|\le\frac{x^{N+2}}{N+2}.
+```
+
+Untuk $-1\lt x\lt 0$, penyebut paling sedikit $1+x\gt 0$:
+
+```math
+|R_N(x)|\le\frac{|x|^{N+2}}{(N+2)(1+x)}.
+```
+
+Jika $|x|\lt 1$, batas masing-masing menuju nol. Pada $x=1$, batas $1/(N+2)$ juga menuju nol. Pada $x=-1$, fungsi log tidak terdefinisi dan deret menjadi negatif harmonik. Jika $x\gt 1$, suku deret gagal menuju nol.
+
+Jadi representasi pusat nol untuk $\ln(1+x)$ berlaku pada $(-1,1]$.
+
+##### Rumus perkiraan manual
+
+Misalkan kita menginginkan $\ln(3/2)$ dengan galat paling banyak $10^{-3}$. Ambil $x=1/2$ dan $N=5$, sehingga polinom memiliki enam suku. Batas sisa
+
+```math
+\frac{(1/2)^7}{7}=\frac1{896}\lt 0.00112.
+```
+
+Ini belum menjamin target $0.001$. Naikkan ke $N=6$. Batas menjadi $1/(8\cdot2^8)=1/2048\lt 0.001$. Dengan demikian tujuh suku cukup.
+
+Jika memakai angka desimal, hitung galat pembulatan aritmetika secara terpisah. Batas analitis di atas hanya mengendalikan pemotongan polinom.
+
+##### Deret Leibniz untuk pi
+
+Gottfried Wilhelm Leibniz adalah salah satu tokoh sejarah kalkulus. Dengan $x=1$ pada formula arctan, $\arctan1=\pi/4$, maka
+
+```math
+\frac\pi4
+=1-\frac13+\frac15-\frac17+\cdots.
+```
+
+Jika berhenti pada indeks $N$ (jumlah $N+1$ suku), galat untuk $\pi$ tidak melebihi $4/(2N+3)$. Agar galat kurang dari $0.001$, batas sederhana ini memerlukan $2N+3\gt 4000$, sehingga $N\ge1999$ cukup untuk jaminan tersebut. Secara matematis sah, tetapi sangat tidak efisien untuk perhitungan manual.
+
+##### Mempercepat dengan identitas sudut
+
+Formula Machin menggunakan argumen kecil:
+
+```math
+\frac\pi4=4\arctan\frac15-\arctan\frac1{239}.
+```
+
+Buktikan: jika $\alpha=\arctan(1/5)$, maka $\tan(2\alpha)=5/12$ dan $\tan(4\alpha)=120/119$. Formula tangen selisih memberi
+
+```math
+\tan(4\alpha-\arctan(1/239))
+=\frac{120/119-1/239}{1+(120/119)(1/239)}=1.
+```
+
+Sudut tersebut berada di $(0,\pi/2)$: $\alpha\lt 1/5$ dari integral arctan, jadi $4\alpha\lt 4/5\lt \pi/2$; dan $\alpha\ge (1/5)/(1+1/25)=5/26\gt 1/239\gt \arctan(1/239)$, sehingga selisih positif. Pada cabang ini satu-satunya sudut dengan tangen satu adalah $\pi/4$.
+
+Ambil empat suku arctan $1/5$ dan satu suku arctan $1/239$. Perkiraan rasional
+
+```math
+P=16\left(\frac15-\frac1{3\cdot5^3}
++\frac1{5\cdot5^5}-\frac1{7\cdot5^7}\right)-\frac4{239}.
+```
+
+Galat absolut paling banyak
+
+```math
+\frac{16}{9\cdot5^9}+\frac4{3\cdot239^3}
+\lt 0.00000101.
+```
+
+Dengan pembagian panjang biasa, $3.14159167\lt P\lt 3.14159168$. Maka $\pi$ berada antara $3.14159066$ dan $3.14159269$, seluruh rentang membulat ke $3.14159$ pada lima angka di belakang koma. Perhatikan bahwa kita mengunci pembulatan melalui selang galat, bukan membandingkan dengan nilai $\pi$ yang dianggap sudah diketahui.
+
+#### CII11.07 — Operasi polinom Taylor dan sisa
+
+##### Truncation atau pemotongan
+
+*Truncation* berkaitan dengan Latin *truncare*, memotong. Di sini $[P]_n$ berarti membuang semua suku polinom $P(a+h)$ berpangkat lebih besar dari $n$ dalam variabel $h=x-a$.
+
+Polinom dipahami dalam variabel yang berpusat di titik aproksimasi. Jangan memotong pangkat $x$ mentah jika pusatnya bukan nol.
+
+Misalkan $f(a+h)=P(h)+O(h^{n+1})$ dan $g(a+h)=Q(h)+O(h^{n+1})$. Notasi $O(h^{n+1})$ berarti nilai absolut sisa dibatasi $C|h|^{n+1}$ dekat nol. Kita dapat juga memakai $o(h^n)$, yang berarti rasio sisa terhadap $h^n$ menuju nol. Polinom Taylor unik di antara polinom derajat paling tinggi $n$ yang mempunyai sisa $o(h^n)$.
+
+##### Jumlah dan produk
+
+Jika $P,Q$ keduanya derajat paling tinggi $n$, maka penjumlahan memberi
+
+```math
+T_n(f+g)=P+Q.
+```
+
+Untuk produk, kembangkan:
+
+```math
+fg=(P+R_f)(Q+R_g)
+=PQ+PR_g+QR_f+R_fR_g.
+```
+
+Polinom $P,Q$ terbatas dekat $h=0$. Sisa terakhir semuanya $O(h^{n+1})$ karena faktor polinom terbatas dan kedua sisa kecil. Bagian $PQ-[PQ]_n$ hanya memuat pangkat $\ge n+1$, juga $O(h^{n+1})$.
+
+Jadi
+
+```math
+T_n(fg)=[PQ]_n.
+```
+
+Dalam notasi koefisien, bila $P=\sum_{k=0}^n a_kh^k$, $Q=\sum_{k=0}^n b_kh^k$, koefisien produk orde $j$ ialah $\sum_{k=0}^j a_kb_{j-k}$. Ini perkalian **hingga** dari polinom, bukan izin menukar urutan dua penjumlahan tak hingga.
+
+Contoh:
+
+```math
+e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+O(x^4),
+\qquad
+\cos x=1-\frac{x^2}{2}+O(x^4).
+```
+
+Perkalian dan pemotongan orde tiga memberi
+
+```math
+e^x\cos x
+=1+x+0x^2-\frac{x^3}{3}+O(x^4).
+```
+
+Suku $x^2$ lenyap karena pembatalan koefisien. Karena itu mengetahui orde masing-masing sisa penting agar tidak salah mengambil limit saat pembilang utama saling membatalkan.
+
+##### Pusat yang dipilih
+
+Polinom $x^3-2x+1$ dinyatakan dalam $h=x-2$ menjadi
+
+```math
+(2+h)^3-2(2+h)+1=5+10h+6h^2+h^3.
+```
+
+Ini identitas eksak, karena polinom asli derajat tiga. Jika kita memiliki polinom pendekatan dengan sisa di sekitar $a$, menulis ulang polinom itu dalam $x-b$ **tidak otomatis** menjadi polinom Taylor fungsi di $b$. Kontrol sisanya mungkin hanya berlaku dekat $a$. Untuk mendapatkan jaminan di pusat baru, bangun sisa dari turunan sekitar $b$ atau buktikan ulang batas yang sesuai.
+
+Contoh, memperkirakan $\sqrt{4.2}$ lebih nyaman memakai pusat 4, karena akar dan turunannya sederhana di sana. Taylor orde dua:
+
+```math
+\sqrt{4+h}=2+\frac h4-\frac{h^2}{64}+R_2(h).
+```
+
+Untuk $h=0.2$, perkiraan $2.049375$. Turunan ketiga fungsi akar ialah $3/(8x^{5/2})$. Pada $[4,4.2]$, batasnya $3/(8\cdot4^{5/2})=3/256$. Lagrange memberi $|R_2|\le(3/256)(0.2)^3/6=1/64000$, sekitar $0.000015625$. Ini menjamin selang yang memuat nilai akar sesungguhnya.
+
+##### Komposisi dan pusat dalam
+
+Jika $g(a)=b$, tulis $g(a+h)=b+Q(h)+R_g(h)$ dengan $Q(0)=0$. Polinom Taylor luar harus berpusat di $b$, yaitu
+
+```math
+f(b+t)=P(t)+R_f(t).
+```
+
+Jika kedua sisa $O(h^{n+1})$ atau $O(t^{n+1})$ dalam variabel yang sesuai dan $g(a+h)-b=O(h)$, maka $R_f(g(a+h)-b)=O(h^{n+1})$.
+
+Selain itu $P(Q+R_g)-P(Q)=O(h^{n+1})$, dari identitas selisih pangkat $u^j-v^j=(u-v)\sum_{k=0}^{j-1}u^{j-1-k}v^k$ dan keterbatasan faktor-faktor dekat nol.
+
+Akibatnya,
+
+```math
+T_n(f\circ g)=[P(Q(h))]_n.
+```
+
+Dengan versi sisa $o(h^n)$, argumen sama; sisa tetap kecil pada orde yang diminta.
+
+Contoh $f(x)=\sin(x^3)$. Dari $\sin t=t-t^3/6+O(t^5)$,
+
+```math
+\sin(x^3)=x^3-\frac{x^9}{6}+O(x^{15}).
+```
+
+Jadi turunan di nol pada orde 3 bernilai $3!$, pada orde 9 bernilai $-9!/6$, dan koefisien seluruh pangkat lainnya yang tampak hingga orde 14 nol.
+
+Secara umum, untuk $g(x^m)$ dengan $m$ bilangan bulat positif, koefisien pangkat $mj$ sama dengan koefisien pangkat $j$ dari Taylor $g$ pada nol. Pernyataan ini hanya meliputi turunan yang benar-benar ada, dan dibuktikan dengan substitusi ke polinom Taylor hingga derajat yang diperlukan.
+
+##### Kebalikan fungsi nonnol
+
+Jika $f(a)=c\ne0$, tulis $f(a+h)=c(1-w(h))$ dengan $w(0)=0$. Karena $w(h)=O(h)$ untuk fungsi terdiferensialkan di pusat, identitas geometrik berhingga memberi
+
+```math
+\frac1{f(a+h)}
+=\frac1c\sum_{k=0}^{n}w(h)^k
++\frac{w(h)^{n+1}}{c(1-w(h))}.
+```
+
+Suku sisa $O(h^{n+1})$, sebab penyebut tetap dibatasi menjauhi nol dekat pusat. Ganti $w$ dengan polinom Taylornya dan potong hingga orde $n$ menggunakan aturan komposisi.
+
+Contoh:
+
+```math
+\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+O(x^6).
+```
+
+Pakai $w=x^2/2-x^4/24+O(x^6)$. Dari $1+w+w^2+\cdots$, suku hingga pangkat empat:
+
+```math
+\frac1{\cos x}
+=1+\frac{x^2}{2}+\frac{5x^4}{24}+O(x^6).
+```
+
+Kemudian
+
+```math
+\tan x=\sin x\,\frac1{\cos x}
+=x+\frac{x^3}{3}+\frac{2x^5}{15}+O(x^7).
+```
+
+Syarat $\cos0\ne0$ diperlukan. Jika penyebut nol di pusat, kita harus memisahkan faktor pangkat yang menyebabkan nol dan memeriksa apakah hasil bagi masih mempunyai perluasan.
+
+##### Turunan dan integral koefisien
+
+Dari definisi koefisien Taylor, jika $a_k=f^{(k)}(a)/k!$, maka koefisien orde $k$ pada $f'$ adalah $(k+1)a_{k+1}$, asalkan turunan yang diperlukan ada.
+
+Kita tidak membuktikan ini dengan menurunkan suku sisa $O(h^{n+1})$ secara bebas. Sebuah fungsi kecil dapat mempunyai turunan yang besar atau berosilasi. Rumus koefisien berasal dari turunan sesungguhnya di pusat.
+
+Untuk integral, jika $f(a+h)=P(h)+O(h^{n+1})$, integrasikan dari 0 ke $h$. Sisa integral dibatasi $C|h|^{n+2}/(n+2)$, sehingga
+
+```math
+\int_a^{a+h}f(t)dt
+=\sum_{k=0}^n\frac{a_k h^{k+1}}{k+1}+O(h^{n+2}).
+```
+
+Ini operasi pada jumlah **berhingga** dan satu sisa. Integrasi deret tak hingga suku demi suku dengan radius dan konvergensi seragam dibahas terpisah.
+
+##### Evaluasi limit
+
+Hitung
+
+```math
+L=\lim_{x\to0}\frac{e^x-1-x}{1-\cos x}.
+```
+
+Kedua ekspresi memiliki suku utama orde dua:
+
+```math
+e^x-1-x=\frac{x^2}{2}+O(x^3),
+\qquad
+1-\cos x=\frac{x^2}{2}+O(x^4).
+```
+
+Untuk $x\ne0$ cukup dekat nol, bagi pembilang dan penyebut dengan $x^2$. Penyebut menuju $1/2\ne0$, sehingga $L=1$. Tidak ada "mencoret nol" pada titik nol.
+
+Contoh pembatalan lebih halus:
+
+```math
+\sin x-x\cos x
+=\left(x-\frac{x^3}{6}\right)
+-\left(x-\frac{x^3}{2}\right)+O(x^5)
+=\frac{x^3}{3}+O(x^5).
+```
+
+Maka limit $(\sin x-x\cos x)/x^3$ ialah $1/3$. Jika kita hanya memakai polinom orde satu untuk sinus dan cosinus, hasil utama menghilang dan kita tidak cukup informasi.
+
+##### Integral fungsi yang diperluas kontinu
+
+Definisikan $f(x)=(e^x-1)/x$ bagi $x\ne0$, $f(0)=1$. Taylor eksponensial orde $n+1$ dan pembagian dengan $x$ memberi
+
+```math
+f(x)=\sum_{k=0}^n\frac{x^k}{(k+1)!}+R_n(x),
+\quad
+|R_n(x)|\le\frac{M|x|^{n+1}}{(n+2)!},
+```
+
+jika $e^t\le M$ pada selang antara nol dan $x$.
+
+Contoh pada $0\le x\le1/2$, pilih $n=3$ dan $M=2$ yang sah karena $e^{1/2}\lt 2$. Integral polinom memberi
+
+```math
+\int_0^{1/2} f(x)dx
+\approx\frac12+\frac1{16}+\frac1{144}+\frac1{1536}.
+```
+
+Galat absolut paling banyak
+
+```math
+\frac2{5!}\int_0^{1/2}x^4dx=\frac1{9600}.
+```
+
+Ini prosedur pendekatan integral dengan jaminan, bukan kemahiran menemukan antiturunan elementer.
+
+Demikian pula, untuk $s(x)=\sin x/x$ dengan nilai satu di nol, bagi Taylor sinus oleh $x$ pada $x\ne0$ dan periksa sisa. Kita dapat mengintegralkan polinom yang dihasilkan dengan kendali galat. Pembagian oleh nol tidak pernah dilakukan.
+
+#### CII11.08 — Memperkirakan akar dan turunan simetris
+
+##### Akar dari polinom pendekatan
+
+Misalkan kita ingin menyelesaikan $F(x)=0$. Mengganti $F$ dengan polinom Taylor $P$ dapat memberikan calon akar, tetapi akar $P$ tidak otomatis akar $F$.
+
+Jika ada akar sejati $\alpha$ pada interval yang memuat calon $r$, dan $|F'(x)|\ge m\gt 0$ di antara $\alpha$ dan $r$, Teorema Nilai Rata-Rata memberi
+
+```math
+|F(r)|=|F(r)-F(\alpha)|\ge m|r-\alpha|.
+```
+
+Maka $|r-\alpha|\le |F(r)|/m$. Jika $P(r)=0$ dan $|F(r)-P(r)|\le\eta$, dapat disimpulkan $|r-\alpha|\le\eta/m$.
+
+Hipotesis keberadaan akar harus diperiksa (misalnya IVT) dan tanda turunan harus sesuai dengan interval. Tanpa batas bawah turunan, residu kecil belum menjamin galat akar kecil; ambil $F(x)=x^{10}$ dekat nol sebagai contoh.
+
+##### Contoh akar kosinus
+
+Cari solusi $\cos x=x$ pada $[0,1]$. Fungsi $F(x)=\cos x-x$ kontinu, $F(0)=1\gt 0$, $F(1)\lt 0$. Turunan $F'=-\sin x-1\le-1$ pada selang ini, sehingga akar unik.
+
+Gunakan Taylor cosinus orde dua $1-x^2/2$. Polinom pendekatan memecahkan $1-r^2/2=r$, jadi $r=\sqrt3-1$ dalam $(0,1)$.
+
+Taylor orde tiga sama dengan orde dua (koefisien kubik nol), dan turunan keempat cosinus dibatasi satu. Maka $|F(r)|\le r^4/24$. Karena $|F'|\ge1$, diperoleh
+
+```math
+|\alpha-(\sqrt3-1)|\le\frac{(\sqrt3-1)^4}{24}.
+```
+
+Untuk bound numerik tanpa akar desimal rinci, gunakan $r\lt 3/4$. Galat $\lt (3/4)^4/24\lt 0.014$. Kita dapat melanjutkan dengan polinom orde empat atau isolasi akar menggunakan interval yang lebih kecil jika memerlukan ketelitian lebih.
+
+##### Turunan simetris orde dua
+
+R4 hlm. 438 soal 23 memperkenalkan limit Schwarz orde dua:
+
+```math
+D_s^2 f(a)=
+\lim_{h\to0}\frac{f(a+h)+f(a-h)-2f(a)}{h^2},
+```
+
+bila limit ada. Ini bukan definisi biasa dari $f''(a)$.
+
+Andaikan $f''(a)$ ada dalam pengertian biasa (dan $f$ terdiferensialkan pada lingkungan $a$). Dari sisa Peano orde dua,
+
+```math
+f(a\pm h)=f(a)\pm f'(a)h+\frac{f''(a)}2h^2+o(h^2).
+```
+
+Jumlahkan, kurangi $2f(a)$, lalu bagi $h^2$. Suku linear saling hapus; sisa menuju nol. Maka $D_s^2f(a)=f''(a)$.
+
+Kebalikannya tidak benar. Ambil $f(x)=x|x|$. Untuk $h\ne0$, $f(h)+f(-h)=0$, sehingga $D_s^2f(0)=0$. Fungsi $f'(x)=2|x|$ untuk semua real, tetapi turunan $f'$ di nol tidak ada karena kemiringan kiri dan kanan berbeda. Jadi $f''(0)$ tidak ada walaupun turunan kedua simetris ada.
+
+Lebih jauh, keberadaan pendekatan kuadrat dengan sisa $o(x^2)$ di satu titik tidak memaksa turunan kedua biasa tersedia. Ambil $g(x)=x^4\sin(1/x^2)$ bagi $x\ne0$, $g(0)=0$. Maka $g(x)=o(x^2)$ dan $g'(0)=0$. Untuk $x\ne0$,
+
+```math
+g'(x)=4x^3\sin(1/x^2)-2x\cos(1/x^2).
+```
+
+Selisih bagi untuk $g''(0)$ adalah $g'(h)/h=4h^2\sin(1/h^2)-2\cos(1/h^2)$, tidak memiliki limit. Ini menjelaskan mengapa keunikan polinom kontak tidak berarti setiap fungsi yang memiliki kontak kuadrat pasti dua kali terdiferensialkan.
+
+##### Ekstrem dan identitas Schwarz
+
+Jika $a$ adalah maksimum lokal $f$, maka $f(a+h)+f(a-h)-2f(a)\le0$ untuk $h$ kecil. Jika limit Schwarz ada, ia $\le0$. Untuk minimum lokal, limitnya $\ge0$.
+
+Hasil ini dapat digunakan untuk membuktikan karakterisasi fungsi linear tanpa mengasumsikan $f''$ biasa. Andaikan $f$ kontinu pada $[a,b]$, dan $D_s^2 f(x)=0$ untuk setiap titik interior. Kurangi garis yang menghubungkan $(a,f(a))$ dan $(b,f(b))$, sebut hasil $g$, sehingga $g(a)=g(b)=0$ dan $D_s^2g=0$.
+
+Jika ada $g(c)\gt 0$ di interior, pilih $\eta\gt 0$ cukup kecil agar $q(c)=g(c)-\eta(c-a)(b-c)\gt 0$. Karena $q$ kontinu dan kedua ujung nol, ia mencapai maksimum positif di interior. Namun $D_s^2q=2\eta\gt 0$ di sana, kontradiksi dengan tanda maksimum. Jika ada $g(c)\lt 0$, terapkan argumen kepada $-g$. Jadi $g=0$, sehingga $f$ adalah fungsi afin.
+
+Jika fungsi mempunyai perluasan lokal kuadrat di setiap titik dengan koefisien $m(a)/2$ dan $m$ kontinu, maka $D_s^2f(a)=m(a)$. Bentuk fungsi
+
+```math
+H(x)=\int_{x_0}^x\left(\int_{x_0}^{t}m(s)\,ds\right)dt
+```
+
+memiliki $H''=m$ melalui FTC. Maka $f-H$ mempunyai turunan kedua Schwarz nol dan kontinu; oleh teorema tadi ia afin pada tiap selang tertutup interior. Akibatnya $f''$ biasa ada dan sama dengan $m$. Hipotesis kontinuitas $m$ sangat penting, sebagaimana contoh $g$ yang berosilasi di atas.
+
+##### Kendali turunan melalui nilai fungsi
+
+Jika $f$ dua kali terdiferensialkan pada $(0,\infty)$, $|f|\le M_0$ dan $|f''|\le M_2$, Taylor orde satu dengan sisa memberi untuk $h\gt 0$
+
+```math
+f(x+h)=f(x)+hf'(x)+R,\qquad |R|\le\frac{M_2h^2}{2}.
+```
+
+Dengan demikian,
+
+```math
+|f'(x)|\le \frac{2M_0}{h}+\frac{M_2h}{2}.
+```
+
+Jika $M_0,M_2\gt 0$, pilih $h=2\sqrt{M_0/M_2}$, sehingga $|f'(x)|\le2\sqrt{M_0M_2}$. Bila salah satu batas nol, kasusnya dapat ditangani langsung atau mengambil limit pilihan $h$.
+
+Jika $f(x)\to0$ dan $f''$ terbatas, perkecil $M_0$ pada ekor hingga batas turunan juga kecil; maka $f'(x)\to0$. Lebih umum, jika $f(x)$ mendekati bilangan berhingga dan $f''(x)$ memiliki limit berhingga, gunakan argumen ini pada $f-\lim f$. Kita memperoleh $f'\to0$. Bila limit $f''$ bukan nol, $f''$ pada ekor mempunyai tanda tetap dan besar minimal positif, sehingga teorema nilai rata-rata memaksa $f'$ bertumbuh atau turun tanpa batas, kontradiksi. Maka limit $f''$ juga nol. Ini memberi alasan bagi keluarga soal R4 hlm. 438 nomor 22.
+
+#### CII11.09 — Fungsi mulus dan representasi deret Taylor
+
+##### Sisa yang harus menuju nol
+
+Suatu fungsi dapat memiliki turunan seluruh orde di pusat. Kita dapat **membentuk** deret Taylor formal
+
+```math
+\sum_{k=0}^\infty \frac{f^{(k)}(a)}{k!}(x-a)^k.
+```
+
+Tapi tiga pernyataan berikut berbeda:
+
+1. Semua koefisien Taylor ada.
+2. Deret dengan koefisien tersebut konvergen pada suatu $x$.
+3. Nilai deret sama dengan $f(x)$.
+
+Persamaan $f(x)=T_n(x)+R_n(x)$ menunjukkan bahwa agar deret Taylor mewakili fungsi pada $x$, kita harus memiliki $R_n(x)\to0$ ketika $n\to\infty$.
+
+R6 hlm. 301 mengatakan secara umum bahwa deret Taylor memberikan nilai fungsi pada interval konvergensinya. Pernyataan itu perlu dibatasi. Konvergensi deret sendiri tidak menjamin representasi fungsi semula.
+
+##### Eksponensial, sinus dan kosinus
+
+Untuk setiap $x$ real yang tetap, Lagrange untuk $e^x$ memakai batas $M=e^{\max(0,x)}$, tidak bergantung pada orde $n$, karena semua turunan eksponensial sama.
+
+```math
+|R_n(x)|\le e^{\max(0,x)}\frac{|x|^{n+1}}{(n+1)!}.
+```
+
+Barisan $|x|^{n+1}/(n+1)!$ menuju nol: rasio suku berturut adalah $|x|/(n+2)$, akhirnya kurang dari $1/2$. Jadi setelah indeks tertentu barisan turun setidaknya secara geometrik. Akibatnya
+
+```math
+e^x=\sum_{k=0}^\infty\frac{x^k}{k!}\qquad(x\in\mathbb R).
+```
+
+Untuk sinus dan kosinus, semua turunan dibatasi satu. Sisa $\le|x|^{n+1}/(n+1)!$ juga menuju nol. Maka
+
+```math
+\sin x=\sum_{k=0}^\infty(-1)^k\frac{x^{2k+1}}{(2k+1)!},
+\qquad
+\cos x=\sum_{k=0}^\infty(-1)^k\frac{x^{2k}}{(2k)!}.
+```
+
+Fakta bahwa deret ini mewakili fungsi tidak berasal dari koefisien turunan saja. Sisa yang menuju nol adalah pembuktian tambahan.
+
+Jika ingin jaminan pada $|x|\le B$ sekaligus, ganti $|x|$ dengan $B$ dan batas eksponensial dengan $e^B$. Ini memberi batas yang menuju nol seragam pada selang terbatas tersebut. Teori lengkap konvergensi seragam dibahas setelahnya.
+
+##### Fungsi mulus tetapi datar
+
+*Mulus* ($C^\infty$) berarti turunan setiap orde ada dan kontinu. Istilah *flat* (datar pada suatu titik) berarti semua turunan, termasuk nilai fungsi, nol pada titik itu. Ini tidak mengatakan fungsi nol di sekitarnya.
+
+Pertimbangkan
+
+```math
+f(x)=
+\begin{cases}
+e^{-1/x^2},&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Kita buktikan secara eksplisit bahwa $f^{(k)}(0)=0$ untuk semua $k$, dan bahwa seluruh turunan kontinu.
+
+Pertama, untuk setiap bilangan bulat $m\ge0$, berlaku
+
+```math
+\lim_{x\to0}|x|^{-m}e^{-1/x^2}=0.
+```
+
+Bukti: ambil $t=1/x^2\to+\infty$. Ekspresi menjadi $t^{m/2}e^{-t}$. Pilih bilangan bulat $j\gt m/2$. Karena deret eksponensial untuk $t\gt 0$ memiliki suku nonnegatif dan $e^t\ge t^j/j!$, diperoleh $0\le t^{m/2}e^{-t}\le j!\,t^{m/2-j}\to0$.
+
+Kedua, untuk $x\ne0$, induksi menunjukkan
+
+```math
+f^{(k)}(x)=P_k(1/x)e^{-1/x^2},
+```
+
+dengan $P_k$ polinom. Awal $P_0=1$. Jika $z=1/x$, maka $dz/dx=-z^2$, turunan eksponen $-1/x^2$ ialah $2z^3$, sehingga
+
+```math
+P_{k+1}(z)=-z^2P_k'(z)+2z^3P_k(z).
+```
+
+Seluruh turunan di luar nol berbentuk polinom pada $1/x$ kali eksponensial yang mengecil.
+
+Ketiga, lakukan induksi di nol. Fungsi dasar kontinu di nol karena hasil limit pertama. Andaikan turunan orde $k$ telah ada pada nol dan bernilai nol. Selisih bagi di nol adalah
+
+```math
+\frac{f^{(k)}(h)-f^{(k)}(0)}h
+=\frac{P_k(1/h)e^{-1/h^2}}h.
+```
+
+Setiap suku pada pembilang dibagi $h$ masih berbentuk konstanta kali pangkat $1/h$ dan eksponensial. Dari limit pertama, semuanya menuju nol. Jadi turunan berikutnya ada di nol dan bernilai nol. Kontinuitas turunan berikutnya di nol juga mengikuti bentuk $P_{k+1}$ dan limit pertama.
+
+Maka $f\in C^\infty(\mathbb R)$ dan seluruh koefisien Taylor di nol sama dengan nol. Deret Taylor konvergen di setiap real (semua sukunya nol), tetapi nilainya berbeda dari $f(x)\gt 0$ untuk setiap $x\ne0$.
+
+##### Analitik bukan sekadar mulus
+
+Kata *analitik* berkaitan dengan analisis, menguraikan. Dalam konteks ini suatu fungsi disebut analitik real di suatu titik apabila pada lingkungan titik tersebut ia direpresentasikan oleh deret pangkat konvergen. Setiap fungsi analitik mulus (pembuktian turunan suku demi suku dilanjutkan nanti), tetapi fungsi mulus tidak harus analitik.
+
+Contoh datar di atas menunjukkan bahwa seluruh data turunan di satu titik dapat sama antara nol identik dan fungsi yang positif pada setiap titik tetangga.
+
+Tidak ada kontradiksi dengan teorema Taylor: untuk setiap derajat berhingga, sisa fungsi datar adalah fungsi itu sendiri, dan $f(x)=o(x^n)$ ketika $x\to0$. Akan tetapi, bila $x$ tetap dan bukan nol, sisa selalu sama dengan $f(x)\gt 0$ ketika $n$ bertambah. Dua proses limit berbeda.
+
+**Pelajaran utama:** pendekatan lokal orde berhingga mengendalikan $x\to a$ dengan derajat tetap; representasi deret pangkat mengendalikan $n\to\infty$ pada suatu $x$ tetap. Jangan menukar kedua klaim tanpa bukti.
+
+#### Latihan bertahap
+
+Gunakan polinom berhingga dengan sisa yang dinyatakan. Untuk perhitungan limit, simpan suku sampai orde pertama yang tidak lenyap. Untuk target galat, pilih orde yang terbukti cukup; tidak perlu mencari orde minimum kecuali diminta.
+
+##### A. Identitas geometri, arctan, log (1–13)
+
+1. Buktikan identitas $1/(1-z)=1+z+\cdots+z^N+z^{N+1}/(1-z)$ secara aljabar.
+2. Ganti $z$ dengan $-t^2$ dan integralkan dari nol ke $x$. Turunkan rumus sisa arctan.
+3. Perkirakan $\arctan(1/2)$ dengan tiga suku dan beri batas galat.
+4. Berapa batas galat untuk $\arctan(-1/2)$ jika memakai polinom yang sama dengan soal 3?
+5. Untuk $x=1/4$, pilih $N$ sehingga batas galat arctan $\lt 10^{-4}$.
+6. Berapa batas galat untuk $\pi$ jika deret Leibniz dipotong pada $N=99$ (100 suku)?
+7. Beri satu $N$ yang menjamin galat Leibniz bagi $\pi$ kurang dari $10^{-5}$.
+8. Buktikan $\arctan(1/2)+\arctan(1/3)=\pi/4$ dengan tangen dan cabang yang benar.
+9. Pada identitas log, berikan polinom tiga suku pertama untuk $\ln(1+x)$ beserta batas sisa bila $x\ge0$.
+10. Untuk $\ln(5/4)$, pakai tiga suku dan tulis selang satu sisi yang pasti memuat nilai sebenarnya.
+11. Untuk $\ln(1/2)$, ambil $x=-1/2$ dan empat suku; beri batas galat dengan rumus khusus argumen negatif.
+12. Di manakah representasi deret $\ln(1+x)$ berlaku? Jelaskan kedua ujung.
+13. Apakah polinom Taylor arctan pusat nol memberikan deret representasi untuk $x=2$? Buktikan.
+
+##### B. Aljabar dan limit Taylor (14–29)
+
+14. Tulis $x^3+x^2-2$ sebagai polinom dalam $h=x-1$.
+15. Tulis $2x^2-3x+4$ sebagai polinom dalam $h=x+2$.
+16. Gunakan Taylor orde dua $\sqrt{9+h}$ untuk memperkirakan $\sqrt{9.3}$ dan berikan batas galat sisa.
+17. Temukan polinom Taylor $e^x+\sin x$ orde tiga di nol.
+18. Temukan polinom Taylor $e^x\sin x$ orde tiga.
+19. Temukan polinom Taylor $e^x\cos(2x)$ orde tiga.
+20. Temukan polinom Taylor $\cos(x^2)$ orde delapan, beserta orde sisa.
+21. Temukan polinom Taylor $\ln(1+x^2)$ orde enam.
+22. Temukan koefisien suku $x^9$ pada $\sin(x^3)$ serta turunan orde sembilannya di nol.
+23. Temukan polinom Taylor $1/(1+x+x^2)$ orde tiga dekat nol dari identitas geometri.
+24. Temukan polinom Taylor $1/\cos x$ orde empat, cek dengan perkalian hingga orde empat.
+25. Temukan polinom Taylor $\sin x/(1+x)$ orde tiga.
+26. Jika koefisien Taylor fungsi $f$ pada $a$ adalah $a_0,a_1,a_2,a_3$, tulis koefisien $f'$ sampai orde dua dan integral $\int_a^x f$ sampai orde empat.
+27. Hitung $\lim_{x\to0}(e^x-1-x-x^2/2)/(x-\sin x)$.
+28. Hitung $\lim_{x\to0}(1-\cos(x^2))/(x^2\sin^2x)$.
+29. Hitung $\lim_{x\to0}[(\sin x)(\tan x)-x^2]/x^4$.
+
+##### C. Aproksimasi integral, akar, dan simetri (30–42)
+
+30. Temukan polinom sampai orde empat untuk $s(x)=\sin x/x$ yang diperluas dengan nilai satu di nol dan beri batas sisa dari Taylor orde lima sinus.
+31. Gunakan polinom $1-x^2/6$ untuk mengaproksimasi $\int_0^{1/2}\sin x/x\,dx$. Beri batas galat dari sisa Taylor orde empat sinus.
+32. Gunakan tiga suku pertama $(e^x-1)/x$ untuk mengaproksimasi integral dari 0 sampai $1/4$. Dengan $M=2$ bagi eksponensial di sana, beri batas galat.
+33. Jika $F(\alpha)=0$, $|F'|\ge2$ antara $\alpha$ dan $r$, dan $|F(r)|\le0.004$, apa batas $|\alpha-r|$?
+34. Cari akar pendekatan $\sin x=1/2$ pada $[0,1]$ dengan $P_1(x)=x$; buktikan akar sejati unik dan beri batas galat dari residu. 
+35. Pada persamaan $\cos x=x$ di $[0,1]$, verifikasi bahwa $r=\sqrt3-1\lt 3/4$ dan batas galat $r^4/24\lt 0.014$.
+36. Diberi $f$ dua kali terdiferensialkan dan $f''(a)$ ada, buktikan formula turunan kedua simetris dengan Peano.
+37. Hitung turunan biasa dan turunan Schwarz orde dua dari $f(x)=x|x|$ di nol. Bedakan.
+38. Jika $f$ memiliki maksimum lokal di titik $a$ dan turunan Schwarz orde dua ada, buktikan tandanya.
+39. Jika $f$ kontinu pada selang tertutup, kedua nilai ujung sama, dan turunan Schwarz kedua nol pada interior, buktikan $f$ konstan melalui perturbasi kuadrat.
+40. Buktikan bahwa jika $f$ kontinu dengan turunan Schwarz kedua nol di seluruh interior, maka $f$ afin.
+41. Andaikan $|f|\le9$ dan $|f''|\le4$ pada $(0,\infty)$ dengan $f$ dua kali terdiferensialkan. Gunakan Taylor orde satu untuk mendapatkan batas $|f'|$.
+42. Buktikan bahwa $g(x)=x^4\sin(1/x^2)$, $g(0)=0$, mempunyai pendekatan kuadrat nol pada nol, tetapi turunan kedua biasa tidak ada.
+
+##### D. Sisa dan representasi (43–50)
+
+43. Untuk $e^x$ dengan $x\in[-1,1]$, berikan batas seragam sisa Taylor orde $n$ dan buktikan menuju nol.
+44. Untuk $\cos 2$, gunakan polinom orde enam dan beri batas galat dari Lagrange orde tujuh.
+45. Mengapa untuk aproksimasi $\sin x$ pada suatu $x$ tetap, rasio $|x|/(n+2)$ cukup untuk membuktikan sisa Lagrange menuju nol?
+46. Buktikan $\lim_{x\to0}x^{-6} e^{-1/x^2}=0$ menggunakan dominasi eksponensial.
+47. Untuk fungsi datar $f(x)=e^{-1/x^2}$, $f(0)=0$, tentukan $P_1(z)$ dan $P_2(z)$ dengan rekursi dalam bab.
+48. Buktikan langsung $f'(0)=0$ dan $f''(0)=0$ pada fungsi datar.
+49. Buktikan melalui rekursi bahwa $f^{(k)}(0)=0$ bagi semua $k$ dan bahwa turunan kontinu di nol.
+50. Jelaskan mengapa deret Taylor fungsi datar konvergen pada seluruh real tetapi tidak mewakili fungsi semula di $x=1$. Apakah teorema Taylor berhingga dibantah?
+
+#### Solusi latihan
+
+1. Kalikan dengan $1-z$. Suku interior meniadakan, sehingga $(1-z)\sum_{k=0}^Nz^k=1-z^{N+1}$. Tambahkan $z^{N+1}$ dan bagi $1-z$.
+2. Diperoleh $1/(1+t^2)=\sum_{k=0}^N(-1)^kt^{2k}+(-1)^{N+1}t^{2N+2}/(1+t^2)$. Integrasi berhingga menghasilkan polinom arctan dengan sisa integral eksplisit.
+3. Tiga suku ($N=2$) adalah $1/2-1/24+1/160=223/480$. Batas $\frac{(1/2)^7}{7}=1/896$. Sisa negatif bagi $x\gt 0$, jadi nilai sejati tidak melebihi polinom.
+4. Batas sama $1/896$. Karena arctan ganjil, nilai pendekatan berlawanan tanda, sisa juga berlawanan tanda.
+5. Untuk $N=1$, batas $4^{-5}/5=1/5120\gt 10^{-4}$. $N=2$ memberi $4^{-7}/7=1/114688\lt 10^{-4}$, jadi cukup.
+6. $4/(2\cdot99+3)=4/201\approx0.0199$.
+7. Syarat $2N+3\gt 400000$, sehingga $N=199999$ cukup.
+8. Tangen jumlah ialah $(1/2+1/3)/(1-1/6)=1$. Kedua sudut positif dan jumlahnya kurang dari $1/2+1/3\lt \pi/2$, sehingga jumlah $\pi/4$ pada cabang principal.
+9. $P=x-x^2/2+x^3/3$ untuk $N=2$. Sisa dibatasi $x^4/4$ bila $x\ge0$; tanda sisa negatif.
+10. $P=1/4-1/32+1/192=43/192$. Sisa negatif dan besarnya paling banyak $(1/4)^4/4=1/1024$. Selang $[43/192-1/1024,43/192]$.
+11. Empat suku $-1/2-1/8-1/24-1/64$; seluruhnya negatif. $N=3$, batas $|x|^5/[5(1+x)]=(1/32)/(5/2)=1/80$.
+12. Untuk $-1\lt x\lt 1$, sisa menuju nol; di $x=1$ batas $1/(N+2)\to0$ juga. Di $x=-1$ log tidak didefinisikan dan deret menjadi negatif harmonik divergen; di $|x|\gt 1$ suku tidak menuju nol. Jadi interval $(-1,1]$.
+13. Tidak. Besar suku ke-$k$ adalah $2^{2k+1}/(2k+1)$, tidak menuju nol (rasio berturut menuju empat). Deret divergen di $x=2$.
+14. $x=1+h$, kembangkan $(1+h)^3+(1+h)^2-2=5h+4h^2+h^3$.
+15. $x=h-2$, maka $2(h-2)^2-3(h-2)+4=18-11h+2h^2$.
+16. Taylor $\sqrt{9+h}=3+h/6-h^2/216+R$. Dengan $h=0.3$, polinom $3.05-0.09/216=3.04958333\ldots$. Turunan ketiga $\le3/(8\cdot9^{5/2})=1/648$. Galat $\le(0.3)^3/(3888)\lt 0.000007$.
+17. $e^x+\sin x=1+2x+x^2/2+0x^3+O(x^4)$.
+18. Perkalian $(1+x+x^2/2+x^3/6)(x-x^3/6)$ hingga orde tiga memberi $x+x^2+x^3/3+O(x^4)$.
+19. $\cos2x=1-2x^2+O(x^4)$. Perkalian memberi $1+x-3x^2/2-11x^3/6+O(x^4)$.
+20. $\cos(x^2)=1-x^4/2+x^8/24+O(x^{12})$. Gunakan Taylor cosinus orde lima (koefisien ganjil nol dan sisa orde enam dalam argumen).
+21. $x^2-x^4/2+x^6/3+O(x^8)$.
+22. Koefisien $-1/6$ dari substitusi argumen $x^3$ pada sinus; turunan orde sembilan di nol $-9!/6$.
+23. $w=-x-x^2$, $1/(1-w)=1+w+w^2+w^3+O(x^4)$. Potong: $1-x+0x^2+x^3+O(x^4)$.
+24. Kebalikan $1+x^2/2+5x^4/24+O(x^6)$. Produk dengan $1-x^2/2+x^4/24$ memberi koefisien orde dua nol dan orde empat $5/24-1/4+1/24=0$.
+25. $(x-x^3/6)(1-x+x^2)+O(x^4)=x-x^2+5x^3/6+O(x^4)$.
+26. Untuk turunan $a_1+2a_2h+3a_3h^2$. Untuk integral $a_0h+a_1h^2/2+a_2h^3/3+a_3h^4/4$ dengan $h=x-a$, asalkan turunan yang diperlukan ada.
+27. Pembilang $x^3/6+O(x^4)$; penyebut $x^3/6+O(x^5)$. Bagi $x^3$, limit satu.
+28. Pembilang $x^4/2+O(x^8)$; penyebut $x^2(x+O(x^3))^2=x^4+O(x^6)$. Limit $1/2$.
+29. $\sin x=x-x^3/6+O(x^5)$ dan $\tan x=x+x^3/3+O(x^5)$. Produk $x^2+x^4/6+O(x^6)$. Setelah kurangi $x^2$ dan bagi $x^4$, limit $1/6$.
+30. Sinus Taylor orde lima $x-x^3/6+x^5/120+R_5$ dengan $|R_5|\le|x|^6/6!$. Bagi $x\ne0$: $1-x^2/6+x^4/120$ dengan sisa $\le|x|^5/720$; identitas di nol dari kontinuitas.
+31. Integral polinom $1/2-(1/2)^3/18=71/144$. Gunakan Taylor sinus orde empat (suku pangkat empat nol) dengan sisa $\le|x|^5/120$. Setelah membagi $x$, galat integral $\le\int_0^{1/2}x^4/120\,dx=1/19200$.
+32. Taylor quotient tiga suku $1+x/2+x^2/6$. Integral $1/4+1/64+1/1152$. Sisa quotient orde dua $\le2x^3/4!$, galat integral $\le\frac2{24}\frac{(1/4)^4}{4}=1/12288$.
+33. Teorema nilai rata-rata memberi $|\alpha-r|\le0.004/2=0.002$.
+34. $\sin0\lt 1/2$ dan $\sin1\ge1-1/6=5/6\gt 1/2$ dari Taylor/batas sederhana. Pada $[0,1]$, $\cos x\ge1-x^2/2\ge1/2$, sehingga akar unik. Calon $r=1/2$; Taylor orde dua sinus memberi $|\sin r-r|\le r^3/6=1/48$. Maka galat akar $\le1/24$.
+35. $\sqrt3\lt 7/4$ karena $3\lt 49/16$; $r\lt 3/4$. Maka $r^4/24\lt (81/256)/24=81/6144\lt 0.014$. 
+36. Tulis kedua ekspansi $f(a\pm h)=f(a)\pm f'(a)h+f''(a)h^2/2+o(h^2)$. Jumlahkan, kurangi $2f(a)$, bagi kuadrat; hasil limit $f''(a)$.
+37. $f'(x)=2|x|$ termasuk di nol. Turunan $f'$ di nol memerlukan limit $2|h|/h$, yang berbeda kiri dan kanan. Jadi $f''(0)$ tidak ada. Namun $f(h)+f(-h)=0$, sehingga turunan Schwarz kedua nol.
+38. Pada maksimum lokal, kedua selisih $f(a+h)-f(a)$ dan $f(a-h)-f(a)$ nonpositif. Penyebut $h^2\gt 0$, maka semua rasio nonpositif dekat nol. Limit pun nonpositif.
+39. Kurangi nilai ujung bersama agar $f(a)=f(b)=0$. Jika $f(c)\gt 0$, pilih $\eta\gt 0$ kecil agar $q(c)=f(c)-\eta(c-a)(b-c)\gt 0$. $q$ mencapai maksimum interior, namun turunan Schwarz keduanya $2\eta\gt 0$, kontradiksi. Jika $f(c)\lt 0$, terapkan pada $-f$. Jadi konstan.
+40. Kurangi fungsi garis afin yang melalui kedua nilai ujung. Turunan Schwarz garis nol. Fungsi sisa memenuhi kondisi soal 39 dengan ujung sama nol, sehingga identik nol.
+41. Batas $2M_0/h+M_2h/2=18/h+2h$. Pilih $h=2\sqrt{9/4}=3$. Batas $6+6=12$, yakni $2\sqrt{9\cdot4}$.
+42. $|g(x)|/x^2\le x^2\to0$, dan $g'(0)=0$ dari definisi. Untuk $h\ne0$, $g'(h)/h=4h^2\sin(1/h^2)-2\cos(1/h^2)$; suku pertama menuju nol, suku kedua memiliki dua limit subbarisan berbeda. Jadi $g''(0)$ tidak ada.
+43. Semua turunan eksponensial $\le e$ pada $[-1,1]$. Sisa $\le e/(n+1)!\to0$ (misalnya setiap tambahan faktor mulai dua minimal dua).
+44. Polinom $1-2^2/2!+2^4/4!-2^6/6!$. Karena koefisien orde tujuh nol, polinom orde tujuh sama dengan orde enam. Lagrange dengan turunan orde delapan memberi galat $\le 2^8/8!=2/315$.
+45. Dengan batas turunan satu, sisa $\le |x|^{n+1}/(n+1)!$. Rasio suku batas berturut $|x|/(n+2)$ akhirnya kurang dari $1/2$, sehingga suku batas menuju nol secara geometrik pada ekor.
+46. Ambil $t=x^{-2}\to+\infty$. Ekspresi menjadi $t^3 e^{-t}\le4!/t$ karena $e^t\ge t^4/4!$. Jadi menuju nol.
+47. $P_0=1$, $P_1=2z^3$. $P_2=-z^2(6z^2)+2z^3(2z^3)=4z^6-6z^4$.
+48. $f'(0)=\lim e^{-1/h^2}/h=0$. Bagi $h\ne0$, $f'(h)=2h^{-3}e^{-1/h^2}$, sehingga $[f'(h)-f'(0)]/h=2h^{-4}e^{-1/h^2}\to0$. Maka $f''(0)=0$.
+49. Jika $f^{(k)}(0)=0$ dan bentuk luar nol $P_k(1/x)e^{-1/x^2}$ benar, turunkan di luar nol untuk mendapatkan $P_{k+1}=-z^2P_k'+2z^3P_k$. Selisih bagi di nol adalah $h^{-1}P_k(1/h)e^{-1/h^2}\to0$ dari dominasi atas setiap pangkat. Ini memberi turunan berikutnya nol. Bentuk $P_{k+1}$ juga menuju nol saat $x\to0$, jadi turunan kontinu. Induksi selesai.
+50. Semua koefisien nol, deret konvergen ke nol pada seluruh real, tetapi $f(1)=e^{-1}\gt 0$. Teorema Taylor berhingga tidak dibantah: sisanya $f(x)$ dan memang $o(x^n)$ dekat nol untuk setiap derajat tetap. Yang gagal adalah limit sisa ketika derajat menuju tak hingga pada $x=1$ tetap.
+
+#### Evaluasi mandiri
+
+1. Turunkan polinom log sampai suku $x^{N+1}$ dari identitas geometrik berhingga dan buktikan batas sisa untuk $-1\lt x\lt 0$.
+2. Gunakan formula Machin untuk memperkirakan $\pi$ dengan empat suku arctan $1/5$ dan satu suku arctan $1/239$. Beri batas galat dan pembenaran penguncian lima desimal.
+3. Buktikan aturan pemotongan produk dua polinom Taylor dengan sisa $O(h^{n+1})$. Gunakan untuk menentukan Taylor $e^{2x}\sin x$ hingga orde empat.
+4. Gunakan komposisi untuk $\cos(\sin x)$ hingga orde empat dan buktikan orde sisa.
+5. Tentukan Taylor $1/(1-2x+x^2)$ hingga orde tiga dengan identitas geometri, lalu cek hasilnya dengan perkalian.
+6. Hitung $\lim_{x\to0}[1/\cos x-1-x^2/2]/x^4$ dengan sisa Taylor, bukan aturan limit tak sah.
+7. Perkirakan solusi positif persamaan $x^2+\cos x-2=0$ pada $[1,2]$ dengan polinom cosinus orde dua. Buktikan keberadaan dan keunikan pada selang itu (jika calon masuk selang), dan beri batas galat dari sisa. 
+8. Buktikan bahwa fungsi kontinu dengan turunan kedua Schwarz nol di seluruh interior harus afin. Berikan contoh yang menunjukkan keberadaan turunan Schwarz pada satu titik tidak menjamin turunan kedua biasa.
+9. Untuk fungsi datar $f(x)=e^{-1/x^2}$ dan $f(0)=0$, buktikan semua turunan bernilai nol di nol dan jelaskan mengapa deret konvergen sendiri tidak membuktikan representasi.
+10. Buktikan deret Taylor $e^x,\sin x,\cos x$ mewakili fungsi pada seluruh real melalui batas sisa, serta berikan batas seragam pada setiap selang $[-B,B]$.
+
+#### Solusi evaluasi
+
+1. Dari $1/(1+t)=\sum_{k=0}^N(-1)^kt^k+(-1)^{N+1}t^{N+1}/(1+t)$, integralkan dari nol ke $x$. Pada $x$ negatif dan $-1\lt x\lt 0$, $t\in[x,0]$ sehingga $1+t\ge1+x$. Nilai absolut sisa $\le(1+x)^{-1}\int_x^0|t|^{N+1}dt=|x|^{N+2}/[(1+x)(N+2)]$.
+2. Gunakan $P=16[1/5-1/(3\cdot5^3)+1/(5\cdot5^5)-1/(7\cdot5^7)]-4/239$. Batas $\eta=16/(9\cdot5^9)+4/(3\cdot239^3)\lt 0.00000101$. Pembagian pecahan memberi $3.14159167\lt P\lt 3.14159168$. Seluruh $[P-\eta,P+\eta]$ berada dalam interval pembulatan lima desimal di sekitar $3.14159$. Maka hasil tersebut terjamin.
+3. Dengan $f=P+O(h^{n+1})$, $g=Q+O(h^{n+1})$, perkalian menghasilkan $PQ+O(h^{n+1})$ karena $P,Q$ terbatas dekat nol. Suku pangkat lebih tinggi dari $n$ dalam $PQ$ dapat dipindahkan ke sisa. Untuk contoh, $e^{2x}=1+2x+2x^2+4x^3/3+2x^4/3+O(x^5)$, $\sin x=x-x^3/6+O(x^5)$. Hasil $x+2x^2+11x^3/6+x^4+O(x^5)$.
+4. $\sin x=x-x^3/6+O(x^5)$. Kuadrat $x^2-x^4/3+O(x^6)$; pangkat empat $x^4+O(x^6)$. Maka $\cos(\sin x)=1-x^2/2+(1/6+1/24)x^4+O(x^6)=1-x^2/2+5x^4/24+O(x^6)$. Sisa cosinus dalam argumen adalah $O((\sin x)^6)=O(x^6)$.
+5. Tulis $w=2x-x^2$. Identitas geometri memberi $1+w+w^2+w^3+O(x^4)$, yaitu $1+2x+3x^2+4x^3+O(x^4)$. Kalikan dengan $(1-2x+x^2)$; hasil $1+O(x^4)$ dan semua koefisien nonkonstan hingga orde tiga nol.
+6. Dari kebalikan cosinus, $1/\cos x=1+x^2/2+5x^4/24+O(x^6)$. Setelah mengurangi dua suku pertama lalu membagi $x^4$, sisa $O(x^2)$ menuju nol. Limit $5/24$.
+7. $F(x)=x^2+\cos x-2$. $F(1)=\cos1-1\lt 0$; $F(2)\ge4-1-2=1\gt 0$. $F'(x)=2x-\sin x\ge1$ pada $[1,2]$; ada tepat satu akar. Polinom $x^2+1-x^2/2-2=x^2/2-1$, calon $r=\sqrt2\in[1,2]$. Taylor cosinus orde tiga memberi $|F(r)|\le r^4/24=1/6$, sehingga $|\alpha-\sqrt2|\le1/6$. Batas ini cukup, meskipun belum optimal.
+8. Kurangi interpolasi garis ujung sehingga fungsi baru $g$ mempunyai ujung nol. Jika $g(c)\gt 0$, gunakan $q(x)=g(x)-\eta(x-a)(b-x)$ dengan $\eta\gt 0$ kecil; $q$ mencapai maksimum interior positif tetapi turunan Schwarz keduanya $2\eta\gt 0$, kontradiksi. Terapkan pada $-g$ untuk tanda sebaliknya. Maka $g=0$ dan fungsi asal afin. Contoh $x|x|$ memiliki turunan Schwarz kedua nol di nol, namun $f'(x)=2|x|$ tidak dapat diturunkan di nol.
+9. Untuk $x\ne0$, turunan orde $k$ berbentuk $P_k(1/x)e^{-1/x^2}$ dari rekursi polinom. Untuk setiap pangkat $m$, $|x|^{-m}e^{-1/x^2}\to0$ dengan substitusi $t=1/x^2$ dan dominasi eksponensial. Mulai dari kontinuitas $f(0)=0$, induksi selisih bagi turunan ke-$k$ di nol menuju nol karena hanya menambah faktor $1/x$. Kontinuitas seluruh turunan juga mengikuti bentuk itu. Deret Taylor semua koefisien nol, konvergen di mana saja, tetapi nilai fungsi bukan nol di luar pusat.
+10. Pada $[-B,B]$ dengan $B\ge0$, semua turunan eksponensial dibatasi $e^B$, semua turunan sinus/cosinus dibatasi satu. Lagrange memberi sisa eksponensial $\le e^B B^{n+1}/(n+1)!$, dan sisa sinus/cosinus $\le B^{n+1}/(n+1)!$. Rasio batas berturutan akhirnya paling banyak $1/2$ sehingga menuju nol. Ambil limit polinom Taylor; karena setiap real $x$ termasuk dalam suatu $[-B,B]$, representasi berlaku di seluruh real. Ketaksamaan yang tidak bergantung pada $x$ juga memberi konvergensi seragam di setiap selang terbatas.
+
+#### Ringkasan dan audit belajar
+
+Identitas geometrik berhingga menghasilkan polinom arctan dan log beserta sisa eksak tanpa menukar integral dengan jumlah tak hingga. Untuk perhitungan manual, memilih argumen atau pusat kecil dapat mempercepat konvergensi; galat harus dipakai untuk mengunci digit yang benar.
+
+Operasi polinom Taylor dilakukan dengan pusat yang tepat, pemotongan orde, dan kontrol sisa. Produk, komposisi, kebalikan, integral, serta evaluasi limit sah jika syarat yang diperlukan diperiksa. Pendekatan akar perlu keberadaan akar dan batas bawah turunan, bukan hanya residu kecil.
+
+Formula turunan kedua Schwarz mengikuti Taylor orde dua jika turunan kedua biasa ada, tetapi kebalikannya gagal. Fungsi datar menunjukkan seluruh koefisien Taylor dapat nol walaupun fungsi bukan nol di tetangganya. Deret Taylor yang konvergen hanya mewakili fungsi jika sisa berhingga menuju nol pada derajat yang meningkat.
+
+**Batas cakupan sumber:** R4 Bab 20 hlm. 436–441 juga mengembangkan bentuk sisa Cauchy, binomial umum dan pembuktian keberadaan/keunikan solusi ODE linear. Bentuk sisa dasar diberikan pada bagian Taylor A; binomial dan ODE diteruskan pada bab khusus. R4 Bab 24 hlm. 499–525 membahas konvergensi seragam, integrasi/diferensiasi deret pangkat, Cauchy product, teorema Abel dan analitik; bagian ini hanya memakai operasi polinom hingga dan konvergensi sisa Taylor untuk fungsi dasar. Hal-hal yang memerlukan teori deret pangkat umum tidak diklaim selesai.
+
+### CII 11.1 C — Evaluasi Taylor dan galat aproksimasi
+
+Taylor polynomial adalah pendekatan lokal yang mencocokkan derivative pada sebuah titik. Ada tiga pertanyaan yang terpisah: koefisien polinomial mana yang benar, seberapa besar remainder pada interval tertentu, dan apakah limit polinomial Taylor benar-benar merepresentasikan fungsi.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal tiap kelompok. Nyatakan titik pusat, degree, domain, dan bound remainder. Jangan menyatakan “Taylor series converge” sebagai bukti bahwa ia sama dengan fungsi asal.
+
+#### 2. Soal utama
+
+##### A — Koefisien dan order of contact
+
+**A1.** Cari Taylor polynomial degree tiga untuk $f(x)=e^{2x}$ berpusat di nol.
+
+**A2.** Cari Taylor polynomial degree empat untuk $\cos x$ berpusat di nol.
+
+**A3.** Cari Taylor polynomial degree dua untuk $\ln x$ berpusat di satu.
+
+**A4.** Cari Taylor polynomial degree tiga untuk $f(x)=1/(1+x)$ berpusat di nol.
+
+**A5.** Buktikan bahwa jika dua polinomial degree paling tinggi $n$ memiliki derivative orde $0,1,\ldots,n$ yang sama di $a$, keduanya identik.
+
+**A6.** Jika $f(x)=x^4+x^5$, klasifikasikan titik nol menggunakan derivative pertama yang nonnol. Apa yang gagal jika hanya memakai second derivative test?
+
+##### B — Remainder dan toleransi
+
+**B1.** Nyatakan Taylor formula dengan integral remainder untuk degree $n$ dan syarat $C^{n+1}$.
+
+**B2.** Dengan polynomial degree dua untuk $e^x$ berpusat di nol, beri bound galat pada $|x|\le0.1$, gunakan $e^{0.1}\lt 2$.
+
+**B3.** Gunakan Taylor polynomial degree tiga $\sin x$ untuk memperkirakan $\sin(0.2)$ dan beri bound Lagrange.
+
+**B4.** Perkirakan $\cos(0.3)$ menggunakan polynomial degree empat, pilih bound menggunakan derivative orde lima paling tinggi satu.
+
+**B5.** Tentukan degree $n$ yang cukup untuk Taylor $e^x$ di $0$ pada $|x|\le1/2$ agar galat absolut di bawah $10^{-4}$, dengan bound $e^{1/2}\lt 2$.
+
+**B6.** Untuk $\ln(1+x)$ pada $|x|\le1/4$, beri bound Lagrange polynomial degree dua sekitar nol dengan menggunakan maksimum derivative orde tiga pada interval.
+
+##### C — Finite series dan limit
+
+**C1.** Buktikan finite geometric formula untuk $1/(1+x)$ dan remainder eksaknya.
+
+**C2.** Gunakan finite geometric identity untuk menurunkan pendekatan $\arctan x=x-x^3/3+x^5/5+\text{remainder}$, dan bound remainder untuk $|x|\le1$.
+
+**C3.** Berapa banyak suku pertama alternating series $\arctan1$ yang cukup agar bound galat $\pi=4\arctan1$ kurang dari $1/100$?
+
+**C4.** Hitung $\lim_{x\to0}\frac{e^x-1-x}{x^2}$ dengan Taylor remainder.
+
+**C5.** Hitung $\lim_{x\to0}\frac{\sin x-x}{x^3}$.
+
+**C6.** Cari expansion degree tiga dari $e^x\cos x$ sekitar nol, dengan perkalian truncations yang sah.
+
+##### D — Approximation versus representation
+
+**D1.** Contoh $f(x)=e^{-1/x^2}$ untuk $x\ne0$, $f(0)=0$. Buktikan bahwa $f$ kontinu di nol dan $f'(0)=0$.
+
+**D2.** Jelaskan mengapa seluruh derivative $f^{(n)}(0)$ dari fungsi D1 nol, walaupun fungsi tidak identik nol di lingkungan mana pun.
+
+**D3.** Buktikan bahwa Taylor series $e^x$ sama dengan $e^x$ untuk setiap real $x$ menggunakan remainder.
+
+**D4.** Buktikan Taylor representation $\sin x$ pada seluruh real dengan argumentasi Lagrange.
+
+**D5.** Berikan contoh pendekatan Taylor yang degree-nya ditambah tetapi galat aktual tidak menjadi lebih kecil pada suatu titik.
+
+**D6.** Nyatakan perbedaan antara bound remainder uniform di interval dan bound pada satu titik. Mengapa hal ini berguna dalam pertukaran limit pada bab berikutnya?
+
+#### 3. Tantangan opsional
+
+**T1.** Turunkan Taylor integral remainder via integrasi parsial induktif, untuk $x$ di kedua sisi $a$.
+
+**T2.** Buktikan Taylor Lagrange remainder melalui Rolle berulang, dengan menyatakan hipotesis dan tempat $\xi$.
+
+**T3.** Jika $f(x)-P_n(x)=o(|x-a|^n)$ dan $P_n$ berderajat paling tinggi $n$, buktikan uniqueness dari polynomial dengan properti tersebut. Jelaskan hubungan dengan Taylor polynomial ketika $f$ memenuhi regularitas yang cukup.
+
+**T4.** Temukan pendekatan degree empat untuk $\sqrt{1+x}$ sekitar nol dan bound galat pada $|x|\le1/4$. Gunakan derivative kelima secara eksplisit.
+
+#### 4. Pembahasan A
+
+**A1.** $f^{(k)}(0)=2^k$. Taylor degree tiga:
+
+```math
+P_3(x)=1+2x+2x^2+\frac43x^3.
+```
+
+Koefisien $2^k/k!$.
+
+**A2.** Derivative odd di nol nol, derivative orde dua minus satu dan empat satu. Hasil $1-x^2/2+x^4/24$.
+
+**A3.** $f(1)=0$, $f'(1)=1$, $f''(1)=-1$. Maka
+
+```math
+P_2(x)=(x-1)-\frac12(x-1)^2.
+```
+
+Domain fungsi $x\gt 0$; approximation dibaca dekat satu.
+
+**A4.** $f^{(k)}(x)=(-1)^k k!/(1+x)^{k+1}$. Maka $P_3=1-x+x^2-x^3$. Domain asli $x\ne-1$.
+
+**A5.** Selisih dua polynomial mempunyai Taylor coefficients di $a$ semua nol sampai orde $n$. Setiap polynomial degree paling tinggi $n$ sama persis dengan ekspansinya di basis $1,(x-a),\ldots,(x-a)^n$. Jadi selisih identik nol.
+
+**A6.** Derivative pertama nonnol pada orde empat; koefisien $x^4$ positif. Untuk $|x|\lt 1$, $f(x)=x^4(1+x)\ge0$, equality hanya nol. Jadi minimum lokal ketat. Second derivative di nol nol, sehingga test orde dua inconclusive; tidak boleh menyimpulkan bahwa tidak ada extremum.
+
+#### 5. Pembahasan B
+
+**B1.** Jika $f\in C^{n+1}$ pada interval yang memuat $a,x$, formula
+
+```math
+f(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k+
+\frac1{n!}\int_a^x f^{(n+1)}(t)(x-t)^n\,dt.
+```
+
+Integral berorientasi, sehingga juga berlaku jika $x\lt a$.
+
+**B2.** $P_2=1+x+x^2/2$. Lagrange remainder $|R_2(x)|\le M_3|x|^3/3!$ dengan $M_3\le e^{0.1}\lt 2$. Maka bound $2(0.1)^3/6=1/3000$.
+
+**B3.** $P_3(x)=x-x^3/6$. Pada $x=0.2=1/5$, nilai $1/5-1/750=149/750$. Derivative orde empat sin, magnitude paling tinggi satu, sehingga bound $|x|^4/24=1/15000$. Suku orde lima bisa memberi bound lebih tajam karena polynomial degree empat sama, tetapi bound ini cukup.
+
+**B4.** $P_4(0.3)=1-0.09/2+0.0081/24=0.9553375$. Karena derivative orde lima magnitude paling tinggi satu, bound $0.3^5/120=0.00002025$. Dapat lebih tajam dengan orde enam, tetapi soal meminta orde lima.
+
+**B5.** Bound $2(1/2)^{n+1}/(n+1)!$. Untuk $n=4$, bound $2/(32\cdot120)=1/1920$ masih lebih besar dari $10^{-4}$. Untuk $n=5$, bound $2/(64\cdot720)=1/23040\lt 10^{-4}$. Jadi degree lima cukup menurut bound yang dipilih.
+
+**B6.** $f'''(x)=2/(1+x)^3$. Pada $[-1/4,1/4]$, maksimum absolut $2/(3/4)^3=128/27$. $P_2=x-x^2/2$, Lagrange memberi
+
+```math
+|R_2(x)|\le\frac{128}{27}\frac{(1/4)^3}{6}=\frac1{81}.
+```
+
+#### 6. Pembahasan C
+
+**C1.** Untuk $x\ne-1$,
+
+```math
+\frac1{1+x}=\sum_{k=0}^n(-x)^k+\frac{(-x)^{n+1}}{1+x}.
+```
+
+Kalikan dengan $1+x$ dan telescoping membuktikan identitas. Remainder exact adalah suku terakhir, valid finite tanpa perlu $|x|\lt 1$ (kecuali pole), walaupun menuju nol hanya pada kondisi tertentu.
+
+**C2.** Terapkan geometric identity pada $1/(1+t^2)$ hingga suku $t^4$:
+
+```math
+\frac1{1+t^2}=1-t^2+t^4-\frac{t^6}{1+t^2}.
+```
+
+Integralkan dari nol ke $x$. Remainder $-\int_0^x t^6/(1+t^2)dt$. Karena denominator paling sedikit satu, absolute bound $|x|^7/7$ pada seluruh real, khususnya $|x|\le1$. Tanda integral berubah untuk $x\lt 0$, tetapi absolute bound tetap.
+
+**C3.** Ekspansi $\arctan1=\sum_{k=0}^{\infty}(-1)^k/(2k+1)$, remainder setelah $N$ suku paling tinggi $1/(2N+1)$. Galat estimasi $\pi$ paling tinggi $4/(2N+1)$. Agar kurang dari $1/100$, perlu $2N+1\gt 400$, jadi $N=200$ cukup.
+
+**C4.** Taylor $e^x=1+x+x^2/2+O(|x|^3)$ dekat nol. Bagi numerator oleh $x^2$; remainder $O(|x|)$ menuju nol. Limit $1/2$.
+
+**C5.** $\sin x=x-x^3/6+O(|x|^5)$ dekat nol. Bagi $x^3$, error $O(x^2)\to0$. Limit $-1/6$.
+
+**C6.** Gunakan $e^x=1+x+x^2/2+x^3/6+O(x^4)$, $\cos x=1-x^2/2+O(x^4)$. Perkalian dan buang suku degree lebih dari tiga serta kumpulkan bound:
+
+```math
+e^x\cos x=1+x-\frac{x^3}{3}+O(x^4).
+```
+
+Suku degree dua saling batal.
+
+#### 7. Pembahasan D
+
+**D1.** Karena $1/x^2\to+\infty$ saat $x\to0$, $e^{-1/x^2}\to0$, jadi kontinu. Derivative di nol ditentukan oleh
+
+```math
+\lim_{h\to0}\frac{e^{-1/h^2}}h=0.
+```
+
+Absolute value $\le (1/|h|)e^{-1/h^2}\to0$, karena dengan $t=1/h^2$, pangkat $\sqrt t$ dikalahkan eksponensial.
+
+**D2.** Untuk $x\ne0$, setiap derivative berwujud polynomial dalam $1/x$ dikali $e^{-1/x^2}$. Ini dibuktikan induksi menggunakan aturan produk: turunan polynomial dalam $1/x$ tetap polynomial dalam $1/x$, dan derivative exponent menambah faktor $2/x^3$. Setiap bentuk tersebut, bahkan setelah dibagi $x$, menuju nol di nol karena eksponensial mengalahkan setiap pangkat. Induksi melalui definisi turunan di nol memberi seluruh derivative bernilai nol dan kontinu di sana. Semua Taylor polynomials nol, tetapi $f(x)\gt 0$ untuk $x\ne0$. Maka Taylor series converge ke nol, bukan merepresentasikan $f$ pada lingkungan nol.
+
+**D3.** Untuk setiap fixed real $x$, Lagrange bound
+
+```math
+|R_n(x)|\le e^{|x|}\frac{|x|^{n+1}}{(n+1)!}.
+```
+
+Factorial mengalahkan pangkat eksponensial dengan base tetap $|x|$, sehingga remainder menuju nol. Ini membuktikan $e^x=\sum_{k=0}^\infty x^k/k!$ untuk semua real, tidak sekadar mendapatkan koefisien.
+
+**D4.** Setiap derivative $\sin$ bernilai absolut paling tinggi satu di seluruh real. Maka $|R_n(x)|\le |x|^{n+1}/(n+1)!\to0$. Koefisien genap nol dan odd alternating, sehingga $\sin x=\sum_{k=0}^\infty(-1)^kx^{2k+1}/(2k+1)!$.
+
+**D5.** Ambil $f(x)=1/(1+x)$ sekitar nol dan titik $x=2$. Polynomial degree nol $P_0=1$, galat $|1/3-1|=2/3$. Degree satu $P_1=1-x=-1$ di titik dua, galat $|1/3-(-1)|=4/3$, lebih besar. Titik dua berada di luar radius Taylor convergence; finite polynomial tetap terdefinisi, tetapi menambah degree tidak menjamin improvement. Bahkan pada interval convergence, tidak semua fungsi/degree mempunyai monotone error; klaim perlu bound atau proof spesifik.
+
+**D6.** Bound satu titik dapat bergantung pada $x$ tanpa kontrol untuk titik lain. Uniform bound memberi satu $B_n$ yang berlaku bagi semua $x$ dalam interval/titik domain, dan $B_n\to0$ memastikan supremum error menuju nol. Ini penting untuk menukar limit dengan integral atau menjaga kontinuitas; bab selanjutnya membuktikan teorema uniform secara eksplisit.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Mulai dari integral remainder orde nol,
+
+```math
+f(x)=f(a)+\int_a^x f'(t)dt.
+```
+
+Untuk $n\ge1$, dari bentuk remainder sebelumnya $\frac1{(n-1)!}\int_a^x f^{(n)}(t)(x-t)^{n-1}dt$, lakukan parts dengan primitif kernel $-(x-t)^n/n$. Suku batas di $t=x$ nol; di $t=a$ muncul $f^{(n)}(a)(x-a)^n/n!$. Sisa integral $\frac1{n!}\int_a^x f^{(n+1)}(t)(x-t)^n dt$. Dengan induksi formula terbukti. FTC dan parts berlaku pada oriented definite integral, jadi tidak perlu mengasumsikan $x\gt a$.
+
+**T2.** Bila $x\ne a$, definisikan $R=f(x)-P_n(x)$ dan fungsi bantu
+
+```math
+H(t)=f(t)-P_n(t)-R\frac{(t-a)^{n+1}}{(x-a)^{n+1}}.
+```
+
+$H(x)=0$, dan $H(a)=H'(a)=\cdots=H^{(n)}(a)=0$. Dengan $f$ $C^{n+1}$ pada interval yang memuat $a,x$ (cukup untuk Rolle), terapkan Rolle berulang dari nol berkelipatan di $a$ dan nol di $x$. Ada $\xi$ di antara keduanya dengan $H^{(n+1)}(\xi)=0$. Karena turunan degree $n$ polynomial nol di orde $n+1$,
+
+```math
+0=f^{(n+1)}(\xi)-R\frac{(n+1)!}{(x-a)^{n+1}}.
+```
+
+Maka $R=f^{(n+1)}(\xi)(x-a)^{n+1}/(n+1)!$. Jika $x=a$, remainder nol. Ini Lagrange remainder.
+
+**T3.** Jika dua polynomial $P,Q$ degree paling tinggi $n$ keduanya memberikan error $o(|x-a|^n)$, selisih juga $o(|x-a|^n)$. Andaikan $P-Q$ memiliki suku nonnol terendah degree $j\le n$, koefisien $c\ne0$. Maka
+
+```math
+\frac{P(x)-Q(x)}{(x-a)^j}\longrightarrow c\ne0.
+```
+
+Tetapi little-o degree $n$ mengharuskan ruas itu menuju nol, bahkan jika $j=n$. Kontradiksi. Jadi unik. Jika $f\in C^n$ dekat $a$, Taylor Peano remainder $o(|x-a|^n)$ dapat diperoleh melalui continuity derivative orde $n$ dan integral remainder orde $n-1$ setelah mengurangkan suku orde $n$ (untuk $n=0$, continuity cukup). Maka polynomial yang unik ialah Taylor polynomial.
+
+**T4.** Derivative berurutan dari $f(x)=(1+x)^{1/2}$ memberi coefficient
+
+```math
+P_4(x)=1+\frac x2-\frac{x^2}{8}+\frac{x^3}{16}-\frac{5x^4}{128}.
+```
+
+Derivative kelima $f^{(5)}(x)=105(1+x)^{-9/2}/32$ (produk $1/2,-1/2,-3/2,-5/2,-7/2$ memberi positif). Pada $|x|\le1/4$, maksimum absolute $\frac{105}{32}(4/3)^{9/2}$. Maka
+
+```math
+|R_4(x)|\le\frac{105}{32}\left(\frac43\right)^{9/2}
+\frac{(1/4)^5}{120}.
+```
+
+Ini bound uniform, tidak mengasumsikan infinite binomial expansion untuk fungsi akar.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target 77/96 poin dan 17/24 setiap kelompok. Jika salah pada remainder, jangan mengganti bukti dengan pernyataan bahwa “degree tinggi pasti lebih akurat”. Ulangi teorema dan interval tempat derivative bounded.
+
+Kredit R4 Spivak Ch20 hlm.411–441, terutama formula Taylor dan remainder, serta Ch24 hlm.499–525 untuk batas representation; R6 Zegarelli Ch13 hlm.283–304; R7 Courant–Robbins VIII Supplement §3 hlm.472–482. Semua evaluasi dan pembahasan orisinal. Power series formal dan pertukaran limit akan ditangani sistematis setelah uniform convergence.
+
+### Bab 12.1 A — Konvergensi seragam dan limit fungsi
+
+Pada bab sebelumnya, setiap suku barisan atau deret merupakan bilangan. Sekarang kita mempertimbangkan barisan yang setiap anggotanya adalah **fungsi**.
+
+Misalnya, untuk setiap bilangan asli $n$, kita mempunyai fungsi
+
+```math
+f_n(x)=x^n,\qquad 0\le x\le1.
+```
+
+Pada setiap nilai $x$ tertentu, kita memperoleh sebuah barisan bilangan. Jika semua barisan bilangan tersebut mempunyai limit, kita dapat mendefinisikan fungsi baru.
+
+Tetapi ada pertanyaan yang jauh lebih sulit: apakah seluruh grafik fungsi mendekati grafik limit secara serempak?
+
+Pertanyaan ini penting ketika kita ingin menukar limit dengan operasi seperti integral dan turunan.
+
+#### Konvergensi titik demi titik dan seragam (CII12.01)
+
+Kata *uniform* berasal dari Latin *uniformis*, satu bentuk atau satu pola. Dalam konteks ini, pola yang sama berarti satu ambang indeks yang berlaku untuk semua titik domain sekaligus.
+
+Misalkan $A$ merupakan himpunan tak kosong, dan $f_n:A\to\mathbb R$ sebuah barisan fungsi.
+
+##### Konvergensi titik demi titik
+
+Kita mengatakan $f_n$ **konvergen titik demi titik** (*pointwise convergence*) menuju $f$ pada $A$ jika
+
+```math
+\forall x\in A,\quad \forall\varepsilon\gt 0,\quad
+\exists N\in\mathbb N:\quad
+\forall n\ge N,\quad |f_n(x)-f(x)|\lt \varepsilon.
+```
+
+Di sini $x$ dipilih sebelum $N$. Artinya, ambang $N$ boleh bergantung pada $x$ dan $\varepsilon$.
+
+Misalkan $f_n(x)=x^n$ pada $[0,1]$.
+
+- Jika $0\le x\lt 1$, pangkat $x^n$ menuju nol.
+- Jika $x=1$, $x^n=1$ untuk semua $n$.
+
+Jadi limit titik demi titiknya
+
+```math
+f(x)=\begin{cases}
+0,&0\le x\lt 1,\\
+1,&x=1.
+\end{cases}
+```
+
+Untuk $x=1/2$, suku $x^n$ cepat menjadi kecil. Untuk $x=0{,}999$, diperlukan indeks jauh lebih besar agar pangkatnya kecil.
+
+Tidak ada jaminan satu indeks dapat menyelesaikan persoalan keduanya, apalagi seluruh titik pada $[0,1]$ sekaligus.
+
+##### Konvergensi seragam
+
+Kita mengatakan $f_n$ **konvergen seragam** menuju $f$ pada $A$ jika
+
+```math
+\forall\varepsilon\gt 0,\quad
+\exists N\in\mathbb N:\quad
+\forall x\in A,\quad\forall n\ge N,\quad
+|f_n(x)-f(x)|\lt \varepsilon.
+```
+
+Sekarang ambang $N$ ditentukan sebelum $x$. Artinya, setelah memilih toleransi $\varepsilon$, kita mesti menemukan satu ambang yang bekerja untuk seluruh domain.
+
+Konvergensi seragam mengimplikasikan konvergensi titik demi titik. Tetapi sebaliknya tidak berlaku.
+
+##### Negasi definisi seragam
+
+Negasi benar bukan sekadar ada sebuah titik tempat konvergensi gagal.
+
+Negasi konvergensi seragam adalah
+
+```math
+\exists\varepsilon_0\gt 0,\quad
+\forall N\in\mathbb N,\quad
+\exists n\ge N,\quad\exists x\in A:
+\quad |f_n(x)-f(x)|\ge\varepsilon_0.
+```
+
+Untuk setiap ambang yang diajukan, kita boleh memilih titik yang berbeda dan indeks lebih besar untuk menghasilkan pelanggaran toleransi.
+
+Karena itulah sebuah barisan titik $x_n$ yang bergantung pada $n$ sangat berguna dalam mencari bukti kegagalan seragam.
+
+Misalnya untuk $f_n(x)=x^n$ dan limit di atas, pilih $x_n=(1/2)^{1/n}\lt 1$.
+
+Maka $f(x_n)=0$, sementara
+
+```math
+f_n(x_n)=\left((1/2)^{1/n}\right)^n=\frac12.
+```
+
+Jadi galat setidaknya $1/2$ untuk setiap $n$. Barisan tidak konvergen seragam pada $[0,1]$, maupun pada $[0,1)$.
+
+Tetapi pada $[0,r]$ dengan $0\le r\lt 1$,
+
+```math
+|f_n(x)|\le r^n\to0.
+```
+
+Di setiap interval yang berhenti sebelum 1, konvergensinya seragam. Pelajaran pertama: **domain merupakan bagian dari kesimpulan konvergensi seragam**.
+
+##### Ukuran galat maksimum: norma supremum
+
+Untuk fungsi terbatas $g:A\to\mathbb R$, definisikan
+
+```math
+\|g\|_\infty=\sup_{x\in A}|g(x)|.
+```
+
+Kata supremum berarti batas atas terkecil. Nilainya tidak harus dicapai pada titik domain.
+
+Jika galat $f_n-f$ tidak terbatas, kita dapat menganggap supremumnya $+\infty$ dalam pengertian real diperluas. Jika supremum galat berhingga, kriteria seragam dapat ditulis
+
+```math
+\|f_n-f\|_\infty\to0.
+```
+
+Ini ekuivalen dengan definisi epsilon: jika galat setiap titik kurang dari $\varepsilon/2$, supremumnya paling besar $\varepsilon/2\lt \varepsilon$; sebaliknya, jika supremum kurang dari $\varepsilon$, setiap galat titik juga kurang dari $\varepsilon$.
+
+Untuk $g_n(x)=x^n$ pada $[0,1)$, supremum galat terhadap nol adalah 1 untuk setiap $n$, tetapi maksimum tidak tercapai karena $x=1$ tidak berada di domain.
+
+Mengira supremum harus dicapai dapat membuat kita salah mengklasifikasikan konvergensi.
+
+##### Contoh 1: limit yang tetap kontinu namun tidak seragam
+
+Ambil
+
+```math
+g_n(x)=x^{2n}(1-x^{2n}),\qquad 0\le x\le1.
+```
+
+Untuk setiap $x\lt 1$, $x^{2n}\to0$, sehingga $g_n(x)\to0$. Di $x=1$ nilainya juga nol. Limitnya adalah fungsi nol yang kontinu.
+
+Namun untuk $x_n=(1/2)^{1/(2n)}$ kita mempunyai $x_n^{2n}=1/2$, sehingga
+
+```math
+g_n(x_n)=\frac14.
+```
+
+Karena untuk $0\le y\le1$, $y(1-y)\le1/4$, kita bahkan mengetahui norma supremum persis $1/4$.
+
+Konvergensi titik demi titik menuju fungsi kontinu belum menjamin konvergensi seragam.
+
+##### Contoh 2: domain tak terbatas
+
+Ambil $f_n(x)=x/(n+x)$ pada $[0,\infty)$.
+
+Untuk setiap $x$ tetap, $f_n(x)\to0$.
+
+Pada $[0,M]$ dengan $M$ tetap, $f_n(x)\le M/n$ sehingga konvergen seragam.
+
+Tetapi pada seluruh $[0,\infty)$, pilih $x_n=n$. Maka $f_n(n)=1/2$ untuk setiap $n$. Tidak seragam. Bahkan supremum galat pada domain itu adalah 1.
+
+##### Contoh 3: rasionalisasi sebagai alat estimasi
+
+Tentukan apakah $f_n(x)=\sqrt{x^2+1/n}-|x|$ menuju nol secara seragam pada $\mathbb R$.
+
+Untuk bilangan $u,v\ge0$, berlaku $\sqrt{u+v}\le\sqrt u+\sqrt v$. Ini dapat diperiksa dengan menguadratkan kedua sisi.
+
+Maka
+
+```math
+0\le\sqrt{x^2+1/n}-|x|\le\frac1{\sqrt n}.
+```
+
+Batas kanan tidak bergantung pada $x$, sehingga konvergen seragam pada seluruh $\mathbb R$.
+
+Jika kita hanya melakukan rasionalisasi dan membagi oleh $|x|$, kita dapat memperoleh batas yang tidak berguna di nol. Ketaksamaan akar mengatasi persoalan tersebut tanpa membuang titik domain.
+
+#### Limit seragam dan kontinuitas (CII12.02)
+
+Jika $f_n$ kontinu dan $f_n\to f$ titik demi titik, fungsi limit tidak harus kontinu.
+
+Contoh $x^n$ pada $[0,1]$ telah menunjukkan ini: semua $f_n$ adalah polinomial, tetapi limitnya meloncat di 1.
+
+Teorema yang benar menggunakan konvergensi seragam.
+
+##### Teorema limit seragam
+
+Misalkan setiap $f_n$ kontinu pada $A\subset\mathbb R$, dan $f_n$ konvergen seragam menuju $f$ pada $A$. Maka $f$ kontinu pada $A$, dengan kontinuitas relatif pada domain tersebut.
+
+Tidak perlu mengasumsikan bahwa $A$ merupakan interval tertutup atau kompak.
+
+**Bukti.** Tetapkan titik $x_0\in A$ dan toleransi $\varepsilon\gt 0$.
+
+Karena konvergensi seragam, pilih satu $N$ sehingga untuk semua $x\in A$,
+
+```math
+|f_N(x)-f(x)|\lt \frac{\varepsilon}{3}.
+```
+
+Fungsi $f_N$ kontinu di $x_0$. Maka terdapat $\delta\gt 0$ sehingga $|x-x_0|\lt \delta$ dengan $x\in A$ mengakibatkan
+
+```math
+|f_N(x)-f_N(x_0)|\lt \frac{\varepsilon}{3}.
+```
+
+Sekarang tambahkan dan kurangi dua nilai fungsi yang sama.
+
+```math
+\begin{aligned}
+|f(x)-f(x_0)|
+&\le|f(x)-f_N(x)|
++|f_N(x)-f_N(x_0)|\\
+&\quad+|f_N(x_0)-f(x_0)|\\
+&\lt \varepsilon.
+\end{aligned}
+```
+
+Ini membuktikan kontinuitas $f$ di $x_0$. Teknik ini sering disebut argumen epsilon per tiga.
+
+Mengapa konvergensi titik demi titik tidak cukup? Jika hanya memiliki konvergensi titik demi titik, pilihan $N$ yang cocok untuk $x_0$ mungkin tidak cocok untuk semua $x$ dekat $x_0$. Kita telah kehilangan kontrol atas suku pertama dalam ketaksamaan.
+
+##### Konvergensi seragam berbeda dari kontinuitas seragam
+
+Keduanya memakai kata *seragam*, tetapi mengatur hal berbeda.
+
+- Konvergensi seragam mengatur kapan $f_n(x)$ mendekati $f(x)$ untuk semua $x$.
+- Kontinuitas seragam mengatur seberapa dekat dua input harus dipilih agar nilai dari satu fungsi tertentu berdekatan, dengan satu $\delta$ untuk semua lokasi.
+
+Fungsi $f(x)=x^2$ tidak kontinu seragam pada $\mathbb R$. Namun barisan konstan $f_n=f$ jelas konvergen seragam menuju $f$ karena galatnya nol.
+
+Ada teorema tambahan: jika setiap $f_n$ kontinu seragam pada $A$ dan $f_n\to f$ seragam, maka $f$ juga kontinu seragam.
+
+Buktinya sama dengan argumen tiga suku, tetapi untuk pasangan sembarang $x,y\in A$. Setelah memilih $N$ berdasarkan $\varepsilon$, gunakan kontinuitas seragam $f_N$ untuk memilih satu $\delta$ yang berlaku bagi semua pasangan dengan $|x-y|\lt \delta$.
+
+Pada interval tertutup berhingga, setiap fungsi kontinu sudah kontinu seragam (Heine–Cantor). Pada domain tak terbatas atau terbuka, kita tidak dapat menganggap hal tersebut.
+
+##### Limit seragam fungsi terbatas
+
+Jika setiap $f_n$ terbatas dan $f_n\to f$ secara seragam pada $A$, maka $f$ terbatas.
+
+Pilih $N$ sehingga $|f_N(x)-f(x)|\le1$ untuk semua $x$. Misalkan $|f_N|\le B$. Maka $|f(x)|\le B+1$ di seluruh domain.
+
+Keterbatasan limit titik demi titik tidak dijamin. Sebagai contoh, definisikan fungsi kontinu pada $[0,1]$:
+
+```math
+f_n(x)=\begin{cases}
+n^2x,&0\le x\le1/n,\\
+1/x,&1/n\le x\le1.
+\end{cases}
+```
+
+Kedua rumus bernilai $n$ di titik sambungan, jadi fungsi kontinu dan terbatas untuk tiap $n$.
+
+Limitnya bernilai $1/x$ untuk $x\gt 0$ dan nol di $x=0$. Fungsi limit tidak terbatas.
+
+##### Teorema Dini: kapan titik demi titik cukup?
+
+Pada interval kompak, jika fungsi-fungsi kontinu $f_n$ monoton terhadap indeks dan menuju fungsi kontinu $f$ titik demi titik, konvergensinya seragam. Ini teorema Dini; pembuktian lewat finite cover dan subsequence secara lengkap ada di [CII12.06](books/calculus-2/ch12-01b-dini-regulated-fractal.md). Di sini gunakan untuk latihan yang menyebut Dini atau verifikasi langsung dengan supremum.
+
+##### Nilai fungsi pada titik yang bergerak
+
+Jika $f_n\to f$ seragam dan $f$ kontinu, maka untuk setiap barisan $x_n\in A$ dengan $x_n\to x\in A$,
+
+```math
+f_n(x_n)\to f(x).
+```
+
+Buktinya adalah ketaksamaan
+
+```math
+|f_n(x_n)-f(x)|
+\le\|f_n-f\|_\infty+|f(x_n)-f(x)|.
+```
+
+Kedua suku menuju nol.
+
+Jika kita tidak mengasumsikan kontinuitas $f$, pernyataan ini dapat gagal meskipun konvergensi seragam: ambil barisan konstan yang sama dengan fungsi loncat dan pilih titik yang mendekati titik loncat dari sisi lain.
+
+Pada interval kompak, terdapat implikasi balik. Asumsikan $f$ kontinu dan untuk setiap barisan konvergen $x_n\to x$ dalam interval kita mempunyai $f_n(x_n)\to f(x)$. Jika konvergensi tidak seragam, pilih indeks $n_j$ dan titik $x_j$ yang melanggar batas galat. Pilih subsekuens $x_j\to x_*$, lalu bentuk barisan penuh $y_n$ dengan $y_{n_j}=x_j$ dan $y_n=x_*$ untuk indeks lain. Maka $y_n\to x_*$. Hipotesis memberi $f_{n_j}(x_j)\to f(x_*)$, dan kontinuitas memberi $f(x_j)\to f(x_*)$. Selisih menuju nol, kontradiksi. Jadi konvergensinya seragam.
+
+#### Integral limit fungsi (CII12.03)
+
+Kita sekarang membahas **pertukaran limit dan integral**. Pertukaran berarti mengubah urutan dua operasi:
+
+```math
+\lim_{n\to\infty}\int_a^b f_n(x)dx
+\quad \text{dan}\quad
+\int_a^b\lim_{n\to\infty} f_n(x)dx.
+```
+
+Kedua ekspresi tidak selalu sama.
+
+##### Limit seragam fungsi Riemann-integrabel
+
+Jika setiap $f_n$ Riemann-integrabel pada interval tertutup berhingga $[a,b]$ dan $f_n\to f$ seragam pada interval itu, maka $f$ Riemann-integrabel dan
+
+```math
+\lim_{n\to\infty}\int_a^b f_n(x)dx
+=\int_a^b f(x)dx.
+```
+
+Mari kita buktikan dua klaim tersebut terpisah.
+
+**Pertama: keterintegralan limit.**
+
+Jika $a=b$, semua integral bernilai nol dan pernyataan jelas. Asumsikan $a\lt b$.
+
+Dari teorema keterbatasan sebelumnya, $f$ terbatas.
+
+Ambil $\varepsilon\gt 0$. Pilih $N$ sehingga
+
+```math
+\|f-f_N\|_\infty\lt \frac{\varepsilon}{4(b-a)}.
+```
+
+Karena $f_N$ Riemann-integrabel, terdapat partisi $P$ sehingga
+
+```math
+U(f_N,P)-L(f_N,P)\lt \frac{\varepsilon}{2}.
+```
+
+Di setiap potongan, supremum $f$ tidak lebih besar daripada supremum $f_N$ ditambah toleransi, dan infimumnya tidak lebih kecil daripada infimum $f_N$ dikurangi toleransi.
+
+Maka
+
+```math
+\begin{aligned}
+U(f,P)-L(f,P)
+&\le U(f_N,P)-L(f_N,P)\\
+&\quad+2(b-a)\|f-f_N\|_\infty\\
+&\lt \varepsilon.
+\end{aligned}
+```
+
+Ini kriteria Darboux untuk keterintegralan Riemann. Jadi $f$ terintegralkan.
+
+**Kedua: pertukaran integral.**
+
+Karena semua fungsi yang terlibat terintegralkan,
+
+```math
+\begin{aligned}
+\left|\int_a^b f_n-\int_a^b f\right|
+&\le\int_a^b|f_n(x)-f(x)|dx\\
+&\le(b-a)\|f_n-f\|_\infty.
+\end{aligned}
+```
+
+Ruas kanan menuju nol.
+
+Bukti memberikan batas galat kuantitatif, bukan sekadar keberadaan limit.
+
+##### Contoh 4: galat yang dapat dihitung
+
+Ambil $f_n(x)=x^2+\sin(nx)/n$ pada $[-1,2]$.
+
+Limitnya $f(x)=x^2$, dan norma galat paling besar $1/n$.
+
+Jadi
+
+```math
+\left|\int_{-1}^{2}f_n(x)dx
+-\int_{-1}^{2}x^2dx\right|
+\le\frac3n.
+```
+
+Integral $x^2$ pada interval tersebut sama dengan 3. Tidak perlu mengintegralkan fungsi berfrekuensi tinggi satu per satu untuk membuktikan limitnya.
+
+##### Konvergensi titik demi titik tetapi integral tidak ikut
+
+Buat segitiga tipis pada $[0,1]$. Untuk $n\ge2$, definisikan
+
+```math
+f_n(x)=\begin{cases}
+n^2x,&0\le x\le1/n,\\
+2n-n^2x,&1/n\le x\le2/n,\\
+0,&2/n\le x\le1.
+\end{cases}
+```
+
+Fungsinya kontinu, tak negatif, memiliki lebar alas $2/n$ dan tinggi $n$.
+
+Untuk setiap $x\gt 0$, pada $n$ cukup besar berlaku $x\gt 2/n$, sehingga $f_n(x)=0$. Di nol juga selalu nol. Limit titik demi titik adalah fungsi nol.
+
+Tetapi luas segitiga selalu
+
+```math
+\int_0^1f_n(x)dx=\frac12\frac2n n=1.
+```
+
+Sementara integral fungsi limit nol.
+
+Jadi kedua ekspresi limit integral tidak sama. Fungsi semakin sempit namun semakin tinggi; massa integral tidak menghilang.
+
+Perhatikan bahwa teorema untuk limit seragam tidak diterapkan, sebab norma supremum $f_n$ malah sama dengan $n$.
+
+##### Limit titik demi titik dapat kehilangan keterintegralan
+
+Enumerasikan bilangan rasional dalam $[0,1]$ menjadi $r_1,r_2,\ldots$; ini mungkin karena rasional terhitung.
+
+Definisikan $g_n$ bernilai 1 pada titik $r_1,\dots,r_n$ dan nol di titik lain.
+
+Setiap $g_n$ Riemann-integrabel dengan integral nol, karena finit banyak nilai titik tunggal tidak memengaruhi integral.
+
+Limit titik demi titiknya adalah fungsi yang bernilai 1 pada semua rasional dan nol pada semua irasional.
+
+Pada setiap potongan interval tak degenerat, terdapat rasional dan irasional. Supremumnya 1 dan infimumnya 0. Jadi selisih jumlah atas dan bawah selalu 1 pada $[0,1]$. Fungsi limit tidak Riemann-integrabel.
+
+Ini memperjelas mengapa bukti keterintegralan limit dalam teorema sebelumnya penting.
+
+##### Interval yang panjangnya tak hingga
+
+Bahkan konvergensi seragam pada $[0,\infty)$ saja tidak cukup untuk menukar integral tak wajar.
+
+Ambil $f_n(x)=1/n$ pada $[n,2n]$ dan nol di luar interval tersebut.
+
+Norma supremumnya $1/n$, sehingga $f_n\to0$ seragam pada $[0,\infty)$.
+
+Namun
+
+```math
+\int_0^\infty f_n(x)dx=\frac1n(2n-n)=1.
+```
+
+Massa bergeser semakin jauh ke kanan, bukan menghilang.
+
+Untuk pertukaran limit pada domain tak terbatas, kita membutuhkan pengendalian ekor tambahan atau teorema konvergensi integral yang cocok.
+
+##### Batas integral yang ikut bergerak
+
+Misalkan $f_n\to f$ seragam pada $[0,1]$ dan semua terintegralkan.
+
+Untuk batas atas $b_n\in[0,1]$ dengan $b_n\to b$, kita memiliki
+
+```math
+\int_0^{b_n}f_n(x)dx\to\int_0^b f(x)dx.
+```
+
+Buktinya: tambahkan dan kurangi $\int_0^{b_n}f$. Selisih pertama dibatasi $\|f_n-f\|_\infty$ (panjang interval kurang dari satu). Selisih kedua dibatasi $B|b_n-b|$ jika $|f|\le B$. Kedua batas menuju nol.
+
+##### Perspektif tambahan: integrasi fungsi teregulasi
+
+Fungsi teregulasi merupakan limit seragam fungsi tangga pada interval tertutup. Integral tangga dan teorema limit seragam menjelaskan mengapa fungsi ini integrabel. Karakterisasi lewat limit satu sisi dan pembuktian lengkap konstruksi integral berada di [CII12.07](books/calculus-2/ch12-01b-dini-regulated-fractal.md). Perhatikan fungsi Riemann-integrabel belum tentu teregulasi.
+
+#### Limit turunan: syarat yang lebih kuat (CII12.04)
+
+Bisakah kita menulis
+
+```math
+\frac d{dx}\left(\lim_{n\to\infty}f_n(x)\right)
+=\lim_{n\to\infty}f_n'(x)?
+```
+
+Tidak selalu, bahkan jika $f_n\to f$ seragam.
+
+##### Kontra-contoh: limit tidak terdiferensialkan
+
+Ambil
+
+```math
+f_n(x)=\sqrt{x^2+1/n},\qquad x\in\mathbb R.
+```
+
+Setiap $f_n$ mulus, tetapi kita sudah menunjukkan bahwa $f_n\to |x|$ seragam. Fungsi limit tidak terdiferensialkan di nol.
+
+Jadi sifat terdiferensialkan tidak dipertahankan oleh konvergensi seragam fungsi saja.
+
+##### Kontra-contoh: osilasi kecil tetapi turunan besar
+
+Ambil $f_n(x)=\sin(n^2x)/n$.
+
+Karena $|f_n|\le1/n$, fungsi-fungsi tersebut menuju nol secara seragam pada $\mathbb R$.
+
+Tetapi
+
+```math
+f_n'(x)=n\cos(n^2x).
+```
+
+Di $x=0$, turunan bernilai $n$, yang tidak memiliki limit berhingga. Turunan fungsi limit adalah nol, tetapi limit turunan bahkan tidak ada.
+
+Amplitudo kecil tidak berarti kemiringan kecil.
+
+Ada juga kegagalan yang lebih halus: definisikan $f_n(x)=x/(1+n^2x^2)$ pada $\mathbb R$.
+
+Dengan $t=nx$ dan $|t|/(1+t^2)\le1/2$, kita memperoleh norma supremum $f_n$ tidak lebih dari $1/(2n)$, sehingga konvergen seragam menuju nol.
+
+Turunannya
+
+```math
+f_n'(x)=\frac{1-n^2x^2}{(1+n^2x^2)^2}.
+```
+
+Untuk setiap $x\ne0$, nilai ini menuju nol; di nol selalu 1. Jadi limit turunan ada di setiap titik, tetapi berbeda dari turunan limit di nol. Konvergensi titik demi titik turunan pun tidak cukup.
+
+##### Teorema limit turunan dan satu nilai awal
+
+Misalkan pada interval tertutup berhingga $[a,b]$, setiap $f_n$ terdiferensialkan dengan turunan Riemann-integrabel. Asumsikan:
+
+1. Turunan $f_n'$ konvergen seragam pada $[a,b]$ ke fungsi kontinu $g$.
+2. Untuk suatu titik $x_0\in[a,b]$, barisan bilangan $f_n(x_0)$ konvergen ke $c$.
+
+Maka $f_n$ konvergen seragam menuju fungsi
+
+```math
+f(x)=c+\int_{x_0}^x g(t)dt.
+```
+
+Fungsi tersebut terdiferensialkan, dan $f'(x)=g(x)$ (di ujung, pahami turunan satu sisi).
+
+Jika $f_n'\in C([a,b])$, kontinuitas $g$ sudah mengikuti teorema limit seragam fungsi kontinu. Tetapi jika turunan $f_n'$ hanya terintegralkan, hipotesis kontinuitas $g$ perlu disebutkan dalam bukti berbasis Teorema Dasar Kalkulus ini.
+
+##### Bukti dengan integral
+
+Teorema Dasar Kalkulus untuk turunan yang integrabel memberikan
+
+```math
+f_n(x)=f_n(x_0)+\int_{x_0}^{x}f_n'(t)dt.
+```
+
+Evaluasi selisih dengan calon limit:
+
+```math
+\begin{aligned}
+|f_n(x)-f(x)|
+&\le |f_n(x_0)-c|
++\left|\int_{x_0}^x(f_n'-g)\right|\\
+&\le |f_n(x_0)-c|+(b-a)\|f_n'-g\|_\infty.
+\end{aligned}
+```
+
+Kedua suku di ruas kanan menuju nol, tanpa bergantung pada $x$. Jadi konvergensi seragam.
+
+Karena $g$ kontinu, Teorema Dasar Kalkulus memberi turunan $f'=g$.
+
+Nilai pada satu titik diperlukan agar konstanta integrasi tidak berubah tanpa kendali. Misalnya $f_n(x)=n$ mempunyai turunan nol untuk semua $n$, tetapi fungsi itu tidak mendekati fungsi real berhingga di titik mana pun.
+
+##### Bentuk lebih umum dengan Teorema Nilai Rata-rata
+
+Sebenarnya terdapat bentuk teorema yang tidak memerlukan kontinuitas $g$ secara eksplisit, jika setiap $f_n$ terdiferensialkan dan turunan-turunannya konvergen seragam.
+
+Dengan Teorema Nilai Rata-rata pada $f_n-f_m$,
+
+```math
+|f_n(x)-f_m(x)|
+\le |f_n(x_0)-f_m(x_0)|
++(b-a)\|f_n'-f_m'\|_\infty.
+```
+
+Kondisi satu nilai awal dan konvergensi seragam turunan membuktikan barisan fungsi Cauchy seragam, sehingga mempunyai limit seragam $f$.
+
+Untuk titik interior $x$ dan $h\ne0$ cukup kecil, terapkan Teorema Nilai Rata-rata pada $f_m-f_n$:
+
+```math
+\left|
+\frac{f_m(x+h)-f_m(x)}h
+-\frac{f_n(x+h)-f_n(x)}h
+\right|
+\le\|f_m'-f_n'\|_\infty.
+```
+
+Tahan $n$ tetap, lalu ambil $m\to\infty$. Sisi kiri menuju selisih hasil bagi dari $f$ dan $f_n$; sisi kanan dibatasi pada limit oleh $\|g-f_n'\|_\infty$.
+
+Pilih $n$ agar dua galat turunan $f_n'-g$ kecil, lalu pilih $h$ kecil agar hasil bagi dari $f_n$ mendekati $f_n'(x)$. Argumen tiga suku menunjukkan hasil bagi dari $f$ mendekati $g(x)$.
+
+Jadi $f'=g$ walaupun kita tidak mengasumsikan $g$ kontinu. Bentuk ini berguna ketika turunan sendiri tidak harus kontinu. Namun pada aplikasi deret fungsi mulus, bentuk pertama sering lebih sederhana.
+
+##### Contoh 5: membuat turunan mendekat dari satu titik
+
+Misalkan $f_n(x)=c_n+\int_0^x(3t^2+\sin(nt)/n)dt$ pada $[0,1]$ dan $c_n\to2$.
+
+Maka
+
+```math
+f_n'(x)=3x^2+\frac{\sin(nx)}n
+\quad\longrightarrow\quad g(x)=3x^2
+```
+
+secara seragam. Satu nilai awal $f_n(0)=c_n\to2$.
+
+Teorema memberi $f_n\to2+x^3$ seragam, dan turunan limit $3x^2$.
+
+##### Panjang kurva tidak otomatis mengikuti limit seragam
+
+Kita sudah belajar bahwa panjang grafik bergantung pada turunan.
+
+Definisikan $f_n(x)=\operatorname{dist}(nx,\mathbb Z)/n$ untuk $0\le x\le1$. Fungsi jarak ke bilangan bulat membentuk gelombang segitiga: setiap selang panjang $1/n$ terdiri dari dua ruas dengan kemiringan $+1$ dan $-1$.
+
+Karena tinggi maksimum $1/(2n)$, fungsi menuju nol seragam.
+
+Namun panjang setiap grafik adalah $\sqrt2$: setiap ruas memiliki panjang $\sqrt2$ kali perpindahan horizontal dan seluruh perpindahan horizontal berjumlah 1.
+
+Grafik fungsi limit panjangnya 1, bukan $\sqrt2$.
+
+Ini menunjukkan bahwa kontrol galat posisi saja tidak menjamin kontrol besaran yang bergantung pada turunan atau variasi sepanjang lintasan.
+
+#### Cauchy seragam dan uji-M Weierstrass (CII12.05)
+
+Kita sudah mengenal kriteria Cauchy untuk barisan bilangan. Sekarang terapkan gagasan tersebut pada barisan fungsi.
+
+##### Kriteria Cauchy seragam
+
+Barisan fungsi $f_n:A\to\mathbb R$ disebut Cauchy seragam jika
+
+```math
+\forall\varepsilon\gt 0,\ \exists N:
+\ \forall m,n\ge N,\ \forall x\in A,\quad
+|f_n(x)-f_m(x)|\lt \varepsilon.
+```
+
+Barisan tersebut konvergen seragam ke suatu fungsi real pada $A$ jika dan hanya jika ia Cauchy seragam.
+
+Jika $f_n\to f$ seragam, ketaksamaan segitiga langsung menghasilkan syarat Cauchy seragam.
+
+Sebaliknya, jika barisan Cauchy seragam, pada setiap $x$ tetap barisan bilangan $f_n(x)$ merupakan barisan Cauchy. Kelengkapan real memberi limit $f(x)$.
+
+Ambil $\varepsilon\gt 0$ dan pilih indeks $N$ sehingga selisih $|f_n(x)-f_m(x)|\lt \varepsilon/2$ untuk semua $m,n\ge N$ dan semua $x$.
+
+Tetapkan $n\ge N$ lalu biarkan $m\to\infty$ pada setiap $x$. Hasilnya
+
+```math
+|f_n(x)-f(x)|\le\frac{\varepsilon}{2}\lt \varepsilon
+```
+
+untuk semua $x$. Karena $N$ sama, konvergensinya seragam.
+
+Kriteria ini berguna jika fungsi limit belum diketahui.
+
+##### Deret fungsi
+
+Deret fungsi
+
+```math
+\sum_{n=1}^{\infty}u_n(x)
+```
+
+didefinisikan melalui barisan jumlah parsial
+
+```math
+S_N(x)=\sum_{n=1}^N u_n(x).
+```
+
+Deret konvergen seragam jika $S_N$ konvergen seragam. Perhatikan bahwa konvergensi seragam suku $u_n\to0$ sendiri tidak cukup.
+
+Misalnya $u_n(x)=1/n$ untuk semua $x$, jelas menuju nol secara seragam, tetapi deret harmonik divergen.
+
+Sesuai kriteria Cauchy, deret fungsi konvergen seragam tepat jika untuk setiap $\varepsilon\gt 0$ ada $N$ sehingga
+
+```math
+\left|\sum_{k=n+1}^m u_k(x)\right|\lt \varepsilon
+```
+
+untuk semua $m\gt n\ge N$ dan semua $x$.
+
+##### Uji-M Weierstrass
+
+Misalkan ada deret bilangan nonnegatif $\sum M_n$ yang konvergen dan
+
+```math
+|u_n(x)|\le M_n
+\quad\text{untuk semua }x\in A.
+```
+
+Maka $\sum u_n(x)$ konvergen mutlak pada setiap $x$, dan konvergen seragam pada $A$.
+
+**Bukti.** Pada setiap $x$ tetap, $\sum|u_n(x)|\le\sum M_n$ sebagai perbandingan deret nonnegatif; maka konvergen mutlak.
+
+Untuk seragam, gunakan ekor:
+
+```math
+\sup_{x\in A}\left|\sum_{k=n+1}^{\infty}u_k(x)\right|
+\le\sum_{k=n+1}^{\infty}M_k.
+```
+
+Sisi kanan tidak bergantung pada $x$ dan menuju nol. Jadi konvergen seragam.
+
+M pada nama uji mengingatkan kita pada sebuah *majoran*, yaitu batas atas magnitudo suku. Uji ini merupakan syarat cukup, bukan syarat perlu.
+
+##### Contoh 6: deret trigonometri dengan peluruhan geometri
+
+```math
+F(x)=\sum_{n=1}^{\infty}\frac{\sin(3nx)}{4^n}.
+```
+
+Untuk seluruh real, tetapkan $M_n=4^{-n}$. Deret majoran geometri konvergen. Maka $F$ kontinu (limit seragam jumlah parsial yang kontinu), dan pada interval berhingga kita dapat mengintegralkan suku demi suku.
+
+Galat setelah memakai $N$ suku dibatasi
+
+```math
+\sum_{n=N+1}^{\infty}4^{-n}=\frac{4^{-N}}3.
+```
+
+Kita mendapat jaminan galat grafik di seluruh domain.
+
+##### Contoh 7: uji pada deret turunan
+
+Ambil
+
+```math
+F(x)=\sum_{n=1}^{\infty}\frac{\sin(nx)}{n^3}.
+```
+
+Suku asal dibatasi $1/n^3$. Turunannya $n\cos(nx)/n^3=\cos(nx)/n^2$, juga mempunyai majoran yang konvergen.
+
+Kedua deret konvergen seragam, dan jumlah parsial di titik 0 selalu nol.
+
+Teorema turunan memberi
+
+```math
+F'(x)=\sum_{n=1}^{\infty}\frac{\cos(nx)}{n^2}.
+```
+
+Sekarang bukan manipulasi simbolis. Kita telah membuktikan syarat teorema yang mengizinkannya.
+
+Namun kita belum otomatis boleh menurunkan lagi: deret magnitudo suku turunan kedua hanya memiliki batas $1/n$, yang divergen. Kegagalan uji-M itu sendiri tidak membuktikan bahwa turunan kedua tidak ada; ia hanya berarti bukti ini tidak cukup.
+
+##### Uji-M bukan syarat perlu
+
+Definisikan $u_n$ pada $[0,1]$ sebagai fungsi segitiga dengan penyangga interval $[1/(n+1),1/n]$, tinggi $1/n$, dan nilai nol pada kedua ujung serta di luar interval itu.
+
+Penyangga bagian yang tidak nol saling lepas. Untuk setiap titik $x$, paling banyak satu suku tidak nol.
+
+Setelah $N$ suku, sisa seluruh deret pada setiap titik paling besar $1/(N+1)$. Jadi deret konvergen seragam.
+
+Tetapi $\sup|u_n|=1/n$. Tidak ada majoran $M_n$ dengan $\sum M_n$ konvergen yang memenuhi syarat uji-M, karena harus $M_n\ge1/n$.
+
+Maka konvergensi seragam tidak mengimplikasikan bahwa deret norma supremum sukunya konvergen.
+
+##### Uji Leibniz versi seragam
+
+Ambil $u_n(x)=(-1)^{n+1}b_n(x)$, dengan $b_n(x)\ge0$ dan tidak meningkat terhadap $n$ untuk setiap $x$.
+
+Jika $b_n(x)\to0$ seragam pada $A$, maka untuk setiap $x$ teorema Leibniz berlaku. Galat suku setelah $N$ memenuhi
+
+```math
+|S(x)-S_N(x)|\le b_{N+1}(x).
+```
+
+Ambil supremum: galat menuju nol seragam.
+
+Contoh $\sum_{n=1}^\infty(-1)^n/(n+x)$ pada $x\ge0$, mempunyai $b_n(x)\le1/n$, dan $b_{n+1}(x)\le b_n(x)$.
+
+Batas galat seragam $1/(N+1)$. Deret konvergen seragam walaupun deret majoran harmonik divergen, dan deret magnitudo divergen untuk setiap $x$ tetap.
+
+##### Fungsi kontinu yang tidak terdiferensialkan di mana pun
+
+Dengan $d(t)=\operatorname{dist}(t,\mathbb Z)$, fungsi Takagi $F(x)=\sum_{n=0}^\infty 2^{-n}d(2^nx)$ kontinu melalui uji-M ($0\le d\le1/2$). Namun $F$ tidak memiliki derivative di titik mana pun. Pembuktian lengkap dengan secant dyadic dan selisih kemiringan berturut-turut ada di [CII12.08](books/calculus-2/ch12-01b-dini-regulated-fractal.md); hasil ini bukan kesimpulan dari M-test saja. Ini memberikan alasan kuat untuk menjaga perbedaan uniform function convergence dan derivative convergence.
+
+#### Latihan bertingkat
+
+Untuk setiap soal, sebutkan domain dan jenis konvergensi. Jika konvergensi seragam gagal, cari toleransi tetap serta titik yang boleh bergantung pada indeks. Jika seragam berlaku, tunjukkan batas galat yang tidak bergantung pada titik.
+
+##### A. Konvergensi titik demi titik dan seragam (1–13)
+
+1. Tentukan limit $f_n(x)=x/(n+1)$ pada $[0,2]$. Buktikan apakah seragam.
+2. Kerjakan soal 1 pada $\mathbb R$.
+3. Tentukan limit $(x/2)^n$ pada $[0,2]$ dan pada $[0,1]$; bandingkan konvergensinya.
+4. Tentukan limit $e^{-nx}$ pada $[0,1]$. Apakah seragam?
+5. Tentukan limit $e^{-nx}$ pada $[1,\infty)$. Apakah seragam?
+6. Tentukan limit $x/(1+nx)$ pada $x\ge0$. Berikan batas galat seragam.
+7. Tentukan limit $nx/(1+n+x)$ pada $[0,\infty)$ dan pada $[0,2]$.
+8. Tentukan limit $\sqrt{x^2+4/n}-|x|$ pada $\mathbb R$.
+9. Tentukan limit $n(\sqrt{x+1/n}-\sqrt x)$ pada $[1,\infty)$. Gunakan rasionalisasi untuk memeriksa seragam.
+10. Kerjakan soal 9 pada $[0,\infty)$; apakah limit real berhingga ada di setiap titik?
+11. Tentukan limit $x^n(1-x^n)$ pada $[0,1]$ dan supremum galatnya.
+12. Untuk $f_n(x)=1/(1+nx^2)$, tentukan limit titik demi titik pada $\mathbb R$ dan periksa seragam.
+13. Tuliskan negasi konvergensi seragam. Gunakan definisi atau negasinya untuk membuktikan bahwa $\sin(nx)/n$ menuju nol seragam, tetapi $x/(n+x)$ tidak seragam menuju nol pada $x\ge0$.
+
+##### B. Kontinuitas dan Dini (14–22)
+
+14. Buktikan bahwa fungsi limit seragam dari fungsi kontinu adalah kontinu. Gunakan tiga suku epsilon.
+15. Apakah limit seragam dari fungsi kontinu pada $(0,1)$ harus kontinu di 0? Jelaskan domain dan beri contoh.
+16. Berikan bukti $f_n(x)=\sqrt{x^2+1/n}\to|x|$ seragam pada $\mathbb R$; jelaskan mengapa ini tidak menyangkal teorema kontinuitas.
+17. Berikan contoh fungsi yang kontinu tidak seragam pada $\mathbb R$ namun merupakan limit seragam suatu barisan fungsi kontinu.
+18. Buktikan bahwa limit seragam fungsi-fungsi kontinu seragam juga kontinu seragam.
+19. Gunakan Teorema Dini pada $f_n(x)=1/(1+n+x)$ di $[0,2]$.
+20. Mengapa Teorema Dini tidak dapat digunakan untuk $f_n(x)=x^n$ pada $[0,1]$?
+21. Misalkan $f_n\to f$ seragam pada $[0,2]$, $f$ kontinu, dan $x_n=1+1/n$. Buktikan $f_n(x_n)\to f(1)$.
+22. Temukan barisan fungsi kontinu yang menuju fungsi tak terbatas secara titik demi titik pada $[0,1]$, tetapi setiap fungsi anggota terbatas.
+
+##### C. Integral limit (23–33)
+
+23. Jika $\|f_n-f\|_\infty\le 2/n$ pada $[2,7]$, batasi galat integral.
+24. Hitung $\lim_{n\to\infty}\int_0^2(3x+\cos(nx)/n)dx$ tanpa menghitung integral kosinus secara eksplisit.
+25. Untuk $f_n(x)=x^n$ pada $[0,1]$, hitung limit integral dan integral limit. Apakah kesamaan tersebut membuktikan konvergensi seragam?
+26. Buat fungsi segitiga tinggi $2n$ dan lebar alas $1/n$ dengan penyangga $[0,1/n]$. Tentukan limit titik demi titik dan nilai integral pada $[0,1]$.
+27. Ambil $g_n=1/n^2$ pada $[0,n^2]$ dan nol di luar. Tentukan norma supremum dan integral dari 0 ke tak hingga.
+28. Buktikan bahwa limit seragam fungsi Riemann-integrabel tetap Riemann-integrabel dengan kriteria Darboux.
+29. Misalkan $f$ terintegralkan dan $|f|\le4$ pada $[0,1]$, $f_n\to f$ seragam, serta $b_n=1-1/n$. Berikan batas galat antara $\int_0^{b_n}f_n$ dan $\int_0^1f$.
+30. Misalkan fungsi tangga $s_n\to f$ seragam pada $[a,b]$. Buktikan barisan integralnya merupakan barisan Cauchy bilangan real.
+31. Berikan fungsi Riemann-integrabel yang tidak teregulasi pada $[0,1]$, dan jelaskan alasannya.
+32. Buat barisan fungsi Riemann-integrabel yang limit titik demi titiknya bukan fungsi Riemann-integrabel.
+33. Pada $[0,1]$, buat $s_n$ fungsi tangga yang pada potongan $[k/n,(k+1)/n)$ bernilai $k/n$. Tentukan limit seragam dan limit integral.
+
+##### D. Turunan (34–41)
+
+34. Tentukan limit fungsi dan limit turunan $f_n(x)=\sin(nx)/n$ pada $x=0$. Apakah keduanya dapat ditukar?
+35. Tentukan limit seragam $f_n(x)=\sqrt{x^2+1/n}$, lalu tunjukkan limitnya tidak terdiferensialkan di nol.
+36. Ambil $f_n(x)=n+x^2$. Apakah turunan konvergen seragam pada $[0,1]$? Apakah fungsi konvergen titik demi titik?
+37. Ambil $f_n(0)=1+1/n$, $f_n'(x)=2x+\cos(nx)/n$, pada $[0,2]$. Tentukan limit fungsi dan batas galat seragam.
+38. Buktikan teorema limit turunan menggunakan satu nilai awal serta integrasi, dengan asumsi limit turunan kontinu.
+39. Buktikan bahwa jika $f_n$ terdiferensialkan dan $f_n'$ konvergen seragam, maka satu nilai awal yang Cauchy menjamin $f_n$ Cauchy seragam. Gunakan Teorema Nilai Rata-rata.
+40. Misalkan $f$ terdiferensialkan pada seluruh $\mathbb R$. Tunjukkan bahwa $f'$ adalah limit titik demi titik suatu barisan fungsi kontinu, meski $f'$ sendiri mungkin tidak kontinu.
+41. Berikan contoh konvergensi seragam fungsi dengan panjang grafik yang tidak konvergen ke panjang grafik limit.
+
+##### E. Cauchy seragam dan deret fungsi (42–50)
+
+42. Buktikan kriteria Cauchy seragam untuk barisan fungsi bernilai real.
+43. Tentukan apakah $\sum_{n=1}^{\infty}\cos(2nx)/3^n$ konvergen seragam pada $\mathbb R$ dan beri batas sisa.
+44. Tentukan apakah $\sum_{n=1}^{\infty}x^n/n^2$ konvergen seragam pada $[-1,1]$. Gunakan uji-M.
+45. Tentukan apakah $\sum_{n=1}^{\infty}x^n/n$ konvergen seragam pada $[-1/2,1/2]$. Apakah kesimpulan yang sama langsung berlaku pada $[-1,1]$?
+46. Buktikan bahwa $\sum_{n=1}^{\infty}\sin(nx)/n^4$ dapat diturunkan suku demi suku pada setiap interval tertutup berhingga, dan tulis turunannya.
+47. Buktikan bahwa $\sum_{n=1}^{\infty}(-1)^{n+1}/(2n+x)$ konvergen seragam pada $[0,\infty)$, meskipun uji-M dengan batas supremum tidak berhasil.
+48. Berikan contoh deret fungsi nonnegatif yang konvergen seragam tetapi $\sum\sup |u_n|$ divergen.
+49. Jelaskan perbedaan konvergensi seragam suku $u_n\to0$ dan deret $\sum u_n$ konvergen seragam; berikan contoh penyangkal implikasi balik.
+50. Untuk $F(x)=\sum_{n=0}^{\infty}3^{-n}d(3^nx)$ dengan $d(t)=\operatorname{dist}(t,\mathbb Z)$, tunjukkan konvergensi seragam dan kontinuitas. Apakah bukti paritas interval diadik langsung membuktikan fungsi ini tidak terdiferensialkan di mana pun?
+
+#### Pembahasan latihan
+
+##### A. Jenis limit
+
+1. Limitnya nol. Norma supremum $2/(n+1)\to0$, jadi seragam.
+2. Untuk setiap $x$ tetap, limitnya nol. Tetapi galat tak terbatas pada $\mathbb R$; pilih $x_n=n+1$ sehingga galat 1. Tidak seragam.
+3. Pada $[0,2]$, limit nol jika $x\lt 2$, dan satu di $x=2$. Pilih $x_n=2(1/2)^{1/n}$; galat $1/2$. Tidak seragam. Pada $[0,1]$, galat $\le2^{-n}$ sehingga seragam.
+4. Limit satu di nol dan nol di $x\gt 0$. Pilih $x_n=1/n$ yang positif; nilai $e^{-1}$ tetap, bukan nol. Tidak seragam.
+5. Limit nol untuk semua titik domain. Karena $e^{-nx}\le e^{-n}$ jika $x\ge1$, konvergen seragam.
+6. Untuk $x\gt 0$, $0\le x/(1+nx)\le1/n$, dan di nol nilainya nol. Seragam ke nol pada seluruh domain.
+7. Untuk $x$ tetap, limit $x$. Selisihnya $x-nx/(1+n+x)=x(1+x)/(1+n+x)$. Pada $[0,2]$ dibatasi $6/n$, sehingga seragam. Pada domain tak terbatas, pilih $x_n=n$, selisihnya $n(n+1)/(2n+1)$, tidak menuju nol. Tidak seragam.
+8. Ketaksamaan akar memberi $0\le\sqrt{x^2+4/n}-|x|\le2/\sqrt n$. Limit nol seragam bahkan di nol.
+9. Rasionalisasi menghasilkan $f_n(x)=1/(\sqrt{x+1/n}+\sqrt x)$, limit $1/(2\sqrt x)$ untuk $x\ge1$. Selisih mutlak
+
+```math
+\frac{\sqrt{x+1/n}-\sqrt x}
+{2\sqrt x(\sqrt{x+1/n}+\sqrt x)}
+=\frac{1/n}{2\sqrt x(\sqrt{x+1/n}+\sqrt x)^2}
+\le\frac1{8n}.
+```
+
+Jadi seragam pada domain tersebut.
+
+10. Pada nol, nilai $n\sqrt{1/n}=\sqrt n$ divergen, sehingga tidak ada limit fungsi bernilai real pada seluruh $[0,\infty)$. Pada $x\gt 0$ tetap terdapat limit $1/(2\sqrt x)$.
+11. Limit nol, termasuk di 1. Dengan $y=x^n$, fungsi $y(1-y)$ memiliki maksimum $1/4$ di $y=1/2$. Titik $x=(1/2)^{1/n}$ mencapai galat itu. Tidak seragam.
+12. Limit bernilai 1 di nol, nol di tempat lain. Pilih $x_n=1/\sqrt n$, sehingga $f_n(x_n)=1/2$ sedangkan limit di titik itu nol. Tidak seragam.
+13. Negasi: ada $\varepsilon_0\gt 0$ sehingga untuk setiap $N$ terdapat $n\ge N,x\in A$ dengan galat paling sedikit $\varepsilon_0$. Untuk $\sin(nx)/n$, pilih $N\gt 1/\varepsilon$; semua galat kurang dari $\varepsilon$, sehingga negasi tidak berlaku. Untuk $x/(n+x)$, pilih $x_n=n$ dan $\varepsilon_0=1/2$. Negasi berlaku.
+
+##### B. Kontinuitas dan Dini
+
+14. Pilih $N$ dengan $|f_N-f|\lt \varepsilon/3$ seragam, lalu pilih $\delta$ dari kontinuitas $f_N$ di titik sasaran. Tambahkan dan kurangi $f_N(x)$ dan $f_N(x_0)$. Tiga suku galat masing-masing kurang dari $\varepsilon/3$, sehingga hasil kurang dari $\varepsilon$.
+15. Teorema hanya menjamin kontinuitas di titik domain $(0,1)$. Misalnya $f_n(x)=1/x$ untuk semua $n$; konvergensi seragam karena galat nol, tetapi tidak punya perluasan kontinu bernilai real di nol.
+16. Ketaksamaan akar memberi $|\sqrt{x^2+1/n}-|x||\le1/\sqrt n$. Limit $|x|$ kontinu pada semua real, jadi sesuai teorema. Ia tidak terdiferensialkan di nol, yang merupakan sifat berbeda.
+17. Ambil $f_n(x)=x^2+1/n$, limit $x^2$, dengan norma galat $1/n$. Fungsi limit tidak kontinu seragam di real: untuk $x=n$, $y=n+1/n$, jarak input $1/n$ menuju nol tetapi selisih nilai $2+1/n^2$ tidak.
+18. Pilih $N$ agar $\|f_N-f\|_\infty\lt \varepsilon/3$. Karena $f_N$ kontinu seragam, satu $\delta$ berlaku untuk setiap pasangan $x,y$ dengan $|x-y|\lt \delta$. Ketaksamaan tiga suku membatasi $|f(x)-f(y)|\lt \varepsilon$, membuktikan kontinuitas seragam.
+19. Semua fungsi dan limit nol kontinu, domain kompak, dan $f_{n+1}\le f_n$. Dini memberi seragam; pemeriksaan langsung $\|f_n\|_\infty=1/(1+n)\to0$.
+20. Barisan $x^n$ menurun terhadap indeks dan setiap anggota kontinu, tetapi limit meloncat di 1. Hipotesis kontinuitas limit gagal.
+21. Ketaksamaan $|f_n(x_n)-f(1)|\le\|f_n-f\|_\infty+|f(x_n)-f(1)|$. Kedua suku menuju nol.
+22. Contoh lain dari uraian: definisikan $h_n(x)=n^2x$ untuk $0\le x\le1/n$, dan $1/x$ untuk $x\ge1/n$. Kontinu dan terbatas bagi tiap $n$. Limit nol di 0 dan $1/x$ untuk $x\gt 0$, yang tidak terbatas. Tidak seragam.
+
+##### C. Integral limit
+
+23. Panjang interval 5, sehingga galat paling besar $10/n$.
+24. $f_n$ mendekati $3x$ seragam karena galat paling besar $1/n$. Jadi limit integral $[3x^2/2]_0^2=6$.
+25. $\int_0^1 x^n dx=1/(n+1)\to0$. Limit fungsi bernilai 0 kecuali di 1, sehingga integral limit juga nol. Kesamaan integral tidak membuktikan seragam: contoh $x^n$ tidak seragam.
+26. Definisikan $g_n(x)=4n^2x$ pada $[0,1/(2n)]$, $g_n(x)=4n-4n^2x$ pada $[1/(2n),1/n]$, dan nol di luar. Tinggi di tengah adalah $2n$. Limit titik demi titik nol. Luas adalah $(1/2)(1/n)(2n)=1$.
+27. Norma supremum $1/n^2\to0$ sehingga seragam menuju nol pada seluruh domain. Tetapi integral $n^2/n^2=1$. Ekornya tidak dikendalikan seragam.
+28. Pilih $N$ sehingga $\|f-f_N\|_\infty\lt \varepsilon/[4(b-a)]$. Pilih partisi $P$ dengan $U(f_N,P)-L(f_N,P)\lt \varepsilon/2$. Osilasi $f$ pada setiap potongan paling besar osilasi $f_N$ ditambah dua kali norma galat, sehingga selisih Darboux kurang dari $\varepsilon$. Jadi $f$ integrabel.
+29. Tambahkan dan kurangi $\int_0^{b_n}f$. Galat dibatasi $\|f_n-f\|_\infty+4(1-b_n)=\|f_n-f\|_\infty+4/n$, menuju nol.
+30. Karena $s_n\to f$ seragam, $\|s_n-s_m\|_\infty\to0$ saat kedua indeks besar. Selisih integral dibatasi $(b-a)$ kali norma tersebut, jadi Cauchy.
+31. $\sin(1/x)$ pada $x\gt 0$ dan nol di 0. Terbatas, kontinu jauh dari nol; potongan kecil dekat nol dapat memberi selisih Darboux sekecil mungkin. Tetapi dua barisan menuju nol menghasilkan nilai 1 dan -1. Tidak ada limit kanan; fungsi teregulasi selalu mempunyai limit satu sisi, sehingga contoh bukan teregulasi.
+32. Enumerasikan rasional dalam $[0,1]$ dan ambil $g_n$ bernilai 1 pada finit banyak rasional pertama, nol di lain tempat. Tiap fungsi memiliki integral nol. Limit bernilai satu pada seluruh rasional dan nol pada irasional, sehingga selisih jumlah atas/bawah selalu 1.
+33. Definisikan juga $s_n(1)=1$ agar galat di ujung nol. Pada setiap potongan $|s_n(x)-x|\le1/n$. Jadi seragam menuju $f(x)=x$. Integral $s_n$ adalah $\sum_{k=0}^{n-1}(k/n)(1/n)=(n-1)/(2n)\to1/2=\int_0^1x\,dx$.
+
+##### D. Limit turunan
+
+34. $f_n\to0$ seragam, tetapi $f_n'(x)=\cos(nx)$ dan $f_n'(0)=1$. Limit turunan di nol adalah 1, sedangkan turunan fungsi limit nol. Pertukaran tidak sah.
+35. Norma galat paling besar $1/\sqrt n$. Limit $|x|$ kontinu, tetapi kemiringan kiri di nol -1 dan kanan +1, sehingga tidak terdiferensialkan.
+36. $f_n'=2x$, pasti konvergen seragam ke $2x$. Tetapi nilai awal $f_n(0)=n$ divergen; untuk tiap $x$ tetap, fungsi divergen ke tak hingga.
+37. Turunan konvergen seragam ke $2x$ dengan galat $\le1/n$. Nilai awal menuju 1. Fungsi limit $1+x^2$. Batas galat seragam $\le|f_n(0)-1|+2\|f_n'-2x\|_\infty\le3/n$.
+38. Dari Teorema Dasar Kalkulus, $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n'$. Misal $c=\lim f_n(x_0)$ dan $g=\lim f_n'$. Calon limit $f=c+\int_{x_0}^x g$. Galat $\le|f_n(x_0)-c|+(b-a)\|f_n'-g\|_\infty\to0$. Karena $g$ kontinu, TDK memberi $f'=g$.
+39. Terapkan Teorema Nilai Rata-rata pada $f_n-f_m$ antara $x_0$ dan $x$. Hasil $|f_n(x)-f_m(x)|\le |f_n(x_0)-f_m(x_0)|+(b-a)\|f_n'-f_m'\|_\infty$. Kedua galat kecil saat indeks cukup besar, sehingga Cauchy seragam.
+40. Definisikan $g_n(x)=n[f(x+1/n)-f(x)]$. Karena $f$ terdiferensialkan, ia kontinu, sehingga setiap $g_n$ kontinu. Definisi turunan memberi $g_n(x)\to f'(x)$ untuk setiap $x$. Konvergensi tidak otomatis seragam.
+41. Ambil $h_n(x)=\operatorname{dist}(nx,\mathbb Z)/n$. Tinggi paling besar $1/(2n)$, sehingga limit seragam nol. Grafik terdiri dari ruas berkemiringan $\pm1$, sehingga panjang total $\sqrt2$ pada $[0,1]$, tidak mendekati panjang grafik limit yaitu 1.
+
+##### E. Cauchy dan deret fungsi
+
+42. Jika seragam ke $f$, ketaksamaan segitiga memberi selisih $f_n-f_m$ kecil secara seragam. Sebaliknya, Cauchy seragam menjamin setiap barisan nilai $f_n(x)$ Cauchy real dan memiliki limit $f(x)$. Tetapkan $n$ besar lalu ambil $m\to\infty$ dalam ketaksamaan seragam; hasil $|f_n-f|$ kecil dengan ambang $N$ yang sama. Jadi konvergen seragam.
+43. Majoran $M_n=3^{-n}$, deret geometri konvergen. Batas sisa $\sum_{n\gt N}3^{-n}=3^{-N}/2$. Seragam pada seluruh real.
+44. Pada $[-1,1]$, $|x^n/n^2|\le1/n^2$ dan deret-p konvergen. Uji-M memberi mutlak di setiap titik dan seragam.
+45. Pada $[-1/2,1/2]$, $|x^n/n|\le2^{-n}/n\le2^{-n}$, jadi seragam. Pada $[-1,1]$, di $x=1$ deret harmonik divergen, sehingga tidak bisa seragam.
+46. Majoran suku asal $1/n^4$ dan turunannya $1/n^3$ keduanya dapat dijumlahkan. Jumlah parsial di nol adalah nol. Teorema limit turunan berlaku pada tiap interval tertutup berhingga; hasil $F'(x)=\sum_{n=1}^{\infty}\cos(nx)/n^3$.
+47. Untuk setiap $x\ge0$, magnitudo $1/(2n+x)$ menurun dan menuju nol. Batas galat Leibniz $\le1/(2(N+1)+x)\le1/(2(N+1))$ bebas dari $x$. Deret seragam. Supremum magnitudo tiap suku adalah $1/(2n)$; majoran terendah ini sendiri divergen.
+48. Pakai fungsi segitiga dengan penyangga bagian nonnol saling lepas, misalnya pada $[1/(n+1),1/n]$ dengan tinggi $1/n$. Pada satu titik paling banyak satu suku aktif. Sisa supremum $\le1/(N+1)\to0$, tetapi jumlah supremum sama dengan harmonik dan divergen.
+49. $u_n\to0$ seragam hanya mengontrol satu suku, sedangkan konvergensi seragam deret mengontrol semua jumlah ekor. Contoh $u_n(x)=1/(n+1)$ konstan terhadap $x$ dan menuju nol seragam, tetapi deret divergen.
+50. Karena $0\le d(t)\le1/2$, suku dibatasi $3^{-n}/2$ yang dapat dijumlahkan. Uji-M memberi seragam, limit kontinu. Bukti paritas interval diadik khusus frekuensi $2^n$ dan kisi titik belok yang kompatibel dengan pangkat dua; tidak langsung berlaku untuk frekuensi tiga. Diperlukan argumen tambahan untuk klaim diferensiabilitas atau ketiadaannya.
+
+#### Evaluasi penguasaan
+
+1. Tuliskan definisi titik demi titik, seragam dan negasi seragam. Jelaskan perbedaan urutan pemilihan $N$, $x$ dan $\varepsilon$.
+2. Tentukan limit titik demi titik dan konvergensi seragam $f_n(x)=nx/(1+nx^2)$ pada $[1,2]$ dan pada $(0,\infty)$. Hati-hati: fungsi limit bukan nol.
+3. Untuk $f_n(x)=\sqrt{x+1/n}-\sqrt x$ pada $[0,\infty)$, buktikan konvergensi seragam dengan batas eksplisit.
+4. Buktikan bahwa limit seragam fungsi kontinu seragam pada $\mathbb R$ juga kontinu seragam, lalu jelaskan mengapa kekompakan tidak diperlukan.
+5. Buat fungsi kontinu pada $[0,1]$ yang menuju 0 titik demi titik, tetapi integralnya konstan 2. Berikan definisi eksplisit.
+6. Jika $f_n\to f$ seragam, semua $f_n$ Riemann-integrabel pada $[a,b]$, buktikan $f$ terintegralkan dan limit integral sama dengan integral limit.
+7. Misalkan $f_n(1)=3-1/n$, $f_n'(x)=2x+\sin(nx)/n$ pada $[0,3]$. Tentukan limit fungsi, turunan limit, dan batas galat seragam.
+8. Berikan contoh fungsi-fungsi terdiferensialkan yang menuju fungsi terdiferensialkan secara seragam, dengan limit titik demi titik turunan ada di semua titik, tetapi di satu titik tidak sama dengan turunan limit.
+9. Untuk $F(x)=\sum_{n=1}^{\infty}x^n/2^n$ pada $[-1,1]$, buktikan konvergensi seragam fungsi dan deret turunan, beri batas sisa fungsi, lalu hitung $F'(x)$.
+10. Jelaskan mengapa uji-M merupakan syarat cukup, bukan syarat perlu; berikan contoh deret mutlak di setiap titik dan seragam, tetapi tanpa majoran yang dapat dijumlahkan.
+
+##### Pembahasan evaluasi
+
+1. Titik demi titik: $\forall x,\forall\varepsilon\gt 0,\exists N(x,\varepsilon),\forall n\ge N$: galat kurang dari epsilon. Seragam: $\forall\varepsilon\gt 0,\exists N(\varepsilon),\forall x,\forall n\ge N$: galat kurang dari epsilon. Negasi: $\exists\varepsilon_0\gt 0,\forall N,\exists n\ge N,\exists x$: galat paling sedikit $\varepsilon_0$. Pembedanya ialah apakah ambang boleh bergantung pada titik.
+2. Untuk $x\gt 0$, tulis $nx/(1+nx^2)=(1/x)\,nx^2/(1+nx^2)\to1/x$. Galat absolut $1/[x(1+nx^2)]$. Pada $[1,2]$, galat $\le1/(n+1)$ sehingga seragam. Pada $(0,\infty)$, pilih $x_n=1/\sqrt n$, galat $\sqrt n/2$, tidak menuju nol; tidak seragam.
+3. $0\le\sqrt{x+1/n}-\sqrt x\le1/\sqrt n$ untuk semua $x\ge0$. Batas tidak bergantung pada $x$, sehingga seragam menuju nol.
+4. Untuk $\varepsilon\gt 0$, pilih $N$ agar $\|f_N-f\|_\infty\lt \varepsilon/3$. Kontinuitas seragam $f_N$ menjamin $\delta$ yang sama untuk semua pasangan $x,y$ cukup dekat. Gabungkan tiga selisih $|f(x)-f_N(x)|$, $|f_N(x)-f_N(y)|$, $|f_N(y)-f(y)|$. Tidak digunakan kekompakan karena kontinuitas seragam anggota sudah diasumsikan.
+5. Pilih segitiga lebar $1/n$ dan tinggi $4n$. Definisikan $g_n(x)=8n^2x$ pada $[0,1/(2n)]$, $g_n(x)=8n-8n^2x$ pada $[1/(2n),1/n]$, nol di luar. Tinggi tengah $4n$, luas $(1/2)(1/n)(4n)=2$. Setiap titik positif akhirnya di luar penyangga; di nol fungsi nol. Jadi limit nol.
+6. Jika $a\lt b$, pilih $N$ dengan norma galat $\lt \varepsilon/[4(b-a)]$; pilih partisi dari keterintegralan $f_N$ dengan selisih Darboux $\lt \varepsilon/2$. Osilasi $f$ tidak melebihi osilasi $f_N$ ditambah dua kali galat. Selisih jumlah Darboux $f$ kurang dari $\varepsilon$, maka integrabel. Kemudian $|\int f_n-\int f|\le(b-a)\|f_n-f\|_\infty\to0$. Kasus $a=b$ langsung nol.
+7. $f_n'(x)\to2x$ seragam karena galat $\le1/n$. Dari nilai awal $f(1)=3$, calon limit $f(x)=3+\int_1^x2t\,dt=x^2+2$. Turunannya $2x$. Galat $\le1/n+\max_{x\in[0,3]}|x-1|/n\le3/n$.
+8. Contoh berbeda: $f_n(x)=\arctan(nx)/n$. Norma fungsi paling besar $\pi/(2n)$ sehingga menuju nol seragam. Turunan $f_n'(x)=1/(1+n^2x^2)$ menuju nol di setiap $x\ne0$ tetapi selalu 1 di nol. Turunan limit fungsi nol adalah nol di semua titik. Pertukaran gagal di nol.
+9. Majoran fungsi $2^{-n}$ dan turunan $n2^{-n}$ keduanya konvergen. Jadi deret fungsi dan turunannya seragam. Sisa fungsi $\le\sum_{n\gt N}2^{-n}=2^{-N}$. Dari deret geometri $F(x)=(x/2)/(1-x/2)=x/(2-x)$ pada interval ini. Turunan $F'(x)=2/(2-x)^2$, sama dengan deret $\sum_{n=1}^\infty n x^{n-1}/2^n$ menurut teorema limit turunan.
+10. Uji-M menggunakan majoran yang tidak bergantung titik dan memiliki jumlah berhingga, sehingga mengendalikan ekor secara seragam. Namun fungsi dengan penyangga nonnol saling lepas dapat memiliki jumlah di setiap titik yang hanya mengandung satu suku, meskipun jumlah puncak semua suku divergen. Ambil segitiga tinggi $1/n$ pada $[1/(n+1),1/n]$. Ekor supremum $\le1/(N+1)$, sehingga seragam dan mutlak di setiap titik, tetapi setiap majoran harus $\ge1/n$, tidak mungkin dapat dijumlahkan.
+
+#### Pemeriksaan diri
+
+- Bisakah saya membaca pertukaran urutan kuantor tanpa menganggap keduanya setara?
+- Dapatkah saya memilih titik $x_n$ untuk membuktikan kegagalan konvergensi seragam?
+- Apakah saya membedakan konvergensi seragam dari kontinuitas seragam?
+- Apakah saya dapat membuktikan keterintegralan limit seragam, bukan hanya pertukaran integral?
+- Mengapa satu nilai awal diperlukan dalam teorema limit turunan?
+- Bisakah saya menggunakan kriteria Cauchy seragam untuk deret yang fungsi limitnya belum diketahui?
+- Dapatkah saya membedakan kegagalan uji-M dari bukti divergensi?
+
+#### Kredit sumber dan batas cakupan
+
+- **R4, Michael Spivak, *Calculus*, edisi keempat, Bab 24 hlm. 499–510:** limit titik demi titik dan seragam, contoh loncatan dan segitiga, pertukaran integral, teorema kontinuitas epsilon per tiga, kegagalan pertukaran turunan, teorema turunan dengan limit seragam dan uji-M, contoh fungsi kontinu tanpa turunan di mana pun. Pembuktian contoh terakhir di sini memakai interval diadik pada deret jarak ke bilangan bulat sebagai alternatif terhadap konstruksi desimal sumber.
+- **R4, Bab 24, latihan 1–2 hlm. 516–517, latihan 8–11 hlm. 519–520, latihan 23–31 hlm. 523–525:** pemeriksaan pada domain terbatas dan tak terbatas, keterbatasan limit, fungsi tidak terintegralkan sebagai limit titik demi titik, keterintegralan limit seragam (menajamkan hipotesis Teorema 1), teorema turunan dengan satu nilai awal (latihan 26(c)), Leibniz seragam, Dini, titik yang bergerak dalam limit seragam, fungsi teregulasi, dan contoh kegagalan konvergensi panjang. Latihan khusus deret pangkat, deret trigonometri melalui Abel/Dirichlet, serta perilaku pada batas radius akan diajarkan di bagian berikutnya.
+- **R4, Bab 24 hlm. 505–506, 523:** sumber menggunakan limit turunan kontinu dan turunan anggota yang terintegralkan dalam Teorema 3. Di sini kedua versi (bukti melalui integral dengan kontinuitas limit, dan pembuktian lebih umum melalui Teorema Nilai Rata-rata) dibedakan secara eksplisit. Tidak ada asumsi terintegralkan untuk limit seragam dalam teorema integral: kriterianya dibuktikan. Untuk domain tak terbatas, kontrol seragam saja tidak cukup untuk pertukaran integral tak wajar.
+
+Seluruh contoh, latihan dan evaluasi disusun mandiri. Bagian ini mencakup CII12.01–05.
+
+### Konvergensi seragam, pendekatan bertangga dan kurva tak mulus
+
+Limit titik demi titik memberi tahu kita perilaku fungsi pada setiap titik secara terpisah. Limit seragam memberi kontrol untuk seluruh domain sekaligus. Setelah mempelajari kriteria dasarnya, kita akan melihat kapan kontrol ini diperoleh secara otomatis, bagaimana ia membangun konsep integral, dan mengapa ia belum menjamin panjang kurva ataupun turunan.
+
+#### 6. Teorema Dini dan peran kekompakan
+
+##### Pernyataan teorema
+
+Misalkan $K$ adalah himpunan kompak tak kosong, misalnya interval tertutup terbatas $[a,b]$. Untuk setiap $n$, fungsi $f_n$ kontinu pada $K$.
+
+Andaikan $f_n$ konvergen titik demi titik menuju fungsi kontinu $f$, dan barisan fungsi monoton terhadap indeks: untuk setiap $x\in K$,
+
+```math
+f_{n+1}(x)\le f_n(x)\quad\text{untuk semua }n,
+```
+
+atau ketaksamaan selalu berlawanan arah untuk seluruh $x$.
+
+Maka $f_n$ konvergen seragam menuju $f$ pada $K$. Ini teorema Dini, dinamai menurut matematikawan Ulisse Dini.
+
+Monoton di sini berarti nilai fungsi pada **titik yang sama** terurut ketika indeks berubah. Bukan berarti setiap grafik harus monoton terhadap $x$.
+
+##### Bukti melalui penutup berhingga
+
+Untuk kasus menurun, definisikan $g_n=f_n-f$. Karena limitnya $f$, diperoleh $g_n\ge0$, $g_{n+1}\le g_n$, dan $g_n(x)\to0$ untuk setiap $x$.
+
+Tetapkan toleransi $\varepsilon\gt 0$. Untuk setiap $n$, bentuk himpunan
+
+```math
+U_n=\{x\in K:g_n(x)\lt \varepsilon\}.
+```
+
+Karena $g_n$ kontinu, $U_n$ relatif terbuka di $K$. Karena $g_n$ menurun, $U_n\subseteq U_{n+1}$. Karena konvergensi titik demi titik, setiap $x\in K$ berada di salah satu $U_n$.
+
+Jadi $U_1,U_2,\ldots$ merupakan penutup terbuka dari $K$.
+
+Kekompakan menjamin terdapat penutup bagian berhingga $U_{n_1},\ldots,U_{n_k}$. Ambil $N=\max(n_1,\ldots,n_k)$. Karena himpunannya bersarang, semua himpunan terpilih berada di dalam $U_N$. Akibatnya $U_N=K$.
+
+Untuk setiap $n\ge N$ dan setiap $x\in K$,
+
+```math
+0\le g_n(x)\le g_N(x)\lt \varepsilon.
+```
+
+Inilah konvergensi seragam. Kasus meningkat dibuktikan dengan memilih $g_n=f-f_n$.
+
+##### Bukti alternatif melalui barisan titik
+
+Untuk interval kompak $[a,b]$, kita dapat memakai teorema Bolzano–Weierstrass.
+
+Andaikan konvergensi tidak seragam. Maka ada $\varepsilon_0\gt 0$, indeks meningkat $n_j$, dan titik $x_j\in[a,b]$ sehingga $g_{n_j}(x_j)\ge\varepsilon_0$.
+
+Ambil subbarisan $x_{j_\ell}\to x_*\in[a,b]$. Untuk setiap indeks tetap $m$, ketika $\ell$ cukup besar, $n_{j_\ell}\ge m$. Monotonitas memberi
+
+```math
+g_m(x_{j_\ell})\ge g_{n_{j_\ell}}(x_{j_\ell})\ge\varepsilon_0.
+```
+
+Ambil limit $\ell\to\infty$. Kontinuitas $g_m$ menghasilkan $g_m(x_*)\ge\varepsilon_0$ untuk setiap $m$. Ini bertentangan dengan $g_m(x_*)\to0$.
+
+Perhatikan susunan kuantornya: $m$ ditetapkan terlebih dahulu, kemudian limit subbarisan diambil. Kita tidak menyimpulkan kontinuitas seragam dari barisan fungsi tanpa bukti.
+
+##### Contoh dan kegagalan hipotesis
+
+Pada $K=[-2,2]$, fungsi
+
+```math
+f_n(x)=\frac{x^2+1}{n+x^2+1}
+```
+
+kontinu dan menurun ke nol. Dini menjamin konvergensi seragam. Dalam contoh ini kita juga bisa menghitung langsung $\|f_n\|_\infty=5/(n+5)\to0$.
+
+Jika domain tidak kompak, kesimpulan dapat gagal. Pada $(0,1)$, fungsi $f_n(x)=x^n$ menurun ke nol yang kontinu, tetapi supremum galat selalu $1$.
+
+Jika fungsi limit tidak kontinu, kesimpulan juga gagal. Pada $[0,1]$, $x^n$ menuju nol untuk $x\lt 1$ dan menuju satu pada $x=1$. Limit tidak kontinu dan konvergensi tidak seragam.
+
+Jika monotonitas dihilangkan, kesimpulan belum tentu benar. Pada $[0,1]$, definisikan
+
+```math
+f_n(x)=\max(1-n|x-1/n|,0).
+```
+
+Setiap fungsi kontinu. Di nol nilainya nol, dan pada setiap $x\gt 0$ tetap, nilainya akhirnya nol karena dukungan menyusut ke nol. Namun $f_n(1/n)=1$ untuk semua $n$, sehingga konvergensi ke nol tidak seragam.
+
+##### Uji melalui titik yang bergerak
+
+Jika $f_n\to f$ seragam dan $f$ kontinu, maka untuk setiap $x_n\to x$ pada domain,
+
+```math
+|f_n(x_n)-f(x)|
+\le\|f_n-f\|_\infty+|f(x_n)-f(x)|\to0.
+```
+
+Sebaliknya, pada interval kompak, jika $f$ kontinu dan sifat $f_n(x_n)\to f(x)$ berlaku untuk setiap barisan $x_n\to x$, maka konvergensi seragam.
+
+Buktinya: seandainya tidak seragam, pilih indeks meningkat $n_j$ dan titik $y_j$ dengan galat minimal $\varepsilon_0\gt 0$. Kekompakan memberi subbarisan $y_{j_\ell}\to x_*$. Bentuk barisan lengkap $x_n$ yang bernilai $y_{j_\ell}$ pada indeks $n_{j_\ell}$ dan bernilai $x_*$ pada semua indeks lain. Barisan lengkap menuju $x_*$.
+
+Hipotesis memberi $f_{n_{j_\ell}}(y_{j_\ell})\to f(x_*)$, sementara kontinuitas memberi $f(y_{j_\ell})\to f(x_*)$. Jadi galat pada subbarisan menuju nol, kontradiksi.
+
+Jika fungsi limit tidak kontinu, sifat pertama tidak otomatis berlaku. Ambil semua $f_n=f$ dengan $f(0)=0$ dan $f(x)=1$ untuk $x\gt 0$ pada $[0,1]$. Konvergensinya seragam (galat nol), tetapi untuk $x_n=1/n\to0$, $f_n(x_n)=1$ tidak menuju $f(0)=0$.
+
+##### Beberapa akibat dan batas konvergensi
+
+Jika setiap $f_n$ terbatas dan konvergen seragam menuju $f$, maka $f$ terbatas. Pilih satu indeks $N$ dengan $\|f_N-f\|_\infty\lt 1$; karena $f_N$ terbatas, $|f(x)|\le|f_N(x)|+1$.
+
+Konvergensi titik demi titik saja tidak menjamin itu. Fungsi kontinu $f_n(x)=x/(x^2+1/n)$ pada $[0,1]$ menuju $1/x$ untuk $x\gt 0$ dan nol pada $x=0$. Fungsi limit tak terbatas.
+
+Jika $f$ terdiferensialkan di seluruh garis real, setiap fungsi beda hingga $g_n(x)=n(f(x+1/n)-f(x))$ kontinu. Limit titik demi titiknya adalah $f'(x)$. Karena ada turunan yang tidak kontinu, ini memberikan cara lain menghasilkan limit titik demi titik dari fungsi kontinu yang tidak kontinu.
+
+Untuk contoh seragam pada domain tak terbatas, deret berselang-seling
+
+```math
+\sum_{n=1}^\infty \frac{(-1)^n}{x+n},\qquad x\ge0,
+```
+
+memiliki galat setelah $N$ suku paling banyak $1/(x+N+1)\le1/(N+1)$. Jadi konvergen seragam pada $[0,\infty)$ walau domain tidak kompak. Kekompakan adalah syarat cukup dalam Dini, bukan syarat perlu untuk setiap konvergensi seragam.
+
+#### 7. Fungsi bertangga, fungsi regulated dan integral
+
+##### Fungsi bertangga dan integralnya
+
+Sebuah fungsi bertangga (*step function*) pada interval $[a,b]$ adalah fungsi yang konstan pada setiap interval terbuka dari sebuah partisi berhingga
+
+```math
+a=t_0\lt t_1\lt \cdots\lt t_m=b.
+```
+
+Katakan nilainya $s_i$ pada $(t_{i-1},t_i)$. Nilai pada titik partisi boleh berbeda dari kedua tetangganya.
+
+Definisikan integral bertangga
+
+```math
+I(s)=\sum_{i=1}^m s_i(t_i-t_{i-1}).
+```
+
+Definisi ini tidak bergantung pada pilihan partisi. Jika interval konstan dipecah menjadi beberapa interval lebih kecil, jumlah lebar interval baru sama dengan lebar awal, sehingga kontribusinya tidak berubah. Untuk dua partisi yang mewakili fungsi sama, ambil penghalusan gabungan; kedua jumlah sama pada penghalusan tersebut.
+
+Nilai pada sejumlah berhingga titik partisi tidak memengaruhi rumus.
+
+Dengan partisi gabungan, linearitas langsung diperoleh:
+
+```math
+I(\alpha s+\beta t)=\alpha I(s)+\beta I(t).
+```
+
+Selain itu,
+
+```math
+|I(s)-I(t)|\le(b-a)\|s-t\|_\infty.
+```
+
+Ketaksamaan ini berasal dari jumlah bobot nonnegatif berupa lebar interval.
+
+##### Memperluas definisi melalui limit seragam
+
+Fungsi $f$ disebut *regulated* pada $[a,b]$ jika ada barisan fungsi bertangga $s_n$ yang konvergen seragam ke $f$.
+
+Istilah *regulated* berasal dari gagasan bahwa perilaku kiri dan kanan fungsi dapat dikontrol oleh pendekatan bertangga, bukan bahwa nilainya harus memenuhi aturan monoton tertentu.
+
+Karena $s_n\to f$ seragam, barisan itu Cauchy terhadap norma supremum. Jadi
+
+```math
+|I(s_n)-I(s_m)|\le(b-a)\|s_n-s_m\|_\infty\to0.
+```
+
+Kelengkapan bilangan real menjamin $\lim I(s_n)$ ada.
+
+Jika ada barisan bertangga lain $t_n\to f$ seragam,
+
+```math
+|I(s_n)-I(t_n)|
+\le(b-a)(\|s_n-f\|_\infty+\|t_n-f\|_\infty)\to0.
+```
+
+Maka limit integral tidak bergantung pilihan pendekatan. Kita dapat mendefinisikan $I(f)=\lim I(s_n)$. Ini membangun integral untuk fungsi regulated dengan hanya menggunakan jumlah berhingga dan kelengkapan real.
+
+Linearitas serta batas $|I(f)-I(g)|\le(b-a)\|f-g\|_\infty$ berlanjut ke fungsi regulated dengan menerapkan identitas pada pendekatan bertangga dan mengambil limit.
+
+Jika $f_n$ regulated dan menuju $f$ seragam, $f$ juga regulated: untuk setiap $n$ pilih fungsi bertangga $s_n$ dengan $\|s_n-f_n\|_\infty\lt 1/n$. Maka $\|s_n-f\|_\infty\to0$.
+
+Ini juga membuktikan pertukaran limit seragam dan integral regulated.
+
+##### Mengapa fungsi kontinu regulated?
+
+Fungsi kontinu pada interval kompak seragam kontinu. Untuk setiap $\varepsilon\gt 0$ terdapat $\delta\gt 0$ sehingga perubahan nilai fungsi kurang dari $\varepsilon$ pada titik-titik yang berjarak kurang dari $\delta$.
+
+Pilih partisi mesh kurang dari $\delta$. Pada interval terbuka ke-$i$, definisikan $s(x)=f(\xi_i)$ dengan $\xi_i$ titik di interval itu. Pada titik partisi, definisikan $s(t_i)=f(t_i)$.
+
+Maka $\|s-f\|_\infty\le\varepsilon$. Pilih $\varepsilon=1/n$ untuk mendapatkan barisan pendekatan bertangga.
+
+Fungsi monoton pada interval tertutup juga regulated. Setiap limit satu sisi di interior ada dan berhingga (dari supremum atau infimum).
+
+##### Karakterisasi melalui limit satu sisi
+
+Suatu fungsi real pada $[a,b]$ regulated jika dan hanya jika limit satu sisi kiri dan kanan yang relevan ada dan berhingga pada setiap titik, termasuk limit kanan di $a$ dan limit kiri di $b$.
+
+**Arah pertama.** Ambil $f$ regulated dan $c$ titik interior. Untuk toleransi $\varepsilon\gt 0$, pilih fungsi bertangga $s$ dengan $\|s-f\|_\infty\lt \varepsilon/3$. Tepat di sebelah kanan $c$ ada interval pendek tanpa titik partisi lain; $s$ konstan di interval tersebut.
+
+Untuk dua titik $x,y$ dalam interval itu,
+
+```math
+|f(x)-f(y)|\le|f(x)-s(x)|+|s(x)-s(y)|+|s(y)-f(y)|\lt 2\varepsilon/3.
+```
+
+Kriteria Cauchy satu sisi dan kelengkapan real memberi limit kanan berhingga. Argumentasi kiri identik.
+
+**Arah kedua.** Andaikan semua limit satu sisi yang relevan ada. Untuk $\varepsilon\gt 0$, di sebelah kanan atau kiri setiap titik terdapat interval pendek dengan osilasi nilai kurang dari $\varepsilon$.
+
+Kita akan membangun partisi berhingga, bukan memilih tak hingga banyak interval tanpa jaminan.
+
+Definisikan $E$ sebagai himpunan $y\in[a,b]$ yang memungkinkan partisi berhingga dari $[a,y]$ dengan osilasi $f$ kurang dari $\varepsilon$ pada setiap interval terbuka. Titik $a$ sendiri boleh memakai partisi kosong. Limit kanan di $a$ menjamin $E$ memuat suatu $y\gt a$ jika $a\lt b$.
+
+Ambil $c=\sup E$. Limit kiri di $c$ memberi interval $(c-\delta,c)$ dengan osilasi kecil. Pilih $y\in E$ dengan $c-\delta\lt y\le c$. Bila $y\lt c$, tambahkan satu interval $(y,c)$ ke partisi yang sudah ada. Maka $c\in E$.
+
+Jika $c\lt b$, limit kanan di $c$ memungkinkan menambahkan interval pendek $(c,d)$ dengan $d\gt c$ dan osilasi kecil. Ini bertentangan dengan sifat supremum. Jadi $c=b$.
+
+Pilih nilai fungsi pada satu titik di setiap interval sebagai nilai bertangga, dan nilai titik partisi disalin persis. Galat supremum paling banyak $\varepsilon$. Dengan toleransi menuju nol, $f$ regulated.
+
+Karakterisasi ini tidak membutuhkan kontinuitas atau kesamaan nilai fungsi dengan limit satu sisi. Fungsi dapat memiliki lompatan dan nilai khusus pada titik terisolasi.
+
+##### Hubungan dengan integral Riemann
+
+Kita sebelumnya sudah mendefinisikan integral Riemann pada fungsi yang dapat diintegralkan. Integral bertangga di sini cocok dengan integral Riemann: penghalusan untuk mengurung titik-titik partisi dalam interval sempit membuat selisih jumlah atas dan bawah sekecil apa pun. Di luar titik tersebut, interval masing-masing konstan.
+
+Fungsi regulated adalah limit seragam fungsi Riemann-integrabel, sehingga Riemann-integrabel. Kita juga dapat melihatnya melalui Darboux: jika $\|f-s\|_\infty\lt \varepsilon$, maka osilasi $f$ pada interval tidak melampaui osilasi $s$ ditambah $2\varepsilon$, dan selisih jumlah atas-bawah dapat ditekan.
+
+Namun tidak semua fungsi Riemann-integrabel regulated. Ambil $f(0)=0$ dan $f(x)=\sin(1/x)$ pada $0\lt x\le1$. Fungsi ini terbatas. Pada $[\delta,1]$ kontinu, sehingga integrabel. Kontribusi selisih jumlah atas-bawah dari $[0,\delta]$ tidak melebihi $2\delta$, dan dapat dibuat kecil. Jadi fungsi Riemann-integrabel.
+
+Limit kanan di nol tidak ada (pilih dua barisan menuju nol dengan nilai sinus masing-masing $1$ dan $-1$). Berdasarkan karakterisasi tadi, fungsi tidak regulated.
+
+##### Dua contoh pertukaran integral yang gagal dan berhasil
+
+Enumerasikan semua bilangan rasional dalam $[0,1]$ sebagai $q_1,q_2,\ldots$. Definisikan $f_n(x)=1$ jika $x$ salah satu dari $q_1,\ldots,q_n$, dan nol jika bukan.
+
+Setiap $f_n$ merupakan fungsi bertangga dengan sejumlah berhingga nilai khusus pada titik partisi, dan integralnya nol. Tetapi limit titik demi titiknya bernilai satu di semua rasional dan nol di semua irasional. Setiap interval mengandung keduanya. Jumlah atas selalu satu dan bawah selalu nol, sehingga limit tidak Riemann-integrabel.
+
+Tidak ada kontradiksi dengan teorema limit seragam: supremum galat tetap satu.
+
+Sekarang misalkan $f_n\to f$ seragam pada $[0,1]$ dan semua fungsi integrabel. Untuk batas integrasi yang bergerak, misalnya $b_n=1-1/n$,
+
+```math
+\left|\int_0^{b_n}f_n(x)\,dx-\int_0^1 f(x)\,dx\right|
+\le\|f_n-f\|_\infty+(1-b_n)\|f\|_\infty\to0.
+```
+
+Kekeliruan yang umum ialah memakai konvergensi titik demi titik pada persamaan ini. Ambil segitiga kontinu $f_n$ dengan dukungan $[0,1/n]$, nilai puncak $2n$ pada $1/(2n)$ dan nol pada kedua ujung. Integral selalu satu, tetapi limit titik demi titik nol. Untuk $n\ge2$, interval $[0,1-1/n]$ sudah memuat seluruh segitiga, sehingga limit integral tetap satu, bukan nol.
+
+##### Panjang kurva tidak mengikuti limit seragam
+
+Untuk tiap $n$, pada setiap interval $[k/n,(k+1)/n]$, bentuk grafik segitiga dengan nilai nol pada ujung dan nilai $1/(2n)$ pada titik tengah.
+
+Grafik ini kontinu dan konvergen seragam ke fungsi nol karena tingginya $1/(2n)$. Setiap naik dan turun memiliki perubahan vertikal sama besar dengan perubahan horizontal, yakni $1/(2n)$. Panjang tiap ruas $\sqrt2/(2n)$.
+
+Terdapat $2n$ ruas. Panjang total grafik selalu $\sqrt2$, sementara panjang grafik limit (ruas garis horizontal pada $[0,1]$) adalah $1$.
+
+Bahkan jika seluruh pendekatan terdiri atas kurva kontinu, panjang bukan besaran yang otomatis kontinu terhadap norma supremum.
+
+Contoh geometris lain: dekati seperempat lingkaran berjari-jari $r$ di kuadran pertama dengan lintasan tangga yang berurutan menghubungkan titik-titik partisi lingkaran melalui satu ruas mendatar dan satu ruas tegak. Pada setiap potongan, kedua koordinat monoton. Panjang setiap lintasan tangga totalnya $r+r=2r$, sedangkan panjang busur lingkaran $\pi r/2$.
+
+Kita dapat memparameterisasi tiap langkah secara kontinu pada interval parameter kecil yang sama dengan potongan busur. Semua posisi dalam langkah berada dalam persegi panjang kedua ujung busur. Diameter maksimum persegi panjang tersebut menuju nol ketika mesh parameter menuju nol, sehingga pendekatan seragam.
+
+Untuk kurva kontinu, panjang didefinisikan sebagai supremum panjang poligon inskripsi. Konvergensi seragam memastikan bahwa untuk setiap partisi **tetap**, panjang poligon pendekatan menuju panjang poligon limit. Ini memberi ketaksamaan
+
+```math
+L(f)\le\liminf_{n\to\infty}L(f_n).
+```
+
+Alasannya, setiap panjang poligon limit tidak lebih dari liminf panjang kurva pendekatan; ambil supremum atas partisi limit. Tetapi tidak memberikan ketaksamaan terbalik. Kedua contoh di atas menunjukkan mengapa pertukaran limit dan supremum panjang dapat gagal.
+
+#### 8. Fungsi kontinu yang tidak memiliki turunan di mana pun
+
+Diferensiabilitas mengharuskan limit hasil bagi beda yang terdefinisi berhingga. Apakah fungsi kontinu pada setiap titik mesti memiliki turunan di sekurang-kurangnya satu titik?
+
+Jawabannya tidak. Kita akan membangun contoh dari fungsi Lipschitz sederhana yang berbentuk segitiga, ditambahkan pada semakin banyak skala.
+
+##### Fungsi gigi gergaji segitiga
+
+Definisikan
+
+```math
+\phi(x)=\min_{k\in\mathbb Z}|x-k|.
+```
+
+Jadi $\phi(x)$ adalah jarak dari $x$ ke bilangan bulat terdekat. Fungsi periodik dengan periode satu, kontinu, dan memenuhi $0\le\phi\le1/2$.
+
+Untuk tiap bilangan bulat $k$, $\phi(x)=x-k$ jika $k\le x\le k+1/2$, dan $\phi(x)=k+1-x$ jika $k+1/2\le x\le k+1$. Pada kedua potongan, kemiringan berurutan $+1$ dan $-1$.
+
+##### Superposisi berbagai skala
+
+Definisikan fungsi Takagi
+
+```math
+F(x)=\sum_{j=0}^\infty 2^{-j}\phi(2^j x).
+```
+
+Nama ini merujuk pada matematikawan Teiji Takagi. Ini konstruksi alternatif terhadap contoh segitiga basis desimal yang juga digunakan dalam sumber R4.
+
+Setiap suku kontinu. Batas mutlaknya $2^{-j}/2$. Karena $\sum_{j=0}^\infty 2^{-j}/2=1$, uji M Weierstrass memberi konvergensi seragam pada seluruh $\mathbb R$.
+
+Maka $F$ kontinu di seluruh garis real. Selain itu $0\le F(x)\le1$, $F(x+1)=F(x)$ dan $F(k)=0$ pada setiap bilangan bulat.
+
+##### Lereng poligon pada interval dyadik
+
+Interval dyadik tingkat $n$ berbentuk
+
+```math
+I_{n,k}=[k/2^n,(k+1)/2^n].
+```
+
+Untuk $j\lt n$, titik sudut fungsi $2^{-j}\phi(2^j x)$ adalah kelipatan $2^{-j-1}$, yang juga merupakan titik kisi dyadik tingkat $n$.
+
+Karena itu, pada interior setiap interval dyadik tingkat $n$, setiap suku dengan $j\lt n$ linear dan mempunyai kemiringan tepat $+1$ atau $-1$. Faktor $2^{-j}$ di depan dan faktor $2^j$ pada argumen saling membatalkan dalam kemiringan.
+
+Untuk $j\ge n$, kedua ujung interval adalah kelipatan $2^{-j}$, sehingga $2^j x$ bilangan bulat pada ujung. Suku tersebut bernilai nol pada kedua ujung.
+
+Artinya, selisih nilai fungsi penuh $F$ di kedua ujung interval hanya berasal dari $n$ suku pertama. Lereng sekannya adalah
+
+```math
+D_{n,k}= \frac{F((k+1)/2^n)-F(k/2^n)}{2^{-n}}
+=\sum_{j=0}^{n-1}\sigma_{j,n,k},\qquad \sigma_{j,n,k}\in\{-1,1\}.
+```
+
+Lereng ini bilangan bulat, dan paritasnya sama dengan $n$: genap bila $n$ genap, ganjil bila $n$ ganjil.
+
+##### Bukti tidak ada turunan berhingga
+
+Tetapkan sebarang titik real $x$. Untuk setiap $n$, pilih interval dyadik tingkat $n$ yang memuat $x$. Jika $x$ tepat pada sebuah ujung, pilih interval di sebelah kanan. Tuliskan ujung-ujungnya sebagai $\ell_n,r_n$.
+
+Keduanya menuju $x$ dan $\ell_n\le x\le r_n$.
+
+Andaikan $F$ mempunyai turunan berhingga $L$ di $x$. Dari definisi turunan, untuk setiap $\varepsilon\gt 0$ dan $y$ cukup dekat $x$, kita memiliki
+
+```math
+|F(y)-F(x)-L(y-x)|\le \varepsilon|y-x|.
+```
+
+Bila $y=x$, ketaksamaan ini juga benar karena kedua sisi nol.
+
+Pakai pada $y=r_n$ dan $y=\ell_n$. Kurangkan kedua ekspansi. Karena $x$ berada di antara ujung,
+
+```math
+\begin{aligned}
+|F(r_n)-F(\ell_n)-L(r_n-\ell_n)|
+&\le\varepsilon(|r_n-x|+|\ell_n-x|)\\
+&=\varepsilon(r_n-\ell_n).
+\end{aligned}
+```
+
+Setelah dibagi lebar positif, kita memperoleh $|D_{n,k_n}-L|\le\varepsilon$. Jadi lereng sekan pada interval dyadik harus menuju $L$.
+
+Namun lereng tersebut bilangan bulat dengan paritas bergantian antara genap dan ganjil. Barisan demikian tidak mungkin mempunyai limit berhingga: bila barisan bilangan bulat konvergen, pada akhirnya seluruh suku mesti sama, karena dua bilangan bulat berbeda terpisah minimal satu. Paritas bergantian menolak kemungkinan itu.
+
+Kontradiksi. Karena $x$ sebarang, $F$ kontinu di seluruh real tetapi tidak memiliki turunan biasa berhingga di titik mana pun.
+
+Bukti ini tidak menyatakan bahwa hasil bagi beda pada setiap barisan harus tumbuh menuju tak hingga; yang dibuktikan adalah tidak adanya satu limit berhingga yang konsisten. Ia juga tidak menyatakan bahwa semua fungsi kontinu tidak terdiferensialkan. Fungsi polinomial, misalnya, kontinu dan terdiferensialkan di seluruh real.
+
+##### Makna bagi kalkulus
+
+Bentuk grafik halus yang biasa kita gambar adalah situasi dengan hipotesis regularitas. Limit seragam mempertahankan kontinuitas, tetapi dapat menghasilkan fungsi yang jauh lebih kasar daripada pendekatannya. Pada contoh Takagi, setiap jumlah parsial adalah poligon kontinu yang dapat didiferensiasikan kecuali titik sudut berhingga per periode, sementara limitnya tidak memiliki turunan berhingga di mana pun.
+
+Dari sudut epistemologi, yaitu kajian dasar pengetahuan dan cara pembuktian, hal ini menunjukkan mengapa tidak cukup menggunakan intuisi visual untuk menyimpulkan bahwa kurva kontinu punya tangen. Definisi turunan menuntut limit hasil bagi beda; pembuktian lewat interval dyadik memeriksa tuntutan itu secara langsung.
+
+#### Latihan bertahap
+
+Tuliskan domain yang tepat pada setiap klaim konvergensi seragam. Ketika membuktikan limit satu sisi atau integral regulated, gunakan kontrol seragam, bukan nilai titik demi titik saja.
+
+
+1. Tentukan limit titik demi titik $f_n(x)=x^n$ pada $[0,1/2]$ dan buktikan seragam.
+2. Apakah Dini berlaku pada $f_n(x)=x^n$ dengan domain $[0,1/2]$? Sebutkan semua syarat.
+3. Tentukan limit $f_n(x)=1/(n+x)$ pada $[0,2]$ dan gunakan Dini.
+4. Tentukan supremum galat pada soal 3.
+5. Untuk $f_n(x)=n/(n+x^2)$ pada $[-3,3]$, tentukan monotonitas indeks dan limit seragam.
+6. Tentukan supremum galat pada soal 5.
+7. Tunjukkan $f_n(x)=x^n$ pada $(0,1)$ tidak memenuhi satu hipotesis Dini dan tidak konvergen seragam.
+8. Tunjukkan $f_n(x)=x^n$ pada $[0,1]$ mempunyai limit titik demi titik tidak kontinu.
+9. Berikan contoh fungsi kontinu pada interval kompak yang konvergen titik demi titik menuju nol tetapi tidak seragam, dengan puncak bergerak.
+10. Dalam pembuktian Dini, jelaskan mengapa $U_n\subseteq U_{n+1}$.
+11. Jelaskan mengapa penutup berhingga pada bukti Dini dapat diganti satu himpunan $U_N$.
+12. Dalam pembuktian Dini melalui subbarisan, mengapa indeks $m$ harus ditetapkan sebelum mengambil limit?
+13. Jika $f_n$ seragam menuju fungsi kontinu $f$ dan $x_n\to x$, buktikan $f_n(x_n)\to f(x)$.
+14. Tunjukkan untuk $f_n(x)=x^n$ pada $[0,1]$ bahwa $x_n=1-1/n^2$ menghasilkan limit $f_n(x_n)$ berbeda dari nilai limit titik demi titik pada $x_n$ dalam limit.
+15. Berikan contoh limit seragam fungsi tidak kontinu yang gagal dalam uji titik bergerak.
+16. Buktikan limit seragam fungsi terbatas adalah terbatas.
+17. Untuk $f_n(x)=x/(x^2+1/n)$ pada $[0,1]$, hitung limit titik demi titik dan tentukan apakah terbatas.
+18. Buktikan konvergensi seragam $\sum_{n=1}^\infty(-1)^n/(x+2n)$ pada $x\ge0$.
+19. Hitung integral bertangga pada $[0,3]$ dengan nilai $2$ pada $(0,1)$, $-1$ pada $(1,2)$, dan $4$ pada $(2,3)$.
+20. Ganti nilai fungsi soal 19 pada titik $1,2$ menjadi $100$. Apakah integral berubah?
+21. Pecah interval $(2,3)$ pada soal 19 di titik $5/2$. Hitung ulang integral.
+22. Dua fungsi bertangga pada $[0,4]$ mempunyai norma selisih supremum paling banyak $0.01$. Tentukan batas selisih integral.
+23. Buktikan linearitas integral bertangga melalui partisi gabungan.
+24. Berikan pendekatan bertangga untuk $f(x)=x$ pada $[0,1]$ dengan galat paling banyak $1/n$.
+25. Hitung integral pendekatan pada soal 24 dengan memilih nilai ujung kiri tiap interval terbuka.
+26. Ambil limit integral pada soal 25.
+27. Jelaskan mengapa setiap fungsi kontinu pada interval kompak regulated.
+28. Buktikan bahwa limit seragam fungsi regulated juga regulated.
+29. Apakah fungsi dengan lompatan tunggal pada titik $1/2$ dan nilai khusus $7$ tepat di titik lompatan regulated? Jelaskan.
+30. Tentukan limit satu sisi fungsi $f(x)=\lfloor3x\rfloor$ pada $x=1/3$ untuk $[0,1]$. Apakah fungsi regulated?
+31. Jelaskan mengapa nilai aktual fungsi regulated pada suatu titik tidak perlu sama dengan limit satu sisinya.
+32. Apakah $f(x)=\cos(1/x)$ pada $0\lt x\le1$ dan $f(0)=0$ regulated?
+33. Buktikan fungsi soal 32 Riemann-integrabel.
+34. Berikan pendekatan bertangga terhadap fungsi yang bernilai $1$ pada $[0,1/2)$ dan $3$ pada $(1/2,1]$ (nilai di tengah nol).
+35. Jika $\|s_n-s_m\|_\infty\lt \varepsilon$ pada $[a,b]$, buktikan selisih integral bertangga kurang dari atau sama dengan $(b-a)\varepsilon$.
+36. Jelaskan mengapa definisi limit integral regulated bebas dari pilihan barisan bertangga.
+37. Untuk fungsi indikator dari $n$ titik rasional pertama di $[0,1]$, tentukan integral dan limit titik demi titik.
+38. Mengapa limit pada soal 37 tidak Riemann-integrabel?
+39. Buktikan jika $f_n\to f$ seragam pada $[0,1]$, maka $\int_0^{1-1/n}f_n\to\int_0^1 f$ dengan hipotesis integrabilitas yang diperlukan.
+40. Buat contoh segitiga kontinu yang mempunyai integral konstan $2$ tetapi limit titik demi titik nol di $[0,1]$.
+41. Pada $[0,1]$, setiap segitiga dari $n$ potongan mempunyai tinggi $1/n$ dan lebar dasar $1/n$. Hitung norma supremum dari grafik dan panjang totalnya.
+42. Apakah panjang grafik pada soal 41 menuju panjang grafik limit? Jelaskan.
+43. Hitung panjang lintasan tangga monoton yang menghubungkan $(r,0)$ ke $(0,r)$ melalui ruas mendatar dan tegak. Bandingkan panjang seperempat lingkaran.
+44. Buktikan untuk partisi tetap, panjang poligon limit dari kurva konvergen seragam sama dengan limit panjang poligon pendekatan.
+45. Untuk $\phi(x)=\min_{k\in\mathbb Z}|x-k|$, hitung $\phi(3/8),\phi(7/4),\phi(-1/3)$.
+46. Buktikan $\phi$ memiliki periode satu dan nilai antara nol dan $1/2$.
+47. Hitung jumlah batas mutlak suku Takagi mulai indeks $j=n$.
+48. Hitung $F(1/2)$, $F(1/4)$, dan $F(3/4)$.
+49. Hitung lereng sekan fungsi Takagi pada interval $[0,1/4]$ dan $[1/4,1/2]$.
+50. Jelaskan mengapa semua suku Takagi dengan $j\ge n$ bernilai nol pada ujung interval dyadik tingkat $n$.
+51. Buktikan lereng sekan interval dyadik tingkat $n$ memiliki paritas sama dengan $n$.
+52. Mengapa barisan bilangan bulat dengan paritas bergantian tidak memiliki limit real berhingga?
+53. Jika turunan $F'(x)$ ada dan $\ell_n\le x\le r_n$ menuju $x$, jelaskan mengapa lereng sekan harus menuju $F'(x)$.
+54. Buktikan bahwa $F$ periodik dan kontinu, tetapi jelaskan mengapa kontinuitas saja bukan bukti adanya turunan.
+55. Apakah bukti Takagi menunjukkan bahwa hasil bagi beda selalu divergen menuju tak hingga? Jelaskan secara tepat.
+
+#### Pembahasan latihan
+
+1. Limit nol; supremum galat $(1/2)^n\to0$.
+2. Ya. Domain kompak, fungsi kontinu pada domain, barisan menurun karena $0\le x\le1/2$, limit nol kontinu.
+3. Fungsi kontinu pada interval kompak, menurun terhadap $n$, limit nol kontinu. Dini memberi konvergensi seragam.
+4. Nilai maksimal di $x=0$, yaitu $1/n$.
+5. Untuk setiap $x$, tulis $n/(n+x^2)=1-x^2/(n+x^2)$, yang meningkat terhadap $n$ menuju satu. Fungsi dan limit kontinu pada interval kompak. Jadi seragam.
+6. Galat $x^2/(n+x^2)$ mencapai maksimum pada $|x|=3$, sehingga $9/(n+9)\to0$.
+7. Domain terbuka tidak kompak. Limit nol kontinu tetapi supremum $x^n$ pada domain tetap satu.
+8. Limit nol untuk $x\lt 1$, satu pada $x=1$, sehingga diskontinu di ujung.
+9. Ambil $f_n(x)=\max(1-n|x-1/n|,0)$. Pada setiap titik tetap akhirnya nol, tetapi puncak satu.
+10. Jika $x\in U_n$, maka $g_n(x)\lt \varepsilon$; monotonitas memberi $g_{n+1}(x)\le g_n(x)\lt \varepsilon$.
+11. Pilih indeks terbesar $N$ di antara indeks penutup berhingga; karena himpunan bersarang, semua anggota penutup termuat di $U_N$.
+12. Kontinuitas yang tersedia adalah untuk setiap fungsi tetap $g_m$. Setelah $m$ ditetapkan, kita dapat mengambil limit $g_m(x_{j_\ell})\to g_m(x_*)$. Tidak sah mengganti $m$ dengan indeks yang bergerak tanpa alasan.
+13. Galat dibatasi oleh $\|f_n-f\|_\infty+|f(x_n)-f(x)|$. Kedua suku menuju nol.
+14. Untuk $n\ge2$, $x_n\lt 1$ dan $f(x_n)=0$. Ketaksamaan Bernoulli memberi $(1-1/n^2)^n\ge1-1/n$, sehingga $f_n(x_n)\to1$, tetapi $f(x_n)=0$. Ini menunjukkan galat bergerak tidak menuju nol. Nilai limit fungsi pada $x=1$ sendiri memang satu.
+15. Semua $f_n=f$ dengan $f(0)=0,f(x)=1$ untuk $x\gt 0$. Konvergensi seragam, tetapi $f_n(1/n)=1\not\to f(0)$.
+16. Ada satu $N$ dengan $\|f-f_N\|_\infty\lt 1$. Jika $|f_N|\le M$, maka $|f|\le M+1$.
+17. Limit nol di $x=0$ dan $1/x$ di $x\gt 0$. Tak terbatas pada interval, sehingga konvergensi tidak seragam.
+18. Untuk setiap $x\ge0$, bobot positif $1/(x+2n)$ menurun ke nol. Batas galat berselang-seling setelah $N$ suku tidak melebihi $1/(x+2N+2)\le1/(2N+2)$, independen dari $x$.
+19. $2(1)-1(1)+4(1)=5$.
+20. Tidak. Nilai pada titik partisi tidak masuk jumlah integral.
+21. Kontribusi baru interval akhir $4(1/2)+4(1/2)=4$, total tetap $5$.
+22. Paling banyak $4(0.01)=0.04$.
+23. Ambil gabungan kedua partisi sehingga kedua fungsi konstan pada tiap interval terbuka. Jumlah untuk kombinasi linear menjadi kombinasi linear dari jumlah masing-masing.
+24. Bagi interval menjadi $n$ bagian panjang $1/n$. Pilih $s_n(x)=k/n$ pada $(k/n,(k+1)/n)$, dan $s_n(k/n)=k/n$ pada titik partisi. Galat tidak melebihi $1/n$.
+25. $I(s_n)=\sum_{k=0}^{n-1}(k/n)(1/n)=(n-1)/(2n)$.
+26. Limit $1/2$, sehingga integral regulated fungsi $x$ pada $[0,1]$ adalah $1/2$.
+27. Kontinuitas seragam pada domain kompak memberi mesh yang membuat osilasi fungsi pada setiap bagian kecil kurang dari toleransi. Pilih nilai representatif di interval dan salin nilai di titik partisi. Galat supremum dapat dibuat sekecil apa pun.
+28. Pilih $s_n$ bertangga dengan $\|s_n-f_n\|_\infty\lt 1/n$. Maka $\|s_n-f\|_\infty\le1/n+\|f_n-f\|_\infty\to0$.
+29. Ya. Fungsi itu sendiri bertangga: konstan pada kedua sisi titik lompatan, dengan nilai titik partisi bebas.
+30. Limit kiri $0$, limit kanan $1$. Fungsi bertangga pada partisi $0,1/3,2/3,1$, sehingga regulated.
+31. Karakterisasi hanya menuntut limit kiri dan kanan berhingga. Nilai pada titik dapat berbeda keduanya; misalnya fungsi nol kecuali nilai 7 pada titik interior merupakan fungsi bertangga.
+32. Tidak. Limit kanan di nol gagal: pilih $x_k=1/(2\pi k)$ dan $y_k=1/((2k+1)\pi)$ yang memberi nilai 1 dan -1.
+33. Fungsi terbatas oleh satu. Pada $[\delta,1]$ kontinu; pada $[0,\delta]$ selisih jumlah atas-bawah maksimal $2\delta$. Pilih $\delta$ kecil dan partisi halus bagian tersisa.
+34. Fungsi tersebut sendiri merupakan pendekatan bertangga yang persis sama, dengan partisi $0,1/2,1$ dan nilai titik tengah nol.
+35. Pada partisi gabungan, setiap selisih nilai konstan tidak melebihi $\varepsilon$. Jumlah besar selisih dikali lebar interval tidak lebih dari $\varepsilon\sum\Delta x=(b-a)\varepsilon$.
+36. Bila $s_n,t_n\to f$ seragam, norma selisih keduanya menuju nol. Ketaksamaan integral membuat kedua limit sama.
+37. Setiap indikator hanya berbeda dari nol pada sejumlah berhingga titik, sehingga integral nol. Limit bernilai satu pada rasional dan nol pada irasional.
+38. Pada setiap interval terbuka positif panjang, terdapat rasional dan irasional. Maka supremum satu dan infimum nol, jumlah atas satu dan bawah nol pada setiap partisi.
+39. Karena fungsi limit terintegralkan (misalnya dari teorema limit seragam fungsi Riemann-integrabel), dan terbatas, selisih dibatasi $\|f_n-f\|_\infty+\|f\|_\infty/n\to0$.
+40. Pilih segitiga dengan dasar $[0,1/n]$, puncak $4n$ pada $1/(2n)$, dan nol di luar. Luasnya $(1/2)(1/n)(4n)=2$. Pada nol nilainya nol, untuk $x\gt 0$ tetap akhirnya nol.
+41. Norma supremum $1/n$. Panjang setiap setengah segitiga $\sqrt{(1/(2n))^2+(1/n)^2}=\sqrt5/(2n)$. Terdapat $2n$ ruas; panjang total $\sqrt5$.
+42. Grafik limit garis horizontal dengan panjang satu. Panjang pendekatan tetap $\sqrt5$ sehingga tidak menuju satu.
+43. Total perubahan horizontal $r$, vertikal $r$, panjang tangga $2r$. Seperempat lingkaran memiliki panjang $\pi r/2$, lebih pendek.
+44. Pada partisi tetap, setiap titik posisi pendekatan menuju titik posisi limit. Kontinuitas norma membuat setiap panjang ruas menuju panjang ruas limit. Karena jumlah ruas berhingga, jumlah panjang juga menuju jumlah limit.
+45. $3/8,1/4,1/3$.
+46. Menggeser argumen dengan satu setara menggeser semua bilangan bulat kandidat dengan satu, sehingga jarak minimum sama. Di antara dua bilangan bulat berurutan, jarak ke yang lebih dekat tidak lebih dari setengah.
+47. $\sum_{j=n}^\infty2^{-j}/2=2^{-n}$.
+48. Pada $1/2$, suku $j=0$ bernilai $1/2$, sisanya nol. Pada $1/4$, suku pertama $1/4$ dan kedua $(1/2)(1/2)=1/4$, sisanya nol. Simetri memberi nilai $1/2$ juga pada $3/4$.
+49. $F(0)=0,F(1/4)=1/2,F(1/2)=1/2$. Lereng pertama $2$, kedua $0$.
+50. Ujung berbentuk $k/2^n$; dikali $2^j$ untuk $j\ge n$ menjadi bilangan bulat. Fungsi jarak $\phi$ bernilai nol.
+51. Pada interval tingkat $n$, hanya $n$ suku awal berkontribusi pada beda ujung; masing-masing memberi kemiringan $+1$ atau $-1$. Jumlah $n$ bilangan ganjil memiliki paritas yang sama dengan $n$.
+52. Jika barisan bilangan bulat mempunyai limit real berhingga, untuk semua indeks cukup besar ia berada dalam interval panjang kurang dari satu di sekitar limit. Hanya satu bilangan bulat dapat termuat, sehingga barisan akhirnya konstan. Paritas bergantian menolak hal itu.
+53. Dari definisi turunan, galat ekspansi linear pada masing-masing ujung dibatasi $\varepsilon$ dikali jaraknya ke $x$. Jumlah kedua jarak ialah $r_n-\ell_n$. Kurangkan ekspansi dan bagi lebar; galat lereng maksimal $\varepsilon$.
+54. Karena setiap suku Takagi kontinu dan besarnya dibatasi oleh deret geometri yang jumlahnya hingga, limit seragam dan kontinu. Periode satu diwarisi semua suku. Namun tangen memerlukan limit hasil bagi beda, dan lereng kisi dyadik berganti paritas sehingga limit berhingga tidak mungkin ada.
+55. Tidak. Buktinya hanya menyingkirkan keberadaan satu limit berhingga dari hasil bagi beda pada setiap titik. Lereng dapat memiliki subbarisan terbatas atau membesar; kita tidak membutuhkan klasifikasi semua perilaku tersebut.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Nyatakan secara eksplisit syarat yang memberikan kontrol seragam.
+
+1. Gunakan teorema Dini untuk membuktikan bahwa $f_n(x)=n/(n+1+x)$ konvergen seragam pada $[0,4]$, dan hitung batas supremum galat.
+2. Buktikan teorema Dini untuk barisan menurun melalui metode penutup terbuka berhingga.
+3. Beri dua contoh kegagalan Dini: satu karena domain bukan kompak, satu karena limit tidak kontinu.
+4. Buktikan bahwa jika $f$ kontinu pada $[a,b]$ dan $f_n(x_n)\to f(x)$ untuk semua $x_n\to x$, maka $f_n\to f$ seragam.
+5. Definisikan integral fungsi bertangga dan buktikan bebas dari pilihan partisi. Lanjutkan definisi ke suatu fungsi regulated dan buktikan limit integral bebas dari pendekatan.
+6. Buktikan fungsi regulated mempunyai limit kiri dan kanan yang berhingga pada titik interior.
+7. Berikan contoh Riemann-integrabel yang tidak regulated, lengkap dengan alasan kedua sifat tersebut.
+8. Bangun barisan grafik segitiga kontinu dengan limit seragam nol tetapi panjang grafik tetap berbeda dari satu.
+9. Definisikan fungsi Takagi, buktikan konvergensi seragam, dan jelaskan mengapa beda nilai di ujung kisi dyadik tingkat $n$ hanya berasal dari $n$ suku awal.
+10. Buktikan ketakmungkinan turunan berhingga Takagi di setiap titik melalui paritas lereng sekan.
+
+#### Pembahasan evaluasi
+
+**1.** Untuk setiap $x$, $f_n(x)=1-(1+x)/(n+1+x)$ meningkat menuju satu. Setiap fungsi dan limit kontinu pada interval kompak. Dini berlaku.
+
+Galat $(1+x)/(n+1+x)$ meningkat terhadap $x$ pada interval tersebut, sehingga
+
+```math
+\|f_n-1\|_\infty=\frac5{n+5}\to0.
+```
+
+**2.** Letakkan $g_n=f_n-f$ dan $U_n=\{x:g_n(x)\lt \varepsilon\}$. Kontinuitas memberi keterbukaan relatif; monotonitas memberi himpunan bersarang. Konvergensi titik demi titik membuat seluruh $K$ tertutup oleh gabungan $U_n$. Kekompakan memberi subpenutup berhingga. Ambil indeks maksimum $N$ dari penutup itu, sehingga $U_N=K$. Untuk $n\ge N$, $0\le g_n(x)\le g_N(x)\lt \varepsilon$ berlaku pada seluruh $K$. Ini definisi limit seragam.
+
+**3.** Pada $(0,1)$, $x^n$ menurun menuju nol kontinu, tetapi supremum galat satu; domain tidak kompak. Pada $[0,1]$, $x^n$ menurun menuju fungsi yang nol di $x\lt 1$ dan satu di $x=1$. Limit diskontinu, maka tidak seragam.
+
+**4.** Andaikan tidak seragam. Ada $\varepsilon_0\gt 0$, indeks meningkat $n_j$, dan $y_j\in[a,b]$ dengan $|f_{n_j}(y_j)-f(y_j)|\ge\varepsilon_0$. Pilih subbarisan $y_{j_\ell}\to x_*$ menggunakan kekompakan. Bentuk barisan lengkap $x_n$ dengan $x_{n_{j_\ell}}=y_{j_\ell}$ dan semua entri lain $x_*$. Maka $x_n\to x_*$. Hipotesis memberi $f_{n_{j_\ell}}(y_{j_\ell})\to f(x_*)$ dan kontinuitas memberi $f(y_{j_\ell})\to f(x_*)$. Galat menuju nol, kontradiksi.
+
+**5.** Pada partisi dengan nilai konstan $s_i$ di tiap interval terbuka, definisikan $I(s)=\sum_i s_i(t_i-t_{i-1})$. Pemecahan interval konstan tidak mengubah jumlah. Gabungkan dua partisi untuk melihat independensi partisi.
+
+Jika $s_n\to f$ seragam dan $s_n$ bertangga, maka
+
+```math
+|I(s_n)-I(s_m)|\le(b-a)\|s_n-s_m\|_\infty\to0.
+```
+
+Jadi integral membentuk barisan Cauchy real. Definisikan $I(f)$ sebagai limitnya. Untuk pendekatan lain $t_n\to f$, norma selisih $\|s_n-t_n\|_\infty\to0$ dan ketaksamaan integral yang sama memastikan kedua limit berimpit.
+
+**6.** Pilih fungsi bertangga $s$ dengan norma galat kurang dari $\varepsilon/3$. Pada interval cukup kecil di kiri atau kanan titik interior, $s$ konstan karena partisinya berhingga. Maka untuk dua titik $x,y$ dalam interval satu sisi tersebut, $|f(x)-f(y)|\le|f(x)-s(x)|+|s(y)-f(y)|\lt 2\varepsilon/3$. Kriteria Cauchy satu sisi memberi limit sisi terkait berhingga. Lakukan pada kedua sisi.
+
+**7.** Ambil $f(0)=0$ dan $f(x)=\sin(1/x)$ pada $0\lt x\le1$. Pada $[\delta,1]$ kontinu dan integrabel; di $[0,\delta]$ selisih jumlah atas-bawah maksimal $2\delta$. Maka Riemann-integrabel. Akan tetapi, nilai di $x=1/(\pi/2+2\pi k)$ selalu 1, dan di $x=1/(3\pi/2+2\pi k)$ selalu -1. Kedua barisan menuju nol, sehingga limit kanan tidak ada. Fungsi tidak regulated.
+
+**8.** Bagi $[0,1]$ menjadi $n$ bagian panjang $1/n$. Setiap grafik berbentuk segitiga dengan tinggi $1/(2n)$ di tengah dan nol pada ujung. Norma supremum $1/(2n)\to0$. Tiap ruas panjang $\sqrt2/(2n)$, dan terdapat $2n$ ruas. Seluruh panjang tetap $\sqrt2$, bukan panjang grafik limit yaitu satu.
+
+**9.** Definisikan $F=\sum_{j=0}^\infty2^{-j}\phi(2^j x)$, $\phi$ jarak ke bilangan bulat terdekat. Setiap suku kontinu dan nilai mutlaknya $\le2^{-j-1}$. Jumlah batas berhingga, sehingga uji M memberi limit seragam dan kontinu.
+
+Pada ujung kisi $k/2^n$, untuk $j\ge n$ didapat $2^j(k/2^n)\in\mathbb Z$. Maka $\phi=0$. Selisih nilai ujung hanya berasal dari indeks $0$ sampai $n-1$.
+
+**10.** Pada interval dyadik tingkat $n$, setiap suku awal $j\lt n$ linear dengan kemiringan $\pm1$, karena titik sudutnya berada pada kisi tingkat $n$ atau tingkat yang lebih kasar. Suku akhir bernilai nol di ujung. Maka lereng sekan $D_n$ adalah jumlah $n$ bilangan $\pm1$ dan memiliki paritas bergantian.
+
+Pilih interval dyadik $[\ell_n,r_n]$ yang memuat titik $x$. Andaikan turunan berhingga $L$ ada. Ekspansi linear pada kedua ujung memberi
+
+```math
+|F(r_n)-F(\ell_n)-L(r_n-\ell_n)|
+\le\varepsilon(r_n-\ell_n)
+```
+
+untuk semua $n$ cukup besar, karena $x$ berada di antara kedua ujung. Jadi $D_n\to L$. Ini mustahil: barisan bilangan bulat konvergen berhingga harus akhirnya konstan, tetapi paritas $D_n$ bergantian. Karena $x$ sebarang, turunan berhingga tidak ada di titik mana pun.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Ulangi soal 1–4 jika hipotesis Dini atau kuantor keseragaman masih tertukar. Ulangi soal 5–7 bila hubungan antara limit bertangga dan integral belum jelas. Soal 8–10 menguji batas dari apa yang dapat diwarisi dari pendekatan seragam.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 24 hlm. 499–525, terutama hlm. 508–510 (konstruksi fungsi segitiga kontinu tak terdiferensialkan menggunakan paritas), serta masalah hlm. 523–525 tentang limit seragam fungsi terbatas, integral, batas bergerak, Dini, titik bergerak, definisi integral regulated, limit satu sisi, dan contoh kegagalan limit panjang.
+
+Konstruksi Takagi yang dikenal dalam analisis real disajikan sebagai alternatif pedagogis terhadap versi segitiga basis desimal dalam R4; bukti paritas diberikan lengkap, termasuk kasus titik di ujung kisi. Karakterisasi regulated dibuktikan dua arah, dan limit panjang dibedakan dari limit poligon pada partisi tetap. Semua contoh dan latihan disusun baru. Deret pangkat dan operasinya dibahas pada bagian selanjutnya.
+
+### CII 12.1 C — Evaluasi konvergensi seragam
+
+Konvergensi pada setiap titik tidak cukup untuk menjaga seluruh sifat fungsi. Pada bab ini kita telah membedakan dua urutan kuantifier dan belajar mengapa estimasi uniform memungkinkan pertukaran limit dengan operasi tertentu.
+
+#### 1. Petunjuk
+
+Empat kelompok, masing-masing lima soal. Untuk soal limit fungsi, sebutkan domain. Untuk uniform convergence, periksa apakah satu indeks ambang dapat bekerja untuk semua titik. Pada pertukaran integral/turunan, nyatakan teorema lengkap yang digunakan.
+
+#### 2. Soal utama
+
+##### A — Pointwise dan uniform
+
+**A1.** Tentukan pointwise limit $f_n(x)=x^n$ pada $[0,1]$. Apakah uniform?
+
+**A2.** Tentukan apakah $f_n(x)=x^n$ uniform pada $[0,r]$ dengan $0\lt r\lt 1$.
+
+**A3.** Untuk $f_n(x)=\sin(nx)/n$ pada seluruh real, buktikan uniform convergence.
+
+**A4.** Untuk $f_n(x)=nx/(1+nx)$ pada $[0,1]$, temukan pointwise limit dan buktikan bukan uniform.
+
+**A5.** Tuliskan negasi definisi uniform convergence $f_n\to f$ dan jelaskan bedanya dengan negasi pointwise convergence.
+
+##### B — Kontinuitas, integral dan derivative
+
+**B1.** Buktikan uniform limit dari fungsi kontinu pada domain $D\subseteq\mathbb R$ kontinu relatif domain.
+
+**B2.** Jika $f_n$ Riemann-integrable pada $[a,b]$ dan uniform converge ke $f$, buktikan $\int_a^b f_n\to\int_a^b f$, termasuk alasan $f$ integrable.
+
+**B3.** Berikan barisan fungsi kontinu pada $[0,1]$, pointwise menuju nol, tetapi integral setiap suku sama dengan satu (atau suatu konstanta nonnol).
+
+**B4.** Jika $f_n(x)=\sin(nx)/n$, jelaskan mengapa uniform convergence tidak menjamin derivative converge ke derivative limit.
+
+**B5.** Nyatakan kondisi derivative uniform plus convergence di satu titik yang menjamin fungsi limit differentiable; berikan outline bukti.
+
+##### C — Cauchy, M-test dan Dini
+
+**C1.** Buktikan uniform Cauchy criterion untuk sequence fungsi real bounded pada domain tetap $D$.
+
+**C2.** Gunakan M-test untuk $\sum_{n=1}^\infty\frac{\cos(nx)}{n^2}$ pada seluruh real.
+
+**C3.** Apakah M-test berlaku langsung untuk $\sum_{n=1}^\infty x^n$ pada $[0,1)$? Bagaimana pada $[0,r]$ dengan $r\lt 1$?
+
+**C4.** Nyatakan dan buktikan Dini's theorem untuk sequence fungsi kontinu monoton menurun pointwise menuju fungsi kontinu pada interval kompak.
+
+**C5.** Mengapa Dini tidak dapat diterapkan pada $x^n$ di $[0,1]$ walaupun sequence menurun pointwise?
+
+##### D — Aproksimasi dan batas teorema
+
+**D1.** Berikan contoh step function yang mendekati fungsi kontinu $f(x)=x^2$ secara uniform pada $[0,1]$, dan bound error.
+
+**D2.** Apakah limit uniform fungsi step harus continuous? Berikan counterexample.
+
+**D3.** Fungsi $f_n(x)=\sqrt{x^2+1/n}$ pada $[-1,1]$. Buktikan uniform convergence ke $|x|$. Mengapa limit tidak differentiable di nol walaupun setiap $f_n$ differentiable?
+
+**D4.** Jelaskan bagaimana staircase polygon dapat converge secara uniform ke diagonal, tetapi panjang-panjangnya tidak converge ke panjang diagonal.
+
+**D5.** Jika $f=\sum f_n$ merupakan series fungsi kontinu yang satisfy M-test, mengapa $f$ kontinu? Apakah ini menjamin $f$ differentiable di setiap titik?
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan uniform convergence dan continuity dari $F(x)=\sum_{n=0}^\infty2^{-n}\cos(3^n x)$, kemudian jelaskan mengapa derivative series tidak boleh dipertukarkan semata-mata karena convergence fungsi. Anda tidak perlu membuktikan nowhere differentiability pada contoh ini.
+
+**T2.** Buktikan teorema derivative uniform secara penuh: $f_n\in C^1[a,b]$, $f_n(x_0)$ converge di suatu titik, $f_n'$ uniform converge ke $g$. Tentukan limit $f$ dan derivative.
+
+**T3.** Buktikan limit uniform Riemann-integrable functions integrable menggunakan Darboux upper/lower sums, kemudian bound integral error.
+
+**T4.** Buktikan Dini untuk interval kompak dengan argumen subsequence contradiction alternatif terhadap finite open cover. Jelaskan mengapa compactness esensial dengan contoh pada interval terbuka.
+
+#### 4. Pembahasan A
+
+**A1.** Jika $0\le x\lt 1$, $x^n\to0$; pada $x=1$, nilainya selalu satu. Jadi limit $f$ nol di $[0,1)$ dan satu di ujung. Uniform convergence gagal karena $\sup_{x\in[0,1]}|f_n(x)-f(x)|=1$ (supremum didekati dari kiri, tidak perlu attained). Juga karena uniform limit fungsi kontinu harus kontinu, sedangkan $f$ jump di satu.
+
+**A2.** Untuk $0\le x\le r$, $0\le x^n\le r^n\to0$. Satu bound bekerja pada seluruh interval. Maka uniform.
+
+**A3.** $|\sin(nx)/n|\le1/n$ untuk semua real $x$. Pilih $N\gt 1/\epsilon$, sehingga error di seluruh domain kurang dari $\epsilon$ ketika $n\ge N$. Uniform limit nol.
+
+**A4.** Di $x=0$, $f_n(0)=0$. Untuk $x\gt 0$, $f_n(x)\to1$. Ambil $x_n=1/n$; $f_n(x_n)=1/2$ tetapi limit function pada titik itu satu. Maka error minimal $1/2$ untuk setiap $n$, bukan uniform. Titik saksi boleh bergantung pada $n$.
+
+**A5.** Uniform convergence: untuk setiap $\epsilon\gt 0$ ada $N$ sehingga semua $n\ge N$ dan semua $x\in D$ memenuhi $|f_n(x)-f(x)|\lt \epsilon$. Negasi: ada $\epsilon_0\gt 0$ sehingga untuk setiap $N$ terdapat $n\ge N$ dan $x\in D$ dengan error paling sedikit $\epsilon_0$. Pada pointwise convergence, $N$ boleh bergantung pada $x$; kegagalannya membutuhkan satu titik tetap tempat convergence gagal. Nonuniformity bisa terjadi walaupun tidak ada titik tetap yang gagal converge.
+
+#### 5. Pembahasan B
+
+**B1.** Untuk $x_0\in D$ dan $\epsilon\gt 0$, pilih satu indeks besar $N$ sehingga seluruh error $|f_N(x)-f(x)|\lt \epsilon/3$. Karena $f_N$ kontinu di $x_0$, ada $\delta\gt 0$ dengan $|f_N(x)-f_N(x_0)|\lt \epsilon/3$ bagi $x\in D$ dekat $x_0$. Ketaksamaan segitiga tiga suku memberi
+
+```math
+|f(x)-f(x_0)|\le |f(x)-f_N(x)|+|f_N(x)-f_N(x_0)|+|f_N(x_0)-f(x_0)|\lt \epsilon.
+```
+
+Jadi $f$ kontinu relatif domain.
+
+**B2.** Pilih satu $N$ dengan supremum error $\eta$ kecil. Pada setiap subinterval, oscillation $f$ paling tinggi oscillation $f_N$ ditambah $2\eta$. Karena $f_N$ integrable, pilih partisi dengan Darboux gap kecil. Maka gap $f$ dapat dibuat sekecil yang diinginkan, yang membuktikan integrable. Selanjutnya
+
+```math
+\left|\int_a^bf_n-\int_a^bf\right|
+\le(b-a)\sup_{x\in[a,b]}|f_n(x)-f(x)|\to0.
+```
+
+**B3.** Untuk $n\ge2$, ambil fungsi triangular berbentuk
+
+```math
+f_n(x)=n\max\{1-|nx-1|,0\},\qquad 0\le x\le1.
+```
+
+Support $[0,2/n]$, tinggi $n$, luas $\frac12(2/n)n=1$. Pada $x=0$ nilainya nol, dan setiap fixed $x\gt 0$ akhirnya keluar dari support. Jadi pointwise menuju nol tetapi integrals tetap satu. Bukan uniform.
+
+**B4.** $f_n$ uniform menuju nol (A3), derivative limit function adalah nol. Namun $f_n'(x)=\cos(nx)$; di nol nilainya satu untuk semua $n$. Jadi tidak converge ke derivative limit bahkan di titik itu. Syarat uniform convergence derivative belum dipenuhi.
+
+**B5.** Misalkan $f_n\in C^1[a,b]$, $f_n(x_0)$ converge ke $c$, dan $f_n'$ uniform converge ke $g$. Uniform limit $g$ kontinu. Dari FTC, $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n'(t)dt$. Bound integral uniform memberi $f_n\to f$ secara uniform dengan $f(x)=c+\int_{x_0}^xg$. FTC kemudian memberi $f'=g$. Lihat T2 untuk bound lengkap.
+
+#### 6. Pembahasan C
+
+**C1.** Jika $f_n\to f$ uniform, ketaksamaan segitiga memberi $\sup|f_m-f_n|\le\sup|f_m-f|+\sup|f_n-f|\to0$ untuk $m,n$ besar. Sebaliknya, uniform Cauchy memberi untuk setiap fixed $x$, sequence $f_n(x)$ Cauchy dalam real dan punya limit $f(x)$. Untuk setiap $\epsilon\gt 0$, pilih $N$ supaya seluruh pasangan indeks $m,n\ge N$ dan seluruh titik memiliki $|f_m(x)-f_n(x)|\lt \epsilon/2$. Ambil $m\to\infty$ pada setiap titik: $|f(x)-f_n(x)|\le\epsilon/2\lt \epsilon$ untuk semua $x$. Maka uniform.
+
+**C2.** $|\cos(nx)/n^2|\le1/n^2$ bagi semua $x$. Deret pembanding converge. M-test memberi absolute pointwise convergence dan uniform convergence pada seluruh real. Tidak menyatakan derivative series uniform.
+
+**C3.** Pada $[0,1)$, $\sup x^n=1$, sehingga M-test menggunakan supremum memberi $\sum1$ diverge dan tidak membuktikan uniformity. Bahkan geometric sum $1/(1-x)$ tidak dapat memiliki remainder uniform kecil saat $x\to1^-$. Pada $[0,r]$, bound $r^n$ summable, sehingga M-test berlaku.
+
+**C4.** Jika $f_n$ kontinu dan menurun pointwise ke $f$ kontinu pada $[a,b]$, maka $g_n=f_n-f\ge0$ kontinu dan menurun menuju nol. Untuk fixed $\epsilon\gt 0$, himpunan $U_n=\{x:g_n(x)\lt \epsilon\}$ relatif terbuka, meningkat terhadap $n$, dan union mencakup interval dari pointwise convergence. Compactness memberi finite subcover. Karena $U_n$ nested, satu $U_N$ dengan indeks terbesar mencakup seluruh interval. Maka $g_n(x)\lt \epsilon$ untuk semua $x$ dan $n\ge N$, yaitu uniform. Untuk sequence increasing, gunakan $-f_n$.
+
+**C5.** Pointwise limit $x^n$ di $[0,1]$ tidak kontinu di satu. Hipotesis Dini tentang kontinuitas limit gagal. Monotonicity saja tidak cukup.
+
+#### 7. Pembahasan D
+
+**D1.** Bagi $[0,1]$ menjadi $n$ subinterval sama. Definisikan $s_n(x)=(k/n)^2$ untuk $k/n\le x\lt (k+1)/n$; beri $s_n(1)=1$. Karena $|x^2-(k/n)^2|=|x-k/n||x+k/n|\le2/n$, supremum error menuju nol.
+
+**D2.** Tidak. Ambil sequence konstan $s_n=s$ dengan $s$ step function yang memiliki jump, misalnya $s(x)=0$ untuk $x\lt 1/2$, satu untuk $x\ge1/2$. Uniform converge ke dirinya, yang tidak kontinu. Teorema uniform limit continuous mensyaratkan semua approximants kontinu, bukan step function.
+
+**D3.** Gunakan
+
+```math
+0\le\sqrt{x^2+1/n}-|x|
+=\frac{1/n}{\sqrt{x^2+1/n}+|x|}
+\le\frac1{\sqrt n}.
+```
+
+Maka uniform. Setiap $f_n$ smooth karena denominator derivative tidak nol. Limit $|x|$ mempunyai left derivative minus satu dan right derivative satu di nol, jadi tidak differentiable. Uniform function convergence saja tidak menjaga derivative.
+
+**D4.** Tangga pada unit square dapat diparameterisasi sehingga posisinya berjarak paling tinggi $O(1/n)$ dari diagonal pada setiap parameter; maka posisi converge uniform ke diagonal. Setiap staircase mempunyai total horizontal length satu dan vertical length satu, sehingga panjang dua. Diagonal panjang $\sqrt2$. Fungsi length tidak continuous terhadap uniform convergence posisi saja; perubahan arah/velocity memerlukan kontrol tambahan.
+
+**D5.** M-test memberi uniform convergence dari partial sums kontinu. B1 memberi limit kontinu. Differentiability memerlukan kontrol derivative atau argumen khusus; continuous nowhere differentiable functions dapat muncul dari series kontinu yang converge uniform. Tidak bisa menurunkan termwise derivative hanya karena M-test berlaku untuk fungsi itu sendiri.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Karena $|2^{-n}\cos(3^nx)|\le2^{-n}$, deret pembanding geometric converge. M-test memberi uniform convergence di seluruh real. Setiap partial sum kontinu, sehingga limit kontinu. Derivative term adalah $-(3/2)^n\sin(3^nx)$, yang tidak mempunyai bound summable sederhana dan bahkan magnitudenya dapat tumbuh. Maka teorema pertukaran derivative tidak dapat diterapkan dari proof function convergence tadi. Keberadaan derivative limit function adalah pertanyaan terpisah; tidak dibuktikan di sini.
+
+**T2.** Ambil $c=\lim f_n(x_0)$, $g=\lim f_n'$ uniform. Karena $f_n'$ kontinu, $g$ kontinu. FTC:
+
+```math
+f_n(x)=f_n(x_0)+\int_{x_0}^x f_n'(t)dt.
+```
+
+Definisikan $f(x)=c+\int_{x_0}^xg(t)dt$. Maka
+
+```math
+|f_n(x)-f(x)|\le|f_n(x_0)-c|+
+(b-a)\sup_{t\in[a,b]}|f_n'(t)-g(t)|.
+```
+
+Ruas kanan menuju nol dan independen dari $x$. Jadi uniform convergence, serta $f'=g$ oleh FTC. Kondisi convergence di satu titik penting: sequence constant functions $f_n(x)=n$ memiliki derivative uniform nol tetapi fungsi tidak converge.
+
+**T3.** Untuk $\epsilon\gt 0$, pilih $f_N$ dengan $\sup|f-f_N|\lt \epsilon/(4(b-a))$ (jika $b\gt a$). Fungsi $f$ bounded karena $f_N$ bounded. Untuk suatu subinterval, $\sup f\le\sup f_N+\eta$, $\inf f\ge\inf f_N-\eta$. Jadi Darboux gap dari $f$ pada partisi $P$ tidak lebih dari gap $f_N$ ditambah $2\eta(b-a)\lt \epsilon/2$. Pilih partisi yang membuat gap $f_N\lt \epsilon/2$. Maka gap $f\lt \epsilon$ dan $f$ Riemann-integrable. Jika $a=b$, integrals nol. Selanjutnya inequality integral error seperti B2 membuktikan convergence.
+
+**T4.** Misalkan $f_n\downarrow f$ pointwise dan semua kontinu, dengan compact domain $[a,b]$. Jika convergence tidak uniform, ada $\epsilon_0\gt 0$, indeks makin besar $n_j$ dan titik $x_j$ dengan $f_{n_j}(x_j)-f(x_j)\ge\epsilon_0$. BW memberi subsequence $x_j\to x\in[a,b]$. Untuk setiap fixed $m$, jika $n_j\ge m$, monotonicity memberi $f_m(x_j)-f(x_j)\ge\epsilon_0$. Ambil limit subsequence, kontinuitas $f_m,f$ memberi $f_m(x)-f(x)\ge\epsilon_0$ untuk setiap $m$. Bertentangan dengan pointwise convergence di $x$.
+
+Tanpa compactness, ambil $f_n(x)=x^n$ pada $(0,1)$, turun pointwise ke nol yang kontinu pada domain terbuka. Supremum error satu, tidak uniform. Titik yang mendekati satu berada di luar domain limit point yang diperlukan.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target 64/80 dan 14/20 tiap kelompok. Jika gagal membedakan pointwise dan uniform, tulis ulang kuantifier tanpa formula terlebih dahulu. Jika ingin memindahkan derivative, tunjukkan hipotesis derivative convergence atau bukti lain.
+
+Kredit utama R4 Michael Spivak Ch24 pp499–525 actual source, dengan fondasi CI uniform continuity dan R4 Ch22 sequential completeness yang telah dipelajari. Semua latihan dan solusi orisinal, termasuk counterexamples atas batas theorem. Deret pangkat akan memakai uniform convergence pada compact subinterval, bukan otomatis boundary.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

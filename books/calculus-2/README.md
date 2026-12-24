@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 101/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 120/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -37,7 +37,13 @@
 - [CII 10.1 B — Uji integral, ratio, root, alternatif dan rearrangement](ch10-01b-convergence-alternating.md)
 - [CII 10.1 C — Produk, Abel/Dirichlet, Cesàro dan zeta](ch10-01c-products-abel-zeta.md)
 - [CII 10.1 D — Evaluasi integratif deret numerik](ch10-01d-mastery.md)
-- **Berikutnya:** CII 11.1 — Taylor polinomial, aproksimasi dan galat.
+- [CII 11.1 A — Polinomial Taylor dan teorema galat](ch11-01a-taylor-remainder.md)
+- [CII 11.1 B — Aproksimasi, operasi dan representasi Taylor](ch11-01b-taylor-approximation.md)
+- [CII 11.1 C — Evaluasi integratif Taylor](ch11-01c-mastery.md)
+- [CII 12.1 A — Konvergensi seragam dan pertukaran operasi](ch12-01a-uniform-convergence.md)
+- [CII 12.1 B — Dini, fungsi regulated dan Takagi](ch12-01b-dini-regulated-fractal.md)
+- [CII 12.1 C — Evaluasi integratif konvergensi seragam](ch12-01c-mastery.md)
+- **Berikutnya:** CII 13.1 — Power series real dan fungsi analitik.
 
 ## Urutan bab
 

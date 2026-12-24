@@ -1201,5 +1201,230 @@
     ],
     "audit": "Actual R6 Ch11–12 pp243–282, R4 Ch23 pp471–498, R7 Supplement §3 pp472–482. 24+4 cumulative solved with proofs: term, geometric, telescoping, positive and comparison, integral remainder, ratio/root/alternating, conditional rearrangement and Cauchy product/Cesaro/product ζ. Exact arithmetic and boundary checks.",
     "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.01": {
+    "source_pages": "R4 Ch20 hlm.411–419; R6 Ch13 hlm.283–304",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01a-taylor-remainder.md",
+        "heading": "1. Polinomial Taylor, keunikan, dan orde pendekatan"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp411–441 including problems19,22,23,27,28 and R6 pp283–304. Peano o and uniqueness proof/higher derivatives/extremum, oriented integral remainder from parts, Lagrange and Cauchy via moving-center CMVT and precise smoothness, explicit exp/sin/cos/log/arctan estimates/sign/degree. R6 p301 overclaim corrected using flat nonanalytic preview; later deeper proof.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.02": {
+    "source_pages": "R4 Ch20 hlm.411–419",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01a-taylor-remainder.md",
+        "heading": "2. Turunan tingkat tinggi dan uji ekstrem lokal"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp411–441 including problems19,22,23,27,28 and R6 pp283–304. Peano o and uniqueness proof/higher derivatives/extremum, oriented integral remainder from parts, Lagrange and Cauchy via moving-center CMVT and precise smoothness, explicit exp/sin/cos/log/arctan estimates/sign/degree. R6 p301 overclaim corrected using flat nonanalytic preview; later deeper proof.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.03": {
+    "source_pages": "R4 Ch20 hlm.420–430",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01a-taylor-remainder.md",
+        "heading": "3. Sisa Taylor dalam bentuk integral"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp411–441 including problems19,22,23,27,28 and R6 pp283–304. Peano o and uniqueness proof/higher derivatives/extremum, oriented integral remainder from parts, Lagrange and Cauchy via moving-center CMVT and precise smoothness, explicit exp/sin/cos/log/arctan estimates/sign/degree. R6 p301 overclaim corrected using flat nonanalytic preview; later deeper proof.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.04": {
+    "source_pages": "R4 Ch20 hlm.420–441; R6 Ch13 hlm.301–304",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01a-taylor-remainder.md",
+        "heading": "4. Sisa Lagrange dan Cauchy melalui teorema nilai rata-rata"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp411–441 including problems19,22,23,27,28 and R6 pp283–304. Peano o and uniqueness proof/higher derivatives/extremum, oriented integral remainder from parts, Lagrange and Cauchy via moving-center CMVT and precise smoothness, explicit exp/sin/cos/log/arctan estimates/sign/degree. R6 p301 overclaim corrected using flat nonanalytic preview; later deeper proof.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.05": {
+    "source_pages": "R4 Ch20 hlm.420–430; R6 Ch13 hlm.291–304",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01a-taylor-remainder.md",
+        "heading": "5. Batas eksplisit untuk fungsi dasar dan pemilihan derajat"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp411–441 including problems19,22,23,27,28 and R6 pp283–304. Peano o and uniqueness proof/higher derivatives/extremum, oriented integral remainder from parts, Lagrange and Cauchy via moving-center CMVT and precise smoothness, explicit exp/sin/cos/log/arctan estimates/sign/degree. R6 p301 overclaim corrected using flat nonanalytic preview; later deeper proof.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.06": {
+    "source_pages": "R4 Ch20 hlm.420–430; R7 VIII Supplement §3 hlm.472–482",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01b-taylor-approximation.md",
+        "heading": "CII11.06 — Deret geometri berhingga, arctan dan logaritma"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp420–441, Ch24 pp499–525, R6 pp291–304, R7 pp472–482 actual team audit. Finite geometric integration arctan/log bounds, Leibniz and Machin certified manual interval, Taylor finite operations and O/o control/recenter and derivative caution, root existence/MVT estimate, Schwarz 2nd derivative/nonconverse and functional characterization continuous m repair, flat C∞ induction and exp domination, exp/sin/cos Lagrange actual equality and compact bound.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.07": {
+    "source_pages": "R4 Ch20 problems hlm.431–441",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01b-taylor-approximation.md",
+        "heading": "CII11.07 — Operasi polinom Taylor dan sisa"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp420–441, Ch24 pp499–525, R6 pp291–304, R7 pp472–482 actual team audit. Finite geometric integration arctan/log bounds, Leibniz and Machin certified manual interval, Taylor finite operations and O/o control/recenter and derivative caution, root existence/MVT estimate, Schwarz 2nd derivative/nonconverse and functional characterization continuous m repair, flat C∞ induction and exp domination, exp/sin/cos Lagrange actual equality and compact bound.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.08": {
+    "source_pages": "R4 Ch20 problems hlm.431–441",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01b-taylor-approximation.md",
+        "heading": "CII11.08 — Memperkirakan akar dan turunan simetris"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp420–441, Ch24 pp499–525, R6 pp291–304, R7 pp472–482 actual team audit. Finite geometric integration arctan/log bounds, Leibniz and Machin certified manual interval, Taylor finite operations and O/o control/recenter and derivative caution, root existence/MVT estimate, Schwarz 2nd derivative/nonconverse and functional characterization continuous m repair, flat C∞ induction and exp domination, exp/sin/cos Lagrange actual equality and compact bound.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.09": {
+    "source_pages": "R4 Ch20 hlm.428–441; Ch24 hlm.499–525; R6 Ch13 hlm.298–304",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01b-taylor-approximation.md",
+        "heading": "CII11.09 — Fungsi mulus dan representasi deret Taylor"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp420–441, Ch24 pp499–525, R6 pp291–304, R7 pp472–482 actual team audit. Finite geometric integration arctan/log bounds, Leibniz and Machin certified manual interval, Taylor finite operations and O/o control/recenter and derivative caution, root existence/MVT estimate, Schwarz 2nd derivative/nonconverse and functional characterization continuous m repair, flat C∞ induction and exp domination, exp/sin/cos Lagrange actual equality and compact bound.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII11.10": {
+    "source_pages": "R4 Ch20 hlm.411–441; R6 Ch13 hlm.283–304",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch11-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch11-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch11-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R4 Ch20 pp411–441 and Ch24 pp499–525, R6 Ch13 pp283–304, R7 Supplement §3 pp472–482. 24+4 cumulative original solved Taylor polynomial/uniqueness, explicit Lagrange/integral remainder, arctan/pi finite geometric, truncation, flat example, representation and uniform vs pointwise; exact math checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.01": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01a-uniform-convergence.md",
+        "heading": "Konvergensi titik demi titik dan seragam (CII12.01)"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp499–510 full theory and source problems pp516–517,519–520,523–525; quantifier/negation/sup norm, uniform continuity and moving points, Darboux integral proof & tails/moving bounds, derivative convergence anchored/stronger MVT and counterexamples, uniform Cauchy/M-test/nonconverse and uniform alternating. Dini/regulated/Takagi preview only here; full proof in B to avoid duplicated exposition. Exercises solved.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.02": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01a-uniform-convergence.md",
+        "heading": "Limit seragam dan kontinuitas (CII12.02)"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp499–510 full theory and source problems pp516–517,519–520,523–525; quantifier/negation/sup norm, uniform continuity and moving points, Darboux integral proof & tails/moving bounds, derivative convergence anchored/stronger MVT and counterexamples, uniform Cauchy/M-test/nonconverse and uniform alternating. Dini/regulated/Takagi preview only here; full proof in B to avoid duplicated exposition. Exercises solved.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.03": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01a-uniform-convergence.md",
+        "heading": "Integral limit fungsi (CII12.03)"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp499–510 full theory and source problems pp516–517,519–520,523–525; quantifier/negation/sup norm, uniform continuity and moving points, Darboux integral proof & tails/moving bounds, derivative convergence anchored/stronger MVT and counterexamples, uniform Cauchy/M-test/nonconverse and uniform alternating. Dini/regulated/Takagi preview only here; full proof in B to avoid duplicated exposition. Exercises solved.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.04": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01a-uniform-convergence.md",
+        "heading": "Limit turunan: syarat yang lebih kuat (CII12.04)"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp499–510 full theory and source problems pp516–517,519–520,523–525; quantifier/negation/sup norm, uniform continuity and moving points, Darboux integral proof & tails/moving bounds, derivative convergence anchored/stronger MVT and counterexamples, uniform Cauchy/M-test/nonconverse and uniform alternating. Dini/regulated/Takagi preview only here; full proof in B to avoid duplicated exposition. Exercises solved.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.05": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01a-uniform-convergence.md",
+        "heading": "Cauchy seragam dan uji-M Weierstrass (CII12.05)"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp499–510 full theory and source problems pp516–517,519–520,523–525; quantifier/negation/sup norm, uniform continuity and moving points, Darboux integral proof & tails/moving bounds, derivative convergence anchored/stronger MVT and counterexamples, uniform Cauchy/M-test/nonconverse and uniform alternating. Dini/regulated/Takagi preview only here; full proof in B to avoid duplicated exposition. Exercises solved.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.06": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01b-dini-regulated-fractal.md",
+        "heading": "6. Teorema Dini dan peran kekompakan"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp508–510 source proof (decimal slope construction) and pp523–525 full problem types. Dini finite cover/sequential & noncompact counterexample, moving point criterion, boundedness, regulated characterization step functions and integral, supremum finite partition both directions, Riemann counterexample, lower semicontinuity length/stair-step sawtooth, rigorous Takagi dyadic parity secants every x (incl dyadic) with uniform M-test and correct derivative failure. Original alternative proof to source construction; no false unbounded quotient claim.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.07": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01b-dini-regulated-fractal.md",
+        "heading": "7. Fungsi bertangga, fungsi regulated dan integral"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp508–510 source proof (decimal slope construction) and pp523–525 full problem types. Dini finite cover/sequential & noncompact counterexample, moving point criterion, boundedness, regulated characterization step functions and integral, supremum finite partition both directions, Riemann counterexample, lower semicontinuity length/stair-step sawtooth, rigorous Takagi dyadic parity secants every x (incl dyadic) with uniform M-test and correct derivative failure. Original alternative proof to source construction; no false unbounded quotient claim.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.08": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01b-dini-regulated-fractal.md",
+        "heading": "8. Fungsi kontinu yang tidak memiliki turunan di mana pun"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp508–510 source proof (decimal slope construction) and pp523–525 full problem types. Dini finite cover/sequential & noncompact counterexample, moving point criterion, boundedness, regulated characterization step functions and integral, supremum finite partition both directions, Riemann counterexample, lower semicontinuity length/stair-step sawtooth, rigorous Takagi dyadic parity secants every x (incl dyadic) with uniform M-test and correct derivative failure. Original alternative proof to source construction; no false unbounded quotient claim.",
+    "assessment": "55+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII12.09": {
+    "source_pages": "R4 Ch24 hlm.499–525",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch12-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch12-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch12-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R4 Ch24 pp499–525. 20+4 original solved pointwise/uniform, continuity/integral/derivative exchange and counterexamples, Cauchy-M-test/Dini, regulated/length and approximation, thresholds and exact reasoning.",
+    "assessment": "20+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }

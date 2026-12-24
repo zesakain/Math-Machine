@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 101/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 120/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -41,8 +41,8 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII08 — Kurva parametrik, panjang, kelengkungan dan orbit | 12 | 12 | 0 |
 | CII09 — Barisan takhingga dan kelengkapan | 9 | 9 | 0 |
 | CII10 — Deret numerik dan uji konvergensi | 15 | 15 | 0 |
-| CII11 — Taylor polinomial, aproksimasi dan galat | 10 | 0 | 10 |
-| CII12 — Konvergensi seragam dan pertukaran limit | 9 | 0 | 9 |
+| CII11 — Taylor polinomial, aproksimasi dan galat | 10 | 10 | 0 |
+| CII12 — Konvergensi seragam dan pertukaran limit | 9 | 9 | 0 |
 | CII13 — Power series real dan fungsi analitik | 11 | 0 | 11 |
 | CII14 — Irasionalitas, transendensi dan batas heuristik | 9 | 0 | 9 |
 | CII15 — Lapangan dan konstruksi bilangan real | 9 | 0 | 9 |
@@ -55,7 +55,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **101** | **144** |
+| **Total** | **245** | **120** | **125** |
 
 ## Rincian unit
 
@@ -216,30 +216,30 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII11.01 | Taylor polynomial uniqueness/order contact, o((x−a)^n), distinguish exact finite and infinite | pendalaman | R4 Ch20 hlm.411–419; R6 Ch13 hlm.283–304 | Terbuka |
-| CII11.02 | Higher derivative extremum and flat-function counterexample, first nonzero derivative | pendalaman | R4 Ch20 hlm.411–419 | Terbuka |
-| CII11.03 | Taylor remainder integral proof via parts and smoothness | pendalaman | R4 Ch20 hlm.420–430 | Terbuka |
-| CII11.04 | Lagrange/CMVT proof and Cauchy remainder with location ξ and domain | pendalaman | R4 Ch20 hlm.420–441; R6 Ch13 hlm.301–304 | Terbuka |
-| CII11.05 | Bound on exp/sin/cos/log/arctan, interval and x<0 signs, choose degree for tolerance | pendalaman | R4 Ch20 hlm.420–430; R6 Ch13 hlm.291–304 | Terbuka |
-| CII11.06 | Finite geometric identity arctan/log approximation, Leibniz π remainder and precision | pendalaman | R4 Ch20 hlm.420–430; R7 VIII Supplement §3 hlm.472–482 | Terbuka |
-| CII11.07 | Algebra of truncations: recenter, product, reciprocal, composition, limit evaluation | pendalaman | R4 Ch20 problems hlm.431–441 | Terbuka |
-| CII11.08 | Taylor applied root approximation, second derivative symmetry example and conditions | pendalaman | R4 Ch20 problems hlm.431–441 | Terbuka |
-| CII11.09 | Convergence of Taylor series not equality f; smooth flat exp(−1/x²), prove remainder→0 for elementary targets | pendalaman | R4 Ch20 hlm.428–441; Ch24 hlm.499–525; R6 Ch13 hlm.298–304 | Terbuka |
-| CII11.10 | Asesmen Taylor, error, approximation vs representation, examples boundary | asesmen | R4 Ch20 hlm.411–441; R6 Ch13 hlm.283–304 | Terbuka |
+| CII11.01 | Taylor polynomial uniqueness/order contact, o((x−a)^n), distinguish exact finite and infinite | pendalaman | R4 Ch20 hlm.411–419; R6 Ch13 hlm.283–304 | Terbit: [CII11 A](ch11-01a-taylor-remainder.md) |
+| CII11.02 | Higher derivative extremum and flat-function counterexample, first nonzero derivative | pendalaman | R4 Ch20 hlm.411–419 | Terbit: [CII11 A](ch11-01a-taylor-remainder.md) |
+| CII11.03 | Taylor remainder integral proof via parts and smoothness | pendalaman | R4 Ch20 hlm.420–430 | Terbit: [CII11 A](ch11-01a-taylor-remainder.md) |
+| CII11.04 | Lagrange/CMVT proof and Cauchy remainder with location ξ and domain | pendalaman | R4 Ch20 hlm.420–441; R6 Ch13 hlm.301–304 | Terbit: [CII11 A](ch11-01a-taylor-remainder.md) |
+| CII11.05 | Bound on exp/sin/cos/log/arctan, interval and x<0 signs, choose degree for tolerance | pendalaman | R4 Ch20 hlm.420–430; R6 Ch13 hlm.291–304 | Terbit: [CII11 A](ch11-01a-taylor-remainder.md) |
+| CII11.06 | Finite geometric identity arctan/log approximation, Leibniz π remainder and precision | pendalaman | R4 Ch20 hlm.420–430; R7 VIII Supplement §3 hlm.472–482 | Terbit: [CII11 B](ch11-01b-taylor-approximation.md) |
+| CII11.07 | Algebra of truncations: recenter, product, reciprocal, composition, limit evaluation | pendalaman | R4 Ch20 problems hlm.431–441 | Terbit: [CII11 B](ch11-01b-taylor-approximation.md) |
+| CII11.08 | Taylor applied root approximation, second derivative symmetry example and conditions | pendalaman | R4 Ch20 problems hlm.431–441 | Terbit: [CII11 B](ch11-01b-taylor-approximation.md) |
+| CII11.09 | Convergence of Taylor series not equality f; smooth flat exp(−1/x²), prove remainder→0 for elementary targets | pendalaman | R4 Ch20 hlm.428–441; Ch24 hlm.499–525; R6 Ch13 hlm.298–304 | Terbit: [CII11 B](ch11-01b-taylor-approximation.md) |
+| CII11.10 | Asesmen Taylor, error, approximation vs representation, examples boundary | asesmen | R4 Ch20 hlm.411–441; R6 Ch13 hlm.283–304 | Terbit: [CII11 C](ch11-01c-mastery.md) |
 
 ### CII12 — Konvergensi seragam dan pertukaran limit
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII12.01 | Pointwise vs uniform quantifiers, sup norm and examples near endpoints | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.02 | Uniform limit continuous, comparison to prior uniform continuity, proof | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.03 | Uniform convergence and integrability/integral interchange with bound, counterexamples | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.04 | Uniform convergence derivative plus convergence at one point, theorem and counterexample | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.05 | Uniform Cauchy criterion, Weierstrass M-test, series of functions | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.06 | Dini monotone convergence of continuous functions on compact, proof and counterexamples | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.07 | Step/regulated approximations, continuity issues and length example | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.08 | Continuous nowhere differentiable construction and proof family with explicit conditions | pendalaman | R4 Ch24 hlm.499–525 | Terbuka |
-| CII12.09 | Asesmen uniform convergence/limit interchange and hypotheses | asesmen | R4 Ch24 hlm.499–525 | Terbuka |
+| CII12.01 | Pointwise vs uniform quantifiers, sup norm and examples near endpoints | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 A](ch12-01a-uniform-convergence.md) |
+| CII12.02 | Uniform limit continuous, comparison to prior uniform continuity, proof | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 A](ch12-01a-uniform-convergence.md) |
+| CII12.03 | Uniform convergence and integrability/integral interchange with bound, counterexamples | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 A](ch12-01a-uniform-convergence.md) |
+| CII12.04 | Uniform convergence derivative plus convergence at one point, theorem and counterexample | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 A](ch12-01a-uniform-convergence.md) |
+| CII12.05 | Uniform Cauchy criterion, Weierstrass M-test, series of functions | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 A](ch12-01a-uniform-convergence.md) |
+| CII12.06 | Dini monotone convergence of continuous functions on compact, proof and counterexamples | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 B](ch12-01b-dini-regulated-fractal.md) |
+| CII12.07 | Step/regulated approximations, continuity issues and length example | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 B](ch12-01b-dini-regulated-fractal.md) |
+| CII12.08 | Continuous nowhere differentiable construction and proof family with explicit conditions | pendalaman | R4 Ch24 hlm.499–525 | Terbit: [CII12 B](ch12-01b-dini-regulated-fractal.md) |
+| CII12.09 | Asesmen uniform convergence/limit interchange and hypotheses | asesmen | R4 Ch24 hlm.499–525 | Terbit: [CII12 C](ch12-01c-mastery.md) |
 
 ### CII13 — Power series real dan fungsi analitik
 
