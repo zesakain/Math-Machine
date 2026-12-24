@@ -688,5 +688,99 @@
       }
     ],
     "audit": "Variabel vs konstanta tak diketahui, operasi dua masukan dan variasi simbol, relasi dan negasi dengan kesamaan, grouping/fraction bar, prioritas (pangkat dialokasikan §2.5), kiri-ke-kanan pada tingkat sama, translasi dan pengenalan variabel, truth value, nol/pecahan/desimal dan nested grouping, evaluasi formula hitungan & peluang yang diberikan; latihan 1–6, 35–48. Pembacaan dan latihan R2 §2.2 lengkap melalui bagian ini dan 1.1/1.3."
+  },
+  "R2 2.3": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 55–63 (hingga sebelum §2.4)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "1. Dari hitungan diskret menuju garis kontinu"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "2. Membangun garis bilangan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "3. Klasifikasi: satu bilangan dapat menjadi anggota banyak himpunan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "4. Urutan, tanda, dan sifat kepositifan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "5. Menggambar himpunan bilangan: diskret versus interval"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "8. Jarak dua titik, persamaan nilai mutlak, dan pengukuran"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Garis/koordinat/titik asal/satuan dengan skala, semua himpunan dan konvensi nol, pembagian oleh nol, rasional desimal berhenti/periodik dan irasional, urutan termasuk negatif, semua titik vs diskret, majemuk dan batas buka/tutup, subset domain, tidak ada maksimum/minimum, tak berhingga antara dua titik, penerapan suhu dan jarak numerik serta simbolik, review operasi/relasi/terjemahan pada latihan 1–18, 45–46, 51–52."
+  },
+  "R2 3.2": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 122–126",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "4. Urutan, tanda, dan sifat kepositifan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "6. Bilangan bertanda: membaca dua peran tanda"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Kedua peran +/−, verbal, lawan dan tanda tidak pasti, keunikan invers dan negasi ganda, pengelompokan berlapis, pengurangan lawan berulang, review persamaan kuadrat sederhana dan eksponen produk/pangkat; latihan 19–24, 47–49."
+  },
+  "R2 3.3": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 127–131",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "7. Nilai mutlak: jarak tanpa arah"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "8. Jarak dua titik, persamaan nilai mutlak, dan pengukuran"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-01-real.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Definisi geometris dan piecewise, kasus nol, pagar dalam/luar, tanda unary berlapis, ekspresi berpangkat, pecahan, perkalian, jumlah dan selisih, pengukuran waktu/saldo/kalibrasi, review simbol, minimum asli, sifat komutatif, pembagian eksponen dan lawan; latihan 29–44, 50–52."
   }
 }

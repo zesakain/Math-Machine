@@ -16,7 +16,7 @@ R2 juga memerlukan 11 paket pembahasan sumber (dipetakan di bawah), glosarium, k
 - ID memakai nomor bab/seksi sumber; I berarti interlude R1. Angka halaman merujuk awal tercetak dari daftar isi atau heading tubuh buku (R1 I.4–I.5); tidak berarti seluruh rentang telah diperiksa.
 - Unit merujuk [peta Basic Math](README.md). Huruf di unit geometri merujuk [peta geometri](geometry/README.md). E1–E11 adalah checkpoint gabungan untuk memastikan tujuan, evaluasi, ringkasan, latihan dan pembahasan R2 terpenuhi walaupun materi beberapa bab sumber disebar ke beberapa bab Math-Machine.
 - Satu seksi sumber dapat dipecah menjadi beberapa installment; konsep yang sama boleh terintegrasi tetapi harus tetap dapat dilacak ke setiap sumber.
-- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 0.3, 1.1, 1.2, 1.3 A–B, 1.4, 5.1 memiliki naskah. Dua puluh satu seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.5 dan I.1–I.5, R2 1.2–1.8, 2.2, 5.2–5.6. R1 1.6 sudah dibaca penuh; model satuan/perjalanan/campuran telah diajarkan, tetapi identitas hasil bagi polinomial, parameter lingkaran dan jumlah geometri pada target lintas unit belum selesai; R2 2.5 dan 3.6 belum ditutup karena review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
+- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 0.3, 1.1, 1.2, 1.3 A–B, 1.4, 2.1 A, 5.1 memiliki naskah. Dua puluh empat seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.5 dan I.1–I.5, R2 1.2–1.8, 2.2–2.3, 3.2–3.3, 5.2–5.6. R1 Bab 3 §§1–2 dibaca utuh; §1 masih memerlukan audit latihan sistem dua objek paritas dan hukum operasi di 2.1 B; §2 menunggu aturan tanda/invers dan seluruh keluarga akar/rasionalisasi di 2.1 B, 3.3–3.4. R1 1.6 sudah dibaca penuh; model satuan/perjalanan/campuran telah diajarkan, tetapi identitas hasil bagi polinomial, parameter lingkaran dan jumlah geometri pada target lintas unit belum selesai; R2 2.5 dan 3.6 belum ditutup karena review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
 - Sebelum tiap installment: baca seksi sumber lengkap (termasuk subjudul, definisi, proposisi, kasus batas, metode, jenis contoh dan soal). Untuk seksi panjang, buat checklist subkonsep, lanjutkan melalui beberapa installment, lalu verifikasi satu per satu. Sumber yang belum dibaca tetap terbuka. Sebelum beralih ke Precalculus, semua unit dan komponen evaluasi harus lolos pemeriksaan isi.
 
 ## R1 — Serge Lang, Basic Mathematics
@@ -33,8 +33,8 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R1 1.6 | 42 | 0.3 / 1.3 / 4.1 / 4.2 / 6.3d / 14.1 | Invers unik, hukum pencoretan/hasil kali nol, pecahan rasional dan domain, identitas hasil bagi polinomial serta jumlah geometri, parametrik lingkaran, konversi satuan, perjalanan, tiket, campuran pengenceran/penggantian/penguapan dan kapasitas |
 | R1 2.1 | 53 | 4.5 | Sistem dua peubah |
 | R1 2.2 | 57 | 4.5 | Eliminasi tiga peubah |
-| R1 3.1 | 61 | 1.2 / 2.1 | Sifat operasi pada real |
-| R1 3.2 | 64 | 2.1 | Tanda, relasi positif dan urutan |
+| R1 3.1 | 61 | 1.2 / 2.1 A–B | Real, hukum operasi, identitas, invers unik, pencoretan/hasil bagi dan ekspansi real; sistem dua objek paritas dengan tabel operasi, semua hukum, identitas dan invers |
+| R1 3.2 | 64 | 2.1 A–B / 3.3 / 3.4 | Kepositifan (termasuk bukti 1 positif, kuadrat nonnol dan tanda invers), akar utama/keunikan, nilai mutlak dan persamaan; akar hasil bagi, rasionalisasi pembilang/penyebut, bentuk a+b√d (d positif), produk/invers rasional yang terdefinisi dan persamaan akar dengan solusi semu atau tanpa solusi |
 | R1 3.3 | 70 | 2.3 / 3.3 | Pangkat dan akar |
 | R1 3.4 | 75 | 2.2 | Pertidaksamaan dan syarat transformasi |
 | R1 4 | 83 | 4.3 | Persamaan derajat dua dan derivasi solusi |
@@ -111,7 +111,7 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R2 1.8 | 36 | 0.3 | Arti persen, konversi pecahan/desimal ke persen dan persen ke desimal termasuk >100%, pecahan persen dan basis |
 | R2 2.1 | 47 | E2 | Tujuan terukur untuk 0.1 / 1.1–1.2 / 2.1 / 2.3 |
 | R2 2.2 | 48 | 1.1 / 1.3 A–B / 1.4 | Variabel/konstanta tetap tak diketahui, notasi operasi/relasi, negasi dengan kasus kesamaan, pengelompokan termasuk garis pecahan, prioritas kiri-ke-kanan, translasi, evaluasi pecahan/desimal/nol dan formula hitungan/peluang yang diberikan |
-| R2 2.3 | 55 | 0.1 / 2.1 | Representasi bilangan real pada garis |
+| R2 2.3 | 55 | 0.1 / 0.3 / 2.1 A | Garis, koordinat, titik asal, rasional/irasional/real, daftar klasifikasi, representasi interval/diskret, urutan, maksimum/minimum, jarak, pembagian nol serta review |
 | R2 2.4 | 63 | 1.2 / 2.1 | Sifat operasi real dan konsekuensinya |
 | R2 2.5 | 71 | 0.2 / 0.3 / 2.3 | Notasi eksponen, cakupan basis, kontra-contoh dan urutan operasi real/rasional |
 | R2 2.6 | 79 | 2.3 | Hukum perkalian dan pembagian pangkat |
@@ -120,8 +120,8 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R2 2.9 | 97 | E2 | Latihan tambahan baru pada 0.1 / 1.1–1.2 / 2.1 / 2.3 |
 | R2 2.10 | 104 | E2 | Ujian kompetensi lintas topik 0.1 / 1.1–1.2 / 2.1 / 2.3 |
 | R2 3.1 | 121 | E3 | Tujuan terukur untuk 0.1–0.2 / 2.1 / 2.3 |
-| R2 3.2 | 122 | 0.1 / 2.1 | Bilangan bertanda dan arah |
-| R2 3.3 | 127 | 0.1 / 2.1 | Jarak dari nol dan sifat nilai mutlak |
+| R2 3.2 | 122 | 0.1 / 2.1 A | Bilangan bertanda dan arah, dua peran tanda, membaca verbal, lawan/invers aditif unik, tanda bertingkat, pengurangan lawan, review pangkat |
+| R2 3.3 | 127 | 2.1 A | Jarak dari nol, definisi geometris dan aljabar, kasus nol, tanda luar, ekspresi berpangkat dan pagar bertingkat, waktu/saldo/kalibrasi, review |
 | R2 3.4 | 132 | 0.1 / 2.1 | Penjumlahan bilangan bertanda |
 | R2 3.5 | 139 | 0.1 / 2.1 | Pengurangan lewat invers aditif |
 | R2 3.6 | 144 | 0.2 / 0.3 / 2.1 / 2.3 | Perkalian/pembagian bilangan bertanda serta review real dan bentuk pecahan di 0.3 / 2.1 / 2.3 |

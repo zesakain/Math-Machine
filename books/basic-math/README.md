@@ -27,13 +27,14 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 
 | Unit | Fokus dan target | Sumber yang dipetakan |
 |---|---|---|
-| 2.1 | **Berikutnya.** Sistem dan sifat real, rasional/irasional, urutan, kepositifan, nilai mutlak, operasi bertanda; bukti berbasis sifat real. | R1 3 §1–2; R2 2.3–2.4, 3.2–3.6 |
+| [2.1 A](ch02-01-real.md) | Sistem real, garis, klasifikasi dan desimal, urutan/positivitas, interval, simbol bertanda/lawan, nilai mutlak dan jarak, akar utama dan persamaan nilai mutlak. **Tersedia.** | R1 3 §1–2 (sebagian); R2 2.3, 3.2–3.3 |
+| 2.1 B | **Berikutnya.** Hukum operasi real (termasuk sistem paritas dua objek), identitas dan invers, aritmetika bertanda serta bukti aturan tanda dan invers; latihan kumulatif. Dapat dipecah. | R1 3 §1–2; R2 2.4, 3.4–3.6 |
 | 2.2 | Pertidaksamaan linear satu variabel, pembalikan relasi saat perkalian negatif, interval, grafik garis bilangan. | R1 3 §4; R2 5.7, 7.2 |
 | 2.3 | Definisi pangkat, aturan produk/pembagian/pangkat dari pangkat, eksponen nol/negatif, notasi ilmiah dan syarat basis. | R1 3 §3; R2 2.5–2.7, 3.7–3.8 |
 | 3.1 | Klasifikasi polinomial dan persamaan, derajat dan koefisien utama; penjumlahan, pengurangan, perkalian; kuadrat binomial dan selisih kuadrat. | R2 4.4–4.8 |
 | 3.2 | Faktor monomial, keluarkan faktor bersama, faktor terbesar, pengelompokan, bentuk khusus, trinomial dengan koefisien utama satu dan selain satu; verifikasi dengan ekspansi. | R2 6.2–6.8 |
-| 3.3 | Akar utama dan radikal; bentuk ekuivalen, simplifikasi, operasi perkalian/pembagian/penjumlahan/pengurangan, rasionalisasi; hubungan kuadrat dengan nilai mutlak. | R1 3 §3; R2 9.2–9.6 |
-| 3.4 | Persamaan akar dan penerapan; pembatasan domain, solusi semu akibat pengkuadratan, pemeriksaan solusi asli. | R2 9.7 |
+| 3.3 | Akar utama dan radikal; bentuk ekuivalen, simplifikasi, operasi perkalian/pembagian/penjumlahan/pengurangan, rasionalisasi pembilang/penyebut, bentuk aljabar a+b√d dengan koefisien rasional, produk/invers serta domain; hubungan kuadrat dengan nilai mutlak. | R1 3 §2–3; R2 9.2–9.6 |
+| 3.4 | Persamaan akar dan penerapan; pembatasan domain, solusi semu akibat pengkuadratan, pemeriksaan solusi asli. | R1 3 §2; R2 9.7 |
 | 4.1 | Ekspresi rasional dan domain, penyederhanaan, kali/bagi, penyebut bersama, tambah/kurang, ekspresi rasional bertingkat, pembagian polinomial dan sisa. | R2 8.2–8.6, 8.9–8.10 |
 | 4.2 | Persamaan rasional dan pemodelan; hilangkan penyebut dengan batas domain, periksa solusi. | R2 8.7–8.8 |
 | 4.3 | Persamaan kuadrat: faktorisasi, mengambil akar, melengkapkan kuadrat, menurunkan rumus umum, diskriminan, grafik dan aplikasi. | R1 Bab 4; R2 10.2–10.8 |
@@ -80,6 +81,6 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 - **R2:** bab 1 → A; bab 2–3 → A/B; bab 4 → A/B; bab 5 → A/B; bab 6–11 → B; lampiran bab 12 → B. Setiap bab memiliki tujuan, ringkasan, latihan orisinal, pembahasan dan pengujian penguasaan.
 - **R8:** Bab 1–12 → C, semua 55 seksi, termasuk ruang berdimensi lebih tinggi, bola, proyeksi, bidang, dan dekomposisi isometri. Lihat [peta rinci](geometry/README.md).
 
-Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 2.1 → sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
+Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: 2.1 B → sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
 
 **Gerbang penguasaan akhir Basic Math:** dapat menjelaskan definisi dan asal istilah, mengerjakan soal baru, membuktikan identitas, membedakan pembuktian dari pengukuran, menggunakan garis/lingkaran dan koordinat, menguasai aljabar kuadrat serta sistem sederhana, menyusun bukti geometri/transformasi, menjelaskan induksi dan pemetaan dasar. Lakukan evaluasi orisinal terpadu dan remediasi apabila ada konsep kritis yang belum dikuasai.
