@@ -11716,5 +11716,185 @@
       }
     ],
     "audit": "R1 Bab16 §§1–3 hlm.383–399 (PDF399–415, hlm.400 kosong) read full incl all exercises; visual 386 product, 394 squared bound correction, 397 sigma start correction; induction strong/ordinary, failed overlap, all sums and divisibility/product, function identities/domain, binomial selection/Pascal/expansion and mapping count; cylinder and rectangle lower/upper sums exact gap, cone unit/arbitrary and coordinate proof mixed dilation, sqrt/hemisphere/ball and powers/vertical factor areas; finite vs infinite geometric sums all real and complex ratios, unit roots including n=1, harmonic/reciprocal squares groups, thrown/dropped bounce formulas, boundary limitations. 165 latihan,25 evaluasi,190 answers,72 arithmetic/binomial checks,3 original SVG. Entire R1 Bab16 completed."
+  },
+  "R1 17.1": {
+    "source_pages": "401–406 (hingga heading §2)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "A. Mengenal matriks dan vektor kolom/baris"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "G. Latihan bertahap"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "H. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "I. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "J. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "K. Audit sumber"
+      }
+    ],
+    "audit": "Definisi matriks 2×2/3×3, indeks baris/kolom, row/column vectors, penjumlahan komponen, perkalian skalar, transposisi, diagonal dan seluruh keluarga pembacaan/sum. Visual hlm.405 mengonfirmasi semua matriks. R1 Serge Lang 1971, Bab 17 hlm. 401–426 dibaca utuh, indeks mulai 427; jawaban terpilih A-42–A-44 (PDF490–492) dan Bab 2 §§1–2 hlm.53–59 diperiksa silang; visual 405,409,417,422. Materi dan soal orisinal. 126 latihan,25 evaluasi,151 jawaban; 89 cek konstruksi eksak dan 296 assertions independen melalui parsing teks soal/jawaban aktual dengan SymPy, determinan permutasi, eliminasi/substitusi rasional; bukti/narasi ditinjau manual dan tiga SVG diperiksa XML."
+  },
+  "R1 17.2": {
+    "source_pages": "406–409 (hingga heading §3)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "B. Determinan 2×2: satu bilangan dan informasi sistem"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "G. Latihan bertahap"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "H. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "I. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "J. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "K. Audit sumber"
+      }
+    ],
+    "audit": "Definisi ad−bc dan tanda, transposisi, solusi sistem 2×2 melalui eliminasi dan substitusi (keberadaan + keunikan), penggantian kolom, matriks rotasi dan simetris yang berbeda det cos2θ. Visual hlm.409. Hubungan luas berorientasi dibuktikan melalui proyeksi. R1 Serge Lang 1971, Bab 17 hlm. 401–426 dibaca utuh, indeks mulai 427; jawaban terpilih A-42–A-44 (PDF490–492) dan Bab 2 §§1–2 hlm.53–59 diperiksa silang; visual 405,409,417,422. Materi dan soal orisinal. 126 latihan,25 evaluasi,151 jawaban; 89 cek konstruksi eksak dan 296 assertions independen melalui parsing teks soal/jawaban aktual dengan SymPy, determinan permutasi, eliminasi/substitusi rasional; bukti/narasi ditinjau manual dan tiga SVG diperiksa XML."
+  },
+  "R1 17.3": {
+    "source_pages": "409–413",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "C. Sifat D1–D6 dan alasan aturan determinan 2×2"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "G. Latihan bertahap"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "H. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "I. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "J. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "K. Audit sumber"
+      }
+    ],
+    "audit": "D1/D2 pada dua slot, D3 identitas, D4 kolom sama, D5 penambahan kelipatan, D6 antikomutativitas dari D1/D4 dan definisi; skala seluruh matriks t²; Cramer dua slot termasuk tanda urutan terbalik; hasil kali titik (komutatif, distributif, positif, nol pada dua vektor nonnol ortogonal), sistem Bab 2 §1 numerik dan umum. R1 Serge Lang 1971, Bab 17 hlm. 401–426 dibaca utuh, indeks mulai 427; jawaban terpilih A-42–A-44 (PDF490–492) dan Bab 2 §§1–2 hlm.53–59 diperiksa silang; visual 405,409,417,422. Materi dan soal orisinal. 126 latihan,25 evaluasi,151 jawaban; 89 cek konstruksi eksak dan 296 assertions independen melalui parsing teks soal/jawaban aktual dengan SymPy, determinan permutasi, eliminasi/substitusi rasional; bukti/narasi ditinjau manual dan tiga SVG diperiksa XML."
+  },
+  "R1 17.4": {
+    "source_pages": "414–417",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "D. Determinan orde tiga dan ekspansi kofaktor"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "G. Latihan bertahap"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "H. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "I. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "J. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "K. Audit sumber"
+      }
+    ],
+    "audit": "Minor 2×2, pola tanda, enam suku, ekspansi seluruh tiga baris/tiga kolom eksplisit dan kesamaan monomial, transposisi, diagonal dan segitiga simbolik/numerik, seluruh keluarga ekspansi termasuk nol. Visual hlm.417. R1 Serge Lang 1971, Bab 17 hlm. 401–426 dibaca utuh, indeks mulai 427; jawaban terpilih A-42–A-44 (PDF490–492) dan Bab 2 §§1–2 hlm.53–59 diperiksa silang; visual 405,409,417,422. Materi dan soal orisinal. 126 latihan,25 evaluasi,151 jawaban; 89 cek konstruksi eksak dan 296 assertions independen melalui parsing teks soal/jawaban aktual dengan SymPy, determinan permutasi, eliminasi/substitusi rasional; bukti/narasi ditinjau manual dan tiga SVG diperiksa XML."
+  },
+  "R1 17.5": {
+    "source_pages": "418–423",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "E. Sifat D1–D6 orde tiga, kombinasi linear dan Vandermonde"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "G. Latihan bertahap"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "H. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "I. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "J. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "K. Audit sumber"
+      }
+    ],
+    "audit": "D1/D2 setiap slot melalui tepat satu komponen per monomial; D3 identitas, D4 seluruh pasangan kolom, D5 semua operasi kelipatan, D6 pertukaran berdekatan/nonberdekatan dan baris via transpose, reduksi nol secara efisien, skala t³, determinan Vandermonde dengan pemfaktoran tanpa pembagian (termasuk selisih nol), jumlah n dan kombinasi linear pada setiap slot. Visual hlm.422. R1 Serge Lang 1971, Bab 17 hlm. 401–426 dibaca utuh, indeks mulai 427; jawaban terpilih A-42–A-44 (PDF490–492) dan Bab 2 §§1–2 hlm.53–59 diperiksa silang; visual 405,409,417,422. Materi dan soal orisinal. 126 latihan,25 evaluasi,151 jawaban; 89 cek konstruksi eksak dan 296 assertions independen melalui parsing teks soal/jawaban aktual dengan SymPy, determinan permutasi, eliminasi/substitusi rasional; bukti/narasi ditinjau manual dan tiga SVG diperiksa XML."
+  },
+  "R1 17.6": {
+    "source_pages": "424–426 (indeks mulai 427)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "F. Aturan Cramer orde tiga: kandidat, keberadaan, keunikan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "G. Latihan bertahap"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "H. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "I. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "J. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch14-02-matrices-determinants.md",
+        "heading": "K. Audit sumber"
+      }
+    ],
+    "audit": "Aturan Cramer ketiga pembilang dengan D1/D2/D4, pembeda kandidat vs eksistensi; bukti keberadaan konstruktif pivot dan blok bawah 2×2 (R1 menyatakan tanpa bukti); ketergantungan linear, sistem homogen, singular konsisten/inkonsisten, seluruh keluarga sistem 3×3 Bab 2 §2 termasuk pecahan yang dibersihkan dan pemeriksaan substitusi. R1 Serge Lang 1971, Bab 17 hlm. 401–426 dibaca utuh, indeks mulai 427; jawaban terpilih A-42–A-44 (PDF490–492) dan Bab 2 §§1–2 hlm.53–59 diperiksa silang; visual 405,409,417,422. Materi dan soal orisinal. 126 latihan,25 evaluasi,151 jawaban; 89 cek konstruksi eksak dan 296 assertions independen melalui parsing teks soal/jawaban aktual dengan SymPy, determinan permutasi, eliminasi/substitusi rasional; bukti/narasi ditinjau manual dan tiga SVG diperiksa XML."
   }
 }

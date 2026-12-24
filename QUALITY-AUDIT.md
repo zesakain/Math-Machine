@@ -44,3 +44,13 @@ Commit fcd0da4901c86b0fc04203071f40b0872647131c, workflow 51631685426, build dan
 Commit abac950e02a1c5f839f9cc393dd2e81af7583ec6, workflow 51632437309, build/deploy PASS. Sumber, monolit dan HTML cocok pada 53.581 rumus, 36.484 input TeX unik dikompilasi tanpa galat. Audit ulang 89/89 halaman publik HTTP 200: 53.581 wrapper, nol perintah mentah, nol dolar literal berdampingan. Judul bahasa Indonesia baru pada 11.2 dan 12.2 dikonfirmasi pada HTML publik.
 
 Heuristik peninjauan naskah (bukan pengukuran kemampuan belajar): setelah tahap kedua, 346 baris prosa >500 karakter dan 150 baris dengan ≥5 token Inggris pada daftar heuristik; pasca revisi tahap keempat, masing-masing tinggal 22 dan 17, kebanyakan catatan audit/referensi atau pengulangan istilah domain/bilangan bulat. Tahap akhir mengurai fragmen pembahasan lama di 1.2, model radikal, definisi segiempat, aplikasi geometri, daftar istilah bab 14.1, serta target pembelajaran; semua ID sumber tetap.
+
+## Penutup Basic Math
+
+Tahap kelima: commit 01399dabb74eeaf0f5e4cd88ba7bbca30623ed1c, workflow 51632920942, build/deploy PASS. 53.608 rumus, 36.507 TeX unik dikompilasi tanpa galat.
+
+Bab 14.2 ditambahkan setelah perbaikan kualitas: 126 latihan, 25 evaluasi, 151 jawaban, 89 cek pembentukan soal dan 296 pemeriksaan independen dari teks soal/jawaban, tiga diagram, bukti sumber R1 §§17.1–17.6. Pengantar strategi belajar dan geometri (R1 Foreword/pengantar Bagian II/III, R2 Preface, R8 Introduction) dilengkapi. Seluruh 255 entri direview secara struktural dan halaman mulai berada dalam rentang yang dicatat; heading bukti cocok, tidak ada duplikasi/kekosongan. CI kini mengharuskan `--require-complete`.
+
+Ditemukan masalah navigasi nyata pada HTML beranda lama: tautan menuju halaman situs telah diubah menjadi URL repo yang tidak ada (web/basic-math/index.md, web/curriculum.md, dst). Tautan beranda yang sudah berformat relatif situs dipertahankan, dengan regresi tautan seluruh lima domain, geometri, cakupan, kurikulum, referensi dan monolit.
+
+Catatan historis status yang sangat panjang dipindahkan tanpa menghapus teks ke `books/basic-math/AUDIT-HISTORY.md`. Ringkasan situs, peta dan halaman cakupan kini menunjukkan status terkini secara singkat; ledger per locator tetap menjadi bukti utama. Pemeriksaan build dan publikasi berikutnya diperlukan sebelum menyebut baseline final tervalidasi.

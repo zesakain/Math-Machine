@@ -12,6 +12,23 @@ Serge Lang memulai *Basic Mathematics* dengan bilangan bulat dan interpretasinya
 
 Bab ini ditulis untuk pembaca yang mungkin sudah dapat menghitung tetapi ingin memahami aritmetika dari awal. Tidak ada kalkulus, tidak ada kode yang perlu dipahami, dan belum ada rumus aljabar yang harus dihafal.
 
+### Bagaimana menggunakan buku ini
+
+Ada dua kemampuan yang akan dikembangkan bersama: kemampuan menghitung dengan benar, dan kemampuan menjelaskan mengapa aturan hitung itu sah.
+
+Cara belajar yang disarankan:
+
+1. Baca sebuah definisi dan coba ungkapkan kembali dengan kata-katamu sendiri.
+2. Kerjakan contoh kecil tanpa melihat solusi. Jika gagal, telusuri langkah yang belum dipahami.
+3. Berlatih beberapa soal yang serupa, kemudian coba soal dengan bentuk berbeda.
+4. Berhenti pada konsep yang belum stabil; ulangi di bab lain yang menerapkannya.
+
+Misalnya akar kuadrat dipelajari pada bab aljabar, kemudian dipakai kembali untuk menghitung jarak dalam geometri. Pengulangan dalam konteks baru lebih bermakna daripada sekadar menambah daftar rumus.
+
+Lang menganjurkan agar aljabar, geometri koordinat dan vektor tidak dipisahkan secara kaku, dan agar pembaca membangun kepercayaan pada penalarannya sendiri. Ellis–Burzynski menggunakan tujuan, contoh, latihan berjenjang, pengulangan kumulatif dan ujian kompetensi. Kita menggabungkan prinsip tersebut. Cakupan sumber yang lengkap tidak berarti kamu harus menguasai semuanya sekaligus.
+
+*Kredit pedagogis:* R1, Foreword hlm. ix–xii; R2, Preface hlm. 1–4.
+
 ### Tujuan bagian ini
 
 Setelah menyelesaikannya, kamu mampu:

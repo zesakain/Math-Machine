@@ -36,4 +36,4 @@ Setiap bab mengajarkan istilah dan asal-usulnya, intuisi, epistemologi, batas de
 
 [Kurikulum lengkap fase matematika](curriculum.md) · [Kredit akademik dan referensi](references.md) · [Baca naskah monolitik yang tersedia](book.md)
 
-Penulisan aktif pada **Basic Math**. Empat domain lanjutan memuat peta pembelajaran dan akan diisi secara bertahap. Materi komputasi ditunda; tidak ditampilkan di navigasi.
+Naskah **Basic Math** telah meliputi 255/255 entri bukti sumber; [lihat audit cakupan](basic-math/coverage.md). Kelengkapan naskah tidak otomatis berarti penguasaan pembaca. Empat domain lanjutan masih berupa peta belajar. Materi komputasi ditunda; tidak ditampilkan di navigasi.

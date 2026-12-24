@@ -10,6 +10,8 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 
 **[Audit 1:1 berdasarkan nomor seksi dan halaman awal](COVERAGE.md).** Seluruh 242 entri dari daftar isi (68 R1, 119 R2, 55 R8), serta R1 I.5 di tubuh buku yang tidak tercantum di daftar isi, dipetakan: 243 unit kurikulum dan 12 komponen tambahan R2. Audit isi penuh (halaman teks, subkonsep, metode dan kedalaman) dilakukan per bagian sebelum dinyatakan selesai.
 
+**Status naskah:** 255/255 entri bukti tercatat; [Bab 14.2](ch14-02-matrices-determinants.md) menutup materi sumber. Gerbang penguasaan pembaca tetap terpisah. Precalculus belum dimulai sampai pemeriksaan pemilik.
+
 ## A. Aritmetika dan bahasa aljabar
 
 | Unit | Fokus dan target | Sumber yang dipetakan |
@@ -111,10 +113,9 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 | [12.2](ch12-02-mappings-permutations.md) | Pemetaan, notasi citra/prapeta, komposisi dan invers ketika ada, bijeksi dan permutasi; kaitan dengan transformasi geometri. | R1 14 §1–3 |
 | [13.1](ch13-01-complex-numbers.md) | Mengapa bilangan kompleks diperlukan, pasangan koordinat, aritmetika, bidang dan bentuk polar; kaitan dengan rotasi. | R1 15 §1–2 |
 | [14.1](ch14-01-induction-summations.md) | Induksi, penjumlahan dan deret geometri | R1 Bab 16 |
-| 14.1 | Induksi matematis (basis/langkah), sigma dan jumlah berhingga, deret geometri berhingga serta syarat rasio; bukti rumus penjumlahan. | R1 16 §1–3 |
-| 14.2 | Matriks dan operasi dasar, determinan 2×2 dan 3×3 beserta sifat, interpretasi geometris, Cramer untuk sistem yang memenuhi syarat; bukan teori ruang vektor abstrak. | R1 17 §1–6 |
+| [14.2](ch14-02-matrices-determinants.md) | Matriks, determinan orde 2–3, sifat, Cramer serta bukti keberadaan dan keunikan. | R1 Bab 17 |
 
-**Status:** semuanya direncanakan. Trigonometri, fungsi, irisan kerucut, kompleks, barisan dan matriks dilanjutkan pada domain Precalculus/Linear Algebra/Calculus sesuai tingkatnya, tetapi pengenalan R1 tetap bagian Basic Math.
+**Status:** seluruh unit fondasi jembatan tersedia dan memiliki catatan sumber. Trigonometri, fungsi, irisan kerucut, kompleks, barisan dan matriks dilanjutkan pada domain Precalculus/Linear Algebra/Calculus sesuai tingkatnya, tetapi pengenalan R1 tetap bagian Basic Math.
 
 ## Audit cakupan sumber sebelum lulus
 
@@ -122,6 +123,6 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 - **R2:** bab 1 → A; bab 2–3 → A/B; bab 4 → A/B; bab 5 → A/B; bab 6–11 → B; lampiran bab 12 → B. Setiap bab memiliki tujuan, ringkasan, latihan orisinal, pembahasan dan pengujian penguasaan.
 - **R8:** Bab 1–12 → C, semua 55 seksi, termasuk ruang berdimensi lebih tinggi, bola, proyeksi, bidang, dan dekomposisi isometri. Lihat [peta rinci](geometry/README.md).
 
-Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: sisa B (mulai operasi ekspresi rasional) → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
+Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Semua bagian A–D tersedia. Sekarang baca ulang konsep yang belum dikuasai, gunakan evaluasi dan pembahasan, dan tinjau bukti sumber sebelum beralih domain. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
 
 **Gerbang penguasaan akhir Basic Math:** dapat menjelaskan definisi dan asal istilah, mengerjakan soal baru, membuktikan identitas, membedakan pembuktian dari pengukuran, menggunakan garis/lingkaran dan koordinat, menguasai aljabar kuadrat serta sistem sederhana, menyusun bukti geometri/transformasi, menjelaskan induksi dan pemetaan dasar. Lakukan evaluasi orisinal terpadu dan remediasi apabila ada konsep kritis yang belum dikuasai.

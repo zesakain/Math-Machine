@@ -59,6 +59,10 @@ def rewrite_links(text: str, source: str, targets: dict[str, str] | None = None)
         if raw.startswith(("#", "//", "mailto:")) or urlsplit(raw).scheme:
             return match[0]
         name, marker, fragment = raw.partition("#")
+        # The authored home page uses generated-site-relative links. Preserve
+        # them instead of constructing nonexistent repository web/ paths.
+        if targets is not None and source == "web/index.md" and name in targets.values():
+            return match[0]
         resolved = posixpath.normpath(posixpath.join(posixpath.dirname(source), name))
         if targets is None:
             destination = resolved

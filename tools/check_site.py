@@ -80,3 +80,9 @@ assert rewrite_links(inline + '\n\n[real link](README.md)', source) == inline + 
 
 dollar_display = '$$\n' + r'[(x+1)](x-1)' + '\n$$'
 assert rewrite_links(dollar_display, source) == dollar_display
+
+# Homepage cards and text links must point to generated site pages.
+home = (site / 'index.html').read_text(encoding='utf-8')
+for href in ('basic-math/', 'basic-math/geometry/', 'basic-math/coverage/', 'precalculus/', 'calculus-1/', 'linear-algebra/', 'calculus-2/', 'curriculum/', 'references/', 'book/'):
+    assert f'href="{href}"' in home, f'Homepage link missing: {href}'
+assert 'github.com/zesakain/Math-Machine/blob/main/web/' not in home, 'Homepage link incorrectly rebased to repository web path'

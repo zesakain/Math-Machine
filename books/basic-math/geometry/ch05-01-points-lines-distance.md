@@ -14,6 +14,27 @@ Serge Lang dan Gene Murrow menyusun geometri sekolah dengan menghubungkan fakta 
 
 *Kredit pedagogis:* [R8, Lang–Murrow, edisi kedua 1988, Introduction hlm. ix–xii](../../../REFERENCES.md#r8). Bagian pendahuluan dan Bab 1 §1–§2 telah dibaca dari edisi yang tersedia. Naskah ini bukan terjemahan atau pengganti buku tersebut.
 
+### Dua cara berpikir yang saling melengkapi
+
+R1 membedakan bukti geometris yang memakai sifat bidang dan bentuk, serta bukti analitik yang menggunakan definisi numerik dan aturan bilangan real. Istilah *analitik* berkaitan dengan analisis: mengurai masalah menjadi struktur yang dapat dihitung dan diuji.
+
+Dalam geometri, kita dapat mengatakan bahwa jarak terpendek dari titik di luar garis adalah ruas yang tegak lurus garis. Nanti teorema Pythagoras menjelaskan alasannya.
+
+Dengan koordinat, contoh ini dapat dihitung. Misalkan titik P=(3,2), dan garis yang dituju adalah sumbu x. Jarak kuadrat dari P ke titik $(t,0)$ adalah
+
+```math
+(t-3)^2+4.
+```
+
+Kuadrat pertama tidak negatif, sehingga jarak minimum diperoleh saat t=3. Titiknya (3,0), dan jaraknya 2. Gambar dan aljabar menjelaskan hal yang sama dengan alat yang berbeda.
+
+Hal serupa berlaku pada refleksi titik. Refleksi melalui P dapat dinyatakan sebagai refleksi melalui titik asal, kemudian translasi oleh 2P. Secara koordinat, $-X+2P$ memiliki P sebagai titik tengah X dan hasil refleksinya. Bukti ini akan ditelusuri secara bertahap pada bagian transformasi.
+
+Kita akan menggunakan sudut pandang yang sesuai dengan masalah, tidak memaksa semua pembuktian memakai satu cara. R1 mengutamakan Pythagoras dan isometri sebagai pengantar koordinat, ortogonalitas dan pemetaan. R8 mempertahankan kekuatan pembuktian Euclid sambil mengintegrasikan vektor, hasil kali titik dan transformasi. Latihan mencakup perhitungan, konstruksi, eksperimen dan pembuktian.
+
+*Kredit:* R1, pengantar Bagian II hlm. 105–106 dan Bagian III hlm. 189; R8, Introduction hlm. ix–xii. Bagian pengantar tersebut tidak menambah locator bernomor.
+
+
 ### Prasyarat
 
 Kamu perlu mengerti bilangan, kesetaraan, penjumlahan, pengurangan, koordinat garis bilangan dan unit pengukuran. Baca [Bab 0.1](../ch00-01-numbers.md) bila perlu. Istilah domain dan himpunan telah diperkenalkan pada [Bab 1.1](../ch01-01-language.md). Tidak diperlukan Pythagoras, trigonometri, kalkulus, atau komputasi.
