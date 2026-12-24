@@ -14,7 +14,7 @@ Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada
 
 ## Penulisan
 
-Materi tersedia di Basic Math: Bab 0.1–0.3, 1.1–1.4 (termasuk 1.3 A–B), 2.1 A–C, 2.2 A–B, 2.3 A–D, 3.1 A–C, serta geometri 5.1. Cakupan wajib lengkap: 17 bab Lang beserta interlude, 11 bab ajar Ellis–Burzynski beserta lampiran, serta 12 bab/55 seksi Lang–Murrow. [Peta Basic Math](books/basic-math/README.md) dan [peta geometri](books/basic-math/geometry/README.md) membedakan materi yang terbit dari rencana. Bagian berikutnya audit lengkap bahasa ekspresi/persamaan R2 §§4.2–4.3 dan paket E4 sebelum Bab 3.2 (faktorisasi). Domain lain mempunyai rancangan pembelajaran, belum buku lengkap. Setiap pembahasan disertai definisi, etimologi, epistemologi, bukti, contoh, latihan, evaluasi, dan sumber.
+Materi tersedia di Basic Math: Bab 0.1–0.3, 1.1–1.4 (termasuk 1.3 A–B), 2.1 A–C, 2.2 A–B, 2.3 A–D, 3.1 A–D, serta geometri 5.1. Cakupan wajib lengkap: 17 bab Lang beserta interlude, 11 bab ajar Ellis–Burzynski beserta lampiran, serta 12 bab/55 seksi Lang–Murrow. [Peta Basic Math](books/basic-math/README.md) dan [peta geometri](books/basic-math/geometry/README.md) membedakan materi yang terbit dari rencana. Bab 3.1 D menutup audit R2 §§4.2–4.3. Berikutnya paket E4 (tujuan, ringkasan, latihan tambahan, kompetensi dan solusi) sebelum Bab 3.2 (faktorisasi). Domain lain mempunyai rancangan pembelajaran, belum buku lengkap. Setiap pembahasan disertai definisi, etimologi, epistemologi, bukti, contoh, latihan, evaluasi, dan sumber.
 
 ## Membangun situs
 
