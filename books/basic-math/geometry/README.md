@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–2 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–3 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -29,13 +29,13 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 | 2 §1 | 65 | [6.1](ch06-01-coordinate-geometry.md) | Sumbu, titik asal, skala, pasangan terurut, kuadran; koordinat bukan titik itu sendiri. |
 | 2 §2 | 71 | [6.1](ch06-01-coordinate-geometry.md) | Jarak pada satu garis via nilai mutlak; koordinat bertanda dan panjang tak negatif. |
 | 2 §3 | 73 | [6.1](ch06-01-coordinate-geometry.md) | Persamaan garis sebagai himpunan titik; kemiringan, intersep dan kasus vertikal. |
-| 3 §1 | 81 | 6.2a | Definisi dan satuan luas, dekomposisi bangun, alas dan tinggi, rumus luas segitiga. |
-| 3 §2 | 95 | 6.2b | Pythagoras beserta bukti, hipotesis siku-siku dan kebalikan teorema. |
+| 3 §1 | 81 | [6.2](ch06-02-area-pythagoras.md) | Definisi dan satuan luas, dekomposisi bangun, alas dan tinggi, rumus luas segitiga. |
+| 3 §2 | 95 | [6.2](ch06-02-area-pythagoras.md) | Pythagoras beserta bukti, hipotesis siku-siku dan kebalikan teorema. |
 | 4 §1 | 110 | 6.3a | Menurunkan jarak Euclidean dua titik dari Pythagoras; kasus koordinat sama. |
 | 4 §2 | 114 | 6.3b | Koordinat di ruang tiga dan lebih banyak dimensi; generalisasi jarak dengan alasan. |
 | 4 §3 | 119 | 6.3c | Lingkaran sebagai lokus titik berjarak tetap; pusat, jari-jari, bentuk persamaan dan cakram. |
 
-**Status:** Bab 2 lengkap (R8 2.1–2.3); Bab 3–4 masih direncanakan. Gerbang: menurunkan rumus jarak, memeriksa persamaan garis/lingkaran, dan membuktikan hubungan dengan luas.
+**Status:** Bab 2–3 lengkap (R8 2.1–2.3 dan 3.1–3.2); Bab 4 masih direncanakan. Gerbang: menurunkan rumus jarak, memeriksa persamaan garis/lingkaran, dan membuktikan hubungan dengan luas.
 
 ### 7. Aplikasi segitiga siku-siku
 
