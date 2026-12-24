@@ -1,6 +1,6 @@
 # Audit cakupan Linear Algebra
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab, 25/147 unit telah memiliki bukti naskah.**
+**LA-v1 — 147 unit pedagogis dalam 13 bab, 62/147 unit telah memiliki bukti naskah.**
 
 Peta ini dibekukan dari pembacaan aktual sumber Korman, bukan sekadar daftar isi. Unit merupakan kelompok konsep, pembuktian, metode, kasus batas, serta keluarga latihan. Basic Math/Precalculus/Calculus I tidak dihitung ulang. Bagian yang menggunakan teori dasar adalah jembatan dan menambah struktur aljabar yang baru. Status terbit hanya berubah setelah naskah, sumber halaman, bukti dan latihan diperiksa.
 
@@ -52,9 +52,9 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 |---|---:|---:|---:|
 | LA01 — Sistem linear, vektor dan eliminasi Gaussian | 12 | 12 | 0 |
 | LA02 — Aljabar matriks, invers dan operasi elementer | 13 | 13 | 0 |
-| LA03 — Faktorisasi LU, pivoting dan struktur eliminasi | 9 | 0 | 9 |
-| LA04 — Independensi, subruang, basis, kernel dan rank | 14 | 0 | 14 |
-| LA05 — Determinan, orientasi dan blok matriks | 14 | 0 | 14 |
+| LA03 — Faktorisasi LU, pivoting dan struktur eliminasi | 9 | 9 | 0 |
+| LA04 — Independensi, subruang, basis, kernel dan rank | 14 | 14 | 0 |
+| LA05 — Determinan, orientasi dan blok matriks | 14 | 14 | 0 |
 | LA06 — Transformasi linear dan perubahan basis | 10 | 0 | 10 |
 | LA07 — Eigenvalue, eigenspace dan diagonalization | 13 | 0 | 13 |
 | LA08 — Produk dalam, ortogonalitas dan proyeksi | 10 | 0 | 10 |
@@ -63,7 +63,7 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 | LA11 — Ruang vektor abstrak dan ruang fungsi | 8 | 0 | 8 |
 | LA12 — Jordan, matriks diskret dan jembatan dinamika | 14 | 0 | 14 |
 | LA13 — Sintesis geometris, batas sumber dan gerbang akhir | 4 | 0 | 4 |
-| **Total** | **147** | **25** | **122** |
+| **Total** | **147** | **62** | **85** |
 
 ## Rincian unit
 
@@ -106,53 +106,53 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA03.01 | Matriks segitiga, solusi forward/back substitution dan syarat pivot taknol | pendalaman | R5a §2.3 hlm. 55–62 | Terbuka |
-| LA03.02 | Matriks elementer invers dan produk terurut, semua invertibel sebagai produk | pendalaman | R5a §2.3 hlm. 55–62 | Terbuka |
-| LA03.03 | Derivasi A=LU tanpa pertukaran, matriks multiplier L, U dan urutan | pendalaman | R5a §2.3 hlm. 55–62 | Terbuka |
-| LA03.04 | Syarat leading pivots, singular LU dapat ada, counterexample universal LU | pendalaman | R5a §2.3 hlm. 55–62 | Terbuka |
-| LA03.05 | PA=LU dengan pivoting, bukti pertukaran dan multiplier terdahulu pada L | pendalaman | R5a §2.3 hlm. 55–62 | Terbuka |
-| LA03.06 | Penyelesaian banyak ruas kanan dengan LU dan pemeriksaan faktor | pendalaman | R5a §2.3 hlm. 55–62 | Terbuka |
-| LA03.07 | Faktorisasi LDU unik (nonzero leading pivots) dan LDLᵀ simetris | pendalaman | R5b §7.1 hlm. 254–263 | Terbuka |
-| LA03.08 | Batas biaya aljabar eliminasi vs cofactor, kestabilan/kepekaan ilustratif tanpa komputasi | pendalaman | R5a §§2.3,3.1 hlm. 55–62,77–82 | Terbuka |
-| LA03.09 | Evaluasi LU/LDU, pivot, invers, struktur segitiga dan bukti | asesmen | R5a §2.3 hlm. 55–62; R5b §7.1 hlm. 254–263 | Terbuka |
+| LA03.01 | Matriks segitiga, solusi forward/back substitution dan syarat pivot taknol | pendalaman | R5a §2.3 hlm. 55–62 | Terbit: [LA03 A](ch03-01a-lu-factorization.md) |
+| LA03.02 | Matriks elementer invers dan produk terurut, semua invertibel sebagai produk | pendalaman | R5a §2.3 hlm. 55–62 | Terbit: [LA03 A](ch03-01a-lu-factorization.md) |
+| LA03.03 | Derivasi A=LU tanpa pertukaran, matriks multiplier L, U dan urutan | pendalaman | R5a §2.3 hlm. 55–62 | Terbit: [LA03 A](ch03-01a-lu-factorization.md) |
+| LA03.04 | Syarat leading pivots, singular LU dapat ada, counterexample universal LU | pendalaman | R5a §2.3 hlm. 55–62 | Terbit: [LA03 A](ch03-01a-lu-factorization.md) |
+| LA03.05 | PA=LU dengan pivoting, bukti pertukaran dan multiplier terdahulu pada L | pendalaman | R5a §2.3 hlm. 55–62 | Terbit: [LA03 A](ch03-01a-lu-factorization.md) |
+| LA03.06 | Penyelesaian banyak ruas kanan dengan LU dan pemeriksaan faktor | pendalaman | R5a §2.3 hlm. 55–62 | Terbit: [LA03 A](ch03-01a-lu-factorization.md) |
+| LA03.07 | Faktorisasi LDU unik (nonzero leading pivots) dan LDLᵀ simetris | pendalaman | R5b §7.1 hlm. 254–263 | Terbit: [LA03 B](ch03-01b-ldlt-cost.md) |
+| LA03.08 | Batas biaya aljabar eliminasi vs cofactor, kestabilan/kepekaan ilustratif tanpa komputasi | pendalaman | R5a §§2.3,3.1 hlm. 55–62,77–82 | Terbit: [LA03 B](ch03-01b-ldlt-cost.md) |
+| LA03.09 | Evaluasi LU/LDU, pivot, invers, struktur segitiga dan bukti | asesmen | R5a §2.3 hlm. 55–62; R5b §7.1 hlm. 254–263 | Terbit: [LA03 C](ch03-01c-mastery.md) |
 
 ### LA04 — Independensi, subruang, basis, kernel dan rank
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA04.01 | Dependensi iff ada anggota redundant, formulasi kombinasi nol dan kasus vektor nol | pendalaman | R5a §1.5 hlm. 31–38 | Terbuka |
-| LA04.02 | Uji pivot dependensi, vektor lebih banyak dari dimensi ambient, collinear/coplanar | pendalaman | R5a §1.5 hlm. 31–38 | Terbuka |
-| LA04.03 | Subset independen, append outside span, pairwise vs group, bukti dan keluarga contoh | pendalaman | R5a §1.5 hlm. 31–38 | Terbuka |
-| LA04.04 | Subruang nonempty, zero, closure skalar/jumlah, definisi linear vs affine | pendalaman | R5a §2.4 hlm. 62–69 | Terbuka |
-| LA04.05 | Span adalah subruang terkecil, closure proof, himpunan non-subruang dan contoh | pendalaman | R5a §2.4 hlm. 62–69 | Terbuka |
-| LA04.06 | Basis independent/spanning, koordinat unik/order, zero subspace empty basis | pendalaman | R5a §2.4 hlm. 62–69 | Terbuka |
-| LA04.07 | Eksistensi basis dengan greedy append, batas cardinality dan dimensi well-defined (bukti) | pendalaman | R5a §2.4 hlm. 62–69 | Terbuka |
-| LA04.08 | Basis extension/reduction, p independent dalam dim p iff spanning, koordinat via sistem | pendalaman | R5a §2.4 hlm. 62–69 | Terbuka |
-| LA04.09 | Kernel N(A) sebagai subruang domain; basis dari variabel bebas dan bukti independensi | pendalaman | R5a §2.5 hlm. 69–76 | Terbuka |
-| LA04.10 | Column space C(A) sebagai image, pivot kolom asli vs echelon dan preservation relations | pendalaman | R5a §2.5 hlm. 69–76 | Terbuka |
-| LA04.11 | Row space dan row-rank/column-rank, bukti via echelon dan rank-nullity | pendalaman | R5a §2.5 hlm. 69–76; row-rank pengayaan orisinal dari eliminasi | Terbuka |
-| LA04.12 | Rank dan dimensi null, kasus basis total/zero, reachability, injectivity, rectangular full rank | pendalaman | R5a §2.5 hlm. 69–76 | Terbuka |
-| LA04.13 | Kernel/range intersection, N(A)⊆N(A²), rank product constraints dan kontra-contoh | pendalaman | R5a §2.5 hlm. 69–76; §2.1 hlm. 39–46 | Terbuka |
-| LA04.14 | Evaluasi dependensi, basis, kernel, rank, span dan bukti dimensi | asesmen | R5a §1.5 hlm. 31–38; §§2.4–2.5 hlm. 62–76 | Terbuka |
+| LA04.01 | Dependensi iff ada anggota redundant, formulasi kombinasi nol dan kasus vektor nol | pendalaman | R5a §1.5 hlm. 31–38 | Terbit: [LA04 A](ch04-01a-dependence-subspaces.md) |
+| LA04.02 | Uji pivot dependensi, vektor lebih banyak dari dimensi ambient, collinear/coplanar | pendalaman | R5a §1.5 hlm. 31–38 | Terbit: [LA04 A](ch04-01a-dependence-subspaces.md) |
+| LA04.03 | Subset independen, append outside span, pairwise vs group, bukti dan keluarga contoh | pendalaman | R5a §1.5 hlm. 31–38 | Terbit: [LA04 A](ch04-01a-dependence-subspaces.md) |
+| LA04.04 | Subruang nonempty, zero, closure skalar/jumlah, definisi linear vs affine | pendalaman | R5a §2.4 hlm. 62–69 | Terbit: [LA04 A](ch04-01a-dependence-subspaces.md) |
+| LA04.05 | Span adalah subruang terkecil, closure proof, himpunan non-subruang dan contoh | pendalaman | R5a §2.4 hlm. 62–69 | Terbit: [LA04 A](ch04-01a-dependence-subspaces.md) |
+| LA04.06 | Basis independent/spanning, koordinat unik/order, zero subspace empty basis | pendalaman | R5a §2.4 hlm. 62–69 | Terbit: [LA04 A](ch04-01a-dependence-subspaces.md) |
+| LA04.07 | Eksistensi basis dengan greedy append, batas cardinality dan dimensi well-defined (bukti) | pendalaman | R5a §2.4 hlm. 62–69 | Terbit: [LA04 A](ch04-01a-dependence-subspaces.md) |
+| LA04.08 | Basis extension/reduction, p independent dalam dim p iff spanning, koordinat via sistem | pendalaman | R5a §2.4 hlm. 62–69 | Terbit: [LA04 B](ch04-01b-basis-rank-nullity.md) |
+| LA04.09 | Kernel N(A) sebagai subruang domain; basis dari variabel bebas dan bukti independensi | pendalaman | R5a §2.5 hlm. 69–76 | Terbit: [LA04 B](ch04-01b-basis-rank-nullity.md) |
+| LA04.10 | Column space C(A) sebagai image, pivot kolom asli vs echelon dan preservation relations | pendalaman | R5a §2.5 hlm. 69–76 | Terbit: [LA04 B](ch04-01b-basis-rank-nullity.md) |
+| LA04.11 | Row space dan row-rank/column-rank, bukti via echelon dan rank-nullity | pendalaman | R5a §2.5 hlm. 69–76; row-rank pengayaan orisinal dari eliminasi | Terbit: [LA04 B](ch04-01b-basis-rank-nullity.md) |
+| LA04.12 | Rank dan dimensi null, kasus basis total/zero, reachability, injectivity, rectangular full rank | pendalaman | R5a §2.5 hlm. 69–76 | Terbit: [LA04 B](ch04-01b-basis-rank-nullity.md) |
+| LA04.13 | Kernel/range intersection, N(A)⊆N(A²), rank product constraints dan kontra-contoh | pendalaman | R5a §2.5 hlm. 69–76; §2.1 hlm. 39–46 | Terbit: [LA04 B](ch04-01b-basis-rank-nullity.md) |
+| LA04.14 | Evaluasi dependensi, basis, kernel, rank, span dan bukti dimensi | asesmen | R5a §1.5 hlm. 31–38; §§2.4–2.5 hlm. 62–76 | Terbit: [LA04 C](ch04-01c-mastery.md) |
 
 ### LA05 — Determinan, orientasi dan blok matriks
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA05.01 | Definisi determinan persegi, minor/kofaktor, tanda permutasi dan 1×1 hingga n×n | pendalaman | R5a §3.1 hlm. 77–82 | Terbuka |
-| LA05.02 | Ekspansi baris/kolom, pemilihan jalur sparsity, konsistensi dan nol/triangular/diagonal | pendalaman | R5a §3.1 hlm. 77–82 | Terbuka |
-| LA05.03 | Determinan struktur khusus: permutation, tridiagonal recurrence dan determinant integer | pendalaman | R5a §3.1 hlm. 77–82 | Terbuka |
-| LA05.04 | Sifat row scale/swap, determinant homogeneous k^n, row replace invariant dengan bukti | pendalaman | R5a §3.2 hlm. 82–91 | Terbuka |
-| LA05.05 | Kofaktor ortogonality, dependent/proportional rows, elimination record dan pivot iff invertibel | pendalaman | R5a §3.2 hlm. 82–91 | Terbuka |
-| LA05.06 | Multiplicativity, transpose, inverse, power, det additive false dan bukti umum | pendalaman | R5a §3.2 hlm. 82–91 | Terbuka |
-| LA05.07 | Vandermonde, skema det parity/structured matrices, skew odd singular dan hipotesis geometri | pendalaman | R5a §3.2 hlm. 82–91 | Terbuka |
-| LA05.08 | Adjugate transpose cofactor, dua sisi AV=det(A)I, singular cases n=1 vs n≥2 | pendalaman | R5a §§3.3, exercises hlm. 91–102 | Terbuka |
-| LA05.09 | Cramer rule untuk det nonzero, fallback eliminasi ketika singular, unimodular integer inverses | pendalaman | R5a §3.3 hlm. 91–95,99–102 | Terbuka |
-| LA05.10 | Cross product sebagai det, orientasi, scalar triple volume, vector triple dan Lagrange identity | pendalaman | R5a §3.3.1 hlm. 95–96, exercises hlm. 101–102; R8 Ch10 hlm. 295–319 (prasyarat) | Terbuka |
-| LA05.11 | Blok kompatibel unequal sizes, block-diagonal/triangular determinant dan inverse | pendalaman | R5a §3.3.2 hlm. 96–102 | Terbuka |
-| LA05.12 | Schur complement dengan invertibel A₁; koreksi formula determinant block p97, noncommuting counterexample | pendalaman | R5a §3.3.2 hlm. 96–102 (koreksi klaim p97) | Terbuka |
-| LA05.13 | Area/volume linear transform, determinant orientation & collinearity plus robust nondegenerate constraints | pendalaman | R5a §§3.2–3.3 hlm. 89–102; R8 Ch8 dan Ch10 (prasyarat) | Terbuka |
-| LA05.14 | Evaluasi determinant/cofactor/adjugate/Cramer/block/cross orientation | asesmen | R5a Ch3 hlm. 77–102 | Terbuka |
+| LA05.01 | Definisi determinan persegi, minor/kofaktor, tanda permutasi dan 1×1 hingga n×n | pendalaman | R5a §3.1 hlm. 77–82 | Terbit: [LA05 A](ch05-01a-determinant-properties.md) |
+| LA05.02 | Ekspansi baris/kolom, pemilihan jalur sparsity, konsistensi dan nol/triangular/diagonal | pendalaman | R5a §3.1 hlm. 77–82 | Terbit: [LA05 A](ch05-01a-determinant-properties.md) |
+| LA05.03 | Determinan struktur khusus: permutation, tridiagonal recurrence dan determinant integer | pendalaman | R5a §3.1 hlm. 77–82 | Terbit: [LA05 A](ch05-01a-determinant-properties.md) |
+| LA05.04 | Sifat row scale/swap, determinant homogeneous k^n, row replace invariant dengan bukti | pendalaman | R5a §3.2 hlm. 82–91 | Terbit: [LA05 A](ch05-01a-determinant-properties.md) |
+| LA05.05 | Kofaktor ortogonality, dependent/proportional rows, elimination record dan pivot iff invertibel | pendalaman | R5a §3.2 hlm. 82–91 | Terbit: [LA05 A](ch05-01a-determinant-properties.md) |
+| LA05.06 | Multiplicativity, transpose, inverse, power, det additive false dan bukti umum | pendalaman | R5a §3.2 hlm. 82–91 | Terbit: [LA05 A](ch05-01a-determinant-properties.md) |
+| LA05.07 | Vandermonde, skema det parity/structured matrices, skew odd singular dan hipotesis geometri | pendalaman | R5a §3.2 hlm. 82–91 | Terbit: [LA05 A](ch05-01a-determinant-properties.md) |
+| LA05.08 | Adjugate transpose cofactor, dua sisi AV=det(A)I, singular cases n=1 vs n≥2 | pendalaman | R5a §§3.3, exercises hlm. 91–102 | Terbit: [LA05 B](ch05-01b-adjugate-cross-block.md) |
+| LA05.09 | Cramer rule untuk det nonzero, fallback eliminasi ketika singular, unimodular integer inverses | pendalaman | R5a §3.3 hlm. 91–95,99–102 | Terbit: [LA05 B](ch05-01b-adjugate-cross-block.md) |
+| LA05.10 | Cross product sebagai det, orientasi, scalar triple volume, vector triple dan Lagrange identity | pendalaman | R5a §3.3.1 hlm. 95–96, exercises hlm. 101–102; R8 Ch10 hlm. 295–319 (prasyarat) | Terbit: [LA05 B](ch05-01b-adjugate-cross-block.md) |
+| LA05.11 | Blok kompatibel unequal sizes, block-diagonal/triangular determinant dan inverse | pendalaman | R5a §3.3.2 hlm. 96–102 | Terbit: [LA05 B](ch05-01b-adjugate-cross-block.md) |
+| LA05.12 | Schur complement dengan invertibel A₁; koreksi formula determinant block p97, noncommuting counterexample | pendalaman | R5a §3.3.2 hlm. 96–102 (koreksi klaim p97) | Terbit: [LA05 B](ch05-01b-adjugate-cross-block.md) |
+| LA05.13 | Area/volume linear transform, determinant orientation & collinearity plus robust nondegenerate constraints | pendalaman | R5a §§3.2–3.3 hlm. 89–102; R8 Ch8 dan Ch10 (prasyarat) | Terbit: [LA05 B](ch05-01b-adjugate-cross-block.md) |
+| LA05.14 | Evaluasi determinant/cofactor/adjugate/Cramer/block/cross orientation | asesmen | R5a Ch3 hlm. 77–102 | Terbit: [LA05 C](ch05-01c-mastery.md) |
 
 ### LA06 — Transformasi linear dan perubahan basis
 

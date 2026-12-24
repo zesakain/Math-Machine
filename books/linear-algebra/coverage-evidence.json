@@ -289,5 +289,436 @@
     ],
     "audit": "R5a §§2.1–2.3 pp39–62 actual; integrated dimension, noncommuting, transpose/Gram, elementary matrix and inverse proof, nilpotent/sum similarity, full examples and conditional identity.",
     "assessment": "24+4 new solved, threshold77/96+17/24 each group, exact arithmetic and proof."
+  },
+  "LA03.01": {
+    "source_pages": "R5a §2.3 hlm. 55–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01a-lu-factorization.md",
+        "heading": "1. Matriks segitiga, substitusi maju dan balik, serta pivot bukan nol"
+      }
+    ],
+    "audit": "R5a §2.3 pp55–62 actual; triangular forward/back substitution, nonzero diagonal iff invertible, singular consistency/nonuniqueness, no determinant premise.",
+    "assessment": "50+10 original soal latihan/evaluasi dengan solusi, 734 math expressions/95 blocks; matrix products and proof independent check."
+  },
+  "LA03.02": {
+    "source_pages": "R5a §2.3 hlm. 55–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01a-lu-factorization.md",
+        "heading": "2. Invers elementer, urutan hasil kali, dan pembentukan matriks invertibel"
+      }
+    ],
+    "audit": "R5a §2.3 actual; inverse of elementary types, order reversal, product of elementary matrices, source lower triangular condition i<j destination.",
+    "assessment": "50+10 original soal latihan/evaluasi dengan solusi, 734 math expressions/95 blocks; matrix products and proof independent check."
+  },
+  "LA03.03": {
+    "source_pages": "R5a §2.3 hlm. 55–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01a-lu-factorization.md",
+        "heading": "3. Menurunkan faktorisasi LU tanpa pertukaran baris dan tanpa normalisasi"
+      }
+    ],
+    "audit": "R5a §2.3 actual; derive L as multiplier recording via block invariant and ordered E inverses, Doolittle, U no normalization, worked exact matrices.",
+    "assessment": "50+10 original soal latihan/evaluasi dengan solusi, 734 math expressions/95 blocks; matrix products and proof independent check."
+  },
+  "LA03.04": {
+    "source_pages": "R5a §2.3 hlm. 55–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01a-lu-factorization.md",
+        "heading": "4. Syarat tanpa pivoting, kasus singular, dan batas keberadaan LU"
+      }
+    ],
+    "audit": "R5a §2.3 actual; conditional leading block nonsingular, not all matrices LU, invertible leading pivots, singular LU/nonunique, correct source p55/58.",
+    "assessment": "50+10 original soal latihan/evaluasi dengan solusi, 734 math expressions/95 blocks; matrix products and proof independent check."
+  },
+  "LA03.05": {
+    "source_pages": "R5a §2.3 hlm. 55–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01a-lu-factorization.md",
+        "heading": "5. Faktorisasi PA=LU, pertukaran baris terlambat, dan invarian"
+      }
+    ],
+    "audit": "R5a §2.3 actual; rigorous PA=LU with previous L multiplier row swaps and P tracking, conjugation SLS, worked late swap, source p61 proof corrected.",
+    "assessment": "50+10 original soal latihan/evaluasi dengan solusi, 734 math expressions/95 blocks; matrix products and proof independent check."
+  },
+  "LA03.06": {
+    "source_pages": "R5a §2.3 hlm. 55–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01a-lu-factorization.md",
+        "heading": "6. Menggunakan kembali LU untuk banyak ruas kanan"
+      }
+    ],
+    "audit": "R5a §2.3 actual; reuse forward/back, system multiple RHS, residual and cost model, singular cases and check.",
+    "assessment": "50+10 original soal latihan/evaluasi dengan solusi, 734 math expressions/95 blocks; matrix products and proof independent check."
+  },
+  "LA03.07": {
+    "source_pages": "R5b §7.1 hlm. 254–263",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01b-ldlt-cost.md",
+        "heading": "1. Faktorisasi LDU, LDL-transpos, dan syarat pivot (LA03.07)"
+      }
+    ],
+    "audit": "R5b §7.1 pp254–263 actual official; LDU existence/uniqueness leading nonzero, no universal pivot, symmetric uniqueness LDLᵀ, leading minor ratio conditional and proof, principal vs leading, Sylvester postponed LA10.",
+    "assessment": "36 latihan+10 eval and solutions, 51 math blocks; 7 matrix factor and 6 operation counts independently verified."
+  },
+  "LA03.08": {
+    "source_pages": "R5a §§2.3,3.1 hlm. 55–62,77–82",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01b-ldlt-cost.md",
+        "heading": "2. Biaya operasi, struktur, dan ketelitian aritmetika (LA03.08)"
+      }
+    ],
+    "audit": "R5a §§2.3,3.1 actual; cofactor cost recurrence correction p79, elimination cubic precise operation model, multiple RHS/inverse distinction, hand rounded pivot example, residual vs forward error and caveat.",
+    "assessment": "36 latihan+10 eval and solutions, 51 math blocks; 7 matrix factor and 6 operation counts independently verified."
+  },
+  "LA03.09": {
+    "source_pages": "R5a §2.3 hlm. 55–62; R5b §7.1 hlm. 254–263",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch03-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch03-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch03-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R5a §2.3 p55–62 and §3.1 p77–82, R5b §7.1 p254–263 actual; proof and outcome of triangular, LU/PA/LDU/LDLᵀ, costs, hand numerical conditioning and hypotheses.",
+    "assessment": "24+4 original soal, 28 solutions, 77/96 and17/24 by group; new examples and exact matrix product checks."
+  },
+  "LA04.01": {
+    "source_pages": "R5a §1.5 hlm. 31–38",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01a-dependence-subspaces.md",
+        "heading": "LA04.01 — Dependensi dan vektor yang dapat dihilangkan"
+      }
+    ],
+    "audit": "R5a §1.5 actual p31–38; dependence iff some redundant, zero vector caveat and do not choose arbitrary member (source p32 correction).",
+    "assessment": "50 original latihan +10 eval/solutions, 24 display blocks, full source exercises audited."
+  },
+  "LA04.02": {
+    "source_pages": "R5a §1.5 hlm. 31–38",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01a-dependence-subspaces.md",
+        "heading": "LA04.02 — Uji eliminasi dan tafsir geometris"
+      }
+    ],
+    "audit": "R5a §1.5 actual; pivot test columns, >ambient, collinear/coplanar and arbitrary dimensions/zero cases.",
+    "assessment": "50 original latihan +10 eval/solutions, 24 display blocks, full source exercises audited."
+  },
+  "LA04.03": {
+    "source_pages": "R5a §1.5 hlm. 31–38",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01a-dependence-subspaces.md",
+        "heading": "LA04.03 — Subkeluarga, perluasan, dan perubahan kombinasi"
+      }
+    ],
+    "audit": "R5a §1.5 actual; subset, append outside span, counterexample pairwise independent, cumulative sum, original proofs; invalid differentiating discrete index.",
+    "assessment": "50 original latihan +10 eval/solutions, 24 display blocks, full source exercises audited."
+  },
+  "LA04.04": {
+    "source_pages": "R5a §2.4 hlm. 62–69",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01a-dependence-subspaces.md",
+        "heading": "LA04.04 — Ruang bagian: apa yang tetap berada di dalam?"
+      }
+    ],
+    "audit": "R5a §2.4 actual; nonempty and zero requirement, closure plus scalar, affine/curved nonlinear counterexamples, fix vacuous empty set p63.",
+    "assessment": "50 original latihan +10 eval/solutions, 24 display blocks, full source exercises audited."
+  },
+  "LA04.05": {
+    "source_pages": "R5a §2.4 hlm. 62–69",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01a-dependence-subspaces.md",
+        "heading": "LA04.05 — Span sebagai ruang bagian terkecil"
+      }
+    ],
+    "audit": "R5a §2.4 actual; span subspace and minimality proof, finite combinations and examples, redundant generator.",
+    "assessment": "50 original latihan +10 eval/solutions, 24 display blocks, full source exercises audited."
+  },
+  "LA04.06": {
+    "source_pages": "R5a §2.4 hlm. 62–69",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01a-dependence-subspaces.md",
+        "heading": "LA04.06 — Basis dan koordinat yang unik"
+      }
+    ],
+    "audit": "R5a §2.4 actual; independent and spanning, uniqueness proof and order, zero space empty basis.",
+    "assessment": "50 original latihan +10 eval/solutions, 24 display blocks, full source exercises audited."
+  },
+  "LA04.07": {
+    "source_pages": "R5a §2.4 hlm. 62–69",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01a-dependence-subspaces.md",
+        "heading": "LA04.07 — Keberadaan basis dan makna dimensi"
+      }
+    ],
+    "audit": "R5a §2.4 actual; greedy extension existence and dimension equality via arbitrary spanning family, independent bound, source p64 omitted proof supplied.",
+    "assessment": "50 original latihan +10 eval/solutions, 24 display blocks, full source exercises audited."
+  },
+  "LA04.08": {
+    "source_pages": "R5a §2.4 hlm. 62–69",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01b-basis-rank-nullity.md",
+        "heading": "1. Memperluas dan mereduksi basis (LA04.08)"
+      }
+    ],
+    "audit": "R5a §2.4 actual p62–69: basis extend/reduce, p independent/spanning in dim p iff basis, coordinate augmented system.",
+    "assessment": "45 latihan+10 eval and solutions, 56 displays; independent JS checks kernel vectors and example arithmetic."
+  },
+  "LA04.09": {
+    "source_pages": "R5a §2.5 hlm. 69–76",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01b-basis-rank-nullity.md",
+        "heading": "2. Ruang nol, kernel, dan arah bebas (LA04.09)"
+      }
+    ],
+    "audit": "R5a §2.5 actual p69–76; kernel subspace, special free directions basis independence/completeness generalized and source p70 proof.",
+    "assessment": "45 latihan+10 eval and solutions, 56 displays; independent JS checks kernel vectors and example arithmetic."
+  },
+  "LA04.10": {
+    "source_pages": "R5a §2.5 hlm. 69–76",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01b-basis-rank-nullity.md",
+        "heading": "3. Ruang kolom dan citra transformasi (LA04.10)"
+      }
+    ],
+    "audit": "R5a §2.5 actual; column image, pivot columns originals not echelon, relation proof, p72 coefficient and p73 quantifier corrections.",
+    "assessment": "45 latihan+10 eval and solutions, 56 displays; independent JS checks kernel vectors and example arithmetic."
+  },
+  "LA04.11": {
+    "source_pages": "R5a §2.5 hlm. 69–76; row-rank pengayaan orisinal dari eliminasi",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01b-basis-rank-nullity.md",
+        "heading": "4. Ruang baris, rank, dan teorema rank-nullitas (LA04.11)"
+      }
+    ],
+    "audit": "R5a §2.5 actual; row/column rank equality proof RREF, rank-nullity via free coordinates, row space basis.",
+    "assessment": "45 latihan+10 eval and solutions, 56 displays; independent JS checks kernel vectors and example arithmetic."
+  },
+  "LA04.12": {
+    "source_pages": "R5a §2.5 hlm. 69–76",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01b-basis-rank-nullity.md",
+        "heading": "5. Rank penuh, ketunggalan, dan keberadaan solusi (LA04.12)"
+      }
+    ],
+    "audit": "R5a §2.5 actual; full rank rectangular, injective/surjectivity, consistency vs uniqueness, null/range, cases by shape.",
+    "assessment": "45 latihan+10 eval and solutions, 56 displays; independent JS checks kernel vectors and example arithmetic."
+  },
+  "LA04.13": {
+    "source_pages": "R5a §2.5 hlm. 69–76; §2.1 hlm. 39–46",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01b-basis-rank-nullity.md",
+        "heading": "6. Irisan kernel dan citra, pangkat, serta rank produk (LA04.13)"
+      }
+    ],
+    "audit": "R5a §2.5 and §2.1 actual; kernel range intersection, N(A) subset N(A²), exact rank(AB) restricted-map formula/Sylvester bound and power nullity, counterexamples.",
+    "assessment": "45 latihan+10 eval and solutions, 56 displays; independent JS checks kernel vectors and example arithmetic."
+  },
+  "LA04.14": {
+    "source_pages": "R5a §1.5 hlm. 31–38; §§2.4–2.5 hlm. 62–76",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch04-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch04-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch04-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R5a §§1.5,2.4–2.5 actual; integrated dependence/subspace/basis, uniqueness, rank/kernel and row/column, proof extensions and original matrix families.",
+    "assessment": "24+4 questions and 28 solutions; 77/96 overall +17/24 by group."
+  },
+  "LA05.01": {
+    "source_pages": "R5a §3.1 hlm. 77–82",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01a-determinant-properties.md",
+        "heading": "LA05.01 — Definisi determinan, minor, dan tanda"
+      }
+    ],
+    "audit": "R5a §3.1 actual pp77–82; determinant square n, base n=1, permutations and inversion deletion parity, minors/cofactor signs, consistent row/col expansion proof.",
+    "assessment": "54+10 latihan/eval original and separate solutions, 58 canonical displays, proof and exercise audits."
+  },
+  "LA05.02": {
+    "source_pages": "R5a §3.1 hlm. 77–82",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01a-determinant-properties.md",
+        "heading": "LA05.02 — Ekspansi yang efisien dan bentuk khusus"
+      }
+    ],
+    "audit": "R5a §3.1 actual; cofactor sparse row/col, zero row, diagonal/lower/upper/block diagonal det and proofs, selection strategy.",
+    "assessment": "54+10 latihan/eval original and separate solutions, 58 canonical displays, proof and exercise audits."
+  },
+  "LA05.03": {
+    "source_pages": "R5a §3.1 hlm. 77–82",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01a-determinant-properties.md",
+        "heading": "LA05.03 — Permutasi khusus, rekurensi, dan bilangan bulat"
+      }
+    ],
+    "audit": "R5a §3.1 actual; reversal/permutation signs, tridiagonal recurrence generic/specific n+1, integer determinant not converse.",
+    "assessment": "54+10 latihan/eval original and separate solutions, 58 canonical displays, proof and exercise audits."
+  },
+  "LA05.04": {
+    "source_pages": "R5a §3.2 hlm. 82–91",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01a-determinant-properties.md",
+        "heading": "LA05.04 — Operasi baris dan perubahan determinan"
+      }
+    ],
+    "audit": "R5a §3.2 actual pp82–91; scale entire matrix c^n, swap parity, row replacement invariant via multilinearity, column counterpart.",
+    "assessment": "54+10 latihan/eval original and separate solutions, 58 canonical displays, proof and exercise audits."
+  },
+  "LA05.05": {
+    "source_pages": "R5a §3.2 hlm. 82–91",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01a-determinant-properties.md",
+        "heading": "LA05.05 — Kofaktor silang, dependensi, dan ledger eliminasi"
+      }
+    ],
+    "audit": "R5a §3.2 actual; same/proportional/row dep, cofactor cross identity, elimination ledger and n-pivot iff det nonzero iff inverse, source normalization.",
+    "assessment": "54+10 latihan/eval original and separate solutions, 58 canonical displays, proof and exercise audits."
+  },
+  "LA05.06": {
+    "source_pages": "R5a §3.2 hlm. 82–91",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01a-determinant-properties.md",
+        "heading": "LA05.06 — Produk, transpose, invers, dan pangkat"
+      }
+    ],
+    "audit": "R5a §3.2 actual; det product elementary proof invertible/singular, transpose inverse-permutation, inverse and power, false additivity, similarity.",
+    "assessment": "54+10 latihan/eval original and separate solutions, 58 canonical displays, proof and exercise audits."
+  },
+  "LA05.07": {
+    "source_pages": "R5a §3.2 hlm. 82–91",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01a-determinant-properties.md",
+        "heading": "LA05.07 — Determinan terstruktur dan aplikasi geometri"
+      }
+    ],
+    "audit": "R5a §3.2 actual; Vandermonde induction, structured min(i,j), row reversal parity, odd skew and no real odd square root of -I; line/plane nondegenerate corrections.",
+    "assessment": "54+10 latihan/eval original and separate solutions, 58 canonical displays, proof and exercise audits."
+  },
+  "LA05.08": {
+    "source_pages": "R5a §§3.3, exercises hlm. 91–102",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01b-adjugate-cross-block.md",
+        "heading": "8. Adjugat, transpose kofaktor dan rumus invers"
+      }
+    ],
+    "audit": "R5a §3.3 actual91–102; adjugate transpose cofactors, both identities AV determinant, singular det adj proof without division, n=1 caveat/rank adj.",
+    "assessment": "56 original latihan +10 eval with solutions, 676 expressions and 94 displays; Cramer determinant and explicit block arithmetic checks."
+  },
+  "LA05.09": {
+    "source_pages": "R5a §3.3 hlm. 91–95,99–102",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01b-adjugate-cross-block.md",
+        "heading": "9. Aturan Cramer, sistem singular, dan invers bilangan bulat"
+      }
+    ],
+    "audit": "R5a §3.3 actual; Cramer from multilinearity, det singular fallback/inconsistent/infinite, all numerator zero counterexample, integer unimodular inverse.",
+    "assessment": "56 original latihan +10 eval with solutions, 676 expressions and 94 displays; Cramer determinant and explicit block arithmetic checks."
+  },
+  "LA05.10": {
+    "source_pages": "R5a §3.3.1 hlm. 95–96, exercises hlm. 101–102; R8 Ch10 hlm. 295–319 (prasyarat)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01b-adjugate-cross-block.md",
+        "heading": "10. Hasil kali silang, determinan berorientasi, dan identitas vektor"
+      }
+    ],
+    "audit": "R5a §3.3.1 actual; cross product determinant mnemonic, orthogonality orientation, Lagrange/BAC-CAB proof, scalar triple absolute volume and degenerate.",
+    "assessment": "56 original latihan +10 eval with solutions, 676 expressions and 94 displays; Cramer determinant and explicit block arithmetic checks."
+  },
+  "LA05.11": {
+    "source_pages": "R5a §3.3.2 hlm. 96–102",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01b-adjugate-cross-block.md",
+        "heading": "11. Matriks blok: ukuran berbeda, hasil kali, diagonal dan segitiga"
+      }
+    ],
+    "audit": "R5a §3.3.2 actual; unequal sizes compatible, block product, block-diagonal/triangular determinant and inverse, permutation proof.",
+    "assessment": "56 original latihan +10 eval with solutions, 676 expressions and 94 displays; Cramer determinant and explicit block arithmetic checks."
+  },
+  "LA05.12": {
+    "source_pages": "R5a §3.3.2 hlm. 96–102 (koreksi klaim p97)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01b-adjugate-cross-block.md",
+        "heading": "12. Komplemen Schur dan batas rumus determinan blok"
+      }
+    ],
+    "audit": "R5a §3.3.2 actual; explicit false source formula p97 counterexample det14 vs23, even commuting blocks, Schur complement with invertible block proof and both pivot options, singular caveat.",
+    "assessment": "56 original latihan +10 eval with solutions, 676 expressions and 94 displays; Cramer determinant and explicit block arithmetic checks."
+  },
+  "LA05.13": {
+    "source_pages": "R5a §§3.2–3.3 hlm. 89–102; R8 Ch8 dan Ch10 (prasyarat)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01b-adjugate-cross-block.md",
+        "heading": "13. Determinan sebagai ukuran orientasi, luas, volume, dan degenerasi"
+      }
+    ],
+    "audit": "R5a §§3.2–3.3 actual; orientation sign, linear area-volume scale, triangle/tetrahedron, degenerate line/plane point constraints, domain and nondegenerate checks.",
+    "assessment": "56 original latihan +10 eval with solutions, 676 expressions and 94 displays; Cramer determinant and explicit block arithmetic checks."
+  },
+  "LA05.14": {
+    "source_pages": "R5a Ch3 hlm. 77–102",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch05-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch05-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch05-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R5a Ch3 actual entire pp77–102; cumulative determinants, proofs, adjugate/Cramer, orientation/cross and block Schur, source correction independent original solutions.",
+    "assessment": "24+4 questions with 28 solutions, threshold77/96+17/24 each group; matrix arithmetic and proof checks."
   }
 }

@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab; 25 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
+**LA-v1 — 147 unit pedagogis dalam 13 bab; 62 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
 
 - [LA 1.1 A — Sistem linear dan eliminasi Gaussian](ch01-01a-gaussian-elimination.md)
 - [LA 1.1 B — Vektor dan struktur sistem linear](ch01-01b-vector-system-structure.md)
@@ -12,7 +12,16 @@
 - [LA 2.1 A — Operasi matriks](ch02-01a-matrix-operations.md)
 - [LA 2.1 B — Invers dan matriks elementer](ch02-01b-inverse-elementary.md)
 - [LA 2.1 C — Evaluasi integratif aljabar matriks](ch02-01c-mastery.md)
-- **Berikutnya:** LA 3.1 A — Faktorisasi LU dan pivoting.
+- [LA 3.1 A — Faktorisasi LU, pivoting dan banyak ruas kanan](ch03-01a-lu-factorization.md)
+- [LA 3.1 B — LDU, LDLᵀ, biaya dan ketelitian](ch03-01b-ldlt-cost.md)
+- [LA 3.1 C — Evaluasi integratif](ch03-01c-mastery.md)
+- [LA 4.1 A — Dependensi, span, subruang, basis dan dimensi](ch04-01a-dependence-subspaces.md)
+- [LA 4.1 B — Basis, kernel, ruang kolom, rank-nullity](ch04-01b-basis-rank-nullity.md)
+- [LA 4.1 C — Evaluasi integratif](ch04-01c-mastery.md)
+- [LA 5.1 A — Determinan dan sifat-sifat](ch05-01a-determinant-properties.md)
+- [LA 5.1 B — Adjugat, Cramer, cross product, Schur dan blok](ch05-01b-adjugate-cross-block.md)
+- [LA 5.1 C — Evaluasi integratif determinan](ch05-01c-mastery.md)
+- **Berikutnya:** LA 6.1 A — Transformasi linear dan perubahan basis.
 
 ## Urutan bab
 

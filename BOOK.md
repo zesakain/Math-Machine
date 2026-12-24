@@ -128455,6 +128455,6230 @@ Sumber aktual R5a Philip Korman, *Lectures on Linear Algebra and its Application
 
 [Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
 
+### Bab 3.1 A — Faktorisasi LU dan penyelesaian sistem yang dapat dipakai ulang
+
+Pada bab sebelumnya kita menyelesaikan $Ax=b$ melalui eliminasi Gauss. Sekarang kita akan menyimpan informasi eliminasi sebagai dua matriks sehingga pekerjaan awal dapat digunakan untuk banyak ruas kanan berbeda.
+
+Faktorisasi berarti menyatakan suatu objek sebagai hasil kali beberapa faktor. Istilah ini berkaitan dengan Latin *facere*, membuat. Faktorisasi matriks bukan sekadar manipulasi notasi: ia mengungkap struktur suatu prosedur komputasi.
+
+Prasyarat: operasi baris elementer, perkalian matriks dan invers, RREF, serta substitusi balik.
+
+#### 1. Matriks segitiga, substitusi maju dan balik, serta pivot bukan nol
+
+##### Dua jenis matriks segitiga
+
+Matriks persegi $L=(l_{ij})$ disebut segitiga bawah (*lower triangular*) jika semua entri di atas diagonal utama nol:
+
+```math
+l_{ij}=0\quad\text{untuk }i\lt j.
+```
+
+Matriks persegi $U=(u_{ij})$ disebut segitiga atas (*upper triangular*) jika semua entri di bawah diagonal utama nol:
+
+```math
+u_{ij}=0\quad\text{untuk }i\gt j.
+```
+
+Nama segitiga berasal dari pola segitiga tempat entri tak nol diperbolehkan berada, bukan dari bentuk luar matriks yang tetap persegi.
+
+Contoh:
+
+```math
+L=\begin{bmatrix}
+2&0&0\\
+-1&3&0\\
+4&5&-2
+\end{bmatrix},
+\qquad
+U=\begin{bmatrix}
+1&4&-2\\
+0&3&5\\
+0&0&-1
+\end{bmatrix}.
+```
+
+Istilah segitiga tidak mewajibkan diagonal bernilai bukan nol. Matriks segitiga bawah dengan diagonal semuanya 1 disebut segitiga bawah satuan (*unit lower triangular*). Kita akan memilih bentuk ini untuk faktor $L$.
+
+Matriks diagonal adalah sekaligus segitiga bawah dan atas. Matriks identitas adalah keduanya dan memiliki diagonal satuan.
+
+##### Sistem segitiga bawah
+
+Jika $Ly=b$, persamaan ke-$i$ hanya melibatkan $y_1,\ldots,y_i$:
+
+```math
+\sum_{j=1}^{i}l_{ij}y_j=b_i.
+```
+
+Jika semua $l_{ii}\ne0$, persamaan pertama menentukan $y_1$. Persamaan kedua kemudian menentukan $y_2$ tanpa mengandung variabel selanjutnya. Dengan mengulang proses,
+
+```math
+y_i=\frac{b_i-\sum_{j=1}^{i-1}l_{ij}y_j}{l_{ii}},
+\qquad i=1,\ldots,n.
+```
+
+Untuk $i=1$, jumlah tanpa suku dianggap nol. Prosedur ini disebut substitusi maju (*forward substitution*), karena indeks meningkat.
+
+Contoh:
+
+```math
+\begin{bmatrix}
+2&0&0\\
+-1&3&0\\
+4&5&-2
+\end{bmatrix}
+\begin{bmatrix}y_1\\y_2\\y_3\end{bmatrix}
+=\begin{bmatrix}4\\7\\27\end{bmatrix}.
+```
+
+Baris pertama $2y_1=4$ memberi $y_1=2$.
+
+Baris kedua $-2+3y_2=7$ memberi $y_2=3$.
+
+Baris ketiga $8+15-2y_3=27$ memberi $y_3=-2$.
+
+Solusi unik adalah $(2,3,-2)^T$.
+
+##### Sistem segitiga atas
+
+Jika $Ux=y$ dan semua $u_{ii}\ne0$, persamaan ke-$i$ hanya melibatkan $x_i,\ldots,x_n$. Mulai dari persamaan terbawah:
+
+```math
+x_i=\frac{y_i-\sum_{j=i+1}^nu_{ij}x_j}{u_{ii}},
+\qquad i=n,n-1,\ldots,1.
+```
+
+Ini substitusi balik (*back substitution*). Untuk contoh $U$ di atas dan $y=(2,3,-2)^T$,
+
+- $-x_3=-2$ memberi $x_3=2$;
+- $3x_2+10=3$ memberi $x_2=-7/3$;
+- $x_1+4(-7/3)-4=2$ memberi $x_1=46/3$.
+
+Hasilnya dapat diverifikasi dengan perkalian $Ux$.
+
+##### Kapan matriks segitiga invertibel?
+
+**Teorema.** Matriks segitiga persegi invertibel tepat ketika setiap entri diagonalnya bukan nol.
+
+Untuk matriks segitiga atas dengan diagonal bukan nol, substitusi balik memberi solusi unik $Ux=y$ bagi setiap $y$. Ambil secara berturut-turut setiap kolom identitas sebagai ruas kanan. Solusi-solusi itu membentuk matriks $C$ dengan $UC=I$. Karena $U$ persegi dan $UC=I$, $U$ invertibel; teorema invers sebelumnya memberi $C=U^{-1}$.
+
+Jika ada diagonal nol, ambil indeks terkecil $k$ dengan $u_{kk}=0$. Baris dan kolom $k$ tidak otomatis nol. Namun blok $k\times k$ kiri atas mempunyai pivot bukan nol pada $1,\ldots,k-1$, serta kolom terakhir blok dapat dituliskan sebagai kombinasi kolom sebelumnya. Secara eksplisit, pilih $x_k=1$, $x_{k+1}=\cdots=x_n=0$, kemudian selesaikan baris $k-1,\ldots,1$ secara substitusi balik agar $Ux=0$.
+
+Baris $k$ otomatis nol karena $u_{kk}=0$ dan semua variabel setelah $k$ nol. Baris setelah $k$ juga nol karena struktur segitiga atas dan komponen setelah $k$ nol. Kita memperoleh solusi homogen tak trivial, sehingga matriks singular.
+
+Untuk segitiga bawah, gunakan argumen transpose karena $L^T$ segitiga atas dan invertibilitas dipertahankan oleh transpose. Alternatifnya, gunakan diagonal nol terakhir dan substitusi maju.
+
+Kesimpulan ini bukan berarti rank matriks segitiga singular selalu sama dengan jumlah entri diagonal bukan nol. Contoh
+
+```math
+V=\begin{bmatrix}0&2\\0&0\end{bmatrix}
+```
+
+mempunyai diagonal semuanya nol tetapi rank 1. Matriks segitiga singular masih mungkin mempunyai pivot di luar diagonal.
+
+##### Hasil kali dan invers segitiga
+
+Hasil kali dua matriks segitiga bawah dengan ukuran sama juga segitiga bawah. Untuk $i\lt j$, suku ke-$k$ dalam
+
+```math
+(L_1L_2)_{ij}=\sum_k(L_1)_{ik}(L_2)_{kj}
+```
+
+harus nol: jika $k\gt i$, faktor pertama nol; jika $k\le i\lt j$, faktor kedua nol. Untuk diagonal, hanya suku $k=i$ yang dapat bukan nol, jadi entri diagonal hasil kali adalah hasil kali diagonal masing-masing.
+
+Argumen simetris berlaku untuk segitiga atas.
+
+Invers segitiga bawah invertibel juga segitiga bawah. Untuk membangun kolom ke-$j$ dari invers, selesaikan $Lx=e_j$, dengan $e_j$ vektor yang hanya memiliki angka 1 pada posisi $j$. Substitusi maju memberi $x_i=0$ bagi $i\lt j$, karena ruas kanan pada posisi itu nol dan diagonal bukan nol. Jadi setiap kolom invers memiliki nol pada semua posisi di atas diagonal. Diagonal invers adalah kebalikan diagonal semula.
+
+Sebagai akibatnya, hasil kali dan invers matriks segitiga bawah satuan juga segitiga bawah satuan.
+
+#### 2. Invers elementer, urutan hasil kali, dan pembentukan matriks invertibel
+
+Kita mengulang tiga operasi elementer dalam bentuk matriks, tetapi sekarang tujuan kita menyimpan dan membalik urutan operasi, bukan hanya menghitung solusi.
+
+##### Notasi yang tidak ambigu
+
+Tuliskan:
+
+- $D_i(c)$ untuk matriks identitas dengan diagonal ke-$i$ diganti $c\ne0$. Perkalian dari kiri mengalikan baris $i$ dengan $c$.
+- $P_{ij}$ untuk matriks identitas yang baris $i$ dan $j$ ditukar. Perkalian dari kiri menukar kedua baris.
+- $T_{ji}(c)$ untuk matriks identitas dengan tambahan $c$ pada posisi $(j,i)$, $j\ne i$. Perkalian dari kiri melakukan $R_j\leftarrow R_j+cR_i$.
+
+Korman memakai $E_{ij}(c)$ untuk operasi penambahan dari baris $i$ ke baris $j$; entri tambahannya tetap berada di posisi $(j,i)$. Notasi $T_{ji}(c)$ menegaskan baris tujuan ditulis terlebih dahulu.
+
+Perkalian dari kiri merupakan operasi pada baris, sedangkan perkalian dari kanan umumnya mengubah kolom. Jangan menukar keduanya.
+
+Jika $j\gt i$, $T_{ji}(c)$ merupakan segitiga bawah satuan. Jika $j\lt i$, ia segitiga atas satuan. Matriks pertukaran pada umumnya bukan segitiga.
+
+##### Invers setiap matriks elementer
+
+Setiap operasi di atas dapat dibalik, sehingga
+
+```math
+D_i(c)^{-1}=D_i(1/c),\quad
+P_{ij}^{-1}=P_{ij},\quad
+T_{ji}(c)^{-1}=T_{ji}(-c).
+```
+
+Bukti langsung: skala $c$ lalu $1/c$ memulihkan baris, dua pertukaran sama mengembalikan posisi, dan penambahan $c$ kali suatu baris diikuti pengurangan yang sama memulihkan baris tujuan.
+
+Misalnya
+
+```math
+T_{32}(4)=\begin{bmatrix}
+1&0&0\\
+0&1&0\\
+0&4&1
+\end{bmatrix},
+\qquad
+T_{32}(4)^{-1}=\begin{bmatrix}
+1&0&0\\
+0&1&0\\
+0&-4&1
+\end{bmatrix}.
+```
+
+Kedua hasil kali adalah identitas.
+
+##### Urutan pembalikan
+
+Untuk matriks invertibel $A,B$,
+
+```math
+(AB)^{-1}=B^{-1}A^{-1}.
+```
+
+Alasannya,
+
+```math
+(AB)(B^{-1}A^{-1})=AIA^{-1}=I,
+```
+
+dan hasil kali dengan urutan terbalik juga identitas. Untuk tiga faktor,
+
+```math
+(ABC)^{-1}=C^{-1}B^{-1}A^{-1}.
+```
+
+Operasi pada kanan dilakukan dahulu. Karena itu invers membalik urutan, sama seperti mengundo tindakan terakhir terlebih dahulu.
+
+Selain itu,
+
+```math
+(A^{-1})^{-1}=A,\qquad
+(cA)^{-1}=\frac1cA^{-1}\quad(c\ne0).
+```
+
+Bukti cukup dengan mengalikan kedua calon invers dengan matriks yang sesuai dari kiri dan kanan.
+
+##### Contoh hasil kali elementer
+
+Pertimbangkan
+
+```math
+M=T_{21}(2)T_{32}(-3).
+```
+
+Mulai dari $T_{32}(-3)$, kemudian tambahkan dua kali baris 1 pada baris 2:
+
+```math
+M=\begin{bmatrix}
+1&0&0\\
+2&1&0\\
+0&-3&1
+\end{bmatrix}.
+```
+
+Inversnya
+
+```math
+M^{-1}=T_{32}(3)T_{21}(-2)
+=\begin{bmatrix}
+1&0&0\\
+-2&1&0\\
+-6&3&1
+\end{bmatrix}.
+```
+
+Entri -6 muncul dari interaksi dua operasi. Kita tidak dapat memperoleh invers hanya dengan membalik tanda setiap entri di bawah diagonal. Verifikasi $MM^{-1}=I$ melalui perkalian.
+
+##### Semua matriks invertibel dihasilkan oleh matriks elementer
+
+**Teorema.** Matriks persegi invertibel dapat dinyatakan sebagai hasil kali berhingga matriks elementer. Sebaliknya setiap hasil kali matriks elementer invertibel.
+
+Buktikan arah pertama. Jika $A$ invertibel, matriks itu dapat direduksi menjadi $I$ melalui Gauss–Jordan. Maka terdapat matriks elementer $E_1,\ldots,E_p$ dengan
+
+```math
+E_p\cdots E_2E_1A=I.
+```
+
+Setiap $E_k$ invertibel. Kalikan dari kiri dengan invers hasil kali tersebut:
+
+```math
+A=(E_p\cdots E_1)^{-1}
+=E_1^{-1}\cdots E_p^{-1}.
+```
+
+Setiap invers elementer masih elementer. Arah sebaliknya mengikuti fakta hasil kali matriks invertibel tetap invertibel.
+
+Klaim ini menegaskan bahwa operasi baris elementer bukan sekadar trik. Ia membentuk seluruh matriks invertibel melalui komposisi transformasi dasar.
+
+##### Dua identitas yang memerlukan kehati-hatian urutan
+
+Jika $S,A,B$ matriks persegi dan $S$ invertibel serta $A=S^{-1}BS$, maka
+
+```math
+B=SAS^{-1}.
+```
+
+Jika $A$ invertibel, $B$ invertibel dengan $B^{-1}=SA^{-1}S^{-1}$. Bentuk ini dikenal sebagai keserupaan (*similarity*), yang akan dipelajari formal saat membahas perubahan basis.
+
+Jika $A,B,A+B$ semua invertibel, maka
+
+```math
+A^{-1}+B^{-1}=B^{-1}(A+B)A^{-1}.
+```
+
+Periksa hasil distribusi: $B^{-1}AA^{-1}=B^{-1}$ dan $B^{-1}BA^{-1}=A^{-1}$. Membalik urutan memberi
+
+```math
+(A^{-1}+B^{-1})^{-1}=A(A+B)^{-1}B.
+```
+
+Ini bukan rumus $(A+B)^{-1}=A^{-1}+B^{-1}$. Kontracontoh: $A=2I,B=4I$. Ruas pertama $I/6$; ruas kedua $3I/4$.
+
+#### 3. Menurunkan faktorisasi LU tanpa pertukaran baris dan tanpa normalisasi
+
+##### Gagasan
+
+Faktorisasi LU menulis matriks persegi sebagai
+
+```math
+A=LU,
+```
+
+dengan $L$ segitiga bawah satuan dan $U$ segitiga atas. Huruf L berasal dari *lower*, dan U dari *upper*.
+
+Kita akan memperoleh $U$ dengan eliminasi maju yang **tidak** menukar baris dan tidak menormalkan pivot. Jangan lakukan Gauss–Jordan sampai identitas; operasi tertentu dalam proses itu tidak sesuai struktur faktor yang dipilih.
+
+##### Pengali eliminasi
+
+Pada tahap $k$, gunakan entri pivot $u_{kk}\ne0$ di matriks kerja. Untuk setiap baris $i\gt k$, pengali adalah
+
+```math
+m_{ik}=\frac{u_{ik}}{u_{kk}}.
+```
+
+Lakukan $R_i\leftarrow R_i-m_{ik}R_k$. Ini meniadakan entri kolom $k$ pada baris $i$.
+
+Matriks elementer operasi itu adalah $T_{ik}(-m_{ik})$. Inversnya $T_{ik}(m_{ik})$. Karena itu tanda yang disimpan di faktor $L$ adalah **pengali positif menurut formula** $m_{ik}$, walaupun pengali tersebut sendiri boleh negatif.
+
+##### Contoh utuh $3\times3$
+
+Ambil
+
+```math
+A=\begin{bmatrix}
+2&1&-1\\
+4&5&2\\
+-2&2&4
+\end{bmatrix}.
+```
+
+Eliminasi kolom pertama dengan pengali $m_{21}=4/2=2$, $m_{31}=-2/2=-1$. Lakukan $R_2\leftarrow R_2-2R_1$, $R_3\leftarrow R_3+R_1$:
+
+```math
+\begin{bmatrix}
+2&1&-1\\
+0&3&4\\
+0&3&3
+\end{bmatrix}.
+```
+
+Pivot kedua 3, pengali $m_{32}=1$. Kurangi baris 2 dari baris 3:
+
+```math
+U=\begin{bmatrix}
+2&1&-1\\
+0&3&4\\
+0&0&-1
+\end{bmatrix}.
+```
+
+Simpan pengali di bawah diagonal:
+
+```math
+L=\begin{bmatrix}
+1&0&0\\
+2&1&0\\
+-1&1&1
+\end{bmatrix}.
+```
+
+Periksa:
+
+```math
+LU=\begin{bmatrix}
+2&1&-1\\
+4&5&2\\
+-2&2&4
+\end{bmatrix}=A.
+```
+
+Jika kita menulis operasi $R_3+R_1$, pengali yang disimpan adalah -1, bukan 1. Karena bentuk baku operasi pengurangan adalah $R_3-(-1)R_1$.
+
+##### Bukti umum secara blok
+
+Misalkan setelah tahap pertama sampai $k-1$ kita memiliki $A=L^{(k-1)}U^{(k-1)}$. Faktor sementara $L^{(k-1)}$ menyimpan pengali pada kolom-kolom yang telah dikerjakan, sedangkan blok kanan bawah masih identitas. Awalnya $L^{(0)}=I$ dan $U^{(0)}=A$.
+
+Pada tahap $k$ tulis vektor $w$ yang komponennya nol sampai indeks $k$, dan komponen $i\gt k$ adalah $m_{ik}$. Jika $e_k$ vektor dasar kolom ke-$k$, matriks eliminasi seluruh kolom dapat ditulis
+
+```math
+M_k=I-we_k^T.
+```
+
+Karena $e_k^Tw=0$,
+
+```math
+M_k^{-1}=I+we_k^T.
+```
+
+Periksa hasil kali: suku linear saling menghapus, dan suku kuadrat nol karena $we_k^Twe_k^T=w(e_k^Tw)e_k^T=0$.
+
+Matriks kerja berikut adalah $U^{(k)}=M_kU^{(k-1)}$. Maka
+
+```math
+A=L^{(k-1)}M_k^{-1}U^{(k)}
+=L^{(k)}U^{(k)}.
+```
+
+Karena $w$ didukung hanya pada indeks sesudah $k$, dan kolom-kolom $L^{(k-1)}$ dari indeks $k$ hingga akhir masih sama dengan kolom identitas,
+
+```math
+L^{(k-1)}w=w.
+```
+
+Jadi
+
+```math
+L^{(k)}=L^{(k-1)}+we_k^T.
+```
+
+Artinya satu tahap cukup menaruh pengali $m_{ik}$ pada kolom $k$ faktor $L$; kolom yang telah tersimpan tetap. Invarian berlaku melalui semua tahap.
+
+Setelah eliminasi selesai, $U$ segitiga atas. Faktor $L$ segitiga bawah satuan dengan semua pengali tersimpan, sehingga $A=LU$ terbukti.
+
+##### Rumus entri langsung
+
+Hubungan $A=LU$ juga memberi pendekatan perhitungan Doolittle (faktorisasi dengan $l_{ii}=1$). Untuk $j\ge k$,
+
+```math
+u_{kj}=a_{kj}-\sum_{s=1}^{k-1}l_{ks}u_{sj}.
+```
+
+Untuk $i\gt k$ dan $u_{kk}\ne0$,
+
+```math
+l_{ik}=\frac{a_{ik}-\sum_{s=1}^{k-1}l_{is}u_{sk}}{u_{kk}}.
+```
+
+Kedua rumus diperoleh dari entri perkalian $LU$ dan struktur segitiga. Mereka tidak menghindari persoalan pivot nol; pembagian tetap memerlukan $u_{kk}\ne0$.
+
+#### 4. Syarat tanpa pivoting, kasus singular, dan batas keberadaan LU
+
+Pivoting berarti memilih atau mengganti posisi baris agar memperoleh entri pivot yang layak. Dalam aritmetika tepat, cukup memilih kandidat tak nol. Dalam floating-point, pemilihan pivot bermagnitudo besar sering lebih baik daripada membagi dengan bilangan sangat kecil.
+
+##### Tidak semua matriks memiliki LU satuan tanpa pertukaran
+
+Contoh
+
+```math
+A=\begin{bmatrix}0&2\\1&3\end{bmatrix}.
+```
+
+Misalkan $A=LU$ dengan
+
+```math
+L=\begin{bmatrix}1&0\\l&1\end{bmatrix},
+\qquad U=\begin{bmatrix}u&v\\0&w\end{bmatrix}.
+```
+
+Maka
+
+```math
+LU=\begin{bmatrix}u&v\\lu&lv+w\end{bmatrix}.
+```
+
+Menyamakan entri $(1,1)$ memberi $u=0$, tetapi entri $(2,1)$ mengharuskan $lu=1$. Kontradiksi.
+
+Matriks $A$ invertibel karena pertukaran baris memberi segitiga atas dengan diagonal 1 dan 2, namun faktorisasi LU jenis ini gagal tanpa pertukaran.
+
+##### Syarat untuk kasus invertibel
+
+Untuk matriks invertibel $A$, faktor LU tanpa pertukaran dengan $L$ segitiga bawah satuan dan $U$ segitiga atas invertibel ada tepat jika setiap blok utama kiri atas $A_k$ berukuran $k\times k$ invertibel.
+
+Bukti arah perlu: jika $A=LU$, maka untuk blok kiri atas
+
+```math
+A_k=L_kU_k.
+```
+
+Kesamaan terjadi karena entri $l_{is}$ dengan $i\le k\lt s$ nol. Faktor $L_k$ invertibel karena diagonal satuan. Faktor $U$ invertibel karena $L$ dan $A$ invertibel, jadi semua entri diagonal $U$, termasuk $k$ entri pertama, bukan nol. Maka $U_k$ invertibel. Hasil kali $A_k$ invertibel.
+
+Bukti arah cukup: jika semua $A_k$ invertibel, entri pertama $a_{11}$ bukan nol. Setelah tahap eliminasi pertama sampai $k-1$, blok $A_k$ diubah oleh operasi baris internal blok tersebut menjadi segitiga atas. Semua pivot terdahulu bukan nol menurut induksi. Jika pivot ke-$k$ nol, blok segitiga atas tersebut singular; operasi baris invertibel berarti $A_k$ juga singular, kontradiksi. Maka setiap pivot ke-$k$ bukan nol. Algoritma pada bagian 3 berhasil tanpa pertukaran.
+
+Teorema ini belum memerlukan determinan; ia memakai sifat invertibilitas matriks segitiga.
+
+##### Keunikan LU dalam kasus invertibel
+
+Jika $A=L_1U_1=L_2U_2$ dengan kedua $L_i$ segitiga bawah satuan dan $U_i$ segitiga atas invertibel, maka
+
+```math
+L_2^{-1}L_1=U_2U_1^{-1}.
+```
+
+Ruas kiri segitiga bawah satuan. Ruas kanan segitiga atas. Matriks yang keduanya segitiga sekaligus diagonal; diagonal satuan membuatnya identitas. Maka $L_1=L_2$ dan $U_1=U_2$.
+
+Syarat diagonal satuan pada $L$ penting. Tanpa normalisasi itu, untuk matriks diagonal invertibel $D$, kita bisa menulis $A=(LD)(D^{-1}U)$ dan mendapat faktor berbeda.
+
+##### Kasus singular yang masih memiliki LU
+
+Ambil
+
+```math
+A=\begin{bmatrix}1&2\\2&4\end{bmatrix}.
+```
+
+Eliminasi tanpa pertukaran menghasilkan
+
+```math
+A=\begin{bmatrix}1&0\\2&1\end{bmatrix}
+\begin{bmatrix}1&2\\0&0\end{bmatrix}.
+```
+
+Faktor $U$ singular karena entri diagonal kedua nol. Faktorisasi tetap benar, tetapi penyelesaian $Ux=y$ tidak otomatis unik.
+
+Bahkan pada matriks singular, faktorisasi mungkin tidak unik:
+
+```math
+A=\begin{bmatrix}0&0\\0&3\end{bmatrix}
+=\begin{bmatrix}1&0\\c&1\end{bmatrix}
+\begin{bmatrix}0&0\\0&3\end{bmatrix}
+```
+
+untuk setiap $c\in\mathbb R$.
+
+Jika pivot diagonal nol dan semua entri di bawahnya juga nol, tidak ada yang perlu dieliminasi pada kolom tersebut. Tetapkan pengali tahap itu nol dan lanjutkan ke diagonal berikutnya. Ini dapat menghasilkan faktorisasi LU yang valid pada matriks singular. Jika pivot nol tetapi ada entri di bawahnya bukan nol, algoritma tanpa pertukaran tidak dapat membuat eliminasi kolom menggunakan baris pivot itu.
+
+Perhatikan bahwa $U$ segitiga atas yang singular tidak harus REF. Jika diagonal awal nol dan baris berikutnya mempunyai entri bukan nol di kolom yang sama dengan entri utama baris pertama, struktur segitiga atas bisa tetap berlaku tanpa memenuhi aturan pivot eselon.
+
+##### Pembeda rank dan pivoting
+
+Rank yang kurang dari ukuran tidak mengharuskan seluruh proses tanpa swap gagal. Sebaliknya seperti contoh pertama, matriks invertibel dapat membutuhkan swap. Karena itu tiga pertanyaan terpisah:
+
+- apakah $A$ invertibel?
+- apakah algoritma LU tanpa pertukaran dapat berjalan?
+- apakah suatu faktorisasi LU yang dipilih cukup untuk memperoleh solusi unik?
+
+Untuk kasus invertibel, kita dapat mengatasi kegagalan tanpa swap dengan memasukkan matriks permutasi.
+
+#### 5. Faktorisasi PA=LU, pertukaran baris terlambat, dan invarian
+
+##### Matriks permutasi
+
+Permutasi berarti mengatur ulang urutan. Matriks permutasi $P$ diperoleh dari identitas dengan mengatur ulang baris. Perkalian $PA$ mengatur ulang baris $A$ sesuai permutasi yang sama.
+
+Jika beberapa pertukaran baris dilakukan, hasil akhirnya adalah hasil kali matriks pertukaran berurutan dari kanan ke kiri. Setiap matriks permutasi invertibel dan $P^{-1}=P^T$. Hal ini karena setiap baris dan kolom mempunyai tepat satu angka 1, sehingga $PP^T=P^TP=I$.
+
+**Teorema.** Setiap matriks persegi invertibel memiliki faktorisasi
+
+```math
+PA=LU,
+```
+
+dengan $P$ matriks permutasi, $L$ segitiga bawah satuan, dan $U$ segitiga atas invertibel.
+
+##### Mengapa pertukaran baris terlambat perlu memperbarui L?
+
+Pada suatu tahap, misalkan kita telah memiliki invarian
+
+```math
+PA=LU.
+```
+
+Anggap tahap ke-$k$ akan dimulai dan kita harus menukar baris $k$ dengan suatu baris $\ell\ge k$. Tulis matriks pertukaran $S=P_{k\ell}$. Karena $S^2=I$,
+
+```math
+(SP)A=SLU=(SLS)(SU).
+```
+
+Maka pembaruan yang menjaga invarian ialah
+
+```math
+P\leftarrow SP,\qquad U\leftarrow SU,\qquad L\leftarrow SLS.
+```
+
+Kolom-kolom $1,\ldots,k-1$ pada $L$ sudah berisi pengali terdahulu. Blok kanan bawah (indeks $k,\ldots,n$) masih identitas. Konjugasi $SLS$ berarti menukar dua baris pengali lama hingga kolom $k-1$, sementara blok identitas tetap identitas. Kita cukup menukar entri lama pada kedua baris tersebut, bukan menukar seluruh baris $L$ yang akan merusak diagonal satuan.
+
+Setelah pertukaran, operasi eliminasi kolom dilakukan seperti bagian 3. Karena blok kanan bawah $L$ masih identitas, tahap baru menaruh pengali pada kolom $k$ tanpa mengubah kolom lain.
+
+##### Bukti keberadaan
+
+Awalnya $P=L=I,U=A$, jadi invarian benar. Andaikan kolom-kolom sebelum tahap $k$ sudah mempunyai pivot bukan nol dan entri di bawah pivot nol.
+
+Jika tidak ada kandidat tak nol di kolom $k$ pada baris $k,\ldots,n$, kolom-$k$ hanya mempunyai entri pada $k-1$ baris pertama. Kolom-kolom $1,\ldots,k-1$ juga terbatas pada baris-baris pertama itu dan membentuk blok segitiga atas invertibel berukuran $k-1$. Melalui substitusi balik, setiap vektor dengan komponen nol mulai baris $k$ dapat ditulis sebagai kombinasi kolom terdahulu. Khususnya kolom $k$ menjadi kombinasi kolom sebelumnya.
+
+Tetapi $U=L^{-1}PA$ invertibel, sehingga kolom-kolomnya independen. Kontradiksi. Untuk $k=1$, tidak adanya kandidat berarti kolom pertama seluruhnya nol, yang juga bertentangan dengan invertibilitas.
+
+Jadi kandidat pivot tak nol selalu tersedia. Tukar ke baris $k$ bila perlu, jaga invarian seperti di atas, lalu eliminasi. Dengan induksi, setelah tahap terakhir $U$ segitiga atas dengan seluruh diagonal bukan nol.
+
+Matriks $P$ tetap permutasi dan $L$ segitiga bawah satuan. Teorema terbukti.
+
+Argumen "cukup kumpulkan semua pertukaran di awal" tanpa mengikuti perubahan pada pengali lama tidak cukup menjamin faktor $L$ yang benar. Invarian memberikan alasan apa yang harus diubah pada setiap langkah.
+
+##### Contoh lengkap dengan pertukaran setelah tahap pertama
+
+Ambil
+
+```math
+A=\begin{bmatrix}
+1&2&1\\
+2&4&5\\
+3&7&8
+\end{bmatrix}.
+```
+
+Pivot awal 1. Eliminasi dengan pengali $m_{21}=2$, $m_{31}=3$ menghasilkan
+
+```math
+U^{(1)}=\begin{bmatrix}
+1&2&1\\
+0&0&3\\
+0&1&5
+\end{bmatrix},
+\qquad
+L^{(1)}=\begin{bmatrix}
+1&0&0\\
+2&1&0\\
+3&0&1
+\end{bmatrix}.
+```
+
+Pivot kedua nol; tukar baris 2 dan 3. Matriks kerja menjadi
+
+```math
+U=\begin{bmatrix}
+1&2&1\\
+0&1&5\\
+0&0&3
+\end{bmatrix}.
+```
+
+Karena telah ada pengali kolom 1, tukar dua pengali pada kolom ini: $2$ dan $3$. Maka
+
+```math
+P=\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix},
+\qquad
+L=\begin{bmatrix}1&0&0\\3&1&0\\2&0&1\end{bmatrix}.
+```
+
+Pengali kolom 2 untuk baris 3 adalah nol, sebab entri tersebut sudah nol.
+
+Verifikasi:
+
+```math
+LU=\begin{bmatrix}
+1&2&1\\
+3&7&8\\
+2&4&5
+\end{bmatrix}=PA.
+```
+
+Jika kita lupa menukar 2 dan 3 pada kolom pertama $L$, maka baris kedua hasil kali akan mulai dengan 2, padahal baris kedua $PA$ mulai dengan 3. Perhitungan tidak cocok.
+
+##### Pilihan pivot
+
+Dalam algoritma tepat, kandidat tak nol mana pun sah. Pivot parsial (*partial pivoting*) memilih kandidat dengan magnitudo maksimum pada kolom aktif, kemudian menukar baris bila diperlukan. Hal ini memastikan pengali di bawah pivot pada kolom tersebut memiliki magnitudo paling banyak 1.
+
+Misalkan kandidat yang tersedia $0.001$ dan 2. Jika menggunakan $0.001$ sebagai pivot lalu menghilangkan entri 2, pengalinya 2000. Jika menggunakan 2 sebagai pivot, pengalinya $0.0005$. Faktor pengali besar dapat memperbesar galat pembulatan dalam operasi berikutnya.
+
+Namun batas pengali tidak sendiri menjamin stabilitas semua masalah. Galat numerik juga dipengaruhi skala matriks, pertumbuhan entri saat eliminasi, kondisi sistem, dan representasi data. Teorema aljabar kita berbicara tentang aritmetika tepat.
+
+##### Bentuk algoritma
+
+Mulai dengan $P=I$, $L=I$, $U=A$.
+
+Untuk setiap $k=1,\ldots,n$:
+
+1. pilih baris pivot $p\ge k$ dengan $u_{pk}\ne0$;
+2. jika $p\ne k$, tukar baris $k,p$ pada $P,U$ dan tukar entri kedua baris pada kolom-kolom $1,\ldots,k-1$ di $L$;
+3. untuk tiap $i\gt k$, hitung $m=u_{ik}/u_{kk}$;
+4. simpan $l_{ik}=m$, kemudian lakukan $R_i\leftarrow R_i-mR_k$ pada $U$.
+
+Jika pada tahap 1 tidak ada kandidat, teorema menunjukkan bahwa matriks bukan invertibel. Algoritma ini tidak mengklaim faktorisasi singular umum dalam bentuk yang sama; singularitas perlu penanganan lanjut.
+
+Setelah langkah selesai, uji perkalian $PA=LU$. Dalam aritmetika floating-point, uji tersebut menggunakan norma residual dan toleransi yang sesuai, bukan perbandingan persis sembarang.
+
+#### 6. Menggunakan kembali LU untuk banyak ruas kanan
+
+##### Menyelesaikan satu sistem
+
+Jika $A=LU$ dan kedua faktor invertibel, persamaan $Ax=b$ ekuivalen dengan
+
+```math
+LUx=b.
+```
+
+Definisikan variabel perantara $y=Ux$. Selesaikan berurutan
+
+```math
+Ly=b,\qquad Ux=y.
+```
+
+Pertama substitusi maju, lalu substitusi balik. Kedua langkah unik karena kedua faktor memiliki diagonal bukan nol.
+
+Jika bentuknya $PA=LU$, kalikan persamaan awal dari kiri dengan $P$:
+
+```math
+PAx=Pb,\qquad LUx=Pb.
+```
+
+Jadi urutannya
+
+```math
+Ly=Pb,\qquad Ux=y.
+```
+
+Jangan menukar letak $P$ atau menggunakan $b$ tanpa permutasi. Permutasi baris matriks harus diterapkan juga pada ruas kanan.
+
+##### Contoh dengan dua ruas kanan
+
+Gunakan faktorisasi dari bagian 3:
+
+```math
+L=\begin{bmatrix}1&0&0\\2&1&0\\-1&1&1\end{bmatrix},
+\quad
+U=\begin{bmatrix}2&1&-1\\0&3&4\\0&0&-1\end{bmatrix},
+\quad
+A=LU.
+```
+
+Sistem pertama dengan $b_1=(3,9,3)^T$.
+
+Dari $Ly=b_1$, peroleh $y_1=3$, $y_2=9-6=3$, $y_3=3+3-3=3$. Jadi $y=(3,3,3)^T$.
+
+Dari $Ux=y$, peroleh $x_3=-3$, $3x_2-12=3$ sehingga $x_2=5$, lalu $2x_1+5+3=3$, sehingga $x_1=-5/2$.
+
+Sistem kedua dengan $b_2=(0,1,2)^T$.
+
+Substitusi maju memberi $y_1=0$, $y_2=1$, $y_3=2-1=1$. Substitusi balik memberi $x_3=-1$, $x_2=5/3$, dan $2x_1+5/3+1=0$, sehingga $x_1=-4/3$.
+
+Periksa langsung:
+
+```math
+A\begin{bmatrix}-5/2\\5\\-3\end{bmatrix}
+=\begin{bmatrix}3\\9\\3\end{bmatrix},\qquad
+A\begin{bmatrix}-4/3\\5/3\\-1\end{bmatrix}
+=\begin{bmatrix}0\\1\\2\end{bmatrix}.
+```
+
+Faktor $L,U$ tidak dihitung ulang.
+
+##### Contoh dengan permutasi
+
+Gunakan matriks dan faktor dari bagian 5. Misalkan $b=(4,13,18)^T$. Setelah pertukaran baris, $Pb=(4,18,13)^T$.
+
+Selesaikan
+
+```math
+\begin{bmatrix}1&0&0\\3&1&0\\2&0&1\end{bmatrix}y
+=\begin{bmatrix}4\\18\\13\end{bmatrix}.
+```
+
+Substitusi maju memberi $y=(4,6,5)^T$. Kemudian dari $Ux=y$:
+
+```math
+\begin{aligned}
+3x_3&=5,\\
+x_2+5x_3&=6,\\
+x_1+2x_2+x_3&=4.
+\end{aligned}
+```
+
+Diperoleh $x_3=5/3$, $x_2=-7/3$, $x_1=7$.
+
+Periksa matriks asli:
+
+```math
+A\begin{bmatrix}7\\-7/3\\5/3\end{bmatrix}
+=\begin{bmatrix}4\\13\\18\end{bmatrix}.
+```
+
+##### Banyak ruas kanan sekaligus
+
+Jika $B=[b_1\ \cdots\ b_q]$, carilah matriks solusi $X=[x_1\ \cdots\ x_q]$ yang memenuhi $AX=B$.
+
+Faktorisasi $PA=LU$ menghasilkan
+
+```math
+LY=PB,\qquad UX=Y.
+```
+
+Setiap kolom dapat diselesaikan secara terpisah dengan faktor yang sama. Ini memperluas teknik matriks augmented panjang: kita menyimpan operasi awal dalam $L,U,P$ alih-alih mengulang proses eliminasi untuk setiap ruas kanan.
+
+##### Biaya operasi dan alasan reuse
+
+Untuk sebuah matriks rapat $n\times n$, pada tahap eliminasi sebagian besar entri di blok kanan bawah harus diperbarui. Jika $s=n-k$ adalah ukuran sisa setelah tahap ke-$k$, kira-kira ada $s^2$ pembaruan entri. Jumlah
+
+```math
+\sum_{s=1}^{n-1}s^2
+=\frac{(n-1)n(2n-1)}6
+```
+
+bertumbuh sebanding dengan $n^3$. Pembagian untuk menyusun pengali hanya sebanding dengan $n^2$. Notasi $O(n^3)$ menyatakan kelas batas atas pertumbuhan asimtotik, bukan jumlah operasi persis.
+
+Sebaliknya, satu substitusi maju atau balik membutuhkan jumlah perkalian sebanding dengan
+
+```math
+\sum_{i=1}^n(i-1)=\frac{n(n-1)}2.
+```
+
+Jadi biayanya $O(n^2)$. Dengan faktor yang disimpan, menyelesaikan $q$ ruas kanan memiliki biaya kasar $O(n^3+qn^2)$, dibandingkan $O(qn^3)$ jika memulai eliminasi terpisah pada setiap ruas kanan.
+
+Perhitungan ini model aritmetika untuk matriks rapat. Matriks jarang, implementasi memori, aritmetika presisi berbeda, dan paralelisme dapat mengubah performa nyata. Tidak ada klaim waktu universal.
+
+##### Jika faktor U singular
+
+Bentuk LU singular masih dapat dipakai untuk mengurangi sistem, tetapi substitusi balik tidak boleh membagi dengan nol.
+
+Contoh $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ dari bagian 4. Untuk $b=(3,6)^T$, tahap maju memberi $y=(3,0)^T$. Sistem $Ux=y$ menjadi $x_1+2x_2=3$, $0=0$ sehingga tak berhingga solusi. Untuk $b=(3,7)^T$, tahap maju memberi $y=(3,1)^T$, baris terakhir $0=1$ sehingga inkonsisten.
+
+Faktorisasi yang benar tidak otomatis membuat sistem unik. Syarat koefisien tetap harus diperiksa.
+
+##### Verifikasi dan residual
+
+Dalam aritmetika tepat, uji dua hal:
+
+```math
+PA-LU=0,\qquad Ax-b=0.
+```
+
+Matriks atau vektor selisih disebut residual, dari Latin terkait sesuatu yang tersisa. Residual tidak sama dengan galat solusi terhadap solusi tepat: pada komputasi aproksimasi, residual kecil saja belum menjamin galat solusi kecil bila sistem sangat sensitif. Kita tidak mengasumsikan stabilitas numerik hanya dari hasil faktorisasi yang tampak cocok.
+
+#### Ringkasan kerja
+
+- Matriks segitiga dapat diselesaikan secara berurutan jika semua diagonal bukan nol.
+- Invers hasil kali membalik urutan; invers matriks elementer tetap elementer.
+- LU tanpa pertukaran menyimpan pengali eliminasi pada $L$ satuan dan hasil eliminasi pada $U$.
+- Jika pertukaran diperlukan, simpan $P$ dan tukar pengali lama pada $L$ secara benar.
+- Untuk matriks invertibel, $PA=LU$ selalu dapat diperoleh dengan pivot yang tepat; LU tanpa swap tidak selalu tersedia.
+- Setelah faktor disimpan, dua penyelesaian segitiga cukup untuk setiap ruas kanan baru.
+- Selalu verifikasi $PA=LU$ dan $Ax=b$, termasuk urutan permutasi.
+
+#### Latihan bertahap
+
+##### A. Matriks segitiga
+
+1. Klasifikasikan matriks berikut sebagai segitiga bawah, atas, keduanya, atau bukan keduanya:
+
+```math
+\begin{bmatrix}1&0\\4&2\end{bmatrix},
+\quad
+\begin{bmatrix}0&3\\0&0\end{bmatrix},
+\quad
+\begin{bmatrix}3&0\\0&-1\end{bmatrix},
+\quad
+\begin{bmatrix}2&1\\4&3\end{bmatrix}.
+```
+
+2. Apakah matriks segitiga atas dengan diagonal $(2,-3,0)$ invertibel? Jelaskan.
+3. Selesaikan dengan substitusi maju:
+
+```math
+\begin{bmatrix}1&0&0\\2&1&0\\-1&3&1\end{bmatrix}y
+=\begin{bmatrix}2\\7\\8\end{bmatrix}.
+```
+
+4. Selesaikan dengan substitusi balik:
+
+```math
+\begin{bmatrix}2&-1&3\\0&4&1\\0&0&-2\end{bmatrix}x
+=\begin{bmatrix}7\\-2\\-4\end{bmatrix}.
+```
+
+5. Buktikan hasil kali dua matriks segitiga atas berukuran sama merupakan segitiga atas, dan diagonalnya hasil kali diagonal.
+6. Hitung invers $\begin{bmatrix}2&0\\4&3\end{bmatrix}$ melalui substitusi maju dengan dua ruas kanan identitas.
+7. Berikan matriks segitiga atas yang semua diagonal nol namun rank bukan nol.
+8. Buktikan jika matriks segitiga bawah satuan $L$ dan inversnya ada, inversnya juga segitiga bawah satuan.
+
+##### B. Invers dan matriks elementer
+
+9. Tuliskan matriks $T_{31}(5)$ berukuran $3\times3$ dan inversnya.
+10. Tuliskan $D_2(-4)$ untuk ukuran 3 dan inversnya.
+11. Tuliskan $P_{24}$ untuk ukuran 4 dan inversnya.
+12. Identifikasi matriks
+
+```math
+\begin{bmatrix}
+1&0&0&0\\
+0&1&0&0\\
+0&0&1&0\\
+0&-3&0&1
+\end{bmatrix}
+```
+
+sebagai matriks elementer dan tulis operasi baris serta inversnya.
+
+13. Apakah $T_{13}(2)$ segitiga bawah atau atas? Jelaskan dengan notasi kita.
+14. Hitung $T_{21}(3)T_{32}(2)$ dan hasil kali dengan urutan terbalik.
+15. Hitung invers hasil kali pada urutan pertama soal 14 tanpa eliminasi.
+16. Hitung $P_{12}T_{31}(-2)$ dengan operasi baris. Semua matriks ukuran 3.
+17. Jika $A=T_{21}(4)D_3(5)P_{13}$, tuliskan $A^{-1}$ sebagai hasil kali elementer dengan urutan yang tepat.
+18. Untuk $A$ invertibel, sederhanakan $(3A)^{-1}A^2$.
+19. Untuk $A,B$ invertibel, sederhanakan $B(AB)^{-1}A$.
+20. Untuk $A,B$ invertibel, sederhanakan $[2(AB)^{-1}A]^{-1}$.
+21. Jika $A=S^{-1}BS$ dengan $A,S$ invertibel, buktikan $B^{-1}=SA^{-1}S^{-1}$.
+22. Buktikan bahwa setiap matriks invertibel merupakan hasil kali matriks elementer. Mengapa tidak ada matriks singular yang merupakan hasil kali tersebut?
+23. Buktikan identitas $(A^{-1}+B^{-1})^{-1}=A(A+B)^{-1}B$ dengan syarat yang tepat. Berikan contoh kegagalan rumus $(A+B)^{-1}=A^{-1}+B^{-1}$.
+
+##### C. Faktorisasi LU
+
+24. Faktorisasikan $A=\begin{bmatrix}3&2\\6&7\end{bmatrix}$ sebagai $LU$.
+25. Faktorisasikan $A=\begin{bmatrix}2&-1\\-4&5\end{bmatrix}$ sebagai $LU$.
+26. Faktorisasikan
+
+```math
+A=\begin{bmatrix}
+1&2&3\\
+3&8&9\\
+2&5&9
+\end{bmatrix}.
+```
+
+27. Faktorisasikan
+
+```math
+A=\begin{bmatrix}
+2&1&0\\
+0&3&2\\
+4&-1&5
+\end{bmatrix}.
+```
+
+28. Faktorisasikan
+
+```math
+A=\begin{bmatrix}
+1&2&-1&3\\
+2&5&0&7\\
+0&0&2&-1\\
+1&3&1&5
+\end{bmatrix}.
+```
+
+29. Jika eliminasi kolom pertama memakai $R_2\leftarrow R_2+3R_1$ dan $R_3\leftarrow R_3-4R_1$, kemudian $R_3\leftarrow R_3+2R_2$, tuliskan faktor $L$.
+30. Tunjukkan bahwa jika $w$ nol sampai komponen bersesuaian $k$, matriks $I-we_k^T$ memiliki invers $I+we_k^T$.
+31. Jelaskan mengapa kita tidak menormalkan pivot dalam prosedur LU standar dengan $L$ satuan.
+32. Buktikan bahwa jika $A$ invertibel dan mempunyai LU dengan $L$ satuan, setiap blok kiri atas persegi $A_k$ invertibel.
+33. Buktikan keunikan LU jika $A$ invertibel dan $L$ satuan.
+34. Beri contoh matriks invertibel $2\times2$ yang tidak memiliki LU satuan tanpa pertukaran.
+35. Faktorisasikan matriks singular $\begin{bmatrix}2&4\\3&6\end{bmatrix}$ dan jelaskan apakah $U$ invertibel.
+36. Berikan dua faktorisasi LU satuan yang berbeda dari matriks singular $\begin{bmatrix}0&0\\0&2\end{bmatrix}$.
+
+##### D. PA=LU dan pertukaran terlambat
+
+37. Faktorisasikan $PA=LU$ untuk $A=\begin{bmatrix}0&4\\2&3\end{bmatrix}$.
+38. Faktorisasikan $PA=LU$ tanpa memilih magnitudo maksimum (cukup gunakan pivot tak nol):
+
+```math
+A=\begin{bmatrix}2&1&1\\4&2&5\\6&4&8\end{bmatrix}.
+```
+
+39. Pada soal 38, jelaskan dua pengali kolom pertama yang harus ditukar ketika melakukan swap tahap kedua.
+40. Jika invarian $PA=LU$ berlaku dan baris aktif ditukar dengan matriks pertukaran $S$, turunkan pembaruan faktor formal.
+41. Buktikan mengapa matriks invertibel tidak mungkin menemui kolom pivot aktif yang seluruh entri kandidatnya nol.
+42. Pada kolom pivot, kandidat magnitudo $1/10$, 2, dan 5 tersedia. Pilihan mana yang ditentukan pivot parsial? Berapa batas magnitudo pengali dua kandidat lain?
+43. Jelaskan mengapa menukar seluruh baris $L$ di tahap kedua dapat merusak faktor segitiga bawah satuan.
+
+##### E. Penyelesaian dan verifikasi
+
+44. Gunakan faktor LU dari soal 24 untuk menyelesaikan $Ax=(7,19)^T$.
+45. Gunakan kembali faktor soal 24 untuk $Ax=(1,0)^T$.
+46. Gunakan faktor $PA=LU$ dari soal 37 untuk menyelesaikan $Ax=(8,10)^T$.
+47. Gunakan faktor soal 38 untuk menyelesaikan $Ax=(4,11,18)^T$.
+48. Untuk matriks singular soal 35, selesaikan $Ax=(6,9)^T$, kemudian periksa kasus $Ax=(6,8)^T$.
+49. Misalkan $PA=LU$ telah diketahui. Jelaskan algoritma untuk menyelesaikan $AX=[b_1\ b_2\ b_3]$ tanpa menghitung faktor lagi.
+50. Jelaskan perbedaan residual $Ax-b$ dan galat solusi $x-\widehat x$ jika $\widehat x$ solusi tepat.
+
+#### Pembahasan latihan
+
+##### A. Matriks segitiga
+
+1. Berturut-turut segitiga bawah saja, segitiga atas saja, keduanya, dan bukan keduanya. Pada kedua jenis segitiga, hanya daerah di satu sisi diagonal yang wajib nol.
+
+2. Tidak. Matriks segitiga persegi invertibel tepat ketika seluruh entri diagonal bukan nol. Entri diagonal terakhir nol, maka singular.
+
+3. $y_1=2$, $y_2=7-4=3$, $y_3=8+2-9=1$. Jadi $y=(2,3,1)^T$.
+
+4. $-2x_3=-4$ memberi $x_3=2$, $4x_2+2=-2$ memberi $x_2=-1$, $2x_1+1+6=7$ memberi $x_1=0$.
+
+5. Jika $i\gt j$, dalam suku $(U_1)_{ik}(U_2)_{kj}$, untuk $k\lt i$ faktor pertama nol; untuk $k\ge i\gt j$ faktor kedua nol. Jadi entri di bawah diagonal hasil kali nol. Jika $i=j$, hanya suku $k=i$ mungkin bukan nol, menghasilkan perkalian diagonal.
+
+6. Ruas kanan $(1,0)^T$ memberi $x_1=1/2$, $x_2=-2/3$. Ruas kanan $(0,1)^T$ memberi $x_1=0,x_2=1/3$. Maka invers
+
+```math
+\begin{bmatrix}1/2&0\\-2/3&1/3\end{bmatrix}.
+```
+
+7. Contoh $\begin{bmatrix}0&1\\0&0\end{bmatrix}$ memiliki rank 1 karena satu kolom pivot setelah REF, walau diagonal keduanya nol.
+
+8. Untuk kolom ke-$j$ dari invers, selesaikan $Lx=e_j$. Substitusi maju memberi nol pada setiap $i\lt j$, dan $x_j=1$ karena $l_{jj}=1$. Maka invers segitiga bawah satuan.
+
+##### B. Invers dan matriks elementer
+
+9. $T_{31}(5)$ adalah identitas dengan tambahan 5 pada entri $(3,1)$. Inversnya identitas dengan -5 pada entri tersebut.
+
+10. $D_2(-4)=\operatorname{diag}(1,-4,1)$ dan inversnya $\operatorname{diag}(1,-1/4,1)$.
+
+11. Matriks pertukaran identitas pada baris 2 dan 4:
+
+```math
+P_{24}=\begin{bmatrix}
+1&0&0&0\\0&0&0&1\\0&0&1&0\\0&1&0&0
+\end{bmatrix}.
+```
+
+Invers sama dengan dirinya.
+
+12. $T_{42}(-3)$ melakukan $R_4\leftarrow R_4-3R_2$. Invers $T_{42}(3)$.
+
+13. Segitiga atas satuan, karena entri tambahan berada pada $(1,3)$, di atas diagonal.
+
+14. Urutan pertama dan kedua berturut-turut
+
+```math
+\begin{bmatrix}1&0&0\\3&1&0\\0&2&1\end{bmatrix},
+\qquad
+\begin{bmatrix}1&0&0\\3&1&0\\6&2&1\end{bmatrix}.
+```
+
+Berbeda karena urutan kedua menambahkan dua kali baris 2 yang sudah memuat 3 pada kolom 1.
+
+15. Balik urutan: $T_{32}(-2)T_{21}(-3)$, sehingga invers
+
+```math
+\begin{bmatrix}1&0&0\\-3&1&0\\6&-2&1\end{bmatrix}.
+```
+
+16. Mulai dari identitas dengan -2 pada $(3,1)$, lalu tukar baris 1 dan 2. Hasil
+
+```math
+\begin{bmatrix}0&1&0\\1&0&0\\-2&0&1\end{bmatrix}.
+```
+
+17. $A^{-1}=P_{13}D_3(1/5)T_{21}(-4)$.
+
+18. $(3A)^{-1}A^2=(1/3)A^{-1}A^2=A/3$.
+
+19. $B(B^{-1}A^{-1})A=I$.
+
+20. Bagian dalam $2B^{-1}A^{-1}A=2B^{-1}$. Inversnya $B/2$.
+
+21. Kalikan $A=S^{-1}BS$ dari kiri dengan $S$ dan kanan dengan $S^{-1}$, mendapat $B=SAS^{-1}$. Karena semua faktor invertibel, $B$ invertibel dan $B^{-1}=SA^{-1}S^{-1}$ melalui pembalikan urutan.
+
+22. Dari reduksi $E_p\cdots E_1A=I$, peroleh $A=E_1^{-1}\cdots E_p^{-1}$. Setiap invers elementer juga elementer. Hasil kali matriks elementer invertibel karena masing-masing memiliki invers, sehingga tidak bisa singular.
+
+23. Jika $A,B,A+B$ invertibel dengan ukuran sama, faktorisasi
+
+```math
+A^{-1}+B^{-1}=B^{-1}(A+B)A^{-1}
+```
+
+menunjukkan kedua ruas invertibel. Ambil invers, hasil $A(A+B)^{-1}B$. Rumus berbeda $(A+B)^{-1}=A^{-1}+B^{-1}$ gagal untuk $A=3I,B=4I$: ruas kiri $I/7$, ruas kanan $7I/12$.
+
+##### C. Faktorisasi LU
+
+24. Pengali $m_{21}=2$. $L=\begin{bmatrix}1&0\\2&1\end{bmatrix}$ dan $U=\begin{bmatrix}3&2\\0&3\end{bmatrix}$. Perkalian mengembalikan $A$.
+
+25. Pengali $m_{21}=-2$. Maka $L=\begin{bmatrix}1&0\\-2&1\end{bmatrix}$, $U=\begin{bmatrix}2&-1\\0&3\end{bmatrix}$.
+
+26. Pengali pertama 3 dan 2. Matriks kerja setelah tahap pertama mempunyai baris $(1,2,3),(0,2,0),(0,1,3)$. Pengali kedua $1/2$.
+
+```math
+L=\begin{bmatrix}1&0&0\\3&1&0\\2&1/2&1\end{bmatrix},
+\qquad U=\begin{bmatrix}1&2&3\\0&2&0\\0&0&3\end{bmatrix}.
+```
+
+27. Pengali pertama 0 dan 2. Matriks kerja menjadi $(2,1,0),(0,3,2),(0,-3,5)$. Pengali kedua -1.
+
+```math
+L=\begin{bmatrix}1&0&0\\0&1&0\\2&-1&1\end{bmatrix},
+\quad U=\begin{bmatrix}2&1&0\\0&3&2\\0&0&7\end{bmatrix}.
+```
+
+28. Tahap pertama pengali 2,0,1; baris baru $(0,1,2,1),(0,0,2,-1),(0,1,2,2)$ di bawah pivot. Tahap kedua pengali 0 dan 1; baris terakhir menjadi $(0,0,0,1)$. Tahap ketiga pengali 0. Maka
+
+```math
+L=\begin{bmatrix}1&0&0&0\\2&1&0&0\\0&0&1&0\\1&1&0&1\end{bmatrix},
+\quad
+U=\begin{bmatrix}1&2&-1&3\\0&1&2&1\\0&0&2&-1\\0&0&0&1\end{bmatrix}.
+```
+
+29. Operasi ditulis sebagai pengurangan pengali, sehingga $m_{21}=-3,m_{31}=4,m_{32}=-2$. Maka
+
+```math
+L=\begin{bmatrix}1&0&0\\-3&1&0\\4&-2&1\end{bmatrix}.
+```
+
+30. Kembangkan perkalian. Suku silang $-we_k^T+we_k^T$ saling meniadakan dan suku kuadrat nol karena $e_k^Tw=0$. Kedua urutan hasil kali sama dengan identitas.
+
+31. Normalisasi pivot adalah perkalian dengan matriks diagonal skala, bukan sekadar eliminasi di bawah diagonal. Jika langkah tersebut ditambahkan, menyimpan hanya pengali penambahan pada $L$ satuan tidak lagi merekam semua operasi yang dilakukan. Faktorisasi standar kita menyimpan diagonal pivot pada $U$.
+
+32. Blok kiri atas $A_k=L_kU_k$ karena entri $L$ di atas diagonal nol. $L_k$ memiliki diagonal satuan. Karena $A$ dan $L$ invertibel, $U$ invertibel; semua diagonal $U$ bukan nol, demikian pula diagonal $U_k$. Kedua faktor blok invertibel, maka $A_k$ invertibel.
+
+33. Dari $L_1U_1=L_2U_2$ diperoleh $L_2^{-1}L_1=U_2U_1^{-1}$. Ruas kiri segitiga bawah satuan, ruas kanan segitiga atas. Keduanya sama dengan identitas, sehingga kedua faktor kiri sama dan kedua faktor kanan sama.
+
+34. Contoh $\begin{bmatrix}0&1\\2&3\end{bmatrix}$. Invers ada karena pivot dapat diperoleh setelah swap. Bila berbentuk $LU$ satuan, $u_{11}=0$ tetapi $l_{21}u_{11}=2$, kontradiksi.
+
+35. Pengali $m_{21}=3/2$ memberi $L=\begin{bmatrix}1&0\\3/2&1\end{bmatrix}$ dan $U=\begin{bmatrix}2&4\\0&0\end{bmatrix}$. Faktor $U$ singular.
+
+36. Gunakan $U=\begin{bmatrix}0&0\\0&2\end{bmatrix}$. Pilihan $L_1=I$ dan $L_2=\begin{bmatrix}1&0\\5&1\end{bmatrix}$ menghasilkan matriks yang sama.
+
+##### D. PA=LU dan pertukaran terlambat
+
+37. Tukar dua baris, sehingga $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. $PA=\begin{bmatrix}2&3\\0&4\end{bmatrix}$ sudah segitiga atas. Jadi $L=I$ dan $U=PA$.
+
+38. Pivot pertama 2. Pengali 2 dan 3. Setelah eliminasi,
+
+```math
+U^{(1)}=\begin{bmatrix}2&1&1\\0&0&3\\0&1&5\end{bmatrix}.
+```
+
+Tukar baris 2 dan 3 agar pivot kedua bukan nol, sekaligus tukar pengali 2 dan 3 di kolom pertama $L$. Tidak ada pengali tak nol pada kolom kedua.
+
+```math
+P=\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix},
+\quad L=\begin{bmatrix}1&0&0\\3&1&0\\2&0&1\end{bmatrix},
+\quad U=\begin{bmatrix}2&1&1\\0&1&5\\0&0&3\end{bmatrix}.
+```
+
+Perkalian $LU$ mengembalikan baris $A$ dalam urutan 1,3,2.
+
+39. Pengali yang awalnya milik baris 2 adalah $m_{21}=2$, yang milik baris 3 adalah $m_{31}=3$. Setelah swap, baris 2 berasal dari baris 3, sehingga pengali 3 pindah ke baris 2 dan pengali 2 pindah ke baris 3.
+
+40. Karena $S^2=I$, jika $PA=LU$, maka $(SP)A=SLU=(SLS)(SU)$. Jadi $P'=SP,L'=SLS,U'=SU$. Blok identitas yang belum diproses tidak berubah karena konjugasi.
+
+41. Setelah tahap terdahulu, kolom sebelum $k$ membentuk blok segitiga atas invertibel dan nol di bawahnya. Bila kolom $k$ tidak mempunyai kandidat tak nol pada baris aktif dan berikutnya, kolom itu merupakan kombinasi kolom sebelumnya berdasarkan penyelesaian blok tersebut. Maka $U$ memiliki kolom dependen, padahal $U=L^{-1}PA$ invertibel. Kontradiksi.
+
+42. Pivot parsial memilih 5. Magnitudo pengali kandidat lain $0.1/5=0.02$ dan $2/5=0.4$; keduanya tidak lebih dari 1.
+
+43. Faktor $L$ memiliki diagonal 1 dan semua entri di atas diagonal nol. Menukar seluruh baris 2 dan 3 pada tahap kedua memindahkan entri diagonal dari posisi aslinya sehingga struktur hilang. Tukar hanya pengali pada kolom yang sudah diproses; secara aljabar ini adalah konjugasi $SLS$.
+
+##### E. Penyelesaian dan verifikasi
+
+44. Dari $Ly=b$, diperoleh $y_1=7,y_2=19-14=5$. Dari $Ux=y$, $x_2=5/3$ dan $3x_1=7-10/3=11/3$, jadi $x_1=11/9$.
+
+45. $y_1=1,y_2=-2$. Maka $x_2=-2/3$ dan $3x_1=1+4/3=7/3$. Solusi $x_1=7/9,x_2=-2/3$.
+
+46. Tukar ruas kanan $b$ menjadi $Pb=(10,8)^T$. Karena $L=I$, $y=Pb$. Selesaikan $4x_2=8$, jadi $x_2=2$ dan $2x_1+6=10$, jadi $x_1=2$.
+
+47. Ruas kanan $Pb=(4,18,11)^T$. Substitusi maju memberi $y_1=4,y_2=6,y_3=3$. Substitusi balik memberi $x_3=1,x_2=1$, dan $2x_1+1+1=4$, sehingga $x_1=1$. Verifikasi $A(1,1,1)^T=(4,11,18)^T$.
+
+48. Untuk $b=(6,9)^T$, dari $Ly=b$ diperoleh $y_1=6,y_2=9-(3/2)6=0$. Maka $Ux=y$ memberi $2x_1+4x_2=6$, solusi $(3-2t,t)$. Untuk $b=(6,8)^T$, $y_2=-1$ dan baris terakhir $0=-1$, sehingga tidak ada solusi.
+
+49. Bentuk $PB=[Pb_1\ Pb_2\ Pb_3]$. Selesaikan $LY=PB$ per kolom, kemudian $UX=Y$ per kolom. Hasil kolom $X$ adalah tiga penyelesaian sistem tanpa mengulangi faktorisasi.
+
+50. Jika $\widehat x$ solusi tepat, $A\widehat x=b$, sehingga $Ax-b=A(x-\widehat x)$. Residual adalah galat dalam persamaan yang diukur setelah dikalikan matriks; galat solusi adalah selisih vektor sebelum dikalikan. Tidak sama, dan ukuran residual saja tidak otomatis membatasi galat solusi tanpa informasi tentang $A$.
+
+#### Evaluasi mandiri
+
+Masing-masing 4 poin, maksimum 40. Target 32/40. Untuk soal faktorisasi, tulis pengali dan verifikasi hasil kali.
+
+1. Selesaikan melalui substitusi maju $Ly=b$ dengan
+
+```math
+L=\begin{bmatrix}2&0&0\\-1&3&0\\2&4&-2\end{bmatrix},
+\qquad b=\begin{bmatrix}6\\3\\10\end{bmatrix}.
+```
+
+2. Buktikan matriks segitiga atas dengan salah satu diagonal nol tidak invertibel, tanpa determinan.
+3. Tentukan invers $M=T_{31}(2)D_2(-3)P_{12}$ sebagai hasil kali elementer. Tuliskan alasan urutan terbalik.
+4. Faktorisasikan
+
+```math
+A=\begin{bmatrix}
+2&1&1\\
+6&5&2\\
+4&3&4
+\end{bmatrix}
+```
+
+sebagai $LU$ tanpa pertukaran dan verifikasi.
+
+5. Buktikan tidak ada LU satuan tanpa pertukaran untuk $\begin{bmatrix}0&4\\3&2\end{bmatrix}$, meskipun matriks invertibel. Berikan $PA=LU$ yang sesuai.
+6. Tentukan $PA=LU$ untuk matriks berikut, menggunakan pivot tak nol pertama yang tersedia:
+
+```math
+A=\begin{bmatrix}
+1&-1&2\\
+3&-3&7\\
+2&0&5
+\end{bmatrix}.
+```
+
+7. Jelaskan dan buktikan invarian pembaruan $P\leftarrow SP$, $U\leftarrow SU$, $L\leftarrow SLS$ saat pertukaran di tahap ke-$k$. Mengapa cukup menukar entri $L$ yang sudah disimpan?
+8. Gunakan faktor soal 6 untuk menyelesaikan $Ax=(3,10,7)^T$ dan $Ax=(0,1,2)^T$.
+9. Tentukan LU satuan matriks singular $\begin{bmatrix}4&8\\2&4\end{bmatrix}$. Selesaikan $Ax=(8,4)^T$ dan klasifikasikan $Ax=(8,5)^T$.
+10. Buktikan jika matriks invertibel mempunyai LU dengan $L$ satuan, faktornya unik. Jelaskan mengapa kesimpulan ini bisa gagal pada matriks singular.
+
+#### Pembahasan evaluasi
+
+1. $2y_1=6$ memberi 3. Baris kedua $-3+3y_2=3$ memberi 2. Baris terakhir $6+8-2y_3=10$ memberi $y_3=2$. Solusi $(3,2,2)^T$.
+
+2. Ambil indeks terkecil $k$ dengan $u_{kk}=0$. Tetapkan $x_k=1$ dan semua variabel setelahnya nol. Baris $k$ dan seterusnya memberi nol karena bentuk segitiga dan diagonal nol. Baris sebelum $k$ dapat diselesaikan mundur untuk membuat $Ux=0$ karena semua diagonal sebelumnya bukan nol. Solusi ini bukan nol, maka matriks tidak invertibel.
+
+3. $M^{-1}=P_{12}D_2(-1/3)T_{31}(-2)$. Urutan terbalik dibuktikan melalui hasil kali: invers faktor terakhir membatalkan faktor pertama yang ditemui pada urutan pembatalan, dan seterusnya, sehingga kedua hasil kali dengan $M$ menjadi identitas.
+
+4. Pengali tahap pertama 3 dan 2. Matriks kerja
+
+```math
+\begin{bmatrix}2&1&1\\0&2&-1\\0&1&2\end{bmatrix}.
+```
+
+Pengali tahap kedua $1/2$. Maka
+
+```math
+L=\begin{bmatrix}1&0&0\\3&1&0\\2&1/2&1\end{bmatrix},
+\qquad
+U=\begin{bmatrix}2&1&1\\0&2&-1\\0&0&5/2\end{bmatrix}.
+```
+
+Perkalian $LU$ mempunyai baris $(2,1,1)$, $(6,5,2)$, $(4,3,4)$ sesuai $A$.
+
+5. Jika $A=LU$ satuan, entri $u_{11}=0$ tetapi $l_{21}u_{11}=3$, kontradiksi. Tukar dua baris, menghasilkan $\begin{bmatrix}3&2\\0&4\end{bmatrix}$ yang diagonal tidak nol. Maka $P$ matriks pertukaran, $L=I$ dan $U=PA$. Invertibilitas $A$ berasal dari invertibilitas $P,U$.
+
+6. Tahap pertama memakai pengali 3 dan 2, memberi
+
+```math
+U^{(1)}=\begin{bmatrix}1&-1&2\\0&0&1\\0&2&1\end{bmatrix}.
+```
+
+Tukar baris 2 dan 3, dan tukar pengali lama pada kolom pertama. Maka
+
+```math
+P=\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix},\quad
+L=\begin{bmatrix}1&0&0\\2&1&0\\3&0&1\end{bmatrix},\quad
+U=\begin{bmatrix}1&-1&2\\0&2&1\\0&0&1\end{bmatrix}.
+```
+
+Perkalian $LU$ menghasilkan baris $(1,-1,2),(2,0,5),(3,-3,7)$, sama dengan $PA$.
+
+7. Kalikan invarian lama dari kiri dengan $S$. Karena $S^2=I$, diperoleh $(SP)A=(SLS)(SU)$. Kedua indeks swap berada di blok kanan bawah yang masih identitas pada $L$. Konjugasi dengan $S$ menjaga blok itu identitas dan hanya menukar baris pengali pada kolom lama. Jadi pertukaran entri yang telah tersimpan mencukupi dan struktur $L$ tetap satuan.
+
+8. Untuk $b_1=(3,10,7)^T$, $Pb_1=(3,7,10)^T$. Selesaikan $Ly_1=Pb_1$: $y_1=(3,1,1)^T$. Substitusi balik memberi $x_3=1,x_2=0,x_1=1$. Verifikasi $A(1,0,1)^T=(3,10,7)^T$.
+
+   Untuk $b_2=(0,1,2)^T$, $Pb_2=(0,2,1)^T$. Hasil substitusi maju $y_2=(0,2,1)^T$. Substitusi balik memberi $x_3=1,x_2=1/2,x_1=-3/2$. Pemeriksaan:
+
+```math
+A(-3/2,1/2,1)^T=(0,1,2)^T.
+```
+
+9. $L=\begin{bmatrix}1&0\\1/2&1\end{bmatrix}$ dan $U=\begin{bmatrix}4&8\\0&0\end{bmatrix}$. Untuk ruas kanan $(8,4)^T$, substitusi maju memberi $(8,0)^T$, maka $4x_1+8x_2=8$ dan solusi $(2-2t,t)$. Untuk $(8,5)^T$, hasil maju $(8,1)^T$, baris terakhir $0=1$; inkonsisten.
+
+10. Dari dua faktorisasi $L_1U_1=L_2U_2$, karena $A,L_i$ invertibel, kedua $U_i$ invertibel. Maka $L_2^{-1}L_1=U_2U_1^{-1}$, sehingga matriks tersebut sekaligus segitiga bawah satuan dan segitiga atas, yaitu identitas. Jadi kedua faktor sama. Untuk singular, $U_i^{-1}$ mungkin tidak ada dan langkah itu tidak sah. Misalnya $\operatorname{diag}(0,1)$ dapat ditulis $L\,\operatorname{diag}(0,1)$ dengan $L=\begin{bmatrix}1&0\\c&1\end{bmatrix}$ untuk setiap $c$.
+
+##### Remediasi
+
+- Soal 1–3 salah: ulangi pembuktian invertibilitas segitiga dan urutan pembatalan operasi.
+- Soal 4–5 salah: perhatikan pengali yang tersimpan, termasuk tandanya dan syarat pivot bukan nol.
+- Soal 6–8 salah: kerjakan ulang pertukaran terlambat, pertahankan invarian dan permutasikan ruas kanan.
+- Soal 9–10 salah: bedakan keberadaan faktorisasi dari invertibilitas faktor dan keunikan solusi.
+
+#### Kredit sumber dan batas cakupan
+
+R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, 15 Agustus 2023, Bab 2 §2.3 hlm. cetak 55–62 (PDF 61–68), termasuk seluruh rumpun latihannya. Sumber meliputi invers dari skalar/matriks hasil kali, ketiga invers elementer, segitiga bawah dan atas, penyimpanan pengali, dekomposisi LU, representasi matriks invertibel melalui matriks elementer, substitusi maju/balik, faktorisasi dengan permutasi, keserupaan dan identitas invers.
+
+Penguatan dilakukan pada beberapa batas penting. Pengantar §2.3 hlm. 55 terdengar menjanjikan LU untuk matriks persegi sembarang, sedangkan hlm. 58 membatasi prosedur pada eliminasi tanpa pertukaran; kita memberikan kontracontoh dan membuktikan syarat kasus invertibel. Pada hlm. 57, matriks elementer penambahan baris tidak selalu segitiga bawah: posisi baris tujuan menentukan orientasinya. Petunjuk permutasi hlm. 61 tidak merinci pembaruan pengali di tahap terlambat; invarian $PA=LU$ beserta konjugasi pertukaran membuktikan langkah yang benar.
+
+Latihan dan contoh di naskah ini dibuat secara orisinal. Cakupan LA03.01–LA03.06 telah dibahas. Pembahasan determinan, subruang, perubahan basis formal serta analisis stabilitas numerik lebih lanjut dikerjakan pada unit yang sesuai.
+
+### Bab 3.1 B — LDU, LDL-transpos, dan biaya eliminasi
+
+#### Mengapa memisahkan matriks?
+
+Pada bagian sebelumnya, kita mempelajari faktorisasi $A=LU$ menggunakan eliminasi. Matriks $L$ menyimpan pengali eliminasi, sedangkan $U$ menyimpan hasil berbentuk segitiga atas.
+
+Sekarang kita ingin memisahkan satu unsur tambahan: nilai pivot. Jika $A$ simetris, pemisahan ini juga menyingkap struktur bentuk kuadratik $x^TAx$. Kita kemudian akan menghitung secara matematis berapa banyak operasi aritmetika yang diperlukan oleh beberapa metode penyelesaian sistem.
+
+Prasyarat: operasi matriks, invers, eliminasi maju, substitusi maju dan mundur, faktorisasi LU (termasuk permutasi baris), dan operasi bilangan real.
+
+#### 1. Faktorisasi LDU, LDL-transpos, dan syarat pivot (LA03.07)
+
+**Faktorisasi** (*factorization*, dari Latin *factor*, pelaku atau pembuat, dari *facere*, membuat) berarti merepresentasikan suatu objek sebagai hasil kali beberapa faktor menurut aturan operasi yang sah.
+
+**Pivot** (*pivot*, dari bahasa Prancis *pivot*, poros) adalah entri yang dipilih sebagai poros eliminasi. Di sini kita menggunakan pivot pada diagonal hasil eliminasi, tanpa pertukaran baris.
+
+##### Memisahkan diagonal dari LU
+
+Asumsikan $A\in\mathbb R^{n\times n}$ dapat dieliminasi tanpa pertukaran baris, dan semua pivot diagonal tidak nol. Maka
+
+```math
+A=LU_0,
+```
+
+dengan $L$ segitiga bawah berdiagonal satu dan $U_0$ segitiga atas. Tuliskan pivot-pivot sebagai $d_i=(U_0)_{ii}$ dan bentuk matriks diagonal
+
+```math
+D=\operatorname{diag}(d_1,\ldots,d_n).
+```
+
+Karena semua $d_i\ne0$, matriks $D$ memiliki invers $\operatorname{diag}(1/d_1,\ldots,1/d_n)$.
+
+Definisikan
+
+```math
+U=D^{-1}U_0.
+```
+
+Matriks $U$ ini juga segitiga atas. Setiap baris $i$ dari $U_0$ dibagi oleh $d_i$ sehingga setiap diagonal $U$ menjadi satu. Mengalikan kembali dengan $D$ memberi $U_0=DU$. Dengan demikian,
+
+```math
+A=LDU.
+```
+
+Huruf $L,D,U$ berturut-turut berasal dari istilah Inggris *lower triangular*, *diagonal*, dan *upper triangular*. Kedua faktor segitiga $L$ dan $U$ di sini memiliki satu pada diagonal; karena itu keduanya disebut **segitiga satuan**.
+
+Perhatikan perubahan notasi. Faktor atas dari LU biasa adalah $U_0$ dan dapat memiliki diagonal selain satu. Faktor atas dari LDU adalah $U$; ia memiliki diagonal satu. Pembedaan ini mencegah kekeliruan saat menghitung.
+
+##### Contoh LDU nonsimetris
+
+Ambil matriks
+
+```math
+A=\begin{pmatrix}
+2&6&-4\\
+4&15&1\\
+-2&-3&9
+\end{pmatrix}.
+```
+
+Pivot pertama adalah 2. Untuk meniadakan entri di bawahnya, terapkan $R_2\leftarrow R_2-2R_1$ dan $R_3\leftarrow R_3+R_1$.
+
+```math
+\begin{pmatrix}
+2&6&-4\\
+0&3&9\\
+0&3&5
+\end{pmatrix}.
+```
+
+Pivot kedua ialah 3. Terakhir, $R_3\leftarrow R_3-R_2$ menghasilkan
+
+```math
+U_0=\begin{pmatrix}
+2&6&-4\\
+0&3&9\\
+0&0&-4
+\end{pmatrix}.
+```
+
+Pengali eliminasi adalah $\ell_{21}=2$, $\ell_{31}=-1$, dan $\ell_{32}=1$. Dengan demikian,
+
+```math
+L=\begin{pmatrix}1&0&0\\2&1&0\\-1&1&1\end{pmatrix},
+\qquad D=\begin{pmatrix}2&0&0\\0&3&0\\0&0&-4\end{pmatrix}.
+```
+
+Bagi setiap baris $U_0$ dengan pivot yang sesuai:
+
+```math
+U=\begin{pmatrix}1&3&-2\\0&1&3\\0&0&1\end{pmatrix}.
+```
+
+Periksa hasil dengan mengalikan $DU=U_0$, kemudian $LU_0=A$. Kita tidak menebak faktor dari tampilan awal matriks; kita menemukannya dari langkah yang dapat diperiksa.
+
+##### Mengapa faktorisasi ini tunggal?
+
+Andaikan terdapat dua faktorisasi dengan syarat yang sama,
+
+```math
+A=LDU=\widetilde L\widetilde D\widetilde U,
+```
+
+dan semua entri diagonal $D,\widetilde D$ tidak nol. Matriks segitiga satuan dapat dibalik. Invers matriks segitiga bawah tetap segitiga bawah, dan invers matriks segitiga atas tetap segitiga atas. Kita dapat membuktikan sifat ini dengan menyelesaikan setiap kolom dari persamaan $LX=I$ melalui substitusi maju, atau $UX=I$ melalui substitusi mundur.
+
+Kalikan persamaan dari kiri dengan $\widetilde L^{-1}$, dari kanan dengan $U^{-1}D^{-1}$.
+
+```math
+\widetilde L^{-1}L
+=\widetilde D\widetilde U U^{-1}D^{-1}.
+```
+
+Ruas kiri berbentuk segitiga bawah satuan. Ruas kanan berbentuk segitiga atas. Karena kedua ruas sama, semua entri di luar diagonal harus nol. Diagonal ruas kiri satu, sehingga matriks bersama itu adalah $I$.
+
+Maka $\widetilde L^{-1}L=I$, yaitu $L=\widetilde L$. Kembali ke persamaan awal dan batalkan faktor $L$. Kita memperoleh
+
+```math
+DU=\widetilde D\widetilde U.
+```
+
+Diagonal kedua ruas adalah diagonal masing-masing $D$ dan $\widetilde D$, sehingga $D=\widetilde D$. Karena $D$ memiliki invers, $U=\widetilde U$.
+
+**Ketunggalan selalu bersyarat.** Jika kita menghapus ketentuan diagonal satu pada $L,U$, skala faktor dapat dipindahkan. Jika diagonal $D$ boleh nol, argumen pencoretan tadi tidak berlaku.
+
+##### Minor utama, minor utama terdepan, dan syarat LDU
+
+Kata **minor** berasal dari Latin *minor*, lebih kecil. Minor adalah determinan suatu submatriks persegi. Submatriks berarti susunan yang diperoleh dengan mengambil sejumlah baris dan kolom dari matriks awal.
+
+**Minor utama** (*principal minor*) mengambil himpunan indeks baris dan kolom yang sama. Misalnya, dari suatu matriks $4\times4$, memilih indeks 1 dan 3 menghasilkan submatriks utama
+
+```math
+\begin{pmatrix}a_{11}&a_{13}\\a_{31}&a_{33}\end{pmatrix}.
+```
+
+**Minor utama terdepan** (*leading principal minor*) selalu mengambil kelompok awal indeks, yaitu 1 sampai $k$ untuk suatu $k$. Kita tulis $A_k=A_{\{1,\ldots,k\},\{1,\ldots,k\}}$ dan $\Delta_k=\det(A_k)$. Tetapkan $\Delta_0=1$ sebagai konvensi. Determinan baru akan dipelajari secara lengkap pada LA05; di sini kita hanya membutuhkan sifat bahwa determinan matriks segitiga sama dengan produk diagonal dan perkalian baris oleh eliminasi penambahan tidak mengubah determinan. Sifat-sifat itu dibuktikan pada bab determinan, bukan diasumsikan tanpa batas.
+
+Jika $A=LDU$ dengan pivot bukan nol, blok awal $A_k$ sama dengan $L_kD_kU_k$. Mengapa? Entri $(i,j)$ dengan $i,j\le k$ tidak membutuhkan suku di luar blok awal, karena pada perkalian $LD U$ entri $L_{i\ell}$ nol ketika $\ell\gt i$.
+
+Alternatif membaca blok awal ialah melakukan eliminasi langsung pada $A_k$: urutan pivot dan eliminasi pada bagian awal sama dengan eliminasi blok awal $A$. Maka
+
+```math
+\Delta_k=d_1d_2\cdots d_k.
+```
+
+Oleh karena itu,
+
+```math
+d_k=\frac{\Delta_k}{\Delta_{k-1}}.
+```
+
+Semua minor utama terdepan harus bukan nol. Sebaliknya, jika setiap $\Delta_k\ne0$, kita dapat membuat LDU tanpa pertukaran baris. Buktinya dengan induksi: pivot pertama adalah $d_1=\Delta_1$. Jika pivot sebelumnya bukan nol, eliminasi sampai tahap $k$ sah. Determinan blok $k$ setelah eliminasi tahap sebelumnya adalah $\Delta_{k-1}d_k=\Delta_k$. Karena keduanya bukan nol, pivot $d_k$ juga bukan nol.
+
+Jadi kondisi **seluruh** minor utama terdepan bukan nol ekuivalen dengan adanya LDU diagonal tak singular, tanpa pertukaran baris. Tidak cukup hanya memeriksa $\det(A)\ne0$.
+
+##### Apa yang terjadi jika pivot nol?
+
+Pertimbangkan
+
+```math
+A=\begin{pmatrix}0&2\\2&3\end{pmatrix}.
+```
+
+Determinannya $-4$, sehingga $A$ nonsingular. Namun pivot pertama nol. Faktorisasi $LDU$ dengan $D$ diagonal tak singular tidak mungkin: entri kiri atas hasil kali tiga faktor tersebut sama dengan $d_1$, padahal $a_{11}=0$. Jika kita hanya menginginkan LU biasa, pertukaran baris memecahkan kendala ini.
+
+Pertukarkan baris pertama dengan kedua memakai $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Lalu
+
+```math
+PA=\begin{pmatrix}2&3\\0&2\end{pmatrix}.
+```
+
+Matriks ini langsung dapat dipecah menjadi $L=I_2$, $D=\operatorname{diag}(2,2)$ dan $U=\begin{pmatrix}1&3/2\\0&1\end{pmatrix}$. Faktorisasi itu adalah $PA=LDU$, bukan $A=LDU$.
+
+Jika matriks singular, beberapa pemfaktoran mungkin masih ada tetapi tidak memenuhi semua syarat ketunggalan. Contoh $A=\operatorname{diag}(0,1)$ memiliki faktorisasi $I A I$. Dengan $D=A$, mengambil $L=\begin{pmatrix}1&0\\s&1\end{pmatrix}$ dan $U=I$ untuk sembarang $s$ juga menghasilkan $LD U=A$. Jadi faktor-faktornya tidak tunggal.
+
+##### LDL-transpos: ketika matriks simetris
+
+Jika $A^T=A$ dan LDU dengan pivot bukan nol ada, transpos faktorisasi memberikan
+
+```math
+A=A^T=(LDU)^T=U^TDL^T.
+```
+
+Faktor $U^T$ adalah segitiga bawah satuan, $D^T=D$ adalah diagonal, dan $L^T$ adalah segitiga atas satuan. Jadi ruas kanan merupakan LDU lain dari $A$ dengan syarat yang sama. Ketunggalan mengharuskan $U^T=L$, atau $U=L^T$.
+
+Hasil pentingnya:
+
+```math
+A=LDL^T.
+```
+
+Tanda $T$ berarti transpos, bukan pangkat atau invers. Tidak ada syarat semua $d_i$ positif; yang kita perlukan di sini ialah semua pivot bukan nol.
+
+Contoh:
+
+```math
+S=\begin{pmatrix}4&2&-4\\2&-2&2\\-4&2&3\end{pmatrix}.
+```
+
+Pivot pertama 4. Pengali untuk baris kedua $1/2$ dan untuk baris ketiga $-1$. Setelah kedua operasi eliminasi, hasilnya
+
+```math
+\begin{pmatrix}4&2&-4\\0&-3&4\\0&4&-1\end{pmatrix}.
+```
+
+Pivot kedua $-3$, sehingga pengali eliminasi terakhir $-4/3$. Pivot ketiga ialah
+
+```math
+-1-\left(-\frac43\right)4=\frac{13}{3}.
+```
+
+Faktor-faktornya:
+
+```math
+L=\begin{pmatrix}1&0&0\\1/2&1&0\\-1&-4/3&1\end{pmatrix},
+\quad D=\operatorname{diag}(4,-3,13/3).
+```
+
+Dengan mengalikan $LDL^T$ kita memperoleh $S$ kembali. Matriks ini simetris tetapi memiliki pivot negatif dan positif. Tidak semua matriks simetris memiliki diagonal positif, dan simetri saja tidak menjamin bahwa LDL-transpos tanpa pivot blok selalu ada.
+
+##### Bentuk kuadratik dan tanda pivot
+
+Untuk $x\in\mathbb R^n$, tetapkan $y=L^Tx$. Karena $L^T$ dapat dibalik, $y\ne0$ tepat ketika $x\ne0$.
+
+```math
+x^TAx=x^TLDL^Tx=y^TDy
+=\sum_{i=1}^{n}d_i y_i^2.
+```
+
+Dari identitas ini kita dapat membaca tanda bentuk kuadratik. Jika semua $d_i\gt 0$, bentuknya positif untuk setiap $x\ne0$. Jika semua $d_i\lt 0$, bentuknya negatif untuk setiap $x\ne0$. Jika ada pivot positif dan negatif, memilih $y=e_i$ pada posisi yang berbeda menghasilkan tanda positif dan negatif.
+
+Perhatikan bahwa kita tidak membuktikan bahwa $d_i$ adalah nilai eigen $A$. Umumnya itu salah. Kita juga belum membuktikan kriteria Sylvester umum untuk matriks definit positif dan negatif tanpa terlebih dahulu mengasumsikan faktorisasi. Bab tentang definit positif akan membahas kriteria itu dari dua arah, termasuk hubungan dengan minor utama terdepan dan kondisi semidefinit.
+
+##### Menyelesaikan sistem melalui LDU
+
+Jika $A=LDU$ dan semua pivot bukan nol, kita selesaikan $Ax=b$ dalam tiga tahap:
+
+1. Cari $z$ dari $Lz=b$ dengan substitusi maju.
+2. Cari $w$ dari $Dw=z$ melalui pembagian $w_i=z_i/d_i$.
+3. Cari $x$ dari $Ux=w$ dengan substitusi mundur.
+
+Untuk matriks simetris, langkah ketiga adalah $L^Tx=w$. Karena ketiga tahap memiliki solusi tunggal, keseluruhan sistem juga memiliki solusi tunggal.
+
+Sebagai contoh gunakan
+
+```math
+A=\begin{pmatrix}2&4\\4&5\end{pmatrix}
+=\begin{pmatrix}1&0\\2&1\end{pmatrix}
+\begin{pmatrix}2&0\\0&-3\end{pmatrix}
+\begin{pmatrix}1&2\\0&1\end{pmatrix},
+\quad b=\begin{pmatrix}10\\14\end{pmatrix}.
+```
+
+Dari $Lz=b$ diperoleh $z_1=10$ dan $z_2=14-20=-6$. Lalu $w_1=10/2=5$, $w_2=(-6)/(-3)=2$. Terakhir dari $Ux=w$ kita memperoleh $x_2=2$ dan $x_1=5-4=1$. Pemeriksaan langsung memberi $A(1,2)^T=(10,14)^T$.
+
+**Dasar pengetahuan.** Eksistensi dan ketunggalan adalah teorema dengan syarat khusus, bukan kesimpulan dari satu contoh. Tanda pivot memberi informasi tentang bentuk kuadratik melalui perubahan variabel yang dapat dibalik. Jika syarat pivot gagal, kita harus memilih metode lain atau menjelaskan keterbatasannya, bukan menyatakan semua matriks dapat difaktorkan dengan bentuk yang sama.
+
+#### 2. Biaya operasi, struktur, dan ketelitian aritmetika (LA03.08)
+
+Di bagian ini, kata **biaya** berarti jumlah operasi aritmetika dalam suatu prosedur matematika. Ini bukan waktu eksekusi pada perangkat tertentu. Perhitungan ini merupakan model: satu penjumlahan, pengurangan, perkalian, atau pembagian masing-masing dihitung sebagai satu operasi.
+
+Ukuran model ini tidak meliputi perpindahan data, memori perangkat, paralelisme, representasi bilangan atau faktor lain. Kita tidak dapat mengubah jumlah operasi menjadi detik tanpa informasi tambahan.
+
+##### Hitungan ekspansi kofaktor dan pertumbuhan faktorial
+
+Untuk determinan $n\times n$, ekspansi kofaktor pada sebuah baris menghasilkan $n$ suku, masing-masing sebuah entri dikali determinan submatriks berukuran $(n-1)\times(n-1)$ dengan tanda tertentu.
+
+**Kofaktor** (*cofactor*, dari unsur *co-* bersama dan *factor*, faktor) adalah minor yang disertai faktor tanda $(-1)^{i+j}$. Definisi formal dan alasan ekspansi akan dipelajari pada bab determinan.
+
+Pertanyaan sederhana: jika tidak ada nol yang dapat dilewati dan semua subdeterminan dihitung secara rekursif tanpa memakai kembali hasil sebelumnya, berapa perkalian yang diperlukan? Kita gunakan kasus dasar determinan $2\times2$:
+
+```math
+\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc.
+```
+
+Ini memerlukan dua perkalian, jadi $M(2)=2$. Pada ukuran $n\ge3$, terdapat $n$ subdeterminan, masing-masing memerlukan $M(n-1)$ perkalian, dan $n$ perkalian untuk menggabungkan dengan entri baris yang dipilih.
+
+```math
+M(n)=nM(n-1)+n.
+```
+
+Tanda plus atau minus diambil sebagai tanda penjumlahan/pengurangan, bukan perkalian tersendiri oleh $-1$.
+
+Mari hitung beberapa ukuran:
+
+```math
+\begin{aligned}
+M(3)&=3\cdot2+3=9,\\
+M(4)&=4\cdot9+4=40,\\
+M(5)&=5\cdot40+5=205.
+\end{aligned}
+```
+
+Rumus $n!+n$ berlaku kebetulan pada $n=3$, tetapi tidak berlaku umum: untuk $n=4$, rumus itu memberikan 28, bukan 40.
+
+**Faktorial** ialah $n!=1\cdot2\cdots n$, dengan $0!=1$. Untuk memperoleh bentuk umum, bagi rekurensi dengan $n!$.
+
+```math
+\frac{M(n)}{n!}
+=\frac{M(n-1)}{(n-1)!}
++\frac1{(n-1)!}.
+```
+
+Ulangi persamaan ini sampai mencapai $M(2)/2!=1$.
+
+```math
+M(n)=n!\left(1+\sum_{j=2}^{n-1}\frac1{j!}\right).
+```
+
+Untuk $n\ge2$, karena $j!\ge2^{j-1}$ ketika $j\ge2$, jumlah di dalam kurung berada di antara 1 dan 2. Dengan demikian,
+
+```math
+n!\le M(n)\lt 2n!.
+```
+
+Pertumbuhannya berorde faktorial. Notasi $\Theta(n!)$ berarti ada konstanta positif tetap yang membatasi rasio $M(n)/n!$ dari bawah dan atas untuk semua $n$ cukup besar. Kita tidak memerlukan asumsi mengenai kecepatan perangkat untuk membuktikan ini.
+
+Jika matriks mempunyai banyak nol, kita dapat memilih baris atau kolom dengan banyak nol dan melewati subdeterminan yang dikalikan nol. Untuk matriks segitiga misalnya, determinan cukup berupa produk diagonal: $n-1$ perkalian, jauh lebih sedikit. Jadi hitungan faktorial adalah untuk skema kofaktor naif padat tanpa reuse, bukan batas bawah setiap algoritma determinan.
+
+##### Struktur segitiga dan blok diagonal
+
+Misalkan $T$ matriks segitiga atas. Untuk memperoleh $x$ dari $Tx=b$, mulai dari baris bawah:
+
+```math
+x_n=b_n/t_{nn}.
+```
+
+Selanjutnya setiap baris memerlukan pengurangan kontribusi komponen yang sudah ditemukan. Ini disebut substitusi mundur.
+
+Jika matriks dibagi menjadi dua blok diagonal tak singular, $A=\operatorname{diag}(A_1,A_2)$, dan $b=(b_1,b_2)^T$ menurut ukuran yang cocok, persamaan $Ax=b$ setara dengan $A_1x_1=b_1$ serta $A_2x_2=b_2$. Kita tidak perlu menyelesaikan kedua blok seolah-olah semuanya saling terhubung. Jika kedua blok berukuran $n/2$, masing-masing eliminasi padat hanya melibatkan setengah ukuran; biaya utama total kira-kira seperempat biaya eliminasi ukuran penuh, karena pertumbuhan pangkat tiga.
+
+Untuk matriks diagonal, sistem bahkan cukup dengan $n$ pembagian, asalkan semua entri diagonal bukan nol.
+
+##### Menghitung biaya eliminasi maju matriks padat
+
+Kita gunakan eliminasi standar tanpa skala baris tambahan, tanpa pertukaran untuk hitungan dasar, dan hanya melakukan pembaruan pada bagian aktif. Pada tahap $k$ dengan pivot bukan nol, tulis $r=n-k$. Ada $r$ baris di bawah pivot.
+
+Pertama kita menghitung pengali eliminasi $\ell_{ik}=a_{ik}/a_{kk}$ untuk $i=k+1,\ldots,n$. Ini memerlukan $r$ pembagian.
+
+Kemudian, bagi setiap baris tersebut, kita memperbarui $r$ entri pada kolom di kanan pivot:
+
+```math
+a_{ij}\leftarrow a_{ij}-\ell_{ik}a_{kj},
+\qquad i,j=k+1,\ldots,n.
+```
+
+Setiap pembaruan memakai satu perkalian dan satu pengurangan. Ada $r^2$ pembaruan, sehingga tahap ini memakai $2r^2$ operasi. Entri pada kolom pivot yang dieliminasi ditetapkan nol berdasarkan bentuk langkah, tidak dihitung kembali.
+
+Jumlah operasi untuk faktor LU:
+
+```math
+F(n)=\sum_{r=1}^{n-1}(r+2r^2).
+```
+
+Gunakan rumus jumlah bilangan dan kuadrat bilangan:
+
+```math
+F(n)=\frac{n(n-1)(4n+1)}6.
+```
+
+Jika dikembangkan,
+
+```math
+F(n)=\frac23n^3-\frac12n^2-\frac16n.
+```
+
+Bagian berpangkat tertinggi adalah $(2/3)n^3$. Karena itu biaya faktor ini $\Theta(n^3)$ pada model yang telah ditetapkan. Permutasi pivot dapat menambah pencarian dan pertukaran; hitungan aritmetika utama tetap kubik pada eliminasi padat standar. Jika banyak entri sudah nol, atau matriks memiliki struktur pita, jumlah pembaruan yang diperlukan dapat lebih kecil.
+
+Contoh: $n=3$ memberi tahap $r=2$ dengan $2+8=10$ operasi, kemudian tahap $r=1$ dengan $1+2=3$ operasi. Total faktor adalah 13. Angka ini dapat diverifikasi langsung dari rumus.
+
+##### Biaya substitusi dan banyak ruas kanan
+
+Setelah faktor diperoleh, jika $Ly=b$ dengan $L$ segitiga bawah satuan, komponen $y_i$ adalah
+
+```math
+y_i=b_i-\sum_{j=1}^{i-1}\ell_{ij}y_j.
+```
+
+Untuk tiap $i$, kita lakukan $i-1$ perkalian dan $i-1$ pengurangan dari nilai awal $b_i$. Tidak diperlukan pembagian karena diagonal $L$ satu. Totalnya
+
+```math
+S_L(n)=2\sum_{i=1}^{n}(i-1)=n(n-1).
+```
+
+Jika $U_0x=y$ dengan pivot bukan nol, tiap baris substitusi mundur membutuhkan perkalian dan pengurangan untuk komponen yang telah diketahui serta satu pembagian. Totalnya
+
+```math
+S_U(n)=n(n-1)+n=n^2.
+```
+
+Jadi satu ruas kanan, setelah LU tersedia, memerlukan $2n^2-n$ operasi. Untuk $r$ ruas kanan berbeda dengan matriks koefisien yang sama,
+
+```math
+T(n,r)=F(n)+r(2n^2-n).
+```
+
+Sebaliknya, jika kita menghitung faktor dan substitusi dari awal untuk setiap ruas kanan, model biaya adalah $r[F(n)+2n^2-n]$. Selisihnya $(r-1)F(n)$.
+
+Misalnya, $n=10$. Faktor memerlukan $F(10)=615$ operasi, dan setiap ruas kanan $2(100)-10=190$. Untuk lima ruas kanan, penggunaan kembali faktor membutuhkan $615+5(190)=1565$ operasi. Mengulang faktorisasi lima kali memerlukan $5(615+190)=4025$.
+
+Kedua metode memberikan solusi matematis yang sama jika semua operasi eksak dan faktorisasi sah. Perbedaan utamanya berada pada cara menyusun pekerjaan, bukan pada persamaan yang diselesaikan.
+
+Untuk bentuk LDU, substitusi pada kedua faktor segitiga satuan masing-masing memerlukan $n(n-1)$ operasi, ditambah $n$ pembagian untuk $D$. Biaya penyelesaian tetap $2n^2-n$, dengan tambahan biaya penormalan $U_0$ menjadi $U$ bila faktor LDU dibutuhkan secara eksplisit.
+
+##### Apakah lebih baik mencari invers dahulu?
+
+Untuk memperoleh invers $A^{-1}$ dari LU, kita dapat menyelesaikan $n$ sistem $Ax=e_j$ dengan vektor koordinat sebagai ruas kanan. Ini memberi setiap kolom invers.
+
+Model biaya faktorisasi dan semua substitusi adalah $F(n)+n(2n^2-n)$, sebelum mengalikan invers tersebut dengan $b$. Produk matriks padat dengan vektor juga memerlukan kira-kira $2n^2-n$ operasi (hitung $n$ perkalian dan $n-1$ penjumlahan pada tiap baris).
+
+Jika tujuannya hanya mencari satu atau beberapa solusi $Ax=b$, substitusi faktor menghindari pembentukan seluruh invers. Ia juga mempertahankan faktor dengan struktur segitiga, dan menghindari pembulatan tambahan yang dapat muncul ketika invers dibentuk lalu dikalikan dengan $b$. Invers tetap merupakan konsep matematika yang sah dan berguna ketika objek invers memang dibutuhkan. Kita tidak menyimpulkan bahwa representasi tertentu selalu optimal untuk semua kebutuhan.
+
+##### Pembulatan dan pemilihan pivot
+
+**Galat pembulatan** (*roundoff error*) ialah perbedaan antara nilai eksak dan nilai yang dipertahankan pada representasi dengan ketelitian terbatas. **Sensitivitas** menggambarkan seberapa banyak hasil dapat berubah akibat perubahan kecil pada data masukan. Keduanya berkaitan tetapi tidak identik.
+
+Pertimbangkan sistem
+
+```math
+\begin{cases}
+0.001x+y=1.001,\\
+x+y=2.
+\end{cases}
+```
+
+Solusi eksaknya $x=1$, $y=1$. Pivot pertama bukan nol, sehingga eliminasi tanpa pertukaran baris sah dalam aritmetika eksak.
+
+Sekarang lakukan eksperimen matematis di atas kertas: setiap hasil operasi dibulatkan ke tiga angka signifikan terdekat, dan data awal juga dipertahankan dalam ketelitian tersebut. Ruas kanan pertama menjadi $1.00$, sehingga data yang benar-benar digunakan adalah $0.001x+y=1$ dan $x+y=2$.
+
+Tanpa pertukaran, pengali baris kedua adalah $1/0.001=1000$. Hasil pengurangan koefisien $y$ menjadi $1-1000=-999$. Ruas kanan menjadi $2-1000=-998$. Maka
+
+```math
+\widehat y=\operatorname{round}_3(998/999)=0.999.
+```
+
+Substitusi mundur pada baris pertama memberi
+
+```math
+\widehat x=\frac{1.00-0.999}{0.001}=1.00.
+```
+
+Perhitungan ini kebetulan masih baik. Agar memahami risiko pembatalan, ubah pivot menjadi $0.0001$ dan ruas kanan pertama menjadi $1.0001$ (solusi eksak tetap $(1,1)^T$). Data yang dibulatkan memiliki ruas kanan pertama $1.00$.
+
+Pengali sekarang adalah $10000$; koefisien hasil $1-10000=-9999$ dan ruas kanan $2-10000=-9998$. Keduanya dibulatkan menjadi $-10000$. Akibatnya substitusi mundur memberikan $\widehat y=1.00$ dan
+
+```math
+\widehat x=\frac{1.00-1.00}{0.0001}=0.
+```
+
+Galat besar pada $x$ muncul dari kehilangan digit saat dua bilangan yang hampir sama dikurangkan, lalu hasil kecil dibagi dengan pivot kecil.
+
+Jika kita menukar baris sebelum eliminasi, pivot awal adalah 1. Baris kedua yang baru mempunyai pengali $0.0001$, bukan $10000$. Hasil koefisien $y$ adalah $1-0.0001=0.9999$, dibulatkan ke $1.00$. Ruas kanan adalah $1.00-0.0002=0.9998$, juga dibulatkan ke $1.00$. Kini $\widehat y=1.00$, kemudian $\widehat x=2.00-1.00=1.00$.
+
+Kemampuan memilih pivot tidak memerlukan mengetahui solusi sebelumnya. Pada **pivoting parsial**, untuk setiap kolom aktif kita memilih entri terbesar dalam nilai mutlak di antara baris aktif, lalu menempatkannya pada posisi pivot dengan pertukaran baris. Jika pivotnya bukan nol, pengali eliminasi memiliki magnitudo paling besar satu, sebab pembilangnya tidak lebih besar dari pivot terpilih.
+
+Ini mengurangi risiko pengali besar. Namun pivoting parsial bukan jaminan bahwa semua sistem akan akurat: pertumbuhan entri selama eliminasi dan sensitivitas data masih dapat mempengaruhi hasil. Eksperimen di atas adalah contoh khusus dengan model pembulatan eksplisit, bukan hasil pengukuran perangkat nyata.
+
+##### Mengapa residual kecil belum membuktikan galat kecil?
+
+Misalkan $x$ adalah solusi eksak, dan $\widehat x$ adalah hasil pendekatan. **Residual** (*residual*, dari Latin *residuus*, yang tersisa) didefinisikan
+
+```math
+r=b-A\widehat x.
+```
+
+Galat solusi $e=x-\widehat x$ memenuhi persamaan
+
+```math
+Ae=r.
+```
+
+Jika $A$ invertibel, maka $e=A^{-1}r$. Jadi residual kecil tidak selalu berarti galat kecil; matriks invers dapat memperbesar residual.
+
+Contoh dengan $\delta=0.001$:
+
+```math
+A=\operatorname{diag}(1,\delta),\qquad b=\begin{pmatrix}1\\\delta\end{pmatrix}.
+```
+
+Solusi eksaknya $(1,1)^T$. Jika pendekatannya $(1,0)^T$, maka
+
+```math
+r=\begin{pmatrix}0\\0.001\end{pmatrix},
+\qquad
+e=\begin{pmatrix}0\\1\end{pmatrix}.
+```
+
+Kecilnya residual komponen kedua tidak menjamin kecilnya galat komponen kedua. Contoh ini menunjukkan sensitivitas yang terkait dengan arah tertentu, tidak membuktikan bahwa setiap solusi matriks diagonal kecil itu buruk. Teori norma operator dan bilangan kondisi akan memperhalus gagasan ini.
+
+**Dasar pengetahuan.** Hitungan operasi diperoleh secara eksak dari skema yang didefinisikan; laju asimtotik adalah pernyataan tentang pertumbuhan matematis, bukan ukuran durasi. Akurasi numerik bergantung pada data, algoritma, dan model pembulatan. Kebenaran identitas aljabar tidak boleh disamakan dengan klaim bahwa semua evaluasinya dalam ketelitian terbatas selalu stabil.
+
+#### 3. Latihan bertingkat
+
+##### LDU dan struktur
+
+1. Untuk $U_0=\begin{pmatrix}3&9\\0&-2\end{pmatrix}$, pisahkan menjadi $DU$ dengan $U$ segitiga atas satuan.
+2. Untuk $U_0=\begin{pmatrix}2&-4&6\\0&5&10\\0&0&-3\end{pmatrix}$, cari $D$ dan $U$.
+3. Temukan LDU dari $A=\begin{pmatrix}4&8\\2&7\end{pmatrix}$ tanpa pertukaran baris.
+4. Temukan LDU dari $A=\begin{pmatrix}3&6\\-3&1\end{pmatrix}$.
+5. Temukan LDU dari $A=\begin{pmatrix}2&4&-2\\6&13&-2\\0&2&5\end{pmatrix}$.
+6. Untuk $A=\begin{pmatrix}0&5\\1&2\end{pmatrix}$, buktikan tidak ada LDU dengan $D$ tak singular tanpa permutasi. Faktorkan $PA$ setelah menukar baris.
+7. Hitung tiga minor utama terdepan dari $\begin{pmatrix}2&1&0\\0&3&4\\0&0&5\end{pmatrix}$ dan pivot memakai rasio minor.
+8. Berikan contoh matriks nonsingular yang salah satu minor utama terdepannya nol.
+9. Untuk $A=\operatorname{diag}(0,2)$, berikan dua faktorisasi LDU berbeda dengan $D=A$.
+10. Buktikan matriks segitiga atas satuan invertibel tanpa memakai determinan.
+11. Buktikan invers matriks segitiga bawah satuan tetap segitiga bawah satuan lewat substitusi maju.
+12. Buktikan bahwa jika $LDU=\widetilde L\widetilde D\widetilde U$ dengan syarat ketunggalan bab ini, maka $L=\widetilde L$.
+13. Tentukan LDL-transpos dari $A=\begin{pmatrix}3&6\\6&15\end{pmatrix}$.
+14. Tentukan LDL-transpos dari $A=\begin{pmatrix}-2&4\\4&-5\end{pmatrix}$.
+15. Tentukan LDL-transpos dari $A=\begin{pmatrix}2&2&-2\\2&5&1\\-2&1&9\end{pmatrix}$.
+16. Untuk $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ dan $D=\operatorname{diag}(3,-4)$, bentuk $LDL^T$ dan tunjukkan bahwa terdapat vektor yang memberi tanda positif dan negatif pada bentuk kuadratiknya.
+17. Apakah $D$ dalam LDL-transpos wajib memiliki semua diagonal positif? Berikan noncontoh.
+18. Apakah matriks $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ simetris? Apakah mempunyai LDL-transpos dengan $D$ diagonal tak singular? Jelaskan.
+19. Dari LDU pada nomor 3, selesaikan $Ax=(12,9)^T$.
+20. Dari LDL-transpos pada nomor 13, selesaikan $Ax=(15,36)^T$.
+
+##### Biaya dan akurasi
+
+21. Dengan $M(2)=2$ dan $M(n)=nM(n-1)+n$, hitung $M(6)$.
+22. Hitung $M(3),M(4)$ dan bandingkan dengan $n!+n$ pada dua ukuran tersebut.
+23. Buktikan $M(n)\ge n!$ melalui induksi.
+24. Berapa perkalian untuk menghitung determinan matriks diagonal ukuran 12 memakai produk diagonal?
+25. Pada eliminasi matriks $5\times5$, hitung biaya tahap pertama dan kedua menurut model pembaruan aktif.
+26. Hitung $F(4)$ memakai penjumlahan tahap eliminasi.
+27. Hitung jumlah operasi substitusi maju dan mundur satu ruas kanan untuk $n=4$ menurut model bab ini.
+28. Untuk $n=4$, dengan enam ruas kanan berbeda, bandingkan penggunaan kembali faktor LU dengan menghitung faktor baru bagi tiap ruas kanan.
+29. Matriks blok diagonal memiliki blok tak singular ukuran 2 dan 3. Bandingkan biaya faktor blok terpisah dengan faktor matriks padat ukuran 5.
+30. Untuk $A=\operatorname{diag}(3,5,8)$ dan $b=(9,10,24)^T$, selesaikan sistem; berapa pembagian?
+31. Jelaskan mengapa memilih pivot terbesar dalam nilai mutlak membuat setiap pengali pada kolom aktif mempunyai magnitudo paling besar satu.
+32. Pada model pembulatan tiga angka signifikan, bulatkan 9999, 9998, 0.9999, dan 0.9998.
+33. Untuk sistem $0.0001x+y=1.0001,\ x+y=2$, ulangi eliminasi dalam model tiga angka signifikan dengan pertukaran baris di awal. Temukan pendekatan solusi.
+34. Jika $A=\operatorname{diag}(2,0.01)$, $b=(2,0.01)^T$, dan $\widehat x=(1,0)^T$, tentukan residual dan galat solusi.
+35. Buktikan bahwa untuk matriks invertibel, jika residual tepat nol, maka pendekatan adalah solusi tepat.
+36. Apakah banyak operasi selalu menentukan waktu riil dan akurasi suatu metode? Jelaskan dengan memisahkan dua persoalan tersebut.
+
+#### 4. Pembahasan latihan
+
+1. $D=\operatorname{diag}(3,-2)$, dan $U=\begin{pmatrix}1&3\\0&1\end{pmatrix}$. Kalikan diagonal dari kiri untuk memeriksa.
+2. $D=\operatorname{diag}(2,5,-3)$; $U=\begin{pmatrix}1&-2&3\\0&1&2\\0&0&1\end{pmatrix}$.
+3. Pengali $1/2$ meniadakan entri bawah; pivot kedua $7-(1/2)8=3$. Maka $L=\begin{pmatrix}1&0\\1/2&1\end{pmatrix}$, $D=\operatorname{diag}(4,3)$, $U=\begin{pmatrix}1&2\\0&1\end{pmatrix}$.
+4. Pengali $-1$, pivot kedua 7. Jadi $L=\begin{pmatrix}1&0\\-1&1\end{pmatrix}$, $D=\operatorname{diag}(3,7)$, $U=\begin{pmatrix}1&2\\0&1\end{pmatrix}$.
+5. Pengali pertama $\ell_{21}=3$, $\ell_{31}=0$. Baris kedua baru $(0,1,4)$, lalu $\ell_{32}=2$ dan pivot ketiga $5-8=-3$. Jadi
+```math
+L=\begin{pmatrix}1&0&0\\3&1&0\\0&2&1\end{pmatrix},\quad
+   D=\operatorname{diag}(2,1,-3),\quad
+   U=\begin{pmatrix}1&2&-1\\0&1&4\\0&0&1\end{pmatrix}.
+```
+6. Entri $(1,1)$ dari LDU adalah $d_1=a_{11}=0$; bertentangan dengan syarat $D$ tak singular. Setelah menukar baris, $PA=\begin{pmatrix}1&2\\0&5\end{pmatrix}$, sehingga $L=I_2$, $D=\operatorname{diag}(1,5)$ dan $U=\begin{pmatrix}1&2\\0&1\end{pmatrix}$.
+7. Karena segitiga, $\Delta_1=2,\Delta_2=6,\Delta_3=30$. Rasio berurutan memberi pivot $2,3,5$.
+8. Matriks $\begin{pmatrix}0&2\\3&1\end{pmatrix}$ memiliki determinan $-6\ne0$ tetapi $\Delta_1=0$.
+9. Ambil $L_1=I_2$, $L_2=\begin{pmatrix}1&0\\1&1\end{pmatrix}$, dan $U_1=U_2=I_2$. Keduanya memenuhi $L_iDU_i=A$. Faktor $L_1,L_2$ berbeda.
+10. Pada substitusi mundur, diagonal satu memastikan setiap komponen dapat ditentukan secara tunggal untuk setiap ruas kanan. Maka kolom-kolom invers dapat dibentuk dengan ruas kanan $e_j$.
+11. Untuk mencari kolom $j$ dari $L^{-1}$, selesaikan $Lx=e_j$. Substitusi maju memberi nol di posisi $i\lt j$ secara induksi, lalu $x_j=1$. Entri setelahnya boleh sembarang sesuai hasil substitusi. Jadi invers segitiga bawah satuan.
+12. Kalikan dari kiri dengan $\widetilde L^{-1}$ dan dari kanan dengan $U^{-1}D^{-1}$. Matriks $\widetilde L^{-1}L$ segitiga bawah satuan, sama dengan suatu matriks segitiga atas. Maka matriks itu identitas, sehingga $L=\widetilde L$.
+13. Pengali 2, pivot kedua 3. $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$ dan $D=\operatorname{diag}(3,3)$.
+14. Pengali $-2$, pivot kedua $-5-(-2)4=3$. $L=\begin{pmatrix}1&0\\-2&1\end{pmatrix}$, $D=\operatorname{diag}(-2,3)$.
+15. Setelah pivot pertama 2, pengali baris kedua 1 dan baris ketiga $-1$. Bagian aktif menjadi $\begin{pmatrix}3&3\\3&7\end{pmatrix}$; pengali terakhir 1, pivot ketiga 4. Maka $L=\begin{pmatrix}1&0&0\\1&1&0\\-1&1&1\end{pmatrix}$, $D=\operatorname{diag}(2,3,4)$.
+16. $LDL^T=\begin{pmatrix}3&6\\6&8\end{pmatrix}$. Dengan $x=(1,0)^T$, $L^Tx=(1,0)^T$ dan bentuknya 3. Dengan $x=(-2,1)^T$, $L^Tx=(0,1)^T$ dan bentuknya $-4$.
+17. Tidak. Contoh $A=\operatorname{diag}(1,-2)$, $L=I_2$, $D=A$. Kedua pivot bukan nol dan salah satunya negatif.
+18. Simetris, karena transposnya sama. Tidak ada LDL-transpos dengan $D$ tak singular tanpa permutasi karena $a_{11}=0$ memaksa $d_1=0$.
+19. $Lz=b$ memberi $z=(12,3)^T$. $Dw=z$ memberi $w=(3,1)^T$. Terakhir $Ux=w$ menghasilkan $x=(1,1)^T$.
+20. $Lz=b$ memberi $z=(15,6)^T$. $Dw=z$ memberi $w=(5,2)^T$. $L^Tx=w$ menghasilkan $x=(1,2)^T$.
+21. $M(5)=205$, jadi $M(6)=6\cdot205+6=1236$.
+22. $M(3)=9=3!+3$, namun $M(4)=40\ne4!+4=28$.
+23. Dasar $M(2)=2!$. Jika $M(n-1)\ge(n-1)!$, rekurensi memberi $M(n)=nM(n-1)+n\ge n!+n\gt n!$. Maka induksi selesai.
+24. Sebelas perkalian, karena ada dua belas faktor diagonal.
+25. Tahap pertama $r=4$, biaya $4+2(16)=36$. Tahap kedua $r=3$, biaya $3+2(9)=21$.
+26. $F(4)=(3+18)+(2+8)+(1+2)=34$.
+27. Substitusi maju $4(3)=12$ operasi; mundur $4^2=16$. Total 28.
+28. Gunakan ulang: $34+6(28)=202$. Hitung ulang: $6(34+28)=372$. Selisih 170.
+29. $F(2)=3$ dan $F(3)=13$, total faktor blok 16. Faktor padat $F(5)=70$. Struktur nol diketahui memungkinkan penghematan, tanpa mengubah solusi.
+30. $x=(3,2,3)^T$. Tiga pembagian karena sistem sudah diagonal.
+31. Jika pivot $p$ memiliki nilai mutlak terbesar pada kolom aktif, maka $\lvert a_{ik}\rvert\le\lvert p\rvert$. Untuk $p\ne0$, $\lvert a_{ik}/p\rvert\le1$.
+32. Berturut-turut $10000$, $10000$, $1.00$, $1.00$ dalam representasi tiga angka signifikan ($1.00\times10^4$ untuk dua yang pertama).
+33. Setelah pertukaran, gunakan pivot 1. Pengali $0.0001$, koefisien dan ruas kanan hasil eliminasi dibulatkan menjadi 1.00. Maka $\widehat y=1.00$ dan baris pertama memberi $\widehat x=1.00$.
+34. Solusi eksak $(1,1)^T$. Residual $(0,0.01)^T$, galat solusi $(0,1)^T$. Hubungan $Ae=r$ benar.
+35. Residual nol berarti $A\widehat x=b$. Karena $A$ invertibel, sistem memiliki solusi tunggal; kalikan dengan $A^{-1}$ untuk memperoleh $\widehat x=x$.
+36. Tidak. Waktu riil memerlukan model perangkat dan implementasi. Akurasi memerlukan model pembulatan serta sensitivitas data. Banyak operasi saja tidak menentukan salah satunya.
+
+#### 5. Evaluasi mandiri
+
+E1. Untuk $A=\begin{pmatrix}2&6\\4&9\end{pmatrix}$, temukan LDU dan periksa dengan perkalian.
+
+E2. Tunjukkan mengapa LDU dengan semua pivot bukan nol tidak mungkin ketika suatu minor utama terdepan nol, walaupun determinan keseluruhan bukan nol.
+
+E3. Buktikan ketunggalan $D,U$ jika dua LDU telah mempunyai faktor $L$ yang sama.
+
+E4. Untuk $A=\begin{pmatrix}5&10\\10&17\end{pmatrix}$, hitung LDL-transpos dan tentukan apakah $x^TAx$ dapat memiliki tanda positif dan negatif.
+
+E5. Temukan LDL-transpos dari $A=\begin{pmatrix}1&2&-1\\2&7&1\\-1&1&7\end{pmatrix}$, lalu cari $x$ dari $Ax=(4,17,8)^T$.
+
+E6. Dengan rekurensi biaya ekspansi kofaktor, hitung $M(7)$ dan jelaskan mengapa matriks diagonal menyalahi anggapan kasus padat.
+
+E7. Hitung $F(6)$ dan total biaya menyelesaikan dua belas ruas kanan jika LU hanya dihitung sekali.
+
+E8. Untuk sistem diagonal tak singular berukuran $n$, berikan biaya penyelesaian satu ruas kanan dan bandingkan dengan substitusi segitiga padat.
+
+E9. Buktikan secara aljabar identitas $e=A^{-1}r$ untuk sistem nonsingular. Berikan suatu matriks diagonal dan residual kecil tetapi galat solusi besar.
+
+E10. Dalam aritmetika eksak, jelaskan mengapa pertukaran baris tidak mengubah solusi jika ruas kanan turut dipertukarkan. Mengapa hal ini dapat memperbaiki hasil numerik dalam aritmetika terbatas?
+
+#### 6. Pembahasan evaluasi
+
+E1. Pengali baris kedua 2; pivot kedua $9-2(6)=-3$. Maka
+
+```math
+L=\begin{pmatrix}1&0\\2&1\end{pmatrix},\quad
+D=\operatorname{diag}(2,-3),\quad
+U=\begin{pmatrix}1&3\\0&1\end{pmatrix}.
+```
+
+$DU=\begin{pmatrix}2&6\\0&-3\end{pmatrix}$ dan produk dengan $L$ memberi kembali $A$.
+
+E2. Dalam LDU yang tidak mengalami pertukaran, $\Delta_k=d_1\cdots d_k$. Semua $d_i\ne0$ akan memaksa semua $\Delta_k\ne0$. Kontradiksi jika satu minor awal nol. Contohnya $\begin{pmatrix}0&1\\2&1\end{pmatrix}$ memiliki determinan $-2$ tetapi $\Delta_1=0$.
+
+E3. Batalkan $L$ memakai inversnya, sehingga $DU=\widetilde D\widetilde U$. Karena kedua $U$ mempunyai diagonal satu, pembacaan diagonal menghasilkan $D=\widetilde D$. Kalikan dengan invers $D$ dari kiri untuk memperoleh $U=\widetilde U$.
+
+E4. Pengali 2 dan pivot kedua $17-2(10)=-3$. Jadi $L=\begin{pmatrix}1&0\\2&1\end{pmatrix}$, $D=\operatorname{diag}(5,-3)$. Karena $L^T$ invertibel, pilih $x=(1,0)^T$ sehingga $y=L^Tx=(1,0)^T$, menghasilkan 5. Pilih $x=(-2,1)^T$ sehingga $y=(0,1)^T$, menghasilkan $-3$. Kedua tanda mungkin.
+
+E5. Setelah eliminasi dengan pengali 2 dan $-1$, bagian aktif adalah $\begin{pmatrix}3&3\\3&6\end{pmatrix}$; pengali terakhir 1, pivot ketiga 3.
+
+```math
+L=\begin{pmatrix}1&0&0\\2&1&0\\-1&1&1\end{pmatrix},
+\qquad D=\operatorname{diag}(1,3,3).
+```
+
+$Lz=b$ memberi $z_1=4$, $z_2=17-8=9$, $z_3=8+4-9=3$. $Dw=z$ memberi $w=(4,3,1)^T$. $L^Tx=w$ menghasilkan $x_3=1$, $x_2=3-1=2$, $x_1=4-2(2)+1=1$. Jadi $x=(1,2,1)^T$, dan $Ax=b$.
+
+E6. $M(6)=1236$, maka $M(7)=7(1236)+7=8659$. Matriks diagonal memiliki nol yang memungkinkan kita melewati semua suku kofaktor kecuali satu setiap tahap. Determinannya cukup dihitung dengan $n-1$ perkalian.
+
+E7. $F(6)=6(5)(25)/6=125$. Satu ruas kanan membutuhkan $2(36)-6=66$ operasi. Dua belas ruas kanan dengan satu LU memerlukan $125+12(66)=917$ operasi.
+
+E8. Sistem diagonal hanya membutuhkan $n$ pembagian. Sistem segitiga atas padat tak singular membutuhkan $n^2$ operasi menurut model substitusi mundur. Sistem segitiga bawah satuan membutuhkan $n(n-1)$ operasi. Struktur nol mengurangi pekerjaan yang diperlukan.
+
+E9. Dari $Ax=b$ dan $r=b-A\widehat x$, diperoleh $A(x-\widehat x)=r$, sehingga $e=A^{-1}r$. Misalnya, untuk $A=\operatorname{diag}(1,10^{-5})$, $b=(1,10^{-5})^T$, $\widehat x=(1,0)^T$, residual $(0,10^{-5})^T$ dan galat $(0,1)^T$.
+
+E10. Permutasi baris $P$ invertibel, sehingga $Ax=b$ ekuivalen dengan $PAx=Pb$ melalui perkalian oleh $P$ dan $P^{-1}$. Dalam perhitungan terbatas, pemilihan pivot lebih besar dapat membatasi magnitudo pengali dan mengurangi kehilangan angka signifikan. Itu tidak menjamin galat nol atau mengatasi semua masalah sensitivitas.
+
+#### 7. Gerbang penguasaan dan sumber
+
+Sebelum melanjutkan, Anda harus dapat:
+
+- Menyatakan syarat keberadaan dan ketunggalan LDU serta membedakan kondisi nonsingular dari kondisi semua minor utama terdepan bukan nol.
+- Membuktikan LDL-transpos untuk matriks simetris yang memenuhi syarat LDU.
+- Menurunkan biaya faktorial kofaktor naif dan biaya kubik eliminasi padat dengan model yang eksplisit.
+- Membandingkan penggunaan kembali faktor LU, substitusi, dan pembentukan invers tanpa menyamakan hitungan aritmetika dengan waktu riil.
+- Membedakan galat solusi dari residual, serta memahami mekanisme pivot kecil dan pembulatan.
+
+**Kredit sumber.** Philip Korman, *Lectures on Linear Algebra and Its Applications*, manuskrip pengguna 15 Agustus 2023 (R5a), §2.3 hlm. cetak 55–62 mendukung LU, operasi elementer, faktorisasi dengan permutasi, substitusi dan penggunaan ulang faktor; §3.1 hlm. 77–82 mendukung definisi minor/kofaktor, determinan segitiga dan perbandingan biaya ekspansi. Rekurensi perkalian kofaktor pada hlm. 79 perlu dikoreksi: dengan kasus dasar dua perkalian, $M(n)=nM(n-1)+n$, bukan $n!+n$ untuk semua ukuran. Bukti dan hitungan biaya di bagian ini disusun ulang secara independen.
+
+Philip Korman, manuskrip lengkap 20 Agustus 2023 (R5b), §7.1 hlm. cetak 254–263, [naskah pada situs penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), mendukung LDU, LDL-transpos, minor awal, dan keluarga latihan 8–9. Naskah R5a berhenti di hlm. 191, sehingga halaman tersebut merupakan sumber tambahan resmi yang berbeda, bukan halaman dari berkas pengguna. Istilah minor utama terdepan dibuat eksplisit untuk membedakan dari minor utama sembarang. Kriteria Sylvester lengkap dijadwalkan pada bab definit positif; Hessian dan aplikasinya menunggu prasyarat kalkulus multivariabel. Analisis pembulatan, residual, dan latihan merupakan pengembangan orisinal; tidak ada klaim pengukuran waktu perangkat.
+
+### Bab LA 3.1 C — Evaluasi faktorisasi LU, pivoting dan struktur eliminasi
+
+Kita telah mengubah eliminasi dari prosedur yang dijalankan ulang menjadi representasi matriks yang menyimpan informasi proses tersebut. Evaluasi ini menuntut kita memahami syarat faktorisasi, membuktikan produk, dan menjelaskan mengapa pivoting serta urutan matriks penting.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama bernilai empat poin masing-masing, total 96. Empat tantangan opsional tidak diperhitungkan dalam nilai utama.
+
+Jika menggunakan LU, periksa apakah pivot yang dipakai tidak nol. Bila ada tukar baris, tulis P dan pastikan hasil memenuhi PA=LU, bukan A=LU kecuali memang tidak ada pertukaran. Dalam faktor L, simpan multiplier eliminasi dengan urutan yang benar.
+
+#### 2. Soal utama
+
+##### A — Segitiga, matriks elementer dan LU
+
+1. Selesaikan sistem lower triangular
+
+```math
+\begin{bmatrix}2&0&0\\1&3&0\\-1&2&4\end{bmatrix}
+y=\begin{bmatrix}4\\5\\2\end{bmatrix}
+```
+
+dengan substitusi maju.
+
+2. Selesaikan sistem upper triangular
+
+```math
+\begin{bmatrix}2&1&-1\\0&3&2\\0&0&4\end{bmatrix}
+x=\begin{bmatrix}1\\7\\8\end{bmatrix}
+```
+
+dengan substitusi balik.
+
+3. Berikan contoh sistem segitiga dengan suatu diagonal nol yang tidak konsisten dan contoh yang mempunyai solusi tak hingga.
+4. Tuliskan matriks elementer yang mengurangkan 3 kali baris pertama dari baris kedua untuk matriks dua baris. Tentukan inversnya.
+5. Untuk $A=\begin{bmatrix}2&1\\6&4\end{bmatrix}$, peroleh A=LU dengan L unit lower dan U upper.
+6. Gunakan LU soal 5 untuk menyelesaikan Ax=(5,16)^T dan memeriksa hasil.
+
+##### B — Faktorisasi dan pivoting
+
+7. Faktorkan tanpa pertukaran baris
+
+```math
+A=\begin{bmatrix}
+2&1&1\\
+4&-6&0\\
+-2&7&2
+\end{bmatrix}
+```
+
+sebagai LU. Catat semua multiplier.
+
+8. Gunakan faktor soal 7 untuk menyelesaikan $Ax=(3,-8,10)^T$.
+9. Tunjukkan matriks $A=\begin{bmatrix}0&1\\1&1\end{bmatrix}$ tidak mempunyai faktorisasi LU dengan L unit lower, tetapi mempunyai PA=LU dengan P menukar baris.
+10. Untuk matriks
+
+```math
+A=\begin{bmatrix}1&2&0\\2&4&1\\3&7&1\end{bmatrix},
+```
+
+lakukan eliminasi yang membutuhkan pertukaran kedua dan ketiga setelah pivot pertama. Temukan P,L,U.
+
+11. Dalam soal 10, jelaskan mengapa multiplier yang disimpan pada kolom pertama L harus ikut ditukar saat baris 2 dan 3 ditukar. Periksa produk salah bila multiplier tidak dipindahkan.
+12. Berikan contoh matriks singular yang memiliki A=LU, dan jelaskan mengapa adanya faktorisasi tidak menjamin sistem Ax=b selalu memiliki solusi unik.
+
+##### C — LDU, LDLᵀ dan syarat struktur
+
+13. Untuk U pada faktorisasi soal 5, pecah menjadi DU₀ dengan D diagonal taknol dan U₀ unit upper. Tuliskan faktor LDU₀.
+14. Buktikan keunikan faktorisasi LDU ketika L,D,U masing-masing unit lower, diagonal taknol, unit upper.
+15. Untuk matriks simetris $A=\begin{bmatrix}4&2\\2&3\end{bmatrix}$, temukan LDLᵀ.
+16. Periksa bahwa untuk soal 15, $x^TAx\gt 0$ ketika x≠0, memakai faktor LDLᵀ, bukan menghitung eigenvalue dahulu.
+17. Pada matriks simetris $B=\begin{bmatrix}1&2\\2&1\end{bmatrix}$, hitung LDLᵀ. Apakah bentuk kuadratik selalu positif?
+18. Jelaskan perbedaan minor utama (*principal*) dan minor utama terdepan (*leading principal*), berikan contoh indeks pada matriks 3×3.
+
+##### D — Biaya, kepekaan dan penggunaan faktor
+
+19. Jelaskan mengapa menyelesaikan Ax=b untuk sepuluh ruas kanan berbeda dapat lebih efisien bila LU dihitung hanya sekali.
+20. Untuk n×n tanpa pivot nol, berapa kali pembagian multiplier dilakukan dalam eliminasi maju? Nyatakan dalam n.
+21. Pada langkah pivot ke-k matriks n×n, bila hanya memperbarui blok trailing, berapa banyak operasi perkalian-pengurangan pasangan diperlukan? Jumlahkan untuk seluruh tahap.
+22. Matriks
+```math
+\begin{bmatrix}\varepsilon&1\\1&1\end{bmatrix}
+```
+dengan $0\lt \varepsilon\ll1$ memiliki pivot awal kecil. Bandingkan multiplier langkah pertama tanpa pertukaran dan setelah pertukaran baris. Jelaskan implikasi numeriknya tanpa mengklaim bahwa penggantian pivot selalu menghapus semua galat.
+23. Dengan aritmetika yang dibulatkan ke tiga angka signifikan setiap tahap, analisis ilustrasi sistem $\varepsilon x+y=1$, $x+y=2$ dengan $\varepsilon=10^{-6}$. Perlihatkan bagaimana eliminasi tanpa swap dapat kehilangan informasi, lalu perlihatkan alasan swap membantu.
+24. Bandingkan penyelesaian Ax=b via eliminasi langsung, via LU yang sudah tersedia, dan via A⁻¹. Kapan menyimpan LU lebih masuk akal? Apakah pembentukan invers perlu untuk satu ruas kanan?
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan bila semua minor utama terdepan (leading principal determinants) dari matriks persegi n×n taknol, maka eliminasi tanpa pertukaran memberi LU; dan sebaliknya jika A=LU dengan L unit lower serta U upper invertibel, semua minor utama terdepan taknol. Untuk arah yang memakai determinan, gunakan identitas blok triangular yang akan dibuktikan di LA05; atau berikan argumen ekuivalen via invertibilitas blok terdepan.
+
+**T2.** Pada algoritme PA=LU, jelaskan invariansi $PA=LU$ setelah tukar baris pada tahap k, dengan menulis L parsial blok bawah yang sudah selesai. Mengapa baris L yang sudah mengandung multiplier kolom &lt;k mesti ditukar, tetapi kolom yang belum diisi tidak ditukar sebagai faktor final?
+
+**T3.** Buktikan untuk matriks simetris dengan LDU₀ tanpa pivot nol, U₀=Lᵀ sehingga A=LDLᵀ. Gunakan keunikan LDU.
+
+**T4.** Andaikan A=LDLᵀ dengan L invertibel dan D diagonal real. Buktikan $x^TAx\gt 0$ bagi semua $x\ne0$ jika dan hanya jika semua entri diagonal D positif. Jelaskan mengapa D dengan campuran tanda menghasilkan nilai bentuk kuadratik positif dan negatif.
+
+#### 4. Pembahasan A
+
+**1.** Baris pertama memberi $2y_1=4$, jadi $y_1=2$. Baris kedua $2+3y_2=5$, jadi $y_2=1$. Baris ketiga $-2+2(1)+4y_3=2$, jadi $y_3=1/2$. Solusi $y=(2,1,1/2)^T$.
+
+**2.** Mulai dari bawah: $4x_3=8$, x₃=2. Baris kedua $3x_2+4=7$, x₂=1. Baris pertama $2x_1+1-2=1$, x₁=1. Solusi $(1,1,2)^T$.
+
+**3.** Ambil $T=\mathrm{diag}(1,0)$. Sistem $Tx=(0,1)^T$ tidak konsisten karena baris kedua 0=1. Sistem $Tx=(0,0)^T$ punya semua solusi $(0,t)^T$ untuk t real. Diagonal nol sendiri belum menentukan klasifikasi; ruas kanan dan struktur lainnya mempengaruhi.
+
+**4.** Matriks elementer $E=\begin{bmatrix}1&0\\-3&1\end{bmatrix}$. Perkalian kiri mengambil baris kedua baru menjadi R₂−3R₁. Invers menambah kembali 3 kali baris pertama, $E^{-1}=\begin{bmatrix}1&0\\3&1\end{bmatrix}$; kedua produk sama dengan I.
+
+**5.** Multiplier pertama $6/2=3$. Eliminasi R₂−3R₁ menghasilkan $(0,4-3)=(0,1)$. Maka
+
+```math
+L=\begin{bmatrix}1&0\\3&1\end{bmatrix},\quad
+U=\begin{bmatrix}2&1\\0&1\end{bmatrix}.
+```
+
+Perkalian LU menghasilkan A.
+
+**6.** Selesaikan Ly=b: y₁=5, y₂=16−3(5)=1. Kemudian Ux=y: x₂=1, $2x_1+1=5$, x₁=2. Cek Ax=(5,16)^T.
+
+#### 5. Pembahasan B
+
+**7.** Pivot 2. Multiplier $m_{21}=4/2=2$, $m_{31}=-2/2=-1$. Setelah eliminasi pertama,
+
+```math
+\begin{bmatrix}2&1&1\\0&-8&-2\\0&8&3\end{bmatrix}.
+```
+
+Pivot kedua -8, multiplier $m_{32}=8/(-8)=-1$. Tambah baris dua ke baris tiga menghasilkan $(0,0,1)$. Maka
+
+```math
+L=\begin{bmatrix}1&0&0\\2&1&0\\-1&-1&1\end{bmatrix},\quad
+U=\begin{bmatrix}2&1&1\\0&-8&-2\\0&0&1\end{bmatrix}.
+```
+
+Perkalian baris ketiga L terhadap baris U memberi $-(2,1,1)-(0,-8,-2)+(0,0,1)=(-2,7,2)$, dan baris lain cocok.
+
+**8.** Ly=b:
+
+- $y_1=3$.
+- $2y_1+y_2=-8$, jadi y₂=−14.
+- $-y_1-y_2+y_3=10$, jadi y₃=−1.
+
+Ux=y dari bawah: x₃=−1, $-8x_2-2(-1)=-14$, jadi x₂=2; $2x_1+2-1=3$, jadi x₁=1. Solusi $(1,2,-1)^T$. Periksa A kali vektor memberi $(3,-8,10)^T$.
+
+**9.** Andaikan $A=LU$,
+
+```math
+L=\begin{bmatrix}1&0\\\ell&1\end{bmatrix},
+\quad U=\begin{bmatrix}u_{11}&u_{12}\\0&u_{22}\end{bmatrix}.
+```
+
+Entri (1,1) memaksa u₁₁=0, tetapi entri (2,1) dari LU adalah $\ell u_{11}=0$, bertentangan dengan A₂₁=1. Jadi tidak ada A=LU bentuk ini. Bila P menukar baris, $PA=\begin{bmatrix}1&1\\0&1\end{bmatrix}$ sudah upper; ambil L=I, U=PA.
+
+**10.** Eliminasi pivot pertama 1 memberi multiplier 2 dan 3:
+
+```math
+\begin{bmatrix}1&2&0\\0&0&1\\0&1&1\end{bmatrix}.
+```
+
+Tukar baris 2 dan 3 sehingga U menjadi
+
+```math
+U=\begin{bmatrix}1&2&0\\0&1&1\\0&0&1\end{bmatrix}.
+```
+
+Tidak perlu eliminasi tambahan di kolom kedua. Permutasi
+
+```math
+P=\begin{bmatrix}1&0&0\\0&0&1\\0&1&0\end{bmatrix}.
+```
+
+Multiplier yang disimpan di kolom pertama harus ikut berpindah baris 2 dan 3: 
+
+```math
+L=\begin{bmatrix}1&0&0\\3&1&0\\2&0&1\end{bmatrix}.
+```
+
+Verifikasi LU mempunyai baris $(1,2,0)$, $(3,7,1)$, $(2,4,1)$, tepat PA.
+
+**11.** Sebelum pertukaran, data 2 dan 3 berkaitan dengan baris asli kedua dan ketiga. Setelah PA mengubah urutan kedua baris, data itu harus mengikutinya. Bila L salah menjadi $\tilde L=\begin{bmatrix}1&0&0\\2&1&0\\3&0&1\end{bmatrix}$, produk $\tilde L U$ mempunyai baris kedua $(2,5,1)$, bukan $(3,7,1)$ dari PA. Jadi faktor kehilangan informasi tentang eliminasi sebelumnya.
+
+**12.** Misal A=diag(1,0)=I·diag(1,0). Ini LU walaupun A singular. Untuk b=(0,1)^T, baris terakhir mustahil; untuk b=(0,0)^T, variasi komponen kedua memberi tak hingga solusi. Faktorisasi tidak menjamin pivot semua taknol. Substitusi balik secara unik memerlukan pivot/diagonal taknol.
+
+#### 6. Pembahasan C
+
+**13.** Soal 5 mempunyai $U=\begin{bmatrix}2&1\\0&1\end{bmatrix}$. Ambil
+
+```math
+D=\begin{bmatrix}2&0\\0&1\end{bmatrix},\quad
+U_0=\begin{bmatrix}1&1/2\\0&1\end{bmatrix}.
+```
+
+Maka $U=DU_0$ dan $A=LDU_0$ dengan $L=\begin{bmatrix}1&0\\3&1\end{bmatrix}$.
+
+**14.** Andaikan $LDU=L'D'U'$ dengan L,L' unit lower, U,U' unit upper, D,D' diagonal taknol. Semua faktor invertibel. Kalikan sesuai urutan:
+
+```math
+L^{-1}L'=D U(U')^{-1}(D')^{-1}.
+```
+
+Ruas kiri unit lower, ruas kanan upper triangular (produk matriks upper triangular/diagonal). Matriks yang sekaligus lower dan upper diagonal; karena ruas kiri unit lower, diagonal semuanya 1, jadi kedua ruas I. Maka L'=L. Diagonal ruas kanan D(D')⁻¹ karena U(U')⁻¹ mempunyai diagonal satu. Karena ruas kanan I, D=D'. Terakhir U=U'. Ini bukan asumsi unik, melainkan konsekuensi dari pola segitiga.
+
+**15.** Multiplier pertama $2/4=1/2$. Setelah eliminasi baris kedua, pivot $3-(1/2)2=2$. Jadi
+
+```math
+L=\begin{bmatrix}1&0\\1/2&1\end{bmatrix},\quad
+D=\begin{bmatrix}4&0\\0&2\end{bmatrix}.
+```
+
+$LDL^T$ adalah A, diperiksa langsung.
+
+**16.** Untuk x≠0, letakkan y=Lᵀx. Karena L invertibel, y≠0. Maka
+
+```math
+x^TAx=y^TDy=4y_1^2+2y_2^2\gt 0.
+```
+
+Semua diagonal D positif; pembuktian tidak memerlukan eigenvalue.
+
+**17.** Multiplier 2, pivot kedua $1-2\cdot2=-3$. Jadi $L=\begin{bmatrix}1&0\\2&1\end{bmatrix}$, D=diag(1,-3). Bentuk kuadratik $y_1^2-3y_2^2$ dalam koordinat $y=L^Tx$ tidak selalu positif. Karena transformasi invertibel, dapat memilih y=(0,1)^T sehingga nilai -3, atau y=(1,0)^T sehingga +1.
+
+**18.** Minor utama adalah determinan submatriks yang memilih himpunan indeks baris sama dengan himpunan indeks kolom. Misalnya pada 3×3, indeks $\{1,3\}$ membentuk minor utama 2×2 dari baris/kolom 1 dan 3. Minor utama terdepan adalah kasus khusus indeks $\{1,\ldots,k\}$, misalnya submatriks kiri atas 2×2 (indeks $\{1,2\}$). Determinan submatriks dengan baris $\{1,2\}$ dan kolom $\{2,3\}$ bukan minor utama. Kriteria tertentu nanti meminta leading principal minors, bukan semua minor secara sembarang.
+
+#### 7. Pembahasan D
+
+**19.** LU menyimpan operasi eliminasi matriks. Setelah faktor dihitung satu kali, setiap ruas kanan baru hanya perlu solusi Ly=b dan Ux=y melalui substitusi segitiga. Mengulang eliminasi dari A bagi setiap b membuang kerja aljabar yang sama. Keuntungan tersebut tidak berarti biaya menyusun faktor nol; ia dapat dibagi ke banyak masalah dengan koefisien sama.
+
+**20.** Pada pivot pertama terdapat n−1 baris di bawah, pivot kedua n−2, dan seterusnya sampai 1. Setiap multiplier diperoleh lewat satu pembagian. Total
+
+```math
+(n-1)+(n-2)+\cdots+1=\frac{n(n-1)}2.
+```
+
+Ini jumlah pembagian dalam versi tanpa pertukaran/skip, ketika setiap pivot digunakan dan bahkan multiplier nol dihitung sebagaimana algoritme uniform. Implementasi yang melewati operasi nol dapat mengurangi hitungan.
+
+**21.** Pada tahap k, blok trailing memiliki (n−k) baris dan (n−k) kolom; update setiap entri berupa $a_{ij}\leftarrow a_{ij}-m_{ik}a_{kj}$. Ada $(n-k)^2$ pasangan perkalian dan pengurangan. Total
+
+```math
+\sum_{k=1}^{n-1}(n-k)^2
+=\sum_{j=1}^{n-1}j^2
+=\frac{(n-1)n(2n-1)}6.
+```
+
+Ini belum memasukkan multiplier divisions, update ruas kanan, pivot search atau pertukaran data. Ia memberi skala kubik untuk eliminasi dense persegi.
+
+**22.** Tanpa pertukaran, multiplier $m=1/\varepsilon$, sangat besar. Setelah swap, pivot pertama 1 dan multiplier $\varepsilon$, kecil. Multiplier besar dapat menguatkan galat pembulatan ketika baris panjang diperbarui. Tukar baris untuk pivot yang lebih besar biasanya mengurangi persoalan itu, tetapi matriks yang sangat peka atau hampir singular masih dapat menyebabkan galat; pivoting bukan jaminan akurasi absolut.
+
+**23.** Eliminasi awal tanpa swap menggunakan multiplier $10^6$. Baris kedua menjadi $(0,1-10^6\,|\,2-10^6)$. Dibulatkan ke tiga angka signifikan, kedua koefisien terakhir menjadi sekitar $-1{,}00\times10^6$. Maka y≈1, dan baris pertama memberi $x\approx(1-1)/10^{-6}=0$, padahal solusi eksak $x=1/(1-10^{-6})$ dekat 1, y juga dekat 1.
+
+Dengan swap, sistem atas $x+y=2$, bawah $\varepsilon x+y=1$. Multiplier $10^{-6}$, baris kedua memberi $(1-\varepsilon)y=1-2\varepsilon$, dibulatkan sekitar y=1. Baris atas memberi x=2−1=1, jauh lebih sesuai solusi. Ini contoh aritmetika terbatas, bukan klaim semua sistem dengan pivoting pasti akurat.
+
+**24.** Untuk satu ruas kanan, eliminasi langsung atau faktor LU sama-sama memungkinkan penyelesaian. Jika LU telah tersedia, hanya substitusi segitiga yang diperlukan. Jika banyak ruas kanan dengan A tetap, menyimpan LU menghindari mengulang eliminasi. Membentuk invers penuh memerlukan menyelesaikan masalah untuk semua kolom identitas dan menyimpan matriks hasil; untuk satu ruas kanan, itu umumnya kerja tambahan yang tidak diperlukan. Kondisi khusus seperti koefisien sangat terstruktur atau kebutuhan invers sebagai objek matematika dapat mengubah pilihan.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Ambil blok kiri atas A_k berukuran k×k. Andaikan semua blok terdepan invertibel. Setelah tahap 1 sampai k−1, eliminasi terhadap A_k mempunyai bentuk triangular di bagian k−1 pertama dan menghasilkan pivot ke-k sebagai entri diagonal terakhir. Karena operasi baris pada blok tersebut reversible, blok triangular itu tetap invertibel. Matriks triangular dengan diagonal terakhir nol tidak invertibel (substitusi balik menghasilkan nontrivial kernel atau baris kontradiksi bagi suatu b). Maka pivot ke-k tidak nol. Induksi membuktikan eliminasi tanpa swap berjalan hingga selesai, dan multiplier memberi LU.
+
+Sebaliknya bila A=LU dengan L unit lower dan U upper invertibel, untuk setiap k, blok kiri atas memenuhi $A_k=L_kU_k$ karena pola triangular mencegah kontribusi dari indeks &gt;k pada entri baris/kolom ≤k. L_k unit lower, U_k diagonal taknol (upper invertibel memiliki semua diagonal taknol). Keduanya invertibel, maka A_k invertibel. Ketika teorema determinan dibuktikan, invertibel setara determinan bukan nol; syarat minor utama terdepan taknol pun diperoleh.
+
+**T2.** Setelah r=k−1 pivot, bentuk blok yang bermakna adalah
+
+```math
+PA=
+\begin{bmatrix}L_{11}&0\\L_{21}&I\end{bmatrix}
+\begin{bmatrix}U_{11}&U_{12}\\0&S\end{bmatrix},
+```
+
+dengan L₁₁ dan U₁₁ mewakili pivot yang sudah selesai, S blok trailing. Jika perlu permutasi R hanya pada baris trailing, definisikan $Q=\mathrm{diag}(I_r,R)$. Maka
+
+```math
+QPA=
+\begin{bmatrix}L_{11}&0\\RL_{21}&I\end{bmatrix}
+\begin{bmatrix}U_{11}&U_{12}\\0&RS\end{bmatrix}.
+```
+
+Periksa lewat perkalian blok: baris atas sama, baris bawah dikalikan R terhadap hasil lama. Jadi P diperbarui dengan Q, S ikut dipermutasi, dan multiplier lama di L₂₁ berpindah sesuai R; blok indentitas tetap I. Kolom multiplier tahap berikutnya belum dihitung, sehingga disimpan nanti dari S yang sudah dipermutasi. Invariansi ini membuktikan langkah swap sah.
+
+**T3.** $A=LDU_0$. Jika A simetris, ambil transpose:
+
+```math
+A=A^T=U_0^T D L^T.
+```
+
+U₀ᵀ unit lower, D diagonal, Lᵀ unit upper. Ini faktorisasi LDU kedua. Keunikan (soal 14) memberi $L=U_0^T$, sehingga $U_0=L^T$ dan A=LDLᵀ.
+
+**T4.** Karena Lᵀ invertibel, y=Lᵀx berjalan melalui seluruh vektor nonnol saat x berjalan melalui vektor nonnol. Maka $x^TAx=y^TDy=\sum d_i y_i^2$. Jika semua $d_i\gt 0$, setiap y nonnol menghasilkan nilai positif. Jika ada $d_i\le0$, pilih $y=e_i$ yang nonnol; nilai $d_i\le0$, jadi syarat positive definite gagal. Jika ada diag positif dan diag negatif, pilih vektor standar sesuai indeks masing-masing untuk mendapatkan nilai positif dan negatif. Ini menunjukkan sifat bentuk kuadratik dipertahankan oleh perubahan koordinat invertibel melalui congruence; teori lebih lengkap di LA10.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Ambang 77/96, minimum 17/24 per kelompok. Jika B gagal, kembali ke pivoting dan invariansi faktor blok sebelum melanjutkan. Jika D gagal, ulangi perbedaan biaya menyusun faktor dan biaya menyelesaikan satu ruas kanan, serta batas keakuratan model pembulatan.
+
+Sumber aktual: R5a Philip Korman 15 Agustus 2023, §2.3 hlm.55–62 dan §3.1 hlm.77–82 (konteks biaya cofactor), R5b manuskrip lengkap penulis 20 Agustus 2023 §7.1 hlm.254–263 (LDU dan LDLᵀ). Semua soal dan contoh angka ditulis baru, pembuktian PA=LU eksplisit memperbaiki detail pertukaran multiplier sebelumnya yang mudah terlewat pada uraian sumber. Sylvester leading principal minors akan diperdalam di LA10 setelah determinan; contoh bentuk kuadratik di sini hanya menggunakan faktor LDLᵀ dan produk matriks.
+
+[Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
+
+### Bab 4.1 A — Independensi, ruang bagian, basis, dan dimensi
+
+Dalam bab sebelumnya kita telah menghitung solusi sistem dan invers. Sekarang kita akan memahami struktur yang berada di balik perhitungan: bagaimana menentukan arah yang tidak berulang, dan bagaimana sekumpulan arah dapat menjadi sistem koordinat baru.
+
+**Rujukan utama:** R5a, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 15 Agustus 2023, §1.5 halaman cetak 31–38 dan §2.4 halaman 62–69 (PDF 37–44 dan 68–75). Semua halaman serta latihan kedua bagian dibaca. Contoh dan latihan berikut merupakan susunan original. Vektor, span, sistem homogen, dan variabel bebas merujuk pada LA01.
+
+#### LA04.01 — Dependensi dan vektor yang dapat dihilangkan
+
+##### Pertanyaan tentang arah yang terulang
+
+Misalkan kita memiliki beberapa vektor $v_1,\ldots,v_k\in\mathbb R^n$. Apakah semua vektor itu diperlukan untuk membangun kombinasi linear mereka? Atau adakah satu vektor yang bisa dibuat dari vektor sisanya?
+
+Keluarga vektor disebut **independen linear** apabila persamaan
+
+```math
+c_1v_1+\cdots+c_kv_k=0_n
+```
+
+hanya mungkin bila $c_1=\cdots=c_k=0$.
+
+Keluarga itu disebut **dependen linear** apabila terdapat koefisien yang tidak semuanya nol dan tetap menghasilkan vektor nol.
+
+Kata *dependen* berasal dari Latin *dependere*, bergantung; *independen* berarti tidak bergantung. Dalam bahasa matematika, yang dinilai ialah keberadaan hubungan linear nontrivial, bukan sekadar kemiripan visual.
+
+Definisi ini berlaku untuk semua vektor dalam ruang yang sama. Jika jumlah komponen berbeda, terlebih dahulu diperlukan aturan pengenalan ruang yang sesuai; tanpa itu, kombinasi linear yang ditanyakan tidak didefinisikan.
+
+##### Hubungan antara dependensi dan redundansi
+
+**Teorema.** Suatu keluarga berhingga yang tidak kosong dependen linear jika dan hanya jika paling tidak satu anggotanya dapat ditulis sebagai kombinasi linear dari anggota lain.
+
+Misalkan keluarga tersebut dependen. Maka ada koefisien $c_i$ yang tidak semuanya nol dengan
+
+```math
+\sum_{i=1}^k c_iv_i=0.
+```
+
+Pilih satu indeks $j$ dengan $c_j\ne0$. Pindahkan suku lainnya ke ruas kanan, lalu bagi dengan $c_j$.
+
+```math
+v_j=-\sum_{i\ne j}\frac{c_i}{c_j}v_i.
+```
+
+Artinya, $v_j$ dapat dibuat dari anggota lain.
+
+Untuk arah sebaliknya, jika $v_j=\sum_{i\ne j}a_iv_i$, pindahkan $v_j$ ke ruas kanan sehingga
+
+```math
+\sum_{i\ne j}a_iv_i-v_j=0.
+```
+
+Koefisien $v_j$ adalah $-1$, pasti bukan nol. Maka hubungan tersebut nontrivial dan keluarga dependen.
+
+Istilah **redundan** berarti berlebih dari yang diperlukan. Jika suatu vektor merupakan kombinasi dari vektor lain, menghapusnya tidak mengubah span. Setiap kombinasi yang menggunakan vektor itu dapat disusun ulang dengan mengganti vektor tersebut oleh kombinasinya.
+
+Sebaliknya, jika menghapus satu vektor tidak mengubah span, vektor yang dihapus harus berada dalam span sisanya. Ini adalah alasan tepat mengapa ia redundan.
+
+##### Jangan mengatakan setiap anggota redundan
+
+Ambil $u=(1,0)$, $v=(2,0)$ dan $w=(0,1)$.
+
+Hubungan $2u-v=0$ menunjukkan dependensi. Kita boleh menghapus $u$ atau $v$ tanpa kehilangan arah horizontal. Namun $w$ tidak dapat dibuat dari $u,v$, karena semua kombinasi keduanya mempunyai komponen kedua nol.
+
+Jadi keluarga dependen hanya menjamin **ada** anggota redundan, bukan setiap anggota.
+
+Jika sebuah vektor nol terdapat dalam keluarga, keluarga pasti dependen. Berikan koefisien satu kepada vektor nol dan nol kepada anggota lain. Hasilnya tetap nol, tetapi koefisien tidak semuanya nol.
+
+Keluarga satu vektor tak nol independen karena $cv=0$ memaksa $c=0$. Keluarga satu vektor nol dependen. Keluarga kosong independen menurut definisi: tidak ada daftar koefisien nontrivial dalam keluarga kosong.
+
+Konvensi terakhir diperlukan agar teori basis ruang nol konsisten.
+
+#### LA04.02 — Uji eliminasi dan tafsir geometris
+
+##### Menjadikan hubungan linear sebagai sistem
+
+Susun vektor sebagai kolom matriks
+
+```math
+A=[\,v_1\;\cdots\;v_k\,].
+```
+
+Keluarga independen tepat ketika $Ax=0$ hanya mempunyai solusi trivial. Karena sistem homogen selalu konsisten, yang perlu dilihat adalah keberadaan variabel bebas.
+
+1. Bentuk matriks kolom dengan $n$ baris dan $k$ kolom.
+2. Lakukan eliminasi baris.
+3. Jika setiap kolom memiliki pivot, keluarga independen.
+4. Jika ada kolom tanpa pivot, keluarga dependen; kita dapat memperoleh hubungan nontrivial dengan menetapkan variabel bebas tak nol.
+
+Matriks augmented dengan kolom nol boleh ditulis, tetapi tidak diperlukan untuk menghitung pivot koefisien.
+
+##### Contoh independen
+
+Ambil $v_1=(1,2,0)$, $v_2=(2,5,1)$ dan $v_3=(0,1,2)$.
+
+```math
+A=\begin{bmatrix}1&2&0\\2&5&1\\0&1&2\end{bmatrix}.
+```
+
+Kurangi baris kedua dengan dua kali baris pertama, lalu kurangi baris ketiga dengan baris kedua baru.
+
+```math
+\begin{bmatrix}1&2&0\\0&1&1\\0&0&1\end{bmatrix}.
+```
+
+Ada tiga pivot. Sistem homogen hanya memberi nol, jadi ketiga vektor independen.
+
+##### Contoh dependen di ruang berdimensi lebih tinggi
+
+Misalkan $u=(1,0,2,-1)$, $v=(0,1,1,3)$, dan $w=(2,-1,3,-5)$.
+
+```math
+A=\begin{bmatrix}1&0&2\\0&1&-1\\2&1&3\\-1&3&-5\end{bmatrix}.
+```
+
+Eliminasi $R_3\leftarrow R_3-2R_1-R_2$ dan $R_4\leftarrow R_4+R_1-3R_2$ menghasilkan dua baris nol.
+
+Sistem homogen yang tersisa adalah $x_1+2x_3=0$ dan $x_2-x_3=0$. Dengan memilih $x_3=1$, diperoleh $x=(-2,1,1)^T$.
+
+Oleh karena itu $-2u+v+w=0$ atau $w=2u-v$. Tiga vektor di $\mathbb R^4$ dapat dependen walaupun jumlah vektor lebih kecil daripada jumlah komponennya.
+
+##### Banyak vektor melebihi ruang koordinat
+
+Jika kita memiliki $k\gt n$ vektor di $\mathbb R^n$, matriks kolom hanya bisa mempunyai paling banyak $n$ pivot karena setiap pivot memerlukan baris berbeda. Sedikitnya satu kolom tidak menjadi pivot, sehingga keluarga dependen.
+
+Ini adalah batas maksimum ukuran keluarga independen, bukan jaminan bahwa sembarang $n$ vektor independen.
+
+##### Tafsir geometri
+
+Dua vektor tak nol di $\mathbb R^2$ atau $\mathbb R^3$ dependen tepat ketika keduanya berada pada garis yang sama melalui asal, atau salah satunya kelipatan skalar yang lain.
+
+Jika kedua vektor termasuk nol, kita harus menyatakan hubungan kelipatan dengan hati-hati: salah satu dapat menjadi kelipatan yang lain, tidak harus vektor pertama kelipatan vektor kedua dalam setiap urutan.
+
+Tiga vektor di $\mathbb R^3$ dependen jika dan hanya jika ketiganya termuat dalam suatu bidang melalui asal. Jika ketiganya hanya menjangkau garis atau titik nol, tetap ada suatu bidang melalui asal yang memuatnya.
+
+Sebaliknya, tiga vektor independen di $\mathbb R^3$ tidak mungkin termuat dalam bidang melalui asal. Bidang semacam itu dapat dijangkau dua arah independen; tiga vektor di dalamnya harus mempunyai hubungan linear. Bukti umum tentang ukuran keluarga dalam span akan diberikan pada LA04.07.
+
+#### LA04.03 — Subkeluarga, perluasan, dan perubahan kombinasi
+
+##### Subkeluarga
+
+Jika sebuah keluarga dependen, setiap keluarga yang memuatnya juga dependen. Gunakan hubungan nontrivial lama dan isi semua koefisien anggota baru dengan nol.
+
+Jika sebuah keluarga independen, setiap subkeluarganya independen. Sebab hubungan nontrivial pada subkeluarga dapat diperpanjang dengan nol menjadi hubungan pada keluarga semula, kontradiksi.
+
+Kebalikan kedua kalimat tidak berlaku secara umum. Subkeluarga independen dapat berada dalam keluarga dependen.
+
+##### Menambahkan arah baru
+
+Misalkan $v_1,\ldots,v_k$ independen dan $w$ tidak termasuk span mereka. Kita buktikan $v_1,\ldots,v_k,w$ independen.
+
+Ambil sembarang hubungan
+
+```math
+c_1v_1+\cdots+c_kv_k+dw=0.
+```
+
+Jika $d\ne0$, kita dapat menyelesaikan hubungan untuk $w$, sehingga $w$ menjadi kombinasi vektor lama. Ini bertentangan dengan asumsi. Karena itu $d=0$.
+
+Dengan $d=0$, hubungan tersisa adalah kombinasi nol dari vektor lama yang independen, sehingga semua $c_i=0$.
+
+Maka hubungan trivial merupakan satu-satunya kemungkinan. Teorema terbukti.
+
+Sebaliknya, jika $w$ berada dalam span lama, keluarga yang diperluas dependen. Hal ini merupakan teorema redundansi dari LA04.01.
+
+##### Independen berpasangan belum cukup
+
+Ambil $e_1=(1,0,0)$, $e_2=(0,1,0)$, dan $w=(1,1,0)$.
+
+Setiap pasangan independen karena tidak ada dua vektor yang saling kelipatan. Tetapi $e_1+e_2-w=0$, sehingga seluruh keluarga dependen.
+
+Mengecek semua pasangan tidak menjamin independensi untuk tiga atau lebih anggota.
+
+##### Mengubah vektor dengan jumlah dan selisih
+
+Andaikan $u,v$ independen. Ambil hubungan
+
+```math
+a(u+v)+b(u-v)=0.
+```
+
+Dengan distributivitas,
+
+```math
+(a+b)u+(a-b)v=0.
+```
+
+Independensi memberi $a+b=0$ dan $a-b=0$. Jumlahkan kedua persamaan: $2a=0$, sehingga $a=0$ dan $b=0$.
+
+Maka $u+v$ dan $u-v$ independen. Secara geometri, keduanya menjangkau arah yang sama seperti pasangan awal karena
+
+```math
+u=\frac{(u+v)+(u-v)}2,\qquad
+v=\frac{(u+v)-(u-v)}2.
+```
+
+Ekspresi tersebut juga membuktikan bahwa keluarga awal dan keluarga baru memiliki span yang sama. Jika pasangan baru dependen, pasangan awal tidak mungkin independen (kontraposisi teorema).
+
+##### Jumlah kumulatif
+
+Misalkan $v_1,\ldots,v_k$ independen. Definisikan
+
+```math
+w_i=v_1+\cdots+v_i.
+```
+
+Jika $\sum_i c_iw_i=0$, koefisien $v_k$ adalah $c_k$. Independensi keluarga $v$ memaksa $c_k=0$.
+
+Koefisien $v_{k-1}$ adalah $c_{k-1}+c_k$, sehingga $c_{k-1}=0$. Lanjutkan mundur sampai $c_1=0$.
+
+Jadi keluarga jumlah kumulatif independen. Ia juga mempunyai span sama, karena $v_1=w_1$ dan $v_i=w_i-w_{i-1}$ untuk $i\ge2$.
+
+Perhatikan bahwa bukti menggunakan struktur koefisien, bukan hanya menghitung jumlah vektor.
+
+##### Audit domain pembuktian
+
+Sumber R5a §1.5 memberikan latihan tentang penalaran yang keliru ketika suatu identitas indeks bilangan bulat didiferensiasi terhadap indeks itu. Pelajaran umumnya: aturan yang valid pada satu domain tidak otomatis berlaku pada domain lain.
+
+Contoh original: $m$ merupakan bilangan bulat positif, dan $m^2$ adalah jumlah $m$ suku yang masing-masing bernilai $m$. Kita tidak boleh memperlakukan banyaknya suku sebagai konstan sambil mendiferensiasi terhadap $m$ sebagai variabel real. Identitas itu dinyatakan hanya untuk bilangan bulat positif, sehingga tidak menentukan turunan terhadap variabel real. Bahkan jika kita memilih perpanjangan real $f(x)=x^2$, hasil turunannya $2x$, bukan jumlah $x$ buah suku yang diturunkan satu per satu.
+
+Dalam aljabar linear, kesalahan domain serupa terjadi jika kita menjumlahkan vektor dengan dimensi berbeda, atau menggunakan pembagian dengan koefisien tanpa memastikan koefisiennya bukan nol.
+
+#### LA04.04 — Ruang bagian: apa yang tetap berada di dalam?
+
+##### Definisi ruang bagian
+
+Kata **ruang bagian** (*subspace*) menggabungkan gagasan ruang dan awalan *sub-* dari Latin, di bawah. Di sini kita mengartikan ruang bagian sebagai himpunan vektor yang tetap menjadi ruang vektor dengan operasi yang diwarisi.
+
+Suatu $H\subseteq\mathbb R^n$ merupakan ruang bagian jika
+
+- $H$ memuat vektor nol.
+- Jika $u,v\in H$, maka $u+v\in H$.
+- Jika $u\in H$ dan $c\in\mathbb R$, maka $cu\in H$.
+
+Dua syarat terakhir disebut **ketertutupan terhadap operasi**: hasil operasi tidak keluar dari himpunan. Ini bukan ketertutupan topologis, yang kelak didefinisikan melalui limit.
+
+Jika kita mengganti syarat nol dengan syarat himpunan tidak kosong, kedua bentuk definisi ekuivalen. Pilih satu $u$ dari himpunan, dan pilih skalar nol. Ketertutupan skalar memberi $0u=0\in H$.
+
+Himpunan kosong tidak dapat menjadi ruang bagian. Tanpa syarat tidak kosong atau nol, dua syarat ketertutupan dapat benar secara vakum karena tidak ada anggota yang bisa diuji.
+
+##### Uji satu langkah
+
+Syarat-syarat tadi ekuivalen dengan: $H$ tidak kosong dan untuk setiap $u,v\in H$ serta $a,b\in\mathbb R$,
+
+```math
+au+bv\in H.
+```
+
+Arah pertama mengikuti ketertutupan skalar dan penjumlahan. Arah sebaliknya memakai $a=b=1$ untuk penjumlahan, dan $a=c,b=0$ untuk penskalaan. Dengan $a=b=0$, diperoleh vektor nol.
+
+##### Contoh ruang bagian
+
+Himpunan $H$ yang terdiri dari semua $(x,y,z)\in\mathbb R^3$ dengan $x-2y+z=0$ adalah ruang bagian.
+
+Nol memenuhi persamaan. Untuk $u=(u_1,u_2,u_3)$ dan $v=(v_1,v_2,v_3)$ dalam $H$,
+
+```math
+\begin{aligned}
+&(au_1+bv_1)-2(au_2+bv_2)+(au_3+bv_3)\\
+&=a(u_1-2u_2+u_3)+b(v_1-2v_2+v_3)=0.
+\end{aligned}
+```
+
+Jadi setiap kombinasi linear tetap memenuhi persamaan.
+
+Lebih umum, himpunan solusi persamaan linear homogen $Ax=0$ adalah ruang bagian: nol termasuk, dan $A(au+bv)=aAu+bAv=0$.
+
+Ruang $\mathbb R^n$ sendiri dan himpunan $\{0_n\}$ juga merupakan ruang bagian. Jangan menyamakan $\{0_n\}$, yang berisi satu anggota, dengan himpunan kosong.
+
+##### Lawan contoh
+
+Himpunan $x+y=3$ di $\mathbb R^2$ tidak memuat nol, sehingga bukan ruang bagian. Ia adalah garis afin, yaitu translasi dari garis homogen. Jika $p$ merupakan salah satu titik dan $H=\{(x,y):x+y=0\}$, maka garis itu adalah $p+H$.
+
+Secara umum, untuk ruang bagian $H$ dan $p\notin H$, himpunan $p+H$ tidak memuat nol. Jika nol termasuk, maka $0=p+h$ untuk $h\in H$, jadi $p=-h\in H$, kontradiksi. Jika $p\in H$, justru $p+H=H$.
+
+Himpunan semua $(x,y)$ dengan $xy=0$ memuat nol dan tertutup terhadap penskalaan. Namun $(1,0)$ dan $(0,1)$ termasuk, sedangkan jumlah $(1,1)$ tidak. Jadi bukan ruang bagian.
+
+Bola padat satuan memuat nol, tetapi skalar dua kali vektor satuan membawa kita keluar. Kerucut dengan hanya faktor tak negatif juga gagal ketika dikalikan skalar negatif.
+
+Grafik $y=x^2$ memuat nol. Titik $(1,1)$ ada di grafik, namun $(2,2)$, dua kali titik itu, bukan anggota grafik. Jadi memuat nol saja belum cukup.
+
+##### Garis dan bidang melalui asal
+
+Garis dengan vektor arah tak nol $u$ melalui asal ialah $\{tu:t\in\mathbb R\}$. Kombinasi dari $su$ dan $tu$ masih kelipatan $u$; garis itu ruang bagian.
+
+Bidang melalui asal dengan dua arah independen $u,v$ terdiri dari semua $su+tv$, dengan $s,t$ real. Kombinasi linear dua anggotanya juga berbentuk demikian, sehingga bidang merupakan ruang bagian.
+
+#### LA04.05 — Span sebagai ruang bagian terkecil
+
+Untuk keluarga $v_1,\ldots,v_k$, span didefinisikan sebagai semua kombinasi linear keluarga tersebut.
+
+```math
+S=\left\{\sum_{i=1}^k c_iv_i:c_i\in\mathbb R\right\}.
+```
+
+Ambil nol dengan memilih semua koefisien nol. Jika $x,y\in S$, kita dapat menuliskan $x=\sum_i a_iv_i$ dan $y=\sum_i b_iv_i$.
+
+Untuk setiap skalar $c,d$,
+
+```math
+cx+dy=\sum_i(ca_i+db_i)v_i\in S.
+```
+
+Maka span adalah ruang bagian.
+
+Kata terkecil di sini berarti terkecil terhadap relasi inklusi, bukan panjang fisik atau banyak anggota.
+
+**Teorema.** $\operatorname{Span}\{v_1,\ldots,v_k\}$ adalah ruang bagian terkecil yang memuat semua vektor tersebut.
+
+Setiap $v_i$ termasuk span karena dapat dipilih koefisien satu pada posisi $i$. Span sendiri ruang bagian sebagaimana dibuktikan.
+
+Sekarang misalkan $H$ adalah sembarang ruang bagian yang memuat semua $v_i$. Ketertutupan terhadap penskalaan memberi setiap $c_iv_i\in H$. Ketertutupan penjumlahan berulang memberi $\sum_i c_iv_i\in H$. Jadi $S\subseteq H$.
+
+Inilah makna terkecil: setiap ruang bagian yang memuat keluarga awal pasti memuat span-nya.
+
+Untuk keluarga kosong, kita mendefinisikan kombinasi kosong sebagai nol; span keluarga kosong adalah $\{0_n\}$. Ini cocok dengan fakta bahwa setiap ruang bagian memuat nol.
+
+##### Contoh span dan noncontoh
+
+Ambil $u=(1,0,2)$ dan $v=(0,1,-1)$. Span keduanya adalah
+
+```math
+\{(s,t,2s-t):s,t\in\mathbb R\}.
+```
+
+Himpunan tersebut sama dengan semua solusi $2x-y-z=0$. Karena setiap $(x,y,z)$ yang memenuhi persamaan memiliki $z=2x-y$, representasi $s=x,t=y$ selalu dapat digunakan.
+
+Jangan menyamakan span dengan himpunan yang hanya berisi vektor pembentuk. Himpunan berhingga $\{u,v\}$ umumnya gagal tertutup terhadap kombinasi linear.
+
+Jangan pula menyamakan span dengan kombinasi yang koefisiennya hanya tak negatif atau berjumlah satu. Batas koefisien tersebut menentukan objek lain, seperti kerucut, kombinasi afin, atau kombinasi konveks. Jika koefisien bebas real, barulah ia span linear.
+
+#### LA04.06 — Basis dan koordinat yang unik
+
+##### Dua syarat basis
+
+Keluarga $B=(b_1,\ldots,b_p)$ di ruang bagian $H$ disebut basis $H$ apabila
+
+- vektor-vektor $B$ independen linear;
+- span $B$ sama dengan $H$.
+
+Kata **basis** berasal dari Yunani *basis*, pijakan atau fondasi. Basis adalah fondasi koordinat: cukup untuk membangun semua vektor ruang, dan tidak mempunyai arah yang berulang.
+
+Kedua syarat harus diperiksa. Sebuah keluarga yang menjangkau ruang tetapi dependen memiliki representasi yang tidak unik. Sebuah keluarga yang independen tetapi tidak menjangkau ruang tidak dapat mewakili semua anggota.
+
+##### Keunikan koordinat
+
+Karena $B$ menjangkau $H$, setiap $v\in H$ dapat ditulis $v=\sum_i c_ib_i$.
+
+Jika $v$ juga sama dengan $\sum_i d_ib_i$, kurangkan kedua ekspresi.
+
+```math
+0=v-v=\sum_i(c_i-d_i)b_i.
+```
+
+Independensi memberi $c_i=d_i$ untuk setiap $i$. Maka representasi unik.
+
+Daftar koefisien tersebut disebut koordinat $v$ terhadap basis $B$,
+
+```math
+[v]_B=\begin{bmatrix}c_1\\\vdots\\c_p\end{bmatrix}.
+```
+
+Urutan basis penting. Jika kita menukar dua vektor basis, posisi kedua koordinat ikut ditukar. Vektor geometris $v$ tetap sama.
+
+##### Contoh koordinat
+
+Ambil basis $B=((2,1),(1,1))$ dari $\mathbb R^2$. Ketika $a(2,1)+b(1,1)=0$, persamaan $2a+b=0$ dan $a+b=0$ memaksa $a=b=0$, jadi independen. Untuk sembarang $(x,y)$, koefisien $a=x-y,b=2y-x$ memenuhi kedua komponen. Jadi span-nya seluruh $\mathbb R^2$.
+
+Untuk $v=(7,4)$, kita mendapat $a=3$ dan $b=1$:
+
+```math
+[v]_B=(3,1)^T.
+```
+
+Jika basis ditulis terbalik $B'=((1,1),(2,1))$, maka $[v]_{B'}=(1,3)^T$.
+
+Sebaliknya, jika $[w]_B=(-2,5)^T$, maka $w=-2(2,1)+5(1,1)=(1,3)$.
+
+Koordinat basis bukan selalu koordinat standar.
+
+##### Basis standar
+
+Di $\mathbb R^n$ terdapat keluarga standar $(e_1,\ldots,e_n)$, masing-masing memiliki satu komponen satu dan komponen lainnya nol.
+
+Setiap $x=(x_1,\ldots,x_n)^T$ sama dengan $\sum_i x_ie_i$. Jika $\sum_i c_ie_i=0$, maka masing-masing komponen $c_i=0$. Jadi keluarga itu basis.
+
+Koordinat terhadap basis standar adalah daftar komponen vektor biasa.
+
+Ruang nol $\{0_n\}$ memiliki basis kosong: span kombinasi kosong adalah nol, dan keluarga kosong independen. Keluarga yang berisi satu vektor nol tidak independen, sehingga bukan basis ruang nol.
+
+##### Koordinat dan eliminasi simultan
+
+Ambil $B=((1,0,1),(0,1,1),(1,1,0))$. Susun menjadi matriks kolom.
+
+```math
+M=\begin{bmatrix}1&0&1\\0&1&1\\1&1&0\end{bmatrix}.
+```
+
+Operasi $R_3\leftarrow R_3-R_1-R_2$ memberi baris ketiga $(0,0,-2)$. Ada tiga pivot. Maka $M$ invertibel; setiap vektor di $\mathbb R^3$ mempunyai tepat satu koordinat, sehingga $B$ basis.
+
+Jika ingin mencari koordinat beberapa vektor sekaligus, susun mereka sebagai ruas kanan berbeda dalam augmented, sebagaimana LA01.11.
+
+Untuk $v=(3,2,1)$ dan $w=(1,4,3)$, eliminasi yang sama memberi ruas kanan ketiga masing-masing $-4$ dan $-2$. Maka koefisien ketiga masing-masing $2$ dan $1$. Substitusi balik memberi
+
+```math
+[v]_B=(1,0,2)^T,\qquad [w]_B=(0,3,1)^T.
+```
+
+Periksa dengan kombinasi vektor basis asal.
+
+#### LA04.07 — Keberadaan basis dan makna dimensi
+
+##### Membangun basis tanpa menebak
+
+Apakah setiap ruang bagian $H\subseteq\mathbb R^n$ memiliki basis? Definisi saja belum memastikan keberadaannya.
+
+Mulai dari keluarga kosong. Jika span-nya belum sama dengan $H$, pilih $v_1\in H$ yang belum tercakup. Selanjutnya, bila span dari vektor yang telah dipilih masih belum sama dengan $H$, pilih lagi sebuah $v$ di $H$ di luar span tersebut.
+
+Teorema LA04.03 memastikan bahwa keluarga tetap independen di setiap langkah.
+
+Karena keluarga independen di $\mathbb R^n$ tidak bisa mempunyai lebih daripada $n$ anggota, proses harus berhenti setelah paling banyak $n$ pilihan. Jika pada tahap itu masih ada vektor di luar span, kita dapat menambahkan anggota ke-$n+1$, kontradiksi.
+
+Pada saat berhenti, keluarga independen dan span-nya $H$. Ini membuktikan keberadaan basis, termasuk untuk $H=\{0_n\}$ ketika proses selesai sebelum memilih apa pun.
+
+Prosedur ini merupakan argumen konstruktif keberadaan, bukan algoritma numerik efisien jika $H$ hanya diberikan secara abstrak. Jika ruang diberikan oleh daftar pembentuk atau persamaan, metode eliminasi dapat digunakan untuk menemukan basis.
+
+##### Lemma pembanding ukuran
+
+Andaikan $H$ dijangkau oleh $q$ vektor $u_1,\ldots,u_q$, tanpa perlu mengasumsikan independensi. Kita buktikan bahwa setiap keluarga $r$ vektor di $H$ dengan $r\gt q$ dependen.
+
+Tuliskan $v_j=\sum_{i=1}^q a_{ij}u_i$, karena setiap $v_j$ berada dalam span keluarga pembentuk. Ambil matriks koefisien $A=(a_{ij})$ berukuran $q\times r$.
+
+Karena $r\gt q$, sistem homogen $Ax=0$ memiliki solusi tak nol $x=(x_1,\ldots,x_r)^T$. Dengan demikian,
+
+```math
+\begin{aligned}
+\sum_{j=1}^r x_jv_j
+&=\sum_{j=1}^r x_j\sum_{i=1}^q a_{ij}u_i\\
+&=\sum_{i=1}^q\left(\sum_{j=1}^r a_{ij}x_j\right)u_i\\
+&=0.
+\end{aligned}
+```
+
+Koefisien $x_j$ tidak semuanya nol, jadi keluarga $v_j$ dependen.
+
+Untuk $q=0$, ruang yang dijangkau adalah $\{0_n\}$; setiap keluarga tidak kosong di dalamnya berisi nol dan dependen. Jadi kasus kosong juga tercakup tanpa memerlukan matriks dengan nol baris.
+
+##### Dimensi tidak bergantung pilihan basis
+
+Kata **dimensi** berasal dari Latin *dimensio*, pengukuran. Definisi kita adalah banyak vektor dalam suatu basis.
+
+Mengapa ini merupakan definisi yang baik? Misalkan $B$ dan $C$ dua basis dari $H$, masing-masing mempunyai $p$ dan $q$ anggota.
+
+Jika $p\gt q$, keluarga $B$ independen di ruang yang dijangkau oleh $q$ vektor dari $C$. Lemma pembanding menyatakan $B$ dependen, kontradiksi. Dengan bertukar peran, $q\gt p$ juga mustahil.
+
+Jadi $p=q$. Banyak anggota basis tidak berubah ketika kita mengganti basis. Kita menulis $\dim H=p$.
+
+Basis standar memperlihatkan $\dim\mathbb R^n=n$. Basis kosong memperlihatkan $\dim\{0_n\}=0$.
+
+##### Konsekuensi praktis
+
+Jika $\dim H=p$, keluarga independen di $H$ tidak boleh memiliki lebih dari $p$ anggota. Sebaliknya, keluarga yang menjangkau $H$ harus memiliki paling sedikit $p$ anggota, karena basis $H$ independen.
+
+Jika suatu keluarga di $H$ memiliki tepat $p$ anggota dan independen, keluarga itu adalah basis. Jika belum menjangkau $H$, kita dapat menambahkan satu vektor di luar span untuk membentuk keluarga independen dengan $p+1$ anggota, kontradiksi.
+
+Jika suatu keluarga dengan tepat $p$ anggota menjangkau $H$, ia juga basis. Jika dependen, satu anggota redundan dapat dihapus tanpa mengubah span. Hasilnya keluarga pembentuk dengan $p-1$ anggota, yang mustahil.
+
+Terakhir, jika $W\subseteq H$ adalah ruang bagian, basis $W$ merupakan keluarga independen di $H$. Maka $\dim W\le\dim H$. Jika dimensinya sama, basis $W$ mempunyai ukuran maksimal di $H$, sehingga juga basis $H$ dan $W=H$.
+
+##### Contoh basis ruang bagian
+
+Misalkan $H=\operatorname{Span}\{u,v,w\}$ dengan $u=(1,2,0,1)$, $v=(0,1,2,-1)$ dan $w=(2,3,-2,3)$.
+
+Perhatikan $w=2u-v$, sehingga $H=\operatorname{Span}\{u,v\}$. Pasangan $u,v$ independen: komponen pertama memaksa koefisien $u$ nol, lalu komponen kedua memaksa koefisien $v$ nol.
+
+Jadi $(u,v)$ basis $H$ dan $\dim H=2$, walaupun $H$ berada dalam $\mathbb R^4$. Koordinat $w$ terhadap basis ini adalah $(2,-1)^T$.
+
+**Catatan sumber:** R5a p32 menggunakan contoh hubungan satu anggota dengan anggota lain; untuk keluarga dependen, anggota yang dapat diisolasi harus memiliki koefisien nonnol, dan tidak semua anggota wajib redundan. Definisi ruang bagian p63 memerlukan syarat tidak kosong agar argumen menggunakan skalar nol sah. Pembuktian keberadaan basis sebelum definisi dimensi melengkapi argumen p64. Teori ruang koordinat dan basis ini hanya untuk ruang bagian berdimensi hingga dalam lingkup sekarang.
+
+#### Latihan bertingkat
+
+##### A — Dependensi dan uji pivot
+
+1. Apakah keluarga satu vektor $(0,0)$ independen?
+2. Apakah keluarga satu vektor $(2,-1,0)$ independen?
+3. Uji $(3,-2,1)$ dan $(-6,4,-2)$.
+4. Uji $(1,2,-1)$ dan $(3,6,-2)$.
+5. Uji $(1,0),(0,1),(2,3)$ tanpa eliminasi.
+6. Uji tiga vektor $(1,2,3,0,1),(0,1,0,2,1),(0,0,0,0,0)$.
+7. Apakah pertanyaan independensi untuk $(1,2,3)$ dan $(4,5)$ terdefinisi sebagai tertulis?
+8. Uji $(1,2,0),(2,3,0),(1,0,1)$ melalui pivot.
+9. Uji $(1,0,1,2),(0,2,1,-1),(2,-2,1,5)$ dan cari hubungan.
+10. Apakah lima vektor di $\mathbb R^4$ dapat independen?
+11. Apakah tiga vektor di $\mathbb R^3$ selalu independen?
+12. Uji empat vektor $(1,0,0,0),(2,3,0,0),(1,2,4,0),(0,1,2,-1)$.
+13. Uji empat vektor $(1,0,0,0),(0,1,0,0),(0,0,1,0),(2,3,4,0)$.
+14. Berikan keluarga dependen dengan anggota yang tidak redundan.
+
+##### B — Pembuktian dan perluasan
+
+15. Jika $u,v$ independen, buktikan bahwa $2u+v$ dan $u$ independen.
+16. Jika $u+v,u-v$ dependen, buktikan $u,v$ dependen melalui kontraposisi.
+17. Jika $u,v,w$ independen, buktikan $u,u+v,u+v+w$ independen.
+18. Berikan contoh tiga vektor yang setiap pasangan independen tetapi ketiganya dependen.
+19. Buktikan bahwa menambah anggota baru pada keluarga dependen tidak dapat membuat keluarga independen.
+20. Buktikan bahwa menghapus anggota dari keluarga independen tetap menghasilkan keluarga independen.
+21. Jika $B$ independen dan $w\in\operatorname{Span}(B)$, apakah $B$ dapat diperluas menjadi keluarga independen dengan menambah $w$?
+22. Jika $u=(1,1,0), v=(0,1,1)$, tunjukkan bahwa $w=(0,0,1)$ berada di luar span lalu simpulkan independensi keluarga.
+23. Jika identitas berlaku untuk setiap bilangan bulat $n$, apakah hasil diferensiasi terhadap $n$ sebagai variabel real otomatis sah? Jelaskan.
+
+##### C — Uji ruang bagian
+
+24. Apakah $\{(x,y,z):x+y+z=2\}$ ruang bagian?
+25. Apakah $\{(x,y,z):x^2+y^2+z^2\le4\}$ ruang bagian?
+26. Apakah $\{(x_1,\ldots,x_5):x_2-3x_5=0\}$ ruang bagian?
+27. Apakah $\{(x_1,\ldots,x_4):x_3=0\}$ ruang bagian?
+28. Apakah $\{(x,y):xy=2\}$ ruang bagian?
+29. Apakah $\{(x,y):xy=0\}$ ruang bagian? Tunjukkan uji yang gagal.
+30. Apakah $\{(x,y,z):x=3y=-z\}$ ruang bagian?
+31. Apakah $\{(t,t^2,0):t\in\mathbb R\}$ ruang bagian? Apakah memuat nol?
+32. Buktikan bahwa setiap garis melalui asal dalam $\mathbb R^2$ adalah ruang bagian.
+33. Buktikan bahwa setiap bidang melalui asal dalam $\mathbb R^3$ adalah ruang bagian.
+34. Apakah $\{(x,y):x\ge0\}$ ruang bagian?
+35. Apakah himpunan kosong memenuhi definisi ruang bagian?
+36. Jelaskan perbedaan span $\{u,v\}$ dan himpunan $\{u,v\}$.
+
+##### D — Basis, koordinat, dan dimensi
+
+37. Buktikan bahwa $(1,2),(2,1)$ merupakan basis $\mathbb R^2$.
+38. Untuk basis latihan 37, tentukan koordinat $(5,4)$ dan $(1,0)$.
+39. Jika $[w]_B=(3,-2)^T$ pada basis latihan 37, tentukan $w$.
+40. Tentukan koordinat $(4,-3,1)$ dalam basis standar $\mathbb R^3$.
+41. Apakah $(1,0),(0,1),(1,1)$ basis $\mathbb R^2$? Apakah ia menjangkau ruang?
+42. Apakah $(1,0)$ saja merupakan basis $\mathbb R^2$? Apakah ia independen?
+43. Tentukan basis dan dimensi dari span $(1,2,1),(0,1,3),(2,3,-1)$, serta koordinat vektor ketiga terhadap basis tersebut.
+44. Ambil basis $((1,0,1),(0,1,0),(1,1,0))$. Verifikasi basis dan cari koordinat $(3,2,1)$ dan $(2,4,0)$ secara simultan.
+45. Apa basis dan dimensi $\{0_5\}$?
+46. Jika $\dim H=4$, bisakah lima vektor di $H$ independen?
+47. Jika $\dim H=3$, bisa dua vektor menjangkau $H$?
+48. Jika $\dim H=2$, jelaskan mengapa dua vektor independen di $H$ membentuk basis.
+49. Buktikan jika $W\subseteq H$ dan $\dim W=\dim H$, maka $W=H$.
+50. Jika ruang bagian dibangkitkan oleh empat vektor dependen, buktikan dimensinya tidak melebihi tiga.
+
+#### Evaluasi mandiri
+
+E1. Tentukan apakah $(0,0),(1,2)$ dependen dan apakah kedua anggotanya redundan.
+
+E2. Uji $(1,0,1),(2,1,0),(3,1,1)$ serta berikan hubungan nontrivial.
+
+E3. Buktikan bahwa keluarga independen dapat diperluas dengan vektor di luar span tanpa kehilangan independensi.
+
+E4. Jelaskan mengapa $x+y=0$ mendefinisikan ruang bagian, sedangkan $x+y=5$ tidak.
+
+E5. Tunjukkan bahwa $\operatorname{Span}\{(1,2,0),(0,1,1)\}$ merupakan ruang bagian terkecil yang memuat kedua vektor tersebut.
+
+E6. Buktikan keunikan representasi suatu vektor terhadap basis berurutan.
+
+E7. Ambil $B=((2,0,1),(0,1,-1),(1,0,0))$. Verifikasi basis dan cari koordinat $(4,3,2)$.
+
+E8. Untuk $H=\{(x,y,z):z=2x+y\}$, tentukan basis dan dimensi.
+
+E9. Buktikan mengapa setiap ruang bagian dari $\mathbb R^n$ memiliki basis dengan jumlah anggota paling banyak $n$.
+
+E10. Bila $q$ vektor menjangkau $H$, mengapa $q+1$ vektor di $H$ selalu dependen? Gunakan sistem homogen, lalu simpulkan semua basis berukuran sama.
+
+#### Pembahasan latihan
+
+##### A
+
+1. Dependen karena $1\cdot0=0$ merupakan kombinasi nontrivial.
+2. Independen karena vektor bukan nol, sehingga pengali yang menghasilkan nol harus nol.
+3. Dependen; vektor kedua $-2$ kali pertama.
+4. Independen. Dua komponen pertama menuntut faktor tiga, tetapi komponen ketiga seharusnya $-3$, bukan $-2$.
+5. Dependen; $2(1,0)+3(0,1)-(2,3)=0$.
+6. Dependen karena anggota ketiga nol.
+7. Tidak, karena keduanya berada di ruang koordinat berbeda.
+8. Matriks kolom $\begin{bmatrix}1&2&1\\2&3&0\\0&0&1\end{bmatrix}$. Operasi $R_2-2R_1$ memberi baris kedua $(0,-1,-2)$, sehingga tiga pivot, independen.
+9. Vektor ketiga adalah dua kali pertama dikurangi kedua. Hubungan $2u-v-w=0$ membuktikan dependensi.
+10. Tidak; paling banyak empat pivot.
+11. Tidak. Misalnya dua vektor dapat sama atau salah satu nol.
+12. Matriks kolom sudah segitiga atas dengan diagonal $1,3,4,-1$, semuanya tidak nol. Ada empat pivot, independen.
+13. Dependen; vektor terakhir $2e_1+3e_2+4e_3$.
+14. $(1,0),(2,0),(0,1)$ dependen tetapi vektor terakhir tidak dapat dibuat dari dua vektor lain.
+
+##### B
+
+15. Jika $a(2u+v)+bu=0$, maka $(2a+b)u+av=0$. Independensi memberi $a=0$, lalu $b=0$.
+16. Jika $u,v$ independen, materi membuktikan $u+v,u-v$ independen. Kontraposisinya memberi klaim.
+17. Jika $au+b(u+v)+c(u+v+w)=0$, koefisien berturut-turut $a+b+c,b+c,c$. Independensi memaksa $c=0,b=0,a=0$.
+18. $(1,0),(0,1),(1,1)$. Setiap pasangan nonkollinear, namun salah satu jumlah dua lainnya.
+19. Hubungan nontrivial lama tetap berlaku setelah menambahkan koefisien nol untuk semua anggota baru.
+20. Jika subkeluarga memiliki hubungan nontrivial, perluas dengan koefisien nol pada anggota yang dihapus. Ini bertentangan dengan independensi keluarga awal.
+21. Tidak. $w$ bergantung pada anggota lama, sehingga keluarga baru dependen.
+22. Jika $w=au+bv$, komponen pertama memaksa $a=0$ dan komponen kedua $b=0$. Komponen ketiga kemudian nol, bukan satu. Jadi $w$ di luar span. Pasangan $u,v$ independen, maka keluarga diperluas independen.
+23. Tidak. Identitas pada domain diskret tidak dengan sendirinya menentukan turunan terhadap variabel real; perpanjangan real dan syarat diferensiabilitas harus ditetapkan.
+
+##### C
+
+24. Tidak, vektor nol tidak memenuhi ruas kanan dua.
+25. Tidak, misalnya $(2,0,0)$ termasuk, tetapi dua kali vektor tersebut berada di luar.
+26. Ya. Nol memenuhi persamaan homogen. Kombinasi linear dua solusi memberi ruas kiri kombinasi dua nol.
+27. Ya. Komponen ketiga tetap nol dalam kombinasi linear.
+28. Tidak, nol tidak termasuk.
+29. Tidak. $(1,0)$ dan $(0,1)$ termasuk, tetapi jumlah $(1,1)$ tidak memenuhi.
+30. Ya. Dengan $y=t$, bentuknya $(3t,t,-3t)$, yakni span satu vektor.
+31. Memuat nol karena $t=0$. Bukan ruang bagian: $(1,1,0)$ termasuk, tetapi $(2,2,0)$ tidak.
+32. Setiap garis melalui asal memiliki bentuk $tu$ dengan $u$ tak nol. Nol diperoleh saat $t=0$; kombinasi dua kelipatan $u$ masih kelipatan $u$.
+33. Bidang tersebut dibangkitkan dua arah bebas $u,v$; bentuknya $su+tv$. Kombinasi linear dua anggota masih berbentuk demikian, dan nol ada.
+34. Tidak, skalar $-1$ membawa $(1,0)$ keluar.
+35. Tidak, karena tidak memuat nol. Syarat ketertutupan saja yang gagal menyingkirkan himpunan kosong secara vakum.
+36. Span berisi semua kombinasi linear, sedangkan $\{u,v\}$ hanya berisi vektor yang dituliskan.
+
+##### D
+
+37. Matriks $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ mereduksi menjadi $\begin{bmatrix}1&2\\0&-3\end{bmatrix}$. Dua pivot memberi independensi dan invertibilitas; keluaran mencakup semua $\mathbb R^2$.
+38. Untuk $(x,y)$, persamaan $a+2b=x,\ 2a+b=y$ memberi $a=(2y-x)/3,\ b=(2x-y)/3$. Maka koordinat $(5,4)$ adalah $(1,2)^T$, dan koordinat $(1,0)$ adalah $(-1/3,2/3)^T$.
+39. $3(1,2)-2(2,1)=(-1,4)$.
+40. $(4,-3,1)^T$.
+41. Bukan basis karena dependen, meskipun dua anggota pertama menjangkau seluruh ruang.
+42. Bukan basis karena hanya menjangkau garis horizontal. Ia independen.
+43. Vektor ketiga sama dengan dua kali pertama dikurangi kedua. Kedua vektor pertama independen karena komponen pertama memaksa koefisien pertama nol, lalu komponen kedua memaksa koefisien kedua nol. Basis dua vektor pertama, dimensi dua, koordinat vektor ketiga $(2,-1)^T$.
+44. Matriks kolom $\begin{bmatrix}1&0&1\\0&1&1\\1&0&0\end{bmatrix}$. Operasi $R_3-R_1$ memberi pivot ketiga $-1$; seluruh kolom pivot, jadi basis. Untuk ruas kanan $(3,2,1)$ dan $(2,4,0)$, baris ketiga baru memberi $-2,-2$. Koefisien ketiga pada keduanya adalah dua, sehingga hasil koordinat $(1,0,2)^T$ dan $(0,2,2)^T$.
+45. Basis kosong, dimensi nol.
+46. Tidak, melebihi ukuran basis.
+47. Tidak. Jika dua vektor menjangkau $H$, lemma pembanding akan membuat setiap tiga vektor di dalam $H$ dependen, padahal basis memiliki tiga anggota independen.
+48. Jika belum menjangkau, ambil satu vektor di luar span. Keluarga tiga vektor independen di ruang berdimensi dua mustahil.
+49. Basis $W$ independen di $H$ dan mempunyai jumlah anggota sama dengan dimensi $H$, sehingga ia juga basis $H$. Span keduanya sama.
+50. Hapus anggota redundan; tiga anggota tersisa masih menjangkau ruang. Lemma pembanding memberi dimensi paling besar tiga.
+
+#### Pembahasan evaluasi
+
+E1. Dependen, sebab vektor nol merupakan anggota. Vektor nol dapat dihapus tanpa mengubah span. Tetapi $(1,2)$ tidak bisa dihapus tanpa kehilangan garis yang dibangkitkannya.
+
+E2. Vektor ketiga sama dengan jumlah dua pertama. Hubungan dengan koefisien $(1,1,-1)$ menghasilkan nol.
+
+E3. Untuk hubungan $\sum_i c_iv_i+dw=0$, jika $d\ne0$, kita dapat menuliskan $w$ sebagai kombinasi linear keluarga awal, kontradiksi. Jadi $d=0$, dan independensi awal memaksa semua $c_i=0$.
+
+E4. Himpunan homogen memuat nol dan ruas kiri dari kombinasi linear tetap merupakan kombinasi ruas kiri nol. Himpunan kedua tidak memuat nol.
+
+E5. Span memuat nol dan tertutup terhadap kombinasi linear, sebagaimana diperoleh dari distribusi koefisien. Setiap ruang bagian yang memuat kedua vektor harus memuat semua kombinasi linearnya, sehingga memuat span tersebut.
+
+E6. Basis menjamin keberadaan melalui sifat menjangkau. Jika dua daftar koefisien menghasilkan vektor sama, selisihnya memberi hubungan nol. Independensi memaksa setiap selisih koefisien nol; daftar sama.
+
+E7. Dalam persamaan $a(2,0,1)+b(0,1,-1)+c(1,0,0)=(x,y,z)$, persamaan kedua memberi $b=y$, ketiga memberi $a=z+y$, dan pertama memberi $c=x-2(z+y)$. Solusi unik tersedia untuk setiap ruas kanan, sehingga basis. Untuk $(4,3,2)$, koordinat $(5,3,-6)^T$. Verifikasi $5(2,0,1)+3(0,1,-1)-6(1,0,0)=(4,3,2)$.
+
+E8. $H=\{x(1,0,2)+y(0,1,1):x,y\in\mathbb R\}$. Kedua vektor menjangkau $H$ dan independen dari komponen pertama serta kedua. Basis berisi kedua vektor, dimensi dua.
+
+E9. Mulai keluarga kosong. Selama belum menjangkau ruang, pilih vektor di luar span. Setiap pilihan mempertahankan independensi. Lebih dari $n$ anggota independen di $\mathbb R^n$ tidak mungkin, maka proses harus berhenti dengan keluarga yang menjangkau $H$. Itu basis; untuk ruang nol proses langsung selesai.
+
+E10. Nyatakan setiap $v_j$, $j=1,\ldots,q+1$, sebagai kombinasi dari $q$ vektor pembentuk. Matriks koefisien mempunyai $q$ baris dan $q+1$ kolom. Ada solusi homogen tak nol; memakai koefisien itu pada $v_j$ memberi kombinasi nol nontrivial. Jika dua basis memiliki ukuran berbeda, basis yang lebih besar independen tetapi dijangkau oleh basis yang lebih kecil, kontradiksi.
+
+#### Cek penguasaan
+
+Anda seharusnya dapat membedakan satu vektor redundan dari suatu keluarga dependen, membuktikan syarat ruang bagian dengan kombinasi linear, dan menemukan basis tanpa hanya memilih banyaknya vektor.
+
+Jika masih bingung tentang keberadaan basis dan makna dimensi, ulangi E9–E10: di situlah definisi dimensi memperoleh dasar pembuktian, bukan sekadar intuisi ruang fisik.
+
+### Bab 4.1 B — Basis, ruang nol, ruang kolom, dan rank
+
+#### Dari daftar vektor menuju struktur ruang
+
+Pada bagian sebelumnya, kita mempelajari subruang, bentangan linear, bebas linear, basis, dan dimensi. Sekarang kita ingin menggunakan konsep-konsep tersebut untuk membaca informasi yang tersimpan dalam satu matriks.
+
+Matriks $A$ berukuran $m\times n$ menerima vektor $x\in\mathbb R^n$ dan menghasilkan $Ax\in\mathbb R^m$. Berapa arah masukan yang hilang? Berapa arah keluaran yang dapat dicapai? Apakah suatu keluaran menentukan masukannya secara tunggal?
+
+Pertanyaan itu dapat dijawab oleh aljabar linear tanpa harus mencoba semua vektor.
+
+#### 1. Memperluas dan mereduksi basis (LA04.08)
+
+Ingat bahwa basis suatu subruang $H\subseteq\mathbb R^n$ adalah daftar vektor bebas linear yang membentang seluruh $H$. **Basis** berasal dari Yunani *basis*, yang berarti langkah atau landasan. Ia bukan sekadar kumpulan vektor yang mudah ditulis. Ia harus cukup banyak untuk menghasilkan semua vektor dalam ruang, tetapi tidak boleh mempunyai anggota yang berlebihan.
+
+Pada ruang berdimensi hingga, dua cara membangun basis sangat berguna:
+
+- Memulai dari daftar bebas linear, kemudian menambah vektor yang diperlukan.
+- Memulai dari daftar yang membentang ruang, kemudian menyingkirkan vektor yang berlebihan.
+
+Kita akan membuktikan mengapa proses-proses itu bekerja.
+
+##### Menambah satu vektor tanpa kehilangan kebebasan
+
+Misalkan $v_1,\ldots,v_k$ bebas linear. Ambil $w$ yang tidak berada pada $\operatorname{span}\{v_1,\ldots,v_k\}$. Kita ingin membuktikan daftar baru $v_1,\ldots,v_k,w$ masih bebas linear.
+
+Andaikan
+
+```math
+c_1v_1+\cdots+c_kv_k+dw=0.
+```
+
+Jika $d\ne0$, kita dapat menyelesaikan persamaan tersebut untuk $w$.
+
+```math
+w=-\frac{c_1}{d}v_1-\cdots-\frac{c_k}{d}v_k.
+```
+
+Ruas kanan terletak dalam bentangan daftar lama. Ini bertentangan dengan pemilihan $w$. Maka $d=0$. Karena daftar lama bebas linear, semua $c_i=0$. Jadi daftar baru bebas linear.
+
+Kesimpulan ini memberi kriteria sederhana: vektor di luar bentangan menambah satu arah bebas; vektor di dalam bentangan tidak menambah arah bebas.
+
+##### Perluasan basis
+
+Misalkan $H$ subruang berdimensi $p$. Kita punya daftar bebas linear $v_1,\ldots,v_k$ dalam $H$. Jika daftar itu belum membentang $H$, ambil vektor $w\in H$ di luar bentangannya. Berdasarkan bukti di atas, tambahkan $w$ tanpa kehilangan kebebasan.
+
+Teruskan sampai seluruh $H$ terbentang. Proses berhenti karena tidak ada daftar bebas linear dengan lebih dari $p$ anggota di $H$. Jika kita belum mengetahui dimensi $H$, batas $n$ dari lingkungan $\mathbb R^n$ sudah cukup untuk menunjukkan proses berhenti.
+
+Daftar akhir merupakan basis. Jadi setiap daftar bebas linear dalam ruang berdimensi hingga dapat **diperluas** menjadi basis ruang itu.
+
+Contoh: dalam $\mathbb R^3$, ambil $v=(1,2,0)^T$. Vektor $e_2=(0,1,0)^T$ tidak merupakan kelipatan $v$. Jadi $\{v,e_2\}$ bebas linear. Kedua vektor terletak pada bidang $x_3=0$, sehingga $e_3=(0,0,1)^T$ berada di luar bentangan mereka.
+
+Hasil akhirnya ialah basis
+
+```math
+B=\{(1,2,0)^T,(0,1,0)^T,(0,0,1)^T\}.
+```
+
+Pilihan itu bukan satu-satunya. Kita dapat menambahkan vektor lain yang memenuhi syarat keluar dari bentangan.
+
+##### Reduksi daftar pembentang
+
+Misalkan daftar $v_1,\ldots,v_k$ membentang $H$, tetapi tidak bebas linear. Sebab itu ada relasi bukan trivial
+
+```math
+c_1v_1+\cdots+c_kv_k=0,
+```
+
+dengan sedikitnya satu koefisien $c_j\ne0$. Selesaikan untuk $v_j$:
+
+```math
+v_j=-\sum_{i\ne j}\frac{c_i}{c_j}v_i.
+```
+
+Vektor $v_j$ dapat dibuat dari anggota lain. Jika dihapus, bentangan tidak berubah. Ulangi penghapusan sampai daftar bebas linear. Karena jumlah awal berhingga, prosedur selesai. Hasilnya masih membentang $H$, sehingga merupakan basis.
+
+Contoh: daftar
+
+```math
+v_1=(1,0,2)^T,\quad v_2=(0,1,-1)^T,\quad v_3=(2,-3,7)^T
+```
+
+memenuhi $v_3=2v_1-3v_2$. Dua vektor pertama bebas linear karena dua komponen awalnya berbeda secara bebas. Jadi daftar $\{v_1,v_2\}$ merupakan basis dari bentangan ketiganya. Menghapus $v_3$ tidak membuat ruang mengecil.
+
+##### Kriteria jumlah anggota sama dengan dimensi
+
+Jika $\dim H=p$, maka untuk daftar berisi tepat $p$ vektor dalam $H$:
+
+- Jika bebas linear, daftar itu basis.
+- Jika membentang $H$, daftar itu basis.
+
+Untuk pernyataan pertama, jika daftar bebas itu tidak membentang $H$, kita dapat menambah satu vektor bebas. Ini melahirkan $p+1$ vektor bebas, bertentangan dengan dimensi $p$.
+
+Untuk pernyataan kedua, jika daftar pembentang tidak bebas, kita dapat mereduksinya menjadi suatu basis dengan kurang dari $p$ vektor. Ini bertentangan dengan fakta bahwa seluruh basis $H$ memiliki tepat $p$ anggota.
+
+Dimensi adalah ukuran jumlah arah bebas, bukan jumlah vektor dalam sembarang daftar. Ruang nol $\{0\}$ memiliki basis kosong dan dimensi 0. Daftar yang hanya berisi vektor nol bukan basis karena tidak bebas linear.
+
+Dalam $\mathbb R^2$, dua vektor bebas membentuk basis. Dalam $\mathbb R^3$, tiga vektor membentuk basis tepat ketika tidak semuanya terletak dalam satu bidang linear melalui titik asal. Syarat bebas linear tetap lebih aman daripada menebak dari gambar, terutama di ruang berdimensi lebih tinggi.
+
+##### Koordinat terhadap basis
+
+**Koordinat** (*coordinate*, dari unsur Latin *co-* bersama dan *ordinare*, mengatur) adalah koefisien yang menyatakan suatu vektor sebagai kombinasi basis yang telah diurutkan.
+
+Jika $B=(b_1,\ldots,b_p)$ basis dari $H$, maka setiap $v\in H$ memiliki representasi unik
+
+```math
+v=c_1b_1+\cdots+c_pb_p.
+```
+
+Kita menulis
+
+```math
+[v]_B=\begin{pmatrix}c_1\\ \vdots\\c_p\end{pmatrix}\in\mathbb R^p.
+```
+
+Vektor asli terletak di $H\subseteq\mathbb R^n$, sedangkan koordinatnya berada di $\mathbb R^p$. Kedua objek tidak harus berukuran sama. Perubahan urutan basis mengubah urutan koefisien.
+
+Untuk menentukan koordinat, susun basis sebagai kolom matriks $M=[\,b_1\ \cdots\ b_p\,]$, lalu selesaikan $Mc=v$. Matriks diperbesar $[M\mid v]$ dapat dieliminasi seperti sistem lain. Karena basis bebas dan membentang $H$, sistem ini memiliki tepat satu solusi untuk $v\in H$.
+
+Contoh basis bidang dalam $\mathbb R^3$:
+
+```math
+b_1=(1,2,0)^T,\qquad b_2=(0,1,3)^T.
+```
+
+Cari koordinat $v=(4,6,-6)^T$. Susun matriks diperbesar.
+
+```math
+\left(\begin{array}{cc|c}
+1&0&4\\
+2&1&6\\
+0&3&-6
+\end{array}\right)
+\longrightarrow
+\left(\begin{array}{cc|c}
+1&0&4\\
+0&1&-2\\
+0&0&0
+\end{array}\right).
+```
+
+Dari sini $[v]_B=(4,-2)^T$. Baris nol paling bawah menegaskan bahwa persamaan ketiga juga konsisten. Pemeriksaan langsung:
+
+```math
+4b_1-2b_2=(4,8,0)^T-(0,2,6)^T=(4,6,-6)^T.
+```
+
+Untuk mencari koordinat beberapa vektor sekaligus, letakkan mereka sebagai beberapa kolom ruas kanan. Jika $M$ memiliki $p$ kolom bebas, hasil eliminasi tiap ruas kanan memberi koordinatnya apabila konsisten. Basis subruang tidak menjamin semua vektor di lingkungan $\mathbb R^n$ dapat direpresentasikan.
+
+**Dasar pengetahuan.** Perluasan dan reduksi basis adalah teorema berdimensi hingga dari relasi linear. Koordinat unik diperoleh dari definisi basis. Kita tidak memilih koefisien berdasarkan gambar jika ketunggalannya belum dijamin.
+
+#### 2. Ruang nol, kernel, dan arah bebas (LA04.09)
+
+Untuk $A\in\mathbb R^{m\times n}$, definisikan
+
+```math
+N(A)=\{x\in\mathbb R^n:Ax=0\}.
+```
+
+Ruang ini disebut **ruang nol** (*null space*) atau **kernel**. Istilah *null* berasal dari Latin *nullus*, tidak ada; *kernel* berasal dari bahasa Inggris Kuno *cyrnel*, inti atau biji kecil. Makna matematisnya adalah himpunan masukan yang dipetakan ke vektor nol.
+
+Jangan salah mengartikan kernel sebagai satu vektor nol. Kadang-kadang kernel hanya $\{0\}$, tetapi kadang-kadang ia mengandung banyak vektor bukan nol.
+
+##### Ruang nol adalah subruang
+
+Pertama, $A0=0$, sehingga $0\in N(A)$. Jika $x,y\in N(A)$ dan $c,d\in\mathbb R$, maka
+
+```math
+A(cx+dy)=cAx+dAy=0.
+```
+
+Jadi setiap kombinasi linear $cx+dy$ juga berada dalam $N(A)$. Ketertutupan ini membuktikan bahwa $N(A)$ ialah subruang $\mathbb R^n$.
+
+##### Menemukan basis dengan variabel bebas
+
+Ambil
+
+```math
+A=\begin{pmatrix}
+1&2&-1&3\\
+2&4&-1&7\\
+-1&-2&0&-2
+\end{pmatrix}.
+```
+
+Lakukan operasi $R_2\leftarrow R_2-2R_1$ dan $R_3\leftarrow R_3+R_1$.
+
+```math
+\begin{pmatrix}1&2&-1&3\\0&0&1&1\\0&0&-1&1\end{pmatrix}.
+```
+
+Selanjutnya $R_3\leftarrow R_3+R_2$ menghasilkan baris terakhir $(0,0,0,2)$. Ini memberi tiga pivot di kolom 1, 3, dan 4. Variabel bebas hanya $x_2$.
+
+Dari sistem homogen yang telah direduksi, kita peroleh $x_4=0$, $x_3=0$, dan $x_1=-2x_2$. Jadi
+
+```math
+x=x_2(-2,1,0,0)^T,
+\qquad N(A)=\operatorname{span}\{(-2,1,0,0)^T\}.
+```
+
+Ruang nol ini berdimensi satu. Verifikasi pada matriks awal:
+
+```math
+A(-2,1,0,0)^T=(0,0,0)^T.
+```
+
+Untuk contoh yang memiliki dua variabel bebas, gunakan
+
+```math
+B=\begin{pmatrix}1&3&-2&0\\0&0&1&4\\2&6&-3&4\end{pmatrix}.
+```
+
+Baris ketiga adalah dua kali baris pertama ditambah baris kedua. Setelah menghapus ketergantungan baris, persamaan nonnol ialah
+
+```math
+x_1+3x_2-2x_3=0,\qquad x_3+4x_4=0.
+```
+
+Ambil $x_2=s$ dan $x_4=t$. Maka $x_3=-4t$ dan $x_1=-3s-8t$.
+
+```math
+x=s(-3,1,0,0)^T+t(-8,0,-4,1)^T.
+```
+
+Basis ruang nol adalah kedua vektor arah bebas di atas. Kedua vektor bebas linear karena pada posisi 2 dan 4, komponen masing-masing membentuk vektor koordinat $(1,0)$ dan $(0,1)$.
+
+##### Bukti metode umum
+
+Misalkan setelah reduksi baris, variabel bebas berjumlah $q$. Namai indeks bebas $j_1,\ldots,j_q$. Sistem homogen selalu konsisten karena memiliki solusi nol. Setiap pilihan parameter bebas $t_1,\ldots,t_q$ menghasilkan tepat satu pilihan variabel pivot melalui substitusi.
+
+Untuk setiap $\ell=1,\ldots,q$, bentuk vektor $w_\ell$ dengan mengambil $t_\ell=1$ dan semua parameter lain nol, lalu menyelesaikan variabel pivot.
+
+Setiap solusi adalah kombinasi
+
+```math
+x=t_1w_1+\cdots+t_qw_q,
+```
+
+karena perhitungan komponen pivot berlangsung linear terhadap parameter bebas. Dengan demikian, $w_1,\ldots,w_q$ membentang $N(A)$.
+
+Untuk membuktikan bebas linear, andaikan $\sum_\ell c_\ell w_\ell=0$. Komponen pada posisi $j_\ell$ dari kombinasi itu adalah $c_\ell$, karena $w_\ell$ memiliki satu pada posisi bebasnya dan nol pada posisi bebas lain. Jadi semua $c_\ell=0$.
+
+Inilah alasan bahwa vektor arah bebas benar-benar sebuah basis, bukan sekadar daftar yang kebetulan membentang ruang.
+
+```math
+\dim N(A)=\text{jumlah variabel bebas}.
+```
+
+Dimensi kernel sering disebut **nullitas** (*nullity*). Dengan nol variabel bebas, basis ruang nol adalah daftar kosong dan nullitas 0. Untuk matriks nol $O_{m\times n}$, setiap masukan memenuhi $Ox=0$, sehingga $N(O)=\mathbb R^n$ dan nullitas $n$.
+
+##### Himpunan solusi tak homogen
+
+Jika $Ax=b$ konsisten dan $x_0$ salah satu solusi, maka setiap solusi lain dapat ditulis
+
+```math
+x=x_0+z,\quad z\in N(A).
+```
+
+Buktinya: $A(x-x_0)=b-b=0$. Sebaliknya, untuk setiap $z\in N(A)$, $A(x_0+z)=b+0=b$. Himpunan solusi ini adalah translasi ruang nol. Jika $b\ne0$, himpunan tersebut tidak mengandung nol dan bukan subruang.
+
+**Dasar pengetahuan.** Basis ruang nol diperoleh dengan eliminasi sistem homogen dan bukti bebas linear melalui posisi bebas. Banyaknya parameter yang ditulis tidak cukup; kita harus memastikan parameter benar-benar independen.
+
+#### 3. Ruang kolom dan citra transformasi (LA04.10)
+
+Untuk $A=[\,a_1\ \cdots\ a_n\,]$, definisikan ruang kolom
+
+```math
+C(A)=\operatorname{span}\{a_1,\ldots,a_n\}.
+```
+
+Karena $Ax=x_1a_1+\cdots+x_na_n$, definisi ini sama dengan
+
+```math
+C(A)=\{Ax:x\in\mathbb R^n\}\subseteq\mathbb R^m.
+```
+
+Istilah lain adalah **citra** (*image*, dari Latin *imago*, gambaran) transformasi $x\mapsto Ax$. Istilah *range* juga dipakai untuk himpunan hasil aktual. Ruang kolom adalah subruang karena bentangan selalu subruang.
+
+Kernel berada di ruang masukan $\mathbb R^n$. Ruang kolom berada di ruang keluaran $\mathbb R^m$. Pembedaan ini harus tetap dijaga ketika ukuran matriks tidak persegi.
+
+##### Pivot menunjuk kolom asal
+
+Misalkan
+
+```math
+A=\begin{pmatrix}
+1&2&3&0\\
+2&4&7&1\\
+1&2&4&1
+\end{pmatrix}.
+```
+
+Eliminasi menggunakan $R_2\leftarrow R_2-2R_1$ dan $R_3\leftarrow R_3-R_1$. Kemudian kurangi baris ketiga dengan baris kedua.
+
+```math
+U=\begin{pmatrix}
+1&2&3&0\\
+0&0&1&1\\
+0&0&0&0
+\end{pmatrix}.
+```
+
+Kolom pivot ialah 1 dan 3. Ini berarti basis ruang kolom $C(A)$ adalah kolom **asli** nomor 1 dan 3:
+
+```math
+C(A)=\operatorname{span}\{(1,2,1)^T,(3,7,4)^T\}.
+```
+
+Kolom asli nomor 2 adalah dua kali kolom pertama. Kolom asli nomor 4 adalah kolom ketiga dikurangi tiga kali kolom pertama. Jadi relasinya
+
+```math
+a_2=2a_1,\qquad a_4=a_3-3a_1.
+```
+
+Kedua vektor basis bebas linear. Misalnya, komponen pertama relasi $\alpha a_1+\beta a_3=0$ memberi $\alpha+3\beta=0$, komponen kedua memberi $2\alpha+7\beta=0$. Substitusi menghasilkan $\beta=0$, kemudian $\alpha=0$.
+
+##### Mengapa hubungan kolom bertahan?
+
+Setiap operasi baris elementer dapat direpresentasikan sebagai perkalian kiri oleh matriks elementer invertibel. Rangkaian operasi memberi $U=EA$ dengan $E$ invertibel. Jika $u_j=Ea_j$ adalah kolom hasil reduksi, maka
+
+```math
+\sum_j c_j u_j=E\left(\sum_j c_j a_j\right).
+```
+
+Karena $E$ invertibel, ruas kiri sama dengan nol tepat ketika jumlah dalam kurung nol. Jadi setiap relasi linear antar-kolom pada $U$ berlaku persis pada kolom-kolom $A$, dengan koefisien sama; demikian pula kebalikannya.
+
+Untuk matriks eselon baris tereduksi $R$ (*reduced row echelon form*, RREF), kolom pivot mempunyai satu pada posisi pivot masing-masing, dan nol pada semua posisi lain. Dengan $r$ pivot, kolom-kolom itu membentuk $r$ vektor koordinat pada baris nonnol dan bebas linear.
+
+Setiap kolom nonpivot memiliki nol pada baris nol, sehingga merupakan kombinasi dari kolom-kolom pivot. Koefisiennya dapat langsung dibaca dari entri pada baris pivot di RREF.
+
+Karena relasi seluruh kolom dilestarikan oleh $E$, kolom pivot asli dari $A$ juga bebas linear dan membentang $C(A)$. Jadi metode ini bekerja untuk setiap matriks.
+
+##### Mengapa tidak mengambil kolom hasil reduksi sebagai basis ruang asli?
+
+Operasi baris umumnya mengubah arah vektor keluaran. Kita mempunyai $C(U)=E(C(A))$, tetapi belum tentu $C(U)=C(A)$.
+
+Pada contoh sebelumnya, setiap vektor dalam $C(U)$ mempunyai komponen ketiga nol. Kolom awal $(1,2,1)^T\in C(A)$ memiliki komponen ketiga satu. Maka kedua ruang kolom berbeda.
+
+Perhatikan pernyataan yang tepat: **ada** vektor dalam $C(A)$ dengan komponen ketiga tidak nol. Bukan berarti semua vektor di $C(A)$ memiliki komponen ketiga tidak nol; vektor nol pasti tetap berada di ruang tersebut.
+
+**Dasar pengetahuan.** Relasi kolom dipertahankan oleh transformasi kiri invertibel. Ruang kolom asli belum tentu dipertahankan sebagai himpunan yang sama. Inilah perbedaan antara struktur relasi linear dan letak geometris ruang.
+
+#### 4. Ruang baris, rank, dan teorema rank-nullitas (LA04.11)
+
+**Rank** (*rank*, dari bahasa Prancis Kuno *ranc*, barisan atau derajat) menyatakan jumlah arah bebas yang dapat dicapai oleh matriks. Definisi
+
+```math
+\operatorname{rank}(A)=\dim C(A).
+```
+
+Karena basis ruang kolom dapat diperoleh dari indeks pivot, rank sama dengan jumlah pivot.
+
+Definisikan juga **ruang baris** (*row space*) sebagai bentangan semua baris dari $A$, dipandang sebagai vektor di $\mathbb R^n$. Jika kita ingin menganggap semua vektor sebagai kolom, kita dapat mentranspos setiap baris sebelum mengambil bentangannya.
+
+##### Operasi baris mempertahankan ruang baris
+
+Setiap baris baru hasil operasi elementer merupakan kombinasi linear baris lama, sehingga ruang baris baru terkandung dalam ruang baris lama. Operasi elementer dapat dibalik. Dengan argumen yang sama, ruang baris lama terkandung dalam ruang baris baru. Karena kedua inklusi berlaku, kedua ruang baris sama.
+
+Jadi, untuk mencari basis ruang baris, kita boleh menggunakan baris-baris nonnol dari matriks eselon. Berbeda dengan basis ruang kolom, kita tidak perlu kembali ke baris asal.
+
+Mengapa baris nonnol matriks eselon bebas linear? Ambil kombinasi linear yang menghasilkan nol. Lihat posisi pivot baris teratas: pada kolom itu semua baris di bawahnya nol. Koefisien baris teratas harus nol. Setelah menghapus suku tersebut, lihat pivot baris berikutnya. Dengan meneruskan proses, kita memperoleh semua koefisien nol.
+
+Karena setiap baris eselon yang nonnol memiliki satu pivot, jumlahnya sama dengan rank.
+
+Dengan demikian,
+
+```math
+\dim(\text{ruang baris }A)=\dim C(A)=\operatorname{rank}(A).
+```
+
+Hal ini juga membuktikan $\operatorname{rank}(A^T)=\operatorname{rank}(A)$, karena ruang kolom $A^T$ adalah ruang baris $A$ setelah memperlakukan baris sebagai kolom.
+
+##### Teorema rank-nullitas
+
+Untuk matriks $m\times n$, misalkan terdapat $r$ pivot. Ada $r$ variabel pivot dalam sistem $Ax=0$, dan $n-r$ variabel bebas.
+
+Dari hasil bagian sebelumnya, $\dim N(A)=n-r$ dan $\operatorname{rank}(A)=r$. Maka
+
+```math
+\boxed{\operatorname{rank}(A)+\dim N(A)=n}.
+```
+
+Ini disebut **teorema rank-nullitas** (*rank-nullity theorem*). Ruas kanan adalah jumlah **kolom** $n$, yaitu dimensi ruang masukan, bukan jumlah baris $m$.
+
+Karena matriks dengan $m$ baris memiliki paling banyak $m$ pivot dan matriks dengan $n$ kolom memiliki paling banyak $n$ pivot,
+
+```math
+0\le\operatorname{rank}(A)\le\min(m,n),
+\qquad \dim N(A)\ge n-\min(m,n).
+```
+
+Misalnya, suatu matriks $3\times7$ paling banyak memiliki rank 3; nullitasnya sekurang-kurangnya 4. Jika ranknya 2, nullitas tepat 5.
+
+Rumus rank-nullitas tidak menjamin bahwa kernel dan ruang kolom dari matriks persegi selalu saling melengkapi. Kita hanya menjumlahkan dimensi dua subruang yang berasal dari domain dan kodomain transformasi. Pada bagian akhir kita akan melihat contoh ketika dua ruang itu malah berimpit.
+
+##### Contoh terpadu
+
+Pertimbangkan matriks
+
+```math
+A=\begin{pmatrix}1&0&2\\2&0&4\\0&1&-1\\1&1&1\end{pmatrix}.
+```
+
+Baris kedua dua kali baris pertama; baris keempat jumlah baris pertama dan ketiga. Setelah eliminasi dan pertukaran yang sesuai, RREF adalah
+
+```math
+R=\begin{pmatrix}1&0&2\\0&1&-1\\0&0&0\\0&0&0\end{pmatrix}.
+```
+
+- Basis ruang baris: $(1,0,2)$ dan $(0,1,-1)$, dibaca dari $R$.
+- Basis ruang kolom: $(1,2,0,1)^T$ dan $(0,0,1,1)^T$, diambil dari kolom asli 1 dan 2.
+- Basis ruang nol: $(-2,1,1)^T$, diperoleh dari $x_1=-2x_3$ dan $x_2=x_3$.
+- Rank 2, nullitas 1, dan jumlahnya 3 sama dengan banyak kolom.
+
+Setiap basis tersebut menghasilkan subruang yang berlainan. Jangan menggunakan vektor basis ruang baris untuk menggantikan vektor basis ruang kolom hanya karena keduanya memiliki jumlah anggota sama.
+
+**Dasar pengetahuan.** Kesamaan rank baris dan kolom dibuktikan melalui dua jenis basis yang ditunjuk oleh pivot. Rank-nullitas adalah identitas dimensi dari jumlah posisi pivot dan bebas, bukan hasil pengamatan numerik.
+
+#### 5. Rank penuh, ketunggalan, dan keberadaan solusi (LA04.12)
+
+Diberikan transformasi linear $T:\mathbb R^n\to\mathbb R^m$, $T(x)=Ax$. Istilah **injektif** dari Latin *inicere*, memasukkan, berarti masukan berbeda tidak menghasilkan keluaran yang sama. Istilah **surjektif** dari unsur *sur-* (di atas atau onto) dan akar Latin *iacere* (melempar) berarti setiap keluaran dalam kodomain memiliki setidaknya satu masukan.
+
+Dengan kata lain:
+
+- Injektif: $Ax_1=Ax_2$ mengharuskan $x_1=x_2$.
+- Surjektif: untuk setiap $b\in\mathbb R^m$, ada paling sedikit satu $x$ dengan $Ax=b$.
+
+Kedua sifat berbeda. Jangan menyimpulkan salah satunya dari yang lain tanpa memeriksa ukuran dan rank.
+
+##### Injektif setara dengan kernel nol
+
+Jika $N(A)=\{0\}$ dan $Ax_1=Ax_2$, maka $A(x_1-x_2)=0$. Karena satu-satunya anggota kernel adalah nol, $x_1=x_2$. Jadi transformasi injektif.
+
+Sebaliknya, jika transformasi injektif, setiap $x\in N(A)$ memenuhi $Ax=A0$. Injektivitas memaksa $x=0$. Maka $N(A)=\{0\}$.
+
+Dengan rank-nullitas, kondisi ini setara dengan rank $n$ (pivot pada setiap kolom). Kita menyebutnya **rank kolom penuh**. Karena rank $\le m$, kondisi ini tidak mungkin bila $n\gt m$.
+
+Untuk sistem $Ax=b$ dengan rank kolom penuh, terdapat **paling banyak satu** solusi. Jika $b\in C(A)$, terdapat satu dan hanya satu solusi. Jika $b$ berada di luar $C(A)$, tidak ada solusi meskipun transformasinya injektif.
+
+##### Surjektif setara dengan ruang kolom penuh
+
+Transformasi $x\mapsto Ax$ surjektif tepat ketika $C(A)=\mathbb R^m$. Ini setara dengan $r=m$, karena dimensi ruang kolom sama dengan dimensi ruang keluaran. Dengan kata lain, setiap baris memiliki pivot. Kondisi ini disebut **rank baris penuh**; tidak mungkin bila $m\gt n$.
+
+Jika $n\gt m$ dan rank baris penuh, kernel berdimensi $n-m\gt 0$. Setiap ruas kanan mempunyai solusi, tetapi karena kernel bukan nol, setiap solusi dapat ditambah sembarang kelipatan vektor kernel bukan nol. Jadi ada tak hingga solusi.
+
+Bila rank kurang dari $m$, terdapat ruas kanan yang tidak dapat dicapai. Bila rank kurang dari $n$, setiap ruas kanan yang dapat dicapai mempunyai tak hingga solusi. Kedua pernyataan berasal dari definisi ruang kolom dan bentuk $x_0+N(A)$.
+
+##### Tiga bentuk yang perlu dibedakan
+
+**Matriks tinggi:** $m\gt n$. Surjektivitas tidak mungkin; injektivitas mungkin jika semua kolom bebas. Contoh
+
+```math
+A=\begin{pmatrix}1&0\\0&1\\1&2\end{pmatrix}.
+```
+
+Ranknya 2, sehingga kernel nol. Untuk $b=(3,1,5)^T$, solusi $(3,1)^T$ unik. Untuk $(3,1,4)^T$, tidak ada solusi.
+
+**Matriks lebar:** $m\lt n$. Injektivitas tidak mungkin; surjektivitas mungkin. Contoh
+
+```math
+B=\begin{pmatrix}1&0&2\\0&1&-3\end{pmatrix}.
+```
+
+Ranknya 2. Setiap $b=(b_1,b_2)^T$ memiliki solusi
+
+```math
+x=(b_1-2t,\ b_2+3t,\ t)^T,\qquad t\in\mathbb R.
+```
+
+**Matriks persegi:** $m=n$. Kolom rank penuh, baris rank penuh, kernel nol, ruang kolom seluruh kodomain, dan invertibilitas adalah kondisi yang setara. Jika rank kurang dari $n$, matriks tidak injektif maupun surjektif.
+
+**Batas penting.** Matriks persegi panjang dengan rank maksimal $\min(m,n)$ disebut rank penuh, tetapi belum tentu memiliki invers dua sisi. Ketunggalan untuk ruas kanan yang konsisten bukan jaminan keberadaan solusi untuk semua ruas kanan.
+
+##### Klasifikasi umum sistem
+
+Untuk $A$ berukuran $m\times n$ dengan rank $r$:
+
+- Jika $b\notin C(A)$, tidak ada solusi.
+- Jika $b\in C(A)$ dan $r=n$, tepat satu solusi.
+- Jika $b\in C(A)$ dan $r\lt n$, tak hingga solusi dengan $n-r$ parameter bebas.
+
+Semua solusi tak homogen yang konsisten adalah translasi dari satu kernel yang sama. Mengganti ruas kanan tidak mengubah dimensi kernel.
+
+#### 6. Irisan kernel dan citra, pangkat, serta rank produk (LA04.13)
+
+Ketika $A$ persegi berukuran $n\times n$, kernel dan ruang kolom berada di $\mathbb R^n$ yang sama. Maka kita dapat membicarakan irisannya. Jika $m\ne n$, kita tidak langsung mengiris kernel dan ruang kolom karena keduanya berada di ruang yang berbeda.
+
+##### Apakah kernel dan ruang kolom selalu berbeda?
+
+Tidak. Ambil
+
+```math
+A=\begin{pmatrix}0&5\\0&0\end{pmatrix}.
+```
+
+Untuk $x=(u,v)^T$, $Ax=(5v,0)^T$. Maka $Ax=0$ tepat ketika $v=0$, sehingga
+
+```math
+N(A)=\operatorname{span}\{(1,0)^T\}.
+```
+
+Setiap keluaran $Ax$ juga kelipatan $(1,0)^T$. Jadi
+
+```math
+C(A)=\operatorname{span}\{(1,0)^T\}=N(A).
+```
+
+Keduanya adalah garis yang sama. Meski rank + nullitas $=1+1=2$, gabungan bentangan dua ruang ini hanya satu dimensi. Rumus rank-nullitas tidak menyatakan bahwa kedua ruang saling tegak lurus atau saling melengkapi.
+
+##### Pangkat dan perluasan kernel
+
+Untuk matriks persegi $A$, jika $x\in N(A)$, maka $Ax=0$. Mengalikan sekali lagi menghasilkan $A^2x=A(Ax)=0$. Jadi
+
+```math
+N(A)\subseteq N(A^2).
+```
+
+Argumen yang sama menunjukkan $N(A^k)\subseteq N(A^{k+1})$ bagi $k\ge1$.
+
+Apakah sebaliknya selalu benar? Pada contoh $A$ di atas, $A^2=O$. Maka $N(A^2)=\mathbb R^2$, yang lebih besar dari $N(A)$. Vektor $e_2$ tidak berada di $N(A)$ tetapi berada di $N(A^2)$.
+
+Citra pangkat bergerak dengan arah sebaliknya:
+
+```math
+C(A^{k+1})\subseteq C(A^k).
+```
+
+Sebab $A^{k+1}x=A^k(Ax)$ merupakan hasil dari $A^k$ pada suatu masukan. Jadi dimensi kernel tidak berkurang ketika pangkat meningkat, dan rank tidak bertambah. Dalam ruang berdimensi hingga, rangkaian dimensi ini tidak dapat berubah dengan ketat selamanya.
+
+Ada hubungan tepat antara irisan dan kernel pangkat kedua. Batasi peta $x\mapsto Ax$ pada $N(A^2)$. Jika $x$ berada di subruang ini, $Ax\in C(A)$ dan $A(Ax)=0$, sehingga $Ax\in N(A)\cap C(A)$. Sebaliknya, jika $y\in N(A)\cap C(A)$, tuliskan $y=Ax$; karena $Ay=0$, kita mempunyai $A^2x=0$. Jadi citra peta yang dibatasi tersebut tepat sama dengan irisan.
+
+Kernelnya ialah $N(A)$, karena $N(A)\subseteq N(A^2)$. Maka rank-nullitas untuk peta terbatas (gunakan basis domain $N(A^2)$ dan kodomain irisan) memberi
+
+```math
+\dim N(A^2)=\dim N(A)+\dim\bigl(N(A)\cap C(A)\bigr).
+```
+
+Ini menunjukkan bahwa perluasan kernel pangkat kedua terjadi tepat ketika irisan kernel dan citra memuat vektor bukan nol. Tidak perlu mengasumsikan diagonalizabilitas untuk membuktikan hubungan tersebut.
+
+##### Batas rank perkalian
+
+Ambil $A$ berukuran $m\times k$ dan $B$ berukuran $k\times n$. Produk $AB$ sah. Setiap keluaran $ABx=A(Bx)$ termasuk dalam $C(A)$, sehingga
+
+```math
+\operatorname{rank}(AB)\le\operatorname{rank}(A).
+```
+
+Untuk batas kedua, misalkan $\{u_1,\ldots,u_r\}$ basis $C(B)$. Setiap $Bx$ kombinasi linear dari $u_i$. Menerapkan $A$ membawa kombinasi itu menjadi kombinasi dari $Au_i$. Jadi $C(AB)$ dibentang oleh paling banyak $r$ vektor (beberapa mungkin nol atau saling tergantung). Maka $\operatorname{rank}(AB)\le r=\operatorname{rank}(B)$.
+
+Oleh karena itu,
+
+```math
+\operatorname{rank}(AB)\le\min(\operatorname{rank}(A),\operatorname{rank}(B)).
+```
+
+Batas atas tidak selalu tercapai. Ambil $A=\operatorname{diag}(1,0)$ dan $B=\operatorname{diag}(0,2)$. Keduanya rank 1, tetapi $AB=O$ dan rank produk 0.
+
+##### Berapa banyak rank yang dapat hilang?
+
+Untuk menjawab dengan tepat, batasi transformasi $A$ pada subruang $C(B)\subseteq\mathbb R^k$. Definisikan
+
+```math
+S:C(B)\longrightarrow\mathbb R^m,\qquad S(y)=Ay.
+```
+
+Domainnya berdimensi $\operatorname{rank}(B)$. Citra $S$ tepat $C(AB)$, dan kernel $S$ adalah $C(B)\cap N(A)$.
+
+Rank-nullitas berlaku pada domain ini setelah kita memilih suatu basis dari $C(B)$. Dengan basis itu, $S$ dapat direpresentasikan sebagai matriks dengan jumlah kolom $\dim C(B)$. Maka
+
+```math
+\operatorname{rank}(AB)
+=\operatorname{rank}(B)-\dim(C(B)\cap N(A)).
+```
+
+Karena
+
+```math
+\dim(C(B)\cap N(A))\le\dim N(A)=k-\operatorname{rank}(A),
+```
+
+kita memperoleh batas bawah yang dikenal sebagai **ketaksamaan rank Sylvester** (dinamai menurut matematikawan James Joseph Sylvester):
+
+```math
+\operatorname{rank}(A)+\operatorname{rank}(B)-k
+\le\operatorname{rank}(AB).
+```
+
+Rank tidak negatif, sehingga ruas kiri dapat diganti dengan maksimum antara nol dan ekspresi tersebut. Batas ini mengatakan bahwa rank yang hilang pada komposisi tepat berasal dari arah hasil $B$ yang dipetakan oleh $A$ ke nol.
+
+Sebagai contoh, jika $A$ injektif pada $C(B)$, maka irisan $C(B)\cap N(A)=\{0\}$. Rank produk sama dengan rank $B$. Jika $AB=0$, seluruh $C(B)$ terkandung dalam $N(A)$.
+
+Kita dapat pula melihat mengapa perkalian oleh matriks invertibel berukuran cocok mempertahankan rank: faktor invertibel di kiri tidak menghilangkan arah, dan faktor invertibel di kanan tidak mempersempit himpunan masukan.
+
+**Dasar pengetahuan.** Semua batas rank berasal dari relasi inklusi dan teorema rank-nullitas. Contoh rank yang menurun memberi noncontoh terhadap rumus keliru bahwa rank produk selalu minimum kedua rank.
+
+#### 7. Latihan bertingkat
+
+##### Basis dan koordinat
+
+1. Tentukan apakah $(2,0)^T$ dapat ditambahkan kepada $\{(1,0)^T\}$ tanpa kehilangan kebebasan linear.
+2. Perluas daftar $\{(1,1,0)^T\}$ menjadi basis $\mathbb R^3$ dengan vektor koordinat yang sesuai.
+3. Reduksi daftar $(2,1)^T,(0,3)^T,(2,4)^T$ menjadi basis bentangannya.
+4. Jika $H$ berdimensi 4, apakah lima vektor di dalamnya dapat bebas linear? Jelaskan.
+5. Jika $H$ berdimensi 3, apakah dua vektor dapat membentang $H$? Jelaskan.
+6. Tunjukkan bahwa daftar $b_1=(1,2)^T,b_2=(2,1)^T$ adalah basis $\mathbb R^2$.
+7. Terhadap basis pada nomor 6, temukan koordinat $v=(8,7)^T$.
+8. Terhadap basis pada nomor 6, cari vektor yang koordinatnya $(3,-2)^T$.
+9. Untuk $b_1=(1,0,2)^T$, $b_2=(0,1,3)^T$, apakah $v=(2,1,7)^T$ berada pada bentangan? Jika ya, cari koordinat.
+10. Dengan basis nomor 9, apakah $w=(2,1,9)^T$ berada pada bentangan? Jelaskan dengan persamaan ketiga.
+
+##### Kernel dan ruang kolom
+
+11. Cari basis dan dimensi kernel $\begin{pmatrix}1&2\\2&4\end{pmatrix}$.
+12. Cari kernel matriks nol berukuran $2\times3$ dan sebutkan basisnya.
+13. Cari basis kernel matriks $\begin{pmatrix}2&-1&3\end{pmatrix}$.
+14. Cari basis dan dimensi kernel $\begin{pmatrix}1&0&3\\0&1&-2\end{pmatrix}$.
+15. Cari basis kernel $\begin{pmatrix}1&2&-3&0\\0&0&1&2\end{pmatrix}$.
+16. Cari kernel $\operatorname{diag}(3,-2,1)$ dan basisnya.
+17. Buktikan bahwa kernel matriks tidak pernah kosong.
+18. Jika $Ax=b$ mempunyai solusi $x_0$ dan basis kernel $w_1,w_2$, tuliskan bentuk semua solusi.
+19. Jika $A$ berukuran $4\times6$, tentukan ruang ambient bagi kernel, ruang kolom, dan ruang baris.
+20. Cari basis ruang kolom dan semua relasi kolom nonpivot dari $\begin{pmatrix}1&2&3\\2&4&5\end{pmatrix}$.
+21. Cari basis ruang kolom dari $\begin{pmatrix}2&-4&0\\3&-6&0\\1&-2&0\end{pmatrix}$, serta ekspresikan kolom kedua dan ketiga.
+22. Misalkan $A=\begin{pmatrix}1&0\\2&0\end{pmatrix}$. Reduksi ke RREF, cari basis ruang kolom asli dan jelaskan mengapa basis ruang kolom hasil reduksi berbeda.
+23. Jika $A=[a_1\ a_2\ a_3]$ dan $a_3=2a_1-a_2$, nyatakan vektor $3a_1+4a_2+5a_3$ menggunakan $a_1,a_2$.
+24. Jika $U=EA$ dengan $E$ invertibel, buktikan setiap relasi kolom dari $A$ berlaku pada $U$ dan sebaliknya.
+25. Tentukan apakah $b=(1,2)^T$ dan $c=(1,3)^T$ berada di ruang kolom matriks $\begin{pmatrix}2&4\\4&8\end{pmatrix}$.
+
+##### Rank, nullitas, dan klasifikasi solusi
+
+26. Matriks $5\times8$ mempunyai rank 4. Tentukan nullitas.
+27. Matriks $7\times3$ memiliki nullitas 1. Tentukan rank dan dimensi ruang baris.
+28. Tentukan kemungkinan rank suatu matriks $3\times5$ serta nullitas minimum dan maksimum.
+29. Jika matriks $4\times4$ memiliki nullitas 4, tentukan matriks tersebut.
+30. Temukan basis ruang baris $\begin{pmatrix}1&2&3\\2&4&6\\0&1&4\end{pmatrix}$.
+31. Cari rank dan nullitas dari matriks pada nomor 30.
+32. Jika $\operatorname{rank}(A)=3$, berapakah rank $A^T$?
+33. Untuk $A$ berukuran $6\times2$ dengan rank 2, apakah peta tersebut injektif dan surjektif? Jelaskan.
+34. Untuk $A$ berukuran $2\times6$ dengan rank 2, apakah peta tersebut injektif dan surjektif? Jelaskan.
+35. Suatu matriks $3\times3$ memiliki rank 2. Apa dimensi ruang nol dan ruang kolomnya?
+36. Selesaikan $Ax=b$ untuk $A=\begin{pmatrix}1&0&4\\0&1&-1\end{pmatrix}$ dan $b=(2,3)^T$. Sebutkan jumlah parameter bebas.
+37. Apakah matriks $A=\begin{pmatrix}1&0\\0&1\\2&1\end{pmatrix}$ dapat menghasilkan keluaran $(1,2,4)^T$? Bagaimana dengan $(1,2,5)^T$?
+38. Buktikan bahwa jika $A$ memiliki kolom bebas linear, maka dua solusi dari $Ax=b$ harus sama.
+
+##### Pangkat dan produk
+
+39. Untuk $A=\begin{pmatrix}0&3\\0&0\end{pmatrix}$, cari $N(A)$, $C(A)$, dan $N(A^2)$.
+40. Untuk $A=\operatorname{diag}(1,0,2)$, bandingkan $N(A)$ dan $N(A^2)$ serta irisan $N(A)\cap C(A)$.
+41. Buktikan $C(A^3)\subseteq C(A^2)$ untuk matriks persegi.
+42. Untuk $A=\operatorname{diag}(1,0)$ dan $B=\operatorname{diag}(0,4)$, hitung rank masing-masing dan rank produk.
+43. Jika $A$ berukuran $6\times5$ dengan rank 4 dan $B$ berukuran $5\times7$ dengan rank 3, tentukan batas bawah dan atas rank $AB$.
+44. Jika $B$ berukuran $k\times n$ dan $A$ berukuran $m\times k$ dengan kernel nol, buktikan rank $AB$ sama dengan rank $B$.
+45. Berikan contoh dua matriks rank 2 berukuran $3\times3$ yang produknya memiliki rank 1. Periksa kesesuaian dengan ketaksamaan rank Sylvester.
+
+#### 8. Pembahasan latihan
+
+1. Tidak, karena $(2,0)^T=2(1,0)^T$, sehingga daftar baru tergantung linear.
+2. Tambahkan $e_2=(0,1,0)^T$ dan $e_3=(0,0,1)^T$. Relasi $\alpha(1,1,0)^T+\beta e_2+\gamma e_3=0$ memberi $\alpha=\beta=\gamma=0$. Tiga vektor bebas membentuk basis $\mathbb R^3$.
+3. Vektor ketiga jumlah dua pertama. Dua pertama bebas linear dari komponen pertama dan kedua, sehingga menjadi basis bentangan.
+4. Tidak. Jumlah maksimum vektor bebas linear adalah 4 menurut definisi dimensi dan teorema kebebasan.
+5. Tidak; bentangan dua vektor berdimensi paling besar 2.
+6. Dari $\alpha+2\beta=0$ dan $2\alpha+\beta=0$, substitusi memberi $\beta=0,\alpha=0$. Kedua vektor bebas dan jumlahnya dua.
+7. Persamaan $c_1+2c_2=8$ dan $2c_1+c_2=7$ memberi $c_1=2,c_2=3$. Jadi $[v]_B=(2,3)^T$.
+8. $3b_1-2b_2=(3,6)^T-(4,2)^T=(-1,4)^T$.
+9. Dua komponen awal memberi koefisien 2 dan 1; komponen terakhir $2(2)+1(3)=7$ cocok. Jadi koordinat $(2,1)^T$.
+10. Koefisien tetap 2 dan 1 dari dua komponen awal, tetapi komponen ketiga yang dihasilkan 7, bukan 9. Jadi $w$ di luar bentangan.
+11. Persamaan $x_1=-2x_2$ memberi kernel $\operatorname{span}\{(-2,1)^T\}$, dimensi satu.
+12. $N(O)=\mathbb R^3$; basis $\{e_1,e_2,e_3\}$, dimensi 3.
+13. Ambil $x_1=s,x_3=t$, lalu $x_2=2s+3t$. Basis $\{(1,2,0)^T,(0,3,1)^T\}$, dimensi 2.
+14. Ambil $x_3=t$, lalu $x_1=-3t,x_2=2t$. Basis $\{(-3,2,1)^T\}$, dimensi 1.
+15. Ambil $x_2=s,x_4=t$. Maka $x_3=-2t$ dan $x_1=-2s+3x_3=-2s-6t$. Basis $\{(-2,1,0,0)^T,(-6,0,-2,1)^T\}$.
+16. Ketiga persamaan diagonal memaksa semua komponen nol. Kernel $\{0\}$ dengan basis kosong dan dimensi 0.
+17. $A0=0$ karena setiap entri produk adalah jumlah suku nol.
+18. Semua solusi $x=x_0+s w_1+t w_2$, dengan $s,t\in\mathbb R$.
+19. Kernel dan ruang baris di $\mathbb R^6$; ruang kolom di $\mathbb R^4$.
+20. Kolom 1 dan 3 bebas karena persamaan $\alpha+3\beta=0,2\alpha+5\beta=0$ memaksa $\alpha=\beta=0$. Basis $\{(1,2)^T,(3,5)^T\}$, kolom 2 sama dengan dua kali kolom 1.
+21. Basis $\{(2,3,1)^T\}$. Kolom 2 adalah $-2$ kali kolom pertama; kolom 3 adalah nol.
+22. RREF $\begin{pmatrix}1&0\\0&0\end{pmatrix}$. Basis ruang kolom asli $\{(1,2)^T\}$, ruang kolom hasil reduksi $\operatorname{span}\{(1,0)^T\}$. Arah berubah karena operasi baris.
+23. Substitusikan relasi: $3a_1+4a_2+10a_1-5a_2=13a_1-a_2$.
+24. Jika $\sum c_ja_j=0$, kalikan dengan $E$ untuk menghasilkan relasi yang sama pada kolom $U$. Jika relasi berlaku pada $U$, kalikan dengan $E^{-1}$.
+25. Ruang kolom dibentang oleh $(2,4)^T$. Maka $b=\frac12(2,4)^T$ berada di dalamnya, tetapi $c$ tidak karena komponen kedua harus dua kali komponen pertama.
+26. Nullitas $8-4=4$.
+27. Rank $3-1=2$, sama dengan dimensi ruang baris.
+28. Rank dapat berupa 0, 1, 2, 3; nullitas $5-r$. Jadi minimum 2, maksimum 5.
+29. Nullitas 4 memaksa rank 0. Semua kolom harus nol, sehingga $A=O_{4\times4}$.
+30. Baris kedua dua kali baris pertama. Baris pertama dan ketiga bebas karena kolom pertama berbeda secara bebas, sehingga basis ruang baris ialah $(1,2,3)$ dan $(0,1,4)$.
+31. Rank 2 dari dua baris bebas, nullitas $3-2=1$.
+32. Rank $A^T=3$ dari kesamaan rank baris dan kolom.
+33. Rank kolom penuh (dua), jadi injektif. Tidak surjektif karena ruang keluaran berdimensi enam tetapi ruang kolom berdimensi dua.
+34. Rank baris penuh (dua), jadi surjektif. Tidak injektif karena nullitas $6-2=4$.
+35. Dimensi ruang nol satu (garis melalui titik asal), dimensi ruang kolom dua (bidang melalui titik asal).
+36. $x_3=t$, $x_1=2-4t$, $x_2=3+t$. Ada satu parameter bebas.
+37. Dua komponen awal memaksa $x=(1,2)^T$. Komponen ketiga $2(1)+2=4$. Vektor pertama tercapai, kedua tidak.
+38. Dua solusi $u,v$ memberi $A(u-v)=0$. Kebebasan kolom memaksa kernel nol, sehingga $u-v=0$.
+39. $N(A)=C(A)=\operatorname{span}\{e_1\}$; $A^2=O$, sehingga $N(A^2)=\mathbb R^2$.
+40. Kernel kedua pangkat sama, yaitu $\operatorname{span}\{e_2\}$. Citra $A$ dibentang $e_1,e_3$. Irisan dengan kernel hanya $\{0\}$.
+41. Jika $y\in C(A^3)$, ada $x$ dengan $y=A^3x=A^2(Ax)$. Maka $y\in C(A^2)$.
+42. Rank masing-masing $A$ dan $B$ adalah 1; $AB=O$ sehingga rank produk 0.
+43. Nilai bawah $4+3-5=2$, nilai atas $\min(4,3)=3$. Rank produk hanya mungkin 2 atau 3.
+44. Karena kernel $A$ nol, $C(B)\cap N(A)=\{0\}$. Rumus rank komposisi memberi rank $AB$ sama dengan rank $B$.
+45. Ambil $A=\operatorname{diag}(1,1,0)$, $B=\operatorname{diag}(0,1,1)$. Rank masing-masing dua. Produk $\operatorname{diag}(0,1,0)$ rank satu, tepat batas bawah $2+2-3=1$.
+
+#### 9. Evaluasi mandiri
+
+E1. Perluas $\{(1,2,3)^T,(0,1,0)^T\}$ menjadi basis $\mathbb R^3$, dan jelaskan alasan vektor tambahan berada di luar bentangan.
+
+E2. Misalkan $b_1=(2,0,1)^T,b_2=(0,1,2)^T$. Tentukan koordinat dua vektor $v=(6,2,7)^T$ dan $w=(4,-1,0)^T$ menggunakan satu matriks diperbesar dengan dua ruas kanan.
+
+E3. Cari basis ruang nol dari $A=\begin{pmatrix}1&-2&3&0\\0&0&1&-1\\2&-4&7&-1\end{pmatrix}$ dan buktikan bebas linear.
+
+E4. Cari basis ruang kolom asli, ruang baris, rank, dan nullitas matriks
+
+```math
+B=\begin{pmatrix}1&3&2&0\\2&6&5&1\\1&3&3&1\end{pmatrix}.
+```
+
+Bahkan jika RREF memiliki kolom pivot standar, mengapa kita mengambil kolom asli untuk ruang kolom?
+
+E5. Buktikan rank $A$ adalah jumlah maksimum kolom yang bebas linear, bukan hanya jumlah kolom bukan nol.
+
+E6. Jika $A$ berukuran $3\times5$ dengan rank 3, jelaskan keberadaan solusi $Ax=b$ untuk semua $b$ dan banyaknya parameter bebas.
+
+E7. Berikan suatu matriks tinggi dengan rank kolom penuh yang tidak surjektif. Tunjukkan satu ruas kanan yang tidak dapat dicapai.
+
+E8. Untuk $A=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix}$, tentukan basis $N(A)$, $N(A^2)$, dan $N(A^3)$. Apa rank setiap pangkat?
+
+E9. Untuk matriks pada E8, verifikasi identitas $\dim N(A^2)=\dim N(A)+\dim(N(A)\cap C(A))$.
+
+E10. Andaikan $A$ berukuran $5\times4$ dengan rank 3 dan $B$ berukuran $4\times6$ dengan rank 2. Berikan batas rank produk, lalu contoh diagonal persegi panjang yang mencapai batas bawah dan atas.
+
+#### 10. Pembahasan evaluasi
+
+E1. Tambahkan $e_1=(1,0,0)^T$. Jika $e_1=a(1,2,3)^T+b(0,1,0)^T$, komponen ketiga memberi $3a=0$, sehingga komponen pertama tidak mungkin satu. Maka vektor baru berada di luar bentangan. Dua vektor awal bebas karena komponen pertama dan kedua; perluasan menghasilkan tiga vektor bebas di $\mathbb R^3$.
+
+E2. Susun
+
+```math
+\left(\begin{array}{cc|cc}
+2&0&6&4\\
+0&1&2&-1\\
+1&2&7&0
+\end{array}\right).
+```
+
+Dari baris pertama dan kedua, koefisien kandidat untuk $v$ adalah $(3,2)^T$, dan untuk $w$ $(2,-1)^T$. Baris terakhir untuk $v$ menghasilkan $3+4=7$, sedangkan untuk $w$ menghasilkan $2-2=0$. Keduanya konsisten, sehingga koordinat tepat seperti kandidat tersebut.
+
+E3. Baris ketiga adalah dua kali baris pertama ditambah baris kedua. Ambil $x_2=s$, $x_4=t$. Baris kedua memberi $x_3=t$, dan baris pertama $x_1=2s-3t$. Maka
+
+```math
+x=s(2,1,0,0)^T+t(-3,0,1,1)^T.
+```
+
+Basis ini bebas karena posisi 2 dan 4 merupakan pasangan koordinat bebas standar.
+
+E4. Reduksi $R_2-2R_1$, $R_3-R_1$, lalu hilangkan duplikat baris (baris ketiga dikurangi baris kedua). Setelah menghilangkan entri 2 di atas pivot kedua, diperoleh
+
+```math
+R=\begin{pmatrix}1&3&0&-2\\0&0&1&1\\0&0&0&0\end{pmatrix}.
+```
+
+Basis ruang kolom adalah kolom asli 1 dan 3, yaitu $(1,2,1)^T,(2,5,3)^T$. Basis ruang baris adalah $(1,3,0,-2)$ dan $(0,0,1,1)$. Rank 2, nullitas $4-2=2$. Kolom RREF tidak mewakili arah asli dalam ruang keluaran, tetapi relasi linear kolom tetap terlindungi.
+
+E5. Basis ruang kolom terdiri dari suatu daftar kolom bebas, tepat sebanyak rank. Seluruh kolom berada dalam ruang itu; tidak mungkin ada lebih banyak kolom bebas daripada dimensinya. Kolom bukan nol bisa merupakan kelipatan satu sama lain, jadi banyak kolom bukan nol tidak menentukan rank.
+
+E6. Rank 3 sama dengan dimensi kodomain. Maka ruang kolom seluruh $\mathbb R^3$ dan semua $b$ tercapai. Nullitas $5-3=2$; setiap solusi memiliki dua parameter bebas.
+
+E7. Misalnya $A=\begin{pmatrix}1\\2\end{pmatrix}$ berukuran $2\times1$. Kolomnya bukan nol, sehingga rank kolom penuh. Hasil peta adalah $(x,2x)^T$. Tidak ada masukan yang menghasilkan $(1,0)^T$.
+
+E8. $Ax=(x_2,x_3,0)^T$, $A^2x=(x_3,0,0)^T$, dan $A^3x=0$. Jadi basis kernel berturut-turut $\{e_1\}$, $\{e_1,e_2\}$, dan $\{e_1,e_2,e_3\}$. Dengan rank-nullitas, rank pangkat berturut-turut 2, 1, 0.
+
+E9. $C(A)=\operatorname{span}\{e_1,e_2\}$, sedangkan $N(A)=\operatorname{span}\{e_1\}$. Irisannya berdimensi satu. Maka $1+1=2=\dim N(A^2)$.
+
+E10. Batas bawah $3+2-4=1$ dan batas atas 2. Ambil
+
+```math
+A=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+```
+
+Untuk mencapai batas bawah, ambil $B$ dengan dua kolom bukan nol yaitu kolom pertama $e_1\in\mathbb R^4$ dan kolom keempat $e_4\in\mathbb R^4$, empat kolom lainnya nol. Citra $B$ berdimensi dua, tetapi $Ae_4=0$, sehingga rank $AB=1$.
+
+Untuk mencapai batas atas, pindahkan kolom bukan nol dari posisi keempat ke posisi kedua dan gunakan $e_2$ sebagai kolom kedua. Kedua kolom produk kini bebas, sehingga rank $AB=2$.
+
+#### 11. Gerbang penguasaan dan kredit
+
+Anda siap melanjutkan bila dapat memperluas atau mereduksi daftar basis dengan alasan yang sah, mencari basis ruang nol dari variabel bebas, mengambil kolom pivot dari matriks asal, membedakan ruang baris dan ruang kolom, serta menggunakan rank-nullitas untuk menentukan solusi sistem. Terakhir, jelaskan bukan hanya bahwa rank produk dapat berkurang, melainkan arah mana yang menyebabkan pengurangannya.
+
+**Sumber utama.** Philip Korman, *Lectures on Linear Algebra and Its Applications*, manuskrip pengguna 15 Agustus 2023 (R5a), §2.4 hlm. cetak 62–69: basis, dimensi, jumlah anggota, dan koordinat (contoh serta latihan 4–7). §2.5 hlm. 69–76: kernel, basis/dimensi, ruang kolom, hubungan pivot dan rank, teorema rank-nullitas, keluarga latihan 1–12 termasuk irisan kernel/citra, pangkat dan ketunggalan solusi. Bagian subruang dan dimensi dasar §2.4 telah diletakkan pada bagian sebelumnya; pembahasan di sini memperluasnya.
+
+Pernyataan umum dimensi kernel pada hlm. 70 dilengkapi bukti bahwa setiap arah bebas menghasilkan daftar bebas linear dan membentang. Pengelompokan koefisien pada contoh hlm. 72 perlu memasukkan kontribusi $c_4$ bersama $c_5$ pada koefisien kolom keempat. Pernyataan hlm. 73 tentang komponen terakhir ruang kolom dijelaskan sebagai keberadaan vektor dengan komponen berbeda, bukan sifat semua vektor. Ruang baris, rank produk/Sylvester, dan identitas irisan dengan kernel pangkat kedua diperdalam secara orisinal dengan bukti. Semua contoh dan latihan disusun baru.
+
+### Bab LA 4.1 C — Evaluasi basis, subruang, kernel dan rank
+
+Pada bab awal, sistem persamaan terlihat seperti pekerjaan menghilangkan variabel. Sekarang kita dapat melihat struktur yang tersembunyi: mana arah yang benar-benar baru, berapa dimensi ruang, dan berapa derajat kebebasan yang hilang ketika sebuah matriks bekerja.
+
+Evaluasi ini menekankan definisi, argumentasi dan ukuran ruang yang tepat. Jangan menganggap "vektor-vektor berbeda" otomatis independen, atau bahwa setiap himpunan yang mengandung nol otomatis subruang.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama dengan empat poin per soal, total 96, serta empat tantangan opsional. Beri alasan ketika menyatakan subruang, independensi, basis, rank atau dimensi. Bila membaca pivot, bedakan kolom matriks asli dari kolom hasil operasi baris.
+
+#### 2. Soal utama
+
+##### A — Dependensi, span dan subruang
+
+1. Tentukan apakah $(1,2)$ dan $(2,4)$ independen; berikan kombinasi linear nol yang nontrivial.
+2. Beri tiga vektor pada $\mathbb R^2$ sedemikian hingga setiap pasangan independen, tetapi ketiganya dependen. Jelaskan.
+3. Buktikan himpunan vektor yang memuat vektor nol pasti dependen. Jika himpunan hanya berisi vektor nol, apakah ia basis dari ruang nol?
+4. Buktikan bila pasangan u,v independen, dan w tidak berada dalam span u,v, maka ketiganya independen.
+5. Tentukan apakah $W=\{(x,y,z):x+2y-z=0\}$ merupakan subruang dari $\mathbb R^3$. Sebutkan basis dan dimensi.
+6. Tentukan apakah $S=\{(x,y):x+y=1\}$ merupakan subruang. Apakah himpunan yang sama setelah ditranslasi ke asal bisa menjadi subruang?
+
+##### B — Basis, koordinat dan dimensi
+
+7. Tentukan apakah $T=\{(x,y):xy=0\}$ merupakan subruang. Berikan u,v anggota T yang jumlahnya tidak termasuk T.
+8. Buktikan bahwa span suatu himpunan vektor adalah subruang terkecil yang memuat himpunan tersebut.
+9. Untuk $u=(1,1,0)^T,v=(0,1,1)^T,w=(1,2,1)^T$, tentukan basis bagi span ketiganya.
+10. Jika B adalah basis yang terurut, buktikan representasi koordinat setiap vektor unik. Apa yang berubah jika urutan basis dipertukarkan?
+11. Cari koordinat $(5,1)^T$ dalam basis $B=((1,1)^T,(2,-1)^T)$. Lakukan pemeriksaan rekonstruksi.
+12. Buktikan himpunan independen pada ruang berdimensi n yang memiliki tepat n vektor merupakan basis.
+
+##### C — Kernel, ruang kolom dan rank
+
+Untuk soal 13–17, gunakan matriks
+
+```math
+A=\begin{bmatrix}
+1&2&0&3\\
+0&1&1&2\\
+1&3&1&5
+\end{bmatrix}.
+```
+
+13. Reduksi A ke RREF dan temukan kolom pivot.
+14. Berikan basis dan dimensi N(A).
+15. Berikan basis C(A) dengan menggunakan kolom matriks asli, lalu tentukan dimensi ruang kolom.
+16. Ekspresikan kolom ketiga dan keempat dari A sebagai kombinasi linear kolom pivot.
+17. Berikan basis ruang baris menggunakan RREF. Periksa rank-nullity.
+18. Buktikan mengapa hubungan dependensi antar kolom asli tetap sama setelah matriks dikalikan di kiri oleh hasil kali matriks elementer invertibel.
+
+##### D — Rank, ukuran dan kontra-contoh
+
+19. Misalkan A berukuran 4×6 dengan rank 4. Tentukan nullity dan apakah Ax=b konsisten bagi setiap $b\in\mathbb R^4$. Apakah solusinya unik?
+20. Misalkan B berukuran 5×3 dengan rank 3. Tentukan kernel B. Apakah B surjektif dari $\mathbb R^3$ ke $\mathbb R^5$?
+21. Ambil $N=\begin{bmatrix}0&1\\0&0\end{bmatrix}$. Hitung N(N) (kernel N) dan C(N), serta N(N²). Apakah kernel dan ruang kolom bisa berpotongan nontrivial? Apakah kernel kuadrat dapat lebih besar?
+22. Buktikan $\operatorname{rank}(AB)\le\operatorname{rank}(A)$ untuk matriks yang ukuran perkaliannya kompatibel.
+23. Beri contoh matriks A,B nonnol 2×2 dengan rank masing-masing satu tetapi rank AB nol. Kemudian beri contoh lain dengan rank AB satu.
+24. Buktikan untuk matriks m×n bahwa jumlah dimensi kernel dan dimensi ruang kolom adalah n menggunakan variabel bebas serta pivot.
+
+#### 3. Tantangan opsional
+
+**T1.** Andaikan v₁,…,vₖ bebas linear. Definisikan $w_j=v_1+\cdots+v_j$ untuk j=1,…,k. Buktikan keluarga w₁,…,wₖ juga independen. Buktikan pula span kedua keluarga sama.
+
+**T2.** Misalkan V ruang berhingga dimensi n, W subruang berdimensi r. Buktikan setiap basis W dapat diperluas menjadi basis V. Apakah r dapat lebih besar dari n?
+
+**T3.** Jika A berukuran m×n dan E invertibel m×m, buktikan N(EA)=N(A), rank(EA)=rank(A), tetapi C(EA) mungkin berbeda dari C(A). Beri contoh perubahan ruang kolom.
+
+**T4.** Untuk matriks A m×n dan B n×p, buktikan $\operatorname{rank}(AB)\le\operatorname{rank}(B)$ dengan menulis basis C(B) dan melihat citranya di bawah A. Gabungkan dengan soal 22.
+
+#### 4. Pembahasan A
+
+**1.** Karena $(2,4)=2(1,2)$, kombinasi $2(1,2)-(2,4)=0$ memiliki koefisien tidak semuanya nol. Maka dependen.
+
+**2.** Ambil $u=(1,0)$, $v=(0,1)$, $w=(1,1)$. Setiap pasangan independen sebab tidak ada vektor yang merupakan skalar kelipatan vektor lain pada pasangan tersebut. Namun u+v−w=0 dengan koefisien nontrivial, sehingga ketiganya dependen. Independensi pasangan tidak cukup untuk seluruh keluarga.
+
+**3.** Bila salah satu anggota adalah nol, pilih koefisien satu untuk anggota itu dan nol bagi yang lain. Kombinasi menjadi nol dan koefisien tidak semuanya nol, jadi dependen. Himpunan $\{0\}$ bukan basis ruang nol karena tidak independen. Basis ruang nol adalah keluarga kosong: ia independen secara vakum dan span dari keluarga kosong hanya vektor nol.
+
+**4.** Andaikan $\alpha u+\beta v+\gamma w=0$. Jika $\gamma\ne0$, dapat diselesaikan $w=-(\alpha/\gamma)u-(\beta/\gamma)v$, bertentangan w di luar span u,v. Jadi $\gamma=0$. Karena u,v independen, $\alpha=\beta=0$. Maka semua koefisien nol dan keluarga baru independen.
+
+**5.** W mengandung nol. Jika dua vektor memenuhi x+2y−z=0, jumlahnya juga memenuhi karena operasi penjumlahan linear; begitu pula skalar kali anggota. Jadi W subruang.
+
+Persamaan memberi x=−2y+z. Tetapkan y=s,z=t, maka 
+
+```math
+(x,y,z)=s(-2,1,0)+t(1,0,1).
+```
+
+Dua vektor arah independen karena komponen y dan z membentuk pola identitas untuk koefisien. Jadi keduanya basis, dimensi 2.
+
+**6.** S tidak mengandung $(0,0)$, sehingga bukan subruang. Ia garis affine. Pilih p=(1,0) yang anggota S. Translasi $S-p=\{(x-1,y):x+y=1\}$ memenuhi $(x-1)+y=0$. Ini garis melalui nol dan merupakan subruang.
+
+#### 5. Pembahasan B
+
+**7.** Ambil u=(1,0) dan v=(0,1). Keduanya memenuhi xy=0. Tetapi u+v=(1,1) memberikan xy=1, bukan nol. T tidak tertutup terhadap penjumlahan, sehingga bukan subruang walau mengandung nol.
+
+**8.** Span berisi semua kombinasi linear berhingga dari himpunan generator. Kombinasi dengan seluruh koefisien nol memberikan vektor nol. Jumlah dua kombinasi dapat digabung sebagai kombinasi linear yang sama jenis; perkalian skalar mengubah setiap koefisien dan masih dalam span. Jadi span subruang. Ia memuat setiap generator karena koefisien satu pada generator tersebut dan nol pada yang lain.
+
+Jika U subruang lain memuat semua generator, closure skalar/jumlah memastikan setiap kombinasi linear generator juga di U. Maka span termuat dalam U, sehingga span subruang terkecil yang memuat himpunan.
+
+**9.** $w=u+v$, maka w redundant. Dua vektor u,v independen: dari $\alpha u+\beta v=0$, komponen pertama memberi α=0 dan ketiga β=0. Karena span u,v sama dengan span u,v,w, basis yang dicari ialah $\{u,v\}$.
+
+**10.** Karena B basis, setiap x dapat ditulis sebagai kombinasi linear. Andaikan x=$\sum c_i v_i=\sum d_i v_i$. Pengurangan memberi $\sum(c_i-d_i)v_i=0$. Independensi memaksa $c_i=d_i$ untuk semua i. Jadi koordinat unik.
+
+Jika urutan basis ditukar, vektor geometris x tetap, tetapi urutan komponen koordinat berubah dengan permutasi yang sama. Matriks representasi koordinat harus menghormati urutan basis yang dipilih.
+
+**11.** Cari c,d dengan $c+2d=5, c-d=1$. Kurangkan, $3d=4$, d=4/3; c=7/3. Koordinat
+
+```math
+[(5,1)^T]_B=\begin{bmatrix}7/3\\4/3\end{bmatrix}.
+```
+
+Periksa $7/3(1,1)+4/3(2,-1)=(15/3,3/3)=(5,1)$.
+
+**12.** Karena ruang berdimensi n, tidak ada keluarga independen yang memiliki n+1 vektor (dibuktikan dalam teorema dimensi). Jika keluarga n independen belum menjangkau seluruh ruang, pilih w di luar spannya. Soal 4 beserta argumen umum append menunjukkan keluarga n+1 tetap independen, kontradiksi. Maka keluarga n independen menjangkau ruang, jadi basis.
+
+#### 6. Pembahasan C
+
+**13.** Operasi $R_3\leftarrow R_3-R_1-R_2$ memberi baris nol. Kemudian $R_1\leftarrow R_1-2R_2$:
+
+```math
+R=\begin{bmatrix}
+1&0&-2&-1\\
+0&1&1&2\\
+0&0&0&0
+\end{bmatrix}.
+```
+
+RREF dengan pivot kolom 1 dan 2.
+
+**14.** Untuk Ax=0, sistem ekuivalen R memberi $x_1=2x_3+x_4$, $x_2=-x_3-2x_4$. Tetapkan $x_3=s,x_4=t$:
+
+```math
+x=s\begin{bmatrix}2\\-1\\1\\0\end{bmatrix}
++t\begin{bmatrix}1\\-2\\0\\1\end{bmatrix}.
+```
+
+Dua vektor independen dari komponen bebas yang membentuk identitas. Maka basis N(A) adalah keduanya dengan dimensi 2.
+
+**15.** Kolom pivot asli adalah $a_1=(1,0,1)^T,a_2=(2,1,3)^T$. Keduanya basis C(A), rank=2. Vektor kolom RREF yang tampak seperti unit standar tidak otomatis mempunyai ruang yang sama dalam koordinat asli.
+
+**16.** Dari RREF, kolom 3 adalah (-2) kolom 1 + kolom 2 dan kolom 4 adalah (-1) kolom 1 + 2 kolom 2. Karena operasi baris invertibel menjaga hubungan linear antar kolom, relasi berlaku pada A asli:
+
+```math
+a_3=-2a_1+a_2=(0,1,1)^T,
+\quad a_4=-a_1+2a_2=(3,2,5)^T.
+```
+
+**17.** Dua baris nonnol RREF $(1,0,-2,-1)$ dan $(0,1,1,2)$ merupakan basis ruang baris: independen dari pivot yang berbeda, menjangkau semua baris R dan ruang baris asli karena row operations reversible. Dimensi ruang baris 2, sama dengan rank kolom. Nullity 2; jumlah 2+2=4, jumlah kolom A.
+
+**18.** Misal E invertibel dan $a_1,\ldots,a_n$ kolom A. Kolom EA adalah $Ea_j$. Jika $\sum c_j a_j=0$, kalikan E memberi $\sum c_j Ea_j=0$. Sebaliknya, jika $\sum c_j Ea_j=0$, karena E linear dan invertibel, kalikan E⁻¹ memberi $\sum c_j a_j=0$. Jadi seluruh himpunan relasi koefisien sama dan sifat independensi subset kolom terjaga.
+
+#### 7. Pembahasan D
+
+**19.** Nullity =6−4=2. C(A) subruang $\mathbb R^4$ berdimensi 4, maka sama dengan seluruh $\mathbb R^4$. Jadi sistem konsisten untuk semua b dalam codomain (surjektif). Namun kernel nonzero (dimensi 2), sehingga setiap sistem konsisten memiliki tak hingga solusi, bukan unik.
+
+**20.** Nullity 3−3=0, sehingga kernel hanya nol dan fungsi injektif. C(B) berdimensi 3 di ruang berdimensi 5, jadi bukan seluruh R⁵. Tidak surjektif.
+
+**21.** N mengirim $(x,y)^T$ ke $(y,0)^T$. Kernel terdiri dari $(x,0)^T$ dan ruang kolom terdiri dari $(y,0)^T$. Jadi keduanya sama, yakni span $(1,0)^T$; perpotongan nontrivial. Karena N²=0, N(N²)=seluruh $\mathbb R^2$, lebih besar dari N(N).
+
+**22.** Setiap kolom AB merupakan A dikalikan salah satu kolom B. Maka setiap kolom AB dalam ruang kolom A; setiap kombinasinya juga dalam ruang kolom A. Jadi C(AB)⊆C(A), sehingga dimensi C(AB)≤dimensi C(A), yakni ketaksamaan rank.
+
+**23.** Ambil A=diag(1,0), B=diag(0,1). Keduanya rank satu tetapi AB=0, rank nol. Contoh kedua A=B=diag(1,0), maka AB=diag(1,0), rank satu. Jadi rank AB dapat lebih kecil daripada kedua rank faktor.
+
+**24.** Jika RREF memiliki r pivot dan n−r variabel bebas, pivot asli membentuk basis ruang kolom, sehingga dim C(A)=r. Vektor homogen khusus yang diperoleh dari setiap variabel bebas bernilai satu dan lain nol independen (komponen bebas membentuk identitas) serta menjangkau setiap solusi (nilai bebas menentukan pivot dengan unik). Maka dim N(A)=n−r. Jumlah r+(n−r)=n. Ini bukti rank-nullity dari eliminasi, bukan asumsi jumlah dimensi.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Anggap $\sum_{j=1}^k c_jw_j=0$. Karena $w_j=v_1+\cdots+v_j$, koefisien vₖ adalah cₖ, koefisien vₖ₋₁ adalah cₖ₋₁+cₖ, dan umumnya koefisien v_i ialah $\sum_{j=i}^kc_j$. Independensi keluarga v memaksa semua jumlah tersebut nol. Dimulai dari cₖ=0, substitusi mundur memberi cₖ₋₁=0, dan seterusnya semua c_j=0. Maka w independen.
+
+Setiap w kombinasi v, jadi span w termuat dalam span v. Sebaliknya $v_1=w_1$ dan $v_j=w_j-w_{j-1}$ untuk j≥2. Maka setiap v dalam span w dan kedua span sama.
+
+**T2.** Basis W independen juga dalam V, karena hubungan linear yang sama. Jika belum menjangkau V, pilih satu vektor dari V di luar span; hasil append tetap independen. Ulang selama masih belum menjangkau. Tidak mungkin memiliki lebih dari n vektor independen dalam V, jadi proses berhenti paling lambat ketika terdapat n anggota dan menjangkau V. Hasilnya basis V yang memuat basis awal W. Dengan demikian r≤n; r&gt;n bertentangan dengan batas jumlah independen.
+
+**T3.** Untuk setiap x, $EAx=0$ iff $Ax=0$ karena E invertibel. Maka kernel sama. Rank-nullity memberi rank(EA)=rank(A) karena keduanya mempunyai jumlah kolom sama dan nullity sama.
+
+Contoh ruang kolom berubah: ambil $A=\begin{bmatrix}1\\0\end{bmatrix}$ dan $E=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. C(A) sumbu horizontal; EA adalah $(0,1)^T$, jadi C(EA) sumbu vertikal. Dimensi sama, subruang berbeda.
+
+**T4.** Misal C(B) punya basis $w_1,\ldots,w_r$, dengan r=rank(B). Setiap kolom B adalah kombinasi linear basis itu. Maka setiap kolom AB merupakan kombinasi linear $Aw_1,\ldots,Aw_r$. Keluarga r tersebut menjangkau C(AB) (bahkan citra ruang C(B)), meskipun beberapa hasil A dapat nol atau dependen. Jadi dim C(AB)≤r. Gabungkan soal 22:
+
+```math
+\operatorname{rank}(AB)\le
+\min(\operatorname{rank}(A),\operatorname{rank}(B)).
+```
+
+Kesamaan tidak selalu terjadi (lihat soal 23).
+
+#### 9. Gerbang penguasaan
+
+Ambang 77/96, minimum 17/24 kelompok. Jika A gagal, ulangi definisi dependensi dan subruang. Jika B gagal, ulangi basis dan bukti dimensi. Jika C gagal, kerjakan lagi perbedaan ruang baris dan kolom serta basis dari RREF. Jika D gagal, ulangi rank-nullity, domain/codomain, dan kondisi full rank.
+
+Kredit sumber aktual: R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip unggahan 15 Agustus 2023, §1.5 hlm.31–38 (PDF37–44), §§2.4–2.5 hlm.62–76 (PDF68–82). Sumber lengkap pada rentang ini dibaca aktual termasuk keluarga latihan; pembuktian basis existence, ukuran dimensi, ruang nol, dan rank baris dari eliminasi diperjelas di naskah. Semua soal di evaluasi ini orisinal, dengan contoh yang berbeda dari teks sumber.
+
+Berikutnya determinan akan menyediakan invariant numerik untuk matriks persegi dan membantu membaca orientasi, invertibilitas serta perubahan volume.
+
+[Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
+
+### Bab 5.1 A — Determinan dan sifat-sifatnya
+
+Sebuah matriks persegi memuat banyak angka. Determinan merangkum sebagian sifat matriks dalam satu bilangan. Ia dapat menjawab apakah matriks dapat dibalik, tetapi tidak menyimpan seluruh informasi matriks.
+
+**Rujukan utama:** R5a, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 15 Agustus 2023, §3.1 halaman cetak 77–82 dan §3.2 halaman 82–91 (PDF 83–97), termasuk seluruh latihan. Contoh, pembuktian tambahan, dan latihan di sini disusun mandiri. Invers, operasi baris, dan pivot merujuk pada LA02.
+
+#### LA05.01 — Definisi determinan, minor, dan tanda
+
+##### Dari satu bilangan ke matriks
+
+Istilah **determinan** berasal dari bahasa Latin *determinare*, membatasi atau menentukan. Dalam aljabar linear, determinan sebuah matriks persegi $A$ adalah suatu bilangan yang ditulis $\det A$ atau $|A|$.
+
+Garis vertikal dalam $|A|$ berarti determinan, bukan nilai mutlak matriks. Determinan bisa negatif. Dalam bab ini kita membatasi pembahasan pada entri real dan matriks persegi.
+
+Untuk matriks satu baris dan satu kolom,
+
+```math
+\det[a]=a.
+```
+
+Untuk ukuran $2\times2$ kita sudah mengenal rumus
+
+```math
+\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc.
+```
+
+Sekarang kita akan membangun rumus ukuran umum sekaligus memastikan bahwa cara menghitungnya konsisten.
+
+##### Minor dan kofaktor
+
+Jika $A$ berukuran $n\times n$ dengan $n\ge2$, hapus baris $i$ dan kolom $j$ dari $A$. Matriks tersisa berukuran $(n-1)\times(n-1)$. Namakan matriks tersisa $A_{ij}$.
+
+Bilangan $M_{ij}=\det A_{ij}$ disebut **minor**, dari Latin *minor*, lebih kecil. Kofaktor (*cofactor*) didefinisikan sebagai
+
+```math
+C_{ij}=(-1)^{i+j}M_{ij}.
+```
+
+Tanda kofaktor membentuk pola papan catur, dengan tanda positif pada kiri atas. Untuk ukuran tiga,
+
+```math
+\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}.
+```
+
+Minor adalah determinan matriks yang lebih kecil, sedangkan kofaktor telah memiliki tanda tambahan. Jangan mencampurkan keduanya.
+
+Definisi rekursif determinan untuk $n\ge2$ dapat dibuat dengan memilih baris pertama:
+
+```math
+\det A=\sum_{j=1}^n a_{1j}(-1)^{1+j}\det A_{1j}.
+```
+
+Istilah **rekursif** berkaitan dengan kembali memakai aturan yang sama pada masalah lebih kecil. Ukuran menurun sampai kasus dasar $1\times1$. Dari definisi ini untuk ukuran dua langsung diperoleh $ad-bc$.
+
+Kita dapat menggunakan konvensi determinan matriks kosong bernilai satu agar kofaktor pada ukuran satu juga bermakna. Konvensi itu adalah produk kosong; dalam bab ini pembuktian rekursif sudah cukup dengan kasus dasar ukuran satu.
+
+##### Mengapa bukan hanya aturan hafalan?
+
+Definisi baris pertama memberikan satu bilangan secara unik. Namun kita ingin mengembangkan determinan dari baris atau kolom mana pun. Kita perlu membuktikan bahwa pilihan tersebut tidak mengubah hasil. Untuk itu kita memakai permutasi.
+
+**Permutasi** dari $\{1,\ldots,n\}$ adalah penyusunan ulang semua indeks, tanpa pengulangan atau penghilangan. Kata ini berasal dari Latin *permutare*, menukar.
+
+Tulis $\pi(i)$ sebagai kolom pilihan untuk baris $i$. Setiap suku
+
+```math
+\prod_{i=1}^n a_{i,\pi(i)}
+```
+
+mengambil tepat satu entri dari setiap baris dan setiap kolom.
+
+Sebuah **inversi** dalam permutasi adalah pasangan posisi $i\lt j$ dengan $\pi(i)\gt \pi(j)$. Jika ada $N(\pi)$ inversi, definisikan tandanya
+
+```math
+\operatorname{sgn}(\pi)=(-1)^{N(\pi)}.
+```
+
+Contoh: daftar $(2,3,1)$ memiliki dua inversi, yaitu $2\gt 1$ dan $3\gt 1$. Tandanya positif.
+
+Definisi melalui permutasi, juga disebut rumus Leibniz, adalah
+
+```math
+D(A)=\sum_{\pi}\operatorname{sgn}(\pi)\prod_{i=1}^n a_{i,\pi(i)}.
+```
+
+Penjumlahan mencakup seluruh $n!$ permutasi. Kita buktikan bahwa rumus ini sama dengan definisi rekursif, lalu memperoleh kebebasan ekspansi.
+
+##### Bukti konsistensi ekspansi baris
+
+Pilih suatu baris $i$. Kelompokkan permutasi menurut $\pi(i)=j$.
+
+Untuk setiap anggota kelompok, keluarkan pilihan pada baris $i$, kolom $j$. Sisa permutasi mengatur baris dan kolom yang tersisa, dengan urutan relatif masing-masing dipertahankan.
+
+Misalkan terdapat $L$ nilai lebih kecil dari $j$ sebelum posisi $i$. Jumlah inversi yang melibatkan posisi $i$ terdiri dari
+
+- nilai lebih besar dari $j$ sebelum posisi $i$: sebanyak $i-1-L$;
+- nilai lebih kecil dari $j$ setelah posisi $i$: sebanyak $j-1-L$.
+
+Totalnya $i+j-2-2L$. Bilangan ini mempunyai paritas sama dengan $i+j$. Inversi selain itu persis inversi dalam permutasi yang lebih kecil. Maka tanda permutasi asli sama dengan $(-1)^{i+j}$ dikalikan tanda permutasi sisa.
+
+Setelah faktor $a_{ij}$ dikeluarkan dan semua permutasi sisa dijumlahkan, kelompok tersebut memberi $a_{ij}(-1)^{i+j}D(A_{ij})$. Jumlahkan terhadap semua $j$:
+
+```math
+D(A)=\sum_{j=1}^n a_{ij}(-1)^{i+j}D(A_{ij}).
+```
+
+Untuk $i=1$, rumus ini sama dengan definisi rekursif. Pada ukuran satu keduanya sama, sehingga induksi menunjukkan $D(A)=\det A$ untuk semua ukuran.
+
+Karena $i$ dapat dipilih sembarang, ekspansi setiap baris menghasilkan determinan yang sama.
+
+##### Bukti konsistensi ekspansi kolom
+
+Transpose menukar baris dan kolom. Rumus permutasi pada $A^T$ menghasilkan suku $\prod_i a_{\pi(i),i}$. Ganti indeks dengan $k=\pi(i)$, maka suku itu sama dengan $\prod_k a_{k,\pi^{-1}(k)}$.
+
+Permutasi invers $\pi^{-1}$ mempunyai jumlah inversi sama dengan $\pi$. Sebuah inversi posisi $i\lt j$, $\pi(i)\gt \pi(j)$ bersesuaian dengan inversi pada posisi $\pi(j)\lt \pi(i)$ di permutasi invers, karena $\pi^{-1}(\pi(j))=j\gt i=\pi^{-1}(\pi(i))$.
+
+Pergantian ini memasangkan seluruh suku dengan tanda sama. Maka $\det(A^T)=\det A$.
+
+Lakukan ekspansi baris pada $A^T$ dan gunakan fakta bahwa minor yang bersesuaian merupakan transpose satu sama lain. Kita memperoleh
+
+```math
+\det A=\sum_{i=1}^n a_{ij}C_{ij}.
+```
+
+Jadi ekspansi kolom mana pun juga konsisten. Inilah dasar epistemik aturan kofaktor: rumus yang tampak berbeda adalah pengelompokan berbeda dari jumlah suku yang sama.
+
+##### Ukuran tiga
+
+Terdapat enam permutasi untuk ukuran tiga. Tiga tanda positif dan tiga negatif menghasilkan
+
+```math
+\begin{aligned}
+\det A={}&a_{11}a_{22}a_{33}+a_{12}a_{23}a_{31}
++a_{13}a_{21}a_{32}\\
+&-a_{11}a_{23}a_{32}-a_{12}a_{21}a_{33}
+-a_{13}a_{22}a_{31}.
+\end{aligned}
+```
+
+Rumus ini tidak perlu dihafal jika kita sudah dapat menghitung melalui ekspansi kofaktor. Pola diagonal yang kadang digunakan untuk ukuran tiga tidak dapat digeneralisasikan begitu saja ke ukuran empat.
+
+#### LA05.02 — Ekspansi yang efisien dan bentuk khusus
+
+##### Contoh ekspansi dua cara
+
+Ambil
+
+```math
+A=\begin{bmatrix}2&0&-1\\3&1&4\\0&2&3\end{bmatrix}.
+```
+
+Ekspansi baris pertama:
+
+```math
+\det A
+=2\begin{vmatrix}1&4\\2&3\end{vmatrix}
++(-1)\begin{vmatrix}3&1\\0&2\end{vmatrix}
+=2(3-8)-6=-16.
+```
+
+Ekspansi kolom pertama:
+
+```math
+\det A
+=2\begin{vmatrix}1&4\\2&3\end{vmatrix}
+-3\begin{vmatrix}0&-1\\2&3\end{vmatrix}
+=2(-5)-3(2)=-16.
+```
+
+Hasilnya sama seperti yang telah dibuktikan.
+
+Untuk mencari minor $M_{23}$, hapus baris kedua dan kolom ketiga. Matriks tersisa adalah $\begin{bmatrix}2&0\\0&2\end{bmatrix}$, jadi $M_{23}=4$ dan $C_{23}=-4$.
+
+##### Zero dan matriks sparse
+
+Matriks **sparse** atau jarang berarti banyak entrinya nol. Kita pilih baris atau kolom dengan banyak nol karena suku $a_{ij}C_{ij}$ langsung bernilai nol ketika $a_{ij}=0$; tidak perlu menghitung minornya.
+
+Jika seluruh satu baris atau satu kolom nol, determinannya nol.
+
+Contoh ukuran empat:
+
+```math
+A=\begin{bmatrix}0&0&0&2\\1&2&3&0\\0&1&4&1\\2&0&1&3\end{bmatrix}.
+```
+
+Ekspansi hanya satu suku pada baris pertama:
+
+```math
+\det A=-2\begin{vmatrix}1&2&3\\0&1&4\\2&0&1\end{vmatrix}.
+```
+
+Determinannya yang lebih kecil adalah $1+16-6=11$, sehingga $\det A=-22$.
+
+##### Matriks segitiga
+
+Untuk matriks segitiga atas, entri di bawah diagonal nol. Ekspansi kolom pertama hanya memakai entri $a_{11}$. Matriks minor $A_{11}$ juga segitiga atas.
+
+Dengan mengulangi proses dan memakai induksi, kita memperoleh
+
+```math
+\det A=a_{11}a_{22}\cdots a_{nn}.
+```
+
+Untuk segitiga bawah, ekspansi baris pertama memberi bukti serupa. Matriks diagonal merupakan kedua jenis sekaligus.
+
+Contoh $\operatorname{diag}(2,-5,3,4)$ mempunyai determinan $-120$. Matriks identitas mempunyai determinan satu.
+
+Untuk blok diagonal
+
+```math
+M=\begin{bmatrix}A&0\\0&B\end{bmatrix},
+```
+
+dengan blok persegi berukuran $p$ dan $q$, setiap suku permutasi tak nol harus memetakan $p$ baris pertama ke $p$ kolom pertama, dan sisanya ke blok kedua. Tidak terdapat inversi silang antara kedua blok. Faktor tanda serta hasil kali entri terpisah menjadi kontribusi masing-masing blok.
+
+Maka $\det M=(\det A)(\det B)$. Jika ada beberapa blok, hasil yang sama berlaku berulang. Teorema determinan blok umum akan dipelajari kemudian, bukan dengan menganggap blok sebagai skalar.
+
+##### Biaya perhitungan
+
+Rumus permutasi memuat $n!$ suku potensial. Ekspansi rekursif penuh pada matriks rapat juga mempunyai biaya berorde faktorial. Jika ukuran dua dihitung dengan dua perkalian, dan ukuran $n\ge3$ menghitung semua $n$ minor secara terpisah serta $n$ perkalian koefisien, maka
+
+```math
+T(2)=2,\qquad T(n)=nT(n-1)+n.
+```
+
+Contohnya $T(3)=9$, $T(4)=40$; bukan $4!+4=28$.
+
+Jadi rumus tepat $n!+n$ dalam R5a p79 tidak berlaku untuk strategi rekursif ini. Kesimpulan praktis sumber tetap benar: untuk matriks rapat berukuran besar, eliminasi biasanya jauh lebih hemat. Matriks jarang dapat menjadi pengecualian. Pembahasan biaya aritmetika telah dimulai dalam bagian faktorisasi.
+
+#### LA05.03 — Permutasi khusus, rekurensi, dan bilangan bulat
+
+##### Matriks permutasi dan antidiagonal
+
+Jika $P$ merupakan matriks permutasi, setiap baris memiliki satu entri satu dan setiap kolom juga satu. Hanya ada satu suku rumus permutasi yang tak nol. Determinannya sama dengan tanda permutasi tersebut, yaitu $+1$ atau $-1$.
+
+Pertukaran dua posisi memiliki tanda negatif. Untuk membuktikannya, pertukaran posisi bersebelahan mengubah jumlah inversi sebanyak satu dalam nilai mutlak: hubungan semua posisi lainnya tetap, sedangkan urutan pasangan tersebut dibalik. Pertukaran posisi $i\lt j$ dapat dilakukan dengan $2(j-i)-1$ pertukaran bersebelahan, suatu bilangan ganjil.
+
+Maka matriks yang menukar dua baris identitas memiliki determinan $-1$. Matriks pembalikan urutan seluruh $n$ baris memiliki $n(n-1)/2$ inversi, karena setiap pasangan terbalik.
+
+Untuk matriks antidiagonal dengan entri $d_1,\ldots,d_n$ pada posisi $(i,n+1-i)$ dan semua entri lain nol,
+
+```math
+\det A=(-1)^{n(n-1)/2}\prod_{i=1}^n d_i.
+```
+
+Untuk ukuran empat, pangkat tanda adalah enam sehingga positif; untuk ukuran tiga pangkatnya tiga sehingga negatif.
+
+Jika entri tambahan hanya berada pada satu sisi antidiagonal, membalik kolom menjadikannya matriks segitiga. Rumus tetap dapat diterapkan dengan memperhitungkan tanda pembalikan kolom; sifat operasi kolom akan dibuktikan secara lengkap pada LA05.06.
+
+##### Determinan tridiagonal dan rekurensi
+
+Matriks **tridiagonal** mempunyai kemungkinan entri tak nol hanya pada diagonal utama, satu diagonal tepat di atas, dan satu diagonal tepat di bawah.
+
+Ambil keluarga ukuran $n$ dengan entri diagonal tiga, diagonal atas satu, diagonal bawah dua:
+
+```math
+A_n=\begin{bmatrix}
+3&1&0&\cdots&0\\
+2&3&1&\ddots&\vdots\\
+0&2&3&\ddots&0\\
+\vdots&\ddots&\ddots&\ddots&1\\
+0&\cdots&0&2&3
+\end{bmatrix}.
+```
+
+Namakan $D_n=\det A_n$. Ekspansi baris pertama memiliki dua suku: $3D_{n-1}$ dan minus determinan minor dari posisi $(1,2)$.
+
+Dalam minor kedua, kolom pertama hanya memiliki satu entri tak nol, yaitu dua pada posisi pertama. Ekspansi kolom itu memberi $2D_{n-2}$. Jadi
+
+```math
+D_n=3D_{n-1}-2D_{n-2},\qquad n\ge2.
+```
+
+Kasus dasar $D_0=1$ (produk kosong) dan $D_1=3$. Maka $D_2=7$, $D_3=15$. Kita menduga $D_n=2^{n+1}-1$.
+
+Uji induksi dengan memasukkan rumus untuk $n-1$ dan $n-2$:
+
+```math
+3(2^n-1)-2(2^{n-1}-1)=2^{n+1}-1.
+```
+
+Kasus dasar cocok, sehingga dugaan terbukti.
+
+Jika diagonal dua serta kedua diagonal samping satu, proses serupa memberi $D_n=2D_{n-1}-D_{n-2}$. Dengan $D_0=1,D_1=2$, induksi memberi $D_n=n+1$. Ini adalah keluarga rekurensi yang diperiksa dalam R5a §3.1.
+
+Lebih umum, untuk diagonal tetap $a$, diagonal atas $b$, dan bawah $c$, diperoleh
+
+```math
+D_n=aD_{n-1}-bcD_{n-2},\qquad D_0=1,\ D_1=a.
+```
+
+Perhitungan rekurensi memanfaatkan struktur matriks, sehingga tidak perlu mengulang seluruh ekspansi yang sama.
+
+##### Entri bulat dan konvers yang salah
+
+Jika semua entri $A$ bilangan bulat, maka $\det A$ bilangan bulat. Rumus permutasi hanya menjumlahkan produk bilangan bulat dengan tanda positif atau negatif. Bukti melalui induksi kofaktor juga sah.
+
+Kebalikannya salah. Matriks
+
+```math
+\begin{bmatrix}1/3&0\\0&6\end{bmatrix}
+```
+
+mempunyai determinan dua, meskipun terdapat entri bukan bulat. Determinan bulat tidak cukup untuk menyimpulkan setiap entri bulat.
+
+#### LA05.04 — Operasi baris dan perubahan determinan
+
+##### Sifat pertama: perkalian satu baris
+
+Misalkan $B$ diperoleh dengan mengalikan baris ke-$i$ dari $A$ dengan skalar $c$. Pada ekspansi di baris tersebut, semua kofaktor tetap karena kita menghapus baris yang diubah.
+
+```math
+\det B=\sum_j ca_{ij}C_{ij}
+=c\sum_j a_{ij}C_{ij}=c\det A.
+```
+
+Sifat ini berlaku juga untuk $c=0$, tetapi operasi baris elementer yang dapat dibalik hanya mengizinkan $c\ne0$.
+
+Jika seluruh matriks $n\times n$ dikalikan $c$, setiap baris mengalami faktor $c$.
+
+```math
+\det(cA)=c^n\det A.
+```
+
+Ini berbeda dari mengalikan hanya satu baris.
+
+##### Sifat kedua: pertukaran dua baris
+
+Jika $B$ diperoleh dari $A$ dengan pertukaran dua baris, maka $\det B=-\det A$.
+
+Buktinya melalui permutasi: pertukaran dua baris memasangkan setiap suku produk dengan suku dari permutasi yang menukar dua posisi pilihan kolom tersebut. Pertukaran itu mengubah paritas inversi, sebagaimana terbukti pada LA05.03. Semua faktor produk sama setelah diatur ulang, tetapi tandanya berlawanan. Jadi seluruh jumlah berubah tanda.
+
+Jika dua baris identik, menukar keduanya menghasilkan matriks yang sama. Maka $\det A=-\det A$ dan, karena entri real, $2\det A=0$ sehingga determinan nol.
+
+Jika dua baris proporsional, keluarkan faktor skalar dari salah satu baris untuk membandingkan dengan matriks dua baris identik. Bila faktor nol, baris tersebut sudah nol. Dalam semua kasus determinan nol.
+
+##### Sifat ketiga: penambahan kelipatan baris
+
+Ganti baris $R_j$ dengan $R_j+cR_i$, dengan $i\ne j$. Determinan tidak berubah.
+
+Buktikan dengan ekspansi pada baris $j$. Kofaktor baris itu sama untuk matriks lama dan baru. Maka
+
+```math
+\det B=\sum_s(a_{js}+ca_{is})C_{js}
+=\det A+c\sum_s a_{is}C_{js}.
+```
+
+Jumlah terakhir adalah determinan matriks yang baris $j$-nya diganti menjadi salinan baris $i$. Matriks tersebut mempunyai dua baris identik, sehingga determinannya nol.
+
+Jadi $\det B=\det A$. Kita tidak pernah membutuhkan asumsi bahwa matriks awal invertibel.
+
+Perhatikan bahwa determinan bersifat linear terhadap **satu baris saat semua baris lain tetap**. Sifat ini tidak berarti determinan linear terhadap penjumlahan seluruh matriks.
+
+#### LA05.05 — Kofaktor silang, dependensi, dan ledger eliminasi
+
+##### Identitas kofaktor silang
+
+Gunakan kofaktor dari matriks $A$ yang sama. Dari ekspansi baris dan bukti tentang dua baris sama, kita memperoleh
+
+```math
+\sum_{s=1}^n a_{is}C_{js}=
+\begin{cases}
+\det A,&i=j,\\
+0,&i\ne j.
+\end{cases}
+```
+
+Jika $i=j$, ini adalah ekspansi biasa. Jika $i\ne j$, buat matriks dengan baris $j$ disalin dari baris $i$. Kofaktor pada baris $j$ tidak berubah karena baris tersebut dihapus ketika menghitung minor. Matriks baru memiliki dua baris identik dan determinan nol.
+
+Identitas ini disebut ortogonalitas baris terhadap kofaktor silang dalam arti hasil kali titik sama dengan nol. Kita belum membutuhkan konsep sudut atau norm untuk membuktikannya. Identitas menjadi landasan adjugat pada bagian berikutnya.
+
+Contoh untuk $A=\begin{bmatrix}2&3\\1&4\end{bmatrix}$, matriks kofaktornya adalah $\begin{bmatrix}4&-1\\-3&2\end{bmatrix}$. Baris pertama $A$ dengan baris kedua kofaktor memberi $2(-3)+3(2)=0$. Dengan kofaktornya sendiri memberi $2(4)+3(-1)=5=\det A$.
+
+##### Dependensi baris
+
+Jika keluarga baris suatu matriks dependen, salah satu baris dapat dinyatakan sebagai kombinasi linear dari baris lainnya.
+
+Kurangi baris itu dengan kombinasi yang sesuai melalui serangkaian operasi penambahan kelipatan baris lain. Hasilnya satu baris nol, dan setiap operasi mempertahankan determinan.
+
+Maka determinan matriks awal nol.
+
+Kita akan memperoleh kebalikannya melalui eliminasi. Syarat untuk kolom mengikuti transpose.
+
+##### Ledger atau catatan faktor eliminasi
+
+Eliminasi Gaussian membawa matriks persegi menjadi bentuk eselon atas. **Ledger** dalam bahasa Inggris berarti catatan. Kita akan mencatat faktor perubahan determinan, agar tidak keliru antara determinan matriks awal dan matriks hasil eliminasi.
+
+Misalkan kita melakukan $s$ pertukaran baris, beberapa penskalaan dengan faktor nonnol $c_1,\ldots,c_t$, serta penambahan kelipatan baris. Jika hasil akhir $U$ segitiga atas, maka
+
+```math
+\det U=(-1)^s(c_1\cdots c_t)\det A.
+```
+
+Jadi
+
+```math
+\det A=\frac{(-1)^s\prod_{i=1}^n u_{ii}}{c_1\cdots c_t}.
+```
+
+Jika tidak ada penskalaan, penyebut adalah produk kosong satu. Pertukaran baris ganjil membalik tanda; penambahan kelipatan tidak memerlukan faktor.
+
+##### Contoh dengan pertukaran dan penskalaan
+
+Ambil
+
+```math
+A=\begin{bmatrix}0&1&2\\4&2&0\\2&3&1\end{bmatrix}.
+```
+
+Tukar baris pertama dan kedua. Kemudian bagi baris pertama baru dengan dua. Hasil sementara:
+
+```math
+\begin{bmatrix}2&1&0\\0&1&2\\2&3&1\end{bmatrix}.
+```
+
+Kurangi baris ketiga dengan baris pertama, lalu kurangi dua kali baris kedua dari baris ketiga.
+
+```math
+U=\begin{bmatrix}2&1&0\\0&1&2\\0&0&-3\end{bmatrix}.
+```
+
+Determinannya $-6$. Catat satu pertukaran dan satu faktor skala $1/2$. Maka
+
+```math
+\det A=\frac{-(-6)}{1/2}=12.
+```
+
+Pemeriksaan menggunakan ekspansi baris pertama: $-1(4\cdot1)+2(4\cdot3-2\cdot2)=-4+16=12$.
+
+Perhatikan koreksi penting terhadap cara singkat membaca eselon: produk diagonal dengan tanda pertukaran hanya cukup jika baris tidak diskalakan. Normalisasi pivot mengubah determinan, sehingga faktornya perlu dicatat.
+
+##### Determinan dan invertibilitas
+
+Eliminasi menghasilkan $U$ berbentuk segitiga atas melalui operasi elementer yang dapat dibalik. Karena semua faktor skala nonnol, $\det A=0$ jika dan hanya jika $\det U=0$.
+
+Untuk eselon persegi, semua entri diagonal nonnol tepat ketika terdapat $n$ pivot. Jika pivot penuh, setiap diagonal merupakan pivot. Jika pivot kurang, eselon memiliki setidaknya satu baris nol, sehingga produk diagonal nol.
+
+Dari LA02.09, $n$ pivot ekuivalen dengan invertibilitas. Akibatnya
+
+```math
+\det A\ne0\quad\Longleftrightarrow\quad
+A\text{ invertibel}.
+```
+
+Jadi $\det A=0$ ekuivalen dengan singularitas, dependensi kolom, dan dependensi baris untuk matriks persegi. Determinan mendeteksi keberadaan invers, bukan menghitung seluruh invers secara otomatis.
+
+#### LA05.06 — Produk, transpose, invers, dan pangkat
+
+##### Determinan matriks elementer
+
+Dari tiga sifat operasi baris, langsung diperoleh
+
+- $\det D_i(c)=c$ untuk penskalaan baris;
+- $\det P_{ij}=-1$ untuk pertukaran;
+- $\det T_{ji}(c)=1$ untuk penambahan kelipatan.
+
+Untuk setiap matriks elementer $E$ dan matriks persegi $A$ berukuran sama,
+
+```math
+\det(EA)=\det E\cdot\det A.
+```
+
+Ini adalah kasus khusus sifat produk, dibuktikan tanpa mengasumsikan sifat produk umum.
+
+##### Teorema produk
+
+Untuk setiap dua matriks $A,B$ persegi berukuran sama,
+
+```math
+\det(AB)=\det A\,\det B.
+```
+
+**Kasus pertama:** $A$ invertibel. Kita sudah membuktikan bahwa $A=E_1\cdots E_k$ untuk beberapa matriks elementer.
+
+Pakai sifat produk dengan faktor elementer berulang kali dari kiri. Maka $\det(AB)=\det E_1\cdots\det E_k\det B$. Dengan cara sama, $\det A=\det E_1\cdots\det E_k$. Jadi rumus terbukti.
+
+**Kasus kedua:** $A$ singular. Andaikan $AB$ invertibel. Maka $A[B(AB)^{-1}]=I$. Suatu matriks persegi dengan invers satu sisi invertibel menurut LA02.09. Ini bertentangan dengan singularitas $A$.
+
+Maka $AB$ singular dan $\det(AB)=0=\det A\det B$. Kedua kasus telah mencakup setiap $A$.
+
+Tidak diperlukan $\det B\ne0$ pada kasus pertama. Bahkan jika $B$ singular, rumus tetap berlaku.
+
+##### Konsekuensi
+
+Perkalian bilangan real komutatif. Karena itu $\det(AB)=\det(BA)$ untuk matriks persegi berukuran sama, walaupun $AB$ dan $BA$ tidak harus matriks yang sama.
+
+Untuk bilangan bulat $k\ge1$, induksi memberi
+
+```math
+\det(A^k)=(\det A)^k.
+```
+
+Untuk $A^0=I_n$, determinannya satu. Jika $A$ singular, jangan menuliskan $0^0$ sebagai bukti; kasus pangkat nol langsung mengikuti definisi identitas.
+
+Jika $A$ invertibel,
+
+```math
+1=\det I=\det(AA^{-1})=\det A\det(A^{-1}).
+```
+
+Maka $\det(A^{-1})=1/\det A$. Pangkat negatif mempunyai rumus analog jika invers ada.
+
+Sifat transpose $\det A^T=\det A$ telah dibuktikan melalui permutasi. Setiap sifat operasi baris berlaku juga untuk kolom, karena operasi kolom pada $A$ adalah operasi baris yang bersesuaian pada $A^T$.
+
+Jika setiap baris menjumlah nol, maka $A\mathbf1=0$, dengan $\mathbf1=(1,\ldots,1)^T$ yang bukan nol. Maka $A$ singular. Jika setiap kolom menjumlah nol, terapkan argumen pada $A^T$.
+
+##### Contoh perhitungan gabungan
+
+Misalkan $A,B$ berukuran $3\times3$, $\det A=2$, $\det B=-4$. Karena kedua determinan bukan nol, invers keduanya ada.
+
+```math
+\det(3A^2B^{-1})=3^3\cdot2^2\cdot(-1/4)=-27.
+```
+
+Jika $S$ invertibel, maka keserupaan mempertahankan determinan:
+
+```math
+\det(SAS^{-1})=\det S\det A(\det S)^{-1}=\det A.
+```
+
+##### Determinan bukan fungsi aditif
+
+Untuk $A=B=I_2$, $\det(A+B)=\det(2I_2)=4$. Tetapi $\det A+\det B=2$.
+
+Jadi $\det(A+B)$ tidak sama secara umum dengan $\det A+\det B$. Contoh ini tidak bertentangan dengan linearitas terhadap satu baris saja, sebab kedua baris berubah saat kita menjumlahkan seluruh matriks.
+
+#### LA05.07 — Determinan terstruktur dan aplikasi geometri
+
+##### Vandermonde
+
+Nama **Vandermonde** merujuk pada Alexandre-Théophile Vandermonde. Kita akan membuktikan pola determinan yang menghubungkan selisih titik-titik masukan dengan keterbalikan suatu matriks pangkat.
+
+Ambil terlebih dahulu ukuran tiga,
+
+```math
+V=\begin{bmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{bmatrix}.
+```
+
+Kurangi kolom kedua dan ketiga dengan kolom pertama. Ekspansi baris pertama memberi
+
+```math
+\det V=
+\begin{vmatrix}b-a&c-a\\b^2-a^2&c^2-a^2\end{vmatrix}.
+```
+
+Faktorkan $(b-a)$ dan $(c-a)$ dari kedua kolom, menggunakan identitas selisih kuadrat. Maka
+
+```math
+\det V=(b-a)(c-a)
+\begin{vmatrix}1&1\\b+a&c+a\end{vmatrix}
+=(b-a)(c-a)(c-b).
+```
+
+Hasil berlaku juga jika dua nilai sama, karena pemfaktoran tidak memerlukan pembagian.
+
+Untuk ukuran umum, $V_{ij}=t_j^{i-1}$. Determinan adalah
+
+```math
+\det V=\prod_{1\le i\lt j\le n}(t_j-t_i).
+```
+
+Bukti induksi: untuk $i=n,n-1,\ldots,2$, lakukan $R_i\leftarrow R_i-t_1R_{i-1}$ dalam urutan menurun. Baris $i$ menjadi $t_j^{i-2}(t_j-t_1)$ untuk setiap kolom $j$. Kolom pertama kini hanya memiliki satu di posisi paling atas.
+
+Ekspansi kolom pertama dan pemfaktoran $t_j-t_1$ dari tiap kolom tersisa menghasilkan
+
+```math
+\det V=\left(\prod_{j=2}^n(t_j-t_1)\right)
+\det V(t_2,\ldots,t_n).
+```
+
+Kasus ukuran satu adalah satu. Induksi memberi rumus.
+
+Matriks tersebut invertibel tepat ketika semua $t_j$ berbeda. Ini menjadi fondasi salah satu pendekatan interpolasi polinomial.
+
+##### Struktur dengan baris pertama tetap
+
+Misalkan matriks ukuran $n\ge2$ memiliki baris pertama seluruhnya satu, dan untuk setiap baris $i\ge2$ semua entri dua kecuali diagonalnya bernilai $2+2(i-1)$.
+
+Kurangi setiap baris selain pertama dengan dua kali baris pertama. Hasilnya segitiga atas, diagonal $1,2,4,\ldots,2(n-1)$. Determinannya
+
+```math
+2^{n-1}(n-1)!.
+```
+
+Bentuk sumber dengan selisih diagonal $1,2,\ldots,n-1$ memberi $(n-1)!$. Prinsipnya sama: buat baris dengan banyak nol melalui operasi yang mempertahankan determinan.
+
+##### Matriks minimum
+
+Misalkan $M_{ij}=\min(i,j)$ untuk indeks $1,\ldots,n$. Kurangi kolom ke-$j$ dengan kolom ke-$(j-1)$, mulai $j=n$ dan turun sampai dua. Urutan menurun memastikan kolom yang dikurangkan masih asli.
+
+Entri baru pada kolom $j\ge2$ adalah
+
+```math
+\min(i,j)-\min(i,j-1)=
+\begin{cases}
+0,&i\lt j,\\
+1,&i\ge j.
+\end{cases}
+```
+
+Kolom pertama seluruhnya satu. Hasilnya segitiga bawah dengan diagonal satu, sehingga $\det M=1$ untuk setiap $n\ge1$.
+
+##### Membalik urutan baris
+
+Jika $B$ diperoleh dari $A$ dengan membalik urutan baris, setiap pasangan baris tertukar urutan relatifnya. Dari tanda permutasi pembalikan,
+
+```math
+\det B=(-1)^{n(n-1)/2}\det A.
+```
+
+Cara lain adalah melakukan pertukaran bersebelahan yang memindahkan baris terakhir ke awal, lalu baris sebelum terakhir dan seterusnya. Jumlah pertukaran adalah $(n-1)+(n-2)+\cdots+1$.
+
+##### Matriks antisimetri dan ukuran ganjil
+
+Matriks **antisimetri** (*skew-symmetric*) memenuhi $A^T=-A$. Entri $a_{ij}=-a_{ji}$, sehingga setiap diagonal memenuhi $a_{ii}=-a_{ii}$ dan bernilai nol.
+
+Jika $n$ ganjil,
+
+```math
+\det A=\det(A^T)=\det(-A)=(-1)^n\det A=-\det A.
+```
+
+Maka $\det A=0$. Jadi setiap matriks antisimetri real berukuran ganjil singular.
+
+Ukuran genap tidak menjamin singular atau nonsingular. Sebagai contoh, $\begin{bmatrix}0&-2\\2&0\end{bmatrix}$ antisimetri dan determinannya empat, sedangkan matriks nol ukuran dua antisimetri dan singular.
+
+Jika matriks real ukuran ganjil memenuhi $A^2=-I$, sifat produk memberi
+
+```math
+(\det A)^2=\det(-I)=(-1)^n=-1.
+```
+
+Kuadrat bilangan real tidak negatif. Jadi matriks seperti itu tidak ada. Untuk ukuran genap dua, $\begin{bmatrix}0&-1\\1&0\end{bmatrix}^2=-I_2$, sehingga pembatas ukuran ganjil diperlukan.
+
+##### Garis melalui dua titik berbeda
+
+Misalkan $P=(a,b)$ dan $Q=(c,d)$ berbeda. Titik $(x,y)$ berada pada garis melalui kedua titik tepat ketika
+
+```math
+\begin{vmatrix}1&1&1\\x&a&c\\y&b&d\end{vmatrix}=0.
+```
+
+Kurangi kolom pertama dengan kedua, dan kolom ketiga dengan kedua. Baris paling atas menjadi $(0,1,0)$. Ekspansi menghasilkan minus determinan dua vektor perpindahan:
+
+```math
+-\begin{vmatrix}x-a&c-a\\y-b&d-b\end{vmatrix}=0.
+```
+
+Karena $Q-P$ tidak nol, determinan dua kolom nol tepat ketika $X-P$ merupakan kelipatan $Q-P$. Itulah definisi garis melalui kedua titik.
+
+Jika $P=Q$, determinan selalu nol. Himpunan solusi menjadi seluruh bidang, bukan satu garis yang ditentukan secara unik.
+
+Contoh $P=(1,2), Q=(3,1)$ menghasilkan
+
+```math
+-(x-1)-2(y-2)=0,\qquad x+2y=5.
+```
+
+##### Bidang melalui tiga titik nonkollinear
+
+Ambil tiga titik $P,Q,R$ di $\mathbb R^3$ yang nonkollinear, sehingga $Q-P$ dan $R-P$ independen. Sebuah titik $X=(x,y,z)$ berada pada bidang melalui $P,Q,R$ tepat ketika
+
+```math
+\begin{vmatrix}
+1&1&1&1\\
+x&p_1&q_1&r_1\\
+y&p_2&q_2&r_2\\
+z&p_3&q_3&r_3
+\end{vmatrix}=0.
+```
+
+Kurangi kolom pertama, ketiga, dan keempat dengan kolom kedua. Ekspansi baris pertama menyisakan minus determinan tiga kolom $X-P,Q-P,R-P$.
+
+Karena dua kolom terakhir independen, dependensi seluruh tiga kolom terjadi tepat jika kolom pertama berada dalam span dua kolom terakhir. Ini adalah syarat titik $X$ berada pada bidang afin $P+\operatorname{Span}\{Q-P,R-P\}$.
+
+Jika $P,Q,R$ kollinear, dua vektor arah dependen dan determinan selalu nol untuk setiap $X$. Rumus tidak menentukan suatu bidang tunggal.
+
+Contoh $P=(1,0,0)$, $Q=(2,1,0)$, $R=(1,1,2)$ memiliki vektor arah $(1,1,0)$ dan $(0,1,2)$ independen. Syaratnya
+
+```math
+\det\begin{bmatrix}x-1&1&0\\y&1&1\\z&0&2\end{bmatrix}
+=2(x-1)-2y+z=0.
+```
+
+Persamaan bidang adalah $2x-2y+z=2$. Periksa ketiga titik awal memenuhi persamaan tersebut.
+
+**Catatan sumber:** R5a pp77–91 mendefinisikan ekspansi kofaktor dan sifat-sifat determinan. Konsistensi antarbaris/kolom telah dibuktikan melalui permutasi, bukan diasumsikan. Koreksi biaya faktorial p79 dan catatan normalisasi pivot p85 telah diberikan. Soal garis dan bidang pada p90 membutuhkan titik berbeda atau nonkollinear; tanpa syarat tersebut, determinan nol identik. Sifat blok diagonal di sini tidak mengasumsikan aturan ad hoc untuk blok umum.
+
+#### Latihan bertingkat
+
+##### A — Minor dan bentuk khusus
+
+1. Hitung $\det[-7]$.
+2. Hitung $\det\begin{bmatrix}3&5\\2&4\end{bmatrix}$.
+3. Tentukan $x$ jika $\det\begin{bmatrix}x&2\\1&3\end{bmatrix}=\det\begin{bmatrix}2&x\\0&4\end{bmatrix}$.
+4. Untuk $A=\begin{bmatrix}2&1&0\\3&-1&2\\1&4&5\end{bmatrix}$, cari $M_{12}$ dan $C_{12}$.
+5. Hitung determinan matriks latihan 4 melalui baris pertama.
+6. Ulangi latihan 5 dengan kolom ketiga.
+7. Hitung $\det\begin{bmatrix}1&3&2\\0&-2&4\\0&0&5\end{bmatrix}$.
+8. Hitung determinan segitiga bawah $\begin{bmatrix}2&0&0\\4&3&0\\-1&2&0\end{bmatrix}$.
+9. Apakah matriks diagonal $D=\operatorname{diag}(1,2,3,4,5)$ mempunyai determinan $5!$?
+10. Hitung determinan $\begin{bmatrix}1&0&0&0\\0&2&1&0\\0&3&4&0\\0&0&0&-2\end{bmatrix}$.
+11. Hitung $\det\begin{bmatrix}0&0&0&3\\2&1&0&0\\0&2&1&0\\0&0&4&1\end{bmatrix}$.
+12. Tentukan tanda permutasi $(3,1,4,2)$ dengan menghitung inversi.
+13. Hitung determinan antidiagonal ukuran tiga dengan entri $2,-3,4$.
+14. Hitung determinan matriks permutasi identitas yang baris pertama dan kelima dipertukarkan.
+15. Matriks ukuran lima memiliki $a_{ij}=(i-2)j$. Tentukan determinannya tanpa ekspansi.
+16. Berikan matriks dengan entri bukan bulat tetapi determinan bulat.
+
+##### B — Rekurensi dan operasi
+
+17. Hitung $D_4$ tridiagonal dengan diagonal dua dan diagonal samping satu melalui rekurensi.
+18. Untuk tridiagonal diagonal empat dan kedua samping satu, hitung determinan ukuran tiga.
+19. Jika $\det A=-3$, apa determinan setelah baris kedua dikali $-4$?
+20. Jika $\det A=7$, apa determinan setelah menukar dua baris?
+21. Jika $\det A=8$, apa determinan setelah menambah lima kali baris pertama ke baris ketiga?
+22. Jika $A$ berukuran $4\times4$ dan $\det A=2$, hitung $\det(-3A)$.
+23. Jika $\det A=-2$, tentukan determinan setelah baris pertama dikali tiga, baris kedua dikali empat, lalu baris pertama dan kedua ditukar.
+24. Jika determinan awal $6$, tentukan determinan setelah baris kedua diganti $2R_2-3R_1$.
+25. Buktikan jika dua baris identik, determinan nol.
+26. Buktikan jika semua baris menjumlah nol, determinan nol.
+27. Jika setiap kolom menjumlah nol, buktikan determinan nol.
+28. Untuk $A=\begin{bmatrix}3&2\\1&5\end{bmatrix}$, cari kofaktor dan periksa identitas silang kedua baris.
+
+##### C — Eliminasi dan sifat produk
+
+29. Hitung determinan $\begin{bmatrix}0&2&1\\3&1&0\\1&2&4\end{bmatrix}$ dengan pertukaran baris dan eliminasi.
+30. Hitung determinan $\begin{bmatrix}2&1&3\\4&3&8\\0&2&5\end{bmatrix}$ dengan eliminasi.
+31. Tentukan singularitas $\begin{bmatrix}1&2&3\\2&4&6\\3&1&2\end{bmatrix}$ tanpa menghitung semua minor.
+32. Setelah dua pertukaran, skala baris dengan $1/2$ dan $3$, serta beberapa penambahan baris, diperoleh matriks segitiga dengan diagonal $(2,3,4)$. Berapa determinan awal?
+33. Jika $A$ berukuran $4\times4$, $\det A=3,\det B=-2$, hitung $\det A^T$, $\det(2A)$, $\det B^2$, $\det(BA)$.
+34. Pada latihan 33, hitung $\det(A^{-1}B)$ dan $\det(2AB^{-1})$.
+35. Pada latihan 33, hitung $\det(A^2(-B)^T)$.
+36. Jika $A$ ukuran tujuh memenuhi $\det(-A)=\det A$, buktikan $A$ singular.
+37. Benar atau salah: jika $A^3$ invertibel, $A$ invertibel.
+38. Berikan contoh $\det(A+B)\ne\det A+\det B$.
+39. Jika $A^2$ invertibel, tentukan $\det((A^2)^{-1})$ dalam $\det A$.
+40. Buktikan $\det(AB)=\det(BA)$ tanpa menyimpulkan $AB=BA$.
+41. Jika satu baris merupakan kombinasi linear dari baris lainnya, buktikan determinan nol.
+42. Matriks $A,B$ persegi dengan $\det B=0$. Hitung $\det(A^5B)$ tanpa mengetahui $A$.
+
+##### D — Determinan terstruktur dan geometri
+
+43. Hitung Vandermonde ukuran tiga dengan titik $-1,2,4$.
+44. Apakah Vandermonde dengan titik $1,3,1$ invertibel?
+45. Hitung Vandermonde ukuran empat dengan titik $0,1,2,3$.
+46. Matriks ukuran lima memiliki baris pertama semua satu dan setiap baris berikut semua dua, kecuali diagonal baris $i$ bernilai $2+3(i-1)$. Hitung determinan.
+47. Untuk matriks ukuran tiga dengan $m_{ij}=\min(i,j)$, tulis matriks dan periksa determinannya secara langsung.
+48. Jika determinan matriks ukuran lima adalah $-4$, hitung determinan setelah urutan baris dibalik.
+49. Buktikan ukuran ganjil membuat matriks antisimetri singular, dan beri contoh nonsingular ukuran genap.
+50. Buktikan tidak ada matriks real $5\times5$ dengan $A^2=-I$.
+51. Gunakan determinan untuk menentukan garis melalui $(0,3)$ dan $(2,1)$.
+52. Gunakan determinan untuk menentukan bidang melalui $(0,1,0),(1,1,0),(0,1,2)$.
+53. Mengapa determinan garis dengan dua titik awal sama tidak menentukan satu garis?
+54. Mengapa determinan bidang dengan tiga titik kollinear tidak menentukan satu bidang?
+
+#### Evaluasi mandiri
+
+E1. Tentukan minor dan kofaktor $C_{21}$ untuk $\begin{bmatrix}1&2&3\\0&1&4\\2&0&1\end{bmatrix}$.
+
+E2. Buktikan dengan rumus permutasi bahwa determinan matriks segitiga atas adalah produk entri diagonal.
+
+E3. Hitung determinan $\begin{bmatrix}2&0&0&0\\1&3&2&0\\0&1&1&0\\0&0&0&4\end{bmatrix}$.
+
+E4. Untuk tridiagonal diagonal tiga dan kedua diagonal samping dua, hitung $D_1,D_2,D_3,D_4$.
+
+E5. Hitung determinan $\begin{bmatrix}0&2&1\\2&1&3\\4&3&7\end{bmatrix}$ melalui eliminasi. Tentukan invertibilitas.
+
+E6. Jika suatu proses eliminasi melakukan tiga pertukaran, skala baris dengan $2$ dan $1/4$, lalu memperoleh diagonal $(2,-3,4)$, hitung determinan awal.
+
+E7. Buktikan sifat produk dengan memisahkan kasus $A$ invertibel dan $A$ singular.
+
+E8. Misalkan $A,B$ berukuran $5\times5$, $\det A=-2,\det B=4$. Hitung $\det(-2A^{-1}B^2)$.
+
+E9. Buktikan Vandermonde ukuran tiga melalui operasi kolom serta sebutkan syarat invertibilitasnya.
+
+E10. Gunakan determinan untuk memperoleh bidang melalui $P=(1,1,0),Q=(2,1,0),R=(1,2,1)$. Jelaskan syarat nondegenerasi.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $-7$.
+2. $12-10=2$.
+3. Sisi kiri $3x-2$, sisi kanan $8$. Jadi $x=10/3$.
+4. $M_{12}=\det\begin{bmatrix}3&2\\1&5\end{bmatrix}=15-2=13$. Kofaktor $-13$.
+5. $2((-1)5-2\cdot4)-13=2(-13)-13=-39$.
+6. Suku kolom ketiga berasal dari baris kedua dan ketiga: $-2\det\begin{bmatrix}2&1\\1&4\end{bmatrix}+5\det\begin{bmatrix}2&1\\3&-1\end{bmatrix}=-14-25=-39$.
+7. $1(-2)5=-10$.
+8. $2\cdot3\cdot0=0$.
+9. Ya, $1\cdot2\cdot3\cdot4\cdot5=120=5!$.
+10. $1(8-3)(-2)=-10$.
+11. Ekspansi baris pertama memberi $-3$ kali determinan segitiga atas $\begin{bmatrix}2&1&0\\0&2&1\\0&0&4\end{bmatrix}$. Produknya $2\cdot2\cdot4=16$, jadi $-48$.
+12. Inversi $(3,1),(3,2),(4,2)$, total tiga, tanda negatif.
+13. $(-1)^3(2)(-3)(4)=24$.
+14. $-1$, karena satu pertukaran.
+15. Baris kedua nol, sehingga determinan nol.
+16. $\operatorname{diag}(1/2,4)$ mempunyai determinan dua.
+
+##### B
+
+17. $D_0=1,D_1=2,D_2=3,D_3=4,D_4=5$.
+18. $D_0=1,D_1=4,D_2=4(4)-1=15,D_3=4(15)-4=56$.
+19. $(-4)(-3)=12$.
+20. $-7$.
+21. Tetap $8$.
+22. $(-3)^4(2)=162$.
+23. $(-1)(3)(4)(-2)=24$.
+24. Skala baris kedua dengan dua, lalu kurangi tiga kali baris pertama. Hasil determinan $2(6)=12$.
+25. Pertukarkan kedua baris identik: matriks tidak berubah, tetapi determinan berbalik tanda. Bilangan real yang sama dengan negatifnya harus nol.
+26. $A\mathbf1=0$ dengan $\mathbf1$ bukan nol, sehingga matriks singular dan determinan nol.
+27. $A^T\mathbf1=0$. Maka $\det A^T=0$ dan $\det A=0$.
+28. Kofaktor $\begin{bmatrix}5&-1\\-2&3\end{bmatrix}$. Baris pertama dikali kofaktor kedua memberi $3(-2)+2(3)=0$. Baris kedua dikali kofaktor pertama memberi $1(5)+5(-1)=0$. Pasangan sendiri memberi $13$.
+
+##### C
+
+29. Tukar baris pertama dan ketiga: baris awal $(1,2,4)$. Kurangi tiga kali baris pertama dari baris kedua: $(0,-5,-12)$. Baris ketiga adalah $(0,2,1)$. Tambah $2/5$ kali baris kedua pada baris ketiga, memberi $(0,0,-19/5)$. Produk diagonal eselon $19$, karena satu pertukaran determinan awal $-19$.
+30. $R_2\leftarrow R_2-2R_1$ menghasilkan $(0,1,2)$. $R_3\leftarrow R_3-2R_2$ menghasilkan $(0,0,1)$. Produk diagonal $2\cdot1\cdot1=2$.
+31. Baris kedua dua kali pertama; determinan nol dan singular.
+32. $\det U=24$, faktor skala total $3/2$, tanda positif. Maka $\det A=24/(3/2)=16$.
+33. Berturut-turut $3$, $2^4\cdot3=48$, $4$, dan $-6$.
+34. $(1/3)(-2)=-2/3$; $2^4\cdot3\cdot(-1/2)=-24$.
+35. $3^2(-1)^4(-2)=-18$.
+36. Ukuran tujuh memberi $\det(-A)=-\det A$. Jika sama, maka $\det A=0$.
+37. Benar. $\det(A^3)=(\det A)^3\ne0$ memaksa $\det A\ne0$.
+38. $A=I_2$, $B=2I_2$. Determinan jumlah adalah sembilan, jumlah determinan adalah lima.
+39. $\det A\ne0$, dan $\det((A^2)^{-1})=1/(\det A)^2$.
+40. Sifat produk memberi $\det A\det B=\det B\det A$. Komutativitas ini hanya berlaku pada hasil skalar.
+41. Kurangi baris tersebut dengan kombinasi baris lainnya. Setiap penambahan kelipatan mempertahankan determinan; ketika baris menjadi nol, determinan nol.
+42. $(\det A)^5\det B=0$.
+
+##### D
+
+43. $(2+1)(4+1)(4-2)=30$.
+44. Tidak. Selisih dua titik identik adalah nol, sehingga determinan nol.
+45. Produk selisih $(1)(2)(3)(1)(2)(1)=12$.
+46. Kurangi $2R_1$ dari setiap baris lain. Diagonal menjadi $1,3,6,9,12$, hasil $1944$.
+47. $M=\begin{bmatrix}1&1&1\\1&2&2\\1&2&3\end{bmatrix}$. Kurangi kolom ketiga dengan kedua, lalu kolom kedua dengan pertama. Hasil segitiga bawah dengan diagonal satu, determinan satu.
+48. Tanda $(-1)^{5\cdot4/2}=1$, jadi tetap $-4$.
+49. $\det A=\det A^T=\det(-A)=-\det A$ untuk ukuran ganjil, jadi nol. Contoh genap $\begin{bmatrix}0&1\\-1&0\end{bmatrix}$ mempunyai determinan satu.
+50. Jika demikian, $(\det A)^2=(-1)^5=-1$, mustahil untuk bilangan real.
+51. Vektor perpindahan $(2,-2)$ dan $(x,y-3)$ harus dependen. Determinan $-2x-2(y-3)=0$, sehingga $x+y=3$.
+52. Selisih kedua titik dari pertama adalah $(1,0,0)$ dan $(0,0,2)$, independen. Determinan kolom $X-P$ dan dua vektor ini nol berarti $y-1=0$. Bidangnya $y=1$.
+53. Dua kolom titik tetap identik, sehingga determinan nol untuk setiap titik $(x,y)$. Seluruh bidang memenuhi, bukan satu garis.
+54. Vektor arah $Q-P,R-P$ dependen. Determinan perpindahan selalu nol walaupun $X$ di luar suatu bidang tertentu.
+
+#### Pembahasan evaluasi
+
+E1. Hapus baris dua dan kolom satu. Minor $\det\begin{bmatrix}2&3\\0&1\end{bmatrix}=2$. Kofaktor $C_{21}=(-1)^3(2)=-2$.
+
+E2. Untuk segitiga atas, suatu suku permutasi tak nol harus memenuhi $\pi(i)\ge i$ bagi setiap $i$. Jumlah semua $\pi(i)$ sama dengan jumlah semua $i$. Maka semua ketidaksamaan harus menjadi kesamaan, sehingga hanya permutasi identitas dapat menghasilkan suku tak nol. Tanda identitas positif; hasilnya produk diagonal. Ini berlaku juga ketika sebagian diagonal nol.
+
+E3. Matriks blok segitiga bawah dengan blok tengah $\begin{bmatrix}3&2\\1&1\end{bmatrix}$. Ekspansi baris pertama memberi faktor dua, lalu ekspansi kolom terakhir memberi faktor empat. Hasil $2(3-2)4=8$.
+
+E4. $D_0=1,D_1=3$, rekurensi $D_n=3D_{n-1}-4D_{n-2}$. Jadi $D_2=9-4=5$, $D_3=15-12=3$, $D_4=9-20=-11$.
+
+E5. Tukar baris pertama dan kedua. Kurangi dua kali baris pertama baru dari ketiga, memperoleh $(0,1,1)$. Baris kedua adalah $(0,2,1)$. Kurangi setengah baris kedua dari ketiga menjadi $(0,0,1/2)$. Produk diagonal eselon $2\cdot2\cdot1/2=2$. Satu pertukaran memberi determinan awal $-2$. Tidak nol, jadi invertibel.
+
+E6. $\det U=2(-3)4=-24$. Faktor total $(-1)^3\cdot2\cdot1/4=-1/2$. Maka determinan awal $(-24)/(-1/2)=48$.
+
+E7. Bila $A$ invertibel, tulis $A$ sebagai produk elementer. Sifat determinan terhadap setiap faktor elementer berulang kali memberi $\det(AB)=\det A\det B$. Bila $A$ singular dan $AB$ invertibel, maka $B(AB)^{-1}$ merupakan invers kanan $A$. Pada matriks persegi invers satu sisi cukup, kontradiksi. Jadi $\det(AB)=0=\det A\det B$.
+
+E8. Faktor skalar $(-2)^5=-32$, invers memberi $-1/2$, dan kuadrat $B$ memberi $16$. Hasil $(-32)(-1/2)16=256$.
+
+E9. Kurangi kolom kedua dan ketiga dengan kolom pertama, lalu ekspansi baris pertama. Determinan tersisa adalah $(b-a)(c^2-a^2)-(c-a)(b^2-a^2)$. Faktorkan selisih kuadrat sehingga menjadi $(b-a)(c-a)(c-b)$. Tidak nol tepat jika ketiga titik berbeda.
+
+E10. $Q-P=(1,0,0)$ dan $R-P=(0,1,1)$ independen. Syarat perpindahan $X-P$ dependen bersama keduanya:
+
+```math
+\det\begin{bmatrix}x-1&1&0\\y-1&0&1\\z&0&1\end{bmatrix}=0.
+```
+
+Ekspansi memberi $-(y-1-z)=0$, jadi $y-z=1$. Ketiga titik nonkollinear menjamin dua arah independen dan dengan demikian bidang unik.
+
+#### Cek penguasaan
+
+Pastikan Anda dapat membuktikan mengapa ekspansi dengan baris atau kolom berbeda memberikan bilangan sama, bukan hanya mengingat pola tanda. Untuk eliminasi, catat dengan jelas setiap faktor penskalaan dan tanda pertukaran.
+
+Jika kesulitan membedakan matriks singular dari determinan negatif, ingat bahwa yang menentukan invertibilitas adalah nol atau tidak nol. Ulangi latihan 29–35 serta E5–E8 sebelum menggunakan determinan pada adjugat.
+
+### Bab 5.1 B — Adjugat, aturan Cramer, hasil kali silang, dan determinan blok
+
+Kita telah membuktikan sifat dasar determinan: multilinearitas, sifat berganti tanda ketika dua baris atau kolom ditukar, aturan determinan hasil kali, serta hubungan determinan dengan matriks invertibel. Sekarang kita menggunakan sifat tersebut untuk membangun beberapa rumus baru, dengan syarat penerapan yang eksplisit.
+
+#### 8. Adjugat, transpose kofaktor dan rumus invers
+
+##### Kofaktor dan adjugat bukan hal yang sama
+
+Untuk $A=(a_{ij})$ persegi berukuran $n$, tulis $M_{ij}$ untuk submatriks yang diperoleh dengan menghapus baris $i$ dan kolom $j$. Definisikan kofaktor
+
+```math
+C_{ij}=(-1)^{i+j}\det M_{ij}.
+```
+
+Kata kofaktor berhubungan dengan *co-* (bersama) dan faktor: bilangan yang menyertai suatu entri dalam ekspansi determinan. Matriks kofaktor adalah $C=(C_{ij})$.
+
+Adjugat (*adjugate*, dari Latin yang berkaitan dengan menghubungkan atau memasangkan) didefinisikan sebagai transpose matriks kofaktor:
+
+```math
+\operatorname{adj}A=C^T,\qquad
+(\operatorname{adj}A)_{ij}=C_{ji}.
+```
+
+Transpose adalah bagian dari definisi, bukan langkah opsional. Jangan mencampur adjugat dengan adjoint dalam pembahasan ruang hasil kali dalam yang akan datang. Pada buku lama, adjugat terkadang disebut adjoint klasik, tetapi di sini kita memakai istilah yang lebih spesifik.
+
+Untuk ukuran $1\times1$, penghapusan satu baris dan satu kolom memberi matriks $0\times0$, yang determinannya didefinisikan 1. Jadi $\operatorname{adj}[a]=[1]$, juga bila $a=0$.
+
+Konvensi ini menjaga kesesuaian ekspansi kofaktor dan perkalian kosong.
+
+##### Membuktikan identitas utama pada kedua sisi
+
+Kita ingin membuktikan
+
+```math
+A\operatorname{adj}A=(\det A)I,\qquad
+\operatorname{adj}A\,A=(\det A)I.
+```
+
+Ini berlaku untuk **semua** matriks persegi, termasuk yang singular.
+
+Untuk hasil kali pertama, entri $(i,j)$ adalah
+
+```math
+(A\operatorname{adj}A)_{ij}
+=\sum_{k=1}^n a_{ik}C_{jk}.
+```
+
+Jika $i=j$, ini tepat ekspansi determinan pada baris $i$.
+
+Jika $i\ne j$, bentuk matriks yang diperoleh dari $A$ dengan mengganti seluruh baris $j$ oleh baris $i$ (baris $i$ asli tetap ada). Matriks baru mempunyai dua baris sama, sehingga determinannya nol.
+
+Kofaktor pada baris $j$ tidak berubah oleh penggantian itu, karena perhitungan kofaktor justru menghapus baris $j$. Ekspansi determinan baru pada baris $j$ adalah $\sum_k a_{ik}C_{jk}$. Jadi entri luar diagonal nol.
+
+Untuk hasil kali kedua,
+
+```math
+(\operatorname{adj}A\,A)_{ij}
+=\sum_{k=1}^n C_{ki}a_{kj}.
+```
+
+Jika $i=j$, ini ekspansi menurut kolom $i$. Jika $i\ne j$, ganti kolom $i$ dengan kolom $j$ dari matriks asal, sehingga terdapat dua kolom sama. Kofaktor kolom $i$ tidak berubah. Ekspansi memberikan nol.
+
+Kedua identitas terbukti. Bukti ini tidak membagi dengan determinan dan tidak memerlukan asumsi invers ada.
+
+##### Rumus invers
+
+Jika $\det A\ne0$, kalikan identitas dengan skalar $1/\det A$:
+
+```math
+A^{-1}=\frac{\operatorname{adj}A}{\det A}.
+```
+
+Calon invers menghasilkan identitas pada kedua sisi. Jika $\det A=0$, rumus ini tidak terdefinisi. Kita tidak dapat membatalkan nol untuk menghasilkan invers.
+
+Contoh umum ukuran dua:
+
+```math
+A=\begin{bmatrix}a&b\\c&d\end{bmatrix},
+\quad
+C=\begin{bmatrix}d&-c\\-b&a\end{bmatrix},
+\quad
+\operatorname{adj}A=\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
+```
+
+Jika $ad-bc\ne0$,
+
+```math
+A^{-1}=\frac1{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
+```
+
+Rumus yang pernah diperiksa langsung melalui perkalian kini mempunyai penurunan umum.
+
+##### Contoh ukuran tiga
+
+Ambil
+
+```math
+A=\begin{bmatrix}
+2&1&0\\
+1&1&1\\
+0&2&1
+\end{bmatrix}.
+```
+
+Ekspansi baris pertama memberi
+
+```math
+\det A=2(1-2)-1(1-0)=-3.
+```
+
+Kofaktor-kofaktornya:
+
+```math
+C=\begin{bmatrix}
+-1&-1&2\\
+-1&2&-4\\
+1&-2&1
+\end{bmatrix}.
+```
+
+Misalnya $C_{23}=-(2\cdot2-0\cdot1)=-4$; $C_{31}=1\cdot1-0\cdot1=1$. Transpose:
+
+```math
+\operatorname{adj}A=\begin{bmatrix}
+-1&-1&1\\
+-1&2&-2\\
+2&-4&1
+\end{bmatrix}.
+```
+
+Maka
+
+```math
+A^{-1}=-\frac13\begin{bmatrix}
+-1&-1&1\\
+-1&2&-2\\
+2&-4&1
+\end{bmatrix}.
+```
+
+Pemeriksaan $A\operatorname{adj}A=-3I$ memberi cek tanda dan transpose yang efektif. Untuk matriks besar, ekspansi semua kofaktor umumnya lebih mahal daripada eliminasi yang telah kita pelajari.
+
+##### Determinan adjugat dan kasus singular
+
+Untuk matriks invertibel berukuran $n$, ambil determinan pada identitas utama:
+
+```math
+(\det A)\det(\operatorname{adj}A)
+=\det((\det A)I)=(\det A)^n.
+```
+
+Karena $\det A\ne0$, kita boleh membagi:
+
+```math
+\det(\operatorname{adj}A)=(\det A)^{n-1}.
+```
+
+Untuk matriks singular dengan $n\ge2$, kita tidak membagi dengan nol. Ada dua cara membenarkan hasil yang sama.
+
+Pertama, gunakan identitas $\operatorname{adj}A\,A=0$. Bila $A\ne0$ dan adjugat invertibel, perkalian dari kiri dengan invers akan memberi $A=0$, kontradiksi. Jika $A=0$ dan $n\ge2$, setiap minor berukuran $n-1$ mempunyai entri nol semua, sehingga adjugat juga nol. Jadi adjugat singular.
+
+Dengan demikian determinan adjugat nol, sama dengan $(\det A)^{n-1}$ karena pangkatnya positif.
+
+Untuk $n=1$, adjugat selalu $[1]$ dan determinannya selalu 1, bahkan ketika $a=0$. Pernyataan bahwa adjugat singular tepat ketika matriks asal singular harus dibatasi pada $n\ge2$. Jangan menyelesaikan kasus satu dimensi dengan menyisipkan $0^0$ tanpa penjelasan.
+
+Kita bisa memperinci struktur adjugat singular. Jika $\operatorname{rank}A=n-1$, pilih $n-1$ kolom independen. Matriks kolom terpilih memiliki rank $n-1$, dan kesamaan rank baris dan rank kolom memberi $n-1$ baris independen pada matriks tersebut. Submatriks persegi yang terbentuk invertibel, sehingga ada minor ukuran $n-1$ tak nol. Maka adjugat bukan nol. Semua kolomnya berada dalam kernel $A$ karena $A\operatorname{adj}A=0$. Kernel berdimensi 1, sehingga adjugat mempunyai rank 1.
+
+Jika $\operatorname{rank}A\le n-2$, setiap pemilihan $n-1$ kolom dependen. Membatasi kolom-kolom itu pada $n-1$ baris mempertahankan relasi ketergantungannya, sehingga seluruh minor ukuran $n-1$ nol. Adjugatnya adalah matriks nol.
+
+#### 9. Aturan Cramer, sistem singular, dan invers bilangan bulat
+
+Misalkan $A=[a_1\ \cdots\ a_n]$ persegi dengan $\det A\ne0$, dan kita ingin menyelesaikan $Ax=b$.
+
+Definisikan $A_i$ sebagai matriks yang diperoleh dengan mengganti kolom ke-$i$ pada $A$ oleh $b$. Aturan Cramer (dinamai dari Gabriel Cramer) menyatakan
+
+```math
+x_i=\frac{\det A_i}{\det A},\qquad
+i=1,\ldots,n.
+```
+
+##### Bukti langsung melalui linearitas kolom
+
+Karena $A$ invertibel, terdapat solusi unik $x$. Hubungan $Ax=b$ berarti
+
+```math
+b=x_1a_1+\cdots+x_na_n.
+```
+
+Masukkan ekspresi tersebut pada kolom ke-$i$ dalam $\det A_i$. Multilinearitas memberi penjumlahan $n$ determinan, masing-masing dengan kolom ke-$i$ diganti salah satu kolom asal.
+
+Jika penggantinya $a_j$ dengan $j\ne i$, ada dua kolom sama, sehingga determinan nol. Jika penggantinya $a_i$, kita memperoleh kembali $A$. Maka
+
+```math
+\det A_i=x_i\det A.
+```
+
+Pembagian sah karena determinan tak nol.
+
+Bukti alternatif berasal dari $x=(\operatorname{adj}A)b/\det A$. Komponen ke-$i$ pembilangnya adalah $\sum_k C_{ki}b_k$, tepat ekspansi kofaktor kolom ke-$i$ dari $A_i$. Penggantian kolom tersebut tidak mengubah kofaktor pada kolom yang sama.
+
+##### Contoh sistem dua variabel
+
+Selesaikan
+
+```math
+3x+2y=7,\qquad x-y=1.
+```
+
+Matriks koefisien
+
+```math
+A=\begin{bmatrix}3&2\\1&-1\end{bmatrix},
+\quad \det A=-5.
+```
+
+Ganti kolom pertama, lalu kedua:
+
+```math
+\det A_1=\begin{vmatrix}7&2\\1&-1\end{vmatrix}=-9,
+\quad
+\det A_2=\begin{vmatrix}3&7\\1&1\end{vmatrix}=-4.
+```
+
+Jadi $x=9/5,y=4/5$. Periksa $27/5+8/5=7$ dan $9/5-4/5=1$.
+
+##### Contoh tiga variabel
+
+Ambil sistem
+
+```math
+\begin{aligned}
+x+y&=5,\\
+2x-y+z&=1,\\
+x+2z&=4.
+\end{aligned}
+```
+
+Matriks dan determinannya:
+
+```math
+A=\begin{bmatrix}1&1&0\\2&-1&1\\1&0&2\end{bmatrix},
+\quad \det A=-5.
+```
+
+Hitung determinan pengganti:
+
+```math
+\det A_1=\begin{vmatrix}5&1&0\\1&-1&1\\4&0&2\end{vmatrix}=-8,
+```
+
+```math
+\det A_2=\begin{vmatrix}1&5&0\\2&1&1\\1&4&2\end{vmatrix}=-17,
+```
+
+```math
+\det A_3=\begin{vmatrix}1&1&5\\2&-1&1\\1&0&4\end{vmatrix}=-6.
+```
+
+Hasil $x=8/5,y=17/5,z=6/5$. Verifikasi ketiga persamaan langsung.
+
+Untuk ukuran besar, aturan Cramer mencari $n+1$ determinan; LU atau Gauss biasanya lebih efisien, khususnya untuk banyak ruas kanan. Namun Cramer berguna untuk penurunan simbolik, analisis terhadap parameter, dan memahami peran determinan.
+
+##### Apabila determinan nol
+
+Untuk matriks persegi, $\det A=0$ ekuivalen dengan $A$ singular, rank kurang dari $n$, dan adanya solusi homogen tak trivial $Ax=0$.
+
+Jika sistem nonhomogen $Ax=b$ konsisten, pilih satu solusi $p$ dan solusi homogen tak nol $z$. Maka $p+tz$ adalah solusi untuk semua $t\in\mathbb R$. Jika inkonsisten, tidak ada solusi. Jadi matriks persegi singular tidak pernah memberi tepat satu solusi.
+
+Aturan Cramer tidak sah ketika determinan nol, termasuk jika semua pembilang nol.
+
+Sebagai contoh $x+y=2$, $2x+2y=4$ mempunyai $\det A=\det A_1=\det A_2=0$, tetapi tak berhingga solusi.
+
+Untuk $x+y=2$, $2x+2y=5$, determinan koefisien juga nol, tetapi sistem inkonsisten.
+
+Lebih jauh, semua pembilang nol **tidak** selalu menjamin konsistensi. Ambil sistem $A=0_{2\times2}$, $b=(1,2)^T$. Mengganti satu kolom saja masih menyisakan kolom nol, sehingga semua determinan pengganti nol. Namun $Ax=0$ tidak pernah sama dengan $b$.
+
+Gunakan eliminasi untuk klasifikasi sistem singular.
+
+##### Invers bilangan bulat dan unimodular
+
+Matriks bilangan bulat persegi disebut unimodular bila determinannya $1$ atau $-1$. Awalan *uni-* berarti satu, dan modulus merujuk pada besarnya determinan.
+
+**Teorema.** Jika $A$ matriks integer persegi invertibel, inversnya memiliki semua entri integer tepat ketika $\det A=\pm1$.
+
+Bukti arah pertama: jika determinan $\pm1$, setiap kofaktor merupakan determinan matriks integer, sehingga integer. Rumus invers memberi $A^{-1}=\pm\operatorname{adj}A$; semua entri integer.
+
+Arah sebaliknya: jika $A$ dan $A^{-1}$ integer, kedua determinannya integer. Karena
+
+```math
+(\det A)(\det A^{-1})=\det I=1,
+```
+
+faktor integer tersebut hanya mungkin $1,1$ atau $-1,-1$.
+
+Konsekuensinya, untuk matriks integer unimodular, setiap ruas kanan integer menghasilkan solusi integer unik. Untuk determinan bernilai lain, beberapa ruas kanan masih dapat menghasilkan solusi integer, tetapi tidak semua.
+
+Contoh $A=\begin{bmatrix}2&1\\1&1\end{bmatrix}$ berdeterminan 1. Sebaliknya $\operatorname{diag}(2,1)$ berdeterminan 2; untuk $b=(1,1)^T$, $x=(1/2,1)^T$ bukan integer. Untuk $b=(2,1)^T$, solusi $(1,1)^T$ tetap integer.
+
+#### 10. Hasil kali silang, determinan berorientasi, dan identitas vektor
+
+##### Definisi di ruang tiga dimensi
+
+Untuk $a=(a_1,a_2,a_3)^T$ dan $b=(b_1,b_2,b_3)^T$ dalam $\mathbb R^3$, hasil kali silang (*cross product* atau *vector product*) didefinisikan
+
+```math
+a\times b=
+\begin{bmatrix}
+a_2b_3-a_3b_2\\
+a_3b_1-a_1b_3\\
+a_1b_2-a_2b_1
+\end{bmatrix}.
+```
+
+Ia menghasilkan vektor tiga dimensi, berbeda dari hasil kali titik $a\cdot b$ yang menghasilkan skalar.
+
+Notasi pengingat menggunakan basis standar $e_1,e_2,e_3$:
+
+```math
+a\times b=
+\begin{vmatrix}
+e_1&e_2&e_3\\
+a_1&a_2&a_3\\
+b_1&b_2&b_3
+\end{vmatrix}.
+```
+
+Baris pertama mengandung vektor, jadi ini **bukan** determinan matriks skalar biasa. Maknanya adalah ekspansi formal pada baris pertama, yang menghasilkan tiga komponen sesuai definisi.
+
+Dari definisi, $a\times b=-b\times a$, $a\times a=0$, dan hasil kali silang bilinear terhadap kedua argumen. Pembuktiannya mengikuti sifat distributif pada setiap komponen.
+
+##### Produk campuran dan orientasi
+
+Produk skalar rangkap tiga (*scalar triple product*) memenuhi
+
+```math
+a\cdot(b\times c)=
+\begin{vmatrix}
+a_1&a_2&a_3\\
+b_1&b_2&b_3\\
+c_1&c_2&c_3
+\end{vmatrix}
+=\det[a\ b\ c].
+```
+
+Kesamaan pertama adalah ekspansi menurut baris pertama. Kesamaan kedua menggunakan invariansi terhadap transpose.
+
+Karena determinan nol bila dua baris sama, $a\cdot(a\times b)=0$ dan $b\cdot(a\times b)=0$. Jadi vektor silang tegak lurus terhadap kedua faktor apabila ia bukan nol.
+
+Orientasi berasal dari gagasan arah terhadap acuan. Dalam basis tangan kanan standar, $e_1\times e_2=e_3$ dan $\det[e_1\ e_2\ e_3]=1$. Jika dua vektor dipertukarkan, orientasi berbalik tanda. Inilah alasan tanda hasil kali silang memuat informasi arah yang tidak dimiliki luas biasa.
+
+Jika $\det[a\ b\ c]\gt 0$, tiga vektor independen memiliki orientasi sama dengan basis standar. Jika negatif, orientasinya berlawanan. Jika nol, tiga vektor dependen; tidak ada orientasi tiga dimensi yang nondegenerat.
+
+##### Identitas Lagrange dan besar hasil kali silang
+
+Identitas Lagrange untuk dua vektor ialah
+
+```math
+\|a\times b\|^2
+=\|a\|^2\|b\|^2-(a\cdot b)^2.
+```
+
+Bukti: ekspansikan jumlah
+
+```math
+(a_2b_3-a_3b_2)^2+
+(a_3b_1-a_1b_3)^2+
+(a_1b_2-a_2b_1)^2.
+```
+
+Setiap suku $a_i^2b_j^2$ dengan $i\ne j$ muncul satu kali, dan untuk setiap pasangan $i\lt j$ muncul $-2a_ia_jb_ib_j$. Mengembangkan ruas kanan menghasilkan tepat suku yang sama, karena suku $a_i^2b_i^2$ saling menghapus.
+
+Jika kedua vektor bukan nol dan sudutnya $\theta\in[0,\pi]$, maka $a\cdot b=\|a\|\|b\|\cos\theta$. Akibatnya
+
+```math
+\|a\times b\|=\|a\|\|b\|\sin\theta.
+```
+
+Akar mengambil nilai nonnegatif dan sinus pada interval sudut tersebut nonnegatif. Jika salah satu vektor nol, norma hasil kali silang nol, tetapi sudut antara keduanya tidak didefinisikan. Gunakan identitas kuadrat, yang tetap sah.
+
+Karena panjang alas dikali tinggi jajargenjang adalah $\|a\|(\|b\|\sin\theta)$, luasnya sama dengan $\|a\times b\|$.
+
+##### Volume prisma miring
+
+Paralelipiped adalah bangun ruang yang dibentuk oleh tiga vektor sisi dari titik asal. Jika $b,c$ independen, alasnya berjajar genjang dengan luas $\|b\times c\|$. Vektor normal satuan alas
+
+```math
+n=\frac{b\times c}{\|b\times c\|}.
+```
+
+Tinggi prisma adalah jarak bertanda absolut $|a\cdot n|$. Maka volume
+
+```math
+V=\|b\times c\|\,|a\cdot n|
+=|a\cdot(b\times c)|=|\det[a\ b\ c]|.
+```
+
+Jika $b,c$ dependen, alas luas nol dan determinan nol juga. Jika $a$ terletak dalam bidang alas, tinggi nol. Dengan demikian rumus berlaku untuk semua tiga vektor, termasuk kasus degenerat.
+
+##### Contoh
+
+Ambil $a=(2,1,0)$, $b=(-1,3,2)$ dan $c=(1,0,2)$.
+
+```math
+a\times b=(2,-4,7).
+```
+
+Produk bertitik dengan $c$ adalah $2+14=16$. Maka volume paralelipiped 16 satuan kubik dan orientasi positif. Luas jajargenjang alas $a,b$ adalah $\sqrt{4+16+49}=\sqrt{69}$ satuan kuadrat.
+
+Pertukarkan $a$ dan $b$: volume tetap 16, tetapi determinan menjadi -16.
+
+##### Identitas BAC–CAB
+
+Untuk tiga vektor,
+
+```math
+a\times(b\times c)=b(a\cdot c)-c(a\cdot b).
+```
+
+Nama pengingat *BAC minus CAB* meringkas urutan vektor dan hasil kali titik. Bukti satu komponen: tulis $d=b\times c$, sehingga
+
+```math
+(a\times d)_1
+=a_2(b_1c_2-b_2c_1)-a_3(b_3c_1-b_1c_3).
+```
+
+Susun:
+
+```math
+(a\times d)_1
+=b_1(a_2c_2+a_3c_3)
+-c_1(a_2b_2+a_3b_3).
+```
+
+Tambahkan dan kurangi suku yang setara $a_1b_1c_1$ untuk memperoleh $b_1(a\cdot c)-c_1(a\cdot b)$. Komponen kedua dan ketiga diperoleh dengan permutasi siklis indeks; bentuk definisi tetap sama melalui siklus $1\to2\to3\to1$. Jadi identitas terbukti.
+
+Hasil kali silang bukan asosiatif: $a\times(b\times c)$ umumnya berbeda dari $(a\times b)\times c$. Misalnya untuk $a=e_1,b=e_1,c=e_2$, bentuk pertama $e_1\times e_3=-e_2$ dan bentuk kedua nol.
+
+Identitas produk campuran juga memberi $a\cdot(b\times c)=(a\times b)\cdot c$, karena rotasi siklis tiga kolom setara dua pertukaran.
+
+##### Identitas Lagrange untuk empat vektor
+
+Dari identitas yang baru dibuktikan,
+
+```math
+(a\times b)\cdot(c\times d)
+=a\cdot[b\times(c\times d)]
+=(a\cdot c)(b\cdot d)-(a\cdot d)(b\cdot c).
+```
+
+Pengambilan $c=a,d=b$ mengembalikan identitas kuadrat norma silang.
+
+Ini menunjukkan kaitan antara luas, dot product dan struktur determinan. Rumus hasil kali silang tiga komponen yang dipakai di sini khusus $\mathbb R^3$; tidak otomatis berlaku pada setiap ruang $\mathbb R^n$.
+
+#### 11. Matriks blok: ukuran berbeda, hasil kali, diagonal dan segitiga
+
+Blok adalah bagian matriks yang dibatasi oleh pembagian baris dan kolom. Kata *block* merujuk pada unit yang dapat diolah bersama; blok tetap matriks, bukan skalar.
+
+Misalkan matriks persegi berukuran $(p+q)\times(p+q)$ dipartisi
+
+```math
+M=\begin{bmatrix}
+A&B\\ C&D
+\end{bmatrix},
+```
+
+dengan $A:p\times p$, $B:p\times q$, $C:q\times p$, dan $D:q\times q$. Tidak perlu $p=q$.
+
+Untuk matriks lain yang partisinya cocok,
+
+```math
+N=\begin{bmatrix}E&F\\G&H\end{bmatrix},
+```
+
+aturan hasil kali blok adalah
+
+```math
+MN=\begin{bmatrix}
+AE+BG&AF+BH\\
+CE+DG&CF+DH
+\end{bmatrix}.
+```
+
+Bukti: setiap entri hasil kali biasa menjumlahkan hasil perkalian dari semua indeks dalam dimensi bersama. Pisahkan jumlah indeks tersebut menjadi bagian pertama sepanjang $p$ dan kedua sepanjang $q$. Kedua jumlah itulah entri dari dua produk blok.
+
+Dalam kasus umum, jumlah baris dan kolom matriks boleh berbeda selama ukuran bagian yang menjadi dimensi dalam perkalian cocok. Jangan mengalikan blok yang ukurannya tidak sesuai.
+
+##### Contoh blok berukuran dua dan satu
+
+Ambil
+
+```math
+M=\begin{bmatrix}
+2&1&3\\
+0&1&2\\
+4&-1&5
+\end{bmatrix}
+=\begin{bmatrix}
+A&B\\C&D
+\end{bmatrix},
+```
+
+dengan $A=\begin{bmatrix}2&1\\0&1\end{bmatrix}$, $B=(3,2)^T$, $C=(4,-1)$, dan $D=[5]$.
+
+Jika
+
+```math
+N=\begin{bmatrix}
+1&0&0\\
+0&1&0\\
+1&2&1
+\end{bmatrix},
+```
+
+maka $E=I_2,F=0_{2\times1},G=(1,2),H=[1]$. Blok kiri atas hasil adalah
+
+```math
+AE+BG=
+\begin{bmatrix}2&1\\0&1\end{bmatrix}
++\begin{bmatrix}3&6\\2&4\end{bmatrix}
+=\begin{bmatrix}5&7\\2&5\end{bmatrix}.
+```
+
+Blok kanan atas $B$, blok kiri bawah $C+5G=(9,9)$ dan blok kanan bawah $D$. Maka
+
+```math
+MN=\begin{bmatrix}5&7&3\\2&5&2\\9&9&5\end{bmatrix}.
+```
+
+##### Matriks blok diagonal
+
+Jika kedua blok luar diagonal nol,
+
+```math
+M=\begin{bmatrix}A&0\\0&D\end{bmatrix},
+```
+
+maka hasil kali dengan matriks blok diagonal lain yang partisinya sama adalah blok diagonal dengan hasil kali blok yang bersesuaian.
+
+Jika $A,D$ invertibel,
+
+```math
+M^{-1}=\begin{bmatrix}
+A^{-1}&0\\0&D^{-1}
+\end{bmatrix}.
+```
+
+Bukti dengan perkalian blok pada kedua sisi. Sebaliknya jika salah satu blok singular, pilih vektor homogen tak nol dari blok itu, kemudian tambahkan komponen nol pada blok lain. Vektor gabungan merupakan anggota kernel $M$ yang tak nol. Jadi $M$ singular.
+
+##### Determinan blok segitiga
+
+Untuk matriks blok segitiga atas atau bawah dengan blok diagonal persegi,
+
+```math
+\det\begin{bmatrix}A&B\\0&D\end{bmatrix}
+=\det A\det D,\qquad
+\det\begin{bmatrix}A&0\\C&D\end{bmatrix}
+=\det A\det D.
+```
+
+Bukti kasus atas: dalam ekspansi permutasi determinan, setiap baris blok bawah harus memilih kolom dalam blok kanan agar produk tak nol. Karena jumlah baris blok bawah dan kolom blok kanan sama, semua kolom kanan dipakai oleh baris bawah. Maka baris atas memilih hanya kolom kiri.
+
+Permutasi yang dapat memberi kontribusi terpisah menjadi permutasi dalam tiap blok. Tandanya merupakan hasil kali tanda kedua permutasi karena tidak ada inversi silang antarblok. Jadi jumlah determinan memfaktor menjadi $\det A\det D$.
+
+Kasus bawah dapat dibuktikan secara simetris atau melalui transpose. Bukti tidak mengasumsikan blok diagonal invertibel.
+
+Untuk blok segitiga, jika $A,D$ invertibel, inversnya
+
+```math
+\begin{bmatrix}A&B\\0&D\end{bmatrix}^{-1}
+=\begin{bmatrix}A^{-1}&-A^{-1}BD^{-1}\\0&D^{-1}\end{bmatrix}.
+```
+
+Versi bawah:
+
+```math
+\begin{bmatrix}A&0\\C&D\end{bmatrix}^{-1}
+=\begin{bmatrix}A^{-1}&0\\-D^{-1}CA^{-1}&D^{-1}\end{bmatrix}.
+```
+
+Verifikasi melalui perkalian blok. Urutan hasil kali tidak boleh ditukar. Jika salah satu blok diagonal singular, determinan seluruh matriks nol, sehingga tidak ada invers.
+
+##### Sistem dengan blok independen
+
+Jika $M=\operatorname{diag}(A,D)$ dan $x=(u,v)$, persamaan $Mx=(b,c)$ terpecah menjadi $Au=b$ serta $Dv=c$. Hal ini membantu mengatasi masalah besar yang terdiri dari bagian-bagian independen. Jika terdapat blok silang, pemisahan itu tidak langsung sah.
+
+#### 12. Komplemen Schur dan batas rumus determinan blok
+
+##### Rumus skalar yang tidak boleh digeneralisasi sembarangan
+
+Untuk matriks $2\times2$ dengan entri skalar, determinannya $ad-bc$. Buku Korman pada hlm. 97 menuliskan perluasan yang memperlakukan determinan blok seperti entri skalar:
+
+```math
+\det\begin{bmatrix}A&B\\C&D\end{bmatrix}
+\stackrel{?}{=}\det A\det D-\det B\det C.
+```
+
+Ini **tidak benar secara umum** untuk blok yang berukuran lebih dari satu.
+
+Kontracontoh eksplisit:
+
+```math
+A=\operatorname{diag}(1,2),\quad
+D=\operatorname{diag}(3,4),\quad B=C=I_2.
+```
+
+Matriks penuh
+
+```math
+M=\begin{bmatrix}
+1&0&1&0\\
+0&2&0&1\\
+1&0&3&0\\
+0&1&0&4
+\end{bmatrix}.
+```
+
+Lakukan pertukaran baris 2 dan 3, sekaligus pertukaran kolom 2 dan 3. Dua perubahan tanda saling menghapus. Matriks baru menjadi blok diagonal
+
+```math
+\begin{bmatrix}
+1&1&0&0\\
+1&3&0&0\\
+0&0&2&1\\
+0&0&1&4
+\end{bmatrix}.
+```
+
+Determinannya $(3-1)(8-1)=2\cdot7=14$. Rumus keliru tadi memberi $2\cdot12-1\cdot1=23$. Jadi kesalahannya bukan sekadar urutan perkalian matriks nonkomutatif; rumus bahkan gagal untuk blok-blok diagonal yang saling komutatif.
+
+##### Eliminasi blok yang benar
+
+Jika $A$ invertibel, definisikan
+
+```math
+S=D-CA^{-1}B.
+```
+
+Matriks $S$ disebut komplemen Schur (*Schur complement*), dinamai dari Issai Schur. Ia merupakan blok sisa setelah eliminasi bagian yang berhubungan dengan $A$.
+
+Perkalian kiri oleh matriks segitiga blok
+
+```math
+\begin{bmatrix}I&0\\-CA^{-1}&I\end{bmatrix}
+\begin{bmatrix}A&B\\C&D\end{bmatrix}
+=\begin{bmatrix}A&B\\0&S\end{bmatrix}.
+```
+
+Faktor kiri berdeterminan 1, karena blok diagonal identitas. Determinan hasil di ruas kanan adalah $\det A\det S$. Maka
+
+```math
+\boxed{\det M=\det A\det(D-CA^{-1}B)}.
+```
+
+Jika $D$ invertibel, eliminasi pada bagian lain memberi
+
+```math
+\det M=\det D\det(A-BD^{-1}C).
+```
+
+Pembuktian analog menggunakan operasi blok atas; urutan perkalian tetap.
+
+Jika kedua blok diagonal singular, dua rumus ini tidak dapat langsung dipakai. Matriks penuh bisa saja invertibel. Sebagai contoh, matriks $\begin{bmatrix}0&I\\I&0\end{bmatrix}$ mempunyai kuadrat identitas, sehingga invertibel meskipun kedua blok diagonal nol.
+
+##### Pemeriksaan kembali kontracontoh
+
+Untuk kontracontoh di atas,
+
+```math
+A^{-1}=\operatorname{diag}(1,1/2),\qquad
+S=\operatorname{diag}(2,7/2).
+```
+
+Maka $\det M=2\cdot(2\cdot7/2)=14$, cocok dengan perhitungan permutasi.
+
+Jika $A$ invertibel dan $A,C$ saling komutatif (dengan blok sama ukuran), kita dapat menulis
+
+```math
+A(D-CA^{-1}B)=AD-AC A^{-1}B=AD-CB.
+```
+
+Akibatnya $\det M=\det(AD-CB)$. Perhatikan syarat dan bentuk: determinan dikenakan pada **selisih matriks**, bukan selisih hasil kali determinan seperti rumus keliru hlm. 97. Identitas ini bukan yang diperlukan untuk mengaplikasikan komplemen Schur umum.
+
+##### Invers dan penyelesaian blok
+
+Dari eliminasi di atas, jika $A$ invertibel maka $M$ invertibel tepat ketika $S$ invertibel. Faktorisasi
+
+```math
+M=
+\begin{bmatrix}I&0\\CA^{-1}&I\end{bmatrix}
+\begin{bmatrix}A&B\\0&S\end{bmatrix}
+```
+
+memungkinkan invers dengan membalik urutan:
+
+```math
+M^{-1}=
+\begin{bmatrix}
+A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\
+-S^{-1}CA^{-1}&S^{-1}
+\end{bmatrix}.
+```
+
+Bentuk rumus dapat diperiksa dari persamaan $Au+Bv=b$, $Cu+Dv=c$. Dari pertama, $u=A^{-1}(b-Bv)$. Substitusi ke kedua:
+
+```math
+Sv=c-CA^{-1}b.
+```
+
+Jika $S$ invertibel, tentukan $v$ dan kemudian $u$. Hasil ekspansi memberi tepat rumus invers di atas.
+
+Untuk perhitungan numerik, lebih baik menyelesaikan sistem yang melibatkan $A$ daripada secara eksplisit menghitung $A^{-1}$ jika tujuan hanya satu solusi. Ini analog dengan pemanfaatan LU sebelumnya.
+
+#### 13. Determinan sebagai ukuran orientasi, luas, volume, dan degenerasi
+
+##### Luas bertanda dalam bidang
+
+Jika $a=(a_1,a_2)$ dan $b=(b_1,b_2)$, determinan
+
+```math
+\det[a\ b]=a_1b_2-a_2b_1
+```
+
+merupakan luas berorientasi jajargenjang.
+
+Norma vektor hasil kali silang dari $(a_1,a_2,0)$ dan $(b_1,b_2,0)$ adalah $|a_1b_2-a_2b_1|$, yang sama dengan luas geometri. Tanda positif berarti orientasi dari $a$ ke $b$ sesuai basis bidang berorientasi standar; tanda negatif berarti kebalikannya.
+
+Untuk segitiga dengan titik $P,Q,R$, dua sisi dari titik $P$ adalah $a=Q-P$, $b=R-P$. Luas segitiga
+
+```math
+\frac12|\det[Q-P\ \ R-P]|.
+```
+
+Segitiga mempunyai luas nol tepat bila ketiga titik segaris (termasuk titik yang berimpit).
+
+Contoh $P=(1,2),Q=(4,3),R=(2,6)$. Sisi $(3,1)$ dan $(1,4)$. Determinan $12-1=11$, luas $11/2$. Menukar $Q$ dan $R$ mengubah tanda determinan, bukan luas.
+
+##### Luas dan volume di ruang tiga dimensi
+
+Jika titik $P,Q,R$ berada dalam ruang, luas segitiga
+
+```math
+\frac12\|(Q-P)\times(R-P)\|.
+```
+
+Untuk empat titik $P,Q,R,S$, volume tetrahedron (piramida beralas segitiga) adalah
+
+```math
+\frac16|\det[Q-P\ \ R-P\ \ S-P]|.
+```
+
+Faktor $1/6$ berasal dari luas alas segitiga yang setengah jajargenjang dan volume piramida sepertiga prisma beralas sama. Rumus volume geometri dasar telah dibahas sebelumnya.
+
+Volume nol berarti keempat titik berada dalam satu bidang atau himpunan berdimensi lebih rendah, sehingga bangun tidak memiliki volume tiga dimensi positif.
+
+##### Menentukan garis dan bidang dengan kendala degenerasi
+
+Untuk dua titik berbeda $P,Q$ di bidang, titik $X$ berada pada garis melalui keduanya tepat bila
+
+```math
+\det[Q-P\ \ X-P]=0.
+```
+
+Karena $Q-P\ne0$, dependensi dua kolom berarti $X-P$ kelipatan $Q-P$. Jika $P=Q$, determinan selalu nol untuk setiap $X$; persamaan itu tidak memilih garis unik.
+
+Untuk tiga titik nonkolinear dalam ruang, definisikan $a=Q-P,b=R-P$. Normal bidang $n=a\times b\ne0$. Titik $X$ berada pada bidang tepat bila
+
+```math
+n\cdot(X-P)=0,
+```
+
+atau secara ekuivalen $\det[a\ b\ X-P]=0$. Ketiga titik menentukan satu bidang.
+
+Contoh $P=(1,0,2),Q=(3,1,2),R=(1,2,3)$. Sisi $a=(2,1,0)$, $b=(0,2,1)$. Hasil silang $n=(1,-2,4)$. Persamaan bidang
+
+```math
+(x-1)-2y+4(z-2)=0
+\iff x-2y+4z=9.
+```
+
+Periksa ketiga titik: masing-masing memberi 9.
+
+Jika tiga titik segaris, hasil silang nol. Persamaan $0\cdot(X-P)=0$ dipenuhi semua titik, sehingga tidak menentukan satu bidang. Dalam argumen geometri, kendala determinan nol hanya memberikan karakterisasi yang tepat jika vektor dasar yang diperlukan independen.
+
+##### Efek transformasi linear
+
+Untuk matriks $T$ berukuran $2\times2$, jajargenjang dengan kolom sisi $a,b$ berubah menjadi jajargenjang dengan sisi $Ta,Tb$. Dari sifat determinan hasil kali,
+
+```math
+\det[Ta\ Tb]=\det(T[a\ b])
+=(\det T)\det[a\ b].
+```
+
+Artinya luas geometri dikali $|\det T|$. Jika $\det T\lt 0$, orientasi berubah. Jika nol, jajargenjang dipetakan menjadi bangun degenerat.
+
+Contoh transformasi $\operatorname{diag}(-2,3)$ mengalikan luas dengan 6 dan membalik orientasi. Matriks rotasi
+
+```math
+R_\theta=\begin{bmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{bmatrix}
+```
+
+mempunyai determinan 1, mempertahankan orientasi dan luas. Invers rotasinya $R_{-\theta}$ melalui rumus adjugat.
+
+Di ruang tiga dimensi, untuk paralelipiped dengan matriks sisi $[a\ b\ c]$, hasil yang sama memberi pengali volume $|\det T|$. Ini menjelaskan degenerasi transformasi singular. Pembuktian untuk daerah umum yang bukan bangun linear memerlukan teori koordinat dan integral lanjutan; kita tidak mengasumsikan hasil itu di sini.
+
+
+#### Latihan bertahap
+
+##### A. Adjugat dan invers
+
+1. Tentukan matriks kofaktor, adjugat, dan invers dari $A=\begin{bmatrix}3&1\\2&1\end{bmatrix}$.
+2. Tentukan $\operatorname{adj}A$ untuk $A=\begin{bmatrix}2&4\\1&2\end{bmatrix}$. Apakah invers ada?
+3. Hitung $\operatorname{adj}[-5]$, $\det[-5]$ dan inversnya. Apa yang terjadi untuk $[0]$?
+4. Untuk matriks diagonal $\operatorname{diag}(2,-3,5)$, hitung adjugat dan invers.
+5. Gunakan kofaktor untuk menentukan invers
+
+```math
+A=\begin{bmatrix}1&2&0\\0&1&3\\1&0&1\end{bmatrix}.
+```
+
+6. Tentukan apakah $\begin{bmatrix}1&2&3\\2&4&6\\0&1&2\end{bmatrix}$ mempunyai invers. Tidak perlu menghitung semua kofaktor.
+7. Buktikan $(A\operatorname{adj}A)_{ij}=0$ untuk $i\ne j$ menggunakan penggantian baris.
+8. Buktikan $(\operatorname{adj}A\,A)_{ij}=0$ untuk $i\ne j$ menggunakan penggantian kolom.
+9. Jika $A$ berukuran 4 dan $\det A=-2$, tentukan $\det(\operatorname{adj}A)$.
+10. Mengapa bukti $\det(\operatorname{adj}A)=(\det A)^{n-1}$ tidak boleh membagi dengan $\det A$ saat matriks singular?
+11. Tentukan $\operatorname{adj}\operatorname{diag}(1,2,0)$, lalu rank-nya.
+12. Buktikan $\operatorname{adj}A=0$ untuk matriks berukuran 3 yang rank-nya 1 atau 0.
+
+##### B. Aturan Cramer
+
+13. Selesaikan $2x+y=5$, $x-2y=0$ dengan Cramer.
+14. Selesaikan sistem homogen $3x-4y=0$, $x+y=0$ dengan Cramer.
+15. Selesaikan $x+y=3$, $2x+2y=6$. Mengapa Cramer tidak sah?
+16. Periksa konsistensi $x-y=1$, $2x-2y=3$.
+17. Selesaikan dengan Cramer
+
+```math
+x+y=4,\qquad y+z=5,\qquad 2x+z=7.
+```
+
+18. Selesaikan
+
+```math
+x+2y+z=4,\quad 2x+y+z=5,\quad x-y+2z=4.
+```
+
+19. Untuk sistem $ax+y=2$, $x+ay=2$, klasifikasikan semua $a\in\mathbb R$, termasuk kasus singular.
+20. Jika $\det A=0$ dan $Ax=b$ memiliki satu solusi $p$, buktikan terdapat tak berhingga solusi.
+21. Berikan contoh matriks singular ukuran dua dengan semua determinan pengganti nol, tetapi sistem inkonsisten.
+22. Matriks integer $A=\begin{bmatrix}4&3\\1&1\end{bmatrix}$. Apakah unimodular? Hitung invers.
+23. Matriks integer $A=\operatorname{diag}(3,1)$. Berikan ruas kanan integer yang menghasilkan solusi integer dan yang tidak.
+24. Buktikan matriks integer yang memiliki invers integer harus berdeterminan $\pm1$.
+25. Tunjukkan bahwa $R_\theta^{-1}=R_{-\theta}$ melalui adjugat.
+
+##### C. Hasil kali silang dan geometri
+
+26. Hitung $(1,2,3)\times(2,0,1)$.
+27. Hitung $(2,-1,0)\times(-4,2,0)$ dan jelaskan arti hasilnya.
+28. Buktikan bahwa $a\times b$ tegak lurus terhadap $a$ dan $b$ menggunakan determinan.
+29. Untuk $a=(1,2,0),b=(0,1,3)$, hitung luas jajargenjang dan luas segitiga dari kedua vektor.
+30. Untuk $a=(1,0,2),b=(0,3,0),c=(2,1,1)$, hitung produk campuran, volume dan orientasi.
+31. Jelaskan mengapa sudut antara vektor nol dan vektor bukan nol tidak didefinisikan, namun identitas Lagrange tetap berlaku.
+32. Gunakan BAC–CAB untuk menghitung $a\times(b\times c)$ ketika $a=(1,2,0), b=(3,0,1),c=(1,-1,2)$.
+33. Berikan contoh eksplisit bahwa produk silang tidak asosiatif.
+34. Untuk $a=(1,1,0),b=(2,0,1),c=(0,1,1),d=(1,0,1)$, hitung $(a\times b)\cdot(c\times d)$ melalui identitas empat vektor.
+35. Tentukan persamaan bidang melalui $(0,0,1),(1,2,1),(0,1,3)$ menggunakan hasil kali silang.
+36. Apakah ketiga titik $(1,0,1),(2,1,1),(3,2,1)$ menentukan satu bidang? Jelaskan.
+
+##### D. Blok dan komplemen Schur
+
+37. Untuk pembagian ukuran $p=3,q=2$, tentukan ukuran keempat blok dari matriks persegi berukuran 5.
+38. Apabila $M$ dibagi ke blok baris 2 dan 1 serta blok kolom 3 dan 2, dan $N$ dibagi ke blok baris 3 dan 2 serta blok kolom 1 dan 4, tentukan ukuran matriks $MN$ dan ukuran blok hasil kali.
+39. Hitung hasil kali
+
+```math
+\begin{bmatrix}2&1&0\\0&3&4\\1&2&5\end{bmatrix}
+\begin{bmatrix}1&0&0\\0&1&0\\2&-1&1\end{bmatrix}
+```
+
+dengan blok atas kiri berukuran $2\times2$.
+
+40. Hitung determinan dan invers dari $\operatorname{diag}(A,[3])$ untuk $A=\begin{bmatrix}2&1\\1&1\end{bmatrix}$.
+41. Hitung determinan matriks blok diagonal $\operatorname{diag}(R_\theta,[-4],[2])$.
+42. Buktikan determinan blok segitiga atas sama dengan hasil kali determinan dua blok diagonal.
+43. Hitung invers blok segitiga atas
+
+```math
+M=\begin{bmatrix}
+2&0&1\\
+0&3&2\\
+0&0&4
+\end{bmatrix}
+```
+
+dengan pembagian 2 dan 1.
+
+44. Gunakan komplemen Schur untuk menghitung determinan
+
+```math
+M=\begin{bmatrix}
+2&0&1\\0&3&2\\4&3&5
+\end{bmatrix}.
+```
+
+45. Dengan $M$ pada soal 44, selesaikan $Mx=(5,7,12)^T$ melalui eliminasi blok.
+46. Untuk $A=\operatorname{diag}(1,3)$, $D=\operatorname{diag}(2,4)$, $B=C=I_2$, hitung determinan matriks blok melalui Schur dan tunjukkan rumus keliru dari hlm. 97 gagal.
+47. Berikan contoh matriks blok invertibel dengan kedua blok diagonal singular.
+48. Jika $A$ invertibel dan $D-CA^{-1}B$ singular, buktikan matriks blok penuh singular.
+49. Mengapa aturan perkalian blok masih sah untuk ukuran yang cocok, tetapi rumus determinan skalar $ad-bc$ tidak boleh diterapkan pada determinan blok secara sembarang?
+50. Hitung invers dan determinan matriks blok diagonal $\operatorname{diag}(\begin{bmatrix}3&2\\1&1\end{bmatrix},R_\theta,[5])$. Jika vektor dipecah menjadi tiga bagian yang hanya memiliki komponen pada masing-masing blok, jelaskan hubungan hasil transformasinya dengan transformasi vektor penuh.
+
+##### E. Orientasi, luas, volume dan degenerasi
+
+51. Hitung luas berorientasi dan luas geometris jajargenjang dengan kolom $(2,3)$ dan $(4,1)$.
+52. Hitung luas segitiga dengan titik $(1,-1),(4,1),(2,3)$.
+53. Tunjukkan titik $(2,3),(4,7),(6,11)$ segaris memakai determinan.
+54. Untuk tetrahedron berverteks asal dan tiga vektor $(2,0,0),(1,3,0),(1,2,4)$, hitung volume.
+55. Buktikan transformasi $\operatorname{diag}(-1,4,2)$ mengalikan volume paralelipiped dengan 8 dan membalik orientasi.
+56. Jelaskan mengapa tidak dapat menentukan garis unik melalui dua titik yang kebetulan sama dengan persamaan determinan nol.
+
+#### Pembahasan latihan
+
+##### A. Adjugat dan invers
+
+1. $C=\begin{bmatrix}1&-2\\-1&3\end{bmatrix}$ dan adjugat $\begin{bmatrix}1&-1\\-2&3\end{bmatrix}$. Determinan 1, sehingga adjugat sama dengan invers.
+
+2. $\operatorname{adj}A=\begin{bmatrix}2&-4\\-1&2\end{bmatrix}$. Determinan $4-4=0$, maka tidak ada invers.
+
+3. $\operatorname{adj}[-5]=[1]$ dan determinan -5, invers $[-1/5]$. Untuk $[0]$, adjugat tetap $[1]$ tetapi determinan nol dan invers tidak ada.
+
+4. $\operatorname{adj}A=\operatorname{diag}(-15,10,-6)$, determinan -30. Invers $\operatorname{diag}(1/2,-1/3,1/5)$.
+
+5. Ekspansi memberi $\det A=7$. Matriks kofaktor
+
+```math
+C=\begin{bmatrix}
+1&3&-1\\
+-2&1&2\\
+6&-3&1
+\end{bmatrix}.
+```
+
+Transpose dan bagi 7:
+
+```math
+A^{-1}=\frac17\begin{bmatrix}
+1&-2&6\\3&1&-3\\-1&2&1
+\end{bmatrix}.
+```
+
+Perkalian pembilang dengan $A$ memberi $7I$.
+
+6. Baris kedua dua kali baris pertama, sehingga baris dependen; determinan nol. Tidak mempunyai invers.
+
+7. Entri tersebut $\sum_k a_{ik}C_{jk}$. Ganti baris $j$ dengan baris $i$, dua baris menjadi sama. Ekspansi menurut baris $j$ memakai kofaktor asal karena baris $j$ dihapus saat menghitungnya. Hasil determinan nol.
+
+8. Entri tersebut $\sum_k C_{ki}a_{kj}$. Ganti kolom $i$ dengan kolom $j$. Dua kolom sama dan kofaktor kolom $i$ tidak berubah. Ekspansi memberi nol.
+
+9. $(-2)^{4-1}=-8$.
+
+10. Jika determinan nol, persamaan $(\det A)\det(\operatorname{adj}A)=(\det A)^n$ berubah menjadi $0=0$ dan tidak dapat memberi nilai melalui pembagian. Gunakan identitas adjugat pada kedua sisi untuk membuktikan singularitas pada $n\ge2$ secara terpisah.
+
+11. Adjugat $\operatorname{diag}(0,0,2)$, rank 1. Determinannya nol.
+
+12. Jika rank tidak melampaui 1, setiap dua kolom (atau dua baris) pada matriks ukuran tiga memberikan submatriks $2\times2$ dengan rank maksimal 1; semua minor ukuran dua nol. Maka setiap kofaktor dan adjugat nol.
+
+##### B. Aturan Cramer
+
+13. Determinan $-5$, pembilang $x$ adalah -10 dan pembilang $y$ -5. Jadi $x=2,y=1$.
+
+14. Determinan $3+4=7$, kedua pembilang nol. Solusi unik $x=y=0$.
+
+15. Sistem kedua redundan. Determinan nol, Cramer tidak terdefinisi. Solusi $(3-t,t)$ untuk $t$ real.
+
+16. Kurangi dua kali persamaan pertama dari kedua: $0=1$. Inkonsisten.
+
+17. Determinan koefisien 3. Determinan pengganti berturut-turut $6,6,9$, sehingga $(x,y,z)=(2,2,3)$.
+
+18. Hitung determinan koefisien dan pembilang Cramer secara terpisah:
+
+```math
+A=\begin{bmatrix}1&2&1\\2&1&1\\1&-1&2\end{bmatrix},
+\quad \det A=3-6-3=-6.
+```
+
+```math
+\det A_1=
+\begin{vmatrix}4&2&1\\5&1&1\\4&-1&2\end{vmatrix}
+=12-12-9=-9,
+```
+
+```math
+\det A_2=
+\begin{vmatrix}1&4&1\\2&5&1\\1&4&2\end{vmatrix}
+=6-12+3=-3,
+```
+
+```math
+\det A_3=
+\begin{vmatrix}1&2&4\\2&1&5\\1&-1&4\end{vmatrix}
+=9-6-12=-9.
+```
+
+Maka $(x,y,z)=(3/2,1/2,3/2)$, dan ketiga persamaan memenuhi nilai ruas kanan 4,5,4.
+
+19. Determinan $a^2-1$. Jika $a\ne\pm1$, pembilang keduanya $2(a-1)$, sehingga $x=y=2/(a+1)$. Untuk $a=1$, dua persamaan sama, solusi $x+y=2$. Untuk $a=-1$, persamaan $-x+y=2$ dan $x-y=2$ kontradiksi. Tidak ada solusi.
+
+20. Karena $A$ singular, ada $z\ne0$ dengan $Az=0$. Maka $A(p+tz)=b$ untuk setiap $t$ real. Karena $z\ne0$, parametrisasi tersebut memberi tak berhingga solusi berbeda.
+
+21. $A=0_{2\times2}$ dan $b=(1,0)^T$. Kedua determinan pengganti mempunyai satu kolom nol, sehingga nol. Namun persamaan pertama $0=1$.
+
+22. Determinan $4-3=1$, sehingga unimodular. Invers $\begin{bmatrix}1&-3\\-1&4\end{bmatrix}$.
+
+23. Dengan $b=(3,2)^T$, solusi $(1,2)^T$ integer. Dengan $b=(1,2)^T$, solusi $(1/3,2)^T$ bukan integer.
+
+24. Determinan $A$ dan inversnya sama-sama integer karena entri semua integer. Hasil kalinya 1, sehingga masing-masing harus $1$ atau $-1$.
+
+25. $\det R_\theta=\cos^2\theta+\sin^2\theta=1$. Adjuga tnya $\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}=R_{-\theta}$.
+
+##### C. Hasil kali silang dan geometri
+
+26. Komponen $(2\cdot1-3\cdot0,\ 3\cdot2-1\cdot1,\ 1\cdot0-2\cdot2)=(2,5,-4)$.
+
+27. Hasil kali silang nol karena vektor kedua adalah -2 kali pertama. Kedua vektor dependen dan jajargenjang degenerat.
+
+28. $a\cdot(a\times b)=\det[a\ a\ b]=0$ dan $b\cdot(a\times b)=\det[b\ a\ b]=0$ karena kolom berulang.
+
+29. $a\times b=(6,-3,1)$. Normanya $\sqrt{36+9+1}=\sqrt{46}$. Luas jajargenjang $\sqrt{46}$ dan segitiga $\sqrt{46}/2$.
+
+30. Produk silang $a\times b=(-6,0,3)$, dot dengan $c$ memberi -12+3=-9. Volume 9, orientasi negatif.
+
+31. Rumus $\cos\theta=(a\cdot b)/(\|a\|\|b\|)$ melibatkan pembagian nol jika salah satu vektor nol. Sudut tidak didefinisikan. Tetapi identitas kuadrat $\|a\times b\|^2=\|a\|^2\|b\|^2-(a\cdot b)^2$ hanya memakai operasi aljabar, sehingga kedua ruas nol dan sah.
+
+32. $a\cdot c=1-2=-1$, $a\cdot b=3$. Maka $b(-1)-3c=(-3,0,-1)+(-3,3,-6)=(-6,3,-7)$.
+
+33. Ambil $a=b=e_1,c=e_2$. $a\times(b\times c)=e_1\times e_3=-e_2$, tetapi $(a\times b)\times c=0$.
+
+34. $a\cdot c=1$, $b\cdot d=3$, $a\cdot d=1$, $b\cdot c=1$. Hasil $1\cdot3-1\cdot1=2$.
+
+35. Sisi $(1,2,0)$ dan $(0,1,2)$. Normal $(4,-2,1)$. Persamaan $4x-2y+(z-1)=0$, yakni $4x-2y+z=1$.
+
+36. Selisih dari titik pertama adalah $(1,1,0)$ dan $(2,2,0)$, dependen. Ketiga titik segaris, sehingga tidak menentukan bidang unik.
+
+##### D. Blok dan Schur
+
+37. Blok kiri atas $3\times3$, kanan atas $3\times2$, kiri bawah $2\times3$, kanan bawah $2\times2$.
+
+38. Matriks $M$ berukuran $3\times5$, $N$ berukuran $5\times5$. Hasil $3\times5$ dengan blok ukuran $2\times1$, $2\times4$, $1\times1$, $1\times4$.
+
+39. Blok kiri atas hasil $A+BG$:
+
+```math
+\begin{bmatrix}2&1\\0&3\end{bmatrix}
++\begin{bmatrix}0\\4\end{bmatrix}
+\begin{bmatrix}2&-1\end{bmatrix}
+=\begin{bmatrix}2&1\\8&-1\end{bmatrix}.
+```
+
+Blok kanan atas tetap $(0,4)^T$. Blok kiri bawah $(1,2)+5(2,-1)=(11,-3)$ dan kanan bawah 5. Hasil
+
+```math
+\begin{bmatrix}2&1&0\\8&-1&4\\11&-3&5\end{bmatrix}.
+```
+
+40. $\det A=1$, sehingga determinan penuh 3. Invers blok diagonal dengan blok $A^{-1}=\begin{bmatrix}1&-1\\-1&2\end{bmatrix}$ dan skalar $1/3$.
+
+41. Determinan $1\cdot(-4)\cdot2=-8$.
+
+42. Dalam ekspansi permutasi blok atas, baris bawah harus memilih seluruh kolom kanan agar kontribusi bukan nol. Baris atas harus memilih kolom kiri. Permutasinya terpisah pada kedua blok; karena tidak ada inversi antarblok, tanda dan produk entri terfaktor. Maka determinan hasil kali dua determinan diagonal.
+
+43. Blok $A=\operatorname{diag}(2,3)$, $B=(1,2)^T$, $D=4$. Invers segitiga atas blok memberi
+
+```math
+M^{-1}=\begin{bmatrix}
+1/2&0&-1/8\\
+0&1/3&-1/6\\
+0&0&1/4
+\end{bmatrix}.
+```
+
+44. $A=\operatorname{diag}(2,3)$ invertibel. $CA^{-1}B=(4,3)(1/2,2/3)^T=4$. Jadi $S=5-4=1$, dan $\det M=6\cdot1=6$.
+
+45. Tuliskan $u=(x_1,x_2)^T$, $v=x_3$, $b=(5,7)^T$, $c=12$. $CA^{-1}b=(4,3)(5/2,7/3)^T=17$. Maka $v=12-17=-5$. $u=A^{-1}(b-Bv)=(5,17/3)^T$. Verifikasi: $2(5)-5=5$, $3(17/3)+2(-5)=7$, $4(5)+3(17/3)+5(-5)=12$.
+
+46. $S=\operatorname{diag}(2-1,4-1/3)=\operatorname{diag}(1,11/3)$. Determinan penuh $3(11/3)=11$. Rumus keliru memberi $(3)(8)-1=23$, berbeda.
+
+47. $\begin{bmatrix}0&I_2\\I_2&0\end{bmatrix}$. Kuadratnya identitas sehingga invertibel, meski kedua blok diagonal nol.
+
+48. Dari identitas Schur, $\det M=\det A\det S$. Jika $S$ singular maka determinannya nol, sehingga $\det M=0$ dan $M$ singular.
+
+49. Perkalian blok berasal dari pemisahan indeks jumlah dalam definisi perkalian matriks. Sifat distributif dan urutan perkalian dipertahankan. Determinan memuat jumlah permutasi yang dapat memasangkan sebagian baris dari satu blok dengan sebagian kolom lain, sehingga tidak terurai menjadi hanya dua perkalian determinan blok. Kontracontoh pada soal 46 membantah rumus tersebut.
+
+50. Blok pertama berdeterminan 1 dan inversnya $\begin{bmatrix}1&-2\\-1&3\end{bmatrix}$. Blok kedua berdeterminan 1 dan invers $R_{-\theta}$, blok ketiga determinan 5 dan invers $1/5$. Maka invers penuh merupakan blok diagonal dari tiga invers itu, determinan penuh 5.
+
+   Jika $x=y+z+w$ dengan tiap vektor didukung hanya pada satu blok, transformasi penuh $Mx=My+Mz+Mw$. Masing-masing hasil tetap didukung pada bloknya dan dapat dihitung secara independen.
+
+##### E. Orientasi dan degenerasi
+
+51. Determinan $2\cdot1-3\cdot4=-10$, luas berorientasi -10 dan luas geometris 10.
+
+52. Dua sisi $(3,2)$ dan $(1,4)$. Determinan $12-2=10$, luas segitiga 5.
+
+53. Dua sisi dari titik pertama $(2,4)$ dan $(4,8)$ proporsional. Determinan $2\cdot8-4\cdot4=0$. Ketiga titik segaris.
+
+54. Matriks sisi segitiga atas berdeterminan $2\cdot3\cdot4=24$. Volume tetrahedron $24/6=4$.
+
+55. Determinan transformasi $(-1)\cdot4\cdot2=-8$. Determinan sisi baru adalah -8 kali determinan sisi lama. Untuk paralelipiped nondegenerat, tanda berbalik dan nilai absolut dikali 8. Jika semula degenerat, volumenya tetap nol.
+
+56. Jika $P=Q$, vektor $Q-P=0$. Maka $\det[Q-P\ \ X-P]=0$ untuk setiap $X$. Kendala tidak membedakan satu garis tertentu.
+
+#### Evaluasi mandiri
+
+Nilai maksimum 40, masing-masing 4. Target 32/40. Tuliskan alasan ketika determinan nol, perhatikan tanda kofaktor dan urutan perkalian blok.
+
+1. Tentukan adjugat dan invers matriks $\begin{bmatrix}2&1&0\\1&2&1\\0&1&2\end{bmatrix}$; verifikasi identitas adjugat.
+2. Buktikan kedua identitas $A\operatorname{adj}A=(\det A)I$ serta $\operatorname{adj}A\,A=(\det A)I$ untuk matriks singular maupun invertibel. Jelaskan pengecualian ukuran 1 mengenai singularitas adjugat.
+3. Selesaikan dengan Cramer $2x+y=4$, $x+z=3$, $y-z=1$.
+4. Tentukan semua $a$ sehingga matriks $\begin{bmatrix}a&2\\2&a\end{bmatrix}$ singular. Jika ruas kanan $(4,4)^T$, klasifikasikan jumlah solusi untuk semuanya.
+5. Buktikan pasangan identitas $a\cdot(b\times c)=\det[a\ b\ c]$ dan $\|a\times b\|^2=\|a\|^2\|b\|^2-(a\cdot b)^2$, kemudian hitung volume untuk $a=(1,2,0),b=(0,1,2),c=(2,0,1)$.
+6. Buktikan secara runtut identitas empat vektor dari BAC–CAB dan produk campuran. Hitung $(e_1\times e_2)\cdot(e_2\times e_1)$.
+7. Tentukan invers dan determinan matriks blok diagonal dengan blok $\begin{bmatrix}2&1\\3&2\end{bmatrix}$, $R_\theta$, dan skalar -3.
+8. Gunakan Schur complement untuk matriks blok
+
+```math
+A=\operatorname{diag}(2,1),\ B=C=I_2,\ D=\operatorname{diag}(3,5).
+```
+
+Hitung determinan dan bandingkan dengan rumus keliru hasil kali determinan blok.
+
+9. Selesaikan sistem
+
+```math
+\begin{bmatrix}
+1&0&2\\
+0&2&1\\
+3&2&9
+\end{bmatrix}
+\begin{bmatrix}x\\y\\z\end{bmatrix}
+=\begin{bmatrix}5\\4\\16\end{bmatrix}
+```
+
+dengan eliminasi blok pembagian 2 dan 1.
+
+10. Untuk titik-titik $P=(0,0,0),Q=(2,0,0),R=(1,3,0),S=(0,1,4)$, hitung luas segitiga $PQR$, volume tetrahedron $PQRS$, dan persamaan bidang $PQR$. Jelaskan apa yang terjadi jika $R$ diganti $(4,0,0)$.
+
+#### Pembahasan evaluasi
+
+1. Determinan $2(4-1)-2=4$. Matriks kofaktor simetris:
+
+```math
+C=\begin{bmatrix}3&-2&1\\-2&4&-2\\1&-2&3\end{bmatrix}.
+```
+
+Adjugat sama dengan $C$ karena simetris, invers $C/4$. Perkalian $AC=CA=4I$.
+
+2. Entri $(i,j)$ hasil kali pertama adalah ekspansi baris $j$ yang diganti oleh baris $i$; untuk $i=j$ memberi determinan, untuk $i\ne j$ memberi nol karena baris duplikat. Hasil kali kedua menggunakan kolom secara analog. Tidak ada pembagian yang diperlukan. Untuk $n=1$, adjugat $[a]$ selalu $[1]$, sehingga pada $a=0$, matriks asal singular tetapi adjugat invertibel; klaim ekuivalensi singularitas harus dibatasi $n\ge2$.
+
+3. Matriks koefisien dan ketiga determinan pengganti:
+
+```math
+A=\begin{bmatrix}2&1&0\\1&0&1\\0&1&-1\end{bmatrix},
+\quad\det A=-1,\quad
+\det A_1=0,\quad\det A_2=-4,\quad\det A_3=-3.
+```
+
+Solusi $(0,4,3)$. Pemeriksaan: $0+4=4$, $0+3=3$, $4-3=1$.
+
+4. Determinan $a^2-4$, nol tepat $a=\pm2$. Jika $a\ne\pm2$, sistem invertibel dan mempunyai satu solusi. Untuk $a=2$, persamaan keduanya $2x+2y=4$ sehingga tak berhingga: $(t,2-t)$. Untuk $a=-2$, persamaan kedua negatif pertama di kiri tetapi ruas kanan keduanya 4, sehingga inkonsisten.
+
+5. Produk campuran berasal dari ekspansi determinan pada baris pertama, dengan transpose mengubahnya menjadi bentuk kolom. Identitas Lagrange diperoleh dengan mengembangkan jumlah kuadrat ketiga komponen silang dan mencocokkan suku-suku silang pada ruas kanan. Untuk vektor yang diberikan, $a\times b=(4,-2,1)$, dot dengan $c$ adalah 8+1=9, sehingga volume 9 satuan kubik.
+
+6. Gunakan produk campuran untuk memindah pengelompokan:
+
+```math
+(a\times b)\cdot(c\times d)=a\cdot[b\times(c\times d)].
+```
+
+BAC–CAB memberi $b\times(c\times d)=c(b\cdot d)-d(b\cdot c)$. Terapkan linearitas dot untuk memperoleh $(a\cdot c)(b\cdot d)-(a\cdot d)(b\cdot c)$. Untuk $a=e_1,b=e_2,c=e_2,d=e_1$, hasil $0-1=-1$.
+
+7. Blok pertama berdeterminan 1 dan invers $\begin{bmatrix}2&-1\\-3&2\end{bmatrix}$. Blok rotasi berdeterminan 1 dengan invers $R_{-\theta}$. Blok skalar -3 memiliki invers -1/3. Invers penuh adalah blok diagonal ketiga invers, determinan -3.
+
+8. $A^{-1}=\operatorname{diag}(1/2,1)$, $S=\operatorname{diag}(5/2,4)$. Determinan penuh $\det A\det S=2\cdot10=20$. Rumus yang keliru memberi $2\cdot15-1=29$. Hasil berbeda.
+
+9. Blok $A=\operatorname{diag}(1,2)$, $B=(2,1)^T$, $C=(3,2)$, $D=9$. $CA^{-1}B=3\cdot2+2(1/2)=7$, sehingga $S=2$. Selain itu $CA^{-1}b=3(5)+2(2)=19$. Maka $z=(16-19)/2=-3/2$; dari dua persamaan pertama $x=5-2z=8$ dan $y=(4-z)/2=11/4$. Verifikasi baris ketiga $24+11/2-27/2=16$.
+
+10. Sisi $a=(2,0,0)$, $b=(1,3,0)$, $c=(0,1,4)$. Silang $a\times b=(0,0,6)$, sehingga luas segitiga 3. Produk campuran 24, volume tetrahedron 4. Bidang $PQR$ adalah $z=0$ karena normal vertikal. Bila $R=(4,0,0)$, sisi $a,b$ proporsional, luas segitiga dan volume nol. Ketiga titik $P,Q,R$ segaris dan tidak menentukan satu bidang unik.
+
+##### Remediasi
+
+- Soal 1–4: ulangi definisi kofaktor, transpose adjugat, dan kondisi determinan bukan nol.
+- Soal 5–6: latih operasi silang dan dot melalui komponen sebelum memakai identitas.
+- Soal 7–9: tulis ukuran blok dan syarat invers sebelum memilih rumus.
+- Soal 10: periksa independensi vektor sisi; jangan menggunakan bentuk normal nol untuk menentukan bidang.
+
+#### Kredit sumber dan batas cakupan
+
+R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, 15 Agustus 2023, Bab 3 §3.3 hlm. cetak 91–95, §3.3.1 hlm. 95–96, dan §3.3.2 hlm. 96–102 (PDF 97–108). Seluruh bagian dan latihan relevan ditelaah: adjugat, aturan Cramer, sistem singular, invers integer, produk silang, volume, identitas vektor, perkalian dan invers blok.
+
+Dua koreksi sumber utama perlu dicatat: soal hlm. 101 mengenai singularitas adjugat memerlukan $n\ge2$; rumus determinan umum blok pada hlm. 97 tidak berlaku. Kontracontoh pada unit 12 memberi nilai tepat 14, sedangkan rumus itu memberi 23. Determinan blok segitiga dan diagonal tetap sah, dan komplemen Schur memberikan rumus umum dengan hipotesis blok pivot invertibel.
+
+Bukti kedua sisi identitas adjugat, komplemen Schur, orientasi dan kendala degenerasi diperkuat secara eksplisit. Contoh, soal latihan, dan evaluasi merupakan naskah orisinal. Cakupan LA05.08–LA05.13.
+
+### Bab LA 5.1 C — Evaluasi determinan, adjugate, orientasi dan blok matriks
+
+Determinan menghubungkan operasi matriks dengan satu bilangan yang memiliki informasi kuat: invertibilitas, orientasi dan skala volume. Tetapi sifatnya bukan sifat penjumlahan bilangan biasa, dan rumus matriks blok tidak dapat ditebak hanya dari pola 2×2 skalar.
+
+Evaluasi ini menuntut pembuktian sifat, perhitungan, dan pemeriksaan hipotesis. Jangan memakai aturan Cramer pada determinan nol; jangan membagi dengan determinan matriks dalam pembuktian yang harus berlaku juga saat singular.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama, masing-masing empat poin (total 96), dan empat tantangan opsional. Untuk eliminasi, tulis perubahan determinan setiap kali operasi swap atau skala dilakukan. Gunakan ekspansi kofaktor yang sesuai dan verifikasi tanda.
+
+#### 2. Soal utama
+
+##### A — Determinan dasar dan struktur
+
+1. Hitung determinan
+
+```math
+A=\begin{bmatrix}1&2&0\\0&3&4\\2&0&1\end{bmatrix}
+```
+
+melalui ekspansi baris yang paling nyaman.
+
+2. Hitung determinan
+
+```math
+T=\begin{bmatrix}2&1&-3&0\\0&-1&4&2\\0&0&3&5\\0&0&0&4\end{bmatrix}.
+```
+
+Sebutkan teorema yang digunakan.
+
+3. Misalkan A berukuran 3×3 dengan det A=5. Cari determinan matriks yang diperoleh dari A melalui berturut-turut: tukar baris 1 dan 2, kalikan baris 3 dengan -2, dan tambahkan 7 kali baris 1 pada baris 2.
+4. Hitung determinan melalui eliminasi:
+
+```math
+B=\begin{bmatrix}1&2&3\\2&5&8\\3&7&12\end{bmatrix}.
+```
+
+5. Buktikan determinan matriks dengan dua baris identik adalah nol. Lanjutkan untuk dua baris proporsional (termasuk satu baris nol).
+6. Untuk matriks persegi n×n, buktikan faktor det(cA)=cⁿ det A. Bagaimana det(−A) bergantung paritas n?
+
+##### B — Sifat global dan bukti
+
+7. Buktikan $\det(AB)=\det A\det B$ menggunakan matriks elementer untuk A invertibel, kemudian tangani A singular.
+8. Untuk A 4×4 real dengan $A^T=-A$, apakah det A harus nol? Bandingkan dengan ukuran 3×3; beri contoh atau bukti.
+9. Buktikan determinan transpose sama. Gunakan definisi permutasi dan invers permutasi.
+10. Hitung determinan Vandermonde
+
+```math
+V=\begin{bmatrix}1&a&a^2\\1&b&b^2\\1&c&c^2\end{bmatrix}
+```
+
+dengan operasi baris dan faktorisasi, termasuk kasus dua parameter sama.
+11. Misalkan $D_n$ determinan tridiagonal n×n dengan diagonal utama 2 dan sub/superdiagonal -1. Buktikan recurrence $D_n=2D_{n-1}-D_{n-2}$ dengan konvensi $D_0=1$, lalu cari $D_n$.
+12. Beri penyangkal terhadap $\det(A+B)=\det A+\det B$. Mengapa aturan linear terhadap satu baris tidak sama dengan linearitas terhadap seluruh matriks?
+
+##### C — Adjugate, Cramer dan geometri vektor
+
+13. Cari adjugate dan invers
+
+```math
+A=\begin{bmatrix}3&1\\2&1\end{bmatrix}
+```
+
+dan periksa identitas adjugate.
+
+14. Buktikan identitas $A\operatorname{adj}(A)=(\det A)I$ melalui ekspansi kofaktor. Mengapa bukti ini berlaku juga ketika A singular?
+15. Gunakan aturan Cramer untuk menyelesaikan 
+
+```math
+\begin{cases}3x+y=7,\\2x+y=5.\end{cases}
+```
+
+16. Pertimbangkan sistem $x+2y=3,\,2x+4y=6$. Apakah Cramer memberi solusi unik? Selesaikan cara lain. Bagaimana jika ruas kanan kedua diganti 7?
+17. Untuk matriks persegi bilangan bulat yang invertibel di real, buktikan invers memiliki semua entri bulat iff determinannya ±1.
+18. Hitung $u\times v$ untuk $u=(1,2,0)^T,v=(0,1,3)^T$. Periksa bahwa cross product orthogonal terhadap u dan v.
+
+##### D — Blok, Schur, orientasi dan syarat domain
+
+19. Gunakan u,v dari soal 18 dan $w=(1,0,2)^T$. Hitung $w\cdot(u\times v)$ serta volume paralelipiped terkait. Apa yang terjadi pada tanda bila u dan v dipertukarkan?
+20. Untuk blok A,B,C,D kompatibel (A dan D persegi), buktikan determinan matriks block-upper-triangular $\begin{bmatrix}A&B\\0&D\end{bmatrix}$ sama dengan $\det A\det D$.
+21. Ambil blok $A_1=\mathrm{diag}(1,2)$, $A_4=\mathrm{diag}(3,4)$, $A_2=A_3=I_2$. Hitung determinan blok matriks $\begin{bmatrix}A_1&A_2\\A_3&A_4\end{bmatrix}$, lalu bandingkan dengan formula $\det A_1\det A_4-\det A_2\det A_3$. Apakah formula itu berlaku umum?
+22. Untuk $A=\mathrm{diag}(2,3)$, $D=\mathrm{diag}(5,7)$, $B=C=I_2$, hitung determinan blok dengan komplemen Schur. Tunjukkan syarat invers yang dipakai.
+23. Transformasi linear $T:\mathbb R^2\to\mathbb R^2$ diberikan matriks $M=\begin{bmatrix}2&1\\1&3\end{bmatrix}$. Sebuah persegi panjang awal mempunyai sisi panjang 2 dan 3 sejajar sumbu koordinat. Tentukan luas hasil transformasi dan apakah orientasi berubah.
+24. Jelaskan syarat agar persamaan determinan yang menyatakan garis melalui dua titik tidak merosot menjadi persamaan identik nol. Beri contoh pada dua titik sama, dan perluas alasan kepada bidang melalui tiga titik.
+
+#### 3. Tantangan opsional
+
+**T1.** Untuk n≥2, buktikan $\det\operatorname{adj}(A)=(\det A)^{n-1}$ termasuk matriks singular. Jangan membagi dengan det A pada kasus singular. Apa yang terjadi pada n=1?
+
+**T2.** Buktikan tidak ada matriks persegi real berukuran ganjil yang memenuhi $A^2=-I$.
+
+**T3.** Buktikan identitas Lagrange
+
+```math
+\|u\times v\|^2=\|u\|^2\|v\|^2-(u\cdot v)^2
+```
+
+untuk u,v real 3 dimensi, dan tafsirkan kesamaan nol.
+
+**T4.** Untuk blok matriks M dengan A persegi invertibel, buktikan rumus komplemen Schur
+
+```math
+\det M=\det A\cdot\det(D-CA^{-1}B)
+```
+
+melalui perkalian matriks block-lower-triangular. Jelaskan mengapa rumus tidak dapat dipakai dengan membalik A yang singular dan beri contoh bahwa seluruh M masih dapat invertibel.
+
+#### 4. Pembahasan A
+
+**1.** Ekspansi baris pertama:
+
+```math
+\det A=1(3\cdot1-4\cdot0)-2(0\cdot1-4\cdot2)=3+16=19.
+```
+
+Entri ketiga nol sehingga suku ketiga tidak perlu dihitung. Perhatikan tanda kofaktor kedua negatif.
+
+**2.** T upper triangular, sehingga determinan produk diagonal $2(-1)3(4)=-24$. Ini mengikuti definisi permutasi: satu-satunya permutasi yang dapat memberikan hasil kali nonnol pada matriks upper triangular adalah identitas (atau melalui induksi ekspansi kolom pertama).
+
+**3.** Tukar baris mengubah tanda dari 5 ke -5. Skala baris dengan -2 mengalikan det dengan -2, menghasilkan 10. Penambahan kelipatan baris lain tidak mengubah determinan. Jadi det matriks akhir 10.
+
+**4.** Operasi R₂−2R₁ dan R₃−3R₁ menghasilkan
+
+```math
+\begin{bmatrix}1&2&3\\0&1&2\\0&1&3\end{bmatrix}.
+```
+
+Kemudian R₃−R₂ memberi diagonal 1,1,1. Semua operasi row addition tidak mengubah determinan, maka det B=1.
+
+**5.** Jika dua baris identik, menukar kedua baris tidak mengubah matriks, tetapi menurut sifat determinant swap, hasil determinan berubah tanda. Maka d=−d dan d=0 pada real. Jika dua baris proporsional, misalnya R_j=cR_i untuk i≠j, kurangi cR_i dari R_j; menghasilkan baris nol dan determinant tidak berubah. Determinan dengan baris nol adalah nol (ekspansi pada baris itu). Kasus c=0 sudah termasuk.
+
+**6.** Mengalikan seluruh A dengan skalar c setara mengalikan setiap dari n baris dengan c satu per satu. Multilinearitas memberi faktor c untuk setiap baris, sehingga cⁿ. Ini juga berlaku c=0 untuk n≥1. Maka $\det(-A)=(-1)^n\det A$: sama jika n genap, berubah tanda jika n ganjil.
+
+#### 5. Pembahasan B
+
+**7.** Jika A invertibel, A dapat ditulis sebagai produk matriks elementer $E_1\cdots E_k$. Untuk satu matriks elementer E, $\det(EB)=\det E\det B$ mengikuti tiga sifat operasi baris (swap, skala, replacement). Terapkan berulang:
+
+```math
+\det(AB)=\det E_1\cdots\det E_k\det B.
+```
+
+Produk faktor pertama sama dengan $\det A$ dengan menerapkan argumen yang sama pada identitas.
+
+Jika A singular, rank A&lt;n. Karena C(AB)⊆C(A), rank AB&lt;n sehingga AB singular. Dengan karakterisasi invertibilitas iff det nonzero, kedua sisi persamaan bernilai nol. Tidak ada pembagian oleh det A.
+
+**8.** Untuk n ganjil,
+
+```math
+\det A=\det(A^T)=\det(-A)=(-1)^n\det A=-\det A.
+```
+
+Maka det A=0. Untuk n genap hubungan hanya det A=det A, tidak menentukan nilai. Contoh 4×4 block diagonal dari dua blok $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ adalah skew-symmetric dan det=1. Jadi det tidak harus nol pada ukuran genap.
+
+**9.** Definisi permutasi:
+
+```math
+\det(A^T)=\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
+\prod_{i=1}^{n} a_{\sigma(i),i}.
+```
+
+Ganti indeks $j=\sigma(i)$, sehingga $i=\sigma^{-1}(j)$. Produk menjadi $\prod_j a_{j,\sigma^{-1}(j)}$. Pemetaan $\sigma\mapsto\sigma^{-1}$ bijektif pada S_n dan tandanya sama. Maka penjumlahan sama dengan det A.
+
+**10.** Kurangi baris kedua dengan pertama, dan baris ketiga dengan pertama. Ekspansi kolom pertama:
+
+```math
+\begin{aligned}
+\det V&=
+\det\begin{bmatrix}
+b-a&b^2-a^2\\
+c-a&c^2-a^2
+\end{bmatrix}\\
+&=(b-a)(c-a)
+\det\begin{bmatrix}1&b+a\\1&c+a\end{bmatrix}\\
+&=(b-a)(c-a)(c-b).
+\end{aligned}
+```
+
+Faktorisasi baris melalui sifat homogen determinant sah juga saat salah satu faktor nol; tidak membagi antara dua faktor. Bila dua parameter sama, formula nol karena dua baris sama.
+
+**11.** Untuk n≥2, ekspansi pada baris pertama mempunyai dua suku nonnol: 2 kali minor berukuran n−1 yang kembali tridiagonal, serta kofaktor kolom 2. Minor dari menghapus baris 1 kolom 2 memiliki entri pertama kolom pertama -1, dan sisanya nol; ekspansi kolom itu memberi $-D_{n-2}$. Karena entri awal -1 dan tanda kofaktor kolom 2 negatif, kontribusi total ialah $-D_{n-2}$. Jadi $D_n=2D_{n-1}-D_{n-2}$. Dengan $D_0=1,D_1=2$, induksi: jika $D_{n-1}=n,D_{n-2}=n-1$, maka $D_n=2n-(n-1)=n+1$. 
+
+**12.** Ambil A=B=I₂. $\det(A+B)=\det(2I_2)=4$, sedangkan $\det A+\det B=2$. Multilinearitas menyatakan linearitas terhadap satu baris saat baris lainnya tetap. Menambah seluruh matriks sekaligus memperbarui tiap baris dan menimbulkan suku silang dalam ekspansi, sehingga aturan itu tidak menjadi linearitas matriks.
+
+#### 6. Pembahasan C
+
+**13.** $\det A=3\cdot1-2\cdot1=1$. Cofactor transpose (adjugate)
+
+```math
+\operatorname{adj}(A)=\begin{bmatrix}1&-1\\-2&3\end{bmatrix}.
+```
+
+Maka $A^{-1}=\operatorname{adj}(A)/\det A$ sama dengan matriks tersebut. Kedua arah produk menghasilkan I: misal produk kiri memiliki entri (1,1) $3-2=1$, (1,2) $-3+3=0$, (2,1) $2-2=0$, (2,2) $-2+3=1$.
+
+**14.** Definisikan cofactor C_{ij} dan adj(A) dengan entri $(\operatorname{adj} A)_{ji}=C_{ij}$. Entri (i,k) dari produk:
+
+```math
+(A\operatorname{adj}A)_{ik}=\sum_j a_{ij}C_{kj}.
+```
+
+Jika i=k, definisi ekspansi cofactor baris k memberi det A. Jika i≠k, pandang determinant matriks A dengan baris k diganti baris i. Cofactor pada baris k tidak berubah karena minor menghapus baris tersebut; ekspansi pada baris k memberi jumlah di atas. Matriks baru memiliki dua baris identik, sehingga det nol. Maka produk $(\det A)I$, tanpa syarat det nonzero. Bukti arah adj(A)A analog lewat ekspansi kolom. Untuk formula inverse baru kita menuntut det A taknol.
+
+**15.** Determinan koefisien 1. Ganti kolom x dengan b: det $\begin{bmatrix}7&1\\5&1\end{bmatrix}=2$. Ganti kolom y dengan b: det $\begin{bmatrix}3&7\\2&5\end{bmatrix}=1$. Maka x=2,y=1. Cek $3(2)+1=7$, $2(2)+1=5$.
+
+**16.** Determinan $1\cdot4-2\cdot2=0$, aturan Cramer untuk solusi unik tidak berlaku. Baris kedua adalah dua kali baris pertama, dengan ruas kanan konsisten. Solusi $y=t,x=3-2t$ untuk semua real t. Bila ruas kedua 7, pengurangan R₂−2R₁ memberi 0=1, sehingga tidak konsisten. Determinan nol tidak menentukan mana dari dua kasus tanpa informasi tambahan.
+
+**17.** Bila det A=±1 dan A bilangan bulat, semua minor dan cofactor bulat, sehingga adjugate bulat. Formula inverse adj(A)/det A tetap bulat. Sebaliknya bila A⁻¹ juga matriks bulat, maka det A dan det A⁻¹ adalah bilangan bulat. Produk keduanya 1 karena AA⁻¹=I dan multiplicativity. Satu-satunya pasangan bilangan bulat dengan produk 1 adalah (1,1) dan (−1,−1). Maka det A=±1.
+
+**18.** 
+
+```math
+u\times v=\begin{bmatrix}2\cdot3-0\cdot1\\
+0\cdot0-1\cdot3\\
+1\cdot1-2\cdot0
+\end{bmatrix}=\begin{bmatrix}6\\-3\\1\end{bmatrix}.
+```
+
+Dot product dengan u adalah 6−6+0=0, dengan v adalah 0−3+3=0. Cross product memang orthogonal terhadap kedua vektor.
+
+#### 7. Pembahasan D
+
+**19.** $(1,0,2)\cdot(6,-3,1)=6+0+2=8$. Scalar triple product memberi volume berorientasi 8, sehingga volume geometris 8 unit kubik. Menukar u dan v mengubah cross product menjadi negatif, sehingga scalar triple product -8. Volume absolut tidak berubah.
+
+**20.** Misal A ukuran r×r dan D s×s. Dalam definisi permutasi untuk matriks blok, setiap baris bawah harus memilih kolom blok bawah agar hasil kali tidak nol, karena blok kiri bawah nol. Ada s baris dan s kolom bawah, sehingga mereka memakai seluruh kolom bawah. Baris atas harus memakai kolom kiri atas. Oleh karena itu permutasi yang berkontribusi terpecah menjadi permutasi pada indeks A dan indeks D, dengan tanda produk dari kedua tanda (tidak ada perpindahan lintas blok). Penjumlahan faktor menjadi $\det A\det D$. Tidak membutuhkan invertibilitas A atau D.
+
+**21.** Matriks blok lengkap:
+
+```math
+M=\begin{bmatrix}
+1&0&1&0\\
+0&2&0&1\\
+1&0&3&0\\
+0&1&0&4
+\end{bmatrix}.
+```
+
+Tukar urutan baris dan kolom menjadi (1,3,2,4). Kedua pertukaran masing-masing mengubah tanda, gabungan tidak. Hasil block diagonal dari $\begin{bmatrix}1&1\\1&3\end{bmatrix}$ dan $\begin{bmatrix}2&1\\1&4\end{bmatrix}$. Determinan $(3-1)(8-1)=14$.
+
+Formula yang diuji memberi $\det A_1\det A_4-\det I\det I=2\cdot12-1=23$. Tidak sama, bahkan semua blok diagonal/identitas komutatif di contoh ini. Maka formula tidak berlaku untuk blok berukuran lebih dari satu secara umum. Inilah penyangkal spesifik terhadap rumus sumber yang keliru.
+
+**22.** A invertibel karena diagonal 2 dan 3 nonnol. Komplemen Schur:
+
+```math
+S=D-CA^{-1}B=\operatorname{diag}(5-1/2,\ 7-1/3)
+=\operatorname{diag}(9/2,\ 20/3).
+```
+
+Maka det blok $=(2\cdot3)(9/2)(20/3)=180$. Rumus membutuhkan A invertibel dan ukuran komposisi yang kompatibel. D tidak perlu terlebih dahulu invertibel.
+
+**23.** Determinan M=6−1=5 positif. Transformasi mengalikan luas geometris dengan |det M|=5. Luas awal 6, luas hasil 30 unit persegi. Karena tanda determinant positif, orientasi dipertahankan (ditandatangani, bukan sekadar luas nonnegatif).
+
+**24.** Garis melalui dua titik berbeda $(x_1,y_1),(x_2,y_2)$ dapat dinyatakan lewat determinant tiga titik nol:
+
+```math
+\det\begin{bmatrix}x&y&1\\x_1&y_1&1\\x_2&y_2&1\end{bmatrix}=0.
+```
+
+Jika kedua titik sama, dua baris tetap identik, determinant nol untuk setiap x,y, sehingga tidak menentukan garis tunggal. Untuk bidang melalui tiga titik pada $\mathbb R^3$, vektor selisih antara titik-titik harus independen (ketiganya tidak kolinear). Bila salah satu vektor selisih redundant, rumus determinant empat titik akan identik nol atau tidak memilih bidang unik; memang ada banyak bidang yang memuat garis atau titik.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Bila A invertibel, adj(A)=(det A)A⁻¹. Karena ukuran n×n,
+
+```math
+\det(\operatorname{adj}A)=(\det A)^n\det(A^{-1})
+=(\det A)^{n-1}.
+```
+
+Jika A singular, n≥2, setidaknya satu dari dua situasi: rank A≤n−2, sehingga setiap minor (n−1)×(n−1) nol (setiap submatriks ber-rank paling banyak rank A). Maka adj(A)=0. Jika rank A=n−1, dari A adj(A)=0, setiap kolom adj(A) berada di N(A) yang berdimensi 1 (rank-nullity). Maka rank adj(A)≤1&lt;n. Dalam kedua kasus adj(A) singular dan determinannya nol, sama dengan $(\det A)^{n-1}=0$. Tidak ada pembagian det singular.
+
+Untuk n=1, adj(A)=[1] berdasarkan konvensi determinant matriks kosong 1. Jadi tetap det adj(A)=1 untuk A singular 1×1. Rumus pangkat 0 harus dipahami sebagai faktor konstan 1 dari polynomial identity, bukan menganggap determinant adjugate singular otomatis singular.
+
+**T2.** Determinan $A^2=(\det A)^2\ge0$ karena det A real. Tetapi $\det(-I_n)=(-1)^n=-1$ untuk n ganjil. Persamaan A²=−I akan menuntut kuadrat real negatif, mustahil. Untuk ukuran genap, contoh block diagonal rotasi 90° memiliki kuadrat −I, jadi paritas penting.
+
+**T3.** Tuliskan $u=(u_1,u_2,u_3)$, $v=(v_1,v_2,v_3)$. Dari definisi cross,
+
+```math
+\|u\times v\|^2=
+(u_2v_3-u_3v_2)^2+
+(u_3v_1-u_1v_3)^2+
+(u_1v_2-u_2v_1)^2.
+```
+
+Ekspansi kuadrat menghasilkan semua suku $u_i^2v_j^2$ dengan i≠j serta $-2u_i u_j v_i v_j$ untuk i&lt;j. Sementara
+
+```math
+(\sum_i u_i^2)(\sum_j v_j^2)-(\sum_i u_i v_i)^2
+```
+
+menghapus suku diagonal $u_i^2v_i^2$ dan menyisakan suku tepat sama. Jadi identitas. Norma cross nol iff cross nol, yaitu kedua vektor searah/berlawanan atau salah satu nol (dependensi). Untuk u,v nonnol, luas jajargenjang $\|u\|\|v\||\sin\theta|$ sama dengan norma cross, sehingga nol bila sudut 0 atau $\pi$.
+
+**T4.** Kalikan M di kiri dengan
+
+```math
+L=\begin{bmatrix}I&0\\-CA^{-1}&I\end{bmatrix}.
+```
+
+Produk
+
+```math
+LM=\begin{bmatrix}A&B\\0&D-CA^{-1}B\end{bmatrix}.
+```
+
+Karena L block-lower-triangular berblok diagonal identitas, det L=1. Maka det M=det(LM), dan formula triangular blok memberi $\det A\det(D-CA^{-1}B)$. Hipotesis A invertibel dipakai untuk membuat blok bawah kiri nol melalui invers. Bila A singular, rumus tidak langsung tersedia. Contoh $M=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ mempunyai A=0 singular namun seluruh M invertibel (det -1). Alternatif pivot, swap blok atau syarat invertibilitas D dapat dipakai pada masalah lain.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Ambang 77/96 dan sekurang-kurangnya 17/24 tiap kelompok. Bila kelompok A gagal, ulangi tanda dan ledger operasi baris. Bila B gagal, ulangi pembuktian multiplicativity, transpose, dan struktur khusus. Bila C atau D gagal, periksa hipotesis nonzero, singular adjugate, Cramer, serta formula blok yang benar. Jangan menilai luas atau volume hanya melalui angka bertanda tanpa menginterpretasikan nilai absolutnya.
+
+Sumber aktual R5a Philip Korman 15 Agustus 2023, Ch3 §§3.1–3.3.2 hlm.77–102 (PDF83–108), seluruh bab dan keluarga latihan dibaca. Evaluasi memakai contoh dan pembuktian sendiri dari konsep cofactor, sifat determinant, operasi baris, recurrence, adjugate, Cramer, cross product, struktur blok dan komplemen Schur. Penyangkal khusus formula blok p97 memakai matriks diagonal yang memberikan nilai sesungguhnya berbeda, memperlihatkan bahwa kondisi komutativitas blok pun tidak cukup untuk formula tersebut. Koreksi lain mengenai adjugate singular dan syarat garis/bidang dibuktikan secara eksplisit. R8 geometri Lang–Murrow memberikan fondasi orientasi, volume dan vektor dari Basic Math tanpa menghitung ulang unit dasar.
+
+[Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
+
 ## Calculus II
 
 [Peta domain](books/calculus-2/README.md)
