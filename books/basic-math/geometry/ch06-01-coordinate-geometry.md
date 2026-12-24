@@ -586,7 +586,7 @@ Kerjakan dengan kertas kisi berunit sama, dan gunakan bentuk eksak kecuali dimin
 
 8. $x=2$; vertikal.
 
-9. $y-(-2)=\frac{1}{4}(x-(-1))$; slope \frac{1}{4}.
+9. $y-(-2)=\frac{1}{4}(x-(-1))$; gradien $\frac{1}{4}$.
 
 10. x=-7 atau -1
 

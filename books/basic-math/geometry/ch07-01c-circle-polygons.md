@@ -783,7 +783,7 @@ Nyatakan busur yang dicegat, tipe sudut luar, dan kondisi bangun.
 
 13. 30.
 
-14. Bukan integer; n=\frac{90}{7}.
+14. Bukan bilangan bulat; $n=\frac{90}{7}$.
 
 15. Pisahkan dengan diameter, masing-masing setengah busur; tambahkan yang tidak memuat vertex.
 

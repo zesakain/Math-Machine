@@ -6,116 +6,128 @@
 
 | Istilah | Asal | Definisi dan status |
 |---|---|---|
-| Sejajar (*parallel*) | Yunani *para* (di samping), *allēlōn* (satu sama lain). | Untuk arah nonzero, salah satu kelipatan nonzero lainnya; untuk garis bidang dapat juga berimpit sesuai konvensi R1/R8. |
+| Sejajar (*sejajar*) | Yunani *para* (di samping), *semuaēlōn* (satu sama lain). | Untuk arah tak nol, salah satu kelipatan tak nol lainnya; untuk garis bidang dapat juga berimpit sesuai konvensi R1/R8. |
 | Parametrik | *Parameter*, Yunani *para*, *metron*. | Bentuk yang memberi setiap titik dengan nilai t dari domain. |
 | Intersep | Latin *intercipere*, memotong. | Perpotongan dengan sumbu/axis yang ditentukan. |
 | Determinan | Latin *determinare*, membatasi/menentukan. | Untuk dua vektor 2D, ad−bc mengukur apakah keduanya saling kelipatan. |
-| Normal | Latin *norma*, siku tukang. | Vektor nonzero perpendicular arah garis atau seluruh arah suatu bidang. |
+| Normal | Latin *norma*, siku tukang. | Vektor tak nol tegak lurus arah garis atau seluruh arah suatu bidang. |
 | Persamaan implisit | Latin *implicare*, melipat bersama. | Persamaan yang menggambarkan himpunan solusi tanpa parameter eksplisit. |
-| Bidang | Dalam bahasa Inggris *plane*, Latin *planus*, datar. | Di ruang R³, himpunan titik yang memenuhi satu linear equation nondegenerate. |
+| Bidang | Dalam bahasa Inggris *bidang*, Latin *planus*, datar. | Di ruang R³, himpunan titik yang memenuhi satu linear persamaan tidak degenerat. |
 | Hyperplane | Yunani *hyper*, di atas/melebihi. | Generalisasi bidang dari satu syarat linear dalam n-dimensi. |
 
-Dua displacement nonzero A,B sejajar iff A=cB untuk scalar c≠0; c>0 sama arah, c<0 berlawanan. Jika A=cB maka B=A/c, relasi symmetric. Jika B=dC, A=cdC, sehingga transitive. Untuk located vectors PQ,MN, bandingkan Q−P dan N−M. Definisi tidak berubah jika endpoint dibalik, sebab hanya mengganti tanda faktor. Jika salah satu displacement nol, tidak memiliki arah; relasi sejajar geometris bukan didefinisikan melalui “0 selalu kelipatan”. 
+Dua displacement tak nol A,B sejajar jika dan hanya jika A=cB untuk scalar c≠0; c>0 sama arah, c<0 berlawanan. Jika A=cB maka B=A/c, relasi symmetric. Jika B=dC, A=cdC, sehingga transitive. Untuk located vectors PQ,MN, bandingkan Q−P dan N−M. Definisi tidak berubah jika titik ujung dibalik, sebab hanya mengganti tanda faktor. Jika salah satu displacement nol, tidak memiliki arah; relasi sejajar geometris bukan didefinisikan melalui “0 selalu kelipatan”. 
 
-Untuk A=(a,b), B=(c,d) nonzero, $A\parallel B$ iff $ad-bc=0$. A=λB langsung memberi $λcd-λdc=0$. Converse: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinant zero condition ini tepat untuk arah nonzero, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
+Untuk A=(a,b), B=(c,d) tak nol, $A\parallel B$ jika dan hanya jika $ad-bc=0$. A=λB langsung memberi $λcd-λdc=0$. Kebalikan: jika c≠0, λ=a/c, dari ad=bc diperoleh b=λd; jika c=0 dan d≠0, ad=0 memaksa a=0, λ=b/d. Karena A≠0, λ≠0. Jangan gunakan pembagian c ketika c=0. Determinan zero condition ini tepat untuk arah tak nol, bukan klaim sudut 0 dalam segala kasus. Di R³, perlu cek semua minor pairs atau scalar multiple komponen, tidak hanya satu ad−bc.
 
 ![Parameter garis dan normal](assets/parametric-normal.svg)
 
 Garis analitik melalui P dengan arah A≠0:
 $$L(P,A)=\{P+tA:t\in\mathbb R\}.$$
-Jika P=(p,q),A=(a,b), koordinat \(x(t)=p+ta,y(t)=q+tb\). Pada origin, P=O; garis melalui titik lain ialah translation dari garis origin. t boleh negatif, nol positif; untuk ray t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
+Jika P=(p,q),A=(a,b), koordinat \(x(t)=p+ta,y(t)=q+tb\). Pada titik asal, P=O; garis melalui titik lain ialah translasi dari garis titik asal. t boleh negatif, nol positif; untuk sinar t≥0, untuk segment menuju P+A, t∈[0,1]. Jika diberikan P,Q berbeda, pilih A=Q−P. 
      
-Ganti A dengan cA (c≠0) menghasilkan garis sama karena s=ct memetakan seluruh real bijektif, tetapi parameter berbeda. Jika pangkal P' berada pada garis, P'=P+t₀A, maka $P'+sA=P+(s+t₀)A$, garis sama. Jika arah berbeda yang bukan scalar multiple, dua garis tidak parallel. Di 2D, dua garis dengan arah parallel bisa berimpit jika titik salah satu berada di lainnya, atau tidak berpotongan. Di 3D, dua garis tak parallel belum tentu berpotongan (skew), jadi theorem bidang jangan diterapkan blindly.
+Ganti A dengan cA (c≠0) menghasilkan garis sama karena s=ct memetakan seluruh real bijektif, tetapi parameter berbeda. Jika pangkal P' berada pada garis, P'=P+t₀A, maka $P'+sA=P+(s+t₀)A$, garis sama. Jika arah berbeda yang bukan scalar multiple, dua garis tidak sejajar. Di 2D, dua garis dengan arah sejajar bisa berimpit jika titik salah satu berada di lainnya, atau tidak berpotongan. Di 3D, dua garis tak sejajar belum tentu berpotongan (miring), jadi teorema bidang jangan diterapkan blindly.
      
 Contoh A=(1,−5),P=(−3,4), parameter \(x=-3+t,y=4-5t\); t=1 gives (−2,−1). R1 hlm.238 salah konsistensi arah (1,−5) dan (1,−1); jika dipilih (1,−1) modelnya garis lain. Tetapkan arah pertama dan hitung sesuai definisi. 
 
-Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi \(P+tA\). Speed \(\|A\|\) unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global line yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya ray dan c<0 menghasilkan ray lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
+Jika model partikel velocity A (unit panjang/waktu) mulai di P at time0, posisi \(P+tA\). Speed \(\|A\|\) unit panjang/waktu. cA>0 memperbesar speed faktor c, menelusuri global garis yang sama; arah berlawanan bila c<0. Tetapi jika hanya waktu masa depan t≥0, jalur fisik hanya sinar dan c<0 menghasilkan sinar lain. c=0 benda diam, bukan garis. Untuk time-varying velocity, linear parameter model tidak berlaku.
 
 ## 2. Intersep dan perpotongan
 
-Untuk garis P+tA, x-axis y=0. Jika b≠0, t=−q/b dan x=p−aq/b. Jika b=0,q=0, garis itu x-axis (seluruh garis intersect), bukan satu titik; jika b=0,q≠0, tidak berpotongan. Analog y-axis: a≠0 memberi t=−p/a dan y=q−bp/a. Kalau a=0,p=0, coincide y-axis; kalau a=0,p≠0, tidak memotong y-axis. 
+Untuk garis P+tA, x-axis y=0. Jika b≠0, t=−q/b dan x=p−aq/b. Jika b=0,q=0, garis itu x-axis (seluruh garis berpotongan), bukan satu titik; jika b=0,q≠0, tidak berpotongan. Analog y-axis: a≠0 memberi t=−p/a dan y=q−bp/a. Kalau a=0,p=0, coincide y-axis; kalau a=0,p≠0, tidak memotong y-axis. 
      
-Contoh P=(2,1),Q=(−1,5), A=(−3,4). At y=0: t=−1/4, x=11/4. At x=0: t=2/3, y=11/3. Dua intersep berbeda cukup untuk sketsa garis. Jika origin menjadi satu-satunya intersep kedua sumbu pada garis nonaxis, pilih t berbeda untuk titik kedua. 
+Contoh P=(2,1),Q=(−1,5), A=(−3,4). At y=0: t=−1/4, x=11/4. At x=0: t=2/3, y=11/3. Dua intersep berbeda cukup untuk sketsa garis. Jika titik asal menjadi satu-satunya intersep kedua sumbu pada garis nonaxis, pilih t berbeda untuk titik kedua. 
      
-Dua garis \(P+tA\) dan \(Q+sB\) berpotongan iff ada t,s real memenuhi
+Dua garis \(P+tA\) dan \(Q+sB\) berpotongan jika dan hanya jika ada t,s real memenuhi
 $$ta-sc=q_x-p_x,\quad tb-sd=q_y-p_y$$
-where A=(a,b),B=(c,d); koefisien matriks determinant \(bc-ad\). Jika A dan B tidak parallel, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi intersection exactly one in plane. Jika determinant nol: either none or same line; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
+dengan A=(a,b),B=(c,d); koefisien matriks determinan \(bc-ad\). Jika A dan B tidak sejajar, ad−bc≠0, sistem punya solusi unik (Bab 4.5 tentang eliminasi); jadi perpotongan exactly one in bidang. Jika determinan nol: either none or sama garis; uji apakah Q−P kelipatan A. Bukti korespondensi: setiap solusi parameter menghasilkan titik bersama; setiap titik bersama punya parameter di masing-masing garis. 
      
-Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, intersection path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, intersection berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
+Contoh L₁=(0,2)+t(2,1), L₂=(5,0)+s(−1,2). Persamaan 2t+s=5, t−2s=−2. Dari s=5−2t, substitusi t−10+4t=−2, 5t=8 sehingga t=8/5, s=9/5. Titik (16/5,18/5) pada kedua garis. Untuk model dua partikel yang mulai pada t=s=0 dan velocity A,B, perpotongan path belum menjamin encounter: perlu t=s≥0 (dan unit waktu sama), sementara contoh ini t≠s. Jika parameter salah satu negatif, perpotongan berada pada extension sebelum waktu awal. Gunakan istilah "potensial perpotongan lintasan", bukan collision pasti; soal sumber 7–10 diadaptasi menjadi particle geometry abstrak.
 
 ## 3. Garis dan circle
 
 ![Sekan, tangent dan external line](assets/line-circle-intersections.svg)
 
-Untuk circle center C, radius r>0, line P+tA, A≠0. Substitute into \(d(P+tA,C)^2=r²\). Definisikan \(U=P-C\). Expand dot product:
+Untuk lingkaran pusat C, radius r>0, garis P+tA, A≠0. Substitusikan into \(d(P+tA,C)^2=r²\). Definisikan \(U=P-C\). Expand hasil kali titik:
 $$\|A\|²t²+2(U\cdot A)t+\|U\|²-r²=0.$$
-Leading coefficient positive. Discriminant 
+Koefisien utama positive. Diskriminan 
 $$\Delta=4[(U\cdot A)^2-\|A\|²(\|U\|²-r²)].$$
-Jika positif ada dua real t distinct ⇒ dua titik; nol satu t ⇒ tangent; negatif tidak ada intersection. Parameter formula:
+Jika positif ada dua real t distinct ⇒ dua titik; nol satu t ⇒ garis singgung; negatif tidak ada perpotongan. Parameter rumus:
 $$t=\frac{-U\cdot A\pm\sqrt{(U\cdot A)^2+\|A\|²(r²-\|U\|²)}}{\|A\|²}.$$
-Setelah mendapatkan t, substitute back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam disk, \(\|U\|≤r\), radicand nonnegative, jadi setidaknya satu intersection. P interior strict ⇒ radicand>0 ⇒ dua. P on boundary gives one known t=0; jika U·A=0 juga t=0 double, tangent, jika not0 second point. Ini bukti R1 soal18, termasuk semua boundary branches dan center arbitrary. 
+Setelah mendapatkan t, substitusikan back untuk titik. Jangan menukar akar t dengan koordinat x hanya jika a=1,p=0. Jika P di dalam cakram, \(\|U\|≤r\), radikan tak negatif, jadi setidaknya satu perpotongan. P interior strict ⇒ radikan>0 ⇒ dua. P on batas gives one known t=0; jika U·A=0 juga t=0 double, garis singgung, jika not0 second titik. Ini bukti R1 soal18, termasuk semua batas branches dan pusat sembarang. 
      
 Jarak minimum dari C ke garis (norm residual projection U onto A) juga mengklasifikasi: 
 $$d_\perp^2=\|U\|²-(U\cdot A)^2/\|A\|²,$$
-karena dari P closest parameter −(U·A)/‖A‖². Radicand \(=\|A\|²(r²-d_\perp²)\). Jika d_\perp>r no intersect, =r tangent, <r two. Dua cara: equation algebraic quadratic dan bukti geometric nearest point; konsisten. 
+karena dari P closest parameter −(U·A)/‖A‖². Radikan \(=\|A\|²(r²-d_\perp²)\). Jika $d_\perp>r$, garis tidak berpotongan dengan lingkaran. Jika $d_\perp=r$, garis menyinggung lingkaran. Jika $d_\perp<r$, ada dua titik potong. Dua cara — persamaan kuadrat aljabar dan bukti geometri dengan titik terdekat — memberikan hasil yang sama. 
 
-**Contoh 1.** Circle origin r=5, line (−4,3)+t(2,0). Substitute (−4+2t)²+9=25 ⇒ (−4+2t)²=16 ⇒ t=0,4; points (−4,3),(4,3). 
+**Contoh 1.** Lingkaran titik asal r=5, garis (−4,3)+t(2,0). Substitusikan (−4+2t)²+9=25 ⇒ (−4+2t)²=16 ⇒ t=0,4; titik-titik (−4,3),(4,3). 
      
-**Contoh 2.** Circle center (2,−1), r=1, line (0,0)+t(1,0). Substitute (t−2)²+1=1⇒t=2, tangent (2,0).
+**Contoh 2.** Lingkaran pusat (2,−1), r=1, garis (0,0)+t(1,0). Substitusikan (t−2)²+1=1⇒t=2, garis singgung (2,0).
      
-**Contoh 3.** Circle origin r=2, line (−5,0)+t(1,1), expanded \(2t²-10t+21=0\), discriminant100−168=−68, no real t. 
+**Contoh 3.** Lingkaran titik asal r=2, garis (−5,0)+t(1,1), expanded \(2t²-10t+21=0\), discriminant100−168=−68, no real t. 
      
-**Koreksi R1 p242.** Untuk line (−1,2)+t(3,−4), circle r=2 center O, expansion \(25t²-22t+1=0\) memang benar; roots \(\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}\). Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan formula quadratic atau product roots=1/25 dan sum=22/25. Points \(( -1+3t,2-4t)\) evaluated on correct roots; not reconstruct wrong example.
+**Koreksi R1 p242.** Untuk garis (−1,2)+t(3,−4), lingkaran r=2 pusat O, expansion \(25t²-22t+1=0\) memang benar; roots \(\frac{22\pm\sqrt{384}}{50}=\frac{11\pm4\sqrt6}{25}\). Sumber lanjut salah mengganti 22 menjadi14 dan constant11 menjadi7. Cek dengan rumus quadratic atau product roots=1/25 dan jumlah=22/25. Titik-titik \(( -1+3t,2-4t)\) evaluated on correct roots; not reconstruct wrong contoh.
      
 ## 4. Ordinary equation untuk garis
 
-Normal vector N=(a,b)≠0, titik base P=(p,q). Himpunan X=(x,y) yang memenuhi \( (X-P)\cdot N=0\)
+Normal vector N=(a,b)≠0, titik alas P=(p,q). Himpunan X=(x,y) yang memenuhi \( (X-P)\cdot N=0\)
 $$ax+by=ap+bq=c.$$
-Jika X=P, displacement zero (kesetaraan aljabar sah), titik base termasuk garis; jika X≠P, displacement geometric perpendicular. Direction untuk garis adalah D=(-b,a) (atau negative) karena dot=0. **Bukti dua arah**: semua P+tD memenuhi persamaan, sebab dot(D,N)=0. Sebaliknya jika (X-P)·N=0, general solution perpendicular dari 9.2 A memberi X-P=tD. Jadi equality of sets, bukan hanya satu implication. 
+Jika X=P, displacement zero (kesetaraan aljabar sah), titik alas termasuk garis; jika X≠P, displacement geometris tegak lurus. Arah untuk garis adalah D=(-b,a) (atau negative) karena dot=0. **Bukti dua arah**: semua P+tD memenuhi persamaan, sebab dot(D,N)=0. Sebaliknya jika (X-P)·N=0, general solution tegak lurus dari 9.2 A memberi X-P=tD. Jadi equality of sets, bukan hanya satu implication. 
      
-Dari parametric \(P=(p,q),D=(u,v)\ne0\), pilih normal \(N=(v,-u)\), ordinary equation:
+Dari parametric \(P=(p,q),D=(u,v)\ne0\), pilih normal \(N=(v,-u)\), ordinary persamaan:
 $$v x-u y=vp-uq.$$
-Ini sama dengan menghilangkan parameter dari x=p+tu,y=q+tv melalui multiplikasi v dan −u. Jika salah satu komponen direction zero, metode tetap sah. Sebaliknya dari ax+by=c dengan (a,b)≠(0,0), jika b≠0 ambil P=(0,c/b), jika b=0 ambil P=(c/a,0), direction (-b,a). Jika a=b=0, persamaan 0=c memberi seluruh plane jika c=0 atau empty jika c≠0, bukan garis. R1 p247 menuliskan bentuk umum tanpa syarat ini; syarat perlu. 
+Ini sama dengan menghilangkan parameter dari x=p+tu,y=q+tv melalui multiplikasi v dan −u. Jika salah satu komponen arah zero, metode tetap sah. Sebaliknya dari ax+by=c dengan (a,b)≠(0,0), jika b≠0 ambil P=(0,c/b), jika b=0 ambil P=(c/a,0), arah (-b,a). Jika a=b=0, persamaan 0=c memberi seluruh bidang jika c=0 atau empty jika c≠0, bukan garis. R1 p247 menuliskan bentuk umum tanpa syarat ini; syarat perlu. 
      
-Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, line \(4x-3y=10\). Dari equation to slope: y=(4/3)x−10/3, direction ratio 4/3. Beda direction dan normal: direction sejajar line, normal perpendicular line; tidak interchangeable. 
+Contoh P=(1,−2),D=(3,4). N=(4,−3), c=4+6=10, garis \(4x-3y=10\). Dari persamaan to slope: y=(4/3)x−10/3, arah rasio 4/3. Beda arah dan normal: arah sejajar garis, normal tegak lurus garis; tidak interchangeable. 
      
-Contoh P=(2,5), N=(−3,7), equation −3x+7y=29. R8 p313 menulis koefisien 7; pemeriksaan visual dan substitusi P memberi −6+35=29. Contoh equation 5x−7y=9: jika x=2, −7y=−1 ⇒ y=1/7 (positive), verify 10−1=9. R8 p314 penulisan sign harus dihasilkan oleh aljabar ini.
+Contoh P=(2,5), N=(−3,7), persamaan −3x+7y=29. R8 p313 menulis koefisien 7; pemeriksaan visual dan substitusi P memberi −6+35=29. Contoh persamaan 5x−7y=9: jika x=2, −7y=−1 ⇒ y=1/7 (positive), verify 10−1=9. R8 p314 penulisan tanda harus dihasilkan oleh aljabar ini.
 
 ### 4.1 Line–line perpendicular
 
-Garis N·X=c and M·X=d ordinary equations nondegenerate. Direction masing-masing (-n_y,n_x), (-m_y,m_x). Dot directions equal N·M (expand components), maka lines perpendicular iff N·M=0. Parallel iff normals parallel nonzero; if ratios all terms including c match then coincide. Example L1 normal(2,3), L2 normal(−3,2), dot0, perpendicular. Normal(2,3),(4,6), parallel.
+Garis N·X=c and M·X=d ordinary persamaan tidak degenerat. Arah masing-masing (-n_y,n_x), (-m_y,m_x). Dot directions equal N·M (expand komponen), maka garis-garis tegak lurus jika dan hanya jika N·M=0. Sejajar jika dan hanya jika normals sejajar tak nol; if ratios semua terms including c match then coincide. Contoh L1 normal(2,3), L2 normal(−3,2), dot0, tegak lurus. Normal(2,3),(4,6), sejajar.
      
-Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal \((m_1,-1),(m_2,-1)\), dot \(m_1m_2+1\). Jadi perpendicular iff \(m_1m_2=-1\). Vertical lines tidak punya slope finite, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) perpendicular horizontal y=b dengan normal(0,1). Dua vertical parallel, dan dua horizontal parallel. 
+Untuk kedua garis bentuk y=m₁x+b₁, y=m₂x+b₂, normal \((m_1,-1),(m_2,-1)\), dot \(m_1m_2+1\). Jadi tegak lurus jika dan hanya jika \(m_1m_2=-1\). Vertical garis-garis tidak punya slope berhingga, sehingga jangan mengalikan "∞" dengan zero. Garis x=a vertical dengan normal(1,0) tegak lurus horizontal y=b dengan normal(0,1). Dua vertical sejajar, dan dua horizontal sejajar. 
      
-Menemukan garis melalui P perpendicular segment QR: ambil N=R−Q (if Q≠R), equation N·X=N·P. Untuk garis melalui P sejajar segment QR, direction D=R−Q, normal rotation D. Example Q=(−1,2), R=(4,0), P=(3,2); perpendicular line normal(5,−2) gives \(5x-2y=11\), parallel line normal(−2,−5) gives \(2x+5y=16\).
+Menemukan garis melalui P tegak lurus segment QR: ambil N=R−Q (if Q≠R), persamaan N·X=N·P. Untuk garis melalui P sejajar segment QR, arah D=R−Q, normal rotasi D. Contoh Q=(−1,2), R=(4,0), P=(3,2); tegak lurus garis normal(5,−2) gives \(5x-2y=11\), sejajar garis normal(−2,−5) gives \(2x+5y=16\).
      
 ## 5. 3D dan nD: dot, norm, proyeksi
 
-R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot \(\sum_{i=1}^3a_ib_i\), addition, scalar multiply per component; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar commute distributive: \((tA)\cdot B=t(A\cdot B)\), karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. \(\|A\|=\sqrt{26}\), d²=25+36+1=62, distance√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
+R8 §10.6 meminta mengulangi semua SP1–SP4 dan identitas di dimensi lebih tinggi. Untuk A=(a₁,a₂,a₃), B=(b₁,b₂,b₃), dot \(\sum_{i=1}^3a_ib_i\), addition, scalar multiply per komponen; norm √(A·A), d(A,B)=‖A−B‖. Perkalian skalar komutatif distributive: \((tA)\cdot B=t(A\cdot B)\), karena setiap term linear. Contoh A=(3,−1,4), B=(−2,5,3), dot=1. \(\|A\|=\sqrt{26}\), d²=25+36+1=62, jarak√62. Projection coefficient A·B/B·B=1/38, projection=(−2/38,5/38,3/38).
      
-Orthogonality algebraic A·B=0; for nonzero vectors located with same origin, geometric right angle in their spanning plane, even though ambient space 3D. Equal norms sum/diff theorem, Pythagoras, parallelogram, bilinearity, noncancellation and closure on perpendiculars all follow from SP properties that do not depend on dimensions. Example noncancellation in 3D A=(1,0,0),B=(3,2,1),C=(3,7,4), dots same despite difference. Three nonzero mutually orthogonal A,B,C independent: if xA+yB+zC=0, dot each gives x‖A‖²=0, y‖B‖²=0, z‖C‖²=0. For basis units E1,E2,E3, A·Ei=aᵢ. In R⁴ example A=(1,−2,3,4), B=(2,1,−4,5), dot2−2−12+20=8. For n, formulas exactly sum n terms, proofs SP1–4 same. 
+Secara aljabar, dua vektor ortogonal jika $A\cdot B=0$. Untuk dua vektor tak nol yang berpangkal sama, ini berarti sudut siku-siku pada bidang yang direntang keduanya, termasuk ketika ruang sekitarnya berdimensi tiga.
+
+Teorema tentang norma jumlah dan selisih, Pythagoras, jajargenjang, bilinearitas, ketertutupan pada himpunan vektor tegak lurus, dan batas hukum pembatalan mengikuti sifat hasil kali titik yang tidak bergantung pada dimensi.
+
+Contoh kegagalan pembatalan di ruang tiga dimensi: $A=(1,0,0)$, $B=(3,2,1)$, dan $C=(3,7,4)$. Walaupun $B\ne C$, berlaku $A\cdot B=A\cdot C=3$.
+
+Tiga vektor tak nol yang saling ortogonal $A,B,C$ bebas linear. Jika $xA+yB+zC=0$, ambil hasil kali titik dengan masing-masing vektor:
+
+$$x\|A\|^2=0,\quad y\|B\|^2=0,\quad z\|C\|^2=0.$$
+
+Norma kuadrat masing-masing positif, sehingga $x=y=z=0$.
+
+Untuk basis satuan $E_1,E_2,E_3$, hasil kali titik $A\cdot E_i$ adalah komponen $a_i$. Dalam $\mathbb R^4$, misalnya $A=(1,-2,3,4)$ dan $B=(2,1,-4,5)$ memberi hasil kali titik $2-2-12+20=8$. Dalam dimensi $n$, definisinya tetap jumlah $n$ hasil kali komponen, dan bukti sifat dasarnya sama.
      
-Projection onto nonzero B: \(c=(A\cdot B)/(B\cdot B), cB\) and residual dot0. In R³, perpendicular subspace to B is a plane through origin, rather than a line as 2D. Example A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, distance A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
+Projection onto tak nol B: \(c=(A\cdot B)/(B\cdot B), cB\) and residual dot0. In R³, tegak lurus subspace to B is a bidang through titik asal, rather than a garis as 2D. Contoh A=(4,−2,1), B=(2,1,−1), dot=5, B²=6, projection=(5/3,5/6,−5/6), residual=(7/3,−17/6,11/6); dot=14/3−17/6−11/6=0. Norm A=√21, jarak A−B=(2,−3,2), norm√17. Normalized A/√21 length1. 
 
 ## 6. Plane as one normal equation in R³
 
 ![Line direction and 3D plane normal](assets/plane-normal.svg)
 
-Plane through P=(p,q,r) with nonzero normal N=(a,b,c):
+Bidang through P=(p,q,r) with tak nol normal N=(a,b,c):
 $$\Pi=\{X:(X-P)\cdot N=0\},\quad ax+by+cz=ap+bq+cr.$$
-By geometric interpretation, every displacement P→X in plane is perpendicular N. Algebraically this is one linear constraint and two free coordinates: if c≠0, \(z=(K-ax-by)/c\) with K=N·P. Parameter form
+By geometris interpretation, every displacement P→X in bidang is tegak lurus N. Algebraically this is one linear kendala and two free coordinates: if c≠0, \(z=(K-ax-by)/c\) with K=N·P. Parameter form
 $$X=(0,0,K/c)+u(1,0,-a/c)+v(0,1,-b/c).$$
-Both direction vectors perpendicular N and independent (first coordinate identifies u, second v), so every solution belongs to this plane. If c=0, pick a or b nonzero instead; no division by zero. If N=0, \(0=K\) gives entire space if K=0, else empty, not a plane. 
+Both arah vectors tegak lurus N and independent (first coordinate identifies u, second v), so every solution belongs to this bidang. If c=0, pick a or b tak nol instead; no pembagian by zero. If N=0, \(0=K\) gives entire space if K=0, else empty, not a bidang. 
      
-Example P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, equation 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
+Contoh P=(−2,1,4), N=(3,−1,2), K=−6−1+8=1, persamaan 3x−y+2z=1. Test P:1. Another solution (0,−1,0), and (1,2,0). 
      
-Two planes (nonzero normals) perpendicular iff normals dot0 (angle dihedral as angle between normals up to supplement). Example N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes perpendicular regardless constants. To see geometry, pick direction intersection \(D\ne0\) both perpendicular normals (when normals not parallel); in a plane normal to D, normals N,M lie in that plane and lines representing cross sections perpendicular those normals. Angle cross sections equals normal angle. In the perpendicular case both 90. Existence of D follows from solving two homogeneous equations in three components with independent rows (or cross product in later vector theory), no cross product formula required here. If normals parallel, planes parallel or coincide (test constants). 
+Two planes (tak nol normals) tegak lurus jika dan hanya jika normals dot0 (sudut dihedral as sudut between normals up to supplement). Contoh N=(2,3,1), M=(1,−2,4), dot2−6+4=0, hence planes tegak lurus regardless constants. To see geometry, pick arah perpotongan \(D\ne0\) both tegak lurus normals (when normals not sejajar); in a bidang normal to D, normals N,M lie in that bidang and garis-garis representing cross sections tegak lurus those normals. Sudut cross sections equals normal sudut. In the tegak lurus case both 90. Keberadaan of D follows from solving two homogeneous persamaan in three komponen with independent rows (or hasil kali silang in later vector theory), no hasil kali silang rumus required here. If normals sejajar, planes sejajar or coincide (test constants). 
      
-Geometric line in R³ cannot be defined by one normal equation (unless additional constraints); one equation defines plane. Line defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along line, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Line \(X=(1,0,2)+t(1,1,-2)\). 
+Geometris garis in R³ cannot be defined by one normal persamaan (unless additional constraints); one persamaan defines bidang. Garis defined parametrically P+tD with D≠0. A pair of nonparallel planes intersects along garis, subject to linear-system consistency (nonparallel normals give rank2 and solution). For illustration consider x+y+z=3 and x−y=1. Set y=t, then x=t+1,z=2−2t. Garis \(X=(1,0,2)+t(1,1,-2)\). 
      
-Line-plane intersection extension: plug P+tD into plane N·X=K, \(t(N·D)=K-N·P\). If N·D≠0 unique t; if N·D=0 and K=N·P all t (line in plane); if N·D=0 but K≠N·P no intersection. Example P=(0,1,2),D=(1,2,-1), plane x+y+z=7, denominator2, initial sum3, t=2, point (2,5,0). 
+Garis-bidang perpotongan extension: plug P+tD into bidang N·X=K, \(t(N·D)=K-N·P\). If N·D≠0 unique t; if N·D=0 and K=N·P semua t (garis in bidang); if N·D=0 but K≠N·P no perpotongan. Contoh P=(0,1,2),D=(1,2,-1), bidang x+y+z=7, denominator2, initial sum3, t=2, titik (2,5,0). 
      
-Distance from point X to plane (extension): project displacement X−P onto N (normal), magnitude \( |(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|\). Orthogonal residual lies in plane by dot0; minimum via Pythagoras as for line projection. Similarly distance from point to ordinary line in R² \(|ax+by-c|/\sqrt{a²+b²}\). Do not use where N=0. 
+Jarak from titik X to bidang (extension): project displacement X−P onto N (normal), magnitude \( |(X-P)\cdot N|/\|N\|=|N\cdot X-K|/\|N\|\). Ortogonal residual lies in bidang by dot0; minimum via Pythagoras as for garis projection. Similarly jarak from titik to ordinary garis in R² \(|ax+by-c|/\sqrt{a²+b²}\). Do not use dengan N=0. 
 
 ## 7. Latihan
 
@@ -241,7 +253,7 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 118. Potong garis (3, 2, 3)+t(1, 1, -1) dengan bidang 1x+1y+1z=7.
 119. Potong garis (4, 0, 3)+t(1, -1, -1) dengan bidang 1x+1y+1z=8.
 120. Potong garis (5, 1, 3)+t(1, 0, -1) dengan bidang 1x+1y+1z=9.
-121. Buktikan determinan nol iff kedua vektor nonzero sejajar.
+121. Buktikan determinan nol jika dan hanya jika kedua vektor tak nol sejajar.
 122. Buktikan dua garis nonsejajar mempunyai tepat satu titik bersama.
 123. Buktikan garis lewat titik dalam cakram berjari-jari r>0 memotong batasnya.
 124. Apakah intersep sumbu x dapat berupa satu garis?
@@ -249,15 +261,15 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 126. Tunjukkan |A+B|² dan |A−B|² memberi hukum jajargenjang.
 127. Untuk |A+B|=|A−B|, buktikan A·B=0.
 128. Buktikan |A·B|≤|A||B| dari proyeksi.
-129. Jika A,B,C nonzero dan saling orthogonal, xA+yB+zC=0, apa koefisiennya?
+129. Jika A,B,C tak nol dan saling ortogonal, xA+yB+zC=0, apa koefisiennya?
 130. Jika A=(a,b,c), apa A·e1,A·e2,A·e3?
-131. Definisikan dot product di R4 dan sifat SP1–4.
+131. Definisikan hasil kali titik di R4 dan sifat SP1–4.
 132. Buktikan sifat SP di R^n.
 133. Apakah 0x+0y+0z=0 bidang?
 134. Mengapa normal yang proporsional belum cukup untuk memastikan dua bidang sama?
 135. Apakah garis berbentuk P+tD termasuk titik P−D?
 136. Apakah perpindahan dua partikel yang bertemu pada satu koordinat selalu berarti pertemuan serentak?
-137. Tunjukkan proyeksi tidak bergantung pada skala normal nonzero.
+137. Tunjukkan proyeksi tidak bergantung pada skala normal tak nol.
 
 ## 8. Kunci latihan dan pembahasan
 
@@ -381,18 +393,18 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 118. t=-1, X=(2, 1, 4).
 119. t=-1, X=(3, 1, 4).
 120. semua titik.
-121. Jika B=kA maka determinan nol. Sebaliknya pilih koordinat A yang nonzero, pakai determinan nol untuk menunjukkan B=kA; k≠0.
+121. Jika B=kA maka determinan nol. Sebaliknya pilih koordinat A yang tak nol, pakai determinan nol untuk menunjukkan B=kA; k≠0.
 122. Sistem tD-uE=Q-P memiliki determinan tak nol, sehingga solusi unik, dan satu titik tersebut ada.
 123. Untuk W=P-C, |W|²≤r², diskriminan/4=(W·D)²+|D|²(r²-|W|²)≥0. Semua akar memberi titik batas.
 124. Ya, garis y=0 berimpit dengan sumbu; jika paralel tak berimpit tidak ada.
 125. Distribusi dan simetri membatalkan suku campuran; hasil |A|²−|B|².
 126. Jumlah kedua norma kuadrat =2|A|²+2|B|², karena suku campuran berlawanan.
-127. Kuadratkan, ekspansi dan kurangi: 4A·B=0. Untuk arah geometris keduanya nonzero.
-128. B nonzero: |A−cB|²=|A|²−(A·B)²/|B|²≥0; B=0 langsung.
+127. Kuadratkan, ekspansi dan kurangi: 4A·B=0. Untuk arah geometris keduanya tak nol.
+128. B tak nol: |A−cB|²=|A|²−(A·B)²/|B|²≥0; B=0 langsung.
 129. Dot dengan A memberi x|A|²=0, sehingga x=0; analog y=z=0.
 130. a,b,c, karena basis unit hanya satu koordinat 1.
-131. Dot=sum a_i b_i; simetri, distributif, homogen, positif definit mengikuti masing-masing sifat bilangan real.
-132. Setiap identitas SP1–3 berlaku per komponen, lalu jumlahkan. SP4: sum a_i²≥0, nol iff setiap a_i=0.
+131. Dot=jumlah a_i b_i; simetri, distributif, homogen, positif definit mengikuti masing-masing sifat bilangan real.
+132. Setiap identitas SP1–3 berlaku per komponen, lalu jumlahkan. SP4: jumlah a_i²≥0, nol jika dan hanya jika setiap a_i=0.
 133. Bukan, seluruh R³. Jika konstanta tidak nol, himpunan kosong.
 134. Konstanta harus mengalami faktor proporsional yang sama; jika tidak bidang sejajar berbeda.
 135. Ya, t=−1. Pada sinar t≥0 titik tersebut tidak masuk.
@@ -401,7 +413,7 @@ Gunakan beragam tanda, kasus degenerat, dan parameter yang benar. Jangan mengang
 
 ## 9. Evaluasi mandiri
 
-Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksistensi. Target 20/25; soal bukti harus menuliskan alasan.
+Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksistensi. Sasaran 20/25; soal bukti harus menuliskan alasan.
 
 1. Parametrik dari (3,−1) ke (−1,7); uji apakah (1,3) ada.
 2. Intersep dari (2,−4)+t(1,2).
@@ -412,7 +424,7 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 7. Bandingkan dua lintasan melalui (0,0) arah (1,2), dan melalui (2,2) arah (−1,0).
 8. Ubah (−2,1)+t(3,5) ke persamaan biasa.
 9. Persamaan garis melalui (1,4) normal (−2,3).
-10. Apakah garis 2x+y=5 dan −x+2y=8 perpendicular?
+10. Apakah garis 2x+y=5 dan −x+2y=8 tegak lurus?
 11. Garis horizontal dan vertikal apakah tegak lurus walau slope vertikal tak terdefinisi?
 12. Potong garis (0,2)+t(1,0) dengan x²+y²=4.
 13. Potong garis (0,4)+t(1,0) dengan x²+y²=9.
@@ -424,7 +436,7 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 19. Buktikan |A+B|²=|A|²+|B|² jika A·B=0 di R4.
 20. Apakah tiga vektor unit standar R³ bebas linear?
 21. Bidang melalui (1,2,3) normal (2,−1,4).
-22. Tentukan apakah bidang x+y−z=1 dan x−y=4 perpendicular.
+22. Tentukan apakah bidang x+y−z=1 dan x−y=4 tegak lurus.
 23. Apakah 2x−4y+6z=8 dan x−2y+3z=5 sama?
 24. Potong P=(1,2,0), D=(1,1,−1) dengan x+y+z=6.
 25. Jarak (2,3,−1) ke bidang x+2y+2z=0.
@@ -457,4 +469,4 @@ Kerjakan tanpa melihat kunci. Bedakan representasi, operasi, dan kondisi eksiste
 24. P dot N=3,D dot N=1,t=3, titik (4,5,−3).
 25. |2+6−2|/√9=2.
 
-**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor orthogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup parallel iff determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa. Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
+**Audit:** R8 §§10.5–10.7 meliputi normal, konversi koordinat, perpendicularity, SP1–4 di R³/Rⁿ, proyeksi, norma/jarak, kebebasan tiga vektor ortogonal, basis koordinat, persamaan bidang dan normal pasangan bidang. R1 §§10.3–10.4 mencakup sejajar jika dan hanya jika determinan nol, garis parametrik, intersep kedua sumbu, perpotongan lintasan, lingkaran berpusat sembarang dan bukti cakram, serta ekuivalensi persamaan biasa. Sumber p238 dan p242 diuji secara aljabar; koreksi ditulis eksplisit. Semua soal latihan dan evaluasi merupakan contoh baru; tidak menyalin kumpulan soal sumber.
