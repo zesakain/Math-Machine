@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 15/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 43/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -33,9 +33,9 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 |---|---:|---:|---:|
 | CII01 — Kuadratur, galat dan kesiapan Calculus II | 6 | 6 | 0 |
 | CII02 — Strategi antiturunan dan substitusi lanjutan | 9 | 9 | 0 |
-| CII03 — Integrasi parsial dan reduksi | 9 | 0 | 9 |
-| CII04 — Integral trigonometri, trig substitution dan hiperbolik | 10 | 0 | 10 |
-| CII05 — Rasional, pecahan parsial dan rasionalisasi | 9 | 0 | 9 |
+| CII03 — Integrasi parsial dan reduksi | 9 | 9 | 0 |
+| CII04 — Integral trigonometri, trig substitution dan hiperbolik | 10 | 10 | 0 |
+| CII05 — Rasional, pecahan parsial dan rasionalisasi | 9 | 9 | 0 |
 | CII06 — Integral tak wajar, konvergensi dan integral khusus | 12 | 0 | 12 |
 | CII07 — Aplikasi integral: luas, volume dan permukaan revolusi | 10 | 0 | 10 |
 | CII08 — Kurva parametrik, panjang, kelengkungan dan orbit | 12 | 0 | 12 |
@@ -55,7 +55,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **15** | **230** |
+| **Total** | **245** | **43** | **202** |
 
 ## Rincian unit
 
@@ -90,44 +90,44 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII03.01 | Identitas parts dari product rule/FTC, indefinite dan definite, kelayakan suku batas | pendalaman | R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388; R3 XX hlm.227–234 | Terbuka |
-| CII03.02 | Memilih u/dv sebagai heuristik dan bukan hukum, log/invers/trig/aljabar/exp | pendalaman | R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388 | Terbuka |
-| CII03.03 | Log dan inverse trig tunggal serta komposisi pangkat, interval dan konstanta | pendalaman | R6 Ch6 hlm.138–146; R4 Ch19 hlm.363–388 | Terbuka |
-| CII03.04 | Polynomial × exp/trig, parts berulang, tabel finite dengan remainder sah | pendalaman | R6 Ch6 hlm.140–147; R4 Ch19 hlm.363–388 | Terbuka |
-| CII03.05 | Cyclic exp×sin/cos, konstanta tetap, solusi identitas dan parameter nol/resonance | pendalaman | R6 Ch6 hlm.147–150; R3 XXI hlm.239–242; R4 Ch19 hlm.363–388 | Terbuka |
-| CII03.06 | Rumus reduksi xⁿeˣ, (ln x)ⁿ, higher primitives dan convolution | pendalaman | R4 Ch19 hlm.363–398; R3 XX hlm.227–234 | Terbuka |
-| CII03.07 | Integral fungsi inverse melalui parts/cabang, hubungan primitif dan geometri | pendalaman | R4 Ch19 hlm.363–388; R6 Ch6 hlm.135–150 | Terbuka |
-| CII03.08 | Parts untuk estimasi: Riemann–Lebesgue via C¹ dan approximation step; batas generalisasi | pendalaman | R4 Ch19 hlm.388–398 | Terbuka |
-| CII03.09 | Asesmen parts, reduksi, siklik dan pemilihan teknik | asesmen | R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–398; R3 XX hlm.227–234 | Terbuka |
+| CII03.01 | Identitas parts dari product rule/FTC, indefinite dan definite, kelayakan suku batas | pendalaman | R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388; R3 XX hlm.227–234 | Terbit: [CII03 A](ch03-01a-integration-by-parts.md) |
+| CII03.02 | Memilih u/dv sebagai heuristik dan bukan hukum, log/invers/trig/aljabar/exp | pendalaman | R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388 | Terbit: [CII03 A](ch03-01a-integration-by-parts.md) |
+| CII03.03 | Log dan inverse trig tunggal serta komposisi pangkat, interval dan konstanta | pendalaman | R6 Ch6 hlm.138–146; R4 Ch19 hlm.363–388 | Terbit: [CII03 A](ch03-01a-integration-by-parts.md) |
+| CII03.04 | Polynomial × exp/trig, parts berulang, tabel finite dengan remainder sah | pendalaman | R6 Ch6 hlm.140–147; R4 Ch19 hlm.363–388 | Terbit: [CII03 A](ch03-01a-integration-by-parts.md) |
+| CII03.05 | Cyclic exp×sin/cos, konstanta tetap, solusi identitas dan parameter nol/resonance | pendalaman | R6 Ch6 hlm.147–150; R3 XXI hlm.239–242; R4 Ch19 hlm.363–388 | Terbit: [CII03 B](ch03-01b-reduction-oscillation.md) |
+| CII03.06 | Rumus reduksi xⁿeˣ, (ln x)ⁿ, higher primitives dan convolution | pendalaman | R4 Ch19 hlm.363–398; R3 XX hlm.227–234 | Terbit: [CII03 B](ch03-01b-reduction-oscillation.md) |
+| CII03.07 | Integral fungsi inverse melalui parts/cabang, hubungan primitif dan geometri | pendalaman | R4 Ch19 hlm.363–388; R6 Ch6 hlm.135–150 | Terbit: [CII03 B](ch03-01b-reduction-oscillation.md) |
+| CII03.08 | Parts untuk estimasi: Riemann–Lebesgue via C¹ dan approximation step; batas generalisasi | pendalaman | R4 Ch19 hlm.388–398 | Terbit: [CII03 B](ch03-01b-reduction-oscillation.md) |
+| CII03.09 | Asesmen parts, reduksi, siklik dan pemilihan teknik | asesmen | R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–398; R3 XX hlm.227–234 | Terbit: [CII03 C](ch03-01c-mastery.md) |
 
 ### CII04 — Integral trigonometri, trig substitution dan hiperbolik
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII04.01 | Enam primitive trigonometri dasar, log abs, perioda singular, derivasi | pendalaman | R6 Ch7 hlm.151–172; R3 tabel hlm.276–278 | Terbuka |
-| CII04.02 | Sin/cos pangkat ganjil-genap, pilih faktor, domain pangkat noninteger dan negatif | pendalaman | R6 Ch7 hlm.152–160; R4 Ch19 hlm.363–388 | Terbuka |
-| CII04.03 | Half-angle/product-to-sum, sin mx cos nx dan kasus resonance m=±n | pendalaman | R6 Ch7 hlm.154–160; R3 tabel hlm.276–278 | Terbuka |
-| CII04.04 | Tan/sec parity dan recurrence odd sec/even powers/pure tan; cot/csc tanda dan recurrence | pendalaman | R6 Ch7 hlm.160–164; R4 Ch19 hlm.363–388 | Terbuka |
-| CII04.05 | Substitusi √(a²−bx²) dengan sin, cabang dan inverse triangle | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbuka |
-| CII04.06 | Substitusi √(a²+bx²) dengan tan, skala a/√b, domain dan tanda | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbuka |
-| CII04.07 | Substitusi √(bx²−a²) dengan sec, cabang negatif/positif dan singularitas | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbuka |
-| CII04.08 | Complete square, memilih trig atau substitution sederhana, rational trig t=tan(x/2) dan cabang | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbuka |
-| CII04.09 | Hiperbolik sinh/cosh dan invers log, √(a²+x²)/√(x²−a²), perbandingan metode | pendalaman | R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388 | Terbuka |
-| CII04.10 | Asesmen semua keluarga trig, substitusi, domain dan reduksi | asesmen | R6 Ch7 hlm.151–172; R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388 | Terbuka |
+| CII04.01 | Enam primitive trigonometri dasar, log abs, perioda singular, derivasi | pendalaman | R6 Ch7 hlm.151–172; R3 tabel hlm.276–278 | Terbit: [CII04 A](ch04-01a-trigonometric-integrals.md) |
+| CII04.02 | Sin/cos pangkat ganjil-genap, pilih faktor, domain pangkat noninteger dan negatif | pendalaman | R6 Ch7 hlm.152–160; R4 Ch19 hlm.363–388 | Terbit: [CII04 A](ch04-01a-trigonometric-integrals.md) |
+| CII04.03 | Half-angle/product-to-sum, sin mx cos nx dan kasus resonance m=±n | pendalaman | R6 Ch7 hlm.154–160; R3 tabel hlm.276–278 | Terbit: [CII04 A](ch04-01a-trigonometric-integrals.md) |
+| CII04.04 | Tan/sec parity dan recurrence odd sec/even powers/pure tan; cot/csc tanda dan recurrence | pendalaman | R6 Ch7 hlm.160–164; R4 Ch19 hlm.363–388 | Terbit: [CII04 A](ch04-01a-trigonometric-integrals.md) |
+| CII04.05 | Substitusi √(a²−bx²) dengan sin, cabang dan inverse triangle | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbit: [CII04 B](ch04-01b-trig-hyperbolic-substitution.md) |
+| CII04.06 | Substitusi √(a²+bx²) dengan tan, skala a/√b, domain dan tanda | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbit: [CII04 B](ch04-01b-trig-hyperbolic-substitution.md) |
+| CII04.07 | Substitusi √(bx²−a²) dengan sec, cabang negatif/positif dan singularitas | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbit: [CII04 B](ch04-01b-trig-hyperbolic-substitution.md) |
+| CII04.08 | Complete square, memilih trig atau substitution sederhana, rational trig t=tan(x/2) dan cabang | pendalaman | R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388 | Terbit: [CII04 B](ch04-01b-trig-hyperbolic-substitution.md) |
+| CII04.09 | Hiperbolik sinh/cosh dan invers log, √(a²+x²)/√(x²−a²), perbandingan metode | pendalaman | R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388 | Terbit: [CII04 B](ch04-01b-trig-hyperbolic-substitution.md) |
+| CII04.10 | Asesmen semua keluarga trig, substitusi, domain dan reduksi | asesmen | R6 Ch7 hlm.151–172; R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388 | Terbit: [CII04 C](ch04-01c-mastery.md) |
 
 ### CII05 — Rasional, pecahan parsial dan rasionalisasi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII05.01 | Proper rational, polynomial long division, aljabar dekomposisi PC sebagai prasyarat | pendalaman | R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388 | Terbuka |
-| CII05.02 | Bukti bentuk dekomposisi faktor koprima real, unik dan degree numerator, klarifikasi irreducible | pendalaman | R6 Ch8 hlm.173–184; R4 Ch19 hlm.363–388 | Terbuka |
-| CII05.03 | Linear factor berbeda, root plugging pada identitas cleared denominators, coefficient system | pendalaman | R6 Ch8 hlm.177–186; R3 XIII,XX hlm.139–149,227–234 | Terbuka |
-| CII05.04 | Linear factor repeated, log dan inverse powers, domain per komponen | pendalaman | R6 Ch8 hlm.177–186; R4 Ch19 hlm.363–388 | Terbuka |
-| CII05.05 | Irreducible quadratic, derivative splitting, complete square, arctan dengan kondisi discriminant | pendalaman | R6 Ch8 hlm.179–186; R4 Ch19 hlm.363–388 | Terbuka |
-| CII05.06 | Repeated quadratic Qᵏ dan recurrence arctan/trig, mixed factors | pendalaman | R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388 | Terbuka |
-| CII05.07 | Improper rational expression (degree) dan quotient polynomial, gabung teknik | pendalaman | R6 Ch8 hlm.187–194; R3 XX hlm.227–234 | Terbuka |
-| CII05.08 | Rasionalisasi nested radical/exponential, rational trig universal branch dan contoh non-elementer | pendalaman | R4 Ch19 hlm.363–388; R3 XX hlm.227–234 | Terbuka |
-| CII05.09 | Asesmen dekomposisi integrasi, domain, verifikasi dan metode gabungan | asesmen | R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388; R3 XX hlm.227–234 | Terbuka |
+| CII05.01 | Proper rational, polynomial long division, aljabar dekomposisi PC sebagai prasyarat | pendalaman | R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388 | Terbit: [CII05 A](ch05-01a-rational-linear-factors.md) |
+| CII05.02 | Bukti bentuk dekomposisi faktor koprima real, unik dan degree numerator, klarifikasi irreducible | pendalaman | R6 Ch8 hlm.173–184; R4 Ch19 hlm.363–388 | Terbit: [CII05 A](ch05-01a-rational-linear-factors.md) |
+| CII05.03 | Linear factor berbeda, root plugging pada identitas cleared denominators, coefficient system | pendalaman | R6 Ch8 hlm.177–186; R3 XIII,XX hlm.139–149,227–234 | Terbit: [CII05 A](ch05-01a-rational-linear-factors.md) |
+| CII05.04 | Linear factor repeated, log dan inverse powers, domain per komponen | pendalaman | R6 Ch8 hlm.177–186; R4 Ch19 hlm.363–388 | Terbit: [CII05 A](ch05-01a-rational-linear-factors.md) |
+| CII05.05 | Irreducible quadratic, derivative splitting, complete square, arctan dengan kondisi discriminant | pendalaman | R6 Ch8 hlm.179–186; R4 Ch19 hlm.363–388 | Terbit: [CII05 B](ch05-01b-rational-quadratic-factors.md) |
+| CII05.06 | Repeated quadratic Qᵏ dan recurrence arctan/trig, mixed factors | pendalaman | R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388 | Terbit: [CII05 B](ch05-01b-rational-quadratic-factors.md) |
+| CII05.07 | Improper rational expression (degree) dan quotient polynomial, gabung teknik | pendalaman | R6 Ch8 hlm.187–194; R3 XX hlm.227–234 | Terbit: [CII05 B](ch05-01b-rational-quadratic-factors.md) |
+| CII05.08 | Rasionalisasi nested radical/exponential, rational trig universal branch dan contoh non-elementer | pendalaman | R4 Ch19 hlm.363–388; R3 XX hlm.227–234 | Terbit: [CII05 B](ch05-01b-rational-quadratic-factors.md) |
+| CII05.09 | Asesmen dekomposisi integrasi, domain, verifikasi dan metode gabungan | asesmen | R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388; R3 XX hlm.227–234 | Terbit: [CII05 C](ch05-01c-mastery.md) |
 
 ### CII06 — Integral tak wajar, konvergensi dan integral khusus
 

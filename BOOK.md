@@ -154438,6 +154438,4982 @@ Target minimal 77 dari 96 poin serta 17 dari 24 pada tiap kelompok. Sebelum lulu
 
 Kredit R6 Zegarelli, *Calculus II For Dummies*, 2008, Bab 4–5 hlm.105–134; R4 Spivak, *Calculus*, edisi keempat Ch19 hlm.363–388; R3 Thompson–Gardner, *Calculus Made Easy*, XX hlm.227–234. Semua soal dan pembahasan adalah orisinal, termasuk domain absolut dan cabang inverse trig, substitusi bertingkat, missing factors dan contoh integral improper. Pendalaman integral tak wajar dan hiperbolik sistematis tetap pada bab yang sesuai.
 
+### 3.1 A. Integrasi parsial — membalik aturan hasil kali
+
+Pernahkah kita mencoba mencari antiturunan dari $x e^x$? Kita mengenal antiturunan $x$ dan $e^x$ secara terpisah. Tetapi mengalikan kedua antiturunan tidak mengembalikan fungsi semula.
+
+Metode dalam bab ini mengubah integral suatu hasil kali menjadi integral hasil kali lain. Kita akan belajar kapan perubahan itu menguntungkan, bagaimana menjaga domain, serta bagaimana mengulangi proses secara sistematis.
+
+**Prasyarat:** aturan hasil kali, aturan rantai, FTC, integral dasar, substitusi, turunan logaritma dan fungsi trigonometri invers.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 6, hlm. 135–150 (aturan hasil kali, pilihan faktor, metode tabel DI). R4, Michael Spivak, *Calculus*, Bab 19, hlm. 363–388, khususnya hlm. 366–368 dan soal 3, 8–10, 14–16, 18–19 pada hlm. 382–388. R3, Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, Bab XX hlm. 227–234, khususnya 227–230 dan latihan XIX. Contoh, pembuktian tambahan, dan soal di bawah adalah susunan asli. Kasus integral berulang secara siklis serta rumus reduksi umum diteruskan pada bagian berikutnya; substitusi trigonometris, pecahan parsial, dan integral tak wajar mempunyai bab masing-masing.
+
+#### CII03.01 — Identitas parsial dan pembuktiannya
+
+##### Arti istilah
+
+Integrasi parsial, bahasa Inggris *integration by parts*, berarti melakukan integrasi dengan memisahkan peran dua faktor. Kata *part* berakar dari bahasa Latin *pars*, bagian. Dalam konteks ini "parsial" tidak berarti turunan parsial suatu fungsi multivariabel. Kita masih bekerja dengan satu variabel.
+
+Epistemologinya sederhana: metode ini bukan rumus yang ditemukan dari pola angka, melainkan akibat pasti dari aturan turunan yang sudah kita buktikan.
+
+Ambil $u,v$ yang dapat diturunkan pada suatu selang. Aturan hasil kali menyatakan
+
+```math
+(uv)'=u'v+uv'.
+```
+
+Pindahkan satu suku ke ruas kiri:
+
+```math
+uv'=(uv)'-u'v.
+```
+
+Jika $u',v'$ kontinu, kedua hasil kali dapat diintegralkan pada subselang tertutup $[a,b]$. FTC menghasilkan
+
+```math
+\int_a^b u(x)v'(x)\,dx
+=[u(x)v(x)]_a^b-\int_a^b u'(x)v(x)\,dx.
+```
+
+Notasi kurung siku berarti selisih nilai ujung, $[uv]_a^b=u(b)v(b)-u(a)v(a)$.
+
+Bentuk antiturunan:
+
+```math
+\int u\,dv=uv-\int v\,du.
+```
+
+Di sini $du=u'(x)dx$ dan $dv=v'(x)dx$. Notasi diferensial meringkas fungsi yang diturunkan dan diintegralkan, bukan membenarkan pembatalan simbol secara bebas.
+
+##### Makna konstanta
+
+Pilih satu antiturunan dari $u'v$ pada selang terhubung, sebut $H$. Maka $uv-H$ merupakan antiturunan dari $uv'$, sehingga seluruh jawabannya $uv-H+C$.
+
+Jika kita mengganti antiturunan $v$ oleh $v+c$ dengan konstanta $c$, tambahan ruas kanan ialah $cu-\int c\,du$, yaitu hanya suatu konstanta. Karena itu kita bebas memilih $v$ yang sederhana. Untuk integral tentu, tambahan tersebut tepat saling meniadakan.
+
+Tidak benar bahwa kita dapat mengambil konstanta baru pada setiap titik dari selang terhubung. Tetapi pada domain tak terhubung, konstanta boleh berbeda pada setiap komponen. Misalnya $1/x$ mempunyai antiturunan $\ln|x|+C_+$ pada $x\gt 0$ dan $\ln|x|+C_-$ pada $x\lt 0$. Kedua konstanta tidak wajib sama.
+
+##### Contoh pertama
+
+Carilah $\int (2x+1)e^x\,dx$. Pilih
+
+```math
+u=2x+1,\quad dv=e^x\,dx,\quad
+du=2\,dx,\quad v=e^x.
+```
+
+Turunan faktor pertama telah menjadi konstanta; faktor eksponensial mudah diintegralkan.
+
+```math
+\int (2x+1)e^x\,dx
+=(2x+1)e^x-2e^x+C
+=(2x-1)e^x+C.
+```
+
+Pemeriksaan: turunkan $(2x-1)e^x$ dengan aturan hasil kali. Hasil $2e^x+(2x-1)e^x=(2x+1)e^x$.
+
+##### Contoh integral tentu
+
+Carilah $\int_0^{\pi/2}(x+1)\cos x\,dx$.
+
+```math
+u=x+1,\quad dv=\cos x\,dx,\quad
+du=dx,\quad v=\sin x.
+```
+
+```math
+\int_0^{\pi/2}(x+1)\cos x\,dx
+=[(x+1)\sin x]_0^{\pi/2}
+-\int_0^{\pi/2}\sin x\,dx.
+```
+
+Suku batas ialah $\pi/2+1$; integral sisa satu. Jadi hasil $\pi/2$. Kedua suku batas harus dievaluasi pada **dua** ujung. Kita tidak menulis $+C$ pada integral tentu.
+
+##### Batas keberlakuan
+
+Hipotesis kontinu bagi turunan cukup untuk pembuktian FTC yang sederhana. Ada versi lebih umum dengan keteraturan lain, tetapi bab ini tidak memerlukannya.
+
+Jika salah satu faktor tidak terdefinisi di ujung, jangan langsung menggunakan rumus tentu. Kerjakan dahulu pada selang yang aman, lalu gunakan limit jika integral tak wajar benar-benar konvergen. Begitu juga jika fungsi memiliki diskontinuitas internal; pecah selang atau periksa apakah integral yang dimaksud benar-benar ada.
+
+#### CII03.02 — Memilih faktor: strategi, bukan hukum
+
+Kita hendak mencari $u$ yang turunannya menyederhanakan masalah, dan $dv$ yang antiturunannya dapat ditemukan. Dua syarat ini berjalan bersamaan.
+
+Strategi yang sering disebut LIATE mengurutkan logaritma, trigonometrik invers, aljabar, trigonometrik, eksponensial. R6 memakai variasi LIAT. Ini mnemonic, yaitu alat bantu ingatan, bukan teorema yang menjamin pilihan terbaik.
+
+Langkah keputusan:
+
+1. Cek domain fungsi terlebih dahulu.
+2. Coba sederhanakan secara aljabar.
+3. Cek pola aturan rantai: adakah substitusi langsung yang lebih singkat?
+4. Pilih faktor untuk diturunkan, dan pastikan faktor lain memiliki antiturunan yang diketahui.
+5. Periksa integral sisa. Jika lebih sulit, ganti pilihan atau ubah metode.
+6. Turunkan hasil akhir sebagai verifikasi.
+
+##### Dua pilihan, satu berhasil lebih langsung
+
+Pada $\int x e^{2x}\,dx$, pilih $u=x$ dan $dv=e^{2x}dx$. Sisa menjadi setengah integral eksponensial.
+
+```math
+\int x e^{2x}\,dx
+=\frac{x e^{2x}}2-\frac{e^{2x}}4+C.
+```
+
+Memilih $u=e^{2x}$ dan $dv=x\,dx$ juga sah, tetapi menghasilkan
+
+```math
+\int x e^{2x}\,dx
+=\frac{x^2e^{2x}}2-\int x^2e^{2x}\,dx.
+```
+
+Pangkat polinom malah meningkat. Identitas benar; strategi tidak efisien.
+
+Pada $\int (\ln x)/x\,dx$, untuk $x\gt 0$, substitusi $t=\ln x$ memberi $t^2/2+C$ langsung. Parsial juga berhasil karena $u=\ln x$ dan $v=\ln x$, tetapi integral semula muncul lagi. Metode yang menghasilkan satu langkah lebih masuk akal bila tidak ada tujuan khusus.
+
+##### Pilih substitusi lebih dulu bila tepat
+
+Untuk $\int 2x\sin(x^2+3)\,dx$, faktor $2x$ adalah turunan argumen sinus. Substitusi $t=x^2+3$ memberi $-\cos(x^2+3)+C$. Tidak diperlukan parsial.
+
+Untuk $\int \ln x/\sqrt{x}\,dx$, $x\gt 0$, parsial bekerja baik: $u=\ln x$ dan $dv=x^{-1/2}dx$. Maka $v=2\sqrt{x}$ dan sisa sebanding dengan $1/\sqrt{x}$.
+
+```math
+\int \frac{\ln x}{\sqrt{x}}\,dx
+=2\sqrt{x}\ln x-4\sqrt{x}+C.
+```
+
+##### Tidak semua hasil kali menjadi sederhana
+
+Pertimbangkan $\int e^{-x^2}\,dx$. Memisahkan $u=e^{-x^2}$ dan $dv=dx$ membuat sisa $\int 2x^2e^{-x^2}\,dx$. Ini identitas sah, tetapi bukan solusi elementer.
+
+Ada pula kasus ketika kita dapat memilih $u=x$ dan $dv=x e^{-x^2}\,dx$ untuk $\int x^2e^{-x^2}\,dx$, sehingga menurunkan pangkat dan menyisakan integral Gaussian.
+
+```math
+\int x^2e^{-x^2}\,dx
+=-\frac{x e^{-x^2}}2+\frac12\int e^{-x^2}\,dx.
+```
+
+Kita telah membuat kemajuan: integral sulit direduksi menjadi integral dasar lain. Namun jangan mengklaim mempunyai antiturunan elementer ketika hanya mempunyai bentuk hubungan. Kajian yang membuktikan ketidak-elementeran memerlukan teori di luar metode ini.
+
+#### CII03.03 — Logaritma, invers trigonometri, dan domain
+
+##### Faktor tersembunyi satu
+
+Fungsi tunggal dapat ditulis sebagai hasil kali dengan satu. Misalnya $\ln x=(\ln x)\cdot1$ untuk $x\gt 0$.
+
+Dengan $u=\ln x$ dan $dv=dx$, kita memperoleh
+
+```math
+\int\ln x\,dx=x\ln x-x+C.
+```
+
+Pada $x\ne0$, bentuk yang relevan ialah
+
+```math
+\int\ln|x|\,dx=x\ln|x|-x+C.
+```
+
+Fungsi $\ln(x^2)$ didefinisikan untuk $x\ne0$, berbeda dari $2\ln x$ yang hanya terdefinisi untuk $x\gt 0$. Identitas global pada domainnya ialah $\ln(x^2)=2\ln|x|$.
+
+##### Pangkat dan logaritma
+
+Untuk $x\gt 0$ dan real $p\ne-1$, pilih $u=\ln x$ serta $dv=x^pdx$:
+
+```math
+\int x^p\ln x\,dx
+=\frac{x^{p+1}}{p+1}\ln x
+-\frac{x^{p+1}}{(p+1)^2}+C.
+```
+
+Jika $p=-1$, penyebut menjadi nol. Jangan memakai rumus itu. Gunakan substitusi $t=\ln x$:
+
+```math
+\int\frac{\ln x}{x}\,dx=\frac12(\ln x)^2+C.
+```
+
+Pada komponen domain yang sesuai, versi dengan $\ln|x|/x$ juga memiliki antiturunan $\tfrac12(\ln|x|)^2$.
+
+Untuk pangkat logaritma, pilih $u=(\ln x)^2$ dan $dv=dx$. Karena $du=2\ln x\,dx/x$, sisa menjadi $2\int\ln x\,dx$.
+
+```math
+\int (\ln x)^2\,dx
+=x\big[(\ln x)^2-2\ln x+2\big]+C.
+```
+
+Jika $\ln\ln x$ muncul, ingat domain $x\gt 1$. Sebagai contoh, $u=\ln\ln x$ dan $dv=dx/x$ dapat dipilih, tetapi substitusi $t=\ln x$ lebih mudah. Hasilnya $(\ln x)\ln(\ln x)-\ln x+C$.
+
+Sebaliknya, untuk $u=\ln\ln x$ dan $dv=dx$, kita memperoleh hubungan
+
+```math
+\int\ln\ln x\,dx
+=x\ln\ln x-\int\frac{dx}{\ln x}.
+```
+
+Tidak ada alasan membuang integral sisa. R4 hlm. 388 soal 18 secara khusus menyoroti bahwa bentuk hubungan seperti ini bukan perhitungan antiturunan elementer.
+
+##### Komposisi logaritma
+
+Hitung $\int\ln(1+4x^2)\,dx$ untuk seluruh real. Parsial memberi
+
+```math
+x\ln(1+4x^2)-\int\frac{8x^2}{1+4x^2}\,dx.
+```
+
+Sederhanakan pecahan sebelum integrasi:
+
+```math
+\frac{8x^2}{1+4x^2}=2-\frac2{1+4x^2}.
+```
+
+Karena antiturunan $2/(1+4x^2)$ adalah $\arctan(2x)$,
+
+```math
+\int\ln(1+4x^2)\,dx
+=x\ln(1+4x^2)-2x+\arctan(2x)+C.
+```
+
+Domain seluruh real, sebab $1+4x^2\gt 0$.
+
+##### Invers trigonometri
+
+"Invers" berakar dari Latin *invertere*, membalik. Fungsi invers berasal dari pembatasan domain fungsi asal agar bijektif. Notasi $\sin^{-1}x$ dalam konteks ini berarti $\arcsin x$, bukan $1/\sin x$.
+
+Untuk $-1\lt x\lt 1$,
+
+```math
+(\arcsin x)'=\frac1{\sqrt{1-x^2}},
+\qquad
+(\arccos x)'=-\frac1{\sqrt{1-x^2}}.
+```
+
+Keduanya memakai akar positif. Dengan $dv=dx$, satu langkah parsial memberi
+
+```math
+\int\arcsin x\,dx=x\arcsin x+\sqrt{1-x^2}+C,
+```
+
+```math
+\int\arccos x\,dx=x\arccos x-\sqrt{1-x^2}+C.
+```
+
+Fungsi asal kontinu di ujung $\pm1$, walau turunannya tidak terbatas di sana. Identitas antiturunan dibuktikan di interior. Untuk integral tentu yang mencakup ujung, nilai antiturunan dapat diperoleh melalui FTC pada selang interior diikuti kontinuitas; tidak diperlukan pembagian oleh nol.
+
+Untuk principal arctan pada seluruh real, turunan $1/(1+x^2)$. Maka
+
+```math
+\int\arctan x\,dx=x\arctan x-\frac12\ln(1+x^2)+C.
+```
+
+Untuk arccot dengan pilihan rentang $(0,\pi)$, berlaku $\operatorname{arccot}x=\pi/2-\arctan x$. Jadi
+
+```math
+\int\operatorname{arccot}x\,dx
+=x\operatorname{arccot}x+\frac12\ln(1+x^2)+C.
+```
+
+Konvensi cabang penting; jangan menyamakan semua definisi arccot lintas buku tanpa memeriksa rentangnya.
+
+Arcsec, dengan konvensi rentang $[0,\pi]\setminus\{\pi/2\}$, memiliki turunan $1/(|x|\sqrt{x^2-1})$ untuk $|x|\gt 1$. Parsial memberi
+
+```math
+\int\operatorname{arcsec}x\,dx
+=x\operatorname{arcsec}x-\int\frac{\operatorname{sgn}x}{\sqrt{x^2-1}}\,dx.
+```
+
+Pada setiap komponen $|x|\gt 1$, integral sisa ialah $\ln(|x|+\sqrt{x^2-1})$. Dengan demikian antiturunan lengkap adalah $x\operatorname{arcsec}x-\ln(|x|+\sqrt{x^2-1})+C$, dengan konstanta bebas per komponen. R6 hanya menonjolkan empat invers dasar pada tabel DI; arcsec tidak dilarang oleh identitas parsial.
+
+##### Pangkat aljabar kali invers
+
+Untuk $\int x\arctan(x/2)\,dx$, pilih $u=\arctan(x/2)$ dan $dv=x\,dx$. Karena $du=2dx/(4+x^2)$,
+
+```math
+\int x\arctan(x/2)\,dx
+=\frac{x^2}2\arctan(x/2)-\int\frac{x^2}{4+x^2}\,dx.
+```
+
+Pisahkan $x^2/(4+x^2)=1-4/(4+x^2)$.
+
+```math
+\int x\arctan(x/2)\,dx
+=\left(\frac{x^2}2+2\right)\arctan(x/2)-x+C.
+```
+
+Sebagai latihan strategi gabungan, $\int\arcsin\sqrt{x}\,dx$ pada $0\lt x\lt 1$ dapat dikerjakan dengan $t=\sqrt{x}$ terlebih dahulu. Parsial pada $\int2t\arcsin t\,dt$ menyisakan integral aljabar yang lebih sederhana. Trigonometri substitusi juga dapat membantu, tetapi lakukan dengan domain yang benar.
+
+##### Antiturunan fungsi invers secara umum
+
+R4 hlm. 388 soal 16 meminta generalisasi trik ini. Misalkan $f$ bijektif dari selang $J$ ke $K$, $f,f^{-1}$ terdiferensialkan dengan turunan kontinu pada interior, dan $F'=f$.
+
+Terapkan parsial dengan $u=f^{-1}(y)$ dan $dv=dy$. Suku sisa dievaluasi dengan substitusi $x=f^{-1}(y)$:
+
+```math
+\int f^{-1}(y)\,dy
+=y f^{-1}(y)-F(f^{-1}(y))+C.
+```
+
+Cara memeriksa langsung: turunan ruas kanan adalah $f^{-1}(y)+y(f^{-1})'(y)-f(f^{-1}(y))(f^{-1})'(y)$, sehingga dua suku terakhir saling meniadakan. Ini menunjukkan asal formula dari geometri luas invers dan aturan rantai, bukan hafalan. Hipotesis yang lebih lemah mungkin cukup, tetapi tidak perlu diasumsikan di sini.
+
+#### CII03.04 — Parsial berulang: tabel dengan sisa yang jelas
+
+##### Dari polinom menuju nol
+
+Untuk polinom $P$ berderajat $m$, setiap turunan menurunkan derajat sampai mencapai nol: $P^{(m+1)}=0$. Ini memberi proses hingga.
+
+Misalkan $G_0=g$ dan $G_1'=g$, $G_{j+1}'=G_j$. Semua antiturunan dipilih dengan konstanta sederhana nol jika tersedia. Terapkan parsial pertama:
+
+```math
+\int P G_0\,dx=P G_1-\int P'G_1\,dx.
+```
+
+Terapkan lagi pada integral terakhir. Setelah dua langkah:
+
+```math
+\int P G_0\,dx=P G_1-P'G_2+\int P''G_2\,dx.
+```
+
+Dengan induksi, setelah $k$ langkah, untuk fungsi yang cukup mulus,
+
+```math
+\int P g\,dx
+=\sum_{j=0}^{k-1}(-1)^jP^{(j)}G_{j+1}
++(-1)^k\int P^{(k)}G_k\,dx.
+```
+
+Jika $k=m+1$, integral sisa antiturunan nol, sehingga seluruh kebebasan konstanta menjadi $+C$.
+
+DI adalah singkatan dari diferensiasi dan integrasi. Tabel hanya membantu melacak formula ini. D berisi $P,P',P'',\ldots$, I berisi $g,G_1,G_2,\ldots$. Kalikan D baris $j$ dengan I baris berikutnya, tanda bergantian $+,-,+,\ldots$. Jika tabel dihentikan sebelum turunan nol, jangan buang integral sisa.
+
+##### Contoh eksponensial
+
+Hitung $\int(2x^2-x)e^{-2x}\,dx$.
+
+| Tanda | D | I (antiturunan dari baris sebelumnya) |
+|---|---|---|
+| awal | — | $e^{-2x}$ |
+| $+$ | $2x^2-x$ | $-e^{-2x}/2$ |
+| $-$ | $4x-1$ | $e^{-2x}/4$ |
+| $+$ | $4$ | $-e^{-2x}/8$ |
+
+Turunan berikutnya nol. Kalikan tiap baris dengan tanda.
+
+```math
+\int(2x^2-x)e^{-2x}\,dx
+=-e^{-2x}\left(x^2+\frac x2+\frac14\right)+C.
+```
+
+Cek dengan aturan hasil kali: turunan ruas kanan adalah $e^{-2x}[2(x^2+x/2+1/4)-(2x+1/2)]$, sama dengan integran.
+
+Untuk $\int P(x)e^{ax}dx$ dengan $a\ne0$, antiturunan ke-$j+1$ adalah $e^{ax}/a^{j+1}$ (jika konstanta nol). Maka
+
+```math
+\int P(x)e^{ax}\,dx
+=e^{ax}\sum_{j=0}^{m}\frac{(-1)^jP^{(j)}(x)}{a^{j+1}}+C.
+```
+
+Jika $a=0$, integran menjadi $P(x)$; formula yang membagi $a$ tidak sah dan tidak diperlukan.
+
+##### Contoh trigonometri
+
+Hitung $\int x^2\cos(3x)\,dx$. Gunakan tiga antiturunan berturut-turut dari cosinus:
+
+```math
+G_1=\frac{\sin(3x)}3,\qquad
+G_2=-\frac{\cos(3x)}9,\qquad
+G_3=-\frac{\sin(3x)}{27}.
+```
+
+Maka
+
+```math
+\int x^2\cos(3x)\,dx
+=\frac{x^2\sin(3x)}3+\frac{2x\cos(3x)}9
+-\frac{2\sin(3x)}{27}+C.
+```
+
+Jika $b=0$ pada faktor $\sin(bx)$ atau $\cos(bx)$, integran masing-masing nol atau $P(x)$, dan pembagian dengan $b$ tidak sah.
+
+##### Batas tentu pada proses berulang
+
+Jika $P=x^2$ dan $g=e^x$, hasil antiturunan adalah $e^x(x^2-2x+2)$. Untuk selang $[0,1]$,
+
+```math
+\int_0^1 x^2e^x\,dx=e-2.
+```
+
+Bisa juga mengevaluasi suku batas pada setiap langkah, tetapi menggunakan satu antiturunan final mengurangi peluang kehilangan tanda.
+
+##### Tanda bahwa metode harus berhenti atau berubah
+
+Untuk $P=\ln x$, turunan tidak pernah menjadi polinom nol. Tabel mungkin tetap menguntungkan jika integral sisa cukup mudah (contoh $\int x^p\ln x\,dx$). Namun tidak ada jaminan proses berhenti hanya karena kita terus mengisi tabel.
+
+Untuk $\int e^{ax}\cos bx\,dx$, dua kali parsial menghasilkan kembali integral yang sama. Ini bukan kegagalan: kita dapat menyelesaikan persamaan linear terhadap integral tersebut. Bagian berikutnya membuktikan metode siklis dengan pengelolaan konstanta yang tepat, kemudian memperkenalkan lebih banyak rumus reduksi.
+
+**Catatan koreksi R6 hlm. 141–150:** tabel DI mengorganisasi identitas, bukan menggantinya. Instruksi "selalu pilih faktor log/invers trig" perlu dibaca sebagai heuristik; turunan $\cos x$ harus $-\sin x$, dan antiturunan $\cos x$ adalah $\sin x$ (contoh tabel hlm. 139 perlu diperiksa). Seluruh hasil harus lolos pemeriksaan turunan.
+
+#### Latihan bertahap
+
+Gunakan konstanta integrasi pada antiturunan, bukan integral tentu. Untuk semua soal, nyatakan domain yang tidak otomatis terlihat dari integran.
+
+##### A. Identitas dan batas (1–12)
+
+1. Dari aturan hasil kali, turunkan identitas parsial untuk integral tentu.
+2. Jelaskan arti $[uv]_a^b$.
+3. Hitung $\int (3x-2)e^x\,dx$ dengan parsial.
+4. Hitung $\int(x+2)\sin x\,dx$.
+5. Hitung $\int_0^1(2x+3)e^x\,dx$.
+6. Hitung $\int_0^{\pi/2}(2x+1)\sin x\,dx$.
+7. Ambil $u=v=x^2$ dan hitung $\int_1^2u\,dv$ dengan identitas. Mengapa integral yang sama muncul?
+8. Jika $U'=u'$ dan $U=u+c$, jelaskan bagaimana pergantian $u$ dengan $U$ mengubah integran $\int u\,dv$ (bukan pergantian antiturunan $v$).
+9. Buktikan bahwa mengganti $v$ dengan $v+c$ tidak mengubah hasil integral tentu.
+10. Diberi $f\in C^1[0,2]$, $f(0)=1,f(2)=5$, $\int_0^2f(x)dx=4$. Hitung $\int_0^2xf'(x)dx$.
+11. Diberi $f\in C^2[0,\pi]$, $f(0)=3,f(\pi)=2$. Hitung $\int_0^\pi(f''(x)+f(x))\sin x\,dx$ dengan dua kali parsial.
+12. Mengapa tidak boleh langsung menerapkan formula tentu untuk $\int_{-1}^1\ln|x|\,dx$ tanpa pemeriksaan di nol?
+
+##### B. Memilih cara (13–24)
+
+13. Hitung $\int x e^{4x}\,dx$ dengan memilih faktor yang derajatnya turun.
+14. Lakukan pilihan terbalik untuk soal 13. Tunjukkan integral sisa.
+15. Hitung $\int 6x\cos(3x^2+1)\,dx$ dengan metode paling singkat.
+16. Hitung $\int x^3\sin(x^4)\,dx$.
+17. Hitung $\int\ln x/x\,dx$ dengan substitusi.
+18. Hitung $\int\ln x/x\,dx$ dengan parsial; jelaskan konstanta secara benar.
+19. Hitung $\int x^{1/3}\ln x\,dx$ untuk $x\gt 0$.
+20. Hitung $\int\sin x\cos x\,dx$ dan sebutkan mengapa parsial tidak diperlukan.
+21. Ubah $\int (x^2+1)\ln x\,dx$ menjadi dua integral yang mudah; hitung.
+22. Tuliskan hubungan antara $\int x^2e^{-3x^2}dx$ dan $\int e^{-3x^2}dx$.
+23. Untuk $\int x^2 e^{x^3}dx$, mengapa pilihan D polinom dalam tabel bukan langkah paling baik?
+24. Apakah selalu memilih logaritma sebagai $u$ membuat integral sisa elementer? Beri contoh hubungan yang belum menyelesaikan integral.
+
+##### C. Logaritma dan fungsi invers (25–38)
+
+25. Hitung $\int\ln(3x)\,dx$.
+26. Hitung $\int \ln(x^2)\,dx$ pada domain realnya.
+27. Hitung $\int x^{-2}\ln x\,dx$ pada $x\gt 0$.
+28. Hitung $\int (\ln x)^3 dx$ pada $x\gt 0$ dengan parsial beberapa kali.
+29. Hitung $\int \ln(\ln x)/x\,dx$ dan tentukan domain.
+30. Hitung $\int \ln(9+x^2)\,dx$.
+31. Hitung $\int\arcsin(2x)\,dx$ di interior domain.
+32. Hitung $\int\arccos(x/3)\,dx$ di interior domain.
+33. Hitung $\int\arctan(4x)\,dx$.
+34. Dengan arccot berentang $(0,\pi)$, hitung $\int\operatorname{arccot}(2x)\,dx$.
+35. Hitung $\int x\arcsin x\,dx$ untuk $-1\lt x\lt 1$.
+36. Hitung $\int x^2\arctan x\,dx$.
+37. Gunakan formula fungsi invers pada $f(t)=t^3$ untuk menemukan $\int\sqrt[3]y\,dy$ di $y\gt 0$ dan $y\lt 0$.
+38. Hitung $\int\arcsin\sqrt{x}\,dx$ untuk $0\lt x\lt 1$ dengan substitusi atau parsial; jelaskan akar positif.
+
+##### D. Tabel dan iterasi (39–50)
+
+39. Hitung $\int x^2 e^{3x}\,dx$.
+40. Hitung $\int (x^3+1)e^{-x}\,dx$.
+41. Hitung $\int x^3 e^{2x}\,dx$.
+42. Hitung $\int x^2\sin(2x)\,dx$.
+43. Hitung $\int x^3\cos x\,dx$.
+44. Hitung $\int (x^2-2x)\sin x\,dx$.
+45. Hitung $\int_0^1 x^3e^x\,dx$.
+46. Hitung $\int_0^\pi x^2\cos x\,dx$.
+47. Hitung $\int_0^{\pi/2}x\sin(2x)\,dx$.
+48. Untuk $P=x^4$, $g=e^x$, tuliskan formula setelah dua langkah parsial. Jangan selesaikan integral sisa.
+49. Buktikan dengan induksi formula umum parsial berulang setelah $k$ langkah.
+50. Tentukan $\int x^3 e^{ax}\,dx$ untuk $a=0$ dan $a\ne0$; jangan menyamakan kedua kasus.
+
+#### Solusi latihan
+
+1. Integralkan $uv'=(uv)'-u'v$ pada $[a,b]$; FTC memberi $[uv]_a^b-\int_a^b u'v$.
+2. Nilai batas atas dikurangi bawah, $u(b)v(b)-u(a)v(a)$.
+3. Pilih $u=3x-2,v=e^x$. Hasil $(3x-5)e^x+C$.
+4. $u=x+2,v=-\cos x$. Hasil $-(x+2)\cos x+\sin x+C$.
+5. Antiturunan $(2x+1)e^x$. Nilai batas $3e-1$.
+6. Suku batas $[-(2x+1)\cos x]_0^{\pi/2}=1$; sisa $2\int_0^{\pi/2}\cos x\,dx=2$. Hasil $3$.
+7. Karena $u=v$, $\int u\,dv=[u^2]_1^2-\int u\,dv$. Maka dua kali integral = $16-1=15$, hasil $15/2$. Integran $2x^3$ juga membenarkannya.
+8. Integran bertambah $c\,dv$; antiturunan bertambah $cv+C_1$ dan integral tentu bertambah $c[v]_a^b$. Ini berbeda dari memilih konstanta dalam $v$ untuk $dv$ yang tetap.
+9. Suku tambahan $[cu]_a^b-\int_a^b cu'\,dx=c[u]_a^b-c[u]_a^b=0$.
+10. $[xf(x)]_0^2-\int_0^2f=10-4=6$.
+11. Pertama $\int f''\sin=[f'\sin]-\int f'\cos$. Suku batas pertama nol. Kedua $\int f'\cos=[f\cos]+\int f\sin$. Karena itu $\int(f''+f)\sin=-[f\cos]_0^\pi=f(\pi)+f(0)=5$.
+12. $\ln|x|$ tidak didefinisikan di nol, sehingga tidak memenuhi hipotesis integral biasa pada selang. Pecah menjadi dua integral tak wajar dan periksa limit. Bab selanjutnya membahas prosedur formal.
+13. $v=e^{4x}/4$, sehingga hasil $e^{4x}(x/4-1/16)+C$.
+14. $u=e^{4x},v=x^2/2$. Hasil hubungan $\int xe^{4x}dx=x^2e^{4x}/2-2\int x^2e^{4x}dx$. Pangkat naik.
+15. Substitusi $t=3x^2+1$, $dt=6x dx$. Hasil $\sin(3x^2+1)+C$.
+16. $t=x^4$, $dt=4x^3dx$. Hasil $-\cos(x^4)/4+C$.
+17. $t=\ln x$, $dt=dx/x$. Hasil $(\ln x)^2/2+C$ pada $x\gt 0$.
+18. Untuk satu titik pangkal $a\gt 0$, $I(x)=\int_a^x(\ln t)/t\,dt$. Parsial dengan $u=v=\ln t$ memberi $I=[(\ln t)^2]_a^x-I$. Maka $I=((\ln x)^2-(\ln a)^2)/2$. Semua antiturunan berbeda hanya konstanta.
+19. Pilih $u=\ln x,v=3x^{4/3}/4$, hasil $x^{4/3}[(3/4)\ln x-9/16]+C$.
+20. $t=\sin x$, $dt=\cos x\,dx$; hasil $\sin^2x/2+C$. Pola rantai sudah langsung.
+21. Pisahkan $\int x^2\ln x$ dan $\int\ln x$. Hasil $(x^3/3+x)\ln x-x^3/9-x+C$ pada $x\gt 0$.
+22. Pilih $u=x$, $dv=xe^{-3x^2}dx$, $v=-e^{-3x^2}/6$. Hubungan $-xe^{-3x^2}/6+(1/6)\int e^{-3x^2}dx$.
+23. Substitusi $t=x^3$ menghasilkan $e^{x^3}/3+C$, sedangkan $dv=e^{x^3}dx$ tidak memiliki antiturunan elementer yang langsung diketahui.
+24. Tidak. $\int\ln\ln x\,dx=x\ln\ln x-\int dx/\ln x$ pada $x\gt 1$. Integral sisa tetap belum terselesaikan.
+25. $x\ln(3x)-x+C$ pada $x\gt 0$, sebab turunan log komposisi tetap $1/x$.
+26. $2x\ln|x|-2x+C$ pada $x\ne0$. Konstanta terpisah pada dua komponen.
+27. $v=-1/x$, sehingga $-(\ln x+1)/x+C$.
+28. Parsial pertama memberi $x(\ln x)^3-3\int(\ln x)^2dx$. Pakai hasil bab: $x[(\ln x)^3-3(\ln x)^2+6\ln x-6]+C$.
+29. $t=\ln x$ sehingga $t\gt 0$. Hasil $(\ln x)\ln(\ln x)-\ln x+C$ pada $x\gt 1$.
+30. Parsial: $x\ln(9+x^2)-\int2x^2/(9+x^2)\,dx$. Sisa $2-18/(9+x^2)$. Hasil $x\ln(9+x^2)-2x+6\arctan(x/3)+C$.
+31. $u=\arcsin(2x),v=x$. Sisa $2x/\sqrt{1-4x^2}$. Hasil $x\arcsin(2x)+\sqrt{1-4x^2}/2+C$ pada $|x|\lt 1/2$.
+32. Substitusi $t=x/3$ atau parsial: $x\arccos(x/3)-\sqrt{9-x^2}+C$ pada $|x|\lt 3$.
+33. Parsial memberi $x\arctan(4x)-\int 4x/(1+16x^2)\,dx$. Hasil $x\arctan(4x)-\ln(1+16x^2)/8+C$.
+34. Karena turunan $\operatorname{arccot}(2x)=-2/(1+4x^2)$, hasil $x\operatorname{arccot}(2x)+\ln(1+4x^2)/4+C$.
+35. Parsial menghasilkan $(x^2/2)\arcsin x-\frac12\int x^2/\sqrt{1-x^2}\,dx$. Pecah $x^2=1-(1-x^2)$. Untuk $\int\sqrt{1-x^2}\,dx$, substitusi $x=\sin\theta$ pada cabang principal memberi $\frac12(x\sqrt{1-x^2}+\arcsin x)$. Hasil akhir $(x^2/2-1/4)\arcsin x+x\sqrt{1-x^2}/4+C$.
+36. Sisa parsial $-\frac13\int x^3/(1+x^2)dx$. Karena $x^3/(1+x^2)=x-x/(1+x^2)$, hasil $x^3\arctan x/3-x^2/6+\ln(1+x^2)/6+C$.
+37. $F(t)=t^4/4$, $f^{-1}(y)=\sqrt[3]y$. Formula memberi $y\sqrt[3]y-(\sqrt[3]y)^4/4=3(\sqrt[3]y)^4/4+C$. Berlaku pada masing-masing komponen; bentuk bahkan memiliki turunan nol di $y=0$, jadi antiturunan dapat diteruskan dengan konstanta yang sama.
+38. $t=\sqrt{x}\gt 0$, $dx=2t dt$. Integral $2\int t\arcsin t\,dt$. Gunakan solusi 35: $(t^2-1/2)\arcsin t+(t/2)\sqrt{1-t^2}$. Substitusi kembali memberi $(x-1/2)\arcsin\sqrt{x}+\sqrt{x(1-x)}/2+C$. Akar nonnegatif sesuai $0\lt x\lt 1$.
+39. $e^{3x}(x^2/3-2x/9+2/27)+C$.
+40. $-e^{-x}(x^3+3x^2+6x+7)+C$. Turunan polinom di dalam kurung adalah $3x^2+6x+6$; selisih polinom dan turunannya $x^3+1$.
+41. $e^{2x}(x^3/2-3x^2/4+3x/4-3/8)+C$.
+42. Antiturunan berturut $-\cos(2x)/2,-\sin(2x)/4,\cos(2x)/8$. Hasil $-x^2\cos(2x)/2+x\sin(2x)/2+\cos(2x)/4+C$.
+43. Antiturunan cosinus berurutan $\sin x,-\cos x,-\sin x,\cos x$. Hasil $x^3\sin x+3x^2\cos x-6x\sin x-6\cos x+C$.
+44. D berturut-turut $x^2-2x,2x-2,2$. I terkait $-\cos x,-\sin x,\cos x$. Hasil $(-x^2+2x+2)\cos x+(2x-2)\sin x+C$.
+45. Primitif $e^x(x^3-3x^2+6x-6)$. Nilai batas $-2e-(-6)=6-2e$.
+46. Primitif $x^2\sin x+2x\cos x-2\sin x$. Nilai batas $-2\pi$.
+47. Primitif $-x\cos(2x)/2+\sin(2x)/4$. Nilai batas $\pi/4$.
+48. $x^4e^x-4x^3e^x+12\int x^2e^x dx$. Sisa belum nol.
+49. Basis $k=1$ adalah identitas parsial. Andaikan formula benar pada $k$. Terapkan parsial pada $\int P^{(k)}G_k dx$ dengan $dv=G_kdx$, $v=G_{k+1}$. Tambahkan suku batas $(-1)^kP^{(k)}G_{k+1}$ dan sisa bertanda $(-1)^{k+1}$. Maka formula benar pada $k+1$.
+50. Jika $a=0$, $x^4/4+C$. Jika $a\ne0$, $e^{ax}(x^3/a-3x^2/a^2+6x/a^3-6/a^4)+C$.
+
+#### Evaluasi mandiri
+
+1. Buktikan identitas parsial tertentu dari FTC dan jelaskan makna konstanta pada antiturunan.
+2. Hitung $\int_0^2(4x-3)e^{2x}dx$. Verifikasi antiturunan sebelum memasukkan batas.
+3. Pilih metode untuk $\int x^3\cos(2x^4+1)\,dx$, lalu hitung. Jelaskan mengapa tidak memakai tabel DI.
+4. Hitung $\int x^2(\ln x)^2dx$ pada $x\gt 0$ dengan dua kali parsial; cek koefisien.
+5. Hitung $\int\ln(x+\sqrt{x^2+1})\,dx$ pada seluruh real, dan periksa bahwa argumen log selalu positif.
+6. Hitung $\int x\arccos x\,dx$ untuk $-1\lt x\lt 1$. Hubungkan dengan antiturunan $x\arcsin x$ tanpa menyalin pola tanda.
+7. Gunakan aturan umum invers untuk $\int\ln y\,dy$ dengan $f(t)=e^t$, dan jelaskan domain inversnya.
+8. Hitung $\int(3x^2+x+2)e^{-x}dx$ memakai tabel.
+9. Hitung $\int_0^\pi x^2\sin x\,dx$ dengan batas tentu.
+10. Diberikan $f\in C^2[0,1]$ dengan $f(0)=1,f(1)=3,f'(1)=5$, tentukan $\int_0^1x f''(x)\,dx$. Apakah nilai $f'(0)$ dibutuhkan?
+
+#### Solusi evaluasi
+
+1. $(uv)'=u'v+uv'$, sehingga $\int_a^b uv'=[uv]_a^b-\int_a^b u'v$. Antiturunan dapat dipilih dari kelas fungsi yang berbeda konstanta; setelah memilih satu antiturunan sisa, tulis $+C$. Bila domain terpisah, konstanta bebas per selang terhubung.
+2. $u=4x-3,v=e^{2x}/2$. Primitif $e^{2x}(2x-5/2)$; turunannya $e^{2x}(4x-5+2)=e^{2x}(4x-3)$. Nilai batas $(3/2)e^4+5/2$.
+3. $t=2x^4+1$, $dt=8x^3dx$. Hasil $\sin(2x^4+1)/8+C$. Tabel memerlukan antiturunan $\cos(2x^4+1)$ yang tidak langsung diketahui, sedangkan aturan rantai sudah sesuai.
+4. Pilih $u=(\ln x)^2,v=x^3/3$. Sisa $(2/3)\int x^2\ln xdx$. Rumus bab memberi antiturunan $x^3[(\ln x)^2/3-2\ln x/9+2/27]+C$. Turunkan: koefisien log linear $-2/3+2/3=0$ dan koefisien konstan $2/9-2/9=0$, tinggal $x^2(\ln x)^2$.
+5. Karena $\sqrt{x^2+1}\gt |x|$, argumen log positif. Turunan $u=\ln(x+\sqrt{x^2+1})$ ialah $1/\sqrt{x^2+1}$. Pilih $v=x$; integral sisa $\int x/\sqrt{x^2+1}dx=\sqrt{x^2+1}$. Hasil $x\ln(x+\sqrt{x^2+1})-\sqrt{x^2+1}+C$.
+6. $\arccos x=\pi/2-\arcsin x$. Maka integral $\pi x^2/4-[(x^2/2-1/4)\arcsin x+x\sqrt{1-x^2}/4]+C$. Ini setara dengan $(x^2/2-1/4)\arccos x-x\sqrt{1-x^2}/4+C'$ karena beda keduanya hanya konstanta.
+7. Invers $f^{-1}(y)=\ln y$, $y\gt 0$, dan $F(t)=e^t$. Formula menghasilkan $y\ln y-e^{\ln y}=y\ln y-y+C$.
+8. D: $3x^2+x+2,6x+1,6$. I: $-e^{-x},e^{-x},-e^{-x}$. Hasil $-e^{-x}(3x^2+7x+9)+C$. Turunan memberi $e^{-x}[(3x^2+7x+9)-(6x+7)]$.
+9. Primitif $-x^2\cos x+2x\sin x+2\cos x$, sehingga nilai batas $\pi^2-2-2=\pi^2-4$.
+10. $\int_0^1xf''=[xf']_0^1-\int_0^1f'=5-(3-1)=3$. Nilai $f'(0)$ tidak dibutuhkan karena dikalikan nol; $C^2$ memastikan nilainya ada dan berhingga.
+
+#### Ringkasan dan audit belajar
+
+Integrasi parsial adalah identitas, tetapi pilihan faktor adalah strategi. Kita memakai aturan hasil kali dan FTC, lalu mencari perubahan bentuk yang menyederhanakan integral. Fungsi tunggal dapat diperlakukan sebagai hasil kali dengan satu. Untuk polinom kali eksponensial atau trigonometri, turunan polinom mencapai nol sehingga tabel menjadi jumlah hingga yang tepat.
+
+Konstanta, batas integral, interval domain, dan cabang invers bukan detail kosmetik. Kesalahan pada salah satunya dapat mengubah makna jawaban sekalipun prosedurnya tampak benar.
+
+R4 hlm. 382–388 memuat juga integral siklis eksponensial-trigonometri, pangkat trigonometrik, fungsi secan kubik, serta rumus reduksi; R3 hlm. 228–234 juga memuat siklus $\cos^2$, integral akar lingkaran, substitusi dan pecahan parsial. Bagian ini telah memakai metode dasar dan contoh terkait, tanpa mengklaim seluruh keluarga integral lanjut selesai. Pembahasan siklis dan reduksi menyusul pada CII03, sedangkan substitusi khusus dan pecahan parsial pada bab tersendiri.
+
+### Bab 3.1 B — Integral siklik, rekursi, fungsi invers, dan osilasi
+
+Pada bagian sebelumnya kita telah mempelajari rumus integrasi parsial. Sekarang kita ingin mengetahui apa yang terjadi jika integrasi parsial tidak selesai dalam satu langkah.
+
+Ada tiga kemungkinan yang akan kita jumpai:
+
+- Integral kembali ke dirinya sendiri, sehingga kita memperoleh persamaan untuk integral yang belum diketahui.
+- Integral baru mempunyai parameter bilangan bulat yang lebih kecil, sehingga langkah dapat diulang hingga persoalan dasar.
+- Integrasi parsial tidak dipakai untuk mencari antiturunan, tetapi untuk membuktikan sebuah batas atau limit.
+
+#### Integral siklik dan penetapan konstanta (CII03.05)
+
+Kata *siklik* berasal dari bahasa Yunani *kyklos*, lingkaran. Dalam persoalan integral, siklus berarti setelah beberapa langkah kita kembali menemukan integran awal.
+
+Kita akan menghitung
+
+```math
+\int e^{pt}\sin(kt)\,dt,
+\qquad
+\int e^{pt}\cos(kt)\,dt,
+```
+
+dengan $p,k$ konstanta real. Huruf $t$ adalah variabel integrasi.
+
+Dua bentuk ini berkaitan karena turunan sinus menghasilkan kosinus dan turunan kosinus menghasilkan negatif sinus. Eksponensial juga mempertahankan bentuknya ketika diturunkan.
+
+##### Mengapa konstanta tidak boleh diperlakukan sembarang?
+
+Sebelum memulai, perhatikan bahwa $\int e^{pt}\sin(kt)\,dt$ adalah keluarga antiturunan, bukan satu bilangan atau satu fungsi yang telah dipilih.
+
+Kita boleh memilih satu antiturunan tertentu. Namun jika simbol integral yang sama muncul dua kali dalam persamaan aljabar, kita harus pastikan keduanya menunjuk pada antiturunan yang sama.
+
+Cara yang paling aman adalah menetapkan batas awal $t_0$. Definisikan
+
+```math
+S(t)=\int_{t_0}^{t}e^{ps}\sin(ks)\,ds,
+\qquad
+Q(t)=\int_{t_0}^{t}e^{ps}\cos(ks)\,ds.
+```
+
+Huruf $s$ adalah variabel boneka: tidak muncul sebagai variabel bebas dalam hasil akhir.
+
+Secara otomatis $S(t_0)=Q(t_0)=0$. Tidak ada lagi konstanta yang perlu ditebak.
+
+##### Menurunkan pasangan rumus umum
+
+Asumsikan dahulu $k\ne0$. Integrasikan sinus sebagai bagian $dv$ dan turunkan eksponensial sebagai bagian $u$.
+
+```math
+S(t)=\left[-\frac{e^{ps}\cos(ks)}k\right]_{t_0}^{t}
++\frac pk Q(t).
+```
+
+Lakukan hal serupa untuk kosinus.
+
+```math
+Q(t)=\left[\frac{e^{ps}\sin(ks)}k\right]_{t_0}^{t}
+-\frac pk S(t).
+```
+
+Definisikan nama pendek untuk kedua suku batas.
+
+```math
+A=\left[-\frac{e^{ps}\cos(ks)}k\right]_{t_0}^{t},
+\qquad
+B=\left[\frac{e^{ps}\sin(ks)}k\right]_{t_0}^{t}.
+```
+
+Kita sekarang memperoleh sistem dua persamaan.
+
+```math
+S=A+\frac pk Q,\qquad Q=B-\frac pk S.
+```
+
+Masukkan persamaan kedua ke persamaan pertama.
+
+```math
+\begin{aligned}
+S&=A+\frac pk\left(B-\frac pkS\right),\\
+\left(1+\frac{p^2}{k^2}\right)S&=A+\frac pk B.
+\end{aligned}
+```
+
+Karena $1+p^2/k^2\gt 0$, pembagian sah. Setelah memasukkan kembali $A$ dan $B$, diperoleh
+
+```math
+S(t)=\left[\frac{e^{ps}(p\sin(ks)-k\cos(ks))}{p^2+k^2}\right]_{t_0}^{t}.
+```
+
+Demikian pula,
+
+```math
+Q(t)=\left[\frac{e^{ps}(p\cos(ks)+k\sin(ks))}{p^2+k^2}\right]_{t_0}^{t}.
+```
+
+Oleh karena itu, untuk $p^2+k^2\gt 0$, kita mempunyai dua antiturunan berikut.
+
+```math
+\begin{aligned}
+\int e^{pt}\sin(kt)\,dt
+&=\frac{e^{pt}}{p^2+k^2}(p\sin(kt)-k\cos(kt))+C_1,\\
+\int e^{pt}\cos(kt)\,dt
+&=\frac{e^{pt}}{p^2+k^2}(p\cos(kt)+k\sin(kt))+C_2.
+\end{aligned}
+```
+
+##### Kasus parameter nol
+
+Derivasi dengan pembagi $k$ tadi membutuhkan $k\ne0$. Tetapi rumus terakhir juga sah jika $k=0$, $p\ne0$, sebab dapat diperiksa langsung.
+
+- Jika $k=0$, sinus identik nol, sedangkan kosinus identik satu. Integral pertama konstan; integral kedua $e^{pt}/p+C$ jika $p\ne0$.
+- Jika $p=0$, $k\ne0$, hasilnya $-\cos(kt)/k+C$ dan $\sin(kt)/k+C$.
+- Jika $p=k=0$, penyebut pada rumus umum nol. Integral pertama $C$, integral kedua $t+C$.
+
+Tidak boleh memakai rumus yang penyebutnya nol hanya karena bentuk integrannya mudah.
+
+##### Contoh 1: periksa tanda sebelum menghafal
+
+Hitung $\int e^{2x}\sin(3x)\,dx$.
+
+Dari rumus, $p=2$, $k=3$.
+
+```math
+F(x)=\frac{e^{2x}}{13}(2\sin(3x)-3\cos(3x)).
+```
+
+Turunkan kedua faktor dengan aturan hasil kali.
+
+```math
+\begin{aligned}
+F'(x)
+&=\frac{e^{2x}}{13}\bigl(4\sin(3x)-6\cos(3x)
++6\cos(3x)+9\sin(3x)\bigr)\\
+&=e^{2x}\sin(3x).
+\end{aligned}
+```
+
+Suku kosinus di tengah saling membatalkan. Pemeriksaan ini membantu kita memahami mengapa tanda minus pada rumus sinus sangat penting.
+
+##### Contoh 2: tetap gunakan batas awal
+
+Hitung $\int_0^{\pi/2} e^{-x}\cos(2x)\,dx$.
+
+```math
+\begin{aligned}
+\int_0^{\pi/2}e^{-x}\cos(2x)\,dx
+&=\left[\frac{e^{-x}(-\cos(2x)+2\sin(2x))}{5}\right]_0^{\pi/2}\\
+&=\frac{e^{-\pi/2}+1}{5}.
+\end{aligned}
+```
+
+Dua suku ujung sama pentingnya. Menghilangkan nilai di nol mengubah integral tentu menjadi besaran yang salah.
+
+##### Menemukan rumus melalui koefisien yang belum diketahui
+
+Ada cara lain yang berguna jika kita sudah mengenal ruang vektor. Turunan fungsi berbentuk
+
+```math
+e^{px}(a\sin(kx)+b\cos(kx))
+```
+
+masih berada dalam bentang dua fungsi tersebut.
+
+Dengan aturan hasil kali, turunannya adalah
+
+```math
+e^{px}\big((pa-kb)\sin(kx)+(ka+pb)\cos(kx)\big).
+```
+
+Jika kita ingin antiturunan dari $e^{px}\sin(kx)$, cukup menyelesaikan sistem
+
+```math
+pa-kb=1,\qquad ka+pb=0.
+```
+
+Determinan matriksnya adalah $p^2+k^2$. Selama tidak nol, sistem memiliki solusi unik $a=p/(p^2+k^2)$ dan $b=-k/(p^2+k^2)$.
+
+Ini bukan teknik baru yang terpisah. Ia mengungkapkan struktur yang sama dengan integrasi parsial siklik: turunan bekerja sebagai transformasi linear dua dimensi.
+
+#### Rumus reduksi dan antiturunan berulang (CII03.06)
+
+Kata *reduksi* berasal dari Latin *reducere*, membawa kembali. Dalam kalkulus, kita membawa persoalan integral dengan indeks besar ke persoalan indeks lebih kecil.
+
+##### Pangkat polinomial dikali eksponensial
+
+Definisikan $I_n(x)=\int_0^x t^n e^{at}\,dt$ untuk bilangan bulat $n\ge0$.
+
+Jika $a\ne0$ dan $n\ge1$, integrasi parsial dengan $u=t^n$ memberi
+
+```math
+I_n(x)=\frac{x^ne^{ax}}a-\frac na I_{n-1}(x).
+```
+
+Suku batas di nol adalah nol karena $n\ge1$. Untuk indeks dasar, hitung terpisah:
+
+```math
+I_0(x)=\frac{e^{ax}-1}a.
+```
+
+Kita tidak mengganti $n=0$ ke suku batas tadi dengan asumsi keliru bahwa $0^0=0$.
+
+Jika $a=0$, kita tidak membagi dengan $a$: $I_n(x)=x^{n+1}/(n+1)$.
+
+Untuk menemukan satu antiturunan tanpa batas tertentu, rumus berulang memberikan
+
+```math
+\int x^n e^{ax}\,dx=
+e^{ax}\sum_{j=0}^n
+\frac{(-1)^j n!}{(n-j)!\,a^{j+1}}x^{n-j}+C.
+```
+
+Pembuktiannya melalui induksi. Basis $n=0$ jelas. Langkah induksi memasukkan rumus derajat $n-1$ ke identitas parsial; perkalian $-n/a$ membawa koefisien $(n-1)!$ menjadi $-n!$ dan menambahkan satu pangkat penyebut $a$. Indeks $j=0$ berasal dari suku $x^ne^{ax}/a$.
+
+Contoh $n=2$, $a=2$:
+
+```math
+\int x^2e^{2x}\,dx=e^{2x}
+\left(\frac{x^2}{2}-\frac x2+\frac14\right)+C.
+```
+
+Periksa dengan mendiferensialkan fungsi di kanan. Suku derajat satu dan konstanta dari dua bagian aturan hasil kali saling membatalkan.
+
+##### Pangkat logaritma
+
+Untuk $x\gt 0$ definisikan $L_n(x)=\int_1^x(\ln t)^n\,dt$, dengan $n\ge0$ bilangan bulat.
+
+Pilih $u=(\ln t)^n$ dan $dv=dt$. Untuk $n\ge1$, $du=n(\ln t)^{n-1}dt/t$ dan $v=t$.
+
+```math
+L_n(x)=x(\ln x)^n-nL_{n-1}(x),
+\qquad L_0(x)=x-1.
+```
+
+Perhatikan bahwa $(\ln1)^n=0$ hanya untuk $n\ge1$.
+
+Untuk $n=3$, rumus memberi
+
+```math
+\int (\ln x)^3\,dx=
+x\big((\ln x)^3-3(\ln x)^2+6\ln x-6\big)+C.
+```
+
+Kita juga dapat mengembangkan bentuk umum untuk $x^q(\ln x)^n$ jika $q\ne-1$.
+
+```math
+\int x^q(\ln x)^n\,dx=
+\frac{x^{q+1}(\ln x)^n}{q+1}
+-\frac n{q+1}\int x^q(\ln x)^{n-1}\,dx.
+```
+
+Syarat $x\gt 0$ menghindari persoalan pangkat real dan logaritma. Kasus $q=-1$ berbeda: substitusi $u=\ln x$ memberi langsung $(\ln x)^{n+1}/(n+1)+C$.
+
+##### Antiturunan berulang: satu integral menggantikan banyak lapisan
+
+Ambil fungsi kontinu $f$ pada interval $[a,b]$. Definisikan $P_1(x)=\int_a^x f(t)\,dt$ dan
+
+```math
+P_{m+1}(x)=\int_a^x P_m(t)\,dt.
+```
+
+Fungsi $P_m$ adalah antiturunan berulang dengan kondisi awal nol. Setiap integrasi tambahan menambahkan sebuah lapisan.
+
+Akan kita buktikan bahwa untuk setiap bilangan bulat $m\ge1$,
+
+```math
+P_m(x)=\frac1{(m-1)!}\int_a^x (x-t)^{m-1}f(t)\,dt.
+```
+
+Jika $m=1$, rumus ini hanya mengulang definisi.
+
+Untuk $m\ge1$, definisikan suatu calon antiturunan berikutnya:
+
+```math
+R(x)=\frac1{m!}\int_a^x (x-t)^m f(t)\,dt.
+```
+
+Asumsikan rumus $P_m$ sudah benar. Turunkan $R$ terhadap $x$. Suku batas atas adalah nol karena $(x-x)^m=0$.
+
+```math
+R'(x)=\frac1{(m-1)!}\int_a^x(x-t)^{m-1}f(t)\,dt=P_m(x).
+```
+
+Kita boleh menurunkan terhadap parameter di integral ini tanpa menggunakan teori lanjutan: $(x-t)^m$ adalah polinomial berhingga dalam $x,t$; ekspansi binomial mengubah $R$ menjadi jumlah berhingga dari hasil kali pangkat $x$ dengan integral $\int_a^x t^j f(t)\,dt$. Aturan hasil kali dan Teorema Dasar Kalkulus memberi persis turunan di atas.
+
+Karena $R(a)=P_{m+1}(a)=0$, kedua fungsi dengan turunan sama tersebut identik.
+
+Ini menyelesaikan induksi.
+
+Ada pula bukti langsung melalui integrasi parsial. Jika $m\ge2$, ambil $u=(x-t)^{m-1}$ dan $dv=f(t)\,dt$, sehingga $v=P_1(t)$. Suku batas nol: di $t=a$ berlaku $P_1(a)=0$, sedangkan di $t=x$ berlaku $(x-x)^{m-1}=0$.
+
+```math
+\int_a^x (x-t)^{m-1}f(t)\,dt
+=(m-1)\int_a^x (x-t)^{m-2}P_1(t)\,dt.
+```
+
+Ulangi langkah tersebut dengan antiturunan $P_2,P_3,\dots$. Setiap kali, eksponen kernel turun satu dan faktor di depan bertambah. Sesudah $m-1$ langkah, integral sisa menjadi
+
+```math
+(m-1)!\int_a^x P_{m-1}(t)\,dt=(m-1)!\,P_m(x).
+```
+
+Pembagian oleh $(m-1)!$ memberikan rumus yang sama. Hal ini juga menunjukkan secara langsung mengapa setiap kondisi awal nol diperlukan.
+
+##### Makna kernel
+
+Faktor
+
+```math
+\frac{(x-t)^{m-1}}{(m-1)!}
+```
+
+disebut **kernel**, dari gagasan biji atau inti. Ia menentukan bobot setiap nilai lama $f(t)$ terhadap hasil baru $P_m(x)$.
+
+Untuk $m=2$,
+
+```math
+P_2(x)=\int_a^x(x-t)f(t)\,dt.
+```
+
+Maknanya: makin jauh waktu $t$ dari $x$, makin besar bobotnya, jika $x\ge t$.
+
+Pada $a=0$, bentuk ini merupakan konvolusi satu sisi antara $f$ dan kernel pangkat yang didefinisikan untuk selang waktu nonnegatif. Kata *konvolusi* terkait Latin *convolvere*, menggulung bersama. Di sini tidak ada asumsi bahwa integral di seluruh garis real ada; kita hanya bekerja pada interval berhingga.
+
+Contoh $f(t)=2$, $a=0$. Untuk $m=3$,
+
+```math
+P_3(x)=\frac12\int_0^x2(x-t)^2\,dt=\frac{x^3}{3}.
+```
+
+Tiga kali menurunkan hasil memberi 2. Nilai fungsi dan dua turunan pertamanya di nol adalah nol.
+
+Jika kondisi awal bukan nol, tambahkan polinomial derajat paling tinggi $m-1$ yang sesuai:
+
+```math
+y(x)=\sum_{j=0}^{m-1}
+\frac{c_j(x-a)^j}{j!}+P_m(x).
+```
+
+Fungsi ini memenuhi $y^{(m)}=f$ dan $y^{(j)}(a)=c_j$ untuk $j=0,\dots,m-1$. Ini merupakan jembatan dasar menuju persamaan diferensial.
+
+#### Integral suatu fungsi invers (CII03.07)
+
+Kita sudah tahu bagaimana mengambil turunan invers. Sekarang kita ingin mencari antiturunan invers tanpa harus menyelesaikan integral baru dari nol.
+
+##### Rumus dan bukti
+
+Misalkan $f:I\to J$ terdiferensialkan kontinu, satu-ke-satu, dengan $f'(x)\ne0$. Misalkan $F'=f$ pada $I$, dan $h=f^{-1}$ pada $J$.
+
+Integrasi parsial untuk $\int h(y)\,dy$ memberi
+
+```math
+\int h(y)\,dy=yh(y)-\int yh'(y)\,dy.
+```
+
+Karena $y=f(h(y))$,
+
+```math
+\frac{d}{dy}F(h(y))=f(h(y))h'(y)=yh'(y).
+```
+
+Jadi
+
+```math
+\boxed{\int f^{-1}(y)\,dy
+=yf^{-1}(y)-F(f^{-1}(y))+C}.
+```
+
+Untuk membuktikan rumus, kita sebenarnya dapat langsung mendiferensialkan sisi kanan. Kedua suku yang mengandung $h'(y)$ akan saling membatalkan.
+
+##### Contoh 3: invers dari eksponensial
+
+Ambil $f(x)=e^x$ dan $F(x)=e^x$. Inversnya $h(y)=\ln y$ pada $y\gt 0$.
+
+```math
+\int\ln y\,dy=y\ln y-y+C.
+```
+
+Rumus ini sesuai hasil integrasi parsial langsung. Tetapi kali ini kita memperolehnya hanya dari antiturunan eksponensial.
+
+##### Contoh 4: invers dari fungsi naik dengan titik khusus
+
+Pilih $f(x)=x^3$ pada $x\gt 0$ terlebih dahulu. Antiturunannya $F(x)=x^4/4$, dan $h(y)=y^{1/3}$.
+
+```math
+\int y^{1/3}dy
+=y\cdot y^{1/3}-\frac14(y^{1/3})^4+C
+=\frac34 y^{4/3}+C.
+```
+
+Hasil terakhir juga terdiferensialkan di nol dan benar untuk semua real jika pangkat pecahan dipahami melalui akar pangkat tiga. Namun perluasan itu dibuktikan dengan pemeriksaan langsung, bukan dengan diam-diam menerapkan hipotesis $f'(0)\ne0$ yang sebenarnya salah.
+
+##### Contoh 5: memilih cabang arctan
+
+Ambil $f(x)=\tan x$ untuk $-\pi/2\lt x\lt \pi/2$. Pada interval tersebut, $F(x)=-\ln(\cos x)$.
+
+Maka inversnya $\arctan y$, dan
+
+```math
+\begin{aligned}
+\int\arctan y\,dy
+&=y\arctan y+\ln(\cos(\arctan y))+C\\
+&=y\arctan y-\frac12\ln(1+y^2)+C.
+\end{aligned}
+```
+
+Tanda pada kosinus benar karena cabang utama arctan berada di interval dengan kosinus positif.
+
+##### Contoh 6: fungsi menurun juga memiliki invers
+
+Ambil $f(x)=\cos x$ pada $0\lt x\lt \pi$. Di sini $F(x)=\sin x$ dan $h(y)=\arccos y$ pada $-1\lt y\lt 1$.
+
+```math
+\int\arccos y\,dy
+=y\arccos y-\sqrt{1-y^2}+C.
+```
+
+Tanda minus berasal dari suku $-F(h(y))$. Walaupun invers menurun, bukti kita tetap berlaku.
+
+##### Hubungan luas dalam persegi panjang
+
+Untuk $f$ kontinu dan naik ketat pada $[a,b]$, ambil $h=f^{-1}$. Jika $f$ memenuhi hipotesis diferensiabilitas sebelumnya,
+
+```math
+\int_a^b f(x)\,dx
++\int_{f(a)}^{f(b)}h(y)\,dy
+=bf(b)-af(a).
+```
+
+Bukti cukup mengevaluasi rumus invers pada kedua batas dan menggunakan $h(f(a))=a$, $h(f(b))=b$.
+
+Jika $a=0$, $f(0)=0$, $b\gt 0$, kedua integral menghitung dua bagian sebuah persegi panjang dengan sisi $b$ dan $f(b)$.
+
+Misalnya $f(x)=x^2$ pada $[0,3]$, sehingga $h(y)=\sqrt y$. Perluasan ke ujung nol dapat diperoleh dengan kontinuitas dan limit.
+
+```math
+\int_0^3x^2dx+\int_0^9\sqrt y\,dy=9+18=27.
+```
+
+Untuk fungsi menurun, rumus berarah tetap benar, tetapi integral kedua memiliki batas yang terbalik. Interpretasi geometris sebagai penjumlahan dua luas positif harus disesuaikan. Integral bertanda bukan otomatis luas geometris.
+
+#### Lemma Riemann–Lebesgue dan pembatalan osilasi (CII03.08)
+
+Sampai sekarang integrasi parsial dipakai untuk mencari nilai integral. Sekarang kita akan memakainya untuk membuktikan bahwa suatu integral menjadi kecil tanpa perlu menghitung nilainya secara persis.
+
+Kata *osilasi* berasal dari Latin *oscillare*, berayun. Fungsi $\sin(\lambda x)$ dan $\cos(\lambda x)$ berayun semakin cepat ketika $|\lambda|$ membesar.
+
+Pertanyaan kita: jika $f$ adalah fungsi tetap pada interval tertutup berhingga $[a,b]$, apakah nilai berikut menjadi kecil?
+
+```math
+\int_a^b f(x)\sin(\lambda x)\,dx.
+```
+
+Jawabannya ya, untuk fungsi Riemann-integrabel. Inilah bentuk satu dimensi dari **Lemma Riemann–Lebesgue**.
+
+*Lemma* berasal dari bahasa Yunani *lēmma*, sesuatu yang diambil sebagai langkah bantu. Nama tersebut tidak berarti proposisinya tidak penting. Hasil ini menghubungkan integral dengan perilaku frekuensi tinggi.
+
+##### Bukti untuk fungsi dengan turunan kontinu
+
+Asumsikan $f\in C^1([a,b])$. Notasi ini berarti $f$ dan turunannya kontinu pada interval.
+
+Dengan $\lambda\ne0$, integrasi parsial memberikan
+
+```math
+\begin{aligned}
+\int_a^b f(x)\sin(\lambda x)dx
+&=\left[-\frac{f(x)\cos(\lambda x)}{\lambda}\right]_a^b\\
+&\quad+\frac1{\lambda}\int_a^b f'(x)\cos(\lambda x)dx.
+\end{aligned}
+```
+
+Karena nilai mutlak sinus dan kosinus tidak melebihi satu,
+
+```math
+\left|\int_a^b f(x)\sin(\lambda x)dx\right|
+\le
+\frac{|f(a)|+|f(b)|+\int_a^b|f'(x)|dx}{|\lambda|}.
+```
+
+Pembilang merupakan suatu konstanta berhingga yang tidak bergantung pada $\lambda$.
+
+Akibatnya, integral menuju nol ketika $|\lambda|\to\infty$.
+
+Untuk kosinus, langkahnya sama dengan $v=\sin(\lambda x)/\lambda$. Batas atas yang sama berlaku.
+
+##### Fungsi kontinu tanpa turunan
+
+Kita tidak boleh memaksakan integrasi parsial jika turunan $f$ tidak ada. Misalnya $f(x)=|x|$ tidak terdiferensialkan di nol, tetapi tetap kontinu.
+
+Gunakan **fungsi tangga**: fungsi yang bernilai konstan pada masing-masing potongan interval dari suatu partisi berhingga. Nilainya di titik batas tidak berpengaruh pada integral Riemann.
+
+Untuk fungsi tangga $s$ dengan nilai $c_j$ pada $[x_{j-1},x_j]$, berlaku
+
+```math
+\int_a^b s(x)\sin(\lambda x)dx
+=\sum_{j=1}^N
+c_j\frac{\cos(\lambda x_{j-1})-\cos(\lambda x_j)}{\lambda}.
+```
+
+Karena hanya terdapat $N$ suku,
+
+```math
+\left|\int_a^b s(x)\sin(\lambda x)dx\right|
+\le\frac{2\sum_{j=1}^N |c_j|}{|\lambda|}.
+```
+
+Jadi limitnya nol untuk setiap fungsi tangga tetap.
+
+Sekarang ambil $\varepsilon\gt 0$. Jika $a=b$, hasil jelas nol, sehingga asumsikan $a\lt b$.
+
+Kontinuitas seragam $f$ pada interval tertutup memungkinkan kita memilih suatu partisi dan fungsi tangga $s$ sehingga
+
+```math
+|f(x)-s(x)|\le\frac{\varepsilon}{2(b-a)}
+```
+
+pada seluruh interval.
+
+Maka, untuk setiap $\lambda$,
+
+```math
+\left|\int_a^b (f(x)-s(x))\sin(\lambda x)\,dx\right|
+\le\frac{\varepsilon}{2}.
+```
+
+Untuk fungsi tangga yang sudah dipilih, ambil $|\lambda|$ cukup besar sehingga
+
+```math
+\left|\int_a^b s(x)\sin(\lambda x)dx\right|
+\lt \frac{\varepsilon}{2}.
+```
+
+Dengan menjumlahkan kedua perkiraan, nilai mutlak integral untuk $f$ lebih kecil daripada $\varepsilon$.
+
+Urutan pemilihan penting: **pilih pendekatan $s$ dahulu berdasarkan $\varepsilon$, baru pilih frekuensi $\lambda$**. Kita tidak membutuhkan turunan $f$.
+
+##### Bahkan fungsi Riemann-integrabel
+
+Jika $f$ hanya Riemann-integrabel, mungkin ia tidak kontinu. Akan tetapi definisi Darboux menjamin adanya partisi sehingga selisih jumlah atas dan bawah kurang dari $\varepsilon/2$.
+
+Ambil fungsi tangga bawah $l$ dan tangga atas $u$ pada setiap potongan, dengan $l\le f\le u$ kecuali pilihan nilai di finit banyak titik batas yang tidak memengaruhi integral.
+
+Kita mempunyai
+
+```math
+\int_a^b |f-l|\,dx
+\le\int_a^b (u-l)\,dx\lt \frac{\varepsilon}{2}.
+```
+
+Karena $|\sin(\lambda x)|\le1$, batas yang sama berlaku pada bagian galat berbobot sinus. Bagian integral untuk $l$ menuju nol karena $l$ adalah fungsi tangga.
+
+Bukti selesai tanpa menggunakan teori deret Fourier. Perhatikan bahwa hasil berlaku untuk $\lambda$ real yang membesar dalam nilai mutlak, bukan hanya frekuensi bilangan bulat.
+
+##### Apa yang tidak dibuktikan?
+
+Klaimnya adalah integral berbobot **menuju nol**. Ini tidak berarti $f(x)\sin(\lambda x)$ menuju nol pada setiap titik.
+
+Juga, jika fungsi $f$ ikut bergantung pada $\lambda$, hipotesis fungsi tetap hilang. Misalnya ambil $f_\lambda(x)=\sin(\lambda x)$ pada $[0,1]$.
+
+```math
+\int_0^1\sin^2(\lambda x)dx=
+\frac12-\frac{\sin(2\lambda)}{4\lambda}
+\longrightarrow\frac12.
+```
+
+Laju $O(1/|\lambda|)$ telah dibuktikan untuk fungsi $C^1$ (dan fungsi tangga tetap), tetapi kita tidak boleh menyimpulkan laju yang sama bagi setiap fungsi Riemann-integrabel hanya dari argumen pendekatan tadi. Partisi yang diperlukan bergantung pada toleransi. Hasil umum di sini memberikan limit, bukan laju seragam.
+
+Di bab integral tak wajar nanti, kita akan membedakan pembatalan pada interval berhingga dari perilaku ekor integral pada interval tak terbatas.
+
+#### Latihan bertingkat
+
+Tentukan interval antiturunan. Untuk integral siklik, gunakan batas awal atau pilih satu antiturunan, lalu periksa hasil dengan turunan.
+
+##### A. Integral siklik (1–13)
+
+1. Hitung $\int e^x\sin(2x)\,dx$.
+2. Hitung $\int e^{3x}\cos x\,dx$.
+3. Hitung $\int e^{-2x}\sin x\,dx$.
+4. Hitung $\int e^{-x}\cos(3x)\,dx$.
+5. Hitung $\int \sin(5x)\,dx$ sebagai kasus $p=0$.
+6. Hitung $\int e^{4x}\cos(0x)\,dx$.
+7. Hitung $\int e^{0x}\sin(0x)\,dx$ dan $\int e^{0x}\cos(0x)\,dx$.
+8. Hitung $\int_0^\pi e^x\sin x\,dx$.
+9. Hitung $\int_0^{\pi/2} e^{2x}\cos(2x)\,dx$.
+10. Hitung $\int_0^{2\pi}e^{-x}\sin x\,dx$.
+11. Temukan koefisien $A,B$ agar turunan $e^{2x}(A\sin x+B\cos x)$ sama dengan $e^{2x}\cos x$.
+12. Definisikan $J(x)=\int_1^x e^{2t}\sin t\,dt$. Tunjukkan secara eksplisit bahwa hasilmu bernilai nol di $x=1$.
+13. Mengapa menganggap $\int f=G+C$ yang satu identik dengan $\int f=G+D$ tanpa menetapkan konstanta dapat merusak aljabar integral siklik? Perbaiki dengan contoh $\int e^x\cos x\,dx$.
+
+##### B. Rumus reduksi dan antiturunan berulang (14–30)
+
+14. Hitung $\int xe^{4x}\,dx$.
+15. Hitung $\int x^2e^{-x}\,dx$.
+16. Hitung $\int x^3e^{2x}\,dx$.
+17. Hitung $\int_0^1 xe^x\,dx$.
+18. Hitung $\int_0^1 x^2e^x\,dx$.
+19. Hitung $\int x^4e^{0x}\,dx$ tanpa pembagi yang nol.
+20. Hitung $\int(\ln x)^2\,dx$ pada $x\gt 0$.
+21. Hitung $\int(\ln x)^4\,dx$ pada $x\gt 0$.
+22. Hitung $\int x^2(\ln x)^2\,dx$ pada $x\gt 0$.
+23. Hitung $\int(\ln x)^3/x\,dx$ pada $x\gt 0$.
+24. Hitung $\int_1^e\ln x\,dx$.
+25. Hitung $\int_1^e(\ln x)^2\,dx$.
+26. Jika $f(t)=t$, $a=0$, tentukan $P_1,P_2,P_3$ melalui integrasi berulang.
+27. Jika $f(t)=3t^2$, $a=0$, tentukan $P_2(x)$ melalui kernel.
+28. Tentukan $y$ jika $y''=6x$, $y(0)=2$, $y'(0)=-1$.
+29. Tentukan $y$ jika $y'''=2$, $y(1)=0$, $y'(1)=3$, $y''(1)=4$.
+30. Buktikan $P_m'(x)=P_{m-1}(x)$ untuk $m\ge2$ menggunakan kernel dan jelaskan pengaruh kondisi $P_j(a)=0$.
+
+##### C. Integral invers (31–40)
+
+31. Turunkan rumus untuk $\int \ln(2y)\,dy$ pada $y\gt 0$ menggunakan invers $f(x)=e^x/2$.
+32. Hitung $\int y^{1/4}\,dy$ pada $y\gt 0$ melalui invers $f(x)=x^4$, $x\gt 0$.
+33. Hitung $\int 1/y\,dy$ pada $y\gt 0$ melalui invers dari $f(x)=1/x$ (fungsi yang menjadi invers dirinya sendiri).
+34. Hitung $\int\arcsin y\,dy$ pada $-1\lt y\lt 1$ melalui invers sinus.
+35. Hitung $\int\arctan(3y)\,dy$ melalui substitusi tambahan.
+36. Hitung $\int_0^{\pi/4}\arccos y\,dy$ dan tuliskan nilai eksaknya. (Batas atas adalah bilangan real $\pi/4\lt 1$, bukan sudut di dalam fungsi.)
+37. Ambil $f(x)=2x+1$ pada $[0,2]$. Hitung $\int_0^2 f(x)dx+\int_1^5 f^{-1}(y)dy$.
+38. Ambil $f(x)=3-x$ pada $[0,2]$. Hitung jumlah kedua integral dalam rumus luas berarah.
+39. Ambil $f(x)=x^2$ pada cabang negatif $x\lt 0$. Tentukan $\int f^{-1}(y)\,dy$.
+40. Jelaskan mengapa $\int f^{-1}$ bukan $\left(\int f\right)^{-1}$; berikan contoh numerik yang membedakannya.
+
+##### D. Osilasi dan limit (41–50)
+
+41. Hitung $\int_0^1\sin(\lambda x)\,dx$ untuk $\lambda\ne0$ dan tunjukkan limitnya nol.
+42. Hitung $\int_0^\pi x\cos(\lambda x)\,dx$ untuk $\lambda\ne0$.
+43. Berikan batas eksplisit bagi $\left|\int_0^2 x^2\sin(\lambda x)dx\right|$ dari bukti untuk fungsi $C^1$.
+44. Berikan batas eksplisit serupa untuk $\left|\int_0^1 e^x\cos(\lambda x)dx\right|$.
+45. Ambil fungsi tangga $s=2$ pada $[0,1)$ dan $s=-3$ pada $[1,2]$. Peroleh integral $\int_0^2s(x)\sin(\lambda x)dx$ beserta batas menuju nol.
+46. Gunakan fungsi tangga untuk menerangkan limit $\int_{-1}^1 |x|\cos(\lambda x)dx$, tanpa menurunkan $|x|$ di nol.
+47. Misalkan $|f(x)-s(x)|\le\eta$ pada $[1,4]$. Batasi galat antara integral berbobot sinus untuk $f$ dan $s$.
+48. Jika sebuah fungsi tangga memiliki $N=5$ potongan dengan nilai masing-masing tidak lebih besar dari 3 dalam nilai mutlak, seberapa besar $|\lambda|$ menjamin integral berbobotnya memiliki nilai mutlak kurang dari $0{,}01$?
+49. Hitung limit $\int_0^1 \cos^2(\lambda x)dx$ dan jelaskan ketiadaan kontradiksi dengan Lemma Riemann–Lebesgue.
+50. Buktikan bahwa jika $f$ kontinu pada $[0,1]$, maka $\int_0^1 f(x)(2\sin(\lambda x)-3\cos(\lambda x))dx\to0$. Apakah perlu mengasumsikan $f'$ kontinu?
+
+#### Pembahasan latihan
+
+##### A. Integral siklik
+
+1. $p=1,k=2$. Jawaban $e^x(\sin(2x)-2\cos(2x))/5+C$. Turunkan untuk menghilangkan suku kosinus.
+2. $p=3,k=1$. Jawaban $e^{3x}(3\cos x+\sin x)/10+C$.
+3. $p=-2,k=1$. Hasil $e^{-2x}(-2\sin x-\cos x)/5+C$.
+4. $p=-1,k=3$. Hasil $e^{-x}(-\cos(3x)+3\sin(3x))/10+C$.
+5. $p=0,k=5$ memberi $-\cos(5x)/5+C$.
+6. Kosinus nol sudut adalah 1. Hasil $e^{4x}/4+C$.
+7. Sinus nol identik 0; antiturunannya $C_1$. Kosinus nol identik 1; antiturunannya $x+C_2$.
+8. Evaluasi $[e^x(\sin x-\cos x)/2]_0^\pi=(e^\pi+1)/2$.
+9. Evaluasi $[e^{2x}(\cos(2x)+\sin(2x))/4]_0^{\pi/2}=(-e^\pi-1)/4$. Nilai negatif ini sah karena bagian kosinus negatif pada ujung akhir lebih kuat dibobot eksponensial.
+10. $[e^{-x}(-\sin x-\cos x)/2]_0^{2\pi}=(1-e^{-2\pi})/2$.
+11. Koefisien sinus turunan $2A-B$, koefisien kosinus $A+2B$. Jadi $2A-B=0$, $A+2B=1$. Hasil $A=1/5$, $B=2/5$.
+12. $J(x)=[e^{2t}(2\sin t-\cos t)/5]_1^x$. Pada $x=1$, kedua evaluasi identik dan selisihnya nol.
+13. Simbol integral tak tentu merepresentasikan keluarga fungsi. Tetapkan $S=\int_0^x e^t\sin t\,dt$ dan $Q=\int_0^x e^t\cos t\,dt$. Maka $S=1-e^x\cos x+Q$, $Q=e^x\sin x-S$, sehingga $2Q=e^x(\sin x+\cos x)-1$. Antiturunan kosinus adalah $Q+C$; tidak ada konstanta independen yang masuk ke sistem tadi.
+
+##### B. Rumus reduksi
+
+14. $e^{4x}(x/4-1/16)+C$ dari satu langkah integrasi parsial.
+15. Untuk $a=-1$, rumus memberi $-e^{-x}(x^2+2x+2)+C$.
+16. Gunakan $n=3,a=2$. Jawaban $e^{2x}(x^3/2-3x^2/4+3x/4-3/8)+C$.
+17. $[e^x(x-1)]_0^1=1$.
+18. $[e^x(x^2-2x+2)]_0^1=e-2$.
+19. $e^{0x}=1$, maka $x^5/5+C$.
+20. Reduksi dua kali: $x(\ln x)^2-2(x\ln x-x)+C=x[(\ln x)^2-2\ln x+2]+C$.
+21. Reduksi empat kali memberi $x[(\ln x)^4-4(\ln x)^3+12(\ln x)^2-24\ln x+24]+C$.
+22. Dengan $q=2,n=2$ dan reduksi berulang, hasil $x^3[(\ln x)^2/3-2\ln x/9+2/27]+C$. Turunan faktor polinomial log membatalkan suku yang tidak dikehendaki.
+23. Substitusi $u=\ln x$ menghasilkan $\int u^3du=(\ln x)^4/4+C$.
+24. $[x\ln x-x]_1^e=1$.
+25. $[x((\ln x)^2-2\ln x+2)]_1^e=e-2$.
+26. $P_1=x^2/2$, $P_2=x^3/6$, $P_3=x^4/24$. Setiap fungsi bernilai nol di titik awal.
+27. $P_2=\int_0^x 3t^2(x-t)dt=3(x\cdot x^3/3-x^4/4)=x^4/4$.
+28. Kernel memberi $P_2=\int_0^x 6t(x-t)dt=x^3$. Tambahkan $2-x$ sesuai kondisi awal. Jadi $y=x^3-x+2$.
+29. Untuk konstanta 2, $P_3=(x-1)^3/3$. Polinomial awal $3(x-1)+2(x-1)^2$. Hasil jumlah keduanya; turunan ketiga 2 dan nilai awal terpenuhi.
+30. Untuk $m\ge2$, turunan suku batas atas kernel nol. Menurunkan pangkat $m-1$ mengubah penyebut $(m-1)!$ menjadi $(m-2)!$; hasil persis kernel $P_{m-1}$. Jika kondisi di titik awal tidak ditetapkan, perbedaan berupa polinomial yang derajatnya paling tinggi $m-1$.
+
+##### C. Integral invers
+
+31. Invers $h(y)=\ln(2y)$ dan $F(x)=e^x/2$. Rumus memberi $y\ln(2y)-y+C$.
+32. Invers $h(y)=y^{1/4}$, $F(x)=x^5/5$. Hasil $y^{5/4}-y^{5/4}/5=4y^{5/4}/5+C$.
+33. Pada positif, $h(y)=1/y$, $F(x)=\ln x$. Rumus memberi $yh(y)-F(h(y))=1-\ln(1/y)=1+\ln y$, konstanta 1 dapat diserap ke $C$.
+34. Ambil sinus pada $(-\pi/2,\pi/2)$ dan $F(x)=-\cos x$. Hasil $y\arcsin y+\sqrt{1-y^2}+C$.
+35. $u=3y$, $dy=du/3$. Hasil $y\arctan(3y)-(1/6)\ln(1+9y^2)+C$.
+36. Evaluasi $[y\arccos y-\sqrt{1-y^2}]_0^{\pi/4}$. Hasil $1+(\pi/4)\arccos(\pi/4)-\sqrt{1-\pi^2/16}$.
+37. Integral pertama $[x^2+x]_0^2=6$. Invers $(y-1)/2$ memberi integral kedua $[(y-1)^2/4]_1^5=4$. Jumlah 10, sama dengan $2\cdot5-0\cdot1$.
+38. Integral pertama $[3x-x^2/2]_0^2=4$. Batas kedua dari $f(0)=3$ ke $f(2)=1$; invers $3-y$ memberi $\int_3^1(3-y)dy=-2$. Jumlah 2, sama dengan $2\cdot1-0\cdot3$.
+39. Inversnya $-\sqrt y$ pada $y\gt 0$. Dengan $F(x)=x^3/3$, hasil $-y^{3/2}+y^{3/2}/3=-2y^{3/2}/3+C$.
+40. Ambil $f(x)=2x$ pada positif. Satu antiturunan $F(x)=x^2$, invers $F^{-1}(y)=\sqrt y$. Tetapi antiturunan $f^{-1}(y)=y/2$ ialah $y^2/4+C$. Turunan $\sqrt y$ bukan $y/2$ sebagai fungsi. Invers dan integrasi adalah operasi yang berbeda.
+
+##### D. Osilasi
+
+41. Hasil $(1-\cos\lambda)/\lambda$. Nilai mutlak paling besar $2/|\lambda|$, maka limit nol.
+42. Integrasi parsial memberi $[x\sin(\lambda x)/\lambda+\cos(\lambda x)/\lambda^2]_0^\pi =\pi\sin(\lambda\pi)/\lambda+(\cos(\lambda\pi)-1)/\lambda^2$.
+43. Pembilang batas $|f(0)|+|f(2)|+\int_0^2|2x|dx=0+4+4=8$. Jadi batas $8/|\lambda|$.
+44. Pembilang $1+e+\int_0^1e^x dx=2e$. Batas $2e/|\lambda|$.
+45. Hasil $[2(1-\cos\lambda)-3(\cos\lambda-\cos2\lambda)]/\lambda$. Batas $2(2+3)/|\lambda|=10/|\lambda|$.
+46. $|x|$ kontinu seragam, sehingga tiap galat pendekatan tangga seragam dapat dibuat sekecil mungkin. Dengan partisi tetap, integral setiap potongan kosinus dibatasi $2/|\lambda|$ kali nilai mutlak tinggi tangga. Gabungkan kedua batas seperti bukti umum; limit nol.
+47. Karena panjang interval 3 dan $|\sin|\le1$, galat paling besar $3\eta$.
+48. Jumlah nilai mutlak tinggi tangga paling besar 15. Batas $30/|\lambda|$. Memilih $|\lambda|\gt 3000$ menjamin galat kurang dari $0{,}01$.
+49. Identitas $\cos^2 u=(1+\cos 2u)/2$ memberi $1/2+\sin(2\lambda)/(4\lambda)$, menuju $1/2$. Jika ditulis $f_\lambda=\cos(\lambda x)$, fungsi bobot bergantung pada $\lambda$, bukan fungsi tetap.
+50. Dengan linearitas, integral tersebut adalah dua integral berbobot sinus dan kosinus, masing-masing menuju nol. Kontinuitas $f$ cukup berdasarkan argumen fungsi tangga; tidak perlu turunan kontinu.
+
+#### Evaluasi penguasaan
+
+1. Turunkan rumus siklik untuk $\int e^{ax}\sin(bx)\,dx$ dengan integral berjangkar pada $x=0$. Tuliskan kasus $a=b=0$ terpisah.
+2. Hitung $\int_0^\pi e^{-2x}\cos x\,dx$.
+3. Hitung $\int x^3e^{-2x}\,dx$ melalui reduksi.
+4. Hitung $\int x(\ln x)^3\,dx$ pada $x\gt 0$.
+5. Temukan $y$ dengan $y'''=6x$, $y(0)=1$, $y'(0)=2$, $y''(0)=3$ menggunakan kernel.
+6. Buktikan dengan membedakan notasi dan kondisi awal bahwa $P_m$ bukan seluruh keluarga antiturunan berulang, melainkan satu anggota yang dipilih khusus.
+7. Hitung $\int\arccos(2x)\,dx$ pada $-1/2\lt x\lt 1/2$ dengan rumus invers dan substitusi.
+8. Untuk $f(x)=x^3$ pada $[0,2]$, hitung jumlah $\int_0^2 f(x)dx+\int_0^8 f^{-1}(y)dy$. Jelaskan penanganan invers di ujung nol.
+9. Buktikan limit $\int_0^1 x^2\sin(\lambda x)dx\to0$ dengan batas eksplisit. Berikan satu nilai $|\lambda|$ yang menjamin nilai mutlak kurang dari $10^{-3}$.
+10. Bedakan dua klaim: Lemma Riemann–Lebesgue untuk fungsi Riemann-integrabel tetap dan perkiraan laju $1/|\lambda|$ bagi fungsi $C^1$. Jelaskan bagaimana keduanya dibuktikan dan mengapa klaim pertama tidak memberi klaim kedua otomatis untuk fungsi umum.
+
+##### Pembahasan evaluasi
+
+1. Definisikan $S(x),Q(x)$ dari batas nol. Untuk $b\ne0$, integrasi parsial memberi $S=[-e^{at}\cos(bt)/b]_0^x+(a/b)Q$ dan $Q=[e^{at}\sin(bt)/b]_0^x-(a/b)S$. Hilangkan $Q$; hasil $S=[e^{at}(a\sin(bt)-b\cos(bt))/(a^2+b^2)]_0^x$. Kasus $b=0,a\ne0$: $S=0$; kasus kedua nol: sinus tetap nol, sehingga $S=0$ dan $Q=x$.
+2. Evaluasi $[e^{-2x}(-2\cos x+\sin x)/5]_0^\pi$. Jawaban $2(1+e^{-2\pi})/5$.
+3. Dari rumus $n=3,a=-2$, hasil $e^{-2x}(-x^3/2-3x^2/4-3x/4-3/8)+C$.
+4. Gunakan $q=1,n=3$. Hasil $x^2[(\ln x)^3/2-3(\ln x)^2/4+3\ln x/4-3/8]+C$.
+5. $P_3=\frac12\int_0^x6t(x-t)^2dt$. Ekspansi memberi $3(x^2\cdot x^2/2-2x\cdot x^3/3+x^4/4)=x^4/4$. Tambahkan $1+2x+3x^2/2$. Turunan ketiga $6x$.
+6. Semua $P_m^{(j)}(a)=0$ untuk $j\lt m$. Jika $y^{(m)}=f$, maka $(y-P_m)^{(m)}=0$. Dengan Teorema Nilai Rata-rata berulang, selisih adalah polinomial derajat paling tinggi $m-1$. Pilihan semua nilai awal nol memaksa polinomial tersebut nol.
+7. $u=2x$, $dx=du/2$. Hasil $x\arccos(2x)-\sqrt{1-4x^2}/2+C$.
+8. Integral pertama $[x^4/4]_0^2=4$. Integral kedua $[3y^{4/3}/4]_0^8=12$. Jumlah 16, luas persegi panjang $2\times8$. Rumus invers dibuktikan pada interior dengan turunan tak nol; kontinuitas kedua integran dan limit batas menuju nol memperluas kesamaan ke interval tertutup.
+9. Pembilang batas adalah $|0|+|1|+\int_0^12x dx=2$. Batas $2/|\lambda|$; $|\lambda|=2001$ cukup.
+10. Untuk $C^1$, satu langkah integrasi parsial memberi konstanta yang melibatkan nilai ujung dan integral $|f'|$. Untuk fungsi Riemann-integrabel, pendekatan fungsi tangga membuat selisih integral kecil terlepas dari frekuensi, lalu frekuensi dipilih besar untuk fungsi tangga tetap. Konstanta batas fungsi tangga dapat bertambah ketika toleransi diperkecil. Jadi argumen kedua hanya menghasilkan limit, bukan suatu konstanta laju tunggal.
+
+#### Ringkasan dan pemeriksaan diri
+
+- Bisakah saya menjelaskan mengapa dua integral siklik menjadi sistem dua persamaan, bukan jalan buntu?
+- Apakah saya selalu menangani parameter nol sebelum membagi?
+- Dapatkah saya menurunkan rekursi dan menyebutkan indeks dasar?
+- Apakah saya memahami kernel antiturunan berulang dan peran kondisi awal?
+- Bisakah saya memilih cabang invers dan memeriksa tanda ketika invers menurun?
+- Dapatkah saya membuktikan pembatalan osilasi untuk fungsi tangga, kontinu, dan Riemann-integrabel?
+- Apakah saya dapat membedakan sebuah limit menuju nol dari perkiraan laju konvergensi?
+
+Jangan menghafal rumus tambahan sebelum dapat menjawab pertanyaan tersebut dengan alasan yang jelas.
+
+#### Kredit sumber dan batas cakupan
+
+- **R6, Mark Zegarelli, *Calculus II For Dummies*, 2008, Bab 6, hlm. 135–150 (terutama 146–150):** pengintegralan parsial berulang, tabel diferensiasi–integrasi dan siklus produk eksponensial/trigonometri. Tabel dibahas pada bagian A; di sini siklus diformalkan dengan batas tetap dan kasus parameter nol. Pemilihan faktor pada buku adalah heuristik, bukan aturan universal.
+- **R4, Michael Spivak, *Calculus*, edisi keempat, Bab 19, hlm. 366–368, latihan 14 dan 16–22 hlm. 388, latihan 33–34 hlm. 391:** integrasi parsial berulang, perhatian pada konstanta integral, invers dan rumus reduksi, antiturunan berulang serta Lemma Riemann–Lebesgue. Pendukung: Bab 12 latihan 21 hlm. 242 (primitif fungsi invers), Bab 14 latihan 9–10 hlm. 298 dan latihan 14 hlm. 299 (integrasi berulang dan invers), Bab 15 latihan 26 hlm. 320 (fungsi tangga dan Lemma Riemann–Lebesgue untuk fungsi Riemann-integrabel). Keluarga latihan lanjut Bab 19 hlm. 392–398 tentang Abel, integral tak wajar, gamma, Wallis, Gaussian, dan integral Dirichlet ditempatkan pada bab berikutnya yang sesuai; bagian ini tidak menyatakan semuanya sudah diajarkan.
+- **R3, Silvanus P. Thompson, *Calculus Made Easy*, Bab XX hlm. 227–234, Bab XXI hlm. 235–242 (terutama 239–240):** integrasi parsial dan pasangan integral eksponensial–sinus/kosinus, berikut motivasi persamaan diferensial. Rumus umum di sini disertai bukti yang menjaga konstanta integrasi, parameter nol dan orientasi batas; aplikasi ODE akan dikembangkan pada domain Calc II bagian ODE.
+
+Seluruh contoh, latihan dan evaluasi ditulis secara mandiri. Bagian ini mencakup CII03.05–08.
+
+### CII 3.1 C — Evaluasi integrasi parsial dan pembatalan osilasi
+
+Integrasi parsial memindahkan turunan dari satu faktor ke faktor lain. Ia berguna jika pemindahan itu membuat masalah lebih sederhana atau menghasilkan identitas yang dapat diselesaikan. Tidak berarti pilihan pertama selalu berhasil.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal masing-masing. Untuk antiturunan, beri domain dan konstanta per interval. Untuk integral tentu, pertahankan suku batas sampai terbukti lenyap. Pada integral osilasi, bedakan batas galat dari teorema konvergensi.
+
+#### 2. Soal utama
+
+##### A — Dasar produk dan pilihan faktor
+
+**A1.** Turunkan $\int_a^b u v'\,dx=[uv]_a^b-\int_a^b u'v\,dx$ dari FTC. Nyatakan hipotesis sederhana yang cukup.
+
+**A2.** Hitung $\int x e^{2x}dx$.
+
+**A3.** Hitung $\int x^2\ln x\,dx$ pada $x\gt 0$.
+
+**A4.** Hitung $\int\arctan(2x)\,dx$.
+
+**A5.** Hitung $\int_1^e\ln x\,dx$ menggunakan bagian batas.
+
+**A6.** Untuk $\int x\cos(x^2)dx$, apakah parts pilihan pertama yang baik? Selesaikan dengan metode lebih pendek.
+
+##### B — Pengulangan dan reduksi
+
+**B1.** Hitung $\int x^3e^x dx$ menggunakan parts iteratif.
+
+**B2.** Hitung $\int x^2\sin x\,dx$.
+
+**B3.** Turunkan recurrence $I_n=\int x^n e^{ax}dx$ untuk integer nonnegatif $n$ dan $a\ne0$. Jelaskan apa yang terjadi jika $a=0$.
+
+**B4.** Turunkan recurrence $J_n=\int(\ln x)^n dx$ pada $x\gt 0$, integer $n\ge1$, lalu hitung $J_3$.
+
+**B5.** Temukan fungsi $F$ yang memenuhi $F''(x)=x^2$, $F(0)=F'(0)=0$, melalui integral berulang dan bentuk convolution.
+
+**B6.** Gunakan parts untuk $\int_0^1 x e^{-x}dx$; jangan memakai simbol $C$ pada evaluasi definite.
+
+##### C — Siklik, fungsi invers dan cabang
+
+**C1.** Hitung $\int e^{2x}\cos 3x\,dx$ melalui siklus atau verifikasi formula yang diturunkan.
+
+**C2.** Hitung $\int e^{-x}\sin 2x\,dx$.
+
+**C3.** Hitung $I=\int_0^{\pi/2} e^x\sin x\,dx$ melalui dua integral definite yang saling berhubungan.
+
+**C4.** Mengapa menulis dua antiturunan masing-masing dengan konstanta berbeda, lalu memperlakukan konstanta itu seolah-olah sama dalam persamaan siklik, bisa membingungkan? Jelaskan cara yang sah.
+
+**C5.** Buktikan formula $\int f^{-1}(y)dy=yf^{-1}(y)-F(f^{-1}(y))+C$ pada cabang yang sesuai, dengan $F'=f$.
+
+**C6.** Gunakan formula itu untuk mencari $\int\ln y\,dy$ dengan $f(x)=e^x$, $y\gt 0$.
+
+##### D — Pembatalan osilasi dan batas
+
+**D1.** Untuk $f\in C^1[a,b]$, buktikan $\int_a^b f(x)\sin(kx)\,dx=O(1/|k|)$ saat $|k|\to\infty$.
+
+**D2.** Hitung $\int_0^\pi x\sin(nx)dx$ untuk integer $n\ge1$ dan periksa limit.
+
+**D3.** Hitung $\int_0^1 x\cos(kx)dx$ untuk $k\ne0$, lalu nyatakan bound sederhana untuk $|k|\ge1$.
+
+**D4.** Jelaskan bagaimana mengaproksimasi fungsi kontinu pada interval kompak dengan fungsi tangga untuk memperluas hasil Riemann–Lebesgue.
+
+**D5.** Apakah dari $\int_a^b f(x)\sin(kx)dx\to0$ dapat disimpulkan bahwa $f(x)\sin(kx)\to0$ di semua titik? Berikan contoh.
+
+**D6.** Mengapa menggunakan parts pada integral improper membutuhkan limit suku batas? Gunakan $\int_1^\infty x e^{-x}dx$ sebagai ilustrasi.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan formula parts berulang $m$ kali dengan sisa, lalu jelaskan kapan tabel benar-benar berhenti untuk polinomial.
+
+**T2.** Turunkan formula umum
+
+```math
+\int e^{ax}\sin(bx)dx=
+\frac{e^{ax}}{a^2+b^2}(a\sin bx-b\cos bx)+C
+```
+
+untuk $(a,b)\ne(0,0)$, termasuk perlakuan $a=0$ atau $b=0$.
+
+**T3.** Buktikan untuk kontinu $f$ pada $[0,b]$, bahwa $F_m(x)=\int_0^x\frac{(x-t)^{m-1}}{(m-1)!}f(t)dt$ merupakan antiturunan berulang orde $m$ dengan nilai awal nol sampai orde $m-1$.
+
+**T4.** Buktikan Riemann–Lebesgue untuk fungsi Riemann-integrabel $f$ pada interval berhingga dengan aproksimasi fungsi tangga dalam integral absolut (bukan hanya uniform approximation).
+
+#### 4. Pembahasan A
+
+**A1.** Jika $u,v$ terdiferensialkan kontinu pada interval tertutup, aturan produk memberi $(uv)'=u'v+uv'$. Integralkan dan gunakan FTC:
+
+```math
+[uv]_a^b=\int_a^b u'v\,dx+\int_a^b uv'\,dx.
+```
+
+Pindahkan integral pertama. Hipotesis $C^1$ sederhana dan cukup, meski bukan syarat terlemah yang mungkin.
+
+**A2.** Ambil $u=x$, $dv=e^{2x}dx$, $v=e^{2x}/2$, $du=dx$. Maka
+
+```math
+\int xe^{2x}dx=\frac{xe^{2x}}2-\frac{e^{2x}}4+C.
+```
+
+**A3.** Pilih $u=\ln x$, $dv=x^2dx$. Maka $v=x^3/3$, $du=dx/x$. Hasil
+
+```math
+\frac{x^3}{3}\ln x-\frac{x^3}{9}+C.
+```
+
+**A4.** Pilih $u=\arctan(2x)$, $dv=dx$. Lalu
+
+```math
+\int\arctan(2x)dx=x\arctan(2x)-\int\frac{2x}{1+4x^2}dx
+=x\arctan(2x)-\frac14\ln(1+4x^2)+C.
+```
+
+Argumen log selalu positif.
+
+**A5.** $[x\ln x]_1^e-\int_1^e1dx=e-(e-1)=1$.
+
+**A6.** Aturan rantai terbalik lebih langsung: $u=x^2$, $du=2xdx$, hasil $\frac12\sin(x^2)+C$. Parts dengan $dv=\cos(x^2)dx$ memerlukan primitif yang tidak tersedia elementer; jadi pilihan itu tidak menyederhanakan.
+
+#### 5. Pembahasan B
+
+**B1.** Turunkan polinomial berturut-turut dan integralkan $e^x$ berulang. Karena turunan keempat polinomial nol,
+
+```math
+\int x^3e^xdx=e^x(x^3-3x^2+6x-6)+C.
+```
+
+Turunan ekspresi dalam kurung plus dirinya menghasilkan $x^3$.
+
+**B2.** Satu langkah memberi $-x^2\cos x+2\int x\cos x\,dx$. Integral kecil $x\sin x+\cos x$. Maka $-x^2\cos x+2x\sin x+2\cos x+C$.
+
+**B3.** Pilih $u=x^n$, $dv=e^{ax}dx$, sehingga
+
+```math
+I_n=\frac{x^ne^{ax}}a-\frac{n}{a}I_{n-1},\qquad I_0=\frac{e^{ax}}a.
+```
+
+Identitas dipahami up to constant, atau tetapkan semua primitif pada titik dasar dengan suku batas yang konsisten. Jika $a=0$, integrand $x^n$ dan antiturunan $x^{n+1}/(n+1)+C$; formula pembagian oleh $a$ tidak sah.
+
+**B4.** $u=(\ln x)^n$, $dv=dx$ memberi $x(\ln x)^n-nJ_{n-1}$, $J_0=x$. Oleh sebab itu
+
+```math
+J_3=x\big((\ln x)^3-3(\ln x)^2+6\ln x-6\big)+C.
+```
+
+**B5.** Pertama $F'(x)=\int_0^x t^2dt=x^3/3$. Kemudian $F=x^4/12$. Bentuk convolution
+
+```math
+F(x)=\int_0^x(x-t)t^2dt
+=x\frac{x^3}{3}-\frac{x^4}{4}=\frac{x^4}{12}.
+```
+
+Keduanya memenuhi initial conditions, dan selisih dua solusi mempunyai turunan kedua nol serta nilai awal nol, sehingga identik.
+
+**B6.** Pilih $u=x$, $dv=e^{-x}dx$, $v=-e^{-x}$. Maka
+
+```math
+\int_0^1xe^{-x}dx=[-xe^{-x}]_0^1+\int_0^1e^{-x}dx
+=1-\frac2e.
+```
+
+#### 6. Pembahasan C
+
+**C1.** Formula untuk cosine dengan $a=2,b=3$ adalah
+
+```math
+\int e^{2x}\cos3x\,dx
+=\frac{e^{2x}}{13}(2\cos3x+3\sin3x)+C.
+```
+
+Verifikasi: saat diferensiasi, suku sinus saling batal, koefisien cosine menjadi $4+9=13$.
+
+**C2.** Gunakan $a=-1,b=2$. Hasil
+
+```math
+\frac{e^{-x}}5(-\sin2x-2\cos2x)+C.
+```
+
+Turunannya $e^{-x}\sin2x$.
+
+**C3.** Tetapkan $I=\int_0^{\pi/2}e^x\sin x dx$, $J=\int_0^{\pi/2}e^x\cos x dx$. Parts dengan faktor $e^x$ diintegralkan memberi
+
+```math
+I=[e^x\sin x]_0^{\pi/2}-J=e^{\pi/2}-J,
+\quad J=[e^x\cos x]_0^{\pi/2}+I=-1+I.
+```
+
+Substitusi menghasilkan $2I=e^{\pi/2}+1$, jadi $I=(e^{\pi/2}+1)/2$.
+
+**C4.** Antiturunan merupakan kelas fungsi yang berbeda konstanta. Jika menulis dua identitas dengan konstanta yang berbeda tanpa memperhatikan relasinya, mengeliminasi simbol integral dapat tampak memberi identitas tidak konsisten. Gunakan integral definite dengan titik dasar sama, atau kerjakan identitas modulo konstanta dan tambahkan satu konstanta akhir yang bebas. Selalu periksa dengan turunan.
+
+**C5.** Definisikan $h=f^{-1}$ pada cabang dengan inverse differentiable. Turunkan ekspresi kandidat:
+
+```math
+\frac{d}{dy}\big(yh(y)-F(h(y))\big)
+=h(y)+yh'(y)-f(h(y))h'(y)=h(y).
+```
+
+Syarat $f(h(y))=y$, sehingga suku terakhir membatalkan yang tengah. Ini berlaku ketika rantai sah pada interval yang dipilih.
+
+**C6.** $f(x)=e^x$, $F(x)=e^x$, $h(y)=\ln y$ untuk $y\gt 0$. Formula memberi $y\ln y-e^{\ln y}+C=y\ln y-y+C$.
+
+#### 7. Pembahasan D
+
+**D1.** Untuk $k\ne0$, parts dengan $v=-\cos(kx)/k$ memberikan
+
+```math
+\int_a^b f(x)\sin(kx)dx
+=\left[-\frac{f(x)\cos(kx)}k\right]_a^b+
+\frac1k\int_a^b f'(x)\cos(kx)dx.
+```
+
+Nilai absolut paling tinggi $(|f(a)|+|f(b)|+\int_a^b|f'|dx)/|k|$. Pembilang konstan terhadap $k$, sehingga bound yang diminta.
+
+**D2.** Dengan formula D1 dan integral $\cos(nx)$ pada $[0,\pi]$ yang nol,
+
+```math
+\int_0^\pi x\sin(nx)dx=-\frac{\pi(-1)^n}{n}.
+```
+
+Limit nol.
+
+**D3.** Parts memberi
+
+```math
+\int_0^1x\cos(kx)dx
+=\frac{\sin k}{k}+\frac{\cos k-1}{k^2}.
+```
+
+Untuk $|k|\ge1$, nilai absolut paling tinggi $1/|k|+2/k^2\le3/|k|$.
+
+**D4.** Kontinuitas pada kompak memberi uniform continuity. Buat partisi cukup halus sehingga ada fungsi tangga $s$ dengan $\sup|f-s|\lt \epsilon/(2(b-a))$. Integral dari $s\sin(kx)$ adalah penjumlahan berhingga integral sinus pada subinterval, masing-masing menuju nol dengan bound $O(1/|k|)$. Sementara selisih dari $f$ dibatasi oleh $\int|f-s|dx\lt \epsilon/2$. Untuk $|k|$ cukup besar, kontribusi $s$ juga kurang dari $\epsilon/2$, jadi hasil $f$ menuju nol. Tidak menyatakan laju universal $1/k$ untuk semua fungsi kontinu.
+
+**D5.** Tidak. Ambil $f=1$ pada $[0,\pi]$. Integral $\sin(kx)$ menuju nol, tetapi di $x=\pi/2$ untuk integer $k=1,2,3,\ldots$, nilainya bergantian $1,0,-1,0$ dan tidak memiliki limit nol. Pembatalan integral tidak sama dengan pointwise convergence.
+
+**D6.** Definisikan integral sebagai limit $R\to\infty$. Pada interval hingga,
+
+```math
+\int_1^Rxe^{-x}dx=[-xe^{-x}]_1^R+\int_1^R e^{-x}dx.
+```
+
+Karena $Re^{-R}\to0$, suku batas sah dihapus pada limit, bukan sebelum diperiksa. Hasil $e^{-1}+e^{-1}=2/e$.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Ambil $v_j$ sebagai antiturunan ke-$j$ dari $v_0$, dan $u^{(j)}$ turunan ke-$j$ dari $u$. Formula berulang untuk $\int uv_0$:
+
+```math
+\int uv_0=
+\sum_{j=0}^{m-1}(-1)^ju^{(j)}v_{j+1}
++(-1)^m\int u^{(m)}v_m.
+```
+
+Bukti induksi: kasus $m=1$ ialah parts biasa. Terapkan parts pada integral sisa menggunakan derivative dari $u^{(m)}$ dan antiturunan $v_{m+1}$. Tanda suku baru dan sisa bergantian. Jika $u$ polinomial degree $d$, pilih $m\gt d$; lalu $u^{(m)}=0$ dan sisa hilang. Fungsi algebraic nonpolinomial seperti $\sqrt x$ tidak selalu berhenti.
+
+**T2.** Untuk $a,b$ nonzero, dua parts memberi persamaan linear antara $\int e^{ax}\sin bx$ dan $\int e^{ax}\cos bx$ modulo konstanta. Eliminasi memberi formula soal. Cara verifikasi yang mencakup semua kasus nonzero pair sekaligus ialah diferensiasi langsung:
+
+```math
+\frac{d}{dx}\left[e^{ax}(a\sin bx-b\cos bx)\right]
+=(a^2+b^2)e^{ax}\sin bx.
+```
+
+Jika $a=0,b\ne0$, hasil $-\cos bx/b+C$. Jika $b=0,a\ne0$, integrand nol dan formula memberi konstanta. Jika keduanya nol, integrand nol; jangan pakai pembagi $a^2+b^2=0$.
+
+**T3.** Untuk $m=1$, $F_1=\int_0^x f(t)dt$ dan FTC memberi $F_1'=f$, $F_1(0)=0$. Untuk $m\gt 1$, diferensiasikan kernel terhadap $x$. Batas atas memberikan suku nol karena $(x-x)^{m-1}=0$. Maka $F_m'=F_{m-1}$. Dengan induksi, turunan ke-$m$ ialah $f$; turunan sebelumnya bernilai nol di nol karena seluruh integral batas sama. Diferensiasi dalam kasus polinomial kernel ini dapat diperoleh dari ekspansi binomial hingga dan aturan produk/FTC, sehingga tidak membutuhkan asumsi umum pertukaran integral dan derivative.
+
+**T4.** Karena $f$ Riemann-integrabel, pilih partisi dengan jumlah Darboux atas dan bawah berbeda kurang dari $\epsilon/2$. Ambil fungsi tangga $s$ dari nilai infimum pada setiap subinterval (nilai endpoint dapat diatur tanpa memengaruhi integral). Maka $\int_a^b|f-s|dx\lt \epsilon/2$. Untuk setiap subinterval $[p,q]$, integral $\sin(kx)$ paling tinggi $2/|k|$ dalam nilai absolut. Karena $s$ memiliki jumlah langkah berhingga, $\int s(x)\sin(kx)dx\to0$. Gabungkan dengan bound selisih $\int|f-s|\cdot|\sin(kx)|dx\le\int|f-s|dx$. Hasilnya integral $f$ menuju nol. Bukti cosine analog. Ini tidak menyatakan bahwa setiap fungsi pointwise integrable yang takbounded memenuhi theorem tanpa kerangka integral tambahan.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target 77/96 poin dan 17/24 pada tiap kelompok. Jika belum mampu menjelaskan pemindahan derivative dan suku batas, ulangi teorema awal. Jika gagal siklik atau recurrence, tetapkan titik dasar agar konstanta tidak membingungkan.
+
+Kredit R6 Zegarelli Bab 6 hlm.135–150, R4 Spivak Ch19 hlm.363–398 (khususnya bagian parts, recurrence, convolution dan osilasi), R3 Thompson–Gardner XX–XXI hlm.227–242. Semua soal dan solusi orisinal; sumber memakai heuristic/tabel dan beberapa batas perlu hipotesis eksplisit. Lemma Riemann–Lebesgue dibuktikan tanpa mengklaim seluruh teori Fourier.
+
+### Bab 4.1 A — Integral trigonometri dan strategi paritas
+
+**Prasyarat:** identitas sudut, inverse trig, aturan rantai, substitusi dan integrasi parsial.
+
+**Tujuan:** memilih identitas atau substitusi berdasarkan bentuk integran, menghitung hasil, lalu memeriksa domain dan turunan.
+
+#### 1. Enam primitif trigonometri dan domainnya
+
+*Trigonometri* berasal dari Yunani *trigōnon* (segitiga) dan *metron* (ukuran). Dalam integral, hubungan geometris tersebut berguna karena memberi identitas yang memungkinkan satu bentuk fungsi diganti dengan bentuk lain.
+
+Kita mulai dengan enam fungsi. Sudut dalam satuan radian.
+
+| Integran | Salah satu primitif | Domain interval |
+|---|---|---|
+| $\sin x$ | $-\cos x$ | seluruh real |
+| $\cos x$ | $\sin x$ | seluruh real |
+| $\tan x$ | $-\ln\lvert\cos x\rvert$ | $\cos x\ne0$ |
+| $\cot x$ | $\ln\lvert\sin x\rvert$ | $\sin x\ne0$ |
+| $\sec x$ | $\ln\lvert\sec x+\tan x\rvert$ | $\cos x\ne0$ |
+| $\csc x$ | $\ln\lvert\csc x-\cot x\rvert$ | $\sin x\ne0$ |
+
+Setiap hasil harus ditambah konstanta $C$ pada sebuah interval terhubung. Fungsi-fungsi yang memiliki kutub perlu dipisahkan per interval. *Kutub* (*pole*) dalam konteks ini berarti titik singular tempat fungsi tak terbatas seperti tangent di $x=\pi/2$. Ini tidak sama dengan titik yang hilang tetapi limitnya hingga.
+
+Dua baris pertama mengikuti langsung dari turunan sinus dan kosinus. Kita buktikan empat baris berikut agar tidak sekadar menghafal.
+
+##### Tangent dan cotangent
+
+Pada interval $\cos x\ne0$, tulis $\tan x=\sin x/\cos x$. Pilih $u=\cos x$ dan $du=-\sin x\,dx$.
+
+```math
+\int\tan x\,dx=-\int\frac{du}{u}=-\ln|\cos x|+C.
+```
+
+Pada interval $\sin x\ne0$, tulis $\cot x=\cos x/\sin x$. Pilih $u=\sin x$.
+
+```math
+\int\cot x\,dx=\ln|\sin x|+C.
+```
+
+Bentuk alternatif $\ln|\sec x|$ ekuivalen dengan $-\ln|\cos x|$. Nilai mutlak bukan dekorasi: kosinus atau sinus mungkin negatif pada interval yang sah.
+
+##### Secant
+
+Kita ingin membentuk turunan logaritma. Perhatikan turunan berikut.
+
+```math
+(\sec x+\tan x)'=\sec x\tan x+\sec^2x
+=\sec x(\sec x+\tan x).
+```
+
+Apabila $\cos x\ne0$, identitas $(\sec x+\tan x)(\sec x-\tan x)=1$ membuktikan kedua faktor tidak nol. Maka kita boleh membagi.
+
+```math
+\sec x=\frac{(\sec x+\tan x)'}{\sec x+\tan x}.
+```
+
+```math
+\int\sec x\,dx=\ln|\sec x+\tan x|+C.
+```
+
+Bentuk lain dapat dibuktikan lewat pecahan parsial sederhana. Karena $\sec x=\cos x/(1-\sin^2 x)$,
+
+```math
+\sec x=\frac12\left(\frac{\cos x}{1+\sin x}
++\frac{\cos x}{1-\sin x}\right).
+```
+
+Setelah integrasi, diperoleh $\tfrac12\ln|(1+\sin x)/(1-\sin x)|+C$. Pada domain secant, kedua penyebut tak nol. Kedua bentuk primitif itu ekuivalen; periksa turunan atau identitas $\sec x+\tan x=(1+\sin x)/\cos x$.
+
+##### Cosecant
+
+```math
+(\csc x-\cot x)'=-\csc x\cot x+\csc^2x
+=\csc x(\csc x-\cot x).
+```
+
+Identitas $(\csc x-\cot x)(\csc x+\cot x)=1$ menjamin faktor tidak nol ketika $\sin x\ne0$.
+
+```math
+\int\csc x\,dx=\ln|\csc x-\cot x|+C
+=-\ln|\csc x+\cot x|+C.
+```
+
+Jangan mengganti $\ln|\csc x-\cot x|$ dengan $\ln(\csc x-\cot x)$ tanpa memeriksa tanda.
+
+##### Hubungan dengan primitif kuadrat dan produk
+
+Kita juga akan memakai
+
+```math
+\int\sec^2x\,dx=\tan x+C,\qquad
+\int\csc^2x\,dx=-\cot x+C,
+```
+
+```math
+\int\sec x\tan x\,dx=\sec x+C,\qquad
+\int\csc x\cot x\,dx=-\csc x+C.
+```
+
+Semua mengikuti turunan yang sudah dipelajari. Kita bukan mengalikan dua antiturunan untuk mendapatkan antiturunan produk.
+
+Apabila suatu identitas menyederhanakan $\tan x\cos x$ menjadi $\sin x$, primitif $-\cos x+C$ berlaku di interval tempat integran asal terdefinisi. Titik $\cos x=0$ tetap dikecualikan oleh ekspresi asal, meskipun hasil penyederhanaan mempunyai perpanjangan kontinu.
+
+#### 2. Pangkat sinus dan kosinus: paritas dan batas cabang
+
+*Paritas* berasal dari Latin *paritas*, kesetaraan. Dalam bilangan bulat, paritas menyatakan perbedaan genap dan ganjil. Kita mempergunakan paritas pangkat untuk menyimpan faktor yang bisa menjadi diferensial.
+
+Pertimbangkan integral
+
+```math
+\int\sin^m x\cos^n x\,dx.
+```
+
+Untuk pangkat bulat tak negatif, ada tiga strategi utama:
+
+- Jika $m$ ganjil, simpan satu $\sin x$ dan ubah sisanya menjadi kosinus.
+- Jika $n$ ganjil, simpan satu $\cos x$ dan ubah sisanya menjadi sinus.
+- Jika keduanya genap, gunakan identitas sudut ganda pada kuadrat; akan dibahas di §3.
+
+Pangkat nol adalah genap tetapi tidak perlu direduksi jika sudah hilang. Jika kedua pangkat ganjil, kedua strategi sah. Pilih yang menghasilkan aljabar lebih pendek.
+
+##### Pangkat sinus ganjil
+
+Misalnya $\int\sin^3x\cos^4x\,dx$. Pisahkan satu sinus.
+
+```math
+\int(\sin^2x)\cos^4x\sin x\,dx
+=\int(1-\cos^2x)\cos^4x\sin x\,dx.
+```
+
+Substitusi $u=\cos x$, $du=-\sin xdx$.
+
+```math
+-\int(1-u^2)u^4\,du
+=-\frac{u^5}{5}+\frac{u^7}{7}+C.
+```
+
+Kembali ke variabel asal:
+
+```math
+-\frac{\cos^5x}{5}+\frac{\cos^7x}{7}+C.
+```
+
+Turunkan: $\cos^4x\sin x-\cos^6x\sin x=(1-\cos^2x)\cos^4x\sin x$, tepat integran.
+
+##### Pangkat kosinus ganjil
+
+```math
+\int\sin^2x\cos^5x\,dx.
+```
+
+Pisahkan satu kosinus. Gunakan $\cos^4x=(1-\sin^2x)^2$, lalu $u=\sin x$.
+
+```math
+\int u^2(1-u^2)^2\,du
+=\frac{u^3}{3}-\frac{2u^5}{5}+\frac{u^7}{7}+C.
+```
+
+Hasilnya diperoleh dengan mengganti $u$ oleh $\sin x$.
+
+##### Jika kedua pangkat ganjil
+
+```math
+\int\sin^3x\cos x\,dx
+=\frac{\sin^4x}{4}+C.
+```
+
+Jika kita memilih $u=\cos x$ dengan menyimpan sinus, diperoleh
+
+```math
+-\int(1-u^2)u\,du=-\frac{\cos^2x}{2}
++\frac{\cos^4x}{4}+C.
+```
+
+Kedua hasil berbeda konstanta. Memang $\sin^4x/4=(1-2\cos^2x+\cos^4x)/4$.
+
+##### Pangkat pecahan atau negatif
+
+Metode ganjil masih dapat dipakai jika pangkat ganjil yang dipisahkan adalah bilangan bulat positif, sedangkan pangkat lainnya merupakan real yang terdefinisi pada interval.
+
+Contoh dengan pecahan:
+
+```math
+\int\sin^5x\sqrt{\cos x}\,dx,\qquad \cos x\gt 0.
+```
+
+Dengan $u=\cos x$,
+
+```math
+-\int(1-u^2)^2u^{1/2}\,du
+=-\frac23u^{3/2}+\frac47u^{7/2}-\frac2{11}u^{11/2}+C.
+```
+
+Kembalikan $u=\cos x$. Ini integral pangkat real pada $u\gt 0$. Kita tidak mengklaim akar $\cos x$ real ketika kosinus negatif.
+
+Contoh pangkat negatif:
+
+```math
+\int\sin^3x\cos^{-2}x\,dx,\qquad \cos x\ne0.
+```
+
+Gunakan $u=\cos x$.
+
+```math
+-\int(1-u^2)u^{-2}\,du
+=u^{-1}+u+C.
+```
+
+Hasil $\sec x+\cos x+C$.
+
+Jika eksponen lain negatif satu, perlu log. Misalnya
+
+```math
+\int\sin^3x\cos^{-1}x\,dx
+=-\int(u^{-1}-u)\,du
+=-\ln|\cos x|+\frac12\cos^2x+C.
+```
+
+Jangan otomatis memakai kata "polinomial": hasil substitusi bisa mengandung pangkat negatif atau pecahan. Jika pangkat ganjil yang dipisahkan sendiri negatif, bagian kuadrat sisa juga mungkin negatif sehingga menghasilkan fungsi rasional, bukan polinomial hingga.
+
+Untuk eksponen pecahan dengan basis negatif, tentukan apakah definisi realnya sah (misalnya akar pangkat ganjil) dan pertahankan cabang yang konsisten sepanjang transformasi. Cara aman untuk pangkat real umum ialah bekerja pada interval basis positif. Pada contoh akar, titik basis nol dapat diperiksa sebagai batas jika perlu, tidak diasumsikan sebagai interior diferensiabilitas.
+
+#### 3. Reduksi sudut, pangkat genap dan produk frekuensi berbeda
+
+Identitas setengah sudut berasal dari rumus sudut ganda $\cos2x=\cos^2x-\sin^2x$ dan identitas $\sin^2x+\cos^2x=1$.
+
+```math
+\sin^2x=\frac{1-\cos2x}{2},\qquad
+\cos^2x=\frac{1+\cos2x}{2}.
+```
+
+*Reduksi* berasal dari Latin *reducere*, membawa kembali. Di sini kita membawa integral berpangkat tinggi kembali ke integral yang lebih sederhana.
+
+Contoh:
+
+```math
+\int\sin^2x\,dx=\frac x2-\frac{\sin2x}{4}+C,
+```
+
+```math
+\int\cos^2x\,dx=\frac x2+\frac{\sin2x}{4}+C.
+```
+
+Faktor $1/4$ muncul karena $\int\cos2x\,dx=\tfrac12\sin2x$.
+
+##### Dua pangkat genap sekaligus
+
+```math
+\sin^2x\cos^2x=\frac14\sin^22x
+=\frac18(1-\cos4x).
+```
+
+Maka
+
+```math
+\int\sin^2x\cos^2x\,dx=\frac x8-\frac{\sin4x}{32}+C.
+```
+
+Untuk $\cos^4x$:
+
+```math
+\cos^4x=\frac14(1+2\cos2x+\cos^22x)
+=\frac38+\frac12\cos2x+\frac18\cos4x.
+```
+
+Karena itu
+
+```math
+\int\cos^4x\,dx
+=\frac38x+\frac14\sin2x+\frac1{32}\sin4x+C.
+```
+
+Identitas dapat dipakai berulang untuk pangkat genap lebih tinggi. Jika bentuk hasil mengandung pangkat ganjil kosinus, strategi pada §2 dapat digunakan dengan faktor skala sudut yang tepat. Tidak perlu mengembangkan seluruh ekspresi jika ada identitas lebih pendek.
+
+##### Produk dua frekuensi
+
+Dari rumus penjumlahan dan pengurangan sudut, kita memperoleh
+
+```math
+2\sin A\cos B=\sin(A+B)+\sin(A-B),
+```
+
+```math
+2\cos A\cos B=\cos(A-B)+\cos(A+B),
+```
+
+```math
+2\sin A\sin B=\cos(A-B)-\cos(A+B).
+```
+
+Misalkan $m,n$ konstanta real. Jika $m\ne n$ dan $m\ne-n$, maka
+
+```math
+\int\sin(mx)\cos(nx)\,dx
+=-\frac{\cos((m+n)x)}{2(m+n)}
+-\frac{\cos((m-n)x)}{2(m-n)}+C.
+```
+
+```math
+\int\cos(mx)\cos(nx)\,dx
+=\frac{\sin((m-n)x)}{2(m-n)}
++\frac{\sin((m+n)x)}{2(m+n)}+C.
+```
+
+```math
+\int\sin(mx)\sin(nx)\,dx
+=\frac{\sin((m-n)x)}{2(m-n)}
+-\frac{\sin((m+n)x)}{2(m+n)}+C.
+```
+
+Jangan menggunakan formula pembagi frekuensi apabila $m\pm n=0$. Tangani suku frekuensi nol sebelum integrasi. Kosinus nol adalah satu, sedangkan sinus nol adalah nol.
+
+Contoh:
+
+```math
+\int\cos(5x)\cos(2x)\,dx
+=\frac{\sin3x}{6}+\frac{\sin7x}{14}+C.
+```
+
+Untuk frekuensi sama yang tidak nol:
+
+```math
+\int\cos^2(mx)\,dx=\frac x2+\frac{\sin(2mx)}{4m}+C.
+```
+
+Bila $m=0$, integran langsung satu, hasil $x+C$. Bila $m=-n\ne0$, kosinus genap sehingga produk kosinus tetap kuadrat, tetapi produk sinus berubah tanda karena sinus ganjil. Untuk $\sin(mx)\cos(mx)$ dengan $m\ne0$ kita mendapat $\sin^2(mx)/(2m)+C$, sedangkan bila $m=0$ integrannya nol.
+
+##### Rumus reduksi dengan integrasi parsial
+
+Sebagai alternatif identitas sudut, tuliskan $S_n=\int\sin^n x\,dx$ untuk $n\ge2$ bilangan bulat. Uraikan $\sin^{n-1}x\sin x$, pilih $u=\sin^{n-1}x$, $dv=\sin xdx$.
+
+```math
+S_n=-\sin^{n-1}x\cos x
++(n-1)\int\sin^{n-2}x\cos^2x\,dx.
+```
+
+Ganti $\cos^2x=1-\sin^2x$.
+
+```math
+nS_n=-\sin^{n-1}x\cos x+(n-1)S_{n-2}.
+```
+
+Jadi
+
+```math
+S_n=-\frac{\sin^{n-1}x\cos x}{n}
++\frac{n-1}{n}S_{n-2}.
+```
+
+Suku basis $S_0=x$ dan $S_1=-\cos x$ dengan konstanta akhir. Demikian pula jika $C_n=\int\cos^n x\,dx$, pilih $u=\cos^{n-1}x,dv=\cos xdx$:
+
+```math
+C_n=\frac{\cos^{n-1}x\sin x}{n}
++\frac{n-1}{n}C_{n-2}.
+```
+
+Setiap penggunaan menurunkan pangkat dua. Persamaan primitif di atas dibaca modulo konstanta; setelah selesai tambahkan konstanta bebas. Untuk integral tentu, gunakan batas pada setiap suku ujung. Rumus ini juga akan membantu pembahasan integral Wallis di bagian mendatang.
+
+#### 4. Pangkat tangent, secant, cotangent dan cosecant
+
+Keluarga tangent/secant bertumpu pada
+
+```math
+1+\tan^2x=\sec^2x,\quad
+(\tan x)'=\sec^2x,\quad
+(\sec x)'=\sec x\tan x.
+```
+
+Untuk $\tan^m x\sec^n x$ dengan pangkat bulat tak negatif, pisahkan menurut faktor yang tersedia. Semua manipulasi berlaku pada interval $\cos x\ne0$.
+
+##### Secant berpangkat genap positif
+
+Jika $n\ge2$ genap, simpan $\sec^2x$. Ganti sisa secant dengan pangkat $(1+\tan^2x)$ dan pilih $u=\tan x$.
+
+```math
+\int\tan^3x\sec^4x\,dx
+=\int\tan^3x(1+\tan^2x)\sec^2x\,dx.
+```
+
+```math
+=\int u^3(1+u^2)\,du
+=\frac{\tan^4x}4+\frac{\tan^6x}6+C.
+```
+
+Ini juga berlaku jika $m=0$. Contoh $\int\sec^4x\,dx=\int(1+u^2)\,du=\tan x+\tan^3x/3+C$.
+
+##### Tangent berpangkat ganjil dengan secant
+
+Jika $m\ge1$ ganjil dan $n\ge1$, simpan $\sec x\tan x$. Ubah sisa tangent menjadi $(\sec^2x-1)$, lalu pilih $u=\sec x$.
+
+```math
+\int\tan^3x\sec^3x\,dx
+=\int(\sec^2x-1)\sec^2x(\sec x\tan x)\,dx.
+```
+
+```math
+=\int(u^2-1)u^2\,du
+=\frac{\sec^5x}5-\frac{\sec^3x}3+C.
+```
+
+Bila kedua strategi berlaku, pilih yang mengurangi jumlah suku setelah ekspansi. Jangan menyimpan faktor $\sec x$ jika $n=0$ tanpa memunculkannya dengan identitas yang sah.
+
+##### Tangent murni
+
+Tuliskan $T_n=\int\tan^n x\,dx$. Untuk bilangan bulat $n\ge2$:
+
+```math
+T_n=\int\tan^{n-2}x(\sec^2x-1)\,dx
+=\frac{\tan^{n-1}x}{n-1}-T_{n-2}.
+```
+
+Basis $T_0=x$, $T_1=-\ln|\cos x|$.
+
+Contoh:
+
+```math
+T_3=\frac{\tan^2x}2+\ln|\cos x|+C.
+```
+
+Untuk pangkat genap,
+
+```math
+T_4=\frac{\tan^3x}3-\tan x+x+C.
+```
+
+Turunan suku kuadrat atau kubik menimbulkan $\sec^2x$; identitas $\sec^2x-1=\tan^2x$ memastikan hasilnya.
+
+##### Secant ganjil dan rumus reduksi secant
+
+Tuliskan $U_n=\int\sec^n x\,dx$ untuk $n\ge2$. Pilih $u=\sec^{n-2}x$, $dv=\sec^2x dx$, sehingga $v=\tan x$ dan $du=(n-2)\sec^{n-2}x\tan x\,dx$.
+
+```math
+U_n=\sec^{n-2}x\tan x
+-(n-2)\int\sec^{n-2}x\tan^2x\,dx.
+```
+
+Gunakan $\tan^2x=\sec^2x-1$.
+
+```math
+(n-1)U_n=\sec^{n-2}x\tan x+(n-2)U_{n-2}.
+```
+
+Jadi
+
+```math
+U_n=\frac{\sec^{n-2}x\tan x}{n-1}
++\frac{n-2}{n-1}U_{n-2}.
+```
+
+Untuk basis $U_0=x$ dan $U_1=\ln|\sec x+\tan x|$.
+
+Kasus penting:
+
+```math
+U_3=\frac12\sec x\tan x+
+\frac12\ln|\sec x+\tan x|+C.
+```
+
+Verifikasi turunan suku produk pertama:
+
+```math
+(\sec x\tan x)'=\sec x\tan^2x+\sec^3x=2\sec^3x-\sec x.
+```
+
+Setelah dibagi dua dan ditambah turunan log yang dibagi dua, tersisa $\sec^3x$.
+
+Untuk $U_5$, satu langkah lagi memberi
+
+```math
+U_5=\frac14\sec^3x\tan x+\frac38\sec x\tan x+
+\frac38\ln|\sec x+\tan x|+C.
+```
+
+##### Tangent genap dan secant ganjil
+
+Jika $m\gt 0$ genap dan $n$ ganjil, ubah semua tangent melalui $\tan^2x=\sec^2x-1$.
+
+```math
+\int\tan^2x\sec^3x\,dx=U_5-U_3.
+```
+
+Masukkan rumus di atas:
+
+```math
+\frac14\sec^3x\tan x-\frac18\sec x\tan x
+-\frac18\ln|\sec x+\tan x|+C.
+```
+
+Tidak ada keharusan menghafal formula setiap pangkat; rumus reduksi menurunkannya dari pangkat dasar.
+
+##### Keluarga cotangent dan cosecant
+
+Di interval $\sin x\ne0$:
+
+```math
+1+\cot^2x=\csc^2x,\quad
+(\cot x)'=-\csc^2x,\quad
+(\csc x)'=-\csc x\cot x.
+```
+
+Jika cosecant berpangkat genap positif, simpan $\csc^2x$ dan pilih $u=\cot x$. Jika cotangent ganjil dan cosecant tersedia, simpan $\cot x\csc x$ dan pilih $u=\csc x$. Kedua substitusi membawa tanda negatif.
+
+Contoh:
+
+```math
+\int\cot^2x\csc^4x\,dx
+=-\int u^2(1+u^2)\,du
+=-\frac{\cot^3x}{3}-\frac{\cot^5x}{5}+C.
+```
+
+```math
+\int\cot^3x\csc^2x\,dx=-\frac{\cot^4x}{4}+C.
+```
+
+Jika kita mendefinisikan $K_n=\int\cot^n x\,dx$, dengan $n\ge2$, identitas kuadrat memberi
+
+```math
+K_n=-\frac{\cot^{n-1}x}{n-1}-K_{n-2},
+```
+
+dengan $K_0=x,\ K_1=\ln|\sin x|$.
+
+Untuk $V_n=\int\csc^n x\,dx$, pilih $u=\csc^{n-2}x$, $dv=\csc^2x dx$. Karena $v=-\cot x$ dan $du=-(n-2)\csc^{n-2}x\cot xdx$, diperoleh
+
+```math
+V_n=-\csc^{n-2}x\cot x-(n-2)
+\int\csc^{n-2}x\cot^2x\,dx.
+```
+
+Maka
+
+```math
+V_n=-\frac{\csc^{n-2}x\cot x}{n-1}
++\frac{n-2}{n-1}V_{n-2}.
+```
+
+Basis $V_0=x$, $V_1=\ln|\csc x-\cot x|$. Kasus kubik:
+
+```math
+V_3=-\frac12\csc x\cot x+
+\frac12\ln|\csc x-\cot x|+C.
+```
+
+Jika cotangent genap positif dan cosecant ganjil, ubah semua cotangent ke cosecant lalu gunakan reduksi.
+
+##### Menata ulang kombinasi yang tidak familiar
+
+Ada tiga pasangan identitas yang dapat membantu.
+
+| Fungsi | Dalam sin dan cos | Dalam tan dan sec | Dalam cot dan csc |
+|---|---|---|---|
+| $\sin x$ | $\sin x$ | $\tan x/\sec x$ | $1/\csc x$ |
+| $\cos x$ | $\cos x$ | $1/\sec x$ | $\cot x/\csc x$ |
+| $\tan x$ | $\sin x/\cos x$ | $\tan x$ | $1/\cot x$ |
+| $\cot x$ | $\cos x/\sin x$ | $1/\tan x$ | $\cot x$ |
+| $\sec x$ | $1/\cos x$ | $\sec x$ | $\csc x/\cot x$ |
+| $\csc x$ | $1/\sin x$ | $\sec x/\tan x$ | $\csc x$ |
+
+Gunakan identitas hanya pada domain bersama. Jika salah satu ekspresi perantara menambah titik terlarang, lakukan analisis lokal dan jangan menghapus batasan tanpa pembuktian.
+
+Contoh:
+
+```math
+\frac{\cos^3x}{\sin^5x}=\cot^3x\csc^2x.
+```
+
+Pilih $u=\cot x$ sehingga $du=-\csc^2x dx$. Primitifnya $-\cot^4x/4+C$.
+
+Bentuk lain:
+
+```math
+\frac{\tan x}{\cos^2x}=\tan x\sec^2x,
+```
+
+langsung cocok dengan $u=\tan x$, hasil $\tan^2x/2+C$.
+
+Untuk pangkat negatif, bentuk ulang ke pasangan yang memberi pola terbaik bila mungkin. Metode paritas di atas dijamin menghasilkan reduksi mudah pada pangkat bulat tak negatif dan faktor yang disyaratkan. Jangan mengasumsikan hal yang sama untuk pangkat real sebarang. Contohnya $\sqrt{\sec^2x}=|\sec x|$, bukan $\sec x$ pada setiap interval.
+
+##### Peta keputusan
+
+Mulai dengan menentukan interval sah. Sederhanakan identitas, lalu lihat apakah salah satu turunan sudah cocok sebagai faktor. Jika tidak, pilih paritas atau sudut ganda. Gunakan reduksi ketika pangkat tinggi atau muncul secant/cosecant ganjil. Selalu periksa hasil dengan turunan.
+
+Substitusi dalam bab ini mengganti nilai trig yang merupakan fungsi dari $x$. Bab lanjutan akan menggunakan fungsi trig untuk mengganti $x$ sendiri dan mengintegralkan bentuk radikal kuadrat.
+
+#### Latihan bertahap
+
+Tentukan interval yang tidak mengandung singularitas setiap kali integran melibatkan pembagian oleh sinus atau kosinus. Tambahkan konstanta untuk integral tak tentu.
+
+##### A. Primitif dasar dan domain
+
+1. Integralkan $4\sin x-2\cos x$.
+2. Integralkan $\tan(3x)$.
+3. Integralkan $\cot(2x+1)$.
+4. Integralkan $\sec(2x)$.
+5. Integralkan $\csc(5x)$.
+6. Integralkan $3\sec^2x-2\csc^2x$.
+7. Integralkan $\csc x\cot x-4\sec x\tan x$.
+8. Buktikan bahwa $\ln|\sec x+\tan x|$ terdefinisi di $(\pi/2,3\pi/2)$.
+9. Buktikan dua bentuk primitif cosecant pada §1 ekuivalen.
+10. Mengapa $\int_{0}^{\pi}\sec^2x\,dx$ tidak dapat dievaluasi sebagai $\tan\pi-\tan0$?
+
+##### B. Pangkat sinus dan kosinus
+
+11. Integralkan $\sin^3x$.
+12. Integralkan $\cos^3x$.
+13. Integralkan $\sin^3x\cos^2x$.
+14. Integralkan $\cos^5x\sin x$ dengan pilihan pengganti yang singkat.
+15. Integralkan $\sin^5x\cos^3x$ dengan $u=\sin x$.
+16. Integralkan $\sin^3x\cos^3x$ dengan $u=\cos x$.
+17. Integralkan $\cos^3x/\sin^2x$.
+18. Integralkan $\sin^5x/\cos x$.
+19. Integralkan $\cos^3x\sqrt{\sin x}$ pada interval $\sin x\gt 0$.
+20. Integralkan $\sin x(\cos x)^{-3/2}$ pada interval $\cos x\gt 0$.
+21. Mengapa $\sqrt{\cos^2x}=\cos x$ tidak berlaku pada seluruh real? Tuliskan identitas yang benar.
+22. Integralkan $\sin^3(2x)\cos(2x)$.
+
+##### C. Sudut ganda, frekuensi dan reduksi
+
+23. Integralkan $\sin^2(3x)$.
+24. Integralkan $\cos^2(4x)$.
+25. Integralkan $\sin^2x\cos^2x$.
+26. Integralkan $\sin^4x$ menggunakan identitas sudut ganda.
+27. Gunakan reduksi §3 untuk mendapatkan primitif $\cos^3x$ dan bandingkan dengan nomor 12.
+28. Integralkan $\sin(4x)\cos(2x)$.
+29. Integralkan $\cos(4x)\cos(x)$.
+30. Integralkan $\sin(3x)\sin(5x)$.
+31. Integralkan $\sin(-3x)\sin(3x)$.
+32. Integralkan $\cos(0x)\cos(2x)$.
+33. Hitung $\int_0^\pi\sin^2x\,dx$.
+34. Gunakan reduksi tentu untuk menghitung $\int_0^{\pi/2}\cos^4x\,dx$.
+
+##### D. Tangent dan secant
+
+35. Integralkan $\tan^2x$.
+36. Integralkan $\tan^5x$ dengan reduksi.
+37. Integralkan $\sec^4x$ memakai $u=\tan x$.
+38. Integralkan $\tan^2x\sec^4x$.
+39. Integralkan $\tan^5x\sec^2x$.
+40. Integralkan $\tan x\sec^5x$.
+41. Integralkan $\tan^3x\sec^2x$ dengan dua pilihan substitusi dan bandingkan.
+42. Integralkan $\sec^3x$.
+43. Integralkan $\sec^5x$ menggunakan rumus reduksi.
+44. Integralkan $\tan^2x\sec x$ dengan menuliskannya sebagai selisih pangkat secant.
+45. Integralkan $\tan^2(3x)\sec^2(3x)$.
+46. Integralkan $\sec^{-2}x$ pada domain asal dengan identitas.
+
+##### E. Cotangent, cosecant dan kombinasi
+
+47. Integralkan $\cot^2x$.
+48. Integralkan $\cot^3x$.
+49. Integralkan $\csc^4x$.
+50. Integralkan $\cot^4x\csc^2x$.
+51. Integralkan $\cot^3x\csc^3x$.
+52. Integralkan $\csc^3x$.
+53. Integralkan $\cot^2x\csc x$.
+54. Integralkan $\cos^2x/\sin^4x$.
+55. Integralkan $\sin x/\cos^5x$.
+56. Integralkan $(\csc x\cot x)/\sin^2x$.
+57. Integralkan $\sin x\,\cot x$ dan pertahankan domain asal.
+58. Jika $\cos x\lt 0$, tentukan $\sqrt{\sec^2x}$. Mengapa memilih cabang salah dapat mengubah tanda hasil integral?
+
+#### Pembahasan latihan
+
+1. $-4\cos x-2\sin x+C$.
+2. $-\frac13\ln|\cos3x|+C$ pada interval $\cos3x\ne0$.
+3. $\frac12\ln|\sin(2x+1)|+C$ pada interval $\sin(2x+1)\ne0$.
+4. $\frac12\ln|\sec2x+\tan2x|+C$.
+5. $\frac15\ln|\csc5x-\cot5x|+C$.
+6. $3\tan x+2\cot x+C$ pada domain bersama.
+7. $-\csc x-4\sec x+C$ pada domain bersama.
+8. Kosinus tidak nol pada interval itu. Identitas $(\sec x+\tan x)(\sec x-\tan x)=1$ membuktikan argumen modulus tidak nol, sehingga log terdefinisi.
+9. $(\csc x-\cot x)(\csc x+\cot x)=1$ sehingga modulus faktor pertama adalah kebalikan modulus faktor kedua. Ambil log.
+10. $\sec^2x$ singular di $\pi/2$, sehingga FTC proper langsung tidak berlaku melintasi titik tersebut. Masing-masing integral satu sisi divergen ke $+\infty$.
+
+11. $u=\cos x$. Integral $-\int(1-u^2)\,du=-u+u^3/3+C$; hasil $-\cos x+\cos^3x/3+C$.
+12. $u=\sin x$. Integral $\int(1-u^2)\,du=\sin x-\sin^3x/3+C$.
+13. $u=\cos x$. Integral $-\int(1-u^2)u^2du=-u^3/3+u^5/5+C$. Kembalikan kosinus.
+14. $u=\cos x$, $du=-\sin xdx$, sehingga $-\cos^6x/6+C$.
+15. $u=\sin x$. Simpan $\cos x$ dan ubah $\cos^2x=1-u^2$. Hasil $\sin^6x/6-\sin^8x/8+C$.
+16. $u=\cos x$. Integral $-\int u^3(1-u^2)\,du$, hasil $-\cos^4x/4+\cos^6x/6+C$.
+17. $u=\sin x$. Integral $\int(1-u^2)u^{-2}du=-u^{-1}-u+C$. Hasil $-\csc x-\sin x+C$.
+18. $u=\cos x$. Hasil
+```math
+-\int(1-u^2)^2u^{-1}\,du
+=-\ln|\cos x|+\cos^2x-\frac{\cos^4x}4+C.
+```
+19. $u=\sin x\gt 0$, integral $\int(1-u^2)u^{1/2}\,du=\frac23u^{3/2}-\frac27u^{7/2}+C$. Kembalikan $u$.
+20. $u=\cos x\gt 0$. $-\int u^{-3/2}du=2/\sqrt{\cos x}+C$.
+21. Akar kuadrat utama nonnegatif, sehingga $\sqrt{\cos^2x}=|\cos x|$. Jika $\cos x\lt 0$, hasil $-\cos x$.
+22. $u=\sin2x$, $du=2\cos2x dx$. Hasil $\sin^4(2x)/8+C$.
+
+23. $\sin^2(3x)=(1-\cos6x)/2$, hasil $x/2-\sin6x/12+C$.
+24. $\cos^2(4x)=(1+\cos8x)/2$, hasil $x/2+\sin8x/16+C$.
+25. $\sin^2x\cos^2x=(1-\cos4x)/8$, hasil $x/8-\sin4x/32+C$.
+26. $\sin^4x=3/8-\cos2x/2+\cos4x/8$. Hasil $3x/8-\sin2x/4+\sin4x/32+C$.
+27. $C_3=\cos^2x\sin x/3+(2/3)\sin x+C$. Dengan $\cos^2x=1-\sin^2x$, hasil tepat nomor 12.
+28. Produk sama dengan $(\sin6x+\sin2x)/2$. Hasil $-\cos6x/12-\cos2x/4+C$.
+29. Produk sama dengan $(\cos3x+\cos5x)/2$. Hasil $\sin3x/6+\sin5x/10+C$.
+30. Produk sama dengan $(\cos(-2x)-\cos8x)/2=(\cos2x-\cos8x)/2$. Hasil $\sin2x/4-\sin8x/16+C$.
+31. $\sin(-3x)\sin3x=-\sin^23x$, hasil $-x/2+\sin6x/12+C$.
+32. $\cos0=1$, sehingga $\sin2x/2+C$. Tidak perlu pembagi nol.
+33. Primitif $x/2-\sin2x/4$; hasil $\pi/2$.
+34. Tuliskan $I_n=\int_0^{\pi/2}\cos^n x\,dx$. Suku ujung dari reduksi hilang untuk $n\ge2$, maka $I_4=(3/4)I_2=(3/4)(1/2)I_0=3\pi/16$.
+
+35. Identitas $\tan^2x=\sec^2x-1$ memberi $\tan x-x+C$.
+36. $T_5=\tan^4x/4-T_3=\tan^4x/4-\tan^2x/2-\ln|\cos x|+C$.
+37. $\int(1+u^2)du=\tan x+\tan^3x/3+C$.
+38. $u=\tan x$, integral $\int u^2(1+u^2)du=\tan^3x/3+\tan^5x/5+C$.
+39. $u=\tan x$; hasil $\tan^6x/6+C$.
+40. $u=\sec x$, $du=\sec x\tan xdx$. Integral $\int u^4du=\sec^5x/5+C$.
+41. Dengan $u=\tan x$, hasil $\tan^4x/4+C$. Dengan $u=\sec x$, integral $\int(u^2-1)u\,du=\sec^4x/4-\sec^2x/2+C$. Selisih kedua bentuk konstan karena $\sec^2x=1+\tan^2x$.
+42. $\frac12\sec x\tan x+\frac12\ln|\sec x+\tan x|+C$.
+43. $\frac14\sec^3x\tan x+\frac38\sec x\tan x+\frac38\ln|\sec x+\tan x|+C$.
+44. $\tan^2x\sec x=\sec^3x-\sec x$, hasil $\frac12\sec x\tan x-\frac12\ln|\sec x+\tan x|+C$.
+45. $u=\tan3x$, $du=3\sec^2(3x)dx$. Hasil $\tan^3(3x)/9+C$.
+46. $\sec^{-2}x=\cos^2x$, hasil $x/2+\sin2x/4+C$ pada domain $\cos x\ne0$.
+
+47. $\cot^2x=\csc^2x-1$, hasil $-\cot x-x+C$.
+48. Reduksi $K_3=-\cot^2x/2-K_1$, hasil $-\cot^2x/2-\ln|\sin x|+C$.
+49. $u=\cot x$, integral $-\int(1+u^2)du=-\cot x-\cot^3x/3+C$.
+50. $u=\cot x$, hasil $-\cot^5x/5+C$.
+51. $u=\csc x$, integran menjadi $-(u^2-1)u^2du$. Hasil $-\csc^5x/5+\csc^3x/3+C$.
+52. $-\csc x\cot x/2+\ln|\csc x-\cot x|/2+C$.
+53. $\cot^2x\csc x=\csc^3x-\csc x$. Hasil $-\csc x\cot x/2-\ln|\csc x-\cot x|/2+C$.
+54. Integran $\cot^2x\csc^2x$, hasil $-\cot^3x/3+C$.
+55. $u=\cos x$, integral $-\int u^{-5}du=\sec^4x/4+C$.
+56. Integran $\csc^3x\cot x$. $u=\csc x$, $du=-\csc x\cot xdx$. Hasil $-\csc^3x/3+C$.
+57. Integran sama dengan $\cos x$ pada $\sin x\ne0$. Primitif $\sin x+C$ pada tiap interval tersebut.
+58. $\sqrt{\sec^2x}=|\sec x|=-\sec x$ sebab secant negatif ketika kosinus negatif. Mengganti dengan $\sec x$ akan membalik tanda integran dan hasil pada interval tersebut.
+
+#### Evaluasi mandiri
+
+Masing-masing soal empat poin: satu untuk domain/metode, dua untuk pembuktian atau langkah hitung, satu untuk kesimpulan dan pemeriksaan. Target 32/40.
+
+1. Turunkan primitif $\csc x$ tanpa mengutip tabel.
+2. Integralkan $\tan x+\sec x$ pada interval $(\pi/2,3\pi/2)$. Jelaskan domain log.
+3. Integralkan $\sin^3x\cos^5x$ dengan menyimpan satu sinus.
+4. Integralkan $\cos^3x/\sqrt{\sin x}$ pada interval $\sin x\gt 0$.
+5. Integralkan $\cos^4(2x)$.
+6. Integralkan $\sin(7x)\sin(2x)$ dan $\sin(2x)\sin(-2x)$; gunakan aturan frekuensi tanpa pembagian nol.
+7. Buktikan rumus reduksi $\int\sec^n x\,dx$ untuk bilangan bulat $n\ge2$.
+8. Integralkan $\tan^4x\sec^2x$ dan $\tan^4x$; jelaskan perbedaan metode.
+9. Integralkan $\cot^2x\csc^3x$ dengan reduksi.
+10. Sederhanakan $\frac{\cos^3x}{\sin^6x}$ ke pasangan cot/csc dan integralkan. Periksa melalui turunan.
+
+#### Pembahasan evaluasi
+
+1. $(\csc x-\cot x)'=\csc x(\csc x-\cot x)$. Identitas dengan faktor pasangan menunjukkan argumen tidak nol. Maka
+```math
+\int\csc xdx=\int\frac{(\csc x-\cot x)'}{\csc x-\cot x}dx
+=\ln|\csc x-\cot x|+C.
+```
+2. Hasil $-\ln|\cos x|+\ln|\sec x+\tan x|+C$. Kosinus negatif namun tidak nol di interval tersebut; argumen $\sec x+\tan x$ juga tidak nol. Nilai mutlak diperlukan agar log real.
+3. Simpan $\sin x$, ubah $\sin^2x=1-\cos^2x$. Dengan $u=\cos x$:
+```math
+-\int (1-u^2)u^5du
+=-\frac{\cos^6x}6+\frac{\cos^8x}8+C.
+```
+4. Simpan $\cos x$. $u=\sin x\gt 0$:
+```math
+\int(1-u^2)u^{-1/2}du
+=2\sqrt{\sin x}-\frac25(\sin x)^{5/2}+C.
+```
+5. $\cos^4(2x)=3/8+\cos4x/2+\cos8x/8$. Hasil $3x/8+\sin4x/8+\sin8x/64+C$.
+6. Produk pertama $(\cos5x-\cos9x)/2$, hasil $\sin5x/10-\sin9x/18+C$. Produk kedua $-\sin^22x=-(1-\cos4x)/2$, hasil $-x/2+\sin4x/8+C$.
+7. Pisahkan $\sec^{n-2}x\sec^2x$. Gunakan bagian dengan $u=\sec^{n-2}x$ dan $dv=\sec^2x dx$. Hasil
+```math
+U_n=\sec^{n-2}x\tan x-(n-2)(U_n-U_{n-2}).
+```
+Pindahkan $U_n$ sehingga
+```math
+U_n=\frac{\sec^{n-2}x\tan x}{n-1}+\frac{n-2}{n-1}U_{n-2}.
+```
+Penyebut tak nol karena $n\ge2$.
+8. Integral pertama langsung $u=\tan x$, hasil $\tan^5x/5+C$. Integral kedua tidak memiliki faktor turunan, sehingga $T_4=\tan^3x/3-T_2=\tan^3x/3-\tan x+x+C$.
+9. $\cot^2x\csc^3x=\csc^5x-\csc^3x$. Dari reduksi $V_5=-\csc^3x\cot x/4+(3/4)V_3$. Maka
+```math
+V_5-V_3=-\frac14\csc^3x\cot x+\frac18\csc x\cot x
+-\frac18\ln|\csc x-\cot x|+C.
+```
+10. Bentuknya $\cot^3x\csc^3x$ sebab $\cos^3x/\sin^6x=(\cos x/\sin x)^3(1/\sin x)^3$. Simpan $\csc x\cot x$, gunakan $u=\csc x$, $du=-\csc x\cot xdx$. Integral $-\int(u^2-1)u^2du=-\csc^5x/5+\csc^3x/3+C$. Turunan hasil ialah $\csc^5x\cot x-\csc^3x\cot x=\csc^3x\cot x(\csc^2x-1)=\csc^3x\cot^3x$, persis integran asal pada $\sin x\ne0$.
+
+#### Sumber dan batas cakupan
+
+R6 Mark Zegarelli, *Calculus II for Dummies* (2008), Ch7 hlm. 151–164 (PDF +17) dibaca langsung untuk enam primitif, pasangan trig, paritas dan bentuk negatif, reduksi secant/cosecant, serta pemilihan identitas. R4 Michael Spivak, *Calculus*, ed. 4 (2008), Ch19 hlm. 363–388 (PDF +19) bagian relevan: identitas sinus/kosinus, integrasi parsial, rumus reduksi, secant dan cosecant, keluarga latihan pangkat dan derivasi. R3 Thompson dan Gardner, *Calculus Made Easy*, ed. 1998, tabel hlm. 276–278 (PDF +7): primitif trig, rumus reduksi dan produk frekuensi berbeda.
+
+Semua contoh, turunan, penjelasan dan latihan disusun orisinal. Koreksi penting: R6 hlm. 152 memerlukan nilai mutlak pada log, hlm. 153 tanda awal integral sinus ganjil harus negatif setelah $u=\cos x$, dan transformasi pangkat pecahan/negatif membutuhkan domain real sah. Untuk produk frekuensi pada R3 hlm. 278, pembagi frekuensi harus tak nol; kasus resonansi/frekuensi nol ditangani sebelum integrasi. Pada reduksi bagian, persamaan keluarga primitif dipahami hingga konstanta.
+
+Substitusi trig bagi radikal kuadrat, pemilihan cabang sine/tangent/secant, segitiga dan substitusi alternatif merupakan materi bagian berikut. Tidak ada cakupan yang diklaim selesai untuk teknik tersebut dalam bab ini.
+
+### Substitusi trigonometri dan hiperbolik
+
+Kita sudah mengintegralkan pangkat fungsi trigonometri. Sekarang kita akan memanfaatkan identitas fungsi tersebut untuk mengubah bentuk akar yang sulit.
+
+Tujuan kita bukan menghafal tiga substitusi secara buta. Kita akan memilih variabel baru, menetapkan intervalnya, mengubah semua faktor, lalu mengembalikan hasilnya ke variabel semula.
+
+#### 5. Akar selisih kuadrat: substitusi sinus
+
+##### Mengapa sinus?
+
+Misalkan $a,b\gt 0$. Kita menjumpai akar
+
+```math
+\sqrt{a^2-bx^2}.
+```
+
+Akar bernilai real ketika $\lvert x\rvert\le a/\sqrt b$. Kita mulai pada interval terbuka agar perubahan variabel dapat dilakukan secara mulus.
+
+Dari lingkaran satuan kita mengetahui bahwa $1-\sin^2\theta=\cos^2\theta$. Karena itu kita pilih
+
+```math
+x=\frac{a}{\sqrt b}\sin\theta,\qquad
+-\frac\pi2\lt \theta\lt \frac\pi2.
+```
+
+Pada interval ini kosinus positif. Kita memperoleh
+
+```math
+\begin{aligned}
+dx&=\frac a{\sqrt b}\cos\theta\,d\theta,\\
+\sqrt{a^2-bx^2}
+&=a\sqrt{1-\sin^2\theta}\\
+&=a\lvert\cos\theta\rvert\\
+&=a\cos\theta.
+\end{aligned}
+```
+
+Langkah nilai mutlak tidak boleh dilompati. Identitas $\sqrt{u^2}=\lvert u\rvert$ berlaku untuk semua real $u$, bukan hanya ketika $u$ positif.
+
+Kata *substitusi* berasal dari Latin *substituere*, yakni menempatkan sesuatu sebagai pengganti. Dalam matematika, penggantian ini harus mempertahankan hubungan matematis antara variabel lama dan baru.
+
+##### Contoh: luas irisan elips
+
+Hitung
+
+```math
+I=\int\sqrt{25-4x^2}\,dx.
+```
+
+Pada interval $-5/2\lt x\lt 5/2$, pilih $x=(5/2)\sin\theta$. Maka
+
+```math
+I=\frac{25}{2}\int\cos^2\theta\,d\theta
+=\frac{25}{4}(\theta+\sin\theta\cos\theta)+C.
+```
+
+Bagaimana kembali ke $x$? Dari definisi substitusi,
+
+```math
+\sin\theta=\frac{2x}{5},\qquad
+\cos\theta=\frac{\sqrt{25-4x^2}}5.
+```
+
+Karena interval sudut telah ditentukan, $\theta=\arcsin(2x/5)$. Jadi
+
+```math
+I=\frac{25}{4}\arcsin\frac{2x}{5}
++\frac x2\sqrt{25-4x^2}+C.
+```
+
+Diferensiasi kedua suku menunjukkan bahwa faktor tambahan saling menghapus. Hasil turunannya adalah integran semula.
+
+Diagram segitiga dapat membantu untuk $x\ge0$: hipotenusa $5$, panjang sisi tegak $2x$, dan panjang sisi mendatar $\sqrt{25-4x^2}$.
+
+Untuk $x\lt 0$, panjang sisi tegak menjadi $2\lvert x\rvert$, tetapi koordinat tegak dan sinus tetap negatif. Jangan mengganti sinus bertanda dengan panjang sisi tanpa mengembalikan tandanya.
+
+##### Integral tentu dan titik ujung
+
+Untuk luas seluruh setengah elips,
+
+```math
+\int_{-5/2}^{5/2}\sqrt{25-4x^2}\,dx
+=\frac{25}{2}\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta
+=\frac{25\pi}{4}.
+```
+
+Integran kontinu pada kedua ujung. Jika kita memakai perubahan variabel pada interval terbuka, hasil ini diperoleh dengan mengambil limit ke kedua ujung.
+
+Namun integral $1/\sqrt{25-4x^2}$ pada interval yang sama memiliki singularitas di ujung. Integral tersebut membutuhkan definisi integral tak wajar; nilai kandidat dari primitif tidak dengan sendirinya membuktikan konvergensi.
+
+#### 6. Akar jumlah kuadrat: substitusi tangent
+
+Untuk akar $\sqrt{a^2+bx^2}$, gunakan identitas $1+\tan^2\theta=\sec^2\theta$.
+
+```math
+\begin{gathered}
+x=\frac a{\sqrt b}\tan\theta,\qquad
+-\frac\pi2\lt \theta\lt \frac\pi2,\\
+dx=\frac a{\sqrt b}\sec^2\theta\,d\theta,\qquad
+\sqrt{a^2+bx^2}=a\sec\theta.
+\end{gathered}
+```
+
+Interval ini memetakan seluruh garis real. Fungsi secant positif di sini, sehingga penghapusan nilai mutlak sah.
+
+##### Contoh: penyebut berpangkat tiga
+
+Hitung
+
+```math
+\int\frac{dx}{(16+9x^2)^{3/2}}.
+```
+
+Dengan $x=(4/3)\tan\theta$, kita mempunyai $dx=(4/3)\sec^2\theta\,d\theta$ dan penyebut $64\sec^3\theta$.
+
+```math
+\begin{aligned}
+I&=\frac1{48}\int\cos\theta\,d\theta\\
+&=\frac1{48}\sin\theta+C.
+\end{aligned}
+```
+
+Untuk kembali ke $x$, gunakan hubungan
+
+```math
+\sin\theta=\frac{3x}{\sqrt{16+9x^2}}.
+```
+
+Maka
+
+```math
+I=\frac{x}{16\sqrt{16+9x^2}}+C.
+```
+
+Periksa dengan aturan hasil bagi. Pembilang turunan bersih bernilai $16$, tepat membatalkan faktor $16$.
+
+##### Mengubah pangkat penyebut
+
+Untuk $\int dx/(a^2+bx^2)^2$, substitusi tangent memberikan
+
+```math
+\frac1{a^3\sqrt b}\int\cos^2\theta\,d\theta.
+```
+
+Pangkat empat dari akar menghasilkan $a^4\sec^4\theta$, bukan $2a^2\sec^4\theta$. Kesalahan dalam faktor tetap dapat mengubah seluruh jawaban.
+
+Hasil umum pada garis real:
+
+```math
+\int\frac{dx}{(a^2+bx^2)^2}
+=\frac{x}{2a^2(a^2+bx^2)}
++\frac{1}{2a^3\sqrt b}\arctan\frac{\sqrt b\,x}{a}+C.
+```
+
+#### 7. Akar selisih terbalik: substitusi secant
+
+Untuk $\sqrt{bx^2-a^2}$, domain real terdiri dari dua bagian terpisah: $x\ge a/\sqrt b$ atau $x\le-a/\sqrt b$.
+
+Identitas $\sec^2\theta-1=\tan^2\theta$ memberi ide
+
+```math
+x=\frac a{\sqrt b}\sec\theta.
+```
+
+Akan tetapi, pilihan sudut menentukan cabang serta tanda akar.
+
+Untuk cabang positif kita gunakan $0\lt \theta\lt \pi/2$.
+
+Untuk cabang negatif kita gunakan $\pi/2\lt \theta\lt \pi$. Di sana secant dan tangent keduanya negatif.
+
+```math
+\begin{gathered}
+dx=\frac a{\sqrt b}\sec\theta\tan\theta\,d\theta,\\
+\sqrt{bx^2-a^2}=a\lvert\tan\theta\rvert.
+\end{gathered}
+```
+
+Jadi pada cabang positif akar adalah $a\tan\theta$, sedangkan pada cabang negatif akar adalah $-a\tan\theta$.
+
+##### Contoh: logaritma pada dua cabang
+
+Hitung $\int dx/\sqrt{9x^2-4}$.
+
+Untuk $x\gt 2/3$, kita pilih $x=(2/3)\sec\theta$. Penggantian menghasilkan
+
+```math
+I=\frac13\int\sec\theta\,d\theta
+=\frac13\ln\lvert\sec\theta+\tan\theta\rvert+C.
+```
+
+Kembali ke $x$:
+
+```math
+I=\frac13\ln\left\lvert3x+\sqrt{9x^2-4}\right\rvert+C.
+```
+
+Faktor tetap $1/2$ di dalam logaritma dapat diserap ke konstanta.
+
+Apakah rumus yang sama berlaku untuk $x\lt -2/3$? Pada cabang itu, integral baru menjadi $-\frac13\int\sec\theta\,d\theta$. Karena $\tan\theta=-\sqrt{9x^2-4}/2$, hasil awalnya adalah
+
+```math
+-\frac13\ln\left\lvert3x-\sqrt{9x^2-4}\right\rvert+C.
+```
+
+Kedua bentuk berbeda hanya sebesar konstanta karena
+
+```math
+(3x+\sqrt{9x^2-4})(3x-\sqrt{9x^2-4})=4.
+```
+
+Maka rumus logaritma pertama berlaku pada kedua cabang, dengan konstanta integral yang boleh berbeda.
+
+##### Contoh dengan faktor x
+
+Hitung $\int dx/(x\sqrt{x^2-9})$.
+
+Dengan $x=3\sec\theta$, integral menjadi $\frac13\,d\theta$ pada cabang positif dan $-\frac13\,d\theta$ pada cabang negatif.
+
+Bentuk yang bekerja pada kedua cabang adalah
+
+```math
+\frac13\arccos\frac3{\lvert x\rvert}+C.
+```
+
+Untuk mengecek cabang negatif, ingat bahwa $d\lvert x\rvert/dx=-1$ ketika $x\lt 0$. Tanda turunan sesuai dengan tanda penyebut $x\sqrt{x^2-9}$.
+
+##### Peta pilihan
+
+| Akar | Variabel baru | Cabang |
+| --- | --- | --- |
+| $\sqrt{a^2-bx^2}$ | $x=(a/\sqrt b)\sin\theta$ | $-\pi/2\lt \theta\lt \pi/2$ |
+| $\sqrt{a^2+bx^2}$ | $x=(a/\sqrt b)\tan\theta$ | $-\pi/2\lt \theta\lt \pi/2$ |
+| $\sqrt{bx^2-a^2}$ | $x=(a/\sqrt b)\sec\theta$ | $0\lt \theta\lt \pi/2$ atau $\pi/2\lt \theta\lt \pi$ |
+
+Semua baris memerlukan $a,b\gt 0$. Jika salah satu nol, analisis bentuk akar langsung; jangan memakai penggantian yang membagi dengan nol.
+
+#### 8. Kuadrat sempurna dan substitusi rasional trigonometri
+
+##### Lengkapi kuadrat sebelum memilih metode
+
+Pertimbangkan
+
+```math
+x^2+6x+13=(x+3)^2+4.
+```
+
+Dengan demikian, $u=x+3$ mengubah bentuk akar menjadi $\sqrt{u^2+4}$. Setelah itu tangent atau hiperbolik dapat menghilangkan akar.
+
+Tidak semua akar memerlukan trigonometri. Contohnya,
+
+```math
+\int\frac{x+3}{\sqrt{x^2+6x+13}}\,dx
+=\sqrt{x^2+6x+13}+C.
+```
+
+Substitusi langsung $u=x^2+6x+13$ lebih singkat karena turunan kuadrat sudah muncul.
+
+Sebaliknya, untuk
+
+```math
+\int\frac{dx}{x^2+6x+13},
+```
+
+lengkapi kuadrat, lalu gunakan primitif arctangent:
+
+```math
+\frac12\arctan\frac{x+3}{2}+C.
+```
+
+Strategi yang baik dimulai dari pemeriksaan struktur, bukan dari metode yang paling rumit.
+
+##### Substitusi setengah sudut rasional
+
+Misalkan integran merupakan fungsi rasional dari $\sin x$ dan $\cos x$. Kita pilih
+
+```math
+t=\tan\frac x2.
+```
+
+Dengan identitas sudut ganda,
+
+```math
+\sin x=\frac{2t}{1+t^2},\qquad
+\cos x=\frac{1-t^2}{1+t^2}.
+```
+
+Dari diferensiasi $t$,
+
+```math
+dt=\frac12(1+t^2)\,dx,\qquad
+dx=\frac{2\,dt}{1+t^2}.
+```
+
+Karena itu, integran rasional tersebut berubah menjadi fungsi rasional dari $t$.
+
+Pada interval $((2k-1)\pi,(2k+1)\pi)$ untuk bilangan bulat $k$, fungsi $t$ terdefinisi dan dapat dibalik. Ujung interval adalah titik ketika $\tan(x/2)$ tidak terdefinisi.
+
+Apabila integran awal tetap terdefinisi di titik tersebut, singularitas ini milik representasi baru, bukan fungsi semula.
+
+##### Contoh
+
+```math
+\int\frac{dx}{3+2\cos x}
+=\int\frac{2\,dt}{5+t^2}
+=\frac2{\sqrt5}\arctan\frac{t}{\sqrt5}+C.
+```
+
+Setelah mengembalikan $t=\tan(x/2)$, kita mendapat primitif pada satu interval penggantian.
+
+Untuk integral dari $0$ ke $2\pi$, terdapat titik pemisah $\pi$. Kita harus membagi integral dan memakai limit yang sesuai. Kedua potongan memberikan total $2\pi/\sqrt5$.
+
+Jangan mengurangi nilai primitif cabang utama di $0$ dan $2\pi$ tanpa penyesuaian: kedua nilai tangent setengah sudut nol, tetapi luas integral positif.
+
+Bentuk rasional baru dapat membutuhkan pembagian polinomial atau pecahan parsial. Metode pecahan parsial akan dipelajari berikutnya.
+
+#### 9. Fungsi hiperbolik dan substitusi alternatif
+
+Fungsi sinus dan kosinus terkait dengan lingkaran. Fungsi hiperbolik terkait dengan hiperbola $X^2-Y^2=1$.
+
+Kata *hiperbola* berasal dari bahasa Yunani *hyperbolē*, yang secara harfiah berarti melampaui. Di sini kata tersebut menunjuk pada kurva tertentu, bukan pada kiasan berlebihan.
+
+Definisikan
+
+```math
+\cosh t=\frac{e^t+e^{-t}}2,\qquad
+\sinh t=\frac{e^t-e^{-t}}2.
+```
+
+Dari definisi,
+
+```math
+\cosh^2t-\sinh^2t=1,\qquad
+(\sinh t)'=\cosh t,\qquad
+(\cosh t)'=\sinh t.
+```
+
+Bentuk pertama diperoleh dengan mengurangkan dua ekspansi kuadrat. Suku eksponensial kuadrat saling menghapus dan sisanya bernilai satu.
+
+Fungsi $\sinh$ meningkat pada seluruh garis real karena $\cosh t\gt 0$. Fungsi $\cosh$ genap, mencapai minimum $1$ pada nol, dan meningkat pada $t\gt 0$.
+
+##### Fungsi invers
+
+Jika $z=\sinh t$, misalkan $w=e^t\gt 0$. Persamaan menjadi $2z=w-1/w$.
+
+```math
+w^2-2zw-1=0.
+```
+
+Satu-satunya akar positif ialah $w=z+\sqrt{z^2+1}$. Maka
+
+```math
+\operatorname{arsinh}z=\ln(z+\sqrt{z^2+1}),\qquad z\in\mathbb R.
+```
+
+Untuk $z=\cosh t$, kita pilih $t\ge0$, sehingga $w\ge1$.
+
+```math
+\operatorname{arcosh}z=\ln(z+\sqrt{z^2-1}),\qquad z\ge1.
+```
+
+Rumus arcosh tidak memberi invers tunggal jika kita membiarkan seluruh garis real menjadi domain cosh.
+
+##### Akar jumlah kuadrat dengan sinh
+
+```math
+x=\frac a{\sqrt b}\sinh t,\qquad
+dx=\frac a{\sqrt b}\cosh t\,dt,\qquad
+\sqrt{a^2+bx^2}=a\cosh t.
+```
+
+Karena cosh positif, tidak ada pergantian tanda akar. Misalnya,
+
+```math
+\int\frac{dx}{\sqrt{25+4x^2}}
+=\frac12\int dt
+=\frac12\operatorname{arsinh}\frac{2x}{5}+C.
+```
+
+Bentuk ekuivalen:
+
+```math
+\frac12\ln(2x+\sqrt{25+4x^2})+C.
+```
+
+Argumen logaritma selalu positif karena akar lebih besar dari $2\lvert x\rvert$.
+
+##### Akar selisih terbalik dengan cosh
+
+Untuk $x\gt a/\sqrt b$, pilih $x=(a/\sqrt b)\cosh t$ dengan $t\gt 0$. Akar adalah $a\sinh t$.
+
+Untuk $x\lt -a/\sqrt b$, pilih $x=-(a/\sqrt b)\cosh t$ dengan $t\gt 0$. Akar tetap $a\sinh t$, tetapi diferensial berubah tanda.
+
+Misalnya
+
+```math
+\int\frac{dx}{\sqrt{4x^2-9}}
+=\begin{cases}
+\frac12\operatorname{arcosh}(2x/3)+C_+, & x\gt 3/2,\\
+-\frac12\operatorname{arcosh}(-2x/3)+C_-, & x\lt -3/2.
+\end{cases}
+```
+
+Kedua cabang mempunyai konstanta yang independen.
+
+Dari epistemologi matematika, yaitu kajian mengenai dasar dan cara memperoleh pengetahuan yang sah (Yunani *epistēmē*, pengetahuan, dan *logos*, pembahasan), kita pelajari satu hal penting: hasil yang terlihat serupa belum tentu berlaku pada domain yang sama. Pembuktian identitas, pemilihan cabang, serta verifikasi turunan bersama-sama menentukan apakah sebuah primitif benar.
+
+#### Latihan bertahap
+
+Kerjakan pada setiap interval terbuka real tempat integran terdefinisi. Sertakan konstanta pada integral tak tentu dan jelaskan pilihan cabang bila memakai secant atau cosh negatif.
+
+
+1. Tentukan domain $\sqrt{36-9x^2}$ dan substitusi sinus yang sesuai.
+2. Turunkan $dx$ dan bentuk akar pada soal 1.
+3. Hitung $\int dx/\sqrt{36-9x^2}$.
+4. Hitung $\int\sqrt{9-x^2}\,dx$.
+5. Hitung $\int dx/\sqrt{1-16x^2}$.
+6. Hitung $\int x/\sqrt{49-x^2}\,dx$ dengan metode singkat.
+7. Hitung $\int x^2/\sqrt{16-x^2}\,dx$.
+8. Hitung $\int dx/(25-x^2)^{3/2}$.
+9. Hitung $\int dx/(4-9x^2)^{3/2}$.
+10. Hitung $\int_{-3}^3\sqrt{9-x^2}\,dx$.
+11. Jelaskan tanda sinus dan kosinus dalam substitusi sinus untuk $x=-1$, $a=2$, $b=1$.
+12. Tentukan penggantian tangent untuk $\sqrt{9+25x^2}$ beserta diferensial.
+13. Hitung $\int dx/(9+25x^2)$.
+14. Hitung $\int dx/(9+25x^2)^{3/2}$.
+15. Hitung $\int dx/(1+x^2)^2$.
+16. Hitung $\int dx/(4+x^2)^2$.
+17. Hitung $\int x/\sqrt{1+7x^2}\,dx$.
+18. Hitung $\int \sqrt{1+x^2}\,dx$.
+19. Hitung $\int x^2/(1+x^2)^{3/2}\,dx$.
+20. Hitung $\int_0^2 dx/(4+x^2)^{3/2}$.
+21. Tentukan tanda $\sec\theta,\tan\theta$ dalam cabang positif dan negatif untuk $\sqrt{x^2-16}$.
+22. Hitung $\int dx/\sqrt{x^2-16}$.
+23. Hitung $\int dx/\sqrt{25x^2-4}$.
+24. Hitung $\int dx/(x\sqrt{x^2-4})$ pada kedua cabang.
+25. Hitung $\int dx/(x^2\sqrt{x^2-1})$.
+26. Hitung $\int dx/(x^2-9)^{3/2}$.
+27. Hitung $\int x/\sqrt{4x^2-9}\,dx$.
+28. Hitung $\int\sqrt{x^2-1}\,dx$.
+29. Hitung $\int_2^3 dx/\sqrt{x^2-1}$.
+30. Jelaskan mengapa $\sqrt{\tan^2\theta}=\tan\theta$ salah untuk $\theta=3\pi/4$.
+31. Lengkapi kuadrat $x^2-8x+20$.
+32. Hitung $\int dx/(x^2-8x+20)$.
+33. Hitung $\int(x-4)\,dx/\sqrt{x^2-8x+20}$.
+34. Hitung $\int dx/\sqrt{x^2-8x+20}$.
+35. Hitung $\int dx/\sqrt{12-2x-x^2}$.
+36. Lengkapi kuadrat $x^2+2x-8$ dan tentukan dua cabang akar real.
+37. Hitung $\int dx/\sqrt{x^2+2x-8}$.
+38. Turunkan rumus $\sin x=2t/(1+t^2)$ untuk $t=\tan(x/2)$.
+39. Turunkan rumus $\cos x=(1-t^2)/(1+t^2)$.
+40. Hitung $\int dx/(2+\cos x)$ menggunakan $t$.
+41. Hitung $\int dx/(2-\cos x)$ menggunakan $t$.
+42. Hitung $\int dx/(1+\cos x)$ pada satu interval reguler.
+43. Hitung $\int_0^\pi dx/(2+\cos x)$ melalui limit.
+44. Jelaskan alasan pemisahan pada $x=\pi$ untuk integral penuh fungsi soal 40.
+45. Buktikan $\cosh^2t-\sinh^2t=1$ lewat ekspansi definisi.
+46. Buktikan bahwa $\sinh$ memiliki invers pada seluruh garis real.
+47. Hitung $\int dx/\sqrt{4+9x^2}$ dengan sinh.
+48. Hitung $\int dx/\sqrt{4x^2-1}$ menggunakan cosh pada cabang positif dan negatif.
+49. Hitung $\int\sqrt{4+x^2}\,dx$ dengan sinh dan identitas $\cosh(2t)=2\cosh^2t-1$.
+50. Hitung $\int dx/(9+x^2)^{3/2}$ dengan sinh.
+51. Turunkan $\operatorname{arsinh}x$ dari bentuk logaritmanya.
+52. Turunkan $\operatorname{arcosh}x$ untuk $x\gt 1$.
+53. Hitung $\int dx/\sqrt{x^2+2x+2}$ lewat translasi dan sinh.
+54. Berikan contoh akar yang lebih mudah ditangani oleh substitusi langsung daripada trigonometrik.
+
+#### Pembahasan latihan
+
+1. Domain $[-2,2]$. Pilih $x=2\sin\theta$ pada $(-\pi/2,\pi/2)$.
+2. $dx=2\cos\theta\,d\theta$; akar $6\cos\theta$ sebab kosinus positif.
+3. Faktor baru $1/3$, sehingga hasil $\frac13\arcsin(x/2)+C$.
+4. Pilih $x=3\sin\theta$. Integral menjadi $9\int\cos^2\theta\,d\theta$. Hasil $\frac x2\sqrt{9-x^2}+\frac92\arcsin(x/3)+C$.
+5. $u=4x$, hasil $\frac14\arcsin(4x)+C$.
+6. Dengan $u=49-x^2$, diperoleh $-\sqrt{49-x^2}+C$.
+7. $x=4\sin\theta$ memberi $16\int\sin^2\theta\,d\theta$. Hasil $8\arcsin(x/4)-\frac x2\sqrt{16-x^2}+C$.
+8. Diferensiasi $x/\sqrt{25-x^2}$ memberi $25/(25-x^2)^{3/2}$. Hasil $\frac{x}{25\sqrt{25-x^2}}+C$.
+9. Dengan pemeriksaan yang sama, hasil $\frac{x}{4\sqrt{4-9x^2}}+C$.
+10. Ini luas setengah lingkaran berjari-jari $3$, yakni $9\pi/2$; substitusi sinus juga memberi $9\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta$.
+11. $\sin\theta=-1/2$ dan $\cos\theta=\sqrt3/2$. Segitiga memakai panjang positif, tetapi koordinat tegak negatif.
+12. $x=(3/5)\tan\theta$, $dx=(3/5)\sec^2\theta\,d\theta$, akar $3\sec\theta$.
+13. $u=5x/3$ memberi $\frac1{15}\arctan(5x/3)+C$.
+14. Penggantian memberi $\frac1{45}\int\cos\theta\,d\theta$; hasil $\frac{x}{9\sqrt{9+25x^2}}+C$.
+15. $x=\tan\theta$ memberi $\int\cos^2\theta\,d\theta$; hasil $\frac{x}{2(1+x^2)}+\frac12\arctan x+C$.
+16. Rumus pangkat dua dengan $a=2,b=1$ memberi $\frac{x}{8(4+x^2)}+\frac1{16}\arctan(x/2)+C$.
+17. $u=1+7x^2$ memberi $\sqrt{1+7x^2}/7+C$.
+18. $x=\tan\theta$ memberi $\int\sec^3\theta\,d\theta$. Gunakan reduksi secant. Hasil $\frac12[x\sqrt{1+x^2}+\ln(x+\sqrt{1+x^2})]+C$.
+19. Tulis $x^2=(1+x^2)-1$. Integran menjadi $1/\sqrt{1+x^2}-1/(1+x^2)^{3/2}$. Hasil $\operatorname{arsinh}x-x/\sqrt{1+x^2}+C$.
+20. Primitif $x/(4\sqrt{4+x^2})$ memberi $\sqrt2/8$.
+21. Pada $0\lt \theta\lt \pi/2$ keduanya positif; pada $\pi/2\lt \theta\lt \pi$ keduanya negatif dan $\lvert\tan\theta\rvert=-\tan\theta$.
+22. Karena akar lebih kecil dari $\lvert x\rvert$, argumen $x+\sqrt{x^2-16}$ tidak nol. Hasil $\ln\lvert x+\sqrt{x^2-16}\rvert+C$.
+23. $u=5x$ memberi $\frac15\ln\lvert5x+\sqrt{25x^2-4}\rvert+C$.
+24. Hasil $\frac12\arccos(2/\lvert x\rvert)+C$. Turunannya bertanda negatif pada cabang negatif.
+25. Hasil $\sqrt{x^2-1}/x+C$. Diferensiasi memberi $[x^2-(x^2-1)]/[x^2\sqrt{x^2-1}]$.
+26. Hasil $-x/(9\sqrt{x^2-9})+C$. Tanda minus muncul karena turunan $x/\sqrt{x^2-9}$ mempunyai pembilang $-9$.
+27. $u=4x^2-9$ memberi $\sqrt{4x^2-9}/4+C$.
+28. Gunakan integrasi parsial atau secant. Hasil $\frac12[x\sqrt{x^2-1}-\ln\lvert x+\sqrt{x^2-1}\rvert]+C$.
+29. Nilai $\ln((3+\sqrt8)/(2+\sqrt3))$.
+30. $\tan(3\pi/4)=-1$ sedangkan akar kuadrat dari $1$ bernilai $1$.
+31. $(x-4)^2+4$.
+32. Translasi $u=x-4$ memberi $\frac12\arctan((x-4)/2)+C$.
+33. Hasil $\sqrt{x^2-8x+20}+C$.
+34. Hasil $\operatorname{arsinh}((x-4)/2)+C$.
+35. $12-2x-x^2=13-(x+1)^2$. Hasil $\arcsin((x+1)/\sqrt{13})+C$.
+36. $(x+1)^2-9$. Domain akar $x\le-4$ atau $x\ge2$.
+37. Hasil $\ln\lvert x+1+\sqrt{x^2+2x-8}\rvert+C$, pada masing-masing cabang terbuka.
+38. $\sin x=2\sin(x/2)\cos(x/2)$. Bagi pembilang dan penyebut bentuk ini dengan $\cos^2(x/2)$ menggunakan $1=\sin^2(x/2)+\cos^2(x/2)$.
+39. $\cos x=\cos^2(x/2)-\sin^2(x/2)$. Operasi yang sama memberi $(1-t^2)/(1+t^2)$.
+40. Integral baru $2\int dt/(3+t^2)$. Hasil $\frac2{\sqrt3}\arctan(t/\sqrt3)+C$.
+41. Integral baru $2\int dt/(1+3t^2)$. Hasil $\frac2{\sqrt3}\arctan(\sqrt3t)+C$.
+42. Integral baru $\int dt$ sehingga hasil $\tan(x/2)+C$.
+43. Pada $0\le x\lt \pi$, $t$ bergerak dari nol menuju tak hingga. Nilai integral $\frac2{\sqrt3}(\pi/2)=\pi/\sqrt3$.
+44. Fungsi $t=\tan(x/2)$ tidak terdefinisi di $\pi$. Integran asal kontinu, tetapi representasi $t$ membutuhkan dua interval dan konstanta primitif yang diselaraskan.
+45. Ekspansi memberi $(e^{2t}+2+e^{-2t})/4-(e^{2t}-2+e^{-2t})/4=1$.
+46. Turunannya $\cosh t\gt 0$, sehingga meningkat ketat. Limitnya $-\infty$ dan $+\infty$ pada kedua ujung garis real; teorema nilai antara memberi surjektivitas.
+47. $x=(2/3)\sinh t$ mengubah integral menjadi $(1/3)\int dt$. Hasil $\frac13\operatorname{arsinh}(3x/2)+C$.
+48. Untuk $x\gt 1/2$, hasil $\frac12\operatorname{arcosh}(2x)+C_+$. Untuk $x\lt -1/2$, hasil $-\frac12\operatorname{arcosh}(-2x)+C_-$.
+49. $x=2\sinh t$ memberi $4\int\cosh^2t\,dt=2t+\sinh(2t)+C$. Kembalikan $t$ dan dapatkan $\frac x2\sqrt{4+x^2}+2\operatorname{arsinh}(x/2)+C$.
+50. $x=3\sinh t$ memberi $\frac19\int dt/\cosh^2t$. Turunan $\tanh t=\sinh t/\cosh t$ adalah $1/\cosh^2t$. Hasil $x/(9\sqrt{9+x^2})+C$.
+51. Turunan logaritma ialah $(1+x/\sqrt{x^2+1})/(x+\sqrt{x^2+1})=1/\sqrt{x^2+1}$.
+52. Dengan operasi serupa, hasil $1/\sqrt{x^2-1}$ pada $x\gt 1$.
+53. Bentuk kuadrat $(x+1)^2+1$, hasil $\operatorname{arsinh}(x+1)+C$.
+54. Misalnya $\int x\sqrt{x^2+5}\,dx$. Dengan $u=x^2+5$ langsung diperoleh $(x^2+5)^{3/2}/3+C$.
+
+#### Evaluasi mandiri
+
+Jangan lihat pembahasan sebelum mengerjakan. Setiap soal bernilai empat poin: satu pemilihan strategi dan domain, dua manipulasi yang benar, satu verifikasi atau interpretasi.
+
+1. Hitung $\int\sqrt{16-9x^2}\,dx$ dan nyatakan interval kerja.
+2. Hitung $\int dx/(36+4x^2)^{3/2}$ dengan tangent.
+3. Hitung $\int dx/(x\sqrt{x^2-25})$ dan buktikan berlaku pada cabang negatif.
+4. Hitung $\int\sqrt{9x^2-4}\,dx$ pada kedua cabang.
+5. Hitung $\int_{-2}^2\sqrt{4-x^2}\,dx$ dengan penggantian sinus.
+6. Hitung $\int dx/\sqrt{7+6x-x^2}$ melalui kuadrat sempurna.
+7. Hitung $\int_0^{2\pi}dx/(4+\cos x)$ dengan penggantian setengah sudut dan titik pemisah.
+8. Turunkan invers sinh dengan menyelesaikan persamaan kuadrat dalam $e^t$.
+9. Hitung $\int\sqrt{9+x^2}\,dx$ menggunakan fungsi hiperbolik.
+10. Bandingkan metode langsung dan substitusi trigonometri untuk $\int x\,dx/\sqrt{13+4x^2}$. Jelaskan mana yang lebih sederhana.
+
+#### Pembahasan evaluasi
+
+1. Interval $-4/3\lt x\lt 4/3$. Pilih $x=(4/3)\sin\theta$. Integral baru ialah $(16/3)\int\cos^2\theta\,d\theta$. Kembalikan variabel:
+
+   ```math
+   \frac x2\sqrt{16-9x^2}+\frac83\arcsin(3x/4)+C.
+   ```
+
+   Diferensiasi kedua suku memberi akar semula.
+
+2. Ambil $x=3\tan\theta$. Integral menjadi $\frac1{72}\int\cos\theta\,d\theta$, lalu hasilnya
+
+   ```math
+   \frac{x}{36\sqrt{36+4x^2}}+C.
+   ```
+
+   Domain seluruh real. Turunan hasil memberi penyebut berpangkat tiga.
+
+3. Pada $\lvert x\rvert\gt 5$, hasilnya
+
+   ```math
+   \frac15\arccos\frac5{\lvert x\rvert}+C.
+   ```
+
+   Untuk $x\lt  -5$, tuliskan $5/\lvert x\rvert=-5/x$. Turunannya $5/x^2$. Turunan arccos memberi $-1/(x^2\sqrt{1-25/x^2})=1/(x\sqrt{x^2-25})$. Tanda negatif dipertahankan.
+
+4. Gunakan $u=3x$, lalu primitif akar selisih terbalik:
+
+   ```math
+   \frac x2\sqrt{9x^2-4}-\frac23\ln\lvert3x+\sqrt{9x^2-4}\rvert+C.
+   ```
+
+   Domain $x\lt -2/3$ atau $x\gt 2/3$. Konstanta boleh berbeda pada kedua cabang. Diferensiasi menggunakan turunan log $3/\sqrt{9x^2-4}$.
+
+5. Ambil $x=2\sin\theta$ dan batas $-\pi/2$ sampai $\pi/2$.
+
+   ```math
+   4\int_{-\pi/2}^{\pi/2}\cos^2\theta\,d\theta=2\pi.
+   ```
+
+   Integran kontinu di ujung; hasil merupakan luas setengah lingkaran.
+
+6. $7+6x-x^2=16-(x-3)^2$. Pilih $x-3=4\sin\theta$, pada $-1\lt x\lt 7$. Hasil $\arcsin((x-3)/4)+C$.
+
+7. Integral baru $2\int dt/(5+3t^2)$. Primitifnya $\frac2{\sqrt{15}}\arctan(t\sqrt{3/5})$. Dari $0$ ke $\pi$, $t$ menuju $+\infty$; dari $\pi$ ke $2\pi$, $t$ bermula dari $-\infty$ menuju nol.
+
+   ```math
+   I=\frac\pi{\sqrt{15}}+\frac\pi{\sqrt{15}}=\frac{2\pi}{\sqrt{15}}.
+   ```
+
+   Kedua potongan positif; hasil nol dari pengurangan cabang yang salah harus ditolak.
+
+8. $2z=e^t-e^{-t}$. Letakkan $w=e^t\gt 0$, sehingga $w^2-2zw-1=0$. Akar $z-\sqrt{z^2+1}$ negatif, dan akar positif $z+\sqrt{z^2+1}$. Maka $\operatorname{arsinh}z=\ln(z+\sqrt{z^2+1})$. Domain seluruh real.
+
+9. $x=3\sinh t$. Integral menjadi $9\int\cosh^2t\,dt$. Gunakan identitas sudut ganda, lalu
+
+   ```math
+   \frac x2\sqrt{9+x^2}+\frac92\operatorname{arsinh}(x/3)+C.
+   ```
+
+   Keduanya real pada seluruh garis real. Verifikasi dengan mendiferensiasikan hasil dan menyederhanakannya hingga kembali ke integran.
+
+10. Pilih $u=13+4x^2$, sehingga $du=8x\,dx$. Hasil $\sqrt{13+4x^2}/4+C$. Alternatif $x=(\sqrt{13}/2)\tan\theta$ membutuhkan faktor $\sec^2\theta$ dan manipulasi trig tambahan, tetapi hasil sama. Penggantian langsung lebih sederhana karena turunan bentuk di dalam akar tersedia.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Bila tanda secant, nilai mutlak, atau pemisahan cabang pada soal 3–4 dan 7 masih salah, kembali ke penetapan interval sebelum melanjutkan. Kesalahan tersebut bukan sekadar kesalahan hitung; ia dapat mengubah validitas primitif.
+
+#### Referensi dan audit cakupan
+
+Materi asli bab ini disusun dari keluarga konsep serta metode dalam sumber R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 7, hlm. 164–172; R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 19, hlm. 363–388, khususnya substitusi akar dan rasional trigonometri; R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy* (1998), Bab XX hlm. 227–234 dan Bab XXIII hlm. 263–275 untuk substitusi hiperbolik dan hubungan logaritma.
+
+Contoh dan latihan dibuat baru. Audit terhadap sumber memperhatikan koefisien kuadrat radikal dan pangkat penyebut, nilai mutlak pada secant dan logaritma, serta cabang invers. Prasyarat identitas trigonometri telah dibahas sebelumnya. Kurva panjang busur yang memakai hiperbolik dan integral tak wajar dengan singularitas ujung dibahas lebih lanjut dalam bab aplikasi; bab ini tidak menyatakan kedua topik itu selesai.
+
+### CII 4.1 C — Evaluasi integral trigonometri dan substitusi trig/hiperbolik
+
+Tujuan bab ini ialah memilih identitas dengan sadar. Ketika pangkat ganjil muncul, kita sering dapat menyisakan faktor turunan; ketika akar kuadrat mengandung bentuk Pythagoras, pilihan parameter dan cabang menjadi penting. Evaluasi ini meminta Anda memeriksa keduanya.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal masing-masing. Semua antiturunan harus diberi domain yang relevan dan diuji dengan diferensiasi. Apabila dua antiturunan berbeda bentuk, tidak langsung berarti salah: bandingkan turunannya pada interval yang sama.
+
+#### 2. Soal utama
+
+##### A — Primitif dan pangkat sinus/kosinus
+
+**A1.** Hitung $\int \tan x\,dx$ dan $\int\cot x\,dx$. Jelaskan mengapa log absolut diperlukan.
+
+**A2.** Hitung $\int\sin^3 x\cos^2 x\,dx$.
+
+**A3.** Hitung $\int\cos^3 x\sin^4 x\,dx$.
+
+**A4.** Hitung $\int_0^{\pi/2}\sin^2 x\cos^2 x\,dx$ melalui identitas setengah sudut.
+
+**A5.** Hitung $\int\sin 3x\cos 5x\,dx$.
+
+**A6.** Hitung $\int\sin 4x\sin 4x\,dx$. Mengapa formula product-to-sum untuk frekuensi berbeda tidak boleh langsung digunakan jika menghasilkan pembagi nol?
+
+##### B — Tangent, secant, cotangent dan cosecant
+
+**B1.** Hitung $\int\tan^3 x\,dx$.
+
+**B2.** Hitung $\int\tan^2 x\sec^4 x\,dx$.
+
+**B3.** Hitung $\int\sec^3 x\,dx$ dari parts.
+
+**B4.** Hitung $\int\cot^3 x\,dx$ pada interval tempat $\sin x\ne0$.
+
+**B5.** Hitung $\int\csc^3 x\,dx$ melalui recurrence atau parts dengan tanda yang benar.
+
+**B6.** Hitung $\int \tan^3x\sec^3x\,dx$ dengan menyisakan $\sec x\tan x$.
+
+##### C — Akar dan cabang
+
+**C1.** Hitung $\int \frac{dx}{\sqrt{25-4x^2}}$ pada $|x|\lt 5/2$.
+
+**C2.** Hitung $\int\sqrt{9-x^2}\,dx$ pada $-3\lt x\lt 3$.
+
+**C3.** Hitung $\int\frac{dx}{(x^2+16)^{3/2}}$ melalui trig substitution, lalu verifikasi.
+
+**C4.** Hitung $\int\frac{dx}{\sqrt{x^2-9}}$ pada kedua komponen $|x|\gt 3$. Beri formula yang sesuai tanda atau log absolut.
+
+**C5.** Mengapa mengganti $\sqrt{x^2-9}$ dengan $3\tan\theta$ setelah memilih $x=3\sec\theta$ tidak berlaku sembarang cabang? Berikan satu cabang positif dan satu negatif yang membuat tanda jelas.
+
+**C6.** Hitung $\int_0^{\sqrt3}\frac{dx}{1+x^2}$ dengan $x=\tan\theta$.
+
+##### D — Rasionalisasi dan hiperbolik
+
+**D1.** Hitung $\int\frac{dx}{\sqrt{(x-2)^2+4}}$ menggunakan substitusi hiperbolik.
+
+**D2.** Hitung $\int\sqrt{x^2+1}\,dx$ menggunakan $x=\sinh t$.
+
+**D3.** Hitung $\int\frac{dx}{2+\cos x}$ menggunakan $t=\tan(x/2)$ pada cabang $-\pi\lt x\lt \pi$.
+
+**D4.** Hitung $\int\frac{\sin x}{3+\cos x}dx$. Apakah perlu substitusi rasional $t=\tan(x/2)$?
+
+**D5.** Derivasikan $\operatorname{arsinh}x=\ln(x+\sqrt{x^2+1})$ dari definisi $\sinh t=(e^t-e^{-t})/2$.
+
+**D6.** Turunkan formula $\int\frac{dx}{\sqrt{x^2+a^2}}=\operatorname{arsinh}(x/a)+C$ untuk $a\gt 0$, lalu tulis bentuk log dan jelaskan konstanta.
+
+#### 3. Tantangan opsional
+
+**T1.** Turunkan recurrence $I_n=\int\sin^n x\,dx$ bagi integer $n\ge2$. Nyatakan base case.
+
+**T2.** Turunkan recurrence $S_n=\int\sec^n x\,dx$ bagi integer $n\ge2$ pada interval $\cos x\ne0$, lalu hitung $S_5$ dengan base case yang tepat.
+
+**T3.** Hitung $\int\sqrt{x^2-a^2}\,dx$ pada $x\gt a$, $a\gt 0$, menggunakan hiperbolik. Tuliskan juga bagaimana memperluas formula ke cabang $x\lt -a$ tanpa kesalahan tanda.
+
+**T4.** Buktikan identitas rasional $\sin x=2t/(1+t^2)$, $\cos x=(1-t^2)/(1+t^2)$, $dx=2dt/(1+t^2)$ dengan $t=\tan(x/2)$. Jelaskan mengapa cabang dan titik $x=(2k+1)\pi$ perlu diperhatikan.
+
+#### 4. Pembahasan A
+
+**A1.** Karena $\tan x=\sin x/\cos x$, pilih $u=\cos x$ dengan $du=-\sin xdx$. Hasil $-\ln|\cos x|+C$. Untuk cotangent, $\ln|\sin x|+C$. Pada interval yang tidak melintasi akar penyebut, fungsi dalam log bisa positif atau negatif, sehingga gunakan abs kecuali tanda telah diketahui.
+
+**A2.** Sisakan satu $\sin x$ dan gunakan $\sin^2x=1-\cos^2x$. Pilih $u=\cos x$, $du=-\sin xdx$.
+
+```math
+-\int(1-u^2)u^2du=-\frac{u^3}{3}+\frac{u^5}{5}+C.
+```
+
+Kembalikan $u=\cos x$.
+
+**A3.** Sisakan satu $\cos x$, gunakan $\cos^2x=1-\sin^2x$, pilih $u=\sin x$. Hasil $u^5/5-u^7/7+C$.
+
+**A4.** $\sin^2x\cos^2x=\frac14\sin^2 2x=\frac18(1-\cos4x)$. Integral dari nol ke $\pi/2$ ialah $\pi/16$, karena sinus di kedua ujung nol.
+
+**A5.** Product-to-sum memberi $\sin3x\cos5x=(\sin8x-\sin2x)/2$. Antiturunan $-\cos8x/16+\cos2x/4+C$.
+
+**A6.** Gunakan $\sin^2 4x=(1-\cos8x)/2$, sehingga $x/2-\sin8x/16+C$. Dalam product-to-sum, frekuensi beda nol memberi $\cos0=1$, yang harus diintegralkan sebagai konstanta, bukan dibagi nol.
+
+#### 5. Pembahasan B
+
+**B1.** $\tan^3x=\tan x(\sec^2x-1)$. Suku pertama memberi $\tan^2x/2$, suku kedua $-\int\tan xdx=+\ln|\cos x|$. Hasil $\tan^2x/2+\ln|\cos x|+C$.
+
+**B2.** Sisakan $\sec^2x$ sebagai turunan tangent. Gunakan $u=\tan x$, $\sec^2x=1+u^2$. Maka $\int u^2(1+u^2)du=u^3/3+u^5/5+C$.
+
+**B3.** Pilih $u=\sec x$, $dv=\sec^2x dx$. Maka
+
+```math
+I=\sec x\tan x-\int\sec x\tan^2x\,dx
+=\sec x\tan x-I+\int\sec x\,dx.
+```
+
+Jadi $I=\frac12\sec x\tan x+\frac12\ln|\sec x+\tan x|+C$.
+
+**B4.** $\cot^3x=\cot x(\csc^2x-1)$. Karena turunan $\cot x$ adalah $-\csc^2x$, hasil $-\cot^2x/2-\ln|\sin x|+C$.
+
+**B5.** Pilih $u=\csc x$, $dv=\csc^2x dx$, sehingga $v=-\cot x$, $du=-\csc x\cot x\,dx$. Maka $I=-\csc x\cot x-\int\csc x\cot^2x\,dx=-\csc x\cot x-I+\int\csc x dx$. Hasil
+
+```math
+I=-\frac12\csc x\cot x+\frac12\ln|\csc x-\cot x|+C.
+```
+
+**B6.** Sisakan $\sec x\tan x\,dx$. Dengan $u=\sec x$, $\tan^2x=u^2-1$, faktor sisanya $\tan^2x\sec^2x=u^4-u^2$. Hasil $u^5/5-u^3/3+C$.
+
+#### 6. Pembahasan C
+
+**C1.** Pilih $x=(5/2)\sin\theta$ pada $-\pi/2\lt \theta\lt \pi/2$. Maka penyebut $5\cos\theta$ dan $dx=(5/2)\cos\theta\,d\theta$. Hasil $\frac12\arcsin(2x/5)+C$.
+
+**C2.** Dengan $x=3\sin\theta$ pada cabang yang sama, integrand menjadi $9\cos^2\theta\,d\theta$. Hasil $9\theta/2+(9/4)\sin2\theta+C$. Karena $\sin2\theta=2(x/3)(\sqrt{9-x^2}/3)$,
+
+```math
+\int\sqrt{9-x^2}\,dx
+=\frac{x\sqrt{9-x^2}}2+\frac92\arcsin(x/3)+C.
+```
+
+**C3.** $x=4\tan\theta$ dengan $-\pi/2\lt \theta\lt \pi/2$. Penyebut $64\sec^3\theta$, $dx=4\sec^2\theta d\theta$. Integral $\frac1{16}\int\cos\theta d\theta$, sehingga $\sin\theta/16=x/(16\sqrt{x^2+16})+C$. Turunan langsung memberi $(x^2+16)^{-3/2}$.
+
+**C4.** Formula
+
+```math
+\ln|x+\sqrt{x^2-9}|+C
+```
+
+memiliki turunan $1/\sqrt{x^2-9}$ pada kedua komponen, karena argumen tidak nol. Periksa: jika $r=\sqrt{x^2-9}$, turunan $\ln|x+r|$ ialah $(1+x/r)/(x+r)=1/r$. Konstanta berbeda di setiap komponen.
+
+**C5.** Dari $x=3\sec\theta$, akar $3\sqrt{\tan^2\theta}=3|\tan\theta|$. Pada $0\lt \theta\lt \pi/2$, $\sec,\tan$ positif, $x\gt 3$, akar $3\tan\theta$. Pada $\pi/2\lt \theta\lt \pi$, $\sec,\tan$ negatif, $x\lt -3$, akar $-3\tan\theta$. Nilai absolut memastikan akar utama nonnegatif.
+
+**C6.** Batas $0\to0$, $\sqrt3\to\pi/3$; $dx=\sec^2\theta d\theta$ dan $1+\tan^2\theta=\sec^2\theta$. Integral $\int_0^{\pi/3}1d\theta=\pi/3$.
+
+#### 7. Pembahasan D
+
+**D1.** Ambil $x-2=2\sinh t$, maka $dx=2\cosh t\,dt$ dan akar $2\cosh t$ karena $\cosh t\gt 0$. Hasil $\operatorname{arsinh}((x-2)/2)+C$.
+
+**D2.** $x=\sinh t$, akar $\cosh t$, $dx=\cosh tdt$. Integral $\int\cosh^2t dt=\frac12(t+\sinh t\cosh t)+C$. Maka
+
+```math
+\frac12\left(x\sqrt{x^2+1}+\operatorname{arsinh}x\right)+C.
+```
+
+**D3.** $2+\cos x=(3+t^2)/(1+t^2)$, $dx=2dt/(1+t^2)$. Integral $2\int dt/(t^2+3)$, sehingga
+
+```math
+\frac2{\sqrt3}\arctan\left(\frac{\tan(x/2)}{\sqrt3}\right)+C.
+```
+
+Ini sah pada cabang $(-\pi,\pi)$. Karena integrand sebenarnya kontinu seluruh real, bila memperpanjang formula melewati cabang, konstanta perlu disesuaikan untuk menghindari lompatan artifisial.
+
+**D4.** Substitusi lebih sederhana $u=3+\cos x$, $du=-\sin xdx$. Hasil $-\ln(3+\cos x)+C$; argumen positif. Tidak perlu rasionalisasi trig.
+
+**D5.** Dari $x=(e^t-e^{-t})/2$, kalikan $2e^t$ menghasilkan $e^{2t}-2xe^t-1=0$. Persamaan kuadrat untuk $z=e^t\gt 0$ memberi $z=x\pm\sqrt{x^2+1}$. Hanya tanda plus menghasilkan positif. Maka $t=\ln(x+\sqrt{x^2+1})$.
+
+**D6.** Substitusi $x=a\sinh t$ memberi integral $dt$, sehingga hasil $\operatorname{arsinh}(x/a)+C$. Dengan D5,
+
+```math
+\operatorname{arsinh}(x/a)=
+\ln(x+\sqrt{x^2+a^2})-\ln a.
+```
+
+Konstanta $-\ln a$ diserap ke $C$, karena $a$ parameter positif tetap.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Tulis $\sin^n x=\sin^{n-1}x\sin x$. Dengan parts, $u=\sin^{n-1}x$, $dv=\sin xdx$, $v=-\cos x$. Maka
+
+```math
+I_n=-\sin^{n-1}x\cos x+(n-1)\int\sin^{n-2}x\cos^2x\,dx.
+```
+
+Ganti $\cos^2x=1-\sin^2x$ dan pindahkan suku $I_n$:
+
+```math
+I_n=-\frac{\sin^{n-1}x\cos x}{n}
++\frac{n-1}{n}I_{n-2}.
+```
+
+Base case $I_0=x$, $I_1=-\cos x$, masing-masing modulo konstanta.
+
+**T2.** Tulis $S_n=\int\sec^{n-2}x\sec^2x\,dx$. Parts memberi
+
+```math
+S_n=\sec^{n-2}x\tan x-(n-2)\int\sec^{n-2}x\tan^2x\,dx.
+```
+
+Identitas $\tan^2x=\sec^2x-1$ memberi
+
+```math
+S_n=\frac{\sec^{n-2}x\tan x}{n-1}+\frac{n-2}{n-1}S_{n-2}.
+```
+
+Untuk $n=2$, formula memberi $\tan x$; untuk parity ganjil base $S_1=\ln|\sec x+\tan x|$. Maka
+
+```math
+S_5=\frac{\sec^3x\tan x}{4}
++\frac{3\sec x\tan x}{8}
++\frac38\ln|\sec x+\tan x|+C.
+```
+
+**T3.** Pada $x\gt a$, pilih $x=a\cosh t$, $t\gt 0$. Akar $a\sinh t$, sehingga integral $a^2\int\sinh^2t\,dt$, sama dengan $a^2(\sinh t\cosh t-t)/2+C$. Hasil
+
+```math
+\frac{x\sqrt{x^2-a^2}}2-\frac{a^2}{2}\ln|x+\sqrt{x^2-a^2}|+C.
+```
+
+Bentuk log berbeda konstanta dari $\operatorname{arcosh}(x/a)$. Pada cabang negatif, gunakan $x=-a\cosh t$ dan $dx=-a\sinh tdt$, sehingga tanda berubah sesuai orientasi. Formula log absolut yang ditampilkan tetap sah pada kedua komponen setelah cek turunan; argumen $x+\sqrt{x^2-a^2}$ negatif pada $x\lt -a$ namun tidak nol.
+
+**T4.** Dari half-angle,
+
+```math
+\sin x=\frac{2\sin(x/2)\cos(x/2)}{\cos^2(x/2)+\sin^2(x/2)}
+=\frac{2t}{1+t^2}.
+```
+
+Untuk cosine, ganti pembilang dengan $\cos^2(x/2)-\sin^2(x/2)$ dan bagi $\cos^2(x/2)$. Turunan $dt/dx=\frac12\sec^2(x/2)=(1+t^2)/2$, sehingga $dx=2dt/(1+t^2)$ pada interval tempat substitusi ini sah. Pada $x=(2k+1)\pi$, tangent half-angle tidak terdefinisi. Pisahkan cabang bila integral melewati titik tersebut, menggunakan limit/konstanta yang sesuai. Jangan menganggap titik singular substitusi selalu singular bagi integrand asli.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target 77/96 poin dan minimal 17/24 tiap kelompok. Jika salah tanda, cek domain dan definisi akar utama. Jika pilihan metode terlalu rumit, ulangi analisis algebra, matching factor dan identitas sebelum substitusi.
+
+Sumber utama R6 Mark Zegarelli, Bab 7 hlm.151–172; R4 Spivak Ch19 hlm.363–388; R3 Thompson–Gardner XX,XXIII dan tabel hlm.227–234,263–278. Seluruh latihan dan solusi orisinal, dengan koreksi tanda/cabang, faktor skala dan recurrence. Teori improper secara lengkap dibangun di bab tersendiri.
+
+### 5.1 A. Integrasi fungsi rasional — faktor linear
+
+Sebuah pecahan polinom dapat terlihat jauh lebih rumit daripada integralnya. Misalnya, penyebut derajat tinggi dapat mempunyai sejumlah faktor linear. Dengan memecah penyebut tersebut menjadi bagian-bagian sederhana, integral yang semula sulit berubah menjadi integral logaritma dan pangkat.
+
+Bab ini kembali memakai pembagian polinom dan pecahan parsial dari Precalculus. Tujuan barunya adalah membuktikan mengapa pemecahan tersebut lengkap dan unik, serta menggunakannya untuk mencari antiturunan tanpa melupakan titik singular.
+
+**Prasyarat:** algoritma pembagian polinom, akar/multiplikitas, teorema faktor, gcd dan Bezout polinom, bilangan kompleks dan konjugasi akar, substitusi, logaritma, serta aturan pangkat integrasi.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 8, hlm. 173–194; khususnya 174–182, 184, 187–193. R4, Michael Spivak, *Calculus*, Bab 19, hlm. 363–388; khususnya 377–381 dan keluarga soal rasional 6, 8–10 pada hlm. 384–386. R3, Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, Bab XIII hlm. 139–149 (pemecahan, faktor berulang, dan latihan XI), dan XX hlm. 227–234 (integrasi pecahan parsial). Seluruh contoh dan latihan di bawah disusun baru. Integral faktor kuadrat tak teruraikan dan campuran faktor dilanjutkan pada bagian berikutnya.
+
+#### CII05.01 — Fungsi rasional, pembagian dan domain
+
+##### Dari kata ke objek
+
+Kata *rasional* terkait dengan Latin *ratio*, yang dapat berarti perbandingan. Fungsi rasional adalah fungsi berbentuk hasil bagi dua polinom.
+
+```math
+f(x)=\frac{P(x)}{Q(x)},\qquad Q\not\equiv0.
+```
+
+Di seluruh bab, kita memakai koefisien real. Domain alami ekspresi ini ialah himpunan $x$ real dengan $Q(x)\ne0$.
+
+Kata *proper* dalam pecahan rasional berarti derajat pembilang lebih kecil daripada derajat penyebut, bukan berarti nilai pembilang lebih kecil pada suatu titik. Kita menyebutnya pecahan sejati. Pembilang nol juga diperlakukan sebagai pecahan sejati dengan konvensi derajat polinom nol $-\infty$.
+
+Jika derajat pembilang mencapai atau melebihi derajat penyebut, pecahan disebut tidak sejati. Sebelum pecahan parsial, kita pisahkan bagian polinomnya.
+
+##### Algoritma pembagian
+
+Untuk polinom $P$ dan $Q\ne0$, terdapat polinom unik $S,R$ sehingga
+
+```math
+P=QS+R,\qquad R=0\ \text{atau}\ \deg R\lt \deg Q.
+```
+
+Pembuktian algoritma telah diberikan di Precalculus. Di sini ingat mekanismenya: bagi suku pangkat tertinggi, kurangi kelipatan $Q$ yang membatalkan suku tersebut, ulangi sampai sisa berderajat lebih kecil.
+
+Membagi persamaan ini dengan $Q$ (hanya di domainnya) memberi
+
+```math
+\frac P Q=S+\frac RQ.
+```
+
+Integralkan polinom $S$ secara biasa. Fokus pecahan parsial tinggal $R/Q$. Bila $Q$ konstanta tak nol, semua bagian sudah polinom.
+
+##### Contoh pembagian panjang
+
+Hitung
+
+```math
+\int\frac{2x^3-3x^2+4}{x^2-2x+1}\,dx.
+```
+
+Pembagian pertama memilih $2x$, sebab $2x^3/x^2=2x$. Kurangi $2x(x^2-2x+1)=2x^3-4x^2+2x$. Sisa sementara $x^2-2x+4$. Pilih lagi $1$ dan kurangi $x^2-2x+1$. Sisa $3$.
+
+```math
+\frac{2x^3-3x^2+4}{(x-1)^2}=2x+1+\frac3{(x-1)^2}.
+```
+
+Integrasi suku terakhir memakai aturan pangkat dengan substitusi $t=x-1$.
+
+```math
+I=x^2+x-\frac3{x-1}+C,\qquad x\ne1.
+```
+
+Turunkan hasil: $2x+1+3/(x-1)^2$. Pembagian telah memperkecil masalah, tidak mengubah daerah di mana fungsi asal terdefinisi.
+
+##### Pembatalan faktor tidak menghapus lubang secara otomatis
+
+Pertimbangkan
+
+```math
+f(x)=\frac{(x-4)(x+2)}{x-4},\qquad x\ne4.
+```
+
+Untuk $x\ne4$, nilai fungsi adalah $x+2$. Antiturunan pada setiap komponen domain ialah $x^2/2+2x+C$.
+
+Jika kita ingin mendefinisikan fungsi baru di $x=4$ dengan nilai enam, itulah perluasan kontinu yang berbeda dari fungsi asal. Integral Riemann biasa pada selang yang memuat $4$ membutuhkan fungsi didefinisikan pada selang; boleh memilih perluasan karena satu titik tidak memengaruhi integral, tetapi nyatakan pilihan itu. Jika ekspresi asli tidak didefinisikan pada titik tersebut, jangan diam-diam mengubah domain.
+
+Sementara itu, $1/(x-4)$ tidak memiliki perluasan kontinu berhingga di $4$. Titik tersebut adalah pole, bukan lubang yang dapat dihapus. Perbedaan ini sangat penting ketika kita mempelajari integral tak wajar.
+
+#### CII05.02 — Mengapa pecahan parsial selalu cukup dan unik?
+
+##### Arti pecahan parsial
+
+*Parsial* berakar dari kata Latin *pars*, bagian. Pecahan parsial membalik proses menjumlahkan pecahan: dari satu pecahan rumit, kita mencari jumlah pecahan yang penyebutnya pangkat dari faktor-faktor dasar.
+
+Kita memerlukan teorema, bukan sekadar tabel empat kasus.
+
+Faktor tak teruraikan (*irreducible*) di atas suatu medan koefisien adalah polinom nonkonstan yang tidak dapat ditulis sebagai hasil kali dua polinom berderajat positif di medan itu.
+
+Pada bilangan real, setiap polinom nonkonstan dapat difaktorkan menjadi faktor linear dan kuadrat yang tidak memiliki akar real. Alasannya adalah Teorema Dasar Aljabar (sudah dikenalkan di Precalculus): setiap polinom derajat positif mempunyai akar kompleks, dan polinom real mempunyai akar nonreal berpasangan konjugat. Dari pasangan $a\pm bi$ dengan $b\ne0$ muncul
+
+```math
+(x-a-bi)(x-a+bi)=(x-a)^2+b^2.
+```
+
+Kuadrat positif ini tidak memiliki akar real. Faktor kuadrat umum $ax^2+bx+c$, $a\ne0$, tak teruraikan di real apabila diskriminan $b^2-4ac\lt 0$. Jika diskriminan nol, ada satu faktor linear dengan multiplikitas dua. Jika positif, dua faktor linear berbeda.
+
+**Koreksi penting R6 hlm. 180–181:** polinom $7x^4+1$ tidak memiliki akar real, tetapi bukan tak teruraikan di atas real. Ambil $z=7^{1/4}x$. Maka
+
+```math
+7x^4+1=(z^2+\sqrt2\,z+1)(z^2-\sqrt2\,z+1).
+```
+
+Kedua kuadrat memiliki diskriminan negatif. Jadi tidak perlu pembilang kubik dalam dekomposisi sampai tak teruraikan yang real. Dekomposisi blok dengan penyebut derajat empat tetap mungkin secara aljabar, tetapi belum memecah hingga faktor yang sesuai bagi rumus integral elementer. Tidak berakar real tidak sama dengan tak teruraikan untuk derajat lebih dari dua.
+
+##### Teorema dekomposisi
+
+Untuk mempermudah, normalkan penyebut dengan memindahkan konstanta tak nolnya ke pembilang. Tulis
+
+```math
+Q=\prod_{i=1}^r q_i^{m_i},
+```
+
+dengan $q_i$ tak teruraikan monik dan berbeda satu sama lain, $m_i$ bilangan bulat positif. Andaikan $\deg P\lt \deg Q$.
+
+Terdapat polinom-polinom $A_{ij}$ unik dengan $\deg A_{ij}\lt \deg q_i$, sehingga
+
+```math
+\frac{P}{Q}
+=\sum_{i=1}^r\sum_{j=1}^{m_i}\frac{A_{ij}}{q_i^j}.
+```
+
+Pembilang dari setiap pecahan berpangkat $j$ tetap dibatasi oleh derajat **faktor dasar** $q_i$, bukan derajat $q_i^j$.
+
+Akibat praktis:
+
+- Untuk $(x-a)^m$, harus disediakan $m$ pembilang konstanta, dari penyebut pangkat satu sampai pangkat $m$.
+- Untuk kuadrat tak teruraikan $q^m$, harus disediakan $m$ pembilang berbentuk $Bx+C$.
+- Semua bagian ditambah. Jika suatu pembilang ternyata negatif atau nol, sistem akan menemukannya.
+
+##### Langkah 1: pisahkan blok yang koprima
+
+Dua polinom *koprima* memiliki gcd satu (sampai konstanta tak nol); istilah ini menyatakan tidak ada faktor nonkonstan bersama. Identitas Bezout memberi polinom $U,V$ dengan $US+VT=1$ bila $S,T$ koprima.
+
+Andaikan $Q=ST$ dengan $S,T$ koprima. Maka
+
+```math
+\frac{P}{ST}=\frac{PV}{S}+\frac{PU}{T}.
+```
+
+Bagi $PV$ oleh $S$ dan $PU$ oleh $T$, sisakan pembilang $B,C$ dengan derajat masing-masing lebih kecil dari penyebut.
+
+```math
+\frac{P}{ST}=K+\frac B S+\frac C T,
+```
+
+dengan $K$ polinom. Tetapi seluruh pecahan sejati menuju nol saat $x\to+\infty$ (setelah melewati akar real terbesar jika ada). Jadi $K$ pun menuju nol dan harus identik nol.
+
+Keunikan dua blok dapat diperiksa dengan mengalikan $ST$. Jika dua pasangan pembilang memberi fungsi sama, selisih memenuhi
+
+```math
+\Delta B\,T+\Delta C\,S=0.
+```
+
+Karena $S,T$ koprima, $S$ membagi $\Delta B$. Buktinya: kalikan identitas Bezout $US+VT=1$ dengan $\Delta B$; kedua suku hasil di ruas kiri habis dibagi $S$. Namun derajat $\Delta B\lt \deg S$, jadi $\Delta B=0$. Demikian pula $\Delta C=0$.
+
+Dengan mengulang proses untuk blok koprima lain, kita memperoleh pemecahan unik
+
+```math
+\frac{P}{Q}=\sum_i\frac{B_i}{q_i^{m_i}},
+\qquad \deg B_i\lt m_i\deg q_i.
+```
+
+##### Langkah 2: uraikan setiap blok pangkat
+
+Bagi $B_i$ dengan $q_i$ berulang kali. Sisa pertama, sebut $A_{i,m_i}$, berderajat kurang dari $\deg q_i$. Kemudian bagi hasil bagi lagi dan sebut sisa berikutnya $A_{i,m_i-1}$.
+
+Derajat awal lebih kecil daripada $m_i\deg q_i$. Setelah paling banyak $m_i$ pembagian, hasil bagi nol. Jadi
+
+```math
+B_i=A_{i,m_i}+q_i A_{i,m_i-1}+\cdots+
+q_i^{m_i-1}A_{i,1}.
+```
+
+Bagi dengan $q_i^{m_i}$. Inilah tepat bentuk yang kita kehendaki. Keunikan berasal dari keunikan sisa pada setiap tahap pembagian. Teorema terbukti.
+
+Perhatikan: bukti menggunakan gcd, derajat polinom, dan pembagian. Empat kasus dalam tabel sumber bukan aturan terpisah yang kebetulan cocok, melainkan satu teorema.
+
+##### Kenapa pembilang harus dibatasi?
+
+Misalkan kita mengizinkan pembilang linear untuk penyebut $(x-2)^2$. Maka
+
+```math
+\frac{Ax+B}{(x-2)^2}
+=\frac A{x-2}+\frac{2A+B}{(x-2)^2}.
+```
+
+Jika kita juga menyediakan suku konstanta di bawah $(x-2)$, koefisien dapat saling dipindah sehingga representasi tidak unik. Pembatasan derajat menghilangkan kebebasan tersebut.
+
+#### CII05.03 — Faktor linear berbeda, logaritma dan koefisien
+
+Pada bagian ini, semua faktor penyebut berbeda. Misalkan penyebut monik $Q(x)=\prod_{i=1}^n(x-r_i)$ dan pembilang sejati.
+
+```math
+\frac{P(x)}{Q(x)}=\sum_{i=1}^n\frac{A_i}{x-r_i}.
+```
+
+Kalikan kedua ruas dengan $Q$. Mula-mula identitas benar di luar akar penyebut. Karena kedua ruas kini polinom dan sama pada tak hingga banyak titik, keduanya identik sebagai polinom. Oleh karena itu kita **boleh** memasukkan $x=r_i$ ke identitas polinom tersebut, walaupun tidak boleh ke pecahan asal.
+
+Saat $x=r_i$, semua suku selain yang ke-$i$ lenyap.
+
+```math
+A_i=\frac{P(r_i)}{\prod_{j\ne i}(r_i-r_j)}
+=\frac{P(r_i)}{Q'(r_i)}.
+```
+
+Bentuk kedua memakai fakta bahwa $Q'(r_i)$ adalah turunan produk pada akar sederhana. Metode memasukkan akar ini sering disebut metode tutup atau *cover-up*. Bukti di atas menerangkan mengapa ia sah, bukan pembatalan nol dengan nol.
+
+Jika penyebut tidak monik, rumus $P(r_i)/Q'(r_i)$ tetap memberi koefisien untuk penyebut $(x-r_i)$, asalkan memakai $Q$ asli. Jika memilih penyebut $a_ix+b_i$, skala koefisien dan antiturunannya perlu diperhitungkan.
+
+##### Contoh dengan tiga faktor
+
+Hitung
+
+```math
+\int\frac{2x+3}{(x-2)(x+1)(x-4)}\,dx.
+```
+
+Akar penyebut adalah $2,-1,4$. Masukkan masing-masing ke identitas polinom.
+
+```math
+A=\frac{7}{3(-2)}=-\frac76,\qquad
+B=\frac{1}{(-3)(-5)}=\frac1{15},
+\qquad C=\frac{11}{2\cdot5}=\frac{11}{10}.
+```
+
+Pengecekan cepat: $A+B+C=0$, sesuai pembilang di bawah penyebut kubik yang derajatnya satu. Ini cek perlu, bukan bukti seluruh koefisien benar. Pengecekan penuh diperoleh dengan menjumlahkan pecahan dan membandingkan pembilang.
+
+Integrasi menghasilkan
+
+```math
+-\frac76\ln|x-2|+\frac1{15}\ln|x+1|
++\frac{11}{10}\ln|x-4|+K.
+```
+
+Domain terpisah di $-1,2,4$. Konstanta $K$ boleh berbeda pada empat selang.
+
+##### Metode koefisien
+
+Kadang lebih nyaman membandingkan koefisien daripada memasukkan akar. Misalkan
+
+```math
+\frac{5x-1}{(x+2)(x-3)}
+=\frac A{x+2}+\frac B{x-3}.
+```
+
+Setelah dikalikan penyebut,
+
+```math
+5x-1=A(x-3)+B(x+2).
+```
+
+Koefisien $x$ memberi $A+B=5$; konstanta memberi $-3A+2B=-1$. Solusinya $A=11/5$, $B=14/5$. Kita memperoleh
+
+```math
+\int\frac{5x-1}{(x+2)(x-3)}\,dx
+=\frac{11}5\ln|x+2|+\frac{14}5\ln|x-3|+K.
+```
+
+Mengapa koefisien harus sama? Selisih polinom identik nol, sehingga semua koefisiennya nol. Ini merupakan sistem persamaan linear dari Linear Algebra.
+
+##### Faktor bukan monik
+
+Hitung $\int dx/[(2x+1)(x-3)]$. Tulis $A/(2x+1)+B/(x-3)$.
+
+```math
+1=A(x-3)+B(2x+1).
+```
+
+Dari $x=-1/2$ diperoleh $A=-2/7$; dari $x=3$ diperoleh $B=1/7$. Maka
+
+```math
+\int\frac{dx}{(2x+1)(x-3)}
+=-\frac17\ln|2x+1|+\frac17\ln|x-3|+K.
+```
+
+Koefisien awal $-2/7$ berubah menjadi $-1/7$ karena $\int dx/(2x+1)=\ln|2x+1|/2$.
+
+##### Logaritma dan tanda
+
+Turunan $\ln|x-r|$ adalah $1/(x-r)$ pada kedua sisi $r$. Jangan menulis hanya $\ln(x-r)$ jika hendak mencakup $x\lt r$.
+
+Jika beberapa log digabung, identitas seperti $\ln|u|-\ln|v|=\ln|u/v|$ berlaku ketika $u,v$ tidak nol. Untuk koefisien pecahan real, hindari mengangkat bilangan negatif ke pangkat real tanpa nilai absolut. Lebih aman mempertahankan bentuk jumlah log.
+
+Contoh integral tentu pada selang bebas singular:
+
+```math
+\int_0^1\frac{dx}{(x+1)(x+2)}
+=[\ln(x+1)-\ln(x+2)]_0^1
+=\ln\frac43.
+```
+
+Di selang ini kedua argumen positif sehingga nilai absolut tidak diperlukan dalam evaluasi.
+
+#### CII05.04 — Faktor linear berulang dan interval singular
+
+##### Multiplikitas
+
+*Multiplikitas* (dari kata yang berkaitan dengan pengulangan) adalah banyaknya kemunculan suatu faktor. Jika $(x-r)^m$ membagi $Q$ tetapi $(x-r)^{m+1}$ tidak, $r$ merupakan akar bermultiplikitas $m$.
+
+Pada akar berulang, rumus $P(r)/Q'(r)$ tidak berlaku, karena $Q'(r)=0$. Namun metode memasukkan akar masih dapat menentukan koefisien pangkat tertinggi.
+
+Misalkan
+
+```math
+Q=(x-r)^m H(x),\qquad H(r)\ne0.
+```
+
+Tuliskan dekomposisi di sekitar faktor $x-r$ sebagai
+
+```math
+\frac P Q=\frac{A_m}{(x-r)^m}+\cdots+
+\frac{A_1}{x-r}+\text{bagian lain}.
+```
+
+Kalikan $(x-r)^m$, lalu ambil limit $x\to r$. Bagian lain reguler di $r$ (dapat dievaluasi), semua suku pangkat lebih rendah lenyap, dan diperoleh $A_m=P(r)/H(r)$. Tidak perlu membagi nol.
+
+##### Satu faktor berulang
+
+Hitung
+
+```math
+\int\frac{3x^2-2x+4}{(x+2)^3}\,dx.
+```
+
+Pilih $t=x+2$ (bukan akar nol pada domain). Karena $x=t-2$, pembilang menjadi $3t^2-14t+20$.
+
+```math
+\frac{3x^2-2x+4}{(x+2)^3}
+=\frac3t-\frac{14}{t^2}+\frac{20}{t^3}.
+```
+
+Integralkan tiap pangkat:
+
+```math
+I=3\ln|x+2|+\frac{14}{x+2}
+-\frac{10}{(x+2)^2}+C.
+```
+
+Ini metode penggeseran yang dibahas R3 hlm. 146: jika penyebut hanya satu faktor linear berpangkat, mengganti variabel menjadi faktor tersebut mengubah pembilang menjadi polinom biasa. Lebih singkat daripada membangun sistem besar.
+
+##### Campuran faktor berbeda dan berulang
+
+Hitung
+
+```math
+\int\frac{x^2+5}{(x-1)^2(x+3)}\,dx.
+```
+
+Siapkan seluruh pangkat faktor berulang:
+
+```math
+\frac{x^2+5}{(x-1)^2(x+3)}
+=\frac A{x-1}+\frac B{(x-1)^2}+\frac C{x+3}.
+```
+
+Kalikan penyebut:
+
+```math
+x^2+5=A(x-1)(x+3)+B(x+3)+C(x-1)^2.
+```
+
+Masukkan $x=1$: $6=4B$, sehingga $B=3/2$. Masukkan $x=-3$: $14=16C$, sehingga $C=7/8$. Koefisien $x^2$ memberi $A+C=1$, jadi $A=1/8$.
+
+Integrasikan masing-masing:
+
+```math
+I=\frac18\ln|x-1|-\frac{3}{2(x-1)}
++\frac78\ln|x+3|+K.
+```
+
+Cek pembilang: koefisien $x^2$ ialah satu, koefisien $x$ ialah $2A+B-2C=0$, konstanta $-3A+3B+C=5$.
+
+##### Menentukan semua koefisien berulang dengan turunan
+
+Metode ini berguna jika pangkat faktor besar. Dalam lingkungan $r$ tempat $H$ tidak nol, fungsi $F(x)=P(x)/H(x)$ cukup mulus. Kalikan dekomposisi oleh $(x-r)^m$:
+
+```math
+F(x)=A_m+A_{m-1}(x-r)+\cdots+A_1(x-r)^{m-1}
++(x-r)^m G(x),
+```
+
+dengan $G$ bagian lain yang reguler di $r$. Turunan hingga orde $m-1$ dari suku terakhir semuanya nol pada $r$, melalui aturan hasil kali.
+
+Karena itu
+
+```math
+A_{m-k}=\frac{F^{(k)}(r)}{k!},
+\qquad k=0,1,\ldots,m-1.
+```
+
+Ini adalah cara memperoleh koefisien lokal tanpa mengasumsikan deret Taylor tak hingga. Kita hanya memakai turunan hingga suatu orde tertentu dari identitas yang sudah terbukti.
+
+Pada contoh sebelumnya $F(x)=(x^2+5)/(x+3)$ dan $m=2$. Selain $F(1)=3/2$, kita dapati
+
+```math
+F'(1)=\frac{2(1)(4)-(1+5)}{16}=\frac18.
+```
+
+Jadi dua koefisien dari blok berulang langsung diketahui.
+
+##### Integral pangkat linear
+
+Untuk $a\ne0$ dan daerah dengan $ax+b\ne0$,
+
+```math
+\int\frac{dx}{ax+b}=\frac1a\ln|ax+b|+C.
+```
+
+Untuk bilangan bulat $j\ge2$,
+
+```math
+\int\frac{dx}{(ax+b)^j}
+=\frac{(ax+b)^{1-j}}{a(1-j)}+C.
+```
+
+Buktikan dengan substitusi $t=ax+b$ atau dengan menurunkan ruas kanan. Perhatikan bahwa rumus kedua tidak digunakan pada $j=1$, sebab penyebut $1-j$ menjadi nol. Itulah batas yang melahirkan logaritma.
+
+##### Interval dan integral tak wajar
+
+Jika faktor linear betul-betul merupakan pole pada fungsi asal, kita tidak boleh menyeberanginya memakai FTC biasa.
+
+Contoh $\int_{-1}^1 dx/x^2$ bukan $[-1/x]_{-1}^1=-2$. Integran nonnegatif, jadi hasil negatif sudah menjadi tanda bahaya. Selang memuat nol dan antiturunan tidak didefinisikan di sana. Dengan batas aman, $\int_\varepsilon^1 dx/x^2=1/\varepsilon-1$ tumbuh tanpa batas. Pembahasan formal integral tak wajar disediakan pada bab berikutnya.
+
+Demikian pula $\int_{-1}^1 dx/x$ tidak boleh dinyatakan nol sebagai integral tak wajar biasa hanya karena integran ganjil. Pembatasan simetris memberikan suatu *principal value* nol, tetapi dua integral satu sisi tidak konvergen sendiri. Konsep tersebut berbeda.
+
+Pada setiap selang yang tidak memuat pole, FTC sah. Sebagai contoh:
+
+```math
+\int_0^1\frac{dx}{(x-2)^2}
+=\left[-\frac1{x-2}\right]_0^1
+=\frac12.
+```
+
+##### Pemeriksaan yang seharusnya menjadi kebiasaan
+
+1. Catat domain asli sebelum menyederhanakan.
+2. Bagi jika pecahan tidak sejati.
+3. Faktorkan penyebut di medan real. Cek multiplikitas.
+4. Sediakan pembilang dengan derajat sesuai faktor dasar, termasuk seluruh pangkat.
+5. Tentukan koefisien dari identitas polinom, bukan memasukkan akar ke pecahan tak terdefinisi.
+6. Periksa dengan menyatukan pecahan lagi.
+7. Integralkan pada selang aman dan verifikasi turunan. Untuk integral tentu, cek semua titik singular.
+
+Faktor kuadrat tak teruraikan juga telah muncul dalam teorema dekomposisi. Antiturunannya memerlukan logaritma, arctan, serta rumus untuk pangkat kuadrat; metode itu dibahas setelah bagian ini.
+
+#### Latihan bertahap
+
+Untuk setiap antiturunan, nyatakan domain alami ekspresi asal. Gunakan konstanta yang boleh berbeda pada komponen domain.
+
+##### A. Pembagian dan domain (1–12)
+
+1. Tentukan apakah $(x^2+1)/(x^3-1)$ sejati.
+2. Tentukan apakah $(2x^3-1)/(x^3+4)$ sejati; lakukan pembagian.
+3. Bagi $x^3+2x+1$ dengan $x-2$.
+4. Hitung $\int (x^3+2x+1)/(x-2)\,dx$.
+5. Bagi $3x^4-x^2+1$ dengan $x^2+1$.
+6. Tulis bentuk pembagian untuk $P/Q$ jika $Q$ konstanta tak nol.
+7. Hitung $\int (x^2-9)/(x-3)\,dx$ dengan domain asal.
+8. Fungsi pada soal 7 dapat diperluas kontinu di $3$. Nilai baru yang diperlukan?
+9. Bedakan lubang yang dapat dihapus dan pole dengan $\frac{x(x-1)}{x}$ versus $\frac{x-1}{x}$.
+10. Tulis dekomposisi hasil pembagian $(x^3+1)/(x+1)^2$. Hitung integralnya.
+11. Hitung $\int(4x^2+2x-3)/(2x-1)\,dx$ dengan pembagian panjang.
+12. Jelaskan mengapa besar nilai fungsi di suatu titik tidak menentukan apakah pecahan sejati.
+
+##### B. Teorema dan faktorisasi (13–24)
+
+13. Faktorkan $x^2-4x+4$ menjadi faktor dasar real. Tentukan multiplikitasnya.
+14. Apakah $x^2+2x+5$ tak teruraikan di real? Buktikan melalui diskriminan.
+15. Faktorkan $x^4+4$ menjadi dua kuadrat real tanpa akar real.
+16. Dari akar kompleks $2\pm3i$, tulis faktor kuadrat monik real.
+17. Apakah polinom $x^4+4$ berakar real? Apakah tak teruraikan di real? Bedakan.
+18. Siapkan bentuk pecahan parsial sejati dengan penyebut $(x-1)^3(x+2)$.
+19. Siapkan bentuk pecahan parsial sejati dengan penyebut $(x+1)^2(x^2+1)^2$; hitung jumlah koefisien skalar yang belum diketahui.
+20. Jelaskan mengapa penyebut $(x-2)^3$ tidak memerlukan pembilang kuadrat di suku berpenyebut pangkat tiga.
+21. Gunakan identitas Bezout $(-1)(x-2)+(x-1)=1$ untuk memecah $1/[(x-2)(x-1)]$.
+22. Jika $\Delta B T+\Delta C S=0$ dengan $S,T$ koprima dan $\deg\Delta B\lt \deg S$, buktikan $\Delta B=0$.
+23. Jelaskan mengapa bagian polinom $K$ dalam bukti pisah blok harus nol jika semua pecahan yang terlibat sejati.
+24. Untuk faktor kuadrat $q$ berpangkat tiga, berapa banyak pembilang linear? Mengapa mereka tidak boleh digabung sebagai satu pembilang linear saja?
+
+##### C. Faktor linear berbeda (25–37)
+
+25. Uraikan dan integralkan $1/[(x-2)(x+4)]$.
+26. Uraikan dan integralkan $(3x+2)/[(x-1)(x+2)]$.
+27. Gunakan perbandingan koefisien untuk $(4x+1)/[(x-3)(x+1)]$.
+28. Untuk $P=1$ dan $Q=x(x-1)(x+2)$, gunakan $A_i=P(r_i)/Q'(r_i)$.
+29. Integralkan fungsi hasil soal 28.
+30. Hitung $\int (x+4)/[(2x-3)(x+1)]\,dx$.
+31. Hitung $\int dx/[(3x-1)(2x+1)]$.
+32. Uraikan $x^2/[(x-1)(x-2)(x-3)]$.
+33. Mengapa koefisien $A+B+C$ pada soal 32 harus bernilai satu?
+34. Hitung $\int_0^1 dx/[(x+2)(x+3)]$.
+35. Hitung $\int_2^3 dx/[(x-1)x]$.
+36. Gabungkan $\ln|x-2|-\ln|x+1|$ menjadi satu log dan sebutkan domainnya.
+37. Pada pecahan $(x-1)/[(x-1)(x+2)]$, berapa koefisien di bawah $(x-1)$? Apa yang terjadi pada domain?
+
+##### D. Faktor linear berulang (38–50)
+
+38. Hitung $\int (x+5)/(x+1)^2 dx$ dengan variabel $t=x+1$.
+39. Hitung $\int(2x^2+1)/(x-2)^3 dx$ dengan penggeseran.
+40. Hitung $\int dx/(3x+2)^4$.
+41. Tentukan dekomposisi $1/[x^2(x+1)]$ dan integralkan.
+42. Tentukan dekomposisi $(2x+3)/[(x-1)^2(x+1)]$.
+43. Integralkan fungsi pada soal 42.
+44. Untuk $P=1,Q=(x-2)^3(x+1)$, tentukan koefisien blok $A_3,A_2,A_1$ dengan turunan $F=1/(x+1)$.
+45. Tentukan koefisien di bawah $(x+1)$ pada soal 44.
+46. Integralkan fungsi soal 44.
+47. Hitung $\int_0^1 dx/(x+1)^3$.
+48. Apakah hasil $[-1/x]_{-2}^2=-1$ sah untuk $\int_{-2}^2 dx/x^2$? Jelaskan.
+49. Hitung $\int (x-1)^2/(x-1)^4dx$, perhatikan domain awal.
+50. Untuk $(x+1)/[(x-2)^2(x+3)^2]$, tulis struktur pecahan parsial dan temukan koefisien kedua pangkat tertinggi hanya dengan substitusi akar.
+
+#### Solusi latihan
+
+1. Sejati: derajat dua lebih kecil dari tiga.
+2. Tidak sejati. $2x^3-1=2(x^3+4)-9$, sehingga pecahan $2-9/(x^3+4)$, di domain penyebut tak nol.
+3. $x^3+2x+1=(x-2)(x^2+2x+6)+13$. Hasil bagi $x^2+2x+6$, sisa 13.
+4. Gunakan hasil 3. Antiturunan $x^3/3+x^2+6x+13\ln|x-2|+C$, domain $x\ne2$.
+5. $3x^4-x^2+1=(x^2+1)(3x^2-4)+5$. Hasil bagi $3x^2-4$, sisa 5.
+6. $S=P/Q$ adalah polinom dan $R=0$. Karena konstanta tak nol tidak berakar, domain seluruh real.
+7. Untuk $x\ne3$, pecahan sama dengan $x+3$. Antiturunan $x^2/2+3x+C$ pada masing-masing sisi 3.
+8. Nilai 6, yaitu limit $x+3$ ketika $x\to3$.
+9. Pecahan pertama sama dengan $x-1$ untuk $x\ne0$, dan limit $-1$ di nol; lubang dapat dihapus. Yang kedua $1-1/x$, tidak memiliki limit berhingga di nol; pole.
+10. $x^3+1=(x+1)^2(x-2)+(3x+3)$. Pecahan sama dengan $x-2+3/(x+1)$. Antiturunan $x^2/2-2x+3\ln|x+1|+C$, $x\ne-1$.
+11. $4x^2+2x-3=(2x-1)(2x+2)-1$. Integral $x^2+2x-\tfrac12\ln|2x-1|+C$, $x\ne1/2$.
+12. Ke-sejati-an adalah perbandingan derajat polinom, bukan evaluasi numerik. Misal $1000/(x+1)$ sejati walaupun nilainya 1000 di nol.
+13. $(x-2)^2$, akar 2 bermultiplikitas dua.
+14. Diskriminan $2^2-4(1)(5)=-16\lt 0$; kuadrat tanpa akar real, sehingga tak teruraikan di real.
+15. $x^4+4=(x^2+2)^2-(2x)^2=(x^2-2x+2)(x^2+2x+2)$. Masing-masing diskriminan $4-8=-4$.
+16. $(x-2)^2+9=x^2-4x+13$.
+17. Tidak memiliki akar real karena $x^4+4\gt 0$. Namun terurai di real seperti soal 15; derajat empat dapat merupakan produk dua kuadrat tanpa akar real.
+18. $A/(x-1)+B/(x-1)^2+C/(x-1)^3+D/(x+2)$.
+19. $A/(x+1)+B/(x+1)^2+(Cx+D)/(x^2+1)+(Ex+F)/(x^2+1)^2$. Enam koefisien skalar, sama dengan derajat penyebut.
+20. Tulis pembilang dalam variabel $t=x-2$ sebagai $a_0+a_1t+a_2t^2$. Bagi $t^3$: muncul $a_0/t^3+a_1/t^2+a_2/t$. Jadi pembilang kuadrat dapat dipisah menjadi tiga konstanta; mengizinkan keduanya membuat parameter redundan.
+21. Bagi Bezout dengan $(x-2)(x-1)$: hasil $1/(x-2)-1/(x-1)$.
+22. $S$ membagi $\Delta B T$ dari identitas awal. Karena $US+VT=1$, kalikan dengan $\Delta B$: tiap suku habis dibagi $S$. Maka $S\mid\Delta B$. Derajat terlalu kecil kecuali $\Delta B=0$.
+23. Semua pecahan sejati menuju nol ketika $x\to+\infty$; maka $K$ menuju nol. Polinom tidak nol tidak mungkin menuju nol pada $+\infty$.
+24. Tiga, masing-masing derajat paling tinggi satu. Blok penyebut $q^3$ memberi enam derajat kebebasan. Satu pembilang linear hanya membawa dua; tidak cukup untuk semua pembilang sejati derajat kurang dari enam.
+25. Koefisien $1/6$ dan $-1/6$. Antiturunan $\frac16\ln|x-2|-\frac16\ln|x+4|+C$, $x\ne2,-4$.
+26. Akar 1 memberi $5/3$, akar $-2$ memberi $4/3$. Antiturunan $(5/3)\ln|x-1|+(4/3)\ln|x+2|+C$, $x\ne1,-2$.
+27. $4x+1=A(x+1)+B(x-3)$, sehingga $A+B=4,A-3B=1$. $A=13/4,B=3/4$.
+28. Pada akar $0,1,-2$, hasil berturut-turut $-1/2,1/3,1/6$. Jumlah nol, cocok dengan pembilang konstanta.
+29. $-\frac12\ln|x|+\frac13\ln|x-1|+\frac16\ln|x+2|+C$, $x\ne0,1,-2$.
+30. $x+4=A(x+1)+B(2x-3)$. Akar $3/2$ memberi $A=(11/2)/(5/2)=11/5$, akar $-1$ memberi $B=3/(-5)=-3/5$. Integral $(11/10)\ln|2x-3|-(3/5)\ln|x+1|+C$, $x\ne3/2,-1$.
+31. $1=A(2x+1)+B(3x-1)$. $A=3/5,B=-2/5$. Integral $(1/5)\ln|3x-1|-(1/5)\ln|2x+1|+C$, $x\ne1/3,-1/2$.
+32. Pada $r=1,2,3$, koefisien $1/2,-4,9/2$. Dekomposisi $\frac1{2(x-1)}-\frac4{x-2}+\frac9{2(x-3)}$.
+33. Setelah mengalikan penyebut, setiap produk dua faktor monik memiliki koefisien $x^2$ satu. Koefisien $x^2$ pembilang adalah satu, maka jumlah ketiga koefisien harus satu.
+34. Dekomposisi $1/(x+2)-1/(x+3)$. Nilai batas $\ln(3/4)-\ln(2/3)=\ln(9/8)$.
+35. $1/(x-1)-1/x$. Nilai batas $\ln(2/3)-\ln(1/2)=\ln(4/3)$.
+36. $\ln|(x-2)/(x+1)|$, $x\ne2,-1$.
+37. Pembilang di akar 1 nol, sehingga koefisien log untuk $x-1$ nol. Fungsi tetap asalnya tidak terdefinisi di 1 dan $-2$; bentuk yang disederhanakan $1/(x+2)$ memiliki perluasan di 1.
+38. $t=x+1$, pembilang $t+4$. Hasil $\ln|x+1|-4/(x+1)+C$, $x\ne-1$.
+39. $t=x-2$, pembilang $2t^2+8t+9$. Hasil $2\ln|x-2|-8/(x-2)-9/[2(x-2)^2]+C$, $x\ne2$.
+40. Substitusi $t=3x+2$. Hasil $-1/[9(3x+2)^3]+C$, $x\ne-2/3$.
+41. $1=Ax(x+1)+B(x+1)+Cx^2$. Dari akar, $B=1,C=1$; koefisien $x^2$ memberi $A=-1$. Integral $-\ln|x|-1/x+\ln|x+1|+C$, $x\ne0,-1$.
+42. $2x+3=A(x-1)(x+1)+B(x+1)+C(x-1)^2$. $B=5/2$, $C=1/4$, $A=-1/4$. Koefisien $x$ ialah $B-2C=2$.
+43. $-\tfrac14\ln|x-1|-\frac5{2(x-1)}+\tfrac14\ln|x+1|+C$, $x\ne1,-1$.
+44. $F(2)=1/3$, $F'(2)=-1/9$, $F''(2)/2=1/27$. Maka $A_3=1/3,A_2=-1/9,A_1=1/27$.
+45. Masukkan $x=-1$ ke identitas polinom: $1=C(-3)^3$, jadi $C=-1/27$.
+46. $\frac1{27}\ln|x-2|+\frac1{9(x-2)}-\frac1{6(x-2)^2}-\frac1{27}\ln|x+1|+K$, $x\ne2,-1$.
+47. $[-1/(2(x+1)^2)]_0^1=3/8$.
+48. Tidak sah. Pole nol berada di interior, sehingga FTC tidak berlaku langsung. Selain itu integran positif dan integral pada $[\varepsilon,2]$ menuju tak hingga.
+49. Setelah pembatalan masih $x\ne1$. Antiturunan $-1/(x-1)+C$.
+50. Struktur $A/(x-2)+B/(x-2)^2+C/(x+3)+D/(x+3)^2$. Akar 2 memberi $B=3/25$, akar $-3$ memberi $D=-2/25$. Dua koefisien lain memerlukan turunan atau perbandingan koefisien.
+
+#### Evaluasi mandiri
+
+1. Bagi $(2x^3+x^2-1)/(x^2-1)$, kemudian integralkan pada setiap komponen domain.
+2. Buktikan teorema pecahan parsial untuk penyebut $S T$, $S,T$ koprima, dan pembilang sejati. Sertakan keunikan.
+3. Faktorkan $16x^4+1$ di real menjadi dua kuadrat tak teruraikan. Jelaskan mengapa tidak adanya akar real tidak cukup untuk menyebut tak teruraikan.
+4. Siapkan dekomposisi sejati untuk $(x-1)^2(2x+3)^3(x^2+4)$ dan hitung jumlah parameter.
+5. Hitung $\int(4x^2-3x+2)/[(x-1)(x+2)(x-3)]dx$; verifikasi dengan koefisien.
+6. Hitung $\int (x+1)/[(3x-2)(x-4)]dx$.
+7. Hitung $\int(2x^2+x+4)/(x+1)^3dx$ menggunakan penggeseran.
+8. Hitung $\int dx/[(x-1)^2(x+2)^2]$ dengan menentukan koefisien menggunakan turunan. Verifikasi tanda pangkat.
+9. Tentukan nilai $\int_0^1 dx/[(x+1)^2(x+2)]$ melalui pecahan parsial.
+10. Dua orang menyederhanakan $x/(x^2)$ dan $x^2/(x^2)$ pada $x\ne0$. Apakah masing-masing dapat diperluas kontinu di nol? Jelaskan akibat untuk FTC biasa pada $[-1,1]$.
+
+#### Solusi evaluasi
+
+1. $2x^3+x^2-1=(x^2-1)(2x+1)+2x$. Pecahan $2x+1+2x/(x^2-1)$. Antiturunan $x^2+x+\ln|x^2-1|+C$; domain $x\ne\pm1$.
+2. Bezout $US+VT=1$ memberi $P/(ST)=PV/S+PU/T$. Bagi pembilang setiap pecahan dengan penyebutnya; sisa $B,C$ memenuhi batas derajat. Bagian polinom yang muncul harus nol karena seluruh pecahan sejati menuju nol pada tak hingga. Untuk keunikan, selisih identitas polinom $\Delta B T+\Delta C S=0$ memberi $S\mid\Delta B$ karena koprima; batas derajat memberi $\Delta B=0$. Lalu $\Delta C=0$.
+3. Ambil $z=2x$. Maka $16x^4+1=z^4+1=(z^2+\sqrt2 z+1)(z^2-\sqrt2 z+1)$. Diskriminan tiap kuadrat dalam $z$ ialah $-2$. Pada $x$ faktor $4x^2\pm2\sqrt2 x+1$ juga memiliki diskriminan negatif. Produk ini tanpa akar real namun terurai.
+4. Struktur $A/(x-1)+B/(x-1)^2+C/(2x+3)+D/(2x+3)^2+E/(2x+3)^3+(Fx+G)/(x^2+4)$. Tujuh parameter, sesuai jumlah derajat penyebut $2+3+2=7$.
+5. Pada akar $1,-2,3$, koefisien masing-masing $3/(-6)=-1/2$, $24/15=8/5$, $29/10$. Jumlah $4$, cocok koefisien $x^2$. Gabungkan pembilang: $-\tfrac12(x+2)(x-3)+\tfrac85(x-1)(x-3)+\tfrac{29}{10}(x-1)(x+2)$ memberi koefisien $4,-3,2$. Integral $-\tfrac12\ln|x-1|+\tfrac85\ln|x+2|+\tfrac{29}{10}\ln|x-3|+C$, domain $x\ne1,-2,3$.
+6. $x+1=A(x-4)+B(3x-2)$. Akar $2/3$ memberi $A=(5/3)/(-10/3)=-1/2$; $x=4$ memberi $B=5/10=1/2$. Integral $-\tfrac16\ln|3x-2|+\tfrac12\ln|x-4|+C$, $x\ne2/3,4$.
+7. $t=x+1$, pembilang $2(t-1)^2+(t-1)+4=2t^2-3t+5$. Integral $2\ln|x+1|+3/(x+1)-5/[2(x+1)^2]+C$, $x\ne-1$.
+8. Di $r=1$, $F=(x+2)^{-2}$; $F(1)=1/9,F'(1)=-2/27$. Di $r=-2$, $F=(x-1)^{-2}$; $F(-2)=1/9,F'(-2)=2/27$. Pecahan berulang $\frac{-2}{27(x-1)}+\frac1{9(x-1)^2}+\frac2{27(x+2)}+\frac1{9(x+2)^2}$. Antiturunan $-\frac2{27}\ln|x-1|-\frac1{9(x-1)}+\frac2{27}\ln|x+2|-\frac1{9(x+2)}+C$, $x\ne1,-2$.
+9. Geser $t=x+1$. Dekomposisi $1/[t^2(t+1)]=-1/t+1/t^2+1/(t+1)$. Antiturunan $-\ln t-1/t+\ln(t+1)$. Nilai batas di $t=2$ dan $1$: $\frac12+\ln(3/4)$.
+10. $x/x^2=1/x$, pole dan tidak dapat diperluas kontinu. FTC biasa tidak sah pada selang melintasi nol. $x^2/x^2=1$ pada $x\ne0$, dapat diperluas dengan nilai satu. Integral fungsi yang diperluas pada $[-1,1]$ adalah dua; nyatakan perluasan terlebih dahulu.
+
+#### Ringkasan dan audit belajar
+
+Pecahan rasional memerlukan data tentang domain, pembagian polinom, dan faktor penyebut. Teorema dekomposisi menjamin bahwa penyebut real dapat ditangani dengan faktor linear dan kuadrat tak teruraikan, termasuk setiap pangkat yang muncul. Keunikan datang dari sifat koprima dan algoritma pembagian, bukan tebakan.
+
+Akar berbeda dapat menentukan koefisien melalui identitas polinom, sedangkan akar berulang memerlukan pangkat tambahan dan dapat memanfaatkan turunan lokal. Untuk faktor linear, hasil integral adalah kombinasi polinom, logaritma dengan nilai absolut, dan pangkat negatif. Konstanta bebas dapat berbeda di selang terpisah.
+
+R6 hlm. 185–186, 191–193 dan R4 hlm. 377–386 juga memuat penyebut kuadrat dan campuran kuadrat. R3 Bab XIII hlm. 142–146 meliputi pembilang linear pada faktor kuadrat berulang; Bab XX hlm. 231–234 memperlihatkan integrasi logaritma dari faktor linear tetapi pada contoh domain nilai absolut perlu diperiksa. Bagian ini mengaudit teori pemecahan umum dan melengkapi integral faktor linear; **belum** mengklaim penguasaan integral kuadrat, yang akan dibahas pada kelanjutan CII05.
+
+### Bab 5.1 B — Faktor kuadrat, pembagian polinomial, dan rasionalisasi
+
+Pada bagian A kita mempelajari penguraian pecahan parsial. Jika penyebut memiliki faktor linear, antiturunan akhirnya umumnya berupa logaritma atau pangkat.
+
+Tetapi polinomial real juga dapat memiliki faktor kuadrat yang tidak dapat diuraikan menjadi faktor linear real. Integrasi jenis itu memerlukan satu langkah tambahan: memisahkan pembilang menjadi kelipatan turunan penyebut dan suatu konstanta.
+
+#### Faktor kuadrat tak tereduksi dan antiturunan dasar (CII05.05)
+
+Kata **tak tereduksi** berarti suatu polinomial tidak dapat ditulis sebagai hasil kali dua polinomial nonkonstan dengan koefisien dalam medan yang sedang digunakan.
+
+Misalkan $Q(x)=ax^2+bx+c$, dengan $a\ne0$. Diskriminannya adalah $\Delta=b^2-4ac$.
+
+Jika $\Delta\lt 0$, polinomial $Q$ tak tereduksi di $\mathbb R[x]$. Hal ini karena rumus kuadrat tidak memberikan akar real. Di medan kompleks, faktorisasi linear tetap ada. Jadi sifat tak tereduksi bergantung pada medan koefisien.
+
+Perhatikan bahwa $Q$ tidak memiliki nol real. Tanda $Q$ selalu sama dengan tanda $a$.
+
+##### Melengkapkan kuadrat
+
+Tuliskan
+
+```math
+Q(x)=a\left[\left(x+\frac{b}{2a}\right)^2+
+\frac{4ac-b^2}{4a^2}\right].
+```
+
+Definisikan
+
+```math
+h=-\frac b{2a},\qquad
+r=\frac{\sqrt{4ac-b^2}}{2|a|}.
+```
+
+Karena $\Delta\lt 0$, kita mempunyai $r\gt 0$. Jadi
+
+```math
+Q(x)=a((x-h)^2+r^2).
+```
+
+Rumus ini sengaja memakai $|a|$ supaya skala $r$ positif bahkan jika $a\lt 0$.
+
+Untuk antiturunan $1/Q$, pilih $t=(x-h)/r$. Maka $dx=r\,dt$.
+
+```math
+\begin{aligned}
+\int\frac{dx}{Q(x)}
+&=\frac1{ar}\int\frac{dt}{1+t^2}\\
+&=\frac1{ar}\arctan\left(\frac{x-h}{r}\right)+C.
+\end{aligned}
+```
+
+Penyebut yang bertanda negatif menghasilkan faktor depan negatif, bukan nilai mutlak yang menghapus tanda itu.
+
+##### Mengapa pembilang harus linear?
+
+Dalam pecahan parsial dengan faktor dasar kuadrat, pembilang setiap pecahan harus berderajat kurang dari dua. Jadi bentuk umumnya adalah $Mx+N$.
+
+Mengapa masih ada suku $x$? Karena dua koefisien bebas diperlukan untuk mewakili setiap sisa pembagian oleh kuadrat. Jika kita hanya memakai konstanta, banyak pecahan rasional tidak dapat diuraikan dengan benar.
+
+##### Memisahkan turunan penyebut
+
+Diketahui $Q'(x)=2ax+b$. Kita ingin menulis
+
+```math
+Mx+N=\alpha Q'(x)+\beta.
+```
+
+Samakan koefisien $x$ dan koefisien konstan:
+
+```math
+\alpha=\frac M{2a},\qquad
+\beta=N-\frac{Mb}{2a}.
+```
+
+Karena $a\ne0$, kedua bilangan tersebut selalu ada dan unik.
+
+Dengan demikian,
+
+```math
+\int\frac{Mx+N}{Q(x)}dx
+=\alpha\ln|Q(x)|
++\frac{\beta}{ar}\arctan\left(\frac{x-h}{r}\right)+C.
+```
+
+Suku log pertama berasal dari turunan $\ln|Q|=Q'/Q$. Suku kedua berasal dari integral arctan. Kedua bagian diperlukan secara umum.
+
+##### Contoh 1: koefisien yang tidak langsung tampak
+
+Hitung
+
+```math
+\int\frac{5x+1}{2x^2-8x+10}\,dx.
+```
+
+Penyebut $Q=2((x-2)^2+1)$, dengan $Q'=4x-8$.
+
+Samakan pembilang.
+
+```math
+5x+1=\frac54(4x-8)+11.
+```
+
+Periksa: suku konstannya $-10+11=1$.
+
+Maka
+
+```math
+\int\frac{5x+1}{Q(x)}dx
+=\frac54\ln Q(x)+\frac{11}{2}\arctan(x-2)+C.
+```
+
+Log tidak memerlukan nilai mutlak di contoh ini karena $Q\gt 0$.
+
+Pemeriksaan:
+
+```math
+\frac54\frac{4x-8}{Q(x)}
++\frac{11}{2}\frac1{1+(x-2)^2}
+=\frac{5x+1}{Q(x)}.
+```
+
+##### Contoh 2: faktor dengan koefisien utama negatif
+
+Hitung $\int(3x-2)/(-x^2-2x-5)\,dx$.
+
+Penyebut $Q=-((x+1)^2+4)$, $Q'=-2x-2$.
+
+Pembilangnya dapat ditulis $(-3/2)Q'-5$.
+
+```math
+\begin{aligned}
+\int\frac{3x-2}{Q(x)}dx
+&=-\frac32\ln|Q(x)|-5\int\frac{dx}{Q(x)}\\
+&=-\frac32\ln((x+1)^2+4)
++\frac52\arctan((x+1)/2)+C.
+\end{aligned}
+```
+
+Dua tanda minus pada suku arctan saling membatalkan. Mengganti $Q$ dengan $|Q|$ di integran tanpa menyesuaikan pembilang akan menghasilkan fungsi yang berbeda.
+
+##### Contoh 3: dua kuadrat berbeda
+
+Hitung
+
+```math
+\int\frac{dx}{(x^2+1)(x^2+4)}.
+```
+
+Karena penyebut genap dan pembilang konstan, kita dapat mencoba pembilang konstan saja. Ini bukan pengganti bentuk umum, tetapi sebuah pilihan yang akan diverifikasi.
+
+Tuliskan
+
+```math
+\frac1{(x^2+1)(x^2+4)}
+=\frac A{x^2+1}+\frac B{x^2+4}.
+```
+
+Kalikan kedua sisi dengan penyebut semula.
+
+```math
+1=A(x^2+4)+B(x^2+1).
+```
+
+Samakan koefisien: $A+B=0$ dan $4A+B=1$. Maka $A=1/3$, $B=-1/3$.
+
+Jadi
+
+```math
+\frac13\arctan x-\frac16\arctan(x/2)+C
+```
+
+adalah antiturunan.
+
+Sistem persamaan dapat diperkecil karena simetri, tetapi identitas hasil tetap harus diperiksa. Untuk pembilang sembarang, jangan meniadakan koefisien linear tanpa alasan.
+
+#### Kuadrat berulang: rumus reduksi dan faktor campuran (CII05.06)
+
+Sekarang penyebut memiliki $Q(x)^k$ dengan bilangan bulat $k\ge2$.
+
+Ingat aturan dari bagian A: untuk setiap pangkat $Q,Q^2,\ldots,Q^k$, harus disediakan pembilang linear yang terpisah. Menulis hanya satu pecahan dengan penyebut $Q^k$ tidak cukup untuk menjamin dekomposisi yang lengkap.
+
+##### Bagian turunan penyebut
+
+Dengan $\alpha,\beta$ yang sama seperti bagian sebelumnya,
+
+```math
+\int\frac{Mx+N}{Q^k}dx
+=\alpha\int\frac{Q'}{Q^k}dx
++\beta\int\frac{dx}{Q^k}.
+```
+
+Jika $k\gt 1$, pilih $u=Q(x)$. Kita memperoleh
+
+```math
+\int \frac{Q'}{Q^k}dx=\frac{Q^{1-k}}{1-k}+C.
+```
+
+Jika $k=1$, rumus berpangkat di atas tidak berlaku. Gunakan $\ln|Q|$.
+
+Tinggal satu jenis integral dasar, yaitu $1/Q^k$.
+
+##### Menurunkan rumus reduksi kuadrat
+
+Mulai dari bentuk ternormalisasi
+
+```math
+J_k(t)=\int\frac{dt}{(1+t^2)^k}.
+```
+
+Kita ingin menghubungkan $J_k$ dengan $J_{k-1}$.
+
+Pertimbangkan turunan fungsi yang sederhana:
+
+```math
+\frac{d}{dt}\left[\frac{t}{(1+t^2)^{k-1}}\right]
+=\frac1{(1+t^2)^{k-1}}
+-\frac{2(k-1)t^2}{(1+t^2)^k}.
+```
+
+Gunakan identitas $t^2=(1+t^2)-1$ untuk menulis
+
+```math
+\frac{t^2}{(1+t^2)^k}
+=\frac1{(1+t^2)^{k-1}}-\frac1{(1+t^2)^k}.
+```
+
+Masukkan identitas tersebut ke persamaan turunan.
+
+```math
+\frac{d}{dt}\left[\frac{t}{(1+t^2)^{k-1}}\right]
+=(3-2k)(1+t^2)^{1-k}
++2(k-1)(1+t^2)^{-k}.
+```
+
+Pindahkan suku pertama, lalu bagi dengan $2(k-1)$.
+
+```math
+\boxed{J_k(t)=
+\frac{t}{2(k-1)(1+t^2)^{k-1}}
++\frac{2k-3}{2k-2}J_{k-1}(t)}.
+```
+
+Di sini kesamaan berarti kesamaan pilihan antiturunan hingga konstanta, seperti telah dijelaskan pada bab integrasi parsial.
+
+Indeks dasar adalah $J_1(t)=\arctan t$. Dengan induksi, rumus ini menunjukkan bahwa semua $J_k$ dapat dievaluasi melalui fungsi rasional dan arctan.
+
+##### Skala umum
+
+Jika $Q(x)=a((x-h)^2+r^2)$, $r\gt 0$, maka dengan $t=(x-h)/r$,
+
+```math
+Q(x)=ar^2(1+t^2),\qquad dx=r\,dt.
+```
+
+Jadi
+
+```math
+\int \frac{dx}{Q(x)^k}
+=\frac{1}{a^k r^{2k-1}}J_k\left(\frac{x-h}{r}\right)+C.
+```
+
+Semua faktor skala harus dipangkatkan. Untuk $a\lt 0$ dan $k$ ganjil, koefisien depan negatif.
+
+##### Contoh 4: pangkat dua
+
+Ambil $k=2$. Rumus reduksi menjadi
+
+```math
+J_2(t)=\frac{t}{2(1+t^2)}+\frac12\arctan t+C.
+```
+
+Jadi untuk $\int dx/(x^2+9)^2$, ambil $r=3$, $a=1$, lalu
+
+```math
+\begin{aligned}
+\int\frac{dx}{(x^2+9)^2}
+&=\frac1{27}J_2(x/3)\\
+&=\frac{x}{18(x^2+9)}
++\frac1{54}\arctan(x/3)+C.
+\end{aligned}
+```
+
+Jika seseorang menulis hanya $(1/54)\arctan(x/3)$, ia kehilangan bagian rasional. Turunan arctan hanya mempunyai penyebut kuadrat pangkat satu, bukan pangkat dua.
+
+##### Contoh 5: faktor berulang dengan pembilang campuran
+
+Hitung
+
+```math
+\int\frac{3x+5}{((x-1)^2+4)^2}\,dx.
+```
+
+Tetapkan $Q=(x-1)^2+4$, $Q'=2(x-1)$.
+
+Karena $3x+5=(3/2)Q'+8$, hasilnya
+
+```math
+-\frac{3}{2Q}+8\int\frac{dx}{Q^2}.
+```
+
+Dari rumus skala, $r=2$.
+
+```math
+\int\frac{dx}{Q^2}
+=\frac{x-1}{8Q}+\frac1{16}\arctan((x-1)/2)+C.
+```
+
+Masukkan kembali:
+
+```math
+-\frac{3}{2Q}+\frac{x-1}{Q}
++\frac12\arctan((x-1)/2)+C.
+```
+
+##### Contoh 6: faktor linear dan kuadrat berulang
+
+Hitung
+
+```math
+\int\frac{x^2+x+2}{x(x^2+1)^2}\,dx.
+```
+
+Bentuk dekomposisinya adalah
+
+```math
+\frac A x+\frac{Bx+C}{x^2+1}
++\frac{Dx+E}{(x^2+1)^2}.
+```
+
+Kalikan seluruh persamaan dengan $x(x^2+1)^2$:
+
+```math
+x^2+x+2=A(x^2+1)^2+(Bx+C)x(x^2+1)+(Dx+E)x.
+```
+
+Samakan koefisien dari konstanta hingga derajat empat.
+
+```math
+A=2,\quad C+E=1,\quad
+2A+B+D=1,\quad C=0,\quad A+B=0.
+```
+
+Kita memperoleh $A=2$, $B=-2$, $C=0$, $D=-1$, $E=1$.
+
+Jadi integral yang harus diselesaikan adalah
+
+```math
+\int\left[
+\frac2x-\frac{2x}{x^2+1}+
+\frac{-x+1}{(x^2+1)^2}\right]dx.
+```
+
+Masing-masing sekarang memiliki bentuk yang sudah kita kenal.
+
+```math
+2\ln|x|-\ln(x^2+1)
++\frac1{2(x^2+1)}
++\frac{x}{2(x^2+1)}
++\frac12\arctan x+C.
+```
+
+Asal setiap suku dapat ditelusuri: log dari faktor linear dan turunan kuadrat; bagian $1/(2(x^2+1))$ dari pembilang $-x$; dua suku terakhir dari $J_2$.
+
+Domain asli ialah $x\ne0$. Konstanta pada interval positif dan negatif boleh berbeda.
+
+##### Catatan: faktor berderajat empat
+
+Bentuk aljabar umum pada medan sembarang menggunakan pembilang dengan derajat lebih kecil dari derajat faktor tak tereduksi **dasar**, bukan faktor yang telah dipangkatkan.
+
+Namun di medan real, semua faktor tak tereduksi berderajat satu atau dua, sesuai hasil faktorisasi polinomial real yang bersandar pada Teorema Dasar Aljabar.
+
+Misalnya, $7x^4+1$ tampaknya tidak memiliki akar real, tetapi tetap dapat difaktorkan menjadi dua kuadrat. Ambil $d=1/\sqrt7$.
+
+```math
+7x^4+1
+=7(x^2+\sqrt{2d}\,x+d)(x^2-\sqrt{2d}\,x+d).
+```
+
+Ini mengikuti identitas hasil kali sekawan $(x^2+d)^2-2dx^2=x^4+d^2$.
+
+Kedua kuadrat mempunyai diskriminan $2d-4d=-2d\lt 0$. Dengan demikian, faktor kuadrat tersebut memang tak tereduksi di real. Tidak adanya akar real pada polinomial derajat empat tidak membuktikan tak tereduksi.
+
+#### Pecahan rasional tak sejati: pembagian dan integrasi (CII05.07)
+
+Kata *tak sejati* di sini berarti derajat pembilang tidak lebih kecil dari derajat penyebut. Ini istilah tentang **bentuk rasional**, bukan tentang integral tak wajar.
+
+Misalkan $P,Q$ polinomial, $Q$ bukan polinomial nol. Algoritme pembagian polinomial memberikan
+
+```math
+P(x)=Q(x)S(x)+R(x),
+\quad
+R=0\quad\text{atau}\quad\deg R\lt \deg Q.
+```
+
+Karena itu,
+
+```math
+\frac P Q=S+\frac RQ
+```
+
+pada domain asal $Q(x)\ne0$.
+
+Jika $Q$ konstan, seluruh pecahan adalah polinomial. Jika $R=0$, tidak ada pecahan parsial yang perlu dicari. Jika $P=0$, integran nol pada domain asal.
+
+Ingat: sederhanakan ekspresi jika menguntungkan, tetapi jangan lupa domain yang hilang karena pemfaktoran dan pencoretan.
+
+##### Contoh 7: derajat sama
+
+Hitung $\int(3x^2+4x+2)/(x^2+1)dx$.
+
+Pembagian memberikan
+
+```math
+\frac{3x^2+4x+2}{x^2+1}
+=3+\frac{4x-1}{x^2+1}.
+```
+
+Jadi
+
+```math
+3x+2\ln(x^2+1)-\arctan x+C.
+```
+
+Jika kita langsung menebak pembilang linear dibagi $x^2+1$ tanpa polinomial 3, derajat tertinggi tidak dapat cocok.
+
+##### Contoh 8: pembagian bertahap
+
+Hitung
+
+```math
+\int\frac{x^4+2x^3+4x^2+2x+3}{x^2+2}\,dx.
+```
+
+Langkah pertama: $x^4/x^2=x^2$. Kurangi $x^2(x^2+2)=x^4+2x^2$ dari pembilang.
+
+Sisa sementara adalah $2x^3+2x^2+2x+3$.
+
+Langkah kedua: $2x^3/x^2=2x$. Kurangi $2x(x^2+2)=2x^3+4x$.
+
+Sisa sementara menjadi $2x^2-2x+3$.
+
+Langkah ketiga: $2x^2/x^2=2$. Kurangi $2(x^2+2)=2x^2+4$.
+
+Sisa akhir adalah $-2x-1$, berderajat satu.
+
+```math
+\frac{x^4+2x^3+4x^2+2x+3}{x^2+2}
+=x^2+2x+2+\frac{-2x-1}{x^2+2}.
+```
+
+Integrasikan tiap bagian.
+
+```math
+\frac{x^3}{3}+x^2+2x
+-\ln(x^2+2)-\frac1{\sqrt2}\arctan(x/\sqrt2)+C.
+```
+
+##### Contoh 9: pembagian diikuti faktor campuran
+
+Hitung
+
+```math
+\int\frac{x^4-x^3+2x^2+4x+1}{(x-1)(x^2+1)}dx.
+```
+
+Penyebut diperluas menjadi $x^3-x^2+x-1$.
+
+Pembagian pertama menggunakan $x$ sebagai hasil bagi. Setelah dikurangi hasil kali $xQ$, sisa
+
+```math
+R=x^2+5x+1.
+```
+
+Derajat sisa dua, lebih kecil daripada tiga.
+
+Sekarang uraikan
+
+```math
+\frac{x^2+5x+1}{(x-1)(x^2+1)}
+=\frac A{x-1}+\frac{Bx+C}{x^2+1}.
+```
+
+Kalikan penyebut dan samakan koefisien.
+
+```math
+A+B=1,\quad C-B=5,\quad A-C=1.
+```
+
+Hasilnya $A=7/2$, $B=-5/2$, $C=5/2$.
+
+Periksa dengan mengganti $x=1$ pada identitas polinomial: $7=2A$. Langkah ini sah untuk identitas setelah perkalian, meski pecahan asli tidak terdefinisi di $x=1$.
+
+Antiturunan akhirnya
+
+```math
+\frac{x^2}{2}+\frac72\ln|x-1|
+-\frac54\ln(x^2+1)+\frac52\arctan x+C.
+```
+
+##### Apa yang selalu dapat dilakukan?
+
+Untuk fungsi rasional dengan koefisien real, prosedur matematis adalah:
+
+1. Bagi polinomial jika derajat pembilang setidaknya sebesar derajat penyebut.
+2. Faktor penyebut ke faktor linear dan kuadrat tak tereduksi, setelah memisahkan konstanta utama.
+3. Tentukan seluruh koefisien pecahan parsial dengan identitas polinomial.
+4. Integrasikan suku polinomial, faktor linear, dan faktor kuadrat dengan rumus dasar/reduksi.
+
+Ini membuktikan keberadaan antiturunan elementer pada setiap interval yang tidak memuat kutub. Akan tetapi, faktorisasi eksplisit suatu polinomial derajat tinggi belum tentu dapat dilakukan dengan rumus akar sederhana; hasil tersebut adalah jaminan keberadaan, bukan jaminan perhitungan tangan yang pendek.
+
+Jangan menyamakan bentuk rasional tak sejati dengan integral tak wajar. Contoh $\int_0^1 (x^2+1)/2\,dx$ memiliki bentuk rasional tak sejati tetapi integral tentu biasa. Sebaliknya $\int_0^1 dx/x$ memiliki bentuk rasional sejati namun integral tak wajar yang divergen.
+
+#### Mengubah integran lain menjadi rasional (CII05.08)
+
+Kita telah melihat beberapa rasionalisasi pada bab substitusi. Sekarang kita mengetahui mengapa perubahan itu sangat berguna: integrasi fungsi rasional selalu dapat direduksi ke sejumlah tipe dasar tadi.
+
+Di bagian ini kita tidak mengulang seluruh teori substitusi. Kita akan melanjutkan hasil substitusi hingga pemecahan pecahan parsial selesai.
+
+##### Bentuk eksponensial yang berulang
+
+Hitung
+
+```math
+\int\frac{dx}{(1+e^x)(2+e^x)}.
+```
+
+Pilih $u=e^x\gt 0$. Karena $dx=du/u$, integral berubah menjadi
+
+```math
+\int\frac{du}{u(u+1)(u+2)}.
+```
+
+Urai dengan substitusi akar pada identitas polinomial:
+
+```math
+\frac1{u(u+1)(u+2)}
+=\frac1{2u}-\frac1{u+1}+\frac1{2(u+2)}.
+```
+
+Jadi
+
+```math
+\frac x2-\ln(1+e^x)+\frac12\ln(2+e^x)+C.
+```
+
+Semua argumen log positif.
+
+Secara umum, jika $R(u)$ rasional, maka $\int R(e^x)\,dx$ menjadi $\int R(u)/u\,du$ pada $u\gt 0$. Kutub asli tetap harus diperhatikan; substitusi tidak membuang singularitas.
+
+##### Akar bertingkat dan pembagian polinomial
+
+Hitung
+
+```math
+\int \frac{dx}{\sqrt{1+\sqrt x}\,(2+\sqrt x)}.
+```
+
+Pada $x\gt 0$, ambil $u=\sqrt{1+\sqrt x}\gt 1$. Maka $x=(u^2-1)^2$ dan $dx=4u(u^2-1)du$. Penyebut menjadi $u(u^2+1)$.
+
+```math
+\begin{aligned}
+\int\frac{dx}{\sqrt{1+\sqrt x}(2+\sqrt x)}
+&=4\int\frac{u^2-1}{u^2+1}du\\
+&=4\int\left(1-\frac2{u^2+1}\right)du\\
+&=4u-8\arctan u+C.
+\end{aligned}
+```
+
+Masukkan kembali $u=\sqrt{1+\sqrt x}$. Penting: ekspresi yang mula-mula mengandung dua akar telah menjadi fungsi rasional yang bahkan tidak membutuhkan dekomposisi panjang.
+
+##### Parameter akar kuadrat yang tidak memiliki tanda ambigu
+
+Integral bentuk rasional yang melibatkan $\sqrt{x^2+a^2}$ kadang dapat dirasionalisasi sekaligus tanpa trigonometri.
+
+Untuk $a\gt 0$, definisikan
+
+```math
+t=\sqrt{x^2+a^2}+x\gt 0.
+```
+
+Dari $t-x=\sqrt{x^2+a^2}$, kuadratkan:
+
+```math
+t^2-2tx=a^2,\quad
+x=\frac{t^2-a^2}{2t}.
+```
+
+Peroleh pula
+
+```math
+\sqrt{x^2+a^2}=\frac{t^2+a^2}{2t},
+\qquad dx=\frac{t^2+a^2}{2t^2}dt.
+```
+
+Karena $t\gt 0$, hasil akar tersebut positif; ini memastikan langkah kuadrat tidak memilih cabang yang keliru. Substitusi ini dikenal sebagai salah satu **substitusi Euler** untuk akar kuadrat.
+
+Contoh, untuk $a=1$:
+
+```math
+\begin{aligned}
+\int\frac{dx}{1+\sqrt{x^2+1}+x}
+&=\int\frac{t^2+1}{2t^2(t+1)}dt\\
+&=\frac12\int\left(-\frac1t+\frac1{t^2}+\frac2{t+1}\right)dt\\
+&=-\frac12\ln t-\frac1{2t}+\ln(t+1)+C.
+\end{aligned}
+```
+
+Di sini kita memakai $t=\sqrt{x^2+1}+x$ setelah selesai. Faktorisasi rasional baris kedua dapat diperiksa dengan penyebut bersama.
+
+##### Substitusi setengah sudut sebagai alat terakhir
+
+Untuk integran rasional dalam $\sin x$ dan $\cos x$, ambil
+
+```math
+t=\tan(x/2).
+```
+
+Pada setiap interval $((2k-1)\pi,(2k+1)\pi)$, dengan $k$ bilangan bulat, fungsi tersebut satu-ke-satu dan terdefinisi. Inversnya $x=2\arctan t+2k\pi$.
+
+Dengan identitas setengah sudut,
+
+```math
+\sin x=\frac{2t}{1+t^2},
+\quad
+\cos x=\frac{1-t^2}{1+t^2},
+\quad
+dx=\frac{2}{1+t^2}dt.
+```
+
+Bukti dua identitas pertama dapat diperoleh dengan menuliskan $\sin x=2\sin(x/2)\cos(x/2)$ dan $\cos x=\cos^2(x/2)-\sin^2(x/2)$, kemudian membagi pembilang dan penyebut oleh $\cos^2(x/2)$ pada domain tempat kosinus setengah sudut tidak nol. Rumus $dx$ berasal dari turunan invers arctan.
+
+Setiap ekspresi yang diperoleh melalui penjumlahan, pengurangan, perkalian, dan pembagian $\sin x,\cos x$ berubah menjadi fungsi rasional dalam $t$, selama penyebut tidak nol. Tetapi ini tidak mengatakan bahwa semua fungsi trigonometrik yang dikomposisikan sembarang dapat dirasionalisasi: misalnya $\sin(x^2)$ bukan fungsi rasional dari $\sin x$ dan $\cos x$.
+
+##### Contoh 10: integran yang memang menjadi lebih sederhana
+
+Hitung
+
+```math
+\int\frac{dx}{3+\cos x}.
+```
+
+Substitusi setengah sudut memberikan
+
+```math
+\int
+\frac{2\,dt}{3(1+t^2)+1-t^2}
+=\int\frac{dt}{2+t^2}.
+```
+
+Hasilnya
+
+```math
+\frac1{\sqrt2}\arctan\left(\frac{\tan(x/2)}{\sqrt2}\right)+C
+```
+
+pada masing-masing interval cabang.
+
+Integran asli positif dan kontinu untuk semua real. Tetapi formula arctan di atas melompat di $x=(2k+1)\pi$. Untuk mendapatkan antiturunan global, konstanta pada cabang-cabang bertetangga harus dipilih agar nilai sambungan cocok.
+
+Jika memakai cabang $k$ dengan konstanta $k\pi/\sqrt2$, maka limit dari sisi kiri dan kanan titik sambungan sama. Nilai di titik sambungan didefinisikan melalui limit.
+
+##### Contoh 11: batas melintasi kutub parameter
+
+Hitung $\int_0^{2\pi}dx/(3+\cos x)$.
+
+Jangan menggunakan $t(0)=t(2\pi)=0$ dan menyimpulkan hasil nol. Parameter tidak terdefinisi di $\pi$. Pecah integral di sana dan hitung limit dari masing-masing sisi.
+
+Pada bagian kiri, $t$ bergerak dari 0 menuju $+\infty$.
+
+Pada bagian kanan, $t$ bergerak dari $-\infty$ menuju 0.
+
+```math
+\begin{aligned}
+\int_0^{2\pi}\frac{dx}{3+\cos x}
+&=\int_0^\infty\frac{dt}{t^2+2}
++\int_{-\infty}^0\frac{dt}{t^2+2}\\
+&=\frac{\pi}{\sqrt2}.
+\end{aligned}
+```
+
+Integral asli tidak tak wajar. Hanya integral dalam parameter baru menjadi tak wajar. Karena kita mengganti variabel pada interval terpotong dahulu dan kemudian mengambil limit, hasilnya tetap sah.
+
+##### Mengapa metode universal bukan selalu pilihan terbaik
+
+Ambil $\int\cos x\,dx$. Menggunakan setengah sudut menghasilkan
+
+```math
+\int\frac{2(1-t^2)}{(1+t^2)^2}\,dt.
+```
+
+Bentuk tersebut rasional dan dapat diselesaikan, bahkan sebagai turunan langsung dari $2t/(1+t^2)$. Tetapi kita sudah tahu bahwa $\sin x$ adalah antiturunannya. Tidak ada alasan memperpanjang perhitungan.
+
+Aturan praktisnya: lakukan substitusi setengah sudut jika identitas lain dan substitusi komposisi yang sederhana tidak cukup.
+
+**Batas metode.** Integran yang berhasil diubah menjadi fungsi rasional mempunyai antiturunan elementer (setelah substitusi kembali yang juga elementer pada domainnya). Jika metode ini gagal, kita belum membuktikan bahwa antiturunan elementer tidak ada. Pembuktian nonelementer memerlukan teori lain.
+
+#### Latihan bertingkat
+
+Hitung antiturunan pada masing-masing interval domain. Jika menjumpai logaritma, periksa tandanya. Jika memakai pecahan parsial, jangan berhenti sebelum semua pecahan telah diintegralkan.
+
+##### A. Kuadrat tak tereduksi (1–12)
+
+1. Putuskan apakah $x^2+4x+8$ tak tereduksi di real dan tulis bentuk kuadrat lengkap.
+2. Untuk $Q=-3x^2+6x-15$, tentukan $a,h,r$ dari $Q=a((x-h)^2+r^2)$.
+3. Hitung $\int dx/(x^2+16)$.
+4. Hitung $\int dx/(2x^2+4x+10)$.
+5. Hitung $\int(4x+3)/(x^2+4x+5)\,dx$.
+6. Hitung $\int(2x-5)/(3x^2-6x+15)\,dx$.
+7. Hitung $\int(7x+1)/(-2x^2+4x-10)\,dx$.
+8. Hitung $\int dx/((x^2+4)(x^2+9))$.
+9. Hitung $\int x/((x^2+1)(x^2+9))\,dx$.
+10. Hitung $\int (x+3)/(x^2-2x+5)\,dx$.
+11. Tunjukkan mengapa $x^4+4$ tereduksi di real, walaupun tidak memiliki nol real.
+12. Seorang pelajar menyatakan $\int dx/(x^2+a^2)=\arctan(x/a)+C$ untuk $a\ne0$. Koreksi konstanta depan serta nyatakan rumus dengan skala positif.
+
+##### B. Pangkat kuadrat dan faktor campuran (13–27)
+
+13. Hitung $\int dx/(x^2+1)^2$ melalui rumus reduksi.
+14. Hitung $\int dx/(x^2+1)^3$ melalui rumus reduksi dua kali.
+15. Hitung $\int dx/(x^2+4)^2$.
+16. Hitung $\int dx/((x+2)^2+9)^2$.
+17. Hitung $\int dx/[-2(x^2+1)]^3$.
+18. Hitung $\int x/(x^2+9)^3\,dx$.
+19. Hitung $\int (2x+5)/((x+1)^2+1)^2\,dx$.
+20. Hitung $\int (6x-3)/(3x^2+3)^2\,dx$.
+21. Hitung $\int dx/[x(x^2+4)]$.
+22. Hitung $\int (x^2+2)/[x(x^2+1)]\,dx$.
+23. Hitung $\int dx/[x(x^2+1)^2]$.
+24. Hitung $\int dx/[(x-2)(x^2+4)]$.
+25. Hitung $\int (x^2+3x+2)/[(x+1)(x^2+1)]\,dx$. Catat domain semula, meski terjadi pencoretan.
+26. Tuliskan bentuk dekomposisi lengkap bagi pecahan sejati dengan penyebut $(x-2)^2(x^2+4)^3(x^2+x+2)$, tanpa mencari koefisien.
+27. Buktikan rumus reduksi $J_k$ kembali dengan mendiferensialkan calon antiturunan di ruas kanan, untuk $k\gt 1$.
+
+##### C. Pembagian polinomial (28–39)
+
+28. Klasifikasikan $3/(x^2+1)$, $(x^2+2)/(x^2+1)$, $(x^3+1)/(x-2)$ sebagai sejati atau tak sejati.
+29. Hitung $\int(x^2+2)/(x^2+1)dx$.
+30. Hitung $\int(x^3+2x)/(x^2+1)dx$.
+31. Hitung $\int(2x^3+3x^2+4x+5)/(x^2+2)dx$.
+32. Hitung $\int(x^4+3)/(x^2+1)dx$.
+33. Hitung $\int(x^4+x+1)/(x^2+1)dx$.
+34. Hitung $\int(x^3-x^2+1)/(x-1)dx$.
+35. Hitung $\int(x^4-1)/(x^2-1)dx$ dengan memperhatikan domain.
+36. Hitung $\int(x^4+x^3+x+2)/[(x+1)(x^2+1)]dx$.
+37. Hitung $\int(x^4+2x^3+3x^2+4x+4)/(x^2+2x+2)dx$.
+38. Bagi $P=x^3+2$ oleh $Q=2x^2+1$. Nyatakan hasil bagi/sisa, lalu integrasikan $P/Q$.
+39. Mengapa pembagian polinomial secara matematis selalu berhenti? Jelaskan mengapa hal itu tidak menjamin bahwa pemfaktoran penyebut mudah dihitung.
+
+##### D. Rasionalisasi (40–50)
+
+40. Hitung $\int dx/(1+e^x)$ melalui $u=e^x$.
+41. Hitung $\int e^{2x}/(e^x+2)\,dx$ melalui $u=e^x$ dan pembagian.
+42. Hitung $\int dx/(e^x(1+e^x))$ melalui $u=e^x$.
+43. Hitung $\int dx/(1+\sqrt x)^2$ pada $x\gt 0$ melalui $t=\sqrt x$.
+44. Hitung $\int dx/(\sqrt x(2+\sqrt x)^2)$ pada $x\gt 0$.
+45. Hitung $\int dx/(\sqrt{1+\sqrt x}(3+\sqrt x))$ pada $x\gt 0$.
+46. Dengan $t=\sqrt{x^2+4}+x$, ubah $\int dx/\sqrt{x^2+4}$ menjadi integral rasional dan selesaikan.
+47. Hitung $\int dx/(5+\cos x)$ dengan substitusi setengah sudut, nyatakan interval cabangnya.
+48. Hitung $\int dx/(4+\sin x)$ dengan substitusi setengah sudut dan melengkapkan kuadrat.
+49. Hitung $\int_0^{2\pi} dx/(5+\cos x)$; jelaskan perubahan batas di $\pi$.
+50. Jelaskan mengapa substitusi setengah sudut dapat merasionalisasi $\int dx/(2+\sin x+\cos x)$ tetapi tidak secara langsung menjamin bahwa $\int dx/(2+\sin(x^2))$ menjadi rasional.
+
+#### Pembahasan latihan
+
+##### A. Kuadrat tak tereduksi
+
+1. $x^2+4x+8=(x+2)^2+4\gt 0$. Diskriminan $16-32=-16\lt 0$, maka tak tereduksi di real.
+2. $Q=-3((x-1)^2+4)$; jadi $a=-3,h=1,r=2$.
+3. $\frac14\arctan(x/4)+C$ dari substitusi $t=x/4$.
+4. $2x^2+4x+10=2((x+1)^2+4)$. Hasil $\frac14\arctan((x+1)/2)+C$.
+5. $4x+3=2(2x+4)-5$, dan penyebut $(x+2)^2+1$. Hasil $2\ln(x^2+4x+5)-5\arctan(x+2)+C$.
+6. $Q=3((x-1)^2+4)$, $Q'=6x-6$. Pembilang $(1/3)Q'-3$. Hasil $\frac13\ln Q-\frac12\arctan((x-1)/2)+C$.
+7. $Q=-2((x-1)^2+4)$, $Q'=-4x+4$. Pembilang $(-7/4)Q'+8$. Jadi $-\frac74\ln|Q|-2\arctan((x-1)/2)+C$.
+8. Urai $1/[(x^2+4)(x^2+9)]=(1/5)(1/(x^2+4)-1/(x^2+9))$. Hasil $\frac1{10}\arctan(x/2)-\frac1{15}\arctan(x/3)+C$.
+9. Urai $x/[(x^2+1)(x^2+9)]=(1/8)(x/(x^2+1)-x/(x^2+9))$. Hasil $\frac1{16}\ln((x^2+1)/(x^2+9))+C$.
+10. $Q=(x-1)^2+4$. Pembilang $(1/2)Q'+4$. Hasil $\frac12\ln Q+2\arctan((x-1)/2)+C$.
+11. $x^4+4=(x^2+2)^2-(2x)^2=(x^2+2x+2)(x^2-2x+2)$. Keduanya diskriminan negatif. Jadi polinomial derajat empat tereduksi, meski tidak memiliki akar real.
+12. Rumus sah $\frac1{|a|}\arctan(x/|a|)+C$. Bentuk $\frac1a\arctan(x/a)+C$ juga sama untuk $a\lt 0$ karena arctan ganjil. Tanpa faktor $1/a$, turunan salah skala.
+
+##### B. Kuadrat berulang
+
+13. $J_2=x/[2(1+x^2)]+\arctan x/2+C$.
+14. $J_3=x/[4(1+x^2)^2]+(3/4)J_2$, sehingga hasil $x/[4(1+x^2)^2]+3x/[8(1+x^2)]+3\arctan x/8+C$.
+15. Skala $r=2$: $x/[8(x^2+4)]+\arctan(x/2)/16+C$.
+16. Skala $r=3$: $(x+2)/[18((x+2)^2+9)]+\arctan((x+2)/3)/54+C$.
+17. $(-2)^3=-8$. Hasil $-(1/8)J_3(x)+C$, dengan $J_3$ eksplisit pada jawaban 14 tanpa konstanta.
+18. $u=x^2+9$, $du=2x\,dx$. Hasil $-1/[4(x^2+9)^2]+C$.
+19. $Q=(x+1)^2+1$. Pembilang $Q'+3$. Hasil $-1/Q+3(x+1)/(2Q)+(3/2)\arctan(x+1)+C$.
+20. Letakkan $Q=3(x^2+1)$. Pembilang $Q'-3$. Hasil $-1/Q-3\int dx/Q^2=-1/[3(x^2+1)]-(1/3)J_2(x)+C$. Gunakan hasil 13 untuk menulis semua suku.
+21. Identitas $1/[x(x^2+4)]=(1/4)(1/x-x/(x^2+4))$. Hasil $\frac14\ln|x|-\frac18\ln(x^2+4)+C$.
+22. Identitas $(x^2+2)/[x(x^2+1)]=2/x-x/(x^2+1)$. Hasil $2\ln|x|-\frac12\ln(x^2+1)+C$.
+23. Pecahan parsial $1/x-x/(x^2+1)-x/(x^2+1)^2$. Hasil $\ln|x|-\frac12\ln(x^2+1)+1/[2(x^2+1)]+C$.
+24. Tuliskan $A/(x-2)+(Bx+C)/(x^2+4)$; dari $x=2$ didapat $A=1/8$. Koefisien $B=-1/8,C=-1/4$. Hasil $\frac18\ln|x-2|-\frac1{16}\ln(x^2+4)-\frac18\arctan(x/2)+C$.
+25. Pembilang $(x+1)(x+2)$, sehingga integran setara $(x+2)/(x^2+1)$ hanya untuk $x\ne-1$. Hasil $\frac12\ln(x^2+1)+2\arctan x+C$ pada setiap sisi $-1$.
+26. Bentuknya
+
+```math
+\frac A{x-2}+\frac B{(x-2)^2}
++\sum_{j=1}^3\frac{C_jx+D_j}{(x^2+4)^j}
++\frac{Ex+F}{x^2+x+2}.
+```
+
+Semua koefisien real harus ditentukan terpisah. Derajat pembilang atas dasar $Q^j$ tetap kurang dari dua, bukan $2j$.
+
+27. Turunkan $t/[2(k-1)(1+t^2)^{k-1}]$ dan tambahkan $(2k-3)J_{k-1}'/(2k-2)$. Suku $(1+t^2)^{1-k}$ yang muncul dari turunan pertama dibatalkan oleh suku kedua; sisanya $(1+t^2)^{-k}$. Karena turunan sama, selisih antiturunan konstan pada interval.
+
+##### C. Pembagian polinomial
+
+28. Derajat pembilang/penyebut masing-masing $0/2$, $2/2$, $3/1$. Pertama sejati, kedua dan ketiga tak sejati.
+29. Bentuk $1+1/(x^2+1)$. Hasil $x+\arctan x+C$.
+30. Bentuk $x+x/(x^2+1)$. Hasil $x^2/2+\ln(x^2+1)/2+C$.
+31. Pembagian memberi $2x+3$ dengan sisa $-1$, sehingga integran $2x+3-1/(x^2+2)$. Hasil $x^2+3x-\arctan(x/\sqrt2)/\sqrt2+C$.
+32. $x^4+3=(x^2-1)(x^2+1)+4$. Hasil $x^3/3-x+4\arctan x+C$.
+33. $x^4+x+1=(x^2-1)(x^2+1)+(x+2)$. Hasil $x^3/3-x+\frac12\ln(x^2+1)+2\arctan x+C$.
+34. $x^3-x^2+1=x^2(x-1)+1$. Hasil $x^3/3+\ln|x-1|+C$, $x\ne1$.
+35. $x^4-1=(x^2-1)(x^2+1)$. Hasil $x^3/3+x+C$, hanya pada interval domain $x\ne\pm1$.
+36. Penyebut $x^3+x^2+x+1$. Hasil bagi $x$, sisa $2-x^2$. Pecahan sisa $A/(x+1)+(Bx+C)/(x^2+1)$; identitas $2-x^2=A(x^2+1)+(Bx+C)(x+1)$ memberi $A=1/2$, $B=-3/2$, $C=3/2$. Hasil $x^2/2+\frac12\ln|x+1|-\frac34\ln(x^2+1)+\frac32\arctan x+C$.
+37. Periksa pembagian: $x^2(x^2+2x+2)=x^4+2x^3+2x^2$. Sisa $x^2+4x+4$. Kurangi sekali lagi penyebut; sisa $2x+2=Q'$. Hasil $x^3/3+x+\ln(x^2+2x+2)+C$.
+38. Pembagian utama $S=x/2$, karena $(x/2)(2x^2+1)=x^3+x/2$. Sisanya $R=2-x/2$. Pecah $R=-(1/8)Q'+2$. Hasil $x^2/4-\ln(2x^2+1)/8+\sqrt2\arctan(\sqrt2x)+C$.
+39. Setiap langkah menghapus suku pangkat tertinggi, sehingga derajat sisa turun. Derajat adalah bilangan bulat nonnegatif sampai sisa nol; proses tidak bisa berlangsung selamanya. Tetapi algoritme pembagian berbeda dari menemukan semua akar/faktor tak tereduksi. Keberadaan faktor real linear/kuadrat tidak menjamin rumus sederhana untuk koefisien faktornya.
+
+##### D. Rasionalisasi
+
+40. $u=e^x$ memberi $du/[u(1+u)]=(1/u-1/(1+u))du$. Hasil $x-\ln(1+e^x)+C$.
+41. $u=e^x$ memberi $u/(u+2)\,du=(1-2/(u+2))du$. Hasil $e^x-2\ln(e^x+2)+C$.
+42. $u=e^x$ memberi $du/[u^2(1+u)]$. Pecah $1/u^2-1/u+1/(u+1)$. Hasil $-e^{-x}-x+\ln(1+e^x)+C$.
+43. $t=\sqrt x$ memberi $2t/(1+t)^2=2/(1+t)-2/(1+t)^2$. Hasil $2\ln(1+\sqrt x)+2/(1+\sqrt x)+C$.
+44. $t=\sqrt x$, maka $dx=2t\,dt$. Hasil $\int2/(2+t)^2dt=-2/(2+\sqrt x)+C$.
+45. $u=\sqrt{1+\sqrt x}$, $dx=4u(u^2-1)du$. Penyebut baru $u(u^2+2)$. Integran $4-12/(u^2+2)$. Hasil $4u-6\sqrt2\arctan(u/\sqrt2)+C$, substitusi kembali.
+46. $t=\sqrt{x^2+4}+x\gt 0$ memberi $\sqrt{x^2+4}=(t^2+4)/(2t)$ dan $dx=(t^2+4)/(2t^2)dt$. Integral baru $dt/t$, hasil $\ln(\sqrt{x^2+4}+x)+C$.
+47. Setengah sudut memberi $2dt/(6+4t^2)=dt/(3+2t^2)$. Hasil $\arctan(\sqrt{2/3}\tan(x/2))/\sqrt6+C$ pada masing-masing cabang $((2k-1)\pi,(2k+1)\pi)$.
+48. Integran baru $2dt/(4t^2+2t+4)=(1/2)dt/[(t+1/4)^2+15/16]$. Hasil $2\arctan((4\tan(x/2)+1)/\sqrt{15})/\sqrt{15}+C$ per cabang.
+49. Pada dua bagian interval, parameter $t$ bergerak $0\to+\infty$ dan $-\infty\to0$. Hasil $\int_{-\infty}^{\infty}dt/(3+2t^2)=\pi/\sqrt6$. Jangan menggunakan batas nol ke nol melalui titik tempat fungsi parameter tidak terdefinisi.
+50. Setelah setengah sudut, penyebut $2(1+t^2)+2t+1-t^2=t^2+2t+3$, sehingga integran pertama menjadi $2dt/(t^2+2t+3)$. Untuk integran kedua, $\sin(x^2)$ masih mengandung $\sin((2\arctan t+2k\pi)^2)$; bentuk ini bukan ekspresi rasional yang dijamin oleh identitas setengah sudut. Kegagalan jaminan tidak membuktikan nonelementer.
+
+#### Evaluasi penguasaan
+
+1. Untuk kuadrat tak tereduksi $Q=ax^2+bx+c$, turunkan koefisien unik $\alpha,\beta$ pada $Mx+N=\alpha Q'+\beta$ dan rumus antiturunan lengkap.
+2. Hitung $\int(7x-4)/(2x^2+8x+10)\,dx$.
+3. Hitung $\int dx/(x^2+16)^2$ secara rinci dari rumus reduksi.
+4. Hitung $\int(2x+1)/[(x-1)^2+9]^2\,dx$.
+5. Uraikan dan integralkan $\int dx/[x(x^2+9)^2]$.
+6. Hitung $\int(x^4+x^3+3x^2+3x+2)/[(x+2)(x^2+1)]dx$.
+7. Hitung $\int dx/[(2+e^x)(3+e^x)]$.
+8. Hitung $\int dx/[(1+\sqrt x)(3+\sqrt x)]$ pada $x\gt 0$.
+9. Hitung $\int_0^{2\pi}dx/(2+\sin x)$ dengan substitusi setengah sudut, termasuk pemisahan batas.
+10. Jelaskan syarat bahwa suatu rasionalisasi menghasilkan jaminan antiturunan elementer. Bedakan dari klaim setiap fungsi elementer dapat diintegralkan secara elementer. Berikan satu contoh yang memerlukan penanganan konstanta cabang.
+
+##### Pembahasan evaluasi
+
+1. Samakan koefisien: $2a\alpha=M$, $b\alpha+\beta=N$. Karena $a\ne0$, $\alpha=M/(2a)$ dan $\beta=N-Mb/(2a)$. Tulis $Q=a((x-h)^2+r^2)$ dengan $h=-b/(2a)$, $r=\sqrt{4ac-b^2}/(2|a|)\gt 0$. Antiturunan $\alpha\ln|Q|+(\beta/(ar))\arctan((x-h)/r)+C$.
+2. $Q=2((x+2)^2+1)$ dan $Q'=4x+8$. Pembilang $(7/4)Q'-18$. Hasil $(7/4)\ln Q-9\arctan(x+2)+C$.
+3. Dengan $t=x/4$, hasil $\frac1{64}J_2(t)$. Maka $x/[32(x^2+16)]+\arctan(x/4)/128+C$. Suku pertama muncul dari bagian rasional rumus reduksi.
+4. $Q=(x-1)^2+9$, $Q'=2x-2$, pembilang $Q'+3$. Hasil $-1/Q+3(x-1)/(18Q)+(3/54)\arctan((x-1)/3)+C$.
+5. Tulis $A/x+Bx/(x^2+9)+Dx/(x^2+9)^2$; karena pembilang dan penyebut memiliki simetri ganjil, uji bentuk ini. Identitas $1=A(x^2+9)^2+Bx^2(x^2+9)+Dx^2$ memberi $A=1/81$, $B=-1/81$, $D=-1/9$. Hasil $\ln|x|/81-\ln(x^2+9)/162+1/[18(x^2+9)]+C$.
+6. Perluas penyebut $x^3+2x^2+x+2$. Pembagian memberikan $S=x-1$ dan $R=4x^2+2x+4$. Pecahan sisa $A/(x+2)+(Bx+C)/(x^2+1)$; identitas memberi $A=16/5$, $B=4/5$, $C=2/5$. Hasil $x^2/2-x+(16/5)\ln|x+2|+(2/5)\ln(x^2+1)+(2/5)\arctan x+C$.
+7. $u=e^x\gt 0$, integral baru $1/[u(u+2)(u+3)]$. Dekomposisi $1/(6u)-1/[2(u+2)]+1/[3(u+3)]$. Hasil $x/6-\ln(e^x+2)/2+\ln(e^x+3)/3+C$.
+8. $t=\sqrt x$, integran baru $2t/[(t+1)(t+3)]$. Pecahan parsial $-1/(t+1)+3/(t+3)$. Hasil $-\ln(1+\sqrt x)+3\ln(3+\sqrt x)+C$.
+9. Dengan $t=\tan(x/2)$, integran $dt/(t^2+t+1)=dt/[(t+1/2)^2+3/4]$. Gabungkan dua limit $0\to+\infty$ dan $-\infty\to0$ setelah memecah pada $\pi$. Antiturunan dalam $t$ ialah $(2/\sqrt3)\arctan((2t+1)/\sqrt3)$; evaluasi ujung tak hingga memberi $2\pi/\sqrt3$.
+10. Jika substitusi dan invers pada cabang yang dipakai mengubah seluruh integran menjadi fungsi rasional, teori pecahan parsial menjamin antiturunan dalam variabel baru; komposisi kembali dengan fungsi elementer tetap elementer jika cabang yang dipakai juga elementer. Tidak setiap fungsi elementer demikian; $e^{-x^2}$ tidak memiliki antiturunan elementer meskipun memiliki antiturunan melalui Teorema Dasar Kalkulus. Contoh konstanta cabang: formula arctan untuk $\int dx/(3+\cos x)$ per cabang $\tan(x/2)$ melompat pada kelipatan ganjil $\pi$ kecuali konstanta tetangga disesuaikan.
+
+#### Ringkasan dan pemeriksaan diri
+
+- Apakah saya bisa membedakan kuadrat tak tereduksi dari kuadrat yang harus difaktorkan lagi?
+- Apakah koefisien $\alpha,\beta$ yang saya pilih mengembalikan pembilang semula?
+- Jika penyebut berpangkat $k$, sudahkah semua pangkat dasar dan pembilang yang sesuai dimasukkan?
+- Apakah saya menangani indeks $k=1$ sebagai logaritma atau arctan, bukan membagi dengan nol?
+- Dapatkah saya membagi polinomial hingga sisa benar-benar sejati?
+- Ketika substitusi melewati kutub parameter, sudahkah interval dan batas dipisahkan?
+- Apakah saya mampu menjelaskan jaminan antiturunan rasional tanpa menyatakan semua integral elementer memiliki bentuk tertutup?
+
+#### Kredit sumber dan batas cakupan
+
+- **R6, Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 8, hlm. 173–194:** empat pola penyebut, koefisien pecahan parsial, pemisahan pembilang, melengkapkan kuadrat dan pembagian polinomial. Beberapa koreksi penting: hlm. 179 memakai label kuadrat yang seharusnya linear pada kalimat pembuka dan memunculkan inkonsistensi bentuk faktor pada contoh terakhir; hlm. 180 menyebut $7x^4+1$ tidak dapat difaktorkan lagi, padahal ia dapat diuraikan menjadi dua kuadrat real; hlm. 181 aturan derajat pembilang harus merujuk faktor dasar, bukan seluruh pangkat penyebut; hlm. 185 diferensial $u=ax^2+c$ seharusnya $du=2ax\,dx$, dan rumus arctan sederhana adalah untuk kuadrat pangkat satu. Rumus kuadrat berulang di sini dibuktikan tersendiri. Hlm. 191 menyebut 'integrasi parsial' saat konteksnya pecahan parsial: pembagian adalah cara langsung menyiapkan pecahan sejati, bukan bukti bahwa teknik lain selalu mustahil.
+- **R4, Michael Spivak, *Calculus*, edisi keempat, Bab 19, hlm. 363–388 (khususnya 373–381, latihan 5–6, 8, 10–13, 20–21 hlm. 383–388):** substitusi invers, rasionalisasi, reduksi kuadrat berulang, faktorisasi real dan pola pecahan parsial, pembagian polinomial, substitusi setengah sudut, perbandingan metode, dan jaminan keberadaan antiturunan rasional. Algoritme dekomposisi lengkap diajarkan pada bagian A; di sini hasilnya diintegralkan. Teorema tentang fungsi nonelementer dikutip dengan batas pembuktian jelas.
+- **R3, Silvanus P. Thompson, *Calculus Made Easy*, Bab XX hlm. 227–234, khususnya 230–231 dan latihan XIX:** substitusi eksponensial, melengkapkan kuadrat, faktor penyebut, pemecahan pecahan dan rasionalisasi.
+
+Seluruh contoh dan latihan disusun mandiri. Bagian ini mencakup CII05.05–08.
+
+### CII 5.1 C — Evaluasi fungsi rasional dan pecahan parsial
+
+Aljabar pecahan parsial menentukan bentuk yang harus diuraikan; analisis menentukan bagaimana setiap bagian diintegralkan dan di interval mana hasilnya berlaku. Evaluasi ini menggabungkan keduanya.
+
+#### 1. Petunjuk
+
+Empat kelompok utama, masing-masing enam soal. Lakukan pembagian polinomial bila perlu. Pertahankan domain asli, tentukan faktor berulang, dan jangan menyamakan pole dengan hole yang sudah dibatalkan.
+
+#### 2. Soal utama
+
+##### A — Dekomposisi dan verifikasi
+
+**A1.** Tentukan apakah $(x^3+2)/(x^2-1)$ proper. Lakukan pembagian polinomial.
+
+**A2.** Uraikan $\frac{3x+5}{(x-1)(x+2)}$ sebagai pecahan parsial.
+
+**A3.** Uraikan $\frac{2x+7}{(2x+1)(x-3)}$ dengan faktor asal tidak monic.
+
+**A4.** Tentukan bentuk umum dekomposisi untuk $\frac{P(x)}{(x-2)^3(x^2+1)^2}$ jika $\deg P\lt 7$. Tidak perlu menentukan koefisien.
+
+**A5.** Apakah $x^4+4$ irreducible atas $\mathbb R$? Buktikan dengan faktorisasi.
+
+**A6.** Jelaskan bagaimana Bezout dengan faktor koprima membantu membuktikan keberadaan dekomposisi pecahan parsial, bukan hanya menebak bentuk.
+
+##### B — Faktor linear
+
+**B1.** Hitung $\int\frac{3x+5}{(x-1)(x+2)}dx$ dan domain.
+
+**B2.** Hitung $\int\frac{dx}{x(x-1)^2}$.
+
+**B3.** Hitung $\int\frac{2x+1}{(x+2)^3}dx$.
+
+**B4.** Hitung $\int\frac{x^3+2}{x^2-1}dx$.
+
+**B5.** Periksa keberadaan $\int_0^2 \frac{dx}{x-1}$ sebagai improper integral. Jangan menggunakan log absolut untuk membatalkan singularitas.
+
+**B6.** Hitung $\int\frac{x-3}{(x-3)(x+1)}dx$ pada domain asli, dan jelaskan beda domain terhadap hasil sederhana.
+
+##### C — Faktor kuadratik
+
+**C1.** Hitung $\int\frac{3x+4}{x^2+2x+5}dx$ dengan derivative splitting.
+
+**C2.** Hitung $\int\frac{dx}{x^2-6x+13}$.
+
+**C3.** Hitung $\int\frac{dx}{(1+x^2)^2}$ melalui reduksi atau trig substitution.
+
+**C4.** Hitung $\int\frac{x}{(x^2+4)^3}dx$.
+
+**C5.** Uraikan dan integralkan $\frac{1}{x(x^2+1)}$.
+
+**C6.** Tentukan kapan $ax^2+bx+c$ merupakan irreducible quadratic real. Jelaskan mengapa formula arctan first power tidak cukup untuk denominator berulang.
+
+##### D — Metode gabungan dan batas
+
+**D1.** Hitung $\int\frac{x^4}{x^2+1}dx$.
+
+**D2.** Hitung $\int\frac{dx}{1+e^x}$ menggunakan $u=e^x$ dan pecahan parsial.
+
+**D3.** Hitung $\int\frac{dx}{\sqrt x(1+\sqrt x)}$ pada $x\gt 0$.
+
+**D4.** Hitung $\int\frac{dx}{(x-1)^2(x+1)}$.
+
+**D5.** Tentukan apakah $\int e^{-x^2}dx$ dapat diselesaikan hanya dengan algoritme integrasi fungsi rasional. Jelaskan perbedaan bentuk masalah.
+
+**D6.** Jelaskan mengapa dekomposisi identitas rasional yang sah di semua titik domain harus diverifikasi setelah mengalikan penyebut, dan mengapa memasukkan akar ke identitas cleared denominator sah meskipun ekspresi asli tidak terdefinisi di sana.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan keunikan dekomposisi untuk faktor linear berbeda dengan mengevaluasi identitas cleared denominator di setiap akar, dan perluas ide ke faktor repeated dengan turunan atau multiplicity.
+
+**T2.** Turunkan rumus reduksi $I_n(a)=\int dx/(x^2+a^2)^n$ untuk integer $n\ge2$ dan $a\gt 0$.
+
+**T3.** Hitung $\int\frac{x^2+1}{(x^2+4)^2}dx$ memakai $I_1$ dan $I_2$.
+
+**T4.** Uraikan dan integralkan $\frac{1}{(x-1)(x^2+1)^2}$, lalu periksa secara aljabar identitas dekomposisinya.
+
+#### 4. Pembahasan A
+
+**A1.** Tidak proper karena derajat pembilang tiga dan penyebut dua. Pembagian:
+
+```math
+x^3+2=x(x^2-1)+(x+2).
+```
+
+Jadi bentuknya $x+(x+2)/(x^2-1)$ pada $x\ne\pm1$.
+
+**A2.** Tulis $A/(x-1)+B/(x+2)$. Kalikan penyebut, $3x+5=A(x+2)+B(x-1)$. Pada $x=1$ diperoleh $A=8/3$; pada $x=-2$ diperoleh $B=1/3$.
+
+**A3.** Tulis $A/(2x+1)+B/(x-3)$. Identitas $2x+7=A(x-3)+B(2x+1)$. Pada $x=-1/2$, $6=A(-7/2)$, jadi $A=-12/7$. Pada $x=3$, $13=7B$, jadi $B=13/7$. Verifikasi koefisien: $A+2B=2$, $-3A+B=7$.
+
+**A4.** Bentuk umum adalah
+
+```math
+\frac{A_1}{x-2}+\frac{A_2}{(x-2)^2}+\frac{A_3}{(x-2)^3}
++\frac{B_1x+C_1}{x^2+1}
++\frac{B_2x+C_2}{(x^2+1)^2}.
+```
+
+Tujuh parameter, cocok dengan ruang pembilang berderajat kurang dari tujuh.
+
+**A5.** Tidak. Kita punya
+
+```math
+x^4+4=(x^2+2)^2-(2x)^2
+=(x^2+2x+2)(x^2-2x+2).
+```
+
+Kedua faktor kuadratik memiliki discriminant $-4$, tetapi produk kuartiknya reducible atas real.
+
+**A6.** Jika $U,V$ koprima, ada polinomial $r,s$ dengan $rU+sV=1$. Maka
+
+```math
+\frac{P}{UV}=\frac{Ps}{U}+\frac{Pr}{V}.
+```
+
+Melakukan pembagian polinomial terhadap masing-masing pembilang memberi bagian proper dan bagian polynomial. Ulangi pada faktor-faktor koprima. Untuk pangkat faktor, lakukan pembagian oleh base factor berulang sehingga pembilang setiap suku berderajat kurang dari base factor. Ini membuktikan bentuk dapat dibangun, bukan hanya dugaan.
+
+#### 5. Pembahasan B
+
+**B1.** Dari A2,
+
+```math
+\int\frac{3x+5}{(x-1)(x+2)}dx
+=\frac83\ln|x-1|+\frac13\ln|x+2|+C.
+```
+
+Domain $x\ne-2,1$; konstanta independen per komponen.
+
+**B2.** Pilih bentuk $A/x+B/(x-1)+C/(x-1)^2$. Identitas
+
+```math
+1=A(x-1)^2+Bx(x-1)+Cx.
+```
+
+$x=0$ memberi $A=1$, $x=1$ memberi $C=1$, koefisien kuadrat memberi $B=-1$. Maka hasil $\ln|x|-\ln|x-1|-1/(x-1)+C_0$.
+
+**B3.** Dengan $u=x+2$, pembilang $2u-3$. Integral $2u^{-2}-3u^{-3}$ menghasilkan $-2/u+3/(2u^2)+C$. Kembalikan $u$.
+
+**B4.** Pembagian A1 menghasilkan $x+(x+2)/(x^2-1)$. Untuk proper part, $A/(x-1)+B/(x+1)$ dengan $A=3/2$, $B=-1/2$. Hasil
+
+```math
+\frac{x^2}{2}+\frac32\ln|x-1|-\frac12\ln|x+1|+C.
+```
+
+**B5.** Integral perlu dipecah di satu. Cabang kiri memiliki limit $-\infty$, cabang kanan $+\infty$. Tidak ada nilai improper real. Principal value dapat nol, tetapi bukan integral yang ditanyakan.
+
+**B6.** Domain asli $x\ne3,-1$. Penyederhanaan $1/(x+1)$ sah di domain itu, sehingga antiturunan $\ln|x+1|+C$ pada tiap komponen. Titik $x=3$ adalah hole yang dapat diperpanjang untuk fungsi sederhana, tetapi soal asli tidak menetapkan nilai fungsi di situ; konstanta antiturunan pada komponen terpisah tidak otomatis harus sama.
+
+#### 6. Pembahasan C
+
+**C1.** Denominator $Q=x^2+2x+5=(x+1)^2+4$, derivative $Q'=2x+2$. Pembilang $3x+4=\frac32 Q'+1$. Maka
+
+```math
+\frac32\ln Q+\frac12\arctan((x+1)/2)+C.
+```
+
+Log tanpa abs karena $Q\gt 0$.
+
+**C2.** Denominator $(x-3)^2+4$. Hasil $\frac12\arctan((x-3)/2)+C$.
+
+**C3.** Dengan $x=\tan\theta$, integrand menjadi $\cos^2\theta d\theta$. Maka
+
+```math
+\int\frac{dx}{(1+x^2)^2}
+=\frac12\arctan x+\frac{x}{2(1+x^2)}+C.
+```
+
+Turunan hasil menyederhana ke denominator kuadrat.
+
+**C4.** $u=x^2+4$, $du=2xdx$. Integral $\frac12\int u^{-3}du=-1/(4u^2)+C$. Hasil $-1/(4(x^2+4)^2)+C$.
+
+**C5.** Identitas
+
+```math
+\frac1{x(x^2+1)}=\frac1x-\frac{x}{x^2+1}.
+```
+
+Hasil $\ln|x|-\frac12\ln(x^2+1)+C$ pada $x\ne0$.
+
+**C6.** Untuk $a\ne0$, irreducible atas real jika dan hanya jika diskriminan $b^2-4ac\lt 0$. Formula arctan berasal dari reciprocal first power setelah complete square. Jika denominator $Q^n$ dengan $n\gt 1$, substitution dapat menghasilkan $\int du/(1+u^2)^n$ dan bukan first power. Gunakan reduksi atau trig identity.
+
+#### 7. Pembahasan D
+
+**D1.** $x^4/(x^2+1)=x^2-1+1/(x^2+1)$. Hasil $x^3/3-x+\arctan x+C$.
+
+**D2.** $u=e^x\gt 0$, $dx=du/u$. Integral $\int du/[u(1+u)]$. Dekomposisi $1/u-1/(1+u)$ memberi $\ln u-\ln(1+u)+C=x-\ln(1+e^x)+C$.
+
+**D3.** Dengan $u=\sqrt x\gt 0$, $dx=2u du$. Integral $2\int du/(1+u)=2\ln(1+\sqrt x)+C$.
+
+**D4.** Bentuk $A/(x-1)+B/(x-1)^2+C/(x+1)$. Identitas
+
+```math
+1=A(x-1)(x+1)+B(x+1)+C(x-1)^2.
+```
+
+Pada $x=1$, $B=1/2$; pada $x=-1$, $C=1/4$; koefisien kuadrat memberi $A=-1/4$. Hasil
+
+```math
+-\frac14\ln|x-1|-\frac1{2(x-1)}
++\frac14\ln|x+1|+C_0.
+```
+
+**D5.** $e^{-x^2}$ bukan fungsi rasional $P(x)/Q(x)$ dari variabel $x$. Algoritme pecahan parsial hanya mengenai fungsi rasional. Beberapa integrand nonrasional dapat diubah menjadi rasional melalui substitution tertentu, tetapi fungsi ini tidak memiliki primitif elementer. Integral tetap eksis; tidak dapat menyimpulkan non-elementer hanya karena metode tertentu gagal.
+
+**D6.** Identitas rasional berlaku pada domain bersama jika dan hanya jika identitas polinomial setelah dikalikan penyebut berlaku. Jika kedua polinomial sama pada takhingga banyak titik domain, selisih identik nol. Identitas polinomial kemudian juga berlaku pada akar penyebut, sebagai kesamaan algebra polinomial, bukan sebagai evaluasi fungsi rasional asli. Akar dapat memberikan persamaan koefisien tanpa mengklaim integrand terdefinisi pada pole.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Jika dekomposisi faktor linear berbeda memiliki dua bentuk, kurangkan sehingga pembilang nol. Setelah multiply penyebut, di setiap akar hanya suku koefisien yang bersesuaian dapat bertahan, dikalikan faktor-faktor lain nonnol. Jadi koefisien beda nol. Untuk akar repeated m, kalikan bagian pole dengan $(x-r)^m$; nilai dan $m-1$ turunan pertama pada $r$ memberi koefisien Taylor terurut, karena bagian nonsingular mengandung faktor $(x-r)^m$ dan lenyap sampai orde kurang dari $m$. Semua beda koefisien nol.
+
+**T2.** Turunkan
+
+```math
+\frac{d}{dx}\left(\frac{x}{(x^2+a^2)^{n-1}}\right)
+=\frac{1}{(x^2+a^2)^{n-1}}
+-\frac{2(n-1)x^2}{(x^2+a^2)^n}.
+```
+
+Ganti $x^2=(x^2+a^2)-a^2$ dan sederhanakan:
+
+```math
+\frac{d}{dx}\frac{x}{(x^2+a^2)^{n-1}}
+=-(2n-3)(x^2+a^2)^{1-n}
++2(n-1)a^2(x^2+a^2)^{-n}.
+```
+
+Integralkan dan pecahkan untuk $I_n$:
+
+```math
+I_n=\frac{x}{2(n-1)a^2(x^2+a^2)^{n-1}}
++\frac{2n-3}{2(n-1)a^2}I_{n-1},
+\quad I_1=\frac1a\arctan(x/a).
+```
+
+Rumus membagi dengan $a^2$ dan $n-1$, sehingga syarat penting.
+
+**T3.** Tulis pembilang $x^2+1=(x^2+4)-3$. Maka integral $I_1(2)-3I_2(2)$. Dari T2,
+
+```math
+I_1(2)=\frac12\arctan(x/2),\quad
+I_2(2)=\frac{x}{8(x^2+4)}+\frac1{16}\arctan(x/2).
+```
+
+Hasil
+
+```math
+\frac5{16}\arctan(x/2)-\frac{3x}{8(x^2+4)}+C.
+```
+
+**T4.** Ambil bentuk $A/(x-1)+(Bx+C)/(x^2+1)+(Dx+E)/(x^2+1)^2$. Setelah cleared denominator,
+
+```math
+1=A(x^2+1)^2+(Bx+C)(x-1)(x^2+1)+(Dx+E)(x-1).
+```
+
+Pada $x=1$, $A=1/4$. Pencocokan koefisien memberi $B=C=-1/4$, $D=E=-1/2$. Periksa langsung dengan perkalian: setelah mengalikan empat, identitas menjadi $(x^2+1)^2-(x+1)(x-1)(x^2+1)-2(x+1)(x-1)=4$, benar.
+
+Integralkan masing-masing bagian. Dengan C3,
+
+```math
+\begin{aligned}
+\int\frac{dx}{(x-1)(x^2+1)^2}
+&=\frac14\ln|x-1|-\frac18\ln(x^2+1)
+-\frac14\arctan x\\
+&\quad+\frac1{4(x^2+1)}-\frac12 I_2(1)+C_0\\
+&=\frac14\ln|x-1|-\frac18\ln(x^2+1)
+-\frac12\arctan x+\frac{1-x}{4(1+x^2)}+C_0.
+\end{aligned}
+```
+
+Domain $x\ne1$, dan konstanta bebas setiap komponen. Turunkan atau gunakan identitas dekomposisi untuk verifikasi.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target 77/96 poin dan minimal 17/24 tiap kelompok. Jika keliru memilih degree numerator, kembali ke pembuktian dekomposisi. Jika hasil numerik tampak benar tetapi domain hilang, lengkapi domain dan verifikasi.
+
+Kredit R6 Zegarelli Ch8 hlm.173–194, R4 Spivak Ch19 hlm.363–388, R3 Thompson–Gardner XIII dan XX hlm.139–149,227–234. Aljabar dekomposisi telah dikenalkan pada Precalculus; di sini kelengkapan pembuktian dan teknik integrasi, recurrence serta pemilihan metode adalah pendalaman. Semua contoh dan solusi orisinal. Kesalahan sumber mengenai real irreducibility, numerator base degree, tanda log, dan repeated quadratic diperbaiki dalam materi.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

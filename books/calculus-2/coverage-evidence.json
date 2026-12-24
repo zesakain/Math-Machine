@@ -183,5 +183,337 @@
     ],
     "audit": "Actual R6 Ch4–5 pp105–134, R4 Ch19 pp363–388 and R3 XX pp227–234. Cumulative domains and branch, nonlinear matching, endpoint/turnaround, rationalization, improper no principal value, inverse vs pullback, 24+4 original solved with exact derivative and endpoint checks.",
     "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact arithmetic/proof checks."
+  },
+  "CII03.01": {
+    "source_pages": "R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01a-integration-by-parts.md",
+        "heading": "CII03.01 — Identitas parsial dan pembuktiannya"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp363–388 related actual incl problems3,8–10,14–16,18–19; R3 XX pp227–234. FTC product theorem and boundary, choosing factors heuristically via counterexamples, log/inverse trig domains, composed powers, finite repeated parts induction/table and remainder, parameter zero. Original examples exercise families.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.02": {
+    "source_pages": "R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01a-integration-by-parts.md",
+        "heading": "CII03.02 — Memilih faktor: strategi, bukan hukum"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp363–388 related actual incl problems3,8–10,14–16,18–19; R3 XX pp227–234. FTC product theorem and boundary, choosing factors heuristically via counterexamples, log/inverse trig domains, composed powers, finite repeated parts induction/table and remainder, parameter zero. Original examples exercise families.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.03": {
+    "source_pages": "R6 Ch6 hlm.138–146; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01a-integration-by-parts.md",
+        "heading": "CII03.03 — Logaritma, invers trigonometri, dan domain"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp363–388 related actual incl problems3,8–10,14–16,18–19; R3 XX pp227–234. FTC product theorem and boundary, choosing factors heuristically via counterexamples, log/inverse trig domains, composed powers, finite repeated parts induction/table and remainder, parameter zero. Original examples exercise families.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.04": {
+    "source_pages": "R6 Ch6 hlm.140–147; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01a-integration-by-parts.md",
+        "heading": "CII03.04 — Parsial berulang: tabel dengan sisa yang jelas"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp363–388 related actual incl problems3,8–10,14–16,18–19; R3 XX pp227–234. FTC product theorem and boundary, choosing factors heuristically via counterexamples, log/inverse trig domains, composed powers, finite repeated parts induction/table and remainder, parameter zero. Original examples exercise families.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.05": {
+    "source_pages": "R6 Ch6 hlm.147–150; R3 XXI hlm.239–242; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01b-reduction-oscillation.md",
+        "heading": "Integral siklik dan penetapan konstanta (CII03.05)"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp366–368,388,391 plus crossref Ch12 p242/Ch14 pp298–299/Ch15 p320, R3 XX/XXI pp227–242. Cyclic fixed anchor, recurrence x^n exp etc zero cases, repeated integration convolution via induction, inverse function primitive and branch, Riemann–Lebesgue C¹ bound and continuous/step L1 Riemann integrable proof. No Fourier claim.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.06": {
+    "source_pages": "R4 Ch19 hlm.363–398; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01b-reduction-oscillation.md",
+        "heading": "Rumus reduksi dan antiturunan berulang (CII03.06)"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp366–368,388,391 plus crossref Ch12 p242/Ch14 pp298–299/Ch15 p320, R3 XX/XXI pp227–242. Cyclic fixed anchor, recurrence x^n exp etc zero cases, repeated integration convolution via induction, inverse function primitive and branch, Riemann–Lebesgue C¹ bound and continuous/step L1 Riemann integrable proof. No Fourier claim.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.07": {
+    "source_pages": "R4 Ch19 hlm.363–388; R6 Ch6 hlm.135–150",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01b-reduction-oscillation.md",
+        "heading": "Integral suatu fungsi invers (CII03.07)"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp366–368,388,391 plus crossref Ch12 p242/Ch14 pp298–299/Ch15 p320, R3 XX/XXI pp227–242. Cyclic fixed anchor, recurrence x^n exp etc zero cases, repeated integration convolution via induction, inverse function primitive and branch, Riemann–Lebesgue C¹ bound and continuous/step L1 Riemann integrable proof. No Fourier claim.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.08": {
+    "source_pages": "R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01b-reduction-oscillation.md",
+        "heading": "Lemma Riemann–Lebesgue dan pembatalan osilasi (CII03.08)"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp366–368,388,391 plus crossref Ch12 p242/Ch14 pp298–299/Ch15 p320, R3 XX/XXI pp227–242. Cyclic fixed anchor, recurrence x^n exp etc zero cases, repeated integration convolution via induction, inverse function primitive and branch, Riemann–Lebesgue C¹ bound and continuous/step L1 Riemann integrable proof. No Fourier claim.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII03.09": {
+    "source_pages": "R6 Ch6 hlm.135–150; R4 Ch19 hlm.363–398; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch03-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch03-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch03-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch6 pp135–150, R4 Ch19 pp363–398 and R3 XX–XXI pp227–242. 24+4 cumulative solved problems proof, integrals, reduction, cyclic, inverse and oscillatory; exact derivative and bounds verified.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.01": {
+    "source_pages": "R6 Ch7 hlm.151–172; R3 tabel hlm.276–278",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01a-trigonometric-integrals.md",
+        "heading": "1. Enam primitif trigonometri dan domainnya"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp151–164, R4 Ch19 pp363–388 relevant, R3 table pp276–278. Six primitives domain/log abs, odd/even sin/cos incl negative and fractional branch, half-angle/product frequency resonance, tan/sec/cot/csc parity and pure recurrence, signs and excluded points. Independent original examples.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.02": {
+    "source_pages": "R6 Ch7 hlm.152–160; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01a-trigonometric-integrals.md",
+        "heading": "2. Pangkat sinus dan kosinus: paritas dan batas cabang"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp151–164, R4 Ch19 pp363–388 relevant, R3 table pp276–278. Six primitives domain/log abs, odd/even sin/cos incl negative and fractional branch, half-angle/product frequency resonance, tan/sec/cot/csc parity and pure recurrence, signs and excluded points. Independent original examples.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.03": {
+    "source_pages": "R6 Ch7 hlm.154–160; R3 tabel hlm.276–278",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01a-trigonometric-integrals.md",
+        "heading": "3. Reduksi sudut, pangkat genap dan produk frekuensi berbeda"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp151–164, R4 Ch19 pp363–388 relevant, R3 table pp276–278. Six primitives domain/log abs, odd/even sin/cos incl negative and fractional branch, half-angle/product frequency resonance, tan/sec/cot/csc parity and pure recurrence, signs and excluded points. Independent original examples.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.04": {
+    "source_pages": "R6 Ch7 hlm.160–164; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01a-trigonometric-integrals.md",
+        "heading": "4. Pangkat tangent, secant, cotangent dan cosecant"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp151–164, R4 Ch19 pp363–388 relevant, R3 table pp276–278. Six primitives domain/log abs, odd/even sin/cos incl negative and fractional branch, half-angle/product frequency resonance, tan/sec/cot/csc parity and pure recurrence, signs and excluded points. Independent original examples.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.05": {
+    "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01b-trig-hyperbolic-substitution.md",
+        "heading": "5. Akar selisih kuadrat: substitusi sinus"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp164–172, R4 Ch19 pp363–388 and R3 XX/XXIII pp227–234,263–275. All scaled radical patterns (sin/tan/sec), both negative/positive secant branches, arcsec abs and log, completing square, rational trig half-angle across parameter pole, sinh/cosh and inverse proofs, both cosh signs, verify original domain.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.06": {
+    "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01b-trig-hyperbolic-substitution.md",
+        "heading": "6. Akar jumlah kuadrat: substitusi tangent"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp164–172, R4 Ch19 pp363–388 and R3 XX/XXIII pp227–234,263–275. All scaled radical patterns (sin/tan/sec), both negative/positive secant branches, arcsec abs and log, completing square, rational trig half-angle across parameter pole, sinh/cosh and inverse proofs, both cosh signs, verify original domain.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.07": {
+    "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01b-trig-hyperbolic-substitution.md",
+        "heading": "7. Akar selisih terbalik: substitusi secant"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp164–172, R4 Ch19 pp363–388 and R3 XX/XXIII pp227–234,263–275. All scaled radical patterns (sin/tan/sec), both negative/positive secant branches, arcsec abs and log, completing square, rational trig half-angle across parameter pole, sinh/cosh and inverse proofs, both cosh signs, verify original domain.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.08": {
+    "source_pages": "R6 Ch7 hlm.164–172; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01b-trig-hyperbolic-substitution.md",
+        "heading": "8. Kuadrat sempurna dan substitusi rasional trigonometri"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp164–172, R4 Ch19 pp363–388 and R3 XX/XXIII pp227–234,263–275. All scaled radical patterns (sin/tan/sec), both negative/positive secant branches, arcsec abs and log, completing square, rational trig half-angle across parameter pole, sinh/cosh and inverse proofs, both cosh signs, verify original domain.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.09": {
+    "source_pages": "R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01b-trig-hyperbolic-substitution.md",
+        "heading": "9. Fungsi hiperbolik dan substitusi alternatif"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp164–172, R4 Ch19 pp363–388 and R3 XX/XXIII pp227–234,263–275. All scaled radical patterns (sin/tan/sec), both negative/positive secant branches, arcsec abs and log, completing square, rational trig half-angle across parameter pole, sinh/cosh and inverse proofs, both cosh signs, verify original domain.",
+    "assessment": "54+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII04.10": {
+    "source_pages": "R6 Ch7 hlm.151–172; R3 XX,XXIII hlm.227–234,263–275; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch04-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch04-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch04-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R6 Ch7 pp151–172, R4 Ch19 pp363–388, R3 XX,XXIII/table pp227–234,263–278. 24+4 cumulative solved, all six primitive/recurrence/trig parity, radical signs, inverse/half-angle and hyperbolic with exact checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.01": {
+    "source_pages": "R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01a-rational-linear-factors.md",
+        "heading": "CII05.01 — Fungsi rasional, pembagian dan domain"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 including visual p180–181, R3 XIII and XX pp139–149,227–234, R4 Ch19 pp363–388. Long division, source domain holes, Bezout splitting plus repeated Euclidean reduction proves existence/uniqueness, real irreducible factor correction, nonmonic/distinct linear root method, repeated derivative/coefficient and log abs/singularity. Original solutions.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.02": {
+    "source_pages": "R6 Ch8 hlm.173–184; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01a-rational-linear-factors.md",
+        "heading": "CII05.02 — Mengapa pecahan parsial selalu cukup dan unik?"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 including visual p180–181, R3 XIII and XX pp139–149,227–234, R4 Ch19 pp363–388. Long division, source domain holes, Bezout splitting plus repeated Euclidean reduction proves existence/uniqueness, real irreducible factor correction, nonmonic/distinct linear root method, repeated derivative/coefficient and log abs/singularity. Original solutions.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.03": {
+    "source_pages": "R6 Ch8 hlm.177–186; R3 XIII,XX hlm.139–149,227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01a-rational-linear-factors.md",
+        "heading": "CII05.03 — Faktor linear berbeda, logaritma dan koefisien"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 including visual p180–181, R3 XIII and XX pp139–149,227–234, R4 Ch19 pp363–388. Long division, source domain holes, Bezout splitting plus repeated Euclidean reduction proves existence/uniqueness, real irreducible factor correction, nonmonic/distinct linear root method, repeated derivative/coefficient and log abs/singularity. Original solutions.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.04": {
+    "source_pages": "R6 Ch8 hlm.177–186; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01a-rational-linear-factors.md",
+        "heading": "CII05.04 — Faktor linear berulang dan interval singular"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 including visual p180–181, R3 XIII and XX pp139–149,227–234, R4 Ch19 pp363–388. Long division, source domain holes, Bezout splitting plus repeated Euclidean reduction proves existence/uniqueness, real irreducible factor correction, nonmonic/distinct linear root method, repeated derivative/coefficient and log abs/singularity. Original solutions.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.05": {
+    "source_pages": "R6 Ch8 hlm.179–186; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01b-rational-quadratic-factors.md",
+        "heading": "Faktor kuadrat tak tereduksi dan antiturunan dasar (CII05.05)"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 visual pp179–180,185,193, R4 Ch19 pp373–381,383–388 and R3 XX pp227–234. Nonmonic scale, Q' split and J_k recurrence, repeated/mixed factors, quotient and rationalizing nested radical/exp/Euler/half-angle branch, source typo corrections. Six nontrivial symbolic derivative checks zero.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.06": {
+    "source_pages": "R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01b-rational-quadratic-factors.md",
+        "heading": "Kuadrat berulang: rumus reduksi dan faktor campuran (CII05.06)"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 visual pp179–180,185,193, R4 Ch19 pp373–381,383–388 and R3 XX pp227–234. Nonmonic scale, Q' split and J_k recurrence, repeated/mixed factors, quotient and rationalizing nested radical/exp/Euler/half-angle branch, source typo corrections. Six nontrivial symbolic derivative checks zero.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.07": {
+    "source_pages": "R6 Ch8 hlm.187–194; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01b-rational-quadratic-factors.md",
+        "heading": "Pecahan rasional tak sejati: pembagian dan integrasi (CII05.07)"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 visual pp179–180,185,193, R4 Ch19 pp373–381,383–388 and R3 XX pp227–234. Nonmonic scale, Q' split and J_k recurrence, repeated/mixed factors, quotient and rationalizing nested radical/exp/Euler/half-angle branch, source typo corrections. Six nontrivial symbolic derivative checks zero.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.08": {
+    "source_pages": "R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01b-rational-quadratic-factors.md",
+        "heading": "Mengubah integran lain menjadi rasional (CII05.08)"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194 visual pp179–180,185,193, R4 Ch19 pp373–381,383–388 and R3 XX pp227–234. Nonmonic scale, Q' split and J_k recurrence, repeated/mixed factors, quotient and rationalizing nested radical/exp/Euler/half-angle branch, source typo corrections. Six nontrivial symbolic derivative checks zero.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII05.09": {
+    "source_pages": "R6 Ch8 hlm.173–194; R4 Ch19 hlm.363–388; R3 XX hlm.227–234",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch05-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch05-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch05-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch8 pp173–194, R4 Ch19 pp363–388, R3 XIII and XX pp139–149,227–234. 24+4 cumulative solved examples including long division and uniqueness proof, linear/quadratic repeated and mixed, improper singular and rationalizing cases. Exact algebra/derivative checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }
