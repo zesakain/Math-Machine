@@ -1134,5 +1134,81 @@
       }
     ],
     "audit": "Seluruh definisi urutan melalui kepositifan, representasi garis, relasi ketat/tak ketat; bukti IN1–3 dan tambah/kurang; empat interval dan sinar; keluarga latihan 1–8: produk positif ketat/nonnegatif, produk negatif ketat, invers, perkalian silang dua arah, pangkat 2–5 lalu induksi dan akar monoton, kedua batas mediant ketat (versi lemah juga), parameter positif dan perubahan r<s; latihan 9–18: penyelesaian linear semua kombinasi tanda/ruas; 19–24: hasil bagi linear/linear, banding konstanta, domain, dua kasus dan irisan lalu gabungan; 25–32: x² lebih kecil/lebih besar dari ambang kuadrat sempurna dan nonsempurna, dua sinar atau interval, plus batas nol/negatif dan versi tak ketat. A latihan 1–40, B latihan 1–55, evaluasi A/B, termasuk penyangkal syarat dan pembuktian yang melampaui sumber. Tidak ada klaim R1 §3 atau seluruh radikal selesai."
+  },
+  "R2 2.5": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 71–79 (hingga sebelum §2.6; gambar/rumus hlm. 74, 77–78 diperiksa visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "1. Mengapa kita memerlukan bahasa pangkat?"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "2. Kartu istilah dan definisi pangkat positif"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "3. Lingkup basis: kurung bukan dekorasi"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "4. Urutan operasi yang melibatkan eksponen"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "8. Review keputusan sebelum menghitung"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Eksponen integer positif dan definisi faktor, basis/pangkat/eksponen, baca verbal, konvensi asli positif dibanding nol, pengulangan faktor dan pengelompokan campur, cakupan basis/koefisien, ekspansi tanpa pangkat bersarang termasuk basis jumlah/selisih, tanda negatif, geometri persegi/kubus, penyangkal kesetaraan dan seluruh kondisi kesamaan, prioritas operasi (termasuk pecahan dan beberapa pangkat), desimal/nol positif, review translasi, grafik interval, klasifikasi integer/whole dan komutativitas/distribusi. Latihan 1–32 dan 69–72, evaluasi."
+  },
+  "R2 2.6": {
+    "source_pages": "R2 revisi 2009/PDF 2010, hlm. 79–88 (hingga sebelum §2.7; hlm. 81, 83, 87–88 diperiksa visual)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "2. Kartu istilah dan definisi pangkat positif"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "5. Hukum produk: alasan untuk menjumlahkan eksponen"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "6. Hukum hasil bagi: pengulangan yang dapat dibatalkan"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "7. Eksponen nol: definisi yang dipaksa oleh hukum"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "8. Review keputusan sebelum menghitung"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "9. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "10. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch02-03-exponents.md",
+        "heading": "11. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Definisi ulang/pembuktian produk basis sama, koefisien dan multi-basis, beberapa faktor dan kelompok, simbol arbitrer sebagai indeks, hasil bagi eksponen pembilang lebih besar, semua tiga kasus selisih (negatif sebagai invers awal, aturan integer negatif dilanjutkan), definisi nol dan konsistensi, 0^0 tak didefinisikan, penyebut/basis nonnol dan domain bahkan faktor pembilang pangkat nol, hasil bagi produk majemuk basis kompleks, simbolis, review asli/distribusi, notasi dan operasi pecahan berpangkat. Latihan 33–72 dan evaluasi."
   }
 }
