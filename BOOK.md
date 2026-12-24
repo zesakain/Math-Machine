@@ -163166,6 +163166,3166 @@ Target minimal 77/96 dan 17/24 tiap kelompok. Jika salah memilih radius, buat sk
 
 Kredit R6 Zegarelli Ch9–10 hlm.204–240, R4 Spivak Ch13 problem polar area dan Ch19 Appendix hlm.402–408, R7 Courant–Robbins Supplement VIII §1 hlm.462–468. Semua soal dan solusi orisinal; sumber mengandung kasus axis crossing dan faktor numerik yang memerlukan koreksi. Teori integral berganda/Fubini yang lebih umum tetap dibangun kemudian; derivasi irisan dan volume di sini memakai region reguler yang sesuai.
 
+### Bab 8.1 A — Kurva berparameter dan panjang busur
+
+Pada bab integral sebelumnya, kita menggunakan integral untuk mengukur luas dan volume. Sekarang kita ingin mengukur panjang sepanjang suatu lintasan.
+
+Jarak lurus antara dua titik tidak selalu sama dengan panjang perjalanan. Jika kita bergerak mengikuti setengah lingkaran dari satu ujung diameter ke ujung lain, jarak lurusnya adalah diameter; perjalanan kita lebih panjang.
+
+Untuk mendefinisikan panjang lintasan secara tepat, kita harus terlebih dahulu memahami apa arti kurva berparameter.
+
+#### Kurva vektor, kecepatan, dan orientasi (CII08.01)
+
+Kata **parameter** berasal dari gagasan Yunani tentang suatu besaran pengukur tambahan. Dalam bab ini, parameter adalah bilangan yang digunakan untuk menentukan posisi sepanjang kurva.
+
+Misalnya, suatu kurva di bidang dapat ditulis
+
+```math
+\mathbf r(t)=(x(t),y(t)),\qquad t\in[a,b].
+```
+
+Kurva ruang dapat ditulis
+
+```math
+\mathbf r(t)=(x(t),y(t),z(t)).
+```
+
+Kita menganggap kurva sebagai suatu fungsi bernilai vektor: dari satu nilai parameter $t$, kita memperoleh satu titik atau vektor posisi.
+
+Jika parameter adalah waktu, $\mathbf r(t)$ dapat menggambarkan gerakan. Tetapi secara matematis parameter tidak harus berupa waktu; ia dapat berupa sudut, panjang, atau bilangan bantu yang kita pilih.
+
+##### Grafik dan kurva yang bukan grafik
+
+Grafik $y=f(x)$ dapat dinyatakan dengan $\mathbf r(t)=(t,f(t))$.
+
+Sebaliknya, kurva tidak selalu dapat dituliskan sebagai grafik satu fungsi $y=f(x)$.
+
+Lingkaran radius $R\gt 0$ adalah contoh:
+
+```math
+\mathbf r(t)=(R\cos t,R\sin t),\quad 0\le t\le2\pi.
+```
+
+Untuk nilai horizontal $x=0$, kita bisa memperoleh dua nilai vertikal, yaitu $R$ dan $-R$. Jadi seluruh lingkaran bukan grafik satu fungsi $y=f(x)$.
+
+Parameter menyelesaikan masalah representasi: setiap nilai $t$ tetap menentukan satu titik tertentu.
+
+##### Lintasan dan himpunan titik yang sama
+
+Dua fungsi kurva dapat menghasilkan himpunan titik yang sama, tetapi menelusurinya dengan cara berbeda.
+
+```math
+\mathbf c(t)=(\cos t,\sin t),\quad 0\le t\le2\pi,
+```
+
+```math
+\mathbf d(t)=(\cos t,-\sin t),\quad 0\le t\le2\pi.
+```
+
+Keduanya menghasilkan lingkaran satuan. Kurva pertama bergerak berlawanan arah jarum jam, sedangkan kurva kedua bergerak searah jarum jam.
+
+Perbedaan ini disebut **orientasi**, yaitu arah penelusuran.
+
+Kurva $\mathbf e(t)=(\cos t,\sin t)$ dengan $0\le t\le4\pi$ juga menghasilkan himpunan titik yang sama, tetapi lingkaran ditelusuri dua kali. Panjang lintasan tersebut akan dua kali lebih besar, meskipun gambar geometrisnya sama.
+
+##### Limit vektor
+
+Untuk mengukur kedekatan dua titik, gunakan norma Euclid:
+
+```math
+\|\mathbf v\|=\sqrt{v_1^2+\cdots+v_n^2}.
+```
+
+Definisi limit vektor adalah
+
+```math
+\lim_{t\to a}\mathbf r(t)=\mathbf p
+```
+
+jika untuk setiap $\varepsilon\gt 0$ terdapat $\delta\gt 0$ sehingga $0\lt |t-a|\lt \delta$ mengakibatkan $\|\mathbf r(t)-\mathbf p\|\lt \varepsilon$.
+
+Jadi definisinya mirip limit fungsi real, hanya jarak antara nilai fungsi diukur dengan norma.
+
+Limit ini setara dengan limit setiap komponen. Alasannya: setiap selisih koordinat bernilai mutlak tidak lebih besar dari norma selisih vektor. Sebaliknya, norma tersebut paling besar jumlah nilai mutlak semua komponen. Mengendalikan setiap komponen sampai $\varepsilon/n$ cukup untuk mengendalikan norma sampai $\varepsilon$.
+
+##### Turunan kurva vektor
+
+Definisikan turunan di $t$ sebagai
+
+```math
+\mathbf r'(t)=\lim_{h\to0}
+\frac{\mathbf r(t+h)-\mathbf r(t)}{h}.
+```
+
+Pembagian oleh $h$ berarti perkalian vektor dengan skalar $1/h$. Berkat kesetaraan limit komponen, hasilnya
+
+```math
+\mathbf r'(t)=(x'(t),y'(t),z'(t))
+```
+
+untuk kurva ruang (hilangkan komponen $z$ untuk bidang).
+
+Jika $t$ menyatakan waktu, $\mathbf v(t)=\mathbf r'(t)$ disebut **vektor kecepatan** (*velocity*). Besarnya disebut **kelajuan** (*speed*):
+
+```math
+v(t)=\|\mathbf r'(t)\|.
+```
+
+Inilah perbedaan mendasar: kecepatan adalah vektor dan memiliki arah, sedangkan kelajuan adalah bilangan nonnegatif.
+
+Sebagai contoh, $\mathbf r(t)=(3t,4t)$ mempunyai kecepatan $(3,4)$ dan kelajuan 5. Jika koordinat diukur dalam meter dan $t$ dalam detik, kelajuannya 5 meter per detik.
+
+Vektor $\mathbf a(t)=\mathbf r''(t)$, jika ada, adalah percepatan.
+
+##### Aturan turunan yang masih berlaku
+
+Penjumlahan kurva dan perkalian dengan fungsi skalar didefinisikan per komponen.
+
+```math
+(\mathbf r+\mathbf q)'=\mathbf r'+\mathbf q',
+\quad
+(f\mathbf r)'=f'\mathbf r+f\mathbf r'.
+```
+
+Untuk hasil kali titik, aturan hasil kali berlaku:
+
+```math
+(\mathbf r\cdot\mathbf q)'=
+\mathbf r'\cdot\mathbf q+\mathbf r\cdot\mathbf q'.
+```
+
+Di bidang, determinan dua vektor $\det(\mathbf r,\mathbf q)$ juga memenuhi aturan turunan serupa, karena determinan bilinear.
+
+Jika $\mathbf p(u)=\mathbf r(h(u))$ merupakan **parameterisasi ulang**, aturan rantai memberi
+
+```math
+\mathbf p'(u)=h'(u)\mathbf r'(h(u)).
+```
+
+Jika $h'(u)\gt 0$, arah vektor kecepatan dipertahankan. Jika $h'(u)\lt 0$, arahnya dibalik.
+
+##### Garis singgung dan titik berhenti
+
+Pada titik dengan $\mathbf r'(t_0)\ne\mathbf0$, garis singgungnya adalah
+
+```math
+\mathbf l(\lambda)=\mathbf r(t_0)+\lambda\mathbf r'(t_0),
+\qquad \lambda\in\mathbb R.
+```
+
+Simbol $\lambda$ hanya parameter garis, bukan waktu gerak kurva.
+
+Kurva disebut **regular** jika turunannya tidak nol pada seluruh interval yang sedang dibahas. Kata regular mengacu pada keteraturan lokal: ada arah singgung yang dapat ditentukan langsung dari turunan.
+
+Jika $\mathbf r'(t_0)=\mathbf0$, formula di atas hanya menghasilkan satu titik, bukan garis. Ini tidak otomatis berarti kurva tidak memiliki garis singgung geometris; kita harus menyelidiki arah garis sekan.
+
+Contoh $\mathbf r(t)=(t^3,t^6)$ terletak pada parabola $y=x^2$, tetapi $\mathbf r'(0)=\mathbf0$. Parabola tetap memiliki garis singgung horizontal di asal. Parameterisasi ini hanya membuat laju mendekati nol di titik tersebut.
+
+Contoh lain $\mathbf q(t)=(t|t|,t^2)$ memiliki gambar $y=|x|$. Kedua turunannya nol di asal, tetapi gambar memiliki sudut dengan dua garis singgung satu sisi yang berbeda. Jadi turunan nol dapat menyembunyikan bentuk sudut.
+
+##### Menjadi grafik secara lokal
+
+Jika $x(t)$ satu-ke-satu pada interval $I$, maka ada invers $t=h(x)$ di gambar $x(I)$, dan
+
+```math
+y=f(x)=y(h(x)).
+```
+
+Jika $x'(t)\ne0$, aturan rantai memberikan
+
+```math
+\frac{dy}{dx}=\frac{y'(t)}{x'(t)},
+\qquad
+\frac{d^2y}{dx^2}
+=\frac{x'(t)y''(t)-y'(t)x''(t)}{(x'(t))^3}
+```
+
+untuk kurva $C^2$.
+
+Jika $x'(t_0)=0$ tetapi $y'(t_0)\ne0$, pembagian itu tidak sah. Namun vektor singgung vertikal, sehingga garis singgung adalah $x=x(t_0)$.
+
+Jika kita memakai $y$ sebagai variabel dan $y'\ne0$, kita dapat menyatakan grafik $x=g(y)$ secara lokal.
+
+##### Dua aplikasi ortogonalitas
+
+Jika kurva memiliki norma konstan $\|\mathbf r(t)\|=R$, maka
+
+```math
+\mathbf r(t)\cdot\mathbf r'(t)=0.
+```
+
+Sebab $\mathbf r\cdot\mathbf r=R^2$ dan aturan hasil kali memberi $2\mathbf r\cdot\mathbf r'=0$. Jadi kecepatan menyinggung lingkaran atau bola, tegak lurus vektor radial.
+
+Lebih umum, jika titik $\mathbf r(t_0)$ merupakan titik terdekat atau terjauh dari titik tetap $\mathbf p$ pada interior interval dan kurva regular di sana, maka
+
+```math
+(\mathbf r(t_0)-\mathbf p)\cdot\mathbf r'(t_0)=0.
+```
+
+Buktinya dengan menurunkan fungsi kuadrat jarak $\|\mathbf r(t)-\mathbf p\|^2$ pada ekstrem interior. Jika $\mathbf r(t_0)=\mathbf p$, vektor jarak nol sehingga tidak menentukan arah normal. Jika ekstrem berada di ujung interval, turunan nol tidak otomatis berlaku.
+
+Ada pula hubungan dengan Teorema Rolle. Jika $\mathbf r(a)\ne\mathbf r(b)$, ambil vektor $\mathbf n$ yang tegak lurus tali busur di bidang. Fungsi skalar $g(t)=\mathbf n\cdot\mathbf r(t)$ memiliki nilai sama di kedua ujung. Maka untuk suatu $t_0$ interior, $g'(t_0)=\mathbf n\cdot\mathbf r'(t_0)=0$. Jika $\mathbf r'(t_0)\ne0$, vektor singgung sejajar tali busur. Untuk kurva ruang, satu kondisi ortogonalitas tidak cukup untuk menjamin kesejajaran dua vektor; pernyataan ini khusus bidang.
+
+#### Panjang busur sebagai supremum panjang poligon (CII08.02)
+
+Kata **busur** berarti bagian dari kurva. Kita tidak akan mendefinisikan panjang busur hanya dengan mengatakan bahwa ia adalah integral. Kita akan menurunkan rumus integral dari pengukuran poligon.
+
+##### Poligon yang mengikuti kurva
+
+Misalkan $\mathbf r:[a,b]\to\mathbb R^n$ kontinu. Pilih suatu partisi
+
+```math
+a=t_0\lt t_1\lt \cdots\lt t_m=b.
+```
+
+Hubungkan berturut-turut titik $\mathbf r(t_0),\dots,\mathbf r(t_m)$ dengan ruas garis. Panjang poligon itu adalah
+
+```math
+L_P=\sum_{i=1}^m\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|.
+```
+
+Jika kita menambah sebuah titik partisi, panjang poligon tidak berkurang. Ini adalah akibat ketaksamaan segitiga:
+
+```math
+\|\mathbf p-\mathbf q\|
+\le\|\mathbf p-\mathbf z\|+\|\mathbf z-\mathbf q\|.
+```
+
+Karena itu, definisi panjang lintasan adalah
+
+```math
+L=\sup_P L_P.
+```
+
+Kata **supremum** berarti batas atas terkecil. Jika himpunan panjang poligon tidak terbatas di atas, lintasan memiliki panjang tak hingga dan disebut tidak dapat disearahkan (*nonrectifiable*). Jika supremumnya berhingga, lintasan disebut *rectifiable*.
+
+##### Panjang kurva tidak kurang dari tali busur
+
+Partisi paling sederhana menggunakan kedua ujung saja. Jadi
+
+```math
+L\ge\|\mathbf r(b)-\mathbf r(a)\|.
+```
+
+Inilah pernyataan tepat dari gagasan bahwa perjalanan lurus adalah yang terpendek.
+
+Jika kurva melewati satu titik di luar ruas garis kedua ujung, ketaksamaan segitiga ketat untuk poligon yang memuat titik tersebut. Maka panjangnya lebih besar dari jarak langsung.
+
+Tetapi perjalanan sepanjang garis yang berbalik arah pun bisa lebih panjang. Memiliki gambar berupa satu ruas tidak menjamin bahwa ruas tersebut ditelusuri hanya sekali.
+
+##### Teorema panjang untuk kurva C¹
+
+Asumsikan $\mathbf r$ terdiferensialkan kontinu pada interval tertutup $[a,b]$. Kita ingin membuktikan
+
+```math
+\boxed{L=\int_a^b\|\mathbf r'(t)\|dt}.
+```
+
+Kita buktikan kedua ketaksamaan.
+
+**Pertama: poligon tidak lebih panjang daripada integral kelajuan.**
+
+Dari Teorema Dasar Kalkulus per komponen,
+
+```math
+\mathbf r(t_i)-\mathbf r(t_{i-1})
+=\int_{t_{i-1}}^{t_i}\mathbf r'(t)dt.
+```
+
+Untuk vektor kontinu $\mathbf v(t)$ berlaku $\|\int\mathbf v\|\le\int\|\mathbf v\|$. Ini diperoleh dengan menerapkan ketaksamaan segitiga pada jumlah Riemann, lalu mengambil limit.
+
+Maka
+
+```math
+L_P\le \sum_{i=1}^m\int_{t_{i-1}}^{t_i}\|\mathbf r'(t)\|dt
+=\int_a^b\|\mathbf r'(t)\|dt.
+```
+
+Karena ini berlaku untuk setiap partisi, supremum juga tidak melebihi integral.
+
+**Kedua: integral dapat didekati oleh panjang poligon.**
+
+Kita menggunakan kontinuitas seragam $\mathbf r'$ pada interval kompak.
+
+Untuk setiap $\varepsilon\gt 0$, ada $\delta\gt 0$ sehingga $\|\mathbf r'(u)-\mathbf r'(v)\|\lt \varepsilon$ jika $|u-v|\lt \delta$. Pilih partisi dengan lebar maksimum kurang dari $\delta$.
+
+Pada setiap potongan, pilih $\tau_i$ di dalamnya dan tulis
+
+```math
+\begin{aligned}
+\mathbf r(t_i)-\mathbf r(t_{i-1})
+&=\mathbf r'(\tau_i)(t_i-t_{i-1})+\mathbf E_i,\\
+\mathbf E_i&=\int_{t_{i-1}}^{t_i}
+(\mathbf r'(t)-\mathbf r'(\tau_i))dt.
+\end{aligned}
+```
+
+Galat memenuhi $\|\mathbf E_i\|\le\varepsilon(t_i-t_{i-1})$.
+
+Ketaksamaan segitiga terbalik mengatakan bahwa $|\|\mathbf u+\mathbf v\|-\|\mathbf u\||\le\|\mathbf v\|$. Terapkan pada persamaan di atas:
+
+```math
+\left|\|\mathbf r(t_i)-\mathbf r(t_{i-1})\|
+-\|\mathbf r'(\tau_i)\|(t_i-t_{i-1})\right|
+\le\varepsilon(t_i-t_{i-1}).
+```
+
+Jumlahkan:
+
+```math
+\left|L_P-\sum_{i=1}^m
+\|\mathbf r'(\tau_i)\|(t_i-t_{i-1})\right|
+\le\varepsilon(b-a).
+```
+
+Saat partisi diperhalus, jumlah Riemann konvergen ke integral kelajuan. Karena $\varepsilon$ dapat dipilih sekecil mungkin, panjang poligon arbitrer dekat dengan integral.
+
+Jadi supremum tidak lebih kecil dari integral. Kedua ketaksamaan membuktikan teorema.
+
+Tidak ada hipotesis $\mathbf r'\ne0$ di sini. Kurva dapat berhenti di suatu titik, namun selama ia $C^1$, panjangnya tetap diberikan oleh integral norma turunan.
+
+Untuk kurva $C^1$ sepotong-sepotong, jumlahkan panjang pada setiap potongan. Pada ujung dengan turunan tidak terbatas, kita dapat memakai limit integral tak wajar jika kurva kontinu sampai ujung. Syarat serta konvergensi harus diperiksa; tidak semua kurva kontinu mempunyai panjang berhingga.
+
+##### Rumus grafik
+
+Untuk $\mathbf r(x)=(x,f(x))$, turunan vektor adalah $(1,f'(x))$. Maka
+
+```math
+L=\int_a^b\sqrt{1+[f'(x)]^2}\,dx.
+```
+
+Jika grafik lebih alami ditulis $x=g(y)$, rumusnya
+
+```math
+L=\int_c^d\sqrt{1+[g'(y)]^2}\,dy,
+\qquad c\lt d.
+```
+
+Kedua rumus adalah kasus dari teorema vektor. Tidak ada alasan menganggap $x$ selalu parameter yang terbaik.
+
+Untuk grafik, ada hasil sedikit lebih luas daripada hipotesis $C^1$: jika $f$ kontinu pada $[a,b]$, terdiferensialkan pada interior, turunannya terbatas, dan fungsi $w(x)=\sqrt{1+[f'(x)]^2}$ Riemann-integrabel (dengan pilihan nilai hingga di ujung), rumus panjang grafik tetap berlaku. Teorema Nilai Rata-rata memberi suatu $\xi_i$ pada setiap potongan sehingga panjang ruas grafik sama dengan $w(\xi_i)\Delta x_i$. Jadi panjang poligon adalah jumlah Riemann dari $w$. Untuk sembarang partisi awal, tambahkan titik-titik agar lebar maksimum kecil. Panjang tidak berkurang, sedangkan jumlah Riemann mendekati integral. Ini menunjukkan panjang setiap poligon tidak melebihi integral. Di sisi lain partisi halus menghasilkan jumlah arbitrer dekat integral, maka supremumnya sama. Perhatikan bahwa integrabilitas $w$ tetap diperlukan.
+
+##### Contoh 1: ruas garis
+
+Untuk $y=2x+1$ pada $0\le x\le3$, turunannya 2.
+
+```math
+L=\int_0^3\sqrt{1+4}\,dx=3\sqrt5.
+```
+
+Jarak langsung ujung $(0,1)$ dan $(3,7)$ juga $\sqrt{3^2+6^2}=3\sqrt5$. Ruas garis ditelusuri satu kali, sehingga sesuai dengan ketaksamaan sebelumnya.
+
+##### Contoh 2: parabola sederhana
+
+Hitung panjang $y=x^2/2$ pada $0\le x\le1$.
+
+Turunannya $x$, jadi
+
+```math
+L=\int_0^1\sqrt{1+x^2}\,dx.
+```
+
+Dari substitusi hiperbolik yang dipelajari sebelumnya, salah satu antiturunan $\sqrt{1+x^2}$ adalah
+
+```math
+\frac12\bigl(x\sqrt{1+x^2}+\operatorname{arsinh}x\bigr).
+```
+
+Notasi $\operatorname{arsinh}x=\ln(x+\sqrt{1+x^2})$ berarti invers sinus hiperbolik, bukan $1/\sinh x$.
+
+Maka
+
+```math
+L=\frac{\sqrt2+\ln(1+\sqrt2)}2.
+```
+
+##### Contoh 3: katenaria
+
+Kata **katenaria** berasal dari Latin *catena*, rantai. Bentuk ini mendeskripsikan rantai ideal yang tergantung di bawah gravitasi seragam.
+
+Ambil $y=a\cosh(x/a)$, $a\gt 0$. Turunannya $\sinh(x/a)$.
+
+Karena $1+\sinh^2u=\cosh^2u$ dan $\cosh u\gt 0$,
+
+```math
+L=\int_{x_1}^{x_2}\cosh(x/a)dx
+=a(\sinh(x_2/a)-\sinh(x_1/a)).
+```
+
+Ini contoh mengapa identitas hiperbolik dapat menyederhanakan integral panjang.
+
+#### Panjang kurva parametrik dan parameterisasi ulang (CII08.03)
+
+Untuk kurva bidang $\mathbf r(t)=(x(t),y(t))$,
+
+```math
+L=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt.
+```
+
+Untuk kurva ruang, tambahkan $z'(t)^2$ di bawah akar.
+
+##### Contoh 4: heliks
+
+**Heliks** (dari Yunani *helix*, pilinan) adalah kurva yang mengelilingi suatu sumbu sambil bergerak sepanjang sumbu itu.
+
+Ambil
+
+```math
+\mathbf r(t)=(R\cos t,R\sin t,ct),
+\quad 0\le t\le2\pi,
+```
+
+dengan $R\gt 0$, $c$ real.
+
+Turunannya $(-R\sin t,R\cos t,c)$. Kelajuan konstan $\sqrt{R^2+c^2}$.
+
+```math
+L=2\pi\sqrt{R^2+c^2}.
+```
+
+Jika $c=0$, hasil menjadi keliling lingkaran. Jika $c\ne0$, lintasannya lebih panjang karena juga mengalami perpindahan vertikal.
+
+##### Contoh 5: lingkaran dengan grafik invers
+
+Satu kuadran lingkaran radius $R\gt 0$ dapat dilihat sebagai grafik $y=\sqrt{R^2-x^2}$ pada $0\le x\le R$.
+
+Turunannya $-x/\sqrt{R^2-x^2}$, yang tidak berhingga di ujung kanan. Gunakan integral tak wajar:
+
+```math
+\begin{aligned}
+L&=\lim_{c\to R^-}\int_0^c\frac{R}{\sqrt{R^2-x^2}}dx\\
+&=\lim_{c\to R^-}R\arcsin(c/R)=\frac{\pi R}{2}.
+\end{aligned}
+```
+
+Mengapa limit panjang potongan benar-benar memberi panjang sampai ujung? Untuk kurva kontinu di ujung, setiap poligon dengan titik akhir $R$ dapat didekati oleh poligon dengan titik akhir $c\lt R$ yang menuju $R$ (pertahankan titik partisi yang lain). Panjang ruas terakhir kontinu terhadap posisi ujung. Jadi supremum atas poligon pada interval tertutup adalah limit supremum panjang poligon pada interval terpotong. Argumen yang sama berlaku jika limit panjangnya tak hingga.
+
+Kurva parametris $(R\cos t,R\sin t)$ pada $0\le t\le\pi/2$ memberi hasil yang sama tanpa singularitas koordinat. Perbedaan ini disebabkan oleh pemilihan parameter, bukan oleh panjang fisik yang berbeda.
+
+##### Contoh 6: sikloid dan titik puncak
+
+**Sikloid** adalah lintasan titik pada tepi roda yang menggelinding tanpa selip.
+
+Jika radius roda $a\gt 0$ dan sudut putaran $t$, pusat bergerak ke kanan sejauh $at$. Vektor dari pusat ke titik awal bawah berotasi dengan komponen $(-a\sin t,-a\cos t)$.
+
+Maka
+
+```math
+\mathbf r(t)=(a(t-\sin t),a(1-\cos t)),
+\quad 0\le t\le2\pi.
+```
+
+Turunannya
+
+```math
+\mathbf r'(t)=(a(1-\cos t),a\sin t).
+```
+
+Kelajuan
+
+```math
+\sqrt{a^2(1-\cos t)^2+a^2\sin^2t}
+=2a|\sin(t/2)|.
+```
+
+Pada interval satu lengkung, sinus setengah sudut nonnegatif. Jadi
+
+```math
+L=2a\int_0^{2\pi}\sin(t/2)dt=8a.
+```
+
+Pada $t=0$ dan $t=2\pi$, kecepatan nol. Garis singgung tidak diperoleh dengan membagi $y'$ oleh $x'$ langsung. Untuk $0\lt t\lt 2\pi$,
+
+```math
+\frac{dy}{dx}=\frac{\sin t}{1-\cos t}=\cot(t/2).
+```
+
+Ketika mendekati kedua ujung, kemiringan divergen dengan tanda berbeda, menunjukkan garis singgung vertikal sebagai limit. Panjang busur tetap berhingga.
+
+##### Panjang tidak berubah akibat penggantian parameter monoton
+
+Misalkan $\mathbf r$ kontinu pada $[a,b]$, dan $h:[c,d]\to[a,b]$ kontinu, monoton ketat, serta onto (gambar tepat seluruh interval $[a,b]$).
+
+Jika $h$ meningkat, setiap partisi $[c,d]$ dipetakan menjadi partisi $[a,b]$ dengan urutan sama. Panjang poligon tidak berubah. Invers $h$ juga mengubah setiap partisi lama menjadi partisi baru, sehingga supremumnya sama.
+
+Jika $h$ menurun, urutan titik dibalik; karena panjang ruas simetris terhadap urutan, kesamaan panjang tetap berlaku.
+
+Untuk $h$ yang monoton tetapi tidak ketat, dengan interval datar, kesimpulan panjang juga berlaku selama kontinu dan onto: titik partisi yang berulang pada gambar menyumbang ruas panjang nol; setiap partisi lama tetap dapat diangkat ke partisi baru dengan urutan yang sesuai. Jika tidak onto, yang ditelusuri mungkin hanya sebagian kurva.
+
+Dalam keadaan terdiferensialkan kontinu, aturan rantai memberi pembuktian kedua:
+
+```math
+\|\mathbf p'(u)\|=\|\mathbf r'(h(u))\|\,|h'(u)|.
+```
+
+Jika $h$ meningkat, $|h'|=h'$, sehingga substitusi integral memberikan panjang lama.
+
+Jika $h$ menurun, $|h'|=-h'$; minus ini membatalkan pembalikan batas.
+
+Dengan demikian panjang tidak bergantung pada cepat atau lambat parameter bergerak, selama kurva ditelusuri satu kali dalam urutan monoton.
+
+Jika $h$ berubah arah, kesimpulan tidak berlaku secara umum. Misalnya $\mathbf p(t)=(t^2,0)$ dengan $-1\le t\le1$ menelusuri ruas dari 1 ke 0 lalu kembali ke 1. Panjangnya 2, bukan 1, meskipun himpunan titiknya hanya ruas $[0,1]$.
+
+##### Contoh 7: panjang tractrix
+
+**Tractrix** berkaitan dengan kata Latin *trahere*, menarik. Kurva ini dapat didefinisikan secara geometris: panjang ruas garis singgung dari titik kurva sampai memotong sumbu horizontal selalu sama dengan $a\gt 0$.
+
+Asumsikan cabang yang bergerak ke kanan, turun dari tinggi $y=a$ menuju $y\gt 0$. Dari segitiga siku-siku yang sisi miringnya $a$ dan sisi vertikalnya $y$, komponen arah singgung vertikal per satuan panjang adalah $-y/a$.
+
+Jika $s$ adalah panjang yang sudah ditempuh,
+
+```math
+\frac{dy}{ds}=-\frac ya.
+```
+
+Dengan kondisi $s=0$ saat $y=a$, diperoleh
+
+```math
+s=a\ln(a/y).
+```
+
+Panjang ini nonnegatif dan meningkat saat $y$ mengecil menuju nol.
+
+Jika ingin persamaan kurvanya juga, kemiringan pada $0\lt y\lt a$ adalah
+
+```math
+\frac{dx}{dy}=-\frac{\sqrt{a^2-y^2}}y.
+```
+
+Integrasi dengan $x(a)=0$ memberi
+
+```math
+x=a\ln\left(\frac{a+\sqrt{a^2-y^2}}y\right)-\sqrt{a^2-y^2}.
+```
+
+Panjang total menuju $y=0$ tak hingga. Ini contoh panjang yang ditemukan dari kendala geometris, bukan hanya dari rumus grafik yang telah diketahui.
+
+#### Kurva polar dan panjang busurnya (CII08.04)
+
+Dalam koordinat polar, suatu kurva dapat didefinisikan oleh radius $r=f(\theta)$ dan sudut $\theta$ (radian).
+
+Kurva vektornya
+
+```math
+\mathbf r(\theta)=(f(\theta)\cos\theta,f(\theta)\sin\theta).
+```
+
+Turunannya
+
+```math
+\mathbf r'(\theta)=
+(f'\cos\theta-f\sin\theta,\ f'\sin\theta+f\cos\theta).
+```
+
+Jika kita menguadratkan dan menjumlahkan kedua komponen, suku silang saling melenyapkan:
+
+```math
+\|\mathbf r'(\theta)\|^2=f'(\theta)^2+f(\theta)^2.
+```
+
+Jadi, untuk interval yang ditelusuri sekali dan $f$ terdiferensialkan kontinu,
+
+```math
+L=\int_{\alpha}^{\beta}\sqrt{f'(\theta)^2+f(\theta)^2}\,d\theta.
+```
+
+Bahkan jika $f$ negatif pada beberapa sudut, representasi vektornya tetap sah dan rumus menggunakan kuadrat. Yang harus diperiksa adalah penelusuran ulang dan cakupan parameter.
+
+##### Garis singgung polar
+
+Jika komponen horizontal turunan tidak nol, kemiringan adalah
+
+```math
+\frac{dy}{dx}
+=\frac{f'\sin\theta+f\cos\theta}
+{f'\cos\theta-f\sin\theta}.
+```
+
+Jika $f(\theta_0)=0$ dan $f'(\theta_0)\ne0$, turunan menjadi $f'(\theta_0)(\cos\theta_0,\sin\theta_0)$, sehingga garis singgung radial.
+
+Jika $f=f'=0$, turunan nol. Kita harus memeriksa limit arah; jangan menerapkan rumus dengan pembilang dan penyebut nol.
+
+Lebih geometris, gunakan basis satuan radial $\mathbf e_r$ dan melintang $\mathbf e_\theta$.
+
+```math
+\mathbf r'=f'\mathbf e_r+f\mathbf e_\theta.
+```
+
+Jika sudut arah singgung adalah $\alpha$ dan $f'\ne0$, maka $\tan(\alpha-\theta)=f/f'$. Untuk $f'=0$ tetapi $f\ne0$, arah singgung melintang. Pada titik ekstrem jarak dari pusat yang terjadi di interior, jika $f\ne0$, turunan jarak nol memberi $f'=0$ sehingga tangent tegak lurus radial.
+
+##### Contoh 8: spiral logaritmik
+
+Ambil $r=Ae^{k\theta}$ dengan $A\gt 0$, $k$ real.
+
+Karena $r'=kr$, kelajuannya $\sqrt{1+k^2}Ae^{k\theta}$.
+
+Untuk $k\ne0$,
+
+```math
+L=\frac{A\sqrt{1+k^2}}k(e^{k\beta}-e^{k\alpha}).
+```
+
+Jika $k=0$, rumus langsung memberi $A(\beta-\alpha)$ (lingkaran).
+
+Untuk $k\lt 0$ dan $\theta\in[0,\infty)$, spiral berputar tak terbatas kali menuju pusat. Akan tetapi panjangnya berhingga, yaitu $-A\sqrt{1+k^2}/k$, diperoleh melalui limit integral.
+
+Ini menunjukkan bahwa jumlah putaran tak hingga tidak otomatis berarti panjang tak hingga.
+
+##### Contoh 9: kardioid
+
+**Kardioid** berasal dari Yunani *kardia*, jantung. Bentuk $r=a(1-\cos\theta)$, $a\gt 0$, mempunyai satu lekukan tajam di pusat.
+
+Untuk $0\le\theta\le2\pi$,
+
+```math
+\begin{aligned}
+\sqrt{r^2+(r')^2}
+&=a\sqrt{(1-\cos\theta)^2+\sin^2\theta}\\
+&=2a|\sin(\theta/2)|.
+\end{aligned}
+```
+
+Jadi panjang seluruh kurva adalah $8a$.
+
+Pada $\theta=0$, $r=r'=0$. Untuk sudut dekat nol, arah garis sekan $\mathbf r(\theta)$ mendekati sumbu horizontal; garis singgung geometris di cusp (titik lancip) adalah horizontal, walaupun vektor turunan nol. Kardioid $r=a(1-\sin\theta)$ adalah rotasinya, dengan sumbu singgung di cusp vertikal.
+
+##### Contoh 10: astroid
+
+**Astroid** adalah kurva empat lekukan dengan parameterisasi
+
+```math
+x=a\cos^3 t,\qquad y=a\sin^3 t,\qquad a\gt 0.
+```
+
+Ia memenuhi $|x|^{2/3}+|y|^{2/3}=a^{2/3}$.
+
+Kelajuannya
+
+```math
+\begin{aligned}
+\sqrt{x'^2+y'^2}
+&=3a\sqrt{\cos^4t\sin^2t+\sin^4t\cos^2t}\\
+&=3a|\sin t\cos t|.
+\end{aligned}
+```
+
+Panjang satu kuadran dengan $0\le t\le\pi/2$ adalah
+
+```math
+3a\int_0^{\pi/2}\sin t\cos tdt=\frac{3a}{2}.
+```
+
+Maka panjang total adalah $6a$.
+
+Astroid ditulis parametrik karena gambar penuh bukan grafik satu fungsi. Nilai mutlak pada kelajuan penting jika kita mengintegralkan langsung satu putaran.
+
+##### Contoh 11: garis dalam bentuk polar
+
+Jika $r=a\sec\theta$, $a\gt 0$, dan $-\pi/2\lt \theta\lt \pi/2$, maka $x=a$ dan $y=a\tan\theta$. Kurva adalah garis vertikal.
+
+Kelajuan polar
+
+```math
+\sqrt{a^2\sec^2\theta+a^2\sec^2\theta\tan^2\theta}
+=a\sec^2\theta.
+```
+
+Jadi panjang dari $\theta=0$ sampai $\theta=\beta$ dengan $0\lt \beta\lt \pi/2$ adalah $a\tan\beta$.
+
+Jika kita ingin mencapai batas cabang, ambil limit $\beta\to\pi/2^-$, bukan dari kanan. Panjang tersebut divergen ke tak hingga.
+
+#### Parameter panjang busur, singgung satuan, dan normal (CII08.05)
+
+Sebelumnya parameter bisa berupa waktu atau sudut. Sekarang kita akan memilih panjang yang sudah ditempuh sebagai parameter itu sendiri.
+
+##### Fungsi panjang busur
+
+Untuk kurva regular $C^1$ pada $[a,b]$, definisikan
+
+```math
+s(t)=\int_a^t\|\mathbf r'(u)\|du.
+```
+
+Karena $\|\mathbf r'\|\gt 0$, Teorema Dasar Kalkulus memberi $s'(t)\gt 0$. Jadi $s$ naik ketat dan mempunyai invers $t=h(s)$ pada interval $[0,L]$.
+
+Inilah alasan hipotesis regular diperlukan: jika laju nol sepanjang interval tertentu, fungsi $s$ dapat konstan pada interval itu dan tidak memiliki invers fungsi.
+
+Definisikan kurva baru $\mathbf R(s)=\mathbf r(h(s))$.
+
+Aturan rantai serta rumus turunan invers memberi
+
+```math
+\frac{d\mathbf R}{ds}=
+\frac{\mathbf r'(t)}{\|\mathbf r'(t)\|}.
+```
+
+Norma turunan tersebut persis satu. Kurva dengan norma turunan satu disebut **berkelajuan satuan** (*unit speed*).
+
+##### Vektor singgung satuan
+
+Definisikan
+
+```math
+\mathbf T(t)=\frac{\mathbf r'(t)}{\|\mathbf r'(t)\|}.
+```
+
+Ini vektor arah garis singgung sesuai orientasi parameter. Ia mempunyai norma satu.
+
+Pada parameter panjang busur, $\mathbf R'(s)=\mathbf T(s)$.
+
+Misalkan kurva juga $C^2$. Karena $\mathbf T\cdot\mathbf T=1$,
+
+```math
+\mathbf T\cdot\frac{d\mathbf T}{ds}=0.
+```
+
+Jadi turunan vektor singgung tegak lurus vektor singgung (atau nol).
+
+Vektor $d\mathbf T/ds=\mathbf R''(s)$ disebut vektor lengkung atau vektor normal dalam arti arah pembelokan. Ia belum tentu satuan.
+
+Jika $d\mathbf T/ds\ne0$, kita dapat mendefinisikan normal utama satuan
+
+```math
+\mathbf N(s)=\frac{d\mathbf T/ds}{\|d\mathbf T/ds\|}.
+```
+
+Jika vektor lengkung nol, normal utama tidak ditentukan oleh rumus ini; jangan memilih arah arbitrer lalu menyebutnya normal utama. Di ruang, masih ada banyak vektor tegak lurus singgung.
+
+Besaran $\|d\mathbf T/ds\|$ mengukur laju perubahan arah terhadap panjang, dan disebut **kelengkungan**. Rumus kelengkungan yang bebas dari parameter, jari-jari kelengkungan, serta pusat kelengkungan akan dibahas pada bagian berikutnya.
+
+##### Contoh 12: heliks dengan parameter panjang
+
+Ambil $\mathbf r(t)=(2\cos t,2\sin t,3t)$ untuk $t\ge0$.
+
+Kelajuannya $\sqrt{13}$, sehingga $s=\sqrt{13}\,t$ dan $t=s/\sqrt{13}$.
+
+Parameterisasi ulang:
+
+```math
+\mathbf R(s)=
+\left(2\cos\frac{s}{\sqrt{13}},
+2\sin\frac{s}{\sqrt{13}},
+\frac{3s}{\sqrt{13}}\right).
+```
+
+Turunan pertamanya
+
+```math
+\mathbf T(s)=
+\left(-\frac2{\sqrt{13}}\sin\frac{s}{\sqrt{13}},
+\frac2{\sqrt{13}}\cos\frac{s}{\sqrt{13}},
+\frac3{\sqrt{13}}\right).
+```
+
+Norma kuadratnya $(4+9)/13=1$.
+
+Turunan arah singgung terhadap panjang
+
+```math
+\mathbf T_s(s)=
+\left(-\frac2{13}\cos\frac{s}{\sqrt{13}},
+-\frac2{13}\sin\frac{s}{\sqrt{13}},0\right).
+```
+
+Hasil kali titik $\mathbf T\cdot\mathbf T_s=0$. Normal utama satuan adalah $(-\cos(s/\sqrt{13}),-\sin(s/\sqrt{13}),0)$.
+
+Ini tidak hanya menunjukkan arah normal, tetapi juga mempersiapkan pembahasan kelengkungan: perubahan arah singgung heliks adalah $2/13$ per satuan panjang.
+
+##### Contoh 13: parameter satuan tidak selalu memiliki rumus elementer
+
+Untuk parabola umum, fungsi $s(t)=\int_a^t\|\mathbf r'(u)\|du$ mungkin dapat dihitung, tetapi invers $t=h(s)$ belum tentu bisa diekspresikan dengan fungsi elementer.
+
+Keberadaan invers mengikuti monotonitas, bukan kemampuan kita menulis invers secara eksplisit. Ini perbedaan penting antara keberadaan matematis dan bentuk rumus yang mudah dihitung.
+
+#### Latihan bertingkat
+
+Untuk setiap kurva, nyatakan interval parameter, dan perhatikan apakah kurva regular. Untuk panjang busur, hasil akhir harus nonnegatif. Jika panjang ditentukan melalui integral tak wajar, tunjukkan limit yang digunakan.
+
+##### A. Kurva vektor dan garis singgung (1–13)
+
+1. Hitung kecepatan, kelajuan, dan percepatan $\mathbf r(t)=(2t,t^2)$.
+2. Temukan garis singgung $\mathbf r(t)=(2t,t^2)$ pada $t=1$.
+3. Hitung kelajuan $\mathbf r(t)=(3\cos t,3\sin t)$.
+4. Tentukan orientasi lingkaran $\mathbf r(t)=(\cos t,-\sin t)$ dari $0$ ke $2\pi$.
+5. Buktikan bahwa semua titik $\mathbf r(t)=(4\cos t,2\sin t)$ memenuhi persamaan elips, lalu jelaskan mengapa $t$ bukan selalu sudut polar.
+6. Jika $\mathbf p(u)=(u^2,u^4)$, tentukan $\mathbf p'(u)$ dan keadaan di nol. Apakah gambar parabola mempunyai singgung geometris di asal?
+7. Untuk $\mathbf r(t)=(t^2,t)$, tentukan garis singgung di nol dan jelaskan mengapa rumus $dy/dx$ tidak langsung berlaku.
+8. Untuk $\mathbf r(t)=(t^2,t^3)$ pada $t\gt 0$, tentukan $dy/dx$ dan $d^2y/dx^2$.
+9. Jika $\mathbf r(t)=(t,t^2)$, $\mathbf q(t)=(1,t)$, hitung turunan $\mathbf r\cdot\mathbf q$ dengan aturan hasil kali.
+10. Jika $\mathbf p(t)=t\mathbf r(t)$ dan $\mathbf r(t)=(\cos t,\sin t)$, hitung $\mathbf p'$.
+11. Untuk $\mathbf r(t)=(2\cos t,2\sin t,0)$ dan titik $\mathbf p=(3,0,0)$, cari titik terdekat dan periksa ortogonalitas.
+12. Buktikan bahwa jika $\|\mathbf r(t)\|=3$ untuk semua $t$, maka $\mathbf r'$ selalu ortogonal terhadap $\mathbf r$.
+13. Berikan contoh kurva regular bidang yang menghubungkan dua titik berbeda, dan tunjukkan satu titik yang garis singgungnya sejajar tali busur penghubung.
+
+##### B. Definisi panjang dan grafik (14–25)
+
+14. Hitung panjang poligon untuk $\mathbf r(t)=(t,t^2)$ dengan partisi $0,1,2$.
+15. Bandingkan jawaban 14 dengan jarak ujung langsung. Mana yang lebih besar?
+16. Hitung panjang $y=3x-1$ dari $x=-1$ sampai $x=2$.
+17. Hitung panjang $y=0$ dari $x=2$ sampai $x=7$.
+18. Hitung panjang $y=(2/3)x^{3/2}$ pada $[0,4]$.
+19. Hitung panjang $y=x^2$ pada $[0,1]$.
+20. Hitung panjang $y=2\cosh(x/2)$ pada $[0,2]$.
+21. Hitung panjang $y=\ln(\cos x)$ pada $[0,\pi/4]$.
+22. Hitung panjang kurva $x=y^2$ pada $0\le y\le1$, dan jelaskan pemilihan parameter.
+23. Hitung panjang bagian lingkaran $x^2+y^2=9$ pada kuadran pertama menggunakan grafik $y=\sqrt{9-x^2}$.
+24. Mengapa panjang poligon tidak dapat berkurang ketika partisi ditambah titik baru?
+25. Buktikan bahwa kurva $C^1$ dengan $\|\mathbf r'\|\le M$ pada $[a,b]$ memiliki panjang paling besar $M(b-a)$.
+
+##### C. Parameterisasi dan panjang (26–35)
+
+26. Hitung panjang heliks $(\cos t,\sin t,2t)$ pada $[0,2\pi]$.
+27. Hitung panjang ruas parametrik $(3t,4t,12t)$ pada $[0,2]$.
+28. Hitung panjang lingkaran radius 2 jika ditelusuri dari $t=0$ ke $t=4\pi$.
+29. Hitung panjang $\mathbf p(t)=(\cos(2t),\sin(2t))$ pada $[0,\pi]$. Bandingkan dengan parameterisasi lingkaran biasa.
+30. Hitung panjang $\mathbf r(t)=(t^2,0)$ pada $[-2,2]$. Bedakan panjang dari jarak perpindahan.
+31. Untuk $\mathbf r(t)=(t,t^2)$, jelaskan mengapa parameterisasi ulang $\mathbf q(u)=\mathbf r(u^3)$ pada $[0,1]$ memiliki panjang sama walaupun $h'(0)=0$.
+32. Hitung panjang satu lengkung sikloid radius 3.
+33. Hitung kemiringan sikloid pada $t=\pi/2$ dan $t=\pi$ bila $a\gt 0$.
+34. Hitung jarak sepanjang tractrix $a=4$ dari tinggi 4 ke tinggi 1.
+35. Tentukan panjang setengah lingkaran radius 5 melalui grafik atau parameterisasi, lalu bandingkan dengan jarak lurus kedua ujung diameter.
+
+##### D. Kurva polar (36–44)
+
+36. Hitung panjang $r=3$ dari $\theta=0$ sampai $\theta=\pi/3$.
+37. Hitung panjang spiral $r=2e^\theta$ dari 0 sampai 1.
+38. Hitung panjang spiral $r=3e^{-\theta}$ dari 0 sampai tak hingga.
+39. Hitung panjang satu kuadran astroid dengan $a=4$.
+40. Hitung panjang kardioid $r=2(1-\cos\theta)$ dari 0 sampai $2\pi$.
+41. Hitung panjang $r=5\sec\theta$ dari 0 sampai $\pi/4$.
+42. Hitung panjang $r=4\cos\theta$ dari 0 sampai $\pi$. Identifikasi bentuk kurva dan jumlah penelusuran.
+43. Tentukan garis singgung polar $r=2\theta$ di $\theta=0$ dan jelaskan syarat yang digunakan.
+44. Pada $r=1+\sin\theta$, tentukan kelajuan dan arah singgung di $\theta=\pi/2$. Apakah titik ini ekstrem radial?
+
+##### E. Parameter panjang dan normal (45–50)
+
+45. Ubah $\mathbf r(t)=(3t,4t)$, $t\ge0$, menjadi parameter panjang dari asal.
+46. Untuk lingkaran radius 4, cari $\mathbf R(s)$, $\mathbf T(s)$, dan $\mathbf T_s(s)$ yang dimulai di $(4,0)$ dan berlawanan arah jarum jam.
+47. Ubah heliks $(\cos t,\sin t,2t)$ menjadi parameter panjang dari $t=0$ dan hitung normanya.
+48. Untuk kurva regular $C^2$, buktikan ortogonalitas $\mathbf T\cdot\mathbf T_s=0$.
+49. Berikan contoh kurva berkelajuan satuan dengan $\mathbf R''(s)=\mathbf0$; jelaskan implikasinya untuk normal utama.
+50. Jika $\mathbf R(s)$ adalah kurva berkelajuan satuan dari $s=0$ hingga $s=7$, berapa panjangnya? Apakah jarak ujung harus sama dengan 7?
+
+#### Pembahasan latihan
+
+##### A. Kurva vektor
+
+1. $\mathbf v=(2,2t)$, kelajuan $2\sqrt{1+t^2}$, $\mathbf a=(0,2)$.
+2. Titik $\mathbf r(1)=(2,1)$, turunan $(2,2)$. Garis $\mathbf l(\lambda)=(2,1)+\lambda(2,2)$, atau $y-1=x-2$.
+3. Turunan $(-3\sin t,3\cos t)$; norma $3\sqrt{\sin^2t+\cos^2t}=3$.
+4. Di $t=0$ titik $(1,0)$ bergerak ke bawah karena turunan $(0,-1)$. Arah searah jarum jam.
+5. Persamaan $x^2/16+y^2/4=1$. Pada $t=\pi/4$, koordinat $(2\sqrt2,\sqrt2)$ sehingga rasio $y/x=1/2$, bukan satu. Jadi sudut polar bukan $\pi/4$.
+6. Turunan $(2u,4u^3)$, nol di $u=0$. Gambar $y=x^2$ tetapi hanya $x\ge0$, ditelusuri balik jika domain memuat positif dan negatif. Garis sekan dari asal mendekati horizontal, meskipun vektor turunan nol.
+7. Turunan $(2t,1)$ di nol menjadi $(0,1)$. Garis $x=0$; pembagi $dx/dt=0$ membuat kemiringan $dy/dx$ tidak terdefinisi.
+8. $dy/dx=3t^2/(2t)=3t/2$. Turunkan terhadap $t$, lalu bagi $2t$: $d^2y/dx^2=3/(4t)$.
+9. $\mathbf r\cdot\mathbf q=t+t^3$. Aturan hasil kali memberi $(1,2t)\cdot(1,t)+(t,t^2)\cdot(0,1)=1+3t^2$.
+10. $\mathbf p'=(\cos t,\sin t)+t(-\sin t,\cos t)$.
+11. Titik terdekat adalah $(2,0,0)$ karena kuadrat jarak $13-12\cos t$ minimum saat $\cos t=1$. Vektor radial dari $\mathbf p$ ke titik tersebut adalah $(-1,0,0)$, ortogonal terhadap turunan $(0,2,0)$.
+12. Turunkan $\mathbf r\cdot\mathbf r=9$: hasil $2\mathbf r'\cdot\mathbf r=0$.
+13. Misalnya $\mathbf r(t)=(t,t^2)$ pada $[0,2]$. Tali busur memiliki arah $(2,4)$; di $t=1$, turunan $(1,2)$ adalah setengahnya. Kurva regular karena komponen horizontal kecepatan selalu 1.
+
+##### B. Definisi panjang dan grafik
+
+14. Selisih titik $(0,0)\to(1,1)$ panjang $\sqrt2$, lalu $(1,1)\to(2,4)$ panjang $\sqrt{10}$. Jumlah $\sqrt2+\sqrt{10}$.
+15. Jarak ujung $\sqrt{2^2+4^2}=\sqrt{20}$. Poligon dua ruas lebih panjang karena tiga titik tidak kolinear (ketaksamaan segitiga ketat).
+16. Turunan 3, panjang $\int_{-1}^2\sqrt{10}\,dx=3\sqrt{10}$.
+17. Panjang $\int_2^7 1dx=5$.
+18. $f'(x)=\sqrt x$. Integral $\int_0^4\sqrt{1+x}dx=\frac23(5\sqrt5-1)$.
+19. $f'(x)=2x$, pilih $u=2x$. Integral $\frac12\int_0^2\sqrt{1+u^2}du=\frac14(2\sqrt5+\ln(2+\sqrt5))$.
+20. Turunan $\sinh(x/2)$; kelajuan abskisa $\cosh(x/2)$. Panjang $[2\sinh(x/2)]_0^2=2\sinh1$.
+21. Turunan $-\tan x$, sehingga panjang $\int_0^{\pi/4}\sec x\,dx=\ln(\sqrt2+1)$. Kosinus positif di interval.
+22. Karena $x$ dinyatakan sebagai fungsi $y$, pakai $y$ langsung. Kelajuan $\sqrt{1+4y^2}$, hasil sama dengan soal 19, yaitu $(2\sqrt5+\ln(2+\sqrt5))/4$.
+23. Integral $\lim_{c\to3^-}3[\arcsin(x/3)]_0^c=3\pi/2$.
+24. Jika ruas $PQ$ diganti $PZ$ dan $ZQ$, ketaksamaan segitiga memberi $|PQ|\le |PZ|+|ZQ|$. Setiap penambahan titik hanya melakukan operasi sejenis.
+25. Rumus panjang kurva $C^1$ memberi $L=\int_a^b\|\mathbf r'\|\le\int_a^b M=M(b-a)$.
+
+##### C. Parameterisasi dan panjang
+
+26. Turunan $(-\sin t,\cos t,2)$ bernorma $\sqrt5$. Panjang $2\pi\sqrt5$.
+27. Norma turunan $\sqrt{9+16+144}=13$. Panjang $13(2)=26$.
+28. Kelajuan konstan 2, durasi parameter $4\pi$, maka panjang $8\pi$. Lingkaran ditelusuri dua kali.
+29. Turunannya $(-2\sin(2t),2\cos(2t))$, norma 2. Panjang $2\pi$; ini sama dengan lingkaran satu kali pada parameter biasa.
+30. Kelajuan $|2t|$. Panjang $2\int_0^2 2t\,dt=8$. Titik awal dan akhir sama, yakni $(4,0)$, sehingga jarak perpindahan nol.
+31. $h(u)=u^3$ kontinu, meningkat ketat, dan onto $[0,1]$. Korespondensi partisi membuktikan panjang sama tanpa membagi dengan $h'$. Rumus integral juga memberi $\|\mathbf q'\|=3u^2\|\mathbf r'(u^3)\|$, lalu substitusi $t=u^3$. Titik parameter nol tidak mengganggu rumus panjang.
+32. Rumus satu lengkung $8a$, sehingga panjang 24.
+33. Kemiringan $\cot(t/2)$. Pada $t=\pi/2$ hasil 1; pada $t=\pi$ hasil 0. Kedua titik regular.
+34. $s=4\ln(4/1)=4\ln4$.
+35. Parametris $5(\cos t,\sin t)$ untuk $0\le t\le\pi$ memiliki kelajuan 5. Panjang $5\pi$, sedangkan diameter 10. Karena $\pi\gt 2$, panjang busur lebih besar.
+
+##### D. Kurva polar
+
+36. $r'=0$, kelajuan 3, panjang $\pi$.
+37. Kelajuan $2\sqrt2e^\theta$, panjang $2\sqrt2(e-1)$.
+38. Kelajuan $3\sqrt2e^{-\theta}$, integral tak wajar konvergen menjadi $3\sqrt2$.
+39. Panjang satu kuadran $3a/2=6$.
+40. Panjang seluruh kardioid $8a=16$.
+41. Kelajuan $5\sec^2\theta$; panjang $5\tan(\pi/4)=5$.
+42. $r'=-4\sin\theta$, kelajuan $\sqrt{16(\cos^2\theta+\sin^2\theta)}=4$. Panjang $4\pi$. Identitas $x^2+y^2=4x$ memberi $(x-2)^2+y^2=4$, lingkaran radius 2. Karena $x=2+2\cos2\theta$, $y=2\sin2\theta$, interval panjang $\pi$ menelusurinya tepat satu kali meski radius polar negatif pada sebagian interval.
+43. Di nol, $r=0$ dan $r'=2\ne0$. Vektor singgung $2(\cos0,\sin0)=(2,0)$, garis $y=0$.
+44. $r=2,r'=\cos(\pi/2)=0$, kelajuan 2. Turunan $(-2,0)$ memberi singgung horizontal. Jarak radial maksimum 2 dan vektor singgung ortogonal vektor radial vertikal.
+
+##### E. Parameter panjang dan normal
+
+45. Kelajuan 5, $s=5t$, jadi $\mathbf R(s)=(3s/5,4s/5)$. Norma turunan satu.
+46. $s=4t$, $\mathbf R(s)=(4\cos(s/4),4\sin(s/4))$. Maka $\mathbf T=(-\sin(s/4),\cos(s/4))$ dan $\mathbf T_s=(-\cos(s/4)/4,-\sin(s/4)/4)$.
+47. Kelajuan $\sqrt5$, sehingga $\mathbf R(s)=(\cos(s/\sqrt5),\sin(s/\sqrt5),2s/\sqrt5)$. Norma kuadrat turunannya $(1+4)/5=1$.
+48. Dari $\|\mathbf T\|^2=1$, turunkan terhadap $s$: $2\mathbf T\cdot\mathbf T_s=0$. Tidak perlu membagi dengan kelengkungan (yang mungkin nol).
+49. Ambil $\mathbf R(s)=(s,0,0)$. Turunan $(1,0,0)$ bernorma satu dan turunan kedua nol. Tidak terdapat arah normal utama yang ditentukan oleh pembelokan, meski banyak arah ortogonal terhadap singgung.
+50. Panjang $\int_0^7 1ds=7$. Jarak ujung paling besar 7, tetapi dapat lebih kecil. Lingkaran dengan keliling 7 dan satu putaran kembali ke titik awal, sehingga jarak perpindahan nol.
+
+#### Evaluasi penguasaan
+
+1. Buktikan bahwa limit vektor dalam norma Euclid setara dengan limit komponen, lalu gunakan untuk menjelaskan turunan per komponen.
+2. Hitung kecepatan, kelajuan, dan garis singgung $\mathbf r(t)=(t^2-1,2t,t^3)$ pada $t=1$.
+3. Buktikan rumus panjang lintasan $C^1$ melalui supremum panjang poligon. Jelaskan peran kontinuitas seragam.
+4. Hitung panjang $y=x^2/4$ pada $[0,2]$.
+5. Hitung panjang heliks $(3\cos t,3\sin t,4t)$ selama satu putaran.
+6. Hitung panjang $\mathbf r(t)=(t^3,0)$ pada $[-1,1]$ dan jelaskan mengapa turunan nol di satu titik tidak mengganggu hasil.
+7. Hitung panjang $r=2e^{-2\theta}$ dari 0 hingga tak hingga. Tentukan apakah panjang konvergen.
+8. Hitung panjang kardioid $r=3(1-\sin\theta)$ untuk satu putaran, dan jelaskan bagaimana menentukan garis singgung di cusp.
+9. Ubah lingkaran radius 6 menjadi parameter panjang busur dari $(6,0)$ dalam arah lawan jarum jam. Hitung $\mathbf T$ dan $\mathbf T_s$.
+10. Jelaskan perbedaan vektor kecepatan, kelajuan, singgung satuan, dan normal utama. Kapan normal utama tidak dapat ditentukan?
+
+##### Pembahasan evaluasi
+
+1. Jika norma selisih vektor kecil, setiap komponen selisih tidak lebih besar dari normanya dan juga kecil. Sebaliknya, jika semua $n$ komponen selisih lebih kecil daripada $\varepsilon/n$, norma paling besar jumlah nilai mutlaknya, kurang dari $\varepsilon$. Ambil $\delta$ minimum dari syarat semua komponen. Terapkan kesetaraan tersebut pada vektor hasil bagi selisih untuk memperoleh turunan per komponen.
+2. Turunan $(2t,2,3t^2)$, di $t=1$ menjadi $(2,2,3)$. Kelajuan $\sqrt{4+4+9}=\sqrt{17}$. Titik awal $(0,2,1)$ sehingga garis singgung $(0,2,1)+\lambda(2,2,3)$.
+3. Setiap ruas poligon merupakan integral vektor turunan pada potongan. Ketaksamaan segitiga terhadap integral memberi panjang poligon tidak melebihi integral norma. Untuk pendekatan sebaliknya, pilih partisi halus sehingga semua nilai $\mathbf r'$ dalam satu potongan berbeda dari nilai pada titik wakil paling besar $\varepsilon$. Integral galat vektor pada potongan paling besar $\varepsilon\Delta t$. Ketaksamaan norma terbalik memberi selisih panjang poligon dan jumlah Riemann paling besar $\varepsilon(b-a)$. Jumlah Riemann konvergen ke integral; supremum panjang poligon sama dengan integral. Kontinuitas seragam memungkinkan $\delta$ yang sama untuk seluruh potongan.
+4. Turunan $x/2$. Ganti $u=x/2$, $dx=2du$, batas 0 dan 1. Panjang $2\int_0^1\sqrt{1+u^2}du=\sqrt2+\ln(1+\sqrt2)$.
+5. Turunan $(-3\sin t,3\cos t,4)$ bernorma 5, sehingga panjang $10\pi$.
+6. Kelajuan $|3t^2|=3t^2$, integral dari $-1$ ke 1 sama dengan 2. Kurva $C^1$, meskipun tidak regular di nol; teorema panjang hanya memerlukan turunan kontinu.
+7. $r'= -4e^{-2\theta}$, sehingga kelajuan $2\sqrt5e^{-2\theta}$. Integral dari 0 ke $B$ bernilai $\sqrt5(1-e^{-2B})$, limit $\sqrt5$. Jadi konvergen.
+8. Kurva tersebut adalah rotasi kardioid $r=3(1-\cos\theta)$, yang memiliki panjang $8a=24$. Rotasi mempertahankan norma turunan dan panjang. Di $\theta=\pi/2$, $r=r'=0$, sehingga tidak boleh membagi dengan komponen turunan. Arah sekan dari asal mendekati radial vertikal, karena $\mathbf r(\theta)/\|\mathbf r(\theta)\|=(\cos\theta,\sin\theta)$ ketika $r\gt 0$. Jadi garis singgung vertikal (orientasi sekan dapat berlawanan dengan arah perjalanan).
+9. $\mathbf R(s)=(6\cos(s/6),6\sin(s/6))$, $0\le s\le12\pi$. Turunan $\mathbf T=(-\sin(s/6),\cos(s/6))$. Turunan berikut $\mathbf T_s=(-\cos(s/6)/6,-\sin(s/6)/6)$, tegak lurus terhadap $\mathbf T$.
+10. $\mathbf r'$ adalah kecepatan vektor jika parameter waktu; $\|\mathbf r'\|$ adalah kelajuan skalar; $\mathbf T=\mathbf r'/\|\mathbf r'\|$ adalah singgung satuan ketika kurva regular. Normal utama $\mathbf N=\mathbf T_s/\|\mathbf T_s\|$ menunjuk arah pembelokan dalam parameter panjang. Jika $\mathbf T_s=0$, pembagian ini tidak terdefinisi, sehingga tidak ada arah normal utama yang ditentukan oleh rumus. Jika $\mathbf r'=0$, bahkan singgung satuan dari turunan juga gagal.
+
+#### Pemeriksaan diri
+
+- Apakah saya mampu membedakan kurva berparameter dari himpunan titik yang dihasilkan?
+- Dapatkah saya menafsirkan kecepatan, kelajuan, arah, garis singgung dan kasus turunan nol?
+- Bisakah saya membuktikan rumus panjang dari poligon dan bukan dari simbol diferensial saja?
+- Sudahkah saya memeriksa jumlah penelusuran serta singularitas parameter?
+- Bisakah saya memilih koordinat grafik, invers, parameter, atau polar yang paling sederhana?
+- Dapatkah saya menerangkan syarat regularitas untuk parameter panjang busur?
+- Apakah saya memahami bahwa normal utama memerlukan pembelokan tak nol?
+
+#### Kredit sumber dan batas cakupan
+
+- **R4, Michael Spivak, *Calculus*, edisi keempat, Bab 12 Appendix, hlm. 244–252:** kurva vektor, limit dengan norma, aturan turunan, invers, garis singgung, parameterisasi ulang, titik singular, ekstrem jarak, singgung polar dan sikloid. Hlm. 277–278 (Bab 13 latihan 25), hlm. 282–284 (Appendix Riemann Sums, latihan 3–4): definisi panjang lewat supremum poligon dan rumus grafik, vektor serta polar. Bab 19 hlm. 390–391, latihan 29–32: invariansi parameter, keluarga panjang grafik, spiral, astroid dan sikloid. Di hlm. 249, kondisi $f(\theta)=0$ perlu dilengkapi dengan $f'(\theta)\ne0$ agar garis singgung langsung diperoleh dari vektor turunan; cusp memerlukan limit arah.
+- **R5b, Philip Korman, *Lectures on Linear Algebra and its Applications*, naskah lengkap Agustus 2020, §7.3 hlm. 268–272, serta latihan 1 dan 3 hlm. 275–276:** kurva ruang, kelajuan, heliks, parameter panjang, singgung satuan, turunan normal dan ortogonalitas; pernyataan parameterisasi panjang memerlukan regularitas pada interval tempat invers digunakan. Rumus sudut dari rasio koordinat di hlm. 275 membutuhkan pemilihan kuadran yang benar; kami menggunakan vektor singgung agar tidak salah orientasi. Parameterisasi permukaan dan koordinat kurva hlm. 272–276, rumus kelengkungan bebas parameter hlm. 271–275, dilanjutkan pada bagian/bab khusus berikutnya.
+- **R3, Silvanus P. Thompson, *Calculus Made Easy*, Bab XXII–XXIII hlm. 249–275 (khususnya 263–275):** panjang grafik/invers, koordinat polar, lingkaran, katenaria, tractrix, spiral logaritmik, hubungan hiperbolik dan keluarga soal panjang sikloid, astroid, serta kardioid. Pendekatan diferensial geometris sumber diganti dengan bukti limit poligon. Panjang nonnegatif; tanda arah pada contoh tractrix hlm. 270 ditangani melalui orientasi, bukan panjang negatif. Kelengkungan dan pusatnya dari Bab XXII disediakan pada bagian selanjutnya.
+- **R6, Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 9 hlm. 215–217:** perbandingan panjang busur dengan tali busur dan substitusi untuk panjang grafik parabola, dilengkapi di sini dengan definisi dan bukti umum. Ketaksamaan panjang versus jarak tidak selalu ketat; ruas yang ditelusuri sekali dapat mencapai kesamaan.
+
+Seluruh contoh dan latihan ditulis secara mandiri. Bagian ini mencakup CII08.01–05.
+
+### Kelengkungan kurva dan hukum orbit planet
+
+Panjang busur mengukur seberapa jauh kita bergerak sepanjang kurva. Tetapi dua kurva dengan panjang yang sama dapat berbelok dengan sangat berbeda. Di sini kita mempelajari ukuran perubahan arah tersebut, lalu menerapkan kalkulus kurva pada matematika astronomi.
+
+#### 6. Kelengkungan bertanda dan besarnya kelengkungan
+
+##### Arah tangen per satuan panjang busur
+
+Misalkan kurva bidang $\mathbf c(t)=(x(t),y(t))$ terdiferensialkan dua kali kontinu, dan reguler: $\mathbf c'(t)\ne0$.
+
+Kecepatan skalar $v=\|\mathbf c'(t)\|$ positif, dan panjang busur memenuhi $ds/dt=v$. Tangen satuan ialah
+
+```math
+\mathbf T=\frac{\mathbf c'}v.
+```
+
+Secara lokal, ada sudut arah kontinu $\phi$ sehingga $\mathbf T=(\cos\phi,\sin\phi)$. Sudut ini bukan selalu sudut polar dari titik $\mathbf c$; ia menunjukkan arah gerak.
+
+Normal kiri didefinisikan sebagai $\mathbf N=(-\sin\phi,\cos\phi)$. Kita memperoleh
+
+```math
+\frac{d\mathbf T}{ds}=\frac{d\phi}{ds}\mathbf N.
+```
+
+Kelengkungan bertanda adalah $\kappa_s=d\phi/ds$. Besar kelengkungan adalah $\kappa=\lvert\kappa_s\rvert=\|d\mathbf T/ds\|$.
+
+Jika arah tangen berputar berlawanan arah jarum jam sepanjang perjalanan, $\kappa_s\gt 0$; arah sebaliknya memberi tanda negatif.
+
+Kata *kurvatur* berasal dari Latin *curvatura*: kelengkungan. Istilahnya mengukur perubahan arah per panjang, bukan perubahan posisi per waktu. Satuan kelengkungan adalah kebalikan panjang.
+
+##### Bukti rumus parameter
+
+Karena $\mathbf c'=v\mathbf T$, diferensiasi memberi
+
+```math
+\mathbf c''=v'\mathbf T+v^2\kappa_s\mathbf N.
+```
+
+Ambil determinan terhadap $\mathbf c'$:
+
+```math
+\det(\mathbf c',\mathbf c'')=v^3\kappa_s,
+```
+
+sebab $\det(\mathbf T,\mathbf N)=1$ dan $\det(\mathbf T,\mathbf T)=0$. Maka
+
+```math
+\boxed{\kappa_s=\frac{x'y''-y'x''}{(x'^2+y'^2)^{3/2}}},\qquad
+\kappa=\lvert\kappa_s\rvert.
+```
+
+Dalam ruang tiga dimensi, besar kelengkungan kurva reguler ialah
+
+```math
+\kappa=\frac{\|\mathbf c'\times\mathbf c''\|}{\|\mathbf c'\|^3}.
+```
+
+Buktinya memakai dekomposisi $\mathbf c''$ menjadi komponen sejajar dan tegak lurus $\mathbf T$. Hasil kali silang dengan $\mathbf c'$ menghapus komponen sejajar. Tanda kiri/kanan tunggal tidak tersedia secara alami di tiga dimensi tanpa pilihan bidang berorientasi.
+
+Bila parameter dibalik, tangen dan arah perubahan sudut ikut menyesuaikan; tanda kelengkungan bidang berbalik, sedangkan besar kelengkungan tetap. Untuk perubahan parameter reguler yang mempertahankan orientasi, keduanya tetap.
+
+##### Grafik fungsi
+
+Untuk $y=f(x)$, arah $x$ meningkat dan parameter $t=x$, sehingga
+
+```math
+\kappa_s=\frac{f''(x)}{(1+f'(x)^2)^{3/2}}.
+```
+
+Contoh: pada parabola $y=2x^2$, $f''=4$. Pada titik $x=0$, kelengkungan bernilai $4$; pada $x=1$, nilainya $4/17^{3/2}$. Turunan kedua sama pada kedua titik, tetapi kurva semakin landai dalam perubahan sudut per satuan panjang seiring membesarnya kemiringan.
+
+Kelengkungan tidak sama dengan turunan kedua. Untuk grafik, tanda keduanya sama bila arah parameter $x$ meningkat; besar keduanya berbeda.
+
+##### Titik vertikal dan nonreguler
+
+Jika tangen vertikal, rumus grafik $y=f(x)$ mungkin tidak tersedia. Gunakan parameter reguler atau grafik $x=g(y)$ dengan orientasi yang diperhatikan.
+
+Contoh $\mathbf c(t)=(t^2,t)$ memiliki $\mathbf c'(0)=(0,1)$, reguler, dan kelengkungan bertanda $-2$. Tidak ada singularitas kelengkungan di titik vertikal ini.
+
+Sebaliknya, kurva $\mathbf c(t)=(t^2,t^3)$ memiliki $\mathbf c'(0)=0$. Di sana rumus parameter memiliki penyebut nol. Untuk $t\ne0$, besar kelengkungannya adalah
+
+```math
+\kappa(t)=\frac{6}{\lvert t\rvert(4+9t^2)^{3/2}}.
+```
+
+Nilai ini divergen saat $t\to0$. Titik cusp, yaitu ujung tajam tempat arah lintasan berubah, tidak boleh diperlakukan sebagai titik reguler.
+
+Kelengkungan nol pada sebuah titik tidak membuktikan bahwa suatu lingkungan di sekitarnya adalah garis lurus. Pada $y=x^4$, $\kappa(0)=0$ tetapi tanda kelengkungan tidak berganti. Pada $y=x^3$, tanda berganti di nol. Inilah perbedaan kelengkungan nol dan titik belok.
+
+#### 7. Lingkaran oskulasi dan pusat kelengkungan
+
+Kata *oskulasi* berasal dari Latin *osculari*, mencium. Lingkaran oskulasi menyentuh kurva dan meniru perilakunya sampai orde kedua pada titik reguler dengan $\kappa\ne0$.
+
+Ambil koordinat busur lokal $s$ dengan titik yang dibahas pada $s=0$. Ekspansi Taylor orde kedua memberi
+
+```math
+\mathbf c(s)=\mathbf c(0)+s\mathbf T(0)
++\frac{s^2}{2}\kappa_s(0)\mathbf N(0)+o(s^2).
+```
+
+Lingkaran beradius $R\gt 0$ mempunyai besar kelengkungan konstan $1/R$. Agar lingkaran mempunyai posisi, tangen, dan turunan kedua yang sama pada panjang busur lokal, kita perlu memilih
+
+```math
+R=\frac1{\lvert\kappa_s(0)\rvert},\qquad
+\mathbf C=\mathbf c(0)+\frac{\mathbf N(0)}{\kappa_s(0)}.
+```
+
+Di sini $\mathbf C$ adalah pusat kelengkungan. Tanda kelengkungan menentukan sisi pusat terhadap tangen.
+
+Persamaan kedua dapat diverifikasi menggunakan lingkaran berpusat pada $\mathbf C$, berawal di $\mathbf c(0)$, dan bergerak dengan tangen $\mathbf T(0)$ serta kelengkungan bertanda yang sama. Lingkaran dan kurva memiliki ekspansi Taylor hingga orde dua yang identik. Ini tidak berarti keduanya berimpit pada seluruh lingkungan.
+
+Untuk grafik $y=f(x)$ dengan arah $x$ meningkat,
+
+```math
+\mathbf N=\frac{(-f',1)}{\sqrt{1+f'^2}}.
+```
+
+Maka, jika $f''(x)\ne0$,
+
+```math
+\begin{aligned}
+C_x&=x-\frac{f'(x)(1+f'(x)^2)}{f''(x)},\\
+C_y&=f(x)+\frac{1+f'(x)^2}{f''(x)}.
+\end{aligned}
+```
+
+Untuk $y=2x^2$ pada $x=0$, pusatnya $(0,1/4)$, dengan radius $1/4$.
+
+Jika kelengkungan nol, radius formal menuju tak hingga; tidak ada lingkaran oskulasi beradius berhingga yang memenuhi kontak orde kedua tersebut. Garis tangen meniru posisi, arah, dan turunan kedua terhadap panjang busur pada titik itu.
+
+##### Contoh: elips
+
+Parameterisasi $\mathbf c(t)=(a\cos t,b\sin t)$, $a,b\gt 0$, memberi pembilang determinan $ab$. Maka
+
+```math
+\kappa(t)=\frac{ab}{(a^2\sin^2t+b^2\cos^2t)^{3/2}}.
+```
+
+Pada ujung sumbu $x$, yaitu $t=0$, radius kelengkungan $b^2/a$. Pusatnya $(a-b^2/a,0)$. Pada ujung sumbu $y$, radius $a^2/b$.
+
+Untuk lingkaran $a=b$, radius kelengkungan menjadi radius lingkaran dan pusat lokal adalah pusat lingkaran di setiap titik.
+
+#### 8. Kurva khusus: catenary, tractrix, cycloid dan astroid
+
+##### Catenary
+
+Catenary berasal dari Latin *catena*, rantai. Kurva ideal rantai homogen yang menggantung bebas dalam gravitasi memiliki bentuk hiperbolik. Dalam koordinat yang sesuai, tulis $y=a\cosh(x/a)$, $a\gt 0$.
+
+```math
+y'=\sinh(x/a),\qquad y''=\frac1a\cosh(x/a).
+```
+
+Karena $1+\sinh^2u=\cosh^2u$, panjang busur dari $0$ ke $x\ge0$ adalah $a\sinh(x/a)$. Untuk sembarang $u\lt v$, panjangnya $a(\sinh(v/a)-\sinh(u/a))$.
+
+Kelengkungan:
+
+```math
+\kappa(x)=\frac1{a\cosh^2(x/a)}.
+```
+
+Di titik terendah $(0,a)$, radius kelengkungan $a$, sehingga pusatnya $(0,2a)$.
+
+Grafik ini tidak sama dengan parabola meskipun keduanya menyerupai bentuk U di dekat puncak. Parabola $y=a+x^2/(2a)$ adalah pendekatan Taylor orde dua pada titik rendah; kurva berbeda di luar orde tersebut.
+
+##### Tractrix
+
+Nama *tractrix* berkaitan dengan Latin *trahere*, menarik. Secara geometris, kurva ini memiliki sifat berikut: ruas tangen dari titik kurva ke garis acuan mendatar mempunyai panjang tetap $a\gt 0$.
+
+Salah satu cabangnya dapat ditulis
+
+```math
+x=a(t-\tanh t),\qquad y=a\operatorname{sech}t,\qquad t\gt 0,
+```
+
+dengan $\operatorname{sech}t=1/\cosh t$. Diferensiasi:
+
+```math
+x'=a\tanh^2t,\qquad y'=-a\operatorname{sech}t\tanh t.
+```
+
+Kecepatan $v=a\tanh t$ karena $\tanh^2t+\operatorname{sech}^2t=1$ dan $t\gt 0$.
+
+Vektor tangen satuan $\mathbf T=(\tanh t,-\operatorname{sech}t)$. Untuk mencapai sumbu $x$, bergerak sejauh $a$ sepanjang tangen: komponen vertikal turun sebanyak $a\operatorname{sech}t=y$. Itulah sifat panjang tangen tetap.
+
+Panjang busur dari $u$ ke $v$, $0\lt u\lt v$, adalah $a\ln(\cosh v/\cosh u)$. Kelengkungan bertanda dapat diperoleh dari $\det(\mathbf T,\mathbf T')/v$ (penyebut di sini kecepatan skalar):
+
+```math
+\kappa_s(t)=\frac1{a\sinh t}.
+```
+
+Titik ujung $t=0$ nonreguler; jangan memberikan nilai kelengkungan berhingga di sana.
+
+##### Cycloid
+
+Cycloid berasal dari Yunani *kyklos*, lingkaran. Kurva ini merupakan jejak satu titik pada lingkaran yang menggelinding tanpa slip pada garis mendatar.
+
+Untuk radius $a\gt 0$, satu lengkungan adalah
+
+```math
+x=a(t-\sin t),\qquad y=a(1-\cos t),\qquad 0\le t\le2\pi.
+```
+
+Kecepatan $2a\sin(t/2)$ pada interval terbuka ini. Panjang lengkung:
+
+```math
+L=2a\int_0^{2\pi}\sin(t/2)\,dt=8a.
+```
+
+Determinannya bernilai $-2a^2\sin^2(t/2)$, sehingga
+
+```math
+\kappa_s(t)=-\frac1{4a\sin(t/2)},\qquad 0\lt t\lt 2\pi.
+```
+
+Radius kelengkungan $4a\sin(t/2)$, dan pada bagian tertinggi $t=\pi$ radiusnya $4a$. Titik-titik ujung merupakan cusp dengan parameter tidak reguler.
+
+Untuk satu lengkungan, luas di bawahnya diperoleh dari $\int y\,dx$:
+
+```math
+A=a^2\int_0^{2\pi}(1-\cos t)^2\,dt=3\pi a^2.
+```
+
+Integral luas ini sah karena $x$ tidak menurun sepanjang lengkungan tunggal.
+
+##### Astroid
+
+Astroid berasal dari Yunani *astron*, bintang, karena bentuk empat cusp-nya. Parameterisasi
+
+```math
+x=a\cos^3t,\qquad y=a\sin^3t,\qquad a\gt 0.
+```
+
+Pada kuadran pertama, $0\lt t\lt \pi/2$, kecepatan $3a\sin t\cos t$. Panjang busur kuadran pertama $3a/2$, sehingga panjang keseluruhan $6a$.
+
+Kelengkungan bertanda pada kuadran pertama ialah
+
+```math
+\kappa_s(t)=-\frac1{3a\sin t\cos t}.
+```
+
+Tanda negatif di sini muncul dari arah belok lokal di bagian sisi cekung ke dalam, bukan dari arah keliling keseluruhan. Pada semua bagian reguler, besar kelengkungan $1/(3a\lvert\sin t\cos t\rvert)$.
+
+Kecepatan nol di empat cusp. Panjang setiap potongan masih dapat dihitung melalui limit, walau kelengkungan tidak terdefinisi di cusp.
+
+Luas dalam astroid adalah empat kali luas kuadran pertama. Karena $x$ menurun pada kuadran pertama,
+
+```math
+A=4\int_0^{\pi/2} y(-x')\,dt
+=12a^2\int_0^{\pi/2}\sin^4t\cos^2t\,dt
+=\frac{3\pi a^2}{8}.
+```
+
+Nilai integral trig berasal dari selisih integral $\sin^4t$ dan $\sin^6t$ melalui rekurensi Wallis.
+
+##### Spiral logaritmik dan kurva grafik lain
+
+Untuk spiral polar $r(\theta)=c e^{k\theta}$, $c\gt 0$, $k$ real, tulis $\mathbf c=r\mathbf e_r$. Turunan terhadap $\theta$ memberi $\mathbf c'=r(k\mathbf e_r+\mathbf e_\theta)$ dan $\mathbf c''=r((k^2-1)\mathbf e_r+2k\mathbf e_\theta)$.
+
+Kecepatan $r\sqrt{1+k^2}$, determinan $r^2(1+k^2)$. Oleh karena itu
+
+```math
+\kappa=\frac1{r\sqrt{1+k^2}}.
+```
+
+Panjang busur antara $\alpha$ dan $\beta$ dengan $\alpha\lt \beta$ adalah
+
+```math
+L=\begin{cases}
+\frac{c\sqrt{1+k^2}}k(e^{k\beta}-e^{k\alpha}), & k\ne0,\\
+c(\beta-\alpha), & k=0.
+\end{cases}
+```
+
+Sebagai contoh lain, hiperbola $y=b\sqrt{1+x^2/a^2}$, $a,b\gt 0$, mempunyai $f'(0)=0$ dan $f''(0)=b/a^2$. Radius kelengkungan di puncak atas adalah $a^2/b$. Untuk grafik $y=\ln\sin x$, $0\lt x\lt \pi$, kelengkungan bertanda $-\sin x$ karena $f'=\cot x$, $f''=-\csc^2x$, dan $\sin x\gt 0$. Panjang antara dua titik interior dapat dihitung dari $\int\csc x\,dx=\ln\tan(x/2)+C$; mendekati ujung nol atau $\pi$, panjang divergen. Ini memperlihatkan bahwa kelengkungan yang mendekati nol tidak menjamin panjang berhingga.
+
+#### 9. Gerak planet dan hukum luas Kepler
+
+Kita beralih ke model matematika astronomi ideal: sebuah benda kecil bergerak di sekitar pusat gravitasi tetap. Kita abaikan gangguan benda lain, gerak pusat, dan koreksi relativistik. Hukum yang kita buktikan dalam model ini tidak menyatakan seluruh sistem astronomi nyata adalah persis sama.
+
+Misalkan posisi bidang $\mathbf c(t)=(x(t),y(t))$ adalah kurva $C^2$, dengan $r(t)=\|\mathbf c(t)\|\gt 0$. Notasi polar lokal:
+
+```math
+\mathbf c(t)=r(t)\mathbf e_r(\theta(t)),\qquad
+\mathbf e_r(\theta)=(\cos\theta,\sin\theta).
+```
+
+Landasan penting ialah sudut dapat diangkat menjadi fungsi kontinu sepanjang interval waktu walau benda melampaui $2\pi$. Vektor tangensial polar $\mathbf e_\theta=(-\sin\theta,\cos\theta)$.
+
+##### Luas berorientasi
+
+Untuk selang waktu, definisikan luas sapuan berorientasi
+
+```math
+A(t)=\frac12\int_{t_0}^{t}\det(\mathbf c(u),\mathbf c'(u))\,du.
+```
+
+Jika sudut monoton dan sapuan tidak berulang, ini sesuai dengan luas sektor bertanda; rumus polar memberi
+
+```math
+A(t)=\frac12\int_{\theta(t_0)}^{\theta(t)}r(\theta)^2\,d\theta.
+```
+
+Bila lintasan berulang, luas berorientasi menghitung sapuan berulang; bukan luas gabungan himpunan yang hanya dihitung sekali.
+
+Diferensiasi posisi:
+
+```math
+\mathbf c'=r'\mathbf e_r+r\theta'\mathbf e_\theta.
+```
+
+Maka determinan $\det(\mathbf c,\mathbf c')=r^2\theta'$. Laju luas
+
+```math
+A'(t)=\frac12r^2\theta'.
+```
+
+Besaran $M=r^2\theta'$ disebut momentum sudut per satuan massa terhadap pusat pada model bidang. Satuannya panjang kuadrat per waktu.
+
+##### Hukum luas jika dan hanya jika percepatan sentral
+
+Percepatan sentral berarti $\mathbf c''$ sejajar garis posisi $\mathbf c$. Arah dapat masuk, keluar, atau nol. Gravitasi Newton mengambil arah masuk.
+
+Diferensiasi determinan:
+
+```math
+2A''=\det(\mathbf c',\mathbf c')+\det(\mathbf c,\mathbf c'')
+=\det(\mathbf c,\mathbf c'').
+```
+
+Karena $\mathbf c\ne0$, determinan terakhir nol jika dan hanya jika percepatan sejajar posisi. Maka
+
+```math
+\boxed{A' \text{ konstan}\ \Longleftrightarrow\
+\mathbf c''\text{ sentral}.}
+```
+
+Ini hukum luas Kepler: luas berorientasi yang sama disapu dalam selang waktu yang sama.
+
+Jika $M\ne0$, maka $\theta'=M/r^2$ selalu memiliki tanda tetap dan tidak nol. Besar laju luas $|M|/2$. Jika $M=0$, sudut tetap pada setiap interval tanpa tumbukan ke pusat dan gerak radial menyapu luas nol. Kasus radial memenuhi hukum luas tetapi tidak menggambarkan orbit elips periodik.
+
+#### 10. Hukum kuadrat terbalik dan orbit konik
+
+Hukum gravitasi model ideal adalah
+
+```math
+\mathbf c''=-\frac{\mu}{r^2}\mathbf e_r,\qquad \mu\gt 0.
+```
+
+Parameter $\mu$ menyatakan kekuatan gravitasi pusat dalam model; dimensinya panjang kubik per waktu kuadrat. Karena gaya sentral, $M=r^2\theta'$ konstan. Untuk derivasi bentuk orbit, asumsikan $M\ne0$.
+
+Kita dapat menggunakan sudut sebagai variabel karena $\theta'$ tidak nol. Misalkan $u(\theta)=1/r$. Tanda prima pada $u$ berikut berarti turunan terhadap $\theta$, bukan terhadap waktu.
+
+Dari aturan rantai,
+
+```math
+\frac{dr}{dt}=-\frac{u'}{u^2}\theta'=-M u',
+\qquad
+\frac{d^2r}{dt^2}=-M^2u^2u''.
+```
+
+Percepatan polar memiliki bentuk
+
+```math
+\mathbf c''=(r''-r\theta'^2)\mathbf e_r+(2r'\theta'+r\theta'')\mathbf e_\theta.
+```
+
+Komponen tangensial nol karena turunan $r^2\theta'$ nol. Komponen radial menjadi
+
+```math
+r''-r\theta'^2=-M^2u^2(u''+u).
+```
+
+Samakan dengan $-\mu u^2$. Karena $u\gt 0$, kita dapat membagi dengan $u^2$ dan memperoleh persamaan linear sederhana
+
+```math
+u''+u=\frac{\mu}{M^2}.
+```
+
+Solusinya
+
+```math
+u(\theta)=\frac{\mu}{M^2}+C\cos\theta+D\sin\theta.
+```
+
+Kita dapat memverifikasi bentuk ini secara langsung. Untuk kelengkapan, setiap solusi selisih homogen dengan nilai awal nol dan turunan awal nol mempunyai energi $u'^2+u^2$ konstan nol; jadi bentuk dua konstanta memang mencakup semua solusi.
+
+Gabungkan sinus dan kosinus menjadi amplitudo dan fase. Dengan rotasi pilihan sumbu polar, diperoleh
+
+```math
+\boxed{r(\theta)=\frac{p}{1+e\cos(\theta-\theta_0)}},\qquad
+p=\frac{M^2}{\mu}\gt 0,\quad e\ge0.
+```
+
+Kuantitas $e$ adalah eksentrisitas, yaitu parameter yang mengukur penyimpangan bentuk konik dari lingkaran. Pada koordinat polar dengan satu fokus sebagai pusat, ini persis bentuk konik yang telah kita pelajari.
+
+- $e=0$: lingkaran.
+- $0\lt e\lt 1$: elips.
+- $e=1$: parabola.
+- $e\gt 1$: cabang hiperbola, pada bagian sudut dengan penyebut positif.
+
+Kita tidak mengizinkan radius negatif dalam derivasi ini: $r$ adalah norma posisi. Titik dengan penyebut nol merupakan batas menuju jarak tak hingga, bukan titik pada lintasan beradius hingga.
+
+##### Bentuk lintasan versus waktunya
+
+Rumus $r(\theta)$ menjelaskan bentuk geometris orbit, bukan waktu eksplisit sebagai fungsi posisi. Untuk waktu, hukum luas memberi
+
+```math
+dt=\frac{r(\theta)^2}{M}\,d\theta.
+```
+
+Orientasi tetap diperhatikan; bila $M\lt 0$, sudut menurun ketika waktu meningkat.
+
+##### Konvers hukum konik
+
+Misalkan benda bergerak pada busur konik fokus di pusat,
+
+```math
+r(\theta)=\frac{p}{1+e\cos(\theta-\theta_0)},\qquad p\gt 0,
+```
+
+dan percepatannya sentral serta $M\ne0$. Maka $u''+u=1/p$. Komponen radial percepatan dari perhitungan sebelumnya menjadi
+
+```math
+\mathbf c''=-\frac{M^2}{pr^2}\mathbf e_r.
+```
+
+Jadi percepatan memang mengikuti hukum kuadrat terbalik dengan $\mu=M^2/p$. Bentuk kurva konik saja tidak cukup; asumsi hukum luas atau percepatan sentral menentukan cara lintasan dilalui dalam waktu.
+
+#### 11. Hukum ketiga Kepler dan batas model
+
+Untuk elips dengan semisumbu mayor $a$ dan semisumbu minor $b$, hubungan parameter polar dengan geometri adalah
+
+```math
+b^2=a^2(1-e^2),\qquad p=a(1-e^2)=\frac{b^2}{a}.
+```
+
+Luas elips $\pi ab$. Jika benda melintasi elips satu putaran lengkap dalam periode $T$, hukum luas memberi
+
+```math
+\pi ab=\frac{\lvert M\rvert}2 T.
+```
+
+Kuadratkan dan gunakan $p=M^2/\mu$:
+
+```math
+\frac{4\pi^2a^2b^2}{T^2}=\mu\frac{b^2}{a}.
+```
+
+Karena $a,b\gt 0$, susun kembali.
+
+```math
+\boxed{T^2=\frac{4\pi^2}{\mu}a^3.}
+```
+
+Semua elips nondegenerat dalam medan pusat yang sama mempunyai rasio $a^3/T^2=\mu/(4\pi^2)$ yang sama. Di sini $a$ adalah semisumbu mayor, bukan diameter elips.
+
+##### Konvers untuk keluarga orbit
+
+Jika setiap orbit adalah elips fokus di pusat, hukum luas berlaku, dan semua rasio $a^3/T^2$ sama, hukum konik balik memberi percepatan kuadrat terbalik masing-masing dengan parameter
+
+```math
+\mu=\frac{M^2}{p}=\frac{4\pi^2a^3}{T^2}.
+```
+
+Karena rasionya sama, parameter gravitasi juga sama. Hukum ketiga sendiri, tanpa asumsi bentuk dan cara lintasan dilalui, belum menentukan medan percepatan.
+
+##### Contoh perbandingan dua planet ideal
+
+Andaikan dua planet ideal berada di medan pusat yang sama dan semisumbu mayor kedua empat kali semisumbu mayor pertama. Hukum ketiga memberi $T_2/T_1=4^{3/2}=8$.
+
+Jika kedua planet mempunyai semisumbu mayor sama tetapi eksentrisitas berbeda, periodenya tetap sama dalam model ini. Kecepatan sesaat dapat berbeda, tetapi luas disapu sesuai konstanta momentum sudut masing-masing.
+
+##### Kasus radial dan singularitas pusat
+
+Jika $M=0$ dan $r\gt 0$, arah sudut konstan. Persamaan geraknya menjadi $r''=-\mu/r^2$ pada cabang radial. Kita tidak boleh membagi dengan $M$ atau memakai variabel $\theta$ untuk menentukan lintasan.
+
+Pada $r=0$, hukum kuadrat terbalik tidak terdefinisi; model ideal tidak menentukan kelanjutan melalui titik tersebut. Hukum periode elips yang dibuktikan di atas memerlukan elips nondegenerat, sehingga tidak dapat diterapkan ke kasus radial.
+
+Dari sudut epistemologi, yakni kajian dasar pengetahuan yang sah, keberhasilan model bukan sekadar kecocokan satu persamaan dengan bentuk orbit. Setiap langkah bergantung pada hipotesis tentang regularitas, pusat tetap, arah percepatan, nonkolisi, dan parameter waktu. Konvers memiliki hipotesis tersendiri dan tidak boleh diasumsikan dari kesamaan bentuk saja.
+
+#### Latihan bertahap
+
+Untuk kelengkungan bidang, nyatakan tanda dan besar bila keduanya diminta. Dalam soal astronomi gunakan model pusat tetap dan satuan konsisten; parameter simbolik hanya digunakan untuk menurunkan sifat orbit ideal.
+
+
+1. Hitung kelengkungan garis $y=3x-1$.
+2. Hitung kelengkungan bertanda $y=-x^2$ di $x=0$.
+3. Hitung kelengkungan $y=3x^2$ di $x=1$.
+4. Hitung kelengkungan bertanda $y=x^3$ di $x=1$ dan $x=-1$.
+5. Hitung kelengkungan $y=x^4$ di nol dan jelaskan mengapa bukan bukti garis lurus.
+6. Hitung kelengkungan $y=\sin x$ di $x=\pi/2$ dan $x=3\pi/2$.
+7. Hitung kelengkungan $y=e^x$ di nol.
+8. Hitung kelengkungan lingkaran $\mathbf c(t)=(4\cos t,4\sin t)$.
+9. Balik orientasi lingkaran soal 8 dan hitung kembali kelengkungan bertanda.
+10. Hitung kelengkungan $\mathbf c(t)=(t,t^2)$ di $t=1$.
+11. Hitung kelengkungan bertanda $\mathbf c(t)=(3t^2,t)$ di $t=0$.
+12. Hitung kelengkungan heliks $\mathbf c(t)=(2\cos t,2\sin t,3t)$.
+13. Untuk $\mathbf c(t)=(t^3,t^4)$, tentukan apakah parameter reguler pada nol. Bolehkah langsung memakai rumus kelengkungan di nol?
+14. Berikan satu kurva halus dengan kelengkungan nol di sebuah titik tetapi tanpa perubahan tanda di sekitarnya.
+15. Tentukan pusat dan radius kelengkungan $y=x^2$ pada $x=0$.
+16. Tentukan pusat dan radius kelengkungan $y=-2x^2$ pada $x=0$.
+17. Tentukan pusat kelengkungan $y=x^2$ di $x=1$.
+18. Tentukan pusat kelengkungan $y=\ln x$ di $x=1$.
+19. Hitung radius kelengkungan elips $(a,b)=(6,2)$ pada ujung sumbu mayor.
+20. Hitung radius kelengkungan elips soal 19 pada ujung sumbu minor.
+21. Tentukan pusat kelengkungan elips soal 19 pada $t=0$.
+22. Mengapa lingkaran oskulasi radius berhingga tidak tersedia di $x=0$ untuk $y=x^3$?
+23. Untuk kurva reguler satuan busur, tunjukkan $\mathbf c''\perp\mathbf c'$.
+24. Pada catenary $y=3\cosh(x/3)$, hitung kelengkungan di $x=0$.
+25. Tentukan pusat oskulasi catenary soal 24 di titik rendah.
+26. Hitung panjang catenary $y=2\cosh(x/2)$ dari $x=0$ sampai $x=2\ln2$.
+27. Untuk tractrix dengan $a=4$, hitung panjang dari $t=\ln2$ sampai $t=\ln4$.
+28. Hitung kelengkungan tractrix dengan $a=2,t=\ln2$.
+29. Buktikan ruas tangen menuju garis $y=0$ pada tractrix panjangnya $a$.
+30. Hitung panjang satu lengkungan cycloid radius $3$.
+31. Hitung luas di bawah lengkungan cycloid radius $2$.
+32. Tentukan kelengkungan bertanda cycloid $a=2$ pada $t=\pi$.
+33. Jelaskan mengapa rumus reguler cycloid tidak boleh dipakai langsung di ujung lengkungan.
+34. Hitung panjang astroid dengan $a=5$.
+35. Hitung luas dalam astroid $a=2$.
+36. Hitung besar kelengkungan astroid $a=4$ pada $t=\pi/4$.
+37. Hitung panjang seperempat astroid dengan $a=6$.
+38. Buktikan $\det(\mathbf e_r,\mathbf e_\theta)=1$.
+39. Untuk lintasan polar dengan $r=3$ konstan dan $\theta=2t$, hitung $M$ dan laju luas berorientasi.
+40. Ubah soal 39 menjadi $\theta=-2t$. Hitung laju luas bertanda dan besarnya.
+41. Jika momentum sudut per massa $M=8$ konstan, berapa luas sapuan selama selang waktu $5$?
+42. Jika $r\gt 0$ dan $\det(\mathbf c,\mathbf c'')=0$, jelaskan sebab $M$ konstan.
+43. Jika $M=0$ sepanjang interval, apa yang dapat disimpulkan tentang arah polar?
+44. Buktikan bahwa $\mathbf c''$ sentral untuk gerak $\mathbf c(t)=(R\cos\omega t,R\sin\omega t)$.
+45. Untuk orbit ideal $u''+u=1/p$, periksa $u=1/p+C\cos\theta+D\sin\theta$.
+46. Berikan klasifikasi konik untuk eksentrisitas $0,1/3,1,3/2$.
+47. Untuk $p\gt 0$ dan $e=2$, mengapa sudut dengan $1+2\cos\theta\le0$ tidak termasuk cabang beradius positif?
+48. Jika lintasan berbentuk konik dengan parameter $p$ dan $M\ne0$, tunjukkan nilai parameter gravitasi menurut konvers.
+49. Tunjukkan bahwa luas sapuan satu putaran elips adalah $\pi ab$.
+50. Untuk dua elips di medan pusat yang sama, jika perbandingan semisumbu mayor $9$, hitung perbandingan periode.
+51. Jika perbandingan periode dua planet ideal adalah $8$, tentukan perbandingan semisumbu mayor.
+52. Jika semisumbu mayor sama dan eksentrisitas berbeda, apakah periode ideal sama? Jelaskan.
+53. Tunjukkan dimensi $\mu$ dari $T^2=4\pi^2a^3/\mu$.
+54. Mengapa hukum ketiga Kepler tanpa hukum luas dan asumsi elips tidak membuktikan percepatan kuadrat terbalik?
+55. Mengapa tidak sah membagi persamaan orbit dengan $M$ ketika gerak radial?
+56. Berikan contoh lintasan berorientasi ulang yang menyapu luas geometris sama tetapi mempunyai luas bertanda berlawanan.
+57. Tunjukkan bahwa untuk elips $b^2/a=p$ menggunakan $e^2=1-b^2/a^2$.
+58. Jika dua orbit elips memiliki $a^3/T^2$ sama dan memenuhi hukum luas, buktikan bahwa parameter gravitasi konvers keduanya sama.
+
+#### Pembahasan latihan
+
+1. Turunan kedua nol, kelengkungan nol pada setiap titik.
+2. $f'(0)=0,f''=-2$. Kelengkungan bertanda $-2$, besar $2$.
+3. $f'(1)=6,f''=6$. Hasil $6/37^{3/2}$.
+4. $f'(\pm1)=3$, $f''(\pm1)=\pm6$. Kelengkungan bertanda masing-masing $6/10^{3/2}$ dan $-6/10^{3/2}$.
+5. Kelengkungan di nol bernilai nol. Tetapi $f''(x)=12x^2$ positif untuk $x\ne0$, sehingga kurva tidak lurus di lingkungan titik.
+6. Di $\pi/2$, $f'=0$ dan $f''=-1$, hasil $-1$. Di $3\pi/2$ hasil $+1$.
+7. $f'(0)=f''(0)=1$. Hasil $1/(2\sqrt2)$.
+8. Determinan turunan $16$ dan kecepatan $4$, sehingga $\kappa_s=\kappa=1/4$.
+9. Ambil $(4\cos t,-4\sin t)$. Determinan berubah menjadi $-16$; $\kappa_s=-1/4$, besar tetap $1/4$.
+10. Determinan $2$, kecepatan $\sqrt5$, hasil $2/5^{3/2}$.
+11. Turunan $(6t,1)$ dan $(6,0)$; di nol determinan $-6$, kecepatan $1$. Hasil $-6$.
+12. Turunan pertama $(-2\sin t,2\cos t,3)$, kedua $(-2\cos t,-2\sin t,0)$. Besar hasil kali silang $2\sqrt{13}$, kecepatan $\sqrt{13}$. Kelengkungan $2/13$.
+13. Kecepatan nol di nol; parameter tidak reguler dan rumus mempunyai penyebut nol. Perlu analisis tersendiri.
+14. $y=x^4$ mempunyai $\kappa_s(0)=0$ tetapi $\kappa_s(x)\gt 0$ untuk $x\ne0$.
+15. $\kappa_s=2$ di nol, radius $1/2$ dan pusat $(0,1/2)$.
+16. $\kappa_s=-4$, radius $1/4$, pusat $(0,-1/4)$.
+17. Pada $(1,1)$, $f'=2,f''=2$. Pusat $(1-2(5)/2,1+5/2)=(-4,7/2)$.
+18. Pada $(1,0)$, $f'=1,f''=-1$. Pusat $(1+2,-2)=(3,-2)$.
+19. Radius $b^2/a=2/3$.
+20. Radius $a^2/b=18$.
+21. Titik elips $(6,0)$ dan normal masuk; pusat $(6-2/3,0)=(16/3,0)$.
+22. Kelengkungan nol. Setiap lingkaran beradius berhingga mempunyai kelengkungan positif besar, sehingga tidak dapat menyamai turunan kedua terhadap panjang busur.
+23. Karena $\|\mathbf c'\|^2=1$, diferensiasi terhadap panjang busur memberi $2\mathbf c'\cdot\mathbf c''=0$.
+24. $\kappa(0)=1/3$.
+25. Titik rendah $(0,3)$, pusatnya $(0,6)$.
+26. Panjang $2\sinh(\ln2)=2(2-1/2)/2=3/2$.
+27. Panjang $4\ln(\cosh(\ln4)/\cosh(\ln2))=4\ln(17/10)$.
+28. $\sinh(\ln2)=3/4$, maka $\kappa=1/[2(3/4)]=2/3$.
+29. $\mathbf T=(\tanh t,-\operatorname{sech}t)$ adalah vektor satuan. Titik $\mathbf c(t)+a\mathbf T$ memiliki koordinat vertikal $a\operatorname{sech}t-a\operatorname{sech}t=0$. Jarak dari $\mathbf c(t)$ ke titik tersebut adalah $a$.
+30. $8a=24$.
+31. $3\pi a^2=12\pi$.
+32. $\kappa_s=-1/(4a)=-1/8$.
+33. Kecepatan $2a\sin(t/2)$ nol di ujung, sehingga penyebut formula kelengkungan nol. Nilai pada bagian reguler divergen saat mendekati ujung.
+34. $6a=30$.
+35. $3\pi a^2/8=3\pi/2$.
+36. $\lvert\sin(\pi/4)\cos(\pi/4)\rvert=1/2$, sehingga besar kelengkungan $1/6$.
+37. $3a/2=9$.
+38. Determinan adalah $\cos^2\theta+\sin^2\theta=1$.
+39. $M=r^2\theta'=9(2)=18$. Laju luas $9$.
+40. $M=-18$, laju luas bertanda $-9$ dan besarnya $9$.
+41. $(M/2)(5)=20$ satuan luas.
+42. Turunan $\det(\mathbf c,\mathbf c')$ adalah $\det(\mathbf c',\mathbf c')+\det(\mathbf c,\mathbf c'')=0$, sehingga konstanta.
+43. $\theta'=M/r^2=0$ karena $r\gt 0$. Sudut tetap.
+44. Percepatan $(-R\omega^2\cos\omega t,-R\omega^2\sin\omega t)=-\omega^2\mathbf c(t)$, sejajar garis posisi.
+45. Dua turunan dari suku sinus dan kosinus adalah negatif suku asal; konstanta tetap memberikan $1/p$ pada jumlah.
+46. Lingkaran, elips, parabola, hiperbola.
+47. Radius adalah panjang positif. Jika penyebut nol, bentuknya tidak terdefinisi pada radius hingga; jika negatif, hasilnya tidak memenuhi model $r\gt 0$. Gunakan interval penyebut positif.
+48. Dari konik $u''+u=1/p$ dan percepatan sentral, $\mathbf c''=-M^2/(pr^2)\mathbf e_r$, sehingga $\mu=M^2/p$.
+49. Satu putaran dengan sudut monoton tanpa pengulangan interior menyapu seluruh elips. Luas elips diperoleh dengan penskalaan lingkaran satuan oleh $a,b$, yaitu $\pi ab$.
+50. $T_2/T_1=9^{3/2}=27$.
+51. $a_2/a_1=8^{2/3}=4$.
+52. Sama karena $T^2$ hanya bergantung pada $a^3$ dan parameter pusat $\mu$.
+53. $[a^3/T^2]=\mathrm{L^3/T^2}$, sehingga dimensi $\mu$ panjang kubik per waktu kuadrat.
+54. Hukum ketiga hanya membatasi rasio dua besaran global. Bentuk elips fokus dan hukum luas diperlukan untuk memperoleh percepatan radial dari persamaan konik dan menentukan parameter.
+55. Gerak radial memiliki $M=r^2\theta'=0$, $\theta'=0$. Sudut bukan variabel yang dapat dibalik; pembagian dengan $M$ tidak terdefinisi.
+56. Lingkaran $(\cos t,\sin t)$ dan $(\cos t,-\sin t)$ masing-masing pada $[0,2\pi]$ menyapu cakram yang sama. Luas bertanda pertama $\pi$, kedua $-\pi$.
+57. $p=a(1-e^2)=a(b^2/a^2)=b^2/a$.
+58. Konvers memberi $\mu_i=M_i^2/p_i$. Hukum luas dan geometri elips memberi $\mu_i=4\pi^2a_i^3/T_i^2$. Bila rasionya sama, $\mu_1=\mu_2$.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Jelaskan hipotesis regularitas, orientasi, atau perbedaan variabel sudut dan waktu pada langkah yang memerlukannya.
+
+1. Untuk $y=2x^3$, hitung kelengkungan bertanda di $x=1$ dan tentukan pusat kelengkungan.
+2. Hitung kelengkungan bidang $\mathbf c(t)=(2\cos t,5\sin t)$ serta radius kelengkungan di $t=\pi/2$.
+3. Untuk $\mathbf c(t)=(t^2,2t)$, jelaskan mengapa titik $t=0$ mempunyai tangen vertikal tetapi reguler. Hitung kelengkungan.
+4. Hitung pusat dan radius oskulasi catenary $y=4\cosh(x/4)$ di titik rendah, serta panjang dari $x=0$ hingga $x=4\ln3$.
+5. Hitung panjang dan luas satu lengkungan cycloid radius $a=4$; tentukan radius kelengkungan di bagian tertinggi.
+6. Hitung panjang, luas dan kelengkungan bertanda astroid $a=3$ pada bagian reguler kuadran pertama di $t=\pi/4$.
+7. Buktikan hukum luas Kepler jika dan hanya jika percepatan sentral untuk kurva $C^2$ dengan $r\gt 0$.
+8. Dengan $u=1/r$ dan $M=r^2\theta'\ne0$, turunkan persamaan $u''+u=\mu/M^2$ serta bentuk solusi koniknya.
+9. Buktikan konvers: konik fokus di pusat ditambah hukum luas dan $M\ne0$ mengakibatkan percepatan kuadrat terbalik.
+10. Dari luas elips dan hukum kuadrat terbalik, turunkan hukum ketiga Kepler. Jelaskan keadaan radial yang tidak termasuk.
+
+#### Pembahasan evaluasi
+
+**1.** $f(1)=2$, $f'(1)=6$, $f''(1)=12$. Kelengkungan bertanda $12/37^{3/2}$. Pusat
+
+```math
+C_x=1-\frac{6\cdot37}{12}=-\frac{35}2,\qquad
+C_y=2+\frac{37}{12}=\frac{61}{12}.
+```
+
+Periksa bahwa vektor dari titik kurva menuju pusat sejajar normal kiri $(-6,1)$.
+
+**2.** Determinan turunan $ab=10$ dan kecepatan $\sqrt{4\sin^2t+25\cos^2t}$.
+
+```math
+\kappa(t)=\frac{10}{(4\sin^2t+25\cos^2t)^{3/2}}.
+```
+
+Pada $t=\pi/2$, $\kappa=10/8=5/4$, radius $4/5$. Parameter reguler karena $a,b$ positif.
+
+**3.** $\mathbf c'(0)=(0,2)$, bukan vektor nol dan arah vertikal. Determinan dengan $\mathbf c''(0)=(2,0)$ ialah $-4$. Kelengkungan bertanda $-4/8=-1/2$. Besar $1/2$.
+
+**4.** Di $x=0$ nilai $y=4$, turunan pertama nol dan turunan kedua $1/4$. Radius oskulasi $4$, pusat $(0,8)$. Panjang $4\sinh(\ln3)=4(3-1/3)/2=16/3$.
+
+**5.** Panjang $8a=32$, luas $3\pi a^2=48\pi$. Radius kelengkungan tertinggi $4a=16$. Ujung-ujung cusp tidak reguler.
+
+**6.** Panjang seluruh kurva $6a=18$, luas $3\pi a^2/8=27\pi/8$. Kelengkungan bertanda pada $t=\pi/4$ adalah $-1/(3a/2)=-2/9$.
+
+**7.** Dari definisi luas berorientasi,
+
+```math
+A'=\frac12\det(\mathbf c,\mathbf c'),\quad
+A''=\frac12\det(\mathbf c,\mathbf c'').
+```
+
+Laju luas tetap tepat saat $A''=0$. Karena $\mathbf c\ne0$, determinan nol tepat ketika $\mathbf c''$ adalah kelipatan $\mathbf c$. Ini definisi percepatan sentral dalam bidang. Tidak diperlukan gaya menarik secara khusus.
+
+**8.** Karena $M$ konstan, $\theta'=Mu^2$. Dari aturan rantai $dr/dt=-M u'$ dan $r''=-M^2u^2u''$. Selanjutnya $r\theta'^2=M^2u^3$. Komponen tangensial nol, sehingga
+
+```math
+-M^2u^2(u''+u)=-\mu u^2.
+```
+
+Bagi dengan $-M^2u^2$ yang bukan nol. Solusi $u=\mu/M^2+C\cos\theta+D\sin\theta$ memberi $r=p/[1+e\cos(\theta-\theta_0)]$, $p=M^2/\mu$, dengan radius positif.
+
+**9.** Untuk bentuk konik tersebut, $u=(1+e\cos(\theta-\theta_0))/p$, sehingga $u''+u=1/p$. Hukum luas menjaga $M$ konstan dan nonnol. Perhitungan radial menjadi
+
+```math
+\mathbf c''=-\frac{M^2}{pr^2}\mathbf e_r.
+```
+
+Inilah bentuk kuadrat terbalik dengan $\mu=M^2/p$.
+
+**10.** Dalam satu periode, $|M|T/2=\pi ab$. Kuadratkan, $M^2=4\pi^2a^2b^2/T^2$. Bentuk konik memberi $M^2=\mu p=\mu b^2/a$. Bandingkan dan peroleh $T^2=4\pi^2a^3/\mu$ karena $a,b\gt 0$. Pada gerak radial, $M=0$ dan sudut tetap; tidak ada sapuan satu elips nondegenerat. Karena itu derivasi periode ini tidak berlaku.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Bila soal 1–3 belum benar, ulangi syarat regularitas dan perbedaan kelengkungan bertanda serta besarnya. Bila soal 7–10 belum benar, periksa kembali definisi luas berorientasi dan perbedaan turunan terhadap sudut dengan turunan terhadap waktu.
+
+#### Referensi dan audit cakupan
+
+R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy* (1998), Bab XXII–XXIII hlm. 249–275 untuk arah tangen, kelengkungan, pusat kelengkungan, parameter kurva, panjang busur, catenary, tractrix, cycloid dan kurva khusus. R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 20 Agustus 2023, §7.3 hlm. 268–276, untuk kurva reguler, kecepatan, panjang busur, tangen satuan dan kelengkungan; sumber resmi: https://homepages.uc.edu/~kormanp/Text1.pdf. R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 17 hlm. 330–338 untuk hukum luas, orbit konik, hukum ketiga dan konvers, serta Bab 19 hlm. 388–398 untuk aplikasi integral kurva.
+
+Bukti konik menggunakan persamaan dalam $u=1/r$ sebagai derivasi alternatif terhadap integrasi vektor kecepatan dalam variabel sudut pada R4. Kasus $M=0$, tanda luas, dan sudut nonunik dipisahkan secara eksplisit. Semua contoh dan latihan baru. Geometri diferensial permukaan umum ditangani pada bab selanjutnya.
+
+### CII 8.1 C — Evaluasi panjang kurva, kelengkungan dan orbit
+
+Kurva bukan sekadar gambar grafik fungsi. Parameter dapat menggambarkan lintasan yang melewati titik lebih dari sekali; panjang adalah akumulasi speed, sedangkan kelengkungan mengukur perubahan arah tangent terhadap panjang lintasan. Dalam orbit, luas sapuan dan momentum sudut menautkan kalkulus dengan geometri.
+
+#### 1. Petunjuk
+
+Empat kelompok utama, enam soal masing-masing. Nyatakan domain parameter dan apakah kurva regular. Pada kurva polar, perhatikan arah dan interval. Pada orbit, gunakan model ideal central force dengan posisi tidak di pusat, bukan klaim tentang seluruh gerak planet nyata.
+
+#### 2. Soal utama
+
+##### A — Parameter dan panjang
+
+**A1.** Untuk $c(t)=(3\cos t,3\sin t)$, $0\le t\le\pi$, hitung velocity, speed dan length.
+
+**A2.** Untuk $c(t)=(t^2,t^3)$, identifikasi parameter yang membuat kurva tidak regular. Hitung panjang pada $0\le t\le1$.
+
+**A3.** Hitung panjang grafik $y=\frac23x^{3/2}$ pada $0\le x\le3$.
+
+**A4.** Jika $c(t)$ regular pada $[a,b]$, dan $\phi$ adalah reparameterisasi $C^1$ menaik dengan $\phi(\alpha)=a,\phi(\beta)=b$, buktikan panjang invariant.
+
+**A5.** Kurva sama dengan $c(t)=(2\cos t,2\sin t)$, pertama pada $[0,2\pi]$ dan kedua pada $[0,4\pi]$. Apakah panjang parametrik kedua sama dengan panjang gambar geometris yang pertama?
+
+**A6.** Untuk $c(t)=(t,\ln\cosh t)$, temukan ekspresi integral panjang pada $[0,1]$. Tidak wajib mengevaluasi elementer.
+
+##### B — Polar, arclength dan unit speed
+
+**B1.** Buktikan formula speed polar $ds/d\theta=\sqrt{r^2+(r')^2}$ pada kurva regular yang diparametrisasi oleh $\theta$.
+
+**B2.** Hitung panjang spiral $r=e^\theta$ pada $0\le\theta\le1$.
+
+**B3.** Hitung panjang cardioid $r=1+\cos\theta$ pada satu putaran $0\le\theta\le2\pi$.
+
+**B4.** Untuk astroid $c(t)=(a\cos^3t,a\sin^3t)$, $a\gt 0$, hitung panjang seperempat pertama $0\le t\le\pi/2$.
+
+**B5.** Buat parameter unit-speed untuk garis $c(t)=(1,2)+t(3,4)$ dengan $t\in[0,2]$.
+
+**B6.** Buktikan bahwa jika $T(s)$ unit tangent yang terdiferensialkan terhadap panjang busur, maka $T'(s)$ tegak lurus terhadap $T(s)$.
+
+##### C — Kelengkungan
+
+**C1.** Hitung kelengkungan lingkaran radius $R\gt 0$ dengan parameter sudut.
+
+**C2.** Hitung signed curvature grafik $y=x^2$ dengan orientasi arah $x$ meningkat. Berapa curvature magnitude pada $x=0$?
+
+**C3.** Untuk parabola $y=x^2$, tentukan pusat lingkaran oskulasi di $x=0$.
+
+**C4.** Pada kurva $c(t)=(t,t^3)$, hitung curvature di $t=0$. Apakah kurva merupakan garis lurus?
+
+**C5.** Untuk ellipse $c(t)=(a\cos t,b\sin t)$ dengan $a,b\gt 0$, hitung curvature pada $t=0$ dan $t=\pi/2$.
+
+**C6.** Untuk catenary $y=a\cosh(x/a)$, $a\gt 0$, tentukan curvature pada vertex $x=0$.
+
+##### D — Geometri orbit dan central acceleration
+
+**D1.** Definisikan $c(t)=r(t)(\cos\theta(t),\sin\theta(t))$ dengan $r\gt 0$. Turunkan $\det(c,c')=r^2\theta'$.
+
+**D2.** Untuk lintasan $c(t)=(2\cos t,3\sin t)$, buktikan momentum sudut per satuan massa (determinant posisi dan velocity) konstan. Berapa laju area sapuan?
+
+**D3.** Jika $c''(t)$ selalu sejajar $c(t)\ne0$, buktikan $\det(c,c')$ konstan. Apa syarat agar ini dapat ditafsirkan sebagai laju area sapuan positif?
+
+**D4.** Orbit polar $r(\theta)=\ell/(1+e\cos\theta)$ dengan $\ell\gt 0$, $0\le e\lt 1$. Tentukan radius minimum dan maksimum serta angular momentum bila $\theta'=M/r^2$.
+
+**D5.** Untuk orbit lingkaran radius $R$ di bawah percepatan $\|c''\|=\mu/R^2$ menuju pusat, hitung periode $T$ dan hubungan $T^2/R^3$, $\mu\gt 0$.
+
+**D6.** Mengapa proof inverse-square conic memakai $\theta$ sebagai parameter membutuhkan $M\ne0$? Apa yang terjadi pada gerak radial dengan $M=0$?
+
+#### 3. Tantangan opsional
+
+**T1.** Turunkan formula planar curvature $\kappa=|\det(c',c'')|/\|c'\|^3$ dari unit tangent dan speed pada kurva regular.
+
+**T2.** Turunkan pusat lingkaran oskulasi grafik $y=f(x)$ di titik dengan $f''(x)\ne0$:
+
+```math
+C=\left(x-\frac{f'(x)(1+f'(x)^2)}{f''(x)},
+f(x)+\frac{1+f'(x)^2}{f''(x)}\right).
+```
+
+Jelaskan tanda dan arti ketika $f''=0$.
+
+**T3.** Untuk inverse-square acceleration $c''=-\mu e_r/r^2$, $r\gt 0$ dan $M=r^2\theta'\ne0$, turunkan orbit conic $r(1+e\cos(\theta-\theta_0))=M^2/\mu$. Jelaskan asumsi perubahan parameter.
+
+**T4.** Untuk orbit ellipse dengan fokus di pusat force, semisumbu mayor $a$ dan minor $b$, parameter semilatus rectum $\ell=b^2/a$, buktikan $T^2=4\pi^2a^3/\mu$ dari laju area dan $M^2=\mu\ell$.
+
+#### 4. Pembahasan A
+
+**A1.** Velocity $c'=(-3\sin t,3\cos t)$, speed $3$. Panjang $\int_0^\pi3dt=3\pi$.
+
+**A2.** Velocity $(2t,3t^2)$ nol hanya saat $t=0$, sehingga tidak regular di sana. Pada $[0,1]$, speed $t\sqrt{4+9t^2}$. Integral dengan $u=4+9t^2$, $du=18t\,dt$, memberi
+
+```math
+L=\frac{13^{3/2}-8}{27}.
+```
+
+Meskipun endpoint velocity nol, length melalui integral speed tetap terdefinisi.
+
+**A3.** $y'=\sqrt x$, sehingga length
+
+```math
+L=\int_0^3\sqrt{1+x}\,dx
+=\frac23(4^{3/2}-1)=\frac{14}{3}.
+```
+
+**A4.** $\widetilde c(u)=c(\phi(u))$, maka $\widetilde c'(u)=c'(\phi(u))\phi'(u)$. Karena $\phi$ menaik dan $C^1$, $\phi'\ge0$.
+
+```math
+\int_\alpha^\beta\|\widetilde c'(u)\|du
+=\int_\alpha^\beta\|c'(\phi(u))\|\phi'(u)du
+=\int_a^b\|c'(t)\|dt.
+```
+
+Untuk parameter menurun, absolute speed membuat length tetap positif dengan batas dibalik. Jika tidak one-to-one dan lintasan diulang, multiplicity dapat mengubah panjang parametrik.
+
+**A5.** Speed dua. Length pertama $4\pi$, length kedua $8\pi$, meski gambar geometris yang ditelusuri sama. Yang kedua melintasi lingkaran dua kali.
+
+**A6.** Turunan $\ln\cosh t$ adalah $\tanh t$, jadi
+
+```math
+L=\int_0^1\sqrt{1+\tanh^2t}\,dt.
+```
+
+Kurva regular karena komponen pertama velocity satu.
+
+#### 5. Pembahasan B
+
+**B1.** Tulis $c(\theta)=r(\theta)e_r(\theta)$; $e_r=(\cos\theta,\sin\theta)$, $e_\theta=(-\sin\theta,\cos\theta)$. Turunan $c'=r'e_r+re_\theta$. Kedua unit vector ortogonal, sehingga $\|c'\|=\sqrt{(r')^2+r^2}$.
+
+**B2.** $r'=e^\theta$. Speed $\sqrt2e^\theta$. Panjang $\sqrt2(e-1)$.
+
+**B3.** $r'=-\sin\theta$. Kuadrat speed
+
+```math
+(1+\cos\theta)^2+\sin^2\theta=2+2\cos\theta=4\cos^2(\theta/2).
+```
+
+Speed $2|\cos(\theta/2)|$. Pecah di $\theta=\pi$ (cusp). Integral length $2\int_0^{2\pi}|\cos(\theta/2)|d\theta=8$.
+
+**B4.** Pada kuadran pertama, $c'=(-3a\cos^2t\sin t,3a\sin^2t\cos t)$. Speed $3a\sin t\cos t$, nonnegatif pada interval. Length $\frac{3a}{2}[\sin^2t]_0^{\pi/2}=3a/2$. Endpoint cusp memiliki speed nol tetapi length finite. Total empat kuadran $6a$.
+
+**B5.** Speed $\sqrt{3^2+4^2}=5$, sehingga $s=5t$ dengan $s\in[0,10]$. Reparameterisasi
+
+```math
+c(s)=(1,2)+\frac{s}{5}(3,4).
+```
+
+Turunannya $(3/5,4/5)$ bernorma satu.
+
+**B6.** Karena $\langle T,T\rangle=1$, diferensiasi terhadap $s$ memberi $2\langle T',T\rangle=0$. Jadi $T'$ ortogonal terhadap $T$. Besar $T'$ mengukur kelengkungan.
+
+#### 6. Pembahasan C
+
+**C1.** Untuk $c(t)=(R\cos t,R\sin t)$, $\|c'\|=R$, $|\det(c',c'')|=R^2$. Formula curvature memberi $R^2/R^3=1/R$.
+
+**C2.** Pada orientasi $x$ meningkat, signed curvature $\kappa_s=f''/(1+f'^2)^{3/2}=2/(1+4x^2)^{3/2}$. Di nol bernilai dua, jadi magnitude dua.
+
+**C3.** Di $(0,0)$, tangent horizontal, normal utama ke atas dan curvature positif dua. Radius oskulasi $1/2$. Pusat $(0,1/2)$.
+
+**C4.** $c'=(1,3t^2)$ dan $c''=(0,6t)$. Curvature $6|t|/(1+9t^4)^{3/2}$; di nol sama nol. Namun $y=x^3$ bukan garis; curvature nol pada titik tertentu tidak berarti seluruh kurva lurus.
+
+**C5.** $c'=(-a\sin t,b\cos t)$, $c''=(-a\cos t,-b\sin t)$. Determinan $ab$, speed $\sqrt{a^2\sin^2t+b^2\cos^2t}$. Maka $\kappa(0)=a/b^2$, $\kappa(\pi/2)=b/a^2$. Ketika $a=b=R$, kembali $1/R$.
+
+**C6.** $y'=\sinh(x/a)$, $y''=\cosh(x/a)/a$. Di nol $y'=0,y''=1/a$. Curvature $1/a$, radius $a$.
+
+#### 7. Pembahasan D
+
+**D1.** Dengan $e_r,e_\theta$ sebagaimana B1, $c'=r'e_r+r\theta'e_\theta$. Determinan
+
+```math
+\det(c,c')=rr'\det(e_r,e_r)+r^2\theta'\det(e_r,e_\theta)=r^2\theta'.
+```
+
+Karena $\det(e_r,e_\theta)=1$.
+
+**D2.** $c'=(-2\sin t,3\cos t)$. Determinan $6(\cos^2t+\sin^2t)=6$. Area sapuan bertanda berpacu $M/2=3$ per satuan waktu. Untuk lintasan ini arah positif, sehingga area sapuan tanpa hitungan overlap per interval pendek juga tiga per satuan waktu.
+
+**D3.** Aturan turunan determinant memberi
+
+```math
+\frac{d}{dt}\det(c,c')=\det(c',c')+\det(c,c'')=\det(c,c'')=0.
+```
+
+Karena $c''$ sejajar dengan $c$. Jika $M\gt 0$, $r\gt 0$, maka $\theta'\gt 0$: sapuan area bertanda positif. Bila $M\lt 0$, orientasi terbalik, besar laju sapuan $|M|/2$. Untuk membicarakan luas region yang tidak dihitung berulang, batasi interval sudut atau nyatakan multiplicity.
+
+**D4.** Denominator terbesar $1+e$ pada $\theta=0$, terkecil $1-e$ pada $\theta=\pi$. Jadi $r_{\min}=\ell/(1+e)$, $r_{\max}=\ell/(1-e)$. Dari D1, $\det(c,c')=r^2\theta'=M$ tepat konstan.
+
+**D5.** Gerak lingkaran dengan angular speed konstan $\omega$ memiliki percepatan radial magnitude $R\omega^2$. Persamaan $R\omega^2=\mu/R^2$ memberi $\omega^2=\mu/R^3$. Periodenya $T=2\pi/|\omega|$, sehingga
+
+```math
+\frac{T^2}{R^3}=\frac{4\pi^2}{\mu}.
+```
+
+**D6.** Karena $\theta'=M/r^2$, jika $M=0$ maka $\theta'=0$ pada bagian lintasan dengan $r\gt 0$. Sudut konstan dan posisi bergerak radial pada satu garis/arah. Perubahan parameter dari $t$ ke $\theta$ tidak invertible dan pembagian oleh $M$ tidak sah. Proof conic nondegenerate yang memakai sudut tidak mencakup kasus ini; bukan alasan untuk mengabaikan gerak radial dari dinamika.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Misalkan $v=\|c'\|\gt 0$, $T=c'/v$ dan $ds/dt=v$. Maka
+
+```math
+\frac{dT}{ds}=\frac1v\left(\frac{c''}{v}-\frac{c'v'}{v^2}\right).
+```
+
+Tangent $T$ satuan, sehingga $dT/ds$ ortogonal terhadapnya. Dalam bidang, magnitude vektor yang ortogonal pada $T$ sama dengan $|\det(T,dT/ds)|$. Determinan dengan suku yang searah $c'$ nol, menyisakan
+
+```math
+\kappa=\frac{|\det(c',c'')|}{v^3}.
+```
+
+Syarat regular menjamin pembagian dengan speed sah.
+
+**T2.** Untuk orientasi $x$ meningkat, unit tangent $T=(1,f')/\sqrt{1+f'^2}$. Normal kiri $N=(-f',1)/\sqrt{1+f'^2}$. Signed curvature $\kappa_s=f''/(1+f'^2)^{3/2}$. Pusat oskulasi adalah $c+N/\kappa_s$ untuk $\kappa_s\ne0$, sehingga
+
+```math
+C=(x,f(x))+\frac{1+f'^2}{f''}(-f',1).
+```
+
+Ini formula yang diminta. Tanda $\kappa_s$ memilih sisi pusat, radius geometris $1/|\kappa_s|$. Bila $f''=0$ di titik tersebut, curvature nol; tidak ada pusat oskulasi berhingga dengan radius $1/0$.
+
+**T3.** Karena gaya central, $M=\det(c,c')=r^2\theta'$ konstan. Dengan $M\ne0$, $\theta'$ tidak nol dan dapat dipakai sebagai parameter lokal pada interval tanpa tabrakan pusat. Tulis $D(\theta)=c'(t(\theta))$. Aturan rantai memberi
+
+```math
+D'(\theta)=\frac{c''}{\theta'}=-\frac{\mu}{M}e_r(\theta).
+```
+
+Integralkan terhadap $\theta$:
+
+```math
+D(\theta)=\frac{\mu}{M}e_\theta(\theta)+w,
+```
+
+karena $e_\theta'=-e_r$, dengan $w$ vektor konstan. Maka
+
+```math
+M=\det(re_r,D)
+=r\left(\frac{\mu}{M}+\det(e_r,w)\right).
+```
+
+Besaran $\det(e_r,w)$ adalah kombinasi sinus dan cosine, dapat ditulis $(\mu/M)e\cos(\theta-\theta_0)$ dengan $e\ge0$ melalui fase tetap. Setelah dikalikan $M/\mu$,
+
+```math
+r(1+e\cos(\theta-\theta_0))=M^2/\mu.
+```
+
+Ini polar form conic pada bagian domain yang radiusnya positif. Jika $M=0$ atau terjadi $r=0$, pembuktian tersebut tidak sah. Kasus orbit tertutup $e\lt 1$ berbeda dari parabolic/hyperbolic branch; tidak semua inverse-square orbit adalah elips.
+
+**T4.** Area ellipse $\pi ab$. Karena laju sapuan $|M|/2$, dalam satu periode nonoverlap,
+
+```math
+\pi ab=\frac{|M|T}{2}
+\quad\Longrightarrow\quad
+T=\frac{2\pi ab}{|M|}.
+```
+
+Dari hubungan inverse-square conic $M^2=\mu\ell=\mu b^2/a$, kuadrat periode
+
+```math
+T^2=\frac{4\pi^2a^2b^2}{\mu b^2/a}
+=\frac{4\pi^2a^3}{\mu}.
+```
+
+Ini Kepler third law pada model dua-benda ideal dengan pusat tetap dan konstanta $\mu$ yang diberikan. Tidak memasukkan perturbasi, hambatan, atau fenomena lain.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target minimal 77/96 dan 17/24 per kelompok. Jika tidak mencatat regularity dan orientation, ulangi definisi parameter sebelum menghitung curvature. Jika gagal orbit, kembali ke determinant dan polar area sebelum mengubah parameter.
+
+Kredit R6 Zegarelli Ch9 hlm.215–217, R4 Spivak Ch12 Appendix hlm.244–252, Ch17 hlm.330–338 dan Ch19 hlm.388–398, R3 Thompson–Gardner XXII–XXIII hlm.249–275, R5b Korman §7.3 hlm.268–276. Semua soal dan solusi orisinal. Geometri differential surfaces dan principal normal curvature secara penuh tetap pada bab lanjut.
+
+### 9.1 A. Barisan, subbarisan, dan kelengkapan bilangan real
+
+Kita akan mempelajari suatu proses yang dapat diteruskan tanpa batas. Bukan berarti ada suku bernomor tak hingga; setiap suku selalu mempunyai indeks bilangan asli. Pertanyaannya ialah apakah suku-suku pada indeks yang makin besar akhirnya semakin dekat dengan suatu bilangan tertentu.
+
+Gagasan ini menjadi landasan deret tak hingga, metode pendekatan, dan analisis matematis. Dalam bagian ini kita hanya mempelajari barisan terlebih dahulu, bukan menjumlahkan suku-sukunya.
+
+**Prasyarat:** bilangan real, pertidaksamaan, nilai absolut, sifat supremum dan infimum dari Precalculus, limit fungsi dengan $\varepsilon$–$\delta$, dan kontinuitas.
+
+**Rujukan:** R6, Mark Zegarelli, *Calculus II For Dummies*, Bab 11 hlm. 243–260 (barisan hlm. 244–246 dan jembatan deret pada hlm. 247–260). R4, Michael Spivak, *Calculus*, Bab 22 hlm. 452–470, terutama definisi dan teorema hlm. 452–460, soal 1–4,11,19,28,30–31. Semua contoh dan latihan di bawah disusun sendiri. Keluarga limit khusus, iterasi, limsup/liminf, dan deret akan dibahas lebih lanjut; materi sumber tersebut tidak disamakan dengan penguasaan bagian ini.
+
+#### CII09.01 — Apa yang dimaksud dengan limit barisan?
+
+##### Barisan sebagai fungsi
+
+*Sequence* berkaitan dengan Latin *sequi*, mengikuti. Barisan adalah urutan nilai dengan aturan penempatan indeks. Definisi matematis:
+
+```math
+a:\mathbb N\longrightarrow\mathbb R,\qquad
+n\longmapsto a_n.
+```
+
+Di sini $\mathbb N=\{1,2,3,\ldots\}$; kita dapat memilih indeks mulai nol jika dinyatakan. Simbol $(a_n)$ merujuk pada seluruh barisan, sedangkan $a_n$ adalah suku berindeks $n$.
+
+Barisan bukan sekadar himpunan. Barisan $1,2,1,2,\ldots$ menyimpan urutan dan pengulangan. Himpunan nilai $\{1,2\}$ tidak menyimpan informasi tersebut.
+
+Barisan dapat didefinisikan langsung, misalnya $a_n=2+(-1)^n/n$, atau secara rekursif dengan suku awal dan aturan $a_{n+1}=F(a_n)$. Memberi beberapa suku awal saja tidak menentukan seluruh barisan secara unik; diperlukan aturan tambahan.
+
+##### Definisi epsilon–N
+
+Huruf Yunani $\varepsilon$ (epsilon) dipakai untuk menyatakan toleransi positif. $N$ adalah indeks ambang. Kita menulis $a_n\to L$ jika
+
+```math
+\forall\varepsilon\gt 0\ \exists N\in\mathbb N\
+\forall n\ge N:\quad |a_n-L|\lt \varepsilon.
+```
+
+Terjemahkan urutan kuantor satu per satu:
+
+1. Orang lain memilih toleransi positif sekecil apa pun.
+2. Kita harus dapat memilih satu indeks $N$, boleh bergantung pada toleransi.
+3. Semua suku mulai indeks tersebut harus berada dalam jarak kurang dari toleransi terhadap $L$.
+4. Tidak cukup menemukan satu suku yang dekat, atau sangat banyak suku yang dekat.
+
+Inilah epistemologi definisi: kata "mendekat" menjadi klaim yang dapat diuji dengan pertidaksamaan, bukan sekadar gambar yang tampak menuju suatu nilai.
+
+Dengan notasi $\lim_{n\to\infty}a_n=L$, simbol $\infty$ tidak menjadi indeks baru. Ia menyatakan proses yang melewati setiap ambang berhingga.
+
+##### Pembuktian pertama
+
+Buktikan $a_n=3+2/n$ menuju 3.
+
+```math
+|a_n-3|=\frac2n.
+```
+
+Untuk $\varepsilon\gt 0$, cukup memilih $N\gt 2/\varepsilon$, misalnya $N=\lfloor2/\varepsilon\rfloor+1$. Bagi $n\ge N$, berlaku $2/n\le2/N\lt \varepsilon$.
+
+Penting bahwa $N$ tidak harus satu pilihan optimal. Ambang yang lebih besar tetap sah.
+
+Contoh lain:
+
+```math
+b_n=\frac{5n+1}{2n+3}
+\quad\Longrightarrow\quad
+\left|b_n-\frac52\right|=\frac{13}{4n+6}\le\frac{13}{4n}.
+```
+
+Pilih $N\gt 13/(4\varepsilon)$. Dengan demikian limitnya $5/2$.
+
+##### Negasi definisi
+
+Barisan gagal menuju nilai yang diusulkan $L$ apabila
+
+```math
+\exists\varepsilon_0\gt 0\ \forall N\in\mathbb N\
+\exists n\ge N:\quad |a_n-L|\ge\varepsilon_0.
+```
+
+Perhatikan perubahan kuantor. Untuk membuktikan tidak ada limit real sama sekali, negasi ini harus berlaku bagi setiap calon $L$ atau gunakan kriteria lain seperti dua subbarisan dengan limit berbeda.
+
+Misalnya $(-1)^n$ tidak memiliki limit: setidaknya salah satu dari jarak $|1-L|,|-1-L|$ paling sedikit 1, dan nilai yang bersangkutan muncul tak berhingga kali.
+
+##### Limit unik
+
+Andaikan $a_n$ menuju $L$ dan $M$, dengan $L\ne M$. Pilih $\varepsilon=|L-M|/3$. Untuk $n$ cukup besar, berlaku kedua pertidaksamaan
+
+```math
+|a_n-L|\lt \varepsilon,\qquad |a_n-M|\lt \varepsilon.
+```
+
+Tetapi ketaksamaan segitiga memberi
+
+```math
+|L-M|\le|L-a_n|+|a_n-M|\lt 2|L-M|/3,
+```
+
+kontradiksi. Jadi limit real berhingga, jika ada, unik.
+
+##### Boundedness: konvergen pasti terbatas
+
+*Bounded* berarti dibatasi. Barisan terbatas jika ada $K$ sehingga $|a_n|\le K$ untuk semua $n$. Barisan terbatas di atas atau di bawah adalah dua kondisi satu sisi yang berbeda.
+
+Jika $a_n\to L$, ambil toleransi satu. Mulai suatu $N$, $|a_n|\le|L|+1$. Suku-suku sebelumnya berjumlah berhingga; ambil maksimum nilai absolutnya bersama $|L|+1$. Maka semua suku terbatas.
+
+Kebalikannya salah: $(-1)^n$ terbatas tetapi tidak konvergen.
+
+Mengubah, menghapus atau menambahkan suku dalam jumlah berhingga hanya pada bagian awal tidak mengubah konvergensi dan limit. Definisi mengendalikan ekor, sehingga ambang boleh dinaikkan melewati bagian yang berubah.
+
+Jika $a_n\to0$ dan setidaknya satu suku $a_k\gt 0$, ada maksimum nyata dari himpunan seluruh nilai $a_n$. Pilih $N$ setelah $k$ sehingga $|a_n|\lt a_k/2$ bagi $n\ge N$. Maksimum dari sejumlah suku pertama sampai $N-1$ tidak dapat dilebihi oleh ekor. Ini contoh penerapan batas ekor dari R4 soal 11.
+
+#### CII09.01 (lanjutan) — Hukum limit dan hubungan barisan–fungsi
+
+##### Penjumlahan, perkalian, pembagian
+
+Andaikan $a_n\to A$ dan $b_n\to B$.
+
+Untuk jumlah, gunakan
+
+```math
+|(a_n+b_n)-(A+B)|\le |a_n-A|+|b_n-B|.
+```
+
+Pilih ambang yang membuat masing-masing jarak kurang dari $\varepsilon/2$.
+
+Untuk perkalian, kita memerlukan boundedness, bukan mengalikan dua limit seperti simbol bebas.
+
+```math
+|a_nb_n-AB|
+=|a_n(b_n-B)+B(a_n-A)|
+\le K|b_n-B|+|B||a_n-A|,
+```
+
+dengan $K$ batas untuk $|a_n|$. Pilih, misalnya, kedua jarak kurang dari $\varepsilon/[2(K+|B|+1)]$. Batas ruas kanan lebih kecil dari $\varepsilon$.
+
+Untuk rasio, perlukan $B\ne0$. Karena $b_n\to B$, ekor $|b_n-B|\lt |B|/2$, sehingga $|b_n|\gt |B|/2$ dan penyebut tidak nol untuk indeks cukup besar.
+
+```math
+\left|\frac1{b_n}-\frac1B\right|
+=\frac{|b_n-B|}{|b_n||B|}
+\le\frac{2|b_n-B|}{|B|^2}.
+```
+
+Maka $1/b_n\to1/B$, dan hukum perkalian memberi $a_n/b_n\to A/B$. Jika penyebut nol pada beberapa indeks awal, definisikan rasio hanya pada ekor yang sah atau tentukan nilai awal terpisah. Jangan menganggap suatu ekspresi yang belum terdefinisi otomatis barisan lengkap.
+
+Dari hukum jumlah dan perkalian, perkalian konstanta, selisih, dan polinom juga mengikuti.
+
+Jika kedua limit penyebut dan pembilang nol, formula rasio tidak memberi keputusan. Contoh $(1/n)/(1/n)=1$, tetapi $(1/n^2)/(1/n)=1/n\to0$. Bentuk $0/0$ adalah ketidakpastian, bukan hasil nol.
+
+##### Urutan dan squeeze
+
+Jika $a_n\le b_n$ untuk semua $n$ cukup besar dan kedua barisan konvergen, maka $A\le B$. Andaikan $A\gt B$. Dengan toleransi $(A-B)/3$, ekor $a_n$ berada di atas ekor $b_n$, kontradiksi.
+
+Jika $u_n\le a_n\le v_n$ pada ekor, dan $u_n,v_n$ keduanya menuju $L$, maka $a_n\to L$. Ini teorema apit, karena kedua pembanding berada di dalam interval $(L-\varepsilon,L+\varepsilon)$ pada ekor.
+
+Contohnya $a_n=\sin(n^2)/\sqrt n$. Karena $|\sin(n^2)|\le1$,
+
+```math
+-\frac1{\sqrt n}\le a_n\le\frac1{\sqrt n},
+```
+
+kedua pembanding menuju nol. Maka $a_n\to0$ walaupun pembilang berosilasi.
+
+##### Kontinuitas sebagai pemindah limit
+
+Jika $a_n\to A$, semua $a_n$ pada domain $f$, dan $f$ kontinu di $A$, maka $f(a_n)\to f(A)$. Definisi kontinuitas memberi $\delta$ untuk setiap $\varepsilon$; definisi limit barisan memastikan ekor memenuhi $|a_n-A|\lt \delta$.
+
+Contoh:
+
+```math
+\lim_{n\to\infty}\cos\frac{2n-1}{3n+2}=\cos\frac23.
+```
+
+Rasio di dalam kosinus menuju $2/3$, kosinus kontinu. Demikian pula akar positif kontinu pada domainnya. Tidak perlu membuktikan ulang setiap limit fungsi dengan epsilon–N.
+
+Namun jika $f$ tidak kontinu di $A$, klaim tersebut belum tentu benar. Contoh $f(0)=1$ dan $f(x)=0$ untuk $x\ne0$, dengan $a_n=1/n\to0$. Nilai $f(a_n)$ semuanya nol, bukan $f(0)=1$.
+
+##### Kriteria barisan untuk limit fungsi
+
+Di Kalkulus I kita membuktikan definisi $\varepsilon$–$\delta$. Kini kita memperoleh karakterisasi setara. Misalkan $c$ titik akumulasi domain $D$ fungsi $f$, yaitu terdapat titik domain berbeda dari $c$ yang mendekati $c$. Maka
+
+```math
+\lim_{x\to c,\ x\in D}f(x)=L
+```
+
+jika dan hanya jika untuk **setiap** barisan $(x_n)$ dengan $x_n\in D\setminus\{c\}$ dan $x_n\to c$, berlaku $f(x_n)\to L$.
+
+Bukti arah maju: dari definisi limit fungsi, pilih $\delta$ untuk $\varepsilon$. Ekor barisan memenuhi $0\lt |x_n-c|\lt \delta$, sehingga nilai fungsi memenuhi toleransi.
+
+Bukti arah balik: andaikan limit fungsi bukan $L$. Negasi memberi $\varepsilon_0\gt 0$ sehingga untuk setiap $\delta\gt 0$ ada titik domain $x$ dengan $0\lt |x-c|\lt \delta$ namun $|f(x)-L|\ge\varepsilon_0$. Pilih $\delta=1/n$ dan satu titik demikian untuk tiap $n$. Barisan yang terbentuk menuju $c$, tetapi $f(x_n)$ tidak menuju $L$. Kontradiksi.
+
+Dua lintasan dengan hasil berbeda cukup untuk membantah limit fungsi. Sebagai contoh, untuk $f(x)=\sin(1/x)$ di $x\ne0$, ambil
+
+```math
+x_n=\frac1{\pi/2+2\pi n},\qquad
+y_n=\frac1{3\pi/2+2\pi n}.
+```
+
+Kedua barisan menuju nol, tetapi nilai fungsi masing-masing tetap 1 dan $-1$. Jadi limit tidak ada.
+
+Sebaliknya, memeriksa satu atau beberapa barisan saja tidak membuktikan keberadaan limit. Kuantor "setiap" adalah syarat penting. Misalnya $f(x)=1$ jika $x$ rasional dan nol jika irasional, nilai pada barisan rasional saja tidak menggambarkan perilaku seluruh domain.
+
+Versi limit $x\to+\infty$ memakai barisan $x_n\to+\infty$: bukti negasi memilih $x_n\gt n$ bila limit fungsi gagal. Versi satu sisi membatasi barisan ke sisi yang sesuai.
+
+##### Catatan tentang divergensi
+
+Kita membedakan tiga kasus:
+
+- Limit real berhingga ada: konvergen.
+- $a_n\to+\infty$ berarti untuk setiap $M\in\mathbb R$ semua suku ekor lebih dari $M$; ini divergensi ke positif tak hingga, bukan konvergensi real.
+- $a_n\to-\infty$ berarti pada ekor semua suku lebih kecil dari setiap batas real yang dipilih; osilasi tanpa limit tunggal adalah jenis divergensi lainnya.
+
+Barisan $(-1)^n n$ tidak menuju salah satu tak hingga tersebut: ia tidak terbatas dua sisi, tetapi terus berganti tanda.
+
+#### CII09.02 — Barisan monoton, subbarisan dan teorema puncak
+
+##### Monoton dan kelengkapan real
+
+*Monoton* berasal dari akar Yunani yang berkaitan dengan satu nada. Di matematika, barisan monoton bergerak satu arah dalam urutan, termasuk kemungkinan mendatar.
+
+Tak menurun berarti $a_n\le a_{n+1}$; tak meningkat berarti $a_n\ge a_{n+1}$. Naik atau turun ketat memakai pertidaksamaan ketat.
+
+Teorema konvergensi monoton: barisan tak menurun yang terbatas di atas konvergen. Buktinya menggunakan supremum, sifat kelengkapan bilangan real yang telah dipelajari.
+
+Misalkan $S=\{a_n:n\in\mathbb N\}$ tak kosong dan terbatas atas, maka $L=\sup S$ ada sebagai bilangan real. Untuk $\varepsilon\gt 0$, $L-\varepsilon$ bukan batas atas, sehingga terdapat $N$ dengan $a_N\gt L-\varepsilon$. Karena barisan tak menurun, bagi semua $n\ge N$,
+
+```math
+L-\varepsilon\lt a_N\le a_n\le L.
+```
+
+Jadi $a_n\to L$. Untuk barisan tak meningkat dan terbatas bawah, gunakan infimum dengan bukti searah, atau terapkan hasil tadi kepada $-a_n$.
+
+Perhatikan arah keterbatasan yang diperlukan. Barisan $n$ tak menurun dan terbatas bawah, tetapi tidak konvergen. Jika barisan tak menurun tidak terbatas atas, definisi langsung memberi $a_n\to+\infty$.
+
+##### Contoh tanpa rumus limit di awal
+
+Ambil $a_1=1$ dan $a_{n+1}=\sqrt{3+a_n}$. Buktikan konvergensi sebelum menyelesaikan persamaan limit.
+
+Dari $1\le2\lt 3$, semua suku dapat dibatasi oleh 3: jika $a_n\le3$, maka $a_{n+1}\le\sqrt6\lt 3$. Suku kedua $a_2=2\ge a_1$. Karena fungsi $F(t)=\sqrt{3+t}$ meningkat pada domain relevan, induksi menunjukkan $a_{n+1}\ge a_n$.
+
+Maka teorema monoton memberi limit $L$. Kontinuitas akar menghasilkan
+
+```math
+L=\sqrt{3+L}
+\quad\Longrightarrow\quad
+L^2-L-3=0.
+```
+
+Karena $L\ge1$, pilih akar positif $L=(1+\sqrt{13})/2$. Menyelesaikan persamaan titik tetap tanpa pembuktian konvergensi tidak akan cukup. Misalnya iterasi $a_{n+1}=1-a_n$ mempunyai titik tetap $1/2$, tetapi dari $a_1=0$ barisan berosilasi.
+
+##### Definisi subbarisan
+
+Subbarisan diperoleh dengan memilih indeks secara meningkat ketat:
+
+```math
+n_1\lt n_2\lt \cdots,\qquad b_k=a_{n_k}.
+```
+
+Kita tidak mengurutkan ulang indeks. Sebagai contoh, indeks genap $n_k=2k$ membentuk subbarisan. Karena $n_k\ge k$, indeks subbarisan akhirnya melewati setiap ambang.
+
+Jika $a_n\to L$, setiap subbarisan menuju $L$: untuk toleransi apa pun dan ambang $N$ bagi barisan asal, ambil $k\ge N$ sehingga $n_k\ge N$.
+
+Akibat: jika dua subbarisan mempunyai limit real berbeda, barisan asal tidak konvergen. Satu subbarisan konvergen belum cukup. Pada $(-1)^n$, subbarisan indeks genap menuju 1 dan indeks ganjil menuju $-1$.
+
+Ada pula barisan dengan himpunan limit subbarisan yang lebih kaya. Pertimbangkan blok
+
+```math
+\frac12;\quad \frac13,\frac23;\quad
+\frac14,\frac24,\frac34;\quad \ldots
+```
+
+Semua nilai berada di $(0,1)$. Bagi setiap $c\in[0,1]$, dalam blok penyebut $m$ kita dapat memilih pembilang yang membuat jarak ke $c$ paling banyak $1/m$, termasuk pembilang 1 bagi $c=0$ dan $m-1$ bagi $c=1$. Memilih satu suku dari tiap blok menghasilkan subbarisan menuju $c$. Tidak ada limit subbarisan di luar $[0,1]$ karena seluruh suku berada di dalamnya dan urutan limit mempertahankan batas.
+
+##### Teorema subbarisan monoton: metode puncak
+
+Setiap barisan real, terbatas ataupun tidak, memiliki subbarisan monoton. Berikut bukti yang menghindari anggapan bahwa seluruh barisan harus akhirnya monoton.
+
+Sebut indeks $n$ sebagai puncak apabila $a_m\lt a_n$ untuk setiap $m\gt n$. Ada dua kemungkinan.
+
+**Kasus 1: puncak tak berhingga banyak.** Daftarkan indeks puncak secara meningkat ketat $n_1\lt n_2\lt \cdots$. Karena masing-masing lebih besar dari semua suku sesudahnya, $a_{n_k}\gt a_{n_{k+1}}$. Subbarisan turun ketat.
+
+**Kasus 2: puncak berhingga banyak.** Pilih $n_1$ setelah puncak terakhir (atau 1 jika tidak ada puncak). Karena $n_1$ bukan puncak, terdapat $n_2\gt n_1$ dengan $a_{n_2}\ge a_{n_1}$. Pilih indeks demikian. Indeks $n_2$ juga bukan puncak, sehingga proses dapat diteruskan. Hasilnya subbarisan tak menurun.
+
+Tanda ketat dalam definisi puncak dipilih agar keduanya saling melengkapi; nilai berulang tidak menimbulkan masalah.
+
+Dari teorema ini, jika barisan asal terbatas, subbarisan monoton juga terbatas, sehingga memiliki limit menurut teorema konvergensi monoton. Ini adalah salah satu bentuk teorema Bolzano–Weierstrass. Berikutnya kita buktikan lagi melalui cara lain untuk memperjelas peran kelengkapan.
+
+#### CII09.03–04 — Bolzano–Weierstrass, Cauchy dan batas kelengkapan
+
+##### Bolzano–Weierstrass dengan pembagian interval
+
+Bernard Bolzano dan Karl Weierstrass adalah dua matematikawan yang namanya melekat pada hasil penting ini:
+
+**Teorema.** Setiap barisan real terbatas mempunyai subbarisan konvergen.
+
+Buktinya dapat menggunakan interval bersarang. Karena barisan terbatas, semua suku berada dalam $I_0=[-K,K]$ untuk suatu $K\gt 0$. Bagi interval menjadi dua bagian tertutup sama panjang. Sekurang-kurangnya satu bagian memuat tak berhingga banyak indeks $n$ dengan $a_n$ di dalamnya; jika kedua bagian hanya memuat berhingga banyak indeks, gabungannya demikian pula, kontradiksi.
+
+Pilih bagian yang memuat tak berhingga banyak indeks sebagai $I_1$, lalu bagi lagi. Terbentuk interval tertutup bersarang
+
+```math
+I_j=[\ell_j,u_j],\qquad I_{j+1}\subset I_j,\qquad
+u_j-\ell_j=\frac{2K}{2^j}.
+```
+
+Karena ujung kiri tak menurun dan terbatas, $c=\sup_j\ell_j$ ada. Untuk setiap $j$, seluruh ujung kiri berada di bawah atau sama dengan $u_j$ (dari sifat bersarang), sehingga $\ell_j\le c\le u_j$. Panjang interval menuju nol, maka titik bersama ini unik.
+
+Sekarang pilih indeks meningkat $n_j\gt n_{j-1}$ dengan $a_{n_j}\in I_j$. Selalu mungkin karena $I_j$ memuat tak berhingga banyak indeks. Jarak $a_{n_j}$ ke $c$ paling banyak panjang $I_j$, menuju nol. Maka subbarisan konvergen.
+
+Kita menemukan limit tanpa harus tahu nilai $c$ di muka. Titik kelengkapan masuk saat mengambil supremum ujung kiri.
+
+##### Bentuk himpunan titik akumulasi
+
+Sebuah titik $c$ adalah titik akumulasi, atau *limit point*, dari himpunan $S$ bila setiap interval terbuka sekitar $c$ memuat anggota $S$ yang berbeda dari $c$.
+
+Setara: setiap lingkungan $c$ memuat tak berhingga banyak titik berbeda dari $S$. Jika suatu lingkungan hanya mempunyai berhingga banyak titik berbeda dari $c$, pilih radius lebih kecil daripada semua jarak positif tersebut. Lingkungan baru tidak memuat anggota lain, bertentangan dengan definisi.
+
+Setiap himpunan real tak berhingga yang terbatas memiliki titik akumulasi. Pilih barisan titik-titik berbeda dari himpunan, gunakan Bolzano–Weierstrass. Limit subbarisan adalah titik akumulasi karena setiap lingkungan memuat tak berhingga banyak nilai berbeda.
+
+Jangan menyamakan titik akumulasi himpunan nilai dengan semua limit subbarisan. Barisan konstan $a_n=7$ mempunyai subbarisan yang semuanya menuju 7; tetapi himpunan $\{7\}$ tidak mempunyai titik akumulasi. Pengulangan indeks dan nilai berbeda adalah dua objek berlainan.
+
+##### Aplikasi pada kontinuitas
+
+Dari Kalkulus I, kita tahu fungsi kontinu pada selang tertutup dan terbatas memiliki keterbatasan serta kontinuitas seragam. Bolzano–Weierstrass memberi pembuktian alternatif singkat.
+
+Andaikan $f$ kontinu pada $[a,b]$ tetapi tidak terbatas di atas. Pilih $x_n\in[a,b]$ dengan $f(x_n)\gt n$. Ambil subbarisan $x_{n_k}\to c\in[a,b]$. Kontinuitas memberi $f(x_{n_k})\to f(c)$, bertentangan dengan nilai yang membesar. Untuk batas bawah, terapkan kepada $-f$.
+
+Andaikan $f$ tidak kontinu seragam. Maka ada $\varepsilon_0\gt 0$ dan pasangan $x_n,y_n$ dalam selang dengan $|x_n-y_n|\lt 1/n$ tetapi $|f(x_n)-f(y_n)|\ge\varepsilon_0$. Pilih $x_{n_k}\to c$ dengan BW. Dari batas jarak, $y_{n_k}\to c$. Kontinuitas memaksa kedua nilai fungsi menuju $f(c)$, jadi selisih menuju nol, kontradiksi.
+
+Untuk keberadaan nilai maksimum, ambil $M=\sup f([a,b])$. Pilih $x_n$ dengan $M-1/n\lt f(x_n)\le M$, lalu subbarisan menuju $c$. Kontinuitas memberi $f(c)=M$. Minimum serupa. Perhatikan bahwa penutupan dan keterbatasan domain berperan agar titik subbarisan tetap dalam domain.
+
+##### Barisan Cauchy
+
+Augustin-Louis Cauchy memberi nama pada gagasan bahwa suku-suku ekor dekat satu sama lain, tanpa perlu menebak limit.
+
+Definisi:
+
+```math
+\forall\varepsilon\gt 0\ \exists N\in\mathbb N\
+\forall m,n\ge N:\quad |a_n-a_m|\lt \varepsilon.
+```
+
+Perbedaan dengan epsilon–N biasa terletak pada apa yang dibandingkan: dua suku barisan, bukan suku dengan limit yang sudah diketahui.
+
+**Arah pertama:** jika $a_n\to L$, untuk $m,n$ cukup besar berlaku $|a_n-L|,|a_m-L|\lt \varepsilon/2$. Maka $|a_n-a_m|\lt \varepsilon$.
+
+**Arah kedua:** andaikan barisan Cauchy. Ambil toleransi satu; ada $N$ sehingga $|a_n-a_N|\lt 1$ untuk semua $n\ge N$. Ekor terbatas; gabungkan dengan jumlah berhingga suku awal sehingga seluruh barisan terbatas.
+
+Oleh BW, ada subbarisan $a_{n_k}\to L$. Untuk toleransi $\varepsilon\gt 0$, pilih ambang Cauchy $N$ dengan toleransi $\varepsilon/2$. Pilih $k$ cukup besar sehingga $n_k\ge N$ dan $|a_{n_k}-L|\lt \varepsilon/2$.
+
+Untuk semua $n\ge N$,
+
+```math
+|a_n-L|\le|a_n-a_{n_k}|+|a_{n_k}-L|\lt \varepsilon.
+```
+
+Maka seluruh barisan menuju $L$. Terbukti bahwa barisan real konvergen jika dan hanya jika Cauchy.
+
+##### Mengapa kelengkapan diperlukan?
+
+Definisi Cauchy hanya memakai jarak. Pada bilangan rasional $\mathbb Q$, ada barisan Cauchy rasional yang tidak memiliki limit rasional. Misalnya
+
+```math
+q_n=\frac{\lfloor10^n\sqrt2\rfloor}{10^n}.
+```
+
+Setiap $q_n$ rasional dan $0\le\sqrt2-q_n\lt 10^{-n}$. Dalam real ia menuju $\sqrt2$, jadi Cauchy. Jika ia punya limit dalam $\mathbb Q$, keunikan limit real memaksa limit tersebut $\sqrt2$, yang bukan rasional.
+
+Karena itu, sifat "setiap barisan Cauchy konvergen" merupakan karakteristik kelengkapan ruang real. Kita tidak dapat memindahkan pembuktian ke setiap medan bilangan hanya dengan menyalin simbol.
+
+##### Bukan sekadar jarak suku bertetangga
+
+Syarat $|a_{n+1}-a_n|\to0$ perlu bagi barisan Cauchy, tetapi tidak cukup. Ambil $a_n=\sqrt n$. Selisih berurutan
+
+```math
+\sqrt{n+1}-\sqrt n=\frac1{\sqrt{n+1}+\sqrt n}\to0.
+```
+
+Namun $a_n$ tidak terbatas, sehingga tidak Cauchy.
+
+Syarat yang cukup adalah adanya $0\lt r\lt 1,C\gt 0$ dengan $|a_{n+1}-a_n|\le Cr^n$ pada seluruh ekor. Untuk $m\gt n$, teleskop ketaksamaan segitiga memberi
+
+```math
+|a_m-a_n|
+\le\sum_{j=n}^{m-1}Cr^j
+\le\frac{Cr^n}{1-r}.
+```
+
+Batas menuju nol, sehingga Cauchy dan konvergen. Di sini yang penting adalah kontrol akumulasi seluruh perubahan, bukan hanya satu langkah.
+
+##### Perluasan kontinu dari data rasional (pengayaan)
+
+R4 Bab 22 soal 28 menghubungkan Cauchy dengan kontinuitas seragam. Misalkan $f$ diberikan hanya pada $\mathbb Q\cap[a,b]$, $a\lt b$, dan kontinu seragam pada domain tersebut. Untuk $x\in[a,b]$, pilih barisan rasional $q_n\to x$ dari selang.
+
+Karena $q_n$ Cauchy dan $f$ kontinu seragam, untuk setiap $\varepsilon$ ada $\delta$ yang memastikan $|q_n-q_m|\lt \delta$ menyiratkan $|f(q_n)-f(q_m)|\lt \varepsilon$. Maka barisan nilai $f(q_n)$ Cauchy di real dan mempunyai limit.
+
+Jika $p_n$ adalah pilihan rasional lain menuju $x$, jarak $|q_n-p_n|\to0$, sehingga selisih nilai fungsi menuju nol. Limit tidak bergantung pada pilihan barisan. Kita dapat mendefinisikan $F(x)=\lim f(q_n)$ dan memperoleh perluasan yang sama dengan $f$ pada titik rasional melalui barisan konstan.
+
+Perluasan ini bahkan kontinu seragam. Pilih $\delta$ dari kekontinuan seragam asli untuk toleransi $\varepsilon/2$. Jika $|x-y|\lt \delta/3$, ambil barisan rasional $q_n\to x$, $p_n\to y$. Untuk $n$ cukup besar, $|q_n-p_n|\lt \delta$. Maka $|f(q_n)-f(p_n)|\lt \varepsilon/2$ dan dengan mengambil limit diperoleh $|F(x)-F(y)|\le\varepsilon/2\lt \varepsilon$.
+
+Ini menunjukkan manfaat kelengkapan real: data yang hanya diberikan pada subset rapat dapat dipertahankan melalui limit Cauchy. Tanpa kontinuitas seragam pada domain asal, prosedur ini tidak otomatis bekerja.
+
+#### Latihan bertahap
+
+Jika diminta bukti epsilon–N, tulis pilihan ambang untuk setiap toleransi, bukan sekadar menggunakan simbol limit. Jika menggunakan suatu teorema, nyatakan hipotesisnya.
+
+##### A. Definisi, batas, dan divergensi (1–13)
+
+1. Tuliskan empat suku pertama untuk $a_n=2+(-1)^n/n$.
+2. Buktikan $4/n\to0$ memakai epsilon–N.
+3. Buktikan $7-5/n^2\to7$ memakai epsilon–N.
+4. Untuk $a_n=1/(2n+1)$, beri satu $N$ yang membuat $|a_n|\lt 0.005$ bagi semua $n\ge N$.
+5. Buktikan $(3n-2)/(n+4)\to3$ dari definisi.
+6. Untuk $a_n=1/\sqrt n$, pilih satu ambang $N$ dalam fungsi $\varepsilon$.
+7. Buktikan limit barisan unik dengan pertidaksamaan segitiga.
+8. Negasikan pernyataan $a_n\to L$ secara lengkap.
+9. Buktikan bahwa $\{2,2,2,\ldots\}$ konvergen ke dua.
+10. Beri contoh barisan terbatas tetapi divergen; buktikan.
+11. Jika $a_n\to-3$, buktikan bahwa $a_n\lt 0$ setelah suatu indeks.
+12. Jika $a_n$ bilangan bulat untuk tiap indeks dan konvergen, buktikan barisan akhirnya konstan.
+13. Jika $a_n\to0$ dan salah satu suku bernilai 2, buktikan terdapat suku maksimum.
+
+##### B. Hukum limit dan fungsi (14–26)
+
+14. Hitung $\lim(2n^2-1)/(5n^2+3n)$.
+15. Hitung $\lim[(n+3)/(2n)-1/2]$.
+16. Hitung $\lim[\sqrt{n^2+4n}-n]$ dengan merasionalkan.
+17. Hitung $\lim[\sqrt{n+5}-\sqrt{n+2}]$.
+18. Hitung $\lim(-1)^n/(n+1)$ dengan squeeze.
+19. Hitung $\lim \ln[(2n+3)/(n+5)]$.
+20. Hitung $\lim \arctan[\cos(1/n)]$.
+21. Jika $a_n\to A$ dan $b_n\to B\ne0$, mengapa $1/b_n$ sah pada ekor? Buktikan limitnya.
+22. Jika $\lim a_n=A$ dan $\lim b_n=B$, $a_n\ge b_n$ pada semua indeks cukup besar, buktikan $A\ge B$.
+23. Tentukan jenis divergensi $a_n=2n+(-1)^n$ dan $b_n=(-1)^n n$.
+24. Gunakan barisan untuk membuktikan limit $f(x)=|x|/x$ saat $x\to0$ tidak ada.
+25. Jika $f(x)=1$ untuk $x$ rasional dan 0 untuk irasional, apakah memeriksa hanya $x_n=1/n$ membuktikan limit di nol? Berikan barisan kedua.
+26. Dari asumsi $\lim_{x\to c}f(x)$ gagal sama dengan $L$, konstruksikan barisan $x_n\to c$ dengan $f(x_n)\not\to L$.
+
+##### C. Monoton dan subbarisan (27–38)
+
+27. Tentukan sifat monoton barisan $a_n=n/(n+2)$, batasnya, dan limit.
+28. Tentukan sifat monoton $a_n=4-1/n^2$, batasnya, dan limit.
+29. Buktikan bahwa barisan tak menurun tak terbatas atas menuju $+\infty$.
+30. Tentukan apakah $(-1)^n/n$ monoton. Apakah ia konvergen?
+31. Jika $a_1=1$ dan $a_{n+1}=(a_n+4)/2$, buktikan monoton terbatas dan tentukan limit.
+32. Jika $a_1=5$, $a_{n+1}=\sqrt{4+a_n}$, buktikan barisan tak meningkat, terbatas bawah, dan cari limit.
+33. Temukan limit subbarisan genap dan ganjil dari $a_n=(-1)^n(2+1/n)$.
+34. Buktikan setiap subbarisan dari barisan konvergen menuju limit yang sama.
+35. Untuk barisan berulang blok $1;\ 1,2;\ 1,2,3;\ldots$, tentukan semua limit real yang mungkin dari subbarisan konvergennya.
+36. Untuk blok $1/2;\ 1/3,2/3;\ldots$, konstruksikan subbarisan menuju $2/5$.
+37. Gunakan metode puncak pada barisan $a_n=1/n$: apakah indeks-indeksnya puncak?
+38. Beri contoh barisan yang tidak memiliki satu pun indeks puncak namun juga tidak monoton secara keseluruhan. Tunjukkan subbarisan tak menurun.
+
+##### D. BW, Cauchy, dan kelengkapan (39–50)
+
+39. Barisan terbatas dalam $[-3,5]$ dibagi menggunakan metode interval bersarang. Berapa panjang interval setelah empat pembagian?
+40. Buktikan barisan yang hanya mengambil nilai pada himpunan berhingga memiliki subbarisan konstan.
+41. Tentukan titik akumulasi himpunan $\{1/n:n\ge1\}$.
+42. Tentukan titik akumulasi himpunan $\mathbb Z$ dan $\mathbb Q$ di real.
+43. Berikan barisan dengan subbarisan menuju suatu bilangan yang bukan titik akumulasi himpunan nilai barisan; jelaskan.
+44. Buktikan konvergen menyiratkan Cauchy.
+45. Buktikan Cauchy menyiratkan boundedness.
+46. Jika suatu barisan Cauchy mempunyai subbarisan menuju 2, buktikan seluruh barisan menuju 2.
+47. Buktikan bahwa $(1/n)$ adalah Cauchy dengan menaksir $|1/n-1/m|$ langsung.
+48. Jika $|a_{n+1}-a_n|\le 3/2^n$, beri batas $|a_m-a_n|$ untuk $m\gt n$ dan jelaskan konvergensinya.
+49. Buktikan secara eksplisit bahwa $\sqrt n$ bukan Cauchy, meskipun selisih bertetangga menuju nol.
+50. Mengapa barisan rasional $q_n=\lfloor10^n\sqrt3\rfloor/10^n$ Cauchy tetapi tidak memiliki limit dalam medan rasional?
+
+#### Solusi latihan
+
+1. $1,\ 5/2,\ 5/3,\ 9/4$. Indeks dimulai dari satu, sehingga tanda pertama negatif.
+2. Untuk $\varepsilon\gt 0$, ambil $N=\lfloor4/\varepsilon\rfloor+1$. Bagi $n\ge N$, $4/n\le4/N\lt \varepsilon$.
+3. Jarak $5/n^2$. Pilih $N\gt \sqrt{5/\varepsilon}$, misalnya lantai plus satu.
+4. $1/(2n+1)\lt 1/200$ bila $2n+1\gt 200$, jadi $n\ge100$ cukup.
+5. Jarak $|(3n-2)/(n+4)-3|=14/(n+4)\le14/n$. Ambil $N\gt 14/\varepsilon$.
+6. $1/\sqrt n\lt \varepsilon$ jika $n\gt 1/\varepsilon^2$. Pilih lantai dari ekspresi itu plus satu.
+7. Jika dua limit berbeda $L,M$, gunakan $\varepsilon=|L-M|/3$. Pada ekor jarak antara keduanya paling banyak jumlah dua jarak kecil, kurang dari $2|L-M|/3$, kontradiksi.
+8. Terdapat $\varepsilon_0\gt 0$ sehingga untuk setiap $N$ ada $n\ge N$ dengan $|a_n-L|\ge\varepsilon_0$.
+9. $|2-2|=0\lt \varepsilon$ bagi indeks mana pun; $N=1$ cukup.
+10. $a_n=(-1)^n$ mempunyai $|a_n|=1$, tetapi subbarisan genap menuju 1 dan ganjil menuju $-1$. Keunikan limit dan teorema subbarisan memberi kontradiksi jika diasumsikan konvergen.
+11. Pilih toleransi satu. Pada ekor, $|a_n+3|\lt 1$ berarti $-4\lt a_n\lt -2$, jadi suku negatif.
+12. Untuk toleransi $1/2$, seluruh suku ekor masuk interval terbuka panjang satu di sekitar suatu limit. Dua bilangan bulat berbeda berjarak minimal satu, sehingga ekor hanya memuat satu bilangan bulat. Limit adalah bilangan itu.
+13. Pada ekor, pilih $|a_n|\lt 1$. Suku bernilai dua harus di bagian awal. Maksimum dari bagian awal yang berhingga minimal dua, lebih besar daripada seluruh ekor; itulah maksimum seluruh barisan.
+14. Bagi pembilang dan penyebut dengan $n^2$: limit $(2-1/n^2)/(5+3/n)=2/5$.
+15. Ekspresi sama dengan $3/(2n)$, menuju nol.
+16. Rasionalisasi memberi $4n/(\sqrt{n^2+4n}+n)=4/(\sqrt{1+4/n}+1)\to2$.
+17. $3/(\sqrt{n+5}+\sqrt{n+2})\to0$; misalnya penyebut $\ge2\sqrt n$.
+18. Diapit oleh $-1/(n+1)$ dan $1/(n+1)$, keduanya menuju nol.
+19. Rasio dalam log menuju dua dan terus positif. Kontinuitas log memberi $\ln 2$.
+20. $1/n\to0$; cosinus menuju satu, arctan kontinu. Hasil $\arctan1=\pi/4$.
+21. Karena $|b_n-B|\lt |B|/2$ pada ekor, $|b_n|\gt |B|/2$. Maka $|1/b_n-1/B|\le2|b_n-B|/|B|^2\to0$.
+22. Andaikan $A\lt B$. Toleransi $(B-A)/3$ membuat semua suku ekor $a_n$ lebih kecil dari $b_n$, kontradiksi.
+23. $a_n\ge2n-1\to+\infty$, jadi divergen ke positif tak hingga. Barisan $b_n$ memiliki suku genap menuju $+\infty$ dan ganjil menuju $-\infty$, sehingga tidak memiliki limit extended tunggal.
+24. Ambil $x_n=1/n$ dan $y_n=-1/n$. Nilai fungsi selalu 1 dan $-1$. Kriteria barisan menolak limit.
+25. Tidak. Barisan rasional $1/n$ memberi nilai 1. Barisan irasional $\sqrt2/n$ menuju nol dan nilai fungsi selalu nol, sehingga limit tidak ada.
+26. Dari negasi epsilon–delta, ada $\varepsilon_0\gt 0$ dan untuk setiap $n$ titik $x_n$ dengan $0\lt |x_n-c|\lt 1/n$ dan $|f(x_n)-L|\ge\varepsilon_0$. Ini barisan yang diminta.
+27. $a_n=1-2/(n+2)$, tak menurun (bahkan naik ketat), $0\lt a_n\lt 1$. Limit satu.
+28. $1/n^2$ turun menuju nol, sehingga barisan naik ketat dan berada dari tiga sampai kurang dari empat. Limit empat.
+29. Untuk setiap $M$ ada $N$ dengan $a_N\gt M$ karena tak terbatas atas. Monotonitas menjamin $a_n\ge a_N\gt M$ untuk seluruh $n\ge N$.
+30. Tidak monoton karena tanda berganti. Diapit oleh $-1/n,1/n$, maka konvergen ke nol.
+31. Jika $a_n\le4$, maka $a_{n+1}=(a_n+4)/2\le4$ dan $a_{n+1}-a_n=(4-a_n)/2\ge0$. Karena $a_1=1\lt 4$, induksi memberi barisan tak menurun terbatas atas 4. Limit $L=(L+4)/2$, yaitu 4.
+32. $a_2=3\lt 5$. Fungsi $\sqrt{4+t}$ meningkat untuk $t\ge0$, sehingga induksi memberi $a_{n+1}\le a_n$. Semua suku positif, jadi limit ada dan nonnegatif. $L^2-L-4=0$, sehingga $L=(1+\sqrt{17})/2$.
+33. Genap menuju 2, ganjil menuju $-2$. Barisan asal divergen.
+34. Dari $n_k\ge k$, untuk $k$ melewati ambang $N$ berlaku $n_k\ge N$; gunakan pertidaksamaan epsilon–N barisan asal.
+35. Semua suku bilangan bulat positif. Subbarisan konvergen harus akhirnya konstan menurut soal 12; setiap bilangan bulat positif muncul dalam semua blok yang cukup panjang, sehingga masing-masing dapat menjadi limit. Tidak ada limit lain.
+36. Pada blok penyebut $5m$, pilih suku $2m/(5m)=2/5$; satu suku per blok berurutan memberi subbarisan konstan.
+37. Semua indeks adalah puncak, sebab untuk $m\gt n$, $1/m\lt 1/n$. Seluruh barisan turun ketat.
+38. Contoh $a_{2k-1}=k+1,a_{2k}=0$. Setelah setiap suku selalu ada suku kelak yang lebih besar, jadi tidak ada puncak. Barisan tidak monoton karena turun ke nol berulang kali. Subbarisan indeks ganjil $k+1$ naik ketat; subbarisan genap konstan.
+39. Panjang awal $8$, setelah empat pembagian $8/2^4=1/2$.
+40. Jika setiap nilai berhingga hanya muncul berhingga kali, seluruh barisan mempunyai berhingga banyak indeks, bertentangan. Jadi satu nilai muncul tak berhingga kali; pilih indeks kemunculannya secara meningkat.
+41. Nol saja: $1/n\to0$, setiap lingkungan nol memuat tak berhingga banyak titik berbeda. Bagi $c\gt 0$, hanya berhingga banyak titik $1/n$ yang mungkin berada dalam lingkungan radius $c/2$; radius lebih kecil dapat mengisolasi atau menghindarinya. Bagi $c\lt 0$ ada lingkungan tanpa titik positif.
+42. $\mathbb Z$ tidak mempunyai titik akumulasi karena tiap bilangan bulat terisolasi dan setiap nonbilangan bulat mempunyai jarak positif dari bilangan bulat terdekat. Setiap real adalah titik akumulasi $\mathbb Q$ karena kepadatan bilangan rasional, dan ada tak berhingga banyak rasional dalam setiap interval terbuka.
+43. $a_n=5$ untuk semua $n$. Semua subbarisan menuju lima, tetapi himpunan nilai hanya satu titik dan lima bukan titik akumulasi menurut definisi titik berbeda.
+44. Pilih ambang $\varepsilon/2$ untuk limit $L$; $|a_n-a_m|\le|a_n-L|+|a_m-L|\lt \varepsilon$.
+45. Ambil toleransi satu; bagi $n\ge N$, $|a_n-a_N|\lt 1$ memberi $|a_n|\le|a_N|+1$. Gabungkan dengan maksimum nilai absolut suku sebelumnya.
+46. Ambang Cauchy bagi toleransi $\varepsilon/2$ adalah $N$. Pilih satu indeks subbarisan $n_k\ge N$ dengan $|a_{n_k}-2|\lt \varepsilon/2$. Bagi semua $n\ge N$, pertidaksamaan segitiga memberi $|a_n-2|\lt \varepsilon$.
+47. Jika $m,n\ge N$, kedua $1/m,1/n$ berada di $(0,1/N]$. Jaraknya paling banyak $1/N$. Pilih $N\gt 1/\varepsilon$.
+48. Teleskop $|a_m-a_n|\le\sum_{j=n}^{m-1}3/2^j\le6/2^n$. Batas menuju nol, jadi Cauchy dan konvergen di real.
+49. Untuk setiap $N$, ambil $n\ge N$ dan $m=(\lceil\sqrt n\rceil+2)^2\ge n$. Maka $\sqrt m-\sqrt n\ge2$, melanggar kondisi Cauchy dengan toleransi satu. Selisih bertetangga $1/(\sqrt{n+1}+\sqrt n)\to0$ tetap tidak cukup.
+50. Dari $0\le\sqrt3-q_n\lt 10^{-n}$, barisan konvergen ke $\sqrt3$ di real, maka Cauchy. Andaikan ada limit rasional, keunikan limit real memberi bilangan itu sama dengan $\sqrt3$, mustahil karena $\sqrt3$ irasional (misal gunakan pembagian prime 3 pada pembilang dan penyebut dalam bentuk paling sederhana).
+
+#### Evaluasi mandiri
+
+1. Buktikan dengan epsilon–N bahwa $(2n+1)/(3n-2)\to2/3$; pilih satu rumus ambang yang aman untuk semua $\varepsilon\gt 0$.
+2. Buktikan hukum perkalian dua barisan konvergen. Jelaskan mengapa boundedness diperlukan dalam estimasi.
+3. Buktikan kriteria barisan untuk limit fungsi satu sisi $x\downarrow c$, termasuk arah negasi.
+4. Untuk $a_1=1,a_{n+1}=(2a_n+5)/3$, buktikan konvergensi sebelum mencari limit.
+5. Buktikan teorema subbarisan monoton dengan definisi puncak dan dua kasus. Tunjukkan peran pertidaksamaan ketat dan tak ketat.
+6. Buktikan BW dengan pembagian interval secara independen dari teorema subbarisan monoton.
+7. Untuk $a_{2k}=1/(k+1)$ dan $a_{2k-1}=2+1/k$, tentukan seluruh limit real subbarisan. Jelaskan mengapa subbarisan yang memuat kedua paritas tak berhingga banyak tidak konvergen.
+8. Buktikan bahwa jika $f$ kontinu di $[a,b]$, maka $f$ kontinu seragam melalui BW.
+9. Buktikan Cauchy iff konvergen di real, dan berikan alasan mengapa ekuivalensi tersebut gagal dalam $\mathbb Q$.
+10. Misalkan $f:\mathbb Q\cap[0,1]\to\mathbb R$ memenuhi $|f(p)-f(q)|\le 3|p-q|$. Buktikan bahwa perluasan $F(x)=\lim f(q_n)$ dengan $q_n\to x$ ada, tidak bergantung pilihan, dan memenuhi ketaksamaan yang sama pada seluruh $[0,1]$.
+
+#### Solusi evaluasi
+
+1. Jarak limit:
+   
+```math
+\left|\frac{2n+1}{3n-2}-\frac23\right|
+=\frac7{3(3n-2)}.
+```
+
+   Untuk $n\ge1$, $3n-2\ge n$, sehingga jarak $\le7/(3n)$. Pilih $N=\lfloor7/(3\varepsilon)\rfloor+1$, maka jarak kurang dari $\varepsilon$.
+
+2. Boundedness memberi $|a_n|\le K$. Pisahkan $a_nb_n-AB=a_n(b_n-B)+B(a_n-A)$. Nilai absolut $\le K|b_n-B|+|B||a_n-A|$. Pilih keduanya kurang dari $\varepsilon/[2(K+|B|+1)]$. Ambil maksimum ambang. Batas $K$ penting karena pengali $a_n$ juga berubah; tanpa batas, kesalahan kecil $b_n-B$ dapat diperbesar.
+3. Jika limit kanan $L$ ada, definisi memberi $\delta$ sehingga $c\lt x\lt c+\delta$ pada domain menyiratkan $|f(x)-L|\lt \varepsilon$. Setiap barisan domain $x_n\gt c$ yang menuju $c$ akhirnya memenuhi syarat. Sebaliknya, bila limit kanan gagal sama dengan $L$, ada $\varepsilon_0\gt 0$ sehingga untuk setiap $n$ dapat dipilih $c\lt x_n\lt c+1/n$ pada domain dengan $|f(x_n)-L|\ge\varepsilon_0$. Barisan ini menuju $c$ dari kanan tetapi nilai fungsi tidak menuju $L$.
+4. Jika $a_n\le5$, maka $a_{n+1}\le5$ dan $a_{n+1}-a_n=(5-a_n)/3\ge0$. Dari $a_1=1$, induksi memberi tak menurun terbatas di atas lima; limit ada. $L=(2L+5)/3$ memberi lima.
+5. Puncak $n$ bila $a_m\lt a_n$ bagi setiap $m\gt n$. Jika puncak tak berhingga, urutkan indeksnya; suku-sukunya turun ketat. Jika puncak berhingga, mulai setelah puncak terakhir; pada tiap langkah terdapat indeks lebih besar dengan nilai $\ge$ nilai sebelumnya karena indeks bukan puncak. Hasilnya subbarisan tak menurun. Definisi dengan tanda ketat membuat negasinya tepat $\ge$, sehingga nilai berulang tetap tertangani.
+6. Tempatkan barisan dalam interval tertutup $[-K,K]$. Bagi dua, pilih bagian yang memuat tak berhingga banyak indeks. Ulangi. Interval bersarang berpanjang $2K/2^j$; supremum ujung kiri berada di semua interval, dan titik bersama unik karena panjang menuju nol. Pilih indeks yang meningkat di setiap interval; jarak ke titik bersama tidak melebihi panjang interval. Maka subbarisan konvergen.
+7. Genap menuju nol, ganjil menuju dua. Jika suatu subbarisan memuat kedua paritas tak berhingga banyak, masing-masing memberikan subbarisan lanjutan menuju nol dan dua, sehingga subbarisan asal tidak konvergen. Setiap subbarisan konvergen akhirnya hanya memuat satu paritas; limitnya nol atau dua, dan keduanya tercapai.
+8. Andaikan tidak seragam. Ada $\varepsilon_0\gt 0$ serta $x_n,y_n\in[a,b]$ dengan $|x_n-y_n|\lt 1/n$ tetapi $|f(x_n)-f(y_n)|\ge\varepsilon_0$. BW memberi $x_{n_k}\to c$ dalam selang. Ketaksamaan segitiga memberi $y_{n_k}\to c$. Kontinuitas memberi kedua nilai menuju $f(c)$, selisih menuju nol, kontradiksi.
+9. Konvergen memberi Cauchy via toleransi separuh dan segitiga. Sebaliknya Cauchy memberi boundedness (ambil toleransi satu), lalu BW memberi subbarisan konvergen. Gunakan satu anggota subbarisan yang sekaligus cukup jauh di ekor Cauchy dan dekat limit; semua suku ekor dekat limit oleh segitiga. Dalam $\mathbb Q$, barisan truncasi desimal menuju $\sqrt2$ adalah Cauchy, tetapi limit sasarannya irasional, sehingga tidak mempunyai limit di medan tersebut.
+10. Karena $q_n\to x$ dalam real, ia Cauchy. Ketaksamaan Lipschitz memberi $|f(q_n)-f(q_m)|\le3|q_n-q_m|\to0$ seragam bagi indeks ekor; nilai-nilai Cauchy, limit real ada. Jika $p_n\to x$ juga, $|q_n-p_n|\to0$ sehingga selisih nilai menuju nol, memberi limit sama. Untuk $x,y$ pilih $q_n\to x,p_n\to y$. Ambil limit dari $|f(q_n)-f(p_n)|\le3|q_n-p_n|$; diperoleh $|F(x)-F(y)|\le3|x-y|$.
+
+#### Ringkasan dan audit belajar
+
+Limit barisan adalah kendali semua suku ekor, bukan sekadar kecenderungan visual. Boundedness berasal dari konvergensi, tetapi tidak cukup untuknya. Hukum limit memiliki hipotesis penting, terutama penyebut harus menuju nilai bukan nol. Limit fungsi dapat diuji dengan seluruh barisan yang mendekati titik, dan dua barisan berbeda cukup untuk membantahnya.
+
+Barisan monoton dengan batas yang tepat konvergen melalui supremum atau infimum. Subbarisan menyimpan urutan indeks. Metode puncak dan interval bisection memberi dua pembuktian bahwa barisan terbatas mempunyai subbarisan konvergen. Kondisi Cauchy mengganti kebutuhan tahu limit dengan kendali jarak semua suku ekor; kelengkapan bilangan real memastikan limit benar-benar ada.
+
+**Batas cakupan sumber.** R4 Bab 22 hlm. 460–470 juga berisi teknik limit pangkat dan akar, barisan rekursif Newton/titik tetap, continued fraction, konstanta Euler, Stirling, limsup/liminf, distribusi seragam, perluasan eksponensial dan analisis titik diskontinuitas. Keluarga yang berhubungan langsung dengan definisi, subbarisan, boundedness, kelengkapan, titik akumulasi dan perluasan kontinu telah dibahas di bagian ini; keluarga limit dan iterasi yang tersisa berada pada bagian selanjutnya. R6 Bab 11 hlm. 247–260 beralih ke deret, jumlah parsial, geometrik dan p-series; bagian ini belum mengklaim semua materi deret selesai.
+
+### CII 9.1 B — Limit atas, iterasi, skala pertumbuhan dan sampling
+
+Sekarang kita mempunyai definisi limit barisan dan kriteria Cauchy. Kita akan menangani barisan yang tidak memiliki satu limit, membangun iterasi yang benar-benar converge, membandingkan pertumbuhan, dan melihat mengapa pengambilan sampel dapat menghasilkan integral.
+
+#### 5. Limit superior dan limit inferior (CII09.05)
+
+##### Mengukur perilaku ekor
+
+Jika barisan $x_n$ terbatas, definisikan
+
+```math
+u_n=\sup\{x_k:k\ge n\},\qquad
+\ell_n=\inf\{x_k:k\ge n\}.
+```
+
+Istilah *superior* berarti lebih atas; *inferior* berarti lebih bawah. Yang kita ukur bukan hanya nilai maksimum/minimum terbaru, tetapi seluruh ekor barisan.
+
+Saat $n$ meningkat, himpunan ekor mengecil, sehingga $u_n$ tidak naik dan $\ell_n$ tidak turun. Keduanya bounded karena barisan bounded. Teorema monotone convergence memberikan limit real:
+
+```math
+\limsup_{n\to\infty}x_n=\lim_{n\to\infty}u_n,\qquad
+\liminf_{n\to\infty}x_n=\lim_{n\to\infty}\ell_n.
+```
+
+Selalu $\ell_n\le x_n\le u_n$. Maka jika kedua limit ekor sama dengan $L$, teorema apit memberi $x_n\to L$. Sebaliknya, jika $x_n\to L$, untuk setiap $\epsilon\gt 0$ seluruh ekor berada di $(L-\epsilon,L+\epsilon)$, sehingga kedua limit ekor sama $L$.
+
+##### Limit subsequence terbesar dan terkecil
+
+Ambil $U=\limsup x_n$ berhingga. Untuk setiap $j$, pilih indeks $n_j$ yang lebih besar dari indeks $k_{j-1}$ sebelumnya dan cukup besar sehingga $u_n\lt U+1/j$. Oleh sifat supremum, pilih $k_j\ge n_j$ dengan $x_{k_j}\gt u_{n_j}-1/j$. Karena $u_{n_j}\ge U$,
+
+```math
+U-\frac1j\lt x_{k_j}\lt U+\frac1j.
+```
+
+Dengan demikian ada subsequence menuju $U$. Bukti analog untuk $\liminf$. Setiap limit subsequence lain berada di antara keduanya, karena setelah indeks cukup besar seluruh suku dikurung oleh tail infimum dan supremum.
+
+**Contoh.** Bila $x_n=(-1)^n(3-1/n)$, subsequence genap menuju tiga dan ganjil menuju minus tiga. Maka limsup tiga, liminf minus tiga. Barisan tidak converge.
+
+Pada extended real, definisi tail sup/inf juga boleh bernilai takhingga. Misalnya $x_n=n(-1)^n$ mempunyai tail unbounded atas dan bawah, sehingga limsup $+\infty$, liminf $-\infty$. Kedua nilai ini bukan limit real.
+
+##### Limit point sebuah himpunan
+
+Sebuah titik $x$ adalah titik akumulasi (limit point) dari himpunan $A\subset\mathbb R$ jika setiap lingkungan $x$ memuat anggota $A$ yang berbeda dari $x$. Secara ekuivalen setiap lingkungan memuat takhingga banyak anggota $A$: jika hanya berhingga, dapat dipilih radius lebih kecil daripada jarak positif dari $x$ ke anggota lain.
+
+Jika $x$ titik akumulasi, pilih anggota berbeda $a_n\in A$ dengan $0\lt |a_n-x|\lt 1/n$, sehingga $a_n\to x$. Sebaliknya, deret titik berbeda yang converge ke $x$ menyatakan sifat lingkungan tersebut.
+
+Apabila barisan $x_n$ bounded dan seluruh suku berbeda, himpunan limit subsequence tepat himpunan titik akumulasi dari $\{x_n:n\in\mathbb N\}$. Untuk satu arah, subsequence berbeda memberi titik akumulasi. Untuk arah lain, pilih indeks makin besar dari lingkungan yang menyempit; setiap lingkungan mempunyai takhingga titik, sehingga prefiks berhingga tidak menghalangi.
+
+Maka $\limsup x_n$ ialah titik akumulasi terbesar dan $\liminf x_n$ yang terkecil. Jika suku tidak harus berbeda, kesimpulan untuk himpunan titik akumulasi tidak selalu benar: barisan konstan satu memiliki limsup satu, tetapi himpunan $\{1\}$ tidak mempunyai titik akumulasi.
+
+**Contoh.** Himpunan $A=\{1/n:n\ge1\}$ hanya memiliki titik akumulasi nol. Himpunan bilangan bulat tidak mempunyai titik akumulasi real, karena setiap titik dapat dikelilingi lingkungan yang memuat paling banyak satu bilangan bulat. Himpunan rasional mempunyai semua bilangan real sebagai titik akumulasi karena kerapatan.
+
+#### 6. Iterasi titik tetap, Newton dan barisan bersarang (CII09.06)
+
+##### Iterasi titik tetap
+
+Jika $g:I\to I$, kita membentuk barisan $x_{n+1}=g(x_n)$. Titik tetap $L$ ialah solusi $g(L)=L$. Bila $x_n\to L$ dan $g$ kontinu di $L$, memang $g(L)=L$. Namun keberadaan titik tetap saja tidak menjamin iterasi converge.
+
+Misalnya $g(x)=1-x$ pada $[0,1]$ memiliki titik tetap $1/2$, tetapi dari nol menghasilkan pergantian nol dan satu.
+
+Ada kondisi kuat yang menjamin keberadaan dan convergence.
+
+**Teorema kontraksi.** Jika interval $I$ tertutup dan nonkosong (boleh tidak terbatas), dan $g:I\to I$ memenuhi
+
+```math
+|g(x)-g(y)|\le q|x-y|,\qquad 0\le q\lt 1,
+```
+
+maka terdapat titik tetap unik, dan setiap iterasi converge ke titik itu.
+
+Bukti: pilih $x_0\in I$. Jika $d=|x_1-x_0|$, maka jarak berurutan memenuhi $|x_{k+1}-x_k|\le q^k d$. Untuk $m\gt n$,
+
+```math
+|x_m-x_n|\le d\sum_{k=n}^{m-1}q^k
+\le\frac{d q^n}{1-q}.
+```
+
+Karena ruas kanan menuju nol, barisan Cauchy. Kelengkapan real memberi limit $L$ dan tertutupnya interval memastikan $L\in I$. Pemetaan Lipschitz kontinu, sehingga $g(L)=L$. Jika dua titik tetap, selisihnya memenuhi $|L_1-L_2|\le q|L_1-L_2|$, memaksa sama.
+
+Kita juga mendapat bound
+
+```math
+|x_n-L|\le\frac{q^n}{1-q}|x_1-x_0|.
+```
+
+Jika ingin cek saat iterasi berlangsung,
+
+```math
+|x_n-L|\le\frac{q}{1-q}|x_n-x_{n-1}|,\qquad n\ge1.
+```
+
+Bound kedua diperoleh dengan memulai penjumlahan jarak dari indeks $n$.
+
+Jika $g$ differentiable pada interval dan $|g'|\le q\lt 1$, MVT memberi contraction. Tetapi $|g'|\lt 1$ di tiap titik pada interval takkompak tidak selalu berarti ada satu $q\lt 1$ untuk semua titik. Pada seluruh real, $g(x)=x+\frac1{1+e^x}$ mempunyai $0\lt g'(x)\lt 1$ tetapi tidak memiliki titik tetap, sebab suku tambahan selalu positif. Strict derivative bound pointwise cukup untuk **at most one** fixed point melalui MVT, bukan keberadaan global.
+
+##### Dua barisan bersarang
+
+Misalkan $0\lt a_0\lt b_0$. Definisikan
+
+```math
+a_{n+1}=\sqrt{a_nb_n},\qquad b_{n+1}=\frac{a_n+b_n}{2}.
+```
+
+AM–GM memberi $a_n\le a_{n+1}\le b_{n+1}\le b_n$. Jadi barisan pertama naik dan kedua turun; masing-masing converge. Jika limit $A,B\gt 0$, $B=(A+B)/2$ memberi $A=B$. Ini contoh arithmetic-geometric mean. Kita tidak membutuhkan bentuk tertutup limit untuk membuktikan keberadaannya.
+
+Sebagai strategi umum, jika dua barisan bersarang memenuhi $a_n\le a_{n+1}\le b_{n+1}\le b_n$ dan $b_n-a_n\to0$, keduanya converge ke nilai sama. Tanpa selisih menuju nol, dua limit dapat berbeda.
+
+##### Continued fraction dan iterasi
+
+Untuk $a,b\gt 0$ tetap, pertimbangkan $T(x)=a+b/(a+x)$ pada $x\ge a$. Titik tetap positif memenuhi $(x-a)(x+a)=b$, jadi $x_*=\sqrt{a^2+b}$. Untuk $T$ membawa $[a,a+b/(2a)]$ ke dirinya. Bila bound contraction langsung $b/(4a^2)$ kurang dari satu, iterasinya converge melalui fitted interval theorem. Untuk $b$ lebih besar, bukti alternating bounds bekerja tanpa asumsi contraction tersebut.
+
+Tulis $x_{n+1}=T(x_n)$, $x_0=a$. Karena $T$ menurun, subsequence genap naik, ganjil turun dan mengurung fixed point. Limit keduanya $L,U$ memenuhi $L=T(U)$, $U=T(L)$. Kurangkan:
+
+```math
+U-L=\frac{b(U-L)}{(a+L)(a+U)}.
+```
+
+Namun $U-a=b/(a+L)$, sehingga $b/((a+L)(a+U))=(U-a)/(U+a)\lt 1$. Jadi $U-L=0$. Ini membuktikan continued fraction berulang $a+b/(2a+b/(2a+\cdots))$ menuju $\sqrt{a^2+b}$, bukan sekadar manipulasi formal tulisan takhingga.
+
+##### Newton: tangent sebagai iterasi
+
+Untuk mencari akar $f(c)=0$, tangent pada $x_n$ memotong sumbu di
+
+```math
+x_{n+1}=N(x_n)=x_n-\frac{f(x_n)}{f'(x_n)}.
+```
+
+Perlu $f'(x_n)\ne0$. Ini formula lokal, tidak jamin convergence global. Misalnya $f(x)=x^3-2x+2$ mempunyai iterasi Newton dari $0$ ke $1$, lalu kembali nol; tidak converge.
+
+Salah satu kondisi yang cukup: $f$ $C^2$ pada $[c,b]$, $f(c)=0$, $f'\gt 0$, $f''\ge0$. Mulai $x_0\in[c,b]$. Karena $f$ meningkat, $f(x_n)\ge0$, sehingga $x_{n+1}\le x_n$. Convexity menyatakan $f(c)\ge f(x_n)+f'(x_n)(c-x_n)$; dari ini diperoleh $x_{n+1}\ge c$. Maka barisan menurun bounded bawah dan converge ke titik tetap, yang harus akar $c$.
+
+Untuk $m=\min f'\gt 0$ dan $M=\max|f''|$, Taylor dari $x_n$ ke $c$ memberi
+
+```math
+0=f(x_n)+f'(x_n)(c-x_n)+\frac12 f''(\xi_n)(c-x_n)^2.
+```
+
+Maka
+
+```math
+|x_{n+1}-c|\le\frac M{2m}|x_n-c|^2.
+```
+
+Ini **quadratic error bound**, bukan berarti galat tepat dikuadratkan tanpa faktor.
+
+**Contoh.** $f(x)=x^2-5$, Newton menghasilkan $x_{n+1}=(x_n+5/x_n)/2$ bagi $x_n\gt 0$. Melalui AM–GM, setelah satu langkah $x_n\ge\sqrt5$, lalu menurun menuju $\sqrt5$. Jika ingin mengukur ketepatan tanpa mengetahui akar eksak, residual $|x_n^2-5|$ bersama bound derivative bawah memberi error estimate.
+
+##### Power tower: contoh yang menuntut syarat
+
+Definisikan $x_1=a\gt 0$, $x_{n+1}=a^{x_n}$. Apakah ekspresi $a^{a^{a^{\cdot^{\cdot}}}}$ memiliki limit real?
+
+Jika limit $L$ ada, harus positif dan memenuhi $L=a^L$, yaitu $a=L^{1/L}$. Fungsi $L^{1/L}$ pada $L\gt 0$ mempunyai maksimum $e^{1/e}$, karena turunan $\ln(L^{1/L})=(\ln L)/L$ bertanda $1-\ln L$. Jadi perlu $a\le e^{1/e}$.
+
+Jika $a\gt 1$ dan $a\le e^{1/e}$, iterasi naik dan bounded atas oleh $e$ sebab $a^e\le e$. Jadi converge. Untuk $a=1$, barisan konstan satu.
+
+Jika $0\lt a\lt 1$, pemetaan $g(x)=a^x$ menurun. Jika iterasi converge ke $L$, dan tidak pernah tepat sama dengan $L$, perlu $|g'(L)|\le1$. Mengapa? Jika $|g'(L)|\gt 1$, kontinuitas derivative menjamin $|g'|\gt 1+\eta$ pada lingkungan kecil $L$, sehingga melalui MVT error iterasi membesar dengan rasio setidaknya $1+\eta$, berlawanan dengan menuju nol. Karena $g'(L)=L\ln a=\ln L$, maka $\ln L\ge-1$ atau $L\ge e^{-1}$. Untuk $0\lt a\lt 1$, hubungan $a=L^{1/L}$ dan $L\in[e^{-1},1)$ memberi $a\ge e^{-e}$.
+
+Deskripsi lengkap juga dapat dibuktikan pada endpoint $a=e^{-e}$, bukan sekadar melalui contraction strict. Ambil $e^{-e}\le a\lt 1$ dan fixed point unik $b\in(0,1)$ dari $a^b=b$. Keunikan mengikuti $a^x-x$ strict menurun dan berubah tanda antara nol dan satu. Selain itu $a\lt b$, karena $a^a\gt a$ jika $0\lt a\lt 1$.
+
+Pada $x\in(0,1)$, fungsi
+
+```math
+h(x)=\frac{a^x}{\ln x}
+```
+
+strict menurun, sebab numerator derivative of quotient berfaktor $(\ln a)(\ln x)-1/x\le0$ dari $-\ln a\le e$ dan maksimum $-x\ln x=1/e$. Kesamaan saat kondisi batas pada satu titik tidak menghilangkan strict monotonicity pada interval.
+
+Untuk $x\lt b$, $h(x)\gt h(b)=1/\ln a$. Dengan multiply signs yang tepat, ini memberi $a^{a^x}\gt x$. Selain itu $g^2$ meningkat dan $g^2(x)\lt g^2(b)=b$. Jadi subsequence ganjil yang mulai dari $a$ meningkat ke $l\le b$, dan $l=g^2(l)$. Ketaksamaan strict jika $l\lt b$ memaksa $l=b$. Subsequence genap converge ke $g(b)=b$. Maka power tower converge tepat untuk $e^{-e}\le a\le e^{1/e}$. Di luar rentang, klaim limit positif terhingga bertentangan dengan syarat yang telah dibuktikan (bila $a\lt 1$, iterasi tidak pernah tepat hit fixed point karena $g$ injective dan $a$ bukan fixed point). Ini contoh source problem yang dalam: local derivative test saja bukan pembuktian convergence di parameter batas.
+
+#### 7. Skala pertumbuhan, Euler constant dan factorial (CII09.07)
+
+##### Eksponensial terhadap polinomial
+
+Untuk $a\gt 1$ dan integer $m\ge1$, ambil $b_n=n^m/a^n$. Rasio
+
+```math
+\frac{b_{n+1}}{b_n}=\frac1a(1+1/n)^m\to\frac1a\lt1.
+```
+
+Pilih $q$ di antara $1/a$ dan satu. Pada ekor rasio paling tinggi $q$, sehingga $0\le b_n\le Cq^n\to0$. Untuk pangkat real, argumen serupa berlaku karena $(1+1/n)^m\to1$ selama $m$ tetap.
+
+Factorial mengalahkan eksponensial: rasio suku $b_n=a^n/n!$ ialah $a/(n+1)\to0$ untuk $a\gt 0$. Karena itu $a^n/n!\to0$. Ini penting untuk bound Taylor dan bukti irrationality/transcendence kemudian.
+
+##### Akar ke-n dan Bernoulli tanpa log
+
+Jika $a\gt 1$, tulis $a^{1/n}=1+h_n$ dengan $h_n\gt 0$. Binomial atau Bernoulli memberi $a=(1+h_n)^n\ge1+nh_n$. Maka $0\le h_n\le(a-1)/n\to0$, jadi $a^{1/n}\to1$. Kasus $0\lt a\lt 1$ mengikuti reciprocal.
+
+Untuk $n^{1/n}=1+h_n$ dengan $n\ge2$, gunakan suku kuadrat binomial:
+
+```math
+n=(1+h_n)^n\ge\frac{n(n-1)}2 h_n^2.
+```
+
+Jadi $0\le h_n\le\sqrt{2/(n-1)}\to0$, sehingga $n^{1/n}\to1$. Kita tidak membutuhkan logarithm untuk proof ini.
+
+##### Euler–Mascheroni constant
+
+Tulis $H_n=\sum_{k=1}^n1/k$. Dari fungsi $1/x$ menurun,
+
+```math
+\frac1{n+1}\lt\ln(n+1)-\ln n\lt\frac1n.
+```
+
+Maka $a_n=H_n-\ln n$ memiliki
+
+```math
+a_{n+1}-a_n=\frac1{n+1}-\ln(n+1)+\ln n\lt0.
+```
+
+Selain itu $H_n\gt \int_1^{n+1}dx/x=\ln(n+1)\gt \ln n$, sehingga $a_n\gt 0$. Monotone convergence memberi limit yang dikenal sebagai Euler–Mascheroni constant $\gamma$. Jangan menyebutnya sama dengan bilangan $e$. Di sini kita membuktikan eksistensi, bukan menentukan sifat aritmetika rational/irrational.
+
+##### Log factorial dan akar factorial
+
+Untuk $n\ge2$, $\ln x$ meningkat, sehingga
+
+```math
+\int_1^n\ln x\,dx\le\ln(n!)\le\int_1^n\ln x\,dx+\ln n.
+```
+
+Integral $n\ln n-n+1$. Jadi
+
+```math
+\ln n-1+\frac1n
+\le\frac1n\ln(n!)
+\le\ln n-1+\frac{1+\ln n}{n}.
+```
+
+Kurangkan $\ln n$ lalu gunakan continuity of exp:
+
+```math
+\lim_{n\to\infty}\frac{(n!)^{1/n}}n=\frac1e.
+```
+
+Juga $\ln(n!)/(n\ln n)\to1$. Ini tidak membuktikan $n!\sim(n/e)^n$. Mengambil akar ke-$n$ dapat menyembunyikan faktor yang menuju infinity secara subeksponensial. Strong Stirling formula dengan faktor $\sqrt{2\pi n}$ akan dibuktikan pada bab asimtotik kompleks; jangan melompat.
+
+#### 8. Riemann-sum limits, perluasan eksponen dan distribusi seragam (CII09.08)
+
+##### Riemann sums tersembunyi
+
+Jika ekspresi berbentuk $\frac1n\sum_{k=1}^nf(k/n)$, ia dapat dibaca sebagai right-endpoint Riemann sum dari $f$ pada $[0,1]$ bila $f$ Riemann-integrable.
+
+**Contoh.**
+
+```math
+\sum_{k=1}^n\frac{n}{(n+k)^2}
+=\frac1n\sum_{k=1}^n\frac1{(1+k/n)^2}
+\longrightarrow\int_0^1\frac{dx}{(1+x)^2}=\frac12.
+```
+
+Ekspresi dengan faktor skala berbeda tidak otomatis mempunyai limit ini. Selalu tulis faktor $1/n$ secara eksplisit sebelum menafsirkan sebagai integral.
+
+##### Meluaskan fungsi dari bilangan rasional
+
+Misalkan $f$ terdefinisi pada bilangan rasional dalam interval $I$ dan uniformly continuous pada domain tersebut. Untuk setiap $x\in I$, pilih barisan rasional $q_n\to x$. Sequence $q_n$ Cauchy; uniform continuity membuat $f(q_n)$ Cauchy dan karenanya converge.
+
+Define $F(x)=\lim f(q_n)$. Ini independen dari pilihan barisan: jika $r_n\to x$, maka $|q_n-r_n|\to0$, sehingga $|f(q_n)-f(r_n)|\to0$. Pada $x$ rasional, barisan konstan menunjukkan $F(x)=f(x)$. Uniform continuity $F$ diwarisi: untuk $x,y$ cukup dekat, pilih rasional $q_n,r_n$ dekat keduanya dan lewatkan limit pada ketaksamaan $\epsilon$. Jadi extension kontinu unik oleh kerapatan Q.
+
+Fungsi eksponen real dapat dibangun dari eksponen rasional tanpa mengandalkan log sebagai definisi. Untuk $a\gt 0$, pada rasional sudah tersedia $f(q)=a^q$ lewat akar dan pangkat. Dari limit akar ke-$n$ di atas serta monotonicity, $a^q\to1$ saat rasional $q\to0$. Pada interval kompak, $a^q$ bounded. Identitas $a^p-a^q=a^q(a^{p-q}-1)$ memberi uniform continuity pada rasional dalam interval kompak.
+
+Extension terhadap real dari tiap interval kompak konsisten oleh keunikan. Dengan pendekatan rasional,
+
+```math
+F(x+y)=F(x)F(y),\qquad F(0)=1.
+```
+
+Monotonicity non-strict diwarisi dengan mengambil rasional mendekati titik berbeda. Jika $a\gt 1$, pilih rasional $0\lt q\lt y-x$; dari sifat produk dan $F(y-x)\ge a^q\gt 1$, diperoleh strict increasing. Untuk $0\lt a\lt 1$, gunakan reciprocal terhadap base $1/a$. Untuk $a=1$, fungsi konstan. Ini salah satu konstruksi alternatif yang konsisten dengan teori eksponensial sebelumnya.
+
+##### Distribusi seragam dan integral
+
+Barisan $a_n\in[0,1]$ disebut uniformly distributed jika untuk setiap $0\le u\lt v\le1$, fraksi indeks awal yang masuk $(u,v)$ menuju $v-u$.
+
+Contoh konstruktif: tulis semua titik grid dalam blok. Blok ke-$m$ adalah $1/m,2/m,\ldots,(m-1)/m$, untuk $m=2,3,\ldots$; susun semua blok berturut-turut. Dalam setiap blok, banyak titik pada $(u,v)$ berbeda dari $(m-1)(v-u)$ paling tinggi konstanta independen $m$ (misalnya tiga). Setelah $M$ blok, total titik $\sum_{m=2}^M(m-1)=M(M-1)/2$ dan total error paling tinggi $3(M-1)$, sehingga fraksi menuju $v-u$. Untuk prefiks yang berhenti di tengah blok berikutnya, error tambahan paling tinggi panjang blok, yaitu $O(M)$, tetap hilang setelah dibagi total $O(M^2)$.
+
+Jika $f$ step function dengan interval pembagi, rata-rata nilai $f(a_n)$ menuju integral step function karena proporsi tiap interval menuju panjangnya. Titik ujung tidak menyebabkan gangguan: proporsi titik yang sama dengan sebuah titik tetap dapat dibatasi oleh proporsi interval kecil yang mengelilinginya, sehingga limit atas nol. Untuk $f$ Riemann-integrable bounded, gunakan fungsi step bawah dan atas dari Darboux dengan perbedaan integral kecil. Terapkan squeeze pada rata-rata. Maka
+
+```math
+\lim_{n\to\infty}\frac1n\sum_{k=1}^n f(a_k)=\int_0^1 f(x)\,dx.
+```
+
+Ini pembuktian matematis sampling limit, tidak memerlukan prosedur komputasi.
+
+##### Dua keluarga problem kelengkapan tambahan
+
+**Removable discontinuities.** Misalkan $f$ terdefinisi di $[0,1]$ dan memiliki punctured limit $L_x$ pada setiap titik, relatif domain. Untuk $\epsilon\gt 0$, himpunan $A_\epsilon=\{x:|f(x)-L_x|\gt \epsilon\}$ harus berhingga. Jika takhingga, BW versi himpunan memberi titik akumulasi $x$. Pilih titik $y\in A_\epsilon$, $y\ne x$, sangat dekat dengan $x$, sehingga $f(y)$ mendekati $L_x$. Pilih titik $z\ne y,x$ sangat dekat dengan $y$, maka $f(z)$ mendekati $L_y$ sekaligus $L_x$. Ketaksamaan segitiga membuat $|f(y)-L_y|\le |f(y)-L_x|+|L_x-f(z)|+|f(z)-L_y|\lt \epsilon$, kontradiksi. Himpunan semua removable discontinuities adalah union countable dari $A_{1/n}$, sehingga countable.
+
+**BW dan global continuity.** Jika fungsi kontinu pada $[a,b]$ tidak bounded, pilih $x_n$ dengan $|f(x_n)|\gt n$. BW memberi subsequence $x_{n_k}\to x\in[a,b]$, sehingga kontinuitas mengharuskan $f(x_{n_k})\to f(x)$ terbatas, kontradiksi. Proof uniform continuity analog: jika gagal, pilih $x_n,y_n$ dengan $|x_n-y_n|\to0$ tetapi $|f(x_n)-f(y_n)|\ge\epsilon_0$; BW memberi subsequence berlimit sama bagi keduanya dan konflik dengan kontinuitas. Ini proof sequence alternatif terhadap teorema global CI.
+
+#### Latihan bertingkat
+
+##### A — limsup, liminf dan limit points
+
+**A1.** Hitung limsup/liminf $(-1)^n+2/n$.
+
+**A2.** Hitung limsup/liminf $n/(n+1)$.
+
+**A3.** Hitung limsup/liminf $(-1)^n n^2$ (extended real).
+
+**A4.** Barisan $a_{3k}=2$, $a_{3k+1}=-1$, $a_{3k+2}=5$. Hitung limit atas dan bawah.
+
+**A5.** Jika $a_n\ge0$ dan $\limsup a_n=0$, buktikan convergence.
+
+**A6.** Tentukan titik akumulasi $\{2+1/n:n\ge1\}$.
+
+**A7.** Tentukan titik akumulasi $\{(-1)^n/n:n\ge1\}$.
+
+**A8.** Tentukan titik akumulasi $\{1/n+1/m:n,m\ge1\}$, dengan pembuktian klasifikasi.
+
+**A9.** Berikan barisan bounded dengan tiga limit subsequence berbeda.
+
+**A10.** Berikan barisan yang limsup terhingga tetapi liminf $-\infty$.
+
+##### B — Iterasi dan Newton
+
+**B1.** Temukan fixed point $g(x)=x/3+2$.
+
+**B2.** Dari $x_0=0$, hitung error iterasi B1 pada langkah keempat.
+
+**B3.** Untuk $x_{n+1}=\sqrt{5+x_n}$ dan $x_0=1$, buktikan convergence dan temukan limit.
+
+**B4.** Tunjukkan $g(x)=\cos x$ contraction pada $[0,1]$ dan memetakan interval ke dirinya.
+
+**B5.** Untuk $g(x)=x-1$ pada $\mathbb R$, apakah ada fixed point? Hipotesis contraction mana yang gagal?
+
+**B6.** Arithmetic-geometric mean mulai $a_0=2,b_0=8$. Hitung satu langkah dan tunjukkan limit sama.
+
+**B7.** Newton untuk $\sqrt{10}$ mulai $x_0=4$; hitung $x_1,x_2$ eksak.
+
+**B8.** Newton untuk $f(x)=x^3-1$ dari $x_0=2$: hitung satu langkah dan beri kondisi convergence.
+
+**B9.** Continued fraction iterasi $x_{n+1}=1+2/(1+x_n)$, $x_0=1$. Tentukan limit dan dua langkah pertama.
+
+**B10.** Tentukan apakah power tower dengan base $a=2$ atau $a=1/2$ converge real terhingga.
+
+##### C — Pertumbuhan dan factorial
+
+**C1.** Buktikan $n^4/3^n\to0$.
+
+**C2.** Buktikan $5^n/n!\to0$ melalui rasio.
+
+**C3.** Hitung limit $7^{1/n}$ via Bernoulli.
+
+**C4.** Hitung $\lim_{n\to\infty}n^{1/n}$ melalui inequality kuadrat.
+
+**C5.** Hitung $\lim (1/4)^{1/n}$.
+
+**C6.** Hitung $\lim n(1/2)^n$.
+
+**C7.** Buktikan $H_n-\ln n\gt 0$.
+
+**C8.** Mengapa $H_n-\ln n$ menurun?
+
+**C9.** Gunakan log estimate untuk menentukan $\lim \ln(n!)/(n\ln n)$.
+
+**C10.** Apakah $(n!)^{1/n}/(n/e)\to1$ cukup untuk menyimpulkan $n!/(n/e)^n\to1$? Beri alasan.
+
+##### D — Sampling, perluasan dan integrasi
+
+**D1.** Hitung $\lim\frac1n\sum_{k=1}^n(k/n)^3$.
+
+**D2.** Hitung $\lim\sum_{k=1}^nn/(n+k)^2$.
+
+**D3.** Hitung $\lim\frac1n\sum_{k=1}^ne^{k/n}$.
+
+**D4.** Periksa apakah barisan konstan $a_n=1/2$ uniformly distributed pada $[0,1]$.
+
+**D5.** Jika barisan uniformly distributed, tentukan limit $(1/n)\sum a_k$.
+
+**D6.** Untuk barisan tersebut, tentukan limit rata-rata indikator interval $(1/4,3/4)$.
+
+**D7.** Buktikan fungsi $f(q)=q^2$ uniformly continuous pada rasional di $[-2,2]$ dan extension real-nya.
+
+**D8.** Jika $f$ continuous pada $[0,1]$, jelaskan mengapa barisan $f(x_n)$ bounded untuk $x_n\in[0,1]$ menggunakan BW.
+
+**D9.** Fungsi dengan seluruh punctured limits tersedia pada kompak. Mengapa himpunan titik defect lebih besar dari $1/10$ berhingga?
+
+**D10.** Jika $a_n\to a$ dan $f$ kontinu di $a$, buktikan $f(a_n)\to f(a)$.
+
+#### Pembahasan latihan
+
+##### A
+
+**A1.** Genap menuju satu, ganjil menuju minus satu; limsup satu, liminf minus satu.
+
+**A2.** Barisan menuju satu, sehingga kedua limit ekor satu.
+
+**A3.** Genap tumbuh $+\infty$, ganjil ke $-\infty$; tail sup dan inf masing-masing takhingga.
+
+**A4.** Ketiga nilai berulang tanpa henti, sehingga limsup lima dan liminf minus satu.
+
+**A5.** Tail sup menuju nol. Karena $0\le a_n\le u_n\to0$, teorema apit memberi convergence ke nol.
+
+**A6.** Titik dua, karena $2+1/n\to2$ dan setiap lingkungan titik lain akhirnya tidak memuat ekor; prefiks berhingga tidak memberi akumulasi lain.
+
+**A7.** Nol. Kedua subsequence bertanda menuju nol.
+
+**A8.** Titik akumulasi adalah nol dan $1/n$ untuk semua $n\ge1$. Semua $1/n$ diperoleh dengan menahan $n$ tetap dan $m\to\infty$; nol dari keduanya menuju takhingga. Untuk arah sebaliknya, ambil urutan pasangan berbeda yang menghasilkan titik berbeda menuju $L$. Jika salah satu indeks bounded, terdapat subsequence dengan indeks itu tetap dan indeks lain menuju takhingga, sehingga limit salah satu $1/n$. Jika keduanya unbounded dan tidak ada subsequence indeks bounded, keduanya menuju takhingga dan limit nol.
+
+**A9.** Ulangi pola $0,1,2$ tanpa henti.
+
+**A10.** Pilih $a_{2n}=1$ dan $a_{2n-1}=-n$. Limsup satu, liminf $-\infty$.
+
+##### B
+
+**B1.** $x=x/3+2$ memberi $x=3$. Contraction constant $1/3$.
+
+**B2.** Error $x_n-3=3^{-n}(x_0-3)$, sehingga error magnitude langkah empat $3/81=1/27$.
+
+**B3.** Fixed point positif $\ell=(1+\sqrt{21})/2$. Mulai satu, $x_1=\sqrt6\gt 1$ dan fungsi increasing, memetakan $[1,\ell]$ ke dirinya. Dengan induksi barisan meningkat bounded oleh $\ell$, sehingga converge dan fixed point tersebut.
+
+**B4.** $\cos x\in[\cos1,1]\subset[0,1]$. Pada interval itu $|\sin x|\le\sin1\lt 1$. MVT memberi contraction. Teorema menjamin fixed point unik.
+
+**B5.** Persamaan $x=x-1$ mustahil. Pemetaan Lipschitz constant satu, bukan kurang dari satu.
+
+**B6.** $a_1=\sqrt{16}=4$, $b_1=5$. AM–GM memberi nesting monoton; limit sama karena limit $B=(A+B)/2$.
+
+**B7.** $x_1=(4+10/4)/2=13/4$. Kemudian $x_2=(13/4+40/13)/2=329/104$. Keduanya di atas $\sqrt{10}$.
+
+**B8.** $x_1=2-(8-1)/12=17/12$. Pada $[1,2]$ fungsi increasing convex dan derivative positif. Dengan kondisi Newton yang dibuktikan, barisan menuju satu.
+
+**B9.** Fixed point $x=1+2/(1+x)$ memberi $x^2=3$, positif $\sqrt3$. Langkah pertama dua, kedua $1+2/3=5/3$. Teori alternating bounds tadi berlaku.
+
+**B10.** $2\gt e^{1/e}$, jadi tidak converge ke real terbatas. $1/2$ berada di antara $e^{-e}$ dan satu, jadi converge ke fixed point positif unik dari $x=(1/2)^x$.
+
+##### C
+
+**C1.** Rasio suku $(1+1/n)^4/3\to1/3\lt 1$. Ekor dibatasi barisan geometri yang menuju nol.
+
+**C2.** Rasio $5/(n+1)\to0$, sehingga ekor menyusut paling tinggi rasio tetap kurang dari satu.
+
+**C3.** Tulis $7^{1/n}=1+h_n$, $h_n\ge0$. Bernoulli memberi $7\ge1+nh_n$, jadi $h_n\le6/n\to0$.
+
+**C4.** $n=(1+h_n)^n\ge n(n-1)h_n^2/2$, jadi $h_n\le\sqrt{2/(n-1)}\to0$.
+
+**C5.** Reciprocal dari $4^{1/n}\to1$, sehingga limit satu.
+
+**C6.** Rasio $((n+1)/n)/2\to1/2$, maka limit nol.
+
+**C7.** $H_n$ lebih besar dari $\int_1^{n+1}dx/x=\ln(n+1)\gt \ln n$, melalui decreasing rectangle comparison.
+
+**C8.** Selisih $1/(n+1)-\int_n^{n+1}dx/x\lt 0$.
+
+**C9.** Gunakan bound $n\ln n-n+1\le\ln(n!)\le n\ln n-n+1+\ln n$, bagi dengan $n\ln n$; limit satu.
+
+**C10.** Tidak. Jika $r_n=\sqrt n$, maka $r_n^{1/n}\to1$ tetapi $r_n\to\infty$. Mengambil akar ke-$n$ dapat menghilangkan faktor subeksponensial; strong Stirling membutuhkan kontrol lebih tajam.
+
+##### D
+
+**D1.** Right Riemann sum $x^3$ pada $[0,1]$, limit $1/4$.
+
+**D2.** Tulis $\frac1n\sum(1+k/n)^{-2}$, limit $\int_0^1(1+x)^{-2}dx=1/2$.
+
+**D3.** Riemann sum $e^x$, limit $e-1$.
+
+**D4.** Tidak. Untuk interval $(0,1/4)$, proporsi nol bukan $1/4$.
+
+**D5.** Karena $f(x)=x$ kontinu, theorem sampling memberi $\int_0^1x dx=1/2$.
+
+**D6.** Definisi distribusi seragam memberi panjang interval $1/2$.
+
+**D7.** $|p^2-q^2|=|p-q||p+q|\le4|p-q|$. Jadi uniformly continuous pada domain rasional interval itu. Untuk $q_n\to x$, $q_n^2\to x^2$; extension $F(x)=x^2$.
+
+**D8.** Jika tidak bounded, pilih indeks dengan nilai absolut meningkat tanpa batas. BW pada $x_n$ memberi convergent subsequence dalam interval kompak; kontinuitas memberi subsequence nilai dengan limit finite, kontradiksi.
+
+**D9.** Jika takhingga, ada titik akumulasi $x$ dari himpunan itu. Punctured limit di $x$ memaksa fungsi dekat $x$ (kecuali $x$) hampir sama dengan $L_x$. Untuk anggota $y$ himpunan yang dekat $x$, nilai $f(y)$ dan punctured limit $L_y$ keduanya dekat $L_x$, sehingga defect kurang dari $1/10$, kontradiksi.
+
+**D10.** Untuk setiap $\epsilon\gt 0$, kontinuitas memberi $\delta\gt 0$ sehingga $|x-a|\lt \delta$ implies $|f(x)-f(a)|\lt \epsilon$. Karena convergence, $a_n$ akhirnya berada dalam $\delta$ itu. Maka nilai fungsi converge.
+
+#### Evaluasi mandiri
+
+**M1.** Hitung limsup/liminf $x_n=\sin(n\pi/2)$.
+
+**M2.** Tentukan seluruh titik akumulasi $\{1/n^2:n\ge1\}$.
+
+**M3.** Tunjukkan iterasi $g(x)=\frac14x+3$ converge dan peroleh fixed point.
+
+**M4.** Untuk $a=3,b=4$, dua barisan $a_{n+1}=\sqrt{a_nb_n}$ dan $b_{n+1}=(a_n+b_n)/2$ converge; berikan bukti dan bound limit sejak langkah pertama.
+
+**M5.** Newton untuk akar $x^2-7$ dari $x_0=3$: hitung satu iterasi.
+
+**M6.** Kenapa $|g'(x)|\lt 1$ pada seluruh real belum tentu menjamin fixed point? Berikan contoh.
+
+**M7.** Buktikan $n^5/4^n\to0$.
+
+**M8.** Hitung $\lim((n!)^{1/n}/n)$ dengan log integral estimate.
+
+**M9.** Buktikan fungsi rasional-domain $f(q)=3q+2$ uniformly continuous pada seluruh rasional, dan extension-nya.
+
+**M10.** Jika $a_n$ uniformly distributed pada $[0,1]$, hitung $\lim(1/n)\sum a_k^2$.
+
+#### Pembahasan evaluasi
+
+**M1.** Pola $1,0,-1,0$ berulang, limsup satu dan liminf minus satu.
+
+**M2.** Satu-satunya titik akumulasi nol. Ekor menuju nol, prefiks berhingga tidak memberi akumulasi lain.
+
+**M3.** Lipschitz constant $1/4\lt 1$ pada real lengkap. Fixed point dari $x=x/4+3$ ialah empat. Contraction theorem memberi convergence dari setiap real awal.
+
+**M4.** AM–GM memastikan nesting $a_n\le a_{n+1}\le b_{n+1}\le b_n$. Keduanya converge, dan persamaan limit dari arithmetic mean memaksa sama. Langkah pertama memberi $a_1=\sqrt{12}$, $b_1=7/2$, sehingga nilai limit berada pada interval $[\sqrt{12},7/2]$.
+
+**M5.** $x_1=\frac12(3+7/3)=8/3$.
+
+**M6.** Contoh $g(x)=x+1/(1+e^x)$. Derivative $1-e^x/(1+e^x)^2$, yaitu antara $3/4$ dan satu, strict kurang dari satu. Namun $g(x)-x\gt 0$ sehingga tidak ada fixed point. Tidak ada uniform $q\lt 1$ pada seluruh real.
+
+**M7.** Rasio $b_{n+1}/b_n=(1+1/n)^5/4\to1/4$. Ekor dibatasi geometri dengan rasio misalnya $1/2$, sehingga menuju nol.
+
+**M8.** Bound log factorial memberi $\frac1n\ln(n!)-\ln n\to-1$. Eksponensial kedua sisi menghasilkan $1/e$.
+
+**M9.** $|f(p)-f(q)|=3|p-q|$, sehingga pilih $\delta=\epsilon/3$. Extension kontinu $F(x)=3x+2$ karena untuk rasional $q_n\to x$, $3q_n+2\to3x+2$.
+
+**M10.** Fungsi $x^2$ Riemann-integrable pada interval, sehingga rata-rata sampling converge ke $\int_0^1x^2dx=1/3$.
+
+#### Gerbang penguasaan dan sumber
+
+Target minimal 8 dari 10 evaluasi dengan alasan. Anda harus mampu membedakan limsup dari maximum value actual, contraction pointwise dari uniform contraction, dan asymptotic akar factorial dari strong Stirling. Jika belum mampu, kembali ke proof yang menggunakan completeness/monotone convergence.
+
+R4 Spivak *Calculus* Ch22 actual hlm.452–470, terutama masalah 5–10 hlm.461–463, 12–29 hlm.463–468, 30–33 hlm.469–470; R7 Courant–Robbins VIII Supplement §2 hlm.469–472. R6 Ch11 adalah pengantar barisan/deret; unit ini mendalami dengan sumber rigor. Semua latihan baru dan solusi orisinal. Source correction: contraction memerlukan satu bound &lt;1 untuk semua pasangan, bukan sekadar pointwise strict; asymptotic akar factorial tidak bisa dipangkatkan kembali tanpa kontrol; power tower endpoint memerlukan proof tersendiri. Distribusi seragam dibuktikan sebagai matematika, bukan implementasi.
+
+### CII 9.1 C — Evaluasi barisan dan kelengkapan
+
+Deret takhingga akan dipelajari berikutnya. Sebelum itu, kita harus dapat membicarakan limit barisan secara ketat: kapan suatu barisan menuju bilangan tertentu, kapan suatu subsequence membantu, dan mengapa Cauchy criterion sah dalam bilangan real.
+
+#### 1. Petunjuk
+
+Empat kelompok utama, lima soal masing-masing. Untuk bukti limit, tuliskan kuantifier atau teorema yang benar. Untuk contoh counterexample, periksa bahwa semua hipotesis yang ingin dipertahankan memang berlaku.
+
+#### 2. Soal utama
+
+##### A — Limit dan subsequence
+
+**A1.** Buktikan dengan definisi epsilon–N bahwa $a_n=3+2/n$ menuju tiga.
+
+**A2.** Buktikan $a_n=n/(n+2)$ menuju satu dengan estimasi eksplisit.
+
+**A3.** Barisan $a_n=(-1)^n+1/n$. Tentukan dua limit subsequence dan simpulkan convergence.
+
+**A4.** Jika $a_n\to a$, $b_n\to b\ne0$, buktikan bahwa $a_n/b_n\to a/b$; jelaskan mengapa keberadaan pembagi harus diperiksa hanya untuk indeks cukup besar.
+
+**A5.** Gunakan kriteria sequential limit untuk menyangkal keberadaan $\lim_{x\to0}\sin(1/x)$.
+
+##### B — Monotone convergence dan kelengkapan
+
+**B1.** Buktikan barisan $a_1=1$, $a_{n+1}=(a_n+3)/2$ meningkat dan dibatasi atas. Tentukan limit.
+
+**B2.** Barisan $b_1=1$, $b_{n+1}=\sqrt{2+b_n}$. Buktikan monotone bounded, lalu tentukan limit.
+
+**B3.** Nyatakan dan buktikan Bolzano–Weierstrass untuk barisan real terbatas dengan interval bersarang dan indeks meningkat.
+
+**B4.** Buktikan jika setiap subsequence dari $a_n$ mempunyai subsequence lanjutan yang menuju $a$, maka $a_n\to a$.
+
+**B5.** Buktikan bahwa barisan real Cauchy terbatas, lalu gunakan Bolzano–Weierstrass untuk membuktikan convergence.
+
+##### C — limsup, liminf dan estimasi
+
+**C1.** Hitung $\limsup a_n$ dan $\liminf a_n$ untuk $a_n=(-1)^n(2+1/n)$.
+
+**C2.** Hitung limsup dan liminf dalam extended real untuk $a_n=(-1)^n n$.
+
+**C3.** Buktikan jika limsup dan liminf suatu barisan bounded berhingga sama dengan $L$, maka barisan converge ke $L$.
+
+**C4.** Buktikan $n^3/2^n\to0$ memakai rasio berurutan dan estimasi geometri.
+
+**C5.** Buktikan $\ln(n!)/(n\ln n)\to1$ untuk $n\ge2$ melalui integral comparison. Jangan mengasumsikan strong Stirling formula.
+
+##### D — Iterasi dan penerapan
+
+**D1.** Untuk $x_{n+1}=\frac12x_n+4$, temukan fixed point, rumus error, dan jumlah iterasi cukup untuk error kurang dari $10^{-3}$ bila $x_0=0$.
+
+**D2.** Jika $g:[a,b]\to[a,b]$ dengan $|g(x)-g(y)|\le q|x-y|$ untuk $0\le q\lt 1$, buktikan existence uniqueness fixed point melalui Cauchy.
+
+**D3.** Berikan contoh pemetaan interval ke dirinya yang mempunyai fixed point tetapi iterasi dari suatu titik tidak converge. Jelaskan hipotesis contraction yang gagal.
+
+**D4.** Gunakan jumlah Riemann untuk menentukan $\lim_{n\to\infty}\frac1n\sum_{k=1}^n(k/n)^2$.
+
+**D5.** Untuk $a\gt 0$ dan $x\gt 0$, definisikan $N(x)=\frac12(x+a/x)$. Buktikan $N(x)\ge\sqrt a$. Mengapa Newton ini setelah satu iterasi dapat dipakai untuk menghasilkan barisan menurun menuju $\sqrt a$?
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan setiap barisan real mempunyai subsequence monoton (tidak harus strict), dengan mengelompokkan indeks yang menjadi peak dari semua suku sesudahnya.
+
+**T2.** Buktikan kriteria sequential limit $\lim_{x\to a}f(x)=L$ ekuivalen dengan setiap barisan $x_n\to a$ pada domain dengan $x_n\ne a$ memenuhi $f(x_n)\to L$. Asumsikan $a$ titik akumulasi domain.
+
+**T3.** Jika $a_n$ Cauchy dan $b_n$ Cauchy di $\mathbb R$, buktikan $(a_n b_n)$ Cauchy tanpa menggunakan hasil bahwa keduanya konvergen.
+
+**T4.** Buktikan bahwa untuk $a\gt 1$ dan integer $m\ge1$, $n^m/a^n\to0$, dan gunakan untuk menyimpulkan dominasi polinomial oleh eksponensial. Jelaskan kaitannya dengan estimasi factorial.
+
+#### 4. Pembahasan A
+
+**A1.** Untuk setiap $\epsilon\gt 0$, pilih integer $N\gt 2/\epsilon$. Jika $n\ge N$, $|a_n-3|=2/n\le2/N\lt \epsilon$. Maka limit tiga.
+
+**A2.** $|a_n-1|=2/(n+2)\le2/n$ untuk $n\ge1$. Pilih $N\gt 2/\epsilon$, sehingga definisi terpenuhi.
+
+**A3.** Indeks genap: $a_{2k}=1+1/(2k)\to1$. Indeks ganjil: $a_{2k+1}=-1+1/(2k+1)\to-1$. Jika barisan konvergen, seluruh subsequence harus memiliki limit sama. Karena dua limit berbeda, barisan divergen.
+
+**A4.** Karena $b_n\to b\ne0$, ada $N_0$ dengan $|b_n-b|\lt |b|/2$, sehingga $|b_n|\gt |b|/2$ untuk indeks besar. Hitung
+
+```math
+\left|\frac{a_n}{b_n}-\frac ab\right|
+\le\frac{|a_n-a|}{|b_n|}
++\frac{|a|\,|b-b_n|}{|b|\,|b_n|}.
+```
+
+Dengan bound penyebut, kedua suku menuju nol. Jika beberapa $b_n$ awal nol, rasio bisa didefinisikan hanya pada ekor atau diisi nilai sebarang untuk indeks awal; limit tidak bergantung pada prefiks berhingga.
+
+**A5.** Ambil $x_n=1/(2\pi n+\pi/2)$ dan $y_n=1/(2\pi n+3\pi/2)$. Keduanya menuju nol melalui positif. Akan tetapi $\sin(1/x_n)=1$, $\sin(1/y_n)=-1$. Kriteria sequential menolak limit dua sisi, bahkan limit kanan.
+
+#### 5. Pembahasan B
+
+**B1.** Jika $a_n\lt 3$, maka $a_{n+1}=(a_n+3)/2\lt 3$ dan $a_{n+1}-a_n=(3-a_n)/2\gt 0$. Dari $a_1=1\lt 3$, induksi memberi meningkat dan upper bound tiga. Monotone convergence memberi limit $L$. Lewat continuity recurrence, $L=(L+3)/2$, sehingga $L=3$.
+
+**B2.** Dari $b_1=1$, $b_2=\sqrt3\gt 1$. Fungsi $x\mapsto\sqrt{2+x}$ meningkat pada $[1,2]$ dan memetakan interval itu ke sendiri. Induksi memberi $b_{n+1}\ge b_n$ dan $b_n\le2$. Limit $L$ memenuhi $L=\sqrt{2+L}$. Maka $L^2-L-2=0$, akar dua atau minus satu. Karena $L\ge1$, limit dua.
+
+**B3.** Suatu barisan bounded seluruhnya berada pada interval tertutup $[a,b]$. Belah interval menjadi dua sama panjang; sedikitnya satu bagian mengandung takhingga banyak suku. Pilih bagian itu sebagai $I_1$ lalu ulangi, menghasilkan interval tertutup nested $I_k$ dengan panjang $(b-a)/2^k$. Dengan kelengkapan (nested interval property), terdapat titik $L$ dalam semua interval. Pilih indeks $n_k\gt n_{k-1}$ dengan $a_{n_k}\in I_k$, mungkin karena tiap $I_k$ mempunyai takhingga banyak indeks. Maka $|a_{n_k}-L|\le |I_k|\to0$. Ini subsequence konvergen.
+
+**B4.** Andaikan $a_n$ tidak menuju $a$. Maka ada $\epsilon\gt 0$ dan takhingga banyak indeks dengan $|a_n-a|\ge\epsilon$. Ambil subsequence seluruhnya dari indeks tersebut. Setiap subsequence lanjut tetap berjarak minimal $\epsilon$ dari $a$, sehingga tidak dapat menuju $a$. Kontradiksi hipotesis.
+
+**B5.** Dari Cauchy criterion untuk $\epsilon=1$, pilih $N$ sehingga $|a_n-a_N|\lt 1$ bagi $n\ge N$. Ekor bounded; prefiks berhingga juga bounded, jadi seluruh barisan bounded. BW memberi subsequence $a_{n_k}\to L$. Untuk $\epsilon\gt 0$, pilih indeks ambang Cauchy sehingga $|a_m-a_n|\lt \epsilon/2$ bagi keduanya besar. Pilih $n_k$ melebihi ambang dengan $|a_{n_k}-L|\lt \epsilon/2$. Maka bagi setiap $n$ besar,
+
+```math
+|a_n-L|\le|a_n-a_{n_k}|+|a_{n_k}-L|\lt \epsilon.
+```
+
+Jadi barisan converge ke $L$.
+
+#### 6. Pembahasan C
+
+**C1.** Subsequences genap menuju dua, ganjil menuju minus dua. Tidak ada limit cluster lain karena setiap indeks genap atau ganjil, dan kedua ekor berada makin dekat nilai itu. Maka $\limsup a_n=2$, $\liminf a_n=-2$.
+
+**C2.** Suku genap tumbuh ke $+\infty$, ganjil ke $-\infty$. Setiap tail unbounded atas dan bawah, sehingga limsup $+\infty$, liminf $-\infty$.
+
+**C3.** Definisikan $u_n=\sup_{k\ge n}a_k$, $\ell_n=\inf_{k\ge n}a_k$. Karena bounded, kedua angka real terdefinisi. Jika $\limsup a_n=\liminf a_n=L$, berarti $u_n\to L$ dan $\ell_n\to L$. Karena $\ell_n\le a_n\le u_n$, teorema apit memberi $a_n\to L$.
+
+**C4.** Untuk $b_n=n^3/2^n\gt 0$, rasio
+
+```math
+\frac{b_{n+1}}{b_n}=\frac12(1+1/n)^3\to\frac12.
+```
+
+Ada $N$ sehingga rasio untuk $n\ge N$ paling tinggi $3/4$. Maka $0\le b_n\le b_N(3/4)^{n-N}\to0$.
+
+**C5.** Karena $\ln x$ meningkat pada $[1,\infty)$,
+
+```math
+\int_1^n\ln x\,dx\le\sum_{k=1}^n\ln k
+\le\int_1^n\ln x\,dx+\ln n.
+```
+
+Integral $n\ln n-n+1$. Bagi semuanya dengan $n\ln n\gt 0$. Kedua sisi menuju satu karena $1/\ln n\to0$ dan $\ln n/(n\ln n)=1/n\to0$. Ini asymptotic log factorial, bukan strong Stirling formula untuk factorial itu sendiri.
+
+#### 7. Pembahasan D
+
+**D1.** Fixed point $x_*=8$. Error $e_n=x_n-8$ memenuhi $e_{n+1}=e_n/2$. Dari $x_0=0$, $|e_n|=8/2^n$. Agar kurang dari $10^{-3}$, perlu $2^n\gt 8000$. $2^{12}=4096$, $2^{13}=8192$, jadi $n=13$ cukup dan minimal.
+
+**D2.** Pilih $x_0\in[a,b]$. Semua iterasi $x_{n+1}=g(x_n)$ tetap di interval. Jarak berurutan memenuhi
+
+```math
+|x_{n+1}-x_n|\le q^n|x_1-x_0|.
+```
+
+Untuk $m\gt n$, jumlah ekor geometri memberi $|x_m-x_n|\le q^n|x_1-x_0|/(1-q)\to0$. Barisan Cauchy dan real lengkap; limit $L$ tetap di interval tertutup. Pemetaan Lipschitz kontinu, sehingga $g(L)=L$. Jika ada fixed point $L_1,L_2$, $|L_1-L_2|\le q|L_1-L_2|$, memaksa kesamaan.
+
+**D3.** $g(x)=1-x$ pada $[0,1]$, fixed point $1/2$. Dari $x_0=0$, iterasi bergantian $0,1,0,1,\ldots$. Lipschitz constant satu, tidak ada contraction constant kurang dari satu pada interval ini.
+
+**D4.** Ekspresi adalah jumlah Riemann kanan fungsi $x^2$ pada $[0,1]$ dengan lebar $1/n$. Mesh menuju nol, sehingga limit integral $\int_0^1x^2dx=1/3$.
+
+**D5.** Dari $(x-\sqrt a)^2\ge0$, $x+a/x\ge2\sqrt a$ setelah membagi $x\gt 0$. Jadi $N(x)\ge\sqrt a$. Jika $x\ge\sqrt a$, maka $a/x\le x$, sehingga $N(x)\le x$. Setelah iterasi pertama, barisan menurun bounded bawah $\sqrt a$, maka converge ke $L\ge\sqrt a$. Kontinuitas $N$ pada domain positif memberi $L=(L+a/L)/2$, sehingga $L^2=a$ dan $L=\sqrt a$.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Sebut indeks $n$ peak jika $a_n\ge a_m$ untuk semua $m\gt n$. Jika ada takhingga banyak peak, ambil indeks peak menaik. Nilai pada setiap peak berikutnya tidak lebih besar dari peak sebelumnya; subsequence nonincreasing. Jika peak berhingga, setelah peak terakhir setiap indeks memiliki suatu indeks lebih besar dengan nilai lebih besar. Pilih indeks pertama setelahnya, lalu berulang pilih indeks berikutnya yang bernilai lebih besar. Ini subsequence strict increasing. Kedua kasus memberi subsequence monoton.
+
+**T2.** Jika limit fungsi $L$, untuk setiap $\epsilon\gt 0$ terdapat $\delta\gt 0$ sehingga $0\lt |x-a|\lt \delta$ pada domain mengimplikasikan $|f(x)-L|\lt \epsilon$. Barisan $x_n\to a$, $x_n\ne a$, akhirnya masuk lingkungan tersebut, jadi $f(x_n)\to L$.
+
+Sebaliknya, andaikan limit fungsi gagal. Ada $\epsilon_0\gt 0$ sehingga untuk setiap $\delta\gt 0$ terdapat titik domain $x$ dengan $0\lt |x-a|\lt \delta$ tetapi $|f(x)-L|\ge\epsilon_0$. Pilih $\delta=1/n$ dan titik $x_n$ yang bersesuaian. Maka $x_n\to a$ dan $x_n\ne a$, tetapi $f(x_n)$ tidak menuju $L$, bertentangan dengan hipotesis. Asumsi titik akumulasi memastikan masalah limit tidak menjadi pernyataan kosong.
+
+**T3.** Barisan Cauchy bounded, sehingga ada batas $A,B\gt 0$ untuk nilai absolut kedua barisan. Untuk $m,n$ besar,
+
+```math
+|a_nb_n-a_mb_m|
+\le |a_n|\,|b_n-b_m|+|b_m|\,|a_n-a_m|.
+```
+
+Pilih ambang sehingga kedua selisih lebih kecil dari $\epsilon/(A+B)$, yang mungkin oleh Cauchy. Lalu ruas kanan kurang dari $\epsilon$. Ini membuktikan product Cauchy langsung.
+
+**T4.** Untuk $b_n=n^m/a^n$,
+
+```math
+\frac{b_{n+1}}{b_n}=\frac1a(1+1/n)^m\to1/a\lt 1.
+```
+
+Pilih $q$ dengan $1/a\lt q\lt 1$. Untuk $n$ besar, rasio $\le q$, sehingga $b_n\le b_Nq^{n-N}\to0$. Prinsip sama untuk $a^n/n!$: rasio $a/(n+1)\to0$, jadi $a^n/n!\to0$ bagi setiap $a\gt 0$. Dominasi factorial atas exp tetap berbeda dari formula Stirling yang lebih presisi.
+
+#### 9. Gerbang penguasaan dan kredit
+
+Target minimal 64/80 poin utama dan 14/20 tiap kelompok; tantangan memperdalam proof methodology. Jika Anda belum dapat memilih antara BW, monotone convergence dan Cauchy criterion, ulangi hipotesis dan buat contoh yang memenuhi salah satu tetapi tidak lainnya.
+
+Kredit R6 Zegarelli Ch11 hlm.243–260; R4 Spivak Ch22 hlm.452–470; R7 Courant–Robbins Supplement VIII §2 hlm.469–472. Semua soal/solusi orisinal, memperdalam completeness yang digunakan di Calculus I tanpa mengulang unit lama. Strong Stirling, power series dan infinite products masih pada bab berikutnya.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

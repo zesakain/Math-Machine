@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 65/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 86/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -38,8 +38,8 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII05 — Rasional, pecahan parsial dan rasionalisasi | 9 | 9 | 0 |
 | CII06 — Integral tak wajar, konvergensi dan integral khusus | 12 | 12 | 0 |
 | CII07 — Aplikasi integral: luas, volume dan permukaan revolusi | 10 | 10 | 0 |
-| CII08 — Kurva parametrik, panjang, kelengkungan dan orbit | 12 | 0 | 12 |
-| CII09 — Barisan takhingga dan kelengkapan | 9 | 0 | 9 |
+| CII08 — Kurva parametrik, panjang, kelengkungan dan orbit | 12 | 12 | 0 |
+| CII09 — Barisan takhingga dan kelengkapan | 9 | 9 | 0 |
 | CII10 — Deret numerik dan uji konvergensi | 15 | 0 | 15 |
 | CII11 — Taylor polinomial, aproksimasi dan galat | 10 | 0 | 10 |
 | CII12 — Konvergensi seragam dan pertukaran limit | 9 | 0 | 9 |
@@ -55,7 +55,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **65** | **180** |
+| **Total** | **245** | **86** | **159** |
 
 ## Rincian unit
 
@@ -165,32 +165,32 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII08.01 | Kurva vektor, parameter, velocity/acceleration/speed dan orientasi regular, basis LA prasyarat | pendalaman | R4 Ch12 Appendix hlm.244–252; R5b §7.3 hlm.268–276; R3 XXII–XXIII hlm.249–275 | Terbuka |
-| CII08.02 | Arc length graph via polygon sums, C¹ dan uniform continuity, chord vs arc | pendalaman | R6 Ch9 hlm.215–217; R4 Ch19 hlm.388–398; R3 XXIII hlm.263–275 | Terbuka |
-| CII08.03 | Arc length parametrik/inverse graph dan monotone reparam invariance, vertical tangents | pendalaman | R4 Ch19 hlm.388–398; R5b §7.3 hlm.268–276; R3 XXIII hlm.263–275 | Terbuka |
-| CII08.04 | Polar arc length dan improper endpoints, cardioid/spiral/astroid/circle | pendalaman | R3 XXIII hlm.263–275; R4 Ch19 hlm.388–398 | Terbuka |
-| CII08.05 | Unit speed, arc-length parameter, unit tangent dan derivative normal | pendalaman | R5b §7.3 hlm.268–276; R3 XXII hlm.249–262 | Terbuka |
-| CII08.06 | Signed curvature vs magnitude, κ formula graph/param, cusp/κ=0 boundary, concavity not curvature | pendalaman | R3 XXII hlm.249–262; R5b §7.3 hlm.268–276 | Terbuka |
-| CII08.07 | Osculating center through second-order contact, radius/sign, graph/vertical branch, circle/catenary/cycloid | pendalaman | R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398 | Terbuka |
-| CII08.08 | Catenary, tractrix, cycloid dan hyperbolic arc cases, nonoverlap/multiplicity and units | pendalaman | R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398 | Terbuka |
-| CII08.09 | Kepler area law from polar area + determinant, central acceleration iff constant angular momentum with r>0 | pendalaman | R4 Ch17 hlm.330–338 | Terbuka |
-| CII08.10 | Inverse-square orbit conic using angle parameter, M≠0, monotone angle branch, radial degeneracy | pendalaman | R4 Ch17 hlm.334–338 | Terbuka |
-| CII08.11 | Kepler third law for elliptical orbits, converse conic under central force, physical assumptions | pendalaman | R4 Ch17 hlm.336–338 | Terbuka |
-| CII08.12 | Asesmen curve/length/curvature/orbit with hypotheses | asesmen | R6 Ch9 hlm.215–217; R3 XXII–XXIII hlm.249–275; R4 Ch17 hlm.330–338, Ch19 hlm.388–408; R5b §7.3 hlm.268–276 | Terbuka |
+| CII08.01 | Kurva vektor, parameter, velocity/acceleration/speed dan orientasi regular, basis LA prasyarat | pendalaman | R4 Ch12 Appendix hlm.244–252; R5b §7.3 hlm.268–276; R3 XXII–XXIII hlm.249–275 | Terbit: [CII08 A](ch08-01a-curve-arclength.md) |
+| CII08.02 | Arc length graph via polygon sums, C¹ dan uniform continuity, chord vs arc | pendalaman | R6 Ch9 hlm.215–217; R4 Ch19 hlm.388–398; R3 XXIII hlm.263–275 | Terbit: [CII08 A](ch08-01a-curve-arclength.md) |
+| CII08.03 | Arc length parametrik/inverse graph dan monotone reparam invariance, vertical tangents | pendalaman | R4 Ch19 hlm.388–398; R5b §7.3 hlm.268–276; R3 XXIII hlm.263–275 | Terbit: [CII08 A](ch08-01a-curve-arclength.md) |
+| CII08.04 | Polar arc length dan improper endpoints, cardioid/spiral/astroid/circle | pendalaman | R3 XXIII hlm.263–275; R4 Ch19 hlm.388–398 | Terbit: [CII08 A](ch08-01a-curve-arclength.md) |
+| CII08.05 | Unit speed, arc-length parameter, unit tangent dan derivative normal | pendalaman | R5b §7.3 hlm.268–276; R3 XXII hlm.249–262 | Terbit: [CII08 A](ch08-01a-curve-arclength.md) |
+| CII08.06 | Signed curvature vs magnitude, κ formula graph/param, cusp/κ=0 boundary, concavity not curvature | pendalaman | R3 XXII hlm.249–262; R5b §7.3 hlm.268–276 | Terbit: [CII08 B](ch08-01b-curvature-orbits.md) |
+| CII08.07 | Osculating center through second-order contact, radius/sign, graph/vertical branch, circle/catenary/cycloid | pendalaman | R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398 | Terbit: [CII08 B](ch08-01b-curvature-orbits.md) |
+| CII08.08 | Catenary, tractrix, cycloid dan hyperbolic arc cases, nonoverlap/multiplicity and units | pendalaman | R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398 | Terbit: [CII08 B](ch08-01b-curvature-orbits.md) |
+| CII08.09 | Kepler area law from polar area + determinant, central acceleration iff constant angular momentum with r>0 | pendalaman | R4 Ch17 hlm.330–338 | Terbit: [CII08 B](ch08-01b-curvature-orbits.md) |
+| CII08.10 | Inverse-square orbit conic using angle parameter, M≠0, monotone angle branch, radial degeneracy | pendalaman | R4 Ch17 hlm.334–338 | Terbit: [CII08 B](ch08-01b-curvature-orbits.md) |
+| CII08.11 | Kepler third law for elliptical orbits, converse conic under central force, physical assumptions | pendalaman | R4 Ch17 hlm.336–338 | Terbit: [CII08 B](ch08-01b-curvature-orbits.md) |
+| CII08.12 | Asesmen curve/length/curvature/orbit with hypotheses | asesmen | R6 Ch9 hlm.215–217; R3 XXII–XXIII hlm.249–275; R4 Ch17 hlm.330–338, Ch19 hlm.388–408; R5b §7.3 hlm.268–276 | Terbit: [CII08 C](ch08-01c-mastery.md) |
 
 ### CII09 — Barisan takhingga dan kelengkapan
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII09.01 | Definisi ε–N dan index, limit uniqueness/laws and boundedness, sequential function limits with precise domain | pendalaman | R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470 | Terbuka |
-| CII09.02 | Monotone bounded convergence, subsequence, peak points dan monotone subsequence theorem | pendalaman | R4 Ch22 hlm.452–470 | Terbuka |
-| CII09.03 | Bolzano–Weierstrass for bounded sequences, extraction, proofs and nonexample | pendalaman | R4 Ch22 hlm.452–470; CI03 completeness prasyarat | Terbuka |
-| CII09.04 | Cauchy criterion iff convergence in R, proof via completeness/BW | pendalaman | R4 Ch22 hlm.452–470 | Terbuka |
-| CII09.05 | limsup/liminf and extended values, characterization via tail sup/inf, oscillation | pendalaman | R4 Ch22 hlm.452–470 | Terbuka |
-| CII09.06 | Nested sequences, fixed point/contraction proof, rates and Newton example conditions | pendalaman | R4 Ch22 hlm.452–470 | Terbuka |
-| CII09.07 | Asymptotic scales exp/powers/log, factorial and log factorial bounds, sequence ratios | pendalaman | R7 VIII Supplement §2 hlm.469–472; R4 Ch22 hlm.452–470 | Terbuka |
-| CII09.08 | Riemann sum limits and extension real exponent, Stirling preliminary only | pendalaman | R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472 | Terbuka |
-| CII09.09 | Asesmen sequential convergence, Cauchy, subsequence, estimates dan asymptotic | asesmen | R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472 | Terbuka |
+| CII09.01 | Definisi ε–N dan index, limit uniqueness/laws and boundedness, sequential function limits with precise domain | pendalaman | R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470 | Terbit: [CII09 A](ch09-01a-sequence-completeness.md) |
+| CII09.02 | Monotone bounded convergence, subsequence, peak points dan monotone subsequence theorem | pendalaman | R4 Ch22 hlm.452–470 | Terbit: [CII09 A](ch09-01a-sequence-completeness.md) |
+| CII09.03 | Bolzano–Weierstrass for bounded sequences, extraction, proofs and nonexample | pendalaman | R4 Ch22 hlm.452–470; CI03 completeness prasyarat | Terbit: [CII09 A](ch09-01a-sequence-completeness.md) |
+| CII09.04 | Cauchy criterion iff convergence in R, proof via completeness/BW | pendalaman | R4 Ch22 hlm.452–470 | Terbit: [CII09 A](ch09-01a-sequence-completeness.md) |
+| CII09.05 | limsup/liminf and extended values, characterization via tail sup/inf, oscillation | pendalaman | R4 Ch22 hlm.452–470 | Terbit: [CII09 B](ch09-01b-iteration-asymptotic-sampling.md) |
+| CII09.06 | Nested sequences, fixed point/contraction proof, rates and Newton example conditions | pendalaman | R4 Ch22 hlm.452–470 | Terbit: [CII09 B](ch09-01b-iteration-asymptotic-sampling.md) |
+| CII09.07 | Asymptotic scales exp/powers/log, factorial and log factorial bounds, sequence ratios | pendalaman | R7 VIII Supplement §2 hlm.469–472; R4 Ch22 hlm.452–470 | Terbit: [CII09 B](ch09-01b-iteration-asymptotic-sampling.md) |
+| CII09.08 | Riemann sum limits and extension real exponent, Stirling preliminary only | pendalaman | R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472 | Terbit: [CII09 B](ch09-01b-iteration-asymptotic-sampling.md) |
+| CII09.09 | Asesmen sequential convergence, Cauchy, subsequence, estimates dan asymptotic | asesmen | R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472 | Terbit: [CII09 C](ch09-01c-mastery.md) |
 
 ### CII10 — Deret numerik dan uji konvergensi
 

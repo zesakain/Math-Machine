@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 65/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 86/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -27,7 +27,13 @@
 - [CII 7.1 A — Luas, penampang, disk/washer dan shell](ch07-01a-area-volume.md)
 - [CII 7.1 B — Permukaan revolusi, centroid dan kerja berbobot](ch07-01b-revolution-centroid.md)
 - [CII 7.1 C — Evaluasi integratif aplikasi integral](ch07-01c-mastery.md)
-- **Berikutnya:** CII 8.1 — Kurva, arclength, curvature dan orbit.
+- [CII 8.1 A — Kurva parametrik, arclength dan unit speed](ch08-01a-curve-arclength.md)
+- [CII 8.1 B — Kelengkungan, oskulasi dan orbit konik Kepler](ch08-01b-curvature-orbits.md)
+- [CII 8.1 C — Evaluasi integratif kurva dan orbit](ch08-01c-mastery.md)
+- [CII 9.1 A — Barisan, subsequence, BW dan Cauchy](ch09-01a-sequence-completeness.md)
+- [CII 9.1 B — Limsup/liminf, iterasi, asymptotic dan sampling](ch09-01b-iteration-asymptotic-sampling.md)
+- [CII 9.1 C — Evaluasi integratif barisan](ch09-01c-mastery.md)
+- **Berikutnya:** CII 10.1 — Deret numerik dan uji konvergensi.
 
 ## Urutan bab
 

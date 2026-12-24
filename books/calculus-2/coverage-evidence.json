@@ -773,5 +773,256 @@
     ],
     "audit": "Actual R6 Ch9–10 pp204–240, R4 Ch13 polar area/Ch19 Appendix pp402–408 and R7 VIII Supplement §1 pp462–468. Cumulative 24+4 solved source types, exact area/volume/centroid/units, washer vs shell overlaps, frustum proof conditions, sphere zone/horn and Cavalieri. Finite regular region scope; Fubini later.",
     "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.01": {
+    "source_pages": "R4 Ch12 Appendix hlm.244–252; R5b §7.3 hlm.268–276; R3 XXII–XXIII hlm.249–275",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01a-curve-arclength.md",
+        "heading": "Kurva vektor, kecepatan, dan orientasi (CII08.01)"
+      }
+    ],
+    "audit": "Actual R4 Ch12 App pp244–252, Ch13 pp277–278,282–284 and Ch19 pp390–391, R5b §7.3 pp268–276 actual primary reread, R3 XXII–XXIII pp249–275, R6 Ch9 pp215–217. Vector rules/velocity/speed/regularity, polygon supremum proof uniform derivative and MVT, graph and param length including improper endpoints, monotone reparam/repeated traversal, polar radial cusp and special curve families, unit speed tangent/normal. Source problem families actual; curvature later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.02": {
+    "source_pages": "R6 Ch9 hlm.215–217; R4 Ch19 hlm.388–398; R3 XXIII hlm.263–275",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01a-curve-arclength.md",
+        "heading": "Panjang busur sebagai supremum panjang poligon (CII08.02)"
+      }
+    ],
+    "audit": "Actual R4 Ch12 App pp244–252, Ch13 pp277–278,282–284 and Ch19 pp390–391, R5b §7.3 pp268–276 actual primary reread, R3 XXII–XXIII pp249–275, R6 Ch9 pp215–217. Vector rules/velocity/speed/regularity, polygon supremum proof uniform derivative and MVT, graph and param length including improper endpoints, monotone reparam/repeated traversal, polar radial cusp and special curve families, unit speed tangent/normal. Source problem families actual; curvature later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.03": {
+    "source_pages": "R4 Ch19 hlm.388–398; R5b §7.3 hlm.268–276; R3 XXIII hlm.263–275",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01a-curve-arclength.md",
+        "heading": "Panjang kurva parametrik dan parameterisasi ulang (CII08.03)"
+      }
+    ],
+    "audit": "Actual R4 Ch12 App pp244–252, Ch13 pp277–278,282–284 and Ch19 pp390–391, R5b §7.3 pp268–276 actual primary reread, R3 XXII–XXIII pp249–275, R6 Ch9 pp215–217. Vector rules/velocity/speed/regularity, polygon supremum proof uniform derivative and MVT, graph and param length including improper endpoints, monotone reparam/repeated traversal, polar radial cusp and special curve families, unit speed tangent/normal. Source problem families actual; curvature later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.04": {
+    "source_pages": "R3 XXIII hlm.263–275; R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01a-curve-arclength.md",
+        "heading": "Kurva polar dan panjang busurnya (CII08.04)"
+      }
+    ],
+    "audit": "Actual R4 Ch12 App pp244–252, Ch13 pp277–278,282–284 and Ch19 pp390–391, R5b §7.3 pp268–276 actual primary reread, R3 XXII–XXIII pp249–275, R6 Ch9 pp215–217. Vector rules/velocity/speed/regularity, polygon supremum proof uniform derivative and MVT, graph and param length including improper endpoints, monotone reparam/repeated traversal, polar radial cusp and special curve families, unit speed tangent/normal. Source problem families actual; curvature later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.05": {
+    "source_pages": "R5b §7.3 hlm.268–276; R3 XXII hlm.249–262",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01a-curve-arclength.md",
+        "heading": "Parameter panjang busur, singgung satuan, dan normal (CII08.05)"
+      }
+    ],
+    "audit": "Actual R4 Ch12 App pp244–252, Ch13 pp277–278,282–284 and Ch19 pp390–391, R5b §7.3 pp268–276 actual primary reread, R3 XXII–XXIII pp249–275, R6 Ch9 pp215–217. Vector rules/velocity/speed/regularity, polygon supremum proof uniform derivative and MVT, graph and param length including improper endpoints, monotone reparam/repeated traversal, polar radial cusp and special curve families, unit speed tangent/normal. Source problem families actual; curvature later.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.06": {
+    "source_pages": "R3 XXII hlm.249–262; R5b §7.3 hlm.268–276",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01b-curvature-orbits.md",
+        "heading": "6. Kelengkungan bertanda dan besarnya kelengkungan"
+      }
+    ],
+    "audit": "Actual R4 Ch17 pp330–338 reread all four theorems, R3 XXII–XXIII pp249–275 and R5b §7.3 pp268–276. Signed/magnitude graph/param curvature proof, vertical/cusp/zero, osculating second jet, catenary/tractrix/cycloid/astroid/spiral/hyperbola cases, Kepler oriented area central iff, inverse-square Binet/angle nonzero M and conic converse, ellipse period and radial degeneracy. No weapon application; ordinary astronomy mathematics.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.07": {
+    "source_pages": "R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01b-curvature-orbits.md",
+        "heading": "7. Lingkaran oskulasi dan pusat kelengkungan"
+      }
+    ],
+    "audit": "Actual R4 Ch17 pp330–338 reread all four theorems, R3 XXII–XXIII pp249–275 and R5b §7.3 pp268–276. Signed/magnitude graph/param curvature proof, vertical/cusp/zero, osculating second jet, catenary/tractrix/cycloid/astroid/spiral/hyperbola cases, Kepler oriented area central iff, inverse-square Binet/angle nonzero M and conic converse, ellipse period and radial degeneracy. No weapon application; ordinary astronomy mathematics.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.08": {
+    "source_pages": "R3 XXII–XXIII hlm.249–275; R4 Ch19 hlm.388–398",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01b-curvature-orbits.md",
+        "heading": "8. Kurva khusus: catenary, tractrix, cycloid dan astroid"
+      }
+    ],
+    "audit": "Actual R4 Ch17 pp330–338 reread all four theorems, R3 XXII–XXIII pp249–275 and R5b §7.3 pp268–276. Signed/magnitude graph/param curvature proof, vertical/cusp/zero, osculating second jet, catenary/tractrix/cycloid/astroid/spiral/hyperbola cases, Kepler oriented area central iff, inverse-square Binet/angle nonzero M and conic converse, ellipse period and radial degeneracy. No weapon application; ordinary astronomy mathematics.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.09": {
+    "source_pages": "R4 Ch17 hlm.330–338",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01b-curvature-orbits.md",
+        "heading": "9. Gerak planet dan hukum luas Kepler"
+      }
+    ],
+    "audit": "Actual R4 Ch17 pp330–338 reread all four theorems, R3 XXII–XXIII pp249–275 and R5b §7.3 pp268–276. Signed/magnitude graph/param curvature proof, vertical/cusp/zero, osculating second jet, catenary/tractrix/cycloid/astroid/spiral/hyperbola cases, Kepler oriented area central iff, inverse-square Binet/angle nonzero M and conic converse, ellipse period and radial degeneracy. No weapon application; ordinary astronomy mathematics.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.10": {
+    "source_pages": "R4 Ch17 hlm.334–338",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01b-curvature-orbits.md",
+        "heading": "10. Hukum kuadrat terbalik dan orbit konik"
+      }
+    ],
+    "audit": "Actual R4 Ch17 pp330–338 reread all four theorems, R3 XXII–XXIII pp249–275 and R5b §7.3 pp268–276. Signed/magnitude graph/param curvature proof, vertical/cusp/zero, osculating second jet, catenary/tractrix/cycloid/astroid/spiral/hyperbola cases, Kepler oriented area central iff, inverse-square Binet/angle nonzero M and conic converse, ellipse period and radial degeneracy. No weapon application; ordinary astronomy mathematics.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.11": {
+    "source_pages": "R4 Ch17 hlm.336–338",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01b-curvature-orbits.md",
+        "heading": "11. Hukum ketiga Kepler dan batas model"
+      }
+    ],
+    "audit": "Actual R4 Ch17 pp330–338 reread all four theorems, R3 XXII–XXIII pp249–275 and R5b §7.3 pp268–276. Signed/magnitude graph/param curvature proof, vertical/cusp/zero, osculating second jet, catenary/tractrix/cycloid/astroid/spiral/hyperbola cases, Kepler oriented area central iff, inverse-square Binet/angle nonzero M and conic converse, ellipse period and radial degeneracy. No weapon application; ordinary astronomy mathematics.",
+    "assessment": "58+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII08.12": {
+    "source_pages": "R6 Ch9 hlm.215–217; R3 XXII–XXIII hlm.249–275; R4 Ch17 hlm.330–338, Ch19 hlm.388–408; R5b §7.3 hlm.268–276",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch08-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch08-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch08-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R6 Ch9 pp215–217, R4 Ch12 App pp244–252, Ch17 pp330–338, Ch19 pp388–398, R3 XXII–XXIII pp249–275 and R5b §7.3 pp268–276. 24+4 cumulative exercises/solutions; exact length/curvature/orbit determinant and proof checks; domain regularity and orientation.",
+    "assessment": "24+4 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.01": {
+    "source_pages": "R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01a-sequence-completeness.md",
+        "heading": "CII09.01 — Apa yang dimaksud dengan limit barisan?"
+      },
+      {
+        "path": "books/calculus-2/ch09-01a-sequence-completeness.md",
+        "heading": "CII09.01 (lanjutan) — Hukum limit dan hubungan barisan–fungsi"
+      }
+    ],
+    "audit": "Actual R6 Ch11 pp243–260 and R4 Ch22 pp452–470 full actual exercises; epsilon-N uniqueness/boundedness/laws, integer eventual constant, sequential function criterion, squeeze, monotone theorem, subsequences including dense blocks, peak proof and BW bisection, accumulation/repetition, compact continuity, Cauchy iff convergence and Q incompleteness, uniform extension rationals lemma. Frozen map labels reconciled to grouped headings; remaining Sch22 families in B.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.02": {
+    "source_pages": "R4 Ch22 hlm.452–470",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01a-sequence-completeness.md",
+        "heading": "CII09.02 — Barisan monoton, subbarisan dan teorema puncak"
+      }
+    ],
+    "audit": "Actual R6 Ch11 pp243–260 and R4 Ch22 pp452–470 full actual exercises; epsilon-N uniqueness/boundedness/laws, integer eventual constant, sequential function criterion, squeeze, monotone theorem, subsequences including dense blocks, peak proof and BW bisection, accumulation/repetition, compact continuity, Cauchy iff convergence and Q incompleteness, uniform extension rationals lemma. Frozen map labels reconciled to grouped headings; remaining Sch22 families in B.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.03": {
+    "source_pages": "R4 Ch22 hlm.452–470; CI03 completeness prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01a-sequence-completeness.md",
+        "heading": "CII09.03–04 — Bolzano–Weierstrass, Cauchy dan batas kelengkapan"
+      }
+    ],
+    "audit": "Actual R6 Ch11 pp243–260 and R4 Ch22 pp452–470 full actual exercises; epsilon-N uniqueness/boundedness/laws, integer eventual constant, sequential function criterion, squeeze, monotone theorem, subsequences including dense blocks, peak proof and BW bisection, accumulation/repetition, compact continuity, Cauchy iff convergence and Q incompleteness, uniform extension rationals lemma. Frozen map labels reconciled to grouped headings; remaining Sch22 families in B.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.04": {
+    "source_pages": "R4 Ch22 hlm.452–470",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01a-sequence-completeness.md",
+        "heading": "CII09.03–04 — Bolzano–Weierstrass, Cauchy dan batas kelengkapan"
+      }
+    ],
+    "audit": "Actual R6 Ch11 pp243–260 and R4 Ch22 pp452–470 full actual exercises; epsilon-N uniqueness/boundedness/laws, integer eventual constant, sequential function criterion, squeeze, monotone theorem, subsequences including dense blocks, peak proof and BW bisection, accumulation/repetition, compact continuity, Cauchy iff convergence and Q incompleteness, uniform extension rationals lemma. Frozen map labels reconciled to grouped headings; remaining Sch22 families in B.",
+    "assessment": "50+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.05": {
+    "source_pages": "R4 Ch22 hlm.452–470",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01b-iteration-asymptotic-sampling.md",
+        "heading": "5. Limit superior dan limit inferior (CII09.05)"
+      }
+    ],
+    "audit": "Actual R4 Ch22 pp452–470 especially P5–10 pp461–463,P12–29 pp463–468,P30–33 pp469–470 and R7 VIII Supplement §2 pp469–472. Limsup/liminf tail sup and extreme subsequences/limit points, contraction rates and Newton quadratic error condition, arithmetic-geometric means, continued fraction, full power tower endpoint proof, root limits Bernoulli, Euler–Mascheroni sequence and log factorial estimates, Riemann sum, rational exponent extension, uniformly distributed sequence block proof, removable discontinuity countability and compact continuous BW. All source problem families covered across A/B; no strong Stirling claim.",
+    "assessment": "40+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.06": {
+    "source_pages": "R4 Ch22 hlm.452–470",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01b-iteration-asymptotic-sampling.md",
+        "heading": "6. Iterasi titik tetap, Newton dan barisan bersarang (CII09.06)"
+      }
+    ],
+    "audit": "Actual R4 Ch22 pp452–470 especially P5–10 pp461–463,P12–29 pp463–468,P30–33 pp469–470 and R7 VIII Supplement §2 pp469–472. Limsup/liminf tail sup and extreme subsequences/limit points, contraction rates and Newton quadratic error condition, arithmetic-geometric means, continued fraction, full power tower endpoint proof, root limits Bernoulli, Euler–Mascheroni sequence and log factorial estimates, Riemann sum, rational exponent extension, uniformly distributed sequence block proof, removable discontinuity countability and compact continuous BW. All source problem families covered across A/B; no strong Stirling claim.",
+    "assessment": "40+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.07": {
+    "source_pages": "R7 VIII Supplement §2 hlm.469–472; R4 Ch22 hlm.452–470",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01b-iteration-asymptotic-sampling.md",
+        "heading": "7. Skala pertumbuhan, Euler constant dan factorial (CII09.07)"
+      }
+    ],
+    "audit": "Actual R4 Ch22 pp452–470 especially P5–10 pp461–463,P12–29 pp463–468,P30–33 pp469–470 and R7 VIII Supplement §2 pp469–472. Limsup/liminf tail sup and extreme subsequences/limit points, contraction rates and Newton quadratic error condition, arithmetic-geometric means, continued fraction, full power tower endpoint proof, root limits Bernoulli, Euler–Mascheroni sequence and log factorial estimates, Riemann sum, rational exponent extension, uniformly distributed sequence block proof, removable discontinuity countability and compact continuous BW. All source problem families covered across A/B; no strong Stirling claim.",
+    "assessment": "40+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.08": {
+    "source_pages": "R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01b-iteration-asymptotic-sampling.md",
+        "heading": "8. Riemann-sum limits, perluasan eksponen dan distribusi seragam (CII09.08)"
+      }
+    ],
+    "audit": "Actual R4 Ch22 pp452–470 especially P5–10 pp461–463,P12–29 pp463–468,P30–33 pp469–470 and R7 VIII Supplement §2 pp469–472. Limsup/liminf tail sup and extreme subsequences/limit points, contraction rates and Newton quadratic error condition, arithmetic-geometric means, continued fraction, full power tower endpoint proof, root limits Bernoulli, Euler–Mascheroni sequence and log factorial estimates, Riemann sum, rational exponent extension, uniformly distributed sequence block proof, removable discontinuity countability and compact continuous BW. All source problem families covered across A/B; no strong Stirling claim.",
+    "assessment": "40+10 original practice/evaluation questions with separate full solutions; exact checks."
+  },
+  "CII09.09": {
+    "source_pages": "R6 Ch11 hlm.243–260; R4 Ch22 hlm.452–470; R7 VIII Supplement §2 hlm.469–472",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch09-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch09-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch09-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan kredit"
+      }
+    ],
+    "audit": "Actual R4 Ch22 pp452–470, R6 Ch11 pp243–260 and R7 VIII Supplement §2 pp469–472. 20+4 original cumulative solved: epsilon-N, sequences/subsequences, BW/Cauchy, limsup, asymptotic and fixed point/Newton. Exact results and theorem hypotheses.",
+    "assessment": "20+4 original practice/evaluation questions with separate full solutions; exact checks."
   }
 }
