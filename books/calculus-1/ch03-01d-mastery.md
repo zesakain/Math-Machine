@@ -27,7 +27,7 @@ Ada 24 soal utama, masing-masing empat poin, total 96. Empat tantangan opsional 
 ```math
 p(x)=\begin{cases}
 x^2-1,&x\le2,\\
-ax+b,&x>2.
+ax+b,&x\gt 2.
 \end{cases}
 ```
 
@@ -69,7 +69,7 @@ Cari semua pasangan (a,b) agar p kontinu pada seluruh real.
 
 **T3.** Buktikan bentuk Rising Sun Lemma berikut. Sebut x titik bayangan ketika ada y>x dengan f(y)>f(x). Misalkan f kontinu pada real, a<b bukan titik bayangan, tetapi semua titik di (a,b) adalah titik bayangan. Buktikan f(a)=f(b). Gunakan IVT dan pencapaian maksimum/minimum pada interval untuk menemukan kontradiksi jika f(a)>f(b).
 
-**T4.** Misalkan f_n kontinu pada [a,b], dan terdapat f sehingga untuk setiap ε>0 ada N dengan $|f_n(x)-f(x)|<\varepsilon$ bagi semua x di interval dan n≥N. Buktikan f kontinu pada [a,b] tanpa menukar limit secara langsung; pilih n tetap lalu gunakan ketaksamaan segitiga.
+**T4.** Misalkan f_n kontinu pada [a,b], dan terdapat f sehingga untuk setiap ε>0 ada N dengan $|f_n(x)-f(x)|\lt \varepsilon$ bagi semua x di interval dan n≥N. Buktikan f kontinu pada [a,b] tanpa menukar limit secara langsung; pilih n tetap lalu gunakan ketaksamaan segitiga.
 
 ## 4. Pembahasan Bagian A
 
@@ -79,7 +79,7 @@ Cari semua pasangan (a,b) agar p kontinu pada seluruh real.
 |f(x)-f(a)|=|x-a||4(x+a)-3|.
 ```
 
-Jika $|x-a|<1$, maka $|x|\le|a|+1$ sehingga $|4(x+a)-3|\le8|a|+7$. Pilih
+Jika $|x-a|\lt 1$, maka $|x|\le|a|+1$ sehingga $|4(x+a)-3|\le8|a|+7$. Pilih
 
 ```math
 \delta=\min\left(1,\frac{\varepsilon}{8|a|+7}\right).
@@ -91,7 +91,7 @@ Untuk semua x dengan jarak <δ, galat <ε. Karena a sembarang, f kontinu pada se
 
 **3.** Komposisi $(h\circ f)(x)=1/(x^2-2)$, domain $\mathbb R\setminus\{-\sqrt2,\sqrt2\}$. f polinomial kontinu pada seluruh real. Pada setiap titik domain komposisi, f(x)≠2, dan h kontinu tepat pada domain real tanpa 2. Maka hukum komposisi menjamin kontinuitas. Titik yang dilarang tidak menjadi kontinu hanya karena di luar domain.
 
-**4.** Ambil ε=−f(a)/2>0. Terdapat δ sehingga $|f(x)-f(a)|<\varepsilon$ pada x dekat a dalam domain. Maka $f(x)<f(a)+(-f(a)/2)=f(a)/2<0$. Jika f(a)=0, tidak ada jarak positif dari nol yang dapat digunakan. Contoh f(x)=x, a=0, kontinu dengan f(0)=0 tetapi berubah tanda pada setiap lingkungan dua sisi.
+**4.** Ambil ε=−f(a)/2>0. Terdapat δ sehingga $|f(x)-f(a)|\lt \varepsilon$ pada x dekat a dalam domain. Maka $f(x)\lt f(a)+(-f(a)/2)=f(a)/2\lt 0$. Jika f(a)=0, tidak ada jarak positif dari nol yang dapat digunakan. Contoh f(x)=x, a=0, kontinu dengan f(0)=0 tetapi berubah tanda pada setiap lingkungan dua sisi.
 
 **5.** Fungsi polinomial kontinu pada masing-masing bagian. Di x=2, nilai dan limit kiri $2^2-1=3$. Limit kanan 2a+b. Jadi syarat dan juga cukup adalah 2a+b=3, yaitu b=3−2a dengan a real sembarang.
 
@@ -99,7 +99,7 @@ Untuk semua x dengan jarak <δ, galat <ε. Karena a sembarang, f kontinu pada se
 
 ## 5. Pembahasan Bagian B
 
-**7.** Tetapkan $A=\{x\in[a,b]:f(x)<c\}$. Himpunan tidak kosong karena a∈A, dibatasi atas b. Oleh kelengkapan real, s=sup A ada. Dari kontinuitas di a dan b, tanda f(a)−c negatif bertahan sedikit ke kanan, dan tanda f(b)−c positif bertahan sedikit ke kiri, sehingga a<s<b.
+**7.** Tetapkan $A=\{x\in[a,b]:f(x)\lt c\}$. Himpunan tidak kosong karena a∈A, dibatasi atas b. Oleh kelengkapan real, s=sup A ada. Dari kontinuitas di a dan b, tanda f(a)−c negatif bertahan sedikit ke kanan, dan tanda f(b)−c positif bertahan sedikit ke kiri, sehingga a<s<b.
 
 Andaikan f(s)<c. Kontinuitas memberi interval sedikit di kanan s dengan f<c. Titik di kanan s itu termasuk A, bertentangan s batas atas.
 
@@ -110,7 +110,7 @@ Jadi f(s)=c. Kita memakai kelengkapan untuk memperoleh s, dan kontinuitas untuk 
 **8.** Polinomial p(x)=x³+x−5 kontinu. p(1)=−3 dan p(2)=5, sehingga IVT memberi akar di (1,2). Untuk u<v,
 
 ```math
-p(v)-p(u)=(v-u)(v^2+uv+u^2+1)>0,
+p(v)-p(u)=(v-u)(v^2+uv+u^2+1)\gt 0,
 ```
 
 karena $v^2+uv+u^2=(u+v/2)^2+3v^2/4\ge0$. Maka p naik ketat dan tidak dapat mempunyai dua akar berbeda. Keunikan membutuhkan argumen tambahan ini.
@@ -123,7 +123,7 @@ karena $v^2+uv+u^2=(u+v/2)^2+3v^2/4\ge0$. Maka p naik ketat dan tidak dapat memp
 B=\{t\in[a,b]:f\text{ terbatas pada }[a,t]\}.
 ```
 
-Himpunan tidak kosong (a termasuk). B dibatasi atas b, sehingga s=sup B. Andaikan s<b. Kontinuitas pada s memberi δ sehingga f terbatas pada sekitar s, misalnya $|f(x)-f(s)|<1$ untuk x cukup dekat. Dari supremum, pilih t∈B dekat s dari kiri. Dengan menggabungkan [a,t] yang terbatas dan lingkungan s yang terbatas, kita mendapat interval [a,s+η] terbatas untuk η>0 kecil dengan s+η≤b. Bertentangan dengan s supremum. Jadi s=b.
+Himpunan tidak kosong (a termasuk). B dibatasi atas b, sehingga s=sup B. Andaikan s<b. Kontinuitas pada s memberi δ sehingga f terbatas pada sekitar s, misalnya $|f(x)-f(s)|\lt 1$ untuk x cukup dekat. Dari supremum, pilih t∈B dekat s dari kiri. Dengan menggabungkan [a,t] yang terbatas dan lingkungan s yang terbatas, kita mendapat interval [a,s+η] terbatas untuk η>0 kecil dengan s+η≤b. Bertentangan dengan s supremum. Jadi s=b.
 
 Masih perlu menunjukkan b∈B, bukan hanya s=b. Kontinuitas relatif di b memberi lingkungan kiri b tempat f terbatas. Pilih t∈B dekat b dan gabung dua interval; maka f terbatas di seluruh [a,b].
 
@@ -150,7 +150,7 @@ Hipotesis interval tertutup terbatas dan kontinuitas seluruh interval masing-mas
 
 **15.** Andaikan f tidak konstan. Ada a,b di interval dengan nilai f(a)≠f(b). Di antara dua nilai rasional tersebut terdapat bilangan irasional c. Kontinuitas pada subinterval antara a,b dan IVT menuntut f mengambil nilai c, bertentangan dengan citra yang seluruhnya rasional. Jadi f konstan.
 
-**16.** Interval awal [1,2], tanda (-,+). Titik tengah 3/2 memberi $9/4-3<0$, interval [3/2,2]. Tengah 7/4=1,75 memberi $49/16-3=1/16>0$, interval [3/2,7/4]. Tengah 13/8=1,625 memberi $169/64-3<0$, interval [13/8,7/4]. Tengah 27/16=1,6875 memberi $729/256-3<0$, interval [27/16,7/4]. Setelah n pemotongan, lebar awal 1 menjadi $2^{-n}$. Karena $2^{-10}=1/1024<0.001$, sepuluh langkah cukup.
+**16.** Interval awal [1,2], tanda (-,+). Titik tengah 3/2 memberi $9/4-3\lt 0$, interval [3/2,2]. Tengah 7/4=1,75 memberi $49/16-3=1/16\gt 0$, interval [3/2,7/4]. Tengah 13/8=1,625 memberi $169/64-3\lt 0$, interval [13/8,7/4]. Tengah 27/16=1,6875 memberi $729/256-3\lt 0$, interval [27/16,7/4]. Setelah n pemotongan, lebar awal 1 menjadi $2^{-n}$. Karena $2^{-10}=1/1024\lt 0.001$, sepuluh langkah cukup.
 
 **17.** Pada x≠0, definisikan $g(x)=f(x)/x$, kontinu pada masing-masing interval (-∞,0) dan (0,∞), dan $g(x)^2=1$. Karena g hanya dapat bernilai ±1, g konstan pada setiap interval (jika berubah tanda, IVT memaksa nilai 0 yang mustahil). Dua pilihan tanda bebas, menghasilkan f=x, f=-x, f=|x|, f=-|x|. Di x=0, f(0)²=0 sehingga f(0)=0; semuanya kontinu.
 
@@ -163,30 +163,30 @@ Hipotesis interval tertutup terbatas dan kontinuitas seluruh interval masing-mas
 **20.** Kontinuitas biasa mengikuti status polinomial. Untuk ε=1, ambil sembarang δ>0. Pilih x>1/δ dan y=x+δ/2. Jarak input δ/2<δ. Galat
 
 ```math
-y^2-x^2=x\delta+\frac{\delta^2}{4}>1.
+y^2-x^2=x\delta+\frac{\delta^2}{4}\gt 1.
 ```
 
 Karena setiap δ gagal untuk ε tetap ini, kontinuitas seragam tidak berlaku.
 
 **21.** Pada x,y≥2, $|1/x-1/y|=|x-y|/(xy)\le|x-y|/4$. Pilih δ=4ε, seragam.
 
-Pada (0,2], untuk ε=1, pilih n besar dengan $1/n<2,\ 1/(n+1)<2$ serta jarak $1/n-1/(n+1)<\delta$. Nilai fungsi berbeda tepat 1, sehingga radius δ tidak memenuhi ketaksamaan ketat <1. Maka tidak kontinu seragam.
+Pada (0,2], untuk ε=1, pilih n besar dengan $1/n\lt 2,\ 1/(n+1)\lt 2$ serta jarak $1/n-1/(n+1)\lt \delta$. Nilai fungsi berbeda tepat 1, sehingga radius δ tidak memenuhi ketaksamaan ketat <1. Maka tidak kontinu seragam.
 
-**22.** Ada batas M≥1 dengan |f|,|g|≤M pada A. Untuk setiap ε, kontinuitas seragam memberi δ_f,δ_g agar $|f(x)-f(y)|,|g(x)-g(y)|<\varepsilon/(2M)$ jika input berjarak kurang dari radius masing-masing. Pilih δ minimum, lalu
+**22.** Ada batas M≥1 dengan |f|,|g|≤M pada A. Untuk setiap ε, kontinuitas seragam memberi δ_f,δ_g agar $|f(x)-f(y)|,|g(x)-g(y)|\lt \varepsilon/(2M)$ jika input berjarak kurang dari radius masing-masing. Pilih δ minimum, lalu
 
 ```math
 |f(x)g(x)-f(y)g(y)|
 \le |f(x)||g(x)-g(y)|+|g(y)||f(x)-f(y)|
-<\varepsilon.
+\lt \varepsilon.
 ```
 
 Tanpa keterbatasan, ambil f(x)=x dan g(x)=x pada seluruh real; keduanya kontinu seragam tetapi produk x² tidak demikian, seperti dibuktikan pada soal 20.
 
 **23.** Andaikan tidak seragam: ada ε₀>0 sehingga untuk sembarang δ terdapat pasangan titik dengan jarak <δ namun galat keluaran ≥ε₀. Untuk menghindari persoalan pasangan yang menyeberangi titik tengah, kita akan memilih subsekuens salah satu titik dan mempertahankan pasangannya.
 
-Pilih untuk tiap n pasangan x_n,y_n dalam [a,b] dengan $|x_n-y_n|<1/n$ tetapi $|f(x_n)-f(y_n)|\ge\varepsilon_0$. Susun interval bersarang dengan membelah [a,b] dan memilih separuh yang berisi takhingga banyak anggota (dengan indeks) barisan x_n. Setiap langkah mungkin karena gabungan dua separuh mencakup interval sebelumnya. Lebar menuju nol; kelengkapan memberi titik s yang unik di semua interval.
+Pilih untuk tiap n pasangan x_n,y_n dalam [a,b] dengan $|x_n-y_n|\lt 1/n$ tetapi $|f(x_n)-f(y_n)|\ge\varepsilon_0$. Susun interval bersarang dengan membelah [a,b] dan memilih separuh yang berisi takhingga banyak anggota (dengan indeks) barisan x_n. Setiap langkah mungkin karena gabungan dua separuh mencakup interval sebelumnya. Lebar menuju nol; kelengkapan memberi titik s yang unik di semua interval.
 
-Dari tiap interval ke-k, pilih indeks n_k lebih besar dari indeks sebelumnya dan x_{n_k} di interval itu. Maka $x_{n_k}\to s$. Karena $|y_{n_k}-x_{n_k}|<1/n_k$, juga $y_{n_k}\to s$. Kontinuitas relatif di s memberi $f(x_{n_k})\to f(s)$ dan $f(y_{n_k})\to f(s)$, sehingga selisih menuju nol. Ini bertentangan dengan batas bawah ε₀. Maka f harus kontinu seragam.
+Dari tiap interval ke-k, pilih indeks n_k lebih besar dari indeks sebelumnya dan x_{n_k} di interval itu. Maka $x_{n_k}\to s$. Karena $|y_{n_k}-x_{n_k}|\lt 1/n_k$, juga $y_{n_k}\to s$. Kontinuitas relatif di s memberi $f(x_{n_k})\to f(s)$ dan $f(y_{n_k})\to f(s)$, sehingga selisih menuju nol. Ini bertentangan dengan batas bawah ε₀. Maka f harus kontinu seragam.
 
 **24.** Tidak ada rasional x dengan x²=2, karena √2 irasional (bukti Basic Math/PC11). Rumus f polinomial kontinu relatif pada domain rasional, dengan f(1)=-1 dan f(2)=2. Kegagalan memperoleh nol menunjukkan bahwa kontinu relatif pada domain Q bukan hipotesis yang sama dengan kontinu pada interval real lengkap. Bukti IVT menggunakan supremum real yang tidak selalu ada dalam Q; di sinilah kelengkapan diperlukan.
 
@@ -202,14 +202,14 @@ Untuk x real sembarang, pilih barisan rasional r_n→x (kerapatan). Kontinuitas 
 
 Himpunan level c pada [a,b] tertutup dan terbatas, tidak kosong; supremumnya s merupakan anggota, karena ada titik-titik level yang mendekati s dan f kontinu. Karena f(a) dan f(b) bukan c, s∈(a,b). Untuk y∈(s,b], f(y) tidak dapat melebihi c: jika ada f(y)>c dan f(b)<c, IVT akan memberi titik level c di kanan s, kontradiksi pemilihan s. Untuk y>b, karena b bukan titik bayangan, f(y)≤f(b)<c. Maka tidak ada y>s dengan f(y)>f(s)=c. Artinya s bukan titik bayangan, bertentangan dengan semua titik di (a,b) adalah titik bayangan. Jadi f(a)=f(b).
 
-**T4.** Ambil titik a₀ dalam interval dan ε>0. Dari hipotesis konvergensi seragam, pilih satu n tetap sehingga $|f_n(x)-f(x)|<\varepsilon/3$ untuk semua x. Karena f_n kontinu di a₀, ada δ>0 sehingga pada domain dengan $|x-a_0|<\delta$ berlaku $|f_n(x)-f_n(a_0)|<\varepsilon/3$. Gunakan ketaksamaan segitiga:
+**T4.** Ambil titik a₀ dalam interval dan ε>0. Dari hipotesis konvergensi seragam, pilih satu n tetap sehingga $|f_n(x)-f(x)|\lt \varepsilon/3$ untuk semua x. Karena f_n kontinu di a₀, ada δ>0 sehingga pada domain dengan $|x-a_0|\lt \delta$ berlaku $|f_n(x)-f_n(a_0)|\lt \varepsilon/3$. Gunakan ketaksamaan segitiga:
 
 ```math
 |f(x)-f(a_0)|
 \le|f(x)-f_n(x)|+
 |f_n(x)-f_n(a_0)|+
 |f_n(a_0)-f(a_0)|
-<\varepsilon.
+\lt \varepsilon.
 ```
 
 Ini membuktikan kontinuitas di a₀. Karena a₀ sembarang, f kontinu pada [a,b]. Peran penting seragam ialah satu n bekerja untuk seluruh x, bukan n berbeda sesuai x.

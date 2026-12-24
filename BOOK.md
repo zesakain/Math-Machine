@@ -106343,7 +106343,7 @@ Ada 24 soal utama, masing-masing empat poin, total 96. Empat tantangan opsional 
 ```math
 p(x)=\begin{cases}
 x^2-1,&x\le2,\\
-ax+b,&x>2.
+ax+b,&x\gt 2.
 \end{cases}
 ```
 
@@ -106385,7 +106385,7 @@ Cari semua pasangan (a,b) agar p kontinu pada seluruh real.
 
 **T3.** Buktikan bentuk Rising Sun Lemma berikut. Sebut x titik bayangan ketika ada y>x dengan f(y)>f(x). Misalkan f kontinu pada real, a<b bukan titik bayangan, tetapi semua titik di (a,b) adalah titik bayangan. Buktikan f(a)=f(b). Gunakan IVT dan pencapaian maksimum/minimum pada interval untuk menemukan kontradiksi jika f(a)>f(b).
 
-**T4.** Misalkan f_n kontinu pada [a,b], dan terdapat f sehingga untuk setiap ε>0 ada N dengan $|f_n(x)-f(x)|<\varepsilon$ bagi semua x di interval dan n≥N. Buktikan f kontinu pada [a,b] tanpa menukar limit secara langsung; pilih n tetap lalu gunakan ketaksamaan segitiga.
+**T4.** Misalkan f_n kontinu pada [a,b], dan terdapat f sehingga untuk setiap ε>0 ada N dengan $|f_n(x)-f(x)|\lt \varepsilon$ bagi semua x di interval dan n≥N. Buktikan f kontinu pada [a,b] tanpa menukar limit secara langsung; pilih n tetap lalu gunakan ketaksamaan segitiga.
 
 #### 4. Pembahasan Bagian A
 
@@ -106395,7 +106395,7 @@ Cari semua pasangan (a,b) agar p kontinu pada seluruh real.
 |f(x)-f(a)|=|x-a||4(x+a)-3|.
 ```
 
-Jika $|x-a|<1$, maka $|x|\le|a|+1$ sehingga $|4(x+a)-3|\le8|a|+7$. Pilih
+Jika $|x-a|\lt 1$, maka $|x|\le|a|+1$ sehingga $|4(x+a)-3|\le8|a|+7$. Pilih
 
 ```math
 \delta=\min\left(1,\frac{\varepsilon}{8|a|+7}\right).
@@ -106407,7 +106407,7 @@ Untuk semua x dengan jarak <δ, galat <ε. Karena a sembarang, f kontinu pada se
 
 **3.** Komposisi $(h\circ f)(x)=1/(x^2-2)$, domain $\mathbb R\setminus\{-\sqrt2,\sqrt2\}$. f polinomial kontinu pada seluruh real. Pada setiap titik domain komposisi, f(x)≠2, dan h kontinu tepat pada domain real tanpa 2. Maka hukum komposisi menjamin kontinuitas. Titik yang dilarang tidak menjadi kontinu hanya karena di luar domain.
 
-**4.** Ambil ε=−f(a)/2>0. Terdapat δ sehingga $|f(x)-f(a)|<\varepsilon$ pada x dekat a dalam domain. Maka $f(x)<f(a)+(-f(a)/2)=f(a)/2<0$. Jika f(a)=0, tidak ada jarak positif dari nol yang dapat digunakan. Contoh f(x)=x, a=0, kontinu dengan f(0)=0 tetapi berubah tanda pada setiap lingkungan dua sisi.
+**4.** Ambil ε=−f(a)/2>0. Terdapat δ sehingga $|f(x)-f(a)|\lt \varepsilon$ pada x dekat a dalam domain. Maka $f(x)\lt f(a)+(-f(a)/2)=f(a)/2\lt 0$. Jika f(a)=0, tidak ada jarak positif dari nol yang dapat digunakan. Contoh f(x)=x, a=0, kontinu dengan f(0)=0 tetapi berubah tanda pada setiap lingkungan dua sisi.
 
 **5.** Fungsi polinomial kontinu pada masing-masing bagian. Di x=2, nilai dan limit kiri $2^2-1=3$. Limit kanan 2a+b. Jadi syarat dan juga cukup adalah 2a+b=3, yaitu b=3−2a dengan a real sembarang.
 
@@ -106415,7 +106415,7 @@ Untuk semua x dengan jarak <δ, galat <ε. Karena a sembarang, f kontinu pada se
 
 #### 5. Pembahasan Bagian B
 
-**7.** Tetapkan $A=\{x\in[a,b]:f(x)<c\}$. Himpunan tidak kosong karena a∈A, dibatasi atas b. Oleh kelengkapan real, s=sup A ada. Dari kontinuitas di a dan b, tanda f(a)−c negatif bertahan sedikit ke kanan, dan tanda f(b)−c positif bertahan sedikit ke kiri, sehingga a<s<b.
+**7.** Tetapkan $A=\{x\in[a,b]:f(x)\lt c\}$. Himpunan tidak kosong karena a∈A, dibatasi atas b. Oleh kelengkapan real, s=sup A ada. Dari kontinuitas di a dan b, tanda f(a)−c negatif bertahan sedikit ke kanan, dan tanda f(b)−c positif bertahan sedikit ke kiri, sehingga a<s<b.
 
 Andaikan f(s)<c. Kontinuitas memberi interval sedikit di kanan s dengan f<c. Titik di kanan s itu termasuk A, bertentangan s batas atas.
 
@@ -106426,7 +106426,7 @@ Jadi f(s)=c. Kita memakai kelengkapan untuk memperoleh s, dan kontinuitas untuk 
 **8.** Polinomial p(x)=x³+x−5 kontinu. p(1)=−3 dan p(2)=5, sehingga IVT memberi akar di (1,2). Untuk u<v,
 
 ```math
-p(v)-p(u)=(v-u)(v^2+uv+u^2+1)>0,
+p(v)-p(u)=(v-u)(v^2+uv+u^2+1)\gt 0,
 ```
 
 karena $v^2+uv+u^2=(u+v/2)^2+3v^2/4\ge0$. Maka p naik ketat dan tidak dapat mempunyai dua akar berbeda. Keunikan membutuhkan argumen tambahan ini.
@@ -106439,7 +106439,7 @@ karena $v^2+uv+u^2=(u+v/2)^2+3v^2/4\ge0$. Maka p naik ketat dan tidak dapat memp
 B=\{t\in[a,b]:f\text{ terbatas pada }[a,t]\}.
 ```
 
-Himpunan tidak kosong (a termasuk). B dibatasi atas b, sehingga s=sup B. Andaikan s<b. Kontinuitas pada s memberi δ sehingga f terbatas pada sekitar s, misalnya $|f(x)-f(s)|<1$ untuk x cukup dekat. Dari supremum, pilih t∈B dekat s dari kiri. Dengan menggabungkan [a,t] yang terbatas dan lingkungan s yang terbatas, kita mendapat interval [a,s+η] terbatas untuk η>0 kecil dengan s+η≤b. Bertentangan dengan s supremum. Jadi s=b.
+Himpunan tidak kosong (a termasuk). B dibatasi atas b, sehingga s=sup B. Andaikan s<b. Kontinuitas pada s memberi δ sehingga f terbatas pada sekitar s, misalnya $|f(x)-f(s)|\lt 1$ untuk x cukup dekat. Dari supremum, pilih t∈B dekat s dari kiri. Dengan menggabungkan [a,t] yang terbatas dan lingkungan s yang terbatas, kita mendapat interval [a,s+η] terbatas untuk η>0 kecil dengan s+η≤b. Bertentangan dengan s supremum. Jadi s=b.
 
 Masih perlu menunjukkan b∈B, bukan hanya s=b. Kontinuitas relatif di b memberi lingkungan kiri b tempat f terbatas. Pilih t∈B dekat b dan gabung dua interval; maka f terbatas di seluruh [a,b].
 
@@ -106466,7 +106466,7 @@ Hipotesis interval tertutup terbatas dan kontinuitas seluruh interval masing-mas
 
 **15.** Andaikan f tidak konstan. Ada a,b di interval dengan nilai f(a)≠f(b). Di antara dua nilai rasional tersebut terdapat bilangan irasional c. Kontinuitas pada subinterval antara a,b dan IVT menuntut f mengambil nilai c, bertentangan dengan citra yang seluruhnya rasional. Jadi f konstan.
 
-**16.** Interval awal [1,2], tanda (-,+). Titik tengah 3/2 memberi $9/4-3<0$, interval [3/2,2]. Tengah 7/4=1,75 memberi $49/16-3=1/16>0$, interval [3/2,7/4]. Tengah 13/8=1,625 memberi $169/64-3<0$, interval [13/8,7/4]. Tengah 27/16=1,6875 memberi $729/256-3<0$, interval [27/16,7/4]. Setelah n pemotongan, lebar awal 1 menjadi $2^{-n}$. Karena $2^{-10}=1/1024<0.001$, sepuluh langkah cukup.
+**16.** Interval awal [1,2], tanda (-,+). Titik tengah 3/2 memberi $9/4-3\lt 0$, interval [3/2,2]. Tengah 7/4=1,75 memberi $49/16-3=1/16\gt 0$, interval [3/2,7/4]. Tengah 13/8=1,625 memberi $169/64-3\lt 0$, interval [13/8,7/4]. Tengah 27/16=1,6875 memberi $729/256-3\lt 0$, interval [27/16,7/4]. Setelah n pemotongan, lebar awal 1 menjadi $2^{-n}$. Karena $2^{-10}=1/1024\lt 0.001$, sepuluh langkah cukup.
 
 **17.** Pada x≠0, definisikan $g(x)=f(x)/x$, kontinu pada masing-masing interval (-∞,0) dan (0,∞), dan $g(x)^2=1$. Karena g hanya dapat bernilai ±1, g konstan pada setiap interval (jika berubah tanda, IVT memaksa nilai 0 yang mustahil). Dua pilihan tanda bebas, menghasilkan f=x, f=-x, f=|x|, f=-|x|. Di x=0, f(0)²=0 sehingga f(0)=0; semuanya kontinu.
 
@@ -106479,30 +106479,30 @@ Hipotesis interval tertutup terbatas dan kontinuitas seluruh interval masing-mas
 **20.** Kontinuitas biasa mengikuti status polinomial. Untuk ε=1, ambil sembarang δ>0. Pilih x>1/δ dan y=x+δ/2. Jarak input δ/2<δ. Galat
 
 ```math
-y^2-x^2=x\delta+\frac{\delta^2}{4}>1.
+y^2-x^2=x\delta+\frac{\delta^2}{4}\gt 1.
 ```
 
 Karena setiap δ gagal untuk ε tetap ini, kontinuitas seragam tidak berlaku.
 
 **21.** Pada x,y≥2, $|1/x-1/y|=|x-y|/(xy)\le|x-y|/4$. Pilih δ=4ε, seragam.
 
-Pada (0,2], untuk ε=1, pilih n besar dengan $1/n<2,\ 1/(n+1)<2$ serta jarak $1/n-1/(n+1)<\delta$. Nilai fungsi berbeda tepat 1, sehingga radius δ tidak memenuhi ketaksamaan ketat <1. Maka tidak kontinu seragam.
+Pada (0,2], untuk ε=1, pilih n besar dengan $1/n\lt 2,\ 1/(n+1)\lt 2$ serta jarak $1/n-1/(n+1)\lt \delta$. Nilai fungsi berbeda tepat 1, sehingga radius δ tidak memenuhi ketaksamaan ketat <1. Maka tidak kontinu seragam.
 
-**22.** Ada batas M≥1 dengan |f|,|g|≤M pada A. Untuk setiap ε, kontinuitas seragam memberi δ_f,δ_g agar $|f(x)-f(y)|,|g(x)-g(y)|<\varepsilon/(2M)$ jika input berjarak kurang dari radius masing-masing. Pilih δ minimum, lalu
+**22.** Ada batas M≥1 dengan |f|,|g|≤M pada A. Untuk setiap ε, kontinuitas seragam memberi δ_f,δ_g agar $|f(x)-f(y)|,|g(x)-g(y)|\lt \varepsilon/(2M)$ jika input berjarak kurang dari radius masing-masing. Pilih δ minimum, lalu
 
 ```math
 |f(x)g(x)-f(y)g(y)|
 \le |f(x)||g(x)-g(y)|+|g(y)||f(x)-f(y)|
-<\varepsilon.
+\lt \varepsilon.
 ```
 
 Tanpa keterbatasan, ambil f(x)=x dan g(x)=x pada seluruh real; keduanya kontinu seragam tetapi produk x² tidak demikian, seperti dibuktikan pada soal 20.
 
 **23.** Andaikan tidak seragam: ada ε₀>0 sehingga untuk sembarang δ terdapat pasangan titik dengan jarak <δ namun galat keluaran ≥ε₀. Untuk menghindari persoalan pasangan yang menyeberangi titik tengah, kita akan memilih subsekuens salah satu titik dan mempertahankan pasangannya.
 
-Pilih untuk tiap n pasangan x_n,y_n dalam [a,b] dengan $|x_n-y_n|<1/n$ tetapi $|f(x_n)-f(y_n)|\ge\varepsilon_0$. Susun interval bersarang dengan membelah [a,b] dan memilih separuh yang berisi takhingga banyak anggota (dengan indeks) barisan x_n. Setiap langkah mungkin karena gabungan dua separuh mencakup interval sebelumnya. Lebar menuju nol; kelengkapan memberi titik s yang unik di semua interval.
+Pilih untuk tiap n pasangan x_n,y_n dalam [a,b] dengan $|x_n-y_n|\lt 1/n$ tetapi $|f(x_n)-f(y_n)|\ge\varepsilon_0$. Susun interval bersarang dengan membelah [a,b] dan memilih separuh yang berisi takhingga banyak anggota (dengan indeks) barisan x_n. Setiap langkah mungkin karena gabungan dua separuh mencakup interval sebelumnya. Lebar menuju nol; kelengkapan memberi titik s yang unik di semua interval.
 
-Dari tiap interval ke-k, pilih indeks n_k lebih besar dari indeks sebelumnya dan x_{n_k} di interval itu. Maka $x_{n_k}\to s$. Karena $|y_{n_k}-x_{n_k}|<1/n_k$, juga $y_{n_k}\to s$. Kontinuitas relatif di s memberi $f(x_{n_k})\to f(s)$ dan $f(y_{n_k})\to f(s)$, sehingga selisih menuju nol. Ini bertentangan dengan batas bawah ε₀. Maka f harus kontinu seragam.
+Dari tiap interval ke-k, pilih indeks n_k lebih besar dari indeks sebelumnya dan x_{n_k} di interval itu. Maka $x_{n_k}\to s$. Karena $|y_{n_k}-x_{n_k}|\lt 1/n_k$, juga $y_{n_k}\to s$. Kontinuitas relatif di s memberi $f(x_{n_k})\to f(s)$ dan $f(y_{n_k})\to f(s)$, sehingga selisih menuju nol. Ini bertentangan dengan batas bawah ε₀. Maka f harus kontinu seragam.
 
 **24.** Tidak ada rasional x dengan x²=2, karena √2 irasional (bukti Basic Math/PC11). Rumus f polinomial kontinu relatif pada domain rasional, dengan f(1)=-1 dan f(2)=2. Kegagalan memperoleh nol menunjukkan bahwa kontinu relatif pada domain Q bukan hipotesis yang sama dengan kontinu pada interval real lengkap. Bukti IVT menggunakan supremum real yang tidak selalu ada dalam Q; di sinilah kelengkapan diperlukan.
 
@@ -106518,14 +106518,14 @@ Untuk x real sembarang, pilih barisan rasional r_n→x (kerapatan). Kontinuitas 
 
 Himpunan level c pada [a,b] tertutup dan terbatas, tidak kosong; supremumnya s merupakan anggota, karena ada titik-titik level yang mendekati s dan f kontinu. Karena f(a) dan f(b) bukan c, s∈(a,b). Untuk y∈(s,b], f(y) tidak dapat melebihi c: jika ada f(y)>c dan f(b)<c, IVT akan memberi titik level c di kanan s, kontradiksi pemilihan s. Untuk y>b, karena b bukan titik bayangan, f(y)≤f(b)<c. Maka tidak ada y>s dengan f(y)>f(s)=c. Artinya s bukan titik bayangan, bertentangan dengan semua titik di (a,b) adalah titik bayangan. Jadi f(a)=f(b).
 
-**T4.** Ambil titik a₀ dalam interval dan ε>0. Dari hipotesis konvergensi seragam, pilih satu n tetap sehingga $|f_n(x)-f(x)|<\varepsilon/3$ untuk semua x. Karena f_n kontinu di a₀, ada δ>0 sehingga pada domain dengan $|x-a_0|<\delta$ berlaku $|f_n(x)-f_n(a_0)|<\varepsilon/3$. Gunakan ketaksamaan segitiga:
+**T4.** Ambil titik a₀ dalam interval dan ε>0. Dari hipotesis konvergensi seragam, pilih satu n tetap sehingga $|f_n(x)-f(x)|\lt \varepsilon/3$ untuk semua x. Karena f_n kontinu di a₀, ada δ>0 sehingga pada domain dengan $|x-a_0|\lt \delta$ berlaku $|f_n(x)-f_n(a_0)|\lt \varepsilon/3$. Gunakan ketaksamaan segitiga:
 
 ```math
 |f(x)-f(a_0)|
 \le|f(x)-f_n(x)|+
 |f_n(x)-f_n(a_0)|+
 |f_n(a_0)-f(a_0)|
-<\varepsilon.
+\lt \varepsilon.
 ```
 
 Ini membuktikan kontinuitas di a₀. Karena a₀ sembarang, f kontinu pada [a,b]. Peran penting seragam ialah satu n bekerja untuk seluruh x, bukan n berbeda sesuai x.
@@ -106537,6 +106537,2034 @@ Ambang 77 dari 96, plus sekurang-kurangnya 17 dari 24 pada masing-masing kelompo
 R4 Michael Spivak, *Calculus*, edisi keempat, Ch6–8 hlm.115–146 (PDF134–165), dibaca aktual dan mencakup kontinuitas lokal dan aljabar, tiga teorema penting serta aplikasi, supremum dan inti pembuktian, Rising Sun Lemma (Ch8 problem 20 hlm.143) dan Appendix uniform continuity hlm.144–146. R7 Courant–Robbins, *What Is Mathematics?*, VI §§4–6 hlm.310–321 (PDF335–346) dan Supplement VI hlm.322–328, telah diaudit OCR aktual. Seluruh soal dan penjelasan dibuat baru.
 
 Gerbang berikutnya adalah turunan. Di sana kontinuitas akan dipakai sebagai konsekuensi diferensiabilitas dan hipotesis teorema tertentu; jangan menganggap setiap fungsi kontinu memiliki turunan.
+
+[Kembali ke peta Calculus I](books/calculus-1/README.md).
+
+### Bab 4.1 A — Turunan dari definisi: perubahan, garis singgung, dan pendekatan lokal
+
+Setelah mempelajari limit dan kontinuitas, kita siap mendefinisikan turunan. Turunan bukan sekadar perintah untuk mengurangi pangkat sebuah variabel. Ia adalah bilangan yang mengukur bagaimana keluaran berubah akibat perubahan masukan yang semakin kecil.
+
+Kita akan memperoleh turunan beberapa fungsi dari definisi limit sebelum memperkenalkan aturan diferensiasi umum. Dengan demikian, saat menggunakan aturan nanti, kita tahu hasil apa yang sedang dihitung dan mengapa aturan itu diperlukan.
+
+#### 1. Rasio perubahan dan turunan pada satu titik
+
+##### 1.1 Perubahan dua besaran
+
+Misalkan $y=f(x)$ menyatakan suatu hubungan, dengan $x$ sebagai variabel bebas dan $y$ sebagai nilai yang bergantung pada $x$.
+
+Jika masukan berubah dari $a$ ke $a+h$, pertambahan masukan dan keluaran adalah
+
+```math
+\Delta x=h,\qquad
+\Delta y=f(a+h)-f(a).
+```
+
+Simbol $\Delta$ adalah huruf Yunani kapital delta. Ia menunjukkan perbedaan antara dua nilai, bukan bilangan yang harus sangat kecil.
+
+Selama $h\ne0$, rasio
+
+```math
+Q_a(h)=\frac{f(a+h)-f(a)}{h}
+```
+
+disebut **hasil bagi selisih** (*difference quotient*). Dalam konteks grafik ia merupakan gradien garis yang menghubungkan dua titik.
+
+Misalnya, jika $f(x)=3x+2$, maka
+
+```math
+Q_a(h)=\frac{3(a+h)+2-(3a+2)}h=3.
+```
+
+Rasio berubah-tidaknya keluaran selalu konstan, tidak peduli nilai $a$ atau $h\ne0$.
+
+Namun jika $f(x)=x^2$, maka
+
+```math
+Q_a(h)=\frac{(a+h)^2-a^2}{h}=2a+h.
+```
+
+Rasio bergantung pada posisi awal $a$ maupun besar perubahan $h$. Jadi belum tepat menyebutnya laju perubahan **sesaat** di $a$.
+
+##### 1.2 Secant dan tangent
+
+Pada grafik $y=f(x)$, dua titik
+
+```math
+P=(a,f(a)),\qquad Q=(a+h,f(a+h))
+```
+
+menentukan sebuah garis yang disebut garis **sekan** (*secant*). Kata *secant* berakar dari Latin *secare*, memotong.
+
+Jika kita membuat $h$ mendekati nol, titik $Q$ mendekati $P$ apabila fungsi kontinu di $a$. Gradien sekan mungkin mendekati suatu bilangan tertentu.
+
+Berdasarkan hal itu kita mendefinisikan **turunan**.
+
+Misalkan fungsi $f$ didefinisikan pada interval terbuka yang memuat $a$. Fungsi $f$ dikatakan dapat diturunkan atau **diferensiabel** (*differentiable*) di $a$ jika limit berikut ada dan berhingga:
+
+```math
+f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}.
+```
+
+Bilangannya $f'(a)$ disebut turunan $f$ di $a$. Kita juga dapat menulis, secara ekuivalen,
+
+```math
+f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a}.
+```
+
+Kedua bentuk sama melalui substitusi $x=a+h$. Pilih bentuk yang mempermudah aljabar.
+
+Istilah **derivative** berasal dari Latin *derivare*, mengalirkan atau menurunkan dari sumber. Istilah **diferensiasi** menggambarkan operasi memperoleh turunan melalui perbedaan. Secara epistemologis, turunan ditentukan melalui limit semua hasil bagi selisih yang relevan, bukan melalui beberapa pengamatan atau nilai ketika perubahan masukan persis nol.
+
+Kita tidak memasukkan $h=0$ ke hasil bagi semula. Untuk $h=0$, penyebut nol dan hasil bagi tidak terdefinisi.
+
+##### 1.3 Definisi epsilon–delta turunan
+
+Bilangan $L$ adalah turunan $f$ di $a$ jika
+
+```math
+\forall\varepsilon\gt 0\quad\exists\delta\gt 0\quad
+\forall h:
+0\lt |h|\lt \delta
+\Longrightarrow
+\left|\frac{f(a+h)-f(a)}h-L\right|\lt \varepsilon,
+```
+
+dengan masukan $a+h$ berada pada domain.
+
+Perhatikan bahwa toleransi awal dikenakan terhadap **rasio perubahan**, bukan langsung terhadap keluaran. Kontinuitas hanya mengatakan keluaran mendekati nilai fungsi. Diferensiabilitas mengharuskan laju perubahan tersebut mempunyai limit berhingga.
+
+Untuk $f(x)=x^2$ di $a=4$, hasil bagi selisih adalah $8+h$. Bukti terhadap calon turunan $8$:
+
+```math
+|Q_4(h)-8|=|h|.
+```
+
+Untuk sembarang $\varepsilon\gt 0$, pilih $\delta=\varepsilon$. Syarat limit langsung terpenuhi.
+
+Kita dapat melihatnya dalam beberapa contoh numerik:
+
+| $h$ | Hasil bagi selisih $Q_4(h)$ |
+|---:|---:|
+| 0,5 | 8,5 |
+| 0,1 | 8,1 |
+| 0,01 | 8,01 |
+| −0,1 | 7,9 |
+| −0,01 | 7,99 |
+
+Tabel memberi ilustrasi, tetapi bukti adalah identitas $Q_4(h)=8+h$ dan estimasi untuk setiap $h$ yang cukup kecil.
+
+##### 1.4 Turunan merupakan sifat lokal
+
+Jika dua fungsi $f$ dan $g$ sama pada lingkungan terbuka dari $a$, termasuk di $a$, maka hasil bagi selisih keduanya sama untuk semua $h$ yang cukup kecil dan tidak nol. Jadi keduanya mempunyai turunan yang sama di $a$ jika turunan itu ada; jika salah satunya tidak mempunyai turunan, yang lain juga tidak.
+
+Sebagai contoh, definisikan $f$ sama dengan $x^2$ pada $[-1,1]$, dan sama dengan $1000$ di luar interval itu. Di nol, turunan tetap nol. Perilaku fungsi di luar lingkungan nol tidak berpengaruh terhadap limit tersebut.
+
+Tetapi mengganti nilai fungsi tepat di $a$ dapat mengubah turunan. Bila kita mengubah nilai $f(a)$ menjadi nilai yang berbeda, fungsi bahkan dapat kehilangan kontinuitas di sana.
+
+##### 1.5 Rata-rata dan laju sesaat dalam pengukuran
+
+Jika $s(t)$ menyatakan posisi sepanjang garis yang telah diberi arah, maka
+
+```math
+\frac{s(t+h)-s(t)}{h}
+```
+
+adalah kecepatan rata-rata pada perpindahan dari waktu $t$ ke $t+h$. Jika limitnya ada, $s'(t)$ disebut kecepatan sesaat. Kelajuan sesaat adalah $|s'(t)|$.
+
+Jika $s$ diukur dalam meter dan $t$ dalam detik, satuan turunan adalah meter per detik. Tanda negatif menunjukkan perpindahan dalam arah negatif sumbu; kelajuan tidak negatif.
+
+Misalnya $s(t)=2t^2$ meter. Untuk suatu waktu $t$,
+
+```math
+\frac{s(t+h)-s(t)}{h}=4t+2h
+```
+
+bagi $h\ne0$. Jadi $s'(t)=4t$ meter per detik. Pada $t=3$, kecepatan sesaat $12$ m/s; pada interval dari detik $3$ ke $3{,}1$, kecepatan rata-ratanya $12{,}2$ m/s.
+
+Nilai yang diukur selama interval waktu berhingga adalah nilai rata-rata, bukan turunan eksak. Turunan adalah idealisasi matematika ketika interval menyusut. Model matematis yang cukup akurat dapat membuat kedua nilai dekat, tetapi ketelitian alat ukur tetap menjadi batas tersendiri.
+
+#### 2. Turunan satu sisi, domain, dan notasi
+
+##### 2.1 Turunan kiri dan kanan
+
+Pada titik yang memiliki masukan di kedua sisi, kita dapat memeriksa dua limit:
+
+```math
+f'_-(a)=\lim_{h\to0^-}\frac{f(a+h)-f(a)}h,
+\qquad
+f'_+(a)=\lim_{h\to0^+}\frac{f(a+h)-f(a)}h.
+```
+
+Keduanya disebut turunan kiri dan kanan jika limit masing-masing ada dan berhingga.
+
+Turunan biasa dua sisi ada tepat ketika keduanya ada dan sama.
+
+Contoh untuk fungsi $f(x)=|x|$ di nol:
+
+```math
+Q_0(h)=\frac{|h|}{h}=
+\begin{cases}
+-1,&h\lt 0,\\
+1,&h\gt 0.
+\end{cases}
+```
+
+Maka $f'_-(0)=-1$, $f'_+(0)=1$. Karena berbeda, fungsi tidak diferensiabel di nol.
+
+Grafik tetap kontinu di nol, tetapi arah pendekatan sekan berbeda. Keberadaan turunan lebih menuntut daripada kontinuitas.
+
+##### 2.2 Endpoint
+
+Pada domain $[a,b]$, di $a$ tidak ada masukan yang lebih kecil dari $a$. Kita bisa mendefinisikan turunan dari kanan di sana jika limitnya berhingga. Di $b$ kita memakai turunan dari kiri.
+
+Sebagai contoh, $f(x)=x^2$ pada $[0,2]$ mempunyai turunan kanan nol di $0$ dan turunan kiri empat di $2$. Jika dibicarakan sebagai fungsi pada interval tertutup, kedua nilai ujung sering dituliskan sebagai $f'(0)$ dan $f'(2)$ setelah konvensi turunan ujung dijelaskan.
+
+Kita akan menyebut sisi yang digunakan secara eksplisit jika diperlukan.
+
+Pada domain yang lebih umum, kita bisa mempertimbangkan limit relatif terhadap domain asalkan $a$ adalah titik akumulasi dari domain itu. Jika domain berupa titik-titik terpisah dan $a$ terisolasi, tidak ada hasil bagi selisih bagi masukan yang cukup dekat. Definisi tidak menentukan sebuah turunan unik.
+
+Berbeda dengan kontinuitas di titik terisolasi, kita tidak menganggap turunan unik ada hanya karena syarat toleransi yang tidak memiliki masukan untuk diperiksa.
+
+##### 2.3 Turunan berhingga dan arah vertikal
+
+Untuk $f(x)=\sqrt[3]{x}$ di nol,
+
+```math
+Q_0(h)=\frac{\sqrt[3]{h}}h=\frac1{(\sqrt[3]{h})^2}
+\qquad(h\ne0).
+```
+
+Kedua sisi menuju $+\infty$. Grafiknya memiliki arah garis vertikal di nol dalam pengertian geometris. Tetapi fungsi **tidak memiliki turunan real berhingga** di sana, sesuai definisi bab ini.
+
+Untuk $g(x)=\sqrt{|x|}$, hasil bagi selisih di nol menuju $+\infty$ dari kanan dan $-\infty$ dari kiri. Kedua sekan mendekati garis vertikal sebagai garis tanpa orientasi, tetapi arah gradien berbeda. Titik tersebut merupakan cusp vertikal.
+
+Istilah **cusp** berkaitan dengan Latin *cuspis*, ujung runcing. Kita membedakan sudut biasa dengan dua gradien berhingga berbeda (misalnya $|x|$) dari cusp dengan gradien yang membesar tanpa batas.
+
+Tidak sah memakai operasi aritmetika biasa pada $+\infty$ sebagai bilangan real. Dalam konteks ini $+\infty$ hanya menjelaskan perilaku limit.
+
+##### 2.4 Turunan sebagai fungsi, bukan hanya satu nilai
+
+Untuk setiap masukan $a$ tempat turunan ada, kita memperoleh sebuah nilai $f'(a)$. Kumpulan nilai ini membentuk fungsi baru $f'$ yang disebut **fungsi turunan**.
+
+Domain $f'$ adalah kumpulan titik tempat turunan berhingga dapat ditetapkan sesuai konvensi domain kita. Domain tersebut bisa lebih kecil daripada domain $f$.
+
+Untuk $f(x)=|x|$,
+
+```math
+f'(x)=
+\begin{cases}
+-1,&x\lt 0,\\
+1,&x\gt 0.
+\end{cases}
+```
+
+Domain $f$ adalah $\mathbb R$, tetapi domain $f'$ biasa adalah $\mathbb R\setminus\{0\}$.
+
+Jika $f(x)=x^3$, nanti kita membuktikan $f'(x)=3x^2$. Maka $f'(4)=48$. Pernyataan $f'(x^2)=3x^4$ berarti mengevaluasi fungsi turunan pada masukan $x^2$.
+
+Ini berbeda dari turunan fungsi $g(x)=f(x^2)=x^6$. Turunannya adalah $6x^5$, sebagaimana dapat diturunkan langsung dari definisi pangkat. Jangan sekadar memasukkan tanda prime ke persamaan tanpa memeriksa fungsi mana yang sedang diturunkan.
+
+##### 2.5 Notasi Lagrange, Leibniz, dan Newton
+
+Selain notasi prime $f'(x)$ yang berkaitan dengan Lagrange, kita sering menggunakan notasi Leibniz:
+
+```math
+\frac{dy}{dx}
+\quad\text{atau}\quad
+\frac{d}{dx}f(x),
+\qquad y=f(x).
+```
+
+Keduanya menunjukkan turunan terhadap $x$. Tanda $d/dx$ adalah notasi operator. Ia bukan bilangan $d$ dibagi $x$, dan $dx$ bukan perkalian $d\cdot x$.
+
+Untuk menunjukkan evaluasi turunan pada titik tertentu, tulis
+
+```math
+\left.\frac{dy}{dx}\right|_{x=a}=f'(a).
+```
+
+Dalam definisi limit bilangan real yang kita gunakan, $dy/dx$ bukan hasil bagi dua bilangan real tak nol yang "lebih kecil dari semua bilangan positif". Aturan tertentu nanti memungkinkan notasinya dimanipulasi seperti hasil bagi, tetapi kebenaran aturan itu berasal dari teorema, bukan dari pencoretan simbol.
+
+Newton menggunakan notasi titik untuk laju terhadap waktu, misalnya $\dot s(t)$. Ketika variabel yang dimaksud adalah waktu, $\dot s(t)=s'(t)$.
+
+Ada pula istilah **diferensial** yang sah untuk bagian linear perubahan. Kita akan memperkenalkannya melalui pendekatan linear lokal pada bagian 5, bukan sebagai bilangan infinitesimal real.
+
+#### 3. Dari definisi: fungsi konstan, affine, dan pangkat positif
+
+##### 3.1 Fungsi konstan dan affine
+
+Jika $f(x)=c$, maka untuk setiap $a$ dan $h\ne0$,
+
+```math
+\frac{f(a+h)-f(a)}h=\frac{c-c}h=0.
+```
+
+Jadi $f'(a)=0$ untuk setiap $a$.
+
+Jika $g(x)=mx+b$, maka
+
+```math
+\frac{g(a+h)-g(a)}h
+=\frac{m(a+h)+b-(ma+b)}h=m.
+```
+
+Jadi $g'(a)=m$ di semua titik.
+
+Fungsi affine berbentuk linear ditambah translasi konstanta. Gradiennya sama dengan gradien garis grafiknya. Bahkan bila konstanta $b$ sangat besar, perubahan keluaran akibat perubahan masukan tetap $mh$.
+
+##### 3.2 Kuadrat
+
+Untuk $f(x)=x^2$,
+
+```math
+\begin{aligned}
+\frac{f(a+h)-f(a)}h
+&=\frac{(a+h)^2-a^2}h\\
+&=\frac{2ah+h^2}h\\
+&=2a+h.
+\end{aligned}
+```
+
+Jadi $f'(a)=2a$.
+
+Istilah $h^2$ tidak dibuang saat menghitung pertambahan eksak. Kita membagi dengan $h\ne0$ terlebih dahulu, setelah itu istilah $h$ tersisa memang menuju nol. Dengan demikian turunan tepat $2a$.
+
+Sebagai contoh $a=10,h=0{,}1$:
+
+```math
+(10{,}1)^2-10^2=102{,}01-100=2{,}01.
+```
+
+Perkiraan linear menggunakan turunan $20$ kali $0{,}1$, menghasilkan $2$. Galatnya $0{,}01=h^2$. Jika ingin pertambahan eksak, kita harus mempertahankan suku tersebut.
+
+##### 3.3 Kubik
+
+Untuk $f(x)=x^3$, ekspansi binomial memberikan
+
+```math
+(a+h)^3=a^3+3a^2h+3ah^2+h^3.
+```
+
+Karena itu,
+
+```math
+\frac{(a+h)^3-a^3}h=3a^2+3ah+h^2.
+```
+
+Ketika $h\to0$, kedua suku terakhir menuju nol. Maka $f'(a)=3a^2$.
+
+Di titik $a=0$, turunan adalah nol. Namun fungsi $x^3$ tidak mempunyai maksimum atau minimum lokal di nol: nilai di kiri negatif dan nilai di kanan positif. Gradien nol saja belum cukup untuk menentukan ekstrem.
+
+##### 3.4 Pangkat bulat positif
+
+Untuk bilangan bulat positif $n$, teorema binomial menghasilkan
+
+```math
+(a+h)^n
+=a^n+na^{n-1}h+
+\sum_{k=2}^{n}\binom nk a^{n-k}h^k.
+```
+
+Jika $n=1$, hasil bagi selisih langsung satu. Untuk $n\ge2$, setelah dikurangi $a^n$ dan dibagi $h\ne0$,
+
+```math
+\frac{(a+h)^n-a^n}{h}
+=na^{n-1}+
+\sum_{k=2}^{n}\binom nk a^{n-k}h^{k-1}.
+```
+
+Setiap suku dalam jumlah terakhir mengandung pangkat positif $h$. Karena jumlahnya berhingga, semuanya menuju nol. Maka
+
+```math
+\frac{d}{dx}x^n=nx^{n-1}.
+```
+
+Untuk $n=0$, gunakan kasus fungsi konstan $f(x)=1$; turunannya nol. Menulis $0\cdot x^{-1}$ pada $x=0$ justru memasukkan ekspresi yang tidak terdefinisi.
+
+Kita dapat membuktikan rumus yang sama menggunakan identitas beda pangkat:
+
+```math
+u^n-v^n=(u-v)(u^{n-1}+u^{n-2}v+\cdots+v^{n-1}).
+```
+
+Ambil $u=a+h$, $v=a$. Setelah faktor $h=u-v$ dicoret untuk $h\ne0$, tersisa $n$ suku yang masing-masing menuju $a^{n-1}$. Hasilnya $na^{n-1}$.
+
+Kedua cara memperlihatkan mengapa koefisien $n$ muncul. Ini bukan rumus hafalan yang kebetulan cocok dengan beberapa pangkat pertama.
+
+##### 3.5 Contoh fungsi gabungan tanpa aturan umum
+
+Sebelum memakai aturan jumlah atau produk, kita masih bisa menurunkan polinomial tertentu melalui hasil bagi selisih.
+
+Ambil $P(x)=2x^3-5x+1$. Maka
+
+```math
+\begin{aligned}
+P(a+h)-P(a)
+&=2[(a+h)^3-a^3]-5h\\
+&=2(3a^2h+3ah^2+h^3)-5h.
+\end{aligned}
+```
+
+Bagi dengan $h\ne0$:
+
+```math
+\frac{P(a+h)-P(a)}h
+=6a^2+6ah+2h^2-5.
+```
+
+Limitnya $6a^2-5$. Ini perhitungan langsung dari ekspansi, bukan penerapan aturan diferensiasi umum yang belum dibuktikan.
+
+#### 4. Dari definisi: resiprokal, pangkat negatif, dan akar
+
+##### 4.1 Resiprokal
+
+Untuk $f(x)=1/x$, domainnya $\mathbb R\setminus\{0\}$. Ambil $a\ne0$. Bila $h$ cukup kecil sehingga $a+h\ne0$,
+
+```math
+\begin{aligned}
+\frac{f(a+h)-f(a)}h
+&=\frac{\frac1{a+h}-\frac1a}{h}\\
+&=\frac{a-(a+h)}{h\,a(a+h)}\\
+&=-\frac1{a(a+h)}.
+\end{aligned}
+```
+
+Karena $a+h\to a$ dan $a\ne0$, limitnya
+
+```math
+f'(a)=-\frac1{a^2}.
+```
+
+Gradien selalu negatif di domainnya. Ini selaras dengan penurunan fungsi $1/x$ pada masing-masing interval tanda. Namun ia bukan fungsi turun ketat pada seluruh domain terpecah bila dibandingkan melintasi nol (misalnya $-1\lt 1$, tetapi $f(-1)\lt f(1)$). Teorema monotoni pada interval akan dibahas kelak.
+
+##### 4.2 Pangkat negatif
+
+Ambil $m$ bilangan bulat positif dan $f(x)=x^{-m}=1/x^m$ untuk $x\ne0$.
+
+Hasil bagi selisihnya
+
+```math
+\frac{(a+h)^{-m}-a^{-m}}h
+=-\frac{(a+h)^m-a^m}{h\,a^m(a+h)^m}.
+```
+
+Hasil bagi pada pembilang menuju $ma^{m-1}$ melalui pembuktian pangkat positif. Penyebut tambahan menuju $a^{2m}\ne0$. Maka
+
+```math
+f'(a)=-\frac{ma^{m-1}}{a^{2m}}
+=-m a^{-m-1}.
+```
+
+Rumus pangkat berlaku bagi eksponen negatif pada domain yang menghindari nol.
+
+Contoh $x^{-2}$ menghasilkan $-2x^{-3}$. Ini didapat tanpa membutuhkan ekspansi binomial tak berhingga untuk eksponen negatif.
+
+##### 4.3 Akar kuadrat
+
+Untuk $f(x)=\sqrt{x}$ pada $a\gt 0$, kita memperoleh
+
+```math
+\frac{\sqrt{a+h}-\sqrt a}{h}.
+```
+
+Kalikan pembilang dan penyebut dengan $\sqrt{a+h}+\sqrt a$.
+
+```math
+\frac{\sqrt{a+h}-\sqrt a}{h}
+=\frac{(a+h)-a}{h(\sqrt{a+h}+\sqrt a)}
+=\frac1{\sqrt{a+h}+\sqrt a}.
+```
+
+Limitnya
+
+```math
+f'(a)=\frac1{2\sqrt a}.
+```
+
+Tidak berlaku di nol: turunan kanan di nol memiliki hasil bagi
+
+```math
+\frac{\sqrt h-0}{h}=\frac1{\sqrt h}\to+\infty.
+```
+
+Jadi tidak ada turunan real berhingga di nol.
+
+##### 4.4 Akar pangkat $q$ dan pangkat rasional
+
+Misalkan $q\ge2$ bilangan bulat positif. Untuk $a\gt 0$, tetapkan $u=(a+h)^{1/q}$ dan $v=a^{1/q}$. Karena
+
+```math
+h=u^q-v^q=(u-v)\sum_{j=0}^{q-1}u^{q-1-j}v^j,
+```
+
+maka
+
+```math
+\frac{(a+h)^{1/q}-a^{1/q}}h
+=\frac1{\sum_{j=0}^{q-1}u^{q-1-j}v^j}.
+```
+
+Ketika $h\to0$, kontinuitas akar memberi $u\to v$. Setiap suku penyebut menuju $v^{q-1}$. Ada $q$ suku, sehingga
+
+```math
+\frac{d}{dx}x^{1/q}=\frac1q x^{1/q-1}
+\qquad(x\gt 0).
+```
+
+Jika $q$ ganjil, derivasi juga berlaku pada $a\lt 0$ sebab $v\ne0$ dan penyebut limit $qv^{q-1}\gt 0$. Di nol, hasil bagi akar pangkat $q$ membesar tanpa batas dari sisi yang relevan.
+
+Untuk eksponen rasional $p/q$ dengan $p$ bilangan bulat positif dan $q$ bilangan bulat positif, gunakan
+
+```math
+\frac{(a+h)^{p/q}-a^{p/q}}h
+=\frac{u^p-v^p}{u^q-v^q}.
+```
+
+Bagi pembilang dan penyebut dengan $u-v\ne0$ (karena $h\ne0$), gunakan beda pangkat pada keduanya, lalu ambil limit:
+
+```math
+\frac{p v^{p-1}}{q v^{q-1}}
+=\frac pq a^{p/q-1}.
+```
+
+Untuk $p\lt 0$, lakukan seperti pangkat negatif: selisih resiprokal menghasilkan faktor tambahan $-(u^{-p}v^{-p})^{-1}$, sehingga rumus yang sama berlaku pada $a\gt 0$.
+
+Jika $q$ ganjil dan pecahan telah disederhanakan, rumus juga berlaku pada $a\lt 0$ di mana pangkat real tersebut didefinisikan; bentuk dengan penyebut genap tidak didefinisikan real pada masukan negatif.
+
+Di nol, jangan memakai rumus pangkat secara otomatis. Jika eksponen rasional $r\gt 1$, hasil bagi $h^r/h$ dapat menuju nol pada domain satu sisi atau dua sisi yang relevan. Jika $0\lt r\lt 1$, besar hasil bagi justru menuju tak berhingga. Eksponen $r=1$ memberi turunan satu. Eksponen negatif tidak terdefinisi di nol.
+
+Pangkat real umum akan diperdalam setelah hubungan logaritma dan eksponensial memperoleh pembuktian yang diperlukan.
+
+##### 4.5 Contoh perubahan relatif dua besaran
+
+Suatu tangga ideal panjang $5$ meter bersandar pada dinding. Jika kaki tangga berjarak horizontal $x$ meter dari dinding, ketinggian ujung atasnya
+
+```math
+y(x)=\sqrt{25-x^2},\qquad0\le x\le5.
+```
+
+Untuk titik dalam $0\lt a\lt 5$, hitung langsung rasio:
+
+```math
+\frac{y(a+h)-y(a)}h
+=\frac{-(2ah+h^2)}
+ {h[\sqrt{25-(a+h)^2}+\sqrt{25-a^2}]}.
+```
+
+Limitnya
+
+```math
+y'(a)=-\frac{a}{\sqrt{25-a^2}}.
+```
+
+Pada $a=3$, tinggi $4$ dan laju perubahan tinggi terhadap jarak horizontal adalah $-3/4$ meter per meter. Bila kaki digeser sedikit menjauhi dinding, tinggi menurun.
+
+Jika $h=0{,}02$ meter, estimasi linear perubahan tinggi adalah $(-3/4)(0{,}02)=-0{,}015$ meter. Ini estimasi lokal, bukan perubahan eksak.
+
+Hubungan $x^2+y^2=25$ menyatakan relasi yang implisit, artinya kedua variabel terhubung lewat persamaan. Kita memilih cabang $y\ge0$ untuk memperoleh fungsi eksplisit $y(x)$. Metode diferensiasi implisit umum akan dibahas terpisah; contoh ini memakai aljabar dan hasil bagi selisih saja.
+
+Jika besaran $z$ tetap walaupun $x$ berubah, turunan $dz/dx=0$ asalkan $z$ memang didefinisikan sebagai fungsi konstan dari $x$. Jika hubungan fungsi belum ditetapkan sama sekali, turunan belum dapat ditanyakan. Dua situasi tersebut tidak sama.
+
+#### 5. Garis singgung, normal, dan linearitas lokal
+
+##### 5.1 Persamaan garis singgung
+
+Jika $f$ diferensiabel di $a$, **garis singgung** grafik di $(a,f(a))$ adalah garis melalui titik itu dengan gradien $f'(a)$:
+
+```math
+T_a(x)=f(a)+f'(a)(x-a).
+```
+
+Istilah *tangent* berasal dari Latin *tangere*, menyentuh. Namun kontak yang dimaksud bukan selalu hanya satu titik perpotongan. Garis singgung didefinisikan melalui turunan dan titik acuan.
+
+Contoh $f(x)=x^2$ di $a=3$:
+
+```math
+T_3(x)=9+6(x-3)=6x-9.
+```
+
+Jika kita mencari perpotongan garis tersebut dengan grafik,
+
+```math
+x^2-(6x-9)=(x-3)^2=0,
+```
+
+satu-satunya perpotongan adalah $x=3$.
+
+Pada fungsi $f(x)=x^3$ di $a=2$,
+
+```math
+T_2(x)=8+12(x-2)=12x-16.
+```
+
+Namun persamaan perpotongannya
+
+```math
+x^3-12x+16=(x-2)^2(x+4)=0.
+```
+
+Perpotongan terjadi pada $x=2$ dan $x=-4$. Garis itu tetap garis singgung di $x=2$.
+
+Sebaliknya, garis vertikal $x=a$ memotong grafik fungsi $y=f(x)$ pada satu titik, tetapi itu saja tidak membuktikan garis tersebut merupakan arah singgung. Untuk fungsi yang mempunyai turunan berhingga, arah singgung justru ditentukan oleh gradien real tersebut.
+
+##### 5.2 Garis normal dan sudut antara arah
+
+**Garis normal** di titik singgung adalah garis tegak lurus terhadap garis singgung. Jika gradien singgung $m\ne0$, gradien normal $-1/m$.
+
+Pada contoh $f(x)=x^2$, $a=3$, gradien singgung $6$, sehingga
+
+```math
+N(x)=9-\frac16(x-3).
+```
+
+Jika gradien singgung nol, garis normal adalah vertikal $x=a$. Jangan mencoba menghitung $-1/0$.
+
+Bila grafik memiliki arah singgung vertikal dalam arti geometris, garis normal geometrisnya horizontal melalui titik tersebut. Ini tidak mengubah definisi turunan berhingga.
+
+Untuk dua garis berarah dengan gradien $m_1,m_2$, vektor arahnya bisa dipilih $(1,m_1)$ dan $(1,m_2)$. Sudut terkecil $\theta\in[0,\pi/2]$ antara kedua garis memenuhi
+
+```math
+\cos\theta=
+\frac{|1+m_1m_2|}{\sqrt{1+m_1^2}\sqrt{1+m_2^2}}.
+```
+
+Jika $1+m_1m_2=0$, kedua garis tegak lurus. Jika $m_1=m_2$, keduanya sejajar.
+
+Bila kedua sumbu grafik memakai satuan atau skala yang berbeda, gradien numerik masih bermakna sebagai rasio satuan. Akan tetapi sudut visual pada layar atau kertas bergantung pada skala gambar. Jangan mengukur sudut gambar tanpa memastikan skala horizontal dan vertikal yang digunakan.
+
+##### 5.3 Menemukan titik singgung dari titik luar
+
+Cari garis singgung grafik $y=x^2$ yang melalui $P=(2,1)$.
+
+Jika titik singgung mempunyai absis $a$, garis singgungnya
+
+```math
+T_a(x)=a^2+2a(x-a)=2ax-a^2.
+```
+
+Karena melewati $P$, harus berlaku
+
+```math
+1=2a(2)-a^2.
+```
+
+Dengan menyusun ulang,
+
+```math
+a^2-4a+1=0.
+```
+
+Dua solusi $a=2\pm\sqrt3$ memberikan dua garis singgung berbeda.
+
+Perhatikan bahwa $P$ bukan titik pada parabola karena $2^2=4\ne1$. Kita mencari **titik kontak**, bukan sekadar mengevaluasi turunan pada absis titik luar.
+
+##### 5.4 Turunan sebagai pendekatan affine terbaik
+
+Definisi turunan setara dengan pernyataan berikut: terdapat bilangan $L$ dan fungsi galat $r(h)$ sehingga
+
+```math
+f(a+h)=f(a)+Lh+r(h),
+\qquad
+\lim_{h\to0}\frac{r(h)}h=0.
+```
+
+Bukti arah pertama: jika $f'(a)=L$, definisikan
+
+```math
+r(h)=f(a+h)-f(a)-Lh.
+```
+
+Untuk $h\ne0$,
+
+```math
+\frac{r(h)}h
+=\frac{f(a+h)-f(a)}h-L\to0.
+```
+
+Arah balik: jika bentuk di atas berlaku dan $r(h)/h\to0$, maka
+
+```math
+\frac{f(a+h)-f(a)}h=L+\frac{r(h)}h\to L.
+```
+
+Jadi $f'(a)=L$.
+
+Dalam bahasa toleransi, untuk setiap $\varepsilon\gt 0$ ada $\delta\gt 0$ sehingga
+
+```math
+0\lt |h|\lt \delta
+\quad\Longrightarrow\quad
+|r(h)|\lt \varepsilon|h|.
+```
+
+Galat pendekatan harus kecil dibandingkan perubahan masukan, bukan hanya kecil secara absolut.
+
+Notasi **little-o** menulis $r(h)=o(h)$ ketika $h\to0$. Ini berarti rasio $r(h)/h$ menuju nol. Huruf $o$ kecil bukan nol dan bukan faktor numerik.
+
+Bilangan $L$ unik. Jika dua bilangan $L,M$ memberi galat masing-masing $o(h)$, maka
+
+```math
+(L-M)h=r_M(h)-r_L(h).
+```
+
+Bagi dengan $h\ne0$ dan ambil limit, sehingga $L-M=0$.
+
+Jadi turunan adalah gradien satu-satunya dari pendekatan affine yang galatnya lebih kecil dalam orde daripada perubahan masukan.
+
+##### 5.5 Diferensial sebagai bagian linear
+
+Untuk perubahan masukan $h$, diferensial fungsi pada titik $a$ adalah pemetaan linear
+
+```math
+df_a(h)=f'(a)h.
+```
+
+Ini bagian linear dari pertambahan, sedangkan perubahan eksak $\Delta f=f(a+h)-f(a)$ mencakup pula galat.
+
+Pada fungsi $x^3$ di $a=2$:
+
+```math
+\Delta f=12h+6h^2+h^3,\qquad df_2(h)=12h.
+```
+
+Untuk $h=0{,}1$, pertambahan eksak $1{,}261$, sedangkan diferensial $1{,}2$. Galat $0{,}061$.
+
+Untuk $h=-0{,}1$, pertambahan eksak $-1{,}141$, sedangkan diferensial $-1{,}2$. Galat $0{,}059$.
+
+Dengan mengecilkan $h$, rasio galat terhadap $|h|$ menuju nol. Inilah landasan ilmiah memperkirakan perubahan menggunakan turunan.
+
+##### 5.6 Kontak polinomial dan faktor kuadrat
+
+Untuk sebuah polinomial $P$, gunakan ekspansi binomial tiap suku. Kita dapat menulis
+
+```math
+P(a+h)-P(a)=Lh+h^2R(h),
+```
+
+dengan $L=P'(a)$ dan $R$ polinomial terhadap $h$.
+
+Karena $h=x-a$, selisih antara grafik dan garis singgung adalah
+
+```math
+P(x)-[P(a)+P'(a)(x-a)]
+=(x-a)^2R(x-a).
+```
+
+Jadi selisih polinomial tersebut habis dibagi $(x-a)^2$. Jika selisih tidak identik nol, perpotongan di titik singgung mempunyai multiplisitas paling sedikit dua.
+
+Sebagai contoh $P(x)=x^4$,
+
+```math
+P(x)-T_a(x)
+=(x-a)^2(x^2+2ax+3a^2).
+```
+
+Pernyataan ini bukan berarti kurva harus selalu berada di satu sisi garis singgung. Pada $P(x)=x^3$ dan $a=0$, selisihnya $x^3$, yang berubah tanda di nol meskipun faktor $x^2$ ada.
+
+#### 6. Diferensiabilitas lebih kuat daripada kontinuitas
+
+##### 6.1 Bukti implikasi
+
+**Teorema.** Jika $f$ diferensiabel di $a$ (dengan turunan berhingga), maka $f$ kontinu di $a$.
+
+Bukti: untuk $h\ne0$,
+
+```math
+f(a+h)-f(a)
+=h\frac{f(a+h)-f(a)}h.
+```
+
+Ketika $h\to0$, faktor pertama menuju nol dan faktor kedua menuju $f'(a)$ yang berhingga. Hukum produk limit memberikan
+
+```math
+\lim_{h\to0}[f(a+h)-f(a)]
+=0\cdot f'(a)=0.
+```
+
+Maka $\lim_{h\to0}f(a+h)=f(a)$. Kontinuitas terbukti.
+
+Dari teorema ini juga dapat disimpulkan bahwa jika fungsi tidak kontinu di $a$, ia tidak diferensiabel di $a$.
+
+Perhatikan urutan implikasi:
+
+```math
+\text{diferensiabel}\Longrightarrow\text{kontinu}.
+```
+
+Sebaliknya salah, seperti ditunjukkan oleh $|x|$ di nol. Jangan membalik arah implikasi.
+
+##### 6.2 Empat pola kegagalan turunan
+
+**Sudut atau corner.** Fungsi $|x|$ kontinu, tetapi turunan kiri dan kanan berbeda.
+
+**Sambungan dua bagian.** Fungsi
+
+```math
+f(x)=
+\begin{cases}
+x^2,&x\le0,\\
+2x,&x\gt 0
+\end{cases}
+```
+
+kontinu di nol. Hasil bagi dari kiri $h$ menuju nol, sedangkan dari kanan $2$. Jadi tidak diferensiabel di nol.
+
+**Gradien tak berhingga.** Fungsi $\sqrt[3]{x}$ kontinu di nol tetapi hasil bagi menuju tak berhingga. Ia tidak diferensiabel dalam arti berhingga.
+
+**Osilasi gradien.** Fungsi
+
+```math
+f(x)=
+\begin{cases}
+x\cos(2/x),&x\ne0,\\
+0,&x=0
+\end{cases}
+```
+
+kontinu di nol sebab $|f(x)|\le|x|$. Namun hasil bagi selisih di nol bagi $h\ne0$ adalah $\cos(2/h)$. Limitnya tidak ada.
+
+Sekarang bandingkan dengan
+
+```math
+g(x)=
+\begin{cases}
+x^2\cos(2/x),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Hasil bagi selisih $h\cos(2/h)$ mempunyai nilai mutlak paling besar $|h|$, sehingga menuju nol. Maka $g'(0)=0$.
+
+Kedua grafik dapat berosilasi sangat cepat dekat nol. Perbedaannya ialah seberapa cepat amplitudo mereda dibandingkan dengan ukuran perubahan masukan.
+
+Kita juga dapat membangun fungsi kontinu yang tidak diferensiabel pada tak berhingga banyak titik. Bahkan ada fungsi kontinu di seluruh garis real yang tidak diferensiabel di mana pun (contoh klasik Weierstrass). Pembuktian kasus yang terakhir memerlukan alat barisan dan deret fungsi lanjutan.
+
+##### 6.3 Teorema apit untuk turunan
+
+Jika $F(a)=G(a)=H(a)$, dan
+
+```math
+F(x)\le G(x)\le H(x)
+```
+
+di sekitar $a$, serta $F'(a)=H'(a)=L$, maka $G'(a)=L$.
+
+Untuk $h\gt 0$, pembagian mempertahankan arah ketaksamaan:
+
+```math
+\frac{F(a+h)-F(a)}h
+\le\frac{G(a+h)-G(a)}h
+\le\frac{H(a+h)-H(a)}h.
+```
+
+Jika $h\lt 0$, arah ketaksamaan bertukar. Dalam kedua kasus, batas luar menuju $L$, sehingga hasil bagi tengah juga menuju $L$.
+
+Syarat kesamaan nilai pada titik sangat penting: ia memungkinkan kita mengurangkan konstanta yang sama sebelum membagi.
+
+Sebagai kasus khusus, jika $|f(h)|\le |h|^\alpha$ bagi $\alpha\gt 1$, maka $f(0)=0$ dan
+
+```math
+\left|\frac{f(h)-f(0)}h\right|
+\le |h|^{\alpha-1}\to0.
+```
+
+Jadi $f'(0)=0$.
+
+Sebaliknya, jika $f(0)=0$ dan $|f(h)|\ge|h|^\beta$ bagi $0\lt \beta\lt 1$, maka besar hasil bagi selisih paling sedikit $|h|^{\beta-1}\to+\infty$. Tidak ada turunan berhingga.
+
+##### 6.4 Fungsi yang hanya dapat diturunkan pada satu titik
+
+Definisikan
+
+```math
+f(x)=
+\begin{cases}
+x^2,&x\in\mathbb Q,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Di nol, $|f(h)|\le h^2$, sehingga $f'(0)=0$. Di setiap $a\ne0$, kepadatan rasional dan irasional menghasilkan dua limit keluaran berbeda, yaitu $a^2$ dan nol. Maka fungsi tidak kontinu di titik itu, dan pasti tidak diferensiabel.
+
+Fungsi yang sangat tidak teratur di lingkungan mana pun dapat tetap mempunyai turunan pada titik khusus. Diferensiabilitas di suatu titik tidak dengan sendirinya menjamin keteraturan pada seluruh lingkungannya.
+
+##### 6.5 Fungsi Thomae kontinu di irasional tetapi tidak diferensiabel
+
+Ingat fungsi Thomae dari Bab 3.1 A:
+
+```math
+T(x)=
+\begin{cases}
+1/q,&x=p/q\text{ dalam bentuk sederhana},\ q\gt 0,\\
+0,&x\notin\mathbb Q.
+\end{cases}
+```
+
+Pada rasional, fungsi tidak kontinu, sehingga tidak mempunyai turunan.
+
+Pada irasional $a$, $T(a)=0$. Ambil barisan $a+1/n$ yang seluruhnya irasional dan menuju $a$. Hasil bagi selisihnya nol.
+
+Di sisi lain, ambil pemotongan desimal
+
+```math
+r_n=\frac{\lfloor10^n a\rfloor}{10^n}.
+```
+
+Karena $a$ irasional,
+
+```math
+0\lt a-r_n\lt 10^{-n}.
+```
+
+Bentuk sederhana $r_n=p_n/q_n$ mempunyai $q_n\le10^n$. Maka
+
+```math
+\left|\frac{T(r_n)-T(a)}{r_n-a}\right|
+=\frac{1/q_n}{a-r_n}
+\gt \frac{10^{-n}}{10^{-n}}=1.
+```
+
+Satu barisan hasil bagi selalu nol, sementara barisan lain mempunyai nilai mutlak lebih besar dari satu. Turunan tidak ada di $a$.
+
+Dengan demikian Thomae tidak dapat diturunkan di mana pun, meskipun ia kontinu di setiap titik irasional. Contoh ini dibuktikan dengan fondasi yang sudah kita miliki.
+
+##### 6.6 Menyambung turunan dan membatasi arti hasil bagi simetris
+
+Apabila dua bagian fungsi kontinu menyambung dengan nilai sama di $a$, kita masih harus memeriksa turunan satu sisinya.
+
+Misalkan $f$ digunakan di kiri $a$, $g$ di kanan, $f(a)=g(a)$, dan $f'_-(a)=g'_+(a)=L$ berhingga. Maka fungsi hasil sambungan mempunyai turunan $L$ di $a$. Alasannya, hasil bagi kiri dan kanan adalah hasil bagi dari masing-masing bagian, dengan titik acuan yang sama.
+
+Contoh:
+
+```math
+F(x)=
+\begin{cases}
+x^2,&x\le1,\\
+2x-1,&x\gt 1.
+\end{cases}
+```
+
+Pada $x=1$, kedua nilai sama dengan satu. Hasil bagi kiri $(2+h)$ menuju dua; hasil bagi kanan selalu dua. Maka $F'(1)=2$.
+
+Sebuah cara menghitung perkiraan turunan adalah hasil bagi simetris
+
+```math
+S_a(h)=\frac{f(a+h)-f(a-h)}{2h}.
+```
+
+Jika $f'(a)$ ada, maka
+
+```math
+S_a(h)=\frac12
+\left[
+\frac{f(a+h)-f(a)}h+
+\frac{f(a-h)-f(a)}{-h}
+\right]\to f'(a).
+```
+
+Namun kebalikannya tidak berlaku. Untuk $f(x)=|x|$ di nol, hasil bagi simetris selalu nol, tetapi turunan biasa tidak ada.
+
+Kita dapat pula membuktikan bahwa jika $f'(a)=L$ ada dan $h,k\gt 0$ menuju nol,
+
+```math
+\frac{f(a+h)-f(a-k)}{h+k}\to L.
+```
+
+Tuliskan pembilang sebagai dua selisih melalui $f(a)$, lalu gunakan bobot $h/(h+k)$ dan $k/(h+k)$. Kedua bobot nonnegatif dan jumlahnya satu. Karena dua hasil bagi satu sisi mendekati $L$, selisih rata-rata berbobot terhadap $L$ dibatasi oleh maksimum dua galat yang keduanya menuju nol.
+
+Ini menjelaskan mengapa kemiringan sekan dari dua titik berbeda yang mengapit $a$ tetap mendekati turunan ketika keduanya mendekat, **jika** turunan ada.
+
+#### 7. Latihan bertahap
+
+##### A. Definisi dan notasi
+
+1. Untuk $f(x)=5x-4$, hitung $Q_2(h)$ dan turunan di $2$ dari definisi.
+2. Untuk $f(x)=x^2$, hitung $Q_{-3}(h)$, kemudian temukan pilihan $\delta(\varepsilon)$ bagi limitnya.
+3. Untuk $f(x)=x^3$, hitung rasio perubahan dari $x=1$ ke $x=1{,}2$, kemudian hitung turunan di $1$.
+4. Jika kecepatan rata-rata diperoleh dari $s(t)=3t^2$ meter pada interval $[2,2+h]$, temukan nilai itu dan kecepatan sesaat pada $t=2$.
+5. Nyatakan dengan notasi Leibniz arti $f'(3)$ untuk $f(x)=x^4$.
+6. Untuk $f(x)=x^3$, bandingkan $f'(x^2)$ dan turunan dari $g(x)=f(x^2)$ tanpa menggunakan aturan rantai.
+7. Berikan fungsi pada domain $\mathbb R$ yang fungsi turunannya memiliki domain berbeda.
+8. Jelaskan mengapa tidak boleh menetapkan turunan unik bagi fungsi yang hanya didefinisikan pada $\{1,2,3\}$.
+9. Jelaskan perbedaan $\Delta y/\Delta x$ ketika $\Delta x=0{,}01$ dengan turunan di titik asal.
+10. Misalkan $f$ dan $g$ sama pada interval $(1,3)$. Jika $f'(2)=8$, buktikan $g'(2)=8$.
+
+##### B. Turunan dari prinsip pertama
+
+11. Buktikan turunan $f(x)=9$ dari definisi.
+12. Buktikan turunan $f(x)=-7x+2$ dari definisi.
+13. Hitung turunan $f(x)=x^4$ dari ekspansi binomial.
+14. Gunakan identitas beda pangkat, bukan aturan pangkat yang dikutip, untuk membuktikan turunan $x^5$.
+15. Hitung turunan $f(x)=3x^2-2x+8$ menggunakan hasil bagi selisih eksplisit.
+16. Hitung turunan $f(x)=(x-1)^2$ dari definisi.
+17. Hitung turunan $f(x)=1/(x+3)$ di $a=1$ dengan menyatukan pecahan.
+18. Hitung turunan $f(x)=1/x^2$ pada $a\ne0$ dari prinsip pertama.
+19. Hitung turunan $f(x)=1/x^3$ di $a=-2$.
+20. Hitung turunan $\sqrt x$ di $a=9$ dengan pasangan sekawan.
+21. Buktikan turunan $\sqrt[3]{x}$ di $a=-8$ dengan identitas beda kubik.
+22. Hitung turunan $x^{3/2}$ pada $a=4$ memakai perbandingan beda pangkat.
+23. Hitung turunan $x^{-1/2}$ pada $a=16$ dari selisih dua resiprokal akar.
+24. Dari definisi, hitung turunan kanan $x^{5/3}$ di nol dan diskusikan turunan dua sisi.
+25. Jelaskan mengapa akar kuadrat tidak mempunyai turunan kanan berhingga di nol.
+26. Tangga panjang $13$ meter memiliki jarak kaki $x$ dari dinding. Temukan laju perubahan tinggi terhadap $x$ pada $x=5$ tanpa aturan rantai.
+
+##### C. Garis singgung dan pendekatan lokal
+
+27. Temukan persamaan garis singgung $y=x^2$ di $x=-2$ serta garis normalnya.
+28. Temukan semua perpotongan garis singgung $y=x^3$ di $x=1$ dengan grafik tersebut.
+29. Tentukan persamaan garis singgung $y=1/x$ di $x=2$ dan periksa apakah memotong grafik di titik lain.
+30. Tentukan titik tambahan tempat garis singgung $y=1/x^2$ di $x=1$ berpotongan dengan grafik.
+31. Tentukan kedua garis singgung $y=x^2$ yang melalui $(0,-4)$.
+32. Cari sudut antara garis singgung grafik $y=x^2$ dan $y=-x^2+2$ pada titik perpotongan dengan absis positif.
+33. Pada lingkaran berjari-jari lima, gunakan cabang atas $y=\sqrt{25-x^2}$. Tentukan titik dengan gradien singgung $-3/4$.
+34. Jika $f(x)=x^2$ dan $a=7$, hitung pertambahan eksak, pendekatan linear, dan galat untuk $h=-0{,}2$.
+35. Untuk $f(x)=x^3$ di $a=-1$, tunjukkan bahwa selisih pendekatan affine dibagi $h$ menuju nol.
+36. Buktikan bahwa jika dua pendekatan affine di $a$ masing-masing memiliki galat $o(h)$, gradien keduanya harus sama.
+37. Untuk $P(x)=x^5$, buktikan bahwa selisih $P(x)-T_2(x)$ mempunyai faktor $(x-2)^2$.
+38. Temukan turunan kanan dan kiri fungsi sambungan $f(x)=x^2$ bagi $x\le2$ dan $f(x)=4x-4$ bagi $x\gt 2$ di $x=2$.
+
+##### D. Kontinuitas dan batas diferensiabilitas
+
+39. Buktikan langsung bahwa diferensiabilitas di $a$ mengakibatkan kontinuitas di $a$.
+40. Jelaskan apakah fungsi $f(x)=\sqrt{|x|}$ mempunyai turunan di nol, dan bagaimana arah sekannya.
+41. Definisikan $f(x)=x\sin(3/x)$ untuk $x\ne0$ dan $f(0)=0$. Buktikan kontinuitas, lalu tunjukkan tidak diferensiabel di nol.
+42. Ubah contoh soal sebelumnya dengan faktor $x^3$ menggantikan $x$. Buktikan bahwa turunan di nol ada.
+43. Jika $|f(x)|\le |x|^{5/4}$ untuk semua $x$ dekat nol, buktikan $f'(0)=0$.
+44. Jika $f(0)=0$ dan $|f(x)|\ge |x|^{2/3}$ untuk semua $x$ dekat nol, buktikan turunan berhingga tidak ada.
+45. Definisikan $g(x)=|x|^3$ bila rasional, nol bila irasional. Tentukan semua titik diferensiabilitas.
+46. Untuk fungsi Thomae di sebuah titik irasional $a$, jelaskan dua jenis barisan yang membuktikan tidak adanya turunan.
+47. Jika $f(x)=|x-2|$, hitung hasil bagi simetris di $2$ dan bandingkan dengan turunan biasa.
+48. Buktikan bahwa jika $f'(a)$ ada, maka untuk $h,k\gt 0$ yang keduanya menuju nol, hasil bagi $(f(a+h)-f(a-k))/(h+k)$ menuju $f'(a)$.
+49. Tentukan domain turunan fungsi lantai $f(x)=\lfloor x\rfloor$ pada seluruh garis real.
+50. Dalam teorema apit turunan, berikan contoh yang menunjukkan bahwa kesamaan nilai $F(a)=G(a)=H(a)$ tidak dapat dihapus.
+
+#### 8. Pembahasan latihan
+
+1. $Q_2(h)=[5(2+h)-4-(10-4)]/h=5$. Maka $f'(2)=5$.
+2. $Q_{-3}(h)=(-3+h)^2/h-9/h=-6+h$. Limit $-6$ terbukti dengan $\delta=\varepsilon$.
+3. Rasio selama kenaikan $0{,}2$ adalah $(1{,}2^3-1)/0{,}2=(1{,}728-1)/0{,}2=3{,}64$. Turunan di $1$ ialah $3$ melalui ekspansi kubik.
+4. Rasio $[3(2+h)^2-12]/h=12+3h$ m/s. Kecepatan sesaat $12$ m/s.
+5. Tulis $\left.\frac{d(x^4)}{dx}\right|_{x=3}=f'(3)=4\cdot3^3=108$.
+6. $f'(x^2)=3x^4$. Fungsi $g(x)=x^6$, sehingga turunan dari ekspansi binomial adalah $6x^5$. Kedua ekspresi berbeda.
+7. $f(x)=|x|$ didefinisikan di seluruh real, tetapi turunannya hanya ada pada $\mathbb R\setminus\{0\}$.
+8. Semua titik terisolasi. Tidak ada masukan berbeda yang arbitrer dekat salah satu titik. Hasil bagi selisih tidak mempunyai limit unik yang ditentukan oleh definisi biasa.
+9. Rasio dengan $0{,}01$ mengukur perubahan antara dua masukan yang berbeda. Turunan adalah limit hasil bagi selisih ketika perubahan mendekati nol dari semua arah relevan; satu rasio berhingga bukan bukti nilai limit.
+10. Untuk $|h|\lt 1$, titik $2+h$ berada dalam $(1,3)$, dan nilai $f,g$ sama di sana serta di $2$. Maka hasil bagi selisih keduanya sama. Turunan $g$ juga delapan.
+11. $[9-9]/h=0$ bagi semua $h\ne0$, sehingga limit nol.
+12. Rasio $[-7(a+h)+2-(-7a+2)]/h=-7$.
+13. Ekspansi $(a+h)^4-a^4=4a^3h+6a^2h^2+4ah^3+h^4$. Setelah dibagi $h$, limitnya $4a^3$.
+14. $(a+h)^5-a^5=h[(a+h)^4+(a+h)^3a+(a+h)^2a^2+(a+h)a^3+a^4]$. Bagi dengan $h\ne0$. Kelima suku menuju $a^4$, hasilnya $5a^4$.
+15. Selisihnya $3(2ah+h^2)-2h$, maka rasio $6a+3h-2$, dan limit $6a-2$.
+16. Selisih $(a-1+h)^2-(a-1)^2=2(a-1)h+h^2$. Rasio menuju $2(a-1)$.
+17. Di $a=1$, rasio
+
+```math
+\frac{\frac1{4+h}-\frac14}{h}=-\frac1{4(4+h)}\to-\frac1{16}.
+```
+
+18. Hasil bagi
+
+```math
+-\frac{(a+h)^2-a^2}{h a^2(a+h)^2}
+=-\frac{2a+h}{a^2(a+h)^2}\to-\frac2{a^3}.
+```
+
+19. Gunakan hasil pangkat negatif yang diturunkan dari definisi, $-3a^{-4}$. Pada $a=-2$, nilai $-3/16$.
+20. $\frac{\sqrt{9+h}-3}{h}=\frac1{\sqrt{9+h}+3}\to1/6$.
+21. Tetapkan $u=\sqrt[3]{-8+h}$ dan $v=-2$. Maka $h=u^3-v^3$ dan rasio $1/(u^2+uv+v^2)\to1/(4+4+4)=1/12$.
+22. Dengan $u=\sqrt{4+h}$ dan $v=2$, rasio $(u^3-v^3)/(u^2-v^2)$ setelah pencoretan menjadi $(u^2+uv+v^2)/(u+v)\to12/4=3$.
+23. Untuk $u=\sqrt{16+h}$, $v=4$, hasil bagi selisih
+
+```math
+\frac{1/u-1/v}{u^2-v^2}
+=-\frac1{uv(u+v)}\to-\frac1{128}.
+```
+
+24. $x^{5/3}$ didefinisikan real di kedua sisi nol melalui akar kubik. Untuk $h\ne0$, rasio $h^{5/3}/h=(\sqrt[3]h)^2\to0$. Jadi turunan dua sisi nol, termasuk kanan.
+25. Rasio kanan $\sqrt h/h=1/\sqrt h\to+\infty$. Tidak ada limit real berhingga.
+26. $y(x)=\sqrt{169-x^2}$. Dari rasionalisasi seperti pada pembahasan tangga, $y'(a)=-a/\sqrt{169-a^2}$. Pada $a=5$, nilai $-5/12$ meter per meter.
+27. Titik $(-2,4)$ dan gradien $-4$. Garis singgung $y=4-4(x+2)=-4x-4$. Normal $y=4+(x+2)/4$.
+28. Gradien $3$ dan garis singgung $y=3x-2$. Perpotongan memecahkan $x^3-3x+2=(x-1)^2(x+2)=0$. Titik $(1,1)$ dan $(-2,-8)$.
+29. Gradien $-1/4$ di $(2,1/2)$, garis singgung $y=1-x/4$. Perpotongan $1/x=1-x/4$ setara dengan $(x-2)^2=0$ bagi $x\ne0$. Tidak ada titik tambahan.
+30. Pada $a=1$, gradien $-2$ dan garis singgung $y=3-2x$. Perpotongan $1/x^2=3-2x$ setara dengan $2x^3-3x^2+1=(x-1)^2(2x+1)=0$. Titik tambahan $(-1/2,4)$.
+31. Garis singgung di $a$ adalah $y=2ax-a^2$. Melewati $(0,-4)$ jika $a^2=4$. Jadi $a=\pm2$ dan garisnya $y=4x-4$ serta $y=-4x-4$.
+32. Perpotongan positif dari $x^2=-x^2+2$ ialah $x=1$. Gradien masing-masing $2$ dan $-2$. Gunakan sudut garis:
+
+```math
+\cos\theta=\frac{|1-4|}{\sqrt5\sqrt5}=\frac35.
+```
+
+Jadi sudut terkecil $\theta=\arccos(3/5)$, sekitar $53{,}13^\circ$.
+33. Dari rasionalisasi, gradien $-x/\sqrt{25-x^2}$. Syarat $x/\sqrt{25-x^2}=3/4$ mengharuskan $x\gt 0$. Kuadratkan: $16x^2=9(25-x^2)$, sehingga $x^2=9$. Pilih $x=3$ dan $y=4$.
+34. Eksak $(6{,}8)^2-49=46{,}24-49=-2{,}76$. Linear $14(-0{,}2)=-2{,}8$, galat $0{,}04$.
+35. $f(-1+h)=-1+3h-3h^2+h^3$. Pendekatan affine $-1+3h$. Galat $-3h^2+h^3$; setelah dibagi $h$ menjadi $-3h+h^2\to0$.
+36. Jika gradien $L,M$ memberi dua galat $o(h)$, kurangkan persamaan representasinya untuk memperoleh $(L-M)h=r_M(h)-r_L(h)$. Setelah dibagi $h$ dan diambil limit, $L-M=0$.
+37. Ekspansi $P(2+h)=32+80h+80h^2+40h^3+10h^4+h^5$. Pendekatan affine $32+80h$. Selisih $h^2(80+40h+10h^2+h^3)$, sehingga faktor $(x-2)^2$ ada.
+38. Kedua nilai di $2$ sama dengan empat. Hasil bagi kiri $4+h$, kanan $4$. Kedua limit empat, sehingga turunan ada.
+39. $f(a+h)-f(a)=hQ_a(h)$. Karena $Q_a(h)\to f'(a)$ berhingga, hukum produk limit memberi nol, yakni kontinuitas.
+40. Hasil bagi di nol sama dengan $1/\sqrt h$ untuk $h\gt 0$ dan $-1/\sqrt{-h}$ untuk $h\lt 0$. Gradien kanan menuju $+\infty$, kiri menuju $-\infty$. Arah garis sekan secara geometris mendekati vertikal, tetapi turunan berhingga tidak ada.
+41. $|f(x)|\le |x|$ memberi kontinuitas di nol. Hasil bagi $\sin(3/h)$ tidak punya limit: pilih $h_n=3/(\pi/2+2n\pi)$ dan $k_n=3/(3\pi/2+2n\pi)$ yang menuju nol, memberi $1$ dan $-1$.
+42. Hasil bagi sekarang $h^2\sin(3/h)$, dengan nilai mutlak paling besar $h^2\to0$. Jadi turunan nol.
+43. Syarat memberi $f(0)=0$. Nilai mutlak hasil bagi tidak melebihi $|h|^{1/4}\to0$. Turunan nol.
+44. Nilai mutlak hasil bagi paling sedikit $|h|^{-1/3}\to+\infty$. Limit berhingga tidak mungkin ada.
+45. Di nol, $|g(h)|\le|h|^3$ memberi turunan nol. Di setiap titik $a\ne0$, barisan rasional dan irasional memberi limit berbeda $|a|^3$ dan nol, sehingga tidak kontinu dan tidak diferensiabel.
+46. Ambil $a+1/n$, semuanya irasional, sehingga hasil bagi nol. Ambil pemotongan desimal $r_n=\lfloor10^na\rfloor/10^n$ dengan $q_n\le10^n$, $0\lt a-r_n\lt 10^{-n}$. Nilai mutlak hasil bagi $T(r_n)/(r_n-a)\gt 1$. Maka limit gagal.
+47. Pada $a=2$, $f(2+h)=|h|=f(2-h)$, sehingga hasil bagi simetris nol. Turunan kanan satu dan kiri negatif satu; turunan biasa tidak ada.
+48. Tuliskan
+
+```math
+\frac{f(a+h)-f(a-k)}{h+k}
+=\frac{h}{h+k}\frac{f(a+h)-f(a)}h
++\frac{k}{h+k}\frac{f(a-k)-f(a)}{-k}.
+```
+
+Jika $L=f'(a)$, kurangi $L$ dari kedua ruas. Besar galat ruas kanan paling besar maksimum dua galat hasil bagi, karena bobot nonnegatif dan jumlah satu. Kedua galat menuju nol ketika $h,k\to0^+$, sehingga hasil bagi gabungan menuju $L$.
+
+
+49. Untuk $x$ noninteger, ada lingkungan yang tidak melewati integer mana pun. Fungsi lantai konstan di sana, sehingga turunannya nol. Di setiap integer, limit keluaran dari kiri berbeda satu dari nilai di titik tersebut. Fungsi tidak kontinu, sehingga tidak diferensiabel di sana. Domain turunan $\mathbb R\setminus\mathbb Z$.
+
+50. Ambil $a=0$, $F(x)=-1$, $G(x)=|x|$ pada $(-1,1)$, dan $H(x)=2$. Berlaku $F\le G\le H$ serta $F'(0)=H'(0)=0$. Tetapi nilai di nol tidak sama dan $G$ tidak diferensiabel di nol. Syarat kesamaan nilai diperlukan.
+
+#### 9. Evaluasi mandiri Bab 4.1 A
+
+Setiap soal bernilai empat poin. Tunjukkan domain, hasil bagi selisih, penyederhanaan saat $h\ne0$, dan limit. Untuk soal konseptual, sertakan hipotesis dan batas kesimpulan.
+
+1. Dari definisi, turunkan fungsi $f(x)=4x^3-2x^2+1$ di $a=2$.
+2. Buktikan rumus turunan $x^n$ untuk $n$ bilangan bulat positif melalui teorema binomial atau identitas beda pangkat; jelaskan kasus $n=0$.
+3. Hitung turunan $f(x)=1/x^4$ pada $x\ne0$ tanpa menggunakan aturan hasil bagi.
+4. Hitung turunan $f(x)=\sqrt[3]x$ di $a=27$, dan jelaskan bagaimana perilaku hasil bagi selisih di nol.
+5. Untuk $f(x)=\sqrt{36-x^2}$ pada $(-6,6)$, gunakan rasionalisasi untuk mendapatkan turunan, lalu hitung gradien singgung di $x=3$.
+6. Tentukan persamaan garis singgung dan garis normal $y=x^3$ di $x=-2$. Apakah garis singgung memotong grafik di titik lain?
+7. Untuk fungsi $f(x)=x^4$ pada $a=1$, temukan bentuk eksak $f(1+h)$ sebagai pendekatan affine ditambah galat $r(h)$. Buktikan $r(h)=o(h)$.
+8. Buktikan teorema diferensiabilitas mengakibatkan kontinuitas. Berikan contoh fungsi kontinu tetapi tidak diferensiabel di suatu titik dengan kedua turunan satu sisi berbeda.
+9. Definisikan $f(x)=x^2\sin(5/x)$ bagi $x\ne0$ dan $f(0)=0$. Buktikan turunan di nol ada. Bandingkan dengan fungsi yang memakai faktor $x$ saja.
+10. Tentukan $m,b$ agar fungsi yang bernilai $x^2+1$ bagi $x\le3$ dan $mx+b$ bagi $x\gt 3$ kontinu dan diferensiabel di $3$. Jelaskan mengapa memenuhi syarat kontinuitas saja tidak cukup.
+
+#### 10. Kunci evaluasi
+
+1. Selisih
+
+```math
+\begin{aligned}
+f(2+h)-f(2)
+&=4(12h+6h^2+h^3)-2(4h+h^2)\\
+&=40h+22h^2+4h^3.
+\end{aligned}
+```
+
+Setelah dibagi $h\ne0$ dan diambil limit, nilai $40$.
+
+2. Ekspansi binomial memberi $(a+h)^n-a^n=na^{n-1}h+\sum_{k=2}^n\binom nk a^{n-k}h^k$. Bagi dengan $h\ne0$, lalu setiap suku sisa memiliki pangkat positif $h$ yang menuju nol. Maka turunan $na^{n-1}$. Untuk $n=1$ langsung satu; untuk $n=0$ merupakan konstanta satu, turunannya nol.
+
+3. Hasil bagi
+
+```math
+\frac{(x+h)^{-4}-x^{-4}}h
+=-\frac{(x+h)^4-x^4}{h\,x^4(x+h)^4}.
+```
+
+Nominator yang sudah dibagi $h$ menuju $4x^3$. Faktor penyebut lain menuju $x^8\ne0$. Hasilnya $-4/x^5$.
+
+4. Jika $u=\sqrt[3]{27+h}$ dan $v=3$, hasil bagi $1/(u^2+uv+v^2)\to1/27$. Di nol, hasil bagi $1/(\sqrt[3]h)^2\to+\infty$, sehingga tidak ada turunan berhingga.
+
+5. Untuk $x\in(-6,6)$,
+
+```math
+\frac{\sqrt{36-(x+h)^2}-\sqrt{36-x^2}}h
+=\frac{-2x-h}{\sqrt{36-(x+h)^2}+\sqrt{36-x^2}}.
+```
+
+Limitnya $-x/\sqrt{36-x^2}$. Pada $x=3$, nilainya $-3/\sqrt{27}=-1/\sqrt3$.
+
+6. Titik singgung $(-2,-8)$ dan gradien $3(-2)^2=12$. Garis singgung $y=-8+12(x+2)=12x+16$. Normal $y=-8-(x+2)/12$. Perpotongan tambahan diperoleh dari
+
+```math
+x^3-12x-16=(x+2)^2(x-4)=0,
+```
+
+sehingga titik tambahan $(4,64)$.
+
+7. Ekspansi memberi $f(1+h)=1+4h+6h^2+4h^3+h^4$. Pendekatan affine $1+4h$; galat $r(h)=6h^2+4h^3+h^4$. Karena $r(h)/h=6h+4h^2+h^3\to0$, galat $o(h)$.
+
+8. Identitas $f(a+h)-f(a)=h[f(a+h)-f(a)]/h$ berlaku bagi $h\ne0$. Karena faktor pertama menuju nol dan hasil bagi menuju turunan berhingga, selisih keluaran menuju nol. Jadi kontinu. Contoh kebalikan gagal ialah $f(x)=|x|$ di nol dengan turunan sisi kiri $-1$ dan kanan $1$.
+
+9. Hasil bagi di nol adalah $h\sin(5/h)$, yang nilai mutlaknya $\le|h|$. Maka $f'(0)=0$. Fungsi dengan faktor $x$ menghasilkan hasil bagi $\sin(5/h)$ yang tidak memiliki limit karena barisan $h_n=5/(\pi/2+2n\pi)$ dan $k_n=5/(3\pi/2+2n\pi)$ memberi dua keluaran berbeda.
+
+10. Nilai kiri di $3$ adalah $10$, sehingga kontinuitas memerlukan $3m+b=10$. Turunan kiri $6$, karena rasio selisih polinomial $6+h$; turunan kanan $m$. Jadi $m=6$ dan $b=10-18=-8$. Jika hanya memenuhi $3m+b=10$, misalnya $m=0,b=10$, kedua bagian menyambung kontinu tetapi turunan kiri dan kanan berbeda.
+
+**Gerbang penguasaan:** capai minimal 32 dari 40 poin sebelum melanjutkan. Jika soal 1–5 salah, ulangi penyederhanaan hasil bagi sebelum limit dan domain akar atau penyebut. Jika soal 6–7 salah, ulangi definisi singgung serta pendekatan affine dengan galat relatif terhadap $h$. Jika soal 8–10 salah, ulangi arah implikasi kontinuitas dan uji turunan dari dua sisi.
+
+#### 11. Atribusi dan batas pembahasan
+
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008. Bab 9 hlm. cetak 149–167 (PDF 168–186) dibaca penuh. Landasan: hasil bagi selisih, definisi turunan dan garis singgung, fungsi turunan dan domain, laju sesaat, notasi, prinsip pertama pangkat dan akar, kontak polinomial, contoh tidak diferensiabel, Thomae, teorema apit dan hasil bagi simetris. Turunan tingkat lanjut, transformasi umum dan keluarga soal fisika lanjutan pada bagian akhir sumber diperdalam dalam bab terkait, bukan diklaim selesai dalam bab ini.
+- **R3:** Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998, Bab III–IV hlm. cetak 45–58 (PDF 52–65), dan Bab X hlm. cetak 103–115 (PDF 110–122), dibaca penuh. Konsep perubahan dua besaran, tanda, contoh tangga, fungsi pangkat, geometri gradien, garis singgung dan sudut menjadi landasan. Manipulasi infinitesimal sumber diterjemahkan menjadi limit yang sah pada real; suku kecil tidak dihapus sebelum perhitungan eksak. Teorema Rolle dan nilai rata-rata pada postscript Bab X akan dibuktikan kemudian.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, Oxford University Press, 1996, Bab VIII §2 hlm. cetak 414–427 (PDF 439–452), §4 hlm. cetak 433–436 (PDF 458–461), dan Supplement VIII §1 tentang diferensiabilitas hlm. cetak 462–464 (PDF 487–489), diperiksa melalui OCR. Pengertian sekan, posisi limit, perubahan, dan kritik terhadap interpretasi simbol Leibniz sebagai hasil bagi infinitesimal merupakan landasan. Turunan kedua, aturan teknik diferensiasi dan pengujian ekstrem ditangani lebih lanjut.
+- Seluruh contoh, tabel, latihan, evaluasi, dan pembahasan dikembangkan secara orisinal. Aturan umum jumlah, produk, hasil bagi, rantai, dan fungsi invers tidak digunakan sebagai alat yang belum dibuktikan di sini.
+
+### Bab 4.1 B — Keterdiferensialan, turunan berulang, dan gerak
+
+#### 4.1 B.1 Turunan bukan sekadar ada rumus
+
+Pada bagian A kita telah menetapkan turunan di titik $a$ sebagai limit berhingga kuosien perubahan. Sekarang kita bertanya kapan limit itu gagal dan apa yang dapat dipelajari dari fungsi turunannya.
+
+Sebuah fungsi **terdiferensialkan** (*differentiable*) di $a$ bila kuosien
+
+```math
+Q_a(h)=\frac{f(a+h)-f(a)}h,\qquad h\ne0
+```
+
+mempunyai limit real berhingga saat $h\to0$. Kata *differentiate* berasal dari keluarga Latin *differentia*, perbedaan. Pengertian formal tetap ditentukan oleh limit tersebut, bukan oleh asal kata.
+
+Kita mengasumsikan lingkungan di sekitar $a$ berada dalam domain kecuali ketika secara eksplisit membahas turunan relatif domain atau turunan satu sisi. Jika hanya satu sisi mempunyai titik-titik domain yang dapat mendekat, jangan mengklaim turunan dua sisi dari sisi yang kosong.
+
+#### 4.1 B.2 Turunan satu sisi, penyambungan, dan domain
+
+Turunan kanan didefinisikan dari $h\to0^+$; turunan kiri dari $h\to0^-$. Keduanya selalu memakai nilai yang sama, $f(a)$, pada titik yang sedang diperiksa.
+
+```math
+D_+f(a)=\lim_{h\to0^+}Q_a(h),\qquad
+D_-f(a)=\lim_{h\to0^-}Q_a(h).
+```
+
+Jika kedua limit berhingga itu ada dan sama, turunan dua sisi ada. Ini merupakan penerapan langsung teorema limit satu sisi. Untuk setiap $\varepsilon\gt 0$, ambil radius minimum dari radius yang memenuhi masing-masing sisi; semua $h$ cukup kecil dan tak nol masuk salah satu sisi.
+
+Di ujung domain $[a,b]$, kita dapat menggunakan turunan kanan di $a$ dan turunan kiri di $b$. Dalam buku ini, konvensi **turunan biasa** berarti dua sisi pada titik interior; jika turunan ujung yang relatif domain dipakai, kita sebutkan.
+
+Contoh: $f(x)=x^2$ pada $[0,2]$. Turunan kanan di 0 adalah $\lim_{h\to0^+}h=0$. Turunan kiri di 2 adalah $\lim_{h\to0^-}(4+h)=4$. Turunan dalam interval terbuka $(0,2)$ adalah $2x$.
+
+##### Menyambung dua model
+
+Misalkan
+
+```math
+F(x)=
+\begin{cases}
+2x+1,&x\le1,\\
+x^2+c,&x\gt 1.
+\end{cases}
+```
+
+Di $x=1$, nilai kiri (dan nilai fungsi) ialah 3. Agar bagian kanan mendekati nilai yang sama, kita memerlukan $1+c=3$, sehingga $c=2$.
+
+Setelah memilih $c=2$, kuosien perubahan dari kiri bernilai 2, sedangkan dari kanan bernilai $2+h$. Kedua limit sama dengan 2. Jadi fungsi tidak hanya kontinu, tetapi juga terdiferensialkan di titik sambung.
+
+Jika $c\ne2$, kontinuitas gagal sehingga turunan gagal. Bahkan bila kedua bagian mempunyai kemiringan sama jika diperpanjang sendiri, perbedaan nilai pada titik sambung akan menimbulkan suku konstanta dibagi $h$.
+
+Secara umum, bila $u(a)=v(a)$, lalu turunan kiri $u$ dan turunan kanan $v$ di $a$ ada dan sama, fungsi yang dirakit dari $u$ di kiri serta $v$ di kanan terdiferensialkan di $a$. Sebaliknya, bila kemiringan sisi tidak sama, turunan dirakit gagal walaupun nilai sambung sama.
+
+#### 4.1 B.3 Kontinuitas memang perlu, tetapi tidak cukup
+
+Jika $f'(a)$ ada, $Q_a(h)$ menuju bilangan berhingga. Maka untuk $h\ne0$,
+
+```math
+f(a+h)-f(a)=hQ_a(h).
+```
+
+Aturan limit yang telah dibuktikan memberi hasil nol ketika $h\to0$. Ini membuktikan $f(a+h)\to f(a)$, yaitu kontinuitas.
+
+Implikasi terbalik tidak berlaku. Berikut empat cara fungsi kontinu dapat gagal terdiferensialkan.
+
+**Sudut.** Fungsi $f(x)=|x-3|$ kontinu di 3. Kuosien di 3 adalah $|h|/h$, yaitu 1 dari kanan dan $-1$ dari kiri. Garis grafik bertemu dengan dua kemiringan berhingga berbeda. Titik seperti ini disebut sudut (*corner*).
+
+**Cusp.** Kata *cusp* berasal dari Latin *cuspis*, ujung runcing. Fungsi $f(x)=|x|^{2/3}$ kontinu di nol. Kuosien $|h|^{2/3}/h$ membesar positif dari kanan dan negatif dari kiri. Kedua sisi grafis memiliki arah singgung vertikal, tetapi cabangnya membentuk ujung runcing dan tidak ada turunan real berhingga.
+
+**Garis singgung vertikal tanpa cusp.** Untuk $g(x)=\sqrt[3]{x}$, kuosien di nol adalah $1/|h|^{2/3}$, yang menuju $+\infty$ dari kedua sisi. Grafik melewati titik asal dengan kecenderungan vertikal, tetapi tidak memiliki turunan real berhingga di sana. Kita boleh membahas garis vertikal secara geometris, bukan menyatakan bahwa turunan biasa adalah suatu bilangan bernama tak hingga.
+
+**Osilasi.** Definisikan $H(x)=x\sin(2/x)$ untuk $x\ne0$, dan $H(0)=0$. Magnitudonya paling besar $|x|$, sehingga kontinu di nol. Akan tetapi kuosien di nol adalah $\sin(2/h)$, yang tidak memiliki limit. Misalnya, pada masukan $h_n=2/(\pi/2+2\pi n)$ nilainya 1; pada $k_n=2/(3\pi/2+2\pi n)$ nilainya $-1$. Kedua masukan menuju nol dari kanan. Jadi bahkan turunan kanan gagal.
+
+Tidak semua garis yang tampak halus pada layar sungguh terdiferensialkan. Ketelitian visual terbatas; pembuktiannya menggunakan limit.
+
+##### Osilasi yang berhasil diredam
+
+Ubah fungsi menjadi
+
+```math
+G(x)=
+\begin{cases}
+x^2\sin(2/x),&x\ne0,\\
+0,&x=0.
+\end{cases}
+```
+
+Kuosien di nol sekarang $h\sin(2/h)$, dengan magnitudo paling besar $|h|$. Teorema apit memberi $G'(0)=0$.
+
+Ini hanya membuktikan turunan di nol. Belum memberi formula $G'(x)$ untuk $x\ne0$, atau membuktikan kontinuitas $G'$ di nol. Kita akan kembali setelah aturan komposisi dan turunan sinus tersedia.
+
+#### 4.1 B.4 Apit turunan dan fungsi yang tampak aneh
+
+Kita dapat memperkirakan kuosien perubahan secara langsung. Misal $F(0)=0$ dan untuk suatu $p\gt 1$ serta $C\gt 0$,
+
+```math
+|F(x)|\le C|x|^p
+```
+
+pada lingkungan nol. Maka untuk $h\ne0$,
+
+```math
+\left|\frac{F(h)-F(0)}h\right|\le C|h|^{p-1}\longrightarrow0.
+```
+
+Jadi $F'(0)=0$. Lebih umum, jika $F(a)=0$, $|F(a+h)|\le|U(h)|$ dan $U(0)=0$, $U'(0)=0$, maka $F'(a)=0$. Bukti sama karena $|U(h)/h|\to0$.
+
+Sebaliknya jika $F(0)=0$ dan $|F(h)|\ge c|h|^q$ pada lingkungan berlubang untuk $c\gt 0$, $0\lt q\lt 1$, magnitudo kuosien setidaknya $c/|h|^{1-q}\to+\infty$. Turunan berhingga mustahil. Tidak ada klaim bahwa kuosien pasti mempunyai limit bertanda; tandanya mungkin berayun.
+
+Contoh: fungsi $R(x)$ yang bernilai $x^4$ bila $x$ rasional dan 0 bila irasional mempunyai turunan nol di nol, meskipun tidak kontinu di titik lain. Di $a\ne0$, nilai sepanjang bilangan rasional mendekati $a^4$, dan sepanjang irasional mendekati 0. Maka ia tidak bisa terdiferensialkan di titik tersebut.
+
+##### Teorema apit untuk turunan
+
+Misal $u(x)\le v(x)\le w(x)$ di sekitar $a$, dengan $u(a)=v(a)=w(a)$ dan $u'(a)=w'(a)=L$.
+
+Untuk $h\gt 0$, pengurangan nilai bersama lalu pembagian dengan $h$ mempertahankan urutan. Untuk $h\lt 0$, pembagian membalik urutan. Meskipun pembatas kiri dan kanan bertukar, kedua kuosien pembatas menuju $L$ dari masing-masing sisi. Jadi $v'(a)=L$.
+
+Noncontoh tanpa kesamaan nilai awal: ambil $u(x)=0$, $w(x)=2$ konstan, dan $v(x)=0$ untuk $x\ne0$, $v(0)=1$. Selalu $u\le v\le w$ dan kedua turunan pembatas nol, tetapi $v$ tidak kontinu di nol. Jadi syarat nilai awal sama tidak boleh dihilangkan.
+
+##### Thomae: mempunyai limit di mana-mana, tidak terdiferensialkan di mana pun
+
+Fungsi Thomae $T$ bernilai 0 pada irasional, dan bernilai $1/q$ pada $x=p/q$ sederhana, $q\gt 0$. Dari bab limit, $T(x)\to0$ ketika $x\to a$ untuk setiap real $a$.
+
+Di $a$ rasional, $T(a)\gt 0$, sehingga kontras dengan limit nol dan kontinuitas gagal. Turunan juga gagal.
+
+Di $a$ irasional, setiap $h$ rasional tak nol memberi $a+h$ irasional. Jadi kuosien perubahan sepanjang masukan itu nol. Bila turunan ada, kandidatnya harus nol.
+
+Sekarang ambil pemotongan desimal
+
+```math
+r_n=\frac{\lfloor10^na\rfloor}{10^n}.
+```
+
+Karena $a$ irasional, $r_n\ne a$ dan $0\lt a-r_n\lt 10^{-n}$. Setelah pecahan $r_n$ disederhanakan, penyebutnya $q_n\le10^n$, sehingga $T(r_n)\ge10^{-n}$.
+
+```math
+\left|\frac{T(r_n)-T(a)}{r_n-a}\right|
+=\frac{T(r_n)}{|r_n-a|}\gt 1.
+```
+
+Masukan $r_n-a$ menuju nol, namun kuosien tidak menuju nol. Ini bertentangan dengan kandidat dari masukan rasional. Oleh sebab itu $T$ tidak terdiferensialkan di setiap real, termasuk titik irasional tempat ia kontinu.
+
+#### 4.1 B.5 Kuosien simetris dan kuosien dua langkah
+
+Jika turunan biasa ada, kuosien simetris
+
+```math
+S_a(h)=\frac{f(a+h)-f(a-h)}{2h}
+```
+
+juga mendekati turunan itu. Bukti: tambahkan lalu kurangi $f(a)$ pada pembilang.
+
+```math
+S_a(h)=\tfrac12\left(
+\frac{f(a+h)-f(a)}h+
+\frac{f(a-h)-f(a)}{-h}
+\right).
+```
+
+Dua kuosien di kanan adalah $Q_a(h)$ dan $Q_a(-h)$; masing-masing menuju $f'(a)$. Aturan jumlah limit menyelesaikan bukti.
+
+Arah balik salah. Untuk $f(x)=|x|$ di nol, kuosien simetris selalu nol, tetapi turunan biasa gagal. Simetri membatalkan kedua sisi yang sebenarnya memiliki arah perubahan berbeda.
+
+Kita dapat mendekatkan dua langkah yang tidak sama. Misal $h,k\gt 0$ dan
+
+```math
+A_a(h,k)=\frac{f(a+h)-f(a-k)}{h+k}.
+```
+
+Jika $f'(a)=L$, pecah pembilang seperti tadi lalu tulis
+
+```math
+A_a(h,k)=\frac h{h+k}Q_a(h)+\frac k{h+k}Q_a(-k).
+```
+
+Kedua bobot nonnegatif dan jumlahnya 1. Pilih $\delta$ sedemikian hingga $|Q_a(t)-L|\lt \varepsilon$ untuk $0\lt |t|\lt \delta$. Jika $0\lt h,k\lt \delta$, maka
+
+```math
+|A_a(h,k)-L|
+\le\frac h{h+k}|Q_a(h)-L|+
+\frac k{h+k}|Q_a(-k)-L|\lt \varepsilon.
+```
+
+Inilah bukti limit dua langkah bersama, tanpa memerlukan perbandingan tetap antara $h$ dan $k$. Untuk $|x|$ di nol, $A_0(h,k)=(h-k)/(h+k)$. Pilihan $k=h$ memberi nol, sedangkan $k=2h$ memberi $-1/3$, sehingga limit bersama tidak ada.
+
+Apakah keberadaan limit dua langkah saja menjamin turunan biasa? Tidak selalu. Ambil fungsi yang bernilai $x$ untuk $x\ne0$ dan 7 di nol. Semua kuosien $A_0(h,k)$ bernilai 1 tetapi fungsi tidak kontinu di nol. Kuosien tersebut tidak pernah memakai $f(0)$.
+
+Bila fungsi kontinu di $a$, keberadaan limit dua langkah berhingga $L$ memang cukup. Untuk membuktikan turunan kanan, dari definisi limit bersama pilih $\delta$ bagi toleransi $\varepsilon/2$. Tahan sebuah $h\in(0,\delta)$; biarkan $k\to0^+$ dalam ketaksamaan $|A_a(h,k)-L|\lt \varepsilon/2$. Karena $f(a-k)\to f(a)$, hasilnya $|Q_a(h)-L|\le\varepsilon/2\lt \varepsilon$. Ulang dengan menahan $k$ dan membiarkan $h\to0^+$ untuk turunan kiri. Keduanya sama, sehingga turunan ada.
+
+Kesimpulan: metode numerik berbasis titik simetris dapat memberi estimasi yang bagus pada fungsi reguler, tetapi bisa menyembunyikan sudut atau perubahan nilai di titik pusat. Periksa prasyarat sebelum menggunakannya.
+
+#### 4.1 B.6 Fungsi turunan: domain dan transformasi
+
+Untuk fungsi $f$, kita mendefinisikan fungsi baru $f'$ pada himpunan titik di mana turunan biasa ada. Jadi domain $f'$ bukan selalu domain $f$.
+
+Contoh fungsi lantai: pada setiap interval terbuka $(n,n+1)$, fungsinya lokal konstan sehingga turunan 0. Di semua bilangan bulat, fungsi tidak kontinu. Domain turunan ialah $\mathbb R\setminus\mathbb Z$.
+
+Untuk $f(x)=\sqrt{x}$, turunan pada $a\gt 0$ dapat diperoleh langsung dengan rasionalisasi.
+
+```math
+Q_a(h)=\frac1{\sqrt{a+h}+\sqrt a}
+\longrightarrow \frac1{2\sqrt a}.
+```
+
+Domain turunan biasa $(0,\infty)$; bahkan turunan kanan di nol tidak berhingga. Fungsi asal memiliki domain yang lebih besar $[0,\infty)$.
+
+Turunan adalah sifat lokal: jika $f$ dan $g$ sama pada suatu interval terbuka yang memuat $a$, nilai di $a$ dan kuosiennya sama untuk semua $h$ cukup kecil. Maka keberadaan dan nilai turunan di $a$ sama. Perhatikan perbedaan dengan limit biasa: kesamaan hanya di lingkungan berlubang tanpa kesamaan pada $a$ tidak cukup.
+
+##### Translasi dan skala
+
+Untuk $G(x)=f(x+c)$, kuosien di $a$ adalah
+
+```math
+\frac{f((a+c)+h)-f(a+c)}h.
+```
+
+Jika $f$ terdiferensialkan pada $a+c$, ini memberi $G'(a)=f'(a+c)$. Translasi horizontal memindahkan lokasi dan tidak mengubah kemiringan pada titik asal yang bersesuaian.
+
+Untuk $H(x)=f(cx)$ dengan $c\ne0$,
+
+```math
+\frac{f(ca+ch)-f(ca)}h
+=c\frac{f(ca+ch)-f(ca)}{ch}.
+```
+
+Substitusi $u=ch$ memberi $H'(a)=cf'(ca)$ bila turunan itu ada. Untuk $c=0$, $H$ konstan $f(0)$ jika terdefinisi; turunannya nol tanpa mensyaratkan $f'(0)$ ada.
+
+Translasi vertikal $J(x)=f(x)+d$ menghapus $d$ dalam selisih, sehingga $J'=f'$. Skala vertikal $K(x)=df(x)$ memberi $K'=df'$ pada titik yang sah. Bila $d=0$, fungsi hasil konstan pada domain asal, sehingga dapat terdiferensialkan di titik yang sebelumnya gagal.
+
+Jangan tertukar antara **mengevaluasi fungsi turunan** dan **menurunkan fungsi komposisi**. Untuk $f(x)=x^3$,
+
+```math
+f'(x^2)=3x^4,\qquad
+\frac{d}{dx}f(x^2)=\frac{d}{dx}x^6=6x^5.
+```
+
+Rumus kedua di sini diperoleh dengan menyederhanakan polinom; aturan rantai umum baru menyusul.
+
+Contoh notasi parameter: jika $f(x)=g(t+x)$ dengan $t$ tetap, hasil $f'(x)=g'(t+x)$. Jika $f(t)=g(t+x)$ dengan $x$ tetap, variabel yang diturunkan ialah $t$ sehingga $f'(t)=g'(t+x)$. Dalam kedua kasus pergeseran memiliki kemiringan 1, tetapi nilai parameter, argumen dan fungsi yang sedang diturunkan harus jelas. Misalnya definisikan $F_c(u)=g(u+c)$ untuk parameter tetap $c$. Setelah memperoleh $F_c'(u)=g'(u+c)$, kita boleh mengevaluasi pada $u=x,c=x$ dan memperoleh $F_x'(x)=g'(2x)$. Ini berbeda dari menurunkan fungsi satu variabel $x\mapsto g(2x)$, yang dari aturan skala menghasilkan $2g'(2x)$. Kontras: untuk $f(t)=g(tx)$ saat $x$ tetap, hasil $f'(t)=xg'(tx)$ jika $x\ne0$, bukan $tg'(tx)$.
+
+##### Paritas dan periodisitas
+
+Jika $f$ genap, artinya $f(-x)=f(x)$ pada domain simetris. Misal $f'$ ada pada $a$. Kuosien di $-a$ ialah
+
+```math
+\frac{f(-a+h)-f(-a)}h
+=-\frac{f(a-h)-f(a)}{-h}.
+```
+
+Limitnya $-f'(a)$; jadi $f'$ ganjil pada domain turunannya yang simetris. Jika $f$ ganjil, tanda dari identitas $f(-x)=-f(x)$ membatalkan tanda pembagi, memberi $f'(-a)=f'(a)$; turunan genap.
+
+Untuk turunan berulang, paritas berganti pada setiap langkah yang sah. Jika $f$ genap dan terdiferensialkan di nol, $f'(0)=-f'(0)$, sehingga nol. Tidak berarti setiap fungsi genap terdiferensialkan: $|x|$ adalah contoh lawan.
+
+Jika $f(x+P)=f(x)$ untuk $P\gt 0$ di domain periodik, maka kuosien di $a+P$ sama dengan kuosien di $a$. Keberadaan dan nilai turunan berulang menurut periode $P$ pula. Tidak mesti $P$ merupakan periode terkecil fungsi turunan; fungsi konstan misalnya memiliki setiap bilangan positif sebagai periode.
+
+#### 4.1 B.7 Turunan berulang dan keteraturan
+
+Turunan kedua didefinisikan sebagai turunan fungsi turunan pertama. Notasinya $f''$, atau $d^2y/dx^2$. Secara rekursif $f^{(k+1)}=(f^{(k)})'$ dan $f^{(0)}=f$. Jangan mengartikan $f^{(2)}$ sebagai kuadrat nilai fungsi, ataupun $d^2y/dx^2$ sebagai kuadrat $dy/dx$.
+
+Untuk polinom $S_n(x)=x^n$ dengan $n$ bilangan asli, aturan pangkat telah dibuktikan melalui binomial. Untuk $0\le k\le n$, induksi memberi
+
+```math
+S_n^{(k)}(x)=\frac{n!}{(n-k)!}x^{n-k}.
+```
+
+Langkah induksi: kalikan koefisien dengan $n-k$ dan turunkan pangkat satu tingkat; koefisien menjadi $n!/(n-k-1)!$. Pada $k=n$, hasil $n!$ konstan, lalu semua turunan selanjutnya nol. Rumus faktorial hanya dipakai untuk $k\le n$.
+
+Untuk $f(x)=2x^4-3x^2+x$, misalnya
+
+```math
+\begin{aligned}
+f'(x)&=8x^3-6x+1,\\
+f''(x)&=24x^2-6,\\
+f^{(3)}(x)&=48x,\\
+f^{(4)}(x)&=48,\\
+f^{(5)}(x)&=0.
+\end{aligned}
+```
+
+Aturan jumlah dan konstanta untuk polinom dapat diperoleh dengan mengambil limit jumlah hingga kuosien; tidak membutuhkan aturan produk umum. Pada CI05 kita membuktikan aturan lebih umum.
+
+##### Turunan pertama tidak menjamin turunan kedua
+
+Ambil
+
+```math
+F(x)=
+\begin{cases}
+x^2,&x\ge0,\\
+-x^2,&x\lt 0.
+\end{cases}
+```
+
+Pada nol, kuosien ialah $|h|$, menuju nol. Di titik nonnol, cabangnya polinom; oleh sebab itu $F'(x)=2|x|$ untuk semua $x$. Fungsi turunan ini bahkan kontinu.
+
+Namun di nol, kuosien turunan pertama adalah $2|h|/h$. Limit kanan 2, kiri $-2$, jadi $F''(0)$ gagal ada. Domain $F''$ ialah $\mathbb R\setminus\{0\}$.
+
+Jika $G(x)=|x|^3$, hitung dari cabang $x^3$ untuk $x\ge0$ dan $-x^3$ untuk $x\lt 0$. Pada nol kuosien $|h|^3/h$ menuju nol. Hasil
+
+```math
+G'(x)=3x|x|,\qquad G''(x)=6|x|.
+```
+
+Untuk memverifikasi $G''(0)$, kuosien $3h|h|/h=3|h|$ menuju nol. Turunan ketiganya gagal di nol. Dua kali terdiferensialkan bukan jaminan tiga kali terdiferensialkan.
+
+##### Keluarga berpangkat terpotong
+
+Tuliskan $x_+=\max(x,0)$. Untuk bilangan asli $n\ge1$, definisikan
+
+```math
+F_n(x)=(x_+)^n=
+\begin{cases}
+x^n,&x\gt 0,\\
+0,&x\le0.
+\end{cases}
+```
+
+Kita akan membuktikan keteraturan tepat $n-1$ di nol, bukan hanya menebaknya dari bentuk grafik.
+
+Untuk $0\le k\le n-1$, klaim bahwa
+
+```math
+F_n^{(k)}(x)=
+\begin{cases}
+\dfrac{n!}{(n-k)!}x^{n-k},&x\gt 0,\\
+0,&x\le0.
+\end{cases}
+```
+
+Kasus $k=0$ ialah definisi. Andaikan rumus sudah benar untuk $k\lt n-1$. Pada $x\ne0$, turunkan cabang yang sesuai. Pada nol, kuosien turunan ke-$k$ adalah nol ketika $h\lt 0$, dan $\frac{n!}{(n-k)!}h^{n-k-1}$ ketika $h\gt 0$. Karena $n-k-1\ge1$, kedua limit nol. Ini membuktikan langkah induksi, termasuk nilai pada titik sambung.
+
+Tetapi ketika $k=n-1$, cabang kanan menjadi $n!x$ dan kiri nol. Kuosien di nol sekarang bernilai $n!$ dari kanan dan 0 dari kiri. Jadi $F_n^{(n)}(0)$ tidak ada.
+
+Untuk $n=1$, pernyataan berarti fungsi kontinu tetapi turunan pertama gagal. Sejauh $k\le n-1$, turunan ke-$k$ kontinu di nol karena pangkat positif menuju nol. Notasi $C^k$ lazim berarti turunan sampai orde $k$ ada dan kontinu; keluarga ini $C^{n-1}$ pada $\mathbb R$, bukan $C^n$.
+
+#### 4.1 B.8 Kemiringan, pembacaan grafik, dan garis singgung
+
+Jika $f'(a)=L$, untuk $h$ cukup kecil,
+
+```math
+f(a+h)=f(a)+Lh+h\epsilon(h),\qquad
+\epsilon(h)\longrightarrow0.
+```
+
+Ini hanya penulisan ulang definisi, dengan $\epsilon(h)=Q_a(h)-L$. Bagian linear menjelaskan kemiringan lokal. Jika $L\gt 0$, dekat $a$ nilai di kanan lebih besar dari $f(a)$ dan di kiri lebih kecil. Bukti: ambil toleransi $L/2$ sehingga kuosien positif. Jika $L\lt 0$, arahnya terbalik. Pernyataan ini membandingkan nilai terhadap titik $a$, bukan menyimpulkan monoton pada seluruh interval dari turunan di satu titik.
+
+Jika $f'(a)=0$, garis singgung horizontal. Titik maksimum/minimum interior terdiferensialkan harus memiliki turunan nol: di minimum, kuosien kanan nonnegatif dan kiri nonpositif, sehingga limit bersama harus nol (di maksimum sebaliknya). Tetapi turunan nol tidak cukup untuk membuktikan ekstremum; $f(x)=x^3$ di nol memberikan noncontoh.
+
+Hubungan turunan yang bertanda tetap pada seluruh interval dengan monotonitas, uji turunan kedua, Rolle dan teorema nilai rata-rata dibuktikan pada bab berikutnya. Kita tidak akan memakainya tanpa syarat.
+
+##### Garis bersinggungan dan sudut potong
+
+Persamaan garis singgung pada grafik fungsi yang terdiferensialkan di $a$ adalah
+
+```math
+Y=f(a)+f'(a)(X-a).
+```
+
+Untuk $P(x)$ polinom, galat terhadap garis singgung
+
+```math
+R(x)=P(x)-P(a)-P'(a)(x-a)
+```
+
+selalu habis dibagi $(x-a)^2$. Sebab $R(a)=0$, teorema faktor memberi polinom $H$ dengan $R(x)=(x-a)H(x)$. Untuk $x\ne a$, $H(x)=[P(x)-P(a)]/(x-a)-P'(a)\to0$. Kontinuitas polinom $H$ memberi $H(a)=0$, sehingga $H(x)$ juga habis dibagi $x-a$. Ini membuktikan klaim. Tidak menyatakan bahwa garis singgung tidak pernah memotong kurva lagi di titik lain.
+
+Untuk fungsi nonpolinom pun perpotongan dapat dihitung melalui aljabar. Sebagai contoh $f(x)=1/x^2$ pada $a\ne0$ mempunyai garis singgung $Y=3/a^2-2X/a^3$. Persamaan perpotongannya, setelah menulis $z=X/a\ne0$, menjadi $1/z^2=3-2z$, atau $(z-1)^2(2z+1)=0$. Selain $X=a$, terdapat titik pada $X=-a/2$, yakni sisi lain sumbu vertikal. Untuk $1/x$, garis singgung pada $a\ne0$ adalah $Y=2/a-X/a^2$ dan persamaan perpotongan menyederhana ke $(X-a)^2=0$; tidak ada perpotongan tambahan. Perbedaan ini murni konsekuensi persamaan, bukan syarat universal garis singgung.
+
+Sebagai contoh, garis singgung parabola $y=x^2$ di $a$ adalah $Y=2aX-a^2$. Untuk mencari semua garis singgung melalui titik $(1,-3)$, syaratnya $-3=2a-a^2$. Maka $(a-1)^2=4$, sehingga $a=3$ atau $a=-1$. Kedua garis yaitu $Y=6X-9$ dan $Y=-2X-1$. Titik luar grafik dapat memiliki lebih dari satu garis singgung.
+
+Untuk menghitung sudut antara dua kurva pada titik perpotongan, hitung terlebih dahulu titik perpotongan, lalu kemiringan dua garis singgung. Bila kemiringan berhingga $m_1,m_2$, gunakan vektor arah $(1,m_1)$ dan $(1,m_2)$. Sudut terkecil $\alpha$ antara kedua garis memenuhi
+
+```math
+\cos\alpha=\frac{|1+m_1m_2|}{\sqrt{1+m_1^2}\sqrt{1+m_2^2}}.
+```
+
+Bila $1+m_1m_2=0$, garis tegak lurus. Rumus ini berlaku untuk skala koordinat geometris yang sama; gambar terdistorsi karena skala sumbu berbeda tidak memberikan sudut asli.
+
+Misalnya $y=x^2$ dan $y=2-x$ berpotongan jika $x^2+x-2=0$, yakni $x=1,-2$. Di $x=1$ kemiringan 2 dan $-1$; kosinus sudut terkecil $1/\sqrt{10}$. Di $x=-2$ kemiringan $-4$ dan $-1$; kosinus $5/\sqrt{34}$. Kedua sudut berbeda.
+
+Untuk lingkaran berjari-jari $r$, pada cabang atas $y=\sqrt{r^2-x^2}$ dan $|x|\lt r$, rasionalisasi kuosien langsung memberikan
+
+```math
+\frac{\sqrt{r^2-(x+h)^2}-\sqrt{r^2-x^2}}h
+=\frac{-2x-h}{\sqrt{r^2-(x+h)^2}+\sqrt{r^2-x^2}}
+\longrightarrow-\frac{x}{y}.
+```
+
+Cabang bawah memberikan formula sama $-x/y$ di titik dengan $y\ne0$. Di ujung $y=0$ cabang memiliki garis singgung vertikal, bukan kemiringan real berhingga. Untuk elips $x^2/A^2+y^2/B^2=1$, cara yang sama pada tiap cabang menghasilkan kemiringan $-B^2x/(A^2y)$ jika $y\ne0$. Diferensiasi implisit umum ditunda ke bab tersendiri.
+
+#### 4.1 B.9 Gerak sebagai model turunan terhadap waktu
+
+Jika $s(t)$ posisi sepanjang garis berarah dalam meter, kecepatan sesaat adalah $v(t)=s'(t)$, satuannya meter per detik. Kelajuan sesaat ialah $|v(t)|$. Percepatan $a(t)=v'(t)=s''(t)$, satuannya meter per detik kuadrat. *Acceleration* berkaitan dengan Latin *accelerare*, mempercepat; secara matematis percepatan bertanda mengukur perubahan kecepatan, bukan selalu peningkatan kelajuan.
+
+Notasi titik Newton $\dot s$, $\ddot s$ lazim dipakai ketika argumennya waktu. Notasi Leibniz $ds/dt$, $d^2s/dt^2$ memperlihatkan secara eksplisit variabel bebas. Keduanya bermakna sama dalam konteks ini.
+
+Misalkan $s(t)=4-6t+t^2$, $t\ge0$. Maka $v(t)=-6+2t$ dan $a(t)=2$.
+
+- Pada $t=1$ detik, kecepatan $-4\ \mathrm{m/s}$, kelajuan 4 m/s; percepatan positif.
+- Pada $t=3$ detik, kecepatan nol, posisi $-5$ meter.
+- Pada $t=4$ detik, kecepatan 2 m/s, kelajuan 2 m/s.
+
+Percepatan selalu positif, tetapi kelajuan awal justru menurun karena gerak mula-mula mengarah negatif. Model ini menyatakan titik balik pada $t=3$; bukan berarti benda berhenti selamanya.
+
+Pada selang $[1,5]$, posisi awal $-1$ meter dan akhir $-1$ meter, sehingga kecepatan rata-rata nol. Benda bergerak menuju $-5$ meter, kemudian kembali; jarak tempuh 8 meter dan kelajuan rata-rata 2 m/s. Kesimpulan arah pada model polinom ini juga dapat diperiksa dari selisih $s(t_2)-s(t_1)=(t_2-t_1)(t_2+t_1-6)$ pada sisi masing-masing.
+
+##### Jatuh dengan percepatan tetap
+
+Untuk model ideal posisi ke bawah dari awal $s(t)=\tfrac12 gt^2$, $t\ge0$, $g\gt 0$ konstan, kita memperoleh
+
+```math
+v(t)=gt,\quad a(t)=g,\quad
+v(t)^2=2g\,s(t).
+```
+
+Model mengabaikan hambatan udara. Koefisien $g$ adalah percepatan gravitasi lokal, bukan konstanta gravitasi universal $G$.
+
+Jika $g$ diasumsikan $10\ \mathrm{m/s}^2$ dan ketinggian 45 meter, waktu mencapai tanah pada model adalah $t=\sqrt{90/10}=3$ detik dan besar kecepatan 30 m/s. Ketika besar kecepatan separuhnya, jarak yang telah dilalui adalah seperempat jarak akhir (11,25 m) sebab $v^2=2gs$.
+
+Klaim bahwa kecepatan senantiasa sebanding dengan jarak jatuh berbeda dari sebanding dengan waktu. Untuk $s(t)=ct^2$ dengan $c\gt 0$, $v(t)/s(t)=2/t$ untuk $t\gt 0$, bukan konstanta. Perbedaan itu dapat diuji aljabar.
+
+##### Laju lokasi, laju waktu, dan parameter lain
+
+Misalkan batas kelajuan jalan diberikan sebagai fungsi posisi $B(s)$, satuan m/s. Jika sebuah kendaraan bergerak maju dan selalu mematuhi batas tepat, maka $s'(t)=B(s(t))$, **bukan** $B(t)$. Fungsi mengharapkan posisi, bukan detik.
+
+Jika kendaraan kedua menempuh lintasan yang sama dengan keterlambatan $\tau\gt 0$ tetap, $u(t)=s(t-\tau)$, aturan pergeseran yang telah dibuktikan menunjukkan $u'(t)=B(u(t))$ pada domain bersama. Sebaliknya jika kendaraan kedua menjaga jarak $d\gt 0$ tetap, $w(t)=s(t)-d$, maka $w'(t)=s'(t)=B(s(t))$. Agar sama dengan batasnya sendiri diperlukan $B(s(t)-d)=B(s(t))$ sepanjang gerak. Ini tidak otomatis.
+
+Untuk sudut rotasi $\theta(t)$ dalam radian, $\omega(t)=\theta'(t)$ adalah kecepatan sudut (rad/s) dan $\alpha(t)=\theta''(t)$ percepatan sudut (rad/s²). Misal $\theta(t)=1+3t-t^2$, maka $\omega=3-2t$, $\alpha=-2$. Pada $t=1{,}5$, roda berhenti seketika; perubahan sudut dari $t=0$ adalah $9/4$ radian, bukan sudut absolut $13/4$ radian. Jumlah revolusi netto ialah $(9/4)/(2\pi)$; bila arah berbalik selama selang, putaran netto berbeda dari jarak sudut yang ditempuh.
+
+Pada gerak satu dimensi dengan massa tetap $m$, momentum bertanda $p=mv$ memiliki satuan kg·m/s. Hukum kedua Newton (asumsi fisika) memberi gaya resultan $F=ma=p'(t)$. Untuk gaya konstan sepanjang perpindahan, kerja $W=F\Delta s$, satuan joule. Jika gaya bergantung posisi, hubungan lokal perubahan kerja terhadap posisi dapat dimodelkan $W'(s)=F(s)$; penurunan hukum kerja untuk gaya variabel dan penjumlahan integral akan kita pelajari secara terpisah. Jangan memakai $F(s)s$ sebagai kerja total tanpa prasyarat gaya konstan.
+
+**Epistemologi.** Identitas turunan polinom adalah teorema matematika. Hukum Newton, arah gravitasi, konstanta massa dan pemodelan tanpa hambatan adalah asumsi atau hukum fisik dalam model. Pengamatan gerak nyata mungkin menyimpang dari polinom; turunan tidak membenarkan model fisika dengan sendirinya.
+
+#### 4.1 B.10 Latihan bertingkat
+
+Tulis kuosien perubahan untuk memeriksa titik sambung atau titik yang tidak reguler. Jangan menganggap aturan rantai, kebalikan atau produk umum sudah dibuktikan; gunakan aljabar atau rasionalisasi bila dibutuhkan.
+
+##### A — titik sambung dan domain
+
+1. $f(x)=|x+2|$. Hitung turunan kiri dan kanan di $-2$.
+2. $g(x)=\sqrt[3]{x-1}$. Periksa kuosien tepat di $x=1$.
+3. $g(x)=|x|^{1/3}$. Klasifikasikan di nol.
+4. $f(x)=x$ untuk $x\ne0$, $f(0)=2$. Apakah terdiferensialkan di nol?
+5. $f(x)=x^2$ pada $[1,4]$. Hitung turunan ujung yang sah.
+6. $f(x)=3x$ bila $x\le2$, $x^2+b$ bila $x\gt 2$. Pilih b untuk kontinu; apakah otomatis dapat diturunkan di 2?
+7. Sambung $f(x)=x+1$ saat $x\le1$, $g(x)=ax^2+b$ saat $x\gt 1$ supaya terdiferensialkan di 1.
+8. Untuk $f(x)=\sqrt{x+4}$, berapa domain fungsi dan domain turunan biasa?
+9. $f(x)=\lfloor2x\rfloor$. Tentukan domain dan nilai turunan.
+10. Fungsi $f(x)=x^3$ memiliki turunan nol di nol. Apakah nol maksimum/minimum lokal?
+
+##### B — osilasi dan apit
+
+11. $F(x)=x\cos(4/x)$ untuk $x\ne0$ dan $F(0)=0$. Periksa turunan kanan di nol.
+12. Ganti F dengan $x^3\cos(4/x)$. Hitung turunan di nol.
+13. $F(x)=x^2$ pada rasional, $-x^2$ pada irasional. Tentukan semua titik terdiferensialkan.
+14. Jika $|F(x)|\le7|x|^{3/2}$ dekat nol, apa $F'(0)$, dengan syarat batas juga berlaku di nol?
+15. Jika $F(0)=0$ dan $|F(h)|\ge2\sqrt{|h|}$, dapatkah F terdiferensialkan?
+16. Buktikan bahwa $|G(h)|\le|h|^4$ dan $G(0)=0$ mengakibatkan $G'(0)=0$ tanpa mengasumsikan kontinuitas sebelumnya.
+17. $x-x^2\le F(x)\le x+x^2$ dekat nol, $F(0)=0$. Temukan turunan di nol.
+18. Perlihatkan mengapa syarat nilai sambungan sama penting dalam apit turunan.
+19. Buktikan Thomae tidak terdiferensialkan di $a=\sqrt2$, memakai pemotongan desimal.
+20. Fungsi Thomae di $a=2/5$: apakah kontinu atau terdiferensialkan?
+
+##### C — kuosien dan transformasi
+
+21. Hitung kuosien simetris $|x-1|$ di 1.
+22. Hitung kuosien asimetris $|x|$ di 0 jika $k=3h\gt 0$.
+23. Tunjukkan kuosien simetris dan asimetris gagal mendeteksi perubahan satu titik.
+24. Fungsi kontinu di a dan kuosien asimetris menuju 4. Jelaskan bagaimana memperoleh turunan kiri.
+25. Untuk $f(x)=x^2$, hitung $S_a(h)$ dan $A_a(h,k)$.
+26. $f(x)=x^4$ dan $G(x)=f(3x-2)$. Hitung G' via translasi dan skala yang terbukti.
+27. Untuk $f(x)=x^4$, bandingkan $f'(x^3)$ dan turunan $f(x^3)$.
+28. Jika $f(x+4)=x^3$, apa f'(x) dan f'(x+4)?
+29. Jika f genap dan terdiferensialkan dua kali, tentukan paritas f',f''.
+30. Jika f memiliki periode 5, tunjukkan f'(x+5)=f'(x) di titik sah.
+
+##### D — turunan berulang dan garis singgung
+
+31. Temukan empat turunan pertama $3x^3-2x^2+7$.
+32. Hitung turunan ke-5 dari $x^8$.
+33. Jika $f'(x)=x^6$, temukan $f'''(x)$.
+34. Tentukan turunan kedua $1/x$ di domain nonnol tanpa aturan rantai/produk.
+35. $F(x)=x^4$ untuk x nonnegatif dan $-x^4$ jika x negatif. Sampai orde berapa turunan ada di 0?
+36. $F(x)=\max(x,0)^5$. Berapa $F^{(4)}(x)$ dan apakah $F^{(5)}(0)$ ada?
+37. Untuk $|x|^5$, sampai orde berapa turunan ada di nol?
+38. Tunjukkan galat terhadap tangent polinom $x^4$ di $a=1$ habis dibagi $(x-1)^2$.
+39. Temukan semua garis singgung parabola $y=x^2$ yang melalui $(0,-4)$.
+40. Hitung garis singgung $y=3x^2-2$ di $x=1$.
+41. Dua kurva $y=x^2$ dan $y=-x+2$ bertemu di x=1. Apakah garis singgung tegak lurus?
+42. Pada lingkaran $x^2+y^2=25$, hitung kemiringan cabang atas dan bawah saat x=4.
+43. Pada elips $x^2/9+y^2/4=1$, hitung kemiringan cabang atas di x=0.
+
+##### E — gerak
+
+44. $s(t)=7+2t+3t^2$ m. Temukan v(2),a(2).
+45. $s(t)=5-8t+t^2$ m, t≥0. Kapan benda berhenti seketika, dan berapa posisi itu?
+46. Untuk model sebelumnya, hitung perpindahan dan jarak dari t=2 ke t=6.
+47. Benda jatuh ideal dari keadaan diam dan $g=8$ m/s² (model). Saat jarak 36 m, temukan t dan kelajuan.
+48. Jika $v(t)=B(s(t))$ dan kendaraan kedua terlambat 2 s, buktikan ia juga memenuhi batas kelajuan yang sama pada posisi saat ini.
+49. $\theta(t)=4+t^2-2t$ rad. Hitung kecepatan sudut dan percepatan di t=3.
+50. Massa tetap 4 kg, posisi $s(t)=2t^2+t$ meter. Gaya resultan berapa pada model Newton?
+51. Model $s(t)=t^n$, t>0 dan n bilangan asli. Jika kelajuan dua kali lipat saat t dari 3 ke 6, berapa n?
+
+#### 4.1 B.11 Solusi latihan
+
+1. $-1$ dan 1; turunan dua sisi gagal.
+2. $\sqrt[3]h/h=1/|h|^{2/3}$; kedua arah $+\infty$, tidak ada turunan berhingga.
+3. Kuosien kanan $h^{-2/3}\to+\infty$, kiri $-|h|^{-2/3}\to-\infty$; cusp.
+4. Tidak kontinu karena limit nol tetapi nilai 2. Kuosien $1-2/h$ gagal.
+5. Kanan di 1: 2; kiri di 4: 8. Domain turunan biasa $(1,4)$.
+6. $b=2$ menyamakan nilai 6. Turunan kiri 3, kanan 4; gagal.
+7. $a+b=2$ dan $2a=1$; $a=1/2,b=3/2$.
+8. Domain $[-4,\infty)$, turunan biasa $(-4,\infty)$, formula $1/(2\sqrt{x+4})$.
+9. Nol lokal pada $\mathbb R\setminus\{n/2:n\in\mathbb Z\}$. Pada setengah bulat terjadi diskontinuitas.
+10. Tidak, nilai x³ negatif di kiri dan positif di kanan.
+11. Kuosien $\cos(4/h)$ berayun; $h_n=4/(2\pi n)$ dan $k_n=4/((2n+1)\pi)$ memberi 1 dan $-1$.
+12. Magnitudo kuosien $\le h^2\to0$; turunan nol.
+13. Hanya nol, melalui apit $|Q_0(h)|\le|h|$. Di titik nonnol limit f berbeda sepanjang rasional/irasional, sehingga tidak kontinu.
+14. $F(0)=0$, $|Q_0(h)|\le7\sqrt{|h|}\to0$.
+15. Tidak, magnitudo kuosien $\ge2/\sqrt{|h|}$ menuju tak hingga.
+16. Kuosien dibatasi $|h|^3$, apit memberi turunan nol; kontinuitas kemudian mengikuti.
+17. Kuosien kedua pembatas $1-h$ dan $1+h$; urutan terbalik ketika h negatif, tetapi keduanya menuju 1.
+18. $u=0,w=3,F(x)=0$ jika nonnol, $F(0)=2$. Pembatas turunannya nol tetapi F diskontinu.
+19. $h$ rasional memberi kuosien 0. $r_n=\lfloor10^n\sqrt2\rfloor/10^n$ berjarak kurang dari $10^{-n}$, dan $T(r_n)\ge10^{-n}$. Magnitudo kuosien sepanjang $r_n-a$ lebih dari 1, kontradiksi.
+20. Nilai $1/5$, limit fungsi nol; tidak kontinu, maka tidak terdiferensialkan.
+21. Nol untuk semua $h\ne0$; turunan biasa gagal karena kiri/kanan $-1$ dan 1.
+22. $(h-k)/(h+k)=-1/2$; bila $k=h$ hasil 0, jadi limit bersama gagal.
+23. Ambil $f(x)=2x$ untuk x nonnol, $f(0)=-1$. Keduanya selalu 2; turunan biasa gagal karena diskontinuitas.
+24. Tahan k kecil positif, biarkan h menuju nol. Kontinuitas memberi pembilang $f(a)-f(a-k)$, penyebut k; gunakan toleransi setengah untuk mempertahankan ketaksamaan ketat. Turunan kiri 4.
+25. Simetris $2a$; asimetris $2a+h-k$; keduanya menuju $2a$.
+26. Tulis $H(u)=f(u-2)$, lalu $G(x)=H(3x)$. Hasil $12(3x-2)^3$.
+27. $4x^9$ berbeda dari turunan $x^{12}$ yakni $12x^{11}$.
+28. Substitusi $u=x+4$ memberi $f(u)=(u-4)^3$; f'(x)=$3(x-4)^2$, f'(x+4)=$3x^2$.
+29. f' ganjil; f'' genap, pada domain simetris yang relevan.
+30. Kuosien $[f(x+5+h)-f(x+5)]/h$ identik dengan $[f(x+h)-f(x)]/h$.
+31. $9x^2-4x$, $18x-4$, 18, 0.
+32. $8!/3!\,x^3=6720x^3$.
+33. $f''=6x^5$, $f'''=30x^4$.
+34. Dari turunan pertama $-1/x^2$ yang terbukti bagian A, turunan reciprocal-square $-2/x^3$ menghasilkan $2/x^3$; domain $x\ne0$.
+35. Sampai orde 3; cabang turunan ketiga kanan $24x$ dan kiri $-24x$ sehingga kuosien di nol 24 dan $-24$, orde 4 gagal.
+36. $120x$ jika x positif, 0 lainnya; turunan ke-5 dari kanan 120, kiri 0, gagal.
+37. Cabang kanan $x^5$, kiri $-x^5$. Hingga orde 4 ada dan bernilai nol di titik sambung; turunan orde 5 memiliki dua sisi 120 dan $-120$, gagal.
+38. $x^4-1-4(x-1)=x^4-4x+3=(x-1)^2(x^2+2x+3)$.
+39. $-4=-a^2$ memberi $a=\pm2$. Garis $Y=4X-4$ serta $Y=-4X-4$.
+40. Titik $(1,1)$, kemiringan 6; $Y=6X-5$.
+41. Kemiringan 2 dan $-1$; hasil kali $-2$, bukan $-1$. Kosinus sudut terkecil $1/\sqrt{10}$.
+42. Titik y=3 dan y=-3. Kemiringan $-4/3$ dan $4/3$ melalui rasionalisasi.
+43. y=2, sehingga $-4\cdot0/(9\cdot2)=0$.
+44. $v=2+6t$ sehingga 14 m/s; $a=6$ m/s².
+45. v=-8+2t, nol di 4 s. Posisi $5-32+16=-11$ m.
+46. s(2)=s(6)=-7, s(4)=-11; perpindahan nol, jarak 8 m (gerak berbalik di t=4).
+47. $s=4t^2$, t=3 s; v=24 m/s.
+48. $u(t)=s(t-2)$, $u'(t)=s'(t-2)=B(s(t-2))=B(u(t))$.
+49. $\omega=2t-2=4$ rad/s, $\alpha=2$ rad/s².
+50. $v=4t+1$, $a=4$ m/s². Gaya 16 N, momentum $4(4t+1)$ kg·m/s.
+51. $v=nt^{n-1}$, sehingga $2^{n-1}=2$ dan $n=2$ (n positif).
+
+#### 4.1 B.12 Evaluasi penguasaan
+
+1. Sambung $F(x)=4x+2$ untuk $x\le2$ dan $ax^2+b$ untuk $x\gt 2$ agar terdiferensialkan.
+2. Buktikan $F(x)=x^2\cos(7/x)$ bila nonnol dan F(0)=0 dapat diturunkan di nol, tanpa mencari turunan titik lain.
+3. Periksa diferensialitas $F(x)=\sqrt{|x|}$ di nol; jelaskan dua sisi.
+4. Apakah kuosien simetris bernilai 0 di seluruh lingkungan menjamin turunan nol? Bukti/noncontoh.
+5. Jika $F$ terdiferensialkan di a, buktikan limit kuosien asimetris $h,k\gt 0$ sama dengan F'(a).
+6. Jika f ganjil dan terdiferensialkan, buktikan f' genap.
+7. Untuk $F(x)=(x_+)^4$, temukan F''' dan jelaskan kegagalan turunan orde 4 di nol.
+8. Garis singgung $y=x^3$ di $a=2$: cari persamaan, faktorkan galat, dan temukan perpotongan lainnya.
+9. Model posisi $s(t)=9-4t+t^2$ m, 0≤t≤4. Hitung kecepatan rata-rata, kelajuan rata-rata, kecepatan sesaat dan percepatan pada t=1.
+10. Fungsi Thomae kontinu di a irasional. Mengapa kontinu tidak membuatnya terdiferensialkan?
+
+#### 4.1 B.13 Kunci evaluasi
+
+1. Nilai sambung $4a+b=10$, turunan kanan $4a=4$ memberi $a=1,b=6$.
+2. Kuosien $h\cos(7/h)$ dibatasi $|h|$, menuju nol. F'(0)=0.
+3. Kuosien kanan $1/\sqrt h$ menuju positif tak hingga; kiri negatif tak hingga. Cusp, tidak ada turunan berhingga.
+4. Tidak; $|x|$ di nol memberi pembilang 0 meski kuosien biasa berbeda di kedua sisi.
+5. Pisah pembilang di F(a); hasil rata-rata berbobot $h/(h+k)$ dan $k/(h+k)$ dari dua kuosien biasa, bobot berjumlah 1. Masing-masing galat dari F'(a) kurang dari epsilon untuk h,k kecil, sehingga galat gabungan juga kurang dari epsilon.
+6. Kuosien di -a $[f(-a+h)-f(-a)]/h=[f(a)-f(a-h)]/h=Q_a(-h)$; limitnya f'(a).
+7. $F'''=24x$ untuk x>0 dan 0 jika x≤0. Kuosien di nol 24 dari kanan dan 0 dari kiri.
+8. Kemiringan 12, Y=12X−16. Galat $X^3-12X+16=(X-2)^2(X+4)$; titik lain (-4,-64).
+9. s(0)=s(4)=9, s(2)=5, perpindahan nol dan jarak 8 m: rata-rata 0 dan 2 m/s. v(1)=−2 m/s, a=2 m/s².
+10. Untuk h rasional, a+h irasional sehingga kuosien 0. Untuk $r_n=\lfloor10^na\rfloor/10^n$, $|r_n-a|\lt 10^{-n}$ dan $T(r_n)\ge10^{-n}$; magnitudo kuosien >1 sepanjang pendekatan. Dua pola bertentangan.
+
+Targetkan minimal 8/10, termasuk bukti satu sisi, limit kuosien osilatif atau apit, dan kegagalan turunan berulang. Jika kesulitan, tulis kembali definisi kuosien sebelum mencoba rumus. Naskah selesai tidak sama dengan penguasaan pembaca.
+
+#### 4.1 B.14 Kredit dan batas materi
+
+- R4: Michael Spivak, *Calculus*, edisi keempat (2008), Chapter 9, pp. 156–167, dibaca langsung: kontinuitas dan diferensialitas, sudut/vertikal/osilasi, turunan berulang, serta problem 5–30 (penyambungan, apit, Thomae, lokalitas, kuosien simetris dan asimetris, paritas, periode, polinom, notasi, gerak). Problem 1–4 berkaitan dengan fondasi bagian A. Bukti, contoh, dan latihan di sini disusun baru.
+- R3: Silvanus P. Thompson, revisi Martin Gardner, *Calculus Made Easy* (1998), Chapters VII–VIII, pp. 79–93, dan Chapter X, pp. 103–115, dibaca langsung: turunan berulang, notasi mekanika, posisi/kecepatan/percepatan, sudut dan kerja, grafik turunan, garis singgung dan sudut potong. Penerapan pada fungsi komposit umum dari sumber baru diselesaikan setelah aturan CI05; pembuktian Rolle, nilai rata-rata, monotonitas dan klasifikasi ekstremum diperdalam pada bab berikutnya. Gaya variabel dan integral kerja juga ditunda. Istilah dan model fisika sumber ditulis dengan batas asumsi dan satuan yang eksplisit.
+
+### Bab CI 4.1 C — Evaluasi turunan dari definisi, regularitas dan gerak
+
+Turunan berangkat dari satu masalah: apakah laju perubahan dapat diberi nilai hingga pada satu titik? Rumus cepat baru masuk bab berikutnya. Pada evaluasi ini, tunjukkan limit dan alasan pilihan domain.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama, masing-masing empat poin. Empat tantangan tambahan tidak masuk nilai utama.
+
+Tulis hasil bagi beda sebelum menyederhanakan. Sederhanakan hanya untuk kenaikan input tidak nol. Lalu ambil limit. Bedakan turunan di titik, fungsi turunan, dan tangen vertikal.
+
+#### 2. Soal utama (24 soal)
+
+##### A — Definisi dan hasil bagi beda
+
+1. Dari definisi, hitung turunan $f(x)=7$ pada setiap real.
+2. Dari definisi, hitung turunan $f(x)=5-3x$ pada setiap real.
+3. Dari definisi, hitung turunan $f(x)=3x^2-2x+4$ di titik sembarang $a$.
+4. Hitung turunan $f(x)=x^3$ di $a=-2$ dengan ekspansi binomial.
+5. Buktikan dari definisi bahwa untuk bilangan bulat $m\ge1$, turunan $x^m$ di $a$ adalah $ma^{m-1}$. Jelaskan kasus $a=0,m=1$.
+6. Hitung turunan $1/x$ di titik $a\ne0$ tanpa aturan hasil bagi.
+
+##### B — Domain dan geometri lokal
+
+7. Hitung turunan $\sqrt{x}$ di $a=9$ dengan merasionalkan pembilang. Apa yang terjadi di nol?
+8. Tentukan tangen dan normal grafik $y=x^2-3$ di $x=2$, memakai hasil bagi beda.
+9. Grafik $y=x^3$ di nol memiliki garis tangen horizontal. Buktikan bahwa grafik menyeberangi tangen.
+10. Untuk $f(x)=x^2+5x$, tulis kenaikan sebenarnya saat $x=3$ dan input bertambah $h$. Pisahkan perubahan linear dan sisa. Apakah keduanya identik?
+11. Buktikan bahwa jika fungsi mempunyai turunan hingga di $a$, maka fungsi kontinu di titik itu.
+12. Fungsi berikut diberikan:
+
+```math
+p(x)=\begin{cases}x^2+1,&x\le1,\\cx+d,&x\gt 1.\end{cases}
+```
+
+Cari $c,d$ agar kontinu dan mempunyai turunan di $1$.
+
+##### C — Regularitas dan kontra-contoh
+
+13. Buktikan $f(x)=|x-4|$ tidak mempunyai turunan di $4$ tetapi kontinu di sana.
+14. Bandingkan hasil bagi beda $|x|^{2/3}$ dan $\sqrt[3]{x}$ di nol. Jelaskan mengapa keduanya tidak punya turunan hingga dan bedanya dari segi tangen.
+15. Untuk $f(x)=x\sin(2/x)$ ketika $x\ne0$ dan $f(0)=0$, buktikan kontinuitas di nol tetapi gagal diferensiabel.
+16. Untuk $g(x)=x^2\sin(2/x)$ ketika $x\ne0$ dan $g(0)=0$, buktikan $g'(0)=0$.
+17. Cari fungsi kontinu yang hasil bagi beda simetrisnya di nol menuju nol, tetapi turunan biasa di nol tidak ada.
+18. Definisikan $u(x)=x^2$ jika $x$ rasional dan $u(x)=0$ jika $x$ irasional. Tentukan semua titik tempat $u$ mempunyai turunan.
+
+##### D — Fungsi turunan, keteraturan dan kinematika
+
+19. Andaikan $f$ diferensiabel pada seluruh real dan fungsi genap. Buktikan $f'$ ganjil berdasarkan definisi.
+20. Andaikan $f$ diferensiabel di $b$. Definisikan $g(x)=f(4x-3)$. Hitung $g'((b+3)/4)$ dengan perubahan variabel dalam hasil bagi beda, tanpa menyebut aturan rantai.
+21. Misalkan $v(x)=x^4$ untuk $x\gt 0$ dan $v(x)=0$ untuk $x\le0$. Tentukan sampai tingkat berapa turunan di nol ada dan kontinu.
+22. Posisi benda di garis lurus dimodelkan $s(t)=t^2-6t+8$ meter setelah $t$ detik, $t\ge0$. Hitung kecepatan sesaat dari definisi dan percepatan. Kapan kecepatan nol?
+23. Berdasarkan soal 22, hitung perpindahan dan jarak tempuh dari detik 1 ke detik 5; jelaskan perbedaannya menggunakan perubahan arah.
+24. Suhu diukur oleh model $T(t)=20+2t-t^2/10$ derajat Celsius, $t$ dalam menit. Hitung laju perubahan suhu di menit 5 dan perubahan aktual selama satu menit berikutnya. Bedakan satuan dan nilainya.
+
+#### 3. Tantangan opsional
+
+**T1.** Misalkan untuk tiap $x$ di sekitar $a$, $f(x)=f(a)+L(x-a)+r(x)$, dengan $|r(x)|\le C|x-a|^{1+\alpha}$, $C\ge0$ dan $\alpha\gt 0$. Buktikan turunan di $a$ ada dan unik sama dengan $L$.
+
+**T2.** Untuk polinomial $P$, buktikan bahwa $P(a)=P'(a)=0$ jika dan hanya jika $(x-a)^2$ membagi $P(x)$. Gunakan pembagian polinomial dan definisi turunan; pembuktian aturan produk umum tidak dibutuhkan.
+
+**T3.** Andaikan fungsi $f$ kontinu di nol dan untuk setiap $h\ne0$ cukup kecil, $(f(2h)-f(h))/h$ mempunyai limit $L$ saat $h\to0$. Buktikan $f'(0)=L$ dengan membagi kenaikan menjadi deret teleskopik berhingga, lalu ambil batas melalui kontinuitas.
+
+**T4.** Misalkan $f$ diferensiabel pada seluruh real dan berperiode $T\gt 0$. Buktikan $f'$ juga berperiode $T$. Apakah jika turunan berperiode $T$ maka fungsi harus berperiode $T$? Beri penyangkal.
+
+#### 4. Pembahasan A
+
+**1.** Untuk $h\ne0$, 
+
+```math
+\frac{f(a+h)-f(a)}h=\frac{7-7}h=0.
+```
+
+Limit nol. Turunan konstanta nol.
+
+**2.** Pembilang $(5-3(a+h))-(5-3a)=-3h$. Setelah dibagi $h\ne0$, hasilnya $-3$. Karena nilai konstan terhadap $h$, turunannya $-3$ pada setiap titik.
+
+**3.** Ekspansi kenaikan memberi
+
+```math
+\begin{aligned}
+f(a+h)-f(a)&=3(2ah+h^2)-2h\\
+&=h(6a-2+3h).
+\end{aligned}
+```
+
+Hasil bagi beda adalah $6a-2+3h$, sehingga limit $6a-2$. Sebagai fungsi turunan, $f'(x)=6x-2$.
+
+**4.** Pada $a=-2$, kenaikan kubik ialah
+
+```math
+(-2+h)^3-(-2)^3=12h-6h^2+h^3.
+```
+
+Bagi dengan $h$ dan ambil limit: $12-6h+h^2\to12$.
+
+**5.** Untuk $m\ge2$, binomial memberi
+
+```math
+(a+h)^m-a^m=ma^{m-1}h+\sum_{k=2}^{m}\binom{m}{k}a^{m-k}h^k.
+```
+
+Pada hasil bagi beda, semua suku penjumlahan memiliki pangkat $h$ minimal satu. Karena penjumlahan berhingga, bagian itu menuju nol. Limitnya $ma^{m-1}$.
+
+Untuk $m=1$, fungsi adalah identitas; hasil bagi beda tepat $1$. Menulis $ma^{m-1}$ di nol dalam kasus ini berarti turunan polinomial konstan $1$, tidak membutuhkan evaluasi bentuk $0^0$.
+
+**6.** Ambil $|h|\lt |a|/2$, $h\ne0$, sehingga $a+h\ne0$. Perhitungannya
+
+```math
+\frac{1/(a+h)-1/a}{h}=-\frac1{a(a+h)}.
+```
+
+Limitnya $-1/a^2$. Nol bukan titik domain.
+
+#### 5. Pembahasan B
+
+**7.** Karena $a=9\gt 0$, kedua arah masukan kecil tersedia. Untuk $h\ne0$ yang cukup kecil,
+
+```math
+\frac{\sqrt{9+h}-3}{h}=\frac1{\sqrt{9+h}+3}\longrightarrow\frac16.
+```
+
+Di nol, hasil bagi beda kanan $1/\sqrt h$ menuju tak hingga. Ada arah vertikal, tetapi bukan turunan real hingga.
+
+**8.** Titik grafik $(2,1)$. Hasil bagi beda $((2+h)^2-4)/h=4+h$ menuju $4$. Maka
+
+```math
+\text{tangen: } y-1=4(x-2).
+```
+
+Normal tegak lurus tangen, kemiringannya $-1/4$, sehingga $y-1=-(x-2)/4$.
+
+**9.** Hasil bagi beda di nol ialah $h^2\to0$. Tangen $y=0$ mendatar. Untuk $x\lt 0$ grafik kubik di bawah garis; untuk $x\gt 0$ grafik di atas. Tangen bukan didefinisikan sebagai garis yang tidak pernah dipotong kurva. Ia menggambarkan pendekatan linear lokal.
+
+**10.** Kenaikan sebenarnya $f(3+h)-f(3)=11h+h^2$. Jadi bagian linear $11h$ dan sisa $h^2$. Jika $h\ne0$, sisa positif, tidak identik. Namun $h^2/h=h\to0$, sehingga sisa dapat diabaikan relatif terhadap skala kenaikan input dalam limit tersebut.
+
+**11.** Untuk $h\ne0$,
+
+```math
+f(a+h)-f(a)=h\frac{f(a+h)-f(a)}h.
+```
+
+Karena faktor pertama menuju nol, dan faktor kedua mempunyai limit hingga menurut asumsi, hukum produk limit menunjukkan kenaikan fungsi menuju nol. Ini tepat kontinuitas di $a$.
+
+**12.** Nilai kiri di $1$ adalah $2$. Kontinuitas memerlukan $c+d=2$. Hasil bagi beda kiri di $1$ adalah $2+h$ dan menuju $2$. Sesudah kontinuitas diperoleh, hasil bagi beda kanan sama dengan $c$. Maka $c=2,d=0$. Kedua limit sisi sama. Jadi syarat cukup dan perlu.
+
+#### 6. Pembahasan C
+
+**13.** Fungsi nilai mutlak kontinu karena identitas $|f(x)-f(4)|=|x-4|$. Di titik $4$, hasil bagi beda adalah $|h|/h$. Nilai $1$ dari kanan dan $-1$ dari kiri. Limit dua sisi tidak ada.
+
+**14.** Untuk $h\gt 0$, kedua hasil bagi beda sama dengan $h^{-1/3}$ untuk fungsi pertama dan $h^{-2/3}$ untuk fungsi kedua; keduanya menuju positif tak hingga. Untuk $h\lt 0$, fungsi pertama memberi $-|h|^{-1/3}$, menuju negatif tak hingga. Arah yang berlawanan menciptakan ujung runcing. Fungsi kubik akar memberi $|h|^{-2/3}$, positif tak hingga dari kedua sisi, sehingga arah tangen vertikal sama. Tidak satu pun merupakan turunan real hingga.
+
+**15.** Untuk $x\ne0$, $|x\sin(2/x)|\le|x|$; apitan membuktikan kontinuitas di nol. Hasil bagi beda $\sin(2/h)$ tidak memiliki limit. Ambil dua barisan
+
+```math
+h_n=\frac{2}{\pi/2+2\pi n},\qquad
+k_n=\frac{2}{3\pi/2+2\pi n}.
+```
+
+Keduanya menuju nol, tetapi nilai hasil bagi masing-masing $1$ dan $-1$.
+
+**16.** Hasil bagi beda $h\sin(2/h)$ dibatasi mutlak oleh $|h|$. Maka limit oleh apitan ialah nol dan $g'(0)=0$.
+
+**17.** Ambil fungsi $f(x)=|x|$. Hasil bagi simetris
+
+```math
+\frac{f(h)-f(-h)}{2h}=\frac{|h|-|-h|}{2h}=0.
+```
+
+Namun hasil bagi beda biasa $|h|/h$ mempunyai limit kiri dan kanan berbeda. Jadi nilai simetris tidak merupakan syarat cukup untuk turunan.
+
+**18.** Di nol, $|u(h)/h|\le|h|$. Apitan memberi $u'(0)=0$. Di titik $a\ne0$, gunakan kerapatan rasional dan irasional: sepanjang barisan rasional menuju $a$, nilai $u$ menuju $a^2\gt 0$; sepanjang barisan irasional, nilainya nol. Maka $u$ tidak kontinu di titik nonnol. Oleh soal 11, ia tidak mungkin diferensiabel di sana. Satu-satunya titik ialah nol.
+
+#### 7. Pembahasan D
+
+**19.** Karena genap, $f(-a+h)=f(a-h)$ dan $f(-a)=f(a)$. Dengan $k=-h$,
+
+```math
+\begin{aligned}
+f'(-a)&=\lim_{h\to0}\frac{f(a-h)-f(a)}h\\
+&=-\lim_{k\to0}\frac{f(a+k)-f(a)}k=-f'(a).
+\end{aligned}
+```
+
+Jadi fungsi turunan ganjil.
+
+**20.** Titik $a=(b+3)/4$ memberi $4a-3=b$. Hasil bagi beda adalah
+
+```math
+\frac{g(a+h)-g(a)}h
+=4\frac{f(b+4h)-f(b)}{4h}.
+```
+
+Karena $k=4h\to0$ dan tidak nol untuk $h\ne0$, limit ialah $4f'(b)$. Kita belum mengasumsikan aturan rantai umum.
+
+**21.** Di kedua sisi nol, turunan berulang dapat dihitung dari rumus pangkat yang dibuktikan. Dari kanan, untuk tiga tingkat pertama, diperoleh $4x^3$, $12x^2$, dan $24x$; di kiri semua nol. Pada nol, turunan berturut-turut adalah nol, karena hasil bagi beda masing-masing sebanding dengan $h^3$, $h^2$ dan $h$ dari kanan, nol dari kiri. Ketiganya kontinu pada nol.
+
+Untuk tingkat keempat, hasil bagi beda dari turunan ketiga di nol sama dengan $24$ dari kanan dan nol dari kiri. Limit gagal. Jadi fungsi punya tiga turunan kontinu, tetapi turunan keempat tidak ada di nol.
+
+**22.** Kenaikan posisi adalah
+
+```math
+s(t+h)-s(t)=h(2t-6)+h^2.
+```
+
+Kecepatan $v(t)=2t-6$ meter/detik, dan pada nol maknanya turunan kanan. Hasil bagi kenaikan kecepatan selalu $2$, maka percepatan $2$ meter/detik kuadrat. Kecepatan nol saat $t=3$ detik.
+
+**23.** Posisi $s(1)=3$, $s(3)=-1$, $s(5)=3$. Perpindahan $s(5)-s(1)=0$ meter. Pada $1\le t\le3$ benda bergerak ke arah negatif; pada $3\le t\le5$ ke arah positif. Ini juga dapat dilihat langsung dari $s(t)=(t-3)^2-1$, yang menurun sebelum 3 dan naik sesudahnya. Jarak tempuh $4+4=8$ meter. Perpindahan bertanda, jarak tidak.
+
+**24.** Hasil bagi beda umum $2-t/5-h/10$ menuju $2-t/5$. Jadi di menit 5, laju perubahan ialah $1$ derajat Celsius per menit. Perubahan aktual hingga menit 6:
+
+```math
+T(6)-T(5)=\left(20+12-\frac{36}{10}\right)
+-\left(20+10-\frac{25}{10}\right)=0{,}9.
+```
+
+Nilainya $0{,}9$ derajat Celsius, bukan laju. Perkiraan linear satu menit menghasilkan $1$ derajat, dengan galat senilai $0{,}1$.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Untuk $h\ne0$ kecil, bagi identitas dengan $h$ setelah mengurangi $f(a)$.
+
+```math
+\left|\frac{f(a+h)-f(a)}h-L\right|
+=\frac{|r(a+h)|}{|h|}
+\le C|h|^\alpha\longrightarrow0.
+```
+
+Apitan memberi limit $L$. Jika ada dua nilai $L$ yang memenuhi kondisi serupa, keduanya akan menjadi limit dari hasil bagi beda yang sama. Ketunggalan limit memaksa sama.
+
+**T2.** Pembagian polinomial memberi
+
+```math
+P(x)=(x-a)^2Q(x)+B(x-a)+D.
+```
+
+Substitusi $x=a$ menghasilkan $D=P(a)$. Hasil bagi beda di $a$ adalah $hQ(a+h)+B$. Karena polinomial kontinu, limit $B=P'(a)$. Jadi $P(a)=P'(a)=0$ setara dengan $D=B=0$, yakni divisibilitas yang dimaksud.
+
+**T3.** Tetapkan $D(h)=(f(2h)-f(h))/h$. Untuk tiap $h\ne0$ cukup kecil dan bilangan bulat positif $N$,
+
+```math
+\begin{aligned}
+f(h)-f(h/2^N)
+&=\sum_{k=1}^N [f(h/2^{k-1})-f(h/2^k)]\\
+&=h\sum_{k=1}^N2^{-k}D(h/2^k).
+\end{aligned}
+```
+
+Dari limit $D(h)\to L$, untuk setiap $\varepsilon\gt 0$ terdapat radius $\delta$ sehingga $|D(t)-L|\lt \varepsilon/2$ bagi $0\lt |t|\lt \delta$. Bila $0\lt |h|\lt \delta$, semua $h/2^k$ memenuhi syarat. Maka
+
+```math
+\left|\frac{f(h)-f(h/2^N)}h
+-L\sum_{k=1}^N2^{-k}\right|
+\le\frac{\varepsilon}{2}\sum_{k=1}^N2^{-k}
+\le\frac{\varepsilon}{2}.
+```
+
+Untuk $h$ tetap, ambil $N\to\infty$. Kontinuitas di nol memberi $f(h/2^N)\to f(0)$ dan jumlah geometri menuju $1$. Jadi
+
+```math
+\left|\frac{f(h)-f(0)}h-L\right|
+\le\frac{\varepsilon}{2}\lt \varepsilon.
+```
+
+Karena berlaku untuk semua $h$ cukup kecil, turunan adalah $L$. Perhatikan urutan limit: pilih radius terlebih dahulu; ambil $N$ besar dengan $h$ tetap; kemudian definisi turunan berlaku terhadap semua $h$ dalam radius. Tidak ada pertukaran limit tanpa alasan.
+
+**T4.** Dari periodisitas, $f(a+T+h)=f(a+h)$ dan $f(a+T)=f(a)$. Hasil bagi beda pada $a+T$ identik dengan hasil bagi beda pada $a$. Maka $f'(a+T)=f'(a)$.
+
+Kebalikannya salah. Fungsi $f(x)=x$ memiliki turunan konstan $1$, yang memenuhi kesamaan pergeseran untuk setiap $T\gt 0$. Fungsi sendiri tidak periodik.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Ambang utama 77 dari 96 dan sedikitnya 17 dari 24 pada setiap kelompok. Tantangan opsional tidak memperbaiki skor minimum kelompok. Ulangi derivasi dasar bila A belum dikuasai; ulangi CI4.1 A untuk B; ulangi CI4.1 B untuk C dan D.
+
+Kredit: R4 Michael Spivak, *Calculus*, Ch9 hlm.149–167 (PDF168–186), definisi dan permasalahan satu sisi, turunan sebagai fungsi, bentuk hasil bagi beda, kegagalan kontinuitas dan regularitas. R3 Thompson–Gardner, *Calculus Made Easy*, III–IV hlm.45–58, VII–VIII hlm.79–93 dan X hlm.103–115; R7 Courant–Robbins, *What Is Mathematics?*, VIII §§2,4 hlm.414–427,433–436, OCR aktual tim. Semua soal dan pembahasan disusun baru; setiap formula limit dapat diuji langsung melalui definisi.
+
+Berikutnya, aturan diferensiasi akan dibuktikan dari definisi supaya kita dapat menghindari ekspansi panjang setiap kali menemukan fungsi gabungan.
 
 [Kembali ke peta Calculus I](books/calculus-1/README.md).
 

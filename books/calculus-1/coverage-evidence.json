@@ -631,5 +631,161 @@
     ],
     "audit": "Evaluasi seluruh CI03, 24 utama dan 4 tantangan: lokal, IVT, supremum, ekstrem, akar, titik tetap, seragam, compactness, kelengkapan dan lemmas, pembuktian baru.",
     "assessment": "24+4 soal, 28 solusi lengkap; ambang 77/96 dan 17/24 per kelompok."
+  },
+  "CI04.01": {
+    "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01a-derivative-definition.md",
+        "heading": "1. Rasio perubahan dan turunan pada satu titik"
+      },
+      {
+        "path": "books/calculus-1/ch04-01a-derivative-definition.md",
+        "heading": "2. Turunan satu sisi, domain, dan notasi"
+      }
+    ],
+    "audit": "Sumber aktual R4 Ch9, R3 III–IV, R7 VIII2/4 OCR; definisi Q_a(h), titik dan fungsi, domain, isolated point, epsilon delta, notasi dan limit sisi.",
+    "assessment": "50 latihan + 10 evaluasi dengan pembahasan; audit prinsip pertama, 827 ekspresi, struktur dan identitas."
+  },
+  "CI04.02": {
+    "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01a-derivative-definition.md",
+        "heading": "3. Dari definisi: fungsi konstan, affine, dan pangkat positif"
+      }
+    ],
+    "audit": "R4 Ch9, R3 III–IV, R7 VIII2 aktual; ekspansi konstanta/afin/kuadrat/kubik, selisih pangkat dan perubahan sisa.",
+    "assessment": "50 latihan + 10 evaluasi dengan pembahasan; audit prinsip pertama, 827 ekspresi, struktur dan identitas."
+  },
+  "CI04.03": {
+    "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01a-derivative-definition.md",
+        "heading": "3. Dari definisi: fungsi konstan, affine, dan pangkat positif"
+      }
+    ],
+    "audit": "R4 Ch9, R3 IV, R7 VIII2 aktual; binomial semua pangkat bulat positif, kasus a=0, residu orde dan domain.",
+    "assessment": "50 latihan + 10 evaluasi dengan pembahasan; audit prinsip pertama, 827 ekspresi, struktur dan identitas."
+  },
+  "CI04.04": {
+    "source_pages": "R4 Ch9 hlm. 151–157; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01a-derivative-definition.md",
+        "heading": "4. Dari definisi: resiprokal, pangkat negatif, dan akar"
+      }
+    ],
+    "audit": "R4 Ch9, R3 IV, R7 VIII2 aktual; penyebut taknol, rasionalisasi, akar n faktor, pangkat rasional positif/negatif, cabang dan tangen vertikal.",
+    "assessment": "50 latihan + 10 evaluasi dengan pembahasan; audit prinsip pertama, 827 ekspresi, struktur dan identitas."
+  },
+  "CI04.05": {
+    "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01a-derivative-definition.md",
+        "heading": "5. Garis singgung, normal, dan linearitas lokal"
+      }
+    ],
+    "audit": "R4 Ch9, R3 X, R7 VIII2/4 aktual; tangen/normal, vertikal/horizontal, jarak, sudut, kontak eksternal, residual o(h) dan keunikan, diferensial versus kenaikan.",
+    "assessment": "50 latihan + 10 evaluasi dengan pembahasan; audit prinsip pertama, 827 ekspresi, struktur dan identitas."
+  },
+  "CI04.06": {
+    "source_pages": "R4 Ch9 hlm. 156–162; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01a-derivative-definition.md",
+        "heading": "6. Diferensiabilitas lebih kuat daripada kontinuitas"
+      }
+    ],
+    "audit": "R4 Ch9 dan R7 VIII2 aktual; bukti hasil kali h dan kuosien, penyangkal converse, sudut/cusp/Thomae, apit.",
+    "assessment": "50 latihan + 10 evaluasi dengan pembahasan; audit prinsip pertama, 827 ekspresi, struktur dan identitas."
+  },
+  "CI04.07": {
+    "source_pages": "R4 Ch9 hlm. 156–167; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.2 Turunan satu sisi, penyambungan, dan domain"
+      },
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.3 Kontinuitas memang perlu, tetapi tidak cukup"
+      },
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.4 Apit turunan dan fungsi yang tampak aneh"
+      }
+    ],
+    "audit": "R4 Ch9 pp156–167, R3 X dan R7 VIII2 actual: sudut, cusp, vertikal, osilasi, domain ujung, penyangkal.",
+    "assessment": "51 latihan + 10 evaluasi dan pembahasan; 31 blok rumus; audit identitas, definisi, penyangkal dan regularitas."
+  },
+  "CI04.08": {
+    "source_pages": "R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.5 Kuosien simetris dan kuosien dua langkah"
+      }
+    ],
+    "audit": "R4 Ch9 problem dan R7 VIII2 actual: bukti necessary, insufficiency, kuosien dua langkah berbobot, converse dengan kontinuitas.",
+    "assessment": "51 latihan + 10 evaluasi dan pembahasan; 31 blok rumus; audit identitas, definisi, penyangkal dan regularitas."
+  },
+  "CI04.09": {
+    "source_pages": "R4 Ch9 problems hlm. 157–167",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.4 Apit turunan dan fungsi yang tampak aneh"
+      }
+    ],
+    "audit": "R4 Ch9 problems aktual; rasional/irasional, kontinuitas dan differentiability hanya titik tertentu, squeeze dan discontinuity.",
+    "assessment": "51 latihan + 10 evaluasi dan pembahasan; 31 blok rumus; audit identitas, definisi, penyangkal dan regularitas."
+  },
+  "CI04.10": {
+    "source_pages": "R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.6 Fungsi turunan: domain dan transformasi"
+      }
+    ],
+    "audit": "R4 Ch9 and R7 VIII2 aktual; fungsi/domain, transformasi geseran/skala, paritas dan periodisitas dengan kuosien.",
+    "assessment": "51 latihan + 10 evaluasi dan pembahasan; 31 blok rumus; audit identitas, definisi, penyangkal dan regularitas."
+  },
+  "CI04.11": {
+    "source_pages": "R4 Ch9 hlm. 156–167; R3 Bab VII–VIII hlm. 79–93; R7 VIII §2 hlm. 414–427",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.7 Turunan berulang dan keteraturan"
+      },
+      {
+        "path": "books/calculus-1/ch04-01b-regularity.md",
+        "heading": "4.1 B.9 Gerak sebagai model turunan terhadap waktu"
+      }
+    ],
+    "audit": "R4 Ch9 dan R3 VII–VIII, R7 VIII2 aktual: turunan tingkat tinggi, x_+^n, posisi/velocity/acceleration, satuan, gerak angular, batas model.",
+    "assessment": "51 latihan + 10 evaluasi dan pembahasan; 31 blok rumus; audit identitas, definisi, penyangkal dan regularitas."
+  },
+  "CI04.12": {
+    "source_pages": "R4 Ch9 hlm. 149–167; R3 Bab III–IV hlm. 45–58",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch04-01c-mastery.md",
+        "heading": "2. Soal utama (24 soal)"
+      },
+      {
+        "path": "books/calculus-1/ch04-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-1/ch04-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Evaluasi lintas definisi, ekuivalensi, residual, tangent, one sided, regularity, domain, simetris, first principle dan gerak. R4 Ch9 aktual, R3 III–IV, VII–VIII,X and R7 VIII 2/4 audit.",
+    "assessment": "24+4 soal dengan 28 pembahasan, 77/96 +17/24 per kelompok. Pembuktian, nilai, domain, sign, unit dan identitas diverifikasi."
   }
 }

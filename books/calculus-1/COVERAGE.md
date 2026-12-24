@@ -1,6 +1,6 @@
 # Audit cakupan Calculus I
 
-**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 39/147 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi CI-v1: 147 unit pedagogis dalam 11 bab, termasuk 11 evaluasi integratif. 51/147 unit memiliki naskah dan bukti yang tercatat.**
 
 Penyebut CI-v1 dibekukan dari pemetaan aktual materi Calculus I di R4 Spivak (Bab 5–15,18 dan lampiran terkait), R3 Thompson–Gardner (Pendahuluan 3, Bab I–XI, XIII–XV, XVII–XIX) serta R7 Courant–Robbins (Bab VI aktual; Bab VIII intro/§1/§5/Supplement aktual, §6 pembukaan aktual). Peta ini menghitung kelompok konsep, metode, pembuktian dan keluarga latihan yang diperlukan untuk domain ini, bukan nomor seksi semua buku, jumlah halaman atau bukti penguasaan pembaca. Basic Math dan Precalculus tidak dihitung ulang. Setiap unit terbit membutuhkan halaman sumber aktual, judul tepat dalam naskah, ringkasan bukti konsep/metode/pembuktian dan penilaian. Map sumber tidak mengklaim naskah selesai.
 
@@ -13,7 +13,7 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI01 — Perubahan sesaat: dari laju rata-rata ke tangen | 8 | 8 | 0 |
 | CI02 — Limit fungsi dan aljabar pendekatan | 16 | 16 | 0 |
 | CI03 — Kontinuitas dan kelengkapan dalam analisis | 15 | 15 | 0 |
-| CI04 — Turunan dari definisi | 12 | 0 | 12 |
+| CI04 — Turunan dari definisi | 12 | 12 | 0 |
 | CI05 — Aturan diferensiasi dan rantai | 13 | 0 | 13 |
 | CI06 — Turunan trig, invers, log dan eksponensial | 16 | 0 | 16 |
 | CI07 — Signifikansi turunan, MVT dan bentuk grafik | 15 | 0 | 15 |
@@ -21,7 +21,7 @@ R4 Bab 16 (irasionalitas pi melalui kalkulus), 17 (gerak planet), teori penuh ku
 | CI09 — Integral tentu: partisi, jumlah Darboux dan Riemann | 16 | 0 | 16 |
 | CI10 — Teorema fundamental kalkulus dan antiturunan dasar | 13 | 0 | 13 |
 | CI11 — Akumulasi, kinematika dan gerbang akhir Calculus I | 11 | 0 | 11 |
-| **Total** | **147** | **39** | **108** |
+| **Total** | **147** | **51** | **96** |
 
 Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi bab prasyarat, **pendalaman** menambah definisi formal, pembuktian, metode serta aplikasi, **asesmen** menyatukan seluruh keterampilan bab dengan latihan baru.
 
@@ -85,18 +85,18 @@ Kolom tingkat: **fondasi** membangun alasan penggunaan kalkulus tanpa mengulangi
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CI04.01 | Definisi turunan sebagai limit hasil bagi beda, titik vs fungsi dan satu sisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436 | Terbuka |
-| CI04.02 | Derivasi konstanta, fungsi afin, kuadrat/kubik dari definisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.03 | Turunan pangkat bulat positif melalui binomial, sisa dan domain | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.04 | Turunan akar dan resiprokal dengan rasionalisasi/hasil bagi dari definisi | pendalaman | R4 Ch9 hlm. 151–157; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.05 | Makna geometris: garis tangen lokal, normal, jarak relatif dan residu linier | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436 | Terbuka |
-| CI04.06 | Diferensiabilitas menyiratkan kontinuitas: bukti dan penyangkal converse | pendalaman | R4 Ch9 hlm. 156–162; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.07 | Kegagalan turunan di sudut, cusp, tangen vertikal, osilasi dan domain ujung | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.08 | Turunan simetris/asimetris: syarat, perbedaan, kontra-contoh dan squeeze | pendalaman | R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.09 | Turunan fungsi bagian rasional/irasional dan kelakuan lokal yang halus/tidak | pendalaman | R4 Ch9 problems hlm. 157–167 | Terbuka |
-| CI04.10 | Turunan sebagai fungsi, paritas/geseran/skala/periodisitas dan domain | pendalaman | R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.11 | Turunan tingkat tinggi, notasi, regularitas terpotong dan interpretasi posisi/kecepatan | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab VII–VIII hlm. 79–93; R7 VIII §2 hlm. 414–427 | Terbuka |
-| CI04.12 | Evaluasi turunan dari definisi, normal, regularitas dan makna fisik | asesmen | R4 Ch9 hlm. 149–167; R3 Bab III–IV hlm. 45–58 | Terbuka |
+| CI04.01 | Definisi turunan sebagai limit hasil bagi beda, titik vs fungsi dan satu sisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436 | Terbit: [CI04 A](ch04-01a-derivative-definition.md) |
+| CI04.02 | Derivasi konstanta, fungsi afin, kuadrat/kubik dari definisi | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 A](ch04-01a-derivative-definition.md) |
+| CI04.03 | Turunan pangkat bulat positif melalui binomial, sisa dan domain | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 A](ch04-01a-derivative-definition.md) |
+| CI04.04 | Turunan akar dan resiprokal dengan rasionalisasi/hasil bagi dari definisi | pendalaman | R4 Ch9 hlm. 151–157; R3 Bab IV hlm. 51–58; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 A](ch04-01a-derivative-definition.md) |
+| CI04.05 | Makna geometris: garis tangen lokal, normal, jarak relatif dan residu linier | pendalaman | R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427; §4 hlm. 433–436 | Terbit: [CI04 A](ch04-01a-derivative-definition.md) |
+| CI04.06 | Diferensiabilitas menyiratkan kontinuitas: bukti dan penyangkal converse | pendalaman | R4 Ch9 hlm. 156–162; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 A](ch04-01a-derivative-definition.md) |
+| CI04.07 | Kegagalan turunan di sudut, cusp, tangen vertikal, osilasi dan domain ujung | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab X hlm. 103–115; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 B](ch04-01b-regularity.md) |
+| CI04.08 | Turunan simetris/asimetris: syarat, perbedaan, kontra-contoh dan squeeze | pendalaman | R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 B](ch04-01b-regularity.md) |
+| CI04.09 | Turunan fungsi bagian rasional/irasional dan kelakuan lokal yang halus/tidak | pendalaman | R4 Ch9 problems hlm. 157–167 | Terbit: [CI04 B](ch04-01b-regularity.md) |
+| CI04.10 | Turunan sebagai fungsi, paritas/geseran/skala/periodisitas dan domain | pendalaman | R4 Ch9 problems hlm. 157–167; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 B](ch04-01b-regularity.md) |
+| CI04.11 | Turunan tingkat tinggi, notasi, regularitas terpotong dan interpretasi posisi/kecepatan | pendalaman | R4 Ch9 hlm. 156–167; R3 Bab VII–VIII hlm. 79–93; R7 VIII §2 hlm. 414–427 | Terbit: [CI04 B](ch04-01b-regularity.md) |
+| CI04.12 | Evaluasi turunan dari definisi, normal, regularitas dan makna fisik | asesmen | R4 Ch9 hlm. 149–167; R3 Bab III–IV hlm. 45–58 | Terbit: [CI04 C](ch04-01c-mastery.md) |
 
 ### CI05 — Aturan diferensiasi dan rantai
 
