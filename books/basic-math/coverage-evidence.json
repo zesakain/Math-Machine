@@ -2060,5 +2060,67 @@
       }
     ],
     "audit": "R2 §6.6 hlm. 370–378 dibaca utuh hingga heading §6.7 (PDF 378–386); jawaban relevan hlm. 404–406 dibaca tanpa menutup S6, visual hlm. 370–373, 376–378 dan 405. Ditutup setelah audit pengertian basis kuadrat, invers identitas konjugat, koefisien dan semua pangkat, tanda terbalik, GCF monomial dan bertanda, rekursi selisih kuadrat pada pangkat tinggi/multipeubah, aturan faktorisasi, trinomial kuadrat sempurna dengan suku tengah tepat ±2AB, noncontoh/ketidakcocokan tanda dan eksponen, koefisien rasional, seluruh keluarga latihan dan dua review. Pengulangan peubah pada faktor jumlah di kunci soal 6.239 diperiksa visual dan dikoreksi secara penalaran; klaim terlalu luas mengenai jumlah dua kuadrat dibatasi ke peubah bebas real dengan bukti dan contoh pembantah. Syarat perlu/cukup basis monomial, akar utama vs basis formal, kelas koefisien, penghentian langkah rekursif, batas ketakteruraian merupakan perluasan orisinal. 118 latihan, 24 evaluasi dan 142 pembahasan, 601 pemeriksaan simbolik eksak (koefisien/eksponen dan ekspansi SymPy), 1.758 substitusi eksak, 45 pemeriksaan formula manual; soal konsep ditinjau terpisah."
+  },
+  "R2 6.7": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.7 hlm. 378–383 (PDF 386–391 sebelum §6.8; visual hlm. 380–381, 383); jawaban relevan hlm. 406–407 (visual 407)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "1. Masalah yang sesungguhnya: mencari dua angka, bukan menebak kurung"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "2. Bahasa: monik, koefisien utama, dan enumerasi"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "3. Menurunkan syarat perlu dan cukup"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "4. Membuat daftar lengkap pasangan integer"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "5. Tanda: empat kasus dan kasus nol"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "6. GCF dahulu, baru periksa bentuk sisa"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "7. Banyak peubah, pangkat tinggi, dan ekspresi pengganti"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "8. Jika enumerasi integer gagal: rasional dan real"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "9. Review lintas materi dan jembatan nonmonik"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "12. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "13. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-02d-monic-trinomials.md",
+        "heading": "14. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §6.7 hlm. 378–383 dibaca utuh hingga heading §6.8 (PDF 386–391), jawaban relevan hlm. 406–407 dibaca tanpa menutup S6; hlm. 380–381, 383 dan 407 diperiksa visual. Ditutup setelah audit syarat pasangan jumlah/produk dari ekspansi, tanda lengkap, GCF konstan/bertanda/monomial, dua peubah dan pangkat tinggi, semua variasi soal termasuk sisa tanpa pasangan dan nonmonik, ketiga review (pengelompokan, selisih kuadrat/GCF, dan review 6.329 ternyata nonmonik meskipun rujukan §6.6; diselesaikan jembatan pemisahan tengah/pengelompokan). Bukti perlu/cukup, kelengkapan enumerasi, keunikan pasangan, kasus nol, akar ulang, pembuktian pasangan rasional harus integer pada monik integer, kelas real, penyelesaian kuadrat dan batas substitusi merupakan elaborasi orisinal. 112 latihan, 24 evaluasi, 136 pembahasan terpisah, 198 cek simbolik eksak dengan aritmetika koefisien/eksponen dan ekspansi SymPy, 594 substitusi eksak, 105 cek enumerasi terhadap pencarian menyeluruh dan 42 pemeriksaan manual formula; jawaban konseptual ditinjau."
   }
 }
