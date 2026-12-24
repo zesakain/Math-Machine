@@ -8,7 +8,11 @@ Pertanyaan yang menyatukan domain ini adalah: **bagaimana kita dapat mengetahui 
 
 - [Bab PC 1.1 A — Relasi, fungsi, domain, kodomain, dan citra](ch01-01a-functions.md). Tersedia: definisi formal fungsi, bukti pasangan terurut, pembatasan domain, prapeta, kesamaan, contoh multivariabel, fungsi indikator, 34 latihan dan 10 evaluasi dengan pembahasan terpisah.
 - [Bab PC 1.1 B — Operasi dan komposisi: bagaimana fungsi membentuk fungsi baru](ch01-01b-operations-composition.md). Terbit: operasi dan domain; bukti aljabar fungsi, pembagi nol, gagal trikotomi; komposisi dan asosiativitas dengan domain; struktur ekspresi; syarat fungsi solusi linear/kuadrat; 42 latihan dan 10 evaluasi dengan pembahasan terpisah.
-- **Berikutnya:** PC 1.1 C — injeksi, surjeksi, bijeksi, invers satu dan dua sisi, pemfaktoran melalui himpunan masukan dengan keluaran sama, iterasi dan pembatalan. Persamaan fungsi lanjut tetap sebagai unit tersendiri.
+- [PC 1.1 C — Injektivitas, surjektivitas, invers dan serat fungsi](ch01-01c-inverse.md): 40 latihan + 10 evaluasi, 6 unit.
+- [PC 1.1 D — Iterasi fungsi, titik tetap dan periode](ch01-01d-iteration.md): 40 latihan + 10 evaluasi, 2 unit.
+- [PC 1.1 E — Persamaan fungsi, struktur operasi dan estimasi](ch01-01e-functional-equations.md): 32 latihan + 10 evaluasi, 2 unit.
+- [PC 1.1 F — Evaluasi integratif fungsi dan pemetaan](ch01-01f-mastery.md): 24 soal utama + 4 tantangan, asesmen lintas PC 1.
+- **Berikutnya:** PC 2.1 A — Grafik, interval, daerah, translasi/refleksi dan skala dengan domain.
 
 ## Cara membaca status dan lingkup
 
@@ -16,7 +20,7 @@ Peta berikut bukan daftar isi yang disamakan dengan kelengkapan naskah. R1/R2/R8
 
 R3 Gardner Bab pendahuluan 1–2, hlm. 10–29, dan R4 Spivak Bab 1–8 (termasuk lampiran relevan), hlm. 3–146, telah dibaca untuk pemetaan. R7 Courant–Robbins, direvisi Ian Stewart, edisi kedua 1996, telah diidentifikasi dari PDF lengkap; seluruh Bab VI §§1–6 dan suplemen, hlm. 273–328, dibaca utuh melalui OCR dan pemeriksaan gambar pada formula yang ambigu. Bagian di luar Bab VI yang belum diperiksa penuh adalah calon sumber. Status terbit tiap bagian dicatat di bawah, dan lingkup latihan lanjutan dipisah agar tidak hilang.
 
-Penyelesaian dihitung melalui bukti per unit yang benar-benar ditulis dan diaudit. **Versi PC-v1: 148 unit unik pada 11 bab; 20 unit telah memiliki bukti.** [Lihat rincian setiap unit, ringkasan dan batas penyebut](COVERAGE.md). Penyebut ini adalah kurikulum pedagogis yang dibekukan, bukan klaim seluruh isi buku akademik sudah dipetakan sempurna. Status sumber yang belum dibaca tetap ditandai.
+Penyelesaian dihitung melalui bukti per unit yang benar-benar ditulis dan diaudit. **Versi PC-v1: 148 unit unik pada 11 bab; 31 unit telah memiliki bukti.** [Lihat rincian setiap unit, ringkasan dan batas penyebut](COVERAGE.md). Penyebut ini adalah kurikulum pedagogis yang dibekukan, bukan klaim seluruh isi buku akademik sudah dipetakan sempurna. Status sumber yang belum dibaca tetap ditandai.
 
 ## Peta 11 bab dan sumbernya
 
@@ -43,12 +47,12 @@ Catatan: halaman R1/R2/R8 di tabel merupakan locator fondasi yang telah selesai,
 PDF pengguna: 703 halaman fisik, halaman cetak 39 berada di PDF 58; bagi halaman utama, nomor PDF = nomor cetak +19. Keluarga latihan berikut dibaca dan dipetakan, tetapi hanya yang dinyatakan tersedia yang sudah ditulis.
 
 - **Ch1 hlm. 3–20, Ch2 hlm. 21–35 → PC 10–11:** aksioma vs teorema, model alternatif seperti aritmetika modulo 2, rasional vs real, estimasi nilai mutlak, induksi kuat, well-ordering, rekursi, ketaksamaan termasuk AM–GM/Cauchy–Schwarz, kerapatan serta Bernoulli/Fibonacci. Tidak mengulang semua operasi dari Basic Math.
-- **Ch3 hlm. 39–47, Appendix hlm. 54–55 → PC 1:** definisi sementara dan formal, tabel/pasangan terurut (tersedia sebagai bagian A); domain, operasi titik demi titik, komposisi, pembuktian hukum serta dekomposisi ekspresi (tersedia di B). Persamaan fungsi lanjut dan invers masih terbuka.
-- **Ch3 soal 1–5, 9 hlm. 48–50 → PC 1:** substitusi, evaluasi, keluarga parameter, domain akar/pecahan bertingkat, komposisi fungsi dan dekomposisi ekspresi, indikator dan operasi himpunan. Bagian A dan B menyediakan latihan substitusi, domain, dekomposisi komposisi, pangkat eksponensial, indikator dan operasi himpunan. Keluarga soal bersyarat skala, pertidaksamaan indikator, dan iterasi perlu pengayaan terpisah; tidak dianggap selesai secara keseluruhan.
+- **Ch3 hlm. 39–47, Appendix hlm. 54–55 → PC 1:** definisi sementara dan formal, tabel/pasangan terurut (tersedia sebagai bagian A); domain, operasi titik demi titik, komposisi, pembuktian hukum serta dekomposisi ekspresi (tersedia di B). Invers, iterasi, persamaan fungsi lanjut telah ditulis pada C–E; asesmen integratif pada F.
+- **Ch3 soal 1–5, 9 hlm. 48–50 → PC 1:** substitusi, evaluasi, keluarga parameter, domain akar/pecahan bertingkat, komposisi fungsi dan dekomposisi ekspresi, indikator dan operasi himpunan. Bagian A dan B menyediakan latihan substitusi, domain, dekomposisi komposisi, pangkat eksponensial, indikator dan operasi himpunan. Keluarga soal bersyarat skala, pertidaksamaan indikator, dan penalaran iterasi disertakan dalam D/F.
 - **Ch3 soal 6–8 hlm. 49–50 → PC 4–5:** interpolasi dengan basis Lagrange, pembagian polinomial dan akar, pemetaan fraksional-linear involutif.
 - **Ch3 soal 10–11 dan 21–27 hlm. 50–53 → PC 1:** keberadaan fungsi akar/reciprocal, pemilihan solusi linear dan kuadrat pada tiap masukan, iterasi involutif/idempoten, komposisi dan distributivitas, pemfaktoran melalui himpunan masukan dengan keluaran sama, satu-sisi invers, pembuktian kesamaan invers, komutasi fungsi.
 - **Ch3 soal 12–15 hlm. 51–52 → PC 2:** paritas (domain simetris), dekomposisi genap-ganjil unik, maksimum/minimum dan bagian positif/negatif.
-- **Ch3 soal 16–20, 28 hlm. 51–53 → PC 1/3/11:** aditif pada rasional dan fungsi aditif-multiplikatif, persamaan terpisah dua variabel, estimasi jarak dan konstansi, struktur aljabar semua fungsi vs medan, gagal invers perkalian dan pembagi nol, urutan titik demi titik (bagian B).
+- **Ch3 soal 16–20, 28 hlm. 51–53 → PC 1/3/11:** aditif pada rasional dan fungsi aditif-multiplikatif, persamaan terpisah dua variabel, estimasi jarak dan konstansi (E), struktur aljabar semua fungsi vs medan, gagal invers perkalian dan pembagi nol, urutan titik demi titik (bagian B).
 - **Ch4 hlm. 56–74 → PC 2–5, 7, 9:** interval dan ketaksamaan termasuk parameter, kombinasi konveks, lokus, garis/normal, ketaksamaan segitiga, grafik rasional dan batas pertumbuhan, paritas/periodisitas, transformasi/reciprocal/domain, fungsi lantai dan bagian pecahan, konvensi ekspansi desimal, Thomae, fungsi akar, klasifikasi konik dengan degenerasi, jarak titik-garis, fokus/direktriks dan rotasi.
 - **Ch4 Appendix 1 hlm. 75–79 → PC 8–9:** vektor, rotasi, perkalian skalar, norma/ketaksamaan segitiga, identitas polarisasi, luas bertanda determinan, invariansi rotasi. Materi ruang vektor abstrak nanti Linear Algebra.
 - **Ch4 Appendix 2 hlm. 80–83 → PC 9:** klasifikasi irisan kerucut dengan bidang, degenerasi bidang melalui puncak, irisan silinder, bola Dandelin dan bukti fokus.

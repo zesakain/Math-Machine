@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 20/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 31/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -10,7 +10,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 
 | Bab | Unit | Terbit | Tersisa |
 |---|---:|---:|---:|
-| PC01 — Fungsi sebagai objek matematika | 31 | 20 | 11 |
+| PC01 — Fungsi sebagai objek matematika | 31 | 31 | 0 |
 | PC02 — Grafik, transformasi, simetri dan fungsi bagian | 13 | 0 | 13 |
 | PC03 — Garis, fungsi afin dan laju perubahan | 10 | 0 | 10 |
 | PC04 — Polinomial, kuadrat dan interpolasi | 10 | 0 | 10 |
@@ -21,7 +21,7 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **20** | **128** |
+| **Total** | **148** | **31** | **117** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -51,17 +51,17 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 | PC01.18 | Mendekomposisi rumus, notasi trig dan menara eksponensial | pendalaman | R4 hlm. 43–45, problem 4–5 hlm. 48–49 | Terbit: [B](ch01-01b-operations-composition.md) |
 | PC01.19 | Keberadaan solusi kuadrat nilai dan kebalikan nilai fungsi | pendalaman | R4 problem 10(a,b) hlm. 50 | Terbit: [B](ch01-01b-operations-composition.md) |
 | PC01.20 | Pemilihan solusi persamaan linear dan kuadrat berkoefisien fungsi | pendalaman | R4 problem 10(c,d) hlm. 50 | Terbit: [B](ch01-01b-operations-composition.md) |
-| PC01.21 | Injektivitas, surjektivitas dan bijektivitas | pendalaman | R1 §14.2 hlm. 353–359; R4 problem 23–25 hlm. 53 | Terbuka |
-| PC01.22 | Invers kiri, kanan, dua sisi; keberadaan dan keunikan | pendalaman | R4 problem 23–26 hlm. 53; R1 §14.2 hlm. 353–359 | Terbuka |
-| PC01.23 | Restriksi cabang, domain/citra invers dan uji horizontal | pendalaman | R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 353; R3 hlm. 10–17 | Terbuka |
-| PC01.24 | Invers komposisi dengan urutan terbalik dan hukum pembatalan | pendalaman | R1 §14.2 hlm. 357–359; R4 problem 26 hlm. 53 | Terbuka |
-| PC01.25 | Invers pemetaan dua komponen lewat sistem linear | sintesis | R1 §14.2 latihan 3–5 hlm. 358; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC01.26 | Pemetaan faktor melalui serat dan syarat definisi | pendalaman | R4 problem 22 hlm. 52 | Terbuka |
-| PC01.27 | Iterasi, pangkat komposisi, induksi dan iterasi negatif | pendalaman | R1 §14.2 hlm. 353–359; R4 problem 11 hlm. 50–51 | Terbuka |
-| PC01.28 | Involusi, idempotensi komposisi, titik tetap, periode dan komutasi | pendalaman | R4 problem 11,27 hlm. 50–53; R1 §14.2 hlm. 357–359 | Terbuka |
-| PC01.29 | Persamaan fungsi aditif/multiplikatif dan linearitas pada rasional | pendalaman | R4 problem 16–17 hlm. 51–52 | Terbuka |
-| PC01.30 | Persamaan dua variabel, pemisahan faktor dan estimasi fungsi konstan | pendalaman | R4 problem 18–20 hlm. 52 | Terbuka |
-| PC01.31 | Evaluasi terpadu fungsi, relasi dan komposisi (bukti + soal baru) | asesmen | R4 problem 1–28 hlm. 48–53; R1 §14.2 hlm. 357–359 | Terbuka |
+| PC01.21 | Injektivitas, surjektivitas dan bijektivitas | pendalaman | R1 §14.2 hlm. 353–359; R4 problem 23–25 hlm. 53 | Terbit: [C](ch01-01c-inverse.md) |
+| PC01.22 | Invers kiri, kanan, dua sisi; keberadaan dan keunikan | pendalaman | R4 problem 23–26 hlm. 53; R1 §14.2 hlm. 353–359 | Terbit: [C](ch01-01c-inverse.md) |
+| PC01.23 | Restriksi cabang, domain/citra invers dan uji horizontal | pendalaman | R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 353; R3 hlm. 10–17 | Terbit: [C](ch01-01c-inverse.md) |
+| PC01.24 | Invers komposisi dengan urutan terbalik dan hukum pembatalan | pendalaman | R1 §14.2 hlm. 357–359; R4 problem 26 hlm. 53 | Terbit: [C](ch01-01c-inverse.md) |
+| PC01.25 | Invers pemetaan dua komponen lewat sistem linear | sintesis | R1 §14.2 latihan 3–5 hlm. 358; R7 VI §1 hlm. 273–289 | Terbit: [C](ch01-01c-inverse.md) |
+| PC01.26 | Pemetaan faktor melalui serat dan syarat definisi | pendalaman | R4 problem 22 hlm. 52 | Terbit: [C](ch01-01c-inverse.md) |
+| PC01.27 | Iterasi, pangkat komposisi, induksi dan iterasi negatif | pendalaman | R1 §14.2 hlm. 353–359; R4 problem 11 hlm. 50–51 | Terbit: [D](ch01-01d-iteration.md) |
+| PC01.28 | Involusi, idempotensi komposisi, titik tetap, periode dan komutasi | pendalaman | R4 problem 11,27 hlm. 50–53; R1 §14.2 hlm. 357–359 | Terbit: [D](ch01-01d-iteration.md) |
+| PC01.29 | Persamaan fungsi aditif/multiplikatif dan linearitas pada rasional | pendalaman | R4 problem 16–17 hlm. 51–52 | Terbit: [E](ch01-01e-functional-equations.md) |
+| PC01.30 | Persamaan dua variabel, pemisahan faktor dan estimasi fungsi konstan | pendalaman | R4 problem 18–20 hlm. 52 | Terbit: [E](ch01-01e-functional-equations.md) |
+| PC01.31 | Evaluasi terpadu fungsi, relasi dan komposisi (bukti + soal baru) | asesmen | R1 §§13.1,14.1–14.2 hlm. 313–318,345–359; R3 Pendahuluan 1 hlm. 10–17; R4 Ch3 hlm. 48–55; R7 VI §1 hlm. 273–289 | Terbit: [F](ch01-01f-mastery.md) |
 
 ### PC02 — Grafik, transformasi, simetri dan fungsi bagian
 

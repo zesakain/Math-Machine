@@ -358,5 +358,234 @@
     ],
     "audit": "Keberadaan seluruh domain, titik bebas, diskriminan dan solusi independen; latihan 40–42/evaluasi 8–9.",
     "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.21": {
+    "source_pages": "R1 §14.2 hlm. 353–359; R4 problem 23–25 hlm. 53",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "1. Injektivitas: apakah dua masukan dapat menjadi tak terbedakan?"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "2. Surjektivitas dan bijektivitas: apakah setiap sasaran tercapai?"
+      }
+    ],
+    "audit": "Definisi kuantor, kontraposisi, pembuktian langsung, kodomain berbeda, contoh/noncontoh, persamaan dan pemetaan diskret.",
+    "assessment": "C latihan 1–8 dan evaluasi 1; F soal 13–14."
+  },
+  "PC01.22": {
+    "source_pages": "R4 problem 23–26 hlm. 53; R1 §14.2 hlm. 353–359",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "3. Invers kiri, invers kanan, dan invers dua sisi"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "3.1 Invers kiri"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "3.2 Invers kanan"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "3.3 Invers dua sisi dan keunikan"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "3.4 Himpunan kosong dan banyaknya invers satu sisi"
+      }
+    ],
+    "audit": "Bukti arah perlu/cukup, konstruksi invers kiri/kanan dengan syarat kosong dan pilihan; keunikan dan komposisi identitas.",
+    "assessment": "C latihan 9–16, evaluasi 2–4; F soal 13–14,19."
+  },
+  "PC01.23": {
+    "source_pages": "R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 353; R3 hlm. 10–17",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "4. Pembatasan domain, cabang invers, dan uji garis horizontal"
+      }
+    ],
+    "audit": "Restriksi akar dan arctan; bijektivitas dengan kodomain citra, grafik invers sebagai refleksi, uji horizontal dan monoton.",
+    "assessment": "C latihan 17–24/evaluasi 5; F soal 14."
+  },
+  "PC01.24": {
+    "source_pages": "R1 §14.2 hlm. 357–359; R4 problem 26 hlm. 53",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "5. Membalik komposisi dan hukum pembatalan"
+      }
+    ],
+    "audit": "Dua komposisi invers urutan balik, pembatalan kiri injektif/kanan surjektif dan penyangkal saat kondisi gagal.",
+    "assessment": "C latihan 25–30/evaluasi 6–7; F soal 16."
+  },
+  "PC01.25": {
+    "source_pages": "R1 §14.2 latihan 3–5 hlm. 358; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "6. Invers pemetaan dua komponen melalui sistem linear"
+      }
+    ],
+    "audit": "Determinan taknol sebagai syarat perlu dan cukup; invers pemetaan afin dua komponen lewat sistem dan verifikasi kedua arah.",
+    "assessment": "C latihan 31–35/evaluasi 8–9; F soal 15."
+  },
+  "PC01.26": {
+    "source_pages": "R4 problem 22 hlm. 52",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "7. Pemetaan faktor melalui serat"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "7.1 Syarat perlu"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "7.2 Syarat cukup pada citra"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "7.3 Memperluas ke seluruh B"
+      },
+      {
+        "path": "books/precalculus/ch01-01c-inverse.md",
+        "heading": "7.4 Menghubungkan dengan fungsi invers dan kehilangan informasi"
+      }
+    ],
+    "audit": "Kondisi serat perlu/cukup; definisi baik, unik pada citra, perluasan dan himpunan kosong; konstruksi dan kontra-contoh.",
+    "assessment": "C latihan 36–40/evaluasi 10; F soal 18."
+  },
+  "PC01.27": {
+    "source_pages": "R1 §14.2 hlm. 353–359; R4 problem 11 hlm. 50–51",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01d-iteration.md",
+        "heading": "1. Menjalankan aturan yang sama berulang kali"
+      },
+      {
+        "path": "books/precalculus/ch01-01d-iteration.md",
+        "heading": "2. Membuktikan hukum pangkat komposisi"
+      },
+      {
+        "path": "books/precalculus/ch01-01d-iteration.md",
+        "heading": "3. Pangkat negatif: kapan langkah dapat dibalik?"
+      },
+      {
+        "path": "books/precalculus/ch01-01d-iteration.md",
+        "heading": "4. Pencoretan, persamaan pangkat, dan komutasi"
+      }
+    ],
+    "audit": "Iterasi nol/positif/negatif, domain antar tahap, bukti induksi hukum pangkat, invers, pencoretan dan komutasi; notasi komposisi diseragamkan.",
+    "assessment": "D latihan bertingkat dan 10 evaluasi; F soal 17."
+  },
+  "PC01.28": {
+    "source_pages": "R4 problem 11,27 hlm. 50–53; R1 §14.2 hlm. 357–359",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01d-iteration.md",
+        "heading": "5. Involusi, idempotensi, dan titik tetap"
+      },
+      {
+        "path": "books/precalculus/ch01-01d-iteration.md",
+        "heading": "6. Orbit, periode, orde, dan pembagi bersama"
+      },
+      {
+        "path": "books/precalculus/ch01-01d-iteration.md",
+        "heading": "7. Komutasi sebagai syarat pada suatu keluarga fungsi"
+      }
+    ],
+    "audit": "Involusi dan idempotensi pada satu titik vs global, konstruksi citra/titik tetap, orde/FPB, komutasi translasi/konstanta/universal; koreksi pangkat ganjil dengan bukti.",
+    "assessment": "D 40 latihan dan 10 evaluasi; F tantangan 25–26."
+  },
+  "PC01.29": {
+    "source_pages": "R4 problem 16–17 hlm. 51–52",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01e-functional-equations.md",
+        "heading": "2. Aditivitas: dari dua masukan ke semua bilangan rasional"
+      },
+      {
+        "path": "books/precalculus/ch01-01e-functional-equations.md",
+        "heading": "3. Mempertahankan penjumlahan dan perkalian sekaligus"
+      }
+    ],
+    "audit": "Aditif pada rasional, skalar rasional, batas real; aditif dan multiplikatif memaksa nol/identitas menggunakan akar, kepositifan, monoton dan kerapatan.",
+    "assessment": "E 32 latihan/10 evaluasi; F soal 22/27."
+  },
+  "PC01.30": {
+    "source_pages": "R4 problem 18–20 hlm. 52",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01e-functional-equations.md",
+        "heading": "4. Memisahkan dua variabel menjadi faktor satu variabel"
+      },
+      {
+        "path": "books/precalculus/ch01-01e-functional-equations.md",
+        "heading": "5. Batas perbedaan nilai dan fungsi konstan"
+      }
+    ],
+    "audit": "Faktor separabel nol dan taknol, uji silang, kondisi konstanta, penyangkal; Lipschitz linear nonkonstan dan bukti kuadrat melalui partisi serta Archimedes.",
+    "assessment": "E 32 latihan/10 evaluasi; F soal 23–24/28."
+  },
+  "PC01.31": {
+    "source_pages": "R1 §§13.1,14.1–14.2 hlm. 313–318,345–359; R3 Pendahuluan 1 hlm. 10–17; R4 Ch3 hlm. 48–55; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "1. Panduan mengerjakan"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "2. Soal 1–6: definisi, representasi, domain"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "3. Soal 7–12: operasi dan struktur fungsi"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "4. Soal 13–18: invers, iterasi dan pemfaktoran"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "5. Soal 19–24: bukti, kondisi keberadaan dan persamaan fungsi"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "6. Tantangan tambahan"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "7. Pembahasan soal 1–6"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "8. Pembahasan soal 7–12"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "9. Pembahasan soal 13–18"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "10. Pembahasan soal 19–24"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "11. Pembahasan tantangan"
+      },
+      {
+        "path": "books/precalculus/ch01-01f-mastery.md",
+        "heading": "12. Remediasi dan keputusan melanjutkan"
+      }
+    ],
+    "audit": "24 soal utama dan 4 tantangan baru, 28 pembahasan; cakupan konsep inti dari A–E, syarat skor dan remediasi, pemeriksaan numerik/domain/bukti. Keluarga grafik/paritas/interpolasi/rasional dialokasikan nanti.",
+    "assessment": "F asesmen integratif: 77/96 target, empat tantangan tambahan, pembahasan terpisah."
   }
 }
