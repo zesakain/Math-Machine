@@ -514,7 +514,7 @@
     "LA06.04": {
       "chapter": "LA06",
       "title": "Representasi matrix pada dua basis berbeda, kolom koordinat [T(v_i)]_W",
-      "source_pages": "R5a §5.4 hlm. 155–161 (koreksi basis p157)",
+      "source_pages": "R5a §5.4 hlm. 155–162 (koreksi basis p157); §5.7 hlm.187–189",
       "depth": "pendalaman",
       "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
     },
@@ -535,7 +535,7 @@
     "LA06.07": {
       "chapter": "LA06",
       "title": "Geometri dilasi, reflection, rotation dan projection sebagai linear maps; komposisi",
-      "source_pages": "R5a §5.4 hlm. 155–161; R8 Ch11–12 prasyarat terverifikasi Basic Math",
+      "source_pages": "R5a §5.4 hlm. 155–162; R8 Ch10 hlm.295–319, Ch11 hlm.321–355, Ch12 §§1–3,6 hlm.356–376,384–390",
       "depth": "pendalaman",
       "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
     },
@@ -549,7 +549,7 @@
     "LA06.09": {
       "chapter": "LA06",
       "title": "Matriks afin/homogeneous coordinates sebagai derivasi aljabar orisinal dari translasi R8",
-      "source_pages": "R5a §5.4 hlm. 155–161 (batas linear/afin); R8 Ch11 transformasi, prasyarat",
+      "source_pages": "R5a §5.4 hlm. 155–162 (batas linear/afin); R8 Ch11 hlm.321–355, Ch12 §§1–3,6 hlm.356–376,384–390; pengayaan homogen",
       "depth": "pendalaman",
       "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
     },

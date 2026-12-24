@@ -134679,6 +134679,6388 @@ Sumber aktual R5a Philip Korman 15 Agustus 2023, Ch3 §§3.1–3.3.2 hlm.77–10
 
 [Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
 
+### Bab 6.1 A — Pemetaan linear, representasi matriks, dan perubahan basis
+
+#### Matriks sebagai cara menulis sebuah pemetaan
+
+Matriks tidak harus dipahami hanya sebagai susunan bilangan. Matriks dapat menyatakan suatu aturan yang mengubah vektor masukan menjadi vektor keluaran. Jika aturan itu linear, seluruh tindakannya dapat dicatat dalam jumlah informasi yang berhingga: cukup mengetahui keluaran dari setiap vektor basis.
+
+Dalam bab ini kita akan membedakan tiga hal yang sering tercampur:
+
+- Vektor sebagai objek dalam ruang.
+- Pemetaan yang mengubah vektor menjadi vektor lain.
+- Matriks yang menyatakan pemetaan tersebut dalam basis tertentu.
+
+Pembedaan ini penting karena matriks suatu pemetaan dapat berubah ketika basis berubah, meskipun pemetaannya sendiri tidak berubah.
+
+#### 1. Definisi pemetaan linear (LA06.01)
+
+**Pemetaan** (*map*) atau **transformasi** (*transformation*, dari Latin *transformare*, mengubah bentuk) adalah fungsi yang memasangkan setiap objek dalam domain dengan tepat satu objek dalam kodomain. Domain adalah himpunan masukan; kodomain adalah himpunan tempat keluaran ditetapkan. Citra adalah himpunan keluaran yang benar-benar tercapai.
+
+Kita mulai dari ruang vektor real berdimensi hingga, khususnya subruang dari $\mathbb R^n$. Tuliskan $T:V\to W$ untuk suatu fungsi dari ruang vektor $V$ menuju ruang vektor $W$.
+
+Pemetaan $T$ disebut **linear** (*linear*, berkaitan dengan Latin *linea*, garis) apabila untuk setiap $u,v\in V$ dan setiap $c\in\mathbb R$ memenuhi dua syarat:
+
+```math
+T(u+v)=T(u)+T(v),
+\qquad T(cu)=cT(u).
+```
+
+Syarat pertama disebut **aditivitas**, dari gagasan menambahkan. Syarat kedua disebut **homogenitas skalar**, dari Yunani *homogenēs*, berjenis sama. Di sini maknanya spesifik: penskalaan masukan oleh bilangan real $c$ harus menghasilkan penskalaan keluaran oleh bilangan yang sama.
+
+Kita dapat menguji kedua syarat itu sekaligus dengan identitas
+
+```math
+T(au+bv)=aT(u)+bT(v),
+\qquad a,b\in\mathbb R.
+```
+
+Jika $T$ aditif dan homogen, identitas ini diperoleh dengan menggunakan kedua syarat satu per satu. Sebaliknya jika identitas tersebut berlaku untuk semua masukan dan skalar, ambil $a=b=1$ untuk memperoleh aditivitas; ambil $b=0$ untuk memperoleh homogenitas.
+
+Karena penjumlahan berhingga dapat dikelompokkan, induksi memperluasnya ke sembarang kombinasi linear berhingga:
+
+```math
+T\left(\sum_{i=1}^{k}c_i v_i\right)
+=\sum_{i=1}^{k}c_iT(v_i).
+```
+
+Inilah inti kata linear. Pemetaan tidak harus menjaga panjang, sudut, ataupun dimensi. Ia harus menjaga operasi linear.
+
+##### Contoh: pemetaan yang linear
+
+Ambil $T:\mathbb R^3\to\mathbb R^2$ dengan
+
+```math
+T(x_1,x_2,x_3)=(2x_1-x_3,\ x_2+3x_3).
+```
+
+Setiap komponen keluaran adalah kombinasi linear komponen masukan. Misalkan $u=(u_1,u_2,u_3)^T$ dan $v=(v_1,v_2,v_3)^T$. Untuk $a,b\in\mathbb R$, komponen pertama dari $T(au+bv)$ adalah
+
+```math
+2(au_1+bv_1)-(au_3+bv_3)
+=a(2u_1-u_3)+b(2v_1-v_3).
+```
+
+Komponen kedua dapat dipisah dengan cara yang sama. Jadi $T(au+bv)=aT(u)+bT(v)$ dan $T$ linear.
+
+Contoh lain adalah fungsi bernilai skalar $L:\mathbb R^3\to\mathbb R$:
+
+```math
+L(x_1,x_2,x_3)=4x_1-2x_2+x_3.
+```
+
+Pemetaan linear dari ruang vektor ke medan skalarnya disebut **fungsional linear** (*linear functional*). Keluaran hanya satu bilangan, tetapi tetap memenuhi definisi linearitas.
+
+##### Syarat yang perlu: vektor nol
+
+Ambil sembarang $u\in V$ dan tetapkan skalar $c=0$. Karena linearitas,
+
+```math
+T(0)=T(0u)=0T(u)=0.
+```
+
+Nol di kiri adalah nol dalam domain; nol di kanan adalah nol dalam kodomain. Tidak harus memiliki jumlah komponen sama.
+
+Akibatnya, jika $T(0)\ne0$, kita segera mengetahui pemetaan tidak linear. Misalnya,
+
+```math
+F(x,y)=(3x-y,\ x+y+2)
+```
+
+memiliki $F(0,0)=(0,2)$, sehingga tidak linear. Pemetaan $F(x)=Ax+b$ dengan $b$ tetap disebut **pemetaan afin** (*affine*, dari Latin *affinis*, bertetangga atau terkait). Ia merupakan gabungan suatu pemetaan linear dan translasi. Pemetaan afin tepat linear ketika $b=0$.
+
+Namun syarat $T(0)=0$ saja tidak cukup. Contoh:
+
+```math
+H:\mathbb R^2\to\mathbb R,\qquad H(x,y)=xy.
+```
+
+Nol dipetakan ke nol. Tetapi $H(1,0)=0$ dan $H(0,1)=0$, sedangkan $H(1,1)=1$. Aditivitas gagal karena
+
+```math
+H((1,0)+(0,1))\ne H(1,0)+H(0,1).
+```
+
+Contoh lain $G(x)=x^2$ pada $\mathbb R$ memberi $G(2)=4$ tetapi $2G(1)=2$. Homogenitas gagal. Pengujian beberapa masukan dapat menemukan noncontoh, tetapi tidak membuktikan linearitas untuk semua masukan. Untuk membuktikan linearitas diperlukan argumen umum.
+
+##### Pemetaan linear tidak harus bijektif
+
+Pemetaan nol $T(x)=0$ untuk semua $x\in V$ linear. Pemetaan identitas $I_V(x)=x$ juga linear. Kedua pemetaan ini memiliki perilaku geometris yang sangat berbeda.
+
+Proyeksi koordinat $(x,y,z)\mapsto(x,y)$ juga linear. Ia menghilangkan informasi komponen ketiga. Jadi linearitas tidak berarti bahwa transformasi dapat dibalik atau tidak kehilangan informasi.
+
+**Dasar pengetahuan.** Linearitas adalah definisi yang berlaku secara universal untuk semua kombinasi linear. Satu noncontoh cukup untuk membantahnya. Bentuk yang terlihat seperti garis, atau pemetaan yang menjaga nol saja, belum menjadi bukti linearitas.
+
+#### 2. Representasi standar dan pemetaan ditentukan oleh basis (LA06.02)
+
+Ambil $A\in\mathbb R^{m\times n}$ dan definisikan $T_A:\mathbb R^n\to\mathbb R^m$ dengan
+
+```math
+T_A(x)=Ax.
+```
+
+Identitas operasi matriks memberi
+
+```math
+T_A(au+bv)=A(au+bv)=aAu+bAv
+=aT_A(u)+bT_A(v).
+```
+
+Jadi setiap matriks menentukan suatu pemetaan linear.
+
+Pertanyaan sebaliknya: apakah setiap pemetaan linear di antara kedua ruang tersebut mempunyai representasi matriks?
+
+##### Teorema representasi standar
+
+Ambil basis standar $E=(e_1,\ldots,e_n)$ di $\mathbb R^n$. Setiap $x=(x_1,\ldots,x_n)^T$ memiliki representasi
+
+```math
+x=x_1e_1+\cdots+x_ne_n.
+```
+
+Karena $T$ linear,
+
+```math
+T(x)=x_1T(e_1)+\cdots+x_nT(e_n).
+```
+
+Bentuk matriks $A$ dengan menggunakan keluaran $T(e_j)$ sebagai kolom ke-$j$ dalam koordinat standar $\mathbb R^m$:
+
+```math
+A=[\,T(e_1)\ T(e_2)\ \cdots\ T(e_n)\,].
+```
+
+Kita memperoleh $T(x)=Ax$. Matriks ini berukuran $m\times n$, karena tiap keluaran mempunyai $m$ komponen dan ada $n$ vektor basis standar domain.
+
+Matriks representasi standar ini tunggal. Jika $A'$ juga memenuhi $T(x)=A'x$ untuk setiap $x$, ambil $x=e_j$. Kita peroleh $Ae_j=A'e_j$, artinya kolom ke-$j$ kedua matriks sama. Karena hal itu berlaku untuk semua $j$, $A=A'$.
+
+##### Contoh: membangun matriks dari rumus
+
+Untuk pemetaan
+
+```math
+T(x,y,z)=(2x-y+z,\ -x+4z),
+```
+
+kita hitung $T(e_1)=(2,-1)^T$, $T(e_2)=(-1,0)^T$, dan $T(e_3)=(1,4)^T$.
+
+Susun sebagai kolom:
+
+```math
+A=\begin{pmatrix}2&-1&1\\-1&0&4\end{pmatrix}.
+```
+
+Sebagai pemeriksaan, $T(2,1,-1)=(2,-6)^T$, dan perkalian matriks memberi hasil yang sama. Matriks ini tidak persegi, karena domain memiliki tiga komponen dan kodomain dua komponen.
+
+Untuk fungsional $L(x,y,z)=4x-2y+z$, matriks representasi standar hanyalah baris $\begin{pmatrix}4&-2&1\end{pmatrix}$ berukuran $1\times3$.
+
+##### Contoh: membaca keluaran basis geometris
+
+Misalkan $T:\mathbb R^3\to\mathbb R^3$ mengirim $(x,y,z)$ ke $(x,z,y)$. Jadi $T$ menukar komponen kedua dan ketiga.
+
+```math
+T(e_1)=e_1,\qquad T(e_2)=e_3,\qquad T(e_3)=e_2.
+```
+
+Matriksnya
+
+```math
+A=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}.
+```
+
+Untuk rotasi planar terhadap titik asal, hasil rotasi vektor basis standar dapat dibaca dari geometri lingkaran satuan. Pada sudut $\theta$, $e_1$ berubah menjadi $(\cos\theta,\sin\theta)^T$ dan $e_2$ berubah menjadi $(-\sin\theta,\cos\theta)^T$. Matriks standar yang dihasilkan ialah
+
+```math
+R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta\end{pmatrix}.
+```
+
+Sifat linearitas rotasi dapat diturunkan secara aljabar dari aksi matriks ini pada setiap vektor, misalnya dari rumus penjumlahan sudut bagi koordinat polar (termasuk vektor nol). Pembahasan lebih lanjut tentang rotasi, refleksi, proyeksi, serta komposisinya disediakan di bagian sesudahnya.
+
+##### Teorema pemetaan ditentukan oleh basis mana pun
+
+Misalkan $(v_1,\ldots,v_n)$ basis dari $V$. Tentukan sembarang vektor $w_1,\ldots,w_n$ dalam $W$. Tidak perlu menyaratkan bahwa $w_i$ bebas linear atau basis.
+
+Definisikan
+
+```math
+T\left(\sum_{i=1}^{n}c_i v_i\right)
+=\sum_{i=1}^{n}c_i w_i.
+```
+
+Karena koordinat masukan terhadap basis $V$ unik, aturan itu mempunyai tepat satu keluaran untuk setiap masukan; dengan demikian ia merupakan fungsi yang terdefinisi baik. Aditivitas dan homogenitas mengikuti dari penjumlahan serta penskalaan koefisien basis. Maka $T$ linear.
+
+Selain itu $T(v_i)=w_i$. Jika pemetaan linear lain juga memiliki nilai sama pada semua vektor basis, tindakan keduanya pada setiap kombinasi basis sama. Jadi hanya ada satu pemetaan linear seperti itu.
+
+Contoh: andaikan basis domain $\mathbb R^2$ ialah $v_1=(2,1)^T$, $v_2=(1,1)^T$. Kita diberi
+
+```math
+T(v_1)=(2,0,1)^T,\qquad T(v_2)=(1,-1,3)^T.
+```
+
+Kita belum diberikan rumus $T(x,y)$, tetapi nilai tersebut memadai. Untuk $(x,y)^T=c_1v_1+c_2v_2$,
+
+```math
+2c_1+c_2=x,\qquad c_1+c_2=y.
+```
+
+Maka $c_1=x-y$, $c_2=2y-x$. Gunakan linearitas:
+
+```math
+\begin{aligned}
+T(x,y)&=(x-y)(2,0,1)^T+(2y-x)(1,-1,3)^T\\
+&=(x,\ x-2y,\ -2x+5y)^T.
+\end{aligned}
+```
+
+Standar matriksnya ialah
+
+```math
+A=\begin{pmatrix}1&0\\1&-2\\-2&5\end{pmatrix}.
+```
+
+Ini juga menunjukkan mengapa kita tidak dapat menetapkan keluaran secara bebas pada daftar masukan yang tergantung linear. Jika $v_3=v_1+v_2$, linearitas mengharuskan $T(v_3)=T(v_1)+T(v_2)$. Memberi nilai lain akan membuat data tidak konsisten.
+
+**Dasar pengetahuan.** Eksistensi dan ketunggalan representasi matriks berasal dari eksistensi dan ketunggalan koordinat basis. Matriks menyimpan tindakan pemetaan pada basis; ia tidak diperoleh dengan memeriksa beberapa masukan acak.
+
+#### 3. Kernel, citra, rank dan invers pemetaan (LA06.03)
+
+Sekarang kita mendefinisikan konsep yang sebelumnya telah dipelajari untuk matriks langsung pada pemetaan linear $T:V\to W$.
+
+**Kernel** ($\ker T$) adalah semua masukan yang menghasilkan vektor nol. **Citra** ($\operatorname{im}T$) adalah semua keluaran yang dapat dicapai.
+
+```math
+\ker T=\{v\in V:T(v)=0\},
+\qquad
+\operatorname{im}T=\{T(v):v\in V\}.
+```
+
+Kernel adalah subruang dari $V$. Jika $T(u)=T(v)=0$, maka $T(au+bv)=aT(u)+bT(v)=0$. Nol juga termasuk kernel.
+
+Citra adalah subruang dari $W$. Jika $y_1=T(u_1)$ dan $y_2=T(u_2)$, setiap kombinasi $ay_1+by_2=T(au_1+bu_2)$ masih keluaran yang dapat dicapai. Nol berada di dalam citra melalui $T(0)=0$.
+
+Jika $A$ adalah matriks standar dari $T:\mathbb R^n\to\mathbb R^m$, maka $\ker T=N(A)$ dan $\operatorname{im}T=C(A)$. Definisi langsung pada pemetaan ini juga bekerja saat domain atau kodomain merupakan subruang, bukan seluruh $\mathbb R^n$.
+
+Contoh:
+
+```math
+T:\mathbb R^3\to\mathbb R^2,\qquad
+T(x,y,z)=(x+2z,\ y-z).
+```
+
+Kernel diperoleh dari $x+2z=0$ dan $y-z=0$, jadi
+
+```math
+\ker T=\operatorname{span}\{(-2,1,1)^T\}.
+```
+
+Untuk sembarang $(a,b)^T\in\mathbb R^2$, $T(a,b,0)=(a,b)^T$. Maka $\operatorname{im}T=\mathbb R^2$.
+
+Rank transformasi adalah dimensi citranya, sedangkan nullitas adalah dimensi kernelnya. Di sini rank 2 dan nullitas 1.
+
+##### Teorema dimensi bagi pemetaan linear
+
+Untuk $V$ berdimensi hingga $n$, kita punya
+
+```math
+\dim V=\dim(\ker T)+\dim(\operatorname{im}T).
+```
+
+Bukti berikut menjelaskan mengapa rumus ini tidak bergantung pada koordinat standar.
+
+Ambil basis $(k_1,\ldots,k_s)$ dari $\ker T$. Perluas menjadi basis $(k_1,\ldots,k_s,v_1,\ldots,v_r)$ dari $V$. Jadi $n=s+r$. Jika suatu vektor $x$ dituliskan menggunakan basis ini, linearitas meniadakan bagian kernel dan menyisakan kombinasi dari $T(v_1),\ldots,T(v_r)$.
+
+Maka vektor $T(v_i)$ membentang citra. Untuk membuktikan bebas linear, andaikan
+
+```math
+\sum_{i=1}^{r}c_iT(v_i)=0.
+```
+
+Berarti $\sum_i c_iv_i$ berada di $\ker T$, dan oleh sebab itu merupakan kombinasi dari $k_j$. Pindahkan kombinasi tersebut ke ruas lain: kita memperoleh relasi linear dari basis lengkap $V$. Kebebasan basis memaksa semua $c_i=0$. Jadi keluaran dari vektor tambahan merupakan basis citra, sehingga $\dim\operatorname{im}T=r$.
+
+Teorema ini ialah bentuk koordinat-bebas dari rank-nullity yang sudah kita buktikan dengan pivot.
+
+##### Injektif, surjektif, bijektif
+
+Pemetaan $T$ injektif jika $T(u)=T(v)$ mengharuskan $u=v$. Untuk pemetaan linear, ini setara dengan $\ker T=\{0\}$. Sebab $T(u)=T(v)$ ekuivalen dengan $T(u-v)=0$. Sebaliknya, jika $T$ injektif, $T(v)=0=T(0)$ mengharuskan $v=0$.
+
+Pemetaan $T:V\to W$ surjektif jika $\operatorname{im}T=W$. Dengan dimensi hingga, ini ekuivalen dengan $\dim\operatorname{im}T=\dim W$. Jika $\dim V\gt \dim W$, teorema dimensi memaksa kernel bukan nol sehingga injektivitas tidak mungkin. Jika $\dim V\lt \dim W$, rank tidak dapat mencapai dimensi kodomain sehingga surjektivitas tidak mungkin.
+
+Pemetaan **bijektif** menggabungkan injektivitas dan surjektivitas. Artinya setiap $y\in W$ berasal dari tepat satu $x\in V$.
+
+##### Invers dari pemetaan linear bijektif tetap linear
+
+Misalkan $T:V\to W$ linear dan bijektif. Definisikan $T^{-1}:W\to V$ dengan mengambil masukan unik dari setiap keluaran.
+
+Ambil $y_1,y_2\in W$. Tulis $x_i=T^{-1}(y_i)$. Untuk $a,b\in\mathbb R$,
+
+```math
+T(ax_1+bx_2)=ay_1+by_2.
+```
+
+Karena masukan yang menghasilkan $ay_1+by_2$ unik, kita memperoleh
+
+```math
+T^{-1}(ay_1+by_2)
+=ax_1+bx_2
+=aT^{-1}(y_1)+bT^{-1}(y_2).
+```
+
+Jadi invers linear. Dalam koordinat standar, jika $A$ merupakan matriks invertibel dari $T$, representasi $T^{-1}$ adalah $A^{-1}$.
+
+Contoh: untuk $T(x,y)=(x+2y,3y)$, setiap keluaran $(a,b)$ memberi $y=b/3$ dan $x=a-2b/3$, sehingga
+
+```math
+T^{-1}(a,b)=(a-2b/3,\ b/3).
+```
+
+Pemetaan ini linear. Sebaliknya, proyeksi $(x,y)\mapsto x$ tidak memiliki invers dua sisi karena kehilangan komponen $y$.
+
+**Dasar pengetahuan.** Keberadaan invers memerlukan ketunggalan dan ketercapaian untuk semua keluaran. Linearitas saja tidak mengimplikasikan bijektivitas. Teorema dimensi menjelaskan batas-batas keberadaan itu tanpa menghitung matriks tertentu.
+
+#### 4. Matriks pemetaan antara dua basis (LA06.04)
+
+Pada bagian sebelumnya, matriks standar menggunakan basis standar domain dan basis standar kodomain. Mari sekarang izinkan kedua ruang memakai basis yang berbeda.
+
+Ambil $T:V\to W$ dengan basis terurut
+
+```math
+B=(v_1,\ldots,v_n),\qquad
+C=(w_1,\ldots,w_m).
+```
+
+Untuk $x\in V$ dan $y\in W$, koordinat $[x]_B\in\mathbb R^n$ dan $[y]_C\in\mathbb R^m$ merupakan vektor bilangan yang menyatakan koefisien pada basis masing-masing.
+
+Kita ingin membuat matriks $M$ yang memenuhi hubungan
+
+```math
+[T(x)]_C=M[x]_B.
+```
+
+##### Koordinat menjaga kombinasi linear
+
+Sebelum membuat matriks itu, buktikan sifat koordinat. Jika $x=\sum_i c_i v_i$ dan $z=\sum_i d_i v_i$, maka
+
+```math
+ax+bz=\sum_i(ac_i+bd_i)v_i.
+```
+
+Ketunggalan koordinat memberi $[ax+bz]_B=a[x]_B+b[z]_B$. Jadi fungsi yang mengubah vektor menjadi koordinat basis adalah pemetaan linear. Ia juga bijektif dari $V$ menuju $\mathbb R^n$: setiap daftar koefisien dapat dipakai untuk membentuk satu vektor, dan setiap vektor memiliki daftar koefisien tunggal.
+
+##### Derivasi matriks relatif
+
+Tuliskan $[x]_B=(c_1,\ldots,c_n)^T$. Maka $x=\sum_i c_i v_i$. Karena $T$ linear,
+
+```math
+[T(x)]_C=\left[\sum_i c_iT(v_i)\right]_C
+=\sum_i c_i[T(v_i)]_C.
+```
+
+Rumus ini sama dengan produk matriks dengan kolom-kolom koordinat $[T(v_i)]_C$. Definisikan
+
+```math
+[T]_{C\leftarrow B}
+=\bigl[\,[T(v_1)]_C\ \cdots\ [T(v_n)]_C\,\bigr].
+```
+
+Lalu
+
+```math
+[T(x)]_C=[T]_{C\leftarrow B}[x]_B.
+```
+
+Tanda panah dalam indeks sengaja menunjukkan arah aliran koordinat: basis $B$ adalah bahasa masukan, basis $C$ adalah bahasa keluaran. Matriks berukuran $m\times n$, karena kolom berjumlah $n$ dan setiap kolom mempunyai $m$ koordinat.
+
+**Kesalahan umum:** cukup menghitung $T(v_i)$ lalu menaruhnya sebagai kolom tanpa mengubah keluaran ke koordinat $C$. Cara itu benar hanya jika $C$ adalah basis standar di ruang keluaran yang bersangkutan.
+
+##### Contoh lengkap dengan domain dan kodomain berbeda dimensi
+
+Ambil $T:\mathbb R^2\to\mathbb R^3$ dengan rumus standar
+
+```math
+T(x,y)=(2x+y,\ -x+3y,\ 4x).
+```
+
+Gunakan basis domain
+
+```math
+B=(v_1,v_2),\qquad
+v_1=(1,1)^T,\quad v_2=(1,-1)^T.
+```
+
+Gunakan basis kodomain
+
+```math
+C=(w_1,w_2,w_3),\qquad
+w_1=(1,0,0)^T,\ w_2=(0,1,0)^T,\ w_3=(1,1,1)^T.
+```
+
+Kedua daftar adalah basis: matriks kolom basis pertama memiliki determinan $-2$, dan matriks kolom basis kedua segitiga dengan diagonal satu.
+
+Mula-mula hitung gambar setiap vektor domain:
+
+```math
+T(v_1)=(3,2,4)^T,\qquad
+T(v_2)=(1,-4,4)^T.
+```
+
+Sekarang cari koordinat keluaran terhadap $C$. Jika $(a,b,c)^T=pw_1+qw_2+rw_3$, maka
+
+```math
+p+r=a,\quad q+r=b,\quad r=c.
+```
+
+Jadi koordinat relatif adalah $(a-c,b-c,c)^T$. Terapkan pada kedua gambar:
+
+```math
+[T(v_1)]_C=(-1,-2,4)^T,\qquad
+[T(v_2)]_C=(-3,-8,4)^T.
+```
+
+Matriks relatif kemudian
+
+```math
+[T]_{C\leftarrow B}
+=\begin{pmatrix}-1&-3\\-2&-8\\4&4\end{pmatrix}.
+```
+
+Uji dengan $[x]_B=(2,-1)^T$. Vektor aslinya ialah $x=2v_1-v_2=(1,3)^T$. Pemetaan standar memberi
+
+```math
+T(1,3)=(5,8,4)^T.
+```
+
+Koordinat terhadap $C$ adalah $(1,4,4)^T$. Perkalian matriks relatif juga memberi
+
+```math
+\begin{pmatrix}-1&-3\\-2&-8\\4&4\end{pmatrix}
+\begin{pmatrix}2\\-1\end{pmatrix}
+=\begin{pmatrix}1\\4\\4\end{pmatrix}.
+```
+
+Perhatikan: $(1,4,4)^T$ bukan vektor keluaran standar $(5,8,4)^T$. Ia merupakan daftar koefisien yang merekonstruksi keluaran tersebut di basis $C$.
+
+##### Domain dan kodomain subruang
+
+Definisi ini juga berlaku jika $V,W$ merupakan subruang dari ruang lebih besar. Contoh $V=\{(x,y,0)^T:x,y\in\mathbb R\}$ dan $W=\operatorname{span}\{(1,1,1)^T\}$, sehingga $\dim V=2$, $\dim W=1$.
+
+Pemetaan $T(x,y,0)=(x-y)(1,1,1)^T$ mempunyai representasi relatif $\begin{pmatrix}1&-1\end{pmatrix}$ jika basis domain $(e_1,e_2)$ dan basis kodomain $(1,1,1)^T$. Meskipun vektor fisik masukan serta keluaran sama-sama mempunyai tiga komponen standar, matriks relatif berukuran $1\times2$ karena menggunakan dimensi subruang masing-masing.
+
+**Dasar pengetahuan.** Matriks relatif diturunkan dari linearitas pemetaan dan linearitas koordinat. Basis masukan dan keluaran harus disebutkan; tanpa keduanya, simbol matriks belum menjelaskan arti koordinat.
+
+#### 5. Matriks transisi dan perubahan basis (LA06.05)
+
+**Transisi** (*transition*, dari Latin *transire*, melintas atau berpindah) dalam konteks ini menyatakan konversi daftar koordinat dari satu basis menuju basis lain. Vektornya tetap sama; bahasa koordinatnya yang berubah.
+
+Misalkan $B=(v_1,\ldots,v_n)$ dan $D=(u_1,\ldots,u_n)$ adalah basis terurut dari ruang yang sama $V$.
+
+##### Matriks transisi langsung
+
+Peta identitas $I_V$ mengirim setiap vektor kepada dirinya sendiri. Matriks relatif dari identitas dengan basis awal $B$ dan basis akhir $D$ adalah
+
+```math
+P_{D\leftarrow B}=
+\bigl[\,[v_1]_D\ \cdots\ [v_n]_D\,\bigr].
+```
+
+Dengan demikian,
+
+```math
+[x]_D=P_{D\leftarrow B}[x]_B.
+```
+
+Matriks transisi adalah invertibel, karena peta koordinat terhadap setiap basis bijektif. Inversnya adalah matriks transisi ke arah sebaliknya:
+
+```math
+P_{D\leftarrow B}^{-1}=P_{B\leftarrow D}.
+```
+
+Jika ada basis ketiga $F$, konversi dari $B$ ke $D$ lalu $D$ ke $F$ memberi
+
+```math
+P_{F\leftarrow B}=P_{F\leftarrow D}P_{D\leftarrow B}.
+```
+
+Persamaan ini berlaku karena kedua ruas menghasilkan koordinat $[x]_F$ yang sama untuk semua koordinat masukan dalam basis $B$.
+
+##### Bentuk matriks transisi pada ruang penuh
+
+Misalkan $V=\mathbb R^n$. Bentuk matriks kolom standar $P_B=[v_1\ \cdots\ v_n]$ dan $P_D=[u_1\ \cdots\ u_n]$. Kedua matriks invertibel karena masing-masing kolom merupakan basis.
+
+Vektor standar $x$ dapat dipulihkan dari koordinat dalam basis $B$ atau basis $D$.
+
+```math
+x=P_B[x]_B=P_D[x]_D.
+```
+
+Kalikan dari kiri dengan $P_D^{-1}$:
+
+```math
+[x]_D=P_D^{-1}P_B[x]_B.
+```
+
+Maka $P_{D\leftarrow B}=P_D^{-1}P_B$. Jika $V$ merupakan subruang dengan basis lebih sedikit daripada dimensi ruang ambient, matriks kolom standar dapat persegi panjang dan tidak mempunyai invers dua sisi. Dalam keadaan itu, hitung kolom koordinat relatif secara langsung atau gunakan basis acuan dari $V$ sendiri.
+
+Contoh perubahan antara dua basis $\mathbb R^2$:
+
+```math
+P_B=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+\qquad P_D=\begin{pmatrix}2&1\\1&1\end{pmatrix}.
+```
+
+Matriks invers $P_D$ adalah $\begin{pmatrix}1&-1\\-1&2\end{pmatrix}$, sehingga
+
+```math
+P_{D\leftarrow B}=P_D^{-1}P_B
+=\begin{pmatrix}0&2\\1&-3\end{pmatrix}.
+```
+
+Jika $[x]_B=(3,1)^T$, maka $[x]_D=(2,0)^T$. Kedua representasi memberi vektor standar yang sama:
+
+```math
+P_B(3,1)^T=(4,2)^T=P_D(2,0)^T.
+```
+
+##### Representasi matriks ketika dua basis berubah
+
+Ambil $T:\mathbb R^n\to\mathbb R^m$ dengan matriks standar $A$. Misalkan $P=[v_1\ \cdots\ v_n]$ adalah matriks basis domain dan $Q=[w_1\ \cdots\ w_m]$ matriks basis kodomain. Keduanya persegi dan invertibel karena masing-masing merupakan basis penuh.
+
+Untuk masukan koordinat $c=[x]_B$, vektor standar $x=Pc$. Keluaran standar adalah $Ax=APc$. Lalu koordinat keluaran dalam basis $C$ memenuhi $[T(x)]_C=Q^{-1}Ax$.
+
+Oleh karena itu,
+
+```math
+[T]_{C\leftarrow B}=Q^{-1}AP.
+```
+
+Urutan faktor penting. Aliran dari kanan ke kiri ialah
+
+1. $P$: koordinat masukan di basis $B$ menjadi vektor standar.
+2. $A$: melakukan pemetaan yang sebenarnya dalam koordinat standar.
+3. $Q^{-1}$: keluaran standar dikonversi ke koordinat basis $C$.
+
+Jika hanya basis masukan berubah, sedangkan basis keluaran tetap standar, maka $Q=I_m$ dan matriks baru $AP$. Jika hanya basis keluaran berubah, matriksnya $Q^{-1}A$.
+
+Pada contoh bagian 4, kita mempunyai
+
+```math
+A=\begin{pmatrix}2&1\\-1&3\\4&0\end{pmatrix},\quad
+P=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+Q=\begin{pmatrix}1&0&1\\0&1&1\\0&0&1\end{pmatrix}.
+```
+
+Perkalian $AP$ memberikan
+
+```math
+AP=\begin{pmatrix}3&1\\2&-4\\4&4\end{pmatrix},
+```
+
+yaitu keluaran standar dari kedua vektor basis input. Lalu
+
+```math
+Q^{-1}AP
+=\begin{pmatrix}1&0&-1\\0&1&-1\\0&0&1\end{pmatrix}
+\begin{pmatrix}3&1\\2&-4\\4&4\end{pmatrix}
+=\begin{pmatrix}-1&-3\\-2&-8\\4&4\end{pmatrix}.
+```
+
+Hasilnya sama dengan metode menghitung setiap kolom relatif satu per satu.
+
+##### Keserupaan matriks: pemetaan yang sama dalam satu basis baru
+
+Khusus ketika $T:\mathbb R^n\to\mathbb R^n$, dan kita memakai basis baru yang sama untuk masukan dan keluaran, $Q=P$.
+
+```math
+A'=P^{-1}AP.
+```
+
+Matriks $A$ dan $A'$ disebut **serupa** (*similar*, dari Latin *similis*, serupa). Mereka merepresentasikan pemetaan linear yang sama dalam dua sistem koordinat, secara tepat untuk basis dan konvensi yang sedang dipakai. Matriks serupa tidak harus memiliki entri sama.
+
+Contoh: ambil pemetaan $T(x,y)=(2x,3y)$ dan basis baru yang menukar $e_1$ dengan $e_2$.
+
+```math
+A=\begin{pmatrix}2&0\\0&3\end{pmatrix},
+\quad P=\begin{pmatrix}0&1\\1&0\end{pmatrix}=P^{-1}.
+```
+
+Jika basis masukan saja ditukar, representasinya
+
+```math
+AP=\begin{pmatrix}0&2\\3&0\end{pmatrix}.
+```
+
+Jika basis masukan **dan** keluaran ditukar, representasinya
+
+```math
+P^{-1}AP=\begin{pmatrix}3&0\\0&2\end{pmatrix}.
+```
+
+Kedua hasil benar tetapi menjawab dua pertanyaan berbeda. Menggunakan $AP$ untuk kedua basis berubah akan salah.
+
+Contoh rotasi memperjelas perbedaan. Pada basis standar, matriks rotasi adalah
+
+```math
+A=\begin{pmatrix}c&-s\\s&c\end{pmatrix},
+\qquad c=\cos\theta,\ s=\sin\theta.
+```
+
+Tukar urutan basis menjadi $(e_2,e_1)$ dengan matriks $P$ di atas. Mengambil nilai $T(e_2),T(e_1)$ sebagai kolom standar menghasilkan
+
+```math
+AP=\begin{pmatrix}-s&c\\c&s\end{pmatrix}.
+```
+
+Hasil tersebut memakai bahasa masukan baru dan bahasa keluaran lama. Jika kita menghendaki satu basis baru yang sama pada kedua sisi, perlu konversi keluaran:
+
+```math
+P^{-1}AP=\begin{pmatrix}c&s\\-s&c\end{pmatrix}.
+```
+
+Meskipun tampilan matriks terbaru menyerupai rotasi sebesar $-\theta$ dalam koordinat standar, pemetaan yang direpresentasikan masih rotasi geometris semula. Perubahan basis telah menukar orientasi koordinat.
+
+##### Rumus koordinat yang lebih umum
+
+Jika $M=[T]_{C\leftarrow B}$ sudah diberikan dalam basis awal $B,C$, tetapi kita hendak memakai basis baru $D,F$, maka
+
+```math
+[T]_{F\leftarrow D}
+=P_{F\leftarrow C}\,M\,P_{B\leftarrow D}.
+```
+
+Baca dari kanan: ubah dahulu koordinat domain baru menjadi domain lama; terapkan matriks lama; ubah koordinat kodomain lama ke kodomain baru.
+
+Kita tidak perlu menebak formula. Tulis aliran koordinat dengan basis yang disebutkan di setiap langkah agar arah inverse tidak tertukar.
+
+##### Invarian dan hal yang belum boleh disimpulkan
+
+Perubahan basis tidak mengubah kernel sebagai himpunan vektor abstrak, maupun citra sebagai himpunan vektor keluaran. Yang berubah hanyalah koordinat dari vektor-vektor tersebut.
+
+Secara matriks, $A'=Q^{-1}AP$ memiliki rank yang sama dengan $A$ karena perkalian kiri dan kanan oleh matriks invertibel mempertahankan rank. Jika $A'c=0$ maka $APc=0$, sehingga $x=Pc$ ialah anggota kernel geometris. Hubungan kernel koordinat ini harus dibedakan dari kesamaan literal himpunan koordinat.
+
+Untuk **endomorfisme** (*endomorphism*, dari Yunani *endon*, di dalam, dan *morphē*, bentuk; pemetaan linear dari suatu ruang ke dirinya sendiri), keserupaan juga mempertahankan nilai eigen. Jika $T(v)=\lambda v$ dan $v\ne0$, dalam basis $B$ persamaan yang tepat adalah
+
+```math
+[T]_{B\leftarrow B}[v]_B=\lambda[v]_B.
+```
+
+Dengan kata lain, vektor koordinat $[v]_B$ menjadi vektor eigen matriks relatif. Kita tidak boleh menganggap daftar koordinat standar $v$ otomatis merupakan vektor eigen yang sama untuk matriks relatif baru. Teori nilai eigen dan pembuktiannya diperdalam pada bab berikutnya.
+
+**Dasar pengetahuan.** Semua formula perubahan basis adalah hasil dari persamaan koordinat yang diturunkan dan komposisi pemetaan. Keserupaan membutuhkan basis yang sama pada domain dan kodomain dari endomorfisme. Produk $Q^{-1}AP$ dengan dua basis independen bukan otomatis keserupaan, bahkan ketika ukuran matriks persegi.
+
+#### 6. Latihan bertingkat
+
+##### Definisi dan representasi standar
+
+1. Tentukan domain dan kodomain yang sesuai untuk $T(x,y,z)=(x-y,2z)$ sebagai peta dari $\mathbb R^3$.
+2. Tunjukkan $T(x,y)=(3x,-2y,x+y)$ linear melalui kombinasi dua masukan.
+3. Apakah $F(x,y)=(x+y,2x-1)$ linear? Jelaskan dengan nilai pada nol.
+4. Apakah $F(x,y)=(xy,y)$ linear? Tunjukkan kegagalan aditivitas.
+5. Apakah $g:\mathbb R\to\mathbb R$, $g(t)=\lvert t\rvert$, linear? Gunakan homogenitas.
+6. Apakah $G(x,y)=(0,0,0)$ merupakan pemetaan linear dari $\mathbb R^2$ ke $\mathbb R^3$?
+7. Buktikan $T(-u)=-T(u)$ untuk pemetaan linear.
+8. Jika $T$ linear dengan $T(u)=(2,1)^T$ dan $T(v)=(1,3)^T$, hitung $T(2u-3v)$.
+9. Jika $T$ linear dan $w=3u-v$, tetapi data menyatakan $T(u)=1$, $T(v)=2$, $T(w)=7$, apakah data konsisten?
+10. Temukan matriks standar $T(x,y,z)=(3x+z,-y+2z)$.
+11. Temukan matriks standar $L(x,y,z)=2x+5y-4z$.
+12. Temukan matriks standar $T(x,y,z,w)=(w,x,z,y)$.
+13. Temukan matriks standar dari refleksi pada bidang $yz$ di $\mathbb R^3$.
+14. Pemetaan linear $T:\mathbb R^2\to\mathbb R^3$ memenuhi $T(e_1)=(1,2,0)^T$ dan $T(e_2)=(-1,1,3)^T$. Cari $T(3,-2)$.
+15. Jika $T(1,1)=(2,3)^T$ dan $T(1,-1)=(4,1)^T$, cari $T(e_1)$ dan $T(e_2)$ dengan asumsi linearitas.
+16. Pemetaan linear $T,S:\mathbb R^4\to\mathbb R^3$ bersepakat pada keempat vektor basis standar. Buktikan $T=S$.
+
+##### Kernel, citra, dan invers
+
+17. Cari kernel dan citra $T(x,y,z)=(x+z,y+2z)$.
+18. Cari rank dan nullitas dari nomor 17.
+19. Apakah pemetaan nomor 17 injektif? Apakah surjektif?
+20. Cari kernel dan citra $T(x,y)=(x,y,x-y)$.
+21. Apakah pemetaan nomor 20 injektif dan surjektif?
+22. Untuk $T:\mathbb R^5\to\mathbb R^3$ yang surjektif, tentukan nullitas.
+23. Untuk $T:\mathbb R^2\to\mathbb R^4$ yang injektif, tentukan rank dan apakah surjektif.
+24. Pemetaan $T:\mathbb R^3\to\mathbb R^3$ memiliki kernel berdimensi nol. Buktikan ia bijektif.
+25. Cari invers pemetaan $T(x,y)=(2x+y,3y)$ dan periksa komposisi kedua arahnya.
+26. Buktikan kernel pemetaan linear nol dari $V$ menuju $W$ adalah seluruh $V$.
+27. Berikan noncontoh terhadap pernyataan bahwa semua pemetaan linear memiliki invers.
+28. Misalkan $\dim V=5$, $\dim W=6$, dan $\dim\ker T=2$. Berapa rank $T$?
+29. Buktikan bahwa jika $T$ linear dan $y_0=T(x_0)$, semua pra-citra $y_0$ adalah $x_0+\ker T$.
+30. Cari citra $T:\mathbb R^2\to\mathbb R^3$, $T(x,y)=(x+y,2x+2y,-x-y)$ dan berikan basisnya.
+
+##### Koordinat dan perubahan basis
+
+31. Gunakan notasi $[T]_{C\leftarrow B}$. Jelaskan dimensi matriks jika $B$ memiliki 3 anggota dan $C$ memiliki 5 anggota.
+32. Untuk $T(x,y)=(3x+y,x-y)$ dan basis domain $B=((1,1)^T,(0,1)^T)$, cari matriks pemetaan jika basis keluaran standar.
+33. Gunakan pemetaan nomor 32, tetapi basis domain standar dan basis keluaran $C=((1,1)^T,(0,1)^T)$. Cari matriks relatif.
+34. Gunakan pemetaan nomor 32 dan pakai basis $B$ tersebut pada kedua sisi. Temukan matriks representasi baru.
+35. Untuk basis $B=((1,1)^T,(1,-1)^T)$, ubah $[x]_B=(4,1)^T$ ke koordinat standar.
+36. Dengan basis nomor 35, cari $[x]_B$ jika koordinat standar $x=(6,2)^T$.
+37. Untuk $B=((1,2)^T,(0,1)^T)$ dan $C=((1,0)^T,(1,1)^T)$, cari $P_{C\leftarrow B}$.
+38. Periksa matriks transisi nomor 37 pada $[x]_B=(2,-1)^T$ dengan membentuk vektor standar melalui kedua basis.
+39. Untuk $T(x,y,z)=(x-y,2z)$, gunakan basis domain standar dan basis keluaran $C=((1,1)^T,(0,1)^T)$. Temukan matriks relatif.
+40. Gunakan $T:\mathbb R^2\to\mathbb R^3$ dengan $T(e_1)=(1,2,3)^T$ dan $T(e_2)=(0,-1,2)^T$. Gunakan basis domain $B=((1,1)^T,(0,1)^T)$ dan kodomain standar. Cari matriks relatif.
+41. Jika $A$ mempunyai ukuran $4\times2$, apa ukuran $P,Q$ pada $Q^{-1}AP$ ketika basis domain dan kodomain penuh diubah?
+42. Untuk $A=\operatorname{diag}(4,1)$ dan $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, hitung $AP$ dan $P^{-1}AP$. Jelaskan bedanya.
+43. Buktikan matriks transisi dari suatu basis ke basis yang sama adalah identitas.
+44. Buktikan $P_{B\leftarrow C}P_{C\leftarrow B}=I$.
+45. Jika $A'=Q^{-1}AP$ dengan $P,Q$ invertibel, buktikan rank kedua matriks sama.
+
+#### 7. Pembahasan latihan
+
+1. Domain $\mathbb R^3$, kodomain $\mathbb R^2$ karena ada dua komponen keluaran.
+2. Tiap komponen memenuhi $T(au+bv)=aT(u)+bT(v)$ melalui distributivitas bilangan real. Komponen ketiga, misalnya, menjadi $a(u_1+u_2)+b(v_1+v_2)$.
+3. Tidak. $F(0,0)=(0,-1)\ne(0,0)$.
+4. Ambil $u=(1,0)$ dan $v=(0,1)$. $F(u)+F(v)=(0,1)$, sedangkan $F(u+v)=(1,1)$.
+5. Tidak. $g(-1)=1$ sedangkan $-g(1)=-1$.
+6. Ya; setiap masukan dan setiap kombinasi linear menghasilkan nol, memenuhi definisi.
+7. Homogenitas dengan skalar $-1$ memberi $T(-u)=(-1)T(u)$.
+8. $2(2,1)^T-3(1,3)^T=(1,-7)^T$.
+9. Tidak. Linearitas mengharuskan $T(w)=3(1)-2=1$, bukan 7.
+10. Matriks standar $\begin{pmatrix}3&0&1\\0&-1&2\end{pmatrix}$.
+11. Matriks baris $\begin{pmatrix}2&5&-4\end{pmatrix}$.
+12. Matriks $\begin{pmatrix}0&0&0&1\\1&0&0&0\\0&0&1&0\\0&1&0&0\end{pmatrix}$.
+13. Refleksi $(x,y,z)\mapsto(-x,y,z)$ mempunyai matriks $\operatorname{diag}(-1,1,1)$.
+14. $3(1,2,0)^T-2(-1,1,3)^T=(5,4,-6)^T$.
+15. $e_1=\frac12[(1,1)^T+(1,-1)^T]$ sehingga $T(e_1)=(3,2)^T$. $e_2=\frac12[(1,1)^T-(1,-1)^T]$ sehingga $T(e_2)=(-1,1)^T$.
+16. Setiap $x$ merupakan kombinasi keempat basis. Kedua pemetaan memberi kombinasi sama dari hasil yang sama; maka $T(x)=S(x)$.
+17. Persamaan kernel $x=-z$, $y=-2z$ memberi $\ker T=\operatorname{span}\{(-1,-2,1)^T\}$. Setiap keluaran $(a,b)$ dicapai dari $(a,b,0)$; citra $\mathbb R^2$.
+18. Rank 2, nullitas 1.
+19. Tidak injektif karena kernel berdimensi satu; surjektif karena citra seluruh kodomain.
+20. Kernel nol karena dua komponen pertama langsung menentukan masukan. Citra membentang $(1,0,1)^T$ dan $(0,1,-1)^T$.
+21. Injektif karena kernel nol; tidak surjektif karena rank 2 sementara kodomain berdimensi 3.
+22. Rank 3, sehingga nullitas $5-3=2$.
+23. Rank 2 (kernel nol); tidak surjektif karena dimensi kodomain 4.
+24. Rank $3-0=3$. Kernel nol memberi injektivitas dan rank sama dengan dimensi kodomain memberi surjektivitas.
+25. Jika $a=2x+y$ dan $b=3y$, maka $y=b/3$, $x=a/2-b/6$. Jadi $T^{-1}(a,b)=(a/2-b/6,b/3)$. Substitusi ke $T$ memberi $(a,b)$; substitusi $a=2x+y,b=3y$ ke invers memberi $(x,y)$.
+26. Untuk setiap $v\in V$, $T(v)=0_W$, sehingga semua anggota $V$ ada dalam kernel.
+27. Proyeksi $(x,y)\mapsto x$ linear tetapi berbeda masukan seperti $(1,0)$ dan $(1,1)$ mempunyai keluaran sama.
+28. Rank $5-2=3$.
+29. Jika $T(x)=y_0$, maka $T(x-x_0)=0$, yaitu $x-x_0\in\ker T$. Sebaliknya setiap $x_0+z$ untuk $z\in\ker T$ dipetakan ke $y_0$.
+30. $T(x,y)=(x+y)(1,2,-1)^T$. Karena $x+y$ dapat menjadi bilangan real apa saja, citra ialah $\operatorname{span}\{(1,2,-1)^T\}$ dan basis terdiri dari vektor itu.
+31. Ukuran $5\times3$, karena tiap kolom menyimpan lima koordinat keluaran untuk satu dari tiga basis masukan.
+32. $T(1,1)=(4,0)^T$ dan $T(0,1)=(1,-1)^T$. Basis keluaran standar, jadi matriks $\begin{pmatrix}4&1\\0&-1\end{pmatrix}$.
+33. Koordinat suatu $(a,b)^T$ terhadap $C$ adalah $(a,b-a)^T$. $T(e_1)=(3,1)^T$ dan $T(e_2)=(1,-1)^T$ memberi kolom $(3,-2)^T,(1,-2)^T$. Matriks $\begin{pmatrix}3&1\\-2&-2\end{pmatrix}$.
+34. Konversikan kolom nomor 32 ke koordinat $B$: $(4,0)^T$ menjadi $(4,-4)^T$ dan $(1,-1)^T$ menjadi $(1,-2)^T$. Jadi $\begin{pmatrix}4&1\\-4&-2\end{pmatrix}$.
+35. $4(1,1)^T+(1,-1)^T=(5,3)^T$.
+36. Dari $c_1+c_2=6$ dan $c_1-c_2=2$, kita memperoleh $c_1=4,c_2=2$.
+37. Koordinat $(a,b)^T$ dalam $C$ ialah $(a-b,b)^T$. Basis pertama $B$ menghasilkan $(-1,2)^T$, kedua $(-1,1)^T$. Jadi $P_{C\leftarrow B}=\begin{pmatrix}-1&-1\\2&1\end{pmatrix}$.
+38. Matriks transisi memberi $[x]_C=(-1,3)^T$. Dari basis $B$, vektor standar $2(1,2)^T-(0,1)^T=(2,3)^T$. Dari basis $C$, $-(1,0)^T+3(1,1)^T=(2,3)^T$.
+39. Dalam $C$, $(a,b)$ memiliki koordinat $(a,b-a)$. Tiga kolom standar $T$ adalah $(1,0),(-1,0),(0,2)$. Jadi matriks relatif $\begin{pmatrix}1&-1&0\\-1&1&2\end{pmatrix}$.
+40. Gambar basis masukan ialah $T(1,1)=(1,1,5)^T$ dan $T(0,1)=(0,-1,2)^T$. Matriks relatif $\begin{pmatrix}1&0\\1&-1\\5&2\end{pmatrix}$.
+41. $P$ ukuran $2\times2$, $Q$ ukuran $4\times4$; hasil tetap $4\times2$.
+42. $AP=\begin{pmatrix}0&4\\1&0\end{pmatrix}$ mengubah basis masukan saja. $P^{-1}AP=\operatorname{diag}(1,4)$ mengubah kedua basis menjadi basis tertukar.
+43. $P_{B\leftarrow B}[x]_B=[x]_B$ untuk setiap koordinat; karena itu matriksnya identitas.
+44. Mengubah koordinat dari $B$ ke $C$, lalu kembali ke $B$, mengembalikan daftar koordinat awal bagi setiap vektor. Jadi produk kedua matriks adalah identitas.
+45. Perkalian kiri oleh $Q^{-1}$, yang invertibel, tidak menghilangkan kebebasan kolom. Perkalian kanan oleh $P$, yang juga invertibel, tidak mempersempit ruang masukan. Jadi dimensi citra sama. Secara ekuivalen, rank tidak berubah oleh setiap perkalian invertibel pada kedua sisi.
+
+#### 8. Evaluasi mandiri
+
+E1. Apakah $T(x,y,z)=(x-y,\ x+y+z^2)$ linear? Temukan salah satu syarat yang gagal.
+
+E2. Tentukan matriks standar pemetaan $T:\mathbb R^3\to\mathbb R^2$ yang memenuhi $T(e_1)=(2,-1)^T$, $T(e_2)=(-3,4)^T$, $T(e_3)=(1,0)^T$. Hitung $T(1,-2,3)$.
+
+E3. Suatu pemetaan linear $T:\mathbb R^2\to\mathbb R$ memiliki $T(2,1)=5$ dan $T(1,1)=3$. Cari rumus $T(x,y)$ dengan memanfaatkan bahwa kedua masukan tersebut basis.
+
+E4. Buktikan $\ker T=\{0\}$ tepat ketika pemetaan linear $T$ injektif.
+
+E5. Untuk $T(x,y,z)=(x+2y,2x+4y,z)$ sebagai peta $\mathbb R^3\to\mathbb R^3$, cari basis kernel dan citra, rank, nullitas, dan tentukan kedua sifat injektif/surjektif.
+
+E6. Buktikan invers pemetaan linear bijektif juga linear.
+
+E7. Tentukan matriks relatif dari $T(x,y)=(2x-y,x+y,3y)$ dengan basis masukan $B=((1,0)^T,(1,1)^T)$ dan basis keluaran $C=((1,0,0)^T,(0,1,0)^T,(1,0,1)^T)$.
+
+E8. Pada basis nomor E7, hitung keluaran apabila $[x]_B=(2,-1)^T$. Bedakan koordinat keluaran di $C$ dan vektor standar keluaran.
+
+E9. Untuk $A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$ dan $P=\begin{pmatrix}1&1\\0&1\end{pmatrix}$, hitung $AP$ dan $P^{-1}AP$. Jelaskan bagaimana keduanya dapat mewakili pemetaan yang sama.
+
+E10. Jika $v\ne0$ memenuhi $Tv=\lambda v$, jelaskan hubungan antara vektor standar, vektor koordinat $[v]_B$, serta matriks representasi pemetaan dalam basis $B$ yang sama pada kedua sisi.
+
+#### 9. Pembahasan evaluasi
+
+E1. Tidak. Ambil $(0,0,1)$ dan skalar 2. Keluaran $T(0,0,2)=(0,4)^T$, sedangkan $2T(0,0,1)=(0,2)^T$. Homogenitas gagal.
+
+E2. Susun keluaran basis sebagai kolom:
+
+```math
+A=\begin{pmatrix}2&-3&1\\-1&4&0\end{pmatrix}.
+```
+
+Maka $T(1,-2,3)=1(2,-1)^T-2(-3,4)^T+3(1,0)^T=(11,-9)^T$.
+
+E3. Tulis $(x,y)=a(2,1)+b(1,1)$, sehingga $a=x-y$ dan $b=2y-x$. Maka
+
+```math
+T(x,y)=5a+3b=5(x-y)+3(2y-x)=2x+y.
+```
+
+Kedua masukan membentuk basis karena determinan matriksnya 1.
+
+E4. Jika $T$ injektif dan $T(v)=0=T(0)$, maka $v=0$ sehingga kernel nol. Jika kernel nol dan $T(u)=T(v)$, maka $T(u-v)=0$, sehingga $u-v=0$ dan $u=v$.
+
+E5. Kernel memenuhi $x=-2y,z=0$, jadi basis $\{(-2,1,0)^T\}$ dan dimensi satu. Citra terdiri dari $(u,2u,z)$, sehingga basis $\{(1,2,0)^T,(0,0,1)^T\}$ dan rank dua. Tidak injektif (kernel bukan nol), serta tidak surjektif (rank kurang dari 3).
+
+E6. Untuk $y_1,y_2$ dalam kodomain, tulis $x_i=T^{-1}(y_i)$. Linearitas $T$ memberi $T(ax_1+bx_2)=ay_1+by_2$. Karena masukan unik, $T^{-1}(ay_1+by_2)=aT^{-1}(y_1)+bT^{-1}(y_2)$.
+
+E7. $T(1,0)=(2,1,0)^T$, $T(1,1)=(1,2,3)^T$. Vektor $(a,b,c)^T$ memiliki koordinat $(a-c,b,c)^T$ dalam basis $C$. Maka kolom relatif adalah $(2,1,0)^T$ dan $(-2,2,3)^T$, sehingga
+
+```math
+M=\begin{pmatrix}2&-2\\1&2\\0&3\end{pmatrix}.
+```
+
+E8. Vektor masukan standar ialah $2(1,0)^T-(1,1)^T=(1,-1)^T$. Koordinat keluaran dalam $C$ adalah $M(2,-1)^T=(6,0,-3)^T$. Rekonstruksi dengan basis $C$ memberi $6(1,0,0)^T-3(1,0,1)^T=(3,0,-3)^T$, yang sama dengan $T(1,-1)$.
+
+E9. Matriks $P^{-1}=\begin{pmatrix}1&-1\\0&1\end{pmatrix}$. Kalikan:
+
+```math
+AP=\begin{pmatrix}2&3\\0&3\end{pmatrix},
+\qquad P^{-1}AP=\begin{pmatrix}2&0\\0&3\end{pmatrix}.
+```
+
+$AP$ menerima koordinat masukan dalam basis kolom $P$ dan memberi keluaran standar. $P^{-1}AP$ menerima koordinat masukan dalam basis baru sekaligus memberi keluaran dalam basis baru. Keduanya menyatakan aturan geometris yang sama tetapi dengan bahasa masukan/keluaran berbeda.
+
+E10. Karena $T(v)=\lambda v$ dan koordinat linear, $[T(v)]_B=\lambda[v]_B$. Berdasarkan definisi matriks relatif, ruas kiri juga $[T]_{B\leftarrow B}[v]_B$. Maka vektor koordinat $[v]_B\ne0$ memenuhi persamaan eigen matriks relatif dengan nilai sama. Vektor standar $v$ hanya dapat dipakai langsung sebagai daftar angka dalam representasi standar; pada basis lain koordinatnya wajib disesuaikan.
+
+#### 10. Gerbang penguasaan dan kredit
+
+Sebelum melanjutkan, pastikan Anda mampu membedakan fungsi linear dan fungsi yang hanya memetakan nol ke nol; memperoleh matriks dari gambar basis; menemukan kernel, citra, rank, dan nullitas; dan membuktikan hubungan bijektif dengan invers linear.
+
+Untuk perubahan basis, mulailah dari vektor dan koordinat. Anda harus dapat menjelaskan mengapa kolom matriks relatif diisi dengan koordinat keluaran terhadap basis kodomain. Anda juga harus membedakan perubahan masukan saja $AP$, perubahan keluaran $Q^{-1}A$, dan perubahan dua sisi $Q^{-1}AP$. Jika kedua ruang sama dan basis baru sama, jelaskan mengapa $P^{-1}AP$ adalah keserupaan, sedangkan $AP$ bukan formula keserupaan.
+
+**Sumber utama.** Philip Korman, *Lectures on Linear Algebra and Its Applications*, manuskrip pengguna 15 Agustus 2023 (R5a), §5.4 hlm. cetak 155–162: definisi linear, representasi standar, contoh refleksi/rotasi/proyeksi, eigenvektor, komposisi, latihan mengenali pemetaan, matriks, injektivitas, surjektivitas serta invers. Bagian ini menutup materi definisi, representasi, kernel/citra dan perubahan basis; pendalaman proyeksi, rotasi, refleksi dan komposisi disusun pada bagian berikutnya, sedangkan teori nilai eigen dibahas kemudian. §1.3 hlm. 18–26 mendukung produk matriks-vektor dan kombinasi linear. §§2.4–2.5 hlm. 62–76 mendukung basis, koordinat, kernel, ruang kolom dan rank-nullitas. §5.7 hlm. 187–189 mendukung representasi antara dua basis ruang vektor yang berbeda; pada rumus hlm. 188, vektor basis domain yang digunakan harus $w_i$ sesuai notasi definisi sumber, bukan otomatis $e_i$.
+
+Pada R5a hlm. 157, pertukaran urutan basis dituliskan dengan kolom $T(e_2),T(e_1)$ dalam koordinat standar. Itu tepat sebagai perubahan **basis masukan saja** ($AP$), tetapi untuk endomorfisme dengan basis baru sama di kedua sisi representasinya $P^{-1}AP$, yang dijelaskan dan diperiksa di sini. Pernyataan tentang eigenvektor pada hlm. 158 juga dibuat eksplisit dengan koordinat $[v]_B$ pada representasi relatif. Bukti umum, contoh, dan latihan merupakan penulisan orisinal.
+
+### Bab 6.1 B — Similaritas matriks, transformasi geometri dan koordinat homogen
+
+Satu transformasi dapat mempunyai banyak matriks representasi. Untuk memahami perbedaan tersebut, kita harus memisahkan vektor geometris, koordinat vektor terhadap suatu basis, dan aturan yang mengubah vektor itu.
+
+Bab ini menghubungkan teori koordinat dengan translasi, rotasi, refleksi dan proyeksi. Koordinat homogen kemudian diturunkan sebagai cara representasi matematis transformasi affine, bukan sebagai resep dari suatu perangkat lunak.
+
+#### 6. Similaritas: transformasi yang sama dalam basis yang berbeda
+
+##### Basis dan matriks koordinat
+
+Misalkan $\mathcal B=(b_1,\ldots,b_n)$ adalah basis berurutan dari $\mathbb R^n$. Definisikan matriks
+
+```math
+P_{\mathcal B}=[\,b_1\ \cdots\ b_n\,],
+```
+
+dengan kolom ditulis dalam koordinat standar.
+
+Untuk vektor geometris $x$, koordinat terhadap basis $\mathcal B$ ditulis $[x]_{\mathcal B}$. Definisi koordinat memberi
+
+```math
+x=P_{\mathcal B}[x]_{\mathcal B},
+\qquad [x]_{\mathcal B}=P_{\mathcal B}^{-1}x.
+```
+
+Matriks $P_{\mathcal B}$ invertibel karena kolom-kolomnya basis. Vektor $x$ tidak berubah ketika kita mengganti cara mendeskripsikannya.
+
+Misalkan $\mathcal C$ adalah basis lain. Maka
+
+```math
+[x]_{\mathcal C}
+=P_{\mathcal C}^{-1}P_{\mathcal B}[x]_{\mathcal B}.
+```
+
+Arah transformasi koordinat penting: matriks kolom $\mathcal B$ mengubah koordinat $\mathcal B$ menjadi standar, sedangkan invers matriks kolom $\mathcal C$ mengubah standar menjadi koordinat $\mathcal C$.
+
+##### Matriks transformasi antara dua ruang
+
+Ambil transformasi linear $T:\mathbb R^n\to\mathbb R^m$ dengan matriks standar $A$. Pilih basis $\mathcal B$ pada domain dan $\mathcal C$ pada kodomain. Definisikan
+
+```math
+[T]_{\mathcal C\leftarrow\mathcal B}
+=P_{\mathcal C}^{-1}AP_{\mathcal B}.
+```
+
+Hubungan ini berasal dari perhitungan
+
+```math
+[T(x)]_{\mathcal C}
+=P_{\mathcal C}^{-1}T(x)
+=P_{\mathcal C}^{-1}AP_{\mathcal B}[x]_{\mathcal B}.
+```
+
+Kolom ke-$j$ matriks baru adalah $[T(b_j)]_{\mathcal C}$, yaitu koordinat hasil transformasi vektor basis domain terhadap basis kodomain.
+
+Jika hanya basis domain diganti sedangkan kodomain tetap basis standar, matriks baru $AP_{\mathcal B}$. Ini representasi yang sah tetapi **bukan** similaritas dalam arti dua matriks persegi untuk transformasi pada basis sama bagi input dan output.
+
+##### Transformasi pada ruang yang sama
+
+Untuk $T:\mathbb R^n\to\mathbb R^n$, gunakan basis $\mathcal B$ yang sama untuk input dan output:
+
+```math
+B=P_{\mathcal B}^{-1}AP_{\mathcal B}.
+```
+
+Dua matriks persegi disebut similar (*similar*) jika terdapat matriks invertibel $P$ sehingga $B=P^{-1}AP$. Kata similarity berasal dari Latin *similis*, serupa. Dalam aljabar linear artinya bukan sekadar kemiripan bentuk atau kesamaan sebagian entri, melainkan hubungan konjugasi tersebut.
+
+Similaritas adalah relasi ekuivalensi:
+
+- refleksif: $A=I^{-1}AI$;
+- simetris: jika $B=P^{-1}AP$, maka $A=PBP^{-1}$;
+- transitif: jika $C=Q^{-1}BQ$, maka $C=(PQ)^{-1}A(PQ)$.
+
+Dua matriks similar dapat mewakili transformasi geometris yang sama dalam basis berbeda.
+
+##### Contoh basis nonstandar
+
+Ambil transformasi $T(x_1,x_2)=(2x_1,3x_2)$ dengan matriks standar $A=\operatorname{diag}(2,3)$.
+
+Pilih basis $b_1=(1,1)$, $b_2=(1,0)$. Maka
+
+```math
+P=\begin{bmatrix}1&1\\1&0\end{bmatrix},
+\qquad P^{-1}=\begin{bmatrix}0&1\\1&-1\end{bmatrix}.
+```
+
+Diperoleh
+
+```math
+B=P^{-1}AP=\begin{bmatrix}3&0\\-1&2\end{bmatrix}.
+```
+
+Periksa pertama dengan geometri. $T(b_1)=(2,3)=3b_1-b_2$, sehingga kolom pertama $B$ adalah $(3,-1)^T$. $T(b_2)=(2,0)=2b_2$, sehingga kolom kedua $(0,2)^T$.
+
+Ambil $x=(4,1)$ standar. Koordinat basis baru $[x]_{\mathcal B}=(1,3)^T$. Hasil transformasi melalui $B$:
+
+```math
+[T(x)]_{\mathcal B}=B(1,3)^T=(3,5)^T.
+```
+
+Kembalikan koordinat tersebut ke standar: $3b_1+5b_2=(8,3)$, tepat sama dengan $Ax$.
+
+##### Invarian similaritas
+
+Invarian adalah sifat yang tidak berubah ketika representasi tertentu diganti. Dalam similaritas, beberapa invarian penting adalah rank, trace, determinan, dan polinomial karakteristik.
+
+**Rank.** Jika $B=P^{-1}AP$ dengan $P$ invertibel, himpunan citra $AP$ sama dengan citra $A$ karena $P$ mencapai seluruh $\mathbb R^n$. Jadi
+
+```math
+\operatorname{im}B=P^{-1}(\operatorname{im}A).
+```
+
+Pemetaan invertibel mempertahankan independensi linear dan dimensi. Maka $\operatorname{rank}B=\operatorname{rank}A$. Lebih jauh, $\ker B=P^{-1}(\ker A)$.
+
+**Trace.** Trace atau jejak matriks persegi adalah jumlah entri diagonalnya:
+
+```math
+\operatorname{tr}A=\sum_{i=1}^n a_{ii}.
+```
+
+Untuk $U$ berukuran $m\times n$ dan $V$ berukuran $n\times m$, perkalian $UV$ dan $VU$ sama-sama persegi, meskipun ukurannya mungkin berbeda. Dengan menjumlahkan entri diagonal,
+
+```math
+\operatorname{tr}(UV)=\sum_{i=1}^m\sum_{j=1}^n u_{ij}v_{ji}
+=\sum_{j=1}^n\sum_{i=1}^m v_{ji}u_{ij}
+=\operatorname{tr}(VU).
+```
+
+Faktor-faktor skalar komutatif dan penjumlahan berhingga dapat diurutkan ulang. Akibatnya
+
+```math
+\operatorname{tr}(P^{-1}AP)
+=\operatorname{tr}(AP P^{-1})=\operatorname{tr}A.
+```
+
+Perhatikan trace hasil kali dapat diputar secara siklis, tetapi tidak boleh secara sembarangan menukar posisi faktor. Matriks sendiri juga tidak mesti komutatif.
+
+Contoh akibat langsung: persamaan $AB-BA=I_n$ tidak mempunyai solusi real untuk $n\ge1$, karena trace ruas kiri nol dan trace ruas kanan $n$.
+
+Jika $A$ invertibel, persamaan $AB-BA=A$ juga mustahil: kalikan dari kiri dengan $A^{-1}$ untuk memperoleh $B-A^{-1}BA=I_n$. Trace ruas kiri nol karena similaritas, kontradiksi.
+
+**Determinan.** Dari sifat hasil kali,
+
+```math
+\det(P^{-1}AP)=\det(P^{-1})\det A\det P
+=\det A.
+```
+
+**Polinomial karakteristik.** Menggunakan $P^{-1}P=I$,
+
+```math
+\det(B-\lambda I)
+=\det[P^{-1}(A-\lambda I)P]
+=\det(A-\lambda I).
+```
+
+Jadi similaritas mempertahankan eigenvalue beserta multiplisitas aljabarnya, di atas medan yang sesuai. Jika matriks real mempunyai eigenvalue kompleks, kesamaan polinomial tetap berlaku. Kita tidak menyimpulkan bahwa semua akar polinomial harus real.
+
+Eigenvektor berganti koordinat: jika $Au=\lambda u$, letakkan $w=P^{-1}u$. Maka $Bw=\lambda w$, dan $w\ne0$ karena $P$ invertibel. Sebaliknya, eigenvektor $w$ dari $B$ dipetakan menjadi $Pw$ untuk $A$.
+
+##### Invarian bukan karakterisasi lengkap
+
+Periksa
+
+```math
+A=\begin{bmatrix}1&0\\0&1\end{bmatrix},
+\qquad B=\begin{bmatrix}1&1\\0&1\end{bmatrix}.
+```
+
+Keduanya mempunyai rank 2, trace 2, determinan 1 dan polinomial karakteristik $(1-\lambda)^2$. Namun mereka tidak similar: setiap $P^{-1}IP=I$, tidak mungkin sama dengan $B$ yang bukan identitas.
+
+Ini contoh penting bahwa daftar invarian berguna untuk menyangkal similaritas, tetapi kesamaan beberapa invarian belum tentu membuktikan similaritas.
+
+##### Koreksi pertukaran basis pada rotasi
+
+Untuk rotasi standar
+
+```math
+R_\theta=\begin{bmatrix}c&-s\\s&c\end{bmatrix},
+\quad c=\cos\theta,\quad s=\sin\theta,
+```
+
+pertukarkan basis standar menjadi $(e_2,e_1)$. Matriks perubahan basis $P=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ dan $P^{-1}=P$.
+
+Jika hanya basis masukan ditukar, matriks $R_\theta P=\begin{bmatrix}-s&c\\c&s\end{bmatrix}$. Jika basis masukan **dan keluaran** ditukar, representasi dalam satu basis baru adalah
+
+```math
+P^{-1}R_\theta P=
+\begin{bmatrix}c&s\\-s&c\end{bmatrix}.
+```
+
+Keduanya berbeda makna. Pada hlm. 157 sumber Korman, susunan kolom hasil transformasi memberikan matriks untuk basis masukan baru dengan keluaran masih standar; jika dimaksudkan kedua sisi memakai basis baru yang sama, faktor $P^{-1}$ di depan harus disertakan.
+
+Sebagai jembatan ke diagonalization, andaikan sebuah transformasi memiliki basis yang setiap vektornya dipetakan ke kelipatan dirinya. Dalam basis itu, setiap kolom matriks hanya mempunyai satu entri yang mungkin bukan nol, yaitu kelipatan pada diagonal. Inilah hubungan antara eigenbasis dan matriks diagonal, yang akan dikembangkan pada unit eigenvalue berikutnya.
+
+#### 7. Dilatasi, refleksi, rotasi, proyeksi, dan urutan komposisi
+
+##### Definisi linearitas
+
+Transformasi adalah fungsi yang memetakan setiap input ke tepat satu output. Sebuah transformasi $T$ antara ruang vektor disebut linear jika
+
+```math
+T(u+v)=T(u)+T(v),\qquad T(cu)=cT(u)
+```
+
+untuk semua input dan semua skalar $c$. Sifat pertama disebut aditif dan sifat kedua homogen.
+
+Dengan mengambil $c=0$, setiap transformasi linear memenuhi $T(0)=0$. Kebalikannya tidak selalu benar. Contoh $T(x,y)=(x^2,y)$ memenuhi $T(0)=0$, tetapi $T(2,0)=(4,0)$ bukan $2T(1,0)=(2,0)$.
+
+Setiap matriks $A$ berukuran $m\times n$ menentukan transformasi linear $T(x)=Ax$ dari $\mathbb R^n$ ke $\mathbb R^m$.
+
+Sebaliknya setiap transformasi linear dalam ruang koordinat berdimensi berhingga mempunyai matriks unik dalam basis yang ditentukan, karena gambar vektor basis menentukan semua gambar melalui linearitas.
+
+##### Dilatasi terhadap titik asal
+
+Dilatasi (*dilation*, perluasan atau penyusutan) dengan faktor $k$ terhadap asal dinyatakan $T(x)=kx$. Matriksnya $kI$.
+
+Untuk $k\gt 0$, arah vektor bukan nol dipertahankan. Untuk $k\lt 0$, arah dibalik sekaligus panjang dikalikan $|k|$. Jika $k=0$, semua vektor dipetakan ke nol. Hasil kali skalar ini linear untuk setiap $k$ real.
+
+Di beberapa konteks geometri, istilah dilatasi disediakan hanya untuk faktor positif; faktor negatif kemudian dipahami sebagai dilatasi positif dikomposisikan dengan pencerminan terhadap asal. Struktur aljabarnya tetap sama.
+
+Panjang dikalikan $|k|$, dan untuk ruang $\mathbb R^n$, determinannya $k^n$. Jika $k\ne0$, transformasi invertibel dengan invers $(1/k)I$.
+
+Ada juga skala yang berbeda menurut sumbu, misalnya $\operatorname{diag}(2,1/2,3)$ di ruang. Panjang vektor tidak semuanya dikalikan faktor yang sama, sehingga transformasi ini bukan dilatasi seragam. Ia tetap linear.
+
+##### Refleksi melalui subruang koordinat
+
+Refleksi berarti pencerminan. Pada bidang, pencerminan terhadap sumbu horizontal:
+
+```math
+F_x=\begin{bmatrix}1&0\\0&-1\end{bmatrix},
+\qquad F_x(x,y)=(x,-y).
+```
+
+Pencerminan terhadap sumbu vertikal:
+
+```math
+F_y=\begin{bmatrix}-1&0\\0&1\end{bmatrix}.
+```
+
+Di ruang, pencerminan terhadap bidang $xz$ punya matriks $\operatorname{diag}(1,-1,1)$. Titik-titik pada bidang tetap; komponen normal berubah tanda.
+
+Pencerminan terhadap asal adalah $-I$. Pada bidang, ia juga rotasi sudut $\pi$. Namun dalam tiga dimensi $-I_3$ mempunyai determinan -1 dan bukan rotasi proper di sekitar suatu sumbu.
+
+##### Rotasi bidang melalui gambar basis
+
+Rotasi berlawanan arah jarum jam sebesar sudut $\theta$ terhadap asal memetakan
+
+```math
+e_1\mapsto(\cos\theta,\sin\theta),\qquad
+e_2\mapsto(-\sin\theta,\cos\theta).
+```
+
+Rotasi yang memetakan vektor dengan rumus tersebut linear. Matriksnya
+
+```math
+R_\theta=\begin{bmatrix}\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta\end{bmatrix}.
+```
+
+Identitas trigonometri memberikan $R_\theta^TR_\theta=I$ dan $\det R_\theta=1$. Dengan demikian ia mempertahankan panjang, dot product, sudut, dan orientasi. Inversnya $R_{-\theta}$.
+
+Rotasi sudut $90^\circ$ memberi $(x,y)\mapsto(-y,x)$. Tidak perlu mengasumsikan gambar $e_2$ selalu berada di kuadran kedua; hal itu hanya berlaku untuk rentang sudut tertentu. Rumus koordinat tetap berlaku untuk setiap $\theta$.
+
+##### Rotasi ruang sekitar sumbu
+
+Rotasi sekitar sumbu $z$ dengan konvensi tangan kanan mempunyai matriks
+
+```math
+R_z(\theta)=\begin{bmatrix}
+\cos\theta&-\sin\theta&0\\
+\sin\theta&\cos\theta&0\\
+0&0&1
+\end{bmatrix}.
+```
+
+Rotasi serupa terhadap sumbu $x$ dan $y$ menggunakan bidang koordinat yang sesuai. Untuk sumbu $x$, bidang $yz$ berputar dari $e_2$ menuju $e_3$. Untuk sumbu $y$, bidang $zx$ berputar dari $e_3$ menuju $e_1$.
+
+Secara umum, untuk sumbu dengan arah unit $n$ melalui asal, dekomposisi $x=x_\parallel+x_\perp$ memberi
+
+```math
+x_\parallel=(n\cdot x)n,\qquad x_\perp=x-(n\cdot x)n.
+```
+
+Vektor $x_\perp$ dan $n\times x_\perp$ tegak lurus dengan panjang sama. Rotasi pada bidang tegak lurus sumbu adalah kombinasi kosinus dan sinus:
+
+```math
+R(x)=x_\parallel+\cos\theta\,x_\perp+
+\sin\theta\,(n\times x_\perp).
+```
+
+Setiap suku merupakan transformasi linear; komponen paralel tetap dan komponen tegak lurus berotasi. Dengan $n\times x_\perp=n\times x$ kita juga memperoleh
+
+```math
+R(x)=\cos\theta\,x+(1-\cos\theta)(n\cdot x)n
++\sin\theta(n\times x).
+```
+
+Ini adalah bentuk Rodrigues untuk rotasi sekitar sumbu yang melewati asal. Kita hanya memerlukan hasil kali silang dan dot product yang telah dipelajari.
+
+##### Proyeksi ortogonal pada garis
+
+Untuk vektor tetap $a\ne0$, kita ingin bayangan $x$ pada garis $\operatorname{span}(a)$ dengan residu tegak lurus terhadap $a$.
+
+Misalkan $y=ta$. Syarat $(x-ta)\cdot a=0$ memberi
+
+```math
+t=\frac{x\cdot a}{a\cdot a}.
+```
+
+Maka
+
+```math
+P(x)=\frac{a\cdot x}{a\cdot a}a
+=\left(\frac{aa^T}{a^Ta}\right)x.
+```
+
+Matriks $P=aa^T/(a^Ta)$. Ia tidak memerlukan $a$ satuan; mengganti $a$ dengan kelipatan tak nol tidak mengubah $P$. Untuk $a=0$, rumus tidak terdefinisi. Proyeksi pada subruang nol tetap dapat didefinisikan sebagai peta nol.
+
+Contoh $a=(1,2)^T$, $x=(4,3)^T$. Maka $a^Tx=10$, $a^Ta=5$ dan $P(x)=(2,4)^T$. Residu $x-P(x)=(2,-1)^T$ memiliki dot product nol dengan $a$.
+
+##### Komposisi dan urutan
+
+Untuk $T_1(x)=Ax$ dan $T_2(y)=By$, komposisi
+
+```math
+(T_2\circ T_1)(x)=B(Ax)=(BA)x.
+```
+
+Faktor kanan bekerja lebih dahulu. Kedua transformasi harus mempunyai domain dan kodomain yang cocok.
+
+Misalkan $a=(2,1)$, $F_x$ refleksi horizontal dan $R$ rotasi $90^\circ$. Jika refleksi dulu kemudian rotasi, hasil
+
+```math
+RF_xa=R(2,-1)=(1,2).
+```
+
+Jika rotasi dulu kemudian refleksi, hasil
+
+```math
+F_xRa=F_x(-1,2)=(-1,-2).
+```
+
+Berbeda. Matriks transformasi geometris tidak otomatis komutatif.
+
+Secara aljabar,
+
+```math
+F_xR_\theta=\begin{bmatrix}c&-s\\-s&-c\end{bmatrix},
+\qquad
+R_\theta F_x=\begin{bmatrix}c&s\\s&-c\end{bmatrix}.
+```
+
+Keduanya refleksi dengan sumbu yang berbeda pada umumnya. Untuk $F_xR_\theta$, garis tetap membentuk sudut $-\theta/2$ dengan horizontal; untuk $R_\theta F_x$, garis tetap membentuk sudut $\theta/2$. Ini dapat dibuktikan dengan mengevaluasi vektor unit pada kedua sudut dan memperhatikan vektor tegak lurusnya berubah tanda.
+
+##### Injektif, surjektif, invers, dan informasi yang hilang
+
+Transformasi injektif (*one-to-one*) tidak memetakan dua input berbeda ke output yang sama. Transformasi surjektif (*onto*) mencapai seluruh kodomain.
+
+Untuk $T(x)=Ax$, injektif ekuivalen dengan $\ker A=\{0\}$: jika $T(u)=T(v)$, maka $A(u-v)=0$. Surjektif ekuivalen dengan $\operatorname{rank}A=m$ jika kodomain $\mathbb R^m$.
+
+Rotasi, refleksi dan dilatasi faktor bukan nol pada ruang yang sama memiliki invers. Proyeksi pada garis dalam bidang tidak injektif dan tidak surjektif terhadap seluruh bidang, meskipun surjektif bila kodomain dibatasi hanya garis tersebut. Informasi komponen normal hilang: kita tidak dapat memulihkannya dari hasil proyeksi saja.
+
+Untuk matriks $m\times n$, jika $n\gt m$ peta linear tidak dapat injektif, karena nullity minimal $n-m\gt 0$. Jika $m\gt n$, ia tidak dapat surjektif karena rank maksimal $n\lt m$.
+
+Jika peta linear persegi bijektif (injektif dan surjektif), inversnya linear: untuk $u=T(x),v=T(y)$, berlaku $T^{-1}(u+v)=x+y$ dan $T^{-1}(cu)=cx$. Representasinya adalah invers matriks.
+
+#### 8. Idempotensi, dekomposisi citra-kernel, proyeksi miring dan refleksi involutif
+
+##### Apa yang disebut proyeksi secara aljabar?
+
+Sebuah transformasi linear $P:V\to V$ disebut proyeksi jika
+
+```math
+P^2=P.
+```
+
+Sifat ini dikenal sebagai idempotensi, dari Latin *idem* (sama) dan *potens* (berdaya). Menerapkan proyeksi untuk kedua kali tidak mengubah hasil proyeksi pertama.
+
+Untuk proyeksi ortogonal pada garis di bagian 7,
+
+```math
+P^2=\frac{aa^Taa^T}{(a^Ta)^2}
+=\frac{a(a^Ta)a^T}{(a^Ta)^2}=P.
+```
+
+Matriks $P$ tersebut juga simetris: $P^T=P$.
+
+Tetapi persamaan $P^2=P$ tidak menyatakan bahwa proyeksi tersebut ortogonal. Ia hanya menyatakan struktur aljabar peta.
+
+##### Teorema dekomposisi langsung
+
+Jika $P^2=P$, maka
+
+```math
+V=\operatorname{im}P\oplus\ker P.
+```
+
+Simbol $\oplus$ adalah jumlah langsung: setiap $x\in V$ dapat ditulis unik sebagai $u+v$ dengan $u$ dalam subruang pertama dan $v$ dalam subruang kedua.
+
+**Keberadaan.** Definisikan $u=P(x)$ dan $v=x-P(x)$. Tentu $u$ anggota citra $P$. Lalu
+
+```math
+P(v)=P(x)-P^2(x)=0,
+```
+
+sehingga $v\in\ker P$. Maka $x=u+v$.
+
+**Irisan trivial.** Jika $w$ berada di citra sekaligus kernel, ada $z$ dengan $w=P(z)$. Karena $P(w)=P^2(z)=P(z)=w$, sedangkan dari kernel $P(w)=0$, diperoleh $w=0$.
+
+**Keunikan.** Jika $x=u_1+v_1=u_2+v_2$ adalah dua dekomposisi, maka $u_1-u_2=v_2-v_1$ berada di irisan. Irisan hanya nol, sehingga kedua komponen sama.
+
+Sebaliknya, jika $V=U\oplus W$, definisikan $P(u+w)=u$. Keunikan dekomposisi membuat fungsi terdefinisi dengan baik. Linearitas mengikuti karena penjumlahan dan perkalian skalar mempertahankan kedua subruang. Juga $P^2(u+w)=P(u)=u$, jadi proyeksi. Citra tepat $U$ dan kernel tepat $W$.
+
+Proyeksi merupakan pemisahan vektor menjadi bagian yang dipertahankan dan bagian yang dibuang.
+
+##### Proyeksi miring
+
+Jika $U$ dan $W$ tidak saling tegak lurus, proyeksi sepanjang $W$ menuju $U$ disebut proyeksi miring (*oblique projection*).
+
+Contoh di bidang:
+
+```math
+P=\begin{bmatrix}1&2\\0&0\end{bmatrix}.
+```
+
+Perkalian memberi $P^2=P$, sehingga proyeksi.
+
+Citra adalah sumbu horizontal karena $P(x,y)=(x+2y,0)$. Kernel memenuhi $x+2y=0$, yaitu $\operatorname{span}((-2,1))$. Kernel ini tidak tegak lurus terhadap sumbu horizontal, dan matriks tidak simetris.
+
+Untuk $x=(1,3)^T$, proyeksi $P(x)=(7,0)^T$. Residu $x-P(x)=(-6,3)^T=3(-2,1)^T$ berada pada kernel. Jarak $P(x)$ dari asal bahkan lebih besar daripada jarak $x$ dari asal; proyeksi miring tidak harus memendekkan norma.
+
+Sebaliknya proyeksi ortogonal pada sumbu horizontal memberi $(1,0)^T$.
+
+##### Proyeksi ke hiperdatar sepanjang arah yang diberikan
+
+Misalkan $n\ne0$ adalah vektor normal suatu hiperdatar $U=\{x:n^Tx=0\}$. Ambil sebuah arah $d$ dengan $n^Td\ne0$. Kita ingin memproyeksikan sepanjang garis berarah $d$ menuju $U$.
+
+Bentuk $P(x)=x-\alpha d$. Syarat $n^TP(x)=0$ memberi
+
+```math
+\alpha=\frac{n^Tx}{n^Td}.
+```
+
+Jadi
+
+```math
+P=I-\frac{dn^T}{n^Td}.
+```
+
+Citranya hiperdatar $U$, karena $n^TP(x)=0$ dan setiap $x\in U$ dipertahankan. Kernelnya garis $\operatorname{span}(d)$, karena jika $P(x)=0$ maka $x$ kelipatan $d$, dan $P(d)=0$.
+
+Jika $d$ sejajar $n$, proyeksi itu ortogonal. Jika $n^Td=0$, arah $d$ terletak dalam hiperdatar sehingga tidak dapat digunakan untuk mencapai hiperdatar dari setiap titik; penyebut nol bukan kelalaian hitung, tetapi menunjukkan konstruksi tidak valid.
+
+##### Kriteria simetri bagi proyeksi ortogonal
+
+Pada ruang Euclidean real, proyeksi $P^2=P$ adalah ortogonal tepat jika $P^T=P$.
+
+Jika simetris, untuk $u=Pz$ di citra dan $v$ di kernel,
+
+```math
+u\cdot v=(Pz)^Tv=z^TP^Tv=z^TPv=0.
+```
+
+Jadi citra tegak lurus kernel. Sebaliknya jika citra dan kernel tegak lurus, dekomposisikan $x=u+v$, $y=u'+v'$. Maka
+
+```math
+(Px)\cdot y=u\cdot u'=x\cdot(Py).
+```
+
+Ini berlaku untuk semua $x,y$, sehingga $x^T(P^T-P)y=0$ untuk semua $x,y$. Pilih vektor basis standar mendapatkan setiap entri $P^T-P$ nol.
+
+Dengan demikian hanya persamaan $P^2=P$ belum cukup; perlu ortogonalitas atau simetri.
+
+##### Refleksi sebagai involusi
+
+Involusi adalah transformasi yang jika diterapkan dua kali menghasilkan identitas: $R^2=I$. Kata ini berhubungan dengan Latin *involutio*, menggulung atau membalik.
+
+Setiap refleksi Euclidean terhadap subruang linear adalah involusi. Jika $P$ proyeksi ortogonal pada subruang tersebut,
+
+```math
+R=2P-I.
+```
+
+Karena $P^2=P$,
+
+```math
+R^2=4P^2-4P+I=I.
+```
+
+Pada citra $P$, $Ru=2u-u=u$; pada kernel, $Rv=-v$. Jika proyeksi ortogonal, kedua subruang tegak lurus sehingga refleksi mempertahankan panjang.
+
+Bila $P$ miring, $R=2P-I$ tetap involusi, tetapi tidak mesti isometri. Contoh $P$ miring sebelumnya menghasilkan
+
+```math
+R=\begin{bmatrix}1&4\\0&-1\end{bmatrix}.
+```
+
+Ia mengubah $(0,1)$ menjadi $(4,-1)$, dengan panjang berubah dari 1 menjadi $\sqrt{17}$. Jadi involusi tidak selalu refleksi Euclidean.
+
+Sebaliknya jika $R^2=I$, definisikan $P=(I+R)/2$. Maka $P^2=P$. Perhatikan
+
+```math
+V=\ker(R-I)\oplus\ker(R+I),
+```
+
+karena citra $P$ adalah himpunan vektor tetap $R$, sedangkan kernelnya himpunan yang dibalik tanda oleh $R$. Bukti langsung: $R P=(R+I)/2=P$; jika $Rx=x$, maka $Px=x$. Juga $Px=0$ tepat bila $Rx=-x$.
+
+Untuk proyeksi, persamaan eigenvalue memberi $\lambda^2=\lambda$ sehingga hanya 0 atau 1 yang mungkin. Untuk involusi, $\lambda^2=1$ sehingga hanya 1 atau -1. Dekomposisi di atas menjelaskan mengapa kedua jenis peta memiliki basis dari vektor-vektor eigennya tanpa harus menyelesaikan polinomial karakteristik secara eksplisit.
+
+##### Rank dan kebebasan
+
+Proyeksi miring dan ortogonal pada subruang yang sama mempunyai rank sama, yaitu dimensi citranya. Kernel mungkin berbeda, demikian pula relasi simetri dan perubahan panjangnya.
+
+Pada ruang berdimensi $n$, jika citra berdimensi $r$, kernel berdimensi $n-r$. Ini adalah rank-nullity; dekomposisi langsung memberi interpretasi yang konkret.
+
+#### 9. Transformasi affine dan koordinat homogen dari prinsip dasar
+
+##### Translasi bukan transformasi linear
+
+Translasi menggeser setiap titik dengan vektor perpindahan tetap $t$:
+
+```math
+F(x)=x+t.
+```
+
+Jika $t\ne0$, maka $F(0)=t$, sehingga bukan transformasi linear. Namun selisih antara dua titik tidak berubah: $F(x)-F(y)=x-y$.
+
+Transformasi affine (*affine*, Latin *affinis*, berhubungan atau berdekatan) memiliki bentuk
+
+```math
+F(x)=Ax+t.
+```
+
+Bagian $A$ disebut bagian linear dan $t$ bagian translasi. Matriks $A$ boleh singular untuk peta affine umum.
+
+Ia mempertahankan kombinasi affine, yaitu kombinasi dengan jumlah koefisien 1. Untuk $\sum_i\alpha_i=1$,
+
+```math
+F\left(\sum_i\alpha_i x_i\right)
+=A\sum_i\alpha_i x_i+t
+=\sum_i\alpha_i(Ax_i+t).
+```
+
+Ini menjelaskan pemeliharaan titik tengah, pembagian ruas dalam rasio tetap, dan kolinearitas. Jika arah garis dipetakan menjadi nol, seluruh garis dapat runtuh menjadi titik. Jika $A$ invertibel, garis sejajar berbeda tetap berupa garis sejajar berbeda.
+
+Kebalikannya: bila sebuah fungsi $F$ mempertahankan semua kombinasi affine real, definisikan $t=F(0)$ dan $L(x)=F(x)-t$. Maka $L(0)=0$. Gunakan kombinasi $\alpha x+(1-\alpha)0$ untuk membuktikan $L(\alpha x)=\alpha L(x)$. Gunakan kombinasi $x+y-0$ (koefisien 1,1,-1 yang berjumlah 1) untuk memperoleh $L(x+y)=L(x)+L(y)$. Jadi $L$ linear dan $F=Ax+t$.
+
+##### Titik, vektor posisi, dan vektor perpindahan
+
+Sebuah titik $P$ mendapat koordinat setelah kita memilih asal. Vektor posisi $p$ menunjukkan perpindahan dari asal menuju $P$. Untuk dua titik $P,Q$, perpindahan dari $P$ ke $Q$ adalah $q-p$.
+
+Jika kedua titik digeser dengan translasi yang sama, perpindahan tidak berubah. Untuk peta affine $F$,
+
+```math
+F(q)-F(p)=A(q-p).
+```
+
+Jadi perpindahan mengalami bagian linear saja.
+
+Contoh peta $F(x,y)=(2x+3,y-1)$. Titik $P=(1,2)$ menjadi $(5,1)$, titik $Q=(3,4)$ menjadi $(9,3)$. Perpindahan semula $(2,2)$ menjadi $(4,2)$, bukan $(7,1)$ yang akan muncul jika memperlakukan perpindahan sebagai titik.
+
+##### Transformasi terhadap pusat yang tidak berada di asal
+
+Rotasi terhadap pusat $c$ bukan nol mempunyai bentuk
+
+```math
+F(x)=c+R_\theta(x-c)
+=R_\theta x+(I-R_\theta)c.
+```
+
+Ini affine. Langkah pertama menggeser pusat ke asal, langkah kedua menerapkan rotasi, dan langkah ketiga mengembalikan posisi pusat.
+
+Untuk rotasi $90^\circ$ tentang $c=(2,1)$, gunakan
+
+```math
+R=\begin{bmatrix}0&-1\\1&0\end{bmatrix},
+\qquad (I-R)c=(3,-1).
+```
+
+Peta $(x,y)\mapsto(3-y,x-1)$. Titik pusat sendiri tetap: $(2,1)$ menjadi $(2,1)$.
+
+Refleksi terhadap garis affine melalui titik $c$ dengan arah $a\ne0$ dapat ditulis
+
+```math
+F(x)=c+(2P_a-I)(x-c),
+```
+
+dengan $P_a=aa^T/(a^Ta)$. Dilatasi tentang $c$ dengan faktor $k$ serupa:
+
+```math
+F(x)=c+k(x-c)=kx+(1-k)c.
+```
+
+Semua bentuk tersebut diturunkan dari translasi ke asal, transformasi linear, dan translasi kembali.
+
+##### Koordinat homogen: menambah satu komponen
+
+Istilah homogen di sini berkaitan dengan keseragaman bentuk representasi, bukan sekadar linearitas homogen $T(cx)=cT(x)$ dalam ruang semula.
+
+Kita ingin menulis transformasi affine sebagai satu perkalian matriks. Tambahkan komponen terakhir.
+
+Untuk titik $x\in\mathbb R^n$, gunakan kolom diperluas
+
+```math
+\widetilde x=\begin{bmatrix}x\\1\end{bmatrix}.
+```
+
+Definisikan matriks homogen affine
+
+```math
+H=\begin{bmatrix}
+A&t\\
+0_{1\times n}&1
+\end{bmatrix}.
+```
+
+Perkalian memberikan
+
+```math
+H\begin{bmatrix}x\\1\end{bmatrix}
+=\begin{bmatrix}Ax+t\\1\end{bmatrix}.
+```
+
+Ini membuktikan representasi, bukan sekadar menyatakan konvensi.
+
+Untuk perpindahan $v$, gunakan $\widetilde v=(v,0)^T$. Maka
+
+```math
+H\begin{bmatrix}v\\0\end{bmatrix}
+=\begin{bmatrix}Av\\0\end{bmatrix}.
+```
+
+Komponen terakhir membedakan perilaku translasi: $w=1$ untuk titik, $w=0$ untuk perpindahan atau arah. Secara khusus selisih dua titik diperluas $(q,1)^T-(p,1)^T=(q-p,0)^T$.
+
+Representasi ini bekerja dalam ruang homogen $\mathbb R^{n+1}$ yang linear, walaupun peta asli affine pada $\mathbb R^n$.
+
+##### Normalisasi komponen terakhir
+
+Untuk sembarang $w\ne0$, kolom $(u,w)^T$ dapat mewakili titik $x=u/w$. Mengalikan seluruh kolom dengan konstanta tak nol tidak mengubah titik yang diwakili. Bukti:
+
+```math
+\frac{\gamma u}{\gamma w}=\frac uw,\quad \gamma\ne0.
+```
+
+Transformasi homogen affine mempertahankan komponen terakhir:
+
+```math
+H\begin{bmatrix}u\\w\end{bmatrix}
+=\begin{bmatrix}Au+tw\\w\end{bmatrix}.
+```
+
+Jika $w\ne0$, normalisasi keluaran memberi $A(u/w)+t$. Jika $w=0$, kita tidak membagi dengan nol; kolom tersebut merepresentasikan perpindahan dalam konvensi affine kita.
+
+Vektor diperluas nol $(0,0)^T$ sah sebagai perpindahan nol, tetapi bukan koordinat homogen sebuah titik biasa. Dalam geometri projective, kelas arah nonnol dengan $w=0$ mempunyai interpretasi tambahan; teori itu tidak dikembangkan di sini.
+
+##### Contoh dua dimensi dan tiga dimensi
+
+Peta bidang $F(x,y)=(2x+3,y-1)$ direpresentasikan
+
+```math
+H=\begin{bmatrix}2&0&3\\0&1&-1\\0&0&1\end{bmatrix}.
+```
+
+Titik $(1,2,1)^T$ dipetakan ke $(5,1,1)^T$. Perpindahan $(1,2,0)^T$ dipetakan ke $(2,2,0)^T$.
+
+Di ruang tiga dimensi, translasi $(1,-2,3)$ setelah rotasi sebesar $90^\circ$ sekitar sumbu $z$ direpresentasikan
+
+```math
+H=\begin{bmatrix}
+0&-1&0&1\\
+1&0&0&-2\\
+0&0&1&3\\
+0&0&0&1
+\end{bmatrix}.
+```
+
+Titik $(2,1,-1)$ diputar menjadi $(-1,2,-1)$, lalu digeser menjadi $(0,0,2)$. Perkalian $H(2,1,-1,1)^T$ memberikan hasil diperluas $(0,0,2,1)^T$.
+
+Sebaliknya vektor perpindahan $(2,1,-1)$ menghasilkan $(-1,2,-1)$ setelah transformasi, tanpa translasi.
+
+##### Komposisi affine
+
+Misalkan $F_1(x)=A_1x+t_1$ dan $F_2(x)=A_2x+t_2$. Komposisinya
+
+```math
+F_2(F_1(x))=A_2A_1x+A_2t_1+t_2.
+```
+
+Jadi bukan hanya menjumlahkan kedua translasi. Translasi pertama ikut dipengaruhi bagian linear transformasi kedua.
+
+Perkalian matriks homogen memberi
+
+```math
+\begin{bmatrix}A_2&t_2\\0&1\end{bmatrix}
+\begin{bmatrix}A_1&t_1\\0&1\end{bmatrix}
+=\begin{bmatrix}A_2A_1&A_2t_1+t_2\\0&1\end{bmatrix}.
+```
+
+Rumus cocok persis dengan komposisi affine; faktor kanan bekerja terlebih dahulu.
+
+Sebagai contoh translasi $(1,0)$ diikuti rotasi $90^\circ$ memberi translasi efektif $(0,1)$ setelah rotasi. Jika rotasi dilakukan terlebih dahulu baru translasi, translasi efektif tetap $(1,0)$. Urutan tidak komutatif.
+
+##### Invers dan titik tetap
+
+Jika $A$ invertibel, persamaan $y=Ax+t$ dapat diselesaikan unik:
+
+```math
+F^{-1}(y)=A^{-1}(y-t).
+```
+
+Matriks homogen invers
+
+```math
+H^{-1}=\begin{bmatrix}A^{-1}&-A^{-1}t\\0&1\end{bmatrix}.
+```
+
+Jika $A$ singular, terdapat $v\ne0$ dengan $Av=0$. Maka $F(x+v)=F(x)$, sehingga peta affine pada ruang yang sama tidak injektif dan tidak memiliki invers. Determinan $H$ sama dengan $\det A$ dari aturan blok segitiga.
+
+Titik tetap $x_*$ memenuhi
+
+```math
+x_*=Ax_*+t
+\iff (I-A)x_*=t.
+```
+
+Ia unik jika $I-A$ invertibel. Bila $I-A$ singular, dapat tidak ada titik tetap atau tak berhingga titik tetap. Ini berbeda dari invertibilitas peta affine itu sendiri: translasi bukan nol invertibel tetapi tidak mempunyai titik tetap.
+
+##### Isometri affine
+
+Suatu isometri adalah transformasi yang mempertahankan jarak antar setiap pasangan titik. Peta affine $F(x)=Ax+t$ dengan $A^TA=I$ adalah isometri, sebab
+
+```math
+\|F(x)-F(y)\|^2=(x-y)^TA^TA(x-y)=\|x-y\|^2.
+```
+
+Konversenya untuk isometri dari $\mathbb R^n$ ke dirinya sendiri juga dapat ditunjukkan tanpa mengasumsikan bahwa peta tersebut sudah affine.
+
+Tetapkan $t=F(0)$ dan $G(x)=F(x)-t$. Maka $G(0)=0$, dan $G$ tetap mempertahankan jarak. Karena $\|G(x)\|=\|x\|$ dan $\|G(x)-G(y)\|=\|x-y\|$, identitas
+
+```math
+2x\cdot y=\|x\|^2+\|y\|^2-\|x-y\|^2
+```
+
+memberi $G(x)\cdot G(y)=x\cdot y$.
+
+Jadi $G(e_1),\ldots,G(e_n)$ saling ortonormal. Mereka membentuk basis $\mathbb R^n$; koordinat $G(x)$ terhadap basis itu adalah $G(x)\cdot G(e_i)=x_i$. Maka
+
+```math
+G(x)=\sum_i x_iG(e_i)=Ax
+```
+
+dengan $A$ matriks yang kolom-kolomnya $G(e_i)$. Karena kolom-kolom itu ortonormal, $A^TA=I$.
+
+Dengan demikian setiap isometri Euclidean pada ruang penuh adalah affine dengan bagian linear ortogonal. Translasi bebas tidak harus membuat asal menjadi titik tetap. Hasil ini memperkuat pembahasan isometri dari geometri dasar melalui teori basis dan matriks.
+
+##### Batas cakupan
+
+Koordinat homogen bisa diperluas untuk transformasi lain yang tidak mempertahankan komponen terakhir. Jika baris terakhir bukan $(0,\ldots,0,1)$, normalisasi keluaran mungkin menghasilkan fungsi rasional, bukan affine biasa. Teori projective dan penerapan komputasi grafika berada di luar pembahasan saat ini.
+
+
+#### Latihan bertahap
+
+##### A. Koordinat dan similaritas
+
+1. Untuk basis $\mathcal B=((2,1),(1,1))$, tentukan $P_{\mathcal B}$ dan koordinat $(5,3)$ terhadap $\mathcal B$.
+2. Jika $[x]_{\mathcal B}=(-2,4)^T$ untuk basis soal 1, tentukan koordinat standar $x$.
+3. Ambil $\mathcal C=((1,0),(1,2))$. Tentukan matriks perubahan koordinat dari $\mathcal B$ pada soal 1 menuju $\mathcal C$.
+4. Untuk $A=\operatorname{diag}(2,5)$ dan $P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$, hitung $P^{-1}AP$.
+5. Pada soal 4, tentukan matriks transformasi bila basis input diganti menjadi kolom $P$, tetapi basis output tetap standar. Bandingkan.
+6. Untuk $T:\mathbb R^2\to\mathbb R^3$, $T(x,y)=(x+y,2x-y,y)$, pilih basis input $\mathcal B=((1,1),(0,1))$ dan output standar. Hitung matriks.
+7. Buktikan relasi similaritas simetris.
+8. Buktikan relasi similaritas transitif.
+9. Hitung trace $UV$ dan $VU$ untuk
+
+```math
+U=\begin{bmatrix}1&2&0\\3&1&1\end{bmatrix},
+\qquad
+V=\begin{bmatrix}2&0\\1&4\\0&-1\end{bmatrix}.
+```
+
+10. Jika $A,B$ similar dan $\operatorname{tr}A=7,\det A=-6$, tentukan trace dan determinan $B$.
+11. Buktikan jika $B=P^{-1}AP$, maka kernel $B=P^{-1}\ker A$.
+12. Jika $Au=3u$ dan $B=P^{-1}AP$, dengan $u=(2,1)^T$, $P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$, tentukan eigenvektor $B$ yang bersesuaian.
+13. Apakah matriks $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ dan $\begin{bmatrix}2&4\\0&2\end{bmatrix}$ similar? Jelaskan meski invarian dasar sama.
+14. Buktikan persamaan $AB-BA=I$ tidak mungkin untuk matriks persegi real ukuran positif.
+
+##### B. Transformasi linear
+
+15. Apakah $T(x,y)=(2x-y,x+y)$ linear? Tentukan matriksnya.
+16. Apakah $T(x,y)=(x^2,y)$ linear? Beri kontracontoh meskipun $T(0)=0$.
+17. Apakah $T(x,y,z)=(x-z,2y+1)$ linear?
+18. Jika $T(e_1)=(1,2,3)^T$ dan $T(e_2)=(-1,0,2)^T$, hitung $T(3,-2)$ dan matriks.
+19. Tentukan matriks dilatasi seragam faktor -3 di bidang dan determinannya. Apa yang terjadi pada orientasi?
+20. Tentukan matriks refleksi terhadap bidang $yz$ di ruang.
+21. Hitung hasil rotasi $(3,2)$ sebesar $90^\circ$ berlawanan arah jarum jam.
+22. Hitung hasil rotasi $(2,1,5)$ sebesar $90^\circ$ sekitar sumbu $z$.
+23. Hitung rotasi $(2,3,4)$ sebesar $90^\circ$ sekitar sumbu $x$.
+24. Proyeksikan $x=(3,1)$ pada garis berarah $a=(2,1)$ secara ortogonal.
+25. Tentukan matriks proyeksi ortogonal pada garis $\operatorname{span}((1,-1,2))$.
+26. Untuk $F_x$ refleksi horizontal dan $R_{\pi/2}$, hitung $F_xR_{\pi/2}$ serta $R_{\pi/2}F_x$ dan jelaskan perbedaan.
+27. Buktikan komposisi dua peta linear linear, dan urutan matriksnya.
+28. Suatu transformasi memproyeksikan ruang tiga dimensi ke bidang $xy$, kemudian mencerminkan hasil terhadap asal, lalu mengalikan panjang dengan 4. Tentukan matriks.
+29. Untuk $T:\mathbb R^3\to\mathbb R^2$ dengan matriks $\begin{bmatrix}1&0&0\\0&1&0\end{bmatrix}$, apakah injektif dan surjektif? Jelaskan.
+
+##### C. Proyeksi dan involusi
+
+30. Tunjukkan $P=\begin{bmatrix}1&3\\0&0\end{bmatrix}$ idempoten. Tentukan citra dan kernel.
+31. Apakah $P$ pada soal 30 merupakan proyeksi ortogonal? Gunakan dua cara.
+32. Dekomposisikan $(2,4)^T$ menjadi citra dan kernel dari $P$ soal 30.
+33. Buktikan untuk peta idempoten, $P$ berlaku identitas pada citranya.
+34. Buktikan $\operatorname{im}P\cap\ker P=\{0\}$ untuk $P^2=P$.
+35. Untuk $P=\begin{bmatrix}0&0\\0&1\end{bmatrix}$, hitung $R=2P-I$ dan interpretasi geometri.
+36. Tentukan $P=(I+R)/2$ untuk $R=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. Periksa idempotensi dan citra.
+37. Buktikan bahwa jika $R^2=I$, maka $R$ invertibel dan $R^{-1}=R$.
+38. Proyeksikan $x=(5,4)$ ke garis $2x_1+x_2=0$ sepanjang arah $d=(1,0)$. Tentukan matriks proyeksi.
+39. Jika $n=(2,1)$ dan $d=(1,-2)$, jelaskan mengapa formula proyeksi sepanjang $d$ ke hiperdatar $n^Tx=0$ tidak berlaku.
+40. Buktikan bahwa suatu proyeksi ortogonal pada ruang real memiliki matriks simetris, menggunakan dekomposisi citra dan kernel.
+
+##### D. Affine dan homogen
+
+41. Tentukan apakah $F(x,y)=(x+y+1,2y-3)$ affine dan apakah linear. Beri matriks $A$ serta translasi $t$.
+42. Buat matriks homogen peta soal 41, lalu transformasikan titik $(2,3)$ dan perpindahan $(2,3)$.
+43. Rotasi $90^\circ$ berlawanan arah jarum jam sekitar pusat $(1,2)$: turunkan peta affine dan gambar titik $(3,2)$.
+44. Dilatasi faktor 3 terhadap pusat $(2,1)$: tentukan peta affine dan gambar titik $(1,4)$.
+45. Refleksikan $(4,1)$ terhadap garis horizontal $y=3$. Tulis bagian linear dan translasi.
+46. Untuk $F_1(x)=x+(2,1)$ serta $F_2(x)=Rx$ dengan $R$ rotasi $90^\circ$, hitung kedua komposisi $F_2\circ F_1$ dan $F_1\circ F_2$ dalam bentuk affine.
+47. Cari invers affine $F(x,y)=(2x+1,3y-2)$. Buat matriks homogen invers.
+48. Apakah $F(x,y)=(x+2y+5,0)$ invertibel? Beri dua input berbeda dengan output sama.
+49. Tentukan titik tetap $F(x,y)=(2x+1,y-2)$. Jelaskan mengapa hasil tidak mengharuskan peta tidak invertibel.
+50. Tentukan titik tetap peta $F(x,y)=(2x+1,3y-4)$.
+51. Normalisasikan kolom homogen $(6,9,3)^T$ menjadi titik affine dan transformasikan dengan $F(x,y)=(x+2,2y)$.
+52. Buktikan bahwa untuk setiap matriks homogen affine, selisih hasil dua titik adalah hasil transformasi perpindahan di antara kedua titik.
+53. Sebuah peta ruang tiga dimensi melakukan skala $(2,1,3)$ lalu translasi $(4,-1,2)$. Buat matriks homogen berukuran 4 dan transformasikan titik $(1,2,3)$.
+54. Buktikan peta affine dengan $A$ ortogonal merupakan isometri. Berikan contoh isometri affine yang bukan linear.
+
+#### Pembahasan latihan
+
+##### A. Koordinat dan similaritas
+
+1. $P_{\mathcal B}=\begin{bmatrix}2&1\\1&1\end{bmatrix}$. Selesaikan $2s+t=5,s+t=3$; $s=2,t=1$. Jadi $[x]_{\mathcal B}=(2,1)^T$.
+
+2. $x=-2(2,1)+4(1,1)=(0,2)$.
+
+3. $P_{\mathcal C}=\begin{bmatrix}1&1\\0&2\end{bmatrix}$, invers $\begin{bmatrix}1&-1/2\\0&1/2\end{bmatrix}$. Matriks arah $\mathcal B$ ke $\mathcal C$:
+
+```math
+P_{\mathcal C}^{-1}P_{\mathcal B}
+=\begin{bmatrix}3/2&1/2\\1/2&1/2\end{bmatrix}.
+```
+
+4. $P^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$. Hasil
+
+```math
+P^{-1}AP=\begin{bmatrix}2&-3\\0&5\end{bmatrix}.
+```
+
+5. Matriks basis input baru dan output standar adalah $AP=\begin{bmatrix}2&2\\0&5\end{bmatrix}$. Berbeda dengan similaritas karena output belum dikonversi ke basis kolom $P$.
+
+6. Gambar $(1,1)$ adalah $(2,1,1)$; gambar $(0,1)$ adalah $(1,-1,1)$. Matriksnya $\begin{bmatrix}2&1\\1&-1\\1&1\end{bmatrix}$.
+
+7. Jika $B=P^{-1}AP$, maka $A=PBP^{-1}=(P^{-1})^{-1}B(P^{-1})$. Karena $P^{-1}$ invertibel, arah balik berlaku.
+
+8. Jika $B=P^{-1}AP$ dan $C=Q^{-1}BQ$, maka $C=(PQ)^{-1}A(PQ)$, dengan $PQ$ invertibel.
+
+9. $UV=\begin{bmatrix}4&8\\7&3\end{bmatrix}$; $VU=\begin{bmatrix}2&4&0\\13&6&4\\-3&-1&-1\end{bmatrix}$. Kedua trace 7.
+
+10. Trace 7 dan determinan -6 karena keduanya invarian similaritas.
+
+11. Jika $x\in\ker B$, $P^{-1}APx=0$, sehingga $A(Px)=0$ dan $Px\in\ker A$. Jadi $x\in P^{-1}\ker A$. Sebaliknya jika $x=P^{-1}z$ bagi $z\in\ker A$, maka $Bx=P^{-1}Az=0$.
+
+12. $w=P^{-1}u=(1,1)^T$. Ia bukan nol dan $Bw=P^{-1}Au=3w$.
+
+13. Tidak. Matriks pertama $2I$ hanya similar terhadap dirinya: $P^{-1}(2I)P=2I$. Matriks kedua berbeda.
+
+14. Trace ruas kiri $\operatorname{tr}(AB)-\operatorname{tr}(BA)=0$, tetapi trace identitas adalah $n\gt 0$. Kontradiksi.
+
+##### B. Transformasi linear
+
+15. Ya, $T(x)=Ax$ dengan $A=\begin{bmatrix}2&-1\\1&1\end{bmatrix}$.
+
+16. $T(2,0)=(4,0)$, tetapi $2T(1,0)=(2,0)$. Gagal homogenitas.
+
+17. Tidak. $T(0,0,0)=(0,1)\ne(0,0)$.
+
+18. $T(3,-2)=3(1,2,3)-2(-1,0,2)=(5,6,5)$. Matriks $\begin{bmatrix}1&-1\\2&0\\3&2\end{bmatrix}$.
+
+19. Matriks $-3I_2$, determinannya 9. Orientasi bidang dipertahankan, karena dilatasi negatif di dua dimensi setara rotasi $180^\circ$ lalu skala positif 3.
+
+20. $\operatorname{diag}(-1,1,1)$. Komponen normal bidang $yz$ adalah komponen $x$, yang berubah tanda.
+
+21. $(x,y)\mapsto(-y,x)$, sehingga hasil $(-2,3)$.
+
+22. Komponen bidang $xy$ menjadi $(-1,2)$ dan $z$ tetap 5. Hasil $(-1,2,5)$.
+
+23. Rotasi sumbu $x$ memetakan $(x,y,z)\mapsto(x,-z,y)$. Hasil $(2,-4,3)$.
+
+24. $a^Tx=7$, $a^Ta=5$. Proyeksi $(7/5)(2,1)=(14/5,7/5)$.
+
+25. $a^Ta=6$. Matriks
+
+```math
+P=\frac16\begin{bmatrix}1&-1&2\\-1&1&-2\\2&-2&4\end{bmatrix}.
+```
+
+26. Dengan $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$, diperoleh $F_xR=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}$ dan $RF_x=\begin{bmatrix}0&1\\1&0\end{bmatrix}$. Yang pertama refleksi pada garis $y=-x$, yang kedua pada $y=x$.
+
+27. Untuk $T_2\circ T_1$, aditivitas berasal dari $T_2(T_1(u+v))=T_2(T_1(u)+T_1(v))=T_2(T_1(u))+T_2(T_1(v))$. Homogenitas diperoleh dengan argumen sama. Jika matriks masing-masing $A,B$, komposisi $B(Ax)=(BA)x$.
+
+28. Proyeksi ke bidang $xy$ adalah $\operatorname{diag}(1,1,0)$. Kalikan dengan $-I_3$ dan kemudian $4I_3$. Hasil $\operatorname{diag}(-4,-4,0)$.
+
+29. Kernel mencakup semua $(0,0,z)$, sehingga tidak injektif. Citra semua $\mathbb R^2$ karena $(u,v)=T(u,v,0)$, sehingga surjektif.
+
+##### C. Proyeksi dan involusi
+
+30. Perkalian langsung $P^2=P$. Citra $\operatorname{span}((1,0))$, kernel $\operatorname{span}((-3,1))$.
+
+31. Tidak ortogonal: matriks tidak simetris, dan kernel dengan arah $(-3,1)$ tidak tegak lurus citra horizontal karena dot product dengan $(1,0)$ adalah -3.
+
+32. $u=P(2,4)=(14,0)$. $v=(2,4)-(14,0)=(-12,4)$, yaitu $4(-3,1)$ anggota kernel.
+
+33. Ambil $u=Pz$ anggota citra. Maka $Pu=P^2z=Pz=u$.
+
+34. Jika $w$ ada di citra dan kernel, dari citra $Pw=w$, dari kernel $Pw=0$, maka $w=0$.
+
+35. $R=\operatorname{diag}(-1,1)$, pencerminan terhadap sumbu vertikal.
+
+36. $P=\frac12\begin{bmatrix}1&1\\1&1\end{bmatrix}$. Kuadratnya sama dengan dirinya. Citra garis dengan arah $(1,1)$, kernel garis dengan arah $(1,-1)$.
+
+37. Persamaan $R^2=I$ berarti $RR=I$ dan $RR=I$ juga untuk urutan balik yang sama. Maka $R$ memiliki invers yaitu dirinya sendiri.
+
+38. $n=(2,1)$, $n^Td=2$. Matriks
+
+```math
+P=I-\frac12\begin{bmatrix}2&1\\0&0\end{bmatrix}
+=\begin{bmatrix}0&-1/2\\0&1\end{bmatrix}.
+```
+
+Hasil $P(5,4)=(-2,4)$, yang memenuhi $2(-2)+4=0$.
+
+39. $n^Td=2-2=0$. Bergerak sepanjang $d$ tidak mengubah nilai $n^Tx$, sehingga titik di luar hiperdatar tidak dapat mencapai hiperdatar dengan perpindahan sepanjang arah tersebut.
+
+40. Jika $x=u+v,y=u'+v'$ dengan komponen pertama di citra dan kedua di kernel, proyeksi ortogonal berarti kedua subruang tegak lurus. Maka $(Px)\cdot y=u\cdot u'=x\cdot(Py)$. Berlaku untuk semua $x,y$, khususnya masing-masing vektor standar. Jadi setiap entri $P^T-P$ nol.
+
+##### D. Affine dan homogen
+
+41. Affine dengan $A=\begin{bmatrix}1&1\\0&2\end{bmatrix}$ dan $t=(1,-3)^T$. Bukan linear karena $F(0)=t\ne0$.
+
+42. Matriks homogen
+
+```math
+H=\begin{bmatrix}1&1&1\\0&2&-3\\0&0&1\end{bmatrix}.
+```
+
+Titik menjadi $(6,3)$; perpindahan menjadi $(5,6)$.
+
+43. Dengan $c=(1,2)$ dan $R$ rotasi $90^\circ$, $Rc=(-2,1)$ sehingga $t=c-Rc=(3,1)$. Peta $(x,y)\mapsto(3-y,x+1)$. Titik $(3,2)$ menjadi $(1,4)$.
+
+44. $F(x)=3x+(1-3)c=3x-2c$. Peta $(x,y)\mapsto(3x-4,3y-2)$. Gambar $(1,4)$ adalah $(-1,10)$.
+
+45. Refleksi terhadap $y=3$ memetakan $y$ menjadi $6-y$, sedangkan $x$ tetap. Bagian linear $\operatorname{diag}(1,-1)$ dan translasi $(0,6)$. Titik menjadi $(4,5)$.
+
+46. $F_2\circ F_1=Rx+R(2,1)=Rx+(-1,2)$. $F_1\circ F_2=Rx+(2,1)$. Bagian linear sama tetapi translasi berbeda.
+
+47. Dari keluaran $(u,v)$, input $x=(u-1)/2$, $y=(v+2)/3$. Matriks homogen invers
+
+```math
+\begin{bmatrix}1/2&0&-1/2\\0&1/3&2/3\\0&0&1\end{bmatrix}.
+```
+
+48. Tidak. Bagian linear singular, dengan kernel memuat $(-2,1)$. Input $(0,0)$ dan $(-2,1)$ keduanya dipetakan ke $(5,0)$.
+
+49. Titik tetap mengharuskan $x=2x+1$ dan $y=y-2$. Persamaan kedua mustahil. Namun bagian linear $\operatorname{diag}(2,1)$ invertibel, sehingga peta invertibel. Titik tetap berkaitan dengan $I-A$, bukan $A$ saja.
+
+50. $x=2x+1$ memberi $x=-1$. $y=3y-4$ memberi $y=2$. Titik tetap unik $(-1,2)$.
+
+51. Normalisasi $(6/3,9/3)=(2,3)$. Transformasi menghasilkan $(4,6)$. Melalui matriks homogen, $(6,9,3)$ menjadi $(12,18,3)$ yang kembali dinormalisasi menjadi $(4,6)$.
+
+52. $H$ linear pada ruang diperluas. Maka
+
+```math
+H\left(\begin{bmatrix}q\\1\end{bmatrix}
+-\begin{bmatrix}p\\1\end{bmatrix}\right)
+=H\begin{bmatrix}q-p\\0\end{bmatrix}
+=\begin{bmatrix}A(q-p)\\0\end{bmatrix}.
+```
+
+Hasil selisih dua titik yang ditransformasi memiliki komponen atas $A(q-p)$ dan komponen terakhir nol. Translasi hilang.
+
+53. Matriks homogen
+
+```math
+\begin{bmatrix}
+2&0&0&4\\0&1&0&-1\\0&0&3&2\\0&0&0&1
+\end{bmatrix}.
+```
+
+Gambar titik $(1,2,3)$ ialah $(6,1,11)$.
+
+54. $\|F(x)-F(y)\|^2=\|A(x-y)\|^2=(x-y)^TA^TA(x-y)=\|x-y\|^2$. Contoh isometri tidak linear adalah translasi $(x,y)\mapsto(x+1,y)$.
+
+#### Evaluasi mandiri
+
+Maksimum 40 poin, masing-masing 4. Target 32/40. Perhatikan basis input-output, tanda, urutan komposisi, dan pembedaan titik dari perpindahan.
+
+1. Ambil $A=\begin{bmatrix}3&0\\0&1\end{bmatrix}$ dan basis $\mathcal B=((1,1),(1,-1))$. Hitung matriks representasi dalam basis $\mathcal B$ dan periksa trace, determinan dan hasil pada basis pertama.
+2. Buktikan secara simbolik rank, trace, determinan, serta polinomial karakteristik invariant terhadap similaritas. Jelaskan apakah kesamaan keempat invarian tersebut cukup untuk membuktikan similaritas.
+3. Tentukan matriks rotasi $90^\circ$ tentang sumbu $z$ lalu refleksi pada bidang $xz$. Hitung hasil pada $(2,1,3)$, dan bandingkan jika urutan dibalik.
+4. Tentukan matriks proyeksi ortogonal pada garis berarah $a=(2,-1,2)$, lalu proyeksikan $x=(3,0,1)$ dan periksa residu tegak lurus $a$.
+5. Untuk $P=\begin{bmatrix}1&-2\\0&0\end{bmatrix}$, buktikan idempotensi, tentukan citra dan kernel, dan dekomposisikan $(3,1)$.
+6. Untuk involusi $R=\begin{bmatrix}1&2\\0&-1\end{bmatrix}$, temukan proyeksi $(I+R)/2$ dan jelaskan apakah $R$ refleksi ortogonal.
+7. Peta bidang memutar $90^\circ$ di sekitar pusat $(3,1)$, lalu mentranslasi sebesar $(-1,2)$. Buat matriks homogen, transformasikan titik $(4,2)$ dan perpindahan $(4,2)$.
+8. Untuk $F(x,y,z)=(x+y+2,2y-1,z+3)$, buat matriks homogen invers dan verifikasi dengan perkalian atau substitusi.
+9. Buktikan setiap peta affine mempertahankan kombinasi dengan jumlah koefisien 1. Jelaskan mengapa kombinasi linear sembarang dengan jumlah koefisien bukan 1 belum tentu dipertahankan.
+10. Buktikan bahwa jika $F$ merupakan isometri $\mathbb R^n\to\mathbb R^n$, maka $F(x)=Ax+t$ dengan $A^TA=I$, memakai sifat jarak dan dot product.
+
+#### Pembahasan evaluasi
+
+1. Matriks perubahan basis $P=\begin{bmatrix}1&1\\1&-1\end{bmatrix}$, invers $P/2$. Diperoleh
+
+```math
+B=P^{-1}AP=\begin{bmatrix}2&1\\1&2\end{bmatrix}.
+```
+
+Trace 4 dan determinan 3 sama dengan $A$. Gambar vektor basis pertama $A(1,1)=(3,1)=2(1,1)+1(1,-1)$, persis kolom pertama $B$.
+
+2. Untuk $B=P^{-1}AP$, citra $B=P^{-1}\operatorname{im}A$, sehingga dimensi sama. Trace invariant dari $\operatorname{tr}(UV)=\operatorname{tr}(VU)$; substitusi $U=P^{-1}$, $V=AP$ memberi $\operatorname{tr}B=\operatorname{tr}A$. Determinan invariant dari sifat hasil kali dan $\det P^{-1}\det P=1$. Polinomial karakteristik invariant karena $B-\lambda I=P^{-1}(A-\lambda I)P$. Keempat invarian saja tidak cukup; identitas ukuran dua dan $\begin{bmatrix}1&1\\0&1\end{bmatrix}$ adalah kontracontoh.
+
+3. Rotasi memberi $(x,y,z)\mapsto(-y,x,z)$. Kemudian refleksi bidang $xz$ memberi $(-y,-x,z)$, matriks
+
+```math
+\begin{bmatrix}0&-1&0\\-1&0&0\\0&0&1\end{bmatrix}.
+```
+
+Hasil $(-1,-2,3)$. Urutan sebaliknya memberi $(y,x,z)$, hasil $(1,2,3)$. Keduanya berbeda.
+
+4. $a^Ta=9$, sehingga
+
+```math
+P=\frac19\begin{bmatrix}4&-2&4\\-2&1&-2\\4&-2&4\end{bmatrix}.
+```
+
+$a\cdot x=8$, jadi $Px=(16,-8,16)/9$. Residu $x-Px=(11,8,-7)/9$. Dot product residu dengan $a$ sama dengan $(22-8-14)/9=0$.
+
+5. $P^2=P$ melalui perkalian. Citra sumbu horizontal, kernel $x-2y=0$ yaitu garis $\operatorname{span}((2,1))$. $P(3,1)=(1,0)$, residunya $(2,1)$ yang berada dalam kernel. Dekomposisi $(3,1)=(1,0)+(2,1)$.
+
+6. $R^2=I$ dan
+
+```math
+P=\frac{I+R}2=\begin{bmatrix}1&1\\0&0\end{bmatrix}.
+```
+
+Proyeksi miring, bukan simetris. $R$ bukan refleksi ortogonal karena $R(0,1)=(2,-1)$ mempunyai panjang $\sqrt5$ sedangkan input panjang 1. Namun $R$ involusi yang tetap pada citra proyeksi dan membalik tanda kernel.
+
+7. Rotasi $90^\circ$ dengan $c=(3,1)$ memiliki $Rc=(-1,3)$, sehingga translasi pusat $(I-R)c=(4,-2)$. Tambahkan translasi terakhir $(-1,2)$, hasil translasi total $(3,0)$. Maka
+
+```math
+H=\begin{bmatrix}0&-1&3\\1&0&0\\0&0&1\end{bmatrix}.
+```
+
+Gambar titik $(4,2)$ menjadi $(1,4)$, perpindahan $(4,2)$ menjadi $(-2,4)$.
+
+8. Untuk keluaran $(u,v,w)$, hitung $y=(v+1)/2$, $z=w-3$, dan $x=u-y-2=u-v/2-5/2$. Matriks homogen invers
+
+```math
+H^{-1}=\begin{bmatrix}
+1&-1/2&0&-5/2\\
+0&1/2&0&1/2\\
+0&0&1&-3\\
+0&0&0&1
+\end{bmatrix}.
+```
+
+Substitusi ke $F$ mengembalikan $(u,v,w)$, dan substitusi terbalik juga mengembalikan input.
+
+9. Jika $\sum_i\alpha_i=1$,
+
+```math
+F\left(\sum_i\alpha_ix_i\right)
+=A\sum_i\alpha_ix_i+t
+=\sum_i\alpha_i(Ax_i+t)=\sum_i\alpha_iF(x_i).
+```
+
+Jika jumlah koefisien berbeda dari 1, suku translasi pada kedua ruas berbeda sebesar $(\sum_i\alpha_i-1)t$. Contoh $F(x)=x+1$: $F(2x)=2x+1$, sedangkan $2F(x)=2x+2$.
+
+10. Tetapkan $t=F(0)$ dan $G(x)=F(x)-t$. Peta $G$ mempertahankan jarak dan asal. Identitas dot product dari kuadrat jarak memberi $G(x)\cdot G(y)=x\cdot y$. Maka gambar vektor basis standar merupakan basis ortonormal. Koordinat $G(x)$ pada basis ini adalah $G(x)\cdot G(e_i)=x_i$. Jadi $G(x)=\sum_i x_iG(e_i)=Ax$ dengan kolom-kolom $A$ berupa gambar basis. Kolom-kolom ortonormal membuat $A^TA=I$. Dengan demikian $F(x)=Ax+t$.
+
+##### Remediasi
+
+- Soal 1–2: ulangi arah perubahan koordinat dan perbedaan representasi basis dengan penggantian transformasi.
+- Soal 3–4: hitung gambar vektor basis dan tentukan urutan komposisi sebelum mengalikan matriks.
+- Soal 5–6: gunakan $P^2=P$, citra dan kernel; jangan menyimpulkan ortogonal hanya dari idempotensi.
+- Soal 7–10: perhatikan pusat transformasi, komponen homogen terakhir dan kondisi invers atau jarak.
+
+#### Kredit sumber dan batas cakupan
+
+- R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, Agustus 2023, §4.1.1 hlm. cetak 107–113 (PDF 113–119): similaritas, invariansi polinomial karakteristik/spektrum, trace siklis dan akibatnya. §4.3 hlm. 121–128 (PDF 127–134): hubungan basis, representasi diagonal dan similaritas. Pembuktian diagonalization penuh, pangkat, polinomial matriks, dan keserupaan simultan dibahas di unit eigenvalue berikut; frasa sumber hlm. 125 mengenai “set eigenvektor yang sama” harus dibaca sebagai keberadaan **basis eigenvektor bersama**, bukan keharusan seluruh himpunan eigenvektor identik.
+- R5a §5.4 hlm. cetak 155–161 berikut soal lanjutan pada hlm. 162 (PDF 161–168): linearitas, matriks dari gambar basis, rotasi bidang/ruang, proyeksi, komposisi, injektif-surjektif, invers, dan refleksi melalui komposisi. Koreksi perubahan basis rotasi hlm. 157 dijelaskan di unit 6. Rotasi vektor basis kedua tidak harus berada dalam kuadran kedua untuk sudut sembarang; rumus koordinat berlaku secara umum.
+- R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua (1988), Bab 11 §§1–8 hlm. cetak 321–355 dan Bab 12 §§1–3, 6 hlm. 356–376, 384–390: konsep transformasi, refleksi, rotasi, translasi, koordinat, isometri dan komposisi refleksi (sudah diaudit pada domain Basic Math). R8 Bab 10 §§4,6–7 hlm. 309–320 juga menjadi fondasi geometri proyeksi. Naskah sekarang tidak menyalin ulang materi dasar tersebut, tetapi menurunkan representasi linear dan affine, komposisi blok serta pemisahan titik/perpindahan secara aljabar.
+
+Dekomposisi idempoten, kondisi simetri proyeksi, proyeksi miring umum, derivasi koordinat homogen serta pembuktian isometri affine adalah penguatan orisinal berdasarkan teori linear dan geometri yang tersedia. Tidak ada asumsi penggunaan perangkat lunak atau sistem grafis khusus. Seluruh contoh, latihan, dan evaluasi dibuat baru. Cakupan LA06.06–LA06.09.
+
+### Bab LA 6.1 C — Evaluasi transformasi linear dan perubahan basis
+
+Satu transformasi dapat memiliki banyak matriks representasi, karena matriks selalu bergantung pada pilihan koordinat. Tujuan evaluasi ini adalah membedakan objek geometris, koordinat vektor, matriks operator, serta perubahan basis. Kita juga akan menguji kapan suatu translasi atau peta affine dapat dituliskan sebagai matriks homogen.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama, masing-masing empat poin, total 96. Tulis domain dan codomain saat menyebut pemetaan; tulis basis input dan output ketika menghitung representasi. Untuk komposisi, perhatikan transformasi mana yang dilakukan pertama kali.
+
+#### 2. Soal utama
+
+##### A — Pemetaan dan representasi standar
+
+1. Buktikan fungsi $T:\mathbb R^2\to\mathbb R^2$, $T(x,y)=(2x+y,x-y)$ adalah linear dan temukan matriks standarnya.
+2. Apakah $S(x,y)=(2x+y+1,x-y)$ linear? Buktikan jawaban dengan satu syarat yang gagal.
+3. Diketahui pemetaan linear $L:\mathbb R^3\to\mathbb R^2$ dengan $L(e_1)=(1,0)^T$, $L(e_2)=(2,1)^T$, $L(e_3)=(0,1)^T$. Tentukan L(x,y,z) serta matriks standar.
+4. Untuk pemetaan soal 3, cari basis kernel dan image. Apakah injektif, surjektif atau keduanya?
+5. Buktikan setiap pemetaan linear ditentukan secara unik oleh nilai-nilainya pada basis domain.
+6. Beri contoh fungsi $T:\mathbb R^2\to\mathbb R$ yang memenuhi T(0)=0 tetapi tidak linear; periksa kegagalan salah satu aksioma.
+
+##### B — Basis input dan output berbeda
+
+Gunakan transformasi T pada soal 1. Ambil basis terurut $\mathcal B=(v_1,v_2)$ dengan $v_1=(1,1)^T$, $v_2=(1,-1)^T$, dan basis standar $\mathcal E$.
+
+7. Hitung matriks P yang mengubah koordinat $\mathcal B$ menjadi koordinat standar. Hitung inversnya.
+8. Cari $[T]_{\mathcal E\leftarrow\mathcal B}$, matriks T dari koordinat input $\mathcal B$ ke output standar.
+9. Cari $[T]_{\mathcal B\leftarrow\mathcal B}$ dan verifikasi dengan satu vektor jika koordinat masuk $(2,1)^T$.
+10. Jika basis output diganti $\mathcal W=(e_2,e_1)$, cari $[T]_{\mathcal W\leftarrow\mathcal B}$. Apa beda dengan hasil soal 8?
+11. Buktikan rumus umum $[T]_{\mathcal W\leftarrow\mathcal B}=Q^{-1}AP$ jika A adalah matriks standar T, P,Q masing-masing mengubah basis input dan output ke standar.
+12. Mengapa menggunakan AP saja dapat salah ketika seseorang menyebutnya "matriks transformasi dalam basis baru" tanpa menyebut basis output?
+
+##### C — Similarity dan transformasi geometris
+
+13. Buktikan matriks yang similar mempunyai rank, trace dan determinan yang sama, asalkan matriks transisi invertibel.
+14. Tulis matriks refleksi terhadap sumbu x dan rotasi 90° berlawanan arah jarum jam pada $\mathbb R^2$. Hitung komposisi refleksi lalu rotasi, dan rotasi lalu refleksi. Apakah sama?
+15. Untuk $P=\begin{bmatrix}1&2\\0&0\end{bmatrix}$, buktikan $P^2=P$. Cari image dan kernel; apakah ini proyeksi ortogonal?
+16. Buktikan jika P adalah endomorfisme dengan P²=P, maka ruang domain adalah jumlah langsung image P dan kernel P.
+17. Jika R refleksi linear dengan R²=I, tunjukkan R invertibel dan inversnya R. Apakah setiap matriks dengan R²=I merupakan refleksi ortogonal geometris?
+18. Misalkan Q matriks orthogonal dengan QᵀQ=I. Buktikan bahwa Q menjaga hasil kali titik dan norma.
+
+##### D — Peta affine, koordinat homogen dan batas
+
+19. Jelaskan perbedaan $T(x)=Mx$ dan $F(x)=Mx+t$, dengan t≠0. Mengapa yang kedua bukan linear?
+20. Tuliskan matriks homogen 3×3 untuk peta affine 2D $F(x)=Rx+t$ dengan R rotasi 90° dan $t=(2,3)^T$. Hitung hasil pada titik $(1,2)^T$.
+21. Untuk peta yang sama, terapkan matriks homogen pada vektor displacement $(1,2)$ yang direpresentasikan dengan komponen terakhir 0; bandingkan dengan titik.
+22. Misalkan $F(x)=Ax+b$ dan $G(x)=Cx+d$ pada ruang dengan ukuran kompatibel. Derivasikan komposisi G∘F dan matriks homogen gabungannya.
+23. Buktikan peta affine $F(x)=Ax+b$ dari $\mathbb R^n$ ke dirinya sendiri invertibel iff A invertibel, dan beri rumus invers.
+24. Beri contoh dua matriks yang similar tetapi tidak sama, dan jelaskan makna keduanya sebagai representasi operator yang sama pada basis berbeda. Jangan menyatakan keduanya memiliki semua komponen vektor eigen yang sama.
+
+#### 3. Tantangan opsional
+
+**T1.** Misalkan dua pemetaan linear S,T dari V ke W mempunyai nilai sama pada setiap vektor basis B dari V. Buktikan S=T. Lalu jelaskan bagaimana hal itu memungkinkan kita mendefinisikan peta linear dari pemberian citra basis sembarang.
+
+**T2.** Untuk P²=P, buktikan operator $I-P$ juga idempotent, dengan $\operatorname{im}(I-P)=\ker P$ dan $\ker(I-P)=\operatorname{im}P$.
+
+**T3.** Misalkan suatu matriks 2×2 nyata M menjaga norma setiap vektor. Buktikan MᵀM=I tanpa menguji vektor tak hingga satu per satu. Gunakan identitas polarisasi atau vektor standar dan jumlahnya.
+
+**T4.** Derivasikan bentuk matriks homogen invers untuk peta affine invertibel 3D $F(x)=Ax+b$. Jelaskan bahwa matriks homogen di tipe ini berbeda dari transformasi perspektif umum, terutama peran komponen terakhir.
+
+#### 4. Pembahasan A
+
+**1.** Untuk dua vektor u,v dan skalar α,β, setiap komponen T(αu+βv) adalah gabungan linear koordinat. Mendistibusikan menunjukkan $T(\alpha u+\beta v)=\alpha T(u)+\beta T(v)$. Kolom standar T(e₁)=(2,1)^T dan T(e₂)=(1,−1)^T. Jadi
+
+```math
+A=\begin{bmatrix}2&1\\1&-1\end{bmatrix}.
+```
+
+**2.** S(0,0)=(1,0)≠0. Setiap pemetaan linear mengirim nol ke nol (karena T(0)=T(0+0)=2T(0)). Jadi S bukan linear; ia peta affine.
+
+**3.** Karena $(x,y,z)^T=xe_1+ye_2+ze_3$, linearitas memberi $L(x,y,z)=(x+2y,y+z)^T$. Matriks standar
+
+```math
+\begin{bmatrix}1&2&0\\0&1&1\end{bmatrix}.
+```
+
+Ukuran 2×3, memetakan real tiga dimensi ke real dua dimensi.
+
+**4.** Kernel memenuhi x+2y=0 dan y+z=0. Ambil y=t, x=−2t,z=−t; basis kernel $(-2,1,-1)^T$, dimensi 1. Kolom pertama $(1,0)^T$ dan ketiga $(0,1)^T$ menjangkau codomain, sehingga image = $\mathbb R^2$ dan surjektif. Kernel nonzero, maka tidak injektif.
+
+**5.** Setiap x memiliki representasi unik $x=\sum_i c_i v_i$ dalam basis. Linearitas memberi $T(x)=\sum_i c_iT(v_i)$. Jadi nilai pada basis menentukan nilai pada setiap vektor secara unik.
+
+**6.** $T(x,y)=x^2$ memberi T(0,0)=0, tetapi T(2,0)=4 sedangkan 2T(1,0)=2. Homogenitas skalar gagal; pemetaan tidak linear.
+
+#### 5. Pembahasan B
+
+**7.** Susun vektor basis sebagai kolom:
+
+```math
+P=\begin{bmatrix}1&1\\1&-1\end{bmatrix},
+\qquad P^{-1}=\frac12\begin{bmatrix}1&1\\1&-1\end{bmatrix}.
+```
+
+Perkalian PP⁻¹=I. Jika c adalah koordinat dalam B, vektor standar x=Pc.
+
+**8.** Setiap kolom representasi ini adalah T(v_i) dalam standar. 
+
+```math
+AP=\begin{bmatrix}2&1\\1&-1\end{bmatrix}
+\begin{bmatrix}1&1\\1&-1\end{bmatrix}
+=\begin{bmatrix}3&1\\0&2\end{bmatrix}.
+```
+
+Perhatikan bahwa kolom output belum diubah ke koordinat B.
+
+**9.** Untuk input dan output B,
+
+```math
+P^{-1}AP=\frac12
+\begin{bmatrix}1&1\\1&-1\end{bmatrix}
+\begin{bmatrix}3&1\\0&2\end{bmatrix}
+=\begin{bmatrix}3/2&3/2\\3/2&-1/2\end{bmatrix}.
+```
+
+Koordinat input $(2,1)^T$ merepresentasikan x=2v₁+v₂=(3,1)^T. T(x)=(7,2)^T. Output dalam B adalah $P^{-1}(7,2)^T=(9/2,5/2)^T$. Produk matriks B tadi dengan $(2,1)^T$ juga memberi $(9/2,5/2)^T$.
+
+**10.** Matriks basis output $Q=\begin{bmatrix}0&1\\1&0\end{bmatrix}$, invers sama dengan dirinya. Maka
+
+```math
+Q^{-1}AP=\begin{bmatrix}0&2\\3&1\end{bmatrix}.
+```
+
+Ia menukar baris representasi AP karena koordinat output W menukar urutan standar. Dengan transformasi sama, matriks dapat berubah sesuai basis yang dipilih.
+
+**11.** Untuk koordinat input c dalam B, vektor standar x=Pc. Pemetaan standar menghasilkan y=Ax=APc. Koordinat output d dalam W memenuhi y=Qd, sehingga d=Q⁻¹APc. Karena berlaku untuk setiap c, matriks representasi adalah $Q^{-1}AP$. Ukuran juga sesuai: bila input berdimensi n dan output m, P n×n, A m×n, Q⁻¹ m×m.
+
+**12.** AP mengubah input koordinat B ke output standar. Jika yang dimaksud representasi operator endomorfisme dalam basis B untuk input dan output, wajib mengubah keluaran kembali dengan P⁻¹. Menulis AP sebagai representasi basis B untuk keduanya salah kecuali kondisi khusus (misalnya P identitas). Selalu tanyakan basis output.
+
+#### 6. Pembahasan C
+
+**13.** Misalkan B=P⁻¹AP dengan P invertibel. Perkalian kiri/right invertibel menjaga rank, karena mengubah basis codomain/domain atau tidak menambah/menghapus relasi independen yang relevan. Maka rank B=rank A.
+
+Sifat trace cyclic memberi $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(PP^{-1}A)=\operatorname{tr}A$. Multiplicativity determinant memberi $\det B=(\det P)^{-1}\det A\det P=\det A$. Ketiganya invariant terhadap similarity.
+
+**14.** Refleksi terhadap sumbu x adalah $F=\begin{bmatrix}1&0\\0&-1\end{bmatrix}$; rotasi 90° CCW adalah $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Refleksi lalu rotasi berarti RF, sedangkan sebaliknya FR:
+
+```math
+RF=\begin{bmatrix}0&1\\1&0\end{bmatrix},
+\qquad
+FR=\begin{bmatrix}0&-1\\-1&0\end{bmatrix}.
+```
+
+Keduanya berbeda; komposisi transformasi tidak komutatif secara umum.
+
+**15.** 
+
+```math
+P^2=\begin{bmatrix}1&2\\0&0\end{bmatrix}
+\begin{bmatrix}1&2\\0&0\end{bmatrix}
+=\begin{bmatrix}1&2\\0&0\end{bmatrix}=P.
+```
+
+Image adalah sumbu horizontal span $(1,0)^T$. Kernel memenuhi x+2y=0, jadi span $(-2,1)^T$. Kernel tidak orthogonal terhadap image (dot dengan $(1,0)$ ialah −2), sehingga ini proyeksi oblique, bukan orthogonal.
+
+**16.** Untuk tiap vektor v,
+
+```math
+v=Pv+(v-Pv).
+```
+
+Suku pertama dalam image P. Suku kedua dalam kernel, karena $P(v-Pv)=Pv-P^2v=0$. Maka setiap v terurai. Jika w dalam image dan kernel sekaligus, w=Pu untuk suatu u, sehingga Pw=P²u=Pu=w, tetapi kernel memberi Pw=0, jadi w=0. Dengan perpotongan hanya nol, jumlah langsung dan penguraian unik.
+
+**17.** R²=I menunjukkan R R=I, sehingga R invers dua sisi dirinya sendiri. Tetapi involusi tidak otomatis refleksi ortogonal. Contoh $R=\begin{bmatrix}1&2\\0&-1\end{bmatrix}$ memiliki R²=I, namun kolom tidak orthonormal; R mengirim $(0,1)^T$ ke $(2,-1)^T$ dengan norma berbeda. Ia bisa dipahami sebagai refleksi oblique terhadap subruang tertentu, bukan isometri refleksi Euclidean.
+
+**18.** Untuk u,v,
+
+```math
+(Qu)\cdot(Qv)=u^TQ^TQv=u^Tv=u\cdot v.
+```
+
+Ambil u=v, memperoleh $\|Qu\|^2=\|u\|^2$ dan kedua norma nonnegatif, jadi norma sama.
+
+#### 7. Pembahasan D
+
+**19.** Jika T(x)=Mx, ia linear karena matriks mendistribusikan kombinasi. F(x)=Mx+t dengan t nonnol mengirim nol ke t, sehingga bukan linear. F masih mempertahankan kombinasi affine dengan jumlah koefisien satu, dan disebut peta affine.
+
+**20.** Rotasi 90° R membawa (x,y) ke (-y,x). Representasi homogen:
+
+```math
+H_F=
+\begin{bmatrix}
+0&-1&2\\
+1&0&3\\
+0&0&1
+\end{bmatrix}.
+```
+
+Titik $(1,2)$ direpresentasikan $(1,2,1)^T$. Hasil $H_F(1,2,1)^T=(0,4,1)^T$, sesuai rotasi (-2,1) lalu tambah (2,3).
+
+**21.** Displacement $(1,2,0)^T$ menghasilkan $(-2,1,0)^T$. Komponen terakhir 0 menghilangkan kolom translasi; vektor perpindahan hanya berotasi, sedangkan titik mendapat translasi tambahan. Perbedaan penting dalam koordinat homogen affine.
+
+**22.** $G(F(x))=C(Ax+b)+d=CAx+Cb+d$. Pada blok homogen (anggap representasi affine sesuai ukuran),
+
+```math
+H_GH_F=
+\begin{bmatrix}C&d\\0&1\end{bmatrix}
+\begin{bmatrix}A&b\\0&1\end{bmatrix}
+=\begin{bmatrix}CA&Cb+d\\0&1\end{bmatrix}.
+```
+
+Urutan produk G kali F karena F bekerja dahulu terhadap vektor kolom.
+
+**23.** Jika A invertibel, untuk setiap output y, persamaan Ax+b=y memberi solusi unik x=A⁻¹(y−b). Jadi $F^{-1}(y)=A^{-1}y-A^{-1}b$. Jika A tidak invertibel, ada z≠0 dengan Az=0 (square singular). Maka F(x+z)=A(x+z)+b=F(x) untuk setiap x. Jadi tidak injektif dan tidak punya invers. Ekuivalensi terbukti.
+
+**24.** Ambil $A=\mathrm{diag}(2,3)$ dan P yang menukar basis standar. Maka $P^{-1}AP=\mathrm{diag}(3,2)$ berbeda dari A, tetapi merupakan matriks operator yang sama ketika kedua basis dipertukarkan. Eigenvalue yang sama; vektor eigen dalam koordinat berubah menurut $P^{-1}v$. Vektor geometris dapat sama jika ditafsirkan dalam basis masing-masing; daftar koordinatnya tidak wajib identik.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Untuk x dalam V, tulis x=∑ cᵢvᵢ secara unik. Karena S,T linear, $S(x)=\sum_i c_iS(v_i)=\sum_i c_iT(v_i)=T(x)$. Jadi S=T. Sebaliknya, setiap daftar wᵢ dalam W dapat mendefinisikan $T(x)=\sum_i c_iw_i$. Koordinat cᵢ unik, sehingga definisi tidak ambigu; operasi kombinasi linear pada c membuktikan T linear.
+
+**T2.** $(I-P)^2=I-2P+P^2=I-P$. Untuk setiap v, $P(I-P)v=Pv-P^2v=0$, jadi im(I−P)⊆ker P. Jika v dalam ker P, (I−P)v=v, maka v di image. Jadi kesamaan. Jika v dalam ker(I−P), v=Pv, maka v dalam im P. Sebaliknya bila v=Pu, $(I-P)v=Pu-P^2u=0$. Maka kernel (I−P) tepat image P.
+
+**T3.** Norma setiap x dijaga, sehingga $\|Mx\|^2=\|x\|^2$. Secara khusus, untuk vektor standar eᵢ, kolom mᵢ=Meᵢ memiliki norma satu. Untuk i≠j, $\|M(e_i+e_j)\|^2=\|e_i+e_j\|^2=2$. Ekspansi ruas kiri $\|m_i\|^2+\|m_j\|^2+2m_i\cdot m_j=2+2m_i\cdot m_j$, sehingga dot product silang nol. Maka kolom M orthonormal, berarti MᵀM=I.
+
+**T4.** Dalam notasi blok, 
+
+```math
+H_F=\begin{bmatrix}A&b\\0&1\end{bmatrix}.
+```
+
+Dari invers affine $F^{-1}(y)=A^{-1}y-A^{-1}b$, kandidat matriks homogen
+
+```math
+H_F^{-1}=\begin{bmatrix}A^{-1}&-A^{-1}b\\0&1\end{bmatrix}.
+```
+
+Perkalian kedua arah menghasilkan identitas blok: bagian kanan atas $-b+b=0$ atau $A^{-1}b-A^{-1}b=0$, bagian kiri atas I. Pada peta affine, baris terakhir [0 0 0 1] mempertahankan komponen homogen: titik w=1 tetap 1, displacement w=0 tetap 0. Transformasi perspektif umum dapat mengubah w sesuai titik; pemulihan koordinat membutuhkan pembagian dengan w jika taknol, tidak sama dengan model affine ini. Teori projective/perspective lanjut di luar Linear Algebra dasar.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Ambang 77/96, minimal 17/24 tiap kelompok. Jika A kurang, ulangi definisi linear, domain/codomain, kernel dan image. Jika B kurang, gambar urutan konversi input ke basis standar, aksi matriks, lalu output ke basis pilihan. Jika C kurang, ulangi bukti similarity dan komposisi/struktur image-kernel. Jika D kurang, ulangi perbedaan titik dengan displacement dan syarat invers affine.
+
+Sumber aktual R5a Philip Korman, §5.4 hlm.155–161 (PDF161–167), pendukung §§1.3,2.4–2.5 hlm.18–26,62–76, §§4.1.1/4.3 hlm.107–113,121–128; §5.7 hlm.187–189 untuk notasi basis. R8 Lang–Murrow Ch11–12 telah ditutup pada Basic Math untuk transformasi, isometri dan simetri. Representasi homogeneous coordinates dibangun secara orisinal dari aksi affine dan perkalian blok; bukan klaim bahwa sumber Korman mengajarkan grafika atau sistem projective. Semua contoh dan soal baru.
+
+[Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
+
+### Bab 7.1 A — Nilai eigen, vektor eigen, dan polinomial karakteristik
+
+Pada bab-bab sebelumnya kita mempelajari cara matriks mengubah vektor. Umumnya arah vektor berubah. Namun arah tertentu mungkin tetap berada pada garis yang sama setelah transformasi. Ketika itu terjadi, perubahan sepanjang arah tersebut dapat dijelaskan dengan satu skalar.
+
+Kita akan mencari arah istimewa itu melalui sistem homogen dan determinan.
+
+**Rujukan utama:** R5a, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 15 Agustus 2023, §4.1–4.1.1 halaman cetak 103–113 (PDF 109–119). Seluruh materi dan keluarga latihan bagian ini diperiksa. Pembuktian diperluas untuk ukuran umum dan batas medan bilangan. Contoh dan latihan berikut disusun mandiri. Konsep sistem homogen, basis, determinan, dan keserupaan merujuk pada bab terdahulu.
+
+#### LA07.01 — Definisi nilai eigen dan ruang eigen
+
+##### Arah yang tidak berpindah garis
+
+Ambil matriks
+
+```math
+A=\begin{bmatrix}4&2\\2&4\end{bmatrix}.
+```
+
+Kita coba vektor $u=(1,1)^T$.
+
+```math
+Au=\begin{bmatrix}6\\6\end{bmatrix}=6u.
+```
+
+Transformasi mengalikan panjang dengan enam dan tidak mengubah arah. Untuk $v=(1,-1)^T$,
+
+```math
+Av=\begin{bmatrix}2\\-2\end{bmatrix}=2v.
+```
+
+Kedua vektor mendapat perlakuan berbeda: pengali pertama enam, pengali kedua dua. Mereka merupakan vektor eigen dari $A$.
+
+Kata **eigen** berasal dari bahasa Jerman *eigen*, sendiri, khas, atau milik sendiri. Dalam aljabar linear, ia menandai arah atau pengali khas suatu transformasi.
+
+##### Definisi matematis
+
+Untuk matriks persegi $A\in F^{n\times n}$, vektor $x\in F^n$ disebut **vektor eigen** (*eigenvector*) dengan **nilai eigen** (*eigenvalue*) $\lambda\in F$ jika
+
+```math
+Ax=\lambda x,\qquad x\ne0_n.
+```
+
+Di sini $F$ adalah medan skalar yang ditetapkan, biasanya $\mathbb R$ atau $\mathbb C$. Hubungan ini hanya cocok untuk transformasi dari suatu ruang koordinat kembali ke ruang dengan ukuran yang sama.
+
+Mengapa nol dilarang? Karena $A0=\lambda0=0$ untuk setiap bilangan $\lambda$. Jika nol diizinkan, setiap skalar akan memenuhi definisi, dan konsep nilai eigen kehilangan kemampuan membedakan perilaku matriks.
+
+Nilai eigen nol sendiri **boleh**. Jika $x\ne0$ dan $Ax=0$, maka $x$ merupakan vektor eigen dengan $\lambda=0$. Artinya suatu arah tak nol dikirim ke titik asal.
+
+##### Tafsir real
+
+Untuk $x\ne0$ dan nilai eigen real, terdapat beberapa kemungkinan.
+
+- $\lambda\gt 0$: arah tetap, panjang dikalikan $\lambda$.
+- $\lambda\lt 0$: arah berbalik, panjang dikalikan $|\lambda|$.
+- $\lambda=0$: vektor dikirim ke nol; nol keluaran tidak memiliki arah geometris.
+- $\lambda=1$: vektor tidak berubah.
+- $\lambda=-1$: vektor berbalik tanpa perubahan panjang.
+
+Gagasan "tetap pada garis yang sama" harus dipahami bersama kemungkinan keluaran nol.
+
+Untuk skalar kompleks, interpretasi arah terhadap ruang real biasa tidak sesederhana itu. Definisi aljabar tetap $Ax=\lambda x$ dengan $x\ne0$.
+
+##### Ruang eigen
+
+Untuk satu nilai eigen $\lambda$, definisikan
+
+```math
+E_\lambda(A)=\{x\in F^n:Ax=\lambda x\}.
+```
+
+Himpunan ini disebut ruang eigen (*eigenspace*). Ia memuat vektor nol, walaupun nol bukan vektor eigen.
+
+Kita dapat menulis
+
+```math
+E_\lambda(A)=N(A-\lambda I).
+```
+
+Maka ruang eigen merupakan ruang bagian, sebab ia adalah himpunan solusi homogen.
+
+Jika $x,y\in E_\lambda(A)$, setiap kombinasi linear $cx+dy$ juga berada di sana. Jika hasil kombinasi tidak nol, hasil itu merupakan vektor eigen dengan nilai yang sama. Jika hasilnya nol, hasil masih merupakan anggota ruang eigen tetapi bukan vektor eigen.
+
+Khususnya, setiap kelipatan skalar tak nol dari vektor eigen adalah vektor eigen dengan nilai sama. Oleh sebab itu kita biasanya menuliskan basis ruang eigen, bukan berusaha mendaftar semua vektor eigennya satu per satu.
+
+##### Pemeriksaan langsung
+
+Ambil
+
+```math
+B=\begin{bmatrix}2&1&0\\1&2&1\\0&1&2\end{bmatrix},\qquad
+x=(1,0,-1)^T.
+```
+
+Perkalian memberi $Bx=(2,0,-2)^T=2x$. Maka $x$ adalah vektor eigen untuk $\lambda=2$.
+
+Untuk membantah bahwa suatu vektor merupakan vektor eigen, cukup tunjukkan bahwa tidak ada satu skalar yang cocok di semua komponen. Sebagai contoh, $Be_1=(2,1,0)^T$ bukan kelipatan $e_1=(1,0,0)^T$, sehingga $e_1$ bukan vektor eigen.
+
+**Dasar pengetahuan:** kita menyatakan vektor eigen berdasarkan persamaan yang dapat diperiksa langsung. Gambar dapat membantu memahami arah, tetapi nilai eigen tidak diputuskan berdasarkan tampilan grafis saja.
+
+#### LA07.02 — Polinomial karakteristik
+
+##### Mengubah masalah menjadi determinan
+
+Definisi $Ax=\lambda x$ dapat ditulis
+
+```math
+Ax-\lambda Ix=0,\qquad (A-\lambda I)x=0.
+```
+
+Kita mencari solusi tak nol dari sistem homogen. Bab sebelumnya membuktikan bahwa matriks persegi memiliki solusi homogen tak nol jika dan hanya jika ia singular, yang ekuivalen dengan determinan nol.
+
+Maka
+
+```math
+\lambda\text{ adalah nilai eigen }A
+\quad\Longleftrightarrow\quad
+\det(A-\lambda I)=0.
+```
+
+Kedua arah penting. Jika $\lambda$ nilai eigen, ada $x$ tak nol dalam kernel dan determinan nol. Jika determinan nol, kernel mengandung vektor tak nol, yang merupakan vektor eigen.
+
+Untuk mempermudah tanda koefisien, kita definisikan polinomial karakteristik monik sebagai
+
+```math
+p_A(t)=\det(tI-A).
+```
+
+R5a menggunakan $\det(A-tI)$, yang sama dengan $(-1)^np_A(t)$. Perbedaan faktor konstan tak nol tidak mengubah akar atau multiplicity akar.
+
+Kata **karakteristik** berasal dari Yunani *charaktēr*, tanda atau ciri. Polinomial ini menyimpan ciri spektral matriks; ia tidak menyimpan semua entri maupun seluruh informasi tentang vektor eigen.
+
+##### Bukti derajat polinomial
+
+Dalam rumus permutasi determinan $tI-A$, setiap suku terdiri dari hasil kali $n$ entri yang masing-masing polinomial konstan atau linear dalam $t$.
+
+Suku dari permutasi identitas adalah $\prod_i(t-a_{ii})$, memiliki suku tertinggi $t^n$ dengan koefisien satu.
+
+Permutasi selain identitas memindahkan paling sedikit dua posisi: tidak mungkin hanya satu posisi berpindah karena permutasi harus mengambil setiap nilai sekali. Maka suku tersebut mengandung sedikitnya dua entri luar diagonal yang konstan. Derajatnya paling tinggi $n-2$.
+
+Jadi tidak ada suku lain yang dapat menghapus $t^n$. Polinomial karakteristik benar-benar berderajat $n$ dan monik, yaitu koefisien tertingginya satu.
+
+##### Medan dan banyak akar
+
+Di $\mathbb C$, teorema dasar aljabar menjamin setiap polinomial nonkonstan berderajat $n$ dapat difaktorkan menjadi $n$ faktor linear, dihitung dengan multiplicity. Teorema itu telah diperkenalkan dalam Precalculus; pembuktian lanjut bukan sasaran bagian ini.
+
+Maka jika $F=\mathbb C$, matriks ukuran $n$ memiliki $n$ nilai eigen ketika akar berulang dihitung menurut multiplicity.
+
+Jika kita bekerja di $\mathbb R$, sebuah matriks real belum tentu memiliki $n$ nilai eigen real. Misalnya,
+
+```math
+J=\begin{bmatrix}0&-2\\2&0\end{bmatrix}
+```
+
+mempunyai polinomial karakteristik $t^2+4$. Tidak ada akar real, sehingga tidak ada vektor eigen real. Di $\mathbb C$, nilai eigennya $2i$ dan $-2i$.
+
+Untuk ukuran ganjil dengan entri real, polinomial karakteristik berderajat ganjil dan berkoefisien real. Nilainya berlainan tanda saat $t$ menuju arah positif dan negatif yang cukup besar. Teorema nilai antara memberi paling sedikit satu akar real.
+
+Jumlah nilai eigen **berbeda** dapat kurang dari ukuran matriks bahkan di $\mathbb C$. Contoh $A=3I_4$ mempunyai $p_A(t)=(t-3)^4$, tetapi hanya satu nilai eigen berbeda, yaitu tiga.
+
+##### Contoh 2×2
+
+```math
+A=\begin{bmatrix}4&3\\1&2\end{bmatrix}.
+```
+
+Kurangi diagonal dari $tI$ dan biarkan entri luar diagonal dengan tanda negatif.
+
+```math
+p_A(t)=
+\begin{vmatrix}t-4&-3\\-1&t-2\end{vmatrix}
+=(t-4)(t-2)-3=t^2-6t+5.
+```
+
+Faktorkan menjadi $(t-1)(t-5)$. Maka nilai eigen adalah $1,5$.
+
+Kesalahan umum adalah mengurangkan $t$ dari **semua** entri matriks. Yang dikurangkan dari $A$ pada $A-tI$ hanya entri diagonal.
+
+#### LA07.03 — Menghitung ruang eigen dan multiplicity
+
+##### Prosedur lengkap
+
+1. Hitung polinomial karakteristik $p_A(t)$.
+2. Cari akarnya dalam medan yang ditentukan.
+3. Untuk setiap akar $\lambda$, bentuk $A-\lambda I$.
+4. Selesaikan sistem homogen dengan eliminasi.
+5. Bentuk basis kernel dari variabel bebas.
+6. Nyatakan semua vektor eigen sebagai kombinasi nonnol dari basis tersebut.
+
+Langkah terakhir penting. Menemukan satu vektor eigen belum selalu menentukan seluruh ruang eigen.
+
+##### Contoh 2×2 lanjutan
+
+Gunakan matriks sebelumnya $A=\begin{bmatrix}4&3\\1&2\end{bmatrix}$ dengan nilai eigen satu dan lima.
+
+Untuk $\lambda=1$,
+
+```math
+A-I=\begin{bmatrix}3&3\\1&1\end{bmatrix}.
+```
+
+Persamaan yang tersisa adalah $x_1+x_2=0$. Ambil $x_2=s$ sehingga $x_1=-s$. Kita mendapat
+
+```math
+E_1(A)=\operatorname{Span}\{(-1,1)^T\}.
+```
+
+Untuk $\lambda=5$,
+
+```math
+A-5I=\begin{bmatrix}-1&3\\1&-3\end{bmatrix}.
+```
+
+Persamaan $-x_1+3x_2=0$ memberi $x_1=3x_2$. Jadi
+
+```math
+E_5(A)=\operatorname{Span}\{(3,1)^T\}.
+```
+
+Periksa: $A(-1,1)^T=(-1,1)^T$, sedangkan $A(3,1)^T=(15,5)^T=5(3,1)^T$.
+
+Semua kelipatan tak nol dari arah pertama dan kedua merupakan vektor eigen yang sesuai.
+
+##### Contoh 3×3 dengan satu nilai eigen nol
+
+Ambil
+
+```math
+B=\begin{bmatrix}2&1&0\\2&3&0\\1&0&0\end{bmatrix}.
+```
+
+Ekspansi pada kolom ketiga dari $tI-B$ memberi
+
+```math
+p_B(t)=t[(t-2)(t-3)-2]=t(t-1)(t-4).
+```
+
+Nilai eigen $0,1,4$.
+
+Untuk $\lambda=0$, persamaan homogen $2x_1+x_2=0$, $2x_1+3x_2=0$, $x_1=0$ memberi $x_1=x_2=0$. Maka
+
+```math
+E_0=\operatorname{Span}\{(0,0,1)^T\}.
+```
+
+Untuk $\lambda=1$, persamaan $x_1+x_2=0$, $2x_1+2x_2=0$, $x_1-x_3=0$ memberi
+
+```math
+E_1=\operatorname{Span}\{(1,-1,1)^T\}.
+```
+
+Untuk $\lambda=4$, persamaan $-2x_1+x_2=0$, $2x_1-x_2=0$, $x_1-4x_3=0$. Pilih $x_3=1$ sehingga $x_1=4,x_2=8$.
+
+```math
+E_4=\operatorname{Span}\{(4,8,1)^T\}.
+```
+
+Pemeriksaan: $B(4,8,1)^T=(16,32,4)^T=4(4,8,1)^T$.
+
+##### Multiplicity aljabar dan geometri
+
+Istilah **multiplicity** atau kelipatan akar menunjukkan berapa kali faktor linear tertentu muncul. Jika
+
+```math
+p_A(t)=(t-\lambda)^m q(t),\qquad q(\lambda)\ne0,
+```
+
+kita menyebut $m$ **multiplicity aljabar** dari $\lambda$.
+
+**Multiplicity geometri** adalah dimensi ruang eigen:
+
+```math
+g_\lambda=\dim E_\lambda(A).
+```
+
+Meskipun istilahnya mirip, kedua angka ini tidak selalu sama.
+
+Misalkan $C=2I_2$, dengan nilai eigen dua multiplicity aljabar dua. Karena $C-2I=O$, setiap vektor berada di ruang eigen, sehingga multiplicity geometri juga dua.
+
+Sekarang ambil
+
+```math
+D=\begin{bmatrix}2&1\\0&2\end{bmatrix}.
+```
+
+Polinomialnya sama, $(t-2)^2$. Tetapi
+
+```math
+D-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}
+```
+
+memberi $x_2=0$, sehingga $E_2=\operatorname{Span}\{e_1\}$. Multiplicity geometri hanya satu.
+
+Ini adalah contoh konkret bahwa polinomial karakteristik tidak menentukan seluruh ruang eigen.
+
+##### Mengapa jumlah arah tidak melebihi multiplicity aljabar?
+
+Jika $\lambda$ adalah nilai eigen, ruang eigennya mengandung vektor tak nol, sehingga $g_\lambda\ge1$.
+
+Ambil basis $v_1,\ldots,v_g$ dari $E_\lambda(A)$, lalu perluas menjadi basis seluruh $F^n$. Prosedur perluasan ruang bagian telah dibuktikan di LA04; argumennya berlaku pula di $\mathbb C$ karena hukum aljabar yang digunakan tetap sama.
+
+Misalkan $P$ matriks yang kolom-kolomnya adalah basis diperluas. Maka $P$ invertibel. Dalam koordinat baru, $M=P^{-1}AP$.
+
+Untuk $j\le g$, kita memiliki $Av_j=\lambda v_j$. Artinya kolom ke-$j$ dari $M$ adalah $\lambda e_j$. Jadi
+
+```math
+M=\begin{bmatrix}\lambda I_g&C\\0&D\end{bmatrix}.
+```
+
+Matriks $tI-M$ berbentuk blok segitiga atas. Dalam rumus permutasi, suku tak nol harus memetakan baris blok bawah ke kolom blok bawah karena blok kiri bawah nol; saat semua kolom blok bawah dipakai, baris blok atas harus memilih kolom blok atas. Hasilnya produk determinan kedua blok diagonal.
+
+```math
+p_M(t)=(t-\lambda)^g\det(tI-D).
+```
+
+Karena $tI-M=P^{-1}(tI-A)P$, sifat produk determinan memberi $p_M(t)=p_A(t)$. Dengan demikian $(t-\lambda)^g$ membagi $p_A(t)$.
+
+Maka
+
+```math
+1\le g_\lambda\le m_\lambda.
+```
+
+Argumen ini tidak mengasumsikan bahwa $A$ mempunyai basis lengkap vektor eigen. Kita hanya memperluas basis satu ruang eigen dengan vektor lain, yang belum tentu vektor eigen.
+
+##### Matriks diagonal dengan nilai berulang
+
+Jika $D=\operatorname{diag}(d_1,\ldots,d_n)$, kondisi $(D-\lambda I)x=0$ berbentuk
+
+```math
+(d_i-\lambda)x_i=0\quad\text{untuk setiap }i.
+```
+
+Jika $d_i\ne\lambda$, harus $x_i=0$. Jika $d_i=\lambda$, komponen $x_i$ bebas.
+
+Jadi basis $E_\lambda(D)$ terdiri dari semua $e_i$ dengan $d_i=\lambda$. Untuk diagonal, multiplicity geometri selalu sama dengan jumlah kemunculan diagonal, yang sama dengan multiplicity aljabar.
+
+#### LA07.04 — Matriks segitiga, trace, dan determinan
+
+##### Nilai eigen matriks segitiga
+
+Matriks segitiga atas atau bawah memiliki determinan berupa produk entri diagonal. Mengurangi $tI$ atau membentuk $tI-A$ tidak mengubah posisi nol di luar diagonal.
+
+Jika diagonal $A$ adalah $a_{11},\ldots,a_{nn}$, maka
+
+```math
+p_A(t)=\prod_{i=1}^n(t-a_{ii}).
+```
+
+Maka daftar diagonal, dengan pengulangan, adalah daftar nilai eigen matriks segitiga.
+
+Namun vektor kolom identitas tidak otomatis jadi vektor eigen dari matriks segitiga. Contohnya $\begin{bmatrix}2&1\\0&2\end{bmatrix}e_2=(1,2)^T$ bukan kelipatan $e_2$. Matriks diagonal adalah kasus khusus yang semua $e_i$-nya merupakan vektor eigen.
+
+##### Definisi trace
+
+**Trace** atau jejak merupakan jumlah seluruh entri diagonal,
+
+```math
+\operatorname{tr}A=\sum_{i=1}^n a_{ii}.
+```
+
+Istilah Inggris *trace* menunjuk jejak atau jalur yang ditinggalkan. Di sini yang dimaksud adalah skalar yang dibentuk dari diagonal, bukan jumlah semua entri matriks.
+
+Untuk matriks segitiga, jelas bahwa trace sama dengan jumlah nilai eigen, sementara determinan sama dengan produk nilai eigen.
+
+Bagaimana membuktikan keduanya untuk matriks umum, tanpa mengasumsikan dapat didiagonalisasi?
+
+##### Pembuktian melalui koefisien
+
+Dari bukti derajat polinomial karakteristik, suku permutasi identitas memberikan $\prod_i(t-a_{ii})$. Suku permutasi bukan identitas berderajat paling tinggi $n-2$.
+
+Jadi koefisien $t^{n-1}$ hanya berasal dari memilih satu faktor $-a_{ii}$ dalam produk identitas, sedangkan semua faktor lainnya menyumbang $t$.
+
+```math
+p_A(t)=t^n-(\operatorname{tr}A)t^{n-1}+\cdots+(-1)^n\det A.
+```
+
+Suku konstan diperoleh dengan menetapkan $t=0$, yaitu $\det(-A)=(-1)^n\det A$.
+
+Untuk $n=1$, hubungan koefisien ini dibaca sebagai $t-a_{11}$.
+
+Di $\mathbb C$, faktorkan polinomial menjadi
+
+```math
+p_A(t)=\prod_{j=1}^n(t-\lambda_j),
+```
+
+dengan akar dihitung menurut multiplicity aljabar. Koefisien $t^{n-1}$ adalah $-\sum_j\lambda_j$ dan suku konstannya $(-1)^n\prod_j\lambda_j$.
+
+Bandingkan koefisien:
+
+```math
+\sum_{j=1}^n\lambda_j=\operatorname{tr}A,\qquad
+\prod_{j=1}^n\lambda_j=\det A.
+```
+
+Inilah pembuktian ukuran umum. Tidak menggunakan keberadaan basis eigen, sehingga berlaku juga pada matriks yang gagal memiliki basis vektor eigen.
+
+Untuk matriks real dengan beberapa akar nonreal, daftar lengkap harus meliputi akar kompleks. Mengambil hanya akar real akan merusak kesamaan jumlah dan produk.
+
+##### Menghitung dari trace dan determinan untuk ukuran dua
+
+Untuk $2\times2$, formula lengkap adalah
+
+```math
+p_A(t)=t^2-(\operatorname{tr}A)t+\det A.
+```
+
+Jadi trace dan determinan cukup untuk menentukan dua nilai eigen (dengan multiplicity) pada ukuran dua, tetapi tidak menentukan vektor eigen.
+
+Contoh: $A$ memiliki trace tujuh dan determinan sepuluh. Maka $p_A(t)=t^2-7t+10=(t-2)(t-5)$. Nilai eigen dua dan lima.
+
+Jika trace bernilai tiga dan salah satu nilai eigen $-1$, nilai lainnya empat dan determinannya $-4$.
+
+Dua matriks berbeda, misalnya $\begin{bmatrix}2&0\\0&5\end{bmatrix}$ dan $\begin{bmatrix}2&3\\0&5\end{bmatrix}$, mempunyai trace dan determinan sama serta nilai eigen sama, tetapi ruang eigen untuk nilai lima berbeda.
+
+Untuk ukuran tiga atau lebih, trace dan determinan umumnya tidak cukup menentukan seluruh polinomial karakteristik. Contoh $\operatorname{diag}(0,1,5)$ dan $\operatorname{diag}(0,2,4)$ keduanya memiliki trace enam dan determinan nol, tetapi daftar nilai eigennya berbeda.
+
+##### Contoh matriks tinggi
+
+Ambil
+
+```math
+A=\begin{bmatrix}3&2&-1&0\\0&0&4&2\\0&0&-2&1\\0&0&0&3\end{bmatrix}.
+```
+
+Karena segitiga atas, daftar nilai eigen $3,0,-2,3$. Trace $4$ dan determinan $0$ sesuai jumlah dan produk.
+
+Karena nilai eigen nol hadir, matriks singular. Tetapi multiplicity geometri nilai tiga tidak dapat ditentukan hanya dari pengulangannya pada diagonal. Untuk mengetahuinya kita harus menyelesaikan $(A-3I)x=0$.
+
+#### LA07.05 — Invers, pangkat, polinomial, dan transpose
+
+##### Nilai eigen nol dan invertibilitas
+
+Definisi langsung memberi:
+
+```math
+0\text{ nilai eigen }A
+\quad\Longleftrightarrow\quad
+\exists x\ne0:Ax=0
+\quad\Longleftrightarrow\quad
+A\text{ singular}.
+```
+
+Jadi $A$ invertibel jika dan hanya jika nol bukan nilai eigennya. Argumen ini tidak perlu menunggu faktorisasi polinomial di $\mathbb C$; ia berlaku pada medan yang ditetapkan.
+
+Jika $A$ memiliki nilai eigen nol, maka $\det A=0$ dan $\det(AB)=0$ untuk setiap $B$ persegi berukuran sama. Hasil kali tersebut juga singular.
+
+##### Invers memetakan nilai ke kebalikannya
+
+Jika $A$ invertibel dan $Ax=\lambda x$ dengan $x\ne0$, maka $\lambda\ne0$. Kalikan dari kiri dengan $A^{-1}$.
+
+```math
+x=\lambda A^{-1}x,\qquad A^{-1}x=\lambda^{-1}x.
+```
+
+Jadi $x$ adalah vektor eigen untuk $A^{-1}$ dengan nilai eigen $1/\lambda$.
+
+Sebaliknya, jika $A^{-1}x=\mu x$ dengan $x\ne0$, karena $A^{-1}$ invertibel, $\mu\ne0$. Kalikan dengan $A$ untuk mendapat $Ax=\mu^{-1}x$. Jadi ruang eigen yang bersesuaian benar-benar sama:
+
+```math
+E_{1/\lambda}(A^{-1})=E_\lambda(A).
+```
+
+Misalnya jika $A$ memiliki nilai eigen $2,-3,1/4$, nilai eigen invers adalah $1/2,-1/3,4$.
+
+##### Pangkat dan skalar
+
+Jika $Ax=\lambda x$, maka
+
+```math
+A^2x=A(Ax)=A(\lambda x)=\lambda Ax=\lambda^2x.
+```
+
+Dengan induksi, $A^kx=\lambda^kx$ untuk setiap bilangan bulat positif $k$. Jika $k=0$, $A^0=I$ mempunyai nilai eigen satu pada semua vektor tak nol. Untuk pangkat negatif, diperlukan invers.
+
+Untuk skalar $c$, berlaku $(cA)x=c\lambda x$. Jika $c=0$, matriks hasil nol memiliki nilai eigen nol pada seluruh vektor tak nol.
+
+Jangan membalik pernyataan pangkat secara naif. Untuk $A=\operatorname{diag}(1,-1)$, $A^2=I_2$ dan semua vektor tak nol merupakan vektor eigen $A^2$. Namun $(1,1)^T$ bukan vektor eigen $A$.
+
+##### Polinomial matriks
+
+Jika polinomial skalar
+
+```math
+q(t)=c_0+c_1t+\cdots+c_kt^k,
+```
+
+kita definisikan
+
+```math
+q(A)=c_0I+c_1A+\cdots+c_kA^k.
+```
+
+Konstanta menjadi kelipatan identitas, bukan bilangan yang ditambahkan ke semua entri matriks.
+
+Jika $Ax=\lambda x$,
+
+```math
+q(A)x=c_0x+c_1\lambda x+\cdots+c_k\lambda^kx
+=q(\lambda)x.
+```
+
+Maka setiap nilai eigen dari $A$ dipetakan menjadi nilai eigen dari $q(A)$, dengan vektor eigen asal tetap sah.
+
+Contoh $q(t)=2t^2-3t+4$. Jika $Ax=3x$, maka $q(A)x=(18-9+4)x=13x$.
+
+Untuk $F=\mathbb C$, kita juga dapat membuktikan bahwa tidak muncul nilai eigen lain. Jika $\mu$ merupakan nilai eigen $q(A)$, maka $\det(q(A)-\mu I)=0$. Jika $q$ bukan polinomial konstan, faktorkan $q(t)-\mu=c\prod_j(t-\alpha_j)$ di $\mathbb C$.
+
+Karena evaluasi polinomial pada matriks yang sama menghormati penjumlahan dan perkalian (pangkat matriks yang sama saling komutatif), maka
+
+```math
+q(A)-\mu I=c\prod_j(A-\alpha_jI).
+```
+
+Sifat produk determinan menunjukkan paling tidak satu faktor $A-\alpha_jI$ singular. Jadi $\alpha_j$ merupakan nilai eigen $A$ dan $q(\alpha_j)=\mu$. Untuk polinomial konstan, $q(A)=c_0I$ dan kesimpulan langsung berlaku karena $A$ memiliki sedikitnya satu nilai eigen kompleks untuk $n\ge1$.
+
+Ini adalah sifat pemetaan spektrum untuk polinomial sebagai **himpunan** nilai berbeda. Pembuktian di atas tidak menetapkan multiplicity pada hasil jika beberapa nilai dipetakan ke angka sama.
+
+Di medan real, pernyataan arah balik dapat gagal bila hanya nilai eigen real yang dihitung. Contoh matriks rotasi $J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ tidak memiliki nilai eigen real, tetapi $J^2=-I$ memiliki nilai eigen real $-1$. Membaca spektrum di $\mathbb C$ memulihkan pernyataan tersebut.
+
+##### Transpose mempertahankan nilai eigen
+
+Untuk setiap $t$,
+
+```math
+p_{A^T}(t)=\det(tI-A^T)
+=\det((tI-A)^T)
+=\det(tI-A)=p_A(t).
+```
+
+Maka $A$ dan $A^T$ mempunyai nilai eigen dan multiplicity aljabar sama.
+
+Vektor eigennya tidak harus sama. Contoh
+
+```math
+A=\begin{bmatrix}2&3\\0&5\end{bmatrix},\qquad
+A^T=\begin{bmatrix}2&0\\3&5\end{bmatrix}.
+```
+
+Untuk nilai eigen dua, $Ae_1=2e_1$. Tetapi $A^Te_1=(2,3)^T$ bukan kelipatan $e_1$.
+
+Ruang eigen $A^T$ untuk nilai dua berasal dari $3x_1+3x_2=0$, sehingga basisnya $(1,-1)^T$. Jadi kesamaan polinomial karakteristik tidak berarti kesamaan arah eigen.
+
+#### LA07.06 — Keserupaan, trace siklik, dan komutator
+
+##### Perubahan basis dan eigen
+
+Dua matriks disebut **serupa** (*similar*) jika terdapat matriks invertibel $P$ sehingga
+
+```math
+B=P^{-1}AP.
+```
+
+Artinya, $A$ dan $B$ merupakan representasi satu transformasi dalam koordinat yang berkaitan oleh $P$.
+
+Untuk setiap $t$,
+
+```math
+tI-B=P^{-1}(tI-A)P.
+```
+
+Dengan sifat produk determinan,
+
+```math
+p_B(t)=\det(P^{-1})p_A(t)\det P=p_A(t).
+```
+
+Jadi nilai eigen beserta multiplicity aljabar sama.
+
+Jika $Ax=\lambda x$, dengan $x\ne0$, maka
+
+```math
+B(P^{-1}x)=P^{-1}Ax=\lambda P^{-1}x.
+```
+
+Karena $P^{-1}$ invertibel, vektor baru juga tak nol. Sebaliknya, jika $By=\lambda y$, maka $A(Py)=\lambda Py$. Jadi
+
+```math
+E_\lambda(B)=P^{-1}E_\lambda(A).
+```
+
+Akibatnya dimensi ruang eigen yang bersesuaian sama: perubahan basis invertibel memberi korespondensi linear satu-satu.
+
+Matriks serupa tidak wajib memiliki vektor eigen yang identik dalam daftar koordinat. Sama seperti sebelumnya, transformasi koordinat vektor harus ikut dilakukan.
+
+##### Trace bersifat linear
+
+Untuk matriks persegi $A,B$ ukuran sama dan skalar $c,d$,
+
+```math
+\operatorname{tr}(cA+dB)
+=\sum_i(ca_{ii}+db_{ii})
+=c\operatorname{tr}A+d\operatorname{tr}B.
+```
+
+Berbeda dari determinan, trace memang linear terhadap keseluruhan matriks.
+
+##### Trace siklik
+
+Dengan definisi perkalian matriks,
+
+```math
+\operatorname{tr}(AB)
+=\sum_i\sum_j a_{ij}b_{ji}.
+```
+
+Karena semua penjumlahan berhingga dan perkalian skalar komutatif, kita dapat menukar urutan penjumlahan:
+
+```math
+\sum_j\sum_i b_{ji}a_{ij}=\operatorname{tr}(BA).
+```
+
+Jadi $\operatorname{tr}(AB)=\operatorname{tr}(BA)$.
+
+Bukti yang sama juga berlaku bila $A$ berukuran $m\times n$ dan $B$ berukuran $n\times m$. Kedua hasil kali persegi walaupun ukurannya berbeda.
+
+Trace produk lebih panjang mengizinkan pemutaran siklik, misalnya
+
+```math
+\operatorname{tr}(ABC)=\operatorname{tr}(BCA)
+=\operatorname{tr}(CAB).
+```
+
+Namun kita tidak boleh menukar faktor secara sembarang. Sifat siklik tidak menyiratkan $\operatorname{tr}(ABC)=\operatorname{tr}(ACB)$.
+
+Keserupaan mempertahankan trace karena
+
+```math
+\operatorname{tr}(P^{-1}AP)
+=\operatorname{tr}(APP^{-1})
+=\operatorname{tr}A.
+```
+
+Keserupaan juga mempertahankan determinan. Hasil ini konsisten dengan bukti melalui polinomial karakteristik.
+
+##### Komutator
+
+**Komutator**, dari Latin *commutare*, menukar, adalah selisih dua urutan perkalian:
+
+```math
+[A,B]=AB-BA.
+```
+
+Ia mengukur kegagalan dua matriks untuk komutatif dalam arti bahwa $[A,B]=O$ tepat ketika $AB=BA$.
+
+Trace setiap komutator nol, karena
+
+```math
+\operatorname{tr}(AB-BA)=\operatorname{tr}(AB)-\operatorname{tr}(BA)=0.
+```
+
+Untuk matriks real atau kompleks ukuran positif $n$, tidak mungkin $AB-BA=I_n$, sebab trace identitas adalah $n\ne0$.
+
+Lebih kuat, jika $A$ invertibel, tidak mungkin $AB-BA=A$. Kalikan persamaan itu dari kiri dengan $A^{-1}$.
+
+```math
+B-A^{-1}BA=I_n.
+```
+
+Trace ruas kiri nol karena $\operatorname{tr}(A^{-1}BA)=\operatorname{tr}B$, sementara trace ruas kanan $n$. Kontradiksi.
+
+Syarat $A$ invertibel perlu untuk argumen tersebut. Misalnya $A=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ dan $B=\operatorname{diag}(0,1)$ memberi $AB=A$ dan $BA=O$, sehingga $AB-BA=A$ walaupun $A$ singular.
+
+##### Vektor eigen bersama
+
+Jika matriks $A,B$ berukuran sama memiliki satu vektor eigen bersama $x\ne0$, mungkin dengan nilai eigen berbeda $\alpha,\beta$, maka
+
+```math
+(AB-BA)x=A(\beta x)-B(\alpha x)
+=\alpha\beta x-\alpha\beta x=0.
+```
+
+Jadi komutator singular dan determinannya nol.
+
+Kebalikan pernyataan itu tidak berlaku secara umum. Ambil $A=\operatorname{diag}(1,2,3)$ dan $B$ matriks $3\times3$ yang seluruh entrinya satu. Karena keduanya simetris, komutator $AB-BA$ antisimetri:
+
+```math
+(AB-BA)^T=BA-AB.
+```
+
+Ukuran tiga ganjil, sehingga $\det(AB-BA)=0$. Tetapi satu-satunya arah eigen $A$ adalah kelipatan $e_1,e_2,e_3$, dan $Be_i=(1,1,1)^T$ bukan kelipatan salah satunya. Jadi tidak ada vektor eigen bersama.
+
+##### Jumlah baris atau kolom yang sama
+
+Misalkan semua baris $A$ berjumlah $b$. Dengan $\mathbf1=(1,\ldots,1)^T$,
+
+```math
+A\mathbf1=b\mathbf1.
+```
+
+Maka $b$ nilai eigen dan $\mathbf1$ merupakan vektor eigen.
+
+Jika semua **kolom** berjumlah $b$, maka semua baris $A^T$ berjumlah $b$. Jadi $A^T\mathbf1=b\mathbf1$. Karena $A$ dan transpose mempunyai nilai eigen sama, $b$ juga nilai eigen $A$.
+
+Namun $\mathbf1$ belum tentu vektor eigen kanan dari $A$ pada kasus jumlah kolom.
+
+Contoh $A=\begin{bmatrix}1&3\\4&2\end{bmatrix}$. Setiap kolom berjumlah lima. Nilai lima memang merupakan nilai eigen, tetapi $A\mathbf1=(4,6)^T$, bukan $(5,5)^T$. Selesaikan $(A-5I)x=0$ untuk memperoleh arah $(3,4)^T$.
+
+Sebagai penerapan, matriks dengan jumlah kolom satu otomatis mempunyai nilai eigen satu. Positivitas, probabilitas, atau perilaku limit memerlukan syarat tambahan dan akan dibahas tersendiri; jangan menyimpulkannya hanya dari jumlah kolom.
+
+**Catatan sumber:** R5a pp104–107 memakai koefisien parameter bebas untuk menyajikan vektor eigen; parameter yang menghasilkan nol harus dikeluarkan dari daftar vektor eigen. Pernyataan $n$ nilai eigen dihitung dengan multiplicity membutuhkan medan tempat polinomial terurai, khususnya $\mathbb C$. Bukti trace dan determinan pada p108 baru dituliskan lengkap untuk $2\times2$; di atas kita memberikan bukti koefisien untuk ukuran umum. Kesamaan nilai eigen tidak mengimplikasikan kesamaan vektor eigen, baik untuk transpose maupun representasi serupa.
+
+#### Latihan bertingkat
+
+##### A — Definisi dan medan
+
+1. Untuk $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$, periksa apakah $(1,1)^T$ vektor eigen dan tentukan nilainya.
+2. Pada latihan 1, periksa $(1,-1)^T$.
+3. Pada latihan 1, periksa $(1,0)^T$.
+4. Apakah vektor nol dapat menjadi vektor eigen? Apakah nilai eigen nol diperbolehkan?
+5. Untuk $A=\operatorname{diag}(-3,0,5)$, tentukan $Ae_1,Ae_2,Ae_3$ dan nilai eigen masing-masing.
+6. Jika $Ax=2x$ dan $x\ne0$, buktikan $-4x$ juga vektor eigen nilai dua.
+7. Jika $x,y\in E_\lambda(A)$, apakah $x+y$ pasti vektor eigen?
+8. Cari polinomial karakteristik $\begin{bmatrix}0&-3\\3&0\end{bmatrix}$ dan akarnya di $\mathbb R$ serta $\mathbb C$.
+9. Mengapa matriks real ukuran tiga mempunyai paling sedikit satu nilai eigen real?
+10. Matriks $A=7I_5$ memiliki berapa nilai eigen berbeda? Berapa akar ketika multiplicity dihitung?
+
+##### B — Polinomial dan ruang eigen
+
+11. Hitung polinomial karakteristik dan ruang eigen $\begin{bmatrix}5&2\\2&2\end{bmatrix}$.
+12. Selesaikan nilai dan ruang eigen $\begin{bmatrix}0&9\\1&0\end{bmatrix}$.
+13. Selesaikan nilai dan ruang eigen $\begin{bmatrix}1&-2\\-2&4\end{bmatrix}$.
+14. Selesaikan nilai dan ruang eigen $\operatorname{diag}(4,-2,0,4)$.
+15. Cari nilai dan ruang eigen $\begin{bmatrix}1&0&0\\0&3&1\\0&1&3\end{bmatrix}$.
+16. Cari nilai dan ruang eigen $\begin{bmatrix}1&1&0\\0&2&0\\0&1&4\end{bmatrix}$ melalui ekspansi yang cocok.
+17. Cari nilai dan ruang eigen $\begin{bmatrix}2&1&0\\1&2&0\\1&1&0\end{bmatrix}$.
+18. Hitung multiplicity aljabar serta geometri nilai eigen $5$ untuk $\begin{bmatrix}5&2\\0&5\end{bmatrix}$.
+19. Hitung kedua multiplicity untuk $5I_2$.
+20. Jika polinomial karakteristik berderajat empat memiliki akar dua multiplicity tiga dan akar minus satu multiplicity satu, apa rentang kemungkinan dimensi ruang eigen nilai dua?
+21. Dapatkah nilai eigen ada tetapi ruang eigennya berdimensi nol?
+22. Untuk matriks diagonal umum, buktikan basis ruang eigen nilai $\lambda$ adalah semua $e_i$ dengan $d_i=\lambda$.
+
+##### C — Trace dan determinan
+
+23. Tentukan nilai eigen, trace dan determinan $\begin{bmatrix}2&4&1\\0&-1&0\\0&0&3\end{bmatrix}$.
+24. Lakukan hal yang sama untuk $\begin{bmatrix}4&0&0\\1&0&0\\3&5&-2\end{bmatrix}$.
+25. Untuk matriks $\begin{bmatrix}1&2&0\\2&4&0\\1&-1&-3\end{bmatrix}$, tentukan daftar nilai eigen dari polinomial karakteristik; periksa trace dan determinan.
+26. Matriks $2\times2$ memiliki trace delapan dan determinan lima belas. Tentukan nilai eigen.
+27. Matriks $2\times2$ memiliki trace minus dua dan satu nilai eigen tiga. Tentukan determinan.
+28. Buat dua matriks $2\times2$ berbeda dengan trace enam dan determinan delapan; tentukan nilai eigennya.
+29. Berikan dua matriks $3\times3$ berbeda dengan trace sembilan dan determinan nol tetapi daftar nilai eigen berbeda.
+30. Jika $A$ memiliki nilai eigen $-2,1,3$, hitung trace dan determinannya.
+31. Jika $A$ memiliki nilai eigen $1+i,1-i,4$, hitung trace dan determinannya.
+32. Matriks segitiga ukuran empat memiliki diagonal $(2,2,-1,0)$. Apakah invertibel? Beri multiplicity aljabar nilai dua.
+
+##### D — Invers, pangkat, polinomial
+
+33. Matriks $A$ mempunyai nilai eigen $-3,2,1/2$. Tentukan $\det A^2$ dan $\det A^{-1}$.
+34. Buktikan jika nol nilai eigen $A$, maka $AB$ singular untuk setiap $B$ persegi ukuran sama.
+35. Jika $A$ invertibel dan $Ax=4x$, tentukan $A^{-1}x$.
+36. Jika $Ax=-2x$, hitung $A^3x$ dan $(5A)x$.
+37. Jika $Ax=3x$, hitung $(A^2+2I)x$.
+38. Jika $Ax=-1x$, hitung $(2A^2-4A+3I)x$.
+39. Berikan contoh vektor eigen $A^2$ yang bukan vektor eigen $A$.
+40. Buktikan $p_{A^T}=p_A$.
+41. Untuk $A=\begin{bmatrix}1&2\\0&3\end{bmatrix}$, bandingkan ruang eigen nilai satu dari $A$ dan $A^T$.
+
+##### E — Trace dan keserupaan
+
+42. Buktikan $\operatorname{tr}(3A-2B)=3\operatorname{tr}A-2\operatorname{tr}B$ untuk matriks persegi ukuran sama.
+43. Buktikan $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ melalui penjumlahan entri.
+44. Apakah sifat trace siklik menjamin $AB=BA$?
+45. Buktikan tidak ada matriks real ukuran empat dengan $AB-BA=I_4$.
+46. Buktikan tidak ada pasangan matriks dengan $A$ invertibel dan $AB-BA=A$.
+47. Verifikasi contoh dengan $A=\begin{bmatrix}0&2\\0&0\end{bmatrix}$ dan $B=\operatorname{diag}(1,2)$ bahwa persamaan $AB-BA=A$ dapat berlaku bila $A$ singular.
+48. Jika $B=P^{-1}AP$, buktikan eigenvector $x$ dari $A$ dipetakan ke eigenvector $P^{-1}x$ dari $B$.
+49. Jika $A,B$ serupa, apakah trace dan determinan mereka sama?
+50. Jika $A$ dan $B$ memiliki vektor eigen bersama, buktikan $\det(AB-BA)=0$.
+51. Tentukan nilai eigen yang langsung diketahui untuk $\begin{bmatrix}4&1\\2&3\end{bmatrix}$ dengan menggunakan jumlah baris.
+52. Tentukan nilai eigen yang langsung diketahui dari jumlah kolom $\begin{bmatrix}2&4\\3&1\end{bmatrix}$, lalu cari vektor eigennya. Apakah $(1,1)^T$ merupakan vektor eigen dengan nilai tersebut?
+
+#### Evaluasi mandiri
+
+E1. Jelaskan perbedaan nilai eigen nol, vektor eigen nol, dan vektor nol sebagai anggota ruang eigen.
+
+E2. Hitung polinomial karakteristik serta ruang eigen dari $\begin{bmatrix}3&4\\1&3\end{bmatrix}$.
+
+E3. Untuk matriks $\begin{bmatrix}4&2&0\\0&4&0\\0&0&-1\end{bmatrix}$, tentukan nilai eigen beserta multiplicity aljabar dan geometri.
+
+E4. Buktikan bahwa polinomial karakteristik monik berderajat $n$.
+
+E5. Buktikan identitas jumlah dan produk nilai eigen untuk matriks umum melalui koefisien polinomial karakteristik.
+
+E6. Jika eigenvalues $A$ adalah $2,-1,3$, tentukan $\det A$, $\det(A^3)$, dan $\det(A^{-1})$.
+
+E7. Misalkan $Ax=\lambda x$. Buktikan $q(A)x=q(\lambda)x$ untuk polinomial $q$.
+
+E8. Buktikan $A$ dan $P^{-1}AP$ memiliki polinomial karakteristik yang sama, dan jelaskan perubahan vektor eigen.
+
+E9. Buktikan melalui trace bahwa $AB-BA=A$ tidak mungkin jika $A$ invertibel.
+
+E10. Matriks $A=\begin{bmatrix}1&4\\5&2\end{bmatrix}$ memiliki jumlah kolom sama. Tentukan nilai eigen yang bersesuaian dan basis ruang eigennya. Jelaskan mengapa vektor semua satu tidak harus merupakan vektor eigen kanan.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $A(1,1)^T=(4,4)^T$, nilai empat.
+2. $A(1,-1)^T=(2,-2)^T$, nilai dua.
+3. $Ae_1=(3,1)^T$ bukan kelipatan $e_1$, maka tidak.
+4. Vektor nol bukan vektor eigen, tetapi nilai eigen nol sah jika ada vektor tak nol yang dipetakan ke nol.
+5. $Ae_1=-3e_1$, $Ae_2=0$, $Ae_3=5e_3$. Nilai berturut-turut $-3,0,5$.
+6. $A(-4x)=-4Ax=-8x=2(-4x)$. Vektor baru tak nol.
+7. Tidak selalu. $x+y$ berada di ruang eigen, tetapi dapat sama dengan nol, misalnya $y=-x$.
+8. $p_A(t)=t^2+9$. Tidak ada akar real; akar kompleks $3i,-3i$.
+9. Polinomial karakteristik monik berderajat tiga, dengan koefisien real, mempunyai tanda yang berbeda di ujung jauh positif dan negatif. Teorema nilai antara memberi akar real.
+10. Satu nilai berbeda, yaitu tujuh, dengan multiplicity lima.
+
+##### B
+
+11. $p(t)=(t-5)(t-2)-4=t^2-7t+6=(t-1)(t-6)$. Untuk satu, persamaan $4x+2y=0$ memberi basis $(1,-2)^T$. Untuk enam, $-x+2y=0$ memberi basis $(2,1)^T$.
+12. $p(t)=t^2-9$, akar $\pm3$. Untuk tiga, $-3x+9y=0$ memberi $(3,1)^T$; untuk minus tiga, $3x+9y=0$ memberi $(-3,1)^T$.
+13. $p(t)=t^2-5t=t(t-5)$. Untuk nol, $x-2y=0$ memberi $(2,1)^T$; untuk lima, $-4x-2y=0$ memberi $(1,-2)^T$.
+14. Nilai $4,-2,0$. Ruang eigen empat adalah span $\{e_1,e_4\}$, ruang eigen minus dua span $\{e_2\}$, ruang eigen nol span $\{e_3\}$.
+15. Ekspansi kolom pertama memberi $(t-1)[(t-3)^2-1]=(t-1)(t-2)(t-4)$. Basis berturut-turut $e_1$, $(0,1,-1)^T$, dan $(0,1,1)^T$.
+16. Ekspansi kolom pertama memberi $(t-1)(t-2)(t-4)$. Untuk satu, persamaan $x_2=0,\ x_2+3x_3=0$ memberi $e_1$. Untuk dua, $-x_1+x_2=0,\ x_2+2x_3=0$ memberi basis $(-2,-2,1)^T$. Untuk empat, $-3x_1+x_2=0$ dan $-2x_2=0$ memberi $e_3$.
+17. Ekspansi kolom terakhir memberi $t[(t-2)^2-1]=t(t-1)(t-3)$. Untuk nol, dua persamaan awal memaksa $x=y=0$, basis $e_3$. Untuk satu, $x+y=0$ dan $x+y-z=0$ memberi $(1,-1,0)^T$. Untuk tiga, $-x+y=0$ dan $x+y-3z=0$ memberi $(3,3,2)^T$.
+18. Polinomial $(t-5)^2$; kernel menyaratkan $x_2=0$. Multiplicity aljabar dua, geometri satu.
+19. Polinomial $(t-5)^2$, kernel $O$ adalah $\mathbb R^2$. Keduanya dua.
+20. Paling sedikit satu dan paling besar tiga.
+21. Tidak. Definisi nilai eigen mengharuskan ruang eigen memiliki vektor tak nol, sehingga dimensinya setidaknya satu.
+22. Persamaan komponen $(d_i-\lambda)x_i=0$ memaksa semua komponen yang tidak sesuai diagonal menjadi nol. Komponen pada indeks $d_i=\lambda$ bebas; standard unit vectors di indeks itu merupakan basis.
+
+##### C
+
+23. Nilai $2,-1,3$, trace $4$, determinan $-6$.
+24. Nilai $4,0,-2$, trace $2$, determinan $0$.
+25. Ekspansi kolom ketiga memberi $(t+3)[(t-1)(t-4)-4]=(t+3)t(t-5)$. Nilai $-3,0,5$, trace $2$ dan determinan $0$.
+26. $t^2-8t+15=(t-3)(t-5)$, nilai tiga dan lima.
+27. Nilai lainnya $-2-3=-5$, determinan $3(-5)=-15$.
+28. $\operatorname{diag}(2,4)$ dan $\begin{bmatrix}2&1\\0&4\end{bmatrix}$; keduanya nilai dua dan empat.
+29. $\operatorname{diag}(0,1,8)$ dan $\operatorname{diag}(0,2,7)$.
+30. Trace $-2+1+3=2$, determinan $-6$.
+31. Trace $1+i+1-i+4=6$, determinan $(1+i)(1-i)4=8$.
+32. Singular karena nilai nol. Multiplicity aljabar dua untuk nilai dua.
+
+##### D
+
+33. $\det A=(-3)(2)(1/2)=-3$. Maka $\det A^2=9$ dan $\det A^{-1}=-1/3$.
+34. Nilai nol berarti $\det A=0$. Produk determinan memberi $\det(AB)=0$, jadi singular.
+35. $A^{-1}x=(1/4)x$.
+36. $A^3x=(-2)^3x=-8x$, $(5A)x=-10x$.
+37. $(9+2)x=11x$.
+38. $(2\cdot1-4(-1)+3)x=9x$.
+39. Ambil $A=\operatorname{diag}(1,-1)$ dan $x=(1,1)^T$. $A^2x=x$, tetapi $Ax=(1,-1)^T$ bukan kelipatan $x$.
+40. $\det(tI-A^T)=\det((tI-A)^T)=\det(tI-A)$.
+41. Untuk $A$, $A-I=\begin{bmatrix}0&2\\0&2\end{bmatrix}$, sehingga $E_1(A)=\operatorname{Span}\{(1,0)^T\}$. Untuk transpose, persamaan $2x+2y=0$ memberi $\operatorname{Span}\{(1,-1)^T\}$.
+
+##### E
+
+42. Jumlah diagonal $3A-2B$ adalah $\sum_i(3a_{ii}-2b_{ii})$, yang terurai menjadi $3\operatorname{tr}A-2\operatorname{tr}B$.
+43. $\operatorname{tr}(AB)=\sum_{i,j}a_{ij}b_{ji}=\sum_{j,i}b_{ji}a_{ij}=\operatorname{tr}(BA)$.
+44. Tidak; kesamaan trace hanya menyatakan satu bilangan. Contoh $A=\operatorname{diag}(1,2)$, $B=\begin{bmatrix}0&1\\0&0\end{bmatrix}$. $AB=B$, $BA=2B$ tetapi trace keduanya nol.
+45. Trace komutator nol, tetapi trace $I_4$ adalah empat. Kontradiksi.
+46. Kalikan kiri dengan $A^{-1}$, diperoleh $B-A^{-1}BA=I$. Trace ruas kiri nol karena sifat siklik, ruas kanan $n\gt 0$.
+47. $AB=\begin{bmatrix}0&4\\0&0\end{bmatrix}$, $BA=\begin{bmatrix}0&2\\0&0\end{bmatrix}$. Selisih sama dengan $A$, yang singular.
+48. $B(P^{-1}x)=P^{-1}AP(P^{-1}x)=P^{-1}Ax=\lambda P^{-1}x$. Karena $P^{-1}$ invertibel dan $x$ tak nol, hasil tak nol.
+49. Ya. $\det(P^{-1}AP)=\det A$. Trace siklik memberi $\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(APP^{-1})=\operatorname{tr}A$.
+50. Jika $Ax=\alpha x$, $Bx=\beta x$, maka $(AB-BA)x=\alpha\beta x-\beta\alpha x=0$. Karena $x\ne0$, komutator singular.
+51. Jumlah baris lima, jadi $A\mathbf1=5\mathbf1$.
+52. Jumlah kolom lima, jadi nilai lima. $(A-5I)x=0$ memberi $-3x_1+4x_2=0$, basis $(4,3)^T$. Vektor semua satu dipetakan menjadi $(6,4)^T$, bukan $(5,5)^T$.
+
+#### Pembahasan evaluasi
+
+E1. Nilai eigen nol berarti sebuah arah tak nol dipetakan ke nol. Vektor nol tidak boleh disebut vektor eigen karena memenuhi persamaan untuk setiap skalar. Tetapi ruang eigen selalu memuat vektor nol karena ia merupakan kernel suatu matriks.
+
+E2. $p(t)=(t-3)^2-4=(t-1)(t-5)$. Untuk satu, persamaan $2x+4y=0$ memberi basis $(-2,1)^T$. Untuk lima, $-2x+4y=0$ memberi basis $(2,1)^T$.
+
+E3. Triangular, $p(t)=(t-4)^2(t+1)$. Nilai empat multiplicity aljabar dua. Sistem $(A-4I)x=0$ memberi $2x_2=0,-5x_3=0$; basis $e_1$, multiplicity geometri satu. Nilai minus satu multiplicity aljabar satu; sistem memberi $5x_2=0$ lalu $5x_1+2x_2=0$, basis $e_3$, multiplicity geometri satu.
+
+E4. Rumus permutasi untuk $tI-A$ memiliki suku identitas $\prod_i(t-a_{ii})$ berderajat $n$ dan koefisien tertinggi satu. Suku nonidentitas menggunakan paling sedikit dua entri luar diagonal, jadi berderajat paling tinggi $n-2$. Tidak dapat menghapus suku $t^n$; polinomial monik derajat $n$.
+
+E5. Dari suku identitas, koefisien $t^{n-1}$ adalah $-\operatorname{tr}A$ dan suku konstan adalah $\det(-A)=(-1)^n\det A$. Di $\mathbb C$, faktorkan menjadi $\prod_j(t-\lambda_j)$. Koefisien yang sama berturut-turut $-\sum_j\lambda_j$ dan $(-1)^n\prod_j\lambda_j$. Bandingkan untuk memperoleh identitas, dengan akar dihitung menurut multiplicity.
+
+E6. Determinan $2(-1)3=-6$. Determinan pangkat tiga $(-6)^3=-216$. Determinan invers $-1/6$.
+
+E7. Untuk $k$ positif, induksi pada $A^kx$ memberi $\lambda^kx$. Untuk konstanta, $I x=x$. Gabungkan semua suku: jika $q(t)=c_0+\cdots+c_kt^k$, maka $q(A)x=c_0x+\sum_{j=1}^k c_j\lambda^jx=q(\lambda)x$.
+
+E8. $tI-P^{-1}AP=P^{-1}(tI-A)P$. Determinannya sama karena $\det P^{-1}\det P=1$. Jika $Ax=\lambda x$, maka $(P^{-1}AP)(P^{-1}x)=\lambda P^{-1}x$ dan vektor hasil tak nol. Arah balik melalui perkalian $P$.
+
+E9. Karena $A^{-1}$ ada, kalikan kiri: $B-A^{-1}BA=I_n$. Trace ruas kiri $\operatorname{tr}B-\operatorname{tr}B=0$ sedangkan ruas kanan $n\ne0$. Mustahil.
+
+E10. Setiap kolom berjumlah enam. Maka $A^T\mathbf1=6\mathbf1$ dan transpose mempunyai nilai eigen sama dengan $A$. Sistem $(A-6I)x=0$ memberi $-5x_1+4x_2=0$, basis $(4,5)^T$. Namun $A\mathbf1=(5,7)^T$, tidak sama dengan $(6,6)^T$; jumlah kolom mengatur eigenvector dari transpose, bukan otomatis eigenvector kanan.
+
+#### Cek penguasaan
+
+Pastikan Anda dapat menemukan **seluruh ruang eigen**, bukan hanya satu vektor eigen, dengan menyelesaikan kernel. Ulangi contoh multiplicity dua matriks dengan polinomial sama. Jangan menggunakan hitungan $n$ nilai eigen tanpa memastikan medan dan penghitungan akar berulang.
+
+Jika kebiasaan menghafal rumus trace-determinan membuat Anda ragu untuk ukuran umum, ulangi E4–E5; bukti koefisien adalah dasar yang tidak bergantung pada diagonalisasi.
+
+### Bab 7.1 B — Basis eigen, diagonalisasi, dan pangkat matriks
+
+Setelah menemukan nilai eigen dan ruang eigen, kita ingin menggunakan arah-arah itu untuk menyederhanakan transformasi. Apakah semua vektor dapat dituliskan sebagai kombinasi dari vektor eigen? Jika ya, matriks mempunyai representasi yang jauh lebih sederhana.
+
+**Rujukan utama:** R5a, Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 15 Agustus 2023, §§4.2–4.3 halaman cetak 113–128 (PDF 119–134), termasuk seluruh latihan. Penjelasan, contoh, dan latihan berikut disusun mandiri. Bukti simultan dan Cayley–Hamilton lengkap ditambahkan agar tidak ada asumsi tersembunyi.
+
+#### LA07.07 — Independensi antar-ruang eigen
+
+##### Mengapa nilai berbeda memberi arah berbeda?
+
+Misalkan $A\in F^{n\times n}$, dengan medan $F=\mathbb R$ atau $\mathbb C$. Ambil vektor eigen tak nol $u_1,u_2$, dengan nilai eigen berbeda $\lambda_1,\lambda_2$.
+
+Andaikan keduanya dependen. Karena keduanya tak nol, kita dapat menulis $u_2=cu_1$ dengan $c\ne0$.
+
+Terapkan $A$ ke kedua ruas.
+
+```math
+\lambda_2u_2=A(cu_1)=c\lambda_1u_1=\lambda_1u_2.
+```
+
+Maka $(\lambda_2-\lambda_1)u_2=0$. Karena $\lambda_2-\lambda_1\ne0$, harus $u_2=0$, bertentangan dengan definisi.
+
+Jadi dua vektor eigen dengan nilai berbeda pasti independen.
+
+##### Bukti umum untuk banyak nilai eigen berbeda
+
+Teorema: jika $\lambda_1,\ldots,\lambda_k$ berbeda satu sama lain, dan $u_j$ vektor eigen tak nol dengan nilai $\lambda_j$, maka $u_1,\ldots,u_k$ independen.
+
+Buktikan melalui induksi. Untuk satu vektor tak nol, pernyataan benar. Andaikan pernyataan sudah benar untuk $k-1$ nilai berbeda.
+
+Ambil hubungan
+
+```math
+c_1u_1+\cdots+c_ku_k=0.
+```
+
+Terapkan $A-\lambda_k I$ ke kedua ruas. Suku terakhir hilang.
+
+```math
+\sum_{j=1}^{k-1}c_j(\lambda_j-\lambda_k)u_j=0.
+```
+
+Menurut hipotesis induksi, $u_1,\ldots,u_{k-1}$ independen. Maka untuk setiap $j\lt k$, $c_j(\lambda_j-\lambda_k)=0$.
+
+Semua selisih nilai eigen tersebut bukan nol, sehingga $c_j=0$. Hubungan awal kemudian menjadi $c_ku_k=0$ dan karena $u_k\ne0$, $c_k=0$.
+
+Seluruh koefisien nol. Jadi keluarga independen untuk sembarang banyak nilai eigen berbeda.
+
+##### Jumlah langsung ruang eigen
+
+Versi lebih kuat diperlukan jika beberapa ruang eigen memiliki lebih dari satu dimensi.
+
+Misalkan $\lambda_1,\ldots,\lambda_k$ berbeda. Ambil vektor $v_j\in E_{\lambda_j}(A)$, yang boleh nol. Jika
+
+```math
+v_1+\cdots+v_k=0,
+```
+
+maka semua $v_j=0$.
+
+Jika ada vektor tak nol dalam hubungan itu, buang yang nol. Vektor yang tersisa merupakan vektor eigen dari nilai berbeda dan memenuhi hubungan nontrivial dengan semua koefisien satu, bertentangan dengan teorema tadi.
+
+Kita menyebut jumlah ruang eigen tersebut **jumlah langsung** (*direct sum*), dengan notasi
+
+```math
+E_{\lambda_1}\oplus\cdots\oplus E_{\lambda_k}.
+```
+
+Istilah langsung merujuk pada keunikan dekomposisi: jika dua jumlah dari ruang-ruang itu menghasilkan vektor yang sama, kurangkan kedua jumlah, lalu gunakan hasil di atas untuk mendapatkan bahwa setiap komponen bersesuaian sama.
+
+Jika kita memilih basis dari setiap ruang eigen, gabungan basis tersebut independen. Untuk membuktikannya, kelompokkan suatu hubungan linear menurut nilai eigen. Setiap kelompok berada dalam ruang eigen yang sesuai; jumlah langsung memaksa kelompok nol; independensi basis di tiap kelompok memaksa semua koefisien nol.
+
+##### Basis eigen lengkap
+
+Suatu matriks memiliki **basis eigen lengkap** apabila terdapat $n$ vektor eigen independen dalam $F^n$.
+
+Jika $A$ mempunyai $n$ nilai eigen berbeda di medan yang digunakan, cukup pilih satu vektor eigen tak nol dari setiap ruang eigen. Teorema independensi memberi $n$ vektor independen, sehingga mereka membentuk basis.
+
+Jika terdapat nilai eigen berulang, kita tidak dapat langsung menyimpulkan gagal atau berhasil. Kita harus memeriksa dimensi ruang eigennya.
+
+Misalkan semua akar polinomial karakteristik berada dalam $F$, dengan multiplicity aljabar $m_j$ dan geometri $g_j$. Dari LA07.03, $1\le g_j\le m_j$ dan $\sum_jm_j=n$.
+
+Gabungan basis ruang eigen mempunyai tepat $\sum_jg_j$ anggota independen. Jadi basis eigen lengkap ada tepat jika
+
+```math
+\sum_jg_j=n,
+```
+
+atau, ekuivalen, $g_j=m_j$ untuk setiap nilai eigen.
+
+Jika polinomial karakteristik tidak terurai menjadi faktor linear di $F$, basis eigen lengkap di $F$ tidak mungkin ada. Sebab matriks dengan basis eigen lengkap direpresentasikan oleh diagonal berentri di $F$, sehingga seluruh akar karakteristiknya berada di $F$.
+
+##### Contoh nilai berulang tetapi basis lengkap
+
+Ambil matriks
+
+```math
+A=\begin{bmatrix}3&2&2\\2&3&2\\2&2&3\end{bmatrix}.
+```
+
+Ia dapat ditulis $I_3+2J$, dengan $J$ matriks semua satu. Untuk vektor $x$, hasil $Jx$ adalah $(s,s,s)^T$ dengan $s=x_1+x_2+x_3$.
+
+Jika $s=0$, $Ax=x$. Ruang eigen nilai satu adalah bidang $x_1+x_2+x_3=0$, berdimensi dua, dengan basis $(1,-1,0)^T$ dan $(1,0,-1)^T$.
+
+Untuk $w=(1,1,1)^T$, $Aw=7w$. Gabungan ketiga vektor independen karena dua pertama independen dalam ruang eigen satu dan vektor terakhir memiliki nilai berbeda.
+
+Maka basis lengkap ada. Polinomial karakteristik harus $(t-1)^2(t-7)$, karena matriks direpresentasikan oleh diagonal dengan nilai tersebut dalam basis eigen.
+
+##### Contoh nilai berulang yang gagal
+
+```math
+B=\begin{bmatrix}4&2&0\\0&4&0\\0&0&-1\end{bmatrix}.
+```
+
+Polinomialnya $(t-4)^2(t+1)$. Untuk nilai empat, persamaan $(B-4I)x=0$ memberi $x_2=0,x_3=0$. Jadi ruang eigen empat berdimensi satu.
+
+Untuk minus satu, persamaan $(B+I)x=0$ memberi $x_1=x_2=0$, sehingga ruang eigen minus satu berdimensi satu.
+
+Total dimensi dua, bukan tiga. Basis eigen lengkap tidak ada.
+
+Matriks yang tidak memiliki basis eigen lengkap di medan tertentu kadang disebut **defektif** (*defective*, mengalami kekurangan). Dalam penggunaan yang lebih sempit, istilah tersebut menandai kekurangan dimensi ruang eigen relatif terhadap multiplicity aljabar ketika polinomial telah terurai. Untuk menghindari ambiguitas, kita akan selalu menyebut medan dan alasan kegagalan diagonal.
+
+#### LA07.08 — Nilai eigen kompleks dan rotasi
+
+##### Konjugat dan modulus
+
+Bilangan kompleks berbentuk $z=a+bi$ dengan $a,b\in\mathbb R$ dan $i^2=-1$. Konjugatnya $\overline z=a-bi$ dan modulusnya $|z|=\sqrt{a^2+b^2}$.
+
+Kata **konjugat** berasal dari Latin *coniugare*, menghubungkan atau memasangkan. **Modulus** berasal dari *modulus*, ukuran kecil. Dalam konteks ini konjugasi mengganti tanda bagian imajiner, sementara modulus mengukur magnitudo.
+
+Kita memiliki
+
+```math
+\overline{z+w}=\overline z+\overline w,\qquad
+\overline{zw}=\overline z\,\overline w,\qquad
+z\overline z=|z|^2.
+```
+
+Untuk vektor kompleks, konjugasi dilakukan per komponen. Vektor tak nol tetap tak nol setelah dikonjugasi.
+
+##### Pasangan konjugat untuk matriks real
+
+Misalkan $A$ memiliki entri real, $Az=\lambda z$ dengan $z\in\mathbb C^n$, $z\ne0$.
+
+Terapkan konjugasi. Karena setiap entri $A$ real, $\overline{Az}=A\overline z$. Maka
+
+```math
+A\overline z=\overline\lambda\,\overline z.
+```
+
+Jadi konjugat nilai eigen juga nilai eigen, dengan vektor eigen yang sesuai.
+
+Jika $\lambda$ bukan real, $\lambda$ dan $\overline\lambda$ berbeda. Kedua vektor eigen yang bersesuaian independen atas $\mathbb C$.
+
+Karena polinomial karakteristik matriks real mempunyai koefisien real, faktor akar nonreal hadir berpasangan dengan multiplicity sama. Untuk melihat kesamaan multiplicity, jika $p(t)=(t-\lambda)^m q(t)$ dan $q(\lambda)\ne0$, konjugasikan semua koefisien; karena $p$ tetap sama, diperoleh faktor $(t-\overline\lambda)^m$ dengan faktor sisa tak nol pada $\overline\lambda$.
+
+Jika ukuran matriks real ganjil, pasangan akar nonreal selalu menyumbang jumlah genap terhadap derajat. Karena derajat total ganjil, sedikitnya satu akar real harus ada. Ini juga mengikuti teorema nilai antara yang dibahas sebelumnya.
+
+Jangan menerapkan pasangan konjugat tersebut pada matriks dengan koefisien kompleks sembarang. Contoh $[i]$ memiliki nilai eigen $i$ tetapi bukan $-i$.
+
+##### Contoh nilai eigen kompleks
+
+Ambil
+
+```math
+A=\begin{bmatrix}2&-3\\3&2\end{bmatrix}.
+```
+
+Polinomial $p_A(t)=(t-2)^2+9$, sehingga nilai eigen kompleks $2+3i$ dan $2-3i$.
+
+Untuk $\lambda=2+3i$, sistem $(A-\lambda I)z=0$ memberi $-3iz_1-3z_2=0$, atau $z_2=-iz_1$. Pilih $z_1=1$, maka $z=(1,-i)^T$.
+
+Konjugasi memberi ruang eigen $2-3i$ dengan basis $(1,i)^T$.
+
+Kedua nilai berbeda, jadi basis eigen lengkap ada di $\mathbb C^2$. Di $\mathbb R^2$ tidak ada vektor eigen real dan diagonal real tidak mungkin.
+
+##### Rotasi bidang
+
+Untuk sudut real $\theta$ (radian), matriks rotasi dari geometri adalah
+
+```math
+R_\theta=\begin{bmatrix}
+\cos\theta&-\sin\theta\\
+\sin\theta&\cos\theta
+\end{bmatrix}.
+```
+
+Polinomial karakteristik
+
+```math
+p(t)=(t-\cos\theta)^2+\sin^2\theta.
+```
+
+Nilai eigen kompleksnya $\cos\theta\pm i\sin\theta$. Secara eksponensial, keduanya $e^{\pm i\theta}$ dan modulusnya satu.
+
+Jika $\sin\theta\ne0$, nilai berbeda dan vektor eigen yang bersesuaian adalah $(1,\mp i)^T$. Untuk nilai $\cos\theta+i\sin\theta$ misalnya,
+
+```math
+R_\theta(1,-i)^T=(\cos\theta+i\sin\theta,\ \sin\theta-i\cos\theta)^T
+=(\cos\theta+i\sin\theta)(1,-i)^T.
+```
+
+Jika $\sin\theta=0$, matriks adalah $I_2$ atau $-I_2$. Setiap vektor tak nol merupakan vektor eigen dengan nilai masing-masing $1$ atau $-1$. Basis eigen real lengkap ada.
+
+Jika $\sin\theta\ne0$, rotasi nontrivial tersebut tidak memiliki garis arah real yang tetap, sehingga tidak memiliki basis eigen real. Interpretasi kompleks adalah cara aljabar menangani rotasi, bukan menyatakan bahwa arah fisik real menjadi kompleks.
+
+##### Dimensi minimum untuk dua nilai negatif dari kuadrat
+
+Jika matriks real $A$ memenuhi bahwa $A^2$ memiliki nilai eigen $-1$ dan $-4$, berapa ukuran minimum $A$?
+
+Karena $-1$ nilai eigen $A^2$, matriks $A^2+I$ singular. Di $\mathbb C$,
+
+```math
+A^2+I=(A-iI)(A+iI).
+```
+
+Dengan sifat produk determinan, setidaknya satu faktor singular. Jadi $i$ atau $-i$ merupakan nilai eigen $A$. Karena $A$ real, keduanya merupakan nilai eigen.
+
+Dengan cara yang sama,
+
+```math
+A^2+4I=(A-2iI)(A+2iI)
+```
+
+singular, sehingga $2i,-2i$ juga nilai eigen $A$. Ada empat nilai eigen berbeda, maka ukuran minimum paling sedikit empat.
+
+Ukuran empat memang cukup: gunakan matriks blok diagonal $\operatorname{diag}(J,2J)$ dengan $J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Karena $J^2=-I_2$, kuadrat matriks tersebut adalah $\operatorname{diag}(-I_2,-4I_2)$.
+
+Di medan kompleks, ukuran dua sudah cukup, misalnya $A=\operatorname{diag}(i,2i)$. Syarat real bukan detail yang boleh dihilangkan.
+
+#### LA07.09 — Diagonalisasi dan perubahan koordinat
+
+##### Perkalian kanan dengan diagonal
+
+Jika $P=[u_1\ \cdots\ u_n]$ dan $D=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)$, maka
+
+```math
+PD=[\,\lambda_1u_1\ \cdots\ \lambda_nu_n\,].
+```
+
+Perkalian kanan oleh matriks diagonal mengalikan setiap kolom dengan entri diagonal yang bersesuaian. Perkalian kiri oleh diagonal mengalikan baris.
+
+Jika kedua matriks diagonal, keduanya komutatif karena cukup mengalikan pasangan entri diagonal.
+
+##### Teorema diagonalisasi
+
+Matriks $A$ disebut **dapat didiagonalisasi** (*diagonalizable*) di $F$ apabila terdapat matriks invertibel $P$ dan diagonal $D$ berentri di $F$ dengan
+
+```math
+P^{-1}AP=D.
+```
+
+Kata diagonal berasal dari Yunani *diagōnios*, melintang dari sudut ke sudut. Dalam aljabar linear, diagonalisasi adalah perubahan basis sehingga transformasi hanya mengalikan masing-masing koordinat dengan skalar.
+
+Teorema: $A$ dapat didiagonalisasi di $F$ jika dan hanya jika $F^n$ memiliki basis vektor eigen dari $A$.
+
+**Arah pertama.** Misalkan $u_1,\ldots,u_n$ basis eigen, dengan $Au_j=\lambda_ju_j$. Susun kolom-kolom $P=[u_1\ \cdots\ u_n]$. Independensi membuat $P$ invertibel.
+
+```math
+AP=[\,Au_1\ \cdots\ Au_n\,]
+=[\,\lambda_1u_1\ \cdots\ \lambda_nu_n\,]=PD.
+```
+
+Kalikan kiri dengan $P^{-1}$ sehingga $P^{-1}AP=D$, atau kanan dengan $P^{-1}$ sehingga $A=PDP^{-1}$.
+
+**Arah balik.** Andaikan $P^{-1}AP=D$ dengan $P$ invertibel dan $D$ diagonal. Kalikan kiri dengan $P$, memperoleh $AP=PD$. Dengan membandingkan kolom ke-$j$, kita mendapat $Au_j=\lambda_ju_j$. Kolom $P$ independen dan tak nol, sehingga merupakan basis vektor eigen.
+
+Jadi ketiga bentuk $P^{-1}AP=D$, $A=PDP^{-1}$, dan $AP=PD$ ekuivalen jika $P$ invertibel.
+
+##### Contoh konkret
+
+Ambil
+
+```math
+A=\begin{bmatrix}4&2\\1&3\end{bmatrix}.
+```
+
+Polinomial karakteristik $(t-4)(t-3)-2=(t-2)(t-5)$.
+
+Untuk $\lambda=2$, $(A-2I)x=0$ memberi $x_1+x_2=0$, basis $(-1,1)^T$.
+
+Untuk $\lambda=5$, $(A-5I)x=0$ memberi $-x_1+2x_2=0$, basis $(2,1)^T$.
+
+Susun
+
+```math
+P=\begin{bmatrix}-1&2\\1&1\end{bmatrix},
+\quad D=\begin{bmatrix}2&0\\0&5\end{bmatrix},
+\quad P^{-1}=\frac13\begin{bmatrix}-1&2\\1&1\end{bmatrix}.
+```
+
+Verifikasi langsung $AP=PD$:
+
+```math
+AP=\begin{bmatrix}-2&10\\2&5\end{bmatrix}=PD.
+```
+
+Kita telah menunjukkan diagonalisasi tanpa perlu mengalikan tiga matriks besar.
+
+##### Urutan dan penskalaan
+
+Urutan kolom eigen dalam $P$ harus sesuai urutan nilai pada diagonal $D$. Jika kolom pertama dan kedua ditukar, diagonal pertama dan kedua harus ikut ditukar.
+
+Setiap kolom boleh dikalikan skalar **tak nol**, yang tidak merusak independensi. Jika dikali nol, kolom menjadi nol dan $P$ singular. Jika nilai eigen berulang dengan ruang eigen berdimensi lebih dari satu, kita juga boleh mengganti basis dalam ruang eigen tersebut dengan basis lain.
+
+Maka pasangan $(P,D)$ umumnya tidak unik.
+
+##### Makna perubahan basis
+
+Jika $x$ adalah vektor dalam koordinat standar, dan $[x]_U=c$ adalah koordinatnya pada basis eigen $U=(u_1,\ldots,u_n)$, maka $x=Pc$ atau $c=P^{-1}x$.
+
+Karena $AP=PD$,
+
+```math
+Ax=APc=PDc.
+```
+
+Jadi koordinat $Ax$ dalam basis eigen adalah $Dc$. Setiap koordinat dapat diproses sendiri dengan faktor nilai eigen.
+
+Contoh menggunakan $A,P$ di atas. Untuk $x=(3,0)^T$, koordinat eigen adalah $c=(-1,1)^T$. Diperoleh $Dc=(-2,5)^T$ sehingga $Ax=-2(-1,1)^T+5(2,1)^T=(12,3)^T$, sesuai perkalian langsung.
+
+##### Pemeriksaan kegagalan
+
+Matriks $T=\begin{bmatrix}3&1\\0&3\end{bmatrix}$ hanya mempunyai satu arah eigen independen. Ia tidak dapat didiagonalisasi di $\mathbb R$ maupun $\mathbb C$, sebab kekurangan dimensi ruang eigen tetap ada pada keduanya.
+
+Sebaliknya, matriks rotasi nontrivial dapat didiagonalisasi di $\mathbb C$ tetapi tidak di $\mathbb R$. Kedua contoh menggambarkan dua alasan kegagalan berbeda: kurangnya vektor eigen atau akar yang tidak tersedia dalam medan.
+
+#### LA07.10 — Diagonalisasi simultan dan komutativitas
+
+##### Basis bersama
+
+Dua matriks $A,B$ disebut dapat didiagonalisasi secara simultan di $F$ apabila ada satu $P$ invertibel sehingga $P^{-1}AP$ dan $P^{-1}BP$ keduanya diagonal.
+
+Kata **simultan** berasal dari Latin *simul*, bersama pada waktu yang sama. Di sini yang dipakai bersama bukan satu nilai eigen, melainkan satu basis yang semua anggotanya merupakan vektor eigen bagi kedua matriks.
+
+Teorema: jika $A,B$ dapat didiagonalisasi secara individual di medan yang sama, maka
+
+```math
+AB=BA
+\quad\Longleftrightarrow\quad
+A,B\text{ mempunyai basis eigen bersama}.
+```
+
+##### Arah basis bersama ke komutativitas
+
+Jika $A=PD_AP^{-1}$ dan $B=PD_BP^{-1}$ dengan kedua $D$ diagonal, maka
+
+```math
+AB=PD_AD_BP^{-1}=PD_BD_AP^{-1}=BA.
+```
+
+Ini segera mengikuti komutativitas matriks diagonal.
+
+##### Arah komutativitas ke basis bersama
+
+Sekarang asumsikan $AB=BA$, dan keduanya dapat didiagonalisasi di medan $F$.
+
+Pertama, setiap ruang eigen $E_\lambda(A)$ dipertahankan oleh $B$. Jika $v\in E_\lambda(A)$,
+
+```math
+A(Bv)=B(Av)=B(\lambda v)=\lambda Bv.
+```
+
+Jadi $Bv\in E_\lambda(A)$, termasuk jika $Bv=0$. Ruang seperti ini disebut **invarian** terhadap $B$: operasi tidak membawa anggota keluar ruang.
+
+Karena $B$ dapat didiagonalisasi, tulis nilai eigen berbeda $\mu_1,\ldots,\mu_s$. Definisikan polinomial proyektor untuk tiap $\mu_j$,
+
+```math
+q_j(t)=\prod_{\ell\ne j}\frac{t-\mu_\ell}{\mu_j-\mu_\ell}.
+```
+
+Penyebut nonnol karena nilai berbeda. Polinomial ini bernilai satu pada $\mu_j$ dan nol pada nilai eigen $B$ lainnya.
+
+Evaluasi pada $B$, menghasilkan $q_j(B)$. Jika suatu vektor ditulis sebagai jumlah komponen dalam ruang-ruang eigen $B$, maka $q_j(B)$ memilih komponen nilai $\mu_j$ dan menghapus sisanya, karena polinomial matriks bekerja dengan mengevaluasi pada nilai eigen.
+
+Untuk setiap $v$,
+
+```math
+v=\sum_{j=1}^s q_j(B)v,\qquad q_j(B)v\in E_{\mu_j}(B).
+```
+
+Karena $E_\lambda(A)$ invarian terhadap $B$, ia juga invarian terhadap semua pangkat $B$ dan kombinasi linear pangkat-pangkat itu. Jadi jika $v\in E_\lambda(A)$, setiap $q_j(B)v$ tetap dalam $E_\lambda(A)$.
+
+Maka $E_\lambda(A)$ merupakan jumlah langsung dari ruang perpotongan $E_\lambda(A)\cap E_{\mu_j}(B)$. Pilih basis masing-masing perpotongan yang bukan ruang nol; gabungkan. Hasilnya basis $E_\lambda(A)$ yang seluruh anggotanya vektor eigen bagi $A$ dan $B$.
+
+Karena ruang-ruang eigen $A$ membentuk jumlah langsung seluruh $F^n$, gabungan basis bersama dari semua $\lambda$ adalah basis seluruh ruang. Teorema terbukti.
+
+Bukti ini juga menjelaskan mengapa kita tidak cukup hanya mengatakan bahwa $B$ mempertahankan ruang eigen $A$. Kita perlu menjamin bahwa di dalam ruang yang dipertahankan, kita masih dapat membangun basis eigen $B$. Polinomial proyektor menyediakan jaminan tersebut.
+
+##### Apa arti "basis bersama" dan bukan "semua vektor sama"
+
+Sumber R5a p125 menggunakan ungkapan bahwa dua matriks yang dapat didiagonalisasi dan komutatif berbagi kumpulan vektor eigen yang sama. Rumusan presisi adalah **memiliki suatu basis eigen bersama**, bukan bahwa seluruh himpunan vektor eigen mereka identik.
+
+Misalnya $A=I_2$ dan $B=\operatorname{diag}(2,3)$ komutatif. Keduanya memiliki basis bersama $e_1,e_2$. Tetapi $(1,1)^T$ adalah vektor eigen $A$, bukan $B$. Maka himpunan vektor eigen tidak identik.
+
+Asumsi kedua matriks dapat didiagonalisasi juga penting. $I_2$ komutatif dengan $T=\begin{bmatrix}2&1\\0&2\end{bmatrix}$, tetapi $T$ tidak mempunyai basis eigen lengkap, sehingga tidak ada basis bersama lengkap.
+
+Jika suatu matriks $A$ memiliki $n$ nilai eigen berbeda di $F$, masing-masing ruang eigennya berdimensi satu. Setiap matriks $B$ yang komutatif dengan $A$ mempertahankan tiap garis eigen tersebut. Transformasi suatu garis menjadi dirinya sendiri adalah perkalian skalar, sehingga otomatis semua basis eigen $A$ merupakan basis eigen bersama $B$. Dalam kasus khusus ini, tidak perlu mengasumsikan terlebih dahulu bahwa $B$ dapat didiagonalisasi.
+
+#### LA07.11 — Pangkat besar, polinomial, dan limit
+
+##### Pangkat melalui diagonal
+
+Jika $A=PDP^{-1}$, maka
+
+```math
+A^2=PDP^{-1}PDP^{-1}=PD^2P^{-1}.
+```
+
+Induksi memberi untuk $k$ bilangan bulat tidak negatif,
+
+```math
+A^k=PD^kP^{-1}
+=P\operatorname{diag}(\lambda_1^k,\ldots,\lambda_n^k)P^{-1}.
+```
+
+Pada $k=0$, $D^0=I$ sesuai definisi pangkat matriks, termasuk bila nilai eigen nol. Jika $A$ invertibel, rumus berlaku juga untuk pangkat negatif.
+
+Untuk polinomial $f(t)=\sum_{k=0}^m a_kt^k$, distributivitas memberi
+
+```math
+f(A)=P\operatorname{diag}(f(\lambda_1),\ldots,f(\lambda_n))P^{-1}.
+```
+
+Berbeda dari pemetaan nilai eigen pada LA07.05, rumus ini menghitung seluruh matriks $f(A)$ karena kita memiliki basis lengkap.
+
+##### Contoh pangkat besar
+
+Ambil $A=\begin{bmatrix}1&6\\0&-1\end{bmatrix}$. Nilai eigen $\pm1$ berbeda, jadi dapat didiagonalisasi.
+
+Untuk setiap $k$ genap, kedua entri diagonal $D^k$ bernilai satu. Untuk $k$ ganjil, $D^k=D$.
+
+Maka $A^{100}=I_2$, $A^{101}=A$. Tidak perlu melakukan seratus kali perkalian matriks.
+
+Contoh lain: jika $A$ berukuran tiga dan memiliki nilai eigen berbeda $0,-1,1$, maka $A^7=A$ sebab $0^7=0$, $(-1)^7=-1$, $1^7=1$.
+
+Jika $A$ berukuran empat memiliki nilai eigen kompleks berbeda $i,-i,1,-1$, maka ia dapat didiagonalisasi di $\mathbb C$. Setiap nilai berpangkat empat sama dengan satu, sehingga $A^4=I$. Lebih umum, $A^{4k}=I$ dan $A^{4k+1}=A$.
+
+Kesimpulan matriks real tersebut dapat dibuktikan melalui diagonalisasi kompleks karena persamaan matriks yang diperoleh tetap sah untuk entri real.
+
+##### Matriks idempoten
+
+Kata **idempoten** berasal dari Latin *idem*, sama, dan *potens*, berdaya. Dalam aljabar, matriks idempoten memenuhi $A^2=A$.
+
+Jika $A^2=A$, induksi langsung memberi $A^k=A$ untuk $k\ge1$.
+
+Contoh
+
+```math
+A=\begin{bmatrix}3&2\\-3&-2\end{bmatrix}
+```
+
+mempunyai $A^2=A$ bila diperiksa langsung.
+
+Nilai eigennya hanya dapat nol atau satu, karena $Ax=\lambda x$ memberi $\lambda^2x=\lambda x$.
+
+Lebih kuat, setiap matriks idempoten dapat didiagonalisasi. Untuk setiap $x$,
+
+```math
+x=Ax+(x-Ax).
+```
+
+Vektor $Ax$ berada dalam $E_1(A)$ karena $A(Ax)=Ax$. Vektor $x-Ax$ berada dalam $E_0(A)$ karena $A(x-Ax)=Ax-A^2x=0$. Maka ruang total adalah jumlah langsung kedua ruang eigen, termasuk kemungkinan salah satunya ruang nol.
+
+Sebaliknya, bila matriks dapat didiagonalisasi dengan semua nilai dalam $\{0,1\}$, maka $D^2=D$ sehingga $A^2=A$. Jika tidak memiliki basis lengkap, memiliki nilai eigen hanya nol atau satu **saja** tidak menjamin idempotensi; misalnya $\begin{bmatrix}1&1\\0&1\end{bmatrix}$.
+
+##### Contoh keluarga segitiga atas khusus
+
+Ambil
+
+```math
+T=\begin{bmatrix}a&b-a\\0&b\end{bmatrix}.
+```
+
+Jika $a\ne b$, eigenvector $e_1$ memiliki nilai $a$, sedangkan $(1,1)^T$ memiliki nilai $b$. Maka
+
+```math
+P=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+D=\operatorname{diag}(a,b),\qquad
+P^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}.
+```
+
+Pangkatnya
+
+```math
+T^k=\begin{bmatrix}a^k&b^k-a^k\\0&b^k\end{bmatrix},
+\qquad k\ge1.
+```
+
+Jika $a=b$, maka $T=aI_2$, rumus yang sama masih benar. Untuk $k=0$ hasil adalah identitas langsung. Pangkat negatif membutuhkan $a,b\ne0$.
+
+Untuk bentuk umum $\begin{bmatrix}a&c\\0&b\end{bmatrix}$ dengan $a\ne b$, entri luar diagonal pangkat $k$ adalah $c(b^k-a^k)/(b-a)$. Sebaliknya ketika $a=b$, jika $N=\begin{bmatrix}0&c\\0&0\end{bmatrix}$ maka $N^2=O$, sehingga $(aI+N)^k=a^kI+ka^{k-1}N$ untuk $k\ge1$. Pada $a=0,k=1$, faktor $a^0$ berarti satu dalam rumus binomial tersebut.
+
+##### Limit pangkat
+
+Kita mendefinisikan konvergensi urutan matriks secara komponen: $A^k\to O$ jika setiap entri $(A^k)_{ij}\to0$.
+
+Untuk matriks diagonalizable $A=PDP^{-1}$ dengan setiap $|\lambda_i|\lt 1$, maka $\lambda_i^k\to0$ karena barisan geometri real atau kompleks (pada kompleks, $|\lambda_i^k|=|\lambda_i|^k$).
+
+Setiap entri $A^k$ adalah jumlah berhingga
+
+```math
+(A^k)_{ij}=\sum_{\ell=1}^n p_{i\ell}\lambda_\ell^k(P^{-1})_{\ell j}.
+```
+
+Matriks $P,P^{-1}$ tidak berubah dengan $k$. Setiap suku menuju nol dan jumlah berhingga juga menuju nol. Jadi $A^k\to O$.
+
+Sebaliknya, jika $A^k\to O$, ambil sembarang vektor eigen kompleks $x\ne0$. Perkalian matriks memberi $A^kx\to0$ dari limit komponen. Tetapi $A^kx=\lambda^kx$. Pilih komponen $x_j\ne0$; maka $\lambda^kx_j\to0$ memerlukan $|\lambda|\lt 1$. Jadi syarat modulus diperlukan, bahkan tanpa asumsi diagonalizable.
+
+Bukti kecukupan di atas memakai diagonalisasi; kita tidak mengklaim bukti umum untuk matriks defektif dalam bagian ini.
+
+Contoh
+
+```math
+B=\begin{bmatrix}1&1\\-5/6&-1/2\end{bmatrix}
+```
+
+memiliki trace $1/2$ dan determinan $1/3$. Polinomial karakteristik $t^2-t/2+1/3$ mempunyai dua akar kompleks konjugat berbeda (diskriminan negatif). Produk akar $|\lambda|^2=1/3$, sehingga masing-masing modulus $1/\sqrt3\lt 1$. Matriks dapat didiagonalisasi di $\mathbb C$, dan pangkatnya menuju nol secara komponen.
+
+Jika ada $\lambda=1$, pangkat tidak menuju nol karena vektor eigennya tetap. Jika ada $\lambda=-1$ dengan vektor eigen, pangkat berganti tanda pada vektor itu. Jika $|\lambda|\gt 1$, besarnya bertambah pada vektor eigen.
+
+#### LA07.12 — Akar kuadrat matriks dan teorema Cayley–Hamilton
+
+##### Akar kuadrat melalui basis eigen
+
+Akar kuadrat suatu matriks $A$ adalah matriks $C$ berukuran sama yang memenuhi $C^2=A$. Operasi ini bukan mengambil akar kuadrat setiap entri.
+
+Misalkan $A=PDP^{-1}$ di medan real dan semua nilai eigen positif. Definisikan
+
+```math
+C=P\operatorname{diag}(\sqrt{\lambda_1},\ldots,\sqrt{\lambda_n})P^{-1}.
+```
+
+Perkalian menunjukkan
+
+```math
+C^2=P\operatorname{diag}(\lambda_1,\ldots,\lambda_n)P^{-1}=A.
+```
+
+Kita dapat pula memilih tanda negatif pada sebagian akar diagonal. Setiap pilihan tetap menghasilkan akar kuadrat.
+
+Contoh
+
+```math
+P=\begin{bmatrix}1&1\\0&1\end{bmatrix},\qquad
+A=P\operatorname{diag}(4,9)P^{-1}
+=\begin{bmatrix}4&5\\0&9\end{bmatrix}.
+```
+
+Ambil akar positif diagonal $2,3$. Maka
+
+```math
+C=P\operatorname{diag}(2,3)P^{-1}
+=\begin{bmatrix}2&1\\0&3\end{bmatrix}.
+```
+
+Kuadratnya $\begin{bmatrix}4&5\\0&9\end{bmatrix}$.
+
+Untuk matriks real $2\times2$ dengan dua nilai positif berbeda, ada tepat empat akar kuadrat real. Bukti: jika $C^2=A$, maka $CA=C^3=AC$. Karena setiap ruang eigen $A$ satu dimensi, $C$ mempertahankan kedua garis eigen dan karenanya diagonal pada basis eigen yang sama. Masing-masing entri diagonal $c_i$ memenuhi $c_i^2=\lambda_i$, memberi dua tanda yang bisa dipilih independen.
+
+Untuk nilai yang berulang, kemungkinan akar dapat lebih banyak daripada sekadar pilihan tanda pada basis tetap. Untuk matriks dengan nilai negatif, akar real mungkin ada atau tidak, tergantung struktur. Contoh $-I_2=J^2$, tetapi bilangan real $[-1]$ tidak memiliki akar kuadrat real. Rumus positif di atas bukan klasifikasi umum semua akar matriks.
+
+##### Cayley–Hamilton untuk matriks diagonalizable
+
+Teorema **Cayley–Hamilton**, dinamai menurut Arthur Cayley dan William Rowan Hamilton, menyatakan bahwa setiap matriks persegi memenuhi polinomial karakteristiknya sendiri.
+
+Jika
+
+```math
+p_A(t)=t^n+c_{n-1}t^{n-1}+\cdots+c_1t+c_0,
+```
+
+maka
+
+```math
+p_A(A)=A^n+c_{n-1}A^{n-1}+\cdots+c_1A+c_0I=O.
+```
+
+Jika $A$ dapat didiagonalisasi, bukti langsung dari rumus polinomial:
+
+```math
+p_A(A)=P\operatorname{diag}(p_A(\lambda_1),\ldots,p_A(\lambda_n))P^{-1}=O,
+```
+
+karena tiap $\lambda_i$ merupakan akar polinomial karakteristik.
+
+Ini adalah cakupan pembuktian yang diminta pada latihan terakhir R5a §4.3. Tetapi teorema berlaku lebih umum, termasuk matriks yang tidak dapat didiagonalisasi.
+
+##### Bukti umum melalui koefisien adjugat
+
+Kita dapat membuktikan teorema penuh menggunakan identitas adjugat yang telah dipelajari.
+
+Untuk matriks $M$, $M\operatorname{adj}M=(\det M)I$. Identitas tersebut berasal dari ekspansi kofaktor dan ortogonalitas kofaktor silang, sehingga berlaku juga jika entri merupakan polinomial.
+
+Ambil variabel skalar formal $t$:
+
+```math
+(tI-A)\operatorname{adj}(tI-A)=p_A(t)I.
+```
+
+Entri adjugat adalah determinan minor ukuran $n-1$, jadi berderajat paling tinggi $n-1$. Tulis
+
+```math
+\operatorname{adj}(tI-A)=C_0+C_1t+\cdots+C_{n-1}t^{n-1}.
+```
+
+Di sini $C_j$ adalah matriks koefisien konstan; tidak perlu menganggapnya komutatif dengan $A$.
+
+Tulis $p_A(t)=\sum_{j=0}^n c_jt^j$, dengan $c_n=1$. Bandingkan koefisien dalam identitas di atas.
+
+```math
+-AC_0=c_0I,
+\qquad C_{j-1}-AC_j=c_jI\ (1\le j\le n-1),
+\qquad C_{n-1}=c_nI.
+```
+
+Sekarang kalikan persamaan ke-$j$ dengan $A^j$ **dari kiri** untuk setiap $j$, termasuk persamaan pertama dengan $A^0$ dan terakhir dengan $A^n$.
+
+```math
+\begin{aligned}
+c_0I&=-AC_0,\\
+c_1A&=AC_0-A^2C_1,\\
+c_2A^2&=A^2C_1-A^3C_2,\\
+&\ \vdots\\
+c_nA^n&=A^nC_{n-1}.
+\end{aligned}
+```
+
+Jumlahkan semua persamaan. Ruas kanan saling membatalkan secara berurutan (teleskop), menyisakan nol. Ruas kiri persis $p_A(A)$. Jadi teorema terbukti untuk setiap matriks persegi, tanpa asumsi diagonalisasi.
+
+Untuk ukuran satu, adjugat matriks $1\times1$ didefinisikan sebagai $[1]$ oleh konvensi minor kosong, sehingga argumen tetap berlaku.
+
+Perhatikan mengapa kita tidak sekadar menulis "ganti $t$ dengan $A$" di awal identitas. Koefisien adjugat adalah matriks dan urutan perkalian penting. Perbandingan koefisien dan perkalian kiri secara eksplisit menghindari kesalahan tersebut.
+
+##### Contoh matriks defektif
+
+Ambil $A=\begin{bmatrix}2&3\\0&2\end{bmatrix}$. Ia tidak memiliki basis eigen lengkap, tetapi polinomialnya $p_A(t)=(t-2)^2=t^2-4t+4$.
+
+Dengan menghitung $A-2I=\begin{bmatrix}0&3\\0&0\end{bmatrix}$, kuadratnya nol. Maka
+
+```math
+p_A(A)=A^2-4A+4I=O.
+```
+
+Teorema benar meskipun diagonalisasi gagal.
+
+**Catatan sumber dan batas:** R5a p125 memerlukan rumusan basis eigen bersama, bukan kesamaan seluruh vektor eigen; arah balik telah dibuktikan eksplisit. Soal ukuran minimum pada p121 memerlukan matriks real; jawaban kompleks berbeda. Pada p123, skalar pengali kolom diagonalizing matrix harus bukan nol. Latihan Cayley–Hamilton p128 hanya meminta kasus diagonalizable, sedangkan bukti umum adjugat telah diberikan dengan urutan perkalian yang sah. Pembahasan limit di sini membuktikan kecukupan untuk matriks diagonalizable; teori umum matriks defektif tidak diasumsikan selesai.
+
+#### Latihan bertingkat
+
+##### A — Basis lengkap dan multiplicity
+
+1. Dalam medan real: jika matriks $3\times3$ memiliki tiga nilai eigen berbeda, apakah basis eigen lengkap dijamin?
+2. Buktikan bahwa dua vektor eigen tak nol dengan nilai berbeda tidak dapat saling kelipatan.
+3. Untuk $\begin{bmatrix}2&3\\0&5\end{bmatrix}$, tentukan basis eigen lengkap.
+4. Untuk $\begin{bmatrix}2&3\\0&2\end{bmatrix}$, apakah basis lengkap ada?
+5. Apakah $I_4$ mempunyai basis eigen lengkap walaupun hanya satu nilai eigen berbeda?
+6. Untuk $\begin{bmatrix}1&2&0\\0&1&0\\0&0&3\end{bmatrix}$, cari dimensi setiap ruang eigen dan tentukan kelengkapan.
+7. Untuk matriks semua satu ukuran tiga, tentukan basis eigen lengkap.
+8. Matriks berukuran tiga mempunyai satu nilai eigen dengan multiplicity aljabar tiga. Apakah ia otomatis diagonalizable?
+9. Buktikan bahwa gabungan basis dua ruang eigen berbeda independen.
+10. Jika matriks $5\times5$ mempunyai nilai eigen dengan multiplicity aljabar tiga dan dua, sedangkan multiplicity geometri dua dan dua, apakah dapat didiagonalisasi?
+
+##### B — Kompleks dan rotasi
+
+11. Tentukan konjugat dan modulus $2-5i$.
+12. Tentukan konjugat dan modulus $-6i$.
+13. Tentukan konjugat dan modulus $-4$.
+14. Tentukan konjugat dan modulus $\cos(\pi/3)+i\sin(\pi/3)$.
+15. Tentukan konjugat dan modulus $e^{i\theta}$ untuk $\theta$ real.
+16. Cari nilai dan ruang eigen kompleks $\begin{bmatrix}1&-2\\2&1\end{bmatrix}$.
+17. Cari nilai dan ruang eigen kompleks $\begin{bmatrix}3&2&0\\-2&3&0\\0&0&-1\end{bmatrix}$.
+18. Tentukan nilai eigen real dan kompleks rotasi sudut $\pi/2$.
+19. Tentukan nilai eigen dan basis eigen real rotasi sudut $\pi$.
+20. Matriks $2\times2$ real mempunyai trace empat dan determinan lima. Tentukan nilai eigen kompleks.
+21. Mengapa matriks real ukuran lima harus memiliki sedikitnya satu nilai eigen real?
+22. Cari ukuran minimum matriks real $A$ agar $A^2$ memiliki nilai eigen $-4$ dan $-9$. Bagaimana jika entri kompleks?
+
+##### C — Diagonalisasi
+
+23. Diagonalisasikan $\begin{bmatrix}3&1\\1&3\end{bmatrix}$, verifikasi $AP=PD$.
+24. Apakah $\begin{bmatrix}1&4\\0&1\end{bmatrix}$ dapat didiagonalisasi?
+25. Diagonalisasikan $\operatorname{diag}(2,-3,0)$.
+26. Diagonalisasikan $\begin{bmatrix}1&0&0\\0&2&1\\0&1&2\end{bmatrix}$.
+27. Apakah $\begin{bmatrix}3&1&0\\0&3&1\\0&0&3\end{bmatrix}$ dapat didiagonalisasi?
+28. Dalam latihan 23, tukar kolom $P$. Bagaimana $D$ harus berubah?
+29. Mengapa mengalikan kolom eigen dengan nol tidak sah?
+30. Jika $P^{-1}AP=D$, buktikan setiap kolom $P$ adalah vektor eigen $A$.
+31. Apakah rotasi $\pi/3$ diagonalizable di real? Di kompleks?
+
+##### D — Simultan
+
+32. Buktikan jika $A=PD_AP^{-1}$ dan $B=PD_BP^{-1}$ dengan kedua $D$ diagonal, maka $AB=BA$.
+33. Jika $AB=BA$, buktikan ruang eigen $A$ invarian terhadap $B$.
+34. Berikan dua matriks komutatif diagonalizable yang tidak mempunyai seluruh himpunan vektor eigen identik.
+35. Berikan dua matriks komutatif yang tidak dapat didiagonalisasi simultan karena salah satunya defektif.
+36. Misalkan $A=\operatorname{diag}(1,2)$ dan $AB=BA$ untuk $B=\begin{bmatrix}a&b\\c&d\end{bmatrix}$. Buktikan $b=c=0$.
+37. Jelaskan mengapa proyektor polinomial $q_j(B)$ mempertahankan ruang eigen $A$ jika $A,B$ komutatif.
+
+##### E — Pangkat, limit, akar, dan Cayley–Hamilton
+
+38. Hitung $A^{51}$ dan $A^{52}$ untuk $A=\begin{bmatrix}1&4\\0&-1\end{bmatrix}$.
+39. Buktikan $\begin{bmatrix}4&3\\-4&-3\end{bmatrix}$ idempoten, lalu tentukan pangkat positif sembarang.
+40. Bila $A$ berukuran tiga memiliki nilai eigen $0,-1,1$, tentukan $A^9$.
+41. Bila $A$ memiliki empat nilai berbeda $i,-i,1,-1$ dan berukuran empat, tentukan $A^{400}$ dan $A^{403}$.
+42. Untuk $T=\begin{bmatrix}2&3\\0&5\end{bmatrix}$, hitung $T^3$ melalui rumus keluarga khusus.
+43. Untuk $T=\begin{bmatrix}4&0\\0&4\end{bmatrix}$, hitung $T^5$ dengan rumus saat kedua nilai sama.
+44. Jika $A$ diagonalizable dan mempunyai nilai eigen $1/2,-1/3,0$, tentukan limit $A^k$.
+45. Jika matriks mempunyai nilai eigen $-1$, apakah $A^k$ dapat menuju matriks nol?
+46. Untuk $A=P\operatorname{diag}(2,4)P^{-1}$ dan $q(t)=3t^2-2t+1$, nyatakan $q(A)$.
+47. Cari akar kuadrat positif pada basis eigen untuk $\begin{bmatrix}9&7\\0&16\end{bmatrix}$.
+48. Berapa banyak akar kuadrat real untuk matriks $2\times2$ dengan nilai eigen positif berbeda?
+49. Gunakan Cayley–Hamilton untuk menunjukkan $A^2-4A+3I=O$ jika matriks diagonalizable $A$ berukuran dua memiliki nilai eigen satu dan tiga.
+50. Verifikasi Cayley–Hamilton untuk $\begin{bmatrix}3&2\\0&3\end{bmatrix}$ yang defektif.
+51. Buktikan bahwa setiap matriks idempoten memiliki basis eigen lengkap.
+52. Jika $A^k\to O$ dan $Ax=\lambda x$ dengan $x\ne0$, buktikan $|\lambda|\lt 1$.
+
+#### Evaluasi mandiri
+
+E1. Buktikan independensi untuk $k$ vektor eigen dengan nilai berbeda melalui induksi menggunakan $A-\lambda_kI$.
+
+E2. Cari basis eigen dan diagonalisasi $\begin{bmatrix}4&2\\1&3\end{bmatrix}$, lalu verifikasi $AP=PD$.
+
+E3. Untuk $\begin{bmatrix}3&0&0\\0&3&2\\0&0&3\end{bmatrix}$, apakah basis eigen lengkap ada? Jelaskan dengan multiplicity.
+
+E4. Tentukan nilai eigen dan basis eigen kompleks dari rotasi $\pi/4$, serta jelaskan kegagalan diagonalisasi real.
+
+E5. Tentukan ukuran minimum matriks real $A$ jika $A^2$ memiliki nilai $-1,-16$, dan berikan contoh matriks yang mencapai minimum.
+
+E6. Buktikan arah komutativitas menuju basis bersama bagi dua matriks diagonalizable di medan yang sama.
+
+E7. Untuk $T=\begin{bmatrix}1/2&1/4\\0&-1/2\end{bmatrix}$, tentukan $T^{20}$ dan limit pangkatnya.
+
+E8. Untuk $A=P\operatorname{diag}(4,25)P^{-1}$, tuliskan seluruh akar kuadrat real jika $A$ real dan $P$ real invertibel; buktikan tidak ada akar lain.
+
+E9. Buktikan Cayley–Hamilton pada matriks diagonalizable, lalu jelaskan mengapa bukti itu belum cukup untuk matriks defektif.
+
+E10. Gunakan identitas $(tI-A)\operatorname{adj}(tI-A)=p_A(t)I$ dan koefisien formal untuk membuktikan Cayley–Hamilton umum.
+
+#### Pembahasan latihan
+
+##### A
+
+1. Ya. Tiga vektor eigen dengan nilai real berbeda independen dan membentuk basis $\mathbb R^3$.
+2. Jika $u_2=cu_1$ dengan $c\ne0$, $Au_2=c\lambda_1u_1=\lambda_1u_2$ sekaligus $\lambda_2u_2$. Selisih nilai bukan nol, sehingga memaksa $u_2=0$, kontradiksi.
+3. Nilai dua dan lima. Untuk dua, $x_2=0$ sehingga basis $e_1$. Untuk lima, $-3x_1+3x_2=0$ sehingga $(1,1)^T$. Kedua vektor membentuk basis.
+4. Tidak. Hanya nilai dua dengan multiplicity aljabar dua. Kernel $A-2I$ memaksa $x_2=0$, dimensi satu.
+5. Ya, setiap vektor tak nol adalah vektor eigen nilai satu. Basis standar cukup.
+6. Nilai satu memiliki dimensi satu karena $x_2=x_3=0$. Nilai tiga memiliki dimensi satu karena $x_2=x_1=0$. Total dua, tidak lengkap.
+7. Matriks semua satu $J$ mengirim $x$ menjadi $(s,s,s)^T$, $s=x_1+x_2+x_3$. Basis ruang eigen nol: $(1,-1,0)^T,(1,0,-1)^T$. Basis ruang eigen tiga: $(1,1,1)^T$. Gabungan independen dan lengkap.
+8. Tidak. Diagonalizabilitas memerlukan ruang eigen berdimensi tiga; matriks segitiga dengan entri atas diagonal bukan nol dapat gagal.
+9. Kelompokkan hubungan linear menjadi $v+w=0$, dengan $v,w$ berada pada ruang eigen berbeda. Jumlah langsung memaksa keduanya nol, dan independensi masing-masing basis meniadakan semua koefisien.
+10. Tidak, total dimensi ruang eigen empat, kurang dari lima.
+
+##### B
+
+11. Konjugat $2+5i$, modulus $\sqrt{29}$.
+12. Konjugat $6i$, modulus enam.
+13. Konjugat $-4$, modulus empat.
+14. Konjugat $\cos(\pi/3)-i\sin(\pi/3)$, modulus satu.
+15. Konjugat $e^{-i\theta}$, modulus satu.
+16. Polinomial $(t-1)^2+4$, nilai $1\pm2i$. Untuk plus, basis $(1,-i)^T$; untuk minus, $(1,i)^T$.
+17. Blok rotasi-skala memiliki nilai $3\pm2i$, dan blok terakhir minus satu. Untuk $3+2i$, basis $(1,i,0)^T$; konjugatnya $(1,-i,0)^T$ untuk $3-2i$. Untuk minus satu, basis $e_3$.
+18. Tidak ada nilai real; nilai kompleks $i,-i$.
+19. $R_\pi=-I_2$, nilai minus satu dengan ruang eigen seluruh $\mathbb R^2$; basis standar.
+20. $t^2-4t+5=(t-2)^2+1$, akar $2\pm i$.
+21. Polinomial karakteristik real derajat lima; akar nonreal berpasangan, menyumbang jumlah genap. Maka sedikitnya satu akar real.
+22. Real: perlu nilai $2i,-2i,3i,-3i$, sehingga minimum empat. Contoh blok $\operatorname{diag}(2J,3J)$ untuk $J^2=-I_2$. Kompleks: dua cukup dengan $\operatorname{diag}(2i,3i)$.
+
+##### C
+
+23. Nilai dua dengan $(1,-1)^T$, nilai empat dengan $(1,1)^T$. Ambil $P=\begin{bmatrix}1&1\\-1&1\end{bmatrix}$, $D=\operatorname{diag}(2,4)$. Perkalian $AP=\begin{bmatrix}2&4\\-2&4\end{bmatrix}=PD$.
+24. Tidak; nilai satu berulang dan ruang eigen hanya span $e_1$.
+25. Ambil $P=I_3$, $D=A$, sehingga $AP=PD$.
+26. Nilai satu berulang: $e_1,(0,1,-1)^T$ adalah basis ruang eigen satu. Nilai tiga: $(0,1,1)^T$. Ambil ketiganya berurutan sebagai kolom $P$, $D=\operatorname{diag}(1,1,3)$. Masing-masing kolom memenuhi persamaan, sehingga $AP=PD$.
+27. Tidak; satu nilai tiga multiplicity aljabar tiga. Kernel $A-3I$ memberi $x_2=x_3=0$, dimensi satu.
+28. Ubah diagonal dari $(2,4)$ menjadi $(4,2)$ agar pasangan kolom-nilai tetap sesuai.
+29. Kolom menjadi vektor nol, bukan vektor eigen, dan $P$ menjadi singular.
+30. Kalikan kiri dengan $P$ untuk mendapat $AP=PD$. Kolom ke-$j$ memenuhi $Au_j=\lambda_ju_j$. Karena $P$ invertibel, semua kolom tak nol dan independen.
+31. Tidak di real karena tidak ada nilai real; ya di kompleks karena dua nilai berbeda $e^{\pm i\pi/3}$.
+
+##### D
+
+32. $AB=PD_AD_BP^{-1}$ dan $BA=PD_BD_AP^{-1}$; matriks diagonal komutatif.
+33. Jika $Av=\lambda v$, maka $A(Bv)=BAv=\lambda Bv$. Jadi $Bv$ tetap berada di ruang eigen, termasuk bila nol.
+34. $I_2$ dan $\operatorname{diag}(1,2)$. Semua vektor tak nol menjadi vektor eigen identitas, tetapi tidak semua menjadi vektor eigen diagonal tersebut.
+35. $I_2$ dan $\begin{bmatrix}1&1\\0&1\end{bmatrix}$. Matriks kedua tidak dapat didiagonalisasi.
+36. $AB=\begin{bmatrix}a&b\\2c&2d\end{bmatrix}$, $BA=\begin{bmatrix}a&2b\\c&2d\end{bmatrix}$. Kesamaan memberi $b=2b$ dan $2c=c$, sehingga $b=c=0$.
+37. Ruang eigen $A$ dipertahankan oleh $B$, sehingga oleh semua pangkatnya. Kombinasi linear dari pangkat juga mempertahankannya. $q_j(B)$ adalah polinomial, sehingga berlaku.
+
+##### E
+
+38. Nilai $1,-1$ berbeda. Pangkat 51 ganjil, jadi $A^{51}=A$. Pangkat 52 genap, jadi $I_2$.
+39. Perkalian memberi $\begin{bmatrix}16-12&12-9\\-16+12&-12+9\end{bmatrix}=\begin{bmatrix}4&3\\-4&-3\end{bmatrix}=A$. Maka $A^k=A$ untuk $k\ge1$.
+40. Nilai berbeda memberi diagonal lengkap; pangkat sembilan mengembalikan ketiga nilai awal. Jadi $A^9=A$.
+41. Karena masing-masing nilai berpangkat empat menjadi satu, $A^{400}=I$ dan $A^{403}=A^3$.
+42. Bentuk khusus $b-a=5-2=3$. Maka $T^3=\begin{bmatrix}8&125-8\\0&125\end{bmatrix}=\begin{bmatrix}8&117\\0&125\end{bmatrix}$.
+43. $T^5=4^5I_2=1024I_2$.
+44. Semua modulus kurang dari satu, maka limit komponen nol.
+45. Tidak. Untuk vektor eigen nilai minus satu, $A^kx=(-1)^kx$ tidak menuju nol.
+46. $q(2)=12-4+1=9$ dan $q(4)=48-8+1=41$. Jadi $q(A)=P\operatorname{diag}(9,41)P^{-1}$.
+47. Matriks memiliki bentuk $a=9,b=16,b-a=7$. Gunakan basis $P=\begin{bmatrix}1&1\\0&1\end{bmatrix}$. Akar positif diagonal $3,4$ memberi $\begin{bmatrix}3&1\\0&4\end{bmatrix}$, yang kuadratnya $\begin{bmatrix}9&7\\0&16\end{bmatrix}$.
+48. Tepat empat. Setiap akar komutatif dengan kuadratnya dan karena dua ruang eigen satu dimensi, ia diagonal dalam basis eigen yang sama. Setiap entri diagonal memiliki dua pilihan tanda.
+49. Polinomial $(t-1)(t-3)=t^2-4t+3$. Karena tiap nilai memenuhi polinomial, $p_A(A)=P O P^{-1}=O$.
+50. $A-3I=\begin{bmatrix}0&2\\0&0\end{bmatrix}$, kuadratnya nol. Maka $A^2-6A+9I=O$, polinomial karakteristik dievaluasi pada matriks.
+51. Jika $A^2=A$, tiap $x=Ax+(x-Ax)$. Bagian pertama memenuhi $A(Ax)=Ax$ dan kedua $A(x-Ax)=0$. Ruang total jumlah langsung $E_1\oplus E_0$, sehingga gabungan basisnya lengkap.
+52. $A^kx=\lambda^kx\to0$ akibat limit komponen. Pilih satu komponen $x_j\ne0$, sehingga $|\lambda|^k|x_j|\to0$. Ini terjadi hanya bila $|\lambda|\lt 1$.
+
+#### Pembahasan evaluasi
+
+E1. Kasus satu benar karena vektor tak nol. Untuk hubungan $\sum_{j=1}^kc_ju_j=0$, terapkan $A-\lambda_kI$. Suku terakhir hilang; independensi $k-1$ vektor sebelumnya memberi $c_j(\lambda_j-\lambda_k)=0$ untuk semua $j\lt k$. Selisih tak nol, sehingga koefisien itu nol; hubungan asal memaksa $c_k=0$. Induksi selesai.
+
+E2. Polinomial $(t-2)(t-5)$. Basis eigen nilai dua $(-1,1)^T$, nilai lima $(2,1)^T$. Ambil $P=\begin{bmatrix}-1&2\\1&1\end{bmatrix}$, $D=\operatorname{diag}(2,5)$. $AP=\begin{bmatrix}-2&10\\2&5\end{bmatrix}=PD$. Determinan $P=-3$ bukan nol.
+
+E3. Polinomial $(t-3)^3$, multiplicity aljabar tiga. Kernel $A-3I$ hanya memberi $x_3=0$, sehingga $x_1,x_2$ bebas dan multiplicity geometri dua. Basis lengkap tidak ada.
+
+E4. Nilai $\sqrt2/2\pm i\sqrt2/2$. Vektor eigen untuk plus adalah $(1,-i)^T$, untuk minus $(1,i)^T$. Keduanya independen dan membentuk basis kompleks. Karena tidak ada nilai real, tidak ada basis eigen real.
+
+E5. $A^2+I=(A-iI)(A+iI)$ singular, maka $i$ atau $-i$ adalah nilai eigen $A$, dan konjugasi memberi keduanya. Demikian juga $A^2+16I$ singular, memberi $\pm4i$. Empat nilai berbeda memaksa ukuran minimum empat. Contoh $\operatorname{diag}(J,4J)$ untuk $J=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$.
+
+E6. Komutativitas memberi invariansi $E_\lambda(A)$ terhadap $B$. Ambil nilai berbeda $\mu_j$ dari $B$, dan polinomial $q_j$ yang bernilai satu di $\mu_j$ serta nol di nilai lain. Karena $B$ diagonalizable, $q_j(B)$ memproyeksikan ke $E_{\mu_j}(B)$ dan jumlah proyektor identitas. Setiap ruang $E_\lambda(A)$ dipertahankan oleh $q_j(B)$, sehingga terurai menjadi jumlah langsung perpotongan ruang eigen. Pilih basis perpotongan, gabungkan untuk setiap $\lambda$. Karena $A$ juga diagonalizable, gabungan itu basis seluruh ruang yang menjadi basis eigen bersama.
+
+E7. Nilai $\pm1/2$ berbeda, sehingga diagonalizable. Pangkat dua puluh kedua nilainya sama $2^{-20}$, sehingga $T^{20}=2^{-20}I_2$. Karena kedua modulus $1/2\lt 1$, limit pangkat nol.
+
+E8. $C=P\operatorname{diag}(\pm2,\pm5)P^{-1}$ dengan tanda independen. Kuadrat setiap pilihan sama dengan $A$. Jika ada akar $C$ lain, ia harus komutatif dengan $A=C^2$. Karena dua nilai eigen berbeda, ruang eigen satu dimensi dipertahankan, maka $C$ diagonal pada basis tersebut. Kedua entri diagonal menyelesaikan $c_1^2=4,c_2^2=25$ dan hanya memiliki pilihan tadi.
+
+E9. Jika $A=PDP^{-1}$, maka $p_A(A)=Pp_A(D)P^{-1}$; setiap entri diagonal $p_A(\lambda_i)=0$. Matriks defektif tidak memiliki representasi diagonal dengan $P$ invertibel, sehingga argumen ini tidak berlaku padanya. Diperlukan bukti umum.
+
+E10. Tulis $\operatorname{adj}(tI-A)=\sum_{j=0}^{n-1}C_jt^j$ dan $p_A(t)=\sum_{j=0}^n c_jt^j$. Perbandingan koefisien memberi $-AC_0=c_0I$, $C_{j-1}-AC_j=c_jI$ untuk $1\le j\le n-1$, dan $C_{n-1}=c_nI$. Kalikan persamaan ke-$j$ dengan $A^j$ dari kiri, lalu jumlahkan. Suku $A^jC_{j-1}$ saling membatalkan dengan $-A^jC_{j-1}$ pada persamaan sebelumnya; hasilnya $\sum_jc_jA^j=O$.
+
+#### Cek penguasaan
+
+Sebelum lanjut, jelaskan mengapa nilai eigen berulang tidak otomatis menghalangi diagonalisasi. Periksa syarat medan real atau kompleks sebelum mengklaim suatu basis lengkap. Pastikan kolom $P$ selalu berpasangan dengan entri diagonal $D$ yang benar.
+
+Untuk aplikasi pangkat dan akar, bedakan rumus yang memerlukan basis eigen lengkap dari teorema Cayley–Hamilton yang tidak memerlukan asumsi tersebut. Ulangi E6 dan E10 untuk menguatkan dua bukti terpenting bagian ini.
+
+### Bab LA 7.1 C — Evaluasi eigenvalue, eigenspace dan diagonalization
+
+Eigenvalue dan eigenvector memberi cara memilih arah yang sederhana di bawah suatu transformasi. Jika tersedia basis eigenvector yang lengkap, matriks menjadi diagonal dalam koordinat tersebut. Akan tetapi, tidak setiap matriks dapat didiagonalkan dan pilihan field (real atau kompleks) penting.
+
+Evaluasi ini menguji definisi, multiplicity, bukti independence, similarity, dan aplikasi pangkat matriks. Jangan menyebut vektor nol sebagai eigenvector; jangan menganggap nilai eigen menentukan matriks secara unik.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama, masing-masing empat poin (total 96). Empat tantangan opsional terpisah. Pada setiap soal eigen, nyatakan field jika memengaruhi jawaban; periksa vektor nonnol. Pada soal diagonalization, pasangkan kolom P dengan entri diagonal D dalam urutan yang sama.
+
+#### 2. Soal utama
+
+##### A — Definisi dan persamaan karakteristik
+
+1. Diberikan $A=\begin{bmatrix}2&1\\0&3\end{bmatrix}$. Periksa apakah $(1,0)^T$ dan $(1,1)^T$ eigenvector, dan cari eigenvalue masing-masing.
+2. Apakah vektor nol eigenvector untuk setiap eigenvalue? Jelaskan perbedaan eigenvector dengan eigenspace.
+3. Untuk A pada soal 1, hitung polinomial karakteristik dengan konvensi $p_A(\lambda)=\det(\lambda I-A)$, kemudian cari semua eigenvalue.
+4. Untuk $B=\begin{bmatrix}2&1\\0&2\end{bmatrix}$, cari multiplicity aljabar dan geometri eigenvalue. Apakah tersedia basis eigenvector lengkap di real?
+5. Untuk $C=\mathrm{diag}(3,3,-1)$, temukan basis setiap eigenspace dan multiplicity. Apakah ada basis eigenvector yang bukan basis standar?
+6. Jelaskan mengapa semua eigenvalue harus merupakan akar polinomial karakteristik dan sebaliknya. Nyatakan perbedaan apabila field yang digunakan real versus kompleks.
+
+##### B — Invariant dan sifat spektral
+
+7. Untuk matriks segitiga upper dengan diagonal $2,-1,0,4$, temukan eigenvalue (beserta multiplicity), trace, determinant dan apakah invertibel.
+8. Buktikan jika $Av=\lambda v$ dengan v≠0 dan A invertibel, maka $A^{-1}v=\lambda^{-1}v$. Mengapa λ tidak mungkin nol?
+9. Jika $Av=\lambda v$, buktikan $q(A)v=q(\lambda)v$ bagi polinomial q. Apakah v dapat menjadi vektor nol setelah q(A) bekerja? Apakah statusnya sebagai eigenvector q(A) berubah?
+10. Buktikan dua matriks similar mempunyai polinomial karakteristik yang sama, dan jelaskan bagaimana vektor eigen berubah.
+11. Buktikan trace(AB)=trace(BA) bila A,B persegi ukuran sama; gunakan untuk menunjukkan tidak ada matriks real n×n dengan n≥1 dan $AB-BA=I$.
+12. Jika jumlah kolom pada matriks persegi A semuanya sama dengan c, buktikan c adalah eigenvalue A. Apakah vektor semua-satu pasti merupakan eigenvector A (bukan Aᵀ)?
+
+##### C — Diagonalization dan complex eigenvalues
+
+13. Buktikan eigenvector yang terkait dengan eigenvalue berbeda saling independen, untuk tiga eigenvalue; nyatakan perluasan secara induksi.
+14. Diagonalkan A pada soal 1 secara eksplisit, verifikasi AP=PD.
+15. Untuk A pada soal 1, hitung A⁵ dengan diagonalization; beri formula umum Aⁿ untuk n bilangan bulat nonnegatif.
+16. Matriks rotasi $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Cari nilai eigen dan satu vektor eigen untuk masing-masing di $\mathbb C^2$. Mengapa tidak diagonalizable di real?
+17. Buktikan jika matriks A real memiliki eigenvalue kompleks nonreal λ dengan eigenvector v dalam $\mathbb C^n$, maka conjugate λ juga eigenvalue.
+18. Jelaskan alasan setiap matriks real berukuran ganjil mempunyai sekurang-kurangnya satu eigenvalue real, dengan menghitung derajat dan menggunakan fakta akar conjugate atau IVT.
+
+##### D — Kesamaan, pangkat, polynomial dan syarat
+
+19. Buktikan jika A dan B memiliki basis bersama yang terdiri dari eigenvector keduanya, maka AB=BA.
+20. Buktikan arah sebaliknya dengan hipotesis A,B diagonalizable pada field yang sama. Jelaskan mengapa ini tidak menyatakan seluruh himpunan eigenvector A dan B sama.
+21. Jika A diagonalizable dan seluruh eigenvalue memiliki modulus kurang dari satu, buktikan $A^n\to0$ entrywise. Apa yang terjadi bila satu eigenvalue bermodulus tepat satu?
+22. Cari dua akar kuadrat berbeda dari matriks $A=\begin{bmatrix}4&5\\0&9\end{bmatrix}$ dengan diagonalization. Verifikasi salah satunya.
+23. Buktikan Cayley–Hamilton bagi matriks diagonalizable dari bentuk $A=PDP^{-1}$, dengan $p_A$ polinomial karakteristik.
+24. Untuk matriks 2×2 $M=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, buktikan langsung bahwa $M^2-(a+d)M+(ad-bc)I=0$. Mengapa ini berlaku sekalipun M defective?
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan jika A dapat didiagonalkan menjadi D dan A mempunyai eigenvalue positif real, maka terdapat akar kuadrat matriks real $B$ dengan B²=A. Nyatakan kondisi bahwa basis diagonalization harus real, serta jelaskan pilihan tanda akar.
+
+**T2.** Misalkan matriks A real dan A² memiliki eigenvalue -1 serta -4. Buktikan ukuran A paling sedikit 4, jika kedua nilai muncul. Berikan contoh matriks 4×4 yang memenuhi. Apa yang berubah bila field kompleks?
+
+**T3.** Buktikan pada matriks A diagonalizable, jika A²=A maka semua eigenvalue 0 atau 1. Lalu buktikan bahwa matriks idempotent A pada field real atau kompleks memang diagonalizable, tanpa mengasumsikan sebelumnya, melalui dekomposisi image dan kernel.
+
+**T4.** Misalkan A matriks persegi kompleks dan q polinomial nonkonstan. Buktikan bahwa himpunan eigenvalue q(A) tepat $\{q(\lambda):\lambda\text{ eigenvalue A}\}$. Gunakan factorizasi polinomial dan determinant product untuk arah yang tidak langsung.
+
+#### 4. Pembahasan A
+
+**1.** $A(1,0)^T=(2,0)^T=2(1,0)^T$, jadi eigenvalue 2. $A(1,1)^T=(3,3)^T=3(1,1)^T$, jadi eigenvalue 3.
+
+**2.** Vektor nol memenuhi A0=λ0 bagi setiap λ, tetapi dikecualikan dari definisi eigenvector agar definisinya tidak menjadikan semua λ eigenvalue. Eigenspace $E_\lambda=\ker(A-\lambda I)$ selalu memuat nol dan semua eigenvector terkait λ (jika λ benar eigenvalue). Eigenspace adalah subruang, sedangkan daftar eigenvector nonnol sendiri bukan subruang karena tidak memuat nol.
+
+**3.**
+
+```math
+p_A(\lambda)=\det\begin{bmatrix}\lambda-2&-1\\0&\lambda-3\end{bmatrix}
+=(\lambda-2)(\lambda-3).
+```
+
+Akar ialah 2 dan 3, masing-masing multiplicity aljabar satu.
+
+**4.** Polinomial karakteristik B adalah $(\lambda-2)^2$, jadi multiplicity aljabar 2. Untuk λ=2, $(B-2I)v=0$ memberi komponen kedua nol dan komponen pertama bebas. Eigenspace span $(1,0)^T$ berdimensi satu (geometri satu). Tidak ada dua eigenvector independen, sehingga B tidak diagonalizable pada real, juga tidak di kompleks.
+
+**5.** λ=3 muncul dua kali. Eigenspace ialah span e₁,e₂, dimensi 2. λ=−1 multiplicity satu, eigenspace span e₃. Basis eigenvector lain misalnya $(1,1,0)^T,(1,-1,0)^T,(0,0,1)^T$. Dua vektor pertama independen di E₃ dan ketiga di E_{−1}. Ingat eigenspace E₃ berisi seluruh kombinasi dari dua arah pertama, bukan hanya satu vektor standar.
+
+**6.** $Av=\lambda v$ untuk v≠0 iff $(A-\lambda I)v=0$ punya solusi nontrivial. Matriks persegi ini memiliki kernel nontrivial iff singular, iff determinant nol. Karena det$(\lambda I-A)=(-1)^n\det(A-\lambda I)$, akarnya sama. Pada field kompleks, polinomial degree n memiliki n akar dengan counting multiplicity. Pada field real, hanya akar real yang merupakan eigenvalue real; akar nonreal muncul ketika kita memperluas field ke kompleks.
+
+#### 5. Pembahasan B
+
+**7.** Untuk triangular, polinomial karakteristik produk $(\lambda-a_{ii})$. Maka eigenvalue 2,−1,0,4 masing-masing sekali. Trace $2-1+0+4=5$, determinant produknya 0. Jadi singular; zero adalah eigenvalue iff tidak invertibel.
+
+**8.** Jika λ=0, Av=0 dengan v≠0 bertentangan A invertibel. Jadi λ≠0. Kalikan Av=λv dengan A⁻¹ dari kiri: $v=\lambda A^{-1}v$. Bagi oleh λ untuk memperoleh $A^{-1}v=\lambda^{-1}v$.
+
+**9.** Induksi memberi $A^kv=\lambda^kv$ untuk semua bilangan bulat nonnegatif k (termasuk k=0 ketika I bekerja). Untuk $q(t)=\sum_{k=0}^d c_kt^k$,
+
+```math
+q(A)v=\sum_{k=0}^d c_kA^kv
+=\sum_{k=0}^d c_k\lambda^kv=q(\lambda)v.
+```
+
+Jika q(λ)=0, output q(A)v memang nol. Namun input v tetap nonnol dan merupakan eigenvector q(A) untuk eigenvalue 0. Tidak ada larangan nilai eigen nol.
+
+**10.** Jika B=P⁻¹AP, maka
+
+```math
+\lambda I-B=P^{-1}(\lambda I-A)P.
+```
+
+Determinan multiplicative memberi $p_B(\lambda)=p_A(\lambda)$. Jika Av=λv, maka $B(P^{-1}v)=P^{-1}Av=\lambda P^{-1}v$. Karena P invertibel, koordinat baru $P^{-1}v\ne0$. Jadi eigenvector dipetakan, bukan harus sama daftar komponennya.
+
+**11.** Trace(AB)=
+
+```math
+\sum_{i=1}^n(AB)_{ii}
+=\sum_{i=1}^n\sum_{j=1}^n a_{ij}b_{ji}.
+```
+
+Pertukaran urutan indeks dan komutativitas skalar memberi $\sum_j\sum_i b_{ji}a_{ij}=\operatorname{tr}(BA)$. Maka trace(AB−BA)=0, sementara trace(I)=n≠0 di real untuk n≥1. Kontradiksi, jadi tidak ada A,B demikian.
+
+**12.** Vektor semua-satu $\mathbf1$ memenuhi $A^T\mathbf1=c\mathbf1$ karena komponen ke-j adalah jumlah kolom ke-j dari A. Karena A dan Aᵀ mempunyai polinomial karakteristik sama, c juga eigenvalue A. Namun $\mathbf1$ tidak wajib eigenvector A; itu akan mengikuti jika jumlah baris sama c. Contoh $A=\begin{bmatrix}2&2\\0&0\end{bmatrix}$ memiliki semua jumlah kolom 2, tetapi $A(1,1)^T=(4,0)^T\ne2(1,1)^T$.
+
+#### 6. Pembahasan C
+
+**13.** Misal $Av_i=\lambda_i v_i$ dengan λ₁,λ₂,λ₃ berbeda. Andaikan
+
+```math
+c_1v_1+c_2v_2+c_3v_3=0.
+```
+
+Kalikan A dan kurangi λ₃ kali relasi awal:
+
+```math
+c_1(\lambda_1-\lambda_3)v_1+
+c_2(\lambda_2-\lambda_3)v_2=0.
+```
+
+Dua eigenvector dengan nilai berbeda independen: jika $\alpha v_1+\beta v_2=0$, lakukan operasi sama untuk menghilangkan yang kedua, dan karena selisih eigenvalue serta v₁ taknol, α=0, lalu β=0. Karena itu pada relasi baru, c₁=c₂=0, sehingga c₃=0. Untuk n eigenvalue berbeda, gunakan induksi dengan menghilangkan suku terakhir lewat $A-\lambda_n I$. Bukti yang lebih umum juga berlaku pada kumpulan vektor dari eigenspaces berbeda dalam direct sum.
+
+**14.** Dari soal 1, pilih kolom $(1,0)^T,(1,1)^T$:
+
+```math
+P=\begin{bmatrix}1&1\\0&1\end{bmatrix},
+\qquad D=\begin{bmatrix}2&0\\0&3\end{bmatrix}.
+```
+
+P invertibel, dan AP=PD karena kolom pertama masing-masing (2,0)^T dan kolom kedua (3,3)^T. Maka $P^{-1}AP=D$.
+
+**15.** $P^{-1}=\begin{bmatrix}1&-1\\0&1\end{bmatrix}$. Maka
+
+```math
+A^n=PD^nP^{-1}
+=\begin{bmatrix}2^n&3^n-2^n\\0&3^n\end{bmatrix}.
+```
+
+Untuk n=5, hasil $\begin{bmatrix}32&211\\0&243\end{bmatrix}$. Ini menunjukkan manfaat basis eigen: menghitung pangkat cukup menghitung pangkat bilangan diagonal, lalu konversi koordinat.
+
+**16.** $p_R(\lambda)=\lambda^2+1$, akar i dan −i. Untuk λ=i, v=(1,−i)^T karena Rv=(i,1)^T=i(1,−i)^T. Untuk λ=−i, v=(1,i)^T. Keduanya independen di kompleks (eigenvalue berbeda), sehingga diagonalizable di C. Tidak ada eigenvalue real, maka tidak mungkin diagonalization dengan matriks dan diagonal real.
+
+**17.** Karena entri A real, konjugasi komponen memberi $\overline{Av}=A\overline v$. Konjugasi identitas Av=λv memberi $A\bar v=\bar\lambda\bar v$. Karena v≠0, konjugatnya juga tidak nol. Maka $\bar\lambda$ eigenvalue.
+
+**18.** Polinomial karakteristik real berderajat ganjil dan leading coefficient satu dengan konvensi monic. Untuk t cukup besar positif, nilainya positif; untuk t cukup besar negatif, nilainya negatif. Karena polinomial kontinu, IVT memberi akar real. Alternatif: n akar kompleks dengan multiplicity; akar nonreal berpasangan conjugate, sehingga jumlah ganjil memerlukan setidaknya satu akar real.
+
+#### 7. Pembahasan D
+
+**19.** Jika P kolom basis eigenvector bersama, maka $P^{-1}AP=D_A$ dan $P^{-1}BP=D_B$ diagonal. Diagonal komutatif, sehingga
+
+```math
+AB=P D_AD_B P^{-1}
+=P D_BD_A P^{-1}=BA.
+```
+
+**20.** Misalkan AB=BA dan keduanya diagonalizable pada field yang sama. Untuk tiap eigenspace $E_\lambda(A)$, jika Av=λv maka $A(Bv)=BAv=\lambda Bv$ (termasuk kemungkinan Bv=0). Jadi setiap Eλ invariant di bawah B.
+
+Karena B diagonalizable, operator B pada ruang penuh memiliki dekomposisi langsung menjadi eigenspaces. Untuk memastikan pembatasan pada Eλ juga diagonalizable, gunakan polinomial proyektor spektral: bagi setiap nilai eigen berbeda μ_j B,
+
+```math
+P_j(B)=\prod_{k\ne j}\frac{B-\mu_kI}{\mu_j-\mu_k}.
+```
+
+Pada eigenvector B ber-nilai μ_j, proyektor ini identitas; pada eigenspace lain nol. Karena Eλ invariant terhadap B, ia invariant terhadap semua polinomial B. Jadi setiap v dalam Eλ terurai sebagai jumlah $P_j(B)v$ yang berada di Eλ dan juga eigenspaces B. Pilih basis tiap irisan Eλ(A)∩Eμ(B); gabung di semua λ,μ. Karena dekomposisi langsung, hasilnya basis eigen bersama.
+
+Namun himpunan semua eigenvector individual bisa berbeda. A=I mempunyai setiap vektor nonnol sebagai eigenvector. Matriks diagonal B=diag(1,2) hanya memiliki arah sumbu sebagai eigenvector, tetapi keduanya commuting dan memiliki basis bersama.
+
+**21.** $A=PDP^{-1}$ dengan D diagonal. Maka $A^n=PD^nP^{-1}$. Jika setiap $|\lambda_i|\lt 1$, entri diagonal $\lambda_i^n\to0$, sehingga semua entri Dⁿ menuju nol. Entri produk dengan P tetap dan P⁻¹ merupakan jumlah berhingga kelipatan entri Dⁿ, jadi menuju nol. Bila terdapat eigenvalue bermodulus 1, Aⁿ tidak menuju nol (karena $A^nv=\lambda^nv$, norma kompleksnya tidak menuju nol). Contoh λ=1 memberi komponen tetap; λ=−1 memberi osilasi dua nilai; λ kompleks modulus 1 dapat berosilasi dalam berbagai pola.
+
+**22.** Kolom eigen untuk A adalah $(1,0)^T$ (λ=4) dan $(1,1)^T$ (λ=9). Dengan P dari soal 14, $A=P\operatorname{diag}(4,9)P^{-1}$. Dua pilihan akar diagonal, misalnya diag(2,3) dan diag(−2,3), menghasilkan
+
+```math
+B_1=\begin{bmatrix}2&1\\0&3\end{bmatrix},
+\qquad B_2=\begin{bmatrix}-2&5\\0&3\end{bmatrix}.
+```
+
+Cek $B_1^2=\begin{bmatrix}4&5\\0&9\end{bmatrix}=A$. Pilihan tanda tidak unik; tidak diklaim semua akar matriks dapat diperoleh dengan pilihan diagonal ini pada setiap situasi.
+
+**23.** Polinomial p_A memiliki nilai nol di setiap eigenvalue diagonal λ_i. Dari aturan polinomial matrix, $p_A(A)=P p_A(D)P^{-1}$. Matriks p_A(D) diagonal berisi $p_A(\lambda_i)=0$, sehingga $p_A(A)=0$. Ini membuktikan Cayley–Hamilton untuk matriks diagonalizable; kasus umum tidak boleh disimpulkan hanya dari pembuktian tersebut.
+
+**24.** Hitung
+
+```math
+M^2=\begin{bmatrix}a^2+bc&ab+bd\\ac+dc&bc+d^2\end{bmatrix}.
+```
+
+Kurangi $(a+d)M$, lalu tambahkan $(ad-bc)I$. Entri (1,1) menjadi $a^2+bc-(a^2+ad)+(ad-bc)=0$; entri (2,2) juga nol; kedua entri luar diagonal menjadi $(a+d)b-(a+d)b=0$, dan demikian pula c. Identitas berlaku tanpa asumsi diagonalization, bahkan pada matriks defective.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Dengan basis eigen nyata yang lengkap, tuliskan $A=PDP^{-1}$, D mempunyai entri $\lambda_i\gt 0$ real. Pilih salah satu akar real $\mu_i=\pm\sqrt{\lambda_i}$ untuk setiap i. Definisikan $B=P\operatorname{diag}(\mu_i)P^{-1}$. Maka
+
+```math
+B^2=P\operatorname{diag}(\mu_i^2)P^{-1}
+=PDP^{-1}=A.
+```
+
+P dan D harus real jika menghendaki konstruksi ini langsung menghasilkan matriks real. Berbagai pilihan tanda memberi akar berbeda; jika eigenvalue berulang, kemungkinan akar lain tidak diklaim tertutup oleh konstruksi sederhana ini.
+
+**T2.** Jika -1 adalah eigenvalue A², maka $\det(A^2+I)=0$. Di kompleks, $A^2+I=(A-iI)(A+iI)$, sehingga setidaknya salah satu i atau -i eigenvalue A. Karena A real, keduanya muncul. Dengan cara sama, -4 eigenvalue A² mengakibatkan setidaknya salah satu ±2i, dan conjugate memaksa keduanya. Jadi ada empat eigenvalue kompleks berbeda $i,-i,2i,-2i$, sehingga ukuran n≥4.
+
+Contoh real 4×4 adalah block diagonal dari R dan 2R, dengan $R=\begin{bmatrix}0&-1\\1&0\end{bmatrix}$. Kuadratnya block diagonal −I₂ dan −4I₂. Di field kompleks, matriks diag(i,2i) ukuran 2×2 sudah memenuhi kedua nilai negatif. Pernyataan minimum empat memerlukan A real.
+
+**T3.** Bila A²=A dan Av=λv dengan v≠0, maka $\lambda^2v=\lambda v$, sehingga λ²=λ dan λ=0 atau 1.
+
+Untuk membuktikan diagonalizable tanpa mengasumsikannya, setiap v terurai $v=Av+(v-Av)$. Bagian pertama dalam image A, bagian kedua dalam kernel A karena A(v−Av)=Av−A²v=0. Perpotongan nol: jika w=Au dan Aw=0, maka Aw=A²u=Au=w, sehingga w=0. Pada image A, aksi A adalah identitas (λ=1), pada kernel A aksi nol (λ=0). Pilih basis dari kedua subruang dan gabung; itu basis eigenvector lengkap.
+
+**T4.** Jika λ eigenvalue A dengan eigenvector nonnol, identitas soal 9 memberi q(λ) eigenvalue q(A).
+
+Sebaliknya, jika μ eigenvalue q(A), maka $\det(q(A)-\mu I)=0$. Karena q nonkonstan dan field C, faktorkan $q(t)-\mu=c\prod_{j=1}^d(t-r_j)$ dengan c≠0. Evaluasi polinomial pada A sah karena semua faktor merupakan polinomial A dan komutatif sesamanya:
+
+```math
+q(A)-\mu I=c\prod_{j=1}^d(A-r_jI).
+```
+
+Determinannya nol. Multiplicativity memberi produk determinant faktor nol (termasuk skalar cⁿ taknol), sehingga ada r_j dengan $\det(A-r_jI)=0$. Maka r_j eigenvalue A dan q(r_j)=μ. Jadi kedua himpunan saling memuat.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Ambang 77/96, minimum 17/24 tiap kelompok. Bila soal A gagal, perbaiki definisi dan eigenspace. Bila B salah, periksa bukti determinant/trace dan perbedaan eigenvalue dengan representasi eigenvector. Bila C gagal, ulangi basis lengkap, multiplicity dan field. Bila D gagal, ulangi hipotesis diagonalization/commutation, pangkat dan batas polynomial. Tantangan opsional tidak menutupi kekurangan grup.
+
+Kredit sumber aktual R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip pengguna 15 Agustus 2023, Ch4 §§4.1–4.3 hlm.103–128 (PDF109–134), seluruh tubuh serta keluarga latihan. Koreksi eksplisit quantitative source: n akar dihitung dengan multiplicity di kompleks, conditional trace/det spectral invariants, basis bersama bukan seluruh daftar eigenvector sama p125, minimum dimensi real pada kuadrat negative eigenpairs, dan Cayley–Hamilton diagonalizable di p128 dibedakan dari teorema umum. Seluruh contoh dan proof exercise orisinal.
+
+[Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
+
+### Bab 8.1 A — Produk dalam, panjang, dan proyeksi ortogonal
+
+#### Memperkenalkan ukuran geometris pada ruang vektor
+
+Dalam aljabar linear sejauh ini, kita dapat menentukan apakah beberapa vektor bebas linear, ruang apa yang dibentangnya, dan bagaimana sebuah matriks memetakan satu ruang ke ruang lain. Akan tetapi, kita belum memakai panjang dan sudut sebagai bagian dari struktur aljabarnya.
+
+Produk dalam menghubungkan dua dunia itu. Dari satu operasi yang menghasilkan bilangan real, kita dapat menentukan panjang, sudut, ketegaklurusan, koordinat terhadap basis ortogonal, dan titik terdekat dalam sebuah subruang.
+
+Kita mulai dengan produk dalam Euclidean (dinamai menurut Euclid, tokoh geometri klasik) pada $\mathbb R^n$. Seluruh vektor dalam bab ini berentri real; kasus bilangan kompleks memerlukan aturan konjugasi yang berbeda dan dibahas kemudian.
+
+#### 1. Produk titik, norma, sudut, dan komponen bertanda (LA08.01)
+
+**Produk dalam** (*inner product*) pada ruang Euclidean juga disebut produk titik (*dot product*) atau produk skalar (*scalar product*). Nama produk titik berasal dari simbol titik yang dipakai untuk operasi tersebut, sedangkan kata skalar merujuk pada hasilnya berupa satu bilangan.
+
+Untuk vektor $a,b\in\mathbb R^n$, definisikan
+
+```math
+a\cdot b=a_1b_1+\cdots+a_nb_n
+=\sum_{i=1}^{n}a_i b_i.
+```
+
+Operasi membutuhkan dua vektor yang berada pada ruang dengan jumlah komponen sama. Hasilnya bukan vektor, melainkan bilangan real.
+
+Contoh dalam empat dimensi:
+
+```math
+a=(1,-2,3,0)^T,\qquad b=(4,1,-1,5)^T.
+```
+
+Maka
+
+```math
+a\cdot b=1(4)+(-2)(1)+3(-1)+0(5)=-1.
+```
+
+Di sini nilai negatif sah. Produk titik bukan jarak dan tidak harus positif.
+
+Karena setiap vektor ditulis sebagai kolom, kita juga dapat menghitung produk titik menggunakan matriks.
+
+```math
+a\cdot b=a^Tb.
+```
+
+Vektor baris $a^T$ berukuran $1\times n$, sehingga produk $a^Tb$ merupakan matriks $1\times1$ yang kita identifikasi dengan skalarnya.
+
+##### Norma Euclidean
+
+**Norma** (*norm*, dari Latin *norma*, alat siku atau standar pengukuran) menyatakan panjang menurut suatu aturan pengukuran. Norma Euclidean didefinisikan oleh
+
+```math
+\|a\|=\sqrt{a\cdot a}
+=\sqrt{a_1^2+\cdots+a_n^2}.
+```
+
+Karena setiap kuadrat tidak negatif, panjang selalu tidak negatif. Seluruh kuadrat bernilai nol tepat ketika semua komponen nol. Jadi
+
+```math
+\|a\|\ge0,\qquad \|a\|=0\Longleftrightarrow a=0.
+```
+
+Pada dimensi dua atau tiga, rumus ini berasal dari teorema Pythagoras. Di ruang berdimensi lebih tinggi, kita mengambil formula tersebut sebagai definisi panjang Euclidean.
+
+Contoh: $a=(2,-3,6)^T$ mempunyai $\|a\|=\sqrt{4+9+36}=7$.
+
+Perhatikan perbedaan berikut:
+
+- $a\cdot a$ adalah kuadrat norma.
+- $\|a\|$ adalah akar kuadrat yang tidak negatif.
+- $a\cdot b$ dapat bernilai negatif jika $a,b$ berbeda.
+
+##### Sudut antara dua vektor bukan nol
+
+Untuk dua vektor bukan nol, sudut $\theta$ antara keduanya didefinisikan sebagai satu-satunya nilai dalam interval $[0,\pi]$ yang memenuhi
+
+```math
+\cos\theta=\frac{a\cdot b}{\|a\|\,\|b\|}.
+```
+
+Di dimensi dua dan tiga, ini sesuai dengan rumus geometris yang diperoleh dari hukum cosinus. Secara aljabar, kita perlu membuktikan bahwa pecahan di ruas kanan selalu berada dalam $[-1,1]$. Itu dijamin oleh ketaksamaan Cauchy–Schwarz, yang akan kita buktikan pada bagian berikutnya.
+
+Karena $\cos$ menurun dari 1 ke $-1$ pada $[0,\pi]$, fungsi invers $\arccos$ memberi sudut unik. Apabila salah satu vektor nol, pembagiannya tidak terdefinisi; tidak ada sudut antara vektor nol dan vektor lain dalam definisi ini.
+
+Jika $a\cdot b=0$ dan kedua vektor bukan nol, $\cos\theta=0$ sehingga $\theta=\pi/2$. Vektor-vektor tersebut tegak lurus.
+
+Kata **ortogonal** (*orthogonal*, dari Yunani *orthos*, lurus atau benar, dan *gōnia*, sudut) diperluas melalui definisi $a\cdot b=0$. Definisi ini berlaku juga jika salah satu vektor nol: vektor nol ortogonal terhadap semua vektor, meskipun ia tidak memiliki arah dan sudut geometris dengannya tidak terdefinisi.
+
+##### Sudut vektor dan sudut antara dua garis
+
+Jika $a\cdot b\lt 0$, sudut antara kedua vektor tumpul. Sudut antara garis yang mereka bentang sering didefinisikan sebagai sudut terkecil antara dua arah garis, yaitu
+
+```math
+\varphi=\arccos\left(\frac{\lvert a\cdot b\rvert}
+{\|a\|\,\|b\|}\right)\in[0,\pi/2].
+```
+
+Kedua definisi tidak boleh dicampur.
+
+Sebagai contoh ambil $a=(1,0)^T$ dan $b=(-1,1)^T$. Maka $a\cdot b=-1$, panjang $a=1$ dan $b=\sqrt2$. Sudut vektornya $3\pi/4$, sedangkan sudut antara garis arah kedua vektor adalah $\pi/4$.
+
+##### Komponen bertanda versus panjang proyeksi
+
+**Proyeksi** (*projection*, dari Latin *proicere*, melempar ke depan) memisahkan bagian vektor pada arah atau subruang tertentu. Untuk garis yang dibentang oleh vektor $a\ne0$, kita menghendaki proyeksi $p$ dari $b$ berbentuk $p=ta$, dengan sisa $b-p$ ortogonal terhadap $a$.
+
+Dari $a\cdot(b-ta)=0$, diperoleh
+
+```math
+t=\frac{a\cdot b}{a\cdot a}=\frac{a\cdot b}{\|a\|^2}.
+```
+
+Jadi proyeksi vektornya adalah
+
+```math
+\operatorname{proj}_a b=\frac{a\cdot b}{\|a\|^2}a.
+```
+
+Jika $u=a/\|a\|$ adalah vektor satuan searah $a$, maka $\operatorname{proj}_a b=(u\cdot b)u$.
+
+Bilangan $u\cdot b=\|b\|\cos\theta$ adalah **komponen skalar bertanda** sepanjang arah $a$ (bila $b\ne0$ dan sudut terdefinisi). Panjang dari vektor proyeksi ialah
+
+```math
+\|\operatorname{proj}_a b\|=\lvert u\cdot b\rvert
+=\frac{\lvert a\cdot b\rvert}{\|a\|}.
+```
+
+Nilai mutlak diperlukan. Jika sudut tumpul, komponen bertanda negatif, tetapi panjang tidak mungkin negatif.
+
+Contoh $a=(2,0)^T$, $b=(-3,4)^T$. Produk titik $-6$ dan $\|a\|^2=4$, sehingga
+
+```math
+p=-\frac32(2,0)^T=(-3,0)^T.
+```
+
+Komponen bertanda sepanjang vektor satuan $(1,0)^T$ adalah $-3$, tetapi panjang $p$ adalah 3. Sisa $b-p=(0,4)^T$ ortogonal terhadap $a$.
+
+Jika arah yang diberikan adalah vektor nol, rumus dengan $\|a\|^2$ tidak sah. Kita dapat mendefinisikan proyeksi pada subruang nol sebagai vektor nol, tetapi bukan dengan membagi oleh nol.
+
+**Dasar pengetahuan.** Produk titik, norma dan sudut adalah definisi; identitas proyeksi diturunkan dari syarat ortogonalitas. Perbedaan antara komponen bertanda dan panjang mengikuti dari norma yang tidak negatif.
+
+#### 2. Sifat produk dalam dan ketaksamaan Cauchy–Schwarz (LA08.02)
+
+Kata **bilinear** terdiri dari unsur *bi-* (dua) dan linear. Produk dalam real Euclidean bersifat linear pada setiap argumennya ketika argumen lain ditahan tetap.
+
+Untuk $x,y,z\in\mathbb R^n$ dan $a,b\in\mathbb R$, identitas berikut berlaku:
+
+```math
+\begin{aligned}
+(ax+by)\cdot z&=a(x\cdot z)+b(y\cdot z),\\
+z\cdot(ax+by)&=a(z\cdot x)+b(z\cdot y).
+\end{aligned}
+```
+
+Bukti untuk argumen pertama diperoleh langsung dari definisi:
+
+```math
+\begin{aligned}
+(ax+by)\cdot z
+&=\sum_i(ax_i+by_i)z_i\\
+&=a\sum_i x_i z_i+b\sum_i y_i z_i\\
+&=a(x\cdot z)+b(y\cdot z).
+\end{aligned}
+```
+
+Argumen kedua memiliki bukti serupa. Produk dalam real juga **simetris**, karena perkalian bilangan real komutatif:
+
+```math
+x\cdot y=\sum_i x_i y_i=\sum_i y_i x_i=y\cdot x.
+```
+
+Selain itu, $x\cdot x\ge0$ dan $x\cdot x=0$ tepat ketika $x=0$. Sifat ini disebut **definit positif** (*positive definite*). Bilinearitas, simetri, dan definit positif merupakan aksioma yang akan dipakai saat memperkenalkan produk dalam yang lebih umum.
+
+Dari homogenitas skalar, kita mendapatkan sifat norma
+
+```math
+\|cx\|=\sqrt{c^2(x\cdot x)}
+=\lvert c\rvert\,\|x\|.
+```
+
+Nilai absolut $c$ wajib karena norma mengukur panjang. Penskalaan negatif membalik arah tetapi tidak menghasilkan panjang negatif.
+
+##### Identitas transpos pada matriks persegi panjang
+
+Misalkan $A$ berukuran $m\times n$, $x\in\mathbb R^n$, dan $y\in\mathbb R^m$. Produk $Ax$ terletak di $\mathbb R^m$, sedangkan $A^Ty$ terletak di $\mathbb R^n$.
+
+Kedua hasil produk dalam berikut terdefinisi:
+
+```math
+(Ax)\cdot y=x\cdot(A^Ty).
+```
+
+Buktinya:
+
+```math
+(Ax)\cdot y=(Ax)^Ty=x^TA^Ty=x\cdot(A^Ty).
+```
+
+Ini disebut identitas transpos (atau identitas adjoint dalam koordinat ortonormal real). Ia tidak memerlukan $A$ persegi.
+
+Contoh:
+
+```math
+A=\begin{pmatrix}1&2\\-1&3\\2&0\end{pmatrix},
+\quad x=(2,1)^T,\quad y=(1,-2,3)^T.
+```
+
+Kita memperoleh $Ax=(4,1,4)^T$, dan $(Ax)\cdot y=4-2+12=14$.
+
+Sebaliknya, $A^Ty=(9,-4)^T$ sehingga $x\cdot(A^Ty)=18-4=14$. Identitas dibuktikan secara umum di atas, bukan hanya oleh kecocokan angka contoh.
+
+Jika $e_i$ merupakan vektor koordinat standar di $\mathbb R^m$ dan $e_j$ di $\mathbb R^n$, maka
+
+```math
+(Ae_j)\cdot e_i=a_{ij}.
+```
+
+Produk $Ae_j$ memilih kolom ke-$j$; mengalikan dengan $e_i$ melalui produk titik memilih komponen ke-$i$ dari kolom tersebut.
+
+##### Teorema Cauchy–Schwarz
+
+Ketaksamaan Cauchy–Schwarz dinamai menurut Augustin-Louis Cauchy dan Hermann Amandus Schwarz. Ia menyatakan bahwa untuk semua $x,y\in\mathbb R^n$,
+
+```math
+\boxed{\lvert x\cdot y\rvert\le\|x\|\,\|y\|}.
+```
+
+Bukti kita tidak memakai definisi sudut, karena keabsahan definisi sudut sendiri bergantung pada ketaksamaan ini.
+
+Jika $x=0$, kedua ruas nol dan ketaksamaan benar. Sekarang anggap $x\ne0$. Pertimbangkan vektor
+
+```math
+y-\lambda x,\qquad
+\lambda=\frac{x\cdot y}{\|x\|^2}.
+```
+
+Norma kuadratnya tidak negatif. Gunakan bilinearitas dan simetri untuk mengembangkan:
+
+```math
+\begin{aligned}
+0&\le\|y-\lambda x\|^2\\
+&=\|y\|^2-2\lambda(x\cdot y)+\lambda^2\|x\|^2\\
+&=\|y\|^2-\frac{(x\cdot y)^2}{\|x\|^2}.
+\end{aligned}
+```
+
+Kalikan dengan $\|x\|^2\gt 0$ sehingga
+
+```math
+(x\cdot y)^2\le\|x\|^2\|y\|^2.
+```
+
+Ambil akar kuadrat tidak negatif di kedua ruas. Ini menghasilkan $\lvert x\cdot y\rvert\le\|x\|\,\|y\|$, seperti yang ingin dibuktikan.
+
+##### Syarat kesamaan
+
+Apabila $x\ne0$, kesamaan terjadi tepat ketika norma kuadrat vektor $y-\lambda x$ nol. Definit positif menyatakan hal itu setara dengan $y=\lambda x$.
+
+Jika $x=0$, kesamaan terjadi untuk semua $y$. Jadi secara lengkap, kesamaan berlaku tepat ketika $x,y$ **tergantung linear**, termasuk kasus ketika salah satu vektor nol.
+
+Sebagai contoh $x=(1,2)^T$, $y=(-3,-6)^T$. Di sini $x\cdot y=-15$, sedangkan $\|x\|=\sqrt5$ dan $\|y\|=3\sqrt5$. Kedua ruas ketaksamaan bernilai 15; kesamaan terjadi karena $y=-3x$. Itu bukan berarti produk titiknya positif.
+
+Untuk $x=(1,0)^T$, $y=(1,1)^T$, produk titik 1 dan hasil kali norma $\sqrt2$. Ketaksamaan ketat, karena kedua vektor tidak saling merupakan kelipatan.
+
+##### Hubungan dengan diskriminan
+
+Bukti setara dapat diperoleh dari polinomial
+
+```math
+f(t)=\|tx+y\|^2=\|x\|^2t^2+2(x\cdot y)t+\|y\|^2.
+```
+
+Untuk $x\ne0$, koefisien kuadrat positif dan $f(t)\ge0$ untuk semua $t$. Maka grafiknya dapat memotong sumbu horizontal paling banyak pada satu akar real berbeda (akar ganda boleh terjadi). Diskriminannya $\le0$.
+
+```math
+4(x\cdot y)^2-4\|x\|^2\|y\|^2\le0.
+```
+
+Jika $x=0$, polinomial tidak lagi kuadrat; itulah sebabnya kasus nol harus ditangani terpisah. Bukti diskriminan ini dan bukti norma residual sebelumnya memberikan syarat yang sama.
+
+##### Keabsahan sudut
+
+Jika $x,y\ne0$, Cauchy–Schwarz memberi
+
+```math
+-1\le\frac{x\cdot y}{\|x\|\,\|y\|}\le1.
+```
+
+Karena itu angka di dalam fungsi invers cosinus selalu sah. Sekarang definisi sudut pada bagian 1 mempunyai dasar aljabar yang lengkap.
+
+**Dasar pengetahuan.** Ketaksamaan Cauchy–Schwarz merupakan teorema dari sifat produk dalam dan definit positif. Syarat kesamaan tidak boleh dibuang: ia menentukan kapan sudut antara vektor sejajar atau berlawanan dan kapan beberapa batas jarak tercapai.
+
+#### 3. Pythagoras, ketaksamaan segitiga, arah, dan proyeksi garis (LA08.03)
+
+##### Teorema Pythagoras pada dimensi berapa pun
+
+Untuk semua $x,y\in\mathbb R^n$, perluasan norma kuadrat memberi
+
+```math
+\|x+y\|^2
+=\|x\|^2+2x\cdot y+\|y\|^2.
+```
+
+Jika $x\cdot y=0$, suku silang lenyap. Maka
+
+```math
+\|x+y\|^2=\|x\|^2+\|y\|^2.
+```
+
+Ini adalah teorema Pythagoras dalam bentuk vektor, berlaku pada semua dimensi. Sebaliknya, jika kesamaan Pythagoras berlaku untuk $x,y$, membandingkan perluasan di atas memberi $2x\cdot y=0$. Jadi kesamaan tersebut juga menyiratkan ortogonalitas.
+
+Contoh $x=(1,2,0)^T$, $y=(2,-1,3)^T$. Produk titik $2-2+0=0$. Norma kuadrat masing-masing 5 dan 14. Jumlah vektornya $(3,1,3)^T$ mempunyai norma kuadrat $9+1+9=19=5+14$.
+
+Untuk keluarga vektor yang saling ortogonal $v_1,\ldots,v_p$, perluasan semua suku silang memberi
+
+```math
+\left\|\sum_{i=1}^{p}v_i\right\|^2
+=\sum_{i=1}^{p}\|v_i\|^2.
+```
+
+Pernyataan ini berlaku juga apabila salah satu vektor nol.
+
+##### Diagonal jajargenjang
+
+Dua sisi jajargenjang dapat dinyatakan oleh vektor $x,y$. Diagonal-diagonalnya dinyatakan (hingga tanda) oleh $x+y$ dan $x-y$.
+
+```math
+\begin{aligned}
+(x+y)\cdot(x-y)
+&=x\cdot x-x\cdot y+y\cdot x-y\cdot y\\
+&=\|x\|^2-\|y\|^2.
+\end{aligned}
+```
+
+Maka kedua diagonal ortogonal tepat ketika $\|x\|=\|y\|$. Untuk jajargenjang tidak degenerat, kesamaan panjang sisi ini berarti belah ketupat. Jika kedua sisi kolinear atau nol, kita harus berhati-hati menggunakan istilah bangun geometri; identitas vektornya tetap berlaku.
+
+Ada juga identitas jajargenjang:
+
+```math
+\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2.
+```
+
+Suku silang dari penjumlahan dan pengurangan saling menghilangkan. Ini identitas penting yang khusus terkait dengan norma berasal dari produk dalam.
+
+##### Ketaksamaan segitiga
+
+Cauchy–Schwarz menyatakan $x\cdot y\le \|x\|\,\|y\|$. Substitusikan ke perluasan norma jumlah.
+
+```math
+\begin{aligned}
+\|x+y\|^2
+&=\|x\|^2+2x\cdot y+\|y\|^2\\
+&\le\|x\|^2+2\|x\|\|y\|+\|y\|^2\\
+&=(\|x\|+\|y\|)^2.
+\end{aligned}
+```
+
+Karena kedua ruas tidak negatif, ambil akar:
+
+```math
+\boxed{\|x+y\|\le\|x\|+\|y\|}.
+```
+
+Secara geometris, panjang perjalanan dari asal menuju $x$, lalu dari $x$ menuju $x+y$, tidak lebih kecil dari panjang ruas langsung menuju $x+y$.
+
+Kapan terjadi kesamaan? Jika salah satu vektor nol, kesamaan otomatis. Jika keduanya bukan nol, kesamaan mengharuskan $x\cdot y=\|x\|\|y\|$. Berdasarkan Cauchy–Schwarz, $y=cx$ dan $c\gt 0$. Jadi kedua vektor searah, bukan berlawanan. Perhatikan perbedaan dengan kesamaan Cauchy–Schwarz yang juga mengizinkan kelipatan negatif.
+
+Ketaksamaan segitiga juga memberi batas bawah:
+
+```math
+\lvert\|x\|-\|y\|\rvert\le\|x-y\|.
+```
+
+Sebab $\|x\|=\|(x-y)+y\|\le\|x-y\|+\|y\|$, sehingga $\|x\|-\|y\|\le\|x-y\|$. Tukarkan peran $x,y$ untuk memperoleh batas yang lain.
+
+Kedua sifat tersebut, bersama sifat nonnegatif dan homogenitas absolut, membuktikan bahwa rumus panjang Euclidean memenuhi aksioma norma pada ruang vektor real.
+
+##### Vektor satuan dan kosinus arah
+
+**Normalisasi** (*normalization*, dari *norm*, norma) dari vektor $v\ne0$ ialah $u=v/\|v\|$. Vektor $u$ mempunyai panjang satu, karena $\|u\|=\|v\|/\|v\|=1$.
+
+Jika $x\ne0$ dan $e_i$ vektor basis standar, sudut antara $x$ dan $e_i$ disebut **sudut arah** $\theta_i$; cosinusnya disebut **kosinus arah**.
+
+```math
+\cos\theta_i=
+\frac{x\cdot e_i}{\|x\|\|e_i\|}
+=\frac{x_i}{\|x\|}.
+```
+
+Karena itu,
+
+```math
+\sum_{i=1}^{n}\cos^2\theta_i
+=\frac{\sum_i x_i^2}{\|x\|^2}
+=1.
+```
+
+Kosinus-kosinus arah adalah komponen vektor satuan searah $x$. Pada dua dimensi, keduanya dapat ditulis $(\cos\alpha,\sin\alpha)$ jika $\alpha$ adalah sudut polar terarah dari sumbu pertama; kuadratnya memenuhi identitas $\cos^2\alpha+\sin^2\alpha=1$. Jika sudut antara vektor dan sumbu didefinisikan tanpa arah pada $[0,\pi]$, komponen kedua tetap $x_2/\|x\|$, tidak otomatis $\sin\theta_1$ positif ketika komponen kedua negatif.
+
+Contoh $x=(2,-1,2)^T$ memiliki norma 3. Kosinus arah adalah $(2/3,-1/3,2/3)$. Jumlah kuadratnya $4/9+1/9+4/9=1$. Nilai negatif pada komponen kedua menunjukkan bahwa sudut terhadap arah sumbu kedua positif adalah tumpul.
+
+##### Proyeksi garis, residual, dan panjang
+
+Kembali ke proyeksi garis $\operatorname{proj}_a b$ untuk $a\ne0$ dan $b$ sembarang. Tuliskan $p=\operatorname{proj}_a b$ dan $r=b-p$.
+
+Kata **residual** berasal dari Latin *residuus*, yang tersisa. Dalam konteks proyeksi, ia adalah bagian vektor yang tersisa setelah bagian sepanjang arah $a$ diambil.
+
+Periksa syarat ortogonal:
+
+```math
+a\cdot r=a\cdot b-
+\frac{a\cdot b}{\|a\|^2}(a\cdot a)=0.
+```
+
+Karena $p$ kelipatan $a$, $p$ ortogonal terhadap $r$. Maka
+
+```math
+\|b\|^2=\|p\|^2+\|r\|^2.
+```
+
+Segera diperoleh $\|p\|\le\|b\|$. Kesamaan terjadi tepat ketika residual nol, yaitu $b$ telah berada pada garis $\operatorname{span}\{a\}$.
+
+Namun $\|p\|\le\|a\|$ tidak selalu berlaku. Ambil $a=(1,0)^T$ dan $b=(8,1)^T$. Proyeksinya $(8,0)^T$ dengan panjang 8, lebih besar dari panjang arah $a$ yang hanya 1.
+
+Proyeksi ke garis tidak bergantung pada besar skalar yang digunakan untuk menentukan arah garis. Jika $c\ne0$,
+
+```math
+\operatorname{proj}_{ca}b
+=\frac{ca\cdot b}{\|ca\|^2}ca
+=\frac{c^2}{c^2}
+\frac{a\cdot b}{\|a\|^2}a
+=\operatorname{proj}_a b.
+```
+
+Bahkan jika $c\lt 0$, vektor proyeksi tetap sama. Yang berubah adalah orientasi komponen skalar jika arah satuannya dibalik. Jika $c=0$, rumus tersebut tidak terdefinisi.
+
+##### Contoh lengkap proyeksi dalam empat dimensi
+
+Ambil $a=(1,2,0,-1)^T$ dan $b=(3,0,4,3)^T$. Produk titik $3+0+0-3=0$, sehingga proyeksinya nol. Residual adalah $b$ sendiri.
+
+Sekarang ganti $b$ dengan $c=(3,2,4,1)^T$. Kita memperoleh
+
+```math
+a\cdot c=3+4-1=6,\qquad \|a\|^2=6.
+```
+
+Maka proyeksi $p=a=(1,2,0,-1)^T$ dan residual $r=(2,0,4,2)^T$. Hitung $a\cdot r=2+0+0-2=0$. Selain itu,
+
+```math
+\|p\|^2=6,\quad \|r\|^2=24,\quad \|c\|^2=30.
+```
+
+Pythagoras memeriksa bahwa pemisahan tersebut benar.
+
+**Dasar pengetahuan.** Setiap teorema panjang dan sudut diperoleh dari produk dalam. Ortogonalitas menghilangkan suku silang; Cauchy–Schwarz mengendalikan suku silang ketika tidak nol. Proyeksi ditentukan oleh kondisi residual ortogonal, bukan oleh perkiraan visual.
+
+#### 4. Keluarga ortogonal, ortonormal, dan koordinat (LA08.04)
+
+Suatu daftar vektor $(v_1,\ldots,v_p)$ disebut **keluarga ortogonal** jika $v_i\cdot v_j=0$ untuk semua $i\ne j$. Jika setiap $v_i$ juga bernorma satu, keluarga itu disebut **ortonormal** (*orthonormal*, gabungan ortogonal dan ternormalisasi).
+
+Daftar ortogonal boleh memuat vektor nol menurut definisi ketegaklurusan aljabar. Namun agar menjadi basis, semua anggotanya harus bukan nol. Ortonormalitas otomatis menyingkirkan vektor nol karena setiap norma harus satu.
+
+##### Teorema kebebasan linear
+
+Jika $v_1,\ldots,v_p$ saling ortogonal dan semuanya bukan nol, maka mereka bebas linear.
+
+Bukti: misalkan
+
+```math
+c_1v_1+\cdots+c_pv_p=0.
+```
+
+Ambil produk titik kedua ruas dengan $v_j$.
+
+```math
+\sum_{i=1}^{p}c_i(v_i\cdot v_j)=0.
+```
+
+Karena semua suku dengan $i\ne j$ lenyap, diperoleh $c_j\|v_j\|^2=0$. Karena $v_j\ne0$, norma kuadrat positif, sehingga $c_j=0$. Argumen berlaku untuk setiap $j$. Maka seluruh koefisien nol, membuktikan bebas linear.
+
+Syarat bukan nol penting. Daftar $(0,e_1)$ saling ortogonal, tetapi tidak bebas linear karena koefisien 1 pada vektor nol dan 0 pada $e_1$ menghasilkan kombinasi nol yang tidak trivial.
+
+##### Normalisasi keluarga
+
+Jika semua anggota keluarga ortogonal bukan nol, definisikan
+
+```math
+u_i=\frac{v_i}{\|v_i\|}.
+```
+
+Setiap $u_i$ bernorma satu. Untuk $i\ne j$,
+
+```math
+u_i\cdot u_j=\frac{v_i\cdot v_j}{\|v_i\|\,\|v_j\|}=0.
+```
+
+Maka keluarga baru ortonormal. Bentangannya tetap sama karena setiap anggota lama merupakan kelipatan tak nol anggota baru, dan sebaliknya.
+
+Contoh:
+
+```math
+v_1=(1,1,2)^T,\quad
+v_2=(1,-1,0)^T,\quad
+v_3=(1,1,-1)^T.
+```
+
+Periksa:
+
+```math
+v_1\cdot v_2=0,\quad v_1\cdot v_3=0,\quad v_2\cdot v_3=0.
+```
+
+Norma kuadrat masing-masing 6, 2 dan 3. Dengan membagi tiap vektor dengan $\sqrt6,\sqrt2,\sqrt3$, kita memperoleh basis ortonormal dari $\mathbb R^3$. Tiga vektor asal adalah basis ortogonal karena mereka bebas linear dan jumlahnya tiga.
+
+Jika hanya dua vektor pertama dipakai, keduanya adalah basis ortogonal dari bidang $W=\operatorname{span}\{v_1,v_2\}$, bukan basis seluruh $\mathbb R^3$. Ortonormal tidak berarti harus membentang seluruh ruang ambient.
+
+##### Menghitung koordinat terhadap basis ortogonal
+
+Misalkan $v_1,\ldots,v_p$ basis ortogonal dari subruang $W$. Ambil $w\in W$. Kita dapat menulisnya secara unik:
+
+```math
+w=c_1v_1+\cdots+c_pv_p.
+```
+
+Ambil produk dalam dengan $v_j$. Seperti pada bukti sebelumnya, suku lain hilang.
+
+```math
+w\cdot v_j=c_j(v_j\cdot v_j).
+```
+
+Jadi
+
+```math
+c_j=\frac{w\cdot v_j}{\|v_j\|^2}.
+```
+
+Apabila basis sudah ortonormal, penyebut satu, sehingga $c_j=w\cdot u_j$.
+
+Rumus untuk seluruh dekomposisi adalah
+
+```math
+w=\sum_{j=1}^{p}\frac{w\cdot v_j}{\|v_j\|^2}v_j.
+```
+
+Syarat $w\in W$ tidak boleh dihapus. Jika $w$ berada di luar bentangan, ruas kanan masih dapat dihitung, tetapi hasilnya hanyalah proyeksi dari $w$ ke $W$, bukan $w$ itu sendiri. Kita akan mempelajari alasan ini pada bagian berikut.
+
+Contoh: ambil dua vektor pertama $v_1=(1,1,2)^T$, $v_2=(1,-1,0)^T$. Vektor
+
+```math
+w=(5,-1,4)^T
+```
+
+berada dalam bentangan karena $w=2v_1+3v_2$. Dengan rumus koordinat,
+
+```math
+c_1=\frac{5-1+8}{6}=2,\qquad c_2=\frac{5+1}{2}=3.
+```
+
+Koordinat terhadap basis $(v_1,v_2)$ ialah $(2,3)^T$. Jika basis dinormalisasi menjadi $(u_1,u_2)$, koordinat baru adalah $(2\sqrt6,3\sqrt2)^T$ karena $v_1=\sqrt6u_1$ dan $v_2=\sqrt2u_2$.
+
+##### Pythagoras untuk koordinat ortonormal
+
+Jika $w=\sum_j c_j u_j$ dan $(u_j)$ ortonormal, perluas norma kuadrat:
+
+```math
+\begin{aligned}
+\|w\|^2
+&=\left(\sum_i c_i u_i\right)\cdot
+\left(\sum_j c_j u_j\right)\\
+&=\sum_i\sum_j c_ic_j(u_i\cdot u_j)\\
+&=\sum_i c_i^2.
+\end{aligned}
+```
+
+Semua suku silang nol, sedangkan setiap diagonal produk dalam satu. Jadi panjang vektor sama dengan panjang daftar koordinatnya pada basis ortonormal.
+
+Jika basis hanya ortogonal, tetapi tidak ortonormal, rumus menjadi $\|w\|^2=\sum_i c_i^2\|v_i\|^2$. Kita tidak boleh menghilangkan faktor norma tersebut.
+
+Pada contoh $w=2v_1+3v_2$, panjang kuadrat ialah $4(6)+9(2)=42$. Dalam koordinat standar $5^2+(-1)^2+4^2=42$, sehingga kedua cara menghitung konsisten.
+
+**Dasar pengetahuan.** Kebebasan linear dan rumus koordinat terbukti dari lenyapnya suku silang. Koordinat ortonormal sederhana bukan sekadar kemudahan algoritmik; kesederhanaannya mengikuti langsung dari hasil tiap produk dalam pasangan basis.
+
+#### 5. Proyeksi ortogonal ke sebuah subruang (LA08.05)
+
+Sebelumnya kita memproyeksikan sebuah vektor ke satu garis. Sekarang kita akan memproyeksikannya ke subruang yang memiliki beberapa arah.
+
+Misalkan $W\subseteq\mathbb R^n$ adalah subruang. Kita mengatakan bahwa vektor $r$ **ortogonal terhadap** $W$ apabila $r\cdot w=0$ bagi setiap $w\in W$.
+
+Kita tidak perlu menguji tak hingga banyak vektor. Jika $w_1,\ldots,w_p$ adalah basis apa pun dari $W$, vektor $r$ ortogonal terhadap $W$ tepat ketika $r\cdot w_i=0$ untuk semua anggota basis.
+
+Buktinya, jika $r$ ortogonal terhadap semua anggota basis dan $w=\sum_i c_iw_i$, bilinearitas memberi
+
+```math
+r\cdot w=\sum_i c_i(r\cdot w_i)=0.
+```
+
+Kebalikannya langsung karena setiap anggota basis termasuk dalam $W$.
+
+Himpunan semua vektor yang ortogonal terhadap $W$ ditulis $W^\perp$. Ia disebut **komplemen ortogonal**. Kata komplemen berasal dari Latin *complementum*, pelengkap. Komplemen di sini berarti ruang arah yang tegak lurus terhadap seluruh ruang yang diberikan; ini bukan himpunan semua vektor yang tidak menjadi anggota $W$. Struktur dan dimensi komplemen ortogonal akan diperdalam pada bagian tersendiri.
+
+##### Definisi dan konstruksi proyeksi
+
+Proyeksi ortogonal $b$ ke $W$ adalah vektor $p$ yang memenuhi dua syarat:
+
+```math
+p\in W,\qquad b-p\in W^\perp.
+```
+
+Misalkan $W$ sudah memiliki basis ortogonal $v_1,\ldots,v_p$ yang diketahui. Definisikan kandidat
+
+```math
+q=\sum_{i=1}^{p}\frac{b\cdot v_i}{\|v_i\|^2}v_i.
+```
+
+Karena $q$ kombinasi linear dari anggota $W$, maka $q\in W$. Untuk setiap $j$, gunakan ortogonalitas:
+
+```math
+q\cdot v_j=
+\sum_i \frac{b\cdot v_i}{\|v_i\|^2}(v_i\cdot v_j)
+=b\cdot v_j.
+```
+
+Jadi $(b-q)\cdot v_j=0$. Karena residual ortogonal terhadap setiap basis, ia ortogonal terhadap seluruh $W$. Maka $q$ memenuhi definisi proyeksi:
+
+```math
+\boxed{\operatorname{proj}_W b=
+\sum_{i=1}^{p}\frac{b\cdot v_i}{\|v_i\|^2}v_i}.
+```
+
+Untuk basis ortonormal $(u_i)$, rumusnya lebih singkat:
+
+```math
+\operatorname{proj}_W b=\sum_{i=1}^{p}(b\cdot u_i)u_i.
+```
+
+Dalam ruang Euclidean berdimensi hingga, setiap subruang memang dapat diberi basis ortogonal. Kita akan menurunkan algoritma konstruktifnya melalui Gram–Schmidt di bagian berikutnya. Untuk rumus sekarang, basis ortogonal yang sudah diketahui adalah prasyarat.
+
+##### Mengapa proyeksi tunggal?
+
+Andaikan $p,q\in W$ sama-sama memenuhi $b-p\in W^\perp$ dan $b-q\in W^\perp$. Maka $p-q\in W$ karena $W$ subruang. Selain itu,
+
+```math
+p-q=(b-q)-(b-p)
+```
+
+berada di $W^\perp$ karena selisih dua vektor yang ortogonal terhadap $W$ juga ortogonal terhadap $W$.
+
+Jadi $p-q$ ortogonal terhadap dirinya sendiri (ia anggota $W$ sekaligus ortogonal terhadap seluruh $W$). Definit positif memaksa $\|p-q\|^2=0$, yaitu $p=q$.
+
+Ketunggalan membuktikan bahwa hasil proyeksi tidak bergantung pada pilihan basis ortogonal, selama basis tersebut membentang ruang yang sama.
+
+##### Contoh proyeksi ke bidang
+
+Gunakan basis ortogonal
+
+```math
+v_1=(1,1,2)^T,\qquad v_2=(1,-1,0)^T
+```
+
+dari $W=\operatorname{span}\{v_1,v_2\}$. Ambil $b=(3,2,0)^T$, yang belum tentu berada di dalam $W$.
+
+Hitung koefisien:
+
+```math
+\frac{b\cdot v_1}{\|v_1\|^2}=\frac56,\qquad
+\frac{b\cdot v_2}{\|v_2\|^2}=\frac12.
+```
+
+Maka
+
+```math
+p=\frac56(1,1,2)^T+\frac12(1,-1,0)^T
+=(4/3,1/3,5/3)^T.
+```
+
+Residualnya
+
+```math
+r=b-p=(5/3,5/3,-5/3)^T.
+```
+
+Periksa langsung:
+
+```math
+r\cdot v_1=5/3+5/3-10/3=0,\qquad
+r\cdot v_2=5/3-5/3=0.
+```
+
+Karena residual bukan nol, $b\notin W$. Koefisien $5/6,1/2$ adalah koordinat proyeksi $p$ terhadap basis $W$, bukan koordinat dari $b$ di dalam $W$.
+
+##### Titik terdekat dan jarak
+
+Misalkan $p=\operatorname{proj}_W b$. Ambil sembarang $z\in W$. Kita dapat menulis
+
+```math
+b-z=(b-p)+(p-z).
+```
+
+Suku pertama berada di $W^\perp$; suku kedua berada di $W$. Keduanya ortogonal. Maka Pythagoras menghasilkan
+
+```math
+\|b-z\|^2
+=\|b-p\|^2+\|p-z\|^2.
+```
+
+Suku terakhir tidak negatif. Jadi
+
+```math
+\|b-z\|\ge\|b-p\|.
+```
+
+Kesamaan terjadi tepat apabila $\|p-z\|^2=0$, yaitu $z=p$. Maka $p$ adalah vektor di $W$ yang **secara tunggal** mempunyai jarak paling kecil ke $b$.
+
+**Jarak** dari $b$ ke $W$ didefinisikan sebagai nilai minimum $\min_{z\in W}\|b-z\|$. Karena kita telah menemukan titik yang mencapai nilai tersebut,
+
+```math
+d(b,W)=\|b-\operatorname{proj}_W b\|.
+```
+
+Pada contoh sebelumnya, jaraknya adalah
+
+```math
+\|r\|=\sqrt{3\left(\frac53\right)^2}
+=\frac{5}{\sqrt3}.
+```
+
+Jika $b\in W$, proyeksinya sendiri dan jaraknya nol. Jika $W=\{0\}$, proyeksi $b$ adalah nol dan jaraknya $\|b\|$. Jika $W=\mathbb R^n$, proyeksi adalah $b$ untuk setiap $b$; residual selalu nol.
+
+##### Matriks proyeksi dari basis ortonormal
+
+Jika $U=[\,u_1\ \cdots\ u_p\,]$ berukuran $n\times p$ mempunyai kolom-kolom basis ortonormal $W$, maka $U^TU=I_p$. Vektor $U^Tb$ memuat semua produk titik $u_i\cdot b$.
+
+Dengan mengalikan kembali oleh $U$, kita memperoleh
+
+```math
+p=UU^Tb.
+```
+
+Matriks proyeksi ialah $P=UU^T$. Periksa
+
+```math
+P^T=P,\qquad
+P^2=UU^TUU^T=UI_pU^T=P.
+```
+
+Simetri dan sifat **idempoten** (*idempotent*, dari Latin *idem*, sama, dan *potens*, berdaya) $P^2=P$ konsisten dengan fakta bahwa memproyeksikan sesuatu yang telah berada di $W$ mengembalikan vektor itu sendiri.
+
+Untuk basis ortogonal yang tidak dinormalisasi, bentuk koefisien memuat penyebut $\|v_i\|^2$. Jika matriks kolom $V_0=[\,v_1\ \cdots\ v_p\,]$, maka matriks proyeksi dapat ditulis $V_0D^{-1}V_0^T$, dengan $D=\operatorname{diag}(\|v_1\|^2,\ldots,\|v_p\|^2)$; semua penyebut positif karena anggota basis bukan nol.
+
+Jangan menerapkan $UU^T$ pada kolom-kolom sembarang yang hanya bebas linear. Rumus sederhana tersebut membutuhkan kolom ortonormal. Untuk basis tidak ortogonal, metode persamaan normal pada bagian selanjutnya akan memberi formula yang sesuai.
+
+**Dasar pengetahuan.** Keberadaan proyeksi dibuktikan dengan konstruksi dari basis ortogonal; ketunggalan berasal dari definit positif. Minimum jarak adalah akibat persamaan Pythagoras untuk setiap alternatif $z\in W$, bukan sekadar pemeriksaan beberapa titik.
+
+#### 6. Latihan bertingkat
+
+##### Produk titik, norma, dan sudut
+
+1. Hitung produk titik $(2,-1,3)^T\cdot(4,0,-2)^T$.
+2. Hitung norma $(1,-2,2)^T$.
+3. Hitung norma $-4(2,1,-2)^T$.
+4. Apakah $(1,3,2)^T$ ortogonal terhadap $(2,0,-1)^T$?
+5. Apakah vektor nol ortogonal terhadap semua vektor? Apakah sudut dengannya terdefinisi?
+6. Cari cosinus sudut antara $(1,1)^T$ dan $(1,-1)^T$.
+7. Cari sudut vektor antara $(1,0)^T$ dan $(-1,-1)^T$, serta sudut antara garis yang mereka bentang.
+8. Normalisasikan $(3,0,4)^T$.
+9. Jika $u=(1,0)^T$ dan $b=(-5,2)^T$, tentukan komponen bertanda $u\cdot b$ dan panjang proyeksi.
+10. Hitung proyeksi $(2,5)^T$ pada garis yang dibentang oleh $(3,0)^T$.
+
+##### Identitas produk dalam dan ketaksamaan
+
+11. Untuk $x=(1,2)^T$, $y=(3,-1)^T$, $z=(-2,4)^T$, hitung $(2x-y)\cdot3z$ dengan menghitung vektornya terlebih dahulu.
+12. Buktikan $(x+y)\cdot z=x\cdot z+y\cdot z$ melalui penjumlahan entri.
+13. Buktikan $\|cx\|=\lvert c\rvert\|x\|$.
+14. Untuk $A=\begin{pmatrix}2&0\\1&-1\\0&3\end{pmatrix}$, $x=(1,2)^T$, $y=(3,4,-1)^T$, hitung kedua ruas identitas $(Ax)\cdot y=x\cdot A^Ty$.
+15. Dengan $A$ dari nomor 14, hitung $(Ae_2)\cdot e_3$.
+16. Verifikasi Cauchy–Schwarz bagi $x=(1,2)^T$ dan $y=(3,4)^T$. Apakah kesamaan terjadi?
+17. Verifikasi Cauchy–Schwarz bagi $x=(2,-1)^T$ dan $y=(-6,3)^T$. Apakah kesamaan terjadi?
+18. Jelaskan mengapa Cauchy–Schwarz berlaku juga jika $x=0$.
+19. Buktikan kembali Cauchy–Schwarz menggunakan $0\le\|y-tx\|^2$ dan pilihan $t$ yang tepat.
+20. Mengapa kita harus menangani kasus $x=0$ secara terpisah ketika menggunakan bukti diskriminan?
+21. Jika $\|x\|=5$, $\|y\|=2$, dan $x\cdot y=-3$, hitung $\|x+y\|$ serta $\|x-y\|$.
+22. Buktikan identitas $(x+y)\cdot(x-y)=\|x\|^2-\|y\|^2$.
+23. Pada jajargenjang tidak degenerat, mengapa diagonal ortogonal ekuivalen dengan belah ketupat?
+24. Buktikan ketaksamaan segitiga menggunakan Cauchy–Schwarz dan sebutkan syarat kesamaan.
+25. Cari kosinus arah untuk $x=(-2,2,1)^T$, lalu periksa jumlah kuadratnya.
+
+##### Proyeksi garis dan basis ortogonal
+
+26. Hitung proyeksi $b=(4,2,2)^T$ pada $a=(1,1,0)^T$ dan residualnya.
+27. Hitung proyeksi $b=(3,2,1)^T$ pada $a=(2,-3,0)^T$.
+28. Jika $a=(1,1)^T$, $b=(-2,-4)^T$, apakah $\operatorname{proj}_{-3a}b$ berbeda dari $\operatorname{proj}_ab$?
+29. Buktikan $\|\operatorname{proj}_ab\|\le\|b\|$ melalui Pythagoras.
+30. Berikan noncontoh pernyataan $\|\operatorname{proj}_ab\|\le\|a\|$.
+31. Uji ortogonalitas keluarga $v_1=(2,1,0)^T,v_2=(-1,2,0)^T,v_3=(0,0,3)^T$ dan temukan keluarga ortonormal.
+32. Jelaskan apakah daftar $(e_1,0)$ ortogonal dan bebas linear.
+33. Buktikan keluarga ortogonal tidak boleh berisi lebih dari $n$ vektor bukan nol di $\mathbb R^n$.
+34. Untuk basis ortogonal $(v_1,v_2)$ dengan $v_1=(2,1)^T$, $v_2=(-1,2)^T$, cari koordinat $w=(3,4)^T$.
+35. Ubah koordinat nomor 34 menjadi koordinat dalam basis ortonormal yang diperoleh dengan normalisasi.
+36. Untuk basis ortonormal $u_1=(1,1)^T/\sqrt2$, $u_2=(-1,1)^T/\sqrt2$, cari koordinat $e_1$.
+37. Jika $w=2u_1-3u_2+4u_3$ dengan $(u_i)$ ortonormal, hitung $\|w\|$.
+38. Buktikan bahwa untuk basis ortogonal yang tidak dinormalisasi, panjang kuadrat kombinasi $\sum_i c_iv_i$ adalah $\sum_i c_i^2\|v_i\|^2$.
+
+##### Proyeksi subruang
+
+39. Untuk $W=\operatorname{span}\{(1,1,0)^T,(0,0,1)^T\}$, hitung proyeksi $b=(4,0,3)^T$ dan residualnya.
+40. Dengan $W$ nomor 39, cari jarak $b$ ke $W$.
+41. Untuk $W=\operatorname{span}\{(1,0,1)^T,(0,2,0)^T\}$, hitung proyeksi $b=(1,4,-1)^T$.
+42. Apakah $b=(2,3,2)^T$ berada di dalam $W$ nomor 41? Jelaskan melalui proyeksi.
+43. Verifikasi bahwa $u_1=(1,0,1,0)^T/\sqrt2$ dan $u_2=(0,1,0,-1)^T/\sqrt2$ ortonormal. Proyeksikan $(4,2,0,0)^T$ ke bentangannya.
+44. Buktikan bahwa jika $p,q$ merupakan dua proyeksi ortogonal dari $b$ ke subruang yang sama, maka $p=q$.
+45. Buktikan bahwa $p=\operatorname{proj}_W b$ adalah hasil minimisasi $\|b-z\|$ untuk $z\in W$ dan tentukan syarat kesamaan.
+46. Jika $U$ mempunyai kolom ortonormal, buktikan $P=UU^T$ memenuhi $P^2=P$ dan $P^T=P$.
+
+#### 7. Pembahasan latihan
+
+1. $2(4)+(-1)0+3(-2)=2$.
+2. $\sqrt{1+4+4}=3$.
+3. Norma $(2,1,-2)^T$ adalah 3; skala $-4$ memberi norma $4(3)=12$.
+4. Ya. Produk titik $1(2)+3(0)+2(-1)=0$.
+5. Ya, produk titik dengan vektor nol selalu nol. Namun sudut tidak terdefinisi karena penyebut norma nol.
+6. Produk titik nol; norma masing-masing $\sqrt2$. Cosinus 0, sudut $\pi/2$.
+7. Cosinus $-1/\sqrt2$, sudut vektor $3\pi/4$; sudut garis $\pi/4$.
+8. Norma 5. Hasil normalisasi $(3/5,0,4/5)^T$.
+9. Komponen bertanda $-5$, proyeksi $(-5,0)^T$, panjang 5.
+10. Produk titik 6 dan norma kuadrat 9. Proyeksi $(6/9)(3,0)^T=(2,0)^T$.
+11. $2x-y=(-1,5)^T$, $3z=(-6,12)^T$. Produk titik $6+60=66$.
+12. $\sum_i(x_i+y_i)z_i=\sum_i x_iz_i+\sum_i y_iz_i$, tepat definisi produk titik ruas kanan.
+13. $\|cx\|=\sqrt{\sum_i c^2x_i^2}=\sqrt{c^2}\sqrt{\sum_i x_i^2}=\lvert c\rvert\|x\|$.
+14. $Ax=(2,-1,6)^T$ dan $(Ax)\cdot y=6-4-6=-4$. $A^Ty=(10,-7)^T$ dan $x\cdot A^Ty=10-14=-4$.
+15. $Ae_2=(0,-1,3)^T$. Produk titik dengan $e_3$ adalah 3, entri $a_{32}$.
+16. Produk titik 11, hasil kali norma $5\sqrt5$. Kuadrat masing-masing 121 dan 125, jadi $11\lt 5\sqrt5$. Tidak ada kesamaan karena vektor tidak bergantung linear.
+17. Produk titik $-15$, norma $\sqrt5$ dan $3\sqrt5$. Nilai mutlak produk titik 15 sama dengan hasil kali norma; $y=-3x$.
+18. Jika $x=0$, $x\cdot y=0$ dan $\|x\|\|y\|=0$.
+19. Jika $x\ne0$, ambil $t=(x\cdot y)/\|x\|^2$. Perluas norma kuadrat untuk memperoleh $0\le\|y\|^2-(x\cdot y)^2/\|x\|^2$. Kalikan penyebut positif dan ambil akar. Kasus nol dipenuhi secara langsung.
+20. Saat $x=0$, koefisien kuadrat $\|x\|^2$ nol sehingga polinomial bukan polinomial kuadrat. Argumen akar/diskriminan kuadrat tidak berlaku seperti biasa.
+21. $\|x+y\|^2=25+4-6=23$, $\|x-y\|^2=25+4+6=35$. Norma masing-masing $\sqrt{23}$ dan $\sqrt{35}$.
+22. Perluas produk dan gunakan $x\cdot y=y\cdot x$. Kedua suku silang lenyap, menyisakan kuadrat norma pertama dikurangi kedua.
+23. Diagonal ditulis $x+y,x-y$ hingga tanda. Mereka ortogonal tepat saat $\|x\|^2-\|y\|^2=0$. Ini ekuivalen dengan kedua panjang sisi sama, yaitu belah ketupat untuk bangun tidak degenerat.
+24. Dari Cauchy–Schwarz, $\|x+y\|^2\le(\|x\|+\|y\|)^2$. Ambil akar tidak negatif. Kesamaan jika salah satu nol atau kedua vektor bukan nol searah.
+25. Norma $3$. Kosinus arah $(-2/3,2/3,1/3)$; jumlah kuadrat $4/9+4/9+1/9=1$.
+26. Produk titik 6, norma kuadrat $a$ adalah 2, proyeksi $p=3a=(3,3,0)^T$. Residual $(1,-1,2)^T$; produk dengan $a$ nol.
+27. Produk titik $6-6=0$, sehingga proyeksi nol.
+28. Sama. Penskalaan arah oleh skalar tak nol tidak mengubah garis maupun rumus proyeksi. Dalam contoh, kedua proyeksi $(-3,-3)^T$.
+29. Karena $p=\operatorname{proj}_ab$ dan $b-p$ ortogonal, $\|b\|^2=\|p\|^2+\|b-p\|^2\ge\|p\|^2$. Ambil akar.
+30. Misalnya $a=(1,0)^T$, $b=(5,0)^T$. Proyeksi adalah $b$, panjang 5, lebih besar dari panjang $a=1$.
+31. $v_1\cdot v_2=-2+2=0$ dan kedua produk dengan $v_3$ nol. Norma $\sqrt5,\sqrt5,3$. Ortonormalisasi menghasilkan $(2,1,0)^T/\sqrt5$, $(-1,2,0)^T/\sqrt5$, dan $(0,0,1)^T$.
+32. Ortogonal karena $e_1\cdot0=0$, tetapi tidak bebas linear karena vektor nol berada dalam daftar.
+33. Teorema kebebasan menyatakan semua anggota bukan nol dari keluarga ortogonal bebas linear. Di $\mathbb R^n$ tidak mungkin ada lebih dari $n$ vektor bebas linear.
+34. $w\cdot v_1=10$, $w\cdot v_2=5$, norma kuadrat keduanya 5. Jadi koordinat $(2,1)^T$.
+35. Karena $v_i=\sqrt5u_i$, koordinat terhadap $(u_i)$ adalah $(2\sqrt5,\sqrt5)^T$.
+36. $e_1\cdot u_1=1/\sqrt2$ dan $e_1\cdot u_2=-1/\sqrt2$. Jadi koordinat $(1/\sqrt2,-1/\sqrt2)^T$.
+37. Norma kuadrat $4+9+16=29$, sehingga norma $\sqrt{29}$.
+38. Perluas produk dalam kombinasi dengan dirinya sendiri. Semua produk silang nol dan suku diagonal menjadi $c_i^2(v_i\cdot v_i)$.
+39. Koefisien terhadap $(1,1,0)^T$ adalah $4/2=2$, dan terhadap $(0,0,1)^T$ ialah 3. Proyeksi $p=(2,2,3)^T$. Residual $(2,-2,0)^T$.
+40. Jarak adalah norma residual: $\sqrt{4+4}=2\sqrt2$.
+41. Koefisien pertama $(1-1)/2=0$, koefisien kedua $8/4=2$. Proyeksi $p=(0,4,0)^T$.
+42. Ya. Koefisien pertama $(2+2)/2=2$, koefisien kedua $6/4=3/2$. Proyeksinya $2(1,0,1)^T+(3/2)(0,2,0)^T=b$.
+43. Masing-masing bernorma satu dan produk titik nol. Koefisien pertama $4/\sqrt2$, kedua $2/\sqrt2$. Proyeksi $(2,1,2,-1)^T$.
+44. Selisih $p-q$ berada di $W$ dan juga $W^\perp$, karena selisih residual ortogonal tetap ortogonal. Maka $(p-q)\cdot(p-q)=0$, sehingga $p=q$.
+45. Untuk $z\in W$, tulis $b-z=(b-p)+(p-z)$. Kedua suku ortogonal. Oleh Pythagoras, $\|b-z\|^2=\|b-p\|^2+\|p-z\|^2$. Nilai pertama minimal dan kesamaan terjadi tepat jika $z=p$.
+46. $U^TU=I$ karena kolom ortonormal. Maka $P^2=UU^TUU^T=UU^T=P$ dan $P^T=(UU^T)^T=UU^T=P$.
+
+#### 8. Evaluasi mandiri
+
+E1. Untuk $x=(1,-2,2)^T$, $y=(3,1,-1)^T$, hitung produk titik, kedua norma, dan cosinus sudut. Tentukan apakah sudutnya lancip, siku-siku, atau tumpul.
+
+E2. Untuk $a=(2,1)^T$, $b=(-3,-4)^T$, tentukan komponen skalar bertanda sepanjang $a/\|a\|$, panjang proyeksi, vektor proyeksi, dan residual. Periksa ortogonalitas residual.
+
+E3. Buktikan identitas transpos $(Ax)\cdot y=x\cdot(A^Ty)$ untuk $A$ berukuran $m\times n$, dengan menyebutkan ruang kedua vektor.
+
+E4. Buktikan Cauchy–Schwarz tanpa memakai definisi sudut. Jelaskan lengkap kapan kesamaan terjadi.
+
+E5. Jika $\|x\|=3,\|y\|=4$, dan $x\cdot y=2$, tentukan kedua norma $\|x+y\|,\|x-y\|$. Periksa identitas jajargenjang.
+
+E6. Ambil $x=(1,-2,-2)^T$. Temukan ketiga kosinus arah dan buktikan bahwa kuadratnya berjumlah satu.
+
+E7. Uji apakah $v_1=(2,1,-2)^T$ dan $v_2=(1,0,1)^T$ dapat dijadikan basis ortogonal dari bentangannya. Normalisasikan mereka dan tentukan koordinat $w=(4,1,0)^T$ terhadap kedua jenis basis.
+
+E8. Untuk $W=\operatorname{span}\{(1,0,1)^T,(0,1,0)^T\}$ dan $b=(5,3,1)^T$, tentukan proyeksi, residual, dan jarak dari $b$ ke $W$. Periksa syarat residual ortogonal terhadap basis.
+
+E9. Buktikan bahwa proyeksi tidak berubah jika arah $a$ diganti dengan $ca$ untuk sembarang $c\ne0$. Apakah komponen skalar bertanda sepanjang vektor satuan baru selalu sama?
+
+E10. Andaikan $W$ mempunyai basis ortonormal $(u_1,\ldots,u_p)$ dan $U=[\,u_1\ \cdots\ u_p\,]$. Buktikan bahwa $UU^Tb$ adalah satu-satunya vektor di $W$ yang paling dekat dengan $b$.
+
+#### 9. Pembahasan evaluasi
+
+E1. Produk titik $3-2-2=-1$; norma $x=3$, norma $y=\sqrt{11}$. Cosinus sudut $-1/(3\sqrt{11})$ negatif, jadi sudut tumpul.
+
+E2. Norma $a=\sqrt5$, produk titik $a\cdot b=-10$. Komponen bertanda $-10/\sqrt5=-2\sqrt5$, panjang proyeksi $2\sqrt5$. Proyeksi $p=(-10/5)(2,1)^T=(-4,-2)^T$. Residual $r=b-p=(1,-2)^T$ dan $a\cdot r=2-2=0$.
+
+E3. Jika $x\in\mathbb R^n$ dan $y\in\mathbb R^m$, maka $Ax,y$ berada di $\mathbb R^m$, sementara $x,A^Ty$ di $\mathbb R^n$. Hitung $(Ax)^Ty=x^TA^Ty=x^T(A^Ty)$.
+
+E4. Jika $x=0$, kesamaan otomatis. Untuk $x\ne0$, pilih $t=(x\cdot y)/\|x\|^2$. Definit positif memberi
+
+```math
+0\le\|y-tx\|^2=\|y\|^2-\frac{(x\cdot y)^2}{\|x\|^2}.
+```
+
+Kalikan dengan $\|x\|^2\gt 0$, lalu ambil akar tidak negatif. Kesamaan berlaku tepat ketika $y-tx=0$ atau $x=0$. Jadi kedua vektor tergantung linear, termasuk salah satu vektor nol.
+
+E5. $\|x+y\|^2=9+16+4=29$, $\|x-y\|^2=9+16-4=21$. Norma $\sqrt{29}$ dan $\sqrt{21}$. Jumlah kuadrat $29+21=50=2(9)+2(16)$.
+
+E6. Norma $x=3$. Kosinus arah $(1/3,-2/3,-2/3)$. Jumlah kuadrat $1/9+4/9+4/9=1$, sesuai Pythagoras pada komponen normalisasi.
+
+E7. Produk titik $2+0-2=0$, keduanya bukan nol, sehingga merupakan basis ortogonal dari bentangan. Norma 3 dan $\sqrt2$, sehingga basis ortonormal $(v_1/3,v_2/\sqrt2)$.
+
+Koordinat ortogonal:
+
+```math
+c_1=(8+1)/9=1,\qquad c_2=(4+0)/2=2.
+```
+
+Memang $v_1+2v_2=w$, sehingga $w$ berada di bentangan. Koordinat ortonormal $(3,2\sqrt2)^T$.
+
+E8. Koefisien proyeksi pertama $(5+1)/2=3$, koefisien kedua 3. Maka $p=(3,3,3)^T$ dan $r=(2,0,-2)^T$. Produk titik residual dengan basis pertama $2-2=0$, dengan basis kedua 0. Jarak $\|r\|=\sqrt8=2\sqrt2$.
+
+E9. Untuk $c\ne0$,
+
+```math
+\frac{(ca)\cdot b}{\|ca\|^2}(ca)
+=\frac{c^2(a\cdot b)a}{c^2\|a\|^2}
+=\frac{a\cdot b}{\|a\|^2}a.
+```
+
+Vektor satuan baru adalah $(c/\lvert c\rvert)(a/\|a\|)$. Karena itu komponen skalar bertanda sama ketika $c\gt 0$ dan berlawanan tanda ketika $c\lt 0$ (kecuali komponen semula nol).
+
+E10. $UU^Tb$ merupakan kombinasi linear anggota basis sehingga berada di $W$. Residual $r=b-UU^Tb$ memenuhi $U^Tr=U^Tb-U^TUU^Tb=0$, karena $U^TU=I$. Jadi residual ortogonal terhadap setiap basis dan seluruh $W$. Untuk setiap $z\in W$,
+
+```math
+\|b-z\|^2=\|r\|^2+\|UU^Tb-z\|^2\ge\|r\|^2.
+```
+
+Kesamaan hanya ketika $z=UU^Tb$. Maka titik terdekat ada dan unik.
+
+#### 10. Gerbang penguasaan dan kredit
+
+Anda siap melanjutkan ketika mampu menghitung produk titik dan norma dalam dimensi sembarang; membedakan sudut vektor dan sudut garis, komponen proyeksi bertanda dan panjangnya; membuktikan Cauchy–Schwarz beserta syarat kesamaan; dan memakai ortogonalitas untuk menurunkan Pythagoras serta rumus koordinat basis.
+
+Untuk proyeksi subruang, pastikan Anda dapat menunjukkan dua hal: kandidat proyeksi berada dalam subruang dan residualnya ortogonal terhadap semua anggota basis. Jika salah satu belum diperiksa, Anda belum membuktikan bahwa hasil tersebut benar-benar proyeksi.
+
+**Sumber utama.** Philip Korman, *Lectures on Linear Algebra and Its Applications*, manuskrip pengguna 15 Agustus 2023 (R5a), §5.1 hlm. cetak 129–133: produk dalam, norma, sudut, identitas transpos, proyeksi, Cauchy–Schwarz, Pythagoras, kosinus arah, serta keluarga latihan 1–10. §5.2 hlm. 134–137 dan latihan terkait hlm. 141–142: keluarga ortogonal/ortonormal, kebebasan, rumus koordinat, proyeksi subruang, ortogonalitas terhadap basis, dan jarak minimum. Hlm. 138–143 juga diperiksa untuk batas materi komplemen ortogonal, Fredholm, Gramian dan kuadrat terkecil; pembuktian lengkap materi-materi tersebut disusun pada bagian lanjutan.
+
+Koreksi istilah hlm. 129: $\|b\|\cos\theta$ ialah komponen bertanda, bukan panjang proyeksi tanpa nilai mutlak. Sudut dan proyeksi memerlukan vektor arah bukan nol. Bukti Cauchy–Schwarz hlm. 132 diperjelas dengan membedakan kasus nol, akar berbeda versus akar ganda, dan syarat kesamaan. Pada latihan mengenai sudut lancip, sudut antara garis dibedakan dari sudut vektor konvensional pada $[0,\pi]$. Bukti serta latihan baru disusun secara orisinal berdasarkan struktur sumber.
+
+### Bab 8.1 B — Komplemen ortogonal, alternatif Fredholm dan matriks Gram
+
+Pada unit sebelumnya kita mempelajari ortogonalitas dan proyeksi. Sekarang kita menggunakan keduanya untuk menjawab persoalan yang lebih struktural: mengapa suatu sistem linear inkonsisten, bagaimana ruang baris dan kolom saling berhubungan dengan ruang nol, dan bagaimana mengukur besarnya bangun berdimensi tinggi dari hasil kali titik.
+
+Sepanjang naskah ini kita menggunakan ruang $\mathbb R^n$ dengan hasil kali dalam Euclidean standar $u\cdot v=u^Tv$. Transpose berperan sebagai adjoint untuk hasil kali dalam tersebut. Untuk ruang kompleks atau hasil kali dalam lain, bentuk adjoint perlu disesuaikan.
+
+#### 6. Komplemen ortogonal, dekomposisi, hubungan dimensi dan komplemen ganda
+
+##### Definisi
+
+Untuk suatu subruang $W\subseteq\mathbb R^n$, definisikan
+
+```math
+W^\perp=\{z\in\mathbb R^n:
+z\cdot w=0\text{ untuk setiap }w\in W\}.
+```
+
+Simbol $\perp$ berarti tegak lurus atau ortogonal. Kata komplemen berarti pelengkap. Komplemen ortogonal bukan komplemen himpunan biasa: komplemen himpunan $\mathbb R^n\setminus W$ terdiri dari titik yang tidak berada dalam $W$, sedangkan komplemen ortogonal terdiri dari semua vektor yang tegak lurus pada setiap anggota $W$.
+
+Sebagai contoh pada bidang, jika $W$ sumbu horizontal, maka $W^\perp$ adalah sumbu vertikal. Namun komplemen himpunan $W$ adalah seluruh bidang kecuali sumbu horizontal, bukan hanya sumbu vertikal.
+
+Vektor nol berada di $W$ maupun $W^\perp$. Jadi kedua subruang tidak terpisah sebagai himpunan, tetapi irisannya minimal.
+
+##### Komplemen ortogonal adalah subruang
+
+Ambil $z_1,z_2\in W^\perp$ dan skalar $\alpha,\beta\in\mathbb R$. Untuk setiap $w\in W$,
+
+```math
+(\alpha z_1+\beta z_2)\cdot w
+=\alpha(z_1\cdot w)+\beta(z_2\cdot w)=0.
+```
+
+Jadi $\alpha z_1+\beta z_2\in W^\perp$. Karena nol juga anggota, $W^\perp$ adalah subruang.
+
+Perhatikan bahwa definisi memuat syarat "untuk setiap $w$". Tegak lurus terhadap satu vektor yang kebetulan berada di $W$ belum cukup untuk menyatakan tegak lurus terhadap seluruh $W$.
+
+##### Cukup memeriksa pembangun atau basis
+
+Jika $W=\operatorname{span}(w_1,\ldots,w_k)$, maka
+
+```math
+z\in W^\perp
+\quad\Longleftrightarrow\quad
+z\cdot w_i=0\text{ untuk semua }i.
+```
+
+Arah pertama segera benar karena setiap $w_i$ anggota $W$.
+
+Arah sebaliknya: ambil $w$ sembarang dalam $W$. Ada skalar $c_i$ dengan $w=\sum_i c_iw_i$. Maka
+
+```math
+z\cdot w=\sum_i c_i(z\cdot w_i)=0.
+```
+
+Tidak diperlukan pembangun yang ortogonal atau independen untuk pengujian ini. Jika ada pembangun redundan, persamaan terkait mungkin juga redundan.
+
+##### Menghitung $W^\perp$ melalui sistem homogen
+
+Ambil $W=\operatorname{span}((1,1,0,2),(0,1,-1,1))$ dalam $\mathbb R^4$.
+
+Vektor $z=(z_1,z_2,z_3,z_4)$ berada di $W^\perp$ tepat bila
+
+```math
+z_1+z_2+2z_4=0,\qquad z_2-z_3+z_4=0.
+```
+
+Pilih $z_3=s,z_4=t$. Persamaan kedua memberi $z_2=s-t$. Persamaan pertama memberi $z_1=-s-t$.
+
+Maka
+
+```math
+W^\perp=\operatorname{span}\{(-1,1,1,0),(-1,-1,0,1)\}.
+```
+
+Kedua vektor pembangun independen karena komponen ketiga dan keempat membentuk pasangan standar. Maka dimensi $W^\perp$ adalah 2.
+
+W mempunyai dimensi 2 karena dua pembangun awal independen (komponen pertama berbeda). Hasil sesuai dengan teorema dimensi yang akan dibuktikan segera.
+
+##### Irisan trivial
+
+Jika $w\in W\cap W^\perp$, karena $w$ sendiri anggota $W$, definisi $W^\perp$ memberi
+
+```math
+w\cdot w=0.
+```
+
+Norma Euclidean bersifat definit positif, sehingga $w=0$. Jadi
+
+```math
+W\cap W^\perp=\{0\}.
+```
+
+Sifat hasil kali dalam definit positif penting. Pada bentuk bilinear tak definit, suatu vektor bukan nol dapat memiliki hasil kali dengan dirinya nol, sehingga argumen ini tidak berlaku tanpa syarat.
+
+##### Lemma keberadaan basis ortonormal
+
+Untuk membuktikan dekomposisi, kita perlu mengetahui bahwa setiap subruang berdimensi berhingga mempunyai basis ortonormal. Berikut bukti keberadaan singkat (algoritma Gram–Schmidt penuh dan analisisnya menyusul pada unit berikutnya).
+
+Ambil basis $a_1,\ldots,a_k$ dari $W$ dengan $k\gt 0$. Normalisasi $a_1$ untuk mendapat $q_1$.
+
+Andaikan telah diperoleh $q_1,\ldots,q_j$ ortonormal dengan span sama dengan $a_1,\ldots,a_j$. Bentuk
+
+```math
+v=a_{j+1}-\sum_{i=1}^j(a_{j+1}\cdot q_i)q_i.
+```
+
+Dari ortonormalitas, dot product $v$ dengan setiap $q_i$ adalah nol. Vektor $v$ tidak nol, karena jika nol, $a_{j+1}$ merupakan kombinasi pembangun terdahulu, bertentangan dengan independensi basis.
+
+Maka $q_{j+1}=v/\|v\|$ terdefinisi, ortonormal terhadap vektor terdahulu, dan menambah span tepat sebesar satu arah baru. Induksi berhingga menyelesaikan bukti.
+
+Untuk $W=\{0\}$, basisnya kosong. Klaim ini tetap benar dengan penjumlahan kosong bernilai nol.
+
+##### Teorema dekomposisi ortogonal
+
+Untuk setiap $W\subseteq\mathbb R^n$ subruang, berlaku
+
+```math
+\mathbb R^n=W\oplus W^\perp.
+```
+
+Artinya setiap $x\in\mathbb R^n$ dapat ditulis secara unik sebagai
+
+```math
+x=p+r,\qquad p\in W,\quad r\in W^\perp.
+```
+
+**Keberadaan.** Ambil basis ortonormal $q_1,\ldots,q_k$ dari $W$. Tentukan
+
+```math
+p=\sum_{i=1}^k(x\cdot q_i)q_i,\qquad r=x-p.
+```
+
+Jelas $p\in W$. Untuk setiap $j$,
+
+```math
+r\cdot q_j=x\cdot q_j-(x\cdot q_j)=0.
+```
+
+Karena basis membangun $W$, $r\in W^\perp$.
+
+**Keunikan.** Jika $x=p_1+r_1=p_2+r_2$, maka $p_1-p_2=r_2-r_1$. Ruas kiri anggota $W$, ruas kanan anggota $W^\perp$. Irisan kedua subruang hanya nol. Maka masing-masing komponen sama.
+
+Vektor $p$ adalah proyeksi ortogonal $x$ pada $W$. Vektor $r$ adalah proyeksi ortogonal $x$ pada $W^\perp$. Ini bukan dua proyeksi yang dihitung dengan aturan arbitrer; keduanya harus berjumlah $x$ karena dekomposisi unik.
+
+##### Dimensi dan komplemen ganda
+
+Jika dimensi $W=k$, ambil basis $\mathcal B$ dari $W$ dan basis $\mathcal D$ dari $W^\perp$. Karena ruang merupakan jumlah langsung, gabungan basis tersebut membangun seluruh ruang dan independen: jika kombinasi keduanya nol, perpindahkan satu kombinasi ke sisi lain, sehingga berada dalam irisan nol. Independensi masing-masing basis kemudian membuat semua koefisien nol.
+
+Maka jumlah kardinalitas kedua basis adalah $n$:
+
+```math
+\dim W+\dim W^\perp=n.
+```
+
+Karena simetri dot product, setiap $w\in W$ ortogonal terhadap setiap anggota $W^\perp$. Jadi $W\subseteq(W^\perp)^\perp$. Dari teorema dimensi,
+
+```math
+\dim(W^\perp)^\perp=n-\dim W^\perp=\dim W.
+```
+
+Dua subruang berhingga dengan relasi inklusi dan dimensi sama harus identik. Maka
+
+```math
+(W^\perp)^\perp=W.
+```
+
+Komplemen ganda bekerja seperti mengambil pelengkap dua kali, tetapi buktinya berasal dari ortogonalitas dan dimensi, bukan aturan komplemen himpunan biasa.
+
+##### Kasus batas dan keterbalikan inklusi
+
+Jika $W=\{0\}$, semua vektor ortogonal terhadap nol, sehingga $W^\perp=\mathbb R^n$. Jika $W=\mathbb R^n$, vektor yang ortogonal terhadap seluruh ruang harus ortogonal terhadap dirinya, sehingga $W^\perp=\{0\}$.
+
+Jika $U\subseteq W$, setiap vektor yang ortogonal terhadap seluruh $W$ pasti ortogonal terhadap seluruh $U$. Maka $W^\perp\subseteq U^\perp$.
+
+Perlu diperhatikan bahwa arah inklusi terbalik. Semakin banyak arah yang harus ditegaklurusi, semakin kecil ruang vektor yang memenuhi syarat.
+
+Secara langsung,
+
+```math
+(U+W)^\perp=U^\perp\cap W^\perp.
+```
+
+Sebab $z$ ortogonal terhadap semua jumlah $u+w$ tepat bila ia ortogonal masing-masing terhadap semua $u$ dan $w$ (ambil salah satu komponen nol untuk arah pertama).
+
+Ambil komplemen ganda untuk memperoleh
+
+```math
+(U\cap W)^\perp=U^\perp+W^\perp.
+```
+
+Jumlah pada ruas kanan tidak harus langsung. Misalnya jika $U=W$, kedua komplemen sama dan irisannya dapat bukan nol.
+
+##### Contoh dekomposisi dan jarak
+
+Ambil bidang $W=\{x\in\mathbb R^3:x_1+x_2+x_3=0\}$, sehingga $W^\perp=\operatorname{span}((1,1,1))$.
+
+Untuk $b=(3,2,1)$, proyeksi ke garis normal adalah
+
+```math
+r=\frac{3+2+1}{3}(1,1,1)=(2,2,2).
+```
+
+Proyeksi pada bidang adalah $p=b-r=(1,0,-1)$, yang memang memenuhi persamaan bidang. Jarak $b$ ke bidang adalah $\|r\|=2\sqrt3$.
+
+Untuk $w\in W$ sembarang, kita memiliki
+
+```math
+\|b-w\|^2=\|(b-p)+(p-w)\|^2
+=\|b-p\|^2+\|p-w\|^2.
+```
+
+Kedua suku ortogonal karena yang pertama dalam $W^\perp$ dan kedua dalam $W$. Maka $p$ adalah titik terdekat yang **unik**, tidak hanya salah satu titik yang jaraknya minimum.
+
+#### 7. Hubungan ruang kolom, kernel transpose, dan rank baris
+
+##### Empat subruang yang perlu dibedakan
+
+Untuk matriks $A$ berukuran $m\times n$:
+
+| Subruang | Ruang tempat ia berada |
+| --- | --- |
+| Ruang kolom $C(A)$ | $\mathbb R^m$ |
+| Kernel $N(A)$ | $\mathbb R^n$ |
+| Ruang kolom $C(A^T)$, setara ruang baris $A$ | $\mathbb R^n$ |
+| Kernel transpose $N(A^T)$ | $\mathbb R^m$ |
+
+Ruang kolom mengandung semua vektor keluaran $Ax$. Kernel mengandung semua input yang dipetakan ke nol. Kernel transpose sering disebut *left null space* atau ruang nol kiri karena $A^Tz=0$ ekuivalen dengan $z^TA=0$.
+
+Jangan menyamakan kernel $A$ dengan kernel $A^T$. Jika $m\ne n$, keduanya bahkan berada di ruang yang berbeda.
+
+##### Teorema ruang kolom
+
+**Teorema.**
+
+```math
+C(A)^\perp=N(A^T).
+```
+
+Bukti menggunakan dua inklusi.
+
+**Arah pertama.** Misalkan $z\in C(A)^\perp$. Setiap $Ax$ adalah anggota $C(A)$, sehingga untuk semua $x\in\mathbb R^n$,
+
+```math
+0=z\cdot Ax=z^TAx=(A^Tz)^Tx.
+```
+
+Pilih $x=A^Tz\in\mathbb R^n$. Maka $\|A^Tz\|^2=0$, sehingga $A^Tz=0$. Jadi $z\in N(A^T)$.
+
+**Arah sebaliknya.** Jika $z\in N(A^T)$, untuk setiap $x$ berlaku
+
+```math
+z\cdot Ax=(A^Tz)^Tx=0.
+```
+
+Maka $z$ tegak lurus terhadap semua keluaran $Ax$, yaitu seluruh ruang kolom. Jadi $z\in C(A)^\perp$.
+
+Teorema terbukti untuk matriks ukuran sembarang.
+
+Dengan komplemen ganda diperoleh
+
+```math
+C(A)=N(A^T)^\perp.
+```
+
+Mengganti $A$ dengan $A^T$ dalam teorema pertama memberi
+
+```math
+C(A^T)^\perp=N(A),\qquad
+C(A^T)=N(A)^\perp.
+```
+
+Kita memperoleh dekomposisi ortogonal pada domain dan kodomain:
+
+```math
+\mathbb R^n=C(A^T)\oplus N(A),
+\qquad
+\mathbb R^m=C(A)\oplus N(A^T).
+```
+
+##### Rank baris sama dengan rank kolom
+
+Dengan $C(A^T)=N(A)^\perp$, teorema dimensi memberi
+
+```math
+\dim C(A^T)=n-\dim N(A).
+```
+
+Rank-nullity yang telah dibuktikan sebelumnya memberi $n-\dim N(A)=\operatorname{rank}A=\dim C(A)$. Maka
+
+```math
+\operatorname{rank}A^T=\operatorname{rank}A.
+```
+
+Karena ruang kolom $A^T$ merupakan ruang baris $A$ (baris diperlakukan sebagai vektor kolom transposenya), rank baris sama dengan rank kolom. Ini pembuktian geometris terhadap hasil yang sebelumnya dapat diperoleh dari eliminasi.
+
+Jika $r=\operatorname{rank}A$, maka
+
+```math
+\dim N(A)=n-r,\qquad
+\dim N(A^T)=m-r.
+```
+
+Jumlah dimensi keempat subruang adalah $r+r+(n-r)+(m-r)=m+n$. Ini bukan klaim bahwa empat subruang berada bersama dalam satu ruang berdimensi $m+n$; terdapat dua dekomposisi yang berbeda, satu pada domain dan satu pada kodomain.
+
+##### Contoh matriks persegi panjang
+
+Ambil
+
+```math
+A=\begin{bmatrix}
+1&2&0\\
+0&1&1\\
+1&3&1\\
+2&4&0
+\end{bmatrix}.
+```
+
+Baris ketiga adalah jumlah baris pertama dan kedua; baris keempat dua kali baris pertama. Dua baris pertama independen, jadi rank 2.
+
+Untuk kernel, persamaan bebas redundansi adalah $x_1+2x_2=0$ dan $x_2+x_3=0$. Ambil $x_2=t$, maka
+
+```math
+N(A)=\operatorname{span}\{(-2,1,-1)\}.
+```
+
+Ruang baris
+
+```math
+C(A^T)=\operatorname{span}\{(1,2,0),(0,1,1)\}.
+```
+
+Ruang kolom mempunyai basis kolom 1 dan 2:
+
+```math
+c_1=(1,0,1,2)^T,\qquad c_2=(2,1,3,4)^T.
+```
+
+Kolom 3 adalah $c_2-2c_1$. Maka kernel transpose diperoleh dari syarat $z\cdot c_1=z\cdot c_2=0$:
+
+```math
+z_1+z_3+2z_4=0,\qquad
+2z_1+z_2+3z_3+4z_4=0.
+```
+
+Pilih $z_3=s,z_4=t$, lalu $z_1=-s-2t$, $z_2=-s$. Sehingga
+
+```math
+N(A^T)=\operatorname{span}\{(-1,-1,1,0),(-2,0,0,1)\}.
+```
+
+Periksa: dimensi ruang kodomain 4, rank 2 dan nullity transpose 2; dimensi domain 3, rank 2 dan nullity 1.
+
+##### Mengapa hasil ini berguna untuk mendeskripsikan kendala?
+
+Setiap vektor dalam kernel transpose memberikan satu relasi linear yang harus dipenuhi semua keluaran $b=Ax$:
+
+```math
+z^Tb=z^TAx=0.
+```
+
+Untuk contoh di atas, dua basis kernel kiri memberi
+
+```math
+-b_1-b_2+b_3=0,\qquad-2b_1+b_4=0.
+```
+
+Jadi setiap keluaran harus memiliki $b_3=b_1+b_2$ dan $b_4=2b_1$. Karena komplemen ganda telah dibuktikan, syarat ini bukan hanya perlu, melainkan juga cukup. Bagian selanjutnya menempatkan fakta ini dalam teorema alternatif Fredholm.
+
+#### 8. Alternatif Fredholm dimensi berhingga, persegi dan persegi panjang
+
+Alternatif Fredholm berasal dari nama matematikawan Erik Ivar Fredholm, yang mengembangkan teori persamaan integral. Kita mempelajari versi matriks berhingga, bukan teori operator integral tak berhingga dimensi.
+
+Kata alternatif menunjukkan bahwa struktur solusi terpecah ke beberapa kemungkinan bergantung pada kernel dan kendala terhadap ruas kanan.
+
+##### Kriteria kesesuaian yang lengkap
+
+Untuk $A$ berukuran $m\times n$ dan $b\in\mathbb R^m$, sistem $Ax=b$ konsisten tepat jika
+
+```math
+b\perp N(A^T),
+```
+
+yaitu $z^Tb=0$ untuk setiap $z$ yang memenuhi $A^Tz=0$.
+
+**Bukti.** Sistem konsisten tepat bila $b\in C(A)$. Dari teorema sebelumnya,
+
+```math
+C(A)=N(A^T)^\perp.
+```
+
+Kedua kondisi itu sama. Selesai.
+
+Ini berlaku bahkan jika matriks nol, persegi panjang, singular atau rank penuh. Tidak ada asumsi bahwa invers matriks persegi tersedia.
+
+Sebagai pemeriksaan, bila $z_1,\ldots,z_k$ basis kernel transpose, cukup memeriksa $z_i^Tb=0$ untuk setiap $i$ karena setiap $z$ merupakan kombinasi linear basis tersebut.
+
+##### Sertifikat inkonsistensi
+
+Jika kita dapat menemukan $z$ dengan
+
+```math
+A^Tz=0,\qquad z^Tb\ne0,
+```
+
+maka sistem inkonsisten. Bukti tanpa eliminasi lanjut: bila $Ax=b$ mempunyai solusi, maka
+
+```math
+z^Tb=z^TAx=(A^Tz)^Tx=0,
+```
+
+kontradiksi.
+
+Sebaliknya, jika sistem inkonsisten, karena $b\notin N(A^T)^\perp$, ada anggota kernel transpose yang dot product-nya dengan $b$ bukan nol. Jadi selalu ada sertifikat semacam itu dalam ruang berhingga.
+
+Satu pilihan kanonik adalah residu ortogonal: tulis $b=p+r$, $p\in C(A)$, $r\in N(A^T)$. Jika tidak konsisten, $r\ne0$, dan
+
+```math
+r^Tb=r^T(p+r)=\|r\|^2\gt 0.
+```
+
+Sertifikat berbeda dari solusi; ia adalah bukti bahwa solusi tidak mungkin.
+
+##### Seluruh keluarga solusi
+
+Jika ada solusi khusus $x_0$ dari $Ax=b$, maka untuk setiap $h\in N(A)$,
+
+```math
+A(x_0+h)=b.
+```
+
+Sebaliknya, jika $x$ merupakan solusi, $A(x-x_0)=0$, sehingga $x-x_0\in N(A)$. Jadi
+
+```math
+\{x:Ax=b\}=x_0+N(A).
+```
+
+Jika kernel trivial, solusi yang ada unik. Jika kernel tidak trivial dan sistem konsisten, ada tak berhingga solusi real yang berbeda.
+
+Perhatikan bahwa formula ini memerlukan **keluarga seluruh kernel**, bukan hanya sebuah vektor homogen tetap apabila dimensi kernel lebih dari satu. Untuk basis $h_1,\ldots,h_s$ dari kernel, bentuk lengkapnya
+
+```math
+x=x_0+t_1h_1+\cdots+t_sh_s,\qquad
+t_i\in\mathbb R.
+```
+
+##### Kasus persegi: formulasi Fredholm klasik
+
+Jika $A$ berukuran $n\times n$, terdapat dua kemungkinan struktural:
+
+1. $A$ invertibel. Kedua kernel trivial dan setiap $b$ mempunyai solusi unik.
+2. $A$ singular. Kedua kernel mempunyai dimensi sama yang positif karena rank $A$ sama dengan rank $A^T$. Sistem hanya konsisten untuk $b\perp N(A^T)$, dan ketika konsisten terdapat tak berhingga solusi.
+
+Kondisi $b\perp N(A^T)$ berbeda dari $b\perp N(A)$ walaupun kedua kernel mempunyai dimensi sama. Mereka tidak harus merupakan subruang yang sama.
+
+##### Contoh persegi singular tidak simetris
+
+Ambil
+
+```math
+A=\begin{bmatrix}1&2\\3&6\end{bmatrix}.
+```
+
+Kernel kanan:
+
+```math
+N(A)=\operatorname{span}\{(-2,1)\}.
+```
+
+Kernel kiri:
+
+```math
+N(A^T)=\operatorname{span}\{(-3,1)\}.
+```
+
+Syarat konsistensi adalah $-3b_1+b_2=0$, yakni $b_2=3b_1$.
+
+Untuk $b=(2,6)$, pilih $x_0=(2,0)$. Semua solusi
+
+```math
+x=(2,0)+t(-2,1).
+```
+
+Untuk $b=(2,4)$, kondisi kernel kanan kebetulan terpenuhi karena $(-2,1)\cdot(2,4)=0$, tetapi kondisi kernel kiri tidak terpenuhi: $(-3,1)\cdot(2,4)=-2$. Sistem inkonsisten.
+
+Contoh ini memperlihatkan mengapa transpose dalam alternatif Fredholm tidak boleh dihilangkan.
+
+##### Kasus persegi panjang
+
+Ambil rank $r$ dari matriks $m\times n$.
+
+| Kondisi | Kesimpulan |
+| --- | --- |
+| $r=m$ | Semua $b\in\mathbb R^m$ tercapai (surjektif) |
+| $r\lt m$ | Hanya $b\perp N(A^T)$ yang tercapai |
+| $r=n$ | Setiap $b$ yang tercapai memiliki solusi unik |
+| $r\lt n$ | Setiap $b$ yang tercapai memiliki tak berhingga solusi |
+
+Kedua pasangan kondisi berdiri sendiri: rank penuh baris menentukan keberadaan untuk **semua** $b$, rank penuh kolom menentukan keunikan **jika** solusi ada.
+
+Untuk matriks tinggi $m\gt n$ dengan rank penuh kolom, kernel kanan trivial tetapi kernel kiri tidak trivial. Artinya beberapa $b$ tidak dapat dicapai, tetapi jika dapat dicapai solusi unik.
+
+Untuk matriks lebar $n\gt m$ dengan rank penuh baris, kernel kiri trivial tetapi kernel kanan tidak trivial. Semua $b$ dapat dicapai, tetapi tak berhingga solusi masing-masing.
+
+Matriks persegi adalah kasus khusus ketika kedua kondisi rank penuh terjadi bersamaan.
+
+##### Contoh matriks tinggi
+
+Ambil $A$ berukuran $3\times2$:
+
+```math
+A=\begin{bmatrix}1&0\\0&1\\2&-1\end{bmatrix}.
+```
+
+Kolom independen. Kernel transpose adalah span dari $z=(-2,1,1)$, karena $A^Tz=(0,0)^T$.
+
+Kriteria $-2b_1+b_2+b_3=0$, yakni $b_3=2b_1-b_2$. Untuk $b=(3,1,5)$ sistem konsisten dan solusi unik $(3,1)$. Untuk $b=(3,1,4)$ tidak konsisten; $z^Tb=-1$ menjadi sertifikat.
+
+##### Contoh matriks lebar
+
+Ambil
+
+```math
+A=\begin{bmatrix}1&2&1\\0&1&-1\end{bmatrix}.
+```
+
+Rank 2, sama dengan jumlah baris. Maka setiap $b$ dapat dicapai. Kernel kanan dari $x_2-x_3=0$ dan $x_1+2x_2+x_3=0$ ialah $\operatorname{span}((-3,1,1))$.
+
+Untuk $b=(4,2)$, pilih $x_3=0$, sehingga $x_2=2,x_1=0$. Keluarga
+
+```math
+x=(0,2,0)+t(-3,1,1).
+```
+
+Kernel kiri trivial karena rank penuh baris, sehingga tidak terdapat kendala ruas kanan nontrivial.
+
+##### Model dengan persamaan yang berkaitan
+
+Misalnya pengukuran ideal memenuhi
+
+```math
+x+y=b_1,\qquad x-y=b_2,\qquad 2x=b_3.
+```
+
+Baris ketiga adalah jumlah baris pertama dan kedua. Maka setiap pembacaan yang kompatibel harus memenuhi $b_3=b_1+b_2$.
+
+Vektor $z=(-1,-1,1)$ berada di kernel transpose dan memuat kendala tersebut. Jika data pengukuran $(3,1,5)$, misalnya, tidak ada solusi tepat.
+
+Mengetahui sistem inkonsisten tidak berarti perhitungannya rusak. Bisa jadi data atau model tidak memungkinkan semua syarat dipenuhi bersama. Pada pembahasan kuadrat terkecil nanti, kita akan mencari keluaran terbaik yang dapat dicapai melalui proyeksi, tetapi metode itu bukan solusi tepat terhadap sistem inkonsisten.
+
+#### 9. Matriks Gram, definit positif, determinan Gram dan volume
+
+##### Definisi
+
+Untuk vektor $a_1,\ldots,a_k$ di $\mathbb R^m$, definisikan matriks Gram
+
+```math
+G=(a_i\cdot a_j)_{i,j=1}^k.
+```
+
+Nama ini berasal dari matematikawan Jørgen Pedersen Gram. Matriks tersebut mencatat semua hasil kali titik antara vektor-vektor yang diberikan. Jika $A=[a_1\ \cdots\ a_k]$ berukuran $m\times k$, maka
+
+```math
+G=A^TA.
+```
+
+Entri $(i,j)$ dari hasil kali itu memang $a_i^Ta_j$. Matriks Gram berukuran $k\times k$, bukan $m\times m$, dan selalu simetris.
+
+Contoh, $a=(1,2,0)$ dan $b=(2,1,2)$ memberi $a\cdot a=5$, $b\cdot b=9$, $a\cdot b=4$. Maka
+
+```math
+G=\begin{bmatrix}5&4\\4&9\end{bmatrix}.
+```
+
+##### Semidefinit dan definit positif
+
+Matriks real simetris $G$ disebut semidefinit positif (*positive semidefinite*, PSD) jika $x^TGx\ge0$ untuk semua $x$. Ia disebut definit positif (*positive definite*, PD) jika $x^TGx\gt 0$ untuk setiap $x\ne0$.
+
+Kata definit menunjukkan ketegasan tanda bentuk kuadratik; "semi" mengizinkan nilai nol pada vektor bukan nol.
+
+Matriks Gram selalu PSD, karena
+
+```math
+x^TGx=x^TA^TAx=\|Ax\|^2\ge0.
+```
+
+Ini juga membuktikan $G$ definit positif jika dan hanya jika kolom-kolom $A$ independen.
+
+- Jika kolom independen, $Ax\ne0$ untuk $x\ne0$, jadi kuadrat norma positif.
+- Jika kolom dependen, ada $x\ne0$ dengan $Ax=0$, sehingga $x^TGx=0$ dan syarat definit positif gagal.
+
+##### Kernel Gram
+
+Kita memiliki identitas
+
+```math
+N(A^TA)=N(A).
+```
+
+Jika $Ax=0$, tentu $A^TAx=0$. Jika $A^TAx=0$, kalikan dari kiri dengan $x^T$. Hasilnya $\|Ax\|^2=0$, sehingga $Ax=0$.
+
+Dengan demikian $A^TA$ invertibel tepat jika kolom $A$ independen. Dari rank-nullity pada domain sama,
+
+```math
+\operatorname{rank}(A^TA)=\operatorname{rank}A.
+```
+
+Bahkan $C(A^TA)=C(A^T)$: kedua ruang adalah komplemen ortogonal dari kernel yang sama, menggunakan teorema ruang kolom dan fakta Gram simetris.
+
+##### Determinan Gram
+
+Determinan $\det G$ disebut determinan Gram atau Gramian. Beberapa buku memakai *Gramian* sebagai nama matriks $G$ sendiri; di sini kita membedakan matriks Gram ($G$) dan determinan Gram ($\det G$).
+
+Karena $G$ selalu persegi, determinannya nol tepat jika $G$ singular, yaitu tepat jika kolom-kolom $A$ dependen. Kita akan membuktikan makna geometrisnya, tanpa mengasumsikan teorema faktorisasi QR penuh.
+
+##### Volume dua vektor
+
+Untuk dua vektor $a,b$ dalam ruang Euclidean, luas jajargenjang yang dibangunnya adalah panjang alas $\|a\|$ dikali tinggi tegak lurus. Jika $a\ne0$, tinggi adalah norma residu setelah memproyeksikan $b$ pada $a$:
+
+```math
+h=b-\frac{a\cdot b}{a\cdot a}a.
+```
+
+Kuadrat luas:
+
+```math
+\|a\|^2\|h\|^2
+=\|a\|^2\|b\|^2-(a\cdot b)^2
+=\det\begin{bmatrix}a\cdot a&a\cdot b\\b\cdot a&b\cdot b\end{bmatrix}.
+```
+
+Jika $a=0$, luas dan determinan Gram keduanya nol, sehingga rumus tetap benar tanpa menggunakan proyeksi yang membagi dengan nol. Ini berlaku di $\mathbb R^m$ untuk semua $m$, bukan hanya tiga dimensi.
+
+Untuk contoh $a=(1,2,0),b=(2,1,2)$, determinan Gram $45-16=29$. Luas $\sqrt{29}$.
+
+##### Volume umum melalui ortogonalitas
+
+Untuk $k$ vektor independen di $\mathbb R^m$, dengan $k\le m$, volume $k$-dimensi dari paralelotop (*parallelotope*) yang dibentangnya didefinisikan sebagai hasil kali panjang alas dan tinggi-tinggi berturut-turut dalam subruang yang dibangun.
+
+Uraian keberadaan basis ortonormal dari bagian 6 menghasilkan vektor ortogonal bukan nol $v_i$ dengan
+
+```math
+v_1=a_1,\qquad
+v_j=a_j-\sum_{i\lt j}
+\frac{a_j\cdot v_i}{v_i\cdot v_i}v_i.
+```
+
+Setiap $v_j$ adalah residu tegak lurus dari sisi ke-$j$ terhadap span sisi sebelumnya. Panjang $\|v_j\|$ adalah tinggi untuk langkah dimensi ke-$j$.
+
+Maka
+
+```math
+\operatorname{Vol}_k=\prod_{j=1}^k\|v_j\|.
+```
+
+Persamaan konstruksi dapat disusun $A=VT$, dengan $V=[v_1\ \cdots\ v_k]$ dan $T$ segitiga atas satuan: setiap $a_j$ sama dengan $v_j$ ditambah kombinasi $v_i$ sebelumnya. Diagonal $T$ semuanya 1.
+
+Karena kolom $V$ ortogonal,
+
+```math
+V^TV=\operatorname{diag}(\|v_1\|^2,\ldots,\|v_k\|^2).
+```
+
+Maka
+
+```math
+\begin{aligned}
+\det(A^TA)
+&=\det(T^TV^TVT)\\
+&=\det(T^T)\det(V^TV)\det(T)\\
+&=\prod_{j=1}^k\|v_j\|^2
+=\operatorname{Vol}_k^2.
+\end{aligned}
+```
+
+Kedua determinan $T$ dan $T^T$ bernilai 1. Jadi
+
+```math
+\boxed{\operatorname{Vol}_k=\sqrt{\det G}}.
+```
+
+Jika vektor dependen, bangun terletak pada subruang berdimensi kurang dari $k$ sehingga volume $k$-dimensi nol. Determinan Gram juga nol. Tidak perlu membagi dengan residu nol untuk menangani kasus ini.
+
+Jika $k\gt m$, vektor selalu dependen, jadi volume $k$-dimensi yang dimaksud nol. Jika $k=1$, matriks Gram $[\|a_1\|^2]$ dan formulanya memberi panjang $\|a_1\|$. Untuk koleksi kosong, konvensi determinan matriks $0\times0$ dan hasil kali kosong bernilai 1 memberi volume nol dimensi 1; ini konvensi aljabar-geometri yang konsisten, bukan panjang atau luas fisik biasa.
+
+##### Relasi dengan determinan persegi
+
+Jika $m=k$ dan $A$ persegi, maka
+
+```math
+\det(A^TA)=(\det A)^2,
+```
+
+sehingga $\operatorname{Vol}_m=|\det A|$, sesuai rumus sebelumnya. Untuk $m\gt k$, determinan $A$ biasa tidak terdefinisi, tetapi Gram tetap persegi dan mengukur volume dalam subruang yang dibentang.
+
+Contoh tiga vektor di $\mathbb R^4$:
+
+```math
+a_1=(1,1,0,0),\quad
+a_2=(1,0,1,0),\quad
+a_3=(0,1,1,1).
+```
+
+Matriks Gram
+
+```math
+G=\begin{bmatrix}2&1&1\\1&2&1\\1&1&3\end{bmatrix}.
+```
+
+Determinan $2(6-1)-(3-1)+(1-2)=10-2-1=7$. Volume tiga dimensi $\sqrt7$, meskipun vektor berada dalam ruang empat dimensi.
+
+##### Akibat untuk perubahan pembangun
+
+Jika kita mengganti kumpulan kolom dengan $A'=AS$ untuk matriks $S$ persegi berukuran $k$ invertibel, Gram baru
+
+```math
+G'=(AS)^TAS=S^TGS.
+```
+
+Jadi $\det G'=(\det S)^2\det G$. Volume dikalikan $|\det S|$. Jika transformasi ruang sekitar adalah ortogonal $Q$ dengan $Q^TQ=I$, maka $(QA)^T(QA)=G$. Jadi panjang, sudut, semua entri Gram dan volume dipertahankan.
+
+Ini berbeda dari similaritas $S^{-1}GS$; perubahan Gram menggunakan transpose pada satu sisi, karena matriks Gram merepresentasikan hasil kali dalam antara pembangun, bukan matriks transformasi linear dari satu basis ke basis yang sama.
+
+##### Batas perhitungan praktis
+
+Matriks $A^TA$ sangat berguna untuk menyelidiki independensi kolom. Akan tetapi, dalam aritmetika floating-point, kolom yang hampir dependen dapat membuat Gram dekat singular. Membentuk Gram secara eksplisit tidak selalu pilihan numerik terbaik untuk menyelesaikan sistem aproksimasi.
+
+Unit berikutnya akan membangun Gram–Schmidt dan faktorisasi QR secara penuh, kemudian kuadrat terkecil. Bukti volume di sini hanya memerlukan lemma ortogonalisasi berhingga yang telah dijelaskan dan identitas determinan.
+
+
+#### Latihan bertahap
+
+##### A. Komplemen ortogonal dan dekomposisi
+
+1. Tentukan komplemen ortogonal dari sumbu $x$ dalam $\mathbb R^2$.
+2. Tentukan komplemen ortogonal dari bidang $x_3=0$ dalam $\mathbb R^3$.
+3. Buktikan bahwa $W^\perp$ adalah subruang.
+4. Jika $W=\operatorname{span}((1,2,3))$ pada $\mathbb R^3$, apakah $(2,-1,0)$ anggota $W^\perp$? Bagaimana dengan $(1,0,-1)$?
+5. Tentukan basis $W^\perp$ untuk $W=\operatorname{span}((1,2,3))$.
+6. Tentukan basis $W^\perp$ untuk $W=\operatorname{span}((1,0,1),(0,1,1))$.
+7. Tentukan basis $W^\perp$ untuk $W=\operatorname{span}((1,0,1,0),(0,2,0,1))$ di $\mathbb R^4$.
+8. Misalkan $W=\operatorname{span}(w_1,w_2,w_1+w_2)$. Mengapa cukup memeriksa ortogonalitas terhadap dua pembangun pertama?
+9. Buktikan $W\cap W^\perp=\{0\}$.
+10. Buktikan bahwa jika $x=p+r$ dan $x=q+s$, dengan $p,q\in W$ dan $r,s\in W^\perp$, maka $p=q,r=s$.
+11. Jika $W\subseteq\mathbb R^7$ berdimensi 3, berapa dimensi $W^\perp$?
+12. Tentukan $(W^\perp)^\perp$ untuk $W=\operatorname{span}((1,1,0))$ tanpa menghitung dua komplemen secara terpisah.
+13. Untuk $W=\{x\in\mathbb R^3:2x_1-x_2+x_3=0\}$, dekomposisikan $b=(3,1,1)$ ke dalam $W$ dan $W^\perp$.
+14. Hitung jarak $b$ ke $W$ pada soal 13 dan jelaskan keunikan titik terdekat.
+15. Buktikan jika $U\subseteq W$ maka $W^\perp\subseteq U^\perp$.
+16. Tentukan $(U+W)^\perp$ untuk $U=\operatorname{span}(e_1)$, $W=\operatorname{span}(e_2)$ di $\mathbb R^3$.
+17. Buktikan $(U+W)^\perp=U^\perp\cap W^\perp$.
+18. Jika sebuah subruang $W$ berdimensi 0, tentukan $W$ dan komplemennya.
+
+##### B. Ruang kolom dan kernel transpose
+
+19. Untuk matriks $A$ ukuran $5\times3$ dengan rank 2, tentukan dimensi $C(A),N(A),C(A^T),N(A^T)$.
+20. Untuk matriks $A$ ukuran $3\times6$ rank 3, tentukan empat dimensi tersebut.
+21. Buktikan satu arah $z\in C(A)^\perp\Rightarrow A^Tz=0$ melalui hasil kali titik.
+22. Buktikan arah balik.
+23. Turunkan $N(A)=C(A^T)^\perp$ tanpa mengulang bukti dari awal.
+24. Untuk
+
+```math
+A=\begin{bmatrix}
+1&0\\
+2&1\\
+3&1
+\end{bmatrix},
+```
+
+tentukan kedua kernel dan ruang kolom.
+25. Untuk
+
+```math
+A=\begin{bmatrix}
+1&2&0\\
+2&4&0\\
+0&0&1
+\end{bmatrix},
+```
+
+tentukan kedua kernel serta basis ruang baris dan ruang kolom.
+26. Untuk
+
+```math
+A=\begin{bmatrix}1&0&2\\0&1&-1\end{bmatrix},
+```
+
+tentukan $N(A)$, $N(A^T)$, dan dimensi kedua ruang kolom.
+27. Buktikan rank baris sama dengan rank kolom melalui teorema komplemen dan rank-nullity.
+28. Jika $A$ matriks nol berukuran $4\times2$, tentukan empat subruangnya.
+29. Berikan contoh matriks persegi dengan $N(A)$ dan $N(A^T)$ berdimensi sama tetapi tidak identik.
+
+##### C. Fredholm dan konsistensi
+
+30. Untuk $A=\begin{bmatrix}1&3\\2&6\end{bmatrix}$, tentukan kondisi pada $b=(b_1,b_2)$ agar sistem konsisten.
+31. Gunakan soal 30 untuk mengklasifikasikan $b=(1,2)$ dan $b=(1,3)$; jika konsisten, tulis seluruh solusi.
+32. Temukan sertifikat inkonsistensi bagi sistem soal 30 dengan $b=(1,3)$.
+33. Untuk
+
+```math
+A=\begin{bmatrix}1&0\\0&1\\1&2\end{bmatrix},
+\qquad b=\begin{bmatrix}2\\3\\8\end{bmatrix},
+```
+
+periksa konsistensi menggunakan kernel transpose dan cari solusi.
+34. Ganti $b$ pada soal 33 menjadi $(2,3,9)^T$. Temukan sertifikat inkonsistensi.
+35. Untuk
+
+```math
+A=\begin{bmatrix}
+1&1&0&2\\
+0&1&1&-1
+\end{bmatrix},
+\qquad
+b=\begin{bmatrix}3\\2\end{bmatrix},
+```
+
+tentukan apakah setiap ruas kanan tercapai, lalu tulis seluruh solusi sistem yang diberikan.
+36. Untuk matriks ukuran $6\times2$ dengan rank 2, jelaskan apakah solusi untuk setiap ruas kanan pasti ada dan apakah khusus yang konsisten unik.
+37. Untuk matriks ukuran $2\times6$ dengan rank 2, jelaskan apakah setiap ruas kanan tercapai dan dimensi keluarga solusi.
+38. Untuk matriks persegi berukuran 5 rank 3, berapa jumlah kendala independen pada $b$? Berapa jumlah parameter bebas jika konsisten?
+39. Buktikan jika $Ax=b$ konsisten dengan solusi $x_0$, semua solusi tepat $x_0+N(A)$.
+40. Jika $A^Tz=0$ dan $z^Tb=3$, buktikan bahwa tidak ada solusi.
+41. Buktikan jika $b$ tidak berada di ruang kolom, residu $r=b-\operatorname{Proj}_{C(A)}b$ memberikan sertifikat inkonsistensi.
+
+##### D. Gram dan volume
+
+42. Untuk $a=(2,1,0)$ dan $b=(1,0,3)$, hitung matriks Gram.
+43. Tentukan determinan Gram pada soal 42, apakah kedua vektor independen, serta luas jajargenjang.
+44. Hitung Gram untuk $a=(1,2),b=(2,4)$ dan jelaskan singularitas.
+45. Untuk
+
+```math
+A=\begin{bmatrix}
+2&0\\
+1&1\\
+0&2
+\end{bmatrix},
+```
+
+hitung $A^TA$ dan tentukan apakah definit positif.
+46. Buktikan $N(A^TA)=N(A)$ menggunakan kuadrat norma.
+47. Jika $A$ berukuran $7\times4$ dengan rank 3, tentukan ukuran dan rank matriks Gram. Apakah invertibel?
+48. Buktikan jika $A$ persegi, volume yang ditentukan kolomnya sama dengan akar determinan Gram dan dengan $|\det A|$.
+49. Hitung volume tiga dimensi dari vektor $(1,0,0,1)$, $(0,1,0,1)$, dan $(0,0,1,1)$.
+50. Hitung determinan Gram untuk $a=(1,0,0)$, $b=(1,1,0)$, $c=(2,1,0)$. Mengapa volume tiga dimensinya nol?
+51. Jika $G$ Gram dua pembangun independen dan $\det G=16$, berapa luas jajargenjang? Jika pembangun pertama dikali 3 dan kedua dikali -2, berapa luas baru?
+52. Jika $Q$ ortogonal, buktikan Gram dari kolom-kolom $QA$ sama dengan Gram kolom-kolom $A$.
+53. Untuk satu vektor nol saja, tentukan Gram, determinan dan panjang yang dihasilkan. Jelaskan konvensi untuk kumpulan kosong.
+54. Buktikan jika $m\lt k$ maka Gram dari $k$ vektor di $\mathbb R^m$ singular.
+
+#### Pembahasan latihan
+
+##### A. Komplemen ortogonal dan dekomposisi
+
+1. Sumbu $y$, yaitu $\operatorname{span}((0,1))$.
+
+2. Sumbu $z$, yaitu $\operatorname{span}((0,0,1))$.
+
+3. Nol ortogonal terhadap semua $w$. Jika $z_1,z_2$ ortogonal terhadap semua $w$, maka $(\alpha z_1+\beta z_2)\cdot w=\alpha z_1\cdot w+\beta z_2\cdot w=0$. Jadi tertutup terhadap kombinasi linear.
+
+4. $(2,-1,0)\cdot(1,2,3)=2-2+0=0$, jadi anggota. $(1,0,-1)$ memberi dot $1-3=-2$, bukan anggota.
+
+5. Syarat $z_1+2z_2+3z_3=0$. Set $z_2=s,z_3=t$, maka basis $(-2,1,0)$ dan $(-3,0,1)$.
+
+6. Syarat $z_1+z_3=0$ dan $z_2+z_3=0$. Set $z_3=t$; basis $(-1,-1,1)$.
+
+7. Syarat $z_1+z_3=0$, $2z_2+z_4=0$. Pilih $z_3=s,z_2=t$, menghasilkan basis $(-1,0,1,0)$ dan $(0,1,0,-2)$.
+
+8. Jika $z\cdot w_1=z\cdot w_2=0$, maka $z\cdot(w_1+w_2)=0$ melalui linearitas. Setiap anggota span merupakan kombinasi keduanya, sehingga syarat cukup.
+
+9. Untuk $x$ dalam irisan, ia anggota $W$ sekaligus ortogonal terhadap seluruh $W$, termasuk dirinya. Maka $\|x\|^2=0$, sehingga $x=0$.
+
+10. Selisih $p-q=s-r$ berada dalam irisan karena kedua subruang tertutup terhadap pengurangan. Irisan trivial, jadi $p=q,r=s$.
+
+11. Dimensinya $7-3=4$.
+
+12. Komplemen ganda sama dengan $W=\operatorname{span}((1,1,0))$.
+
+13. Normal $n=(2,-1,1)$, $n\cdot b=6-1+1=6$ dan $n\cdot n=6$. Maka $r=n=(2,-1,1)$, dan $p=b-r=(1,2,0)$. Periksa $2(1)-2+0=0$.
+
+14. Jarak $\|r\|=\sqrt6$. Untuk setiap $w\in W$, $\|b-w\|^2=\|r\|^2+\|p-w\|^2$. Kesamaan minimal tercapai hanya jika $w=p$.
+
+15. Setiap anggota $W^\perp$ ortogonal terhadap semua $W$, termasuk setiap anggota $U$. Jadi ia anggota $U^\perp$.
+
+16. $U+W$ adalah bidang $xy$, komplemennya sumbu $z=\operatorname{span}(e_3)$.
+
+17. Jika $z$ ortogonal terhadap $U+W$, ambil $u+0$ dan $0+w$ untuk mendapat ortogonalitas terhadap kedua subruang. Sebaliknya jika $z$ ortogonal terhadap keduanya, $z\cdot(u+w)=0$ untuk setiap $u,w$.
+
+18. Subruang dimensi nol hanya $\{0\}$; komplemennya seluruh ruang ambient.
+
+##### B. Ruang kolom dan kernel transpose
+
+19. Rank 2. Dimensi ruang kolom $A$ adalah 2, kernel $n-r=1$, ruang kolom $A^T$ adalah 2, dan kernel transpose $m-r=3$.
+
+20. Dimensi berturut-turut 3,3,3,0.
+
+21. Untuk semua $x$, $Ax\in C(A)$, sehingga $0=z^TAx=(A^Tz)^Tx$. Pilih $x=A^Tz$. Kuadrat normanya nol, jadi $A^Tz=0$.
+
+22. Jika $A^Tz=0$, untuk semua $x$, $z^TAx=(A^Tz)^Tx=0$. Setiap anggota ruang kolom berbentuk $Ax$, maka $z$ ortogonal terhadap ruang kolom.
+
+23. Ganti $A$ dengan $A^T$ dalam $C(A)^\perp=N(A^T)$. Karena $(A^T)^T=A$, hasilnya $C(A^T)^\perp=N(A)$.
+
+24. Kolom $c_1=(1,2,3)^T,c_2=(0,1,1)^T$ independen. Jadi $N(A)=\{0\}$, ruang kolom span kedua kolom tersebut. Kernel transpose memenuhi $z_1+2z_2+3z_3=0$, $z_2+z_3=0$. Set $z_3=t$, $z_2=-t$, $z_1=-t$. Basis $(-1,-1,1)^T$.
+
+25. Kernel memenuhi $x_1+2x_2=0,x_3=0$, sehingga $N(A)=\operatorname{span}((-2,1,0))$. Kernel transpose memenuhi $z_1+2z_2=0,z_3=0$ juga, sehingga sama pada contoh ini. Ruang baris dibangun oleh $(1,2,0),(0,0,1)$. Ruang kolom dibangun oleh $(1,2,0),(0,0,1)$ karena kolom kedua dua kali pertama.
+
+26. Dari $x_1=-2x_3,x_2=x_3$, diperoleh $N(A)=\operatorname{span}((-2,1,1))$. Rank 2, sehingga $N(A^T)=\{0\}$. Kedua ruang kolom memiliki dimensi 2.
+
+27. $C(A^T)=N(A)^\perp$. Jadi $\dim C(A^T)=n-\dim N(A)=\operatorname{rank}A$ menurut rank-nullity. Ini membuktikan kesamaan rank.
+
+28. $C(A)=\{0\}\subseteq\mathbb R^4$, $N(A)=\mathbb R^2$, $C(A^T)=\{0\}\subseteq\mathbb R^2$, $N(A^T)=\mathbb R^4$.
+
+29. Ambil $A=\begin{bmatrix}1&0\\2&0\end{bmatrix}$. Kernel kanan span $(0,1)$, kernel kiri span $(-2,1)$. Keduanya berdimensi 1 tetapi berbeda.
+
+##### C. Fredholm dan konsistensi
+
+30. Kernel transpose adalah span $(-2,1)$, sehingga kondisi $-2b_1+b_2=0$ atau $b_2=2b_1$.
+
+31. Untuk $(1,2)$ konsisten. Persamaan $x_1+3x_2=1$ memberi solusi $(1-3t,t)$. Untuk $(1,3)$ inkonsisten.
+
+32. Ambil $z=(-2,1)^T$. $A^Tz=(0,0)^T$ dan $z^Tb=1\ne0$, sehingga sertifikat terbukti.
+
+33. Kernel transpose span $(-1,-2,1)$, karena $A^Tz=(z_1+z_3,z_2+2z_3)^T$. Dot product dengan $b$ adalah $-2-6+8=0$, jadi konsisten. Kolom independen dan dua baris atas langsung memberi $x=(2,3)$.
+
+34. Untuk vektor $z$ sama, $z^Tb=-2-6+9=1\ne0$; sertifikat inkonsistensi.
+
+35. Rank penuh baris, karena kolom pertama dan ketiga independen, sehingga setiap ruas kanan dicapai. Pilih $x_3=s,x_4=t$. Baris kedua memberi $x_2=2-s+t$. Baris pertama memberi $x_1=3-x_2-2t=1+s-3t$. Jadi $(1+s-3t,2-s+t,s,t)$.
+
+36. Rank penuh kolom, kernel kanan trivial, sehingga setiap sistem konsisten mempunyai tepat satu solusi. Namun rank 2 kurang dari dimensi kodomain 6, sehingga beberapa ruas kanan tidak tercapai.
+
+37. Rank penuh baris sehingga seluruh ruas kanan tercapai. Nullity $6-2=4$, sehingga setiap keluarga solusi memiliki empat parameter bebas.
+
+38. Dimensi kernel transpose $5-3=2$, sehingga dua syarat ortogonalitas independen pada $b$. Nullity juga 2, jadi keluarga konsisten mempunyai dua parameter.
+
+39. Jika $x=x_0+h$ dengan $Ah=0$, maka $Ax=b$. Sebaliknya, jika $Ax=b$, maka $A(x-x_0)=b-b=0$. Jadi $h=x-x_0$ berada di kernel. Kedua inklusi terbukti.
+
+40. Jika ada solusi $x$, maka $3=z^Tb=z^TAx=(A^Tz)^Tx=0$, kontradiksi.
+
+41. Residunya ortogonal terhadap $C(A)$, sehingga $A^Tr=0$. Karena $b$ di luar ruang kolom, $r\ne0$. Dengan $b=p+r$ dan $r\perp p$, didapat $r^Tb=\|r\|^2\gt 0$, memenuhi syarat sertifikat.
+
+##### D. Gram dan volume
+
+42. $a\cdot a=5$, $a\cdot b=2$, $b\cdot b=10$. Gram $\begin{bmatrix}5&2\\2&10\end{bmatrix}$.
+
+43. Determinan $50-4=46\gt 0$. Kedua pembangun independen. Luas $\sqrt{46}$.
+
+44. Gram $\begin{bmatrix}5&10\\10&20\end{bmatrix}$ dengan determinan nol. Karena $b=2a$, kedua vektor dependen; Gram singular.
+
+45. Gram $\begin{bmatrix}5&1\\1&5\end{bmatrix}$. Kolom $A$ independen, misalnya komponen pertama memaksa koefisien kolom pertama nol dalam kombinasi homogen; komponen ketiga kemudian memaksa koefisien kedua nol. Maka Gram PD.
+
+46. $Ax=0$ mengimplikasikan $A^TAx=0$. Jika $A^TAx=0$, kalikan kiri dengan $x^T$, sehingga $\|Ax\|^2=0$. Maka $Ax=0$. Kedua kernel sama.
+
+47. Gram berukuran $4\times4$, rank sama dengan rank $A$, yaitu 3. Tidak invertibel karena rank kurang dari 4.
+
+48. Untuk $A$ persegi, $\det(A^TA)=\det A^T\det A=(\det A)^2$. Teorema volume Gram memberi akar nonnegatif $|\det A|$. Jika singular, kedua volume nol.
+
+49. Matriks Gram memiliki diagonal 2 dan entri luar diagonal 1:
+
+```math
+G=\begin{bmatrix}2&1&1\\1&2&1\\1&1&2\end{bmatrix}.
+```
+
+Determinan $2(4-1)-(2-1)+(1-2)=6-1-1=4$. Volume 2.
+
+50. Gram $\begin{bmatrix}1&1&2\\1&2&3\\2&3&5\end{bmatrix}$. Kolom ketiga adalah jumlah dua pertama karena $c=a+b$. Determinan nol; ketiga vektor berada di bidang, sehingga volume tiga dimensi nol.
+
+51. Luas awal $\sqrt{16}=4$. Transformasi pembangun $S=\operatorname{diag}(3,-2)$ berdeterminan -6, sehingga luas dikali 6. Hasil 24.
+
+52. $(QA)^T(QA)=A^TQ^TQA=A^TA$ karena $Q^TQ=I$.
+
+53. Gram $[0]$, determinan nol, panjang nol. Untuk koleksi kosong, Gram berukuran $0\times0$ dengan determinan 1 (produk kosong), sehingga volume nol dimensi didefinisikan 1. Koleksi kosong berbeda dari koleksi dengan satu vektor nol.
+
+54. Jika $k\gt m$, kolom $A$ tidak dapat semuanya independen karena rank maksimal $m$. Maka $N(A)$ tidak trivial; identitas kernel Gram menunjukkan $A^TA$ singular.
+
+#### Evaluasi mandiri
+
+Maksimum 40, masing-masing 4 poin. Target penguasaan 32/40. Cantumkan ruang ambient dan syarat ortogonalitas, terutama pada sistem persegi panjang.
+
+1. Untuk $W=\operatorname{span}((1,-1,2,0),(0,1,0,1))$ di $\mathbb R^4$, tentukan basis $W^\perp$ dan dimensi kedua subruang.
+2. Buktikan dekomposisi langsung $\mathbb R^n=W\oplus W^\perp$ serta identitas $(W^\perp)^\perp=W$; jelaskan syarat definit positif.
+3. Dekomposisikan $b=(2,3,-1)$ terhadap $W=\{x:x_1-2x_2+x_3=0\}$ dan hitung jaraknya dari $W$.
+4. Untuk matriks
+
+```math
+A=\begin{bmatrix}
+1&0&1\\
+2&1&3\\
+0&1&1\\
+1&1&2
+\end{bmatrix}
+```
+
+tentukan rank, basis kernel $A$ dan kernel transpose, serta dimensi ruang baris dan kolom.
+5. Gunakan matriks soal 4 untuk menentukan apakah $b=(1,4,2,3)^T$ konsisten, lalu cari seluruh solusi.
+6. Gunakan matriks soal 4 untuk menemukan sertifikat inkonsistensi bagi $b=(1,5,2,3)^T$.
+7. Buktikan bahwa kondisi $b\perp N(A^T)$ ekuivalen dengan konsistensi untuk matriks persegi panjang. Jelaskan perbedaan rank penuh baris dan rank penuh kolom bagi keberadaan dan keunikan solusi.
+8. Hitung Gram untuk $a=(2,0,1)$, $b=(1,1,0)$, $c=(0,1,2)$. Tentukan apakah PD, dan volume tiga dimensi.
+9. Buktikan Gram PSD, $N(A^TA)=N(A)$, dan determinan Gram nol tepat jika kolom dependen.
+10. Buktikan rumus volume Gram melalui vektor residu ortogonal $v_i$ serta bentuk $A=VT$, termasuk apa yang terjadi bila pembangun dependen atau koleksinya kosong.
+
+#### Pembahasan evaluasi
+
+1. Syarat $z_1-z_2+2z_3=0$, $z_2+z_4=0$. Ambil $z_3=s,z_4=t$. Maka $z_2=-t,z_1=-2s-t$. Basis $(-2,0,1,0)$ dan $(-1,-1,0,1)$. Kedua ruang berdimensi 2.
+
+2. Ambil basis ortonormal $q_i$ dari $W$, yang ada menurut lemma keberadaan. Untuk sembarang $x$, letakkan $p=\sum_i(x\cdot q_i)q_i$ dan $r=x-p$. Maka $p\in W$, $r$ ortogonal semua basis sehingga $r\in W^\perp$. Jika $z$ berada di kedua subruang, $z\cdot z=0$ sehingga $z=0$ karena definit positif. Ini menjamin keunikan dekomposisi. Gabungan basis menunjukkan $\dim W+\dim W^\perp=n$. Inklusi $W\subseteq(W^\perp)^\perp$ mengikuti simetri dot product, dan dimensi keduanya sama; maka identik.
+
+3. Normal $n=(1,-2,1)$, $n^Tb=2-6-1=-5$, $\|n\|^2=6$. Jadi
+
+```math
+r=-\frac56(1,-2,1)
+=\left(-\frac56,\frac53,-\frac56\right),
+\quad
+p=\left(\frac{17}6,\frac43,-\frac16\right).
+```
+
+Periksa $n\cdot p=(17-16-1)/6=0$. Jarak $\|r\|=5/\sqrt6$.
+
+4. Kolom ketiga adalah jumlah kolom pertama dan kedua; dua kolom pertama independen. Maka rank 2, dan $N(A)=\operatorname{span}((-1,-1,1))$. Kernel transpose memenuhi
+
+```math
+z_1+2z_2+z_4=0,\qquad z_2+z_3+z_4=0.
+```
+
+Ambil $z_2=s,z_4=t$. Maka $z_1=-2s-t$, $z_3=-s-t$. Basis $(-2,1,-1,0)$ dan $(-1,0,-1,1)$. Ruang kolom dan ruang baris keduanya berdimensi 2.
+
+5. Uji dot product $(-2,1,-1,0)\cdot b=-2+4-2=0$ dan $(-1,0,-1,1)\cdot b=-1-2+3=0$. Konsisten. Pilih solusi khusus $x_0=(1,2,0)$ dari dua kolom pertama. Seluruh solusi
+
+```math
+x=(1,2,0)+t(-1,-1,1),\qquad t\in\mathbb R.
+```
+
+6. Ambil $z=(-2,1,-1,0)$. Vektor ini anggota kernel transpose, sedangkan $z^Tb=-2+5-2=1\ne0$. Kontradiksi jika $Ax=b$ dianggap memiliki solusi.
+
+7. Sistem konsisten tepat bila $b\in C(A)$. Teorema ruang kolom $C(A)^\perp=N(A^T)$, lalu komplemen ganda, memberi $C(A)=N(A^T)^\perp$. Jadi kondisi Fredholm tepat. Rank penuh baris ($r=m$) berarti semua ruas kanan tercapai. Rank penuh kolom ($r=n$) berarti kernel trivial, sehingga setiap sistem yang konsisten memiliki solusi unik. Untuk matriks persegi panjang, kedua kondisi dapat berbeda.
+
+8. Matriks Gram
+
+```math
+G=\begin{bmatrix}5&2&2\\2&2&1\\2&1&5\end{bmatrix}.
+```
+
+Determinan $5(10-1)-2(10-2)+2(2-4)=45-16-4=25$. Karena determinan positif dan Gram selalu PSD, ia invertibel dan karena itu PD (kolom independen). Volume 5.
+
+9. Untuk setiap $x$, $x^TA^TAx=\|Ax\|^2\ge0$, maka PSD. Jika $Ax=0$, tentu $A^TAx=0$. Sebaliknya $A^TAx=0$ memberi $\|Ax\|^2=0$ sehingga $Ax=0$. Jadi kernel sama. Determinan Gram nol tepat bila kernel Gram tak trivial, ekuivalen dengan kernel $A$ tak trivial, yakni adanya relasi kolom dependen.
+
+10. Jika pembangun independen, kurangi masing-masing proyeksi pada span pembangun sebelumnya untuk menghasilkan residu ortogonal bukan nol $v_i$. Panjang residu ini adalah tinggi berturut-turut, sehingga volume adalah produk normanya. Susun $A=VT$ dengan $T$ segitiga atas satuan, karena setiap $a_i$ sama dengan $v_i$ ditambah kombinasi residu sebelumnya. Maka
+
+```math
+\det(A^TA)=\det(T^TV^TVT)
+=\prod_i\|v_i\|^2.
+```
+
+Akar nonnegatifnya volume. Jika pembangun dependen, bangun mempunyai dimensi lebih rendah dan volume sesuai jumlah pembangun nol. Gram singular, sehingga determinannya nol. Untuk kumpulan kosong, produk kosong dan determinan matriks $0\times0$ didefinisikan satu, menghasilkan volume nol dimensi satu.
+
+##### Remediasi
+
+- Soal 1–3 salah: ulangi pemeriksaan ortogonalitas pada pembangun dan bukti jumlah langsung.
+- Soal 4–7 salah: pastikan ruang ambient yang benar, terutama perbedaan $N(A)$ dengan $N(A^T)$, serta rank penuh baris vs kolom.
+- Soal 8–10 salah: ulangi bentuk kuadrat $x^TGx$, bukti kernel, dan beda volume dengan kuadrat volume.
+
+#### Kredit sumber dan batas cakupan
+
+R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, 15 Agustus 2023, Bab 5 §5.2 hlm. cetak 134–143 (PDF 140–149). Hlm. 134–137: basis ortogonal, proyeksi, ortogonalitas pada basis dan komplemen; hlm. 138–139: dua inklusi teorema ruang kolom dan alternatif Fredholm persegi; hlm. 140: identitas Gram dalam persamaan normal yang dikembangkan lebih jauh pada kuadrat terkecil; hlm. 142–143: latihan dimensi komplemen, komplemen ganda, jarak minimum, independensi, invertibilitas Gram dan determinan Gram.
+
+Naskah ini memperkuat hasil sumber dengan bukti keberadaan basis ortonormal secara berhingga, kelengkapan dan keunikan dekomposisi, perluasan alternatif Fredholm ke matriks persegi panjang, sertifikat inkonsistensi, serta keluarga solusi penuh $x_0+N(A)$ (bukan hanya satu arah homogen yang dipilih tetap). Bukti volume Gram melalui residu merupakan perluasan matematis dari latihan determinan Gram, tanpa mengklaim penyelesaian algoritma Gram–Schmidt/QR penuh.
+
+Seluruh contoh dan latihan disusun secara orisinal. Cakupan LA08.06–LA08.09. Gram–Schmidt secara algoritmik, QR, kuadrat terkecil dan pembahasan stabilitas numerik merupakan materi lanjutan.
+
+### Bab LA 8.1 C — Evaluasi produk dalam, ortogonalitas dan proyeksi
+
+Sebelumnya, arah dan panjang vektor sudah muncul dari geometri. Sekarang kita menggunakan produk dalam untuk membuktikan independensi, penguraian ruang, pencarian jarak terdekat, dan syarat keberadaan solusi melalui ruang orthogonal.
+
+Evaluasi ini membedakan vektor proyeksi, komponen bertanda, dan panjang. Ia juga menguji peran domain/codomain dalam kernel transpose dan ruang kolom.
+
+#### 1. Petunjuk
+
+Ada 24 soal utama, masing-masing empat poin, total 96. Empat tantangan terpisah tidak masuk nilai utama. Periksa vektor nol ketika menormalkan, menentukan sudut, atau menggunakan formula proyeksi. Dalam pembuktian kesetaraan subruang, tunjukkan dua arah.
+
+#### 2. Soal utama
+
+##### A — Dot product, norma, sudut dan proyeksi garis
+
+1. Untuk $u=(1,2,2)^T$ dan $v=(2,-1,2)^T$, hitung dot product, norma kedua vektor dan kosinus sudut di antaranya.
+2. Untuk $a=(2,1)^T$ dan $b=(1,3)^T$, cari proyeksi b ke garis span a dan residunya. Buktikan residu orthogonal terhadap a.
+3. Untuk $a=(1,0)^T$, $b=(-3,4)^T$, tentukan komponen bertanda b sepanjang arah a, panjang proyeksi, dan vektor proyeksi. Jelaskan perbedaannya.
+4. Buktikan ketaksamaan Cauchy–Schwarz pada ruang Euclidean real dengan menggunakan norma residu proyeksi. Nyatakan kondisi kesamaan termasuk vektor nol.
+5. Gunakan Cauchy–Schwarz untuk membuktikan ketaksamaan segitiga norma Euclidean.
+6. Tentukan vektor unit searah $u=(2,-2,1)^T$. Apakah vektor nol dapat dinormalisasi? Mengapa?
+
+##### B — Basis orthogonal dan proyeksi subruang
+
+7. Periksa bahwa $u_1=(1,1,0)^T$, $u_2=(1,-1,0)^T$, $u_3=(0,0,2)^T$ merupakan basis orthogonal $\mathbb R^3$ tetapi bukan orthonormal.
+8. Cari koordinat $v=(3,1,4)^T$ dalam basis soal 7 dengan formula produk dalam.
+9. Subruang W=span$\{(1,1,0)^T,(0,0,1)^T\}$. Cari proyeksi orthogonal dari $x=(3,1,2)^T$ ke W dan jarak x ke W.
+10. Untuk W soal 9, temukan basis W⊥. Verifikasi bahwa x−proj_W(x) berada dalam W⊥.
+11. Buktikan bahwa W⊥ merupakan subruang. Buktikan $W\cap W^\perp=\{0\}$.
+12. Jika $p\in W$ dan $x-p\perp W$, buktikan p adalah satu-satunya titik W terdekat ke x. Jelaskan mengapa kedua kondisi diperlukan.
+
+##### C — Ruang kolom, null transpose dan Fredholm
+
+13. Buktikan $C(A)^\perp=N(A^T)$ untuk matriks real m×n.
+14. Misalkan $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$. Temukan basis N(Aᵀ). Gunakan orthogonality untuk memeriksa konsistensi $Ax=(3,6)^T$ dan $Ax=(3,5)^T$.
+15. Misal $B=\begin{bmatrix}1&0\\0&1\\1&1\end{bmatrix}$. Cari basis N(Bᵀ), kemudian periksa konsistensi $Bx=(1,2,3)^T$ dan $Bx=(1,2,4)^T$. Jika konsisten, nyatakan solusinya.
+16. Jelaskan mengapa matriks persegi singular tidak bisa memiliki solusi unik untuk satu ruas kanan yang konsisten; kaitkan dengan alternatif Fredholm.
+17. Untuk $W$ subruang dalam $\mathbb R^n$, buktikan $W^{\perp\perp}=W$ menggunakan penguraian orthogonal.
+18. Misalkan $A$ m×n. Buktikan $(N(A))^\perp=C(A^T)$ dan jelaskan ambient space masing-masing.
+
+##### D — Gram, pembuktian dan kondisi
+
+19. Untuk $v_1=(1,1,0)^T,v_2=(1,0,1)^T$, bentuk matriks Gram G. Hitung determinannya dan jelaskan apakah kedua vektor independen.
+20. Untuk $w_1=(1,2,0)^T,w_2=(2,4,0)^T$, temukan Gram matrix. Mengapa determinant nol?
+21. Buktikan untuk A real, matriks $A^TA$ invertibel iff kolom-kolom A independen.
+22. Misalkan u,v nonnol dan orthogonal. Buktikan u,v independen dan bahwa $\|u+v\|^2=\|u\|^2+\|v\|^2$.
+23. Jika basis suatu subruang terdiri dari vektor b₁,b₂ yang tidak orthogonal, apakah kita boleh memakai formula proyeksi sebagai jumlah $\frac{x\cdot b_i}{\|b_i\|^2}b_i$? Buat penyangkal pada $\mathbb R^2$.
+24. Buktikan untuk peta matriks real A kompatibel, $(Ax)\cdot y=x\cdot(A^Ty)$. Sebutkan ukuran x,y dan alasan transpose muncul.
+
+#### 3. Tantangan opsional
+
+**T1.** Misalkan W berdimensi r dan subruang dari $\mathbb R^n$. Dengan basis orthonormal W, buktikan setiap x memiliki penguraian unik x=p+q dengan p∈W dan q∈W⊥. Kemudian buktikan dim W⊥=n−r.
+
+**T2.** Untuk vektor v₁,…,vₖ dalam $\mathbb R^n$ (k≤n), definisikan Gram matrix G dengan $G_{ij}=v_i\cdot v_j$. Buktikan G positive semidefinite, dan positive definite iff keluarga independen. Jelaskan juga G singular iff keluarga dependen.
+
+**T3.** Buktikan luas jajargenjang u,v dalam $\mathbb R^n$ (n≥2) adalah
+
+```math
+\sqrt{\|u\|^2\|v\|^2-(u\cdot v)^2}
+```
+
+dengan mendefinisikan tinggi melalui residu proyeksi. Hubungkan kuadrat luas dengan determinant Gram 2×2. Tangani kasus u=0.
+
+**T4.** Misalkan W subruang, p adalah proyeksi orthogonal x ke W. Buktikan $\|p\|\le\|x\|$ dengan kesamaan iff x∈W, dan buktikan operator proyeksi tersebut linear.
+
+#### 4. Pembahasan A
+
+**1.** Dot product $2-2+4=4$. Norma u dan v masing-masing $\sqrt{1+4+4}=3$ dan $\sqrt{4+1+4}=3$. Maka $\cos\theta=4/9$. Kedua vektor nonnol, jadi sudut terdefinisi.
+
+**2.** Koefisien proyeksi $c=(a\cdot b)/(a\cdot a)=(2+3)/(4+1)=1$. Proyeksi p=(2,1)^T. Residu $r=b-p=(-1,2)^T$. Periksa $a\cdot r=-2+2=0$.
+
+**3.** Arah unit a adalah (1,0)^T. Komponen bertanda $b\cdot a=-3$. Vektor proyeksi $p=(-3,0)^T$ dan panjangnya $\|p\|=3$. Nilai −3 menunjukkan arah berlawanan pada garis; panjang geometris tidak negatif.
+
+**4.** Untuk u≠0, letakkan $r=v-(u\cdot v/\|u\|^2)u$. Maka $r\perp u$ dan
+
+```math
+0\le\|r\|^2
+=\|v\|^2-\frac{(u\cdot v)^2}{\|u\|^2}.
+```
+
+Kalikan $\|u\|^2\gt 0$ dan ambil akar nonnegatif untuk memperoleh $|u\cdot v|\le\|u\|\|v\|$. Kesamaan iff r=0, yakni v kelipatan u. Bila u=0 atau v=0, kedua ruas nol dan pasangan dependen. Dengan demikian kondisi kesamaan mencakup semua pasangan dependen.
+
+**5.** 
+
+```math
+\begin{aligned}
+\|u+v\|^2
+&=\|u\|^2+2u\cdot v+\|v\|^2\\
+&\le \|u\|^2+2\|u\|\|v\|+\|v\|^2\\
+&=(\|u\|+\|v\|)^2.
+\end{aligned}
+```
+
+Kedua sisi nonnegatif, jadi ambil akar: $\|u+v\|\le\|u\|+\|v\|$. Kesamaan bila salah satu nol atau v kelipatan nonnegatif dari u; Cauchy–Schwarz saja juga mencakup kelipatan negatif, sehingga kita perlu syarat tanda dot product tambahan untuk kesamaan triangle.
+
+**6.** $\|u\|=\sqrt{4+4+1}=3$. Vektor unit searah $u/3=(2/3,-2/3,1/3)^T$. Vektor nol tidak dapat dinormalisasi karena normanya nol, dan setiap skalar kali nol tetap panjang nol, bukan satu.
+
+#### 5. Pembahasan B
+
+**7.** Dot silang:
+$u_1\cdot u_2=1-1=0$, $u_1\cdot u_3=0$, $u_2\cdot u_3=0$. Ketiganya nonnol. Keluarga orthogonal nonnol independen; tiga vektor independen dalam R³ merupakan basis. Normanya $\sqrt2,\sqrt2,2$, tidak semua satu, jadi bukan orthonormal.
+
+**8.** Koefisien koordinat $\alpha_i=(v\cdot u_i)/(u_i\cdot u_i)$. Untuk v:
+
+```math
+\alpha_1=\frac{3+1}{2}=2,\quad
+\alpha_2=\frac{3-1}{2}=1,\quad
+\alpha_3=\frac{8}{4}=2.
+```
+
+Periksa $2(1,1,0)+(1,-1,0)+2(0,0,2)=(3,1,4)$. Koordinatnya (2,1,2)^T dalam basis tersebut, bukan komponen standar.
+
+**9.** Basis W orthogonal. Koefisien pada $(1,1,0)$ adalah $(3+1)/2=2$, pada $(0,0,1)$ adalah 2. Proyeksi p=(2,2,2)^T. Residu x−p=(1,−1,0)^T; jarak $\sqrt2$.
+
+**10.** Vektor q=(a,b,c) berada di W⊥ iff a+b=0 dan c=0, sehingga W⊥=span$(1,-1,0)^T$. Residu soal 9 persis arah tersebut.
+
+**11.** Nol orthogonal terhadap setiap w. Bila x,y di W⊥, setiap w∈W memenuhi $(\alpha x+\beta y)\cdot w=\alpha(x\cdot w)+\beta(y\cdot w)=0$. Maka closure, subruang. Jika z∈W∩W⊥, ia ortogonal terhadap setiap anggota W, termasuk dirinya sendiri. Jadi $\|z\|^2=z\cdot z=0$, maka z=0.
+
+**12.** Untuk sembarang $w\in W$, 
+
+```math
+x-w=(x-p)+(p-w).
+```
+
+Suku pertama orthogonal terhadap W, suku kedua berada di W. Pythagoras memberi
+
+```math
+\|x-w\|^2=\|x-p\|^2+\|p-w\|^2
+\ge\|x-p\|^2.
+```
+
+Kesamaan iff p=w. Jadi p titik terdekat unik. Jika p tidak di W, ia bahkan bukan kandidat. Jika residu tidak orthogonal, pemisahan Pythagoras tidak berlaku; titik p yang dipilih sembarangan belum pasti terdekat.
+
+#### 6. Pembahasan C
+
+**13.** Ambil y∈C(A)⊥. Ia orthogonal terhadap setiap kolom $a_j$ A karena kolom adalah anggota C(A). Komponen j dari Aᵀy adalah $a_j\cdot y$, semua nol. Jadi y∈N(Aᵀ).
+
+Sebaliknya jika Aᵀy=0, y orthogonal terhadap setiap kolom A. Maka untuk semua w∈C(A), $w=\sum_jc_ja_j$, berlaku $y\cdot w=\sum_j c_j y\cdot a_j=0$. Jadi y∈C(A)⊥. Kedua subruang hidup di $\mathbb R^m$.
+
+**14.** Aᵀ=A mengikuti simetri, kernel memenuhi $x+2y=0$. Basis $(-2,1)^T$. Dot dengan b pertama $-2(3)+6=0$, maka konsisten. Solusi $x+2y=3$, parameter bebas. Dot dengan b kedua $-2(3)+5=-1$, tidak nol, maka inkonsisten. Ini syarat keberadaan solusi dari Fredholm/orthogonal complement, berbeda dari ketunggalan.
+
+**15.** Bᵀ berupa matriks 2×3, kernel memenuhi $y_1+y_3=0$, $y_2+y_3=0$, sehingga basis $(-1,-1,1)^T$. Dot dengan $(1,2,3)^T$ adalah -1-2+3=0, maka konsisten; dua baris pertama memberi $x=(1,2)^T$, baris ketiga 3, benar. Untuk $(1,2,4)^T$, dot -1−2+4=1≠0, sehingga tidak konsisten. B memiliki kolom independen; bila konsisten, solusinya unik.
+
+**16.** Matriks persegi singular memiliki setidaknya satu vektor kernel nonnol z. Jika $Ax=b$ konsisten dengan p solusi, setiap $p+tz$ untuk t real juga solusi. Jadi tidak unik. Alternatif Fredholm memisahkan kasus invertibel (solusi unik untuk tiap b) dari singular (nonzero kernel dan syarat b orthogonal terhadap N(Aᵀ); bila syarat terpenuhi, solusi tak hingga).
+
+**17.** Setiap w∈W orthogonal terhadap semua anggota W⊥, sehingga W⊆W⊥⊥. Sebaliknya ambil x∈W⊥⊥. Dari penguraian orthogonal, tulis x=p+q, p∈W,q∈W⊥. Maka x·q=0 karena x∈W⊥⊥, dan p·q=0. Akibatnya q·q=0, jadi q=0. Maka x=p∈W.
+
+**18.** Dari identitas yang dibuktikan pada soal 13, terapkan ke matriks Aᵀ: $C(A^T)^\perp=N((A^T)^T)=N(A)$. Ambil orthogonal complement kedua sisi; karena ruang berhingga, double complement mengembalikan C(Aᵀ). Maka $(N(A))^\perp=C(A^T)$. Keduanya subruang Rⁿ (domain A), bukan Rᵐ.
+
+#### 7. Pembahasan D
+
+**19.** 
+
+```math
+G=\begin{bmatrix}v_1\cdot v_1&v_1\cdot v_2\\
+v_2\cdot v_1&v_2\cdot v_2\end{bmatrix}
+=\begin{bmatrix}2&1\\1&2\end{bmatrix}.
+```
+
+Det G=4−1=3&gt;0. Karena Gram determinant nonzero iff keluarga independen, kedua vektor independen. Juga dapat dibuktikan langsung: komponen kedua pada $c_1v_1+c_2v_2=0$ memberi c₁=0, komponen ketiga c₂=0.
+
+**20.** $w_1\cdot w_1=5$, $w_1\cdot w_2=10$, $w_2\cdot w_2=20$. Maka $G=\begin{bmatrix}5&10\\10&20\end{bmatrix}$, determinant 100−100=0. Karena $w_2=2w_1$, keluarga dependen, Gram singular.
+
+**21.** Jika kolom A independen, Ax=0 hanya untuk x=0. Bila AᵀAx=0, kalikan xᵀ di kiri:
+$x^TA^TAx=\|Ax\|^2=0$, maka Ax=0 dan x=0. Jadi kernel AᵀA trivial; matriks persegi ini invertibel.
+
+Sebaliknya bila A kolom dependen, ada x≠0 dengan Ax=0, sehingga AᵀAx=0. Jadi AᵀA singular. Ekuivalensi terbukti.
+
+**22.** Andaikan $\alpha u+\beta v=0$. Dot dengan u memberi $\alpha\|u\|^2=0$ karena u·v=0. u nonnol, sehingga α=0. Analog dot dengan v memberi β=0. Maka independen. Untuk norma, ekspansi $\|u+v\|^2=\|u\|^2+2u\cdot v+\|v\|^2=\|u\|^2+\|v\|^2$.
+
+**23.** Ambil basis b₁=(1,0)^T, b₂=(1,1)^T dari seluruh R² dan x=(1,0)^T. Formula salah memberi
+
+```math
+\frac{x\cdot b_1}{\|b_1\|^2}b_1+
+\frac{x\cdot b_2}{\|b_2\|^2}b_2
+=(1,0)^T+\tfrac12(1,1)^T=(3/2,1/2)^T.
+```
+
+Padahal proyeksi ke seluruh R² harus x sendiri. Formula jumlah proyeksi komponen hanya sah untuk basis orthogonal (atau ketika penyelesaian sistem Gram memberikan koefisien yang benar).
+
+**24.** Jika A m×n, x∈Rⁿ dan y∈Rᵐ. Karena dot product vektor kolom u,v adalah uᵀv,
+
+```math
+(Ax)\cdot y=(Ax)^Ty=x^TA^Ty=x\cdot(A^Ty).
+```
+
+Aᵀ berukuran n×m, sehingga Aᵀy memang dalam Rⁿ; transpose mengubah aksi pada sisi kanan inner product.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Ambil basis orthonormal $u_1,\ldots,u_r$ dari W. Definisikan
+
+```math
+p=\sum_{i=1}^r(x\cdot u_i)u_i,\qquad q=x-p.
+```
+
+p∈W dan untuk setiap u_j, $q\cdot u_j=x\cdot u_j-(x\cdot u_j)=0$, karena orthonormal. Jadi q orthogonal terhadap seluruh W. Setiap x terurai. Jika x=p₁+q₁=p₂+q₂ dengan kedua komponen benar, selisih p₁−p₂=q₂−q₁ berada di W∩W⊥={0}, jadi unik.
+
+Karena jumlah langsung $\mathbb R^n=W\oplus W^\perp$, basis gabungan dari masing-masing subruang independen dan menjangkau Rⁿ. Jika basis W r buah dan basis W⊥ s buah, maka r+s=n, jadi s=n−r.
+
+**T2.** Susun A kolom vᵢ sehingga G=AᵀA. Untuk koefisien c,
+
+```math
+c^TGc=\|Ac\|^2\ge0.
+```
+
+Positive definite berarti ketaksamaan ketat untuk c≠0. Itu setara dengan Ac≠0 setiap c nonnol, yaitu keluarga vᵢ independen. Jika ada hubungan linear nontrivial Ac=0, Gc=0 dan G singular. Sebaliknya jika G singular, ada c≠0 dengan Gc=0; gunakan persamaan kuadrat di atas untuk memperoleh Ac=0, jadi keluarga dependen.
+
+**T3.** Jika u≠0, tinggi terhadap alas u ialah norma residu $r=v-\frac{u\cdot v}{\|u\|^2}u$. Luas jajargenjang $\|u\|\|r\|$. Kuadratnya
+
+```math
+\|u\|^2\|r\|^2
+=\|u\|^2\|v\|^2-(u\cdot v)^2,
+```
+
+dari penguraian orthogonal. Ini determinant $\begin{bmatrix}\|u\|^2&u\cdot v\\u\cdot v&\|v\|^2\end{bmatrix}$. Ambil akar nonnegatif. Jika u=0, jajargenjang degenerat luas nol dan ruas kanan juga nol, tanpa membagi dengan norma nol.
+
+**T4.** x=p+q, dengan p∈W,q∈W⊥. Pythagoras $\|x\|^2=\|p\|^2+\|q\|^2$, sehingga $\|p\|\le\|x\|$, kesamaan iff q=0, yaitu x∈W.
+
+Untuk linearitas, ambil penguraian x=p_x+q_x dan y=p_y+q_y. Kombinasi $\alpha x+\beta y=(\alpha p_x+\beta p_y)+(\alpha q_x+\beta q_y)$ adalah penguraian dengan komponen masing-masing W dan W⊥. Keunikan penguraian memberi $\operatorname{Proj}_W(\alpha x+\beta y)=\alpha p_x+\beta p_y$. Jadi proyeksi linear.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Ambang 77/96 serta minimum 17/24 tiap kelompok. Bila A kurang, ulangi Cauchy–Schwarz, norma dan makna proyeksi bertanda. Bila B kurang, ulangi basis orthogonal dan residual. Bila C kurang, latihan kembali ukuran ambient space dan dua inklusi pada orthogonal complement. Bila D kurang, ulangi Gram positivity dan bukti independence.
+
+Kredit sumber aktual R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip pengguna 15 Agustus 2023, §§5.1–5.2 hlm.129–143 (PDF135–149) termasuk keluarga latihan. Sifat proyeksi dan vektor geometris di R8 Ch10 sudah diberikan dalam Basic Math, tetapi di sini dipakai pada dimensi umum, subruang, proof, Fredholm dan Gram. Seluruh soal serta pembahasan dibuat baru. Gram–Schmidt dan QR digunakan lebih lanjut pada bab berikutnya.
+
+[Kembali ke peta Linear Algebra](books/linear-algebra/README.md).
+
 ## Calculus II
 
 [Peta domain](books/calculus-2/README.md)

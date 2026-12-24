@@ -4,7 +4,7 @@
 
 ## Status naskah
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab; 62 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
+**LA-v1 — 147 unit pedagogis dalam 13 bab; 95 unit telah memiliki bukti.** [Peta lengkap dan ledger](COVERAGE.md). Penyebut dibekukan dari sumber yang telah dibaca aktual. Struktur berangkat dari sistem linear dan kombinasi vektor, menuju matriks, representasi ruang, determinan, spectral theory, ortogonalitas, SVD, quadratic forms, Jordan dan recurrence, dengan bukti dan aplikasi matematis tanpa perangkat lunak.
 
 - [LA 1.1 A — Sistem linear dan eliminasi Gaussian](ch01-01a-gaussian-elimination.md)
 - [LA 1.1 B — Vektor dan struktur sistem linear](ch01-01b-vector-system-structure.md)
@@ -21,7 +21,16 @@
 - [LA 5.1 A — Determinan dan sifat-sifat](ch05-01a-determinant-properties.md)
 - [LA 5.1 B — Adjugat, Cramer, cross product, Schur dan blok](ch05-01b-adjugate-cross-block.md)
 - [LA 5.1 C — Evaluasi integratif determinan](ch05-01c-mastery.md)
-- **Berikutnya:** LA 6.1 A — Transformasi linear dan perubahan basis.
+- [LA 6.1 A — Transformasi linear, basis dan koordinat](ch06-01a-linear-maps-bases.md)
+- [LA 6.1 B — Similaritas, proyeksi dan geometri afin](ch06-01b-similarity-affine.md)
+- [LA 6.1 C — Evaluasi integratif transformasi](ch06-01c-mastery.md)
+- [LA 7.1 A — Nilai eigen, polinomial karakteristik dan multiplicity](ch07-01a-eigen-characteristic.md)
+- [LA 7.1 B — Diagonalisasi, kompleks, powers dan Cayley–Hamilton](ch07-01b-diagonalization.md)
+- [LA 7.1 C — Evaluasi integratif eigen](ch07-01c-mastery.md)
+- [LA 8.1 A — Produk dalam, norma dan proyeksi](ch08-01a-inner-products-projections.md)
+- [LA 8.1 B — Komplemen ortogonal, Fredholm dan Gram](ch08-01b-complements-fredholm-gram.md)
+- [LA 8.1 C — Evaluasi integratif produk dalam](ch08-01c-mastery.md)
+- **Berikutnya:** LA 9.1 — Gram–Schmidt, QR dan least squares.
 
 ## Urutan bab
 

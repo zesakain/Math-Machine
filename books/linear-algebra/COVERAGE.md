@@ -1,6 +1,6 @@
 # Audit cakupan Linear Algebra
 
-**LA-v1 — 147 unit pedagogis dalam 13 bab, 62/147 unit telah memiliki bukti naskah.**
+**LA-v1 — 147 unit pedagogis dalam 13 bab, 95/147 unit telah memiliki bukti naskah.**
 
 Peta ini dibekukan dari pembacaan aktual sumber Korman, bukan sekadar daftar isi. Unit merupakan kelompok konsep, pembuktian, metode, kasus batas, serta keluarga latihan. Basic Math/Precalculus/Calculus I tidak dihitung ulang. Bagian yang menggunakan teori dasar adalah jembatan dan menambah struktur aljabar yang baru. Status terbit hanya berubah setelah naskah, sumber halaman, bukti dan latihan diperiksa.
 
@@ -55,15 +55,15 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 | LA03 — Faktorisasi LU, pivoting dan struktur eliminasi | 9 | 9 | 0 |
 | LA04 — Independensi, subruang, basis, kernel dan rank | 14 | 14 | 0 |
 | LA05 — Determinan, orientasi dan blok matriks | 14 | 14 | 0 |
-| LA06 — Transformasi linear dan perubahan basis | 10 | 0 | 10 |
-| LA07 — Eigenvalue, eigenspace dan diagonalization | 13 | 0 | 13 |
-| LA08 — Produk dalam, ortogonalitas dan proyeksi | 10 | 0 | 10 |
+| LA06 — Transformasi linear dan perubahan basis | 10 | 10 | 0 |
+| LA07 — Eigenvalue, eigenspace dan diagonalization | 13 | 13 | 0 |
+| LA08 — Produk dalam, ortogonalitas dan proyeksi | 10 | 10 | 0 |
 | LA09 — Gram–Schmidt, QR, ortogonal matrices dan least squares | 11 | 0 | 11 |
 | LA10 — Simetri, spectral theorem, SVD dan bentuk kuadratik | 15 | 0 | 15 |
 | LA11 — Ruang vektor abstrak dan ruang fungsi | 8 | 0 | 8 |
 | LA12 — Jordan, matriks diskret dan jembatan dinamika | 14 | 0 | 14 |
 | LA13 — Sintesis geometris, batas sumber dan gerbang akhir | 4 | 0 | 4 |
-| **Total** | **147** | **62** | **85** |
+| **Total** | **147** | **95** | **52** |
 
 ## Rincian unit
 
@@ -158,49 +158,49 @@ Sumber R5 mengandung beberapa pernyataan yang perlu hipotesis atau koreksi. Cata
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA06.01 | Definisi linearitas dan ekuivalensi preserving combinations, domain/codomain dan zero | pendalaman | R5a §5.4 hlm. 155–161 | Terbuka |
-| LA06.02 | Pemetaan Ax sebagai linear, T ditentukan oleh basis dan matriks representasi standar | pendalaman | R5a §5.4 hlm. 155–161; §1.3 hlm. 18–26 | Terbuka |
-| LA06.03 | Kernel/range transformasi, injeksi/surjeksi dan hubungan rank | pendalaman | R5a §§2.5,5.4 hlm. 69–76,155–161 | Terbuka |
-| LA06.04 | Representasi matrix pada dua basis berbeda, kolom koordinat [T(v_i)]_W | pendalaman | R5a §5.4 hlm. 155–161 (koreksi basis p157) | Terbuka |
-| LA06.05 | Koordinat basis dan transition matrices; P⁻¹AP vs AP saat codomain basis tak berubah | pendalaman | R5a §5.4 hlm. 155–161; §2.4 hlm. 62–69 | Terbuka |
-| LA06.06 | Similarity sebagai representasi transformasi sama, invariant rank trace det | pendalaman | R5a §§4.1.1,5.4 hlm. 107–113,155–161 | Terbuka |
-| LA06.07 | Geometri dilasi, reflection, rotation dan projection sebagai linear maps; komposisi | pendalaman | R5a §5.4 hlm. 155–161; R8 Ch11–12 prasyarat terverifikasi Basic Math | Terbuka |
-| LA06.08 | Idempotent/decomposition image+kernel, contoh proyeksi nonorthogonal dan reflection | pendalaman | R5a §5.4 hlm. 155–161; §4.3 hlm. 121–128 | Terbuka |
-| LA06.09 | Matriks afin/homogeneous coordinates sebagai derivasi aljabar orisinal dari translasi R8 | pendalaman | R5a §5.4 hlm. 155–161 (batas linear/afin); R8 Ch11 transformasi, prasyarat | Terbuka |
-| LA06.10 | Evaluasi maps, representasi, domain/codomain, basis dan geometri | asesmen | R5a §§2.4–2.5,5.4 hlm. 62–76,155–161 | Terbuka |
+| LA06.01 | Definisi linearitas dan ekuivalensi preserving combinations, domain/codomain dan zero | pendalaman | R5a §5.4 hlm. 155–161 | Terbit: [LA06 A](ch06-01a-linear-maps-bases.md) |
+| LA06.02 | Pemetaan Ax sebagai linear, T ditentukan oleh basis dan matriks representasi standar | pendalaman | R5a §5.4 hlm. 155–161; §1.3 hlm. 18–26 | Terbit: [LA06 A](ch06-01a-linear-maps-bases.md) |
+| LA06.03 | Kernel/range transformasi, injeksi/surjeksi dan hubungan rank | pendalaman | R5a §§2.5,5.4 hlm. 69–76,155–161 | Terbit: [LA06 A](ch06-01a-linear-maps-bases.md) |
+| LA06.04 | Representasi matrix pada dua basis berbeda, kolom koordinat [T(v_i)]_W | pendalaman | R5a §5.4 hlm. 155–162 (koreksi basis p157); §5.7 hlm.187–189 | Terbit: [LA06 A](ch06-01a-linear-maps-bases.md) |
+| LA06.05 | Koordinat basis dan transition matrices; P⁻¹AP vs AP saat codomain basis tak berubah | pendalaman | R5a §5.4 hlm. 155–161; §2.4 hlm. 62–69 | Terbit: [LA06 A](ch06-01a-linear-maps-bases.md) |
+| LA06.06 | Similarity sebagai representasi transformasi sama, invariant rank trace det | pendalaman | R5a §§4.1.1,5.4 hlm. 107–113,155–161 | Terbit: [LA06 B](ch06-01b-similarity-affine.md) |
+| LA06.07 | Geometri dilasi, reflection, rotation dan projection sebagai linear maps; komposisi | pendalaman | R5a §5.4 hlm. 155–162; R8 Ch10 hlm.295–319, Ch11 hlm.321–355, Ch12 §§1–3,6 hlm.356–376,384–390 | Terbit: [LA06 B](ch06-01b-similarity-affine.md) |
+| LA06.08 | Idempotent/decomposition image+kernel, contoh proyeksi nonorthogonal dan reflection | pendalaman | R5a §5.4 hlm. 155–161; §4.3 hlm. 121–128 | Terbit: [LA06 B](ch06-01b-similarity-affine.md) |
+| LA06.09 | Matriks afin/homogeneous coordinates sebagai derivasi aljabar orisinal dari translasi R8 | pendalaman | R5a §5.4 hlm. 155–162 (batas linear/afin); R8 Ch11 hlm.321–355, Ch12 §§1–3,6 hlm.356–376,384–390; pengayaan homogen | Terbit: [LA06 B](ch06-01b-similarity-affine.md) |
+| LA06.10 | Evaluasi maps, representasi, domain/codomain, basis dan geometri | asesmen | R5a §§2.4–2.5,5.4 hlm. 62–76,155–161 | Terbit: [LA06 C](ch06-01c-mastery.md) |
 
 ### LA07 — Eigenvalue, eigenspace dan diagonalization
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA07.01 | Definisi eigenvalue/eigenvector, vektor taknol, eigenspace termasuk zero dan geometri | pendalaman | R5a §4.1 hlm. 103–107 | Terbuka |
-| LA07.02 | Persamaan karakteristik det(A−λI)=0 iff solusi nontrivial; degree n dan field kompleks | pendalaman | R5a §4.1 hlm. 103–107 | Terbuka |
-| LA07.03 | Mencari basis eigenspace, eigenvalue aljabar vs geometric multiplicity; verifikasi | pendalaman | R5a §§4.1–4.2 hlm. 103–116 | Terbuka |
-| LA07.04 | Triangular spectral diagonal, trace/det sebagai sum/product; bukti koefisien umum | pendalaman | R5a §4.1.1 hlm. 107–113 (bukti n umum pengayaan) | Terbuka |
-| LA07.05 | Invertibility/spectrum, inverse/power/polynomial same eigenvector, transpose eigenvalues not vectors | pendalaman | R5a §4.1.1 hlm. 107–113 | Terbuka |
-| LA07.06 | Similarity invariance characteristic, trace cyclic/linear, commutator constraints | pendalaman | R5a §4.1.1 hlm. 107–113 | Terbuka |
-| LA07.07 | Distinct eigenspaces independent (induksi), direct sum, repeated vs defective examples | pendalaman | R5a §4.2 hlm. 113–116 | Terbuka |
-| LA07.08 | Kompleks eigenpairs pada matriks real, conjugate pairs/modulus, odd dimension dan rotation | pendalaman | R5a §4.2.1 hlm. 117–121 | Terbuka |
-| LA07.09 | Diagonalization AP=PD iff complete eigenbasis, pairing/order/nonzero scale, field dependence | pendalaman | R5a §4.3 hlm. 121–128 | Terbuka |
-| LA07.10 | Simultaneous diagonalization bagi commuting diagonalizable over same field; bukti invariant/projector | pendalaman | R5a §4.3 hlm. 121–128 (koreksi p125) | Terbuka |
-| LA07.11 | Pangkat/polynomial matrix melalui D^n, convergence diagonalizable dan idempotent | pendalaman | R5a §4.3 hlm. 121–128 | Terbuka |
-| LA07.12 | Akar kuadrat matrix dan Cayley–Hamilton (kasus diagonalizable, general proof dari adjugate enrichment) | pendalaman | R5a §4.3 hlm. 126–128; §3.3 hlm. 91–95 | Terbuka |
-| LA07.13 | Evaluasi eigen, field, similarity, diagonalization dan aplikasi pangkat | asesmen | R5a Ch4 hlm. 103–128 | Terbuka |
+| LA07.01 | Definisi eigenvalue/eigenvector, vektor taknol, eigenspace termasuk zero dan geometri | pendalaman | R5a §4.1 hlm. 103–107 | Terbit: [LA07 A](ch07-01a-eigen-characteristic.md) |
+| LA07.02 | Persamaan karakteristik det(A−λI)=0 iff solusi nontrivial; degree n dan field kompleks | pendalaman | R5a §4.1 hlm. 103–107 | Terbit: [LA07 A](ch07-01a-eigen-characteristic.md) |
+| LA07.03 | Mencari basis eigenspace, eigenvalue aljabar vs geometric multiplicity; verifikasi | pendalaman | R5a §§4.1–4.2 hlm. 103–116 | Terbit: [LA07 A](ch07-01a-eigen-characteristic.md) |
+| LA07.04 | Triangular spectral diagonal, trace/det sebagai sum/product; bukti koefisien umum | pendalaman | R5a §4.1.1 hlm. 107–113 (bukti n umum pengayaan) | Terbit: [LA07 A](ch07-01a-eigen-characteristic.md) |
+| LA07.05 | Invertibility/spectrum, inverse/power/polynomial same eigenvector, transpose eigenvalues not vectors | pendalaman | R5a §4.1.1 hlm. 107–113 | Terbit: [LA07 A](ch07-01a-eigen-characteristic.md) |
+| LA07.06 | Similarity invariance characteristic, trace cyclic/linear, commutator constraints | pendalaman | R5a §4.1.1 hlm. 107–113 | Terbit: [LA07 A](ch07-01a-eigen-characteristic.md) |
+| LA07.07 | Distinct eigenspaces independent (induksi), direct sum, repeated vs defective examples | pendalaman | R5a §4.2 hlm. 113–116 | Terbit: [LA07 B](ch07-01b-diagonalization.md) |
+| LA07.08 | Kompleks eigenpairs pada matriks real, conjugate pairs/modulus, odd dimension dan rotation | pendalaman | R5a §4.2.1 hlm. 117–121 | Terbit: [LA07 B](ch07-01b-diagonalization.md) |
+| LA07.09 | Diagonalization AP=PD iff complete eigenbasis, pairing/order/nonzero scale, field dependence | pendalaman | R5a §4.3 hlm. 121–128 | Terbit: [LA07 B](ch07-01b-diagonalization.md) |
+| LA07.10 | Simultaneous diagonalization bagi commuting diagonalizable over same field; bukti invariant/projector | pendalaman | R5a §4.3 hlm. 121–128 (koreksi p125) | Terbit: [LA07 B](ch07-01b-diagonalization.md) |
+| LA07.11 | Pangkat/polynomial matrix melalui D^n, convergence diagonalizable dan idempotent | pendalaman | R5a §4.3 hlm. 121–128 | Terbit: [LA07 B](ch07-01b-diagonalization.md) |
+| LA07.12 | Akar kuadrat matrix dan Cayley–Hamilton (kasus diagonalizable, general proof dari adjugate enrichment) | pendalaman | R5a §4.3 hlm. 126–128; §3.3 hlm. 91–95 | Terbit: [LA07 B](ch07-01b-diagonalization.md) |
+| LA07.13 | Evaluasi eigen, field, similarity, diagonalization dan aplikasi pangkat | asesmen | R5a Ch4 hlm. 103–128 | Terbit: [LA07 C](ch07-01c-mastery.md) |
 
 ### LA08 — Produk dalam, ortogonalitas dan proyeksi
 
 | ID | Unit pedagogis | Tingkat | Sumber aktual | Status |
 |---|---|---|---|---|
-| LA08.01 | Dot product dan norma pada R^n, angle nonzero, sign komponen dan projection length | pendalaman | R5a §5.1 hlm. 129–133; R8 Ch10 hlm. 295–319 prasyarat | Terbuka |
-| LA08.02 | Bilinear/symmetric positive definite, transpose identity dan Cauchy-Schwarz proof/equality | pendalaman | R5a §5.1 hlm. 129–133 | Terbuka |
-| LA08.03 | Triangle/Pythagoras, direction cosine, projection on line dan residual orthogonality | pendalaman | R5a §5.1 hlm. 129–133 | Terbuka |
-| LA08.04 | Nonzero orthogonal family independent, orthonormal normalization dan coordinates | pendalaman | R5a §5.2 hlm. 134–143 | Terbuka |
-| LA08.05 | Proyeksi pada subruang, residual, eksistensi/keunikan dan least distance proof | pendalaman | R5a §5.2 hlm. 134–143 | Terbuka |
-| LA08.06 | Orthogonal complement W⊥, null by rows, decomposition dan dimensi/double complement | pendalaman | R5a §5.2 hlm. 134–143 | Terbuka |
-| LA08.07 | Column space perpendicular N(Aᵀ) proof two sides, rank-row relation | pendalaman | R5a §5.2 hlm. 134–143 | Terbuka |
-| LA08.08 | Fredholm alternative matriks, consistency iff b⊥N(Aᵀ), affine solution, square/rectangular distinctions | pendalaman | R5a §5.2 hlm. 134–143 | Terbuka |
-| LA08.09 | Gram matrix positive semidefinite, determinant zero iff dependent, geometric volume prerequisites | pendalaman | R5a §§5.2,5.3.2 hlm. 134–143,148–154 | Terbuka |
-| LA08.10 | Evaluasi dot, ortogonal, projection, complement dan Fredholm | asesmen | R5a §§5.1–5.2 hlm. 129–143 | Terbuka |
+| LA08.01 | Dot product dan norma pada R^n, angle nonzero, sign komponen dan projection length | pendalaman | R5a §5.1 hlm. 129–133; R8 Ch10 hlm. 295–319 prasyarat | Terbit: [LA08 A](ch08-01a-inner-products-projections.md) |
+| LA08.02 | Bilinear/symmetric positive definite, transpose identity dan Cauchy-Schwarz proof/equality | pendalaman | R5a §5.1 hlm. 129–133 | Terbit: [LA08 A](ch08-01a-inner-products-projections.md) |
+| LA08.03 | Triangle/Pythagoras, direction cosine, projection on line dan residual orthogonality | pendalaman | R5a §5.1 hlm. 129–133 | Terbit: [LA08 A](ch08-01a-inner-products-projections.md) |
+| LA08.04 | Nonzero orthogonal family independent, orthonormal normalization dan coordinates | pendalaman | R5a §5.2 hlm. 134–143 | Terbit: [LA08 A](ch08-01a-inner-products-projections.md) |
+| LA08.05 | Proyeksi pada subruang, residual, eksistensi/keunikan dan least distance proof | pendalaman | R5a §5.2 hlm. 134–143 | Terbit: [LA08 A](ch08-01a-inner-products-projections.md) |
+| LA08.06 | Orthogonal complement W⊥, null by rows, decomposition dan dimensi/double complement | pendalaman | R5a §5.2 hlm. 134–143 | Terbit: [LA08 B](ch08-01b-complements-fredholm-gram.md) |
+| LA08.07 | Column space perpendicular N(Aᵀ) proof two sides, rank-row relation | pendalaman | R5a §5.2 hlm. 134–143 | Terbit: [LA08 B](ch08-01b-complements-fredholm-gram.md) |
+| LA08.08 | Fredholm alternative matriks, consistency iff b⊥N(Aᵀ), affine solution, square/rectangular distinctions | pendalaman | R5a §5.2 hlm. 134–143 | Terbit: [LA08 B](ch08-01b-complements-fredholm-gram.md) |
+| LA08.09 | Gram matrix positive semidefinite, determinant zero iff dependent, geometric volume prerequisites | pendalaman | R5a §§5.2,5.3.2 hlm. 134–143,148–154 | Terbit: [LA08 B](ch08-01b-complements-fredholm-gram.md) |
+| LA08.10 | Evaluasi dot, ortogonal, projection, complement dan Fredholm | asesmen | R5a §§5.1–5.2 hlm. 129–143 | Terbit: [LA08 C](ch08-01c-mastery.md) |
 
 ### LA09 — Gram–Schmidt, QR, ortogonal matrices dan least squares
 

@@ -720,5 +720,392 @@
     ],
     "audit": "R5a Ch3 actual entire pp77–102; cumulative determinants, proofs, adjugate/Cramer, orientation/cross and block Schur, source correction independent original solutions.",
     "assessment": "24+4 questions with 28 solutions, threshold77/96+17/24 each group; matrix arithmetic and proof checks."
+  },
+  "LA06.01": {
+    "source_pages": "R5a §5.4 hlm. 155–161",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01a-linear-maps-bases.md",
+        "heading": "1. Definisi pemetaan linear (LA06.01)"
+      }
+    ],
+    "audit": "Actual R5a §5.4 pp155–162, §§1.3,2.4–2.5,5.7; linearity equivalent, basis determination, kernel/image/rank-nullity, rectangular coordinate matrix Q⁻¹AP, inverse mapping, correction p157/p158 and independence of bases.",
+    "assessment": "45+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.02": {
+    "source_pages": "R5a §5.4 hlm. 155–161; §1.3 hlm. 18–26",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01a-linear-maps-bases.md",
+        "heading": "2. Representasi standar dan pemetaan ditentukan oleh basis (LA06.02)"
+      }
+    ],
+    "audit": "Actual R5a §5.4 pp155–162, §§1.3,2.4–2.5,5.7; linearity equivalent, basis determination, kernel/image/rank-nullity, rectangular coordinate matrix Q⁻¹AP, inverse mapping, correction p157/p158 and independence of bases.",
+    "assessment": "45+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.03": {
+    "source_pages": "R5a §§2.5,5.4 hlm. 69–76,155–161",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01a-linear-maps-bases.md",
+        "heading": "3. Kernel, citra, rank dan invers pemetaan (LA06.03)"
+      }
+    ],
+    "audit": "Actual R5a §5.4 pp155–162, §§1.3,2.4–2.5,5.7; linearity equivalent, basis determination, kernel/image/rank-nullity, rectangular coordinate matrix Q⁻¹AP, inverse mapping, correction p157/p158 and independence of bases.",
+    "assessment": "45+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.04": {
+    "source_pages": "R5a §5.4 hlm. 155–162 (koreksi basis p157); §5.7 hlm.187–189",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01a-linear-maps-bases.md",
+        "heading": "4. Matriks pemetaan antara dua basis (LA06.04)"
+      }
+    ],
+    "audit": "Actual R5a §5.4 pp155–162, §§1.3,2.4–2.5,5.7; linearity equivalent, basis determination, kernel/image/rank-nullity, rectangular coordinate matrix Q⁻¹AP, inverse mapping, correction p157/p158 and independence of bases.",
+    "assessment": "45+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.05": {
+    "source_pages": "R5a §5.4 hlm. 155–161; §2.4 hlm. 62–69",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01a-linear-maps-bases.md",
+        "heading": "5. Matriks transisi dan perubahan basis (LA06.05)"
+      }
+    ],
+    "audit": "Actual R5a §5.4 pp155–162, §§1.3,2.4–2.5,5.7; linearity equivalent, basis determination, kernel/image/rank-nullity, rectangular coordinate matrix Q⁻¹AP, inverse mapping, correction p157/p158 and independence of bases.",
+    "assessment": "45+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.06": {
+    "source_pages": "R5a §§4.1.1,5.4 hlm. 107–113,155–161",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01b-similarity-affine.md",
+        "heading": "6. Similaritas: transformasi yang sama dalam basis yang berbeda"
+      }
+    ],
+    "audit": "Actual R5a §§4.1.1,4.3,5.4 and R8 geometry Ch10–12; similarity invariants, 2D/3D reflection/rotation, order, idempotent splitting, oblique projection, affine/homogeneous distinction and orthogonal isometry derivation.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.07": {
+    "source_pages": "R5a §5.4 hlm. 155–162; R8 Ch10 hlm.295–319, Ch11 hlm.321–355, Ch12 §§1–3,6 hlm.356–376,384–390",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01b-similarity-affine.md",
+        "heading": "7. Dilatasi, refleksi, rotasi, proyeksi, dan urutan komposisi"
+      }
+    ],
+    "audit": "Actual R5a §§4.1.1,4.3,5.4 and R8 geometry Ch10–12; similarity invariants, 2D/3D reflection/rotation, order, idempotent splitting, oblique projection, affine/homogeneous distinction and orthogonal isometry derivation.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.08": {
+    "source_pages": "R5a §5.4 hlm. 155–161; §4.3 hlm. 121–128",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01b-similarity-affine.md",
+        "heading": "8. Idempotensi, dekomposisi citra-kernel, proyeksi miring dan refleksi involutif"
+      }
+    ],
+    "audit": "Actual R5a §§4.1.1,4.3,5.4 and R8 geometry Ch10–12; similarity invariants, 2D/3D reflection/rotation, order, idempotent splitting, oblique projection, affine/homogeneous distinction and orthogonal isometry derivation.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.09": {
+    "source_pages": "R5a §5.4 hlm. 155–162 (batas linear/afin); R8 Ch11 hlm.321–355, Ch12 §§1–3,6 hlm.356–376,384–390; pengayaan homogen",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01b-similarity-affine.md",
+        "heading": "9. Transformasi affine dan koordinat homogen dari prinsip dasar"
+      }
+    ],
+    "audit": "Actual R5a §§4.1.1,4.3,5.4 and R8 geometry Ch10–12; similarity invariants, 2D/3D reflection/rotation, order, idempotent splitting, oblique projection, affine/homogeneous distinction and orthogonal isometry derivation.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA06.10": {
+    "source_pages": "R5a §§2.4–2.5,5.4 hlm. 62–76,155–161",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch06-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch06-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch06-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R5a §§2.4–2.5,5.4 and R8 geometry bridge; cumulative proof and independent matrix/change basis/affine geometry arithmetic checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.01": {
+    "source_pages": "R5a §4.1 hlm. 103–107",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01a-eigen-characteristic.md",
+        "heading": "LA07.01 — Definisi nilai eigen dan ruang eigen"
+      }
+    ],
+    "audit": "Actual R5a §§4.1–4.2 pp103–116; characteristic determinant, multiplicity via invariant eigenspace, trace coefficients, polynomial/inverse/transpose spectral facts, similarity and cyclic trace; proofs and counterexamples.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.02": {
+    "source_pages": "R5a §4.1 hlm. 103–107",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01a-eigen-characteristic.md",
+        "heading": "LA07.02 — Polinomial karakteristik"
+      }
+    ],
+    "audit": "Actual R5a §§4.1–4.2 pp103–116; characteristic determinant, multiplicity via invariant eigenspace, trace coefficients, polynomial/inverse/transpose spectral facts, similarity and cyclic trace; proofs and counterexamples.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.03": {
+    "source_pages": "R5a §§4.1–4.2 hlm. 103–116",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01a-eigen-characteristic.md",
+        "heading": "LA07.03 — Menghitung ruang eigen dan multiplicity"
+      }
+    ],
+    "audit": "Actual R5a §§4.1–4.2 pp103–116; characteristic determinant, multiplicity via invariant eigenspace, trace coefficients, polynomial/inverse/transpose spectral facts, similarity and cyclic trace; proofs and counterexamples.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.04": {
+    "source_pages": "R5a §4.1.1 hlm. 107–113 (bukti n umum pengayaan)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01a-eigen-characteristic.md",
+        "heading": "LA07.04 — Matriks segitiga, trace, dan determinan"
+      }
+    ],
+    "audit": "Actual R5a §§4.1–4.2 pp103–116; characteristic determinant, multiplicity via invariant eigenspace, trace coefficients, polynomial/inverse/transpose spectral facts, similarity and cyclic trace; proofs and counterexamples.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.05": {
+    "source_pages": "R5a §4.1.1 hlm. 107–113",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01a-eigen-characteristic.md",
+        "heading": "LA07.05 — Invers, pangkat, polinomial, dan transpose"
+      }
+    ],
+    "audit": "Actual R5a §§4.1–4.2 pp103–116; characteristic determinant, multiplicity via invariant eigenspace, trace coefficients, polynomial/inverse/transpose spectral facts, similarity and cyclic trace; proofs and counterexamples.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.06": {
+    "source_pages": "R5a §4.1.1 hlm. 107–113",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01a-eigen-characteristic.md",
+        "heading": "LA07.06 — Keserupaan, trace siklik, dan komutator"
+      }
+    ],
+    "audit": "Actual R5a §§4.1–4.2 pp103–116; characteristic determinant, multiplicity via invariant eigenspace, trace coefficients, polynomial/inverse/transpose spectral facts, similarity and cyclic trace; proofs and counterexamples.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.07": {
+    "source_pages": "R5a §4.2 hlm. 113–116",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01b-diagonalization.md",
+        "heading": "LA07.07 — Independensi antar-ruang eigen"
+      }
+    ],
+    "audit": "Actual R5a §§4.2–4.3 pp113–128 and §3.3; eigenspace direct sum, complex conjugate spectrum, real dimension boundary, diagonalizability, simultaneous by invariant eigenspaces, powers and limit, positive roots and general CH proof via adjugate. Correction common basis p125.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.08": {
+    "source_pages": "R5a §4.2.1 hlm. 117–121",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01b-diagonalization.md",
+        "heading": "LA07.08 — Nilai eigen kompleks dan rotasi"
+      }
+    ],
+    "audit": "Actual R5a §§4.2–4.3 pp113–128 and §3.3; eigenspace direct sum, complex conjugate spectrum, real dimension boundary, diagonalizability, simultaneous by invariant eigenspaces, powers and limit, positive roots and general CH proof via adjugate. Correction common basis p125.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.09": {
+    "source_pages": "R5a §4.3 hlm. 121–128",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01b-diagonalization.md",
+        "heading": "LA07.09 — Diagonalisasi dan perubahan koordinat"
+      }
+    ],
+    "audit": "Actual R5a §§4.2–4.3 pp113–128 and §3.3; eigenspace direct sum, complex conjugate spectrum, real dimension boundary, diagonalizability, simultaneous by invariant eigenspaces, powers and limit, positive roots and general CH proof via adjugate. Correction common basis p125.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.10": {
+    "source_pages": "R5a §4.3 hlm. 121–128 (koreksi p125)",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01b-diagonalization.md",
+        "heading": "LA07.10 — Diagonalisasi simultan dan komutativitas"
+      }
+    ],
+    "audit": "Actual R5a §§4.2–4.3 pp113–128 and §3.3; eigenspace direct sum, complex conjugate spectrum, real dimension boundary, diagonalizability, simultaneous by invariant eigenspaces, powers and limit, positive roots and general CH proof via adjugate. Correction common basis p125.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.11": {
+    "source_pages": "R5a §4.3 hlm. 121–128",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01b-diagonalization.md",
+        "heading": "LA07.11 — Pangkat besar, polinomial, dan limit"
+      }
+    ],
+    "audit": "Actual R5a §§4.2–4.3 pp113–128 and §3.3; eigenspace direct sum, complex conjugate spectrum, real dimension boundary, diagonalizability, simultaneous by invariant eigenspaces, powers and limit, positive roots and general CH proof via adjugate. Correction common basis p125.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.12": {
+    "source_pages": "R5a §4.3 hlm. 126–128; §3.3 hlm. 91–95",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01b-diagonalization.md",
+        "heading": "LA07.12 — Akar kuadrat matriks dan teorema Cayley–Hamilton"
+      }
+    ],
+    "audit": "Actual R5a §§4.2–4.3 pp113–128 and §3.3; eigenspace direct sum, complex conjugate spectrum, real dimension boundary, diagonalizability, simultaneous by invariant eigenspaces, powers and limit, positive roots and general CH proof via adjugate. Correction common basis p125.",
+    "assessment": "52+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA07.13": {
+    "source_pages": "R5a Ch4 hlm. 103–128",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch07-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch07-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch07-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R5a Ch4 pp103–128; cumulative proof and independent eigen arithmetic, diagonalization, polynomial powers and spectral field boundaries.",
+    "assessment": "24+4 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.01": {
+    "source_pages": "R5a §5.1 hlm. 129–133; R8 Ch10 hlm. 295–319 prasyarat",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01a-inner-products-projections.md",
+        "heading": "1. Produk titik, norma, sudut, dan komponen bertanda (LA08.01)"
+      }
+    ],
+    "audit": "Actual R5a §§5.1–5.2 pp129–143 and R8 Ch10; signed projection vs length correction p129, dot product axioms, Cauchy-Schwarz including zero/equality, triangle/Pythagoras, orthonormal coefficients and unique closest point.",
+    "assessment": "46+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.02": {
+    "source_pages": "R5a §5.1 hlm. 129–133",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01a-inner-products-projections.md",
+        "heading": "2. Sifat produk dalam dan ketaksamaan Cauchy–Schwarz (LA08.02)"
+      }
+    ],
+    "audit": "Actual R5a §§5.1–5.2 pp129–143 and R8 Ch10; signed projection vs length correction p129, dot product axioms, Cauchy-Schwarz including zero/equality, triangle/Pythagoras, orthonormal coefficients and unique closest point.",
+    "assessment": "46+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.03": {
+    "source_pages": "R5a §5.1 hlm. 129–133",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01a-inner-products-projections.md",
+        "heading": "3. Pythagoras, ketaksamaan segitiga, arah, dan proyeksi garis (LA08.03)"
+      }
+    ],
+    "audit": "Actual R5a §§5.1–5.2 pp129–143 and R8 Ch10; signed projection vs length correction p129, dot product axioms, Cauchy-Schwarz including zero/equality, triangle/Pythagoras, orthonormal coefficients and unique closest point.",
+    "assessment": "46+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.04": {
+    "source_pages": "R5a §5.2 hlm. 134–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01a-inner-products-projections.md",
+        "heading": "4. Keluarga ortogonal, ortonormal, dan koordinat (LA08.04)"
+      }
+    ],
+    "audit": "Actual R5a §§5.1–5.2 pp129–143 and R8 Ch10; signed projection vs length correction p129, dot product axioms, Cauchy-Schwarz including zero/equality, triangle/Pythagoras, orthonormal coefficients and unique closest point.",
+    "assessment": "46+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.05": {
+    "source_pages": "R5a §5.2 hlm. 134–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01a-inner-products-projections.md",
+        "heading": "5. Proyeksi ortogonal ke sebuah subruang (LA08.05)"
+      }
+    ],
+    "audit": "Actual R5a §§5.1–5.2 pp129–143 and R8 Ch10; signed projection vs length correction p129, dot product axioms, Cauchy-Schwarz including zero/equality, triangle/Pythagoras, orthonormal coefficients and unique closest point.",
+    "assessment": "46+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.06": {
+    "source_pages": "R5a §5.2 hlm. 134–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01b-complements-fredholm-gram.md",
+        "heading": "6. Komplemen ortogonal, dekomposisi, hubungan dimensi dan komplemen ganda"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143; complement subspace, dimensions/double complement, column/left kernel two inclusions, rank, Fredholm rectangular and square, consistency certificate, Gram PSD/PD, determinant independence and volume by residual heights. LA09 further QR/Hadamard.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.07": {
+    "source_pages": "R5a §5.2 hlm. 134–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01b-complements-fredholm-gram.md",
+        "heading": "7. Hubungan ruang kolom, kernel transpose, dan rank baris"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143; complement subspace, dimensions/double complement, column/left kernel two inclusions, rank, Fredholm rectangular and square, consistency certificate, Gram PSD/PD, determinant independence and volume by residual heights. LA09 further QR/Hadamard.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.08": {
+    "source_pages": "R5a §5.2 hlm. 134–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01b-complements-fredholm-gram.md",
+        "heading": "8. Alternatif Fredholm dimensi berhingga, persegi dan persegi panjang"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143; complement subspace, dimensions/double complement, column/left kernel two inclusions, rank, Fredholm rectangular and square, consistency certificate, Gram PSD/PD, determinant independence and volume by residual heights. LA09 further QR/Hadamard.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.09": {
+    "source_pages": "R5a §§5.2,5.3.2 hlm. 134–143,148–154",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01b-complements-fredholm-gram.md",
+        "heading": "9. Matriks Gram, definit positif, determinan Gram dan volume"
+      }
+    ],
+    "audit": "Actual R5a §5.2 pp134–143; complement subspace, dimensions/double complement, column/left kernel two inclusions, rank, Fredholm rectangular and square, consistency certificate, Gram PSD/PD, determinant independence and volume by residual heights. LA09 further QR/Hadamard.",
+    "assessment": "54+10 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
+  },
+  "LA08.10": {
+    "source_pages": "R5a §§5.1–5.2 hlm. 129–143",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch08-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch08-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch08-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "Actual R5a §§5.1–5.2 pp129–143; cumulative proof, orthogonal projection and complement/Fredholm/Gram independent numerical checks.",
+    "assessment": "24+4 original practice/evaluation questions with separate complete solutions; exact arithmetic and theorem conditions reviewed."
   }
 }
