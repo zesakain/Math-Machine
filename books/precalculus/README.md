@@ -12,7 +12,8 @@ Pertanyaan yang menyatukan domain ini adalah: **bagaimana kita dapat mengetahui 
 - [PC 1.1 D — Iterasi fungsi, titik tetap dan periode](ch01-01d-iteration.md): 40 latihan + 10 evaluasi, 2 unit.
 - [PC 1.1 E — Persamaan fungsi, struktur operasi dan estimasi](ch01-01e-functional-equations.md): 32 latihan + 10 evaluasi, 2 unit.
 - [PC 1.1 F — Evaluasi integratif fungsi dan pemetaan](ch01-01f-mastery.md): 24 soal utama + 4 tantangan, asesmen lintas PC 1.
-- **Berikutnya:** PC 2.1 A — Grafik, interval, daerah, translasi/refleksi dan skala dengan domain.
+- [PC 2.1 A — Dari himpunan ke grafik, lalu mengubah grafik](ch02-01a-graphs-transformations.md): 40 latihan +10 evaluasi, 4 unit, tiga diagram baru. Selang, ketaksamaan, himpunan titik, grafik sebagai fungsi, translasi/refleksi/skala, domain transformasi.
+- **Berikutnya:** PC 2.1 B — paritas dan bagian fungsi, lalu fungsi per bagian, osilasi dan variasi grafik.
 
 ## Cara membaca status dan lingkup
 
@@ -20,7 +21,7 @@ Peta berikut bukan daftar isi yang disamakan dengan kelengkapan naskah. R1/R2/R8
 
 R3 Gardner Bab pendahuluan 1–2, hlm. 10–29, dan R4 Spivak Bab 1–8 (termasuk lampiran relevan), hlm. 3–146, telah dibaca untuk pemetaan. R7 Courant–Robbins, direvisi Ian Stewart, edisi kedua 1996, telah diidentifikasi dari PDF lengkap; seluruh Bab VI §§1–6 dan suplemen, hlm. 273–328, dibaca utuh melalui OCR dan pemeriksaan gambar pada formula yang ambigu. Bagian di luar Bab VI yang belum diperiksa penuh adalah calon sumber. Status terbit tiap bagian dicatat di bawah, dan lingkup latihan lanjutan dipisah agar tidak hilang.
 
-Penyelesaian dihitung melalui bukti per unit yang benar-benar ditulis dan diaudit. **Versi PC-v1: 148 unit unik pada 11 bab; 31 unit telah memiliki bukti.** [Lihat rincian setiap unit, ringkasan dan batas penyebut](COVERAGE.md). Penyebut ini adalah kurikulum pedagogis yang dibekukan, bukan klaim seluruh isi buku akademik sudah dipetakan sempurna. Status sumber yang belum dibaca tetap ditandai.
+Penyelesaian dihitung melalui bukti per unit yang benar-benar ditulis dan diaudit. **Versi PC-v1: 148 unit unik pada 11 bab; 35 unit telah memiliki bukti.** [Lihat rincian setiap unit, ringkasan dan batas penyebut](COVERAGE.md). Penyebut ini adalah kurikulum pedagogis yang dibekukan, bukan klaim seluruh isi buku akademik sudah dipetakan sempurna. Status sumber yang belum dibaca tetap ditandai.
 
 ## Peta 11 bab dan sumbernya
 

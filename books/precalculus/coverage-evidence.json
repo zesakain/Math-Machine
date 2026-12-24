@@ -587,5 +587,141 @@
     ],
     "audit": "24 soal utama dan 4 tantangan baru, 28 pembahasan; cakupan konsep inti dari A–E, syarat skor dan remediasi, pemeriksaan numerik/domain/bukti. Keluarga grafik/paritas/interpolasi/rasional dialokasikan nanti.",
     "assessment": "F asesmen integratif: 77/96 target, empat tantangan tambahan, pembahasan terpisah."
+  },
+  "PC02.01": {
+    "source_pages": "R4 Ch4 hlm. 56–59, problem 1–3 hlm. 68–69",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "1. Garis bilangan dan selang"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "1.1 Jarak dan selang simetris"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "1.2 Ketaksamaan yang menghasilkan lebih dari satu selang"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "1.3 Ketaksamaan dengan parameter"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "1.4 Menggambarkan solusi di garis"
+      }
+    ],
+    "audit": "Selang terbuka/tertutup/tak hingga/kosong dengan parameter, jarak dan pemisahan kasus, tanda dan interval; diagram serta bukti.",
+    "assessment": "PC2.1 A latihan 1–10/evaluasi 1–2."
+  },
+  "PC02.02": {
+    "source_pages": "R4 Ch4 hlm. 56–60; R3 hlm. 10–17; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "2. Bidang koordinat sebagai himpunan pasangan"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "2.1 Kurva versus daerah"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "2.2 Membaca hubungan antara dua koordinat"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "2.3 Persamaan dengan nilai mutlak dan bentuk yang dipindah"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "2.4 Persamaan yang memilih titik diskret atau keluarga garis"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "2.5 Daerah di antara dua fungsi"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "3. Definisi grafik suatu fungsi"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "3.1 Keberadaan dan keunikan dalam gambar"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "3.2 Menukar sumbu"
+      }
+    ],
+    "audit": "Grafik sebagai himpunan, epistemologi model, daerah vs lokus, abs, keluarga garis integer/reciprocal, dua kurva, titik tunggal, uji vertikal/horizontal dan pertukaran koordinat.",
+    "assessment": "PC2.1 A latihan 11–22,37–40/evaluasi 3–5."
+  },
+  "PC02.03": {
+    "source_pages": "R4 Ch4 problem 9–12 hlm. 70–71; R2 §10.8 hlm. 774–787",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "4. Transformasi vertikal: mengubah hasil tanpa mengubah masukan"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "4.1 Refleksi vertikal"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "5. Transformasi horizontal: tanda yang sering membingungkan"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "5.1 Contoh dengan domain yang terbatas"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "5.2 Refleksi horizontal"
+      }
+    ],
+    "audit": "Bukti pemetaan titik, domain/citra sebelum dan sesudah geser dan refleksi, tanda berlawanan pada masukan, diagram.",
+    "assessment": "PC2.1 A latihan 23–29/evaluasi 6–7,10."
+  },
+  "PC02.04": {
+    "source_pages": "R4 Ch4 problem 9–12 hlm. 70–71",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "6. Skala vertikal dan horizontal"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "6.1 Mengalikan hasil"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "6.2 Mengalikan masukan"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "6.3 Contoh pengaruh skala dan domain"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "7. Transformasi gabungan dan urutan"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "7.1 Contoh utuh"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "7.2 Transformasi yang urutannya berubah"
+      },
+      {
+        "path": "books/precalculus/ch02-01a-graphs-transformations.md",
+        "heading": "7.3 Masukan kebalikan: bukan skala biasa"
+      }
+    ],
+    "audit": "Bukti skala vertikal/horizontal, nol dan negatif, transformasi gabungan, tidak komutatif, prapeta reciprocal dan domain terbatas.",
+    "assessment": "PC2.1 A latihan 26–36/evaluasi 6–9."
   }
 }
