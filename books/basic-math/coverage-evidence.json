@@ -1910,5 +1910,93 @@
       }
     ],
     "audit": "Definisi distribusi balik ketika monomial diketahui. Bagi seluruh suku, termasuk faktor numerik dengan koefisien hasil bagi pecahan, pengali positif/negatif/-1, polinomial 2–4 suku, bentuk dengan eksponen tinggi dan pangkat hilang, peubah majemuk, suku tidak terurut, gabungkan suku sejenis, konstanta, polinomial nol; periksa melalui ekspansi. Empat review: koefisien relatif, kuadrat selisih, solusi linear dan faktor monomial hilang. Bukti perlu dan cukup faktor monomial, keunikan, jumlah suku bentuk baku, domain dan kelas koefisien diperluas orisinal. 110 latihan dan 20 evaluasi dengan pembahasan terpisah, 149 pemeriksaan eksak simbolik/keluarga indeks (perhitungan koefisien Fraction dan selisih pangkat vs perkalian SymPy), 396 substitusi eksak, 30 instansiasi indeks simbolik dan 25 cek narasi; 15 jawaban konseptual ditinjau manual bersama §6.2."
+  },
+  "R2 6.4": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.4 hlm. 362–367 (PDF 370–375 sebelum §6.5; visual 364, 366–367); jawaban relevan hlm. 402–404 (visual 403–404)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "1. Dari faktor yang diketahui ke faktor yang harus ditemukan"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "2. Definisi, bahasa, dan konvensi"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "3. Menemukan faktor monomial bersama: koefisien dan pangkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "4. Tanda, rasional, dan batas faktorisasi monomial"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "5. Kelompok berulang adalah satu faktor"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "10. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "12. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "GCF bulat/koefisien dan eksponen minimum, tanda, multipeubah, suku sejenis/bentuk panjang, kelompok berulang dan lawan tanda, pangkat tinggi, seluruh latihan dan tiga review; faktor tidak sah vs hasil bagi domain terbatas. R2 §§6.4–6.5 hlm. 362–370 dibaca utuh hingga heading §6.6 (PDF 370–378), jawaban relevan hlm. 402–404 dibaca tanpa menutup S6; hlm. 364, 366–370 dan 403–404 diperiksa visual. Ditutup setelah audit GCF koefisien dan pangkat (minimum, peubah tidak hadir, suku sejenis, bentuk panjang, tinggi/multipeubah), pilihan tanda, kelompok berulang/lawan tanda dan pangkat, semua keluarga latihan dan tiga review §6.4; dua pasang, pemasangan alternatif, heuristik tanda dan jumlah suku, GCF global sebelum pengelompokan, tinggi/multipeubah, kegagalan pengelompokan dan kelima review §6.5 termasuk domain rasional dan grafik satu peubah. Klaim faktor monomial pada review 6.150 dibedakan dari hasil bagi rasional yang bukan polinomial. Bukti maksimalitas GCF, kasus nol, normalisasi rasional/real, perbedaan jumlah suku ganjil/genap, tiga pemasangan dan batas simpulan merupakan perluasan orisinal. 105 latihan dan 20 evaluasi dengan pembahasan terpisah, 429 cek eksak simbolik melalui koefisien/eksponen dan ekspansi SymPy, 1.035 substitusi eksak, 40 pemeriksaan formula manual; soal konsep dan domain diperiksa terpisah."
+  },
+  "R2 6.5": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.5 hlm. 367–370 (PDF 375–378 sebelum §6.6; visual 367–370); jawaban relevan hlm. 402–404 (visual 403–404)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "4. Tanda, rasional, dan batas faktorisasi monomial"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "5. Kelompok berulang adalah satu faktor"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "6. Pengelompokan: membangun faktor yang belum terlihat"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "7. Heuristik, batas metode, dan review lintas materi"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "10. Evaluasi penguasaan"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-02b-gcf-grouping.md",
+        "heading": "12. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "Dua pasang dan alternatif, tanda, GCF global, sisa kelompok, pangkat tinggi/multipeubah, kegagalan metode, semua lima review (produk, ilmiah, domain, garis bilangan, GCF). R2 §§6.4–6.5 hlm. 362–370 dibaca utuh hingga heading §6.6 (PDF 370–378), jawaban relevan hlm. 402–404 dibaca tanpa menutup S6; hlm. 364, 366–370 dan 403–404 diperiksa visual. Ditutup setelah audit GCF koefisien dan pangkat (minimum, peubah tidak hadir, suku sejenis, bentuk panjang, tinggi/multipeubah), pilihan tanda, kelompok berulang/lawan tanda dan pangkat, semua keluarga latihan dan tiga review §6.4; dua pasang, pemasangan alternatif, heuristik tanda dan jumlah suku, GCF global sebelum pengelompokan, tinggi/multipeubah, kegagalan pengelompokan dan kelima review §6.5 termasuk domain rasional dan grafik satu peubah. Klaim faktor monomial pada review 6.150 dibedakan dari hasil bagi rasional yang bukan polinomial. Bukti maksimalitas GCF, kasus nol, normalisasi rasional/real, perbedaan jumlah suku ganjil/genap, tiga pemasangan dan batas simpulan merupakan perluasan orisinal. 105 latihan dan 20 evaluasi dengan pembahasan terpisah, 429 cek eksak simbolik melalui koefisien/eksponen dan ekspansi SymPy, 1.035 substitusi eksak, 40 pemeriksaan formula manual; soal konsep dan domain diperiksa terpisah."
   }
 }
