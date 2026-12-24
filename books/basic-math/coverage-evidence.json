@@ -4898,5 +4898,51 @@
       }
     ],
     "audit": "R2 §10.1 hlm. 729, §10.9 hlm. 787–788, §10.10 hlm. 788–793, §10.11 hlm. 793–796, S10 hlm. 797–815 (PDF 737,795–823; 816 kosong, Bab 11 hlm. 817) dibaca utuh; visual 792,794–796,814–815 serta grafik jawaban sebelumnya. 93 suplementasi sumber (35 faktorisasi,24 ekstraksi,25 melengkapkan kuadrat/formula,9 aplikasi),35 ujian; 314 label jawaban unik S10 (47 suplementasi,35 ujian). Tujuh tujuan dan ringkasan dengan cabang nol, metode kuadrat/faktorisasi kubik-kuartik dan akar nol/ulang, semua ekstraksi integer/rasional/irrasional/kelompok dan multipeubah tinggi termasuk target $a^2$ 10.450 serta pembagi nol, formula/melengkapkan kuadrat/dua ruas/produk, seluruh aplikasi termasuk penerimaan vs laba 10.487, konsentrasi, jalur total, gerak, dimensi, integer negatif/ganjil, karton dan unit campuran 10.525. 10.425 relasi dua peubah adalah gabungan keluarga, 10.513 kehilangan relasi kesamaan (soal asli baru diberi lengkap), label ringkasan parabola §10.7 dikoreksi jadi §10.8. Lima grafik ujian maju/balik, satu SVG orisinal dua panel divalidasi XML. 131 latihan tambahan,35 evaluasi,166 pembahasan; 124 himpunan solusi eksak,211 substitusi,8 identitas bentuk puncak,40 titik grafik,2 cek koefisien,12 cek formula manual dan tinjauan konsep, satuan dan domain. Paket E10 lengkap, bukan klaim pembaca lulus."
+  },
+  "R2 5.8": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §5.8 hlm. 322–328 (PDF 330–336), jawaban 347–348; visual 325,348",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "1. Solusi sekarang merupakan satu pasangan"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "2. Memeriksa dan menghasilkan pasangan"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "3. Bentuk linear umum dan semua solusi"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "4. Sepuluh keluarga evaluasi model linear"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "5. Lima review"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "6. Latihan bertingkat (113 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "7. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "8. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "9. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-04a-linear-pairs.md",
+        "heading": "10. Remediasi dan arah berikutnya"
+      }
+    ],
+    "audit": "R2 §5.8 hlm. 322–328 (PDF 330–336 hingga heading §5.9), jawaban 347–348 dibaca penuh; visual 325,348. Definisi pasangan solusi dan verifikasi, masukan/keluaran dan urutan yang disepakati, semua keluarga substitusi x atau y, bentuk eksplisit/implisit/kelompok/pecahan/tanda/koefisien besar, huruf berbeda/parameter arbitrer (termasuk simbol bintang 5.387 terkonfirmasi visual, tidak ada pada ekstraksi teks), koefisien masukan nol, parameterisasi lengkap dan batas vertikal/konstan/degenerat, sepuluh keluarga model evaluasi (kecepatan dan tahun/ekstrapolasi, listrik ideal, laporan vs aktual, dua pengukuran, partikel, cacat, skor/produktivitas, kelarutan, harga/demand ribu unit, pelatihan), seluruh lima review. Model nonmiliter dan nonmedis menggunakan data hipotetis dan operasi setara; tidak mengklaim data atau dampak empiris. Kunci 5.412 tidak konsisten dengan substitusi, 5.416 unit ribuan perlu dijaga. 113 latihan,25 evaluasi,138 pembahasan; 109 eksak pasangan simbolik dan 109 substitusi,14 cek Fraction model/narasi, konsep/parameter/unit ditinjau."
   }
 }

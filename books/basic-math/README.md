@@ -70,7 +70,9 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [4.3 D](ch04-03d-quadratic-applications.md) | Model kuadrat penjualan, populasi, gerak, dimensi, integer, kotak, jalur dan kontak. **Tersedia.** | R2 10.7 |
 | [4.3 E](ch04-03e-graph-parabola.md) | Parabola, translasi/refleksi/skala, puncak dan grafik balik. **Tersedia.** | R2 10.8 |
 | [4.3 F/E10](ch04-03f-e10-mastery.md) | Paket lengkap tujuh sasaran, latihan dan uji kompetensi Bab 10. **Tersedia.** | R2 10.1, 10.9–10.11, S10 |
-| 4.4 | Persamaan dua variabel, pasangan solusi, koordinat dan grafik; kemiringan/intersep, bentuk vertikal dan horizontal, temukan persamaan dari titik, daerah pertidaksamaan dua variabel. | R1 2 §1, 8 §1, 10 §4; R2 5.8, 7.3–7.8 |
+| [4.4 A](ch04-04a-linear-pairs.md) | Pasangan solusi persamaan dua peubah, parameterisasi, domain dan model. **Tersedia.** | R2 5.8 |
+| 4.4 B/E5 | **Berikutnya:** paket penguasaan Bab 5. | R2 5.1,5.9–5.11,S5 |
+| 4.4 C | Sistem persamaan linear dan grafik. | R2 Bab 7,11; R1 Bab 2 |
 | 4.5 | Sistem linear dua/tiga variabel: grafik, substitusi, eliminasi penjumlahan, konsistensi, nol/satu/tak hingga solusi, model dan cek hasil. | R1 2 §1–2; R2 11.2–11.5 |
 | 4.6 | Konsolidasi: tabel simbol, hukum real, rumus dengan domain valid, cara menerjemahkan dan memeriksa masalah terapan, kamus istilah. | R2 12.1–12.4 dan glosarium |
 
