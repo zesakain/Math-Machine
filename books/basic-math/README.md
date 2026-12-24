@@ -80,7 +80,7 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [4.5 A](ch04-05a-linear-systems.md) | Sistem linear dua/tiga peubah: grafik, substitusi, eliminasi dan bidang solusi. **Tersedia.** | R1 2 §1–2; R2 11.2–11.4 |
 | [4.5 B](ch04-05b-system-applications.md) | Aplikasi sistem linear dua peubah. **Tersedia.** | R1 2 §1; R2 11.5 |
 | [4.5 C/E11](ch04-05c-e11-mastery.md) | Paket penguasaan sistem. **Tersedia.** | R2 11.1,11.6–11.8,S11 |
-| 4.6 | Konsolidasi: tabel simbol, hukum real, rumus dengan domain valid, cara menerjemahkan dan memeriksa masalah terapan, kamus istilah. | R2 12.1–12.4 dan glosarium |
+| [4.6](ch04-06-reference-glossary.md) | Konsolidasi: simbol, hukum real, rumus dengan domain, model dan glosarium. **Tersedia.** | R2 12.1–12.4 dan glosarium |
 
 Tujuan, ringkasan konsep, latihan tambahan, ujian penguasaan dan pembahasan ada untuk setiap bab ajar. R2 memakai struktur tersebut pada bab-babnya; Math-Machine membuat latihan dan evaluasi baru, bukan menyalin kumpulan soal. Semua unit tanpa tautan merupakan rencana dan belum selesai.
 

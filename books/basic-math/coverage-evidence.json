@@ -6258,5 +6258,275 @@
       }
     ],
     "audit": "R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (PDF 825,859–873;866 kosong, Bab 12 mulai 867) dibaca utuh; visual 853–856 dan crop 11.136 (8x−75=5, hanya satu peubah pada baris kedua) serta 864 (kunci campuran). 30 suplementasi sumber (20 sistem,10 aplikasi) dan 10 ujian,101 label jawaban unik S11 termasuk 15 suplementasi dan10 ujian. Empat kelompok tujuan dan ringkasan sistem/irisan/metode grafik/substitusi/eliminasi, identitas/kontradiksi, semua keluarga sistem besar/berbeda nama/tersamar/satu peubah/homogen/depeden/inkonsisten, aplikasi jumlah/selisih/rasio/pecahan, campuran massa/nilai barang integer, larutan target/ketidaklayakan/pengganti sumber/dilusi, sudut komplemen 11.158 dan laju uang hipotetis ujian 11.170 (bukan nasihat keuangan). Kunci 11.155 menjumlahkan 46½, bukan 46; komposisi kedua 17¼ bukan 17¾, diverifikasi visual. 119 latihan,15 evaluasi,134 pembahasan;106 substitusi numerik,10 klasifikasi degenerat,125 pemeriksaan eksak model, konsep dan pembuktian ditinjau. Seluruh R2 Bab 11 tertutup, bukan klaim pembaca telah lulus."
+  },
+  "R2 12.1": {
+    "source_pages": "867",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "1. Membaca simbol sebagai janji makna"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "2. Sifat dasar bilangan real dan bukti nol"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "3. Katalog pangkat dan bentuk pangkat yang sah"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "4. Empat identitas faktorisasi dan produk"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "5. Register rumus dan kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "6. Metode lima tahap pemodelan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "7. Glosarium kerja: dua metode perkalian rasional"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "8. Latihan referensi (70 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "12. Penutup sumber R2"
+      }
+    ],
+    "audit": "R2 §§12.1–12.4 hlm. 867–869 (PDF 875–877), glosarium hlm. 870 (PDF 878), indeks hlm. 871–874 (PDF 879–882) dibaca penuh; visual 867,869–870 dan crop 869 frasa pembagian nol. Semua 18 baris simbol, lima hukum utama beserta kondisi, delapan aturan eksponen, empat identitas produk/faktor, empat formula kuadrat/garis, lima tahap model, kedua algoritme glosarium perkalian bilangan/ekspresi rasional (reduksi termasuk lintas pecahan, domain, produk/faktor), peta istilah indeks lintas bab. Koreksi R2 869 frasa pembagian 0/a diulang sebelum undefined; yang tidak terdefinisi ialah pembagian oleh nol; pasangan slope seharusnya (x1,y1),(x2,y2). 70 latihan,25 evaluasi,95 pembahasan;126 pemeriksaan eksak pecahan, ekspansi dan identitas rasional/substitusi domain; konsep/rumus dan model ditinjau. Atribusi R2 hlm. 875–895 mencantumkan 121 modul: 108 CC BY 3.0 dan 13 CC BY 2.0, koleksi sendiri CC BY 2.0; register lisensi diperjelas. Seluruh 131 locator R2 kini terpenuhi, bukan klaim Basic Math selesai."
+  },
+  "R2 12.2": {
+    "source_pages": "868–869",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "1. Membaca simbol sebagai janji makna"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "2. Sifat dasar bilangan real dan bukti nol"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "3. Katalog pangkat dan bentuk pangkat yang sah"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "4. Empat identitas faktorisasi dan produk"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "5. Register rumus dan kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "6. Metode lima tahap pemodelan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "7. Glosarium kerja: dua metode perkalian rasional"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "8. Latihan referensi (70 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "12. Penutup sumber R2"
+      }
+    ],
+    "audit": "R2 §§12.1–12.4 hlm. 867–869 (PDF 875–877), glosarium hlm. 870 (PDF 878), indeks hlm. 871–874 (PDF 879–882) dibaca penuh; visual 867,869–870 dan crop 869 frasa pembagian nol. Semua 18 baris simbol, lima hukum utama beserta kondisi, delapan aturan eksponen, empat identitas produk/faktor, empat formula kuadrat/garis, lima tahap model, kedua algoritme glosarium perkalian bilangan/ekspresi rasional (reduksi termasuk lintas pecahan, domain, produk/faktor), peta istilah indeks lintas bab. Koreksi R2 869 frasa pembagian 0/a diulang sebelum undefined; yang tidak terdefinisi ialah pembagian oleh nol; pasangan slope seharusnya (x1,y1),(x2,y2). 70 latihan,25 evaluasi,95 pembahasan;126 pemeriksaan eksak pecahan, ekspansi dan identitas rasional/substitusi domain; konsep/rumus dan model ditinjau. Atribusi R2 hlm. 875–895 mencantumkan 121 modul: 108 CC BY 3.0 dan 13 CC BY 2.0, koleksi sendiri CC BY 2.0; register lisensi diperjelas. Seluruh 131 locator R2 kini terpenuhi, bukan klaim Basic Math selesai."
+  },
+  "R2 12.3": {
+    "source_pages": "869",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "1. Membaca simbol sebagai janji makna"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "2. Sifat dasar bilangan real dan bukti nol"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "3. Katalog pangkat dan bentuk pangkat yang sah"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "4. Empat identitas faktorisasi dan produk"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "5. Register rumus dan kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "6. Metode lima tahap pemodelan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "7. Glosarium kerja: dua metode perkalian rasional"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "8. Latihan referensi (70 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "12. Penutup sumber R2"
+      }
+    ],
+    "audit": "R2 §§12.1–12.4 hlm. 867–869 (PDF 875–877), glosarium hlm. 870 (PDF 878), indeks hlm. 871–874 (PDF 879–882) dibaca penuh; visual 867,869–870 dan crop 869 frasa pembagian nol. Semua 18 baris simbol, lima hukum utama beserta kondisi, delapan aturan eksponen, empat identitas produk/faktor, empat formula kuadrat/garis, lima tahap model, kedua algoritme glosarium perkalian bilangan/ekspresi rasional (reduksi termasuk lintas pecahan, domain, produk/faktor), peta istilah indeks lintas bab. Koreksi R2 869 frasa pembagian 0/a diulang sebelum undefined; yang tidak terdefinisi ialah pembagian oleh nol; pasangan slope seharusnya (x1,y1),(x2,y2). 70 latihan,25 evaluasi,95 pembahasan;126 pemeriksaan eksak pecahan, ekspansi dan identitas rasional/substitusi domain; konsep/rumus dan model ditinjau. Atribusi R2 hlm. 875–895 mencantumkan 121 modul: 108 CC BY 3.0 dan 13 CC BY 2.0, koleksi sendiri CC BY 2.0; register lisensi diperjelas. Seluruh 131 locator R2 kini terpenuhi, bukan klaim Basic Math selesai."
+  },
+  "R2 12.4": {
+    "source_pages": "869",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "1. Membaca simbol sebagai janji makna"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "2. Sifat dasar bilangan real dan bukti nol"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "3. Katalog pangkat dan bentuk pangkat yang sah"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "4. Empat identitas faktorisasi dan produk"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "5. Register rumus dan kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "6. Metode lima tahap pemodelan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "7. Glosarium kerja: dua metode perkalian rasional"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "8. Latihan referensi (70 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "12. Penutup sumber R2"
+      }
+    ],
+    "audit": "R2 §§12.1–12.4 hlm. 867–869 (PDF 875–877), glosarium hlm. 870 (PDF 878), indeks hlm. 871–874 (PDF 879–882) dibaca penuh; visual 867,869–870 dan crop 869 frasa pembagian nol. Semua 18 baris simbol, lima hukum utama beserta kondisi, delapan aturan eksponen, empat identitas produk/faktor, empat formula kuadrat/garis, lima tahap model, kedua algoritme glosarium perkalian bilangan/ekspresi rasional (reduksi termasuk lintas pecahan, domain, produk/faktor), peta istilah indeks lintas bab. Koreksi R2 869 frasa pembagian 0/a diulang sebelum undefined; yang tidak terdefinisi ialah pembagian oleh nol; pasangan slope seharusnya (x1,y1),(x2,y2). 70 latihan,25 evaluasi,95 pembahasan;126 pemeriksaan eksak pecahan, ekspansi dan identitas rasional/substitusi domain; konsep/rumus dan model ditinjau. Atribusi R2 hlm. 875–895 mencantumkan 121 modul: 108 CC BY 3.0 dan 13 CC BY 2.0, koleksi sendiri CC BY 2.0; register lisensi diperjelas. Seluruh 131 locator R2 kini terpenuhi, bukan klaim Basic Math selesai."
+  },
+  "R2 G": {
+    "source_pages": "870; indeks referensi 871–874",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "1. Membaca simbol sebagai janji makna"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "2. Sifat dasar bilangan real dan bukti nol"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "3. Katalog pangkat dan bentuk pangkat yang sah"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "4. Empat identitas faktorisasi dan produk"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "5. Register rumus dan kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "6. Metode lima tahap pemodelan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "7. Glosarium kerja: dua metode perkalian rasional"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "8. Latihan referensi (70 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "10. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "11. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-06-reference-glossary.md",
+        "heading": "12. Penutup sumber R2"
+      }
+    ],
+    "audit": "R2 §§12.1–12.4 hlm. 867–869 (PDF 875–877), glosarium hlm. 870 (PDF 878), indeks hlm. 871–874 (PDF 879–882) dibaca penuh; visual 867,869–870 dan crop 869 frasa pembagian nol. Semua 18 baris simbol, lima hukum utama beserta kondisi, delapan aturan eksponen, empat identitas produk/faktor, empat formula kuadrat/garis, lima tahap model, kedua algoritme glosarium perkalian bilangan/ekspresi rasional (reduksi termasuk lintas pecahan, domain, produk/faktor), peta istilah indeks lintas bab. Koreksi R2 869 frasa pembagian 0/a diulang sebelum undefined; yang tidak terdefinisi ialah pembagian oleh nol; pasangan slope seharusnya (x1,y1),(x2,y2). 70 latihan,25 evaluasi,95 pembahasan;126 pemeriksaan eksak pecahan, ekspansi dan identitas rasional/substitusi domain; konsep/rumus dan model ditinjau. Atribusi R2 hlm. 875–895 mencantumkan 121 modul: 108 CC BY 3.0 dan 13 CC BY 2.0, koleksi sendiri CC BY 2.0; register lisensi diperjelas. Seluruh 131 locator R2 kini terpenuhi, bukan klaim Basic Math selesai."
   }
 }
