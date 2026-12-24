@@ -1,0 +1,333 @@
+{
+  "CI01.01": {
+    "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab I–III hlm. 39–50",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.2 Memilih besaran, model, dan satuan"
+      }
+    ],
+    "audit": "R3 Pendahuluan3 dan I–III aktual; variabel/parameter/konstanta, unit dan model, perubahan nilai berhingga.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI01.02": {
+    "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab III hlm. 45–50; R4 Ch9 hlm. 149–155",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.3 Perubahan bertanda dan laju rata-rata"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.4 Perpindahan, jarak tempuh, dan kelajuan"
+      }
+    ],
+    "audit": "R3 Pendahuluan3 dan III, R4 Ch9 awal aktual; selisih dan hasil bagi bertanda, unit/rata-rata, perpindahan vs jarak/kelajuan.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI01.03": {
+    "source_pages": "R3 Pendahuluan 3 hlm. 30–34; R4 Ch9 hlm. 149–155",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.4 Perpindahan, jarak tempuh, dan kelajuan"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.5 Gerak tetap, gerak berubah, dan garis sekan"
+      }
+    ],
+    "audit": "R3 Pendahuluan3 actual; posisi dan arah, laju tetap vs berubah, tabel, waktu berhingga dan keterbatasan observasi model.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI01.04": {
+    "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.5 Gerak tetap, gerak berubah, dan garis sekan"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.6 Mendekatkan titik kedua"
+      }
+    ],
+    "audit": "R4 Ch9 aktual dan R3 X actual audit; kemiringan sekan, titik kedua mendekat dari kedua sisi, tangen sebagai perilaku lokal, bukan klaim satu perpotongan.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI01.05": {
+    "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab II–III hlm. 41–50",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.7 Perubahan luas dan volume secara tepat"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.8 Orde kekecilan dan galat pendekatan"
+      }
+    ],
+    "audit": "R3 Pendahuluan3 dan II–III actual; perubahan luas/volume tepat, suku linear/kuadrat/kubik, pembatasan parameter dan galat.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI01.06": {
+    "source_pages": "R3 Bab I–III hlm. 39–50; R4 Ch9 hlm. 149–155",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.8 Orde kekecilan dan galat pendekatan"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.9 Notasi perubahan dan cara membaca"
+      }
+    ],
+    "audit": "R3 I–III aktual; orde kecil dan galat absolut/relatif, tidak membuang h² pada increment berhingga, perbedaan simbol Delta/dx historis dan limit.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI01.07": {
+    "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.6 Mendekatkan titik kedua"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.10 Landasan pengetahuan dan kesalahan umum"
+      }
+    ],
+    "audit": "R4 Ch9 dan R3 X actual; memahami kandidat laju sesaat, sekan dan tangen noncontoh, menguji asumsi/definisi, no formal derivative closure.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI01.08": {
+    "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab I–III hlm. 39–50; R4 Ch9 hlm. 149–155",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.11 Latihan bertingkat"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.12 Solusi latihan"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.13 Evaluasi penguasaan"
+      },
+      {
+        "path": "books/calculus-1/ch01-01a-change-secant.md",
+        "heading": "1.1 A.14 Kunci evaluasi"
+      }
+    ],
+    "audit": "Asesmen CI01 lintas perubahan bertanda, satuan, sekan, geometri, orde galat, parameter; gate 8/10 dan remediasi, tanpa mengklaim teorema turunan.",
+    "assessment": "40 latihan bertingkat,10 evaluasi,50 pembahasan terpisah; semua kunci diperiksa dan sumber aktual diberi kredit."
+  },
+  "CI02.01": {
+    "source_pages": "R4 Ch5 hlm. 90–103; R7 VI §3 hlm. 303–310",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.1 — Kedekatan yang dapat diuji"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Domain dan titik akumulasi"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Definisi epsilon–delta"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Definisi epsilon–delta pada domain relatif, akumulasi dan anti-vakuitas, keterpisahan nilai pusat dari limit.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.02": {
+    "source_pages": "R4 Ch5 hlm. 90–103, 111–112; R7 VI §3 hlm. 303–310",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.2 — Kuantor, ketunggalan dan penyangkalan"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Bentuk setara dan bentuk yang keliru"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Limit tunggal"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Cara menyangkal calon limit"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Kuantor dan bentuk ekuivalen, negasi eksplisit/ketunggalan, penyangkal salah urutan atau definisi.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.03": {
+    "source_pages": "R4 Ch5 hlm. 90–103, problem 1–3 hlm. 107–108",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.3 — Menemukan delta secara langsung"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Fungsi linear"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Polinomial: batasi faktor tambahan"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Pecahan: jaga penyebut menjauh dari nol"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Akar: gunakan domain atau pasangan sekawan"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Osilasi yang diredam"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Keterbatasan lokal"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Taksiran eksplisit radius dan batas faktor, penyebut menjauh dari nol, pasangan sekawan, osilasi, keterbatasan lokal.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.04": {
+    "source_pages": "R4 Ch5 problem 1–3 hlm. 107–108",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.3 — Menemukan delta secara langsung"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Polinomial dan rasional"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Latihan bertingkat"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Kunci dan pembahasan latihan"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Faktorisasi, rasionalisasi, hasil bagi selisih pangkat dan parameter, domain asal, bukti dengan hukum limit.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.05": {
+    "source_pages": "R4 Ch5 problem 9–11,14 hlm. 109–110",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.4 — Prinsip lokal, substitusi dan variabel terikat"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Prinsip lokal"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Variabel terikat dan penggeseran"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Substitusi pangkat"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Kesamaan di sekitar titik, perubahan variabel, translasi/skala/pangkat dan kasus terlarang/arah sebaliknya.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.06": {
+    "source_pages": "R4 Ch5 hlm. 98–104, problem 6,8,22 hlm. 108–111",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.5 — Hukum limit dan pembuktiannya"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Jumlah, selisih, dan kelipatan"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Apakah aturan bisa dibalik?"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Bukti hukum jumlah/selisih/skalar melalui radius minimum dan pembalikan kesimpulan bersyarat/penyangkal.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.07": {
+    "source_pages": "R4 Ch5 hlm. 98–104, problem 6,8 hlm. 108–109",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.5 — Hukum limit dan pembuktiannya"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Keterbatasan lokal"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Hasil kali"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Kebalikan dan hasil bagi"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Menggabungkan radius yang telah diketahui"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Bukti produk melalui batas lokal, resiprokal/hasil bagi dengan target penyebut taknol, radius konkret dan syarat.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.08": {
+    "source_pages": "R4 Ch5 problem 12–13 hlm. 109; R7 VI §3 hlm. 303–310",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.6 — Urutan, teorema apit dan nilai mutlak"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Hukum urutan"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Teorema apit"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Bukti limit menjaga urutan lemah, ketat dapat menjadi sama, apit dengan hipotesis domain/limit kedua batas.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  },
+  "CI02.09": {
+    "source_pages": "R4 Ch5 problem 16,18,21 hlm. 110",
+    "manuscript": [
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "2.1 A.6 — Urutan, teorema apit dan nilai mutlak"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Terbatas dikali menghilang"
+      },
+      {
+        "path": "books/calculus-1/ch02-01a-limit-definition-laws.md",
+        "heading": "Nilai mutlak, maksimum, minimum"
+      }
+    ],
+    "audit": "R4 Ch5 pp90–114 aktual reread dan R7 VI§3 pp303–310 OCR aktual. Mutlak/minimum/maksimum dengan identitas, hasil kali dengan faktor terbatas dan yang menuju nol, batas/penyangkal.",
+    "assessment": "55 latihan bertingkat,10 evaluasi,65 pembahasan terpisah;2.256 cek sampel radius independen, audit bukti lengkap."
+  }
+}

@@ -1,0 +1,1081 @@
+{
+  "version": "CI-v1",
+  "unit_count": 147,
+  "chapters": {
+    "CI01": {
+      "title": "Perubahan sesaat: dari laju rata-rata ke tangen",
+      "count": 8
+    },
+    "CI02": {
+      "title": "Limit fungsi dan aljabar pendekatan",
+      "count": 16
+    },
+    "CI03": {
+      "title": "Kontinuitas dan kelengkapan dalam analisis",
+      "count": 15
+    },
+    "CI04": {
+      "title": "Turunan dari definisi",
+      "count": 12
+    },
+    "CI05": {
+      "title": "Aturan diferensiasi dan rantai",
+      "count": 13
+    },
+    "CI06": {
+      "title": "Turunan trig, invers, log dan eksponensial",
+      "count": 16
+    },
+    "CI07": {
+      "title": "Signifikansi turunan, MVT dan bentuk grafik",
+      "count": 15
+    },
+    "CI08": {
+      "title": "Model, optimisasi, laju terkait dan aproksimasi",
+      "count": 12
+    },
+    "CI09": {
+      "title": "Integral tentu: partisi, jumlah Darboux dan Riemann",
+      "count": 16
+    },
+    "CI10": {
+      "title": "Teorema fundamental kalkulus dan antiturunan dasar",
+      "count": 13
+    },
+    "CI11": {
+      "title": "Akumulasi, kinematika dan gerbang akhir Calculus I",
+      "count": 11
+    }
+  },
+  "units": {
+    "CI01.01": {
+      "chapter": "CI01",
+      "title": "Perubahan berhingga, variabel dan parameter model",
+      "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab I–III hlm. 39–50",
+      "depth": "fondasi",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI01.02": {
+      "chapter": "CI01",
+      "title": "Laju rata-rata bertanda, satuan, perpindahan dan kelajuan",
+      "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab III hlm. 45–50; R4 Ch9 hlm. 149–155",
+      "depth": "fondasi",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI01.03": {
+      "chapter": "CI01",
+      "title": "Laju tetap vs laju berubah, tabel dan keterbatasan pengamatan",
+      "source_pages": "R3 Pendahuluan 3 hlm. 30–34; R4 Ch9 hlm. 149–155",
+      "depth": "fondasi",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI01.04": {
+      "chapter": "CI01",
+      "title": "Garis sekan, kemiringan tangen sebagai pendekatan lokal",
+      "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115",
+      "depth": "fondasi",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI01.05": {
+      "chapter": "CI01",
+      "title": "Perubahan persegi dan kubus, hasil bagi perubahan dan galat berhingga",
+      "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab II–III hlm. 41–50",
+      "depth": "fondasi",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI01.06": {
+      "chapter": "CI01",
+      "title": "Tingkat kecil, orde galat, notasi diferensial historis dan batas asumsi",
+      "source_pages": "R3 Bab I–III hlm. 39–50; R4 Ch9 hlm. 149–155",
+      "depth": "fondasi",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI01.07": {
+      "chapter": "CI01",
+      "title": "Kandidat laju sesaat, tangen bukan sekadar perpotongan tunggal, noncontoh",
+      "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115",
+      "depth": "fondasi",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI01.08": {
+      "chapter": "CI01",
+      "title": "Evaluasi perubahan, satuan, sekan dan pendekatan lokal",
+      "source_pages": "R3 Pendahuluan 3 hlm. 30–34; Bab I–III hlm. 39–50; R4 Ch9 hlm. 149–155",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.01": {
+      "chapter": "CI02",
+      "title": "Definisi epsilon–delta relatif terhadap domain, titik akumulasi dan anti-vakuitas",
+      "source_pages": "R4 Ch5 hlm. 90–103; R7 VI §3 hlm. 303–310",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.02": {
+      "chapter": "CI02",
+      "title": "Urutan kuantifier, negasi, ekuivalensi definisi dan bukti keunikan limit",
+      "source_pages": "R4 Ch5 hlm. 90–103, 111–112; R7 VI §3 hlm. 303–310",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.03": {
+      "chapter": "CI02",
+      "title": "Taksiran delta: polinomial, rasional, akar, batas lokal dan kontrol penyebut",
+      "source_pages": "R4 Ch5 hlm. 90–103, problem 1–3 hlm. 107–108",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.04": {
+      "chapter": "CI02",
+      "title": "Faktorisasi, rasionalisasi, limit polinomial dengan parameter serta hasil bagi selisih",
+      "source_pages": "R4 Ch5 problem 1–3 hlm. 107–108",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.05": {
+      "chapter": "CI02",
+      "title": "Sifat lokal limit, translasi variabel, skala dan komposisi yang sah/yang gagal",
+      "source_pages": "R4 Ch5 problem 9–11,14 hlm. 109–110",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.06": {
+      "chapter": "CI02",
+      "title": "Bukti hukum jumlah, selisih, skalar dan kondisi pembalikan kesimpulan",
+      "source_pages": "R4 Ch5 hlm. 98–104, problem 6,8,22 hlm. 108–111",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.07": {
+      "chapter": "CI02",
+      "title": "Bukti hukum produk, resiprokal dan hasil bagi: penyebut menuju nilai taknol",
+      "source_pages": "R4 Ch5 hlm. 98–104, problem 6,8 hlm. 108–109",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.08": {
+      "chapter": "CI02",
+      "title": "Ketaksamaan limit, teorema apit dan ketaksamaan ketat yang dapat menjadi kesamaan",
+      "source_pages": "R4 Ch5 problem 12–13 hlm. 109; R7 VI §3 hlm. 303–310",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.09": {
+      "chapter": "CI02",
+      "title": "Limit mutlak, minimum/maksimum, dan faktor terbatas kali faktor menuju nol",
+      "source_pages": "R4 Ch5 problem 16,18,21 hlm. 110",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.10": {
+      "chapter": "CI02",
+      "title": "Limit trig berskala sin/h dan 1−cos, keluarga hasil bagi dan bukti geometric squeeze",
+      "source_pages": "R4 Ch5 problem 14–15 hlm. 109–110; Ch15 problem 27 hlm. 315–323",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.11": {
+      "chapter": "CI02",
+      "title": "Limit yang gagal: bagian rasional/irasional, digit/lantai, himpunan tingkat hingga dan osilasi",
+      "source_pages": "R4 Ch5 problem 4–5,17,19–20,24 hlm. 108,110–111",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.12": {
+      "chapter": "CI02",
+      "title": "Limit sisi kiri/kanan, ekuivalensi dua sisi dan transformasi abs/pangkat",
+      "source_pages": "R4 Ch5 hlm. 105–107, problem 27–31 hlm. 112",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.13": {
+      "chapter": "CI02",
+      "title": "Limit pada ±tak hingga, rasional, operasi penggantian 1/x dan arah pendekatan",
+      "source_pages": "R4 Ch5 hlm. 106–107, problem 32–36 hlm. 112–113",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.14": {
+      "chapter": "CI02",
+      "title": "Limit tak terbatas ±∞, definisi ambang, tanda dan resiprokal/asimtot",
+      "source_pages": "R4 Ch5 problem 37–41 hlm. 113–114",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.15": {
+      "chapter": "CI02",
+      "title": "Karakterisasi pembatalan divergensi oleh jumlah/produk dengan penyangkal terstruktur",
+      "source_pages": "R4 Ch5 problem 22–23 hlm. 111",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI02.16": {
+      "chapter": "CI02",
+      "title": "Evaluasi limit formal, hukum, estimasi, satu sisi dan ketakhinggaan",
+      "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.01": {
+      "chapter": "CI03",
+      "title": "Kontinuitas pada titik, domain relatif, titik terisolasi dan perluasan lubang",
+      "source_pages": "R4 Ch6 hlm. 115–118,120–121; R7 VI §§4–6 hlm. 310–321",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.02": {
+      "chapter": "CI03",
+      "title": "Bukti hukum kontinuitas jumlah/produk/resiprokal dan komposisi pada titik yang tepat",
+      "source_pages": "R4 Ch6 hlm. 116–119",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.03": {
+      "chapter": "CI03",
+      "title": "Sifat tanda, batas lokal, continuity of absolute/min/max dan dekomposisi genap/ganjil",
+      "source_pages": "R4 Ch6 hlm. 119–121; Ch8 hlm. 138–139",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.04": {
+      "chapter": "CI03",
+      "title": "Penyambungan fungsi, perluasan interval, fungsi dengan himpunan diskontinuitas tertentu",
+      "source_pages": "R4 Ch6 problem 1–16 hlm. 119–121",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.05": {
+      "chapter": "CI03",
+      "title": "Kontinuitas persamaan fungsi, limit regulerisasi dan penyangkal kontinuitas",
+      "source_pages": "R4 Ch6 problem 7,9,12,15–16 hlm. 120–121",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.06": {
+      "chapter": "CI03",
+      "title": "Bukti teorema nilai antara dari supremum dan versi interval/akar",
+      "source_pages": "R4 Ch7 hlm. 122–127; Ch8 hlm. 136–138; R7 VI §§4–6 hlm. 310–321",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.07": {
+      "chapter": "CI03",
+      "title": "Bukti keterbatasan kontinu interval tertutup melalui himpunan ujung",
+      "source_pages": "R4 Ch7 hlm. 122–126; Ch8 hlm. 138–139",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.08": {
+      "chapter": "CI03",
+      "title": "Bukti pencapaian maksimum/minimum melalui supremum; hipotesis dan penyangkal",
+      "source_pages": "R4 Ch7 hlm. 122–126; Ch8 hlm. 139–140",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.09": {
+      "chapter": "CI03",
+      "title": "Aplikasi IVT/EVT: akar pangkat positif, polinomial ganjil/ekstrem genap, keberadaan persamaan",
+      "source_pages": "R4 Ch7 hlm. 127–130",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.10": {
+      "chapter": "CI03",
+      "title": "Akar, titik tetap, perpotongan kurva, nilai rasional, kesinambungan tanda",
+      "source_pages": "R4 Ch7 problem 5–13 hlm. 130–132",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.11": {
+      "chapter": "CI03",
+      "title": "Norma maksimum, ekstensi periodik, perhitungan jumlah prapeta dan kasus open interval",
+      "source_pages": "R4 Ch7 problem 14–21 hlm. 131–132",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.12": {
+      "chapter": "CI03",
+      "title": "Kontinuitas seragam vs titik, contoh eksplisit dan kegagalan",
+      "source_pages": "R4 Ch8 Appendix hlm. 144–146",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.13": {
+      "chapter": "CI03",
+      "title": "Bukti teorema kontinuitas seragam pada interval tertutup, aturan dan batas kompak",
+      "source_pages": "R4 Ch8 Appendix hlm. 144–146; R7 VI §§4–6 hlm. 310–321",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.14": {
+      "chapter": "CI03",
+      "title": "Kelengkapan sebagai dasar teorema analisis, Rising Sun Lemma dan aplikasi interval",
+      "source_pages": "R4 Ch8 hlm. 133–143, problem 20 hlm. 143; R7 VI §§4–6 hlm. 310–321",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI03.15": {
+      "chapter": "CI03",
+      "title": "Evaluasi kontinuitas, teorema global, supremum dan kontrol seragam",
+      "source_pages": "R4 Ch6–8 hlm. 115–146; R7 VI §§4–6 hlm. 310–321",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.01": {
+      "chapter": "CI04",
+      "title": "Definisi turunan sebagai limit hasil bagi beda, titik vs fungsi dan satu sisi",
+      "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.02": {
+      "chapter": "CI04",
+      "title": "Derivasi konstanta, fungsi afin, kuadrat/kubik dari definisi",
+      "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab III–IV hlm. 45–58",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.03": {
+      "chapter": "CI04",
+      "title": "Turunan pangkat bulat positif melalui binomial, sisa dan domain",
+      "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab IV hlm. 51–58",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.04": {
+      "chapter": "CI04",
+      "title": "Turunan akar dan resiprokal dengan rasionalisasi/hasil bagi dari definisi",
+      "source_pages": "R4 Ch9 hlm. 151–157; R3 Bab IV hlm. 51–58",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.05": {
+      "chapter": "CI04",
+      "title": "Makna geometris: garis tangen lokal, normal, jarak relatif dan residu linier",
+      "source_pages": "R4 Ch9 hlm. 149–155; R3 Bab X hlm. 103–115",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.06": {
+      "chapter": "CI04",
+      "title": "Diferensiabilitas menyiratkan kontinuitas: bukti dan penyangkal converse",
+      "source_pages": "R4 Ch9 hlm. 156–162",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.07": {
+      "chapter": "CI04",
+      "title": "Kegagalan turunan di sudut, cusp, tangen vertikal, osilasi dan domain ujung",
+      "source_pages": "R4 Ch9 hlm. 156–167; R3 Bab X hlm. 103–115",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.08": {
+      "chapter": "CI04",
+      "title": "Turunan simetris/asimetris: syarat, perbedaan, kontra-contoh dan squeeze",
+      "source_pages": "R4 Ch9 problems hlm. 157–167",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.09": {
+      "chapter": "CI04",
+      "title": "Turunan fungsi bagian rasional/irasional dan kelakuan lokal yang halus/tidak",
+      "source_pages": "R4 Ch9 problems hlm. 157–167",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.10": {
+      "chapter": "CI04",
+      "title": "Turunan sebagai fungsi, paritas/geseran/skala/periodisitas dan domain",
+      "source_pages": "R4 Ch9 problems hlm. 157–167",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.11": {
+      "chapter": "CI04",
+      "title": "Turunan tingkat tinggi, notasi, regularitas terpotong dan interpretasi posisi/kecepatan",
+      "source_pages": "R4 Ch9 hlm. 156–167; R3 Bab VII–VIII hlm. 79–93",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI04.12": {
+      "chapter": "CI04",
+      "title": "Evaluasi turunan dari definisi, normal, regularitas dan makna fisik",
+      "source_pages": "R4 Ch9 hlm. 149–167; R3 Bab III–IV hlm. 45–58",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.01": {
+      "chapter": "CI05",
+      "title": "Bukti turunan jumlah, selisih, kelipatan konstan dan domain",
+      "source_pages": "R4 Ch10 hlm. 168–173; R3 Bab V–VI hlm. 59–78",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.02": {
+      "chapter": "CI05",
+      "title": "Bukti hasil kali, n faktor dan peran kontinuitas",
+      "source_pages": "R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.03": {
+      "chapter": "CI05",
+      "title": "Bukti resiprokal/hasil bagi dengan syarat penyebut dan domain asli",
+      "source_pages": "R4 Ch10 hlm. 168–173; R3 Bab VI hlm. 66–78",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.04": {
+      "chapter": "CI05",
+      "title": "Pangkat bulat negatif/nol, polinomial dan fungsi rasional dengan metode berbeda",
+      "source_pages": "R4 Ch10 hlm. 168–173,181–187; R3 Bab V–VI hlm. 59–78",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.05": {
+      "chapter": "CI05",
+      "title": "Bukti aturan rantai: komposisi berjenis dan increment inner nol",
+      "source_pages": "R4 Ch10 hlm. 174–181; R3 Bab IX hlm. 94–102",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.06": {
+      "chapter": "CI05",
+      "title": "Komposisi bersarang, penggantian parameter, evaluasi rantai dan domain",
+      "source_pages": "R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.07": {
+      "chapter": "CI05",
+      "title": "Pembedaan notasi f′(g(x)), turunan komposisi dan diferensial historis",
+      "source_pages": "R4 Ch10 hlm. 174–187; R3 Bab IX hlm. 94–102",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.08": {
+      "chapter": "CI05",
+      "title": "Turunan kedua/tingkat tinggi dan rumus Leibniz umum dengan induksi",
+      "source_pages": "R4 Ch10 problem hlm. 181–187; R3 Bab VII hlm. 79–82",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.09": {
+      "chapter": "CI05",
+      "title": "Diferensiasi fungsi bagian/abs/nested radical: batas domain dan pembatalan yang menyesatkan",
+      "source_pages": "R4 Ch10 problem hlm. 181–187; R3 Bab V–IX hlm. 59–102",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.10": {
+      "chapter": "CI05",
+      "title": "Polinomial berakar berulang dan turunan, residu tangen, syarat Hermite",
+      "source_pages": "R4 Ch10 problem hlm. 181–187; Ch9 problem hlm. 157–167",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.11": {
+      "chapter": "CI05",
+      "title": "Komposisi tidak memaksa diferensiabilitas faktor, contoh osilasi dan orde regularitas",
+      "source_pages": "R4 Ch10 problem hlm. 181–187",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.12": {
+      "chapter": "CI05",
+      "title": "Pengayaan operator turunan: Schwarzian dan invarian komposisi/invers nondegenerat",
+      "source_pages": "R4 Ch10 problem hlm. 181–187; Ch12 problem hlm. 239–243",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI05.13": {
+      "chapter": "CI05",
+      "title": "Evaluasi aturan diferensiasi, rantai, domain dan turunan tingkat tinggi",
+      "source_pages": "R4 Ch10 hlm. 168–187; R3 Bab V–IX hlm. 59–102",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.01": {
+      "chapter": "CI06",
+      "title": "Pembuktian turunan sinus dan kosinus dari limit trig, radian vs derajat",
+      "source_pages": "R4 Ch15 hlm. 303–315, problem 27 hlm. 315–323; R3 Bab XV hlm. 175–183",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.02": {
+      "chapter": "CI06",
+      "title": "Turunan tangen/kotangen/sekan/kosekan, domain dan rantai trig",
+      "source_pages": "R4 Ch15 hlm. 303–315; R3 Bab XV hlm. 175–183",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.03": {
+      "chapter": "CI06",
+      "title": "Turunan trig tingkat tinggi, gelombang fase/frekuensi dan identitas diferensial harmonik",
+      "source_pages": "R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.04": {
+      "chapter": "CI06",
+      "title": "Invers kontinu dan injektif pada interval: monoton, citra, bracketing kontinuitas",
+      "source_pages": "R4 Ch12 hlm. 230–239",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.05": {
+      "chapter": "CI06",
+      "title": "Teorema turunan invers, bukti non-sirkular, titik f′ nol dan endpoint",
+      "source_pages": "R4 Ch12 hlm. 230–239; R3 Bab XIII hlm. 147–149",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.06": {
+      "chapter": "CI06",
+      "title": "Turunan pangkat rasional/akar, syarat eksponen dan basis negatif",
+      "source_pages": "R4 Ch12 hlm. 230–243; R3 Bab IV hlm. 51–58",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.07": {
+      "chapter": "CI06",
+      "title": "Turunan invers trig dan syarat cabang; endpoint serta komposisi campuran",
+      "source_pages": "R4 Ch15 hlm. 303–323; R3 Bab XV hlm. 175–183",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.08": {
+      "chapter": "CI06",
+      "title": "Diferensiasi implisit pada cabang reguler: relasi dan fungsi, singularitas",
+      "source_pages": "R4 Ch12 problems hlm. 239–243; R3 Bab X hlm. 103–115",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.09": {
+      "chapter": "CI06",
+      "title": "Turunan kedua implisit dan invers, evaluasi pada titik serta kondisi",
+      "source_pages": "R4 Ch12 problems hlm. 239–243",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.10": {
+      "chapter": "CI06",
+      "title": "Turunan exp dari limit majemuk dan pengapitan; e dari definisi PC10",
+      "source_pages": "R4 Ch18 hlm. 339–351, problem hlm. 351–362; R3 Bab XIV hlm. 150–174",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.11": {
+      "chapter": "CI06",
+      "title": "Turunan ln dari invers dan hubungan a^x; jalur integral disusun sesudah FTC",
+      "source_pages": "R4 Ch18 hlm. 339–351; R3 Bab XIV hlm. 158–174",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.12": {
+      "chapter": "CI06",
+      "title": "Diferensiasi logaritmik, ln|f|, pangkat berpeubah dan basis umum",
+      "source_pages": "R4 Ch18 hlm. 339–362; R3 Bab XIV hlm. 158–174",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.13": {
+      "chapter": "CI06",
+      "title": "Turunan fungsi hiperbolik dan invers hiperbolik dengan domain",
+      "source_pages": "R4 Ch18 problems hlm. 351–362; R3 Bab XV hlm. 182–183",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.14": {
+      "chapter": "CI06",
+      "title": "Persamaan f′=cf dan solusi/keunikan, model tumbuh/luruh sebagai asumsi",
+      "source_pages": "R4 Ch18 hlm. 349–362; R3 Bab XIV hlm. 167–174",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.15": {
+      "chapter": "CI06",
+      "title": "Fungsi sangat halus dan datar, perbedaan regularitas dengan ekspansi analitik",
+      "source_pages": "R4 Ch18 hlm. 349–362; R4 Ch9–10 latihan terkait",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI06.16": {
+      "chapter": "CI06",
+      "title": "Evaluasi trig, invers, implisit, hiperbolik, exp dan log",
+      "source_pages": "R4 Ch12,15,18 hlm. 230–243,303–323,339–362; R3 XIII–XV hlm. 147–183",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.01": {
+      "chapter": "CI07",
+      "title": "Ekstremum lokal/global, Fermat, ujung domain dan titik tak diferensiabel",
+      "source_pages": "R4 Ch11 hlm. 188–191; R3 Bab XI hlm. 116–131",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.02": {
+      "chapter": "CI07",
+      "title": "Rolle: hipotesis, pembuktian EVT/Fermat dan penyangkal",
+      "source_pages": "R4 Ch11 hlm. 192–194",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.03": {
+      "chapter": "CI07",
+      "title": "Mean Value Theorem dan bukti melalui fungsi selisih garis sekan",
+      "source_pages": "R4 Ch11 hlm. 192–194",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.04": {
+      "chapter": "CI07",
+      "title": "Turunan nol ⇒ konstan, turunan sama ⇒ beda konstan, interval/kondisi",
+      "source_pages": "R4 Ch11 hlm. 195–197,206–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.05": {
+      "chapter": "CI07",
+      "title": "Monotonitas ketat/lemah, syarat tanda turunan dan converse tidak umum",
+      "source_pages": "R4 Ch11 hlm. 195–198; R3 Bab XI hlm. 116–131",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.06": {
+      "chapter": "CI07",
+      "title": "Uji turunan pertama dengan tanda kiri/kanan, extrema dan sketsa rasional/polinomial",
+      "source_pages": "R4 Ch11 hlm. 195–203; R3 Bab XI hlm. 116–131",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.07": {
+      "chapter": "CI07",
+      "title": "Rolle berulang, hitungan akar polinomial/stasioner, akar/interseksi unik",
+      "source_pages": "R4 Ch11 hlm. 198,206–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.08": {
+      "chapter": "CI07",
+      "title": "Uji turunan kedua: bukti tanda, syarat perlu, ketidakpastian turunan kedua nol",
+      "source_pages": "R4 Ch11 hlm. 199–203; R3 Bab XI hlm. 116–131",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.09": {
+      "chapter": "CI07",
+      "title": "Ekstensi turunan lewat limit turunan pada sekitar titik; Darboux tanpa asumsi f′ kontinu",
+      "source_pages": "R4 Ch11 hlm. 203, problems 60–61 hlm. 216–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.10": {
+      "chapter": "CI07",
+      "title": "Cauchy MVT bentuk produk dan syarat bentuk rasio, Wronskian/ketaksamaan",
+      "source_pages": "R4 Ch11 hlm. 204–205,206–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.11": {
+      "chapter": "CI07",
+      "title": "L’Hôpital bentuk 0/0, bentuk lain dan arah satu sisi/∞, kontra-contoh hipotesis",
+      "source_pages": "R4 Ch11 hlm. 204–205, problems 51–57 hlm. 213–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.12": {
+      "chapter": "CI07",
+      "title": "Konveksitas lemah/ketat, kemiringan sekan, tangent support dan relasi dengan f′",
+      "source_pages": "R4 Ch11 Appendix hlm. 219–224",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.13": {
+      "chapter": "CI07",
+      "title": "Kekonkavan, titik infleksi, tangent crossing, komposisi dan ketaksamaan Jensen",
+      "source_pages": "R4 Ch11 Appendix hlm. 224–229",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.14": {
+      "chapter": "CI07",
+      "title": "Konveksitas interior/endpoint, satu sisi turunan, epigraf, continuity caveats",
+      "source_pages": "R4 Ch11 Appendix problems hlm. 227–229",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI07.15": {
+      "chapter": "CI07",
+      "title": "Evaluasi Rolle/MVT, Darboux, L’Hôpital, sketsa dan konveksitas",
+      "source_pages": "R4 Ch11 hlm. 188–229; R3 Bab XI hlm. 116–131",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.01": {
+      "chapter": "CI08",
+      "title": "Prosedur optimisasi: tujuan/kendala/domain, kandidat dan bukti global",
+      "source_pages": "R4 Ch11 hlm. 188–218; R3 Bab XI hlm. 116–131",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.02": {
+      "chapter": "CI08",
+      "title": "Optimisasi geometri panjang, luas, volume, jarak dan bentuk ideal tanpa asumsi tersembunyi",
+      "source_pages": "R4 Ch11 problem hlm. 206–218; R3 Bab XI hlm. 116–131",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.03": {
+      "chapter": "CI08",
+      "title": "Optimisasi pada interval terbuka/tidak terbatas, nonattainment dan konveksitas",
+      "source_pages": "R4 Ch7 hlm. 122–132; Ch11 hlm. 188–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.04": {
+      "chapter": "CI08",
+      "title": "Laju terkait: persamaan antarvariabel, satuan, geometri area/volume",
+      "source_pages": "R3 Pendahuluan3 hlm. 30–34; Bab IX–XI hlm. 94–131; R4 Ch10 problems hlm. 181–187",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.05": {
+      "chapter": "CI08",
+      "title": "Posisi, kecepatan, percepatan, jerk, arah balik, laju sudut dan waktu",
+      "source_pages": "R3 Bab VII–VIII hlm. 79–93; R4 Ch9–11 hlm. 149–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.06": {
+      "chapter": "CI08",
+      "title": "Model eksponensial: parameter, waktu paruh/konstanta, cooling/equilibrium dan fit",
+      "source_pages": "R4 Ch18 problem hlm. 351–362; R3 Bab XIV hlm. 150–174",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.07": {
+      "chapter": "CI08",
+      "title": "Linearisasi/tangen, diferensial dan batas galat melalui MVT",
+      "source_pages": "R4 Ch9 hlm. 149–167; Ch11 hlm. 192–218; R3 Bab II–III/X hlm. 41–50,103–115",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.08": {
+      "chapter": "CI08",
+      "title": "Kendali kesalahan pada langkah kecil, ketaksamaan Lipschitz dan Hölder",
+      "source_pages": "R4 Ch11 problem hlm. 206–218",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.09": {
+      "chapter": "CI08",
+      "title": "Newton untuk akar: derivasi tangen, kondisi konvergensi lokal dan penyangkal",
+      "source_pages": "R4 Ch9 hlm. 149–155; Ch11 hlm. 192–218 (fondasi tangen/MVT; derivasi orisinal)",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.10": {
+      "chapter": "CI08",
+      "title": "Perbandingan model, grafik/residu, keandalan estimasi dan interpretasi hasil",
+      "source_pages": "R3 Bab XI/XIV hlm. 116–131,150–174; R4 Ch18 problems hlm. 351–362",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.11": {
+      "chapter": "CI08",
+      "title": "Penyelesaian awal persamaan diferensial proporsional dan harmonic, verifikasi solusi",
+      "source_pages": "R4 Ch15 hlm. 303–323; Ch18 hlm. 339–362; R3 XV hlm. 175–183",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI08.12": {
+      "chapter": "CI08",
+      "title": "Evaluasi optimisasi, laju terkait, linearisasi dan model",
+      "source_pages": "R4 Ch10–11,18 hlm. 168–229,339–362; R3 VII–XV terkait",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.01": {
+      "chapter": "CI09",
+      "title": "Akumulasi dari jumlah berhingga, luas biasa vs luas bertanda",
+      "source_pages": "R4 Ch13 hlm. 253–260; R3 Bab XVII–XIX hlm. 191–226; R7 VIII intro dan §1 hlm. 398–413",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.02": {
+      "chapter": "CI09",
+      "title": "Partisi, mesh, infimum/supremum; jumlah bawah/atas Darboux",
+      "source_pages": "R4 Ch13 hlm. 253–265; R7 VIII §1 hlm. 399–413",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.03": {
+      "chapter": "CI09",
+      "title": "Penghalusan partisi, common refinement dan perbandingan jumlah",
+      "source_pages": "R4 Ch13 hlm. 253–265",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.04": {
+      "chapter": "CI09",
+      "title": "Definisi integrabilitas Darboux, ekuivalensi epsilon gap dan nilai integral",
+      "source_pages": "R4 Ch13 hlm. 253–265",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.05": {
+      "chapter": "CI09",
+      "title": "Contoh fungsi langkah, titik tunggal dan perubahan berhingga; fungsi tidak integrabel",
+      "source_pages": "R4 Ch13 hlm. 253–281",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.06": {
+      "chapter": "CI09",
+      "title": "Bukti fungsi kontinu terintegral melalui kontinuitas seragam",
+      "source_pages": "R4 Ch13 hlm. 265–281",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.07": {
+      "chapter": "CI09",
+      "title": "Bukti integrabilitas monoton dan diskontinuitas berhingga, sandwich step functions",
+      "source_pages": "R4 Ch13 problems hlm. 273–281",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.08": {
+      "chapter": "CI09",
+      "title": "Linearitas, skalar termasuk negatif, pemisahan interval dan orientasi",
+      "source_pages": "R4 Ch13 hlm. 265–281; R7 VIII §1 hlm. 399–413",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.09": {
+      "chapter": "CI09",
+      "title": "Order integral, bound, integral abs, min/max dan product integrability",
+      "source_pages": "R4 Ch13 hlm. 265–281",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.10": {
+      "chapter": "CI09",
+      "title": "Riemann tagged sums dan bukti ekuivalensi terhadap Darboux via mesh",
+      "source_pages": "R4 Ch13 Appendix hlm. 282–284; R7 VIII §1 hlm. 399–413",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.11": {
+      "chapter": "CI09",
+      "title": "Hitung integral dasar melalui power sums serta partisi geometri pangkat rasional",
+      "source_pages": "R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.12": {
+      "chapter": "CI09",
+      "title": "Teorema nilai rata-rata integral berbobot serta batas rata-rata, bukti dan syarat",
+      "source_pages": "R4 Ch13 problems hlm. 273–281; R3 Bab XIX hlm. 210–226",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.13": {
+      "chapter": "CI09",
+      "title": "Ketaksamaan integral Cauchy–Schwarz dan nilai mutlak, contoh dan kesamaan",
+      "source_pages": "R4 Ch13 problems hlm. 273–281",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.14": {
+      "chapter": "CI09",
+      "title": "Area bertanda, interval perpotongan, potongan dan pemeriksaan domain",
+      "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch13 hlm. 253–281; R7 VIII §1 hlm. 399–413",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.15": {
+      "chapter": "CI09",
+      "title": "Perkiraan Riemann berhingga dengan batas, sensitivitas partisi, kesalahan model",
+      "source_pages": "R4 Ch13 Appendix hlm. 282–284; R3 Bab XIX hlm. 210–226; R7 VIII Supplement §1 hlm. 464–465",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI09.16": {
+      "chapter": "CI09",
+      "title": "Evaluasi integrabilitas, Darboux/Riemann, bukti dan estimasi",
+      "source_pages": "R4 Ch13 & Appendix hlm. 253–284; R3 XVII–XIX hlm. 191–226",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.01": {
+      "chapter": "CI10",
+      "title": "Fungsi akumulasi integral dan bound Lipschitz untuk integran terbatas",
+      "source_pages": "R4 Ch14 hlm. 285–290",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.02": {
+      "chapter": "CI10",
+      "title": "FTC I: diferensiasi integral pada titik kontinuitas, proof of squeeze dan endpoint",
+      "source_pages": "R4 Ch14 hlm. 285–290; R7 VIII §5 hlm. 436–442",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.03": {
+      "chapter": "CI10",
+      "title": "FTC II: evaluasi melalui antiturunan, bukti MVT telescoping dan syarat",
+      "source_pages": "R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.04": {
+      "chapter": "CI10",
+      "title": "Antiturunan dan konstanta integrasi pada komponen domain; kondisi awal",
+      "source_pages": "R3 Bab XVII–XVIII hlm. 191–209; R4 Ch14 hlm. 285–295; R7 VIII §5 hlm. 436–442",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.05": {
+      "chapter": "CI10",
+      "title": "Antiturunan dasar polinomial, akar, resiprokal, trig, exp dan arctan",
+      "source_pages": "R3 Bab XVIII hlm. 198–209; R4 Ch14 hlm. 285–302; R7 VIII §5 hlm. 436–442",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.06": {
+      "chapter": "CI10",
+      "title": "Substitusi dasar: bukti rantai/FTC, domain, tanda dan batas baru",
+      "source_pages": "R4 Ch14 hlm. 285–302; R3 Bab XVIII hlm. 198–209",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.07": {
+      "chapter": "CI10",
+      "title": "Turunan integral batas berubah dan komposisi/nested bounds",
+      "source_pages": "R4 Ch14 problems hlm. 295–302",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.08": {
+      "chapter": "CI10",
+      "title": "Area antara kurva: perpotongan, pemisahan tanda dan antiturunan",
+      "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch14 problems hlm. 295–302; R7 VIII §5 hlm. 436–442",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.09": {
+      "chapter": "CI10",
+      "title": "Log sebagai integral 1/t: derivasi alternatif, kesetaraan dengan ln PC dan exp",
+      "source_pages": "R4 Ch18 hlm. 339–351; R7 VIII §6 pembukaan hlm. 443",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.10": {
+      "chapter": "CI10",
+      "title": "Derivasi alternatif trig melalui luas sektor integral/FTC dan invers",
+      "source_pages": "R4 Ch15 hlm. 303–315",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.11": {
+      "chapter": "CI10",
+      "title": "Integral grafik invers/Young, antiturunan invers dan batas domain",
+      "source_pages": "R4 Ch13 problems hlm. 273–281; Ch12 problems hlm. 239–243",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.12": {
+      "chapter": "CI10",
+      "title": "Persamaan integral dasar, nilai awal dan verifikasi dengan diferensiasi",
+      "source_pages": "R4 Ch14 problems hlm. 295–302; R3 Bab XVIII–XIX hlm. 198–226",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI10.13": {
+      "chapter": "CI10",
+      "title": "Evaluasi FTC, primitive, substitusi dan dua jalur konstruksi fungsi",
+      "source_pages": "R4 Ch14,15,18 hlm. 285–302,303–315,339–351; R3 XVII–XIX hlm. 191–226",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.01": {
+      "chapter": "CI11",
+      "title": "Posisi dari kecepatan dan kondisi awal; perpindahan vs jarak",
+      "source_pages": "R3 Bab VIII hlm. 83–93; Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.02": {
+      "chapter": "CI11",
+      "title": "Kecepatan dari percepatan dan relasi kedua integral, fungsi bagian/ganti tanda",
+      "source_pages": "R3 Bab VIII hlm. 83–93; Bab XVIII–XIX hlm. 198–226",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.03": {
+      "chapter": "CI11",
+      "title": "Akumulasi laju beragam, perubahan bersih dan satuan integral",
+      "source_pages": "R3 Bab XVII–XIX hlm. 191–226; R4 Ch14 hlm. 285–302",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.04": {
+      "chapter": "CI11",
+      "title": "Rata-rata integral dan RMS, asumsi model dan dimensi",
+      "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch13 problems hlm. 273–281",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.05": {
+      "chapter": "CI11",
+      "title": "Kerja gaya sebagai akumulasi, force–displacement dan kondisi model ideal",
+      "source_pages": "R3 Bab VIII hlm. 83–93; Bab XIX hlm. 210–226; R7 VIII Supplement §1 hlm. 466",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.06": {
+      "chapter": "CI11",
+      "title": "Luas geometri melalui irisan dan model annulus dasar tanpa teknik volume lanjut",
+      "source_pages": "R3 Bab XIX hlm. 210–226; R4 Ch13–14 hlm. 253–302",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.07": {
+      "chapter": "CI11",
+      "title": "Model pertumbuhan/decay integral, persamaan proporsional dan nilai awal",
+      "source_pages": "R3 Bab XIV hlm. 150–174; R4 Ch18 problems hlm. 351–362",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.08": {
+      "chapter": "CI11",
+      "title": "Perbandingan integral, estimasi jumlah, batas kesalahan dan interpretasi data",
+      "source_pages": "R4 Ch13 Appendix hlm. 282–284; Ch14 problems hlm. 295–302",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.09": {
+      "chapter": "CI11",
+      "title": "Membaca jalur parametrik waktu untuk laju komponen: persiapan bukan teori arc length",
+      "source_pages": "R4 Ch12 Appendix hlm. 244–252 (preview); R3 Bab VIII hlm. 83–93",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.10": {
+      "chapter": "CI11",
+      "title": "Audit batas validitas teorema, kontracontoh dan pemulihan lintas bab",
+      "source_pages": "R4 Ch5–15,18; R3 pendahuluan3/Bab I–XV,XVII–XIX",
+      "depth": "pendalaman",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    },
+    "CI11.11": {
+      "chapter": "CI11",
+      "title": "Gerbang akhir lintas 11 bab Calculus I: soal baru, pembuktian dan remediasi",
+      "source_pages": "R3/R4/R7 sesuai per unit yang dipelajari",
+      "depth": "asesmen",
+      "source_status": "rujukan dipetakan dari sumber yang dibaca atau prasyarat; audit subkonsep sebelum penutupan"
+    }
+  }
+}

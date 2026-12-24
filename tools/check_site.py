@@ -110,3 +110,19 @@ if precalc:
     pc_html = pc_coverage.read_text(encoding="utf-8")
     assert f"{len(evidence)}/{len(units)}" in pc_html
     assert "PC11.14" in pc_html
+
+
+# Calculus I begins only after the completed Precalculus manuscript.
+calc1 = list((root / 'books/calculus-1').glob('ch*.md'))
+if calc1:
+    book = (root / 'BOOK.md').read_text(encoding='utf-8')
+    for chapter in calc1:
+        heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+        assert book.index('## Calculus I') < book.index('### '+heading) < book.index('## Linear Algebra')
+    ci_coverage = site / 'calculus-1/coverage/index.html'
+    assert ci_coverage.is_file(), 'Missing Calculus I coverage map'
+    ci_units = json.loads((root / 'books/calculus-1/coverage-units.json').read_text(encoding='utf-8'))['units']
+    ci_evidence = json.loads((root / 'books/calculus-1/coverage-evidence.json').read_text(encoding='utf-8'))
+    ci_html = ci_coverage.read_text(encoding='utf-8')
+    assert f'{len(ci_evidence)}/{len(ci_units)}' in ci_html
+    assert 'CI11.11' in ci_html
