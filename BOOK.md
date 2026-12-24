@@ -74680,6 +74680,3526 @@ Setelah menguasai PC 4, lanjutkan ke PC 5, fungsi rasional. Penyebut yang dapat 
 
 [Kembali ke peta Precalculus](books/precalculus/README.md).
 
+### Bab PC 5.1 A — Fungsi rasional: domain, lubang, kutub dan asimtot
+
+> **Pertanyaan utama:** bagaimana kita membaca bentuk grafik suatu hasil bagi polinomial tanpa mengabaikan masukan terlarang, dan bagaimana kita membedakan perilaku dekat sebuah titik dengan perilaku jauh dari titik asal?
+
+Pada bab polinomial kita mempelajari akar, derajat, pembagian, dan tanda. Sekarang dua polinomial dapat digabungkan melalui pembagian.
+
+Pembagian membuka kemungkinan baru. Grafik dapat memiliki lubang, memiliki nilai yang membesar tanpa batas ketika masukan mendekati titik tertentu, atau mendekati sebuah garis pada kedua ujungnya. Semua itu dapat diselidiki dengan aljabar sebelum kita memperkenalkan definisi formal limit pada Calculus I.
+
+#### 1. Fungsi rasional dan domain aslinya
+
+##### 1.1 Definisi dan alasan pembatasan
+
+Suatu **ekspresi rasional** mempunyai bentuk
+
+```math
+\frac{P(x)}{Q(x)},
+```
+
+dengan $P,Q$ polinomial real dan $Q$ bukan polinomial nol.
+
+Istilah *rational* berkaitan dengan Latin *ratio*, perhitungan atau perbandingan. Pembagian polinomial berbeda dari pembagian dua bilangan tetap: penyebut dapat berubah nilainya ketika masukan berubah.
+
+Nama *numerator* berasal dari Latin *numerare* (menghitung), sedangkan *denominator* berkaitan dengan *denominare* (menamai). Kita memakai padanan pembilang dan penyebut.
+
+Fungsi yang ditentukan ekspresi ini pada domain alaminya ialah
+
+```math
+f:D\to\mathbb R,\qquad
+D=\{x\in\mathbb R:Q(x)\ne0\}.
+```
+
+Mengapa $Q$ tidak boleh identik nol? Jika seluruh keluaran $Q$ nol, tidak ada satu pun masukan yang memungkinkan pembagian real. Tetapi akar tertentu dari $Q$ diperbolehkan sebagai bagian dari polinomial; akar itu hanya harus dikeluarkan dari domain fungsi hasil bagi.
+
+Contoh:
+
+```math
+f(x)=\frac{2x-3}{(x-4)(x+5)}.
+```
+
+Dua masukan yang dilarang adalah $4$ dan $-5$. Domainnya $\mathbb R\setminus\{-5,4\}$.
+
+Sementara itu, $7$ dan $3x^2-1$ juga merupakan fungsi rasional: keduanya dapat ditulis sebagai hasil bagi dengan penyebut 1. Setiap polinomial termasuk kelas fungsi rasional.
+
+##### 1.2 Pembatalan tidak memperluas domain secara otomatis
+
+Ambil ekspresi
+
+```math
+f(x)=\frac{(x-2)(x+4)}{(x-2)(x-5)}.
+```
+
+Langkah pertama selalu membaca penyebut **sebelum** membatalkan faktor. Domain asli ialah $\mathbb R\setminus\{2,5\}$.
+
+Pada masukan yang sah, faktor $x-2$ bukan nol dan boleh dibatalkan:
+
+```math
+f(x)=\frac{x+4}{x-5},\qquad x\ne2,5.
+```
+
+Bandingkan dengan fungsi lain:
+
+```math
+g(x)=\frac{x+4}{x-5},\qquad x\ne5.
+```
+
+Kedua fungsi memiliki keluaran yang sama pada seluruh domain $f$, tetapi $g(2)=-2$, sedangkan $f(2)$ tidak terdefinisi. Oleh karena itu $f\ne g$ sebagai fungsi.
+
+Grafik $f$ mempunyai **lubang**, yaitu titik yang tidak termasuk grafik tetapi dapat diisi berdasarkan rumus yang diperoleh dari pembatalan. Di sini koordinatnya $(2,-2)$. Gambarkan dengan lingkaran kosong, bukan titik penuh.
+
+Untuk alasan aljabarnya, jika $x$ dekat dengan 2 dan $x\ne2$, tulis
+
+```math
+f(x)+2=\frac{3(x-2)}{x-5}.
+```
+
+Jika $\lvert x-2\rvert<1$, maka $\lvert x-5\rvert>2$. Jadi
+
+```math
+\lvert f(x)+2\rvert<\frac32\lvert x-2\rvert.
+```
+
+Selisih terhadap $-2$ dapat dibuat sekecil apa pun dengan memilih $x$ cukup dekat ke 2. Tetapi $x=2$ sendiri masih terlarang. Menambah pasangan $(2,-2)$ akan membuat suatu perluasan fungsi.
+
+##### 1.3 Tiga hal berbeda: nol, lubang, dan kutub
+
+Akar fungsi adalah masukan sah yang menghasilkan nol. Dengan demikian akar $P$ menjadi akar $f$ hanya jika $Q$ tidak nol pada masukan tersebut.
+
+Sebuah lubang terjadi bila suatu masukan dilarang oleh penyebut asli, tetapi setelah seluruh faktor bersama dibatalkan, penyebut bentuk tereduksi tidak nol di sana. Nilai lubang diberikan oleh evaluasi bentuk tereduksi.
+
+Sebuah **kutub** (*pole*) pada fungsi rasional real terjadi di akar penyebut yang tersisa setelah pembatalan penuh. Di dekat akar tersebut besar fungsi dapat tumbuh tanpa batas. Kata *pole* berasal dari Yunani *polos*, poros; dalam konteks analisis ini adalah istilah khusus untuk jenis singularitas, bukan poros koordinat secara harfiah.
+
+Contoh yang membedakan ketiganya:
+
+```math
+f(x)=\frac{(x+1)(x-3)^2}{(x-3)(x+4)^2}.
+```
+
+Domain asal $\mathbb R\setminus\{-4,3\}$. Bentuk tereduksi:
+
+```math
+\frac{(x+1)(x-3)}{(x+4)^2}.
+```
+
+- $x=-1$: akar sah, karena bukan akar penyebut asli.
+- $x=3$: lubang dengan koordinat $(3,0)$, bukan akar. Walaupun pembilang tereduksi masih nol, masukan dilarang.
+- $x=-4$: kutub, karena penyebut tereduksi tetap nol dan pembilang tereduksi tidak nol.
+
+Perhatikan bahwa lubang dapat terletak tepat pada sumbu horizontal. Ini tidak mengubahnya menjadi perpotongan grafik dengan sumbu itu.
+
+##### 1.4 Tanda dan domain pada operasi rasional
+
+Aturan operasi Basic Math tetap berlaku. Misalkan $f=P/Q$ dan $g=R/S$ dengan domain alami masing-masing.
+
+Untuk jumlah:
+
+```math
+(f+g)(x)=\frac{PS+RQ}{QS},
+\qquad Q(x)\ne0,\quad S(x)\ne0.
+```
+
+Untuk hasil bagi:
+
+```math
+\left(\frac fg\right)(x)=\frac{PS}{QR},
+\qquad Q(x)\ne0,\quad S(x)\ne0,\quad R(x)\ne0.
+```
+
+Pembagian oleh fungsi yang keluarannya nol tidak diizinkan. Jadi untuk hasil bagi, akar pembilang $R$ dari fungsi pembagi pun harus dikeluarkan.
+
+Contoh:
+
+```math
+\frac{(x+2)/(x-1)}{(x-3)/(x+4)}
+=\frac{(x+2)(x+4)}{(x-1)(x-3)}.
+```
+
+Syarat asli adalah $x\ne1,-4,3$. Bentuk di ruas kanan terlihat terdefinisi di $-4$, tetapi hasil bagi fungsi di ruas kiri tidak.
+
+##### 1.5 Menentukan citra atau jangkauan
+
+Citra (*image*, Latin *imago*, gambaran) adalah himpunan keluaran yang sungguh dicapai oleh masukan sah.
+
+Carilah jangkauan
+
+```math
+f(x)=\frac{x^2-16}{x-4},\qquad x\ne4.
+```
+
+Untuk masukan sah, $f(x)=x+4$. Jika ada keluaran $y=8$, persamaan $x+4=8$ memberi $x=4$, yang terlarang. Untuk setiap $y\ne8$, ambil $x=y-4$. Masukan itu sah.
+
+Jangkauan tepatnya adalah $\mathbb R\setminus\{8\}$.
+
+Lubang tidak selalu menghilangkan suatu nilai dari jangkauan. Bandingkan
+
+```math
+g(x)=\frac{(x^2+1)(x-2)}{x-2},\qquad x\ne2.
+```
+
+Bentuknya $x^2+1$ pada domain asli. Lubang berada di $(2,5)$. Namun $g(-2)=5$ dan $-2$ sah. Seluruh $[1,\infty)$ masih merupakan jangkauan karena kita dapat memilih $x=-\sqrt{y-1}$ untuk setiap $y\ge1$.
+
+Untuk fungsi rasional yang lebih rumit, ubah pertanyaan $y=f(x)$ menjadi persamaan terhadap $x$, selesaikan, lalu periksa domain. Perluasan fungsi dan jangkauan adalah dua konsep berbeda.
+
+#### 2. Diagram tanda: akar, lubang dan multiplisitas
+
+##### 2.1 Mengapa membuat interval?
+
+Diagram tanda (*sign chart*) membagi garis bilangan berdasarkan masukan ketika nilai fungsi nol atau tidak terdefinisi.
+
+Ambil
+
+```math
+f(x)=\frac{(x-1)(x+3)}{(x-4)^2}.
+```
+
+Penyebut positif untuk setiap $x\ne4$. Pembilang memiliki akar $-3$ dan 1. Kita pisahkan garis bilangan pada $-3,1,4$.
+
+| Interval | $x-1$ | $x+3$ | $(x-4)^2$ | $f(x)$ |
+| --- | --- | --- | --- | --- |
+| $x<-3$ | negatif | negatif | positif | positif |
+| $-3<x<1$ | negatif | positif | positif | negatif |
+| $1<x<4$ | positif | positif | positif | positif |
+| $x>4$ | positif | positif | positif | positif |
+
+Pada $x=-3,1$, fungsi nol. Pada $x=4$, fungsi tidak terdefinisi.
+
+Maka solusi $f(x)\ge0$ adalah
+
+```math
+(-\infty,-3]\cup[1,4)\cup(4,\infty).
+```
+
+Tanda kurung pada 4 merupakan syarat domain, bukan akibat pertidaksamaan ketat.
+
+##### 2.2 Mengapa pangkat ganjil mengubah tanda?
+
+Multiplisitas, dari Latin *multiplex* (berlipat), menyatakan berapa kali faktor yang sama muncul. Jika bentuk tereduksi memuat $(x-a)^k$, dengan bilangan bulat $k>0$, maka:
+
+- Untuk $k$ genap, $(x-a)^k>0$ di kedua sisi $a$.
+- Untuk $k$ ganjil, $(x-a)^k<0$ di kiri dan positif di kanan.
+
+Hukum ini juga berlaku bila faktor berada di penyebut karena kebalikan bilangan positif tetap positif, dan kebalikan bilangan negatif tetap negatif.
+
+Contoh:
+
+```math
+f(x)=\frac{(x-2)^3}{(x+1)^2(x-6)}.
+```
+
+Titik kritis bagi tanda adalah $-1,2,6$. Mulai di kanan jauh, tempat semua faktor linear positif. Ketika melintasi 6, tanda berbalik karena pangkatnya ganjil. Ketika melintasi 2, tanda berbalik lagi. Ketika melintasi $-1$, tanda tidak berbalik karena pangkatnya genap.
+
+Hasilnya:
+
+| Interval | Tanda |
+| --- | --- |
+| $(-\infty,-1)$ | positif |
+| $(-1,2)$ | positif |
+| $(2,6)$ | negatif |
+| $(6,\infty)$ | positif |
+
+Akar sah hanya 2. Titik $-1$ dan 6 merupakan kutub, bukan akar.
+
+Bila faktor kuadrat tak memiliki akar real, kita dapat menentukan tanda tetap dengan diskriminan dan koefisien utama. Sebagai contoh, faktor $x^2+2x+5=(x+1)^2+4$ selalu positif.
+
+Untuk polinomial residu yang belum difaktorkan atau dianalisis tandanya, jangan memakai tes satu titik sebagai bukti lengkap. Klaim bahwa tanda polinomial umum tidak dapat berubah tanpa melewati nol berkaitan dengan teori nilai antara, yang akan dibuktikan pada Calculus I. Di sini kita bekerja dengan faktor yang tandanya dapat ditentukan secara aljabar.
+
+##### 2.3 Faktor yang batal dan tanda
+
+Ambil
+
+```math
+f(x)=\frac{(x-3)^2(x+1)}{(x-3)(x-5)}.
+```
+
+Domain asli mengecualikan 3 dan 5. Bentuk tereduksi mempunyai faktor $(x-3)$ pada pembilang. Jadi bentuk tereduksi berubah tanda di 3. Namun fungsi asli tidak bernilai nol di sana karena 3 terlarang.
+
+Di sekitar 3 tidak ada kutub: lubangnya $(3,0)$. Tanda boleh berbeda di kedua sisi sebuah lubang.
+
+Menyelesaikan pertidaksamaan:
+
+```math
+\frac{(x-3)(x+1)}{x-5}<0,
+\qquad x\ne3,5.
+```
+
+Untuk $x<-1$, ketiga faktor linear negatif, sehingga hasil bagi negatif. Untuk $-1<x<3$, hasil bagi positif. Untuk $3<x<5$, hasil bagi negatif. Untuk $x>5$, hasil bagi positif.
+
+Solusi adalah $(-\infty,-1)\cup(3,5)$. Semua batas dikecualikan; $-1$ karena ketat, 3 dan 5 karena domain.
+
+##### 2.4 Mengapa tidak langsung mengalikan penyebut?
+
+Pertidaksamaan tidak boleh dikalikan dengan penyebut yang tandanya belum diketahui. Contoh:
+
+```math
+\frac{x+1}{x-2}>1.
+```
+
+Jika kita langsung mengalikan $x-2$, kita mungkin memperoleh $x+1>x-2$, yang benar untuk semua $x$. Tetapi ketika $x<2$, penyebut negatif sehingga tanda ketaksamaan semestinya berbalik.
+
+Cara aman adalah memindahkan 1 ke ruas kiri dan menyatukan penyebut.
+
+```math
+\frac{x+1}{x-2}-1=\frac{3}{x-2}.
+```
+
+Penyebut harus positif agar hasil bagi positif. Jadi solusi $x>2$.
+
+Cara lain ialah mengalikan kedua ruas dengan $(x-2)^2>0$ pada domain asli. Cara tersebut mempertahankan arah ketaksamaan.
+
+Untuk **persamaan**, arah ketaksamaan tidak menjadi masalah, tetapi masukan yang membuat penyebut nol tetap harus dikeluarkan setelah manipulasi. Sebagai contoh:
+
+```math
+\frac{x+2}{x-1}=\frac3{x-1}.
+```
+
+Setelah mengalikan penyebut, didapat $x+2=3$, sehingga $x=1$. Masukan tersebut dilarang, maka tidak ada solusi.
+
+#### 3. Asimtot vertikal dan perilaku satu sisi
+
+##### 3.1 Kita belum melakukan pembagian dengan nol
+
+Asimtot (*asymptote*) berasal dari Yunani *asymptōtos*, tidak bertemu atau tidak jatuh bersama. Namun makna historisnya tidak boleh disalahpahami: grafik bisa memotong sebuah asimtot horizontal atau miring pada masukan terhingga.
+
+Asimtot vertikal adalah garis $x=a$ di dekat mana besar keluaran membesar tanpa batas setidaknya dari satu sisi. Untuk rasional tereduksi, akar penyebut real dengan pembilang bukan nol akan memberi perilaku ini.
+
+Notasi intuitif $f(x)\to+\infty$ ketika $x\to a^+$ berarti bahwa dari kanan $a$ kita dapat membuat $f(x)$ lebih besar daripada sembarang ambang positif yang telah dipilih; bukan bahwa $f(a)$ menerima nilai $\infty$.
+
+Kita akan gunakan estimasi aljabar untuk membuktikan makna tersebut pada fungsi rasional. Definisi umum limit dan aturan limit baru disusun secara sistematis pada Calculus I.
+
+##### 3.2 Kutub sederhana dan arah tanda
+
+Pertimbangkan $f(x)=3/(x-2)$.
+
+Jika $x=2+u$ dengan $u>0$, maka $f(x)=3/u>0$. Jika $0<u<3/M$ untuk ambang $M>0$, maka $3/u>M$.
+
+Untuk sisi kiri, tulis $x=2-u$ dengan $u>0$. Kini $f(x)=-3/u<-M$ dengan pilihan $u$ yang sama.
+
+Jadi garis $x=2$ adalah asimtot vertikal, dengan perilaku kiri menuju $-\infty$ dan kanan menuju $+\infty$.
+
+Tidak ada keluaran di $x=2$. Menghampiri titik berbeda dari memasukkan titik.
+
+Untuk $g(x)=-4/(x+1)^2$, kedua sisi bertanda negatif. Untuk ambang $M>0$, pilih $0<\lvert x+1\rvert<\sqrt{4/M}$. Maka
+
+```math
+g(x)<-M.
+```
+
+Kedua sisi mendekati $-\infty$. Pangkat genap membuat tanda kedua sisi sama.
+
+##### 3.3 Estimasi umum pada penyebut tereduksi
+
+Andaikan dekat $a$, bentuk tereduksi fungsi rasional adalah
+
+```math
+f(x)=\frac{P(x)}{(x-a)^k S(x)},
+\qquad P(a)\ne0,\quad S(a)\ne0,\quad k\ge1.
+```
+
+Mengapa kita dapat memperlakukan $P(x)/S(x)$ sebagai faktor yang besarnya dibatasi jauh dari nol di dekat $a$? Kita buktikan dengan identitas selisih pangkat, tanpa terlebih dahulu mengasumsikan kontinuitas.
+
+Jika $\lvert x-a\rvert<1$, maka $\lvert x\rvert<\lvert a\rvert+1$. Untuk setiap pangkat integer positif $j$,
+
+```math
+x^j-a^j=(x-a)\sum_{i=0}^{j-1}x^{j-1-i}a^i.
+```
+
+Akibatnya terdapat konstanta $C_P\ge0$ bergantung pada koefisien dan $a$, tetapi tidak pada $x$ di sekitar itu, sehingga
+
+```math
+\lvert P(x)-P(a)\rvert\le C_P\lvert x-a\rvert.
+```
+
+Untuk $P(x)=\sum p_jx^j$ kita boleh mengambil
+
+```math
+C_P=\sum_{j=1}^{\deg P}|p_j|\,j(\lvert a\rvert+1)^{j-1}.
+```
+
+Untuk konstanta, ambil $C_P=0$. Estimasi serupa berlaku bagi $S$.
+
+Pilih jarak cukup kecil agar
+
+```math
+\begin{aligned}
+\lvert P(x)-P(a)\rvert&<\frac{|P(a)|}{2},\\
+\lvert S(x)-S(a)\rvert&<\frac{|S(a)|}{2}.
+\end{aligned}
+```
+
+Jika suatu konstanta Lipschitz lokal ini nol, ketaksamaan terkait terpenuhi otomatis. Jika tidak, pilih jarak kurang dari hasil bagi batas dengan konstantanya. Karena akar penyebut asli berjumlah berhingga, jarak dapat diperkecil lagi agar tidak ada titik terlarang lain di lingkungan tersebut.
+
+Dari ketaksamaan segitiga terbalik diperoleh $\lvert P(x)\rvert\ge\lvert P(a)\rvert/2$, sedangkan $\lvert S(x)\rvert\le3\lvert S(a)\rvert/2$. Tanda keduanya juga tidak berubah. Jadi
+
+```math
+\lvert f(x)\rvert\ge
+\frac{|P(a)|}{3|S(a)|\,|x-a|^k}.
+```
+
+Untuk membuat ruas kanan lebih besar daripada $M>0$, cukup memilih
+
+```math
+0<\lvert x-a\rvert<
+\left(\frac{|P(a)|}{3M|S(a)|}\right)^{1/k}
+```
+
+selain seluruh syarat jarak sebelumnya.
+
+Tanda $P(a)/S(a)$ menentukan tanda sisi kanan. Di sisi kiri tanda itu dibalik jika $k$ ganjil, tetap jika $k$ genap.
+
+Kita sekarang memiliki pembenaran, bukan sekadar gambar atau daftar nilai. Ketika $k=0$ dan $S(a)\ne0$, estimasi yang sama justru membuat pembagian terbatas di dekat $a$. Bahkan selisih terhadap $P(a)/S(a)$ dapat dibatasi oleh kelipatan $\lvert x-a\rvert$ dengan menyatukan penyebut. Maka faktor yang batal penuh dapat menghasilkan lubang, tetapi tidak menghasilkan kutub.
+
+##### 3.4 Contoh yang membedakan kutub genap dan ganjil
+
+```math
+f(x)=\frac{2(x-4)}{(x+2)^2(x-1)^3}.
+```
+
+Dua kutub berada di $-2$ dan 1.
+
+Dekat $x=-2$, faktor $2(x-4)/(x-1)^3$ memiliki nilai di $-2$ sebesar $(-12)/(-27)=4/9>0$. Pangkat kutub 2 genap, sehingga besar fungsi menuju $+\infty$ di kedua sisi.
+
+Dekat $x=1$, faktor $2(x-4)/(x+2)^2$ bernilai $-6/9=-2/3$. Pangkat kutub 3 ganjil. Di kiri tanda positif, di kanan negatif. Jadi perilaku kiri menuju $+\infty$ dan kanan menuju $-\infty$.
+
+Asimtot tidak memberi tahu seluruh bentuk fungsi. Ia hanya memberi tahu perilaku dekat garis tertentu.
+
+#### 4. Asimtot horizontal, miring dan polinomial
+
+##### 4.1 Pembagian sebagai pemisahan tren dan kesalahan
+
+Dari PC 4 kita mengetahui algoritma pembagian polinomial. Untuk penyebut $Q$ bukan nol, kita mempunyai
+
+```math
+P(x)=A(x)Q(x)+R(x),
+```
+
+dengan $R\equiv0$ atau $\deg R<\deg Q$. Maka pada setiap masukan sah,
+
+```math
+f(x)=A(x)+\frac{R(x)}{Q(x)}.
+```
+
+Bagian $A$ disebut hasil bagi (quotient, dari Latin *quotiens*, berapa kali). Bagian $R$ disebut sisa (*remainder*). Bentuk ini berguna bukan hanya untuk menyederhanakan rumus, melainkan untuk membaca grafik: $A$ menjadi tren polinomial dan $R/Q$ menjadi selisih yang dapat dianalisis.
+
+Jika $R\equiv0$, grafik fungsi rasional sama persis dengan grafik $A$ di seluruh domain asli; mungkin masih terdapat lubang. Jika $R\ne0$, kita akan memperlihatkan bahwa selisih mendekati nol ketika $\lvert x\rvert$ membesar.
+
+##### 4.2 Bukti aljabar bahwa sisa menjadi kecil
+
+Tuliskan $m=\deg Q$ serta $q_m\ne0$. Untuk $\lvert x\rvert\ge1$, gunakan estimasi suku utama seperti pada pembuktian keunikan polinomial.
+
+```math
+\lvert Q(x)\rvert\ge
+|q_m||x|^m-S|x|^{m-1},
+\quad S=\sum_{j<m}|q_j|.
+```
+
+Jika $\lvert x\rvert>2S/\lvert q_m\rvert$, maka
+
+```math
+\lvert Q(x)\rvert\ge\frac{|q_m|}{2}|x|^m.
+```
+
+Penyebut konstan tidak mempunyai sisa bukan nol dalam pembagian. Jadi dalam kasus sisa bukan nol, $m\ge1$.
+
+Tuliskan $d=\deg R<m$ dan $T=\sum_{j=0}^d|r_j|$. Untuk $\lvert x\rvert\ge1$,
+
+```math
+\lvert R(x)\rvert\le T|x|^d.
+```
+
+Gabungkan kedua estimasi:
+
+```math
+\left|\frac{R(x)}{Q(x)}\right|
+\le\frac{2T}{|q_m||x|^{m-d}}.
+```
+
+Pangkat $m-d$ adalah bulat positif. Untuk toleransi $\varepsilon>0$, cukup pilih $\lvert x\rvert$ lebih besar dari ketiga batas $1$, $2S/|q_m|$, dan
+
+```math
+\left(\frac{2T}{|q_m|\varepsilon}\right)^{1/(m-d)}.
+```
+
+Maka besar selisih kurang dari toleransi yang kita pilih. Inilah pembuktian langsung bahwa grafik fungsi mendekati grafik hasil bagi $A$ secara vertikal untuk $\lvert x\rvert$ besar. Bukan pernyataan bahwa kedua grafik akhirnya identik.
+
+##### 4.3 Tiga kasus derajat
+
+Anggap $P,Q$ tereduksi, keduanya bukan nol. Tulis $n=\deg P$, $m=\deg Q$.
+
+| Hubungan derajat | Hasil bagi $A$ | Perilaku grafik |
+| --- | --- | --- |
+| $n<m$ | polinomial nol | mendekati garis $y=0$ |
+| $n=m$ | konstanta $p_n/q_m$ | mendekati garis horizontal |
+| $n=m+1$ | polinomial linear | mendekati garis miring |
+| $n>m+1$ | polinomial berderajat $n-m$ | mendekati kurva polinomial |
+
+Untuk $P\equiv0$, fungsi nol pada domain asal dan tren yang tepat adalah $y=0$. Untuk pembagian tepat, beberapa buku tidak menyebut grafik hasil bagi sebagai "asimtot" karena grafiknya sudah berimpit (kecuali lubang). Kita menyatakan identitas itu secara eksplisit.
+
+Pada asimtot polinomial berderajat tinggi, yang kita buktikan adalah selisih **ordinat** mengecil, bukan suatu pernyataan tentang jarak sepanjang kurva. Asimtot jenis ini merupakan generalisasi dari asimtot garis.
+
+**Contoh A, derajat pembilang lebih kecil.**
+
+```math
+f(x)=\frac{4x+3}{x^2+5}.
+```
+
+Untuk $\lvert x\rvert\ge1$, kita dapat menaksir $\lvert f(x)\rvert\le 7/\lvert x\rvert$. Jadi $y=0$ merupakan asimtot horizontal.
+
+Grafik mempunyai akar $x=-3/4$. Di titik itu grafik justru memotong garis asimtot horizontal. Ini menolak anggapan bahwa asimtot tidak boleh dipotong.
+
+**Contoh B, derajat sama.**
+
+```math
+\frac{3x^2+2}{x^2-4}=3+\frac{14}{x^2-4}.
+```
+
+Asimtot horizontal $y=3$. Untuk $|x|>2$, selisihnya positif. Maka pada kedua ujung grafik berada di atas garis tersebut. Kutub vertikal tetap ada di $x=-2,2$.
+
+**Contoh C, asimtot miring.**
+
+```math
+\frac{2x^2-x+7}{x-3}=2x+5+\frac{22}{x-3}.
+```
+
+Periksa dengan mengalikan balik $(2x+5)(x-3)+22=2x^2-x+7$. Asimtot miring ialah $y=2x+5$, kutub vertikal $x=3$.
+
+Di kanan 3, grafik berada di atas garis miring; di kiri 3, berada di bawah.
+
+**Contoh D, asimtot kurva polinomial.**
+
+```math
+\frac{x^3+2x^2+4}{x+1}
+=x^2+x-1+\frac5{x+1}.
+```
+
+Asimtot polinomial $y=x^2+x-1$. Di sini garis miring tidak cukup menggambarkan tren karena pembilang dua derajat lebih tinggi.
+
+##### 4.4 Asimtot bukan aproksimasi tanpa batas kesalahan
+
+Kita boleh memakai model pendekatan $f(x)\approx A(x)$ ketika error (selisih) cukup kecil untuk kebutuhan kita. Kata *approximation* berasal dari Latin *approximare*, mendekatkan.
+
+Kesamaan eksak adalah
+
+```math
+f(x)-A(x)=\frac{R(x)}{Q(x)}.
+```
+
+Toleransi menentukan kapan pendekatan dapat digunakan. Untuk $f(x)=2x+5+22/(x-3)$, jika toleransi yang diinginkan $0{,}1$, cukup syarat
+
+```math
+\lvert x-3\rvert>220.
+```
+
+Syarat ini eksak untuk bentuk error tersebut. Pada $x=4$, misalnya, error 22 dan pendekatan tidak layak.
+
+Asimtot menggambarkan perilaku ketika suatu besaran mendekati batas yang dijelaskan. Aproksimasi adalah keputusan menggunakan nilai yang tidak identik dalam toleransi tertentu. Keduanya berkaitan tetapi tidak sama.
+
+##### 4.5 Asimtot miring juga boleh dipotong
+
+Ambil
+
+```math
+f(x)=3x-2+\frac{x-1}{x^2+1}.
+```
+
+Di sini penyebut tidak memiliki akar real. Rasionya dapat disatukan menjadi hasil bagi polinomial dengan tren $3x-2$. Grafik sama dengan garis miring ketika $x-1=0$, yakni ketika $x=1$.
+
+Tanda error negatif untuk $x<1$ dan positif untuk $x>1$, sehingga memang terjadi pemotongan. Untuk $\lvert x\rvert\ge1$, besar error paling tinggi $2/\lvert x\rvert$.
+
+Apabila sisa pembagian bukan nol, persamaan $f(x)=A(x)$ tepat ketika $R(x)=0$ dan $x$ sah. Jadi apakah grafik memotong asimtot ditentukan oleh sisa, bukan oleh namanya.
+
+#### 5. Strategi sketsa grafik rasional dan komposisinya
+
+##### 5.1 Grafik berbentuk $x+k/x$
+
+Pilih $k>0$. Kedua fungsi
+
+```math
+F(x)=x+\frac{k}{x},\qquad
+G(x)=x-\frac{k}{x}
+```
+
+mempunyai domain $\mathbb R\setminus\{0\}$. Keduanya ganjil: $F(-x)=-F(x)$ dan $G(-x)=-G(x)$. Maka cukup menelaah $x>0$, lalu pantulkan melalui titik asal.
+
+Kedua grafik mempunyai asimtot miring $y=x$ dan asimtot vertikal $x=0$. Tetapi letak grafik relatif terhadap garis berbeda.
+
+Untuk $x>0$, $F(x)>x$ sedangkan $G(x)<x$. Untuk $x<0$, ketaksamaan berbalik.
+
+Tidak ada akar $F$ karena $x^2+k>0$. Sebaliknya $G$ memenuhi $G(x)=0$ tepat ketika $x^2=k$, sehingga akar $\pm\sqrt k$.
+
+Untuk $x>0$, identitas
+
+```math
+F(x)-2\sqrt k=\frac{(x-\sqrt k)^2}{x}
+```
+
+menunjukkan $F(x)\ge2\sqrt k$ dengan kesamaan hanya di $x=\sqrt k$. Untuk $y\ge2\sqrt k$, persamaan $F(x)=y$ memberikan
+
+```math
+x^2-yx+k=0.
+```
+
+Diskriminan $y^2-4k\ge0$ dan kedua akar positif (jumlah $y>0$, hasil kali $k>0$). Dengan simetri ganjil, jangkauannya tepat $(-\infty,-2\sqrt k]\cup[2\sqrt k,\infty)$.
+
+Untuk $G$, persamaan $G(x)=y$ memberikan $x^2-yx-k=0$. Diskriminan $y^2+4k>0$ dan akar hasil kalinya $-k<0$. Maka setiap $y$ real tercapai, bahkan masing-masing sekali pada setiap setengah domain.
+
+Monotonisitas dapat dibuktikan tanpa turunan. Untuk $0<u<v$,
+
+```math
+F(v)-F(u)=(v-u)\left(1-\frac{k}{uv}\right).
+```
+
+Jika $0<u<v\le\sqrt k$, hasilnya negatif; jika $\sqrt k\le u<v$, hasilnya positif. Untuk $G$, faktor kedua menjadi $1+k/(uv)$ dan selalu positif.
+
+Jika $k=0$, rumus $x\pm k/x$ pada domain asli masih melarang nol, meskipun bentuk tereduksi sama dengan $x$. Titik asal menjadi lubang, bukan kutub.
+
+##### 5.2 Grafik dengan kuadrat dan suku rasional
+
+Sebagai variasi, ambil
+
+```math
+H(x)=x^2+\frac{2}{x^2}.
+```
+
+Fungsi genap dan terdefinisi untuk $x\ne0$. Asimtot vertikal 0 di kedua sisi menuju $+\infty$; grafik mendekati parabola $y=x^2$ dari atas di kedua ujung.
+
+Gunakan substitusi $u=x^2>0$. Maka $H=u+2/u$. Dari hasil bagian sebelumnya, jangkauan $[2\sqrt2,\infty)$ dan minimum terjadi ketika $u=\sqrt2$. Jadi masukan minimum $x=\pm\sqrt[4]2$.
+
+Sementara itu $H_-(x)=x^2-2/x^2$ juga genap dan memiliki domain yang sama. Dengan $u=x^2>0$, bentuknya $u-2/u$, yang mencapai setiap keluaran real: persamaan $u^2-yu-2=0$ mempunyai tepat satu akar positif untuk setiap real $y$.
+
+Maka jangkauannya seluruh $\mathbb R$. Akarnya $x=\pm\sqrt[4]2$. Pada kedua sisi nol fungsi menuju $-\infty$, dan di kedua ujung grafik mendekati $y=x^2$ dari bawah. Perbedaan ini berasal hanya dari perubahan tanda suku resiprokal.
+
+Sekarang bentuk yang lebih rumit:
+
+```math
+J(x)=x^2-\frac{3}{x-1}.
+```
+
+Domain mengecualikan 1. Asimtot polinomial adalah $y=x^2$. Untuk $x<1$, grafik berada di atas parabola; untuk $x>1$, di bawah. Dekat 1, sisi kiri membesar positif, sisi kanan membesar negatif.
+
+Akar memenuhi persamaan $x^2(x-1)=3$. Ini kubik. Kita tidak mengklaim jumlah akar realnya dari sketsa saja; pemecahan persamaan serta analisis monotonic lengkap memerlukan alasan tambahan.
+
+##### 5.3 Grafik bergeser
+
+Transformasi
+
+```math
+K(x)=b+\frac{k}{x-a},\qquad k\ne0
+```
+
+berasal dari grafik $1/x$, dengan skala vertikal $k$, translasi horizontal $a$, dan vertikal $b$.
+
+Domain $\mathbb R\setminus\{a\}$. Jangkauan $\mathbb R\setminus\{b\}$, sebab persamaan $y=b+k/(x-a)$ memiliki solusi tunggal
+
+```math
+x=a+\frac{k}{y-b}
+```
+
+untuk setiap $y\ne b$. Garis $x=a$ dan $y=b$ merupakan asimtot. Pusat simetri titik $(a,b)$ karena
+
+```math
+K(a+u)-b=-[K(a-u)-b].
+```
+
+Jika $k<0$, orientasi kedua cabang berubah. Analisis formal transformasi pecahan linear dan inversnya akan disusun kemudian; di sini kita hanya menggunakan keluarga grafik hasil translasi yang sederhana.
+
+Contoh: $K(x)=4-6/(x+2)$. Kutub di $-2$; kiri menuju $+\infty$, kanan menuju $-\infty$. Asimtot horizontal 4. Akar $x=-1/2$, dan titik potong sumbu $y$ adalah $(0,1)$.
+
+##### 5.4 Hubungan geometris resiprokal dengan hiperbola
+
+Grafik $y=k/x$ dengan $k\ne0$ sama dengan himpunan pasangan $(x,y)$ yang memenuhi $xy=k$; persamaan terakhir otomatis mengecualikan $x=0$.
+
+Misalkan kita mengganti koordinat dengan
+
+```math
+u=\frac{x+y}{\sqrt2},
+\qquad v=\frac{x-y}{\sqrt2}.
+```
+
+Transformasi ini ortogonal: ia setara dengan rotasi kerangka koordinat dan sebuah refleksi, dengan invers $x=(u+v)/\sqrt2$, $y=(u-v)/\sqrt2$. Substitusi memberi
+
+```math
+xy=\frac{u^2-v^2}{2}.
+```
+
+Maka $xy=k$ berubah menjadi persamaan hiperbola $u^2-v^2=2k$. Asimtot $xy=0$ dalam kerangka awal bersesuaian dengan $u=\pm v$. Penjelasan konik lebih umum telah disusun pada pembahasan geometri dan grafik konik.
+
+##### 5.5 Resiprokal dan akar kuadrat dari fungsi rasional
+
+Komposisi mengharuskan kita membaca domain berlapis. Jika $h=1/f$, masukan harus sah untuk $f$ **dan** $f(x)\ne0$.
+
+Contoh:
+
+```math
+h(x)=\frac1{(x^2-9)/(x-1)}.
+```
+
+Bentuk tereduksi $h(x)=(x-1)/(x^2-9)$, tetapi domain asli adalah $\mathbb R\setminus\{-3,1,3\}$. Kutub baru berada di $\pm3$, yang merupakan akar fungsi dalam. Masukan 1 tetap terlarang dan menjadi lubang $(1,0)$.
+
+Untuk akar kuadrat, domain memerlukan fungsi dalam taknegatif sejak kita bekerja di bilangan real.
+
+```math
+g(x)=\sqrt{\frac{x-1}{x+2}}.
+```
+
+Tabel tanda menunjukkan bahwa pecahan taknegatif untuk $x<-2$ serta $x\ge1$. Maka domain $(-\infty,-2)\cup[1,\infty)$, bukan semua real kecuali $-2$.
+
+Nilai fungsi selalu taknegatif. Untuk $x<-2$, pecahan bernilai $1-3/(x+2)>1$; untuk $x\ge1$ berada di $[0,1)$. Jangkauan tepat $[0,1)\cup(1,\infty)$: untuk setiap $t\ge0$ dengan $t\ne1$, setarakan pecahan dengan $t^2$ dan pilih $x=(1+2t^2)/(1-t^2)$ yang sah.
+
+##### 5.6 Komposisi sinus dan osilasi yang tidak berakhir
+
+Istilah osilasi berasal dari Latin *oscillare*, berayun. Fungsi
+
+```math
+s(x)=\sin\left(\frac{2}{x}\right)
+```
+
+memiliki domain $\mathbb R\setminus\{0\}$. Nilainya tetap antara $-1$ dan 1. Karena masukan sudut berubah cepat di dekat 0, fungsi berosilasi di sana.
+
+Kita tidak membuktikannya hanya dari banyak piksel. Untuk $n=1,2,\dots$ definisikan
+
+```math
+a_n=\frac{2}{2\pi n+\pi/2},
+\qquad
+b_n=\frac{2}{2\pi n+3\pi/2}.
+```
+
+Kedua daftar masukan positif dapat dibuat sekecil apa pun dengan memilih $n$ besar. Tetapi $s(a_n)=1$ dan $s(b_n)=-1$. Maka tidak ada nilai tunggal yang dapat didekati oleh seluruh keluaran ketika $x$ menuju 0 dari kanan. Nilai fungsi di 0 juga tidak terdefinisi.
+
+Ini bukan kutub vertikal: keluarannya terbatas. Juga bukan lubang yang dapat diisi dengan nilai unik yang sesuai dengan pendekatan.
+
+Sekarang kalikan dengan $x$:
+
+```math
+u(x)=x\sin(2/x),\qquad x\ne0.
+```
+
+Karena $|\sin(2/x)|\le1$,
+
+```math
+-|x|\le u(x)\le |x|.
+```
+
+Kedua garis berbentuk V yang menjadi pembatas disebut selubung (*envelope*). Untuk toleransi $\varepsilon>0$, jika $0<|x|<\varepsilon$ maka $|u(x)|<\varepsilon$. Jadi nilai mendekati nol walaupun jumlah osilasi tak berhingga ketika mendekati 0.
+
+Perluasan $u(0)=0$ mengisi lubang berdasarkan perilaku ini. Jika justru kita memilih $u(0)=1$, fungsi itu terdefinisi tetapi tidak cocok dengan nilai yang didekati.
+
+Demikian pula $v(x)=x^2\sin(2/x)$ memiliki selubung $-x^2$ dan $x^2$, lebih rapat di dekat nol. Untuk $0<|x|<\sqrt\varepsilon$ berlaku $|v(x)|<\varepsilon$. Kita belum menyimpulkan perilaku kedua fungsi pada $|x|$ besar menggunakan turunan.
+
+Sebagai variasi komposisi lain, $\cos(1/(x-3))$ tidak terdefinisi pada 3 tetapi terbatas pada $[-1,1]$. Fungsi $(x-3)\cos(1/(x-3))$ memiliki selubung $\pm|x-3|$ dan dapat diperluas ke nilai nol pada 3. Sebaliknya $\tan(1/x)$ mempunyai domain tambahan yang harus mengecualikan semua $x\ne0$ dengan $1/x=\pi/2+\pi n$ untuk $n$ integer.
+
+Perhatikan: komposisi trigonometri bukan fungsi rasional secara umum. Kita mempelajarinya di sini untuk memahami apa yang terjadi ketika sebuah hasil bagi polinomial menjadi masukan bagi fungsi lain.
+
+##### 5.7 Urutan pekerjaan saat membaca grafik
+
+1. Catat domain **asli** termasuk syarat setiap operasi.
+2. Faktorkan dan batalkan hanya pada domain asli; identifikasi lubang.
+3. Temukan akar yang benar-benar sah, lalu kutub yang tersisa.
+4. Buat diagram tanda pada interval yang dapat dianalisis.
+5. Tentukan perilaku satu sisi dekat kutub.
+6. Bagi pembilang dengan penyebut untuk mengetahui tren jauh.
+7. Gunakan simetri, translasi dan pembatasan; cari range bila dapat dibuktikan.
+8. Gambarkan titik, lubang, asimtot putus-putus dan cabang grafik. Jangan menghubungkan cabang melewati masukan yang tidak sah.
+
+**Dasar epistemologis:** beberapa sifat didapat dari identitas aljabar dan ketaksamaan eksak. Sketsa numerik hanya membantu visualisasi. Kontinuitas, limit formal, turunan, dan pembuktian bentuk grafik pada kasus umum akan dibahas kemudian.
+
+**Kredit sumber.** R2 Wade Ellis dan Denny Burzynski, *Elementary Algebra*, koleksi col10614 (PDF pengguna), §§8.2–8.10 hlm. 546–628: domain, sifat pecahan, reduksi, operasi, penyebut bersama, persamaan rasional, dan pembagian polinomial; keterampilan aljabar dasar telah diaudit di Basic Math. R4 Michael Spivak, *Calculus*, edisi 4 (2008), Bab 4 hlm. 60–74, terutama Problem 10 hlm. 71 serta pembahasan komposisi sinus hlm. 63–65: membaca grafik, perbandingan dengan fungsi lain, osilasi dan batas sketsa. R7 Courant, Robbins dan Stewart, *What Is Mathematics?*, edisi 2, VI §1 hlm. 273–289 dan §3 hlm. 303–310 (cakupan sumber telah diaudit pada pemetaan tim): hubungan fungsi, grafik, perubahan dan pendekatan. R1 Serge Lang, *Basic Mathematics* (1971), §13.2 hlm. 324–329: algoritma pembagian dan fungsi rasional, yang telah digunakan pada PC 4. Pecahan parsial serta pemetaan pecahan linear/cross-ratio disediakan pada bagian lain, bukan dianggap selesai di bab ini.
+
+Asal istilah: lihat entri [rational](https://www.etymonline.com/word/rational), [numerator](https://www.etymonline.com/word/numerator), [denominator](https://www.etymonline.com/word/denominator), [image](https://www.etymonline.com/word/image), [pole](https://www.etymonline.com/word/pole), [multiple](https://www.etymonline.com/word/multiple), [asymptote](https://www.etymonline.com/word/asymptote), [quotient](https://www.etymonline.com/word/quotient), [approximate](https://www.etymonline.com/word/approximate) dan [oscillate](https://www.etymonline.com/word/oscillate). Rumus, bukti dan latihan pada bab ini disusun ulang secara orisinal.
+
+#### 6. Latihan bertingkat
+
+Untuk soal grafik, buat sketsa tangan atau gunakan plot sebagai pemeriksaan setelah menurunkan domain, tanda dan asimtot. Lingkaran kosong harus dibedakan dari titik yang termasuk grafik. Semua jawaban eksak diutamakan.
+
+##### A. Domain dan jangkauan
+
+1. Tentukan domain $(5x-3)/((x+6)(x-2))$.
+2. Sederhanakan $(x^2-49)/(x-7)$, tentukan domain asli, lubang dan jangkauan.
+3. Tentukan lubang dan jangkauan $(x^2+3)(x+4)/(x+4)$.
+4. Tentukan domain, nol sah, lubang dan kutub $(x-5)^2(x+2)/((x-5)(x+1)^2)$.
+5. Tentukan domain hasil bagi $[(x-4)/(x+3)]/[(x+1)/(x-2)]$ dan sederhanakan.
+6. Tentukan domain dan bentuk tereduksi $1/[(x^2-16)/(x+2)]$.
+7. Hitung $f+g$ jika $f(x)=2/(x-1)$ dan $g(x)=-2/(x-1)+3/(x+5)$. Apakah ada lubang?
+8. Tentukan semua masukan sah yang menghasilkan $y=7$ untuk $h(x)=(x^2-9)/(x-3)$.
+9. Apakah lubang $(4,0)$ pada ekspresi $(x-4)^2(x+1)/[(x-4)(x-7)]$ berarti bahwa $x=4$ adalah akar fungsi? Tuliskan akar sah.
+10. Buat contoh fungsi rasional yang tereduksi menjadi konstanta 5 tetapi domain aslinya mengecualikan 2 dan $-3$. Tulis jangkauan asli.
+
+##### B. Diagram tanda dan pertidaksamaan
+
+11. Tentukan himpunan penyelesaian $(x+4)/(x-2)\ge0$.
+12. Selesaikan $(x-1)^2/(x+5)>0$.
+13. Selesaikan $(x+3)/(x-2)^2\le0$.
+14. Tentukan interval positif, negatif dan nol sah $(x-3)(x+2)/((x-3)(x-1)^2)$.
+15. Selesaikan $(x-4)^3/((x+2)^2(x-1))<0$.
+16. Selesaikan $(x+6)^2(x-2)/((x+6)(x-4))\ge0$ dengan domain asli.
+17. Tentukan solusi $(x+4)/(x-3)>2$.
+18. Selesaikan $5/(x-2)=x/(x-2)$. Bandingkan dengan $2/(x-2)=x/(x-2)$.
+19. Selesaikan $(x^2+4x+9)(x-1)/(x+4)\le0$ tanpa mencari akar faktor kuadrat dengan kalkulator.
+20. Cari semua $x$ yang memenuhi $\lvert x/(x+2)\rvert<1$.
+
+##### C. Kutub dan asimtot
+
+21. Tentukan kutub dan perilaku satu sisi $7/(x+5)$.
+22. Lakukan tugas yang sama untuk $-9/(x-4)^4$.
+23. Lakukan tugas yang sama untuk $(x+4)/(x-2)^3$.
+24. Tentukan kutub, arah satu sisi, dan lubang dari $(x-3)(x+1)/((x-3)(x+5)^2)$.
+25. Untuk setiap $M>0$, pilih syarat jarak dari 4 yang menjamin $2/(x-4)^2>M$.
+26. Tentukan asimtot horizontal $f(x)=(8x^2+1)/(2x^2+3)$ dan apakah grafik di atas atau di bawah garis.
+27. Tentukan asimtot miring $g(x)=(3x^2+2x+9)/(x+2)$ dan tanda error terhadapnya.
+28. Bagi $P=x^3-2x+8$ dengan $Q=x-2$. Tulis asimtot polinomial dan sisa.
+29. Untuk $f(x)=7x+1+(x+3)/(x^2+4)$, tentukan asimtot miring dan masukan sah ketika grafik memotongnya.
+30. Untuk $f(x)=4x-2+6/(x+5)$, tentukan syarat eksak agar selisih terhadap asimtot miring kurang dari $0{,}02$ dalam nilai mutlak.
+31. Tentukan perilaku ujung $(2x+1)/(x^3+4x)$ dan tunjukkan estimasi error terhadap asimtot untuk $|x|\ge1$.
+32. Tentukan domain, lubang, kutub, dan asimtot horizontal $(x^2-16)/(x^2-x-12)$.
+
+##### D. Grafik, range dan komposisi
+
+33. Sketsakan $x+9/x$: domain, simetri, asimtot, akar, dan jangkauan.
+34. Sketsakan $x-16/x$ dengan informasi yang sama. Buktikan jangkauannya menggunakan diskriminan.
+35. Untuk $H(x)=x^2+9/x^2$, tentukan domain dan minimum beserta titik pencapaiannya.
+36. Untuk $F(x)=x^2-2/(x+3)$ tentukan asimtot, sisi relatif terhadap tren, dan perilaku dari kiri dan kanan kutub.
+37. Tentukan domain, jangkauan, pusat simetri dan kedua asimtot $3+4/(x-2)$. Hitung kedua titik potong sumbu.
+38. Tentukan domain dan jangkauan $\sqrt{(x+3)/(x-1)}$.
+39. Tentukan domain dan lubang $\dfrac1{(x^2-1)/(x-4)}$. Apa kutub fungsi ini?
+40. Tulis domain $\sqrt{1/(x-5)}$, lalu jangkauannya.
+41. Untuk $s(x)=\sin(3/(x+1))$, buat dua deret masukan dari sisi kanan $-1$ yang memberi nilai $1$ dan $-1$. Apakah terdapat asimtot vertikal di $-1$?
+42. Untuk $u(x)=(x+2)\sin(5/(x+2))$, buat estimasi yang menjamin $|u(x)|<10^{-4}$. Apakah kita dapat memperluas fungsi secara cocok di $x=-2$?
+43. Untuk $v(x)=(x-4)^2\cos(1/(x-4))$, tentukan domain asli, selubung dan syarat jarak agar $|v(x)|<10^{-6}$.
+44. Tentukan domain $\tan(2/(x+3))$, tuliskan seluruh masukan terlarang.
+45. Untuk $xy=8$, gunakan koordinat $u=(x+y)/\sqrt2$, $v=(x-y)/\sqrt2$. Tulis persamaan hasil transformasi dan asimtot dalam kedua koordinat.
+
+#### 7. Solusi latihan
+
+##### A. Domain dan jangkauan
+
+**1.** Larangan $x=-6$ dan $x=2$. Domain $\mathbb R\setminus\{-6,2\}$.
+
+**2.** Bentuk $x+7$ hanya sah pada $x\ne7$. Lubang $(7,14)$. Jangkauan $\mathbb R\setminus\{14\}$ karena untuk keluaran 14 satu-satunya masukan adalah 7.
+
+**3.** Bentuk $x^2+3$ untuk $x\ne-4$. Lubangnya $(-4,19)$, tetapi nilai 19 dicapai di 4. Semua $y\ge3$ dicapai dengan memilih $x=\sqrt{y-3}\ge0$. Jangkauan $[3,\infty)$.
+
+**4.** Domain mengecualikan $5,-1$. Bentuk tereduksi $(x-5)(x+2)/(x+1)^2$. Nol sah $-2$, lubang $(5,0)$, kutub $-1$.
+
+**5.** Domain awal mengecualikan $-3,2,-1$. Bentuk:
+
+```math
+\frac{(x-4)(x-2)}{(x+3)(x+1)}.
+```
+
+**6.** Domain awal mengecualikan $-2,-4,4$. Bentuk:
+
+```math
+\frac{x+2}{(x-4)(x+4)}.
+```
+
+**7.** Jumlahnya $3/(x+5)$ dengan domain mengecualikan $1,-5$. Lubang $(1,1/2)$ dan kutub $-5$.
+
+**8.** Bentuk $x+3$ untuk $x\ne3$. Agar bernilai 7, $x=4$, yang sah.
+
+**9.** Tidak. Domain mengecualikan 4 dan 7. Bentuk tereduksi $(x-4)(x+1)/(x-7)$. Nol sah hanya $-1$.
+
+**10.** Contoh:
+
+```math
+f(x)=\frac{5(x-2)(x+3)}{(x-2)(x+3)}.
+```
+
+Domain $\mathbb R\setminus\{2,-3\}$. Seluruh masukan sah menghasilkan 5, sehingga jangkauan $\{5\}$.
+
+##### B. Diagram tanda dan pertidaksamaan
+
+**11.** Pemisah $-4,2$. Tanda positif di luar interval antar keduanya, negatif di tengah. Nol sah $-4$. Solusi $(-\infty,-4]\cup(2,\infty)$.
+
+**12.** Pembilang positif kecuali pada 1. Penyebut positif untuk $x>-5$. Karena ketat, solusi $(-5,1)\cup(1,\infty)$.
+
+**13.** Penyebut positif kecuali pada 2. Pembilang takpositif jika $x\le-3$. Solusi $(-\infty,-3]$, yang otomatis tidak memuat 2.
+
+**14.** Bentuk tereduksi $(x+2)/(x-1)^2$ dengan domain mengecualikan 3 dan 1. Negatif $(-\infty,-2)$, nol di $-2$, positif $(-2,1)\cup(1,3)\cup(3,\infty)$. Lubang di $(3,5/4)$.
+
+**15.** Faktor kuadrat tidak mengubah tanda pada $-2$. Faktor penyebut linear berubah tanda pada 1, faktor pembilang kubik pada 4. Solusi negatif tepat $(1,4)$.
+
+**16.** Bentuk tereduksi $(x+6)(x-2)/(x-4)$ dengan larangan $-6,4$. Tanda dari kanan ke kiri adalah positif, negatif, positif, negatif. Nol sah 2. Solusi $(-6,2]\cup(4,\infty)$.
+
+**17.** Pindahkan 2 ke ruas kiri:
+
+```math
+\frac{x+4}{x-3}-2=\frac{10-x}{x-3}.
+```
+
+Tanda positif tepat ketika $3<x<10$.
+
+**18.** Keduanya memiliki larangan $x\ne2$. Persamaan pertama setelah dikalikan penyebut memberi $x=5$, sah. Persamaan kedua memberi $x=2$, dilarang, sehingga tidak memiliki solusi.
+
+**19.** Faktor kuadrat $x^2+4x+9=(x+2)^2+5>0$. Jadi tanda ditetapkan oleh $(x-1)/(x+4)$. Solusi $(-4,1]$.
+
+**20.** Pada domain $x\ne-2$, kedua besar nilai mutlak taknegatif, sehingga ketaksamaan ekuivalen dengan
+
+```math
+x^2<(x+2)^2.
+```
+
+Setelah ekspansi $0<4x+4$, yaitu $x>-1$. Semua nilai tersebut sah.
+
+##### C. Kutub dan asimtot
+
+**21.** Kutub $x=-5$. Dari kiri penyebut negatif, maka fungsi menuju $-\infty$; dari kanan menuju $+\infty$.
+
+**22.** Kutub $x=4$ berpangkat genap dengan koefisien negatif. Kedua sisi menuju $-\infty$.
+
+**23.** Kutub $x=2$, pembilang di sana 6 positif, dan pangkat penyebut 3 ganjil. Kiri menuju $-\infty$, kanan menuju $+\infty$.
+
+**24.** Bentuk tereduksi $(x+1)/(x+5)^2$ dan domain mengecualikan 3 serta $-5$. Lubang $(3,1/16)$. Di $-5$, pembilang bernilai $-4$ dan pangkat penyebut genap, sehingga kedua sisi menuju $-\infty$.
+
+**25.** Pilih
+
+```math
+0<|x-4|<\sqrt{\frac2M}.
+```
+
+Dengan menguadratkan dan membalik bilangan positif, kita mendapatkan $2/(x-4)^2>M$.
+
+**26.** Bentuk pembagian
+
+```math
+f(x)=4-\frac{11}{2x^2+3}.
+```
+
+Asimtot $y=4$. Grafik selalu di bawah garis karena sisa negatif dan penyebut positif.
+
+**27.** Pembagian menghasilkan
+
+```math
+g(x)=3x-4+\frac{17}{x+2}.
+```
+
+Asimtot miring $y=3x-4$. Error positif di kanan $-2$ dan negatif di kiri $-2$.
+
+**28.** Hasil bagi $x^2+2x+2$, sisa 12, karena
+
+```math
+(x-2)(x^2+2x+2)+12=x^3-2x+8.
+```
+
+Asimtot polinomial $y=x^2+2x+2$.
+
+**29.** Asimtot $y=7x+1$, dan error nol tepat di $x=-3$ yang sah. Karena penyebut positif, tanda error berubah dari negatif ke positif ketika melewati $-3$.
+
+**30.** Error absolut $6/|x+5|$. Agar kurang dari $0{,}02$, syarat eksak $|x+5|>300$. Jadi $x<-305$ atau $x>295$.
+
+**31.** Penyebut $x(x^2+4)$, domain mengecualikan nol. Untuk $|x|\ge1$,
+
+```math
+\frac{|2x+1|}{|x|(x^2+4)}
+\le\frac{3|x|}{|x|^3}
+=\frac3{|x|^2}.
+```
+
+Asimtot horizontal $y=0$ pada kedua ujung.
+
+**32.** Faktorkan:
+
+```math
+\frac{(x-4)(x+4)}{(x-4)(x+3)}
+=\frac{x+4}{x+3}.
+```
+
+Domain mengecualikan 4 dan $-3$. Lubang $(4,8/7)$, kutub $-3$, asimtot $y=1$. Pada domain $f=1+1/(x+3)$; kutub kiri menuju $-\infty$ dan kanan menuju $+\infty$.
+
+##### D. Grafik, range dan komposisi
+
+**33.** Domain $\mathbb R\setminus\{0\}$; fungsi ganjil; asimtot $x=0$ dan $y=x$. Tidak ada akar karena $x^2+9$ positif. Jangkauan $(-\infty,-6]\cup[6,\infty)$ dengan minimum cabang kanan di $x=3$ dan maksimum cabang kiri di $x=-3$.
+
+**34.** Domain dan asimtot sama seperti soal 33, simetri ganjil, tetapi akar $\pm4$. Untuk setiap real $y$, persamaan
+
+```math
+x^2-yx-16=0
+```
+
+mempunyai diskriminan $y^2+64>0$. Kedua akar punya hasil kali $-16$, sehingga tidak ada yang nol. Maka jangkauan $\mathbb R$.
+
+**35.** Domain $x\ne0$. Dengan $u=x^2>0$, $H=u+9/u$. Identitas
+
+```math
+H-6=\frac{(u-3)^2}{u}
+```
+
+menunjukkan minimum 6 dicapai pada $u=3$, yaitu $x=\pm\sqrt3$.
+
+**36.** Kutub $x=-3$; dari kiri menuju $+\infty$ dan dari kanan menuju $-\infty$. Asimtot polinomial $y=x^2$. Grafik di atasnya di kiri, di bawahnya di kanan.
+
+**37.** Domain $\mathbb R\setminus\{2\}$, jangkauan $\mathbb R\setminus\{3\}$, pusat $(2,3)$, asimtot $x=2,y=3$. Akar dari $3(x-2)+4=0$ ialah $x=2/3$. Nilai pada $x=0$ ialah 1. Titik potong sumbu: $(2/3,0)$ dan $(0,1)$.
+
+**38.** Pecahan taknegatif ketika $x\le-3$ atau $x>1$. Domain $(-\infty,-3]\cup(1,\infty)$. Untuk $t=\sqrt{(x+3)/(x-1)}\ge0$, persamaan
+
+```math
+t^2(x-1)=x+3
+```
+
+memiliki solusi $x=(t^2+3)/(t^2-1)$ ketika $t\ne1$. Masukan itu sah dan memenuhi pecahan $=t^2$. Ketika $t=1$, persamaan mustahil. Jangkauan $[0,1)\cup(1,\infty)$.
+
+**39.** Domain mengecualikan $4,-1,1$. Bentuk tereduksi $(x-4)/(x^2-1)$, lubang $(4,0)$, kutub $-1,1$.
+
+**40.** Radikan positif tepat ketika $x>5$, sehingga domain $(5,\infty)$. Keluaran selalu positif. Untuk $y>0$, pilih $x=5+1/y^2$. Ini masukan sah. Jangkauan $(0,\infty)$.
+
+**41.** Ambil
+
+```math
+a_n=-1+\frac{3}{2\pi n+\pi/2},
+\qquad b_n=-1+\frac{3}{2\pi n+3\pi/2}.
+```
+
+Masing-masing mendekati $-1$ dari kanan dan memberikan nilai 1 dan $-1$. Tidak ada asimtot vertikal karena fungsi terbatas antara $-1$ dan 1.
+
+**42.** Karena $|u(x)|\le|x+2|$, pilih $0<|x+2|<10^{-4}$. Nilai yang cocok untuk perluasan di $-2$ adalah nol.
+
+**43.** Domain $\mathbb R\setminus\{4\}$. Selubung $-(x-4)^2$ dan $(x-4)^2$. Syarat $0<|x-4|<10^{-3}$ memberikan $|v(x)|<10^{-6}$.
+
+**44.** Masukan $-3$ dilarang oleh pecahan dalam. Selain itu sudut tangen tidak boleh berada di $\pi/2+\pi n$, $n\in\mathbb Z$. Jadi masukan terlarang:
+
+```math
+x=-3
+\quad\text{atau}\quad
+x=-3+\frac{2}{\pi/2+\pi n},\qquad n\in\mathbb Z.
+```
+
+**45.** Persamaan menjadi $u^2-v^2=16$. Asimtot awal $x=0$ dan $y=0$ berubah menjadi $u=-v$ dan $u=v$.
+
+#### 8. Evaluasi penguasaan
+
+1. Untuk $(x+2)^2(x-4)/((x+2)(x-5)^2)$, tentukan domain, semua nol sah, lubang, kutub dan arah kiri/kanan kutub.
+2. Tentukan jangkauan $(x^2+2)(x-3)/(x-3)$. Buktikan apakah nilai ordinat lubang masih tercapai.
+3. Selesaikan $(x-2)^2(x+5)/((x-2)(x-1))\le0$ dengan domain asli.
+4. Hitung hasil bagi dan sisa $(4x^2+x-2)/(x-2)$; tentukan asimtot miring dan syarat eksak untuk error di bawah $1/10$.
+5. Untuk $f(x)=2+(x-5)/(x^2+1)$, tunjukkan bahwa grafik mendekati $y=2$ dan memotongnya.
+6. Untuk $k>0$, buktikan bahwa $x+k/x$ tidak dapat bernilai nol. Tuliskan kedua ujung jangkauannya dan masukan yang mencapainya.
+7. Untuk $-2+8/(x+1)$, temukan domain, jangkauan, kedua asimtot, pusat simetri, akar dan ordinat di $x=0$.
+8. Tentukan domain serta jangkauan $\sqrt{(x-2)/(x+1)}$.
+9. Untuk $w(x)=(x-7)^2\sin(1/(x-7))$, tunjukkan bagaimana menjamin $|w(x)|<\varepsilon$ untuk setiap toleransi positif dan apa nilai perluasan di 7.
+10. Bandingkan $1/(x-2)$, $(x^2-4)/(x-2)$ dan $\sin(1/(x-2))$ berdasarkan perilaku dekat $x=2$. Manakah yang memiliki kutub, lubang yang dapat diisi, dan osilasi terbatas tanpa nilai perluasan yang cocok?
+
+#### 9. Solusi evaluasi
+
+**1.** Domain $\mathbb R\setminus\{-2,5\}$. Bentuk tereduksi $(x+2)(x-4)/(x-5)^2$. Akar sah 4 dan lubang $(-2,0)$. Di kutub 5, pembilang tereduksi bernilai positif 7, penyebut berpangkat genap. Kedua sisi menuju $+\infty$.
+
+**2.** Aturan pada domain $x\ne3$ adalah $x^2+2$. Lubang $(3,11)$, tetapi keluaran 11 dicapai di $x=-3$. Untuk setiap $y\ge2$, pilih $x=-\sqrt{y-2}$; maka jangkauan $[2,\infty)$.
+
+**3.** Domain mengecualikan 2 dan 1. Bentuk tereduksi $(x-2)(x+5)/(x-1)$. Dari kanan ke kiri tanda positif, negatif, positif, negatif. Akar sah hanya $-5$. Jadi
+
+```math
+(-\infty,-5]\cup(1,2).
+```
+
+**4.** Pembagian memberi
+
+```math
+4x+9+\frac{16}{x-2},
+```
+
+karena $(4x+9)(x-2)+16=4x^2+x-2$. Asimtot $y=4x+9$. Syarat error $\lvert16/(x-2)\rvert<1/10$ adalah $|x-2|>160$.
+
+**5.** Untuk $|x|\ge1$, besar error paling tinggi $6/|x|$. Maka dapat dibuat sekecil apa pun di kedua ujung. Error nol pada $x=5$ yang termasuk domain. Tanda error berbalik di titik itu, sehingga grafik memotong asimtot.
+
+**6.** Untuk $x\ne0$, $x+k/x=0$ berarti $x^2+k=0$, mustahil. Untuk $x>0$,
+
+```math
+x+\frac{k}{x}-2\sqrt k
+=\frac{(x-\sqrt k)^2}{x}\ge0.
+```
+
+Batas paling rendah pada cabang kanan $2\sqrt k$ dicapai di $\sqrt k$. Dengan simetri ganjil, batas paling tinggi cabang kiri $-2\sqrt k$ dicapai di $-\sqrt k$. Persamaan $x^2-yx+k=0$ memastikan setiap $|y|\ge2\sqrt k$ dicapai. Jangkauan $(-\infty,-2\sqrt k]\cup[2\sqrt k,\infty)$.
+
+**7.** Domain mengecualikan $-1$, jangkauan mengecualikan $-2$. Asimtot $x=-1,y=-2$, pusat $(-1,-2)$. Akar memenuhi $8/(x+1)=2$ sehingga $x=3$. Pada $x=0$ ordinat 6.
+
+**8.** Domain $(-\infty,-1)\cup[2,\infty)$. Jika $t$ adalah keluaran, $t\ge0$ dan
+
+```math
+t^2(x+1)=x-2.
+```
+
+Ketika $t=1$ persamaan mustahil; ketika $t\ne1$ solusi $x=(t^2+2)/(1-t^2)$ sah. Jangkauan $[0,1)\cup(1,\infty)$.
+
+**9.** Untuk $x\ne7$, $|w(x)|\le|x-7|^2$. Pilih $0<|x-7|<\sqrt\varepsilon$, maka $|w(x)|<\varepsilon$. Nilai perluasan yang cocok ialah nol.
+
+**10.** Fungsi pertama mempunyai kutub sederhana: kiri menuju $-\infty$, kanan menuju $+\infty$. Fungsi kedua sama dengan $x+2$ pada domain $x\ne2$. Lubangnya $(2,4)$. Fungsi ketiga terbatas di $[-1,1]$ tetapi berosilasi antara kedua nilai dekat 2. Untuk membuktikan bahwa tidak ada satu nilai perluasan yang sesuai, gunakan masukan
+
+```math
+x_n=2+\frac{1}{2\pi n+\pi/2},
+\qquad
+z_n=2+\frac{1}{2\pi n+3\pi/2}.
+```
+
+Keduanya mendekati 2 dari kanan, tetapi keluarannya masing-masing 1 dan $-1$.
+
+##### Gerbang kesiapan
+
+Anda siap melanjutkan jika dapat memulihkan domain asli setelah pembatalan, membedakan lubang dari kutub dan akar, menjelaskan tanda menggunakan pangkat faktor, serta membuktikan tren melalui error hasil pembagian. Jangan beranggapan bahwa setiap masukan terlarang menghasilkan asimtot, atau bahwa setiap garis asimtot tidak dapat dipotong. Ketika merakit komposisi fungsi, Anda harus memeriksa setiap domain berlapis.
+
+### Bab PC 5.1 B — Pecahan parsial: mengurai fungsi rasional
+
+> **Pertanyaan utama:** jika beberapa pecahan sederhana dapat digabungkan, bagaimana kita mengetahui bahwa pecahan yang panjang dapat diuraikan kembali, dan apakah hasil penguraiannya unik?
+
+Basic Math telah mengajarkan penyebut bersama, pembatalan faktor, dan pembagian polinomial. PC 4 memperkuat pembagian polinomial serta teorema faktor. Kini kita membalik proses penjumlahan pecahan secara sistematis.
+
+**Pecahan parsial** kelak berguna dalam teknik integrasi. Dalam bab ini kita hanya menggunakan aljabar dan identitas fungsi; tidak ada operasi integral.
+
+Kata *partial* berasal dari Latin *partialis*, berkaitan dengan bagian, dan pecahan (*fraction*) dengan Latin *frangere*, memecah. Pecahan parsial adalah bentuk yang menguraikan satu fungsi rasional menjadi penjumlahan bagian-bagian yang lebih sederhana.
+
+#### 1. Kapan sebuah pecahan siap diuraikan?
+
+Fungsi rasional diberikan oleh rumus
+
+```math
+R(x)=\frac{P(x)}{D(x)},
+\qquad D(x)\ne0,
+```
+
+dengan P dan D polinomial dan D bukan polinomial nol.
+
+Bila derajat P lebih kecil daripada derajat D, kita menyebut bentuk itu pecahan **sejati** (*proper rational fraction*). Polinomial pembilang nol juga dianggap memenuhi syarat sisa yang sah. Bila derajat P lebih besar atau sama dengan D, kita terlebih dahulu membagi.
+
+Sebagai contoh,
+
+```math
+\frac{x^3+2x+1}{x^2-4}
+=x+\frac{6x+1}{x^2-4}.
+```
+
+Verifikasi dengan mengalikan kembali $x(x^2-4)+(6x+1)=x^3+2x+1$. Domain tetap $\mathbb R\setminus\{-2,2\}$.
+
+Penguraian menjadi pecahan parsial diterapkan pada sisa pecahan, bukan pada bagian polinomial $x$.
+
+##### 1.1 Penyebut harus diketahui faktornya
+
+Penguraian yang kita pelajari memasukkan faktor-faktor penyebut. Di bilangan real, kita menggunakan faktor linear dan faktor kuadrat tanpa akar real. Namun, dalam bab ini kita **memulai dari faktorisasi yang diberikan atau dibuktikan**.
+
+Kita belum akan menggunakan klaim bahwa setiap polinomial real dapat selalu difaktorkan penuh menjadi linear dan kuadrat tanpa membuktikan teorema yang mendasarinya. Jika faktorisasi belum ditemukan, penguraian terminal belum siap dikerjakan.
+
+Untuk penyebut $(x-2)(x+3)$, ada dua faktor linear berbeda. Untuk $(x-2)^2(x+3)$, ada satu faktor linear berulang. Untuk $x^2+4$, diskriminannya negatif, sehingga ia tidak mempunyai akar real; faktor kuadrat tersebut tidak dapat difaktorkan menjadi dua faktor linear real.
+
+Sumber konsep: R3 Thompson–Gardner, *Calculus Made Easy* (1998), Bab XIII hlm. 139–147. Referensi ini mengambil pecahan parsial untuk persiapan turunan dan integral; kita memisahkan aljabar dari aturan kalkulus.
+
+#### 2. Dua faktor linear berbeda
+
+Tentukan penguraian
+
+```math
+\frac{5x+4}{(x-1)(x+2)}.
+```
+
+Karena penyebut memiliki dua faktor linear berbeda, kita mencari dua konstanta A dan B sehingga
+
+```math
+\frac{5x+4}{(x-1)(x+2)}
+=\frac A{x-1}+\frac B{x+2}.
+```
+
+Tanda plus tidak menjamin kedua konstanta positif. Jika salah satu bernilai negatif, penjumlahan dengan nilai negatif menghasilkan pengurangan.
+
+**Langkah 1. Tentukan domain persamaan rasional.** Masukan $x=1$ dan $x=-2$ tidak diterima pada kedua ruas.
+
+**Langkah 2. Ubah menjadi identitas polinomial.** Pada setiap masukan sah, kalikan dengan penyebut bersama.
+
+```math
+5x+4=A(x+2)+B(x-1).
+```
+
+Ini adalah persamaan antara polinomial. Kita mencari konstanta yang membuatnya benar **untuk semua** real, bukan hanya masukan yang berada pada domain pecahan.
+
+Mengapa kita boleh menggunakan $x=1$ setelah sebelumnya melarangnya? Karena yang sekarang kita evaluasi ialah polinomial, bukan pecahan. Jika dua polinomial sama pada seluruh domain pecahan (tak berhingga titik), selisihnya adalah polinomial dengan tak berhingga akar. Dari teorema batas jumlah akar di PC 4, selisih itu harus polinomial nol, sehingga identitas polinomial berlaku pada seluruh real.
+
+**Langkah 3. Pilih masukan yang menghilangkan satu suku.**
+
+Untuk $x=1$,
+
+```math
+9=3A,\qquad A=3.
+```
+
+Untuk $x=-2$,
+
+```math
+-6=-3B,\qquad B=2.
+```
+
+**Langkah 4. Verifikasi identitas penuh.**
+
+```math
+3(x+2)+2(x-1)=5x+4.
+```
+
+Jadi hasil penguraian
+
+```math
+\frac{5x+4}{(x-1)(x+2)}
+=\frac3{x-1}+\frac2{x+2},
+\qquad x\ne1,-2.
+```
+
+##### 2.1 Dua metode penyelesaian koefisien
+
+Metode tadi sering dinamakan *cover-up*: dalam bentuk polinomial kita menghilangkan suku-suku yang tidak sedang dicari dengan memilih masukan khusus.
+
+Metode lain ialah menyamakan koefisien tiap pangkat.
+
+Dari
+
+```math
+5x+4=(A+B)x+(2A-B),
+```
+
+identitas polinomial memerlukan
+
+```math
+A+B=5,\qquad 2A-B=4.
+```
+
+Selesaikan sistem tersebut: A=3 dan B=2.
+
+Metode ini juga bisa digunakan ketika substitusi akar tidak menghilangkan cukup banyak suku, misalnya pada faktor kuadrat tanpa akar real.
+
+##### 2.2 Tiga faktor linear berbeda
+
+Tentukan penguraian
+
+```math
+\frac{x^2+8x-5}{(x+1)(x-2)(x+3)}.
+```
+
+Tetapkan
+
+```math
+\frac A{x+1}+\frac B{x-2}+\frac C{x+3}.
+```
+
+Kalikan dengan penyebut bersama untuk memperoleh identitas polinomial:
+
+```math
+x^2+8x-5=A(x-2)(x+3)
++B(x+1)(x+3)+C(x+1)(x-2).
+```
+
+Evaluasi di $-1$ memberikan $-12=A(-3)(2)$, maka A=2.
+
+Evaluasi di 2 memberikan $15=B(3)(5)$, maka B=1.
+
+Evaluasi di $-3$ memberikan $-20=C(-2)(-5)$, maka C=$-2$.
+
+Verifikasi dengan mengembangkan pembilang hasil gabungan:
+
+```math
+2(x-2)(x+3)+(x+1)(x+3)-2(x+1)(x-2)
+=x^2+8x-5.
+```
+
+Hasilnya
+
+```math
+\frac2{x+1}+\frac1{x-2}-\frac2{x+3},
+```
+
+pada seluruh real kecuali $-1,2,-3$.
+
+Jika faktor linear berkoefisien selain 1, misalnya $2x+3$, gunakan akar faktor tersebut $-3/2$ pada persamaan polinomial. Tidak perlu mengubah semua faktor menjadi monik, asalkan bentuk yang digunakan konsisten.
+
+#### 3. Faktor linear berulang
+
+Sekarang penyebut memiliki faktor $(x-2)^2$.
+
+```math
+\frac{2x^2-5x+8}{(x-2)^2(x+1)}.
+```
+
+Kita tidak boleh memasukkan hanya satu pecahan dengan penyebut $(x-2)^2$. Kita harus memberi ruang untuk **semua pangkat** faktor berulang sampai pangkat terbesar.
+
+Bentuk kandidat adalah
+
+```math
+\frac A{x-2}+\frac B{(x-2)^2}+\frac C{x+1}.
+```
+
+Mengapa numerator untuk $(x-2)^2$ dipilih konstan, bukan linear? Karena setiap bentuk linear di atas kuadrat faktor dapat dipecah menjadi kedua pangkat tersebut.
+
+Misalnya,
+
+```math
+\frac{u x+v}{(x-2)^2}
+=\frac u{x-2}+\frac{2u+v}{(x-2)^2}.
+```
+
+Jika kita sekaligus menaruh numerator linear pada kuadrat dan menaruh pecahan/pangkat pertama, bentuk kandidat menjadi berlebih. Koefisiennya tidak unik. Menggunakan hanya konstanta pada tiap pangkat faktor linear menghilangkan ambiguitas itu.
+
+##### 3.1 Perhitungan contoh
+
+Kalikan bentuk kandidat dengan $(x-2)^2(x+1)$.
+
+```math
+2x^2-5x+8
+=A(x-2)(x+1)+B(x+1)+C(x-2)^2.
+```
+
+Pada $x=2$, persamaan menjadi $6=3B$, sehingga B=2.
+
+Pada $x=-1$, persamaan menjadi $15=9C$, sehingga C=5/3.
+
+Untuk mendapatkan A, kita bisa memilih $x=0$ pada identitas yang sama.
+
+```math
+8=-2A+2+4\left(\frac53\right).
+```
+
+Maka $-2A=-2/3$, sehingga A=1/3.
+
+Verifikasi jumlah koefisien $x^2$: $A+C=1/3+5/3=2$. Koefisien x: $-A+B-4C=-1/3+2-20/3=-5$. Konstanta: $-2A+B+4C=-2/3+2+20/3=8$.
+
+Hasil akhir
+
+```math
+\frac{2x^2-5x+8}{(x-2)^2(x+1)}
+=\frac{1}{3(x-2)}+\frac2{(x-2)^2}
++\frac{5}{3(x+1)},
+```
+
+dengan $x\ne2,-1$.
+
+##### 3.2 Bila seluruh penyebut adalah satu faktor berpangkat
+
+Untuk
+
+```math
+\frac{3x^2-4x+5}{(x+2)^4},
+```
+
+kita bisa menggunakan pergantian variabel $u=x+2$, sehingga $x=u-2$.
+
+Pembilang menjadi
+
+```math
+3(u-2)^2-4(u-2)+5=3u^2-16u+25.
+```
+
+Bagi setiap suku dengan $u^4$:
+
+```math
+\frac3{u^2}-\frac{16}{u^3}+\frac{25}{u^4}.
+```
+
+Kembalikan $u=x+2$.
+
+```math
+\frac3{(x+2)^2}-\frac{16}{(x+2)^3}
++\frac{25}{(x+2)^4}.
+```
+
+Koefisien pecahan dengan pangkat satu ternyata nol; tidak ada keharusan setiap pangkat benar-benar muncul dalam hasil.
+
+Domain tetap $x\ne-2$. Substitusi u bukan izin memasukkan u=0 ke penyebut.
+
+#### 4. Faktor kuadrat tanpa akar real
+
+Pertimbangkan
+
+```math
+\frac{4x^2+2x+7}{(x-1)(x^2+4)}.
+```
+
+Faktor kuadrat $x^2+4$ tidak dapat diuraikan menjadi faktor linear real. Untuk sebuah pecahan sejati dengan penyebut kuadrat, numerator boleh berbentuk konstanta ditambah suku linear.
+
+Maka kita cari
+
+```math
+\frac A{x-1}+\frac{Bx+C}{x^2+4}.
+```
+
+Huruf A,B,C adalah konstanta, bukan fungsi baru dari x.
+
+Kalikan dengan penyebut bersama:
+
+```math
+4x^2+2x+7=A(x^2+4)+(Bx+C)(x-1).
+```
+
+Pada $x=1$, diperoleh $13=5A$, sehingga $A=13/5$.
+
+Sekarang samakan koefisien. Koefisien $x^2$ adalah $A+B=4$, sehingga $B=7/5$.
+
+Koefisien x adalah $C-B=2$, sehingga $C=17/5$.
+
+Periksa konstanta: $4A-C=52/5-17/5=35/5=7$.
+
+Jadi hasil penguraiannya
+
+```math
+\frac{13}{5(x-1)}+
+\frac{7x+17}{5(x^2+4)}.
+```
+
+Domain real melarang hanya $x=1$, karena $x^2+4$ tidak pernah nol.
+
+##### 4.1 Dua faktor kuadrat berbeda
+
+Tentukan penguraian
+
+```math
+\frac{3x^3+4x^2+2x-7}{(x^2+1)(x^2+3)}.
+```
+
+Bentuk kandidat ialah
+
+```math
+\frac{Ax+B}{x^2+1}+\frac{Cx+E}{x^2+3}.
+```
+
+Kita menggunakan E untuk konstanta terakhir agar huruf D tetap dapat dipakai menyebut penyebut.
+
+Kalikan dan kembangkan:
+
+```math
+\begin{aligned}
+3x^3+4x^2+2x-7
+&=(Ax+B)(x^2+3)\\
+&\quad +(Cx+E)(x^2+1)\\
+&=(A+C)x^3+(B+E)x^2\\
+&\quad +(3A+C)x+3B+E.
+\end{aligned}
+```
+
+Maka sistem koefisien adalah
+
+```math
+A+C=3,\qquad 3A+C=2,
+```
+
+```math
+B+E=4,\qquad 3B+E=-7.
+```
+
+Kurangkan persamaan pertama dari kedua: $2A=-1$, $A=-1/2$, sehingga $C=7/2$.
+
+Untuk pasangan lainnya, $2B=-11$, $B=-11/2$ dan $E=19/2$.
+
+Hasilnya
+
+```math
+\frac{-x-11}{2(x^2+1)}+\frac{7x+19}{2(x^2+3)}.
+```
+
+Kedua penyebut positif pada seluruh real, sehingga domain seluruh real.
+
+#### 5. Faktor kuadrat berulang
+
+Jika faktor kuadrat $Q(x)$ muncul berpangkat m, bentuk kandidat harus menyediakan numerator berderajat kurang dari 2 di setiap pangkat $Q,Q^2,\ldots,Q^m$.
+
+Untuk menyelesaikan secara sistematis, kita dapat memperlakukan faktor kuadrat itu sebagai unit pembagian. Ini adalah versi pencatatan pangkat, mirip teknik satu faktor linear.
+
+Contoh:
+
+```math
+\frac{2x^3+3x^2+5x+7}{(x^2+2)^2}.
+```
+
+Pembilang dapat dibagi dengan $x^2+2$. Hasil bagi adalah $2x+3$, karena
+
+```math
+(2x+3)(x^2+2)=2x^3+3x^2+4x+6.
+```
+
+Kurangkan hasil kali tersebut dari pembilang: sisanya $x+1$.
+
+Maka
+
+```math
+\frac{2x^3+3x^2+5x+7}{(x^2+2)^2}
+=\frac{2x+3}{x^2+2}
++\frac{x+1}{(x^2+2)^2}.
+```
+
+Kedua numerator berderajat kurang dari 2, sesuai syarat.
+
+##### 5.1 Campuran faktor linear dan kuadrat berulang
+
+Pertimbangkan
+
+```math
+\frac{3x^4+3x^3+14x^2+8x+15}{(x+1)(x^2+2)^2}.
+```
+
+Bentuk yang cukup adalah
+
+```math
+\frac A{x+1}+\frac{Bx+C}{x^2+2}
++\frac{Ex+F}{(x^2+2)^2}.
+```
+
+Kalikan seluruh identitas dengan penyebut. Pada $x=-1$, pembilang bernilai $3-3+14-8+15=21$, dan $(x^2+2)^2=9$, maka A=7/3.
+
+Kurangkan suku $A(x^2+2)^2$ dari pembilang awal.
+
+Untuk mempersingkat, kalikan hasil selisih dengan 3 dan faktorkan $(x+1)$:
+
+```math
+\begin{aligned}
+3P(x)-7(x^2+2)^2
+&=2x^4+9x^3+14x^2+24x+17\\
+&=(x+1)(2x^3+7x^2+7x+17).
+\end{aligned}
+```
+
+Jadi
+
+```math
+3\left[(Bx+C)(x^2+2)+Ex+F\right]
+=2x^3+7x^2+7x+17.
+```
+
+Samakan koefisien: $B=2/3$, $C=7/3$, $6B+3E=7$ sehingga E=1, dan $6C+3F=17$ sehingga F=1.
+
+Hasil akhir adalah
+
+```math
+\frac7{3(x+1)}+
+\frac{2x+7}{3(x^2+2)}+
+\frac{x+1}{(x^2+2)^2}.
+```
+
+Syarat domain $x\ne-1$. Verifikasi dengan mengalikan kembali penyebut bersama atau memeriksa setiap koefisien identitas polinomial.
+
+R3 hlm. 145 memberi contoh dengan faktor kuadrat berpangkat. Beberapa faktor kuadrat dapat sengaja dikelompokkan meskipun masih bisa difaktorkan real. Penguraian kelompok seperti itu dapat sah sebagai identitas, tetapi untuk bentuk akhir baku kita menggunakan faktor yang tak dapat direduksi dalam sistem bilangan yang dipilih.
+
+#### 6. Mengapa bentuk penguraian cukup dan unik?
+
+Contoh perhitungan menunjukkan cara memperoleh koefisien. Tetapi pertanyaan utama kita masih tersisa: jika penyebut diketahui sudah terfaktor, mengapa bentuk kandidat dapat dipakai dan tidak menimbulkan banyak jawaban yang berbeda?
+
+Kita akan membuktikan hal tersebut untuk penyebut yang merupakan hasil kali pangkat faktor-faktor polinomial real yang berbeda dan tak dapat direduksi. Faktor berbeda maksudnya bukan faktor yang hanya berbeda dengan kelipatan konstanta taknol. Kita dapat menormalkannya menjadi koefisien terdepan satu.
+
+##### 6.1 Persiapan: faktor koprima
+
+Dua polinomial disebut *koprima* (relatif prima) bila faktor persekutuan terbesar keduanya merupakan konstanta taknol.
+
+Kita pernah menggunakan algoritma Euclid untuk bilangan bulat. Pada polinomial, algoritmanya bekerja dengan pembagian yang menyisakan polinomial berderajat lebih kecil.
+
+Misalnya, $A=x-1$ dan $B=x^2+3$. Bagi B dengan A.
+
+```math
+B=(x+1)A+4.
+```
+
+Sisa 4 merupakan konstanta taknol. Atur kembali:
+
+```math
+1=\frac14B-\frac{x+1}{4}A.
+```
+
+Bentuk $UA+VB=1$ merupakan **identitas Bézout** untuk dua polinomial koprima. Namanya merujuk pada Bézout; yang penting adalah bagaimana hubungan ini diperoleh.
+
+Secara umum, ulangi pembagian dari dua polinomial. Derajat sisa yang taknol selalu menurun, sehingga proses berhenti. Sisa terakhir taknol adalah FPB polinomial, hingga faktor skalar. Jika koprima, ia konstanta taknol dan dapat dinormalkan menjadi 1.
+
+Pada setiap tahap, sisa adalah selisih suatu polinomial dengan hasil kali pembagi dan hasil bagi. Karena itu substitusi balik menyatakan sisa terakhir sebagai kombinasi dari A dan B. Ini membuktikan adanya $U,V$ yang memenuhi $UA+VB=1$.
+
+##### 6.2 Memisahkan dua penyebut koprima
+
+Andaikan $D=AB$ dan kedua faktor koprima. Untuk pecahan sejati $P/(AB)$, identitas Bézout di atas memberi
+
+```math
+\frac{P}{AB}
+=\frac{P(UA+VB)}{AB}
+=\frac{PU}{B}+\frac{PV}{A}.
+```
+
+Numerator PU atau PV mungkin terlalu besar derajatnya. Bagi masing-masing dengan penyebut yang sesuai sehingga kita memperoleh bagian polinomial dan dua pecahan sejati.
+
+Gabungan bagian polinomial harus nol. Alasannya, pecahan asal sejati dan jumlah dua pecahan sejati juga sejati setelah penyebut bersama AB: derajat tiap numerator hasil gabungan lebih rendah daripada derajat AB.
+
+Jika bagian polinomial tidak nol, mengalikan dengan AB akan memberi suku berderajat setidaknya derajat AB yang tidak dapat dibatalkan oleh numerator sejati. Itu bertentangan dengan asal yang sejati.
+
+Maka ada dekomposisi menjadi dua pecahan sejati dengan penyebut A dan B.
+
+Jika D memiliki lebih dari dua faktor pangkat yang saling koprima, pisahkan satu faktor pangkat dan hasil kali sisanya. Ulangi argumen untuk bagian sisanya. Proses berhenti karena jumlah kelompok faktor berkurang.
+
+##### 6.3 Mengurai satu faktor pangkat
+
+Ambil satu kelompok pecahan $N/F^m$ dengan $\deg N<m\deg F$.
+
+Bagi N oleh F:
+
+```math
+N=FN_1+R_0,\qquad \deg R_0<\deg F
+```
+
+(dengan sisa nol diperbolehkan).
+
+Maka
+
+```math
+\frac N{F^m}=\frac{N_1}{F^{m-1}}+\frac{R_0}{F^m}.
+```
+
+Ulangi pembagian terhadap $N_1$, lalu hasil berikutnya. Karena derajat awal lebih rendah daripada $m\deg F$, setelah m tahap tidak ada bagian polinomial tersisa.
+
+Kita memperoleh pecahan dengan penyebut $F,F^2,\ldots,F^m$ dan setiap numerator berderajat kurang dari derajat F.
+
+Jika F linear, numerator harus konstan. Jika F kuadrat, numerator boleh linear. Ini menjelaskan bentuk kandidat yang kita gunakan dalam seluruh contoh.
+
+##### 6.4 Keunikan
+
+Andaikan dua penguraian berbeda memakai daftar faktor yang sama dan syarat derajat numerator yang sama. Kurangkan kedua penguraian sehingga jumlah pecahan sejati sama dengan nol.
+
+Kelompokkan pecahan menurut faktor pangkat, sehingga bentuknya
+
+```math
+\frac{N_1}{F_1^{m_1}}+\cdots+
+\frac{N_k}{F_k^{m_k}}=0
+```
+
+dengan $\deg N_i<\deg(F_i^{m_i})$ atau $N_i=0$.
+
+Kalikan dengan seluruh penyebut. Untuk satu indeks i, semua suku kecuali suku i mengandung faktor $F_i^{m_i}$. Maka $F_i^{m_i}$ membagi
+
+```math
+N_i\prod_{j\ne i}F_j^{m_j}.
+```
+
+Karena faktor pangkat tersebut koprima dengan hasil kali faktor lain, identitas Bézout menunjukkan ia harus membagi $N_i$ sendiri.
+
+Namun derajat numerator lebih kecil daripada derajat pembagi. Satu-satunya kemungkinan adalah $N_i=0$. Ini berlaku untuk setiap i.
+
+Untuk setiap kelompok, pembagian berulang dengan faktor F memiliki hasil bagi dan sisa yang unik (teorema pembagian polinomial dari PC 4). Maka setiap numerator pangkat juga unik.
+
+Jadi penguraian terminal dengan faktor terpilih dan syarat derajat tersebut ada dan unik. Kita tidak memakai pengujian pada satu masukan sebagai bukti identitas.
+
+#### 7. Kesalahan yang sering terjadi
+
+1. **Tidak membagi polinomial terlebih dahulu:** jika pembilang tidak lebih rendah derajatnya, bagian polinomial perlu dikeluarkan. Kandidat pecahan sejati saja tidak mencakupnya.
+2. **Menghilangkan pangkat faktor berulang:** harus memberi tempat untuk semua pangkat sampai yang tertinggi, meskipun beberapa koefisien akhir bisa nol.
+3. **Menggunakan konstanta untuk semua faktor:** pada faktor kuadrat tanpa akar real, numerator dapat berbentuk $Ax+B$.
+4. **Mengevaluasi pecahan pada titik terlarang:** substitusi akar faktor dilakukan pada identitas polinomial yang telah diperoleh, bukan bentuk pecahan.
+5. **Menganggap cek satu titik membuktikan kesamaan:** cek satu titik membantu mendeteksi beberapa kesalahan, tetapi bukti identitas memerlukan koefisien yang sama atau pembuktian polinomial identik.
+6. **Menghapus domain ketika faktor dibatalkan:** jika kita menguraikan rumus yang memiliki lubang, hasil penguraian mewakili fungsi asli hanya pada domain aslinya.
+
+Kredit: R3 Bab XIII, hlm. 139–147 mencakup gagasan penguraian, tiga bentuk utama, faktor pangkat, metode koefisien, substitusi pergeseran dan latihan. Pembuktian keberadaan dan keunikan di atas menggunakan algoritma Euclid polinomial dan teorema pembagian PC 4 sebagai pendalaman orisinal.
+
+#### 8. Latihan bertahap
+
+##### A. Faktor linear dan pembagian
+
+1. Nyatakan apakah $(x+2)/(x^2-9)$ merupakan pecahan sejati.
+2. Nyatakan apakah $(x^3+1)/(x^2+4)$ merupakan pecahan sejati. Jika tidak, pisahkan bagian polinomial.
+3. Uraikan $(5x+1)/[(x-2)(x+3)]$ menjadi pecahan parsial.
+4. Uraikan $(x+5)/[(x+1)(x-4)]$.
+5. Uraikan $(7x-2)/[(2x-1)(x+4)]$.
+6. Uraikan $(x+8)/[(x-3)(x+2)]$, lalu periksa identitas pembilang.
+7. Uraikan $(2x^2+9x-5)/[(x-1)(x+2)(x+3)]$.
+8. Uraikan $(4x^2-x-10)/[(x+1)(x-2)(x-5)]$.
+9. Uraikan $x^3/(x^2-25)$ dengan melakukan pembagian terlebih dahulu.
+10. Uraikan $(x^2+2)/(x^2-1)$ menjadi bagian polinomial dan pecahan parsial.
+
+##### B. Faktor berulang
+
+11. Tuliskan bentuk kandidat untuk $P(x)/[(x-2)^3(x+4)]$ jika pecahan sejati.
+12. Uraikan $(4x+1)/(x-3)^2$.
+13. Uraikan $(2x^2+5x+8)/(x+1)^3$ menggunakan substitusi pergeseran.
+14. Uraikan $(x^2-2x+5)/[(x-1)^2(x+2)]$.
+15. Uraikan $(3x^2+2x+1)/[(x+2)^2(x-1)]$.
+16. Uraikan $1/[x^2(x+1)]$.
+17. Uraikan $(x^2+4)/[x(x-2)^2]$.
+18. Jelaskan mengapa $(Ax+B)/(x+1)^2+C/(x+1)$ mempunyai bentuk parameter berlebih.
+19. Uraikan $(9x^2-1)/(3x+2)^4$ dengan mengganti variabel $u=3x+2$.
+20. Tentukan domain dari $(x^2-9)/[(x-3)^2(x+3)]$ sebelum menguraikannya. Bandingkan dengan domain bentuk sederhana.
+
+##### C. Faktor kuadrat
+
+21. Uraikan $(x^2+3x+5)/[(x+2)(x^2+1)]$.
+22. Uraikan $(4x^2-2x+6)/[(x-1)(x^2+3)]$.
+23. Uraikan $(2x^3+x^2+3x+4)/[(x^2+1)(x^2+2)]$.
+24. Uraikan $(x^3+4x^2-2x+5)/[(x^2+2)(x^2+5)]$.
+25. Uraikan $(2x^3+5x^2+x+7)/(x^2+2)^2$ melalui pembagian.
+26. Uraikan $(x^3+3x^2+7x+8)/(x^2+4)^2$.
+27. Bentuk kandidat untuk $P(x)/[(x-1)^2(x^2+1)^3]$ yang sejati harus mempunyai berapa konstanta bebas? Tulis lengkap.
+28. Uraikan $(x^4+2x^3+5x^2+4x+7)/[(x+1)(x^2+1)^2]$.
+29. Jelaskan mengapa $2x^2-8$ bukan faktor irreducibel real, sedangkan $2x^2+8$ merupakan faktor kuadrat tanpa akar real.
+30. Jika dua faktor kuadrat memiliki akar real yang sama, apa yang harus diperiksa sebelum menerapkan pemisahan dua faktor koprima?
+
+##### D. Bukti dan domain
+
+31. Untuk $A=x+2$, $B=x^2+1$, cari identitas $UA+VB=1$ dengan pembagian B oleh A.
+32. Gunakan identitas nomor 31 untuk menunjukkan bahwa $1/(AB)$ dapat dipisah menjadi dua pecahan sejati.
+33. Buktikan bahwa jika sebuah identitas polinomial benar untuk semua $x\ne a$, maka ia juga benar pada a.
+34. Jelaskan mengapa pembilang polinomial yang berderajat lebih kecil daripada pembagi dan habis dibagi pembagi harus nol.
+35. Tunjukkan bahwa $1/(x^2-4)$ dan $\frac14[(x-2)^{-1}-(x+2)^{-1}]$ sama pada domain asli; verifikasi dengan identitas pembilang.
+36. Beri dua pecahan dengan rumus yang dapat disederhanakan sama, tetapi domain asli berbeda. Jelaskan alasannya.
+37. Apakah pengujian dua rumus rasional pada satu masukan yang sah cukup membuktikan kesamaan fungsi? Beri penyangkal.
+38. Untuk pecahan sejati dengan penyebut $(x-1)^2$, buktikan koefisien A,B pada bentuk $A/(x-1)+B/(x-1)^2$ unik.
+39. Untuk pecahan sejati dengan penyebut $(x-1)(x+2)$, buktikan koefisien penguraian unik menggunakan dua evaluasi identitas polinomial.
+40. Jelaskan mengapa untuk bentuk penguraian terminal, sebuah faktor kuadrat berulang m kali memiliki tepat 2m konstanta bebas pada numerator-numerator yang terkait.
+
+#### 9. Evaluasi penguasaan
+
+1. Uraikan $(x^3+3x+2)/(x^2-4)$ menjadi bagian polinomial dan pecahan parsial.
+2. Uraikan $(6x+1)/[(x-1)(x+4)]$ dan tentukan domain.
+3. Uraikan $(2x^2+3x-7)/[(x-2)(x+1)(x+3)]$.
+4. Uraikan $(3x^2-4x+7)/[(x-1)^2(x+2)]$.
+5. Uraikan $(5x^2+3x+2)/(x+3)^3$ melalui substitusi pergeseran.
+6. Uraikan $(2x^2-5x+6)/[(x+1)(x^2+1)]$.
+7. Uraikan $(x^3+2x^2+5x+7)/[(x^2+1)(x^2+3)]$.
+8. Uraikan $(4x^3+3x^2+x+8)/(x^2+2)^2$.
+9. Uraikan $(x^2-4)/[(x-2)^2(x+2)]$ dan jelaskan mengapa domain asli harus tetap diperhatikan.
+10. Buktikan keunikan penguraian pecahan sejati yang penyebutnya $(x-a)(x-b)$, dengan $a\ne b$. Jelaskan mengapa substitusi $a,b$ sah pada identitas polinomial, bukan pada pecahan asal.
+
+#### 10. Pembahasan latihan
+
+##### A. Faktor linear dan pembagian
+
+1. Sejati, karena derajat pembilang 1 lebih rendah dari derajat penyebut 2.
+2. Tidak sejati. Bagi $x^3+1=x(x^2+4)+(-4x+1)$, sehingga hasil $x+(-4x+1)/(x^2+4)$.
+3. Di $x=2$, pembilang 11 dan faktor tersisa 5, sehingga A=11/5. Di $x=-3$, pembilang $-14$ dan faktor tersisa $-5$, sehingga B=14/5. Hasil $11/[5(x-2)]+14/[5(x+3)]$.
+4. Di $x=-1$ didapat $4=-5A$, jadi A=$-4/5$. Di $x=4$ didapat $9=5B$, jadi B=$9/5$. Hasil $-4/[5(x+1)]+9/[5(x-4)]$.
+5. Akar pertama $1/2$ memberikan $3/2=A(9/2)$, sehingga A=$1/3$. Pada $x=-4$, $-30=B(-9)$, sehingga B=$10/3$. Hasil $1/[3(2x-1)]+10/[3(x+4)]$.
+6. Di $x=3$, A=$11/5$; pada $x=-2$, B=$-6/5$. Pembilang setelah digabung $(11/5)(x+2)-(6/5)(x-3)=x+8$, sesuai.
+7. Untuk faktor $x-1$, A=$6/(3\cdot4)=1/2$. Untuk $x+2$, B=$-15/[(-3)(1)]=5$. Untuk $x+3$, C=$-14/[(-4)(-1)]=-7/2$. Hasil $1/[2(x-1)]+5/(x+2)-7/[2(x+3)]$.
+8. Untuk $x+1$, A=$-5/[(-3)(-6)]=-5/18$. Untuk $x-2$, B=$4/(3\cdot(-3))=-4/9$. Untuk $x-5$, C=$85/(6\cdot3)=85/18$. Hasil $-5/[18(x+1)]-4/[9(x-2)]+85/[18(x-5)]$.
+9. $x^3=x(x^2-25)+25x$. Pecahan sejatinya $25x/[(x-5)(x+5)]$ memberi A=B=$25/2$. Hasil $x+25/[2(x-5)]+25/[2(x+5)]$.
+10. Bagi: $x^2+2=(x^2-1)+3$. Uraikan $3/(x^2-1)$ sehingga hasil $1+3/[2(x-1)]-3/[2(x+1)]$.
+
+##### B. Faktor berulang
+
+11. $A/(x-2)+B/(x-2)^2+C/(x-2)^3+E/(x+4)$.
+12. Gunakan $u=x-3$, sehingga numerator $4u+13$. Hasil $4/(x-3)+13/(x-3)^2$.
+13. $u=x+1$ memberi numerator $2(u-1)^2+5(u-1)+8=2u^2+u+5$. Hasil $2/(x+1)+1/(x+1)^2+5/(x+1)^3$.
+14. Tetapkan $A/(x-1)+B/(x-1)^2+C/(x+2)$. Evaluasi pada 1 memberi $4=3B$, sehingga B=$4/3$. Pada $-2$, $13=9C$, C=$13/9$. Dari koefisien kuadrat $A+C=1$, A=$-4/9$. Hasil $-4/[9(x-1)]+4/[3(x-1)^2]+13/[9(x+2)]$.
+15. Kandidat $A/(x+2)+B/(x+2)^2+C/(x-1)$. Pada $-2$, $9=-3B$, B=$-3$. Pada 1, $6=9C$, C=$2/3$. Koefisien kuadrat $A+C=3$, A=$7/3$. Hasil $7/[3(x+2)]-3/(x+2)^2+2/[3(x-1)]$.
+16. Ambil $A/x+B/x^2+C/(x+1)$. Pada 0, B=1; pada $-1$, C=1; koefisien kuadrat memberi A=$-1$. Hasil $-1/x+1/x^2+1/(x+1)$.
+17. Kandidat $A/x+B/(x-2)+C/(x-2)^2$. Pada 0, $4=4A$, A=1; pada 2, $8=2C$, C=4. Koefisien kuadrat $A+B=1$, B=0. Hasil $1/x+4/(x-2)^2$.
+18. Karena $Ax+B=A(x+1)+(B-A)$, pecahan pertama sama dengan $A/(x+1)+(B-A)/(x+1)^2$. Setelah menambah $C/(x+1)$ hanya jumlah A+C yang menentukan koefisien pangkat satu. Parameter terpisah itu tidak unik.
+19. Dengan $u=3x+2$, maka $9x^2=(u-2)^2$, sehingga numerator $u^2-4u+3$. Hasil $1/(3x+2)^2-4/(3x+2)^3+3/(3x+2)^4$.
+20. Domain asli melarang $x=3,-3$. Bentuk yang disederhanakan $1/(x-3)$ secara alami hanya melarang 3, namun ketika merepresentasikan fungsi asli, $-3$ tetap dikecualikan.
+
+##### C. Faktor kuadrat
+
+21. Kandidat $A/(x+2)+(Bx+C)/(x^2+1)$. Pada $-2$, $3=5A$, A=$3/5$. Koefisien kuadrat $A+B=1$, B=$2/5$. Koefisien x $2B+C=3$, C=$11/5$. Hasil $3/[5(x+2)]+(2x+11)/[5(x^2+1)]$.
+22. Pada $x=1$, A=$8/4=2$. Koefisien kuadrat B=2, koefisien x $C-B=-2$, C=0. Hasil $2/(x-1)+2x/(x^2+3)$.
+23. Kandidat $(Ax+B)/(x^2+1)+(Cx+D)/(x^2+2)$. Sistem $A+C=2,\ 2A+C=3$ memberi A=1,C=1. Sistem $B+D=1,\ 2B+D=4$ memberi B=3,D=$-2$. Hasil $(x+3)/(x^2+1)+(x-2)/(x^2+2)$.
+24. Kandidat $(Ax+B)/(x^2+2)+(Cx+D)/(x^2+5)$. Dari $A+C=1$, $5A+2C=-2$ diperoleh A=$-4/3$, C=$7/3$. Dari $B+D=4$, $5B+2D=5$ diperoleh B=$-1$, D=5. Hasil $(-4x-3)/[3(x^2+2)]+(7x+15)/[3(x^2+5)]$.
+25. Pembagian numerator oleh $x^2+2$ memberi hasil bagi $2x+5$ dan sisa $-3x-3$. Hasil $(2x+5)/(x^2+2)+(-3x-3)/(x^2+2)^2$.
+26. Hasil bagi $x+3$ dan sisa $3x-4$. Hasil $(x+3)/(x^2+4)+(3x-4)/(x^2+4)^2$.
+27. Dua konstanta untuk kedua pangkat linear; enam konstanta untuk tiga pangkat faktor kuadrat. Total delapan. Bentuk $A/(x-1)+B/(x-1)^2+(Cx+D)/(x^2+1)+(Ex+F)/(x^2+1)^2+(Gx+H)/(x^2+1)^3$.
+28. Tetapkan $A/(x+1)+(Bx+C)/(x^2+1)+(Ex+F)/(x^2+1)^2$. Pada $-1$, numerator $1-2+5-4+7=7$, sehingga A=$7/4$. Kurangkan $A(x^2+1)^2$ dan bagi dengan $x+1$: hasil $(-3x^3+11x^2-5x+21)/4$. Membagi numerator ini oleh $x^2+1$ menghasilkan $(-3x+11)/4$ dengan sisa $(-2x+10)/4$. Jadi $7/[4(x+1)]+(-3x+11)/[4(x^2+1)]+(-x+5)/[2(x^2+1)^2]$.
+29. $2x^2-8=2(x-2)(x+2)$ dapat difaktorkan linear. $2x^2+8=2(x^2+4)>0$ pada setiap real, sehingga tidak mempunyai akar real; kuadrat tersebut tak dapat difaktorkan ke linear dalam real.
+30. Periksa apakah keduanya benar-benar koprima. Akar real bersama menghasilkan faktor linear bersama. Gabungkan faktor yang berulang ke pangkat yang sesuai sebelum memisahkan kelompok koprima.
+
+##### D. Bukti dan domain
+
+31. $x^2+1=(x-2)(x+2)+5$. Jadi $1=(1/5)B-(x-2)A/5$. Kita dapat memilih U=$-(x-2)/5$, V=$1/5$.
+32. Dengan identitas itu, $1/(AB)=1/[5(x+2)]-(x-2)/[5(x^2+1)]$. Kedua pecahan sejati; domain melarang $x=-2$.
+33. Selisih dua polinomial memiliki tak berhingga akar berbeda jika keduanya sama untuk setiap $x\ne a$. Polinomial taknol berderajat hingga mempunyai jumlah akar terbatas. Maka selisih identik nol, termasuk di a.
+34. Jika pembilang tidak nol dan sama dengan pembagi kali suatu polinomial taknol, derajat hasil kali sekurangnya derajat pembagi. Ini bertentangan dengan syarat derajat yang lebih kecil; pembilang harus nol.
+35. Gabungkan kedua pecahan:
+     
+```math
+\frac14\left(\frac1{x-2}-\frac1{x+2}\right)
+=\frac{(x+2)-(x-2)}{4(x-2)(x+2)}
+=\frac1{x^2-4}.
+```
+
+Domain $\mathbb R\setminus\{-2,2\}$ tetap sama.
+36. Contoh $(x^2-1)/(x-1)$ pada $\mathbb R\setminus\{1\}$ dan $x+1$ pada seluruh real. Keduanya bernilai sama untuk $x\ne1$ tetapi fungsi dengan domain alami berbeda.
+37. Tidak. Fungsi $f(x)=1/(x^2+1)$ dan $g(x)=1/(2x^2+1)$ sama pada $x=0$ (keduanya 1), tetapi pada $x=1$ hasilnya $1/2$ dan $1/3$.
+38. Kurangkan dua ekspansi. Setelah mengalikan dengan $(x-1)^2$, diperoleh $(A-A')(x-1)+(B-B')=0$ sebagai polinomial. Pada 1, B=B'. Suku yang tersisa memaksa A=A'. Jadi unik.
+39. Kurangkan representasi dan kalikan dengan $(x-1)(x+2)$. Identitas $0=(A-A')(x+2)+(B-B')(x-1)$. Pada 1, $3(A-A')=0$; pada $-2$, $-3(B-B')=0$. Kedua koefisien sama.
+40. Setiap pangkat memerlukan numerator polinomial berderajat paling tinggi satu, sehingga menyediakan dua konstanta. Ada m pangkat, total 2m parameter. Nilai sebagian parameter boleh nol; jumlah parameter bukan klaim semuanya taknol.
+
+#### 11. Pembahasan evaluasi
+
+1. $x^3+3x+2=x(x^2-4)+(7x+2)$. Uraikan bagian sejati: pada 2, A=$16/4=4$; pada $-2$, B=$-12/(-4)=3$. Jadi $x+4/(x-2)+3/(x+2)$, dengan $x\ne\pm2$.
+2. Pada 1, A=$7/5$; pada $-4$, B=$-23/(-5)=23/5$. Hasil $7/[5(x-1)]+23/[5(x+4)]$. Domain melarang 1 dan $-4$.
+3. Pada 2, A=$7/(3\cdot5)=7/15$; pada $-1$, B=$-8/[(-3)(2)]=4/3$; pada $-3$, C=$2/[(-5)(-2)]=1/5$. Hasil $7/[15(x-2)]+4/[3(x+1)]+1/[5(x+3)]$.
+4. Kandidat $A/(x-1)+B/(x-1)^2+C/(x+2)$. Pada 1, $6=3B$ memberi B=2. Pada $-2$, $27=9C$ memberi C=3. Koefisien kuadrat $A+C=3$, A=0. Hasil $2/(x-1)^2+3/(x+2)$.
+5. Dengan $u=x+3$, pembilang $5(u-3)^2+3(u-3)+2=5u^2-27u+38$. Hasil $5/(x+3)-27/(x+3)^2+38/(x+3)^3$.
+6. Pada $x=-1$, A=$13/2$. Koefisien $x^2$ memberi $A+B=2$, B=$-9/2$. Koefisien x memberi $B+C=-5$, C=$-1/2$. Hasil $13/[2(x+1)]+(-9x-1)/[2(x^2+1)]$.
+7. Kandidat $(Ax+B)/(x^2+1)+(Cx+D)/(x^2+3)$. Sistem $A+C=1,3A+C=5$ memberi A=2,C=$-1$. Sistem $B+D=2,3B+D=7$ memberi B=$5/2$, D=$-1/2$. Hasil $(4x+5)/[2(x^2+1)]+(-2x-1)/[2(x^2+3)]$.
+8. Bagi numerator dengan $x^2+2$: hasil bagi $4x+3$, sisa $-7x+2$. Hasil $(4x+3)/(x^2+2)+(-7x+2)/(x^2+2)^2$.
+9. Faktorkan numerator $x^2-4=(x-2)(x+2)$. Hasil sederhana $1/(x-2)$. Namun domain asli melarang kedua $x=2,-2$. Titik $-2$ tidak dapat dipulihkan hanya karena faktor dibatalkan.
+10. Jika dua representasi menghasilkan pecahan sama pada domain asli, kurangkan dan kalikan penyebut. Diperoleh identitas polinomial $(A-A')(x-b)+(B-B')(x-a)=0$. Pada a, tersisa $(A-A')(a-b)=0$, sehingga A=A'. Pada b, tersisa $(B-B')(b-a)=0$, sehingga B=B'. Evaluasi sah karena identitas polinomial berlaku di semua real, termasuk pole asal, setelah kesamaannya di domain tak berhingga dibuktikan. Ini membuktikan keunikan.
+
+#### 12. Kredit dan titik berhenti
+
+Pastikan Anda mampu memilih bentuk kandidat dengan melihat faktor penyebut, menulis domain awal, dan mengubah masalah menjadi identitas polinomial sebelum memilih substitusi.
+
+Sumber utama ialah R3 Thompson–Gardner, *Calculus Made Easy* (1998), Bab XIII hlm. 139–147 (PDF 146–154) yang telah dibaca utuh, termasuk pembagian pecahan tidak sejati, faktor linear berbeda, faktor kuadrat, faktor berpangkat, pergeseran variabel dan keluarga latihan. Bagian turunan fungsi invers hlm. 147–149 dipetakan ke Calculus I; teknik integral dari pecahan parsial ke Calculus II.
+
+R2 Ellis–Burzynski, *Elementary Algebra*, §§8.2–8.10 hlm. 546–628 merupakan prasyarat operasi pecahan rasional; R4 Spivak, *Calculus* (2008), Ch3 latihan 7 hlm. 49–50 menjadi dasar teorema pembagian/faktor dan kesamaan polinomial. R7 Courant–Robbins, VI §1 menyediakan konteks fungsi rasional, bukan acuan penguraian penuh.
+
+Seluruh contoh, penjelasan dan soal dibuat orisinal. Argumen Euclid–Bézout dan pembagian berulang membangun alasan matematis penguraian yang tidak diperoleh dari sekadar memakai contoh sumber.
+
+[Kembali ke peta Precalculus](books/precalculus/README.md).
+
+### Bab PC 5.1 C — Pemetaan fraksional-linear dan geometri proyektif satu dimensi
+
+Dalam bab sebelumnya, kita telah melihat bahwa bentuk hasil bagi dua polinomial dapat memiliki titik terlarang. Kini kita menyelidiki kelas yang lebih khusus: pembilang dan penyebut masing-masing paling tinggi berderajat satu.
+
+Kelas ini cukup kaya untuk memperlihatkan persoalan penting pada komposisi, invers, dan perubahan koordinat. Kita akan memisahkan pemetaan real biasa, yang dapat kehilangan satu titik, dari perluasannya pada garis proyektif.
+
+**Prasyarat:** fungsi, domain dan citra, invers, komposisi, persamaan linear/kuadrat, serta determinan matriks $2\times2$ dari Basic Math. Semua koefisien dan masukan mula-mula real.
+
+#### 1. Definisi, determinan, dan domain
+
+Pemetaan fraksional-linear (*fractional-linear transformation*) memiliki bentuk
+
+```math
+f(x)=\frac{ax+b}{cx+d}.
+```
+
+Istilah fraksional mengacu pada bentuk pecahan; linear mengacu pada ekspresi di pembilang dan penyebut (berderajat paling tinggi satu). Pada kasus nondegenerat, pemetaan ini disebut juga transformasi Möbius, menurut nama August Ferdinand Möbius.
+
+Kita menyusun koefisien dalam matriks
+
+```math
+M=\begin{pmatrix}a&b\\ c&d\end{pmatrix},
+\qquad \Delta=ad-bc.
+```
+
+$\Delta$ ialah determinan. Dalam bahasa asal, *determinant* berhubungan dengan menentukan; di sini satu bilangan tersebut menentukan apakah kelas pemetaan memiliki invers yang sesuai.
+
+Tidak setiap pilihan empat koefisien menghasilkan pemetaan yang dapat diinvers. Kita mulai dengan asumsi bahwa $\Delta\ne0$. Ini menjamin $c,d$ tidak sekaligus nol.
+
+##### Kasus pertama: penyebut konstan
+
+Jika $c=0$, syarat $\Delta=ad\ne0$ menjamin $a\ne0$ dan $d\ne0$. Maka
+
+```math
+f(x)=\frac adx+\frac bd.
+```
+
+Ini fungsi afin dengan kemiringan nonnol, terdefinisi pada seluruh $\mathbb R$, dan citranya seluruh $\mathbb R$. Jadi ia merupakan bijeksi $\mathbb R\to\mathbb R$.
+
+Kata afin (*affine*) berkaitan dengan afinitas, suatu hubungan; secara matematis di sini artinya pemetaan skala dengan kemiringan tetap, diikuti translasi. Fungsi $mx+b$ tidak disebut linear dalam pengertian ruang vektor jika $b\ne0$.
+
+##### Kasus kedua: penyebut berderajat satu
+
+Jika $c\ne0$, penyebut nol ketika $x=-d/c$. Titik ini tidak termasuk domain real yang maksimal.
+
+```math
+S_f=\mathbb R\setminus\{-d/c\}.
+```
+
+Tidak ada pencoretan yang bisa mengembalikan titik tersebut secara langsung pada kasus nondegenerat. Untuk melihatnya, masukkan $x=-d/c$ ke pembilang:
+
+```math
+a(-d/c)+b=\frac{bc-ad}{c}=-\frac{\Delta}{c}\ne0.
+```
+
+Artinya titik terlarang bukan hasil dari faktor sama di atas dan bawah.
+
+Sekarang ubah bentuk fungsi dengan pembagian polinomial:
+
+```math
+f(x)=\frac ac-\frac{\Delta}{c(cx+d)}.
+```
+
+Suku kedua tak pernah nol pada domain, karena $\Delta\ne0$. Maka nilai $a/c$ tidak pernah dicapai.
+
+Apakah semua real selain $a/c$ dicapai? Kita akan menjawabnya dengan menyelesaikan persamaan invers di bagian berikutnya.
+
+Contoh:
+
+```math
+f(x)=\frac{3x-2}{x+4},\qquad \Delta=14.
+```
+
+Domainnya mengecualikan -4. Nilai 3 tidak pernah dicapai karena $f(x)=3-14/(x+4)$. Diagram domain dan citra harus memiliki titik yang dikeluarkan berbeda: -4 dari masukan, 3 dari keluaran.
+
+**Kredit:** R4, Spivak, *Calculus*, edisi keempat (2008), Bab 3 problem 8 hlm. 50; R7, Courant–Robbins, revisi Stewart, *What Is Mathematics?*, edisi kedua (1996), Bab VI §1, hlm. 273–289 (pemetaan fraksional-linear dan proyektif). R1 Lang, *Basic Mathematics* (1971), §14.2, hlm. 351–359, komposisi dan invers sebagai pemetaan dengan tipe domain/kodomain.
+
+#### 2. Membuktikan bijektivitas dan menemukan invers
+
+Untuk menemukan semua masukan yang menghasilkan keluaran $y$, mulai dengan persamaan
+
+```math
+y=\frac{ax+b}{cx+d},\qquad cx+d\ne0.
+```
+
+Kalikan dengan penyebut yang tidak nol:
+
+```math
+y(cx+d)=ax+b.
+```
+
+Kumpulkan suku yang mengandung $x$:
+
+```math
+(a-cy)x=dy-b.
+```
+
+Jika $a-cy\ne0$, satu-satunya kandidat adalah
+
+```math
+x=\frac{dy-b}{a-cy}.
+```
+
+Kandidat harus diperiksa terhadap domain asal. Substitusi menghasilkan
+
+```math
+cx+d=\frac{c(dy-b)+d(a-cy)}{a-cy}
+=\frac{\Delta}{a-cy}\ne0.
+```
+
+Maka kandidat sah. Persamaan yang telah diturunkan dapat dibalik langkah demi langkah, karena penyebut diketahui nonnol. Jadi kandidat sungguh menghasilkan keluaran $y$.
+
+Jika $c\ne0$, nilai $y=a/c$ tidak memenuhi syarat. Semua nilai lain mempunyai tepat satu prapeta. Jika $c=0$, syarat $a-cy=a\ne0$ terpenuhi untuk seluruh real.
+
+Akibatnya, untuk $c\ne0$ kita dapat menyatakan tipe bijeksi berikut:
+
+```math
+f:S_f=\mathbb R\setminus\{-d/c\}
+\longrightarrow
+T_f=\mathbb R\setminus\{a/c\}.
+```
+
+Kodomain $\mathbb R$ boleh dipilih jika kita hanya ingin menyatakan sebuah fungsi, tetapi dengan pilihan itu $f$ tidak surjektif. Agar invers berupa fungsi pada seluruh kodomain, kita harus memilih kodomain sama dengan citra $T_f$.
+
+Inversnya:
+
+```math
+f^{-1}:T_f\to S_f,\qquad f^{-1}(y)=\frac{dy-b}{-cy+a}.
+```
+
+Rumus tersebut berkoefisien dalam matriks
+
+```math
+M^\sharp=\begin{pmatrix}d&-b\\ -c&a\end{pmatrix}.
+```
+
+Matriks $M^\sharp$ berbeda dari invers matriks $M^{-1}=M^\sharp/\Delta$ jika $\Delta\ne1$. Namun keduanya memberikan fungsi fraksional-linear yang sama: mengalikan semua koefisien dengan konstanta nonnol tidak mengubah hasil bagi ataupun domainnya.
+
+Contoh fungsi sebelumnya $f(x)=(3x-2)/(x+4)$. Kita temukan
+
+```math
+f^{-1}(y)=\frac{4y+2}{3-y},
+\qquad y\ne3.
+```
+
+Jika $x=0$, maka $f(0)=-1/2$. Nilai invers pada $-1/2$ adalah 0. Ini pemeriksaan contoh; formula umum di atas telah membuktikan kedua identitas invers pada tipe yang benar.
+
+##### Bukti langsung injektivitas melalui selisih
+
+Untuk $u,v$ di domain, kurangkan keluaran:
+
+```math
+f(u)-f(v)=
+\frac{(au+b)(cv+d)-(av+b)(cu+d)}
+{(cu+d)(cv+d)}.
+```
+
+Suku $acuv$ dan $bd$ saling menghapus. Suku yang tersisa ialah $(ad-bc)(u-v)$. Karena itu,
+
+```math
+f(u)-f(v)=\frac{\Delta(u-v)}{(cu+d)(cv+d)}.
+```
+
+Penyebut nonnol dan $\Delta\ne0$. Bila $f(u)=f(v)$, maka $u-v=0$. Jadi $u=v$.
+
+Identitas selisih akan penting lagi saat kita membuktikan invariansi rasio silang.
+
+**Kredit:** R4 problem 8 hlm. 50 sebagai motivasi kelas pemetaan; R1 §14.2 hlm. 351–353, 357–358, tipe komposisi/invers serta injektivitas dan surjektivitas.
+
+#### 3. Komposisi dan matriks: rumus bukan keseluruhan pemetaan
+
+Ambil dua pemetaan nondegenerat,
+
+```math
+f(x)=\frac{ax+b}{cx+d},
+\qquad
+g(y)=\frac{ey+h}{iy+j}.
+```
+
+Untuk menghitung $(g\circ f)(x)$, kita harus terlebih dahulu mempunyai $x\in S_f$ dan $f(x)\in S_g$. Ini syarat definisi komposisi.
+
+Pada masukan yang memenuhi syarat tersebut,
+
+```math
+(g\circ f)(x)=
+\frac{e(ax+b)+h(cx+d)}{i(ax+b)+j(cx+d)}.
+```
+
+Susun koefisien:
+
+```math
+(g\circ f)(x)=
+\frac{(ea+hc)x+(eb+hd)}
+{(ia+jc)x+(ib+jd)}.
+```
+
+Jika $N=\begin{pmatrix}e&h\\ i&j\end{pmatrix}$, matriks koefisien baru adalah hasil kali $NM$. Urutan penting: $f$ dilakukan dahulu, sehingga $M$ berada di kanan.
+
+Ekspansi determinan hasil kali matriks dua kali dua memberi
+
+```math
+\det(NM)=(ej-hi)(ad-bc)=\det N\,\det M.
+```
+
+Karena kedua determinan nonnol, hasil kali juga nonnol. Rumus gabungan adalah fraksional-linear nondegenerat.
+
+Namun domain hasil komposisi **real biasa** belum tentu sama dengan domain maksimal rumus gabungan.
+
+##### Contoh ketika penyederhanaan menyembunyikan titik terlarang
+
+Ambil $f(x)=1/(x-3)$ dan $g(y)=1/y$. Kedua fungsi punya determinan nonnol. Untuk menyusun $g\circ f$, mula-mula perlu $x\ne3$. Nilai $f(x)$ tidak pernah nol, sehingga kondisi $g$ terpenuhi untuk semua masukan itu.
+
+Dari rumus,
+
+```math
+(g\circ f)(x)=\frac1{1/(x-3)}=x-3,\qquad x\ne3.
+```
+
+Rumus $x-3$ sendiri terdefinisi pada seluruh real. Tetapi hasil komposisi tidak terdefinisi di $x=3$ karena langkah pertama tidak sah di sana. Menambahkan titik tersebut membentuk perluasan, bukan identitas pemetaan yang sama.
+
+Contoh dengan dua titik terlarang: gunakan $f(x)=1/x$ dan $g(y)=1/(y-2)$. Domain langkah pertama mengecualikan 0. Langkah kedua mengecualikan $y=2$, yaitu masukan $x=1/2$.
+
+```math
+(g\circ f)(x)=\frac{x}{1-2x},
+\qquad x\ne0,\tfrac12.
+```
+
+Rumus akhir mempunyai penyebut nol pada $1/2$ saja. Titik 0 masih terlarang karena langkah pertama. Nilai gabungan tidak boleh dihitung di sana.
+
+Citra komposisi pun dapat kehilangan nilai tambahan. Dalam contoh kedua, rumus maksimal mempunyai citra $\mathbb R\setminus\{-1/2\}$. Karena masukan 0 dikeluarkan dan rumus maksimal injektif, keluaran 0 ikut hilang. Maka citra komposisi tepat $\mathbb R\setminus\{-1/2,0\}$.
+
+##### Resep domain yang benar
+
+1. Tulis domain asli $f$.
+2. Bila $g$ memiliki titik terlarang, cari semua prapetanya melalui $f$, hanya pada domain langkah pertama.
+3. Keluarkan prapeta tersebut.
+4. Sederhanakan rumus pada domain yang baru saja ditemukan.
+5. Jika menyatakan citra atau invers, perhatikan semua masukan yang dikeluarkan, bukan hanya titik nol penyebut akhir.
+
+Jika $g$ afin nondegenerat, tidak ada titik terlarang pada langkah kedua. Jika $g$ nonafin dan titik terlarangnya kebetulan merupakan nilai yang tidak pernah dicapai $f$, tidak ada pengecualian tambahan.
+
+**Kredit:** R1 §14.2 hlm. 351–352, 358, komposisi dengan syarat domain dan invers; R7 VI §1 hlm. 273–289, struktur pemetaan fraksional-linear/proyektif. Bukti matriks, urutan dan contoh pengecualian disusun orisinal.
+
+#### 4. Determinan nol: fungsi degenerat dan jebakan pencoretan
+
+Kita kembali ke bentuk awal tanpa asumsi $\Delta\ne0$. Syarat minimal untuk mempunyai masukan real adalah $c,d$ tidak sekaligus nol.
+
+Jika $\Delta=0$ serta $c\ne0$, maka $ad=bc$. Ambil $k=a/c$; dari kesamaan ini diperoleh $b=kd$. Maka
+
+```math
+ax+b=k(cx+d).
+```
+
+Untuk $x\ne-d/c$, hasil baginya adalah $k$. Jadi fungsi konstan dengan satu titik terlarang. Mencoret faktor hanya sah pada domain awal.
+
+Sebagai contoh,
+
+```math
+f(x)=\frac{6x-12}{2x-4}=3,\qquad x\ne2.
+```
+
+Nilai 3 tidak menentukan masukan yang unik. Tidak ada invers sebagai fungsi pada citra yang mengembalikan semua masukan, karena dua masukan berbeda mempunyai keluaran sama.
+
+Jika $c=0$ dan $d\ne0$, determinan $\Delta=ad=0$ berarti $a=0$. Pemetaan konstan $b/d$ terdefinisi pada seluruh real, dan tetap tidak injektif.
+
+Jika $c=d=0$, tidak ada masukan real yang membuat penyebut nonnol. Rumus ini tidak menentukan pemetaan pada domain real tak kosong. Bahkan jika pembilang juga nol, hasil bagi nol dengan nol tidak didefinisikan.
+
+*Degenerasi* berkaitan dengan perubahan dari keadaan umum menjadi keadaan khusus yang kehilangan struktur. Di sini determinan nol menyebabkan baris koefisien menjadi bergantung; peta tidak lagi bijektif pada domain real maksimal.
+
+Kita mengecualikan kemungkinan membatasi fungsi konstan hanya pada satu titik dan menyatakan ia bijektif atas satu titik: itu pemetaan lain dengan domain yang sengaja diperkecil, bukan sifat fungsi dengan domain maksimal yang sedang kita klasifikasikan.
+
+**Kredit:** R4 problem 8 hlm. 50 (motivasi mencari syarat pada koefisien); R7 VI §1 hlm. 273–289. Klasifikasi degenerasi di sini melengkapi analisis domain secara eksplisit.
+
+#### 5. Involusi: kapan dua penerapan mengembalikan masukan?
+
+Involusi (*involution*) adalah pemetaan $f:S\to S$ yang memenuhi $f\circ f=I_S$, dengan $I_S(x)=x$. Ia boleh merupakan identitas; jika dikehendaki orde tepat dua, identitas dikecualikan.
+
+Pada fungsi real fraksional-linear nondegenerat, kita harus memperhatikan apakah $S_f=T_f$. Untuk $c\ne0$, kondisi ini setara dengan $-d/c=a/c$, yaitu $a+d=0$. Jika $c=0$, keduanya seluruh real.
+
+Kita akan memperoleh karakterisasi yang seragam memakai matriks. Definisikan jejak matriks (*trace*) sebagai jumlah elemen diagonal:
+
+```math
+\tau=a+d.
+```
+
+##### Dua matriks kapan menyatakan fungsi yang sama?
+
+Pertama, matriks yang berbeda hanya dengan faktor skalar nonnol menyatakan fungsi yang sama. Kita perlu juga fakta kebalikannya khusus untuk identitas: jika suatu matriks nondegenerat $K=\begin{pmatrix}A&B\\ C&D\end{pmatrix}$ menghasilkan fungsi identitas pada tak terhingga banyak masukan yang sah, maka
+
+```math
+\frac{Ax+B}{Cx+D}=x.
+```
+
+Kalikan dengan penyebut sah. Kita memperoleh
+
+```math
+Cx^2+(D-A)x-B=0.
+```
+
+Polinomial berderajat paling tinggi dua yang bernilai nol pada tak terhingga banyak masukan harus polinomial nol (teorema batas akar). Jadi $C=0$, $B=0$, dan $D=A$. Determinan tak nol menjamin $A\ne0$. Maka $K$ adalah matriks skalar nonnol $AI$.
+
+Jika dua matriks nondegenerat $K,L$ menghasilkan fungsi yang sama pada tak terhingga banyak masukan bersama, komposisi dengan peta dari $L^{-1}$ menghasilkan identitas pada masukan tersebut. Maka $L^{-1}K$ berupa skalar taknol, sehingga $K$ dan $L$ berbeda hanya dengan faktor skalar. Semua operasi dilakukan pada domain komposisi yang sah; peta invers pasti terdefinisi pada keluaran $L$ untuk masukan bersama.
+
+##### Klasifikasi dari kuadrat matriks
+
+Apabila $f(f(x))=x$ pada semua masukan yang komposisinya sah, matriks komposisi ialah $M^2$. Karena $f$ nondegenerat, domain komposisi kehilangan paling banyak dua titik; ia tak terhingga dan bukan kosong. Hasil di atas mengharuskan
+
+```math
+M^2=\lambda I,\qquad \lambda\ne0.
+```
+
+Perkalian langsung memberi identitas dua kali dua:
+
+```math
+M^2-\tau M+\Delta I=0.
+```
+
+Untuk memeriksa, hitung entri $M^2$: diagonal kiri atas $a^2+bc$, diagonal kanan bawah $d^2+bc$, dan entri luar diagonal $b(a+d)$ serta $c(a+d)$. Ini menghasilkan identitas persis.
+
+Substitusikan $M^2=\lambda I$:
+
+```math
+\tau M=(\lambda+\Delta)I.
+```
+
+Jika $\tau=0$, tidak ada syarat baru pada $M$ di luar determinan taknol. Jika $\tau\ne0$, bagi dengan $\tau$: $M$ harus matriks skalar nonnol.
+
+Sebaliknya, jika $M$ skalar nonnol, $f$ adalah identitas. Jika $\tau=0$, identitas matriks memberi $M^2=-\Delta I$, yang menyatakan identitas proyektif.
+
+Perlu memastikan bahwa komposisi real biasa memang terdefinisi di seluruh $S_f$. Bila $c=0$, domain dan citra sama-sama seluruh real. Bila $c\ne0$, $\tau=0$ membuat $a/c=-d/c$, sehingga domain sama dengan citra. Jadi penerapan kedua selalu sah.
+
+**Kesimpulan:** dengan $\Delta\ne0$, fungsi real maksimal merupakan involusi tepat ketika
+
+```math
+a+d=0\quad\text{atau}\quad
+b=c=0,\ a=d\ne0.
+```
+
+Kondisi kedua adalah identitas. Tidak ada kasus tambahan nondegenerat yang hanya memenuhi persamaan pada domain komposisi tetapi bukan involusi pada seluruh domain asal.
+
+##### Contoh dan noncontoh
+
+1. $f(x)=4-x$ adalah involusi afin: matriks $\begin{pmatrix}-1&4\\ 0&1\end{pmatrix}$ berjejak nol. Penerapan dua kali memberi $4-(4-x)=x$.
+2. $f(x)=(2x+5)/(x-2)$ memiliki jejak nol dan determinan -9. Domain/citra mengecualikan 2. Penerapan dua kali mengembalikan setiap masukan dalam domain.
+3. $f(x)=x+1$ tidak involutif. Dua penerapan menghasilkan $x+2$.
+4. $f(x)=(x+1)/(x+3)$ tidak involutif. Determinan 2, jejak 4, dan matriks bukan skalar.
+
+##### Mengapa syarat domain tak kosong harus disebut?
+
+Misalkan $f$ degenerat konstan dengan keluaran $k$.
+
+Jika $k$ berada di domain, komposisi $f(f(x))=k$ pada seluruh domain. Karena domain maksimal tak terhingga, komposisi tidak mungkin sama dengan $x$ untuk semua $x$.
+
+Jika $k$ tidak berada di domain, maka domain komposisi kosong. Contoh $f(x)=(2x-4)/(x-2)=2$ untuk $x\ne2$. Pernyataan “untuk semua masukan yang komposisinya sah, $f(f(x))=x$” benar secara logika karena tidak ada masukan seperti itu. Kebenaran kosong (*vacuous truth*) bukan bukti invertibilitas atau involusi.
+
+Dengan kata lain, soal klasifikasi memakai syarat determinan nonnol dan domain nyata yang sesuai. Kasus degenerat atau domain kosong dianalisis terpisah, bukan diselundupkan sebagai solusi involusi.
+
+**Kredit:** R4 Bab 3 problem 8, hlm. 50 (persamaan dua penerapan pada masukan yang sah; OCR simbol penyebut tidak sempurna tetapi struktur soal jelas); R1 §14.2 hlm. 353–359, iterasi dan invers. Klasifikasi matriks serta analisis kebenaran kosong merupakan pembuktian tambahan.
+
+#### 6. Titik tetap dan perbedaan dengan involusi
+
+Sebuah titik tetap (*fixed point*) adalah masukan $x$ yang berada di domain dan memenuhi $f(x)=x$. Tidak sama dengan involusi: involusi mensyaratkan dua penerapan memulihkan masukan, sedangkan titik tetap hanya membutuhkan satu penerapan untuk titik tertentu.
+
+Untuk fungsi fraksional-linear nondegenerat, persamaan titik tetap adalah
+
+```math
+\frac{ax+b}{cx+d}=x,\qquad cx+d\ne0.
+```
+
+Setelah dikalikan dengan penyebut sah, diperoleh
+
+```math
+cx^2+(d-a)x-b=0.
+```
+
+Jika $c\ne0$, titik terlarang $-d/c$ tidak dapat menjadi solusi persamaan ini: substitusinya menghasilkan $\Delta/c\ne0$. Jadi semua akar real persamaan kuadrat tersebut sah.
+
+Diskriminan persamaan titik tetap ialah
+
+```math
+(d-a)^2+4bc=\tau^2-4\Delta.
+```
+
+Jika $c\ne0$, tanda diskriminan menunjukkan dua, satu, atau nol titik tetap real. Untuk involusi nonafin $\tau=0$, diskriminan menjadi $-4\Delta$. Karena $\Delta\ne0$, ada dua titik tetap real jika $\Delta<0$, atau tidak ada jika $\Delta>0$.
+
+Contoh $f(x)=(2x+5)/(x-2)$: selesaikan $x^2-4x-5=0$. Akar -1 dan 5, keduanya sah. Contoh $f(x)=-1/x$: matriksnya berjejak nol dan determinan 1, namun titik tetap real memerlukan $x^2=-1$, yang tidak memiliki solusi. Keduanya tetap involusi.
+
+Jika $c=0$ dan $d\ne0$, persamaan titik tetap menjadi $(d-a)x=b$.
+
+- Jika $d-a\ne0$, ada satu titik tetap $x=b/(d-a)$.
+- Jika $d=a$ dan $b=0$, semua titik tetap: fungsi identitas.
+- Jika $d=a$ dan $b\ne0$, tidak ada titik tetap.
+
+Contoh $f(x)=4-x$ memiliki satu titik tetap 2; contoh $f(x)=x+1$ tidak memiliki titik tetap. Titik-titik lain pada involusi nonidentitas berpasangan: jika $f(x)=y\ne x$, maka $f(y)=x$.
+
+#### 7. Garis proyektif: menambahkan titik tak hingga sebagai objek baru
+
+Kita melihat bahwa komposisi rumus dapat mengisi kembali titik yang sebelumnya hilang. Cara yang lebih sistematis untuk menyusun pemetaan fraksional-linear ialah memperluas ruang masukan.
+
+Namun kita harus jujur: simbol $\infty$ dalam konstruksi ini **bukan bilangan real**. Kita tidak membaginya, menjumlahkannya, atau menggunakannya sebagai nilai real biasa.
+
+Garis proyektif real diperoleh dari pasangan $(u,v)\ne(0,0)$ dengan aturan kesetaraan
+
+```math
+(u,v)\sim(ku,kv),\qquad k\in\mathbb R\setminus\{0\}.
+```
+
+Kelasnya ditulis $[u:v]$. Notasi ini merupakan koordinat homogen: *homogeneous* mengacu pada keseragaman penskalaan. Semua pasangan sebanding taknol menyatakan satu titik.
+
+Jika $v\ne0$, kita dapat membagi kedua komponen dengan $v$ dan menulis titik sebagai $[u/v:1]$. Kita identifikasi titik ini dengan bilangan real $u/v$.
+
+Jika $v=0$, karena $u\ne0$, kelas tersebut dapat ditulis $[1:0]$. Kita beri nama satu titik tambahan $\infty$. Jadi garis ini terdiri dari $\mathbb R$ ditambah satu titik. Ia tidak memberi dua titik terpisah untuk arah positif dan negatif.
+
+##### Matriks bertindak pada pasangan
+
+Matriks nondegenerat $M$ mendefinisikan transformasi
+
+```math
+[u:v]\ \longmapsto\ [au+bv:cu+dv].
+```
+
+Aturan ini sah karena matriks invertibel tidak membawa pasangan nonnol menjadi pasangan nol. Bila wakil $(u,v)$ dikalikan dengan skalar, keluaran pun dikalikan skalar yang sama, sehingga kelas keluaran tidak berubah.
+
+Untuk $x=[x:1]$ dengan $cx+d\ne0$, aturan memberi $[(ax+b)/(cx+d):1]$. Jadi ia berimpit dengan fungsi real biasa pada domain realnya.
+
+Jika $c\ne0$, titik real $-d/c$ dikirim ke $\infty$ karena komponen kedua nol dan komponen pertama taknol. Titik $\infty=[1:0]$ dikirim ke $[a:c]$, yaitu bilangan real $a/c$.
+
+Jika $c=0$, titik tambahan $\infty$ dikirim ke dirinya sendiri; semua titik real tetap masuk garis real. Ini tepat kasus afin.
+
+Dengan perluasan ini, semua matriks nondegenerat menentukan bijeksi dari garis proyektif ke dirinya sendiri. Komposisi selalu sah, dan hasil kali matriks mewakilinya tanpa pengecualian perantara.
+
+Ulangi contoh $f(x)=1/(x-3)$ dan $g(y)=1/y$ pada garis proyektif. Titik $x=3$ dipetakan oleh $f$ menjadi $\infty$, lalu oleh $g$ menjadi 0. Ini sesuai dengan rumus $x-3$. Pada fungsi real biasa, urutan itu tidak sah. Dua ruang berbeda menghasilkan tipe pemetaan yang berbeda.
+
+Istilah *proyektif* berkaitan dengan proyeksi, yaitu pemindahan menurut suatu arah. Konstruksi di atas memberikan model aljabar yang tepat. Hubungan garis pandang, pertemuan garis, dan kurva konik akan dibahas lebih lanjut pada PC09; bab ini tidak membuktikan seluruh geometri proyektif bidang.
+
+**Kredit:** R7 VI §1 hlm. 273–289, gagasan proyeksi dan transformasi fraksional-linear. Deskripsi koordinat homogen satu dimensi dan pemeriksaan domain diperluas secara orisinal dari gagasan tersebut.
+
+#### 8. Rasio silang: besaran yang bertahan selama transformasi
+
+Ambil empat titik real berbeda $p,q,r,s$. Kita definisikan rasio silang (*cross-ratio*) dengan urutan berikut:
+
+```math
+[p,q;r,s]=\frac{(p-r)(q-s)}{(p-s)(q-r)}.
+```
+
+Istilah rasio berarti perbandingan. Kata silang merujuk pada pasangan selisih yang dipertukarkan pada pembilang dan penyebut.
+
+Empat titik berbeda memastikan semua selisih dalam formula taknol. Rasio silang bergantung pada urutan; menukar titik dapat mengubah nilainya. Beberapa sumber memilih urutan atau kebalikan dari konvensi ini. Dalam bab ini, formula di atas adalah aturan yang tetap.
+
+Contoh $p=0,q=2,r=3,s=6$:
+
+```math
+[0,2;3,6]=
+\frac{(-3)(-4)}{(-6)(-1)}=2.
+```
+
+Menukar $r$ dan $s$ memberikan kebalikannya, $1/2$.
+
+##### Bukti invariansi pada domain real
+
+Misalkan $f(x)=(ax+b)/(cx+d)$ nondegenerat, dan empat titik $p,q,r,s$ berada dalam domain real. Karena $f$ injektif, empat keluaran juga berbeda.
+
+Kita telah membuktikan rumus selisih
+
+```math
+f(u)-f(v)=\frac{\Delta(u-v)}{(cu+d)(cv+d)}.
+```
+
+Masukkan rumus itu ke pembilang rasio silang keluaran:
+
+```math
+(f(p)-f(r))(f(q)-f(s))
+=\frac{\Delta^2(p-r)(q-s)}
+{(cp+d)(cr+d)(cq+d)(cs+d)}.
+```
+
+Penyebut rasio silang memiliki bentuk analog:
+
+```math
+(f(p)-f(s))(f(q)-f(r))
+=\frac{\Delta^2(p-s)(q-r)}
+{(cp+d)(cs+d)(cq+d)(cr+d)}.
+```
+
+Seluruh faktor koefisien dan penyebut pada dua hasil kali sama, tidak nol, dan dapat dicoret. Maka
+
+```math
+[f(p),f(q);f(r),f(s)]=[p,q;r,s].
+```
+
+Ini invariansi: suatu besaran tetap sama meskipun posisi titik-titik bisa berubah. Istilah invarian memuat gagasan tidak berubah.
+
+Contoh: pakai fungsi $f(x)=1/(x+1)$ pada titik $0,2,3,6$. Keluaran masing-masing $1,1/3,1/4,1/7$. Menghitung rasio silang keluaran menghasilkan
+
+```math
+\frac{(3/4)(4/21)}{(6/7)(1/12)}=2.
+```
+
+Jarak antartitik berubah, tetapi rasio silang tidak berubah. Jika fungsi diganti dengan $h(x)=x^2$ pada titik yang sama, keluarannya $0,4,9,36$ dan rasio silang menjadi $(9\cdot32)/(36\cdot5)=8/5$, berbeda dari 2. Jadi tidak semua fungsi injektif pada empat titik menjaga rasio silang.
+
+##### Perluasan rasio silang ke titik tambahan
+
+Pada garis proyektif, wakil titik $P=[u:v]$ dan $Q=[w:z]$ mempunyai determinan pasangan
+
+```math
+\delta(P,Q)=uz-vw.
+```
+
+Secara teknis, nilai ini bergantung pada pilihan wakil, sehingga bukan bilangan yang ditentukan hanya oleh kelas. Tetapi kita dapat membuat rasio yang tidak berubah jika wakil diubah.
+
+Empat titik proyektif berbeda $P,Q,R,S$ memiliki rasio silang
+
+```math
+[P,Q;R,S]=
+\frac{\delta(P,R)\delta(Q,S)}
+{\delta(P,S)\delta(Q,R)}.
+```
+
+Bila setiap wakil dikalikan dengan skalar nonnolnya sendiri, setiap faktor skalar muncul sekali di pembilang dan sekali di penyebut. Jadi hasil bagi tidak bergantung pada wakil. Determinan dua wakil tidak nol jika titiknya berbeda, sehingga penyebut sah.
+
+Untuk titik real, pilih wakil $[p:1]$ dan seterusnya. Determinan $\delta([p:1],[r:1])=p-r$. Formula proyektif dengan demikian sama dengan formula real sebelumnya.
+
+Untuk $S=\infty=[1:0]$ dan tiga titik real berbeda, determinan $\delta([q:1],S)=-1$ serta $\delta([p:1],S)=-1$. Hasilnya
+
+```math
+[p,q;r,\infty]=\frac{p-r}{q-r}.
+```
+
+Kita tidak melakukan pengurangan dengan bilangan tak hingga. Formula diperoleh dari determinan pasangan real.
+
+Karena $\delta(MP,MQ)=\det M\,\delta(P,Q)$, setiap determinan pasangan di bawah transformasi dikalikan dengan $\Delta$. Dalam rasio silang, faktor $\Delta^2$ di pembilang dan penyebut saling menghapus. Ini membuktikan invariansi juga ketika salah satu titik merupakan $\infty$.
+
+#### 9. Tiga titik, satu koordinat baru, dan hubungan dengan proyeksi
+
+Salah satu manfaat rasio silang adalah kita dapat memilih tiga titik berbeda sebagai acuan koordinat. Misalkan $p,q,r$ real dan berbeda. Definisikan transformasi
+
+```math
+L(x)=\frac{(x-p)(q-r)}{(x-r)(q-p)}.
+```
+
+Koefisien pembilang dan penyebut memberi determinan nonnol: faktor skalar $\frac{q-r}{q-p}$ nonnol, dan determinan bentuk $(x-p)/(x-r)$ adalah $p-r$ yang juga nonnol.
+
+Dari substitusi, $L(p)=0$ dan $L(q)=1$. Pada garis proyektif, $L(r)=\infty$.
+
+Mengapa pemetaan ini unik sampai penskalaan matriks? Jika ada pemetaan lain $G$ yang membawa $p,q,r$ ke $0,1,\infty$, komposisi $G\circ L^{-1}$ menetapkan tiga titik tersebut. Transformasi proyektif yang menetapkan $\infty$ memiliki $c=0$; jika juga menetapkan 0, $b=0$; dan jika menetapkan 1, $a=d$. Jadi ia identitas. Maka $G=L$.
+
+Untuk titik keempat $s$, koordinat barunya $L(s)$ dapat dihitung dari perbedaan jarak bertanda pada garis. Dengan konvensi kita, $L(s)=[s,q;p,r]$. Ini menghubungkan rasio silang dan pilihan tiga titik acuan.
+
+##### Contoh proyeksi pusat yang benar-benar menghasilkan pecahan linear
+
+Ambil garis sumber $y=2x+1$, garis tujuan $y=1$, dan pusat proyeksi $(0,0)$. Pusat ini tidak berada pada kedua garis. Titik sumber $(x,2x+1)$ menentukan garis yang melalui pusat, dengan pasangan koordinat berbentuk $(tx,t(2x+1))$.
+
+Untuk mencari pertemuan dengan garis tujuan, kita memerlukan $t(2x+1)=1$. Jika $2x+1\ne0$, maka $t=1/(2x+1)$. Koordinat mendatar titik tujuan ialah
+
+```math
+X=\frac{x}{2x+1}.
+```
+
+Pemetaan ini nondegenerat karena determinan koefisiennya $1\cdot1-0\cdot2=1$. Untuk $x=-1/2$, titik sumber berada pada $y=0$; garis dari pusat ke titik itu paralel dengan garis tujuan. Tidak ada pertemuan real biasa. Dalam model proyektif, koordinat tujuan pada kasus tersebut adalah titik tambahan.
+
+Titik-titik lain pada garis tujuan mengikuti aturan fraksional-linear, sehingga rasio silang mereka sama dengan rasio silang koordinat mendatar titik sumber. Ini contoh konkret bagaimana perubahan koordinat melalui proyeksi mempertahankan rasio silang tanpa harus mempertahankan jarak.
+
+Dalam geometri bidang, perubahan dari suatu garis gambar ke garis lain melalui pusat proyeksi sering tidak mempertahankan panjang. Namun koordinat proyektif satu dimensi menyimpan rasio silang. Hubungan ini memotivasi pembahasan konik dan proyeksi di PC09; bukan berarti semua pemetaan nonlinear bidang mempertahankan besaran ini.
+
+**Kredit:** R7 VI §1 hlm. 273–289, rasio silang dan transformasi proyektif. Definisi determinan homogen, bukti invariansi, dan pemetaan tiga acuan dipaparkan sebagai perluasan aljabar; contoh asli dibuat untuk latihan bertahap.
+
+#### 10. Catatan istilah dan cara mengetahui hasil
+
+- **Fraksional** berkaitan dengan *fraction*, pecahan atau sesuatu yang dipecah; linear merujuk pada ekspresi derajat satu di sini.
+- **Afin** berasal dari akar *affinis*, berhubungan atau berbatasan. Fungsi afin memiliki bentuk $mx+b$.
+- **Möbius** adalah eponim matematis. Nama orang tidak merupakan pembuktian sifat transformasi.
+- **Determinan** berkaitan dengan *determine*, menetapkan. Sifat nonnolnya menjamin invers matriks dalam konteks ini.
+- **Jejak** (*trace*) berarti bekas atau jejak; definisinya di matriks persegi ialah jumlah diagonal utama.
+- **Involusi** berasal dari akar Latin yang berarti menggulung atau membalik; definisinya adalah dua penerapan menghasilkan identitas pada tipe pemetaan yang tepat.
+- **Homogen** berkaitan dengan asal Yunani untuk jenis yang sama. Penskalaan seragam pada pasangan koordinat tidak mengubah titik proyektif.
+- **Proyeksi** berkaitan dengan makna melempar atau mengarahkan ke depan. Kita memberikan definisi aljabar untuk garis proyektif pada bagian 7.
+- **Invarian** mengandung makna tidak berubah. Besaran rasio silang terbukti tetap melalui identitas selisih.
+
+Rujukan leksikal dan sejarah: [fraction](https://www.merriam-webster.com/dictionary/fraction), [affine](https://www.merriam-webster.com/dictionary/affine), [determinant](https://www.merriam-webster.com/dictionary/determinant), [trace](https://www.merriam-webster.com/dictionary/trace), [involution](https://www.merriam-webster.com/dictionary/involution), [homogeneous](https://www.merriam-webster.com/dictionary/homogeneous), [projection](https://www.merriam-webster.com/dictionary/projection), [invariant](https://www.merriam-webster.com/dictionary/invariant), [MacTutor, Möbius](https://mathshistory.st-andrews.ac.uk/Biographies/Mobius/).
+
+Perbedaan epistemologis:
+
+- Domain ditetapkan oleh ketentuan definisi; penyederhanaan tidak menghapus larangan operasi pada langkah asli.
+- Bijektivitas dibuktikan dengan keberadaan dan keunikan prapeta; invers diverifikasi pada tipe yang sesuai.
+- Karakterisasi involusi diturunkan dari identitas matriks, bukan dari beberapa contoh penghitungan.
+- Titik $\infty$ adalah objek baru dalam ruang proyektif, bukan real yang sangat besar.
+- Invariansi rasio silang merupakan teorema aljabar dengan syarat titik berbeda dan transformasi nondegenerat. Jika syarat gagal, hasil bagi dan klaim invarian mungkin tidak sah.
+
+#### 11. Latihan bertingkat
+
+**Tingkat A — determinan, domain, dan invers.**
+
+1. Tentukan determinan, domain, dan citra $f(x)=(2x-5)/(3x+1)$.
+
+2. Lakukan hal sama untuk $f(x)=(-4x+7)/2$.
+
+3. Tentukan domain dan citra $(3x+6)/(x+2)$; jelaskan hasil determinannya.
+
+4. Jika semua koefisien $f$ dikalikan -3, apakah domain atau nilainya berubah?
+
+5. Tentukan nilai $k$ yang membuat $f(x)=(kx+2)/(3x-1)$ nondegenerat.
+
+6. Tuliskan $f(x)=(5x+1)/(2x-3)$ sebagai konstanta ditambah pecahan dengan pembilang konstan.
+
+7. Cari invers bertipe benar untuk $f$ latihan 6.
+
+8. Dengan fungsi latihan 6, cari prapeta $y=1$, lalu verifikasi.
+
+9. Apakah fungsi latihan 6 mempunyai prapeta dari $5/2$?
+
+10. Temukan invers $f(x)=3x-8$ dan tentukan tipe kedua pemetaan.
+
+11. Untuk $f(x)=(x-4)/(2x+1)$, hitung $f(0)-f(1)$ melalui identitas selisih.
+
+12. Jelaskan mengapa $f(x)=(2x+3)/(x-1)$ bukan surjeksi ke seluruh real, walaupun injektif.
+
+**Tingkat B — komposisi dan pengecualian domain.**
+
+13. Untuk $f(x)=1/(x+2)$ dan $g(y)=y+4$, cari rumus dan domain $g\circ f$.
+
+14. Untuk $f(x)=1/(x+2)$ dan $g(y)=1/y$, cari rumus dan domain komposisi.
+
+15. Untuk $f(x)=1/(x+2)$, $g(y)=1/(y-3)$, cari rumus dan domain komposisi.
+
+16. Tentukan citra komposisi latihan 15.
+
+17. Jika $f(x)=(2x+1)/(x+3)$ dan $g(y)=(y-1)/(2y+5)$, hitung matriks $NM$ dan kedua determinannya.
+
+18. Cari domain nyata $g\circ f$ pada latihan 17 dan rumus akhirnya.
+
+19. Ambil $f(x)=x+1$ dan $g(x)=2x$. Tunjukkan komposisi tidak komutatif.
+
+**Tingkat C — degenerasi, involusi, dan titik tetap.**
+
+20. Apa yang terjadi pada $(4x-8)/(2x-4)$ saat $x=2$?
+
+21. Periksa apakah fungsi latihan 20 memenuhi persamaan dua penerapan pada domain tak kosong.
+
+22. Periksa $f(x)=(4x-8)/(2x-6)$: degenerat atau tidak, dan apakah involusi?
+
+23. Periksa $f(x)=(3x+7)/(x-3)$: involusi atau tidak?
+
+24. Hitung $f(f(0))$ untuk fungsi latihan 23. Periksa langkah perantara.
+
+25. Klasifikasikan $f(x)=kx+5$ sebagai involusi real untuk $k\ne0$.
+
+26. Tentukan $b$ dan $c$ pada $f(x)=(4x+b)/(cx+4)$ agar identitas pada domain real maksimal.
+
+27. Sebuah matriks nondegenerat memiliki jejak nol dan determinan -5. Berapa $M^2$?
+
+28. Tentukan titik tetap $f(x)=(3x+7)/(x-3)$.
+
+29. Tentukan titik tetap $f(x)=-2/x$ pada garis real.
+
+30. Tentukan titik tetap $f(x)=5-2x$.
+
+**Tingkat D — garis proyektif dan rasio silang.**
+
+31. Untuk $f(x)=(4x-1)/(2x+3)$, temukan citra proyektif titik $-3/2$ dan $\infty$.
+
+32. Ubah $[12:-8]$ menjadi bentuk dengan komponen kedua 1. Apakah $[0:0]$ titik sah?
+
+33. Untuk $f(x)=7x+2$, tentukan citra $\infty$ pada garis proyektif.
+
+34. Hitung rasio silang $[-2,1;3,7]$ dengan konvensi bab.
+
+35. Hitung rasio silang latihan 34 jika $r$ dan $s$ ditukar.
+
+36. Apakah rasio silang pada $[1,2;1,4]$ termasuk keluarga empat titik berbeda yang kita bahas?
+
+37. Untuk $f(x)=1/(x+4)$, verifikasi invariansi rasio silang pada titik -2,1,3,7.
+
+38. Hitung $[2,5;8,\infty]$ melalui determinan homogen.
+
+39. Buat transformasi proyektif yang membawa $p=1,q=4,r=-2$ ke $0,1,\infty$.
+
+40. Pada latihan 39, tentukan koordinat baru titik $s=7$ dan rasio silang $[s,q;p,r]$.
+
+41. Berikan satu pemetaan nondegenerat yang mempertahankan tiga titik proyektif $0,1,\infty$ dan buktikan tidak ada selain identitas.
+
+42. Tunjukkan fungsi $h(x)=x^2$ tidak menjaga rasio silang empat titik $1,2,3,4$ meskipun keempat nilai berbeda.
+
+#### 12. Pembahasan latihan
+
+1. $\Delta=2+15=17$. Domain $x\ne-1/3$, citra $y\ne2/3$. Kedua himpunan berbeda.
+
+2. $\Delta=(-4)(2)=-8$, $c=0$. Fungsi afin dengan kemiringan -2, domain dan citra seluruh real.
+
+3. $\Delta=6-6=0$. Pada $x\ne-2$ hasil selalu 3. Domain $\mathbb R\setminus\{-2\}$, citra $\{3\}$; tidak bijektif.
+
+4. Tidak. Kedua penyebut nol di titik yang sama; faktor -3 dapat dicoret ketika penyebut nonnol. Determinan dikalikan 9, jadi status taknolnya tetap.
+
+5. $\Delta=-k-6$. Syarat $k\ne-6$.
+
+6. Bagi suku utama: $5/2$. Selisih pembilang $5x+1-(5/2)(2x-3)=17/2$. Jadi $f=5/2+17/[2(2x-3)]$.
+
+7. $f^{-1}(y)=(-3y-1)/(5-2y)$, domain $y\ne5/2$ dan citra $x\ne3/2$.
+
+8. $x=(-3-1)/(5-2)=-4/3$. Substitusi memberi pembilang $-17/3$, penyebut $-17/3$, sehingga keluaran 1.
+
+9. Tidak. Nilai $5/2$ tidak termasuk citra; bentuk konstanta ditambah pecahan nonnol membuktikannya.
+
+10. $f^{-1}(y)=(y+8)/3$. Domain dan citra keduanya seluruh real.
+
+11. $\Delta=1+8=9$. Selisih $9(0-1)/[(1)(3)]=-3$. Secara langsung nilai -4 dan -1 juga memberi -3.
+
+12. Determinan -5 nonnol, tetapi keluaran 2 tidak pernah tercapai. Jika kodomain dipilih $\mathbb R\setminus\{2\}$, pemetaan menjadi bijektif.
+
+13. $g(f(x))=4+1/(x+2)=(4x+9)/(x+2)$, domain $x\ne-2$. Fungsi afin kedua tidak menambah larangan.
+
+14. $g(f(x))=x+2$ untuk $x\ne-2$. Langkah pertama gagal pada -2; bentuk akhir tidak menghapusnya.
+
+15. Larangan pertama $x=-2$. Larangan kedua $1/(x+2)=3$, sehingga $x=-5/3$. Rumus $(x+2)/(-3x-5)$ pada domain selain dua titik itu.
+
+16. Rumus maksimal memiliki keluaran terlarang $-1/3$. Masukan -2 yang ikut hilang seharusnya memberi keluaran 0 jika rumus maksimal digunakan. Karena injektif, citra komposisi $\mathbb R\setminus\{-1/3,0\}$.
+
+17. $M=\begin{pmatrix}2&1\\ 1&3\end{pmatrix}$, $N=\begin{pmatrix}1&-1\\ 2&5\end{pmatrix}$. Hasil $NM=\begin{pmatrix}1&-2\\ 9&17\end{pmatrix}$. Determinan 5,7,35 sesuai hasil kali.
+
+18. Keluarkan $x=-3$ dan prapeta $y=-5/2$. Persamaan $2(2x+1)=-5(x+3)$ memberi $x=-17/9$. Rumus $(x-2)/(9x+17)$ pada domain selain dua titik.
+
+19. $g(f(x))=2x+2$, tetapi $f(g(x))=2x+1$. Keduanya berbeda di seluruh real.
+
+20. Penyebut nol sehingga tidak ada nilai. Untuk $x\ne2$ fungsi bernilai 2. Penambahan nilai 2 pada titik terlarang adalah fungsi baru.
+
+21. Tidak ada masukan sah untuk dua penerapan karena keluaran selalu 2 dan 2 bukan domain. Persamaan universal pada domain kosong benar secara kosong; bukan involusi.
+
+22. $\Delta=-24+16=-8$, jejak $4-6=-2$. Nonnol tetapi bukan skalar, sehingga bukan involusi.
+
+23. $\Delta=-9-7=-16$ dan jejak 0. Ya. Domain/citra sama-sama mengecualikan 3.
+
+24. $f(0)=-7/3$ yang tidak sama dengan 3. $f(-7/3)=0/(-16/3)=0$. Ini satu contoh yang sesuai teorema.
+
+25. Dua penerapan memberi $k^2x+5(k+1)$. Agar identitas, $k^2=1$ dan $5(k+1)=0$; hanya $k=-1$.
+
+26. Matriks harus skalar: $b=c=0$. Determinan 16 nonnol.
+
+27. Identitas matriks $M^2-\tau M+\Delta I=0$ memberi $M^2=5I$. Pemetaan yang diwakilinya involutif.
+
+28. Persamaan $x^2-6x-7=0$ menjadi $(x-7)(x+1)=0$. Titik tetap 7 dan -1, keduanya bukan 3.
+
+29. Persamaan $x^2=-2$ tidak mempunyai akar real. Fungsi tetap merupakan involusi karena jejak nol dan determinan 2.
+
+30. $x=5-2x$ memberi $3x=5$, jadi $x=5/3$. Satu titik tetap tidak menjadikannya involusi.
+
+31. Titik $-3/2$ membuat komponen penyebut nol dan pembilang -7 taknol, sehingga menuju $\infty$. Titik $\infty=[1:0]$ menuju $[4:2]=[2:1]=2$.
+
+32. Bagi oleh -8: $[-3/2:1]$. Pasangan nol dikecualikan, sehingga bukan titik proyektif.
+
+33. Matriks $\begin{pmatrix}7&2\\ 0&1\end{pmatrix}$ mengirim $[1:0]$ ke $[7:0]=[1:0]$, yakni $\infty$.
+
+34. Pembilang $(-5)(-6)=30$. Penyebut $(-9)(-2)=18$. Hasil $5/3$.
+
+35. Pembilang dan penyebut saling bertukar, sehingga hasil $3/5$.
+
+36. Tidak, karena titik 1 berulang. Walaupun rumus ini kebetulan bernilai nol dengan penyebut nonnol, asumsi empat titik berbeda tidak terpenuhi, sehingga klasifikasi tersebut tidak langsung berlaku.
+
+37. Keluaran $1/2,1/5,1/7,1/11$. Pembilang $(5/14)(6/55)$; penyebut $(9/22)(2/35)$. Hasil $5/3$, sama dengan latihan 34.
+
+38. Faktor yang melibatkan $\infty$ saling menghapus. Hasil $(2-8)/(5-8)=2$.
+
+39. $L(x)=(x-1)(4+2)/[(x+2)(4-1)]=2(x-1)/(x+2)$. Substitusi 1 memberi 0; 4 memberi 1; -2 menuju titik tambahan.
+
+40. $L(7)=12/9=4/3$. Rasio $(7-1)(4+2)/[(7+2)(4-1)]=4/3$.
+
+41. Identitas memenuhi semuanya. Menetapkan $\infty$ mengharuskan $c=0$, menetapkan 0 mengharuskan $b=0$, menetapkan 1 mengharuskan $a=d$. Maka transformasi identitas.
+
+42. Awal: $((-2)(-2))/((-3)(-1))=4/3$. Keluaran $1,4,9,16$: $( (-8)(-12))/((-15)(-5))=32/25$. Hasil berbeda.
+
+#### 13. Evaluasi mandiri
+
+Kerjakan secara tertulis, khususnya syarat domain, tipe invers, pembuktian involusi, dan konvensi rasio silang. Jangan menganggap penyederhanaan rumus memperluas pemetaan semula.
+
+1. Tentukan determinan, domain, citra, dan invers dari $f(x)=(5x-7)/(2x+3)$.
+
+2. Untuk fungsi latihan evaluasi 1, tentukan prapeta 4 dan verifikasi.
+
+3. Jika $f(x)=(2x+1)/(x-4)$ dan $g(y)=1/(y-2)$, hitung $g\circ f$ serta domainnya.
+
+4. Tentukan citra komposisi evaluasi 3, dan jelaskan mengapa bukan seluruh real.
+
+5. Tentukan $d$ agar fungsi $f(x)=(3x-2)/(x+d)$ menjadi involusi nondegenerat. Periksa determinan, domain dan citra.
+
+6. Klasifikasikan fungsi $(3x-9)/(x-3)$ terhadap persamaan $f(f(x))=x$ dan konsep involusi.
+
+7. Tentukan titik tetap real fungsi yang diperoleh pada evaluasi 5, dan jelaskan apakah keduanya berada pada domain.
+
+8. Pada garis proyektif, hitung citra berturut-turut $x=2$ melalui $f(x)=1/(x-2)$ dan $g(y)=2/y$. Bandingkan dengan komposisi real biasa.
+
+9. Hitung rasio silang $[0,1;2,5]$. Tunjukkan dengan hitungan bahwa $f(x)=1/(x+2)$ mempertahankannya.
+
+10. Tentukan transformasi proyektif yang membawa $p=-1,q=2,r=5$ ke $0,1,\infty$. Cari koordinat baru $s=8$, lalu jelaskan mengapa pemetaan tersebut unik.
+
+#### 14. Pembahasan evaluasi dan audit sumber
+
+1. $\Delta=15+14=29$. Domain $x\ne-3/2$, citra $y\ne5/2$. Invers $f^{-1}(y)=(3y+7)/(5-2y)$ memiliki domain citra sebelumnya dan citra domain sebelumnya.
+
+2. $x=(12+7)/(5-8)=-19/3$. Pembilang $-95/3-7=-116/3$, penyebut $-38/3+3=-29/3$; hasil 4.
+
+3. $f$ mengecualikan 4 sekaligus tidak pernah bernilai 2. Tidak ada larangan tambahan dari $g$. Rumus $g(f(x))=(x-4)/9$ dengan $x\ne4$.
+
+4. Rumus afin maksimal mempunyai citra seluruh real, tetapi masukan 4 dikeluarkan. Masukan itu satu-satunya yang akan menghasilkan 0, sehingga citra $\mathbb R\setminus\{0\}$.
+
+5. Karena $c=1\ne0$, matriks bukan skalar, sehingga jejak $3+d=0$, yaitu $d=-3$. Determinan $-9+2=-7\ne0$. Domain dan citra sama-sama mengecualikan 3.
+
+6. Fungsi degenerat, bernilai 3 ketika $x\ne3$. Karena 3 tidak termasuk domain, tidak ada masukan komposisi sah. Persamaan universal atas domain kosong benar secara kosong, tetapi fungsi itu bukan involusi.
+
+7. Persamaan $x^2-6x+2=0$ memberi $x=3\pm\sqrt7$. Keduanya bukan 3, jadi sah. Jejak nol dan determinan negatif memberi dua titik tetap.
+
+8. $f(2)=\infty$ secara proyektif; $g(\infty)=0$ secara proyektif. Rumus gabungan $2(x-2)$ bernilai 0 pada 2 jika diperluas. Komposisi real asli tidak terdefinisi di 2.
+
+9. Rasio awal $(-2)(-4)/[(-5)(-1)]=8/5$. Keluaran $1/2,1/3,1/4,1/7$. Rasio baru $(1/4)(4/21)/[(5/14)(1/12)]=8/5$.
+
+10. $L(x)=(x+1)(2-5)/[(x-5)(2+1)]=-(x+1)/(x-5)$. Jadi $L(8)=-3$. Pemetaan lain dengan tiga citra yang sama, setelah dikomposisi dengan invers $L$, harus menetapkan $0,1,\infty$. Matriksnya skalar sehingga identitas. Maka pemetaan unik, meskipun wakil matriks dapat diskalakan.
+
+##### Audit cakupan dan sumber
+
+- **PC05.06:** Bagian 1–3 mengembangkan determinan tak nol, kasus afin, tipe domain/citra yang sebenarnya, invers dan bukti injektivitas, matriks komposisi dan pengecualian masukan maupun keluaran yang hilang.
+- **PC05.07:** Bagian 4–6 memisahkan degenerasi, fungsi konstan dan domain kosong; membuktikan karakterisasi lengkap involusi real dengan matriks skalar atau jejak nol, termasuk kebenaran kosong, dan membahas titik tetap dengan diskriminan.
+- **PC05.08:** Bagian 7–9 memperluas ke garis proyektif real, titik tambahan bukan bilangan real, koordinat homogen, rasio silang real dan homogen beserta dua bukti invariansi, contoh kegagalan fungsi nonlinear umum, dan penetapan tiga titik acuan. Hubungan ke proyeksi dan konik pada PC09 tetap menjadi materi lanjutan.
+- **Bukti sumber:** R4, Ch3 problem 8 hlm. 50 (PDF Library 69), dibaca ulang. Hasil OCR penyebut sedikit ambigu, tetapi soal berbentuk fungsi fraksional-linear dan persamaan dua penerapan; naskah menggunakan variabel dan contoh tersendiri. R1 §14.2 hlm. 351–359 (PDF 367–375), dibaca ulang untuk formalitas pemetaan. R7 VI §1 hlm. 273–289 telah dibaca melalui OCR lengkap oleh tim pada audit pemetaan sebelumnya; pembacaan lokal ini memakai audit tersebut sebagai rujukan. Pembuktian klasifikasi matriks, koordinat homogen, pengecualian domain, serta contoh baru adalah pengembangan orisinal, bukan reproduksi teks sumber.
+- Bab ini mempunyai 42 latihan dan 10 evaluasi dengan pembahasan terpisah. Tidak diklaim telah membahas seluruh geometri proyektif bidang atau konik.
+
+### Bab PC 5.1 D — Evaluasi penguasaan fungsi rasional dan pemetaan
+
+Evaluasi ini menyatukan keterampilan dari PC 5.1 A–C. Tujuannya bukan menghafal bentuk satu grafik, melainkan menentukan domain dengan teliti, menyusun argumen aljabar, menganalisis perilaku sebuah fungsi, dan mengenali kapan pembagian atau transformasi berlaku.
+
+Tulis penalaran sebelum melihat kunci. Jika suatu hasil diperoleh melalui pecahan yang disederhanakan, selalu simpan pembatasan domain dari bentuk awal.
+
+#### 1. Petunjuk dan standar pengerjaan
+
+Terdapat 24 soal utama, masing-masing bernilai empat poin. Total nilai utama 96. Empat soal tantangan di bagian berikutnya boleh dikerjakan setelah soal utama; nilainya tidak dimasukkan ke gerbang penguasaan.
+
+Gunakan konvensi berikut:
+
+- Domain adalah himpunan seluruh masukan real yang sah bagi rumus awal, kecuali diberikan pembatasan tambahan.
+- Titik lubang adalah titik yang tidak berada pada domain meskipun rumus yang disederhanakan dapat diperluas ke titik itu dengan nilai real tertentu.
+- Perilaku menuju tak hingga boleh dibuktikan dengan batas aljabar dan tanda. Evaluasi ini tidak mengharuskan definisi formal limit, turunan, atau integral.
+- Istilah asimtot polinomial mengacu pada polinomial yang selisihnya dari fungsi menuju nol di ujung yang dibahas. Untuk derajat satu, bentuk ini biasa disebut asimtot miring; untuk derajat nol, asimtot mendatar.
+- Untuk rasio silang, gunakan konvensi
+  $(a,b;c,d)=((a-c)(b-d))/((a-d)(b-c))$ selama semua faktor penyebut sah.
+
+Jangan menganggap grafik yang memiliki asimtot mendatar atau miring tidak boleh memotong asimtot itu. Jangan pula menempatkan lubang sebagai titik grafik yang sah.
+
+#### 2. Soal utama (24 soal)
+
+##### Bagian A — domain, faktor, tanda, dan citra
+
+**1. Domain setelah pembatalan faktor.**
+
+Diberikan:
+
+```math
+F(x)=\frac{(x+2)(x-5)}{(x+2)(x-1)}.
+```
+
+a. Tentukan domain rumus awal.  
+b. Sederhanakan rumus sambil mempertahankan domain.  
+c. Tentukan koordinat lubang.  
+d. Tentukan intersep sumbu mendatar dan vertikal.
+
+**2. Citra setelah pembatasan domain.**
+
+Untuk $G(x)=(x^2-9)/(x-3)$, tentukan domain, rumus sederhana, himpunan hasil, dan titik yang harus dikeluarkan dari grafik rumus sederhana.
+
+**3. Tabel tanda dari faktor berulang.**
+
+Analisis:
+
+```math
+H(x)=\frac{(x+3)^2(x-1)}{(x+1)(x-4)^2}.
+```
+
+Tentukan domain, akar dan multiplisitasnya, kutub dari penyebut, serta tanda pada setiap selang yang dipisahkan oleh titik-titik tersebut. Sebutkan di mana tanda berubah dan tidak berubah.
+
+**4. Persamaan dengan solusi terlarang.**
+
+Selesaikan persamaan real:
+
+```math
+\frac{x^2-4}{x-2}=4.
+```
+
+Gunakan domain rumus awal dan jelaskan mengapa satu hasil dari persamaan yang disederhanakan mungkin bukan solusi.
+
+##### Bagian B — asimtot dan perilaku ujung
+
+**5. Kutub genap dan batas besar nilai.**
+
+Untuk $F(x)=(2x+1)/(x-3)^2$, tentukan arah nilai di kedua sisi $x=3$. Buat ambang berbasis suatu $M>0$ yang menjamin $F(x)>M$ ketika $x$ cukup dekat ke tiga tetapi tidak sama dengan tiga.
+
+**6. Kutub ganjil.**
+
+Untuk $F(x)=(x+4)/(x+2)^3$, tentukan arah nilai di kiri dan di kanan $x=-2$. Berikan alasan bahwa besar nilai dapat melampaui setiap batas positif.
+
+**7. Asimtot mendatar dan perpotongan.**
+
+Untuk:
+
+```math
+F(x)=\frac{3x^2+4x-2}{x^2+1},
+```
+
+lakukan pembagian, buktikan asimtot mendatar dengan batas aljabar ketika $\lvert x\rvert\ge1$, kemudian temukan apakah grafik memotong asimtotnya.
+
+**8. Asimtot miring.**
+
+Untuk $F(x)=(2x^2+3x-4)/(x-2)$, tentukan hasil bagi dan sisa. Tuliskan asimtot miring, buktikan selisih dari garis mendekati nol pada kedua ujung, dan tentukan di sisi mana garis itu grafik berada.
+
+**9. Asimtot polinomial.**
+
+Untuk:
+
+```math
+F(x)=\frac{x^4+2x^3-x^2+5x+4}{x^2+1},
+```
+
+tentukan polinomial asimtotnya, sisa pembagian, dan berikan batas untuk membuktikan selisih mendekati nol.
+
+##### Bagian C — pecahan parsial
+
+Pada soal 10–16, selalu tulis rancangan pecahan parsial, tentukan koefisien, dan tunjukkan hasil penyatuan kembali ke pembilang asal. Nyatakan pembatasan real dari penyebut.
+
+**10. Dua faktor linear dengan koefisien berbeda.**
+
+```math
+\frac{-4x-9}{(2x+1)(x-3)}.
+```
+
+**11. Tiga faktor linear berbeda.**
+
+```math
+\frac{2x^2+11x-22}{(x-1)(x+2)(x-4)}.
+```
+
+**12. Faktor linear berulang.**
+
+```math
+\frac{5x^2-5x-3}{(x-1)^2(x+2)}.
+```
+
+**13. Faktor linear dan kuadrat tak tereduksi pada real.**
+
+```math
+\frac{5x^2-2x+8}{(x+1)(x^2+4)}.
+```
+
+**14. Dua faktor kuadrat tak tereduksi berbeda.**
+
+```math
+\frac{-x^3+4x^2+2x+7}{(x^2+1)(x^2+4)}.
+```
+
+**15. Faktor kuadrat tak tereduksi berulang.**
+
+```math
+\frac{x^3+2x^2+4x+1}{(x^2+1)^2}.
+```
+
+**16. Pecahan yang tidak proper.**
+
+Lakukan pembagian polinomial sebelum menguraikan bagian sisanya:
+
+```math
+\frac{x^3+2x^2+1}{x^2-1}.
+```
+
+##### Bagian D — pemetaan fraksional-linear dan involusi
+
+**17. Invers dan himpunan hasil.**
+
+Untuk:
+
+```math
+M(x)=\frac{3x+2}{2x-1},
+```
+
+tentukan determinan koefisien, domain, himpunan hasil, dan invers. Periksa invers dengan komposisi sambil menyebut domainnya.
+
+**18. Determinan nol dan domain yang tersisa.**
+
+Pertimbangkan $M(x)=(4x-2)/(2x-1)$. Hitung determinan, tentukan domain dan citra, dan jelaskan apakah pemetaan mempunyai invers satu-satu.
+
+**19. Involusi non-afin.**
+
+Pertimbangkan $M(x)=(2x+3)/(x-2)$. Tentukan determinan dan domain; tunjukkan bahwa pemetaan merupakan involusi dengan menghitung komposisinya pada setiap masukan yang sah. Jangan menganggap masukan yang dilarang dapat dipulihkan oleh komposisi.
+
+**20. Involusi afin dan identitas.**
+
+Misalkan $M(x)=ax+b$ dengan $a\ne0$. Klasifikasikan semua pasangan $a,b$ yang membuat $M(M(x))=x$ untuk setiap $x$ real. Bedakan kasus fungsi identitas dari kasus lainnya.
+
+##### Bagian E — rasio silang, titik hilang, dan grafik
+
+**21. Rasio silang numerik.**
+
+Untuk $a=0,b=1,c=2,d=4$ dan $M(x)=(x+1)/(x+2)$, hitung rasio silang empat titik sebelum dan sesudah pemetaan, dengan konvensi di bagian petunjuk.
+
+**22. Titik hilang dan representasi grafik.**
+
+Untuk $M(x)=(2x+1)/(x-3)$, tulis dalam bentuk konstanta ditambah pecahan dengan penyebut $x-3$. Tentukan domain, himpunan hasil, serta asimtot vertikal dan mendatar. Jelaskan makna masukan dan hasil yang hilang pada model real biasa.
+
+**23. Transformasi grafik dan pembatasan tambahan.**
+
+Ambil fungsi:
+
+```math
+F(x)=2-\frac3{x-4},\qquad x>4.
+```
+
+Deskripsikan grafiknya sebagai transformasi dari $1/x$, termasuk cabang yang dipertahankan. Tentukan domain, citra, arah perubahan di domain tersebut, serta invers dengan domain dan citra yang tepat.
+
+**24. Osilasi tanpa asimtot vertikal.**
+
+Untuk $F(x)=\sin(1/(x-2))$, tentukan domain dan batas hasil. Buat dua barisan masukan dari sisi kanan yang keduanya mendekati dua, tetapi menghasilkan masing-masing $1$ dan $-1$. Jelaskan mengapa ketakterdefinisian di dua tidak membuatnya menjadi asimtot vertikal.
+
+#### 3. Soal tantangan opsional
+
+**T1. Campuran faktor linear dan kuadrat berulang.**
+
+Uraikan:
+
+```math
+\frac{3x^4-x^3+9x^2-5x+1}{(x-2)(x^2+1)^2}.
+```
+
+Gunakan rancangan pembilang paling rendah yang sah untuk setiap faktor dan pangkatnya, dan periksa identitas akhirnya.
+
+**T2. Invariansi rasio silang secara umum.**
+
+Misalkan $M(x)=(ax+b)/(cx+d)$ dengan $\Delta=ad-bc\ne0$ dan $p,q,r,s$ empat titik real berbeda di domain. Buktikan rasio silang dipertahankan. Perhatikan syarat bahwa titik-titik tersebut memiliki hasil berhingga dan berbeda.
+
+**T3. Karakterisasi involusi melalui koefisien.**
+
+Untuk pemetaan fraksional-linear tak degenerat, buktikan bahwa involusi terjadi tepat ketika matriks koefisiennya merupakan kelipatan tidak nol matriks identitas, atau jejak $a+d=0$. Jelaskan kasus fungsi identitas dan alasan mengapa kasus determinan nol harus dianalisis terpisah.
+
+**T4. Grafik dapat memotong asimtot polinomial.**
+
+Buat fungsi rasional yang mempunyai asimtot polinomial $y=x^2-2$, memotongnya di $x=3$, tetapi tidak mempunyai asimtot vertikal pada real. Buktikan ketiga sifat tersebut dan jelaskan mengapa contoh ini bukan kontradiksi terhadap definisi asimtot.
+
+#### 4. Kunci Bagian A
+
+##### 1. Domain, lubang, dan intersep
+
+Penyebut awal nol ketika $x=-2$ atau $x=1$. Kedua nilai harus tetap dilarang:
+
+```math
+D=\mathbb R\setminus\{-2,1\}.
+```
+
+Pada domain itu saja, kita bisa membatalkan faktor $x+2$:
+
+```math
+F(x)=\frac{x-5}{x-1},\qquad x\ne-2,1.
+```
+
+Rumus sederhana dapat dihitung di $-2$, yaitu $(-2-5)/(-2-1)=7/3$. Jadi lubang berada di $(-2,7/3)$.
+
+Intersep mendatar terjadi ketika pembilang sederhana nol, yaitu $x=5$ yang sah. Intersep vertikal terjadi saat $x=0$, menghasilkan $5$. Intersepnya $(5,0)$ dan $(0,5)$.
+
+Titik $x=-2$ bukan akar walaupun pembilang awal nol di sana, karena pembilang dan penyebut sama-sama nol pada masukan yang dilarang.
+
+##### 2. Citra dan satu nilai yang hilang
+
+Domain adalah seluruh real kecuali tiga. Faktorkan pembilang:
+
+```math
+G(x)=\frac{(x-3)(x+3)}{x-3}=x+3,\qquad x\ne3.
+```
+
+Garis $y=x+3$ memakai seluruh real sebagai himpunan hasil apabila domainnya seluruh real. Tetapi hasil enam hanya dapat diperoleh dari masukan tiga, yang dikeluarkan.
+
+Dengan demikian citranya $\mathbb R\setminus\{6\}$, dan lubangnya $(3,6)$. Tidak ada asimtot vertikal di $x=3$, sebab rumus sederhana memiliki nilai berhingga di titik yang dilarang tersebut.
+
+##### 3. Multiplisitas dan tanda
+
+Domain adalah $\mathbb R\setminus\{-1,4\}$. Akar yang sah adalah $-3$ (multiplisitas dua) dan $1$ (multiplisitas satu). Penyebut mempunyai kutub berorde satu pada $-1$ dan berorde dua pada $4$, karena pembilang tidak nol pada kedua titik itu.
+
+Pada masukan yang bukan akar atau kutub, faktor kuadrat $(x+3)^2$ dan $(x-4)^2$ keduanya positif. Jadi tanda ditentukan oleh $(x-1)/(x+1)$.
+
+| Selang | Tanda |
+| --- | --- |
+| $(-\infty,-3)$ | positif |
+| $(-3,-1)$ | positif |
+| $(-1,1)$ | negatif |
+| $(1,4)$ | positif |
+| $(4,\infty)$ | positif |
+
+Tanda berubah pada kutub ganjil $-1$ dan akar ganjil $1$. Tanda tidak berubah pada akar genap $-3$ atau kutub genap $4$.
+
+Di akar, nilai fungsi tepat nol. Di kutub, nilai fungsi tidak terdefinisi. Multiplisitas sama-sama membantu membaca perubahan tanda; tetapi akar dan kutub tidak mempunyai status domain yang sama.
+
+##### 4. Solusi yang terlarang
+
+Domain awal mensyaratkan $x\ne2$. Setelah memfaktorkan:
+
+```math
+\frac{(x-2)(x+2)}{x-2}=x+2,\qquad x\ne2.
+```
+
+Persamaan sederhana memberi $x+2=4$, sehingga $x=2$. Masukan tersebut tidak berada pada domain. Maka himpunan solusi kosong.
+
+Kesalahan yang umum adalah menghapus faktor penyebut dan juga menghapus larangan awal. Pembatalan mengubah bentuk ekspresi pada domain yang sah, tidak menambahkan titik yang sebelumnya terlarang.
+
+#### 5. Kunci Bagian B
+
+##### 5. Kutub genap
+
+Tuliskan $h=x-3\ne0$. Maka:
+
+```math
+F(3+h)=\frac{7+2h}{h^2}.
+```
+
+Jika $|h|<1/2$, pembilang lebih besar dari enam dan penyebut positif. Jadi $F(3+h)>6/h^2$.
+
+Bagi sembarang $M>0$, ambil:
+
+```math
+0<|h|<\min\{1/2,\sqrt{6/M}\}.
+```
+
+Maka $6/h^2>M$. Ini menunjukkan fungsi menuju $+\infty$ dari kedua sisi dan $x=3$ merupakan asimtot vertikal.
+
+##### 6. Kutub ganjil
+
+Tuliskan $h=x+2$. Maka:
+
+```math
+F(-2+h)=\frac{2+h}{h^3}.
+```
+
+Untuk $0<|h|<1$, pembilang lebih besar dari satu. Tanda hasil sama dengan tanda $h^3$, sehingga negatif pada sisi kiri dan positif pada sisi kanan.
+
+Besar mutlak fungsi lebih besar dari $1/|h|^3$. Jika juga $|h|<M^{-1/3}$, besar nilainya lebih besar dari setiap $M>0$ yang ditentukan.
+
+Maka pada sisi kiri nilai menuju $-\infty$, sedangkan pada sisi kanan menuju $+\infty$. Asimtot vertikalnya $x=-2$.
+
+##### 7. Asimtot mendatar dan perpotongan
+
+Pembagian memberi:
+
+```math
+F(x)=3+\frac{4x-5}{x^2+1}.
+```
+
+Saat $|x|\ge1$, pembilang sisa dibatasi $4|x|+5\le9|x|$. Penyebut sedikitnya $x^2$, sehingga:
+
+```math
+|F(x)-3|\le\frac9{|x|}.
+```
+
+Batas tersebut dapat dibuat sekecil yang diinginkan dengan memilih $|x|$ cukup besar. Maka asimtot mendatarnya $y=3$ pada kedua ujung.
+
+Untuk perpotongan, selisih dari garis harus nol. Karena penyebut selalu positif, syaratnya $4x-5=0$. Jadi grafik memotong garis asimtot pada $(5/4,3)$. Selisih berganti tanda pada masukan itu.
+
+##### 8. Asimtot miring
+
+Lakukan pembagian:
+
+```math
+2x^2+3x-4=(x-2)(2x+7)+10.
+```
+
+Domain adalah $x\ne2$. Maka:
+
+```math
+F(x)=2x+7+\frac{10}{x-2}.
+```
+
+Untuk $|x|\ge4$, ketaksamaan segitiga terbalik memberi $|x-2|\ge|x|-2\ge|x|/2$. Jadi:
+
+```math
+|F(x)-(2x+7)|\le\frac{20}{|x|}.
+```
+
+Selisih mendekati nol pada kedua ujung, sehingga $y=2x+7$ adalah asimtot miring.
+
+Untuk $x<2$, sisa pecahan negatif; grafik di bawah garis. Untuk $x>2$, sisa positif; grafik di atas garis. Pada contoh ini, grafik tidak memotong asimtot karena pembilang sisa adalah konstanta tidak nol. Itu sifat contoh ini, bukan aturan bagi semua asimtot.
+
+##### 9. Asimtot polinomial
+
+Pembagian menghasilkan:
+
+```math
+F(x)=x^2+2x-2+\frac{3x+6}{x^2+1}.
+```
+
+Pemeriksaan pembilang:
+
+```math
+(x^2+1)(x^2+2x-2)+3x+6
+=x^4+2x^3-x^2+5x+4.
+```
+
+Untuk $|x|\ge1$, $|3x+6|\le9|x|$. Maka:
+
+```math
+|F(x)-(x^2+2x-2)|\le\frac9{|x|}.
+```
+
+Polinomial asimtotnya $y=x^2+2x-2$. Karena penyebut $x^2+1$ tidak pernah nol pada real, domainnya seluruh real dan tidak ada asimtot vertikal akibat penyebut tersebut.
+
+#### 6. Kunci Bagian C
+
+##### 10. Dua faktor linear
+
+Domain: $x\ne-1/2,3$. Bentuk yang dicari:
+
+```math
+\frac{A}{2x+1}+\frac{B}{x-3}.
+```
+
+Kalikan dengan penyebut bersama untuk memperoleh identitas polinomial:
+
+```math
+-4x-9=A(x-3)+B(2x+1).
+```
+
+Pada identitas ini, substitusi $x=-1/2$ sah meskipun pecahan awal tidak terdefinisi di sana; kita sedang mengevaluasi identitas polinomial yang diperoleh setelah membersihkan penyebut.
+
+Nilai $x=-1/2$ memberi $-7=(-7/2)A$, sehingga $A=2$. Nilai $x=3$ memberi $-21=7B$, sehingga $B=-3$.
+
+Jadi:
+
+```math
+\boxed{\frac{-4x-9}{(2x+1)(x-3)}
+=\frac2{2x+1}-\frac3{x-3}.}
+```
+
+Pemeriksaan: $2(x-3)-3(2x+1)=-4x-9$. Identitas pecahan berlaku pada domain yang dinyatakan.
+
+##### 11. Tiga faktor linear
+
+Domain: $x\ne1,-2,4$. Gunakan bentuk:
+
+```math
+\frac{A}{x-1}+\frac{B}{x+2}+\frac{C}{x-4}.
+```
+
+Setelah membersihkan penyebut:
+
+```math
+2x^2+11x-22=A(x+2)(x-4)
++B(x-1)(x-4)+C(x-1)(x+2).
+```
+
+Pada $x=1$, pembilang $-9$ dan hanya suku $A(3)(-3)$ yang tersisa. Maka $A=1$.
+
+Pada $x=-2$, pembilang $-36$ dan suku $B(-3)(-6)$ tersisa. Maka $B=-2$.
+
+Pada $x=4$, pembilang 54 dan suku $C(3)(6)$ tersisa. Maka $C=3$.
+
+Hasil:
+
+```math
+\frac1{x-1}-\frac2{x+2}+\frac3{x-4}.
+```
+
+Pemeriksaan pembilang setelah penyatuan: $(x+2)(x-4)-2(x-1)(x-4)+3(x-1)(x+2)=2x^2+11x-22$.
+
+##### 12. Faktor linear berulang
+
+Domain: $x\ne1,-2$. Rancangan harus memuat setiap pangkat faktor berulang:
+
+```math
+\frac{A}{x-1}+\frac{B}{(x-1)^2}+\frac{C}{x+2}.
+```
+
+Identitas pembilang:
+
+```math
+5x^2-5x-3=A(x-1)(x+2)
++B(x+2)+C(x-1)^2.
+```
+
+Masukkan $x=1$: $-3=3B$, jadi $B=-1$. Masukkan $x=-2$: $27=9C$, jadi $C=3$. Masukkan $x=0$: $-3=-2A+2B+C=-2A+1$, jadi $A=2$.
+
+Hasil:
+
+```math
+\frac2{x-1}-\frac1{(x-1)^2}+\frac3{x+2}.
+```
+
+Pemeriksaan: $2(x-1)(x+2)-(x+2)+3(x-1)^2=5x^2-5x-3$.
+
+Jika hanya mencantumkan penyebut $(x-1)^2$ dan $x+2$, kita kehilangan derajat kebebasan yang diperlukan untuk memuat suku $2/(x-1)$.
+
+##### 13. Linear dan kuadrat tak tereduksi
+
+Domain: $x\ne-1$. Kuadrat $x^2+4$ positif pada seluruh real. Rancang:
+
+```math
+\frac{A}{x+1}+\frac{Bx+C}{x^2+4}.
+```
+
+Identitas pembilang:
+
+```math
+5x^2-2x+8=A(x^2+4)+(Bx+C)(x+1).
+```
+
+Substitusi $x=-1$ memberi $15=5A$, sehingga $A=3$. Bandingkan koefisien $x^2$: $5=A+B$, sehingga $B=2$. Bandingkan koefisien $x$: $-2=B+C$, sehingga $C=-4$.
+
+Hasil:
+
+```math
+\frac3{x+1}+\frac{2x-4}{x^2+4}.
+```
+
+Pemeriksaan pembilang: $3(x^2+4)+(2x-4)(x+1)=5x^2-2x+8$. Termasuk suku konstan, semua koefisien sama.
+
+##### 14. Dua kuadrat tak tereduksi berbeda
+
+Domain seluruh real. Rancang:
+
+```math
+\frac{Ax+B}{x^2+1}+\frac{Cx+D}{x^2+4}.
+```
+
+Identitas pembilangnya:
+
+```math
+-x^3+4x^2+2x+7
+=(Ax+B)(x^2+4)+(Cx+D)(x^2+1).
+```
+
+Bandingkan koefisien:
+
+```math
+\begin{aligned}
+A+C&=-1,& B+D&=4,\\
+4A+C&=2,&4B+D&=7.
+\end{aligned}
+```
+
+Dari pasangan pertama dan ketiga: $3A=3$, jadi $A=1,C=-2$. Dari pasangan kedua dan keempat: $3B=3$, jadi $B=1,D=3$.
+
+Hasil:
+
+```math
+\frac{x+1}{x^2+1}+\frac{-2x+3}{x^2+4}.
+```
+
+Pemeriksaan: $(x+1)(x^2+4)+(-2x+3)(x^2+1)=-x^3+4x^2+2x+7$.
+
+##### 15. Kuadrat berulang
+
+Domain seluruh real. Rancang:
+
+```math
+\frac{Ax+B}{x^2+1}+\frac{Cx+D}{(x^2+1)^2}.
+```
+
+Setelah membersihkan penyebut:
+
+```math
+x^3+2x^2+4x+1=(Ax+B)(x^2+1)+Cx+D.
+```
+
+Maka koefisien memberi $A=1$, $B=2$, $A+C=4$, $B+D=1$. Dari sini $C=3,D=-1$.
+
+Hasil:
+
+```math
+\frac{x+2}{x^2+1}+\frac{3x-1}{(x^2+1)^2}.
+```
+
+Pemeriksaan: $(x+2)(x^2+1)+(3x-1)=x^3+2x^2+4x+1$. Kedua pangkat faktor kuadrat diperlukan, dan setiap pembilang mempunyai derajat lebih kecil daripada derajat faktor kuadratnya.
+
+##### 16. Pembagian sebelum pecahan parsial
+
+Domain: $x\ne-1,1$. Derajat pembilang tiga dan penyebut dua, jadi pembagian wajib dilakukan terlebih dahulu:
+
+```math
+x^3+2x^2+1=(x^2-1)(x+2)+(x+3).
+```
+
+Bagian proper adalah $(x+3)/(x^2-1)$. Rancang:
+
+```math
+\frac{x+3}{(x-1)(x+1)}
+=\frac A{x-1}+\frac B{x+1}.
+```
+
+Identitas $x+3=A(x+1)+B(x-1)$ memberi $A=2$ saat $x=1$, dan $B=-1$ saat $x=-1$.
+
+Hasil keseluruhan:
+
+```math
+x+2+\frac2{x-1}-\frac1{x+1}.
+```
+
+Pemeriksaan: $2(x+1)-(x-1)=x+3$, lalu gabungkan dengan hasil bagi polinomial untuk kembali memperoleh pembilang $x^3+2x^2+1$.
+
+#### 7. Kunci Bagian D
+
+##### 17. Invers dan citra
+
+Matriks koefisien adalah:
+
+```math
+A=\begin{pmatrix}3&2\\2&-1\end{pmatrix}.
+```
+
+Determinannya $\Delta=-3-4=-7\ne0$. Domain adalah $\mathbb R\setminus\{1/2\}$.
+
+Untuk mencari invers, tulis $y=(3x+2)/(2x-1)$ dan selesaikan terhadap $x$:
+
+```math
+2xy-y=3x+2,\qquad
+(2y-3)x=y+2.
+```
+
+Jika $y=3/2$, persamaan terakhir meminta nol sama dengan $7/2$, mustahil. Untuk setiap nilai lain, kita memperoleh satu masukan:
+
+```math
+M^{-1}(y)=\frac{y+2}{2y-3},\qquad y\ne3/2.
+```
+
+Masukan hasil invers tidak pernah $1/2$: jika pecahan itu sama dengan setengah, maka $2y+4=2y-3$, mustahil. Jadi citra $M$ tepat $\mathbb R\setminus\{3/2\}$.
+
+Periksa komposisi pada $x\ne1/2$:
+
+```math
+\begin{aligned}
+M^{-1}(M(x))
+&=\frac{(3x+2)+2(2x-1)}{2(3x+2)-3(2x-1)}\\
+&=\frac{7x}{7}=x.
+\end{aligned}
+```
+
+Arah balik, pada $y\ne3/2$:
+
+```math
+M(M^{-1}(y))
+=\frac{3(y+2)+2(2y-3)}{2(y+2)-(2y-3)}
+=\frac{7y}{7}=y.
+```
+
+Pembuktian dua arah juga memeriksa domain dan citra masing-masing pemetaan.
+
+##### 18. Degenerasi
+
+Determinan $4(-1)-(-2)(2)=0$. Penyebut nol pada $1/2$, sehingga domain tetap $\mathbb R\setminus\{1/2\}$.
+
+Pada domain, pembilang adalah dua kali penyebut:
+
+```math
+M(x)=2,\qquad x\ne1/2.
+```
+
+Citranya himpunan satu anggota, yaitu $\{2\}$. Banyak masukan berbeda menghasilkan dua, sehingga tidak injektif dan tidak mempunyai invers sebagai fungsi dari citra ke domain yang mengembalikan semua masukan asli.
+
+Walaupun sederhana menjadi konstanta, masukan $1/2$ tetap tidak termasuk.
+
+##### 19. Involusi non-afin
+
+Determinan adalah $2(-2)-3(1)=-7\ne0$. Domain adalah $x\ne2$. Nilai dua juga hilang dari citra karena $2=(2x+3)/(x-2)$ akan menghasilkan $-4=3$, mustahil.
+
+Tulis komposisi:
+
+```math
+\begin{aligned}
+M(M(x))
+&=\frac{2(2x+3)+3(x-2)}{(2x+3)-2(x-2)}\\
+&=\frac{7x}{7}=x\qquad(x\ne2).
+\end{aligned}
+```
+
+Karena hasil pertama tidak pernah dua, komposisi memang sah pada semua masukan dalam domain. Ini involusi pada $\mathbb R\setminus\{2\}$, bukan identitas yang membolehkan masukan dua.
+
+##### 20. Involusi afin
+
+Komposisi:
+
+```math
+M(M(x))=a(ax+b)+b=a^2x+b(a+1).
+```
+
+Supaya sama dengan $x$ untuk setiap real, kedua koefisien harus cocok: $a^2=1$ dan $b(a+1)=0$.
+
+Jika $a=1$, syarat kedua menjadi $2b=0$, sehingga $b=0$. Ini fungsi identitas.
+
+Jika $a=-1$, syarat kedua otomatis benar untuk setiap real $b$. Jadi semua fungsi $M(x)=-x+b$ memenuhi involusi; secara geometris, ini pencerminan garis bilangan terhadap titik $b/2$.
+
+Kedua kasus cukup karena substitusi pada hasil komposisi kembali menghasilkan $x$.
+
+#### 8. Kunci Bagian E
+
+##### 21. Rasio silang numerik
+
+Sebelum pemetaan:
+
+```math
+(0,1;2,4)=\frac{(0-2)(1-4)}{(0-4)(1-2)}
+=\frac64=\frac32.
+```
+
+Masukan semuanya sah karena tidak ada yang sama dengan $-2$. Hasilnya:
+
+```math
+M(0)=\frac12,\quad M(1)=\frac23,\quad
+M(2)=\frac34,\quad M(4)=\frac56.
+```
+
+Hitung selisih yang diperlukan:
+
+```math
+\begin{aligned}
+M(0)-M(2)&=-1/4,&M(1)-M(4)&=-1/6,\\
+M(0)-M(4)&=-1/3,&M(1)-M(2)&=-1/12.
+\end{aligned}
+```
+
+Maka rasio silang setelah pemetaan:
+
+```math
+\frac{(-1/4)(-1/6)}{(-1/3)(-1/12)}
+=\frac{1/24}{1/36}=\frac32.
+```
+
+Kedua rasio sama, sesuai teorema invariansi; ini salah satu pemeriksaan numerik, bukan pembuktian teorema umum.
+
+##### 22. Titik hilang dan asimtot
+
+Pembagian memberi:
+
+```math
+M(x)=2+\frac7{x-3}.
+```
+
+Domain mengeluarkan tiga. Untuk $x\ne3$, pecahan $7/(x-3)$ tidak pernah nol, sehingga hasil tidak pernah dua. Sebaliknya jika $y\ne2$, persamaan $y-2=7/(x-3)$ mempunyai solusi $x=3+7/(y-2)$, yang tidak pernah tiga. Jadi citra mengeluarkan dua saja.
+
+Kutub sederhana di tiga memberi asimtot vertikal $x=3$; arah nilai dari kiri negatif tanpa batas dan dari kanan positif tanpa batas. Selisih terhadap dua adalah $7/(x-3)$, yang menuju nol pada kedua ujung besar. Asimtot mendatarnya $y=2$.
+
+Pada model real biasa, masukan tiga tidak memiliki hasil dan nilai dua tidak mempunyai praimaj. Pemetaan projektif dapat memasukkan titik di tak hingga untuk melengkapi hubungan itu, tetapi titik di tak hingga bukan bilangan real yang boleh dimasukkan langsung sebagai penyebut nol.
+
+##### 23. Transformasi dan pembatasan
+
+Mulai dari $f(x)=1/x$. Ganti $x$ dengan $x-4$ (geser empat ke kanan), kalikan hasil dengan $-3$ (pencerminan terhadap sumbu mendatar sekaligus peregangan vertikal faktor tiga), lalu tambah dua (geser dua ke atas).
+
+Karena kita hanya memakai $x>4$, yang dipertahankan adalah cabang kanan terhadap asimtot vertikal. Di cabang itu $1/(x-4)>0$, sehingga hasil akhir selalu kurang dari dua.
+
+Domain $(4,\infty)$. Untuk setiap $y<2$, selesaikan:
+
+```math
+y=2-\frac3{x-4}
+\quad\Longrightarrow\quad
+x=4+\frac3{2-y}.
+```
+
+Masukan tersebut selalu lebih besar dari empat, sehingga citra tepat $(-\infty,2)$.
+
+Untuk $4<u<v$, hitung selisih:
+
+```math
+F(v)-F(u)=\frac{3(v-u)}{(u-4)(v-4)}>0.
+```
+
+Fungsi naik tegas pada domain tersebut. Inversnya:
+
+```math
+F^{-1}(y)=4+\frac3{2-y},\qquad y<2.
+```
+
+Domain invers $(-\infty,2)$ dan citranya $(4,\infty)$. Pembatasan cabang asli perlu dipertahankan, bukan sekadar memakai invers aljabar pada semua masukan yang penyebutnya tidak nol.
+
+##### 24. Osilasi
+
+Domain adalah $\mathbb R\setminus\{2\}$. Karena nilai sinus selalu berada di antara negatif satu dan satu, kita mempunyai $|F(x)|\le1$ untuk semua masukan sah.
+
+Untuk $n=1,2,\ldots$, bentuk dua barisan:
+
+```math
+u_n=2+\frac1{\pi/2+2\pi n},\qquad
+v_n=2+\frac1{3\pi/2+2\pi n}.
+```
+
+Kedua barisan mempunyai nilai lebih besar dari dua dan mendekati dua ketika $n$ membesar. Namun:
+
+```math
+F(u_n)=\sin(\pi/2+2\pi n)=1,
+\qquad F(v_n)=\sin(3\pi/2+2\pi n)=-1.
+```
+
+Jadi osilasi berlangsung dekat titik terlarang, dengan dua barisan menghasilkan nilai tetap yang berbeda. Tidak terdapat perilaku menuju tak hingga di $x=2$ karena besar nilai tidak pernah melebihi satu.
+
+Titik yang dikeluarkan dari domain dapat disertai kutub, lubang yang dapat diperluas, atau osilasi. Hasil yang ditentukan bergantung pada perilaku fungsi di sekitarnya, bukan hanya pada ketakterdefinisian.
+
+#### 9. Pembahasan tantangan opsional
+
+##### T1. Campuran faktor berulang
+
+Domain adalah seluruh real kecuali dua. Rancang:
+
+```math
+\frac{A}{x-2}+\frac{Bx+C}{x^2+1}
++\frac{Dx+E}{(x^2+1)^2}.
+```
+
+Identitas pembilang:
+
+```math
+3x^4-x^3+9x^2-5x+1
+=A(x^2+1)^2+(Bx+C)(x-2)(x^2+1)
++(Dx+E)(x-2).
+```
+
+Substitusi $x=2$ memberi nilai pembilang $48-8+36-10+1=67$, sedangkan ruas kanan $25A$. Jadi $A=67/25$.
+
+Untuk koefisien lain, kembangkan:
+
+```math
+\begin{aligned}
+(Bx+C)(x-2)(x^2+1)
+&=Bx^4+(C-2B)x^3\\
+&\quad +(B-2C)x^2+(C-2B)x-2C,\\
+(Dx+E)(x-2)
+&=Dx^2+(E-2D)x-2E.
+\end{aligned}
+```
+
+Bandingkan koefisien pangkat empat: $A+B=3$, sehingga $B=8/25$. Koefisien pangkat tiga: $C-2B=-1$, jadi $C=-9/25$.
+
+Koefisien pangkat dua: $2A+B-2C+D=9$, memberi $D=13/5$. Koefisien pangkat satu: $C-2B+E-2D=-5$, memberi $E=6/5$.
+
+Cek konstanta: $A-2C-2E=67/25+18/25-12/5=1$.
+
+Jadi uraian:
+
+```math
+\frac{67/25}{x-2}
++\frac{(8x-9)/25}{x^2+1}
++\frac{(13x+6)/5}{(x^2+1)^2}.
+```
+
+Identitas pembilang telah diperiksa lewat setiap koefisien. Penyatuan kembali berlaku pada domain awal; tanpa pembagiannya, kita tidak menyatakan nilai di $x=2$.
+
+##### T2. Bukti invariansi rasio silang
+
+Untuk $u,v$ yang berbeda dalam domain, kurangkan dua ekspresi pemetaan:
+
+```math
+\begin{aligned}
+M(u)-M(v)
+&=\frac{(au+b)(cv+d)-(av+b)(cu+d)}
+{(cu+d)(cv+d)}\\
+&=\frac{\Delta(u-v)}{(cu+d)(cv+d)}.
+\end{aligned}
+```
+
+Penyebut tidak nol karena keduanya sah. Karena $\Delta\ne0$ dan $u\ne v$, selisih tidak nol. Jadi pemetaan memang mengirim titik berbeda ke hasil berbeda.
+
+Kini gunakan identitas pada empat pasangan dalam rasio silang:
+
+```math
+\frac{(M(p)-M(r))(M(q)-M(s))}
+     {(M(p)-M(s))(M(q)-M(r))}.
+```
+
+Setelah substitusi, faktor $\Delta^2$ muncul di pembilang dan penyebut. Produk $(cp+d)(cq+d)(cr+d)(cs+d)$ juga sama di kedua bagian. Semua faktor yang dibatalkan bukan nol.
+
+Yang tersisa ialah:
+
+```math
+\frac{(p-r)(q-s)}{(p-s)(q-r)},
+```
+
+yaitu rasio silang awal. Ini bukti umum pada empat masukan real berbeda dalam domain dan keempat hasil real berhingga. Kasus yang melibatkan titik di tak hingga memerlukan model projektif dan konvensi yang sesuai.
+
+##### T3. Matriks dan involusi
+
+Tuliskan matriks:
+
+```math
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},
+\qquad \det A=ad-bc=\Delta\ne0.
+```
+
+Komposisi dua pemetaan fraksional-linear berhubungan dengan perkalian matriks koefisien. Karena itu matriks komposisi $M\circ M$ adalah $A^2$.
+
+Agar pemetaan komposisi sama dengan identitas pada domain yang sah, matriksnya harus berupa kelipatan tidak nol dari matriks identitas. Alasannya: jika $(px+q)/(rx+s)=x$ pada semua masukan yang sah dari suatu pemetaan tak degenerat, membersihkan penyebut memberi $rx^2+(s-p)x-q=0$ pada tak hingga banyak masukan. Dengan batas akar polinomial, semua koefisien harus nol. Jadi $r=q=0$ dan $p=s\ne0$.
+
+Sekarang perkalian langsung memberi identitas matriks:
+
+```math
+A^2-(a+d)A+\Delta I=0.
+```
+
+Jika $A^2=\lambda I$ untuk $\lambda\ne0$, maka:
+
+```math
+(a+d)A=(\lambda+\Delta)I.
+```
+
+Apabila $a+d\ne0$, persamaan ini memaksa $A$ merupakan kelipatan dari $I$. Pemetaan asal sudah identitas.
+
+Jika $a+d=0$, identitas matriks memberi $A^2=-\Delta I$. Karena $\Delta\ne0$, ini kelipatan tidak nol dari identitas. Jadi pemetaan merupakan involusi pada domain yang sesuai.
+
+Kedua kondisi cukup: matriks skalar tidak nol jelas memberikan identitas, dan jejak nol dengan determinan tak nol memberikan komposisi identitas.
+
+Pemeriksaan domain untuk jejak nol: bila $c\ne0$, titik yang dikeluarkan dari domain adalah $-d/c$ dan nilai yang hilang dari citra adalah $a/c$. Jejak nol membuat keduanya sama, sehingga masukan sah dapat dikomposisikan kembali tanpa keluar dari domain. Bila $c=0$, determinan tak nol memaksa $d\ne0$, domain seluruh real, dan tidak ada persoalan lubang penyebut.
+
+Determinan nol tidak memenuhi asumsi karena pemetaan dapat menjadi konstan, bukan injektif, atau bahkan tidak memiliki masukan sah apabila penyebut identik nol. Jangan menggunakan persamaan matriks sebagai bukti invers ketika hipotesis ketakterdegenerasian telah gagal.
+
+##### T4. Perpotongan dengan asimtot
+
+Salah satu konstruksi adalah:
+
+```math
+F(x)=x^2-2+\frac{x-3}{x^2+1}.
+```
+
+Karena $x^2+1>0$ untuk setiap real, domain seluruh real dan fungsi tidak mempunyai asimtot vertikal. Bahkan untuk setiap titik real $a$ dan semua $x$ dengan $|x-a|<1$, nilai polinomial dan pembilang pecahan dibatasi menggunakan $|x|<|a|+1$ serta penyebut sedikitnya satu; maka fungsi tidak dapat tak terbatas dekat titik tersebut.
+
+Selisih dari asimtot yang diusulkan:
+
+```math
+F(x)-(x^2-2)=\frac{x-3}{x^2+1}.
+```
+
+Untuk $|x|\ge1$, besar pembilang tidak melebihi $4|x|$, sehingga besar selisih dibatasi $4/|x|$. Maka selisih dapat dibuat sekecil yang diinginkan pada kedua ujung.
+
+Pada $x=3$, selisih sama dengan nol. Nilai fungsi adalah $3^2-2=7$, sehingga grafik memotong asimtot polinomial pada $(3,7)$. Untuk masukan kurang dari tiga selisih negatif, dan untuk masukan lebih besar selisih positif.
+
+Definisi asimtot membahas perilaku ketika masukan menuju ujung yang ditentukan. Ia tidak melarang kesamaan nilai pada masukan berhingga. Karena itu perpotongan ini bukan kontradiksi.
+
+#### 10. Penilaian dan rencana pemulihan
+
+Beri skor 0–4 untuk setiap soal utama. Gunakan empat unsur berikut; setiap unsur bernilai satu poin.
+
+- Menentukan domain, besaran yang sah, atau syarat yang memungkinkan operasi.
+- Menyusun metode yang tepat, misalnya pembatalan faktor dengan pembatasan, pembagian polinomial, rancangan pecahan parsial, atau persamaan invers.
+- Mendapatkan hasil perhitungan yang benar.
+- Memberikan pemeriksaan, batas, atau alasan yang menjawab pertanyaan akhir.
+
+Untuk soal klasifikasi seperti nomor 20, poin pertama diberikan jika asumsi $a\ne0$ dan domain real dipertahankan; poin terakhir untuk membuktikan bahwa semua pasangan yang disebut memang memenuhi komposisi, bukan sekadar diperlukan.
+
+Target penguasaan adalah sedikitnya $77/96$ (sekitar 80 persen). Selain skor total, periksa kemampuan pada setiap kelompok.
+
+| Soal | Keterampilan | Target kelompok |
+| --- | --- | --- |
+| 1–4 | Domain, faktor, lubang, tanda, citra | 12/16 |
+| 5–9 | Kutub, arah satu sisi, asimtot dan batas | 15/20 |
+| 10–16 | Pecahan parsial, seluruh pangkat faktor, pemeriksaan | 21/28 |
+| 17–20 | Fraksional-linear, invers, involusi | 12/16 |
+| 21–24 | Rasio silang, titik hilang, pembatasan, osilasi | 12/16 |
+
+Jika skor sebuah kelompok kurang dari target, kunjungi kembali bab terkait:
+
+- Nomor 1–6: ulangi PC 5.1 A; fokus pada pembeda antara akar sah, lubang, dan kutub.
+- Nomor 7–16: ulangi PC 5.1 B; kerjakan kembali pembagian, batas sisa, dan rancangan pecahan parsial sebelum menyelesaikan sistem koefisien.
+- Nomor 17–24: ulangi PC 5.1 C; periksa domain dan citra sebelum komposisi, serta gambar yang dihasilkan transformasi.
+
+Skor total tinggi belum menandakan penguasaan jika masih berulang kali membagi dengan nol, mengembalikan titik terlarang setelah pembatalan, memakai satu nilai uji sebagai bukti identitas, atau mengasumsikan asimtot tidak boleh dipotong. Perbaiki kesalahan mendasar tersebut sebelum melanjutkan.
+
+Soal tantangan memberi kesempatan untuk menilai kesiapan pembuktian umum. Kegagalan pada tantangan bukan penghalang apabila standar utama dan semua kelompok sudah dikuasai.
+
+#### 11. Atribusi dan batas evaluasi
+
+Paket ini merupakan evaluasi orisinal terhadap seluruh materi PC05.01–09. Nilai numerik, ekspresi soal, struktur pemeriksaan, dan pembahasannya disusun untuk Math-Machine. Tidak ada soal dari buku sumber yang disalin secara lengkap.
+
+- **R2:** Wade Ellis dan Denny Burzynski, *Elementary Algebra*, koleksi Connexions, revisi 2009/PDF 2010; §§8.2–8.10 hlm. cetak 546–628. Lingkup domain, operasi rasional, persamaan dan pembagian dari sumber telah diaudit pada Basic Math dan diperdalam dalam PC05.
+- **R3:** Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998, Bab XIII hlm. cetak 139–147 (PDF 146–154), diperiksa langsung. Kasus faktor linear, kuadrat dan pangkat berulang menjadi landasan soal 10–16 dan T1. Pada faktor kuadrat, kita memakai bentuk tak tereduksi pada real agar penguraian akhir sesuai klasifikasi faktor real. Contoh sumber dengan faktor kuadrat yang masih dapat dipecah harus difaktorkan lagi bila mencari penguraian real akhir. Turunan fungsi invers yang mulai dibahas pada hlm. 147 dan penerapan pecahan parsial pada kalkulus tidak diklaim sebagai hasil evaluasi ini.
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, 2008, Bab 3 soal 8 hlm. 50 dan Bab 4 hlm. 60–74 (PDF 69, 79–93), dibaca pada audit sumber. Lingkup grafik rasional, transformasi, osilasi, dan involusi menjadi dasar tugas terkait.
+- **R7:** Richard Courant dan Herbert Robbins, revisi Ian Stewart, *What Is Mathematics?*, edisi kedua, 1996, Bab VI §1 hlm. cetak 273–289 (PDF 298–314), serta §3 hlm. 303–310 (PDF 328–335), telah diaudit melalui OCR dan pemeriksaan visual. Invers, pemetaan projektif dan invariansi rasio silang, serta perilaku dekat titik terlarang menjadi landasan tugas terkait.
+
+Definisi formal dan teorema limit yang lebih luas, serta penggunaan pecahan parsial untuk integrasi dan diferensiasi, tetap berada pada checkpoint kalkulus yang sesuai. Paket ini menilai penguasaan aljabar dan pemetaan, bukan menyatakan bahwa pembaca telah menguasai kalkulus.
+
 ## Calculus I
 
 [Peta domain](books/calculus-1/README.md)

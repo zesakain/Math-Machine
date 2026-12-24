@@ -527,9 +527,9 @@
     "PC05.05": {
       "chapter": "PC05",
       "title": "Pecahan parsial dasar dan verifikasi identitas/domain",
-      "source_pages": "R2 §§8.5–8.10 hlm. 568–628; R3 Bab XIII hlm. 139–149 (calon)",
+      "source_pages": "R2 §§8.5–8.10 hlm. 568–628; R3 Bab XIII hlm. 139–149",
       "depth": "pendalaman",
-      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
     },
     "PC05.06": {
       "chapter": "PC05",
@@ -597,16 +597,16 @@
     "PC06.05": {
       "chapter": "PC06",
       "title": "Pertumbuhan dan peluruhan: faktor, waktu, satuan dan parameter",
-      "source_pages": "R1 §13.4 hlm. 333–338; R3 Bab XIV hlm. 150–174 (calon)",
+      "source_pages": "R1 §13.4 hlm. 333–338; R3 Bab XIV hlm. 150–174",
       "depth": "pendalaman",
-      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
     },
     "PC06.06": {
       "chapter": "PC06",
       "title": "Menaksir parameter dari data dan skala log (asumsi model)",
-      "source_pages": "R1 §§13.4–13.5 hlm. 333–343; R3 Bab XIV hlm. 150–174 (calon)",
+      "source_pages": "R1 §§13.4–13.5 hlm. 333–343; R3 Bab XIV hlm. 150–174",
       "depth": "pendalaman",
-      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
     },
     "PC06.07": {
       "chapter": "PC06",

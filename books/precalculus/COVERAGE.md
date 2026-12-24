@@ -1,6 +1,6 @@
 # Audit cakupan Precalculus
 
-**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 64/148 unit memiliki naskah dan bukti yang tercatat.**
+**Kurikulum versi PC-v1: 148 unit unik dalam 11 bab, termasuk 11 evaluasi integratif. 74/148 unit memiliki naskah dan bukti yang tercatat.**
 
 Angka ini adalah penyebut **unit pedagogis yang dirancang khusus untuk Precalculus**, bukan jumlah seksi dari seluruh buku sumber, jumlah halaman, atau bukti penguasaan pembaca. Satu unit merupakan satu kelompok konsep, metode, pembuktian atau keluarga latihan yang dinilai sebagai satu sasaran. Tidak menghitung ulang 255 entri Basic Math ataupun materi Calculus I/II.
 
@@ -14,14 +14,14 @@ Unit terbit memiliki rujukan halaman, judul bagian naskah dan audit nyata dalam 
 | PC02 — Grafik, transformasi, simetri dan fungsi bagian | 13 | 13 | 0 |
 | PC03 — Garis, fungsi afin dan laju perubahan | 10 | 10 | 0 |
 | PC04 — Polinomial, kuadrat dan interpolasi | 10 | 10 | 0 |
-| PC05 — Fungsi rasional dan perilaku dekat batas | 10 | 0 | 10 |
+| PC05 — Fungsi rasional dan perilaku dekat batas | 10 | 10 | 0 |
 | PC06 — Eksponensial, logaritma dan pertumbuhan | 9 | 0 | 9 |
 | PC07 — Trigonometri sebagai fungsi berkala | 9 | 0 | 9 |
 | PC08 — Identitas trig, cabang invers dan persamaan | 9 | 0 | 9 |
 | PC09 — Konik, polar, parametrik dan geometri fungsi | 16 | 0 | 16 |
 | PC10 — Kompleks, barisan dan jumlah parsial | 17 | 0 | 17 |
 | PC11 — Gerbang menuju analisis dan kesiapan Calculus I | 14 | 0 | 14 |
-| **Total** | **148** | **64** | **84** |
+| **Total** | **148** | **74** | **74** |
 
 Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman** menambah metode dan pembuktian, **asesmen** mengintegrasikan sasaran bab dengan soal baru dan pembahasan. Asesmen integratif tidak dihitung telah selesai hanya karena latihan bagian A/B tersedia.
 
@@ -115,16 +115,16 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| PC05.01 | Domain rasional, faktor yang batal, lubang dan citra | pendalaman | R2 §§8.2–8.4 hlm. 546–568; R4 Ch4 hlm. 60–74 | Terbuka |
-| PC05.02 | Tanda tiap selang, akar pembilang dan larangan penyebut | pendalaman | R2 §§8.4–8.7 hlm. 561–600; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC05.03 | Asimtot vertikal, perilaku satu sisi dan perbedaan lubang | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §§1,3 hlm. 273–289,303–310 | Terbuka |
-| PC05.04 | Asimtot horizontal/miring dan pembagian sebagai analisis grafik | pendalaman | R4 Ch4 problem 7–10 hlm. 69–71; R2 §8.10 hlm. 618–628 | Terbuka |
-| PC05.05 | Pecahan parsial dasar dan verifikasi identitas/domain | pendalaman | R2 §§8.5–8.10 hlm. 568–628; R3 Bab XIII hlm. 139–149 (calon) | Terbuka; sumber calon |
-| PC05.06 | Pemetaan fraksional-linear, determinan taknol, invers dan domain | pendalaman | R7 VI §1 hlm. 273–289; R4 Ch3 problem 8 hlm. 50 | Terbuka |
-| PC05.07 | Karakterisasi involusi fraksional-linear dan degenerasi | pendalaman | R4 Ch3 problem 8 hlm. 50; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC05.08 | Cross-ratio, titik hilang dan invariansi pemetaan proyektif 1D | pendalaman | R7 VI §1 hlm. 273–289 | Terbuka |
-| PC05.09 | Grafik rasional dan osilasi melalui komposisi, transformasi dan pembatasan | pendalaman | R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289 | Terbuka |
-| PC05.10 | Evaluasi rasional, domain, asimtot dan pemetaan | asesmen | R4 Ch4 problem terkait hlm. 68–74; R7 VI §1 hlm. 273–289 | Terbuka |
+| PC05.01 | Domain rasional, faktor yang batal, lubang dan citra | pendalaman | R2 §§8.2–8.4 hlm. 546–568; R4 Ch4 hlm. 60–74 | Terbit: [PC5.1 A](ch05-01a-rational-graphs.md) |
+| PC05.02 | Tanda tiap selang, akar pembilang dan larangan penyebut | pendalaman | R2 §§8.4–8.7 hlm. 561–600; R7 VI §1 hlm. 273–289 | Terbit: [PC5.1 A](ch05-01a-rational-graphs.md) |
+| PC05.03 | Asimtot vertikal, perilaku satu sisi dan perbedaan lubang | pendalaman | R4 Ch4 hlm. 60–65; R7 VI §§1,3 hlm. 273–289,303–310 | Terbit: [PC5.1 A](ch05-01a-rational-graphs.md) |
+| PC05.04 | Asimtot horizontal/miring dan pembagian sebagai analisis grafik | pendalaman | R4 Ch4 problem 7–10 hlm. 69–71; R2 §8.10 hlm. 618–628 | Terbit: [PC5.1 A](ch05-01a-rational-graphs.md) |
+| PC05.05 | Pecahan parsial dasar dan verifikasi identitas/domain | pendalaman | R2 §§8.5–8.10 hlm. 568–628; R3 Bab XIII hlm. 139–149 | Terbit: [PC5.1 B](ch05-01b-partial-fractions.md) |
+| PC05.06 | Pemetaan fraksional-linear, determinan taknol, invers dan domain | pendalaman | R7 VI §1 hlm. 273–289; R4 Ch3 problem 8 hlm. 50 | Terbit: [PC5.1 C](ch05-01c-fractional-linear.md) |
+| PC05.07 | Karakterisasi involusi fraksional-linear dan degenerasi | pendalaman | R4 Ch3 problem 8 hlm. 50; R7 VI §1 hlm. 273–289 | Terbit: [PC5.1 C](ch05-01c-fractional-linear.md) |
+| PC05.08 | Cross-ratio, titik hilang dan invariansi pemetaan proyektif 1D | pendalaman | R7 VI §1 hlm. 273–289 | Terbit: [PC5.1 C](ch05-01c-fractional-linear.md) |
+| PC05.09 | Grafik rasional dan osilasi melalui komposisi, transformasi dan pembatasan | pendalaman | R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289 | Terbit: [PC5.1 A](ch05-01a-rational-graphs.md) |
+| PC05.10 | Evaluasi rasional, domain, asimtot dan pemetaan | asesmen | R4 Ch4 problem terkait hlm. 68–74; R7 VI §1 hlm. 273–289 | Terbit: [PC5.1 D](ch05-01d-mastery.md) |
 
 ### PC06 — Eksponensial, logaritma dan pertumbuhan
 
@@ -134,8 +134,8 @@ Kolom tingkat: **sintesis** menghubungkan keterampilan Basic Math, **pendalaman*
 | PC06.02 | Monoton, citra, grafik dan transformasi eksponensial | pendalaman | R1 §13.4 hlm. 333–338; R7 VI §1 hlm. 273–289 | Terbuka |
 | PC06.03 | Logaritma sebagai invers: basis, domain dan hukum | pendalaman | R1 §13.5 hlm. 338–343; R1 §14.2 hlm. 353 | Terbuka |
 | PC06.04 | Perubahan basis, persamaan eksponensial/log dan solusi bersyarat | pendalaman | R1 §13.5 hlm. 338–343 | Terbuka |
-| PC06.05 | Pertumbuhan dan peluruhan: faktor, waktu, satuan dan parameter | pendalaman | R1 §13.4 hlm. 333–338; R3 Bab XIV hlm. 150–174 (calon) | Terbuka; sumber calon |
-| PC06.06 | Menaksir parameter dari data dan skala log (asumsi model) | pendalaman | R1 §§13.4–13.5 hlm. 333–343; R3 Bab XIV hlm. 150–174 (calon) | Terbuka; sumber calon |
+| PC06.05 | Pertumbuhan dan peluruhan: faktor, waktu, satuan dan parameter | pendalaman | R1 §13.4 hlm. 333–338; R3 Bab XIV hlm. 150–174 | Terbuka |
+| PC06.06 | Menaksir parameter dari data dan skala log (asumsi model) | pendalaman | R1 §§13.4–13.5 hlm. 333–343; R3 Bab XIV hlm. 150–174 | Terbuka |
 | PC06.07 | Bilangan e melalui barisan/seri: intuisi dan estimasi, bukti lanjut PC10 | pendalaman | R7 VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29 | Terbuka |
 | PC06.08 | Perbandingan laju eksponensial/polinomial tanpa turunan | pendalaman | R7 VI §§2–3 hlm. 289–310; R4 Ch3 hlm. 42–45 | Terbuka |
 | PC06.09 | Evaluasi fungsi eksponensial/log dan model | asesmen | R1 §§13.4–13.5 hlm. 333–343; R7 VI §2 hlm. 289–303 | Terbuka |
