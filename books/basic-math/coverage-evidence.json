@@ -9036,5 +9036,255 @@
       }
     ],
     "audit": "R8 Bab 9 §§1–5 hlm. 261–294 (PDF 273–306 hingga Bab10), dibaca utuh sampai dua soal penutup, visual 269–270,277,279–280,282–285,289,294 dan crop 269,270,280,294. Unit volume cubic and conversion mL/cm³, base-region extrusion and right/skew cylinder with perpendicular height, proof grid bounds, shear 2D/3D vs mixed scaling and deck-card intuition with approximation/Cavalieri, rectangle/skew parallelepiped surfaces (slant height and special right triangle), prism triangle/regular hexagon, circular cylinder with diameter/h/r scaling, tent/building air model, graduated markings, all families §9.1. Uniform volume r³, surface r², partial r and mixed abc via boxes with Jordan assumptions, nD and 4D exercises §9.2. Cone/pyramid definition segments, cross-section factor and area ratio, two symmetry cube decompositions (center-six, corner-three), partial dilation and shear, arbitrary base approximation, skew/non-skew and slant, pyramid surface with regular hexagon/right apex conditions and equilateral lateral faces, model ambiguous historic base-area vs side length (220 m² vs220m) separated, frustum top and remaining, all families §9.3. Ball/sphere distinction, unit hemisphere slices lower/radius upper/lower endpoint, n=6 details, lower-upper gap π/n, simpler stair sum k/n→1/2 and square pyramid staircase sum k²/n³→1/3, exact sum formula via telescoping, squeeze then scaling (correct source theorem reference 9-4 not 9-7), volume formula validates previous R1 unit-ball assumption. Alternative annulus circumference and smooth sphere shell inner/outer bounds with explicit approximation status, expansions quadratic/cubic and ∆V/h limit, area sphere, full powers4/5 terminal exercises. 143 latihan,25 evaluasi,168 pembahasan,198 perhitungan eksak, konsep/bukti/limit ditinjau; 4 SVG orisinal valid XML. Formal calculus limit and volume integration later."
+  },
+  "R8 10.1": {
+    "source_pages": "295–301",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "1. Titik, arah, dan vektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "2. Operasi vektor dan hukum parallelogram"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "3. Translasi, refleksi dan hukum pemetaan (R1 §9.2)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "4. Dot product"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "5. Orthogonality and geometrical meaning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "6. Projection onto direction"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§10.1–10.4 hlm. 295–312 hingga heading §10.5 (PDF 307–324), R1 §9.2 hlm. 218–228 (PDF 234–244 hingga akhir) dibaca utuh termasuk seluruh latihan dan proyek 3D. Vektor terletak displacement vs point relative origin, operasi komponen add/sub/scalar dan hukum bilangan, parallelogram law addition/subtraction urutan benar dan collinear degenerate, parameter garis A+tB, model velocity wind vs force dikoreksi, semua keluarga plot/operasi R8 §10.1 dan R1 §9.2. R1 translation/isometry/inverse/composition, image circle/disc/sphere/ball dua arah, reflection through origin/center arbitrary/axes, fixed points, conjugation scale/reflection of translation, dilation center, unit basis, square/rectangle coordinates and scaling, normalize, nD and integrated previous mixed volume exercise. Dot product scalar SP1–4 proofs all dimensions, expansions, type error triple dot, norm/distance, perpendicular iff equal norms and dot0, zero vector algebraic vs geometric, all perpendiculars ±rotation same length located vectors, closure scalar/add, noncancellation and construction, Pythagoras analytic, parallelogram squared, orthogonal linear independence. Projection coefficient unique with positive norm denominator, signed length vs nonunit multiplier, residual, basis/unit case, 4 source exercises each family; nearest/scale invariance and constrained projection developed. R8 §§10.5–10.7 remain open. 141 latihan,25 evaluasi,166 pembahasan,282 perhitungan koordinat/norm/dot eksak, konsep dan bukti ditinjau; tiga SVG valid XML."
+  },
+  "R8 10.2": {
+    "source_pages": "301–304",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "1. Titik, arah, dan vektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "2. Operasi vektor dan hukum parallelogram"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "3. Translasi, refleksi dan hukum pemetaan (R1 §9.2)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "4. Dot product"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "5. Orthogonality and geometrical meaning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "6. Projection onto direction"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§10.1–10.4 hlm. 295–312 hingga heading §10.5 (PDF 307–324), R1 §9.2 hlm. 218–228 (PDF 234–244 hingga akhir) dibaca utuh termasuk seluruh latihan dan proyek 3D. Vektor terletak displacement vs point relative origin, operasi komponen add/sub/scalar dan hukum bilangan, parallelogram law addition/subtraction urutan benar dan collinear degenerate, parameter garis A+tB, model velocity wind vs force dikoreksi, semua keluarga plot/operasi R8 §10.1 dan R1 §9.2. R1 translation/isometry/inverse/composition, image circle/disc/sphere/ball dua arah, reflection through origin/center arbitrary/axes, fixed points, conjugation scale/reflection of translation, dilation center, unit basis, square/rectangle coordinates and scaling, normalize, nD and integrated previous mixed volume exercise. Dot product scalar SP1–4 proofs all dimensions, expansions, type error triple dot, norm/distance, perpendicular iff equal norms and dot0, zero vector algebraic vs geometric, all perpendiculars ±rotation same length located vectors, closure scalar/add, noncancellation and construction, Pythagoras analytic, parallelogram squared, orthogonal linear independence. Projection coefficient unique with positive norm denominator, signed length vs nonunit multiplier, residual, basis/unit case, 4 source exercises each family; nearest/scale invariance and constrained projection developed. R8 §§10.5–10.7 remain open. 141 latihan,25 evaluasi,166 pembahasan,282 perhitungan koordinat/norm/dot eksak, konsep dan bukti ditinjau; tiga SVG valid XML."
+  },
+  "R8 10.3": {
+    "source_pages": "304–309",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "1. Titik, arah, dan vektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "2. Operasi vektor dan hukum parallelogram"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "3. Translasi, refleksi dan hukum pemetaan (R1 §9.2)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "4. Dot product"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "5. Orthogonality and geometrical meaning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "6. Projection onto direction"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§10.1–10.4 hlm. 295–312 hingga heading §10.5 (PDF 307–324), R1 §9.2 hlm. 218–228 (PDF 234–244 hingga akhir) dibaca utuh termasuk seluruh latihan dan proyek 3D. Vektor terletak displacement vs point relative origin, operasi komponen add/sub/scalar dan hukum bilangan, parallelogram law addition/subtraction urutan benar dan collinear degenerate, parameter garis A+tB, model velocity wind vs force dikoreksi, semua keluarga plot/operasi R8 §10.1 dan R1 §9.2. R1 translation/isometry/inverse/composition, image circle/disc/sphere/ball dua arah, reflection through origin/center arbitrary/axes, fixed points, conjugation scale/reflection of translation, dilation center, unit basis, square/rectangle coordinates and scaling, normalize, nD and integrated previous mixed volume exercise. Dot product scalar SP1–4 proofs all dimensions, expansions, type error triple dot, norm/distance, perpendicular iff equal norms and dot0, zero vector algebraic vs geometric, all perpendiculars ±rotation same length located vectors, closure scalar/add, noncancellation and construction, Pythagoras analytic, parallelogram squared, orthogonal linear independence. Projection coefficient unique with positive norm denominator, signed length vs nonunit multiplier, residual, basis/unit case, 4 source exercises each family; nearest/scale invariance and constrained projection developed. R8 §§10.5–10.7 remain open. 141 latihan,25 evaluasi,166 pembahasan,282 perhitungan koordinat/norm/dot eksak, konsep dan bukti ditinjau; tiga SVG valid XML."
+  },
+  "R8 10.4": {
+    "source_pages": "309–312",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "1. Titik, arah, dan vektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "2. Operasi vektor dan hukum parallelogram"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "3. Translasi, refleksi dan hukum pemetaan (R1 §9.2)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "4. Dot product"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "5. Orthogonality and geometrical meaning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "6. Projection onto direction"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§10.1–10.4 hlm. 295–312 hingga heading §10.5 (PDF 307–324), R1 §9.2 hlm. 218–228 (PDF 234–244 hingga akhir) dibaca utuh termasuk seluruh latihan dan proyek 3D. Vektor terletak displacement vs point relative origin, operasi komponen add/sub/scalar dan hukum bilangan, parallelogram law addition/subtraction urutan benar dan collinear degenerate, parameter garis A+tB, model velocity wind vs force dikoreksi, semua keluarga plot/operasi R8 §10.1 dan R1 §9.2. R1 translation/isometry/inverse/composition, image circle/disc/sphere/ball dua arah, reflection through origin/center arbitrary/axes, fixed points, conjugation scale/reflection of translation, dilation center, unit basis, square/rectangle coordinates and scaling, normalize, nD and integrated previous mixed volume exercise. Dot product scalar SP1–4 proofs all dimensions, expansions, type error triple dot, norm/distance, perpendicular iff equal norms and dot0, zero vector algebraic vs geometric, all perpendiculars ±rotation same length located vectors, closure scalar/add, noncancellation and construction, Pythagoras analytic, parallelogram squared, orthogonal linear independence. Projection coefficient unique with positive norm denominator, signed length vs nonunit multiplier, residual, basis/unit case, 4 source exercises each family; nearest/scale invariance and constrained projection developed. R8 §§10.5–10.7 remain open. 141 latihan,25 evaluasi,166 pembahasan,282 perhitungan koordinat/norm/dot eksak, konsep dan bukti ditinjau; tiga SVG valid XML."
+  },
+  "R1 9.2": {
+    "source_pages": "218–228",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "1. Titik, arah, dan vektor"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "2. Operasi vektor dan hukum parallelogram"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "3. Translasi, refleksi dan hukum pemetaan (R1 §9.2)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "4. Dot product"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "5. Orthogonality and geometrical meaning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "6. Projection onto direction"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch09-02a-vectors-dot-projection.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §§10.1–10.4 hlm. 295–312 hingga heading §10.5 (PDF 307–324), R1 §9.2 hlm. 218–228 (PDF 234–244 hingga akhir) dibaca utuh termasuk seluruh latihan dan proyek 3D. Vektor terletak displacement vs point relative origin, operasi komponen add/sub/scalar dan hukum bilangan, parallelogram law addition/subtraction urutan benar dan collinear degenerate, parameter garis A+tB, model velocity wind vs force dikoreksi, semua keluarga plot/operasi R8 §10.1 dan R1 §9.2. R1 translation/isometry/inverse/composition, image circle/disc/sphere/ball dua arah, reflection through origin/center arbitrary/axes, fixed points, conjugation scale/reflection of translation, dilation center, unit basis, square/rectangle coordinates and scaling, normalize, nD and integrated previous mixed volume exercise. Dot product scalar SP1–4 proofs all dimensions, expansions, type error triple dot, norm/distance, perpendicular iff equal norms and dot0, zero vector algebraic vs geometric, all perpendiculars ±rotation same length located vectors, closure scalar/add, noncancellation and construction, Pythagoras analytic, parallelogram squared, orthogonal linear independence. Projection coefficient unique with positive norm denominator, signed length vs nonunit multiplier, residual, basis/unit case, 4 source exercises each family; nearest/scale invariance and constrained projection developed. R8 §§10.5–10.7 remain open. 141 latihan,25 evaluasi,166 pembahasan,282 perhitungan koordinat/norm/dot eksak, konsep dan bukti ditinjau; tiga SVG valid XML."
   }
 }
