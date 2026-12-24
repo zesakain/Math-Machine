@@ -175051,6 +175051,3665 @@ Target 64/80 poin dan minimal 14/20 pada tiap kelompok. Tantangan T1–T2 merupa
 
 Kredit R4 Spivak Ch16 hlm.324–329 dan Ch21 hlm.442–451, R7 Courant–Robbins VIII Supplement §4 hlm.482–486. Semua latihan, angka dan rumusan pembahasan orisinal berdasarkan struktur pembuktian yang telah dipelajari. Status aritmetika yang tidak dibuktikan atau masalah histori tidak diklaim selesai dari heuristik. Tujuan latihan adalah kemampuan memisahkan bukti, conjecture, dan perkiraan numerik.
 
+### Lapangan bilangan, perluasan dan batas aturan aljabar
+
+Selama mempelajari kalkulus kita memakai bilangan rasional, real dan kompleks. Masing-masing memiliki penjumlahan, perkalian, pengurangan, serta pembagian oleh unsur bukan nol.
+
+Tetapi sifat-sifat tersebut dapat dinyatakan tanpa terlebih dahulu menentukan apakah unsur-unsurnya berupa bilangan real.
+
+Pada bab ini kita mengabstraksi aturan tersebut agar dapat membedakan sifat yang berlaku untuk semua sistem aritmetika dari sifat yang khusus bagi bilangan real.
+
+#### 1. Lapangan, karakteristik dan urutan
+
+##### Definisi lapangan
+
+Lapangan (bahasa Inggris *field*) adalah himpunan $F$ yang diberi dua operasi biner, penjumlahan dan perkalian, dengan beberapa aturan.
+
+Operasi biner adalah fungsi dari $F\times F$ ke $F$: menggabungkan dua unsur selalu menghasilkan unsur di dalam himpunan itu. Ini disebut ketertutupan operasi.
+
+Aksioma lapangan adalah:
+
+- Penjumlahan asosiatif: $(a+b)+c=a+(b+c)$.
+- Ada identitas penjumlahan $0$, dengan $a+0=a$.
+- Setiap $a$ mempunyai invers penjumlahan $-a$, dengan $a+(-a)=0$.
+- Penjumlahan komutatif: $a+b=b+a$.
+- Perkalian asosiatif: $(ab)c=a(bc)$.
+- Ada identitas perkalian $1\ne0$, dengan $a\cdot1=a$.
+- Setiap $a\ne0$ mempunyai invers perkalian $a^{-1}$, dengan $aa^{-1}=1$.
+- Perkalian komutatif: $ab=ba$.
+- Perkalian distributif terhadap penjumlahan: $a(b+c)=ab+ac$.
+
+Kata *asosiatif* berasal dari gagasan pengelompokan, *komutatif* dari gagasan pertukaran, dan *distributif* dari gagasan pembagian. Aturan ini menyatakan secara terpisah apakah pengelompokan, pertukaran, dan penyebaran perkalian sah.
+
+Kata *aksioma* berasal dari Yunani *axiōma*, hal yang dianggap layak diterima sebagai dasar. Aksioma lapangan bukan teorema tentang setiap himpunan; ia adalah syarat untuk suatu struktur agar disebut lapangan.
+
+Bilangan rasional $\mathbb Q$, real $\mathbb R$, dan kompleks $\mathbb C$ adalah contoh lapangan dengan operasi biasa.
+
+Bilangan bulat $\mathbb Z$ bukan lapangan karena unsur 2 tidak memiliki invers perkalian di dalam $\mathbb Z$.
+
+##### Akibat aksioma, bukan aksioma tambahan
+
+Contoh penting: $a\cdot0=0$.
+
+Dari distributivitas,
+
+```math
+a\cdot0=a(0+0)=a\cdot0+a\cdot0.
+```
+
+Tambahkan invers penjumlahan dari $a\cdot0$ pada kedua ruas. Diperoleh $a\cdot0=0$.
+
+Selanjutnya, jika $ab=0$ dan $a\ne0$, kalikan kedua ruas dengan $a^{-1}$:
+
+```math
+b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}0=0.
+```
+
+Jadi lapangan tidak mempunyai pembagi nol: dua unsur tidak nol tidak dapat menghasilkan nol saat dikalikan.
+
+Kita juga memperoleh aturan pembatalan. Jika $ax=ay$ dan $a\ne0$, maka $a(x-y)=0$, sehingga $x=y$.
+
+Identitas dan invers unik. Misalnya jika $b,c$ keduanya invers perkalian dari $a\ne0$, maka $b=b(ac)=(ba)c=c$. Keunikan identitas penjumlahan dan invers penjumlahan dibuktikan serupa.
+
+##### Struktur yang berbeda representasi
+
+Pertimbangkan himpunan pasangan diagonal $D=\{(x,x):x\in\mathbb R\}$. Gunakan operasi koordinat demi koordinat:
+
+```math
+(x,x)+(y,y)=(x+y,x+y),\qquad
+(x,x)(y,y)=(xy,xy).
+```
+
+Identitasnya $(0,0)$ dan $(1,1)$. Invers unsur bukan nol $(x,x)$ ialah $(1/x,1/x)$.
+
+Semua aksioma diwarisi dari struktur real. Pemetaan $x\mapsto(x,x)$ merupakan bijeksi yang mempertahankan kedua operasi. Ini menunjukkan bahwa lapangan adalah struktur aljabar; representasi objek tidak harus sama dengan bilangan real untuk memiliki perilaku lapangan yang sama.
+
+##### Karakteristik
+
+Pada lapangan $F$, tulis
+
+```math
+n\cdot1=\underbrace{1+\cdots+1}_{n\text{ kali}}.
+```
+
+Bilangan $n$ pada ruas kiri adalah bilangan asli biasa yang menghitung pengulangan. Ia belum tentu sama dengan objek bilangan bulat biasa di dalam $F$.
+
+Distributivitas memberi
+
+```math
+(m\cdot1)(n\cdot1)=(mn)\cdot1.
+```
+
+Jika tidak ada $n\gt 0$ dengan $n\cdot1=0$, karakteristik lapangan didefinisikan sebagai nol.
+
+Jika ada, ambil bilangan positif terkecil $p$ dengan $p\cdot1=0$. Bilangan ini tidak mungkin satu karena $1\ne0$.
+
+Andaikan $p$ komposit, sehingga $p=mn$ dengan $1\lt m,n\lt p$. Maka $(m\cdot1)(n\cdot1)=0$. Karena lapangan tidak memiliki pembagi nol, salah satu faktor harus nol. Ini bertentangan dengan minimalitas $p$.
+
+Jadi karakteristik lapangan adalah nol atau bilangan prima.
+
+Kata *karakteristik* berarti sifat pembeda suatu struktur. Di sini ia mengukur kapan pengulangan penjumlahan identitas perkalian pertama kali kembali menjadi nol.
+
+Pada karakteristik nol, pemetaan bilangan bulat $n\mapsto n\cdot1$ (dengan invers penjumlahan untuk $n\lt 0$) injektif. Ia mempertahankan penjumlahan dan perkalian. Karena $q\cdot1\ne0$ untuk bilangan bulat $q\ne0$, pemetaan diperluas ke salinan bilangan rasional melalui $p/q\mapsto(p\cdot1)(q\cdot1)^{-1}$. Persamaan dua pecahan diverifikasi dengan perkalian silang.
+
+Jika lapangan berhingga, barisan $1,2\cdot1,3\cdot1,\ldots$ hanya dapat mengambil sejumlah berhingga nilai. Dua nilai dengan indeks berbeda $m\gt n$ harus sama, sehingga $(m-n)\cdot1=0$. Maka lapangan berhingga memiliki karakteristik prima.
+
+Untuk karakteristik dua, $1+1=0$. Dari distributivitas, $x+x=(1+1)x=0$ untuk semua $x$. Sebaliknya, jika ada $x\ne0$ dengan $x+x=0$, kalikan persamaan dengan $x^{-1}$ untuk memperoleh $1+1=0$.
+
+##### Lapangan berhingga dengan dua atau tiga unsur
+
+Dalam aritmetika modulo bilangan prima $p$, dua bilangan bulat dianggap ekuivalen jika selisihnya habis dibagi $p$. Kelas ekuivalensi ditulis $[a]$. Penjumlahan dan perkalian didefinisikan
+
+```math
+[a]+[b]=[a+b],\qquad [a][b]=[ab].
+```
+
+Definisi ini tidak tergantung pemilihan wakil: jika $a-a'$ dan $b-b'$ kelipatan $p$, maka selisih jumlah dan selisih hasil kali juga kelipatan $p$.
+
+Aksioma asosiatif, komutatif dan distributif diwarisi dari bilangan bulat. Setiap unsur bukan nol mempunyai invers jika $p$ prima: untuk $a$ tidak habis dibagi $p$, identitas Bézout memberi bilangan bulat $u,v$ dengan $ua+vp=1$. Akibatnya $[u][a]=[1]$.
+
+Jadi $\mathbb F_p=\mathbb Z/p\mathbb Z$ adalah lapangan karakteristik $p$.
+
+Untuk $\mathbb F_2=\{0,1\}$, penjumlahan memenuhi $1+1=0$, dan $1\cdot1=1$.
+
+Untuk $\mathbb F_3=\{0,1,2\}$, $2+2=1$ dan $2\cdot2=1$. Invers perkalian 2 adalah 2.
+
+Berbeda dengan itu, modulo 4 bukan lapangan. Unsur $[2]\ne[0]$ tetapi $[2]^2=[4]=[0]$. Ia mempunyai pembagi nol dan tidak mungkin mempunyai invers perkalian.
+
+##### Empat unsur tidak sama dengan modulo empat
+
+Kita dapat membuat lapangan empat unsur, tetapi bukan melalui aritmetika modulo 4.
+
+Ambil simbol $u$ yang memenuhi $u^2+u+1=0$ di atas $\mathbb F_2$. Karena tanda minus sama dengan plus dalam karakteristik dua, hubungan ini adalah $u^2=u+1$.
+
+Polinomial $t^2+t+1$ tidak memiliki akar dalam $\mathbb F_2$: substitusi 0 dan 1 masing-masing memberi 1. Jadi polinomial itu irreducible, yakni tidak dapat difaktorkan menjadi dua polinomial nonkonstan berkoefisien dalam lapangan tersebut.
+
+Ambil semua bentuk $a+bu$ dengan $a,b\in\mathbb F_2$. Penjumlahan koefisien dilakukan modulo 2. Perkalian dikembangkan, lalu $u^2$ diganti $u+1$.
+
+Secara formal, ini adalah hasil bagi polinomial $\mathbb F_2[t]/(t^2+t+1)$. Setiap polinomial dapat dibagi dengan polinomial monik derajat dua tersebut sehingga sisa unik berbentuk $a+bt$. Mengganti suatu wakil dengan polinomial yang berbeda sebesar kelipatan $t^2+t+1$ tidak mengubah sisa penjumlahan atau perkalian. Maka asosiativitas dan distributivitas diwarisi dari operasi polinomial.
+
+Unsur-unsurnya tepat $0,1,u,1+u$. Selain $1^{-1}=1$, perhatikan
+
+```math
+u(1+u)=u+u^2=u+(u+1)=1.
+```
+
+Maka $u^{-1}=1+u$ dan $(1+u)^{-1}=u$. Semua unsur bukan nol memiliki invers.
+
+Lapangan ini ditulis $\mathbb F_4$ atau $\operatorname{GF}(4)$. Karakteristiknya dua, bukan empat. Jumlah unsur dan karakteristik merupakan dua besaran berbeda.
+
+##### Lapangan terurut
+
+Suatu lapangan terurut dilengkapi himpunan unsur positif $P$, dengan sifat berikut:
+
+- Untuk setiap $a$, tepat satu dari $a=0$, $a\in P$, atau $-a\in P$ berlaku.
+- Bila $a,b\in P$, maka $a+b\in P$.
+- Bila $a,b\in P$, maka $ab\in P$.
+
+Himpunan $P$ disebut kerucut positif. Kata *kerucut* mengacu pada sifat ketertutupan yang mengatur arah positif; kita tidak perlu membayangkan benda tiga dimensi.
+
+Definisikan $a\gt b$ jika $a-b\in P$. Dengan aksioma, relasi ini terurut total dan kompatibel dengan penjumlahan serta perkalian unsur positif.
+
+Sebagai contoh, bila $a\gt  b$, maka $(a+c)-(b+c)=a-b\in P$, sehingga $a+c\gt b+c$. Jika juga $c\gt 0$, maka $(a-b)c\in P$, sehingga $ac\gt bc$.
+
+Untuk setiap $a\ne0$, tepat satu dari $a,-a$ positif. Kuadratnya adalah $a^2=(-a)^2$, sehingga $a^2\gt 0$. Khususnya $1=1^2\gt 0$.
+
+Penjumlahan berulang dari 1 selalu positif, tidak pernah nol. Maka lapangan terurut memiliki karakteristik nol.
+
+Konsekuensinya, tidak ada lapangan berhingga yang dapat dijadikan lapangan terurut.
+
+Bilangan kompleks juga tidak dapat dijadikan lapangan terurut. Jika ada kerucut positif kompatibel, maka $i^2=-1\gt 0$. Tetapi $1\gt 0$ memaksa $-1\lt 0$. Kontradiksi.
+
+Lapangan pasangan diagonal di atas dapat diurutkan dengan $P_D=\{(x,x):x\gt 0\}$.
+
+##### Urutan, sifat Archimedean dan kelengkapan
+
+Lapangan terurut disebut Archimedean jika untuk setiap $x\gt 0$ dan setiap $y$ dalam lapangan, terdapat bilangan asli $n$ sehingga $(n\cdot1)x\gt y$.
+
+Nama Archimedean merujuk pada Archimedes dan gagasan bahwa kelipatan suatu besaran positif dapat melebihi besaran tetap mana pun.
+
+$\mathbb Q$ memiliki sifat ini. Misalnya jika $x\gt 0$ dan $y/x$ rasional, kita dapat memilih bilangan asli yang lebih besar dari hasil bagi tersebut. Tetapi aksioma terurut sendiri tidak memaksa sifat Archimedean.
+
+Sebagai contoh, pertimbangkan lapangan fungsi rasional $\mathbb Q(t)$, yaitu hasil bagi polinomial rasional dalam simbol formal $t$ dengan penyebut polinomial bukan nol. Kesetaraan hasil bagi didefinisikan melalui perkalian silang; semua invers unsur bukan nol tetap fungsi rasional.
+
+Urutkan dengan aturan: fungsi rasional bukan nol disebut positif jika nilainya sebagai fungsi real positif untuk semua nilai real $t$ yang cukup besar.
+
+Setiap fungsi rasional bukan nol memiliki tanda tetap pada akhirnya; ini ditentukan oleh koefisien utama pembilang dan penyebut. Jumlah dua fungsi positif pada akhirnya positif, demikian pula hasil kali. Kerucut positif memenuhi ketiga aksioma.
+
+Namun unsur $t$ lebih besar dari setiap bilangan asli $n$ dalam urutan ini, karena $t-n\gt 0$ untuk semua nilai real $t$ cukup besar. Dengan memilih $x=1,y=t$, tidak ada kelipatan asli dari 1 yang melebihi $t$. Jadi lapangan terurut ini tidak Archimedean.
+
+Sebuah lapangan terurut disebut lengkap jika setiap subset tak kosong yang terbatas di atas memiliki batas atas terkecil (supremum) di dalam lapangan.
+
+Lapangan lengkap terurut harus Archimedean. Jika kelipatan asli dari 1 terbatas di atas, supremumnya $s$ ada. Karena $s-1$ bukan batas atas, ada bilangan asli $n\gt s-1$, sehingga $n+1\gt s$. Ini bertentangan dengan $s$ sebagai batas atas.
+
+$\mathbb Q$ Archimedean tetapi tidak lengkap. Pertimbangkan rasional positif dengan kuadrat kurang dari dua; himpunan itu tidak kosong dan dibatasi di atas oleh 2. Jika supremum rasional $s$ ada, maka $1\le s\le2$.
+
+Jika $s^2\lt 2$, pilih rasional kecil $\delta\gt 0$ dengan $\delta\lt 1$ dan $(2s+1)\delta\lt 2-s^2$. Maka $(s+\delta)^2=s^2+2s\delta+\delta^2\lt 2$, sehingga $s+\delta$ melampaui batas atas. Jika $s^2\gt 2$, pilih $\delta\gt 0$ rasional dengan $\delta\lt s$ dan $2s\delta\lt s^2-2$. Maka $(s-\delta)^2\gt 2$, sehingga $s-\delta$ masih batas atas, bertentangan dengan minimalitas $s$. Jadi $s^2=2$, namun $\sqrt2$ irasional. Kontradiksi.
+
+Maka terurut, Archimedean, dan lengkap adalah sifat yang perlu dibedakan.
+
+#### 2. Perluasan kuadrat, akar dan kuaternion
+
+##### Lapangan yang memuat akar dua
+
+Ingat bukti irasionalitas $\sqrt2$. Andaikan $\sqrt2=m/n$ dengan $m,n$ bilangan bulat positif tanpa faktor bersama. Maka $m^2=2n^2$, sehingga $m$ genap (kuadrat bilangan ganjil tetap ganjil). Tulis $m=2k$; diperoleh $n^2=2k^2$ dan $n$ juga genap. Itu bertentangan dengan tidak adanya faktor bersama. Jadi $\sqrt2\notin\mathbb Q$.
+
+Pertanyaan alami: bisakah bilangan rasional dan $\sqrt2$ digabungkan menjadi suatu lapangan tanpa harus memasukkan semua bilangan real?
+
+Ambil himpunan
+
+```math
+\mathbb Q(\sqrt2)=\{a+b\sqrt2:a,b\in\mathbb Q\}.
+```
+
+Penjumlahan dan perkaliannya:
+
+```math
+\begin{aligned}
+(a+b\sqrt2)+(c+d\sqrt2)&=(a+c)+(b+d)\sqrt2,\\
+(a+b\sqrt2)(c+d\sqrt2)&=(ac+2bd)+(ad+bc)\sqrt2.
+\end{aligned}
+```
+
+Keduanya tetap berada dalam himpunan. Identitas 0 dan 1 serta invers penjumlahan juga ada. Karena himpunan merupakan subset bilangan real, aturan asosiatif, komutatif dan distributif diwarisi.
+
+Jika $a+b\sqrt2\ne0$, inversnya
+
+```math
+\frac1{a+b\sqrt2}=\frac{a-b\sqrt2}{a^2-2b^2}.
+```
+
+Penyebut tidak nol. Jika $b=0$, unsur bukan nol memaksa $a\ne0$. Jika $b\ne0$ dan $a^2=2b^2$, maka $(a/b)^2=2$, bertentangan dengan irasionalitas $\sqrt2$.
+
+Inilah lapangan; bilangan rasional sudah termuat sebagai unsur dengan $b=0$.
+
+Perluasan lapangan berarti membuat lapangan baru yang memuat salinan lapangan lama, sambil mempertahankan operasinya.
+
+##### Konstruksi umum dengan simbol akar
+
+Misalkan $F$ lapangan dan $c\in F$ tidak mempunyai akar kuadrat di $F$, yaitu tidak ada $r\in F$ dengan $r^2=c$.
+
+Ambil pasangan $F'=F\times F$ dengan operasi
+
+```math
+\begin{aligned}
+(a,b)+(s,t)&=(a+s,b+t),\\
+(a,b)(s,t)&=(as+cbt,at+bs).
+\end{aligned}
+```
+
+Tuliskan pasangan $(a,b)$ sebagai $a+bu$, dengan $u=(0,1)$. Hubungan $u^2=c$ diperoleh langsung dari operasi.
+
+Untuk memeriksa asosiativitas secara sistematis, bayangkan bentuk $a+bt$ sebagai polinomial formal modulo $t^2-c$. Pembagian polinomial monik menghasilkan sisa unik berderajat paling tinggi satu. Operasi pasangan tepat operasi sisa penjumlahan dan perkalian. Karena mengganti polinomial dengan wakil yang berbeda sebesar kelipatan $t^2-c$ tidak mengubah kelas hasil, asosiativitas, komutativitas dan distributivitas diwarisi.
+
+Identitas $(0,0)$ dan $(1,0)$. Invers penjumlahan $(-a,-b)$. Untuk pasangan bukan nol $(a,b)$, definisikan normanya
+
+```math
+N(a,b)=a^2-cb^2.
+```
+
+Norma dalam konteks ini adalah besaran aljabar, bukan norma panjang yang memerlukan nilai nonnegatif.
+
+Jika $b=0$, maka $a\ne0$ sehingga $a^2\ne0$. Jika $b\ne0$ dan $N=0$, maka $c=(a/b)^2$ memberi akar kuadrat $c$ di dalam $F$, bertentangan dengan hipotesis. Maka $N\ne0$ pada setiap pasangan bukan nol.
+
+Perkalian pasangan menunjukkan
+
+```math
+(a,b)(a,-b)=(N(a,b),0).
+```
+
+Karena $N$ dapat diinverskan di dalam $F$, invers pasangan ialah
+
+```math
+(a,b)^{-1}=\left(\frac aN,-\frac bN\right).
+```
+
+Ini melengkapi aksioma lapangan untuk $F'$.
+
+Pemetaan $a\mapsto(a,0)$ mempertahankan penjumlahan, perkalian, 0 dan 1, serta injektif, sehingga kita dapat mengidentifikasi $F$ dengan salinannya di $F'$. Unsur $u=(0,1)$ adalah akar kuadrat $c=(c,0)$.
+
+Konstruksi ini juga berlaku dalam karakteristik dua asalkan $c$ benar-benar tidak mempunyai akar kuadrat. Dalam karakteristik tersebut, $-b=b$ dan konjugat tidak membedakan kedua tanda. Pada $\mathbb F_2$ setiap unsur sudah mempunyai akar kuadrat, sehingga metode $u^2=c$ tidak memberikan perluasan kuadrat yang dibutuhkan untuk membuat $\mathbb F_4$; kita memakai polinomial $u^2+u+1$ seperti sebelumnya.
+
+##### Berapa banyak akar kuadrat?
+
+Dalam setiap lapangan, akar kuadrat nol hanya nol: $x^2=0$ mengakibatkan $x=0$ karena tidak ada pembagi nol.
+
+Jika $r^2=c\ne0$, setiap akar lain $s$ memenuhi
+
+```math
+0=s^2-r^2=(s-r)(s+r).
+```
+
+Karena tidak ada pembagi nol, $s=r$ atau $s=-r$.
+
+Jika karakteristik bukan dua, kedua akar berbeda: $r=-r$ akan mengakibatkan $(1+1)r=0$ meski $r\ne0$ dan $1+1\ne0$.
+
+Jika karakteristik dua, $r=-r$ untuk semua unsur, sehingga suatu unsur memiliki paling banyak satu akar kuadrat.
+
+##### Rumus kuadrat dan syarat pembagian
+
+Untuk persamaan $x^2+bx+c=0$ pada lapangan karakteristik bukan dua, lengkapi kuadrat:
+
+```math
+(2x+b)^2=b^2-4c.
+```
+
+Bilangan 2 di sini berarti $1+1$ dan 4 berarti $2\cdot2$. Jika diskriminan $b^2-4c$ memiliki akar kuadrat $r$, maka
+
+```math
+x=\frac{-b\pm r}{2}
+```
+
+memberi seluruh solusi.
+
+Tetapi dalam karakteristik dua, 2 adalah nol dan tidak dapat digunakan sebagai penyebut.
+
+Contoh di $\mathbb F_2$: diskriminan $b^2-4c$ untuk persamaan $x^2+x+1=0$ adalah satu, yang memiliki akar kuadrat satu. Meski demikian, baik 0 maupun 1 bukan solusi. Rumus biasa gagal karena pembagian dengan dua tidak terdefinisi.
+
+##### Sistem linear tetap dapat diselesaikan
+
+Untuk $a,b,c,d\in F$ dengan $\Delta=ad-bc\ne0$, sistem
+
+```math
+ax+by=r,\qquad cx+dy=s
+```
+
+memiliki solusi unik. Eliminasi seperti biasa memberi
+
+```math
+x=\frac{dr-bs}{\Delta},\qquad
+y=\frac{as-cr}{\Delta}.
+```
+
+Kita tidak menggunakan urutan atau sifat Archimedean, hanya operasi lapangan dan invers $\Delta$.
+
+Sebaliknya, jika bekerja pada himpunan yang bukan lapangan (misalnya modulo 4), determinan yang bukan nol belum cukup menjamin invers karena ia mungkin pembagi nol.
+
+##### Kuaternion: pembagian tanpa komutativitas
+
+Kuaternion adalah sistem yang terdiri atas empat komponen real. Nama *quaternion* berasal dari Latin *quaternio*, kumpulan empat.
+
+Tuliskan
+
+```math
+q=a+b\mathbf i+c\mathbf j+d\mathbf k,\quad a,b,c,d\in\mathbb R.
+```
+
+Aturan basis perkalian:
+
+```math
+\mathbf i^2=\mathbf j^2=\mathbf k^2=-1,
+```
+
+```math
+\mathbf i\mathbf j=\mathbf k,\quad
+\mathbf j\mathbf k=\mathbf i,\quad
+\mathbf k\mathbf i=\mathbf j,
+```
+
+dan ketiga perkalian terbalik memiliki tanda negatif. Perkalian didistribusikan atas penjumlahan.
+
+Aturan ini berbeda dari bilangan kompleks: $\mathbf i\mathbf j=\mathbf k$ tetapi $\mathbf j\mathbf i=-\mathbf k$.
+
+Bagaimana memastikan asosiativitas meski aturan perkalian tampak rumit? Kita dapat merepresentasikan kuaternion melalui matriks kompleks
+
+```math
+\Phi(q)=
+\begin{pmatrix}
+a+bi & c+di\\
+-c+di & a-bi
+\end{pmatrix},
+```
+
+dengan $i$ di matriks adalah unit imajiner kompleks.
+
+Matriks basis adalah
+
+```math
+I_2,\quad
+\Phi(\mathbf i)=\begin{pmatrix}i&0\\0&-i\end{pmatrix},\quad
+\Phi(\mathbf j)=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+\Phi(\mathbf k)=\begin{pmatrix}0&i\\i&0\end{pmatrix}.
+```
+
+Perkalian matriks menunjukkan kesembilan produk basis mengikuti aturan di atas. Misalnya $\Phi(\mathbf i)\Phi(\mathbf j)=\Phi(\mathbf k)$, sedangkan urutan terbalik menghasilkan $-\Phi(\mathbf k)$.
+
+Karena hasil kali basis tetap berada dalam rentang linear real empat matriks itu, himpunan representasi matriks tertutup terhadap perkalian. Pemetaan $\Phi$ injektif: matriks nol memaksa semua koefisien nol. Maka asosiativitas dan distributivitas perkalian kuaternion mengikuti dari perkalian matriks.
+
+Jika ingin bentuk eksplisit, hasil kali $q=(a,b,c,d)$ dan $r=(e,f,g,h)$ adalah
+
+```math
+qr=(ae-bf-cg-dh,\ af+be+ch-dg,\ ag+ce+df-bh,\ ah+de+bg-cf).
+```
+
+Rumus koordinat ini dapat diperoleh dari aturan basis dengan distribusi, bukan asumsi perkalian koordinat demi koordinat.
+
+##### Konjugat, norma kuadrat dan invers
+
+Definisikan konjugat
+
+```math
+\overline q=a-b\mathbf i-c\mathbf j-d\mathbf k.
+```
+
+Suku silang antara $\mathbf i,\mathbf j,\mathbf k$ saling menghapus karena urutan berlawanan memiliki tanda berlawanan.
+
+```math
+q\overline q=\overline q q=a^2+b^2+c^2+d^2.
+```
+
+Untuk $q\ne0$, ruas kanan positif. Karena bilangan real berada di pusat perkalian (komutatif dengan setiap kuaternion),
+
+```math
+q^{-1}=\frac{\overline q}{a^2+b^2+c^2+d^2}.
+```
+
+Ini invers dua sisi. Jadi setiap kuaternion bukan nol dapat dibalik.
+
+Kuaternion memenuhi semua aksioma lapangan kecuali komutativitas perkalian. Struktur seperti ini disebut gelanggang pembagian (*division ring*), kadang disebut lapangan miring. Ia bukan lapangan dalam definisi komutatif kita.
+
+Dalam perkalian nonkomutatif, urutan invers penting:
+
+```math
+(qr)^{-1}=r^{-1}q^{-1},
+```
+
+bukan secara umum $q^{-1}r^{-1}$. Periksa kedua sisi invers dengan asosiativitas dan aturan pembatalan.
+
+##### Makna abstraksi bagi kalkulus
+
+Pada lapangan terurut lengkap, konsep ketaksamaan, supremum dan limit memperoleh dasar aritmetis yang sesuai untuk kalkulus real. Lapangan lain mungkin memiliki operasi penjumlahan dan perkalian yang sah tetapi tanpa urutan. Gelanggang pembagian bahkan dapat kehilangan komutativitas.
+
+Dari sudut epistemologi, yaitu kajian dasar pengetahuan dan pembuktiannya, kita harus menyebut aksioma yang digunakan saat menarik suatu kesimpulan. Aturan pembagian dengan dua menggunakan syarat karakteristik bukan dua; perbandingan memakai struktur terurut; dan komutativitas menentukan apakah kita boleh menukar faktor. Notasi serupa tidak menjamin perilaku matematis identik.
+
+#### Latihan bertahap
+
+Hitung operasi modulo secara eksak. Pada pertanyaan tentang lapangan, tunjukkan kondisi yang berlaku atau gagal, bukan hanya mengandalkan nama struktur.
+
+
+1. Jelaskan mengapa $\mathbb Z$ bukan lapangan.
+2. Buktikan aksioma lapangan mengakibatkan $a(-b)=-(ab)$.
+3. Buktikan bahwa dalam lapangan $ab=0$ mengakibatkan $a=0$ atau $b=0$.
+4. Buktikan invers penjumlahan unik.
+5. Buktikan bahwa invers perkalian unsur bukan nol unik.
+6. Tentukan nol, satu, dan invers perkalian $(3,3)$ dalam lapangan pasangan diagonal.
+7. Buktikan pemetaan $a\mapsto(a,a)$ mempertahankan operasi dan merupakan bijeksi dari $\mathbb R$ ke pasangan diagonal.
+8. Hitung $(3\cdot1)(4\cdot1)$ dalam lapangan apa pun.
+9. Buktikan karakteristik positif tidak dapat bernilai 6.
+10. Hitung semua jumlah dan hasil kali yang melibatkan $1,2$ di $\mathbb F_3$.
+11. Tentukan invers 2 dalam $\mathbb F_5$.
+12. Tentukan invers 3 dalam $\mathbb F_7$.
+13. Hitung $[8]+[11]$ dan $[8][11]$ di $\mathbb F_5$.
+14. Berikan pembagi nol di $\mathbb Z/6\mathbb Z$.
+15. Jelaskan mengapa semua lapangan berhingga memiliki karakteristik positif.
+16. Jika $a+a=0$ untuk suatu $a\ne0$, tentukan karakteristik lapangan.
+17. Hitung $2\cdot1$ dan $4\cdot1$ di $\mathbb F_3$.
+18. Di $\mathbb F_4$ dengan $u^2=u+1$, hitung $u^3$.
+19. Hitung $(1+u)^2$ di $\mathbb F_4$.
+20. Hitung $(u+1)+u$ di $\mathbb F_4$.
+21. Tentukan karakteristik $\mathbb F_4$ dan jelaskan mengapa bukan empat.
+22. Buktikan $t^2+t+1$ irreducible pada $\mathbb F_2$.
+23. Tentukan invers setiap unsur bukan nol pada $\mathbb F_4$.
+24. Tunjukkan $1\gt 0$ dalam sembarang lapangan terurut.
+25. Buktikan bahwa lapangan karakteristik tiga tidak dapat terurut.
+26. Buktikan secara langsung bahwa $\mathbb C$ tidak dapat menjadi lapangan terurut.
+27. Beri contoh kerucut positif untuk lapangan pasangan diagonal.
+28. Pada $\mathbb Q(t)$ dengan urutan akhirnya positif, tentukan tanda $t-10$ dan $1-t$.
+29. Jelaskan mengapa $\mathbb Q(t)$ pada soal 28 tidak Archimedean.
+30. Buktikan lapangan lengkap terurut memiliki sifat Archimedean.
+31. Hitung $(2+\sqrt2)+(3-4\sqrt2)$.
+32. Hitung $(3+2\sqrt2)(1-\sqrt2)$.
+33. Hitung invers $3+\sqrt2$ dalam bentuk $a+b\sqrt2$.
+34. Hitung invers $1-\sqrt2$ dalam bentuk $a+b\sqrt2$.
+35. Jelaskan mengapa $a^2-2b^2$ tidak mungkin nol ketika $a+b\sqrt2\ne0$ dan $a,b$ rasional.
+36. Pada $\mathbb Q(\sqrt3)$, hitung $(2+\sqrt3)(1+2\sqrt3)$.
+37. Tentukan invers $2+\sqrt3$.
+38. Dalam perluasan $u^2=c$, buktikan $(a,b)(a,-b)=(a^2-cb^2,0)$.
+39. Mengapa asumsi $c$ tidak memiliki akar di $F$ menjamin norma setiap pasangan bukan nol tidak nol?
+40. Tentukan semua akar kuadrat nol dalam suatu lapangan.
+41. Tentukan semua akar kuadrat $1$ di $\mathbb F_5$.
+42. Tentukan semua akar kuadrat $1$ di $\mathbb F_2$.
+43. Selesaikan $x^2+2x+2=0$ di $\mathbb F_5$.
+44. Tunjukkan persamaan $x^2+x+1=0$ tidak memiliki solusi di $\mathbb F_2$ meski diskriminannya memiliki akar.
+45. Selesaikan sistem $x+y=1,\ x+2y=0$ di $\mathbb F_3$.
+46. Selesaikan sistem $2x+y=0,\ x+y=1$ di $\mathbb F_5$.
+47. Hitung determinan matriks $\begin{pmatrix}2&0\\0&1\end{pmatrix}$ di $\mathbb Z/4\mathbb Z$ dan jelaskan mengapa matriksnya tidak memiliki invers.
+48. Hitung seluruh sembilan hasil kali berurutan dari $\mathbf i,\mathbf j,\mathbf k$.
+49. Hitung $(1+\mathbf i)(1+\mathbf j)$ dan hasil kali dengan urutan terbalik.
+50. Hitung invers $1+\mathbf i+\mathbf j+\mathbf k$.
+51. Hitung invers dari $\mathbf i\mathbf j$ melalui aturan invers urutan terbalik.
+52. Verifikasi langsung $(2+\mathbf i)(2-\mathbf i)=5$.
+53. Hitung perkalian kuaternion $(1,1,0,0)$ dan $(1,0,1,0)$ dalam notasi empat komponen.
+54. Mengapa kuaternion bukan lapangan, meskipun semua unsur bukan nol memiliki invers?
+55. Hitung determinan matriks kompleks $\Phi(q)$ untuk $q=a+b\mathbf i+c\mathbf j+d\mathbf k$.
+
+#### Pembahasan latihan
+
+1. Unsur 2 tidak memiliki invers perkalian bilangan bulat: $2b=1$ mustahil untuk $b\in\mathbb Z$.
+2. $ab+a(-b)=a(b-b)=a0=0$. Karena invers penjumlahan unik, $a(-b)=-(ab)$.
+3. Jika $a\ne0$, kalikan dengan $a^{-1}$ untuk memperoleh $b=0$. Jika $a=0$, kesimpulan sudah berlaku.
+4. Jika $a+b=0$ dan $a+c=0$, maka $b=b+0=b+(a+c)=(b+a)+c=0+c=c$.
+5. Jika $ab=ac=1$, maka $b=b(ac)=(ba)c=c$.
+6. Nol $(0,0)$, satu $(1,1)$, invers $(1/3,1/3)$.
+7. Setiap pasangan diagonal berasal dari tepat satu $a$. Jumlah dan produk pasangan secara koordinat sama dengan pasangan dari jumlah dan produk $a$ dan $b$.
+8. Dari distributivitas, $(3\cdot1)(4\cdot1)=12\cdot1$. Hasil dapat nol atau unsur lain tergantung karakteristik.
+9. Jika 6 adalah indeks positif terkecil yang menghasilkan nol, maka $(2\cdot1)(3\cdot1)=0$. Kedua faktor bukan nol karena minimalitas, bertentangan dengan tidak adanya pembagi nol.
+10. Jumlah: $1+1=2$, $1+2=2+1=0$, $2+2=1$. Hasil kali: $1\cdot1=1$, $1\cdot2=2\cdot1=2$, $2\cdot2=1$.
+11. $2\cdot3=6\equiv1\pmod5$. Invers 3.
+12. $3\cdot5=15\equiv1\pmod7$. Invers 5.
+13. $8+11=19\equiv4\pmod5$ dan $88\equiv3\pmod5$.
+14. $[2]$ dan $[3]$ bukan nol, tetapi $[2][3]=[6]=[0]$.
+15. Nilai dari barisan $n\cdot1$ harus berulang karena jumlah unsur berhingga. Selisih dua indeks berbeda menghasilkan pengulangan positif yang bernilai nol.
+16. $a+a=(1+1)a=0$. Kalikan dengan $a^{-1}$ memberi $1+1=0$. Karena $1\ne0$, karakteristik dua.
+17. $2\cdot1=2$, $4\cdot1=1$.
+18. $u^3=u(u+1)=u^2+u=1$.
+19. $(1+u)^2=1+2u+u^2=1+0+(u+1)=u$.
+20. $1+u+u=1$.
+21. $1+1=0$ dan $1\ne0$. Karakteristik dua; jumlah unsur empat tidak menentukan bahwa karakteristiknya empat.
+22. Pada lapangan dengan dua unsur, substitusi 0 dan 1 sama-sama menghasilkan 1. Polinomial derajat dua tanpa akar tidak dapat difaktorkan menjadi dua faktor linear, sehingga irreducible.
+23. Invers 1 adalah 1; invers $u$ adalah $1+u$; invers $1+u$ adalah $u$.
+24. Kuadrat unsur bukan nol selalu positif, karena salah satu dari $a,-a$ positif. Ambil $a=1$.
+25. Jika terurut maka $1\gt 0$, sehingga $1+1+1\gt 0$. Dalam karakteristik tiga, jumlah tersebut nol, kontradiksi.
+26. $1\gt 0$ dan $i^2=-1\gt 0$ karena kuadrat unsur bukan nol positif. Tetapi kerucut positif tidak dapat memuat 1 dan -1 bersamaan. Kontradiksi.
+27. $P=\{(x,x):x\gt 0\}$ dengan operasi pasangan. Sifat trikotomi dan penutupan mengikuti struktur real.
+28. $t-10$ akhirnya positif; $1-t$ akhirnya negatif ketika $t$ cukup besar.
+29. $t-n\gt 0$ untuk tiap bilangan asli $n$. Jadi tidak ada $n\cdot1\gt t$, bertentangan dengan sifat Archimedean.
+30. Jika himpunan kelipatan asli 1 terbatas, supremumnya $s$ ada. $s-1$ bukan batas atas sehingga ada $n\gt s-1$, lalu $n+1\gt s$, kontradiksi. Maka kelipatan asli 1 tak terbatas; untuk $x\gt 0$ dan $y$, pilih $n\gt y/x$.
+31. $5-3\sqrt2$.
+32. $(3-4)+(2-3)\sqrt2=-1-\sqrt2$.
+33. Normanya $9-2=7$. Invers $(3-\sqrt2)/7$.
+34. Normanya $1-2=-1$. Invers $(1+\sqrt2)/(-1)=-1-\sqrt2$.
+35. Jika $b=0$, maka $a\ne0$, sehingga norma $a^2\ne0$. Jika $b\ne0$, norma nol mengakibatkan $(a/b)^2=2$, bertentangan dengan irasionalitas akar dua.
+36. $2+6+(4+1)\sqrt3=8+5\sqrt3$.
+37. Normanya $4-3=1$. Invers $2-\sqrt3$.
+38. Terapkan rumus perkalian pasangan: komponen pertama $a^2+c b(-b)=a^2-cb^2$; komponen kedua $a(-b)+ba=0$.
+39. Jika $b=0$, norma $a^2$ bukan nol karena pasangan bukan nol. Jika $b\ne0$, norma nol menimbulkan $c=(a/b)^2$, kontradiksi.
+40. Hanya nol, karena $x^2=0$ dan tidak adanya pembagi nol.
+41. $1$ dan $4=-1$, karena $1^2=4^2=1$ modulo 5, dan tidak ada akar ketiga dari faktorisasi.
+42. Hanya 1, karena $-1=1$ di karakteristik dua.
+43. Tulis diskriminan $2^2-4(2)=4-8=-4\equiv1$. Akar diskriminan $\pm1$. Invers 2 adalah 3, sehingga solusi $(-2+1)3=-3\equiv2$ dan $(-2-1)3=-9\equiv1$.
+44. Untuk $x=0$, nilai polinomial 1. Untuk $x=1$, nilai $1+1+1=1$. Diskriminan satu, tetapi rumus kuadrat membutuhkan pembagian dengan dua yang tidak ada.
+45. Kurangkan persamaan kedua dengan pertama: $y=-1=2$, lalu $x=1-2=-1=2$. Periksa $2+2=1$ dan $2+2(2)=0$ modulo 3.
+46. Kurangkan persamaan pertama dengan kedua: $x=-1=4$. Dari $x+y=1$, $y=-3=2$. Periksa $2(4)+2\equiv0$ dan $4+2\equiv1$.
+47. Determinan 2 modulo 4 bukan nol tetapi pembagi nol. Matriks tersebut mengirim vektor bukan nol $(2,0)$ ke nol, sehingga tidak dapat invertibel.
+48. Kuadrat masing-masing $-1$. $\mathbf i\mathbf j=\mathbf k$, $\mathbf j\mathbf k=\mathbf i$, $\mathbf k\mathbf i=\mathbf j$. Hasil terbalik masing-masing $-\mathbf k,-\mathbf i,-\mathbf j$.
+49. Urutan pertama $1+\mathbf i+\mathbf j+\mathbf k$. Urutan kedua $1+\mathbf i+\mathbf j-\mathbf k$. Berbeda.
+50. Norma kuadrat $4$. Invers $(1-\mathbf i-\mathbf j-\mathbf k)/4$.
+51. $\mathbf j^{-1}\mathbf i^{-1}=(-\mathbf j)(-\mathbf i)=\mathbf j\mathbf i=-\mathbf k$, sama dengan invers $\mathbf k$.
+52. Hasil $4-2\mathbf i+2\mathbf i-\mathbf i^2=5$.
+53. Dari soal 49, empat komponen $(1,1,1,1)$.
+54. Perkalian tidak komutatif, karena $\mathbf i\mathbf j\ne\mathbf j\mathbf i$. Satu aksioma lapangan komutatif gagal.
+55. Determinan $(a+bi)(a-bi)-(c+di)(-c+di)=a^2+b^2+c^2+d^2$. Positif untuk kuaternion bukan nol.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Berikan alasan aljabar yang sah dalam struktur terkait, terutama bila karakteristik bukan nol.
+
+1. Buktikan bahwa karakteristik lapangan adalah nol atau prima.
+2. Verifikasi sifat pembagian untuk $\mathbb F_3$ dan tunjukkan mengapa $\mathbb Z/4\mathbb Z$ bukan lapangan.
+3. Bangun $\mathbb F_4$ dari $\mathbb F_2$ menggunakan relasi $u^2+u+1=0$; hitung invers unsur bukan nol dan karakteristiknya.
+4. Buktikan lapangan terurut memiliki karakteristik nol dan jelaskan mengapa bilangan kompleks tidak dapat diberi urutan yang kompatibel.
+5. Beri contoh eksplisit lapangan terurut yang tidak Archimedean serta buktikan kegagalan sifat tersebut.
+6. Bangun perluasan kuadrat dari lapangan $F$ untuk unsur $c$ yang tidak memiliki akar di $F$. Buktikan keberadaan invers pasangan bukan nol.
+7. Tentukan invers $4+2\sqrt3$ dalam $\mathbb Q(\sqrt3)$ dan periksa dengan perkalian.
+8. Selesaikan $x^2+x+1=0$ di $\mathbb F_3$, lalu tunjukkan mengapa pendekatan rumus kuadrat biasa tidak berlaku di $\mathbb F_2$.
+9. Selesaikan sistem $2x+y=3,\ x+3y=2$ di $\mathbb F_7$, dan verifikasi hasilnya.
+10. Tunjukkan bahwa kuaternion memiliki invers dua sisi dan berikan contoh konkret tidak komutatif; nyatakan urutan invers dari hasil kali dua unsur bukan nol.
+
+#### Pembahasan evaluasi
+
+**1.** Jika tidak ada bilangan asli positif $n$ dengan $n\cdot1=0$, karakteristik nol. Jika ada, pilih yang terkecil $p$; $p\ne1$ sebab $1\ne0$. Andaikan komposit $p=mn$, $1\lt m,n\lt p$. Distributivitas memberi
+
+```math
+(m\cdot1)(n\cdot1)=p\cdot1=0.
+```
+
+Minimalitas membuat kedua faktor bukan nol. Ini bertentangan dengan tidak adanya pembagi nol dalam lapangan. Jadi $p$ prima.
+
+**2.** Dalam $\mathbb F_3$, unsur bukan nol 1 dan 2. Invers 1 adalah 1, sedangkan $2^2=4\equiv1\pmod3$. Operasi modulo mewarisi aturan penjumlahan, perkalian dan distributivitas bilangan bulat, sehingga semua aksioma lapangan dipenuhi. Dalam modulo 4, $2\ne0$ tetapi $2^2=0$. Jika 2 dapat diinverskan, perkalian dengan inversnya akan menghasilkan $2=0$, kontradiksi. Maka bukan lapangan.
+
+**3.** Polinomial $t^2+t+1$ tidak memiliki akar di $\mathbb F_2$, sehingga irreducible derajat dua. Ambil kelas sisa polinomial berbentuk $a+bu$. Operasi diturunkan dari polinomial dan reduksi $u^2=u+1$; ia terdefinisi baik karena wakil yang berbeda oleh kelipatan polinomial pembagi menghasilkan kelas sama. Unsur $0,1,u,1+u$. Invers 1 adalah 1, dan
+
+```math
+u(1+u)=u+u^2=u+(u+1)=1.
+```
+
+Jadi semua unsur bukan nol berinvers. Karena $1+1=0$, karakteristik dua.
+
+**4.** Dalam lapangan terurut, setiap kuadrat bukan nol positif. Maka $1=1^2\gt 0$. Penjumlahan berulang 1 tetap positif, tidak pernah nol. Karakteristik nol. Jika $\mathbb C$ terurut, $i^2=-1\gt 0$, sementara $1\gt 0$ memaksa $-1$ negatif. Aksioma kerucut positif dilanggar, sehingga tidak ada urutan lapangan demikian.
+
+**5.** Ambil $\mathbb Q(t)$, lapangan fungsi rasional, dengan unsur positif jika bernilai positif pada semua real $t$ yang cukup besar. Tanda setiap unsur bukan nol akhirnya tetap karena suku utama polinomial pembilang dan penyebut mendominasi. Jumlah serta perkalian dua fungsi akhirnya positif juga akhirnya positif. Jadi kerucut positif sah.
+
+Untuk setiap bilangan asli $n$, unsur $t-n$ akhirnya positif, sehingga $t\gt n$. Ambil $x=1$ dan $y=t$; tidak ada $n$ dengan $nx\gt y$. Lapangan terurut itu tidak Archimedean.
+
+**6.** Ambil pasangan $(a,b)$ dengan penjumlahan koordinat dan perkalian $(a,b)(s,t)=(as+cbt,at+bs)$. Asosiativitas dan aturan distributif berasal dari representasi polinomial modulo $t^2-c$, yang memiliki sisa unik berderajat paling tinggi satu. Jika $(a,b)\ne(0,0)$, norma $N=a^2-cb^2$ bukan nol: jika $b=0$, $a\ne0$; jika $b\ne0$, norma nol memberi $c=(a/b)^2$, dilarang hipotesis.
+
+```math
+(a,b)(a,-b)=(N,0).
+```
+
+Maka invers $(a/N,-b/N)$. Lapangan lama diinjeksi sebagai $(a,0)$, dan $(0,1)^2=(c,0)$.
+
+**7.** Norma $4^2-3\cdot2^2=16-12=4$. Invers $(4-2\sqrt3)/4=1-\sqrt3/2$. Perkalian memberi
+
+```math
+(4+2\sqrt3)(1-\sqrt3/2)=4-2\sqrt3+2\sqrt3-3=1.
+```
+
+**8.** Dalam $\mathbb F_3$, diskriminan $1-4=-3=0$. Invers dua adalah dua. Solusi $x=-1/2=-2=1$. Periksa $1^2+1+1=3=0$. Akar tunggal karena diskriminan nol. Di $\mathbb F_2$, 2 nol sehingga tidak berinvers; pembagian dengan dua dalam rumus tidak sah. Evaluasi $0$ dan $1$ masing-masing memberi 1, sehingga persamaan tidak memiliki akar di sana.
+
+**9.** Determinan $2\cdot3-1\cdot1=5$ bukan nol di $\mathbb F_7$, invers 5 adalah 3. Dengan eliminasi,
+
+```math
+x=(3\cdot3-1\cdot2)\cdot3=21=0,\qquad
+y=(2\cdot2-3\cdot1)\cdot3=3.
+```
+
+Periksa $2(0)+3=3$, dan $0+3(3)=9\equiv2\pmod7$.
+
+**10.** Untuk $q=a+b\mathbf i+c\mathbf j+d\mathbf k$, konjugat $\overline q=a-b\mathbf i-c\mathbf j-d\mathbf k$. Aturan basis menghasilkan $q\overline q=\overline q q=a^2+b^2+c^2+d^2=N\gt 0$ jika $q\ne0$. Skalar real komutatif, sehingga $q^{-1}=\overline q/N$ merupakan invers kiri dan kanan. Namun $\mathbf i\mathbf j=\mathbf k\ne-\mathbf k=\mathbf j\mathbf i$. Maka perkalian tidak komutatif, sehingga bukan lapangan. Urutan invers hasil kali $(qr)^{-1}=r^{-1}q^{-1}$ diperiksa melalui $(qr)(r^{-1}q^{-1})=1$ dan perkalian sebaliknya juga satu.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Jika soal 1–4 belum dikuasai, ulangi aksioma dan pisahkan sifat semua lapangan dari sifat lapangan terurut. Jika soal 6–10 belum benar, periksa syarat invers, pembagian dengan unsur bukan nol, dan urutan perkalian.
+
+#### Referensi dan audit cakupan
+
+R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 28 hlm. 581–587: aksioma lapangan, contoh $\mathbb Q(\sqrt2)$, lapangan pasangan diagonal, lapangan terurut, kelengkapan dan Archimedean; masalah tentang modulo 3 dan 4, lapangan empat unsur, karakteristik, sistem linear, akar kuadrat dan karakteristik dua, perluasan akar formal, serta kuaternion.
+
+Konstruksi $\mathbb F_4$ melalui hasil bagi polinomial ditambahkan sebagai penjelasan struktural terhadap tabel operasi sumber. Contoh lapangan fungsi rasional terurut menjelaskan peringatan sumber bahwa Archimedean tidak mengikuti hanya dari urutan. Representasi matriks kuaternion dipakai untuk membuktikan asosiativitas secara sistematis. Semua latihan dan penjelasan disusun baru. Konstruksi lengkap bilangan real dan keunikannya akan dibahas kemudian.
+
+### Bab 15.1 B — Membangun bilangan real dari potongan Dedekind
+
+**Unit:** CII15.03–05. **Prasyarat:** medan terurut, aritmetika dan keterurutan bilangan rasional, aksioma Archimedes untuk $\mathbb Q$, serta logika himpunan.
+
+Pada bab sebelumnya, kita mempelajari sifat medan terurut lengkap. Seluruh analisis memerlukan sebuah sistem bilangan yang memenuhi sifat tersebut.
+
+Sekarang pertanyaannya lebih mendasar: adakah sistem bilangan semacam itu? Kita tidak boleh menjawab dengan langsung menggunakan bilangan real yang sudah dikenal, karena justru keberadaannya sedang dibuktikan.
+
+Kita mulai hanya dengan $\mathbb Q$, medan bilangan rasional yang telah dikonstruksi. Urutan, penjumlahan, perkalian, dan sifat Archimedes untuk rasional telah tersedia. Pernyataan $\sqrt2$, $\pi$, dan limit real belum menjadi objek yang boleh dipakai dalam pembuktian keberadaan.
+
+#### Potongan Dedekind dan kelengkapan (CII15.03)
+
+##### Dari garis bilangan ke himpunan rasional
+
+Bayangkan sebuah garis yang hanya berisi bilangan rasional. Untuk menandai posisi $3/2$, kita tidak perlu menuliskan angka tersebut sebagai satu-satunya objek. Kita juga dapat mengumpulkan semua rasional yang lebih kecil darinya.
+
+```math
+D_{3/2}=\{q\in\mathbb Q:q\lt 3/2\}.
+```
+
+Himpunan itu tidak memiliki anggota terbesar: jika $q\lt 3/2$, rata-rata $q$ dan $3/2$ masih lebih kecil dari $3/2$ tetapi lebih besar dari $q$.
+
+Richard Dedekind memakai ide pemotongan garis rasional untuk mendefinisikan bilangan real. Kata *cut* dalam bahasa Inggris berarti potongan; *Schnitt* adalah istilah Jerman yang dipakai dalam konteks ini. Potongan bukan titik yang sudah ada, melainkan himpunan yang membagi rasional menjadi bagian bawah dan pelengkapnya.
+
+##### Definisi formal
+
+Sebuah **potongan Dedekind** adalah himpunan $A\subseteq\mathbb Q$ dengan empat sifat:
+
+1. $A\ne\varnothing$.
+2. $A\ne\mathbb Q$.
+3. Bila $x\in A$ dan $y\lt x$ rasional, maka $y\in A$ (tertutup ke bawah).
+4. Bila $x\in A$, ada rasional $y\in A$ dengan $x\lt y$ (tidak ada anggota terbesar).
+
+Definisikan $\mathcal R$ sebagai himpunan semua potongan. Simbol $A,B,C$ akan menyatakan potongan; $x,y,z,p,q$ menyatakan bilangan rasional. Himpunan anggota $\mathcal R$ akan dilambangkan $\mathcal S$.
+
+Potongan adalah objek matematika yang muncul dari himpunan bagian $\mathbb Q$. Belum ada jaminan bahwa semua objek tersebut bisa dijumlahkan atau dikalikan sehingga membentuk medan. Itulah pekerjaan kita berikutnya.
+
+**Contoh 1.** Himpunan $\{q:q\leq5\}$ gagal sifat keempat. Himpunan $\{q:q\lt 5\}$ berhasil.
+
+**Contoh 2.** Himpunan $\{q:-1\lt q\lt 2\}$ tidak kosong dan tidak sama dengan $\mathbb Q$, juga tidak memiliki terbesar. Tetapi gagal tertutup ke bawah.
+
+Jika $a\in A$ dan $b\notin A$, maka selalu $a\lt b$. Sebab $a=b$ mustahil, sedangkan $b\lt a$ akan memaksa $b\in A$. Jadi semua rasional di luar potongan merupakan batas atas bagi anggota potongan.
+
+##### Penyisipan rasional
+
+Untuk $r\in\mathbb Q$, definisikan
+
+```math
+\iota(r)=\{q\in\mathbb Q:q\lt r\}.
+```
+
+Empat sifat terbukti dari urutan rasional: $r-1$ masuk, $r$ tidak masuk, sifat bawah berasal dari transitivitas, dan rata-rata $(q+r)/2$ memberi anggota yang lebih besar.
+
+Sebelum konstruksi selesai, $r$ sebagai bilangan rasional dan $\iota(r)$ sebagai himpunan rasional adalah objek berbeda. Setelah kita membuktikan bahwa $\iota$ mempertahankan operasi medan dan urutan, kita boleh mengidentifikasi keduanya dalam notasi biasa.
+
+##### Membangun potongan untuk akar dua tanpa memakai akar dua
+
+Definisikan
+
+```math
+S=\{q\in\mathbb Q:q\lt 0\ \text{atau}\ q^2\lt 2\}.
+```
+
+Tidak ada simbol $\sqrt2$ dalam definisi itu.
+
+- $0$ dan semua rasional negatif masuk.
+- $2$ tidak masuk.
+- Jika $y\lt x$ dan $x\in S$, maka bila $y\lt 0$ langsung masuk. Bila $0\leq y\lt x$, kita tahu $x\gt 0$ dan $y^2\lt x^2\lt 2$.
+- Untuk membuktikan tidak ada terbesar, jika $x\lt 0$, ambil $0$. Jika $0\leq x$ dan $x^2\lt 2$, pilih rasional
+
+```math
+h=\frac{2-x^2}{2(x+2)}.
+```
+
+Nilainya positif dan paling besar $1/2$ karena pembilang paling besar dua dan penyebut paling kecil empat. Maka
+
+```math
+(x+h)^2-x^2=h(2x+h)\lt 2h(x+2)=2-x^2.
+```
+
+Jadi $x+h\in S$ dan $x+h\gt x$.
+
+Kita telah membangun sebuah anggota $\mathcal R$. Nanti, sesudah perkalian didefinisikan, kita buktikan $S^2=\iota(2)$. Baru saat itu sah menamainya "akar kuadrat positif dari dua".
+
+##### Urutan sebagai inklusi
+
+Untuk $A,B\in\mathcal R$, definisikan
+
+```math
+A\leq B\quad\Longleftrightarrow\quad A\subseteq B.
+```
+
+Untuk urutan ketat, $A\lt B$ berarti $A\subsetneq B$.
+
+Urutan ini total. Jika $A$ tidak termuat dalam $B$, pilih $x\in A\setminus B$. Setiap $y\in B$ memenuhi $y\lt x$ (karena $x\notin B$), maka $y\in A$. Jadi $B\subseteq A$. Dengan demikian, setiap dua potongan dapat dibandingkan.
+
+Refleksivitas, transitivitas, dan antisimetri mengikuti inklusi himpunan. Khususnya jika $r\lt s$ rasional, $\iota(r)$ termuat secara ketat dalam $\iota(s)$ karena $r$ masuk ke $\iota(s)$ tetapi tidak ke $\iota(r)$. Jadi penyisipan $\iota$ mempertahankan urutan dan injektif.
+
+##### Kelengkapan: supremum menjadi gabungan
+
+Kata *supremum* berasal dari bahasa Latin *supremus*, yang berarti tertinggi. Secara matematika, supremum adalah batas atas terkecil, belum tentu anggota himpunan.
+
+Misalkan $\mathcal S$ adalah himpunan tak kosong potongan dan memiliki batas atas $U\in\mathcal R$. Bentuk gabungan
+
+```math
+L=\bigcup_{A\in\mathcal S}A.
+```
+
+Periksa bahwa $L$ potongan.
+
+1. Ada anggota $A\in\mathcal S$ dan $A$ tak kosong. Maka gabungan tak kosong.
+2. Semua $A$ termuat dalam $U$, sehingga $L\subseteq U\ne\mathbb Q$.
+3. Jika $x\in L$, ia berada dalam suatu $A\in\mathcal S$. Setiap $y\lt x$ termasuk $A$, sehingga termasuk $L$.
+4. Untuk $x\in L$, gunakan tidak adanya anggota terbesar dalam $A$ yang memuat $x$ untuk memperoleh $y\gt x$ yang masih di $L$.
+
+Sekarang setiap $A\in\mathcal S$ termuat dalam $L$; jadi $L$ batas atas. Bila $V$ batas atas lain, setiap $A\subseteq V$ sehingga $L\subseteq V$. Maka $L$ merupakan batas atas terkecil.
+
+```math
+\sup\mathcal S=\bigcup_{A\in\mathcal S}A.
+```
+
+Kesimpulan ini diperoleh langsung dari konstruksi, bukan mengasumsikan aksioma kelengkapan lebih dulu.
+
+**Contoh 3.** Ambil $\mathcal S=\{\iota(r):r\in\mathbb Q,\ r^2\lt 2,\ r\geq0\}$. Kumpulan ini tak kosong dan dibatasi atas oleh $\iota(2)$. Gabungannya adalah $S$: setiap rasional negatif berada dalam $\iota(0)$, setiap $0\leq q\in S$ memiliki anggota $r\gt q$ yang masih berkuadrat kurang dari dua, dan setiap $q\lt r$ berada di $S$.
+
+**Peringatan tentang infimum.** Irisan potongan tidak selalu langsung menjadi potongan. Misalnya, $\bigcap_{n\geq1}\iota(1/n)=\{q:q\leq0\}$, yang memiliki terbesar. Infimum dapat dibuat dari supremum himpunan batas bawah (karena himpunan tersebut tak kosong dan dibatasi atas bila benda asal tak kosong dan dibatasi bawah). Sesudah invers aditif didefinisikan, tersedia pula rumus $\inf\mathcal S=-\sup(-\mathcal S)$.
+
+##### Apa yang kita ketahui sekarang?
+
+Sudah ada himpunan terurut lengkap $\mathcal R$. Tetapi mengatakan bahwa $\mathcal R$ adalah medan masih terlalu dini. Urutan inklusi tidak otomatis menyediakan operasi aritmetika.
+
+#### Penjumlahan, invers aditif, dan kompatibilitas urutan (CII15.04)
+
+##### Penjumlahan Minkowski
+
+Untuk dua potongan, definisikan
+
+```math
+A+B=\{a+b:a\in A,\ b\in B\}.
+```
+
+Penjumlahan di kanan berlangsung di $\mathbb Q$. Istilah penjumlahan Minkowski merujuk pada penjumlahan himpunan unsur demi unsur, dinamai dari Hermann Minkowski.
+
+Untuk membuktikan bahwa hasilnya potongan:
+
+- Tak kosong: pilih satu anggota masing-masing.
+- Bukan seluruh $\mathbb Q$: pilih $u\notin A$, $v\notin B$. Semua $a+b\lt u+v$, sehingga $u+v$ tidak masuk.
+- Tertutup ke bawah: jika $w\lt a+b$, maka $w-a\lt b$ dan $w-a\in B$. Karena $w=a+(w-a)$, $w$ masuk.
+- Tak punya terbesar: naikkan $a$ menjadi anggota $a'\gt a$ dari $A$, pertahankan $b$. Maka $a'+b\gt a+b$.
+
+Asosiativitas dan komutativitas berasal dari asosiativitas dan komutativitas rasional. Misalnya, anggota $(A+B)+C$ berbentuk $(a+b)+c=a+(b+c)$; karena semua pilihan unsur bebas, inklusi kedua arah berlaku.
+
+##### Nol sebagai identitas
+
+Definisikan $O=\iota(0)=\{q:q\lt 0\}$.
+
+Untuk $a\in A$ dan $b\in O$, $a+b\lt a$, sehingga $A+O\subseteq A$.
+
+Sebaliknya, ambil $x\in A$. Pilih $a'\in A$ dengan $a'\gt x$. Maka
+
+```math
+x=a'+(x-a'),\qquad x-a'\in O.
+```
+
+Jadi $A\subseteq A+O$, dan $A+O=A$. Sifat "tidak ada terbesar" benar-benar digunakan di sini.
+
+##### Lemma melintasi potongan dengan kisi aditif
+
+Kita memerlukan pendekatan yang terukur pada batas potongan tanpa menganggap batas itu sebagai bilangan real yang sudah tersedia.
+
+**Lemma.** Untuk sembarang potongan $A$ dan rasional $\delta\gt 0$, ada $a\in A$ dan $b\notin A$ dengan $b-a=\delta$. Lebih jauh, $b$ bisa dipilih bukan anggota terkecil pelengkap.
+
+Bukti dimulai dengan memilih $l\in A$ dan $u\notin A$. Sifat Archimedes dari $\mathbb Q$ memberikan bilangan bulat positif $N$ sehingga $l+N\delta\gt u$. Akibatnya $l+N\delta\notin A$.
+
+Lihat kisi terbatas $l,l+\delta,\ldots,l+N\delta$. Ada indeks positif terkecil $k$ yang anggotanya tidak masuk. Ambil
+
+```math
+a=l+(k-1)\delta,\qquad b=l+k\delta.
+```
+
+Jika $b$ bukan unsur terkecil pelengkap, selesai. Jika $b$ ternyata unsur terkecil pelengkap, pilih $a'\in A$ dengan $a'\gt a$, lalu $b'=b+(a'-a)$. Karena $b'\gt b$, maka $b'$ tidak masuk dan jelas bukan terkecil. Selain itu $b'-a'=\delta$.
+
+Kita menggunakan hanya langkah kisi berhingga dan sifat Archimedes rasional; tidak ada supremum real tersembunyi.
+
+##### Invers aditif
+
+Intuisi refleksi menawarkan himpunan $\{q:-q\notin A\}$. Tetapi jika $A=\iota(3)$, himpunan ini adalah $\{q:q\leq-3\}$, punya terbesar $-3$. Kita harus menghapus tepat ujung yang bermasalah.
+
+Sebuah definisi seragam tanpa menyebut keberadaan unsur terkecil:
+
+```math
+-A=\{q\in\mathbb Q:\ \text{ada }b\notin A\text{ dengan } b\lt -q\}.
+```
+
+Artinya $-q$ berada di pelengkap dan bukan anggota terkecilnya. Jika pelengkap tidak memiliki terkecil, cukup $-q\notin A$.
+
+Empat sifat:
+
+1. Ambil $b\notin A$. Rasional $q=-b-1$ masuk karena $b\lt -q$; jadi tidak kosong.
+2. Ambil $a\in A$. Maka $-a$ tidak masuk: tidak mungkin ada $b\notin A$ dengan $b\lt a$.
+3. Jika $q$ masuk dengan saksi $b\lt -q$ dan $r\lt q$, maka $b\lt -r$, sehingga $r$ masuk.
+4. Pilih $r$ rasional antara $q$ dan $-b$ (rata-ratanya cukup). Maka $r\gt q$ dan $b\lt -r$, sehingga $r$ masuk.
+
+Sekarang buktikan $A+(-A)=O$.
+
+Jika $a\in A$ dan $q\in -A$, ada $b\notin A$ dengan $b\lt -q$. Karena $a\lt b$, berlaku $a+q\lt 0$. Jadi hasil tambah termuat dalam $O$.
+
+Ambil sebaliknya sembarang $z\lt 0$. Gunakan lemma kisi dengan $\delta=-z\gt 0$. Diperoleh $a\in A,b\notin A$ yang bukan terkecil dan $b-a=-z$. Karena $b$ bukan terkecil pelengkap, $-b\in -A$. Akibatnya
+
+```math
+z=a-b=a+(-b)\in A+(-A).
+```
+
+Jadi invers aditif ada. Dalam grup komutatif, invers unik: jika $A+B=O$ dan $A+C=O$, maka $B=B+O=B+(A+C)=(B+A)+C=O+C=C$.
+
+Dari keunikan diperoleh $-(-A)=A$, $-O=O$, dan $-(A+B)=(-A)+(-B)$. Semua kesimpulan ini telah sah bahkan sebelum perkalian dibangun.
+
+##### Inklusi dan translasi
+
+Jika $A\subseteq B$, maka $A+C\subseteq B+C$. Jika inklusi semula ketat tetapi hasilnya sama, tambahkan $-C$ di kedua sisi dan gunakan asosiativitas untuk memperoleh $A=B$, kontradiksi.
+
+Dengan demikian,
+
+```math
+A\lt B\quad\Longleftrightarrow\quad A+C\lt B+C.
+```
+
+Istilah *translasi* berasal dari Latin *transferre*, membawa melintasi. Secara aljabar, translasi berarti menggeser kedua objek dengan jumlah yang sama tanpa mengubah perbandingan.
+
+##### Bilangan positif
+
+Definisikan $A\gt O$ sebagai "potongan positif". Ini setara dengan memiliki setidaknya satu rasional positif sebagai anggota: bila $A\gt O$, ada anggota $q\geq0$ yang bukan anggota $O$. Jika $q=0$, sifat keempat memberi anggota lebih besar, jadi positif. Sebaliknya anggota positif memaksa seluruh $O$ termuat dan inklusi ketat.
+
+Karena urutan total, tepat satu dari $A=O$, $A\gt O$, $A\lt O$ berlaku. Translasi oleh $-A$ menunjukkan $A\lt O$ setara dengan $-A\gt O$.
+
+Jika $A\gt O$ dan $B\gt O$, maka $A+B\gt A\gt O$, sehingga jumlah positif. Maka syarat kerucut positif (*positive cone*) untuk penjumlahan terpenuhi.
+
+##### Penjumlahan rasional dipertahankan
+
+Untuk $r,s\in\mathbb Q$, setiap $a\lt r,b\lt s$ memberi $a+b\lt r+s$ sehingga $\iota(r)+\iota(s)\subseteq\iota(r+s)$. Jika $q\lt r+s$, letakkan $\delta=(r+s-q)/2\gt 0$; maka
+
+```math
+q=(r-\delta)+(s-\delta).
+```
+
+Kedua suku berada dalam potongan yang tepat. Jadi $\iota(r)+\iota(s)=\iota(r+s)$. Invers aditif unik memberi $-\iota(r)=\iota(-r)$.
+
+#### Perkalian, kebalikan dan medan terurut lengkap (CII15.05)
+
+##### Mulai dari potongan positif
+
+Perkalian himpunan biasa tidak langsung bekerja. Jika $A$ dan $B$ memuat bilangan negatif sebarang kecil, produk dua anggota negatif dapat menjadi positif sebarang besar. Jadi definisi tanpa pembatas tanda akan menghancurkan kondisi bukan seluruh $\mathbb Q$.
+
+Untuk $A,B\gt O$, definisikan
+
+```math
+AB=\{q\in\mathbb Q:q\leq0\}
+\ \cup\ \{ab:a\in A,\ b\in B,\ a\gt 0,\ b\gt 0\}.
+```
+
+Semua rasional tak positif sengaja disertakan. Bagian positif dibentuk hanya dari faktor positif di masing-masing potongan.
+
+Periksa empat syarat:
+
+- Tak kosong, karena memuat nol.
+- Bukan seluruh $\mathbb Q$: pilih $u\notin A,v\notin B$. Karena potongan positif, keduanya positif. Semua produk $ab$ dari faktor positif memenuhi $ab\lt uv$, sehingga $uv$ bukan anggota.
+- Tertutup ke bawah: jika $0\lt w\lt ab$, maka $w/b\lt a$ dan $w/b\gt 0$, sehingga $w=(w/b)b$ berada di hasil kali. Bila $w\leq0$, sudah pasti masuk.
+- Tak punya terbesar: untuk $q\leq0$, pilih anggota positif $a,b$ dan gunakan $ab\gt q$. Untuk $q=ab\gt 0$, naikkan $a$ menjadi $a'\gt a$ yang masih dalam $A$, maka $a'b\gt q$.
+
+Karena hasil kali mengandung anggota positif, $AB\gt O$. Ini membuktikan kerucut positif juga tertutup terhadap perkalian.
+
+##### Definisi untuk segala tanda
+
+Untuk $A\geq O$, tetapkan $|A|=A$; untuk $A\lt O$, tetapkan $|A|=-A$. Ini nilai mutlak potongan, bukan jumlah elemen himpunan.
+
+Untuk potongan nonnol, definisikan $AB=|A||B|$ bila tandanya sama, dan $AB=-(|A||B|)$ bila berbeda. Jika setidaknya salah satu nol, tetapkan $AB=O$.
+
+Setiap nilai mutlak nonnol positif, sehingga perkalian yang dipakai pada ruas kanan telah tersedia. Tidak ada lingkaran definisi.
+
+Segera dari konstruksi diperoleh $(-A)B=-(AB)$ dan $A(-B)=-(AB)$. Aturan ini memungkinkan kita mengurangi banyak pembuktian menjadi kasus semua faktor positif.
+
+Komutativitas untuk positif bersumber dari $ab=ba$ rasional. Asosiativitas untuk positif bersumber dari setiap anggota positif produk rangkap berbentuk $abc$ dengan $a,b,c\gt 0$ dari masing-masing potongan. Bagian tak positif selalu identik. Untuk tanda umum, jika suatu faktor nol kedua ruas nol; jika semua nonnol, nilai mutlak produk rangkap sama dan tandanya ditentukan oleh genap atau ganjil jumlah faktor negatif, tidak bergantung pada pengelompokan. Ini menetapkan asosiativitas dan komutativitas untuk seluruh $\mathcal R$.
+
+##### Satu sebagai identitas
+
+Definisikan $I=\iota(1)$. Jelas $I\ne O$.
+
+Untuk $A\gt O$, semua anggota tak positif dari $AI$ sudah termasuk $A$. Jika $q=ab\gt 0$ dengan $a\in A$ dan $0\lt b\lt 1$, maka $q\lt a$ sehingga $q\in A$. Jadi $AI\subseteq A$.
+
+Sebaliknya $q\in A$. Jika $q\leq0$, $q$ masuk $AI$. Jika $q\gt 0$, pilih $a'\gt q$ dalam $A$, lalu $0\lt q/a'\lt 1$. Maka $q=a'(q/a')$ masuk $AI$.
+
+Jadi $AI=A$ untuk positif, lalu untuk negatif memakai aturan tanda, dan untuk nol dari definisi.
+
+##### Lemma melintasi potongan dengan kisi multiplikatif
+
+Untuk mengonstruksi kebalikan, diperlukan pasangan rasional positif di sisi berbeda suatu potongan yang rasionya tepat $\lambda\gt 1$.
+
+**Lemma.** Untuk $A\gt O$ dan $\lambda\gt 1$ rasional, ada $a\in A$ positif dan $b\notin A$ positif dengan $b/a=\lambda$, serta $b$ bukan anggota terkecil pelengkap.
+
+Pilih $l\gt 0$ dalam $A$ dan $u\notin A$. Bilangan $l\lambda^N$ melampaui $u$ untuk $N$ cukup besar. Buktinya tidak memerlukan limit real: ketaksamaan Bernoulli untuk rasional positif memberi
+
+```math
+\lambda^N=(1+(\lambda-1))^N\geq1+N(\lambda-1).
+```
+
+Ruas kanan melampaui $u/l$ menurut sifat Archimedes rasional.
+
+Ambil indeks pertama $k\geq1$ pada kisi berhingga $l,l\lambda,\ldots,l\lambda^N$ yang elemennya tidak masuk. Maka $a=l\lambda^{k-1}$ dan $b=l\lambda^k$ memenuhi rasio.
+
+Jika $b$ adalah anggota terkecil pelengkap, naikkan $a$ menjadi $a'\gt a$ dalam $A$ dan ganti $b$ menjadi $b'=\lambda a'$. Maka $b'\gt b$; ia tetap di pelengkap dan bukan terkecil, sementara $b'/a'=\lambda$.
+
+##### Kebalikan perkalian
+
+Untuk $A\gt O$, definisikan
+
+```math
+A^{-1}=\{q:q\leq0\}\cup
+\{q\in\mathbb Q:q\gt 0,\ \exists b\notin A,\ b\lt 1/q\}.
+```
+
+Di sini $b$ otomatis positif karena $A\gt O$. Syarat eksistensial memastikan $1/q$ berada di pelengkap tetapi tidak di ujung terkecilnya.
+
+Mengapa perlu syarat ketat? Jika $A=\iota(2)$, memakai syarat $1/q\notin A$ saja akan memasukkan $q=1/2$, padahal potongan yang diinginkan adalah $\iota(1/2)$ tanpa terbesar.
+
+Verifikasi empat aksioma.
+
+- Tak kosong karena $0$ masuk.
+- Bukan seluruh $\mathbb Q$: untuk $a\gt 0$ dalam $A$, $1/a$ tidak masuk karena tidak ada anggota pelengkap yang kurang dari $a$.
+- Tertutup ke bawah: jika $q\gt 0$ masuk dan $0\lt r\lt q$, maka $1/r\gt 1/q\gt b$, sehingga $r$ masuk. Jika $r\leq0$, sudah masuk.
+- Tidak ada terbesar: ada anggota positif, karena untuk $b\notin A$ ambil $q=1/(b+1)\gt 0$ dengan $b\lt 1/q$. Bagi anggota $q\gt 0$ dengan saksi $b\lt 1/q$, pilih rasional $c$ antara $b$ dan $1/q$. Maka $1/c\gt q$ dan tetap masuk karena $b\lt c$.
+
+Jadi $A^{-1}\gt O$ merupakan potongan.
+
+**Bukti $AA^{-1}=I$.** Semua anggota nonpositif hasil kali ada di $I$. Jika $a\gt 0$ anggota $A$ dan $q\gt 0$ anggota $A^{-1}$, ada $b\notin A$ dengan $a\lt b\lt 1/q$, sehingga $aq\lt 1$. Maka $AA^{-1}\subseteq I$.
+
+Ambil $0\lt z\lt 1$ rasional. Terapkan lemma multiplikatif dengan $\lambda=1/z$. Diperoleh $a\in A$ dan $b\notin A$ positif, $b/a=1/z$, dengan $b$ bukan terkecil pelengkap. Maka $1/b\in A^{-1}$ dan
+
+```math
+z=\frac{a}{b}=a\left(\frac1b\right)\in AA^{-1}.
+```
+
+Jadi $I\subseteq AA^{-1}$. Untuk $A\lt O$ definisikan $A^{-1}=-((-A)^{-1})$. Aturan tanda memberikan $AA^{-1}=I$. Nol tidak memiliki kebalikan karena selalu $OB=O\ne I$.
+
+##### Distributivitas: bagian yang paling membutuhkan kehati-hatian
+
+Kita harus membuktikan $A(B+C)=AB+AC$ tanpa memakai hukum tersebut terlebih dahulu.
+
+Ambil $A,B,C\gt O$. Kedua ruas adalah potongan positif dan memuat semua rasional tak positif. Jadi cukup memeriksa anggota positif.
+
+Sebuah lemma kecil memudahkan kedua inklusi: jika $U,V\gt O$ dan $z\gt 0$ berada dalam $U+V$, maka $z=u+v$ dapat ditulis dengan $u\gt 0$ di $U$ dan $v\gt 0$ di $V$.
+
+Buktinya: awalnya $z=u_0+v_0$ dengan $u_0\in U,v_0\in V$, tetapi salah satu mungkin tidak positif. Jika $u_0\leq0$, maka $v_0\geq z\gt 0$. Pilih $0\lt u\lt z$ yang juga dalam $U$; pilihan ada karena $U$ mengandung positif dan tertutup ke bawah. Tetapkan $v=z-u\gt 0$. Karena $v\lt z\leq v_0$, $v\in V$. Jika justru $v_0\leq0$, lakukan pertukaran peran. Jika keduanya positif, tidak perlu perubahan.
+
+Ini menutup celah pada argumen sumber R4 hlm. 597: jumlah positif dua anggota tidak otomatis berarti masing-masing anggota positif.
+
+**Inklusi pertama.** Jika $z\gt 0$ berada dalam $A(B+C)$, maka $z=a d$ untuk $a\gt 0$ di $A$ dan $d\gt 0$ di $B+C$. Dengan lemma, tulis $d=b+c$ dengan $b\gt 0$ di $B$ dan $c\gt 0$ di $C$. Distributivitas rasional memberi
+
+```math
+z=a(b+c)=ab+ac\in AB+AC.
+```
+
+**Inklusi kedua.** Jika $z\gt 0$ berada dalam $AB+AC$, pakai lemma lagi untuk menulis $z=a_1b+a_2c$ dengan semuanya positif pada potongan yang sesuai. Jika $a_1\leq a_2$, gunakan
+
+```math
+z=a_2\left(\frac{a_1}{a_2}b+c\right).
+```
+
+Karena $0\lt (a_1/a_2)b\leq b$, faktor baru masih di $B$. Jumlah dalam kurung positif di $B+C$. Maka $z\in A(B+C)$. Jika $a_2\leq a_1$, lakukan pertukaran peran.
+
+Terbukti distributivitas untuk tiga potongan positif.
+
+##### Perluasan distributivitas ke semua tanda tanpa melingkar
+
+Kasus nol jelas. Bila $A\gt O$ dan $B,C\lt O$, tulis $B=-B'$ dan $C=-C'$ dengan $B',C'\gt O$. Aturan invers penjumlahan serta aturan tanda produk mengubah kedua ruas menjadi negatif dari identitas distributif positif.
+
+Sekarang $A\gt O$, $B=-B'\lt O$, dan $C\gt O$. Karena urutan total, ada tiga kemungkinan.
+
+- Jika $C\gt B'$, potongan $D=C-B'$ positif. Karena $C=D+B'$, identitas positif memberikan $AC=AD+AB'$. Maka $AD=AC-AB'=AB+AC$, tepat $A(B+C)$.
+- Jika $C=B'$, kedua ruas nol, sebab $AB=-AB'$ dan $AC=AB'$.
+- Jika $C\lt B'$, potongan $D=B'-C$ positif. Karena $B'=D+C$, distributivitas positif memberi $AB'=AD+AC$. Maka $-AD=-AB'+AC=AB+AC$. Tetapi $B+C=-D$, jadi ruas kiri sama dengan $A(B+C)$.
+
+Kasus $B\gt O,C\lt O$ mengikuti komutativitas penjumlahan. Jika $A\lt O$, tulis $A=-A'$ dengan $A'\gt O$ dan gunakan aturan tanda produk dan invers penjumlahan pada identitas yang sudah dibuktikan untuk $A'$. Tidak ada langkah menggunakan distributivitas yang belum terbukti.
+
+##### Kompatibilitas perkalian dan urutan
+
+Jika $A\lt B$ dan $C\gt O$, translasi memberi $B-A\gt O$. Produk $(B-A)C\gt O$ karena kedua faktor positif. Kini distributivitas sah, sehingga $BC-AC\gt O$; translasi kembali menghasilkan $AC\lt BC$.
+
+Jika $C\lt O$, gunakan $-C\gt O$ dan negasi membalik urutan (dari translasi), maka $AC\gt BC$. Untuk $C=O$, keduanya sama.
+
+##### $\iota$ mempertahankan perkalian rasional
+
+Ambil $r,s\gt 0$ rasional. Setiap produk positif $ab$ dengan $a\lt r,b\lt s$ memenuhi $ab\lt rs$, sehingga $\iota(r)\iota(s)\subseteq\iota(rs)$ (termasuk nonpositif).
+
+Sebaliknya $0\lt q\lt rs$. Pilih rasional $a$ antara $q/s$ dan $r$, misalnya rata-ratanya. Maka $0\lt a\lt r$ dan $0\lt q/a\lt s$. Jadi $q=a(q/a)$ masuk produk. Kasus tak positif otomatis, dan tanda umum dari invers aditif. Maka
+
+```math
+\iota(rs)=\iota(r)\iota(s).
+```
+
+Dengan keunikan kebalikan, $\iota(r^{-1})=\iota(r)^{-1}$ untuk $r\ne0$.
+
+##### Menutup konstruksi akar dua
+
+Potongan $S$ dari unit .03 positif. Bila $a,b\gt 0$ berada di $S$, $a^2\lt 2$ dan $b^2\lt 2$, sehingga $(ab)^2\lt 4$. Dari urutan rasional dan $ab\gt 0$, didapat $ab\lt 2$. Maka $SS\subseteq\iota(2)$.
+
+Untuk arah sebaliknya, ambil $0\lt q\lt 2$ rasional. Kita perlu mendapatkan $a,b\gt 0$ rasional dengan kuadrat keduanya kurang dari dua dan $ab=q$, tidak boleh memakai akar dua real.
+
+Andaikan tidak ada rasional positif $a$ dengan $q\lt a^2\lt 2$. Pilih bilangan bulat $N$ begitu besar sehingga $5/N\lt 2-q$. Perhatikan kisi $0,1/N,\ldots,2$. Pilih $k$ terbesar dengan $(k/N)^2\lt 2$ (ada, sebab nol masuk dan dua tidak). Maka $(k+1)^2/N^2\geq2$, dan selisih kedua kuadrat $(2k+1)/N^2\leq (4N+1)/N^2\leq5/N$. Akibatnya
+
+```math
+2-\frac5N\leq\left(\frac{k}{N}\right)^2\lt 2
+```
+
+Karena $5/N\lt 2-q$, kuadrat itu tetap lebih besar dari $q$. Jadi pilih $a=k/N\gt 0$, memenuhi $a^2\gt q$. Pilih $b=q/a$, sehingga $0\lt b\lt a$ dan $b^2\lt a^2\lt 2$. Maka $q=ab$ masuk $SS$. Semua nonpositif juga masuk, jadi $SS=\iota(2)$.
+
+Karena $S\gt O$, ini adalah akar kuadrat positif dua. Ia bukan $\iota(r)$ untuk rasional $r$: seandainya demikian, $r^2=2$ melalui injektivitas $\iota$. Ketakrasionalan akar dua telah dibuktikan melalui argumen paritas di Basic Math.
+
+##### Teorema keberadaan
+
+Kita sekarang mempunyai $\mathcal R$ dengan:
+
+- grup komutatif aditif, identitas $O$ dan invers;
+- perkalian komutatif asosiatif, identitas $I\ne O$, kebalikan setiap unsur nonnol;
+- distributivitas;
+- urutan total yang kompatibel dengan penjumlahan dan perkalian positif;
+- supremum bagi setiap himpunan tak kosong yang berbatas atas;
+- salinan $\mathbb Q$ tertanam dengan operasi dan urutan dipertahankan.
+
+Jadi sebuah medan terurut lengkap **ada**. Kita dapat menamainya sistem bilangan real.
+
+Belum dibuktikan bahwa setiap medan terurut lengkap secara unik isomorfik dengan konstruksi ini; teorema keunikan akan dibahas terpisah. Begitu pula konstruksi melalui urutan Cauchy merupakan pendekatan alternatif, bukan aksioma tersembunyi dalam bukti ini.
+
+#### Latihan bertingkat
+
+Pada latihan ini, simbol bilangan real tidak boleh dipakai untuk membuktikan keberadaan potongan. Gunakan rasional, aksioma himpunan, dan teorema yang sudah dibuktikan pada bab ini.
+
+##### A. Definisi, urutan dan kelengkapan
+
+1. Periksa empat aksioma untuk $\{q\in\mathbb Q:q\lt -7/3\}$.
+2. Manakah aksioma yang gagal pada $\{q:q\leq-7/3\}$?
+3. Manakah aksioma yang gagal pada $\{q:0\lt q\lt 4\}$?
+4. Manakah aksioma yang gagal pada $\varnothing$ dan $\mathbb Q$?
+5. Buktikan $\mathbb Q\setminus A$ tertutup ke atas.
+6. Buktikan jika $x\in A,y\notin A$ maka $x\lt y$.
+7. Buktikan bahwa dua potongan berbeda tidak dapat saling tak termuat.
+8. Tunjukkan $\iota(-2)\lt \iota(-1/3)$ dengan saksi inklusi ketat.
+9. Tunjukkan bahwa $\iota(r)=\iota(s)$ memaksa $r=s$.
+10. Untuk $T=\{q:q\lt 0\ \text{atau}\ q^2\lt 3\}$, buktikan $T$ potongan tanpa memakai $\sqrt3$.
+11. Periksa apakah $\{q:q\lt 0\ \text{atau}\ q^2\leq4\}$ merupakan potongan.
+12. Hitung supremum $\{\iota(2-1/n):n\geq1\}$.
+13. Hitung $\sup\{\iota(r):r\in\mathbb Q,\ -1\lt r\lt 1\}$.
+14. Tunjukkan $\{\iota(n):n\in\mathbb N\}$ tak memiliki batas atas di $\mathcal R$.
+15. Hitung irisan $\bigcap_{n\geq1}\iota(-1+1/n)$; apakah ia potongan?
+16. Hitung gabungan dua potongan $A$ dan $B$ dalam kasus $A\lt B$.
+17. Buktikan sifat Archimedes untuk $\mathcal R$: untuk setiap $A$, ada $n\in\mathbb N$ dengan $A\lt \iota(n)$.
+
+##### B. Penjumlahan, refleksi dan translasi
+
+18. Hitung $\iota(3/5)+\iota(-7/10)$ dari penyisipan.
+19. Berikan representasi $q=-1/4=a+b$ dengan $a\lt 1/2,b\lt -1/2$.
+20. Untuk $A=\iota(2),B=\iota(3)$, uraikan bukti bahwa $5$ bukan anggota $A+B$.
+21. Jelaskan mengapa $A+O=A$ menggunakan sifat tanpa terbesar.
+22. Jika $A=\iota(-3)$, hitung refleksi naif $\{q:-q\notin A\}$ dan refleksi yang benar.
+23. Pada $A=\iota(5/4)$, $\delta=1/3$, temukan pasangan $a\in A,b\notin A$ dengan $b-a=\delta$ dan $b$ bukan terkecil.
+24. Bila pada kisi aditif ditemukan $b$ yang terkecil di pelengkap, buktikan cara menggeser pasangan tetap mempertahankan $\delta$.
+25. Untuk setiap $z\lt 0$, konstruksikan representasi $z$ sebagai anggota $\iota(7/3)+(-\iota(7/3))$.
+26. Dari aksioma grup, buktikan $-(A+B)=(-A)+(-B)$.
+27. Buktikan $A+C=B+C$ memaksa $A=B$.
+28. Jika $A\lt B$, buktikan $-B\lt -A$ melalui translasi.
+29. Tunjukkan $A\gt O$ tepat ketika $A$ memiliki anggota rasional positif.
+30. Buktikan $A+B\gt O$ untuk $A,B\gt O$.
+31. Jika $A\lt B$, temukan rasional $r$ dengan $A\lt \iota(r)\lt B$.
+32. Gunakan invers aditif untuk menjelaskan rumus infimum pada kumpulan potongan tak kosong dengan batas bawah.
+
+##### C. Perkalian dan kompatibilitas
+
+33. Mengapa $\{ab:a\in\iota(1),b\in\iota(1)\}$ sama dengan $\mathbb Q$?
+34. Untuk $A=\iota(2),B=\iota(3)$, buktikan $5\in AB$ dengan faktor rasional positif yang sah.
+35. Buktikan $6\notin AB$ untuk pasangan sebelumnya.
+36. Buktikan bahwa $AB$ tidak memiliki terbesar bila $A,B\gt O$.
+37. Hitung $\iota(-3/4)\iota(-8/9)$ dan $\iota(2/3)\iota(-9/4)$.
+38. Buktikan $(-A)(-B)=AB$ dengan aturan tanda, termasuk kasus nol.
+39. Untuk $A\gt O$, jelaskan mengapa $q=0$ perlu termuat dalam definisi $AB$.
+40. Untuk $A\gt O$, buktikan $AI=A$ dengan kedua inklusi.
+41. Pada $A=\iota(4/3)$, cari $a\in A$ positif, $b\notin A$ bukan terkecil, dan $b/a=3/2$.
+42. Mengapa $(1+\delta)^N\geq1+N\delta$ untuk $\delta\gt 0$ dapat digunakan tanpa konsep limit real?
+43. Hitung potongan kebalikan dari $\iota(5/2)$ dan dari $\iota(-2/5)$.
+44. Jika $q\gt 0$ berada dalam $A^{-1}$ dengan $A\gt O$, buktikan ada anggota positif yang lebih besar dalam $A^{-1}$.
+45. Buktikan bahwa kebalikan perkalian unik.
+46. Tunjukkan contoh $z\gt 0$ di $B+C$ yang mula-mula diwakili oleh dua suku dengan salah satu tidak positif; lalu ubah representasi agar keduanya positif.
+47. Untuk $A,B,C\gt O$, jika $a_1b+a_2c$ dengan $a_1\gt a_2\gt 0$, tulis sebagai anggota $A(B+C)$.
+48. Jika $A\gt O$, $B\lt O$, $C\gt O$, dan $B+C=O$, periksa distributivitas langsung.
+49. Buktikan $A\lt B,C\lt O$ menghasilkan $AC\gt BC$.
+50. Dengan konstruksi rasional, buktikan $T^2=\iota(3)$ untuk potongan $T$ pada nomor 10.
+
+#### Penyelesaian latihan
+
+1. $-3$ masuk, $-7/3$ tidak; sifat bawah dari transitivitas. Untuk $q\lt -7/3$, rata-rata $q$ dan $-7/3$ masuk dan lebih besar. Jadi potongan.
+2. Tidak ada terbesar gagal: $-7/3$ terbesar.
+3. Tertutup ke bawah gagal, misalnya $1$ masuk tetapi $-1\lt 1$ tidak masuk.
+4. $\varnothing$ gagal tak kosong; $\mathbb Q$ gagal bukan seluruh rasional.
+5. Jika $x\notin A$ dan $y\gt x$, andaikan $y\in A$; sifat bawah memaksa $x\in A$, kontradiksi.
+6. Kesamaan mustahil. Jika $y\lt x$, sifat bawah memberi $y\in A$, kontradiksi.
+7. Jika $x\in A\setminus B$, setiap $y\in B$ lebih kecil dari $x$, jadi masuk $A$. Maka $B\subsetneq A$. Argumen simetris jika yang diketahui $y\in B\setminus A$.
+8. Semua $q\lt -2$ memenuhi $q\lt -1/3$. Rasional $-2$ masuk potongan kedua tetapi bukan pertama.
+9. Jika $r\lt s$, $r\in\iota(s)$ dan $r\notin\iota(r)$, kontradiksi. Jika $s\lt r$ serupa. Maka sama.
+10. $0$ masuk dan $2$ tidak. Sifat bawah seperti pada akar dua. Jika $x\lt 0$, gunakan nol; jika $x\geq0$ dan $x^2\lt 3$, ambil $h=(3-x^2)/(2(x+3))$, sehingga $0\lt h\leq1/2$ dan $h(2x+h)\lt 2h(x+3)=3-x^2$. Maka $x+h$ masuk.
+11. Gagal: $2$ masuk dan merupakan terbesar. Syarat ketat diperlukan.
+12. Gabungannya $\iota(2)$. Tiap anggota gabungan kurang dari dua. Untuk $q\lt 2$, pilih $n$ sehingga $1/n\lt 2-q$ melalui Archimedes; maka $q\lt 2-1/n$, berarti masuk gabungan.
+13. Gabungan $\iota(1)$. Inklusi maju jelas. Jika $q\lt 1$, pilih rasional $r$ antara $\max(q,-1)$ dan satu, sehingga $q\in\iota(r)$.
+14. Andaikan $U$ batas atas. Ambil $u\notin U$ rasional dan $n\gt u$ dengan Archimedes. Maka $u\in\iota(n)\subseteq U$, kontradiksi.
+15. Irisan $\{q:q\leq-1\}$: semua $q\leq-1$ masuk, dan bila $q\gt -1$ pilih $n$ dengan $1/n\lt q+1$. Irisan memiliki terbesar $-1$, jadi bukan potongan.
+16. $A\subsetneq B$ maka $A\cup B=B$. Ini maksimum, sekaligus supremum dua unsur.
+17. Pilih $u\notin A$. Untuk $n\gt u$, semua $a\in A$ memenuhi $a\lt u\lt n$. Maka $A\subseteq\iota(n)$ dan $u$ saksi inklusi ketat.
+18. $\iota(3/5-7/10)=\iota(-1/10)$.
+19. Pilih $a=3/8,b=-5/8$; jumlah $-2/8=-1/4$, dan $3/8\lt 1/2,-5/8\lt -1/2$.
+20. Jika $a\lt 2$ dan $b\lt 3$, maka $a+b\lt 5$ oleh urutan rasional. Jadi tak ada representasi $5=a+b$.
+21. $A+O\subseteq A$ oleh sifat bawah. Untuk $q\in A$, pilih $a\gt q$ dalam $A$ (inilah penggunaan tanpa terbesar), lalu $q=a+(q-a)$ dengan $q-a\lt 0$.
+22. Naif $\{q:q\leq3\}$ memiliki terbesar. Yang benar $\{q:q\lt 3\}=\iota(3)$.
+23. Ambil $a=7/6,b=3/2$; $a\lt 5/4\lt b$ dan $b-a=1/3$. Karena $b\gt 5/4$, ia bukan terkecil pelengkap.
+24. Pilih $a'\gt a$ dalam $A$. Ganti $b'=b+a'-a$. Karena $b'\gt b$, ia di pelengkap dan bukan terkecil; $b'-a'=b-a=\delta$.
+25. Tetapkan $a=7/3+z/2$ dan $b=-7/3+z/2$. Keduanya berada di potongan yang sesuai karena $z\lt 0$, dan jumlahnya $z$.
+26. Jumlah $(A+B)+((-A)+(-B))$ dapat dikelompokkan menjadi $(A+(-A))+(B+(-B))=O$. Keunikan invers membuktikan klaim.
+27. Tambahkan $-C$ pada kedua ruas, gunakan asosiativitas dan identitas nol.
+28. Dari $A\lt B$, tambahkan $(-A)+(-B)$ ke dua ruas; didapat $-B\lt -A$.
+29. Jika $A\gt O$, ada $q\in A\setminus O$ dengan $q\geq0$; bila nol gunakan anggota yang lebih besar. Jika $A$ memuat positif, seluruh rasional negatif termuat dan inklusi ketat.
+30. Karena $B\gt O$, translasi oleh $A$ memberi $A+B\gt A+O=A\gt O$.
+31. Pilih $x\in B\setminus A$; naikkan menjadi $y\gt x$ dalam $B$. Pilih $r$ rasional antara $x$ dan $y$. Semua anggota $A$ kurang dari $x\lt r$ dan $x$ menjadi saksi $A\lt \iota(r)$. Karena $r\lt y$, $r\in B$ tetapi $r\notin\iota(r)$; juga setiap anggota $\iota(r)$ berada di $B$. Jadi $\iota(r)\lt B$.
+32. Negasi membalik urutan, sehingga $\{-A:A\in\mathcal S\}$ tak kosong dan berbatas atas. Jika $U$ supremumnya, $-U$ adalah batas bawah $\mathcal S$. Setiap batas bawah $V$ menghasilkan batas atas $-V$ dari kumpulan negasi, maka $U\leq-V$ dan $V\leq-U$. Jadi $-U=\inf\mathcal S$.
+33. Untuk $q\gt 0$, pilih $a\lt -\max(1,q)$, $b=q/a\lt 0$; keduanya kurang dari satu. Untuk $q=0$ gunakan $a=b=0$. Untuk $q\lt 0$, pilih $a\lt -\max(1,-q)$ sehingga $b=q/a$ positif kurang dari satu. Jadi setiap rasional masuk.
+34. Pilih $a=7/4\lt 2$ dan $b=20/7\lt 3$, keduanya positif, produk lima.
+35. Semua produk faktor positif $a\lt 2,b\lt 3$ memenuhi $ab\lt 6$. Enam positif, bukan anggota bagian nonpositif, maka tidak masuk.
+36. Bila $q\leq0$ anggota, pilih produk positif. Bila $q=ab\gt 0$, naikkan $a$ ke $a'\gt a$ dalam $A$; $a'b$ anggota lebih besar.
+37. Hasil berturut-turut $\iota(2/3)$ dan $\iota(-3/2)$.
+38. Jika salah satu nol, kedua ruas nol. Jika keduanya nonnol, mengganti kedua tanda tidak mengubah kesamaan atau perbedaan tanda; nilai mutlak juga sama, hasil identik.
+39. Produk positif mungkin memuat anggota positif, tetapi sifat bawah menuntut semua rasional yang lebih kecil, termasuk nol dan negatif. Mengambil hanya produk faktor positif akan gagal aksioma ini.
+40. Jika $q=ab$ dengan $a\in A$ positif dan $0\lt b\lt 1$, $q\lt a$; nonpositif juga di $A$. Sebaliknya jika $q\gt 0$ di $A$, pilih $a'\gt q$ dalam $A$, lalu $q=a'(q/a')$ dengan $0\lt q/a'\lt 1$. Jika $q\leq0$, langsung masuk. Kedua inklusi memberi kesamaan.
+41. Ambil $a=1,b=3/2$. Keduanya memenuhi posisi, dan $3/2\gt 4/3$ sehingga bukan terkecil pelengkap.
+42. Ini ketaksamaan rasional terbatas dari induksi: kalikan ketaksamaan tingkat $N$ dengan $1+\delta\gt 0$, peroleh $1+(N+1)\delta+N\delta^2\geq1+(N+1)\delta$. Tidak perlu limit.
+43. $\iota(2/5)$ dan $\iota(-5/2)$, oleh perkalian rasional yang dipertahankan dan aturan tanda.
+44. Ada $b\notin A$ dengan $b\lt 1/q$. Pilih rasional $c$ di antaranya. Semua positif; $1/c\gt q$, dan $b\lt c=1/(1/c)$ menjadi saksi $1/c\in A^{-1}$.
+45. Jika $AB=AC=I$, maka $B=BI=B(AC)=(BA)C=IC=C$.
+46. Gunakan $B=\iota(2),C=\iota(3)$ dan $z=1$. Representasi awal $-1+2=1$ mempunyai suku pertama negatif. Ganti menjadi $1/2+1/2=1$; keduanya positif di potongan masing-masing.
+47. Gunakan $a_1[b+(a_2/a_1)c]$. Karena $(a_2/a_1)c\lt c$, suku itu di $C$; jumlah dalam kurung positif berada di $B+C$.
+48. $C=-B$, sehingga $AB+AC=AB+A(-B)=AB-AB=O$. Ruas kiri $AO=O$.
+49. $-C\gt O$. Sudah terbukti $A(-C)\lt B(-C)$; balik ketaksamaan dengan negasi dan gunakan aturan tanda, menghasilkan $AC\gt BC$.
+50. Inklusi $T^2\subseteq\iota(3)$ karena faktor positif $a,b$ dengan $a^2,b^2\lt 3$ memenuhi $(ab)^2\lt 9$ sehingga $ab\lt 3$. Sebaliknya, untuk $0\lt q\lt 3$, pilih $N$ dengan $5/N\lt 3-q$. Pada kisi $0,1/N,\ldots,2$, ambil titik terakhir $a$ dengan $a^2\lt 3$. Kuadrat titik berikutnya $\geq3$; selisih kuadrat paling besar $5/N$, maka $q\lt a^2\lt 3$. Tetapkan $b=q/a\lt a$, sehingga $b^2\lt 3$ dan $q=ab$ masuk produk. Nonpositif sudah masuk. Jadi sama.
+
+#### Evaluasi mandiri
+
+1. Untuk kumpulan tak kosong potongan $\mathcal S$ berbatas atas, buktikan gabungan adalah supremum, termasuk empat aksioma potongan.
+2. Definisikan potongan $H=\{q:q\lt 0\text{ atau }q^2\lt 5\}$. Buktikan bahwa $H$ tak punya terbesar tanpa menggunakan bilangan real yang belum dibangun.
+3. Buktikan lemma aditif dengan kisi $l+k\delta$ dan jelaskan penggeseran saat ujung pelengkap merupakan anggota terkecil pelengkap.
+4. Buktikan dari definisi eksistensial $-A$ bahwa ia potongan dan $A+(-A)=O$.
+5. Buktikan bahwa $\iota$ mempertahankan penjumlahan, urutan ketat dan invers aditif.
+6. Definisikan perkalian potongan positif dan buktikan tertutup ke bawah serta bukan seluruh $\mathbb Q$.
+7. Buktikan lemma multiplikatif dari Bernoulli rasional, lalu gunakan untuk $AA^{-1}=I$.
+8. Buktikan lemma representasi jumlah positif dengan dua suku positif, lalu distributivitas untuk $A,B,C\gt O$.
+9. Jika $A\gt O,B\lt  O,C\gt O$ dan $B+C\lt  O$, buktikan distributivitas tanpa mengasumsikan distributivitas tanda campuran lebih dahulu.
+10. Buktikan $H^2=\iota(5)$ (dengan $H$ dari evaluasi 2) memakai kisi rasional. Jelaskan sifat medan terurut lengkap mana yang masih harus diverifikasi setelah supremum dibangun.
+
+#### Penyelesaian evaluasi
+
+1. Setiap $x$ dalam gabungan mempunyai saksi $A\in\mathcal S$ yang memuatnya. Ketertutupan bawah dan tanpa terbesar mengikuti dari saksi itu. Karena $\mathcal S$ tak kosong dan setiap anggotanya tak kosong, gabungan tak kosong. Semua anggota $\mathcal S$ termuat dalam suatu batas atas $U\ne\mathbb Q$, sehingga gabungan bukan seluruh rasional. Ia memuat setiap anggota $\mathcal S$; setiap batas atas lain harus memuat semuanya dan karenanya gabungan. Jadi supremum.
+2. Jika $x\lt 0$, nol lebih besar dan masuk. Jika $x\geq0$ dan $x^2\lt 5$, ambil $h=(5-x^2)/(2(x+5))$. Ini rasional positif dan paling besar $1/2$. Maka $(x+h)^2-x^2=h(2x+h)\lt 2h(x+5)=5-x^2$, sehingga $x+h\in H$ dan lebih besar.
+3. Pilih $l\in A,u\notin A$. Sifat Archimedes rasional menghasilkan $N$ dengan $l+N\delta\gt u$, titik itu tidak di $A$. Dengan indeks pertama yang keluar, dapatkan $a=l+(k-1)\delta\in A$ dan $b=l+k\delta\notin A$. Jika $b$ terkecil pelengkap, naikkan $a$ ke $a'\gt a$ di $A$, pilih $b'=b+(a'-a)$. Ia berada di luar potongan, lebih besar dari $b$, dan $b'-a'=\delta$.
+4. Ketertutupan bawah mengikuti semakin kecil $q$ membuat $-q$ semakin besar. Untuk tak kosong gunakan $q=-b-1$ dari $b\notin A$; untuk bukan seluruh rasional, $-a$ tidak masuk jika $a\in A$. Untuk tanpa terbesar, jika $b\lt -q$, pilih $q\lt r\lt -b$. Penjumlahan termuat dalam $O$ karena $a\lt b\lt -q$. Untuk $z\lt 0$, lemma aditif menghasilkan $b-a=-z$ dengan $b$ bukan terkecil pelengkap, sehingga $-b\in-A$ dan $z=a-b$. Maka kedua inklusi berlaku.
+5. Jika $a\lt r,b\lt s$ maka $a+b\lt r+s$. Jika $q\lt r+s$, tulis $q=(r-\delta)+(s-\delta)$ dengan $\delta=(r+s-q)/2\gt 0$. Untuk $r\lt s$, $r$ menjadi saksi inklusi ketat. Maka $\iota$ injektif. Karena $\iota(r)+\iota(-r)=\iota(0)=O$, keunikan invers memberi $-\iota(r)=\iota(-r)$.
+6. Definisi menyertakan seluruh $q\leq0$ serta produk $ab$ faktor positif dari masing-masing potongan. Bila $0\lt w\lt ab$, $w/b\lt a$ sehingga $w/b$ masuk potongan $A$, dan $w=(w/b)b$ masuk produk. Untuk unsur nonpositif atau $w\leq0$ otomatis. Pilih $u\notin A,v\notin B$; karena potongan positif, $u,v\gt 0$. Semua $ab\lt uv$, sehingga $uv$ tidak masuk. Dua sifat lain diperoleh dari adanya nol dan menaikkan faktor positif.
+7. Ambil $l\gt 0\in A,u\notin A$. Karena $(1+\lambda-1)^N\geq1+N(\lambda-1)$, sifat Archimedes menjamin $l\lambda^N\gt u$. Indeks pertama di pelengkap memberi $b/a=\lambda$. Jika $b$ terkecil, naikkan $a$ ke $a'$ dan tetapkan $b'=\lambda a'$. Untuk inklusi $AA^{-1}\subseteq I$, setiap produk positif $aq$ memenuhi $a\lt b\lt 1/q$ untuk suatu saksi $b$ pelengkap, jadi $aq\lt 1$. Untuk $0\lt z\lt 1$, lemma dengan $\lambda=1/z$ menghasilkan $a,b$ dengan $b$ bukan terkecil; $1/b$ berada dalam kebalikan dan $z=a/b$. Nonpositif otomatis. Maka sama.
+8. Jika $z=u_0+v_0\gt 0$ dan $u_0\leq0$, pilih $0\lt u\lt z$ di $U$ dan tetapkan $v=z-u$. Karena $v\lt z\leq v_0$, $v\in V$; jika $v_0\leq0$, tukar peran. Untuk inklusi pertama distributivitas, $z=ad$ positif dengan $d\in B+C$ positif, gunakan lemma untuk $d=b+c$ dengan keduanya positif lalu $ad=ab+ac$. Untuk inklusi kedua, gunakan lemma pada $AB+AC$ sehingga $z=a_1b+a_2c$ dengan faktor positif; bila $a_1\leq a_2$, tulis $a_2[(a_1/a_2)b+c]$. Suku terukur pertama berada di $B$ oleh sifat bawah. Tukar peran bila ketaksamaan terbalik. Semua rasional tak positif otomatis termuat pada kedua ruas.
+9. Tulis $B=-B'$, $B'\gt O$. Karena $B+C\lt  O$, $D=B'-C\gt O$ serta $B'=D+C$. Distributivitas positif memberi $AB'=AD+AC$. Pindahkan $AD$ atau negasikan dari persamaan grup aditif untuk $-AD=-AB'+AC=AB+AC$. Tetapi $B+C=-D$, sehingga $A(B+C)=A(-D)=-AD$ oleh aturan tanda yang telah tersedia. Kesamaan terbukti.
+10. Jika $a,b\gt 0$ di $H$, $(ab)^2\lt 25$ sehingga $ab\lt 5$. Untuk $0\lt q\lt 5$ pilih $N$ dengan $7/N\lt 5-q$ dan kisi $0,1/N,\ldots,3$. Pilih titik terakhir $a$ dengan $a^2\lt 5$. Selisih kuadrat titik berikutnya paling besar $7/N$; akibatnya $q\lt a^2\lt 5$. Ambil $b=q/a$, sehingga $0\lt b\lt a$ dan $b^2\lt 5$. Ini membuktikan setiap $0\lt q\lt 5$ ada dalam produk; nonpositif otomatis. Jadi $H^2=\iota(5)$. Supremum saja hanya membuktikan kelengkapan urutan. Masih perlu mengonstruksi operasi yang tertutup pada potongan, identitas berbeda, invers, komutativitas, asosiativitas, distributivitas serta kompatibilitas urutan. Unit .04–.05 telah menyelesaikan seluruh daftar itu.
+
+#### Rujukan dan batas materi
+
+- [R4] Michael Spivak, *Calculus*, edisi keempat, hlm. 588–598. Hlm. 588–590: potongan, urutan, supremum gabungan. Hlm. 591–594: penjumlahan, nol, invers, lemma aditif dengan sifat Archimedes, kerucut positif dan translasi. Hlm. 594–598: perkalian positif dan aturan tanda, identitas, kebalikan, lemma multiplikatif dengan Bernoulli, dan distributivitas. Pembuktian distributivitas hlm. 597 dilengkapi lemma representasi positif untuk kedua inklusi; representasi jumlah positif dari dua potongan positif tidak otomatis mempunyai dua suku positif.
+- [R4] hlm. 581–587 (medan, keterurutan, sifat Archimedes, kelengkapan); lihat unit CII15 sebelumnya. Hlm. 598–600 menawarkan konstruksi alternatif dengan urutan Cauchy dan representasi desimal; itu bukan bagian yang diasumsikan di sini dan dibahas berikutnya.
+- Semua contoh, latihan, dan penyelesaian di unit ini disusun baru. Pembuktian hanya menggunakan sifat medan terurut $\mathbb Q$, dasar teori himpunan, Archimedes rasional dan induksi; keberadaan $\mathbb R$ tidak digunakan untuk membuktikan keberadaannya sendiri.
+
+### 15.1 C. Konstruksi Cauchy, desimal, dan keunikan sistem real
+
+Pada bagian sebelumnya kita membangun bilangan menggunakan potongan Dedekind. Sekarang kita akan membangun sistem yang sama melalui pendekatan yang berbeda: barisan rasional yang Cauchy, lalu representasi desimal.
+
+Pertanyaan terakhir bahkan lebih penting. Jika ada dua konstruksi yang kelihatannya sama sekali berbeda, mengapa keduanya disebut bilangan real? Jawabannya tidak bergantung pada kesamaan bentuk objek, melainkan pada adanya isomorfisme medan terurut lengkap.
+
+**Prasyarat:** medan terurut bilangan rasional, sifat Archimedean rasional, kelas ekuivalensi, barisan Cauchy, nilai absolut, supremum dan potongan Dedekind (bagian sebelumnya).
+
+**Rujukan:** R4, Michael Spivak, *Calculus*, Bab 29 hlm. 588–600 (potongan Dedekind sebagai konstruksi utama; alternatif Cauchy dan desimal pada latihan 1–2 hlm. 598–600) dan Bab 30 hlm. 601–606 (keberadaan serta keunikan isomorfisme medan terurut lengkap). Contoh, perluasan pembuktian, dan latihan disusun sendiri.
+
+Selama membangun objek baru, kita **tidak** mengasumsikan kelengkapan real atau keberadaan limit irasional di dalam $\mathbb Q$. Semua langkah menggunakan rasional, logika ekuivalensi, serta sifat bilangan asli. Baru setelah operasi dan kelengkapan terbukti, kita berhak menyebut objek yang dihasilkan sebagai suatu sistem real.
+
+#### CII15.06 — Penyelesaian Cauchy dari rasional
+
+##### Barisan rasional Cauchy tanpa mengasumsikan limit
+
+Istilah *completion* atau penyelesaian dalam analisis berarti memperluas sistem jarak sehingga setiap barisan Cauchy memperoleh limit dalam sistem baru. Cauchy merujuk pada Augustin-Louis Cauchy.
+
+Ambil himpunan semua barisan $(a_n)$ dengan $a_n\in\mathbb Q$, dan sebut barisan itu Cauchy rasional jika
+
+```math
+\forall\varepsilon\in\mathbb Q,\ \varepsilon\gt 0,\
+\exists N\in\mathbb N,\
+\forall m,n\ge N:\quad |a_n-a_m|\lt \varepsilon.
+```
+
+Toleransi di sini **rasional**. Tidak ada limit real yang diasumsikan. Barisan rasional menuju nol dalam pengertian berikut jika untuk setiap toleransi rasional positif $\varepsilon$, semua $n$ pada ekor memenuhi $|a_n|\lt \varepsilon$. Definisi ini bermakna di $\mathbb Q$ saja.
+
+Setiap barisan rasional Cauchy terbatas oleh bilangan rasional. Ambil toleransi satu. Terdapat $N$ dengan $|a_n-a_N|\lt 1$ bagi semua $n\ge N$. Maka ekor dibatasi $|a_N|+1$ dan bagian awal berhingga. Pilih batas rasional $M\gt 0$ yang lebih besar daripada semua batas tersebut.
+
+##### Menyatukan barisan yang ekuivalen
+
+Sebuah bilangan baru seharusnya tidak berubah hanya karena cara pendekatannya berbeda.
+
+Dua barisan rasional Cauchy $(a_n),(b_n)$ disebut ekuivalen, ditulis $(a_n)\sim(b_n)$, jika $a_n-b_n$ menuju nol dalam pengertian rasional tadi.
+
+Relasi ini memenuhi:
+
+- Refleksif: $a_n-a_n=0$.
+- Simetris: $|b_n-a_n|=|a_n-b_n|$.
+- Transitif: jika $a-b\to0$ dan $b-c\to0$, toleransi $\varepsilon/2$ untuk masing-masing dan ketaksamaan segitiga memberi $|a_n-c_n|\lt \varepsilon$ pada ekor.
+
+Untuk setiap barisan Cauchy $a=(a_n)$, kelas $[a]$ adalah himpunan seluruh barisan Cauchy yang ekuivalen dengannya. Jika dua kelas mempunyai anggota bersama, transitivitas menunjukkan kelas-kelas itu sama. Jadi kelas membentuk partisi: tidak mungkin tumpang tindih tanpa sama seluruhnya.
+
+Definisikan sistem baru $\mathcal C$ sebagai himpunan semua kelas ekuivalensi ini.
+
+Contoh: barisan $2+1/n$ dan $2-1/n$ ekuivalen, karena selisih $2/n\to0$ (toleransi rasional). Keduanya berada pada kelas barisan konstan 2. Kita belum perlu menyatakan bahwa suatu barisan menuju bilangan real; kelas itu sendiri adalah objek baru.
+
+##### Operasi medan
+
+Definisikan penjumlahan, negasi, dan perkalian melalui wakil:
+
+```math
+[a]+[b]=[(a_n+b_n)],\qquad
+-[a]=[(-a_n)],\qquad
+[a][b]=[(a_nb_n)].
+```
+
+Ada dua hal yang harus diperiksa. Pertama, hasil operasi pada wakil tetap barisan rasional Cauchy. Kedua, mengganti wakil dengan wakil ekuivalen menghasilkan kelas yang sama.
+
+Untuk jumlah, ambil toleransi separuh pada masing-masing barisan. Untuk negasi, jarak selisih tidak berubah.
+
+Untuk perkalian, karena wakil Cauchy terbatas oleh $M_a,M_b\gt 0$ rasional,
+
+```math
+|a_nb_n-a_mb_m|
+\le M_a|b_n-b_m|+M_b|a_n-a_m|.
+```
+
+Pilih kedua selisih kurang dari $\varepsilon/(M_a+M_b+1)$. Maka produk Cauchy.
+
+Jika $a\sim a'$ dan $b\sim b'$, gunakan
+
+```math
+|a_nb_n-a_n'b_n'|
+\le M_a|b_n-b_n'|+M_{b'}|a_n-a_n'|,
+```
+
+dengan $M_{b'}$ batas rasional wakil $b'$. Ruas kanan menuju nol dalam pengertian rasional, sehingga produk tidak bergantung pada wakil. Penjumlahan memakai argumen yang lebih langsung dari ketaksamaan segitiga; negasi memakai kesamaan nilai absolut.
+
+##### Menanamkan bilangan rasional
+
+Untuk setiap $q\in\mathbb Q$, definisikan $\iota(q)=[(q,q,q,\ldots)]$. Jika $q\ne r$, selisih konstan $q-r\ne0$ tidak menuju nol; misalnya ambil toleransi $|q-r|/2$. Jadi $\iota$ injektif.
+
+Operasi kelas mempertahankan penjumlahan, negasi, dan perkalian rasional. Kita sebut $\iota(0)$ dan $\iota(1)$ sebagai elemen nol dan satu pada $\mathcal C$, dan keduanya berbeda karena injektivitas.
+
+Sifat asosiatif, komutatif, distributif, identitas, serta invers penjumlahan sekarang berasal dari kesamaan suku demi suku di $\mathbb Q$. Misalnya $(a_nb_n)c_n=a_n(b_nc_n)$ untuk setiap indeks, maka kelas kedua hasil sama. Tidak ada penggunaan kelengkapan.
+
+##### Invers perkalian: penyebut harus menjauhi nol
+
+Bagian yang tidak otomatis adalah keberadaan invers bagi kelas tak nol.
+
+**Lemma.** Jika $(a_n)$ Cauchy tetapi tidak ekuivalen dengan barisan nol, maka ada rasional $\delta\gt 0$ dan indeks $N$ sehingga $|a_n|\ge\delta$ bagi semua $n\ge N$.
+
+Bukti: negasi menuju nol memberi rasional $\varepsilon_0\gt 0$ dan, untuk setiap ambang, suatu indeks sesudahnya dengan $|a_n|\ge\varepsilon_0$. Ambil ambang Cauchy untuk toleransi $\varepsilon_0/2$. Pilih satu indeks $m$ pada ekor tersebut dengan $|a_m|\ge\varepsilon_0$. Bagi semua $n$ pada ekor yang sama,
+
+```math
+|a_n|\ge |a_m|-|a_n-a_m|\gt \varepsilon_0/2.
+```
+
+Ambil $\delta=\varepsilon_0/2$. Seluruh suku ekor menjauhi nol. Lebih jauh, semua suku ekor berada pada sisi tanda yang sama dengan $a_m$, sebab jarak ke $a_m$ kurang dari separuh besarnya.
+
+Untuk $[a]\ne0$, definisikan wakil invers $b_n=1/a_n$ pada ekor yang bebas nol. Isi bagian awal dengan nilai rasional sembarang, misalnya nol. Karena
+
+```math
+|b_n-b_m|=\frac{|a_n-a_m|}{|a_na_m|}
+\le\frac{|a_n-a_m|}{\delta^2},
+```
+
+barisan $b$ Cauchy. Pada seluruh ekor, $a_nb_n=1$; bagian awal berbeda bila ada, tetapi selisih dari barisan konstan satu akhirnya nol. Maka $[a][b]=1$.
+
+Invers ini unik dari aksioma perkalian: jika $[a][b]=[a][c]=1$, kalikan persamaan yang sesuai untuk mendapatkan $[b]=[c]$. Jadi pilihan wakil atau pengisian awal tidak mengubah kelas invers. Secara langsung pun, jika $a\sim a'$ dan kedua ekornya menjauhi nol, selisih $1/a_n-1/a_n'$ menuju nol.
+
+Dengan demikian $\mathcal C$ adalah medan.
+
+##### Menetapkan urutan
+
+Definisikan kelas $[a]$ positif jika ada rasional $\delta\gt 0$ dan indeks $N$ dengan $a_n\ge\delta$ untuk semua $n\ge N$.
+
+Definisi ini sengaja lebih kuat daripada "semua suku ekor positif". Misalnya $1/n$ selalu positif, tetapi berada pada kelas nol. Kita membutuhkan jarak positif tetap dari nol.
+
+Jika $a\sim b$ dan $a_n\ge\delta$ pada ekor, maka $|a_n-b_n|\lt \delta/2$ pada ekor lebih jauh, sehingga $b_n\gt \delta/2$. Positivitas tidak bergantung pada wakil.
+
+Lemma sebelumnya memastikan setiap kelas tak nol mempunyai wakil yang akhirnya positif jauh dari nol atau negatif jauh dari nol. Kedua kemungkinan tidak bisa terjadi sekaligus. Untuk kelas nol, syarat positif gagal. Ini trikotomi.
+
+Jika $[a],[b]\gt 0$ dengan batas bawah rasional $\delta_a,\delta_b$, maka $a_n+b_n\ge\delta_a+\delta_b$ dan $a_nb_n\ge\delta_a\delta_b$ pada ekor bersama. Jadi jumlah dan produk kelas positif tetap positif.
+
+Tetapkan $A\lt B$ jika $B-A$ positif. Trikotomi, transitivitas, dan kompatibilitas dengan penjumlahan serta perkalian oleh kelas positif mengikuti dari sifat kerucut positif tadi. Rasional positif tertanam menjadi kelas positif, sehingga $\iota$ mempertahankan urutan. Kini $\mathcal C$ medan terurut.
+
+Sebagai fakta bantu, jika suatu wakil akhirnya nonnegatif, kelasnya $\ge0$: kelas negatif akan memaksa wakil akhirnya $\le-\delta$, kontradiksi.
+
+##### Archimedean dan kepadatan rasional dalam $\mathcal C$
+
+Setiap kelas $A=[a]$ mempunyai batas rasional karena wakil terbatas. Misalnya $|a_n|\le M$, maka di medan baru $-\iota(M)\le A\le\iota(M)$, sebab perbedaan wakil dengan batas tersebut nonnegatif.
+
+Untuk setiap rasional $\varepsilon\gt 0$, pilih $N$ dari sifat Cauchy dengan toleransi $\varepsilon/2$, dan $q=a_N$. Bagi semua $n$ pada ekor, $|a_n-q|\lt \varepsilon/2$. Maka
+
+```math
+|A-\iota(q)|\lt \iota(\varepsilon).
+```
+
+Mengapa tanda ketat sah pada kelas? Karena wakil untuk $\varepsilon\pm(a_n-q)$ memiliki batas bawah $\varepsilon/2\gt 0$.
+
+Jika $A\gt 0$, definisi positif memberi rasional $\delta\gt 0$ dengan $A\ge\iota(\delta)$. Jadi toleransi positif pada medan baru selalu dapat dibatasi dari bawah oleh rasional positif yang lebih kecil.
+
+Hasil ini memberi sifat Archimedean: setiap kelas dibatasi bilangan bulat dari atas. Ia juga memberi kepadatan: bila $A\lt B$, pilih rasional $\varepsilon\gt 0$ cukup kecil dibanding $B-A$ (dari batas positif tadi). Aproksimasi titik tengah $(A+B)/2$ oleh $\iota(q)$ dengan galat $\lt \iota(\varepsilon)$, sehingga $A\lt \iota(q)\lt B$. Tidak memakai supremum real di sini.
+
+Selanjutnya kita sering menulis $q$ untuk $\iota(q)$ agar notasi ringan, tetapi harus diingat bahwa rasional telah ditanamkan sebagai kelas konstan.
+
+##### Kelengkapan Cauchy: pembuktian diagonal tanpa lingkaran
+
+Kita akan menunjukkan bahwa setiap barisan Cauchy $(A_k)$ dalam $\mathcal C$ konvergen di $\mathcal C$, bukan mengasumsikannya.
+
+Barisan tersebut disebut Cauchy jika bagi setiap $\eta\gt 0$ dalam $\mathcal C$, ada $K$ sehingga $|A_k-A_l|\lt \eta$ bagi semua $k,l\ge K$. Cukup memeriksa toleransi rasional positif, karena setiap $\eta\gt 0$ mengandung batas bawah rasional positif.
+
+Untuk setiap $k$, pilih rasional $r_k$ dengan
+
+```math
+|A_k-\iota(r_k)|\lt \iota(1/k).
+```
+
+Ini dapat dilakukan dari aproksimasi rasional yang baru dibuktikan. Memilih elemen pertama yang memenuhi dari daftar rasional tetap juga memberikan prosedur pemilihan eksplisit.
+
+Untuk setiap rasional $\varepsilon\gt 0$, ambil $K$ sehingga untuk $k,l\ge K$, jarak $|A_k-A_l|\lt \iota(\varepsilon/3)$, serta $1/k,1/l\lt \varepsilon/3$. Ketaksamaan segitiga medan memberi
+
+```math
+\iota(|r_k-r_l|)
+\le|\iota(r_k)-A_k|+|A_k-A_l|+|A_l-\iota(r_l)|
+\lt \iota(\varepsilon).
+```
+
+Karena penanaman rasional mempertahankan urutan, $|r_k-r_l|\lt \varepsilon$ di $\mathbb Q$. Jadi $(r_k)$ adalah barisan rasional Cauchy. Ia menentukan kelas $A=[(r_k)]$ di $\mathcal C$.
+
+Kita perlu membuktikan bahwa $A_k\to A$. Dari sifat Cauchy rasional, bagi setiap $\varepsilon\gt 0$ rasional, jika $k$ cukup besar maka $|r_n-r_k|\lt \varepsilon/2$ untuk semua $n$ cukup besar. Seperti pembuktian aproksimasi di atas, ini memberi $|A-\iota(r_k)|\lt \iota(\varepsilon)$. Di sisi lain $|A_k-\iota(r_k)|\lt 1/k$. Kedua bagian menuju nol dalam $\mathcal C$, sehingga $A_k\to A$.
+
+Diagonal dimaksudkan sebagai memilih ringkasan rasional dari tiap kelas, menjadikannya satu wakil Cauchy baru. Kita tidak mengambil limit dari barisan rasional di suatu medan real yang sebelumnya sudah lengkap. Kita membuat kelas **baru** dari barisan itu.
+
+##### Dari kelengkapan Cauchy ke supremum
+
+Kita belum selesai jika tujuan akhir adalah medan terurut dengan sifat batas atas terkecil. Buktikan sifat LUB dari hasil yang sudah diperoleh.
+
+Ambil himpunan tidak kosong $S\subset\mathcal C$ yang terbatas atas. Pilih rasional $l_0,u_0$ sedemikian sehingga $l_0$ bukan batas atas $S$, $u_0$ batas atas $S$, dan $l_0\lt u_0$. Ini mungkin karena setiap kelas dibatasi rasional dan $S$ memiliki setidaknya satu elemen serta satu batas atas.
+
+Lakukan bisection: $m_k=(l_k+u_k)/2$. Jika $m_k$ batas atas $S$, ambil $l_{k+1}=l_k,u_{k+1}=m_k$. Jika bukan, ambil $l_{k+1}=m_k,u_{k+1}=u_k$. Setiap pasangan rasional memenuhi invarian yang sama dan
+
+```math
+u_k-l_k=\frac{u_0-l_0}{2^k}.
+```
+
+Karena interval bersarang, untuk $j,m\ge k$ kedua $l_j,l_m$ berada di $[l_k,u_k]$. Panjang rasional interval menuju nol, jadi $(l_k)$ Cauchy rasional. Kelas $L=[(l_k)]$ ada; $(u_k)$ ekuivalen dengan $(l_k)$ sebab selisih menuju nol. Maka $L$ berada di antara $l_k$ dan $u_k$ untuk setiap $k$: selisih wakil masing-masing pada ekor nonnegatif.
+
+Jika ada $s\in S$ dengan $s\gt L$, pilih rasional $\varepsilon\gt 0$ lebih kecil dari jarak $s-L$. Untuk $k$ besar, $u_k-l_k\lt \varepsilon$, sehingga $u_k\lt s$ (sebab $L\ge l_k$). Ini kontradiksi karena $u_k$ batas atas.
+
+Jika $z\lt L$, pilih rasional $\varepsilon\gt 0$ lebih kecil dari $L-z$. Untuk $k$ besar, $l_k\gt z$ karena $L\le u_k$ dan lebar interval kurang dari $\varepsilon$. Tetapi $l_k$ bukan batas atas, jadi ada $s\in S$ dengan $s\gt l_k\gt z$. Maka $z$ bukan batas atas.
+
+Terbukti $L=\sup S$. Jadi konstruksi Cauchy menghasilkan medan terurut lengkap baik dalam arti Cauchy maupun dalam arti LUB.
+
+#### CII15.07 — Konstruksi desimal kanonis
+
+##### Apa objek baru yang ditetapkan?
+
+R4 Bab 29 latihan 2 mengusulkan "bilangan desimal" sebagai pasangan
+
+```math
+D=(a,(d_1,d_2,\ldots)),
+\qquad a\in\mathbb Z,\quad d_j\in\{0,1,\ldots,9\},
+```
+
+dengan syarat deret digit tidak akhirnya seluruhnya sembilan.
+
+Intuisinya adalah $a+\sum_{j=1}^\infty d_j10^{-j}$. Namun sebelum kita memiliki operasi terhadap desimal, ekspresi itu hanyalah aturan pendekatan rasional, bukan jumlah tak hingga yang telah didefinisikan di real.
+
+Bilangan bulat awal $a$ adalah bagian lantai, bukan tanda dari seluruh string. Contoh pasangan $a=-2$ dan digit $(5,0,0,\ldots)$ menggambarkan $-2+0.5=-1.5$, bukan $-2.5$. Konvensi ini memungkinkan urutan leksikografis yang seragam bagi bilangan positif maupun negatif.
+
+Syarat tidak akhirnya 9 menghindari representasi ganda seperti $0.4999\ldots$ dan $0.5000\ldots$.
+
+##### Urutan leksikografis
+
+Istilah *leksikografis* berkaitan dengan urutan seperti kamus. Untuk $D=(a,d)$ dan $E=(b,e)$, definisikan $D\lt E$ jika $a\lt b$, atau jika $a=b$ dan pada indeks pertama yang berbeda $d_k\lt e_k$.
+
+Jika tidak ada indeks digit yang berbeda dan bagian bulat sama, pasangan identik. Karena indeks asli terurut baik, indeks pertama yang berbeda ada bagi dua barisan digit yang tidak sama.
+
+Untuk memeriksa bahwa urutan ini konsisten dengan pendekatan rasional, definisikan pemotongan
+
+```math
+D_k=a+\sum_{j=1}^k d_j10^{-j}\in\mathbb Q.
+```
+
+Barisan pemotongan tak menurun dan bagi $m\gt k$,
+
+```math
+0\le D_m-D_k\le\sum_{j=k+1}^m9\cdot10^{-j}\lt 10^{-k}.
+```
+
+Jadi rasional Cauchy. Definisikan $\Phi(D)=[(D_k)]\in\mathcal C$ memakai konstruksi yang sudah dibuktikan sebelumnya. Tidak ada asumsi limit tambahan.
+
+Jika bagian bulat $a\lt b$, maka $\Phi(D)\lt a+1\le b\le\Phi(E)$; tanda ketat pertama berasal dari larangan ekor akhirnya 9 (ada setidaknya satu digit kurang dari 9 sehingga terdapat celah rasional positif terhadap $a+1$).
+
+Jika bagian bulat sama dan digit pertama berbeda pada $k$ dengan $d_k\lt e_k$, selisih awal $E_k-D_k\ge10^{-k}$. Ekor $D$ setelah $k$ kurang dari $10^{-k}$ dengan **celah tetap positif**: ada indeks $j\gt k$ dengan $d_j\lt 9$, sehingga ekor dibatasi $10^{-k}-10^{-j}$. Ekor $E$ nonnegatif. Maka untuk semua pemotongan cukup jauh,
+
+```math
+E_m-D_m\ge10^{-j}\gt 0.
+```
+
+Jadi $\Phi(E)-\Phi(D)$ adalah kelas positif. Dengan demikian $\Phi$ mempertahankan urutan dan injektif.
+
+Ini alasan ketat mengapa desimal dengan ekor seluruh sembilan dilarang. Tanpa larangan itu, celah tetap bisa hilang dan dua string berbeda menjadi kelas yang sama.
+
+##### Semua kelas mempunyai representasi desimal
+
+Ambil $A\in\mathcal C$. Karena sifat Archimedean yang sudah dibuktikan, terdapat bilangan bulat $a$ dengan $a\le A\lt a+1$. Contohnya, pilih dua bilangan bulat yang mengapit $A$, lalu pilih bilangan bulat terbesar di antara mereka yang masih $\le A$; pencarian ini hanya pada himpunan berhingga.
+
+Tentukan digit secara serakah dari interval rasional:
+
+- Pilih $d_1$ digit terbesar sehingga $D_1=a+d_1/10\le A$.
+- Setelah memilih $D_k$, pilih $d_{k+1}$ terbesar sehingga $D_{k+1}=D_k+d_{k+1}10^{-(k+1)}\le A$.
+
+Karena $D_k\le A\lt D_k+10^{-k}$, pilihan digit selalu ada dan terbesar maksimal sembilan. Maksimalitas memberi
+
+```math
+D_{k+1}\le A\lt D_{k+1}+10^{-(k+1)}.
+```
+
+Induksi memberi batas ini untuk semua $k$, sehingga $|A-D_k|\lt 10^{-k}$ dan kelas pemotongan sama dengan $A$.
+
+Buktikan digit yang dihasilkan tidak akhirnya 9. Andaikan setelah posisi $k$ semua digit 9. Pemotongan lanjut menuju kelas rasional $D_k+10^{-k}$ dari rumus geometri; karena kita telah membuktikan $\Phi(D)$ secara kelas Cauchy sama dengan $A$, ini memaksa $A=D_k+10^{-k}$, bertentangan dengan ketaksamaan ketat dari konstruksi digit. Maka representasi kanonis.
+
+Jadi $\Phi$ juga surjektif. Set desimal kanonis dan $\mathcal C$ terhubung melalui bijeksi urutan.
+
+##### Sifat LUB untuk urutan desimal
+
+Karena $\Phi$ bijeksi yang mempertahankan urutan dan $\mathcal C$ sudah terbukti lengkap, ambil himpunan desimal tidak kosong $B$ yang terbatas atas. Himpunan citra $\Phi(B)$ di $\mathcal C$ tidak kosong dan terbatas atas, memiliki supremum $S$. Ada desimal tunggal $D$ dengan $\Phi(D)=S$.
+
+Untuk setiap $b\in B$, $\Phi(b)\le S$ memberi $b\le D$. Jika $E$ batas atas desimal lain, maka $\Phi(E)$ batas atas citra, sehingga $S\le\Phi(E)$ dan $D\le E$. Jadi $D=\sup B$. Ini pembuktian LUB untuk urutan desimal melalui konstruksi Cauchy yang telah lengkap, bukan menggunakan kelengkapan desimal yang sedang ditetapkan.
+
+R4 latihan 2(a) juga mendorong pembuktian langsung melalui digit. Gagasan langsung: pilih bagian bulat dan digit secara bertahap, masing-masing maksimal di antara awalan anggota $B$ yang cocok dengan pilihan sebelumnya; jika kandidat diikuti sembilan seluruhnya, gantikan dengan string kanonis yang menaikkan digit sebelumnya (penyimpanan angka ke posisi sebelumnya sebanyak berhingga langkah). Kandidat adalah batas atas terkecil karena setiap desimal yang lebih kecil memiliki perbedaan pertama pada digit atau bagian bulat dan prefix kandidat dapat didekati oleh anggota $B$. Argumen melalui $\Phi$ di atas mengatasi kasus carry dan seluruhnya membuktikan sifat yang diminta tanpa asumsi baru tentang limit real.
+
+##### Operasi desimal tanpa carry tak berhingga
+
+Jika $D,E$ memiliki pemotongan $D_k,E_k$ rasional berdesimal hingga, maka $D_k+E_k$ juga rasional dengan desimal hingga (dibaca memakai bentuk kanonis). Definisikan jumlah desimal melalui supremum dari semua jumlah pemotongan:
+
+```math
+D+E=\sup_k (D_k+E_k)'.
+```
+
+Tanda aksen berarti representasi desimal kanonis dari rasional berdesimal hingga. Supremum ada karena jumlah pemotongan dibatasi atas oleh, misalnya, jumlah dua batas bulat yang lebih besar.
+
+Di $\mathcal C$, kelas pemotongan $D_k+E_k$ tepat $\Phi(D)+\Phi(E)$ dari definisi operasi kelas. Jumlah pemotongan tak menurun, dan menuju nilai itu dalam $\mathcal C$. Jika barisan tak menurun konvergen, limit adalah supremumnya: limit adalah batas atas (jika ada suku lebih besar, ekornya tidak bisa menuju limit lebih kecil), dan setiap bilangan lebih kecil dari limit bukan batas atas (dari definisi limit). Maka operasi desimal di atas konsisten dengan penjumlahan kelas.
+
+**Perkalian untuk bilangan nonnegatif** dapat didefinisikan serupa:
+
+```math
+DE=\sup_k(D_kE_k)',\qquad D,E\ge0.
+```
+
+Pemotongan nonnegatif tak menurun, sehingga produk juga tak menurun dan menuju hasil produk di $\mathcal C$ (perkalian kelas dan boundedness memastikan). Hasil supremum tepat.
+
+Untuk bilangan bertanda, pernyataan sumber R4 hlm. 600 bahwa perkalian didefinisikan "serupa" membutuhkan pembatasan. Jika salah satu operand negatif, produk pemotongan dari bawah tidak selalu mendekati hasil perkalian dari bawah. Contoh $D=-1$ dan $E=1/3=0.333\ldots$. Produk pemotongan $-0.3,-0.33,\ldots$ tak meningkat menuju $-1/3$. Supremumnya adalah $-0.3$, **bukan** hasil kali yang diinginkan.
+
+Jadi definisikan negasi dan tanda melalui bijeksi $\Phi$: $-D$ ialah desimal unik dengan citra $-\Phi(D)$. Lalu untuk produk umum, ambil produk magnitudo nonnegatif dan tanda sesuai tanda kedua operand. Nol kali bilangan apa pun adalah nol. Dengan demikian $\Phi$ mempertahankan semua operasi.
+
+Invers perkalian juga dapat ditransfer dari $\mathcal C$ melalui bijeksi; invers untuk desimal tak nol adalah preimage dari invers kelas. Maka operasi desimal membentuk medan terurut lengkap, bukan hanya urutan string.
+
+Pembuktian ini menjelaskan bagaimana desimal menyatakan bilangan tanpa harus menjumlahkan carry tak berhingga dari sisi kanan.
+
+#### CII15.08 — Keunikan medan terurut lengkap
+
+##### Apa arti "sama"?
+
+Kita telah memperoleh setidaknya tiga bentuk konstruksi: potongan Dedekind, kelas Cauchy, dan desimal. Objek masing-masing berbeda secara set-teoretis. Sebuah kelas barisan rasional bukan string digit, dan keduanya bukan potongan rasional.
+
+Yang sama adalah struktur aljabar, urutan, dan kelengkapan. Istilah *isomorphism* berasal dari Yunani *isos* (sama) dan *morphē* (bentuk): pemetaan yang mempertahankan bentuk struktur.
+
+Untuk medan terurut $F,G$, sebuah isomorfisme terurut adalah bijeksi $T:F\to G$ dengan
+
+```math
+T(x+y)=T(x)+T(y),\qquad
+T(xy)=T(x)T(y),\qquad
+x\lt y\Longrightarrow T(x)\lt T(y).
+```
+
+Ia mempertahankan nol dan satu: $T(0)=T(0)+T(0)$ memberi $T(0)=0$. Untuk satu, $T(1)T(x)=T(x)$ bagi semua $x$, dan surjektivitas memungkinkan memilih $T(x)=1$, sehingga $T(1)=1$.
+
+Dari operasi tersebut, $T(-x)=-T(x)$ dan $T(x^{-1})=T(x)^{-1}$ bagi $x\ne0$. Invers dari bijeksi isotone pada urutan total juga mempertahankan urutan; bila $y_1\lt y_2$ tetapi preimage-nya terbalik, monotonicitas $T$ memberi kontradiksi.
+
+##### Menanamkan rasional di setiap medan terurut
+
+Di medan terurut sembarang $F$, definisikan $n_F$ sebagai penjumlahan $n$ kali elemen satu bagi bilangan asli positif, $0_F$ untuk nol, dan negasi untuk bilangan bulat negatif.
+
+Karena $1_F\gt 0$, penjumlahan positif memastikan $n_F\gt 0$ untuk $n\gt 0$. Tidak ada bilangan asli positif yang menghasilkan nol; medan terurut memiliki karakteristik nol.
+
+Pemetaan bilangan bulat mempertahankan penjumlahan, perkalian, dan urutan (induksi/aksioma medan). Untuk $p/q\in\mathbb Q$, $q\gt 0$, definisikan
+
+```math
+\iota_F(p/q)=p_F(q_F)^{-1}.
+```
+
+Jika $p/q=r/s$, maka $ps=rq$ di $\mathbb Z$, sehingga $p_Fs_F=r_Fq_F$ dan hasil pembagian dalam medan sama. Jadi pemetaan terdefinisi baik. Ia mempertahankan operasi dan urutan; jika $p/q-r/s\gt 0$, pembilang selisih $ps-rq$ positif, penyebut $qs$ positif, maka citranya positif. Jadi injektif.
+
+Semua medan terurut mempunyai salinan rasional alami ini, yang disebut medan prima dalam karakteristik nol. Untuk menyederhanakan notasi, kita menyebut $q$ untuk $\iota_F(q)$ ketika medan sudah jelas.
+
+##### Kelengkapan menyiratkan Archimedean
+
+Andaikan medan terurut $F$ lengkap, yaitu setiap himpunan tidak kosong terbatas atas mempunyai supremum.
+
+Jika himpunan bilangan asli tertanam terbatas atas, ambil supremumnya $s$. Bilangan $s-1$ bukan batas atas, sehingga ada $n_F\gt s-1$. Maka $(n+1)_F\gt s$, bertentangan dengan $s$ batas atas. Jadi bilangan asli tertanam tidak terbatas atas.
+
+Akibatnya, untuk setiap $x\in F$ ada bilangan bulat tertanam $n\gt x$. Ini sifat Archimedean.
+
+Kemudian salinan rasional rapat. Jika $x\lt y$, pilih bilangan asli $n$ sehingga $n_F\gt 1/(y-x)$, maka $1/n_F\lt y-x$. Pilih bilangan bulat $m$ terkecil dengan $m_F\gt n_Fx$; ia ada karena Archimedean dan himpunannya terbatas bawah dalam bilangan bulat. Maka $(m-1)_F\le n_Fx\lt m_F$ dan
+
+```math
+x\lt \iota_F(m/n)\le x+\iota_F(1/n)\lt y.
+```
+
+Rasional di dalam $F$ rapat tanpa perlu mengasumsikan representasi desimal atau limit real terlebih dahulu.
+
+##### Membangun isomorfisme melalui supremum
+
+Misalkan $F,G$ dua medan terurut lengkap. Keduanya memiliki penanaman rasional $\iota_F,\iota_G$ dan keduanya Archimedean serta rasional rapat.
+
+Untuk setiap $x\in F$, definisikan
+
+```math
+T(x)=\sup_G\{\iota_G(q):q\in\mathbb Q,\ \iota_F(q)\lt x\}.
+```
+
+Himpunan dalam $G$ ini tidak kosong (ada rasional di bawah $x$) dan terbatas atas (pilih rasional $r$ di atas $x$, maka $\iota_G(r)$ batas atas). Jadi supremum ada dari kelengkapan $G$.
+
+Prosedur ini memiliki inti yang sama dengan potongan Dedekind: titik ditentukan oleh rasional di bawahnya.
+
+##### Persetujuan pada rasional
+
+Jika $x=\iota_F(r)$ untuk $r\in\mathbb Q$, himpunan yang didefinisikan tepat salinan di $G$ dari $\{q:q\lt r\}$. Supremumnya $\iota_G(r)$: ia batas atas, dan bila $u\lt \iota_G(r)$, kepadatan rasional memberi $q$ dengan $u\lt \iota_G(q)\lt \iota_G(r)$, sehingga $u$ bukan batas atas.
+
+Jadi $T(\iota_F(r))=\iota_G(r)$.
+
+##### Urutan ketat dan injektivitas
+
+Jika $x\lt y$, himpunan rasional di bawah $x$ termuat dalam himpunan di bawah $y$, maka $T(x)\le T(y)$.
+
+Pilih dua rasional $r,s$ dengan $x\lt \iota_F(r)\lt \iota_F(s)\lt y$, mungkin dari kepadatan. Karena $\iota_G(r)$ adalah batas atas bagi rasional di bawah $x$, dan $\iota_G(s)$ anggota himpunan bagi $y$, kendali supremum memberi
+
+```math
+T(x)\le\iota_G(r)\lt \iota_G(s)\le T(y).
+```
+
+Jadi $T$ meningkat ketat dan injektif.
+
+##### Surjektivitas
+
+Ambil sembarang $z\in G$. Bentuk himpunan
+
+```math
+B=\{\iota_F(q):q\in\mathbb Q,\ \iota_G(q)\lt z\}.
+```
+
+Ia tidak kosong dan terbatas atas di $F$ dari kepadatan/Archimedean $G$ dan urutan rasional. Ambil $x=\sup_F B$.
+
+Jika $T(x)\lt z$, pilih rasional $q$ dengan $T(x)\lt \iota_G(q)\lt z$. Karena $T$ meningkat ketat dan mempertahankan rasional, keadaan pertama memaksa $x\lt \iota_F(q)$. Tetapi $\iota_F(q)\in B$, bertentangan dengan $x$ batas atas.
+
+Jika $z\lt T(x)$, pilih rasional $q$ dengan $z\lt \iota_G(q)\lt T(x)$. Maka $\iota_F(q)\lt x$. Karena $x=\sup B$, ada $\iota_F(r)\in B$ dengan $\iota_F(q)\lt \iota_F(r)$. Akibatnya $\iota_G(q)\lt \iota_G(r)\lt z$, bertentangan dengan pilihan $q$.
+
+Dua kemungkinan tak sama mustahil, jadi $T(x)=z$. Pemetaan surjektif.
+
+##### Mempertahankan penjumlahan
+
+Untuk setiap rasional kecil $\varepsilon\gt 0$, pilih rasional $r,s,t,u$ dengan
+
+```math
+\iota_F(r)\lt x\lt \iota_F(s),\quad s-r\lt \varepsilon,
+\qquad
+\iota_F(t)\lt y\lt \iota_F(u),\quad u-t\lt \varepsilon.
+```
+
+Ini mungkin dari kepadatan rasional (pilih masing-masing titik di dalam jarak $\varepsilon/2$ dari objek). Maka
+
+```math
+\iota_F(r+t)\lt x+y\lt \iota_F(s+u).
+```
+
+Terapkan urutan ketat $T$ dan persetujuan pada rasional:
+
+```math
+\iota_G(r+t)\lt T(x+y)\lt \iota_G(s+u).
+```
+
+Sementara $T(x)+T(y)$ juga berada di interval yang sama karena $\iota_G(r)\lt T(x)\lt \iota_G(s)$ dan $\iota_G(t)\lt T(y)\lt \iota_G(u)$.
+
+Lebar interval kurang dari $2\iota_G(\varepsilon)$. Jadi selisih absolut dua calon hasil kurang dari $2\varepsilon$ untuk setiap rasional positif $\varepsilon$. Bila selisih positif, dari kepadatan rasional kita dapat memilih $\varepsilon$ terlalu kecil untuk memenuhi batas itu. Maka selisih harus nol.
+
+```math
+T(x+y)=T(x)+T(y).
+```
+
+Dari penjumlahan dan $T(0)=0$, kita juga memperoleh $T(-x)=-T(x)$.
+
+##### Mempertahankan perkalian
+
+Pertama ambil $x,y\gt 0$. Pilih rasional $M\gt 0$ yang lebih besar daripada $x,y$ dalam medan $F$. Gunakan rasional pengapit seperti sebelumnya, tetapi pilih semuanya positif dan di bawah $M$, dengan lebar masing-masing $\lt \varepsilon$.
+
+Dari urutan medan,
+
+```math
+\iota_F(rt)\lt xy\lt \iota_F(su).
+```
+
+Maka $T(xy)$ berada di antara $\iota_G(rt)$ dan $\iota_G(su)$, dan $T(x)T(y)$ juga berada di selang itu karena semua pengapit positif.
+
+Lebarnya dalam rasional:
+
+```math
+su-rt=s(u-t)+t(s-r)\lt 2M\varepsilon.
+```
+
+Jadi selisih absolut kedua hasil di $G$ yang dipetakan kurang dari $2M\varepsilon$ untuk setiap rasional positif $\varepsilon$ (pilihan $M$ tetap). Dari kepadatan, selisih nol.
+
+Untuk tanda umum, jika salah satu nol maka hasil nol. Jika salah satu negatif, gunakan $T(-x)=-T(x)$ dan hasil untuk pasangan positif. Jika keduanya negatif, gunakan $xy=(-x)(-y)$ dengan kedua faktor positif. Maka $T$ mempertahankan perkalian pada seluruh medan.
+
+Jadi $T$ isomorfisme medan terurut lengkap.
+
+##### Keunikan isomorfisme
+
+Andaikan $U:F\to G$ isomorfisme terurut lain. Ia harus mempertahankan 0 dan 1, sehingga bilangan bulat semua dipetakan ke salinannya, serta bilangan rasional dipertahankan dari invers dan perkalian.
+
+Untuk setiap $x\in F$ dan $q,r$ rasional dengan $\iota_F(q)\lt x\lt \iota_F(r)$, maka $U(x)$ terletak di antara $\iota_G(q)$ dan $\iota_G(r)$. Pemetaan $T(x)$ juga di interval yang sama. Jika berbeda, kepadatan rasional memberi rasional di antara dua hasil; atau kita dapat memilih pengapit $q,r$ dengan lebar sekecil mungkin dan memperoleh kontradiksi. Maka $U(x)=T(x)$.
+
+Jadi ada tepat satu isomorfisme medan terurut antara dua medan terurut lengkap. Secara khusus, satu-satunya automorfisme **terurut** dari sistem real ke dirinya adalah identitas.
+
+Untuk medan real, bahkan automorfisme medan tanpa syarat urutan ternyata mempertahankan urutan, karena setiap bilangan positif adalah kuadrat tak nol (akar kuadrat positif diperoleh dari kelengkapan, seperti dibuktikan sebelumnya). Isomorfisme mempertahankan kuadrat, sehingga tanda positif terjaga. Tetapi untuk medan lain jangan menggeneralisasi tanpa alasan; misalnya konjugasi pada kompleks adalah automorfisme medan yang berbeda dari identitas, dan kompleks tidak mempunyai urutan medan standar.
+
+##### Apa yang dipindahkan oleh isomorfisme?
+
+Semua persamaan aljabar yang memakai operasi medan dipertahankan. Misalnya jika $x^2+1=0$ memiliki solusi dalam satu medan, citranya solusi di medan lain. Jika suatu medan memiliki sifat setiap polinom monik derajat tertentu memiliki akar, sifat yang sama berlaku pada medan isomorfik dengan memetakan koefisien melalui invers isomorfisme. Karakteristik juga dipertahankan karena $1$ dipertahankan.
+
+Untuk isomorfisme terurut, sifat supremum terjaga: jika $x=\sup A$, maka $T(x)$ batas atas $T(A)$; setiap batas atas lain mempunyai preimage batas atas $A$ dari surjektivitas dan urutan invers, sehingga tidak lebih kecil dari $T(x)$. Maka $T(x)=\sup T(A)$.
+
+Komposisi dua isomorfisme adalah isomorfisme karena setiap sifat dipertahankan secara berturut. Invers bijeksinya pun isomorfisme.
+
+##### Mengapa fondasi ini penting?
+
+Kita boleh memilih konstruksi yang paling nyaman: potongan untuk supremum, Cauchy untuk pendekatan numerik, desimal untuk representasi sehari-hari. Teorema yang dibuktikan memakai aksioma medan terurut lengkap tidak bergantung pada pilihan itu.
+
+Bilangan real bukan harus "benar-benar" potongan atau "benar-benar" desimal. Kita mempunyai satu struktur matematis, unik sampai perubahan representasi yang mempertahankan seluruh struktur relevan.
+
+#### Latihan bertahap
+
+Pada soal konstruksi Cauchy, bukti hanya boleh memakai rasional dan sifat yang sudah dibuktikan bagi $\mathcal C$. Jangan mengidentifikasi kelas dengan limit real yang belum dibangun.
+
+##### A. Ekuivalensi dan medan Cauchy (1–17)
+
+1. Buktikan barisan rasional $1/n$ Cauchy menggunakan toleransi rasional.
+2. Buktikan barisan rasional $(-1)^n/n$ Cauchy.
+3. Tunjukkan $2+1/n$ dan $2-1/(n+1)$ ekuivalen.
+4. Apakah barisan konstan 3 dan 4 ekuivalen? Gunakan definisi.
+5. Buktikan transitivitas $\sim$ secara eksplisit dengan toleransi.
+6. Jika $[a]\cap[b]$ tidak kosong, buktikan kedua kelas sama.
+7. Buktikan setiap wakil rasional Cauchy terbatas oleh suatu rasional positif.
+8. Jika $a,b$ rasional Cauchy, buktikan $a_n+b_n$ Cauchy.
+9. Jika $a\sim a',b\sim b'$, buktikan $a+b\sim a'+b'$.
+10. Buktikan produk dua barisan rasional Cauchy tetap Cauchy.
+11. Buktikan produk kelas tidak bergantung pada wakil ekuivalen.
+12. Untuk $a_n=3+1/n$ dan $b_n=2-1/n$, tentukan kelas jumlah dan produk.
+13. Buktikan $\iota(q)=[(q,q,\ldots)]$ injektif dan mempertahankan operasi.
+14. Mengapa barisan rasional Cauchy yang tidak ekuivalen nol akhirnya menjauhi nol? Berikan pembuktian.
+15. Ambil wakil $a_1=0$ dan $a_n=2+1/n$ bagi $n\ge2$. Apakah kelas memiliki invers? Berikan wakil invers yang sah.
+16. Mengapa definisi invers tidak bergantung pada perubahan berhingga bagian awal?
+17. Buktikan komutativitas dan distributivitas pada kelas dengan merujuk persamaan suku demi suku.
+
+##### B. Urutan dan kelengkapan Cauchy (18–29)
+
+18. Buktikan $[(1/n)]$ bukan kelas positif meski semua sukunya positif.
+19. Buktikan $[(1-1/n)]$ positif menurut definisi kelas.
+20. Jika $[a]\gt 0$ dan $a\sim b$, buktikan wakil $b$ memenuhi syarat positif.
+21. Buktikan jumlah dan produk kelas positif tetap positif.
+22. Jika $A\ne0$, jelaskan mengapa tepat salah satu $A$ dan $-A$ positif.
+23. Buktikan rasional tertanam positif tepat ketika rasional asal positif.
+24. Jika $|a_n|\le5$ untuk setiap indeks, beri batas bagi $[a]$ dan jelaskan dari urutan kelas.
+25. Buktikan untuk setiap $A=[a]$ dan setiap $\varepsilon\gt 0$ rasional terdapat rasional $q$ dengan $|A-\iota(q)|\lt \iota(\varepsilon)$.
+26. Buktikan kepadatan rasional tertanam di $\mathcal C$ menggunakan titik tengah dan aproksimasi rasional.
+27. Jika $(A_k)$ Cauchy di $\mathcal C$, pilih $r_k$ rasional berjarak kurang dari $1/k$ terhadap $A_k$. Buktikan $(r_k)$ Cauchy rasional.
+28. Dengan $A=[(r_k)]$ dari soal 27, buktikan $A_k\to A$.
+29. Dalam proses bisection konstruksi supremum dengan interval awal $[-2,6]$, berapa lebar interval setelah lima tahap? Mengapa ujung kiri dan kanan ekuivalen sebagai barisan rasional?
+
+##### C. Desimal kanonis (30–40)
+
+30. Pasangan desimal $(-3,(2,5,0,0,\ldots))$ mempunyai pemotongan berhingga yang mana, dan nilai kelasnya?
+31. Tulis $-0.3$ sebagai pasangan dengan bagian bulat lantai dan digit nonnegatif.
+32. Buktikan pemotongan desimal adalah barisan rasional Cauchy.
+33. Bandingkan pasangan $(1,(2,3,4,0,\ldots))$ dan $(1,(2,3,5,0,\ldots))$ melalui leksikografis dan selisih pemotongan.
+34. Tunjukkan apa yang salah dengan injektivitas pemetaan ke kelas jika ekor sembilan diizinkan; gunakan $0.3999\ldots$ dan $0.4000\ldots$.
+35. Untuk rasional $A=7/8$, lakukan prosedur digit serakah sampai tiga digit.
+36. Untuk rasional $A=-7/8$, temukan bagian bulat lantai dan tiga digit pertama.
+37. Buktikan digit serakah tidak akhirnya 9.
+38. Jelaskan mengapa bijeksi urutan $\Phi$ membawa sifat LUB dari $\mathcal C$ ke desimal.
+39. Untuk $D=0.25$, $E=0.125$, hitung supremum jumlah pemotongan dan produk pemotongan nonnegatif.
+40. Tunjukkan dengan $D=-2$, $E=0.666\ldots$ mengapa supremum produk pemotongan naif bukan produk yang diinginkan. Bagaimana memperbaikinya?
+
+##### D. Medan terurut lengkap dan isomorfisme (41–50)
+
+41. Buktikan dalam medan terurut bahwa penjumlahan $n$ kali satu tidak mungkin menghasilkan nol bila $n\gt 0$.
+42. Buktikan definisi $\iota_F(p/q)$ tidak bergantung pada representasi pecahan.
+43. Buktikan kelengkapan LUB menyiratkan sifat Archimedean.
+44. Deduksi kepadatan rasional tertanam dari sifat Archimedean.
+45. Mengapa himpunan dalam definisi $T(x)$ pada bab ini tidak kosong dan terbatas atas?
+46. Buktikan bahwa $T$ setuju dengan penanaman rasional.
+47. Buktikan bahwa $T$ meningkat ketat dan injektif.
+48. Buktikan bahwa $T(0)=0,T(1)=1$ untuk setiap isomorfisme medan, serta bahwa ia mempertahankan negasi dan invers.
+49. Buktikan bahwa isomorfisme terurut membawa supremum menjadi supremum.
+50. Jelaskan mengapa setiap automorfisme terurut medan terurut lengkap adalah identitas.
+
+#### Solusi latihan
+
+1. Jika $m,n\ge N$, $|1/n-1/m|\le1/N$. Untuk rasional $\varepsilon\gt 0$, pilih bilangan asli $N\gt 1/\varepsilon$ menggunakan Archimedean rasional.
+2. $|(-1)^n/n-(-1)^m/m|\le1/n+1/m\le2/N$ pada ekor. Pilih $N\gt 2/\varepsilon$.
+3. Selisih $1/n+1/(n+1)$ mempunyai besar paling banyak $2/n\to0$ lewat toleransi rasional. Maka keduanya ekuivalen.
+4. Tidak. Selisih konstan satu; toleransi $1/2$ tidak pernah terpenuhi.
+5. Jika $a\sim b$ dan $b\sim c$, untuk $\varepsilon\gt 0$ rasional pilih ekor bersama sehingga $|a_n-b_n|,|b_n-c_n|\lt \varepsilon/2$. Ketaksamaan segitiga menghasilkan $|a_n-c_n|\lt \varepsilon$.
+6. Ada wakil $c$ ekuivalen dengan kedua $a,b$. Transitif dan simetris memberi $a\sim b$. Untuk setiap wakil $x\in[a]$, transitivitas memberi $x\sim b$, sehingga $x\in[b]$. Arah terbalik serupa.
+7. Ambil toleransi satu. Pada ekor $|a_n|\le|a_N|+1$. Pilih maksimum rasional atas batas ini dan nilai absolut dari berhingga banyak suku awal, kemudian tambahkan satu agar positif.
+8. Untuk $m,n$ pada ekor, $|a_n-a_m|,|b_n-b_m|\lt \varepsilon/2$. Gunakan $|(a_n+b_n)-(a_m+b_m)|\lt \varepsilon$.
+9. Selisih jumlah adalah $(a_n-a_n')+(b_n-b_n')$. Kedua suku pada ekor masing-masing bernilai absolut kurang dari $\varepsilon/2$, jadi selisih total menuju nol.
+10. Ambil batas rasional $M_a,M_b$ pada kedua barisan. $|a_nb_n-a_mb_m|\le M_a|b_n-b_m|+M_b|a_n-a_m|$. Pilih kedua jarak kurang dari $\varepsilon/(M_a+M_b+1)$.
+11. $|a_nb_n-a_n'b_n'|\le M_a|b_n-b_n'|+M_{b'}|a_n-a_n'|$. Ekuivalensi membuat ruas kanan menuju nol. Maka kelas hasil sama.
+12. Jumlah wakil konstan lima, jadi kelas 5. Produk $(3+1/n)(2-1/n)=6-1/n-1/n^2$ ekuivalen dengan barisan konstan 6, karena selisih absolut paling banyak $2/n$.
+13. Jika $q\ne r$, selisih konstan $q-r$ tidak menuju nol dengan toleransi $|q-r|/2$. Jadi injektif. Penjumlahan dan perkalian wakil konstan memberikan wakil konstan $q+r$ dan $qr$.
+14. Ketidakekuivalenan dengan nol memberi $\varepsilon_0\gt 0$ rasional dan indeks-indeks sebesar apa pun dengan $|a_m|\ge\varepsilon_0$. Pilih ambang Cauchy toleransi $\varepsilon_0/2$, lalu satu $m$ dalam ekor dengan sifat tersebut. Setiap $n$ pada ekor memenuhi $|a_n|\ge|a_m|-|a_n-a_m|\gt \varepsilon_0/2$. Ia juga bertanda sama dengan $a_m$.
+15. Ya. Ekor $a_n\gt 2$ memberi kelas tak nol (bahkan sama dengan kelas 2). Ambil $b_1=0$, $b_n=1/(2+1/n)$ bagi $n\ge2$. Barisan $b$ Cauchy karena penyebut menjauhi nol; produk wakil akhirnya satu.
+16. Mengubah berhingga suku awal tidak memengaruhi kondisi Cauchy atau ekuivalensi, karena keduanya hanya menyangkut ekor. Produk dengan wakil asal tetap akhirnya satu, maka kelas invers sama. Keunikan invers juga memastikan tidak bergantung pilihan.
+17. Misalnya $a_nb_n=b_na_n$ bagi semua $n$, jadi kelas produk sama. Untuk distributivitas, $a_n(b_n+c_n)=a_nb_n+a_nc_n$ bagi semua $n$, sehingga kedua hasil kelas sama. Persamaan suku demi suku sah di medan rasional.
+18. Ia ekuivalen dengan nol, sebab $1/n\to0$ dalam pengertian rasional. Tidak ada batas bawah rasional positif yang berlaku di seluruh ekor.
+19. Bagi $n\ge2$, $1-1/n\ge1/2$. Jadi wakil akhirnya dibatasi bawah oleh rasional positif $1/2$.
+20. Jika $a_n\ge\delta\gt 0$ pada ekor dan $a-b\to0$, pilih ekor lebih jauh dengan $|a_n-b_n|\lt \delta/2$. Maka $b_n\gt \delta/2$, sehingga positif.
+21. Pada ekor bersama, $a_n\ge\delta_a\gt 0$, $b_n\ge\delta_b\gt 0$. Jumlah $\ge\delta_a+\delta_b$ dan produk $\ge\delta_a\delta_b$. Keduanya memenuhi syarat positif.
+22. Lemma jarak menjauhi nol memberi satu suku ekor dengan besar minimal $\varepsilon_0$ dan semua suku ekor dekat dengannya kurang dari $\varepsilon_0/2$. Jika suku itu positif, kelas $A$ positif; jika negatif, $-A$ positif. Kedua kemungkinan sekaligus kontradiksi karena wakil $a,-a$ tidak dapat keduanya dibatasi bawah positif pada ekor bersama.
+23. Untuk $q\gt 0$, wakil konstan $q$ memiliki batas bawah positif $q$. Sebaliknya, jika $[(q)]$ positif, terdapat $\delta\gt 0$ dengan $q\ge\delta$, sehingga $q\gt 0$.
+24. $-5\le[a]\le5$. Perbedaan wakil $5-a_n$ dan $a_n+5$ selalu nonnegatif, sehingga kedua kelas selisih tidak negatif.
+25. Pilih ambang Cauchy toleransi $\varepsilon/2$ dan ambil $q=a_N$. Pada ekor $|a_n-q|\lt \varepsilon/2$. Wakil dari $\varepsilon\pm(a_n-q)$ dibatasi bawah $\varepsilon/2$, maka $-\varepsilon\lt A-q\lt \varepsilon$ dalam urutan kelas.
+26. Jika $A\lt B$, selisih positif memiliki batas bawah rasional $\delta\gt 0$. Ambil titik tengah $C=(A+B)/2$ dan rasional $q$ dengan $|C-q|\lt \delta/4$. Karena jarak $C$ ke kedua ujung setidaknya $\delta/2$, diperoleh $A\lt q\lt B$.
+27. Untuk toleransi rasional $\varepsilon$, ambil $k,l$ cukup besar agar $1/k,1/l\lt \varepsilon/3$ dan $|A_k-A_l|\lt \iota(\varepsilon/3)$. Ketaksamaan segitiga kelas memberi $|\iota(r_k)-\iota(r_l)|\lt \iota(\varepsilon)$. Karena penanaman mempertahankan urutan, $|r_k-r_l|\lt \varepsilon$ dalam rasional.
+28. Rasional Cauchy memberi $|r_n-r_k|\lt \varepsilon/4$ untuk $n,k$ cukup besar. Jadi $|A-\iota(r_k)|\lt \iota(\varepsilon/2)$ dari urutan kelas. Pilih $k$ juga cukup besar agar $1/k\lt \varepsilon/2$. Segitiga memberi $|A-A_k|\lt \iota(\varepsilon)$. Setiap toleransi kelas positif mempunyai batas rasional dari bawah, sehingga ini konvergensi di $\mathcal C$.
+29. Lebar awal delapan, setelah lima tahap $8/32=1/4$. Secara umum lebar setelah $k$ tahap $8/2^k\to0$. Kedua ujung Cauchy karena interval bersarang, dan selisih menuju nol, maka ekuivalen.
+30. Pemotongan dari tiga digit dan seterusnya konstan $-3+0.25=-11/4=-2.75$. Kelasnya adalah rasional $-11/4$ tertanam.
+31. Bagian lantai $-1$, karena $-1\le-0.3\lt 0$. Tambahan fraksinya $0.7$, jadi pasangan $(-1,(7,0,0,\ldots))$.
+32. Untuk $m\gt k$, $0\le D_m-D_k\le\sum_{j=k+1}^m9\cdot10^{-j}\lt 10^{-k}$. Pilih $k$ cukup besar untuk toleransi rasional apa pun.
+33. Bagian bulat sama, digit pertama berbeda posisi tiga, $4\lt 5$, jadi pasangan pertama lebih kecil. Pemotongan sejak posisi tiga konstan $1.234$ dan $1.235$, selisih $1/1000\gt 0$.
+34. Pemotongan $0.3999\ldots$ pada orde $k$ adalah $0.4-10^{-k}$ bagi $k\ge1$, sedangkan $0.4000\ldots$ konstan $0.4$. Selisih menuju nol sehingga memetakan dua string berbeda ke kelas sama. Larangan ekor semuanya sembilan mencegah masalah ini.
+35. $7/8=0.875$. Bagian bulat nol. Digit terbesar per langkah 8,7,5: $8/10\le7/8\lt 9/10$, $87/100\le7/8\lt 88/100$, $875/1000=7/8$. Digit berikut semua nol.
+36. $-7/8=-1+1/8=-1+0.125$. Bagian lantai $-1$, digit 1,2,5, kemudian nol.
+37. Jika setelah posisi $k$ semua digit sembilan, pemotongan menuju kelas rasional $D_k+10^{-k}$ dari jumlah geometri. Karena kelas tersebut juga sama dengan $A$ menurut konstruksi, ini bertentangan dengan $A\lt D_k+10^{-k}$ yang ketat pada setiap tahap.
+38. Untuk himpunan desimal nonkosong terbatas atas, citra di $\mathcal C$ memiliki supremum $S$ dari kelengkapan yang telah dibuktikan. Tarik kembali melalui bijeksi $\Phi$. Karena $\Phi$ dan invers mempertahankan urutan, preimage $S$ adalah batas atas terkecil desimal.
+39. Jumlah pemotongan tak menurun dan sejak tiga digit konstan $0.375$. Produk nonnegatif juga sejak tiga digit konstan $0.03125$. Supremum adalah masing-masing nilai konstan akhir.
+40. Pemotongan $D=-2$ tetap, $E_k=0.6,0.66,0.666,\ldots$ (kelas $2/3$). Produk $-1.2,-1.32,-1.332,\ldots$, supremum $-1.2$ bila $k$ mulai satu, berbeda dari $-4/3$. Perbaikan: gunakan supremum produk magnitudo positif $2E_k$ lalu beri tanda negatif, atau transfer operasi melalui $\Phi$.
+41. Satu positif dalam medan terurut. Jumlah dua positif tetap positif; induksi $1+\cdots+1$ selalu positif untuk $n\gt 0$, sehingga tidak nol.
+42. Jika $p/q=r/s$ dengan $q,s\gt 0$, maka $ps=rq$ di $\mathbb Z$. Citra bilangan bulat mempertahankan perkalian, sehingga $p_Fs_F=r_Fq_F$. Kedua penyebut nonnol, kalikan invers masing-masing untuk memperoleh pencitraan yang sama.
+43. Andaikan bilangan asli tertanam mempunyai supremum $s$. Karena $s-1$ lebih kecil dari supremum, ada $n\gt s-1$. Maka $n+1\gt s$ padahal $n+1$ anggota himpunan bilangan asli, kontradiksi. Jadi tak terbatas atas.
+44. Bagi $x\lt y$ pilih $n$ besar sehingga $1/n\lt y-x$, mungkin dari Archimedean dengan $1/(y-x)\gt 0$. Pilih bilangan bulat terkecil $m\gt nx$ (ada dan dibatasi bawah karena Archimedean). Maka $m-1\le nx\lt m$, jadi $x\lt m/n\le x+1/n\lt y$.
+45. Karena rasional rapat, ada rasional $q$ di bawah $x$. Ada pula rasional $r$ di atas $x$. Pada $G$, $\iota_G(r)$ adalah batas atas semua $\iota_G(q)$ untuk $\iota_F(q)\lt x$, karena kedua penanaman mempertahankan urutan rasional.
+46. Untuk $x=\iota_F(r)$, himpunan yang dipakai adalah semua $\iota_G(q)$ dengan $q\lt r$. $\iota_G(r)$ batas atas, dan setiap objek $u\lt \iota_G(r)$ mempunyai rasional di antaranya sehingga bukan batas atas. Maka supremum tepat $\iota_G(r)$.
+47. Jika $x\lt y$, pilih rasional $r,s$ dengan $x\lt \iota_F(r)\lt \iota_F(s)\lt y$. Maka $T(x)\le\iota_G(r)\lt \iota_G(s)\le T(y)$, jadi ketat. Injektivitas mengikuti trikotomi.
+48. $T(0)=T(0)+T(0)$ memberi nol. Untuk satu, karena surjektif pilih $z$ dengan $T(z)=1$, sehingga $T(1)=T(1)T(z)=T(z)=1$. $T(x)+T(-x)=T(0)=0$, maka $T(-x)=-T(x)$. Untuk $x\ne0$, $T(x)T(x^{-1})=T(1)=1$, sehingga invers dipertahankan.
+49. Bila $L=\sup A$, untuk tiap $a\in A$, $T(a)\le T(L)$, jadi batas atas. Jika $y$ batas atas lain bagi $T(A)$, $T^{-1}(y)$ batas atas $A$ dari urutan invers. Maka $L\le T^{-1}(y)$ dan $T(L)\le y$. Jadi supremum terpelihara.
+50. Automorfisme mempertahankan 0,1, operasi, dan urutan, maka menetapkan setiap rasional tertanam. Jika suatu $x$ dipetakan ke nilai berbeda, pilih rasional di antaranya. Automorfisme menetapkan rasional itu tetapi akan membalik hubungan urutannya dengan $x$, kontradiksi. Jadi semua elemen ditetapkan.
+
+#### Evaluasi mandiri
+
+1. Bangun relasi ekuivalensi barisan rasional Cauchy dan buktikan bahwa penjumlahan serta perkalian kelas terdefinisi baik. Jelaskan di mana boundedness digunakan.
+2. Buktikan bahwa kelas tak nol memiliki invers dan bahwa definisi positif memberi kerucut positif serta trikotomi. Jangan memakai limit real yang belum dibangun.
+3. Buktikan kelengkapan Cauchy $\mathcal C$ melalui pemilihan wakil rasional $r_k$ dengan jarak kurang dari $1/k$. Jelaskan mengapa argumentasi tidak melingkar.
+4. Buktikan sifat LUB $\mathcal C$ melalui bisection rasional, dengan invarian ujung kiri bukan batas atas dan ujung kanan batas atas.
+5. Buktikan pemetaan dari desimal kanonis ke kelas Cauchy injektif dan mempertahankan urutan. Jelaskan kasus digit pertama berbeda dan mengapa ekor 9 dilarang.
+6. Buktikan setiap kelas Cauchy memiliki ekspansi desimal kanonis melalui pemilihan digit serakah. Deduksi sifat LUB urutan desimal.
+7. Jelaskan mengapa definisi operasi desimal melalui supremum pemotongan benar untuk penjumlahan serta perkalian nonnegatif. Berikan kontra contoh untuk perkalian bertanda dan perbaikannya.
+8. Untuk dua medan terurut lengkap, bangun isomorfisme melalui supremum salinan rasional. Buktikan persetujuan pada rasional, urutan ketat, dan surjektivitas.
+9. Dalam konstruksi isomorfisme soal 8, buktikan preservasi penjumlahan dan perkalian (termasuk tanda umum) dengan pengapit rasional selebar $\varepsilon$.
+10. Buktikan keunikan isomorfisme terurut dua medan lengkap, serta transfer sifat akar polinom dan supremum melalui isomorfisme. Berikan contoh isomorfisme medan kompleks nonidentitas tanpa menganggap kompleks sebagai medan terurut.
+
+#### Solusi evaluasi
+
+1. Definisikan $a\sim b$ jika $a_n-b_n\to0$ dengan toleransi rasional. Refleksivitas karena selisih nol, simetris dari nilai absolut, transitivitas memakai dua toleransi $\varepsilon/2$. Untuk setiap wakil Cauchy, toleransi satu membatasi ekor dan bagian awal berhingga memberi batas rasional. Jumlah dua wakil Cauchy tetap Cauchy, dan mengganti wakil tidak mengubah kelas hasil sebab selisih jumlah dibatasi oleh jumlah dua selisih yang menuju nol. Untuk produk, jika $a,b$ dibatasi $M_a,M_b$, $|a_nb_n-a_mb_m|\le M_a|b_n-b_m|+M_b|a_n-a_m|$, sehingga Cauchy. Bila $a\sim a'$ dan $b\sim b'$, $|a_nb_n-a_n'b_n'|\le M_a|b_n-b_n'|+M_{b'}|a_n-a_n'|\to0$. Boundedness menjaga agar pengali yang berubah tidak memperbesar kesalahan kecil secara tak terkendali.
+2. Negasi ekuivalensi nol memberi $\varepsilon_0\gt 0$ dan indeks pada setiap ekor dengan $|a_m|\ge\varepsilon_0$. Pilih ambang Cauchy toleransi $\varepsilon_0/2$, lalu satu indeks $m$ padanya. Bagi semua indeks pada ekor, $|a_n|\gt \varepsilon_0/2$ dan tanda $a_n$ tetap sama dengan $a_m$. Definisikan $b_n=1/a_n$ pada ekor dan sembarang nilai rasional di bagian awal; jarak $|b_n-b_m|\le|a_n-a_m|/\delta^2$ dengan $\delta=\varepsilon_0/2$, sehingga $b$ Cauchy. Produk akhirnya satu, jadi invers. Positif didefinisikan oleh batas bawah rasional tetap positif pada ekor; penggantian wakil ekuivalen mengubah batas paling banyak separuh pada ekor baru. Tanda tetap lemma memastikan setiap kelas tak nol tepat positif atau negatif. Nol tidak positif. Jumlah dan perkalian dua positif mempunyai batas bawah positif berupa jumlah dan produk dua batas rasional. Ini kerucut positif yang memberi urutan medan, tanpa mengambil limit di real.
+3. Untuk tiap kelas $A_k$ pilih rasional $r_k$ dengan $|A_k-\iota(r_k)|\lt 1/k$ melalui kepadatan yang berasal dari wakil Cauchy. Karena $A_k$ Cauchy, untuk toleransi rasional $\varepsilon\gt 0$, pilih ekor sehingga jarak antarkelas dan masing-masing $1/k,1/l$ kurang dari $\varepsilon/3$. Maka $|r_k-r_l|\lt \varepsilon$ dari ketaksamaan segitiga dan injeksi urutan rasional. Barisan $(r_k)$ Cauchy rasional memberi objek baru $A=[r]$ **menurut definisi**. Pada ekor $|r_n-r_k|$ kecil seragam untuk $n,k$ besar, sehingga jarak kelas $|A-\iota(r_k)|$ kecil. Tambahkan jarak $|A_k-\iota(r_k)|\lt 1/k$. Maka $A_k\to A$ dalam medan baru. Tidak ada langkah yang menyimpulkan barisan rasional harus mempunyai limit rasional atau memanggil kelengkapan real luar; limit baru ialah kelas yang baru dibuat.
+4. Untuk himpunan tidak kosong $S$ terbatas atas dalam $\mathcal C$, pilih rasional $l_0$ di bawah satu anggota, dan rasional $u_0$ di atas satu batas atas. Pada setiap langkah, titik tengah rasional bisa merupakan batas atas atau tidak. Jika ya, jadikan ujung kanan; jika tidak, ujung kiri. Interval bersarang berlebar $(u_0-l_0)/2^k$, ujung kiri Cauchy dan ujung kanan ekuivalen. Definisikan $L=[l_k]$. Untuk setiap $k$, $l_k\le L\le u_k$ karena perbedaan wakil ekor tidak negatif. Jika $s\gt L$ untuk anggota $s\in S$, pilih lebar lebih kecil dari $s-L$ melalui rasional positif; $u_k\lt s$ bagi $k$ besar, kontradiksi dengan batas atas. Jika $z\lt L$, pilih lebar lebih kecil dari $L-z$; $z\lt l_k$, dan $l_k$ bukan batas atas sehingga $z$ bukan batas atas. Jadi $L=\sup S$.
+5. Pemotongan $D_k=a+\sum_{j=1}^k d_j10^{-j}$ Cauchy karena ekor beda dua pemotongan kurang dari $10^{-k}$. Definisikan $\Phi(D)=[D_k]$. Jika bagian bulat $a\lt b$, digit $D$ tidak semuanya sembilan sehingga ada celah rasional positif dari $a+1$, dan $\Phi(D)\lt a+1\le b\le\Phi(E)$. Jika bagian bulat sama, pada digit pertama berbeda ke-$k$ dengan $d_k\lt e_k$, selisih pemotongan awal setidaknya $10^{-k}$. Karena ekor $D$ tidak akhirnya 9, ada posisi $j\gt k$ dengan digit kurang dari sembilan, sehingga ekornya dibatasi $10^{-k}-10^{-j}$. Ekor $E$ nonnegatif. Jadi $E_m-D_m\ge10^{-j}$ pada ekor, memberi urutan kelas ketat. Ini sekaligus injektif (pasangan berbeda selalu terurut). Jika larangan ekor 9 ditiadakan, $0.999\ldots$ dan $1.000\ldots$ memetakan ke kelas satu, sehingga injektivitas gagal.
+6. Pilih bilangan bulat lantai $a$ sehingga $a\le A\lt a+1$ dari Archimedean dan pencarian berhingga. Pada setiap tahap pilih digit terbesar dari 0 sampai 9 yang membuat pemotongan $D_k\le A$. Induksi $D_k\le A\lt D_k+10^{-k}$: digit berikut dapat dipilih karena bagian yang tersisa antara nol dan lebar interval. Maka kelas pemotongan sama dengan $A$. Jika digit akhirnya sembilan setelah posisi $k$, kelas pemotongan sama dengan $D_k+10^{-k}$, kontradiksi ketatnya batas atas tahap $k$. Jadi desimal kanonis dan $\Phi$ surjektif. Bijeksi urutan $\Phi$ membawa suatu himpunan desimal tak kosong terbatas atas ke himpunan demikian di $\mathcal C$; ambil supremum di sana lalu preimage-nya. Urutan kedua arah memastikan preimage menjadi batas atas terkecil, jadi LUB desimal terbukti.
+7. Pemotongan $D_k,E_k$ tak menurun dan di $\mathcal C$ kelasnya tepat $D,E$. Jumlah pemotongan juga tak menurun, mewakili $D+E$, sehingga supremumnya sama dengan hasil itu (limit barisan monoton adalah supremum). Untuk $D,E\ge0$, produk pemotongan nonnegatif juga tak menurun; kelas produk sama dengan hasil medan dan supremum adalah limitnya. Namun $D=-1$, $E=1/3$ memberi produk $-0.3,-0.33,\ldots$ yang menuju $-1/3$ dari atas, sehingga supremumnya $-0.3$ (bila pemotongan mulai satu digit). Perbaikan: kalikan magnitudo nonnegatif lalu terapkan tanda, atau definisikan operasi melalui bijeksi ke $\mathcal C$.
+8. Kelengkapan tiap medan memberi Archimedean: jika bilangan asli tertanam punya supremum $s$, ada $n\gt s-1$, sehingga $n+1\gt s$, kontradiksi. Archimedean memberi rasional rapat (pilih $n$ dengan $1/n\lt y-x$, dan $m$ bulat terkecil di atas $nx$). Setiap medan terurut memiliki penanaman rasional alami dari 0,1, operasi dan invers, yang terdefinisi baik dan menjaga urutan. Definisikan $T(x)=\sup_G\{\iota_G(q):\iota_F(q)\lt x\}$. Nonkosong dan bounded dari rasional bawah/atas. Untuk rasional $r$, supremum tepat $\iota_G(r)$ karena rasional rapat. Jika $x\lt y$, pilih rasional $r,s$ dengan $x\lt \iota_F(r)\lt \iota_F(s)\lt y$; maka $T(x)\le\iota_G(r)\lt \iota_G(s)\le T(y)$, memberi urutan ketat dan injeksi. Bagi $z\in G$, ambil $x=\sup_F\{\iota_F(q):\iota_G(q)\lt z\}$. Andaikan $T(x)\lt z$, pilih rasional antara keduanya; preimage rasional lebih dari $x$ tetapi anggota himpunan yang didefinisikan, kontradiksi. Jika $T(x)\gt z$, pilih rasional antara $z$ dan $T(x)$, preimage lebih kecil dari $x$ sehingga ada anggota himpunan yang lebih besar; citra anggota itu lebih besar dari $z$, kontradiksi. Maka $T(x)=z$.
+9. Untuk setiap rasional $\varepsilon\gt 0$, pilih $r\lt x\lt s$ dan $t\lt y\lt u$ di salinan rasional medan $F$, lebar masing-masing kurang dari $\varepsilon$. Maka $r+t\lt x+y\lt s+u$. Karena $T$ menjaga urutan dan rasional, $T(x+y)$ serta $T(x)+T(y)$ berada di interval rasional yang sama di $G$ dengan lebar kurang dari $2\varepsilon$. Selisihnya nol karena dapat dibatasi sekecil mana pun oleh rasional positif. Untuk $x,y\gt 0$, pilih semua pengapit positif di bawah rasional tetap $M$; $rt\lt xy\lt su$. $T(xy)$ dan $T(x)T(y)$ di interval rasional yang sama di $G$. Lebarnya $su-rt=s(u-t)+t(s-r)\lt 2M\varepsilon$; selisih nol. Jika salah satu nol, preservasi produk langsung. Jika negatif, gunakan hasil positif bersama $T(-x)=-T(x)$ yang mengikuti preservasi jumlah. Jadi perkalian dijaga pada semua tanda.
+10. Isomorfisme menetapkan rasional karena menetapkan 0,1 dan menjaga operasi serta invers. Jika dua isomorfisme terurut berbeda di $x$, kepadatan memberi rasional di antara kedua citra. Karena preimage rasional yang sama akan berada di dua sisi $x$ menurut kedua peta, urutan ketat memberi kontradiksi. Jadi unik. Untuk polinom, evaluasi dipertahankan oleh penjumlahan, perkalian, dan pemetaan koefisien; akar dapat dipindahkan ke citra, dan jika sifat berlaku untuk setiap polinom monik, tarik kembali koefisien melalui surjektivitas. Supremum dipertahankan karena citra batas atas adalah batas atas dan preimage setiap batas atas juga batas atas. Pada kompleks, konjugasi $a+bi\mapsto a-bi$ bijektif, menjaga jumlah dan produk, serta tidak identik karena $i$ dipetakan ke $-i$. Ia isomorfisme medan, tetapi bukan pernyataan isomorfisme medan terurut kompleks.
+
+#### Ringkasan dan audit belajar
+
+Rasional Cauchy dapat dipakai untuk membangun objek baru tanpa mengasumsikan real. Kelas ekuivalensi mengidentifikasi wakil yang selisihnya menuju nol dalam rasional. Operasi kelas terdefinisi baik dari boundedness dan ketaksamaan segitiga; kelas tak nol memungkinkan invers dari ekor yang menjauhi nol. Urutan harus memakai batas bawah rasional positif tetap, bukan hanya tanda suku.
+
+Kelengkapan Cauchy dibuktikan melalui pemilihan rasional dari setiap kelas, dan LUB dibuktikan melalui bisection rasional yang menjaga invarian batas atas. Desimal kanonis memiliki urutan leksikografis yang berkorespondensi dengan kelas Cauchy; larangan ekor 9 memastikan keunikan representasi. Operasi produk supremum dari pemotongan bawah hanya aman untuk nonnegatif, lalu tanda ditangani terpisah atau melalui bijeksi medan.
+
+Setiap medan terurut lengkap bersifat Archimedean dan memiliki salinan rasional rapat. Supremum himpunan rasional di bawah suatu elemen membangun isomorfisme antar dua medan lengkap; pengapit rasional membuktikan preservasi operasi, dan kepadatan memastikan keunikan. Karena itu berbagai konstruksi bilangan real memberikan struktur yang sama sampai isomorfisme.
+
+**Catatan cakupan sumber:** R4 Bab 29 latihan 1–2 secara eksplisit meminta pembangunan alternatif Cauchy dan desimal; pembuktian di sini menutup kelengkapan/LUB kedua model dan memberi koreksi tanda perkalian terhadap petunjuk singkat hlm. 600. R4 Bab 30 hlm. 601–606 dituntaskan sebagai pembuktian isomorfisme serta keunikan dan transfer sifat, meliputi keluarga latihan karakteristik, akar, komposisi dan konjugasi kompleks (tanpa mengklaim kompleks terurut).
+
+### CII 15.1 D — Evaluasi field dan konstruksi bilangan real
+
+Kita telah menggunakan bilangan real sejak Basic Math. Pada domain akhir ini, kita melihat mengapa beberapa sifat real merupakan struktur, bukan sekadar daftar bilangan. Fokus evaluasi adalah membuktikan bahwa operasi terdefinisi dengan baik, menguji kelengkapan, dan memahami arti keunikan up to ordered isomorphism.
+
+#### 1. Petunjuk
+
+Empat kelompok dengan masing-masing lima soal. Tentukan apakah Anda bekerja dalam sebuah field, ordered field, konstruksi cut, atau kelas ekuivalensi Cauchy. Hati-hati membedakan kesamaan objek dari suatu encoding dengan kesamaan struktur setelah isomorfisme.
+
+#### 2. Soal utama
+
+##### A — Field, characteristic dan ekstensi
+
+**A1.** Mengapa $\mathbb Z$ dengan operasi biasa bukan field? Apakah $\mathbb Q$ field?
+
+**A2.** Tunjukkan $\mathbb Z/5\mathbb Z$ field dengan mencari inverse semua anggota nonnol. Berikan counterexample untuk $\mathbb Z/6\mathbb Z$.
+
+**A3.** Buktikan characteristic dari field adalah nol atau bilangan prima.
+
+**A4.** Definisikan $\mathbb Q(\sqrt3)=\{a+b\sqrt3:a,b\in\mathbb Q\}$. Buktikan tertutup terhadap perkalian dan setiap anggota nonnol memiliki inverse dalam himpunan.
+
+**A5.** Mengapa $\mathbb C$ tidak bisa menjadi ordered field dengan operasi kompleks biasa?
+
+##### B — Dedekind cut
+
+Gunakan konvensi cut sebagai subset $\mathbb Q$ nonkosong, proper, downward closed, tanpa greatest element.
+
+**B1.** Untuk $r\in\mathbb Q$, buktikan $\widehat r=\{q\in\mathbb Q:q\lt r\}$ memenuhi definisi cut.
+
+**B2.** Buktikan dua cut selalu comparable melalui inclusion.
+
+**B3.** Definisikan cut yang merepresentasikan $\sqrt2$ tanpa mengasumsikan bilangan real tersebut sudah tersedia. Buktikan ia nonempty, proper dan downward closed, dan tidak memiliki greatest element.
+
+**B4.** Jika keluarga cut $\mathcal A$ nonkosong dan memiliki upper bound sebuah cut $B$, buktikan union semua cut anggota keluarga merupakan supremum.
+
+**B5.** Buktikan operasi addition cut $A+B=\{a+b:a\in A,b\in B\}$ menghasilkan cut (dengan konvensi ini). Tunjukkan $\widehat r+\widehat s=\widehat{r+s}$.
+
+##### C — Cauchy completion dan decimal
+
+**C1.** Definisikan relation pada Cauchy sequence rasional: $(a_n)\sim(b_n)$ jika $a_n-b_n\to0$ dalam arti rasional. Buktikan relation ekuivalen.
+
+**C2.** Buktikan kelas multiplication terdefinisi dengan baik: jika $(a_n)\sim(a'_n)$ dan $(b_n)\sim(b'_n)$, semua Cauchy, maka $(a_nb_n)\sim(a'_nb'_n)$.
+
+**C3.** Jelaskan mengapa Cauchy sequence rasional yang bukan kelas nol akhirnya memiliki magnitude bounded away from zero. Deduksikan inverse sequence sah setelah prefiks berhingga disesuaikan.
+
+**C4.** Jelaskan dua expansion desimal $0.5000\ldots$ dan $0.4999\ldots$ yang merepresentasikan real sama. Bagaimana konvensi tidak eventually sembilan menghindari ambiguity?
+
+**C5.** Buktikan jika dua expansion desimal dengan integer part sama dan keduanya tidak eventually sembilan berbeda pertama kali pada digit ke-$k$, maka digit ke-$k$ yang lebih kecil menunjukkan bilangan yang lebih kecil.
+
+##### D — Kelengkapan dan uniqueness
+
+**D1.** Buktikan ordered field lengkap adalah Archimedean melalui supremum.
+
+**D2.** Buktikan rasional yang di-embed dalam ordered field Archimedean dense: untuk $a\lt b$, ada $q$ rasional yang memenuhi $a\lt q\lt b$.
+
+**D3.** Jika $\phi:F\to G$ field isomorphism, buktikan $\phi(0)=0,\phi(1)=1,\phi(-x)=-\phi(x)$ serta $\phi(x^{-1})=\phi(x)^{-1}$ jika $x\ne0$.
+
+**D4.** Mengapa setiap ordered field isomorphism real ke real harus identity? Gunakan bahwa rasional dipertahankan dan dense.
+
+**D5.** Jelaskan mengapa “real numbers unique up to ordered field isomorphism” tidak berarti bahwa semua konstruksi real literal berupa set yang sama.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan $\operatorname{GF}(4)=\mathbb F_2[t]/(t^2+t+1)$ merupakan field melalui daftar elemen dan inverse nonnol. Berapakah characteristic?
+
+**T2.** Buktikan bahwa cut $A$ mempunyai additive inverse $-A=\{q\in\mathbb Q:\exists r\notin A,\ q\lt -r\}$. Tunjukkan $A+(-A)=\widehat0$ dengan crossing-grid lemma.
+
+**T3.** Jelaskan construction completeness Cauchy real dari Cauchy sequences of rationals via diagonal approximation. Buat argumentasi mengapa setiap Cauchy sequence kelas real memiliki limit real dari sebuah sequence rasional Cauchy.
+
+**T4.** Untuk complete ordered fields $F,G$, dengan embedded rationals yang sama secara struktur, definisikan $\phi(x)=\sup_G\{\iota_G(q):q\in\mathbb Q,\ \iota_F(q)\lt x\}$. Buktikan bahwa $\phi$ adalah ordered field isomorphism dan unik dengan rational bounds.
+
+#### 4. Pembahasan A
+
+**A1.** Field memiliki inverse multiplicative untuk setiap anggota nonnol. Dalam $\mathbb Z$, dua tidak memiliki integer inverse; jadi bukan field. Dalam $\mathbb Q$, jika $p/q\ne0$, inverse $q/p$ rasional, dan semua axioms field lainnya diwarisi dari aritmetika biasa.
+
+**A2.** Modulo lima, inverse satu ialah satu, dua inverse tiga ($2\cdot3=6\equiv1$), empat inverse empat ($16\equiv1$). Semua nonnol punya inverse; operasi modulo memenuhi axioms. Modulo enam, dua dan tiga nonnol tetapi $2\cdot3\equiv0$. Field tidak mengizinkan dua zero divisors nonnol, karena inverse satu faktor akan memaksa faktor lain nol.
+
+**A3.** Characteristic ialah integer positif terkecil $n$ dengan $n\cdot1_F=0$, jika ada, atau nol jika tidak. Jika $n=ab$ dengan $1\lt a,b\lt n$, maka $(a\cdot1_F)(b\cdot1_F)=0$ tetapi kedua faktor nonnol oleh minimalitas $n$. Ini bertentangan dengan field. Maka $n$ prima bila positif.
+
+**A4.** Perkalian:
+
+```math
+(a+b\sqrt3)(c+d\sqrt3)
+=(ac+3bd)+(ad+bc)\sqrt3.
+```
+
+Kedua koefisien rasional. Untuk anggota nonnol,
+
+```math
+\frac1{a+b\sqrt3}=\frac{a-b\sqrt3}{a^2-3b^2}.
+```
+
+Denominator tidak nol: jika $b\ne0$ dan $a^2=3b^2$, berarti $a/b=\pm\sqrt3$ rasional, kontradiksi; jika $b=0$, anggota nonnol memberi $a\ne0$. Formula inverse di himpunan.
+
+**A5.** Dalam ordered field, kuadrat setiap nonnol positif. Jika $i^2=-1$, maka $-1\gt 0$, tetapi $1=1^2\gt 0$, sehingga $-1\lt 0$. Kontradiksi trichotomy/translation order. Tidak ada order yang kompatibel dengan semua field operations kompleks.
+
+#### 5. Pembahasan B
+
+**B1.** $\widehat r$ nonkosong karena $r-1$ termasuk, dan proper karena $r$ tidak. Jika $p\lt q\lt r$, maka $p$ termasuk. Tidak memiliki greatest element: untuk $q\lt r$, titik tengah $(q+r)/2$ lebih besar dari $q$ dan masih kurang dari $r$.
+
+**B2.** Jika tidak comparable, ada $a\in A\setminus B$ dan $b\in B\setminus A$. Jika $a\lt b$, downward closure $B$ memaksa $a\in B$, kontradiksi. Jika $b\lt a$, downward closure $A$ memaksa $b\in A$. Kesamaan mustahil karena masing-masing eksklusi. Jadi salah satu termasuk yang lain.
+
+**B3.** Definisikan
+
+```math
+A=\{q\in\mathbb Q:q\lt 0\ \text{atau}\ (q\ge0\text{ dan }q^2\lt 2)\}.
+```
+
+Nonempty mencakup nol; proper mengecualikan dua. Downward closure: jika $q\lt r\in A$, bila $q\lt 0$ langsung; jika keduanya nonnegative, $q^2\lt r^2\lt 2$. Tidak ada greatest element. Jika $q\lt 0$, nol lebih besar di A. Jika $q\ge0$ dan $q^2\lt 2$, pilih rasional $\delta\gt 0$ cukup kecil sehingga $2q\delta+\delta^2\lt 2-q^2$, misalnya $\delta\lt 1$ dan $\delta\lt (2-q^2)/(2q+1)$. Maka $(q+\delta)^2\lt 2$ sehingga ada anggota lebih besar.
+
+**B4.** $S=\bigcup_{A\in\mathcal A}A$ nonempty karena keluarga nonempty dan tiap cut nonempty. Proper karena $S\subseteq B$ dan $B$ proper. Downward closure dan ketiadaan greatest element mengikuti sifat setiap cut anggota: setiap titik dalam $S$ berada dalam suatu anggota, yang bisa memberikan titik lebih besar. Jadi $S$ cut. Ia upper bound semua anggota dan subset dari setiap upper bound, sehingga supremum.
+
+**B5.** Nonempty karena pilih anggota $A,B$. Proper: ambil $u\notin A,v\notin B$, maka seluruh $a\in A$ memenuhi $a\lt u$ dan $b\lt v$, sehingga $a+b\lt u+v$. Downward closure: jika $q\lt a+b$, tulis $q=(q-b)+b$ dengan $q-b\lt a$ dan milik $A$. Tidak ada greatest karena $a$ dapat dinaikkan dalam $A$. Untuk rational cuts, jika $a\lt r,b\lt s$, maka $a+b\lt r+s$. Sebaliknya, untuk $q\lt r+s$, ambil $a=r-(r+s-q)/2$ dan $b=s-(r+s-q)/2$. Maka $a\lt r,b\lt s$ dan $a+b=q$. Kedua inclusion membuktikan identitas.
+
+#### 6. Pembahasan C
+
+**C1.** Reflexive: $a_n-a_n=0$ menuju nol. Symmetric: jika selisih menuju nol, negatifnya juga. Transitive: jika $a_n-b_n\to0$ dan $b_n-c_n\to0$, maka $a_n-c_n=(a_n-b_n)+(b_n-c_n)\to0$. Semua limit di sini hanya membutuhkan estimasi rasional menuju nol.
+
+**C2.** Sequences Cauchy rasional bounded. Misalkan $|a_n|\le M$, $|b'_n|\le N$. Maka
+
+```math
+|a_nb_n-a'_nb'_n|
+\le |a_n||b_n-b'_n|+|b'_n||a_n-a'_n|
+\le M|b_n-b'_n|+N|a_n-a'_n|\to0.
+```
+
+Jadi multiplication independent representative.
+
+**C3.** Bukan kelas nol berarti tidak benar bahwa $a_n\to0$. Ada $\epsilon\gt 0$ dan takhingga banyak indeks dengan $|a_n|\ge\epsilon$. Karena Cauchy, pilih ambang sehingga $|a_n-a_m|\lt \epsilon/2$ untuk kedua indeks besar. Pilih satu $m$ besar dengan $|a_m|\ge\epsilon$. Lalu setiap $n$ besar memenuhi $|a_n|\ge|a_m|-|a_n-a_m|\gt \epsilon/2$. Maka boleh membentuk reciprocal pada ekor. Selain itu
+
+```math
+|1/a_n-1/a_m|=\frac{|a_n-a_m|}{|a_na_m|}
+\le\frac4{\epsilon^2}|a_n-a_m|,
+```
+
+jadi reciprocal Cauchy. Prefiks berhingga boleh diganti nilai nonnol karena tidak mengubah kelas equivalence.
+
+**C4.** Nilai $0.4999\ldots=4/10+\sum_{n=2}^\infty9/10^n=4/10+1/10=1/2$. Nilai $0.5000\ldots=1/2$. Larangan expansion eventually sembilan memilih bentuk dengan nol berulang dalam kasus ambiguity ini.
+
+**C5.** Misal digit $a_k\lt b_k$. Selisih contribution utama paling sedikit $10^{-k}$. Tail yang paling buruk dapat mengurangi paling banyak $\sum_{j\gt k}9\cdot10^{-j}=10^{-k}$. Equality total hanya jika digit-ke-$k$ beda tepat satu, dan seluruh tail dari angka kecil berisi sembilan sementara angka besar berisi nol. Larangan eventually sembilan menolak kasus equality. Jadi strict inequality.
+
+#### 7. Pembahasan D
+
+**D1.** Andaikan natural numbers yang di-embed mempunyai upper bound di field lengkap $F$. Ambil supremum $s$. Karena $s-1$ bukan upper bound, ada natural $n\gt s-1$. Maka $n+1\gt s$, bertentangan bahwa $s$ upper bound. Jadi natural numbers unbounded (Archimedean).
+
+**D2.** Untuk $a\lt b$, pilih natural $n$ dengan $n(b-a)\gt 1$. Pilih integer $m$ sehingga $na\lt m\le na+1$; keberadaan integer crossing mengikuti Archimedean dan well-ordering setelah translasi ke natural. Maka $na\lt m\lt nb$, sehingga $a\lt m/n\lt b$. Ini membuktikan density.
+
+**D3.** Karena $\phi$ mempertahankan addition, $\phi(0)=\phi(0+0)=\phi(0)+\phi(0)$, sehingga hukum pembatalan memberi nol. $\phi(1)$ berperan identitas perkalian pada seluruh $G$ melalui surjectivity, sehingga satu. Dari $\phi(x)+\phi(-x)=0$ diperoleh preservation inverse aditif. Jika $x\ne0$, $\phi(x)\ne0$ melalui injectivity, dan $\phi(x)\phi(x^{-1})=1$, sehingga inverse multiplicative dipertahankan.
+
+**D4.** Ordered field isomorphism $\phi:\mathbb R\to\mathbb R$ menjaga $0,1$, sehingga integers dan rationals semuanya fixed. Jika $\phi(x)\gt x$, density Q memberi $r$ rasional dengan $x\lt r\lt \phi(x)$. Karena $\phi$ increasing, $x\lt r$ implies $\phi(x)\lt \phi(r)=r$, kontradiksi. Kasus $\phi(x)\lt x$ analog. Maka identity.
+
+**D5.** Dedekind cuts adalah himpunan rasional tertentu, Cauchy completion berupa kelas ekuivalensi barisan, dan decimal construction berupa urutan digit dengan convention. Objek set-theoretic berbeda. Suatu bijeksi yang menjaga addition, multiplication dan order menunjukkan semuanya merealisasikan struktur real yang sama. Keunikan up to isomorphism tidak menyatakan set encodings literal equal.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Modulo $t^2+t+1$ atas $\mathbb F_2$, setiap kelas memiliki representative degree kurang dari dua: $0,1,t,t+1$. Karena $t^2=t+1$, kita mendapat $t(t+1)=t^2+t=1$ dalam characteristic dua. Maka inverse nonnol: satu inverse satu, $t$ inverse $t+1$, dan sebaliknya. Axioms operasi diwarisi dari quotient polynomial dan setiap nonnol invertible; field. Characteristic dua, sebab $1+1=0$.
+
+**T2.** Definisi $-A=\{q:\exists r\notin A,q\lt -r\}$ adalah cut: nonempty (ambil $r$ di luar A dan $q$ kecil), proper (jika $a\in A$, seluruh $r\notin A$ lebih besar dari $a$, maka $q\lt -r\lt -a$), downward closed dan tidak greatest dengan memilih titik di antara $q,-r$.
+
+Jika $a\in A$ dan $b\in -A$, ambil $r\notin A$ dengan $b\lt -r$. Maka $a\lt r$ sehingga $a+b\lt 0$. Jadi $A+(-A)\subseteq\widehat0$.
+
+Untuk $q\lt 0$, gunakan crossing-grid: pilih rasional $h\gt 0$ dengan $h\lt -q$. Karena $A$ nonempty dan proper, aritmetika Archimedean menyediakan integer $k$ dengan $kh\in A$ dan $(k+1)h\notin A$ (setelah melangkah dari titik kecil ke titik besar, ambil transisi pertama). Tulis $a=kh$, $r=(k+1)h$. Karena $r-a=h\lt -q$, maka $q-a\lt -r$. Jadi $b=q-a\in -A$, dan $q=a+b\in A+(-A)$. Kedua inclusion memberi identity additive.
+
+**T3.** Misalkan classes Cauchy real $X_m$ membentuk Cauchy sequence dengan struktur jarak absolute yang sudah dibangun. Untuk tiap $m$, pilih rasional $r_m$ dengan $|X_m-\widehat{r_m}|\lt 1/m$. Ini mungkin karena embedding rasional dense: representative Cauchy dari $X_m$, suku-suku rasionalnya mendekati kelas tersebut. Maka untuk $i,j$ besar,
+
+```math
+|r_i-r_j|\le1/i+|X_i-X_j|+1/j.
+```
+
+Jadi $(r_m)$ Cauchy dalam Q (metric rasional), membentuk class $R$. Secara construction $|\widehat{r_m}-R|\to0$, dan inequality
+
+```math
+|X_m-R|\le1/m+|\widehat{r_m}-R|
+```
+
+menunjukkan $X_m\to R$. Di sini kita tidak memakai completeness real sebelum membuktikannya; setiap class dibentuk dari sequence rasional yang telah terbukti Cauchy.
+
+**T4.** Set rasional di bawah $x$ nonempty bounded atas oleh Archimedean/density, sehingga supremum dalam $G$ ada. Untuk rasional $r$, $\phi(\iota_F(r))=\iota_G(r)$, melalui density rationals di $G$. Jika $x\lt y$, pilih rationals $r,s$ di antara dengan $x\lt r\lt s\lt y$. Maka $\phi(x)\le\iota_G(r)\lt \iota_G(s)\le\phi(y)$, sehingga strict increasing.
+
+Untuk onto, given $z\in G$, ambil supremum $x=\sup_F\{\iota_F(q):\iota_G(q)\lt z\}$. Jika $\phi(x)\lt z$, pilih rasional embedded $q$ strict di antara keduanya dalam $G$. Karena $q\lt z$, korespondensi $q$ di $F$ tidak lebih dari $x$; monotonisitas dan preservation rasional memberi $q=\phi(q)\le\phi(x)$, kontradiksi. Jika $\phi(x)\gt z$, pilih rasional $q$ strict antara $z$ dan $\phi(x)$. Maka $q$ adalah upper bound semua rasional dalam definisi $x$, sehingga $x\le q$ di $F$. Akibatnya $\phi(x)\le\phi(q)=q$, kontradiksi. Maka $\phi(x)=z$.
+
+Untuk addition, approximate $x,y$ dari atas dan bawah menggunakan embedded rationals dengan perbedaan sekecil yang diinginkan. Tambahkan bounds. Karena $\phi$ increasing dan menjaga rasional, baik $\phi(x+y)$ maupun $\phi(x)+\phi(y)$ berada dalam rational interval yang sama dengan panjang menuju nol. Jadi sama. Untuk multiplication $x,y\gt 0$, ambil positive rational bounds dan product; lebar interval product menuju nol karena operands dibatasi. Lalu extend tanda melalui additive inverse dan zero. Maka $\phi(xy)=\phi(x)\phi(y)$ pada semua kasus. Isomorphism ini unique: setiap map yang menjaga field operations dan order harus menjaga embedded Q, dan rational bounds mengapit setiap image dengan arbitrarily narrow interval.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target minimal 64/80 dan 14/20 per kelompok. Jika gagal konstruksi cut, ulangi perbedaan downward closed dan greatest element. Jika gagal uniqueness, periksa bahwa Archimedean property dan density telah dibuktikan sebelum menggunakan rational approximation.
+
+Kredit R4 Spivak, *Calculus*, edisi keempat, Ch28–30 hlm.581–606 actual. Semua rumusan dan solusi orisinal. Proof field dan real construction merupakan pengayaan matematis formal yang menjelaskan fondasi kelengkapan sebelumnya, bukan pengulangan operasi bilangan sekolah. Tidak mengasumsikan bahwa bentuk encoding tertentu satu-satunya real numbers.
+
+### Turunan fungsi banyak variabel
+
+Dalam kalkulus satu variabel, masukan sebuah fungsi adalah satu bilangan real. Tetapi luas, volume, energi dan banyak besaran geometri dapat bergantung pada beberapa masukan sekaligus.
+
+Untuk memperluas kalkulus, kita harus memahami apa yang terjadi ketika semua koordinat berubah secara bersamaan, bukan hanya satu demi satu.
+
+#### 1. Domain dalam ruang Euclidean dan sistem koordinat
+
+##### Titik, vektor dan besaran skalar
+
+Ruang Euclidean $\mathbb R^n$ terdiri atas semua tupel terurut $(x_1,\ldots,x_n)$ dengan masing-masing komponen real.
+
+Istilah Euclidean merujuk pada Euklides. Kita menggunakan panjang dan sudut yang ditentukan oleh hasil kali titik Euclidean.
+
+Norma Euclidean untuk vektor $\mathbf v$ adalah
+
+```math
+\|\mathbf v\|=\sqrt{v_1^2+\cdots+v_n^2}.
+```
+
+Titik $\mathbf a$ menunjukkan posisi; vektor $\mathbf h$ menunjukkan perpindahan. Posisi setelah perpindahan adalah $\mathbf a+\mathbf h$. Keduanya dapat diwakili oleh tupel, tetapi perannya berbeda.
+
+Fungsi skalar $f:D\subseteq\mathbb R^n\to\mathbb R$ memberi satu keluaran real per titik. Fungsi bernilai vektor $F:D\subseteq\mathbb R^n\to\mathbb R^m$ memberi $m$ keluaran.
+
+Kata *skalar* berkaitan dengan skala besaran, sedangkan *vektor* berasal dari Latin *vehere*, membawa. Vektor di ruang Euclidean mempunyai panjang dan, bila bukan nol, arah.
+
+##### Domain terbuka
+
+Bola terbuka berjari-jari $\delta\gt 0$ di sekitar $\mathbf a$ adalah
+
+```math
+B(\mathbf a,\delta)=\{\mathbf x:\|\mathbf x-\mathbf a\|\lt \delta\}.
+```
+
+Himpunan $D$ disebut terbuka jika untuk setiap $\mathbf a\in D$ ada bola terbuka kecil di sekitar $\mathbf a$ yang seluruhnya berada dalam $D$.
+
+Mengapa ini penting? Turunan di titik interior melibatkan perpindahan kecil dari segala arah. Pada batas suatu domain, beberapa arah keluar dari domain, sehingga definisi turunan yang biasa perlu disesuaikan.
+
+Contoh: fungsi $f(x,y)=\sqrt{4-x^2-y^2}$ terdefinisi pada cakram tertutup $x^2+y^2\le4$. Turunan biasa yang memakai lingkungan terbuka dibahas pada interior $x^2+y^2\lt 4$.
+
+Fungsi $g(x,y,z)=\ln(x-y^2-z^2)$ mempunyai domain terbuka $x\gt y^2+z^2$.
+
+##### Kartesian, silindris dan sferis
+
+Sistem koordinat Kartesian menulis titik ruang tiga dimensi sebagai $(x,y,z)$.
+
+Untuk simetri terhadap sumbu $z$, koordinat silindris menggunakan $(r,\theta,z)$:
+
+```math
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,
+\qquad r\ge0.
+```
+
+Di luar sumbu $z$, $r=\sqrt{x^2+y^2}\gt 0$. Sudut polar $\theta$ ditentukan modulo $2\pi$; gunakan cabang sudut pada daerah tertentu jika memerlukan invers yang kontinu.
+
+Koordinat sferis menggunakan $(\rho,\theta,\varphi)$, dengan $\rho$ jarak ke asal, $\theta$ azimut pada bidang $xy$, dan $\varphi$ sudut dari arah sumbu $z$ positif:
+
+```math
+\begin{aligned}
+x&=\rho\sin\varphi\cos\theta,\\
+y&=\rho\sin\varphi\sin\theta,\\
+z&=\rho\cos\varphi.
+\end{aligned}
+```
+
+Kita pilih $\rho\ge0$, $0\le\varphi\le\pi$. Azimut tetap periodik.
+
+Konvensi simbol sudut dapat berbeda antarbuku; selalu periksa mana sudut dari sumbu vertikal dan mana sudut dalam bidang mendatar.
+
+Contoh: titik $(\sqrt3,1,2)$ memiliki $r=2$, $\theta=\pi/6$, $\rho=2\sqrt2$, $\varphi=\pi/4$.
+
+Sebuah *chart* atau peta koordinat adalah pemetaan dengan koordinat yang dapat dibalik secara lokal pada daerah yang sesuai. Pada sumbu silindris, $r=0$ menyebabkan semua $\theta$ menunjukkan titik yang sama. Pada kutub sferis, azimut juga tidak unik. Karena itu koordinat tersebut bukan satu chart mulus yang unik untuk seluruh ruang.
+
+#### 2. Grafik, himpunan level dan turunan parsial
+
+##### Dua cara memvisualisasikan fungsi
+
+Untuk $f:\mathbb R^2\to\mathbb R$, grafik adalah permukaan $(x,y,z)$ dengan $z=f(x,y)$.
+
+Himpunan level adalah kumpulan titik masukan yang memberikan nilai sama:
+
+```math
+L_c=\{(x,y)\in D:f(x,y)=c\}.
+```
+
+Sebagai contoh, $f(x,y)=x^2+4y^2$. Grafiknya paraboloid eliptik, sementara level $c\gt 0$ merupakan elips pada bidang $xy$; level nol hanya titik asal, dan level negatif kosong.
+
+Untuk fungsi tiga variabel, grafik umumnya berada di $\mathbb R^4$ dan sulit digambar secara langsung. Tetapi permukaan level $f(x,y,z)=c$ masih dapat divisualisasikan di ruang tiga dimensi.
+
+##### Turunan sebagian
+
+Misalkan $f$ terdefinisi pada lingkungan terbuka titik $(a,b)$. Turunan parsial terhadap variabel pertama adalah
+
+```math
+\frac{\partial f}{\partial x}(a,b)
+=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}h.
+```
+
+Variabel $y$ ditahan tetap pada $b$.
+
+Turunan parsial terhadap variabel kedua didefinisikan analog:
+
+```math
+\frac{\partial f}{\partial y}(a,b)
+=\lim_{h\to0}\frac{f(a,b+h)-f(a,b)}h.
+```
+
+Kata *parsial* berasal dari Latin *pars*, bagian. Dalam definisi ini, kita meneliti satu bagian perubahan, yakni ketika hanya satu koordinat bergerak. Simbol $\partial$ dipakai untuk membedakan turunan parsial dari turunan biasa $d/dx$.
+
+Contoh:
+
+```math
+f(x,y)=2x^2y+3xy^3.
+```
+
+Karena $y$ dianggap konstanta ketika menurunkan terhadap $x$,
+
+```math
+f_x=4xy+3y^3,\qquad
+f_y=2x^2+9xy^2.
+```
+
+Pada $(1,2)$, $f_x=32$, $f_y=38$.
+
+Secara geometris, $f_x(a,b)$ adalah kemiringan garis singgung dari irisan grafik pada bidang $y=b$. Turunan $f_y$ menggunakan irisan bidang $x=a$.
+
+##### Pangkat dengan eksponen berubah
+
+Untuk fungsi $g(x,y)=x^y$ pada $x\gt 0$, definisikan $x^y=e^{y\ln x}$.
+
+```math
+g_x=yx^{y-1},\qquad
+g_y=x^y\ln x.
+```
+
+Turunan pertama memakai $y$ sebagai konstanta, turunan kedua memakai $x$ sebagai konstanta. Syarat $x\gt 0$ diperlukan untuk representasi eksponensial real dengan eksponen sebarang.
+
+##### Contoh sensitivitas besaran
+
+Volume kerucut $V(r,h)=\pi r^2h/3$, dengan $r,h\gt 0$. Pada geometri ideal ini,
+
+```math
+V_r=\frac{2\pi rh}{3},\qquad V_h=\frac{\pi r^2}{3}.
+```
+
+Keduanya memiliki satuan panjang kuadrat jika $r,h$ dinyatakan dalam panjang. Sensitivitas terhadap radius dan tinggi berbeda.
+
+Menghitung kedua turunan parsial belum menjamin bahwa ketika keduanya berubah bersama, perubahan total selalu mendekati jumlah linier. Untuk itu diperlukan definisi turunan total.
+
+#### 3. Limit bersama dan perbedaan perubahan setiap koordinat
+
+##### Definisi limit multivariabel
+
+Untuk fungsi real $f$ pada $D\subseteq\mathbb R^n$, limit $\lim_{\mathbf x\to\mathbf a}f(\mathbf x)=L$ berarti untuk setiap $\varepsilon\gt 0$ ada $\delta\gt 0$ sehingga
+
+```math
+0\lt \|\mathbf x-\mathbf a\|\lt \delta,\ \mathbf x\in D
+\quad\Longrightarrow\quad |f(\mathbf x)-L|\lt \varepsilon.
+```
+
+Titik masukan dapat mendekat dari semua arah dan melalui semua lintasan yang berada dalam domain.
+
+Kontinuitas di $\mathbf a$ berarti limit tersebut ada dan sama dengan $f(\mathbf a)$.
+
+Secara ekuivalen, untuk setiap barisan $\mathbf x_k\in D\setminus\{\mathbf a\}$ dengan $\mathbf x_k\to\mathbf a$, berlaku $f(\mathbf x_k)\to L$. Arah dari definisi epsilon–delta langsung; konvers mengikuti kontradiksi dengan memilih titik yang melanggar batas galat pada jarak kurang dari $1/k$.
+
+##### Contoh membuktikan limit
+
+Untuk $f(x,y)=x^2y/(x^2+y^2)$ di luar asal,
+
+```math
+\left|\frac{x^2y}{x^2+y^2}\right|\le|y|\le\sqrt{x^2+y^2}.
+```
+
+Ketika $(x,y)\to(0,0)$, batas kanan menuju nol. Jadi limit bersama nol. Cara ini mengontrol seluruh lingkungan, bukan beberapa garis khusus.
+
+##### Dua lintasan cukup untuk menolak limit
+
+Ambil $g(x,y)=xy/(x^2+y^2)$ di luar asal.
+
+Pada lintasan $y=x$, hasilnya $1/2$. Pada lintasan $y=0$, hasilnya nol. Kedua lintasan menuju asal; limit bersama tidak ada.
+
+Menemukan dua lintasan dengan limit berbeda sudah cukup menolak limit bersama. Sebaliknya, memeriksa semua garis lurus belum cukup membuktikan keberadaan limit.
+
+Ambil
+
+```math
+h(x,y)=\frac{x^2y}{x^4+y^2},\qquad (x,y)\ne(0,0).
+```
+
+Pada garis $y=mx$ dengan $m\ne0$, kita memperoleh $mx/(x^2+m^2)\to0$. Pada $y=0$ maupun $x=0$, nilainya nol.
+
+Namun pada parabola $y=x^2$, nilainya tepat $1/2$. Jadi meski semua garis lurus memberi limit nol, limit bersama tidak ada.
+
+Lintasan bergantung pada koordinat seperti parabola dapat mengungkap pertumbuhan yang disembunyikan oleh pendekatan linear.
+
+##### Parsial dapat ada tanpa kontinuitas
+
+Definisikan $h(0,0)=0$ menggunakan fungsi terakhir. Pada kedua sumbu nilainya nol, sehingga $h_x(0,0)=h_y(0,0)=0$.
+
+Tetapi fungsi tidak kontinu di asal karena nilai pada $y=x^2$ adalah $1/2$. Akibatnya ia tidak dapat terdiferensialkan total di asal.
+
+Ini menunjukkan bahwa eksistensi semua turunan parsial pada satu titik hanya mengontrol perubahan di sepanjang sumbu, bukan seluruh perubahan kecil.
+
+#### 4. Turunan total, matriks Jacobi dan kondisi kecukupan
+
+##### Turunan sebagai pemetaan linear
+
+Misalkan $F:D\subseteq\mathbb R^n\to\mathbb R^m$ dan $\mathbf a$ titik interior.
+
+Kita mengatakan $F$ terdiferensialkan total di $\mathbf a$ bila terdapat pemetaan linear $L:\mathbb R^n\to\mathbb R^m$ sehingga
+
+```math
+F(\mathbf a+\mathbf h)=F(\mathbf a)+L\mathbf h+\mathbf r(\mathbf h),
+\qquad
+\frac{\|\mathbf r(\mathbf h)\|}{\|\mathbf h\|}\to0
+```
+
+saat $\mathbf h\to\mathbf0$.
+
+Pemetaan $L$ disebut turunan total atau turunan Fréchet di $\mathbf a$, ditulis $DF(\mathbf a)$. Nama tersebut merujuk pada Maurice Fréchet.
+
+Galat $\mathbf r$ lebih kecil dibandingkan panjang perpindahan. Definisi ini memperluas ide pendekatan linear terbaik pada kalkulus satu variabel.
+
+##### Keunikan dan kaitan dengan turunan parsial
+
+Jika dua pemetaan linear $L_1,L_2$ memenuhi definisi, maka $(L_1-L_2)\mathbf h=o(\|\mathbf h\|)$. Ambil $\mathbf h=t\mathbf v$ untuk vektor tetap $\mathbf v\ne0$ dan $t\gt 0$. Bagi dengan $t$ lalu ambil limit; didapat $(L_1-L_2)\mathbf v=0$. Ini berlaku untuk semua arah, jadi $L_1=L_2$.
+
+Ambil $\mathbf h=t\mathbf e_j$ dengan $\mathbf e_j$ vektor basis koordinat. Definisi menunjukkan
+
+```math
+L\mathbf e_j=\frac{\partial F}{\partial x_j}(\mathbf a).
+```
+
+Kolom matriks pemetaan linear $L$ berisi turunan parsial vektor tersebut. Jika $F=(F_1,\ldots,F_m)$, matriks Jacobian (matriks Jacobi) ialah
+
+```math
+JF(\mathbf a)=\left[\frac{\partial F_i}{\partial x_j}(\mathbf a)\right]_
+{1\le i\le m,\,1\le j\le n}.
+```
+
+Nama Jacobian berasal dari Carl Gustav Jacob Jacobi. Ukurannya $m\times n$: jumlah keluaran menunjukkan banyak baris, jumlah masukan banyak kolom.
+
+Jika $m=1$, Jacobian adalah baris turunan parsial. Turunan total bekerja melalui perkalian matriks dan vektor.
+
+Contoh $F(x,y)=(x^2y,\sin(x+y),x-y)$. Matriksnya
+
+```math
+JF=
+\begin{pmatrix}
+2xy&x^2\\
+\cos(x+y)&\cos(x+y)\\
+1&-1
+\end{pmatrix}.
+```
+
+##### Diferensiabilitas mengakibatkan kontinuitas
+
+Dari definisi, $F(\mathbf a+\mathbf h)-F(\mathbf a)=L\mathbf h+\mathbf r(\mathbf h)$. Karena setiap pemetaan linear berdimensi berhingga memiliki batas $\|L\mathbf h\|\le C\|\mathbf h\|$, kedua suku menuju nol. Jadi $F$ kontinu di $\mathbf a$.
+
+##### Cukup: parsial kontinu di sekitar titik
+
+Jika seluruh turunan parsial $F_i$ ada pada lingkungan titik $\mathbf a$ dan kontinu di titik itu, maka $F$ terdiferensialkan total di $\mathbf a$ dengan turunan $JF(\mathbf a)$.
+
+Bukti untuk fungsi skalar $f$ sudah mencukupi karena fungsi vektor dapat diperiksa komponen demi komponen.
+
+Untuk $\mathbf h=(h_1,\ldots,h_n)$ kecil, definisikan titik bertahap
+
+```math
+\mathbf a^{(j)}=\mathbf a+\sum_{k=1}^j h_k\mathbf e_k,\qquad
+\mathbf a^{(0)}=\mathbf a.
+```
+
+Karena ada bola kecil di dalam domain, semua ruas pendek ini berada di domain untuk $\|\mathbf h\|$ kecil.
+
+Jumlah perubahan adalah jumlah teleskopik:
+
+```math
+f(\mathbf a+\mathbf h)-f(\mathbf a)=
+\sum_{j=1}^n[f(\mathbf a^{(j)})-f(\mathbf a^{(j-1)})].
+```
+
+Pada setiap ruas hanya koordinat ke-$j$ berubah. Teorema nilai rata-rata satu variabel memberi suatu titik $\boldsymbol\xi_j$ di ruas itu sehingga suku ke-$j$ bernilai $\partial_j f(\boldsymbol\xi_j)h_j$. Bila $h_j=0$, suku nol tanpa perlu memilih titik khusus.
+
+Kurangi bentuk linear $\sum_j\partial_j f(\mathbf a)h_j$. Galat dibatasi oleh
+
+```math
+\sum_{j=1}^n|\partial_j f(\boldsymbol\xi_j)-\partial_j f(\mathbf a)|\,|h_j|.
+```
+
+Semua $\boldsymbol\xi_j$ menuju $\mathbf a$ saat $\mathbf h\to0$. Karena jumlah koordinat berhingga dan turunan parsial kontinu di $\mathbf a$, untuk $\mathbf h$ cukup kecil semua perbedaan turunan lebih kecil dari $\varepsilon$.
+
+Dengan ketaksamaan Cauchy–Schwarz, $\sum|h_j|\le\sqrt n\|\mathbf h\|$. Maka besar galat tidak melebihi $\varepsilon\sqrt n\|\mathbf h\|$. Karena $\varepsilon$ dapat dibuat sekecil apa pun, galat adalah $o(\|\mathbf h\|)$.
+
+Ini membuktikan kondisi kecukupan, bukan kondisi perlu. Suatu fungsi dapat terdiferensialkan walau turunan parsialnya tidak kontinu di titik tersebut.
+
+##### Semua turunan arah pun belum cukup
+
+Definisikan $\psi(0,0)=0$ dan di luar asal
+
+```math
+\psi(x,y)=\frac{x^3y}{x^4+y^2}.
+```
+
+Karena $2|x^2y|\le x^4+y^2$, berlaku $|\psi(x,y)|\le|x|/2$, sehingga kontinu di asal.
+
+Pada arah tetap $(a,b)$, ambil $(x,y)=(ta,tb)$.
+
+Jika $b\ne0$, maka
+
+```math
+\frac{\psi(ta,tb)}t=\frac{t a^3b}{t^2a^4+b^2}\to0.
+```
+
+Jika $b=0$, hasil bagi beda nol. Jadi semua turunan arah di asal ada dan nol.
+
+Jika turunan total ada, kolom-kolomnya harus nol karena turunan parsial nol. Turunan total tersebut harus pemetaan nol.
+
+Namun pada $y=x^2$, $\psi(x,x^2)=x/2$. Untuk $x\gt 0$,
+
+```math
+\frac{|\psi(x,x^2)|}{\sqrt{x^2+x^4}}
+=\frac1{2\sqrt{1+x^2}}\to\frac12.
+```
+
+Galat tidak kecil dibandingkan norma perpindahan. Maka fungsi kontinu dengan semua turunan arah nol ini tidak terdiferensialkan total.
+
+#### 5. Gradien, turunan arah, bidang singgung dan fungsi radial
+
+##### Gradien
+
+Pada fungsi skalar terdiferensialkan $f:\mathbb R^n\to\mathbb R$, gradien adalah vektor
+
+```math
+\nabla f(\mathbf a)=(\partial_1 f(\mathbf a),\ldots,\partial_n f(\mathbf a)).
+```
+
+Kata *gradien* berkaitan dengan Latin *gradus*, langkah atau tingkat. Ia mengukur perubahan linear per perpindahan di berbagai arah.
+
+Definisi turunan total dapat ditulis
+
+```math
+f(\mathbf a+\mathbf h)=f(\mathbf a)+\nabla f(\mathbf a)\cdot\mathbf h+o(\|\mathbf h\|).
+```
+
+Turunan arah pada vektor satuan $\mathbf v$ adalah limit
+
+```math
+D_{\mathbf v}f(\mathbf a)=\lim_{t\to0}
+\frac{f(\mathbf a+t\mathbf v)-f(\mathbf a)}t.
+```
+
+Jika fungsi terdiferensialkan total, limit ini bernilai $\nabla f\cdot\mathbf v$. Jika panjang vektor bukan satu, turunan sepanjang parameter tetap sama dengan hasil kali titik tersebut, tetapi bukan laju per satuan jarak.
+
+Dari ketaksamaan Cauchy–Schwarz, besar turunan arah tidak melebihi $\|\nabla f\|$ untuk setiap vektor satuan. Bila gradien bukan nol, arah kenaikan tercepat adalah $\nabla f/\|\nabla f\|$; arah penurunan tercepat adalah kebalikannya.
+
+##### Bidang singgung dan permukaan level
+
+Untuk grafik terdiferensialkan $z=f(x,y)$ pada $(a,b)$, pendekatan linear memberi bidang singgung
+
+```math
+z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).
+```
+
+Contoh $f(x,y)=x^2+3y^2$ pada $(1,1)$. Nilai fungsi 4, gradien $(2,6)$. Bidang singgung $z=4+2(x-1)+6(y-1)$.
+
+Jika $F(x,y,z)=c$ adalah permukaan level dan $\gamma(t)$ kurva terdiferensialkan yang berada di permukaan, aturan rantai memberi $\nabla F(\gamma(t))\cdot\gamma'(t)=0$.
+
+Pada titik dengan gradien bukan nol, gradien merupakan normal dari semua arah tangen permukaan. Ketika level set reguler itu membentuk permukaan halus, bidang singgungnya
+
+```math
+\nabla F(\mathbf a)\cdot(\mathbf x-\mathbf a)=0.
+```
+
+Jika gradien nol, persamaan tersebut tidak menentukan bidang. Hipotesis reguler tidak boleh dihilangkan.
+
+##### Fungsi jarak radial
+
+Pada $\mathbb R^n$, definisikan $r(\mathbf x)=\sqrt{x_1^2+\cdots+x_n^2}$. Untuk $r\gt 0$, aturan rantai memberi
+
+```math
+\partial_i r=\frac{x_i}{r},\qquad
+\nabla r=\frac{\mathbf x}{r}.
+```
+
+Jadi gradien jarak radial adalah vektor satuan yang mengarah menjauhi asal.
+
+Turunan parsial kedua pada arah koordinat:
+
+```math
+\partial_i^2r=\frac1r-\frac{x_i^2}{r^3}.
+```
+
+Definisikan operator Laplace atau Laplasian sebagai $\Delta f=\sum_i\partial_i^2 f$. Nama tersebut merujuk pada Pierre-Simon Laplace.
+
+Jumlahkan rumus turunan kedua jarak:
+
+```math
+\Delta r=\frac nr-\frac{\sum_i x_i^2}{r^3}=\frac{n-1}{r}.
+```
+
+Pada ruang tiga dimensi, $\Delta r=2/r$ untuk $r\gt 0$. Di asal, norma tidak terdiferensialkan total: sepanjang sumbu pertama, $r(t\mathbf e_1)=|t|$, yang tidak memiliki turunan biasa di nol.
+
+Lebih umum, untuk $f(\mathbf x)=q(r)$ dengan $q$ dua kali kontinu terdiferensialkan pada $r\gt 0$,
+
+```math
+\nabla f=q'(r)\frac{\mathbf x}{r},\qquad
+\Delta f=q''(r)+\frac{n-1}{r}q'(r).
+```
+
+Rumus kedua diperoleh dengan aturan rantai pada $\partial_i^2 q(r)$ dan fakta $\sum_i(\partial_i r)^2=1$.
+
+#### 6. Aturan rantai, diferensial total dan turunan campuran
+
+##### Aturan rantai sebagai perkalian matriks
+
+Misalkan $F:\mathbb R^n\to\mathbb R^m$ terdiferensialkan di $\mathbf a$ dan $G:\mathbb R^m\to\mathbb R^p$ terdiferensialkan di $F(\mathbf a)$, pada domain terbuka yang sesuai.
+
+Bentuk pendekatan pertama:
+
+```math
+F(\mathbf a+\mathbf h)=F(\mathbf a)+A\mathbf h+\mathbf r(\mathbf h),
+```
+
+dengan $A=DF(\mathbf a)$ dan $\mathbf r=o(\|\mathbf h\|)$.
+
+Tulis $\mathbf k=A\mathbf h+\mathbf r(\mathbf h)$. Karena $A$ terbatas sebagai pemetaan linear berdimensi berhingga, $\|\mathbf k\|=O(\|\mathbf h\|)$, artinya ada konstanta tetap yang membatasi rasionya untuk $\mathbf h$ kecil.
+
+Pendekatan kedua:
+
+```math
+G(F(\mathbf a)+\mathbf k)=G(F(\mathbf a))+B\mathbf k+\mathbf s(\mathbf k),
+```
+
+dengan $B=DG(F(\mathbf a))$ dan $\mathbf s=o(\|\mathbf k\|)$.
+
+Substitusi menghasilkan $G(F(\mathbf a+\mathbf h))=G(F(\mathbf a))+BA\mathbf h+B\mathbf r(\mathbf h)+\mathbf s(\mathbf k)$. Suku $B\mathbf r$ adalah $o(\|\mathbf h\|)$, dan begitu pula $\mathbf s(\mathbf k)$ karena $\|\mathbf k\|$ seorde atau lebih kecil dari $\|\mathbf h\|$. Jika $\mathbf k=0$, suku sisa nol.
+
+Dari keunikan turunan linear,
+
+```math
+\boxed{D(G\circ F)(\mathbf a)=DG(F(\mathbf a))DF(\mathbf a).}
+```
+
+Urutan perkalian penting: matriks pertama berukuran $p\times m$, matriks kedua $m\times n$; hasil $p\times n$.
+
+##### Contoh komposisi
+
+Misalkan $z=f(x,y)=x^2y$, $x=u+v$, dan $y=u-v$. Maka
+
+```math
+\frac{\partial z}{\partial u}=2xy+x^2,\qquad
+\frac{\partial z}{\partial v}=2xy-x^2.
+```
+
+Ini juga diperoleh dari perkalian Jacobian
+
+```math
+(2xy,\ x^2)
+\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+```
+
+Hasil aturan rantai tetap perlu dievaluasi pada $x=u+v,y=u-v$ jika kita ingin ekspresi murni dalam $u,v$.
+
+##### Relasi implisit: pembacaan bersyarat
+
+Jika fungsi $y(x)$ terdiferensialkan dan memenuhi $F(x,y(x))=0$, aturan rantai memberi
+
+```math
+F_x+F_y\,y'=0.
+```
+
+Bila $F_y\ne0$, maka $y'=-F_x/F_y$.
+
+Untuk lingkaran $F=x^2+y^2-1$, kita memperoleh $y'=-x/y$ saat $y\ne0$. Pada titik $y=0$, tidak boleh membagi dengan $F_y=0$; cabang lokal sebagai $x$ fungsi dari $y$ mungkin lebih sesuai.
+
+Persamaan ini memberikan turunan **jika cabang terdiferensialkan ada**. Teorema fungsi implisit untuk menjamin cabang tersebut akan dibahas pada bagian selanjutnya.
+
+##### Diferensial total bukan perubahan hingga yang eksak
+
+Untuk fungsi skalar terdiferensialkan, diferensial total adalah pemetaan linear
+
+```math
+df=f_x\,dx+f_y\,dy+\cdots.
+```
+
+Notasi $dx,dy$ dapat ditafsirkan sebagai komponen suatu perpindahan yang dimasukkan ke pemetaan linear $Df$.
+
+Untuk $f(x,y)=xy$, perubahan hingga eksak adalah
+
+```math
+\Delta f=(x+\Delta x)(y+\Delta y)-xy
+=y\Delta x+x\Delta y+\Delta x\Delta y.
+```
+
+Diferensial total hanya dua suku pertama. Galat berupa hasil kali perubahan; besarnya dibatasi $\|\Delta\mathbf x\|^2/2$, sehingga kecil relatif terhadap $\|\Delta\mathbf x\|$ ketika perpindahan menuju nol.
+
+Sebagai contoh, volume kerucut pada $(r,h)=(3,4)$ berubah ketika $\Delta r=0.1$, $\Delta h=-0.2$. Aproksimasi linear adalah
+
+```math
+dV=8\pi\,\Delta r+3\pi\,\Delta h=0.2\pi.
+```
+
+Perubahan eksak tidak harus sama, sebab volume adalah polinomial nonlinear pada dua variabel.
+
+##### Turunan campuran dan urutan diferensiasi
+
+Turunan kedua campuran diperoleh dengan menurunkan hasil parsial terhadap variabel lain. Untuk menghindari ambiguitas subskrip, tulis dengan tanda kurung:
+
+```math
+\partial_y(\partial_x f),\qquad
+\partial_x(\partial_y f).
+```
+
+Jika $f$ memiliki turunan parsial hingga orde dua yang kontinu pada lingkungan titik, kedua turunan campuran ini sama. Inilah bentuk teorema Schwarz–Clairaut.
+
+Gagasan bukti: untuk $(a,b)$ dan $h,k$ kecil bukan nol, bentuk beda persegi panjang
+
+```math
+Q(h,k)=\frac{
+f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)
+}{hk}.
+```
+
+Pertama terapkan teorema nilai rata-rata pada arah $x$ terhadap beda dua nilai $y$. Lalu terapkan pada arah $y$. Diperoleh $Q(h,k)=\partial_y(\partial_x f)(\xi,\eta)$ untuk titik interior persegi panjang tertentu.
+
+Jika urutan penerapan teorema nilai rata-rata ditukar, diperoleh $Q(h,k)=\partial_x(\partial_y f)(\xi',\eta')$ untuk titik interior yang mungkin berbeda.
+
+Ketika $h,k\to0$, semua titik perantara menuju $(a,b)$. Kontinuitas kedua turunan campuran membuat kedua limit sama, karena keduanya merupakan limit besaran yang sama $Q(h,k)$.
+
+Pada fungsi banyak variabel, tahan semua koordinat selain dua yang dibahas. Kesimpulan yang sama berlaku.
+
+##### Mengapa kontinuitas turunan kedua penting
+
+Definisikan
+
+```math
+f(x,y)=
+\begin{cases}
+\displaystyle\frac{xy(x^2-y^2)}{x^2+y^2},&(x,y)\ne(0,0),\\
+0,&(x,y)=(0,0).
+\end{cases}
+```
+
+Pada sumbu tegak, dengan definisi parsial, $f_x(0,y)=-y$; pada sumbu mendatar, $f_y(x,0)=x$.
+
+Maka $\partial_y(\partial_x f)(0,0)=-1$, sedangkan $\partial_x(\partial_y f)(0,0)=1$. Kedua turunan campuran ada di titik tersebut namun tidak sama.
+
+Kondisi kontinuitas orde kedua tidak terpenuhi. Kita tidak dapat menukar urutan diferensiasi tanpa hipotesis yang sesuai.
+
+##### Pemeriksaan persamaan gelombang satu dimensi
+
+Misalkan $P$ dan $Q$ dua kali kontinu terdiferensialkan, $a$ konstanta real, dan
+
+```math
+w(x,t)=P(x+at)+Q(x-at).
+```
+
+Aturan rantai memberi
+
+```math
+w_{xx}=P''(x+at)+Q''(x-at),\qquad
+w_{tt}=a^2[P''(x+at)+Q''(x-at)].
+```
+
+Jadi $w_{tt}=a^2w_{xx}$. Ini adalah verifikasi sebuah keluarga fungsi yang memenuhi persamaan gelombang linear satu dimensi; belum merupakan pembuktian bahwa setiap solusi mempunyai bentuk tersebut.
+
+Dari sudut epistemologi, yakni kajian dasar pengetahuan yang sah, kalkulus banyak variabel menuntut perhatian pada urutan kuantor dan hipotesis. Turunan parsial melibatkan satu lintasan, sedangkan turunan total mengontrol semua perpindahan kecil. Kesimpulan geometris dan operasi matriks sah hanya ketika definisi yang lebih kuat terpenuhi atau telah dibuktikan.
+
+#### Latihan bertahap
+
+Nyatakan domain dalam setiap soal yang melibatkan akar, logaritma, atau pembagian. Turunan arah per satuan panjang memakai vektor satuan.
+
+
+1. Hitung norma Euclidean vektor $(2,-1,2)$.
+2. Tentukan apakah titik $(1,1)$ berada di interior domain $\ln(5-x^2-y^2)$.
+3. Tentukan domain $\sqrt{9-x^2-y^2}$ dan interiornya.
+4. Ubah titik Kartesian $(1,\sqrt3,5)$ menjadi koordinat silindris.
+5. Ubah koordinat silindris $(r,\theta,z)=(3,\pi/2,-2)$ menjadi Kartesian.
+6. Ubah titik $(0,2,2)$ menjadi koordinat sferis dengan konvensi bab ini.
+7. Ubah koordinat sferis $(2,\pi/2,\pi/3)$ menjadi Kartesian.
+8. Jelaskan mengapa azimut tidak unik pada sumbu $z$.
+9. Deskripsikan himpunan level $x^2+9y^2=9$.
+10. Deskripsikan himpunan level $x^2+y^2+z^2=16$.
+11. Hitung turunan parsial $f(x,y)=x^3y+2xy^2$.
+12. Hitung $f_x(2,1),f_y(2,1)$ pada soal 11.
+13. Hitung turunan parsial $f(x,y,z)=xyz+x^2z$.
+14. Hitung turunan parsial $g(x,y)=e^{xy}$.
+15. Hitung turunan parsial $g(x,y)=\ln(x^2+y^2)$ dan domain.
+16. Hitung turunan parsial $x^y$ di $(2,3)$.
+17. Hitung $V_r,V_h$ untuk kerucut pada $r=2,h=6$.
+18. Buktikan limit $x^3/(x^2+y^2)\to0$ saat $(x,y)\to(0,0)$.
+19. Tentukan apakah $\lim_{(x,y)\to(0,0)}(x^2-y^2)/(x^2+y^2)$ ada.
+20. Untuk $g(x,y)=x^2y/(x^4+y^2)$, hitung limit sepanjang $y=2x$, $y=0$, dan $y=x^2$.
+21. Definisikan $g(0,0)=0$ pada soal 20. Hitung dua turunan parsial pada asal.
+22. Apakah fungsi soal 21 terdiferensialkan total di asal? Jelaskan.
+23. Buktikan jika turunan total suatu fungsi ada di titik interior, fungsi kontinu di titik itu.
+24. Untuk $f(x,y)=x^2+y^2$, tentukan pemetaan turunan total di $(1,2)$ dan sisa eksak.
+25. Untuk $F(x,y)=(xy,y^2)$, hitung Jacobian di $(2,3)$.
+26. Hitung Jacobian $F(x,y,z)=(x+y^2, yz)$.
+27. Hitung Jacobian pemetaan silindris $(r,\theta,z)\mapsto(r\cos\theta,r\sin\theta,z)$.
+28. Jelaskan mengapa Jacobian pemetaan silindris pada $r=0$ gagal memiliki rank penuh.
+29. Hitung Jacobian pemetaan sferis $(\rho,\theta,\varphi)\mapsto(x,y,z)$.
+30. Buktikan determinan Jacobian pada soal 29 bernilai $-\rho^2\sin\varphi$ menurut urutan kolom $(\rho,\theta,\varphi)$.
+31. Untuk $\psi$ pada bagian 4, buktikan kontinuitasnya di asal melalui ketaksamaan $2|x^2 y|\le x^4+y^2$.
+32. Hitung semua turunan arah $\psi$ di asal.
+33. Buktikan bahwa $\psi$ tidak terdiferensialkan total di asal.
+34. Hitung gradien $f(x,y)=x^2+2y^2$ di $(1,2)$.
+35. Hitung turunan arah fungsi soal 34 di $(1,2)$ sepanjang vektor satuan $(3/5,4/5)$.
+36. Tentukan arah kenaikan tercepat dan laju maksimal bagi fungsi soal 34.
+37. Tentukan bidang singgung grafik $z=x^2+2y^2$ di $(1,2)$.
+38. Tentukan vektor normal permukaan $x^2+y^2+z^2=9$ pada $(1,2,2)$.
+39. Tentukan bidang singgung permukaan soal 38 di titik tersebut.
+40. Untuk $r=\sqrt{x^2+y^2+z^2}$, hitung gradien dan Laplasian pada $(1,2,2)$.
+41. Untuk $f=r^2$ dalam $\mathbb R^3$, hitung Laplasian langsung.
+42. Untuk $f=1/r$ dalam $\mathbb R^3$ di luar asal, hitung Laplasian.
+43. Hitung turunan parsial $z=x^2+y^2$ terhadap $u,v$ jika $x=2u+v,\ y=u-v$.
+44. Untuk $F(x,y)=(x+y,x-y)$ dan $G(u,v)=uv$, hitung Jacobian komposisi dengan aturan rantai dan secara langsung.
+45. Gunakan diferensiasi implisit untuk $x^2+4y^2=4$ pada cabang $y\gt 0$.
+46. Mengapa rumus $dy/dx$ pada soal 45 tidak berlaku di $(2,0)$?
+47. Hitung diferensial total $f=x^2y$ di $(1,3)$ untuk perpindahan $\mathbf h=(0.1,-0.2)$.
+48. Hitung perubahan hingga eksak pada soal 47 dan selisih terhadap diferensial.
+49. Untuk $f(x,y)=xy$ di $(2,1)$, hitung $df$ dan $\Delta f$ jika $\Delta x=0.2,\Delta y=0.1$.
+50. Hitung perubahan eksak volume kerucut dari $r=3,h=4$ ke $r=3.1,h=3.8$.
+51. Hitung kedua turunan campuran untuk $f=x^3y^2+e^{xy}$.
+52. Untuk fungsi potongan pada bagian 6, turunkan secara langsung $f_x(0,y)$ dan $f_y(x,0)$.
+53. Hitung dua turunan campuran pada asal untuk soal 52.
+54. Jika $w(x,t)=\sin(x+2t)+e^{x-2t}$, verifikasi $w_{tt}=4w_{xx}$.
+55. Jelaskan mengapa kesamaan turunan campuran untuk fungsi polinomial tidak langsung membuktikan kesamaan bagi setiap fungsi.
+56. Untuk vektor bukan satuan $(2,0)$, hitung turunan parameter $f(a+t(2,0))$ saat $t=0$ bagi $f(x,y)=x^2+y^2$ dan $a=(1,2)$. Bandingkan dengan arah satuan.
+57. Berikan contoh titik pada level set tempat gradien nol sehingga formula normal tidak menentukan bidang.
+58. Jika $f(x,y)=x^2y$ dan $g(t)=(t,t^2)$, hitung turunan $(f\circ g)'(t)$ dengan aturan rantai dan secara langsung.
+
+#### Pembahasan latihan
+
+1. $\sqrt{4+1+4}=3$.
+2. $5-1-1=3\gt 0$, sehingga titik berada pada domain terbuka $x^2+y^2\lt 5$.
+3. Domain $x^2+y^2\le9$; interior $x^2+y^2\lt 9$.
+4. $r=2$, $\theta=\pi/3$, $z=5$.
+5. $(x,y,z)=(0,3,-2)$.
+6. $\rho=2\sqrt2,\ \theta=\pi/2,\ \varphi=\pi/4$.
+7. $x=0,y=2\sin(\pi/3)=\sqrt3,z=2\cos(\pi/3)=1$.
+8. Pada sumbu $z$, proyeksi titik pada bidang $xy$ adalah asal, sehingga perubahan azimut tidak mengubah titik.
+9. Elips dengan semisumbu mendatar 3 dan tegak 1.
+10. Permukaan bola berjari-jari 4 berpusat di asal.
+11. $f_x=3x^2y+2y^2$, $f_y=x^3+4xy$.
+12. $f_x(2,1)=12+2=14$, $f_y(2,1)=8+8=16$.
+13. $f_x=yz+2xz$, $f_y=xz$, $f_z=xy+x^2$.
+14. $g_x=ye^{xy}$, $g_y=xe^{xy}$.
+15. $g_x=2x/(x^2+y^2)$, $g_y=2y/(x^2+y^2)$. Domain seluruh bidang kecuali asal.
+16. $g_x=3\cdot2^2=12$ dan $g_y=2^3\ln2=8\ln2$.
+17. $V_r=2\pi rh/3=8\pi$, $V_h=\pi r^2/3=4\pi/3$.
+18. $|x^3/(x^2+y^2)|\le|x|\le\sqrt{x^2+y^2}\to0$.
+19. Pada $y=0$, hasil $1$; pada $x=0$, hasil $-1$. Limit bersama tidak ada.
+20. Pada $y=2x$, hasil $2x/(x^2+4)\to0$; pada $y=0$, hasil nol; pada $y=x^2$, hasil $1/2$.
+21. Kedua turunan parsial nol, karena fungsi nol pada kedua sumbu.
+22. Tidak, sebab fungsi tidak kontinu di asal menurut dua lintasan soal 20; diferensiabilitas total mengakibatkan kontinuitas.
+23. Dari definisi, beda fungsi adalah $L\mathbf h+o(\|\mathbf h\|)$; kedua suku menuju nol sebab pemetaan linear berdimensi berhingga terbatas.
+24. Turunan total $L(h,k)=2h+4k$. Karena $(1+h)^2+(2+k)^2=5+2h+4k+h^2+k^2$, sisa $h^2+k^2=o(\sqrt{h^2+k^2})$.
+25. $JF(2,3)=\begin{pmatrix}3&2\\0&6\end{pmatrix}$.
+26. $JF=\begin{pmatrix}1&2y&0\\0&z&y\end{pmatrix}$.
+27. Matriks kolom $r,\theta,z$ adalah $\begin{pmatrix}\cos\theta&-r\sin\theta&0\\\sin\theta&r\cos\theta&0\\0&0&1\end{pmatrix}$.
+28. Pada $r=0$, kolom kedua nol. Rank tidak melebihi dua.
+29. Jacobian berurutan $(\rho,\theta,\varphi)$:
+
+```math
+\begin{pmatrix}
+\sin\varphi\cos\theta&-\rho\sin\varphi\sin\theta&\rho\cos\varphi\cos\theta\\
+\sin\varphi\sin\theta&\rho\sin\varphi\cos\theta&\rho\cos\varphi\sin\theta\\
+\cos\varphi&0&-\rho\sin\varphi
+\end{pmatrix}.
+```
+
+30. Kolom pertama adalah radial satuan $\mathbf e_\rho$. Kolom ketiga adalah $\rho\mathbf e_\varphi$, arah kenaikan inklinasi. Kolom kedua $\rho\sin\varphi\,\mathbf e_\theta$, arah azimut. Matriks basis $(\mathbf e_\rho,\mathbf e_\varphi,\mathbf e_\theta)$ berorientasi positif, seperti dapat diperiksa melalui hasil kali silang. Menukar dua kolom terakhir membalik tanda, sehingga determinan $-\rho^2\sin\varphi$.
+31. Dari $(|x^2|-|y|)^2\ge0$, diperoleh $2|x^2y|\le x^4+y^2$. Maka $|\psi|\le|x|/2\to0$.
+32. Untuk arah $(a,b)$, hasil bagi arah $ta,tb$ saat $b\ne0$ adalah $t a^3b/(t^2a^4+b^2)\to0$; bila $b=0$ hasil nol. Semua turunan arah nol.
+33. Bila terdiferensialkan total, matriks turunan harus nol karena semua parsial nol. Pada $y=x^2$ nilai $\psi=x/2$, sehingga rasio galat terhadap norma perpindahan menuju $1/2$ untuk $x\gt 0$. Kontradiksi.
+34. $\nabla f(1,2)=(2,8)$.
+35. Hasil kali titik $(2,8)\cdot(3/5,4/5)=38/5$.
+36. Gradien bernorma $\sqrt{4+64}=2\sqrt{17}$. Arah tercepat $(1/\sqrt{17},4/\sqrt{17})$ dan laju $2\sqrt{17}$.
+37. Nilai fungsi $1+8=9$. Bidang singgung $z=9+2(x-1)+8(y-2)$.
+38. Fungsi level $F=x^2+y^2+z^2$. Gradien di titik tersebut $(2,4,4)$.
+39. $2(x-1)+4(y-2)+4(z-2)=0$.
+40. $r=3$; gradien $(1/3,2/3,2/3)$ dan $\Delta r=2/3$.
+41. $r^2=x^2+y^2+z^2$, setiap turunan kedua terhadap koordinat sendiri bernilai 2, sehingga Laplasian 6.
+42. $q(r)=r^{-1}$, $q'=-r^{-2}$ dan $q''=2r^{-3}$. Formula radial pada dimensi tiga memberi $2r^{-3}+(2/r)(-r^{-2})=0$ di luar asal.
+43. $z_u=4x+2y$ dan $z_v=2x-2y$, dengan $x=2u+v,y=u-v$.
+44. $DG(u,v)=(v,u)$, $DF=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. Hasil $(u+v,v-u)=(2x,-2y)$. Langsung, $G(F(x,y))=(x+y)(x-y)=x^2-y^2$, memberi hasil sama.
+45. Diferensiasi memberi $2x+8yy'=0$, sehingga $y'=-x/(4y)$ pada $y\gt 0$.
+46. Di $(2,0)$, penyebut nol. Cabang grafik sebagai fungsi $x$ memiliki tangen vertikal; rumus yang membagi dengan $F_y=0$ tidak sah.
+47. $f_x=2xy=6$, $f_y=x^2=1$. Diferensial $6(0.1)+1(-0.2)=0.4$.
+48. Nilai baru $(1.1)^2(2.8)=3.388$, nilai awal 3, sehingga $\Delta f=0.388$. Selisih terhadap diferensial $-0.012$.
+49. $df=1(0.2)+2(0.1)=0.4$. Perubahan eksak $(2.2)(1.1)-2=0.42$, selisih $0.02$ berasal dari $\Delta x\Delta y$.
+50. Volume awal $12\pi$. Volume baru $\pi(3.1)^2(3.8)/3=18259\pi/1500$. Perubahan $\Delta V=259\pi/1500$, sementara diferensial $0.2\pi=300\pi/1500$. Selisih $-41\pi/1500$.
+51. $f_x=3x^2y^2+ye^{xy}$. Turunan terhadap $y$ memberi $6x^2y+e^{xy}+xy e^{xy}$. Turunan terhadap $x$ dari $f_y=2x^3y+xe^{xy}$ memberi ekspresi yang sama.
+52. Untuk $y\ne0$, definisi memberi $f_x(0,y)=\lim_{h\to0}y(h^2-y^2)/(h^2+y^2)=-y$. Nilai di nol juga nol. Analog pada sumbu mendatar memberi $f_y(x,0)=x$.
+53. $\partial_y(\partial_x f)(0,0)=-1$ dan $\partial_x(\partial_y f)(0,0)=1$.
+54. $w_{xx}=-\sin(x+2t)+e^{x-2t}$. $w_{tt}=-4\sin(x+2t)+4e^{x-2t}=4w_{xx}$.
+55. Polinomial memiliki turunan parsial orde dua kontinu, sehingga memenuhi hipotesis teorema Schwarz–Clairaut. Fungsi tanpa kontinuitas turunan campuran dapat gagal, sebagaimana soal 52–53.
+56. $Df(1,2)=(2,4)$. Turunan parameter sepanjang $(2,0)$ adalah $4$. Sepanjang arah satuan $(1,0)$, hasil $2$. Yang pertama adalah laju per unit parameter, bukan per unit jarak.
+57. Level nol $F(x,y,z)=x^2+y^2+z^2=0$ hanya memuat asal, tempat $\nabla F=0$. Persamaan normal menjadi $0=0$ dan tidak menentukan bidang singgung.
+58. Langsung $f(g(t))=t^4$, turunannya $4t^3$. Aturan rantai: gradien $f$ di $(t,t^2)$ adalah $(2t^3,t^2)$, dan $g'(t)=(1,2t)$; hasil kali titik $2t^3+2t^3=4t^3$.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Gunakan definisi yang sesuai, dan bedakan perubahan eksak, pendekatan linear, turunan parsial dan turunan total.
+
+1. Untuk titik $(\sqrt3,1,2\sqrt3)$, hitung koordinat silindris dan sferis menggunakan konvensi sudut bab ini.
+2. Buktikan limit $\frac{x^2y^2}{x^2+y^2}\to0$ ketika $(x,y)\to(0,0)$. Mengapa pembuktian melalui batas seluruh lingkungan lebih kuat daripada memeriksa beberapa garis saja?
+3. Buktikan bahwa fungsi $h(x,y)=x^2y/(x^4+y^2)$ di luar asal, $h(0,0)=0$, memiliki dua turunan parsial nol tetapi tidak terdiferensialkan total.
+4. Nyatakan definisi turunan total dan buktikan keunikannya.
+5. Buktikan bahwa turunan parsial yang tersedia di lingkungan terbuka dan kontinu di titik memberi diferensiabilitas total di titik tersebut.
+6. Untuk $f(x,y,z)=xy+z^2$, hitung gradien di $(1,2,3)$, turunan arah sepanjang $(1,2,2)/3$, dan bidang singgung level yang melalui titik itu.
+7. Turunkan rumus $\Delta r=(n-1)/r$ untuk $r=\|\mathbf x\|\gt 0$ di $\mathbb R^n$. Mengapa tidak dapat diperluas langsung ke asal?
+8. Untuk $F(u,v)=(u^2,v)$ dan $G(x,y)=(xy,x+y)$, hitung Jacobian komposisi di $(u,v)=(2,3)$.
+9. Untuk $f(x,y)=x^2+y^2$, hitung diferensial pada $(2,3)$ dengan perpindahan $(0.1,-0.2)$ dan bandingkan dengan perubahan eksak.
+10. Buktikan kesamaan turunan campuran jika semua turunan parsial orde dua kontinu pada lingkungan titik, melalui beda persegi panjang.
+
+#### Pembahasan evaluasi
+
+**1.** Koordinat silindris $r=\sqrt{3+1}=2$, $\theta=\pi/6$, $z=2\sqrt3$. Koordinat sferis $\rho=\sqrt{4+12}=4$, $\cos\varphi=z/\rho=\sqrt3/2$, sehingga $\varphi=\pi/6$. Hasil $(r,\theta,z)=(2,\pi/6,2\sqrt3)$ dan $(\rho,\theta,\varphi)=(4,\pi/6,\pi/6)$.
+
+**2.** Untuk titik di luar asal, $0\le x^2y^2/(x^2+y^2)\le x^2\le x^2+y^2$. Ruas terakhir menuju nol ketika norma titik menuju nol, sehingga limit bersama nol. Karena batas berlaku pada seluruh lingkungan, ia mengontrol setiap lintasan, termasuk lintasan melengkung yang tidak tercakup oleh pengujian garis.
+
+**3.** Pada kedua sumbu, nilai fungsi nol, sehingga kedua hasil bagi beda parsial di asal tepat nol. Tetapi pada parabola $y=x^2$, nilai fungsi adalah $1/2$ untuk $x\ne0$. Ini membuktikan diskontinuitas di asal. Diferensiabilitas total mengakibatkan kontinuitas, sehingga tidak mungkin ada turunan total.
+
+**4.** Fungsi $F$ terdiferensialkan di $\mathbf a$ bila ada pemetaan linear $L$ dengan $F(\mathbf a+\mathbf h)-F(\mathbf a)-L\mathbf h=o(\|\mathbf h\|)$. Jika $L_1,L_2$ sama-sama memenuhi kondisi, selisihnya memberi $(L_1-L_2)\mathbf h=o(\|\mathbf h\|)$. Ambil $\mathbf h=t\mathbf v$ dengan $t\gt 0$ dan $\mathbf v$ tetap. Bagi dengan $t$ dan ambil limit. Diperoleh $(L_1-L_2)\mathbf v=0$ untuk setiap $\mathbf v$, maka pemetaan sama.
+
+**5.** Untuk fungsi skalar, pecah perpindahan $\mathbf h$ menjadi perubahan koordinat satu demi satu. Teorema nilai rata-rata pada tiap ruas memberi
+
+```math
+f(\mathbf a+\mathbf h)-f(\mathbf a)
+=\sum_{j=1}^n \partial_jf(\boldsymbol\xi_j)h_j,
+```
+
+dengan setiap $\boldsymbol\xi_j$ menuju $\mathbf a$ saat $\mathbf h\to0$. Kontinuitas parsial membuat selisih $\partial_jf(\boldsymbol\xi_j)-\partial_jf(\mathbf a)$ kurang dari $\varepsilon$ untuk seluruh $j$ jika perpindahan cukup kecil.
+
+Galat terhadap bentuk linear $\sum_j\partial_jf(\mathbf a)h_j$ tidak melebihi $\varepsilon\sum|h_j|\le\varepsilon\sqrt n\|\mathbf h\|$. Ini memberi $o(\|\mathbf h\|)$ karena $\varepsilon$ arbitrer. Fungsi vektor ditangani komponen demi komponen.
+
+**6.** Gradien $(y,x,2z)$, sehingga di $(1,2,3)$ hasil $(2,1,6)$. Vektor arah $\mathbf v=(1,2,2)/3$ memiliki norma satu. Maka turunan arah $(2+2+12)/3=16/3$. Nilai level $2+9=11$. Gradien tidak nol, sehingga bidang singgung
+
+```math
+2(x-1)+(y-2)+6(z-3)=0.
+```
+
+**7.** Untuk $r\gt 0$, $\partial_i r=x_i/r$. Diferensiasi terhadap koordinat yang sama memberi $\partial_i^2 r=1/r-x_i^2/r^3$. Jumlahkan:
+
+```math
+\Delta r=\frac nr-\frac{\sum_i x_i^2}{r^3}
+=\frac{n-1}{r}.
+```
+
+Di asal, penyebut nol dan fungsi norma tidak terdiferensialkan total karena sepanjang satu sumbu menjadi $|t|$. Jadi rumus tidak berlaku langsung di sana.
+
+**8.** $F(2,3)=(4,3)$. Jacobian $DF(2,3)=\begin{pmatrix}4&0\\0&1\end{pmatrix}$ dan $DG(4,3)=\begin{pmatrix}3&4\\1&1\end{pmatrix}$. Aturan rantai:
+
+```math
+D(G\circ F)(2,3)=
+\begin{pmatrix}3&4\\1&1\end{pmatrix}
+\begin{pmatrix}4&0\\0&1\end{pmatrix}
+=\begin{pmatrix}12&4\\4&1\end{pmatrix}.
+```
+
+**9.** Gradien pada $(2,3)$ ialah $(4,6)$, sehingga $df=4(0.1)+6(-0.2)=-0.8$. Perubahan eksak $(2.1)^2+(2.8)^2-(2^2+3^2)=4.41+7.84-13=-0.75$. Selisih $\Delta f-df=0.05$, yaitu $(0.1)^2+(-0.2)^2$.
+
+**10.** Misalkan $h,k$ bukan nol cukup kecil. Definisikan
+
+```math
+Q(h,k)=\frac{f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)}{hk}.
+```
+
+Terapkan teorema nilai rata-rata terlebih dahulu terhadap $x$, kemudian terhadap $y$; ini memberi $Q(h,k)=\partial_y(\partial_x f)(\xi,\eta)$. Tukarkan urutan penerapan dan dapatkan $Q(h,k)=\partial_x(\partial_y f)(\xi',\eta')$. Keempat koordinat perantara berada pada interval antara koordinat awal dan akhir; semua menuju titik asal $(a,b)$ ketika $h,k\to0$. Kontinuitas masing-masing turunan campuran berarti kedua nilai menuju turunan campuran di $(a,b)$. Karena ruas kiri sama, kedua turunan campuran tersebut sama.
+
+##### Kriteria penguasaan
+
+Target minimal $32/40$. Ulangi soal 2–5 bila limit bersama dan turunan total masih tertukar dengan pemeriksaan per koordinat. Ulangi soal 6–10 jika ukuran Jacobian, urutan aturan rantai, gradien, atau syarat turunan campuran belum jelas.
+
+#### Referensi dan audit cakupan
+
+R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 14 hlm. 307–323 untuk vektor, koordinat, grafik fungsi banyak variabel dan turunan parsial. R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy* (1998), Bab XVI hlm. 184–190 untuk turunan parsial, diferensial total, aturan rantai, sensitivitas volume, fungsi radial dan persamaan gelombang. R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 20 Agustus 2023, §§7.1–7.3 hlm. 254–276 untuk turunan sebagai pemetaan linear, Jacobian, koordinat dan kurva; sumber resmi https://homepages.uc.edu/~kormanp/Text1.pdf.
+
+Pembuktian formal limit bersama, turunan total Fréchet, kondisi kecukupan parsial kontinu, dan contoh penyangkal melengkapi pengantar intuitif pada sumber. Semua latihan disusun baru. Teorema fungsi invers dan implisit beserta hipotesis lengkapnya, Hessian, optimisasi, dan integral banyak variabel dibahas pada bagian-bagian berikutnya.
+
+### Bab 16.1 B — Peta lokal, bentuk kuadratik, dan optimasi
+
+**Unit:** CII16.07–11. **Prasyarat:** diferensiabilitas total, Jacobian, gradien, aturan rantai, norma vektor/operator, teorema nilai rata-rata, bentuk kuadratik dan definiteness dari Aljabar Linear.
+
+Turunan satu variabel mengukur bagaimana sebuah fungsi berubah ketika satu koordinat bergeser. Turunan beberapa variabel adalah peta linear yang mengaproksimasi perubahan akibat seluruh arah sekaligus.
+
+Bab ini membangun tiga pemakaian dari fakta itu: kapan suatu sistem persamaan dapat dibalik secara lokal, kapan persamaan mendefinisikan permukaan yang halus, dan kapan suatu titik benar-benar memberikan nilai minimum atau maksimum.
+
+#### Teorema fungsi invers dan fungsi implisit (CII16.07)
+
+##### Invers lokal bukan invers global
+
+Peta $F:\mathbb R^n\to\mathbb R^n$ mungkin memiliki invers di sekitar suatu titik tanpa memiliki invers di seluruh domain.
+
+Ambil $F(x,y)=(x^2,y)$. Di sekitar $(1,2)$, kita dapat menentukan kembali $x=\sqrt u$, $y=v$ dari $(u,v)=F(x,y)$. Tetapi di sekitar $(-1,2)$ cabang invers berbeda. Peta global tidak injektif karena $(x,y)$ dan $(-x,y)$ memiliki citra sama.
+
+Jacobian peta itu adalah
+
+```math
+DF(x,y)=\begin{pmatrix}2x&0\\0&1\end{pmatrix}.
+```
+
+Determinan tidak nol jika $x\ne0$. Teorema fungsi invers (inverse function theorem, IFT) menjelaskan mengapa kondisi ini cukup.
+
+**Teorema.** Jika $F$ adalah peta $C^1$ dari himpunan terbuka $U\subseteq\mathbb R^n$ menuju $\mathbb R^n$ dan $DF(a)$ invertibel, maka ada lingkungan terbuka $V$ dari $a$ dan $W$ dari $F(a)$ sehingga $F:V\to W$ bijektif, dengan invers $G$ kelas $C^1$ dan
+
+```math
+DG(y)=[DF(G(y))]^{-1}.
+```
+
+Istilah $C^1$ berarti turunan total ada dan kontinu; di domain terbuka berdimensi hingga, kontinuitas semua turunan parsial orde pertama menjaminnya. Hipotesis ini tidak boleh diganti sembarang dengan adanya turunan parsial di titik saja.
+
+Kata *invers* berarti dibalik: dari nilai keluaran kita memulihkan masukan. Secara epistemologis, determinan bukan jawaban eksplisit bagi persamaan nonlinear. Ia merupakan sertifikat cukup bagi keberadaan penyelesaian unik secara lokal.
+
+##### Bukti melalui kontraksi
+
+Kita akan membuktikan teorema tersebut, bukan hanya menggunakan gambar.
+
+Tuliskan $A=DF(a)$. Ubah pusat dan satuan keluaran dengan membentuk
+
+```math
+H(h)=A^{-1}(F(a+h)-F(a)).
+```
+
+Maka $H(0)=0$ dan $DH(0)=I$. Definisikan $R(h)=H(h)-h$. Karena $DR(0)=0$ dan $DR$ kontinu, terdapat bola tertutup $\overline B_r(0)$ yang seluruhnya berada pada domain lokal dan
+
+```math
+\|DR(h)\|\leq q\lt 1\qquad(h\in\overline B_r(0)).
+```
+
+Norma operator di sini adalah $\|M\|=\sup_{\|v\|=1}\|Mv\|$. Teorema dasar kalkulus pada ruas garis di bola yang konveks memberikan
+
+```math
+\|R(h)-R(k)\|\leq q\|h-k\|.
+```
+
+Untuk menyelesaikan $H(h)=z$, susun ulang menjadi persamaan titik tetap
+
+```math
+h=T_z(h):=z-R(h).
+```
+
+Jika $\|z\|\leq(1-q)r$, maka untuk $\|h\|\leq r$,
+
+```math
+\|T_z(h)\|\leq\|z\|+q\|h\|\leq r.
+```
+
+Jadi $T_z$ memetakan bola tertutup ke dirinya sendiri dan merupakan kontraksi dengan faktor $q$.
+
+**Lemma titik tetap.** Iterasi $h_{k+1}=T_z(h_k)$ memenuhi $\|h_{k+1}-h_k\|\leq q^k\|h_1-h_0\|$. Untuk $m\gt n$, jumlah beda berturut-turut dibatasi oleh $q^n\|h_1-h_0\|/(1-q)$. Jadi urutan Cauchy. Bola tertutup lengkap (karena $\mathbb R^n$ lengkap dan bola tertutup), sehingga ada limit $h_*$ dalam bola. Kontinuitas $T_z$ memberi $T_z(h_*)=h_*$.
+
+Jika ada dua titik tetap, jaraknya paling besar $q$ kali jarak itu sendiri; karena $q\lt 1$, jarak harus nol. Jadi titik tetap unik.
+
+##### Dari titik tetap ke invers kontinu dan terdiferensiasi
+
+Untuk $h,k$ dalam bola,
+
+```math
+\|H(h)-H(k)\|\geq(1-q)\|h-k\|.
+```
+
+Ini menunjukkan injektivitas dan memberi batas Lipschitz invers. Untuk $\|z\|\lt (1-q)r$, solusi titik tetap berada di bagian dalam bola karena $\|h\|\leq\|z\|/(1-q)\lt r$. Ambil sebagai $W_0$ bola keluaran terbuka dengan radius $(1-q)r$, dan $V_0=H^{-1}(W_0)\cap B_r(0)$. Kedua lingkungan terbuka, dan $H:V_0\to W_0$ bijektif menurut argumen tadi.
+
+Pada setiap $h\in V_0$, $DH(h)=I+DR(h)$ invertibel: jika $DH(h)v=0$, maka $\|v\|\leq q\|v\|$, sehingga $v=0$. Matriks persegi injektif berarti invertibel.
+
+Misalkan $z=H(h)$ dan $z+\Delta z=H(h+\Delta h)$. Diferensiabilitas memberi
+
+```math
+\Delta z=DH(h)\Delta h+o(\|\Delta h\|).
+```
+
+Batas Lipschitz invers memastikan $\|\Delta h\|\leq(1-q)^{-1}\|\Delta z\|$. Jadi setelah mengalikan invers matriks,
+
+```math
+\Delta h=DH(h)^{-1}\Delta z+o(\|\Delta z\|).
+```
+
+Inilah definisi diferensiabilitas invers. Kontinuitas invers matriks pada matriks invertibel (misalnya rumus adjugate/determinan) bersama kontinuitas $DH$ menunjukkan turunan invers kontinu. Kembalikan pusat dan transformasi $A$ untuk memperoleh teorema penuh.
+
+##### Contoh sistem tanpa rumus invers sederhana
+
+Ambil $F(x,y)=(x+y^2,e^x+y)$. Di $(0,0)$, citra $(0,1)$, dan
+
+```math
+DF(0,0)=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+```
+
+Maka di dekat $(u,v)=(0,1)$ ada invers lokal kelas $C^1$; turunannya di pusat adalah
+
+```math
+DG(0,1)=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+```
+
+Kita mendapatkan pendekatan $x\approx u,\ y\approx(v-1)-u$ tanpa menyelesaikan sistem nonlinear secara eksplisit. Klaim hanya lokal.
+
+Determinan nol tidak selalu berarti peta tidak mempunyai invers. $t\mapsto t^3$ memiliki invers kontinu $t^{1/3}$ di nol, tetapi inversnya tidak terdiferensiasi di nol. Jadi IFT adalah syarat cukup bagi invers terdiferensiasi, bukan tes lengkap semua jenis invers. Sebaliknya jika peta dan invers keduanya terdiferensiasi, aturan rantai memaksa turunan invertibel.
+
+##### Teorema fungsi implisit
+
+Misalkan $F:U\subseteq\mathbb R^{m+k}\to\mathbb R^k$, ditulis $F(x,y)$ dengan $x\in\mathbb R^m$, $y\in\mathbb R^k$. Anggap $F$ kelas $C^1$, $F(a,b)=0$, dan blok $D_yF(a,b)$ invertibel.
+
+Bentuk peta persegi
+
+```math
+\Phi(x,y)=(x,F(x,y)).
+```
+
+Turunannya adalah matriks blok segitiga
+
+```math
+D\Phi(a,b)=
+\begin{pmatrix}I_m&0\\D_xF(a,b)&D_yF(a,b)\end{pmatrix}.
+```
+
+Determinan tidak nol, sehingga IFT berlaku. Invers lokal pada keluaran $(x,0)$ menghasilkan pasangan $(x,g(x))$, dengan $g$ kelas $C^1$, $g(a)=b$ dan $F(x,g(x))=0$. Solusi dekat $(a,b)$ unik untuk setiap $x$ dekat $a$.
+
+Aturan rantai pada identitas nol memberi
+
+```math
+D_xF(x,g(x))+D_yF(x,g(x))Dg(x)=0.
+```
+
+Maka
+
+```math
+Dg(x)=-[D_yF(x,g(x))]^{-1}D_xF(x,g(x)).
+```
+
+Istilah *implisit* (Latin *implicitus*, terlipat) berarti hubungan tersirat dalam persamaan, bukan fungsi keluaran yang sudah diisolasi.
+
+**Contoh.** Pada $x^2+xy+2y^2=4$, di $(2,0)$ turunan terhadap $y$ adalah dua, tak nol. Jadi ada fungsi lokal $y=g(x)$ dengan $g(2)=0$. Turunan $g'(2)=-4/2=-2$.
+
+#### Himpunan level reguler dan bidang singgung (CII16.08)
+
+##### Gradien sebagai normal
+
+Misalkan $f:\mathbb R^n\supset U\to\mathbb R$ kelas $C^1$ dan $f(a)=c$. Himpunan level adalah kumpulan titik dengan $f(x)=c$.
+
+Jika $\nabla f(a)\ne0$, sedikitnya satu turunan parsial tak nol. Teorema fungsi implisit menunjukkan bahwa dekat $a$, himpunan level merupakan grafik satu fungsi dari $n-1$ variabel bebas. Titik tersebut disebut reguler.
+
+Jika $\gamma(t)$ kurva terdiferensiasi pada level, $\gamma(0)=a$, maka
+
+```math
+f(\gamma(t))=c,\qquad \nabla f(a)\cdot\gamma'(0)=0.
+```
+
+Semua vektor kecepatan singgung tegak lurus gradien. Sebaliknya setiap $v$ dengan $\nabla f(a)\cdot v=0$ benar-benar dapat diperoleh sebagai kecepatan kurva pada level, dengan memilih koordinat bebas bergerak linear dan mengisi koordinat terikat melalui fungsi implisit.
+
+Maka ruang singgung adalah kernel $Df(a)$, dan bidang affine singgung di $a$ adalah
+
+```math
+\nabla f(a)\cdot(x-a)=0.
+```
+
+**Contoh.** Level $x^2+2y^2+z^2=7$ pada $(2,1,1)$ memiliki gradien $(4,4,2)$, sehingga bidang singgung $4(x-2)+4(y-1)+2(z-1)=0$.
+
+Untuk grafik $z=h(x,y)$, definisikan $F(x,y,z)=h(x,y)-z$. Gradien $(h_x,h_y,-1)$ selalu nonnol pada grafik terdiferensiasi. Persamaan singgung menjadi
+
+```math
+z-h(a,b)=h_x(a,b)(x-a)+h_y(a,b)(y-b).
+```
+
+##### Permukaan parametrik dan rank
+
+Misalkan $r(u,v)=(x(u,v),y(u,v),z(u,v))$ kelas $C^1$. Turunan $Dr$ adalah matriks $3\times2$. Jika rank dua, dua barisnya bebas linear. Ambil misalnya minor untuk koordinat $x,z$ yang tak nol. IFT pada peta $(u,v)\mapsto(x,z)$ mengizinkan kita mendapatkan $u,v$ dari $x,z$ secara lokal; komponen $y$ lalu menjadi fungsi $y=h(x,z)$.
+
+Vektor singgung $r_u,r_v$ bebas linear dan merentang ruang singgung. Normalnya adalah $r_u\times r_v$ (di $\mathbb R^3$), yang tak nol berkat rank dua.
+
+**Contoh.** Ambil $r(u,v)=(u+v,u^2+2v,3u-v^2)$. Di $(0,1)$, $r=(1,2,-1)$.
+
+```math
+r_u=(1,0,3),\qquad r_v=(1,2,-2).
+```
+
+Normal hasil kali silang adalah $(-6,5,2)$, sehingga bidang singgung $-6(x-1)+5(y-2)+2(z+1)=0$. Minor koordinat pertama dan kedua adalah dua, maka $z$ merupakan fungsi lokal dari $x,y$.
+
+Pada titik rank kurang, parameterisasi mungkin gagal menjadi koordinat yang baik; tidak selalu berarti citra tidak halus. Misalnya $(u,v)\mapsto(u^3,v,0)$ memiliki rank satu di $u=0$, tetapi citranya seluruh bidang $z=0$. Sebaliknya level $xy=0$ di nol terdiri dari dua garis bersilang, sehingga memang tidak memiliki satu grafik reguler di nol.
+
+##### Lebih dari satu persamaan level
+
+Jika $F:\mathbb R^n\to\mathbb R^k$ kelas $C^1$, $F(a)=c$, dan rank $DF(a)=k$, ada minor $k\times k$ yang invertibel. Pilih $k$ koordinat sebagai variabel terikat dan lainnya bebas. Teorema implisit menghasilkan grafik lokal berdimensi $n-k$.
+
+Ruang singgung adalah $\ker DF(a)$; dimensi $n-k$ dari teorema rank-nullity. Ruang normal adalah rentang gradien fungsi komponen (row space). Ini jembatan langsung dari Aljabar Linear.
+
+#### Hessian dan rumus Taylor multivariabel (CII16.09)
+
+##### Dari gradien ke perubahan gradien
+
+Untuk $f$ kelas $C^2$ pada domain terbuka, Hessian adalah matriks turunan kedua
+
+```math
+H_f(a)=\left[\frac{\partial^2 f}{\partial x_i\partial x_j}(a)\right]_{i,j=1}^n.
+```
+
+Dinamai menurut Ludwig Otto Hesse. Kita menggunakan konvensi vektor kolom. Dengan turunan kedua kontinu, turunan campuran sama, sehingga Hessian simetris.
+
+Mengapa matriks ini penting? Gradien baru memberi suku perubahan linear. Bila gradien nol, kita perlu mengukur perubahan orde dua, yang melibatkan juga interaksi dua koordinat berbeda.
+
+##### Taylor melalui fungsi satu variabel
+
+Pilih $h$ cukup kecil sehingga seluruh ruas $a+th$, $0\leq t\leq1$, berada di domain. Definisikan $g(t)=f(a+th)$. Aturan rantai memberi
+
+```math
+g'(t)=\nabla f(a+th)^Th,\qquad g''(t)=h^TH_f(a+th)h.
+```
+
+Taylor satu variabel dengan sisa integral pada interval $[0,1]$ memberi
+
+```math
+f(a+h)=f(a)+\nabla f(a)^Th+\int_0^1(1-t)h^TH_f(a+th)h\,dt.
+```
+
+Pisahkan $H_f(a)$ dari integral.
+
+```math
+f(a+h)=f(a)+\nabla f(a)^Th+\frac12h^TH_f(a)h+R(h).
+```
+
+Batas galat:
+
+```math
+|R(h)|\leq\frac12\sup_{0\leq t\leq1}\|H_f(a+th)-H_f(a)\|\cdot\|h\|^2.
+```
+
+Kontinuitas Hessian menyebabkan supremum tersebut menuju nol saat $h\to0$, jadi $R(h)=o(\|h\|^2)$. Notasi little-$o$ berarti $R(h)/\|h\|^2\to0$, seragam dalam arah pendekatan dalam pengertian limit multivariabel.
+
+Inilah bagian yang membuat aproksimasi mampu membuktikan ketaksamaan secara rigor, bukan sekadar kesamaan dengan tanda $\approx$.
+
+Untuk dua koordinat, suku kuadratik adalah
+
+```math
+\frac12\left(f_{xx}h_1^2+2f_{xy}h_1h_2+f_{yy}h_2^2\right).
+```
+
+Faktor dua berasal dari dua entri simetris di luar diagonal, bukan dari tebakan.
+
+**Contoh.** Untuk $f(x,y)=e^{x+y}+xy$, di nol gradien $(1,1)$ dan Hessian
+
+```math
+H=\begin{pmatrix}1&2\\2&1\end{pmatrix}.
+```
+
+Maka $f(h,k)=1+h+k+(h^2+4hk+k^2)/2+o(h^2+k^2)$.
+
+##### Bentuk kuadratik dan Sylvester
+
+Untuk matriks simetris $H$, bentuk kuadratik $Q(h)=h^THh$ menerima bilangan real.
+
+- Definit positif (SPD): $Q(h)\gt 0$ untuk seluruh $h\ne0$.
+- Definit negatif: $Q(h)\lt 0$ untuk seluruh $h\ne0$.
+- Indefinit: ada arah dengan nilai positif dan ada arah dengan nilai negatif.
+- Semidefinit positif/negatif: tanda lemah berlaku, tetapi arah nol nonnol boleh ada.
+
+Dari teorema spektral, SPD tepat ketika semua nilai eigen positif. Jika $\lambda_{\min}\gt 0$ adalah yang terkecil, maka $Q(h)\geq\lambda_{\min}\|h\|^2$.
+
+Alternatif praktis adalah kriteria Sylvester: matriks simetris definit positif tepat bila semua **minor utama terdepan** (*leading principal minors*) $\Delta_k=\det H_{1:k,1:k}$ positif. Jangan mencampurkan istilah dengan seluruh principal minors pada indeks sembarang; semua principal minors positif juga benar untuk SPD, tetapi cukup memeriksa yang terdepan.
+
+Bukti ringkas: SPD membatasi positif ke setiap subruang koordinat pertama, sehingga setiap blok terdepan SPD dan determinannya positif. Sebaliknya bila semua $\Delta_k\gt 0$, eliminasi tanpa pertukaran baris mempunyai pivot $d_k=\Delta_k/\Delta_{k-1}\gt 0$ (ambil $\Delta_0=1$). Faktorisasi simetris $H=LDL^T$ dari Aljabar Linear memberi
+
+```math
+h^THh=(L^Th)^TD(L^Th)=\sum_{k=1}^nd_k((L^Th)_k)^2\gt 0
+```
+
+untuk $h\ne0$, sebab $L^T$ invertibel.
+
+Untuk definit negatif gunakan $-H$, sehingga $(-1)^k\Delta_k\gt 0$ untuk setiap $k$. Kriteria ketat ini tidak otomatis berlaku dengan mengganti semua tanda menjadi lemah: matriks $\operatorname{diag}(0,-1)$ memiliki minor terdepan nol tetapi bukan semidefinit positif.
+
+Untuk dua variabel $H=\begin{pmatrix}a&b\\b&c\end{pmatrix}$, determinan $D=ac-b^2$.
+
+- SPD bila $a\gt 0,D\gt 0$.
+- Definit negatif bila $a\lt 0,D\gt 0$.
+- Indefinit bila $D\lt 0$.
+- Jika $D=0$, diperlukan pemeriksaan lain untuk fungsi, bahkan jika jenis bentuk kuadratik diketahui.
+
+#### Titik kritis, uji orde dua dan ekstrem global (CII16.10)
+
+##### Syarat perlu orde pertama
+
+Jika $f$ terdiferensiasi pada titik interior $a$ dan memiliki ekstrem lokal di sana, fungsi satu variabel sepanjang setiap arah $g(t)=f(a+tv)$ memiliki ekstrem pada nol. Maka $\nabla f(a)^Tv=0$ untuk semua $v$, sehingga $\nabla f(a)=0$.
+
+Titik seperti itu disebut titik stasioner atau kritis terdiferensiasi. Titik domain tempat fungsi tidak terdiferensiasi juga menjadi kandidat ekstrem; pada batas domain, argumen interior tidak berlaku.
+
+##### Uji Hessian yang rigor
+
+Misalkan $a$ titik kritis, $f$ kelas $C^2$.
+
+Jika Hessian SPD dengan nilai eigen minimum $\lambda\gt 0$, dari Taylor
+
+```math
+f(a+h)-f(a)\geq\frac{\lambda}{2}\|h\|^2+R(h).
+```
+
+Pilih lingkungan cukup kecil sehingga $|R(h)|\leq\lambda\|h\|^2/4$. Maka selisih positif untuk semua $h\ne0$ di lingkungan. Ini minimum lokal ketat.
+
+Jika Hessian definit negatif, terapkan pada $-f$ dan peroleh maksimum lokal ketat.
+
+Jika Hessian indefinit, pilih dua vektor $v,w$ dengan $v^THv\gt 0$ dan $w^THw\lt 0$. Untuk langkah $h=tv$ serta $h=tw$ cukup kecil dan $t\ne0$, tanda suku kuadratik mengalahkan galat. Maka ada nilai di atas dan di bawah $f(a)$ pada setiap lingkungan; titik itu pelana (*saddle point*).
+
+Semidefinit tidak menentukan hasil. Ketiganya mempunyai Hessian $\operatorname{diag}(2,0)$ di nol:
+
+```math
+f_1(x,y)=x^2+y^4,\quad
+f_2(x,y)=x^2-y^4,\quad
+f_3(x,y)=x^2.
+```
+
+Yang pertama minimum ketat, kedua pelana, ketiga minimum tak ketat. Hessian nol juga dapat menghasilkan maksimum, minimum, pelana atau fungsi konstan.
+
+Bila $a$ minimum lokal interior kelas $C^2$, Hessian harus semidefinit positif (restriksi setiap garis memiliki turunan kedua tak negatif); syarat ini perlu, belum cukup.
+
+##### Contoh dua titik kritis
+
+Ambil $f(x,y)=x^3-3x+2y^2+2xy$. Gradien
+
+```math
+\nabla f=(3x^2-3+2y,\ 4y+2x).
+```
+
+Dari komponen kedua $y=-x/2$. Maka $3x^2-x-3=0$ dengan akar $x_\pm=(1\pm\sqrt{37})/6$. Hessian
+
+```math
+H=\begin{pmatrix}6x&2\\2&4\end{pmatrix},\qquad D=24x-4.
+```
+
+Pada $x_+$, $D=4\sqrt{37}\gt 0$ dan $6x_+\gt 0$: minimum lokal. Pada $x_-$, $D=-4\sqrt{37}\lt 0$: pelana. Fungsi tidak memiliki minimum global pada seluruh bidang, karena sepanjang $y=0$, $f(x,0)\to-\infty$ saat $x\to-\infty$.
+
+##### Lokal dan global
+
+Klaim "satu-satunya titik kritis adalah minimum lokal, maka minimum global" tidak benar secara umum tanpa syarat tambahan. Contoh domain terbuka tak terhubung $U=(-2,2)\times\mathbb R\ \cup\ (3,\infty)\times\mathbb R$; tetapkan $f=x^2+y^2$ pada bagian pertama dan $f=-x$ pada bagian kedua. Hanya titik kritis nol, minimum lokal, tetapi fungsi turun tak terbatas di komponen kedua. Contoh terhubung juga tersedia: ambil $f=x^3-3x+y^2$ pada bidang dengan titik $(-1,0)$ dihapus. Domain ini terbuka dan terhubung. Satu-satunya titik kritis yang tersisa $(1,0)$ adalah minimum lokal (Hessian diagonal $(6,2)$), tetapi fungsi menuju $-\infty$ sepanjang $x\to-\infty$, $y=0$.
+
+Untuk kuadratik $f(x)=\tfrac12 x^THx+b^Tx+c$ dengan $H$ SPD konstan, titik kritis unik $a=-H^{-1}b$. Ekspansi eksak memberi
+
+```math
+f(x)-f(a)=\tfrac12(x-a)^TH(x-a)\geq0.
+```
+
+Maka minimum global ketat. Inilah alasan benar bagi contoh kuadratik R5b hlm. 260, bukan semata-mata jumlah titik kritis.
+
+Untuk $f$ kelas $C^2$ pada domain konveks, jika Hessian semidefinit positif di seluruh domain, restriksi setiap ruas garis memiliki turunan kedua tak negatif; ini membuktikan kekonveksan. Suatu titik kritis merupakan minimum global karena turunan sepanjang garis berawal nol dan kemudian tidak menurun. Jika Hessian SPD di setiap titik, minimum tersebut unik (jika ada). Kekonveksan tidak sendiri menjamin keberadaan minimum: $e^x$ konveks ketat tetapi tidak mencapai infimumnya di $\mathbb R$.
+
+Pada domain kompak, kontinuitas menjamin nilai maksimum dan minimum global melalui teorema nilai ekstrem. Periksa kandidat interior serta batas, termasuk sudut dan titik tempat diferensiabilitas atau syarat reguler gagal.
+
+#### Optimasi berkendala dan Lagrange (CII16.11)
+
+##### Mengapa gradien tidak harus nol pada batas
+
+Misalkan ingin meminimalkan $f(x,y)=x+2y$ pada lingkaran satuan. Gradien fungsi selalu $(1,2)$, tidak pernah nol. Namun pada lingkaran kompak nilai ekstrem ada. Yang harus nol adalah turunan sepanjang arah singgung yang diizinkan oleh kendala.
+
+Jika kendala $g(x)=c$ reguler di titik kandidat $a$, maka ruang singgung adalah $\ker Dg(a)$. Bila $a$ ekstrem lokal pada kendala, $\nabla f(a)$ tegak lurus semua vektor singgung. Karena normal adalah rentang $\nabla g(a)$, ada bilangan $\lambda$ sehingga
+
+```math
+\nabla f(a)=\lambda\nabla g(a),\qquad g(a)=c.
+```
+
+Ini aturan pengali Lagrange, dinamai dari Joseph-Louis Lagrange. Pengali bukan koordinat baru dari bentuk awal; ia mengukur proporsionalitas normal.
+
+Untuk beberapa kendala $g_i(x)=c_i$, dengan gradien bebas linear (rank penuh baris), teorema implisit memberikan ruang singgung $\ker DG(a)$. Ortogonalitas terhadap kernel berarti gradien tujuan berada di ruang baris Jacobian. Jadi
+
+```math
+\nabla f(a)=\sum_{i=1}^k\lambda_i\nabla g_i(a).
+```
+
+Syarat ini perlu untuk titik reguler, bukan otomatis cukup.
+
+Jika kendala tidak reguler, metode bisa gagal. Contoh $g(x,y)=y^2=0$ mendefinisikan garis $y=0$. Fungsi $f(x,y)=x^2+y$ mempunyai minimum kendala pada $(0,0)$ tetapi $\nabla f=(0,1)$ dan $\nabla g=0$. Tidak ada $\lambda$ yang memenuhi persamaan. Menggunakan kembali kendala ekuivalen $y=0$ memperbaiki regularitas; tetap perlu menangani kasus singular bila tidak bisa diperbaiki.
+
+##### Contoh: elips
+
+Maksimalkan dan minimalkan $f=x+2y$ pada $x^2+4y^2=4$. Persamaan Lagrange:
+
+```math
+1=2\lambda x,\qquad 2=8\lambda y.
+```
+
+$\lambda\ne0$, sehingga $x=2y$. Substitusi ke kendala memberi $8y^2=4$, jadi $y=\pm1/\sqrt2$, $x=\pm\sqrt2$. Nilai $f=\pm2\sqrt2$. Semua kandidat diperiksa dan elips kompak serta reguler di seluruhnya, maka ini ekstrem global.
+
+##### Kandidat batas dan sudut
+
+Untuk $f(x,y)=x^2+y^2-2x-4y$ pada persegi $[0,3]^2$, interior memberi $(1,2)$ dengan nilai $-5$. Lengkapi kuadrat: $f=(x-1)^2+(y-2)^2-5$, jadi jelas minimum global itu.
+
+Maksimum harus diperiksa juga di sisi: pada $x=0$ atau $3$ fungsi kuadratik konveks terhadap $y$, sehingga maksimum sisi di ujungnya. Begitu juga sisi horizontal. Nilai di $(0,0),(3,0),(0,3),(3,3)$ berturut-turut $0,3,-3,0$. Maka maksimum tiga di $(3,0)$.
+
+##### Model dengan domain fisik
+
+**Contoh kotak terbuka.** Volume $V\gt 0$ tetap, panjang $x\gt 0$, lebar $y\gt 0$, tinggi $z=V/(xy)$. Luas bahan tanpa tutup:
+
+```math
+S(x,y)=xy+\frac{2V}{x}+\frac{2V}{y}.
+```
+
+Gradien memberi $y=2V/x^2$, $x=2V/y^2$. Kalikan masing-masing dengan $x,y$ untuk memperoleh $xy=2V/x=2V/y$, sehingga $x=y=(2V)^{1/3}$ dan $z=x/2$.
+
+Bukti global dengan AM–GM (semua suku positif):
+
+```math
+S\geq3\sqrt[3]{xy\cdot\frac{2V}{x}\cdot\frac{2V}{y}}
+=3(4V^2)^{1/3}.
+```
+
+Kesamaan tepat saat tiga suku sama, yaitu kandidat di atas. Tidak cukup hanya menyelesaikan gradien nol.
+
+**Contoh luas segitiga dengan keliling tetap $2s$.** Untuk sisi $x,y,z$ memenuhi $x+y+z=2s$ dan ketaksamaan segitiga, formula Heron memberi luas kuadrat $s(s-x)(s-y)(s-z)$. Ketiga faktor positif dan jumlahnya $s$. AM–GM menunjukkan produk terbesar $(s/3)^3$, ketika $x=y=z=2s/3$. Pada batas degenerat luas nol. Ini menetapkan maksimum global, lebih kuat daripada sekadar memeriksa turunan di garis $x=y$.
+
+**Contoh volume paket.** Untuk penampang persegi panjang dengan sisi $a,b\gt 0$ dan panjang $l\gt 0$, kendala panjang ditambah keliling penampang tetap $l+2a+2b=L$. Volume $lab=\tfrac14 l(2a)(2b)\leq L^3/108$ oleh AM–GM; kesamaan $l=2a=2b=L/3$. Untuk penampang lingkaran radius $r$, kendala $l+2\pi r=L$. Substitusi memberi $V=\pi r^2(L-2\pi r)$ pada $0\leq r\leq L/(2\pi)$. Turunan $2\pi r(L-3\pi r)$; nilai nol di kedua ujung dan positif di interior. Maka maksimum di $r=L/(3\pi)$, $l=L/3$, nilai $L^3/(27\pi)$. Ini contoh geometri matematis, bukan aturan pengiriman terkini.
+
+**Contoh wadah prisma segitiga terbuka.** Penampang adalah segitiga sama kaki dengan setengah lebar mulut $a\gt 0$ dan kedalaman $b\gt 0$, panjang prisma $l\gt 0$. Luas penampang $ab$, volume $V=abl$. Wadah tidak mempunyai tutup pada sisi persegi panjang di mulut, tetapi memiliki dua ujung segitiga dan dua sisi miring.
+
+Luas bahan adalah
+
+```math
+S=2ab+2l\sqrt{a^2+b^2}.
+```
+
+Untuk $P=ab$ tetap, $a^2+b^2\geq2P$ dengan kesamaan tepat bila $a=b$. Jadi
+
+```math
+S\geq2P+\frac{2\sqrt2V}{\sqrt P}.
+```
+
+Turunan ruas kanan terhadap $P$ adalah $2-\sqrt2 V/P^{3/2}$, negatif sebelum $P=(V/\sqrt2)^{2/3}$ dan positif sesudahnya. Pada titik itu kesamaan tercapai: $a=b=(V/\sqrt2)^{1/3}$ dan $l=\sqrt2a$. Jadi ini minimum global. Tidak diperlukan pencarian semua titik kritis multivariabel jika ketaksamaan telah menyelesaikan satu arah variasi.
+
+**Contoh produk sinus.** Pada tiga sudut positif $x,y,z$ dengan $x+y+z=\pi$, kita ingin memaksimalkan $\sin x\sin y\sin z$. Fungsi $\log(\sin t)$ mempunyai turunan kedua $-\csc^2t\lt 0$ pada $(0,\pi)$, sehingga konkaf ketat. Ketaksamaan Jensen (atau garis singgung fungsi konkaf pada $\pi/3$) memberi
+
+```math
+\log(\sin x)+\log(\sin y)+\log(\sin z)\leq3\log(\sin(\pi/3)).
+```
+
+Eksponensiasikan: maksimum $(\sqrt3/2)^3$ hanya pada $x=y=z=\pi/3$. Batas segitiga sudut tertutup mempunyai produk nol; bila domain hanya sudut positif, nol adalah infimum yang tidak tercapai.
+
+##### Orde dua pada kendala
+
+Bila $f,g$ kelas $C^2$ dan kandidat reguler memenuhi $\nabla f=\lambda\nabla g$, bentuk Lagrangian $\mathcal L=f-\lambda(g-c)$. Untuk kurva $\gamma$ pada kendala, dua kali turunkan $g(\gamma(t))=c$ untuk mengeliminasi suku $\gamma''$ pada turunan kedua $f(\gamma(t))$. Maka di kandidat,
+
+```math
+(f\circ\gamma)''(0)=v^T(H_f-\lambda H_g)v,\quad v=\gamma'(0).
+```
+
+Jadi bentuk Hessian Lagrangian diperiksa **hanya pada ruang singgung**. Definit positif pada semua vektor singgung nonnol menjamin minimum lokal ketat, karena parameterisasi implisit memindahkan masalah ke koordinat bebas, dan Hessian fungsi tereduksi tepat merupakan pembatasan tersebut. Definit negatif analog; bentuk indefinit pada ruang singgung menunjukkan pelana kendala. Jika semidefinit, uji tak menentukan.
+
+Pada dimensi ruang singgung nol, titik feasible reguler terisolasi secara lokal; tidak perlu membicarakan arah nonnol yang tak ada.
+
+##### Rangkuman strategi
+
+1. Tetapkan domain dan apakah tujuan kontinuitas/diferensiabilitas terpenuhi.
+2. Jika domain kompak, gunakan keberadaan ekstrem; jika tidak kompak, analisis batas dan tak hingga.
+3. Cari titik kritis interior dan periksa Hessian.
+4. Cari titik reguler pada setiap kendala aktif yang relevan, menggunakan eliminasi atau Lagrange.
+5. Periksa titik singular, sudut, dan ujung.
+6. Bandingkan nilai atau buktikan batas global yang tercapai.
+
+Tidak semua persamaan gradien menghasilkan maksimum atau minimum. Yang menentukan adalah perpaduan syarat perlu, uji cukup, serta wilayah yang sedang dipertimbangkan.
+
+#### Latihan bertingkat
+
+##### Invers dan implisit
+
+1. Tentukan titik regular untuk peta $F(x,y)=(x^2+y,x-y)$.
+2. Hitung turunan invers lokal dari peta nomor 1 pada citra $(1,2)$ (titik masukan).
+3. Untuk $F(x,y)=(e^x+y,x+y^2)$, periksa IFT di $(0,1)$.
+4. Temukan Jacobian invers peta nomor 3 di citra tersebut.
+5. Jelaskan mengapa $F(x,y)=(e^x\cos y,e^x\sin y)$ dapat memiliki invers lokal di setiap titik tetapi tidak global.
+6. Apakah peta $F(x,y)=(x^3,y)$ mempunyai invers kontinu di nol? Apakah invers terdiferensiasi di nol?
+7. Jika $DR(h)$ bernorma $\leq1/3$ pada bola berjari-jari tiga, berapa batas radius keluaran untuk argumen kontraksi?
+8. Pada kontraksi dengan $q=1/4$, $\|h_1-h_0\|=2$, tentukan batas $\|h_*-h_4\|$.
+9. Buktikan bahwa jika $F$ dan $G$ saling invers lokal serta terdiferensiasi, $DG(F(a))DF(a)=I$.
+10. Pada $x^2+2xy+3y^2=6$, tentukan turunan implisit di $(1,1)$.
+11. Pada $e^{xy}+z^2=3$, titik $(0,2,\sqrt2)$, nyatakan $(z_x,z_y)$ melalui fungsi implisit.
+12. Sistem $y_1^2+y_2=x,\ y_1-y_2^2=0$ di $(x,y_1,y_2)=(2,1,1)$. Periksa IFT implisit dan hitung $(dy_1/dx,dy_2/dx)$.
+
+##### Himpunan level dan singgung
+
+13. Tentukan bidang singgung $x^2+3y^2+2z^2=6$ di $(1,1,1)$.
+14. Tentukan garis singgung $x^2-xy+y^2=7$ di $(3,1)$.
+15. Untuk $z=x^2e^y$, cari bidang singgung pada $(2,0,4)$.
+16. Tentukan titik singular level $x^2-y^2=0$.
+17. Apakah level $x^2+y^2=0$ di nol merupakan kurva reguler berdimensi satu?
+18. Untuk $r(u,v)=(u^2+v,u-v,u+2v)$, cari normal pada $(1,0)$.
+19. Pada peta nomor 18, minor mana yang memungkinkan $x$ dijadikan fungsi lokal dari $y,z$?
+20. Untuk $F(x,y,z)=(x+y+z,x-y)$, cari dimensi dan basis ruang singgung level nol.
+21. Pada level $x^2+y^2+z^2=9$, $x+y=1$, tentukan ruang singgung pada $(1,0,\sqrt8)$.
+22. Buktikan bahwa kurva di level reguler memiliki kecepatan tegak lurus gradien, dan jelaskan bukti kebalikan lokal.
+
+##### Hessian dan Taylor
+
+23. Hitung Hessian $f=x^2y+e^{2y}$ pada $(1,0)$.
+24. Cari Taylor orde dua $f=\sin(x+2y)$ di $(0,0)$.
+25. Cari Taylor orde dua $f=(1+x)e^y$ di nol.
+26. Untuk $f=3x^2+2xy+5y^2$, hitung gradien dan Hessian serta tulis Taylor eksak berpusat di $(1,1)$.
+27. Buktikan simetri Hessian di bawah syarat $C^2$ dengan merujuk teorema turunan parsial campuran yang sudah dipelajari; jelaskan mengapa syarat tersebut disebut.
+28. Klasifikasikan matriks simetris $\begin{pmatrix}5&2\\2&1\end{pmatrix}$.
+29. Klasifikasikan $\begin{pmatrix}-3&2\\2&-2\end{pmatrix}$.
+30. Klasifikasikan $\begin{pmatrix}3&4\\4&3\end{pmatrix}$.
+31. Klasifikasikan $\begin{pmatrix}1&-2\\-2&4\end{pmatrix}$.
+32. Gunakan Sylvester untuk $H=\begin{pmatrix}2&1&0\\1&3&1\\0&1&2\end{pmatrix}$ dan hitung pivot $D$ pada $LDL^T$.
+33. Gunakan lingkaran Gershgorin untuk menunjukkan $\begin{pmatrix}6&1&-1\\1&5&2\\-1&2&7\end{pmatrix}$ SPD.
+34. Berikan contoh matriks simetris yang semua minor terdepan tak negatif tetapi bukan semidefinit positif.
+35. Buktikan setiap submatriks principal dari matriks SPD juga SPD.
+
+##### Ekstrem tak berkendala
+
+36. Cari dan klasifikasi titik kritis $x^2+3y^2-4x+6y$.
+37. Cari dan klasifikasi titik kritis $-2x^2-y^2+2xy+4x$.
+38. Cari dan klasifikasi titik kritis $x^3-3x+y^2$.
+39. Cari dan klasifikasi titik kritis $x^2-4xy+y^2$.
+40. Klasifikasikan nol untuk $x^4+y^6$ dan $x^4-y^6$.
+41. Klasifikasikan nol untuk $x^2+(y^2-x)^2$ ketika Hessian singular.
+42. Cari minimum global $f(x,y)=e^x/x+e^y/y$ pada $x,y\gt 0$.
+43. Tentukan maksimum global $f(x,y)=\sin x+\sin y$ pada $0\leq x,y\leq\pi$.
+44. Buktikan minimum global $x+y/x+3/y$ untuk $x,y\gt 0$ dan titik pencapaiannya.
+45. Tunjukkan bahwa Hessian SPD di setiap titik domain konveks membatasi jumlah minimum global ketat, tetapi tidak menjamin keberadaan.
+46. Cari maksimum dan minimum $f=x^2+2y^2$ pada $[-1,2]\times[-2,1]$.
+
+##### Kendala
+
+47. Ekstremkan $2x-y$ pada $x^2+y^2=5$.
+48. Ekstremkan $x^2+2y^2$ pada elips $4x^2+y^2=4$.
+49. Minimalkan $x^2+y^2+z^2$ dengan $x+y+z=6$ dan $x-y=2$.
+50. Maksimalkan produk $xyz$ dengan $x+y+z=9$, semua nonnegatif.
+51. Minimalkan luas kotak tertutup bervolume $27$ dengan sisi positif.
+52. Cari area segitiga terbesar dengan keliling $18$.
+53. Tunjukkan mengapa Lagrange langsung gagal untuk meminimalkan $x^2+y$ dengan kendala $y^4=0$, lalu selesaikan dengan metode lain.
+54. Temukan ekstrem volume kotak dari selembar persegi panjang dengan jumlah panjang plus keliling penampang $L=12$ (penampang persegi panjang, panjang adalah dimensi bebas).
+55. Untuk $f=x^2+3y^2$ dengan $x^2+y^2=1$, gunakan Hessian Lagrangian pada ruang singgung untuk klasifikasi kandidat.
+
+#### Penyelesaian latihan
+
+1. Jacobian $\begin{pmatrix}2x&1\\1&-1\end{pmatrix}$, determinan $-2x-1$. IFT berlaku jika $x\ne-1/2$.
+2. Masukan $(1,2)$ bercitra $(3,-1)$. Jacobian di sana $\begin{pmatrix}2&1\\1&-1\end{pmatrix}$, invers $\tfrac13\begin{pmatrix}1&1\\1&-2\end{pmatrix}$. Ini $DG(3,-1)$.
+3. Citra $(2,1)$; Jacobian $\begin{pmatrix}e^x&1\\1&2y\end{pmatrix}$, determinan di $(0,1)$ adalah $2-1=1$, maka IFT berlaku.
+4. Jacobian invers $\begin{pmatrix}2&-1\\-1&1\end{pmatrix}$.
+5. Determinan $e^{2x}\gt 0$ (kolom turunan saling ortogonal, norma $e^x$). Tetapi $F(x,y+2\pi)=F(x,y)$, tidak injektif global.
+6. Invers $(u^{1/3},v)$ kontinu, tetapi tidak terdiferensiasi di nol karena hasil bagi $u^{1/3}/u=u^{-2/3}$ tak terbatas.
+7. $(1-q)r=(2/3)3=2$; bola keluaran terbuka radius dua.
+8. Ekor geometri $\|h_*-h_4\|\leq q^4\cdot2/(1-q)=1/96$.
+9. Diferensiasikan $G(F(x))=x$ menggunakan aturan rantai. Hasilnya $DG(F(a))DF(a)=I$.
+10. $g_x=2x+2y=4$, $g_y=2x+6y=8$, jadi $dy/dx=-1/2$.
+11. Turunan terhadap $z$ adalah $2\sqrt2$ tak nol. $F_x=ye^{xy}=2$, $F_y=xe^{xy}=0$ di titik, sehingga $z_x=-1/\sqrt2,z_y=0$.
+12. Untuk $F=(y_1^2+y_2-x,y_1-y_2^2)$, blok $D_yF=\begin{pmatrix}2&1\\1&-2\end{pmatrix}$, determinan $-5$. Dari $2y_1'+y_2'=1$ dan $y_1'-2y_2'=0$, diperoleh $y_1'=2/5,y_2'=1/5$.
+13. Gradien $(2,6,4)$; bidang $2(x-1)+6(y-1)+4(z-1)=0$.
+14. Gradien $(5,-1)$; garis $5(x-3)-(y-1)=0$.
+15. $h_x=4$, $h_y=4$ di titik; $z-4=4(x-2)+4y$.
+16. Gradien $(2x,-2y)$ nol hanya di $(0,0)$, yang berada pada level.
+17. Tidak. Level hanya terdiri dari titik nol, bukan grafik fungsi satu variabel pada lingkungan terbuka. Gradien nol.
+18. $r_u=(2,1,1)$, $r_v=(1,-1,2)$; hasil silang $(3,-3,-3)$, nonnol.
+19. Baris $y,z$ memberi matriks $\begin{pmatrix}1&-1\\1&2\end{pmatrix}$ determinan tiga, sehingga IFT berlaku.
+20. Dua persamaan independen, dimensi $3-2=1$. Solusi linear $v_x=v_y$, $v_z=-2v_x$; basis $(1,1,-2)$.
+21. Gradien $(2,0,2\sqrt8)$ dan $(1,1,0)$ bebas. Ruang singgung diberikan $v_x+\sqrt8 v_z=0,v_x+v_y=0$; basis $(-\sqrt8,\sqrt8,1)$.
+22. Diferensiasikan $f(\gamma(t))=c$. Sebaliknya representasikan level dengan satu koordinat terikat melalui teorema implisit. Beri koordinat bebas kecepatan yang ditentukan oleh vektor dalam kernel; rumus turunan implisit memastikan koordinat terakhir persis memenuhi persamaan kernel.
+23. $f_{xx}=2y$, $f_{xy}=2x$, $f_{yy}=4e^{2y}$; di $(1,0)$ diperoleh $\begin{pmatrix}0&2\\2&4\end{pmatrix}$.
+24. Gradien $(1,2)$; Hessian nol di pusat, sehingga $f=x+2y+o(x^2+y^2)$.
+25. $1+x+y+xy+y^2/2+o(x^2+y^2)$.
+26. Gradien $(6x+2y,2x+10y)$; Hessian $\begin{pmatrix}6&2\\2&10\end{pmatrix}$. Dengan $h=x-1,k=y-1$, $f=10+8h+12k+3h^2+2hk+5k^2$.
+27. Teorema Clairaut-Schwarz berlaku karena semua turunan kedua kontinu pada lingkungan titik. Ia memberi $f_{ij}=f_{ji}$; maka Hessian simetris. Jika hanya turunan campuran ada di satu titik, kesamaan belum otomatis.
+28. Determinan satu dan $a=5\gt 0$; SPD.
+29. Determinan dua dan $a=-3\lt 0$; definit negatif.
+30. Determinan $9-16=-7$; indefinit.
+31. Bentuk $(h_1-2h_2)^2$ semidefinit positif, bukan definit karena nol pada $h=(2,1)$.
+32. Minor terdepan $2,5,8$, semua positif; SPD. Pivot $2,5/2,8/5$.
+33. Nilai eigen real dan setiap disk Gershgorin berada pada sumbu real dengan batas kiri $6-2=4$, $5-3=2$, $7-3=4$. Semuanya positif.
+34. $\operatorname{diag}(0,-1)$ punya minor terdepan nol dan nol tetapi bentuk kuadratik negatif pada $(0,1)$.
+35. Letakkan vektor nonnol dari submatriks pada koordinat asal yang dipilih, beri nol pada koordinat lain. Bentuk kuadratik submatriks sama dengan bentuk kuadratik penuh dan positif.
+36. Gradien nol di $(2,-1)$, Hessian diagonal $(2,6)$ SPD konstan. Minimum global $-7$.
+37. Gradien $(-4x+2y+4,-2y+2x)$; solusi $(2,2)$. Hessian $\begin{pmatrix}-4&2\\2&-2\end{pmatrix}$ definit negatif. Maksimum global empat karena fungsi kuadratik dan Hessian konstan.
+38. Gradien nol di $(\pm1,0)$. Hessian diagonal $(6x,2)$; $(1,0)$ minimum lokal, $(-1,0)$ pelana. Tidak ada ekstrem global pada seluruh bidang karena kubik.
+39. Hessian $\begin{pmatrix}2&-4\\-4&2\end{pmatrix}$, determinan $-12$, titik kritis unik nol pelana.
+40. Keduanya Hessian nol di pusat. Bentuk pertama positif kecuali nol sehingga minimum ketat; bentuk kedua positif sepanjang sumbu $x$ dan negatif sepanjang sumbu $y$, pelana.
+41. Fungsi jumlah dua kuadrat, nol hanya bila $x=0$ dan $y^2=x=0$. Minimum global ketat meskipun Hessian $\operatorname{diag}(4,0)$ semidefinit.
+42. Untuk $t\gt 0$, $(e^t/t)'=e^t(t-1)/t^2$, negatif sebelum satu dan positif sesudahnya. Minimum unik pada $(1,1)$ dengan nilai $2e$.
+43. Setiap sinus paling besar satu, tercapai bersama pada $(\pi/2,\pi/2)$; maksimum dua. Minimum nol juga terjadi di empat sudut, karena tiap sinus tak negatif pada interval.
+44. Ketiga suku positif dan produk $3$, jadi jumlah minimal $3\sqrt[3]3$ saat $x=y/x=3/y=3^{1/3}$. Maka $x=3^{1/3}, y=3^{2/3}$.
+45. Sepanjang segmen antara dua titik berbeda, turunan kedua $g''(t)=h^TH_fh\gt 0$. Fungsi pembatas segmen konveks ketat; jika ada dua minimizer, nilai di tengah lebih kecil, kontradiksi. Tetapi $f(x)=e^x$ tidak mencapai minimum di seluruh $\mathbb R$.
+46. Minimum nol pada $(0,0)$; maksimum dari nilai mutlak terbesar tiap koordinat adalah $2^2+2(-2)^2=12$ di $(2,-2)$.
+47. Gradien $(2,-1)=2\lambda(x,y)$ memberi arah $(2,-1)$ atau lawannya. Kandidat $(2,-1)$ dan $(-2,1)$; nilai $5$ dan $-5$. Lingkaran kompak, semua kandidat telah diperiksa.
+48. Gunakan $(2x,4y)=\lambda(8x,2y)$. Jika keduanya nonnol, $\lambda=1/4$ dan dua sekaligus, mustahil. Di $(\pm1,0)$ nilai satu; di $(0,\pm2)$ nilai delapan. Ini minimum/maksimum global.
+49. Dari $x-y=2$ ambil $x=y+2$, lalu $z=4-2y$. Fungsi menjadi $(y+2)^2+y^2+(4-2y)^2=6y^2-12y+20$. Minimum $y=1$, $x=3,z=2$, nilai $14$.
+50. AM–GM: $xyz\leq(9/3)^3=27$ jika positif; jika ada nol produk nol. Maksimum $27$ di $(3,3,3)$.
+51. Luas $2(xy+yz+zx)$; tiga suku dalam kurung berproduk $(xyz)^2=729$. AM–GM memberi luas $\geq6\cdot9=54$, equality sisi sama tiga.
+52. $s=9$. Heron memberi maksimum saat tiga faktor $s-x,s-y,s-z$ sama tiga, sehingga segitiga sama sisi panjang enam. Luas $\sqrt{9\cdot27}=9\sqrt3$.
+53. Gradien kendala $(0,4y^3)$ nol di seluruh feasible $y=0$. Gradien tujuan $(2x,1)$ tak pernah nol, jadi persamaan Lagrange tidak menemukan kandidat. Eliminasikan $y=0$, minimalkan $x^2$; nol pada $(0,0)$.
+54. Kendala $l+2a+2b=12$ dan volume $lab$. AM–GM memberi $(1/4)(12/3)^3=16$, tercapai untuk $l=4,a=b=2$.
+55. Kandidat $(\pm1,0)$ dengan $\lambda=1$, Hessian Lagrangian $\operatorname{diag}(0,4)$; ruang singgung arah $y$, positif, minimum. Kandidat $(0,\pm1)$ dengan $\lambda=3$, Hessian $\operatorname{diag}(-4,0)$; ruang singgung arah $x$, negatif, maksimum. Karena lingkaran kompak, minimum satu dan maksimum tiga.
+
+#### Evaluasi mandiri
+
+1. Untuk $F(x,y)=(2x+y^2,xy+y)$, periksa invers lokal di $(1,1)$, cari $DG$ di citra titik.
+2. Buktikan IFT lokal memakai normalisasi $DH(0)=I$ dan kontraksi, termasuk rumus turunan invers.
+3. Untuk $\sin(x+y)+z^2=1$ di $(0,0,1)$, buktikan adanya fungsi implisit $z=g(x,y)$ dan hitung gradien serta Hessian pada nol.
+4. Tentukan bidang singgung permukaan $r(u,v)=(u^2+v,uv+u,v-u)$ pada parameter $(1,1)$; tunjukkan representasi grafik lokal dari minor tak nol.
+5. Buktikan rumus Taylor multivariabel orde dua beserta batas galat dari integral sepanjang ruas.
+6. Klasifikasikan semua titik kritis $f=x^3-3x+3y^2+z^2+2yz$.
+7. Untuk $H=\begin{pmatrix}3&1&2\\1&2&0\\2&0&4\end{pmatrix}$, buktikan SPD dari Sylvester dan tentukan pivot.
+8. Maksimalkan dan minimalkan $f(x,y)=x^2+2xy+3y^2$ pada $x^2+y^2=1$ dengan argumen nilai eigen atau Lagrange, dan cari titik pencapaian.
+9. Untuk $V\gt 0$, minimalkan luas permukaan tabung lingkaran tertutup bervolume $V$. Nyatakan ukuran optimal dan alasan global.
+10. Jelaskan mengapa uji Hessian semidefinit, jumlah titik kritis, dan sistem pengali Lagrange reguler masing-masing tidak memberi jaminan ekstrem global tanpa informasi tambahan. Beri tiga contoh berbeda.
+
+#### Penyelesaian evaluasi
+
+1. Citra $(3,2)$, Jacobian $\begin{pmatrix}2&2\\1&2\end{pmatrix}$ ber-determinan dua. Jadi ada invers lokal $C^1$, dengan $DG(3,2)=\tfrac12\begin{pmatrix}2&-2\\-1&2\end{pmatrix}$.
+2. Tetapkan $H(h)=DF(a)^{-1}(F(a+h)-F(a))$, $R=H-I$. Kontinuitas $DR$ dan $DR(0)=0$ memberi $\|DR\|\leq q\lt 1$ pada bola tertutup kecil. Aturan rantai dan integral garis memberi $\|R(h)-R(k)\|\leq q\|h-k\|$. Untuk $z$ di bola keluaran radius $(1-q)r$, peta $h\mapsto z-R(h)$ kontraksi diri; iterasi Cauchy memberi titik tetap unik. Ketaksamaan $\|H(h)-H(k)\|\geq(1-q)\|h-k\|$ memberi invers kontinu Lipschitz. Matriks $DH$ invertibel karena $\|DHv\|\geq(1-q)\|v\|$. Ekspansi diferensiabilitas dan batas Lipschitz memberi $Dh(z)=[DH(h(z))]^{-1}$; kontinuitas turunan mengikuti kontinuitas invers matriks. Kembalikan normalisasi untuk rumus $DG=[DF(G)]^{-1}$.
+3. $F_z=2$ di titik, maka teorema implisit berlaku, dengan $g_x=g_y=-1/2$. Dari $2gg_i=-\cos(x+y)$, turunkan terhadap setiap $j$; di nol $2g_ig_j+2g g_{ij}=\sin0=0$. Maka semua entri Hessian $-1/4$.
+4. Titik $(2,2,0)$. $r_u=(2,2,-1)$, $r_v=(1,1,1)$; normal $(3,-3,0)$. Bidang $x-y=0$. Minor baris $x,z$ adalah $\det\begin{pmatrix}2&1\\-1&1\end{pmatrix}=3$, maka lokal $y=h(x,z)$.
+5. Ambil $g(t)=f(a+th)$. Integrasi Taylor satu variabel dengan $g''(t)=h^TH_f(a+th)h$ memberi suku tingkat nol dan satu, ditambah $\int_0^1(1-t)h^TH_f(a+th)h\,dt$. Pisahkan Hessian di $a$ sehingga koefisien orde dua $1/2$. Galat dibatasi oleh $\tfrac12\|h\|^2\sup_t\|H_f(a+th)-H_f(a)\|$ yang merupakan $o(\|h\|^2)$.
+6. $f_x=3x^2-3$, $f_y=6y+2z$, $f_z=2z+2y$. Dua persamaan terakhir memberi $y=z=0$, sehingga titik $(\pm1,0,0)$. Blok Hessian $y,z$ adalah $\begin{pmatrix}6&2\\2&2\end{pmatrix}$ SPD (minor enam dan delapan). Komponen $x$ adalah $6x$. Maka $(1,0,0)$ minimum lokal ketat dan $(-1,0,0)$ pelana. Tidak global karena kubik tak terbatas pada kedua arah.
+7. Minor terdepan $3,5,12$ semuanya positif, jadi SPD. Pivot $3,5/3,12/5$.
+8. Matriks simetris $M=\begin{pmatrix}1&1\\1&3\end{pmatrix}$ bernilai eigen $2\pm\sqrt2$. Pada unit circle, Rayleigh quotient terletak antara nilai eigen kecil dan besar, tercapai pada vektor eigen satuan. Untuk $\lambda_\pm$, persamaan $(1-\lambda)x+y=0$ memberi $y=(1\pm\sqrt2)x$. Maka titik pencapaian masing-masing $\pm(1,1\pm\sqrt2)/\sqrt{1+(1\pm\sqrt2)^2}$; tanda dalam sesuai nilai eigen, tanda luar memberi pasangan titik antipodal. Minimum $2-\sqrt2$, maksimum $2+\sqrt2$.
+9. $h=V/(\pi r^2)$, luas $S=2\pi r^2+2V/r$, $r\gt 0$. Turunan $4\pi r-2V/r^2$ nol tepat bila $r^3=V/(2\pi)$, negatif sebelum titik ini dan positif sesudahnya. Maka minimum global, $h=2r$. Kedua ujung $r\downarrow0$ dan $r\uparrow\infty$ menuju luas tak hingga.
+10. Hessian semidefinit di titik tidak menentukan bahkan minimum lokal: $x^2-y^4$ memiliki Hessian semidefinit positif di pelana nol. Jumlah titik kritis tidak menjamin global: $x^3-3x+y^2$ pada bidang dengan titik pelana $(-1,0)$ dihapus memiliki hanya minimum lokal $(1,0)$, tetapi turun tak terbatas ketika $x\to-\infty$, $y=0$. Persamaan Lagrange reguler hanya syarat perlu: pada lingkaran satuan, $f=x$ memiliki kandidat $(1,0)$ dan $(-1,0)$, yang masing-masing maksimum dan minimum, sehingga kandidat saja tidak menentukan jenis atau nilai global. Perlu membandingkan semua kandidat, menangani singular dan memeriksa batas/keberadaan.
+
+#### Referensi dan batas materi
+
+- [R5b] Philip Korman, *Lectures on Linear Algebra and its Applications*, naskah revisi 20 Agustus 2023, §7.1 hlm. 254–263, §7.2 hlm. 263–268. Hlm. 254–257: LDLᵀ, Sylvester (ditegaskan minor utama **terdepan**), negatif definit. Hlm. 257–263: Hessian, Taylor, klasifikasi, latihan matriks dan ekstrem. Pembuktian Taylor diperjelas dengan sisa yang seragam terhadap arah; alasan minimum global pada contoh sumber hlm. 260 adalah bentuk kuadratik SPD konstan, bukan sekadar keunikan titik kritis. Hlm. 263–265: IFT lokal dan aplikasi grafik parametrik, di sini diberikan pembuktian melalui kontraksi. Aturan rantai dan invers Jacobian pada latihan hlm. 267 dipakai; perubahan variabel integral hlm. 265–268 ditempatkan pada bab integral multivariabel yang sesuai.
+- [R3] Silvanus P. Thompson/ Martin Gardner, *Calculus Made Easy*, Ch XVI hlm. 184–190: diferensial parsial/total, optimasi dua variabel, luas segitiga, kotak tanpa tutup, keluarga geometri dan hasil kali berkendala. Pembuktian global diperkuat melalui AM–GM, analisis batas, regularitas kendala dan Hessian; turunan satu lintasan saja tidak menggantikan analisis semua arah.
+- Metode kontraksi, teorema fungsi implisit, pengali Lagrange umum, serta uji orde dua terikat disusun sebagai pengembangan rigor dari fondasi sebelumnya. Perhitungan integral ganda/tripel dan perubahan koordinat dengan faktor Jacobian absolut menyusul di bab integral multivariabel. Semua contoh dan latihan disusun mandiri.
+
+### CII 16.1 C — Evaluasi kalkulus multivariabel, Jacobian dan optimisasi
+
+Dalam satu variabel, derivative adalah bilangan. Untuk fungsi dari ruang berdimensi lebih tinggi, derivative adalah pemetaan linear yang mendekati perubahan fungsi. Sekumpulan partial derivatives tidak otomatis memberikan derivative total; karena itu semua perhitungan Jacobian harus disertai perhatian terhadap domain dan regularitas.
+
+#### 1. Petunjuk
+
+Empat kelompok, enam soal masing-masing. Tentukan apakah pertanyaan menyangkut limit bersama seluruh arah, turunan directional, turunan total (Fréchet), atau transformasi koordinat. Untuk IFT dan optimisasi, nyatakan hipotesisnya.
+
+#### 2. Soal utama
+
+##### A — Domain, limit dan partial
+
+**A1.** Tentukan domain real $f(x,y)=\sqrt{4-x^2-y^2}+\ln(x-y)$. Apakah domain terbuka? Jelaskan.
+
+**A2.** Tentukan limit $\frac{xy}{x^2+y^2}$ saat $(x,y)\to(0,0)$, atau tunjukkan tidak ada melalui dua lintasan.
+
+**A3.** Buktikan $\frac{x^2y}{x^2+y^2}\to0$ saat $(x,y)\to(0,0)$.
+
+**A4.** Definisikan $f(x,y)=xy/\sqrt{x^2+y^2}$ jika $(x,y)\ne(0,0)$, dan nol di asal. Hitung partial derivatives di asal. Apakah fungsi differentiable di asal?
+
+**A5.** Pada $r(x,y,z)=\sqrt{x^2+y^2+z^2}$, hitung gradient di luar origin dan norma gradient.
+
+**A6.** Konversikan titik Cartesian $(1,\sqrt3,2)$ ke cylindrical $(r,\theta,z)$ dan spherical $(\rho,\theta,\phi)$ dengan $\phi$ sebagai sudut dari sumbu $z$ positif.
+
+##### B — Jacobian, chain dan implicit
+
+**B1.** Untuk $F(x,y)=(x^2+xy,y^2-x)$, hitung Jacobian di $(1,2)$ dan turunan total pada perubahan kecil $(h,k)$.
+
+**B2.** Hitung directional derivative dari $f(x,y)=x^2+3xy$ di $(1,2)$ dalam arah unit $(3,4)/5$.
+
+**B3.** Misalkan $z=f(u,v)=u^2+uv$, $u=x+y$, $v=xy$. Tentukan $\partial z/\partial x$ dan $\partial z/\partial y$ di $(1,2)$ menggunakan chain rule.
+
+**B4.** Periksa mixed partial equality dari $f(x,y)=e^{xy}+x^2y^3$. Hitung $f_{xy}$ dan $f_{yx}$.
+
+**B5.** Untuk fungsi $f(x,y)=\ln(x^2+y^2)$ di $(1,1)$, temukan aproksimasi linear perubahan $f(1+h,1+k)-f(1,1)$.
+
+**B6.** Untuk permukaan $z=x^2+2y^2$, tulis tangent plane pada titik $(1,1,3)$.
+
+##### C — Inverse/implicit dan optimisasi
+
+**C1.** Diberikan $F(x,y)=(x+y,xy)$. Hitung determinant Jacobian di $(1,2)$ dan $(1,1)$. Apakah inverse function theorem menjamin local inverse di tiap titik?
+
+**C2.** Untuk $F(x,y)=(2x+y,x-y)$, hitung Jacobian inverse secara eksplisit dan cocokkan dengan $(DF)^{-1}$.
+
+**C3.** Persamaan $x^2+y^2+z^2=9$. Di titik $(1,2,2)$, apakah $z$ dapat dinyatakan sebagai fungsi $x,y$ lokal? Hitung $\partial z/\partial x$ dan $\partial z/\partial y$ di titik tersebut.
+
+**C4.** Untuk $f(x,y)=x^2+2xy+3y^2-4x$, tentukan titik stasioner dan Hessian, klasifikasikan.
+
+**C5.** Klasifikasikan titik asal dari $f(x,y)=x^2-y^2$ dengan Hessian dan dengan lintasan.
+
+**C6.** Bandingkan $f(x,y)=x^4+y^4$ dan $g(x,y)=x^4-y^4$ di asal. Jelaskan mengapa Hessian nol tidak cukup untuk klasifikasi.
+
+##### D — Taylor multivariat dan constraints
+
+**D1.** Tuliskan Taylor polynomial orde dua $f(x,y)=e^{x+y}$ berpusat di $(0,0)$.
+
+**D2.** Tuliskan Taylor polynomial orde dua $f(x,y)=\ln(1+x+y^2)$ dekat $(0,0)$, dengan domain positif log.
+
+**D3.** Maksimalkan $xy$ dengan $x,y\ge0$ dan $x+y=10$ melalui constraint elimination atau Lagrange multiplier, dan periksa boundary.
+
+**D4.** Cari titik maksimum dan minimum $f(x,y)=x+2y$ pada lingkaran $x^2+y^2=5$ dengan Lagrange multiplier.
+
+**D5.** Berikan fungsi real dua variabel yang memiliki satu titik stasioner, local minimum ketat, tetapi bukan global minimum pada domain yang diberikan. Jika menggunakan domain terputus, jelaskan peran domain; atau pilih counterexample pada domain terhubung bila tersedia.
+
+**D6.** Buktikan jika Hessian $H_f(a)$ definit positif dan $\nabla f(a)=0$ untuk fungsi $C^2$ dekat $a$, maka $a$ local minimum ketat.
+
+#### 3. Tantangan opsional
+
+**T1.** Buktikan chain rule total untuk $F:\mathbb R^n\to\mathbb R^m$ differentiable di $a$ dan $G:\mathbb R^m\to\mathbb R^p$ differentiable di $F(a)$ lewat definisi remainder $o(\|h\|)$.
+
+**T2.** Buktikan jika semua first partial derivatives kontinu di lingkungan $a$, maka fungsi scalar differentiable di $a$ melalui telescoping coordinate increments dan MVT.
+
+**T3.** Berikan outline proof inverse function theorem lokal dengan continuous Jacobian nonsingular, menggunakan contraction fixed point. Jelaskan mengapa Jacobian singular tidak selalu berarti fungsi tidak locally one-to-one.
+
+**T4.** Turunkan Lagrange multiplier condition untuk regular constraint $g(x)=c$ dari arah tangent dan linear algebra, serta jelaskan mengapa kandidat masih perlu diuji.
+
+#### 4. Pembahasan A
+
+**A1.** Akar memerlukan $x^2+y^2\le4$ dan log memerlukan $x-y\gt 0$. Domain adalah disk tertutup radius dua yang dipotong half-plane terbuka. Domain tidak terbuka karena memuat sebagian boundary lingkaran dengan $x\gt y$, dan tidak seluruhnya tertutup karena mengecualikan garis $x=y$.
+
+**A2.** Pada $y=x$ dengan $x\ne0$, nilai $1/2$. Pada $y=-x$, nilai $-1/2$. Limit bersama tidak ada.
+
+**A3.** Karena $x^2/(x^2+y^2)\le1$, magnitude fungsi paling tinggi $|y|\le\sqrt{x^2+y^2}\to0$. Teorema apit membuktikan limit nol di seluruh arah, bukan hanya garis tertentu.
+
+**A4.** Pada sumbu $x$ dan $y$, fungsi nol. Jadi kedua partial derivative di asal nol. Jika differentiable, derivative linear mesti nol. Tetapi pada lintasan $(t,t)$ dengan $t\gt 0$, $f(t,t)=t/\sqrt2$, sehingga ratio terhadap $\|(t,t)\|=\sqrt2t$ sama $1/2$, tidak menuju nol. Maka fungsi tidak differentiable di asal walaupun semua partial tersedia.
+
+**A5.** Dengan $r\gt 0$,
+
+```math
+\nabla r=(x/r,y/r,z/r)^T,
+\qquad \|\nabla r\|=1.
+```
+
+Di origin, gradient tidak diberikan formula ini; fungsi norma Euclidean tidak differentiable real total di origin.
+
+**A6.** $r=\sqrt{1+3}=2$, $\theta=\pi/3$ karena kuadran pertama, $z=2$. Spherical radius $\rho=\sqrt{r^2+z^2}=\sqrt8=2\sqrt2$, $\cos\phi=z/\rho=1/\sqrt2$ sehingga $\phi=\pi/4$. Azimuth tetap $\pi/3$.
+
+#### 5. Pembahasan B
+
+**B1.** Jacobian
+
+```math
+DF(x,y)=\begin{pmatrix}2x+y&x\\-1&2y\end{pmatrix}.
+```
+
+Di $(1,2)$ menjadi $\begin{pmatrix}4&1\\-1&4\end{pmatrix}$. Linear change adalah $(4h+k,-h+4k)^T$. Sisa berdegree dua: $(h^2+hk,k^2)^T$, yang $o(\sqrt{h^2+k^2})$ saat mendekati nol.
+
+**B2.** Gradient $(2x+3y,3x)$ di $(1,2)$ ialah $(8,3)$. Dot dengan $(3/5,4/5)$ memberi $24/5+12/5=36/5$.
+
+**B3.** $f_u=2u+v$, $f_v=u$. Di $(1,2)$, $u=3,v=2$, sehingga $f_u=8,f_v=3$. Derivative $u_x=u_y=1$, $v_x=y=2$, $v_y=x=1$. Maka $z_x=8+6=14$, $z_y=8+3=11$.
+
+**B4.** Untuk $e^{xy}$, $\partial_x=ye^{xy}$ kemudian $\partial_y=e^{xy}+xye^{xy}$. Untuk $x^2y^3$, mixed derivative $6xy^2$. Kedua urutan sama karena fungsi smooth, hasil $(1+xy)e^{xy}+6xy^2$.
+
+**B5.** Gradient $(2x/(x^2+y^2),2y/(x^2+y^2))$ bernilai $(1,1)$ di $(1,1)$. Perubahan linear $h+k$, jadi
+
+```math
+f(1+h,1+k)=\ln2+h+k+o(\sqrt{h^2+k^2}).
+```
+
+**B6.** Gradient $z_x=2x,z_y=4y$. Tangent plane di titik diberikan adalah $z-3=2(x-1)+4(y-1)$.
+
+#### 6. Pembahasan C
+
+**C1.** Jacobian $DF=\begin{pmatrix}1&1\\y&x\end{pmatrix}$, determinant $x-y$. Di $(1,2)$ determinant minus satu, nonnol; fungsi $C^1$, IFT memberi local differentiable inverse. Di $(1,1)$ determinant nol, IFT tidak berlaku. Bahkan fungsi tidak locally injective di titik itu karena $(1+h,1-h)$ dan $(1-h,1+h)$ menghasilkan keluaran sama dan keduanya dapat seterdekat yang diinginkan.
+
+**C2.** Dengan $u=2x+y$, $v=x-y$, peroleh $x=(u+v)/3$, $y=(u-2v)/3$. Jacobian inverse $\begin{pmatrix}1/3&1/3\\1/3&-2/3\end{pmatrix}$. Perkalian dengan $DF=\begin{pmatrix}2&1\\1&-1\end{pmatrix}$ menghasilkan identitas.
+
+**C3.** Definisikan $G=x^2+y^2+z^2-9$. Di titik, $G_z=2z=4\ne0$, sehingga implicit function theorem memberi fungsi lokal $z(x,y)$. Derive $G_x+G_zz_x=0$ dan analog $y$:
+
+```math
+z_x=-x/z=-1/2,\qquad z_y=-y/z=-1.
+```
+
+**C4.** Gradient $(2x+2y-4,2x+6y)$. Dari $x+y=2$ dan $x+3y=0$, dapat $y=-1,x=3$. Hessian $\begin{pmatrix}2&2\\2&6\end{pmatrix}$, leading minors $2,8$ positif, SPD. Maka titik stasioner local minimum ketat. Bahkan global minimum karena fungsi quadratic dengan Hessian konstan SPD.
+
+**C5.** Hessian $\operatorname{diag}(2,-2)$ indefinite, jadi saddle. Pada sumbu $x$ fungsi positif untuk $x\ne0$, pada sumbu $y$ fungsi negatif untuk $y\ne0$; nilai asal nol berada di tengah.
+
+**C6.** Hessian kedua fungsi di asal matriks nol. Namun $f=x^4+y^4\ge0$ dengan equality hanya asal, jadi strict minimum. $g=x^4-y^4$ memiliki tanda positif pada sumbu $x$ dan negatif pada sumbu $y$; saddle. Hessian semidefinite/nol tidak cukup untuk menentukan klasifikasi.
+
+#### 7. Pembahasan D
+
+**D1.** $e^{x+y}=1+(x+y)+(x+y)^2/2+o(x^2+y^2)$. Maka polinomial orde dua $1+x+y+x^2/2+xy+y^2/2$.
+
+**D2.** Gunakan $\ln(1+u)=u-u^2/2+O(u^3)$ dengan $u=x+y^2$. Simpan degree paling tinggi dua:
+
+```math
+P_2=x+y^2-\frac{x^2}{2}.
+```
+
+Suku $xy^2$ dan $y^4$ berdegree lebih tinggi. Karena $1+x+y^2$ dekat satu, domain log positif di lingkungan cukup kecil.
+
+**D3.** Substitusi $y=10-x$, $0\le x\le10$. Produk $10x-x^2=25-(x-5)^2$ maksimum 25 pada $(5,5)$. Boundary $x=0$ atau $10$ memberi nol; tidak mengalahkan kandidat interior.
+
+**D4.** $\nabla f=(1,2)$, $\nabla g=(2x,2y)$ nonnol pada lingkaran. Lagrange memberi $(1,2)=2\lambda(x,y)$, sehingga vektor $(x,y)$ searah atau berlawanan dengan $(1,2)$. Karena norm constraint $\sqrt5$, kandidat $(1,2)$ dan $(-1,-2)$. Nilai $5$ dan $-5$. Compactness lingkaran dan regularitas constraint menjamin extreme points termasuk kandidat. Bisa juga langsung Cauchy–Schwarz.
+
+**D5.** Ambil $f(x,y)=x^2+(1-x)y^2$ pada domain terbuka terhubung $D=\mathbb R^2\setminus\{(1,\sqrt2),(1,-\sqrt2)\}$. Gradien ialah $(2x-y^2,2(1-x)y)$. Jika gradien nol, $y=0$ memberi $x=0$, sedangkan $x=1$ memberi $y=\pm\sqrt2$, dua titik yang telah dikeluarkan dari domain. Jadi hanya asal stasioner di $D$. Di dekat asal, $1-x\gt 0$, sehingga local minimum ketat bernilai nol. Namun $f(2,3)=4-9=-5\lt 0$, jadi bukan global minimum. Domain terhubung saja tidak menjamin kesimpulan global; convexity merupakan hipotesis yang berbeda.
+
+**D6.** Dengan $f\in C^2$, Taylor multivariat memberi
+
+```math
+f(a+h)-f(a)=\nabla f(a)^Th+\frac12h^TH_f(a)h+o(\|h\|^2).
+```
+
+Gradient nol. Karena Hessian SPD, terdapat $\lambda_{\min}\gt 0$ dengan $h^THh\ge\lambda_{\min}\|h\|^2$. Untuk $h$ cukup kecil, absolute remainder kurang dari $\lambda_{\min}\|h\|^2/4$. Maka bagi $h\ne0$ kecil,
+
+```math
+f(a+h)-f(a)\ge\frac{\lambda_{\min}}4\|h\|^2\gt 0.
+```
+
+Jadi strict local minimum.
+
+#### 8. Pembahasan tantangan
+
+**T1.** Definisi differentiability memberi $F(a+h)=F(a)+Ah+r(h)$ dengan $A=DF(a)$ dan $\|r(h)\|/\|h\|\to0$. Tulis $k=Ah+r(h)$. Karena $A$ linear berhingga dimensi bounded, $k=O(\|h\|)$ dan $k\to0$. Untuk $G$,
+
+```math
+G(F(a)+k)=G(F(a))+Bk+s(k)
+```
+
+dengan $B=DG(F(a))$ dan $s(k)=o(\|k\|)$. Substitusi:
+
+```math
+G(F(a+h))=G(F(a))+BAh+Br(h)+s(k).
+```
+
+$Br(h)=o(\|h\|)$ dan $s(k)=o(\|h\|)$ karena $k=O(\|h\|)$ (jika $k=0$, remainder nol). Jadi derivative composition $BA$. Ini alasan Jacobian dikalikan dalam urutan chain yang benar.
+
+**T2.** Untuk $h=(h_1,\ldots,h_n)$ kecil, ubah koordinat satu per satu. Tulis intermediate points $a^{(i)}=a+(h_1,\ldots,h_i,0,\ldots,0)$. Selisih $f(a+h)-f(a)$ ialah jumlah $f(a^{(i)})-f(a^{(i-1)})$. MVT satu dimensi di tiap segment memberi $\partial_i f$ pada titik perantara $p_i$ dikali $h_i$. Maka beda dari $\sum_i\partial_i f(a)h_i$ adalah
+
+```math
+\sum_i\big(\partial_i f(p_i)-\partial_i f(a)\big)h_i.
+```
+
+Karena $p_i\to a$ dan partials kontinu, masing-masing selisih menuju nol. Absolute remainder dibatasi maksimum selisih kali $\sum_i|h_i|\le\sqrt n\|h\|$. Jadi $o(\|h\|)$ dan derivative total ialah gradient sebagai linear functional.
+
+**T3.** Letakkan $A=DF(a)$ invertibel. Setelah menggeser $a,F(a)$ ke nol dan memperkalikan dengan $A^{-1}$, kita dapat mengasumsikan $F(0)=0,DF(0)=I$. Continuity of derivative memberi ball kecil dengan $\|I-DF(x)\|\le q\lt 1$. Untuk target $y$ kecil, fixed-point map $T_y(x)=x-F(x)+y$ merupakan contraction pada ball (gunakan integral sepanjang segment untuk Lipschitz bound). Karena $\|T_y(x)\|\le q\|x\|+\|y\|$, map membawa closed ball radius $r$ ke dirinya jika $\|y\|\le (1-q)r$. Contraction theorem memberi solusi unik dalam ball untuk $F(x)=y$. Estimasi inverse Lipschitz dari $\|F(x)-F(z)\|\ge(1-q)\|x-z\|$ memberi continuity; differentiability inverse mengikuti expansion derivative $F$ dan kontrol remainders, dengan $D(F^{-1})(y)=[DF(x)]^{-1}$ karena derivative tetap dekat identitas. Untuk kembali ke koordinat awal, batalkan transformasi. Singular Jacobian tidak memastikan noninjective: $f(x)=x^3$ one-to-one di dekat nol meski derivative nol; inverse tidak differentiable di nol.
+
+**T4.** Pada titik ekstrem constrained $g=c$ yang regular ($\nabla g\ne0$), implicit function theorem memberi manifold lokal dengan tangent space $W=\{v:\nabla g\cdot v=0\}$. Untuk setiap tangent $v$ ada kurva lokal pada constraint dengan velocity $v$. Derivatif $f$ sepanjang kurva pada ekstrem nol, jadi $\nabla f\cdot v=0$ untuk semua $v\in W$. Oleh aljabar komplemen ortogonal, $W^\perp=\operatorname{span}\{\nabla g\}$, sehingga $\nabla f=\lambda\nabla g$. Ini kondisi necessary, bukan sufficient; kandidat dapat maksimum/minimum/saddle relatif constraint, dan boundary/singular constraint memerlukan analisis terpisah. Compactness dapat menjamin existence global, tetapi klasifikasi kandidat tetap dibutuhkan.
+
+#### 9. Gerbang penguasaan dan sumber
+
+Target minimal 77/96 poin dan 17/24 pada tiap kelompok. Jika masih menganggap directional/partial derivatives selalu cukup untuk differentiability, ulangi A4 dan proof T2. Jika gagal IFT, tuliskan determinant/rank dan domain lokal sebelum menggunakan inverse. Untuk extremum, periksa constraint, regularity dan boundary.
+
+Kredit R6 Zegarelli Bab 14 hlm.307–323; R3 Thompson–Gardner XVI hlm.184–190; R5b Korman §§7.1–7.2 hlm.254–268, serta fondasi aljabar LA10 dan completeness CII09. Uraian IFT/implicit/total derivative rigorous dan Lagrange adalah pendalaman dari sumber. Seluruh latihan dan pembahasan orisinal, tanpa menyatakan seluruh kalkulus multivariabel atau geometri diferensial selesai hanya melalui pengantar ini.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

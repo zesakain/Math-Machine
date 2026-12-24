@@ -1,6 +1,6 @@
 # Peta cakupan Calculus II
 
-**CII-v1 — 245 unit pedagogis dalam 24 bab; 140/245 unit telah memiliki bukti naskah.**
+**CII-v1 — 245 unit pedagogis dalam 24 bab; 161/245 unit telah memiliki bukti naskah.**
 
 Penyebut dibekukan dari lingkup yang dipetakan melalui pembacaan halaman sumber aktual, bukan dari jumlah halaman, jumlah soal, atau target persentase. Satu unit adalah kelompok konsep, metode, pembuktian, keluarga latihan dan kasus batas yang berbeda. Setiap unit terbit membutuhkan pembacaan lengkap halaman yang relevan, uraian orisinal, contoh/noncontoh, latihan dan solusi, lalu pemeriksaan bukti. Peta ini tidak menyatakan bahwa seluruh teks yang dipetakan telah selesai ditulis atau diaudit semantik. Beberapa bab R4 yang dicross-check melalui bagian aktual (20,22–24) memerlukan pembacaan penuh latihan saat unit ditutup.
 
@@ -45,8 +45,8 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII12 — Konvergensi seragam dan pertukaran limit | 9 | 9 | 0 |
 | CII13 — Power series real dan fungsi analitik | 11 | 11 | 0 |
 | CII14 — Irasionalitas, transendensi dan batas heuristik | 9 | 9 | 0 |
-| CII15 — Lapangan dan konstruksi bilangan real | 9 | 0 | 9 |
-| CII16 — Kalkulus multivariabel: turunan, Hessian dan fungsi invers | 12 | 0 | 12 |
+| CII15 — Lapangan dan konstruksi bilangan real | 9 | 9 | 0 |
+| CII16 — Kalkulus multivariabel: turunan, Hessian dan fungsi invers | 12 | 12 | 0 |
 | CII17 — Integral berganda dan perubahan koordinat | 10 | 0 | 10 |
 | CII18 — Permukaan, metric, integral permukaan dan kelengkungan | 12 | 0 | 12 |
 | CII19 — Bilangan kompleks lanjutan dan fungsi kompleks | 9 | 0 | 9 |
@@ -55,7 +55,7 @@ Ini merupakan satu domain akhir matematika dari lima domain yang diminta. Lingku
 | CII22 — Sistem diferensial linear homogen dan matrix exponential | 11 | 0 | 11 |
 | CII23 — Sistem berubah koefisien, periodik dan Hamiltonian | 12 | 0 | 12 |
 | CII24 — Sintesis Calculus II dan gerbang akhir | 8 | 0 | 8 |
-| **Total** | **245** | **140** | **105** |
+| **Total** | **245** | **161** | **84** |
 
 ## Rincian unit
 
@@ -275,32 +275,32 @@ Tingkat **pendalaman** berarti konsep/metode/pembuktian baru atau aplikasi subst
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII15.01 | Field axioms and characteristic, finite fields F2/F3/GF4 versus Z/4, ordered field limitations | pendalaman | R4 Ch28 hlm.581–587; LA11 field prasyarat | Terbuka |
-| CII15.02 | Adjoining nonsquare root F(√a), inverse norms, char2 root caveat, quaternion division ring noncommutative | pendalaman | R4 Ch28 hlm.581–587 | Terbuka |
-| CII15.03 | Dedekind cut four properties, Q embedding, sqrt2 cut, total order and supremum union | pendalaman | R4 Ch29 hlm.588–600 | Terbuka |
-| CII15.04 | Cut addition/negative and additive crossing-grid proof, order preservation | pendalaman | R4 Ch29 hlm.588–600 | Terbuka |
-| CII15.05 | Positive multiplication cut and signed extension, inverse, distributive proof and mixed sign caveats | pendalaman | R4 Ch29 hlm.588–600 | Terbuka |
-| CII15.06 | Cauchy completion quotient, well-defined operations/inverse, positivity and completeness via diagonal | pendalaman | R4 Ch29 hlm.588–600 | Terbuka |
-| CII15.07 | Decimal construction not eventually nine, lex order, approaching/truncation and field operations | pendalaman | R4 Ch29 hlm.588–600 | Terbuka |
-| CII15.08 | Ordered field isomorphism existence uniqueness via Q dense, complete→Archimedean, rational bounds, structural invariance | pendalaman | R4 Ch30 hlm.601–606 | Terbuka |
-| CII15.09 | Asesmen field, construction/completeness and uniqueness proof | asesmen | R4 Ch28–30 hlm.581–606 | Terbuka |
+| CII15.01 | Field axioms and characteristic, finite fields F2/F3/GF4 versus Z/4, ordered field limitations | pendalaman | R4 Ch28 hlm.581–587; LA11 field prasyarat | Terbit: [CII15 A](ch15-01a-fields-extensions.md) |
+| CII15.02 | Adjoining nonsquare root F(√a), inverse norms, char2 root caveat, quaternion division ring noncommutative | pendalaman | R4 Ch28 hlm.581–587 | Terbit: [CII15 A](ch15-01a-fields-extensions.md) |
+| CII15.03 | Dedekind cut four properties, Q embedding, sqrt2 cut, total order and supremum union | pendalaman | R4 Ch29 hlm.588–600 | Terbit: [CII15 B](ch15-01b-dedekind-cuts.md) |
+| CII15.04 | Cut addition/negative and additive crossing-grid proof, order preservation | pendalaman | R4 Ch29 hlm.588–600 | Terbit: [CII15 B](ch15-01b-dedekind-cuts.md) |
+| CII15.05 | Positive multiplication cut and signed extension, inverse, distributive proof and mixed sign caveats | pendalaman | R4 Ch29 hlm.588–600 | Terbit: [CII15 B](ch15-01b-dedekind-cuts.md) |
+| CII15.06 | Cauchy completion quotient, well-defined operations/inverse, positivity and completeness via diagonal | pendalaman | R4 Ch29 hlm.588–600 | Terbit: [CII15 C](ch15-01c-cauchy-uniqueness.md) |
+| CII15.07 | Decimal construction not eventually nine, lex order, approaching/truncation and field operations | pendalaman | R4 Ch29 hlm.588–600 | Terbit: [CII15 C](ch15-01c-cauchy-uniqueness.md) |
+| CII15.08 | Ordered field isomorphism existence uniqueness via Q dense, complete→Archimedean, rational bounds, structural invariance | pendalaman | R4 Ch30 hlm.601–606 | Terbit: [CII15 C](ch15-01c-cauchy-uniqueness.md) |
+| CII15.09 | Asesmen field, construction/completeness and uniqueness proof | asesmen | R4 Ch28–30 hlm.581–606 | Terbit: [CII15 D](ch15-01d-mastery.md) |
 
 ### CII16 — Kalkulus multivariabel: turunan, Hessian dan fungsi invers
 
 | ID | Sasaran | Tingkat | Sumber cetak | Status |
 |---|---|---|---|---|
-| CII16.01 | R^n domains, Cartesian/cylindrical/spherical coordinate chart and singular axes; graph, level set, partial slice | pendalaman | R6 Ch14 hlm.307–323; R5b §7.2 hlm.263–268; R3 XVI hlm.184–190 | Terbuka |
-| CII16.02 | Limit in several variables, paths vs all directions, continuity and counterexamples to partials imply differentiable | pendalaman | R6 Ch14 hlm.319–323; R5b §7.2 hlm.263–268; pengayaan rigorous | Terbuka |
-| CII16.03 | Total derivative as linear map, Jacobian matrix, o(||h||), C¹ sufficient, partial vs total differential | pendalaman | R5b §7.2 hlm.263–268; R3 XVI hlm.184–190 | Terbuka |
-| CII16.04 | Gradient, directional derivative, tangent plane and radial examples (∇r, Δr off origin) | pendalaman | R3 XVI hlm.184–190; R5b §§7.1–7.3 hlm.254–276 | Terbuka |
-| CII16.05 | Chain rule multivariable matrix proof, composite variable dependence and implicit relations | pendalaman | R5b §7.2 hlm.263–268; R3 XVI hlm.184–190 | Terbuka |
-| CII16.06 | Mixed partial equality under C², nonexample under missing regularity | pendalaman | R3 XVI hlm.184–190; R5b §7.1 hlm.254–263 | Terbuka |
-| CII16.07 | Inverse function theorem C¹ and nonsingular Jacobian, local vs global, proof via contraction or bounds | pendalaman | R5b §7.2 hlm.263–268 | Terbuka |
-| CII16.08 | Implicit function theorem/regular level set and parameter graph, Jacobian rank | pendalaman | R5b §7.2,7.3 hlm.263–276; pengayaan from IFT | Terbuka |
-| CII16.09 | Multivariate Taylor through line restriction, Hessian symmetry, little-o of norm² | pendalaman | R5b §7.1 hlm.254–263 | Terbuka |
-| CII16.10 | Second derivative test SPD/ND/indefinite, semidefinite inconclusive and local/global counterexample | pendalaman | R5b §7.1 hlm.254–263; R3 XII,XVI hlm.132–138,184–190 | Terbuka |
-| CII16.11 | Constrained optimization elimination, Lagrange multiplier regular hypersurface, boundary and compactness | pendalaman | R3 XVI hlm.184–190; R5b §7.1 hlm.254–263; pengayaan Lagrange | Terbuka |
-| CII16.12 | Asesmen partial/total, Jacobian/IFT, chain, Taylor and optimization | asesmen | R6 Ch14 hlm.307–323; R3 XVI hlm.184–190; R5b §§7.1–7.2 hlm.254–268 | Terbuka |
+| CII16.01 | R^n domains, Cartesian/cylindrical/spherical coordinate chart and singular axes; graph, level set, partial slice | pendalaman | R6 Ch14 hlm.307–323; R5b §7.2 hlm.263–268; R3 XVI hlm.184–190 | Terbit: [CII16 A](ch16-01a-multivariable-derivative.md) |
+| CII16.02 | Limit in several variables, paths vs all directions, continuity and counterexamples to partials imply differentiable | pendalaman | R6 Ch14 hlm.319–323; R5b §7.2 hlm.263–268; pengayaan rigorous | Terbit: [CII16 A](ch16-01a-multivariable-derivative.md) |
+| CII16.03 | Total derivative as linear map, Jacobian matrix, o(||h||), C¹ sufficient, partial vs total differential | pendalaman | R5b §7.2 hlm.263–268; R3 XVI hlm.184–190 | Terbit: [CII16 A](ch16-01a-multivariable-derivative.md) |
+| CII16.04 | Gradient, directional derivative, tangent plane and radial examples (∇r, Δr off origin) | pendalaman | R3 XVI hlm.184–190; R5b §§7.1–7.3 hlm.254–276 | Terbit: [CII16 A](ch16-01a-multivariable-derivative.md) |
+| CII16.05 | Chain rule multivariable matrix proof, composite variable dependence and implicit relations | pendalaman | R5b §7.2 hlm.263–268; R3 XVI hlm.184–190 | Terbit: [CII16 A](ch16-01a-multivariable-derivative.md) |
+| CII16.06 | Mixed partial equality under C², nonexample under missing regularity | pendalaman | R3 XVI hlm.184–190; R5b §7.1 hlm.254–263 | Terbit: [CII16 A](ch16-01a-multivariable-derivative.md) |
+| CII16.07 | Inverse function theorem C¹ and nonsingular Jacobian, local vs global, proof via contraction or bounds | pendalaman | R5b §7.2 hlm.263–268 | Terbit: [CII16 B](ch16-01b-ift-hessian-optimization.md) |
+| CII16.08 | Implicit function theorem/regular level set and parameter graph, Jacobian rank | pendalaman | R5b §7.2,7.3 hlm.263–276; pengayaan from IFT | Terbit: [CII16 B](ch16-01b-ift-hessian-optimization.md) |
+| CII16.09 | Multivariate Taylor through line restriction, Hessian symmetry, little-o of norm² | pendalaman | R5b §7.1 hlm.254–263 | Terbit: [CII16 B](ch16-01b-ift-hessian-optimization.md) |
+| CII16.10 | Second derivative test SPD/ND/indefinite, semidefinite inconclusive and local/global counterexample | pendalaman | R5b §7.1 hlm.254–263; R3 XII,XVI hlm.132–138,184–190 | Terbit: [CII16 B](ch16-01b-ift-hessian-optimization.md) |
+| CII16.11 | Constrained optimization elimination, Lagrange multiplier regular hypersurface, boundary and compactness | pendalaman | R3 XVI hlm.184–190; R5b §7.1 hlm.254–263; pengayaan Lagrange | Terbit: [CII16 B](ch16-01b-ift-hessian-optimization.md) |
+| CII16.12 | Asesmen partial/total, Jacobian/IFT, chain, Taylor and optimization | asesmen | R6 Ch14 hlm.307–323; R3 XVI hlm.184–190; R5b §§7.1–7.2 hlm.254–268 | Terbit: [CII16 C](ch16-01c-mastery.md) |
 
 ### CII17 — Integral berganda dan perubahan koordinat
 

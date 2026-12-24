@@ -2,7 +2,7 @@
 
 **Prasyarat:** [Basic Math](../basic-math/README.md), [Precalculus](../precalculus/README.md), [Calculus I](../calculus-1/README.md) dan [Linear Algebra](../linear-algebra/README.md). Semua telah mencapai bukti naskah lengkap dan strict gate. Calculus II menuntaskan matematika lanjutan sesuai sumber pengguna, termasuk jembatan wajib Korman, tanpa memasukkan komputasi perangkat lunak.
 
-**CII-v1: 245 unit pedagogis dalam 24 bab, 140/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
+**CII-v1: 245 unit pedagogis dalam 24 bab, 161/245 unit telah memiliki bukti.** [Peta detail sumber, koreksi dan ledger](COVERAGE.md).
 
 ## Naskah terbit
 
@@ -49,7 +49,14 @@
 - [CII 14.1 A — Irasionalitas dan transendensi](ch14-01a-irrational-transcendental.md)
 - [CII 14.1 B — Keterhitungan dan batas heuristik](ch14-01b-countability-heuristic.md)
 - [CII 14.1 C — Evaluasi integratif irasionalitas](ch14-01c-mastery.md)
-- **Berikutnya:** CII 15.1 — Lapangan dan konstruksi bilangan real.
+- [CII 15.1 A — Lapangan dan perluasan kuadrat](ch15-01a-fields-extensions.md)
+- [CII 15.1 B — Potongan Dedekind](ch15-01b-dedekind-cuts.md)
+- [CII 15.1 C — Konstruksi Cauchy, desimal dan keunikan](ch15-01c-cauchy-uniqueness.md)
+- [CII 15.1 D — Evaluasi integratif konstruksi real](ch15-01d-mastery.md)
+- [CII 16.1 A — Koordinat, limit dan turunan multivariabel](ch16-01a-multivariable-derivative.md)
+- [CII 16.1 B — Teorema invers, Hessian dan optimasi](ch16-01b-ift-hessian-optimization.md)
+- [CII 16.1 C — Evaluasi integratif multivariabel](ch16-01c-mastery.md)
+- **Berikutnya:** CII 17.1 — Integral berganda dan perubahan koordinat.
 
 ## Urutan bab
 

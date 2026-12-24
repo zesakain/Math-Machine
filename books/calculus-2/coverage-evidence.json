@@ -1666,5 +1666,264 @@
     ],
     "audit": "20+4 original solved proof practice irrationality, Hermite, countability, Liouville and heuristic boundaries. Actual source-page and exercise-family reread, original exposition and solution checks.",
     "assessment": "20+4 original solved mastery questions"
+  },
+  "CII15.01": {
+    "source_pages": "R4 Ch28 hlm.581–587; LA11 field prasyarat",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01a-fields-extensions.md",
+        "heading": "1. Lapangan, karakteristik dan urutan"
+      }
+    ],
+    "audit": "Field axioms, characteristic prime/zero, F2/F3 and GF4 vs Z/4, ordered fields and Archimedean completeness. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.02": {
+    "source_pages": "R4 Ch28 hlm.581–587",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01a-fields-extensions.md",
+        "heading": "2. Perluasan kuadrat, akar dan kuaternion"
+      }
+    ],
+    "audit": "Quadratic extension with norm inverse, nonsquare assumption, char2 caveat, quaternion construction and noncommutation. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.03": {
+    "source_pages": "R4 Ch29 hlm.588–600",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01b-dedekind-cuts.md",
+        "heading": "Potongan Dedekind dan kelengkapan (CII15.03)"
+      }
+    ],
+    "audit": "Rational-only Dedekind cuts, strict inclusion order and Q embedding, sqrt2 square using rational grid, supremum via union. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.04": {
+    "source_pages": "R4 Ch29 hlm.588–600",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01b-dedekind-cuts.md",
+        "heading": "Penjumlahan, invers aditif, dan kompatibilitas urutan (CII15.04)"
+      }
+    ],
+    "audit": "Cut addition closure, zero, additive inverses via strict complement and crossing grid, translation invariance. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.05": {
+    "source_pages": "R4 Ch29 hlm.588–600",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01b-dedekind-cuts.md",
+        "heading": "Perkalian, kebalikan dan medan terurut lengkap (CII15.05)"
+      }
+    ],
+    "audit": "Positive product closure, sign extension, identity and inverse via rational grid; distributivity full signed cases, normalization. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.06": {
+    "source_pages": "R4 Ch29 hlm.588–600",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01c-cauchy-uniqueness.md",
+        "heading": "CII15.06 — Penyelesaian Cauchy dari rasional"
+      }
+    ],
+    "audit": "Rational Cauchy classes, well-defined equivalence ring and inverse, order/Arch property, completeness via diagonal/rational bisection without circular real. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.07": {
+    "source_pages": "R4 Ch29 hlm.588–600",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01c-cauchy-uniqueness.md",
+        "heading": "CII15.07 — Konstruksi desimal kanonis"
+      }
+    ],
+    "audit": "Canonical decimal avoiding eventual nine, lex order and rational tail bounds, operation transfer and sign cases. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.08": {
+    "source_pages": "R4 Ch30 hlm.601–606",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01c-cauchy-uniqueness.md",
+        "heading": "CII15.08 — Keunikan medan terurut lengkap"
+      }
+    ],
+    "audit": "Complete ordered field rational embedding, strict order and onto proof using sup and density, additive/multiplicative invariance and uniqueness. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "60 original solved exercises and evaluation, separate answers."
+  },
+  "CII15.09": {
+    "source_pages": "R4 Ch28–30 hlm.581–606",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch15-01d-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch15-01d-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch15-01d-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "20+4 solved integrative field/construction/uniqueness questions. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "24 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.01": {
+    "source_pages": "R6 Ch14 hlm.307–323; R5b §7.2 hlm.263–268; R3 XVI hlm.184–190",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "1. Domain dalam ruang Euclidean dan sistem koordinat"
+      },
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "2. Grafik, himpunan level dan turunan parsial"
+      }
+    ],
+    "audit": "Euclidean domain and chart coordinates, singular axes, graphs and level sets, partial slices. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.02": {
+    "source_pages": "R6 Ch14 hlm.319–323; R5b §7.2 hlm.263–268; pengayaan rigorous",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "2. Grafik, himpunan level dan turunan parsial"
+      },
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "3. Limit bersama dan perbedaan perubahan setiap koordinat"
+      }
+    ],
+    "audit": "Joint epsilon-delta/sequence convergence, line path nonexample, all directions without total derivative. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.03": {
+    "source_pages": "R5b §7.2 hlm.263–268; R3 XVI hlm.184–190",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "4. Turunan total, matriks Jacobi dan kondisi kecukupan"
+      }
+    ],
+    "audit": "Fréchet derivative uniqueness, necessity, coordinate telescoping MVT continuous partial sufficiency; Jacobian and differential. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.04": {
+    "source_pages": "R3 XVI hlm.184–190; R5b §§7.1–7.3 hlm.254–276",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "5. Gradien, turunan arah, bidang singgung dan fungsi radial"
+      }
+    ],
+    "audit": "Gradient direction/tangent plane, radial derivative and Laplacian off singular origin. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.05": {
+    "source_pages": "R5b §7.2 hlm.263–268; R3 XVI hlm.184–190",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "6. Aturan rantai, diferensial total dan turunan campuran"
+      }
+    ],
+    "audit": "Multivariable chain matrix proof and error, composite dependencies and implicit preview. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.06": {
+    "source_pages": "R3 XVI hlm.184–190; R5b §7.1 hlm.254–263",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01a-multivariable-derivative.md",
+        "heading": "6. Aturan rantai, diferensial total dan turunan campuran"
+      }
+    ],
+    "audit": "Mixed equality rectangle proof under continuous second partials and exact unequal example. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "68 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.07": {
+    "source_pages": "R5b §7.2 hlm.263–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01b-ift-hessian-optimization.md",
+        "heading": "Teorema fungsi invers dan fungsi implisit (CII16.07)"
+      }
+    ],
+    "audit": "C1 local inverse theorem contraction proof, error and derivative continuity, multi-block implicit consequence. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.08": {
+    "source_pages": "R5b §7.2,7.3 hlm.263–276; pengayaan from IFT",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01b-ift-hessian-optimization.md",
+        "heading": "Teorema fungsi invers dan fungsi implisit (CII16.07)"
+      },
+      {
+        "path": "books/calculus-2/ch16-01b-ift-hessian-optimization.md",
+        "heading": "Himpunan level reguler dan bidang singgung (CII16.08)"
+      }
+    ],
+    "audit": "Implicit regular level tangent kernel and rank graph parametrization, local no global guarantee. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.09": {
+    "source_pages": "R5b §7.1 hlm.254–263",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01b-ift-hessian-optimization.md",
+        "heading": "Hessian dan rumus Taylor multivariabel (CII16.09)"
+      }
+    ],
+    "audit": "Multivariable Taylor by line integral, uniform directional remainder and Hessian symmetry. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.10": {
+    "source_pages": "R5b §7.1 hlm.254–263; R3 XII,XVI hlm.132–138,184–190",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01b-ift-hessian-optimization.md",
+        "heading": "Titik kritis, uji orde dua dan ekstrem global (CII16.10)"
+      }
+    ],
+    "audit": "Definite/indefinite tests, semidefinite inconclusive; connected-domain local not global, convex and compact conditions. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.11": {
+    "source_pages": "R3 XVI hlm.184–190; R5b §7.1 hlm.254–263; pengayaan Lagrange",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01b-ift-hessian-optimization.md",
+        "heading": "Optimasi berkendala dan Lagrange (CII16.11)"
+      }
+    ],
+    "audit": "Regular constraints and Lagrange, elimination and rank, restricted Hessian, boundaries and singular cases. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "65 original solved exercises and evaluation, separate answers."
+  },
+  "CII16.12": {
+    "source_pages": "R6 Ch14 hlm.307–323; R3 XVI hlm.184–190; R5b §§7.1–7.2 hlm.254–268",
+    "manuscript": [
+      {
+        "path": "books/calculus-2/ch16-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/calculus-2/ch16-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/calculus-2/ch16-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "24+4 solved multivariable derivative, inverse, Hessian and constrained extrema. Actual source-page and exercise-family reread, original derivations and solution checks.",
+    "assessment": "28 original solved exercises and evaluation, separate answers."
   }
 }
