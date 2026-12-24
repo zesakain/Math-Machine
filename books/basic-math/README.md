@@ -51,7 +51,7 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [3.3 B](ch03-03b-radical-products-quotients.md) | Perkalian/pembagian radikal termasuk kelompok dan indeks, distribusi, konjugat, rasionalisasi denominator dan numerator, cabang domain, review. **Tersedia.** | R2 9.4–9.5; R1 3 §2 (sebagian) |
 | [3.3 C](ch03-03c-radical-sums-inverse.md) | Jumlah/selisih radikal, produk/kuadrat binomial, rasionalisasi dua arah, bentuk a+b√d, produk dan invers, cabang domain, review. **Tersedia.** | R2 9.6; R1 3 §2 |
 | [3.4 A](ch03-04a-radical-equations.md) | Persamaan akar, domain, calon semu, dua akar/offset, tujuh keluarga model, review; R1 3 §2 ditutup. **Tersedia.** | R2 9.7; R1 3 §2 |
-| 3.4 B/E9 | **Berikutnya:** tujuan, ringkasan, suplementasi, ujian, solusi dan remediasi Bab 9. | R2 9.1, 9.8–9.10, S9 |
+| [3.4 B/E9](ch03-04b-e9-mastery.md) | Tujuan, ringkasan, latihan tambahan, ujian, solusi dan remediasi Bab 9. **Tersedia; semua unit Bab 9 diaudit.** | R2 9.1, 9.8–9.10, S9 |
 | 4.1 | Ekspresi rasional dan domain, penyederhanaan, kali/bagi, penyebut bersama, tambah/kurang, ekspresi rasional bertingkat, pembagian polinomial dan sisa. | R2 8.2–8.6, 8.9–8.10 |
 | 4.2 | Persamaan rasional dan pemodelan; hilangkan penyebut dengan batas domain, periksa solusi. | R2 8.7–8.8 |
 | 4.3 | Persamaan kuadrat: faktorisasi, mengambil akar, melengkapkan kuadrat, menurunkan rumus umum, diskriminan, grafik dan aplikasi. | R1 Bab 4; R2 10.2–10.8 |
@@ -98,6 +98,6 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 - **R2:** bab 1 → A; bab 2–3 → A/B; bab 4 → A/B; bab 5 → A/B; bab 6–11 → B; lampiran bab 12 → B. Setiap bab memiliki tujuan, ringkasan, latihan orisinal, pembahasan dan pengujian penguasaan.
 - **R8:** Bab 1–12 → C, semua 55 seksi, termasuk ruang berdimensi lebih tinggi, bola, proyeksi, bidang, dan dekomposisi isometri. Lihat [peta rinci](geometry/README.md).
 
-Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: E9 → sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
+Satu unit dapat dipecah menjadi banyak installment yang substantif. Jangan menandai unit selesai hanya karena pernah disebut atau dibuatkan kerangka. Urutan next umum: E1–E3 dan sisa B → C (lanjut dari 5.2) → D; kemajuan 1.1–1.2 dan 5.1 yang sudah tersedia dipertahankan. Tidak beralih ke domain Precalculus sampai gerbang ini dipenuhi.
 
 **Gerbang penguasaan akhir Basic Math:** dapat menjelaskan definisi dan asal istilah, mengerjakan soal baru, membuktikan identitas, membedakan pembuktian dari pengukuran, menggunakan garis/lingkaran dan koordinat, menguasai aljabar kuadrat serta sistem sederhana, menyusun bukti geometri/transformasi, menjelaskan induksi dan pemetaan dasar. Lakukan evaluasi orisinal terpadu dan remediasi apabila ada konsep kritis yang belum dikuasai.
