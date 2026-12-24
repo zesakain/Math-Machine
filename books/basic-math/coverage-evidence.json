@@ -2434,5 +2434,101 @@
       }
     ],
     "audit": "Kuadrat sempurna rasional, sifat produk/hasil bagi, noncontoh jumlah/selisih, genap/ganjil, koefisien luar, pangkat/kelompok tinggi, pecahan, penyebut satu radikal, nilai mutlak kuadrat polinomial, lima review. R2 §§9.2–9.3 hlm. 660–677 dibaca utuh hingga heading §9.4 (PDF 668–685); jawaban relevan hlm. 713–717 dibaca tanpa menutup S9, visual hlm. 661, 668–669, 672–673, 676–677 dan 713. R1 Bab 3 §2 hlm. 65–70 (PDF 81–86) dibaca ulang untuk akar utama, nilai mutlak dan hasil bagi; tetap terbuka sampai rasionalisasi konjugat, produk/invers bentuk a+b√d dan persamaan akar lengkap. Ditutup dua seksi R2 setelah audit definisi dua akar, utama/sekunder, nol, tanda dalam/luar, radikan/tanda radikal, integer/pecahan/desimal, aproksimasi dan apitan, pembatasan domain, genap/ganjil dan pangkat simbolik, tinggi/multipeubah/kelompok, nilai mutlak, kuadrat sempurna rasional, sifat produk/hasil bagi beserta syarat dan noncontoh jumlah/selisih, koefisien luar, simplifikasi pecahan dan rasionalisasi denominator satu radikal, bentuk kuadrat polinomial dan seluruh sepuluh review (rasional, pembagian, persamaan, pertidaksamaan, grafik, kemiringan, pecahan kompleks dan akar). Kunci 9.8–9.9 dikoreksi dari kuadrat; 9.23/9.26 dan bentuk sejenis menuntut nilai mutlak kecuali tanda tambahan. Bukti keunikan, pecahan kuadrat rasional, domain umum/cabang nol, review eksplisit dan batas kelas merupakan perluasan. 158 latihan, 25 evaluasi, 183 jawaban, 124 cek eksak simbolik, 249 substitusi, 11 cek pembulatan, 15 cek batas domain, 35 formula manual dan 5 cek eksak tambahan. Soal konsep ditinjau."
+  },
+  "R2 9.4": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §9.4 hlm. 677–684 (PDF 685–692 sebelum §9.5; visual 679,683); jawaban relevan hlm. 717–721",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "1. Perkalian dan pembagian sebagai pengembangan sifat akar"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "2. Dua urutan perkalian yang ekuivalen"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "3. Banyak peubah, kelompok dan pangkat simbolik"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "4. Distribusi ketika salah satu faktor berupa jumlah atau selisih"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "9. Sepuluh review sumber: operasi yang mendukung akar"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "10. Latihan bertingkat (152 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "12. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "13. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "14. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "Hukum produk dua arah, pilihan urutan simplifikasi, angka/tanda, peubah, kelompok tinggi, tiga faktor dan indeks, distribusi jumlah/selisih dan semua lima review. R2 §§9.4–9.5 hlm. 677–691 dibaca utuh hingga heading §9.6 (PDF 685–699), jawaban relevan hlm. 717–721 dibaca tanpa menutup S9; visual hlm. 679, 683, 690–691 termasuk contoh distribusi berbentuk gambar dan grafik review. R1 Bab 3 §2 hlm. 67–70 ditinjau untuk rasionalisasi kedua arah, tetap terbuka sampai produk/invers dan persamaan akar utuh. Ditutup dua seksi R2 setelah audit sifat produk/hasil bagi dua arah, pilihan simplify-first/multiply-first, angka/koefisien/tanda/multipeubah, tiga faktor, kelompok tinggi dan indeks simbolik, distribusi terhadap jumlah/selisih, quotient akar dan pecahan, faktor denominator/numerator polinomial, numerator nol, konjugat angka dan peubah serta radikal dua komponen, rasionalisasi satu akar dan konjugat, domain asal dan cabang konjugat nol (9.338/340), seluruh sepuluh review (faktor, kemiringan, produk/pembagian rasional, akar genap/ganjil, pangkat, pertidaksamaan majemuk kosong, grafik, akar utama dan kuadrat). Bukti domain dan rasionalisasi pembilang R1 merupakan pendalaman. 152 latihan, 25 evaluasi, 177 pembahasan, 131 pemeriksaan simbolik eksak, 393 substitusi, 23 cek konjugat, 58 formula narasi/manual dan 19 instansiasi indeks; soal konsep ditinjau."
+  },
+  "R2 9.5": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §9.5 hlm. 684–691 (PDF 692–699 sebelum §9.6; visual 690–691); jawaban relevan hlm. 717–721",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "1. Perkalian dan pembagian sebagai pengembangan sifat akar"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "5. Pembagian akar: bagi langsung atau rasionalkan lebih awal"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "6. Konjugat: mengapa dua pilihan tanda menghilangkan radikal denominator"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "7. Konjugat nol: syarat yang sering terlupakan"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "8. R1: rasionalisasi pembilang juga sah"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "9. Sepuluh review sumber: operasi yang mendukung akar"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "10. Latihan bertingkat (152 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "12. Evaluasi penguasaan (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "13. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch03-03b-radical-products-quotients.md",
+        "heading": "14. Ringkasan dan arah berikutnya"
+      }
+    ],
+    "audit": "Hukum hasil bagi, denominator positif, angka/pecahan/monomial/kelompok, faktor polinomial dan numerator nol, konjugat angka/peubah dan cabang konjugat nol, seluruh review. R2 §§9.4–9.5 hlm. 677–691 dibaca utuh hingga heading §9.6 (PDF 685–699), jawaban relevan hlm. 717–721 dibaca tanpa menutup S9; visual hlm. 679, 683, 690–691 termasuk contoh distribusi berbentuk gambar dan grafik review. R1 Bab 3 §2 hlm. 67–70 ditinjau untuk rasionalisasi kedua arah, tetap terbuka sampai produk/invers dan persamaan akar utuh. Ditutup dua seksi R2 setelah audit sifat produk/hasil bagi dua arah, pilihan simplify-first/multiply-first, angka/koefisien/tanda/multipeubah, tiga faktor, kelompok tinggi dan indeks simbolik, distribusi terhadap jumlah/selisih, quotient akar dan pecahan, faktor denominator/numerator polinomial, numerator nol, konjugat angka dan peubah serta radikal dua komponen, rasionalisasi satu akar dan konjugat, domain asal dan cabang konjugat nol (9.338/340), seluruh sepuluh review (faktor, kemiringan, produk/pembagian rasional, akar genap/ganjil, pangkat, pertidaksamaan majemuk kosong, grafik, akar utama dan kuadrat). Bukti domain dan rasionalisasi pembilang R1 merupakan pendalaman. 152 latihan, 25 evaluasi, 177 pembahasan, 131 pemeriksaan simbolik eksak, 393 substitusi, 23 cek konjugat, 58 formula narasi/manual dan 19 instansiasi indeks; soal konsep ditinjau."
   }
 }
