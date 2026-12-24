@@ -2188,5 +2188,139 @@
       }
     ],
     "audit": "R2 §6.8 hlm. 383–393 dibaca utuh hingga heading §6.9 (PDF 391–401), jawaban relevan hlm. 407–408 dibaca tanpa menutup S6; visual hlm. 384–385, 387, 389–390, 392–393 dan 408. Ditutup setelah audit metode percobaan terarah, semua pasangan ujung dan penempatan silang, tanda/GCF awal, heuristik faktor tengah, collect–discard dengan pembagi tepat a, variasi mono/nonmonik, tinggi/multipeubah dan gagal, bentuk nonhomogen 6.380/6.382, empat konteks model (arus, persegi panjang, persegi sekonsentris, kotak tanpa tutup) pada tingkat faktorisasi dan seluruh lima review. Kekeliruan label koefisien 6.40 dan pengali 6.42 dikoreksi dari identitas, variabel celah sisi 6.371 dibedakan dari selisih panjang sisi. Bukti perlu/cukup AC, pengelompokan, primitivitas dan pembagian pengali, batas bentuk, kelas rasional/real, enumerasi lengkap dan model orisinal merupakan pendalaman. 107 latihan, 25 evaluasi, 132 pembahasan terpisah, 434 cek simbolik eksak, 1.302 substitusi, 208 pemeriksaan enumerasi dan 57 pemeriksaan rumus manual; soal konsep ditinjau terpisah."
+  },
+  "R2 6.1": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.1 hlm. 353 (PDF 361, visual 353)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "1. Mengapa kita membutuhkan paket E6?"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "2. Tujuh sasaran dari sumber dan rute belajar"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "6. Suplementasi kumulatif (109 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "8. Evaluasi penguasaan (21 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "9. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "10. Remediasi, penutup E6, dan tahap selanjutnya"
+      }
+    ],
+    "audit": "Seluruh tujuh tujuan terukur sumber dipasangkan dengan naskah, latihan dan gerbang remediasi; tidak mengklaim pembaca telah lulus. R2 §6.1 hlm. 353, §6.9 hlm. 393–394, §6.10 hlm. 394–398, §6.11 hlm. 398–399 dan S6 hlm. 400–410 (PDF 361 dan 401–418 hingga heading Bab 7 hlm. 411) dibaca utuh; hlm. 353, 394–399, 409–410 diperiksa visual, beserta halaman jawaban relevan sebelumnya. Paket E6 menutup tujuh sasaran, ringkasan faktor/GCF/pengelompokan/produk khusus/aturan/monik-nonmonik, 75 soal suplementasi sumber (20+11+9+35 keluarga), 13 soal ujian sumber dan 265 label jawaban unik S6 (37 suplementasi dan seluruh 13 ujian). Semua keluarga latihan orisinal dicakup: faktor hilang monomial/kelompok/indeks simbolik dan konstanta besar dengan hasil rasional, GCF dan kelompok berulang, gabungkan suku sejenis, pengelompokan gagal, produk khusus, monik/nonmonik, GCF bertanda, pangkat tinggi dan multipeubah, bentuk tak homogen dan pecahan. 6.400 faktor 513 dibaca visual; 6.457 konstanta 1/2 (bukan 12) dikonfirmasi dari kunci; 6.465 faktor pertama tidak dicetak, ketidakunikan dibahas tanpa merekonstruksi sumber, memberi soal orisinal lengkap. 109 latihan, 21 evaluasi, 130 pembahasan terpisah dan remediasi; 119 cek simbolik, 357 substitusi eksak, 8 enumerasi, 17 identitas manual dan 19 instansiasi indeks. R2 Bab 6 semua unit ditutup, bukan klaim penguasaan pembaca atau seluruh Basic Math."
+  },
+  "R2 6.9": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.9 hlm. 393–394 (PDF 401–402 sampai §6.10; visual 394)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "2. Tujuh sasaran dari sumber dan rute belajar"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "3. Ringkasan konsep: jaringan alasan"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "4. Strategi memilih metode secara mandiri"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "5. Audit sumber dan cara menggunakan latihan/solusi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "10. Remediasi, penutup E6, dan tahap selanjutnya"
+      }
+    ],
+    "audit": "Ringkasan faktor, GCF/pangkat, kelompok berulang, pengelompokan, tiga identitas, aturan pemfaktoran, trinomial monik/nonmonik dan batas metode lengkap. R2 §6.1 hlm. 353, §6.9 hlm. 393–394, §6.10 hlm. 394–398, §6.11 hlm. 398–399 dan S6 hlm. 400–410 (PDF 361 dan 401–418 hingga heading Bab 7 hlm. 411) dibaca utuh; hlm. 353, 394–399, 409–410 diperiksa visual, beserta halaman jawaban relevan sebelumnya. Paket E6 menutup tujuh sasaran, ringkasan faktor/GCF/pengelompokan/produk khusus/aturan/monik-nonmonik, 75 soal suplementasi sumber (20+11+9+35 keluarga), 13 soal ujian sumber dan 265 label jawaban unik S6 (37 suplementasi dan seluruh 13 ujian). Semua keluarga latihan orisinal dicakup: faktor hilang monomial/kelompok/indeks simbolik dan konstanta besar dengan hasil rasional, GCF dan kelompok berulang, gabungkan suku sejenis, pengelompokan gagal, produk khusus, monik/nonmonik, GCF bertanda, pangkat tinggi dan multipeubah, bentuk tak homogen dan pecahan. 6.400 faktor 513 dibaca visual; 6.457 konstanta 1/2 (bukan 12) dikonfirmasi dari kunci; 6.465 faktor pertama tidak dicetak, ketidakunikan dibahas tanpa merekonstruksi sumber, memberi soal orisinal lengkap. 109 latihan, 21 evaluasi, 130 pembahasan terpisah dan remediasi; 119 cek simbolik, 357 substitusi eksak, 8 enumerasi, 17 identitas manual dan 19 instansiasi indeks. R2 Bab 6 semua unit ditutup, bukan klaim penguasaan pembaca atau seluruh Basic Math."
+  },
+  "R2 6.10": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.10 hlm. 394–398 (PDF 402–406 hingga §6.11; visual 394–398)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "5. Audit sumber dan cara menggunakan latihan/solusi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "6. Suplementasi kumulatif (109 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "7. Pembahasan suplementasi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "10. Remediasi, penutup E6, dan tahap selanjutnya"
+      }
+    ],
+    "audit": "75 soal sumber dan empat keluarga 20+11+9+35 diaudit, 109 latihan baru mencakup seluruh keluarga, termasuk indeks simbolik, kelompok, koefisien besar/pecahan, suku sejenis, nonhomogen dan noncontoh. R2 §6.1 hlm. 353, §6.9 hlm. 393–394, §6.10 hlm. 394–398, §6.11 hlm. 398–399 dan S6 hlm. 400–410 (PDF 361 dan 401–418 hingga heading Bab 7 hlm. 411) dibaca utuh; hlm. 353, 394–399, 409–410 diperiksa visual, beserta halaman jawaban relevan sebelumnya. Paket E6 menutup tujuh sasaran, ringkasan faktor/GCF/pengelompokan/produk khusus/aturan/monik-nonmonik, 75 soal suplementasi sumber (20+11+9+35 keluarga), 13 soal ujian sumber dan 265 label jawaban unik S6 (37 suplementasi dan seluruh 13 ujian). Semua keluarga latihan orisinal dicakup: faktor hilang monomial/kelompok/indeks simbolik dan konstanta besar dengan hasil rasional, GCF dan kelompok berulang, gabungkan suku sejenis, pengelompokan gagal, produk khusus, monik/nonmonik, GCF bertanda, pangkat tinggi dan multipeubah, bentuk tak homogen dan pecahan. 6.400 faktor 513 dibaca visual; 6.457 konstanta 1/2 (bukan 12) dikonfirmasi dari kunci; 6.465 faktor pertama tidak dicetak, ketidakunikan dibahas tanpa merekonstruksi sumber, memberi soal orisinal lengkap. 109 latihan, 21 evaluasi, 130 pembahasan terpisah dan remediasi; 119 cek simbolik, 357 substitusi eksak, 8 enumerasi, 17 identitas manual dan 19 instansiasi indeks. R2 Bab 6 semua unit ditutup, bukan klaim penguasaan pembaca atau seluruh Basic Math."
+  },
+  "R2 6.11": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, §6.11 hlm. 398–399 (PDF 406–407, visual 398–399)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "5. Audit sumber dan cara menggunakan latihan/solusi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "8. Evaluasi penguasaan (21 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "9. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "10. Remediasi, penutup E6, dan tahap selanjutnya"
+      }
+    ],
+    "audit": "Seluruh 13 tipe ujian sumber dicakup melalui 21 soal kompetensi orisinal, termasuk faktor indeks yang lengkap dan pertanyaan ketidakunikan karena informasi faktor sumber tidak dicetak. R2 §6.1 hlm. 353, §6.9 hlm. 393–394, §6.10 hlm. 394–398, §6.11 hlm. 398–399 dan S6 hlm. 400–410 (PDF 361 dan 401–418 hingga heading Bab 7 hlm. 411) dibaca utuh; hlm. 353, 394–399, 409–410 diperiksa visual, beserta halaman jawaban relevan sebelumnya. Paket E6 menutup tujuh sasaran, ringkasan faktor/GCF/pengelompokan/produk khusus/aturan/monik-nonmonik, 75 soal suplementasi sumber (20+11+9+35 keluarga), 13 soal ujian sumber dan 265 label jawaban unik S6 (37 suplementasi dan seluruh 13 ujian). Semua keluarga latihan orisinal dicakup: faktor hilang monomial/kelompok/indeks simbolik dan konstanta besar dengan hasil rasional, GCF dan kelompok berulang, gabungkan suku sejenis, pengelompokan gagal, produk khusus, monik/nonmonik, GCF bertanda, pangkat tinggi dan multipeubah, bentuk tak homogen dan pecahan. 6.400 faktor 513 dibaca visual; 6.457 konstanta 1/2 (bukan 12) dikonfirmasi dari kunci; 6.465 faktor pertama tidak dicetak, ketidakunikan dibahas tanpa merekonstruksi sumber, memberi soal orisinal lengkap. 109 latihan, 21 evaluasi, 130 pembahasan terpisah dan remediasi; 119 cek simbolik, 357 substitusi eksak, 8 enumerasi, 17 identitas manual dan 19 instansiasi indeks. R2 Bab 6 semua unit ditutup, bukan klaim penguasaan pembaca atau seluruh Basic Math."
+  },
+  "R2 S6": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010, S6 hlm. 400–410 (PDF 408–418 hingga heading Bab 7 hlm. 411; visual jawaban 409–410 dan halaman terkait sebelumnya)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "3. Ringkasan konsep: jaringan alasan"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "5. Audit sumber dan cara menggunakan latihan/solusi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "6. Suplementasi kumulatif (109 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "7. Pembahasan suplementasi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "8. Evaluasi penguasaan (21 soal)"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "9. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/ch03-02f-e6-mastery.md",
+        "heading": "10. Remediasi, penutup E6, dan tahap selanjutnya"
+      }
+    ],
+    "audit": "265 label jawaban unik diperiksa, 37 suplementasi dan 13 ujian. Seluruh 130 soal E6 mempunyai pembahasan terpisah, atribusi dan remediasi; semua jawaban orisinal dari instalmen sebelumnya dipertahankan. R2 §6.1 hlm. 353, §6.9 hlm. 393–394, §6.10 hlm. 394–398, §6.11 hlm. 398–399 dan S6 hlm. 400–410 (PDF 361 dan 401–418 hingga heading Bab 7 hlm. 411) dibaca utuh; hlm. 353, 394–399, 409–410 diperiksa visual, beserta halaman jawaban relevan sebelumnya. Paket E6 menutup tujuh sasaran, ringkasan faktor/GCF/pengelompokan/produk khusus/aturan/monik-nonmonik, 75 soal suplementasi sumber (20+11+9+35 keluarga), 13 soal ujian sumber dan 265 label jawaban unik S6 (37 suplementasi dan seluruh 13 ujian). Semua keluarga latihan orisinal dicakup: faktor hilang monomial/kelompok/indeks simbolik dan konstanta besar dengan hasil rasional, GCF dan kelompok berulang, gabungkan suku sejenis, pengelompokan gagal, produk khusus, monik/nonmonik, GCF bertanda, pangkat tinggi dan multipeubah, bentuk tak homogen dan pecahan. 6.400 faktor 513 dibaca visual; 6.457 konstanta 1/2 (bukan 12) dikonfirmasi dari kunci; 6.465 faktor pertama tidak dicetak, ketidakunikan dibahas tanpa merekonstruksi sumber, memberi soal orisinal lengkap. 109 latihan, 21 evaluasi, 130 pembahasan terpisah dan remediasi; 119 cek simbolik, 357 substitusi eksak, 8 enumerasi, 17 identitas manual dan 19 instansiasi indeks. R2 Bab 6 semua unit ditutup, bukan klaim penguasaan pembaca atau seluruh Basic Math."
   }
 }
