@@ -32,7 +32,7 @@ P^{(n)}(x)=\frac{m!}{(m-n)!}x^{m-n}.
 
 Faktorial $m!=1\cdot2\cdots m$ untuk $m\ge1$, dan $0!=1$. Setelah $m$ kali diferensiasi kita memperoleh konstanta $m!$, kemudian semua turunan berorde lebih besar nol.
 
-Bukti induksi: rumus benar untuk $n=0$. Jika benar untuk $n<m$, turunkan satu kali. Faktor baru $m-n$ mengubah koefisien menjadi $m!/(m-n-1)!$ dan menurunkan pangkat satu tingkat. Jika $n=m$, turunan berikutnya adalah nol karena konstanta.
+Bukti induksi: rumus benar untuk $n=0$. Jika benar untuk $n\lt m$, turunkan satu kali. Faktor baru $m-n$ mengubah koefisien menjadi $m!/(m-n-1)!$ dan menurunkan pangkat satu tingkat. Jika $n=m$, turunan berikutnya adalah nol karena konstanta.
 
 Bagi $P(x)=4x^5-2x^3+9$, misalnya,
 
@@ -173,7 +173,7 @@ Rantai nilai pemantara berbeda dengan pembatalan pecahan. Dalam notasi $\frac{dz
 
 Jika radius lingkaran $r(t)$ berubah, luas $A(t)=\pi r(t)^2$. Pada saat $r=5$ cm dan $r'=2$ cm/s, aturan rantai memberi $A'=2\pi rr'=20\pi$ cm²/s.
 
-Jika itu irisan tengah sebuah bola, volumenya $V=\frac43\pi r^3$. Laju volume pada keadaan yang sama adalah $V'=4\pi r^2r'=200\pi$ cm³/s. Hubungan alternatif $V(A)=\frac43\pi(A/\pi)^{3/2}$ memberi $dV/dA=2r$ saat $r>0$, sehingga $V'=2rA'$.
+Jika itu irisan tengah sebuah bola, volumenya $V=\frac43\pi r^3$. Laju volume pada keadaan yang sama adalah $V'=4\pi r^2r'=200\pi$ cm³/s. Hubungan alternatif $V(A)=\frac43\pi(A/\pi)^{3/2}$ memberi $dV/dA=2r$ saat $r\gt 0$, sehingga $V'=2rA'$.
 
 Jika $R,r$ dua radius lingkaran konsentris dan luas cincin tetap, $\pi(R^2-r^2)=K$. Diferensiasi terhadap waktu menghasilkan $2\pi RR'=2\pi rr'$. Jadi laju kenaikan luas kedua lingkaran sama. Jika luas tumbuh sebesar $12\pi$ cm²/s dan radius kecil 3 cm, maka $r'=2$ cm/s dan laju keliling kecil $2\pi r'=4\pi$ cm/s.
 
@@ -199,7 +199,7 @@ Ambil $f(x)=\sqrt{9-x^2}$. Domain $[-3,3]$. Pada $(-3,3)$, aturan rantai memberi
 f'(x)=-\frac{x}{\sqrt{9-x^2}}.
 ```
 
-Di $x=3$, formula penyebut nol. Periksa dari kiri dengan $h<0$:
+Di $x=3$, formula penyebut nol. Periksa dari kiri dengan $h\lt 0$:
 
 ```math
 \frac{f(3+h)-f(3)}{h}
@@ -211,11 +211,11 @@ Jadi tidak ada turunan sisi kiri hingga. Dengan konvensi biasa turunan dua sisi 
 
 Sebaliknya, $\sqrt{x^4}=x^2$ pada seluruh garis. Formula rantai yang memuat $1/\sqrt{x^4}$ tidak sah di nol karena akar luar tidak terdiferensiasi di nol; tetapi fungsi komposit yang telah disederhanakan memiliki turunan nol di sana. Bandingkan $\sqrt{x^2}=\lvert x\rvert$, yang justru tidak terdiferensiasi di nol.
 
-Tanda akar selalu mengikuti definisi. Untuk $x<0$, $\sqrt{x^2}=-x$, bukan $x$. Penyederhanaan yang menghilangkan tanda dapat menghasilkan turunan yang salah.
+Tanda akar selalu mengikuti definisi. Untuk $x\lt 0$, $\sqrt{x^2}=-x$, bukan $x$. Penyederhanaan yang menghilangkan tanda dapat menghasilkan turunan yang salah.
 
 ### Fungsi nilai mutlak dan maksimum
 
-Jika $f$ terdiferensiasi di $a$ dan $f(a)\ne0$, kontinuitas menjaga tanda $f$ dekat $a$. Secara lokal $|f|=f$ bila $f(a)>0$, atau $|f|=-f$ bila $f(a)<0$. Turunan ada, masing-masing $f'(a)$ atau $-f'(a)$.
+Jika $f$ terdiferensiasi di $a$ dan $f(a)\ne0$, kontinuitas menjaga tanda $f$ dekat $a$. Secara lokal $|f|=f$ bila $f(a)\gt 0$, atau $|f|=-f$ bila $f(a)\lt 0$. Turunan ada, masing-masing $f'(a)$ atau $-f'(a)$.
 
 Jika $f(a)=0$, kita perlu memeriksa definisi:
 
@@ -247,7 +247,7 @@ Ambil
 F(x)=
 \begin{cases}
 x^2+1,&x\le2,\\
-m(x-2)+n,&x>2.
+m(x-2)+n,&x\gt 2.
 \end{cases}
 ```
 
@@ -265,13 +265,13 @@ Jika $fg$ dan $f$ terdiferensiasi di $a$ serta $f(a)\ne0$, maka $g=(fg)/f$ terdi
 
 Sebaliknya, tidak mungkin menulis fungsi $x$ sebagai $f(x)g(x)$, dengan kedua faktor terdiferensiasi di nol dan $f(0)=g(0)=0$. Turunan produk di nol akan menjadi $f'(0)g(0)+f(0)g'(0)=0$, berbeda dari turunan fungsi $x$, yaitu 1.
 
-Jika $f>0$ dan terdiferensiasi dua kali serta $(f')^2=f+4/f^2$, diferensiasi memberi
+Jika $f\gt 0$ dan terdiferensiasi dua kali serta $(f')^2=f+4/f^2$, diferensiasi memberi
 
 ```math
 2f'f''=\left(1-\frac{8}{f^3}\right)f'.
 ```
 
-Pembatalan $f'$ **sah** karena persamaan asal menunjukkan $(f')^2=f+4/f^2>0$. Maka $f''=\frac12-4/f^3$. Bila persamaan tidak menjamin $f'\ne0$, pembatalan harus dibatasi pada titik nonnol atau ditangani terpisah.
+Pembatalan $f'$ **sah** karena persamaan asal menunjukkan $(f')^2=f+4/f^2\gt 0$. Maka $f''=\frac12-4/f^3$. Bila persamaan tidak menjamin $f'\ne0$, pembatalan harus dibatasi pada titik nonnol atau ditangani terpisah.
 
 **Rujukan:** R4, Bab 10 hlm. 181–184, soal 13–18 dan 31 hlm. 186; Bab 9 hlm. 163–167, soal 13, 28–29. R3, Bab VI dan IX hlm. 66–78, 94–102 (produk, hasil bagi, akar bersarang).
 
@@ -295,7 +295,7 @@ Faktor dalam tanda kurung bernilai $mQ(a)\ne0$ di $a$. Jadi untuk $m\ge2$, $a$ m
 
 Maka $P(a)=P'(a)=0$ setara dengan keberadaan faktor $(x-a)^2$, yakni akar berulang dengan multiplisitas **setidaknya dua**, bukan harus tepat dua. Polinomial nol merupakan kasus khusus: semua nilai adalah nol, tetapi kita tidak memberikan multiplisitas hingga padanya.
 
-Dengan mengulang argumen ini, $P^{(k)}(a)=0$ untuk $0\le k<m$, sedangkan $P^{(m)}(a)=m!Q(a)\ne0$.
+Dengan mengulang argumen ini, $P^{(k)}(a)=0$ untuk $0\le k\lt m$, sedangkan $P^{(m)}(a)=m!Q(a)\ne0$.
 
 Contoh: $P(x)=(x-2)^4(x+3)$. Akar 2 mempunyai multiplisitas 4, dan $P^{(4)}(2)=4!\cdot5=120$. Akar −3 sederhana, dengan $P'(-3)=(-5)^4=625$.
 
@@ -333,7 +333,7 @@ Untuk $f(x)=1/x^2$, garis tangen $T(x)=3/a^2-2x/a^3$. Persamaan titik potong men
 
 Selain $a$, ada titik $x=-a/2$ di sisi lain sumbu vertikal.
 
-Untuk elips $x^2/A^2+y^2/B^2=1$, dengan $A,B>0$, tangen di $(x_0,y_0)$ memiliki persamaan $xx_0/A^2+yy_0/B^2=1$. Bila $y_0\ne0$, ini didapat dari diferensiasi cabang akar; jika $y_0=0$, tangen vertikal dari pertukaran koordinat. Substitusikan persamaan itu dan kurangkan dua kali hubungan linear dari jumlah persamaan elips untuk titik $(x,y)$ dan $(x_0,y_0)$:
+Untuk elips $x^2/A^2+y^2/B^2=1$, dengan $A,B\gt 0$, tangen di $(x_0,y_0)$ memiliki persamaan $xx_0/A^2+yy_0/B^2=1$. Bila $y_0\ne0$, ini didapat dari diferensiasi cabang akar; jika $y_0=0$, tangen vertikal dari pertukaran koordinat. Substitusikan persamaan itu dan kurangkan dua kali hubungan linear dari jumlah persamaan elips untuk titik $(x,y)$ dan $(x_0,y_0)$:
 
 ```math
 \frac{(x-x_0)^2}{A^2}+\frac{(y-y_0)^2}{B^2}=0.
@@ -341,7 +341,7 @@ Untuk elips $x^2/A^2+y^2/B^2=1$, dengan $A,B>0$, tangen di $(x_0,y_0)$ memiliki 
 
 Hanya $(x,y)=(x_0,y_0)$ yang memenuhi. Kasus lingkaran termasuk di dalamnya.
 
-Untuk hiperbola $x^2/A^2-y^2/B^2=1$, tanda minus mengganti tanda plus. Hubungan tangen dan kurva memberi $(x-x_0)^2/A^2-(y-y_0)^2/B^2=0$. Artinya perpindahan memenuhi $(x-x_0)/A=\pm(y-y_0)/B$. Tetapi hubungan linear tangen juga menuntut $x_0(x-x_0)/A^2-y_0(y-y_0)/B^2=0$. Karena $|x_0/A|>|y_0/B|$, kedua hubungan hanya dapat berlaku pada perpindahan nol. Maka tangen hiperbola juga hanya bertemu kurva di titik tangen. Hasil ini berlaku pada conic tertentu, tidak pada semua grafik.
+Untuk hiperbola $x^2/A^2-y^2/B^2=1$, tanda minus mengganti tanda plus. Hubungan tangen dan kurva memberi $(x-x_0)^2/A^2-(y-y_0)^2/B^2=0$. Artinya perpindahan memenuhi $(x-x_0)/A=\pm(y-y_0)/B$. Tetapi hubungan linear tangen juga menuntut $x_0(x-x_0)/A^2-y_0(y-y_0)/B^2=0$. Karena $|x_0/A|\gt |y_0/B|$, kedua hubungan hanya dapat berlaku pada perpindahan nol. Maka tangen hiperbola juga hanya bertemu kurva di titik tangen. Hasil ini berlaku pada conic tertentu, tidak pada semua grafik.
 
 ### Interpolasi Hermite: nilai dan kemiringan sekaligus
 
@@ -388,7 +388,7 @@ Jadi $P(x)=1+2x+6x^2-5x^3$. Substitusi langsung ke empat data memverifikasinya. 
 
 ### Akar di antara akar polinomial
 
-Misalkan $a<b$ adalah dua akar berturutan polinomial $P$ (tidak ada akar lain di $(a,b)$). Tulis $P=(x-a)^m(x-b)^nQ(x)$ dengan $m,n\ge1$ dan $Q$ tidak nol pada $[a,b]$. Karena kontinu dan tanpa akar, $Q(a),Q(b)$ bertanda sama.
+Misalkan $a\lt b$ adalah dua akar berturutan polinomial $P$ (tidak ada akar lain di $(a,b)$). Tulis $P=(x-a)^m(x-b)^nQ(x)$ dengan $m,n\ge1$ dan $Q$ tidak nol pada $[a,b]$. Karena kontinu dan tanpa akar, $Q(a),Q(b)$ bertanda sama.
 
 Turunkan dan faktorkan:
 
@@ -402,7 +402,7 @@ dengan
 H(x)=[m(x-b)+n(x-a)]Q(x)+(x-a)(x-b)Q'(x).
 ```
 
-Di $a$, $H(a)=m(a-b)Q(a)$; di $b$, $H(b)=n(b-a)Q(b)$. Karena $a-b<0<b-a$, nilainya bertanda berlawanan. Teorema nilai antara memberi $c\in(a,b)$ dengan $H(c)=0$. Maka $P'(c)=0$.
+Di $a$, $H(a)=m(a-b)Q(a)$; di $b$, $H(b)=n(b-a)Q(b)$. Karena $a-b\lt 0\lt b-a$, nilainya bertanda berlawanan. Teorema nilai antara memberi $c\in(a,b)$ dengan $H(c)=0$. Maka $P'(c)=0$.
 
 Bukti ini berlaku untuk akar sederhana maupun berulang. Dengan demikian antara setiap dua akar berbeda yang berurutan terdapat akar turunan. Ini pratinjau teorema Rolle yang lebih umum; kita belum memakai Rolle untuk membuktikannya.
 
@@ -474,7 +474,7 @@ Suku terakhir berosilasi. Fungsi terdiferensiasi dua kali namun tidak $C^2$ di n
 
 ### Bukti pola osilasi umum
 
-Untuk bilangan bulat $p>0$, definisikan $F_p(x)=x^p\sin(1/x)$ saat $x\ne0$, dan $F_p(0)=0$.
+Untuk bilangan bulat $p\gt 0$, definisikan $F_p(x)=x^p\sin(1/x)$ saat $x\ne0$, dan $F_p(0)=0$.
 
 Di luar nol, setelah $k$ kali diferensiasi, setiap suku memiliki bentuk $c x^{p-k-j}T(1/x)$, dengan $0\le j\le k$ dan $T$ salah satu sinus atau kosinus. Turunan dari faktor pangkat menurunkan pangkat satu; turunan faktor trig menurunkan pangkat dua serta mengganti sinus/kosinus dengan tanda tertentu. Ini membuktikan bentuk suku melalui induksi. Koefisien beberapa suku dapat nol; tetapi suku dengan pangkat terkecil $p-2k$ hanya terjadi jika pada setiap langkah kita menurunkan faktor trig. Koefisiennya selalu $\pm1$.
 
@@ -488,9 +488,9 @@ Jika $p=2n+1$, argumentasi yang sama memberi semua turunan hingga orde $n$ di no
 
 ### Sambungan dengan daya berbeda
 
-Definisikan $P_n(x)=0$ untuk $x<0$ dan $P_n(x)=x^n$ untuk $x\ge0$, $n\ge1$. Untuk orde $k<n$, turunan bagian kanan berupa $n!x^{n-k}/(n-k)!$ dan menuju nol di titik sambung; bagian kiri nol.
+Definisikan $P_n(x)=0$ untuk $x\lt 0$ dan $P_n(x)=x^n$ untuk $x\ge0$, $n\ge1$. Untuk orde $k\lt n$, turunan bagian kanan berupa $n!x^{n-k}/(n-k)!$ dan menuju nol di titik sambung; bagian kiri nol.
 
-Kita buktikan keberadaan turunan di nol secara induksi: bila turunan orde $k-1$ di nol adalah nol, hasil bagi kanan merupakan koefisien kali $h^{n-k}$ yang menuju nol untuk $k<n$; kiri nol. Jadi semua turunan orde $<n$ ada dan kontinu. Pada orde $n$, hasil bagi kanan adalah $n!$, kiri nol. Turunan itu tidak ada. Maka $P_n\in C^{n-1}$ tetapi tidak terdiferensiasi $n$ kali di nol.
+Kita buktikan keberadaan turunan di nol secara induksi: bila turunan orde $k-1$ di nol adalah nol, hasil bagi kanan merupakan koefisien kali $h^{n-k}$ yang menuju nol untuk $k\lt n$; kiri nol. Jadi semua turunan orde $\lt n$ ada dan kontinu. Pada orde $n$, hasil bagi kanan adalah $n!$, kiri nol. Turunan itu tidak ada. Maka $P_n\in C^{n-1}$ tetapi tidak terdiferensiasi $n$ kali di nol.
 
 Begitu juga $|x|^3$ mempunyai turunan pertama $3x|x|$ dan kedua $6|x|$. Turunan ketiga di nol tidak ada. Fungsi ini $C^2$.
 
@@ -527,10 +527,10 @@ Begitu juga $|x|^3$ mempunyai turunan pertama $3x|x|$ dan kedua $6|x|$. Turunan 
 20. Cari turunan dan periksa ujung domain $\sqrt{16-x^2}$.
 21. Jika $f(a)=0$ dan $f'(a)=-4$, apakah $|f|$ terdiferensiasi?
 22. Jika $f(a)=g(a)$ dan $f'(a)=g'(a)=7$, cari turunan maksimum keduanya.
-23. Tentukan $m,n$ agar $F(x)=x^3$ untuk $x\le1$ dan $m(x-1)+n$ untuk $x>1$ terdiferensiasi di 1.
+23. Tentukan $m,n$ agar $F(x)=x^3$ untuk $x\le1$ dan $m(x-1)+n$ untuk $x\gt 1$ terdiferensiasi di 1.
 24. Periksa turunan kedua fungsi soal 23 di 1.
 25. Jika $fg$ dan $f$ terdiferensiasi dengan $f(a)=2$, buktikan $g$ terdiferensiasi.
-26. Jika $f>0$, $(f')^2=f+9/f$, dan $f$ terdiferensiasi dua kali, hitung $f''$.
+26. Jika $f\gt 0$, $(f')^2=f+9/f$, dan $f$ terdiferensiasi dua kali, hitung $f''$.
 
 ### C — Polinomial dan data Hermite
 
@@ -551,11 +551,11 @@ Begitu juga $|x|^3$ mempunyai turunan pertama $3x|x|$ dan kedua $6|x|$. Turunan 
 38. Cari pasangan komposisi terdiferensiasi yang faktor luar tidak terdiferensiasi di titik relevan.
 39. Tentukan regularitas $x^5\sin(1/x)$ dengan pengisian nol di pusat.
 40. Tentukan regularitas $x^6\sin(1/x)$ dengan pengisian nol.
-41. Fungsi $P(x)=0$ untuk $x<0$ dan $x^5$ untuk $x\ge0$. Tentukan orde tertinggi kontinuitas turunan dan apakah turunan kelima ada di nol.
+41. Fungsi $P(x)=0$ untuk $x\lt 0$ dan $x^5$ untuk $x\ge0$. Tentukan orde tertinggi kontinuitas turunan dan apakah turunan kelima ada di nol.
 42. Jika $q(0)=q'(0)=0$, buktikan $f(x)=q(x)\cos(2/x)$, $f(0)=0$, terdiferensiasi di nol.
 43. Jelaskan mengapa $f(x)=|x|^{3/2}$ terdiferensiasi di nol tetapi sisa tangen dibagi $x^2$ tidak terbatas.
 44. Cari antiturunan polinomial dari $4x^3-6x+8$ dan semua contoh yang berbeda konstanta.
-45. Buktikan tidak ada fungsi Laurent hingga (jumlah hingga pangkat bulat) yang berturunan $1/x$ pada $x>0$.
+45. Buktikan tidak ada fungsi Laurent hingga (jumlah hingga pangkat bulat) yang berturunan $1/x$ pada $x\gt 0$.
 
 ## Kunci dan pembahasan latihan
 
