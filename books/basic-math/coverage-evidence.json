@@ -260,5 +260,99 @@
       }
     ],
     "audit": "Arti persen, konversi pecahan dan desimal ke persen, persen ke desimal/pecahan, termasuk >100% dan persen sangat kecil, hasil berulang dan pembulatan, basis persentase. Latihan C29–C32 dan evaluasi."
+  },
+  "R2 5.2": {
+    "source_pages": "278–284 (hingga sebelum §5.3), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "1. Apa yang sebenarnya kita cari?"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "2. Persamaan bukan semuanya mempunyai sifat yang sama"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "3. Operasi yang aman: penjumlahan dan pengurangan"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "7. Persamaan literal, parameter, dan memilih target"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "9. Jembatan ke latihan review kumulatif"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "11. Pembahasan latihan"
+      }
+    ],
+    "audit": "Definisi solusi dan ekuivalensi, identitas/kontradiksi/bersyarat termasuk domain terbatas, substitusi, x±a=b dengan invers dan bukti arah balik, bilangan negatif/desimal, identifikasi dan penyelesaian literal, review pangkat, suku, kuadrat binomial, domain; latihan A, B7–B10, D27, E dan pembahasan."
+  },
+  "R2 5.3": {
+    "source_pages": "284–290 (hingga sebelum §5.4), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "4. Operasi yang aman: perkalian dan pembagian"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "7. Persamaan literal, parameter, dan memilih target"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "9. Jembatan ke latihan review kumulatif"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "11. Pembahasan latihan"
+      }
+    ],
+    "audit": "Sifat kesetaraan perkalian/pembagian nonnol, ax=b, x/a=b, kasus nol dan domain, koefisien pecahan dua metode, nilai desimal eksak/bulat, penyelesaian banyak huruf/produk sebagai target/abstraksi huruf Yunani, syarat parameter, review pangkat nol, monomial/bentuk polinomial, derajat dan domain, latihan B, D dan E."
+  },
+  "R2 5.4": {
+    "source_pages": "290–298 (hingga sebelum §5.5), R2 koleksi revisi 2009/PDF 2010",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "5. Persamaan linear satu peubah: pola umumnya"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "6. Menangani bentuk yang panjang tanpa kehilangan struktur"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "7. Persamaan literal, parameter, dan memilih target"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "9. Jembatan ke latihan review kumulatif"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "10. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "11. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch01-03-equations.md",
+        "heading": "12. Evaluasi penguasaan tanpa kunci"
+      }
+    ],
+    "audit": "Kombinasi invers dengan urutan balik, distribusi/nested brackets, penyederhanaan suku termasuk kuadrat yang saling menghapus, peubah kedua ruas, persamaan dengan koefisien pecahan, tiga hasil akhir, literal dan substitusi termasuk kuadrat/prod target, review produk pangkat/bentuk khusus, latihan C–E dan asesmen."
   }
 }

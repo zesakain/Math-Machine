@@ -16,7 +16,7 @@ R2 juga memerlukan 11 paket pembahasan sumber (dipetakan di bawah), glosarium, k
 - ID memakai nomor bab/seksi sumber; I berarti interlude R1. Angka halaman merujuk awal tercetak dari daftar isi, tidak berarti seluruh rentang telah diperiksa.
 - Unit merujuk [peta Basic Math](README.md). Huruf di unit geometri merujuk [peta geometri](geometry/README.md). E1–E11 adalah checkpoint gabungan untuk memastikan tujuan, evaluasi, ringkasan, latihan dan pembahasan R2 terpenuhi walaupun materi beberapa bab sumber disebar ke beberapa bab Math-Machine.
 - Satu seksi sumber dapat dipecah menjadi beberapa installment; konsep yang sama boleh terintegrasi tetapi harus tetap dapat dilacak ke setiap sumber.
-- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 0.3, 1.1, 1.2, 5.1 memiliki naskah. Sembilan seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.4 dan R2 1.2–1.8. R1 1.5–1.6 sudah dibaca penuh, tetapi masih memerlukan latihan persamaan, model dan identitas yang tercantum pada target lintas unit; R2 2.5 dan 3.6 belum ditutup karena review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
+- Semua baris di bawah adalah kontrak cakupan. Bukti status selesai hanya sah bila tercatat halaman sumber aktual yang dibaca, target bagian naskah yang benar-benar tersedia, dan hasil pemeriksaan konsep/bukti/latihan. Tidak boleh menandai baris selesai hanya karena topiknya disebut. Bab 0.1, 0.2, 0.3, 1.1, 1.2, 1.3 A, 5.1 memiliki naskah. Dua belas seksi sumber sudah diperiksa utuh dan diberi bukti pada ledger: R1 1.3–1.4 dan R2 1.2–1.8, 5.2–5.4. R1 1.5–1.6 sudah dibaca penuh; persamaan linear/kuadrat sederhana telah ditambahkan, tetapi model dan identitas pada target lintas unit belum selesai; R2 2.5 dan 3.6 belum ditutup karena review rasional/real dilanjutkan. Catat bukti per unit di [ledger bukti](coverage-evidence.json).
 - Sebelum tiap installment: baca seksi sumber lengkap (termasuk subjudul, definisi, proposisi, kasus batas, metode, jenis contoh dan soal). Untuk seksi panjang, buat checklist subkonsep, lanjutkan melalui beberapa installment, lalu verifikasi satu per satu. Sumber yang belum dibaca tetap terbuka. Sebelum beralih ke Precalculus, semua unit dan komponen evaluasi harus lolos pemeriksaan isi.
 
 ## R1 — Serge Lang, Basic Mathematics
@@ -141,11 +141,11 @@ Edisi 1971, daftar isi hlm. xiii–xv dari [R1](../../REFERENCES.md#r1). Termasu
 | R2 4.10 | 250 | E4 | Latihan tambahan baru pada 1.1–1.3 / 3.1 |
 | R2 4.11 | 257 | E4 | Ujian kompetensi lintas topik 1.1–1.3 / 3.1 |
 | R2 5.1 | 277 | E5 | Tujuan terukur untuk 1.3 / 2.2 / 4.4 |
-| R2 5.2 | 278 | 1.3 | Langkah ekuivalen ketika mengisolasi peubah |
-| R2 5.3 | 284 | 1.3 | Persamaan perkalian/pembagian dan kasus nol |
-| R2 5.4 | 290 | 1.3 | Persamaan multioperasi, distribusi, pecahan; identitas, kontradiksi, persamaan bersyarat |
-| R2 5.5 | 298 | 1.3 | Menerjemahkan bahasa sehari-hari menjadi ekspresi |
-| R2 5.6 | 304 | 1.3 | Pilih model, selesaikan dan tafsirkan jawaban |
+| R2 5.2 | 278 | 1.3 A | Jenis persamaan, solusi dan ekuivalensi relatif domain, identifikasi persamaan literal, invers aditif, review eksponen/suku/identitas/domain |
+| R2 5.3 | 284 | 1.3 A | Sifat kesetaraan kali/bagi nonnol, invers, koefisien pecahan/desimal, persamaan literal dan produk target, kasus nol, review pangkat/derajat/domain |
+| R2 5.4 | 290 | 1.3 A | Multioperasi, tanda kurung bertingkat, suku kuadrat terhapus, peubah kedua ruas, pecahan, literal/parameter dan substitusi, identitas/kontradiksi, review eksponen/ekspansi |
+| R2 5.5 | 298 | 1.3 B | Menerjemahkan bahasa sehari-hari menjadi ekspresi |
+| R2 5.6 | 304 | 1.3 B | Pilih model, selesaikan dan tafsirkan jawaban |
 | R2 5.7 | 313 | 2.2 | Pertidaksamaan tunggal dan majemuk, himpunan solusi dan grafik |
 | R2 5.8 | 322 | 4.4 | Pasangan solusi persamaan dua peubah |
 | R2 5.9 | 328 | E5 | Ringkasan terstruktur dan hubungan konsep 1.3 / 2.2 / 4.4 |

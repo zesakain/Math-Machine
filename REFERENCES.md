@@ -12,7 +12,7 @@ Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
 - **Diperiksa:** Foreword hlm. ix–xii; daftar isi lengkap hlm. xiii–xv (diperiksa ulang pada salinan PDF tambahan dengan penomoran cetak yang sama; 17 bab dan interlude); Bab 1 §1–§4 hlm. 5–26 (sampai sebelum judul §5; §3–§4 diperiksa ulang lengkap termasuk latihan di halaman yang berbagi heading berikutnya); §5 hlm. 26–41, §6 hlm. 42–51 (hlm. 52 kosong dan Bab 2 mulai hlm. 53), termasuk semua tipe latihan. Cakupan §5–6 masih diteruskan pada unit persamaan, ekspresi rasional, model dan geometri/identitas yang dipetakan.
 - **Peran:** fondasi bilangan asli/bulat, interpretasi geometris, hukum operasi, penalaran dari aturan dasar ke hasil turunan, integrasi aljabar dan geometri. Pada bab fondasi, konvensi Lang mengenai nol sebagai bilangan asli dibandingkan secara eksplisit dengan R2.
-- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), 1.1, 1.2. [Bab 0.3](books/basic-math/ch00-03-rational.md) menggunakan §5–6, belum menutup seluruh kewajiban latihan kedua seksi; bab 2–17 akan dibaca sesuai kebutuhan, tidak dinyatakan sudah diperiksa.
+- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), 1.1, 1.2. [Bab 0.3](books/basic-math/ch00-03-rational.md) dan [1.3 A](books/basic-math/ch01-03-equations.md) menggunakan §5–6 (persamaan, invers, domain, kuadrat sederhana), belum menutup seluruh kewajiban model dan identitas kedua seksi; bab 2–17 akan dibaca sesuai kebutuhan, tidak dinyatakan sudah diperiksa.
 - Hak cipta berada pada pemegang haknya. Tidak ada reproduksi PDF atau isi bab.
 
 ### R2
@@ -21,9 +21,9 @@ Serge Lang. *Basic Mathematics*. Addison-Wesley Publishing Company, 1971.
 
 Wade Ellis dan Denny Burzynski. *Elementary Algebra*. Connexions, Rice University, Houston. Collection revision 8 Mei 2009; PDF 16 Agustus 2010. Edisi koleksi mencantumkan [Creative Commons Attribution 2.0](https://creativecommons.org/licenses/by/2.0/) dan informasi lisensi/atribusi modul pada hlm. 875.
 
-- **Diperiksa:** halaman judul/lisensi, Preface hlm. 1–4, lampiran akhir hlm. 869–870, daftar isi lengkap (diperiksa ulang melalui daftar isi yang disediakan: bab 1–11, lampiran 12 dan glosarium), §1.1–1.4 hlm. 7–18 (hingga sebelum §1.5); §1.5–1.8 hlm. 18–40 (mencakup latihan pada batas heading §1.6, §1.7 dan §1.8, serta awal paket jawaban hlm. 41); §2.5 hlm. 71–79 (hingga sebelum §2.6); §3.6 hlm. 144–152; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210.
+- **Diperiksa:** halaman judul/lisensi, Preface hlm. 1–4, lampiran akhir hlm. 869–870, daftar isi lengkap (diperiksa ulang melalui daftar isi yang disediakan: bab 1–11, lampiran 12 dan glosarium), §1.1–1.4 hlm. 7–18 (hingga sebelum §1.5); §1.5–1.8 hlm. 18–40 (mencakup latihan pada batas heading §1.6, §1.7 dan §1.8, serta awal paket jawaban hlm. 41); §2.5 hlm. 71–79 (hingga sebelum §2.6); §3.6 hlm. 144–152; §2.3.2–2.3.3 hlm. 55–57; §2.4 hlm. 63–68; §4.2, hlm. 198–202 dan §4.3 hlm. 206–210; tujuan Bab 5 hlm. 277; §5.2–5.4 hlm. 278–298 (seluruh latihan, termasuk review di halaman batas heading; hlm. 298 hingga sebelum §5.5).
 - **Peran:** arithmetic review, terminologi faktor/produk/pangkat/pecahan, sifat real, perbedaan suku dan faktor, koefisien, persamaan, praktik dan proficiency exam. Naskah Math-Machine menggunakan contoh dan penjelasan orisinal.
-- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), [0.3](books/basic-math/ch00-03-rational.md), 1.1, 1.2. Kredit halaman dan bagian lebih lanjut ditambahkan setelah diperiksa.
+- **Digunakan di:** Bab 0.1, [0.2](books/basic-math/ch00-02-arithmetic.md), [0.3](books/basic-math/ch00-03-rational.md), 1.1, 1.2, [1.3 A](books/basic-math/ch01-03-equations.md). Kredit halaman dan bagian lebih lanjut ditambahkan setelah diperiksa.
 - Atribusi koleksi secara khusus wajib dipertahankan bila mengambil atau mengadaptasi materi berlisensi; jangan mengasumsikan lisensi terpisah semua modul tanpa pemeriksaan. Tidak ada PDF sumber yang disertakan dalam repositori.
 
 ## Bacaan akademik lanjutan yang akan digunakan
@@ -107,6 +107,12 @@ Entri leksikal [fraction](https://www.merriam-webster.com/dictionary/fraction), 
 **MacTutor: factorial dan binomial**
 
 [Riwayat istilah F](https://mathshistory.st-andrews.ac.uk/Miller/mathword/f/) dan [riwayat istilah B](https://mathshistory.st-andrews.ac.uk/Miller/mathword/b/). Kredit: perkembangan istilah factorial dan binomial; tidak mengulang klaim pencetus koefisien binomial yang diperdebatkan. Dipakai di Bab 0.3.
+
+### H10
+
+**Merriam-Webster dan MacTutor: persamaan linear**
+
+Entri [solution](https://www.merriam-webster.com/dictionary/solution), [substitute](https://www.merriam-webster.com/dictionary/substitute), [domain](https://www.merriam-webster.com/dictionary/domain), [isolate](https://www.merriam-webster.com/dictionary/isolate), [identity](https://www.merriam-webster.com/dictionary/identity), [contradiction](https://www.merriam-webster.com/dictionary/contradiction), [condition](https://www.merriam-webster.com/dictionary/condition), [literal](https://www.merriam-webster.com/dictionary/literal), [parameter](https://www.merriam-webster.com/dictionary/parameter), [linear](https://www.merriam-webster.com/dictionary/linear), [degenerate](https://www.merriam-webster.com/dictionary/degenerate), [degree](https://www.merriam-webster.com/dictionary/degree), [polynomial](https://www.merriam-webster.com/dictionary/polynomial), [monomial](https://www.merriam-webster.com/dictionary/monomial) dan [MacTutor, riwayat istilah linear](https://mathshistory.st-andrews.ac.uk/Miller/mathword/l/). Dipakai di Bab 1.3 A untuk riwayat leksikal dan makna terminologi, bukan sebagai pengganti definisi dan pembuktian.
 
 ## Aturan atribusi
 
