@@ -92,8 +92,8 @@ Tujuan, ringkasan konsep, latihan tambahan, ujian penguasaan dan pembahasan ada 
 |---|---|---|
 | [5.1](geometry/ch05-01-points-lines-distance.md), [5.1 B](geometry/ch05-01b-distance-constructions.md), [5.2 A](geometry/ch05-02a-angles.md), [5.2 B–C](geometry/ch05-02b-proofs-perpendicular.md), [5.3](geometry/ch05-03-triangle-angles-reflection.md) | Titik, garis, ruas, sinar, jarak, sudut, bukti, tegak lurus, segitiga dan refleksi. | R8 Bab 1; R1 5 §1–2, 10 §1–3 |
 | [6.1](geometry/ch06-01-coordinate-geometry.md), [6.2](geometry/ch06-02-area-pythagoras.md), [6.3](geometry/ch06-03-distance-circles.md) | Koordinat, persamaan garis, luas, Pythagoras, jarak dan lingkaran berdimensi dua/lebih tinggi; titik rasional pada lingkaran sebagai perluasan. | R8 Bab 2–4; R1 5 §3, 8 §1–4, 10 §4 |
-| [7.1 A–B](geometry/ch07-01a-bisectors-isosceles.md), 7.1 C | Garis sumbu/tegak lurus, segitiga sama kaki atau sama sisi dan lingkaran. | R8 Bab 5 |
-| 8.1–8.3 | Poligon, konveksitas, kongruensi, dilatasi, kesebangunan, skala dan keliling/luas lingkaran serta cakram. | R8 Bab 6–8; R1 Bab 7, 9 §1 |
+| [7.1 A–B](geometry/ch07-01a-bisectors-isosceles.md), [7.1 C](geometry/ch07-01c-circle-polygons.md) | Garis sumbu/tegak lurus, segitiga sama kaki atau sama sisi dan lingkaran. | R8 Bab 5 |
+| [8.1](geometry/ch07-01c-circle-polygons.md), 8.2–8.3 | Poligon, konveksitas, kongruensi, dilatasi, kesebangunan, skala dan keliling/luas lingkaran serta cakram. | R8 Bab 6–8; R1 Bab 7, 9 §1 |
 | 9.1–9.2 | Volume dan luas permukaan ruang, vektor, produk skalar, proyeksi, persamaan garis dan bidang di 3D. | R8 Bab 9–10; R1 9 §2 |
 | 10.1–10.2 | Transformasi, simetri, refleksi, rotasi, translasi, komposisi/invers, karakterisasi isometri, kongruensi dan bukti kriteria Euclid. | R8 Bab 11–12; R1 Bab 6, 9 §1 |
 

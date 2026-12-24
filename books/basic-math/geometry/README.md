@@ -1,6 +1,6 @@
 # High School Geometry
 
-Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–4, Bab 5 §§1–2, dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
+Bagian wajib **Basic Math**, memakai R8 Serge Lang dan Gene Murrow, *Geometry: A High School Course*, edisi kedua, Springer, 1988. Seluruh 12 bab dan 55 bagian bernomor pada daftar isi sumber masuk cakupan, bukan pilihan topik. Cakupan berikut adalah peta penulisan orisinal, bukan salinan buku. Daftar isi dan nomor halaman awal diperiksa; Bab 1–6 dan pendahuluan sudah dibaca untuk penulisan materi saat ini.
 
 **Prasyarat:** [aritmetika dan elementary algebra](../README.md), khususnya garis bilangan, persamaan, operasi bilangan real, akar, dan rasio. Tidak diperlukan kalkulus, matriks, atau pemrograman. Notasi dan pembuktian diperkenalkan sebelum dipakai. Setiap kode 5.2, 6.1, dan seterusnya boleh dipecah menjadi beberapa naskah kecil menurut beban konsep; urutan dan nomor tidak berarti satu topik hanya boleh mendapat satu halaman.
 
@@ -43,17 +43,17 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 |---|---:|---|---|
 | 5 §1 | 124 | [7.1 A–B](ch07-01a-bisectors-isosceles.md) | Garis sumbu ruas sebagai lokus titik berjarak sama dari kedua ujung; buktikan dua arah. |
 | 5 §2 | 136 | [7.1 A–B](ch07-01a-bisectors-isosceles.md) | Simetri segitiga sama kaki dan sama sisi; tinggi, sudut, pembagi dan syaratnya. |
-| 5 §3 | 148 | 7.1c | Sifat tali busur dan lingkaran; pembuktian menggunakan jarak dan segitiga siku-siku. |
+| 5 §3 | 148 | [7.1 C](ch07-01c-circle-polygons.md) | Sifat tali busur dan lingkaran; pembuktian menggunakan jarak dan segitiga siku-siku. |
 
-**Status:** R8 §§5.1–5.2 lengkap; §5.3 direncanakan. Gerbang: menjelaskan konstruksi dan bukti, bukan hanya hasil pengukuran.
+**Status:** R8 Bab 5 lengkap. Gerbang: menjelaskan konstruksi dan bukti, bukan hanya hasil pengukuran.
 
 ### 8. Poligon, kongruensi dan kesebangunan
 
 | R8 | Hlm. | Unit | Target pemahaman |
 |---|---:|---|---|
-| 6 §1 | 162 | 8.1a | Sisi, vertex, diagonal, batas poligon; bedakan poligon sederhana dan konfigurasi lain. |
-| 6 §2 | 165 | 8.1b | Konveks/tidak konveks, pembagian menjadi segitiga, jumlah sudut dalam dengan syarat. |
-| 6 §3 | 169 | 8.1c | Poligon beraturan, pusat, sudut pusat, apotema dan luas dari segitiga. |
+| 6 §1 | 162 | [8.1](ch07-01c-circle-polygons.md) | Sisi, vertex, diagonal, batas poligon; bedakan poligon sederhana dan konfigurasi lain. |
+| 6 §2 | 165 | [8.1](ch07-01c-circle-polygons.md) | Konveks/tidak konveks, pembagian menjadi segitiga, jumlah sudut dalam dengan syarat. |
+| 6 §3 | 169 | [8.1](ch07-01c-circle-polygons.md) | Poligon beraturan, pusat, sudut pusat, apotema dan luas dari segitiga. |
 | 7 §1 | 177 | 8.2a | Kriteria SSS, SAS, ASA dalam kongruensi; korespondensi vertex dan kasus data tak cukup. |
 | 7 §2 | 192 | 8.2b | Gunakan kriteria kongruensi sebagai alat pembuktian jarak dan sudut. |
 | 7 §3 | 200 | 8.2c | Segitiga dengan sifat khusus; hubungkan sifat sisi, sudut, dan simetri. |
@@ -63,7 +63,7 @@ Nomor R8 di bawah merujuk bab dan seksi sumber, dengan halaman awal cetak; halam
 | 8 §4 | 235 | 8.3d | Keliling lingkaran, konstanta perbandingan, pendekatan poligon dan status argumen limit. |
 | 8 §5 | 245 | 8.3e | Segitiga sebangun, perbandingan sisi, sudut bersesuaian; pembuktian dan penggunaan. |
 
-**Status:** direncanakan. Gerbang: pilih kriteria kongruensi/kesebangunan yang tepat, jelaskan mengapa luas berubah bukan seperti panjang.
+**Status:** R8 Bab 6 lengkap; Bab 7–8 berikutnya. Gerbang: pilih kriteria kongruensi/kesebangunan yang tepat, jelaskan mengapa luas berubah bukan seperti panjang.
 
 ### 9. Geometri ruang dan vektor
 

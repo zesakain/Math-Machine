@@ -8036,5 +8036,205 @@
       }
     ],
     "audit": "R8 §§5.1–5.2 hlm. 123–148 termasuk Experiment 5-1 dan Construction 5-1–5-3 (PDF 135–160 hingga heading §5.3), dibaca utuh; visual 130–131,144–148 dan crop triple-angle 147, gabungan sudut 145–146. Lemma SEG posisi luar kedua cabang, definisi midpoint dan mediatriks, theorem iff dengan RT/Pythagoras/degenerat, dua titik ekuadistan, nonconverse AB/XY, bukti sumbu rhombus dan converse, diagonal dan sisi, lingkar luar dan keunikan, konstruksi dua busur dengan radius/pemilihan titik, perpendicular dari luar dan paralel, pusat disk dua chord, masalah dermaga dan lokasi di cakram radius batas dengan persamaan/ketidaklayakan, semua keluarga §5.1. Chord dan mediatriks, koreksi klaim ruas pusat pada R8 hlm.132: garis pusat selalu melalui midpoint chord, ruas belum tentu; counterexample exact. Sama kaki/sama sisi, tinggi dan area, puncak dan sudut alas, RT dan bisektor, salin sudut dan konstruksi angle tanpa protractor, keliling dan skala, diagonal square, dua radius 60, pasangan titik simetris, sudut luar/parallel/argumen tiga kali dan rantai right-isosceles, model fasad/kabin/cat, seluruh keluarga §5.2. Converse sama sudut ⇒ sisi sama tetap menuju kongruensi; konstruksi segitiga sama sisi dan salin sudut tanpa mengasumsikannya. 112 latihan,25 evaluasi,137 pembahasan,126 perhitungan eksak, bukti dan konsep ditinjau, dua SVG valid XML."
+  },
+  "R8 5.3": {
+    "source_pages": "148–161",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "1. Istilah baru dan hubungan sudut"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "2. Teorema sudut keliling (R8 5-4)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "3. Chord dan tangen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "4. Apa itu poligon?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "5. Jumlah sudut interior dan eksterior"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "6. Poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §5.3 hlm. 148–161 dan Bab 6 §§1–3 hlm. 162–176 (PDF 160–188 hingga Bab 7) dibaca utuh; visual 156–161 dan crop 159 konfigurasi excircle, 162–163,165,167,170,172,174–176 bentuk polygon, exterior mayor dan sheet metal. Sudut pusat/keliling dan arc minor/major, tiga kasus diameter (satu ray, di dalam, di luar) dengan orientasi dan penjumlahan/pengurangan, eksperimen, Apollonius dan diameter/siku, segiempat siklik, dua chord interior jumlah busur dan dua sekan luar selisih busur (proof exterior), chord/radius/jarak termasuk concentric, tangen iff satu perpotongan khusus circle vs contoh kurva lain, dua tangent sama panjang, quadrilateral circumscribed jumlah sisi opposite, excircle triangle perimeter, kuasa titik sekan pusat via Pythagoras, seluruh keluarga sudut/chord/panjang/argumen latihan §5.3. Poligon sederhana, noncontoh dan klasifikasi, n-gon/vertex/diagonal, cembung definisi titik batas dan ekuivalensi region, cekung saksi, strict/weak convex, eksperimen jumlah sudut fan proof (n−2)180, total diagonal perluasan, regular vs equilateral/equiangular, seluruh inverse angle/sum/perimeter/triangle inequality dan parametric isosceles/sama sisi, exterior mayor (n+2)180 vs turning 360, constructible hexagon/square/octagon dan protractor semua n, desain polygon orisinal, central angles same proof dan kasus n=3, hexagon apotema/luas, cut-corners area/perimeter, seluruh keluarga Bab 6. 144 latihan,25 evaluasi,169 pembahasan,178 perhitungan eksak, konsep/bukti diperiksa, tiga SVG valid XML."
+  },
+  "R8 6.1": {
+    "source_pages": "162–165",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "1. Istilah baru dan hubungan sudut"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "2. Teorema sudut keliling (R8 5-4)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "3. Chord dan tangen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "4. Apa itu poligon?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "5. Jumlah sudut interior dan eksterior"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "6. Poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §5.3 hlm. 148–161 dan Bab 6 §§1–3 hlm. 162–176 (PDF 160–188 hingga Bab 7) dibaca utuh; visual 156–161 dan crop 159 konfigurasi excircle, 162–163,165,167,170,172,174–176 bentuk polygon, exterior mayor dan sheet metal. Sudut pusat/keliling dan arc minor/major, tiga kasus diameter (satu ray, di dalam, di luar) dengan orientasi dan penjumlahan/pengurangan, eksperimen, Apollonius dan diameter/siku, segiempat siklik, dua chord interior jumlah busur dan dua sekan luar selisih busur (proof exterior), chord/radius/jarak termasuk concentric, tangen iff satu perpotongan khusus circle vs contoh kurva lain, dua tangent sama panjang, quadrilateral circumscribed jumlah sisi opposite, excircle triangle perimeter, kuasa titik sekan pusat via Pythagoras, seluruh keluarga sudut/chord/panjang/argumen latihan §5.3. Poligon sederhana, noncontoh dan klasifikasi, n-gon/vertex/diagonal, cembung definisi titik batas dan ekuivalensi region, cekung saksi, strict/weak convex, eksperimen jumlah sudut fan proof (n−2)180, total diagonal perluasan, regular vs equilateral/equiangular, seluruh inverse angle/sum/perimeter/triangle inequality dan parametric isosceles/sama sisi, exterior mayor (n+2)180 vs turning 360, constructible hexagon/square/octagon dan protractor semua n, desain polygon orisinal, central angles same proof dan kasus n=3, hexagon apotema/luas, cut-corners area/perimeter, seluruh keluarga Bab 6. 144 latihan,25 evaluasi,169 pembahasan,178 perhitungan eksak, konsep/bukti diperiksa, tiga SVG valid XML."
+  },
+  "R8 6.2": {
+    "source_pages": "165–169",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "1. Istilah baru dan hubungan sudut"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "2. Teorema sudut keliling (R8 5-4)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "3. Chord dan tangen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "4. Apa itu poligon?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "5. Jumlah sudut interior dan eksterior"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "6. Poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §5.3 hlm. 148–161 dan Bab 6 §§1–3 hlm. 162–176 (PDF 160–188 hingga Bab 7) dibaca utuh; visual 156–161 dan crop 159 konfigurasi excircle, 162–163,165,167,170,172,174–176 bentuk polygon, exterior mayor dan sheet metal. Sudut pusat/keliling dan arc minor/major, tiga kasus diameter (satu ray, di dalam, di luar) dengan orientasi dan penjumlahan/pengurangan, eksperimen, Apollonius dan diameter/siku, segiempat siklik, dua chord interior jumlah busur dan dua sekan luar selisih busur (proof exterior), chord/radius/jarak termasuk concentric, tangen iff satu perpotongan khusus circle vs contoh kurva lain, dua tangent sama panjang, quadrilateral circumscribed jumlah sisi opposite, excircle triangle perimeter, kuasa titik sekan pusat via Pythagoras, seluruh keluarga sudut/chord/panjang/argumen latihan §5.3. Poligon sederhana, noncontoh dan klasifikasi, n-gon/vertex/diagonal, cembung definisi titik batas dan ekuivalensi region, cekung saksi, strict/weak convex, eksperimen jumlah sudut fan proof (n−2)180, total diagonal perluasan, regular vs equilateral/equiangular, seluruh inverse angle/sum/perimeter/triangle inequality dan parametric isosceles/sama sisi, exterior mayor (n+2)180 vs turning 360, constructible hexagon/square/octagon dan protractor semua n, desain polygon orisinal, central angles same proof dan kasus n=3, hexagon apotema/luas, cut-corners area/perimeter, seluruh keluarga Bab 6. 144 latihan,25 evaluasi,169 pembahasan,178 perhitungan eksak, konsep/bukti diperiksa, tiga SVG valid XML."
+  },
+  "R8 6.3": {
+    "source_pages": "169–176",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "1. Istilah baru dan hubungan sudut"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "2. Teorema sudut keliling (R8 5-4)"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "3. Chord dan tangen"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "4. Apa itu poligon?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "5. Jumlah sudut interior dan eksterior"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "6. Poligon beraturan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "7. Latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "8. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "10. Pembahasan evaluasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch07-01c-circle-polygons.md",
+        "heading": "11. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R8 §5.3 hlm. 148–161 dan Bab 6 §§1–3 hlm. 162–176 (PDF 160–188 hingga Bab 7) dibaca utuh; visual 156–161 dan crop 159 konfigurasi excircle, 162–163,165,167,170,172,174–176 bentuk polygon, exterior mayor dan sheet metal. Sudut pusat/keliling dan arc minor/major, tiga kasus diameter (satu ray, di dalam, di luar) dengan orientasi dan penjumlahan/pengurangan, eksperimen, Apollonius dan diameter/siku, segiempat siklik, dua chord interior jumlah busur dan dua sekan luar selisih busur (proof exterior), chord/radius/jarak termasuk concentric, tangen iff satu perpotongan khusus circle vs contoh kurva lain, dua tangent sama panjang, quadrilateral circumscribed jumlah sisi opposite, excircle triangle perimeter, kuasa titik sekan pusat via Pythagoras, seluruh keluarga sudut/chord/panjang/argumen latihan §5.3. Poligon sederhana, noncontoh dan klasifikasi, n-gon/vertex/diagonal, cembung definisi titik batas dan ekuivalensi region, cekung saksi, strict/weak convex, eksperimen jumlah sudut fan proof (n−2)180, total diagonal perluasan, regular vs equilateral/equiangular, seluruh inverse angle/sum/perimeter/triangle inequality dan parametric isosceles/sama sisi, exterior mayor (n+2)180 vs turning 360, constructible hexagon/square/octagon dan protractor semua n, desain polygon orisinal, central angles same proof dan kasus n=3, hexagon apotema/luas, cut-corners area/perimeter, seluruh keluarga Bab 6. 144 latihan,25 evaluasi,169 pembahasan,178 perhitungan eksak, konsep/bukti diperiksa, tiga SVG valid XML."
   }
 }
