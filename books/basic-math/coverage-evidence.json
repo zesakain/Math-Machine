@@ -11490,5 +11490,81 @@
       }
     ],
     "audit": "R1 Bab14 §§1–3 hlm.345–374 (PDF361–390 until Ch15) read full including exercises; visual 349–351 verifies param curve four cases, H=(2^y cos x,2^y sin x), polar sectors, 358–359 involution cube typo actual printed. General mapping/codomain/image/preimage, exact param curves t²t³, parabola subsets, circle/ellipse, trajectory quadratic/cubic with time/distance/height/domain, exponential polar map and region all families, distance function. Typed composition/restriction sec and identities/associativity, inverse existence/inj/surj/uniqueness, mixed and matrix 2×2 inverse, cancellation, iteration integer exponent laws, commutation and GCD orders, involution product cube corrected. Permutations finite bijections/two-row lists/noncommuting composition/inverse, descending transposition algorithm, orbit period and disjoint proof, cycle product and LCM, split/merge proof with singleton cases, parity sign n−c and inversion cross-check, even/odd pairing and n! induction. All J4/J5/J6 source families extended 30 distinct permutation configurations and all requested products, inverse/cycles/sign, 165 latihan,25 evaluasi,190 pembahasan,313 exact permutation/iteration and composition checks;2 SVG. Entire R1 Bab14 completed."
+  },
+  "R1 15.1": {
+    "source_pages": "375–379",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "1. Mengapa memperluas bilangan real?"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "2. Konjugat, bagian real/imajiner, modulus, inverse"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "3. Bentuk polar dan notasi Euler sebagai definisi"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "4. Exactly n distinct nth roots"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "5. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "7. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "8. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab15 §§1–2 hlm.375–382 (PDF391–398 until Ch16) read full including all exercises; visual p378 confirms missing i in z−barz, p379 all rectangular/reciprocal varieties, z/barz and Im bound, p382 nth roots and cos/sin in e^{±iθ}. Pair construction and algebra laws proofs, i²/±i, real embedding, addition/product/irrational π/triple examples, conjugation proof and correct Im, modulus and inverse uniqueness/zero divisors, norm multiplicative/triangle and component bound, rectangular division; polar normalization r>0 and zero convention, unit e^{iθ} defined not general exp series, angle addition/quotient/powers, square roots and n roots exactly, roots unity n2–5 and beyond, conjugate trig formulas. 141 latihan,25 evaluasi,166 pembahasan,92 exact arithmetic/norm/reference checks,3 SVG. Entire R1 Bab15 completed."
+  },
+  "R1 15.2": {
+    "source_pages": "380–382",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "1. Mengapa memperluas bilangan real?"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "2. Konjugat, bagian real/imajiner, modulus, inverse"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "3. Bentuk polar dan notasi Euler sebagai definisi"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "4. Exactly n distinct nth roots"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "5. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "7. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch13-01-complex-numbers.md",
+        "heading": "8. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab15 §§1–2 hlm.375–382 (PDF391–398 until Ch16) read full including all exercises; visual p378 confirms missing i in z−barz, p379 all rectangular/reciprocal varieties, z/barz and Im bound, p382 nth roots and cos/sin in e^{±iθ}. Pair construction and algebra laws proofs, i²/±i, real embedding, addition/product/irrational π/triple examples, conjugation proof and correct Im, modulus and inverse uniqueness/zero divisors, norm multiplicative/triangle and component bound, rectangular division; polar normalization r>0 and zero convention, unit e^{iθ} defined not general exp series, angle addition/quotient/powers, square roots and n roots exactly, roots unity n2–5 and beyond, conjugate trig formulas. 141 latihan,25 evaluasi,166 pembahasan,92 exact arithmetic/norm/reference checks,3 SVG. Entire R1 Bab15 completed."
   }
 }

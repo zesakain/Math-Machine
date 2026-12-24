@@ -109,7 +109,7 @@ Setelah geometri, selesaikan materi R1 yang belum tercakup. Bagian ini memberi p
 | [11.2](ch11-02-analytic-conics.md) | Geometri analitik garis, parabola, elips, hiperbola sebagai lokus; bentuk persamaan dan rotasi hiperbola; hubungan parameter dan bentuk. | R1 12 §1–5 |
 | [12.1 A](ch12-01a-functions-polynomials.md), [12.1 B](ch12-01b-exponential-logarithm.md) | Fungsi sebagai aturan dengan domain/kodomain, polinomial sebagai fungsi, grafik, eksponensial dan logaritma sebagai invers pada domain tepat. | R1 13 §1–5 |
 | [12.2](ch12-02-mappings-permutations.md) | Pemetaan, notasi citra/prapeta, komposisi dan invers ketika ada, bijeksi dan permutasi; kaitan dengan transformasi geometri. | R1 14 §1–3 |
-| 13.1 | Mengapa bilangan kompleks diperlukan, pasangan koordinat, aritmetika, bidang dan bentuk polar; kaitan dengan rotasi. | R1 15 §1–2 |
+| [13.1](ch13-01-complex-numbers.md) | Mengapa bilangan kompleks diperlukan, pasangan koordinat, aritmetika, bidang dan bentuk polar; kaitan dengan rotasi. | R1 15 §1–2 |
 | 14.1 | Induksi matematis (basis/langkah), sigma dan jumlah berhingga, deret geometri berhingga serta syarat rasio; bukti rumus penjumlahan. | R1 16 §1–3 |
 | 14.2 | Matriks dan operasi dasar, determinan 2×2 dan 3×3 beserta sifat, interpretasi geometris, Cramer untuk sistem yang memenuhi syarat; bukan teori ruang vektor abstrak. | R1 17 §1–6 |
 
