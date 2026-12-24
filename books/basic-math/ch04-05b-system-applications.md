@@ -24,7 +24,9 @@ x+y=48,\quad y-x=8.
 
 Jumlahkan kedua baris setelah menulis kedua sebagai \(-x+y=8\): \(2y=56\Rightarrow y=28\), \(x=20\). Cek jumlah 48, selisih 8. 
 
-Jika selisih 15 dan satu tiga kali bilangan lain, pilih \(y=3x\) dan \(y-x=15\); \(2x=15\), \(x=15/2,y=45/2\). Jika soal menuntut integer, data justru tidak layak. Jangan mengubah angka menjadi 7 dan 22 karena keduanya melanggar rasio. Ungkapan "tiga kali lebih besar" dapat ambigu; gunakan "tiga kali bilangan lain" untuk \(y=3x\), bukan \(y=x+3x\). Bila konteks tidak mengatakan mana yang lebih besar, deklarasikan urutan yang Anda pakai.
+Jika selisih 15 dan satu tiga kali bilangan lain, pilih \(y=3x\) dan \(y-x=15\); \(2x=15\), \(x=15/2,y=45/2\). Jika soal menuntut integer, data justru tidak layak. Jangan mengubah angka menjadi 7 dan 22 karena keduanya melanggar rasio.
+
+Ungkapan "tiga kali lebih besar" dapat ambigu; gunakan "tiga kali bilangan lain" untuk \(y=3x\), bukan \(y=x+3x\). Bila konteks tidak mengatakan mana yang lebih besar, deklarasikan urutan yang Anda pakai.
 
 Separuh jumlah 21, sepertiga selisih 2: \((x+y)/2=21,\ (y-x)/3=2\). Jadi \(x+y=42,\ y-x=6\); \(x=18,y=24\). Setengah jumlah bukan \(x+y/2\), sehingga kurung sangat penting.
 
@@ -54,19 +56,68 @@ x+y=N,\quad px+qy=V,\quad y=\frac{V-pN}{q-p},\quad x=N-y
 
 dengan \(q\ne p\). Jika \(q>p\), harus \(pN\le V\le qN\) agar hitungan nonnegatif, tetapi itu belum menjamin integer. Misal \(N=10,p=2,q=5,V=24\), \(y=4/3\), tidak layak untuk jumlah benda. Bila \(p=q\), nilai \(V=pN\) berulang dari data pertama sehingga tak menentukan komposisi; bila tidak sama, data kontradiktif.
 
-Tiket anak dan dewasa, koin denominasi berbeda, paket langganan dengan dua tarif tetap berlaku sama. Contoh 50 tiket, tarif 8 dan 12 ribu, penerimaan 496 ribu: \(x+y=50,8x+12y=496\). Kurangi 8 kali pertama: \(4y=96\Rightarrow y=24,x=26\). Jika hanya jumlah orang dan kedua tarif diketahui, tanpa penerimaan total, \(x+y=50\) saja tidak cukup. R2 latihan 11.116 memberi jumlah dan dua harga tanpa penerimaan; di sini kita sengaja menunjukkan kekurangan data, bukan mengarang nilai.
+Model nilai total berlaku pula untuk tiket anak dan dewasa, koin bernilai berbeda, atau dua paket langganan dengan tarif tetap.
+
+**Contoh:** terjual 50 tiket dengan tarif 8 ribu dan 12 ribu rupiah. Penerimaan total 496 ribu rupiah.
+
+$x+y=50,\qquad 8x+12y=496.$
+
+Kurangi delapan kali persamaan jumlah dari persamaan nilai untuk menghilangkan \(x\).
+
+$4y=96,\qquad y=24,\quad x=26.$
+
+Jika hanya jumlah tiket dan kedua tarif diketahui tanpa penerimaan total, satu persamaan \(x+y=50\) tidak cukup untuk menentukan kedua jumlah. R2 latihan 11.116 memberikan jumlah dan dua harga tanpa penerimaan. Kita tidak boleh mengarang data yang hilang.
 
 ## 4. Nilai berdasarkan massa/volume, dan laju perjalanan
 
 Untuk campuran dua jenis buah 20 kg, harga Rp18.000/kg dan Rp30.000/kg, nilai total Rp480.000. \(x,y\) kg tak negatif; massa boleh pecahan. \(x+y=20,\ 18x+30y=480\) dalam ribuan rupiah. \(12y=120\Rightarrow y=10,x=10\). Model mengasumsikan harga proporsional ke massa, tanpa biaya lain.
 
-Model serupa pada dua laju perjalanan. Kendaraan berkendara selama 5 jam, jarak 260 km. Pada ruas pertama rata-rata 80 km/jam, ruas kedua 40 km/jam. \(x,y\) jam di masing-masing ruas; total waktu \(x+y=5\), total jarak \(80x+40y=260\). Kurangi 40 kali pertama: \(40x=60\Rightarrow x=1.5\) jam, \(y=3.5\) jam. Cek \(120+140=260\). Metode satu peubah \(y=5-x\) menghasilkan \(80x+40(5-x)=260\), sama.
+**Contoh perjalanan.** Seseorang berkendara selama 5 jam dengan jarak total 260 km. Pada ruas pertama laju rata-ratanya 80 km/jam; pada ruas kedua 40 km/jam.
+
+Misalkan \(x\) dan \(y\) adalah lama perjalanan pada masing-masing ruas (dalam jam). Jumlahkan waktu dan jarak secara terpisah.
+
+$x+y=5$
+
+$80x+40y=260.$
+
+Kurangi 40 kali persamaan waktu dari persamaan jarak.
+
+$40x=60,\qquad x=1.5.$
+
+$y=5-1.5=3.5.$
+
+Pemeriksaan jaraknya: \(80(1.5)+40(3.5)=120+140=260\) km. Kedua waktu tidak negatif.
+
+Metode satu peubah menghasilkan persamaan yang sama: substitusikan \(y=5-x\) ke persamaan jarak untuk memperoleh \(80x+40(5-x)=260\).
 
 **Epistemologi laju.** Rumus \(d=vt\) berlaku untuk laju rata-rata pada bagian yang dimaksud, bukan bahwa setiap detik kecepatannya konstan. Laju 80 km/jam dikali jam memberi km. Jika dua bagian berlawanan arah, bedakan jarak total dengan perpindahan; soal ini menjumlahkan jarak. Angin atau arus dapat memengaruhi laju efektif; jika laju efektif sudah diketahui, metode sama. Tidak perlu menganggap data angin, arus, suhu, listrik, atau densitas sebagai pengukuran nyata; ini skenario matematika.
 
-Pesawat dalam model hipotetis memiliki laju 720 dan 480 km/jam pada dua kondisi angin, waktu total 4 jam, jarak 2400 km. \(x+y=4,\ 720x+480y=2400\Rightarrow x=2,y=2\). Perahu mengalami laju efektif 18 dan 6 km/jam, total 7 jam, jarak 78 km; \(x+y=7,18x+6y=78\Rightarrow12x=36\Rightarrow x=3,y=4\). R1 mencakup dua keluarga ini; jangan mengartikan laju sebagai selalu sama terhadap air atau udara.
+**Contoh pesawat.** Dalam model hipotetis, laju 720 dan 480 km/jam pada dua kondisi angin, waktu total 4 jam, jarak 2400 km. Misalkan \(x,y\) masing-masing waktu dalam jam.
 
-Formula satu hubungan dengan dua peubah memerlukan data tambahan: jika laju \(v=12\) m/detik diketahui dan jarak 48 m, \(d=vt\) memberi \(t=4\) detik. Untuk densitas tetap \(\rho=3\) kg/liter dan massa 9 kg, \(m=\rho V\) memberi \(V=3\) liter. Relasi suhu \(C=(5/9)(F-32)\) dan nilai \(C=20\) menentukan \(F=68\); relasi listrik ideal \(E=IR\) dengan \(I=2\) A dan \(E=12\) V menentukan \(R=6\) ohm (jika \(I\ne0\)). Ini dua peubah linear ketika koefisien yang lain sudah diketahui; jika kedua faktor seperti \(I,R\) tak diketahui, produk \(IR\) nonlinear dan perlu metode lain. Latihan R1 1.6 telah dibahas penuh di 4.1; di sini jalur sistem diterapkan pada keluarga praktis yang memiliki dua hubungan.
+$x+y=4,\qquad 720x+480y=2400.$
+
+Eliminasi \(y\):
+
+$240x=480,\qquad x=2,\quad y=2.$
+
+**Contoh perahu.** Laju efektif 18 dan 6 km/jam, waktu total 7 jam, jarak 78 km.
+
+$x+y=7,\qquad 18x+6y=78.$
+
+$12x=36,\qquad x=3,\quad y=4.$
+
+Dalam kedua contoh, yang dipakai adalah laju efektif yang sudah diketahui. Laju terhadap air atau udara tidak selalu sama dengan laju terhadap daratan. Kedua keluarga model dibahas pula dalam R1.
+
+Satu hubungan yang memuat dua peubah memerlukan data tambahan. Perhatikan empat contoh ketika salah satu peubah diketahui:
+
+- **Laju:** \(v=12\) m/detik dan jarak 48 m. Dari \(d=vt\), diperoleh \(t=4\) detik.
+- **Densitas:** \(\rho=3\) kg/liter dan massa 9 kg. Dari \(m=\rho V\), diperoleh \(V=3\) liter.
+- **Suhu:** \(C=\frac59(F-32)\) dan \(C=20\). Tambahkan 32 setelah mengalikan 20 dengan \(9/5\), sehingga \(F=68\).
+- **Listrik ideal:** \(E=IR\), \(I=2\) A dan \(E=12\) V. Karena \(I\ne0\), diperoleh \(R=6\) ohm.
+
+Masing-masing menjadi hubungan linear dalam dua peubah jika pengali atau koefisien lainnya sudah diketahui. Jika kedua faktor seperti \(I\) dan \(R\) tidak diketahui, produknya tidak linear dan memerlukan metode lain.
+
+Latihan R1 1.6 telah dibahas penuh di 4.1; di sini jalur sistem diterapkan pada keluarga masalah praktis dengan dua hubungan.
 
 ## 5. Campuran: jumlah dan kuantitas komponen
 
@@ -88,9 +139,35 @@ Secara umum \(p,q,r\) kadar sebagai bilangan antara 0 dan 1, target total \(T>0\
 x+y=T,\quad px+qy=rT.
 \]
 
-Jika \(p\ne q\), \(y=T(r-p)/(q-p)\), \(x=T(q-r)/(q-p)\). Bila \(p<q\), kedua volume tidak negatif tepat ketika \(p\le r\le q\). Bukti lain: \(r=(x/T)p+(y/T)q\) adalah rata-rata berbobot; bobot tak negatif dan berjumlah 1. Karena itu kadar akhir tidak mungkin di luar kedua kadar awal. Jika kadar sama, hanya target sama dapat dicapai dan komposisinya tidak unik.
+Jika \(p\ne q\), \(y=T(r-p)/(q-p)\), \(x=T(q-r)/(q-p)\). Bila \(p<q\), kedua volume tidak negatif tepat ketika \(p\le r\le q\). Bukti lain: \(r=(x/T)p+(y/T)q\) adalah rata-rata berbobot; bobot tak negatif dan berjumlah 1.
 
-Contoh ketidaklayakan: butuh 10 L kadar 35% dari larutan 10% dan 20%. \(10x+20y=350,\ x+y=10\Rightarrow10y=250\Rightarrow y=25,x=-15\). Solusi real ada tetapi negatif, jadi model tidak layak. Jika sumber 20% diganti 50%, \(y=10(35-10)/(50-10)=25/4\) dan \(x=15/4\). Contoh target 5% dari 12% dan 18% juga gagal; bila sumber 18% diganti 2%, jumlah 5 L membutuhkan \(5(5-2)/(12-2)=1.5\) L sumber 12%, sisanya 3.5 L sumber 2%. Periksa dengan \(0.12(1.5)+0.02(3.5)=0.25\), yakni 5% dari 5 L.
+Karena itu kadar akhir tidak mungkin di luar kedua kadar awal. Jika kadar sama, hanya target sama dapat dicapai dan komposisinya tidak unik.
+
+**Contoh yang tidak layak.** Kita membutuhkan 10 L dengan kadar 35%, tetapi sumber hanya berkadar 10% dan 20%.
+
+$x+y=10,\qquad10x+20y=350.$
+
+Kurangi sepuluh kali persamaan jumlah.
+
+$10y=250,\qquad y=25,\quad x=-15.$
+
+Solusi real ada, tetapi \(x<0\), sehingga tidak memenuhi syarat model campuran. Secara intuitif, mencampur kedua sumber itu tidak mungkin menghasilkan kadar di atas 20%.
+
+Jika sumber 20% diganti dengan 50%, gunakan rumus sebelumnya:
+
+$y=\frac{10(35-10)}{50-10}=\frac{25}{4},\qquad x=\frac{15}{4}.$
+
+Kedua volume kini tidak negatif.
+
+Contoh lain: target 5% dari sumber 12% dan 18% gagal karena target terlalu rendah. Jika sumber 18% diganti dengan 2%, untuk membuat 5 L dibutuhkan sumber 12% sebanyak
+
+$\frac{5(5-2)}{12-2}=1.5\ \mathrm{L}.$
+
+Sisanya 3.5 L berasal dari sumber 2%. Periksa kuantitas komponen:
+
+$0.12(1.5)+0.02(3.5)=0.25,$
+
+yaitu tepat 5% dari 5 L.
 
 ## 6. Air murni, penggantian sebagian cairan, kapasitas, penguapan
 

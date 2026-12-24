@@ -14,14 +14,16 @@
 | \(>,<,\ge,\le\) | lebih besar/kecil, dengan atau tanpa kesamaan | \(3<5,\ 5\le5\) |
 | \(x\) | bilangan yang ditetapkan atau berubah | \(x+2=7\) berarti cari \(x\) dalam domain |
 | \(-x\) | invers penjumlahan \(x\) | jika \(x=-3\), \(-x=3\) |
-| \(|x|\) | nilai mutlak, jarak ke nol untuk real | \(|-3|=3\) |
+| \(\lvert x\rvert\) | nilai mutlak, jarak ke nol untuk real | \(\lvert -3\rvert=3\) |
 | \(1/x\) | invers perkalian atau resiprokal | \(x\ne0\) |
 | \((a,b)\) | pasangan terurut; urutan penting | \((1,2)\ne(2,1)\) |
 | \(\pi\) | konstanta irasional rasio keliling terhadap diameter dalam geometri Euclid | \(\pi\approx3.14159\), bukan 3.14 persis |
 | \(\sqrt a\) | akar kuadrat utama (nonnegatif) | \(a\ge0\) dalam real |
 | \(-\sqrt a\) | lawan akar utama, sering disebut akar sekunder | jika \(a>0\), negatif; jika \(a=0\), sama-sama nol |
 
-Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracket* ialah kurung siku; *brace* ialah kurung kurawal. Bentuk yang sama dapat punya fungsi berlainan: \((2,3)\) pasangan jika sedang membahas koordinat, interval terbuka jika sedang membahas himpunan bilangan real. Notasi dikendalikan oleh jenis objek. Contoh \(\sqrt9=3\), bukan \(\pm3\), sedangkan persamaan \(x^2=9\) memiliki dua solusi \(\pm3\). 
+Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracket* ialah kurung siku; *brace* ialah kurung kurawal. Bentuk yang sama dapat punya fungsi berlainan: \((2,3)\) pasangan jika sedang membahas koordinat, interval terbuka jika sedang membahas himpunan bilangan real.
+
+Notasi dikendalikan oleh jenis objek. Contoh \(\sqrt9=3\), bukan \(\pm3\), sedangkan persamaan \(x^2=9\) memiliki dua solusi \(\pm3\).
 
 ## 2. Sifat dasar bilangan real dan bukti nol
 
@@ -37,7 +39,17 @@ Istilah *parenthesis* berkaitan dengan Yunani *parenthesis*, penyisipan; *bracke
 | Nol | \(a0=0a=0,\ 0/a=0\) bila \(a\ne0\) | \(a/0\) tak terdefinisi termasuk \(0/0\) |
 | Negasi ganda | \(-(-a)=a\) | \(a\) dapat negatif sendiri |
 
-Alasan \(a\cdot0=0\): karena \(0+0=0\), distribusi memberi \(a\cdot0=a(0+0)=a\cdot0+a\cdot0\). Tambahkan invers dari \(a\cdot0\) pada kedua ruas: \(0=a\cdot0\). Komutatif memberi \(0a=0\). Bila \(0/a\) berarti bilangan \(q\) dengan \(aq=0\) dan \(a\ne0\), kalikan invers \(1/a\), sehingga \(q=0\). Ketika \(a=0\), setiap real \(q\) memenuhi \(0q=0\); tidak ada hasil bagi unik, sehingga \(0/0\) tidak didefinisikan. Jika pembilang bukan nol, persamaan \(0q=c\ne0\) mustahil. Sumber pada hlm. 869 mengulang \(0/a=0\) sebelum frasa tak terdefinisi; pernyataan kedua yang benar harus tentang pembagian oleh nol.
+**Mengapa perkalian dengan nol menghasilkan nol?** Karena \(0+0=0\), sifat distributif memberi
+
+$a\cdot0=a(0+0)=a\cdot0+a\cdot0.$
+
+Tambahkan lawan dari \(a\cdot0\) pada kedua ruas. Hasilnya \(0=a\cdot0\). Sifat komutatif juga memberi \(0a=0\).
+
+**Mengapa pembagian dengan nol tidak didefinisikan?** Jika \(a\ne0\), hasil bagi \(0/a\) adalah bilangan \(q\) yang memenuhi \(aq=0\). Kalikan dengan invers \(1/a\); hasilnya \(q=0\).
+
+Jika \(a=0\), setiap real \(q\) memenuhi \(0q=0\). Tidak ada satu hasil bagi unik, sehingga \(0/0\) tidak didefinisikan. Jika pembilang bukan nol, persamaan \(0q=c\ne0\) mustahil.
+
+Catatan sumber: hlm. 869 mengulang \(0/a=0\) sebelum frasa tak terdefinisi. Pernyataan kedua yang benar harus tentang pembagian oleh nol.
 
 Identitas dan invers bukan sinonim; identitas adalah unsur yang tidak mengubah objek di bawah operasi tertentu, invers adalah pasangan yang menghasilkan identitas. Negasi ganda mengikuti keunikan invers penjumlahan: \(a+(-a)=0\), maka \(a\) adalah invers dari \(-a\).
 
@@ -54,7 +66,19 @@ a^0&=1,&(a/b)^n&=a^n/b^n.
 \end{aligned}
 \]
 
-Untuk pembagian, pangkat negatif dan nol, syarat dasar nonnol harus dipatuhi; khusus \((a/b)^n\), \(b\ne0\), dan jika \(n\le0\), juga \(a\ne0\). Dalam perkalian dengan \(n,m>0\), dasar nol masih boleh. Pangkat rasional memerlukan pembahasan domain real yang sudah dikerjakan pada 2.3 D; aturan akar genap dan basis negatif tidak boleh diterapkan tanpa syarat. Misalnya \(((-2)^2)^{1/2}=2\), tetapi \((-2)^{2(1/2)}=-2\). Jadi aturan pangkat bertingkat versi eksponen real perlu pembatasan basis positif atau kasus domain yang telah dibuktikan.
+Perhatikan syarat dasar nonnol pada pembagian, pangkat negatif, dan pangkat nol. Khusus \((a/b)^n\), harus \(b\ne0\); jika \(n\le0\), juga \(a\ne0\).
+
+Dalam perkalian pangkat dengan \(n,m>0\), dasar nol masih boleh. Pangkat rasional memiliki syarat domain real tambahan, seperti dibahas pada 2.3 D.
+
+Aturan akar genap dan basis negatif tidak boleh diterapkan tanpa syarat. Sebagai contoh,
+
+$((-2)^2)^{1/2}=2,$
+
+tetapi
+
+$(-2)^{2(1/2)}=-2.$
+
+Jadi hukum pangkat bertingkat untuk eksponen real memerlukan basis positif atau kasus domain yang telah dibuktikan.
 
 Contoh \(x^{-2}x^5=x^3\) pada domain \(x\ne0\), meski \(x^3\) sendiri terdefinisi pada nol. \(a^0=1\) untuk \(a\ne0\), bukan \(0^0=1\) sebagai penetapan umum dalam buku ini. \((2x/y)^3=8x^3/y^3\) untuk \(y\ne0\). Menulis ulang bentuk tidak boleh memperluas domain asal tanpa pemberitahuan.
 
@@ -69,7 +93,9 @@ Contoh \(x^{-2}x^5=x^3\) pada domain \(x\ne0\), meski \(x^3\) sendiri terdefinis
 | \(a^2-b^2\) | \((a+b)(a-b)\) |
 | \(a^2-2ab+b^2\) | \((a-b)^2\) |
 
-Buktikan masing-masing lewat distribusi dari kanan ke kiri; misalnya \((a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2\). Cocokkan tanda dan suku tengah. \(a^2+b^2\) bukan pola selisih kuadrat, dan \((a+b)^2\ne a^2+b^2\) kecuali \(2ab=0\). Saat membuat faktor gunakan bentuk produk; saat mengekspansi gunakan bentuk jumlah. Konsep lebih dalam tentang faktor nol: \(uv=0\) pada real berarti \(u=0\) atau \(v=0\), sebab jika \(u\ne0\), kalikan inversnya untuk memperoleh \(v=0\).
+Buktikan masing-masing lewat distribusi dari kanan ke kiri; misalnya \((a+b)(a-b)=a^2-ab+ab-b^2=a^2-b^2\). Cocokkan tanda dan suku tengah. \(a^2+b^2\) bukan pola selisih kuadrat, dan \((a+b)^2\ne a^2+b^2\) kecuali \(2ab=0\).
+
+Saat membuat faktor gunakan bentuk produk; saat mengekspansi gunakan bentuk jumlah. Konsep lebih dalam tentang faktor nol: \(uv=0\) pada real berarti \(u=0\) atau \(v=0\), sebab jika \(u\ne0\), kalikan inversnya untuk memperoleh \(v=0\).
 
 ## 5. Register rumus dan kondisi
 

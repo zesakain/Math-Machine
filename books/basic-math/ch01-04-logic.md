@@ -1,6 +1,8 @@
 # Bab 1.4 — Logika, pembuktian, himpunan dan notasi
 
-Kamu telah belajar bahwa suatu persamaan dapat diubah tanpa mengubah himpunan solusinya, asalkan perubahan itu sah dan syaratnya dipertahankan. Sekarang kita akan belajar membaca alasan matematis itu sendiri. Mengapa sebuah contoh tidak membuktikan hukum umum? Apa perbedaan antara membuktikan sebuah implikasi dan membuktikan kebalikannya? Mengapa dua koleksi yang tampak berbeda bisa merupakan himpunan yang sama? Ini bukan bab tambahan tentang hafalan simbol. Ini adalah alat membaca semua bab berikutnya.
+Kamu telah belajar bahwa suatu persamaan dapat diubah tanpa mengubah himpunan solusinya, asalkan perubahan itu sah dan syaratnya dipertahankan. Sekarang kita akan belajar membaca alasan matematis itu sendiri. Mengapa sebuah contoh tidak membuktikan hukum umum?
+
+Apa perbedaan antara membuktikan sebuah implikasi dan membuktikan kebalikannya? Mengapa dua koleksi yang tampak berbeda bisa merupakan himpunan yang sama? Ini bukan bab tambahan tentang hafalan simbol. Ini adalah alat membaca semua bab berikutnya.
 
 **Prasyarat:** [Bab 0.2](ch00-02-arithmetic.md) (faktor dan paritas), [0.3](ch00-03-rational.md) (pecahan dan irasionalitas), [1.1](ch01-01-language.md) (objek dan simbol), [1.2](ch01-02-operation-laws.md) (hukum operasi), serta [1.3 A](ch01-03-equations.md) (persamaan dan domain). Tidak perlu mengenal kalkulus, logika simbolik lanjut atau pemrograman.
 
@@ -8,7 +10,9 @@ Kamu telah belajar bahwa suatu persamaan dapat diubah tanpa mengubah himpunan so
 
 ## 1. Membaca matematika bukan perlombaan menyelesaikan halaman
 
-Bayangkan kamu mulai membaca suatu pembuktian. Di tengahnya tertulis bahwa jumlah dua bilangan ganjil adalah genap. Kamu paham kalimat itu, tetapi belum yakin alasannya. Tidak perlu membaca seluruh buku dari awal lagi. Kembali ke definisi ganjil pada Bab 0.2. Misalkan kedua bilangan adalah $2r+1$ dan $2s+1$. Jumlahnya $2(r+s+1)$, sehingga merupakan kelipatan 2. Sekarang kamu bisa melanjutkan paragraf semula dengan satu kewajiban yang sudah dipenuhi.
+Bayangkan kamu mulai membaca suatu pembuktian. Di tengahnya tertulis bahwa jumlah dua bilangan ganjil adalah genap. Kamu paham kalimat itu, tetapi belum yakin alasannya. Tidak perlu membaca seluruh buku dari awal lagi. Kembali ke definisi ganjil pada Bab 0.2.
+
+Misalkan kedua bilangan adalah $2r+1$ dan $2s+1$. Jumlahnya $2(r+s+1)$, sehingga merupakan kelipatan 2. Sekarang kamu bisa melanjutkan paragraf semula dengan satu kewajiban yang sudah dipenuhi.
 
 Sebuah buku harus diurutkan berdasarkan halaman, tetapi hubungan antarkonsep tidak harus berbentuk satu garis. Gunakan tiga putaran:
 
@@ -16,7 +20,9 @@ Sebuah buku harus diurutkan berdasarkan halaman, tetapi hubungan antarkonsep tid
 2. **Pembacaan aktif:** ikuti setiap pernyataan; tandai kata yang belum didefinisikan; cari bab prasyarat ketika diperlukan. Berhenti jika sebuah langkah penting tidak mempunyai alasan. Kerjakan contoh tanpa melihat baris berikutnya. Jika terlalu sulit, baca bentuk yang lebih sederhana dahulu.
 3. **Konsolidasi:** tulis dengan bahasamu sendiri, lakukan latihan baru, dan jelaskan mengapa kondisi tertentu diperlukan. Kembali lagi ke bagian yang gagal, bukan hanya soal yang salah.
 
-Urutan buku adalah rute aman untuk membangun bukti secara sistematis, tetapi tidak menghalangi penjelajahan. Sebagai latihan, lihat [geometri 5.1](geometry/ch05-01-points-lines-distance.md) dan amati istilah jarak; kemudian kembali pada operasi bilangan yang menjadi alat ukurnya. Kamu boleh membaca hasil geometri sebelum dapat membuktikannya. Beri tanda **belum dibuktikan** apabila kamu masih menggunakannya sebagai motivasi. Tidak semua paragraf perlu dibaca dengan kecepatan sama: ulasan yang sudah dapat kamu jelaskan boleh dilewati; pernyataan baru perlu ditelaah.
+Urutan buku adalah rute aman untuk membangun bukti secara sistematis, tetapi tidak menghalangi penjelajahan. Sebagai latihan, lihat [geometri 5.1](geometry/ch05-01-points-lines-distance.md) dan amati istilah jarak; kemudian kembali pada operasi bilangan yang menjadi alat ukurnya.
+
+Kamu boleh membaca hasil geometri sebelum dapat membuktikannya. Beri tanda **belum dibuktikan** apabila kamu masih menggunakannya sebagai motivasi. Tidak semua paragraf perlu dibaca dengan kecepatan sama: ulasan yang sudah dapat kamu jelaskan boleh dilewati; pernyataan baru perlu ditelaah.
 
 Buat catatan dua kolom: di kiri langkah yang kamu baca, di kanan alasan dan prasyaratnya. Contoh: dari $3x=12$ ke $x=4$, alasannya membagi kedua ruas dengan 3, yang bukan nol. Jangan menulis "dipindah" saja jika itu menyembunyikan operasi. Catatan ini juga membantu menemukan kesalahan penulis, bukan hanya kesalahan pembaca.
 
@@ -63,7 +69,9 @@ a+b=5r+5s=5(r+s).
 
 Karena jumlah dua bilangan bulat masih bulat, definisi kelipatan berlaku pada $a+b$. Pembuktian memakai aturan yang sudah disediakan. Tidak ada kebutuhan mengukur benda untuk menetapkan hasil itu.
 
-Kita menggunakan logika klasik di buku ini: pada setiap penilaian lengkap, suatu proposisi bernilai benar atau salah, dan tidak keduanya. Ini adalah kerangka penalaran yang kita pilih; bukan klaim bahwa setiap pertanyaan dunia nyata mudah dijawab. Sebuah proposisi matematis bermakna bisa belum kita ketahui kebenarannya. Tidak mengetahui apakah $P$ benar berbeda dengan mengetahui $\neg P$ benar. Kebenaran suatu kalimat, bukti yang sudah dimiliki, dan tingkat keyakinan pribadi adalah hal berbeda.
+Kita menggunakan logika klasik di buku ini: pada setiap penilaian lengkap, suatu proposisi bernilai benar atau salah, dan tidak keduanya. Ini adalah kerangka penalaran yang kita pilih; bukan klaim bahwa setiap pertanyaan dunia nyata mudah dijawab.
+
+Sebuah proposisi matematis bermakna bisa belum kita ketahui kebenarannya. Tidak mengetahui apakah $P$ benar berbeda dengan mengetahui $\neg P$ benar. Kebenaran suatu kalimat, bukti yang sudah dimiliki, dan tingkat keyakinan pribadi adalah hal berbeda.
 
 ## 3. Kuantor: kapan sebuah kondisi menjadi klaim?
 
@@ -85,7 +93,11 @@ $\forall$ dibaca "untuk setiap"; $\exists$ dibaca "ada setidaknya satu". Tanda $
 
 **Kuantor universal** mengikat semua anggota domain; universal berarti mencakup keseluruhan (keluarga kata *universe*). **Kuantor eksistensial** memastikan keberadaan minimal satu anggota yang memenuhi syarat (keluarga kata *exist*, Latin *exsistere*). "Ada" tidak berarti "tepat satu". Untuk membuktikan keberadaan, memberi satu contoh sah cukup. Untuk menyatakan keunikan, perlu alasan bahwa tidak ada kandidat lain yang memenuhi. Misalnya $x^2=16$ mempunyai dua solusi real, $4$ dan $-4$; klaim keberadaan benar tetapi klaim tepat satu salah.
 
-Variabel yang sudah diikat oleh kuantor disebut **terikat**; variabel yang masih bergantung pada konteks luar disebut **bebas**. Misalkan $\exists x\in\mathbb R:\ x+y=3$. $x$ terikat, sedangkan $y$ bebas sampai dideklarasikan. Jika $y$ real tertentu, memilih $x=3-y$ selalu bekerja. Kita dapat menulis klaim lengkap: $\forall y\in\mathbb R,\exists x\in\mathbb R:\ x+y=3$. Perhatikan urutan kuantor. Jika ditukar menjadi $\exists x\in\mathbb R,\forall y\in\mathbb R:\ x+y=3$, klaim salah: $y=0$ memaksa $x=3$, sementara $y=1$ memaksa $x=2$. Tidak mungkin memilih satu $x$ yang sekaligus keduanya. Perbedaan ini kelak penting untuk definisi limit.
+Variabel yang sudah diikat oleh kuantor disebut **terikat**; variabel yang masih bergantung pada konteks luar disebut **bebas**. Misalkan $\exists x\in\mathbb R:\ x+y=3$. $x$ terikat, sedangkan $y$ bebas sampai dideklarasikan.
+
+Jika $y$ real tertentu, memilih $x=3-y$ selalu bekerja. Kita dapat menulis klaim lengkap: $\forall y\in\mathbb R,\exists x\in\mathbb R:\ x+y=3$. Perhatikan urutan kuantor. Jika ditukar menjadi $\exists x\in\mathbb R,\forall y\in\mathbb R:\ x+y=3$, klaim salah: $y=0$ memaksa $x=3$, sementara $y=1$ memaksa $x=2$.
+
+Tidak mungkin memilih satu $x$ yang sekaligus keduanya. Perbedaan ini kelak penting untuk definisi limit.
 
 ### Menegasikan tanpa membuang kasus batas
 
@@ -112,7 +124,9 @@ Apa negasi "semua anggota memenuhi $P$"? Bukan "semua gagal". Cukup ada satu yan
 
 **Alasan:** jika tidak ada satu pun objek yang gagal, semua objek memenuhi. Jika tidak ada satu pun objek yang memenuhi, setiap objek gagal. Kedua formulasi juga berlaku pada domain kosong: "semua memenuhi" tidak mempunyai penyangkal, sedangkan "ada yang memenuhi" salah karena tidak mempunyai saksi. Istilah **saksi** di sini adalah contoh konkret yang menegakkan klaim eksistensial; bukan kesaksian orang.
 
-Contoh: negasi "untuk setiap bilangan bulat $n$, $n^2>0$" ialah "ada bilangan bulat $n$ sehingga $n^2\le0$". Saksi $n=0$. Satu saksi ini membatalkan klaim universal asli. Kita menyebutnya **kontra-contoh** (*counterexample*): objek yang memenuhi domain tetapi melanggar kesimpulan klaim umum. Kata *counter-* bermakna melawan; contoh bukan penyangkal jika melanggar hipotesis sejak awal. Kredit etimologi [H12](../../REFERENCES.md#h12); untuk negasi relasi, R2 §2.2, hlm. 49.
+Contoh: negasi "untuk setiap bilangan bulat $n$, $n^2>0$" ialah "ada bilangan bulat $n$ sehingga $n^2\le0$". Saksi $n=0$. Satu saksi ini membatalkan klaim universal asli. Kita menyebutnya **kontra-contoh** (*counterexample*): objek yang memenuhi domain tetapi melanggar kesimpulan klaim umum.
+
+Kata *counter-* bermakna melawan; contoh bukan penyangkal jika melanggar hipotesis sejak awal. Kredit etimologi [H12](../../REFERENCES.md#h12); untuk negasi relasi, R2 §2.2, hlm. 49.
 
 ## 4. Implikasi: panah yang tidak boleh dibaca terbalik
 
@@ -127,7 +141,9 @@ Contoh: negasi "untuk setiap bilangan bulat $n$, $n^2>0$" ialah "ada bilangan bu
 | Salah | Benar | Benar |
 | Salah | Salah | Benar |
 
-Tabel ini adalah **konvensi makna** implikasi material, bukan hasil eksperimen. Mengapa dua baris terakhir benar? Implikasi hanya memasang tuntutan pada keadaan yang memenuhi hipotesis. Bila hipotesis gagal, keadaan tersebut tidak melanggar tuntutan. Tidak berarti kesimpulan itu telah terbukti. Misalkan semua kotak berisi tepat 12 benda jika tertutup rapat. Kotak yang terbuka dan berisi nol benda tidak menyangkal pernyataan tersebut; kotak tertutup yang berisi satu benda akan menyangkalnya. Contoh kotak hanya menggambarkan makna logis, bukan aturan fisika.
+Tabel ini adalah **konvensi makna** implikasi material, bukan hasil eksperimen. Mengapa dua baris terakhir benar? Implikasi hanya memasang tuntutan pada keadaan yang memenuhi hipotesis. Bila hipotesis gagal, keadaan tersebut tidak melanggar tuntutan.
+
+Tidak berarti kesimpulan itu telah terbukti. Misalkan semua kotak berisi tepat 12 benda jika tertutup rapat. Kotak yang terbuka dan berisi nol benda tidak menyangkal pernyataan tersebut; kotak tertutup yang berisi satu benda akan menyangkalnya. Contoh kotak hanya menggambarkan makna logis, bukan aturan fisika.
 
 ### Arah utama dan kebalikannya
 
@@ -142,7 +158,9 @@ Misalkan $n$ bulat, $P$: "$6\mid n$"; $Q$: "$3\mid n$". Notasi $d\mid n$ berarti
 
 Bukan hanya dua kalimat yang terdengar mirip. Kontraposisi ekuivalen dengan implikasi awal: kedua klaim salah persis ketika $P$ benar dan $Q$ salah. Konvers ekuivalen dengan invers, bukan otomatis dengan arah awal. Dalam bukti kamu boleh membuktikan kontraposisi daripada arah asli, tetapi tidak boleh membuktikan konvers saja dan menyatakan masalah selesai.
 
-Contoh geometri: setiap persegi mempunyai empat sudut siku-siku; tidak setiap bangun dengan empat sudut siku-siku merupakan persegi. Persegi panjang berukuran sisi 3 dan 7 adalah penyangkal arah balik. Kita memakai definisi intuitif persegi dan persegi panjang di sini; pembahasan konstruksi geometri akan dilakukan dalam domain yang sama. Jangan menggunakan gambar yang tampak persegi sebagai bukti bahwa sisi-sisinya sama panjang.
+Contoh geometri: setiap persegi mempunyai empat sudut siku-siku; tidak setiap bangun dengan empat sudut siku-siku merupakan persegi. Persegi panjang berukuran sisi 3 dan 7 adalah penyangkal arah balik. Kita memakai definisi intuitif persegi dan persegi panjang di sini; pembahasan konstruksi geometri akan dilakukan dalam domain yang sama.
+
+Jangan menggunakan gambar yang tampak persegi sebagai bukti bahwa sisi-sisinya sama panjang.
 
 ### Syarat perlu, syarat cukup, dan ekuivalensi
 
@@ -194,7 +212,9 @@ Bagian dalam kurung adalah bulat; hasilnya ganjil, jadi tidak genap. Kontraposis
 
 Tujuan: tidak ada bilangan bulat terbesar. Misalkan kebalikannya benar: ada bulat terbesar $M$. Karena $M$ bulat, $M+1$ juga bulat. Karena $1>0$, $M+1>M$. Ini berlawanan dengan hipotesis bahwa setiap bulat paling besar $M$. Jadi asumsi keberadaan bilangan bulat terbesar harus ditolak.
 
-Bentuk umum: untuk membuktikan $A$, andaikan $\neg A$. Gunakan asumsi itu, hasil terdahulu dan aturan deduksi hingga memperoleh dua klaim yang tidak dapat sama-sama benar. Dalam logika klasik, kita menyimpulkan $A$. Jika kontradiksi sebenarnya berasal dari premis palsu yang lain, bukti tidak sah. Jelaskan mana premis yang akan dilepas. Dalam [Bab 0.3](ch00-03-rational.md), bukti irasionalitas $\sqrt2$ memakai asumsi pecahan paling sederhana; hasil paritas menunjukkan kedua komponennya masih dapat dibagi 2, berlawanan dengan pemilihan bentuk paling sederhana.
+Bentuk umum: untuk membuktikan $A$, andaikan $\neg A$. Gunakan asumsi itu, hasil terdahulu dan aturan deduksi hingga memperoleh dua klaim yang tidak dapat sama-sama benar. Dalam logika klasik, kita menyimpulkan $A$. Jika kontradiksi sebenarnya berasal dari premis palsu yang lain, bukti tidak sah.
+
+Jelaskan mana premis yang akan dilepas. Dalam [Bab 0.3](ch00-03-rational.md), bukti irasionalitas $\sqrt2$ memakai asumsi pecahan paling sederhana; hasil paritas menunjukkan kedua komponennya masih dapat dibagi 2, berlawanan dengan pemilihan bentuk paling sederhana.
 
 ### Memilih metode dan membaca status suatu klaim
 
@@ -214,11 +234,21 @@ Jika ingin membuktikan "semua $x$ real dengan $x^2>4$ memenuhi $x>2$", jangan me
 
 Tanda $=$ untuk objek matematis dipakai ketika kedua sisi menunjukkan objek yang sama, meskipun bentuk penulisannya berbeda. $2/3$ dan $4/6$ adalah representasi bilangan rasional yang sama melalui definisi kesetaraan pecahan. Tetapi dua ruas garis di tempat berbeda tidak menjadi ruas garis yang sama hanya karena panjangnya sama.
 
-Contoh: ruas dari titik koordinat $(0,0)$ ke $(2,0)$ dan ruas dari $(0,3)$ ke $(2,3)$ memiliki panjang 2 dalam geometri Euclid. Ruas pertama memuat $(1,0)$; ruas kedua tidak. Jadi himpunan titiknya berbeda. Yang sama adalah panjang keduanya. Kedua ruas **kongruen** (*congruent*, Latin *congruere*, bersesuaian): salah satu dapat dipindahkan ke yang lain dengan transformasi pelestari jarak. Di sini perpindahannya adalah translasi tiga satuan pada arah vertikal; teori formal isometri dan kongruensi pada unit geometri berikutnya.
+Contoh: ruas dari titik koordinat $(0,0)$ ke $(2,0)$ dan ruas dari $(0,3)$ ke $(2,3)$ memiliki panjang 2 dalam geometri Euclid. Ruas pertama memuat $(1,0)$; ruas kedua tidak. Jadi himpunan titiknya berbeda. Yang sama adalah panjang keduanya.
 
-Serupa dengan dua segitiga yang bergeser: ukuran sisi dan luasnya bisa sama, bangunnya kongruen, tetapi lokasinya tidak sama. Dua lingkaran dengan jari-jari 4 dan pusat berbeda kongruen; bila pusatnya berbeda, lingkaran bukan himpunan titik yang sama. Lebih umum, dalam geometri Euclid dua lingkaran kongruen jika dan hanya jika jari-jarinya sama: translasi pusat menyelaraskan dua lingkaran berjari-jari sama; sebaliknya transformasi pelestari jarak mempertahankan jari-jari (setengah diameter). Ini sketsa dengan hasil geometri yang akan diformalkan pada unit transformasi. Ekuivalensi pernyataan juga lain: "$2x=8$" dan "$x=4$" mempunyai kondisi kebenaran yang sama untuk $x$ real, bukan rangkaian simbol yang sama.
+Kedua ruas **kongruen** (*congruent*, Latin *congruere*, bersesuaian): salah satu dapat dipindahkan ke yang lain dengan transformasi pelestari jarak. Di sini perpindahannya adalah translasi tiga satuan pada arah vertikal; teori formal isometri dan kongruensi pada unit geometri berikutnya.
 
-Kita perlu membedakan benda yang direpresentasikan dari objek representasinya. Sebuah ubin panjang 30 cm tidak identik dengan bilangan 30. Angka 30, satuan cm, definisi panjang serta prosedur pengukuran bersama-sama membentuk deskripsi fisik. Bila model mengasumsikan panjang tepat 30 cm, itu asumsi model. Meteran yang menunjukkan 30 cm adalah observasi dengan toleransi. Dari model dapat dideduksi keliling persegi dengan sisi 30 cm ialah 120 cm menggunakan aturan matematika; bukan jaminan pengukuran fisik akan persis 120 cm. Intuisi gambar sangat berguna untuk menemukan konjektur (*conjecture*, dari Latin *conicere*, menyatukan atau melempar bersama; dugaan yang hendak diuji); hasil deduktif ditetapkan dengan alasan selain penampilan gambar.
+Serupa dengan dua segitiga yang bergeser: ukuran sisi dan luasnya bisa sama, bangunnya kongruen, tetapi lokasinya tidak sama. Dua lingkaran dengan jari-jari 4 dan pusat berbeda kongruen; bila pusatnya berbeda, lingkaran bukan himpunan titik yang sama.
+
+Lebih umum, dalam geometri Euclid dua lingkaran kongruen jika dan hanya jika jari-jarinya sama: translasi pusat menyelaraskan dua lingkaran berjari-jari sama; sebaliknya transformasi pelestari jarak mempertahankan jari-jari (setengah diameter).
+
+Ini sketsa dengan hasil geometri yang akan diformalkan pada unit transformasi. Ekuivalensi pernyataan juga lain: "$2x=8$" dan "$x=4$" mempunyai kondisi kebenaran yang sama untuk $x$ real, bukan rangkaian simbol yang sama.
+
+Kita perlu membedakan benda yang direpresentasikan dari objek representasinya. Sebuah ubin panjang 30 cm tidak identik dengan bilangan 30. Angka 30, satuan cm, definisi panjang serta prosedur pengukuran bersama-sama membentuk deskripsi fisik.
+
+Bila model mengasumsikan panjang tepat 30 cm, itu asumsi model. Meteran yang menunjukkan 30 cm adalah observasi dengan toleransi. Dari model dapat dideduksi keliling persegi dengan sisi 30 cm ialah 120 cm menggunakan aturan matematika; bukan jaminan pengukuran fisik akan persis 120 cm.
+
+Intuisi gambar sangat berguna untuk menemukan konjektur (*conjecture*, dari Latin *conicere*, menyatukan atau melempar bersama; dugaan yang hendak diuji); hasil deduktif ditetapkan dengan alasan selain penampilan gambar.
 
 ## 7. Himpunan: dari kondisi ke kumpulan objek
 
@@ -226,7 +256,9 @@ Kita perlu membedakan benda yang direpresentasikan dari objek representasinya. S
 
 **Himpunan** (*set*) dipahami sebagai koleksi objek yang ditentukan melalui anggotanya. Kata Inggris *set* memiliki sejarah makna kelompok/kumpulan; tidak perlu menafsirkan setiap makna biasa sebagai definisi matematis. **Elemen/anggota** (*element*, Latin *elementum*) ialah objek yang termasuk. **Subset** atau himpunan bagian terdiri atas *sub-* (di bawah) dan *set*: semua anggota koleksi pertama merupakan anggota koleksi kedua.
 
-Kita memakai pengertian awal himpunan, tidak sedang membangun seluruh teori himpunan aksiomatik. Untuk koleksi yang didefinisikan di sini, domain dan syarat keanggotaan jelas. Notasi $\{2,4,6\}$ mendaftarkan tiga anggota. Tulis $2\in S$ bila 2 anggota $S$, $5\notin S$ bila bukan. Urutan dan pengulangan dalam daftar anggota tidak menentukan anggota baru; $\{2,4,6\}=\{6,2,4,4\}$.
+Kita memakai pengertian awal himpunan, tidak sedang membangun seluruh teori himpunan aksiomatik. Untuk koleksi yang didefinisikan di sini, domain dan syarat keanggotaan jelas. Notasi $\{2,4,6\}$ mendaftarkan tiga anggota.
+
+Tulis $2\in S$ bila 2 anggota $S$, $5\notin S$ bila bukan. Urutan dan pengulangan dalam daftar anggota tidak menentukan anggota baru; $\{2,4,6\}=\{6,2,4,4\}$.
 
 Perhatikan pembedaan:
 
@@ -242,13 +274,19 @@ A\subseteq B\quad\Longleftrightarrow\quad
 \forall x,\ (x\in A\Rightarrow x\in B).
 ```
 
-Kita mengizinkan $A=B$, sehingga selalu $A\subseteq A$. Himpunan bagian sejati memerlukan $A\subseteq B$ dan $A\ne B$, yang kita tulis $A\subsetneq B$. Jangan mencampurkan dua notasi; beberapa buku menggunakan $\subset$ dengan konvensi berbeda. Rantai $\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R$ mengikuti bahwa $n=n/1$ rasional untuk setiap bulat $n$ dan bilangan rasional termasuk real. Penyimpulan subset berantai: jika $x$ anggota koleksi pertama, maka ia anggota kedua, lalu ketiga. Ini adalah pembuktian, bukan gambar diagram saja.
+Kita mengizinkan $A=B$, sehingga selalu $A\subseteq A$. Himpunan bagian sejati memerlukan $A\subseteq B$ dan $A\ne B$, yang kita tulis $A\subsetneq B$. Jangan mencampurkan dua notasi; beberapa buku menggunakan $\subset$ dengan konvensi berbeda.
+
+Rantai $\mathbb Z\subseteq\mathbb Q\subseteq\mathbb R$ mengikuti bahwa $n=n/1$ rasional untuk setiap bulat $n$ dan bilangan rasional termasuk real. Penyimpulan subset berantai: jika $x$ anggota koleksi pertama, maka ia anggota kedua, lalu ketiga. Ini adalah pembuktian, bukan gambar diagram saja.
 
 ### Himpunan dengan syarat
 
 Tulis $\{x\in D:P(x)\}$ untuk semua anggota domain $D$ yang memenuhi kondisi $P(x)$. Contoh, $\{n\in\mathbb Z: 1<n<5\}=\{2,3,4\}$. Bila domain diganti menjadi real, kumpulan tersebut tidak sama: misalnya $2.5$ sekarang merupakan anggota. Deklarasikan domain walaupun ekspresi syaratnya sama.
 
-Himpunan kosong, ditulis $\varnothing$, tidak memiliki anggota. $\{x\in\mathbb R:x>2\text{ dan }x\le2\}=\varnothing$ karena kondisi bertentangan. Contoh lain $\{x\in\mathbb Q:x^2=2\}=\varnothing$ berdasarkan teorema irasionalitas. Pada real himpunan dengan persamaan sama tidak kosong. Contoh lain dengan pembatasan yang tersembunyi: $\{x\in\mathbb R:0<x<1,\ x/(x+1)=3/4\}$ kosong, sebab penyebut positif, sehingga $4x=3x+3$, memberi $x=3$ yang berada di luar interval. Berbeda dari klaim bahwa persamaan itu mustahil di semua real. $\varnothing\ne\{0\}$ karena himpunan kanan mempunyai satu anggota. $\varnothing\subseteq A$ untuk setiap himpunan $A$ karena tidak ada anggota kosong yang dapat melanggar syarat subset. Jangan menyimpulkan $\varnothing\in A$ dari fakta ini.
+Himpunan kosong, ditulis $\varnothing$, tidak memiliki anggota. $\{x\in\mathbb R:x>2\text{ dan }x\le2\}=\varnothing$ karena kondisi bertentangan. Contoh lain $\{x\in\mathbb Q:x^2=2\}=\varnothing$ berdasarkan teorema irasionalitas.
+
+Pada real himpunan dengan persamaan sama tidak kosong. Contoh lain dengan pembatasan yang tersembunyi: $\{x\in\mathbb R:0<x<1,\ x/(x+1)=3/4\}$ kosong, sebab penyebut positif, sehingga $4x=3x+3$, memberi $x=3$ yang berada di luar interval.
+
+Berbeda dari klaim bahwa persamaan itu mustahil di semua real. $\varnothing\ne\{0\}$ karena himpunan kanan mempunyai satu anggota. $\varnothing\subseteq A$ untuk setiap himpunan $A$ karena tidak ada anggota kosong yang dapat melanggar syarat subset. Jangan menyimpulkan $\varnothing\in A$ dari fakta ini.
 
 ### Kesamaan melalui dua inklusi
 
@@ -267,7 +305,9 @@ Arah pertama: ambil sembarang $u\in U$. Menurut definisi, $u=3x+2$ dengan $0\le 
 
 Arah kedua: ambil sembarang $v\in V$. Kita perlu **membuat** suatu $x$ yang sah dan memenuhi $3x+2=v$, bukan hanya berkata jelas. Pilih $x=(v-2)/3$. Dari $2\le v\le8$ didapat $0\le v-2\le6$, lalu $0\le x\le2$. Karena $3x+2=v$, objek $v$ berada di $U$. Ini membuktikan $V\subseteq U$, jadi $U=V$.
 
-Mengapa satu inklusi tidak cukup? $\{2,5\}\subseteq\{2,5,8\}$, tetapi 8 tidak berada di kiri. Bahkan jika nilai terbesar dan terkecil cocok, dua himpunan belum tentu sama. Pada contoh $U,V$ di atas, bila $x$ dibatasi bulat, hanya 2, 5 dan 8 yang dihasilkan, sedangkan $V$ tetap mencakup 3. Alasan arah balik gagal tepat saat kita membagi dan hasilnya tidak memenuhi domain bulat. Pemeriksaan ini menghubungkan bukti himpunan dengan pemodelan dan persamaan.
+Mengapa satu inklusi tidak cukup? $\{2,5\}\subseteq\{2,5,8\}$, tetapi 8 tidak berada di kiri. Bahkan jika nilai terbesar dan terkecil cocok, dua himpunan belum tentu sama. Pada contoh $U,V$ di atas, bila $x$ dibatasi bulat, hanya 2, 5 dan 8 yang dihasilkan, sedangkan $V$ tetap mencakup 3.
+
+Alasan arah balik gagal tepat saat kita membagi dan hasilnya tidak memenuhi domain bulat. Pemeriksaan ini menghubungkan bukti himpunan dengan pemodelan dan persamaan.
 
 ## 8. Indeks, posisi dan barisan berhingga
 
@@ -279,31 +319,49 @@ Nama yang berbeda tidak memaksa objek berbeda. Kalimat "ambil $a,b$ real" mengiz
 
 **Barisan** (*sequence*, Latin *sequi*, mengikuti) adalah objek berurutan. Secara tepat, sebuah barisan berhingga $x_1,\ldots,x_n$ memberikan satu nilai pada setiap posisi bulat dari 1 sampai $n$. Notasikan dengan tanda kurung $(x_1,\ldots,x_n)$ atau nyatakan jelas aturan indeksnya; berbeda dengan notasi himpunan yang mengabaikan posisi. Kadang indeks dimulai dari 0, sehingga $x_0,\ldots,x_n$ memiliki $n+1$ posisi, bukan $n$.
 
-Contoh aturan $a_j=3-(-1)^j$ untuk $j=0,1,2,3,4$. Dari $(-1)^0=1$, didapat $a_0=2$; pangkat ganjil memberi $a_1=4$; selanjutnya $(2,4,2,4,2)$. Indeks 0 dan 2 berbeda tetapi $a_0=a_2$. Himpunan nilainya hanya $\{2,4\}$; barisannya mempunyai lima posisi. Noncontoh sebuah barisan lengkap: hanya mengatakan "anggota 2 dan 4" tanpa urutan, panjang atau aturan posisi.
+Contoh aturan $a_j=3-(-1)^j$ untuk $j=0,1,2,3,4$. Dari $(-1)^0=1$, didapat $a_0=2$; pangkat ganjil memberi $a_1=4$; selanjutnya $(2,4,2,4,2)$. Indeks 0 dan 2 berbeda tetapi $a_0=a_2$. Himpunan nilainya hanya $\{2,4\}$; barisannya mempunyai lima posisi.
 
-Dalam polinomial, indeks menyimpan posisi koefisien. Tulis $p(t)=6t^4-3t^2+6t+8$. Bentuk lengkapnya $a_4t^4+a_3t^3+a_2t^2+a_1t+a_0$. Dengan membandingkan suku, $a_4=6$, $a_3=0$, $a_2=-3$, $a_1=6$, $a_0=8$. Barisan koefisien dalam urutan pangkat naik adalah $(8,6,-3,0,6)$. Suku pangkat tiga tidak tertulis bukan berarti posisinya tidak ada: koefisiennya nol. Jangan menghapus posisi nol jika barisan digunakan untuk merekonstruksi polinomial. Definisi derajat dan operasi polinomial akan diperdalam di Bab 3.1.
+Noncontoh sebuah barisan lengkap: hanya mengatakan "anggota 2 dan 4" tanpa urutan, panjang atau aturan posisi.
+
+Dalam polinomial, indeks menyimpan posisi koefisien. Tulis $p(t)=6t^4-3t^2+6t+8$. Bentuk lengkapnya $a_4t^4+a_3t^3+a_2t^2+a_1t+a_0$. Dengan membandingkan suku, $a_4=6$, $a_3=0$, $a_2=-3$, $a_1=6$, $a_0=8$. Barisan koefisien dalam urutan pangkat naik adalah $(8,6,-3,0,6)$.
+
+Suku pangkat tiga tidak tertulis bukan berarti posisinya tidak ada: koefisiennya nol. Jangan menghapus posisi nol jika barisan digunakan untuk merekonstruksi polinomial. Definisi derajat dan operasi polinomial akan diperdalam di Bab 3.1.
 
 ## 9. Notasi sebagai alat komunikasi, bukan dekorasi
 
 *Kredit:* R1, Interlude §5, hlm. 102. **Catatan edisi:** daftar isi cetak hlm. xiii mencantumkan §4 sebagai Notation, sedangkan tubuh edisi 1971 memiliki §4 Indices dan §5 Notation. Keduanya wajib dicakup; lihat [audit sumber](COVERAGE.md).
 
-Notasi (*notation*, Latin *notatio* dari *notare*, mencatat) adalah kesepakatan tanda untuk mewakili makna. Pemilihan bentuk adalah konvensi dan desain komunikasi; akibat matematis mengikuti definisi dan aturan, bukan penampilan hurufnya. Umumnya gunakan huruf kecil $x,y,a,b$ untuk bilangan, kapital $P,Q$ untuk titik, $m,n$ untuk bulat, $f,g$ untuk fungsi (aturan penetapan keluaran; dibangun lengkap di unit 12). Dalam teks logika saya juga memakai $P,Q$ untuk proposisi. Ini boleh pada paragraf yang berbeda dengan deklarasi jelas, tetapi tidak boleh membingungkan dengan titik pada argumen yang sama.
+Notasi (*notation*, Latin *notatio* dari *notare*, mencatat) adalah kesepakatan tanda untuk mewakili makna. Pemilihan bentuk adalah konvensi dan desain komunikasi; akibat matematis mengikuti definisi dan aturan, bukan penampilan hurufnya.
+
+Umumnya gunakan huruf kecil $x,y,a,b$ untuk bilangan, kapital $P,Q$ untuk titik, $m,n$ untuk bulat, $f,g$ untuk fungsi (aturan penetapan keluaran; dibangun lengkap di unit 12). Dalam teks logika saya juga memakai $P,Q$ untuk proposisi.
+
+Ini boleh pada paragraf yang berbeda dengan deklarasi jelas, tetapi tidak boleh membingungkan dengan titik pada argumen yang sama.
 
 Contoh buruk: "Ambil $P$ salah satu titik pada segitiga, $P$ benar jika $m$ genap, dan $m(P)=m$." Kita tidak tahu apakah $P$ terakhir titik, sudut, atau proposisi; $m$ dipakai sebagai bilangan dan sebagai operasi ukur.
 
-Perbaikan: "Ambil titik $T$ pada segitiga, sudut $\alpha$ di sudut tertentu segitiga, dan bulat $n$. Misalkan $E(n)$ berarti $n$ genap. Nyatakan ukuran sudut $\alpha$ dengan $\mu(\alpha)$ dalam derajat." Jika yang dimaksud ukuran numerik sudut sama dengan $n$, nyatakan $\mu(\alpha)=n$. Sekarang label tidak tumpang tindih. Tidak ada keharusan semua penulis memilih huruf Yunani yang sama; yang wajib ialah konsistensi lokal, deklarasi yang jelas, dan kesepahaman pembaca.
+Perbaikan: "Ambil titik $T$ pada segitiga, sudut $\alpha$ di sudut tertentu segitiga, dan bulat $n$. Misalkan $E(n)$ berarti $n$ genap. Nyatakan ukuran sudut $\alpha$ dengan $\mu(\alpha)$ dalam derajat." Jika yang dimaksud ukuran numerik sudut sama dengan $n$, nyatakan $\mu(\alpha)=n$.
 
-Tata letak juga mempunyai fungsi. Pisahkan definisi, hipotesis, langkah dan hasil. Gunakan kelompok persamaan yang memperlihatkan operasi, bukan deretan simbol yang sukar ditelusuri. Jangan meringkas sehingga kehilangan domain atau lingkup kuantor. Bila notasi buku terlalu padat atau ambigu, tulis ulang dengan legenda sendiri; uji apakah maknanya tetap sama. Menemukan dan memperbaiki kesalahan adalah bagian belajar. Kamu bukan diwajibkan mempercayai simbol hanya karena tercetak.
+Sekarang label tidak tumpang tindih. Tidak ada keharusan semua penulis memilih huruf Yunani yang sama; yang wajib ialah konsistensi lokal, deklarasi yang jelas, dan kesepahaman pembaca.
+
+Tata letak juga mempunyai fungsi. Pisahkan definisi, hipotesis, langkah dan hasil. Gunakan kelompok persamaan yang memperlihatkan operasi, bukan deretan simbol yang sukar ditelusuri. Jangan meringkas sehingga kehilangan domain atau lingkup kuantor.
+
+Bila notasi buku terlalu padat atau ambigu, tulis ulang dengan legenda sendiri; uji apakah maknanya tetap sama. Menemukan dan memperbaiki kesalahan adalah bagian belajar. Kamu bukan diwajibkan mempercayai simbol hanya karena tercetak.
 
 ## 10. Konsolidasi simbol operasi dan relasi
 
 *Kredit utama:* [R2](../../REFERENCES.md#r2), §2.2 hlm. 48–55 (sebelum §2.3), bersama kredit definisi di [Bab 1.1](ch01-01-language.md) dan prosedur [Bab 1.3 A–B](ch01-03-equations.md). Bagian ini memenuhi jenis latihan notasi dan operasi R2 yang perlu dituntaskan sebelum bab real.
 
-Variabel dapat berubah nilainya dalam domain peninjauan; konstanta adalah suatu nilai tertentu yang dipertahankan tetap pada konteks. Sebuah kotak memiliki massa tetap $M$ yang belum diketahui. Mencari $M$ tidak membuat massa berubah; ia konstanta tak diketahui pada pengukuran itu. Sebaliknya $t$ yang mencatat beberapa waktu mungkin variabel. Nama huruf saja tidak menentukan peran. Istilah *binary operation* (biner, Latin *bini*, dua-dua) menunjuk operasi yang menggunakan dua masukan. Penjumlahan adalah operasi biner pada real; pembagian memerlukan pengecualian penyebut nol, sehingga tidak terdefinisi pada seluruh pasangan real.
+Variabel dapat berubah nilainya dalam domain peninjauan; konstanta adalah suatu nilai tertentu yang dipertahankan tetap pada konteks. Sebuah kotak memiliki massa tetap $M$ yang belum diketahui. Mencari $M$ tidak membuat massa berubah; ia konstanta tak diketahui pada pengukuran itu.
 
-Perkalian $7x$, $7\cdot x$, $7(x)$, $(7)(x)$, $x\cdot7$ menyatakan nilai sama pada real; bentuk terakhir memakai komutativitas. Bisa juga ditulis $7\times x$, meski dalam aljabar tanda $\times$ mudah tertukar dengan huruf $x$. Jumlah $a+b$ dan $b+a$ sama karena komutativitas. Selisih $a-b$ umumnya tidak sama dengan $b-a$. Pembagian $a/b$, $a\div b$, $\frac ab$ mempunyai syarat $b\ne0$; pada penulisan pembagian bersusun, pembagi di kiri, yang dibagi di kanan tanda pembagian. Jangan mengubah posisi tanpa alasan.
+Sebaliknya $t$ yang mencatat beberapa waktu mungkin variabel. Nama huruf saja tidak menentukan peran. Istilah *binary operation* (biner, Latin *bini*, dua-dua) menunjuk operasi yang menggunakan dua masukan. Penjumlahan adalah operasi biner pada real; pembagian memerlukan pengecualian penyebut nol, sehingga tidak terdefinisi pada seluruh pasangan real.
 
-Aturan prioritas membakukan cara membaca, bukan teorema bahwa semua operasi bebas ditukar. Kelompok paling dalam diselesaikan dahulu, garis pecahan mengelompokkan pembilang dan penyebut secara terpisah, kemudian pemangkatan (detail lanjut Bab 2.3), kali dan bagi pada tingkat sama dari kiri ke kanan, lalu tambah dan kurang dari kiri ke kanan. Tanda kurung biasa, siku, dan kurawal dapat digunakan untuk pengelompokan ekspresi jika konteksnya jelas; kurawal pada notasi himpunan berbeda perannya.
+Perkalian $7x$, $7\cdot x$, $7(x)$, $(7)(x)$, $x\cdot7$ menyatakan nilai sama pada real; bentuk terakhir memakai komutativitas. Bisa juga ditulis $7\times x$, meski dalam aljabar tanda $\times$ mudah tertukar dengan huruf $x$.
+
+Jumlah $a+b$ dan $b+a$ sama karena komutativitas. Selisih $a-b$ umumnya tidak sama dengan $b-a$. Pembagian $a/b$, $a\div b$, $\frac ab$ mempunyai syarat $b\ne0$; pada penulisan pembagian bersusun, pembagi di kiri, yang dibagi di kanan tanda pembagian. Jangan mengubah posisi tanpa alasan.
+
+Aturan prioritas membakukan cara membaca, bukan teorema bahwa semua operasi bebas ditukar. Kelompok paling dalam diselesaikan dahulu, garis pecahan mengelompokkan pembilang dan penyebut secara terpisah, kemudian pemangkatan (detail lanjut Bab 2.3), kali dan bagi pada tingkat sama dari kiri ke kanan, lalu tambah dan kurang dari kiri ke kanan.
+
+Tanda kurung biasa, siku, dan kurawal dapat digunakan untuk pengelompokan ekspresi jika konteksnya jelas; kurawal pada notasi himpunan berbeda perannya.
 
 Contoh lengkap:
 
@@ -318,7 +376,9 @@ Contoh lengkap:
 
 Penyebut akhir 6 bukan nol. Contoh lain, $48\div4\cdot3=(48\div4)\cdot3=36$; membaca $48\div(4\cdot3)$ memberi 4, tetapi ini ekspresi lain. $19-8+2=13$, bukan 9. Untuk desimal, $2.4(1.5+0.5)=4.8$; untuk pecahan, $2(3/4-1/6)+1/3=2(7/12)+1/3=3/2$. Nol pada faktor legal seperti $0(2+3)=0$, tetapi $0/0$ tidak didefinisikan.
 
-Jika diberikan formula hitungan, tugas evaluasi aritmetis tidak sama dengan membuktikan formula. Contoh: sebuah soal mengatakan banyak urutan tiga benda berbeda adalah $3\cdot2\cdot1$. Evaluasi menghasilkan 6. Soal lain memberikan model peluang $1-\frac{4\cdot3\cdot2}{4\cdot4\cdot4} = 1-\frac{24}{64}=\frac58$. Di sini formula diberikan, bukan diturunkan sebagai teori peluang. Peluang adalah ukuran numerik kejadian pada model acak, kata *probability* dari keluarga *probable/probare* (lihat *proof*); pengetahuan tentang formula sebenarnya membutuhkan asumsi model. Jangan mengira setiap pecahan dari hitungan adalah peluang yang sah tanpa model.
+Jika diberikan formula hitungan, tugas evaluasi aritmetis tidak sama dengan membuktikan formula. Contoh: sebuah soal mengatakan banyak urutan tiga benda berbeda adalah $3\cdot2\cdot1$. Evaluasi menghasilkan 6. Soal lain memberikan model peluang $1-\frac{4\cdot3\cdot2}{4\cdot4\cdot4} = 1-\frac{24}{64}=\frac58$.
+
+Di sini formula diberikan, bukan diturunkan sebagai teori peluang. Peluang adalah ukuran numerik kejadian pada model acak, kata *probability* dari keluarga *probable/probare* (lihat *proof*); pengetahuan tentang formula sebenarnya membutuhkan asumsi model. Jangan mengira setiap pecahan dari hitungan adalah peluang yang sah tanpa model.
 
 ## 11. Latihan bertingkat
 
@@ -463,7 +523,9 @@ Nilai latihan evaluasi: setiap nomor dua poin (1 untuk konsep, 1 untuk alasan at
 
 ## 14. Ringkasan dan jejak sumber
 
-Bab ini mencakup lima bagian Interlude R1 (cara membaca; logika; himpunan; indeks; notasi), dan melengkapi R2 §2.2 bersama Bab 1.1 serta 1.3 A–B. Kamu kini bisa menyatakan kapan pernyataan lengkap, memberi alasan umum, membuat penyangkal, memisahkan objek dari ukurannya, mempertahankan domain, membuktikan dua inklusi, dan membaca data berindeks. Kita tidak mengklaim telah membangun fondasi aksiomatik teori himpunan, teori urutan real atau kalkulus. Sesudah memahami arti syarat dan bukti, berikutnya kita belajar sistem bilangan real secara lebih terstruktur.
+Bab ini mencakup lima bagian Interlude R1 (cara membaca; logika; himpunan; indeks; notasi), dan melengkapi R2 §2.2 bersama Bab 1.1 serta 1.3 A–B. Kamu kini bisa menyatakan kapan pernyataan lengkap, memberi alasan umum, membuat penyangkal, memisahkan objek dari ukurannya, mempertahankan domain, membuktikan dua inklusi, dan membaca data berindeks.
+
+Kita tidak mengklaim telah membangun fondasi aksiomatik teori himpunan, teori urutan real atau kalkulus. Sesudah memahami arti syarat dan bukti, berikutnya kita belajar sistem bilangan real secara lebih terstruktur.
 
 - [R1](../../REFERENCES.md#r1), Serge Lang, *Basic Mathematics*, Addison-Wesley, 1971. Seluruh Interlude §§1–5: hlm. 93–102, dengan batas §1 hlm. 94 sebelum §2, §3 hlm. 99–100 sebelum §4, §4 hlm. 100–101 dan §5 hlm. 102. Materi diperiksa dari teks, bukan hanya TOC.
 - [R2](../../REFERENCES.md#r2), Ellis–Burzynski, *Elementary Algebra*, Connexions revisi 2009 (PDF 2010), §2.2 hlm. 48–55 sampai sebelum §2.3. Kredit teknik dan cakupan aritmetika serta notasi. Semua latihan bab ini disusun baru.

@@ -109,209 +109,209 @@ Kredit: [R2 Ellis–Burzynski §§8.7 hlm. 591–600, jawaban 648–649](../../R
 
 Untuk 1–102 selesaikan persamaan rasional menggunakan LCD dan domain asli. Untuk 103–115, isolasi target literal dan uji kasus nol. Sisanya review.
 
-1. $\\frac{x + 1}{3}+\\frac{2 x - 1}{4}=\\frac{2}{3}$
+1. $\frac{x + 1}{3}+\frac{2 x - 1}{4}=\frac{2}{3}$
 
-2. $\\frac{x + 2}{4}+\\frac{2 x - 2}{5}=\\frac{3}{4}$
+2. $\frac{x + 2}{4}+\frac{2 x - 2}{5}=\frac{3}{4}$
 
-3. $\\frac{x + 3}{5}+\\frac{2 x - 3}{6}=\\frac{4}{5}$
+3. $\frac{x + 3}{5}+\frac{2 x - 3}{6}=\frac{4}{5}$
 
-4. $\\frac{x + 4}{6}+\\frac{2 x - 4}{7}=\\frac{5}{2}$
+4. $\frac{x + 4}{6}+\frac{2 x - 4}{7}=\frac{5}{2}$
 
-5. $\\frac{x + 5}{2}+\\frac{2 x - 5}{8}=\\frac{6}{3}$
+5. $\frac{x + 5}{2}+\frac{2 x - 5}{8}=\frac{6}{3}$
 
-6. $\\frac{x + 6}{3}+\\frac{2 x - 6}{9}=\\frac{7}{4}$
+6. $\frac{x + 6}{3}+\frac{2 x - 6}{9}=\frac{7}{4}$
 
-7. $\\frac{x + 7}{4}+\\frac{2 x - 7}{3}=\\frac{8}{5}$
+7. $\frac{x + 7}{4}+\frac{2 x - 7}{3}=\frac{8}{5}$
 
-8. $\\frac{x + 8}{5}+\\frac{2 x - 8}{4}=\\frac{9}{2}$
+8. $\frac{x + 8}{5}+\frac{2 x - 8}{4}=\frac{9}{2}$
 
-9. $\\frac{x + 9}{6}+\\frac{2 x - 9}{5}=\\frac{10}{3}$
+9. $\frac{x + 9}{6}+\frac{2 x - 9}{5}=\frac{10}{3}$
 
-10. $\\frac{x + 10}{2}+\\frac{2 x - 10}{6}=\\frac{11}{4}$
+10. $\frac{x + 10}{2}+\frac{2 x - 10}{6}=\frac{11}{4}$
 
-11. $\\frac{x + 11}{3}+\\frac{2 x - 11}{7}=\\frac{12}{5}$
+11. $\frac{x + 11}{3}+\frac{2 x - 11}{7}=\frac{12}{5}$
 
-12. $\\frac{x + 12}{4}+\\frac{2 x - 12}{8}=\\frac{13}{2}$
+12. $\frac{x + 12}{4}+\frac{2 x - 12}{8}=\frac{13}{2}$
 
-13. $\\frac{x + 13}{5}+\\frac{2 x - 13}{9}=\\frac{14}{3}$
+13. $\frac{x + 13}{5}+\frac{2 x - 13}{9}=\frac{14}{3}$
 
-14. $\\frac{x + 14}{6}+\\frac{2 x - 14}{3}=\\frac{15}{4}$
+14. $\frac{x + 14}{6}+\frac{2 x - 14}{3}=\frac{15}{4}$
 
-15. $\\frac{x + 15}{2}+\\frac{2 x - 15}{4}=\\frac{16}{5}$
+15. $\frac{x + 15}{2}+\frac{2 x - 15}{4}=\frac{16}{5}$
 
-16. $\\frac{x + 16}{3}+\\frac{2 x - 16}{5}=\\frac{17}{2}$
+16. $\frac{x + 16}{3}+\frac{2 x - 16}{5}=\frac{17}{2}$
 
-17. $\\frac{x + 17}{4}+\\frac{2 x - 17}{6}=\\frac{18}{3}$
+17. $\frac{x + 17}{4}+\frac{2 x - 17}{6}=\frac{18}{3}$
 
-18. $\\frac{x + 18}{5}+\\frac{2 x - 18}{7}=\\frac{19}{4}$
+18. $\frac{x + 18}{5}+\frac{2 x - 18}{7}=\frac{19}{4}$
 
-19. $\\frac{x + 19}{6}+\\frac{2 x - 19}{8}=\\frac{20}{5}$
+19. $\frac{x + 19}{6}+\frac{2 x - 19}{8}=\frac{20}{5}$
 
-20. $\\frac{x + 20}{2}+\\frac{2 x - 20}{9}=\\frac{21}{2}$
+20. $\frac{x + 20}{2}+\frac{2 x - 20}{9}=\frac{21}{2}$
 
-21. $\\frac{x + 21}{3}+\\frac{2 x - 21}{3}=\\frac{22}{3}$
+21. $\frac{x + 21}{3}+\frac{2 x - 21}{3}=\frac{22}{3}$
 
-22. $\\frac{x + 22}{4}+\\frac{2 x - 22}{4}=\\frac{23}{4}$
+22. $\frac{x + 22}{4}+\frac{2 x - 22}{4}=\frac{23}{4}$
 
-23. $\\frac{3}{x - 2}=\\frac{2}{x + 3}$
+23. $\frac{3}{x - 2}=\frac{2}{x + 3}$
 
-24. $\\frac{4}{x - 3}=\\frac{3}{x + 4}$
+24. $\frac{4}{x - 3}=\frac{3}{x + 4}$
 
-25. $\\frac{5}{x - 4}=\\frac{4}{x + 5}$
+25. $\frac{5}{x - 4}=\frac{4}{x + 5}$
 
-26. $\\frac{6}{x - 5}=\\frac{1}{x + 6}$
+26. $\frac{6}{x - 5}=\frac{1}{x + 6}$
 
-27. $\\frac{7}{x - 6}=\\frac{2}{x + 2}$
+27. $\frac{7}{x - 6}=\frac{2}{x + 2}$
 
-28. $\\frac{8}{x - 7}=\\frac{3}{x + 3}$
+28. $\frac{8}{x - 7}=\frac{3}{x + 3}$
 
-29. $\\frac{9}{x - 1}=\\frac{4}{x + 4}$
+29. $\frac{9}{x - 1}=\frac{4}{x + 4}$
 
-30. $\\frac{10}{x - 2}=\\frac{1}{x + 5}$
+30. $\frac{10}{x - 2}=\frac{1}{x + 5}$
 
-31. $\\frac{11}{x - 3}=\\frac{2}{x + 6}$
+31. $\frac{11}{x - 3}=\frac{2}{x + 6}$
 
-32. $\\frac{12}{x - 4}=\\frac{3}{x + 2}$
+32. $\frac{12}{x - 4}=\frac{3}{x + 2}$
 
-33. $\\frac{13}{x - 5}=\\frac{4}{x + 3}$
+33. $\frac{13}{x - 5}=\frac{4}{x + 3}$
 
-34. $\\frac{14}{x - 6}=\\frac{1}{x + 4}$
+34. $\frac{14}{x - 6}=\frac{1}{x + 4}$
 
-35. $\\frac{15}{x - 7}=\\frac{2}{x + 5}$
+35. $\frac{15}{x - 7}=\frac{2}{x + 5}$
 
-36. $\\frac{16}{x - 1}=\\frac{3}{x + 6}$
+36. $\frac{16}{x - 1}=\frac{3}{x + 6}$
 
-37. $\\frac{17}{x - 2}=\\frac{4}{x + 2}$
+37. $\frac{17}{x - 2}=\frac{4}{x + 2}$
 
-38. $\\frac{18}{x - 3}=\\frac{1}{x + 3}$
+38. $\frac{18}{x - 3}=\frac{1}{x + 3}$
 
-39. $\\frac{19}{x - 4}=\\frac{2}{x + 4}$
+39. $\frac{19}{x - 4}=\frac{2}{x + 4}$
 
-40. $\\frac{20}{x - 5}=\\frac{3}{x + 5}$
+40. $\frac{20}{x - 5}=\frac{3}{x + 5}$
 
-41. $\\frac{21}{x - 6}=\\frac{4}{x + 6}$
+41. $\frac{21}{x - 6}=\frac{4}{x + 6}$
 
-42. $\\frac{22}{x - 7}=\\frac{1}{x + 2}$
+42. $\frac{22}{x - 7}=\frac{1}{x + 2}$
 
-43. $\\frac{23}{x - 1}=\\frac{2}{x + 3}$
+43. $\frac{23}{x - 1}=\frac{2}{x + 3}$
 
-44. $\\frac{24}{x - 2}=\\frac{3}{x + 4}$
+44. $\frac{24}{x - 2}=\frac{3}{x + 4}$
 
-45. $\\frac{3}{x - 2}+\\frac{x + 1}{x + 4}=\\frac{x^{2} - x + 1}{x^{2} + 2 x - 8}$
+45. $\frac{3}{x - 2}+\frac{x + 1}{x + 4}=\frac{x^{2} - x + 1}{x^{2} + 2 x - 8}$
 
-46. $\\frac{4}{x - 3}+\\frac{x + 2}{x + 5}=\\frac{x^{2} + 2}{x^{2} + 2 x - 15}$
+46. $\frac{4}{x - 3}+\frac{x + 2}{x + 5}=\frac{x^{2} + 2}{x^{2} + 2 x - 15}$
 
-47. $\\frac{5}{x - 4}+\\frac{x + 3}{x + 6}=\\frac{x^{2} + x + 3}{x^{2} + 2 x - 24}$
+47. $\frac{5}{x - 4}+\frac{x + 3}{x + 6}=\frac{x^{2} + x + 3}{x^{2} + 2 x - 24}$
 
-48. $\\frac{6}{x - 5}+\\frac{x + 4}{x + 7}=\\frac{x^{2} - 2 x + 4}{x^{2} + 2 x - 35}$
+48. $\frac{6}{x - 5}+\frac{x + 4}{x + 7}=\frac{x^{2} - 2 x + 4}{x^{2} + 2 x - 35}$
 
-49. $\\frac{7}{x - 1}+\\frac{x + 5}{x + 8}=\\frac{x^{2} - x + 5}{x^{2} + 7 x - 8}$
+49. $\frac{7}{x - 1}+\frac{x + 5}{x + 8}=\frac{x^{2} - x + 5}{x^{2} + 7 x - 8}$
 
-50. $\\frac{8}{x - 2}+\\frac{x + 6}{x + 9}=\\frac{x^{2} + 6}{x^{2} + 7 x - 18}$
+50. $\frac{8}{x - 2}+\frac{x + 6}{x + 9}=\frac{x^{2} + 6}{x^{2} + 7 x - 18}$
 
-51. $\\frac{9}{x - 3}+\\frac{x + 7}{x + 3}=\\frac{x^{2} + x + 7}{x^{2} - 9}$
+51. $\frac{9}{x - 3}+\frac{x + 7}{x + 3}=\frac{x^{2} + x + 7}{x^{2} - 9}$
 
-52. $\\frac{10}{x - 4}+\\frac{x + 8}{x + 4}=\\frac{x^{2} - 2 x + 8}{x^{2} - 16}$
+52. $\frac{10}{x - 4}+\frac{x + 8}{x + 4}=\frac{x^{2} - 2 x + 8}{x^{2} - 16}$
 
-53. $\\frac{11}{x - 5}+\\frac{x + 9}{x + 5}=\\frac{x^{2} - x + 9}{x^{2} - 25}$
+53. $\frac{11}{x - 5}+\frac{x + 9}{x + 5}=\frac{x^{2} - x + 9}{x^{2} - 25}$
 
-54. $\\frac{12}{x - 1}+\\frac{x + 10}{x + 6}=\\frac{x^{2} + 10}{x^{2} + 5 x - 6}$
+54. $\frac{12}{x - 1}+\frac{x + 10}{x + 6}=\frac{x^{2} + 10}{x^{2} + 5 x - 6}$
 
-55. $\\frac{13}{x - 2}+\\frac{x + 11}{x + 7}=\\frac{x^{2} + x + 11}{x^{2} + 5 x - 14}$
+55. $\frac{13}{x - 2}+\frac{x + 11}{x + 7}=\frac{x^{2} + x + 11}{x^{2} + 5 x - 14}$
 
-56. $\\frac{14}{x - 3}+\\frac{x + 12}{x + 8}=\\frac{x^{2} - 2 x + 12}{x^{2} + 5 x - 24}$
+56. $\frac{14}{x - 3}+\frac{x + 12}{x + 8}=\frac{x^{2} - 2 x + 12}{x^{2} + 5 x - 24}$
 
-57. $\\frac{15}{x - 4}+\\frac{x + 13}{x + 9}=\\frac{x^{2} - x + 13}{x^{2} + 5 x - 36}$
+57. $\frac{15}{x - 4}+\frac{x + 13}{x + 9}=\frac{x^{2} - x + 13}{x^{2} + 5 x - 36}$
 
-58. $\\frac{16}{x - 5}+\\frac{x + 14}{x + 3}=\\frac{x^{2} + 14}{x^{2} - 2 x - 15}$
+58. $\frac{16}{x - 5}+\frac{x + 14}{x + 3}=\frac{x^{2} + 14}{x^{2} - 2 x - 15}$
 
-59. $\\frac{17}{x - 1}+\\frac{x + 15}{x + 4}=\\frac{x^{2} + x + 15}{x^{2} + 3 x - 4}$
+59. $\frac{17}{x - 1}+\frac{x + 15}{x + 4}=\frac{x^{2} + x + 15}{x^{2} + 3 x - 4}$
 
-60. $\\frac{18}{x - 2}+\\frac{x + 16}{x + 5}=\\frac{x^{2} - 2 x + 16}{x^{2} + 3 x - 10}$
+60. $\frac{18}{x - 2}+\frac{x + 16}{x + 5}=\frac{x^{2} - 2 x + 16}{x^{2} + 3 x - 10}$
 
-61. $\\frac{19}{x - 3}+\\frac{x + 17}{x + 6}=\\frac{x^{2} - x + 17}{x^{2} + 3 x - 18}$
+61. $\frac{19}{x - 3}+\frac{x + 17}{x + 6}=\frac{x^{2} - x + 17}{x^{2} + 3 x - 18}$
 
-62. $\\frac{20}{x - 4}+\\frac{x + 18}{x + 7}=\\frac{x^{2} + 18}{x^{2} + 3 x - 28}$
+62. $\frac{20}{x - 4}+\frac{x + 18}{x + 7}=\frac{x^{2} + 18}{x^{2} + 3 x - 28}$
 
-63. $\\frac{6}{x^{2}}+\\frac{-1}{x}=1$
+63. $\frac{6}{x^{2}}+\frac{-1}{x}=1$
 
-64. $\\frac{12}{x^{2}}+\\frac{-1}{x}=1$
+64. $\frac{12}{x^{2}}+\frac{-1}{x}=1$
 
-65. $\\frac{20}{x^{2}}+\\frac{-1}{x}=1$
+65. $\frac{20}{x^{2}}+\frac{-1}{x}=1$
 
-66. $\\frac{30}{x^{2}}+\\frac{-1}{x}=1$
+66. $\frac{30}{x^{2}}+\frac{-1}{x}=1$
 
-67. $\\frac{42}{x^{2}}+\\frac{-1}{x}=1$
+67. $\frac{42}{x^{2}}+\frac{-1}{x}=1$
 
-68. $\\frac{8}{x^{2}}+\\frac{-7}{x}=1$
+68. $\frac{8}{x^{2}}+\frac{-7}{x}=1$
 
-69. $\\frac{4}{x^{2}}+\\frac{0}{x}=1$
+69. $\frac{4}{x^{2}}+\frac{0}{x}=1$
 
-70. $\\frac{9}{x^{2}}+\\frac{0}{x}=1$
+70. $\frac{9}{x^{2}}+\frac{0}{x}=1$
 
-71. $\\frac{16}{x^{2}}+\\frac{0}{x}=1$
+71. $\frac{16}{x^{2}}+\frac{0}{x}=1$
 
-72. $\\frac{25}{x^{2}}+\\frac{0}{x}=1$
+72. $\frac{25}{x^{2}}+\frac{0}{x}=1$
 
-73. $\\frac{36}{x^{2}}+\\frac{0}{x}=1$
+73. $\frac{36}{x^{2}}+\frac{0}{x}=1$
 
-74. $\\frac{7}{x^{2}}+\\frac{-6}{x}=1$
+74. $\frac{7}{x^{2}}+\frac{-6}{x}=1$
 
-75. $\\frac{16}{x^{2}}+\\frac{-6}{x}=1$
+75. $\frac{16}{x^{2}}+\frac{-6}{x}=1$
 
-76. $\\frac{6}{x^{2}}+\\frac{1}{x}=1$
+76. $\frac{6}{x^{2}}+\frac{1}{x}=1$
 
-77. $\\frac{12}{x^{2}}+\\frac{1}{x}=1$
+77. $\frac{12}{x^{2}}+\frac{1}{x}=1$
 
-78. $\\frac{20}{x^{2}}+\\frac{1}{x}=1$
+78. $\frac{20}{x^{2}}+\frac{1}{x}=1$
 
-79. $\\frac{2 x}{x - 2}=1+\\frac{2}{x - 2}$
+79. $\frac{2 x}{x - 2}=1+\frac{2}{x - 2}$
 
-80. $\\frac{2}{x - 3}=\\frac{3}{x - 3}$
+80. $\frac{2}{x - 3}=\frac{3}{x - 3}$
 
-81. $\\frac{x^{2} - 16}{x - 4}=6$
+81. $\frac{x^{2} - 16}{x - 4}=6$
 
-82. $\\frac{x^{2} - 25}{x - 5}=x + 5$
+82. $\frac{x^{2} - 25}{x - 5}=x + 5$
 
-83. $\\frac{2 x}{x - 6}=1+\\frac{6}{x - 6}$
+83. $\frac{2 x}{x - 6}=1+\frac{6}{x - 6}$
 
-84. $\\frac{6}{x - 1}=\\frac{7}{x - 1}$
+84. $\frac{6}{x - 1}=\frac{7}{x - 1}$
 
-85. $\\frac{x^{2} - 4}{x - 2}=10$
+85. $\frac{x^{2} - 4}{x - 2}=10$
 
-86. $\\frac{x^{2} - 9}{x - 3}=x + 3$
+86. $\frac{x^{2} - 9}{x - 3}=x + 3$
 
-87. $\\frac{2 x}{x - 4}=1+\\frac{4}{x - 4}$
+87. $\frac{2 x}{x - 4}=1+\frac{4}{x - 4}$
 
-88. $\\frac{10}{x - 5}=\\frac{11}{x - 5}$
+88. $\frac{10}{x - 5}=\frac{11}{x - 5}$
 
-89. $\\frac{x^{2} - 36}{x - 6}=14$
+89. $\frac{x^{2} - 36}{x - 6}=14$
 
-90. $\\frac{x^{2} - 1}{x - 1}=x + 1$
+90. $\frac{x^{2} - 1}{x - 1}=x + 1$
 
-91. $\\frac{2}{x - 2}+\\frac{2}{x + 3}=\\frac{3}{2}$
+91. $\frac{2}{x - 2}+\frac{2}{x + 3}=\frac{3}{2}$
 
-92. $\\frac{3}{x - 3}+\\frac{3}{x + 4}=\\frac{4}{3}$
+92. $\frac{3}{x - 3}+\frac{3}{x + 4}=\frac{4}{3}$
 
-93. $\\frac{4}{x - 4}+\\frac{1}{x + 5}=\\frac{5}{4}$
+93. $\frac{4}{x - 4}+\frac{1}{x + 5}=\frac{5}{4}$
 
-94. $\\frac{5}{x - 5}+\\frac{2}{x + 2}=6$
+94. $\frac{5}{x - 5}+\frac{2}{x + 2}=6$
 
-95. $\\frac{6}{x - 1}+\\frac{3}{x + 3}=\\frac{7}{2}$
+95. $\frac{6}{x - 1}+\frac{3}{x + 3}=\frac{7}{2}$
 
-96. $\\frac{7}{x - 2}+\\frac{1}{x + 4}=\\frac{8}{3}$
+96. $\frac{7}{x - 2}+\frac{1}{x + 4}=\frac{8}{3}$
 
-97. $\\frac{8}{x - 3}+\\frac{2}{x + 5}=\\frac{2}{4}$
+97. $\frac{8}{x - 3}+\frac{2}{x + 5}=\frac{2}{4}$
 
-98. $\\frac{9}{x - 4}+\\frac{3}{x + 2}=3$
+98. $\frac{9}{x - 4}+\frac{3}{x + 2}=3$
 
-99. $\\frac{10}{x - 5}+\\frac{1}{x + 3}=\\frac{4}{2}$
+99. $\frac{10}{x - 5}+\frac{1}{x + 3}=\frac{4}{2}$
 
-100. $\\frac{11}{x - 1}+\\frac{2}{x + 4}=\\frac{5}{3}$
+100. $\frac{11}{x - 1}+\frac{2}{x + 4}=\frac{5}{3}$
 
-101. $\\frac{12}{x - 2}+\\frac{3}{x + 5}=\\frac{6}{4}$
+101. $\frac{12}{x - 2}+\frac{3}{x + 5}=\frac{6}{4}$
 
-102. $\\frac{13}{x - 3}+\\frac{1}{x + 2}=7$
+102. $\frac{13}{x - 3}+\frac{1}{x + 2}=7$
 
 103. $U=kAB/D$ untuk $D$.
 
@@ -395,165 +395,165 @@ Untuk 1–102 selesaikan persamaan rasional menggunakan LCD dan domain asli. Unt
 
 22. $\mathcal D=\mathbb R$. LCD $4$ memberi $3 x - 23=0$. Kandidat $\left\{\frac{23}{3}\right\}$, solusi $\left\{\frac{23}{3}\right\}$.
 
-23. $\mathcal D=\mathbb R\\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
+23. $\mathcal D=\mathbb R\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
 
-24. $\mathcal D=\mathbb R\\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $x + 25=0$. Kandidat $\left\{-25\right\}$, solusi $\left\{-25\right\}$.
+24. $\mathcal D=\mathbb R\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $x + 25=0$. Kandidat $\left\{-25\right\}$, solusi $\left\{-25\right\}$.
 
-25. $\mathcal D=\mathbb R\\setminus \left\{-5, 4\right\}$. LCD $x^{2} + x - 20$ memberi $x + 41=0$. Kandidat $\left\{-41\right\}$, solusi $\left\{-41\right\}$.
+25. $\mathcal D=\mathbb R\setminus \left\{-5, 4\right\}$. LCD $x^{2} + x - 20$ memberi $x + 41=0$. Kandidat $\left\{-41\right\}$, solusi $\left\{-41\right\}$.
 
-26. $\mathcal D=\mathbb R\\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $5 x + 41=0$. Kandidat $\left\{- \frac{41}{5}\right\}$, solusi $\left\{- \frac{41}{5}\right\}$.
+26. $\mathcal D=\mathbb R\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $5 x + 41=0$. Kandidat $\left\{- \frac{41}{5}\right\}$, solusi $\left\{- \frac{41}{5}\right\}$.
 
-27. $\mathcal D=\mathbb R\\setminus \left\{-2, 6\right\}$. LCD $x^{2} - 4 x - 12$ memberi $5 x + 26=0$. Kandidat $\left\{- \frac{26}{5}\right\}$, solusi $\left\{- \frac{26}{5}\right\}$.
+27. $\mathcal D=\mathbb R\setminus \left\{-2, 6\right\}$. LCD $x^{2} - 4 x - 12$ memberi $5 x + 26=0$. Kandidat $\left\{- \frac{26}{5}\right\}$, solusi $\left\{- \frac{26}{5}\right\}$.
 
-28. $\mathcal D=\mathbb R\\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $5 x + 45=0$. Kandidat $\left\{-9\right\}$, solusi $\left\{-9\right\}$.
+28. $\mathcal D=\mathbb R\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $5 x + 45=0$. Kandidat $\left\{-9\right\}$, solusi $\left\{-9\right\}$.
 
-29. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $5 x + 40=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
+29. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $5 x + 40=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
 
-30. $\mathcal D=\mathbb R\\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $9 x + 52=0$. Kandidat $\left\{- \frac{52}{9}\right\}$, solusi $\left\{- \frac{52}{9}\right\}$.
+30. $\mathcal D=\mathbb R\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $9 x + 52=0$. Kandidat $\left\{- \frac{52}{9}\right\}$, solusi $\left\{- \frac{52}{9}\right\}$.
 
-31. $\mathcal D=\mathbb R\\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $9 x + 72=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
+31. $\mathcal D=\mathbb R\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $9 x + 72=0$. Kandidat $\left\{-8\right\}$, solusi $\left\{-8\right\}$.
 
-32. $\mathcal D=\mathbb R\\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $9 x + 36=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
+32. $\mathcal D=\mathbb R\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $9 x + 36=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
 
-33. $\mathcal D=\mathbb R\\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $9 x + 59=0$. Kandidat $\left\{- \frac{59}{9}\right\}$, solusi $\left\{- \frac{59}{9}\right\}$.
+33. $\mathcal D=\mathbb R\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $9 x + 59=0$. Kandidat $\left\{- \frac{59}{9}\right\}$, solusi $\left\{- \frac{59}{9}\right\}$.
 
-34. $\mathcal D=\mathbb R\\setminus \left\{-4, 6\right\}$. LCD $x^{2} - 2 x - 24$ memberi $13 x + 62=0$. Kandidat $\left\{- \frac{62}{13}\right\}$, solusi $\left\{- \frac{62}{13}\right\}$.
+34. $\mathcal D=\mathbb R\setminus \left\{-4, 6\right\}$. LCD $x^{2} - 2 x - 24$ memberi $13 x + 62=0$. Kandidat $\left\{- \frac{62}{13}\right\}$, solusi $\left\{- \frac{62}{13}\right\}$.
 
-35. $\mathcal D=\mathbb R\\setminus \left\{-5, 7\right\}$. LCD $x^{2} - 2 x - 35$ memberi $13 x + 89=0$. Kandidat $\left\{- \frac{89}{13}\right\}$, solusi $\left\{- \frac{89}{13}\right\}$.
+35. $\mathcal D=\mathbb R\setminus \left\{-5, 7\right\}$. LCD $x^{2} - 2 x - 35$ memberi $13 x + 89=0$. Kandidat $\left\{- \frac{89}{13}\right\}$, solusi $\left\{- \frac{89}{13}\right\}$.
 
-36. $\mathcal D=\mathbb R\\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $13 x + 99=0$. Kandidat $\left\{- \frac{99}{13}\right\}$, solusi $\left\{- \frac{99}{13}\right\}$.
+36. $\mathcal D=\mathbb R\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $13 x + 99=0$. Kandidat $\left\{- \frac{99}{13}\right\}$, solusi $\left\{- \frac{99}{13}\right\}$.
 
-37. $\mathcal D=\mathbb R\\setminus \left\{-2, 2\right\}$. LCD $x^{2} - 4$ memberi $13 x + 42=0$. Kandidat $\left\{- \frac{42}{13}\right\}$, solusi $\left\{- \frac{42}{13}\right\}$.
+37. $\mathcal D=\mathbb R\setminus \left\{-2, 2\right\}$. LCD $x^{2} - 4$ memberi $13 x + 42=0$. Kandidat $\left\{- \frac{42}{13}\right\}$, solusi $\left\{- \frac{42}{13}\right\}$.
 
-38. $\mathcal D=\mathbb R\\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $17 x + 57=0$. Kandidat $\left\{- \frac{57}{17}\right\}$, solusi $\left\{- \frac{57}{17}\right\}$.
+38. $\mathcal D=\mathbb R\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $17 x + 57=0$. Kandidat $\left\{- \frac{57}{17}\right\}$, solusi $\left\{- \frac{57}{17}\right\}$.
 
-39. $\mathcal D=\mathbb R\\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $17 x + 84=0$. Kandidat $\left\{- \frac{84}{17}\right\}$, solusi $\left\{- \frac{84}{17}\right\}$.
+39. $\mathcal D=\mathbb R\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $17 x + 84=0$. Kandidat $\left\{- \frac{84}{17}\right\}$, solusi $\left\{- \frac{84}{17}\right\}$.
 
-40. $\mathcal D=\mathbb R\\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $17 x + 115=0$. Kandidat $\left\{- \frac{115}{17}\right\}$, solusi $\left\{- \frac{115}{17}\right\}$.
+40. $\mathcal D=\mathbb R\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $17 x + 115=0$. Kandidat $\left\{- \frac{115}{17}\right\}$, solusi $\left\{- \frac{115}{17}\right\}$.
 
-41. $\mathcal D=\mathbb R\\setminus \left\{-6, 6\right\}$. LCD $x^{2} - 36$ memberi $17 x + 150=0$. Kandidat $\left\{- \frac{150}{17}\right\}$, solusi $\left\{- \frac{150}{17}\right\}$.
+41. $\mathcal D=\mathbb R\setminus \left\{-6, 6\right\}$. LCD $x^{2} - 36$ memberi $17 x + 150=0$. Kandidat $\left\{- \frac{150}{17}\right\}$, solusi $\left\{- \frac{150}{17}\right\}$.
 
-42. $\mathcal D=\mathbb R\\setminus \left\{-2, 7\right\}$. LCD $x^{2} - 5 x - 14$ memberi $21 x + 51=0$. Kandidat $\left\{- \frac{17}{7}\right\}$, solusi $\left\{- \frac{17}{7}\right\}$.
+42. $\mathcal D=\mathbb R\setminus \left\{-2, 7\right\}$. LCD $x^{2} - 5 x - 14$ memberi $21 x + 51=0$. Kandidat $\left\{- \frac{17}{7}\right\}$, solusi $\left\{- \frac{17}{7}\right\}$.
 
-43. $\mathcal D=\mathbb R\\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $21 x + 71=0$. Kandidat $\left\{- \frac{71}{21}\right\}$, solusi $\left\{- \frac{71}{21}\right\}$.
+43. $\mathcal D=\mathbb R\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $21 x + 71=0$. Kandidat $\left\{- \frac{71}{21}\right\}$, solusi $\left\{- \frac{71}{21}\right\}$.
 
-44. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $21 x + 102=0$. Kandidat $\left\{- \frac{34}{7}\right\}$, solusi $\left\{- \frac{34}{7}\right\}$.
+44. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $21 x + 102=0$. Kandidat $\left\{- \frac{34}{7}\right\}$, solusi $\left\{- \frac{34}{7}\right\}$.
 
-45. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $3 x + 9=0$. Kandidat $\left\{-3\right\}$, solusi $\left\{-3\right\}$.
+45. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $3 x + 9=0$. Kandidat $\left\{-3\right\}$, solusi $\left\{-3\right\}$.
 
-46. $\mathcal D=\mathbb R\\setminus \left\{-5, 3\right\}$. LCD $x^{2} + 2 x - 15$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
+46. $\mathcal D=\mathbb R\setminus \left\{-5, 3\right\}$. LCD $x^{2} + 2 x - 15$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
 
-47. $\mathcal D=\mathbb R\\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $3 x + 15=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
+47. $\mathcal D=\mathbb R\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $3 x + 15=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
 
-48. $\mathcal D=\mathbb R\\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $7 x + 18=0$. Kandidat $\left\{- \frac{18}{7}\right\}$, solusi $\left\{- \frac{18}{7}\right\}$.
+48. $\mathcal D=\mathbb R\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $7 x + 18=0$. Kandidat $\left\{- \frac{18}{7}\right\}$, solusi $\left\{- \frac{18}{7}\right\}$.
 
-49. $\mathcal D=\mathbb R\\setminus \left\{-8, 1\right\}$. LCD $x^{2} + 7 x - 8$ memberi $12 x + 46=0$. Kandidat $\left\{- \frac{23}{6}\right\}$, solusi $\left\{- \frac{23}{6}\right\}$.
+49. $\mathcal D=\mathbb R\setminus \left\{-8, 1\right\}$. LCD $x^{2} + 7 x - 8$ memberi $12 x + 46=0$. Kandidat $\left\{- \frac{23}{6}\right\}$, solusi $\left\{- \frac{23}{6}\right\}$.
 
-50. $\mathcal D=\mathbb R\\setminus \left\{-9, 2\right\}$. LCD $x^{2} + 7 x - 18$ memberi $12 x + 54=0$. Kandidat $\left\{- \frac{9}{2}\right\}$, solusi $\left\{- \frac{9}{2}\right\}$.
+50. $\mathcal D=\mathbb R\setminus \left\{-9, 2\right\}$. LCD $x^{2} + 7 x - 18$ memberi $12 x + 54=0$. Kandidat $\left\{- \frac{9}{2}\right\}$, solusi $\left\{- \frac{9}{2}\right\}$.
 
-51. $\mathcal D=\mathbb R\\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $12 x - 1=0$. Kandidat $\left\{\frac{1}{12}\right\}$, solusi $\left\{\frac{1}{12}\right\}$.
+51. $\mathcal D=\mathbb R\setminus \left\{-3, 3\right\}$. LCD $x^{2} - 9$ memberi $12 x - 1=0$. Kandidat $\left\{\frac{1}{12}\right\}$, solusi $\left\{\frac{1}{12}\right\}$.
 
-52. $\mathcal D=\mathbb R\\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $16 x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+52. $\mathcal D=\mathbb R\setminus \left\{-4, 4\right\}$. LCD $x^{2} - 16$ memberi $16 x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-53. $\mathcal D=\mathbb R\\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $16 x + 1=0$. Kandidat $\left\{- \frac{1}{16}\right\}$, solusi $\left\{- \frac{1}{16}\right\}$.
+53. $\mathcal D=\mathbb R\setminus \left\{-5, 5\right\}$. LCD $x^{2} - 25$ memberi $16 x + 1=0$. Kandidat $\left\{- \frac{1}{16}\right\}$, solusi $\left\{- \frac{1}{16}\right\}$.
 
-54. $\mathcal D=\mathbb R\\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $21 x + 52=0$. Kandidat $\left\{- \frac{52}{21}\right\}$, solusi $\left\{- \frac{52}{21}\right\}$.
+54. $\mathcal D=\mathbb R\setminus \left\{-6, 1\right\}$. LCD $x^{2} + 5 x - 6$ memberi $21 x + 52=0$. Kandidat $\left\{- \frac{52}{21}\right\}$, solusi $\left\{- \frac{52}{21}\right\}$.
 
-55. $\mathcal D=\mathbb R\\setminus \left\{-7, 2\right\}$. LCD $x^{2} + 5 x - 14$ memberi $21 x + 58=0$. Kandidat $\left\{- \frac{58}{21}\right\}$, solusi $\left\{- \frac{58}{21}\right\}$.
+55. $\mathcal D=\mathbb R\setminus \left\{-7, 2\right\}$. LCD $x^{2} + 5 x - 14$ memberi $21 x + 58=0$. Kandidat $\left\{- \frac{58}{21}\right\}$, solusi $\left\{- \frac{58}{21}\right\}$.
 
-56. $\mathcal D=\mathbb R\\setminus \left\{-8, 3\right\}$. LCD $x^{2} + 5 x - 24$ memberi $25 x + 64=0$. Kandidat $\left\{- \frac{64}{25}\right\}$, solusi $\left\{- \frac{64}{25}\right\}$.
+56. $\mathcal D=\mathbb R\setminus \left\{-8, 3\right\}$. LCD $x^{2} + 5 x - 24$ memberi $25 x + 64=0$. Kandidat $\left\{- \frac{64}{25}\right\}$, solusi $\left\{- \frac{64}{25}\right\}$.
 
-57. $\mathcal D=\mathbb R\\setminus \left\{-9, 4\right\}$. LCD $x^{2} + 5 x - 36$ memberi $25 x + 70=0$. Kandidat $\left\{- \frac{14}{5}\right\}$, solusi $\left\{- \frac{14}{5}\right\}$.
+57. $\mathcal D=\mathbb R\setminus \left\{-9, 4\right\}$. LCD $x^{2} + 5 x - 36$ memberi $25 x + 70=0$. Kandidat $\left\{- \frac{14}{5}\right\}$, solusi $\left\{- \frac{14}{5}\right\}$.
 
-58. $\mathcal D=\mathbb R\\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $25 x - 36=0$. Kandidat $\left\{\frac{36}{25}\right\}$, solusi $\left\{\frac{36}{25}\right\}$.
+58. $\mathcal D=\mathbb R\setminus \left\{-3, 5\right\}$. LCD $x^{2} - 2 x - 15$ memberi $25 x - 36=0$. Kandidat $\left\{\frac{36}{25}\right\}$, solusi $\left\{\frac{36}{25}\right\}$.
 
-59. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $30 x + 38=0$. Kandidat $\left\{- \frac{19}{15}\right\}$, solusi $\left\{- \frac{19}{15}\right\}$.
+59. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $30 x + 38=0$. Kandidat $\left\{- \frac{19}{15}\right\}$, solusi $\left\{- \frac{19}{15}\right\}$.
 
-60. $\mathcal D=\mathbb R\\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $34 x + 42=0$. Kandidat $\left\{- \frac{21}{17}\right\}$, solusi $\left\{- \frac{21}{17}\right\}$.
+60. $\mathcal D=\mathbb R\setminus \left\{-5, 2\right\}$. LCD $x^{2} + 3 x - 10$ memberi $34 x + 42=0$. Kandidat $\left\{- \frac{21}{17}\right\}$, solusi $\left\{- \frac{21}{17}\right\}$.
 
-61. $\mathcal D=\mathbb R\\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $34 x + 46=0$. Kandidat $\left\{- \frac{23}{17}\right\}$, solusi $\left\{- \frac{23}{17}\right\}$.
+61. $\mathcal D=\mathbb R\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $34 x + 46=0$. Kandidat $\left\{- \frac{23}{17}\right\}$, solusi $\left\{- \frac{23}{17}\right\}$.
 
-62. $\mathcal D=\mathbb R\\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $34 x + 50=0$. Kandidat $\left\{- \frac{25}{17}\right\}$, solusi $\left\{- \frac{25}{17}\right\}$.
+62. $\mathcal D=\mathbb R\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $34 x + 50=0$. Kandidat $\left\{- \frac{25}{17}\right\}$, solusi $\left\{- \frac{25}{17}\right\}$.
 
-63. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 6=0$. Kandidat $\left\{-3, 2\right\}$, solusi $\left\{-3, 2\right\}$.
+63. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 6=0$. Kandidat $\left\{-3, 2\right\}$, solusi $\left\{-3, 2\right\}$.
 
-64. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 12=0$. Kandidat $\left\{-4, 3\right\}$, solusi $\left\{-4, 3\right\}$.
+64. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 12=0$. Kandidat $\left\{-4, 3\right\}$, solusi $\left\{-4, 3\right\}$.
 
-65. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
+65. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
 
-66. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 30=0$. Kandidat $\left\{-6, 5\right\}$, solusi $\left\{-6, 5\right\}$.
+66. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 30=0$. Kandidat $\left\{-6, 5\right\}$, solusi $\left\{-6, 5\right\}$.
 
-67. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 42=0$. Kandidat $\left\{-7, 6\right\}$, solusi $\left\{-7, 6\right\}$.
+67. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 42=0$. Kandidat $\left\{-7, 6\right\}$, solusi $\left\{-7, 6\right\}$.
 
-68. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 7 x + 8=0$. Kandidat $\left\{-8, 1\right\}$, solusi $\left\{-8, 1\right\}$.
+68. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 7 x + 8=0$. Kandidat $\left\{-8, 1\right\}$, solusi $\left\{-8, 1\right\}$.
 
-69. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $4 - x^{2}=0$. Kandidat $\left\{-2, 2\right\}$, solusi $\left\{-2, 2\right\}$.
+69. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $4 - x^{2}=0$. Kandidat $\left\{-2, 2\right\}$, solusi $\left\{-2, 2\right\}$.
 
-70. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $9 - x^{2}=0$. Kandidat $\left\{-3, 3\right\}$, solusi $\left\{-3, 3\right\}$.
+70. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $9 - x^{2}=0$. Kandidat $\left\{-3, 3\right\}$, solusi $\left\{-3, 3\right\}$.
 
-71. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $16 - x^{2}=0$. Kandidat $\left\{-4, 4\right\}$, solusi $\left\{-4, 4\right\}$.
+71. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $16 - x^{2}=0$. Kandidat $\left\{-4, 4\right\}$, solusi $\left\{-4, 4\right\}$.
 
-72. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $25 - x^{2}=0$. Kandidat $\left\{-5, 5\right\}$, solusi $\left\{-5, 5\right\}$.
+72. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $25 - x^{2}=0$. Kandidat $\left\{-5, 5\right\}$, solusi $\left\{-5, 5\right\}$.
 
-73. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $36 - x^{2}=0$. Kandidat $\left\{-6, 6\right\}$, solusi $\left\{-6, 6\right\}$.
+73. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $36 - x^{2}=0$. Kandidat $\left\{-6, 6\right\}$, solusi $\left\{-6, 6\right\}$.
 
-74. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 7=0$. Kandidat $\left\{-7, 1\right\}$, solusi $\left\{-7, 1\right\}$.
+74. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 7=0$. Kandidat $\left\{-7, 1\right\}$, solusi $\left\{-7, 1\right\}$.
 
-75. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 16=0$. Kandidat $\left\{-8, 2\right\}$, solusi $\left\{-8, 2\right\}$.
+75. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 6 x + 16=0$. Kandidat $\left\{-8, 2\right\}$, solusi $\left\{-8, 2\right\}$.
 
-76. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 6=0$. Kandidat $\left\{-2, 3\right\}$, solusi $\left\{-2, 3\right\}$.
+76. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 6=0$. Kandidat $\left\{-2, 3\right\}$, solusi $\left\{-2, 3\right\}$.
 
-77. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 12=0$. Kandidat $\left\{-3, 4\right\}$, solusi $\left\{-3, 4\right\}$.
+77. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 12=0$. Kandidat $\left\{-3, 4\right\}$, solusi $\left\{-3, 4\right\}$.
 
-78. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 20=0$. Kandidat $\left\{-4, 5\right\}$, solusi $\left\{-4, 5\right\}$.
+78. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + x + 20=0$. Kandidat $\left\{-4, 5\right\}$, solusi $\left\{-4, 5\right\}$.
 
-79. $\mathcal D=\mathbb R\\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+79. $\mathcal D=\mathbb R\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-80. $\mathcal D=\mathbb R\\setminus \left\{3\right\}$. LCD $x - 3$ memberi $-1=0$. Kandidat $\\varnothing$, solusi $\\varnothing$.
+80. $\mathcal D=\mathbb R\setminus \left\{3\right\}$. LCD $x - 3$ memberi $-1=0$. Kandidat $\varnothing$, solusi $\varnothing$.
 
-81. $\mathcal D=\mathbb R\\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x^{2} - 6 x + 8=0$. Kandidat $\left\{2, 4\right\}$, solusi $\left\{2\right\}$.
+81. $\mathcal D=\mathbb R\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x^{2} - 6 x + 8=0$. Kandidat $\left\{2, 4\right\}$, solusi $\left\{2\right\}$.
 
-82. $\mathcal D=\mathbb R\\setminus \left\{5\right\}$. LCD $x - 5$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 5\right) \cup \left(5, \infty\right)$.
+82. $\mathcal D=\mathbb R\setminus \left\{5\right\}$. LCD $x - 5$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 5\right) \cup \left(5, \infty\right)$.
 
-83. $\mathcal D=\mathbb R\\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+83. $\mathcal D=\mathbb R\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-84. $\mathcal D=\mathbb R\\setminus \left\{1\right\}$. LCD $x - 1$ memberi $-1=0$. Kandidat $\\varnothing$, solusi $\\varnothing$.
+84. $\mathcal D=\mathbb R\setminus \left\{1\right\}$. LCD $x - 1$ memberi $-1=0$. Kandidat $\varnothing$, solusi $\varnothing$.
 
-85. $\mathcal D=\mathbb R\\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x^{2} - 10 x + 16=0$. Kandidat $\left\{2, 8\right\}$, solusi $\left\{8\right\}$.
+85. $\mathcal D=\mathbb R\setminus \left\{2\right\}$. LCD $x - 2$ memberi $x^{2} - 10 x + 16=0$. Kandidat $\left\{2, 8\right\}$, solusi $\left\{8\right\}$.
 
-86. $\mathcal D=\mathbb R\\setminus \left\{3\right\}$. LCD $x - 3$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 3\right) \cup \left(3, \infty\right)$.
+86. $\mathcal D=\mathbb R\setminus \left\{3\right\}$. LCD $x - 3$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 3\right) \cup \left(3, \infty\right)$.
 
-87. $\mathcal D=\mathbb R\\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
+87. $\mathcal D=\mathbb R\setminus \left\{4\right\}$. LCD $x - 4$ memberi $x=0$. Kandidat $\left\{0\right\}$, solusi $\left\{0\right\}$.
 
-88. $\mathcal D=\mathbb R\\setminus \left\{5\right\}$. LCD $x - 5$ memberi $-1=0$. Kandidat $\\varnothing$, solusi $\\varnothing$.
+88. $\mathcal D=\mathbb R\setminus \left\{5\right\}$. LCD $x - 5$ memberi $-1=0$. Kandidat $\varnothing$, solusi $\varnothing$.
 
-89. $\mathcal D=\mathbb R\\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x^{2} - 14 x + 48=0$. Kandidat $\left\{6, 8\right\}$, solusi $\left\{8\right\}$.
+89. $\mathcal D=\mathbb R\setminus \left\{6\right\}$. LCD $x - 6$ memberi $x^{2} - 14 x + 48=0$. Kandidat $\left\{6, 8\right\}$, solusi $\left\{8\right\}$.
 
-90. $\mathcal D=\mathbb R\\setminus \left\{1\right\}$. LCD $x - 1$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 1\right) \cup \left(1, \infty\right)$.
+90. $\mathcal D=\mathbb R\setminus \left\{1\right\}$. LCD $x - 1$ memberi $0=0$. Kandidat $\mathbb{R}$, solusi $\left(-\infty, 1\right) \cup \left(1, \infty\right)$.
 
-91. $\mathcal D=\mathbb R\\setminus \left\{-3, 2\right\}$. LCD $2 x^{2} + 2 x - 12$ memberi $- 3 x^{2} + 5 x + 22=0$. Kandidat $\left\{-2, \frac{11}{3}\right\}$, solusi $\left\{-2, \frac{11}{3}\right\}$.
+91. $\mathcal D=\mathbb R\setminus \left\{-3, 2\right\}$. LCD $2 x^{2} + 2 x - 12$ memberi $- 3 x^{2} + 5 x + 22=0$. Kandidat $\left\{-2, \frac{11}{3}\right\}$, solusi $\left\{-2, \frac{11}{3}\right\}$.
 
-92. $\mathcal D=\mathbb R\\setminus \left\{-4, 3\right\}$. LCD $3 x^{2} + 3 x - 36$ memberi $- 4 x^{2} + 14 x + 57=0$. Kandidat $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$, solusi $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$.
+92. $\mathcal D=\mathbb R\setminus \left\{-4, 3\right\}$. LCD $3 x^{2} + 3 x - 36$ memberi $- 4 x^{2} + 14 x + 57=0$. Kandidat $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$, solusi $\left\{\frac{7}{4} - \frac{\sqrt{277}}{4}, \frac{7}{4} + \frac{\sqrt{277}}{4}\right\}$.
 
-93. $\mathcal D=\mathbb R\\setminus \left\{-5, 4\right\}$. LCD $4 x^{2} + 4 x - 80$ memberi $- 5 x^{2} + 15 x + 164=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$.
+93. $\mathcal D=\mathbb R\setminus \left\{-5, 4\right\}$. LCD $4 x^{2} + 4 x - 80$ memberi $- 5 x^{2} + 15 x + 164=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{3505}}{10}, \frac{3}{2} + \frac{\sqrt{3505}}{10}\right\}$.
 
-94. $\mathcal D=\mathbb R\\setminus \left\{-2, 5\right\}$. LCD $x^{2} - 3 x - 10$ memberi $- 6 x^{2} + 25 x + 60=0$. Kandidat $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$, solusi $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$.
+94. $\mathcal D=\mathbb R\setminus \left\{-2, 5\right\}$. LCD $x^{2} - 3 x - 10$ memberi $- 6 x^{2} + 25 x + 60=0$. Kandidat $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$, solusi $\left\{\frac{25}{12} - \frac{\sqrt{2065}}{12}, \frac{25}{12} + \frac{\sqrt{2065}}{12}\right\}$.
 
-95. $\mathcal D=\mathbb R\\setminus \left\{-3, 1\right\}$. LCD $2 x^{2} + 4 x - 6$ memberi $- 7 x^{2} + 4 x + 51=0$. Kandidat $\left\{- \frac{17}{7}, 3\right\}$, solusi $\left\{- \frac{17}{7}, 3\right\}$.
+95. $\mathcal D=\mathbb R\setminus \left\{-3, 1\right\}$. LCD $2 x^{2} + 4 x - 6$ memberi $- 7 x^{2} + 4 x + 51=0$. Kandidat $\left\{- \frac{17}{7}, 3\right\}$, solusi $\left\{- \frac{17}{7}, 3\right\}$.
 
-96. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $3 x^{2} + 6 x - 24$ memberi $- 8 x^{2} + 8 x + 142=0$. Kandidat $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$, solusi $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$.
+96. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $3 x^{2} + 6 x - 24$ memberi $- 8 x^{2} + 8 x + 142=0$. Kandidat $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$, solusi $\left\{\frac{1}{2} - 3 \sqrt{2}, \frac{1}{2} + 3 \sqrt{2}\right\}$.
 
-97. $\mathcal D=\mathbb R\\setminus \left\{-5, 3\right\}$. LCD $4 x^{2} + 8 x - 60$ memberi $- 2 x^{2} + 36 x + 166=0$. Kandidat $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$, solusi $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$.
+97. $\mathcal D=\mathbb R\setminus \left\{-5, 3\right\}$. LCD $4 x^{2} + 8 x - 60$ memberi $- 2 x^{2} + 36 x + 166=0$. Kandidat $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$, solusi $\left\{9 - 2 \sqrt{41}, 9 + 2 \sqrt{41}\right\}$.
 
-98. $\mathcal D=\mathbb R\\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $- 3 x^{2} + 18 x + 30=0$. Kandidat $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$, solusi $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$.
+98. $\mathcal D=\mathbb R\setminus \left\{-2, 4\right\}$. LCD $x^{2} - 2 x - 8$ memberi $- 3 x^{2} + 18 x + 30=0$. Kandidat $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$, solusi $\left\{3 - \sqrt{19}, 3 + \sqrt{19}\right\}$.
 
-99. $\mathcal D=\mathbb R\\setminus \left\{-3, 5\right\}$. LCD $2 x^{2} - 4 x - 30$ memberi $- 4 x^{2} + 30 x + 110=0$. Kandidat $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$, solusi $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$.
+99. $\mathcal D=\mathbb R\setminus \left\{-3, 5\right\}$. LCD $2 x^{2} - 4 x - 30$ memberi $- 4 x^{2} + 30 x + 110=0$. Kandidat $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$, solusi $\left\{\frac{15}{4} - \frac{\sqrt{665}}{4}, \frac{15}{4} + \frac{\sqrt{665}}{4}\right\}$.
 
-100. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $3 x^{2} + 9 x - 12$ memberi $- 5 x^{2} + 24 x + 146=0$. Kandidat $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$, solusi $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$.
+100. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $3 x^{2} + 9 x - 12$ memberi $- 5 x^{2} + 24 x + 146=0$. Kandidat $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$, solusi $\left\{\frac{12}{5} - \frac{\sqrt{874}}{5}, \frac{12}{5} + \frac{\sqrt{874}}{5}\right\}$.
 
-101. $\mathcal D=\mathbb R\\setminus \left\{-5, 2\right\}$. LCD $4 x^{2} + 12 x - 40$ memberi $- 6 x^{2} + 42 x + 276=0$. Kandidat $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$, solusi $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$.
+101. $\mathcal D=\mathbb R\setminus \left\{-5, 2\right\}$. LCD $4 x^{2} + 12 x - 40$ memberi $- 6 x^{2} + 42 x + 276=0$. Kandidat $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$, solusi $\left\{\frac{7}{2} - \frac{\sqrt{233}}{2}, \frac{7}{2} + \frac{\sqrt{233}}{2}\right\}$.
 
-102. $\mathcal D=\mathbb R\\setminus \left\{-2, 3\right\}$. LCD $x^{2} - x - 6$ memberi $- 7 x^{2} + 21 x + 65=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$.
+102. $\mathcal D=\mathbb R\setminus \left\{-2, 3\right\}$. LCD $x^{2} - x - 6$ memberi $- 7 x^{2} + 21 x + 65=0$. Kandidat $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$, solusi $\left\{\frac{3}{2} - \frac{\sqrt{2261}}{14}, \frac{3}{2} + \frac{\sqrt{2261}}{14}\right\}$.
 
 103. $D\ne0$, $UD=kAB$. Jika $U,kAB$ nonnol, $D=kAB/U$; keduanya nol: semua $D\ne0$; tepat satu nol: kosong.
 
@@ -595,41 +595,41 @@ Untuk 1–102 selesaikan persamaan rasional menggunakan LCD dan domain asli. Unt
 
 Kerjakan sebelum membaca kunci; catat domain dan tunjukkan langkah.
 
-1. $\\frac{3}{x - 2}=\\frac{2}{x + 3}$
+1. $\frac{3}{x - 2}=\frac{2}{x + 3}$
 
-2. $\\frac{4}{x - 3}+\\frac{x + 2}{x + 4}=\\frac{x^{2} - 2}{x^{2} + x - 12}$
+2. $\frac{4}{x - 3}+\frac{x + 2}{x + 4}=\frac{x^{2} - 2}{x^{2} + x - 12}$
 
-3. $\\frac{20}{x^{2}}+\\frac{-1}{x}=1$
+3. $\frac{20}{x^{2}}+\frac{-1}{x}=1$
 
-4. $\\frac{6}{x - 5}=\\frac{5}{x + 6}$
+4. $\frac{6}{x - 5}=\frac{5}{x + 6}$
 
-5. $\\frac{7}{x - 6}+\\frac{x + 5}{x + 7}=\\frac{x^{2} - 5}{x^{2} + x - 42}$
+5. $\frac{7}{x - 6}+\frac{x + 5}{x + 7}=\frac{x^{2} - 5}{x^{2} + x - 42}$
 
-6. $\\frac{14}{x^{2}}+\\frac{5}{x}=1$
+6. $\frac{14}{x^{2}}+\frac{5}{x}=1$
 
-7. $\\frac{9}{x - 1}=\\frac{3}{x + 3}$
+7. $\frac{9}{x - 1}=\frac{3}{x + 3}$
 
-8. $\\frac{10}{x - 2}+\\frac{x + 8}{x + 4}=\\frac{x^{2} - 8}{x^{2} + 2 x - 8}$
+8. $\frac{10}{x - 2}+\frac{x + 8}{x + 4}=\frac{x^{2} - 8}{x^{2} + 2 x - 8}$
 
-9. $\\frac{15}{x^{2}}+\\frac{-2}{x}=1$
+9. $\frac{15}{x^{2}}+\frac{-2}{x}=1$
 
-10. $\\frac{12}{x - 4}=\\frac{1}{x + 6}$
+10. $\frac{12}{x - 4}=\frac{1}{x + 6}$
 
-11. $\\frac{13}{x - 5}+\\frac{x + 11}{x + 7}=\\frac{x^{2} - 11}{x^{2} + 2 x - 35}$
+11. $\frac{13}{x - 5}+\frac{x + 11}{x + 7}=\frac{x^{2} - 11}{x^{2} + 2 x - 35}$
 
-12. $\\frac{12}{x^{2}}+\\frac{4}{x}=1$
+12. $\frac{12}{x^{2}}+\frac{4}{x}=1$
 
-13. $\\frac{15}{x - 7}=\\frac{4}{x + 3}$
+13. $\frac{15}{x - 7}=\frac{4}{x + 3}$
 
-14. $\\frac{16}{x - 1}+\\frac{x + 14}{x + 4}=\\frac{x^{2} - 14}{x^{2} + 3 x - 4}$
+14. $\frac{16}{x - 1}+\frac{x + 14}{x + 4}=\frac{x^{2} - 14}{x^{2} + 3 x - 4}$
 
-15. $\\frac{10}{x^{2}}+\\frac{-3}{x}=1$
+15. $\frac{10}{x^{2}}+\frac{-3}{x}=1$
 
-16. $\\frac{18}{x - 3}=\\frac{2}{x + 6}$
+16. $\frac{18}{x - 3}=\frac{2}{x + 6}$
 
-17. $\\frac{19}{x - 4}+\\frac{x + 17}{x + 7}=\\frac{x^{2} - 17}{x^{2} + 3 x - 28}$
+17. $\frac{19}{x - 4}+\frac{x + 17}{x + 7}=\frac{x^{2} - 17}{x^{2} + 3 x - 28}$
 
-18. $\\frac{10}{x^{2}}+\\frac{3}{x}=1$
+18. $\frac{10}{x^{2}}+\frac{3}{x}=1$
 
 19. Mengapa mengalikan persamaan asli oleh faktor yang dapat nol perlu batas?
 
@@ -647,41 +647,41 @@ Kerjakan sebelum membaca kunci; catat domain dan tunjukkan langkah.
 
 ## 10. Pembahasan evaluasi (buka sesudah selesai)
 
-1. $\mathcal D=\mathbb R\\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
+1. $\mathcal D=\mathbb R\setminus \left\{-3, 2\right\}$. LCD $x^{2} + x - 6$ memberi $x + 13=0$. Kandidat $\left\{-13\right\}$, solusi $\left\{-13\right\}$.
 
-2. $\mathcal D=\mathbb R\\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\\varnothing$.
+2. $\mathcal D=\mathbb R\setminus \left\{-4, 3\right\}$. LCD $x^{2} + x - 12$ memberi $3 x + 12=0$. Kandidat $\left\{-4\right\}$, solusi $\varnothing$.
 
-3. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
+3. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - x + 20=0$. Kandidat $\left\{-5, 4\right\}$, solusi $\left\{-5, 4\right\}$.
 
-4. $\mathcal D=\mathbb R\\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $x + 61=0$. Kandidat $\left\{-61\right\}$, solusi $\left\{-61\right\}$.
+4. $\mathcal D=\mathbb R\setminus \left\{-6, 5\right\}$. LCD $x^{2} + x - 30$ memberi $x + 61=0$. Kandidat $\left\{-61\right\}$, solusi $\left\{-61\right\}$.
 
-5. $\mathcal D=\mathbb R\\setminus \left\{-7, 6\right\}$. LCD $x^{2} + x - 42$ memberi $6 x + 24=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
+5. $\mathcal D=\mathbb R\setminus \left\{-7, 6\right\}$. LCD $x^{2} + x - 42$ memberi $6 x + 24=0$. Kandidat $\left\{-4\right\}$, solusi $\left\{-4\right\}$.
 
-6. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 5 x + 14=0$. Kandidat $\left\{-2, 7\right\}$, solusi $\left\{-2, 7\right\}$.
+6. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 5 x + 14=0$. Kandidat $\left\{-2, 7\right\}$, solusi $\left\{-2, 7\right\}$.
 
-7. $\mathcal D=\mathbb R\\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $6 x + 30=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
+7. $\mathcal D=\mathbb R\setminus \left\{-3, 1\right\}$. LCD $x^{2} + 2 x - 3$ memberi $6 x + 30=0$. Kandidat $\left\{-5\right\}$, solusi $\left\{-5\right\}$.
 
-8. $\mathcal D=\mathbb R\\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $16 x + 32=0$. Kandidat $\left\{-2\right\}$, solusi $\left\{-2\right\}$.
+8. $\mathcal D=\mathbb R\setminus \left\{-4, 2\right\}$. LCD $x^{2} + 2 x - 8$ memberi $16 x + 32=0$. Kandidat $\left\{-2\right\}$, solusi $\left\{-2\right\}$.
 
-9. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 2 x + 15=0$. Kandidat $\left\{-5, 3\right\}$, solusi $\left\{-5, 3\right\}$.
+9. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 2 x + 15=0$. Kandidat $\left\{-5, 3\right\}$, solusi $\left\{-5, 3\right\}$.
 
-10. $\mathcal D=\mathbb R\\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $11 x + 76=0$. Kandidat $\left\{- \frac{76}{11}\right\}$, solusi $\left\{- \frac{76}{11}\right\}$.
+10. $\mathcal D=\mathbb R\setminus \left\{-6, 4\right\}$. LCD $x^{2} + 2 x - 24$ memberi $11 x + 76=0$. Kandidat $\left\{- \frac{76}{11}\right\}$, solusi $\left\{- \frac{76}{11}\right\}$.
 
-11. $\mathcal D=\mathbb R\\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $19 x + 47=0$. Kandidat $\left\{- \frac{47}{19}\right\}$, solusi $\left\{- \frac{47}{19}\right\}$.
+11. $\mathcal D=\mathbb R\setminus \left\{-7, 5\right\}$. LCD $x^{2} + 2 x - 35$ memberi $19 x + 47=0$. Kandidat $\left\{- \frac{47}{19}\right\}$, solusi $\left\{- \frac{47}{19}\right\}$.
 
-12. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 4 x + 12=0$. Kandidat $\left\{-2, 6\right\}$, solusi $\left\{-2, 6\right\}$.
+12. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 4 x + 12=0$. Kandidat $\left\{-2, 6\right\}$, solusi $\left\{-2, 6\right\}$.
 
-13. $\mathcal D=\mathbb R\\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $11 x + 73=0$. Kandidat $\left\{- \frac{73}{11}\right\}$, solusi $\left\{- \frac{73}{11}\right\}$.
+13. $\mathcal D=\mathbb R\setminus \left\{-3, 7\right\}$. LCD $x^{2} - 4 x - 21$ memberi $11 x + 73=0$. Kandidat $\left\{- \frac{73}{11}\right\}$, solusi $\left\{- \frac{73}{11}\right\}$.
 
-14. $\mathcal D=\mathbb R\\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $29 x + 64=0$. Kandidat $\left\{- \frac{64}{29}\right\}$, solusi $\left\{- \frac{64}{29}\right\}$.
+14. $\mathcal D=\mathbb R\setminus \left\{-4, 1\right\}$. LCD $x^{2} + 3 x - 4$ memberi $29 x + 64=0$. Kandidat $\left\{- \frac{64}{29}\right\}$, solusi $\left\{- \frac{64}{29}\right\}$.
 
-15. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 3 x + 10=0$. Kandidat $\left\{-5, 2\right\}$, solusi $\left\{-5, 2\right\}$.
+15. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} - 3 x + 10=0$. Kandidat $\left\{-5, 2\right\}$, solusi $\left\{-5, 2\right\}$.
 
-16. $\mathcal D=\mathbb R\\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $16 x + 114=0$. Kandidat $\left\{- \frac{57}{8}\right\}$, solusi $\left\{- \frac{57}{8}\right\}$.
+16. $\mathcal D=\mathbb R\setminus \left\{-6, 3\right\}$. LCD $x^{2} + 3 x - 18$ memberi $16 x + 114=0$. Kandidat $\left\{- \frac{57}{8}\right\}$, solusi $\left\{- \frac{57}{8}\right\}$.
 
-17. $\mathcal D=\mathbb R\\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $32 x + 82=0$. Kandidat $\left\{- \frac{41}{16}\right\}$, solusi $\left\{- \frac{41}{16}\right\}$.
+17. $\mathcal D=\mathbb R\setminus \left\{-7, 4\right\}$. LCD $x^{2} + 3 x - 28$ memberi $32 x + 82=0$. Kandidat $\left\{- \frac{41}{16}\right\}$, solusi $\left\{- \frac{41}{16}\right\}$.
 
-18. $\mathcal D=\mathbb R\\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 3 x + 10=0$. Kandidat $\left\{-2, 5\right\}$, solusi $\left\{-2, 5\right\}$.
+18. $\mathcal D=\mathbb R\setminus \left\{0\right\}$. LCD $x^{2}$ memberi $- x^{2} + 3 x + 10=0$. Kandidat $\left\{-2, 5\right\}$, solusi $\left\{-2, 5\right\}$.
 
 19. Arah balik memerlukan pembagian faktor nonnol. Nol baru dapat menciptakan calon yang salah.
 

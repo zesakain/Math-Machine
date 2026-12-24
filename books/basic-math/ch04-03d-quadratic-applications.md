@@ -196,17 +196,17 @@ Untuk semua model tulis lima langkah, unit, domain dan asumsi. Kelompok latihan:
 
 32. Lebar $w>0$, panjang $4w+1$ cm, luas 410 cm². Cari dimensi.
 
-33. Panjang persegi panjang \frac{1}{3} kali lebar, luas 12 m². Cari panjang dan lebar.
+33. Panjang persegi panjang $\frac{1}{3}$ kali lebar, luas 12 m². Cari panjang dan lebar.
 
-34. Panjang persegi panjang \frac{3}{7} kali lebar, luas 17 m². Cari panjang dan lebar.
+34. Panjang persegi panjang $\frac{3}{7}$ kali lebar, luas 17 m². Cari panjang dan lebar.
 
-35. Panjang persegi panjang \frac{1}{2} kali lebar, luas 22 m². Cari panjang dan lebar.
+35. Panjang persegi panjang $\frac{1}{2}$ kali lebar, luas 22 m². Cari panjang dan lebar.
 
-36. Panjang persegi panjang \frac{1}{9} kali lebar, luas 27 m². Cari panjang dan lebar.
+36. Panjang persegi panjang $\frac{1}{9}$ kali lebar, luas 27 m². Cari panjang dan lebar.
 
-37. Panjang persegi panjang \frac{2}{5} kali lebar, luas 32 m². Cari panjang dan lebar.
+37. Panjang persegi panjang $\frac{2}{5}$ kali lebar, luas 32 m². Cari panjang dan lebar.
 
-38. Panjang persegi panjang \frac{1}{2} kali lebar, luas 37 m². Cari panjang dan lebar.
+38. Panjang persegi panjang $\frac{1}{2}$ kali lebar, luas 37 m². Cari panjang dan lebar.
 
 39. Alas segitiga $2h+3$ cm, luas $22$ cm². Cari tinggi $h$ dan alas.
 
