@@ -11352,5 +11352,143 @@
       }
     ],
     "audit": "R1 §§13.4–13.5 hlm.333–343 (PDF349–359, p344 blank and Ch14 p345), dibaca utuh including final exercises; visual p337 contradiction initial 4g vs formula5 confirmed, p338 fractional time quarters, p341 hypothetical log2=0.6 base and fraction exponents. EXP 1–4 real exponent existence assumption, positivity, inverse a^{-x}, a=1, 0<a<1 reverse monotonic, graphs/sample/steep compare; discrete growth vs real interpolation, initial/ratio/time units, all models. Log inverse existence assumption, positivity/domain a>0≠1, laws proof and domain, graph both base types/change base/power and hypothetical base not Euler, exact and decimal calculations. All calibration C/k/t, fraction remaining vs decomposed and C>0, growth bacteria/population/time, atmospheric pressure, sugar/decay, particle speed, cooling difference families, degenerate k=0/R=1. 190 latihan,25 evaluasi,215 pembahasan,147 arithmetic/log reference checks;2 SVG. Entire R1 Bab13 complete."
+  },
+  "R1 14.1": {
+    "source_pages": "345–351",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "1. Pemetaan umum dan citra: jenis input berbeda bukan masalah"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "2. Komposisi dan invers dengan domain/kodomain"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "3. Iteration of self-mappings, powers and identities"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "4. Permutations: representation, product and inverse"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "5. Orbit/cycle decomposition, periods"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "6. Sign theorem and split/merge proof"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "7. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "10. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab14 §§1–3 hlm.345–374 (PDF361–390 until Ch15) read full including exercises; visual 349–351 verifies param curve four cases, H=(2^y cos x,2^y sin x), polar sectors, 358–359 involution cube typo actual printed. General mapping/codomain/image/preimage, exact param curves t²t³, parabola subsets, circle/ellipse, trajectory quadratic/cubic with time/distance/height/domain, exponential polar map and region all families, distance function. Typed composition/restriction sec and identities/associativity, inverse existence/inj/surj/uniqueness, mixed and matrix 2×2 inverse, cancellation, iteration integer exponent laws, commutation and GCD orders, involution product cube corrected. Permutations finite bijections/two-row lists/noncommuting composition/inverse, descending transposition algorithm, orbit period and disjoint proof, cycle product and LCM, split/merge proof with singleton cases, parity sign n−c and inversion cross-check, even/odd pairing and n! induction. All J4/J5/J6 source families extended 30 distinct permutation configurations and all requested products, inverse/cycles/sign, 165 latihan,25 evaluasi,190 pembahasan,313 exact permutation/iteration and composition checks;2 SVG. Entire R1 Bab14 completed."
+  },
+  "R1 14.2": {
+    "source_pages": "351–359",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "1. Pemetaan umum dan citra: jenis input berbeda bukan masalah"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "2. Komposisi dan invers dengan domain/kodomain"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "3. Iteration of self-mappings, powers and identities"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "4. Permutations: representation, product and inverse"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "5. Orbit/cycle decomposition, periods"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "6. Sign theorem and split/merge proof"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "7. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "10. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab14 §§1–3 hlm.345–374 (PDF361–390 until Ch15) read full including exercises; visual 349–351 verifies param curve four cases, H=(2^y cos x,2^y sin x), polar sectors, 358–359 involution cube typo actual printed. General mapping/codomain/image/preimage, exact param curves t²t³, parabola subsets, circle/ellipse, trajectory quadratic/cubic with time/distance/height/domain, exponential polar map and region all families, distance function. Typed composition/restriction sec and identities/associativity, inverse existence/inj/surj/uniqueness, mixed and matrix 2×2 inverse, cancellation, iteration integer exponent laws, commutation and GCD orders, involution product cube corrected. Permutations finite bijections/two-row lists/noncommuting composition/inverse, descending transposition algorithm, orbit period and disjoint proof, cycle product and LCM, split/merge proof with singleton cases, parity sign n−c and inversion cross-check, even/odd pairing and n! induction. All J4/J5/J6 source families extended 30 distinct permutation configurations and all requested products, inverse/cycles/sign, 165 latihan,25 evaluasi,190 pembahasan,313 exact permutation/iteration and composition checks;2 SVG. Entire R1 Bab14 completed."
+  },
+  "R1 14.3": {
+    "source_pages": "359–374",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "1. Pemetaan umum dan citra: jenis input berbeda bukan masalah"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "2. Komposisi dan invers dengan domain/kodomain"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "3. Iteration of self-mappings, powers and identities"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "4. Permutations: representation, product and inverse"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "5. Orbit/cycle decomposition, periods"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "6. Sign theorem and split/merge proof"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "7. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "8. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "9. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/ch12-02-mappings-permutations.md",
+        "heading": "10. Pembahasan evaluasi dan audit"
+      }
+    ],
+    "audit": "R1 Bab14 §§1–3 hlm.345–374 (PDF361–390 until Ch15) read full including exercises; visual 349–351 verifies param curve four cases, H=(2^y cos x,2^y sin x), polar sectors, 358–359 involution cube typo actual printed. General mapping/codomain/image/preimage, exact param curves t²t³, parabola subsets, circle/ellipse, trajectory quadratic/cubic with time/distance/height/domain, exponential polar map and region all families, distance function. Typed composition/restriction sec and identities/associativity, inverse existence/inj/surj/uniqueness, mixed and matrix 2×2 inverse, cancellation, iteration integer exponent laws, commutation and GCD orders, involution product cube corrected. Permutations finite bijections/two-row lists/noncommuting composition/inverse, descending transposition algorithm, orbit period and disjoint proof, cycle product and LCM, split/merge proof with singleton cases, parity sign n−c and inversion cross-check, even/odd pairing and n! induction. All J4/J5/J6 source families extended 30 distinct permutation configurations and all requested products, inverse/cycles/sign, 165 latihan,25 evaluasi,190 pembahasan,313 exact permutation/iteration and composition checks;2 SVG. Entire R1 Bab14 completed."
   }
 }
