@@ -4046,5 +4046,195 @@
       }
     ],
     "audit": "R2 §8.8 hlm. 600–610 (PDF 608–618 hingga heading §8.9), jawaban hlm. 649–650 dibaca utuh, visual 609 (model lensa dan segitiga). Lima langkah, semua enam keluarga contoh/latihan: tambah/kurang bilangan sama pada pecahan termasuk negatif, bilangan dan invers termasuk akar ganda/negatif, laju kerja dua/tiga orang dengan waktu pecahan, aliran dua/tiga inlet/drain dan campuran tiga/empat pipa, net positif/nol/negatif serta waktu simbolik dan batas, waktu individu beda diketahui dengan kandidat matematis negatif, integer berturutan, persegi panjang/segitiga termasuk kondisi degenerat 8.526, relasi tekanan tegangan permukaan dan lensa tipis (tiga arah) dengan satuan dan domain, lima review faktor/slope/quotient/selisih/persamaan. Sumber 8.526 tidak dapat membentuk segitiga berluas positif; dijelaskan eksplisit. Semua formula/model diuraikan sebagai asumsi, bukan klaim empiris. 128 latihan,15 evaluasi,143 pembahasan; 130 cek aritmetika Fraction eksak untuk model, audit gabungan bab 19 cek SymPy narasi/manual, soal konsep/unit/domain ditinjau."
+  },
+  "R2 8.1": {
+    "source_pages": "R2 Ellis–Burzynski 2009/PDF 2010 §8.1 hlm. 545–546 (PDF 553–554)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "1. Peta tujuan yang bisa diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "2. Ringkasan hubungan dan alasan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "3. Celah penalaran yang sering luput"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "4. Latihan tambahan (165 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "8. Matriks remediasi"
+      }
+    ],
+    "audit": "R2 §8.1 hlm. 545–546, §8.11 hlm. 628–629, §8.12 hlm. 629–635, §8.13 hlm. 636–637, S8 hlm. 638–657 (PDF 553–554,636–665; hlm. 658 kosong dari materi dan Bab 9 mulai 659) dibaca utuh; visual 630,634–635,637,654 (tanda, suku, literal dan lensa). 115 butir suplementasi sumber (20 domain/tanda,22 reduksi,33 operasi,15 persamaan/literal,10 model,15 pembagian),25 ujian; 465 label jawaban unik S8 termasuk 58 suplementasi dan semua 25 ujian. Sembilan sasaran, ringkasan hubungan konsep (ditambah kompleks dan pembagian yang tidak dirangkum di §8.11), domain akar irasional/multipeubah, seluruh tanda/missing term dan bukti silang, reduksi konstan/monomial/kelompok/tinggi/multipeubah/nonmonik, operasi produk/quotient/jumlah/selisih satu,dua,tiga dan polinomial, perluasan/LCD pangkat/faktor, persamaan dengan pengecualian/literal parameter semua lima target, pecahan kompleks dua metode, semua model (tambah/kurang, bilangan/invers rasional/irasional, laju pecahan, aliran, tekanan dan lensa, segitiga/persegi panjang pada ujian), pembagian monik/nonmonik/suku hilang/derajat 10–12, latihan evaluasi seluruh keluarga sumber. Kesalahan tanda kunci 8.671, target s tak muncul pada 8.746, kunci 8.753 hanya tidak rasional (dua real irasional), 8.760(b) tiada solusi hingga dijelaskan dari identitas. 165 latihan tambahan,25 evaluasi,190 pembahasan; 101 cek eksak identitas/pembagian,296 substitusi mentah sah,119 domain real,8 cek LCD,15 himpunan solusi,22 cek tambahan SymPy formula manual; konsep/domain multipeubah dan model ditinjau. Paket E8 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 8.11": {
+    "source_pages": "R2 §8.11 hlm. 628–629 (PDF 636–637)",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "1. Peta tujuan yang bisa diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "2. Ringkasan hubungan dan alasan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "3. Celah penalaran yang sering luput"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "4. Latihan tambahan (165 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "8. Matriks remediasi"
+      }
+    ],
+    "audit": "R2 §8.1 hlm. 545–546, §8.11 hlm. 628–629, §8.12 hlm. 629–635, §8.13 hlm. 636–637, S8 hlm. 638–657 (PDF 553–554,636–665; hlm. 658 kosong dari materi dan Bab 9 mulai 659) dibaca utuh; visual 630,634–635,637,654 (tanda, suku, literal dan lensa). 115 butir suplementasi sumber (20 domain/tanda,22 reduksi,33 operasi,15 persamaan/literal,10 model,15 pembagian),25 ujian; 465 label jawaban unik S8 termasuk 58 suplementasi dan semua 25 ujian. Sembilan sasaran, ringkasan hubungan konsep (ditambah kompleks dan pembagian yang tidak dirangkum di §8.11), domain akar irasional/multipeubah, seluruh tanda/missing term dan bukti silang, reduksi konstan/monomial/kelompok/tinggi/multipeubah/nonmonik, operasi produk/quotient/jumlah/selisih satu,dua,tiga dan polinomial, perluasan/LCD pangkat/faktor, persamaan dengan pengecualian/literal parameter semua lima target, pecahan kompleks dua metode, semua model (tambah/kurang, bilangan/invers rasional/irasional, laju pecahan, aliran, tekanan dan lensa, segitiga/persegi panjang pada ujian), pembagian monik/nonmonik/suku hilang/derajat 10–12, latihan evaluasi seluruh keluarga sumber. Kesalahan tanda kunci 8.671, target s tak muncul pada 8.746, kunci 8.753 hanya tidak rasional (dua real irasional), 8.760(b) tiada solusi hingga dijelaskan dari identitas. 165 latihan tambahan,25 evaluasi,190 pembahasan; 101 cek eksak identitas/pembagian,296 substitusi mentah sah,119 domain real,8 cek LCD,15 himpunan solusi,22 cek tambahan SymPy formula manual; konsep/domain multipeubah dan model ditinjau. Paket E8 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 8.12": {
+    "source_pages": "R2 §8.12 hlm. 629–635 (PDF 637–643), jawaban hlm. 653–656",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "1. Peta tujuan yang bisa diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "2. Ringkasan hubungan dan alasan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "3. Celah penalaran yang sering luput"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "4. Latihan tambahan (165 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "8. Matriks remediasi"
+      }
+    ],
+    "audit": "R2 §8.1 hlm. 545–546, §8.11 hlm. 628–629, §8.12 hlm. 629–635, §8.13 hlm. 636–637, S8 hlm. 638–657 (PDF 553–554,636–665; hlm. 658 kosong dari materi dan Bab 9 mulai 659) dibaca utuh; visual 630,634–635,637,654 (tanda, suku, literal dan lensa). 115 butir suplementasi sumber (20 domain/tanda,22 reduksi,33 operasi,15 persamaan/literal,10 model,15 pembagian),25 ujian; 465 label jawaban unik S8 termasuk 58 suplementasi dan semua 25 ujian. Sembilan sasaran, ringkasan hubungan konsep (ditambah kompleks dan pembagian yang tidak dirangkum di §8.11), domain akar irasional/multipeubah, seluruh tanda/missing term dan bukti silang, reduksi konstan/monomial/kelompok/tinggi/multipeubah/nonmonik, operasi produk/quotient/jumlah/selisih satu,dua,tiga dan polinomial, perluasan/LCD pangkat/faktor, persamaan dengan pengecualian/literal parameter semua lima target, pecahan kompleks dua metode, semua model (tambah/kurang, bilangan/invers rasional/irasional, laju pecahan, aliran, tekanan dan lensa, segitiga/persegi panjang pada ujian), pembagian monik/nonmonik/suku hilang/derajat 10–12, latihan evaluasi seluruh keluarga sumber. Kesalahan tanda kunci 8.671, target s tak muncul pada 8.746, kunci 8.753 hanya tidak rasional (dua real irasional), 8.760(b) tiada solusi hingga dijelaskan dari identitas. 165 latihan tambahan,25 evaluasi,190 pembahasan; 101 cek eksak identitas/pembagian,296 substitusi mentah sah,119 domain real,8 cek LCD,15 himpunan solusi,22 cek tambahan SymPy formula manual; konsep/domain multipeubah dan model ditinjau. Paket E8 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 8.13": {
+    "source_pages": "R2 §8.13 hlm. 636–637 (PDF 644–645), jawaban hlm. 656–657",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "1. Peta tujuan yang bisa diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "2. Ringkasan hubungan dan alasan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "3. Celah penalaran yang sering luput"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "4. Latihan tambahan (165 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "8. Matriks remediasi"
+      }
+    ],
+    "audit": "R2 §8.1 hlm. 545–546, §8.11 hlm. 628–629, §8.12 hlm. 629–635, §8.13 hlm. 636–637, S8 hlm. 638–657 (PDF 553–554,636–665; hlm. 658 kosong dari materi dan Bab 9 mulai 659) dibaca utuh; visual 630,634–635,637,654 (tanda, suku, literal dan lensa). 115 butir suplementasi sumber (20 domain/tanda,22 reduksi,33 operasi,15 persamaan/literal,10 model,15 pembagian),25 ujian; 465 label jawaban unik S8 termasuk 58 suplementasi dan semua 25 ujian. Sembilan sasaran, ringkasan hubungan konsep (ditambah kompleks dan pembagian yang tidak dirangkum di §8.11), domain akar irasional/multipeubah, seluruh tanda/missing term dan bukti silang, reduksi konstan/monomial/kelompok/tinggi/multipeubah/nonmonik, operasi produk/quotient/jumlah/selisih satu,dua,tiga dan polinomial, perluasan/LCD pangkat/faktor, persamaan dengan pengecualian/literal parameter semua lima target, pecahan kompleks dua metode, semua model (tambah/kurang, bilangan/invers rasional/irasional, laju pecahan, aliran, tekanan dan lensa, segitiga/persegi panjang pada ujian), pembagian monik/nonmonik/suku hilang/derajat 10–12, latihan evaluasi seluruh keluarga sumber. Kesalahan tanda kunci 8.671, target s tak muncul pada 8.746, kunci 8.753 hanya tidak rasional (dua real irasional), 8.760(b) tiada solusi hingga dijelaskan dari identitas. 165 latihan tambahan,25 evaluasi,190 pembahasan; 101 cek eksak identitas/pembagian,296 substitusi mentah sah,119 domain real,8 cek LCD,15 himpunan solusi,22 cek tambahan SymPy formula manual; konsep/domain multipeubah dan model ditinjau. Paket E8 lengkap, bukan klaim penguasaan pembaca."
+  },
+  "R2 S8": {
+    "source_pages": "R2 S8 hlm. 638–657 (PDF 646–665), hlm. 658 kosong",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "1. Peta tujuan yang bisa diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "2. Ringkasan hubungan dan alasan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "3. Celah penalaran yang sering luput"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "4. Latihan tambahan (165 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "5. Pembahasan latihan tambahan"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "6. Ujian kompetensi (25 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "7. Pembahasan ujian (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-02c-e8-mastery.md",
+        "heading": "8. Matriks remediasi"
+      }
+    ],
+    "audit": "R2 §8.1 hlm. 545–546, §8.11 hlm. 628–629, §8.12 hlm. 629–635, §8.13 hlm. 636–637, S8 hlm. 638–657 (PDF 553–554,636–665; hlm. 658 kosong dari materi dan Bab 9 mulai 659) dibaca utuh; visual 630,634–635,637,654 (tanda, suku, literal dan lensa). 115 butir suplementasi sumber (20 domain/tanda,22 reduksi,33 operasi,15 persamaan/literal,10 model,15 pembagian),25 ujian; 465 label jawaban unik S8 termasuk 58 suplementasi dan semua 25 ujian. Sembilan sasaran, ringkasan hubungan konsep (ditambah kompleks dan pembagian yang tidak dirangkum di §8.11), domain akar irasional/multipeubah, seluruh tanda/missing term dan bukti silang, reduksi konstan/monomial/kelompok/tinggi/multipeubah/nonmonik, operasi produk/quotient/jumlah/selisih satu,dua,tiga dan polinomial, perluasan/LCD pangkat/faktor, persamaan dengan pengecualian/literal parameter semua lima target, pecahan kompleks dua metode, semua model (tambah/kurang, bilangan/invers rasional/irasional, laju pecahan, aliran, tekanan dan lensa, segitiga/persegi panjang pada ujian), pembagian monik/nonmonik/suku hilang/derajat 10–12, latihan evaluasi seluruh keluarga sumber. Kesalahan tanda kunci 8.671, target s tak muncul pada 8.746, kunci 8.753 hanya tidak rasional (dua real irasional), 8.760(b) tiada solusi hingga dijelaskan dari identitas. 165 latihan tambahan,25 evaluasi,190 pembahasan; 101 cek eksak identitas/pembagian,296 substitusi mentah sah,119 domain real,8 cek LCD,15 himpunan solusi,22 cek tambahan SymPy formula manual; konsep/domain multipeubah dan model ditinjau. Paket E8 lengkap, bukan klaim penguasaan pembaca."
   }
 }
