@@ -10302,5 +10302,255 @@
       }
     ],
     "audit": "R8 §§12.1–12.3 hlm. 356–376 (PDF 368–388 hingga §4), R1 §§6.2–6.4 hlm. 143–163 (PDF 159–179 hingga §5, latihan §3 hlm.155 termasuk) dibaca utuh; visual R8 362/375 untuk konfigurasi radial dan persamaan commute. Definisi isometri dan status postulat vs bukti koordinat, norm/negation, projection y-axis dan citra triangle, dilation, 3D/nD, injektivitas vs surjektivitas belum asumsi. Dua inklusi ruas/sinar/garis via SEG, pelestarian sudut melalui dot dan jarak, parallel/perpendicular/rectangle area, lingkaran/disc dua inklusi jika inverse, fixed satu titik circle exact possibilities, dua titik menetapkan seluruh garis dengan tiga kasus, tiga noncollinear identity dan nD generalization. Model mediatriks, midpoint crossing dan radial equal-angle mapping. Komposisi urutan, identity/associativity/closure, semua keluarga reflection/rotation/translation dan G_PQ/T_PQ, commute iff parallel vector, conjugation, perpendicular reflections, iteration/exponent/finite order; inverse existence conditional, uniqueness/cancellation/reverse, two fixed map equivalence, GCD orders dan self-inverse. Permutasi lengkap n=3,4,5,6, tabel komposisi untuk setiap termasuk alternatif H/V pada square dan hexagon; semua keluarga latihan, flower/lattice dan L-shape composition. 192 latihan,25 evaluasi,217 pembahasan,736 cek eksak (598 permutasi/tabel dan 138 koordinat/orde); 2 SVG orisinal."
+  },
+  "R8 12.4": {
+    "source_pages": "377–381",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "1. Apa yang harus dibuktikan, dan apa yang belum boleh diasumsikan?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "2. Lemma fixed-point dan prosedur paling banyak tiga refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "3. Klasifikasi alternatif: translasi, rotasi, refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "4. Dua refleksi, rotasi, translasi dan glide reflection"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "5. Kongruensi sebagai relasi ekuivalensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "6. SSS, SAS, ASA/AAS tanpa circular reasoning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "7. Region sudut, area, orientasi dan batas fondasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "11. Pembahasan evaluasi dan gerbang akhir geometri"
+      }
+    ],
+    "audit": "R8 §§12.4–12.6 hlm. 377–389 (PDF 389–401 hingga indeks), R1 §§6.5–6.6 hlm. 163–172 (PDF 179–188 hingga Bab 7) dibaca utuh termasuk semua akhir. Visual R8 381,386–387,389: exercise kite F(A)=F(C) mustahil injective dikoreksi F(A)=C, noncollinear syarat penting kalimat fixed points, konsistensi garis bukti dan urutan R1R2R3. Lemma fixed dua titik seluruh line, tiga noncollinear identity, mediatriks menambah fixed point tanpa kehilangan sebelumnya, klasifikasi ≤3 reflections dan inverse/surjectivity tanpa circular reasoning; fixed-point classification via roto+reflection, general via translation, two reflection products, fixed sets and glide refinement, all exercise inversion and equality. Kongruensi equivalence proofs, image circles/discs/segments/lines/squares/rectangles and arbitrary shapes, kite, SSS with bisector and base alignment, SAS included ray, ASA/AAS and AAA nonexample, right-triangle RT direct and via SSS, equiangular via altitude reflection, concurrent interior bisectors, region triangle/rectangle/wedge via union segments, measure of area axiom vs triangulation/Jordan boundary, sector angle and signed orientation, all R1/R8 family. 151 latihan,25 evaluasi,176 pembahasan,100 perhitungan eksak; dua SVG orisinal. Semua 55 seksi R8 plus pendahuluan terintegrasi, bukan klaim penguasaan pembaca atau Basic Math lengkap."
+  },
+  "R8 12.5": {
+    "source_pages": "381–384",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "1. Apa yang harus dibuktikan, dan apa yang belum boleh diasumsikan?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "2. Lemma fixed-point dan prosedur paling banyak tiga refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "3. Klasifikasi alternatif: translasi, rotasi, refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "4. Dua refleksi, rotasi, translasi dan glide reflection"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "5. Kongruensi sebagai relasi ekuivalensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "6. SSS, SAS, ASA/AAS tanpa circular reasoning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "7. Region sudut, area, orientasi dan batas fondasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "11. Pembahasan evaluasi dan gerbang akhir geometri"
+      }
+    ],
+    "audit": "R8 §§12.4–12.6 hlm. 377–389 (PDF 389–401 hingga indeks), R1 §§6.5–6.6 hlm. 163–172 (PDF 179–188 hingga Bab 7) dibaca utuh termasuk semua akhir. Visual R8 381,386–387,389: exercise kite F(A)=F(C) mustahil injective dikoreksi F(A)=C, noncollinear syarat penting kalimat fixed points, konsistensi garis bukti dan urutan R1R2R3. Lemma fixed dua titik seluruh line, tiga noncollinear identity, mediatriks menambah fixed point tanpa kehilangan sebelumnya, klasifikasi ≤3 reflections dan inverse/surjectivity tanpa circular reasoning; fixed-point classification via roto+reflection, general via translation, two reflection products, fixed sets and glide refinement, all exercise inversion and equality. Kongruensi equivalence proofs, image circles/discs/segments/lines/squares/rectangles and arbitrary shapes, kite, SSS with bisector and base alignment, SAS included ray, ASA/AAS and AAA nonexample, right-triangle RT direct and via SSS, equiangular via altitude reflection, concurrent interior bisectors, region triangle/rectangle/wedge via union segments, measure of area axiom vs triangulation/Jordan boundary, sector angle and signed orientation, all R1/R8 family. 151 latihan,25 evaluasi,176 pembahasan,100 perhitungan eksak; dua SVG orisinal. Semua 55 seksi R8 plus pendahuluan terintegrasi, bukan klaim penguasaan pembaca atau Basic Math lengkap."
+  },
+  "R8 12.6": {
+    "source_pages": "384–389",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "1. Apa yang harus dibuktikan, dan apa yang belum boleh diasumsikan?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "2. Lemma fixed-point dan prosedur paling banyak tiga refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "3. Klasifikasi alternatif: translasi, rotasi, refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "4. Dua refleksi, rotasi, translasi dan glide reflection"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "5. Kongruensi sebagai relasi ekuivalensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "6. SSS, SAS, ASA/AAS tanpa circular reasoning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "7. Region sudut, area, orientasi dan batas fondasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "11. Pembahasan evaluasi dan gerbang akhir geometri"
+      }
+    ],
+    "audit": "R8 §§12.4–12.6 hlm. 377–389 (PDF 389–401 hingga indeks), R1 §§6.5–6.6 hlm. 163–172 (PDF 179–188 hingga Bab 7) dibaca utuh termasuk semua akhir. Visual R8 381,386–387,389: exercise kite F(A)=F(C) mustahil injective dikoreksi F(A)=C, noncollinear syarat penting kalimat fixed points, konsistensi garis bukti dan urutan R1R2R3. Lemma fixed dua titik seluruh line, tiga noncollinear identity, mediatriks menambah fixed point tanpa kehilangan sebelumnya, klasifikasi ≤3 reflections dan inverse/surjectivity tanpa circular reasoning; fixed-point classification via roto+reflection, general via translation, two reflection products, fixed sets and glide refinement, all exercise inversion and equality. Kongruensi equivalence proofs, image circles/discs/segments/lines/squares/rectangles and arbitrary shapes, kite, SSS with bisector and base alignment, SAS included ray, ASA/AAS and AAA nonexample, right-triangle RT direct and via SSS, equiangular via altitude reflection, concurrent interior bisectors, region triangle/rectangle/wedge via union segments, measure of area axiom vs triangulation/Jordan boundary, sector angle and signed orientation, all R1/R8 family. 151 latihan,25 evaluasi,176 pembahasan,100 perhitungan eksak; dua SVG orisinal. Semua 55 seksi R8 plus pendahuluan terintegrasi, bukan klaim penguasaan pembaca atau Basic Math lengkap."
+  },
+  "R1 6.5": {
+    "source_pages": "163–166",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "1. Apa yang harus dibuktikan, dan apa yang belum boleh diasumsikan?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "2. Lemma fixed-point dan prosedur paling banyak tiga refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "3. Klasifikasi alternatif: translasi, rotasi, refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "4. Dua refleksi, rotasi, translasi dan glide reflection"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "5. Kongruensi sebagai relasi ekuivalensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "6. SSS, SAS, ASA/AAS tanpa circular reasoning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "7. Region sudut, area, orientasi dan batas fondasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "11. Pembahasan evaluasi dan gerbang akhir geometri"
+      }
+    ],
+    "audit": "R8 §§12.4–12.6 hlm. 377–389 (PDF 389–401 hingga indeks), R1 §§6.5–6.6 hlm. 163–172 (PDF 179–188 hingga Bab 7) dibaca utuh termasuk semua akhir. Visual R8 381,386–387,389: exercise kite F(A)=F(C) mustahil injective dikoreksi F(A)=C, noncollinear syarat penting kalimat fixed points, konsistensi garis bukti dan urutan R1R2R3. Lemma fixed dua titik seluruh line, tiga noncollinear identity, mediatriks menambah fixed point tanpa kehilangan sebelumnya, klasifikasi ≤3 reflections dan inverse/surjectivity tanpa circular reasoning; fixed-point classification via roto+reflection, general via translation, two reflection products, fixed sets and glide refinement, all exercise inversion and equality. Kongruensi equivalence proofs, image circles/discs/segments/lines/squares/rectangles and arbitrary shapes, kite, SSS with bisector and base alignment, SAS included ray, ASA/AAS and AAA nonexample, right-triangle RT direct and via SSS, equiangular via altitude reflection, concurrent interior bisectors, region triangle/rectangle/wedge via union segments, measure of area axiom vs triangulation/Jordan boundary, sector angle and signed orientation, all R1/R8 family. 151 latihan,25 evaluasi,176 pembahasan,100 perhitungan eksak; dua SVG orisinal. Semua 55 seksi R8 plus pendahuluan terintegrasi, bukan klaim penguasaan pembaca atau Basic Math lengkap."
+  },
+  "R1 6.6": {
+    "source_pages": "166–172",
+    "manuscript": [
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "1. Apa yang harus dibuktikan, dan apa yang belum boleh diasumsikan?"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "2. Lemma fixed-point dan prosedur paling banyak tiga refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "3. Klasifikasi alternatif: translasi, rotasi, refleksi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "4. Dua refleksi, rotasi, translasi dan glide reflection"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "5. Kongruensi sebagai relasi ekuivalensi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "6. SSS, SAS, ASA/AAS tanpa circular reasoning"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "7. Region sudut, area, orientasi dan batas fondasi"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "8. Latihan bertingkat"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "9. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "10. Evaluasi mandiri"
+      },
+      {
+        "path": "books/basic-math/geometry/ch10-02b-isometries-congruence.md",
+        "heading": "11. Pembahasan evaluasi dan gerbang akhir geometri"
+      }
+    ],
+    "audit": "R8 §§12.4–12.6 hlm. 377–389 (PDF 389–401 hingga indeks), R1 §§6.5–6.6 hlm. 163–172 (PDF 179–188 hingga Bab 7) dibaca utuh termasuk semua akhir. Visual R8 381,386–387,389: exercise kite F(A)=F(C) mustahil injective dikoreksi F(A)=C, noncollinear syarat penting kalimat fixed points, konsistensi garis bukti dan urutan R1R2R3. Lemma fixed dua titik seluruh line, tiga noncollinear identity, mediatriks menambah fixed point tanpa kehilangan sebelumnya, klasifikasi ≤3 reflections dan inverse/surjectivity tanpa circular reasoning; fixed-point classification via roto+reflection, general via translation, two reflection products, fixed sets and glide refinement, all exercise inversion and equality. Kongruensi equivalence proofs, image circles/discs/segments/lines/squares/rectangles and arbitrary shapes, kite, SSS with bisector and base alignment, SAS included ray, ASA/AAS and AAA nonexample, right-triangle RT direct and via SSS, equiangular via altitude reflection, concurrent interior bisectors, region triangle/rectangle/wedge via union segments, measure of area axiom vs triangulation/Jordan boundary, sector angle and signed orientation, all R1/R8 family. 151 latihan,25 evaluasi,176 pembahasan,100 perhitungan eksak; dua SVG orisinal. Semua 55 seksi R8 plus pendahuluan terintegrasi, bukan klaim penguasaan pembaca atau Basic Math lengkap."
   }
 }
