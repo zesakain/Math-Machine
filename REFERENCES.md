@@ -28,7 +28,7 @@ Wade Ellis dan Denny Burzynski. *Elementary Algebra*. Connexions, Rice Universit
 - **Digunakan di:** Basic Math Bab 0–4, seluruh E1–E11 dan glosarium. Metode penjelasan, contoh, soal berjenjang, evaluasi dan pembahasan disusun orisinal. [Peta bab](books/basic-math/README.md), [ledger per locator](books/basic-math/coverage-evidence.json) dan [riwayat audit](books/basic-math/AUDIT-HISTORY.md) menyimpan atribusi serta halaman aktual.
 - Atribusi koleksi secara khusus wajib dipertahankan bila mengambil atau mengadaptasi materi berlisensi; jangan mengasumsikan lisensi terpisah semua modul tanpa pemeriksaan. Tidak ada PDF sumber yang disertakan dalam repositori.
 
-## Bacaan akademik lanjutan yang akan digunakan
+## Bacaan akademik lanjutan
 
 | ID | Referensi | Peran direncanakan |
 |---|---|---|
@@ -36,9 +36,15 @@ Wade Ellis dan Denny Burzynski. *Elementary Algebra*. Connexions, Rice Universit
 | R4 | Michael Spivak, *Calculus*, edisi keempat, 2008, Publish or Perish | Rigor definisi dan pembuktian kalkulus |
 | R5 | Philip Korman, *Lectures on Linear Algebra and its Applications*, 15 Agustus 2023 | Sistem linear, matrix algebra, space, eigen, ortogonalitas, transformasi dan aplikasi |
 | R6 | Mark Zegarelli, *Calculus II For Dummies*, Wiley, 2008 | Teknik integrasi, barisan dan deret, latihan praktis |
-| R7 | Richard Courant dan Herbert Robbins, *What Is Mathematics?* | Budaya penalaran, sejarah ide, intuisi dan pembuktian; edisi dan halaman diverifikasi pada saat pemakaian |
+| R7 | Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics? An Elementary Approach to Ideas and Methods*, edisi kedua, Oxford University Press, 1996 | Budaya penalaran, sejarah ide, fungsi dan perubahan; bab VI dibaca penuh |
 
-Bacaan lanjutan di atas belum menjadi sumber kutipan pada Bab 0.1–1.2. Setiap rujukan materi spesifik akan mendapat ID, bagian, halaman yang benar, dan jenis kontribusinya setelah bagian sumber selesai diperiksa. Rujukan teknis C/C++, LLVM, Vulkan, PBRT, dan penelitian lain akan ditambahkan sesuai bab.
+### Pemakaian pada fase Precalculus
+
+- **R3:** Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, edisi perluasan 1998, Palgrave/St Martin’s Press, ISBN 978-0-333-77243-0, DOI 10.1007/978-1-349-15058-8. Diperiksa Bab Pendahuluan 1–2, hlm. 10–29 (PDF 17–36). PC 1.1 A memakai hlm. 10–17 untuk istilah fungsi, variabel, representasi dan hubungan. Materi limit diskret tetap terbuka di PC 10–11.
+- **R4:** Michael Spivak, *Calculus*, edisi keempat, Publish or Perish, 2008, ISBN 978-0-914098-91-1. Diperiksa Bab 1–8, hlm. 3–146, termasuk lampiran terkait. PC 1.1 A memakai Bab 3 hlm. 39–48, 50 dan Appendix Ordered Pairs hlm. 54–55 (PDF 58–67, 69, 73–74). Bagian Bab 3 lainnya dan latihan lanjutan dipetakan tetapi belum dianggap lengkap.
+- **R7:** Courant–Robbins/Stewart, edisi kedua 1996. Diperiksa Bab VI §§1–6 dan Supplement VI hlm. 273–328 (PDF 298–353) melalui OCR dan inspeksi visual formula yang ambigu. PC 1.1 A memakai §1 hlm. 273–289 untuk hubungan fungsi, variabel dan pembedaan hubungan fungsional dengan sebab-akibat. Lingkup limit dan kontinuitas baru dipetakan. Tambahan R7 II §3 hlm. 72–77, II §5 hlm. 88–103 dan IV §8 hlm. 198–214 dibaca penuh untuk peta geometri/kompleks, belum dianggap sebagai naskah tertulis.
+
+[Peta sumber Precalculus](books/precalculus/README.md) memisahkan lingkup sumber yang sudah dibaca dari naskah yang sudah tersedia. Materi komputasi masih ditunda.
 
 ### R8
 

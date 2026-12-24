@@ -34,6 +34,6 @@ Kelulusan per domain: mampu menjelaskan definisi sendiri, melakukan derivasi, me
 
 **Status fase Basic Math:** seluruh 255 entri sumber memiliki bukti dan naskah, termasuk bab penutup [14.2 — Matriks, determinan dan Cramer](books/basic-math/ch14-02-matrices-determinants.md). Daftar lengkap naskah dan tautan semua bab berada pada [peta Basic Math](books/basic-math/README.md) dan [peta geometri](books/basic-math/geometry/README.md), buku utuh di [BOOK.md](BOOK.md).
 
-Sebelum beralih ke Precalculus, tinjau [audit cakupan](books/basic-math/COVERAGE.md), periksa kualitas penjelasan serta hasil belajar. Penulisan domain berikutnya belum dimulai.
+Gerbang naskah Basic Math telah melewati pemeriksaan dan fase Precalculus dimulai. Baca [peta sumber Precalculus](books/precalculus/README.md) dan [PC 1.1 A](books/precalculus/ch01-01a-functions.md). R3, R4 dan R7 kini sudah diperiksa pada bagian yang relevan; catatan bacaan dan alokasi ke domain lain dibedakan dari naskah yang selesai. Lanjutkan menurut checkpoint peta, tanpa mengulang fondasi sebagai pengisi halaman.
 
 [Rencana komputasi sebelumnya disimpan untuk fase berikutnya](roadmap/COMPUTING-DEFERRED.md). Arsip itu bukan urutan aktif.

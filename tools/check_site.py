@@ -90,3 +90,14 @@ assert 'github.com/zesakain/Math-Machine/blob/main/web/' not in home, 'Homepage 
 # Split exercise sections must preserve authored numbering, e.g. 111–126.
 determinants = (site / 'basic-math' / 'ch14-02-matrices-determinants' / 'index.html').read_text(encoding='utf-8')
 assert determinants.count('<ol start="111">') == 2, 'Question and solution lists must both start at 111'
+
+# Precalculus must follow the complete Basic Math bridge, and assets must deploy.
+precalc = list((root / 'books/precalculus').glob('ch*.md'))
+if precalc:
+    book = (root / 'BOOK.md').read_text(encoding='utf-8')
+    assert book.index('### Fondasi jembatan') < book.index('## Precalculus')
+    for chapter in precalc:
+        heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+        assert book.index('## Precalculus') < book.index('### '+heading) < book.index('## Calculus I')
+    for asset in (root / 'books/precalculus/assets').glob('*.svg'):
+        assert (site / 'precalculus/assets' / asset.name).is_file(), f'Missing Precalculus diagram {asset.name}'
