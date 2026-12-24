@@ -77,8 +77,9 @@ Kredit peta: daftar isi R1 hlm. xiii–xv, daftar isi R2 (bab dan nomor seksi te
 | [4.4 E](ch04-04e-slope-intercept.md) | Kemiringan, bentuk slope-intercept, grafik dengan langkah. **Tersedia.** | R2 7.5–7.6 |
 | [4.4 F](ch04-04f-equations-halfplanes.md) | Persamaan garis dan pertidaksamaan bidang. **Tersedia.** | R2 7.7–7.8 |
 | [4.4 G/E7](ch04-04g-e7-mastery.md) | Paket penguasaan grafik linear. **Tersedia.** | R2 7.1,7.9–7.11,S7 |
-| [4.5 A](ch04-05a-linear-systems.md) | Sistem linear dua/tiga peubah: grafik, substitusi, eliminasi dan bidang solusi. **Tersedia.** | R1 2 §1 sebagian dan §2; R2 11.2–11.4 |
-| 4.5 B | **Berikutnya:** Aplikasi sistem linear dua peubah. | R1 2 §1; R2 11.5 |
+| [4.5 A](ch04-05a-linear-systems.md) | Sistem linear dua/tiga peubah: grafik, substitusi, eliminasi dan bidang solusi. **Tersedia.** | R1 2 §1–2; R2 11.2–11.4 |
+| [4.5 B](ch04-05b-system-applications.md) | Aplikasi sistem linear dua peubah. **Tersedia.** | R1 2 §1; R2 11.5 |
+| 4.5 C/E11 | **Berikutnya:** Paket penguasaan sistem. | R2 11.1,11.6–11.8,S11 |
 | 4.6 | Konsolidasi: tabel simbol, hukum real, rumus dengan domain valid, cara menerjemahkan dan memeriksa masalah terapan, kamus istilah. | R2 12.1–12.4 dan glosarium |
 
 Tujuan, ringkasan konsep, latihan tambahan, ujian penguasaan dan pembahasan ada untuk setiap bab ajar. R2 memakai struktur tersebut pada bab-babnya; Math-Machine membuat latihan dan evaluasi baru, bukan menyalin kumpulan soal. Semua unit tanpa tautan merupakan rencana dan belum selesai.
