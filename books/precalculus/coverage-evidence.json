@@ -1,0 +1,362 @@
+{
+  "PC01.01": {
+    "source_pages": "R4 Bab 3, hlm. 46–47; R1 §14.1 hlm. 345–348",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "2. Himpunan dan pasangan yang memiliki urutan"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "2.1 Perkalian Kartesius"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "3. Relasi: pasangan yang memenuhi suatu kondisi"
+      }
+    ],
+    "audit": "Definisi himpunan pasangan, relasi tidak total/unik, latihan 1–6.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.02": {
+    "source_pages": "R4 Appendix Ordered Pairs, hlm. 54–55",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "2.2 Mengapa pasangan terurut dapat dibangun dari himpunan?"
+      }
+    ],
+    "audit": "Konstruksi himpunan dan kedua arah kesamaan, termasuk kasus singleton; latihan 5–6 dan evaluasi 9.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.03": {
+    "source_pages": "R4 Bab 3 hlm. 39–42, 46–47; R3 Pendahuluan 1 hlm. 10–17",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "4. Definisi fungsi: keberadaan dan keunikan"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "4.1 Contoh dan noncontoh"
+      }
+    ],
+    "audit": "Dua syarat, contoh/noncontoh, diagram, latihan 2–4 dan evaluasi 1.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.04": {
+    "source_pages": "R1 §§13.1, 14.1 hlm. 313–318, 345–348; R4 hlm. 46–47",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "5. Domain, kodomain, citra, dan citra bagian"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "8. Bagaimana membuktikan dua fungsi sama?"
+      }
+    ],
+    "audit": "Dua konvensi, bukti citra dua inklusi, fungsi identik melalui nilai; latihan 7–8,17–19,31–33, evaluasi 2,8.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.05": {
+    "source_pages": "R1 §14.1 hlm. 345–348; R4 hlm. 43–44",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "5.1 Citra himpunan bagian"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "5.2 Restriksi domain"
+      }
+    ],
+    "audit": "Citra dan prapeta berbeda dari invers; monotoni citra, latihan 20–21,34, evaluasi 6.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.06": {
+    "source_pages": "R4 hlm. 41–43, latihan 3 hlm. 48; R2 §§8.2, 9.2–9.3 hlm. 546–553, 660–677",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "6. Domain alami: seluruh masukan yang memenuhi syarat"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "6.1 Pecahan yang disederhanakan masih menyimpan batas"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "6.2 Dua syarat sekaligus"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "6.3 Akar bertingkat dan kasus hanya beberapa titik"
+      }
+    ],
+    "audit": "Irisan syarat dan aturan domain pada pembatalan; latihan 9–16,22; evaluasi 3–5.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.07": {
+    "source_pages": "R4 hlm. 39–42, 45–47 dan latihan 1–2 hlm. 48; R3 hlm. 10–17; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "7. Fungsi, formula, dan parameter bukan hal yang sama"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "7.1 Parameter menetapkan anggota keluarga fungsi"
+      }
+    ],
+    "audit": "Fungsi bagian, parameter tetap, nilai tidak harus diketahui, contoh dan noncontoh; latihan 23–26.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.08": {
+    "source_pages": "R3 hlm. 10–17; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "1. Dari aturan hitung menuju sebuah objek"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "7.1 Parameter menetapkan anggota keluarga fungsi"
+      },
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "7.2 Fungsi eksplisit dan relasi implisit"
+      }
+    ],
+    "audit": "Asumsi model dan sebab-akibat, pasangan masukan, solusi implisit dan dua cabang, uji vertikal; latihan 25–28 dan evaluasi 10.",
+    "assessment": "PC 1.1 A latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.09": {
+    "source_pages": "R4 problem 9 hlm. 50",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01a-functions.md",
+        "heading": "9. Fungsi indikator: mengubah keanggotaan menjadi angka"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "4.3 Fungsi yang kuadratnya dirinya sendiri"
+      }
+    ],
+    "audit": "Identitas irisan, gabungan, komplemen, beda; pembuktian lewat empat kasus; A latihan 29–30/evaluasi 7 dan B §4.3.",
+    "assessment": "PC 1.1 A–B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.10": {
+    "source_pages": "R1 §13.1 hlm. 315–316; R4 hlm. 43–44",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "1. Membentuk fungsi dari dua fungsi"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "1.1 Lima operasi dasar"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "2. Domain juga ikut terkena operasi"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "2.1 Contoh irisan domain"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "2.2 Ketika penyederhanaan menyembunyikan masukan terlarang"
+      }
+    ],
+    "audit": "Domain irisan/batas penyebut, nol skalar tidak memperluas domain; latihan 1–10/evaluasi 1.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.11": {
+    "source_pages": "R4 hlm. 43–44, problem 28 hlm. 53; R1 §13.1 hlm. 315–316",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "3. Mengapa hukum aljabar berpindah ke fungsi?"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "3.1 Bukti distributivitas fungsi"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "3.2 Hukum lain dengan metode yang sama"
+      }
+    ],
+    "audit": "Bukti nilai dan domain untuk asosiatif, komutatif, distributif; latihan 11–12/evaluasi 5.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.12": {
+    "source_pages": "R4 Bab 1 hlm. 3–10; Bab 3 problem 9–10 hlm. 50, 28 hlm. 53",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "4. Struktur yang lebih luas daripada bilangan real"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "4.1 Fungsi bukan nol berbeda dari fungsi tanpa nol"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "4.2 Pembagi nol"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "4.3 Fungsi yang kuadratnya dirinya sendiri"
+      }
+    ],
+    "audit": "Pembedaan cincin/medan, pembatalan dengan syarat, indikator idempoten; latihan 28–32/evaluasi 6.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.13": {
+    "source_pages": "R4 Bab 1 hlm. 9–10, 15; Bab 3 problem 28 hlm. 53",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "4.4 Tidak dapat meniru seluruh urutan bilangan real"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "8.3 Ketaksamaan dan komposisi"
+      }
+    ],
+    "audit": "Trikotomi gagal, kontradiksi untuk setiap kerucut positif dengan pembagi nol, sifat urutan yang bertahan; latihan 37–38/evaluasi 7,10.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.14": {
+    "source_pages": "R4 hlm. 44–45; R1 §14.2 hlm. 351–352; R7 VI §1 hlm. 273–289",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "5. Komposisi: mengalirkan hasil ke masukan berikutnya"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "5.1 Komposisi bukan perkalian"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "5.2 Mengapa urutan komposisi penting?"
+      }
+    ],
+    "audit": "Perbandingan tiga operasi dan contoh nonkomutatif; latihan 13–14.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.15": {
+    "source_pages": "R4 hlm. 44–45; R1 §14.2 hlm. 351–352",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "6. Domain komposisi: dua saringan berurutan"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "6.1 Akar di luar pecahan"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "6.2 Membalik urutan"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "6.3 Tiga tingkat komposisi dan akar tersembunyi"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "6.4 Domain kosong dapat muncul"
+      }
+    ],
+    "audit": "Prapeta domain, dua arah komposisi, tahap akar/pecahan, domain kosong, latihan 15–21/evaluasi 2–3.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.16": {
+    "source_pages": "R4 hlm. 45; R1 §14.2 hlm. 351–352",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "7. Asosiativitas dan fungsi identitas komposisi"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "7.1 Identitas di sisi yang sesuai"
+      }
+    ],
+    "audit": "Bukti domain dan nilai, identitas pada sumber/sasaran; latihan 26–27.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.17": {
+    "source_pages": "R4 problem 21 hlm. 52",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "8. Kapan komposisi dapat disebarkan terhadap operasi lain?"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "8.1 Komposisi di kanan mempertahankan jumlah dan perkalian"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "8.2 Komposisi di kiri tidak otomatis mempertahankan jumlah"
+      }
+    ],
+    "audit": "Distribusi di kanan, kontra-contoh di kiri, kebalikan nilai; latihan 33–36.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.18": {
+    "source_pages": "R4 hlm. 43–45, problem 4–5 hlm. 48–49",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "9. Melihat struktur suatu rumus"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "9.1 Menara pangkat dan tanda kurung"
+      }
+    ],
+    "audit": "Komposisi vs kuadrat/produk; notasi dan evaluasi struktur; latihan 22–25/evaluasi 4.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.19": {
+    "source_pages": "R4 problem 10(a,b) hlm. 50",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "10. Pengayaan: menyelesaikan persamaan pada setiap masukan"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "10.1 Kapan terdapat fungsi kuadrat tertentu?"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "10.2 Fungsi sebagai kebalikan nilai"
+      }
+    ],
+    "audit": "Syarat perlu dan cukup untuk akar dan kebalikan, ketidakunikan tanda, latihan 30–31,39.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  },
+  "PC01.20": {
+    "source_pages": "R4 problem 10(c,d) hlm. 50",
+    "manuscript": [
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "10.3 Persamaan linear dengan koefisien fungsi"
+      },
+      {
+        "path": "books/precalculus/ch01-01b-operations-composition.md",
+        "heading": "10.4 Persamaan kuadrat dengan koefisien fungsi"
+      }
+    ],
+    "audit": "Keberadaan seluruh domain, titik bebas, diskriminan dan solusi independen; latihan 40–42/evaluasi 8–9.",
+    "assessment": "PC 1.1 B latihan + evaluasi; pembahasan terpisah"
+  }
+}

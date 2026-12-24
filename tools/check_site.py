@@ -101,3 +101,12 @@ if precalc:
         assert book.index('## Precalculus') < book.index('### '+heading) < book.index('## Calculus I')
     for asset in (root / 'books/precalculus/assets').glob('*.svg'):
         assert (site / 'precalculus/assets' / asset.name).is_file(), f'Missing Precalculus diagram {asset.name}'
+
+if precalc:
+    pc_coverage = site / "precalculus/coverage/index.html"
+    assert pc_coverage.is_file(), "Missing Precalculus coverage map"
+    units = json.loads((root / "books/precalculus/coverage-units.json").read_text(encoding="utf-8"))["units"]
+    evidence = json.loads((root / "books/precalculus/coverage-evidence.json").read_text(encoding="utf-8"))
+    pc_html = pc_coverage.read_text(encoding="utf-8")
+    assert f"{len(evidence)}/{len(units)}" in pc_html
+    assert "PC11.14" in pc_html

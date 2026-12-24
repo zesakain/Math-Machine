@@ -184,6 +184,10 @@ def prepare_site(book: str) -> None:
                 items.append(item)
         for asset in sorted((ROOT / "books" / slug / "assets").glob("*.svg")):
             targets[f"books/{slug}/assets/{asset.name}"] = f"{slug}/assets/{asset.name}"
+        if slug == "precalculus":
+            coverage = "books/precalculus/COVERAGE.md"
+            targets[coverage] = "precalculus/coverage.md"
+            items.insert(1, {"Audit unit Precalculus": targets[coverage]})
         if slug == "basic-math":
             coverage = "books/basic-math/COVERAGE.md"
             targets[coverage] = "basic-math/coverage.md"

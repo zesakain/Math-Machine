@@ -1,0 +1,1088 @@
+{
+  "version": "PC-v1",
+  "unit_count": 148,
+  "chapters": {
+    "PC01": {
+      "title": "Fungsi sebagai objek matematika",
+      "count": 31
+    },
+    "PC02": {
+      "title": "Grafik, transformasi, simetri dan fungsi bagian",
+      "count": 13
+    },
+    "PC03": {
+      "title": "Garis, fungsi afin dan laju perubahan",
+      "count": 10
+    },
+    "PC04": {
+      "title": "Polinomial, kuadrat dan interpolasi",
+      "count": 10
+    },
+    "PC05": {
+      "title": "Fungsi rasional dan perilaku dekat batas",
+      "count": 10
+    },
+    "PC06": {
+      "title": "Eksponensial, logaritma dan pertumbuhan",
+      "count": 9
+    },
+    "PC07": {
+      "title": "Trigonometri sebagai fungsi berkala",
+      "count": 9
+    },
+    "PC08": {
+      "title": "Identitas trig, cabang invers dan persamaan",
+      "count": 9
+    },
+    "PC09": {
+      "title": "Konik, polar, parametrik dan geometri fungsi",
+      "count": 16
+    },
+    "PC10": {
+      "title": "Kompleks, barisan dan jumlah parsial",
+      "count": 17
+    },
+    "PC11": {
+      "title": "Gerbang menuju analisis dan kesiapan Calculus I",
+      "count": 14
+    }
+  },
+  "units": {
+    "PC01.01": {
+      "chapter": "PC01",
+      "title": "Relasi dan perkalian Kartesius",
+      "source_pages": "R4 Bab 3, hlm. 46–47; R1 §14.1 hlm. 345–348",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.02": {
+      "chapter": "PC01",
+      "title": "Konstruksi pasangan terurut dan bukti kesamaan komponen",
+      "source_pages": "R4 Appendix Ordered Pairs, hlm. 54–55",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.03": {
+      "chapter": "PC01",
+      "title": "Definisi fungsi: keberadaan, keunikan dan grafik pasangan",
+      "source_pages": "R4 Bab 3 hlm. 39–42, 46–47; R3 Pendahuluan 1 hlm. 10–17",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.04": {
+      "chapter": "PC01",
+      "title": "Domain, kodomain, citra dan konvensi kesamaan pemetaan",
+      "source_pages": "R1 §§13.1, 14.1 hlm. 313–318, 345–348; R4 hlm. 46–47",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.05": {
+      "chapter": "PC01",
+      "title": "Citra himpunan bagian, prapeta dan restriksi",
+      "source_pages": "R1 §14.1 hlm. 345–348; R4 hlm. 43–44",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.06": {
+      "chapter": "PC01",
+      "title": "Domain alami, akar bertingkat, lubang dan domain kosong",
+      "source_pages": "R4 hlm. 41–43, latihan 3 hlm. 48; R2 §§8.2, 9.2–9.3 hlm. 546–553, 660–677",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.07": {
+      "chapter": "PC01",
+      "title": "Fungsi nonformula, fungsi bagian, evaluasi dan keluarga parameter",
+      "source_pages": "R4 hlm. 39–42, 45–47 dan latihan 1–2 hlm. 48; R3 hlm. 10–17; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.08": {
+      "chapter": "PC01",
+      "title": "Variabel, model, fungsi beberapa masukan dan hubungan implisit",
+      "source_pages": "R3 hlm. 10–17; R7 VI §1 hlm. 273–289",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.09": {
+      "chapter": "PC01",
+      "title": "Indikator, operasi himpunan dan representasi nilai biner",
+      "source_pages": "R4 problem 9 hlm. 50",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.10": {
+      "chapter": "PC01",
+      "title": "Operasi titik demi titik, skalar, konstanta dan domain",
+      "source_pages": "R1 §13.1 hlm. 315–316; R4 hlm. 43–44",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.11": {
+      "chapter": "PC01",
+      "title": "Bukti hukum aljabar fungsi, termasuk kompatibilitas domain",
+      "source_pages": "R4 hlm. 43–44, problem 28 hlm. 53; R1 §13.1 hlm. 315–316",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.12": {
+      "chapter": "PC01",
+      "title": "Cincin fungsi, pembagi nol, kebalikan perkalian dan idempotensi",
+      "source_pages": "R4 Bab 1 hlm. 3–10; Bab 3 problem 9–10 hlm. 50, 28 hlm. 53",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.13": {
+      "chapter": "PC01",
+      "title": "Urutan titik demi titik dan ketidakmungkinan trikotomi",
+      "source_pages": "R4 Bab 1 hlm. 9–10, 15; Bab 3 problem 28 hlm. 53",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.14": {
+      "chapter": "PC01",
+      "title": "Komposisi sebagai aliran nilai dan ketidakkomutatifan",
+      "source_pages": "R4 hlm. 44–45; R1 §14.2 hlm. 351–352; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.15": {
+      "chapter": "PC01",
+      "title": "Domain komposisi dan pembatasan untuk pemetaan bertipe",
+      "source_pages": "R4 hlm. 44–45; R1 §14.2 hlm. 351–352",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.16": {
+      "chapter": "PC01",
+      "title": "Asosiativitas komposisi dan identitas bertipe",
+      "source_pages": "R4 hlm. 45; R1 §14.2 hlm. 351–352",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.17": {
+      "chapter": "PC01",
+      "title": "Komposisi dan operasi aljabar: hukum benar serta penyangkal",
+      "source_pages": "R4 problem 21 hlm. 52",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.18": {
+      "chapter": "PC01",
+      "title": "Mendekomposisi rumus, notasi trig dan menara eksponensial",
+      "source_pages": "R4 hlm. 43–45, problem 4–5 hlm. 48–49",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.19": {
+      "chapter": "PC01",
+      "title": "Keberadaan solusi kuadrat nilai dan kebalikan nilai fungsi",
+      "source_pages": "R4 problem 10(a,b) hlm. 50",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.20": {
+      "chapter": "PC01",
+      "title": "Pemilihan solusi persamaan linear dan kuadrat berkoefisien fungsi",
+      "source_pages": "R4 problem 10(c,d) hlm. 50",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.21": {
+      "chapter": "PC01",
+      "title": "Injektivitas, surjektivitas dan bijektivitas",
+      "source_pages": "R1 §14.2 hlm. 353–359; R4 problem 23–25 hlm. 53",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.22": {
+      "chapter": "PC01",
+      "title": "Invers kiri, kanan, dua sisi; keberadaan dan keunikan",
+      "source_pages": "R4 problem 23–26 hlm. 53; R1 §14.2 hlm. 353–359",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.23": {
+      "chapter": "PC01",
+      "title": "Restriksi cabang, domain/citra invers dan uji horizontal",
+      "source_pages": "R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 353; R3 hlm. 10–17",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.24": {
+      "chapter": "PC01",
+      "title": "Invers komposisi dengan urutan terbalik dan hukum pembatalan",
+      "source_pages": "R1 §14.2 hlm. 357–359; R4 problem 26 hlm. 53",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.25": {
+      "chapter": "PC01",
+      "title": "Invers pemetaan dua komponen lewat sistem linear",
+      "source_pages": "R1 §14.2 latihan 3–5 hlm. 358; R7 VI §1 hlm. 273–289",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.26": {
+      "chapter": "PC01",
+      "title": "Pemetaan faktor melalui serat dan syarat definisi",
+      "source_pages": "R4 problem 22 hlm. 52",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.27": {
+      "chapter": "PC01",
+      "title": "Iterasi, pangkat komposisi, induksi dan iterasi negatif",
+      "source_pages": "R1 §14.2 hlm. 353–359; R4 problem 11 hlm. 50–51",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.28": {
+      "chapter": "PC01",
+      "title": "Involusi, idempotensi komposisi, titik tetap, periode dan komutasi",
+      "source_pages": "R4 problem 11,27 hlm. 50–53; R1 §14.2 hlm. 357–359",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.29": {
+      "chapter": "PC01",
+      "title": "Persamaan fungsi aditif/multiplikatif dan linearitas pada rasional",
+      "source_pages": "R4 problem 16–17 hlm. 51–52",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.30": {
+      "chapter": "PC01",
+      "title": "Persamaan dua variabel, pemisahan faktor dan estimasi fungsi konstan",
+      "source_pages": "R4 problem 18–20 hlm. 52",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC01.31": {
+      "chapter": "PC01",
+      "title": "Evaluasi terpadu fungsi, relasi dan komposisi (bukti + soal baru)",
+      "source_pages": "R4 problem 1–28 hlm. 48–53; R1 §14.2 hlm. 357–359",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.01": {
+      "chapter": "PC02",
+      "title": "Interval, daerah, ketaksamaan dengan parameter dan titik ujung",
+      "source_pages": "R4 Ch4 hlm. 56–59, problem 1–3 hlm. 68–69",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.02": {
+      "chapter": "PC02",
+      "title": "Grafik sebagai himpunan titik, uji vertikal/horizontal dan batas gambar",
+      "source_pages": "R4 Ch4 hlm. 56–60; R3 hlm. 10–17; R7 VI §1 hlm. 273–289",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.03": {
+      "chapter": "PC02",
+      "title": "Translasi grafik vertikal/horizontal dan refleksi",
+      "source_pages": "R4 Ch4 problem 9–12 hlm. 70–71; R2 §10.8 hlm. 774–787",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.04": {
+      "chapter": "PC02",
+      "title": "Skala, peregangan, kompresi, urutan transformasi dan domain",
+      "source_pages": "R4 Ch4 problem 9–12 hlm. 70–71",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.05": {
+      "chapter": "PC02",
+      "title": "Paritas pada domain simetris dan operasi jumlah/produk/komposisi",
+      "source_pages": "R4 Ch3 problem 12 hlm. 51; R1 §13.1 hlm. 317–318",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.06": {
+      "chapter": "PC02",
+      "title": "Dekomposisi genap–ganjil, keunikan dan fungsi melalui nilai mutlak",
+      "source_pages": "R4 Ch3 problem 12–13 hlm. 51",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.07": {
+      "chapter": "PC02",
+      "title": "Maksimum/minimum fungsi lewat nilai mutlak, bagian positif/negatif",
+      "source_pages": "R4 Ch3 problem 14–15 hlm. 51",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.08": {
+      "chapter": "PC02",
+      "title": "Fungsi per bagian, tanda, domain irisan dan perekatan titik",
+      "source_pages": "R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.09": {
+      "chapter": "PC02",
+      "title": "Fungsi lantai, bagian pecahan, jarak ke integer dan gigi gergaji",
+      "source_pages": "R4 Ch4 problem 15–18 hlm. 71–73; R3 hlm. 15–16",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.10": {
+      "chapter": "PC02",
+      "title": "Diskontinuitas intuitif: lubang, lompatan, osilasi, tak hingga",
+      "source_pages": "R7 VI §1 hlm. 273–289; R4 Ch4 hlm. 60–65",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.11": {
+      "chapter": "PC02",
+      "title": "Grafik indikator rasional, Thomae dan konvensi ekspansi desimal",
+      "source_pages": "R4 Ch4 problem 17–20 hlm. 72–74",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.12": {
+      "chapter": "PC02",
+      "title": "Periodisitas, monoton dan interpretasi grafik tanpa turunan",
+      "source_pages": "R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC02.13": {
+      "chapter": "PC02",
+      "title": "Evaluasi transformasi, simetri, grafik sulit dan penyangkal",
+      "source_pages": "R4 Ch4 problem 1–23 hlm. 68–74",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.01": {
+      "chapter": "PC03",
+      "title": "Koordinat terarah, jarak satu/dimensi dua dan satuan",
+      "source_pages": "R4 Ch4 hlm. 56–60; R7 II §3 hlm. 72–77; R1 §§10.1–10.2 hlm. 229–236",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.02": {
+      "chapter": "PC03",
+      "title": "Fungsi linear vs afin, intersep dan representasi titik–lereng",
+      "source_pages": "R4 Ch4 hlm. 58–60; R7 II §3 hlm. 72–77; R1 §10.3 hlm. 236–246",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.03": {
+      "chapter": "PC03",
+      "title": "Kemiringan dua titik, rasio, laju rata-rata dan perubahan satuan",
+      "source_pages": "R4 Ch4 hlm. 58–60; R3 Pendahuluan 1 hlm. 10–17",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.04": {
+      "chapter": "PC03",
+      "title": "Garis vertikal, normal, tegak lurus dan bentuk implisit",
+      "source_pages": "R4 Ch4 hlm. 59–60, problem 4–7 hlm. 69–70; R7 Appendix hlm. 526–532",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.05": {
+      "chapter": "PC03",
+      "title": "Jarak titik–garis, jarak bertanda dan konvensi normal",
+      "source_pages": "R4 Ch4 problem 21–22 hlm. 73–74; R7 Appendix hlm. 526–532",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.06": {
+      "chapter": "PC03",
+      "title": "Perpotongan, berkas garis (pencil) dan sistem parameter",
+      "source_pages": "R7 II §3 hlm. 72–77; Appendix hlm. 526–532",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.07": {
+      "chapter": "PC03",
+      "title": "Kombinasi konveks, interpolasi linear dan batas estimasi",
+      "source_pages": "R4 Ch4 problem 2 hlm. 68; R7 Appendix hlm. 526–532, 537–538",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.08": {
+      "chapter": "PC03",
+      "title": "Model laju konstan, kalibrasi, satuan dan asumsi data",
+      "source_pages": "R3 Pendahuluan 1 hlm. 10–17; R7 VI §1 hlm. 273–289",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.09": {
+      "chapter": "PC03",
+      "title": "Garis potong dan intuisi laju yang berubah (tanpa turunan)",
+      "source_pages": "R3 Pendahuluan 2 hlm. 18–29; R4 Ch4 hlm. 60–65",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC03.10": {
+      "chapter": "PC03",
+      "title": "Evaluasi garis, normal, interpolasi dan model laju",
+      "source_pages": "R4 Ch4 problem 1–7 hlm. 68–70; R7 Appendix hlm. 526–532",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.01": {
+      "chapter": "PC04",
+      "title": "Polinomial sebagai fungsi, derajat, koefisien dan kasus nol",
+      "source_pages": "R4 Ch3 hlm. 42–43; R1 §§13.2–13.3 hlm. 318–333",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.02": {
+      "chapter": "PC04",
+      "title": "Bentuk kuadrat, melengkapi kuadrat, vertex dan perubahan skala",
+      "source_pages": "R4 Ch4 problem 13 hlm. 71; R2 §§10.4–10.8 hlm. 742–787",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.03": {
+      "chapter": "PC04",
+      "title": "Diskriminan, arah parabola, akar dan tanda fungsi",
+      "source_pages": "R2 §§10.6,10.8 hlm. 755–763,774–787; R4 Ch4 hlm. 60–65",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.04": {
+      "chapter": "PC04",
+      "title": "Pembagian polinomial dan teorema sisa, dengan bukti",
+      "source_pages": "R4 Ch3 problem 7(a) hlm. 49–50; R2 §8.10 hlm. 618–628",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.05": {
+      "chapter": "PC04",
+      "title": "Teorema faktor, batas akar terhadap derajat dan bukti induksi",
+      "source_pages": "R4 Ch3 problem 7(b–d) hlm. 50; R1 §13.2 hlm. 318–329",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.06": {
+      "chapter": "PC04",
+      "title": "Multiplikitas akar, perubahan tanda dan sentuhan grafik",
+      "source_pages": "R1 §§13.2–13.3 hlm. 318–333; R4 Ch4 hlm. 60–65",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.07": {
+      "chapter": "PC04",
+      "title": "Perilaku ujung, dominasi suku tertinggi dan pembuktian batas",
+      "source_pages": "R4 Ch4 hlm. 60–65; R7 VI §§2–3 hlm. 289–310",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.08": {
+      "chapter": "PC04",
+      "title": "Interpolasi Lagrange: basis, keberadaan, derajat dan keunikan",
+      "source_pages": "R4 Ch3 problem 6 hlm. 49",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.09": {
+      "chapter": "PC04",
+      "title": "Beda berhingga, data yang cocok dan keterbatasan extrapolasi",
+      "source_pages": "R7 Appendix hlm. 525–526; R4 Ch3 problem 6–7 hlm. 49–50",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC04.10": {
+      "chapter": "PC04",
+      "title": "Evaluasi kuadrat, pembagian, akar dan interpolasi",
+      "source_pages": "R4 Ch3 problem 6–7 hlm. 49–50; R2 §10.8 hlm. 774–787",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.01": {
+      "chapter": "PC05",
+      "title": "Domain rasional, faktor yang batal, lubang dan citra",
+      "source_pages": "R2 §§8.2–8.4 hlm. 546–568; R4 Ch4 hlm. 60–74",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.02": {
+      "chapter": "PC05",
+      "title": "Tanda tiap selang, akar pembilang dan larangan penyebut",
+      "source_pages": "R2 §§8.4–8.7 hlm. 561–600; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.03": {
+      "chapter": "PC05",
+      "title": "Asimtot vertikal, perilaku satu sisi dan perbedaan lubang",
+      "source_pages": "R4 Ch4 hlm. 60–65; R7 VI §§1,3 hlm. 273–289,303–310",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.04": {
+      "chapter": "PC05",
+      "title": "Asimtot horizontal/miring dan pembagian sebagai analisis grafik",
+      "source_pages": "R4 Ch4 problem 7–10 hlm. 69–71; R2 §8.10 hlm. 618–628",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.05": {
+      "chapter": "PC05",
+      "title": "Pecahan parsial dasar dan verifikasi identitas/domain",
+      "source_pages": "R2 §§8.5–8.10 hlm. 568–628; R3 Bab XIII hlm. 139–149 (calon)",
+      "depth": "pendalaman",
+      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+    },
+    "PC05.06": {
+      "chapter": "PC05",
+      "title": "Pemetaan fraksional-linear, determinan taknol, invers dan domain",
+      "source_pages": "R7 VI §1 hlm. 273–289; R4 Ch3 problem 8 hlm. 50",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.07": {
+      "chapter": "PC05",
+      "title": "Karakterisasi involusi fraksional-linear dan degenerasi",
+      "source_pages": "R4 Ch3 problem 8 hlm. 50; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.08": {
+      "chapter": "PC05",
+      "title": "Cross-ratio, titik hilang dan invariansi pemetaan proyektif 1D",
+      "source_pages": "R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.09": {
+      "chapter": "PC05",
+      "title": "Grafik rasional dan osilasi melalui komposisi, transformasi dan pembatasan",
+      "source_pages": "R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC05.10": {
+      "chapter": "PC05",
+      "title": "Evaluasi rasional, domain, asimtot dan pemetaan",
+      "source_pages": "R4 Ch4 problem terkait hlm. 68–74; R7 VI §1 hlm. 273–289",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC06.01": {
+      "chapter": "PC06",
+      "title": "Pangkat real, basis dan domain eksponensial",
+      "source_pages": "R1 §13.4 hlm. 333–338",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC06.02": {
+      "chapter": "PC06",
+      "title": "Monoton, citra, grafik dan transformasi eksponensial",
+      "source_pages": "R1 §13.4 hlm. 333–338; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC06.03": {
+      "chapter": "PC06",
+      "title": "Logaritma sebagai invers: basis, domain dan hukum",
+      "source_pages": "R1 §13.5 hlm. 338–343; R1 §14.2 hlm. 353",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC06.04": {
+      "chapter": "PC06",
+      "title": "Perubahan basis, persamaan eksponensial/log dan solusi bersyarat",
+      "source_pages": "R1 §13.5 hlm. 338–343",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC06.05": {
+      "chapter": "PC06",
+      "title": "Pertumbuhan dan peluruhan: faktor, waktu, satuan dan parameter",
+      "source_pages": "R1 §13.4 hlm. 333–338; R3 Bab XIV hlm. 150–174 (calon)",
+      "depth": "pendalaman",
+      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+    },
+    "PC06.06": {
+      "chapter": "PC06",
+      "title": "Menaksir parameter dari data dan skala log (asumsi model)",
+      "source_pages": "R1 §§13.4–13.5 hlm. 333–343; R3 Bab XIV hlm. 150–174 (calon)",
+      "depth": "pendalaman",
+      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+    },
+    "PC06.07": {
+      "chapter": "PC06",
+      "title": "Bilangan e melalui barisan/seri: intuisi dan estimasi, bukti lanjut PC10",
+      "source_pages": "R7 VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC06.08": {
+      "chapter": "PC06",
+      "title": "Perbandingan laju eksponensial/polinomial tanpa turunan",
+      "source_pages": "R7 VI §§2–3 hlm. 289–310; R4 Ch3 hlm. 42–45",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC06.09": {
+      "chapter": "PC06",
+      "title": "Evaluasi fungsi eksponensial/log dan model",
+      "source_pages": "R1 §§13.4–13.5 hlm. 333–343; R7 VI §2 hlm. 289–303",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.01": {
+      "chapter": "PC07",
+      "title": "Ukuran sudut, derajat–radian dan luas sektor",
+      "source_pages": "R1 §11.1 hlm. 249–252; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.02": {
+      "chapter": "PC07",
+      "title": "Lingkaran satuan, orientasi, sudut negatif dan reduksi sudut",
+      "source_pages": "R1 §§11.1–11.3 hlm. 249–266",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.03": {
+      "chapter": "PC07",
+      "title": "Nilai sinus/kosinus dan tangen dari geometri serta rasio",
+      "source_pages": "R1 §§11.2–11.4 hlm. 252–272",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.04": {
+      "chapter": "PC07",
+      "title": "Domain, citra, nol dan periodisitas sinus/kosinus",
+      "source_pages": "R1 §§11.2–11.3 hlm. 252–266; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.05": {
+      "chapter": "PC07",
+      "title": "Tangen, fungsi kebalikan nilai trig dan asimtot",
+      "source_pages": "R1 §§11.4–11.5 hlm. 266–277; R4 Ch4 hlm. 60–65",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.06": {
+      "chapter": "PC07",
+      "title": "Transformasi amplitudo, periode, fase dan translasi vertikal",
+      "source_pages": "R4 Ch4 hlm. 60–74; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.07": {
+      "chapter": "PC07",
+      "title": "Model berkala, estimasi parameter dan penafsiran batas",
+      "source_pages": "R1 §§11.4–11.6 hlm. 266–280; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.08": {
+      "chapter": "PC07",
+      "title": "Komposisi trig, osilasi dan selubung grafik",
+      "source_pages": "R4 Ch4 hlm. 60–65; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC07.09": {
+      "chapter": "PC07",
+      "title": "Evaluasi radian, grafik, fase dan domain trig",
+      "source_pages": "R1 §§11.1–11.6 hlm. 249–280; R4 Ch4 hlm. 60–74",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.01": {
+      "chapter": "PC08",
+      "title": "Identitas dasar dengan domain dan pengujian penyangkal",
+      "source_pages": "R1 §§11.2–11.5 hlm. 252–277",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.02": {
+      "chapter": "PC08",
+      "title": "Rotasi, dot product, signed area dan penjumlahan sudut",
+      "source_pages": "R1 §11.6 hlm. 277–280; R4 Ch4 Appendix 1 hlm. 75–79",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.03": {
+      "chapter": "PC08",
+      "title": "Identitas selisih, sudut ganda/setengah, kasus tanda",
+      "source_pages": "R1 §§11.4–11.6 hlm. 266–280; R7 II §5 hlm. 88–103",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.04": {
+      "chapter": "PC08",
+      "title": "Produk ke jumlah, jumlah ke produk dan dekomposisi",
+      "source_pages": "R7 II §5 hlm. 88–103; Appendix hlm. 525–526; R1 §11.6 hlm. 277–280",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.05": {
+      "chapter": "PC08",
+      "title": "Persamaan trig, solusi berkala, restriksi selang dan verifikasi",
+      "source_pages": "R1 §§11.3–11.6 hlm. 264–280; R4 Ch4 hlm. 60–74",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.06": {
+      "chapter": "PC08",
+      "title": "Arcsin/arccos/arctan, cabang, domain/citra dan refleksi",
+      "source_pages": "R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.07": {
+      "chapter": "PC08",
+      "title": "Komposisi langsung dengan invers, identitas cabang dan noncontoh",
+      "source_pages": "R7 VI §1 hlm. 273–289; R1 §14.2 hlm. 351–359",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.08": {
+      "chapter": "PC08",
+      "title": "Estimasi trig dan persiapan perbandingan limit tanpa pembuktian kalkulus",
+      "source_pages": "R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC08.09": {
+      "chapter": "PC08",
+      "title": "Evaluasi pembuktian identitas dan persamaan trig baru",
+      "source_pages": "R1 §§11.1–11.6 hlm. 249–280; R7 VI §1 hlm. 273–289",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.01": {
+      "chapter": "PC09",
+      "title": "Lokus, persamaan umum lingkaran, tiga titik dan degenerasi",
+      "source_pages": "R7 II §3 hlm. 72–77; Appendix hlm. 526–532; R4 Ch4 hlm. 65–74",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.02": {
+      "chapter": "PC09",
+      "title": "Parabola fokus/direktriks dan jarak titik–garis",
+      "source_pages": "R4 Ch4 problem 21–22 hlm. 73–74; R7 Appendix hlm. 526–532",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.03": {
+      "chapter": "PC09",
+      "title": "Elips: jumlah jarak fokus, eksentrisitas dan bukti persamaan",
+      "source_pages": "R4 Ch4 hlm. 65–68; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.04": {
+      "chapter": "PC09",
+      "title": "Hiperbola: selisih mutlak fokus, asimtot dan rotasi xy=c",
+      "source_pages": "R4 Ch4 hlm. 65–74; R7 II §3 hlm. 72–77; IV §8 hlm. 198–201",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.05": {
+      "chapter": "PC09",
+      "title": "Klasifikasi konik dengan rotasi/translasi dan kasus degenerat",
+      "source_pages": "R4 Ch4 hlm. 65–74; R7 IV §8 hlm. 198–201",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.06": {
+      "chapter": "PC09",
+      "title": "Irisan kerucut dengan bidang, orientasi dan kasus puncak",
+      "source_pages": "R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.07": {
+      "chapter": "PC09",
+      "title": "Bola Dandelin dan pembuktian fokus elips/hiperbola",
+      "source_pages": "R4 Ch4 Appendix 2 hlm. 80–83; R7 IV §8 hlm. 198–201",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.08": {
+      "chapter": "PC09",
+      "title": "Koordinat polar bertanda, nonunik, origin dan konversi",
+      "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89; R1 §14.1 hlm. 345–351",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.09": {
+      "chapter": "PC09",
+      "title": "Persamaan polar konik fokus, eksentrisitas dan klasifikasi",
+      "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.10": {
+      "chapter": "PC09",
+      "title": "Kurva polar spiral, lingkaran, mawar, simetri dan periode",
+      "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.11": {
+      "chapter": "PC09",
+      "title": "Cardioid, limaçon, lemniscate/Cassini dan pemeriksaan balik",
+      "source_pages": "R4 Ch4 Appendix 3 hlm. 84–89",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.12": {
+      "chapter": "PC09",
+      "title": "Parameter kurva; jejak, arah, kecepatan parametrik intuitif dan pengulangan",
+      "source_pages": "R1 §14.1 hlm. 345–351; R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.13": {
+      "chapter": "PC09",
+      "title": "Pemetaan beberapa variabel, permukaan level, perbedaan lintasan",
+      "source_pages": "R7 VI §1 hlm. 273–289; R3 Pendahuluan 1 hlm. 10–17",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.14": {
+      "chapter": "PC09",
+      "title": "Transformasi proyektif 2D, inversi lingkaran dan batas domain",
+      "source_pages": "R7 VI §1 hlm. 273–289",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.15": {
+      "chapter": "PC09",
+      "title": "Geometri ekstremum tanpa kalkulus: Heron, refleksi, elips/hiperbola",
+      "source_pages": "R7 VII §1 hlm. 330–338; R8 Bab 1–12 (prasyarat)",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC09.16": {
+      "chapter": "PC09",
+      "title": "Evaluasi konik, polar, parameter dan geometri pembuktian",
+      "source_pages": "R4 Ch4 Appendices hlm. 75–89; R7 IV §8 hlm. 198–214, VII §1 hlm. 330–338",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.01": {
+      "chapter": "PC10",
+      "title": "Representasi kompleks, konjugat/modulus, argumen dan syarat invers",
+      "source_pages": "R1 §§15.1–15.2 hlm. 375–382; R7 II §5 hlm. 88–103",
+      "depth": "sintesis",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.02": {
+      "chapter": "PC10",
+      "title": "Perkalian polar, rotasi/skala, De Moivre dengan pangkat negatif",
+      "source_pages": "R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.03": {
+      "chapter": "PC10",
+      "title": "Akar kompleks dan akar kesatuan, pembagian sudut, pentagon",
+      "source_pages": "R7 II §5 hlm. 88–103; R1 §15.2 hlm. 380–382",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.04": {
+      "chapter": "PC10",
+      "title": "Argumen selisih/hasil bagi, cross-ratio dan syarat sudut modulo pi",
+      "source_pages": "R7 II §5 hlm. 88–103",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.05": {
+      "chapter": "PC10",
+      "title": "FTA sebagai pernyataan, faktor kompleks, multiplikitas dan batas pembuktian",
+      "source_pages": "R7 II §5 hlm. 88–103; R4 Ch3 problem 7 hlm. 49–50",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.06": {
+      "chapter": "PC10",
+      "title": "Barisan sebagai fungsi integer, rekursi vs eksplisit, indeks",
+      "source_pages": "R4 Ch2 hlm. 21–35; R7 VI §2 hlm. 289–303",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.07": {
+      "chapter": "PC10",
+      "title": "Barisan aritmetika/geometri dan jumlah parsial; induksi",
+      "source_pages": "R1 §§16.1–16.3 hlm. 383–399; R3 Pendahuluan 2 hlm. 18–29",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.08": {
+      "chapter": "PC10",
+      "title": "Jumlah teleskopik, beda hingga, rekurensi kompleks/trig series",
+      "source_pages": "R7 Appendix hlm. 525–526; R4 Ch2 hlm. 21–35",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.09": {
+      "chapter": "PC10",
+      "title": "Konvergensi barisan, epsilon–N, tetap/bolak-balik dan penyangkal",
+      "source_pages": "R7 VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.10": {
+      "chapter": "PC10",
+      "title": "Konvergensi monoton terbatas dan peran kelengkapan (dinyatakan)",
+      "source_pages": "R7 VI §2 hlm. 289–303; R4 Ch8 hlm. 133–143 (peta Calc I)",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.11": {
+      "chapter": "PC10",
+      "title": "Sifat barisan geometri, Bernoulli, akar ke-n dan asymptotics dasar",
+      "source_pages": "R7 Supplement VI hlm. 322–328",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.12": {
+      "chapter": "PC10",
+      "title": "Jumlah geometri tak hingga, desimal berulang dan Zeno",
+      "source_pages": "R3 Pendahuluan 2 hlm. 18–29; R7 II §2 hlm. 58–71 (calon), VI §2 hlm. 289–303",
+      "depth": "pendalaman",
+      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+    },
+    "PC10.13": {
+      "chapter": "PC10",
+      "title": "Harmonik dan harmonik ganjil divergen, syarat suku menuju nol",
+      "source_pages": "R3 Pendahuluan 2 hlm. 18–29",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.14": {
+      "chapter": "PC10",
+      "title": "Deret digit terhapus, jumlah berbobot geometri dan estimasi ekor",
+      "source_pages": "R3 Pendahuluan 2 hlm. 18–29",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.15": {
+      "chapter": "PC10",
+      "title": "Bilangan e: taksiran jumlah faktorial dan irasionalitas",
+      "source_pages": "R7 VI §2 hlm. 289–303",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.16": {
+      "chapter": "PC10",
+      "title": "Pi via poligon dalam/luar, pecahan berlanjut dan iterasi akar",
+      "source_pages": "R7 VI §2 hlm. 289–303; Supplement VI hlm. 322–328; Appendix hlm. 537–538",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC10.17": {
+      "chapter": "PC10",
+      "title": "Evaluasi kompleks, barisan, konvergensi awal dan jumlah geometri",
+      "source_pages": "R7 II §5 hlm. 88–103, VI §2 hlm. 289–303; R3 Pendahuluan 2 hlm. 18–29",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.01": {
+      "chapter": "PC11",
+      "title": "Aksioma operasi dan penurunan teorema; model alternatif modulo dua",
+      "source_pages": "R4 Ch1 hlm. 3–20; Ch2 hlm. 21–35",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.02": {
+      "chapter": "PC11",
+      "title": "Aksioma urutan, absolut, jarak dan estimasi epsilon",
+      "source_pages": "R4 Ch1 hlm. 9–20",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.03": {
+      "chapter": "PC11",
+      "title": "Rasional versus real, keterbatasan aksioma medan terurut dan kelengkapan",
+      "source_pages": "R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I)",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.04": {
+      "chapter": "PC11",
+      "title": "Prinsip Archimedes, kerapatan rasional/irasional dan batas asumsi",
+      "source_pages": "R4 Ch2 hlm. 21–35; Ch8 hlm. 133–143 (peta Calc I)",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.05": {
+      "chapter": "PC11",
+      "title": "Induksi kuat, well-ordering, rekursi dan relasi antar prinsip",
+      "source_pages": "R4 Ch2 hlm. 21–35; R1 §16.1 hlm. 383–388",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.06": {
+      "chapter": "PC11",
+      "title": "Bernoulli, Fibonacci, jumlah khusus dan penguatan penalaran induktif",
+      "source_pages": "R4 Ch2 hlm. 21–35; R7 I §2 hlm. 9–20 (calon)",
+      "depth": "pendalaman",
+      "source_status": "tambahan sumber memerlukan pembacaan penuh"
+    },
+    "PC11.07": {
+      "chapter": "PC11",
+      "title": "AM–GM, Cauchy–Schwarz dan konteks ekstremum dengan asumsi",
+      "source_pages": "R4 Ch2 hlm. 21–35; R7 VII §6 hlm. 361–366; Appendix hlm. 538–540",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.08": {
+      "chapter": "PC11",
+      "title": "Intuisi limit fungsi, titik berlubang, limit tidak sama dengan nilai",
+      "source_pages": "R3 Pendahuluan 2 hlm. 18–29; R7 VI §3 hlm. 303–310; R4 Ch5 hlm. 90–114",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.09": {
+      "chapter": "PC11",
+      "title": "Kuantifier toleransi, epsilon-delta dan negasi sebagai persiapan",
+      "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.10": {
+      "chapter": "PC11",
+      "title": "Estimasi linear/kuadrat/reciprocal sederhana dengan kontrol delta",
+      "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.11": {
+      "chapter": "PC11",
+      "title": "Pendekatan satu sisi/tak hingga, osilasi, squeeze intuitif dan penyangkal",
+      "source_pages": "R4 Ch5 hlm. 90–114; R7 VI §3 hlm. 303–310",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.12": {
+      "chapter": "PC11",
+      "title": "Kontinuitas intuitif, titik, domain dan kegagalan; jembatan teorema",
+      "source_pages": "R7 VI §§4–6 hlm. 310–321; R4 Ch6–8 hlm. 115–146 (peta Calc I)",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.13": {
+      "chapter": "PC11",
+      "title": "Iterasi menuju titik tetap, limit titik demi titik dan bahaya penukaran limit",
+      "source_pages": "R7 Supplement VI hlm. 322–328",
+      "depth": "pendalaman",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    },
+    "PC11.14": {
+      "chapter": "PC11",
+      "title": "Gerbang akhir lintas 11 bab: soal baru, argumen, kontra-contoh dan remediasi",
+      "source_pages": "R1/R2/R3/R4/R7/R8 sesuai unit yang dipelajari",
+      "depth": "asesmen",
+      "source_status": "anchor dibaca atau prasyarat telah diaudit"
+    }
+  }
+}
