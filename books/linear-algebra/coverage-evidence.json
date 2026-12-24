@@ -1,0 +1,293 @@
+{
+  "LA01.01": {
+    "source_pages": "R5a §1.1 hlm. 1–8",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01a-gaussian-elimination.md",
+        "heading": "1. Persamaan linear, irisan garis dan bidang, serta klasifikasi sistem"
+      }
+    ],
+    "audit": "R5a §1.1 actual pp1–8: linear equations, geometric line/plane simultaneous intersection, model plane noncollinear, over/under not classification, integer vs real, proof 0/1/infinite, new rigorous treatment beyond Basic Math.",
+    "assessment": "52 latihan +10 evaluasi, all solutions; 442 expressions/66 display, source exercise families and proofs audited."
+  },
+  "LA01.02": {
+    "source_pages": "R5a §1.1 hlm. 1–8",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01a-gaussian-elimination.md",
+        "heading": "2. Kesetaraan sistem dan tiga operasi baris yang dapat dibalik"
+      }
+    ],
+    "audit": "R5a §1.1 actual; row replacement, swap, scaling nonzero, proof both directions, not dropping row, zero scalar counterexample, domain preservation.",
+    "assessment": "52 latihan +10 evaluasi, all solutions; 442 expressions/66 display, source exercise families and proofs audited."
+  },
+  "LA01.03": {
+    "source_pages": "R5a §1.2 hlm. 8–14",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01a-gaussian-elimination.md",
+        "heading": "3. Matriks augmented, indeks, pivot, dan eliminasi maju"
+      }
+    ],
+    "audit": "R5a §1.2 actual pp8–14; augmented and coefficient matrices, variable order, indexed shape, pivot algorithm termination, elimination and inverse order, echelon.",
+    "assessment": "52 latihan +10 evaluasi, all solutions; 442 expressions/66 display, source exercise families and proofs audited."
+  },
+  "LA01.04": {
+    "source_pages": "R5a §1.2 hlm. 8–14",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01a-gaussian-elimination.md",
+        "heading": "4. Pivot nol, pemilihan baris, kolom kosong, matriks persegi panjang dan rank"
+      }
+    ],
+    "audit": "R5a §1.2 actual; swap if available nonzero, skip zero remaining column, respect prior pivots, coefficient vs augmented distinction, rectangular rank constraints and free variables.",
+    "assessment": "52 latihan +10 evaluasi, all solutions; 442 expressions/66 display, source exercise families and proofs audited."
+  },
+  "LA01.05": {
+    "source_pages": "R5a §1.2 hlm. 8–14",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01a-gaussian-elimination.md",
+        "heading": "5. Substitusi balik, kontradiksi, variabel bebas dan kasus parameter"
+      }
+    ],
+    "audit": "R5a §1.2 actual; backsub, contradiction, free and pivot, parameter-dependent rank and classifications, all solution families.",
+    "assessment": "52 latihan +10 evaluasi, all solutions; 442 expressions/66 display, source exercise families and proofs audited."
+  },
+  "LA01.06": {
+    "source_pages": "R5a §1.2.1 hlm. 14–18; keunikan sebagai pengayaan orisinal",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01a-gaussian-elimination.md",
+        "heading": "6. Eliminasi Gauss–Jordan, RREF, dan bukti keunikannya"
+      }
+    ],
+    "audit": "R5a §1.2.1 actual pp14–18; normalize pivots and eliminate above, general RREF not all diagonal identity, correct free var p18 and proof uniqueness via invariant row span and leading index enrichment.",
+    "assessment": "52 latihan +10 evaluasi, all solutions; 442 expressions/66 display, source exercise families and proofs audited."
+  },
+  "LA01.07": {
+    "source_pages": "R5a §1.3 hlm. 18–26; R8 Ch10 hlm. 295–319",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01b-vector-system-structure.md",
+        "heading": "LA01.07 — Vektor real, komponen, dan kombinasi linear"
+      }
+    ],
+    "audit": "R5a §1.3 actual pp18–26 + R8 Ch10 foundation; R^n vector shape, indexing, scalar/combination, parallelogram and higher dimension slice, incompatibility; new system structure not simple Basic Math repetition.",
+    "assessment": "42 original latihan +10 evaluation with separate worked answers; 37 math blocks, proof/source coverage checked."
+  },
+  "LA01.08": {
+    "source_pages": "R5a §1.3 hlm. 18–26",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01b-vector-system-structure.md",
+        "heading": "LA01.08 — Perkalian matriks dengan vektor"
+      }
+    ],
+    "audit": "R5a §1.3 actual; row-dot and weights columns equivalence, dimensions m×n, 1×n, linearity proof and A0.",
+    "assessment": "42 original latihan +10 evaluation with separate worked answers; 37 math blocks, proof/source coverage checked."
+  },
+  "LA01.09": {
+    "source_pages": "R5a §§1.3–1.4 hlm. 18–31",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01b-vector-system-structure.md",
+        "heading": "LA01.09 — Span dan ketercapaian ruas kanan"
+      }
+    ],
+    "audit": "R5a §§1.3–1.4 actual pp18–31; span and consistency iff b in span columns, degenerate geometry and reachability, explicit systems.",
+    "assessment": "42 original latihan +10 evaluation with separate worked answers; 37 math blocks, proof/source coverage checked."
+  },
+  "LA01.10": {
+    "source_pages": "R5a §1.4 hlm. 26–31",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01b-vector-system-structure.md",
+        "heading": "LA01.10 — Sistem homogen dan arah bebas"
+      }
+    ],
+    "audit": "R5a §1.4 actual pp26–31; trivial/nontrivial and n>m proof; construction of special vectors, free coordinates independence and completeness, unique vs general.",
+    "assessment": "42 original latihan +10 evaluation with separate worked answers; 37 math blocks, proof/source coverage checked."
+  },
+  "LA01.11": {
+    "source_pages": "R5a §1.4 hlm. 26–31",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01b-vector-system-structure.md",
+        "heading": "LA01.11 — Solusi partikular dan translasi ruang nol"
+      }
+    ],
+    "audit": "R5a §1.4 actual; affine p+null identity both inclusions, differences, affine coefficients, multiple RHS and conditional at most one solution, nonclosure when b nonzero.",
+    "assessment": "42 original latihan +10 evaluation with separate worked answers; 37 math blocks, proof/source coverage checked."
+  },
+  "LA01.12": {
+    "source_pages": "R5a Ch1 §§1.1–1.4 hlm. 1–31",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch01-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch01-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch01-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan"
+      }
+    ],
+    "audit": "R5a Ch1 §§1.1–1.4 actual full; original cumulative proof/operations/geometry/RREF uniqueness, domain, homogeneous/affine, many RHS.",
+    "assessment": "24+4 solved original questions, 77/96 and 17/24 per group; arithmetic and proof check."
+  },
+  "LA02.01": {
+    "source_pages": "R5a §2.1 hlm. 39–46",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01a-matrix-operations.md",
+        "heading": "1. Bentuk, entri, kesamaan, dan penjumlahan (LA02.01)"
+      }
+    ],
+    "audit": "R5a §2.1 actual pp39–46; shape indices/equality and matrix addition, compatibility, examples and proofs.",
+    "assessment": "42 original exercises +10 eval, separate solutions, 54 displays; 9 independent matrix product exact checks plus structure/source audit."
+  },
+  "LA02.02": {
+    "source_pages": "R5a §2.1 hlm. 39–46",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01a-matrix-operations.md",
+        "heading": "2. Perkalian skalar dan perkalian matriks (LA02.02)"
+      }
+    ],
+    "audit": "R5a §2.1 actual; matrix products composition, scalar, column expansion and row-dot, rectangular both products, dimensions.",
+    "assessment": "42 original exercises +10 eval, separate solutions, 54 displays; 9 independent matrix product exact checks plus structure/source audit."
+  },
+  "LA02.03": {
+    "source_pages": "R5a §2.1 hlm. 39–46",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01a-matrix-operations.md",
+        "heading": "3. Sifat operasi, identitas, dan nol (LA02.03)"
+      }
+    ],
+    "audit": "R5a §2.1 actual; associativity distributivity index proof, identity/zero, size restrictions.",
+    "assessment": "42 original exercises +10 eval, separate solutions, 54 displays; 9 independent matrix product exact checks plus structure/source audit."
+  },
+  "LA02.04": {
+    "source_pages": "R5a §§2.1–2.2 hlm. 39–55",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01a-matrix-operations.md",
+        "heading": "4. Bentuk khusus dan pengaruh sisi perkalian (LA02.04)"
+      }
+    ],
+    "audit": "R5a §§2.1–2.2 actual39–55; diagonal/symmetric/triangular/permutation, effect row vs columns, direction of permutation, examples and limits.",
+    "assessment": "42 original exercises +10 eval, separate solutions, 54 displays; 9 independent matrix product exact checks plus structure/source audit."
+  },
+  "LA02.05": {
+    "source_pages": "R5a §2.1 hlm. 39–46",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01a-matrix-operations.md",
+        "heading": "5. Transpos, pangkat, dan matriks Gram (LA02.05)"
+      }
+    ],
+    "audit": "R5a §2.1 actual; transpose reversal proof and powers, BᵀB/BBᵀ symmetry and quadratic positivity, strict vs semidefinite, rectangular.",
+    "assessment": "42 original exercises +10 eval, separate solutions, 54 displays; 9 independent matrix product exact checks plus structure/source audit."
+  },
+  "LA02.06": {
+    "source_pages": "R5a §2.1 hlm. 39–46",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01a-matrix-operations.md",
+        "heading": "6. Ketika aturan bilangan tidak lagi berlaku (LA02.06)"
+      }
+    ],
+    "audit": "R5a §2.1 actual and supporting pp48–55; noncommuting, zero divisors, nilpotence, binomial cancellation, finite geometric inverse preview, counterexamples.",
+    "assessment": "42 original exercises +10 eval, separate solutions, 54 displays; 9 independent matrix product exact checks plus structure/source audit."
+  },
+  "LA02.07": {
+    "source_pages": "R5a §2.2 hlm. 46–55",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01b-inverse-elementary.md",
+        "heading": "LA02.07 — Invers dua sisi, keunikan, dan sistem persamaan"
+      }
+    ],
+    "audit": "R5a §2.2 actual pp46–55; two-sided inverse uniqueness, solve Ax=b, geometric/functional invertible, invertible vs singular.",
+    "assessment": "48 original latihan +10 evaluasi and full solutions, 60 displays, structural and semantic proof checks."
+  },
+  "LA02.08": {
+    "source_pages": "R5a §§2.2–2.3 hlm. 46–62; errata resmi jenis ketiga",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01b-inverse-elementary.md",
+        "heading": "LA02.08 — Tiga jenis matriks elementer"
+      }
+    ],
+    "audit": "R5a §2.2/2.3 actual; elementary left multiplication row ops, nonzero scale, i≠j, inverse of each and shape, author errata third type.",
+    "assessment": "48 original latihan +10 evaluasi and full solutions, 60 displays, structural and semantic proof checks."
+  },
+  "LA02.09": {
+    "source_pages": "R5a §2.2 hlm. 46–55",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01b-inverse-elementary.md",
+        "heading": "LA02.09 — Pivot penuh dan invers"
+      }
+    ],
+    "audit": "R5a §2.2 actual; full pivot iff invertible proof via reversible elementary product EA=I, singular cases incl zero pivot source omission, one-sided square proof without circularity.",
+    "assessment": "48 original latihan +10 evaluasi and full solutions, 60 displays, structural and semantic proof checks."
+  },
+  "LA02.10": {
+    "source_pages": "R5a §2.2 hlm. 46–55",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01b-inverse-elementary.md",
+        "heading": "LA02.10 — Menghitung invers"
+      }
+    ],
+    "audit": "R5a §2.2 actual; augmented [A|I], proof, worked 2×2 and block diagonal/permutation, inverse via basis RHS, singular diagnostics, inverse independence.",
+    "assessment": "48 original latihan +10 evaluasi and full solutions, 60 displays, structural and semantic proof checks."
+  },
+  "LA02.11": {
+    "source_pages": "R5a §§2.2–2.3 hlm. 46–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01b-inverse-elementary.md",
+        "heading": "LA02.11 — Aturan invers dan transportasi kesamaan"
+      }
+    ],
+    "audit": "R5a §§2.2–2.3 actual; product reversed, scalar nonzero, transpose, double inverse, similarity, false inverse additivity, commuting consequence with invertibility.",
+    "assessment": "48 original latihan +10 evaluasi and full solutions, 60 displays, structural and semantic proof checks."
+  },
+  "LA02.12": {
+    "source_pages": "R5a §§2.2–2.3 hlm. 46–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01b-inverse-elementary.md",
+        "heading": "LA02.12 — Nilpoten dan identitas jumlah invers"
+      }
+    ],
+    "audit": "R5a §§2.2–2.3 actual; finite geometric inverse exact and nilpotent index, inverse-sum identity with A,B,A+B nonsingular, countercases.",
+    "assessment": "48 original latihan +10 evaluasi and full solutions, 60 displays, structural and semantic proof checks."
+  },
+  "LA02.13": {
+    "source_pages": "R5a §§2.1–2.3 hlm. 39–62",
+    "manuscript": [
+      {
+        "path": "books/linear-algebra/ch02-01c-mastery.md",
+        "heading": "2. Soal utama"
+      },
+      {
+        "path": "books/linear-algebra/ch02-01c-mastery.md",
+        "heading": "3. Tantangan opsional"
+      },
+      {
+        "path": "books/linear-algebra/ch02-01c-mastery.md",
+        "heading": "9. Gerbang penguasaan dan sumber"
+      }
+    ],
+    "audit": "R5a §§2.1–2.3 pp39–62 actual; integrated dimension, noncommuting, transpose/Gram, elementary matrix and inverse proof, nilpotent/sum similarity, full examples and conditional identity.",
+    "assessment": "24+4 new solved, threshold77/96+17/24 each group, exact arithmetic and proof."
+  }
+}

@@ -126,3 +126,16 @@ if calc1:
     ci_html = ci_coverage.read_text(encoding='utf-8')
     assert f'{len(ci_evidence)}/{len(ci_units)}' in ci_html
     assert 'CI11.11' in ci_html
+
+la = list((root / 'books/linear-algebra').glob('ch*.md'))
+book = (root / 'BOOK.md').read_text(encoding='utf-8')
+for chapter in la:
+    heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+    assert book.index('## Linear Algebra') < book.index('### '+heading) < book.index('## Calculus II')
+la_coverage = site / 'linear-algebra/coverage/index.html'
+assert la_coverage.is_file(), 'Missing Linear Algebra coverage map'
+la_units = json.loads((root / 'books/linear-algebra/coverage-units.json').read_text(encoding='utf-8'))['units']
+la_evidence = json.loads((root / 'books/linear-algebra/coverage-evidence.json').read_text(encoding='utf-8'))
+la_html = la_coverage.read_text(encoding='utf-8')
+assert f'{len(la_evidence)}/{len(la_units)}' in la_html
+assert 'LA13.04' in la_html

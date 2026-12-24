@@ -1,0 +1,1089 @@
+{
+  "version": "LA-v1",
+  "unit_count": 147,
+  "chapters": {
+    "LA01": {
+      "title": "Sistem linear, vektor dan eliminasi Gaussian",
+      "count": 12
+    },
+    "LA02": {
+      "title": "Aljabar matriks, invers dan operasi elementer",
+      "count": 13
+    },
+    "LA03": {
+      "title": "Faktorisasi LU, pivoting dan struktur eliminasi",
+      "count": 9
+    },
+    "LA04": {
+      "title": "Independensi, subruang, basis, kernel dan rank",
+      "count": 14
+    },
+    "LA05": {
+      "title": "Determinan, orientasi dan blok matriks",
+      "count": 14
+    },
+    "LA06": {
+      "title": "Transformasi linear dan perubahan basis",
+      "count": 10
+    },
+    "LA07": {
+      "title": "Eigenvalue, eigenspace dan diagonalization",
+      "count": 13
+    },
+    "LA08": {
+      "title": "Produk dalam, ortogonalitas dan proyeksi",
+      "count": 10
+    },
+    "LA09": {
+      "title": "Gram–Schmidt, QR, ortogonal matrices dan least squares",
+      "count": 11
+    },
+    "LA10": {
+      "title": "Simetri, spectral theorem, SVD dan bentuk kuadratik",
+      "count": 15
+    },
+    "LA11": {
+      "title": "Ruang vektor abstrak dan ruang fungsi",
+      "count": 8
+    },
+    "LA12": {
+      "title": "Jordan, matriks diskret dan jembatan dinamika",
+      "count": 14
+    },
+    "LA13": {
+      "title": "Sintesis geometris, batas sumber dan gerbang akhir",
+      "count": 4
+    }
+  },
+  "units": {
+    "LA01.01": {
+      "chapter": "LA01",
+      "title": "Persamaan linear dan geometri irisan garis/bidang, klasifikasi solusi dan model",
+      "source_pages": "R5a §1.1 hlm. 1–8",
+      "depth": "fondasi",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.02": {
+      "chapter": "LA01",
+      "title": "Kesetaraan sistem dan tiga operasi baris reversibel, pembuktian dan batas skalar nol",
+      "source_pages": "R5a §1.1 hlm. 1–8",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.03": {
+      "chapter": "LA01",
+      "title": "Matriks augmented, indeks variabel, pivot, eliminasi maju dan bentuk tangga",
+      "source_pages": "R5a §1.2 hlm. 8–14",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.04": {
+      "chapter": "LA01",
+      "title": "Pivot nol, tukar baris, kolom bebas dan bentuk rectangular; langkah algoritmik matematis",
+      "source_pages": "R5a §1.2 hlm. 8–14",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.05": {
+      "chapter": "LA01",
+      "title": "Substitusi balik, kontradiksi kolom kanan, variabel bebas dan klasifikasi rank parametrik",
+      "source_pages": "R5a §1.2 hlm. 8–14",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.06": {
+      "chapter": "LA01",
+      "title": "Gauss–Jordan, normalisasi dan eliminasi balik, RREF serta bukti keunikan",
+      "source_pages": "R5a §1.2.1 hlm. 14–18; keunikan sebagai pengayaan orisinal",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.07": {
+      "chapter": "LA01",
+      "title": "Vektor R^n, dimensi bentuk, komponen dan kombinasi linear; review geometri tanpa ulang cakupan",
+      "source_pages": "R5a §1.3 hlm. 18–26; R8 Ch10 hlm. 295–319",
+      "depth": "fondasi",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.08": {
+      "chapter": "LA01",
+      "title": "Interpretasi kolom/row dot untuk Ax; kompatibilitas ukuran dan distributivitas",
+      "source_pages": "R5a §1.3 hlm. 18–26",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.09": {
+      "chapter": "LA01",
+      "title": "Span/reachability dan kesetaraan sistem konsisten dengan kombinasi kolom",
+      "source_pages": "R5a §§1.3–1.4 hlm. 18–31",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.10": {
+      "chapter": "LA01",
+      "title": "Sistem homogen, solusi trivial/nontrivial, free-variable vectors dan teorema n>m",
+      "source_pages": "R5a §1.4 hlm. 26–31",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.11": {
+      "chapter": "LA01",
+      "title": "Solusi nonhomogen p+N(A), bukti dua arah, gabungan affine dan banyak ruas kanan",
+      "source_pages": "R5a §1.4 hlm. 26–31",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA01.12": {
+      "chapter": "LA01",
+      "title": "Evaluasi eliminasi, geometri, klasifikasi, bentuk parametris dan bukti equivalensi",
+      "source_pages": "R5a Ch1 §§1.1–1.4 hlm. 1–31",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.01": {
+      "chapter": "LA02",
+      "title": "Arti matriks sebagai tabel koefisien berukuran m×n, kesamaan dan penjumlahan",
+      "source_pages": "R5a §2.1 hlm. 39–46",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.02": {
+      "chapter": "LA02",
+      "title": "Skalar dan hasil kali matriks sebagai komposisi aksi kolom, dot baris, bentuk rectangular",
+      "source_pages": "R5a §2.1 hlm. 39–46",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.03": {
+      "chapter": "LA02",
+      "title": "Asosiativitas dan distributivitas dari definisi indeks, identitas dan matriks nol",
+      "source_pages": "R5a §2.1 hlm. 39–46",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.04": {
+      "chapter": "LA02",
+      "title": "Matriks diagonal, simetris, segitiga, permutation; efek perkalian kiri versus kanan",
+      "source_pages": "R5a §§2.1–2.2 hlm. 39–55",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.05": {
+      "chapter": "LA02",
+      "title": "Transpose, reversal of product, pangkat, BᵀB dan BBᵀ, positivity",
+      "source_pages": "R5a §2.1 hlm. 39–46",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.06": {
+      "chapter": "LA02",
+      "title": "Noncommutativity, zero divisors, nilpotent, counterexample binomial dan pembatalan",
+      "source_pages": "R5a §2.1 hlm. 39–46",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.07": {
+      "chapter": "LA02",
+      "title": "Invers dua sisi, bukti keunikan dan hubungan dengan Ax=b",
+      "source_pages": "R5a §2.2 hlm. 46–55",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.08": {
+      "chapter": "LA02",
+      "title": "Matriks elementer sebagai perkalian baris, tiga jenis, invers dan batas indeks",
+      "source_pages": "R5a §§2.2–2.3 hlm. 46–62; errata resmi jenis ketiga",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.09": {
+      "chapter": "LA02",
+      "title": "Pivot penuh iff EA=I iff invertibel, invers satu sisi pada matriks persegi dan singular",
+      "source_pages": "R5a §2.2 hlm. 46–55",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.10": {
+      "chapter": "LA02",
+      "title": "Algoritme [A|I]→[I|A⁻¹] dengan bukti, keluarga 2×2 dan diagonal/permutation",
+      "source_pages": "R5a §2.2 hlm. 46–55",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.11": {
+      "chapter": "LA02",
+      "title": "Identitas invers produk/transpose/skalar, similarity transport dan sum inverse gagal",
+      "source_pages": "R5a §§2.2–2.3 hlm. 46–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.12": {
+      "chapter": "LA02",
+      "title": "Invers dengan nilpotensi/geometri berhingga, identitas (A⁻¹+B⁻¹)⁻¹ dan hipotesis",
+      "source_pages": "R5a §§2.2–2.3 hlm. 46–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA02.13": {
+      "chapter": "LA02",
+      "title": "Evaluasi matriks, invers, ukuran, bukti dan operasi elementer",
+      "source_pages": "R5a §§2.1–2.3 hlm. 39–62",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.01": {
+      "chapter": "LA03",
+      "title": "Matriks segitiga, solusi forward/back substitution dan syarat pivot taknol",
+      "source_pages": "R5a §2.3 hlm. 55–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.02": {
+      "chapter": "LA03",
+      "title": "Matriks elementer invers dan produk terurut, semua invertibel sebagai produk",
+      "source_pages": "R5a §2.3 hlm. 55–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.03": {
+      "chapter": "LA03",
+      "title": "Derivasi A=LU tanpa pertukaran, matriks multiplier L, U dan urutan",
+      "source_pages": "R5a §2.3 hlm. 55–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.04": {
+      "chapter": "LA03",
+      "title": "Syarat leading pivots, singular LU dapat ada, counterexample universal LU",
+      "source_pages": "R5a §2.3 hlm. 55–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.05": {
+      "chapter": "LA03",
+      "title": "PA=LU dengan pivoting, bukti pertukaran dan multiplier terdahulu pada L",
+      "source_pages": "R5a §2.3 hlm. 55–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.06": {
+      "chapter": "LA03",
+      "title": "Penyelesaian banyak ruas kanan dengan LU dan pemeriksaan faktor",
+      "source_pages": "R5a §2.3 hlm. 55–62",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.07": {
+      "chapter": "LA03",
+      "title": "Faktorisasi LDU unik (nonzero leading pivots) dan LDLᵀ simetris",
+      "source_pages": "R5b §7.1 hlm. 254–263",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.08": {
+      "chapter": "LA03",
+      "title": "Batas biaya aljabar eliminasi vs cofactor, kestabilan/kepekaan ilustratif tanpa komputasi",
+      "source_pages": "R5a §§2.3,3.1 hlm. 55–62,77–82",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA03.09": {
+      "chapter": "LA03",
+      "title": "Evaluasi LU/LDU, pivot, invers, struktur segitiga dan bukti",
+      "source_pages": "R5a §2.3 hlm. 55–62; R5b §7.1 hlm. 254–263",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.01": {
+      "chapter": "LA04",
+      "title": "Dependensi iff ada anggota redundant, formulasi kombinasi nol dan kasus vektor nol",
+      "source_pages": "R5a §1.5 hlm. 31–38",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.02": {
+      "chapter": "LA04",
+      "title": "Uji pivot dependensi, vektor lebih banyak dari dimensi ambient, collinear/coplanar",
+      "source_pages": "R5a §1.5 hlm. 31–38",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.03": {
+      "chapter": "LA04",
+      "title": "Subset independen, append outside span, pairwise vs group, bukti dan keluarga contoh",
+      "source_pages": "R5a §1.5 hlm. 31–38",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.04": {
+      "chapter": "LA04",
+      "title": "Subruang nonempty, zero, closure skalar/jumlah, definisi linear vs affine",
+      "source_pages": "R5a §2.4 hlm. 62–69",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.05": {
+      "chapter": "LA04",
+      "title": "Span adalah subruang terkecil, closure proof, himpunan non-subruang dan contoh",
+      "source_pages": "R5a §2.4 hlm. 62–69",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.06": {
+      "chapter": "LA04",
+      "title": "Basis independent/spanning, koordinat unik/order, zero subspace empty basis",
+      "source_pages": "R5a §2.4 hlm. 62–69",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.07": {
+      "chapter": "LA04",
+      "title": "Eksistensi basis dengan greedy append, batas cardinality dan dimensi well-defined (bukti)",
+      "source_pages": "R5a §2.4 hlm. 62–69",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.08": {
+      "chapter": "LA04",
+      "title": "Basis extension/reduction, p independent dalam dim p iff spanning, koordinat via sistem",
+      "source_pages": "R5a §2.4 hlm. 62–69",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.09": {
+      "chapter": "LA04",
+      "title": "Kernel N(A) sebagai subruang domain; basis dari variabel bebas dan bukti independensi",
+      "source_pages": "R5a §2.5 hlm. 69–76",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.10": {
+      "chapter": "LA04",
+      "title": "Column space C(A) sebagai image, pivot kolom asli vs echelon dan preservation relations",
+      "source_pages": "R5a §2.5 hlm. 69–76",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.11": {
+      "chapter": "LA04",
+      "title": "Row space dan row-rank/column-rank, bukti via echelon dan rank-nullity",
+      "source_pages": "R5a §2.5 hlm. 69–76; row-rank pengayaan orisinal dari eliminasi",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.12": {
+      "chapter": "LA04",
+      "title": "Rank dan dimensi null, kasus basis total/zero, reachability, injectivity, rectangular full rank",
+      "source_pages": "R5a §2.5 hlm. 69–76",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.13": {
+      "chapter": "LA04",
+      "title": "Kernel/range intersection, N(A)⊆N(A²), rank product constraints dan kontra-contoh",
+      "source_pages": "R5a §2.5 hlm. 69–76; §2.1 hlm. 39–46",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA04.14": {
+      "chapter": "LA04",
+      "title": "Evaluasi dependensi, basis, kernel, rank, span dan bukti dimensi",
+      "source_pages": "R5a §1.5 hlm. 31–38; §§2.4–2.5 hlm. 62–76",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.01": {
+      "chapter": "LA05",
+      "title": "Definisi determinan persegi, minor/kofaktor, tanda permutasi dan 1×1 hingga n×n",
+      "source_pages": "R5a §3.1 hlm. 77–82",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.02": {
+      "chapter": "LA05",
+      "title": "Ekspansi baris/kolom, pemilihan jalur sparsity, konsistensi dan nol/triangular/diagonal",
+      "source_pages": "R5a §3.1 hlm. 77–82",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.03": {
+      "chapter": "LA05",
+      "title": "Determinan struktur khusus: permutation, tridiagonal recurrence dan determinant integer",
+      "source_pages": "R5a §3.1 hlm. 77–82",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.04": {
+      "chapter": "LA05",
+      "title": "Sifat row scale/swap, determinant homogeneous k^n, row replace invariant dengan bukti",
+      "source_pages": "R5a §3.2 hlm. 82–91",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.05": {
+      "chapter": "LA05",
+      "title": "Kofaktor ortogonality, dependent/proportional rows, elimination record dan pivot iff invertibel",
+      "source_pages": "R5a §3.2 hlm. 82–91",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.06": {
+      "chapter": "LA05",
+      "title": "Multiplicativity, transpose, inverse, power, det additive false dan bukti umum",
+      "source_pages": "R5a §3.2 hlm. 82–91",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.07": {
+      "chapter": "LA05",
+      "title": "Vandermonde, skema det parity/structured matrices, skew odd singular dan hipotesis geometri",
+      "source_pages": "R5a §3.2 hlm. 82–91",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.08": {
+      "chapter": "LA05",
+      "title": "Adjugate transpose cofactor, dua sisi AV=det(A)I, singular cases n=1 vs n≥2",
+      "source_pages": "R5a §§3.3, exercises hlm. 91–102",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.09": {
+      "chapter": "LA05",
+      "title": "Cramer rule untuk det nonzero, fallback eliminasi ketika singular, unimodular integer inverses",
+      "source_pages": "R5a §3.3 hlm. 91–95,99–102",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.10": {
+      "chapter": "LA05",
+      "title": "Cross product sebagai det, orientasi, scalar triple volume, vector triple dan Lagrange identity",
+      "source_pages": "R5a §3.3.1 hlm. 95–96, exercises hlm. 101–102; R8 Ch10 hlm. 295–319 (prasyarat)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.11": {
+      "chapter": "LA05",
+      "title": "Blok kompatibel unequal sizes, block-diagonal/triangular determinant dan inverse",
+      "source_pages": "R5a §3.3.2 hlm. 96–102",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.12": {
+      "chapter": "LA05",
+      "title": "Schur complement dengan invertibel A₁; koreksi formula determinant block p97, noncommuting counterexample",
+      "source_pages": "R5a §3.3.2 hlm. 96–102 (koreksi klaim p97)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.13": {
+      "chapter": "LA05",
+      "title": "Area/volume linear transform, determinant orientation & collinearity plus robust nondegenerate constraints",
+      "source_pages": "R5a §§3.2–3.3 hlm. 89–102; R8 Ch8 dan Ch10 (prasyarat)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA05.14": {
+      "chapter": "LA05",
+      "title": "Evaluasi determinant/cofactor/adjugate/Cramer/block/cross orientation",
+      "source_pages": "R5a Ch3 hlm. 77–102",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.01": {
+      "chapter": "LA06",
+      "title": "Definisi linearitas dan ekuivalensi preserving combinations, domain/codomain dan zero",
+      "source_pages": "R5a §5.4 hlm. 155–161",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.02": {
+      "chapter": "LA06",
+      "title": "Pemetaan Ax sebagai linear, T ditentukan oleh basis dan matriks representasi standar",
+      "source_pages": "R5a §5.4 hlm. 155–161; §1.3 hlm. 18–26",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.03": {
+      "chapter": "LA06",
+      "title": "Kernel/range transformasi, injeksi/surjeksi dan hubungan rank",
+      "source_pages": "R5a §§2.5,5.4 hlm. 69–76,155–161",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.04": {
+      "chapter": "LA06",
+      "title": "Representasi matrix pada dua basis berbeda, kolom koordinat [T(v_i)]_W",
+      "source_pages": "R5a §5.4 hlm. 155–161 (koreksi basis p157)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.05": {
+      "chapter": "LA06",
+      "title": "Koordinat basis dan transition matrices; P⁻¹AP vs AP saat codomain basis tak berubah",
+      "source_pages": "R5a §5.4 hlm. 155–161; §2.4 hlm. 62–69",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.06": {
+      "chapter": "LA06",
+      "title": "Similarity sebagai representasi transformasi sama, invariant rank trace det",
+      "source_pages": "R5a §§4.1.1,5.4 hlm. 107–113,155–161",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.07": {
+      "chapter": "LA06",
+      "title": "Geometri dilasi, reflection, rotation dan projection sebagai linear maps; komposisi",
+      "source_pages": "R5a §5.4 hlm. 155–161; R8 Ch11–12 prasyarat terverifikasi Basic Math",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.08": {
+      "chapter": "LA06",
+      "title": "Idempotent/decomposition image+kernel, contoh proyeksi nonorthogonal dan reflection",
+      "source_pages": "R5a §5.4 hlm. 155–161; §4.3 hlm. 121–128",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.09": {
+      "chapter": "LA06",
+      "title": "Matriks afin/homogeneous coordinates sebagai derivasi aljabar orisinal dari translasi R8",
+      "source_pages": "R5a §5.4 hlm. 155–161 (batas linear/afin); R8 Ch11 transformasi, prasyarat",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA06.10": {
+      "chapter": "LA06",
+      "title": "Evaluasi maps, representasi, domain/codomain, basis dan geometri",
+      "source_pages": "R5a §§2.4–2.5,5.4 hlm. 62–76,155–161",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.01": {
+      "chapter": "LA07",
+      "title": "Definisi eigenvalue/eigenvector, vektor taknol, eigenspace termasuk zero dan geometri",
+      "source_pages": "R5a §4.1 hlm. 103–107",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.02": {
+      "chapter": "LA07",
+      "title": "Persamaan karakteristik det(A−λI)=0 iff solusi nontrivial; degree n dan field kompleks",
+      "source_pages": "R5a §4.1 hlm. 103–107",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.03": {
+      "chapter": "LA07",
+      "title": "Mencari basis eigenspace, eigenvalue aljabar vs geometric multiplicity; verifikasi",
+      "source_pages": "R5a §§4.1–4.2 hlm. 103–116",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.04": {
+      "chapter": "LA07",
+      "title": "Triangular spectral diagonal, trace/det sebagai sum/product; bukti koefisien umum",
+      "source_pages": "R5a §4.1.1 hlm. 107–113 (bukti n umum pengayaan)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.05": {
+      "chapter": "LA07",
+      "title": "Invertibility/spectrum, inverse/power/polynomial same eigenvector, transpose eigenvalues not vectors",
+      "source_pages": "R5a §4.1.1 hlm. 107–113",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.06": {
+      "chapter": "LA07",
+      "title": "Similarity invariance characteristic, trace cyclic/linear, commutator constraints",
+      "source_pages": "R5a §4.1.1 hlm. 107–113",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.07": {
+      "chapter": "LA07",
+      "title": "Distinct eigenspaces independent (induksi), direct sum, repeated vs defective examples",
+      "source_pages": "R5a §4.2 hlm. 113–116",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.08": {
+      "chapter": "LA07",
+      "title": "Kompleks eigenpairs pada matriks real, conjugate pairs/modulus, odd dimension dan rotation",
+      "source_pages": "R5a §4.2.1 hlm. 117–121",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.09": {
+      "chapter": "LA07",
+      "title": "Diagonalization AP=PD iff complete eigenbasis, pairing/order/nonzero scale, field dependence",
+      "source_pages": "R5a §4.3 hlm. 121–128",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.10": {
+      "chapter": "LA07",
+      "title": "Simultaneous diagonalization bagi commuting diagonalizable over same field; bukti invariant/projector",
+      "source_pages": "R5a §4.3 hlm. 121–128 (koreksi p125)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.11": {
+      "chapter": "LA07",
+      "title": "Pangkat/polynomial matrix melalui D^n, convergence diagonalizable dan idempotent",
+      "source_pages": "R5a §4.3 hlm. 121–128",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.12": {
+      "chapter": "LA07",
+      "title": "Akar kuadrat matrix dan Cayley–Hamilton (kasus diagonalizable, general proof dari adjugate enrichment)",
+      "source_pages": "R5a §4.3 hlm. 126–128; §3.3 hlm. 91–95",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA07.13": {
+      "chapter": "LA07",
+      "title": "Evaluasi eigen, field, similarity, diagonalization dan aplikasi pangkat",
+      "source_pages": "R5a Ch4 hlm. 103–128",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.01": {
+      "chapter": "LA08",
+      "title": "Dot product dan norma pada R^n, angle nonzero, sign komponen dan projection length",
+      "source_pages": "R5a §5.1 hlm. 129–133; R8 Ch10 hlm. 295–319 prasyarat",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.02": {
+      "chapter": "LA08",
+      "title": "Bilinear/symmetric positive definite, transpose identity dan Cauchy-Schwarz proof/equality",
+      "source_pages": "R5a §5.1 hlm. 129–133",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.03": {
+      "chapter": "LA08",
+      "title": "Triangle/Pythagoras, direction cosine, projection on line dan residual orthogonality",
+      "source_pages": "R5a §5.1 hlm. 129–133",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.04": {
+      "chapter": "LA08",
+      "title": "Nonzero orthogonal family independent, orthonormal normalization dan coordinates",
+      "source_pages": "R5a §5.2 hlm. 134–143",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.05": {
+      "chapter": "LA08",
+      "title": "Proyeksi pada subruang, residual, eksistensi/keunikan dan least distance proof",
+      "source_pages": "R5a §5.2 hlm. 134–143",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.06": {
+      "chapter": "LA08",
+      "title": "Orthogonal complement W⊥, null by rows, decomposition dan dimensi/double complement",
+      "source_pages": "R5a §5.2 hlm. 134–143",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.07": {
+      "chapter": "LA08",
+      "title": "Column space perpendicular N(Aᵀ) proof two sides, rank-row relation",
+      "source_pages": "R5a §5.2 hlm. 134–143",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.08": {
+      "chapter": "LA08",
+      "title": "Fredholm alternative matriks, consistency iff b⊥N(Aᵀ), affine solution, square/rectangular distinctions",
+      "source_pages": "R5a §5.2 hlm. 134–143",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.09": {
+      "chapter": "LA08",
+      "title": "Gram matrix positive semidefinite, determinant zero iff dependent, geometric volume prerequisites",
+      "source_pages": "R5a §§5.2,5.3.2 hlm. 134–143,148–154",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA08.10": {
+      "chapter": "LA08",
+      "title": "Evaluasi dot, ortogonal, projection, complement dan Fredholm",
+      "source_pages": "R5a §§5.1–5.2 hlm. 129–143",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.01": {
+      "chapter": "LA09",
+      "title": "Gram–Schmidt construction, nonzero residual prove prefix span preservation, normalization",
+      "source_pages": "R5a §5.3 hlm. 144–146",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.02": {
+      "chapter": "LA09",
+      "title": "Gram–Schmidt pada kernel/eigenspace, projection after orthogonalization dan koordinat",
+      "source_pages": "R5a §§5.2–5.3 hlm. 134–146,150–154",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.03": {
+      "chapter": "LA09",
+      "title": "Reduced QR m×n with independent columns, R triangular positive diagonal and reconstruction",
+      "source_pages": "R5a §5.3.1 hlm. 146–148",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.04": {
+      "chapter": "LA09",
+      "title": "Rectangular QᵀQ=I bukan QQᵀ; projector, rank deficiency and sign conventions",
+      "source_pages": "R5a §§5.3.1–5.3.2 hlm. 146–154",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.05": {
+      "chapter": "LA09",
+      "title": "Square orthogonal matrix iff inverse transpose, row/columns, preserved dot/norm/angle",
+      "source_pages": "R5a §5.3.2 hlm. 148–154",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.06": {
+      "chapter": "LA09",
+      "title": "O(2) rotation/reflection classification, determinant ±1, complex spectral modulus and triangular",
+      "source_pages": "R5a §5.3.2 hlm. 148–154; §4.2.1 hlm. 117–121",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.07": {
+      "chapter": "LA09",
+      "title": "Hadamard determinant inequality via QR, equality independent vs zero-column degeneracy",
+      "source_pages": "R5a §5.3.2 exercises hlm. 150–154",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.08": {
+      "chapter": "LA09",
+      "title": "Least squares nearest image even inconsistent; normal equations, uniqueness only full col rank",
+      "source_pages": "R5a §5.2 hlm. 134–143",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.09": {
+      "chapter": "LA09",
+      "title": "Projector A(AᵀA)⁻¹Aᵀ when full rank, QR solve, rank-deficient solution family",
+      "source_pages": "R5a §§5.2–5.3.1 hlm. 134–148",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.10": {
+      "chapter": "LA09",
+      "title": "Geometric least squares/fit residual and orthogonality; counterexamples and model units",
+      "source_pages": "R5a §5.2 exercises hlm. 140–143; CI08 prior model foundation",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA09.11": {
+      "chapter": "LA09",
+      "title": "Evaluasi GS/QR/orthogonal matrix/least squares dan Hadamard",
+      "source_pages": "R5a §§5.2–5.3.2 hlm. 134–154",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.01": {
+      "chapter": "LA10",
+      "title": "Self-adjoint/symmetric in orthonormal basis, Gram matrix general change AᵀG=GA",
+      "source_pages": "R5a §5.5 hlm. 162–172 (koreksi p164); §5.4 hlm. 155–161",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.02": {
+      "chapter": "LA10",
+      "title": "Real eigenvalues symmetric over R, distinct eigenspaces orthogonal, complex proof caveat",
+      "source_pages": "R5a §5.5 hlm. 162–172",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.03": {
+      "chapter": "LA10",
+      "title": "Spectral theorem proof by invariant orthogonal complement induction, normalization",
+      "source_pages": "R5a §5.5 hlm. 162–172",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.04": {
+      "chapter": "LA10",
+      "title": "Orthogonal diagonalization, spectral projectors, powers and repeated spaces",
+      "source_pages": "R5a §5.5 hlm. 162–172",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.05": {
+      "chapter": "LA10",
+      "title": "AᵀA PSD and AAᵀ spectra relation for λ>0; singular value construction",
+      "source_pages": "R5a §5.5 hlm. 168–172 (koreksi zero eigenvector)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.06": {
+      "chapter": "LA10",
+      "title": "SVD full/reduced and rectangular/rank-deficient, orthonormal completion, reconstruction",
+      "source_pages": "R5a §5.5 hlm. 168–172",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.07": {
+      "chapter": "LA10",
+      "title": "SVD geometry/action, rank/pseudoinverse/least squares relation (pseudoinverse enrichment)",
+      "source_pages": "R5a §5.5 hlm. 168–172; §5.2 hlm. 134–143",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.08": {
+      "chapter": "LA10",
+      "title": "Quadratic form symmetric representation, cross coefficient split, geometry of diagonal form",
+      "source_pages": "R5a §5.6 hlm. 173–184",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.09": {
+      "chapter": "LA10",
+      "title": "Congruence vs similarity, canonical signs, Sylvester law inertia proof by dimension",
+      "source_pages": "R5a §5.6 hlm. 173–184",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.10": {
+      "chapter": "LA10",
+      "title": "Positive/negative definite and semi-definite, spectrum test, Hilbert matrix as integral Gram",
+      "source_pages": "R5a §5.6 hlm. 173–184",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.11": {
+      "chapter": "LA10",
+      "title": "Sylvester criterion via LDLᵀ, leading vs arbitrary principal minors, SPD submatrices",
+      "source_pages": "R5b §7.1 hlm. 254–263",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.12": {
+      "chapter": "LA10",
+      "title": "Rayleigh quotient x≠0, min/max and equality eigenspaces; symmetric spectral",
+      "source_pages": "R5a §5.6 hlm. 180–184",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.13": {
+      "chapter": "LA10",
+      "title": "Simultaneous congruence diagonalization symmetric pair with SPD one, whitening proof",
+      "source_pages": "R5a §5.6 hlm. 173–184",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.14": {
+      "chapter": "LA10",
+      "title": "Generalized symmetric eigenproblem Ax=λBx with SPD B, B-unit basis and generalized Rayleigh",
+      "source_pages": "R5b §7.5 hlm. 288–291 (koreksi nonsymmetric B⁻¹A)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA10.15": {
+      "chapter": "LA10",
+      "title": "Evaluasi spectral theorem/SVD/inertia/Sylvester/generalized eigen and proof",
+      "source_pages": "R5a §§5.5–5.6 hlm. 162–184; R5b §7.1 hlm. 254–263, §7.5 hlm. 288–291",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.01": {
+      "chapter": "LA11",
+      "title": "Aksioma vector space over field, consequence proof zero/inverse, examples and nonexamples",
+      "source_pages": "R5a §5.7 hlm. 184–191",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.02": {
+      "chapter": "LA11",
+      "title": "Ruang matriks dan polinomial degree ≤n, basis/dimensi/coordinates (degree exactly n bukan ruang)",
+      "source_pages": "R5a §5.7 hlm. 184–191",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.03": {
+      "chapter": "LA11",
+      "title": "Linear maps antar ruang abstrak, matrix in arbitrary bases, derivative/integration fixed constant",
+      "source_pages": "R5a §5.7 hlm. 184–191 (koreksi kolom basis p188)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.04": {
+      "chapter": "LA11",
+      "title": "Inner product ruang polynomial/functions via proper integral, positivity continuous, projection",
+      "source_pages": "R5a §5.7 hlm. 184–191; CI09–10 integrasi prasyarat",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.05": {
+      "chapter": "LA11",
+      "title": "Legendre polynomials via Gram–Schmidt, orthogonality, normalisasi P_n(1)=1",
+      "source_pages": "R5a §5.7 hlm. 184–191 (koreksi P_n(0)=1; errata author)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.06": {
+      "chapter": "LA11",
+      "title": "Rodrigues' formula dan orthogonality proof n kali integrasi parsial (bukti khusus from product/FTC, teknik umum Calc II)",
+      "source_pages": "R5a §5.7 hlm. 190–191",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.07": {
+      "chapter": "LA11",
+      "title": "Gram matrices Hilbert, projection approximation dan koefisien Legendre contoh",
+      "source_pages": "R5a §§5.6–5.7 hlm. 173–191",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA11.08": {
+      "chapter": "LA11",
+      "title": "Evaluasi ruang abstrak, perubahan basis/matrix map, integrasi dan Legendre",
+      "source_pages": "R5a §5.7 hlm. 184–191",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.01": {
+      "chapter": "LA12",
+      "title": "Generalized eigenspace ker(A−λI)^k; filtration dimensi dan stabilization (field split)",
+      "source_pages": "R5b §6.4 hlm. 214–228",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.02": {
+      "chapter": "LA12",
+      "title": "Jordan chain, construction compatible with kernel filtration; koreksi greedy arbitrary eigenvectors P6.4.1",
+      "source_pages": "R5b §6.4 hlm. 214–228",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.03": {
+      "chapter": "LA12",
+      "title": "Jordan block/basis, sizes from nullity increments, proof existence over C and field restrictions",
+      "source_pages": "R5b §6.4 hlm. 214–228",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.04": {
+      "chapter": "LA12",
+      "title": "Jordan block powers finite binomial incl λ=0, real/complex pairing, generalized vectors vs generalized symmetric eigen",
+      "source_pages": "R5b §§6.4,6.6 hlm. 214–228,244–253",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.05": {
+      "chapter": "LA12",
+      "title": "Linear difference recurrence x_{n+1}=Ax_n, spectral/Jordan stability, unit-modulus semisimple",
+      "source_pages": "R5b §6.6 hlm. 244–253",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.06": {
+      "chapter": "LA12",
+      "title": "Companion matrix, scalar recurrence/Fibonacci and Binet, characteristic polynomial",
+      "source_pages": "R5b §6.6 hlm. 244–253",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.07": {
+      "chapter": "LA12",
+      "title": "Markov column-stochastic, conserved mass, eigenvalue1/modulus≤1, positive case vs reducibility/periodicity",
+      "source_pages": "R5b §6.6 hlm. 244–253",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.08": {
+      "chapter": "LA12",
+      "title": "Perron–Frobenius positive special case with explicit hypotheses/proof, matrix recurrence convergence",
+      "source_pages": "R5b §6.6 hlm. 244–253 (bukti kasus positif dengan hipotesis eksplisit sebagai pengayaan orisinal)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.09": {
+      "chapter": "LA12",
+      "title": "Affine linear recurrence, fixed point (I−A)⁻¹b, convergence conditions, failure under λ=1",
+      "source_pages": "R5b §6.6 hlm. 244–253",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.10": {
+      "chapter": "LA12",
+      "title": "Gershgorin closed disks, strict diagonal dominance invertible, symmetric positive diagonal ⇒ SPD",
+      "source_pages": "R5b §6.6 hlm. 244–253",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.11": {
+      "chapter": "LA12",
+      "title": "Jacobi splitting and convergence condition spectral radius/diagonal dominance, SPD counterexample, no coding",
+      "source_pages": "R5b §6.6 hlm. 244–253",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.12": {
+      "chapter": "LA12",
+      "title": "Frobenius matrix norm/submultiplicative, induced norm distinction; corrected exponential norm bound p213",
+      "source_pages": "R5b §6.3 hlm. 207–213",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.13": {
+      "chapter": "LA12",
+      "title": "Finite exp action on diagonal/Jordan (scalar exp+nilpotent finite polynomial), verify constant-coefficient IVP, full series/ODE Calc II bridge",
+      "source_pages": "R5b §§6.1–6.4 hlm. 192–228; CI06 scalar ODE prasyarat",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA12.14": {
+      "chapter": "LA12",
+      "title": "Evaluasi Jordan, recurrence, Markov, Gershgorin/Jacobi and limited continuous model",
+      "source_pages": "R5b Ch6 hlm. 192–253 (algebra scope)",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA13.01": {
+      "chapter": "LA13",
+      "title": "Sintesis koordinat frame, rank, transform composition, orientasi dan inverse; masalah geometri aljabar tanpa komputasi",
+      "source_pages": "R5a Ch1–5 hlm. 1–191; R8 Ch10–12 prasyarat terverifikasi Basic Math; original applied synthesis",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA13.02": {
+      "chapter": "LA13",
+      "title": "Geometri bentuk kuadratik dan generalized eigen sebagai arah utama; jembatan Hessian/fundamental forms tanpa mengklaim teori multivariabel",
+      "source_pages": "R5a §5.6 hlm. 173–184; R5b §§7.1,7.5–7.6 hlm. 254–263,284–296",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA13.03": {
+      "chapter": "LA13",
+      "title": "Audit teorema seluruh bab, koreksi sumber aktual, nonexamples dan peta remediasi",
+      "source_pages": "R5a Ch1–5 hlm. 1–191; R5b Ch6–7 hlm. 192–296 (algebra scope)",
+      "depth": "pendalaman",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    },
+    "LA13.04": {
+      "chapter": "LA13",
+      "title": "Evaluasi akhir lintas 13 bab: pembuktian, sistem, matrix, dimensi, spectral/orthogonal, invariants dan Jordan",
+      "source_pages": "R5a Ch1–5 hlm. 1–191; R5b §§6.4,6.6,7.1,7.5 hlm. 214–228,244–263,288–291",
+      "depth": "asesmen",
+      "source_status": "materi dipetakan dari halaman aktual; audit subkonsep sebelum penutupan"
+    }
+  }
+}
