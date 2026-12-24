@@ -6048,5 +6048,215 @@
       }
     ],
     "audit": "R2 §11.5 hlm. 845–851 (PDF 853–859 hingga §11.6), jawaban 862–863 dibaca utuh; visual 848,850 (diagram dan data tiket hilang). Semua keluarga lima langkah, bilangan jumlah/selisih/rasio/pecahan bahasannya, koin/nilai/tiket dan data tidak cukup 11.116, campuran biaya massa/volume, kadar dua sumber dengan target di luar interval dan penggantian salah satu sumber, pelarut murni, seluruh lima review. R1 §2.1 hlm. 53–57 dibaca penuh bersama 4.5 A (visual 53–54,56–57); metode eliminasi dua arah, delapan keluarga sistem, latihan simbolik umum/nonzero determinant/homogen, aplikasi waktu dan jarak dengan model dua peubah, serta audit silang R1 §1.6 hlm. 47–51 dan bab 4.1 A–F/4.2 B mencakup seluruh keluarga perjalanan darat/pesawat/perahu, densitas/temperatur/listrik/laju, harga/tiket, campuran/penggantian/dilusi/evaporasi/kapasitas. Hubungan satu peubah pada sumber dijembatani ke dua peubah bila kondisinya linear. Model hipotetis, asumsi domain/satuan/kapasitas, harga identik, kekurangan data, integer serta batas rata-rata berbobot diperjelas. 129 latihan,25 evaluasi,154 pembahasan;239 pemeriksaan eksak aritmetika dan substitusi model, review serta contoh narasi ditinjau, SVG orisinal divalidasi XML. R1 Bab 2 selesai."
+  },
+  "R2 11.1": {
+    "source_pages": "817",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "1. Tujuan yang dapat diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "2. Ringkasan metode: jaga semua kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "3. Dua aplikasi suplementasi yang perlu diperjelas"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "4. Petunjuk latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "5. Latihan tambahan (119 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "7. Evaluasi penguasaan (15 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "8. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "9. Gerbang kemahiran"
+      }
+    ],
+    "audit": "R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (PDF 825,859–873;866 kosong, Bab 12 mulai 867) dibaca utuh; visual 853–856 dan crop 11.136 (8x−75=5, hanya satu peubah pada baris kedua) serta 864 (kunci campuran). 30 suplementasi sumber (20 sistem,10 aplikasi) dan 10 ujian,101 label jawaban unik S11 termasuk 15 suplementasi dan10 ujian. Empat kelompok tujuan dan ringkasan sistem/irisan/metode grafik/substitusi/eliminasi, identitas/kontradiksi, semua keluarga sistem besar/berbeda nama/tersamar/satu peubah/homogen/depeden/inkonsisten, aplikasi jumlah/selisih/rasio/pecahan, campuran massa/nilai barang integer, larutan target/ketidaklayakan/pengganti sumber/dilusi, sudut komplemen 11.158 dan laju uang hipotetis ujian 11.170 (bukan nasihat keuangan). Kunci 11.155 menjumlahkan 46½, bukan 46; komposisi kedua 17¼ bukan 17¾, diverifikasi visual. 119 latihan,15 evaluasi,134 pembahasan;106 substitusi numerik,10 klasifikasi degenerat,125 pemeriksaan eksak model, konsep dan pembuktian ditinjau. Seluruh R2 Bab 11 tertutup, bukan klaim pembaca telah lulus."
+  },
+  "R2 11.6": {
+    "source_pages": "851–852",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "1. Tujuan yang dapat diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "2. Ringkasan metode: jaga semua kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "3. Dua aplikasi suplementasi yang perlu diperjelas"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "4. Petunjuk latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "5. Latihan tambahan (119 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "7. Evaluasi penguasaan (15 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "8. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "9. Gerbang kemahiran"
+      }
+    ],
+    "audit": "R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (PDF 825,859–873;866 kosong, Bab 12 mulai 867) dibaca utuh; visual 853–856 dan crop 11.136 (8x−75=5, hanya satu peubah pada baris kedua) serta 864 (kunci campuran). 30 suplementasi sumber (20 sistem,10 aplikasi) dan 10 ujian,101 label jawaban unik S11 termasuk 15 suplementasi dan10 ujian. Empat kelompok tujuan dan ringkasan sistem/irisan/metode grafik/substitusi/eliminasi, identitas/kontradiksi, semua keluarga sistem besar/berbeda nama/tersamar/satu peubah/homogen/depeden/inkonsisten, aplikasi jumlah/selisih/rasio/pecahan, campuran massa/nilai barang integer, larutan target/ketidaklayakan/pengganti sumber/dilusi, sudut komplemen 11.158 dan laju uang hipotetis ujian 11.170 (bukan nasihat keuangan). Kunci 11.155 menjumlahkan 46½, bukan 46; komposisi kedua 17¼ bukan 17¾, diverifikasi visual. 119 latihan,15 evaluasi,134 pembahasan;106 substitusi numerik,10 klasifikasi degenerat,125 pemeriksaan eksak model, konsep dan pembuktian ditinjau. Seluruh R2 Bab 11 tertutup, bukan klaim pembaca telah lulus."
+  },
+  "R2 11.7": {
+    "source_pages": "852–855",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "1. Tujuan yang dapat diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "2. Ringkasan metode: jaga semua kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "3. Dua aplikasi suplementasi yang perlu diperjelas"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "4. Petunjuk latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "5. Latihan tambahan (119 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "7. Evaluasi penguasaan (15 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "8. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "9. Gerbang kemahiran"
+      }
+    ],
+    "audit": "R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (PDF 825,859–873;866 kosong, Bab 12 mulai 867) dibaca utuh; visual 853–856 dan crop 11.136 (8x−75=5, hanya satu peubah pada baris kedua) serta 864 (kunci campuran). 30 suplementasi sumber (20 sistem,10 aplikasi) dan 10 ujian,101 label jawaban unik S11 termasuk 15 suplementasi dan10 ujian. Empat kelompok tujuan dan ringkasan sistem/irisan/metode grafik/substitusi/eliminasi, identitas/kontradiksi, semua keluarga sistem besar/berbeda nama/tersamar/satu peubah/homogen/depeden/inkonsisten, aplikasi jumlah/selisih/rasio/pecahan, campuran massa/nilai barang integer, larutan target/ketidaklayakan/pengganti sumber/dilusi, sudut komplemen 11.158 dan laju uang hipotetis ujian 11.170 (bukan nasihat keuangan). Kunci 11.155 menjumlahkan 46½, bukan 46; komposisi kedua 17¼ bukan 17¾, diverifikasi visual. 119 latihan,15 evaluasi,134 pembahasan;106 substitusi numerik,10 klasifikasi degenerat,125 pemeriksaan eksak model, konsep dan pembuktian ditinjau. Seluruh R2 Bab 11 tertutup, bukan klaim pembaca telah lulus."
+  },
+  "R2 11.8": {
+    "source_pages": "855–856",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "1. Tujuan yang dapat diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "2. Ringkasan metode: jaga semua kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "3. Dua aplikasi suplementasi yang perlu diperjelas"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "4. Petunjuk latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "5. Latihan tambahan (119 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "7. Evaluasi penguasaan (15 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "8. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "9. Gerbang kemahiran"
+      }
+    ],
+    "audit": "R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (PDF 825,859–873;866 kosong, Bab 12 mulai 867) dibaca utuh; visual 853–856 dan crop 11.136 (8x−75=5, hanya satu peubah pada baris kedua) serta 864 (kunci campuran). 30 suplementasi sumber (20 sistem,10 aplikasi) dan 10 ujian,101 label jawaban unik S11 termasuk 15 suplementasi dan10 ujian. Empat kelompok tujuan dan ringkasan sistem/irisan/metode grafik/substitusi/eliminasi, identitas/kontradiksi, semua keluarga sistem besar/berbeda nama/tersamar/satu peubah/homogen/depeden/inkonsisten, aplikasi jumlah/selisih/rasio/pecahan, campuran massa/nilai barang integer, larutan target/ketidaklayakan/pengganti sumber/dilusi, sudut komplemen 11.158 dan laju uang hipotetis ujian 11.170 (bukan nasihat keuangan). Kunci 11.155 menjumlahkan 46½, bukan 46; komposisi kedua 17¼ bukan 17¾, diverifikasi visual. 119 latihan,15 evaluasi,134 pembahasan;106 substitusi numerik,10 klasifikasi degenerat,125 pemeriksaan eksak model, konsep dan pembuktian ditinjau. Seluruh R2 Bab 11 tertutup, bukan klaim pembaca telah lulus."
+  },
+  "R2 S11": {
+    "source_pages": "857–865",
+    "manuscript": [
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "1. Tujuan yang dapat diuji"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "2. Ringkasan metode: jaga semua kondisi"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "3. Dua aplikasi suplementasi yang perlu diperjelas"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "4. Petunjuk latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "5. Latihan tambahan (119 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "6. Pembahasan latihan"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "7. Evaluasi penguasaan (15 soal)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "8. Pembahasan evaluasi (buka sesudah selesai)"
+      },
+      {
+        "path": "books/basic-math/ch04-05c-e11-mastery.md",
+        "heading": "9. Gerbang kemahiran"
+      }
+    ],
+    "audit": "R2 §11.1 hlm. 817, §11.6 hlm. 851–852, §11.7 hlm. 852–855, §11.8 hlm. 855–856, S11 hlm. 857–865 (PDF 825,859–873;866 kosong, Bab 12 mulai 867) dibaca utuh; visual 853–856 dan crop 11.136 (8x−75=5, hanya satu peubah pada baris kedua) serta 864 (kunci campuran). 30 suplementasi sumber (20 sistem,10 aplikasi) dan 10 ujian,101 label jawaban unik S11 termasuk 15 suplementasi dan10 ujian. Empat kelompok tujuan dan ringkasan sistem/irisan/metode grafik/substitusi/eliminasi, identitas/kontradiksi, semua keluarga sistem besar/berbeda nama/tersamar/satu peubah/homogen/depeden/inkonsisten, aplikasi jumlah/selisih/rasio/pecahan, campuran massa/nilai barang integer, larutan target/ketidaklayakan/pengganti sumber/dilusi, sudut komplemen 11.158 dan laju uang hipotetis ujian 11.170 (bukan nasihat keuangan). Kunci 11.155 menjumlahkan 46½, bukan 46; komposisi kedua 17¼ bukan 17¾, diverifikasi visual. 119 latihan,15 evaluasi,134 pembahasan;106 substitusi numerik,10 klasifikasi degenerat,125 pemeriksaan eksak model, konsep dan pembuktian ditinjau. Seluruh R2 Bab 11 tertutup, bukan klaim pembaca telah lulus."
   }
 }
