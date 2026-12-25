@@ -12,7 +12,7 @@ Bool menyimpan nilai logis. Char, signed char, unsigned char merupakan tiga tipe
 
 Integer standar bertanda adalah signed char, short, int, long, long long dengan lebar minimal sesuai standar. Ukuran aktual tidak harus berbeda. Jika mesin menyediakan tipe integer extended, tipe itu dapat menjadi bagian implementasi C++ tanpa menjadikan semua nama ekstensi portabel.
 
-Contoh: long dapat berukuran 32 bit atau 64 bit. Jangan memilih long hanya karena ingin format file 64 bit. Tipe seperti std::uint32_t tersedia hanya bila implementasi memiliki tipe tepat 32 bit yang memenuhi persyaratannya. Untuk menulis algoritma batas nilai, gunakan std::numeric_limits<T>. Ukuran sizeof dihitung dalam byte C++; CHAR_BIT tidak harus 8.
+Contoh: long dapat berukuran 32 bit atau 64 bit. Jangan memilih long hanya karena ingin format file 64 bit. Tipe seperti std::uint32_t tersedia hanya bila implementasi memiliki tipe tepat 32 bit yang memenuhi persyaratannya. Untuk menulis algoritma batas nilai, gunakan `std::numeric_limits<T>`. Ukuran sizeof dihitung dalam byte C++; CHAR_BIT tidak harus 8.
 
 Floating-point memiliki tipe standar float, double, long double. C++23 memperluas model konversi dengan rank dan subrank floating-point serta mendukung tipe extended bila implementasi menyediakan. Tidak otomatis semua lingkungan memiliki std::float16_t.
 
@@ -70,7 +70,7 @@ Tiga bentuk yang sering ditemui:
 
 Braces membantu menolak narrowing. Misalnya int x{3.5}; ill-formed, sedangkan int x=3.5; melakukan floating-integral conversion yang membuang pecahan jika nilai representabel. Conversion float-ke-int di luar batas representabel tidak aman.
 
-Jangan menganggap braces selalu setara parentheses. Untuk vector<int>, vector<int>(3,7) membentuk tiga elemen bernilai 7, sedangkan vector<int>{3,7} membentuk dua elemen 3 dan 7. List-initialization dapat memberi prioritas initializer_list constructor.
+Jangan menganggap braces selalu setara parentheses. Untuk `vector<int>`, `vector<int>`(3,7) membentuk tiga elemen bernilai 7, sedangkan `vector<int>`{3,7} membentuk dua elemen 3 dan 7. List-initialization dapat memberi prioritas initializer_list constructor.
 
 Narrowing dalam list-init mengikuti aturan spesifik, termasuk pengecualian constant expression yang tepat representabel untuk beberapa integral conversion. Braces bukan bukti bahwa seluruh perhitungan runtime bebas overflow. Cek batas sebelum operasi, bukan setelah overflow.
 
@@ -98,7 +98,7 @@ Unsigned integer arithmetic menggunakan modulo 2^N; signed overflow pada built-i
 
 Contoh unsigned max + 1u memberi 0. Untuk int max + 1, periksa batas sebelum menghitung. Fungsi std::cmp_less sejak C++20 membantu membandingkan integer signed/unsigned tanpa jebakan konversi campuran, dengan kategori tipe yang didukungnya.
 
-Explicit cast menuliskan maksud, tetapi bukan validasi. static_cast<int>(d) dapat tetap salah bila d di luar batas. Pilih tipe awal, ketahui kontrak, dan validasi representabilitas.
+Explicit cast menuliskan maksud, tetapi bukan validasi. `static_cast<int>`(d) dapat tetap salah bila d di luar batas. Pilih tipe awal, ketahui kontrak, dan validasi representabilitas.
 
 ## CPW02.07 — Dasar overload resolution
 
@@ -204,7 +204,7 @@ K50 — [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/m
 ## Latihan bertahap
 
 1. Apakah long pasti 64 bit?
-2. Apa arti std::numeric_limits<int>::max()?
+2. Apa arti `std::numeric_limits<int>`::max()?
 3. Apakah CHAR_BIT pasti 8?
 4. Mengapa std::uint32_t bersyarat?
 5. Apakah char dan signed char tipe sama?
@@ -222,7 +222,7 @@ K50 — [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/m
 17. Apakah int a; local dapat selalu dibaca?
 18. int a{2.5}; kategori kesalahan?
 19. int a=2.5; nilai a?
-20. Bedakan vector<int>(2,5) dan vector<int>{2,5}.
+20. Bedakan `vector<int>`(2,5) dan `vector<int>`{2,5}.
 21. Kelompokkan 1+2*3.
 22. Kelompokkan 9−3−2.
 23. Apakah f(g(),h()) menjamin g dahulu?
@@ -231,7 +231,7 @@ K50 — [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/m
 26. Bool + bool bertipe apa?
 27. Apakah unsigned overflow sama dengan signed overflow?
 28. Maks unsigned +1u?
-29. Nilai static_cast<unsigned>(−1)?
+29. Nilai `static_cast<unsigned>`(−1)?
 30. Apakah cast menjamin nilai float masuk batas int?
 31. f(int), f(double); f(3.0) memilih?
 32. g(int,double), g(double,int); g(1,1)?
@@ -248,7 +248,7 @@ K50 — [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/m
 
 1. Jelaskan mengapa decltype(r) dan decltype((r)) berbeda untuk int&& r=8.
 2. Berikan contoh dua alias yang menunjukkan const reference bukan immutable object.
-3. Jelaskan hasil vector<int>(4,2) vs vector<int>{4,2}.
+3. Jelaskan hasil `vector<int>`(4,2) vs `vector<int>`{4,2}.
 4. Analisis tipe dan hasil int(−1) dibanding unsigned int(1), serta alternatif aman.
 5. Buktikan pemeriksaan checked_add tidak overflow pada evaluasi batasnya.
 6. Jelaskan mengapa mengganti built-in && dengan fungsi dua argumen tidak menjaga short-circuit.
