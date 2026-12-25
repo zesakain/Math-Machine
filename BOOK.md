@@ -203201,6 +203201,833 @@ Masing-masing 4 poin; total 40. Sasaran 32. Reduksi harus efektif, status ya/tid
 - Saya memahami teorema rekursi sebagai konstruksi pengodean, bukan kemampuan magis.
 - Saya membedakan keterbuktian formal, kebenaran pada model dan syarat ketidaklengkapan.
 
+### Bab 7.2 — Bilangan Gödel dan sejarah komputasi
+
+Bab sebelumnya menunjukkan bahwa program dapat dibaca oleh program lain. Sekarang kita akan membuat gagasan itu lebih tajam: sebuah mesin, konfigurasi, bahkan seluruh jejak komputasi berhingga dapat diwakili dengan bilangan asli.
+
+Tujuannya bukan membuat format berkas yang efisien. Tujuannya menemukan jembatan yang dapat dibuktikan antara operasi aritmetika, komputasi mesin, dan fungsi rekursif parsial.
+
+**Prasyarat:** faktorisasi prima, fungsi karakteristik, rekursi primitif, minimalisasi, konfigurasi mesin Turing, dan ketakterputusan masalah berhenti.
+
+#### PCO07.11 — Pengodean Gödel dan predikat sejarah komputasi
+
+##### Mengapa bilangan dapat mewakili program?
+
+Pengodean Gödel memperoleh namanya dari Kurt Gödel, matematikawan yang pada 1931 menggunakan bilangan untuk mewakili objek sintaksis formal. Di sini kita memakai gagasan yang serupa untuk program mesin Turing. Kita membedakan:
+
+- Objek asli: misalnya sepasang instruksi.
+- Bilangan kode: suatu bilangan yang mewakili pasangan itu.
+- Aturan pembacaan: operasi yang mengembalikan objek asli jika kode sah.
+
+Angka tidak secara intrinsik mengandung makna sebuah instruksi. Makna muncul melalui konvensi yang disepakati dan pembaca yang menerapkan konvensi tersebut.
+
+Dalam aritmetika biasa, $2^3 3^5$ hanya sebuah bilangan. Namun, jika kita telah menentukan makna pangkat 3 dan 5, hasil kali tersebut dapat mewakili dua simbol berurutan.
+
+##### Faktorisasi prima sebagai dasar kode
+
+Misalkan $p_0=2,p_1=3,p_2=5,\ldots$ adalah urutan bilangan prima. Untuk daftar bilangan asli berhingga, termasuk yang mempunyai entri nol, definisikan kode
+
+```math
+E(a_0,\ldots,a_{\ell-1})
+=\prod_{i=0}^{\ell-1} p_i^{a_i+1}.
+```
+
+Daftar kosong berkode 1. Penambahan 1 pada setiap pangkat penting: entri nol tidak boleh hilang dari representasi.
+
+Contoh:
+
+```math
+\begin{aligned}
+E(0)&=2,\\
+E(0,0)&=2\cdot3=6,\\
+E(0,1)&=2\cdot3^2=18,\\
+E(2,0,4)&=2^3\cdot3\cdot5^5=75\,000.
+\end{aligned}
+```
+
+Dua daftar yang berbeda tidak dapat berkode sama. Menurut teorema dasar aritmetika, setiap bilangan bulat positif mempunyai faktorisasi prima yang unik, sampai urutan faktor. Jika produk kedua daftar sama, dukungan faktor primanya sama, sehingga panjang daftar sama. Setiap pangkatnya juga sama; karena kita dapat mengurangi 1 dari kedua pangkat, setiap entri daftar sama.
+
+Ini adalah pembuktian **injektivitas**, yakni dua objek berbeda tidak bertabrakan pada satu kode.
+
+Sebaliknya, tidak setiap bilangan asli merupakan kode daftar. Misalnya 10 mempunyai faktor prima 2 dan 5, tetapi tidak mempunyai faktor prima 3. Kode seperti itu tidak mungkin berasal dari daftar berurutan menurut konvensi kita. Kode 0 juga tidak sah.
+
+##### Konvensi historis Piccinini dan pengodean bersarang
+
+K17, Appendix §2.4, memakai bilangan ganjil mulai dari 3 untuk simbol mesin: gerak kanan $R$ berkode 3, gerak kiri $L$ berkode 5, simbol $S_0$ berkode 7, keadaan $q_1$ berkode 9, dan seterusnya secara berselang-seling.
+
+Jika ekspresi mempunyai bilangan simbol $b_1,\ldots,b_n$, kode historisnya adalah
+
+```math
+G(M)=\prod_{k=1}^{n}p_{k-1}^{b_k}.
+```
+
+Sebagai contoh baru, ekspresi dua simbol $RL$ mempunyai kode $2^3 3^5=1944$. Ini kode sebuah ekspresi, bukan dengan sendirinya instruksi mesin lengkap.
+
+Catatan ketelitian sumber: pada K17 p284, Definisi 4 memperkenalkan bilangan simbol dengan nama $b_k$, tetapi pangkat dalam formula tercetak menggunakan $a_k$. Di sini pangkat harus merupakan bilangan simbol $b_k$, bukan simbol sintaksis itu sendiri.
+
+Kode beberapa ekspresi dapat digunakan sebagai pangkat dalam kode tingkat berikutnya. Sebuah mesin dapat direpresentasikan sebagai daftar instruksi, dan setiap instruksi merupakan daftar komponen. Dalam notasi modern kita, contohnya:
+
+```math
+E\bigl(E(1,0,2,1,1), E(2,1,0,1,0)\bigr).
+```
+
+Tidak perlu menghitung produk raksasa itu dalam bentuk desimal. Kode bersarang tersebut sudah merupakan bilangan yang ditentukan secara tepat.
+
+Kita menggunakan $E$ secara konsisten pada konstruksi berikut, bukan mencampur pangkat $a_i+1$ dengan kode ganjil historis. Keduanya memanfaatkan keunikan faktorisasi, tetapi konvensi decoding berbeda.
+
+Jika program adalah himpunan $n$ instruksi yang berbeda, urutan penyimpanannya bukan bagian dari makna program. Secara historis, menukar urutan instruksi memberi $n!$ daftar kode berbeda dalam format yang tidak mengharuskan urutan tertentu. Memilih urutan leksikografis tetap akan memberi representasi kanonik (satu bentuk baku). Program yang ekuivalen semantik tetap bisa berkode berbeda meskipun semua instruksinya diurutkan.
+
+##### Dekoder yang rekursif primitif
+
+Menyebut pengodean dapat dibalik belum cukup. Kita ingin menunjukkan operasinya berada dalam kelas rekursif primitif (PR), yaitu kelas fungsi total yang dibentuk dari fungsi awal, komposisi, dan rekursi primitif.
+
+Jangan gunakan pemfaktoran dengan pencarian tak terbatas tanpa membuktikan batasnya. Kita akan membuat semua pencarian ini berbatas.
+
+###### Langkah 1: operasi dasar dan uji pembagian
+
+Penjumlahan, perkalian, pangkat alami, faktorial, pengurangan terpotong $a\ominus{}b=\max(a-b,0)$, serta uji kesamaan dan urutan adalah PR.
+
+Untuk $d\ge1$, predikat $d\mid r$ mempunyai definisi berbatas:
+
+```math
+d\mid r \iff \exists j\le r:\ dj=r.
+```
+
+Untuk $d=0$, kita dapat secara terpisah mengatur nilai konvensi, karena dekoder hanya membutuhkan pembagi positif. Seluruh uji pembagian pada $d\ge1$ dapat diperoleh dengan penjumlahan berbatas atas indikator kesamaan. Hasilnya diubah menjadi 1 jika ada saksi, 0 jika tidak ada.
+
+Secara umum, bila $P(\mathbf{x},j)$ adalah predikat PR dengan indikator 0/1 dan $B(\mathbf{x})$ adalah batas PR, kita mempunyai
+
+```math
+\begin{aligned}
+[\forall j<B:P(\mathbf{x},j)]
+&=\prod_{j=0}^{B-1}[P(\mathbf{x},j)],\\
+[\exists j<B:P(\mathbf{x},j)]
+&=\operatorname{sg}\left(\sum_{j=0}^{B-1}[P(\mathbf{x},j)]\right),
+\end{aligned}
+```
+
+dengan $\operatorname{sg}(0)=0$ dan $\operatorname{sg}(u)=1$ untuk $u>0$. Jumlah dan hasil kali berhingga itu dihasilkan melalui rekursi pada batas. Hasil kali tanpa faktor adalah 1.
+
+Dengan demikian, kuantor berbatas tidak memerlukan minimalisasi tak berbatas. Pencarian berbatas juga PR: kita dapat mengakumulasi kandidat pertama yang memenuhi predikat dan sebuah penanda apakah kandidat telah ditemukan. Cara lain menghitung indeks saksi pertama sebagai jumlah indikator bahwa semua kandidat yang lebih kecil gagal, dibatasi dengan sentinel $B+1$. Sentinel berarti nilai penanda khusus, bukan hasil yang valid.
+
+###### Langkah 2: bilangan prima ke-i juga dapat dihitung secara PR
+
+Suatu $m\ge2$ prima jika tidak ada pembagi $d$ dengan $2\le d<m$. Kuantornya berbatas $m$, sehingga uji prima PR.
+
+Dari $p_i$, kita mengetahui ada prima lebih besar dari $p_i$ yang tidak lebih dari $p_i!+1$. Alasannya: setiap bilangan $m$ dalam interval $2,\ldots,p_i$ membagi $p_i!$, sehingga tidak membagi $p_i!+1$. Bilangan terakhir lebih besar dari 1 dan memiliki faktor prima. Faktor prima itu harus melebihi $p_i$.
+
+Maka $p_{i+1}$ dapat dihitung sebagai prima terkecil dalam interval berbatas $[p_i+1,p_i!+1]$. Ini sebuah pencarian berbatas PR, setelah $p_i$ diketahui.
+
+Definisi awal $p_0=2$ dan langkah pembentukan $p_{i+1}$ memberi urutan prima melalui rekursi primitif. Batas ini boros, tetapi sah. Tujuan kita bukan efisiensi.
+
+###### Langkah 3: membaca pangkat suatu prima
+
+Untuk bilangan positif $r$ dan prima $p$, definisikan $v_p(r)$ sebagai pangkat terbesar $k$ sehingga $p^k$ membagi $r$.
+
+Karena $p\ge2$, jika $p^k\mid r$, maka $p^k\le r$. Akibatnya $k\le r$. Kita dapat menulis konstruksi PR eksplisit:
+
+```math
+v_p(r)=\sum_{k=1}^{r}[p^k\mid r],
+\qquad r\ge1,\quad p\text{ prima}.
+```
+
+Ruas kanan benar karena pangkat-pangkat positif yang membagi $r$ membentuk rentang $1,\ldots,v_p(r)$. Contoh: $72=2^3 3^2$, sehingga $v_2(72)=3$, $v_3(72)=2$, dan $v_5(72)=0$.
+
+Agar operasinya total pada semua bilangan asli, kita kembalikan 0 jika $r=0$ atau $p$ bukan prima. Nilai default ini bukan berarti faktorisasi nol didefinisikan. Validasi akan menolak kasus tersebut.
+
+###### Langkah 4: panjang, entri, dan keabsahan daftar
+
+Untuk $r\ge1$, hitung
+
+```math
+L(r)=\sum_{i=0}^{r-1}[v_{p_i}(r)>0].
+```
+
+Batas indeks $r-1$ mencukupi. Setiap prima pembagi $r$ tidak melebihi $r$, sedangkan $p_i\ge i+2$.
+
+Jika $r=E(a_0,\ldots,a_{\ell-1})$, maka $L(r)=\ell$. Kita menguji apakah kode bentuk ini sungguh sah melalui dua kondisi:
+
+- Untuk setiap $i<L(r)$, pangkat $v_{p_i}(r)$ positif.
+- Produk ulang dari pangkat tersebut sama dengan $r$.
+
+```math
+\operatorname{List}(r)\iff
+r\ge1\ \land\
+\left(\forall i<L(r):v_{p_i}(r)>0\right)
+\ \land\
+\prod_{i=0}^{L(r)-1}p_i^{v_{p_i}(r)}=r.
+```
+
+Uji tersebut PR karena semua operasinya PR dan seluruh kuantor berbatas. Jika $\operatorname{List}(r)$ benar dan $i<L(r)$, entri dapat dibaca sebagai
+
+```math
+D(r,i)=v_{p_i}(r)-1.
+```
+
+Kita tetapkan $D(r,i)=0$ pada kasus lain supaya fungsi total, tetapi tidak pernah memakai entri default sebagai bukti adanya entri. Panjang dan predikat sah harus diperiksa sebelum mengartikannya.
+
+Contohnya, kode 10 memberi $L(10)=2$ sebab dua prima membagi 10. Namun $v_3(10)=0$, sehingga syarat dukungan prima berurutan gagal.
+
+Kode 1 memberi $L(1)=0$ dan dinyatakan sah sebagai daftar kosong.
+
+Kode 0 ditolak secara eksplisit.
+
+Hasil ini sekaligus memberikan prosedur **digit decoding** (pembacaan entri pada suatu posisi). Digit di sini bukan digit desimal bilangan $r$, melainkan komponen daftar yang disimpan dalam pangkat prima.
+
+Jika hendak membaca representasi posisi biasa basis $b\ge2$, operasinya juga PR. Definisikan $q(a,d)$ sebagai hasil bagi bulat dengan pembagi $d>0$ melalui pencarian maksimum berbatas $a$; bila $d=0$ gunakan nilai 0 sebagai default. Lalu digit dari kanan pada posisi $i$ adalah
+
+```math
+\operatorname{digit}_b(a,i)
+=q(a,b^i)-b\,q\bigl(q(a,b^i),b\bigr).
+```
+
+Seluruh selisih di sini tidak negatif, karena itu sama dengan sisa pembagian $q(a,b^i)$ oleh $b$. Dengan pangkat dan pembagian bulat yang PR, fungsi digit juga PR. Misalnya digit posisi 2 dari 5837 pada basis 10 adalah 8. Pembacaan daftar prima dan pembacaan digit posisi adalah dua teknik berbeda yang keduanya bisa diterapkan.
+
+##### Pengodean mesin dan konfigurasi yang lengkap
+
+Agar predikat komputasi dapat dibangun dengan jelas, kita pilih model mesin Turing deterministik berpita satu arah ke kanan. Sel bernomor $0,1,2,\ldots$. Kepala tidak boleh bergerak ke indeks negatif. Simbol kosong bernomor 0; simbol masukan unary bernomor 1. Suatu masukan $x$ ditulis dalam $x+1$ simbol 1, mulai sel 0.
+
+Kita memilih konvensi gerak: $0$ untuk tetap, $1$ kanan, $2$ kiri. Mesin sah mempunyai $Q\ge2$ keadaan bernomor $0,\ldots,Q-1$, dengan 0 keadaan awal dan $Q-1$ keadaan berhenti. Pita memiliki $S\ge2$ simbol bernomor $0,\ldots,S-1$.
+
+Satu instruksi mempunyai bentuk
+
+```math
+(q,a,q',b,d).
+```
+
+Maknanya: ketika keadaan $q$ membaca simbol $a$, tulis simbol $b$, ganti keadaan menjadi $q'$, lalu bergerak menurut $d$.
+
+Dengan demikian, program berkode
+
+```math
+z=E(Q,S,E(r_0,\ldots,r_{m-1})),
+```
+
+di mana masing-masing $r_i$ adalah kode daftar lima komponen instruksi.
+
+Uji program sah:
+
+1. Periksa ketiga tingkat daftar: kepala program mempunyai tiga entri, daftar instruksi sah, dan setiap instruksi mempunyai lima entri.
+2. Periksa $Q,S$ memenuhi batas dan semua keadaan, simbol, serta gerak dalam rentang yang ditentukan.
+3. Pastikan tidak ada instruksi dengan keadaan asal berhenti $Q-1$.
+4. Pastikan untuk setiap pasangan keadaan nonterminal $q$ dan simbol $a$, ada tepat satu instruksi yang mempunyai pasangan asal $(q,a)$. Mesin kita deterministik dan tabel transisinya lengkap sebelum berhenti.
+
+Setiap tahap menggunakan entri dan panjang PR, perbandingan, jumlah indikator, serta kuantor berbatas. Misalnya banyak instruksi sumber pasangan $(q,a)$ dihitung sebagai jumlah indikator per pasangan atas semua instruksi. Kondisi tepat satu cukup diuji dengan kesamaan terhadap 1.
+
+Uji lintas pasangan mempunyai batas $Q$ dan $S$, keduanya hasil dekode PR. Bahkan jika kode rusak, fungsi pembacanya total; hasil validasi tetap 0. Jadi predikat $\operatorname{Prog}(z)$ PR.
+
+Konvensi kelengkapan tidak mengurangi kemampuan komputasi: tabel parsial dapat dilengkapi dengan keadaan berhenti yang sesuai semantik atau keadaan sink yang berulang tanpa berhenti, tergantung arti instruksi yang hilang pada model asal. Pergerakan kiri dari sel 0 sendiri kita definisikan tetap di sel 0. Mesin satu arah cukup menurut hasil simulasi pada PCO06.04.
+
+##### Menulis konfigurasi dalam jendela berhingga
+
+Sebagian besar pita berisi blank. Setelah berhingga langkah hanya berhingga sel yang dapat dikunjungi. Untuk memverifikasi sebuah komputasi lengkap, kita simpan jendela sel $0,\ldots,W-1$, dan mensyaratkan semua sel di luar jendela bernilai blank.
+
+Kode satu konfigurasi ialah
+
+```math
+C=E(q,h,E(c_0,\ldots,c_{W-1})).
+```
+
+Di sini $h$ indeks kepala dan $c_j$ simbol sel ke-$j$. Seluruh sejarah memakai jendela lebar sama $W\ge1$. Jendela hanyalah artefak pemeriksaan, bukan batas kemampuan mesin.
+
+Predikat konfigurasi sah relatif pada program $z$ dan lebar $W$ menguji bahwa ada tiga komponen, $q<Q$, $h<W$, daftar pita mempunyai tepat $W$ entri, dan semua simbol $c_j<S$.
+
+Karena semuanya menggunakan operasi PR dan batas PR, predikat konfigurasi sah juga PR.
+
+Mengapa kita tidak membutuhkan batas global $W$ berdasarkan hanya $z$ dan $x$? Komputasi bisa berlangsung selama waktu yang tidak dapat dibatasi secara komputabel untuk semua program yang berhenti. Tetapi untuk memeriksa satu kandidat sejarah tertentu, lebar $W$ diberikan di dalam kode kandidat. Semua pemeriksaan kandidat tetap berbatas.
+
+##### Satu langkah sah sebagai predikat PR
+
+Misalkan $C$ dan $C'$ konfigurasi dengan lebar $W$. Untuk memeriksa bahwa mesin benar-benar bergerak dari $C$ ke $C'$, kita harus melihat lebih dari sekadar keadaan mesin.
+
+Pertama, periksa keduanya sah. Pastikan $q$ pada $C$ bukan keadaan berhenti.
+
+Cari di daftar instruksi program pasangan asal $(q,c_h)$. Validitas program menjamin tepat satu. Pencarian dilakukan hanya sampai jumlah instruksi, bukan sampai tak berhingga.
+
+Misalkan instruksi hasil pencarian $(q,c_h,\widehat q,b,d)$. Maka kita menuntut:
+
+```math
+\begin{aligned}
+q'&=\widehat q,\\
+h'&=
+\begin{cases}
+h,&d=0,\\
+h+1,&d=1,\\
+h\ominus{}1,&d=2,
+\end{cases}\\
+h'&<W,\\
+c'_j&=
+\begin{cases}
+b,&j=h,\\
+c_j,&j\ne h,
+\end{cases}
+\quad (0\le j<W).
+\end{aligned}
+```
+
+Periksa seluruh sel, termasuk sel yang tidak ditulis. Bila salah satu sel yang tidak disentuh berubah, kandidat tidak sah.
+
+Batas $h'<W$ menolak jejak yang memotong gerak keluar jendela. Karena semua sel luar jendela awalnya blank dan tidak pernah dikunjungi selama jejak yang lolos, representasi berhingga tepat mewakili pita tak terbatas pada langkah-langkah tersebut.
+
+Predikat $\operatorname{Step}(z,W,C,C')$ PR. Kita tidak mengasumsikan fakta ini. Operasinya adalah:
+
+- Pembacaan daftar, entri, dan panjang yang sudah dibuktikan PR.
+- Pencarian instruksi yang sudah berbatas panjang tabel.
+- Perbandingan, pengurangan terpotong, dan seleksi kasus PR.
+- Konjungsi berbatas $W$ atas kesamaan semua simbol pita.
+
+Tidak ada pencarian tak berbatas dalam satu pemeriksaan.
+
+##### Sejarah komputasi terminal sebagai saksi
+
+Kata *history* pada konteks formal berarti daftar konfigurasi berurutan. Ia bukan sekadar catatan kegiatan informal.
+
+Kode sejarah adalah bilangan
+
+```math
+y=E(W,E(C_0,C_1,\ldots,C_t)).
+```
+
+Kita tulis $T(z,x,y)$ jika kode $z$ merupakan program sah dan kode $y$ merupakan sejarah terminal mesin itu pada masukan $x$.
+
+Definisi lengkap:
+
+- $z$ program sah; $y$ daftar dua komponen; $W\ge x+1$ dan $W\ge1$.
+- Komponen kedua adalah daftar konfigurasi sah yang tidak kosong.
+- $C_0$ berada pada keadaan awal 0, kepala 0, sel $0,\ldots,x$ berisi 1 dan semua sel sisanya blank.
+- Untuk setiap indeks $i<t$, $\operatorname{Step}(z,W,C_i,C_{i+1})$ benar.
+- $C_t$ berada pada keadaan berhenti $Q-1$.
+
+Kondisi langkah melarang keadaan berhenti di tengah jejak. Maka sejarah tidak dapat disambung secara sembarangan setelah mesin halting.
+
+Semua daftar di sini dapat salah format. Kita tidak menganggap daftar luar sah mengimplikasikan daftar dalam sah. Setiap tingkat diperiksa.
+
+Uji inisialisasi PR karena hanya menguji $W$ sel, dan cek terminal PR karena membaca komponen keadaan terakhir. Jumlah langkah $t$ didapat dari panjang daftar dikurangi 1. Jika panjangnya nol, definisi menolak lebih dahulu. Uji seluruh konfigurasi dan langkah menggunakan kuantor berbatas.
+
+**Teorema.** $T(z,x,y)$ adalah predikat rekursif primitif.
+
+Bukti: konjungsi dari predikat program, bentuk kode, konfigurasi awal, semua konfigurasi, semua langkah dan konfigurasi terminal adalah komposisi operasi PR serta kuantor berbatas PR yang dibangun sebelumnya. Tidak ada minimalisasi tak berbatas. Dengan demikian indikator $[T(z,x,y)]$ total dan PR.
+
+Untuk masukan n-ary dengan $n$ tetap, gunakan blok unary $1^{x_j+1}$ dipisah simbol pemisah bernomor 2; gunakan alfabet sekurang-kurangnya tiga simbol. Panjang input adalah jumlah panjang blok ditambah $n-1$ pemisah, suatu fungsi PR. Posisi batas setiap blok diperoleh dari jumlah berhingga sebelumnya. Ganti uji konfigurasi awal menurut format ini. Argumen pada seluruh komponen lain tidak berubah, sehingga predikat $T_n(z,x_1,\ldots,x_n,y)$ juga PR.
+
+Ini adalah konstruksi rinci dari klaim K17 p285. K17 merujuk Davis (1958) untuk rincian konstruksi; kita memakai format orisinal, bukan mengasumsikan setiap detail buku tersebut tersedia.
+
+##### Contoh sejarah yang dapat diperiksa
+
+Ambil program dua keadaan, alfabet $\{0,1\}$, dengan instruksi:
+
+| Keadaan | Baca | Keadaan berikut | Tulis | Gerak |
+|---:|---:|---:|---:|---|
+| 0 | 0 | 1 | 1 | tetap |
+| 0 | 1 | 1 | 0 | tetap |
+
+Karena keadaan 1 adalah terminal, tabel lengkap pada keadaan 0. Program berkode $z=E(2,2,E(E(0,0,1,1,0),E(0,1,1,0,0)))$.
+
+Pada masukan $x=1$, pilih $W=3$:
+
+| Indeks konfigurasi | Keadaan | Kepala | Isi sel 0,1,2 |
+|---:|---:|---:|---|
+| 0 | 0 | 0 | 1,1,0 |
+| 1 | 1 | 0 | 0,1,0 |
+
+Kode konfigurasi awal adalah $E(0,0,E(1,1,0))$. Kode konfigurasi akhir adalah $E(1,0,E(0,1,0))$.
+
+Susun $y$ dengan $E(3,E(C_0,C_1))$. Predikat $T(z,1,y)$ benar: input sesuai, instruksi untuk simbol 1 menulis 0, kepala tetap, sel 1/2 tidak berubah, dan keadaan terminal dicapai.
+
+Sekarang ubah isi akhir menjadi $(0,0,0)$. Mesin hanya menulis sel 0, sehingga perubahan sel 1 tidak sah. Predikat akan menolak.
+
+Ubah keadaan akhir menjadi 0 dengan pita benar. Uji transisi dan terminal menolak.
+
+Pertahankan konfigurasi awal saja. Ini prefiks yang mungkin benar, tetapi bukan saksi berhenti.
+
+> **Wawasan epistemologis.** Validitas sebuah sejarah berhingga dapat diperiksa sepenuhnya. Keberadaan sejarah berhenti belum tentu dapat diputuskan: yang pertama adalah pertanyaan tentang satu saksi yang diberikan, yang kedua tentang semua bilangan kandidat.
+
+#### PCO07.12 — Fungsi universal melalui minimalisasi sejarah
+
+##### Dari pemeriksa saksi ke komputasi parsial
+
+Kita sudah membuktikan $T$ bersifat PR. Untuk mesin deterministik yang berhenti, pasti ada sejarah terminal dengan jendela berhingga yang memuat semua sel yang pernah digunakannya.
+
+Sebaliknya, bila $T(z,x,y)$ benar, pemeriksaan awal dan langkah memastikan semua konfigurasi memang jejak nyata mesin. Ini dapat dibuktikan dengan induksi pada indeks:
+
+- Basis: $C_0$ tepat konfigurasi awal.
+- Langkah: bila $C_i$ cocok dengan konfigurasi nyata, uji $\operatorname{Step}$ memaksa $C_{i+1}$ cocok dengan hasil transisi deterministik berikutnya.
+- Akhir: $C_t$ terminal, jadi mesin berhenti.
+
+Maka dengan konvensi bahwa kode program rusak tidak mewakili mesin,
+
+```math
+\operatorname{Halt}(z,x)
+\iff \exists y\ T(z,x,y).
+```
+
+Perhatikan kuantor terakhir tanpa batas. Predikat dalamnya PR, tetapi kuantifikasi eksistensial tak berbatas dapat menghasilkan predikat yang tidak dapat diputuskan.
+
+Kata *minimalisasi* bermakna pencarian nilai terkecil. Kita definisikan
+
+```math
+H(z,x)=\mu y\,\bigl(1-[T(z,x,y)]\bigr).
+```
+
+Notasi $\mu y\,F(y)$ berarti mencari $y$ terkecil dengan $F(y)=0$. Di sini konvensi 0 berarti sukses bagi operator minimalisasi: $1-[T]$ bernilai 0 saat $T$ benar.
+
+Karena $[T]$ total, setiap uji kandidat selesai. Namun secara keseluruhan:
+
+- Jika mesin berhenti, suatu kandidat pasti sah. Pencarian dari 0, 1, 2, dan seterusnya akan sampai pada kandidat terkecil yang sah.
+- Jika mesin tidak berhenti, semua kandidat ditolak. Tidak ada hasil akhir.
+- Jika kode program rusak, semua kandidat ditolak juga.
+
+Kita menyebut $H$ fungsi parsial rekursif. PR adalah kelas total; minimalisasi tak berbatas menambahkan kemungkinan hasil tidak terdefinisi. Notasi $H(z,x)\uparrow$ berarti tidak terdefinisi, sedangkan $H(z,x)\downarrow$ berarti terdefinisi.
+
+Kesalahan umum adalah menganggap bilangan kode terkecil = jumlah langkah terkecil. Tidak. Kode itu mencakup ukuran jendela, isi konfigurasi, dan struktur bersarang. Urutan numerik kode tidak dirancang sebagai urutan waktu eksekusi.
+
+##### Ekstraksi hasil dari sejarah akhir
+
+Minimalisasi tadi memberi **kode sejarah**, bukan nilai keluaran mesin. Untuk memperoleh fungsi universal, kita perlu mengekstrak keluaran dari konfigurasi terakhir.
+
+Gunakan konvensi keluaran unary: hasil $k$ direpresentasikan oleh $k+1$ simbol 1. Untuk membuat fungsi total di luar format normal, kita definisikan keluaran mesin berhenti sebagai jumlah simbol 1 pada pita dikurangi 1 secara terpotong. Mesin yang ingin menghitung suatu fungsi biasanya dinormalisasi untuk meninggalkan $k+1$ simbol 1 dan menghapus penanda tambahan. Bila mesin berhenti dengan nol simbol 1, aturan keluaran kita memberi nilai default 0. Ini keputusan format eksplisit, bukan klaim bahwa nol simbol 1 adalah format unary historis $k+1$ untuk nol.
+
+Pada sejarah sah $y$:
+
+1. Baca lebar $W=D(y,0)$.
+2. Baca kode daftar riwayat $B=D(y,1)$.
+3. Baca konfigurasi terakhir $C=D(B,L(B)\ominus{}1)$.
+4. Baca kode isi pita $A=D(C,2)$.
+5. Hitung indikator simbol 1 pada semua sel.
+6. Kurangi hasil hitungan dengan 1 secara terpotong.
+
+```math
+U_{\text{out}}(y)=
+\left(\sum_{j=0}^{W-1}[D(A,j)=1]\right)
+\ominus{}1.
+```
+
+Sebelum tiap pembacaan, cek panjang dan bentuk daftar yang diperlukan. Untuk kode bentuk rusak, tetapkan hasil default 0. Kita tidak perlu memverifikasi ulang $T(z,x,y)$ di dalam $U_{\text{out}}$, karena $H(z,x)$ hanya mengembalikan sejarah yang sudah lulus $T$.
+
+Semua operasi $U_{\text{out}}$ berbatas panjang dan lebar yang dibaca, menggunakan PR. Jadi $U_{\text{out}}$ sendiri total dan PR.
+
+Inilah alasan kita tidak dapat sekadar menyebut sebuah proyeksi komponen pertama, tanpa mendefinisikan struktur kode. K17 p285 menuliskan ekstraksi dengan notasi $u_{11}$ dalam formula universal. Pada format pengodean yang kita gunakan, mengambil satu komponen luar tidak menghasilkan nilai keluaran. Kita menggantinya dengan pembacaan bersarang dan penghitungan unary yang terbukti PR. Pernyataan universal sumber tetap sah dengan operasi ekstraksi yang tepat.
+
+Jika dua sejarah sah memiliki lebar jendela berbeda, isi pita nyata di luar sel yang pernah dipakai tetap blank. Maka penghitungan simbol 1 memberi hasil sama. Pada mesin deterministik, semua sejarah terminal sah untuk masukan yang sama mempunyai jejak komputasi nyata yang identik, dengan kemungkinan padding blank yang berbeda.
+
+Pada contoh sebelumnya, hasil akhir $(0,1,0)$ mengandung satu simbol 1. Maka $U_{\text{out}}(y)=0$. Jika sejarah menambahkan tiga blank di sebelah kanan pada semua konfigurasi, hasil tetap 0.
+
+##### Rumus universal dan pembuktian kesetaraan
+
+Definisikan fungsi universal parsial
+
+```math
+U(z,x)\simeq U_{\text{out}}\bigl(H(z,x)\bigr).
+```
+
+Tanda $\simeq$ berarti kesetaraan parsial (Kleene equivalence): kedua ruas sama jika terdefinisi, dan keduanya tidak terdefinisi pada kasus yang sama.
+
+Karena $H$ parsial rekursif dan $U_{\text{out}}$ PR, komposisi tersebut parsial rekursif. Jika $M$ adalah program sah berkode $z_M$ dan $\varphi_M(x)$ adalah hasilnya menurut konvensi keluaran, berlaku
+
+```math
+U(z_M,x)\simeq\varphi_M(x).
+```
+
+**Bukti dua arah.**
+
+Jika $\varphi_M(x)$ terdefinisi, mesin berhenti setelah berhingga langkah. Pilih jendela yang cukup besar, kodekan urutan seluruh konfigurasi, dan peroleh $y$ yang memenuhi $T$. Minimalisasi menghasilkan suatu sejarah sah, dan ekstraksi menghasilkan keluaran yang sama. Jadi $U(z_M,x)$ terdefinisi dan sama dengan $\varphi_M(x)$.
+
+Jika $U(z_M,x)$ terdefinisi, komposisi ketat menuntut $H(z_M,x)$ terdefinisi. Ada sejarah terminal sah. Bukti induksi sebelumnya memaksa mesin benar-benar berhenti, dan ekstraksi mengambil hasil kondisi terminal tersebut. Jadi $\varphi_M(x)$ terdefinisi dan sama.
+
+Jika keduanya tidak terdefinisi, persamaan parsial masih berlaku.
+
+Untuk setiap fungsi parsial komputabel dengan masukan unary, terdapat mesin yang dapat menghitungnya dalam format ini: mesin Turing asal disimulasikan, lalu pada saat hasil tersedia, hasil diterjemahkan ke format unary dan mesin berhenti. Penerjemah keluarannya efektif dan selesai untuk hasil berhingga. Normalisasi tidak membuat mesin yang tidak berhenti menjadi berhenti.
+
+Kita memperoleh jembatan rekursi dari komputasi mesin, bukan sekadar mengutip teorema kesetaraan.
+
+Arah sebaliknya diperoleh dengan menunjukkan mesin dapat menghitung fungsi awal, komposisi, rekursi primitif, serta minimalisasi. Komposisi mensimulasikan subfungsi secara berurutan; rekursi primitif mempunyai jumlah tahapan yang ditentukan oleh masukan; minimalisasi menguji kandidat berturut-turut dan berhenti saat nol pertama. Apabila sebuah subfungsi yang wajib dihitung tidak terdefinisi, simulasi juga tidak selesai.
+
+Akibatnya fungsi parsial rekursif dan fungsi yang dihitung mesin Turing menentukan kelas yang sama. K8, Ch8 p53, memberi konstruksi serupa menggunakan kode konfigurasi mesin register dan fungsi langkah PR, lalu minimalisasi waktu berhenti dan pembacaan register keluaran. K8 menyatakan detail pembuktian fungsi langkah dalam uraian itu tidak diberikan; bab ini membuktikan pemeriksaan langkah melalui format kita sendiri.
+
+K8 melakukan minimalisasi **waktu langkah** pada konfigurasi yang dihitung, sedangkan pendekatan K17 menggunakan minimalisasi **kode sejarah**. Keduanya dapat memulihkan hasil mesin, tetapi bilangan yang dicari mempunyai makna berbeda.
+
+##### Mengapa mesin universal tidak merupakan pemutus berhenti?
+
+Mesin universal mempunyai kemampuan menjalankan setiap program yang diberikan. Ini tidak berarti ia dapat memprediksi hasil program tersebut tanpa batas waktu.
+
+Ambil fungsi karakteristik hipotetis berikut dengan urutan argumen $(z,x)$:
+
+```math
+B(z,x)=
+\begin{cases}
+1,&\exists y\ T(z,x,y),\\
+0,&\text{tidak ada }y\text{ yang memenuhi }T(z,x,y).
+\end{cases}
+```
+
+Secara matematis, fungsi total ini ada. Tetapi apakah ia komputabel?
+
+Andaikan $B$ total rekursif. Definisikan fungsi parsial $g(x)$ sebagai 0 jika $B(x,x)=0$, dan tidak terdefinisi jika $B(x,x)=1$.
+
+Karena $B$ diasumsikan komputabel, $g$ dapat dihitung: hitung $B(x,x)$; berhenti dengan hasil 0 pada kasus pertama; ulangi selamanya pada kasus kedua. Maka ada program dengan kode $e$ yang menghitung $g$.
+
+Substitusi $x=e$:
+
+```math
+\begin{aligned}
+g(e)\downarrow
+&\iff B(e,e)=0\\
+&\iff \varphi_e(e)\uparrow\\
+&\iff g(e)\uparrow.
+\end{aligned}
+```
+
+Kontradiksi. Maka $B$ bukan fungsi total rekursif.
+
+Ini adalah versi aritmetika dari diagonal pada masalah berhenti, sesuai K17 Appendix §2.6 p285. Urutan argumen di sumber adalah masukan dahulu lalu kode; bab ini memakai kode dahulu secara tetap. Pada semua kasus kode rusak ditafsirkan sebagai tidak mewakili mesin. Diagonal menggunakan $e$ kode program sah, sehingga konvensi kode rusak tidak memengaruhi kontradiksi.
+
+Kita juga dapat menyatakan hasil menarik: tidak mungkin ada batas komputabel total $b(z,x)$ yang menjamin bahwa bagi setiap program sah yang berhenti terdapat sejarah valid dengan kode $y\le b(z,x)$. Jika batas universal semacam itu ada, kita cukup memeriksa semua kandidat sampai batas itu. Hasil positif atau negatif selalu selesai dan tepat. Ini akan memutuskan masalah berhenti, bertentangan dengan teorema.
+
+Batas bagi **satu** program tertentu dapat tersedia melalui analisis khusus. Yang mustahil ialah batas komputabel universal tersebut untuk semua program dan masukan.
+
+##### Ringkasan konsep
+
+| Objek | Total atau parsial? | Sifat |
+|---|---|---|
+| $D(r,i)$ dengan default | Total | PR |
+| $\operatorname{Prog}(z)$ | Total indikator | PR |
+| $\operatorname{Step}(z,W,C,C')$ | Total indikator | PR |
+| $T(z,x,y)$ | Total indikator | PR |
+| $U_{\text{out}}(y)$ | Total | PR |
+| $H(z,x)$ | Parsial | Rekursif parsial |
+| $U(z,x)$ | Parsial | Rekursif parsial, universal |
+| $B(z,x)$ | Total | Tidak komputabel |
+
+Kesimpulan utama: ketakterputusan tidak muncul karena operasi bilangan prima sulit atau karena satu jejak mustahil diperiksa. Ia muncul ketika kita menuntut keputusan tuntas terhadap keberadaan jejak pada ruang pencarian yang tidak mempunyai batas komputabel universal.
+
+Tesis Church–Turing menghubungkan konsep prosedur efektif informal dengan model formal. Kesetaraan fungsi rekursif parsial dan mesin Turing adalah teorema matematis; klaim bahwa model itu mencakup setiap prosedur efektif adalah tesis. K17 p286 membedakan keduanya. Pembuktian kita berlaku dalam model formal, bukan pembuktian empiris tentang semua benda fisik.
+
+#### Latihan bertingkat
+
+Untuk semua soal, gunakan definisi $E$ modern kecuali jika disebutkan kode historis $G$. Periksa format sebuah bilangan sebelum menganggapnya kode.
+
+##### Tingkat A — Membaca kode
+
+**1.** Hitung $E(1,0)$.
+
+**2.** Hitung $E(0,2,1)$.
+
+**3.** Dekode bilangan 54.
+
+**4.** Dekode bilangan 360.
+
+**5.** Apakah 50 kode daftar sah? Jelaskan.
+
+**6.** Tentukan panjang dan isi daftar berkode 1.
+
+**7.** Jelaskan mengapa 0 tidak dapat menjadi kode daftar.
+
+**8.** Hitung $E(2,0)$ dan bandingkan dengan $E(2)$.
+
+**9.** Dalam kode historis K17, hitung $G(LR)$ dan $G(RL)$. Mengapa urutan berpengaruh?
+
+**10.** Dekode $E(E(0),E(1))$ hingga memperoleh dua daftar terdalam.
+
+**11.** Sebuah program mempunyai tiga instruksi yang berbeda. Berapa urutan penyimpanan yang mungkin tanpa aturan kanonik? Apakah semua urutan itu menghitung fungsi yang berbeda?
+
+**12.** Mengapa kode yang hanya berbentuk produk $p_i^{a_i}$ (tanpa menambah 1 pada pangkat) tidak injektif untuk daftar bilangan asli dengan panjang bebas? Beri contoh.
+
+##### Tingkat B — Fungsi rekursif primitif dan pemeriksa
+
+**13.** Tentukan $v_2(180)$, $v_3(180)$, $v_5(180)$, dan $v_7(180)$.
+
+**14.** Gunakan definisi jumlah indikator untuk menghitung $v_3(81)$ tanpa menyatakan faktorisasi terlebih dahulu.
+
+**15.** Mengapa batas $r$ dalam perhitungan $v_p(r)$ aman untuk $r>0$? Buktikan.
+
+**16.** Hitung $L(70)$. Apakah kode itu sah? Gunakan uji dukungan prima tanpa celah.
+
+**17.** Buat fungsi karakteristik PR untuk predikat 'terdapat bilangan $j$ dalam interval $0,\ldots,n$ yang memenuhi $j^2=x$'. Tidak perlu membuktikan setiap operasi aritmetika dasar ulang.
+
+**18.** Tunjukkan bahwa predikat 'setiap bilangan pada daftar sah $r$ lebih kecil dari $b$' bersifat PR, termasuk daftar kosong dan kode rusak.
+
+**19.** Jelaskan mengapa uji prima dapat dibatasi pada $d<m$ dan mengapa bilangan prima berikutnya dapat dicari sampai $m!+1$ bila $m$ prima.
+
+**20.** Dengan rumus pembacaan digit posisi, hitung digit posisi 3 pada 69304 dalam basis 10; posisi 0 adalah paling kanan.
+
+**21.** Dengan basis 2, hitung digit posisi 2 pada 13 menggunakan pembagian bulat.
+
+**22.** Buat definisi PR bagi predikat 'daftar $r$ sah dan berisi tepat dua angka 7'. Jelaskan mengapa fungsi entri default tidak akan memberi positif palsu pada kode rusak.
+
+**23.** Tunjukkan bahwa panjang daftar valid berkode $r$ tidak melebihi $r$; apakah ini berarti kode daftar efisien secara ruang?
+
+**24.** Seorang murid mengusulkan memeriksa setiap kandidat pembagi $d$ tanpa batas sampai menemukan suatu pembagi yang bukan 1 dan bukan $m$. Jika $m$ prima, apa masalahnya? Perbaiki dengan predikat PR.
+
+##### Tingkat C — Program, konfigurasi, dan sejarah
+
+Untuk soal 25–34, gunakan mesin $M$ berikut: $Q=2$, $S=2$. Keadaan 0 membaca 0 lalu menulis 1, bergerak kanan, dan masuk keadaan 1. Keadaan 0 membaca 1 lalu tetap menulis 1, bergerak kanan, dan masuk keadaan 1. Keadaan 1 terminal.
+
+**25.** Tuliskan kedua instruksi sebagai tuple lima entri dan bentuk kode program $z_M$ tanpa menghitung seluruh produk desimal.
+
+**26.** Untuk masukan $x=2$ dan $W=4$, tuliskan konfigurasi awal.
+
+**27.** Tentukan konfigurasi akhir untuk soal 26.
+
+**28.** Gunakan lebar $W=3$ untuk masukan yang sama. Apakah sejarah terminal masih dapat diterima? Mengapa?
+
+**29.** Untuk masukan $x=0$, pilih $W=1$. Mengapa konfigurasi awal sah tetapi tidak dapat mempunyai langkah sah yang berakhir pada jendela itu?
+
+**30.** Pilih $W=2$ pada soal 29 dan tuliskan sejarah yang sah.
+
+**31.** Jika konfigurasi akhir pada soal 30 diperpanjang dengan sel 1 berubah dari 0 menjadi 1, sementara data lain tetap, apakah saksi tetap sah? Nyatakan uji yang gagal.
+
+**32.** Pada soal 30 seseorang menambahkan satu konfigurasi lagi sesudah terminal. Apakah ini sejarah terminal sah?
+
+**33.** Tambahkan instruksi ketiga ke $M$ yang sumbernya juga $(0,1)$, tetapi geraknya tetap. Apakah program sah menurut definisi kita? Beri alasan aritmetika.
+
+**34.** Hapus instruksi dengan sumber $(0,0)$ dari $M$. Mesin masih mungkin berjalan pada input unary positif. Apakah kode mesin memenuhi predikat $\operatorname{Prog}$? Jelaskan mengapa.
+
+**35.** Mesin baru mempunyai satu keadaan kerja dan satu terminal dengan dua simbol. Kedua instruksi keadaan kerja mempertahankan simbol dan kepala, lalu kembali ke keadaan kerja. Tunjukkan tidak ada $y$ yang memenuhi $T(z,0,y)$, tanpa menguji kode satu per satu.
+
+**36.** Tunjukkan bahwa pemeriksaan $\operatorname{Step}$ wajib membandingkan seluruh sel selain kepala, bukan hanya isi sel kepala dan keadaan. Gunakan contoh kontra dari urutan konfigurasi.
+
+##### Tingkat D — Minimalisasi, universalitas, dan batas
+
+**37.** Misalkan sebuah predikat total $P(y)$ benar tepat saat $y=6$ atau $y=9$. Berapa $\mu y(1-[P(y)])$? Jelaskan hasil bila $P$ selalu salah.
+
+**38.** Jelaskan perbedaan minimalisasi kode sejarah dengan minimalisasi waktu langkah menggunakan dua sejarah dari program yang sama tetapi lebar jendela berbeda.
+
+**39.** Pada sejarah terminal sah yang mempunyai pita $(1,0,1,1,0,0)$, hitung $U_{\text{out}}$. Apa hasil jika tiga blank tambahan disertakan?
+
+**40.** Buktikan bahwa jika $U(z,x)\downarrow$, maka $T(z,x,y)$ benar untuk suatu $y$. Jangan menggunakan dugaan bahwa semua kode adalah program.
+
+**41.** Apakah fungsi total $U_{\text{out}}$ menjadikan $U$ total? Jelaskan melalui aturan komposisi parsial.
+
+**42.** Andaikan ada algoritma yang selalu berhenti dan menentukan apakah kandidat $y$ adalah kode sejarah terminal. Apakah ini memutuskan masalah berhenti untuk setiap $z,x$? Jelaskan peran kuantor.
+
+**43.** Bedakan kedua klaim: (a) setiap mesin yang berhenti mempunyai suatu kode sejarah valid; (b) ada fungsi PR yang memberi batas kode semua mesin yang berhenti pada semua input. Mana benar? Mana mustahil, dan mengapa?
+
+**44.** Jika $T(z,x,y)$ salah untuk semua kandidat $y\le10^9$, dapatkah kita menyimpulkan mesin tidak berhenti? Berikan alasan secara formal.
+
+**45.** Definisikan fungsi indikator keberadaan sejarah sah berukuran kode kurang atau sama dengan $k$. Tunjukkan fungsi ini PR. Apakah limit titik demi titiknya saat $k$ tak berbatas juga PR?
+
+**46.** Misalkan seseorang menetapkan $H=0$ jika tidak ada sejarah yang sah. Ia mengklaim $H$ sekarang total PR. Tunjukkan bagaimana klaim ini menghasilkan pemutus masalah berhenti.
+
+**47.** Pada konstruksi versi n-ary, hitung panjang pita input untuk $(0,3,1)$, dengan pengodean blok $1^{x_j+1}$ dan satu pemisah di antara setiap dua blok. Buat urutan simbol dengan 2 sebagai pemisah.
+
+**48.** Bandingkan kode program, kode masukan, kode konfigurasi, dan kode sejarah. Mengapa semuanya bilangan asli tetapi memerlukan aturan pemeriksaan berbeda?
+
+**49.** Jelaskan mengapa fakta bahwa suatu predikat periksa dapat diprogram tidak cukup untuk membuktikannya PR. Apa yang membuat pembuktian $T$ lebih kuat?
+
+**50.** Buktikan bahwa tidak ada total fungsi komputabel $b(z,x)$ yang membatasi kode saksi terkecil bagi setiap pasangan program/input yang berhenti.
+
+#### Evaluasi bab
+
+Kerjakan sebelum membaca pembahasan. Setiap butir dinilai 4 poin: 1 untuk definisi/interpretasi, 2 untuk langkah yang sah, 1 untuk kesimpulan. Target 32/40 dan minimal 3 poin per butir 6, 7, 9, 10. Jika belum, kerjakan kembali kelompok latihan yang bersangkutan.
+
+**E1.** Hitung dan dekode ulang $E(3,0,2)$. Tunjukkan apakah kode 98 sah. Apa perbedaan antara daftar kosong dan daftar satu entri nol dalam kode?
+
+**E2.** Buktikan bahwa $E$ injektif dan berikan dua bilangan bulat positif yang tidak termasuk jangkauannya. Jelaskan mengapa kriteria keabsahan diperlukan.
+
+**E3.** Buat fungsi PR yang mengembalikan indeks entri pertama bernilai 4 dalam daftar sah $r$, dengan sentinel $L(r)$ jika tidak ada entri tersebut. Tentukan kebijakan untuk kode rusak.
+
+**E4.** Jelaskan konstruksi PR untuk $p_i$ secara induktif dan nyatakan batas eksplisit pencarian prima berikutnya. Mengapa argumen ini tidak membutuhkan masalah berhenti?
+
+**E5.** Suatu mesin $Q=2,S=2$ memiliki instruksi $(0,0,1,0,0)$ dan $(0,1,1,0,2)$. Pada input $x=1$ dan $W=3$, tuliskan sejarah terminal. Apa yang terjadi dengan kepala yang awalnya di sel 0? Hitung keluaran.
+
+**E6.** Uraikan bukti bahwa $\operatorname{Step}$ dan $T$ adalah PR, termasuk cara memeriksa sel tidak disentuh, penolakan struktur rusak, serta batas semua kuantor.
+
+**E7.** Buktikan bahwa mesin berhenti jika dan hanya jika ada bilangan $y$ yang lolos $T$. Pisahkan arah membangun saksi dan arah memverifikasi saksi.
+
+**E8.** Jelaskan konstruksi yang benar untuk $U_{\text{out}}$ melalui pembacaan kode bersarang. Mengapa membaca komponen pertama dari $y$ tidak memberi keluaran mesin?
+
+**E9.** Turunkan $U(z,x)$ melalui minimalisasi $T$ dan lakukan pembuktian kesetaraan parsial dengan $\varphi_z(x)$ untuk kode program sah.
+
+**E10.** Andaikan tabel fungsi total $B(z,x)$ dapat dihitung dan memberi 1 tepat saat ada sejarah terminal. Bentuk fungsi diagonal yang kontradiktif; lalu kaitkan hasilnya dengan kemustahilan batas pencarian saksi universal.
+
+#### Pembahasan latihan
+
+##### Tingkat A
+
+**1.** Pangkat pada prima pertama adalah 2 dan prima kedua 1. Maka $E(1,0)=2^2\cdot3=12$. Faktor 3 tetap menyimpan entri nol yang berada pada akhir daftar.
+
+**2.** Pangkatnya berturut 1, 3, dan 2. Produk $2\cdot27\cdot25=1350$.
+
+**3.** $54=2^1 3^3$. Semua prima awal sampai 3 hadir. Kurangi pangkat dengan 1: daftar $(0,2)$.
+
+**4.** $360=2^3 3^2 5^1$. Prima 2, 3, dan 5 hadir tanpa celah. Daftar $(2,1,0)$.
+
+**5.** Tidak. $50=2\cdot5^2$; prima 3 tidak hadir dalam dukungan sebelum prima 5. Daftar berkode memiliki semua prima dari indeks 0 sampai panjang dikurangi 1.
+
+**6.** 1 adalah hasil kali kosong, jadi panjang nol dan daftar kosong. Semua fungsi pembaca entri mengembalikan default, bukan elemen sebenarnya.
+
+**7.** Setiap prima dan pangkat yang digunakan memberikan faktor bulat positif. Produk faktor positif dan produk kosong (1) tidak pernah 0.
+
+**8.** $E(2,0)=2^3\cdot3=24$, sedangkan $E(2)=8$. Entri nol akhir tetap terdeteksi sebagai faktor 3.
+
+**9.** $G(LR)=2^5 3^3=864$; $G(RL)=2^3 3^5=1944$. Urutan mengubah prima yang dipangkatkan dengan bilangan masing-masing simbol.
+
+**10.** $E(0)=2$, $E(1)=4$, sehingga kode luar adalah $E(2,4)=2^3 3^5=1944$. Dekode luar menjadi $(2,4)$. Kemudian 2 menjadi $(0)$ dan 4 menjadi $(1)$. Kebetulan hasil numerik sama dengan $G(RL)$ tidak berarti kedua maknanya sama: formatnya berbeda.
+
+**11.** Ada $3!=6$ kemungkinan urutan daftar. Jika aturan transisi deterministik dan instruksi benar-benar himpunan yang sama, urutan tidak mengubah fungsi komputasi. Kode kanonik dapat ditentukan dengan pengurutan, tetapi tidak menyatukan semua program berbeda yang kebetulan mempunyai fungsi sama.
+
+**12.** Jika pangkat memakai entri asli tanpa tambahan 1, daftar $(1)$ dan $(1,0)$ sama-sama berkode 2 karena $3^0=1$. Panjang tidak lagi dapat dipulihkan. Penambahan 1 mencegah hilangnya entri nol.
+
+##### Tingkat B
+
+**13.** $180=2^2 3^2 5$. Jadi $v_2=2$, $v_3=2$, $v_5=1$, dan $v_7=0$.
+
+**14.** Pangkat $3^1,3^2,3^3,3^4$ berturut-turut 3, 9, 27, 81; semuanya membagi 81. Pangkat ke-5 lebih besar dari 81, dan pangkat berikut juga lebih besar. Maka jumlah indikator dari $k=1$ sampai 81 adalah 4.
+
+**15.** Untuk $p\ge2$, $p^k\ge k+1$ bagi setiap $k\ge0$ (induksi: $p^{k+1}\ge2(k+1)\ge k+2$). Jika $p^k$ membagi $r>0$, $p^k\le r$. Maka $k\le r-1$, sehingga batas yang digunakan, $r$, aman. Batas yang tidak tajam tetap benar.
+
+**16.** Faktor prima 70 adalah 2,5,7, sehingga $L(70)=3$. Uji untuk indeks 1 meminta $v_3(70)>0$, tetapi pangkatnya nol. Kode tidak sah.
+
+**17.** Gunakan
+
+```math
+F(x,n)=\operatorname{sg}\left(\sum_{j=0}^{n}[j^2=x]\right).
+```
+
+Kuadrat dan kesamaan PR. Jumlah berbatas $n+1$ PR melalui rekursi primitif dan fungsi tanda PR. Jadi $F$ PR dengan nilai 1 tepat jika ada saksi.
+
+**18.** Gunakan
+
+```math
+[\operatorname{List}(r)]
+\prod_{i=0}^{L(r)-1}[D(r,i)<b].
+```
+
+List memaksa kode rusak bernilai 0. Daftar kosong sah dan produk kosong bernilai 1. Dengan panjang, entri, dan perbandingan PR, produk berbatas PR.
+
+**19.** Untuk $m\ge2$, prima berarti tidak memiliki pembagi antara 2 dan $m-1$; kedua batas ini PR. Jika $m$ prima, setiap prima yang tidak lebih besar dari $m$ membagi $m!$, sehingga tidak membagi $m!+1$. Faktor prima dari $m!+1$ pasti lebih besar dari $m$ dan paling besar $m!+1$; pencarian prima berikutnya mempunyai batas pasti.
+
+**20.** $q(69304,10^3)=69$ dan $q(69,10)=6$. Digit $69-60=9$.
+
+**21.** $q(13,2^2)=3$ dan $q(3,2)=1$. Digit $3-2=1$, sesuai representasi $1101_2$.
+
+**22.** Definisikan
+
+```math
+F(r)=[\operatorname{List}(r)]
+\left[\sum_{i=0}^{L(r)-1}[D(r,i)=7]=2\right].
+```
+
+Semua operasi PR. Kode rusak selalu mempunyai faktor indikator List=0, sehingga entri default tidak bisa membuat hasil benar.
+
+**23.** Setiap faktor dalam daftar valid panjang $\ell$ setidaknya 2. Maka $r\ge2^\ell\ge\ell+1$ untuk $\ell\ge0$. Ini membatasi panjang dan memungkinkan kuantor berbatas. Namun ukuran bilangan dapat bertumbuh sangat cepat, terutama karena pengodean bersarang; batas numerik bukan jaminan efisiensi penyimpanan atau waktu.
+
+**24.** Untuk prima, pembagi nontrivial tidak pernah ditemukan, sehingga pencarian itu tidak selesai. Uji semua $d$ pada interval $2\le d<m$ menggunakan predikat pembagian PR. Jika tidak ada yang membagi, $m$ prima, dengan syarat $m\ge2$.
+
+##### Tingkat C
+
+**25.** Instruksi adalah $(0,0,1,1,1)$ dan $(0,1,1,1,1)$. Program mempunyai kode
+
+```math
+z_M=E(2,2,E(E(0,0,1,1,1),E(0,1,1,1,1))).
+```
+
+ID akhir 1 terminal, gerak 1 kanan.
+
+**26.** Karena $x=2$, input membutuhkan tiga simbol 1. Keadaan awal 0, kepala 0, pita $(1,1,1,0)$.
+
+**27.** Pada simbol 1, mesin menulis 1 di sel 0, maju ke kanan, dan masuk terminal. Keadaan 1, kepala 1, pita $(1,1,1,0)$.
+
+**28.** Ya. Sel 0,1,2 cukup untuk input dan kepala hasil langkah berada pada indeks 1. Tidak ada sel di luar jendela yang disentuh. Sejarah kedua konfigurasi dengan pita $(1,1,1)$ sah.
+
+**29.** Input $x=0$ ditulis satu simbol 1, sehingga konfigurasi awal untuk $W=1$ sah. Instruksi memindahkan kepala dari indeks 0 ke 1. Karena $1\not<W=1$, tidak ada konfigurasi pasangan sah dalam jendela tersebut. Ini tidak berarti mesin tidak berhenti; pilih jendela lebih lebar.
+
+**30.** Dengan $W=2$, sejarahnya:
+
+| Konfigurasi | Keadaan | Kepala | Pita |
+|---:|---:|---:|---|
+| 0 | 0 | 0 | 1,0 |
+| 1 | 1 | 1 | 1,0 |
+
+Kepala baru dalam batas dan pita tetap sama. Kedua konfigurasi dikode dengan $E(q,h,E(c_0,c_1))$.
+
+**31.** Tidak. Sel 1 bukan sel yang ditulis dalam langkah dari konfigurasi awal (kepala awal 0). Uji $c'_1=c_1$ gagal karena $1\ne0$.
+
+**32.** Tidak. Fungsi $\operatorname{Step}$ melarang keadaan terminal sebagai sumber langkah. Menambahkan konfigurasi sah tidak melegalkan transisi dari terminal.
+
+**33.** Tidak. Untuk pasangan sumber $(0,1)$, jumlah indikator yang mencari instruksi cocok menjadi 2, bukan 1. Tabel tidak deterministik menurut format.
+
+**34.** Tidak. Untuk $(0,0)$ jumlah instruksi cocok adalah nol. Masukan tertentu tidak mengunjungi pasangan itu, tetapi predikat program kita menguji semua pasangan sumber nonterminal, bukan hanya jalur aktual satu input.
+
+**35.** Pada setiap langkah, keadaan kerja kembali ke dirinya sendiri. Induksi pada jumlah langkah menunjukkan seluruh konfigurasi terjangkau berada dalam keadaan kerja. Terminal tidak pernah dicapai, sehingga kondisi keadaan akhir dalam $T$ selalu gagal pada setiap sejarah. Bila kode sejarah bukan jejak sah, ia juga gagal. Jadi tidak ada saksi.
+
+**36.** Ambil konfigurasi awal $q=0$, kepala 0, pita $(1,0)$ untuk mesin $M$. Hasil sah adalah $q'=1$, kepala 1, pita $(1,0)$. Kandidat dengan pita $(1,1)$ mempunyai keadaan dan posisi kepala benar serta simbol yang ditulis benar pada sel 0. Tetapi sel 1 berubah tanpa instruksi. Pemeriksaan semua sel menangkap pemalsuan tersebut.
+
+##### Tingkat D
+
+**37.** Indikator $1-[P]$ bernilai 0 pertama kali pada 6, sehingga hasil minimalisasi 6, bukan 9. Bila $P$ selalu salah, indikator selalu 1, tidak ada nol, dan minimalisasi tak berbatas tidak terdefinisi.
+
+**38.** Satu eksekusi deterministik dengan satu langkah dapat dimuat dalam jendela $W=2$ atau $W=5$ jika jendela tambahan hanya blank. Kode sejarah berbeda karena konfigurasi dan lebar berbeda. Waktu langkah tetap 1. Maka peminimalan bilangan kode bukan peminimalan waktu.
+
+**39.** Ada tiga simbol 1. Keluaran $3\ominus{}1=2$. Tambahan blank tidak mengubah jumlah simbol 1, sehingga hasil tetap 2.
+
+**40.** Komposisi parsial $U_{\text{out}}(H(z,x))$ hanya terdefinisi apabila $H(z,x)$ terdefinisi. Definisi $\mu$ menjamin terdapat $y$ yang membuat $1-[T(z,x,y)]=0$, berarti $T$ benar. Karena $T$ memeriksa $\operatorname{Prog}(z)$, kode program rusak tidak menjadi kasus positif.
+
+**41.** Tidak. Fungsi luar total tidak memasok argumen ketika fungsi dalam tidak terdefinisi. Misalnya $U_{\text{out}}$ selalu dapat menghitung hasil dari sebuah bilangan, tetapi untuk mesin yang tidak berhenti tidak ada bilangan $H(z,x)$ yang dapat dimasukkan.
+
+**42.** Tidak. Pemeriksa menyelesaikan satu pertanyaan $T(z,x,y)$ untuk kandidat tertentu. Pertanyaan berhenti adalah $\exists y:T(z,x,y)$ tanpa batas. Pencarian kandidat berhenti pada jawaban positif tetapi belum memberi cara menjawab negatif secara pasti.
+
+**43.** Klaim (a) benar: setiap jejak terminal memakai berhingga langkah dan sel, sehingga dapat dikode. Klaim (b) mustahil: sebuah batas PR tentu komputabel total. Pemeriksaan berbatas sampai nilai tersebut akan menjadi pemutus masalah berhenti untuk semua pasangan.
+
+**44.** Tidak. Bukti yang diperoleh adalah $\forall y\le10^9:\neg T(z,x,y)$. Hal itu tidak mengimplikasikan $\forall y:\neg T(z,x,y)$ tanpa teorema tambahan yang membatasi saksi. Kode saksi sah mungkin jauh lebih besar dari batas yang diuji.
+
+**45.** Definisikan
+
+```math
+F(z,x,k)=\operatorname{sg}
+\left(\sum_{y=0}^{k}[T(z,x,y)]\right).
+```
+
+Karena $T$ PR dan penjumlahan berbatas PR, $F$ PR. Untuk setiap pasangan tetap, $F$ stabil pada 1 jika ada saksi (setelah batas melewati saksi terkecil), atau stabil pada 0 jika tidak. Fungsi limit titik demi titik adalah indikator HALT. Menurut teorema diagonal, fungsi limit itu tidak komputabel dan tentu bukan PR. Kelas PR tidak tertutup terhadap operasi limit tak berbatas ini.
+
+**46.** Kode sejarah valid tidak mungkin 0. Jika $H$ diberi nilai 0 pada kegagalan dan tetap memberi kode positif pada seluruh kasus sukses, maka indikator $[H(z,x)>0]$ adalah pemutus HALT apabila $H$ total PR. Ini melanggar teorema ketakterputusan. Definisi fungsi total secara set-teoretis boleh, tetapi klaim komputabelnya salah.
+
+**47.** Panjang blok masing-masing 1,4,2 dan ada dua pemisah. Total $1+4+2+2=9$ sel. Urutan simbol $(1,2,1,1,1,1,2,1,1)$.
+
+**48.** Kode program harus mempunyai kepala berisi ukuran keadaan/alfabet dan tabel instruksi konsisten. Kode masukan mengikuti konvensi unary atau tuple masukan. Kode konfigurasi harus memuat keadaan, kepala, dan pita dengan batas yang benar. Kode sejarah membutuhkan lebar, urutan konfigurasi, awal yang sesuai masukan, langkah sah, serta keadaan terminal. Bilangan yang sama dapat dibaca dengan format berbeda; tipe data dan predikat keabsahan menentukan maknanya.
+
+**49.** 'Dapat diprogram' hanya memberi komputabilitas (mungkin parsial; untuk pemutus tentu total). Kelas PR lebih sempit daripada kelas fungsi total komputabel. Kita membuktikan secara struktural bahwa seluruh pemeriksaan $T$ tersusun dari operasi PR, komposisi, rekursi primitif dan kuantor berbatas PR. Tidak ada langkah pemeriksa yang mengandalkan minimalisasi tanpa batas.
+
+**50.** Andaikan batas tersebut komputabel total. Hitung $b(z,x)$, kemudian untuk semua $y$ dari 0 sampai batas itu evaluasi $T(z,x,y)$. Jika ada yang benar, jawab berhenti. Jika tidak, jawab tidak berhenti. Jawaban positif sah karena $T$ membuktikan jejak; jawaban negatif benar karena asumsi batas menjamin setiap mesin yang berhenti memiliki saksi dalam rentang. Algoritma selalu selesai. Ini kontradiksi dengan ketakterputusan HALT.
+
+#### Pembahasan evaluasi
+
+**E1.** $E(3,0,2)=2^4\cdot3\cdot5^3=6000$. Pangkat 4,1,3 dikurangi 1 menjadi 3,0,2. Bilangan $98=2\cdot7^2$ tidak sah karena prima 3 dan 5 tidak hadir. Daftar kosong berkode 1; daftar $(0)$ berkode 2.
+
+**E2.** Dua kode sama memberi faktorisasi prima sama. Karena pangkat pada setiap posisi positif, himpunan prima pembagi persis suatu segmen awal urutan prima, sehingga panjangnya sama. Setiap pangkat juga sama, jadi setiap entri sama. Dua contoh bilangan yang tidak termasuk jangkauan adalah 3 dan 14: keduanya kehilangan setidaknya satu prima awal. Kriteria keabsahan membedakan bilangan yang dapat dibaca sebagai daftar dari bilangan positif sembarang.
+
+**E3.** Definisikan $I=L(r)$. Untuk setiap kandidat $j<I$, uji $D(r,j)=4$. Cari indeks terkecil secara berbatas dan kembalikan $I$ jika tidak ada. Salah satu rumus eksplisit adalah
+
+```math
+F(r)=
+\sum_{j=0}^{I-1}
+\prod_{h=0}^{j}[D(r,h)\ne4]
+```
+
+untuk daftar sah. Jika indeks pertama yang benar $k$, tepat $k$ produk pertama bernilai 1 (dengan $j=0,\ldots,k-1$). Bila tidak ada, semua $I$ produk bernilai 1. Untuk kode rusak tetapkan default 0 dan jangan tafsirkan sebagai entri yang ditemukan. Semua batas PR; hasilnya PR.
+
+**E4.** Basis $p_0=2$. Andaikan $p_i$ diketahui. Setiap prima tidak melebihi $p_i$ membagi $p_i!$, jadi tidak membagi $p_i!+1$. Bilangan positif lebih dari 1 ini memiliki prima pembagi, sehingga ada prima dalam rentang $p_i+1,\ldots,p_i!+1$. Uji prima PR dan pencarian terkecil dalam rentang berbatas PR. Hal ini memberi langkah rekursi primitif. Keberadaan kandidat dijamin oleh pembuktian aritmetika, bukan oleh pemutus masalah berhenti hipotetis.
+
+**E5.** Jejaknya: konfigurasi awal $(0,0,(1,1,0))$, akhir $(1,0,(0,1,0))$. Gerak kiri dari sel 0 ditafsirkan tetap pada sel 0 (pengurangan terpotong). Keadaan terminal 1 dan hanya sel 0 berubah. Ada satu simbol 1 pada pita akhir; keluaran $1\ominus{}1=0$.
+
+**E6.** Uji Step memeriksa daftar dan konfigurasi sah, keadaan asal belum terminal, lalu mencari instruksi cocok di dalam daftar instruksi dengan batas panjang tabel. Bandingkan keadaan baru, posisi baru, penulisan sel kepala, serta kesamaan semua sel lain dalam jendela; batas terakhir adalah $W$. Semua operasi dasar, pembacaan daftar dan kuantor tersebut PR. T memeriksa program dan daftar sejarah berhingga, awal input, seluruh konfigurasi dan tiap pasangan bertetangga dengan batas jumlah konfigurasi, serta keadaan terminal. Daftar kosong dan bentuk rusak ditolak. Semua fungsi pembaca total via default, dan validasi mencegah default meniru data sah. Jadi konjungsi berbatas atas predikat PR juga PR.
+
+**E7.** Jika mesin berhenti setelah $t$ langkah, ambil lebar melampaui setiap sel yang disentuh serta mencakup seluruh masukan. Pad seluruh konfigurasi dengan blank sampai lebar itu, kodekan daftar dan lebar. Semua syarat $T$ benar. Sebaliknya, bila $T$ benar, konfigurasi awal tepat menurut masukan. Dengan induksi pada indeks, setiap konfigurasi berikut dipaksa oleh transisi deterministik, semua sel yang tidak ditulis tetap, dan gerak kepala tepat. Konfigurasi terakhir terminal, jadi mesin benar-benar berhenti. Kedua arah terbukti.
+
+**E8.** Dari $y=E(W,B)$ baca $W$ dan $B$. Dari daftar $B$ baca entri terakhir $C$. Dari $C$ baca komponen pita $A$, lalu jumlahkan indikator $D(A,j)=1$ untuk $j<W$ dan kurangi 1 terpotong. Validasi bentuk setiap daftar dilakukan sebelum pembacaan. Semua batas dan operasi PR. Komponen pertama dari $y$ adalah $W$, bukan keluaran; komponen itu hanya mencatat batas jendela.
+
+**E9.** Gunakan $H(z,x)=\mu y(1-[T(z,x,y)])$ dan $U(z,x)\simeq U_{\text{out}}(H(z,x))$. Jika mesin berhenti, saksi ada dan minimalisasi selesai; ekstraksi memberi hasil mesin, tak bergantung padding blank. Jika U selesai, H selesai dan memberikan saksi sah; dari bukti E7 mesin berhenti dan output identik. Bila mesin tidak berhenti, tidak ada saksi sehingga H dan U tidak terdefinisi. Ini membuktikan kesetaraan parsial, bukan hanya kesamaan pada kasus positif.
+
+**E10.** Bentuk $g(x)$ yang selesai dengan hasil 0 jika $B(x,x)=0$, dan berulang selamanya jika $B(x,x)=1$. Jika B dapat dihitung total, g komputabel parsial. Ambil kode program sah e yang menghitung g. Maka $g(e)\downarrow\iff B(e,e)=0\iff g(e)\uparrow$, kontradiksi. Karena itu B tidak dapat dihitung. Batas pencarian saksi universal yang total komputabel akan menghasilkan B melalui pengujian T berbatas, sehingga batas semacam itu juga mustahil.
+
+#### Pemeriksaan konsep dan sumber
+
+- [K17] Gualterio Piccinini, *Physical Computation: A Mechanistic Account* (2015), Appendix §2.4–2.6, halaman cetak 284–285 (PDF unggahan pemilik 295–296), serta §3 p286. Sumber aktual diperiksa. Konvensi kode simbol ganjil dan hasil eksistensi predikat sejarah PR berasal dari lingkup ini. Rumus Definisi 4 p284 diperjelas dari pangkat $a_k$ menjadi bilangan simbol $b_k$. Pembacaan hasil pada p285 diperluas ke ekstraktor PR yang sesuai format kita.
+- [K8] Andrew Pitts dan Tobias Kohn, [*Computation Theory*](https://www.cl.cam.ac.uk/teaching/2021/CompTheory/comt-notes.pdf), versi 29 Des 2020, Ch8 pp50–53 (minimalisasi, fungsi parsial rekursif dan pembuktian melalui kode konfigurasi register). Halaman 53 membahas fungsi langkah dan ekstraksi register; kita memakai pembuktian rinci lain untuk predikat sejarah mesin Turing, bukan menyatakan konstruksi sumber yang dihilangkan telah dibaca.
+- Definisi daftar berisi nilai +1 dalam pangkat prima, format instruksi dan jendela, konstruksi kuantor PR, contoh, latihan dan evaluasi bab ini merupakan konstruksi pedagogis orisinal. Tidak ada klaim bahwa format kode tersebut praktis untuk implementasi produksi atau bahwa sumber Davis (1958) telah dibaca langsung.
+
+**Checklist penguasaan:** Saya dapat membedakan data kode sah dan rusak, menjelaskan mengapa dekoder dan pemeriksa sejarah PR, membuktikan saksi berhenti dua arah, membangun minimalisasi dan ekstraksi universal, serta menerangkan mengapa kemampuan memeriksa saksi tidak memutuskan keberadaannya.
+
 ### Bab 8.1 A — Mengukur biaya komputasi
 
 Sebuah prosedur mungkin benar untuk semua masukan, tetapi terlalu lambat ketika ukuran masukan bertambah. Di bagian ini kita belajar menyatakan perbedaan itu secara matematis. Kita tidak akan menggunakan hasil pengukuran perangkat tertentu sebagai pengganti pembuktian.
@@ -216182,6 +217009,446 @@ E8. Kesetaraan formal dibuktikan melalui simulasi, representasi dan preservasi h
 
 - K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account* (2015), Ch7 pp141–151, Epilogue pp274–276, Appendix §§1 dan 3 pp277–278,286 (PDF unggahan +11) actual. Pendekatan mekanistik, desiderata dan batas paradigma; sejarah efektif kalkulabilitas; kontras prosedur dan heuristik relatif target; status epistemik tesis. Posisi filosofis penulis diberi atribusi secara eksplisit.
 - Seluruh kasus kipas, roda, program kuadrat palsu, pencarian pasangan serta bukti bisection dan evaluasi merupakan konstruksi pedagogis orisinal. Contoh hipotetis tidak dilaporkan sebagai desain yang sudah dibuat atau perangkat yang sudah diuji.
+
+### Bab 12.3 — Gerbang penguasaan Principles of Computation
+
+#### PCO12.04 — Evaluasi akhir Principles of Computation
+
+Evaluasi ini mengukur kemampuan menghubungkan spesifikasi, representasi, pembuktian mesin, sumber daya, dan realisasi fisik. Bukan ujian hafalan seluruh daftar istilah.
+
+Peta PCO-v1 terdiri atas **129 unit dalam 12 bab**. Itu penyebut cakupan kurikulum yang dibekukan berdasarkan sumber yang terpetakan, bukan 129 soal ujian dan bukan klaim bahwa seluruh isi semua buku referensi telah dibaca. Enam puluh soal berikut mewakili kompetensi lintas bab, diikuti empat studi kasus integratif. Bila suatu bagian belum dikuasai, kembali ke unit sumbernya sebelum mengulang.
+
+##### Aturan pengerjaan
+
+Kerjakan tanpa membuka kunci. Boleh memakai kertas, diagram, tabel, dan penalaran aljabar. Tidak memerlukan bahasa pemrograman atau perangkat elektronik nyata. Waktu boleh dibagi menjadi dua atau lebih sesi.
+
+Untuk klaim yang salah, tulis koreksi dan alasan, bukan hanya label "salah". Untuk pembuktian, sebutkan asumsi, arah implikasi, invarian atau prinsip yang dipakai. Untuk perhitungan, tunjukkan persamaan antara, bukan hanya hasil.
+
+**Skor:** setiap soal 1–60 bernilai tiga poin, jumlah 180. Setiap kasus I–IV bernilai sepuluh poin, jumlah 40. Total 220. Ambang penguasaan yang disarankan:
+
+- Skor keseluruhan minimal 176/220 (80%).
+- Setiap kelompok bab minimal 11/15.
+- Setiap kasus integratif minimal 7/10.
+- Koreksi dahulu bila masih menyamakan model dengan perangkat, reduksi dengan arah terbalik, batas atas dengan batas bawah masalah, atau tesis empiris dengan teorema formal.
+
+Ambang ini adalah rekomendasi pedagogis, bukan pengukuran kemampuan yang dilakukan otomatis.
+
+#### Bagian A — 60 soal
+
+##### Kelompok 1 — Hakikat komputasi (PCO01)
+
+1. Suatu alat menerima bilangan $n$, mengeluarkan $n^2+1$. Bedakan spesifikasi, algoritme, dan satu contoh implementasi mekanistis hipotetis.
+
+2. Sebuah alat tetap menghitung penjumlahan tanpa memori instruksi yang dapat diubah. Apakah ia dapat melakukan komputasi tanpa mengeksekusi program tersimpan? Jelaskan pembedaan fungsi dan arsitektur.
+
+3. Prosedur pada input bilangan asli $n$ mengulang pengurangan satu sampai nol, mencatat banyak langkah. Buat jejak untuk $n=3$, dan nyatakan kapan ia berhenti.
+
+4. Bandingkan kalkulator operasi tetap dan komputer yang dapat membaca instruksi tersimpan. Apakah keduanya harus universal? Berikan alasan.
+
+5. Sebuah simulasi numerik memperkirakan lintasan bola. Seseorang menyatakan bahwa bola itu sendiri pasti menjalankan program yang sama. Jelaskan apa yang kurang dari klaim implementasi tersebut.
+
+##### Kelompok 2 — Representasi dan kode berkonteks (PCO02)
+
+6. Tiga simbol A, B, C dikodekan menjadi 00, 01, 10. Decode string bit 100001, dan tentukan apakah kode 0011 sah.
+
+7. Dua kode untuk simbol A dan B adalah A→0, B→01. Tunjukkan bahwa kode ini tidak prefix-free. Apakah hal tersebut sendiri cukup membuktikan bahwa kode tidak uniquely decodable? Jelaskan dengan memeriksa cara membaca kata sah.
+
+8. Dalam kode berkonteks orisinal, pembaca mulai pada mode huruf. Simbol S menukar mode (huruf ↔ angka) tanpa mengeluarkan karakter. Simbol X,Y mengeluarkan A,B pada mode huruf; 2,3 pada mode angka. Decode X S Y X S Y dan sebutkan mode akhir. Mengapa membaca simbol X tanpa mengetahui mode dapat ambigu?
+
+9. Sumber memilih empat simbol seragam. Berapa entropi Shannon dalam bit? Jika satu simbol muncul pasti, berapa entropi?
+
+10. Register beda maju memuat nilai $f(0)=2,\Delta f(0)=3,\Delta^2f(0)=4$. Jika beda kedua tetap, gunakan pembaruan serentak $f\leftarrow f+\Delta f$ dan $\Delta f\leftarrow\Delta f+\Delta^2 f$ untuk menentukan $f(1),f(2),f(3)$.
+
+##### Kelompok 3 — Logika, graf dan bukti (PCO03)
+
+11. Negasikan $\forall x\in\mathbb N\,\exists y\in\mathbb N:\ R(x,y)$ secara logis.
+
+12. Relasi $R=\{(1,2),(2,3)\}$ dan $S=\{(2,4),(3,5)\}$. Dengan konvensi $S\circ R$ berarti ikuti R lalu S, hitung komposisi.
+
+13. Graf berarah memiliki busur $a\to b,b\to c,d\to b,c\to a$. Tentukan semua simpul yang terjangkau dari $a$, dan jelaskan mengapa tidak termasuk $d$.
+
+14. Algoritme mempunyai keadaan $(x,y)$ dengan $x+y=12$. Setiap langkah mengganti $(x,y)$ menjadi $(x-1,y+1)$ ketika $x>0$. Buktikan invarian yang dimaksud.
+
+15. Mulai dari $(x,y)=(5,7)$ pada soal 14. Beri ukuran penurunan, bukti terminasi, dan keadaan akhir.
+
+##### Kelompok 4 — DFA, NFA dan bahasa reguler (PCO04)
+
+16. Rancang DFA dua keadaan untuk bahasa kata biner dengan jumlah angka satu genap. Nyatakan keadaan awal, keadaan menerima, dan aturan transisi.
+
+17. Jalankan DFA soal 16 pada kata 10111. Tentukan keadaan setelah setiap simbol dan penerimaan.
+
+18. Misalkan DFA A menerima kata dengan jumlah 1 genap, DFA B menerima kata yang berakhir dengan 0. Jelaskan konstruksi produk yang menerima irisan. Apakah $\epsilon$ diterima? Gunakan keadaan awal B yang menolak.
+
+19. NFA mempunyai keadaan awal p, keadaan menerima r, transisi epsilon $p\to q$, transisi pada 1 $q\to r$, dan tidak ada transisi lain. Hitung himpunan awal pada konstruksi subset dan himpunan setelah membaca 1. Apakah $\epsilon$ diterima?
+
+20. Buktikan $\{0^m1^m:m\ge0\}$ bukan reguler dengan prefiks pembeda atau lemma pemompaan yang sah.
+
+##### Kelompok 5 — Tata bahasa dan PDA (PCO05)
+
+21. Dari grammar $S\to 0S1\mid\epsilon$, buat derivasi 0011 dan nyatakan bahasa yang dihasilkan.
+
+22. Grammar $E\to E+E\mid E*E\mid a$ menghasilkan $a+a*a$. Beri dua struktur kurung dan jelaskan ambiguitas.
+
+23. Untuk grammar CNF $S\to AB,\ A\to a,\ B\to CC,\ C\to b$, apakah kata abb diterima? Jelaskan fakta tabel interval yang diperlukan.
+
+24. Jelaskan rancangan PDA untuk $\{a^m b^m:m\ge0\}$ memakai fase push, pop, dan penanda dasar. Apa yang harus dilakukan bila simbol a muncul setelah fase b?
+
+25. Apakah irisan dua bahasa bebas konteks selalu bebas konteks? Gunakan contoh bahasa $\{a^ib^ic^j:i,j\ge0\}$ dan $\{a^ib^jc^j:i,j\ge0\}$ serta nyatakan hasil irisan dan teorema yang diperlukan.
+
+##### Kelompok 6 — Mesin Turing dan model ekuivalen (PCO06)
+
+26. Dalam model TM deterministik, dua instruksi memiliki pasangan keadaan/simbol yang sama tetapi tindakan berbeda. Mengapa deskripsi itu bukan tabel deterministik yang sah?
+
+27. Mesin unary membaca pita berisi 111 diikuti blank, bergerak kanan sampai membaca blank, lalu menulis 1 dan berhenti. Nyatakan perubahan konfigurasi tingkat tinggi dan hasil jika unary merepresentasikan jumlah simbol.
+
+28. Prosedur menghitung $f(n)=n/2$ bagi input genap dan tidak berhenti bagi input ganjil. Apakah fungsi parsial atau total pada $\mathbb N$? Apakah cukup menjadi pemutus bahasa "genap"?
+
+29. Reduksi beta $(\lambda x.\lambda y.x)\,y$ membutuhkan penggantian nama variabel terikat agar tidak terjadi penangkapan. Berikan hasil reduksi yang benar, dengan nama baru $z$.
+
+30. Dari fungsi dasar nol dan successor, definisikan penjumlahan dengan rekursi primitif. Jelaskan mengapa minimalisasi tak terbatas dapat menghasilkan fungsi parsial tanpa menyangkal totalitas fungsi rekursif primitif.
+
+##### Kelompok 7 — Komputabilitas dan ketakterputusan (PCO07)
+
+31. Asumsikan ada pemutus HALT untuk semua kode mesin valid dan input. Definisikan mesin diagonal yang menggunakan prediksi itu pada kode mesin sendiri, dan jelaskan kontradiksinya.
+
+32. Jika suatu bahasa $L$ dan komplemennya masing-masing Turing-recognizable, tunjukkan algoritme pemutus $L$ dengan simulasi diselang-seling.
+
+33. Jika $A$ tidak dapat diputus, $A\le_m B$ melalui reduksi pemetaan efektif, apakah $B$ dapat diputus? Jelaskan arah pembuktian.
+
+34. Mengapa memeriksa bahwa suatu riwayat berhingga benar-benar terdiri atas konfigurasi awal, transisi legal dan konfigurasi menerima dapat dilakukan efektif, walaupun pertanyaan keberadaan riwayat menerima untuk mesin sembarang belum tentu dapat diputus?
+
+35. Kodekan ekspresi tiga simbol dengan kode bilangan positif 3,5,7 memakai pangkat prima berurutan $2,3,5$. Tulis kode Gödel dan jelaskan peran faktorisasi prima. Mengapa satu bilangan kode riwayat bukan otomatis nilai keluaran universal?
+
+##### Kelompok 8 — Kompleksitas sumber daya (PCO08)
+
+36. Bilangan $N=1023$ ditulis biner tanpa nol awal. Berapa panjangnya? Algoritme melakukan $N$ iterasi; nyatakan pertumbuhan terburuk dalam panjang biner.
+
+37. Beri saksi konstanta untuk $4n^2+3n+7\in\Theta(n^2)$ pada $n\ge1$.
+
+38. Jelaskan mengapa SAT berada di NP dengan menyatakan sertifikat dan cara periksa. Apakah ini membuktikan SAT di luar P?
+
+39. Jika $A\le_p B$ berarti $A$ mereduksi polinomial many-one ke $B$ dan $B\in P$, apa kesimpulannya bagi $A$? Jika $A$ diketahui NP-complete dan $B\in NP$, apa lagi kesimpulannya?
+
+40. Mesin satu pita mempunyai lima keadaan, alfabet tiga simbol dan daerah representasi enam sel. Berapa batas atas jumlah konfigurasi menurut model satu kepala? Jelaskan bagaimana hitungan konfigurasi memberi batas waktu untuk pemutus deterministik.
+
+##### Kelompok 9 — Medium, mekanisme dan komponen (PCO09)
+
+41. Tiga jejak lampu cocok dengan tiga jejak mesin keadaan berhingga. Apa evidence tambahan yang dibutuhkan untuk menunjukkan bahwa perangkat mengimplementasikan relasi transisi, bukan hanya cocok kebetulan?
+
+42. Beri satu contoh fungsi komputasional yang dapat direalisasikan melalui dua medium berbeda, dan sebutkan apa yang harus dipertahankan dari satu medium ke medium lain.
+
+43. Jelaskan perbedaan "sistem dapat dimodelkan secara komputasional" dan "sistem itu merupakan mekanisme komputasi" dalam teori mekanistik Piccinini. Beri satu kontra-contoh terhadap penyamaan keduanya.
+
+44. Jika mekanisme dirancang menghasilkan AND tetapi akibat kerusakan menghasilkan OR pada input tertentu, jelaskan mengapa ini dapat disebut miscomputation dan bukan otomatis perubahan fungsi yang dimaksud.
+
+45. Susun rangkaian yang menghasilkan XOR dengan AND, OR dan NOT. Periksa keluaran pada 00,01,10,11. Apakah pembuktian rangkaian abstrak memberi pengukuran delay fisik?
+
+##### Kelompok 10 — Informasi, fisika dan jaringan (PCO10)
+
+46. Dua bit independen adil $X,Y$. Hitung $H(X,Y)$, $H(X|Y)$ dan $I(X;Y)$.
+
+47. Bit melalui kanal yang membaliknya secara independen dengan peluang 0,1. Dengan input adil, berapa peluang output benar dan entropi output? Jika memakai tiga pengiriman ulang dengan keputusan mayoritas dan flip independen, berapa galat?
+
+48. Operasi logis reset satu bit adil tak diketahui ke nol menghapus informasi. Nyatakan batas kalor ideal Landauer pada suhu absolut $T$ (dalam kondisi termodinamika standar yang diasumsikan) dan jelaskan mengapa ia bukan angka total energi komputer.
+
+49. Sinyal sensor berkorelasi dengan hujan, tetapi papan bertuliskan "hujan" dapat dipasang meski cuaca cerah. Bedakan informasi natural, informasi non-natural/representasional, dan Shannon pada contoh tersebut.
+
+50. Jaringan feedforward tetap menerima dua bit dan memberi output biner deterministik, sedangkan jaringan biologis berubah kontinu dengan keadaan internal yang belum diketahui cara abstraksinya. Mengapa jaringan pertama dapat digambarkan oleh fungsi Boolean, tetapi klaim yang sama untuk semua aktivitas biologis memerlukan evidence tambahan? Bedakan trainability dan eksekusi program.
+
+##### Kelompok 11 — Model probabilistik, paralel, kuantum dan fisik (PCO11)
+
+51. Algoritme RP menerima masukan ya dengan peluang minimal $1/2$, tidak pernah menerima masukan tidak. Jalankan lima kali independen dengan OR. Berapa batas kedua jenis galat? Mengapa ini tidak sama dengan NTM?
+
+52. DAG kerja $W=72$ dan span $S=9$, dijalankan pada delapan prosesor unit. Beri batas bawah waktu dan batas atas Brent yang tajam untuk jadwal rakus.
+
+53. Keadaan qubit $(|0\rangle-|1\rangle)/\sqrt2$. Berapa probabilitas ukur standar? Jika H diterapkan dahulu, apa hasil? Jelaskan perbedaan fase dan peluang.
+
+54. Bandingkan kesimpulan $BQP\subseteq PSPACE$ dengan dugaan bahwa simulasi klasik untuk BQP berbiaya waktu polinomial. Apa yang telah dibuktikan dan apa yang belum?
+
+55. Bedakan bold Physical CT, modest Physical CT dan extended CT. Mengapa model matematis supertask dengan limit waktu berhingga bukan refutasi fisik modest tanpa evidence tambahan?
+
+##### Kelompok 12 — Sintesis dan audit (PCO12)
+
+56. Data $s110c0e$ pada validator Bab 12.1. Beri hasil target, keadaan tepat sebelum membaca $c$, dan keadaan akhir.
+
+57. Pada validator tersebut, sebutkan dua kesalahan format yang dapat dideteksi, dan satu kerusakan isi data yang mungkin lolos paritas.
+
+58. Berikan alasan mengapa bukti invarian tabel tidak otomatis berlaku pada realisasi one-hot jika dua penanda keadaan aktif bersamaan. Apa yang perlu didefinisikan dan diuji?
+
+59. Sebuah model menyisipkan konstanta real nonkomputabel yang dapat dibaca eksak. Jelaskan perbedaan memberi informasi sebagai oracle dan menghitung nilai itu dari prosedur efektif. Sebutkan dua kriteria usability yang perlu dipenuhi untuk klaim perangkat fisik.
+
+60. Heuristik memilih solusi yang bagus pada sebagian input tetapi tidak menjamin solusi optimal bagi semua input. Jelaskan perbedaan antara menjalankan proses yang efektif untuk menghasilkan keluaran aktual dan memenuhi spesifikasi masalah optimasi. Mengapa ini bukan refutasi matematis Church–Turing?
+
+#### Bagian B — Empat kasus integratif
+
+##### Kasus I — Decoder dengan mode dan verifikasi independen
+
+Sebuah protokol data orisinal memakai token $A,B,T,F$. Mode awal 0. Token T menukar mode, tidak mengeluarkan bit. Dalam mode 0: A→0, B→1; mode 1: A→1, B→0. Token F mengakhiri bingkai dan tidak mengeluarkan bit. Bingkai harus mengandung setidaknya satu bit keluaran dan tidak boleh mengandung simbol tambahan setelah F.
+
+I.a. Decode A T A B T B F dan hitung paritas keluaran. (2 poin)
+
+I.b. Definisikan himpunan keadaan yang cukup bagi rancangan Anda untuk menyimpan mode, paritas, apakah ada data, status akhir/gagal. Tidak perlu membuktikan minimisasi. (2 poin)
+
+I.c. Berikan aturan transisi untuk T, A, B dan F, serta akhir masukan. (2 poin)
+
+I.d. Buktikan invarian mode/paritas atas prefiks yang sah; jelaskan mengapa data kosong dan simbol sesudah F ditolak. (2 poin)
+
+I.e. Berikan dua kasus uji negatif dan satu positif yang membedakan kesalahan mode dan format. Jelaskan mengapa satu jejak bukan bukti fisik. (2 poin)
+
+##### Kasus II — Bahasa, pencarian dan biaya
+
+Diberikan graf berarah eksplisit dengan $v$ simpul, pertanyaan target adalah apakah ada lintasan dari $s$ ke $t$. Graf contoh memiliki busur $s\to a,\ a\to b,\ c\to s,\ b\to t$.
+
+II.a. Tentukan simpul yang terjangkau dari $s$ pada graf contoh dan hasil pertanyaan. (2 poin)
+
+II.b. Buat prosedur penandaan deterministik untuk graf umum dan buktikan invarian bahwa setiap simpul bertanda terjangkau. (2 poin)
+
+II.c. Buktikan prosedur menemukan semua simpul terjangkau saat tidak ada tanda baru dan berhenti. (2 poin)
+
+II.d. Untuk matriks adjacency eksplisit, beri batas jumlah pemeriksaan dengan sapuan semua pasangan. Apakah ini memberi keanggotaan P? Sebutkan representasi. (2 poin)
+
+II.e. Ubah pertanyaan menjadi lintasan dari $s$ ke $t$ yang mengunjungi setiap simpul tepat sekali. Beri sertifikat pendek dan cara mengeceknya. Jelaskan mengapa batas pencarian lengkap bukan batas bawah seluruh algoritme. (2 poin)
+
+##### Kasus III — Informasi, logika reversibel dan kuantum
+
+Sebuah sumber menghasilkan dua bit adil independen $a,b$. Alat mengeluarkan $q=a\oplus b$.
+
+III.a. Hitung $H(a,b)$ dan $H(q)$. (2 poin)
+
+III.b. Periksa apakah transformasi dua bit menjadi satu bit $q$ invertibel; beri dua input berbeda yang menghasilkan output sama. (2 poin)
+
+III.c. Rancang pemetaan reversibel $(a,b,c)\mapsto(a,b,c\oplus a\oplus b)$ dengan target awal $c=0$. Buktikan inversnya. (2 poin)
+
+III.d. Untuk tiga qubit basis awal $|000\rangle$, terapkan H pada qubit pertama, lalu CNOT dari pertama ke ketiga (qubit kedua dibiarkan nol). Tulis keadaan akhir dan peluang hasil basis lengkap. (2 poin)
+
+III.e. Jelaskan mengapa pemetaan logis reversibel bukan bukti perangkat menggunakan energi nol, dan mengapa satu pengukuran keadaan kuantum tidak mengeluarkan semua nilai amplitudo. (2 poin)
+
+##### Kasus IV — Penilaian klaim komputasi fisik
+
+Seorang peneliti mendefinisikan mesin ideal yang memakai konstanta real $r$ yang menyimpan semua jawaban HALT dalam digitnya. Mesin dapat membaca digit ke-$n$ secara eksak dalam satu langkah. Ia melaporkan lima input yang berhasil di sebuah simulasi numerik terbatas, kemudian menyimpulkan tesis Church–Turing matematis dan modest Physical CT telah terbantah.
+
+IV.a. Identifikasi fungsi target dan sumber daya tambahan dalam model ideal. (2 poin)
+
+IV.b. Jelaskan apa yang dapat disimpulkan secara kondisional dari model dengan asumsi akses eksak terhadap konstanta, dan apa yang tidak dibuktikan oleh simulasi numerik lima input. (2 poin)
+
+IV.c. Gunakan minimal tiga kriteria usability Piccinini untuk menilai klaim. (2 poin)
+
+IV.d. Bedakan tesis matematis, modest fisik dan extended efisiensi dalam kasus tersebut. (2 poin)
+
+IV.e. Tulis pernyataan hasil yang layak dipublikasikan berdasarkan evidence yang diberikan, tanpa klaim yang melampaui evidence. (2 poin)
+
+#### Kunci Bagian A dan rubrik
+
+Untuk setiap soal, tiga poin terdiri atas: satu untuk mengenali target/asumsi atau aturan yang tepat, satu untuk derivasi atau penalaran, dan satu untuk kesimpulan. Jika soal meminta beberapa nilai, bagikan poin menurut bagian yang setara. Jangan memberi poin penuh kepada tebakan benar tanpa alasan.
+
+##### Kelompok 1
+
+1. Spesifikasi adalah fungsi $n\mapsto n^2+1$. Algoritme, misalnya mengalikan $n$ dengan $n$ lalu menambah satu (operasi masing-masing masih dapat dijabarkan). Implementasi hipotetis dapat berupa rangkaian kalkulator atau perangkat program tersimpan yang mengodekan input/output dan melakukan dua operasi itu. Keberadaan rancangan tidak menyatakan prototype telah dibuat.
+
+2. Ya. Operasi tambah mungkin diwujudkan mekanisme dengan aturan tetap. Program tersimpan adalah sarana mengendalikan peranti melalui instruksi yang disimpan dan ditafsirkan; bukan syarat perlu untuk setiap komputasi.
+
+3. Jejak nilai $3\to2\to1\to0$, jumlah langkah tiga. Ketika nilai nol, kondisi mengulang tidak terpenuhi. Ukuran penurunan adalah nilai bilangan sendiri yang tak negatif dan turun satu setiap langkah.
+
+4. Kalkulator tetap memiliki fungsi tertentu; perangkat program tersimpan dapat mengubah perilaku melalui instruksi yang dibaca. Keduanya tidak harus universal; program tersimpan dapat memiliki memori berhingga/pilihan instruksi terbatas. Universalitas adalah kemampuan formal yang perlu dibuktikan pada batas model.
+
+5. Simulasi adalah model yang merepresentasikan lintasan, bukan bukti bahwa bola mempunyai komponen, struktur transisi, fungsi atau pembawa keadaan yang mengimplementasi program. Perlu evidence hubungan konkret mekanisme dengan aturan pada kasus nyata dan alternatif yang relevan.
+
+##### Kelompok 2
+
+6. $10,00,01$ memberi CAB. Kode 0011 mempunyai blok terakhir 11 yang tidak sah.
+
+7. Kode 0 merupakan prefiks 01, jadi bukan prefix-free. Tetapi kode itu masih uniquely decodable pada kata sah: setiap 1 harus merupakan simbol kedua dari satu blok 01, dan setiap nol yang tidak diikuti satu dalam kata sah adalah blok 0. Pindai dari kiri: bila nol diikuti satu pilih B, selain itu A. Tidak ada kode yang dimulai dengan satu, sehingga pilihan tersebut terpaksa. Kegagalan prefix-free bukan bukti ambiguitas global.
+
+8. Mode awal huruf: X→A; S menukar ke angka; Y→3; X→2; S menukar ke huruf; Y→B. Hasil A32B, mode akhir huruf. X dapat berarti A atau 2 sesuai mode ketika X dibaca.
+
+9. $H=-4(1/4)\log_2(1/4)=2$ bit. Untuk kejadian pasti, $H=-1\log_2 1=0$.
+
+10. Awal $(f,\Delta f,\Delta^2 f)=(2,3,4)$. Pembaruan serentak:
+$(5,7,4)$, $(12,11,4)$, $(23,15,4)$. Jadi $f(1)=5,f(2)=12,f(3)=23$. Penting bahwa pembaruan $f$ memakai nilai beda lama.
+
+##### Kelompok 3
+
+11. $\exists x\in\mathbb N\,\forall y\in\mathbb N:\ \neg R(x,y)$.
+
+12. $S\circ R=\{(1,4),(2,5)\}$.
+
+13. $\{a,b,c\}$. $a$ dapat menuju $b,c$ dan kembali ke $a$; tidak ada busur keluar dari himpunan itu menuju $d$. Busur $d\to b$ arahnya masuk, bukan keluar.
+
+14. Jika $x+y=12$ sebelum langkah, sesudahnya $(x-1)+(y+1)=x+y=12$. Basis benar pada keadaan awal yang memenuhi syarat; induksi mempertahankan invarian.
+
+15. Ukuran $x\in\mathbb N$ turun satu ketika $x>0$. Setelah lima langkah mencapai $x=0$, loop selesai. Invarian memberi $y=12$. Keadaan akhir $(0,12)$.
+
+##### Kelompok 4
+
+16. Keadaan E (genap) dan O (ganjil). Awal dan menerima E. Simbol 0 mempertahankan keadaan, simbol 1 menukar E↔O.
+
+17. Awal E. Baca 1→O, 0→O, 1→E, 1→O, 1→E. Empat angka satu, diterima.
+
+18. Keadaan produk adalah pasangan $(q_A,q_B)$, keadaan awal pasangan awal, transisi pada setiap simbol menjalankan kedua transisi komponen. Terima tepat bila kedua komponen menerima. $\epsilon$ tidak diterima karena B menolak kata kosong.
+
+19. Epsilon-closure awal $\{p,q\}$. Membaca 1 menghasilkan $\{r\}$, yang menerima. Kata kosong tidak diterima karena himpunan awal tidak mengandung r.
+
+20. Untuk setiap $i\ge0$, prefiks $0^i$ harus dapat dibedakan dari $0^j$ bila $i\ne j$. Tambah kelanjutan $1^i$: $0^i1^i$ diterima, tetapi $0^j1^i$ tidak. DFA berhingga tidak bisa memiliki keadaan berbeda untuk tak hingga banyak prefiks, sehingga bahasa bukan reguler. Pembuktian pumping lemma yang memenuhi urutan kuantor juga diterima.
+
+##### Kelompok 5
+
+21. $S\Rightarrow0S1\Rightarrow00S11\Rightarrow0011$. Bahasa semua $0^m1^m$ dengan $m\ge0$, karena tiap penerapan aturan menambahkan satu nol kiri dan satu satu kanan.
+
+22. Bentuk $(a+a)*a$ dan $a+(a*a)$ menghapus kurung menjadi kata simbol sama, tetapi memiliki akar pohon berbeda (perkalian vs penjumlahan). Grammar memiliki dua pohon parse, sehingga ambigu untuk kata tersebut.
+
+23. Ya. Pada interval panjang satu, A menghasilkan posisi pertama a, C menghasilkan posisi kedua dan ketiga b. Pada interval 2–3, aturan $B\to CC$ menghasilkan bb; lalu $S\to AB$ menghasilkan abb. Maka entri S untuk interval penuh benar.
+
+24. Simpan penanda dasar. Pada fase a, push satu penanda untuk setiap a; ketika b pertama muncul masuk fase b dan pop satu per b; tolak jika pop melebihi penanda, atau a muncul setelah fase b. Terima pada akhir input jika tumpukan kembali tepat ke dasar (kata kosong juga diterima).
+
+25. Tidak. Masing-masing bahasa contoh bebas konteks (PDA dapat mencocokkan dua blok yang diperlukan dan mengabaikan batas jumlah blok lain). Irisannya $\{a^nb^nc^n:n\ge0\}$, yang bukan CFL menurut lemma pemompaan CFL atau pembuktian standar lain. Hasil ini cukup sebagai kontra-contoh ketertutupan irisan.
+
+##### Kelompok 6
+
+26. Dalam determinisme, pasangan keadaan aktif dan simbol yang dibaca menentukan paling banyak satu transisi berikut. Dua tindakan berbeda membuat langkah tak unik.
+
+27. Kepala berpindah melewati ketiga angka satu, membaca blank pada posisi berikut, menulis satu dan masuk keadaan berhenti. Pita menjadi 1111, yang merepresentasikan bilangan empat pada konvensi jumlah simbol.
+
+28. Parsial pada $\mathbb N$, karena tidak terdefinisi pada input ganjil. Bukan pemutus bahasa genap karena pada input ganjil tidak berhenti dengan penolakan. Dapat menjadi pengenal jika kondisi output penerimaan pada input genap ditetapkan.
+
+29. Ganti nama terikat: $(\lambda x.\lambda z.x)y\to_\beta\lambda z.y$. Variabel $y$ tetap bebas; hasil $\lambda y.y$ salah karena menangkap variabel bebas tersebut.
+
+30. Gunakan $a(x,0)=x$ (proyeksi) dan $a(x,t+1)=\operatorname{succ}(a(x,t))$. Rekursi primitif mengevaluasi langkah berhingga sesuai $t$, total dari fungsi dasar total. Minimalisasi tak terbatas mencari saksi paling kecil; jika tak ada saksi, pencarian tidak berhenti dan fungsi parsial. Ini tidak memengaruhi bukti totalitas kelas yang hanya memakai komposisi dan rekursi primitif.
+
+##### Kelompok 7
+
+31. Bentuk D yang pada masukan kode M menjalankan HALT(M,M), kemudian berulang tanpa henti bila prediksi berhenti, dan berhenti bila prediksi tidak berhenti. Jalankan D pada kode D sendiri. Jika prediksi berkata berhenti, D tidak berhenti; jika prediksi berkata tidak berhenti, D berhenti. Kontradiksi terhadap pemutus HALT.
+
+32. Pada input $x$, selang-seling satu langkah pengenal untuk $L$ dan satu langkah pengenal untuk $\overline L$. Tepat satu dari keduanya akan menerima pada input itu. Ketika pengenal $L$ menerima, terima; ketika pengenal komplemen menerima, tolak. Karena setiap input berada dalam salah satu bahasa, proses berhenti.
+
+33. Tidak dapat diputus. Jika B memiliki pemutus, hitung $f(x)$ lalu jalankan pemutus B. Ekuivalensi $x\in A\iff f(x)\in B$ memberi pemutus A, kontradiksi.
+
+34. Riwayat berhingga adalah data yang dapat diperiksa: periksa konfigurasi awal, tiap pasangan berurutan terhadap tabel transisi, dan keadaan menerima terakhir. Keberadaan riwayat yang tidak disediakan memerlukan pencarian dengan panjang tak terbatas; bila tidak ada, pencarian bisa terus berjalan. Jadi verifikasi kandidat berbeda dari keputusan keberadaan.
+
+35. Kode $2^3\cdot3^5\cdot5^7$, dengan eksponen merepresentasikan simbol. Faktorisasi prima unik memungkinkan decoding urutan eksponen. Kode riwayat merupakan catatan seluruh eksekusi; keluaran harus diekstraksi dari konfigurasi akhir melalui fungsi output yang ditentukan. Kode itu sendiri umumnya bukan nilai hasil.
+
+##### Kelompok 8
+
+36. $1023=2^{10}-1$, panjang sepuluh bit. Untuk panjang umum $n$, nilai terbesar $2^n-1$, sehingga biaya terburuk prosedur itu $\Theta(2^n)$. Ini bukan batas bawah semua algoritme bagi masalah.
+
+37. Untuk $n\ge1$, $4n^2\le4n^2+3n+7\le14n^2$. Ambil $c_1=4,c_2=14,n_0=1$.
+
+38. Sertifikat adalah penetapan nilai bagi tiap variabel. Panjang polinomial dalam ukuran rumus; evaluasi pohon rumus dan periksa apakah semua klausa benar dalam waktu polinomial. Pada masukan tidak tidak ada penetapan menerima. Ini menunjukkan SAT di NP, tidak menunjukkan SAT di luar P.
+
+39. $A\in P$ dari komposisi reduksi dan pemutus B. Jika A NP-complete dan B berada di NP, B NP-hard lewat transitivitas dan berada di NP, jadi NP-complete. Dengan B juga berada di P sebagaimana premis awal, kesimpulan bersyaratnya $P=NP$.
+
+40. $5\cdot6\cdot3^6=21870$ konfigurasi. Pemutus deterministik yang berhenti tidak dapat mengulang konfigurasi nonakhir, karena kelanjutan akan sama dan menciptakan pengulangan tak berhenti. Batas jumlah konfigurasi memberi batas waktu untuk model dan daerah yang ditetapkan.
+
+##### Kelompok 9
+
+41. Bukti pemetaan konkret-abstrak, mekanisme kausal yang mempertahankan transisi, dan perilaku pada masukan/keadaan alternatif yang relevan. Satu set jejak bisa cocok secara kebetulan tanpa organisasi implementasi.
+
+42. Contoh rangkaian logika AND dapat direalisasikan sakelar elektrik atau mekanisme pengalih lain. Harus ada kode untuk 0/1, aturan kombinasi input-output, dan perilaku konkret yang sesuai tabel benar untuk semua input dalam kondisi operasi, bukan sekadar bahan sama.
+
+43. Sistem dapat direpresentasikan melalui simulasi matematika tanpa menjalankan aturan komputasi pada medium-independent vehicle yang memiliki fungsi komputasi. Dalam pendekatan Piccinini, mekanisme komputasi memiliki fungsi dan organisasi yang memproses pembawa keadaan sesuai aturan. Contoh simulasi badai atau benda yang bergerak; simulasi dapat menghitung perilakunya, tetapi ini belum evidence bahwa badai atau benda mengeksekusi algoritme simulasi.
+
+44. Fungsi yang dimaksud berdasarkan rancangan adalah AND. Kerusakan membuat operasi aktual berbeda, sehingga terjadi miscomputation relatif terhadap fungsi tersebut. Mengubah label menjadi OR hanya karena kerusakan menutupi perbedaan fungsi normatif dan perilaku aktual.
+
+45. XOR $=(a\land\neg b)\lor(\neg a\land b)$. Pada 00: 0, 01: 1, 10: 1, 11: 0. Ini membuktikan tabel logika, bukan delay perangkat; realisasi dan pengukuran timing diperlukan.
+
+##### Kelompok 10
+
+46. Empat pasangan sama mungkin, sehingga $H(X,Y)=2$ bit. Independensi memberi $H(X|Y)=H(X)=1$ bit, dan $I(X;Y)=H(X)-H(X|Y)=0$.
+
+47. Peluang output benar $0{,}9$. Dengan input adil dan flip yang tidak bergantung nilai input, output juga adil, entropi satu bit. Galat mayoritas tiga pengiriman independen adalah $3(0{,}1)^2(0{,}9)+(0{,}1)^3=0{,}028$.
+
+48. Dalam kondisi ideal standar reset logis bit tak diketahui seragam, batas Landauer adalah $k_B T\ln2$ kalor minimal yang dilepas ke lingkungan. Batas mengasumsikan proses dan kondisi termodinamika yang sesuai; energi keseluruhan perangkat juga mencakup kontrol, transmisi, kerja lain dan rugi fisik. Ini bukan biaya pasti setiap operasi logika.
+
+49. Sinyal sensor membawa informasi natural lewat korelasi yang andal (dapat probabilistik) terhadap hujan. Tulisan membawa representational meaning melalui konvensi, dan bisa salah. Shannon mengukur peluang/ketidakpastian distribusi sinyal atau tulisan, tidak langsung mengukur kebenaran isi atau maknanya.
+
+50. Dua bit memberi domain empat input; fungsi deterministik total pada domain ini dapat direpresentasikan oleh tabel kebenaran dan rangkaian Boolean. Jaringan biologis kontinu belum tentu memiliki abstraksi digit dan aturan yang sesuai; perlu evidence fungsi, dinamika, pembawa dan input-output yang relevan. Trainability berarti parameter dapat berubah melalui pelatihan, bukan bukti jaringan saat inferensi menafsirkan instruksi tersimpan.
+
+##### Kelompok 11
+
+51. Pada masukan ya, peluang semua lima ulangan menolak paling banyak $2^{-5}=1/32$. Pada masukan tidak, tidak pernah ada penerimaan salah, sehingga galat nol. RP menggunakan distribusi probabilitas dan batas galat; NTM menerima jika ada cabang menerima tanpa penetapan peluang.
+
+52. Batas bawah $\max(\lceil72/8\rceil,9)=9$. Batas atas rakus tajam $72/8+(1-1/8)9=9+63/8=16{,}875$. Karena waktu bulat, paling banyak 16 putaran. Batas tidak menentukan waktu tepat.
+
+53. Masing-masing $1/2$ pada basis standar. Keadaan adalah $|-\rangle$, sehingga $H|-\rangle=|1\rangle$. Tanda minus adalah fase relatif yang tidak mengubah distribusi ukur langsung, tetapi mengubah interferensi setelah gerbang H.
+
+54. Simulasi klasik ruang polinomial untuk sirkuit BQP efektif memberi pemutus klasik (mungkin waktu eksponensial). Itu tidak membuktikan algoritme klasik waktu polinomial atau $BQP\subseteq BPP$. Komputabilitas berbeda dari efisiensi.
+
+55. Bold membahas semua proses fisik; modest membahas fungsi yang dapat dihitung melalui proses yang bisa digunakan pengamat berhingga; extended membahas efisiensi simulasi (misal overhead polinomial klasik). Supertask ideal menambahkan penyelesaian langkah tak hingga pada waktu berhingga dan pembacaan limit sebagai asumsi; belum ada evidence keterbacaan, constructibility dan reliabilitas fisik yang mengikutinya hanya dari deret waktu.
+
+##### Kelompok 12
+
+56. Data 110 mempunyai dua angka satu. Target OK0. Sebelum $c$, $Q_E$; setelah $c,0,e$ menjadi $Q_{CE},Q_{PE},Q_{FE}$.
+
+57. Misalnya data kosong dan penutup ganda ditolak. Kerusakan dua bit data yang mengubah 00 menjadi 11 mungkin lolos karena paritas sama; klaim ini mengasumsikan format tetap sah dan pemeriksa tidak berubah.
+
+58. Dua penanda aktif melanggar invarian representasi one-hot, sehingga kondisi konkret tidak mewakili satu keadaan abstrak pada bukti. Tetapkan deteksi kode tidak sah, aturan pemulihan/error, timing perubahan penanda dan stimulus gangguan; uji realisasi itu. Tabel formal sehat tidak menjadi salah hanya karena representasi fisik gagal.
+
+59. Konstanta dapat diberikan sebagai sumber informasi oracle yang sudah tersedia pada model; pembacaan digit eksak mengambil informasi yang dianugerahkan itu, tidak menghasilkan konstanta dari algoritme efektif biasa. Kriteria relevan antara lain keterbacaan input-output dan keterbangunan fisik dengan presisi yang diperlukan; aturan target independen, kemampuan memilih indeks serta reliabilitas juga perlu.
+
+60. Proses dapat efektif menghasilkan keluaran aktual, tetapi klaim "menyelesaikan optimasi secara tepat" mensyaratkan keluaran optimal pada seluruh input yang sah. Heuristik tidak memenuhi jaminan itu meskipun berguna. Tidak ada fungsi baru yang terbukti efektif tetapi tak Turing-computable; target dan keluaran aktual harus dibedakan.
+
+#### Kunci Bagian B dan rubrik kasus
+
+Setiap subbagian bernilai dua poin: satu untuk pernyataan/hasil yang tepat, satu untuk alasan atau derivasi yang diminta. Jumlah sepuluh poin per kasus.
+
+##### Kasus I
+
+I.a. A pada mode 0→0; T menukar ke mode 1; A→1, B→0; T menukar ke mode 0; B→1. F penutup. Keluaran data 0101, dua angka satu, paritas nol.
+
+I.b. Gunakan keadaan aktif $(m,p,h)$, dengan mode $m\in\{0,1\}$, paritas $p\in\{0,1\}$, indikator sudah ada data $h\in\{0,1\}$. Tambahkan keadaan selesai $F_0,F_1$ yang mengingat paritas dan keadaan gagal D. Awal $(0,0,0)$. Ini rancangan dengan paling banyak sebelas keadaan (delapan triple dan tiga tambahan), tidak mengklaim jumlah minimum yang mungkin.
+
+I.c. Pada keadaan aktif, T mengganti $m\leftarrow1-m$ tanpa mengubah lainnya. A mengeluarkan bit $b=m$, B mengeluarkan $b=1-m$. Untuk keduanya perbarui $p\leftarrow(p+b)\bmod2$ dan $h\leftarrow1$. F mengakhiri ke $F_p$ jika $h=1$, selain itu D. Setelah $F_p$, simbol tambahan membawa ke D, dan D menyerap. Akhir masukan hanya memberi status sah dan paritas jika berada pada $F_p$; keadaan aktif atau D memberi status tidak sah. Jika peranti juga mengeluarkan data decode sambil membaca, data yang sudah dikeluarkan sebelum kesalahan harus diberi status INVALID, atau disimpan sampai validasi pada lapisan lain; jangan menganggap output streaming dibatalkan secara fisik. Dengan demikian output akhir yang diverifikasi adalah status/paritas, dan perhitungan data dapat diperiksa dari jejak.
+
+I.d. Basis $(0,0,0)$ mewakili mode huruf nol, paritas kosong nol, belum ada keluaran. T tepat menukar mode tanpa menghasilkan bit. A/B menghasilkan bit sesuai mode, sehingga penjumlahan modulo dua memperbarui paritas dan $h$ menjadi satu. Induksi memberi makna tuple pada prefiks. F pada $h=0$ menolak data kosong, F pada $h=1$ pindah ke status final. Semua simbol berikutnya menolak karena spesifikasi satu bingkai.
+
+I.e. Negatif format: TF (tidak ada bit keluaran, ERR) dan AF B (simbol tambahan sesudah F, ERR; gunakan kata AFB tanpa spasi). Positif pembeda mode: TAF mengeluarkan 1 dan paritas satu; tanpa penukaran, AF mengeluarkan 0 dan paritas nol. Positif tersebut menguji kesalahan interpretasi mode, negatif menguji format. Satu jejak abstrak cocok tidak menunjukkan setiap transisi perangkat fisik memenuhi aturan, timing dan kondisi alternatif.
+
+##### Kasus II
+
+II.a. Simpul terjangkau $\{s,a,b,t\}$, jadi jawaban ya. $c$ tidak terjangkau dari $s$ karena satu busurnya hanya menuju $s$.
+
+II.b. Tandai $s$. Ulangi pemeriksaan semua pasangan $(u,w)$; jika $u$ bertanda dan ada busur $u\to w$, tandai $w$. Invarian: $s$ terjangkau oleh lintasan panjang nol; tanda baru memperpanjang lintasan dari simpul yang telah terjangkau melalui satu busur.
+
+II.c. Setelah sapuan tanpa tanda baru, tidak ada busur dari simpul bertanda ke simpul tidak bertanda. Induksi sepanjang lintasan dari $s$ memberi bahwa setiap ujung lintasan bertanda. Setiap sapuan yang mengubah tanda menambah paling sedikit satu simpul, jumlah simpul berhingga, sehingga proses berhenti.
+
+II.d. Satu sapuan memeriksa $v^2$ pasangan; paling banyak $v$ sapuan termasuk sapuan terakhir tanpa perubahan, memberi $O(v^3)$. Matriks eksplisit memiliki ukuran sedikitnya $v^2$ simbol adjacency; pengodean indeks dan pemeriksaan yang digunakan mempunyai overhead polinomial. Maka prosedur waktu polinomial memberi keanggotaan P.
+
+II.e. Sertifikat berupa urutan semua simpul dengan $s$ pertama dan $t$ terakhir. Periksa jumlah, tidak ada pengulangan, pasangan berurutan punya busur. Semua polinomial dalam ukuran graf eksplisit. Menelusuri seluruh permutasi memberi batas atas bagi prosedur pencarian itu; belum menunjukkan tidak ada prosedur lebih cepat. Masalah berbeda dari keterjangkauan biasa.
+
+##### Kasus III
+
+III.a. Pasangan bit punya empat nilai seragam, $H(a,b)=2$ bit. XOR bernilai 0 pada 00 dan 11, 1 pada 01 dan 10, sehingga $H(q)=1$ bit.
+
+III.b. Tidak invertibel, misalnya 00 dan 11 sama-sama memberi 0.
+
+III.c. Target diganti menjadi $c\oplus a\oplus b$, sedangkan input asli tetap. Terapkan pemetaan sama dua kali:
+
+```math
+(c\oplus a\oplus b)\oplus a\oplus b=c.
+```
+
+Karena XOR bit dengan dirinya menghasilkan nol, ini invers diri. Dengan ancilla $c=0$, keluaran ketiga benar-benar $q$.
+
+III.d. H pertama memberi $(|000\rangle+|100\rangle)/\sqrt2$. CNOT dari qubit pertama ke ketiga mengubah 100→101, sehingga $(|000\rangle+|101\rangle)/\sqrt2$. Hasil 000 dan 101 masing-masing peluang $1/2$, enam string lainnya nol.
+
+III.e. Reversibel logis berarti pemetaan keadaan satu-satu; perangkat tetap memerlukan sumber daya fisik untuk kontrol, komunikasi dan mengatasi gangguan. Tidak ada klaim energi total nol. Satu pengukuran basis memilih satu string dengan peluang kuadrat modulus amplitudo, bukan menampilkan semua amplitudo. Interferensi adalah proses sebelum mengukur.
+
+##### Kasus IV
+
+IV.a. Target independen adalah fungsi indikator berhenti untuk program dan input yang dikodekan. Model diberi konstanta real eksak yang telah mengandung semua jawaban dan operasi membaca digit secara eksak unit-cost. Ini sumber daya melampaui model efektif klasik.
+
+IV.b. Jika akses digit dan pengodean diasumsikan benar untuk setiap indeks, model secara kondisional mengembalikan nilai HALT. Lima contoh simulasi numerik hanya menunjukkan keluaran pada lima kasus atau kondisi terbatas; tidak membuktikan konstanta tak komputabel dapat dibangun, presisi tidak terbatas tersedia, dan operasi bekerja semua kasus.
+
+IV.c. Misalnya readability: apakah digit jauh dapat dibaca andal dan hasil akhir dikenali? Constructibility: bagaimana konstanta tak komputabel dipersiapkan secara fisik? Settability: apakah indeks arbitrer dapat dipilih? Reliability: apakah galat kendali/ukur merusak bit? Repeatability: apakah pembacaan pada alat yang relevan dapat diulang? Target HALT sendiri independen, tetapi syarat lainnya belum didukung. Minimal tiga dengan implikasi konkret sudah cukup.
+
+IV.d. Matematis CT membatasi prosedur efektif biasa; pemberian konstanta/oracle tak komputabel adalah perubahan asumsi, bukan prosedur efektif klasik. Modest CT akan ditentang oleh perangkat yang sungguh menghasilkan HALT dan memenuhi usability, bukan hanya model. Extended CT menanyakan overhead polinomial simulasi; di sini masalah utama bahkan menyangkut komputabilitas, dan biaya satu akses eksak adalah asumsi, bukan hasil kinerja.
+
+IV.e. Contoh pernyataan jujur: "Model ideal yang mengasumsikan konstanta real dengan bit HALT dan akses digit eksak dapat mengembalikan target tersebut secara kondisional. Simulasi terbatas pada lima masukan menghasilkan hasil yang dilaporkan. Keterbangunan konstanta, pembacaan presisi arbitrer, reliabilitas seluruh input, dan refutasi tesis fisik belum ditunjukkan." Tidak menyatakan adanya perangkat fisik atau refutasi tesis matematis.
+
+#### Setelah evaluasi
+
+Catat skor kelompok secara terpisah. Bila skor belum memenuhi ambang, fokus pada unit yang relevan dan kerjakan ulang soal dengan data baru; jangan hanya menghafal jawaban. PCO01–03 menguji definisi, representasi dan bukti dasar; PCO04–07 menguji mesin, bahasa dan ketakterputusan; PCO08–11 menguji sumber daya, fisika, informasi dan model lanjutan; PCO12 serta kasus integratif menguji kemampuan memadukan seluruhnya.
+
+Sumber evaluasi adalah kompetensi aktual pada peta PCO-v1: K1 Turing, K2/K2a Chalmers, K3 Piccinini, K4 Shannon, K5 Computer History Museum, K6 Mathematics for Computer Science, K7 catatan resmi MIT 18.404J, K8 Pitts–Kohn, K9 Shannon 1938, K10 Landauer, K11 Bennett, K12 von Neumann (bagian relevan), K13 CMU Scheduling, K14 Arora–Barak, K15 Watrous IBM Quantum Learning, K16 MIT 6.845, K17 Piccinini 2015, K18 Petzold edisi pertama (sampel yang benar-benar tersedia). Locator dan batas akses dicatat di [COVERAGE.md](books/principles-of-computation/COVERAGE.md) dan [REFERENCES.md](REFERENCES.md). Soal dan kasus seluruhnya baru. Tidak ada klaim pembacaan buku penuh yang tidak tersedia, dan kelulusan ujian tidak mengesahkan klaim perangkat keras yang belum diuji.
 
 ## Referensi
 

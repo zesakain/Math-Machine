@@ -1,6 +1,6 @@
 # Cakupan Principles of Computation
 
-**PCO-v1 — 129 unit pedagogis dalam 12 bab; 126/129 unit memiliki naskah dan bukti.** Penyebut ini adalah peta kompetensi domain yang ditentukan, bukan klaim seluruh isi setiap buku tersedia. Peta awal 88 diperluas sebelum pembekuan setelah pemilik mengunggah Piccinini 2015 dan Petzold 2000: tambahan 41 unit bersumber pada bagian aktual Piccinini dan Petzold Ch3. Unit yang belum ditulis tidak dianggap selesai. Naskah baru harus dibaca ulang sesuai locator sebelum penutupan. Tidak ada penambahan hitungan 942 unit matematika.
+**PCO-v1 — 129 unit pedagogis dalam 12 bab; 129/129 unit memiliki naskah dan bukti.** Penyebut ini adalah peta kompetensi domain yang ditentukan, bukan klaim seluruh isi setiap buku tersedia. Peta awal 88 diperluas sebelum pembekuan setelah pemilik mengunggah Piccinini 2015 dan Petzold 2000: tambahan 41 unit bersumber pada bagian aktual Piccinini dan Petzold Ch3. Seluruh unit yang didefinisikan memiliki naskah, latihan atau asesmen, dan bukti pada ledger. Penutupan ini berlaku menurut lingkup sumber terpilih, bukan klaim membaca setiap halaman dari semua rujukan. Koreksi selanjutnya harus mempertahankan locator dan audit. Tidak ada penambahan hitungan 942 unit matematika.
 
 ## Ringkasan
 
@@ -12,13 +12,13 @@
 | PCO04 — Mesin keadaan berhingga dan bahasa reguler | 10 | 10 | 0 |
 | PCO05 — Tata bahasa dan PDA | 8 | 8 | 0 |
 | PCO06 — Mesin Turing dan model ekuivalen | 12 | 12 | 0 |
-| PCO07 — Komputabilitas, universalitas dan ketakterputusan | 12 | 10 | 2 |
+| PCO07 — Komputabilitas, universalitas dan ketakterputusan | 12 | 12 | 0 |
 | PCO08 — Kompleksitas sumber daya | 9 | 9 | 0 |
 | PCO09 — Medium, mekanisme dan komponen komputasi | 25 | 25 | 0 |
 | PCO10 — Informasi, fisika dan jaringan | 10 | 10 | 0 |
 | PCO11 — Paralel, probabilistik, kuantum dan tesis fisik | 15 | 15 | 0 |
-| PCO12 — Sintesis dan gerbang akhir | 6 | 5 | 1 |
-| **Total** | **129** | **126** | **3** |
+| PCO12 — Sintesis dan gerbang akhir | 6 | 6 | 0 |
+| **Total** | **129** | **129** | **0** |
 
 ## Peta unit dan sumber
 
@@ -118,8 +118,8 @@
 | PCO07.08 | Post Correspondence Problem | K7 L10 pp9–14; local rewrite proof and MPCP→PCP enrichment | Terbit: [Naskah](ch07-01b-undecidable-problems.md) |
 | PCO07.09 | Universalitas tata bahasa dan transfer ketakterputusan | K7 L10 pp11–14; K7 L11 pp3–5; history validator enrichment | Terbit: [Naskah](ch07-01b-undecidable-problems.md) |
 | PCO07.10 | Teorema rekursi dan batas logika formal | K7 L11 pp3–12; K1 §§8–11 pp246–248,259–263; K17 Appendix pp284–285 | Terbit: [Naskah](ch07-01b-undecidable-problems.md) |
-| PCO07.11 | Pengodean Gödel dan predikat sejarah komputasi | K17 Appendix §2.4 pp284–285 | Rencana; perlu bukti |
-| PCO07.12 | Fungsi universal melalui minimalisasi sejarah | K17 Appendix §2.5 pp285, §2.6 pp285–286 | Rencana; perlu bukti |
+| PCO07.11 | Pengodean Gödel dan predikat sejarah komputasi | K17 Appendix §2.4 pp284–285; K8 Ch8 pp50–53 | Terbit: [Naskah](ch07-02-godel-history.md) |
+| PCO07.12 | Fungsi universal melalui minimalisasi sejarah | K17 Appendix §§2.5–2.6,3 pp285–286; K8 Ch8 pp50–53 | Terbit: [Naskah](ch07-02-godel-history.md) |
 
 ### PCO08 — Kompleksitas sumber daya
 
@@ -207,7 +207,7 @@
 | PCO12.01 | Sintesis: spesifikasi, representasi dan kemampuan mesin | K1–K18 selected sections referenced PCO01–11; synthesis | Terbit: [Naskah](ch12-01a-synthesis-design-audit.md) |
 | PCO12.02 | Perancangan mesin kecil, bukti dan uji masukan | K2a §2; K5; K6 §5.4; K7 L1–7; K18 Ch3 pp15–21; synthesis | Terbit: [Naskah](ch12-01a-synthesis-design-audit.md) |
 | PCO12.03 | Audit hipotesis, klaim komputabilitas dan batas fisik | K1 §9; K2/K3; K4/K9/K10; K7 L8–24; K17 Ch15–16; audit | Terbit: [Naskah](ch12-01a-synthesis-design-audit.md) |
-| PCO12.04 | Evaluasi akhir Principles of Computation | K1–K18 bagian aktual dipetakan; final assessment orisinal | Rencana; perlu bukti |
+| PCO12.04 | Evaluasi akhir Principles of Computation | K1–K18 bagian aktual dipetakan; final assessment orisinal | Terbit: [Naskah](ch12-03-final-assessment.md) |
 | PCO12.05 | Evaluasi mekanisme dan batas konsep komputasi | K17 Epilogue pp274–276; Ch7 pp141–151 | Terbit: [Naskah](ch12-02-mechanism-and-heuristics.md) |
 | PCO12.06 | Prosedur efektif, heuristik dan tesis yang bukan teorema | K17 Appendix §§1,3 pp277–278,286 | Terbit: [Naskah](ch12-02-mechanism-and-heuristics.md) |
 
@@ -241,3 +241,7 @@ K18 Charles Petzold, *Code* edisi pertama Microsoft Press 2000, 400 halaman menu
 | Ch25 364–382 | Grafik dan arsitektur tampilan | Daftar isi/errata saja; perlu teks aktual |
 
 Buku Sipser 3e lengkap belum tersedia. K7 merupakan catatan asli kursus MIT 18.404, bukan substitusi audit buku penuh. Peta ini menjaga definisi lingkup PCO: detail bit mesin, kelistrikan, transistor, ISA, compiler dan data struktur tidak dihitung sebagai unit selesai PCO. Sumber rencana pada domain berikutnya tidak diklaim sudah dibaca. Bukti masing-masing unit dapat diperiksa di `coverage-evidence.json`, dan [register sumber](../../REFERENCES.md).
+
+## Gerbang penguasaan
+
+[Evaluasi akhir](ch12-03-final-assessment.md) memuat 60 soal (12 kelompok × 5), 4 kasus integratif dengan 20 subbagian, solusi dan rubrik. Ambang yang disarankan 176/220, minimal 11/15 tiap kelompok dan 7/10 tiap kasus. Kelengkapan penulisan tidak sama dengan kelulusan pembaca. Enam domain memiliki ledger ketat masing-masing; lima matematika 942/942 serta PCO-v1 129/129. Domain berikutnya belum dimulai.

@@ -1515,5 +1515,41 @@
       }
     ],
     "audit": "Recursion theorem fixed point construction, MIN_TM proof, sound effective representable incompleteness and distinction from Gödel completeness. 50+10 solved package and proof checked."
+  },
+  "PCO12.04": {
+    "source_pages": [
+      "K1–K18 bagian aktual dipetakan; final assessment orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch12-03-final-assessment.md",
+        "heading": "PCO12.04 — Evaluasi akhir Principles of Computation"
+      }
+    ],
+    "audit": "60 original mixed questions across 12 chapters and 4 integration cases/20 scored subparts, separate solution+rubric, 220 total threshold 176/220, >=11/15 per chapter group, >=7/10 per case; exact numeric independent checks and epistemic constraints."
+  },
+  "PCO07.11": {
+    "source_pages": [
+      "K17 Appendix §2.4 pp284–285; K8 Ch8 pp50–53"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-02-godel-history.md",
+        "heading": "PCO07.11 — Pengodean Gödel dan predikat sejarah komputasi"
+      }
+    ],
+    "audit": "Explicit Gödel prime powers, PR bounded divisibility, factor exponents, prime enumeration, canonical contiguous list, decoder and PR program+configuration validation; original 50+10 with solved keys."
+  },
+  "PCO07.12": {
+    "source_pages": [
+      "K17 Appendix §§2.5–2.6,3 pp285–286; K8 Ch8 pp50–53"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-02-godel-history.md",
+        "heading": "PCO07.12 — Fungsi universal melalui minimalisasi sejarah"
+      }
+    ],
+    "audit": "History predicate all transitions including unchanged cells, input/terminal checks, witness iff halt, μ explicit zero convention and nested U_out PR extraction, diagonal; correct K17 b_k and source projection, 50+10 solved package."
   }
 }

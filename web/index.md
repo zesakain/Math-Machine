@@ -2,7 +2,7 @@
 
 ## Dari matematika ke prinsip komputasi
 
-Buku ajar terbuka, dengan penjelasan bahasa Indonesia yang berangkat dari prinsip pertama. Lima domain matematika selesai sesuai peta cakupannya; kini Principles of Computation mulai membangun jembatan dari objek matematika menuju mesin yang merealisasikannya.
+Buku ajar terbuka, dengan penjelasan bahasa Indonesia yang berangkat dari prinsip pertama. Lima domain matematika selesai sesuai peta cakupannya; Principles of Computation juga telah selesai menurut peta PCO-v1, membangun jembatan dari objek matematika menuju mesin yang merealisasikannya.
 
 **Mulai dari [Basic Math](basic-math/index.md)** apabila belum menyelesaikan aritmetika, aljabar elementer dan geometri.
 
@@ -38,6 +38,6 @@ Buku ajar terbuka, dengan penjelasan bahasa Indonesia yang berangkat dari prinsi
 
 Setiap bab mengajarkan istilah dan asal-usulnya, intuisi, epistemologi, batas definisi, derivasi langkah demi langkah, contoh, latihan, dan evaluasi penguasaan.
 
-[Kurikulum lengkap fase matematika](curriculum.md) · [Kredit akademik dan referensi](references.md) · [Daftar isi naskah utuh dan unduhan offline](book.md)
+[Kurikulum lengkap](curriculum.md) · [Kredit akademik dan referensi](references.md) · [Daftar isi naskah utuh dan unduhan offline](book.md)
 
-**Kelima domain telah mempunyai naskah lengkap menurut peta cakupan masing-masing: 942/942 entri atau unit.** [Basic Math 255/255](basic-math/coverage.md) · [Precalculus 148/148](precalculus/coverage.md) · [Calculus I 147/147](calculus-1/coverage.md) · [Linear Algebra 147/147](linear-algebra/coverage.md) · [Calculus II 245/245](calculus-2/coverage.md). [Evaluasi akhir Calculus II dengan 96 soal dan empat tantangan](calculus-2/ch24-01e-final-mastery.md) siap dipakai. Kelengkapan naskah tidak otomatis berarti penguasaan pembaca. Fase komputasi sudah dibuka atas arahan pemilik. [Peta dan bukti Principles of Computation](principles-of-computation/coverage.md) mencatat unit yang benar-benar ditulis, sementara domain berikutnya masih direncanakan.
+**Kelima domain telah mempunyai naskah lengkap menurut peta cakupan masing-masing: 942/942 entri atau unit.** [Basic Math 255/255](basic-math/coverage.md) · [Precalculus 148/148](precalculus/coverage.md) · [Calculus I 147/147](calculus-1/coverage.md) · [Linear Algebra 147/147](linear-algebra/coverage.md) · [Calculus II 245/245](calculus-2/coverage.md). [Evaluasi akhir Calculus II dengan 96 soal dan empat tantangan](calculus-2/ch24-01e-final-mastery.md) siap dipakai. Kelengkapan naskah tidak otomatis berarti penguasaan pembaca. **[Principles of Computation 129/129](principles-of-computation/coverage.md)** mencatat seluruh unit yang telah memiliki naskah menurut peta PCO-v1. [Evaluasi akhir: 60 soal dan 4 kasus integratif, rubrik serta solusi](principles-of-computation/ch12-03-final-assessment.md). Sumber yang tidak dapat dibaca lengkap tetap ditandai, dan domain komputasi berikutnya belum dimulai.

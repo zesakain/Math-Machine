@@ -26,7 +26,22 @@ for key, entry in evidence.items():
     for record in entry['manuscript']:
         path = (root / record['path']).resolve()
         assert path.is_relative_to(base) and path.is_file(), f'{key}: invalid manuscript path'
+        assert record['heading'] == units[key]['heading'], f'{key}: evidence heading differs from map'
         assert '## ' + record['heading'] in path.read_text().splitlines(), f'{key}: heading missing'
+# Every authored unit H2 must correspond to exactly one mapped evidence heading.
+authored = {}
+for chapter in sorted(base.glob('ch*.md')):
+    for line in chapter.read_text().splitlines():
+        match = re.fullmatch(r'## (PCO\d{2}\.\d{2}) — (.+)', line)
+        if match:
+            key = match.group(1)
+            assert key in evidence, f'{chapter}: unrecorded unit {key}'
+            assert key not in authored, f'{key}: duplicate authored unit'
+            assert line == '## ' + units[key]['heading'], f'{chapter}: heading drift'
+            authored[key] = chapter.relative_to(root).as_posix()
+assert set(authored) == set(evidence), 'Authored heading/evidence coverage mismatch'
+for key, path in authored.items():
+    assert any(r['path'] == path for r in evidence[key]['manuscript']), f'{key}: evidence manuscript mismatch'
 coverage = (base / 'COVERAGE.md').read_text()
 rows = re.findall(r'^\| (PCO\d{2}\.\d{2}) \| (.*?) \| (.*?) \| (.*?) \|$', coverage, flags=re.M)
 assert len(rows) == len(units) and {r[0] for r in rows} == expected
