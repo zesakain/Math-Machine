@@ -7,6 +7,7 @@ Tidak ada prasyarat bahasa C. Gunakan konsep fungsi, relasi, bilangan, induksi, 
 ## Naskah yang sudah tersedia
 
 - [Bab 1.1 — Apa yang dimaksud dengan komputasi?](ch01-01-computation.md): empat unit, 24 latihan dan 10 evaluasi penguasaan dengan pembahasan.
+- [Bab 2.1 — Abstraksi, representasi, informasi dan mesin penghitung](ch02-01-representation.md): enam unit, 36 latihan dan 12 evaluasi dengan pembahasan, termasuk jembatan Difference Engine dan bukti beda hingga.
 - [Peta dan bukti cakupan](COVERAGE.md): membedakan bagian yang sudah diaudit, rencana baca, dan yang belum tersedia.
 
 ## Rencana domain

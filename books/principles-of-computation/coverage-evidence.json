@@ -51,5 +51,78 @@
       }
     ],
     "audit": "Membedakan alat bantu, mekanisme khusus, perangkat terprogram dan universal ideal; model terbatas versus bahan fisik, posisi filosofis tidak disamakan. Latihan 20–22 serta evaluasi 9–10; bukti universalitas disimpan bab lanjut."
+  },
+  "PCO02.01": {
+    "source_pages": [
+      "K2a §2 (teks penulis, implementasi fisik)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch02-01-representation.md",
+        "heading": "PCO02.01 — Abstraksi, objek dan pembawa representasi"
+      }
+    ],
+    "audit": "Abstraksi tingkat data/pola/fisik; paritas sebagai abstraksi yang cukup/tidak cukup; latihan 1–3, E1. Derivasi/kunci orisinal diperiksa; sumber aktual bagian terkait, tidak mengklaim seluruh buku."
+  },
+  "PCO02.02": {
+    "source_pages": [
+      "K1 §§1–2 hlm. 231–233",
+      "K4 Pendahuluan dan §1, reprint hlm. 1–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch02-01-representation.md",
+        "heading": "PCO02.02 — Simbol, alfabet, kata dan makna"
+      }
+    ],
+    "audit": "Alfabet/kata kosong dan counting n, konkatenasi/asosiatif, sintaks/semantik; latihan 4–6, E2. Derivasi/kunci orisinal diperiksa; sumber aktual bagian terkait, tidak mengklaim seluruh buku."
+  },
+  "PCO02.03": {
+    "source_pages": [
+      "K4 Pendahuluan dan §1, reprint hlm. 1–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch02-01-representation.md",
+        "heading": "PCO02.03 — Pengodean, pembacaan balik dan ambiguitas"
+      }
+    ],
+    "audit": "Full roundtrip iff injective proof, counting fixed length, ambiguity and prefix-free proof; latihan 7–12, E3–4. Derivasi/kunci orisinal diperiksa; sumber aktual bagian terkait, tidak mengklaim seluruh buku."
+  },
+  "PCO02.04": {
+    "source_pages": [
+      "K2a §2 (teks penulis, implementasi fisik)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch02-01-representation.md",
+        "heading": "PCO02.04 — Kesetaraan representasi dan operasi yang dilestarikan"
+      }
+    ],
+    "audit": "Translation inverses, commutative operation and quotient well-defined iff proof; latihan 13–18, E5–6. Derivasi/kunci orisinal diperiksa; sumber aktual bagian terkait, tidak mengklaim seluruh buku."
+  },
+  "PCO02.05": {
+    "source_pages": [
+      "K4 Pendahuluan dan §6, reprint hlm. 1–2, 10–12"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch02-01-representation.md",
+        "heading": "PCO02.05 — Informasi sebagai jumlah kemungkinan dan ketidakpastian"
+      }
+    ],
+    "audit": "Counting bit capacity and conditional valid patterns, entropy definition and log inequality bound proof; latihan 19–24 E7–8. Derivasi/kunci orisinal diperiksa; sumber aktual bagian terkait, tidak mengklaim seluruh buku."
+  },
+  "PCO02.06": {
+    "source_pages": [
+      "K5 Principle of the Difference Engines (bagian web museum)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch02-01-representation.md",
+        "heading": "PCO02.06 — Mesin beda hingga sebagai jembatan matematika dan komputasi"
+      }
+    ],
+    "audit": "Actual CHM backward difference versus original forward synchronous example, induction squares and n²+2n, higher difference polynomial, finite range and modular contrast; latihan 25–36 E9–12. Derivasi/kunci orisinal diperiksa; sumber aktual bagian terkait, tidak mengklaim seluruh buku."
   }
 }

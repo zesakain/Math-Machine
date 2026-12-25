@@ -34,6 +34,49 @@
         "K2 hlm. 400",
         "K1 §6 pembuka hlm. 241–242"
       ]
+    },
+    {
+      "id": "PCO02.01",
+      "heading": "PCO02.01 — Abstraksi, objek dan pembawa representasi",
+      "source_pages": [
+        "K2a §2 (teks penulis, implementasi fisik)"
+      ]
+    },
+    {
+      "id": "PCO02.02",
+      "heading": "PCO02.02 — Simbol, alfabet, kata dan makna",
+      "source_pages": [
+        "K1 §§1–2 hlm. 231–233",
+        "K4 Pendahuluan dan §1, reprint hlm. 1–4"
+      ]
+    },
+    {
+      "id": "PCO02.03",
+      "heading": "PCO02.03 — Pengodean, pembacaan balik dan ambiguitas",
+      "source_pages": [
+        "K4 Pendahuluan dan §1, reprint hlm. 1–4"
+      ]
+    },
+    {
+      "id": "PCO02.04",
+      "heading": "PCO02.04 — Kesetaraan representasi dan operasi yang dilestarikan",
+      "source_pages": [
+        "K2a §2 (teks penulis, implementasi fisik)"
+      ]
+    },
+    {
+      "id": "PCO02.05",
+      "heading": "PCO02.05 — Informasi sebagai jumlah kemungkinan dan ketidakpastian",
+      "source_pages": [
+        "K4 Pendahuluan dan §6, reprint hlm. 1–2, 10–12"
+      ]
+    },
+    {
+      "id": "PCO02.06",
+      "heading": "PCO02.06 — Mesin beda hingga sebagai jembatan matematika dan komputasi",
+      "source_pages": [
+        "K5 Principle of the Difference Engines (bagian web museum)"
+      ]
     }
   ]
 }
