@@ -316,5 +316,329 @@
       }
     ],
     "audit": "State equivalence/refinement/minimization and Myhill–Nerode proof enrichment Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO05.01": {
+    "source_pages": [
+      "K7 L3 p11; L4 pp2–3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01a-context-free-grammars.md",
+        "heading": "PCO05.01 — Tata bahasa bebas konteks dan bahasa yang dihasilkan"
+      }
+    ],
+    "audit": "Definisi grammar empat tupel dan bahasa turunan; konstruksi dan bukti dua inklusi. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO05.02": {
+    "source_pages": [
+      "K7 L4 pp2–5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01a-context-free-grammars.md",
+        "heading": "PCO05.02 — Derivasi, pohon parse dan pembuktian keanggotaan"
+      }
+    ],
+    "audit": "Turunan kiri/kanan, pohon, hasil daun, bukti keanggotaan dengan terminal. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO05.03": {
+    "source_pages": [
+      "K7 L4 pp3–5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01a-context-free-grammars.md",
+        "heading": "PCO05.03 — Ambiguitas, prioritas operator dan batas tata bahasa"
+      }
+    ],
+    "audit": "Ambiguitas nyata vs urutan ekspansi, grammar berlapis untuk prioritas/asosiasi, batas klaim. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO05.04": {
+    "source_pages": [
+      "K7 L7 pp7–8; pengayaan konstruksi CNF/CYK"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01a-context-free-grammars.md",
+        "heading": "PCO05.04 — Bentuk normal Chomsky dan algoritma keanggotaan"
+      }
+    ],
+    "audit": "Nullable, unit, berguna, CNF dan CYK, pembuktian induksi panjang substring; konstruksi pengayaan. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO05.05": {
+    "source_pages": [
+      "K7 L4 pp6–7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01b-pushdown-cfl-proof.md",
+        "heading": "PCO05.05 — Pushdown automata dan semantik tumpukan"
+      }
+    ],
+    "audit": "Semantik PDA langkah, stack, konfigurasi dan epsilon, invariant penerimaan. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO05.06": {
+    "source_pages": [
+      "K7 L4 pp8–10; bukti balik pengayaan"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01b-pushdown-cfl-proof.md",
+        "heading": "PCO05.06 — Kesetaraan CFG dan PDA"
+      }
+    ],
+    "audit": "CFG↔PDA dua arah, normalisasi, bottom, variabel segmen pop terlindung. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO05.07": {
+    "source_pages": [
+      "K7 L5 pp2–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01b-pushdown-cfl-proof.md",
+        "heading": "PCO05.07 — Sifat ketertutupan bahasa bebas konteks"
+      }
+    ],
+    "audit": "Closure union/concat/star/intersection regular, product, nonclosure intersection/complement. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO05.08": {
+    "source_pages": [
+      "K7 L5 pp4–7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch05-01b-pushdown-cfl-proof.md",
+        "heading": "PCO05.08 — Lemma pemompaan CFL dan batas pengenal"
+      }
+    ],
+    "audit": "Pumping CFL dengan jalur terdalam, kuantor, tiga blok dan copy language via irisan. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.01": {
+    "source_pages": [
+      "K7 L12 pp2–3; L14 pp3–6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01a-time-complexity.md",
+        "heading": "PCO08.01 — Model biaya, ukuran masukan dan sumber daya"
+      }
+    ],
+    "audit": "Ukuran masukan/encoding, model biaya dan resource; pembeda biaya unit/bit. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.02": {
+    "source_pages": [
+      "K7 L12 pp2–3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01a-time-complexity.md",
+        "heading": "PCO08.02 — Notasi asimtotik dan pembuktian batas"
+      }
+    ],
+    "audit": "Kuantor O/Ω/Θ, pembuktian konstanta dan counterexample. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.03": {
+    "source_pages": [
+      "K7 L12 pp3–9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01a-time-complexity.md",
+        "heading": "PCO08.03 — Waktu mesin Turing dan simulasi model"
+      }
+    ],
+    "audit": "Simulasi finitely-many tape, invariant per konfigurasi dan bound kuadratik. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.04": {
+    "source_pages": [
+      "K7 L12 pp10–11; L14 pp7–10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01a-time-complexity.md",
+        "heading": "PCO08.04 — Kelas P, keterjangkauan dan pemrograman dinamis"
+      }
+    ],
+    "audit": "P, pencarian graf dan CYK, batas waktu dan alasan terminasi. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.05": {
+    "source_pages": [
+      "K7 L14 pp3–6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01b-complexity-classes.md",
+        "heading": "PCO08.05 — Nondeterminisme, sertifikat dan kelas NP"
+      }
+    ],
+    "audit": "Nondeterminisme, verifier dan sertifikat, dua arah NP. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.06": {
+    "source_pages": [
+      "K7 L14 pp11–12; L15–16 (reduksi dan NP-completeness)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01b-complexity-classes.md",
+        "heading": "PCO08.06 — Reduksi polinomial dan NP-completeness"
+      }
+    ],
+    "audit": "Reduksi polinomial, tableau Cook–Levin dan 3SAT/CLIQUE, arah yang benar. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.07": {
+    "source_pages": [
+      "K7 L17 pp2–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01b-complexity-classes.md",
+        "heading": "PCO08.07 — Kompleksitas ruang dan hitungan konfigurasi"
+      }
+    ],
+    "audit": "Pita kerja, encoding konfigurasi dan hitung batas, loop deterministic vs nondet. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.08": {
+    "source_pages": [
+      "K7 L17 pp5–9; L18 PSPACE-completeness"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01b-complexity-classes.md",
+        "heading": "PCO08.08 — Savitch, PSPACE dan TQBF"
+      }
+    ],
+    "audit": "Savitch recursive reachability, PSPACE/TQBF, formula reuse dan bound ruang. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO08.09": {
+    "source_pages": [
+      "K7 L12 pp3–11; L21 pp7–11 (batas hierarki); pengayaan pohon keputusan"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch08-01b-complexity-classes.md",
+        "heading": "PCO08.09 — Batas bawah, masalah terbuka dan audit model biaya"
+      }
+    ],
+    "audit": "Pohon keputusan, batas model, theorem vs open P/NP dan hierarki. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO09.01": {
+    "source_pages": [
+      "K2 hlm.392–400; K3 hlm.34–36"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-01a-physical-implementation.md",
+        "heading": "PCO09.01 — Implementasi fisik dan uji kontrafaktual"
+      }
+    ],
+    "audit": "Peta fisik dan uji alternatif kontra-faktual, tabel dan faktor akses. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO09.02": {
+    "source_pages": [
+      "K2 hlm.392–396; K3 hlm.34–36; K5 medium mekanik"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-01a-physical-implementation.md",
+        "heading": "PCO09.02 — Medium pembawa keadaan dan kemandirian material"
+      }
+    ],
+    "audit": "Digit berbasis kelas fungsional, mekanik/optik/fluida, kondisi operasi. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO09.03": {
+    "source_pages": [
+      "K2 hlm.394–399; K3 hlm.34–36"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-01a-physical-implementation.md",
+        "heading": "PCO09.03 — Struktur kombinatorial dan intervensi kausal"
+      }
+    ],
+    "audit": "CSA kombinatorial, intervensi input dan komponen internal, test causal. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO09.04": {
+    "source_pages": [
+      "K2 hlm.396–402; K3 §§1–2 hlm.34–36"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-01b-analog-mechanisms.md",
+        "heading": "PCO09.04 — Fungsi mekanistis, komputer dan batas penafsiran"
+      }
+    ],
+    "audit": "Fungsi, mekanisme, kalkulator dan interpretasi, model bukan identitas. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO09.05": {
+    "source_pages": [
+      "K3 §3.5 hlm.46–52"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-01b-analog-mechanisms.md",
+        "heading": "PCO09.05 — Komputasi analog dan keterbatasan pengukuran"
+      }
+    ],
+    "audit": "Integrator, feedback, skala, continuous input dan bound galat. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO09.06": {
+    "source_pages": [
+      "K3 §3.5 hlm.46–52; K3 §3.6 hlm.52–53"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-01b-analog-mechanisms.md",
+        "heading": "PCO09.06 — Sistem hibrida, kuantisasi dan batas klaim"
+      }
+    ],
+    "audit": "Sampling vs quantization, saturasi, ADC/DAC dan Euler, batas hybrid. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO11.01": {
+    "source_pages": [
+      "K7 L14 pp3–6; L23 pp2–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01a-probabilistic-computation.md",
+        "heading": "PCO11.01 — Cabang nondeterministik, acak dan paralel"
+      }
+    ],
+    "audit": "Cabang nondeterministik, random tape, parallel, peluang vs eksistensi. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO11.02": {
+    "source_pages": [
+      "K7 L23 pp2–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01a-probabilistic-computation.md",
+        "heading": "PCO11.02 — Mesin probabilistik dan kelas galat"
+      }
+    ],
+    "audit": "RP/coRP/BPP/ZPP, equivalence dan expected vs worst-case. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO11.03": {
+    "source_pages": [
+      "K7 L23 pp2–4; pengayaan amplifikasi"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01a-probabilistic-computation.md",
+        "heading": "PCO11.03 — Amplifikasi probabilitas dan batas sumber daya"
+      }
+    ],
+    "audit": "Amplifikasi independen, Chernoff/Markov MGF, closure dan BPP⊆PSPACE. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO11.04": {
+    "source_pages": [
+      "K7 L23 pp5–10; L24 pp3–10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01a-probabilistic-computation.md",
+        "heading": "PCO11.04 — Fingerprint polinomial dan pengujian identitas"
+      }
+    ],
+    "audit": "Schwartz–Zippel induction, unbiased sampling, ROBP, finite field/PIT. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
   }
 }

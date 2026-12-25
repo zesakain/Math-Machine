@@ -11,6 +11,13 @@ Tidak ada prasyarat bahasa C. Gunakan konsep fungsi, relasi, bilangan, induksi, 
 - [Bab 3.1 — Logika, relasi, graf, invarian dan terminasi](ch03-01-logic-invariants.md): enam unit, 36 latihan dan 12 evaluasi.
 - [Bab 4.1 A — Automata berhingga](ch04-01a-finite-automata.md): lima unit, 50 latihan dan 10 evaluasi.
 - [Bab 4.1 B — Bahasa reguler dan bukti keterbatasan](ch04-01b-regular-language-proofs.md): lima unit, 50 latihan dan 10 evaluasi.
+- [Bab 5.1 A — Tata bahasa bebas konteks, pohon parse, dan bentuk normal](ch05-01a-context-free-grammars.md): 4 unit dengan latihan dan evaluasi terpisah.
+- [Bab 5.1 B — Automata tumpukan, kesetaraan CFG–PDA, dan batas CFL](ch05-01b-pushdown-cfl-proof.md): 4 unit dengan latihan dan evaluasi terpisah.
+- [Bab 8.1 A — Mengukur biaya komputasi](ch08-01a-time-complexity.md): 4 unit dengan latihan dan evaluasi terpisah.
+- [Bab 8.1 B — Sertifikat, reduksi dan ruang komputasi](ch08-01b-complexity-classes.md): 5 unit dengan latihan dan evaluasi terpisah.
+- [Bab 9.1 A — Dari aturan abstrak menuju mekanisme fisik](ch09-01a-physical-implementation.md): 3 unit dengan latihan dan evaluasi terpisah.
+- [Bab 9.1 B — Mekanisme analog, digital dan hibrida](ch09-01b-analog-mechanisms.md): 3 unit dengan latihan dan evaluasi terpisah.
+- [Bab 11.1 A — Komputasi yang menggunakan pilihan dan peluang](ch11-01a-probabilistic-computation.md): 4 unit dengan latihan dan evaluasi terpisah.
 - [Peta dan bukti cakupan](COVERAGE.md): membedakan bagian yang sudah diaudit, rencana baca, dan yang belum tersedia.
 
 ## Rencana domain
@@ -32,7 +39,7 @@ Tidak ada prasyarat bahasa C. Gunakan konsep fungsi, relasi, bilangan, induksi, 
 
 Bab 2 memberi fondasi representasi agar model komputasi bermakna. Representasi bilangan mesin, bit/byte, signed integers, IEEE 754, encoding teks, material digital dan encoding data lebih dalam ditangani domain berikutnya. Bab medium fisik memperkenalkan relasi abstraksi dan syarat operasi, sedangkan detail transistor CMOS, gate, register, ISA, CPU dan microarchitecture menjadi domain From Transistor to Computer Architecture. Jangan menghitung ulang fondasi.
 
-Rencana ini **belum merupakan penyebut cakupan final**. Bekukan versi unit setelah sumber terkait tersedia dan seksi aktual diperiksa, bukan berdasarkan jumlah judul atau target persentase. Piccinini 2015 telah diunggah dan tersedia sebagai teks; pembacaan sumber sedang memperluas peta. Petzold 2000 diunggah sebagai scan, dan pembacaan lengkap belum dapat diverifikasi. Referensi yang belum tersedia sebagai naskah penuh ditandai pada register sumber. Tidak ada klaim bahwa seluruh buku tersebut dibaca.
+Peta PCO-v1 dibekukan pada **129 unit**, 53 memiliki naskah dan audit. Peta diperluas berdasarkan Piccinini 2015 dan sampel resmi Petzold 2000; batas akses buku dan pembagian bab tercatat di [cakupan](COVERAGE.md). Tidak ada klaim membaca semua halaman Petzold atau Sipser. Bagian yang belum memiliki bukti tetap rencana.
 
 ## Standar pedagogi
 

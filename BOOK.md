@@ -195927,6 +195927,4723 @@ Masing-masing 4 poin. Total 40 poin, sasaran 32.
 - Saya dapat menghitung partisi ekuivalensi keadaan, membangun quotient, dan membuktikan minimalitas melalui kata pembeda.
 - Saya memahami residual sebagai himpunan semua kelanjutan dan dapat memakainya untuk bukti ketidakregularan.
 
+### Bab 5.1 A — Tata bahasa bebas konteks, pohon parse, dan bentuk normal
+
+**Cakupan:** PCO05.01–04. Prasyarat: kata, bahasa, himpunan, ekspresi reguler, induksi, pohon berhingga.
+
+**Sumber:** Michael Sipser, MIT OpenCourseWare 18.404J/6.840J *Theory of Computation*, Fall 2020, [Lecture 4: Pushdown Automata, CFG ↔ PDA](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/a22fce6f6824c53dbb79a0da786966a6_MIT18_404f20_lec4.pdf), hlm. 2–5; [Lecture 7: Decision Problems for Automata and Grammars](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf), hlm. 7–8. Slide resmi menggunakan bentuk normal Chomsky untuk keputusan keanggotaan dan penandaan variabel produktif untuk keputusan kekosongan. Algoritma normalisasi lengkap dan CYK di sini merupakan perluasan mandiri dengan pembuktian, bukan salinan materi sumber atau klaim seluruh buku Sipser sudah diaudit.
+
+#### PCO05.01 — Tata bahasa bebas konteks dan bahasa yang dihasilkan
+
+##### Dari mesin pembaca menuju aturan pembangkit
+
+Pada bab automata, kita mulai dengan masukan $w$, lalu membiarkan mesin membaca simbol-simbolnya dan memutuskan menerima atau menolak.
+
+Kini kita melihat bahasa dari arah lain. Mulai dengan suatu simbol awal, lakukan penggantian menurut aturan, dan lihat kata apa saja yang dapat dihasilkan.
+
+**Tata bahasa** atau grammar (dari Yunani *grammatikē*, seni mengenai huruf) adalah sistem aturan pembentukan. Kita tidak sedang memeriksa tata bahasa Indonesia atau Inggris secara langsung. Yang dibahas adalah model matematis untuk membentuk urutan simbol.
+
+Pertimbangkan aturan sederhana:
+
+```math
+S\to aSb\mid \varepsilon.
+```
+
+Tanda $\mid$ memisahkan dua pilihan aturan: ganti $S$ dengan $aSb$, atau ganti $S$ dengan epsilon (kata kosong).
+
+Mulai dengan $S$. Pilih aturan pertama dua kali, lalu aturan kedua:
+
+```math
+S\Rightarrow aSb\Rightarrow aaSbb\Rightarrow aabb.
+```
+
+Kata $aabb$ berhasil terbentuk. Jika aturan pertama dipakai $n$ kali lalu aturan kedua, hasilnya $a^nb^n$.
+
+Ini penting: bahasa $\{a^nb^n:n\ge0\}$ tidak reguler seperti dibuktikan dengan pumping lemma pada bab sebelumnya. Namun grammar ini dapat membangkitkannya.
+
+##### Definisi CFG
+
+CFG adalah *context-free grammar*, tata bahasa bebas konteks.
+
+```math
+G=(V,\Sigma,R,S).
+```
+
+- $V$ himpunan berhingga variabel atau nonterminal.
+- $\Sigma$ alfabet terminal berhingga, tidak beririsan dengan $V$.
+- $R$ himpunan berhingga aturan produksi.
+- $S\in V$ simbol awal.
+
+Setiap produksi berbentuk
+
+```math
+A\to\alpha,\qquad A\in V,\quad
+\alpha\in(V\cup\Sigma)^*.
+```
+
+Ruas kiri harus tepat satu variabel. Ruas kanan boleh berupa urutan terminal dan variabel, termasuk epsilon.
+
+Terminal adalah simbol yang tidak diganti lagi oleh aturan produksi. Nonterminal adalah simbol bantu yang dapat diganti dengan ruas kanan aturan. Istilah *terminal* berakar pada Latin *terminus* (batas, ujung). Ia menunjuk pada simbol hasil akhir, bukan simbol "penghenti program".
+
+Tata bahasa ini bebas konteks karena suatu aturan $A\to\alpha$ boleh digunakan terhadap kemunculan $A$ di mana pun, tanpa memeriksa simbol tetangga. Misalnya dari $uAv$ dapat menjadi $u\alpha v$ untuk sembarang kata campuran $u,v$.
+
+Tidak berarti bahasa hasilnya tidak memiliki hubungan antarbagian. Contoh $a^nb^n$ justru memiliki ketergantungan jumlah. Yang bebas konteks adalah syarat penerapan satu aturan, bukan seluruh struktur bahasa.
+
+##### Langkah derivasi dan bahasa hasil
+
+Tanda $\Rightarrow_G$ berarti satu langkah penggantian berdasarkan aturan dalam $G$.
+
+Tanda $\Rightarrow_G^*$ berarti nol atau lebih langkah penggantian. Jika konteks sudah jelas, subskrip $G$ boleh dihilangkan.
+
+Bahasa grammar:
+
+```math
+L(G)=\{w\in\Sigma^*:S\Rightarrow_G^*w\}.
+```
+
+Sebuah kata terminal termasuk bahasa apabila ada derivasi berhingga dari simbol awal sampai kata itu.
+
+Jika derivasi tidak selesai dan masih mengandung variabel, bentuk tersebut bukan kata hasil. Bentuk sementara disebut *sentential form* (bentuk kalimat antara).
+
+Grammar bisa memiliki derivasi tak hingga tanpa kehilangan keberadaan derivasi berhingga. Bahasa ditentukan oleh keberhasilan derivasi berhingga, bukan semua kemungkinan harus berhenti.
+
+Contoh $S\to S$ tidak membangkitkan kata terminal apa pun. Seluruh langkah mempertahankan $S$, jadi bahasanya kosong.
+
+Grammar $S\to S\mid\varepsilon$ mempunyai bahasa $\{\varepsilon\}$ karena ada aturan yang menyelesaikan derivasi, walaupun dapat memilih putaran $S\to S$ sebanyak apa pun.
+
+##### Membuktikan bahasa tepat: dua inklusi
+
+Ambil grammar $S\to aSb\mid\varepsilon$.
+
+**Arah pertama:** setiap kata hasil berada di $\{a^nb^n:n\ge0\}$. Selama variabel $S$ masih ada, bentuknya $a^kSb^k$ berdasarkan induksi pada jumlah aturan pembungkus. Satu-satunya cara menghilangkan variabel adalah $S\to\varepsilon$, menghasilkan $a^kb^k$.
+
+**Arah kedua:** setiap $a^nb^n$ memiliki derivasi. Terapkan aturan pembungkus $n$ kali, lalu epsilon.
+
+Dengan dua inklusi, bahasa grammar tepat keluarga tersebut.
+
+Jangan hanya memberikan beberapa contoh derivasi dan menyimpulkan seluruh bahasa. Kita harus menunjukkan grammar tidak menghasilkan kata tambahan yang tidak diinginkan, dan tidak kehilangan kata yang diinginkan.
+
+##### Contoh 1: pilihan dan konkatenasi
+
+```math
+S\to AB,\qquad
+A\to aA\mid\varepsilon,\qquad
+B\to bB\mid\varepsilon.
+```
+
+Variabel $A$ membangkitkan $a^*$ dan $B$ membangkitkan $b^*$. Karena aturan awal mengurutkan $A$ sebelum $B$, bahasa hasil $a^*b^*$.
+
+Untuk menghasilkan $aabbb$:
+
+```math
+S\Rightarrow AB\Rightarrow aAB\Rightarrow aaAB
+\Rightarrow aaB\Rightarrow aabB\Rightarrow aabbB
+\Rightarrow aabbbB\Rightarrow aabbb.
+```
+
+Kita boleh menyelesaikan $B$ lebih dahulu, karena bebas konteks. Urutan penggantian variabel dapat berbeda, tetapi struktur hasil tetap sesuai aturan.
+
+##### Contoh 2: struktur bersarang
+
+Untuk alfabet kurung $\{\mathtt{(},\mathtt{)}\}$, pertimbangkan grammar dengan notasi terminal $l$ untuk kurung buka dan $r$ untuk kurung tutup:
+
+```math
+S\to lSrS\mid\varepsilon.
+```
+
+Bahasa yang dihasilkan adalah kurung seimbang: jumlah $l$ dan $r$ sama, dan pada setiap prefiks, jumlah $l$ tidak kurang dari jumlah $r$.
+
+Bukti melalui induksi struktur. Epsilon seimbang. Jika $u,v$ seimbang, $lurv$ juga seimbang: pembuka baru menaikkan saldo satu; seluruh $u$ tidak menurunkannya di bawah satu, lalu $r$ mengembalikan saldo nol, dan $v$ memulai lagi di nol.
+
+Sebaliknya, jika kata seimbang nonkosong, simbol pertama pasti $l$. Cari titik pertama setelah itu ketika saldo kembali nol. Simbol di titik itu adalah $r$. Kata memiliki bentuk $lurv$ dengan $u,v$ seimbang dan keduanya lebih pendek. Induksi panjang memberikan derivasi bagi $u,v$, sehingga aturan $lSrS$ membangkitkan kata awal.
+
+Ini contoh pemecahan rekursif: bagian lebih besar tersusun dari subbagian sejenis.
+
+##### Contoh 3: palindrom genap
+
+Palindrom adalah kata yang sama ketika dibalik. Istilah tersebut dari Yunani *palin* (kembali) dan *dromos* (lintasan).
+
+Untuk palindrom biner panjang genap,
+
+```math
+S\to 0S0\mid1S1\mid\varepsilon.
+```
+
+Setiap langkah membungkus simbol sama, sehingga hasil palindrom genap. Sebaliknya setiap palindrom genap nonkosong memiliki simbol pertama dan terakhir sama, dan bagian tengah palindrom genap lebih pendek. Induksi memberi derivasi.
+
+Untuk memasukkan semua panjang ganjil, tambahkan $S\to0\mid1$. Dua kasus dasar baru memungkinkan pusat satu simbol.
+
+##### Bahasa bebas konteks
+
+Bahasa yang dibangkitkan suatu CFG disebut CFL (*context-free language*, bahasa bebas konteks).
+
+Setiap bahasa reguler dapat dibangkitkan CFG. Bukti konstruksi: dari DFA $M=(Q,\Sigma,\delta,q_0,F)$, buat satu variabel $A_q$ untuk tiap keadaan $q$, simbol awal $A_{q_0}$, dan untuk setiap transisi $\delta(q,a)=r$ tambahkan $A_q\to aA_r$. Untuk $q\in F$, tambahkan $A_q\to\varepsilon$.
+
+Invariant derivasi: setelah membangkitkan prefiks $w$ dengan satu variabel tersisa, variabelnya $A_{\delta^*(q_0,w)}$. Aturan epsilon dapat menutup derivasi tepat pada keadaan penerima. Maka bahasa grammar sama dengan bahasa DFA.
+
+Karena $\{a^nb^n:n\ge0\}$ adalah CFL tetapi bukan reguler, kelas CFL benar-benar lebih luas daripada kelas bahasa reguler. Akan tetapi tidak semua bahasa formal CFL; batas kelas ini dibuktikan pada unit pumping lemma CFL berikutnya.
+
+#### PCO05.02 — Derivasi, pohon parse dan pembuktian keanggotaan
+
+##### Derivasi sebagai urutan keputusan
+
+Ambil grammar
+
+```math
+S\to AB,\qquad A\to aA\mid a,\qquad B\to b.
+```
+
+Kata $aab$ dapat diderivasi dengan langkah:
+
+```math
+S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aab.
+```
+
+Pada setiap langkah, tepat satu kemunculan variabel diganti. Dalam bentuk awal $AB$ kita sebenarnya dapat mengganti $B$ lebih dahulu:
+
+```math
+S\Rightarrow AB\Rightarrow Ab\Rightarrow aAb\Rightarrow aab.
+```
+
+Kedua derivasi berbeda urutan langkah, tetapi aturan yang digunakan bagi masing-masing kemunculan variabel sama. Perbedaan urutan ini bukan otomatis ambiguitas grammar.
+
+##### Derivasi paling kiri dan paling kanan
+
+Derivasi paling kiri (leftmost derivation) selalu memilih variabel yang belum diganti paling kiri pada bentuk antara. Derivasi paling kanan (rightmost derivation) selalu memilih variabel paling kanan.
+
+Pada contoh sebelumnya, derivasi pertama paling kiri dan yang kedua paling kanan.
+
+Jika sebuah kata memiliki pohon parse tertentu, kita dapat membangun derivasi paling kiri yang sesuai dengan pohon itu, dan derivasi paling kanan yang sesuai. Aturan penggantian pada tiap simpul telah diketahui dari pohon; yang berbeda hanya urutan mengekspansi simpul.
+
+##### Pohon parse
+
+Pohon parse atau pohon penguraian adalah pohon berakar berurutan yang merepresentasikan produksi CFG secara hierarkis.
+
+- Akar dilabeli simbol awal.
+- Setiap simpul variabel $A$ yang diperluas memiliki anak berurutan sesuai ruas kanan produksi $A\to\alpha$.
+- Terminal adalah daun.
+- Jika $A\to\varepsilon$, gunakan anak epsilon sebagai penanda bahwa produksi menghasilkan kata kosong.
+- Hasil (yield) adalah urutan terminal daun dari kiri ke kanan, mengabaikan penanda epsilon.
+
+Kata *parse* berasal dari penggunaan historis tentang penguraian bagian-bagian kalimat (Latin *pars*, bagian). Pohon parse menekankan bagaimana bentuk tersusun, bukan hanya daftar simbol.
+
+Untuk grammar contoh dan kata $aab$, struktur pohon:
+
+```text
+S
+├── A
+│   ├── a
+│   └── A
+│       └── a
+└── B
+    └── b
+```
+
+Baca daun terminal kiri ke kanan: $a,a,b$.
+
+Pohon ini sama untuk dua derivasi di atas. Mengganti $B$ lebih dahulu atau $A$ lebih dahulu hanya mengubah urutan pengerjaan, bukan struktur induk–anak.
+
+##### Hubungan pohon dan derivasi
+
+**Teorema.** Kata terminal $w$ memiliki derivasi berhingga dari $S$ tepat ketika terdapat pohon parse berhingga berakar $S$ dengan hasil $w$.
+
+Arah derivasi ke pohon: mulai dengan satu simpul $S$. Setiap langkah mengganti satu variabel pada bentuk antara. Tambahkan anak ke daun variabel tersebut sesuai produksi yang dipakai. Urutan daun saat ini memberikan bentuk antara. Setelah derivasi selesai, semua daun merupakan terminal atau penanda epsilon, sehingga pohon menghasilkan $w$.
+
+Arah pohon ke derivasi: mulai dengan akar saja. Perluas variabel paling kiri yang belum diekspansi menurut anak-anaknya pada pohon. Karena pohon berhingga, proses berakhir setelah sejumlah berhingga ekspansi. Hasil terminalnya adalah yield pohon, yaitu $w$.
+
+Ini juga menunjukkan bahwa setiap pohon parse menginduksi tepat satu derivasi paling kiri: pada setiap langkah simpul variabel paling kiri yang belum diekspansi sudah ditetapkan, dan produksi telah ditetapkan oleh pohon.
+
+Sebaliknya derivasi paling kiri membangun pohon unik jika aturan produksi mempunyai makna struktural biasa sebagai himpunan produksi (tidak ada duplikasi aturan identik yang dianggap aturan berbeda). Maka banyaknya pohon parse dapat dipelajari melalui banyaknya derivasi paling kiri.
+
+##### Bukti keanggotaan versus ketidakanggotaan
+
+Jika seseorang menyatakan kata $w$ berada dalam $L(G)$, sebuah derivasi yang sah atau pohon parse lengkap merupakan saksi berhingga.
+
+Contoh grammar $S\to aSb\mid ab$ membangkitkan $a^nb^n$ dengan $n\ge1$. Untuk $aaabbb$:
+
+```math
+S\Rightarrow aSb\Rightarrow aaSbb\Rightarrow aaabbb.
+```
+
+Setiap langkah dapat diperiksa langsung, sehingga keanggotaan terbukti.
+
+Namun kegagalan menemukan derivasi secara manual belum membuktikan ketidakanggotaan. Grammar mungkin memiliki banyak pilihan atau siklus.
+
+Contoh $S\to S\mid a$ menerima $a$. Prosedur yang terus memilih aturan $S\to S$ tanpa mencoba pilihan lain tidak pernah menemukan derivasi $S\Rightarrow a$. Ini adalah masalah strategi pencarian, bukan bukti $a$ ditolak.
+
+Untuk ketidakanggotaan, kita dapat memakai invariant grammar, misalnya pada grammar sebelumnya seluruh kata hasil harus mempunyai jumlah $a,b$ sama. Kata $aabbb$ melanggar invariant, jadi tidak termasuk. Tetapi untuk grammar sembarang, kita memerlukan algoritma keputusan umum (akan dibangun melalui bentuk normal).
+
+##### Contoh analisis pohon bersarang
+
+Grammar $S\to lSrS\mid\varepsilon$ dan kata $llrrlr$.
+
+Pembagian pertama berdasarkan kurung pasangan pembuka pertama: $l(lr)r(lr)$. Subkata kiri $lr$ (di dalam) dan kanan $lr$ (sesudah) keduanya dihasilkan oleh $S\to lSrS$ dengan kedua variabel menjadi epsilon.
+
+Derivasi paling kiri:
+
+```math
+S\Rightarrow lSrS\Rightarrow llSrSrS
+\Rightarrow llrSrS\Rightarrow llrrS
+\Rightarrow llrrlSrS\Rightarrow llrrlrS
+\Rightarrow llrrlr.
+```
+
+Ketika membaca kata, proses mencari pasangan penutup yang sesuai dengan pembuka pertama memberi pemecahan unik untuk grammar ini; setiap subbagian dipecah dengan aturan yang sama.
+
+Struktur pohon membantu kita menjawab bukan hanya apakah kata sah, tetapi juga bagaimana bagian dalam dan bagian sesudah suatu pasangan tersusun.
+
+#### PCO05.03 — Ambiguitas, prioritas operator dan batas tata bahasa
+
+##### Definisi ambiguitas
+
+Suatu CFG disebut ambigu jika ada setidaknya satu kata terminal dalam bahasanya yang memiliki dua pohon parse berbeda.
+
+Istilah ambigu dari Latin *ambiguus*, dapat memiliki lebih dari satu penafsiran. Dalam definisi matematis, "lebih dari satu" berarti struktur pohon berbeda, bukan sekadar urutan derivasi biasa berbeda.
+
+Setara: ada kata yang mempunyai dua derivasi paling kiri berbeda. Kesetaraan mengikuti teorema korespondensi pohon dan derivasi paling kiri.
+
+Jangan menuntut bahwa setiap kata ambigu. Satu kata saja cukup membuat grammar ambigu.
+
+##### Contoh operator tanpa prioritas
+
+Ambil grammar ekspresi aritmetika dengan terminal $n$ (satu token bilangan), $+$, dan $\times$ (perkalian):
+
+```math
+E\to E+E\mid E\times E\mid n.
+```
+
+Untuk kata $n+n\times n$, terdapat dua pohon parse berbeda.
+
+Pohon pertama membagi pada operator $+$:
+
+```text
+E
+├── E → n
+├── +
+└── E
+    ├── E → n
+    ├── ×
+    └── E → n
+```
+
+Struktur hitungnya $n+(n\times n)$.
+
+Pohon kedua membagi pada operator $\times$:
+
+```text
+E
+├── E
+│   ├── E → n
+│   ├── +
+│   └── E → n
+├── ×
+└── E → n
+```
+
+Struktur hitungnya $(n+n)\times n$.
+
+Jika ketiga token $n$ bernilai dua, penafsiran pertama memberi $2+(2\cdot2)=6$, sedangkan kedua $(2+2)\cdot2=8$. Ini membuktikan bahwa ambiguitas dapat mempunyai konsekuensi semantik.
+
+Tetapi perbedaan nilai tidak diperlukan untuk ambiguitas. Misalnya $n+n+n$ dapat memiliki dua pohon parse dengan hasil numerik sama karena penjumlahan asosiatif. Grammar tetap ambigu.
+
+##### Mengodekan prioritas operator
+
+Dalam aturan konvensional, perkalian berprioritas lebih tinggi dari penjumlahan. Tanda kurung memaksa pengelompokan.
+
+Bangun grammar bertingkat, dengan terminal $l,r$ sebagai tanda kurung buka/tutup, serta $+$, $\times$ dan $n$.
+
+```math
+E\to E+T\mid T,
+```
+
+```math
+T\to T\times F\mid F,
+```
+
+```math
+F\to n\mid lEr.
+```
+
+$E$ melambangkan expression; $T$ term; $F$ factor. Nama Inggris ini hanya label pedagogis untuk lapisan struktur.
+
+Penjumlahan hanya dibentuk di lapisan $E$, perkalian di $T$, faktor atomis atau berkurung di $F$.
+
+Untuk $n+n\times n$, akar harus memakai $E\to E+T$, karena ada satu tanda plus tingkat terluar (di luar semua kurung). Subbagian kanan $T$ dapat menggunakan $T\to T\times F$. Hasilnya struktur $n+(n\times n)$.
+
+Jika kata $ln+nr\times n$, faktor berkurung $ln+nr$ harus dibangun dengan $F\to lEr$, sehingga penjumlahan di dalam kurung menjadi satu faktor perkalian luar.
+
+##### Asosiativitas
+
+Perhatikan aturan rekursif $E\to E+T$. Variabel $E$ ada di kiri operator. Untuk kata $n+n+n$, operator plus paling kanan tingkat terluar menjadi akar, dan bagian kiri dapat mengandung plus lain.
+
+Dengan demikian hasilnya $(n+n)+n$, bukan $n+(n+n)$, kecuali ditulis kurung eksplisit.
+
+Asosiatif kiri berarti deretan operasi setingkat diuraikan sebagai pengelompokan bertumbuh dari kiri. Ini keputusan sintaks, bukan klaim bahwa semua operasi memiliki sifat aljabar asosiatif.
+
+Untuk operator pengurangan, $a-b-c$ biasanya diuraikan $(a-b)-c$, walaupun pengurangan tidak asosiatif secara aljabar. Untuk operator pangkat, konvensi dapat memilih rekursi kanan agar $a^{b^c}$ dibaca sebagai $a^{(b^c)}$; tata bahasa harus mengodekan pilihan tersebut dengan eksplisit.
+
+##### Mengapa grammar bertingkat tidak ambigu untuk contoh ini?
+
+Kita perlu bukti, tidak hanya mengandalkan intuisi prioritas.
+
+Untuk ekspresi sah, penyeimbangan kurung menentukan kedalaman di setiap posisi. Operator tingkat terluar adalah operator pada kedalaman nol.
+
+- Jika kata ekspresi $E$ memiliki plus tingkat terluar, aturan akar harus $E\to E+T$. Bagian $T$ tidak memiliki plus tingkat terluar, sehingga pemisahan harus pada plus tingkat terluar paling kanan. Pemisahan unik.
+- Jika tidak memiliki plus tingkat terluar, akar harus $E\to T$. Untuk $T$, bila terdapat perkalian tingkat terluar, aturan harus $T\to T\times F$, dan karena faktor $F$ tidak mempunyai operator tingkat terluar, pemisahan pada perkalian paling kanan unik.
+- Jika tidak ada perkalian tingkat terluar, $T\to F$. Sebuah $F$ yang sah tepat token $n$ atau rangkaian yang dibungkus satu pasangan kurung terluar, dengan ekspresi di dalam. Pilihan diputuskan oleh simbol awal, dan pasangan kurung terluar pada faktor itu unik.
+
+Rekursi memproses bagian lebih pendek ketika memotong operator atau menghapus kurung. Perpindahan lapisan $E\to T\to F$ tanpa memotong kata memiliki jumlah langkah berhingga (tidak ada siklus lapisan unit). Induksi pada panjang kata bersama urutan lapisan menyimpulkan pohon parse unik untuk setiap kata sah.
+
+##### Grammar ambigu dan bahasa ambigu bawaan
+
+Grammar ambigu belum berarti bahasanya tidak dapat dinyatakan dengan grammar tak ambigu. Contoh ekspresi aritmetika di atas: grammar tanpa prioritas memiliki dua pohon untuk sebuah kata; grammar bertingkat memberi struktur unik bagi bahasa ekspresi yang sama (itu dapat dibuktikan dengan dekomposisi pada operator terluar atau melalui induksi pada struktur ekspresi sah).
+
+Suatu bahasa disebut *inherently ambiguous* (ambigu secara bawaan) jika setiap CFG yang membangkitkannya ambigu. Ini klaim jauh lebih kuat dan tidak dapat disimpulkan hanya dari satu grammar ambigu.
+
+Kita tidak membuktikan contoh bahasa ambigu bawaan di unit ini; pembahasan lebih lanjut memerlukan alat teori bahasa formal tambahan.
+
+##### Batas antara bentuk dan makna
+
+Sebuah CFG dapat memaksa struktur bersarang dan prioritas sintaks. Namun makna ekspresi tidak otomatis ditentukan oleh keberadaan pohon parse.
+
+Misalnya token $n$ pada grammar di atas belum menyatakan apakah nilainya integer, bilangan real, atau jenis lain. Pembagian dengan nol dapat berbentuk sintaks sah tetapi tidak memiliki nilai pada aritmetika real.
+
+Untuk bahasa pemrograman nyata, grammar sering menangani sintaks, sementara aturan tipe, deklarasi nama, skop, dan hubungan kontekstual tertentu membutuhkan pemeriksaan semantik tersendiri.
+
+Ini hanya pemisahan konsep. Kita tidak sedang mengimplementasikan parser bahasa pemrograman atau mengklaim seluruh bahasa pemrograman dapat ditangani satu CFG.
+
+#### PCO05.04 — Bentuk normal Chomsky dan algoritma keanggotaan
+
+##### Mengapa bentuk normal dibutuhkan?
+
+Grammar sembarang dapat memiliki aturan epsilon, aturan menuju satu variabel, aturan panjang, dan siklus.
+
+Aturan $A\to B\to A$ dapat membuat jumlah langkah derivasi tak terbatas walaupun panjang kata target kecil. Karena itu pencarian derivasi secara buta sulit diberi batas.
+
+Bentuk normal Chomsky (CNF), dinamai dari Noam Chomsky, membatasi bentuk produksi tanpa mengubah bahasa hasil.
+
+Kita memakai konvensi berikut. Setiap produksi berbentuk
+
+```math
+A\to BC\quad\text{atau}\quad A\to a,
+```
+
+dengan $A,B,C$ variabel dan $a$ terminal. Selain itu aturan khusus $S_0\to\varepsilon$ diperbolehkan tepat ketika kata kosong termasuk bahasa, dan simbol awal baru $S_0$ **tidak pernah muncul pada ruas kanan**.
+
+Konvensi simbol awal ini penting untuk mengendalikan epsilon: tidak ada subpohon internal yang dapat menghasilkan epsilon dalam pohon parse kata nonkosong.
+
+##### Langkah 1 — Menambahkan simbol awal baru
+
+Untuk grammar awal $G$ dengan simbol awal $S$, tambahkan variabel segar $S_0$ dan produksi $S_0\to S$. Jadikan $S_0$ awal.
+
+Bahasa tidak berubah: setiap derivasi baru harus memulai dengan $S_0\Rightarrow S$, kemudian derivasi lama. Simbol $S_0$ tidak muncul pada ruas kanan asli.
+
+Kita akan menghapus aturan unit ini pada langkah selanjutnya, sambil mempertahankan kemungkinan epsilon.
+
+##### Langkah 2 — Mencari variabel nullable
+
+Variabel $A$ disebut nullable bila $A\Rightarrow^*\varepsilon$. Istilah nullable berarti dapat menghasilkan kata kosong, bukan nilai pointer kosong.
+
+Algoritma penandaan:
+
+1. Tandai semua variabel dengan produksi langsung $A\to\varepsilon$.
+2. Jika terdapat produksi $A\to B_1\cdots B_k$ yang seluruh ruas kanannya merupakan variabel bertanda, tandai $A$.
+3. Ulangi sampai tidak ada tanda baru.
+
+Karena variabel berhingga, proses berhenti.
+
+**Bukti kebenaran.** Setiap variabel bertanda memang menghasilkan epsilon: untuk tanda awal langsung; pada langkah berikut, gabungkan derivasi epsilon dari semua anak. Sebaliknya, jika variabel memiliki pohon parse berhingga dengan yield epsilon, setiap daun terminal harus tidak ada (hanya penanda epsilon); gunakan induksi tinggi pohon. Semua variabel anak akhirnya bertanda, sehingga akar juga akhirnya bertanda.
+
+Sekarang untuk setiap produksi $A\to\alpha$, buat semua variasi dengan menghapus nol atau lebih kemunculan variabel nullable di ruas kanan. Hapus kemunculan secara individual, bahkan jika nama variabel yang sama berulang; posisi berbeda dapat menghasilkan variasi berbeda.
+
+Pertahankan semua hasil nonkosong. Hapus semua produksi epsilon lama, kecuali $S_0\to\varepsilon$ jika $S_0$ nullable.
+
+**Mengapa bahasa nonkosong tetap sama?** Dari setiap pohon parse lama untuk kata nonkosong, buang subpohon yang yield-nya epsilon. Pada setiap induk yang tersisa, anak nullable yang dibuang cocok dengan produksi baru; node yang seluruh yield-nya kosong telah dibuang. Pohon tersisa menghasilkan kata nonkosong semula.
+
+Sebaliknya, setiap produksi baru berasal dari produksi lama dengan menghapus kemunculan nullable. Sisipkan kembali subpohon epsilon yang sah pada posisi tersebut. Dengan memperluas semua simpul demikian, satu pohon baru menjadi pohon lama dengan yield sama.
+
+Epsilon sendiri dipertahankan tepat oleh aturan awal khusus.
+
+##### Langkah 3 — Menghapus produksi unit
+
+Produksi unit berbentuk $A\to B$ dengan satu variabel di ruas kanan.
+
+Buat graf berarah pada variabel, dengan sisi $A\to B$ tepat untuk aturan unit. Cari seluruh pasangan $(A,B)$ yang terhubung oleh nol atau lebih sisi unit. Termasuk $(A,A)$.
+
+Untuk setiap pasangan itu, jika $B\to\alpha$ adalah produksi nonunit, tambahkan $A\to\alpha$. Hapus seluruh produksi unit.
+
+Bukti: sebuah segmen derivasi unit $A\Rightarrow^*B$ diikuti produksi nonunit dapat diganti langsung oleh aturan baru. Sebaliknya aturan baru dapat diperluas menjadi rantai unit lama lalu produksi nonunit asli. Maka bahasa tetap sama.
+
+Siklus unit tidak membuat algoritma berjalan selamanya karena graf variabel berhingga dan keterjangkauan dapat dihitung dengan penandaan. Jika $S_0$ tidak ada pada ruas kanan, tidak terdapat rantai unit dari variabel lain menuju $S_0$, sehingga aturan epsilon awal tidak tersebar kembali ke variabel lain.
+
+##### Langkah 4 — Menghapus simbol sia-sia
+
+Sebuah variabel produktif jika dapat membangkitkan suatu kata terminal berhingga, termasuk epsilon bila diizinkan.
+
+Tandai awalnya variabel dengan produksi yang ruas kanannya hanya terminal (atau epsilon). Lalu tandai variabel dengan produksi yang seluruh variabel di ruas kanannya sudah produktif. Ulangi sampai stabil.
+
+Bukti dua arah sama seperti induksi tinggi pohon: tanda memberikan derivasi terminal, dan setiap pohon terminal berhingga memberi tanda dari anak ke induk.
+
+Buang seluruh produksi yang melibatkan variabel tidak produktif. Jika awal tidak produktif, bahasa kosong; kita boleh mengakhiri dengan grammar awal saja tanpa produksi.
+
+Setelah itu cari variabel terjangkau dari awal: tandai awal, dan untuk produksi dengan ruas kiri bertanda, tandai semua variabel yang muncul pada ruas kanan. Ulangi sampai stabil dan buang variabel tak terjangkau beserta produksinya. Urutan produktif dulu lalu terjangkau penting: aturan menuju variabel tak produktif dapat membuat beberapa variabel tampak terjangkau, padahal tidak pernah dapat dipakai dalam derivasi terminal yang sah.
+
+Setiap pohon parse terminal hanya memakai variabel produktif dan terjangkau, sehingga membuang yang lain tidak menghilangkan kata hasil. Prosedur hanya menghapus produksi, jadi tidak mungkin menambahkan kata baru.
+
+##### Langkah 5 — Memisahkan terminal dalam ruas panjang
+
+Jika sebuah produksi memiliki panjang ruas kanan minimal dua dan mengandung terminal $a$, buat variabel segar $T_a\to a$ dan ganti kemunculan terminal $a$ di ruas panjang dengan $T_a$.
+
+Contoh $A\to aB$ menjadi $A\to T_aB$ dan $T_a\to a$.
+
+Jangan mengganti produksi terminal tunggal $A\to a$ yang sudah sesuai CNF. Variabel per terminal dapat digunakan kembali di banyak ruas panjang. Pilih nama segar agar tidak bertabrakan dengan variabel sebelumnya.
+
+Bahasa tetap sama karena $T_a$ selalu menghasilkan tepat $a$.
+
+##### Langkah 6 — Membagi ruas panjang menjadi biner
+
+Jika produksi $A\to B_1B_2\cdots B_k$ dengan $k\ge3$ dan semua $B_j$ variabel, ubah menjadi rangkaian biner menggunakan variabel segar $C_1,\ldots,C_{k-2}$:
+
+```math
+A\to B_1C_1,\ C_1\to B_2C_2,\ \ldots,\
+C_{k-2}\to B_{k-1}B_k.
+```
+
+Perhatikan urutan anak dipertahankan. Setiap rantai variabel baru mengekspansi tepat rangkaian lama. Untuk menghindari kombinasi tak diinginkan, gunakan variabel bantu segar khusus bagi setiap produksi, kecuali penggabungan yang terbukti ekuivalen.
+
+Setelah langkah-langkah ini, hanya produksi biner, terminal tunggal, dan kemungkinan epsilon awal yang tersisa.
+
+##### Contoh CNF lengkap
+
+Grammar awal:
+
+```math
+S\to aSb\mid\varepsilon.
+```
+
+Tambahkan $S_0\to S$.
+
+Nullable: $S$ karena aturan epsilon, lalu $S_0$ karena unit menuju $S$.
+
+Hapus epsilon lama, pertahankan varian dengan $S$ bagian dalam dihapus:
+
+```math
+S\to aSb\mid ab,\qquad
+S_0\to S\mid\varepsilon.
+```
+
+Hapus unit $S_0\to S$ dengan menyalin produksi nonunit dari $S$:
+
+```math
+S_0\to aSb\mid ab\mid\varepsilon,\qquad
+S\to aSb\mid ab.
+```
+
+Semua variabel masih produktif dan terjangkau. Ganti terminal pada ruas panjang memakai $T_a\to a$ dan $T_b\to b$.
+
+```math
+S_0\to T_aST_b\mid T_aT_b\mid\varepsilon,
+\qquad S\to T_aST_b\mid T_aT_b.
+```
+
+Gunakan variabel bantu $C\to ST_b$ (rangkaian sufiks yang identik pada dua produksi, sehingga boleh dibagi variabel bantu yang sama). Hasil CNF:
+
+```math
+S_0\to T_aC\mid T_aT_b\mid\varepsilon,
+```
+
+```math
+S\to T_aC\mid T_aT_b,\qquad C\to ST_b,
+\qquad T_a\to a,\quad T_b\to b.
+```
+
+$S_0$ tidak muncul di ruas kanan. Grammar ini membangkitkan bahasa awal, termasuk epsilon. Pada kata nonkosong, variabel $S$ membangkitkan $a^nb^n$ dengan $n\ge1$; $S_0$ juga memiliki pilihan epsilon.
+
+##### Batas jumlah langkah untuk kata nonkosong
+
+Pada CNF, setiap simpul variabel internal memakai produksi biner $A\to BC$, atau menghasilkan tepat satu terminal melalui $A\to a$.
+
+Untuk kata panjang $n\ge1$, pohon bagian variabel berbentuk pohon biner penuh dengan $n$ daun variabel yang masing-masing menghasilkan satu terminal. Jika $I$ banyak simpul internal dan $n$ banyak daun, jumlah sisi adalah $2I$ (setiap internal punya dua anak) dan juga $I+n-1$ (pohon berakar). Maka
+
+```math
+2I=I+n-1,\qquad I=n-1.
+```
+
+Jumlah produksi yang dipakai $I+n=2n-1$. Tidak ada penggunaan epsilon di subpohon karena awal baru tidak muncul di ruas kanan dan kata nonkosong tidak mengambil aturan awal epsilon.
+
+Jadi untuk memutuskan keanggotaan, salah satu algoritma adalah enumerasi semua derivasi paling kiri sepanjang tepat $2n-1$ langkah dan periksa apakah salah satunya menghasilkan kata target. Jumlah aturan berhingga, sehingga pencarian berhingga. Untuk kata kosong, cukup periksa aturan awal epsilon.
+
+Ini membuktikan bahwa seluruh CFL dapat diputuskan keanggotaannya tanpa terlebih dahulu membuat algoritma efisien.
+
+##### Algoritma CYK
+
+CYK adalah singkatan dari Cocke–Younger–Kasami, tiga peneliti yang berkaitan dengan algoritma tabulasi untuk grammar CNF.
+
+Alih-alih mengulang semua derivasi, algoritma menyimpan hasil untuk setiap substring. Ini adalah *dynamic programming*, yakni memecahkan persoalan melalui subpersoalan dan menyimpan hasil agar dapat digunakan kembali. Kita hanya memakai konsep ini secara matematis; analisis kompleksitas algoritma lebih mendalam dibahas pada bab berikutnya.
+
+Untuk kata $w=w_1\cdots w_n$, $n\ge1$, definisikan
+
+```math
+P[i,\ell]=\{A\in V:A\Rightarrow^*w_iw_{i+1}\cdots w_{i+\ell-1}\},
+```
+
+untuk $1\le i\le n$ dan $1\le\ell\le n-i+1$. Indeks $i$ adalah posisi awal, $\ell$ panjang substring.
+
+Basis panjang satu:
+
+```math
+P[i,1]=\{A:A\to w_i\text{ merupakan aturan}\}.
+```
+
+Untuk $\ell\ge2$, akar pohon derivasi CNF harus memecah kata menjadi dua substring nonkosong melalui aturan $A\to BC$. Maka relasi rekursif:
+
+```math
+P[i,\ell]=
+\bigcup_{k=1}^{\ell-1}
+\{A:A\to BC,\ B\in P[i,k],\
+C\in P[i+k,\ell-k]\}.
+```
+
+Isi tabel menurut panjang meningkat, sehingga setiap sel yang dibutuhkan sudah diketahui.
+
+**Bukti kebenaran dengan induksi panjang.** Untuk panjang satu, pohon variabel harus daun variabel yang menghasilkan terminal; produksi biner tidak mungkin menghasilkan satu simbol karena masing-masing anak menghasilkan kata nonkosong. Basis tepat.
+
+Andaikan tabel benar untuk semua panjang lebih kecil. Jika $A$ membangkitkan substring panjang $\ell$, produksi akar pasti biner $A\to BC$. Anak kiri membangkitkan prefiks nonkosong panjang $k$, anak kanan sufiks nonkosong panjang $\ell-k$. Hipotesis induksi memasukkan $B,C$ pada sel tepat, sehingga rumus memasukkan $A$. Sebaliknya jika rumus memasukkan $A$, ada aturan biner dan dua derivasi substring yang benar menurut hipotesis induksi; gabungkan keduanya menjadi derivasi substring penuh. Jadi rumus tidak kehilangan dan tidak menambahkan anggota salah.
+
+Kata diterima tepat bila $S_0\in P[1,n]$.
+
+##### Contoh tabel CYK
+
+Pakai CNF grammar $a^nb^n$ yang dibangun tadi, target $w=aabb$.
+
+Basis:
+
+| Substring | Himpunan variabel |
+|---|---|
+| posisi 1: a | {Ta} |
+| posisi 2: a | {Ta} |
+| posisi 3: b | {Tb} |
+| posisi 4: b | {Tb} |
+
+Panjang dua:
+
+| Substring | Himpunan |
+|---|---|
+| aa (1,2) | ∅ |
+| ab (2,2) | {S0,S} |
+| bb (3,2) | ∅ |
+
+Hanya aturan $S_0,S\to T_aT_b$ dapat menggabungkan $a,b$.
+
+Panjang tiga:
+
+- $aab$: tidak ada aturan dengan pasangan anak $T_a$ dan $S_0$ atau $S$, dan pemotongan $aa|b$ gagal. Jadi kosong.
+- $abb$: pemotongan $ab|b$ memberi $S,T_b$, sehingga $C\to ST_b$ memasukkan $C$. Pemotongan $a|bb$ gagal. Hasil $\{C\}$.
+
+Panjang empat $aabb$: pemotongan $a|abb$ memberi $T_a,C$ sehingga $S_0,S\to T_aC$ memasukkan kedua variabel itu. Pemotongan lain gagal. Maka $P[1,4]=\{S_0,S\}$, target diterima.
+
+Jika target $abab$, kedua substring $ab$ masing-masing memiliki $\{S_0,S\}$, tetapi tidak ada aturan biner dengan kedua anak dari himpunan ini. Pada panjang tiga, $aba$ kosong dan $bab$ juga kosong (pasangan $T_b$ dan hasil $ab$ tidak menghasilkan variabel). Maka sel panjang empat kosong. Target ditolak.
+
+Untuk mendapatkan pohon parse, simpan juga bukti keputusan saat menambahkan variabel ke suatu sel: aturan yang dipakai dan posisi pemotongan. Telusuri bukti terpilih dari $S_0$ ke sel anak hingga terminal. Menyimpan satu bukti cukup menghasilkan satu pohon; untuk menganalisis ambiguitas, beberapa bukti harus dipertahankan.
+
+##### Pemeriksaan biaya, bukan klaim efisiensi universal
+
+Ada $n(n+1)/2$ substring nonkosong. Setiap sel panjang $\ell$ menguji $\ell-1$ pemotongan dan aturan biner berhingga. Jika jumlah aturan biner $r$ dan uji keanggotaan variabel dalam himpunan sel berbiaya konstan pada model yang sesuai, terdapat paling banyak orde $rn^3$ percobaan sederhana. Penyimpanan orde $|V|n^2$ bit keanggotaan (sel dapat berupa himpunan/bitset).
+
+Notasi orde ini menyatakan batas pertumbuhan umum, bukan waktu nyata dalam mikrodetik. Struktur penyimpanan, algoritma optimasi dan batas bawah akan dibahas pada domain kompleksitas. Konversi CNF sendiri dapat memperbesar grammar, khususnya tahap nullable dengan banyak posisi yang dapat dihapus.
+
+**Batas unit.** Kita telah membuktikan keputusan keanggotaan bagi CFL. Tidak dapat langsung menyimpulkan semua pertanyaan tentang dua grammar (misalnya kesetaraan bahasa) dapat diputuskan. Pertanyaan keputusan berbeda membutuhkan argumen sendiri.
+
+**Peta sumber.** Lecture 4 hlm. 2–3 membahas definisi, derivasi, pohon dan bahasa; hlm. 4–5 contoh prioritas dan ambiguitas. Lecture 7 hlm. 7 memakai CNF untuk batas pencarian panjang derivasi dan decidability, hlm. 8 memakai penandaan produktif. Normalisasi lengkap dan CYK ditambahkan secara mandiri.
+
+#### Latihan bertahap
+
+##### A — Definisi dan bahasa grammar (1–12)
+
+1. Untuk grammar $S\to aS\mid\varepsilon$, tentukan $V,\Sigma$, simbol awal dan bahasa.
+2. Untuk grammar $S\to aSb\mid ab$, apakah epsilon dapat dihasilkan? Jelaskan.
+3. Berikan derivasi $aaaabbbb$ pada grammar $S\to aSb\mid\varepsilon$.
+4. Buat CFG yang membangkitkan bahasa $\{a^{2n}:n\ge0\}$.
+5. Buat CFG bagi $a^*b$ (sejumlah nol atau lebih huruf $a$, lalu tepat satu $b$).
+6. Buat CFG bagi $\{a^nb^{2n}:n\ge0\}$ dan jelaskan invariant.
+7. Buat CFG bagi palindrom biner panjang ganjil.
+8. Tentukan bahasa grammar $S\to aA$, $A\to A$.
+9. Tentukan bahasa grammar $S\to A$, $A\to S\mid b$.
+10. Pada grammar $S\to lSrS\mid\varepsilon$, apakah $lrllrr$ termasuk? Apakah $lrrl$ termasuk?
+11. Buat CFG bagi DFA kata biner yang berakhir simbol nol, menggunakan variabel per keadaan.
+12. Jelaskan mengapa grammar dengan aturan $AB\to a$ (di mana $A,B$ dua variabel) bukan CFG.
+
+##### B — Derivasi dan pohon parse (13–24)
+
+13. Pada $S\to AB$, $A\to a$, $B\to b$, tulis derivasi paling kiri dan paling kanan kata $ab$.
+14. Apakah dua derivasi dalam soal 13 membuktikan grammar ambigu? Jelaskan.
+15. Pada grammar $S\to aSb\mid ab$, tulis derivasi paling kiri $aaabbb$.
+16. Gambar pohon parse teks untuk soal 15.
+17. Buat derivasi paling kiri kata $llrr$ dengan grammar $S\to lSrS\mid\varepsilon$.
+18. Untuk grammar $S\to SS\mid a$, tulis dua derivasi paling kiri berbeda untuk $aaa$.
+19. Pada soal 18, gambarkan struktur pohon menggunakan tanda kurung pengelompokan dari tiga daun.
+20. Pada grammar $S\to AB$, $A\to aA\mid\varepsilon$, $B\to bB\mid\varepsilon$, tunjukkan $abba$ tidak termasuk melalui invariant.
+21. Tunjukkan $S\to S\mid\varepsilon$ mempunyai derivasi berhingga kata kosong meskipun juga ada lintasan derivasi tak hingga.
+22. Mengapa satu pohon parse berhingga cukup membuktikan keanggotaan?
+23. Buktikan dari pohon parse berhingga dapat diperoleh derivasi paling kanan.
+24. Beri contoh dua grammar berbeda yang menghasilkan bahasa $\{a,b\}$.
+
+##### C — Ambiguitas dan prioritas (25–34)
+
+25. Untuk grammar $E\to E+E\mid n$, tunjukkan dua derivasi paling kiri $n+n+n$.
+26. Dalam grammar $E\to E+T\mid T$, $T\to T\times F\mid F$, $F\to n\mid lEr$, bagaimana pengelompokan $n\times n+n$?
+27. Pada grammar bertingkat, bagaimana pengelompokan $n+n\times n+n$?
+28. Jika setiap token $n$ bernilai tiga, hitung hasil pengelompokan soal 27.
+29. Pada grammar bertingkat, bagaimana pengelompokan $ln+nr\times n$ dan apa nilainya jika semua $n=2$?
+30. Tulis grammar satu tingkat untuk pengurangan yang memaksa asosiativitas kiri tanpa tanda kurung.
+31. Tulis grammar satu tingkat untuk operator pangkat $\wedge$ yang memaksa asosiativitas kanan tanpa tanda kurung.
+32. Mengapa dua pohon dengan hasil numerik sama tetap dapat membuktikan ambiguitas grammar?
+33. Berikan contoh grammar ambigu untuk bahasa singleton $\{a\}$.
+34. Jelaskan perbedaan grammar ambigu dengan bahasa ambigu secara bawaan.
+
+##### D — Normalisasi (35–43)
+
+35. Cari seluruh variabel nullable dari $S\to AB$, $A\to C\mid a$, $B\to\varepsilon$, $C\to\varepsilon$.
+36. Pada produksi $S\to AAB$ dengan $A$ nullable dan $B$ tidak nullable, tuliskan variasi ruas kanan sesudah tahap nullable (tanpa duplikasi).
+37. Jika $S$ nullable, mengapa kita memakai simbol awal baru $S_0$ yang tidak muncul di ruas kanan?
+38. Hapus produksi unit pada $A\to B$, $B\to C\mid b$, $C\to A\mid a$; tuliskan seluruh produksi nonunit hasil.
+39. Pada grammar $S\to AB\mid a$, $A\to a$, $B\to B$, $U\to b$, cari variabel produktif lalu buang yang tak terjangkau setelah pembersihan.
+40. Ubah produksi $A\to aBC$ menjadi bentuk biner dengan variabel terminal dan variabel bantu segar.
+41. Jika CNF menghasilkan kata panjang lima, berapa jumlah produksi biner dan terminal pada pohon parse?
+42. Ubah grammar $S\to aSb\mid ab$ menjadi CNF dengan awal baru, tanpa aturan epsilon.
+43. Jelaskan mengapa produksi unit $A\to B$ tidak diperbolehkan dalam CNF konvensi bab ini dan dampaknya terhadap rumus panjang derivasi.
+
+##### E — CYK (44–50)
+
+44. Untuk CNF $S_0\to AB$, $A\to a$, $B\to b$, hitung tabel CYK kata $ab$.
+45. Pada grammar soal 44, hitung tabel untuk $ba$ dan simpulkan.
+46. Untuk CNF $S_0\to AB\mid BC$, $A\to a$, $B\to b$, $C\to a$, tentukan apakah $ab$, $ba$, $aa$ masing-masing diterima.
+47. Dengan CNF $a^nb^n$ dalam pelajaran, hitung himpunan sel panjang satu dan dua bagi kata $abb$.
+48. Lanjutkan soal 47 ke panjang tiga. Apakah $abb$ diterima?
+49. Untuk grammar CNF yang memuat aturan $S_0\to\varepsilon$ dan tidak ada produksi lain, bagaimana prosedur memutuskan kata kosong dan kata $a$?
+50. Berapa banyak sel substring nonkosong pada kata panjang enam? Jelaskan rumusnya.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $V=\{S\}$, $\Sigma=\{a\}$, awal $S$. Setelah $n$ pembungkus $aS$ dan satu epsilon, hasil $a^n$; semua $n\ge0$ mungkin. Bahasa $a^*$.
+2. Tidak. Aturan $S\to ab$ adalah satu-satunya yang menghapus variabel dan menghasilkan dua terminal; aturan pembungkus menambah dua terminal. Setiap kata hasil panjang minimal dua.
+3. $S\Rightarrow aSb\Rightarrow aaSbb\Rightarrow aaaSbbb\Rightarrow aaaaSbbbb\Rightarrow aaaabbbb$.
+4. $S\to aaS\mid\varepsilon$. Setiap langkah pembungkus menambah dua $a$; setiap panjang genap dapat dibangkitkan dengan jumlah langkah yang sesuai.
+5. $S\to aS\mid b$. Setiap langkah pertama menambah $a$ dan mempertahankan satu variabel; langkah akhir menghasilkan satu $b$.
+6. $S\to aSbb\mid\varepsilon$. Invariant bentuk antara $a^kSb^{2k}$. Mengambil epsilon menghasilkan $a^kb^{2k}$, dan setiap $k\ge0$ dapat diperoleh dengan $k$ langkah pembungkus.
+7. $S\to0S0\mid1S1\mid0\mid1$. Kasus akhir panjang satu; pembungkus menambah dua simbol sama pada kedua ujung. Setiap palindrom ganjil dapat dikurangi dengan menghapus pasangan ujung sampai pusat satu simbol.
+8. Bahasa kosong. Setelah $S\to aA$, aturan $A\to A$ tidak pernah menghapus $A$, sehingga tidak ada kata terminal hasil.
+9. Bahasa $\{b\}$. Siklus $S\to A\to S$ tidak menghasilkan terminal, tetapi pilihan $A\to b$ menutup derivasi; tidak ada terminal lain.
+10. $lrllrr$ saldo prefiks tidak negatif dan saldo akhir nol; dapat dipartisi $lr$ dan $llrr$, sehingga termasuk. $lrrl$ mempunyai prefiks $lrr$ dengan saldo negatif, sehingga tidak termasuk.
+11. Keadaan $N$ awal (belum berakhir nol), $Z$ penerima. Dari keduanya, nol ke $Z$, satu ke $N$. Grammar:
+```math
+A_N\to0A_Z\mid1A_N,\qquad
+A_Z\to0A_Z\mid1A_N\mid\varepsilon.
+```
+   Awal $A_N$. Setelah prefiks, variabel tersisa mengidentifikasi keadaan DFA; epsilon hanya menutup saat akhir nol.
+12. Ruas kiri CFG harus tepat satu variabel. Aturan $AB\to a$ bergantung pada pasangan simbol, bukan bebas konteks untuk satu variabel.
+
+##### B
+
+13. Paling kiri: $S\Rightarrow AB\Rightarrow aB\Rightarrow ab$. Paling kanan: $S\Rightarrow AB\Rightarrow Ab\Rightarrow ab$.
+14. Tidak. Kedua derivasi menghasilkan pohon dengan akar $S$, anak $A,B$, daun $a,b$. Yang berbeda hanya urutan ekspansi anak, bukan struktur.
+15. $S\Rightarrow aSb\Rightarrow aaSbb\Rightarrow aaabbb$.
+16. Struktur:
+```text
+S
+├── a
+├── S
+│   ├── a
+│   ├── S
+│   │   ├── a
+│   │   └── b
+│   └── b
+└── b
+```
+   Daun dari kiri $a,a,a,b,b,b$.
+17. $S\Rightarrow lSrS\Rightarrow llSrSrS\Rightarrow llrSrS\Rightarrow llrrS\Rightarrow llrr$.
+18. Paling kiri pertama: $S\Rightarrow SS\Rightarrow SSS\Rightarrow aSS\Rightarrow aaS\Rightarrow aaa$. Paling kiri kedua: $S\Rightarrow SS\Rightarrow aS\Rightarrow aSS\Rightarrow aaS\Rightarrow aaa$. Perbedaannya: pada langkah kedua, anak kiri dipecah menjadi dua atau langsung menjadi $a$.
+19. Pohon pertama $(aa)a$, pohon kedua $a(aa)$, dengan setiap pasangan dalam tanda kurung berasal dari produksi $S\to SS$. Struktur berbeda.
+20. Aturan $A$ hanya membangkitkan huruf $a$ dan $B$ hanya $b$. Aturan awal $AB$ menempatkan semua $a$ sebelum semua $b$. Kata $abba$ mempunyai $a$ sesudah $b$, jadi melanggar invariant.
+21. Derivasi $S\Rightarrow\varepsilon$ berhingga. Kita juga dapat terus memilih $S\Rightarrow S\Rightarrow S\cdots$ tanpa selesai, tetapi penerimaan generator meminta keberadaan satu derivasi berhingga, bukan semua derivasi selesai.
+22. Dari pohon, setiap simpul variabel mempunyai produksi sah. Perluas simpul variabel menurut anak-anaknya sampai semua daun terminal/epsilon. Karena pohon berhingga, ini memberikan derivasi berhingga dengan yield yang dimaksud, sehingga memenuhi definisi keanggotaan.
+23. Mulai dari akar saja, lalu selalu perluas variabel belum diekspansi paling kanan menggunakan produksi yang ditentukan oleh pohon. Setiap langkah memperluas satu simpul pohon yang berhingga; akhirnya semua simpul produksi dipakai. Yield tetap kata awal, sehingga derivasi paling kanan terbentuk.
+24. Grammar pertama $S\to a\mid b$. Grammar kedua $S\to A\mid B$, $A\to a$, $B\to b$. Kedua bahasa sama tetapi strukturnya berbeda.
+
+##### C
+
+25. Derivasi pertama $E\Rightarrow E+E\Rightarrow E+E+E\Rightarrow n+E+E\Rightarrow n+n+E\Rightarrow n+n+n$. Derivasi kedua $E\Rightarrow E+E\Rightarrow n+E\Rightarrow n+E+E\Rightarrow n+n+E\Rightarrow n+n+n$. Pada pertama subpohon kiri bercabang, pada kedua subpohon kanan bercabang.
+26. Akar penjumlahan, sehingga $(n\times n)+n$. Perkalian kiri berada di dalam term.
+27. Pengelompokan $(n+(n\times n))+n$. Perkalian lebih tinggi dan penjumlahan setingkat diasosiasikan kiri.
+28. $(3+(3\cdot3))+3=15$.
+29. Tanda kurung membuat $(n+n)\times n$, nilai $(2+2)\cdot2=8$.
+30. $E\to E-n\mid n$. Setiap aturan menambah pengurangan dengan operand kanan tunggal $n$, jadi $n-n-n$ menjadi $(n-n)-n$.
+31. Dengan $\wedge$ sebagai token operator pangkat, $E\to n\wedge E\mid n$. Operand kiri tunggal, sisi kanan rekursif; $n\wedge n\wedge n$ menjadi $n\wedge(n\wedge n)$.
+32. Ambiguitas didefinisikan oleh dua pohon berbeda, bukan evaluasi numerik. Operasi asosiatif dapat membuat dua pengelompokan kebetulan menghasilkan nilai sama, namun struktur sintaks tetap berbeda.
+33. $S\to a\mid A$, $A\to a$. Kata $a$ dapat dihasilkan langsung atau lewat variabel $A$, dua pohon berbeda; tidak ada kata lain.
+34. Grammar ambigu jika ada kata dengan dua pohon pada grammar itu. Bahasa ambigu bawaan jika *semua* CFG yang membangkitkan bahasa tersebut ambigu. Grammar soal 33 ambigu, tetapi bahasa $\{a\}$ tidak ambigu bawaan karena grammar $S\to a$ tak ambigu.
+
+##### D
+
+35. $B,C$ langsung nullable. $A$ nullable lewat $A\to C$, lalu $S$ nullable karena $A,B$ nullable. Semua empat variabel.
+36. Pilihan hapus nol, satu, atau dua kemunculan $A$ menghasilkan $AAB$, $AB$, $B$. Menghapus kemunculan pertama atau kedua memberi hasil sama $AB$.
+37. CNF mengizinkan epsilon hanya dari awal khusus, tetapi jika simbol awal juga muncul pada ruas kanan, aturan epsilon dapat digunakan sebagai anak internal. Awal baru yang tidak muncul di kanan mengisolasi kasus kata kosong dan memastikan semua subpohon untuk kata nonkosong menghasilkan setidaknya satu terminal.
+38. Ketiga variabel saling terjangkau melalui siklus $A\to B\to C\to A$. Salin semua produksi nonunit yang dicapai: $A\to a\mid b$, $B\to a\mid b$, $C\to a\mid b$. Hapus seluruh unit.
+39. Produktif $S,A,U$ karena aturan terminal; $B$ tidak produktif. Buang $S\to AB$ dan $B\to B$. Dari awal $S$ kini hanya aturan $S\to a$, sehingga $A,U$ tak terjangkau; sisakan $S\to a$.
+40. Tambahkan $T_a\to a$, ganti menjadi $A\to T_aBC$, lalu $A\to T_aD$, $D\to BC$ dengan $D$ segar. Semua aturan sesuai CNF.
+41. $n=5$, sehingga produksi biner $n-1=4$ dan terminal $n=5$, total sembilan.
+42. Tambah $S_0\to S$, lalu hapus unit dengan menyalin $S\to aSb\mid ab$ ke $S_0$. Tidak ada nullable. Gunakan $T_a\to a,T_b\to b,C\to ST_b$. Hasil:
+```math
+S_0\to T_aC\mid T_aT_b,\qquad
+S\to T_aC\mid T_aT_b,\qquad
+C\to ST_b,\quad T_a\to a,\quad T_b\to b.
+```
+   Awal $S_0$ tidak muncul di ruas kanan.
+43. Produksi unit tidak biner maupun terminal tunggal. Jika diperbolehkan, rantai unit menambah simpul satu anak tanpa menambah terminal; jumlah produksi dapat lebih besar dari $2n-1$ dan bahkan tak terbatas karena siklus. Menghapus unit memungkinkan pembuktian pohon biner penuh.
+
+##### E
+
+44. Basis $P[1,1]=\{A\}$, $P[2,1]=\{B\}$. Pada panjang dua, aturan $S_0\to AB$ cocok dengan pemotongan $a|b$, sehingga $P[1,2]=\{S_0\}$, diterima.
+45. Basis $\{B\}$ dan $\{A\}$. Tidak ada $S_0\to BA$, jadi panjang dua kosong; ditolak.
+46. $ab$ mempunyai pasangan $A,B$ sehingga diterima. $ba$ mempunyai pasangan $B,C$ (karena $C\to a$) sehingga diterima. $aa$ mempunyai variabel $\{A,C\}$ di kedua sel basis; tak ada pasangan aturan biner dengan kedua anak dari himpunan ini, ditolak.
+47. Kata $abb$. Panjang satu: $\{T_a\},\{T_b\},\{T_b\}$. Panjang dua: $ab$ memberi $\{S_0,S\}$, $bb$ memberi $\varnothing$.
+48. Substring $abb$ dengan pemotongan $a|bb$ gagal karena sel $bb$ kosong. Pemotongan $ab|b$ memberi $S,T_b$, sehingga aturan $C\to ST_b$ memasukkan $C$, tetapi tidak ada aturan lain yang cocok. $P[1,3]=\{C\}$, tidak mengandung $S_0$; ditolak.
+49. Kata kosong diterima karena aturan khusus awal tersedia. Untuk $a$, basis $P[1,1]$ kosong karena tidak ada aturan terminal $A\to a$. Tidak ada $S_0$ dalam sel; ditolak.
+50. Jumlah substring menurut posisi (bukan jumlah string berbeda) $6+5+4+3+2+1=21$. Umumnya $\sum_{\ell=1}^n(n-\ell+1)=n(n+1)/2$.
+
+#### Evaluasi penguasaan
+
+Masing-masing 4 poin, total 40. Sasaran 32. Untuk pembuktian bahasa, gunakan dua inklusi; untuk konversi, tuliskan alasan menjaga bahasa.
+
+1. Buat CFG bagi $\{a^{2n}b^{3n}:n\ge0\}$ dan buktikan bahasanya tepat.
+2. Buat CFG bagi kata berkurung seimbang (token $l,r$), buktikan kedua arah melalui saldo prefiks, termasuk pemecahan pada kembali nol pertama.
+3. Nyatakan perbedaan derivasi, derivasi paling kiri, dan pohon parse. Buktikan korespondensi pohon parse dengan derivasi paling kiri untuk grammar berupa himpunan produksi.
+4. Untuk grammar $E\to E-E\mid n$ dengan semua $n$ bernilai empat, tunjukkan dua pohon parse berbeda bagi $n-n-n$ dan dua nilai hasil. Ubah grammar menjadi tidak ambigu dan asosiasi kiri.
+5. Buktikan grammar ekspresi bertingkat dalam pelajaran memilih plus terluar paling kanan sebagai akar jika ada plus terluar, lalu jelaskan bagaimana perkalian dan kurung diuraikan secara unik.
+6. Normalisasikan grammar $S\to AB\mid a$, $A\to aA\mid\varepsilon$, $B\to b$ ke CNF dengan simbol awal baru, tuliskan nullable dan pembersihan unit.
+7. Normalisasikan grammar $S\to A\mid C$, $A\to B$, $B\to a$, $C\to C$; jelaskan penghapusan unit dan simbol sia-sia.
+8. Buktikan bahwa setiap derivasi kata nonkosong panjang $n$ pada CNF membutuhkan tepat $2n-1$ produksi. Pakai ini untuk membuktikan bahwa keputusan keanggotaan CFL dapat dilakukan dalam pencarian berhingga.
+9. Buktikan rekursi CYK benar melalui induksi panjang substring, dua arah.
+10. CNF memiliki $S_0\to AB\mid BA$, $A\to a\mid CC$, $B\to b$, $C\to c$. Isi tabel CYK kata $ccb$, kemudian kata $cbc$, dan simpulkan keanggotaan masing-masing.
+
+##### Kunci evaluasi
+
+1. Ambil $S\to aaSbbb\mid\varepsilon$. Setelah $k$ pembungkus, bentuk sementara $a^{2k}Sb^{3k}$, dibuktikan dengan induksi pada langkah. Satu-satunya aturan untuk menghapus variabel epsilon, sehingga hasil selalu $a^{2k}b^{3k}$. Sebaliknya untuk $n$ mana pun, pilih pembungkus tepat $n$ kali lalu epsilon. Jadi kedua inklusi berlaku.
+2. $S\to lSrS\mid\varepsilon$. Untuk setiap pohon parse, epsilon seimbang. Bila kedua subhasil $u,v$ seimbang, hasil $lurv$ seimbang: setelah $l$ saldo satu, prefiks $u$ tidak mengurangi di bawah satu, setelah $u$ saldo satu, $r$ menurunkan ke nol, lalu $v$ seimbang. Sebaliknya, untuk kata seimbang nonkosong, simbol pertama $l$. Saldo kembali nol pada suatu posisi karena saldo akhir nol. Pilih yang pertama; simbol itu $r$ dan bagian tengah $u$ seimbang karena sebelum titik kembali nol saldo selalu positif. Bagian sisa $v$ juga seimbang karena memulai dari saldo nol. Keduanya lebih pendek, maka induksi panjang memberi derivasi $u,v$; aturan $lSrS$ membentuk kata awal.
+3. Derivasi adalah urutan penggantian satu variabel pada setiap langkah; derivasi paling kiri memilih selalu variabel belum selesai di posisi paling kiri; pohon parse merupakan hierarki produksi dengan yield terminal. Dari derivasi paling kiri, mulai akar lalu tambahkan anak yang ditentukan produksi pada daun variabel kiri terpilih; ini membangun satu pohon unik. Dari pohon, ekspansi simpul variabel paling kiri yang belum diekspansi selalu ditentukan oleh anak yang ada pada pohon. Karena pohon berhingga, proses selesai menghasilkan yield. Kedua konstruksi saling membalik untuk himpunan produksi standar.
+4. Pohon kiri $(n-n)-n$ memberi $(4-4)-4=-4$. Pohon kanan $n-(n-n)$ memberi $4-(4-4)=4$. Struktur akar memiliki anak ekspresi bercabang kiri pada pohon pertama dan bercabang kanan pada kedua, sehingga ambigu. Grammar $E\to E-n\mid n$ membangkitkan deret token $n$ dipisah minus dan membatasi operand kanan tunggal. Untuk kata dengan lebih dari satu $n$, operator terakhir memisahkan akar secara paksa. Induksi panjang membuat pohon unik, asosiasi kiri.
+5. Dalam grammar $E\to E+T\mid T$, term $T$ tidak dapat menghasilkan plus pada tingkat terluar: produksi $T$ memakai perkalian dan faktor, dan plus di faktor hanya dapat muncul dalam kurung. Jadi jika ada plus terluar, akar harus $E+T$, dengan pemisahan pada plus terluar paling kanan; pilihan unik. Jika tidak ada plus terluar, akar $E\to T$; bila $T$ memiliki perkalian terluar, pemisahan pada perkalian terluar paling kanan karena $F$ tidak memiliki operator terluar. Faktor hanya token $n$ atau satu pasangan kurung yang membungkus ekspresi. Kedalaman kurung menentukan pasangan luar; lanjut pada bagian lebih pendek. Induksi panjang dan aliran $E\to T\to F$ tanpa siklus membuktikan keunikan.
+6. Tambahkan $S_0\to S$. Nullable hanya $A$ (aturan epsilon), sebab $B$ harus menghasilkan $b$, dan $S$ memiliki pilihan $AB$ atau $a$, keduanya nonkosong. Hapus epsilon $A\to\varepsilon$, tambahkan varian $S\to B$ dan $A\to a$ dari $aA$; hasil $S\to AB\mid B\mid a$, $A\to aA\mid a$, $B\to b$, $S_0\to S$. Tutup unit: salin $B\to b$ ke $S$, dan semua nonunit $S$ ke $S_0$, termasuk $b$ karena rantai $S_0\to S\to B$. Hapus unit, sehingga $S_0,S\to AB\mid a\mid b$. Setelah itu $S$ tidak terjangkau (tidak muncul pada ruas kanan), buang $S$. Ganti $aA$ menjadi $T_a A$ dengan $T_a\to a$. Bentuk akhir:
+```math
+S_0\to AB\mid a\mid b,\quad
+A\to T_aA\mid a,\quad B\to b,\quad T_a\to a.
+```
+   Bahasa $a^*b\cup\{a\}$, seperti grammar awal. Tidak ada epsilon.
+7. Tambah $S_0\to S$. Semua unit mencapai rantai $S_0\to S\to A\to B$, sehingga salin $B\to a$ ke $S_0,S,A,B$. Cabang menuju $C$ memiliki siklus unit tanpa produksi terminal; tidak menyumbang aturan nonunit. Hapus semua unit. $C$ tidak produktif, buang. Setelah unit dihapus, awal $S_0$ hanya $S_0\to a$, sehingga $S,A,B$ tak terjangkau; buang. Grammar akhir satu aturan $S_0\to a$, bahasa $\{a\}$.
+8. Pohon bagian variabel memiliki $n$ daun variabel, masing-masing memakai satu produksi terminal. Setiap simpul variabel internal punya dua anak variabel. Jika $I$ jumlah internal, sisi $2I$ dan juga $I+n-1$, maka $I=n-1$. Total produksi $I+n=2n-1$. Karena grammar CNF berhingga, kita dapat mencoba seluruh derivasi paling kiri tepat sejumlah langkah itu; setiap langkah punya pilihan berhingga. Kata diterima iff suatu derivasi tersebut menghasilkan kata target. Untuk epsilon, periksa aturan awal epsilon khusus. Karena setiap CFG dapat dikonversi menjadi CNF tanpa perubahan bahasa, prosedur memutuskan keanggotaan semua CFL.
+9. Basis panjang satu: variabel menghasilkan satu terminal tepat bila ada aturan $A\to a$; produksi biner akan menghasilkan minimal dua terminal pada hasil nonkosong karena tidak ada epsilon internal. Untuk panjang $\ell\ge2$, bila $A$ menghasilkan substring itu, akar memakai $A\to BC$ dan kedua anak menghasilkan potongan nonkosong dengan panjang $k,\ell-k$, keduanya lebih kecil. Induksi memasukkan $B,C$ ke sel yang benar, sehingga rumus memasukkan $A$. Sebaliknya bila rumus memasukkan $A$, terdapat aturan dan dua variabel anak di sel yang benar. Induksi memberi derivasi masing-masing potongan; gabungkan di bawah produksi $A\to BC$. Ini membuktikan setiap entri tepat.
+10. Untuk $ccb$, basis $\{C\},\{C\},\{B\}$. Panjang dua: $cc$ memberi $\{A\}$ melalui $A\to CC$; $cb$ kosong. Panjang tiga: pemotongan $cc|b$ memiliki $A,B$, maka $S_0\to AB$ memberi $\{S_0\}$, diterima. Pemotongan $c|cb$ gagal.
+   
+   Untuk $cbc$, basis $\{C\},\{B\},\{C\}$. Panjang dua $cb$ dan $bc$ keduanya kosong karena tidak ada aturan biner untuk pasangan ini. Setiap pemotongan panjang tiga memiliki satu potongan panjang dua dengan sel kosong, sehingga sel penuh kosong; ditolak.
+
+#### Daftar periksa
+
+- Saya membedakan aturan grammar bebas konteks dari klaim bahwa bahasa hasil tidak memiliki ketergantungan.
+- Saya dapat membantu pembuktian bahasa dengan invariant dan dua inklusi.
+- Saya tidak menyamakan dua urutan ekspansi dari satu pohon dengan ambiguitas.
+- Saya dapat mengodekan prioritas dan asosiativitas dalam lapisan grammar.
+- Saya memahami nullable, unit, produktif, keterjangkauan, pemisahan terminal dan binarisasi sebagai langkah berbeda.
+- Saya dapat menjelaskan mengapa CNF memakai awal baru yang tidak muncul pada ruas kanan.
+- Saya dapat menghitung tabel CYK dan membuktikan setiap sel menggambarkan derivasi substring secara tepat.
+
+### Bab 5.1 B — Automata tumpukan, kesetaraan CFG–PDA, dan batas CFL
+
+**Cakupan:** PCO05.05–08. Prasyarat: bahasa formal, NFA dan epsilon, CFG, derivasi, pohon parse, bentuk normal Chomsky.
+
+**Sumber:** Michael Sipser, MIT OpenCourseWare 18.404J/6.840J *Theory of Computation*, Fall 2020, [Lecture 4: Pushdown Automata, CFG ↔ PDA](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/a22fce6f6824c53dbb79a0da786966a6_MIT18_404f20_lec4.pdf), hlm. 6–10; [Lecture 5: The CF Pumping Lemma, Turing Machines](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/18c8cd00b14d48dc5865f3bdc41abd76_MIT18_404f20_lec5.pdf), hlm. 2–7. Lecture 4 membuktikan CFG→PDA dan menyatakan arah kebalikan; pembuktian PDA→CFG di sini adalah pengayaan mandiri. Pembuktian, contoh, serta latihan disusun baru.
+
+#### PCO05.05 — Pushdown automata dan semantik tumpukan
+
+##### Mengapa memerlukan tumpukan?
+
+DFA dapat menyimpan jumlah informasi berhingga dalam keadaannya. NFA memiliki banyak cabang, tetapi masing-masing cabang juga hanya menggunakan keadaan dari sebuah himpunan berhingga.
+
+Bahasa $L=\{a^nb^n:n\ge0\}$ memerlukan hubungan jumlah antara dua blok yang dapat sepanjang apa pun. Kita telah membuktikan bahwa bahasa tersebut bukan reguler. Namun ada CFG yang membangkitkannya.
+
+Untuk membuat mesin pembacanya, tambahkan satu jenis memori: tumpukan (stack).
+
+Bayangkan sebuah susunan piring. Kita dapat menaruh piring baru di atas tumpukan, memeriksa piring teratas, lalu mengambil piring teratas. Piring yang tertutup piring lain tidak dapat diakses langsung. Ini disiplin LIFO (*last in, first out*), yang masuk terakhir keluar terlebih dahulu.
+
+Tumpukan tidak harus menyimpan nilai numerik. Setiap entri tumpukan adalah simbol dari alfabet tumpukan yang berhingga. Banyak entri boleh bertambah tanpa batas tetap yang ditentukan sebelumnya.
+
+**Istilah.** PDA adalah *pushdown automaton*, automaton yang menggunakan operasi push (menaruh pada bagian atas) dan pop (mengambil simbol teratas). "Berhingga" pada kontrol internal tidak berarti panjang tumpukan selalu dibatasi.
+
+##### Dua notasi model yang setara
+
+Pada slide MIT, PDA diperkenalkan sebagai enam unsur
+
+```math
+P=(Q,\Sigma,\Gamma,\delta,q_0,F)
+```
+
+dengan $Q$ keadaan berhingga, $\Sigma$ alfabet input, $\Gamma$ alfabet tumpukan, $\delta$ relasi transisi nondeterministik, $q_0$ awal, dan $F$ penerima.
+
+Transisi dapat mengonsumsi simbol input atau epsilon, mem-pop simbol tertentu atau tidak mem-pop (epsilon), lalu mem-push simbol tertentu atau tidak mem-push.
+
+Untuk tabel dan pembuktian formal, kita akan memakai model ekuivalen yang selalu membaca simbol puncak tumpukan, lalu menggantinya dengan sebuah kata tumpukan. Dengan demikian kita dapat menuliskan tujuh unsur (menambahkan simbol dasar $Z_0\in\Gamma$):
+
+```math
+P=(Q,\Sigma,\Gamma,\delta,q_0,Z_0,F),
+```
+
+```math
+\delta:Q\times(\Sigma\cup\{\varepsilon\})\times\Gamma
+\to\mathcal P(Q\times\Gamma^*).
+```
+
+Untuk $(q,a,A)$, sebuah pilihan $(r,\beta)\in\delta(q,a,A)$ berarti pindah ke $r$, konsumsi $a$ jika $a$ terminal (atau tidak konsumsi bila epsilon), pop $A$ dari puncak, lalu ganti dengan kata $\beta$.
+
+Setiap himpunan pilihan transisi harus berhingga; karena $Q,\Sigma,\Gamma$ berhingga, deskripsi keseluruhan mesin berhingga. Panjang kata pengganti dapat berbeda antaraturan tetapi terbatas oleh maksimum dari daftar aturan.
+
+Konvensi: puncak tumpukan adalah sisi **kiri** kata tumpukan.
+
+Jika isi semula $AZ_0$ dan kita ganti $A$ dengan $BA$, isi baru $BAZ_0$: $B$ kini puncak.
+
+Untuk meniru transisi tanpa pop, buat satu aturan bagi setiap puncak $A$, yang mengganti $A$ dengan $\beta A$ (atau $A$ saja jika tidak push). Simbol dasar segar memastikan operasi ketika tumpukan "kosong" pada model lama masih mempunyai puncak penanda pada model baru. Untuk meniru penggantian banyak simbol pada model slide, gunakan keadaan bantu dan operasi push tunggal dari kanan ke kiri. Kita akan memakai konvensi kata pengganti agar pembuktian lebih jelas.
+
+##### Konfigurasi dan langkah komputasi
+
+Konfigurasi menyimpan tiga hal:
+
+```math
+(q,w,\alpha).
+```
+
+$q$ keadaan sekarang, $w$ bagian input yang belum dibaca, dan $\alpha$ isi tumpukan (puncak di kiri).
+
+Jika $(r,\beta)\in\delta(q,a,A)$ dengan $a\in\Sigma$, maka
+
+```math
+(q,aw,A\gamma)\vdash (r,w,\beta\gamma).
+```
+
+Jika transisi berlabel epsilon,
+
+```math
+(q,w,A\gamma)\vdash(r,w,\beta\gamma).
+```
+
+Notasi $\vdash$ menyatakan satu langkah mesin, berbeda dari $\Rightarrow$ yang menyatakan produksi grammar. Simbol $\vdash^*$ berarti nol atau lebih langkah.
+
+Awal dengan masukan $w$ adalah $(q_0,w,Z_0)$. Dalam mode penerimaan keadaan akhir:
+
+```math
+w\in L(P)
+\iff
+(q_0,w,Z_0)\vdash^*(f,\varepsilon,\alpha)
+```
+
+untuk suatu $f\in F$ dan isi tumpukan $\alpha\in\Gamma^*$.
+
+Penerimaan harus mengonsumsi seluruh input. Tumpukan boleh tidak kosong pada mode ini. Ada pula mode penerimaan dengan tumpukan kosong, yaitu seluruh input habis dan tumpukan kosong, terlepas dari keadaan akhir. Kedua mode ekuivalen dalam daya pengenalan bagi PDA nondeterministik; pembuktiannya diberikan nanti.
+
+Nondeterminisme berarti dibutuhkan sedikitnya satu lintasan menerima **berhingga**. Cabang yang berputar epsilon selamanya tidak membuktikan kata diterima ataupun menghalangi cabang lain yang menerima.
+
+##### Contoh: mencocokkan dua blok
+
+Rancang PDA untuk $L=\{a^nb^n:n\ge0\}$.
+
+Gunakan keadaan $p$ (membaca blok $a$), $q$ (membaca blok $b$), $f$ penerima. Tumpukan terdiri dari simbol penghitung $X$ dan penanda dasar $Z$.
+
+Tuliskan aturan sebagai $(\text{keadaan},\text{input},\text{puncak})\mapsto(\text{tujuan},\text{pengganti})$.
+
+| Keadaan | Input | Puncak | Tujuan | Pengganti |
+|---|---|---|---|---|
+| p | a | Z | p | XZ |
+| p | a | X | p | XX |
+| p | ε | Z | q | Z |
+| p | ε | X | q | X |
+| q | b | X | q | ε |
+| q | ε | Z | f | Z |
+
+Awal $p$, tumpukan $Z$, penerima hanya $f$. Transisi lain tidak tersedia.
+
+Jejak untuk $aabb$:
+
+```math
+(p,aabb,Z)\vdash(p,abb,XZ)\vdash(p,bb,XXZ)
+```
+
+```math
+\vdash(q,bb,XXZ)\vdash(q,b,XZ)
+\vdash(q,\varepsilon,Z)\vdash(f,\varepsilon,Z).
+```
+
+Dalam fase $p$, setiap $a$ menambah satu $X$. Perpindahan epsilon ke fase $q$ menghentikan penambahan dan memulai pengurangan; setiap $b$ menghapus tepat satu $X$. Fase $q$ tidak dapat membaca $a$.
+
+Maka invariant fase $q$: jumlah $X$ adalah banyaknya $a$ yang dibaca dikurangi banyaknya $b$ yang dibaca.
+
+Keadaan penerima hanya dapat dicapai ketika puncak $Z$, berarti semua $X$ yang ditambahkan telah dihapus. Karena input habis, kata berbentuk $a^nb^n$. Sebaliknya jika kata berbentuk demikian, ikuti fase $p$ tepat $n$ kali, pindah, pop $n$ kali, lalu menerima.
+
+Epsilon sendiri diterima dengan berpindah dari $p$ ke $q$ tanpa membaca input dan langsung ke $f$ saat puncak $Z$.
+
+Kata $aab$ tidak dapat menerima karena satu $X$ tersisa. Kata $abb$ tidak dapat menerima karena $b$ terakhir tidak punya $X$ untuk di-pop. Kata $aba$ gagal karena tidak tersedia transisi membaca $a$ di fase $q$.
+
+##### Contoh: memeriksa kurung seimbang
+
+Untuk alfabet $l,r$ (kurung buka/tutup), pertahankan satu keadaan kerja $p$ dan penerima $f$. Mulai dengan dasar $Z$.
+
+Pada $l$, push $X$. Pada $r$, pop $X$, hanya jika puncaknya $X$. Setelah semua input dibaca, pindah epsilon ke $f$ hanya apabila puncak $Z$.
+
+Invariant: jumlah $X$ sama dengan saldo kurung (jumlah pembuka dikurangi penutup) selama jalur masih dapat dijalankan. Bila ada prefiks saldo negatif, pop yang diperlukan dari tumpukan kosong di atas dasar tidak tersedia. Jika saldo akhir positif, mesin tidak dapat pindah ke penerima. Maka menerima tepat kata kurung seimbang.
+
+Untuk beberapa jenis kurung, simpan jenis simbol pembuka, bukan hanya penghitung yang sama. Misalnya pembuka $l_1,l_2$ mendorong masing-masing $X_1,X_2$, dan penutup $r_i$ hanya dapat mem-pop jenis $X_i$. Jejak ini memastikan pencocokan yang bersarang berurutan, bukan semata jumlah.
+
+Kata $l_1l_2r_1r_2$ mempunyai jumlah per jenis seimbang, tetapi ditolak: ketika membaca $r_1$, puncak $X_2$, bukan $X_1$.
+
+##### Contoh nondeterminisme: palindrom genap
+
+Untuk $L=\{ww^R:w\in\{0,1\}^*\}$ (notasi $w^R$ membalik urutan kata), mesin perlu menebak titik tengah.
+
+Fase awal membaca simbol dan push salinannya. Pada sembarang saat, mesin boleh berpindah epsilon ke fase pencocokan. Di fase kedua, setiap input nol harus mem-pop nol, setiap input satu harus mem-pop satu. Terima setelah input habis dan penanda dasar kembali terlihat.
+
+Jika tebakan titik tengah terlalu awal atau terlambat, lintasan gagal karena sisa input dan tumpukan tidak sesuai. Jika kata palindrom genap, tebakan tepat menghasilkan lintasan menerima.
+
+Ini menggambarkan bagaimana PDA nondeterministik dapat menggunakan pilihan yang tidak harus dihitung lebih dahulu dari seluruh input.
+
+#### PCO05.06 — Kesetaraan CFG dan PDA
+
+##### Arah pertama: dari grammar ke PDA
+
+Diberikan CFG $G=(V,\Sigma,R,S)$, kita buat PDA yang meniru derivasi paling kiri sambil membaca input.
+
+Tumpukan berisi bagian bentuk kalimat yang belum dicocokkan. Alfabet tumpukan memuat semua $V\cup\Sigma$ dan penanda dasar segar $Z$.
+
+Pada awal, gunakan transisi epsilon untuk mengganti $Z$ menjadi $SZ$. Keadaan kerja tunggal membaca input dan memiliki aturan:
+
+1. Jika puncak variabel $A$, untuk setiap produksi $A\to\alpha$ pada grammar, boleh ambil transisi epsilon yang mengganti $A$ menjadi $\alpha$.
+2. Jika puncak terminal $a$, hanya input $a$ yang boleh dikonsumsi dan simbol $a$ di-pop.
+3. Bila puncak penanda $Z$, boleh pindah ke penerima (menerima hanya jika input telah habis).
+
+Karena puncak tumpukan di kiri, ruas kanan $\alpha$ diletakkan dengan urutan sama. Jika mengimplementasikan push dengan satu simbol setiap kali, masukkan simbol ruas kanan dari kanan ke kiri.
+
+**Invariant derivasi.** Setelah mesin mengonsumsi prefiks $u$ dan tumpukannya $\alpha Z$ (pada fase kerja), grammar memiliki derivasi paling kiri $S\Rightarrow^*u\alpha$. Bagian $u$ sudah cocok dengan input, $\alpha$ belum dicocokkan.
+
+Basis: sesudah inisialisasi, $u=\varepsilon,\alpha=S$, dan derivasi nol langkah.
+
+Saat puncak variabel $A$, $\alpha=A\beta$; pergantian sesuai produksi mengubah $uA\beta$ menjadi $u\gamma\beta$ yang merupakan satu langkah derivasi paling kiri (di sebelah kiri hanya terminal yang sudah diproses).
+
+Saat puncak terminal $a$ cocok dengan input, prefiks berubah dari $u$ menjadi $ua$ dan tumpukan dari $a\beta Z$ menjadi $\beta Z$. Bentuk kalimat tidak berubah: $ua\beta$ sama sebelum dan sesudah pencocokan.
+
+Jika menerima, input habis dan tumpukan tinggal $Z$, jadi derivasi grammar berakhir pada kata input $w$.
+
+Arah sebaliknya, jika grammar membangkitkan $w$, pilih derivasi paling kiri yang sesuai. Ketika puncak variabel, ambil produksi berikutnya; ketika puncak terminal, cocokkan dengan simbol input berikutnya. Derivasi paling kiri memastikan penggantian dilakukan setelah terminal paling depan yang sudah ditetapkan diproses. Akhirnya seluruh input dan simbol tumpukan cocok, sehingga mencapai penerima.
+
+Maka $L(P)=L(G)$.
+
+##### Contoh jejak grammar
+
+Untuk $S\to aSb\mid\varepsilon$ dan input $ab$:
+
+```math
+(q_0,ab,Z)\vdash(p,ab,SZ)
+\vdash(p,ab,aSbZ)\vdash(p,b,SbZ)
+```
+
+```math
+\vdash(p,b,bZ)\vdash(p,\varepsilon,Z)
+\vdash(f,\varepsilon,Z).
+```
+
+Transisi pertama memasukkan awal grammar, kedua memilih produksi pembungkus, ketiga mencocokkan $a$, keempat memilih epsilon, kelima mencocokkan $b$, dan terakhir pindah penerima.
+
+##### Menyamakan mode penerimaan
+
+Untuk pembuktian arah balik, lebih nyaman memakai penerimaan tumpukan kosong.
+
+**Dari keadaan akhir ke tumpukan kosong.** Ambil PDA lama yang awal tumpukannya $Z_0$. Tambah simbol dasar baru $\bot$ yang tidak dikenal oleh mesin lama dan keadaan awal segar $s$. Mulai dengan $\bot$, gunakan transisi epsilon menggantinya dengan $Z_0\bot$ lalu pindah ke awal lama. Seluruh transisi lama mempertahankan jalur aslinya di atas $\bot$.
+
+Dari setiap keadaan penerima lama, mesin boleh memilih epsilon masuk keadaan khusus pembersih. Di keadaan pembersih, hanya ada transisi epsilon yang mem-pop setiap puncak, termasuk $\bot$. Penerimaan baru terjadi apabila seluruh input sudah habis dan tumpukan kosong.
+
+Jika mesin lama menerima, pilih pembersihan setelahnya. Sebaliknya, untuk mengosongkan $\bot$, lintasan baru harus masuk pembersih melalui penerima lama; karena pembersih tidak mengonsumsi input, masukan harus sudah habis saat berpindah. Maka lintasan lama menerima.
+
+Penanda $\bot$ mencegah mesin baru menerima terlalu dini jika mesin lama mengosongkan tumpukan tanpa berada pada penerima.
+
+**Dari tumpukan kosong ke keadaan akhir.** Tambahkan penanda $\bot$ baru di bawah tumpukan lama seperti sebelumnya. Jalankan semua transisi lama pada simbol lama saja. Ketika penanda baru muncul (tumpukan lama kosong), tambahkan transisi epsilon menuju keadaan penerima segar. Tidak ada transisi keluar dari penerima itu. Maka penerimaan keadaan akhir tepat terjadi ketika mesin lama mengosongkan tumpukan dengan input habis.
+
+Kita menggunakan PDA nondeterministik. Untuk variasi deterministik dengan konvensi tanda akhir yang berbeda, ekuivalensi mode penerimaan memerlukan perhatian khusus; jangan mengklaim hasil itu tanpa memeriksa definisinya.
+
+##### Normalisasi transisi tumpukan
+
+Kita boleh membatasi penggantian puncak $A$ menjadi kata $\beta$ dengan panjang paling banyak dua, melalui keadaan bantu baru yang tidak digunakan transisi asli.
+
+Jika panjang $\beta=k\ge3$ dan $\beta=B_1\cdots B_k$, lakukan transisi pertama yang mengonsumsi simbol input lama (atau epsilon) dan mengganti $A$ dengan $B_{k-1}B_k$. Di keadaan bantu, tambahkan $B_{k-2}$ di atas puncak $B_{k-1}$ dengan pengganti $B_{k-2}B_{k-1}$; kemudian tambahkan simbol sebelumnya sampai $B_1$. Semua langkah bantu mengonsumsi epsilon; langkah terakhir pindah ke tujuan asli.
+
+Karena tiap keadaan bantu memiliki hanya transisi lanjutan yang diperlukan dan nama segar khusus aturan, rangkaian tersebut tidak dapat menyimpang ke perilaku lama di tengah penggantian. Satu transisi lama diganti rangkaian yang berefek sama pada input, keadaan akhir dan isi tumpukan.
+
+Setelah normalisasi, setiap transisi memakai panjang pengganti 0,1, atau 2. Model yang menggunakan pengganti panjang lebih besar juga dapat dikonversi langsung; normalisasi membuat jumlah variabel dan aturan grammar lebih sederhana untuk dipahami.
+
+##### Arah kedua: dari PDA ke CFG
+
+Kita sekarang membuktikan arah PDA→CFG, yang pada slide MIT Lecture 4 dinyatakan tanpa pembuktian.
+
+Ambil PDA yang menerima dengan tumpukan kosong dan telah dinormalisasi seperti di atas. Awal $(s,w,Z_0)$, dan penerimaan pada konfigurasi dengan input epsilon serta tumpukan kosong.
+
+Untuk setiap $p,q\in Q$ dan $A\in\Gamma$, definisikan variabel grammar
+
+```math
+[p,A,q].
+```
+
+**Makna variabel:** membangkitkan semua kata yang dapat dikonsumsi oleh segmen lintasan yang mulai pada keadaan $p$ dengan simbol $A$ di puncak, menghapus seluruh tumpukan tambahan keturunan $A$ dan berakhir pada keadaan $q$, sambil tidak mengubah atau menyentuh bagian tumpukan di bawah $A$.
+
+Secara formal, segmen dari tumpukan $A\gamma$ menuju $\gamma$ harus menjaga $\gamma$ sebagai sufiks tetap, dan sebelum langkah terakhir, selalu memiliki setidaknya satu simbol di atas $\gamma$. Artinya $\gamma$ pertama kali tersingkap pada akhir segmen. Kita menyebutnya segmen pop terlindung.
+
+Segmen demikian tidak bergantung pada isi $\gamma$, karena setiap transisi sebelum akhir hanya mengamati puncak di atas $\gamma$. Jadi kita cukup mempelajari segmen yang mengeluarkan satu simbol dasar relatif.
+
+Simbol awal grammar $S_G$ memiliki produksi
+
+```math
+S_G\to [s,Z_0,q]\qquad(q\in Q).
+```
+
+Kita izinkan setiap keadaan akhir karena mode penerimaan tumpukan kosong tidak menentukan keadaan khusus.
+
+Sekarang buat aturan berdasarkan transisi mesin. Jika transisi mengonsumsi $a\in\Sigma\cup\{\varepsilon\}$, perhatikan bahwa $a$ pada ruas kanan grammar berarti terminal $a$ atau kata kosong.
+
+**Kasus 0: pop tanpa pengganti.** Bila $(r,\varepsilon)\in\delta(p,a,A)$, tambah
+
+```math
+[p,A,r]\to a.
+```
+
+Satu langkah langsung menghapus $A$ dan berakhir di $r$; konsumsi $a$.
+
+**Kasus 1: ganti dengan satu simbol.** Bila $(r,B)\in\delta(p,a,A)$, tambah bagi setiap $q\in Q$,
+
+```math
+[p,A,q]\to a[r,B,q].
+```
+
+Sesudah konsumsi awal $a$, tugas yang tersisa ialah menghapus $B$ melalui segmen terlindung dari $r$ ke $q$.
+
+**Kasus 2: ganti dengan dua simbol.** Bila $(r,BC)\in\delta(p,a,A)$, tambah untuk setiap $u,q\in Q$,
+
+```math
+[p,A,q]\to a[r,B,u][u,C,q].
+```
+
+Karena puncak kiri, seluruh keturunan $B$ harus dihapus sebelum mesin pertama kali mencapai $C$. Keadaan pada titik pemisah ini adalah suatu $u$. Setelah itu segmen kedua menghapus $C$, berakhir pada $q$.
+
+Semua produksi sah sebagai CFG karena ruas kiri satu variabel. Jumlah variabel paling banyak $|Q|^2|\Gamma|+1$ dan jumlah produksi berhingga.
+
+Jika PDA menggunakan pengganti $B_1\cdots B_k$ lebih panjang, pola yang sama memberi $k$ variabel dengan pilihan semua keadaan perantara. Namun kita sudah menormalisasi agar cukup tiga kasus.
+
+##### Bukti kebenaran dua arah
+
+**Arah grammar ke mesin.** Buktikan dengan induksi pada tinggi pohon parse variabel $[p,A,q]$.
+
+- Jika menggunakan aturan kasus 0, satu transisi nyata menghapus $A$ dan mengonsumsi tepat $a$.
+- Jika kasus 1, jalankan transisi awal yang mengganti $A$ dengan $B$, lalu gunakan segmen mesin yang dijamin oleh hipotesis induksi untuk variabel $[r,B,q]$. Sufiks bawah tetap terlindung.
+- Jika kasus 2, transisi awal mengganti $A$ dengan $BC$. Hipotesis induksi pada $[r,B,u]$ menghapus $B$ beserta keturunannya dengan $C\gamma$ sebagai sufiks terlindung. Hipotesis pada $[u,C,q]$ menghapus $C$ dengan $\gamma$ sebagai sufiks. Gabungan mengonsumsi tepat concatenation kata terminal pada produksi.
+
+Maka setiap kata yang dibangkitkan variabel memberikan segmen pop terlindung yang sesuai.
+
+**Arah mesin ke grammar.** Buktikan dengan induksi jumlah transisi pada segmen pop terlindung yang berhingga.
+
+Lihat transisi pertama. Ia mengonsumsi $a$ (atau epsilon) dan mengganti $A$ dengan pengganti panjang 0,1,2.
+
+- Panjang nol: karena sufiks $\gamma$ baru tersingkap, segmen harus selesai pada langkah ini (syarat pertama kali tersingkap). Keadaan tujuan adalah $q$. Produksi kasus 0 membangkitkan $a$.
+- Panjang satu $B$: sisa segmen merupakan segmen pop terlindung untuk $B$ dari keadaan $r$ ke $q$, dengan lebih sedikit transisi. Induksi memberi derivasi variabel $[r,B,q]$.
+- Panjang dua $BC$: sebelum menghapus seluruh pengganti, mesin harus mencapai konfigurasi dengan puncak $C$ untuk pertama kalinya; selama $B$ dan keturunannya masih ada, bagian $C\gamma$ tidak dapat disentuh. Ambil $u$ keadaan pada titik pertama $C\gamma$ tersingkap. Bagian awal sisa segmen menghapus $B$ terlindung, bagian berikut menghapus $C$ terlindung. Keduanya lebih pendek dari segmen asli. Induksi memberi dua derivasi variabel, lalu produksi kasus 2 menggabungkannya.
+
+Untuk simbol awal mesin, lintasan yang mengonsumsi seluruh input dan mengosongkan tumpukan merupakan segmen pop terlindung dari $Z_0$ dengan sufiks kosong: setelah tumpukan kosong, tidak ada transisi pada model top-replacement. Jadi pertama kali kosong adalah akhir lintasan menerima.
+
+Variabel awal grammar memilih keadaan akhir $q$ yang sesuai. Kedua arah membuktikan $L(G)=L(P)$.
+
+##### Contoh aturan dari mesin
+
+Jika PDA memiliki dua transisi
+
+```math
+(p,a,X)\mapsto(p,XX),\qquad
+(p,b,X)\mapsto(p,\varepsilon),
+```
+
+grammar untuk satu variabel $[p,X,p]$ memperoleh
+
+```math
+[p,X,p]\to a[p,X,p][p,X,p]\mid b.
+```
+
+Perhatikan makna: membaca $a$ membuat satu simbol tumpukan menjadi dua, sehingga kemudian diperlukan dua segmen pop. Membaca $b$ menghapus satu simbol langsung.
+
+Sebuah derivasi $[p,X,p]\Rightarrow a[p,X,p][p,X,p]\Rightarrow ab[p,X,p]\Rightarrow abb$ mencocokkan lintasan mulai dengan satu $X$, membaca $a$ menjadi dua $X$, lalu dua $b$ mengosongkan tumpukan.
+
+Ini contoh lokal pola aturan, bukan otomatis seluruh grammar suatu PDA yang memiliki transisi tambahan.
+
+##### Kesimpulan dua representasi
+
+Kelas bahasa yang dibangkitkan CFG sama persis dengan kelas bahasa yang dikenali PDA nondeterministik.
+
+CFG nyaman untuk menjelaskan struktur hierarkis dan membuktikan keanggotaan melalui pohon. PDA nyaman untuk menjelaskan bagaimana masukan diproses dengan tumpukan.
+
+Kesetaraan ini tidak berarti semua grammar mempunyai parser deterministik tanpa pilihan atau pencarian; PDA yang digunakan dalam bukti adalah nondeterministik.
+
+#### PCO05.07 — Sifat ketertutupan bahasa bebas konteks
+
+##### Union, concatenation, star melalui grammar
+
+Jika $L_1,L_2$ CFL, pilih grammar $G_1,G_2$ dengan simbol awal $S_1,S_2$. Beri nama ulang variabel agar dua himpunan variabel saling lepas, dan pilih simbol awal baru $S$.
+
+**Union:** tambahkan $S\to S_1\mid S_2$. Derivasi memilih satu grammar lalu hanya memakai aturannya. Bahasa $L_1\cup L_2$.
+
+**Konkatenasi:** tambahkan $S\to S_1S_2$. Setiap pohon hasil memiliki subpohon pertama kata dalam $L_1$, subpohon kedua kata dalam $L_2$; yield menggabungkan kedua kata. Sebaliknya kedua pohon yang menghasilkan $u,v$ dapat ditempelkan di bawah akar baru. Bahasa $L_1L_2$.
+
+**Star:** dari grammar $G_1$, tambah $S\to S_1S\mid\varepsilon$ dengan $S$ baru. Setiap derivasi terminal memakai sejumlah berhingga pembungkus, lalu epsilon. Yield merupakan gabungan sejumlah kata dari $L_1$. Sebaliknya untuk setiap faktor, gunakan pohon grammar lama, lalu tutup rantai setelah faktor terakhir. Bahasa $L_1^*$.
+
+Produksi lama dipertahankan. Jika $L_1$ memuat epsilon, beberapa faktor dapat kosong, tetapi jumlah faktor pada derivasi berhingga tetap berhingga.
+
+##### Irisan CFL dengan bahasa reguler
+
+Jika $L$ CFL dan $R$ reguler, maka $L\cap R$ CFL.
+
+Buktikan melalui produk PDA dengan DFA. Ambil PDA $P$ bagi $L$ dan DFA $D=(Q_D,\Sigma,\delta_D,s_D,F_D)$ bagi $R$, dengan alfabet sama (perluas alfabet secara eksplisit jika berbeda).
+
+Mesin baru menggunakan keadaan pasangan $(p,d)$, tumpukan sama dengan PDA.
+
+- Ketika PDA mengonsumsi simbol $a$, keduanya bergerak: PDA mengikuti transisinya, DFA ke $\delta_D(d,a)$.
+- Ketika PDA mengambil epsilon, komponen DFA tetap $d$ karena tidak ada input yang dibaca.
+- Keadaan awal pasangan awal kedua mesin, dan penerima pasangan yang kedua komponennya menerima.
+
+Gunakan mode penerimaan keadaan akhir pada PDA agar aturan pasangan sederhana; seluruh input harus habis.
+
+Invariant: setelah sebuah lintasan mesin produk mengonsumsi prefiks $u$, komponen PDA dan tumpukannya mengikuti tepat salah satu lintasan PDA asli dengan konsumsi $u$, sedangkan komponen DFA tepat $\delta_D^*(s_D,u)$.
+
+Basis dan langkah mengikuti definisi, termasuk epsilon yang tidak mengubah DFA. Maka produk menerima tepat ketika terdapat lintasan PDA menerima dan DFA menerima kata sama. Jadi bahasa irisan dikenali PDA, dan melalui kesetaraan tadi merupakan CFL.
+
+##### Mengapa dua CFL tidak selalu dapat diiriskan?
+
+Dalam produk PDA–DFA, hanya satu tumpukan diperlukan karena DFA tidak memiliki tumpukan. Jika kedua mesin memiliki tumpukan, simulasi langsung menggunakan dua tumpukan. Model hasil bukan lagi PDA satu tumpukan yang sama.
+
+Itu hanya alasan konstruksi tidak langsung berlaku, belum membuktikan nonclosure. Bukti negatif memerlukan contoh dan hasil ketidak-CFL.
+
+Definisikan
+
+```math
+L_1=\{a^nb^nc^m:n,m\ge0\},\qquad
+L_2=\{a^mb^nc^n:n,m\ge0\}.
+```
+
+$L_1$ CFL sebab mempunyai grammar $S\to TC$, $T\to aTb\mid\varepsilon$, $C\to cC\mid\varepsilon$. $L_2$ CFL sebab grammar $S\to AT$, $A\to aA\mid\varepsilon$, $T\to bTc\mid\varepsilon$.
+
+Irisannya adalah $\{a^nb^nc^n:n\ge0\}$. Kita akan membuktikan pada unit sesudah ini bahwa bahasa tiga blok sama panjang tidak CFL. Maka kelas CFL tidak tertutup terhadap irisan dua bahasa bebas konteks.
+
+##### Komplemen dan selisih
+
+Jika kelas CFL tertutup terhadap komplemen (atas alfabet bersama tetap), dan sudah diketahui tertutup terhadap union, maka oleh De Morgan kelas itu akan tertutup terhadap irisan:
+
+```math
+L_1\cap L_2=\overline{\overline{L_1}\cup\overline{L_2}}.
+```
+
+Kontradiksi dengan contoh sebelumnya setelah bukti non-CFL selesai. Jadi CFL tidak tertutup terhadap komplemen secara umum.
+
+Selisih dua CFL juga tidak selalu CFL, sebab $\Sigma^*$ reguler (jadi CFL). Jika selisih semua CFL tertutup, maka $\Sigma^*\setminus L$ merupakan CFL untuk setiap CFL $L$, bertentangan dengan nonclosure komplemen.
+
+Tetapi selisih CFL dengan bahasa reguler **selalu** CFL:
+
+```math
+L\setminus R=L\cap\overline R.
+```
+
+Komplemen bahasa reguler tetap reguler, kemudian gunakan closure irisan CFL dengan reguler.
+
+Urutan penting: $R\setminus L$ tidak otomatis CFL, walaupun $R$ reguler. Ambil $R=\Sigma^*$; hasilnya komplemen CFL, yang tidak tertutup.
+
+#### PCO05.08 — Lemma pemompaan CFL dan batas pengenal
+
+##### Dua bagian yang dipompa
+
+Pada bahasa reguler, pumping lemma muncul dari pengulangan keadaan pada satu lintasan berhingga. Pada CFL, pengulangan muncul pada rantai variabel dalam pohon parse.
+
+Lemma pemompaan CFL:
+
+Jika $L$ CFL, ada bilangan bulat $p\ge1$ sehingga untuk setiap $w\in L$ dengan $|w|\ge p$, terdapat lima kata $u,v,x,y,z$ dengan
+
+```math
+w=uvxyz,\qquad |vxy|\le p,\qquad |vy|\ge1,
+```
+
+```math
+uv^ixy^iz\in L\qquad\text{untuk setiap }i\ge0.
+```
+
+Bagian $v$ dan $y$ dipompa bersama dengan jumlah pengulangan sama. Salah satu boleh kosong, tetapi keduanya tidak boleh kosong bersamaan.
+
+Syarat panjang membatasi bagian yang memuat kedua potongan pompa dan bagian tengah $x$.
+
+##### Pembuktian dari pohon parse CNF
+
+Jika $L$ CFL, pilih grammar CNF dengan $m\ge1$ variabel (termasuk awal baru), sebagaimana dibuktikan sebelumnya. Ambil $p=2^m$.
+
+Untuk kata $w$ panjang $\ge p$, kata nonkosong memiliki pohon parse CNF. Pada bagian variabel, pohon biner penuh dengan setiap daun variabel menghasilkan satu terminal. Jika semua jalur akar–daun memiliki paling banyak $m$ simpul variabel, maka jumlah daun paling banyak $2^{m-1}$ (induksi tinggi pohon biner). Ini kurang dari $p$. Kontradiksi.
+
+Maka ada jalur dengan setidaknya $m+1$ simpul variabel. Pilih jalur akar–daun terpanjang dan ambil $m+1$ simpul variabel paling bawah. Karena hanya ada $m$ jenis variabel, dua simpul di antaranya punya label sama, katakan $A$ pada posisi lebih atas dan lebih bawah.
+
+Pohon bagian bawah $A$ menghasilkan substring $x$. Pohon bagian atas $A$ memiliki pohon bawah di satu bagian, dan seluruh daun di sebelah kiri/kanan bagian bawah masing-masing menghasilkan $v,y$. Maka bagian atas menghasilkan $vxy$.
+
+Seluruh kata asli mempunyai bentuk $uvxyz$, dengan $u,z$ berasal dari bagian luar subpohon atas.
+
+Secara derivasi kita memiliki
+
+```math
+S_0\Rightarrow^*uAz,\qquad
+A\Rightarrow^*vAy,\qquad A\Rightarrow^*x.
+```
+
+Derivasi ini dapat diperoleh dengan mengembangkan semua simpul relevan kecuali kemunculan $A$ yang ditandai.
+
+**Syarat panjang.** Simpul atas berada di antara $m+1$ simpul paling bawah dari jalur terpanjang. Tinggi subpohonnya (dalam jumlah simpul variabel hingga daun) paling banyak $m+1$: jika ada jalur lebih panjang dari simpul itu ke daun, kita bisa membuat jalur akar–daun awal lebih panjang, kontradiksi. Jadi jumlah terminal yang dihasilkan subpohon atas paling banyak $2^m=p$, yaitu $|vxy|\le p$.
+
+**Syarat nonkosong.** Simpul $A$ bawah adalah keturunan sejati simpul $A$ atas. Di sepanjang jalur menuju bawah ada paling sedikit satu percabangan biner dengan anak saudara di luar jalur. Subpohon anak ini menghasilkan setidaknya satu terminal karena CNF kata nonkosong tidak memiliki epsilon internal. Terminal tersebut berada di $v$ atau $y$. Maka $|vy|\ge1$.
+
+Karena kedua simpul berlabel variabel sama, kita dapat mengganti subpohon atas dengan bawah (nol pompa), atau mengulang struktur dari $A$ atas ke $A$ bawah sebanyak apa pun, lalu menutup dengan derivasi $A\Rightarrow^*x$. Secara formal,
+
+```math
+S_0\Rightarrow^*uAz
+\Rightarrow^*uv^iAy^iz
+\Rightarrow^*uv^ixy^iz.
+```
+
+Berlaku untuk semua $i\ge0$. Lemma terbukti.
+
+##### Urutan kuantor untuk bukti negatif
+
+Untuk menunjukkan bahasa tidak CFL melalui pumping, lakukan negasi dengan benar:
+
+- Untuk setiap calon panjang pemompaan $p\ge1$, pilih kata $w$ dalam bahasa dengan panjang minimal $p$.
+- Untuk setiap pemisahan $w=uvxyz$ yang memenuhi $|vxy|\le p$ dan $|vy|\ge1$,
+- temukan $i\ge0$ sehingga kata hasil $uv^ixy^iz$ berada di luar bahasa.
+
+Tidak cukup memilih salah satu pemisahan yang buruk. Lemma hanya menjamin adanya satu pemisahan baik.
+
+##### Contoh 1: tiga blok sama panjang
+
+```math
+L=\{a^nb^nc^n:n\ge0\}.
+```
+
+Andaikan $L$ CFL, dengan panjang pemompaan $p$. Pilih $w=a^pb^pc^p$.
+
+Setiap substring $vxy$ panjangnya paling besar $p$. Substring seperti itu tidak dapat memuat huruf $a$ dan $c$ sekaligus: untuk memuat kedua jenis itu, ia harus melintasi seluruh blok $b$ sepanjang $p$, ditambah minimal satu $a$ dan satu $c$, sehingga panjang minimal $p+2$.
+
+Maka sedikitnya satu jenis huruf tidak terdapat dalam $vxy$, dan penghapusan $v,y$ tidak mengubah jumlah jenis itu, tetap $p$.
+
+Karena $|vy|\ge1$, penghapusan mengurangi jumlah setidaknya satu jenis huruf lain. Ambil $i=0$.
+
+Kata hasil tidak memiliki tiga jumlah yang sama. Jadi bukan anggota $L$, terlepas dari apakah urutan bloknya masih terjaga.
+
+Ini berlaku untuk semua pemisahan sah. Kontradiksi. Maka $L$ tidak bebas konteks.
+
+Hasil ini menyelesaikan bukti nonclosure irisan dua CFL, komplemen, dan selisih umum dari unit sebelumnya.
+
+##### Contoh 2: pengulangan kata yang sama
+
+Bahasa penyalinan
+
+```math
+C=\{ww:w\in\{0,1\}^*\}
+```
+
+tidak CFL. Kita bantu dengan irisan bahasa reguler $R=0^*1^*0^*1^*$, tetapi lebih nyaman menuntut blok nonkosong:
+
+```math
+R=00^*11^*00^*11^*.
+```
+
+Maka $C\cap R=\{0^i1^j0^i1^j:i,j\ge1\}$. Mengapa? Untuk kata dalam $R$ terdapat tepat empat blok nonkosong bergantian mulai nol berakhir satu. Jika kata merupakan $ww$, setiap salinan mulai nol dan berakhir satu (karena huruf awal/akhir masing-masing salinan sama dengan kata penuh). Batas antar salinan adalah transisi satu ke nol, sehingga jumlah blok penuh dua kali jumlah blok $w$. Empat blok penuh berarti $w$ tepat dua blok, $0^i1^j$.
+
+Andaikan $C$ CFL. Ketertutupan irisan CFL dengan reguler menunjukkan $C\cap R$ CFL. Ambil $p$ panjang pumping bagi irisan tersebut, dan kata
+
+```math
+s=0^p1^p0^p1^p.
+```
+
+Setiap $vxy$ panjang $\le p$ hanya dapat menyentuh paling banyak dua blok bertetangga: menyentuh blok yang terpisah oleh satu blok penuh memerlukan panjang minimal $p+2$.
+
+Pompa nol kali. Jika salah satu blok hilang, kata hasil tidak lagi di $R$ dengan empat blok nonkosong. Jika keempat blok tetap ada, paling sedikit satu blok yang tersentuh berkurang karena $|vy|\ge1$. Blok pasangan yang seharusnya sama panjang berada dua blok jauhnya, jadi tidak tersentuh dan tetap panjang $p$. Kesamaan dua salinan rusak.
+
+Jadi untuk setiap pemisahan sah, hasil bukan anggota irisan. Kontradiksi, sehingga $C$ tidak CFL.
+
+Perhatikan perbedaan dengan palindrom $\{ww^R\}$ yang dapat dikenali satu tumpukan. Tumpukan mengeluarkan simbol dalam urutan terbalik, sehingga cocok untuk pencocokan terbalik; kemampuan ini tidak otomatis menyediakan penyalinan urutan yang sama.
+
+##### Contoh 3: palindrom dan pumping bukan kebalikan
+
+Bahasa palindrom sudah memiliki CFG dan PDA. Jika kita mencoba satu pemisahan sembarang yang merusak palindrom ketika dipompa, itu tidak membantah bahwa palindrom CFL; lemma hanya menjamin ada beberapa pemisahan baik.
+
+Untuk bahasa yang gagal pumping, kita dapat menyimpulkan tidak CFL. Jika sebuah bahasa memenuhi sifat pumping, kita tidak otomatis memiliki grammar atau PDA yang mengenalinya. Teorema yang dibuktikan hanya implikasi CFL menuju sifat pumping; kebalikannya tidak boleh digunakan tanpa teorema tersendiri.
+
+##### Kesimpulan hirarki model
+
+Kelas bahasa reguler merupakan bagian sejati dari CFL. DFA/NFA setara dalam daya pengenalan bahasa reguler, CFG/PDA nondeterministik setara dalam daya pengenalan CFL, dan contoh tiga blok sama panjang menunjukkan ada bahasa di luar CFL.
+
+Pada bagian berikut, kita akan mempelajari model komputasi dengan memori yang dapat dibaca dan ditulis lebih fleksibel, yaitu mesin Turing. Hasil ketidak-CFL tidak berarti bahasa tersebut tidak dapat diputuskan oleh algoritma apa pun; misalnya tiga blok sama panjang mudah diputuskan jika kita memiliki ruang penyimpanan yang memadai.
+
+**Peta sumber.** Lecture 4 hlm. 6–7 mendefinisikan PDA dan operasi tumpukan; hlm. 8–10 mengonstruksi CFG→PDA dan menyatakan kesetaraan. Arah balik dengan variabel segmen pop terlindung dibuktikan mandiri. Lecture 5 hlm. 2 menjelaskan closure CFL serta produk dengan regular; hlm. 3–7 membuktikan pumping lemma dan aplikasi tiga blok/penyalinan. Semua pembuktian memakai konvensi tumpukan, domain, serta kuantor yang dinyatakan eksplisit.
+
+#### Latihan bertahap
+
+##### A — Tumpukan dan PDA (1–12)
+
+1. Dengan puncak tumpukan di kiri, isi $ABZ$. Jika $A$ diganti $XY$, tulis isi baru.
+2. Jika isi $XYZ$ dan $X$ di-pop tanpa pengganti, tulis isi baru.
+3. Jelaskan perbedaan simbol epsilon pada transisi input dan simbol epsilon pada kata pengganti tumpukan.
+4. Pada aturan $(p,a,X)\mapsto(q,YX)$, tulis konfigurasi sesudahnya jika konfigurasi awal $(p,abb,XZ)$.
+5. Apakah suatu konfigurasi dengan keadaan penerima tetapi masih ada input tersisa otomatis menerima? Jelaskan.
+6. Pada PDA $a^nb^n$ dalam pelajaran, tulis jejak untuk $ab$.
+7. Pada mesin yang sama, apakah $aabbb$ diterima? Jelaskan dengan invariant.
+8. Rancang PDA untuk bahasa $\{a^nb^{2n}:n\ge0\}$ dengan penghitung tumpukan.
+9. Rancang PDA untuk kurung $l,r$ seimbang, lalu jelaskan mengapa kata $rl$ gagal.
+10. Untuk dua jenis kurung, mengapa mencatat hanya jumlah pembuka tidak cukup?
+11. Pada PDA palindrom genap, jelaskan satu lintasan menerima input $0110$.
+12. Apakah cabang yang berputar epsilon selamanya membuat NFA/PDA otomatis menolak seluruh kata? Jelaskan.
+
+##### B — Kesetaraan CFG–PDA (13–26)
+
+13. Untuk grammar $S\to aS\mid b$, jelaskan aturan mesin yang meniru derivasi paling kiri.
+14. Tulis jejak konfigurasi pendek mesin soal 13 untuk $aab$.
+15. Untuk grammar $S\to\varepsilon\mid AB$, $A\to a$, $B\to b$, bagaimana PDA menerima kata kosong dan $ab$?
+16. Mengapa memasukkan ruas kanan produksi ke tumpukan harus memperhatikan urutan puncak?
+17. Nyatakan invariant CFG→PDA untuk prefiks telah dibaca $u$ dan isi tumpukan $\alpha Z$.
+18. Mengapa simbol dasar segar penting dalam konversi dari penerimaan keadaan akhir ke tumpukan kosong?
+19. Jelaskan bagaimana pembersih tumpukan tidak menyebabkan penerimaan input yang belum habis.
+20. Normalisasikan aturan $(p,a,A)\mapsto(q,BCD)$ menjadi dua aturan penggantian panjang paling banyak dua, menggunakan keadaan segar.
+21. Berikan produksi CFG untuk transisi $(r,\varepsilon)\in\delta(p,a,A)$ dalam konstruksi PDA→CFG.
+22. Berikan produksi CFG umum untuk transisi $(r,B)\in\delta(p,a,A)$.
+23. Berikan produksi CFG umum untuk transisi $(r,BC)\in\delta(p,\varepsilon,A)$.
+24. Mengapa variabel $[p,A,q]$ perlu menyimpan dua keadaan dan satu simbol tumpukan?
+25. Untuk PDA satu keadaan $p$, awal tumpukan $X$, menerima kosong, aturan $(p,a,X)\mapsto(p,XX)$ dan $(p,b,X)\mapsto(p,\varepsilon)$, berikan grammar hasil.
+26. Untuk mesin soal 25, apakah $aabbb$ diterima? Berikan lintasan dan derivasi grammar.
+
+##### C — Ketertutupan (27–38)
+
+27. Buat grammar union dari $L_1=\{a^nb^n:n\ge0\}$ dan $L_2=\{c^n:n\ge0\}$.
+28. Buat grammar concatenation dari $L_1,L_2$ soal 27.
+29. Buat grammar untuk $\{ab\}^*$ menggunakan aturan awal star.
+30. Mengapa himpunan variabel dari dua grammar perlu dibuat saling lepas sebelum union atau concat?
+31. Jika $L$ CFL dan $R$ reguler, jelaskan transisi DFA saat PDA mengambil epsilon dalam produk.
+32. Pada produk PDA–DFA, nyatakan syarat penerima jika keduanya memakai mode keadaan akhir.
+33. Gunakan closure CFL dengan reguler untuk menyimpulkan apakah $\{a^nb^n:n\ge0\}\cap a^*b^*$ CFL.
+34. Apakah irisan dua CFL selalu CFL? Tulis dua bahasa saksi dan irisan mereka.
+35. Buktikan nonclosure komplemen CFL dari nonclosure irisan dan closure union.
+36. Jika $L$ CFL dan $R$ reguler, buktikan $L\setminus R$ CFL.
+37. Mengapa argumen pada soal 36 tidak otomatis membuktikan $R\setminus L$ CFL?
+38. Jelaskan perbedaan antara alasan produk dua PDA membutuhkan dua tumpukan dan bukti nonclosure irisan.
+
+##### D — Pumping lemma CFL (39–50)
+
+39. Nyatakan pumping lemma CFL dan urutan kuantornya.
+40. Mengapa $v$ dan $y$ tidak wajib masing-masing nonkosong pada lemma CFL?
+41. Pada CNF dengan lima variabel, berapa $p$ yang dipilih oleh pembuktian umum bab ini?
+42. Buktikan bahwa pada pohon biner penuh dengan setiap jalur memiliki paling banyak $m$ simpul variabel, banyak daun paling banyak $2^{m-1}$.
+43. Mengapa pengulangan variabel pada jalur pohon parse memungkinkan memompa dua bagian sekaligus?
+44. Buktikan $\{0^n1^n2^n:n\ge0\}$ bukan CFL.
+45. Untuk kata saksi $a^4b^4c^4$ dan $p=4$, apakah substring $vxy$ sah dapat memuat huruf $a$ dan $c$? Jelaskan.
+46. Buktikan bahasa $\{a^nb^{2n}c^n:n\ge0\}$ bukan CFL.
+47. Mengapa satu pemisahan buruk untuk satu kata tidak cukup membuktikan bahasa bukan CFL?
+48. Tunjukkan $\{a^nb^nc^n:n\ge0\}$ dapat diperoleh sebagai irisan dua CFL, lalu jelaskan implikasinya.
+49. Mengapa dalam pembuktian copy language, batas antara dua salinan $w$ pada $ww\in 0^+1^+0^+1^+$ pasti transisi satu ke nol?
+50. Jelaskan mengapa bahasa tidak CFL belum tentu tidak dapat diputuskan oleh mesin yang lebih kuat.
+
+#### Pembahasan latihan
+
+##### A
+
+1. Isi baru $XYBZ$; penggantian terjadi hanya pada puncak $A$, lalu urutan sufiks $BZ$ tetap.
+2. Isi baru $YZ$.
+3. Input epsilon berarti tidak mengonsumsi simbol input. Pengganti epsilon berarti setelah pop puncak, tidak ada simbol baru yang dipush. Kedua pilihan independen: dapat membaca input sambil pop, dapat epsilon sambil pop, dan sebagainya.
+4. Konsumsi $a$ dari input $abb$, sehingga input sisa $bb$. Ganti $X$ dengan $YX$ di atas $Z$. Tujuan $q$. Hasil $(q,bb,YXZ)$.
+5. Tidak. Penerimaan keadaan akhir mengharuskan lintasan berhingga berakhir di penerima setelah semua input dikonsumsi. Jika input tersisa dan tidak tersedia lintasan lanjutan yang menerima, kata ditolak.
+6. $(p,ab,Z)\vdash(p,b,XZ)\vdash(q,b,XZ)\vdash(q,\varepsilon,Z)\vdash(f,\varepsilon,Z)$.
+7. Tidak. Setelah dua $a$ ada dua $X$. Dua $b$ mem-pop keduanya, tetapi $b$ ketiga tidak dapat dibaca dari puncak $Z$. Jika mesin berpindah ke penerima, input belum habis. Tidak ada lintasan menerima.
+8. Fase awal: pada setiap $a$ push dua $X$ (di atas puncak $A$, ganti menjadi $XXA$). Boleh berpindah epsilon ke fase kedua. Pada setiap $b$ pop satu $X$. Terima dari fase kedua hanya ketika penanda dasar terlihat dan seluruh input habis. Maka persis dua $b$ diperlukan per $a$. Jika memakai panjang pengganti maksimum dua, bagi push dua menjadi langkah bantu.
+9. Fase kerja push $X$ pada $l$. Pop satu $X$ pada $r$ jika puncak $X$. Pindah menerima epsilon bila puncak $Z$ setelah input habis. Kata $rl$ diawali $r$ tetapi puncak masih $Z$, sehingga pop yang diperlukan tidak tersedia.
+10. Kata $l_1l_2r_1r_2$ mempunyai dua pembuka, dua penutup, saldo tidak pernah negatif, tetapi pasangan tersusun silang. Tumpukan jenis pembuka mempunyai $X_2$ di atas ketika $r_1$ dibaca; pencocokan salah dan harus ditolak.
+11. Pada fase push, baca $0$ lalu $1$, tumpukan $10Z$. Tebak tengah dengan perpindahan epsilon. Pada fase pop, baca $1$ dan pop $1$, lalu $0$ dan pop $0$. Input habis, penanda $Z$ terlihat, terima.
+12. Tidak. Penerimaan nondeterministik meminta adanya satu lintasan menerima berhingga. Cabang yang tidak selesai tidak meniadakan cabang menerima lain. Jika tidak ada cabang menerima, kata ditolak secara definisi (secara teori bahasa), walaupun pencarian naif tidak selalu menemukan keputusan.
+
+##### B
+
+13. Inisialisasi $S$ di atas dasar. Jika puncak $S$, boleh mengganti dengan $aS$ atau $b$ melalui epsilon. Jika puncak terminal $a$ atau $b$, konsumsi terminal itu dari input lalu pop. Ketika tumpukan tinggal dasar, boleh menuju penerima; input harus habis.
+14. $(s,aab,Z)\vdash(p,aab,SZ)\vdash(p,aab,aSZ)\vdash(p,ab,SZ)\vdash(p,ab,aSZ)\vdash(p,b,SZ)\vdash(p,b,bZ)\vdash(p,\varepsilon,Z)\vdash(f,\varepsilon,Z)$.
+15. Untuk epsilon, inisialisasi $SZ$, pilih $S\to\varepsilon$, dasar terlihat, menuju penerima. Untuk $ab$, ganti $S$ dengan $AB$, ganti puncak $A$ dengan $a$, cocokkan $a$, ganti $B$ dengan $b$, cocokkan $b$, lalu terima.
+16. Derivasi paling kiri harus memproses simbol pertama ruas kanan terlebih dahulu. Dengan puncak kiri, ruas kanan $ABC$ harus berada sebagai $ABC$ di tumpukan. Jika push satu per satu, masukkan $C,B,A$ secara berurutan; terakhir $A$ menjadi puncak. Memasukkan $A,B,C$ justru membalikkan urutan.
+17. Grammar dapat diderivasi dari simbol awal ke $u\alpha$; $u$ adalah terminal yang sudah dicocokkan dengan prefiks input, $\alpha$ adalah bagian bentuk kalimat yang belum diproses. Saat memperluas puncak variabel, invariant mengikuti produksi paling kiri; saat mencocokkan terminal, hanya batas antara $u$ dan $\alpha$ bergeser.
+18. Jika mesin lama dapat mengosongkan tumpukan sebelum memasuki penerima, mesin baru tanpa penanda dapat keliru menerima pada mode tumpukan kosong. Penanda segar tidak dapat dipop oleh transisi lama, hanya oleh keadaan pembersih yang dapat dimasuki dari penerima lama.
+19. Pembersih hanya mengambil transisi epsilon, sehingga sisa input tidak berubah. Jika input belum habis ketika masuk, setelah tumpukan kosong input tetap tersisa; syarat penerimaan kosong tidak terpenuhi.
+20. Ambil keadaan bantu segar $h$. Aturan pertama $(p,a,A)\mapsto(h,CD)$; kedua $(h,\varepsilon,C)\mapsto(q,BC)$. Tumpukan akhir menjadi $BCD$ di atas sufiks semula, input dikonsumsi tepat sekali.
+21. $[p,A,r]\to a$ (jika $a=\varepsilon$, produksi epsilon). Transisi langsung menghapus simbol dan berakhir pada $r$.
+22. $[p,A,q]\to a[r,B,q]$ untuk setiap $q$. Simbol pengganti $B$ harus dihapus melalui segmen berikut.
+23. $[p,A,q]\to[r,B,u][u,C,q]$ untuk semua $u,q\in Q$. Pilih keadaan perantara saat $B$ telah terhapus dan $C$ baru tersingkap.
+24. Segmen mulai pada keadaan $p$ dengan tugas menghapus $A$, dapat menghabiskan banyak simbol input, dan berakhir pada keadaan $q$. Keadaan akhir diperlukan agar segmen berikutnya dapat dirangkai dengan benar; tanpa itu grammar bisa menggabungkan sublintasan yang tidak kompatibel.
+25. Hanya ada variabel $Y=[p,X,p]$ yang relevan, dengan grammar $S_G\to Y$, $Y\to aYY\mid b$. Aturan push menjadi dua tugas pop, aturan $b$ menghapus simbol langsung.
+26. Ya. Isi tumpukan dari $X$ melalui input $a,a,b,b,b$ berturut-turut menjadi $XX$, $XXX$, $XX$, $X$, $\varepsilon$. Grammar: $S_G\Rightarrow Y\Rightarrow aYY\Rightarrow aaYYY\Rightarrow aabYY\Rightarrow aabbY\Rightarrow aabbb$.
+
+##### C
+
+27. Gunakan $T\to aTb\mid\varepsilon$, $U\to cU\mid\varepsilon$, dan awal baru $S\to T\mid U$. Bahasanya union, karena akar memilih salah satu grammar dan tidak bercampur.
+28. Gunakan aturan yang sama bagi $T,U$, awal $S\to TU$. Subpohon pertama menghasilkan $a^nb^n$, kedua $c^m$, sehingga hasil $a^nb^nc^m$.
+29. Grammar dasar $T\to ab$; awal baru $S\to TS\mid\varepsilon$. Setiap pemakaian $TS$ menambah satu blok $ab$, lalu epsilon menyelesaikan; hasil $(ab)^*$.
+30. Jika dua grammar memiliki variabel bernama sama namun aturan berbeda, menggabungkannya begitu saja memungkinkan sebuah variabel dari grammar pertama memakai aturan grammar kedua, sehingga menghasilkan kata yang tidak semestinya. Penamaan ulang menjaga aturan masing-masing subgrammar tetap terpisah.
+31. Komponen DFA tidak berubah karena tidak ada simbol input yang dikonsumsi. Komponen PDA dapat mengubah keadaan/tumpukan sesuai transisi epsilon.
+32. Setelah seluruh input habis, keadaan PDA harus berada di $F_P$ dan keadaan DFA di $F_D$, sehingga himpunan penerima pasangan $F_P\times F_D$.
+33. Ya: bahasa pertama CFL, kedua reguler, dan closure irisan dengan reguler berlaku. Bahkan irisan sama dengan bahasa pertama karena setiap $a^nb^n$ berada dalam $a^*b^*$.
+34. Tidak. Ambil $L_1=\{a^nb^nc^m:n,m\ge0\}$ dan $L_2=\{a^mb^nc^n:n,m\ge0\}$. Keduanya CFL melalui grammar blok. Irisan $\{a^nb^nc^n:n\ge0\}$ bukan CFL berdasarkan pumping lemma.
+35. Jika komplemen semua CFL selalu CFL, maka untuk dua CFL $L_1,L_2$ kedua komplemen CFL dan union kedua komplemen CFL. Mengambil komplemen lagi memberi $\overline{\overline{L_1}\cup\overline{L_2}}=L_1\cap L_2$ CFL. Ini bertentangan dengan contoh irisan yang bukan CFL.
+36. $L\setminus R=L\cap\overline R$. Karena $\overline R$ reguler, closure CFL dengan reguler menjamin hasil CFL.
+37. $R\setminus L=R\cap\overline L$. Namun komplemen CFL tidak selalu CFL. Bahkan dengan $R=\Sigma^*$, hasilnya persis komplemen $L$, jadi tidak ada jaminan umum.
+38. Produk langsung dua PDA membutuhkan dua tumpukan, sehingga tidak memberi konstruksi PDA satu tumpukan. Namun gagal menemukan konstruksi bukan bukti ketidakmungkinan. Bukti nonclosure harus menunjukkan dua CFL yang irisannya bukan CFL, yakni dengan contoh tiga blok sama panjang dan pumping lemma.
+
+##### D
+
+39. Jika $L$ CFL, terdapat $p\ge1$ sehingga untuk semua $w\in L$ dengan $|w|\ge p$ terdapat $u,v,x,y,z$ dengan $w=uvxyz$, $|vxy|\le p$, $|vy|\ge1$, dan untuk semua $i\ge0$, $uv^ixy^iz\in L$. Negasi untuk bukti ketidak-CFL: setiap $p$ memiliki kata saksi sehingga setiap pemisahan sah dapat dirusak oleh suatu $i$.
+40. Pada pohon parse, cabang saudara di luar jalur pengulangan variabel dapat berada hanya di kiri atau hanya di kanan. Maka salah satu bagian boleh kosong. Namun ada percabangan biner pada jalur dari variabel atas ke bawah yang menghasilkan terminal di luar subpohon bawah, sehingga setidaknya satu dari $v,y$ tidak kosong.
+41. $p=2^5=32$. Ini panjang yang cukup menurut bukti, bukan harus nilai terkecil.
+42. Induksi $m$. Untuk $m=1$, pohon bagian variabel hanya akar daun, jumlah satu $=2^0$. Untuk $m+1$, bila akar daun, satu daun jelas tidak melampaui $2^m$. Bila internal, dua subpohon masing-masing memiliki jalur maksimal $m$ simpul; induksi memberi paling banyak $2^{m-1}$ daun per subpohon, total paling banyak $2^m$. Selesai.
+43. Jika variabel $A$ atas mengembangkan $vAy$ menuju kemunculan $A$ bawah, kedua label sama sehingga struktur pembungkus dapat diulang sebanyak apa pun. Derivasi berulang menghasilkan $A\Rightarrow^*v^iAy^i$, lalu tutup dengan bagian bawah $A\Rightarrow^*x$. Bagian kiri dan kanan berkembang dengan jumlah pengulangan sama.
+44. Ambil panjang pemompaan $p$, kata $0^p1^p2^p$. Setiap $vxy$ panjang $\le p$ tidak dapat memuat nol dan dua sekaligus, karena harus melintasi seluruh blok satu. Setidaknya satu jenis simbol tidak berubah bila $i=0$, tetapi jenis lain berkurang karena $|vy|\ge1$. Jumlah tiga jenis tidak lagi sama. Semua pemisahan sah gagal; bukan CFL.
+45. Tidak. Untuk memuat $a$ dan $c$, substring harus mencakup empat $b$ di antaranya plus minimal satu $a$ dan satu $c$, panjang minimal enam, melebihi empat.
+46. Ambil $a^pb^{2p}c^p$. Substring $vxy$ panjang $\le p$ tidak bisa menjangkau $a,c$ sekaligus karena blok $b$ panjang $2p$. Ambil $i=0$. Jika hanya jumlah $b$ berkurang, $a,c$ tetap $p$, tetapi $b$ bukan $2p$. Jika $a$ atau $c$ berkurang, yang lain tidak dapat berubah bersama karena dua blok itu tidak sama-sama disentuh; kesamaan jumlah $a,c$ rusak. Karena $|vy|\ge1$, salah satu kasus terjadi. Jadi hasil bukan anggota.
+47. Lemma hanya meminta satu pemisahan yang baik untuk tiap kata panjang. Ada pemisahan buruk walaupun bahasa CFL. Negasi yang benar meminta setiap pemisahan sah dapat dirusak untuk kata saksi dari setiap calon $p$.
+48. $L_1=\{a^nb^nc^m\}$ memaksa kesamaan dua blok pertama; $L_2=\{a^mb^nc^n\}$ memaksa dua blok terakhir. Irisan memaksa semuanya sama. Keduanya CFL, tetapi hasil irisan bukan CFL; ini bukti kelas CFL tidak tertutup terhadap irisan.
+49. Kata empat blok dimulai nol dan berakhir satu. Karena kedua salinan identik, setiap salinan juga dimulai nol dan berakhir satu. Maka batas dari akhir salinan pertama ke awal kedua adalah satu→nol, pasti batas blok, bukan bagian tengah blok. Empat blok penuh berarti masing-masing salinan mempunyai dua blok.
+50. Ketidak-CFL hanya berarti tidak ada CFG atau PDA nondeterministik satu tumpukan yang mengenali bahasa itu. Model dengan memori lebih fleksibel mungkin dapat menghitung hal yang diperlukan. Misalnya bahasa tiga blok sama panjang dapat diputuskan melalui pencatatan jumlah ketiga blok dan pemeriksaan urutan dengan memori yang cukup.
+
+#### Evaluasi penguasaan
+
+Masing-masing soal bernilai 4 poin. Total 40; sasaran 32. Jelaskan invariant dan kondisi input habis saat menyatakan penerimaan.
+
+1. Rancang PDA untuk $\{a^{2n}b^n:n\ge0\}$ yang menggunakan satu simbol penghitung per dua $a$. Sertakan keadaan paritas fase awal dan bukti invariant.
+2. Berikan PDA untuk palindrom biner panjang sembarang, bukan hanya genap. Jelaskan peran tebakan pusat satu simbol.
+3. Buktikan CFG→PDA menjaga bahasa dua arah dengan invariant derivasi paling kiri.
+4. Buktikan penerimaan keadaan akhir ekuivalen dengan tumpukan kosong bagi PDA nondeterministik menggunakan penanda dasar segar, dua arah.
+5. Turunkan ketiga pola produksi $[p,A,q]$ dari masing-masing bentuk transisi penggantian puncak panjang 0,1,2, serta buktikan arah mesin→grammar melalui induksi panjang lintasan.
+6. Buktikan closure CFL terhadap irisan dengan bahasa reguler melalui produk mesin; sertakan keadaan, penerimaan, dan invariant epsilon.
+7. Jika kelas CFL tertutup terhadap selisih dua bahasa CFL, tunjukkan kontradiksi yang akan diperoleh dari sifat union dan nonclosure irisan.
+8. Buktikan pumping lemma CFL melalui CNF, termasuk alasan batas $|vxy|\le2^m$ dan $|vy|\ge1$.
+9. Buktikan $\{a^nb^nc^{2n}:n\ge0\}$ bukan CFL dengan pumping lemma.
+10. Buktikan bahasa copy $\{ww:w\in\{0,1\}^*\}$ bukan CFL menggunakan irisan dengan regular $0^+1^+0^+1^+$ dan argumen semua pemisahan.
+
+##### Kunci evaluasi
+
+1. Keadaan awal $p_E$ berarti jumlah $a$ genap, $p_O$ berarti ganjil; awal $p_E$, tumpukan $Z$. Pada $a$ dari $p_E$, pindah $p_O$ tanpa perubahan tumpukan (ganti puncak $A$ dengan $A$). Pada $a$ dari $p_O$, pindah $p_E$ dan push satu $X$ di atas puncak. Perpindahan epsilon ke fase $q$ hanya boleh dari $p_E$. Pada $q$, setiap $b$ mem-pop satu $X$, tidak ada transisi membaca $a$. Terima ketika $Z$ terlihat dan seluruh input habis. Invariant fase awal setelah membaca $k$ huruf $a$: paritas keadaan adalah $k\bmod2$, jumlah $X$ adalah $\lfloor k/2\rfloor$. Perpindahan ke $q$ hanya saat $k=2n$; lalu setiap $b$ mengurangi satu, sehingga menerima tepat bila ada $n$ huruf $b$.
+2. Fase push seperti mesin palindrom genap: baca simbol dan push salinannya. Nondeterministik dapat (a) perpindah epsilon langsung ke fase pop (pusat panjang nol), atau (b) membaca tepat satu simbol input tanpa mengubah tumpukan dan berpindah ke fase pop (pusat panjang satu). Di fase pop, cocokkan simbol masuk dengan puncak dan pop; terima ketika input habis serta tinggal penanda dasar. Lintasan menerima menghasilkan $w\,m\,w^R$ dengan $m=\varepsilon,0,$ atau $1$, yaitu palindrom. Sebaliknya setiap palindrom memiliki salah satu pusat tersebut, sehingga tebakan tepat memberi lintasan menerima.
+3. Inisialisasi simbol awal $S$ di atas dasar. Pada variabel puncak, pilih produksi melalui epsilon; pada terminal puncak, cocokkan input dan pop. Invariant setelah prefiks $u$ dikonsumsi dan tumpukan $\alpha Z$: $S\Rightarrow^*u\alpha$ dalam derivasi paling kiri. Basis $u=\varepsilon,\alpha=S$. Produksi puncak variabel memperbarui bentuk kalimat dengan langkah paling kiri; pencocokan terminal hanya memindahkan batas prefiks, bentuk kalimat tetap sama. Jika mesin menerima, input habis dan tumpukan bagian grammar kosong, maka $S\Rightarrow^*w$. Sebaliknya untuk setiap derivasi paling kiri yang selesai, ekspansi variabel dan pencocokan terminal dapat diinterleaving sesuai urutan terminal, membimbing PDA ke penerima. Kedua arah memberi kesamaan bahasa.
+4. Arah akhir→kosong: tambahkan $\bot$ yang tidak muncul pada alfabet lama, mulai dengan $\bot$ lalu masukkan tumpukan awal lama di atasnya. Jalankan transisi lama yang tidak dapat menyentuh $\bot$. Dari penerima lama, boleh masuk keadaan pembersih yang hanya mem-pop dengan epsilon sampai termasuk $\bot$. Jika mesin lama menerima, input telah habis dan pembersihan mencapai tumpukan kosong. Sebaliknya hanya pembersih dapat menghapus $\bot$, sehingga lintasan baru yang menerima harus pernah berada di penerima lama. Pembersih tidak mengonsumsi input, maka input sudah habis di penerima lama.
+   
+   Arah kosong→akhir: tambahkan $\bot$ di bawah tumpukan asli. Jalankan transisi lama sampai tumpukan lama kosong dan $\bot$ terlihat. Tambahkan transisi epsilon menuju penerima segar pada puncak $\bot$, tanpa transisi keluar. Lintasan baru menerima bila input habis; ini tepat keadaan mesin lama telah mengosongkan tumpukan dengan input habis. Penanda membedakan tumpukan asli kosong dari simbol biasa.
+5. Variabel $[p,A,q]$ menggambarkan segmen yang menghapus $A$ dan turunannya dari $p$ ke $q$, dengan sufiks bawah terlindung dan baru tersingkap di akhir. Jika transisi pertama $(p,a,A)\mapsto(r,\varepsilon)$, buat $[p,A,r]\to a$. Jika pengganti $B$, buat $[p,A,q]\to a[r,B,q]$. Jika pengganti $BC$, buat $[p,A,q]\to a[r,B,u][u,C,q]$ untuk semua $u,q$. Epsilon input pada ruas kanan berarti kata kosong.
+   
+   Induksi panjang segmen: pada segmen satu langkah yang menghapus langsung, kasus nol memberi derivasi. Jika pengganti satu simbol, sisa merupakan segmen pop terlindung lebih pendek untuk $B$, sehingga induksi memberi derivasi anak. Jika dua simbol, pecah sisa lintasan saat $C$ pertama kali tersingkap. Segmen pertama menghapus $B$ tanpa menyentuh $C$ di bawahnya, kedua menghapus $C$ tanpa menyentuh sufiks awal. Keduanya lebih pendek, sehingga induksi memberi kedua variabel anak yang benar. Produksi sesuai kasus menggabungkan konsumsi simbol pertama dan subderivasi. Maka setiap segmen memberi derivasi yang tepat.
+6. Ambil PDA $P$ bagi $L$, DFA $D$ bagi $R$, dengan alfabet bersama, mode PDA penerima keadaan akhir. Produk mempunyai keadaan $(p,d)$, tumpukan PDA. Jika PDA mengonsumsi $a$, komponen DFA diperbarui $\delta_D(d,a)$ dan komponen PDA/tumpukan mengikuti transisinya; jika epsilon, DFA tidak berubah. Awal pasangan awal, penerima $F_P\times F_D$. Invariant: setiap lintasan produk dengan konsumsi prefiks $u$ memproyeksikan lintasan PDA dengan konsumsi sama, sedangkan komponen DFA adalah $\delta_D^*(s_D,u)$. Sebaliknya setiap lintasan PDA dapat dilengkapi komponen DFA deterministik. Dengan input habis, ada lintasan menerima produk iff PDA menerima dan DFA menerima. Maka produk mengenali $L\cap R$, CFL oleh kesetaraan PDA–CFG.
+7. Karena $\Sigma^*$ CFL, jika selisih dua CFL selalu CFL, maka $\Sigma^*\setminus L$ adalah CFL untuk setiap CFL $L$. Ini berarti closure komplemen. Bersama closure union, De Morgan memberi closure irisan dua CFL, kontradiksi dengan $L_1=\{a^nb^nc^m\}$ dan $L_2=\{a^mb^nc^n\}$ yang beririsan bahasa tiga blok sama panjang bukan CFL.
+8. Ambil CNF dengan $m$ variabel, $p=2^m$. Jika kata memiliki panjang $\ge p$, pohon variabel biner penuh memiliki jalur minimal $m+1$ simpul variabel, sebab tinggi maksimal $m$ hanya memungkinkan $2^{m-1}$ daun. Pilih jalur terpanjang dan $m+1$ variabel paling bawah; ada dua label sama $A$ atas dan bawah. Karena jalur terpanjang, subpohon atas tidak memiliki lebih dari $m+1$ simpul variabel pada jalur ke daun; yield-nya $vxy$ panjang $\le2^m$. Simpul bawah menghasilkan $x$, sisa subpohon atas menghasilkan $v,y$ di kiri/kanan, dan bagian luar menghasilkan $u,z$. Antara kedua kemunculan $A$ terdapat minimal satu percabangan biner; anak saudara menghasilkan setidaknya satu terminal karena tidak ada epsilon internal. Maka $|vy|\ge1$. Struktur memberi derivasi $S_0\Rightarrow^*uAz$, $A\Rightarrow^*vAy$, $A\Rightarrow^*x$. Ulangi produksi bagian tengah $i$ kali, termasuk nol, sehingga $uv^ixy^iz\in L$ untuk semua $i\ge0$.
+9. Andaikan CFL dengan panjang $p$. Ambil $a^pb^pc^{2p}$. Pada setiap pemisahan sah, $vxy$ panjangnya paling banyak $p$, jadi tidak dapat menyentuh blok $a$ dan $c$ sekaligus. Untuk $i=0$, jika penghapusan hanya mengurangi $b$, maka $a,c$ tetap tetapi $b$ tidak sama dengan $a$. Jika $a$ berkurang sedangkan $c$ tetap, hubungan $|c|=2|a|$ rusak; jika $c$ berkurang sedangkan $a$ tetap, hubungan yang sama rusak. Karena $|vy|\ge1$, sedikitnya satu kasus terjadi. Jadi semua pemisahan rusak dengan pompa nol, kontradiksi.
+10. Andaikan copy language CFL. Iris dengan regular $R=0^+1^+0^+1^+$. Untuk kata copy di $R$, tiap salinan mulai nol dan berakhir satu, sehingga batas salinan berada pada transisi satu ke nol; empat blok total membuat satu salinan $0^i1^j$. Maka irisan tepat $\{0^i1^j0^i1^j:i,j\ge1\}$ dan harus CFL. Ambil panjang pumping $p$ dan kata $0^p1^p0^p1^p$. Setiap $vxy$ panjang $\le p$ menyentuh paling banyak dua blok tetangga. Pompa nol: jika suatu blok hilang, hasil tidak memiliki empat blok nonkosong dan di luar $R$. Jika tidak, setidaknya satu blok berkurang, tetapi blok pasangannya yang dua blok jauhnya tetap panjang $p$. Maka kedua salinan tidak identik. Semua pemisahan sah gagal, sehingga irisan bukan CFL. Kontradiksi.
+
+#### Daftar periksa
+
+- Saya memahami operasi tumpukan dengan puncak dan urutan yang konsisten.
+- Saya dapat membedakan epsilon input dari penggantian tumpukan kosong.
+- Saya dapat merancang PDA dengan invariant serta menunjukkan kedua arah penerimaan.
+- Saya mengerti mengapa CFG→PDA meniru derivasi paling kiri dan PDA→CFG meniru segmen pop terlindung.
+- Saya dapat membedakan mode penerimaan akhir dan kosong, beserta konstruksi ekuivalensinya.
+- Saya tidak menganggap irisan dua CFL selalu CFL, dan dapat membuktikan closure dengan bahasa reguler.
+- Saya dapat membuktikan pumping CFL dan menegasikan kuantor dengan benar.
+- Saya tidak menyamakan ketidak-CFL dengan ketidakmungkinan komputasi oleh semua model.
+
+### Bab 8.1 A — Mengukur biaya komputasi
+
+Sebuah prosedur mungkin benar untuk semua masukan, tetapi terlalu lambat ketika ukuran masukan bertambah. Di bagian ini kita belajar menyatakan perbedaan itu secara matematis. Kita tidak akan menggunakan hasil pengukuran perangkat tertentu sebagai pengganti pembuktian.
+
+Prasyaratnya adalah mesin Turing, pengodean bahasa, induksi, logaritma, dan graf dasar. Tujuannya: memahami mengapa suatu batas biaya berlaku, bukan sekadar menghafal nama kelas kompleksitas.
+
+#### PCO08.01 — Model biaya, ukuran masukan dan sumber daya
+
+##### Dari jawaban benar menuju biaya
+
+Sebuah keputusan adalah jawaban ya atau tidak. Sebuah algoritme keputusan harus berhenti dengan jawaban tepat pada setiap masukan yang sah. Pernyataan tersebut belum mengatakan berapa banyak langkah yang diperlukan.
+
+Istilah *kompleksitas* berakar pada bahasa Latin *complexus*, sesuatu yang terjalin. Dalam teori komputasi, kita memberi istilah itu makna khusus: kebutuhan sumber daya sebagai fungsi ukuran masukan.
+
+Tetapkan dahulu model. Pada mesin Turing deterministik, satu langkah berarti satu transisi sesuai definisi mesin. Pada model RAM (random-access machine), satu langkah dapat berarti membaca, menulis, atau mengoperasikan kata mesin dengan ukuran yang telah ditetapkan. Tidak ada alasan untuk menghitung dua model itu sebagai satu perangkat yang sama.
+
+Jika $M$ berhenti pada semua kata $w$, tulis $t_M(w)$ untuk jumlah langkah. Untuk setiap panjang dengan paling sedikit satu masukan yang sedang dipertimbangkan, definisikan waktu terburuk:
+
+```math
+T_M(n)=\max_{|w|=n}t_M(w).
+```
+
+Kata *terburuk* berarti maksimum, bukan perkiraan pesimistis. Untuk alfabet berhingga, ada paling banyak $|\Sigma|^n$ kata panjang $n$, sehingga maksimum tersebut ada bagi mesin pemutus.
+
+Biaya terbaik mengganti maksimum dengan minimum. Biaya rata-rata memerlukan distribusi probabilitas yang dinyatakan eksplisit. Tanpa distribusi, kita tidak boleh menyatakan suatu rata-rata.
+
+Ruang $S_M(n)$ mengukur jumlah maksimum sel kerja yang digunakan, bukan jumlah langkah. Sebuah mesin dapat berulang kali memakai kembali sel yang sama. Apakah pita masukan dibaca saja dan dikecualikan dari ruang kerja harus dicantumkan dalam model; pembahasan lanjut ada pada bagian ruang.
+
+##### Contoh: pemindaian dengan berhenti dini
+
+Ambil bahasa kata biner yang mengandung simbol $1$. Mesin memeriksa setiap simbol dari kiri ke kanan. Saat menemukan $1$, ia menerima. Jika sampai penanda akhir tanpa menemukannya, ia menolak.
+
+Gunakan model yang memerlukan satu langkah membaca tiap simbol serta satu langkah membaca penanda akhir bagi masukan tanpa $1$. Pada kata $1000$, biaya satu. Pada $0000$, biaya lima.
+
+Untuk panjang $n\ge 1$, biaya terbaik satu dan terburuk $n+1$. Jika setiap kata sama mungkin, peluang membaca sedikitnya simbol ke-$j$ adalah $2^{-(j-1)}$ untuk $1\le j\le n+1$. Biaya rata-rata adalah jumlah peluang tersebut:
+
+```math
+\mathbb E[t_M]=\sum_{j=1}^{n+1}2^{-(j-1)}
+=2-2^{-n}.
+```
+
+Kita memperoleh fungsi terburuk yang tumbuh linear dan rata-rata yang kurang dari dua pada distribusi itu. Distribusi yang memberi peluang satu pada kata semua nol menghasilkan rata-rata $n+1$.
+
+##### Nilai numerik tidak sama dengan panjang representasi
+
+Untuk bilangan asli positif $N$, representasi biner tanpa nol awal memiliki panjang
+
+```math
+n=\lfloor\log_2N\rfloor+1.
+```
+
+Sebagai contoh, $N=128$ memerlukan delapan bit. Representasi unary dengan satu simbol per satuan memerlukan 128 simbol.
+
+Jika algoritme menjalankan satu iterasi per satuan $N$, biaya berdasarkan panjang unary adalah linear. Berdasarkan panjang biner, nilai $N$ dapat mendekati $2^n$; waktu terburuk untuk prosedur itu eksponensial.
+
+Jangan menyimpulkan bahwa masalahnya sendiri selalu memerlukan eksponensial. Prosedur menghitung bit paritas bilangan biner, misalnya, dapat langsung melihat bit terakhir (atau memindai sampai akhir jika akses pita hanya berurutan). Tidak perlu melakukan $N$ iterasi.
+
+Dua representasi yang dapat diterjemahkan bolak-balik dalam waktu polinomial dan panjang polinomial memungkinkan perbandingan kelas waktu polinomial. Unary ke biner mudah dipadatkan, tetapi biner ke unary bisa menuntut keluaran eksponensial. Karena itu, perbandingan tersebut tidak berlaku begitu saja.
+
+##### Berapa biaya satu operasi?
+
+Kita tidak menganggap penambahan atau perkalian dua bilangan bulat yang panjangnya tak terbatas sebagai satu langkah gratis. Jika kata mesin dibatasi $b$ bit, penjumlahan kata dapat diberikan biaya satu pada model RAM kata. Bilangan $k b$ bit membutuhkan beberapa kata, dan pengoperasiannya perlu dihitung.
+
+Pada model bit dengan prosedur penjumlahan sekolah, dua bilangan panjang paling banyak $n$ bit dapat dijumlahkan dalam $O(n)$ operasi bit. Perkalian sekolah memerlukan $O(n^2)$ operasi bit. Ini adalah batas algoritme tertentu, bukan batas bawah bagi semua algoritme perkalian.
+
+Dengan demikian, tuliskan tiga hal sebelum membandingkan: masalah dan representasi, model langkah, serta apakah yang diukur kasus terburuk, rata-rata, atau terbaik.
+
+#### PCO08.02 — Notasi asimtotik dan pembuktian batas
+
+##### Definisi dengan kuantor
+
+Istilah *asimtotik* bersumber dari bahasa Yunani yang menunjuk pada gagasan mendekati. Di sini kita membandingkan laju pertumbuhan fungsi ketika $n$ menjadi besar. Tidak berarti bahwa dua fungsi harus berdekatan secara numerik.
+
+Misalkan $f,g:\mathbb N\to\mathbb R_{\ge 0}$ dan $g(n)>0$ untuk semua $n$ yang cukup besar.
+
+```math
+f\in O(g)\iff
+\exists c>0\ \exists n_0\ \forall n\ge n_0:\quad f(n)\le c g(n).
+```
+
+```math
+f\in\Omega(g)\iff
+\exists c>0\ \exists n_0\ \forall n\ge n_0:\quad f(n)\ge c g(n).
+```
+
+```math
+\begin{aligned}
+f\in\Theta(g)\iff{}&
+\exists c_1,c_2>0\ \exists n_0\ \forall n\ge n_0:\\
+&c_1g(n)\le f(n)\le c_2g(n).
+\end{aligned}
+```
+
+Huruf besar $O$ adalah batas atas, bukan persamaan angka; $\Omega$ batas bawah, dan $\Theta$ batas dua sisi. Ungkapan informal $f=O(g)$ lazim dipakai, tetapi secara logis $O(g)$ adalah himpunan fungsi.
+
+Batas ketat dalam arti rasio mempunyai kuantor berbeda:
+
+```math
+\begin{aligned}
+f\in o(g)&\iff
+\forall \varepsilon>0\ \exists n_0\ \forall n\ge n_0:
+ f(n)\le\varepsilon g(n),\\
+f\in\omega(g)&\iff
+\forall c>0\ \exists n_0\ \forall n\ge n_0:
+ f(n)\ge cg(n).
+\end{aligned}
+```
+
+Karena $g$ akhirnya positif, dua kondisi terakhir setara dengan rasio $f/g$ masing-masing menuju nol dan menuju tak hingga.
+
+##### Menunjukkan konstanta nyata
+
+Ambil $f(n)=7n^2+3n+4$. Untuk $n\ge1$, kita mempunyai $n\le n^2$ dan $1\le n^2$. Maka
+
+```math
+7n^2\le f(n)\le14n^2.
+```
+
+Ambil $c_1=7,c_2=14,n_0=1$. Ini merupakan pembuktian penuh bahwa $f\in\Theta(n^2)$.
+
+Sebaliknya, untuk membuktikan $n^2\notin O(n)$, andaikan ada $c,n_0$ yang memenuhi definisi. Pilih bilangan bulat $n>\max(c,n_0)$. Maka $n^2>cn$, kontradiksi.
+
+Perhatikan perbedaan metode. Untuk membuktikan batas atas kita memberikan saksi konstanta. Untuk menyangkalnya kita harus dapat melawan setiap pilihan konstanta.
+
+##### Pertumbuhan, jumlah dan komposisi
+
+Mengganti basis logaritma dari $a$ ke $b$ ($a,b>1$) hanya mengalikan faktor positif yang tetap:
+
+```math
+\log_a n=\frac{\log_b n}{\log_b a}.
+```
+
+Akibatnya $\log_a n\in\Theta(\log_b n)$.
+
+Untuk fungsi nonnegatif $f,g$, jumlahnya berada di antara maksimum dan dua kali maksimum:
+
+```math
+\max(f(n),g(n))\le f(n)+g(n)
+\le 2\max(f(n),g(n)).
+```
+
+Jadi $f+g\in\Theta(\max(f,g))$. Tidak perlu mengasumsikan salah satu fungsi selalu lebih besar.
+
+Dua blok berurutan dengan biaya paling banyak $a(n)$ dan $b(n)$ memberikan biaya paling banyak jumlahnya. Jika satu blok berulang $m(n)$ kali dan setiap iterasi memerlukan paling banyak $a(n)$, biaya total paling banyak $m(n)a(n)$. Batas bawah produk memerlukan jaminan tambahan bahwa cukup banyak iterasi benar-benar mahal pada masukan yang sama.
+
+Untuk pengelompokan menjadi dua bagian, biaya $T(n)=2T(n/2)+n$, dengan $n=2^k,T(1)=1$, menghasilkan $n$ biaya kerja di tiap tingkat pohon. Ada $k$ tingkat internal dan $n$ daun berbiaya satu, sehingga
+
+```math
+T(n)=n\log_2 n+n.
+```
+
+Tidak semua pengulangan bertingkat berbiaya kuadrat. Jika panjang jangkauan iterasi dalam adalah $i$ pada iterasi luar ke-$i$, jumlahnya $\sum_{i=1}^n i=n(n+1)/2$; jika iterasi dalam selalu menggandakan pencacah sampai $n$, jumlahnya $O(\log n)$ per iterasi.
+
+##### Mengurutkan laju pertumbuhan
+
+Sebagai contoh, $n\log n\in o(n^2)$ sebab $\log n/n\to0$. Setiap pangkat tetap $n^k$ lebih lambat daripada $a^n$ untuk $a>1$. Salah satu bukti: rasio suku berturut-turut dari $u_n=n^k/a^n$ mendekati $1/a<1$; akhirnya $u_{n+1}\le q u_n$ dengan $q<1$, sehingga $u_n\to0$.
+
+Pertumbuhan faktorial bahkan mengalahkan eksponensial tetap: rasio $a^{n+1}/(n+1)!$ terhadap $a^n/n!$ adalah $a/(n+1)$, akhirnya kurang dari $1/2$.
+
+Jangan mengurutkan fungsi yang tidak diketahui hanya dari grafik beberapa titik. Sebuah fungsi yang adalah $n$ pada bilangan genap dan $n^2$ pada bilangan ganjil berada di $O(n^2)\cap\Omega(n)$, tetapi bukan $\Theta(n)$ ataupun $\Theta(n^2)$.
+
+#### PCO08.03 — Waktu mesin Turing dan simulasi model
+
+##### Satu masalah, beberapa prosedur
+
+Pertimbangkan bahasa $L=\{a^m b^m:m\ge0\}$, yang berbeda dari bahasa dengan jumlah $a$ dan $b$ sama tetapi urutannya bebas.
+
+Prosedur satu pita pertama memeriksa bahwa semua $a$ mendahului semua $b$. Kemudian ia menandai satu $a$ yang belum ditandai, berjalan menuju satu $b$ yang belum ditandai, menandainya dan kembali ke awal. Bila satu sisi habis terlalu awal, tolak. Bila keduanya habis, terima.
+
+Invariannya setelah $j$ putaran: tepat $j$ simbol pada masing-masing blok ditandai dan urutan awal telah diperiksa. Invarian adalah pernyataan yang tetap benar tiap putaran; ia menjadi alasan kebenaran, bukan hanya nama teknik.
+
+Untuk panjang $n=2m$, paling banyak $m$ putaran penuh, masing-masing $O(n)$ langkah pada model satu pita. Maka $O(n^2)$. Pada kata seimbang dengan blok panjang, prosedur tetap kembali dan menyilang blok untuk setiap pasangan, sehingga $\Omega(n^2)$ bagi prosedur tersebut. Ini tidak membuktikan semua mesin untuk bahasa $L$ memerlukan waktu kuadrat.
+
+Prosedur satu pita lain memakai pemeriksaan paritas dan pembagian dua berulang. Setelah uji urutan, tiap sapuan menghitung paritas jumlah simbol aktif di kedua blok melalui keadaan berhingga. Hapus atau tandai setiap simbol aktif bernomor genap, sehingga tersisa kira-kira separuh; kita dapat memilih mempertahankan simbol genap agar tepat $\lfloor m/2\rfloor$ tersisa.
+
+Jika paritas dua blok berbeda, tolak. Jika keduanya sama, jumlah awal sama tepat ketika jumlah setengahnya sama. Berhenti menerima jika kedua blok tidak menyisakan simbol aktif.
+
+Bukti kebenaran memakai identitas:
+
+```math
+p=2\lfloor p/2\rfloor+(p\bmod2).
+```
+
+Dua bilangan sama jika dan hanya jika paritas dan hasil bagi bulatnya sama. Setiap sapuan menempuh rentang paling banyak $n$, dan jumlah sapuan paling banyak $1+\lfloor\log_2 n\rfloor$ untuk $n\ge1$. Diperoleh $O(n\log n)$.
+
+Kata kosong diterima pada uji awal. Urutan seperti $abab$ tetap ditolak walaupun hitungannya sama. Catatan sumber MIT menyebut batas bawah satu pita tertentu untuk bahasa ini, tetapi bab ini tidak membuktikan teorema batas bawah itu.
+
+##### Mesin dua pita
+
+Pada mesin dua pita, salin satu penanda ke pita kerja setiap membaca $a$. Ketika mulai membaca $b$, gerakkan kepala kerja ke kiri dan konsumsi satu penanda per $b$. Pastikan urutan $a^*b^*$ dan eksaknya jumlah penanda.
+
+Langkah kerja hanya maju sepanjang masukan dan bolak arah sekali pada pita penanda. Waktunya $O(n)$, bahkan $\Theta(n)$ untuk prosedur ini pada kata seimbang. Ruang pita kerja $O(n)$.
+
+Jadi angka langkah mentah memang bergantung model. Yang masih bisa dipertahankan adalah hubungan matematis antara model.
+
+##### Simulasi sebagai pembuktian biaya
+
+Istilah simulasi berasal dari Latin *simulare*, menggambarkan atau meniru. Simulasi tidak hanya mengeluarkan hasil yang sama; kita perlu menunjukkan hubungan konfigurasi yang membuat setiap langkah mesin sumber dapat ditirukan.
+
+Sebuah mesin satu pita bisa merepresentasikan pita-pita mesin $k$-pita dengan blok atau jalur yang dipisahkan, menyertakan penanda posisi masing-masing kepala. Nilai $k$ tetap karena mesin sumber tetap.
+
+Untuk menyimulasikan satu transisi:
+
+1. Sapukan daerah representasi untuk mengumpulkan simbol di semua posisi kepala.
+2. Hitung transisi sesuai aturan mesin sumber dalam kendali berhingga.
+3. Sapukan lagi untuk menulis simbol dan memindahkan penanda kepala. Jika perlu memperpanjang satu blok, geser representasi dengan biaya sebesar panjangnya.
+
+Jika mesin sumber memakai paling banyak $t(n)$ langkah, daerah yang perlu direpresentasikan panjangnya $O(n+t(n))$. Alasan: dalam satu langkah setiap kepala bergerak paling jauh satu sel; jumlah pita adalah konstanta.
+
+Satu langkah simulasi menghabiskan $O(n+t(n))$ langkah. Inisialisasi dapat dikerjakan dalam $O(n^2)$ dengan representasi sederhana. Maka total batas:
+
+```math
+O(n^2+t(n)(n+t(n))).
+```
+
+Jika $t(n)\ge n$, batasnya menjadi $O(t(n)^2)$. Mesin satu pita sendiri merupakan kasus khusus mesin banyak pita. Dengan demikian waktu polinomial dipertahankan oleh simulasi dua arah tersebut. Waktu linear mentah tidak selalu dipertahankan.
+
+Model RAM yang wajar juga perlu aturan tentang ukuran kata, alamat, dan biaya melakukan operasi. Pernyataan bahwa suatu model dapat disimulasikan dengan overhead polinomial memerlukan pengodean serta konstruksi yang memenuhi aturan tersebut. Mesin yang boleh mengolah bilangan arbitrer atau menjawab pertanyaan tak terhitung dalam satu langkah bukan otomatis model biaya yang wajar.
+
+#### PCO08.04 — Kelas P, keterjangkauan dan pemrograman dinamis
+
+##### Mendefinisikan kelas
+
+Huruf $P$ berasal dari *polynomial time*, waktu polinomial. Secara formal,
+
+```math
+P=\bigcup_{k\ge1}\mathrm{TIME}(n^k).
+```
+
+Di sini $\mathrm{TIME}(h(n))$ berarti bahasa yang diputuskan oleh mesin Turing deterministik dengan waktu terburuk $O(h(n))$. Gabungan mencakup semua derajat tetap, bukan derajat yang boleh bertambah sesuai masukan.
+
+Dua akibat berguna:
+
+- Untuk menunjukkan bahasa berada di $P$, cukup membangun satu mesin pemutus benar dan membuktikan batas polinomial.
+- Menunjukkan satu algoritme lambat tidak menunjukkan bahasa berada di luar $P$. Bahkan gagal menemukan algoritme cepat belum membuktikan ketidakadaannya.
+
+Contoh dengan batas $O(n^{100})$ tetap termasuk polinomial, meski tidak otomatis layak dipakai. Jadi kelas $P$ bukan jaminan latensi praktis.
+
+##### Masalah keterjangkauan
+
+Pada graf berarah berhingga, pertanyaan keterjangkauan (*reachability*) adalah apakah ada lintasan dari simpul $s$ ke $t$. Gunakan representasi daftar simpul dan matriks ketetanggaan $v\times v$. Ini adalah representasi eksplisit; graf tersirat yang jauh lebih besar membutuhkan analisis lain.
+
+Algoritme penandaan:
+
+1. Tandai $s$.
+2. Periksa semua pasangan $(u,w)$; jika $u$ sudah ditandai dan ada busur $u\to w$, tandai $w$.
+3. Ulangi sampai satu sapuan tidak membuat tanda baru.
+4. Terima tepat bila $t$ ditandai.
+
+Buktikan dua arah. Pertama, setiap simpul bertanda terjangkau dari $s$: mula-mula hanya $s$ (lintasan panjang nol); setiap tanda berikutnya menambah satu busur pada lintasan yang telah diketahui. Kedua, jika algoritme berhenti, tidak ada busur dari simpul bertanda ke yang belum ditandai. Induksi sepanjang setiap lintasan dari $s$ membuktikan ujungnya bertanda.
+
+Pada model akses kata yang dapat menangani indeks $O(\log v)$ bit, satu sapuan $O(v^2)$ pemeriksaan. Setiap sapuan yang mengubah tanda menambah paling sedikit satu simpul, sehingga paling banyak $v$ sapuan termasuk yang terakhir: $O(v^3)$ pemeriksaan dan $O(v)$ tanda. Dengan representasi matriks eksplisit panjangnya sedikitnya $v^2$, waktu itu polinomial dalam panjang masukan. Bahkan jika pembacaan matriks di mesin Turing perlu dicari dengan pemindaian, overhead yang terbatas polinomial masih menghasilkan anggota $P$.
+
+Sebagai contoh, graf mempunyai busur $s\to b,b\to c,a\to t,c\to a$. Urutan penandaan bisa berbeda tergantung urutan sapuan; keadaan akhir selalu $\{s,b,c,a,t\}$.
+
+Berbeda dengan lintasan biasa, lintasan Hamilton meminta mengunjungi setiap simpul tepat sekali. Algoritme mencoba semua urutan simpul memberi batas atas faktorial kali biaya pemeriksaan polinomial. Kita belum menyimpulkan batas bawah faktorial, maupun menyatakan bahwa masalah itu tidak berada di $P$.
+
+##### Pemrograman dinamis: menggunakan kembali hasil bagian kecil
+
+Pemrograman dinamis (*dynamic programming*) adalah cara menyimpan solusi submasalah yang saling bertumpang tindih. Historisnya istilah *programming* merujuk pada penyusunan rencana, bukan khusus menulis kode.
+
+Contoh penting adalah keputusan keanggotaan tata bahasa bebas konteks. Misalkan tata bahasa sudah dalam bentuk normal Chomsky (CNF): aturan untuk kata tidak kosong berbentuk $A\to BC$ atau $A\to a$. Untuk kata kosong, periksa secara terpisah apakah simbol awal boleh menghasilkan $\epsilon$.
+
+Untuk kata $w=w_1\cdots w_n$, definisikan nilai Boolean
+
+```math
+D(A,i,j)=[A\Rightarrow^*w_i\cdots w_j].
+```
+
+Nilai satu berarti derivasi tersebut ada. Untuk $i=j$, langsung periksa aturan $A\to w_i$.
+
+Untuk $i<j$, akar pohon derivasi harus memakai suatu aturan $A\to BC$. Terdapat titik pemisah $k$ sehingga bagian kiri dihasilkan $B$ dan bagian kanan dihasilkan $C$.
+
+```math
+D(A,i,j)=
+\bigvee_{A\to BC}
+\bigvee_{k=i}^{j-1}
+\left(D(B,i,k)\land D(C,k+1,j)\right).
+```
+
+Isi tabel berdasarkan panjang interval yang meningkat. Kedua interval yang dirujuk selalu lebih pendek. Kebenaran dibuktikan dengan induksi atas panjang: aturan terminal menangani satu simbol; aturan biner membagi setiap derivasi panjang lebih dari satu, dan sebaliknya dua derivasi yang ditemukan dapat digabungkan memakai aturan $A\to BC$.
+
+Contoh CNF buatan kita sendiri: $S\to XY,\ X\to a,\ Y\to ZW,\ Z\to b,\ W\to c$. Untuk $abc$, tabel satu simbol memberi $X$ pada posisi 1, $Z$ pada posisi 2, $W$ pada posisi 3. Interval $[2,3]$ memberi $Y$, lalu interval $[1,3]$ memberi $S$. Untuk $acb$, pasangan terminal pada interval terakhir tidak mengikuti aturan $Y\to ZW$, sehingga $S$ tidak muncul.
+
+Jika ada $r$ aturan biner dan $q$ variabel, tabel mempunyai $O(qn^2)$ entri. Menguji setiap titik pemisah dan aturan biner memerlukan $O(r n^3)$ pemeriksaan; pengisian terminal tambahkan biaya $O(r_1 n)$ dengan $r_1$ aturan terminal. Untuk tata bahasa tetap, batas waktu $O(n^3)$ pada model akses tabel; jika tata bahasa juga masukan dalam CNF, jumlah aturan dan variabel ikut diperhitungkan secara polinomial. Konversi dari tata bahasa umum memerlukan argumen tersendiri; algoritme ini tidak mengasumsikan semua representasi tata bahasa langsung memiliki aturan CNF.
+
+Keterjangkauan dan tabel ini sama-sama menyimpan fakta baru yang sah. Kita dapat membuktikan bahwa semua fakta yang diperlukan akan ditemukan. Itulah dasar epistemik dari klaim keanggotaan $P$.
+
+#### Kredit dan batas sumber
+
+- MIT OpenCourseWare, 18.404J Theory of Computation, Fall 2020, [Lecture 12](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/7278be637b3ba371d16c9dd574705e23_MIT18_404f20_lec12.pdf), PDF pp. 2–9, 10–11: ukuran masukan, notasi asimtotik, tiga prosedur bahasa seimbang, simulasi polinomial dan keterjangkauan.
+- MIT OpenCourseWare, 18.404J, [Lecture 14](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/45e2fd621349cfd7c9faf93a6ba134a3_MIT18_404f20_lec14.pdf), PDF pp. 3–6 dan 7–10: pentingnya pengodean biner/unary, keanggotaan CFG dalam waktu polinomial melalui tabel. Pembahasan nondeterminisme dan reduksi disediakan pada bagian berikutnya.
+- Definisi, pembuktian, contoh dan latihan di bab ini disusun ulang secara mandiri; bukan salinan teks kuliah. Batas bawah khusus mesin satu pita, biaya perangkat keras nyata, serta teorema kelas NP tidak diklaim terbukti di bagian ini.
+
+#### Latihan bertingkat
+
+Kerjakan tanpa membuka kunci. Gunakan definisi dan pembuktian, bukan semata tabel pertumbuhan. Untuk soal waktu, sebutkan apakah hasil merupakan batas suatu prosedur atau batas masalah.
+
+##### Tingkat 1 — Model dan ukuran
+
+1. Berapa panjang biner tanpa nol awal dari 63?
+2. Berapa panjang unary dan biner dari 65?
+3. Untuk biner panjang enam, berapa nilai terbesar yang mungkin?
+4. Prosedur melakukan $3N+2$ langkah pada bilangan bernilai $N$. Nyatakan batas terburuk terhadap panjang unary.
+5. Ulangi soal 4 untuk panjang biner.
+6. Untuk kata biner panjang tiga, mesin berhenti pada $1$ pertama atau membaca penanda akhir. Tuliskan biaya untuk masing-masing kata secara leksikografis.
+7. Hitung biaya terburuk dan terbaik pada soal 6.
+8. Hitung rata-rata jika kedelapan kata sama mungkin.
+9. Hitung rata-rata jika $000$ memiliki peluang $1/2$ dan $100$ memiliki peluang $1/2$.
+10. Sebuah mesin menulis ulang sel kerja yang sama sebanyak $n^3$ kali. Apakah perlu ruang $\Theta(n^3)$? Jelaskan.
+11. Apakah penjumlahan dua bilangan masing-masing satu juta bit otomatis berbiaya satu pada RAM kata 64 bit?
+12. Prosedur menerjemahkan biner $N$ menjadi $N$ simbol unary. Beri batas bawah jumlah simbol keluaran berdasarkan panjang $n$.
+
+##### Tingkat 2 — Membuktikan pertumbuhan
+
+13. Berikan saksi $c,n_0$ untuk $9n+6\in O(n)$.
+14. Berikan saksi dua sisi untuk $2n^3+5n+1\in\Theta(n^3)$.
+15. Buktikan $8n^2\notin O(n)$ dengan kuantor, tanpa rasio.
+16. Buktikan $4n+1\in o(n^2)$ dengan rasio.
+17. Apakah $3n\in o(n)$? Jelaskan.
+18. Buktikan $n^4\in\omega(n^2)$.
+19. Apakah $n\in O(n^2)$ dan $n^2\in\Omega(n)$?
+20. Bandingkan $\log_3 n$ dan $\log_9 n$ menggunakan $\Theta$.
+21. Klasifikasikan $n^2+5n\log_2 n$.
+22. Klasifikasikan jumlah $\sum_{i=1}^{n}2i$.
+23. Sebuah pencacah dimulai dari 1 dan dikalikan 3 hingga melampaui $n$. Berapa kali perkalian untuk $n=30$?
+24. Nyatakan laju jumlah perkalian pada soal 23 untuk $n\to\infty$.
+25. Untuk $n=2^k$, selesaikan $T(n)=2T(n/2)+2n,\ T(1)=3$.
+26. Definisikan $f(n)=n^3$ untuk genap dan $n$ untuk ganjil. Apakah $f\in \Theta(n^3)$?
+27. Berturut-turut ada blok $O(n^2)$ dan $O(n^4)$. Beri batas atas gabungan; apakah pasti $\Theta(n^4)$?
+28. Buktikan $n^5\in o(3^n)$ dengan rasio berurutan.
+29. Buktikan $5^n\in o(n!)$.
+30. Prosedur mempunyai dua cabang biaya $n$ dan $n^3$; cabang kedua hanya bisa dipilih pada panjang genap. Beri batas atas umum dan jelaskan mengapa bukan $\Theta(n^3)$ untuk semua panjang jika waktu tepat tersebut.
+
+##### Tingkat 3 — Mesin dan simulasi
+
+31. Dari kata $\epsilon, aabb, abb, ba, aaabbb, abab$, pilih anggota $\{a^m b^m:m\ge0\}$.
+32. Untuk $aaaabbbb$, berapa putaran pasangan prosedur pertama?
+33. Tunjukkan invarian penandaan pasangan setelah tiga putaran pada kata tersebut.
+34. Berapa hasil bagi dan paritas 13 dan 11 setelah satu tahap pembagian dua?
+35. Perlihatkan tahap pembagian dua yang akhirnya membedakan 10 dan 6.
+36. Apa yang terjadi pada uji paritas untuk jumlah 8 dan 8 sampai keduanya nol?
+37. Mengapa kata $abba$ tidak boleh diterima hanya karena hitungan sama?
+38. Sebuah prosedur satu pita melakukan paling banyak $n/2$ sapuan berbiaya $4n+3$. Beri batas atas.
+39. Prosedur kedua melakukan paling banyak $1+\lfloor\log_2 n\rfloor$ sapuan berbiaya $5n$. Beri batas atas.
+40. Mengapa prosedur dua pita dapat memakai waktu linear, tetapi ini bukan kontradiksi terhadap biaya kuadrat prosedur satu pita?
+41. Untuk $t(n)=\Theta(n^3)$, beri batas atas yang dihasilkan simulasi satu pita kuadrat.
+42. Untuk $t(n)=\Theta(n)$, apakah simulasi kuadrat menjamin waktu linear? Jelaskan.
+43. Mengapa konstanta jumlah pita dalam pembuktian simulasi penting?
+44. Apakah algoritme $O(2^n)$ untuk suatu masalah membuktikan bahwa masalah itu tidak berada di $P$?
+
+##### Tingkat 4 — Keterjangkauan dan tabel
+
+45. Graf memiliki busur $1\to2,2\to4,4\to2,3\to1$. Dari 1, simpul mana yang dapat dicapai?
+46. Pada graf soal 45, dapatkah 1 mencapai dirinya? Mengapa?
+47. Graf $v=8$ diperiksa dengan sapuan semua 64 pasangan dan paling banyak delapan sapuan. Berapa batas pemeriksaan?
+48. Beri alasan aturan penandaan tidak pernah menandai simpul yang tidak terjangkau.
+49. Jika simbol awal tidak menghasilkan kata kosong dan tata bahasa tidak mempunyai aturan kosong, apakah tabel CNF menerima $\epsilon$?
+50. Untuk CNF $S\to AA,\ A\to x$, tentukan keanggotaan $x,xx,xxx$.
+51. Untuk CNF $S\to AB,\ A\to x,\ B\to y$, isi entri yang benar pada kata $xy$.
+52. Dengan kata panjang empat, berapa banyak interval tidak kosong $[i,j]$?
+53. Untuk interval $[2,5]$, sebutkan semua titik pemisah $k$ yang sah.
+54. CNF tetap memiliki 12 aturan biner. Untuk $n=5$, berapa pasangan interval dan titik pisah yang diperiksa jika semua aturan diuji pada setiap kemungkinan pemisah? Hitung termasuk faktor 12.
+55. Jelaskan mengapa tabel derivasi harus diisi menurut panjang interval, bukan sekadar urutan posisi awal.
+
+#### Evaluasi mandiri
+
+Nilai empat poin per soal: satu poin untuk membaca asumsi dengan benar, dua poin untuk penalaran dan satu poin untuk kesimpulan. Target awal 32/40; ulangi bagian yang belum dikuasai sebelum melanjutkan.
+
+E1. Prosedur memproses bilangan $N$ dengan $N^2$ iterasi. Masukan unary panjang $n$ atau biner panjang $n$ tanpa nol awal. Tentukan waktu terburuk dengan dua pengodean dan jelaskan apakah masalah terbukti sulit.
+
+E2. Tunjukkan $3n^3+10n^2+7\in\Theta(n^3)$ dengan saksi eksplisit. Lalu sangkal keanggotaan dalam $O(n^2)$.
+
+E3. Dua fungsi biaya $n^2$ dan $n^2\log_2n$. Beri relasi $O,\Omega,o,\omega$ yang sesuai dari fungsi pertama terhadap kedua.
+
+E4. Untuk kata seimbang dengan panjang $2m$, prosedur A memindai seluruh pita $m$ kali, prosedur B memindai pita $\lfloor\log_2m\rfloor+1$ kali. Nyatakan laju masing-masing dan jelaskan ruang lingkup klaim.
+
+E5. Simulasikan secara konseptual satu transisi dua pita: pita pertama membaca $a$, pita kedua membaca $0$; tulis $b$ pada pita pertama, $1$ pada kedua, gerakkan kepala pertama ke kanan, kedua ke kiri. Jelaskan data simulasi dan tiga tahapnya.
+
+E6. Mesin tiga pita memutus bahasa dalam $O(n^2+n)$ langkah. Buktikan adanya pemutus satu pita polinomial dari teorema simulasi dengan syarat yang tepat.
+
+E7. Graf mempunyai busur $s\to p,p\to q,r\to s,q\to t$. Buktikan hasil penandaan dari $s$ dan mengapa $r$ tidak bertanda. Berikan batas waktu matriks untuk graf dengan $v$ simpul.
+
+E8. Untuk CNF $S\to AC,\ C\to BB,\ A\to x,\ B\to y$, isilah fakta derivasi relevan untuk $xyy$ dan $yxy$. Jelaskan mengapa cukup memakai subinterval.
+
+E9. Tunjukkan banyak pasangan interval dan pemisah dalam algoritme tabel untuk panjang $n$ adalah $\binom{n+1}{3}$. Gunakan pemilihan tiga batas yang berbeda; jelaskan biaya dengan $r$ aturan.
+
+E10. Seorang rekan menyatakan: "Perkalian bilangan biner sebarang bernilai satu langkah. Algoritme lain menjalankan $n^{80}$ langkah, jadi bukan $P$. Karena mencoba semua lintasan Hamilton menghabiskan faktorial, tidak mungkin ada algoritme polinomial." Perbaiki ketiga klaim dan jelaskan cara sah membuktikan keanggotaan $P$.
+
+#### Kunci latihan
+
+##### Tingkat 1
+
+1. Enam, sebab $32\le63<64$.
+2. Unary 65; biner tujuh, sebab $64\le65<128$.
+3. $2^6-1=63$.
+4. $3n+2\in\Theta(n)$.
+5. Nilai terbesar $2^n-1$. Biaya terburuk $3(2^n-1)+2=3\cdot2^n-1\in\Theta(2^n)$.
+6. Urutan $000,001,010,011,100,101,110,111$: biaya $4,3,2,2,1,1,1,1$.
+7. Terburuk empat, terbaik satu.
+8. $(4+3+2+2+1+1+1+1)/8=15/8$.
+9. $(4+1)/2=5/2$.
+10. Tidak; jika satu-satunya sel kerja yang dipakai adalah sel itu, ruang satu. Waktu penulisan tetap $n^3$. Jika perlu pencacah untuk menghitung pengulangan, ruang pencacah ikut dihitung; pertanyaan tidak mengasumsikan pencacah gratis.
+11. Tidak. Masing-masing bilangan memerlukan sedikitnya $\lceil10^6/64\rceil=15625$ kata 64 bit. Aturan biaya satu berlaku per operasi kata, bukan pada seluruh bilangan.
+12. Sedikitnya $2^{n-1}$ simbol; biaya menulis keluaran eksplisit satu simbol per langkah juga $\Omega(2^n)$.
+
+##### Tingkat 2
+
+13. Ambil $n_0=1,c=15$: $9n+6\le15n$.
+14. Untuk $n\ge1$, $2n^3\le2n^3+5n+1\le8n^3$. Ambil $c_1=2,c_2=8,n_0=1$.
+15. Andaikan $8n^2\le cn$ untuk semua $n\ge n_0$. Pilih $n>\max(n_0,c/8)$, sehingga $8n>c$; kontradiksi.
+16. $(4n+1)/n^2=4/n+1/n^2\to0$.
+17. Tidak, rasionya konstan tiga, bukan nol.
+18. Rasio $n^4/n^2=n^2\to\infty$.
+19. Ya dan ya; untuk $n\ge1$ berlaku $n\le n^2$.
+20. $\log_3 n=2\log_9 n$, sehingga keduanya satu kelas $\Theta$.
+21. $\Theta(n^2)$; karena $\log_2n\le n$ untuk bilangan bulat $n\ge1$, jumlah berada di antara $n^2$ dan $6n^2$.
+22. $2n(n+1)/2=n(n+1)\in\Theta(n^2)$.
+23. Empat perkalian: $1\to3\to9\to27\to81$.
+24. Untuk $n\ge1$, $\lfloor\log_3n\rfloor+1\in\Theta(\log n)$.
+25. Setiap tingkat internal mempunyai biaya $2n$, ada $\log_2 n$ tingkat; daun berjumlah $n$, masing-masing biaya tiga. Jadi $T(n)=2n\log_2n+3n$.
+26. Tidak. Pada subsekuens ganjil, $f/n^3=1/n^2\to0$, sehingga batas bawah positif tetap mustahil.
+27. $O(n^4)$, tetapi tidak pasti $\Theta(n^4)$; keduanya mungkin berbiaya aktual linear.
+28. Untuk $u_n=n^5/3^n$, $u_{n+1}/u_n=(1+1/n)^5/3\to1/3$. Akhirnya rasio paling besar $1/2$, maka $u_n\to0$.
+29. Untuk $v_n=5^n/n!$, $v_{n+1}/v_n=5/(n+1)$, akhirnya paling besar $1/2$. Maka $v_n\to0$.
+30. $O(n^3)$; pada panjang ganjil hanya biaya $n$ sehingga rasio terhadap $n^3$ mendekati nol pada subsekuens ganjil.
+
+##### Tingkat 3
+
+31. $\epsilon,aabb,aaabbb$.
+32. Empat putaran berhasil menandai pasangan, diikuti pemeriksaan akhir.
+33. Tepat tiga $a$ dan tiga $b$ telah ditandai; tersisa satu simbol masing-masing, urutan blok semula sah.
+34. $13=2(6)+1$ dan $11=2(5)+1$. Paritas sama, hasil bagi berbeda.
+35. $10,6$ sama-sama genap, hasil bagi $5,3$ sama-sama ganjil, hasil bagi berikutnya $2,1$ paritas berbeda. Tolak.
+36. $8\to4\to2\to1\to0$ untuk kedua sisi. Paritas pada tiap tahap sama; terima.
+37. Bahasa mengharuskan semua $a$ mendahului semua $b$. Simbol $a$ terakhir melanggar itu.
+38. Paling banyak $(n/2)(4n+3)=2n^2+3n/2\in O(n^2)$.
+39. $5n(1+\lfloor\log_2n\rfloor)\in O(n\log n)$ untuk $n\ge2$.
+40. Mesin dua pita mempertahankan penanda kerja terpisah dan tidak perlu menyilang seluruh masukan untuk setiap pasangan. Prosedur satu pita yang telah ditulis tetap berbiaya kuadrat; model dan prosedur berbeda.
+41. $O(t(n)^2)=O(n^6)$.
+42. Tidak. Batas yang dijamin $O(n^2)$; mungkin ada simulasi atau algoritme lain yang lebih cepat.
+43. Data simbol yang dibaca dari semua kepala dapat disimpan dalam kendali berhingga jika jumlah pita tetap. Faktor $k$ tidak tumbuh bersama $n$. Jika $k$ ikut tumbuh, model dan analisis overhead harus diubah.
+44. Tidak. Ini hanya batas atas dari suatu prosedur; algoritme lain bisa polinomial.
+
+##### Tingkat 4
+
+45. $\{1,2,4\}$. Tidak ada busur keluar dari himpunan ini menuju 3.
+46. Ya, lintasan panjang nol dari 1 ke dirinya sendiri. Definisi keterjangkauan mengizinkannya.
+47. $64\cdot8=512$ pemeriksaan.
+48. Tanda pertama adalah $s$. Setiap tanda berikutnya mengikuti busur dari simpul yang sudah terjangkau; menyambung lintasan memberi bukti keterjangkauan.
+49. Tidak; uji kata kosong menolak.
+50. Hanya $xx$ diterima. $S$ harus menghasilkan dua $A$; setiap $A$ menghasilkan tepat satu $x$.
+51. $D(A,1,1)$, $D(B,2,2)$, $D(S,1,2)$ benar; entri lain salah.
+52. $4+3+2+1=10$.
+53. $k=2,3,4$.
+54. Banyak pemisah untuk panjang 2,3,4,5 berturut-turut $4\cdot1,3\cdot2,2\cdot3,1\cdot4$. Jumlah 20, maka $12\cdot20=240$ pemeriksaan aturan dan pemisah.
+55. Setiap aturan biner bergantung pada dua interval yang lebih pendek. Jika urutan hanya posisi awal, interval panjang bisa dihitung sebelum interval kanan yang diperlukan. Urutan panjang memastikan semua prasyarat tersedia.
+
+#### Kunci evaluasi
+
+E1. Unary: $N=n$, sehingga waktu $\Theta(n^2)$. Biner: nilai terbesar $2^n-1$, sehingga biaya terburuk $(2^n-1)^2\in\Theta(4^n)$. Kedua hasil mengukur prosedur, bukan ketidakadaan algoritme lain.
+
+E2. Untuk $n\ge1$,
+
+```math
+3n^3\le3n^3+10n^2+7\le20n^3.
+```
+
+Pilih $c_1=3,c_2=20,n_0=1$. Jika fungsi berada di $O(n^2)$, ada $c$ sedemikian sehingga $3n^3\le cn^2$ akhirnya; pilih $n>c/3$ yang juga melewati ambang, kontradiksi.
+
+E3. Untuk $n\ge2$, $n^2/(n^2\log_2n)=1/\log_2n\to0$. Jadi fungsi pertama berada di $o$ dan $O$ fungsi kedua, bukan $\Omega$ dan bukan $\omega$ fungsi kedua. Sebaliknya fungsi kedua berada di $\omega$ dan $\Omega$ fungsi pertama.
+
+E4. Dengan model yang menyatakan setiap pemindaian penuh berbiaya $\Theta(m)$, A berbiaya $\Theta(m^2)$ dan B $\Theta(m\log m)$ untuk $m\ge2$. Panjang masukan $n=2m$, sehingga laju sama dalam $n$. Ini bukan batas bawah atas semua algoritme bahasa tersebut.
+
+E5. Representasi memuat dua blok beserta posisi kepala masing-masing. Sapuan baca mengumpulkan pasangan simbol $(a,0)$. Kendali berhingga menentukan tulisan $(b,1)$ dan arah $(R,L)$. Sapuan tulis mengganti simbol dan memindahkan penanda; jika penanda harus melampaui batas representasi, perluas blok dan rekam sel kosong. Dengan demikian representasi baru cocok dengan konfigurasi setelah satu transisi asli.
+
+E6. Ambil batas polinomial $\tau(n)=C(n^2+n+1)\ge n$ yang membatasi waktu aktual. Konstruksi simulasi berbiaya $O(\tau(n)^2)=O(n^4)$ untuk $n\ge1$; tetap memutus bahasa yang sama karena simulasi cocok per konfigurasi. Konstanta jumlah pita dan alfabet tetap. Ini menunjukkan adanya pemutus satu pita polinomial.
+
+E7. Dari $s$, urutan lintasan $s,p,q,t$ menandai empat simpul tersebut. Busur $r\to s$ tidak membantu bergerak dari $s$ ke $r$, dan tidak ada busur masuk ke $r$. Penandaan akhir adalah $\{s,p,q,t\}$. Pemeriksaan semua pasangan paling banyak $v^2$ per sapuan dan paling banyak $v$ sapuan, sehingga $O(v^3)$ pemeriksaan.
+
+E8. Untuk $xyy$, $A$ benar pada posisi 1, $B$ pada posisi 2 dan 3. Aturan $C\to BB$ memberi $D(C,2,3)$, kemudian $S\to AC$ memberi $D(S,1,3)$. Untuk $yxy$, $A$ hanya benar pada posisi 2, $B$ pada posisi 1 dan 3; tidak ada dua $B$ bersebelahan, sehingga $C$ tidak diperoleh dan $S$ tidak diperoleh. Akar aturan biner selalu membagi interval menjadi dua bagian berurutan, jadi semua pilihan derivasi dicakup oleh tabel subinterval.
+
+E9. Pada kata panjang $n$, gunakan batas antarsimbol bernomor $0,\ldots,n$. Interval $[i,j]$ dengan pemisah $k$ bersesuaian satu-satu dengan tiga batas $i-1<k<j$. Ada $\binom{n+1}{3}=(n+1)n(n-1)/6$ pilihan. Menguji $r$ aturan pada tiap tripel memberi $O(rn^3)$ pemeriksaan. Untuk $n<2$ tidak ada pemisah; aturan terminal diurus terpisah.
+
+E10. (1) Operasi pada bilangan tak terbatas tidak boleh diberikan biaya satu tanpa mendefinisikan model yang dapat dipertanggungjawabkan; ukuran kata dan biaya bit harus disebut. (2) Derajat $80$ tetap konstanta, sehingga $O(n^{80})$ polinomial, meski mungkin tidak praktis. (3) Pencarian faktorial hanya batas atas suatu algoritme, bukan bukti tidak adanya algoritme lebih cepat. Keanggotaan $P$ dibuktikan dengan pemutus deterministik yang benar untuk semua masukan sah, berhenti, dan mempunyai batas waktu polinomial dalam panjang pengodean pada model yang sesuai.
+
+### Bab 8.1 B — Sertifikat, reduksi dan ruang komputasi
+
+Kita telah mengukur biaya algoritme yang benar. Sekarang kita belajar membandingkan masalah yang berbeda tanpa mengetahui algoritme tercepat bagi masing-masing masalah.
+
+Tujuan akhirnya adalah memahami apa yang telah terbukti, apa yang masih menjadi pertanyaan, dan mengapa keduanya tidak boleh dipertukarkan.
+
+#### PCO08.05 — Nondeterminisme, sertifikat dan kelas NP
+
+##### Pohon pilihan bukan keberuntungan
+
+Determinisme berarti setiap konfigurasi nonakhir mempunyai paling banyak satu langkah lanjutan yang ditentukan oleh aturan mesin. Mesin Turing nondeterministik (NTM) boleh memiliki beberapa langkah sah. Awalan *non-* berarti bukan; nondeterminisme menghilangkan syarat keunikan langkah, bukan kebenaran logis.
+
+Dari konfigurasi awal kita dapat menggambarkan pohon semua kemungkinan eksekusi. Masukan diterima jika terdapat paling sedikit satu cabang menerima. Masukan ditolak jika semua cabang menolak. Untuk mesin pemutus berbatas waktu, seluruh cabang harus berhenti dalam batas yang ditetapkan.
+
+Jika satu cabang menerima dan seribu cabang menolak, jawabannya tetap menerima. Tidak ada probabilitas yang ditentukan pada cabang; nondeterminisme bukan lempar koin, dan bukan perangkat yang otomatis mengerjakan pekerjaan eksponensial tanpa biaya.
+
+Tulis $\mathrm{NTIME}(t(n))$ untuk bahasa yang diputus NTM dengan panjang setiap cabang $O(t(n))$. Kelas NP adalah
+
+```math
+NP=\bigcup_{k\ge1}\mathrm{NTIME}(n^k).
+```
+
+NP berarti *nondeterministic polynomial time*, bukan *non-polynomial*. Setiap mesin deterministik merupakan kasus dengan satu pilihan, sehingga $P\subseteq NP$. Apakah inklusi ini ketat adalah persoalan terbuka.
+
+##### Verifikasi melalui sertifikat
+
+Sertifikat adalah data yang mendukung klaim keanggotaan. Kata itu berasal dari tradisi Latin *certificare*, membuat sesuatu menjadi pasti. Kepastian di sini berasal dari relasi yang diperiksa, bukan dari kepercayaan kepada orang yang memberikan data.
+
+Definisi yang setara: $L\in NP$ jika ada polinomial $p$ dan pemeriksa deterministik $V(x,y)$ yang bekerja dalam waktu polinomial terhadap panjang pasangan masukan, dengan
+
+```math
+x\in L\iff
+\exists y\in\{0,1\}^*,\quad |y|\le p(|x|)
+\quad\text{dan}\quad V(x,y)=1.
+```
+
+Penting bahwa pemeriksa tidak harus menemukan $y$. Ia hanya memeriksa $y$ yang diberikan. Untuk masukan tidak, tidak satu pun sertifikat sah boleh membuat pemeriksa menerima.
+
+**Arah pertama.** Misalkan NTM berjalan paling lama $p(n)$ langkah di setiap cabang. Karena mesin tetap, jumlah pilihan transisi per konfigurasi dibatasi konstanta $b$. Catat indeks pilihan sebagai blok $\lceil\log_2(\max(2,b))\rceil$ bit per langkah. Sertifikat panjangnya $O(p(n))$.
+
+Pemeriksa deterministik menyimulasikan cabang yang disebutkan sertifikat, menolak indeks yang tidak sah, dan menerima tepat bila mesin sumber mencapai keadaan menerima. Simulasi memakai waktu polinomial, karena hanya satu cabang dan penyandian model memiliki overhead polinomial. Jika NTM menerima, cabang menerima menyediakan sertifikat. Jika pemeriksa menerima, ia benar-benar menyimulasikan sebuah cabang menerima.
+
+**Arah kedua.** Misalkan $V$ dan $p$ memenuhi definisi. NTM menebak paling banyak $p(n)$ bit, dengan pilihan berhenti menebak pada setiap panjang yang sah, lalu menjalankan $V$. Semua cabang berhenti dalam waktu polinomial. Ada cabang menerima tepat bila ada sertifikat diterima oleh $V$. Inilah pembuktian ekuivalensi dua definisi.
+
+##### Contoh sertifikat
+
+Masalah SAT (*satisfiability*, keterpuasan) bertanya apakah rumus Boolean mempunyai penetapan nilai yang membuatnya benar. Sertifikat adalah satu nilai bit bagi tiap variabel. Nilai setiap simpul pohon rumus dapat dihitung dari nilai anaknya, sehingga waktu pemeriksaan polinomial dalam panjang rumus.
+
+Contoh rumus:
+
+```math
+(x\lor y)\land(\neg x\lor z)\land(\neg y\lor\neg z).
+```
+
+Penetapan $x=1,y=0,z=1$ membuat ketiga klausa benar. Sertifikat tersebut cukup untuk menyimpulkan rumus berada di SAT.
+
+Untuk masalah CLIQUE pada graf tak berarah sederhana, sertifikat adalah daftar $k$ simpul yang berbeda. Pemeriksa memastikan semua pasangan di daftar terhubung; ada $\binom{k}{2}$ pasangan. Jika $k$ diberikan biner, periksa dahulu $k\le v$ (jumlah simpul), sehingga daftar tidak perlu lebih panjang daripada ukuran graf eksplisit.
+
+Untuk HAMPATH, sertifikat adalah urutan semua simpul tanpa pengulangan, dari awal ke akhir yang diminta jika keduanya ditentukan. Periksa tiap pasangan berurutan merupakan busur. Ini berbeda dengan masalah keterjangkauan yang mengizinkan melewati hanya sebagian simpul.
+
+Untuk COMPOSITE (bilangan bulat positif $N$ komposit), sertifikat bisa berupa pembagi $d$ dengan $1<d<N$ dan $N\bmod d=0$. Pembagian biner sekolah memerlukan waktu polinomial dalam panjang bit, dan panjang $d$ tidak melebihi panjang $N$. Pemeriksaan tersebut berbeda dengan mencoba setiap pembagi sampai $\sqrt N$, yang bisa eksponensial dalam panjang biner. Teorema algoritme primalitas deterministik polinomial diketahui, sehingga contoh sertifikat ini tidak membuktikan COMPOSITE di luar $P$.
+
+##### Komplemen
+
+Untuk alfabet yang telah ditetapkan, $\overline L=\Sigma^*\setminus L$. Kelas $coNP$ terdiri atas bahasa yang komplemennya ada di NP. Syarat sertifikat diterapkan pada jawaban tidak dari bahasa asal. Misalnya UNSAT adalah komplemen SAT jika pengodean tidak sah ditangani eksplisit.
+
+Karena pemutus deterministik bisa menukar keluaran menerima dan menolak, $P$ tertutup terhadap komplemen, sehingga $P\subseteq NP\cap coNP$. Apakah $NP=coNP$ masih terbuka. Bila $P=NP$, maka $NP=coNP$; arah balik belum diketahui.
+
+#### PCO08.06 — Reduksi polinomial dan NP-completeness
+
+##### Mengubah pertanyaan tanpa mengubah jawaban
+
+Reduksi (*reducere* dalam bahasa Latin, membawa kembali) di sini adalah pemetaan efektif dari satu persoalan keputusan ke persoalan lain.
+
+Tuliskan $A\le_p B$ jika ada fungsi total $f$ yang dapat dihitung deterministik dalam waktu polinomial dengan
+
+```math
+x\in A\iff f(x)\in B.
+```
+
+Inilah reduksi many-one polinomial. Satu masukan menghasilkan satu masukan baru. Kedua arah ekuivalensi wajib dibuktikan; tidak cukup hanya memastikan jawaban ya tetap ya.
+
+Jika $B\in P$, maka $A\in P$: hitung $f(x)$ kemudian jalankan pemutus untuk $B$. Karena waktu menulis $f(x)$ polinomial, panjang keluarannya polinomial. Komposisi dua batas polinomial tetap polinomial.
+
+Jika $B\in NP$, maka $A\in NP$ juga: pemeriksa menghitung $f(x)$, kemudian memeriksa sertifikat untuk keanggotaan $f(x)$ dalam $B$. Panjang sertifikat polinomial terhadap $|f(x)|$, dan panjang itu sendiri polinomial terhadap $|x|$. Dua arah ekuivalensi reduksi memastikan pemeriksa menerima sertifikat tepat pada masukan ya.
+
+Reduksi juga transitif. Jika $f$ dari $A$ ke $B$ dan $g$ dari $B$ ke $C$, maka $g\circ f$ memenuhi kedua arah dan waktu polinomial.
+
+Arah tanda penting. Untuk menunjukkan bahwa $B$ paling sedikit sesulit $A$, kita mereduksi $A$ menuju $B$, bukan sebaliknya.
+
+##### Contoh reduksi 3SAT ke CLIQUE
+
+Literal adalah variabel atau negasinya. Klausa adalah disjungsi (OR) sejumlah literal. CNF Boolean (*conjunctive normal form*) berarti konjungsi (AND) klausa. Jangan tertukar dengan CNF tata bahasa Chomsky dari bagian sebelumnya.
+
+Bentuk 3CNF menggunakan tiga literal per klausa; kita mengizinkan pengulangan literal untuk mengisi klausa yang lebih pendek. Jika definisi lain mengharuskan tiga literal berbeda, konvensi itu memerlukan transformasi tambahan.
+
+Dari rumus 3CNF dengan $m$ klausa, buat satu simpul bagi setiap kemunculan literal. Tidak ada sisi antara simpul pada klausa yang sama. Antara dua klausa berbeda, hubungkan dua simpul tepat bila literalnya tidak saling berlawanan. Masukkan $k=m$ pada instance CLIQUE.
+
+Mengapa benar?
+
+- Jika rumus dapat dipuaskan, pilih satu literal benar dari setiap klausa. Pilihan berasal dari klausa berbeda dan dua literal benar tidak saling berlawanan. Maka $m$ simpul tersebut membentuk clique.
+- Jika ada clique berukuran $m$, karena tidak ada sisi di dalam satu klausa, ia memilih tepat satu simpul per klausa. Tidak ada pasangan literal berlawanan. Beri nilai benar pada semua literal yang terpilih, dan isi variabel yang belum ditentukan sesuka hati. Setiap klausa memiliki literal benar.
+
+Contoh dua klausa:
+
+```math
+(x\lor y\lor y)\land(\neg x\lor z\lor z).
+```
+
+Pilih simpul $y$ dari klausa pertama dan $\neg x$ dari klausa kedua. Mereka terhubung. Penetapan $y=1,x=0$ memastikan kedua klausa benar tanpa menentukan $z$.
+
+Ada $3m$ simpul dan paling banyak $\binom{3m}{2}$ sisi; konstruksi dapat memeriksa setiap pasangan secara polinomial dalam panjang rumus. Untuk rumus dengan klausa kosong, reduksi bisa langsung mengeluarkan instance tidak yang tetap. Rumus tanpa klausa benar, sehingga keluarannya dapat dipilih sebagai instance ya tetap. Pengodean tidak sah juga ditangani dengan keluaran tidak tetap.
+
+##### NP-hard dan NP-complete
+
+Sebuah bahasa $B$ disebut NP-hard apabila setiap $A\in NP$ memenuhi $A\le_p B$. *Hard* adalah sulit relatif terhadap kelas, bukan suatu angka detik.
+
+NP-complete (lengkap untuk NP) berarti dua kondisi:
+
+```math
+B\in NP
+\quad\text{dan}\quad
+\forall A\in NP:\ A\le_p B.
+```
+
+Bahasa NP-hard tidak harus berada di NP, bahkan tidak harus dapat diputuskan. NP-complete menuntut keduanya.
+
+Jika $C$ telah diketahui NP-complete, untuk membuktikan $B$ NP-complete cukup membuktikan $B\in NP$ dan $C\le_p B$. Transitif menjamin setiap anggota NP mereduksi ke sana.
+
+Apabila ada satu bahasa NP-complete di $P$, setiap anggota NP juga di $P$. Sebaliknya, jika $P=NP$, semua bahasa NP-complete berada di $P$. Jadi menyebut masalah NP-complete belum sama dengan membuktikan masalah itu memerlukan waktu eksponensial.
+
+##### Mengapa SAT universal bagi NP: konstruksi Cook–Levin
+
+Teorema Cook–Levin menyatakan SAT adalah NP-complete. SAT berada di NP melalui sertifikat penetapan variabel. Bagian mendalamnya adalah reduksi dari sembarang $L\in NP$ ke SAT.
+
+Ambil pemutus NTM tetap untuk $L$ yang mempunyai batas waktu polinomial $T(n)\ge n+1$. Gunakan mesin satu pita setelah simulasi polinomial, jika diperlukan. Kita dapat memperpanjang cabang menerima dengan transisi diam di keadaan akhir, sehingga penerimaan sebelum batas dapat direpresentasikan sebagai penerimaan tepat pada waktu $T$.
+
+Susun tableau, yaitu tabel konfigurasi berturut-turut dari waktu 0 sampai $T$. Jumlah kolom $O(T+n)=O(T)$ mencakup seluruh sel yang bisa dijangkau, dengan penanda tepi yang cukup jauh.
+
+Untuk memberikan konstruksi eksplisit tanpa mengandalkan dugaan bahwa setiap jendela lokal memilih transisi nondeterministik yang sama, gunakan variabel satu-pilihan:
+
+- $X_{t,i,a}$ berarti sel $i$ pada waktu $t$ berisi simbol $a$.
+- $H_{t,i,q}$ berarti kepala berada di sel $i$ dan keadaan $q$ pada waktu $t$.
+- $R_{t,r}$ berarti transisi $r$ dipilih dari waktu $t$ ke $t+1$.
+
+Untuk setiap sel dan waktu, wajib ada tepat satu simbol: disjungsi semua pilihan dan klausa yang melarang setiap pasangan berbeda. Untuk setiap baris, wajib ada tepat satu pasangan kepala-keadaan dan, sebelum baris terakhir, tepat satu transisi.
+
+Tetapkan baris awal menurut masukan $x$. Wajibkan keadaan menerima pada baris akhir.
+
+Konsistensi langkah dibangun dengan implikasi. Sebuah aturan $r=(q,a,q',b,d)$ menyatakan bahwa pada keadaan $q$ dan simbol $a$, mesin menulis $b$, bergerak $d\in\{-1,0,1\}$ dan masuk $q'$. Jika $R_{t,r}$ dan kepala berada di $i$, syaratkan keadaan $q$ dan simbol $a$, lalu syaratkan simbol $b$ di sel $i$ pada baris berikutnya dan posisi kepala $i+d$ dengan keadaan $q'$. Gerakan melewati batas dilarang. Untuk setiap $j\ne i$ dan simbol $c$, tambahkan implikasi bahwa bila kepala pada $i$ dan sel $j$ berisi $c$, sel $j$ tetap berisi $c$ pada baris berikutnya.
+
+Jumlah simbol, keadaan dan aturan merupakan konstanta mesin yang dipilih. Ada $O(T^2)$ variabel sel dan kepala, serta $O(T)$ variabel pemilih aturan. Bahkan konstruksi langsung dengan larangan pasangan kepala dan implikasi setiap pasangan $i,j$ memerlukan paling banyak $O(T^3)$ kondisi dengan ukuran indeks logaritmik. Semua dapat ditulis dalam waktu polinomial.
+
+Arah kebenaran pertama: cabang menerima menyediakan penetapan semua variabel yang memenuhi setiap kondisi. Arah kedua: penetapan yang memenuhi kondisi memberikan tepat satu konfigurasi sah per baris; syarat transisi memastikan baris berikutnya merupakan konfigurasi lanjutan legal, termasuk sel yang tidak berubah. Induksi atas waktu membuktikan bahwa baris terakhir benar-benar dicapai oleh cabang dari konfigurasi awal. Karena keadaan akhir menerima, $x\in L$.
+
+Jadi fungsi $x\mapsto$ rumus semua kondisi tableau adalah reduksi polinomial. Kita tidak perlu mencari cabang menerima untuk menuliskan rumus; rumus itu sendiri menanyakan apakah cabang menerima ada.
+
+Catatan MIT menyajikan versi kompak melalui jendela $2\times3$ dengan alfabet yang menyandikan kepala dan keadaan. Versi di sini memakai pilihan transisi global untuk membuat konsistensi nondeterminisme eksplisit. Dua pendekatan sama-sama polinomial; kita tidak mengklaim konstanta atau orde minimum.
+
+##### Dari SAT ke 3SAT
+
+Mengembangkan rumus Boolean sembarang dengan hukum distributif ke CNF langsung bisa memperbesar ukuran secara eksponensial. Sebagai gantinya, masukkan variabel baru untuk nilai setiap simpul internal rumus.
+
+Untuk $z\leftrightarrow (a\land b)$ gunakan
+
+```math
+(\neg z\lor a)\land(\neg z\lor b)
+\land(z\lor\neg a\lor\neg b).
+```
+
+Untuk $z\leftrightarrow(a\lor b)$ gunakan
+
+```math
+(z\lor\neg a)\land(z\lor\neg b)
+\land(\neg z\lor a\lor b).
+```
+
+Untuk $z\leftrightarrow\neg a$ gunakan
+
+```math
+(\neg z\lor\neg a)\land(z\lor a).
+```
+
+Tambahkan klausa yang mewajibkan variabel akar benar. Klausa satu atau dua literal diisi dengan mengulang literal. Untuk rumus dengan $g$ simpul internal, dihasilkan $O(g)$ klausa dan variabel tambahan. Setiap penetapan pada rumus lama dapat diperluas dengan nilai sesungguhnya setiap simpul; sebaliknya klausa memaksa nilai simpul konsisten dari daun ke akar. Jadi rumus baru dapat dipuaskan tepat bila rumus lama dapat dipuaskan.
+
+Ini preservasi keterpuasan, bukan persamaan fungsi pada himpunan semua penetapan variabel baru.
+
+Dengan Cook–Levin, SAT mereduksi ke 3SAT, dan 3SAT berada di NP, maka 3SAT NP-complete. Reduksi yang tadi dibuktikan memberi CLIQUE NP-complete. Hasil NP-complete untuk HAMPATH berarah dapat dibuktikan dengan merancang jalur pilihan nilai variabel dan simpul klausa yang hanya dapat dikunjungi melalui literal yang diaktifkan. Itu membutuhkan pembuktian bahwa tidak ada detour ilegal; mengubah busur menjadi garis tak berarah begitu saja tidak membuktikan hasilnya. Konstruksi lengkap gadget HAMPATH tidak diperlukan untuk reduksi CLIQUE yang telah kita buktikan.
+
+#### PCO08.07 — Kompleksitas ruang dan hitungan konfigurasi
+
+##### Menghitung yang tersimpan
+
+Pada model satu pita dengan panjang masukan $n$, gunakan batas ruang $s(n)\ge n+1$ bagi jumlah sel yang dikunjungi. Pada model pita masukan baca-saja, ruang bisa lebih kecil; untuk model itu jumlah posisi kepala masukan tetap perlu dimasukkan pada hitungan konfigurasi. Kita memakai model satu pita di pembuktian utama agar syaratnya jelas.
+
+```math
+\begin{aligned}
+\mathrm{SPACE}(s(n))&=\{L:\text{pemutus DTM memakai }O(s(n))\text{ sel}\},\\
+\mathrm{NSPACE}(s(n))&=\{L:\text{pemutus NTM memakai }O(s(n))\text{ sel per cabang}\}.
+\end{aligned}
+```
+
+Pada definisi ini semua cabang NTM berhenti. Kita juga akan melihat mengapa pencarian keterjangkauan dapat memutuskan keberadaan cabang menerima bahkan jika ada cabang siklik pada graf terbatas.
+
+Konfigurasi memuat keadaan, seluruh isi daerah pita yang relevan, dan posisi kepala. Jika terdapat $q$ keadaan, $d$ simbol pita dan $S$ sel yang mungkin dipakai, jumlah konfigurasi paling banyak
+
+```math
+C=qS d^S.
+```
+
+Untuk pita dua arah, pilih daerah tetap yang memuat semua posisi yang dapat dikunjungi menggunakan batas ruang, misalnya panjang $O(s(n))$ mengelilingi awal. Karena kepala hanya bergerak satu sel, mencapai sel jauh mengharuskan melewati sel perantara. Ambil $S=O(s(n))$. Maka
+
+```math
+\log_2 C=\log_2 q+\log_2 S+S\log_2 d=O(s(n)).
+```
+
+Contoh: jika mesin memiliki lima keadaan, tiga simbol, dan tepat daerah representasi sepanjang empat sel, batas hitungan adalah $5\cdot4\cdot3^4=1620$ konfigurasi. Itu batas atas kombinatorial; sebagian mungkin tak pernah dicapai.
+
+##### Menghubungkan ruang dengan waktu
+
+Pemutus deterministik yang kembali ke konfigurasi yang sama akan menjalani kelanjutan sama. Jika konfigurasi itu sebelum berhenti, pengulangan membuat siklus tak berakhir. Karena pemutus wajib berhenti, ia tidak boleh mengulang konfigurasi nonakhir.
+
+Maka waktu paling banyak jumlah konfigurasi, yakni $2^{O(s(n))}$ pada model ini.
+
+Sebaliknya, mesin waktu $t(n)$ tidak dapat mengunjungi lebih dari $O(n+t(n))$ sel. Bila $t(n)\ge n$, ruang paling banyak $O(t(n))$.
+
+Definisikan
+
+```math
+\begin{aligned}
+PSPACE&=\bigcup_{k\ge1}\mathrm{SPACE}(n^k),\\
+NPSPACE&=\bigcup_{k\ge1}\mathrm{NSPACE}(n^k),\\
+EXP&=\bigcup_{k\ge1}\mathrm{TIME}(2^{n^k}).
+\end{aligned}
+```
+
+Dari pembatasan ruang-waktu tadi, $P\subseteq PSPACE\subseteq EXP$.
+
+Untuk $NP\subseteq PSPACE$, jalankan pemeriksa NP pada setiap sertifikat secara berurutan, simpan hanya satu sertifikat dan ruang pemeriksa. Jumlah sertifikat mungkin eksponensial, tetapi panjang masing-masing polinomial. Dengan penghitung polinomial, pencarian seluruhnya memakai ruang polinomial. Karena PSPACE deterministik tertutup terhadap komplemen, $coNP\subseteq PSPACE$ juga.
+
+#### PCO08.08 — Savitch, PSPACE dan TQBF
+
+##### Graf konfigurasi dan titik tengah
+
+Dalam graf berarah, kita ingin menguji lintasan dari $u$ ke $v$ dengan panjang paling banyak $2^k$. Definisikan $R_k(u,v)$ sebagai kebenaran pernyataan tersebut.
+
+Basis $R_0$ benar jika $u=v$ atau ada satu busur $u\to v$.
+
+Untuk $k>0$:
+
+```math
+R_k(u,v)\iff
+\exists m:\ R_{k-1}(u,m)\land R_{k-1}(m,v).
+```
+
+Arah kanan ke kiri: gabungkan dua lintasan, masing-masing paling panjang $2^{k-1}$. Arah kiri ke kanan: ambil simpul pada titik tengah atau ujung lintasan jika lintasan lebih pendek. Dua bagian panjangnya tidak lebih dari $2^{k-1}$.
+
+Contoh graf rantai $a\to b\to c\to d\to e$: $R_2(a,e)$ benar karena pilih $m=c$, kemudian $R_1(a,c)$ dan $R_1(c,e)$ benar. Untuk $R_1(a,e)$, tidak ada titik tengah yang memenuhi kedua batas dua bagian panjang satu.
+
+Rekursi deterministik mencoba setiap $m$ secara berurutan. Simpan $u,v,m,k$ pada tingkat aktif, uji bagian kiri, lalu hanya jika berhasil uji bagian kanan. Ruang dari pemanggilan kiri sudah boleh digunakan kembali oleh pemanggilan kanan. Jangan membangun pohon lengkap di memori.
+
+##### Contoh graf kata yang tidak dituliskan seluruhnya
+
+Misalkan sebuah DFA menentukan himpunan kata yang sah. Dua kata sah dengan panjang sama terhubung jika berbeda tepat satu simbol. Pertanyaan: dapatkah kata awal diubah menjadi kata akhir melalui serangkaian perubahan tunggal dengan setiap kata perantara tetap sah?
+
+Ambil alfabet biner dan DFA yang menerima tepat semua kata panjang tiga yang memiliki paling banyak satu angka 1. Dari $100$ ke $010$ terdapat rantai $100\to000\to010$, tetapi $100\to110\to010$ tidak sah karena $110$ memiliki dua angka 1. Untuk panjang $m$ umum terdapat paling banyak $2^m$ kata kandidat. Algoritme nondeterministik bisa menyimpan satu kata aktif dan penghitung $O(m)$ bit, menebak perubahan sah, memeriksa DFA, dan berhenti setelah batas $2^m$ langkah. Rekursi titik tengah memberikan pemutus deterministik ruang kuadrat terhadap panjang representasi konfigurasi. Tidak perlu menyimpan seluruh graf kata.
+
+##### Teorema Savitch
+
+Untuk fungsi ruang $s(n)\ge n$ yang dapat disediakan/dihitung dalam ruang $O(s(n))$, teorema Savitch memberi
+
+```math
+\mathrm{NSPACE}(s(n))
+\subseteq\mathrm{SPACE}(s(n)^2).
+```
+
+Berikut pembuktian dengan model daerah pita yang dibatasi seperti bagian sebelumnya. Ambil NTM yang memakai $O(s(n))$ ruang. Konfigurasi dapat direpresentasikan dengan $B=O(s(n))$ bit. Graf konfigurasinya mempunyai paling banyak $2^B$ simpul. Kita tidak membangun graf itu secara eksplisit. Dari dua string konfigurasi, kita dapat memeriksa pengodean valid dan hubungan satu transisi dengan ruang $O(s(n))$.
+
+Jika ada cabang menerima, ada lintasan menerima tanpa konfigurasi berulang: hapus bagian di antara dua kemunculan konfigurasi sama, karena transisi lanjutan tetap sah. Lintasan sederhana panjangnya kurang dari jumlah simpul.
+
+Enumerasikan setiap konfigurasi menerima yang valid (atau normalisasikan mesin agar hanya punya konfigurasi menerima tunggal). Untuk tiap kandidat $v$ uji $R_B(c_{\text{awal}},v)$. Enumerasi titik tengah dan tujuan dilakukan dengan pencacah $B$ bit, bukan menyimpan $2^B$ string.
+
+Setiap tingkat rekursi menyimpan beberapa konfigurasi $O(B)$ bit dan indeks tingkat, total $O(B)$. Kedalaman $B+1$. Produk memberi $O(B^2)=O(s(n)^2)$ ruang. Seluruh enumerasi berhingga dan kedalaman menurun, jadi pemutus selalu berhenti, bahkan jika graf mengandung siklus.
+
+Diperoleh Savitch. Nondeterminisme tidak menambah kelas ruang polinomial:
+
+```math
+PSPACE=NPSPACE.
+```
+
+Inklusi satu arah karena mesin deterministik adalah kasus khusus mesin nondeterministik. Arah lain memakai Savitch pada masing-masing batas polinomial. Untuk bentuk lebih umum $s(n)\ge\log n$ dengan pita masukan baca-saja, kepala masukan perlu dikodekan dan syarat ketersediaan batas ruang tetap diperhatikan.
+
+##### Formula Boolean berkuantor
+
+QBF (*quantified Boolean formula*) mengikat variabel Boolean dengan $\exists$ dan $\forall$. TQBF adalah bahasa formula tertutup yang benar. Kuantor eksistensial memilih satu nilai; universal mewajibkan kedua nilai.
+
+Contoh:
+
+```math
+\forall x\,\exists y:\ (x\lor y)\land(\neg x\lor\neg y).
+```
+
+Jika $x=0$, pilih $y=1$; jika $x=1$, pilih $y=0$. Rumus benar. Tukar urutannya menjadi $\exists y\,\forall x$ dan tidak ada satu $y$ yang benar bagi kedua pilihan $x$.
+
+Evaluasi rekursif menyimpan satu penetapan aktif. Untuk $\exists$, cukup satu cabang benar; untuk $\forall$, kedua cabang harus benar. Kedua cabang dapat diuji berurutan. Dengan kedalaman paling banyak panjang rumus $m$, simpan indeks dan nilai variabel serta posisi evaluasi menggunakan ruang polinomial. Waktu bisa eksponensial karena mencoba seluruh penetapan. Maka TQBF berada di PSPACE.
+
+##### TQBF lengkap untuk PSPACE
+
+Untuk setiap bahasa $L$ dalam PSPACE, pilih pemutus ruang polinomial. Dari bagian sebelumnya setiap konfigurasi dapat dikodekan $B$ bit dengan $B$ polinomial dalam panjang masukan. Kita ingin menuliskan rumus yang menyatakan lintasan dari konfigurasi awal menuju konfigurasi menerima dalam paling banyak $2^B$ langkah.
+
+Jika kita menerjemahkan rekursi titik tengah langsung menjadi $\exists m(R_{k-1}(u,m)\land R_{k-1}(m,v))$, ukuran teks rumus berlipat dua di setiap tingkat. Itu bisa eksponensial dalam $B$.
+
+Gunakan kuantor universal untuk berbagi satu salinan subrumus. Variabel $u,v,m,a,b$ di sini adalah vektor masing-masing $B$ bit; masing-masing kuantor vektor adalah singkatan dari $B$ kuantor Boolean. Definisikan rumus:
+
+```math
+\begin{aligned}
+F_0(u,v)&=\operatorname{Valid}(u)\land
+\operatorname{Valid}(v)\land
+(u=v\lor\operatorname{Step}(u,v)),\\
+F_k(u,v)&=\exists m\,\forall a\,\forall b:\\
+&\quad[((a=u\land b=m)\lor(a=m\land b=v))\\
+&\qquad\Longrightarrow F_{k-1}(a,b)].
+\end{aligned}
+```
+
+Gunakan variabel segar pada tiap tingkat agar tidak terjadi penangkapan variabel. Kesamaan vektor adalah konjungsi kesamaan bit. Predikat validitas dan satu transisi dapat ditulis polinomial dengan menyatakan tepat satu kepala, simbol dan keadaan legal serta perubahan yang diperbolehkan, seperti pada tableau.
+
+Rumus $F_k$ benar tepat bila ada titik tengah $m$ sehingga kedua pasangan $(u,m)$ dan $(m,v)$ memenuhi $F_{k-1}$. Universal menguji seluruh $(a,b)$, tetapi implikasi hanya memaksa pasangan yang cocok dengan salah satu dari dua bagian. Jika pasangan kebetulan sama, satu kondisi cukup untuk keduanya.
+
+Setiap tingkat menambah $O(B)$ simbol logis selain penamaan indeks, dan hanya satu salinan subrumus. Setelah $B$ tingkat, ukuran masih polinomial. Tambahkan kuantor $\exists v$ disertai predikat keadaan menerima dan $F_B(c_{\text{awal}},v)$. Rumus tertutup ini benar tepat bila pemutus menerima masukan.
+
+Konstruksi dapat dituliskan deterministik dalam waktu polinomial. Jika definisi TQBF mensyaratkan bentuk preneks (semua kuantor di depan), ganti nama variabel terikat dan pindahkan kuantor ke depan dengan hukum logis yang sah ketika variabel tidak bebas pada bagian lain; tidak perlu menggandakan subrumus.
+
+Maka $L\le_p TQBF$ bagi setiap $L\in PSPACE$, sehingga TQBF PSPACE-complete. Kita menggunakan reduksi waktu polinomial, bukan reduksi ruang polinomial yang bisa saja sudah menyelesaikan masalah asal.
+
+Konsekuensi: jika TQBF berada di $P$, maka $P=PSPACE$. Jika TQBF berada di NP, maka $NP=PSPACE=coNP$ (karena PSPACE tertutup terhadap komplemen), tetapi dari itu saja belum mengikuti $P=NP$.
+
+#### PCO08.09 — Batas bawah, masalah terbuka dan audit model biaya
+
+##### Apa yang sebenarnya berhasil dibuktikan?
+
+Batas bawah algoritme tertentu adalah pernyataan bahwa algoritme itu memerlukan biaya tertentu pada sebagian masukan atau pada kasus terburuk. Batas bawah masalah mengharuskan pembuktian terhadap setiap algoritme pada model yang ditetapkan.
+
+Contoh batas bawah pada model perbandingan: mengurutkan $n$ kunci berbeda menggunakan hanya perbandingan dua hasil. Setiap daun pohon keputusan harus membedakan permutasi urutan yang berbeda. Ada $n!$ urutan mungkin. Pohon biner kedalaman $h$ memiliki paling banyak $2^h$ daun, sehingga
+
+```math
+h\ge\log_2(n!).
+```
+
+Untuk $n\ge2$, paling sedikit $\lfloor n/2\rfloor$ faktor dalam $n!$ bernilai paling sedikit $n/2$. Maka
+
+```math
+\log_2(n!)\ge
+\lfloor n/2\rfloor\log_2(n/2)\in\Omega(n\log n).
+```
+
+Ini membuktikan batas bawah perbandingan terburuk untuk pengurutan kunci berbeda, bukan batas untuk setiap model pengurutan bilangan dengan struktur khusus. Model yang boleh memeriksa digit langsung tidak memenuhi pembatasan pohon perbandingan dua hasil.
+
+##### Klaim bersyarat dan terbuka
+
+Hubungan yang telah kita buktikan mencakup
+
+```math
+P\subseteq NP\subseteq PSPACE=NPSPACE\subseteq EXP,
+\qquad P\subseteq coNP\subseteq PSPACE.
+```
+
+Tanda inklusi tidak menyatakan bahwa semua pasangan tersebut berbeda. Pertanyaan $P=NP$, $NP=coNP$, dan $P=PSPACE$ belum dijawab. Kita tidak menganggap contoh SAT, CLIQUE atau TQBF sebagai bukti perpisahan.
+
+Ada pula teorema hierarki waktu dan ruang yang memisahkan beberapa kelas dengan menggunakan diagonalisasi berbatas sumber daya. Misalnya $P$ benar-benar terkandung dalam $EXP$ menurut teorema hierarki waktu deterministik. Pembuktian hierarki umum (lihat Lecture 21, pp. 7–11) memerlukan konstruksi batas waktu dan simulasi universal; hasil ini kita nyatakan sebagai konteks, bukan menganggap contoh pengurutan telah membuktikannya.
+
+##### Audit pernyataan biaya
+
+Sebelum menerima sebuah klaim, tuliskan:
+
+1. Objeknya: bahasa keputusan atau prosedur tertentu? Apakah kasus input tidak sah diurus?
+2. Representasi: panjang bit, jumlah simpul eksplisit, atau nilai angka?
+3. Model: operasi apa berbiaya satu? Apakah akses memori, panjang kata, penulisan keluaran dihitung?
+4. Jenis batas: terburuk, terbaik, harapan, batas atas atau bawah?
+5. Bukti: algoritme dan invarian, atau kuantor yang berlaku untuk semua algoritme?
+6. Jika memakai reduksi: cek arah, dua arah ekuivalensi, panjang keluaran dan waktu menghitung.
+7. Jika memakai sertifikat: cek panjang polinomial, waktu pemeriksa dan penolakan semua sertifikat pada masukan tidak.
+8. Jika menganalisis ruang rekursif: cek apakah memori cabang dibebaskan, berapa kedalaman dan ukuran setiap tingkat.
+
+Ukuran praktis seperti waktu rata-rata, latensi ekor dan pemakaian memori nyata tetap penting dalam rekayasa, tetapi bukan definisi kelas P atau NP. Kelas kompleksitas menjelaskan pertumbuhan dalam model, sedangkan pengukuran nyata menjelaskan suatu implementasi, perangkat dan pola masukan.
+
+#### Kredit dan batas sumber
+
+Michael Sipser, MIT OpenCourseWare, 18.404J Theory of Computation, Fall 2020:
+
+- [Lecture 14](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/45e2fd621349cfd7c9faf93a6ba134a3_MIT18_404f20_lec14.pdf), PDF pp. 3–6, 11–12: NP, sertifikat, SAT dan reduksi polinomial.
+- [Lecture 15](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/c1aca7046a69c913721e5eb910a5fb21_MIT18_404f20_lec15.pdf), pp. 2–8: 3SAT, CLIQUE, kelengkapan NP dan konteks gadget HAMPATH berarah.
+- [Lecture 16](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/8212b19fc5a34f500ca6acf03a3a7d74_MIT18_404f20_lec16.pdf), pp. 3–9: tableau Cook–Levin dan transformasi SAT ke 3SAT. Konstruksi di bab ini memilih pengodean eksplisit aturan global, bukan menyalin jendela sumber.
+- [Lecture 17](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/9b025394d997750b3cd765c7a074881f_MIT18_404f20_lec17.pdf), pp. 2–9: ruang, hitungan konfigurasi, QBF dan pencarian titik tengah.
+- [Lecture 18](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/88f789664d3236a64481714fc911d119_MIT18_404f20_lec18.pdf), pp. 2–9: Savitch dan kelengkapan TQBF dengan kuantor universal.
+- [Lecture 21](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/985c567f01d3ad47d737c3b33eb678ea_MIT18_404f20_lec21.pdf), pp. 7–11: konteks teorema hierarki ruang dan waktu.
+- [Lecture 12](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/7278be637b3ba371d16c9dd574705e23_MIT18_404f20_lec12.pdf), pp. 2–11: konteks model dan biaya.
+
+Seluruh contoh dan latihan disusun baru. Pembahasan gadget HAMPATH dan hierarki umum hanya konteks teorema, bukan klaim pembuktian lengkap. Ukuran sumber daya dan bukti reduksi di atas memberi fondasi sebelum mempelajari komputasi probabilistik, paralel dan kuantum.
+
+#### Latihan bertingkat
+
+##### Nondeterminisme dan sertifikat
+
+1. Sebuah NTM memiliki tiga cabang menolak, dua menerima. Apa keputusan mesin?
+2. Jika semua cabang menolak dan berhenti, apa keputusan mesin?
+3. Satu cabang menerima dalam dua langkah, cabang lain tak berhenti. Apakah mesin tersebut memenuhi definisi pemutus NTIME polinomial?
+4. Mesin punya paling banyak lima pilihan per langkah dan berjalan 20 langkah. Berapa bit cukup untuk menyandikan urutan pilihan?
+5. Jelaskan mengapa sertifikat yang panjangnya $2^n$ bit tidak membuktikan keanggotaan NP dengan definisi sertifikat.
+6. Periksa apakah $(x,y,z)=(0,1,1)$ memenuhi $(x\lor y)\land(\neg y\lor z)$.
+7. Apakah $(x,y)=(1,1)$ memenuhi $(x\lor y)\land(\neg x\lor\neg y)$?
+8. Tuliskan sertifikat untuk komposit 143.
+9. Pada graf tak berarah dengan sisi $12,13,23,34$, apakah $\{1,2,3\}$ sertifikat clique berukuran tiga?
+10. Apakah $\{1,3,4\}$ sertifikat clique berukuran tiga pada graf soal 9?
+11. Graf berarah memiliki busur $p\to r,r\to s,s\to q$. Berikan sertifikat lintasan Hamilton dari $p$ ke $q$.
+12. Buktikan $P\subseteq coNP$ tanpa mengasumsikan $P=NP$.
+13. Jika $L\in NP$, apakah $\overline L$ otomatis di NP? Beri pernyataan yang selalu benar.
+
+##### Reduksi
+
+14. Jika $f$ adalah reduksi dari $A$ ke $B$ dan $f(x)\notin B$, apa yang diketahui tentang $x$?
+15. Jika $A\le_p B$ dan $A\in P$, apakah otomatis $B\in P$?
+16. Jika $A\le_p B$ dan $B\in P$, buktikan $A\in P$.
+17. Fungsi reduksi membutuhkan paling banyak $n^3$ langkah dan keluaran paling banyak $n^3$ simbol. Pemutus target membutuhkan paling banyak $m^2$ langkah pada panjang $m$. Beri batas total.
+18. Dua reduksi berurutan menghasilkan panjang paling banyak $n^2$ lalu $m^4$. Beri batas panjang akhir.
+19. Buat graf reduksi 3SAT untuk $(x\lor x\lor y)\land(\neg x\lor z\lor z)$. Berapa simpul?
+20. Berapa sisi graf soal 19, jika setiap kemunculan dihitung terpisah?
+21. Berikan satu clique dua simpul pada graf soal 19 dan penetapan yang bersesuaian.
+22. Mengapa clique empat simpul pada graf yang berasal dari tiga klausa mustahil?
+23. Dalam pembuktian $B$ NP-complete dari SAT, apa arah reduksi yang diperlukan? Apa syarat selain arah tersebut?
+24. Jika bahasa NP-hard diketahui berada di $P$, apa akibatnya?
+25. Apakah setiap bahasa NP-hard juga NP-complete? Jelaskan syarat yang kurang.
+26. Untuk variabel $u\leftrightarrow (p\land q)$, tuliskan tiga klausa penyandinya.
+27. Untuk $u\leftrightarrow\neg p$, apakah $(p,u)=(1,1)$ memenuhi klausa penyandi?
+28. Ubah $u\leftrightarrow(p\lor q)$ menjadi tiga klausa CNF dengan panjang paling banyak tiga.
+29. Ubah klausa $(a\lor\neg b)$ menjadi klausa tiga literal menggunakan konvensi pengulangan.
+30. Jelaskan mengapa tableau Cook–Levin tidak perlu menyimulasikan semua cabang untuk menulis rumusnya.
+31. Mengapa kondisi "tepat satu kepala pada setiap baris" berbeda dari "paling sedikit satu kepala"?
+32. Jika tabel sejarah komputasi memiliki $T+1$ baris dan $4T+2$ kolom, berapa laju jumlah sel?
+
+##### Ruang dan Savitch
+
+33. Mesin mempunyai tujuh keadaan, dua simbol, lima posisi kepala dan lima sel representasi. Hitung batas jumlah konfigurasi.
+34. Ulangi dengan empat keadaan, tiga simbol, tiga posisi kepala dan tiga sel representasi.
+35. Jika pemutus deterministik mengulang konfigurasi nonakhir, jelaskan sebab kontradiksi.
+36. Jika $s(n)=n^2$, apa batas waktu yang dijamin melalui hitungan konfigurasi?
+37. Mengapa enumerasi $2^{n^2}$ sertifikat panjang $n^2$ tidak selalu memerlukan ruang eksponensial?
+38. Jika pemutus waktu memerlukan $O(n^4)$ langkah, beri batas ruang dari hubungan waktu–ruang.
+39. Berapa panjang maksimal lintasan sederhana pada graf dengan 100 simpul?
+40. Pada rantai $1\to2\to3\to4$, apakah $R_1(1,4)$ benar?
+41. Pada graf soal 40, apakah $R_2(1,4)$ benar? Berikan titik tengah.
+42. Pada graf yang tidak punya busur, apakah $R_k(u,u)$ benar untuk semua $k\ge0$?
+43. Jika konfigurasi dikodekan 30 bit, berapa batas jumlah kandidat?
+44. Jika $B=30$, berapa tingkat rekursi $R_B$ termasuk basis?
+45. Jika biaya penyimpanan setiap tingkat $4B$ bit, berapa batas bit tumpukan untuk soal 44?
+46. Jika mesin nondeterministik memakai ruang $O(n^3)$, apa batas ruang deterministik melalui Savitch?
+47. Jelaskan mengapa menyimpan semua titik tengah sekaligus merusak pembuktian batas ruang Savitch.
+48. Dari Savitch dan inklusi trivially deterministik, buktikan $PSPACE=NPSPACE$.
+
+##### QBF dan audit klaim
+
+49. Tentukan nilai $\exists x\,\forall y:(x\lor y)$.
+50. Tentukan nilai $\forall x\,\exists y:(x\land y)$.
+51. Tentukan nilai $\forall x\,\exists y:(x\leftrightarrow y)$.
+52. Tukarkan urutan kuantor pada soal 51. Tentukan hasilnya.
+53. Dalam rumus titik tengah $F_k$, mengapa pasangan vektor yang bukan $(u,m)$ atau $(m,v)$ tidak memberi syarat tambahan?
+54. Jika TQBF ada di NP, apa yang dapat disimpulkan tentang NP, coNP dan PSPACE? Apakah P otomatis sama dengan NP?
+55. Untuk pengurutan empat kunci berbeda dengan perbandingan ya/tidak, berapa minimal kedalaman pohon keputusan berdasarkan jumlah daun?
+
+#### Evaluasi mandiri
+
+Gunakan empat poin per soal; target 32/40. Jawaban yang hanya menebak nama kelas belum cukup.
+
+E1. Pemeriksa menerima pasangan $(x,y)$ dalam waktu $O((|x|+|y|)^3)$, dan untuk masukan ya ada sertifikat panjang paling banyak $2n^2$. Bangun pemutus nondeterministik polinomial dan beri batas waktu pengujian sertifikat.
+
+E2. Tunjukkan dengan dua arah bahwa 3SAT mereduksi ke CLIQUE. Pakai contoh $(a\lor b\lor c)\land(\neg a\lor b\lor d)\land(\neg b\lor c\lor d)$ dan beri tiga simpul clique yang sah.
+
+E3. Jika $L\in NP$ mempunyai mesin satu pita berbatas waktu $n^4+n+1$, jelaskan ukuran tableau dan empat jenis konsistensi yang harus dikodekan. Apakah reduksi membutuhkan pencarian cabang menerima?
+
+E4. Ubah rumus $(a\land\neg b)\lor c$ menjadi rumus CNF lebar paling banyak tiga menggunakan variabel internal. Buktikan ekuivalensi keterpuasan dengan satu argumen per arah.
+
+E5. Bahasa $C$ NP-complete, $C\le_p D$, $D\in NP$ dan $D\le_p E$ dengan $E\in P$. Tentukan sifat $D$ dan akibat terhadap P versus NP.
+
+E6. Mesin menggunakan daerah $S=2n+4$ sel, enam keadaan, alfabet empat simbol. Beri rumus jumlah konfigurasi maksimum dan batas waktu pemutus deterministik. Jelaskan kapan argumen waktu tersebut gagal.
+
+E7. Graf konfigurasi memiliki paling banyak $2^B$ simpul, label $B$ bit. Buktikan rumus rekursif titik tengah dengan basis, dua arah langkah induksi, serta analisis ruang. Mengapa ini tidak membuktikan waktu polinomial?
+
+E8. Tentukan nilai $\forall x\,\exists y\,\forall z:((x\leftrightarrow y)\lor z)$ dengan memeriksa strategi pilihan. Jelaskan penggunaan ruang rekursi.
+
+E9. Jelaskan mengapa ekspansi rekursi titik tengah biasa sebagai rumus Boolean dapat eksponensial, dan bagaimana kuantor universal di $F_k$ menghasilkan hanya satu salinan. Jika setiap tingkat menambah 40 token dan ada 25 tingkat, berapa tambahan token (abaikan nama variabel)?
+
+E10. Perusahaan mengklaim pengurutan semua data pasti butuh $n\log n$ operasi apa pun; implementasinya sendiri memerlukan 20 mikrodetik untuk 100 elemen, dan karena itu membuktikan P berbeda dari NP. Pisahkan klaim matematika yang benar, batas model dan pengukuran empiris.
+
+#### Kunci latihan
+
+##### Nondeterminisme dan sertifikat
+
+1. Menerima, karena sedikitnya satu cabang menerima.
+2. Menolak.
+3. Tidak. Meskipun semantik penerimaan eksistensial mengenali masukan itu, pemutus berbatas waktu mengharuskan semua cabang berhenti.
+4. $\lceil\log_2 5\rceil=3$ bit per pilihan; 60 bit cukup. Kode tak sah ditolak.
+5. Panjang itu tidak terikat polinomial dalam $n$. Bisa saja ada sertifikat lain yang pendek, tetapi klaim tersebut belum menunjukkan keberadaannya.
+6. Ya; klausa pertama benar melalui $y=1$, klausa kedua melalui $z=1$.
+7. Tidak; klausa kedua bernilai nol.
+8. $d=11$; $143=11\cdot13$, $1<11<143$.
+9. Ya, semua pasangan $12,13,23$ merupakan sisi.
+10. Tidak; sisi $14$ tidak ada.
+11. Urutan $(p,r,s,q)$; tiap simpul sekali dan semua busur tersedia.
+12. Untuk $L\in P$, tukar keluaran pemutus deterministik sehingga $\overline L\in P\subseteq NP$. Maka $L\in coNP$.
+13. Tidak diketahui secara umum. Selalu benar bahwa $\overline L\in coNP$.
+
+##### Reduksi
+
+14. $x\notin A$ dari ekuivalensi definisi.
+15. Tidak; reduksi hanya memberi cara menyelesaikan $A$ bila $B$ dapat diselesaikan.
+16. Jalankan $f$ lalu pemutus $B$. Jawaban sama dengan pertanyaan keanggotaan $A$; panjang $f(x)$ polinomial dan komposisi waktunya polinomial.
+17. $n^3+(n^3)^2=n^3+n^6\in O(n^6)$.
+18. $(n^2)^4=n^8$.
+19. Enam simpul, satu bagi setiap kemunculan.
+20. Ada sembilan pasangan lintas klausa. Dua kemunculan $x$ berlawanan dengan satu $\neg x$, sehingga tujuh sisi.
+21. Misalnya pilih literal $y$ dari klausa pertama dan $\neg x$ dari klausa kedua. Ambil $y=1,x=0$; $z$ bebas.
+22. Setiap clique paling banyak satu simpul dari setiap klausa. Tiga klausa berarti paling banyak tiga simpul.
+23. $SAT\le_p B$, dan $B\in NP$. SAT telah terbukti NP-complete.
+24. $P=NP$, sebab semua anggota NP mereduksi ke bahasa tersebut.
+25. Tidak. Masih harus membuktikan bahwa bahasa itu berada di NP.
+26. $(\neg u\lor p)\land(\neg u\lor q)\land(u\lor\neg p\lor\neg q)$.
+27. Tidak; klausa $\neg u\lor\neg p$ salah.
+28. $(u\lor\neg p)\land(u\lor\neg q)\land(\neg u\lor p\lor q)$.
+29. Misalnya $(a\lor\neg b\lor\neg b)$, setara secara logis.
+30. Rumus menyediakan variabel untuk konfigurasi dan pilihan transisi serta memaksa konsistensi. Menulis syarat lokal/global tidak mengharuskan menentukan nilai yang memenuhi syarat. Keberadaan nilai merupakan pertanyaan SAT.
+31. "Tepat satu" juga melarang dua atau lebih kepala. Jika hanya minimal satu, tabel dapat menyandikan beberapa kepala dalam baris yang bukan konfigurasi mesin yang dimodelkan.
+32. $(T+1)(4T+2)=4T^2+6T+2\in\Theta(T^2)$.
+
+##### Ruang dan Savitch
+
+33. $7\cdot5\cdot2^5=1120$.
+34. $4\cdot3\cdot3^3=324$.
+35. Determinisme memberikan kelanjutan sama dari konfigurasi sama. Siklus akan berulang tanpa berhenti, melawan definisi pemutus.
+36. $2^{O(n^2)}$ langkah, karena log jumlah konfigurasi $O(n^2)$.
+37. Satu sertifikat dan pencacah sepanjang $n^2$ dapat dipakai kembali. Jika pemeriksa memakai ruang polinomial, total ruang polinomial; waktu enumerasi dapat eksponensial.
+38. $O(n^4)$, sebab satu langkah hanya dapat mencapai paling banyak sejumlah konstan sel baru.
+39. Paling banyak 99 busur.
+40. Salah, lintasan terpendek panjang tiga sedangkan $2^1=2$.
+41. Benar, pilih $m=3$: panjang bagian pertama dua dan kedua satu, masing-masing paling banyak dua.
+42. Ya, lintasan panjang nol diizinkan.
+43. $2^{30}=1073741824$ string kandidat; mungkin sebagian tidak valid.
+44. 31 tingkat, dari $R_{30}$ sampai $R_0$.
+45. $4\cdot30\cdot31=3720$ bit.
+46. $O(n^6)$.
+47. Terdapat sampai $2^B$ kandidat, sehingga menyimpan semuanya dapat memerlukan $B2^B$ bit. Enumerasi satu per satu memerlukan pencacah $O(B)$ bit pada setiap tingkat.
+48. $PSPACE\subseteq NPSPACE$ karena deterministik kasus khusus NTM. Jika $L\in NPSPACE$, ada batas $O(n^k)$ untuk suatu $k$; Savitch memberi $O(n^{2k})$, jadi $L\in PSPACE$.
+
+##### QBF dan audit klaim
+
+49. Benar; pilih $x=1$, sehingga disjungsi benar untuk semua $y$.
+50. Salah; pada $x=0$ tidak ada $y$ yang membuat konjungsi benar.
+51. Benar; setelah mengetahui $x$, pilih $y=x$.
+52. $\exists y\,\forall x:(x\leftrightarrow y)$ salah: untuk setiap $y$, ambil $x=1-y$.
+53. Anteseden implikasi salah untuk pasangan tersebut; implikasi benar otomatis, sehingga hanya dua pasangan yang relevan dipaksa memenuhi subrumus.
+54. $PSPACE\subseteq NP$ melalui reduksi ke TQBF dan penutupan NP terhadap reduksi polinomial; inklusi balik sudah diketahui. Karena PSPACE tertutup komplemen, $NP=coNP=PSPACE$. Tidak otomatis $P=NP$.
+55. $4!=24$ daun diperlukan. Karena $2^4=16<24\le32=2^5$, kedalaman paling sedikit lima perbandingan.
+
+#### Kunci evaluasi
+
+E1. NTM menebak panjang dan paling banyak $2n^2$ bit, lalu menjalankan pemeriksa pada pasangan itu. Waktu verifikasi $O((n+2n^2)^3)=O(n^6)$; menebak dan memberi pengodean pasangan dapat dilakukan polinomial. Cabang menerima ada tepat bila sertifikat sah ada. Semua cabang berhenti. Jadi bahasanya berada di NP.
+
+E2. Buat satu simpul per kemunculan literal, hubungkan hanya lintas klausa dan bukan pasangan literal saling berlawanan. Dari penetapan yang memenuhi rumus, pilih satu literal benar per klausa; menghasilkan clique tiga simpul. Dari clique tiga simpul, tepat satu berasal dari tiap klausa dan tidak ada kontradiksi nilai, sehingga dapat diperluas menjadi penetapan yang memenuhi rumus. Contoh pilih $b$ dari klausa pertama, $b$ dari kedua, dan $c$ dari ketiga. Ketiga simpul berbeda, kompatibel, dan dihubungkan semua. Penetapan $b=c=1$ memenuhi ketiga klausa. Jumlah simpul dan pemeriksaan pasangan polinomial.
+
+E3. Ambil $T=n^4+n+1\in\Theta(n^4)$; tableau mempunyai $T+1$ baris dan $O(T)$ kolom, jadi $O(n^8)$ sel. Kodekan konsistensi setiap sel dan satu kepala per baris, konfigurasi awal, satu transisi sah beserta sel yang tidak berubah, dan penerimaan akhir. Konstruksi eksplisit dengan pasangan dapat mencapai $O(T^3)$ kondisi, tetapi tetap polinomial. Tidak perlu memilih cabang menerima; keterpuasan rumus yang menentukan keberadaannya.
+
+E4. Gunakan $r=\neg b$, $s=a\land r$, $u=s\lor c$. Klausa:
+
+```math
+\begin{aligned}
+&(\neg r\lor\neg b)\land(r\lor b)\\
+{}\land{}&(\neg s\lor a)\land(\neg s\lor r)
+\land(s\lor\neg a\lor\neg r)\\
+{}\land{}&(u\lor\neg s)\land(u\lor\neg c)
+\land(\neg u\lor s\lor c)\land u.
+\end{aligned}
+```
+
+Jika rumus lama benar, beri variabel baru nilai subrumus yang sesuai; semua klausa terpenuhi. Jika CNF terpenuhi, klausa memaksa $r,s,u$ sesuai nilai subrumus dan $u=1$, sehingga rumus lama benar. Klausa lebar satu atau dua dapat diisi dengan pengulangan literal.
+
+E5. $D$ NP-hard karena setiap $A\in NP$ direduksi ke $C$ lalu ke $D$. Karena $D\in NP$, $D$ NP-complete. Dari $D\le_p E$ dan $E\in P$, $D\in P$. Akibatnya $P=NP$. Ini adalah deduksi bersyarat dari data soal, bukan penyelesaian persoalan terbuka di dunia nyata.
+
+E6. $C=6(2n+4)4^{2n+4}$ konfigurasi paling banyak. Logaritmanya $O(n)$, maka pemutus deterministik mempunyai waktu $2^{O(n)}$. Argumen waktu tidak berlaku bagi mesin yang tidak dijamin berhenti; konfigurasi yang sama dapat berulang selamanya. Untuk NTM kita tidak dapat memakai alasan kelanjutan tunggal, meskipun lintasan menerima terpendek masih dapat disederhanakan.
+
+E7. $R_0(u,v)$ menguji kesamaan atau satu busur. Untuk $k>0$, $R_k$ benar jika ada $m$ dengan $R_{k-1}(u,m)$ dan $R_{k-1}(m,v)$. Dua bagian dapat disambung sehingga panjang total paling banyak $2^k$. Setiap lintasan dengan batas itu dapat dipotong di tengah menjadi dua bagian paling banyak $2^{k-1}$; untuk lintasan pendek, pilih ujung bila diperlukan. Induksi membuktikan ekuivalensi. Pada $R_B$, kedalaman $B+1$ dan tiap tingkat memuat beberapa label $B$ bit, $O(B^2)$ ruang total. Enumerasi semua kandidat pada tiap tingkat bisa membutuhkan waktu sangat besar; memori yang dipakai ulang tidak menghapus waktu perulangan.
+
+E8. Untuk setiap $x$ pilih $y=x$. Maka $x\leftrightarrow y$ benar, sehingga disjungsi benar bagi semua $z$. Formula benar. Pemutus bisa mengevaluasi pilihan bit pada tiga tingkat kuantor secara berurutan, menyimpan nilai variabel aktif dan hasil cabang yang dibutuhkan. Untuk formula umum ruang polinomial karena kedalaman dibatasi panjang formula.
+
+E9. Rekursi biasa menuliskan dua subrumus per tingkat sehingga dapat memiliki $2^k$ salinan basis. Dengan $\exists m\,\forall a\,\forall b$, hanya pasangan $(u,m),(m,v)$ mengaktifkan implikasi menuju satu subrumus $F_{k-1}(a,b)$. Secara semantik kedua pengujian tetap diwajibkan, tetapi teks formula memuat satu salinan. Tambahan token $25\cdot40=1000$.
+
+E10. Batas bawah $\Omega(n\log n)$ terbukti untuk pengurutan kunci berbeda dalam model pohon perbandingan biner, bukan semua model. Angka 20 mikrodetik untuk 100 elemen dapat merupakan pengukuran satu implementasi pada kondisi tertentu; ia bukan laju asimtotik atau batas semua algoritme. Tidak ada implikasi dari pengukuran itu terhadap perpisahan P dan NP. Klaim tersebut membutuhkan teorema mengenai semua pemutus polinomial bagi bahasa terkait, bukan eksperimen pada pengurutan.
+
+### Bab 9.1 A — Dari aturan abstrak menuju mekanisme fisik
+
+Sebuah aturan matematika tidak memiliki berat, suhu, atau volume. Sebuah komputer nyata memiliki semua itu.
+
+Lalu bagaimana keduanya dapat berhubungan? Bagaimana kita memastikan bahwa perubahan suatu benda benar-benar menjalankan aturan, bukan kebetulan menyerupai satu contoh perhitungan?
+
+Di bab ini kita akan memisahkan tiga hal:
+
+- **Spesifikasi:** apa yang harus dihitung.
+- **Realisasi:** keadaan fisik mana yang mewakili keadaan abstrak.
+- **Mekanisme:** sebab fisik yang menjamin perpindahan keadaan sesuai aturan.
+
+Tidak ada pekerjaan merakit perangkat di sini. Semua contoh mekanisme merupakan model ideal untuk menguji hubungan antara logika dan fisika.
+
+#### PCO09.01 — Implementasi fisik dan uji kontrafaktual
+
+Jargon *implementasi* berasal dari keluarga kata Latin *implere*, memenuhi. Dalam komputasi, implementasi adalah realisasi suatu spesifikasi melalui mekanisme yang dapat menjalankan aturan spesifikasi itu.
+
+##### Dari tabel abstrak ke perubahan benda
+
+Bayangkan sebuah mesin abstrak yang menyimpan satu bit. Kita beri nama keadaan internalnya $q$, masukan $u$, dan keluaran $v$. Semua bernilai 0 atau 1.
+
+Aturannya: jika $u=0$, pertahankan keadaan; jika $u=1$, balik keadaan. Keluaran adalah keadaan baru.
+
+```math
+q' = q\oplus u,\qquad v=q'.
+```
+
+Simbol $\oplus$ berarti XOR, bernilai satu ketika dua bit berbeda.
+
+| Keadaan awal | Masukan | Keadaan akhir | Keluaran |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 0 |
+
+Tabel di atas belum menyebut benda apa pun. Ia dapat ditulis tanpa membangun mesin.
+
+Sekarang bayangkan perangkat dengan penanda yang dapat berada pada posisi kiri atau kanan. Ada masukan berupa dua perintah: diam atau berpindah.
+
+Tetapkan pengkodean:
+
+```math
+\begin{aligned}
+\alpha(\text{kiri})&=0,\\
+\alpha(\text{kanan})&=1,\\
+\beta(\text{diam})&=0,\\
+\beta(\text{pindah})&=1.
+\end{aligned}
+```
+
+Jika perintah pindah memang menyebabkan penanda berpindah ke sisi lawan dan perintah diam mempertahankan posisinya, perangkat merealisasikan tabel tadi.
+
+Namun penetapan kode saja belum cukup. Mekanisme harus menjamin bagaimana posisi berubah untuk masing-masing perintah.
+
+##### Membedakan keadaan konkret dan keadaan logis
+
+Huruf $s$ akan kita pakai untuk keadaan fisik. Keadaan tersebut dapat mencakup posisi, bentuk, suhu, dan banyak rincian lain.
+
+Huruf $q$ akan kita pakai untuk keadaan logis.
+
+Pemetaan $\alpha$ mengubah deskripsi fisik menjadi keadaan logis. Kita tidak harus mempunyai satu keadaan fisik untuk tiap keadaan logis.
+
+Misalnya, dalam model posisi ideal:
+
+```math
+\alpha(x)=
+\begin{cases}
+0,&0\le x\le 1,\\
+1,&3\le x\le 4.
+\end{cases}
+```
+
+Nilai $x=0.3$ dan $x=0.8$ berbeda secara fisik. Keduanya bernilai 0 secara logis.
+
+Nilai $x=2$ sengaja tidak diberi kode. Ia merupakan keadaan di luar dua wilayah keadaan yang sah. Kita akan membedakan keadaan stabil dan keadaan sementara. Jika penanda bergerak melewati wilayah ini, kita mungkin baru membaca keluarannya setelah gerakan selesai.
+
+Pemetaan seperti ini disebut **abstraksi**. Ia mengabaikan rincian yang tidak diperlukan oleh aturan yang sedang dibahas.
+
+Yang penting: mengabaikan rincian tidak berarti meniadakan rincian tersebut. Suhu atau getaran yang terlalu besar dapat menyebabkan perangkat keluar dari wilayah keadaan sah.
+
+##### Persamaan kesesuaian
+
+Tuliskan perubahan fisik dalam satu langkah dengan fungsi $F$. Untuk keadaan fisik $s$ dan perintah fisik $a$, keadaan baru adalah:
+
+```math
+s'=F(s,a).
+```
+
+Aturan abstrak mesin dituliskan dengan fungsi $\delta$.
+
+```math
+q'=\delta(q,u).
+```
+
+Jika masukan fisik didekode oleh $\beta$ dan keadaan fisik didekode oleh $\alpha$, kesesuaian memerlukan:
+
+```math
+\alpha(F(s,a))=\delta(\alpha(s),\beta(a)).
+```
+
+Kita dapat membaca persamaan ini melalui dua jalan.
+
+1. Jalankan perubahan fisik dahulu, lalu baca nilai logis hasilnya.
+2. Baca keadaan dan masukan awal sebagai simbol dahulu, lalu jalankan aturan abstraknya.
+
+Kedua jalan harus menghasilkan keadaan logis yang sama.
+
+Jika terdapat keluaran fisik $G(s,a)$ dan fungsi baca keluaran $\gamma$, kita juga memeriksa:
+
+```math
+\gamma(G(s,a))=\lambda(\alpha(s),\beta(a)).
+```
+
+Fungsi $\lambda$ menentukan keluaran yang diminta spesifikasi. Tidak selalu sama dengan $\delta$.
+
+Kesesuaian ini dinilai pada seluruh keadaan dan masukan sah yang relevan. Jika domain sah terbatas, batas tersebut harus diumumkan.
+
+##### Dari satu langkah ke satu rangkaian
+
+Andaikan perangkat merealisasikan perpindahan abstrak pada semua pasangan keadaan dan masukan sah.
+
+Kita ingin membuktikan bahwa seluruh rangkaian perintah juga sesuai, selama semua keadaan perantara tetap sah.
+
+Pada awal rangkaian, definisikan $q_0=\alpha(s_0)$. Misalkan sesudah langkah ke-$k$ kita sudah mempunyai kesesuaian:
+
+```math
+q_k=\alpha(s_k).
+```
+
+Terapkan masukan fisik $a_k$. Definisikan $u_k=\beta(a_k)$.
+
+```math
+\begin{aligned}
+\alpha(s_{k+1})
+&=\alpha(F(s_k,a_k))\\
+&=\delta(\alpha(s_k),\beta(a_k))\\
+&=\delta(q_k,u_k)\\
+&=q_{k+1}.
+\end{aligned}
+```
+
+Kesesuaian untuk rangkaian mengikuti induksi matematika.
+
+Bukti ini juga memperlihatkan batasnya. Jika perangkat berhenti sebelum langkah berikutnya, atau masuk keadaan fisik yang tidak dapat didekode, asumsi induksi tidak lagi tersedia.
+
+##### Satu jejak bukan bukti implementasi
+
+Kita menonton penanda selama empat langkah. Ia kebetulan berada di posisi:
+
+```math
+0,\quad 1,\quad 0,\quad 1,\quad 0.
+```
+
+Kita telah memasukkan perintah 1 setiap kali. Jejak itu cocok dengan mesin XOR tadi.
+
+Tetapi bandingkan dua perangkat:
+
+- Perangkat A berpindah hanya jika masukan bernilai 1.
+- Perangkat B selalu berpindah, tanpa memperhatikan masukan.
+
+Keduanya menghasilkan jejak sama untuk rangkaian masukan $1,1,1,1$.
+
+Berikan masukan 0 dari keadaan awal 0.
+
+```math
+\begin{aligned}
+\delta_A(0,0)&=0,\\
+\delta_B(0,0)&=1.
+\end{aligned}
+```
+
+Kedua perangkat kini berbeda.
+
+Ini adalah uji **kontrafaktual**: pertanyaan tentang apa yang akan terjadi bila keadaan atau masukan yang berbeda diberikan. Awalan *kontra-* berasal dari Latin *contra*, melawan atau berlawanan. Dalam konteks ini, kita menguji alternatif terhadap kejadian yang sedang kita amati.
+
+Tentu, kita tidak perlu menganggap setiap alternatif pasti dapat dipersiapkan. Perangkat yang mempunyai keadaan tak terjangkau dari keadaan awal tertentu harus dianalisis dengan asumsi domain yang jelas.
+
+##### Bukti dan pengujian nyata
+
+Kita harus membedakan tiga tingkat klaim.
+
+- **Satu pengamatan:** mesin berperilaku benar pada satu pelaksanaan.
+- **Uji lengkap model terbatas:** seluruh kombinasi keadaan dan masukan yang tercantum telah diperiksa.
+- **Jaminan mekanisme:** ada argumentasi yang menjelaskan mengapa perpindahan tersebut terjadi secara andal dalam batas operasi yang ditentukan.
+
+Bahkan pemeriksaan empat baris tabel XOR tidak membuktikan bahwa seluruh keadaan mikroskopis perangkat selalu memenuhi aturan. Untuk mesin nyata, kita perlu mengetahui rentang fisik yang sah, waktu pembacaan, toleransi, dan kondisi lingkungan.
+
+Epistemologi, yakni studi tentang dasar pengetahuan, memberi pertanyaan penting: apa yang membuat kita berhak mengatakan benda ini menjalankan komputasi?
+
+Dalam kerangka Chalmers, jawabannya bukan sekadar kecocokan label. Hubungan sebab-akibat fisik perlu mencerminkan hubungan antar-keadaan yang ditentukan spesifikasi.
+
+##### Komputasi yang dipaksakan melalui label
+
+Ambil sebuah jam yang jarumnya bergerak terus. Setelah kejadian selesai, kita pilih enam foto dan beri label:
+
+```math
+A,\quad B,\quad C,\quad A,\quad B,\quad C.
+```
+
+Dengan pelabelan ini, foto terlihat mengikuti mesin tiga keadaan yang berpindah $A\to B\to C\to A$.
+
+Apakah ini membuktikan bahwa jam merealisasikan setiap mesin tiga keadaan yang kita inginkan? Tidak.
+
+Kita baru menunjukkan kesesuaian satu rangkaian pengamatan. Belum ada alasan bahwa keadaan jam yang kita kelompokkan mempunyai hubungan kausal yang diperlukan untuk semua perpindahan mesin yang diklaim.
+
+Seseorang bisa memberi label foto dengan cara berbeda setelah melihat hasil. Kebebasan ini tidak membuktikan bahwa jam dapat merespons masukan untuk menjalankan aturan yang baru.
+
+Chalmers mengakui bahwa sistem dapat memenuhi spesifikasi yang sangat sederhana, misalnya model satu keadaan. Ia juga mengakui bahwa satu sistem dapat mempunyai beberapa deskripsi komputasi yang sah. Tetapi ia menolak kesimpulan bahwa setiap sistem fisik dengan demikian merealisasikan setiap komputasi tertentu.
+
+Perbedaan ini penting. Pernyataan bahwa suatu benda memiliki keadaan fisik tidak sama dengan pernyataan bahwa benda itu mampu melakukan tugas komputasi arbitrer.
+
+#### PCO09.02 — Medium pembawa keadaan dan kemandirian material
+
+Istilah *medium* berasal dari Latin *medium*, sesuatu yang berada di tengah. Dalam bahasan ini, medium adalah pembawa fisik bagi keadaan atau sinyal.
+
+Bit tidak harus berupa tegangan listrik. Ia dapat diwujudkan melalui posisi mekanik, kontak elektromekanik, kondisi optik, atau keadaan tekanan dalam model ideal.
+
+Namun kita tidak boleh menyimpulkan bahwa semua medium memiliki kecepatan, ketahanan, energi, atau biaya yang sama.
+
+##### Lima model ideal pembawa keadaan
+
+Pertimbangkan contoh berikut. Ini bukan klaim bahwa seluruh perangkat dengan medium tersebut adalah komputer.
+
+| Medium | Keadaan logis 0 | Keadaan logis 1 | Contoh mekanisme perubahan |
+|---|---|---|---|
+| Mekanik | penanda di kiri | penanda di kanan | perpindahan posisi |
+| Elektromekanik | kontak terbuka | kontak tertutup | gerak kontak yang dikendalikan |
+| Elektrik | tegangan dalam rentang rendah | tegangan dalam rentang tinggi | perubahan tegangan |
+| Optik | intensitas dalam rentang rendah | intensitas dalam rentang tinggi | perubahan atau pengalihan cahaya |
+| Fluida | tekanan dalam rentang rendah | tekanan dalam rentang tinggi | perubahan tekanan terkontrol |
+
+Untuk masing-masing medium, kita masih perlu spesifikasi bagaimana keadaan berubah ketika menerima masukan.
+
+Semua pembawa mungkin dapat mewakili dua nilai. Tidak otomatis semua dapat langsung melaksanakan seluruh operasi yang dibutuhkan.
+
+Sebuah lampu menyala atau padam adalah pembawa dua keadaan yang mungkin. Kita tidak dapat menyebutnya sebagai implementasi mesin XOR sebelum ada mekanisme untuk menghasilkan dua keadaan berdasarkan masukan dan keadaan awal.
+
+##### Satu aturan, beberapa realisasi
+
+Ambil aturan pembalik tanpa memori dengan satu masukan.
+
+```math
+y=\neg x.
+```
+
+Untuk model posisi, kita dapat mengartikan kiri sebagai 0 dan kanan sebagai 1. Suatu mekanisme pemindah posisi yang selalu mengeluarkan sisi lawan akan memenuhi aturan.
+
+Untuk model cahaya, misalnya, logika 0 dan 1 didefinisikan oleh dua rentang intensitas. Model ideal pemroses sinyal dapat menghasilkan intensitas tinggi untuk masukan rendah, dan intensitas rendah untuk masukan tinggi.
+
+Kita belum mengatakan bahwa kedua perangkat sama secara fisik. Kita hanya mengatakan bahwa kedua perangkat memenuhi spesifikasi logis yang sama melalui pengkodean masing-masing.
+
+Istilah **kemandirian medium** atau *medium independence* menyatakan kemungkinan mempertahankan struktur komputasi ketika medium pelaksananya berubah.
+
+Kemandirian ini bersyarat. Ia membutuhkan mekanisme dan pengkodean yang tepat.
+
+##### Pemisahan wilayah logis
+
+Bayangkan sebuah pengukuran yang mempunyai satuan volt. Tentukan wilayah sah:
+
+```math
+\begin{aligned}
+V_0&=[0,0.8]\ {\rm V},\\
+V_1&=[2.2,3.0]\ {\rm V}.
+\end{aligned}
+```
+
+Kita boleh membaca salah satu wilayah sebagai bit 0 dan yang lain sebagai bit 1.
+
+Jika hasil pengukuran berada di $1.5$ V, ia tidak memenuhi syarat untuk salah satu wilayah sah. Kita tidak boleh memaksa pembacaan itu menjadi benar hanya untuk membuat uji lulus.
+
+Angka di atas merupakan contoh matematika fiktif, bukan spesifikasi komponen elektronik sungguhan.
+
+Pemisahan wilayah logis adalah salah satu alasan bahwa sebuah keadaan digital tidak harus merupakan satu nilai fisik yang persis. Medium dapat berubah secara kontinu, sedangkan pembacaan logis memilih salah satu kelas diskret.
+
+##### Batas ketelitian dan gangguan
+
+Andaikan suatu keadaan logis 0 dipersiapkan pada $0.4$ V dan perubahan tak diinginkan dibatasi secara ideal oleh $\lvert e\rvert\le0.3$ V.
+
+Setelah perubahan, nilai terletak dalam:
+
+```math
+0.1\le0.4+e\le0.7.
+```
+
+Seluruh rentang itu berada dalam $V_0$. Pembacaan 0 tetap sah berdasarkan asumsi model.
+
+Sekarang misalkan gangguan dapat mencapai $0.6$ V. Salah satu nilai yang mungkin adalah $0.4+0.6=1.0$ V, di luar rentang sah.
+
+Jadi kita kehilangan jaminan sebelumnya.
+
+Ini bukan bukti peluang kesalahan tertentu. Batas absolut gangguan dan probabilitas gangguan merupakan model yang berbeda. Pembahasan peluang dan reliabilitas akan dilanjutkan pada Bab 10.
+
+##### Kode tidak selalu inheren
+
+Dua posisi penanda dapat kita kodekan dengan dua cara.
+
+```math
+\begin{array}{c|cc}
+&\text{kiri}&\text{kanan}\\
+\alpha&0&1\\
+\widetilde\alpha&1&0
+\end{array}
+```
+
+Kedua kode di atas sah sebagai pemetaan, tetapi kita harus menguji ulang makna masukan dan keluaran sebagaimana didefinisikan.
+
+Pertimbangkan mekanisme yang selalu memindah penanda ke kiri.
+
+Dengan $\alpha$, hasil logis selalu 0. Dengan $\widetilde\alpha$, hasil logis selalu 1.
+
+Mekanisme yang sama dapat memenuhi dua spesifikasi berdasarkan apa yang dimaksud kode. Tetapi tidak semua fungsi dapat diperoleh hanya dengan mengubah label.
+
+Misalnya fungsi yang selalu menghasilkan satu nilai tidak dapat diubah menjadi fungsi identitas dua nilai melalui pertukaran kode bijektif. Kedua masukan tetap berakhir pada hasil fisik yang sama.
+
+##### Identitas abstrak bukan kesamaan biaya
+
+Bayangkan dua realisasi pembalik.
+
+Pada model pertama, operasi selesai dalam 2 satuan waktu. Pada model kedua, operasi selesai dalam 20 satuan waktu.
+
+Jika keduanya direalisasikan dengan benar, hasil logisnya sama. Namun waktu penyelesaiannya berbeda.
+
+Demikian pula penggunaan energi, ukuran perangkat, risiko gangguan, dan cara membaca keluaran dapat berbeda.
+
+Karena itu, pilihlah tingkat penjelasan yang sesuai dengan pertanyaan:
+
+- Untuk membuktikan identitas logika, pakai aturan abstrak.
+- Untuk menilai kemampuan fisik, pakai model perangkat.
+- Untuk menjelaskan kemungkinan media lain, tentukan kembali pengkodean dan hubungan kausal.
+
+Piccinini menekankan bahwa digit pada suatu mesin dibedakan melalui peran yang dimainkan dalam mekanismenya. Bentuk fisik digit dapat berbeda, sedangkan mesin harus mampu membedakan jenis digit yang relevan dan menjalankan operasi yang sesuai.
+
+Ini memberi alasan untuk menggunakan deskripsi abstrak. Tetapi kapasitas mesin tetap ditentukan oleh bagaimana komponen fisiknya bekerja sama.
+
+#### PCO09.03 — Struktur kombinatorial dan intervensi kausal
+
+Istilah kombinatorial berhubungan dengan kata Latin *combinare*, menggabungkan. Sebuah keadaan kombinatorial tersusun dari beberapa keadaan komponen.
+
+Mesin satu bit tadi dapat dideskripsikan cukup dengan satu label. Mesin yang lebih kompleks memerlukan lebih banyak bagian yang dapat dibedakan.
+
+##### Keadaan sebagai vektor
+
+Bayangkan dua tempat penyimpanan bit. Kita tulis keadaan keseluruhan sebagai:
+
+```math
+\mathbf q=(a,b),\qquad a,b\in\{0,1\}.
+```
+
+Terdapat empat keadaan yang mungkin.
+
+```math
+(0,0),\quad (0,1),\quad (1,0),\quad (1,1).
+```
+
+Kita dapat menamai empat keadaan tersebut $A,B,C,D$. Tetapi nama itu menyembunyikan struktur dua komponen.
+
+Sebagai contoh, ambil aturan:
+
+```math
+F(a,b,u)=(a\oplus u,b\oplus a).
+```
+
+Kedua komponen baru memakai nilai lama. Perhatikan bahwa komponen kedua menggunakan $a$ lama, bukan $a$ yang baru diubah.
+
+Dari $(a,b)=(0,1)$ dengan $u=1$:
+
+```math
+\begin{aligned}
+a'&=0\oplus1=1,\\
+b'&=1\oplus0=1.
+\end{aligned}
+```
+
+Keadaan berikutnya adalah $(1,1)$.
+
+Jika kita salah memakai $a'$ dalam persamaan kedua, kita akan mendapatkan $(1,0)$. Ini aturan yang berbeda.
+
+##### Tabel perpindahan untuk semua masukan
+
+| $a$ | $b$ | $u$ | $a'$ | $b'$ |
+|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+| 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 |
+
+Kita bisa mengganti pasangan bit dengan label tunggal dan membuat automata empat keadaan dari tabel ini.
+
+Pada tingkat perilaku eksternal, kedua deskripsi dapat setara.
+
+Akan tetapi, deskripsi berbentuk vektor memberi tahu kita lebih banyak: komponen pertama bergantung pada $a,u$, dan komponen kedua bergantung pada $a,b$.
+
+Chalmers menyebut model dengan struktur seperti ini *combinatorial-state automaton* (CSA). Keadaan internal dinyatakan dalam komponen-komponen yang menyusun seluruh keadaan.
+
+##### Realisasi komponen
+
+Bayangkan posisi dua penanda fisik $x,y$. Dekode masing-masing dengan $\alpha_1,\alpha_2$.
+
+```math
+\alpha(x,y)=(\alpha_1(x),\alpha_2(y)).
+```
+
+Suatu mekanisme yang hendak merealisasikan tabel perlu memenuhi perpindahan komponen dalam semua kondisi sah.
+
+Jika perubahan posisi ditulis sebagai $x',y'$, syaratnya:
+
+```math
+\begin{aligned}
+\alpha_1(x')&=\alpha_1(x)\oplus\beta(u_{\rm fisik}),\\
+\alpha_2(y')&=\alpha_2(y)\oplus\alpha_1(x).
+\end{aligned}
+```
+
+Salah satu cara untuk memperoleh deskripsi fisik berkomponen adalah menggunakan bagian-bagian perangkat yang dapat dibedakan dan memiliki keadaan sendiri. Tetapi sekadar memberi nama beberapa komponen tidak membuktikan bahwa struktur sebab-akibatnya sudah benar.
+
+Perlu diperhatikan bahwa sistem tidak harus terpisah total antar-komponen. Interaksi kausal justru diperlukan untuk operasi seperti $b'=b\oplus a$.
+
+##### Intervensi kausal
+
+Kata *intervensi* berasal dari Latin *intervenire*, datang di antara. Dalam studi kausalitas, intervensi berarti secara terkontrol mengubah suatu faktor untuk menilai akibatnya pada faktor lain.
+
+Misalkan kita ingin menguji apakah komponen kedua benar-benar bergantung pada komponen pertama.
+
+Persiapkan keadaan yang hanya berbeda pada $a$ dan pertahankan $b=0,u=0$.
+
+```math
+\begin{aligned}
+F(0,0,0)&=(0,0),\\
+F(1,0,0)&=(1,1).
+\end{aligned}
+```
+
+Perubahan $a$ mengubah $b'$. Untuk spesifikasi ini, perbedaan tersebut memang harus ada.
+
+Sekarang uji apakah $u$ langsung memengaruhi $b'$ pada satu langkah. Pertahankan $a=0,b=1$.
+
+```math
+\begin{aligned}
+F(0,1,0)&=(0,1),\\
+F(0,1,1)&=(1,1).
+\end{aligned}
+```
+
+Masukan mengubah $a'$, tetapi tidak mengubah $b'$.
+
+Apakah $u$ sama sekali tidak pernah memengaruhi komponen kedua? Jangan terburu-buru. Pada langkah berikutnya, $a'$ dapat menjadi masukan bagi $b''$. Jadi pengaruh tidak langsung dapat terjadi sepanjang rangkaian.
+
+##### Jejak identik, struktur berbeda
+
+Pertimbangkan dua sistem berikut.
+
+- Sistem A mempunyai dua komponen fisik dan mengubah keduanya menurut aturan vektor.
+- Sistem B menyimpan satu label dari empat kemungkinan dan memindahkan label itu dengan tabel yang sama.
+
+Jika pengkodean dan keluaran sama, kedua sistem dapat menunjukkan perilaku masukan-keluaran yang sama.
+
+Apakah sistem B pasti merealisasikan struktur fisik dua komponen independen yang sama dengan sistem A? Tidak. Kesetaraan perilaku pada tingkat keadaan keseluruhan tidak otomatis membuktikan pemisahan fisik atau mekanisme yang sama.
+
+Mengapa perbedaan ini penting? Kadang tujuan kita hanya memperoleh fungsi. Dalam hal itu, perilaku yang sama mungkin sudah mencukupi.
+
+Namun jika tujuan kita menjelaskan bagaimana komponen bekerja atau apakah suatu gangguan lokal dapat dipulihkan secara terpisah, kita memerlukan struktur fisik yang lebih rinci.
+
+Di sini kita membedakan **kesetaraan spesifikasi**, **kesetaraan perilaku**, dan **kesetaraan organisasi kausal**.
+
+Ketiganya bukan sinonim.
+
+##### Banyak keadaan dan batas sumber daya
+
+Jika ada $n$ komponen dengan masing-masing dua keadaan, jumlah kombinasi maksimum adalah:
+
+```math
+2^n.
+```
+
+Untuk delapan komponen, jumlahnya 256.
+
+Jika terdapat satu bit masukan, tabel perpindahan penuh hingga 512 pasangan keadaan-masukan.
+
+Kata maksimum penting. Beberapa kombinasi mungkin terlarang karena syarat fisik, invariant, atau kondisi awal. Invariant adalah sifat yang tetap benar sepanjang evolusi yang sah.
+
+Misalnya, pada mesin dua bit dengan syarat $a=b$ yang dipertahankan oleh aturan, kombinasi yang sah hanya $(0,0)$ dan $(1,1)$.
+
+Chalmers mengingatkan bahwa model keadaan kombinatorial dapat dinyatakan dengan vektor berhingga atau tak berhingga. Untuk membahas perangkat nyata, kita tidak dapat bebas menyulap penyimpanan tak berhingga. Perlu batas fisik dan aturan yang dapat ditentukan secara terbatas.
+
+Secara khusus, kemampuan meniru setiap langkah dari suatu model matematis dalam jangkauan yang ditentukan tidak berarti perangkat tersebut memiliki memori tak berhingga.
+
+##### Menilai sebuah klaim implementasi
+
+Gunakan lima pertanyaan ini ketika menemukan klaim bahwa suatu sistem fisik menjalankan komputasi:
+
+1. Apakah spesifikasi abstraknya tertulis jelas?
+2. Bagaimana keadaan dan masukan konkret didekode?
+3. Apakah seluruh perpindahan yang diperlukan sesuai dengan spesifikasi, bukan hanya sebuah jejak?
+4. Apakah organisasi komponen yang diklaim benar-benar didukung oleh mekanisme?
+5. Apa batas sumber daya, kondisi operasi, serta kegagalan yang mungkin terjadi?
+
+Jawaban untuk pertanyaan terakhir bisa mengubah validitas klaim. Sebuah perangkat mungkin benar dalam satu rentang kondisi namun gagal di luarnya.
+
+Ini adalah cara untuk menjaga agar deskripsi komputasi dapat diuji, bukan sekadar diberi label.
+
+#### Latihan bertahap
+
+##### A. Mengenali aturan dan implementasi
+
+1. Jelaskan perbedaan spesifikasi, medium, dan implementasi dengan satu contoh penanda kiri-kanan.
+2. Untuk mesin XOR pada bagian pertama, hitung keadaan akhir bila keadaan awal 1 dan masukan 0.
+3. Hitung keadaan dari awal 0 untuk rangkaian masukan $1,0,1,1$.
+4. Hitung keadaan dari awal 1 untuk rangkaian masukan $0,0,1$.
+5. Jika masukan selalu 0, apakah mesin XOR harus berpindah?
+6. Jika masukan selalu 1 selama lima langkah, apakah keadaan akhir dari awal 0 sama dengan awal?
+7. Mengapa satu jejak $0,1,0,1$ tidak menentukan apakah mesin membaca masukan?
+8. Buat satu masukan yang membedakan mesin XOR dan mesin yang selalu berpindah.
+9. Buat satu masukan yang membedakan mesin identitas keadaan dan mesin yang selalu menghasilkan 0, jika keadaan awal dapat dipilih.
+10. Mengapa istilah kontrafaktual tidak berarti kita mengabaikan observasi nyata?
+
+##### B. Pemetaan dan konsistensi
+
+11. Jika $\alpha(x)=0$ pada $[0,1]$ dan $\alpha(x)=1$ pada $[3,4]$, dekode $x=0.7$.
+12. Dalam model sama, dekode $x=3.4$.
+13. Apakah $x=2.1$ mempunyai kode sah?
+14. Jika $F(0.7,a)=3.6$ dan masukan didekode sebagai 1, apakah perpindahan cocok dengan XOR?
+15. Jika $F(3.4,a)=3.8$ dengan masukan 1, apakah perpindahan cocok dengan XOR?
+16. Andaikan keadaan fisik $s$ berubah ke $s'$ dengan $\alpha(s)=0,\alpha(s')=0$ dan $\beta(a)=0$. Apakah aturan XOR dilaksanakan pada pasangan itu?
+17. Beri contoh dua keadaan fisik yang berbeda tetapi mempunyai kode sama pada pemetaan interval soal 11.
+18. Mengapa persamaan kesesuaian perlu mempunyai domain?
+19. Jika persamaan kesesuaian terbukti untuk setiap pasangan sah dan keadaan selalu berada dalam domain, metode pembuktian apa yang memberi kesesuaian untuk setiap rangkaian berhingga?
+20. Jika keluaran fisik salah meskipun keadaan berikutnya benar, apakah implementasi mesin dengan spesifikasi keluaran telah lulus?
+
+##### C. Medium dan batas operasi
+
+21. Sebutkan lima jenis pembawa keadaan yang dibahas.
+22. Mengapa sakelar yang memiliki dua posisi belum tentu mengimplementasikan mesin XOR?
+23. Dalam model tegangan, apakah nilai $0.8$ V sah sebagai 0?
+24. Apakah $2.2$ V sah sebagai 1?
+25. Apakah $2.0$ V berada dalam wilayah logis sah?
+26. Jika keadaan nominal 0.4 V dengan gangguan absolut maksimum 0.2 V, hitung interval hasil.
+27. Untuk keadaan nominal 2.6 V dengan gangguan absolut maksimum 0.3 V, hitung interval hasil dan kode.
+28. Dengan keadaan nominal 2.6 V, apakah gangguan maksimum 0.5 V menjamin kode 1?
+29. Jika suatu benda selalu berakhir di kiri, hasil logis apa yang diberikan kode $\alpha$ (kiri=0) dan $\widetilde\alpha$ (kiri=1)?
+30. Dapatkah pertukaran nama dua keadaan menjadikan mekanisme konstan sebagai identitas pada dua input berbeda?
+31. Mesin A memerlukan 3 satuan waktu dan mesin B 12 satuan waktu untuk satu operasi yang sama. Berapa rasio waktu B terhadap A?
+32. Apakah kesamaan hasil logis membuktikan kedua mesin mengonsumsi energi sama?
+33. Jelaskan mengapa rentang keadaan digital dapat diwakili besaran fisik kontinu.
+34. Jika dua pengukuran memiliki nilai sama tetapi terjadi pada suhu berbeda, apakah suhu boleh diabaikan dalam semua klaim implementasi?
+
+##### D. Struktur kombinatorial
+
+Gunakan aturan $F(a,b,u)=(a\oplus u,b\oplus a)$ untuk soal 35–44.
+
+35. Hitung $F(0,0,1)$.
+36. Hitung $F(1,0,0)$.
+37. Hitung $F(1,1,1)$.
+38. Hitung $F(0,1,1)$.
+39. Dari keadaan awal $(1,0)$, jalankan masukan 1, lalu 0.
+40. Dari keadaan awal $(0,0)$, jalankan masukan 1, lalu 0.
+41. Bandingkan $F(0,1,0)$ dan $F(1,1,0)$. Komponen kedua berubah atau tidak?
+42. Bandingkan $F(1,0,0)$ dan $F(1,0,1)$. Apakah $u$ langsung mengubah komponen kedua?
+43. Dengan keadaan awal $(0,0)$ dan masukan 1, apa hasil salah jika komponen kedua memakai $a'$ dan bukan $a$?
+44. Jika $u=0$ terus dan keadaan awal $(1,0)$, bagaimana keadaan pada dua langkah berikutnya?
+45. Berapa jumlah kombinasi maksimum tiga bit?
+46. Berapa jumlah kombinasi maksimum tujuh bit dan dua masukan bit bebas?
+47. Jika ada empat komponen dengan masing-masing tiga, dua, empat, dan lima keadaan, berapa jumlah kombinasi maksimum?
+48. Pada mesin dua bit yang mempertahankan syarat $a=b$, berapa keadaan sah?
+49. Apakah daftar empat label keadaan dapat membuktikan perangkat memiliki dua pembawa fisik independen?
+50. Jelaskan hubungan antara pola komponen dan intervensi kausal.
+
+#### Pembahasan latihan
+
+1. Spesifikasi menetapkan kapan posisi logis berubah; medium berupa penanda fisik; implementasi menyatukan pemetaan posisi dengan mekanisme yang mengikuti aturan.
+2. $1\oplus0=1$.
+3. $0\to1\to1\to0\to1$. Keadaan akhir 1.
+4. $1\to1\to1\to0$. Keadaan akhir 0.
+5. Tidak. Karena $q\oplus0=q$.
+6. Tidak. Lima pembalikan memberi keadaan akhir 1.
+7. Mesin yang selalu berpindah menghasilkan jejak sama ketika semua masukan 1. Alternatif masukan belum diuji.
+8. Masukan 0 dari keadaan awal 0. XOR bertahan pada 0; mesin selalu berpindah menuju 1.
+9. Pilih keadaan awal 1. Mesin identitas memberi 1, mesin konstan memberi 0.
+10. Kontrafaktual melengkapi pengamatan: kita menilai apa yang akan terjadi bila kondisi lain yang sah diberikan, bukan mengabaikan apa yang sudah terjadi.
+11. $0.7\in[0,1]$, maka kode 0.
+12. $3.4\in[3,4]$, maka kode 1.
+13. Tidak. Ia berada di luar kedua wilayah.
+14. Ya. Keadaan logis berubah dari 0 menjadi 1 ketika masukan 1.
+15. Tidak. XOR memerlukan $1\oplus1=0$, tetapi hasil fisik masih didekode sebagai 1.
+16. Ya, untuk pasangan itu: $\delta(0,0)=0$.
+17. Misalnya 0.2 dan 0.9. Keduanya berada dalam wilayah kode 0.
+18. Tanpa domain tidak jelas keadaan fisik mana yang dapat dipersiapkan, diproses, atau didekode. Persamaan mungkin menyebut nilai di luar definisinya sendiri.
+19. Induksi matematika terhadap panjang rangkaian.
+20. Tidak. Spesifikasi mencakup kedua syarat: keadaan berikutnya dan keluaran.
+21. Mekanik, elektromekanik, elektrik, optik, dan fluida.
+22. Dua posisi menyediakan pembawa satu bit. XOR juga memerlukan hubungan perpindahan berdasarkan keadaan awal serta masukan.
+23. Ya, batas interval termasuk.
+24. Ya, batas bawah wilayah 1 termasuk.
+25. Tidak. Nilai itu berada di antara kedua wilayah sah.
+26. $[0.2,0.6]$ V, seluruhnya kode 0.
+27. $[2.3,2.9]$ V, seluruhnya kode 1.
+28. Tidak. Interval $[2.1,3.1]$ V melampaui wilayah 1.
+29. Kode $\alpha$ menghasilkan 0; kode $\widetilde\alpha$ menghasilkan 1.
+30. Tidak. Fungsi konstan tetap mempunyai hanya satu hasil meski hasil diberi nama baru. Identitas dua nilai mempunyai dua hasil.
+31. $12/3=4$.
+32. Tidak. Energi merupakan sifat realisasi fisik, bukan konsekuensi kesetaraan tabel logis.
+33. Wilayah fisik dapat terdiri dari banyak nilai kontinu. Pemetaan seluruh nilai dalam satu wilayah ke simbol yang sama menghasilkan klasifikasi diskret.
+34. Tidak selalu. Suhu dapat mengubah mekanisme, toleransi, atau laju perpindahan. Ia boleh diabaikan hanya bila pengabaiannya dibenarkan dalam rentang yang dinyatakan.
+35. $(1,0)$.
+36. $(1,1)$.
+37. $(0,0)$.
+38. $(1,1)$.
+39. $(1,0)\to(0,1)\to(0,1)$.
+40. $(0,0)\to(1,0)\to(1,1)$.
+41. Hasil $(0,1)$ dan $(1,0)$. Ya, komponen kedua berubah dari 1 ke 0.
+42. Hasil $(1,1)$ dan $(0,1)$. Komponen kedua tetap 1.
+43. $a'=1$; penggunaan salah memberi $b'=0\oplus1=1$, sehingga hasil salah $(1,1)$. Hasil benar $(1,0)$.
+44. $(1,0)\to(1,1)\to(1,0)$.
+45. $2^3=8$.
+46. Ada $2^7=128$ keadaan dan $2^2=4$ masukan, sehingga $128\cdot4=512$ pasangan.
+47. $3\cdot2\cdot4\cdot5=120$.
+48. Dua: $(0,0),(1,1)$.
+49. Tidak. Empat label hanya menunjukkan jumlah keadaan dalam suatu deskripsi. Pemisahan komponen fisik memerlukan bukti tersendiri.
+50. Deskripsi komponen menyatakan variabel mana yang memengaruhi perpindahan masing-masing komponen. Intervensi terkontrol memungkinkan kita membandingkan akibat perubahan satu variabel ketika yang lain tetap.
+
+#### Evaluasi mandiri
+
+Kerjakan tanpa melihat pembahasan. Setiap soal bernilai 4 jika alasan atau langkahnya lengkap. Target awal ialah 32 dari 40, dengan soal 1, 5, 7, dan 9 tidak kosong. Jika belum mencapai target, kembali ke bagian yang sesuai.
+
+1. Dua mesin memiliki jejak keluaran yang sama pada masukan $1,1,1$. Mesin A mengikuti $q'=q\oplus u$, B mengikuti $q'=\neg q$. Berikan uji yang membedakan keduanya dan jelaskan mengapa jejak awal tidak cukup.
+2. Tuliskan persamaan kesesuaian fisik ke abstrak bagi perubahan keadaan, dan jelaskan setiap fungsi dalam persamaan.
+3. Jika keadaan awal XOR 1, hitung seluruh jejak untuk masukan $1,1,0,1,0$.
+4. Sebuah kode posisi menetapkan $[-2,-1]$ sebagai 0, $[1,2]$ sebagai 1. Perangkat bergerak dari $-1.3$ ke $-1.7$ ketika perintahnya dikode sebagai 1. Evaluasi spesifikasi XOR pada kejadian itu.
+5. Buktikan bahwa kesesuaian satu langkah memperpanjang kesesuaian ke rangkaian masukan berhingga bila domain sah tetap terjaga.
+6. Untuk model dua wilayah fisik $[0,2]$ dan $[6,8]$, berapa batas gangguan simetris terbesar dari nominal 7 yang menjamin tetap pada wilayah kedua? Jelaskan.
+7. Jelaskan dengan contoh mengapa dua keadaan logis tidak selalu berarti perangkat memenuhi setiap aturan dua keadaan. Gunakan model mekanik dan optik ideal.
+8. Untuk $F(a,b,u)=(a\oplus u,b\oplus a)$, hitung rangkaian masukan $1,0,1$ dari $(1,1)$.
+9. Tunjukkan melalui dua perbandingan intervensi bahwa $a$ memengaruhi $b'$ pada fungsi soal 8, tetapi $u$ tidak memengaruhi $b'$ langsung. Jelaskan kemungkinan pengaruh tidak langsung.
+10. Suatu sistem memiliki lima komponen biner dan satu komponen dengan tiga nilai; terdapat dua bit masukan bebas. Hitung jumlah maksimum keadaan dan pasangan keadaan-masukan. Apakah angka tersebut membuktikan sistem mampu mempersiapkan semuanya secara fisik?
+
+#### Pembahasan evaluasi
+
+**1.** Dari keadaan awal 0, berikan 0. A menghasilkan $0\oplus0=0$, sedangkan B menghasilkan $\neg0=1$. Jejak awal tidak cukup karena pada masukan 1, kedua fungsi selalu sama. Uji alternatif menyingkap perbedaan.
+
+**2.** Perubahan fisik dinyatakan dengan $F$, perpindahan abstrak dengan $\delta$, pembacaan keadaan fisik dengan $\alpha$, dan kode masukan dengan $\beta$.
+
+```math
+\alpha(F(s,a))=\delta(\alpha(s),\beta(a)).
+```
+
+Jalan fisik lalu abstraksi harus cocok dengan jalan abstraksi lalu perubahan menurut spesifikasi. Keadaan awal dan masukan mesti sah.
+
+**3.** Jejaknya:
+
+```math
+1\to0\to1\to1\to0\to0.
+```
+
+Setiap masukan 1 membalik keadaan. Masukan 0 mempertahankannya.
+
+**4.** Kedua posisi berada dalam wilayah kode 0. Masukan 1 seharusnya mengubah kode menjadi 1. Hasil fisik justru tetap kode 0, sehingga kejadian tersebut bertentangan dengan spesifikasi.
+
+**5.** Pada awal rangkaian tentukan $q_0=\alpha(s_0)$. Misalkan $q_k=\alpha(s_k)$. Kesesuaian satu langkah memberi:
+
+```math
+\begin{aligned}
+q_{k+1}
+&=\delta(q_k,\beta(a_k))\\
+&=\delta(\alpha(s_k),\beta(a_k))\\
+&=\alpha(F(s_k,a_k))\\
+&=\alpha(s_{k+1}).
+\end{aligned}
+```
+
+Induksi memberi hasil untuk setiap panjang berhingga. Asumsi bahwa semua keadaan dan masukan berada dalam domain sah mutlak diperlukan.
+
+**6.** Wilayah kedua mempunyai batas 6 dan 8. Jarak dari nominal 7 ke setiap batas adalah 1.
+
+```math
+[7-1,7+1]=[6,8].
+```
+
+Jadi batas terbesar ialah 1. Setiap batas yang lebih besar memungkinkan nilai di luar wilayah kedua.
+
+**7.** Penanda mekanik kiri/kanan dapat membawa dua simbol; model optik rendah/tinggi juga dapat membawa dua simbol. Tetapi mekanisme yang hanya pernah memindahkan penanda ke kiri atau selalu mengurangi intensitas optik ke wilayah rendah menghasilkan fungsi konstan. Ia bukan pembalik dua keadaan. Kemampuan membawa simbol harus dibedakan dari kemampuan mentransformasinya.
+
+**8.** Hitung dengan membaca kedua komponen lama pada tiap langkah.
+
+```math
+\begin{aligned}
+F(1,1,1)&=(0,0),\\
+F(0,0,0)&=(0,0),\\
+F(0,0,1)&=(1,0).
+\end{aligned}
+```
+
+Keadaan akhir $(1,0)$.
+
+**9.** Pertahankan $b=0,u=0$; kemudian variasikan $a$.
+
+```math
+F(0,0,0)=(0,0),\qquad F(1,0,0)=(1,1).
+```
+
+Komponen kedua berubah.
+
+Pertahankan $a=1,b=0$; variasikan $u$.
+
+```math
+F(1,0,0)=(1,1),\qquad F(1,0,1)=(0,1).
+```
+
+Komponen kedua sama pada langkah ini. Akan tetapi, masukan mengubah $a'$ dan itu dapat mengubah $b''$ pada langkah berikutnya.
+
+**10.** Jumlah kombinasi maksimum keadaan internal:
+
+```math
+2^5\cdot3=96.
+```
+
+Ada empat kombinasi masukan. Maka maksimum jumlah pasangan:
+
+```math
+96\cdot4=384.
+```
+
+Ini hanya batas kombinatorial. Invariant, keterjangkauan, dan kemampuan menyiapkan keadaan fisik harus diuji terpisah.
+
+#### Rujukan dan batas cakupan
+
+- K2 David J. Chalmers, *On Implementing a Computation*, Minds and Machines 4, hlm. 391–402, DOI [10.1007/BF00974166](https://doi.org/10.1007/BF00974166). Halaman 391–402 ditinjau melalui [naskah jurnal](https://zoo.cs.yale.edu/classes/cs471/13s/13s-papers/chalmers-computation.pdf#page=1). Bagian 2–3 (hlm. 392–396) mendasari pemetaan, perpindahan, dan model kombinatorial; Bagian 4–5 (hlm. 396–402) mendasari batas pembacaan jejak, relasi kausal, serta perbedaan komputasi dengan deskripsi semantik.
+- K3 Gualtiero Piccinini, *Computers*, Pacific Philosophical Quarterly 89 (2008), hlm. 32–73, DOI [10.1111/j.1468-0114.2008.00309.x](https://doi.org/10.1111/j.1468-0114.2008.00309.x). Hlm. 32–36, khususnya Bagian 1, mendasari identitas digit melalui peran fungsional dan pembedaan mekanisme; lihat [PDF institusi penulis](https://profiles.umsl.edu/files/39808593/Computers.pdf). Bagian 3.5, hlm. 46–52, ditinjau pula melalui [salinan lengkap yang diunggah penulis](https://www.researchgate.net/publication/279265687_COMPUTERS); perbedaan komputasi analog dan digital akan dikembangkan pada bagian berikutnya.
+
+Contoh XOR, posisi dan rentang tegangan fiktif, model optik dan fluida, aturan dua komponen, latihan dan pembahasan merupakan konstruksi pedagogis orisinal. Model medium tidak menyatakan bahwa semua benda dari medium tersebut adalah perangkat komputasi.
+
+Bab ini belum menurunkan rangkaian transistor, organisasi prosesor, atau rancangan perangkat elektronik. Pemodelan analog dan hibrida, klasifikasi fungsi mekanistik, gangguan, serta biaya termodinamika mendapat bagian tersendiri.
+
+### Bab 9.1 B — Mekanisme analog, digital dan hibrida
+
+Pada bagian sebelumnya kita menguji apakah perpindahan fisik sesuai dengan aturan abstrak.
+
+Sekarang kita akan menghadapi pertanyaan yang berbeda: apakah setiap benda yang bergerak mengikuti hukum matematika otomatis merupakan komputer?
+
+Kita juga akan mempelajari perangkat yang tidak bekerja dengan deretan simbol digital. Sebagian mekanisme menyelesaikan persoalan melalui besaran fisik yang berubah secara kontinu.
+
+Tujuan kita adalah membedakan jenis mekanisme, memahami batas pengukuran, dan mengetahui kapan sebuah klaim tentang kemampuan komputasi fisik perlu diperiksa lebih jauh.
+
+#### PCO09.04 — Fungsi mekanistis, komputer dan batas penafsiran
+
+##### Mengapa perubahan fisik saja belum cukup?
+
+Ambil dua benda.
+
+Benda pertama adalah sebuah penanda angka yang berpindah menurut aturan penjumlahan ketika diberi masukan. Benda kedua adalah sebuah daun yang jatuh ketika tertiup angin.
+
+Keduanya mempunyai keadaan awal dan keadaan akhir. Keduanya juga dapat dijelaskan melalui model matematika.
+
+Namun kita belum mempunyai alasan untuk menyebut daun tersebut sebuah mesin penjumlahan.
+
+Memang, kita dapat memilih beberapa foto daun dan memberi label 0, 1, 2, dan seterusnya. Pelabelan foto tidak membuktikan bahwa angin dan daun telah membentuk mekanisme penjumlahan yang dapat menerima angka lain.
+
+Perlu dibedakan antara:
+
+- suatu sistem yang mempunyai perilaku matematika;
+- suatu sistem yang dapat dideskripsikan dengan model komputasi;
+- suatu mekanisme yang mempunyai fungsi melakukan komputasi tertentu.
+
+Pembedaan ini membantu kita memahami dua pendekatan filsafat komputasi.
+
+##### Perspektif struktur kausal
+
+Dalam pendekatan Chalmers, kita mencocokkan organisasi perpindahan keadaan fisik dengan organisasi perpindahan keadaan abstrak. Kecocokan itu harus berlaku secara andal untuk alternatif keadaan dan masukan yang diperlukan.
+
+Pendekatan ini cukup luas. Chalmers memperbolehkan sistem fisik memenuhi suatu komputasi yang amat sederhana. Misalnya, suatu abstraksi satu keadaan dapat dipakai pada banyak benda.
+
+Tetapi ia tidak menyamakan itu dengan kemampuan melaksanakan semua komputasi.
+
+Dengan kata lain, beberapa deskripsi sederhana bisa benar sekaligus, tanpa membuat sebuah benda otomatis menjadi komputer serbaguna.
+
+##### Perspektif fungsi mekanistis
+
+Istilah *mekanisme* berasal dari keluarga kata Yunani *mekhane*, alat atau mesin. Dalam penjelasan mekanistis, kita menjawab pertanyaan mengapa suatu kemampuan muncul melalui bagian-bagian perangkat, fungsi masing-masing bagian, serta organisasi interaksi mereka.
+
+Piccinini memakai perspektif ini untuk memilah sistem yang melakukan komputasi dari sistem yang tidak memiliki fungsi komputasional yang relevan.
+
+Misalnya, sebuah perangkat digital yang memproses deretan digit membutuhkan bagian yang dapat membedakan jenis digit dan menjalankan perubahan sesuai aturan. Tidak cukup bagi pengamat untuk menempelkan nama digit pada keadaan tanpa menjelaskan bagaimana bagian perangkat memperlakukannya.
+
+Dalam karya tahun 2008, Piccinini membedakan tiga peran deretan digit:
+
+- **Data:** deretan yang akan diproses.
+- **Instruksi:** deretan yang mengarahkan operasi.
+- **Hasil:** deretan yang menjadi keluaran akhir.
+
+Peran ini dapat berbeda meskipun dua deretan mempunyai bentuk karakter yang sama. Deretan 1010, misalnya, dapat ditafsirkan sebagai angka dalam satu konteks, sedangkan dalam konteks lain berfungsi sebagai instruksi.
+
+Yang membedakan keduanya bukan semata tampilan deretannya. Perlu dipahami bagaimana mesin yang relevan memakai deretan tersebut.
+
+##### Alat bantu, kalkulator, dan komputer
+
+Pertimbangkan tiga contoh.
+
+**Alat bantu hitung:** seorang pengguna memindah penanda satu per satu untuk membantu penjumlahan.
+
+**Kalkulator sederhana:** perangkat dapat melakukan operasi tertentu secara otomatis ketika diberi data dan satu perintah.
+
+**Komputer yang dapat diprogram:** perangkat dapat menerima atau mempunyai pola instruksi yang mengatur rangkaian operasi sendiri.
+
+Perbedaan pentingnya adalah bagaimana rangkaian langkah dikendalikan.
+
+Jika pengguna harus terus menentukan sendiri langkah berikutnya, sebagian pengendalian komputasi terletak pada pengguna. Jika perangkat menjalankan rangkaian instruksi sendiri, mekanisme tersebut menanggung fungsi pengendalian yang berbeda.
+
+Piccinini menyebut batas ini sebagai salah satu aspek penting perbedaan kalkulator biasa dan komputer. Ia membahas keterbatasan operasi primitif, memori, serta kemampuan menyusun operasi menjadi prosedur.
+
+Ini bukan alasan untuk meniadakan kemampuan komputasi kalkulator. Kalkulator tetap dapat melakukan komputasi; kelas kemampuan dan pengendaliannya berbeda.
+
+##### Fungsi fisik, bukan selalu makna manusia
+
+Misalkan sebuah perangkat menerima string dengan salah satu dari dua aturan yang ditentukan oleh bit perintah.
+
+```math
+\begin{aligned}
+c=0&:\quad x\longmapsto x,\\
+c=1&:\quad x\longmapsto \neg x.
+\end{aligned}
+```
+
+Ia dapat menjalankan kedua aturan tanpa mengetahui bahwa pengguna membaca $x=1$ sebagai "lampu hidup".
+
+Dengan demikian kita dapat memisahkan struktur pemrosesan simbol dari penafsiran makna simbol oleh pengguna.
+
+Pemisahan ini berguna saat menilai perangkat baru. Kita tidak harus terlebih dahulu membuktikan bahwa perangkat memahami bahasa manusia untuk membuktikan bahwa ia mengubah suatu string sesuai aturan.
+
+Namun pembedaan ini tidak menyatakan bahwa makna sama sekali tidak berguna. Makna justru membantu pengguna menentukan data, tujuan, dan apakah hasil bermanfaat.
+
+##### Dapat diprogram, serbaguna dan universal
+
+Perangkat yang mempunyai beberapa pengaturan belum tentu merupakan komputer universal.
+
+Misalnya, satu model mesin dapat memilih antara operasi tambah satu dan kurangi satu pada bilangan di dalam rentang terbatas.
+
+Ia memiliki variasi tugas. Tetapi belum ada bukti bahwa ia dapat menyimulasikan setiap algoritma yang dapat dijalankan mesin Turing.
+
+Perlu kita pisahkan:
+
+- dapat diatur atau dikonfigurasi untuk beberapa tugas;
+- dapat menjalankan program yang tersusun dari instruksi;
+- dapat menyimulasikan kelas komputasi universal dalam model ideal dengan asumsi sumber daya tertentu.
+
+Istilah *universal* berakar pada gagasan keseluruhan, dari Latin *universus*. Di teori komputasi, cakupan "keseluruhan" itu ditentukan secara matematis, tidak berarti semua tugas yang dapat kita bayangkan secara bebas.
+
+Bahkan komputer nyata yang mengimplementasikan model komputasi umum memiliki memori dan waktu terbatas.
+
+##### Menghindari kesimpulan terlalu luas
+
+Pandangan yang menganggap setiap proses fisik sebagai komputasi, dalam pengertian tertentu, sering dibahas di bawah istilah *pancomputationalism*. Awalan Yunani *pan-* berarti seluruh atau semua.
+
+Istilah ini mencakup berbagai pendirian; kita tidak akan menyamakannya dengan satu tesis tunggal atau mengumumkan bahwa seluruh perdebatan telah selesai.
+
+Untuk kebutuhan rekayasa, pertanyaan yang lebih terukur ialah apakah mekanisme konkret melakukan komputasi tertentu dalam kondisi yang dijelaskan.
+
+Misalnya, sebuah jam dapat digunakan sebagai sumber informasi waktu. Ia juga dapat memiliki subsistem yang menghitung perpindahan diskret. Tetapi dari fakta bahwa jam mempunyai keadaan fisik kita tidak dapat menyimpulkan bahwa ia merealisasikan algoritma penyortiran data.
+
+Demikian pula sebuah model matematika yang baik tentang air di gelas tidak otomatis menjadikan gelas itu komputer untuk tugas sembarang.
+
+Pendekatan struktur kausal dan pendekatan fungsi mekanistis mempunyai titik temu dalam menolak sekadar pelabelan sembarangan. Tetapi cakupan kriteria keduanya tidak identik, sehingga kita tidak akan menggabungkannya seolah satu definisi yang sama.
+
+#### PCO09.05 — Komputasi analog dan keterbatasan pengukuran
+
+##### Apa yang dimaksud dengan analog?
+
+Kata *analog* berhubungan dengan Yunani *analogos*, yang berarti mempunyai perbandingan atau kesesuaian hubungan.
+
+Dalam model komputasi analog yang diajarkan di sini, besaran fisik terukur dipakai sebagai variabel real yang berubah sesuai aturan.
+
+Misalnya, posisi suatu penanda dapat mewakili nilai numerik melalui faktor skala.
+
+```math
+x=5p.
+```
+
+Jika $p$ diukur dalam sentimeter dan faktor skalanya lima satuan masalah per sentimeter, posisi 2 cm mewakili nilai sepuluh satuan masalah.
+
+Mengapa perlu faktor skala? Variabel matematika dapat mempunyai rentang besar, sedangkan pembawa fisik mempunyai ukuran terbatas.
+
+##### Perbedaan analog dan digital
+
+Suatu model analog mengerjakan transformasi atas besaran yang dimodelkan berubah kontinu. Suatu model digital mengerjakan transformasi atas simbol diskret yang dibedakan oleh mekanisme.
+
+Perbedaan ini tidak ditentukan hanya oleh bahan perangkat.
+
+Sebuah mekanisme berbasis tegangan bisa bekerja sebagai bagian analog bila nilai tegangan terus-menerus dipakai sebagai variabel. Tegangan juga dapat menjadi pembawa digital apabila mekanisme membaca kelas keadaan terpisah, seperti rentang rendah dan tinggi.
+
+Digital tidak berarti bahwa semua besaran fisik di dalam perangkat berubah secara diskret. Analog juga tidak berarti bahwa sebuah perangkat mampu mewakili setiap bilangan real dengan ketelitian tak berhingga.
+
+Perbedaan berada pada bagaimana besaran dipakai dalam organisasi pemrosesan.
+
+Piccinini dalam Bagian 3.5 membedakan perangkat analog menurut transformasi variabel real, sedangkan perangkat digital memproses deretan digit. Ia juga membedakan komputasi analog dari sekadar membuat model yang menyerupai suatu sistem.
+
+Contohnya, sebuah miniatur jembatan dapat membantu mempelajari struktur jembatan. Belum tentu miniatur itu adalah perangkat analog yang secara terorganisasi mengerjakan operasi matematika tertentu.
+
+##### Blok integrasi
+
+Kita akan memakai komponen ideal berupa integrator. Istilah integrasi berakar dari Latin *integer*, utuh. Dalam kalkulus, integral mengakumulasikan kontribusi suatu fungsi sepanjang sebuah interval.
+
+Definisikan sebuah blok yang menerima fungsi $v(t)$ dan mempunyai keluaran $y(t)$ dengan nilai awal $y_0$.
+
+```math
+y(t)=y_0+\int_0^t v(s)\,ds.
+```
+
+Jika $v$ kontinu, Teorema Dasar Kalkulus memberi:
+
+```math
+y'(t)=v(t).
+```
+
+Dengan demikian, integrator dapat merealisasikan hubungan diferensial tanpa harus menyimpan setiap sampel dalam bentuk digit.
+
+**Contoh.** Ambil $v(t)=3$ dan $y_0=2$.
+
+```math
+\begin{aligned}
+y(t)&=2+\int_0^t3\,ds\\
+&=2+3t.
+\end{aligned}
+```
+
+Pada waktu $t=4$, keluarannya 14 satuan.
+
+Ini adalah hasil model matematika ideal. Perangkat nyata hanya dapat merealisasikan hasil dalam rentang operasi dan batas kesalahan yang ditentukan.
+
+##### Operasi dasar analog
+
+Beberapa blok ideal yang relevan:
+
+| Blok | Hubungan keluaran |
+|---|---|
+| Penjumlah | $z=x+y$ |
+| Pengali konstanta | $z=ax$ |
+| Pengali dua variabel | $z=xy$ |
+| Sumber konstanta | $z=c$ |
+| Integrator | $z'(t)=x(t)$ dengan kondisi awal |
+
+Perhatikan bahwa operasi pada besaran fisik memerlukan konsistensi satuan. Jika dua masukan dinyatakan dalam satuan berbeda, kita tidak dapat langsung menjumlahkannya tanpa menentukan konversi yang benar.
+
+Dalam model abstrak yang sudah dinormalisasi, besaran dapat dinyatakan dalam satuan yang telah disepakati.
+
+##### Umpan balik dan persamaan diferensial
+
+Istilah *feedback* atau umpan balik berarti bahwa suatu keluaran kembali memengaruhi masukan atau operasi berikutnya.
+
+Bayangkan model peluruhan:
+
+```math
+y'(t)=-2y(t),\qquad y(0)=4.
+```
+
+Untuk menyatakannya menggunakan blok ideal, bentuk terlebih dahulu masukan integrator:
+
+```math
+v(t)=-2y(t).
+```
+
+Masukkan $v(t)$ ke integrator yang mempunyai kondisi awal 4.
+
+```math
+y(t)=4-2\int_0^t y(s)\,ds.
+```
+
+Keluaran $y(t)$ kembali digunakan untuk menentukan $v(t)$.
+
+Dari kalkulus kita mengetahui bahwa solusi masalah nilai awal ini ialah:
+
+```math
+y(t)=4e^{-2t}.
+```
+
+Verifikasi langsung: pada $t=0$, hasilnya 4. Turunan fungsi adalah $-8e^{-2t}=-2y(t)$.
+
+Jadi model blok dengan integrator dan pengali konstanta dapat mewujudkan persamaan diferensial itu secara ideal.
+
+##### Dua integrator
+
+Ambil model abstrak:
+
+```math
+y''(t)=-y(t),\qquad y(0)=1,\quad y'(0)=0.
+```
+
+Perkenalkan variabel tambahan $v=y'$.
+
+```math
+\begin{aligned}
+y'&=v,\\
+v'&=-y.
+\end{aligned}
+```
+
+Dua integrator dengan kondisi awal yang tepat menghasilkan:
+
+```math
+\begin{aligned}
+y(t)&=1+\int_0^t v(s)\,ds,\\
+v(t)&=-\int_0^t y(s)\,ds.
+\end{aligned}
+```
+
+Kandidat solusi $y(t)=\cos t$, $v(t)=-\sin t$ memenuhi kedua persamaan.
+
+Kita tidak sedang membangun rangkaian fisik. Kita baru menunjukkan hubungan matematis yang harus dipenuhi oleh mekanisme analog yang merealisasikannya.
+
+##### Skala, saturasi dan rentang
+
+Istilah *saturasi* berasal dari Latin *saturare*, memenuhi. Dalam pengukuran atau pemrosesan, saturasi terjadi ketika besaran mencapai batas kemampuan suatu bagian sehingga nilai yang lebih besar atau lebih kecil tidak lagi direalisasikan sesuai fungsi ideal.
+
+Anggap suatu posisi fisik $p$ hanya dapat bergerak pada rentang $[-4,4]$ cm. Pilih pemetaan:
+
+```math
+x=10p.
+```
+
+Rentang nilai matematis yang bisa diwakili adalah $[-40,40]$.
+
+Jika persoalan meminta nilai $x=60$, model posisi ini tidak dapat merealisasikannya tanpa mengganti skala atau medium.
+
+Misalkan kita mengganti faktor menjadi 20 satuan masalah per sentimeter. Rentang menjadi $[-80,80]$.
+
+Kita memperoleh rentang lebih besar. Tetapi jika ketelitian pembacaan posisi tidak berubah, kesalahan nilai yang direkonstruksi turut membesar.
+
+##### Pengaruh kesalahan baca
+
+Jika posisi yang sebenarnya $p$ dibaca sebagai $\widehat p=p+e$ dan $\lvert e\rvert\le 0.02$ cm, maka dengan $x=10p$:
+
+```math
+\begin{aligned}
+\widehat x-x&=10e,\\
+\lvert\widehat x-x\rvert&\le0.2.
+\end{aligned}
+```
+
+Dengan faktor skala 20, batas kesalahan yang sama menjadi $0.4$ satuan masalah.
+
+Oleh sebab itu, memperbesar rentang melalui skala tidak selalu meningkatkan ketelitian.
+
+##### Kesalahan integrasi
+
+Misalkan masukan ideal suatu integrator adalah $v(t)$, sementara masukan yang benar-benar diterima ialah $v(t)+\eta(t)$.
+
+Anggap kedua integrator memiliki keadaan awal yang sama dan $\lvert\eta(t)\rvert\le\varepsilon$ pada interval $[0,T]$.
+
+Perbedaan keluaran pada waktu $t$:
+
+```math
+\widehat y(t)-y(t)
+=\int_0^t\eta(s)\,ds.
+```
+
+Dengan pertidaksamaan segitiga integral:
+
+```math
+\begin{aligned}
+\lvert\widehat y(t)-y(t)\rvert
+&\le\int_0^t\lvert\eta(s)\rvert\,ds\\
+&\le\varepsilon t.
+\end{aligned}
+```
+
+Jika $\varepsilon=0.03$ satuan nilai per satuan waktu dan $t=10$, batas kesalahan keluaran adalah 0.3 satuan nilai.
+
+Ini merupakan batas model yang sangat khusus: integrator ideal menerima gangguan masukan terbatas. Kita belum memasukkan umpan balik, gangguan internal, perubahan parameter, atau saturasi.
+
+Dalam sistem dengan umpan balik, kesalahan dapat tumbuh atau justru mereda tergantung dinamika. Tidak tepat menggeneralisasi batas linear tersebut untuk setiap mekanisme analog.
+
+##### Digital tidak bebas gangguan
+
+Perangkat digital bisa tahan terhadap variasi fisik selama gangguan tidak menyebabkan keadaan keluar dari wilayah sah. Tetapi perangkat digital nyata dapat gagal dan mempunyai kesalahan.
+
+Demikian pula tidak semua perangkat digital membutuhkan satu jam global. Beberapa model menerapkan perubahan diskret ketika peristiwa atau hubungan antarkomponen memenuhi syarat.
+
+Yang membuat operasi bersifat digital dalam bahasan ini adalah pemrosesan simbol diskret, bukan kewajiban menggunakan satu cara penjadwalan waktu tertentu.
+
+Dengan demikian, pernyataan analog versus digital perlu dipakai secara hati-hati. Ia menjelaskan bentuk besaran yang diproses, tidak memberikan jaminan mutlak tentang ketelitian, efisiensi atau reliabilitas.
+
+##### Kekuatan model analog
+
+K3 mengulas peran integrator dan operasi aljabar dalam realisasi kelas persamaan diferensial. Artikel tersebut juga merujuk hasil lebih lanjut tentang fungsi aljabar-diferensial, yakni fungsi yang memenuhi hubungan polinomial antar-fungsi dan turunannya berdasarkan definisi serta kondisi teori tertentu.
+
+Tidak semua rincian hasil teori itu dibuktikan dalam artikel tersebut. Karena itu, kita tidak akan menyatakan bahwa setiap fungsi real bisa dihitung tepat oleh perangkat analog berhingga.
+
+Contoh kelas persamaan yang dapat kita analisis sendiri adalah osilator tadi. Kita mengetahui solusi dan dapat memeriksa hubungan blok matematika dengan solusi.
+
+Bukti itu tidak menunjukkan bahwa perangkat fisik memiliki ketelitian tak terbatas. Ia juga tidak menunjukkan bahwa semua fenomena alam dapat dihitung tepat oleh mesin digital.
+
+Batas model, data awal, ketelitian operasi, dan definisi "dapat dihitung" harus dinyatakan sebelum menilai klaim tersebut.
+
+#### PCO09.06 — Sistem hibrida, kuantisasi dan batas klaim
+
+##### Dua jenis pemrosesan dalam satu sistem
+
+Kata *hibrida* berhubungan dengan Latin *hybrida*, sesuatu yang mempunyai asal atau sifat campuran.
+
+Dalam sistem komputasi hibrida yang kita bahas, pemrosesan analog dan digital berinteraksi melalui batas yang ditentukan.
+
+Bayangkan model pengatur suhu ruangan.
+
+- Sensor menghasilkan besaran yang mewakili suhu secara analog.
+- Bagian pengukur mengubah hasil pengamatan menjadi kode digital.
+- Bagian digital menjalankan aturan berdasarkan kode.
+- Sinyal keluaran mengatur keadaan perangkat model.
+
+Contoh ini bersifat konseptual. Tidak ada spesifikasi teknis pemasangan perangkat.
+
+Menilai sistem hibrida berarti memahami apa yang terjadi pada setiap batas, bukan hanya melihat jumlah komponen digital atau analog.
+
+##### Pengambilan sampel
+
+Kata *sampel* berhubungan dengan kata *sample*, bagian yang diambil sebagai contoh. Pengambilan sampel berarti memilih nilai suatu besaran pada waktu tertentu.
+
+Untuk fungsi analog $x(t)$, ambil waktu:
+
+```math
+t_k=kh,\qquad k=0,1,2,\ldots
+```
+
+Parameter $h$ adalah jarak antara dua waktu pengukuran.
+
+Sampel yang diambil:
+
+```math
+x_k=x(kh).
+```
+
+Misalnya $x(t)=2t+1$ dan $h=0.5$, tiga sampel awal ialah:
+
+```math
+x_0=1,\qquad x_1=2,\qquad x_2=3.
+```
+
+Pengambilan sampel hanya memilih waktu. Ia tidak dengan sendirinya membatasi jumlah kemungkinan nilai dalam sampel.
+
+##### Kuantisasi
+
+Kata *kuantisasi* berasal dari keluarga kata Latin *quantus*, berapa besar atau banyak. Kuantisasi memetakan nilai suatu besaran ke salah satu dari sejumlah tingkat.
+
+Misalkan tingkat yang tersedia berada pada jarak $\Delta>0$. Dalam model pembulatan ke tingkat terdekat, setiap nilai $x$ dipetakan ke bilangan bulat terdekat dari $x/\Delta$, lalu dikalikan kembali dengan $\Delta$.
+
+```math
+Q(x)=\Delta\,\operatorname{round}(x/\Delta).
+```
+
+Di sini $\operatorname{round}$ adalah pembulatan ke bilangan bulat terdekat; kita menentukan aturan bila nilai tepat di tengah.
+
+Jika nilai berada dalam rentang yang dicakup oleh tingkat yang sah dan tidak mengalami saturasi, kesalahan maksimum adalah:
+
+```math
+\lvert Q(x)-x\rvert\le\frac{\Delta}{2}.
+```
+
+**Contoh.** Jika $\Delta=0.25$ dan $x=0.62$:
+
+```math
+0.62/0.25=2.48.
+```
+
+Pembulatan memberi 2, sehingga:
+
+```math
+Q(0.62)=0.50.
+```
+
+Kesalahan absolutnya 0.12. Batas teoretis dalam model ini 0.125, sehingga contoh tersebut sesuai.
+
+##### Jumlah dan jarak tingkat
+
+Misalkan kita memilih rentang $[0,1]$ dengan $N$ tingkat berjarak sama, termasuk 0 dan 1.
+
+Jumlah sela di antara tingkat adalah $N-1$, bukan $N$.
+
+```math
+\Delta=\frac1{N-1}.
+```
+
+Jika menggunakan tiga bit untuk menyimpan indeks tingkat, terdapat $2^3=8$ indeks.
+
+Dengan memakai semua indeks bagi rentang tersebut:
+
+```math
+\Delta=\frac17,
+\qquad
+\text{batas pembulatan}=\frac1{14}.
+```
+
+Ini merupakan salah satu konvensi pengaturan tingkat. Konvensi lain dapat membagi rentang ke dalam sejumlah sel kuantisasi dan memakai titik representatif di tengah masing-masing sel. Rumus jaraknya berbeda.
+
+Yang penting adalah mendefinisikan tingkat, rentang, dan cara pembulatan sebelum menyebut batas kesalahan.
+
+##### Sampel waktu bukan kuantisasi nilai
+
+Dua proses tersebut dapat terjadi secara terpisah.
+
+- Mengambil nilai kontinu setiap satu detik adalah pengambilan sampel.
+- Memetakan tiap nilai ke tingkat yang tersedia adalah kuantisasi.
+
+Jika kita memiliki sampel pada waktu $0,1,2$, apakah kita mengetahui nilai pada $t=0.5$ secara tepat? Belum tentu.
+
+Pertimbangkan dua fungsi:
+
+```math
+f(t)=0,\qquad g(t)=\sin(\pi t).
+```
+
+Keduanya sama pada semua waktu bulat.
+
+```math
+f(k)=g(k)=0,\qquad k\in\mathbb Z.
+```
+
+Namun $g(0.5)=1$, sedangkan $f(0.5)=0$.
+
+Bahkan tanpa kesalahan kuantisasi, sampel pada waktu bulat tidak dapat membedakan kedua fungsi tersebut. Untuk merekonstruksi fungsi dari sampel, dibutuhkan asumsi lebih jauh tentang kelas sinyal.
+
+Kita tidak membuktikan teorema sampling penuh dalam bab ini. Contoh di atas sudah menunjukkan batas kesimpulan yang dapat ditarik dari data diskret saja.
+
+##### Konversi dari dan ke digital
+
+Dalam praktik biasanya dipakai istilah:
+
+- ADC, *analog-to-digital conversion*, konversi dari besaran analog ke kode digital.
+- DAC, *digital-to-analog conversion*, konversi dari kode digital ke besaran analog.
+
+Kedua operasi tidak pada umumnya merupakan invers sempurna dari seluruh rentang kontinu. Banyak nilai analog dapat dipetakan ke kode yang sama.
+
+Ambil tingkat jarak $0.2$. Nilai $0.31$ dan $0.39$ sama-sama dipetakan ke 0.4 oleh aturan pembulatan ke tingkat terdekat.
+
+Jika kita hanya menyimpan kode 0.4, kita tidak dapat mengetahui apakah nilai awalnya 0.31 atau 0.39.
+
+Ini merupakan contoh fungsi yang tidak injektif, yakni beberapa masukan berbeda menghasilkan keluaran yang sama.
+
+Persoalan kehilangan informasi ini akan kita hubungkan dengan bab informasi berikutnya. Pada tahap sekarang, kita baru menyatakan sifat matematis pemetaan.
+
+##### Galat total pada batas hibrida
+
+Anggap nilai sebenarnya $x$ diukur sebagai $x+e_s$ dengan $\lvert e_s\rvert\le0.02$. Hasil pengukuran dikuantisasi dengan jarak tingkat $\Delta=0.1$, dan pembulatan berlangsung tanpa saturasi.
+
+Uraikan kesalahan:
+
+```math
+Q(x+e_s)-x
+=[Q(x+e_s)-(x+e_s)]+e_s.
+```
+
+Maka:
+
+```math
+\begin{aligned}
+\lvert Q(x+e_s)-x\rvert
+&\le\lvert Q(x+e_s)-(x+e_s)\rvert
++\lvert e_s\rvert\\
+&\le0.05+0.02\\
+&=0.07.
+\end{aligned}
+```
+
+Batas ini tidak memerlukan asumsi bahwa kedua kesalahan saling bebas secara probabilitas. Kita memakai pertidaksamaan segitiga atas nilai mutlak.
+
+Kalau kuantisasi mengalami saturasi, bagian pertama dari batas tidak lagi berlaku secara otomatis.
+
+##### Menghubungkan hasil analog dan digital
+
+Kita bisa menggunakan contoh peluruhan dari bagian sebelumnya.
+
+Alih-alih merealisasikan hubungan diferensial secara langsung, pilih suatu aturan diskret sebagai pendekatan:
+
+```math
+y_{n+1}=y_n-2h\,y_n.
+```
+
+Aturan tersebut dikenal sebagai langkah Euler maju, yakni pendekatan berdasarkan turunan awal pada setiap interval kecil. Ia diperkenalkan di sini hanya untuk membandingkan jenis representasi, bukan sebagai metode numerik umum lengkap.
+
+Jika $h=0.1$ dan $y_0=4$:
+
+```math
+\begin{aligned}
+y_1&=(1-0.2)4=3.2,\\
+y_2&=(1-0.2)3.2=2.56.
+\end{aligned}
+```
+
+Pada waktu $t=0.2$, solusi eksak analog ideal ialah:
+
+```math
+y(0.2)=4e^{-0.4}\approx2.68128.
+```
+
+Selisih absolut sekitar 0.12128.
+
+Angka ini berasal dari galat pendekatan diskret dengan langkah tertentu, bahkan seandainya perhitungan angka dilakukan tanpa galat pembulatan.
+
+Galat pendekatan algoritma dan galat realisasi fisik merupakan hal berbeda. Dalam sistem nyata, keduanya bisa hadir sekaligus.
+
+##### Keterbatasan informasi dalam besaran real
+
+Bilangan real dalam matematika dapat memerlukan tak berhingga digit untuk dinyatakan secara lengkap. Besaran fisik yang dipakai sebagai representasi bilangan tidak memberikan akses otomatis kepada seluruh digit itu.
+
+Misalkan sebuah penanda memiliki rentang 0 sampai 1 cm dan pembacaan hanya dibedakan pada sela 0.01 cm.
+
+Tidak mungkin dari satu pembacaan tersebut mengetahui digit ke-100 dari suatu bilangan umum yang diwakili posisi.
+
+Menyatakan bahwa sebuah perangkat memuat angka real tertentu tidak cukup untuk membuktikan bahwa ia dapat menggunakan setiap informasi yang terkandung di dalam angka itu dalam arti matematis.
+
+Karena itu, jika suatu klaim mengatakan mekanisme analog melampaui batas mesin Turing, kita perlu bertanya:
+
+- Bagaimana masukan didefinisikan dan dipersiapkan?
+- Bagaimana keluaran dapat dibaca dengan ketelitian yang dibutuhkan?
+- Apakah diperlukan waktu, energi, atau rentang tak berhingga?
+- Apakah hasil dijamin atau hanya diperoleh dari idealisasi model?
+
+Tidak ada jawaban universal untuk semua model hanya dari fakta bahwa model tersebut menggunakan nilai real.
+
+##### Penyempurnaan model tidak sama dengan jaminan perangkat
+
+Sistem analog bisa efektif untuk jenis transformasi tertentu. Sistem digital bisa lebih mudah menyimpan, menyalin, dan memeriksa simbol diskret berdasarkan rancangan yang tepat. Sistem hibrida dapat menggabungkan keduanya.
+
+Tidak satu pun deskripsi tersebut menyatakan semua perangkat dalam satu kategori selalu lebih unggul daripada kategori lain.
+
+Untuk membuat klaim yang bertanggung jawab, jelaskan tugas, pengkodean dan medium, aturan transformasi, ukuran galat, batas sumber daya, serta hasil uji.
+
+Dengan cara itu kita membawa pertanyaan komputasi dari teori menuju dunia fisik tanpa mengorbankan ketelitian teori.
+
+#### Latihan bertahap
+
+##### A. Mekanisme dan penafsiran
+
+1. Jelaskan perbedaan model matematis suatu benda dan mekanisme yang melaksanakan tugas tertentu.
+2. Apakah pelabelan tiga foto daun cukup membuktikan adanya mesin tiga keadaan tertentu? Beri alasan.
+3. Sebutkan tiga peran string yang dibahas Piccinini.
+4. Apa perbedaan utama pengendalian langkah dalam alat bantu hitung manual dan perangkat yang dapat menjalankan rangkaian sendiri?
+5. Berikan contoh perangkat yang memiliki dua pilihan operasi tetapi belum terbukti universal.
+6. Mengapa kemampuan merealisasikan satu komputasi tidak otomatis berarti dapat merealisasikan setiap komputasi?
+7. Apakah warna pembawa simbol menentukan fungsi logisnya?
+8. Dalam model $c=0$ identitas dan $c=1$ negasi, berapa keluaran untuk $c=0,x=1$?
+9. Hitung keluaran model yang sama untuk $c=1,x=1$.
+10. Mengapa deskripsi mekanistis dan struktural tidak boleh dianggap definisi yang identik?
+
+##### B. Analog dan integral
+
+11. Jika $x=4p$ dengan $p=2.5$, hitung $x$.
+12. Jika $x=6p$ dan $x=15$, hitung $p$.
+13. Untuk $z=3x-2$ dengan $x=4$, hitung $z$.
+14. Untuk $v(t)=2$ dan $y(0)=3$, tentukan $y(t)$ jika $y'=v$.
+15. Hitung hasil soal 14 ketika $t=5$.
+16. Untuk $v(t)=t$ dan $y(0)=1$, tentukan keluaran integrator.
+17. Untuk $v(t)=2t+3$ dan $y(0)=-1$, tentukan keluaran pada $t=2$.
+18. Periksa apakah $y(t)=5e^{-3t}$ memenuhi $y'=-3y$, $y(0)=5$.
+19. Ubah persamaan $y''=-4y$ menjadi sistem dua persamaan orde pertama.
+20. Verifikasi $y(t)=\cos(2t)$ sebagai solusi soal 19 dengan $y(0)=1,y'(0)=0$.
+21. Apa peran umpan balik pada persamaan $y'=-2y$?
+22. Apakah model ideal integrator sendiri membuktikan perangkat fisik dapat menghitung integral dengan galat nol?
+
+##### C. Skala dan kesalahan
+
+23. Jika $p$ berada di $[-3,3]$ cm dan $x=7p$, berapa rentang $x$?
+24. Untuk rentang soal 23, apakah $x=25$ dapat direalisasikan?
+25. Faktor skala minimum positif agar rentang yang sama mencakup $[-60,60]$?
+26. Jika $x=8p$ dan kesalahan baca posisi maksimum 0.05 cm, berapa batas galat $x$?
+27. Jika faktor skala dinaikkan menjadi 16, hitung batas galat baru.
+28. Dengan gangguan integrator yang dibatasi 0.04 per satuan waktu dan waktu 6, hitung batas kesalahan keluaran bila kondisi awal sama.
+29. Jika galat awal maksimum 0.1 ikut dimasukkan pada soal 28, berapa batas total?
+30. Mengapa batas integral sebelumnya tidak otomatis berlaku untuk semua sistem umpan balik?
+31. Berikan contoh bahwa digital tetap dapat mengalami gangguan.
+32. Apakah perangkat digital menurut definisinya selalu memakai satu jam global?
+
+##### D. Sampel, konversi dan kuantisasi
+
+33. Untuk $x(t)=3t-2$ dan $h=0.5$, hitung tiga sampel awal.
+34. Untuk $x(t)=t^2$ dan $h=2$, hitung $x_0,x_1,x_2$.
+35. Dengan tingkat jarak 0.5, hitung $Q(1.22)$.
+36. Dengan tingkat jarak 0.5, hitung $Q(1.31)$.
+37. Hitung galat absolut masing-masing hasil soal 35–36.
+38. Jika ada 16 tingkat berjarak sama termasuk 0 dan 1, berapa jarak tingkat?
+39. Jika memakai lima bit untuk indeks, berapa tingkat maksimum?
+40. Dengan 32 tingkat termasuk 0 dan 1, berapa batas galat pembulatan ke tingkat terdekat?
+41. Dua nilai 0.24 dan 0.26 dikuantisasi ke tingkat jarak 0.2. Hitung hasilnya.
+42. Dari kode hasil soal 41, dapatkah kita membedakan kedua nilai masukan itu?
+43. Untuk fungsi $f(t)=0$ dan $g(t)=\sin(2\pi t)$, bandingkan semua sampel pada waktu bulat.
+44. Pada waktu $t=0.25$, apakah kedua fungsi soal 43 bernilai sama?
+45. Jika galat sensor maksimum 0.015 dan tingkat kuantisasi berjarak 0.08 tanpa saturasi, hitung batas galat total.
+
+##### E. Batas klaim hibrida
+
+46. Jelaskan perbedaan ADC dan DAC.
+47. Mengapa sebuah ADC dengan tingkat terbatas tidak memiliki invers tunggal pada seluruh interval kontinu?
+48. Untuk aturan Euler $y_{n+1}=y_n-2h\,y_n$, $h=0.2,y_0=5$, hitung $y_1,y_2$.
+49. Untuk aturan soal 48, bandingkan $y_2$ dengan solusi eksak $5e^{-2t}$ pada $t=0.4$.
+50. Jelaskan mengapa angka real matematis dengan tak berhingga digit bukan bukti sebuah perangkat fisik dapat mengakses semua digit tersebut.
+
+#### Pembahasan latihan
+
+1. Model matematis mendeskripsikan perilaku benda. Mekanisme yang melaksanakan tugas membutuhkan hubungan antara masukan, bagian-bagian, aturan transformasi, dan hasil yang diperlukan.
+2. Tidak. Label pada foto menunjukkan satu deskripsi jejak, tetapi belum membuktikan hubungan perpindahan yang andal pada kondisi alternatif.
+3. Data, instruksi, hasil.
+4. Pada alat bantu manual, pengguna menentukan operasi berikutnya. Pada perangkat yang menjalankan rangkaian sendiri, pengendalian lebih banyak dilaksanakan oleh organisasi mekanisme.
+5. Perangkat yang hanya menambah satu atau mengurangi satu pada angka 0 sampai 9 mempunyai fungsi terbatas. Tidak ada di sini pembuktian universalitas.
+6. Syarat untuk implementasi setiap komputasi dapat berbeda. Kemampuan mengikuti satu tabel tidak menghasilkan kemampuan mengikuti semua tabel.
+7. Tidak. Warna hanya dapat menjadi pembawa keadaan bila mekanisme mampu membedakan dan menggunakan kode yang relevan.
+8. 1.
+9. 0.
+10. Pendekatan struktur menekankan hubungan perpindahan abstrak dengan hubungan kausal, sedangkan mekanistis menekankan fungsi komponen dan organisasi mekanisme. Keduanya menolak pelabelan sembarang tetapi memiliki kriteria dan cakupan berbeda.
+11. $x=10$.
+12. $p=15/6=2.5$.
+13. $z=10$.
+14. $y(t)=3+2t$.
+15. $y(5)=13$.
+16. Integrasi memberi $y(t)=1+t^2/2$.
+17. $y(t)=-1+t^2+3t$, sehingga $y(2)=9$.
+18. Ya. Turunan $-15e^{-3t}=-3y(t)$ dan nilai awal 5.
+19. Tetapkan $v=y'$. Sistemnya $y'=v$, $v'=-4y$.
+20. Turunan pertama $-2\sin(2t)$ dan turunan kedua $-4\cos(2t)=-4y(t)$. Kondisi awal juga dipenuhi.
+21. Keluaran $y$ menentukan masukan integrator $-2y$; hasil integrasi berikutnya kembali menentukan $y$.
+22. Tidak. Model menetapkan fungsi ideal; perangkat nyata masih memiliki rentang, gangguan, dan ketelitian terbatas.
+23. $[-21,21]$.
+24. Tidak. 25 melampaui batas 21.
+25. $60/3=20$ satuan masalah per cm.
+26. $8\cdot0.05=0.4$.
+27. $16\cdot0.05=0.8$.
+28. $0.04\cdot6=0.24$.
+29. $0.1+0.24=0.34$.
+30. Umpan balik membuat galat dapat memengaruhi masukan berikutnya. Dinamika galat bisa berbeda dari integrator yang hanya menerima gangguan luar terbatas.
+31. Besaran yang seharusnya berada dalam wilayah logis 0 dapat berpindah ke wilayah 1 atau wilayah tak sah akibat gangguan.
+32. Tidak. Simbol diskret juga dapat diproses melalui aturan perubahan berdasarkan kejadian, tanpa satu jam global.
+33. Pada $t=0,0.5,1$, hasilnya $-2,-0.5,1$.
+34. Pada $t=0,2,4$, hasilnya $0,4,16$.
+35. $Q(1.22)=1$ karena tingkat 1 lebih dekat daripada 1.5.
+36. $Q(1.31)=1.5$.
+37. Galat absolut 0.22 dan 0.19. Keduanya tidak melebihi 0.25.
+38. $1/(16-1)=1/15$.
+39. $2^5=32$.
+40. $1/(2\cdot31)=1/62$.
+41. Keduanya menuju 0.2. Untuk 0.26, jarak ke 0.2 adalah 0.06, lebih kecil daripada jarak 0.14 ke 0.4.
+42. Tidak. Kedua nilai menerima kode sama.
+43. Keduanya bernilai 0 pada setiap waktu bulat.
+44. Tidak. $g(0.25)=1$ sedangkan $f(0.25)=0$.
+45. Batas jumlah galat $0.015+0.08/2=0.055$.
+46. ADC mengubah hasil pengukuran analog menjadi kode digital. DAC mengubah kode menjadi besaran keluaran analog yang didefinisikan.
+47. Beberapa nilai berbeda dapat masuk ke tingkat sama. Jadi fungsi tidak injektif; invers tunggal pada seluruh interval tidak ada.
+48. Faktor Euler $1-2h=0.6$, maka $y_1=3,y_2=1.8$.
+49. Solusi eksak $5e^{-0.8}\approx2.24664$. Selisih absolut sekitar 0.44664.
+50. Besaran fisik hanya dapat dipersiapkan, dibedakan, dan dibaca dalam batas kemampuan perangkat. Ketelitian tak berhingga pada matematika tidak otomatis dimiliki pengukuran fisik.
+
+#### Evaluasi mandiri
+
+Nilai setiap soal 4 poin bila langkah dan alasan lengkap. Target 32/40. Jika soal 1, 4, 6, atau 10 belum dapat dijelaskan, ulangi bagian konseptual yang sesuai.
+
+1. Sebuah jam mempunyai keadaan jarum dan sebuah perangkat penyortir menerima deretan digit. Jelaskan mengapa keduanya dapat dideskripsikan matematis tetapi fakta ini tidak membuktikan jam mempunyai fungsi menyortir digit. Bandingkan pendekatan Chalmers dan Piccinini.
+2. Untuk blok integrator dengan masukan $v(t)=4t-1$ dan nilai awal 3, cari $y(t)$ dan $y(2)$.
+3. Nyatakan persamaan $y''=-9y$ sebagai dua persamaan orde pertama. Verifikasi bahwa $y(t)=2\sin(3t)$ merupakan solusi ketika $y(0)=0,y'(0)=6$.
+4. Posisi fisik terbatas pada $[-2,2]$ cm. Bandingkan faktor skala 5 dan 15 untuk rentang masalah serta kesalahan baca maksimum 0.01 cm. Jelaskan pertukaran antara rentang dan ketelitian.
+5. Integrator ideal mempunyai galat awal paling besar 0.07 dan gangguan masukan paling besar 0.03. Derivasikan batas kesalahan setelah lima satuan waktu.
+6. Sebuah pengukuran kontinu $x(t)$ dibaca setiap dua satuan waktu. Tunjukkan bahwa $f(t)=0$ dan $g(t)=\sin(\pi t/2)$ menghasilkan semua sampel sama tetapi mempunyai nilai berbeda di antara sampel.
+7. Delapan tingkat berjarak sama mencakup interval $[0,14]$ termasuk kedua batas. Tentukan jarak tingkat dan batas galat pembulatan, lalu kuantisasi 9.4.
+8. Sistem mempunyai kesalahan sensor maksimum 0.04 dan jarak tingkat kuantisasi 0.2 tanpa saturasi. Turunkan batas galat total dengan pertidaksamaan segitiga. Apa yang berubah jika terjadi saturasi?
+9. Aproksimasi Euler untuk $y'=-2y$ mempunyai $h=0.25,y_0=8$. Hitung hasil tiga langkah dan bandingkan dengan solusi eksak pada $t=0.75$.
+10. Jelaskan mengapa model analog ideal dengan keadaan bilangan real tidak otomatis membuktikan kemampuan fisik melampaui mesin Turing. Sebutkan sekurangnya tiga asumsi yang perlu diperiksa.
+
+#### Pembahasan evaluasi
+
+**1.** Jam dan penyortir sama-sama mempunyai keadaan dan evolusi yang dapat dimodelkan. Namun kemampuan menyortir memerlukan spesifikasi urutan, pemetaan digit, dan aturan perubahan yang benar pada beragam masukan. Dalam kerangka Chalmers, hubungan kausal perlu memenuhi perpindahan abstrak itu secara andal. Dalam kerangka Piccinini, bagian dan fungsi mekanisme perlu menjelaskan pemrosesan string. Tidak cukup memberi label digit pada posisi jarum.
+
+**2.** Integral dengan kondisi awal:
+
+```math
+\begin{aligned}
+y(t)&=3+\int_0^t(4s-1)\,ds\\
+&=3+2t^2-t,\\
+y(2)&=3+8-2=9.
+\end{aligned}
+```
+
+**3.** Perkenalkan $v=y'$.
+
+```math
+y'=v,\qquad v'=-9y.
+```
+
+Untuk kandidat $y(t)=2\sin(3t)$:
+
+```math
+y'(t)=6\cos(3t),
+\qquad
+y''(t)=-18\sin(3t)=-9y(t).
+```
+
+Nilai awalnya $y(0)=0$ dan $y'(0)=6$. Kandidat memenuhi seluruh syarat.
+
+**4.** Faktor 5 merealisasikan rentang $[-10,10]$ dan menghasilkan batas galat $5\cdot0.01=0.05$. Faktor 15 merealisasikan rentang $[-30,30]$ dengan batas galat $0.15$. Rentang tiga kali lebih lebar sekaligus batas galat tiga kali lebih besar bila ketelitian posisi tetap.
+
+**5.** Misalkan galat awal $e_0$ dan gangguan masukan $\eta(s)$.
+
+```math
+\begin{aligned}
+\widehat y(t)-y(t)&=e_0+\int_0^t\eta(s)\,ds,\\
+\lvert\widehat y(t)-y(t)\rvert
+&\le0.07+0.03t.
+\end{aligned}
+```
+
+Pada $t=5$, batasnya $0.07+0.15=0.22$.
+
+**6.** Waktu sampel $t_k=2k$. Maka:
+
+```math
+g(2k)=\sin(\pi k)=0=f(2k).
+```
+
+Tetapi pada $t=1$, $g(1)=1$, sedangkan $f(1)=0$. Data sampel tidak menentukan fungsi di antara titik-titik tersebut tanpa asumsi tambahan.
+
+**7.** Delapan tingkat membentuk tujuh sela.
+
+```math
+\Delta=14/7=2.
+```
+
+Batas galat pembulatan 1. Tingkat terdekat untuk 9.4 ialah 10, dengan galat absolut 0.6.
+
+**8.** Pisahkan kesalahan ukur dan kuantisasi.
+
+```math
+\begin{aligned}
+\lvert Q(x+e_s)-x\rvert
+&\le\lvert Q(x+e_s)-(x+e_s)\rvert+\lvert e_s\rvert\\
+&\le0.2/2+0.04\\
+&=0.14.
+\end{aligned}
+```
+
+Jika terjadi saturasi, syarat bagi batas setengah sela tidak otomatis berlaku. Kita harus mengetahui rentang tingkat dan besar pelampauan.
+
+**9.** Faktor Euler $1-2(0.25)=0.5$.
+
+```math
+y_1=4,\quad y_2=2,\quad y_3=1.
+```
+
+Solusi eksak di $t=0.75$:
+
+```math
+8e^{-1.5}\approx1.78504.
+```
+
+Selisih absolut sekitar 0.78504. Ini galat diskretisasi dalam model yang ideal, bukan pengukuran aktual suatu perangkat.
+
+**10.** Nilai real dalam teori dapat menyimpan informasi matematis tak berhingga. Perangkat fisik belum tentu dapat mempersiapkan masukan dengan ketelitian yang diperlukan, mentransformasikannya tanpa galat, atau membaca keluarannya dengan ketelitian yang sama. Waktu, energi, rentang, dan sifat aturan juga perlu diperiksa. Klaim melampaui model mesin Turing membutuhkan model dan bukti yang mendefinisikan semua syarat, bukan sekadar penggunaan bilangan real.
+
+#### Rujukan dan batas cakupan
+
+- K2 David J. Chalmers, *On Implementing a Computation*, Minds and Machines 4, hlm. 391–402, DOI [10.1007/BF00974166](https://doi.org/10.1007/BF00974166), terutama hlm. 396–402 tentang batas penafsiran, komputasi sederhana, dan beberapa deskripsi kausal; [naskah jurnal](https://zoo.cs.yale.edu/classes/cs471/13s/13s-papers/chalmers-computation.pdf#page=1).
+- K3 Gualtiero Piccinini, *Computers*, Pacific Philosophical Quarterly 89 (2008), hlm. 32–73, DOI [10.1111/j.1468-0114.2008.00309.x](https://doi.org/10.1111/j.1468-0114.2008.00309.x), [PDF institusi](https://profiles.umsl.edu/files/39808593/Computers.pdf). Bagian 1–2 hlm. 34–36 tentang mekanisme dan kalkulator, serta Bagian 3.5 hlm. 46–52 tentang analog, digital, integrator, skala, gangguan, dan hibrida telah ditinjau dari teks primer, termasuk [salinan yang diunggah penulis](https://www.researchgate.net/publication/279265687_COMPUTERS). Awal Bagian 3.6 hlm. 52–53 ditinjau untuk membedakan organisasi pemrosesan dan urutan operasi.
+
+Penjelasan fungsi kalkulator dan organisasi kausal diadaptasi sebagai sintesis pedagogis, bukan persamaan definisi kedua penulis. Penyederhanaan dalam K3 tentang jam digital, ketahanan terhadap gangguan, dan kapasitas analog tidak diangkat menjadi jaminan universal.
+
+Contoh integrator, pembuktian batas galat, penskalaan, model kuantisasi, sampel, Euler, dan semua latihan merupakan konstruksi baru dengan prasyarat kalkulus dari domain matematika. Tidak ada klaim pembuktian teorema sampling umum atau klasifikasi lengkap komputabilitas fungsi real. Rancangan transistor dan arsitektur perangkat ditunda ke domain perangkat keras.
+
+### Bab 11.1 A — Komputasi yang menggunakan pilihan dan peluang
+
+Sebelumnya kita mempelajari mesin deterministik dan nondeterministik. Sekarang kita membedakan pilihan logis, pilihan acak, dan pelaksanaan beberapa pekerjaan secara bersamaan.
+
+Sebuah algoritme probabilistik boleh menghasilkan keputusan berbeda pada masukan yang sama karena bit acaknya berbeda. Namun, kita tetap harus mampu membuktikan sesuatu tentang keputusan itu: peluang salah, biaya, atau keduanya.
+
+#### PCO11.01 — Cabang nondeterministik, acak dan paralel
+
+##### Tiga model, tiga pertanyaan
+
+Bayangkan ada empat sertifikat calon, bernomor 00, 01, 10, dan 11. Pemeriksa hanya menerima 10.
+
+Dalam nondeterminisme, pertanyaan penerimaan adalah apakah terdapat cabang menerima. Karena calon 10 ada, mesin nondeterministik menerima. Tidak ada distribusi probabilitas yang diberikan.
+
+Dalam komputasi acak, ambil dua bit acak independen yang adil. Peluang tepat memilih 10 adalah $1/4$. Jika algoritme menerima hanya ketika sertifikat terpilih benar, peluang menerimanya $1/4$.
+
+Dalam komputasi paralel, empat pekerja dapat memeriksa keempat calon dan menggabungkan hasil dengan OR. Jika masing-masing pemeriksaan memerlukan biaya $t$, kerja total empat pemeriksaan adalah $4t$ ditambah kerja penggabungan. Waktu berlalu dapat lebih kecil jika tersedia cukup pekerja, tetapi kerja tidak menjadi nol.
+
+Istilah *paralel* berasal dari bahasa Yunani *parallēlos*, berjalan di samping satu sama lain. Model paralel mengukur pekerjaan yang bisa berlangsung bersamaan mengikuti ketergantungan data. Detail DAG dan jadwal dibahas setelah bab ini.
+
+Nondeterminisme bukan cara gratis memperbanyak prosesor. Pohon kemungkinan adalah objek matematis, dan menerima berarti ada saksi. Mesin yang mewujudkan pencarian semua $2^n$ calon tetap harus membayar biaya sesuai model yang dipakai.
+
+##### Mengapa mencoba acak tidak menyelesaikan semua pencarian NP
+
+Jika tepat satu dari $2^n$ sertifikat benar, satu tebakan seragam berhasil dengan peluang $2^{-n}$. Dengan $r$ tebakan independen, peluang paling sedikit satu benar adalah
+
+```math
+1-(1-2^{-n})^r.
+```
+
+Dari batas gabungan, peluang tersebut paling besar $r2^{-n}$. Jika $r$ polinomial dalam panjang $n$, batasnya menuju nol.
+
+Ini tidak membuktikan setiap masalah NP mustahil mempunyai algoritme acak efisien. Kita hanya membuktikan keterbatasan strategi menebak sertifikat secara seragam pada contoh tersebut. Strategi lain bisa memanfaatkan struktur masalah.
+
+#### PCO11.02 — Mesin probabilistik dan kelas galat
+
+##### Dari bit adil menuju distribusi
+
+Probabilitas berasal dari Latin *probabilitas*, berkaitan dengan sesuatu yang dapat diterima atau dipercaya. Dalam matematika, maknanya diberikan persis oleh ukuran peluang pada himpunan kejadian, bukan tingkat keyakinan tanpa alasan.
+
+Sebuah mesin Turing probabilistik (PTM) memiliki langkah pilihan acak. Untuk model dasarnya, setiap pilihan menghasilkan bit nol atau satu dengan peluang masing-masing $1/2$, independen dari semua pilihan sebelumnya.
+
+Secara ekuivalen, ia mendapat pita bit acak yang hanya dibaca. Jika mesin selalu berhenti dalam paling banyak $t(n)$ langkah, ia membaca paling banyak $t(n)$ bit. Kita dapat memberikan tepat $r(n)$ bit dengan $r(n)$ batas polinomial yang cukup, dan mengabaikan sisanya. Semua string sepanjang $r(n)$ sama mungkin. Untuk masukan $x$,
+
+```math
+\Pr[M(x)=1]
+=\frac{\#\{u\in\{0,1\}^{r(n)}:M(x;u)=1\}}{2^{r(n)}}.
+```
+
+Cara ini menjelaskan mengapa cabang yang berhenti lebih dini harus mendapat peluang sesuai panjang bit yang dipakai. Kita tidak boleh memberi bobot sama kepada daun pohon keputusan jika kedalamannya berbeda.
+
+Contoh: mesin berhenti menerima bila bit pertama 0. Bila bit pertama 1, mesin membaca bit kedua dan menerima tepat bila bit itu 0. Pohon punya tiga daun: dua menerima dan satu menolak. Peluangnya bukan $2/3$, tetapi
+
+```math
+\frac12+\frac14=\frac34.
+```
+
+##### Galat satu sisi dan dua sisi
+
+Misalkan bahasa $L$ tetap, dan keluaran 1 berarti menerima.
+
+Kelas RP (*randomized polynomial time*) terdiri atas bahasa yang diputus oleh PTM waktu terburuk polinomial dengan:
+
+```math
+x\in L\implies\Pr[M(x)=1]\ge\frac12,
+\qquad
+x\notin L\implies\Pr[M(x)=1]=0.
+```
+
+Untuk masukan tidak, tidak pernah terjadi penerimaan salah. Pada masukan ya, mesin boleh menolak salah. Ambang $1/2$ adalah konvensi yang dapat diperkuat dengan pengulangan.
+
+Kelas coRP menggunakan galat arah sebaliknya:
+
+```math
+x\in L\implies\Pr[M(x)=1]=1,
+\qquad
+x\notin L\implies\Pr[M(x)=1]\le\frac12.
+```
+
+Kelas BPP (*bounded-error probabilistic polynomial time*, galat terbatas) mengizinkan kesalahan di kedua sisi dengan jarak tetap dari peluang tebak $1/2$:
+
+```math
+x\in L\implies\Pr[M(x)=1]\ge\frac23,
+\qquad
+x\notin L\implies\Pr[M(x)=1]\le\frac13.
+```
+
+Waktu terburuk polinomial harus berlaku pada setiap pita acak, bukan hanya pada pita yang menghasilkan keputusan benar.
+
+Pada RP dan coRP, "tidak pernah salah" untuk sisi tertentu berarti probabilitas kesalahan nol. Karena jumlah string acak berhingga dalam waktu terbatas, ini sama dengan tidak adanya string yang menghasilkan kesalahan di sisi tersebut.
+
+Contoh: untuk memeriksa apakah suatu kotak berisi sedikitnya separuh benda merah, mengambil satu benda acak saja belum memberi algoritme RP untuk pertanyaan itu. Satu benda merah bisa ditemukan meski jumlah merah kurang dari separuh. Galat di sisi tidak belum tentu nol. Slogan "acak tetapi biasanya benar" tidak cukup untuk mengklasifikasikan algoritme.
+
+##### ZPP dan perbedaan waktu harapan
+
+ZPP (*zero-error probabilistic polynomial time*) dapat didefinisikan melalui algoritme probabilistik tanpa kesalahan dengan waktu harapan polinomial, berhenti dengan peluang satu. Waktu terburuknya tidak harus terbatas polinomial.
+
+Sebagai ilustrasi, ulangi lemparan dua bit adil sampai muncul 00. Peluang berhasil setiap putaran $1/4$. Harapan jumlah putaran empat. Tidak ada batas tetap pada jumlah putaran: selalu ada probabilitas positif bahwa putaran ke-$1000$ belum berhasil. Namun peluang tidak berhenti selamanya adalah nol.
+
+Ada hubungan:
+
+```math
+ZPP=RP\cap coRP.
+```
+
+**Bukti arah ZPP ke irisan.** Misalkan algoritme benar saat berhenti dan $\mathbb E[T(x)]\le p(n)$ untuk polinomial $p$. Jalankan sampai $\lceil 2p(n)\rceil$ langkah. Ketaksamaan Markov memberi peluang belum selesai paling besar $1/2$. Jika habis batas waktu, keluarkan 0: pada masukan tidak, algoritme tidak pernah menerima, dan pada masukan ya peluang menerima sedikitnya $1/2$. Ini RP. Jika keluaran saat habis waktu diubah menjadi 1, diperoleh coRP.
+
+**Arah irisan ke ZPP.** Punya algoritme RP $A$ dan coRP $B$ bagi bahasa sama. Dalam satu putaran, jalankan keduanya dengan bit acak segar. Jika $A$ menerima, keluarkan 1 dengan pasti benar. Jika $B$ menolak, keluarkan 0 dengan pasti benar. Bila keduanya tidak memberikan keputusan pasti, ulangi.
+
+Pada masukan ya, $A$ memberi keputusan pasti dengan peluang sedikitnya $1/2$ dan $B$ tidak akan menolak. Pada masukan tidak, $B$ memberi keputusan pasti dengan peluang sedikitnya $1/2$ dan $A$ tidak akan menerima. Peluang kegagalan berturut-turut setelah $k$ putaran paling besar $2^{-k}$, maka harapan jumlah putaran paling besar dua. Biaya tiap putaran polinomial, sehingga waktu harapan polinomial dengan galat nol.
+
+##### Relasi kelas
+
+Dengan mengabaikan bit acak, pemutus deterministik polinomial adalah ZPP. Pengulangan tetap dapat menguatkan ambang RP dan coRP hingga memenuhi BPP, seperti akan kita buktikan.
+
+```math
+P\subseteq ZPP\subseteq RP\subseteq NP,\qquad
+ZPP\subseteq coRP\subseteq coNP,
+\qquad RP\cup coRP\subseteq BPP.
+```
+
+Bukti $RP\subseteq NP$: untuk masukan ya ada string bit acak yang menghasilkan penerimaan; panjang string itu polinomial. Pemeriksa menggunakan string tersebut sebagai sertifikat. Pada masukan tidak, tidak ada string penerima. Untuk coRP tukar peran ya dan tidak dan gunakan komplemen.
+
+BPP tertutup terhadap komplemen dengan menukar keluaran penerimaan dan penolakan. Tidak diketahui apakah BPP sama dengan P secara umum. Tidak diketahui juga apakah NP terkandung dalam BPP atau sebaliknya. Jangan menyatakan bahwa peluang kecil merupakan bukti bahwa bahasa tidak dapat diputus.
+
+#### PCO11.03 — Amplifikasi probabilitas dan batas sumber daya
+
+##### Menguatkan keberhasilan satu sisi
+
+Amplifikasi berasal dari bahasa Latin *amplificare*, memperbesar. Yang kita perbesar adalah keberhasilan yang telah memiliki batas peluang tertentu, bukan membuat hasil yang semula tidak diketahui menjadi pasti tanpa bukti.
+
+Untuk RP, ulangi $k$ kali secara independen dan terima bila sedikitnya satu pengulangan menerima. Pada masukan tidak, setiap pengulangan menolak, maka galat tetap nol. Pada masukan ya, probabilitas semua menolak paling besar
+
+```math
+(1/2)^k.
+```
+
+Untuk coRP, gunakan AND: terima hanya jika semua menerima. Kesalahan pada masukan tidak paling besar $2^{-k}$, sedangkan masukan ya tetap selalu menerima.
+
+Untuk target galat $\delta\in(0,1)$, cukup pilih $k=\lceil\log_2(1/\delta)\rceil$. Sebagai contoh galat di bawah $1/100$ tercapai dengan tujuh pengulangan, karena $2^{-7}=1/128$.
+
+Pengulangan harus menggunakan bit independen. Jika semua putaran memakai string acak sama, semua keluaran mungkin sama; pengulangan tidak memperkecil galat.
+
+##### Mayoritas untuk galat dua sisi
+
+Dalam BPP, kita tidak boleh mengambil OR: pada masukan tidak, sedikit penerimaan salah dapat menyebabkan seluruh hasil salah. Kita juga tidak boleh mengambil AND tanpa alasan. Gunakan mayoritas dari sejumlah ganjil putaran independen.
+
+Misalkan $X_i$ adalah indikator galat pada putaran ke-$i$. Untuk masukan yang tetap, $\Pr[X_i=1]\le1/3$. Jika keputusan mayoritas salah, jumlah galat $X=\sum_i X_i$ sedikitnya $k/2$.
+
+Kita dapat membuktikan penurunan eksponensial melalui Markov pada peubah nonnegatif $2^X$:
+
+```math
+\begin{aligned}
+\Pr[X\ge k/2]
+&=\Pr[2^X\ge 2^{k/2}]\\
+&\le \frac{\mathbb E[2^X]}{2^{k/2}}.
+\end{aligned}
+```
+
+Karena $X_i$ bernilai nol atau satu,
+
+```math
+\mathbb E[2^{X_i}]=1+\Pr[X_i=1]\le\frac43.
+```
+
+Independensi memberi hasil kali harapan:
+
+```math
+\Pr[X\ge k/2]\le
+\left(\frac{4}{3\sqrt2}\right)^k.
+```
+
+Konstanta $4/(3\sqrt2)<1$, sebab kuadratnya $8/9$. Jadi pilih $k$ ganjil yang memenuhi
+
+```math
+k\ge \frac{\log(1/\delta)}
+{\log(3\sqrt2/4)}.
+```
+
+Untuk galat paling banyak $1/16$, batas tersebut cukup dengan 49 putaran (karena $(8/9)^{49/2}<1/16$). Ini batas konservatif, bukan jumlah minimum pengulangan.
+
+Jika waktu satu putaran $p(n)$, amplifikasi membutuhkan $O(kp(n)+k)$ langkah pada model biaya yang wajar; pada mesin pita, overhead penyimpanan pencacah memberi faktor polinomial tambahan. Untuk $\delta=2^{-n}$, jumlah putaran $O(n)$ dan waktu tetap polinomial. Bila $\delta$ jauh lebih kecil, misalnya $2^{-2^n}$, jumlah pengulangan dari batas ini dapat eksponensial; tidak semua tuntutan presisi gratis.
+
+##### Menutup kelas dan mengaudit perubahan galat
+
+RP dan coRP masing-masing dapat diubah menjadi mesin dengan galat paling banyak $1/3$ memakai dua pengulangan, sehingga berada di BPP.
+
+Jika $A,B\in BPP$, kita dapat memutus $A\cap B$ dengan menjalankan algoritme untuk keduanya setelah galat masing-masing diperkuat sampai paling banyak $1/6$. Ambil AND. Bila kedua keputusan benar, hasil AND juga benar. Peluang sedikitnya satu salah paling besar $1/6+1/6=1/3$ berdasarkan batas gabungan. Bukti untuk gabungan memakai OR dengan alasan sama. Tidak perlu independensi antara dua algoritme untuk batas gabungan, tetapi pengulangan internal untuk amplifikasi memang perlu independensi yang telah ditetapkan.
+
+##### Enumerasi bit acak dan batas ruang
+
+PTM waktu terburuk polinomial membaca paling banyak $r(n)$ bit acak, dengan $r$ polinomial. Pemeriksa deterministik dapat menjalankan mesin untuk setiap string bit dan menghitung banyak penerimaan. Kita tidak perlu menyimpan semua string sekaligus.
+
+Untuk BPP, terima bila lebih dari setengah string memberikan keluaran menerima. Celah antara $1/3$ dan $2/3$ memastikan keputusan benar. Simpan string panjang $r$, pencacah $r+1$ bit dan konfigurasi simulasi yang memerlukan ruang polinomial. Dengan demikian
+
+```math
+BPP\subseteq PSPACE.
+```
+
+Waktu enumerasi dapat eksponensial. Argumen tersebut bukan pembuktian $BPP\subseteq P$.
+
+Jika sebuah mesin memakai sumber acak yang tidak independen, sumber itu harus dimodelkan tersendiri. Pembuktian berdasarkan bit adil independen tidak otomatis berlaku pada pengukuran keluaran generator tertentu. Kita membedakan ideal matematis dan implementasi fisik.
+
+#### PCO11.04 — Fingerprint polinomial dan pengujian identitas
+
+##### Membandingkan representasi tanpa ekspansi
+
+Fingerprint berarti sidik jari: ringkasan pendek yang digunakan untuk membedakan objek. Dalam pembahasan ini, ringkasan adalah nilai polinomial pada titik acak. Kita membuktikan peluang tabrakan, bukan menduga bahwa objek berbeda pasti memiliki nilai berbeda di setiap titik.
+
+Ambil polinomial $P$ dan $Q$ di atas medan $F$. Ingin diketahui apakah keduanya identik, yakni koefisien setiap monomial sama. Dengan $D=P-Q$, pertanyaannya menjadi apakah $D$ polinomial nol.
+
+Sebagai contoh dalam $\mathbb F_7$ (bilangan modulo tujuh),
+
+```math
+P(x)=(x+1)^2,\qquad Q(x)=x^2+2x+1.
+```
+
+Keduanya identik. Nilai mereka sama di setiap $x$. Untuk polinomial berbeda $P(x)=x^2$ dan $Q(x)=x$, nilai pada $x=0$ dan $x=1$ tetap sama. Jadi kesamaan satu hasil evaluasi tidak membuktikan identitas.
+
+##### Batas akar dan Schwartz–Zippel
+
+Untuk satu variabel, polinomial bukan nol berderajat $d$ pada medan mempunyai paling banyak $d$ akar berbeda. Bukti: jika $a$ akar, teorema faktor memberi $(x-a)$ sebagai pembagi; ulangi untuk setiap akar berbeda. Lebih dari $d$ akar akan menghasilkan pembagi berderajat lebih tinggi daripada polinomial, mustahil.
+
+Untuk beberapa variabel, derajat total berarti maksimum jumlah pangkat pada monomial yang koefisiennya bukan nol. Misalnya $x^3y^2+xy+2$ berderajat total lima.
+
+**Lemma Schwartz–Zippel.** Jika $D\in F[x_1,\ldots,x_m]$ bukan nol dan derajat totalnya paling banyak $d$, dan setiap $a_i$ dipilih secara independen seragam dari himpunan berhingga tak kosong $S\subseteq F$, maka
+
+```math
+\Pr[D(a_1,\ldots,a_m)=0]\le\frac d{|S|}.
+```
+
+Jika pecahan di kanan melebihi satu, batas itu tetap benar tetapi tidak informatif.
+
+Buktikan melalui induksi atas banyak variabel. Kasus satu variabel mengikuti batas akar.
+
+Untuk langkah induksi, tuliskan
+
+```math
+D=\sum_{j=0}^k
+D_j(x_1,\ldots,x_{m-1})x_m^j,\qquad D_k\ne0.
+```
+
+Derajat total $D_k$ paling banyak $d-k$. Menurut hipotesis induksi, peluang bahwa koefisien teratas menjadi nol setelah memilih $a_1,\ldots,a_{m-1}$ paling besar $(d-k)/|S|$.
+
+Jika koefisien teratas tidak nol, polinomial tersisa pada satu variabel berderajat $k$, sehingga peluang nol saat memilih $a_m$ paling besar $k/|S|$. Pada kejadian koefisien teratas nol, batasi peluang lanjutan dengan satu. Gabungan kedua kejadian memberi
+
+```math
+\Pr[D(a)=0]\le
+\frac{d-k}{|S|}+\frac{k}{|S|}
+=\frac d{|S|}.
+```
+
+Kasus polinomial konstan tak nol mempunyai peluang nol sama dengan nol, sesuai batas $d=0$.
+
+##### Algoritme PIT dan arah galat
+
+PIT adalah *polynomial identity testing*, pengujian apakah polinomial yang disajikan secara ringkas identik nol. Misalkan derajat total dibatasi $d$ dan evaluasi polinomial pada titik dapat dilakukan dalam waktu polinomial dalam ukuran representasi. Pilih $S$ berukuran paling sedikit $3d$ untuk $d>0$.
+
+- Jika evaluasi bukan nol, jawab "tidak identik nol". Ini pasti benar.
+- Jika evaluasi nol, jawab "identik nol". Jika polinomial sebenarnya bukan nol, peluang jawaban salah paling besar $1/3$.
+
+Jadi bahasa identitas nol memiliki galat coRP dalam model yang menyediakan evaluasi, medan dan pemilihan titik dengan biaya yang dinyatakan. Bahasa bukan nol memiliki galat RP. Jika derajat $d=0$, evaluasi sekali sudah cukup.
+
+Penting: polinomial bisa memiliki derajat eksponensial dalam ukuran rangkaian aritmetika yang memakai pemangkatan berulang lewat perkalian. Batas ukuran bit medan dan biaya evaluasi harus dihitung. Kita tidak membuktikan PIT umum dengan sekadar memperlakukan bilangan atau medan arbitrer sebagai operasi unit-cost. Contoh berikut memiliki derajat terikat polinomial dan medan terbangun secara eksplisit.
+
+##### Mengambil sampel medan tanpa bias
+
+Untuk medan prima $\mathbb F_q$, bit acak sebanyak $k=\lceil\log_2 q\rceil$ memberi bilangan dalam $[0,2^k-1]$. Mengambil sisa modulo $q$ menghasilkan distribusi tidak seragam jika $q$ tidak membagi $2^k$.
+
+Contoh $q=5$: tiga bit memberikan delapan hasil; setelah modulo lima, residu 0,1,2 masing-masing muncul dua kali, 3,4 masing-masing sekali.
+
+Ada beberapa solusi yang sah:
+
+1. Gunakan medan GF$(2^k)$ yang disajikan oleh polinomial irreducible berderajat $k$ atas GF$(2)$; setiap string $k$ bit adalah satu unsur berbeda. Pastikan medannya memang disediakan atau dibangun dengan biaya yang diperhitungkan.
+2. Gunakan himpunan bagian $S$ yang ukurannya pangkat dua dalam medan prima cukup besar. Ambil $2^k\ge3d$ terkecil, lalu pilih prima $q\ge2^k$. Teorema Bertrand menjamin adanya prima di bawah $2\cdot2^k$ untuk $2^k>1$. Dengan $d$ yang polinomial dalam ukuran masukan, pencarian prima melalui uji pembagi hingga akar juga berbiaya polinomial, walaupun bukan metode paling cepat. Pilih $S=\{0,\ldots,2^k-1\}$; tepat $k$ bit memberikan distribusi seragam.
+3. Lakukan rejection sampling: jika bilangan $k$ bit di luar $0,\ldots,q-1$, coba lagi. Ini memberi sebaran seragam saat berhasil, dengan peluang gagal per tebakan kurang dari $1/2$. Untuk waktu terburuk polinomial, batasi jumlah percobaan dan tangani kegagalan eksplisit. Pada PIT identitas, bila pengambilan sampel gagal, jawab "identik" agar masukan identik tetap selalu diterima; tambahkan peluang gagal ke batas galat. Jangan mengklaim prosedur mencoba tanpa batas memenuhi syarat BPP waktu terburuk.
+
+Skema himpunan bagian memanfaatkan versi lemma Schwartz–Zippel untuk sembarang himpunan $S\subseteq F$, sehingga tidak perlu memilih dari seluruh medan.
+
+##### Program bercabang yang membaca setiap bit sekali
+
+Sebuah branching program adalah DAG dengan simpul internal berlabel variabel, dua busur keluar bertanda 0 dan 1, serta daun menerima atau menolak. Pada penetapan Boolean, ikuti tepat satu busur sesuai nilai variabel sampai daun. Program read-once (ROBP) tidak membaca variabel yang sama dua kali sepanjang satu lintasan dari akar ke daun; urutan baca boleh berbeda antarlintasan.
+
+Mengapa pengujian ekuivalensi sekadar mencoba penetapan Boolean acak bisa lambat? Ambil fungsi yang hanya benar pada kata semua satu dan fungsi konstan nol. Pada $m$ bit, probabilitas menemukan perbedaan pada satu sampel seragam hanya $2^{-m}$. Kita ingin fingerprint yang memakai struktur program.
+
+Arithmetisasi adalah pengubahan struktur logis menjadi ekspresi aljabar. Untuk simpul berlabel $x_i$, definisikan nilai polinomialnya dari anak 0 dan anak 1:
+
+```math
+P_v=(1-x_i)P_{v_0}+x_iP_{v_1}.
+```
+
+Daun menerima bernilai 1, daun menolak bernilai 0. Pada titik Boolean, faktor $1-x_i$ dan $x_i$ memilih tepat satu cabang, sehingga polinomial memberikan keluaran logis yang sama.
+
+Jika setiap jalur read-once, setiap produk faktor sepanjang lintasan memuat tiap variabel paling banyak satu kali. Ekspansi jumlah produk lintasan menuju daun menerima menghasilkan polinomial multilinear (pangkat tiap variabel paling banyak satu), berderajat total paling banyak $m$. DAG dapat dievaluasi dari daun ke akar dalam waktu polinomial tanpa menuliskan ekspansinya.
+
+Contoh program menguji $x$, jika 0 langsung menolak; jika 1 menguji $y$ dan menerima tepat jika $y=0$. Polinomialnya $x(1-y)$. Program kedua menguji $y$ dahulu, jika 1 menolak; jika 0 menguji $x$ dan menerima tepat jika $x=1$. Polinomialnya $(1-y)x$; keduanya identik.
+
+Untuk program yang membaca $x$ dua kali sepanjang lintasan, mungkin muncul $x(1-x)$ yang bernilai nol untuk semua titik Boolean tetapi bukan polinomial nol. Karena itu batas read-once penting.
+
+##### Mengapa multilinearitas memadai
+
+Kita buktikan polinomial multilinear ditentukan unik oleh nilainya pada semua titik Boolean, selama medan memiliki $0\ne1$.
+
+Andaikan polinomial multilinear $D$ bernilai nol pada semua titik Boolean. Untuk satu variabel, $D=a+bx$. Evaluasi di 0 memberi $a=0$, evaluasi di 1 memberi $b=0$.
+
+Untuk langkah induksi, tulis
+
+```math
+D(x_1,\ldots,x_m)=
+A(x_1,\ldots,x_{m-1})
++x_mB(x_1,\ldots,x_{m-1}).
+```
+
+Pada semua titik Boolean dengan $x_m=0$, $A$ bernilai nol, jadi $A$ polinomial nol berdasarkan induksi. Pada semua titik dengan $x_m=1$, $A+B=B$ juga bernilai nol, jadi $B$ nol. Maka $D$ polinomial nol.
+
+Dua ROBP ekuivalen jika dan hanya jika dua polinomial multilinear akar identik. Selisihnya memiliki derajat total paling banyak jumlah variabel $m$. Dengan memilih medan dan himpunan sampel sesuai batas $3m$, evaluasi DAG dan lemma Schwartz–Zippel memberi algoritme coRP untuk ekuivalensi ROBP; komplemennya (ketidakekuivalenan) ada di RP. Dalam konstruksi ini, $m$ tidak melebihi ukuran eksplisit gabungan program setelah menomori ulang variabel yang benar-benar muncul.
+
+Untuk DAG dengan penggabungan jalur, rekursi anak di atas adalah benar karena penetapan Boolean memilih satu cabang. Jangan menyimpulkan operasi OR sembarang pada aritmetisasi selalu boleh diganti dengan penjumlahan: untuk dua bit yang keduanya satu, $1+1$ tidak selalu sama dengan satu. Faktor pemilih diperlukan.
+
+#### Kredit sumber
+
+- Michael Sipser, MIT OpenCourseWare, 18.404J Theory of Computation, Fall 2020, [Lecture 23](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/44f3286933ae429ff3cd163e8181ee46_MIT18_404f20_lec23.pdf), PDF pp. 2–4 dan 5–10: mesin probabilistik, BPP, pengulangan, program bercabang dan masalah ekuivalensi.
+- [Lecture 24](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/cbfe4302bc8bfa4dca3c3bfcfd4661a8_MIT18_404f20_lec24.pdf), PDF pp. 3–10: multilinearitas, evaluasi DAG, identitas polinomial di medan berhingga dan batas derajat.
+- [Lecture 14](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/45e2fd621349cfd7c9faf93a6ba134a3_MIT18_404f20_lec14.pdf), PDF pp. 3–6: hubungan nondeterminisme dan sertifikat NP.
+
+Definisi RP/coRP/ZPP, bukti amplifikasi, detail sampling, contoh dan latihan dirumuskan mandiri sebagai pengembangan pedagogis atas sumber. Kita tidak menganggap semua cabang komputasi adalah peluang, dan tidak mengklaim bahwa PIT umum telah diselesaikan secara deterministik dalam waktu polinomial.
+
+#### Latihan bertingkat
+
+##### Pilihan dan probabilitas
+
+1. NTM mempunyai delapan cabang, satu menerima. Apakah masukan diterima?
+2. PTM memilih salah satu dari delapan cabang itu secara seragam. Berapa peluang menerima?
+3. Jika satu dari $2^{10}$ calon sertifikat benar, berapa peluang satu tebakan seragam berhasil?
+4. Berikan batas atas peluang sukses tiga tebakan pada soal 3.
+5. Jika dua tebakan independen pada masalah dengan satu dari empat calon benar, berapa peluang sedikitnya satu berhasil?
+6. Empat pekerja memeriksa empat calon; tiap pemeriksaan memerlukan 15 langkah. Berapa kerja total sebelum penggabungan?
+7. Mesin menerima bila dua bit pertama berbeda. Hitung peluangnya.
+8. Mesin menerima bila bit pertama 1; bila 0, baca dua bit tambahan dan terima hanya bila keduanya 0. Berapa peluang menerima?
+9. Mengapa banyak daun menerima dibagi banyak daun keseluruhan tidak selalu merupakan peluang menerima?
+10. Sebuah mesin mempunyai batas tujuh bit acak. Berapa string sama mungkin yang bisa dipakai untuk menghitung peluang secara tepat?
+
+##### Kelas galat
+
+11. Untuk masukan ya, PTM menerima paling sedikit $0{,}7$, dan masukan tidak tidak pernah diterima. Kelas mana dari RP, coRP, BPP yang terjamin?
+12. Untuk masukan ya selalu menerima, masukan tidak diterima paling banyak $0{,}4$. Apakah definisi langsung coRP dipenuhi?
+13. Ulangi soal 12: apakah definisi langsung BPP dengan ambang $1/3$ dipenuhi oleh mesin yang sama?
+14. Masukan ya diterima paling sedikit $0{,}8$, masukan tidak diterima paling banyak $0{,}2$. Kelas yang dijamin langsung?
+15. Pada mesin BPP, apakah satu cabang menerima membuktikan masukan ya?
+16. Pada mesin RP, apakah satu cabang menerima membuktikan masukan ya?
+17. Pada mesin coRP, apakah satu cabang menolak membuktikan masukan tidak?
+18. Untuk mesin yang selalu benar tetapi waktu terburuk tak terbatas, jika waktu harapan polinomial dan berhenti hampir pasti, definisi kelas mana terpenuhi?
+19. Ulangi percobaan dengan peluang sukses $1/8$ sampai berhasil. Berapa harapan jumlah putaran?
+20. Waktu harapan algoritme tanpa galat 120 langkah. Dengan Markov, batas peluang melebihi 480 langkah?
+21. Jelaskan cara membuat mesin RP dari algoritme tanpa galat dengan cutoff dua kali batas waktu harapan.
+22. Jika sebuah bahasa berada di RP, mengapa ia juga berada di NP?
+23. Jika $L\in BPP$, jelaskan mesin untuk $\overline L$.
+
+##### Amplifikasi
+
+24. Mesin RP menerima masukan ya paling sedikit $1/2$. Berapa batas galat setelah empat putaran independen dengan OR?
+25. Untuk coRP, mesin menerima masukan tidak paling banyak $1/2$. Berapa batas peluang menerima salah setelah enam putaran dengan AND?
+26. Berapa putaran RP minimal berdasarkan batas $2^{-k}$ agar galat paling banyak $1/1000$?
+27. Apakah tujuh putaran yang memakai string acak persis sama dapat menjamin galat $2^{-7}$?
+28. Jika BPP mempunyai peluang salah tepat $1/3$, hitung peluang mayoritas salah dari tiga ulangan independen.
+29. Hitung $\mathbb E[2^X]$ untuk indikator galat $X$ dengan peluang salah $1/5$.
+30. Hitung kuadrat konstanta $4/(3\sqrt2)$.
+31. Buktikan konstanta itu kurang dari satu.
+32. Untuk target galat $2^{-n}$, berapa laju pertumbuhan jumlah putaran mayoritas menurut batas eksponensial bab ini?
+33. Dua algoritme BPP untuk bahasa berbeda masing-masing diperkuat sehingga peluang salah paling banyak $1/10$. Beri batas galat hasil OR.
+34. Apakah batas gabungan itu menuntut kedua algoritme independen?
+35. Sebuah PTM selalu menggunakan paling banyak $r=n^2$ bit acak; berapa string yang perlu dienumerasi untuk keputusan deterministik dengan menghitung peluang penerimaan?
+36. Berapa bit cukup untuk menyimpan hitungan penerimaan lengkap soal 35?
+37. Apakah enumerasi tersebut menunjukkan BPP berada di P? Mengapa?
+
+##### Polinomial dan sampling
+
+38. Dalam $\mathbb F_7$, hitung $3^2+5$.
+39. Dalam $\mathbb F_7$, berapa akar berbeda polinomial $x(x-1)(x-3)$?
+40. Tentukan derajat total $x^4y^2+xy^3+2$ di $\mathbb F_7$.
+41. Tentukan derajat total polinomial konstan tak nol.
+42. Polinomial bukan nol mempunyai derajat total lima; ukuran $S$ tujuh belas. Berapa batas peluang evaluasi nol?
+43. Untuk derajat total paling banyak empat, berapa ukuran minimum $S$ agar batas Schwartz–Zippel paling besar $1/3$?
+44. Jika polinomial bukan nol dan derajatnya dua, $S$ berukuran delapan, berapa batas peluang salah dari dua pengujian independen yang menyatakan identitas hanya bila kedua evaluasi nol?
+45. Untuk medan $\mathbb F_3$, ambil dua bit lalu residu modulo tiga. Hitung distribusi residu.
+46. Dengan dua bit dan rejection sampling untuk $\mathbb F_3$, berapa peluang dua percobaan gagal berturut-turut?
+47. Untuk derajat $d=7$, tentukan pangkat dua minimum yang tidak lebih kecil dari $3d$, jumlah bit sampler dan satu prima yang dapat dipakai.
+48. Mengapa pengujian identitas memakai galat coRP, bukan RP, dengan label "identik" sebagai jawaban ya?
+
+##### Program bercabang
+
+49. Program menguji $x$, menerima pada cabang 0, menolak pada cabang 1. Tuliskan polinomial akar.
+50. Program menguji $x$, cabang 0 memeriksa $y$ dan menerima hanya bila $y=1$, cabang 1 langsung menolak. Tuliskan polinomial.
+51. Bandingkan polinomial $x+y-xy$ dan $1-(1-x)(1-y)$. Identik atau tidak?
+52. Berikan contoh polinomial bukan nol yang bernilai nol pada semua titik Boolean satu variabel.
+53. Apakah polinomial soal 52 multilinear? Jelaskan.
+54. Dua ROBP memiliki $m=20$ variabel berbeda total. Ambil $S$ berukuran 64. Berapa batas peluang evaluasi sama jika program tidak ekuivalen?
+55. Jelaskan alasan evaluasi DAG tidak memerlukan ekspansi semua produk lintasan.
+
+#### Evaluasi mandiri
+
+Nilai empat poin per soal, target 32/40. Utamakan alasan probabilitas, batas biaya dan arah galat, bukan sekadar jawaban numerik.
+
+E1. Ada tepat tiga sertifikat benar di antara 64 calon. Bandingkan semantik penerimaan NTM, peluang PTM satu tebakan, dan batas atas peluang empat tebakan independen. Apakah ini membuktikan semua algoritme acak gagal?
+
+E2. Mesin menggunakan bit pertama. Jika 0, tolak; jika 1, gunakan bit kedua dan terima jika 1; jika bit kedua 0, gunakan bit ketiga dan terima jika 1. Hitung peluang menerima dengan menghitung string panjang tiga dan melalui pohon berbobot.
+
+E3. Berikan bukti $ZPP=RP\cap coRP$, menyebut perbedaan waktu harapan dan waktu terburuk serta perlakuan cutoff.
+
+E4. Mesin BPP memiliki galat $1/3$ terburuk. Untuk lima ulangan independen, hitung peluang mayoritas salah tepat pada kasus ketika peluang salah tiap ulangan tepat $1/3$. Mengapa menggunakan ambang lima ulangan masih menghasilkan mesin waktu polinomial?
+
+E5. Buktikan batas amplifikasi $(4/(3\sqrt2))^k$ dengan Markov dan independensi. Apa yang rusak bila seluruh putaran memakai bit acak yang sama?
+
+E6. Mesin BPP membaca paling banyak $5n^2$ bit dan bekerja dalam ruang $q(n)$ polinomial. Bangun pemutus deterministik ruang polinomial dan jelaskan alasan biaya waktunya tidak otomatis polinomial.
+
+E7. Dalam $\mathbb F_{11}$, ambil polinomial selisih $D(x,y)=x^2(y+1)+xy$ dan $S=\{0,1,\ldots,7\}$. Hitung derajat total, batas galat PIT, dan batas galat setelah tiga ulangan independen. Apakah pemilihan dari $S$ dapat dilakukan dengan bit adil tanpa bias?
+
+E8. Buktikan langkah induksi Schwartz–Zippel untuk polinomial dua variabel $D(x,y)=A(x)y^k+\cdots$ berderajat total $d$ dan $A$ bukan nol. Nyatakan dua kejadian yang dibatasi.
+
+E9. Program pertama menerima bila $x=0$ dan $y=1$ atau bila $x=1$ dan $z=1$. Program kedua membaca $x$ terlebih dahulu lalu memeriksa $y$ atau $z$ sesuai hasil. Nyatakan asumsi bahwa program pertama adalah ekspresi logis, program kedua berupa ROBP; tunjukkan polinomial multilinear yang benar. Apakah cukup satu pasangan nilai acak yang sama untuk membuktikan ekuivalensi?
+
+E10. Seseorang mengatakan: "Ambil bilangan acak 4 bit lalu residu modulo 13 pasti seragam. Evaluasi nol sekali berarti polinomial identik nol. Setelah mencoba sampai berhasil tanpa batas, algoritme pasti waktu terburuk polinomial." Koreksi ketiga klaim dan beri strategi pengambilan sampel yang sah untuk uji identitas satu sisi.
+
+#### Kunci latihan
+
+##### Pilihan dan probabilitas
+
+1. Ya; semantik penerimaan NTM bersifat eksistensial.
+2. $1/8$.
+3. $1/1024$.
+4. Dengan batas gabungan, $3/1024$.
+5. $1-(3/4)^2=7/16$.
+6. $4\cdot15=60$ langkah kerja.
+7. Dua dari empat pilihan (01,10), jadi $1/2$.
+8. $1/2+(1/2)(1/4)=5/8$.
+9. Daun pada kedalaman berbeda memiliki peluang berbeda; rantai $k$ bit tertentu memiliki peluang $2^{-k}$. Hitung bobot daun, bukan hanya jumlahnya.
+10. $2^7=128$ string.
+
+##### Kelas galat
+
+11. RP terjamin dan langsung memenuhi BPP karena $0{,}7\ge2/3$, sisi tidak nol. coRP tidak terjamin karena masukan ya boleh ditolak.
+12. Ya; masukan tidak diterima paling banyak $0{,}4\le1/2$, masukan ya selalu diterima.
+13. Tidak terjamin secara langsung karena $0{,}4>1/3$. Dengan dua ulangan AND, batas salah $0{,}16<1/3$, sehingga bahasa ada di BPP.
+14. BPP langsung. RP dan coRP tidak terjamin karena galat mungkin muncul pada kedua sisi.
+15. Tidak; masukan tidak masih dapat diterima salah.
+16. Ya; penerimaan salah pada masukan tidak mustahil.
+17. Ya; penolakan salah pada masukan ya mustahil.
+18. ZPP.
+19. $1/(1/8)=8$ putaran.
+20. $\Pr[T>480]\le120/480=1/4$.
+21. Jalankan sampai dua kali batas waktu harapan, lalu jika belum selesai, tolak. Peluang timeout paling banyak $1/2$ oleh Markov, penerimaan salah tetap nol pada masukan tidak.
+22. Pilih string acak yang menerima sebagai sertifikat. Panjangnya polinomial dan verifikasi deterministik berupa simulasi satu eksekusi. Pada masukan tidak tidak ada sertifikat penerima.
+23. Pakai mesin yang sama dan tukar keluaran 0 dan 1. Galat pada masing-masing sisi tetap paling banyak $1/3$.
+
+##### Amplifikasi
+
+24. $(1/2)^4=1/16$.
+25. $(1/2)^6=1/64$.
+26. Sepuluh, karena $2^9=512<1000\le1024=2^{10}$.
+27. Tidak; pengulangan yang berkorelasi sempurna dapat memiliki peluang salah awal yang sama untuk semua putaran.
+28. Mayoritas salah bila dua atau tiga galat:
+
+```math
+\binom32(1/3)^2(2/3)+(1/3)^3
+=\frac7{27}.
+```
+
+29. $2(1/5)+1(4/5)=6/5$.
+30. $16/(9\cdot2)=8/9$.
+31. Kuadrat $8/9<1$ dan konstanta positif.
+32. $O(n)$, karena $\log(1/\delta)=n\log2$ dan penyebut logaritma konstanta tetap.
+33. Paling banyak $1/10+1/10=1/5$. Jika keduanya benar, OR benar.
+34. Tidak; batas gabungan berlaku tanpa independensi.
+35. $2^{n^2}$.
+36. $n^2+1$ bit untuk menghitung hingga $2^{n^2}$ inklusif.
+37. Tidak; jumlah string dapat eksponensial. Enumerasi dengan memori yang dipakai ulang membuktikan batas ruang polinomial.
+
+##### Polinomial dan sampling
+
+38. $14\bmod7=0$.
+39. Tiga, yaitu $0,1,3$, berbeda dalam medan tersebut.
+40. Enam, dari monomial $x^4y^2$.
+41. Nol.
+42. $5/17<1/3$.
+43. 12, sebab $4/12=1/3$.
+44. $(2/8)^2=1/16$.
+45. Angka 0,1,2,3 masing-masing peluang $1/4$; modulo tiga memberi residu 0 dengan peluang $1/2$, residu 1 dan 2 masing-masing $1/4$.
+46. Satu percobaan gagal hanya pada angka 3, peluang $1/4$. Dua kegagalan independen: $1/16$.
+47. $2^4=16<21\le32=2^5$. Pakai lima bit, misalnya $\mathbb F_{37}$ dengan $S=\{0,\ldots,31\}$.
+48. Polinomial nol selalu menghasilkan nol sehingga masukan ya tak pernah ditolak. Polinomial bukan nol kadang bernilai nol, sehingga penerimaan salah hanya pada masukan tidak.
+
+##### Program bercabang
+
+49. $(1-x)\cdot1+x\cdot0=1-x$.
+50. $(1-x)y$.
+51. Identik karena $1-(1-x)(1-y)=x+y-xy$.
+52. $x(x-1)$; bernilai nol pada 0 dan 1, tetapi koefisien $x^2$ adalah satu.
+53. Tidak, pangkat $x$ dua.
+54. $20/64=5/16$.
+55. Tarik nilai dari daun ke akar mengikuti urutan topologis terbalik. Setiap simpul dihitung sekali dari nilai dua anak. Banyak lintasan bisa eksponensial tetapi banyak simpul eksplisit terbatas oleh ukuran representasi.
+
+#### Kunci evaluasi
+
+E1. NTM menerima karena ada sertifikat benar. PTM satu tebakan seragam menerima dengan peluang $3/64$. Empat tebakan mempunyai peluang berhasil paling besar $4(3/64)=3/16$; nilai tepatnya $1-(61/64)^4$. Ini batas untuk strategi tersebut, bukan bukti tidak adanya algoritme acak efektif lain.
+
+E2. String panjang tiga yang diterima: 110,111,101, jadi $3/8$. Dalam pohon pilihan, cabang bit pertama 1 dan kedua 1 punya peluang $1/4$; cabang bit pertama 1, kedua 0, ketiga 1 punya peluang $1/8$. Jumlah $3/8$.
+
+E3. Dari ZPP, jika waktu harapan paling banyak $p(n)$, cutoff $\lceil2p(n)\rceil$ memberi peluang belum selesai paling banyak $1/2$. Menolak ketika timeout memberi RP; menerima ketika timeout memberi coRP. Keputusan yang selesai benar karena galat nol. Sebaliknya, jika tersedia mesin RP dan coRP, jalankan keduanya dengan bit baru dalam tiap putaran. Penerimaan RP merupakan bukti ya dan penolakan coRP bukti tidak. Pada sisi mana pun keputusan pasti muncul dengan peluang minimal $1/2$ setiap putaran. Harapan putaran paling banyak dua; waktu harapan polinomial, berhenti hampir pasti, dan tidak pernah memberikan jawaban salah. Jadi ZPP.
+
+E4. Tiga, empat atau lima galat menyebabkan mayoritas salah:
+
+```math
+\begin{aligned}
+\Pr[\text{mayoritas salah}]&=
+\binom53(1/3)^3(2/3)^2\\
+&\quad+\binom54(1/3)^4(2/3)
++(1/3)^5\\
+&=\frac{40+10+1}{243}=\frac{17}{81}.
+\end{aligned}
+```
+
+Lima putaran adalah faktor tetap pada biaya, ditambah biaya penghitung mayoritas; keseluruhan polinomial.
+
+E5. Untuk indikator galat $X_i$, $\mathbb E[2^{X_i}]\le4/3$. Dengan independensi, $\mathbb E[2^{\sum X_i}]=\prod\mathbb E[2^{X_i}]\le(4/3)^k$. Galat mayoritas mensyaratkan $\sum X_i\ge k/2$. Markov pada $2^{\sum X_i}$ memberi pembagian dengan $2^{k/2}$, menghasilkan $(4/(3\sqrt2))^k$. Jika semua putaran memakai bit sama, variabel galat berkorelasi dan faktorisasi harapan tidak berlaku; semua putaran mungkin salah sekaligus dengan peluang sebesar galat awal.
+
+E6. Enumerasi $2^{5n^2}$ string, simulasikan mesin sekali per string, dan simpan jumlah penerimaan pada pencacah $5n^2+1$ bit. Berdasarkan celah BPP, lebih dari separuh menerima tepat untuk masukan ya. Ruang kerja $O(n^2+q(n))$ beserta overhead simulasi polinomial; waktu dapat eksponensial karena enumerasi.
+
+E7. Ekspansi $D=x^2y+x^2+xy$ berderajat total tiga; koefisien teratas bukan nol dalam $\mathbb F_{11}$. Batas salah satu ulangan $3/8$. Tiga ulangan independen dengan keputusan identik bila semua evaluasi nol memberi batas $(3/8)^3=27/512$. $S$ berukuran delapan, sehingga tepat tiga bit memberi unsur seragam.
+
+E8. Karena derajat total $d$, koefisien $A(x)$ mempunyai derajat paling banyak $d-k$. Dengan batas akar satu variabel, $\Pr[A(a)=0]\le(d-k)/|S|$. Kondisional pada $A(a)\ne0$, $D(a,y)$ adalah polinomial berderajat $k$, sehingga peluang $D(a,b)=0$ paling banyak $k/|S|$. Bagi kejadian nol menjadi bagian dengan $A(a)=0$ dan dengan $A(a)\ne0$. Jumlah batas paling besar $(d-k)/|S|+k/|S|=d/|S|$. Independensi memastikan distribusi $b$ tetap seragam setelah memilih $a$.
+
+E9. Polinomialnya $(1-x)y+xz$. Pada $x=0$ nilainya $y$, pada $x=1$ nilainya $z$. Kedua peristiwa pemilih saling eksklusif, jadi penjumlahan benar pada Boolean. Polinomial multilinear ini sama dengan rekursi akar ROBP kedua. Untuk ekspresi logis yang dimaksud, kesetaraan dapat dibuktikan langsung dari dua kasus $x$, tetapi satu evaluasi acak yang sama saja tidak membuktikan identitas polinomial untuk dua program sembarang.
+
+E10. Empat bit menghasilkan 16 angka sama mungkin; modulo 13, residu 0,1,2 muncul dua kali, sisanya sekali. Tidak seragam. Evaluasi nol pada satu titik bisa merupakan akar polinomial bukan nol; peluang kesalahan harus dibatasi melalui derajat dan ukuran himpunan. Percobaan berulang tanpa cutoff dapat mempunyai waktu harapan kecil namun tidak memiliki waktu terburuk terbatas. Strategi: pilih himpunan $S$ berukuran pangkat dua dalam medan yang cukup besar, sehingga bit acak memetakan satu-satu ke unsur $S$. Jika harus memakai rejection sampling pada $\mathbb F_{13}$, tetapkan cutoff untuk tiap koordinat, anggap kegagalan memilih sampel sebagai jawaban identik, dan tambahkan batas peluang kegagalan pada batas Schwartz–Zippel. Pilih cukup besar ukuran medan dan cutoff sehingga total galat tidak melebihi ambang yang dijanjikan.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).
