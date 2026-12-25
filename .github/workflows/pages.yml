@@ -37,6 +37,8 @@ jobs:
         run: python tools/check_calculus_2.py --require-complete
       - name: Check Principles of Computation evidence
         run: python tools/check_principles.py --require-complete
+      - name: Check Representation and Discrete Mathematics evidence
+        run: python tools/check_representation.py
       - name: Assemble and check manuscript
         run: python tools/prepare_site.py --check-book
       - name: Build documentation

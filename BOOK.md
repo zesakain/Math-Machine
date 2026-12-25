@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika selesai sesuai cakupan. Fase komputasi dimulai dari Principles of Computation.*
+*Lima domain matematika dan Principles of Computation selesai sesuai peta. Fase komputasi berlanjut dengan representasi informasi dan matematika diskret.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -217449,6 +217449,4781 @@ IV.e. Contoh pernyataan jujur: "Model ideal yang mengasumsikan konstanta real de
 Catat skor kelompok secara terpisah. Bila skor belum memenuhi ambang, fokus pada unit yang relevan dan kerjakan ulang soal dengan data baru; jangan hanya menghafal jawaban. PCO01–03 menguji definisi, representasi dan bukti dasar; PCO04–07 menguji mesin, bahasa dan ketakterputusan; PCO08–11 menguji sumber daya, fisika, informasi dan model lanjutan; PCO12 serta kasus integratif menguji kemampuan memadukan seluruhnya.
 
 Sumber evaluasi adalah kompetensi aktual pada peta PCO-v1: K1 Turing, K2/K2a Chalmers, K3 Piccinini, K4 Shannon, K5 Computer History Museum, K6 Mathematics for Computer Science, K7 catatan resmi MIT 18.404J, K8 Pitts–Kohn, K9 Shannon 1938, K10 Landauer, K11 Bennett, K12 von Neumann (bagian relevan), K13 CMU Scheduling, K14 Arora–Barak, K15 Watrous IBM Quantum Learning, K16 MIT 6.845, K17 Piccinini 2015, K18 Petzold edisi pertama (sampel yang benar-benar tersedia). Locator dan batas akses dicatat di [COVERAGE.md](books/principles-of-computation/COVERAGE.md) dan [REFERENCES.md](REFERENCES.md). Soal dan kasus seluruhnya baru. Tidak ada klaim pembacaan buku penuh yang tidak tersedia, dan kelulusan ujian tidak mengesahkan klaim perangkat keras yang belum diuji.
+
+## Representation of Information & Discrete Mathematics
+
+[Peta domain](books/representation-and-discrete-math/README.md)
+
+### Bab 1.1 A — Dari pola bit ke bilangan
+
+Pada Principles of Computation kita sudah belajar bahwa keadaan mesin dapat direpresentasikan melalui berbagai medium. Kini kita mempelajari bagaimana bilangan dan simbol disusun menjadi pola berhingga.
+
+Bayangkan empat lampu. Masing-masing memiliki dua keadaan yang dapat dibedakan. Ada enam belas pola. Tetapi sebuah pola belum mengatakan apakah ia merupakan bilangan, huruf, instruksi, atau empat pilihan terpisah.
+
+Kita perlu menentukan interpretasinya.
+
+#### RDI01.01 — Bit, pola, nilai dan kapasitas representasi
+
+##### Objek berbeda dari pembawa
+
+Kata 1011 merupakan rangkaian simbol. Kita dapat menyimpannya melalui empat kartu, empat posisi register, atau empat sinyal berurutan.
+
+Kata *bit* merupakan pemendekan *binary digit*, digit biner. Shannon dalam makalah 1948 mengaitkan istilah ini dengan John Tukey. Pada PCO kita telah belajar ukuran informasi; di sini satu bit menyediakan dua pilihan diskret.
+
+Bit bukan tegangan tertentu. Perangkat konkret harus menentukan bagaimana keadaan fisik dibaca, termasuk batas tegangan dan waktu pembacaan. Kita tidak menduga detail kelistrikan dari simbol matematika.
+
+Pola 1011 sebagai bilangan unsigned empat bit mewakili 11. Sebagai signed two's complement empat bit, pola yang sama mewakili −5. Kita akan menurunkan interpretasi kedua di Bab 2.
+
+Polanya sama. Nilainya berbeda karena fungsi interpretasinya berbeda.
+
+##### Kata panjang tetap
+
+Definisikan:
+
+```math
+\mathcal B_n=\{0,1\}^n.
+```
+
+Himpunan ini memuat semua kata biner panjang n. Kata 0101 termasuk $\mathcal B_4$, bukan $\mathcal B_3$. Ada satu kata kosong dalam $\mathcal B_0$.
+
+Bukti jumlah pola:
+
+1. Untuk n=0 ada satu kata, yaitu $2^0$.
+2. Setiap kata panjang n mempunyai dua perluasan berbeda: tambahkan 0 atau 1.
+3. Perluasan dari kata awal berbeda tidak bertabrakan.
+4. Maka jumlah kata panjang n+1 ialah dua kali jumlah sebelumnya.
+
+Induksi memberikan:
+
+```math
+|\mathcal B_n|=2^n.
+```
+
+Jika ingin mengodekan M objek berbeda tanpa ambiguitas menggunakan lebar tetap, diperlukan n dengan $2^n\ge M$, karena sebuah fungsi injektif tidak bisa memetakan lebih banyak objek ke pola lebih sedikit.
+
+Untuk M≥1, nilai n minimal adalah:
+
+```math
+n=\lceil\log_2 M\rceil.
+```
+
+Langit-langit $\lceil x\rceil$ berarti bilangan bulat terkecil yang tidak lebih kecil dari x.
+
+Contoh 37 keadaan: 5 bit memberi 32 pola, kurang. 6 bit memberi 64, cukup, menyisakan 27 pola. Pola sisa dapat dianggap tidak sah atau cadangan.
+
+Satu objek hanya membutuhkan nol bit untuk pembedaan dalam model ideal. Implementasi dapat memilih tetap menggunakan satu slot karena bentuk format. Itu keputusan berbeda.
+
+##### Bit, byte, octet, word
+
+*Octet* merujuk pada delapan unsur. Dalam protokol yang menuntut tepat delapan bit, istilah octet membantu menghindari ambiguitas byte.
+
+Dalam bab ini byte berarti delapan bit kecuali dinyatakan lain. C memungkinkan ukuran byte yang ditentukan implementasi; detail standar bahasa dibahas nanti.
+
+Nibble lazimnya empat bit. Word dapat berarti satu kata simbol atau satuan yang terkait dengan arsitektur; tidak selalu sama panjang antarperangkat.
+
+Dalam RV32I versi 2.1 (spesifikasi RISC-V 20240411), register general-purpose berlebar 32 bit. Ini fakta spesifikasi arsitektur, bukan pernyataan jumlah transistor yang digunakan untuk menyimpan satu bit.
+
+Satu octet memiliki 256 pola. Tiga octet memiliki 24 bit dan $2^{24}$ pola. Tidak berarti satu register 32 bit selalu menyimpan 32 karakter.
+
+##### Bobot, posisi dan keadaan fisik
+
+Untuk numeral biner sepanjang n, kita menomori digit dari sisi kanan, mulai dari 0.
+
+*Most significant bit* (MSB) adalah posisi berbobot terbesar. *Least significant bit* (LSB) adalah posisi berbobot terkecil. Ini menyangkut interpretasi nilai, bukan sejak awal menentukan alamat memori atau urutan pengiriman byte.
+
+Kata 00101 dan 101 berbeda panjang sebagai data. Jika keduanya diinterpretasikan unsigned, nilai sama. Dalam format jaringan atau record tetap, panjang dapat penting.
+
+**Batas pengetahuan.** Kapasitas $2^n$ merupakan model ketika setiap kombinasi bit tersedia dan dapat dibedakan. Perangkat nyata dapat mempunyai pola terlarang atau kondisi pembacaan yang gagal. Tidak ada kesimpulan tentang energi, latensi atau reliabilitas dari kapasitas bit saja.
+
+#### RDI01.02 — Sistem posisional dan nilai suatu digit
+
+##### Mengapa posisi mengubah arti?
+
+Bilangan desimal 302 berarti:
+
+```math
+302=3\cdot10^2+0\cdot10^1+2\cdot10^0.
+```
+
+Digit 3 mempunyai bobot ratusan, 0 bobot puluhan, dan 2 bobot satuan.
+
+Istilah *radix* berasal dari Latin yang berarti akar atau dasar. Dalam sistem posisional, radix adalah basis.
+
+Untuk bilangan bulat b≥2, digit yang sah bernilai 0 sampai b−1. Nilai kata n digit adalah:
+
+```math
+V_b(d_{n-1}\cdots d_1d_0)=\sum_{i=0}^{n-1}d_i b^i.
+```
+
+Huruf d_i adalah nilai digit. Glyph pencetak digit tidak harus sama dengan nilai desimal satu karakter. Dalam heksadesimal kita memakai A sampai F untuk nilai 10 sampai 15.
+
+##### Membaca numeral
+
+Contoh:
+
+```math
+\begin{aligned}
+101101_2
+&=1\cdot2^5+0\cdot2^4+1\cdot2^3\\
+&\quad+1\cdot2^2+0\cdot2+1\\
+&=32+8+4+1=45.
+\end{aligned}
+```
+
+Numeral $304_5=3\cdot25+4=79$. Namun $305_5$ tidak sah karena digit 5 bukan anggota alfabet digit basis 5.
+
+Numeral $\mathrm{2C}_{16}=2\cdot16+12=44$.
+
+Nilai abstrak 44 dapat ditulis dengan numeral yang berbeda sesuai basis. Notasi basis menyatakan bagaimana digit ditafsirkan.
+
+##### Nilai maksimum lebar tetap
+
+Jika setiap digit bernilai b−1:
+
+```math
+\begin{aligned}
+V_{\max}
+&=(b-1)\sum_{i=0}^{n-1}b^i\\
+&=(b-1)\frac{b^n-1}{b-1}\\
+&=b^n-1.
+\end{aligned}
+```
+
+Empat bit biner mempunyai nilai maksimum 15, bukan 16. Jumlah pola adalah 16 karena interval memuat nol hingga lima belas.
+
+##### Keunikan representasi
+
+Andaikan dua kata panjang n berbeda memiliki nilai sama. Pilih j, posisi tertinggi dengan digit berbeda.
+
+Selisih mutlak kontribusi posisi j minimal $b^j$. Seluruh posisi lebih rendah dapat memberi selisih paling besar:
+
+```math
+(b-1)\sum_{i=0}^{j-1}b^i=b^j-1.
+```
+
+Karena bagian bawah lebih kecil dari selisih minimal bagian atas, pembatalan total mustahil. Nilai kedua kata berbeda.
+
+Ada $b^n$ kata panjang n, dan tepat $b^n$ nilai dalam interval 0 hingga $b^n-1$. Fungsi nilai bijektif: setiap nilai mendapatkan tepat satu kata panjang n.
+
+Jika lebar tidak ditetapkan, nol di depan dapat ditambahkan tanpa mengubah nilai. Bentuk numeral kanonis membuang nol depan, dengan pengecualian numeral nol sendiri tetap ditulis 0.
+
+##### Membandingkan dua kata
+
+Bukti posisi tertinggi tadi menjelaskan perbandingan leksikografis. Untuk numeral panjang sama, jika alfabet digit disusun menurut nilainya, digit pertama yang berbeda dari kiri langsung menentukan perbandingan nilai.
+
+Contoh: 01111 lebih kecil dari 10000 karena digit berbobot tertinggi berbeda.
+
+Syarat lebar sama penting. Teks "9" dan "10" dalam urutan karakter biasa dapat menghasilkan urutan berlawanan dengan urutan nilai 9<10.
+
+Maka pengurutan teks tidak otomatis merupakan pengurutan numerik. Kita harus mengetahui alfabet, basis, dan format panjangnya.
+
+#### RDI01.03 — Konversi basis dengan pembagian Euclid dan Horner
+
+##### Dari bilangan menuju digit
+
+Teorema pembagian di K6 §8.1.2 menyatakan bahwa setiap N bilangan bulat dan b>0 memiliki pasangan unik q,r:
+
+```math
+N=bq+r,\qquad 0\le r<b.
+```
+
+r adalah sisa Euclidean. Untuk N≥0 dan b≥2, ketika N positif kita mempunyai q<N. Pengulangan pembagian pasti mencapai nol.
+
+Mengapa sisa pertama adalah digit terendah? Semua bobot digit di atas posisi 0 adalah kelipatan b. Ketika dibagi b, yang tersisa hanyalah digit posisi 0.
+
+##### Konversi 173 ke biner
+
+| Bilangan berjalan | Hasil bagi 2 | Sisa |
+|---:|---:|---:|
+| 173 | 86 | 1 |
+| 86 | 43 | 0 |
+| 43 | 21 | 1 |
+| 21 | 10 | 1 |
+| 10 | 5 | 0 |
+| 5 | 2 | 1 |
+| 2 | 1 | 0 |
+| 1 | 0 | 1 |
+
+Digit diperoleh dari yang terendah ke tertinggi. Baca sisa terbalik:
+
+```math
+173_{10}=10101101_2.
+```
+
+Cek: 128+32+8+4+1=173.
+
+##### Bukti invarian
+
+Tetapkan $q_0=N$ dan setiap langkah menggunakan:
+
+```math
+q_i=bq_{i+1}+r_i.
+```
+
+Setelah k putaran:
+
+```math
+N=b^kq_k+\sum_{i=0}^{k-1}r_i b^i.
+```
+
+Pada k=0, q_0=N dan jumlah kosong adalah nol.
+
+Substitusi $q_k=bq_{k+1}+r_k$ pada invarian menghasilkan:
+
+```math
+\begin{aligned}
+N
+&=b^k(bq_{k+1}+r_k)+\sum_{i=0}^{k-1}r_i b^i\\
+&=b^{k+1}q_{k+1}+\sum_{i=0}^{k}r_i b^i.
+\end{aligned}
+```
+
+Induksi membuktikan invariant. Karena q_i bilangan asli menurun selama positif, akhirnya q_k nol; suku pertama hilang. Sisa-sisa tepat menjadi digit N.
+
+Kasus N=0 membutuhkan aturan mencetak satu digit 0. Karena tidak ada putaran pembagian positif, tanpa aturan khusus hasil dapat berupa urutan kosong.
+
+##### Membaca digit dengan Horner
+
+Untuk membaca numeral dari kiri ke kanan, tidak perlu menghitung setiap pangkat secara terpisah.
+
+```math
+V_b(d_3d_2d_1d_0)=(((d_3b+d_2)b+d_1)b+d_0).
+```
+
+Mulailah A=0. Untuk setiap digit d, perbarui $A=bA+d$.
+
+Contoh $341_5$:
+
+| Digit | A lama × 5 + digit | A baru |
+|---:|---|---:|
+| 3 | 0×5+3 | 3 |
+| 4 | 3×5+4 | 19 |
+| 1 | 19×5+1 | 96 |
+
+Invarian: setelah k digit dibaca, A adalah nilai prefiks k digit. Membaca digit selanjutnya mengalikan nilai prefiks dengan b, lalu menambah digit baru. Jadi sifat dipertahankan.
+
+Untuk panjang n, metode melakukan n perkalian dan n penjumlahan menurut hitungan operasi abstrak. Bila nilai prefiks tumbuh, biaya operasi bit tidak harus tetap. Jangan menganggap metode O(n) operasi berarti selalu n siklus CPU.
+
+##### Pseudocode
+
+```text
+baca(digit, b):
+    jika b < 2: tolak
+    A = 0
+    untuk d dari kiri ke kanan:
+        jika d < 0 atau d >= b: tolak
+        A = b*A + d
+    kembalikan A
+
+tulis(N, b):
+    jika N < 0 atau b < 2: tolak
+    jika N == 0: kembalikan [0]
+    L = []
+    selama N > 0:
+        q,r = pembagian_Euclid(N,b)
+        tambahkan r ke L
+        N = q
+    kembalikan urutan L terbalik
+```
+
+Ini pseudocode bilangan asli tanpa batas representasi mesin; bukan program C, bukan klaim pengujian compiler. Digit tidak boleh di luar alfabet. Jika input numeral kosong tidak diperbolehkan oleh format, pembaca format harus menolak sebelum fungsi nilai.
+
+Bentuk balik:
+
+```math
+\operatorname{baca}(\operatorname{tulis}(N,b),b)=N.
+```
+
+Menulis kembali suatu kata dengan nol depan mungkin menghasilkan bentuk lebih pendek. Identitas nilai tidak selalu identitas bentuk teks.
+
+Sisa Euclidean untuk N negatif juga terdefinisi. Misalnya:
+
+```math
+-17=5(-4)+3.
+```
+
+Sisa Euclidean adalah 3. Operator remainder dalam beberapa bahasa menggunakan konvensi berbeda untuk bilangan negatif. Bab C nanti menjelaskan aturan bahasa yang tepat; jangan mengandalkan kebiasaan satu operator pada semua bahasa.
+
+#### RDI01.04 — Panjang numeral dan pengelompokan basis pangkat
+
+##### Jumlah digit
+
+Jika N>0 dan panjang numeral kanonis adalah k, digit paling tinggi tidak nol, sehingga:
+
+```math
+b^{k-1}\le N<b^k.
+```
+
+Karena logaritma basis b>1 meningkat:
+
+```math
+k=\lfloor\log_bN\rfloor+1.
+```
+
+Lantai $\lfloor x\rfloor$ berarti bilangan bulat terbesar yang tidak melampaui x.
+
+Untuk N=0, kita gunakan aturan khusus panjang 1; logaritma nol tidak terdefinisi.
+
+Jangan mencampurnya dengan jumlah bit untuk M objek. Nilai 16 memerlukan 5 bit karena $16=2^4$. Namun 16 objek dapat dikodekan dalam 4 bit memakai indeks 0 sampai 15.
+
+##### Mengelompokkan biner menjadi oktal atau heksadesimal
+
+Hexadecimal berarti basis 16=$2^4$. Satu digit hex dapat memuat tepat empat bit.
+
+Octal berarti basis 8=$2^3$. Satu digit oktal memuat tepat tiga bit.
+
+Contoh kata biner 101101101. Kelompok dari kanan menjadi empat bit, tambahkan nol di paling kiri jika perlu:
+
+- 0001 bernilai 1
+- 0110 bernilai 6
+- 1101 bernilai 13, yaitu D
+
+Hasil $\mathrm{16D}_{16}$. Cek nilai desimal $256+96+13=365$.
+
+Untuk oktal, kelompok tiga: 101, 101, 101. Hasil $555_8$.
+
+Buktinya, jika blok k bit memiliki nilai e_j dan blok bernomor dari kanan, maka:
+
+```math
+\sum_{j=0}^{m-1}e_j2^{kj}
+=\sum_{j=0}^{m-1}e_j(2^k)^j.
+```
+
+Itu definisi tepat numeral basis $2^k$. Untuk basis 10 yang bukan pangkat dua, pengelompokan bit tetap tidak langsung memberi digit desimal.
+
+##### Numeral versus format lebar tetap
+
+Hex dump menampilkan setiap octet sebagai dua digit hex. Bila nilai octet adalah 5, bentuk 05 mempertahankan dua digit format.
+
+RFC 4648 Base16 memetakan setiap octet menjadi dua simbol alfabet hex. Berbeda dari konversi bilangan biasa yang dapat membuang nol depan: urutan octet harus dapat direkonstruksi termasuk panjangnya.
+
+Jika format register mengharuskan lebar 32 bit, integer 5 dapat disajikan dalam delapan digit hex sebagai 00000005. Jika hanya membahas nilai matematika, numeral 5 cukup.
+
+Tidak setiap tulisan hex memberikan ukuran data, byte order, jenis data, atau batas. Kita akan menentukan bagian-bagian ini secara terpisah.
+
+#### Latihan berjenjang
+
+1. Berapa pola tiga bit?
+2. Berapa pola sepuluh bit?
+3. Berapa bit tetap minimum untuk 13 simbol?
+4. Berapa bit minimum untuk 130 simbol dan pola tidak terpakainya?
+5. Berapa bit ideal minimum untuk satu objek?
+6. Berapa pola dari dua octet?
+7. Apakah 0011 dan 11 sama sebagai kata? Sebagai numeral?
+8. Mengapa MSB bukan alamat memori?
+9. Berapa nilai $101011_2$?
+10. Berapa nilai $1100100_2$?
+11. Berapa nilai $2103_4$?
+12. Berapa nilai $403_7$?
+13. Berapa nilai $\mathrm{7B}_{16}$?
+14. Berapa nilai $\mathrm{A0F}_{16}$?
+15. Apakah $128_8$ sah?
+16. Berapa nilai maksimum 5 digit basis 3?
+17. Berapa nilai maksimum 12 bit unsigned?
+18. Bandingkan $10011_2$ dengan $01111_2$ tanpa menghitung total desimal.
+19. Ubah 37 ke biner.
+20. Ubah 72 ke biner.
+21. Ubah 255 ke biner.
+22. Ubah 64 ke basis 3.
+23. Ubah 143 ke basis 5.
+24. Ubah 173 ke heksadesimal.
+25. Ubah 488 ke oktal.
+26. Baca $314_6$ dengan Horner.
+27. Baca $\mathrm{3E9}_{16}$ dengan Horner.
+28. Baca $12012_3$ dengan Horner.
+29. Mengapa algoritma pembagian menghasilkan digit dari kanan ke kiri?
+30. Bagi −17 dengan 5 memakai sisa Euclidean.
+31. Jumlah digit biner minimum untuk 511?
+32. Jumlah digit biner minimum untuk 512?
+33. Berapa bit minimum untuk 512 objek?
+34. Kelompokkan $111010110101_2$ dalam hex.
+35. Kelompokkan $10011011_2$ dalam oktal.
+36. Ubah $\mathrm{29D}_{16}$ menjadi 12 bit.
+37. Ubah $745_8$ menjadi 9 bit.
+38. Mengapa pengelompokan tiga bit tidak langsung menjadi satu digit desimal?
+39. Tuliskan 7 dalam delapan digit hex.
+40. Berapa bit minimum untuk membedakan 1000 keadaan?
+
+#### Evaluasi penguasaan
+
+E1. Buktikan bahwa terdapat $b^n$ kata panjang n atas alfabet b simbol, dan nyatakan batas model kapasitas.
+
+E2. Buktikan nilai maksimum n digit basis b dan keunikan nilai setiap kata panjang tetap.
+
+E3. Konversi 203 ke basis 2 dengan pembagian, lalu cek menggunakan Horner.
+
+E4. Konversi 374 ke basis 7 dengan pembagian dan cek nilai.
+
+E5. Buktikan invariant algoritma pembagian dan terminasi.
+
+E6. Jelaskan mengapa numeral 1000 dalam basis 2 dan 10 memiliki panjang sama tetapi nilai berbeda.
+
+E7. Konversi $\mathrm{3AD}_{16}$ ke biner, kemudian oktal, dan cek desimal.
+
+E8. Bandingkan kebutuhan bit 256 objek dan numeral bilangan 256.
+
+E9. Berikan contoh dua bentuk numeral yang nilainya sama, tetapi bentuk asal tidak dapat dipulihkan. Bagaimana memperbaiki spesifikasi?
+
+E10. Bedakan fakta matematis kapasitas bit, lebar register dalam spesifikasi RV32I dan klaim daya atau transistor.
+
+#### Pembahasan latihan
+
+1. 8.
+2. 1024.
+3. 4 bit, karena 8<13≤16.
+4. 8 bit, karena 128<130≤256; 126 pola sisa.
+5. 0.
+6. $2^{16}=65536$.
+7. Berbeda panjang sebagai kata, sama nilai 3 sebagai numeral unsigned.
+8. MSB menyatakan posisi dengan bobot terbesar, bukan lokasi penyimpanan.
+9. 43.
+10. 100.
+11. $2\cdot64+1\cdot16+3=147$.
+12. $4\cdot49+3=199$.
+13. $7\cdot16+11=123$.
+14. $10\cdot256+15=2575$.
+15. Tidak, 8 bukan digit basis 8.
+16. $3^5-1=242$.
+17. $2^{12}-1=4095$.
+18. 10011 lebih besar.
+19. $100101_2$.
+20. $1001000_2$.
+21. $11111111_2$.
+22. $2101_3=54+9+1$.
+23. $1033_5=125+15+3$.
+24. $\mathrm{AD}_{16}$.
+25. $750_8=448+40$.
+26. Prefiks 3,19,118. Hasil 118.
+27. Prefiks 3,62,1001. Hasil 1001.
+28. Prefiks 1,5,15,46,140. Hasil 140.
+29. Sisa pembagian b merupakan koefisien posisi 0, lalu hasil bagi memindahkan bobot lainnya satu posisi.
+30. $-17=5(-4)+3$. q=−4, r=3.
+31. 9.
+32. 10.
+33. 9.
+34. 1110 1011 0101, $\mathrm{EB5}_{16}$.
+35. 010 011 011, $233_8$.
+36. 0010 1001 1101.
+37. 111 100 101.
+38. Tiga bit memberi delapan nilai, bukan sepuluh. Basis 10 bukan pangkat 2.
+39. 00000007.
+40. 10 bit.
+
+#### Pembahasan evaluasi
+
+E1. Basis n=0 ada satu kata. Jika n posisi memberi $b^n$ kata, setiap kata dapat diperpanjang dengan b simbol, menghasilkan $b^{n+1}$ kata berbeda. Induksi memberi hasil. Ini kapasitas maksimum bila setiap pilihan dapat diwakili dan dibedakan; kondisi fisik mungkin membatasi.
+
+E2. Semua digit maksimum b−1 memberi jumlah $(b-1)\sum_{i=0}^{n-1}b^i=b^n-1$. Untuk dua kata berbeda, posisi tertinggi j yang berbeda memberi selisih minimal $b^j$; digit rendah hanya dapat membatalkan maksimal $b^j-1$. Maka nilai tidak sama.
+
+E3. 203→101 sisa1→50 sisa1→25 sisa0→12 sisa1→6 sisa0→3 sisa0→1 sisa1→0 sisa1. Terbalik menjadi 11001011. Horner: 1,3,6,12,25,50,101,203.
+
+E4. $374=7(53)+3$, $53=7(7)+4$, $7=7(1)+0$, $1=7(0)+1$. Jadi $1043_7=343+28+3=374$.
+
+E5. Basis k=0 memberi N=q_0. Substitusi $q_k=bq_{k+1}+r_k$ pada $N=b^kq_k+\sum_{i<k}r_ib^i$ memberi invariant k+1. Selama q positif, hasil bagi b≥2 lebih kecil. Bilangan asli tidak dapat turun tanpa akhir, sehingga akhirnya q=0 dan hasil digit tepat N.
+
+E6. Basis biner memberi $1\cdot2^3=8$. Basis desimal memberi $1\cdot10^3=1000$. Tulisan sama tidak menentukan basis.
+
+E7. $\mathrm{3AD}_{16}$ = 0011 1010 1101. Kelompok tiga: 001 110 101 101, $1655_8$. Nilai $3\cdot256+10\cdot16+13=941$; oktal $512+384+40+5=941$.
+
+E8. 256 objek dapat dipetakan ke 0 sampai 255, delapan bit. Bilangan 256 merupakan $2^8$ sehingga posisi bobot 256 dibutuhkan, sembilan bit.
+
+E9. 00101 dan 101 keduanya bernilai 5. Numeral kanonis menghasilkan 101 dan kehilangan panjang. Simpan panjang asli atau pakai lebar tetap yang dinyatakan dalam format.
+
+E10. $2^n$ merupakan kapasitas pola ideal. RV32I menetapkan lebar 32 bit dan interpretasi instruksi tertentu. Jumlah transistor, waktu akses dan konsumsi daya memerlukan implementasi fisik dan karakteristik perangkat; tidak dapat diturunkan dari lebar saja.
+
+#### Rujukan dan batas cakupan
+
+- K6 Lehman–Leighton–Meyer, [*Mathematics for Computer Science*, revisi 18 Mei 2015](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §8.1.2 hlm.245–246 dan Problem 3.5 hlm.63–64 actual. Teorema pembagian, sisa Euclidean dan perbedaan kata/representasi. Bukti numeral, Horner, soal dan semua contoh disusun orisinal.
+- K4 Shannon (1948), Pendahuluan, istilah bit dan Tukey; bagian telah dibaca dalam PCO. Kapasitas pola tetap tidak menghitung ulang pembahasan entropi.
+- K19 [RISC-V Unprivileged ISA 20240411, RV32I v2.1 §1.1](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), actual; lebar register dan interpretasi abstrak. Detail arsitektur disediakan dalam domain berikutnya.
+- K20 Simon Josefsson, [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html), Oktober 2006, §§4,6,8 actual. Pengelompokan Base-N octet dan perbedaan dengan numeral kanonis; pembahasan lengkap padding nanti.
+- K18 Petzold edisi pertama (2000): scan unggahan tidak dapat ditransfer atau dibaca lengkap, hanya sampel resmi Bab 3 yang telah diaudit pada PCO. Ch7–9 dan Ch15 tetap alokasi rencana, tidak dianggap sumber aktual untuk bab ini.
+- Pseudocode menjelaskan algoritma matematis. Perhitungan contoh dan konversi diuji independen dengan JavaScript BigInt, bukan eksekusi program pada perangkat keras.
+
+### Bab 3.1 A — Fixed-point: bilangan dengan skala tetap
+
+Kita telah mempelajari radix dan representasi pecahan dalam sistem biner. Sekarang bayangkan kita hanya memiliki delapan bit, tetapi harus menyimpan nilai seperti 2,75 dan -1,125.
+
+Salah satu cara adalah menyimpan bilangan bulat dan menetapkan bahwa satu satuan pada bilangan bulat tersebut bernilai pecahan tertentu. Cara ini disebut *fixed-point* atau titik radix tetap.
+
+**Prasyarat.** RDI Bab 1 tentang bilangan berbasis posisi dan Bab 2 tentang representasi bilangan bulat bertanda, terutama komplemen dua.
+
+**Sumber.** K23 [WG14 N1275](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1275.pdf), draf ISO/IEC TR 18037 tanggal 20 Oktober 2007, §4.1.1 (PDF hlm.6–7), tentang titik radix implisit, tipe pecahan/akumulator dan saturasi; bagian representasi §4.2 (PDF hlm.14–15). Dokumen itu draf laporan teknis untuk ekstensi C, bukan standar C yang berlaku universal. K24 [ARM CMSIS-DSP, Fixed point datatypes](https://arm-software.github.io/CMSIS-DSP/latest/group__FIXED.html), bagian alias Q7/Q15/Q31/Q63, raw integer, saturasi, mult, toFrac, operator + dan -, serta [Vector Shift](https://arm-software.github.io/CMSIS-DSP/latest/group__BasicShift.html) untuk contoh kebijakan pustaka. Kita menggunakan model matematis sendiri; bukan laporan pengujian API atau prosesor ARM.
+
+#### RDI03.01 — Fixed-point sebagai bilangan bulat berskala
+
+##### Titik radix tidak ikut disimpan
+
+Radix berasal dari Latin *radix*, akar atau dasar. Titik radix adalah pemisah antara bagian posisi bilangan bulat dan pecahan. Pada sistem desimal kita sering memakai koma, sedangkan notasi biner di sini menggunakan titik.
+
+Pada $101.01_2$, tiga bit kiri dan dua bit kanan menyatakan:
+
+```math
+101.01_2=4+1+\frac14=5.25.
+```
+
+Bayangkan kita sepakat bahwa setiap representasi mempunyai tepat dua bit pecahan, sehingga titik radix tidak perlu menjadi simbol tersendiri.
+
+Kata bit 10101 dapat disimpan sebagai bilangan bulat 21. Dengan konteks dua bit pecahan, maknanya:
+
+```math
+21\cdot2^{-2}=\frac{21}{4}=5.25.
+```
+
+Istilah *fixed* mengacu pada skala yang tetap untuk satu format. Format tidak memilih eksponen baru untuk setiap nilai, seperti floating-point yang akan dipelajari berikutnya.
+
+##### Model formal dan resolusi
+
+Misalkan suatu format memiliki $n$ bit dan $F$ bit pecahan. Bilangan bulat yang didekode dari kata bit adalah $k$. Nilai yang diwakili:
+
+```math
+x=k\,2^{-F}.
+```
+
+Kita tulis satuan skala:
+
+```math
+\Delta=2^{-F}.
+```
+
+Jika kita menambah k satu tanpa keluar dari rentang, nilai x bertambah tepat sebesar $\Delta$.
+
+```math
+(k+1)\Delta-k\Delta=\Delta.
+```
+
+Resolusi berasal dari Latin *resolvere*, menguraikan atau melepaskan. Dalam pelajaran ini, resolusi adalah jarak nilai yang bertetangga dalam himpunan representasi, bukan jumlah digit desimal yang diperlihatkan pengguna.
+
+##### Rentang unsigned
+
+Andaikan k didekode sebagai bilangan bulat tidak bertanda n-bit. Rentang k:
+
+```math
+0\le k\le2^n-1.
+```
+
+Kalikan dengan skala positif:
+
+```math
+0\le x\le (2^n-1)2^{-F}
+=2^{n-F}-2^{-F}.
+```
+
+Untuk delapan bit dan $F=3$, resolusi $1/8$ dan nilai maksimum:
+
+```math
+(2^8-1)/8=255/8=31.875.
+```
+
+Ada 256 nilai berbeda. Memilih skala tidak menambah jumlah pola bit.
+
+##### Rentang signed komplemen dua
+
+Untuk k bertanda komplemen dua dengan n bit, rentang bilangan bulatnya:
+
+```math
+-2^{n-1}\le k\le2^{n-1}-1.
+```
+
+Maka nilai dalam format fixed-point ini berada dalam rentang:
+
+```math
+-2^{n-1-F}\le x\le2^{n-1-F}-2^{-F}.
+```
+
+Contoh n=8 dan F=3:
+
+```math
+-16\le x\le15.875.
+```
+
+Terdapat nilai negatif -16 tetapi tidak ada +16. Ketidaksimetrian ini warisan komplemen dua, bukan kesalahan perhitungan.
+
+Kebiasaan penamaan Q-format tidak sepenuhnya seragam; sebagian notasi memasukkan bit tanda dalam jumlah bit integral, sebagian tidak. Gunakan deklarasi eksplisit n, F, bertanda atau tidak, dan metode dekode.
+
+Pada contoh ARM K24, alias Q15 ditulis sebagai Q dengan nol bit integral magnitudo dan 15 bit pecahan bertanda. Model dua-komplemen 16-bit dengan F=15 mempunyai rentang:
+
+```math
+-1\le x\le1-2^{-15}.
+```
+
+Jadi +1 tepat tidak terwakili dalam model ini. Pustaka dapat menyediakan operasi saturasi untuk konversi yang melampaui rentang, tetapi itu kebijakan operasi, bukan perubahan nilai maksimum format.
+
+##### Dekode dari bit mentah
+
+Gunakan format bertanda 8-bit, F=3. Dekode bit 11101101.
+
+**Langkah 1.** Tafsir tidak bertanda:
+
+```math
+u=128+64+32+8+4+1=237.
+```
+
+**Langkah 2.** Karena bit tanda 1, nilai komplemen dua:
+
+```math
+k=u-2^8=237-256=-19.
+```
+
+**Langkah 3.** Terapkan skala:
+
+```math
+x=-19/8=-2.375.
+```
+
+Jangan menempatkan tanda minus di depan dekode unsigned 237. Komplemen dua memiliki aturan sendiri.
+
+##### Encode nilai yang tepat terwakili
+
+Ingin menyimpan -3.5 dalam format yang sama.
+
+```math
+k=x\,2^F=-3.5\cdot8=-28.
+```
+
+Nilai k berada dalam rentang -128 sampai 127. Karena k negatif, pola unsigned yang terkait:
+
+```math
+u=-28+256=228.
+```
+
+228 dalam biner delapan bit adalah 11100100.
+
+Pemeriksaan balik: 228-256=-28; -28/8=-3.5.
+
+##### Pertukaran resolusi dan rentang
+
+Bandingkan tiga format bertanda 8-bit:
+
+| F | Resolusi | Minimum | Maksimum |
+| --- | --- | --- | --- |
+| 0 | 1 | -128 | 127 |
+| 3 | 0.125 | -16 | 15.875 |
+| 7 | 0.0078125 | -1 | 0.9921875 |
+
+Makin besar F, jarak antar nilai makin kecil, tetapi rentang nilai juga menyusut.
+
+Jika harus menyimpan posisi sampai 20, format F=7 tidak sesuai meskipun resolusinya tinggi. Jika harus membedakan nilai berjarak 0.01 pada daerah sekitar nol, F=3 tidak cukup.
+
+**Epistemologi.** Rentang dan resolusi di atas diturunkan dari definisi. Kesesuaian suatu format untuk aplikasi membutuhkan toleransi galat dan batas nilai yang relevan. Tidak dapat diputuskan hanya dari jumlah bit.
+
+**Sumber.** K23 N1275 §4.1.1, §4.2 bagian representasi dan K24 alias Q. Contoh pola bit dan rentang merupakan derivasi pedagogis baru.
+
+#### RDI03.02 — Penyelarasan skala, pembulatan dan saturasi fixed-point
+
+##### Pengubahan skala yang mempertahankan nilai
+
+Misalkan sebuah format memakai $F_a$ bit pecahan dan format lain memakai $F_b$. Untuk mempertahankan nilai, diperlukan:
+
+```math
+k_a\,2^{-F_a}=k_b\,2^{-F_b}.
+```
+
+```math
+k_b=k_a\,2^{F_b-F_a}.
+```
+
+Jika $F_b>F_a$, pengubahan skala memperbanyak faktor dua, tetapi k baru mungkin melampaui rentang format tujuan.
+
+Jika $F_b<F_a$, pembagian dengan faktor dua mungkin menghasilkan bukan bilangan bulat. Maka perlu memilih pembulatan.
+
+Contoh: pada F=2, nilai dengan k=7 adalah 1.75. Ubah ke F=5:
+
+```math
+k_b=7\cdot2^{5-2}=56.
+```
+
+Pemeriksaan:
+
+```math
+56/32=1.75.
+```
+
+##### Mengapa penjumlahan perlu penyelarasan?
+
+Ambil dua nilai:
+
+```math
+x=11\cdot2^{-2}=2.75,\qquad
+y=-3\cdot2^{-3}=-0.375.
+```
+
+Tidak boleh langsung menjumlahkan k=11 dengan k=-3 dan membaca hasil pada satu skala, karena satuan mentah berbeda.
+
+Pilih F=3 untuk hasil antara.
+
+```math
+x=22\cdot2^{-3},\qquad y=-3\cdot2^{-3}.
+```
+
+```math
+x+y=(22-3)2^{-3}=19/8=2.375.
+```
+
+Apabila format tujuan meminta F=2, nilai mentah idealnya:
+
+```math
+k_b=19/2=9.5.
+```
+
+Dua nilai terdekat adalah 9 dan 10. Dalam model pembulatan terdekat dengan seri ke genap, pilih 10. Hasil 2.5, galat bertanda positif 0.125.
+
+Pilih skala bersama yang cukup halus dan register hasil antara yang cukup lebar. Jika hasil antara sudah mengalami limpahan, pembulatan terakhir tidak bisa mengembalikan nilai yang hilang.
+
+##### Pembulatan menuju nol, ke bawah, ke atas dan terdekat
+
+Tentukan $r=x\,2^F$. Jika r tidak bulat, gunakan salah satu aturan yang ditetapkan:
+
+- Menuju nol: buang bagian pecahan besarnya, mendekati nol.
+- Ke bawah: pilih bilangan bulat terbesar yang tidak melebihi r.
+- Ke atas: pilih bilangan bulat terkecil yang tidak kurang dari r.
+- Terdekat: pilih bilangan bulat yang jaraknya paling kecil dari r.
+
+Jika dua pilihan terdekat sama jauh, sebuah aturan pemutus seri dibutuhkan. Salah satu pilihan adalah seri ke genap, yaitu memilih k genap.
+
+Untuk $r=-3.5$, dua tetangga adalah -4 dan -3. Menuju nol memberi -3, ke bawah -4, ke atas -3, dan terdekat-seri-genap memberi -4.
+
+Maka pergeseran bit ke kanan pada data signed tidak otomatis setara dengan pembulatan menuju nol. Misalnya, pembagian matematis -7 oleh 2 adalah -3.5. Pembulatan ke bawah memberi -4, sedangkan menuju nol memberi -3. Perilaku instruksi atau operator bahasa tertentu harus diperiksa terpisah.
+
+##### Galat kuantisasi
+
+Kuantisasi berasal dari Latin *quantus*, seberapa banyak. Kita memetakan nilai dari domain yang lebih luas ke suatu himpunan nilai terpisah.
+
+Misalkan x berada dalam rentang yang memungkinkan pemilihan tetangga terdekat dan skala $\Delta$. Bila format memakai pembulatan terdekat, jarak maksimum ke salah satu tetangga adalah $\Delta/2$.
+
+```math
+\lvert \hat x-x\rvert\le \frac{\Delta}{2}.
+```
+
+**Bukti.** Jika x persis sama dengan satu nilai yang terwakili, galat nol. Jika tidak, x berada di antara kΔ dan $(k+1)\Delta$ untuk suatu k. Kedua jarak tidak negatif dan jumlahnya Δ:
+
+```math
+(x-k\Delta)+((k+1)\Delta-x)=\Delta.
+```
+
+Jarak yang lebih kecil tidak dapat melebihi setengah Δ. Pemutus seri tidak mengubah besar galat pada titik tengah.
+
+Ini batas galat kuantisasi tunggal. Tidak berlaku untuk limpahan, saturasi jauh di luar rentang, atau seluruh rangkaian operasi tanpa analisis lanjutan.
+
+##### Perkalian dan hasil antara
+
+Misalkan $x=k_x2^{-F_x}$ dan $y=k_y2^{-F_y}$.
+
+```math
+xy=(k_xk_y)\,2^{-(F_x+F_y)}.
+```
+
+Jadi perkalian mentah menambahkan jumlah bit pecahan.
+
+Contoh dengan F=3, nilai x=1.5 dan y=-1.25:
+
+```math
+k_x=12,\qquad k_y=-10.
+```
+
+```math
+k_p=12(-10)=-120,\qquad F_p=6.
+```
+
+Hasil tepat:
+
+```math
+xy=-120/64=-1.875.
+```
+
+Jika ingin hasil F=3, k tujuan -120/8=-15, tepat. Akan tetapi, untuk dua operand bertanda n-bit, hasil mentah mungkin membutuhkan hingga 2n bit bertanda agar aman.
+
+Mengapa? Magnitudo masing-masing k maksimal $2^{n-1}$, sehingga magnitudo hasil maksimal $2^{2n-2}$. Rentang signed 2n-bit mempunyai maksimum positif $2^{2n-1}-1$, yang cukup untuk nilai ini jika n≥2, juga cukup untuk hasil negatifnya.
+
+Contoh ujung: dua nilai minimum -128 dikalikan memberi 16384. Hasil itu tidak muat pada signed 8-bit, meskipun kedua masukan sah.
+
+##### Pembagian dan faktor skala
+
+Misalkan y tidak nol. Target hasil memiliki F_r bit pecahan.
+
+```math
+\frac{x}{y}=\frac{k_x}{k_y}
+2^{F_y-F_x}.
+```
+
+Maka hasil mentah ideal:
+
+```math
+k_r^{*}=\frac{k_x}{k_y}2^{F_y-F_x+F_r}.
+```
+
+Contoh F_x=F_y=F_r=3. Ambil x=1 dan y=3, maka k_x=8, k_y=24.
+
+```math
+k_r^{*}=\frac8{24}2^3=\frac83.
+```
+
+Pembulatan terdekat memberi 3, sehingga hasil 3/8. Galat:
+
+```math
+\frac38-\frac13=\frac1{24}.
+```
+
+Jika kita membagi mentah terlebih dahulu menggunakan pembagian integer yang membuang pecahan, 8/24 menjadi 0. Memperbesar 0 kemudian tidak mengembalikan informasi pecahan. Lakukan penskalaan pembilang dengan lebar cukup sebelum pembulatan akhir.
+
+Pembagi nol berada di luar domain pembagian matematis biasa. Kebijakan error atau hasil khusus harus ditetapkan; fixed-point tidak otomatis mewarisi aturan IEEE floating-point.
+
+##### Limpahan, saturasi dan pembungkusan
+
+Overflow atau limpahan berarti nilai yang diinginkan berada di luar jangkauan representasi. Saturasi berasal dari Latin *saturare*, memenuhi. Dalam kebijakan saturasi, nilai dijepit ke batas rentang.
+
+Untuk format signed 8-bit dengan F=3, bilangan mentah legal -128 sampai 127. Definisikan:
+
+```math
+\operatorname{sat}(k)=\min(127,\max(-128,k)).
+```
+
+Jika dua nilai 13 dan 8 dijumlahkan, hasil mentah masing-masing 104 dan 64. Jumlah tepat 168.
+
+Saturasi:
+
+```math
+\operatorname{sat}(168)=127.
+```
+
+Nilai keluaran $127/8=15.875$, bukan 21.
+
+Kebijakan lain yang dapat dimodelkan adalah pembungkusan modulo:
+
+```math
+u=k\bmod256,\quad
+k_{\mathrm{akhir}}=
+\begin{cases}
+u,&u<128,\\
+u-256,&u\ge128.
+\end{cases}
+```
+
+Untuk k=168, hasil signed 168-256=-88, yaitu -11 pada F=3.
+
+Kebijakan ketiga adalah melaporkan error dan tidak mengklaim nilai representasi yang sah.
+
+Ketiganya mempunyai perilaku berbeda. Jangan menyatakan bahwa setiap tipe signed C membungkus ketika overflow; operasi bahasa C dengan bilangan bulat bertanda mempunyai aturan tersendiri.
+
+##### Saturasi mengubah sifat aljabar
+
+Tentukan operasi tambah saturasi pada mentah signed delapan bit. Nilai a=100, b=50, c=-50.
+
+```math
+(a\oplus b)\oplus c
+=\operatorname{sat}(127-50)=77.
+```
+
+Tetapi:
+
+```math
+a\oplus(b\oplus c)
+=\operatorname{sat}(100+0)=100.
+```
+
+Kedua hasil berbeda walaupun penjumlahan bilangan bulat biasa asosiatif. Urutan operasi dan kapan saturasi diterapkan menentukan hasil.
+
+Dalam fixed-point, akumulator lebih lebar dapat mempertahankan nilai antara dan menunda pengurangan presisi sampai saat yang tepat. Tetapi desain harus mempertimbangkan nilai maksimum jumlah banyak suku, bukan hanya lebar satu perkalian.
+
+**Sumber.** K23 N1275 §4.1.1 dan bagian representasi §4.2, K24 dokumentasi sat, mult, toFrac, tambah jenuh dan metode tanpa jenuh, serta Vector Shift. Pembulatan, rentang, dan kebijakan overflow contoh ditentukan eksplisit; tidak mengklaim seluruh API C atau ARM menggunakan aturan yang sama.
+
+
+#### Latihan bertahap
+
+Gunakan format yang dinyatakan pada tiap soal. Kebijakan pembulatan atau saturasi hanya berlaku jika dinyatakan.
+
+##### A. Skala, rentang dan representasi
+
+**1.** k=17, F=2. Berapa nilai fixed-point?
+
+**2.** k=-23, F=3. Berapa nilai?
+
+**3.** F=6. Berapa resolusi, dan berapa perubahan nilai jika k bertambah 5?
+
+**4.** Format unsigned n=5, F=2. Tentukan rentang dan jumlah nilai berbeda.
+
+**5.** Format signed komplemen dua n=5, F=2. Tentukan rentang, jumlah nilai dan resolusi.
+
+**6.** Format signed n=12, F=7. Tentukan nilai minimum dan maksimum eksak dalam pecahan.
+
+**7.** Model Q15 bertanda 16-bit, F=15. Apakah +1 dan -1 dapat terwakili tepat?
+
+**8.** Dalam format signed 8-bit F=4, dekode pola 00110100.
+
+**9.** Dalam format signed 8-bit F=4, dekode pola 11101000.
+
+**10.** Dalam format 8-bit F=4 unsigned, dekode pola yang sama pada soal 9.
+
+**11.** Encode 3.125 pada signed 8-bit F=3 sebagai bit delapan posisi, bila cocok persis.
+
+**12.** Encode -2.5 pada format soal 11.
+
+**13.** Apakah 1.2 dapat direpresentasikan tepat pada format F=3? Jelaskan.
+
+**14.** Apakah 1.25 dapat terwakili pada F=3? Jika ya, tentukan k.
+
+**15.** Ambil k=76. Tentukan x bila F=2, F=4 dan F=6.
+
+**16.** Mengapa pola bit mentah tidak memiliki satu makna fixed-point tanpa metadata format?
+
+**17.** Untuk sensor hipotetis yang harus menampung 0 sampai 25 dengan resolusi tidak lebih dari 0.125, apakah unsigned 8-bit F=3 memenuhi kedua syarat?
+
+**18.** Pada signed 8-bit, bandingkan F=2 dengan F=5 dari segi rentang dan resolusi.
+
+**19.** Dengan unsigned F=4 dan kebutuhan nilai maksimum minimal 30, tentukan n terkecil.
+
+**20.** Dengan signed F=4 dan kebutuhan nilai tepat +30 dan -30, tentukan n terkecil.
+
+##### B. Skala ulang dan operasi
+
+**21.** k=13 pada F=3 diubah ke F=5 dengan nilai tetap. Tentukan k tujuan.
+
+**22.** k=-24 pada F=5 diubah ke F=2 dengan nilai tetap jika mungkin.
+
+**23.** k=15 pada F=4 diubah ke F=2. Tentukan k tujuan dengan menuju nol dan terdekat.
+
+**24.** k=-15 pada F=4 diubah ke F=2. Tentukan k tujuan dengan menuju nol, ke bawah, ke atas dan terdekat.
+
+**25.** Bilangan x=9/8 ingin dibulatkan ke F=2 menggunakan terdekat-seri-genap. Berapa nilai hasil dan galat bertanda?
+
+**26.** Nilai x=-9/8 ingin dibulatkan dengan aturan sama pada F=2. Hitung hasil dan galat bertanda.
+
+**27.** F=5, pembulatan terdekat dalam rentang. Berapa batas galat absolut satu pembulatan?
+
+**28.** Jumlahkan x=5/4 dengan y=7/8 dengan skala bersama F=3. Berapa k akhir dan nilai?
+
+**29.** Kurangkan y=-3/16 dari x=9/4 dengan skala bersama F=4.
+
+**30.** Dua nilai dengan mentah k_x=5, F_x=2 dan k_y=-6, F_y=3 dikalikan. Tentukan k mentah hasil, F hasil dan nilai tepat.
+
+**31.** Hasil soal 30 hendak disimpan pada F=2 dengan pembulatan terdekat-seri-genap. Tentukan k dan galat.
+
+**32.** Dua operand signed 8-bit mempunyai mentah -128 dan -128. Berapa hasil mentah? Apakah signed 16-bit cukup?
+
+**33.** Pada F=3, bagi x=2 dengan y=3 ke target F=3, pembulatan terdekat. Tentukan k dan galat bertanda.
+
+**34.** x mempunyai k=7, F_x=2; y mempunyai k=3, F_y=3; target F_r=2. Tentukan k ideal dan hasil pembulatan terdekat.
+
+**35.** Pada format signed 8-bit F=4, jumlah mentah 140. Tentukan keluaran saturasi dan wrap.
+
+**36.** Pada format signed 8-bit F=4, jumlah mentah -140. Tentukan keluaran saturasi dan wrap.
+
+**37.** Format unsigned 8-bit F=2: k=260 setelah suatu operasi. Bandingkan nilai hasil saturasi dan wrap.
+
+**38.** Untuk signed 8-bit, operasi tambah jenuh dengan a=120,b=20,c=-20. Bandingkan $(a\oplus b)\oplus c$ dan $a\oplus(b\oplus c)$.
+
+**39.** Jelaskan mengapa pembulatan terdekat memiliki batas setengah Δ dalam rentang tetapi saturasi dapat mempunyai galat lebih besar.
+
+**40.** Empat hasil perkalian bertanda 8-bit mentah dapat masing-masing bernilai positif 16384. Berapa jumlah terburuknya dan lebar signed minimum yang cukup untuk hasil positif itu?
+
+#### Pembahasan latihan
+
+##### A. Skala, rentang dan representasi
+
+**1.** $17/4=4.25$.
+
+**2.** $-23/8=-2.875$.
+
+**3.** $\Delta=1/64$. Lima kenaikan mentah memberi perubahan $5/64=0.078125$.
+
+**4.** k dari 0 sampai 31. Nilai 0 sampai $31/4=7.75$, dengan 32 nilai.
+
+**5.** k dari -16 sampai 15. Nilai -4 sampai 3.75, dengan 32 nilai; resolusi 1/4.
+
+**6.** k minimum -2048 dan maksimum 2047. Nilai minimum $-2048/128=-16$. Maksimum $2047/128=16-1/128$.
+
+**7.** -1 memiliki k=-32768, sah. +1 memerlukan k=32768, melebihi maksimum 32767. Jadi hanya -1 tepat terwakili.
+
+**8.** Pola 00110100 bernilai unsigned 52 dan bertanda positif. Skala memberi $52/16=3.25$.
+
+**9.** 11101000 bernilai unsigned 232. Dekode signed memberi $232-256=-24$. Nilai $-24/16=-1.5$.
+
+**10.** Unsigned memberi $232/16=14.5$. Pola sama, interpretasi berbeda.
+
+**11.** k=$3.125\cdot8=25$. Pola bit 00011001.
+
+**12.** k=-20. Pola unsigned mentah $256-20=236$, yaitu 11101100.
+
+**13.** $1.2\cdot8=9.6$ bukan bilangan bulat, sehingga tidak tepat terwakili.
+
+**14.** $1.25\cdot8=10$. Jadi terwakili, k=10.
+
+**15.** Dengan F=2, $x=19$; F=4, $x=4.75$; F=6, $x=1.1875$.
+
+**16.** Pola bit perlu aturan signed/unsigned dan skala F agar k serta x ditentukan. Sebuah kata dapat mewakili nilai berbeda untuk format berbeda.
+
+**17.** Ya. Resolusi F=3 adalah 0.125, dan rentang unsigned 8-bit sampai $255/8=31.875$. Kedua syarat dipenuhi dalam model.
+
+**18.** F=2: resolusi 0.25, rentang -32 sampai 31.75. F=5: resolusi $1/32$, rentang -4 sampai $127/32=3.96875$. F=5 lebih halus tetapi rentang lebih sempit.
+
+**19.** Butuh k maksimum setidaknya $30\cdot16=480$. Delapan bit maksimal 255, sembilan maksimal 511. Jadi n=9.
+
+**20.** Butuh k=480 dan -480. Signed 9-bit hanya -256 sampai 255. Signed 10-bit -512 sampai 511, cukup. Jadi n=10.
+
+##### B. Skala ulang dan operasi
+
+**21.** $k_b=13\cdot2^{5-3}=52$.
+
+**22.** $k_b=-24/8=-3$, tepat. Kedua format mewakili -0.75.
+
+**23.** Mentah ideal $15/4=3.75$. Menuju nol memberi 3; terdekat memberi 4.
+
+**24.** Mentah ideal -3.75. Menuju nol -3, ke bawah -4, ke atas -3, terdekat -4.
+
+**25.** Mentah ideal $(9/8)\cdot4=4.5$. Seri ke genap memilih k=4. Hasil 1; galat $1-9/8=-1/8$.
+
+**26.** Mentah ideal -4.5, memilih -4. Hasil -1; galat $-1-(-9/8)=1/8$.
+
+**27.** $\Delta/2=2^{-5}/2=1/64$.
+
+**28.** Dengan F=3, x mempunyai k=10, y=7. Hasil $(10+7)/8=17/8=2.125$.
+
+**29.** x menjadi k=36 dan y k=-3 pada F=4. Selisih k=39. Nilai $39/16=2.4375$.
+
+**30.** Hasil mentah $5(-6)=-30$, F=2+3=5. Nilai $-30/32=-15/16$.
+
+**31.** Mentah tujuan $(-15/16)\cdot4=-15/4=-3.75$. Terdekat k=-4, nilai -1, galat $-1-(-15/16)=-1/16$.
+
+**32.** Hasil 16384. Signed 16-bit maksimum 32767 sehingga cukup.
+
+**33.** k_x=16 dan k_y=24. Mentah ideal hasil $16\cdot8/24=16/3$. Terdekat k=5, nilai 5/8. Galat:
+
+```math
+\frac58-\frac23=-\frac1{24}.
+```
+
+**34.** Mentah tujuan:
+
+```math
+k_r^{*}=\frac73\,2^{3-2+2}=\frac{56}{3}.
+```
+
+Terdekat k=19; nilai 19/4=4.75. Hasil tepat $14/3$ karena x=7/4 dan y=3/8.
+
+**35.** Saturasi memberi k=127, nilai $127/16=7.9375$. Wrap memberi $140-256=-116$, nilai -7.25.
+
+**36.** Saturasi memberi k=-128, nilai -8. Wrap memberi $-140+256=116$, nilai 7.25.
+
+**37.** Saturasi unsigned memberi k=255, nilai 63.75. Wrap modulo 256 memberi k=4, nilai 1.
+
+**38.** Bentuk pertama: saturasi 140 menjadi 127; lalu $127-20=107$. Bentuk kedua: b+c=0; kemudian 120. Hasil 107 dan 120.
+
+**39.** Di rentang interior, representasi tetangga dibatasi jarak Δ, sehingga pemilihan terdekat paling jauh Δ/2. Di luar rentang, saturasi menjepit nilai ke batas yang bisa berada sejauh apa pun dari nilai keinginan.
+
+**40.** Jumlah $4\cdot16384=65536=2^{16}$. Signed 17-bit maksimum $2^{16}-1=65535$, belum cukup. Signed 18-bit maksimum $2^{17}-1$, cukup.
+
+#### Evaluasi mandiri
+
+**E1.** Format signed 10-bit F=6. Turunkan resolusi, nilai minimum dan maksimum, jumlah nilai, dan tentukan apakah +8 dapat direpresentasikan.
+
+**E2.** Dalam signed 8-bit F=3, encode nilai -6.25, lalu dekode hasilnya untuk verifikasi.
+
+**E3.** Nilai x=13/8 dan y=-7/16. Hitung x+y tepat dengan penyelarasan F=4, lalu bulatkan ke F=2 dengan seri ke genap. Nyatakan galat.
+
+**E4.** Ubah k=-31 F=5 ke F=2 dengan empat aturan: menuju nol, ke bawah, ke atas, terdekat. Bandingkan hasil numerik.
+
+**E5.** x mempunyai k=-9, F=3; y mempunyai k=7, F=2. Hitung produk tepat, F produk, dan hasil sesudah pembulatan ke F=3.
+
+**E6.** x=5/4, y=3/2. Target F=4. Hitung k ideal pembagian, k terdekat dan galat bertanda.
+
+**E7.** Pada signed 8-bit F=3, jumlah mentah 150. Bandingkan tiga kebijakan: saturasi, wrap dan error eksplisit. Nyatakan nilai matematis yang diinginkan.
+
+**E8.** Buktikan secara umum batas galat absolut pembulatan terdekat setengah Δ pada representasi yang mempunyai kisi berjarak Δ di sekitar nilai yang dibulatkan. Berikan syarat batas.
+
+**E9.** Pilih F terbesar untuk signed 8-bit yang tetap dapat menyimpan tepat 3 dan -3. Berapa resolusi? Apakah syarat pembulatan absolut maksimum 0.02 di dalam rentang dipenuhi?
+
+**E10.** Dua operand signed 8-bit F=3 dikalikan, lalu 10 hasil produk mentah dijumlahkan. Tentukan lebar signed akumulator minimum yang menampung jumlah positif maksimum semua produk, dan jelaskan kapan melakukan rescaling dan saturasi.
+
+#### Pembahasan evaluasi
+
+**E1.** Resolusi $2^{-6}=1/64$. k dari -512 sampai 511, sehingga:
+
+```math
+-8\le x\le 8-\frac1{64}.
+```
+
+Ada 1024 nilai. +8 memerlukan k=512, tidak sah.
+
+**E2.** k=$-6.25\cdot8=-50$. Pola bit setara unsigned $256-50=206$, yaitu 11001110. Dekode: $(206-256)/8=-50/8=-6.25$.
+
+**E3.** F=4 memberi k_x=26 dan k_y=-7. Jumlah 19, nilai $19/16=1.1875$. Pada F=2, k ideal $19/4=4.75$, dibulatkan menjadi 5. Nilai 5/4, galat $5/4-19/16=1/16$.
+
+**E4.** k ideal $-31/8=-3.875$. Menuju nol -3, ke bawah -4, ke atas -3, terdekat -4. Nilai masing-masing -0.75, -1, -0.75, -1 pada F=2.
+
+**E5.** Produk mentah -63, F produk 5. Nilai $-63/32$. Target F=3: k ideal $-63/4=-15.75$, terdekat -16. Nilai -2, galat $-2+63/32=-1/32$.
+
+**E6.** Rasio tepat $(5/4)/(3/2)=5/6$. Mentah ideal pada F=4 adalah $16(5/6)=40/3$. Terdekat k=13. Hasil 13/16, galat:
+
+```math
+\frac{13}{16}-\frac56=-\frac1{48}.
+```
+
+**E7.** Nilai yang diinginkan $150/8=18.75$. Saturasi k=127 memberi 15.875; wrap k=150-256=-106 memberi -13.25; error eksplisit menolak hasil di luar rentang. Pilihan berbeda tidak boleh disembunyikan oleh satu notasi bit.
+
+**E8.** Tetangga a dan a+Δ mengapit x. Jarak dari x ke kedua tetangga berjumlah Δ. Karena keduanya tidak negatif, paling sedikit satu jarak ≤ Δ/2. Memilih tetangga terdekat menghasilkan batas itu, dengan kesamaan pada titik tengah. Syarat: dua tetangga sah dan tidak ada overflow; batas tidak berlaku untuk saturasi di luar kisi.
+
+**E9.** Agar +3 terwakili, perlu $3\cdot 2^F\le127$. F=5 memberi 96, sah; F=6 memberi 192, tidak sah. Jadi F=5, resolusi 1/32. Batas galat terdekat $1/64=0.015625<0.02$ di kondisi interior.
+
+**E10.** Produk positif maksimum $128^2=16384$. Sepuluh hasil memberi 163840. Signed 18-bit maksimum 131071, belum cukup; signed 19-bit maksimum 262143, cukup. Akumulasikan hasil dengan skala produk F=6 dalam penyimpan cukup lebar; setelah jumlah akhir, sesuaikan F tujuan, bulatkan dan gunakan kebijakan saturasi atau error yang disepakati jika diperlukan. Ini menghindari saturasi per-suku yang dapat mengubah hasil.
+
+#### Rangkuman
+
+Fixed-point merepresentasikan bilangan sebagai k dengan skala $2^{-F}$. Bit mentah perlu konteks signedness, lebar dan skala. Resolusi dan rentang saling bertukar ketika F berubah pada n tetap. Penyelarasan skala, lebar perantara, aturan pembulatan, dan kebijakan overflow menentukan aritmetika. Pembulatan terdekat pada kisi yang sah memiliki batas galat absolut setengah resolusi; saturasi/wrap merupakan keputusan lain dengan sifat aljabar berbeda.
+
+##### Kredit sumber
+
+K23 WG14 N1275 (2007), draf ekstensi embedded C, §4.1.1 dan §4.2 representasi. K24 ARM CMSIS-DSP dokumentasi fixed-point dan kebijakan fungsi terkait, diperiksa pada bagian yang disebut. Latihan, bukti, tabel dan solusi adalah bahan ajar baru, bukan kutipan atau klaim kesesuaian kompilator/perangkat yang belum diuji.
+
+### Bab 6.1 A — Fondasi pencacahan diskret
+
+Kita sudah belajar himpunan dan fungsi. Sekarang kita gunakan keduanya untuk menghitung banyak kemungkinan tanpa menuliskan setiap kemungkinan itu.
+
+Misalnya, sebuah format data dapat menyimpan ribuan konfigurasi. Kita tidak harus mencetak seluruh konfigurasi untuk mengetahui jumlahnya. Kita dapat mencari pemetaan yang menghubungkan konfigurasi dengan objek yang sudah dapat dihitung.
+
+Ini juga menjadi fondasi untuk menganalisis ukuran ruang keadaan, pengodean, probabilitas, dan jumlah jalur pilihan. Akan tetapi, menghitung jumlah kemungkinan berbeda dari menemukan satu kemungkinan yang memenuhi syarat.
+
+**Prasyarat:** himpunan, fungsi injektif/surjektif/bijektif, himpunan bagian, urutan, faktorial, aljabar dasar dan induksi. Konsep string bit dan kardinalitas yang sudah muncul di PCO hanya dipakai sebagai bekal, bukan dihitung ulang sebagai unit baru.
+
+#### RDI06.01 — Bijection, aturan jumlah dan hasil kali
+
+##### Objek apa yang sedang kita hitung?
+
+Pencacahan (*counting*) dalam kombinatorika menanyakan kardinalitas sebuah himpunan berhingga. Kombinatorika berasal dari gagasan menggabungkan atau menyusun objek. Kata bijeksi berasal dari awalan Latin *bi-* (dua) dan gagasan pemetaan (*projection/mapping*): arah maju dan arah balik tersedia secara unik.
+
+Misalkan tersedia tiga kode $A,B,C$ dan dua label $0,1$. Kita ingin menyimpan tepat satu kode dan satu label. Spesifikasi hasilnya adalah pasangan terurut:
+
+```math
+S=\{A,B,C\}\times\{0,1\}.
+```
+
+Kita bisa menuliskan enam hasil: $(A,0),(A,1),(B,0),(B,1),(C,0),(C,1)$.
+
+Kita tidak menghitung simbol secara terpisah dan menjumlahkan $3+2=5$. Simbol adalah pilihan yang digabungkan menjadi satu hasil, bukan dua jenis hasil yang saling terpisah.
+
+Sebelum menghitung, tentukan dulu:
+
+- Apakah hasil akhir merupakan urutan atau himpunan?
+- Apakah posisi dan label dapat dibedakan?
+- Bolehkah suatu objek dipilih lebih dari sekali?
+- Apakah ada syarat yang membuat beberapa kombinasi tidak sah?
+- Apakah dua deskripsi yang berbeda dianggap mewakili hasil yang sama?
+
+Tanpa spesifikasi itu, rumus bisa benar secara aljabar tetapi menghitung objek yang salah.
+
+##### Aturan bijeksi
+
+Jika $f:A\to B$ bijektif, setiap $a\in A$ dipasangkan tepat dengan satu $b\in B$, dan tiap $b\in B$ mempunyai tepat satu asal.
+
+Maka untuk himpunan berhingga,
+
+```math
+|A|=|B|.
+```
+
+Pembuktian ini bukan trik. Pemetaan mendefinisikan korespondensi satu-satu, sehingga menghitung seluruh $A$ setara dengan menghitung seluruh $B$.
+
+Contoh: banyak konfigurasi sakelar empat posisi yang masing-masing hidup/mati, dan banyak subset dari himpunan posisi tersebut, sama-sama 16.
+
+Misalkan $A=\{1,2,3,4\}$. Konfigurasi string $b_1b_2b_3b_4$ memetakan ke subset
+
+```math
+f(b_1b_2b_3b_4)=\{i\in A:b_i=1\}.
+```
+
+Balikannya langsung: untuk subset $X$, tulis 1 pada posisi yang termasuk $X$ dan 0 pada posisi yang tidak. Contoh 1010 berpasangan dengan $\{1,3\}$.
+
+Pemetaan ini bijektif. Kita gunakan fakta tersebut untuk menghitung konfigurasi dengan syarat, bukan sekadar mengulang hasil $2^n$ yang telah dipelajari.
+
+Jika tiga posisi wajib aktif dan dua posisi wajib mati, dan masih ada tujuh posisi bebas, hanya tujuh posisi terakhir menyumbang pilihan. Banyak konfigurasi sah adalah $2^7$, asalkan posisi wajib aktif/mati tidak saling bertentangan.
+
+##### Aturan jumlah
+
+Jika $S_1,\ldots,S_m$ adalah himpunan berhingga yang saling lepas (disjoint), maka
+
+```math
+\left|\bigcup_{i=1}^{m}S_i\right|
+=\sum_{i=1}^{m}|S_i|.
+```
+
+Alasannya: setiap objek muncul tepat dalam satu bagian. Jika sebuah objek berada pada dua bagian, penjumlahan akan menghitungnya dua kali; aturan sederhana ini tidak bisa diterapkan tanpa koreksi.
+
+Contoh: format ID memakai tepat dua huruf dari alfabet tiga huruf, atau tepat tiga digit biner. Kedua bentuk berbeda karena panjangnya berbeda. Jumlahnya $3^2+2^3=17$.
+
+Namun jika format pertama adalah string yang diawali A dan format kedua adalah string yang diakhiri A, keduanya mungkin memuat string yang sama. Menggabungkan keduanya melalui jumlah mentah berisiko salah. Inklusi–eksklusi akan memberikan perbaikan di Bab 6.1 B.
+
+Cara aman lain ialah membuat kasus-kasus berdasarkan ciri yang unik. Misalnya 'tepat nol digit 1', 'tepat satu digit 1', dan seterusnya. Setiap string mempunyai jumlah digit 1 yang unik; karena itu kasus tidak saling tumpang tindih.
+
+##### Aturan hasil kali
+
+Untuk pilihan berurutan dari himpunan $A_1,\ldots,A_m$ yang seluruh kombinasinya diizinkan,
+
+```math
+|A_1\times\cdots\times A_m|
+=\prod_{i=1}^{m}|A_i|.
+```
+
+Bukti untuk dua faktor: bagi semua pasangan berdasarkan komponen pertama. Ada $|A_1|$ kelompok yang saling lepas, masing-masing berisi tepat $|A_2|$ pasangan. Aturan jumlah memberi produk. Induksi pada banyak faktor menyelesaikan kasus umum.
+
+Pilihan kosong menghasilkan satu tuple kosong. Karena itu produk tanpa faktor bernilai 1. Jika salah satu faktor merupakan himpunan kosong, produk yang melibatkan faktor tersebut kosong dan banyaknya hasil 0.
+
+Contoh: paket konfigurasi mempunyai empat pilihan mode, tiga ukuran buffer, dan dua jenis penanda. Bila semuanya bisa dikombinasikan, banyak paket adalah $4\cdot3\cdot2=24$.
+
+Tidak perlu mengasumsikan 'independen' dalam arti probabilistik. Yang diperlukan di sini: setiap kombinasi pilihan memang diizinkan. Ini pernyataan struktur himpunan, bukan pernyataan tentang distribusi probabilitas.
+
+##### Menggabungkan jumlah dan hasil kali
+
+Sebuah berkas pengenal memakai salah satu bentuk berikut:
+
+- Bentuk I: satu huruf dari empat kemungkinan, diikuti dua digit dari enam kemungkinan.
+- Bentuk II: tiga huruf dari empat kemungkinan.
+- Bentuk III: satu digit dari enam kemungkinan.
+
+Ketiga bentuk dibedakan oleh pola simbol dan panjang, dengan alfabet huruf dan digit terpisah. Maka
+
+```math
+4\cdot6^2+4^3+6=214.
+```
+
+Sebelum menjumlahkan, kita membuktikan bahwa representasi bentuk I, II, dan III memang saling lepas. Bila alfabet huruf dan digit tumpang tindih, pembuktian ini mungkin gagal.
+
+##### Fungsi, relasi, dan jumlah pengodean
+
+Misalkan $|A|=m$, $|B|=n$. Tetapkan urutan $a_1,\ldots,a_m$. Setiap fungsi total $f:A\to B$ direpresentasikan oleh tuple $(f(a_1),\ldots,f(a_m))$.
+
+Karena pemetaan fungsi ke tuple bijektif,
+
+```math
+\#\{\text{fungsi total }A\to B\}=n^m.
+```
+
+Jika fungsi boleh tidak terdefinisi pada sebagian masukan, tambahkan pembawa khusus $\bot$ yang bukan anggota $B$. Setiap posisi punya $n+1$ kemungkinan dan jumlah fungsi parsial menjadi $(n+1)^m$.
+
+Untuk $n\ge1$, rasio jumlah fungsi parsial terhadap fungsi total adalah
+
+```math
+\frac{(n+1)^m}{n^m}
+=\left(1+\frac1n\right)^m.
+```
+
+Jangan menyamakan fungsi parsial dengan relasi sebarang. Relasi biner $R\subseteq A\times B$ memungkinkan satu masukan terhubung ke beberapa keluaran sekaligus. Ada $mn$ pasangan potensial, dan setiap pasangan bisa dimasukkan atau tidak, sehingga jumlah relasi adalah $2^{mn}$.
+
+Contoh dengan $m=2,n=3$:
+
+| Objek | Banyak |
+|---|---:|
+| Fungsi total | $3^2=9$ |
+| Fungsi parsial | $4^2=16$ |
+| Relasi biner | $2^6=64$ |
+
+Untuk domain kosong, terdapat tepat satu fungsi, yaitu fungsi kosong, termasuk jika kodomain kosong. Kita menafsirkan $0^0=1$ khusus pada penghitungan ini sebagai produk kosong, bukan sebagai pernyataan umum limit. Bila domain tidak kosong tetapi kodomain kosong, tidak ada fungsi total.
+
+##### Menghitung dengan komplemen
+
+Terkadang syarat langsung rumit dan syarat gagal sederhana. Jika $S$ ruang semua kemungkinan dan $B\subseteq S$ kumpulan yang tidak diizinkan,
+
+```math
+|S\setminus B|=|S|-|B|.
+```
+
+Contoh: banyak string panjang 5 di atas alfabet $\{A,B,C\}$ yang memuat setidaknya satu A adalah
+
+```math
+3^5-2^5=243-32=211.
+```
+
+Ruang gagal tepat string yang tidak memuat A. Kita tidak menjumlahkan 'A di posisi 1', 'A di posisi 2', dan seterusnya secara langsung, karena string yang memiliki dua A akan dihitung dua kali.
+
+Contoh bilangan desimal: hitung banyak bilangan $0$ sampai $999$ yang mempunyai digit 7 dalam penulisan berlebar tiga digit, meletakkan nol di depan bila perlu. Ada $10^3$ seluruh kode; yang tidak punya 7 berjumlah $9^3$. Jawaban 271. Bila ruang yang diminta hanya bilangan tiga digit biasa, digit pertama mempunyai sembilan pilihan dan perhitungan berubah. Konvensi representasi adalah bagian dari soal.
+
+##### Pohon pertanyaan dan batas informasi
+
+Sebuah pertanyaan ya/tidak memberikan dua cabang jawaban. Dengan paling banyak $q$ pertanyaan adaptif, pohon jawaban biner mempunyai paling banyak $2^q$ daun (perluas daun yang berhenti lebih awal bila ingin membuktikannya).
+
+Untuk membedakan $N$ objek secara pasti, tiap objek harus mencapai daun berbeda. Maka jumlah pertanyaan terburuk memenuhi
+
+```math
+q\ge\lceil\log_2 N\rceil.
+```
+
+Bila kita bebas memilih pertanyaan yang membagi ruang objek, batas itu dapat dicapai dengan membelah kumpulan kandidat mendekati separuh pada tiap langkah. Untuk 70 kandidat, $2^6=64<70\le128=2^7$, sehingga minimal 7 pertanyaan pada kasus terburuk.
+
+Ini tidak menjamin bahwa tujuh pertanyaan cukup jika jenis pertanyaan dibatasi atau jawaban dapat keliru. Ini batas kombinatorial dan konstruksi untuk model pertanyaan yang ditentukan.
+
+##### Jembatan pengodean pohon berlabel
+
+K6 Ch14 Problem 14.8 memperkenalkan pengodean pohon bernomor dengan penghapusan daun. Berikut konstruksi Prüfer sebagai pengayaan bijeksi; kita gunakan konvensi daun berlabel terkecil, sementara soal sumber memilih daun terbesar. Keduanya sah bila prosedur dekoder konsisten.
+
+Untuk pohon dengan label $1,\ldots,n$, $n\ge2$, ulangi sampai tinggal dua verteks: hapus daun berlabel terkecil dan catat tetangganya. Kode berisi $n-2$ label.
+
+Balikannya: dari daftar kode $s_1,\ldots,s_{n-2}$, pertahankan himpunan label tersisa. Pada setiap langkah, ambil label terkecil yang tidak muncul dalam sisa kode, hubungkan dengan elemen pertama kode, hapus label tersebut dan hapus elemen pertama dari daftar. Akhirnya hubungkan dua label terakhir.
+
+Mengapa label yang tidak muncul selalu tersedia? Ketika ada $k$ verteks tersisa, panjang sisa kode $k-2$, sehingga paling banyak $k-2$ label berbeda muncul. Sekurang-kurangnya dua label tidak muncul. Elemen pertama kode belum dihapus: pada setiap langkah label yang dihapus tidak muncul dalam sisa kode.
+
+Mengapa dekoder menghasilkan pohon? Konstruksi mundur dari dua verteks terhubung menambahkan satu daun pada tiap langkah. Menambahkan daun tidak menciptakan siklus, dan graf tetap terhubung.
+
+Pada tahap pengodean, verteks muncul dalam sisa kode sebanyak derajatnya dikurangi 1. Untuk membuktikannya, perhatikan setiap kali verteks kehilangan tetangga daun, labelnya dicatat; satu sisi terakhir dipakai ketika ia sendiri dihapus sebagai daun atau ketika dua verteks akhir disambungkan. Maka verteks yang tidak muncul pada sisa kode tepat daun pada pohon tersisa. Aturan pilihan daun terkecil pun sama di kedua arah. Dengan induksi, pengode dan dekoder saling membalik.
+
+Maka banyak pohon berlabel pada $n$ verteks adalah $n^{n-2}$. Kita tidak perlu memakai enumerasi semua pohon. Yang membuat rumus sah adalah bijeksi, bukan hanya observasi pola.
+
+Misalnya daftar $(2,2,4)$ untuk $n=5$ menghasilkan sisi $(1,2),(3,2),(2,4),(4,5)$. Coba pengodean balik: daun terkecil 1 mencatat 2, kemudian 3 mencatat 2, kemudian 2 mencatat 4, lalu tersisa 4,5.
+
+#### RDI06.02 — Aturan hasil kali umum, percabangan dan permutasi parsial
+
+##### Pilihan bergantung pada pilihan sebelumnya
+
+Aturan produk biasa mengizinkan seluruh tuple dalam produk Kartesius. Banyak masalah nyata tidak mempunyai sifat itu. Jika setiap peserta hanya boleh mengisi satu jabatan, pilihan untuk jabatan kedua bergantung pada siapa yang telah dipilih pertama.
+
+Misalkan ada $n$ orang dan $k$ posisi berbeda yang harus diisi tanpa pengulangan. Pada pilihan pertama ada $n$ kandidat, berikutnya $n-1$, dan seterusnya. Walaupun himpunan kandidat berubah, jumlah pilihan di setiap tingkat tetap sama untuk seluruh riwayat yang sah pada tingkat itu.
+
+**Aturan hasil kali umum.** Jika setiap prefiks sah panjang $i-1$ mempunyai tepat $b_i$ kelanjutan sah ke panjang $i$, untuk $i=1,\ldots,k$, banyak urutan akhir adalah
+
+```math
+b_1b_2\cdots b_k.
+```
+
+Kita mengasumsikan prefiks yang dihitung merupakan bagian dari pilihan lengkap yang sah, atau definisi prefiks menjamin setiap pilihan lokal dapat diperpanjang mengikuti aturan yang sama. Jika tidak, cabang buntu dapat membuat hasil kali salah.
+
+Bukti: biarkan $N_i$ banyak prefiks sah panjang $i$. Mulai $N_0=1$ karena satu prefiks kosong. Kelanjutan dari dua prefiks berbeda tidak bertabrakan, sebab prefix hasil menyimpan riwayatnya. Setiap kelompok memiliki $b_i$ anggota, sehingga
+
+```math
+N_i=b_iN_{i-1}.
+```
+
+Iterasi memberi rumus.
+
+Jika jumlah anak tidak konstan, tetap hitung lewat pohon pilihan. Namun, alih-alih mengalikan angka tunggal tiap tingkat, kita jumlahkan jumlah kelanjutan per prefiks. Contoh sederhana: pilihan pertama A atau B; dari A ada dua simbol berikut, dari B ada lima. Banyak hasil $2+5=7$, bukan $2\cdot5$.
+
+##### Permutasi parsial
+
+Permutasi (*permutation*, dari Latin *permutare*, menukar secara menyeluruh) biasanya susunan seluruh objek berbeda ke dalam urutan. Jika hanya $k$ objek berbeda yang diambil dari $n$, kita memperoleh susunan parsial.
+
+Untuk $0\le k\le n$,
+
+```math
+P(n,k)=n(n-1)\cdots(n-k+1)
+=\frac{n!}{(n-k)!}.
+```
+
+Bila $k=0$, ada satu susunan kosong. Bila $k>n$, tidak terdapat susunan tanpa pengulangan. Kita tetapkan $P(n,k)=0$ untuk kasus ini, bukan menghitung faktorial negatif.
+
+Bila $k=n$, $P(n,n)=n!$. Dalam fungsi injektif dari domain ukuran $k$ ke kodomain ukuran $n$, pilihan citra setiap elemen domain harus berbeda. Jadi banyak fungsi injektif juga $P(n,k)$.
+
+Contoh: dari tujuh teknisi, kita memilih penanggung jawab, pemeriksa, dan pencatat, tanpa ada rangkap jabatan. Banyak hasil $P(7,3)=210$. Jika satu orang boleh merangkap, jawabannya $7^3=343$. Kategori jabatan menentukan bahwa urutan pilihan bermakna.
+
+##### Posisi matriks dan penempatan dengan pembatas berbeda
+
+Misalkan papan $m\times n$ mempunyai $m$ baris dan $n$ kolom. Kita hendak menempatkan $k$ penanda berbeda, tidak boleh berbagi baris atau kolom.
+
+Labeli penanda menurut identitasnya. Masing-masing diberi baris berbeda dan kolom berbeda. Banyak cara memilih urutan baris adalah $P(m,k)$, banyak urutan kolom $P(n,k)$. Maka
+
+```math
+P(m,k)P(n,k).
+```
+
+Untuk papan $4\times5$ dan dua penanda berlabel, hasilnya $(4\cdot3)(5\cdot4)=240$.
+
+Tidak boleh menentukan baris secara bebas lalu membatasi hanya kolom karena pembatas 'tidak berbagi baris atau kolom' berlaku pada keduanya.
+
+Jika penanda identik, 240 masih menghitung dua label buatan, sehingga perlu dibagi dengan benar. Hal itu kita buktikan pada unit berikutnya.
+
+Untuk mengisi seluruh matriks $a\times b$ dengan angka berbeda dari kumpulan $p$ nilai, tetapkan urutan membaca posisi misalnya per baris dari kiri ke kanan. Banyak pengisian adalah $P(p,ab)$ jika $ab\le p$, dan 0 jika sebaliknya. Jika angka boleh diulang, banyaknya $p^{ab}$.
+
+##### Cabang dengan pembatas yang tidak seragam
+
+Kita ingin membuat kode dua karakter dari angka $\{0,1,2,3,4\}$. Aturan: karakter pertama bukan 0; karakter kedua lebih kecil dari pertama.
+
+Setiap pilihan pertama memiliki jumlah kelanjutan berlainan:
+
+| Pertama | Pilihan kedua |
+|---:|---|
+| 1 | 0 |
+| 2 | 0,1 |
+| 3 | 0,1,2 |
+| 4 | 0,1,2,3 |
+
+Maka $1+2+3+4=10$.
+
+Kita tidak boleh mengatakan bahwa karakter kedua mempunyai empat pilihan hanya karena salah satu cabang memiliki empat. Aturan hasil kali umum membutuhkan jumlah kelanjutan yang sama pada semua prefiks yang diperhitungkan.
+
+Untuk pembatas rumit, pilih urutan konstruksi yang menyamakan jumlah pilihan jika bisa. Misalnya daripada menentukan dua angka berbeda dan bertanya distribusi mana lebih besar, kita bisa memilih himpunan dua angka lalu menentukan urutan naik secara unik. Ini mengubah masalah menjadi kombinasi pada unit 06.04.
+
+#### RDI06.03 — Pencacahan k-ke-satu, penempatan tak berlabel dan siklus
+
+##### Aturan pembagian yang benar
+
+Jika tahap awal menghitung versi objek yang memiliki label buatan, hasil awal mungkin lebih besar dari jumlah objek fisik yang ingin kita hitung.
+
+Misalkan $f:A\to B$ memetakan deskripsi ke objek. Setiap $b$ mempunyai tepat $d$ deskripsi di $A$, dengan $d$ bilangan positif tetap. Kita menyebut pemetaan $d$-ke-satu.
+
+```math
+|A|=d|B|,\qquad |B|=\frac{|A|}{d}.
+```
+
+Bukti: partisi $A$ menurut serat $f^{-1}(\{b\})$. Tiap serat berisi tepat $d$ unsur, dan serat dari objek berbeda saling lepas. Aturan jumlah memberi hasil.
+
+Kata serat (*fiber*) berarti himpunan seluruh asal yang dipetakan ke satu objek tertentu. Serat tidak harus berukuran sama pada semua pemetaan. Aturan pembagian baru berlaku jika ukuran serat konstan.
+
+Contoh: menghapus label pada penempatan dua penanda berbeda dari unit sebelumnya. Setiap penempatan dua sel yang sah menghasilkan tepat dua penamaan penanda. Maka jumlah penempatan identik di papan $4\times5$ adalah $240/2=120$.
+
+Untuk $k$ penanda identik tanpa berbagi baris/kolom,
+
+```math
+\frac{P(m,k)P(n,k)}{k!}.
+```
+
+Setiap penempatan mempunyai $k!$ pelabelan, termasuk kasus $k=0$ (satu pelabelan kosong). Ini bukan pembagian berdasarkan dugaan; semua penempatan memang memiliki seluruh permutasi label.
+
+Cara kedua: pilih $k$ baris, pilih $k$ kolom, lalu buat bijeksi baris terpilih ke kolom terpilih. Hasilnya $\binom mk\binom nk k!$, yang sama dengan rumus pertama. Kita membuktikan formula kombinasi pada unit berikut.
+
+##### Membentuk pasangan dan kelompok tidak berlabel
+
+Ada $2n$ orang berbeda. Kita ingin membentuk $n$ pasangan tanpa menamai pasangan atau menentukan urutan dalam satu pasangan.
+
+Urutkan seluruh orang pada daftar panjang $2n$, lalu baca dua unsur pertama sebagai pasangan pertama, dua berikut sebagai pasangan kedua, dan seterusnya. Semua daftar awal berjumlah $(2n)!$.
+
+Satu pengelompokan pasangan dapat ditulis dengan $n!$ urutan pasangan, dan setiap pasangan dapat ditulis dalam dua urutan. Setiap serat berukuran $n!\,2^n$.
+
+```math
+\#\text{pembagian pasangan}=\frac{(2n)!}{2^n n!}.
+```
+
+Untuk enam orang, $6!/(2^3 3!)=15$.
+
+Jika ukuran kelompok berbeda, jangan membagi $n!$ tanpa berpikir: kelompok berbeda ukuran dapat dibedakan melalui ukurannya, dan faktor pelabelan ulang hanya muncul untuk kelompok dengan ukuran atau peran yang sungguh tidak dibedakan. Kita lanjutkan pembagian beberapa ukuran pada Bab B.
+
+##### Susunan melingkar dan simetri
+
+Misalkan $n$ orang berbeda duduk mengelilingi meja bundar. Yang dihitung hanya urutan tetangga searah putaran, bukan kursi bernomor tetap.
+
+Susunan linear berjumlah $n!$. Membaca susunan melingkar mulai dari salah satu dari $n$ orang memberi $n$ deskripsi linear berbeda, karena semua label berbeda.
+
+```math
+\#\text{susunan melingkar}=(n-1)!,\qquad n\ge1.
+```
+
+Cara alternatif: pilih satu orang sebagai titik awal tetap dan susun $n-1$ orang yang tersisa pada urutan searah jarum jam. Ini membuat bijeksi langsung tanpa pembagian.
+
+Untuk $n=0$, kita dapat menentukan ada satu susunan kosong jika model membutuhkan. Formula $(n-1)!$ tidak dipakai.
+
+Jika dua susunan yang merupakan cermin juga dianggap sama, kita perlu menambahkan aturan pembalikan. Untuk $n\ge3$ dengan semua label berbeda, tidak ada susunan melingkar yang identik dengan bayangan baliknya: bila demikian, tetangga kanan dan kiri suatu orang harus sama, padahal kedua tetangga berbeda. Setiap kelas refleksi memiliki dua susunan melingkar, sehingga banyaknya $(n-1)!/2$. Untuk $n=1,2$, pembagian ini tidak berlaku.
+
+Contoh: enam mesin berbeda dipasang mengelilingi lingkaran. Jika rotasi saja setara, ada $5!=120$. Jika refleksi juga setara, ada 60.
+
+##### Pembatas bertetangga: metode blok
+
+Dari tujuh orang berbeda, dua orang tertentu harus berdampingan dalam susunan melingkar yang hanya mengidentifikasi rotasi.
+
+Buat blok berisi dua orang. Blok mempunyai dua urutan internal. Bersama lima orang lain, kita mempunyai enam objek berbeda untuk disusun melingkar. Hasilnya
+
+```math
+2(6-1)!=240.
+```
+
+Bila tiga orang tertentu harus membentuk blok berturut-turut, dan sisanya bebas, ada $3!$ urutan internal. Tetapi jika syaratnya seorang tertentu harus bertetangga dengan dua orang lainnya pada kedua sisi, hanya dua urutan blok, bukan $3!$, karena pusat harus berada di tengah.
+
+Metode blok aman jika setiap susunan sah dapat direduksi kembali ke blok secara unik. Contoh ketika syarat tumpang tindih, dua blok yang dianggap bebas bisa menciptakan kontradiksi. Perlu periksa urutan internal dan tumpang tindih masing-masing.
+
+##### Warna berulang: mengapa membagi dengan panjang siklus tidak selalu sah?
+
+Pertimbangkan semua string dua simbol dengan panjang 4 yang dianggap sama bila digeser melingkar. String 0000 mempunyai satu rotasi berbeda; 0101 mempunyai dua; 0001 mempunyai empat.
+
+Jadi pemetaan string ke kelas rotasi tidak mempunyai ukuran serat konstan. Membagi $2^4$ dengan 4 bukan metode yang sah.
+
+Kita dapat memecahkan contoh panjang 4 dengan klasifikasi:
+
+- Dua string konstan: dua kelas.
+- String dengan tepat satu 1: satu kelas.
+- String dengan tepat tiga 1: satu kelas.
+- String dengan dua 1: dua kelas, yaitu bersebelahan atau berselang.
+- Total enam kelas.
+
+Secara umum, ukuran serat bergantung pada simetri objek. Teorema Burnside merupakan teknik lanjutan untuk mengatasi keadaan ini, tetapi tidak diperlukan untuk bukti pencacahan reguler di sini.
+
+##### Siklus panjang prima dan pembuktian Fermat
+
+Lingkup latihan K6 §14.4 menggunakan ide rotasi untuk membuktikan hasil teori bilangan. Kita dapat menunjukkan mengapa prima adalah syarat penting.
+
+Misalkan $p$ prima dan tersedia $a\ge1$ warna. Ada $a^p$ string berwarna panjang $p$, dengan $a$ string konstan. Pertimbangkan string nonkonstan.
+
+Jika suatu string nonkonstan identik dengan rotasinya sebanyak $j$, dengan $1\le j<p$, maka semua indeks yang terhubung oleh penambahan $j$ modulo $p$ mempunyai warna sama. Karena $\gcd(j,p)=1$, penambahan tersebut mengunjungi semua indeks modulo $p$. Jadi semua warna sama, kontradiksi.
+
+Artinya setiap kelas rotasi nonkonstan mempunyai tepat $p$ unsur. Maka
+
+```math
+p\mid(a^p-a).
+```
+
+Dengan kata lain $a^p\equiv a\pmod p$. Jika $p\not\mid a$, kita dapat mencoret $a$ melalui invers modular dan memperoleh $a^{p-1}\equiv1\pmod p$. Hasil inilah bentuk umum teorema kecil Fermat. Pembuktiannya berasal dari aritmetika ukuran kelas, bukan dari menebak banyak string.
+
+Syarat prima tidak dapat dihapus. Pada panjang 4, string 0101 nonkonstan mempunyai periode dua sehingga kelas rotasinya tidak berukuran 4.
+
+#### RDI06.04 — Subset, kombinasi dan stars-and-bars
+
+##### Memilih objek tanpa urutan
+
+Kombinasi (*combination*, dari Latin *combinare*, menggabungkan) menghitung pemilihan subset dengan jumlah anggota tertentu. Urutan tidak membedakan hasil.
+
+Misalkan $A$ terdiri dari $n$ unsur berbeda, dan kita memilih $k$ unsur. Semua daftar terurut tanpa pengulangan berjumlah $P(n,k)$. Setiap subset $k$ unsur mempunyai tepat $k!$ urutan. Dengan aturan pembagian,
+
+```math
+\binom nk=\frac{P(n,k)}{k!}
+=\frac{n!}{k!(n-k)!},
+\qquad 0\le k\le n.
+```
+
+Kita sebut $\binom nk$ dibaca 'n pilih k'. Untuk $k=0$ atau $k=n$, hasilnya 1. Bila $k<0$ atau $k>n$ dengan $n$ bilangan bulat nonnegatif, kita tetapkan $\binom nk=0$. Konvensi batas ini memudahkan identitas kombinatorial.
+
+Contoh: dari sembilan modul berbeda pilih tiga modul untuk sebuah paket tanpa urutan. Hasil $\binom93=84$. Bila posisi ketiga modul mempunyai peran berbeda, hasil berubah menjadi $P(9,3)=504$.
+
+Urutan naik pada daftar label subset memberi representasi kanonik. Misalnya subset $\{4,1,3\}$ ditulis $(1,3,4)$; ini bukan pemilihan urutan tambahan.
+
+##### Subset dan pola bit dengan bobot tertentu
+
+Bobot Hamming string bit adalah banyak digit 1 (*weight* berarti jumlah simbol nonnol dalam kasus biner). Tidak berarti bobot probabilitas.
+
+Banyak string panjang $n$ berbobot tepat $k$ sama dengan $\binom nk$, karena kita memilih posisi digit 1. Jika beberapa digit sudah ditetapkan, hanya posisi bebas yang dihitung.
+
+Contoh: string panjang 12, posisi 1 dan 4 wajib 1, posisi 10 wajib 0, total 5 digit 1. Ada 9 posisi bebas, perlu 3 digit 1 lagi, sehingga $\binom93=84$.
+
+Jika jumlah wajib 1 lebih besar daripada bobot yang diminta, tidak ada hasil. Jika posisi yang sama diwajibkan 0 dan 1, tidak ada hasil juga, bukan sekadar menerapkan rumus setelah mengurangi jumlah posisi.
+
+##### Pemilihan tidak bertetangga
+
+Pilih $k$ posisi dari $n$ yang berurutan, dengan sedikitnya $g$ posisi kosong di antara dua posisi terpilih. Tuliskan posisi yang dipilih dalam urutan naik:
+
+```math
+1\le i_1<i_2<\cdots<i_k\le n,\qquad
+i_{j+1}-i_j\ge g+1.
+```
+
+Definisikan $j_t=i_t-g(t-1)$. Maka $1\le j_1<\cdots<j_k\le n-g(k-1)$. Inversnya $i_t=j_t+g(t-1)$. Ini bijeksi jika ruang pilihan tidak kosong.
+
+Banyak pilihan bagi $k\ge1$ adalah
+
+```math
+\binom{n-g(k-1)}{k},
+```
+
+bila $n-g(k-1)\ge k$, dan 0 jika tidak. Kasus $k=0$ selalu satu pilihan kosong, ditangani terpisah. Asumsikan $g,n$ bilangan bulat nonnegatif.
+
+Contoh: pilih empat posisi dari 15, dengan paling sedikit dua posisi kosong antara pilihan berturutan. Setelah menghapus dua ruang wajib antara tiga pasangan, panjang efektif $15-2(4-1)=9$, sehingga jumlah $\binom94=126$.
+
+Syarat terakhir penting: kita tidak menghapus ruang sesudah pilihan terakhir jika soal hanya memberikan pembatas di antara dua posisi.
+
+##### Stars-and-bars: memilih banyak objek identik dengan beberapa jenis
+
+Misalkan tersedia tiga jenis komponen $A,B,C$, dan jumlah komponen yang dipilih harus 5. Komponen dengan jenis sama tidak dibedakan; urutan juga tidak relevan. Satu hasil dapat dinyatakan sebagai $(x_A,x_B,x_C)$, dengan
+
+```math
+x_A+x_B+x_C=5,\qquad x_A,x_B,x_C\in\mathbb N.
+```
+
+Kita tulis lima bintang untuk unit komponen dan dua garis pemisah (bars) untuk memisahkan tiga kelompok. Contohnya
+
+```text
+* * | | * * *
+```
+
+mewakili $(2,0,3)$. Pemisah berturut-turut menghasilkan komponen nol. Pemisah di awal atau akhir juga diperbolehkan.
+
+Secara umum, untuk $n\ge0$ objek identik dan $k\ge1$ kotak atau jenis berbeda, setiap solusi nonnegatif dari
+
+```math
+x_1+\cdots+x_k=n
+```
+
+berkorespondensi satu-satu dengan string berisi $n$ bintang dan $k-1$ pemisah. Maka
+
+```math
+\#\text{solusi}=\binom{n+k-1}{k-1}.
+```
+
+Dua arah bijeksi jelas: solusi memberi jumlah bintang setiap blok, dan string memberi jumlah bintang sebelum, di antara, dan setelah pemisah.
+
+Untuk contoh lima komponen dan tiga jenis, hasil $\binom72=21$.
+
+Istilah stars-and-bars secara harfiah berarti bintang dan garis. Teknik itu bukan asumsi bahwa setiap objek sebenarnya berbentuk bintang, melainkan representasi sederhana untuk komposisi bilangan bulat.
+
+##### Batas bawah dan positif
+
+Jika setiap jenis wajib mempunyai sekurang-kurangnya satu unit, gunakan $y_i=x_i-1$. Maka $\sum y_i=n-k$ dengan $y_i\ge0$.
+
+Bila $n\ge k$,
+
+```math
+\#\{x_1+\cdots+x_k=n,\ x_i\ge1\}
+=\binom{n-1}{k-1}.
+```
+
+Bila $n<k$, tidak ada solusi.
+
+Jika batas bawah berbeda, $x_i\ge \ell_i$, gunakan $y_i=x_i-\ell_i$. Total baru $N=n-\sum_i\ell_i$. Bila $N\ge0$, hasil $\binom{N+k-1}{k-1}$; jika tidak, nol.
+
+Contoh: distribusikan 12 token ke tiga ember berlabel dengan batas bawah $(2,3,1)$. Total sisa 6, sehingga $\binom82=28$.
+
+##### Batas atas tidak otomatis terselesaikan oleh stars-and-bars
+
+Misalkan empat kotak berlabel, total 6 unit, dan masing-masing paling banyak 2. Rumus tanpa batas atas menghitung banyak konfigurasi yang melanggar syarat. Kita punya batas total maksimum $4\cdot2=8$, tetapi itu tidak menghapus semua kemungkinan melanggar.
+
+Hitung dengan memeriksa jumlah kotak yang berisi 2. Sebut jumlahnya $a$, jumlah kotak berisi 1 adalah $b$, dan sisanya 0.
+
+```math
+2a+b=6,\qquad a+b\le4.
+```
+
+Pasangan yang mungkin adalah $(a,b)=(2,2)$ atau $(3,0)$.
+
+Kasus pertama: pilih dua kotak berisi 2, sisanya berisi 1, sebanyak $\binom42=6$. Kasus kedua: pilih tiga kotak berisi 2, sisanya nol, sebanyak $\binom43=4$. Total 10.
+
+Contoh ini merupakan pencacahan campuran. Untuk batas atas umum, kita dapat menggunakan inklusi–eksklusi (Bab B) atau fungsi pembangkit (Bab 7).
+
+##### Jumlah tidak melebihi batas, dan urutan naik lemah
+
+Bila syaratnya $x_1+\cdots+x_k\le n$, perkenalkan variabel sisa $x_{k+1}=n-\sum_{i=1}^kx_i$. Sisa unik, nonnegatif. Maka jumlah solusi sama dengan
+
+```math
+\binom{n+k}{k}.
+```
+
+Bila kita menghitung urutan naik lemah $0\le a_1\le\cdots\le a_k\le n$, definisikan selisih:
+
+```math
+d_1=a_1,\quad d_i=a_i-a_{i-1}\ (2\le i\le k),\quad
+d_{k+1}=n-a_k.
+```
+
+Semua $d_i$ nonnegatif dan jumlahnya $n$. Balikannya $a_i=d_1+\cdots+d_i$. Maka banyak urutan lemah adalah $\binom{n+k}{k}$.
+
+Contoh: empat bilangan naik lemah dari 0 sampai 5 mempunyai $\binom94=126$ hasil. Urutan $(0,0,3,5)$ berkorespondensi dengan $(0,0,3,2,0)$.
+
+Jika naik harus ketat, pilih empat nilai berbeda dalam rentang, kemudian urutkan secara unik. Banyaknya $\binom64=15$. Jangan gunakan formula urutan lemah untuk kasus ketat.
+
+> **Wawasan epistemologis.** Bukti pencacahan tidak meyakinkan karena sebuah rumus menghasilkan bilangan bulat. Kita harus menunjuk himpunan yang dihitung, serta menunjukkan bahwa setiap objek dihitung tepat sekali atau mempunyai jumlah representasi konstan yang sudah dibuktikan.
+
+#### Latihan bertingkat
+
+Sebelum menggunakan rumus, nyatakan objek hasil, apakah urutan penting, dan apakah pengulangan diizinkan.
+
+##### Tingkat A — Menentukan ruang pilihan
+
+**1.** Alat mempunyai 5 mode dan 4 pengaturan intensitas. Semua kombinasi tersedia. Berapa konfigurasi?
+
+**2.** Sebuah kode berbentuk dua huruf dari alfabet empat huruf atau tiga digit biner. Berapa kode jika dua alfabet terpisah?
+
+**3.** Hitung konfigurasi tujuh sakelar jika dua posisi tertentu wajib aktif dan satu posisi lain wajib mati.
+
+**4.** Hitung banyak fungsi total dan fungsi parsial dari himpunan ukuran 3 ke himpunan ukuran 4.
+
+**5.** Berapa relasi biner dari himpunan ukuran 3 ke himpunan ukuran 2?
+
+**6.** Jelaskan banyak fungsi total dari himpunan kosong ke himpunan kosong, dan dari himpunan ukuran 1 ke himpunan kosong.
+
+**7.** Berapa string panjang 6 dengan alfabet $\{R,G,B\}$ yang memuat sekurang-kurangnya satu G?
+
+**8.** Untuk kode dua digit desimal yang memperbolehkan nol awal, berapa kode yang tidak memuat digit 3? Berapa yang memuat digit 3?
+
+**9.** Berapa pertanyaan ya/tidak terburuk yang diperlukan untuk membedakan 130 objek jika pertanyaan bebas dipilih dan selalu dijawab benar?
+
+**10.** Ada bentuk kode: satu huruf diikuti satu digit, atau satu digit diikuti satu huruf. Alfabet huruf berisi 3 simbol, alfabet digit 5 simbol dan saling lepas. Hitung jumlah.
+
+**11.** Sebuah himpunan $A$ berisi semua nilai biner tiga posisi yang dimulai 1, dan $B$ semua nilai biner tiga posisi yang diakhiri 1. Mengapa $|A|+|B|$ bukan ukuran gabungan keduanya? Hitung dengan partisi.
+
+**12.** Buktikan bijeksi antara fungsi total $A\to\{0,1\}$ dengan subset $A$. Jelaskan citra dan inversnya.
+
+**13.** Berikan contoh dua himpunan dengan kardinalitas sama tanpa harus mempunyai elemen yang sama. Buat bijeksi eksplisit.
+
+**14.** Dekode daftar Prüfer $(3,1)$ untuk $n=4$ dengan aturan daun terkecil, dan lakukan pengodean balik.
+
+**15.** Berapa pohon berlabel pada enam verteks? Berapa kali label suatu verteks muncul dalam kode jika derajatnya 4?
+
+##### Tingkat B — Produk bersyarat dan permutasi parsial
+
+**16.** Ada 8 kandidat dan 4 jabatan berbeda. Berapa penempatan bila seorang tidak boleh mengisi dua jabatan?
+
+**17.** Jika rangkap jabatan diperbolehkan pada soal 16, berapa penempatan?
+
+**18.** Berapa fungsi injektif dari domain ukuran 4 ke kodomain ukuran 3? Berapa jika domain kosong?
+
+**19.** Berapa susunan penuh dari enam objek berbeda?
+
+**20.** Pada papan $3\times5$, letakkan tiga penanda berbeda tanpa berbagi baris atau kolom. Hitung.
+
+**21.** Isi enam posisi matriks $2\times3$ dengan simbol berbeda dari 9 simbol. Berapa pengisian?
+
+**22.** Gunakan aturan sama tetapi isi 10 posisi dengan 9 simbol berbeda. Berapa?
+
+**23.** Bentuk dua digit dari himpunan $\{0,1,2,3,4,5\}$ dengan digit pertama bukan 0 dan digit kedua lebih kecil dari pertama. Hitung melalui percabangan.
+
+**24.** Ada 4 kelompok pada langkah pertama. Jumlah pilihan langkah kedua berturut-turut 1,3,2,6. Mengapa aturan produk seragam tidak berlaku? Berapa jumlah hasil?
+
+**25.** Ada empat posisi. Setiap posisi boleh memakai satu dari lima simbol dengan syarat dua posisi berurutan tidak memakai simbol yang sama. Berapa hasil?
+
+**26.** Ada empat posisi dan lima simbol. Semua posisi harus memakai simbol berbeda. Bandingkan dengan soal 25.
+
+##### Tingkat C — Penghitungan k-ke-satu dan siklus
+
+**27.** Hitung penempatan dua penanda identik di papan $5\times6$ tanpa berbagi baris atau kolom.
+
+**28.** Hitung penempatan tiga penanda identik di papan $4\times4$ dengan syarat yang sama.
+
+**29.** Sepuluh orang berbeda dibagi menjadi lima pasangan tidak berlabel. Hitung.
+
+**30.** Tiga hadiah identik dibagikan ke tiga orang berbeda dari delapan orang, masing-masing satu. Jelaskan faktor pembagian.
+
+**31.** Delapan orang berbeda mengelilingi meja; rotasi setara dan refleksi berbeda. Berapa susunan?
+
+**32.** Untuk tujuh orang berbeda, rotasi dan refleksi setara. Berapa susunan?
+
+**33.** Enam orang mengelilingi meja; dua orang tertentu wajib duduk berdampingan. Berapa jika rotasi saja setara?
+
+**34.** Tujuh orang mengelilingi meja; satu orang tertentu wajib bertetangga di kedua sisinya dengan dua orang tertentu. Hitung.
+
+**35.** Untuk string biner panjang tiga, sebutkan kelas rotasi dan ukurannya. Berapa jumlah kelas?
+
+**36.** Untuk lima simbol posisi dan tiga warna, berapa kelas rotasi nonkonstan? Berapa kelas konstan?
+
+**37.** Mengapa membagi $2^6$ dengan 6 tidak sah untuk seluruh string biner melingkar panjang 6? Berikan dua string dengan ukuran kelas berbeda.
+
+**38.** Gunakan argumen siklus panjang prima untuk membuktikan $7\mid(3^7-3)$, lalu verifikasi numeriknya.
+
+##### Tingkat D — Subset dan komposisi bilangan
+
+**39.** Pilih empat objek dari sebelas yang berbeda tanpa urutan. Hitung.
+
+**40.** String biner panjang 10 mempunyai tepat 4 digit 1, dua posisi wajib 1 dan tiga posisi lain wajib 0. Berapa hasil?
+
+**41.** Pilih 5 posisi dari 18, dengan minimal satu posisi kosong di antara pilihan. Berapa?
+
+**42.** Pilih 4 posisi dari 11, dengan minimal dua posisi kosong antara pilihan. Berapa?
+
+**43.** Pilih 4 posisi dari 9, dengan minimal dua posisi kosong antara pilihan. Apakah mungkin?
+
+**44.** Banyak solusi bilangan bulat nonnegatif dari $x_1+x_2+x_3+x_4=7$?
+
+**45.** Banyak solusi bilangan bulat positif dari $x+y+z=8$?
+
+**46.** Banyak solusi nonnegatif dari $a+b+c=10$ dengan $a\ge3,b\ge1,c\ge2$?
+
+**47.** Hitung banyak solusi nonnegatif dari $a+b+c\le7$.
+
+**48.** Hitung banyak urutan naik lemah panjang 5 dari nilai 0 sampai 3.
+
+**49.** Empat kotak berlabel masing-masing paling banyak 2 unit, total 5 unit. Hitung dengan kasus jumlah kotak berisi 2.
+
+**50.** Berapa cara menata empat huruf konsonan yang berbeda dan dua vokal yang berbeda, dengan kedua vokal tidak berurutan dan huruf terakhir konsonan? Gunakan slot sebelum konsonan.
+
+#### Evaluasi bab
+
+Setiap soal 4 poin: 1 untuk pemodelan, 2 untuk metode/bukti, dan 1 untuk hasil. Target 32/40 serta minimal 3 poin pada E4, E6, E8, E10. Apabila belum, kembali ke kelompok latihan terkait.
+
+**E1.** Format paket memiliki kode tiga digit dari empat simbol atau kode dua huruf dari lima huruf. Keduanya saling lepas. Pada bentuk digit, minimal satu simbol khusus wajib muncul. Hitung jumlah paket.
+
+**E2.** Untuk $|A|=4$, $|B|=5$, hitung fungsi total, fungsi parsial, fungsi injektif, dan relasi. Jelaskan perbedaan objek.
+
+**E3.** Pada papan $4\times6$, tempatkan tiga penanda berlabel atau tiga penanda identik dengan baris/kolom berbeda. Hitung kedua jumlah dan buktikan faktor pembagian.
+
+**E4.** Definisikan $k$-ke-satu secara formal, buktikan aturan pembagian menggunakan serat, dan berikan kontra-contoh bila serat tidak seragam.
+
+**E5.** Sembilan orang mengelilingi meja. Dua orang tertentu bersebelahan; rotasi saja setara. Hitung jumlah dan jelaskan mengapa blok mempunyai dua urutan.
+
+**E6.** Jelaskan mengapa string nonkonstan panjang prima $p$ dengan $a$ warna membentuk kelas rotasi ukuran $p$. Simpulkan pembagian $p\mid(a^p-a)$, serta jelaskan kegagalan jika panjang komposit.
+
+**E7.** Hitung banyak pilihan 5 posisi dari 22 posisi berurutan dengan minimal tiga posisi kosong di antara pilihan. Beri pemetaan maju dan balik.
+
+**E8.** Buktikan stars-and-bars untuk solusi nonnegatif $\sum x_i=n$, kemudian gunakan untuk menghitung banyak solusi $x+y+z+w=15$ dengan batas bawah $(3,1,2,2)$.
+
+**E9.** Berapa banyak urutan lemah panjang 6 dari 0 sampai 4? Bandingkan dengan urutan ketat; buktikan pemetaan selisih bagi urutan lemah.
+
+**E10.** Sebuah kode pohon berlabel mempunyai daftar $(2,2,5)$ pada $n=5$. Rekonstruksi pohon, jelaskan invariansi daun, dan simpulkan jumlah semua pohon berlabel pada 5 verteks.
+
+#### Pembahasan latihan
+
+##### Tingkat A
+
+**1.** Hasil terdiri atas pasangan mode dan intensitas. Semua pilihan dapat digabungkan, sehingga $5\cdot4=20$.
+
+**2.** Dua bentuk terpisah oleh panjang. Banyak $4^2+2^3=16+8=24$.
+
+**3.** Tiga posisi sudah ditentukan. Empat posisi bebas, jadi $2^4=16$.
+
+**4.** Fungsi total: empat keluaran untuk setiap tiga masukan, jadi $4^3=64$. Fungsi parsial: tambah simbol tak terdefinisi pada tiap posisi, jadi $5^3=125$.
+
+**5.** Ada $3\cdot2=6$ pasangan potensial. Setiap pasangan boleh dimasukkan secara bebas. Jumlah relasi $2^6=64$.
+
+**6.** Dari himpunan kosong ada satu fungsi kosong ke sembarang kodomain. Dari domain ukuran satu ke kodomain kosong, elemen domain tidak dapat diberi keluaran, sehingga nol fungsi total.
+
+**7.** Semua string $3^6=729$. String tanpa G menggunakan dua simbol, berjumlah $2^6=64$. Selisih $729-64=665$.
+
+**8.** Tanpa 3, setiap posisi sembilan pilihan, sehingga 81. Total 100, yang memuat 3 ada 19.
+
+**9.** $2^7=128<130\le256=2^8$. Minimal 8 pertanyaan dalam model ini; pembelahan seimbang mencapai batas.
+
+**10.** Masing-masing bentuk $3\cdot5=15$. Kategori huruf/digit terpisah sehingga tidak bertumpang tindih. Total 30.
+
+**11.** $A$ dan $B$ masing-masing empat string, tetapi string awal dan akhir 1 dihitung pada keduanya. Kelompok terpisah: string diawali 1 ada 4; string diawali 0 dan diakhiri 1 ada 2. Total 6.
+
+**12.** Kirim fungsi $f$ ke subset yang berisi seluruh $a$ dengan $f(a)=1$. Untuk subset $X$, definisikan $f_X(a)=1$ jika $a\in X$ dan 0 jika tidak. Kedua arah saling membalik; bijeksi.
+
+**13.** Contoh $A=\{1,2,3\}$ dan $B=\{p,q,r\}$. Definisikan 1→p, 2→q, 3→r. Semua elemen B punya satu asal dan tidak ada asal ganda.
+
+**14.** Label tersisa 1,2,3,4; kode 3,1. Label terkecil yang tidak muncul adalah 2: tambahkan sisi 2–3 lalu hapus 2 dan kode 3. Sisa label 1,3,4, kode 1. Label terkecil absen 3: tambahkan 3–1. Terakhir sambungkan 1–4. Daun terkecil dari pohon hasil adalah 2, mencatat 3; kemudian 3 mencatat 1. Kode balik benar.
+
+**15.** Rumus Prüfer: $6^{6-2}=6^4=1296$. Derajat 4 memberi $4-1=3$ kemunculan label.
+
+##### Tingkat B
+
+**16.** Jabatan berbeda sehingga urutan penting. $P(8,4)=8\cdot7\cdot6\cdot5=1680$.
+
+**17.** Empat jabatan masing-masing bebas memilih 8 kandidat. $8^4=4096$.
+
+**18.** Domain 4 lebih besar dari kodomain 3, sehingga nol injeksi. Domain kosong mempunyai tepat satu injeksi, yaitu fungsi kosong.
+
+**19.** $6!=720$.
+
+**20.** Urutan baris $P(3,3)=6$, urutan kolom $P(5,3)=60$. Hasil $6\cdot60=360$.
+
+**21.** Ada 6 posisi berbeda, masing-masing nilai tidak boleh dipakai ulang. $P(9,6)=9\cdot8\cdot7\cdot6\cdot5\cdot4=60480$.
+
+**22.** Tidak ada pengisian injektif 10 posisi dari 9 nilai. Hasil nol.
+
+**23.** Untuk pertama 1,2,3,4,5, jumlah pilihan kedua masing-masing 1,2,3,4,5. Total 15.
+
+**24.** Kelanjutan tidak seragam, sehingga jumlah anak tidak dapat diganti satu angka konstan. Total $1+3+2+6=12$.
+
+**25.** Posisi awal punya 5 pilihan. Setiap posisi berikutnya punya 4 pilihan karena hanya simbol tepat sebelumnya yang dilarang. Jumlah $5\cdot4^3=320$.
+
+**26.** Semua simbol terdahulu dilarang. $5\cdot4\cdot3\cdot2=120$. Setiap susunan ini lolos soal 25, tetapi tidak sebaliknya; pengulangan yang tidak bersebelahan diperbolehkan pada soal 25.
+
+##### Tingkat C
+
+**27.** Hitung berlabel dulu: $P(5,2)P(6,2)=20\cdot30=600$. Setiap dua sel mempunyai dua penamaan, jadi $600/2=300$.
+
+**28.** $P(4,3)^2=24^2=576$. Bagi $3!=6$ untuk masing-masing penempatan. Hasil 96.
+
+**29.** Daftar awal $10!$, setiap pengelompokan pasangan mempunyai $2^5\cdot5!$ deskripsi. Hasil $10!/(32\cdot120)=945$.
+
+**30.** Ada $P(8,3)=336$ cara jika hadiah dinamai. Setiap subset penerima mempunyai $3!=6$ penamaan hadiah, sehingga 56 penerima-subset.
+
+**31.** Tetapkan satu orang sebagai jangkar. Tujuh sisanya disusun bebas dalam arah tetap; $7!=5040$.
+
+**32.** Rotasi saja $6!=720$. Karena tujuh orang berbeda dan lebih dari dua, pembalikan tidak mempunyai titik tetap; setiap pasangan susunan cermin setara. Hasil 360.
+
+**33.** Gabungkan dua orang menjadi satu blok; lima objek melingkar. Ada $4!$ susunan objek dan 2 urutan blok, hasil 48.
+
+**34.** Tiga orang menjadi blok dengan orang yang ditentukan di tengah, jadi 2 susunan internal. Blok plus empat orang lain memberi lima objek melingkar. Hasil $2\cdot4!=48$.
+
+**35.** Kelasnya $\{000\}$, $\{111\}$, $\{001,010,100\}$, $\{011,101,110\}$. Empat kelas: dua berukuran 1 dan dua berukuran 3.
+
+**36.** Ada $3^5=243$ string; kurangi 3 konstan, tersisa 240. Karena 5 prima, setiap kelas nonkonstan berukuran 5: 48 kelas. Tiga kelas konstan.
+
+**37.** 000000 mempunyai kelas satu unsur, 010101 mempunyai kelas dua unsur, dan 000001 mempunyai kelas enam unsur. Serat tidak semuanya berukuran 6. Pembagian mentah tidak dibenarkan.
+
+**38.** Panjang 7 prima. Semua string tiga warna nonkonstan mempunyai kelas tujuh unsur. Banyaknya $3^7-3$, maka 7 membagi selisih tersebut. Numerik: $2187-3=2184=7\cdot312$.
+
+##### Tingkat D
+
+**39.** Kombinasi, $\binom{11}{4}=330$.
+
+**40.** Ada 5 posisi bebas. Kita butuh 2 digit 1 lagi. Hasil $\binom52=10$.
+
+**41.** Panjang efektif $18-(5-1)=14$. Jumlah $\binom{14}{5}=2002$.
+
+**42.** Panjang efektif $11-2(4-1)=5$. Pilih 4 dari 5, hasil $\binom54=5$.
+
+**43.** Empat posisi membutuhkan minimal 3 sela berisi 2 posisi kosong. Total panjang minimum $4+3\cdot2=10>9$. Tidak mungkin.
+
+**44.** Tujuh bintang, tiga pemisah. $\binom{10}{3}=120$.
+
+**45.** Kurangi satu tiap variabel: total 5 tersisa pada tiga variabel nonnegatif. $\binom72=21$.
+
+**46.** Kurangi batas bawah $(3,1,2)$, sisa $10-6=4$. $\binom62=15$.
+
+**47.** Tambahkan satu variabel sisa unik. Jadi total 7 pada empat variabel nonnegatif, $\binom{10}{3}=120$.
+
+**48.** Gunakan selisih dan sisa akhir: enam variabel nonnegatif dengan jumlah 3. $\binom85=56$.
+
+**49.** Jika $a$ kotak berisi 2 dan $b$ berisi 1, maka $2a+b=5$ dan $a+b\le4$. Pasangan layak $(1,3),(2,1)$. Kasus pertama pilih satu kotak berisi 2: 4 cara. Kasus kedua pilih dua kotak berisi 2 dan satu dari dua kotak tersisa berisi 1: $6\cdot2=12$. Total 16.
+
+**50.** Susun empat konsonan berbeda, $4!$. Karena posisi akhir harus konsonan dan vokal tidak bersebelahan, masing-masing vokal dapat memakai satu slot tepat sebelum salah satu dari empat konsonan, dengan slot berbeda. Pilih dua slot lalu susun kedua vokal: $\binom42\,2!$. Total $24\cdot6\cdot2=288$.
+
+#### Pembahasan evaluasi
+
+**E1.** Bentuk digit memiliki $4^3$ total kode. Kode tanpa simbol khusus menggunakan tiga simbol, sebanyak $3^3$. Bentuk huruf memiliki $5^2$ kode. Karena dua bentuk saling lepas, hasil $64-27+25=62$.
+
+**E2.** Total fungsi $5^4=625$, fungsi parsial $6^4=1296$, injektif $5\cdot4\cdot3\cdot2=120$, relasi $2^{20}=1\,048\,576$. Fungsi total memberi tepat satu keluaran per masukan, fungsi parsial boleh tidak memberi keluaran, injeksi menambah syarat keluaran berbeda, relasi menerima nol, satu, atau beberapa keluaran per masukan.
+
+**E3.** Penanda berlabel: $P(4,3)P(6,3)=24\cdot120=2880$. Setiap penempatan identik memiliki tepat $3!=6$ cara melabeli tiga posisi berbeda. Faktor konstan, sehingga $2880/6=480$. Posisi baris dan kolom dipasangkan bagi setiap penanda.
+
+**E4.** Definisi: $f:A\to B$ adalah $d$-ke-satu jika $\lvert f^{-1}(\{b\})\rvert=d$ untuk semua $b\in B$, dengan $d\ge1$. Serat berbeda saling lepas dan gabungannya $A$. Maka $|A|=\sum_{b\in B}d=d|B|$. Kontra-contoh: pemetaan dari 3 objek ke dua objek dengan serat ukuran 1 dan 2. Membagi 3 dengan 2 tidak memberikan jumlah serat yang benar. Harus membuktikan keseragaman sebelum menerapkan pembagian.
+
+**E5.** Blok dua orang plus tujuh orang lain menghasilkan delapan objek melingkar. Pilih jangkar tetap, sehingga $7!$ susunan. Di dalam blok ada dua urutan (orang A sebelum B atau B sebelum A). Total $2\cdot7!=10080$.
+
+**E6.** Misalkan string nonkonstan tetap setelah rotasi $j$ dengan $1\le j<p$. Karena $p$ prima dan $j$ bukan kelipatan $p$, $\gcd(j,p)=1$. Jalur indeks $0,j,2j,\ldots$ modulo $p$ mengunjungi seluruh indeks. Invariansi rotasi memaksa semua warnanya sama, kontradiksi. Jadi semua $p$ rotasi berbeda. Setelah menghapus $a$ string konstan dari $a^p$, sisanya terbagi dalam kelas ukuran $p$, sehingga $p\mid(a^p-a)$. Pada panjang komposit 4, 0101 tidak konstan tetapi rotasi dua langkah membuatnya sama, sehingga ukuran kelas 2.
+
+**E7.** Posisi $i_t$ mematuhi $i_{t+1}-i_t\ge4$. Pemetaan maju $j_t=i_t-3(t-1)$, invers $i_t=j_t+3(t-1)$. Ruang baru adalah lima posisi berbeda terurut naik dari 1 sampai $22-3(5-1)=10$. Jumlah $\binom{10}{5}=252$.
+
+**E8.** Tulis $n$ bintang dan $k-1$ pemisah untuk $k$ kotak berlabel. Jumlah bintang sebelum, di antara, dan setelah pemisah membentuk satu solusi, dan setiap solusi secara unik menghasilkan string tersebut. Memilih letak $k-1$ pemisah memberi $\binom{n+k-1}{k-1}$. Untuk batas bawah, kurangi $(3,1,2,2)$ dari variabel; sisa total $15-8=7$ pada empat variabel. Jadi $\binom{10}{3}=120$.
+
+**E9.** Urutan lemah panjang 6: ubah ke tujuh selisih nonnegatif, selisih awal, antara dua nilai bertetangga, dan sisa hingga 4. Jumlah selisih 4, sehingga $\binom{4+6}{6}=210$. Balikan berupa jumlah kumulatif. Urutan ketat panjang 6 mustahil karena hanya ada lima nilai dari 0 sampai 4.
+
+**E10.** Kode 2,2,5; label absen terkecil 1, hubungkan 1–2, hapus 1 dan entri 2. Sisa 2,3,4,5 dan kode 2,5; label absen terkecil 3, hubungkan 3–2. Sisa 2,4,5 dan kode 5; label absen terkecil 2, sambungkan 2–5. Akhir 4–5. Dalam pohon tersisa, kemunculan label pada kode adalah derajat dikurangi 1; pertimbangkan penghapusan sisi dengan pencatatan tetangga, lalu satu sisi terakhir yang tidak mencatat label verteks tersebut. Maka label absen tepat daun. Aturan daun yang sama menjamin dekode dan kode saling membalik. Karena kode panjang $5-2=3$ dengan masing-masing posisi 5 pilihan, banyak pohon berlabel $5^3=125$.
+
+#### Sumber, batas, dan pemeriksaan konsep
+
+- [K6] Eric Lehman, F. Thomson Leighton dan Albert R. Meyer, [*Mathematics for Computer Science* (revisi 18 Mei 2015)](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), Ch14 §§14.1–14.5, pp551–564. Sumber yang digunakan adalah halaman aktual; lihat pula keluarga latihan 14.1–14.21 pp591–599 termasuk pertanyaan biner, fungsi dan relasi, label pohon, pembuktian Fermat via rotasi, susunan bundar, pembatas posisi, dan distribusi bilangan. Pengodean Prüfer mengikuti konvensi berbeda (daun terkecil) yang dijelaskan dan dibuktikan eksplisit.
+- Rumus jumlah, hasil kali, bijeksi, pembagian, kombinasi, dan distribusi dihubungkan dengan himpunan objek yang jelas. Masalah dengan serat ukuran tidak seragam, batas atas, dan kondisi yang tumpang tindih tidak diselesaikan dengan rumus mentah.
+- PCO menyediakan pengertian dasar bahasa, bitstring, fungsi, graf, dan pengodean. Bab ini berfokus pada pencacahan bersyarat serta proof techniques yang baru. Seluruh contoh dan soal memakai konstruksi pedagogis orisinal.
+
+**Checklist:** Saya bisa menentukan objek hasil, membedakan pilihan berurutan dan subset, membuktikan bijeksi atau keseragaman serat, mengenali percabangan tidak seragam, menghitung posisi berbatas, dan memberi alasan untuk setiap faktor atau pembagian pada rumus.
+
+### Bab 6.1 B — Argumen pencacahan lanjutan
+
+Pada bagian sebelumnya kita membangun aturan bijeksi, jumlah, hasil kali, pembagian, permutasi, dan kombinasi. Sekarang kita akan menggabungkan teknik tersebut untuk mengatasi objek yang berulang, kondisi yang tumpang tindih, dan pembuktian keberadaan.
+
+Tujuannya bukan menghafal lebih banyak rumus. Kita ingin dapat menerangkan alasan di balik rumus, menguji kasus batas, dan menemukan desain pengodean dari ruang kemungkinan.
+
+#### RDI06.05 — Pemisahan berurutan, multiset dan teorema multinomial
+
+##### Membagi himpunan menjadi kelompok berlabel
+
+Misalkan $n$ objek berbeda dibagi menjadi $m$ kelompok berlabel dengan ukuran $k_1,\ldots,k_m$ yang ditentukan. Setiap objek harus masuk tepat satu kelompok, dan
+
+```math
+k_1+\cdots+k_m=n,\qquad k_i\ge0.
+```
+
+Kita menyebut bentuk ini pemisahan berurutan (*ordered split*): kelompok diberi label, bukan berarti objek dalam tiap kelompok terurut.
+
+Misalnya delapan tugas berbeda harus dialokasikan ke tiga tim bernama X, Y, Z dengan ukuran masing-masing 2,3,3. Urutan tugas dalam tim tidak dihitung.
+
+Cara pertama: pilih dua tugas untuk X, lalu tiga dari enam tersisa untuk Y, sisanya masuk Z.
+
+```math
+\binom82\binom63\binom33=28\cdot20=560.
+```
+
+Cara kedua: urutkan semua delapan tugas, lalu bagi daftar menjadi blok panjang 2,3,3. Setiap pemisahan mempunyai $2!3!3!$ deskripsi, karena anggota masing-masing kelompok dapat dipermutasikan tanpa mengubah alokasi. Hasil
+
+```math
+\frac{8!}{2!3!3!}=560.
+```
+
+Secara umum jumlah pemisahan berurutan ialah
+
+```math
+\binom{n}{k_1,\ldots,k_m}
+=\frac{n!}{k_1!\cdots k_m!}.
+```
+
+Ini disebut koefisien multinomial. Awalan Latin *multi-* berarti banyak, dan *nomial* merujuk pada suku. Formula menggeneralisasi binomial dua kelompok.
+
+Jika suatu kelompok kosong, $0!=1$ memastikan rumus masih benar: daftar kosong mempunyai satu susunan. Jika jumlah ukuran tidak sama dengan $n$, kondisi soal tidak bisa dipenuhi, sehingga jumlahnya nol.
+
+##### Kelompok tak berlabel dan ukuran berulang
+
+Jika tim X, Y, dan Z tidak bernama tetapi ukurannya 2,3,3, kelompok ukuran 2 unik berdasarkan ukuran, sedangkan dua kelompok ukuran 3 dapat dipertukarkan. Maka tiap partisi tanpa label mempunyai tepat dua penamaan yang sesuai ukuran tersebut. Banyak partisi $560/2=280$.
+
+Secara umum, untuk suatu daftar ukuran kelompok positif yang tak berlabel, jika ukuran $j$ muncul sebanyak $m_j$, bagi koefisien multinomial dengan $\prod_j m_j!$. Kita mengasumsikan semua kelompok merupakan subset berbeda dan tidak kosong; label ulang bebas untuk blok ekuivalen dalam ukuran. Kelompok kosong yang tidak dibedakan perlu didefinisikan dahulu karena banyak blok kosong tidak merupakan subset berbeda.
+
+Kasus pasangan yang telah dibahas adalah semua ukuran 2, sehingga faktor tambahan $m_2!=n!$ untuk $n$ pasangan.
+
+##### Multiset dan pelabelan sementara
+
+Multiset adalah koleksi yang membolehkan satu nilai muncul lebih dari sekali. Dalam string $AABBC$, kita memiliki dua A, dua B, dan satu C. Sebagai huruf, dua A itu tidak dapat dibedakan.
+
+Untuk menghitung susunan, beri label sementara $A_1,A_2,B_1,B_2,C$. Semua simbol yang kini berbeda dapat disusun $5!$ cara.
+
+Hapus label. Semuanya memetakan ke string dengan multiset asli. Setiap string memiliki tepat $2!2!1!$ pelabelan. Maka jumlah string
+
+```math
+\frac{5!}{2!2!1!}=30.
+```
+
+Ini adalah aturan pencacahan multiset (K6 menggunakan istilah *Bookkeeper Rule*). Kita tidak membagi dengan jumlah kemunculan yang sama secara mentah; kita membagi dengan faktorial dari setiap kelas nilai yang identik.
+
+Untuk panjang $n$ dengan $k_i$ kemunculan simbol ke-$i$, jumlah susunannya adalah koefisien multinomial tadi. Ada bijeksi ke pemisahan himpunan posisi $1,\ldots,n$ menjadi kelompok-kelompok berdasarkan simbol mana yang ditulis pada posisi tersebut.
+
+Contoh: sebuah kode panjang 8 harus mempunyai tepat tiga simbol R, empat G, dan satu B.
+
+```math
+\frac{8!}{3!4!1!}=280.
+```
+
+Satu unit penting berbeda dari jumlah **tipe** kode. Jika panjang 8 dan hanya tiga simbol tersedia tanpa menentukan frekuensi, satu tipe berarti satu tuple frekuensi $(r,g,b)$ yang jumlahnya 8. Ada $\binom{10}{2}=45$ tipe menurut stars-and-bars. Tiap tipe memiliki jumlah susunan berbeda.
+
+Jadi ada perbedaan antara jumlah tipe, jumlah string, dan jumlah susunan untuk tipe tertentu.
+
+##### Jalur langkah monoton
+
+Sebuah robot abstrak hanya boleh melangkah satu unit ke arah positif salah satu sumbu $x,y,z$. Untuk pergi dari $(0,0,0)$ ke $(a,b,c)$ dengan semua koordinat akhir nonnegatif, setiap jalur memakai tepat $a$ langkah X, $b$ langkah Y, $c$ langkah Z.
+
+Urutan langkah menentukan jalur secara unik dan setiap urutan dengan frekuensi tersebut menghasilkan jalur yang benar. Maka
+
+```math
+\#\text{jalur}=\binom{a+b+c}{a,b,c}.
+```
+
+Contoh dari $(1,2,0)$ ke $(4,4,2)$ memerlukan selisih $(3,2,2)$, sehingga $7!/(3!2!2!)=210$ jalur.
+
+Jika satu koordinat akhir lebih kecil dari koordinat awal, tidak ada jalur dalam model monoton ini. Jika langkah mundur diperbolehkan tanpa batas panjang, ruang masalah berubah; formula tidak dapat dipakai.
+
+Pada pohon Prüfer yang sudah dibuktikan, banyak pohon berlabel yang memiliki derajat tertentu $d_i\ge1$, dengan $\sum_i d_i=2n-2$, sama dengan jumlah kode panjang $n-2$ yang mengandung label $i$ sebanyak $d_i-1$. Maka
+
+```math
+\frac{(n-2)!}{\prod_{i=1}^n(d_i-1)!}.
+```
+
+Ini untuk derajat **yang dipasangkan dengan label tertentu**. Jika hanya multiset derajat yang diketahui, pertama alokasikan nilai derajat pada label, dengan pembagian bagi derajat berulang. Formula ini berlaku bagi $n\ge2$, termasuk pohon dua verteks berkode kosong.
+
+Contoh: lima verteks masing-masing dengan derajat yang telah dikaitkan dengan label $(3,2,1,1,1)$, sehingga kode panjang 3 mempunyai dua kemunculan label 1 dan satu label 2. Jumlah 3. Jika derajat 3 dan 2 dapat diberikan kepada label mana saja, ada $5\cdot4=20$ alokasi derajat; total 60 pohon.
+
+##### Teorema binomial dan multinomial
+
+Perhatikan ekspansi $(x+y)^n$. Sebelum suku seperti digabungkan, setiap suku dihasilkan dengan memilih $x$ atau $y$ dari masing-masing dari $n$ faktor.
+
+Untuk memperoleh $x^ky^{n-k}$, pilih $k$ faktor yang menyumbang $x$. Posisi faktor sisanya pasti menyumbang $y$. Maka
+
+```math
+(x+y)^n=\sum_{k=0}^{n}\binom nk x^k y^{n-k}.
+```
+
+Penalaran yang sama berlaku bagi $m$ peubah yang komutatif:
+
+```math
+(x_1+\cdots+x_m)^n=
+\sum_{\substack{k_1+\cdots+k_m=n\\k_i\ge0}}
+\binom n{k_1,\ldots,k_m}
+x_1^{k_1}\cdots x_m^{k_m}.
+```
+
+Koefisien menyatakan banyak cara memilih kontribusi dari faktor-faktor sehingga frekuensi setiap suku adalah $k_i$.
+
+Contoh: koefisien $a^2bc^2$ pada $(2a-3b+c)^5$:
+
+```math
+\binom5{2,1,2}\,2^2(-3)^1
+=30\cdot4\cdot(-3)=-360.
+```
+
+Banyak cara memilih suku tidak negatif (30), tetapi koefisien dapat negatif akibat bobot suku. Kita harus membedakan keduanya.
+
+Jika suatu monomial yang diminta tidak mempunyai total derajat sesuai atau pangkat yang tidak mungkin, koefisiennya nol. Misalnya pada $(x^2+y^3)^4$, pangkat $x$ harus genap dan pangkat $y$ kelipatan tiga, dengan banyak pemilihan kedua suku berjumlah empat. Koefisien $x^4y^6$ adalah $\binom42=6$. Koefisien $x^3y^6$ adalah 0.
+
+Banyak monomial berbeda pada ekspansi $(x_1+\cdots+x_m)^n$ ialah $\binom{n+m-1}{m-1}$ jika peubah formal berbeda dan semua koefisien 1 sebelum ekspansi. Jumlah koefisiennya adalah $m^n$: substitusi semua $x_i=1$. Kedua angka itu tidak sama.
+
+##### Teorema kecil Fermat melalui koefisien
+
+Pada Bab A kita telah membuktikan hasil ini via kelas rotasi. Sekarang kita membuktikannya melalui koefisien, sebagai contoh satu gagasan dapat didukung dua jenis bukti.
+
+Untuk prima $p$ dan $0<k<p$, $p!$ mempunyai faktor $p$, sedangkan $k!$ dan $(p-k)!$ tidak. Karena $\binom pk$ bilangan bulat, faktor prima $p$ tetap membagi koefisien.
+
+Maka dari binomial,
+$(a+b)^p\equiv a^p+b^p\pmod p$. Dengan induksi pada jumlah suku, untuk setiap bilangan bulat $x_i$,
+
+```math
+(x_1+\cdots+x_m)^p\equiv
+x_1^p+\cdots+x_m^p\pmod p.
+```
+
+Dengan memilih $a$ suku masing-masing 1 untuk $a\ge1$, kita memperoleh $a^p\equiv a$. Untuk $a=0$ langsung benar; untuk semua bilangan bulat, gunakan perwakilan residu nonnegatif modulo $p$.
+
+Alternatif langsung melalui multinomial: bila sebuah komposisi dari $p$ memiliki paling sedikit dua komponen positif, semua komponen kurang dari $p$, sehingga koefisien multinomialnya kelipatan $p$. Komponen nol memberi faktor $0!=1$, bukan masalah.
+
+#### RDI06.06 — Pencacahan campuran dan penanganan duplikasi
+
+##### Label dan jenis
+
+Misalkan tersedia $n$ jenis barang dan $c$ varian berbeda untuk masing-masing jenis, sehingga setiap pasangan $(\text{jenis},\text{varian})$ unik. Kita memilih $k$ barang berbeda tanpa urutan.
+
+Ruang semua hasil $\binom{nc}{k}$. Namun bila syaratnya menyangkut jumlah barang menurut jenis, rumus total tidak langsung menyelesaikan.
+
+Ambil model lima jenis barang, masing-masing memiliki tiga varian. Pilih empat barang berbeda.
+
+**Kasus semua berbeda jenis:** pilih empat jenis dan satu varian per jenis.
+
+```math
+\binom54\,3^4=405.
+```
+
+**Kasus tepat dua barang sama jenis, dua sisanya berlainan jenis dari itu dan satu sama lain:**
+
+- Pilih jenis berulang: 5.
+- Pilih dua variannya: $\binom32=3$.
+- Pilih dua jenis lain: $\binom42=6$.
+- Pilih satu varian bagi masing-masing: $3^2=9$.
+
+Hasil $5\cdot3\cdot6\cdot9=810$.
+
+**Kasus dua pasang jenis:** pilih dua jenis, masing-masing pilih dua varian. Hasil $\binom52\binom32^2=90$.
+
+**Kasus tiga dari satu jenis dan satu dari jenis lain:** pilih jenis berulang, seluruh tiga varian, satu jenis lain, satu varian lain. Hasil $5\cdot1\cdot4\cdot3=60$.
+
+Tidak mungkin empat dari satu jenis karena varian hanya tiga. Jumlah semua kasus $405+810+90+60=1365$, sama dengan $\binom{15}{4}=1365$.
+
+Pemeriksaan total penting. Pola frekuensi jenis $(1,1,1,1),(2,1,1),(2,2),(3,1)$ saling lepas dan lengkap. Jika satu pola dilupakan, jumlah kasus tidak akan cocok.
+
+Ini mengandung metode yang sama dengan pencacahan tangan kartu di K6 §14.7, tetapi contoh kita sengaja menggunakan varian barang yang berbeda.
+
+##### Pola berurutan dan jenis seragam
+
+Jika jenisnya bernomor $1,\ldots,r$ dan tiap jenis mempunyai $c$ varian, maka memilih tepat $k$ jenis berturut-turut (tanpa putar balik di ujung rentang), satu barang per jenis, memberi $(r-k+1)c^k$ hasil untuk $1\le k\le r$.
+
+Memilih $k$ barang dari satu varian yang sama tetapi jenis berbeda memberi $c\binom rk$.
+
+Kedua syarat dapat bertemu: jenis berturut-turut dan varian sama. Banyaknya $(r-k+1)c$.
+
+Contoh $r=6,c=3,k=3$. Pola jenis berturut-turut memiliki $4\cdot27=108$ hasil, pola varian sama $3\binom63=60$, keduanya $4\cdot3=12$. Hanya syarat pertama berjumlah 96, hanya syarat kedua 48. Gabungan berjumlah $108+60-12=156$.
+
+Alasan pengurangan: irisan dihitung pada kedua kelompok. Generalisasi formal akan muncul di 06.08.
+
+##### Objek berbeda dan wadah berbeda
+
+Tabel berikut membedakan empat model yang sering tertukar. Asumsikan ada $m$ objek, $n$ wadah berlabel, dan $n\ge1$.
+
+| Objek | Wadah | Pembatas | Jumlah |
+|---|---|---|---|
+| Berbeda | Berlabel | Kapasitas bebas | $n^m$ |
+| Identik | Berlabel | Kapasitas bebas | $\binom{m+n-1}{n-1}$ |
+| Berbeda | Berlabel | Paling banyak satu objek per wadah | $P(n,m)$ |
+| Identik | Berlabel | Paling banyak satu objek per wadah | $\binom nm$ |
+
+Untuk dua baris terakhir, jumlah nol bila $m>n$. Pada dua baris pertama, beberapa wadah boleh kosong.
+
+Mengapa jumlah pertama bukan stars-and-bars? Tiga bola A,B,C dimasukkan ke dua wadah. Alokasi A dan B ke wadah I serta C ke II berbeda dari B dan C ke I serta A ke II, walaupun tuple isi keduanya sama $(2,1)$. Objek berlabel membuat perbedaan ini bermakna.
+
+Untuk syarat jumlah isi ditetapkan $(k_1,\ldots,k_n)$, objek berbeda memberi koefisien multinomial. Objek identik hanya memberi satu hasil untuk tuple isi itu.
+
+##### Validasi melalui kasus kecil dan dua deskripsi
+
+Hitungan sering salah karena persoalan dirumuskan dalam bahasa yang kurang jelas. Periksa ruang hasil dengan contoh kecil:
+
+- Ketika $m=0$, alokasi semua wadah kosong unik.
+- Ketika $n=1$, semua objek yang diizinkan berada pada satu wadah yang sama.
+- Ketika kapasitas 1 dan objek lebih banyak dari wadah, mustahil.
+- Ketika label dihapus, jumlah dapat berkurang; menghapus label tidak selalu membagi dengan faktor yang sama.
+
+Untuk penghitungan campuran, buat peta dari tuple pilihan ke hasil akhir dan tulis inversnya. Jika invers menghasilkan lebih dari satu tuple, kita belum mempunyai bijeksi. Mungkin diperlukan pengurutan kanonik atau pembagian serat.
+
+Contoh: pilih sepasang jenis tanpa urutan, lalu pilih dua varian dari setiap jenis. Bila jenis awal dipilih secara berurutan, kita menghitung masing-masing hasil dua kali. Memilih pasangan subset jenis $\binom r2$ menghindari pembagian tersendiri.
+
+#### RDI06.07 — Prinsip pigeonhole, tabrakan dan keberadaan konstruktif
+
+##### Prinsip sarang merpati
+
+*Pigeonhole* secara harfiah berarti lubang atau tempat kecil untuk merpati. Prinsip tersebut menyatakan bahwa apabila lebih banyak objek daripada tempat yang tersedia, ada tempat yang mendapat lebih dari satu objek.
+
+Dalam bentuk fungsi: jika $f:A\to B$ total dengan $A,B$ berhingga dan $|A|>|B|$, maka $f$ bukan injektif. Ada dua elemen berbeda dengan citra sama.
+
+Buktinya: andaikan setiap citra memiliki paling banyak satu asal. Maka $|A|\le|B|$, bertentangan dengan syarat.
+
+Versi umum untuk $|B|=m\ge1$ dan $|A|=n$:
+
+```math
+\exists b\in B:\ |f^{-1}(\{b\})|
+\ge\left\lceil\frac nm\right\rceil.
+```
+
+Andaikan setiap serat lebih kecil dari pembulatan atas tersebut. Maka setiap serat paling besar $\lceil n/m\rceil-1<n/m$ (untuk $n>0$). Jumlahnya kurang dari $n$, kontradiksi. Kasus $n=0$ memberikan batas 0. Jika $B$ kosong dan $A$ tidak kosong, tidak ada fungsi total, sehingga formula pembagian tidak dipakai.
+
+Untuk menjamin sedikitnya $k$ objek pada suatu dari $m$ kategori, cukup $m(k-1)+1$ objek. Jika tidak ada batas kapasitas kategori yang lebih kecil dari $k-1$, jumlah ini juga minimal: dengan tepat $m(k-1)$, tiap kategori bisa memiliki $k-1$ objek.
+
+Contoh: ada lima kelas status data. Bila 21 objek diberi status, sekurang-kurangnya lima objek memiliki status sama, sebab $\lceil21/5\rceil=5$.
+
+Prinsip ini memberi kepastian keberadaan, bukan lokasi kelompok tersebut.
+
+##### Tabrakan kode, residu, dan transformasi pembatas
+
+Dalam representasi, tabrakan (*collision*) berarti objek berbeda mendapat kode sama.
+
+Ada 1.100 objek berbeda, tetapi kita ingin memberi kode biner panjang 10. Kode yang tersedia $2^{10}=1024$. Pengodean unik tidak mungkin. Sekurang-kurangnya satu kode mewakili dua objek.
+
+Walaupun kita memakai fungsi yang canggih, hasil ini tidak berubah: prinsip bergantung pada kardinalitas, bukan metode menghitung kode.
+
+Contoh residu: untuk 13 bilangan bulat, terdapat dua bilangan dengan selisih kelipatan 12. Pemetaan setiap bilangan ke residu modulo 12 mempunyai 12 kemungkinan. Dua yang berbagi residu mempunyai selisih habis dibagi 12.
+
+Contoh faktor: pilih 11 bilangan berbeda dari $1,\ldots,20$. Setiap bilangan dapat ditulis unik $2^ju$ dengan $u$ ganjil. Ada 10 nilai ganjil mungkin. Dua angka mempunyai bagian ganjil sama, sehingga yang besar adalah yang kecil dikali pangkat positif 2. Pemilihan 'tempat' berupa bagian ganjil adalah inti bukti; pemetaan ke angka langsung tidak membantu.
+
+Untuk graf sederhana tak berarah dengan $n\ge2$ verteks, derajat berada pada 0 sampai $n-1$. Namun derajat 0 dan $n-1$ tidak mungkin sama-sama ada: verteks derajat $n-1$ terhubung dengan semua verteks lain, sehingga tidak ada verteks terisolasi. Jadi paling banyak $n-1$ nilai derajat dapat hadir dalam graf tersebut. Dari $n$ verteks, dua berbagi derajat.
+
+##### Dua subset dengan jumlah sama
+
+Ambil daftar $n$ bilangan bulat positif, setiap bilangan paling besar $M$. Anggap posisi daftar membedakan elemen saat terjadi pengulangan; subset posisi berbeda adalah objek yang berbeda.
+
+Ada $2^n$ subset posisi. Jumlah setiap subset berada pada $0,\ldots,nM$, jadi paling banyak $nM+1$ nilai.
+
+Jika
+
+```math
+2^n>nM+1,
+```
+
+maka ada dua subset posisi berbeda dengan jumlah sama.
+
+Contoh: bila 12 bilangan positif masing-masing paling besar 100, $2^{12}=4096>1201$, sehingga pasti terdapat dua subset posisi dengan jumlah sama. Jika kita ingin subset yang saling lepas, hapus elemen yang berada di kedua subset dari masing-masing; jumlah sisanya tetap sama. Karena subset semula berbeda dan bilangan positif, kedua hasil sisa tidak bisa salah satunya kosong kecuali keduanya kosong (yang akan berarti subset semula sama). Kedua subset sisa berbeda dan tak kosong.
+
+Kesimpulan ini tidak menyediakan algoritma efisien yang menemukan pasangan tersebut. Enumerasi subset mungkin mahal. Ini perbedaan epistemologis antara mengetahui keberadaan dan mengetahui saksi secara efisien.
+
+##### Pola persegi panjang dalam matriks warna
+
+Misalkan setiap sel dari matriks memiliki satu dari dua warna dan terdapat 3 kolom. Setiap baris dengan tiga sel pasti memiliki dua kolom dengan warna sama.
+
+Pilih secara kanonik untuk setiap baris pasangan pertama menurut urutan leksikografis yang berwarna sama. Catat pasangan kolom dan warnanya. Ada $\binom32\cdot2=6$ label yang mungkin.
+
+Jika matriks mempunyai 7 baris, dua baris berbagi label. Pada dua kolom yang sama tersebut, keempat sel membentuk persegi panjang satu warna.
+
+Dengan cara yang sama, matriks dengan $q$ warna dan $q+1$ kolom mempunyai persegi panjang satu warna jika barisnya lebih dari $q\binom{q+1}{2}$. Ini batas cukup. Kita tidak menyebut batas itu selalu minimal tanpa analisis tambahan.
+
+##### Kode pesan dengan menyembunyikan satu objek: batas dan konstruksi
+
+Sebuah protokol memiliki himpunan $N$ token berbeda. Pengirim menerima subset $k$ token, harus menunjukkan $k-1$ token dalam urutan tertentu, dan penerima harus menentukan token yang tersembunyi hanya dari urutan tersebut. Identitas semua token diketahui sebelumnya.
+
+Ruang pesan masuk adalah semua $k$-subset, berjumlah $\binom Nk$. Ruang sinyal keluar adalah semua urutan $k-1$ token berbeda, berjumlah $P(N,k-1)$.
+
+Decoder yang selalu tepat membutuhkan fungsi pengodean injektif dari subset ke sinyal. Bila jumlah sinyal lebih kecil dari subset, mustahil.
+
+```math
+\frac{\binom Nk}{P(N,k-1)}
+=\frac{N-k+1}{k!},\qquad N\ge k\ge1.
+```
+
+Syarat perlu agar pengodean injektif mungkin adalah $N-k+1\le k!$, yakni $N\le k!+k-1$.
+
+Namun kita tidak bisa bebas memilih seluruh sinyal: pengirim hanya boleh menampilkan token yang benar-benar berada dalam subset yang diterima. Jumlah ruang sinyal yang cukup belum otomatis memberikan pengodean sesuai batasan. Kita perlu menunjukkan pencocokan yang menghormati pilihan sah.
+
+##### Konstruksi pencocokan berhingga
+
+Modelkan masalah sebagai graf bipartit dengan verteks kiri semua $k$-subset, verteks kanan semua urutan $k-1$ token berbeda. Hubungkan subset ke urutan jika semua token urutan anggota subset.
+
+Setiap verteks kiri mempunyai $k!$ tetangga: pilih token tersembunyi dengan $k$ cara dan susun yang tersisa dengan $(k-1)!$ cara. Setiap verteks kanan mempunyai $N-k+1$ tetangga kiri: pilih token tambahan mana saja yang tidak sudah tampak.
+
+Untuk setiap himpunan kiri $S$, jumlah sisi dari $S$ adalah $k!|S|$. Semua sisi itu berakhir pada tetangga $N(S)$; masing-masing tetangga menerima paling banyak $N-k+1$ sisi dari S. Maka
+
+```math
+k!|S|\le(N-k+1)|N(S)|.
+```
+
+Jika $k!\ge N-k+1$, berlaku $|N(S)|\ge|S|$ bagi semua S. Ini tepat kondisi Hall, kriteria keberadaan pencocokan yang meliputi semua verteks kiri.
+
+Untuk memahami arah cukup tanpa mengandalkan slogan, ambil pencocokan berukuran maksimum (ada karena graf berhingga). Jika ada verteks kiri $u$ belum terpasangkan, telusuri jalur berselang:
+
+- Dari verteks kiri, ikuti sisi yang belum ada pada pencocokan.
+- Dari verteks kanan, jika ada pasangan, ikuti sisi pasangan kembali ke kiri.
+
+Jika jalur mencapai verteks kanan yang belum terpasangkan, tukar status sisi sepanjang jalur tersebut. Pencocokan bertambah satu sisi, bertentangan dengan maksimalitas ukuran.
+
+Jika tidak, setiap verteks kanan yang terjangkau mempunyai pasangan terjangkau pada kiri. Setiap verteks kiri terjangkau selain akar berasal dari suatu pasangan kanan, sedangkan akar tidak terpasangkan. Semua tetangga himpunan kiri terjangkau termasuk dalam himpunan kanan terjangkau: sisi tak terpasangkan dilintasi langsung, dan sisi yang terpasangkan dari sebuah kiri nonakar sudah merupakan pasangan yang mengantar ke kiri itu. Maka himpunan kiri terjangkau memiliki tepat satu verteks lebih banyak daripada himpunan kanan tetangganya. Ini melanggar kondisi Hall.
+
+Jadi tidak boleh ada verteks kiri belum terpasangkan. Pencocokan memberi aturan pengodean yang tepat; penerima mencari pasangan sinyal yang diamati.
+
+Ini bukti keberadaan sekaligus metode konstruktif menggunakan jalur augmentasi, meski biaya membentuk graf lengkap bisa besar.
+
+Contoh: dengan $k=4$, batas jumlah token $4!+3=27$. Untuk $N=28$, pemetaan injektif mustahil. Untuk $N=27$, derajat kiri dan kanan keduanya 24 sehingga kondisi Hall terpenuhi.
+
+##### Protokol sederhana yang bisa dijalankan tangan
+
+Buat 15 token, dibagi tiga jenis, masing-masing bernilai residu $0,1,2,3,4$ melingkar modulo 5. Pengirim menerima empat token berbeda dan mengirim tiga.
+
+Karena empat token berada dalam tiga jenis, ada dua token sejenis. Pilih dua token sejenis menurut aturan yang disepakati. Kedua residu berbeda, sehingga salah satu dari dua jarak terarah pada lingkaran adalah 1 atau 2. Pilih residu awal sedemikian rupa sehingga jarak ke token tersembunyi 1 atau 2. Tampilkan token awal terlebih dahulu.
+
+Dua token lain tersisa dapat ditata dalam dua urutan. Dengan suatu urutan total yang disepakati atas seluruh token, urutan naik menyatakan jarak 1, urutan turun menyatakan jarak 2.
+
+Penerima membaca jenis dan residu token pertama. Dari urutan dua token sisanya, ia mengetahui jarak. Tambahkan jarak modulo 5 untuk memperoleh token tersembunyi.
+
+Contoh: dua token sejenis P mempunyai residu 4 dan 1. Jarak dari 4 ke 1 adalah 2, jadi tunjukkan P4 terlebih dahulu dan sembunyikan P1. Jika dua token lainnya adalah Q0 dan R3 dengan urutan Q<R, tunjukkan R3 lalu Q0. Penerima tahu jaraknya 2 dan menghitung $(4+2)\bmod5=1$.
+
+Ini menunjukkan perbedaan antara bukti eksistensi pencocokan dan protokol sederhana yang langsung dapat diterapkan. Batas pencocokan $N\le27$ tidak berarti setiap pengaturan 27 token memiliki protokol semudah contoh 15 token.
+
+#### RDI06.08 — Inklusi–eksklusi, derangement, surjeksi dan totien
+
+##### Mengoreksi penghitungan ganda
+
+Jika $A$ dan $B$ tumpang tindih, penjumlahan $|A|+|B|$ menghitung anggota irisan dua kali. Mengurangi ukurannya sekali memberi
+
+```math
+|A\cup B|=|A|+|B|-|A\cap B|.
+```
+
+Untuk tiga himpunan, koreksi menjadi
+
+```math
+|A\cup B\cup C|
+=|A|+|B|+|C|-|A\cap B|-|A\cap C|-|B\cap C|
++|A\cap B\cap C|.
+```
+
+Alasannya: anggota yang berada dalam tiga himpunan dihitung tiga kali pada bagian pertama, dikurangi tiga kali pada bagian irisan dua, lalu ditambahkan sekali oleh irisan tiga; total satu.
+
+Secara umum, aturan inklusi–eksklusi (*inclusion* memasukkan, *exclusion* mengeluarkan) adalah
+
+```math
+\left|\bigcup_{i=1}^{m} A_i\right|
+=\sum_{\varnothing\ne I\subseteq\{1,\ldots,m\}}
+(-1)^{|I|+1}\left|\bigcap_{i\in I}A_i\right|.
+```
+
+Kita akan membuktikan dengan indikator, agar tidak sekadar menebak tanda plus/minus.
+
+Untuk $u$ pada himpunan semesta berhingga $U$, tulis $I_A(u)=1$ bila $u\in A$, 0 jika tidak.
+
+```math
+I_{\cup_i A_i}(u)=1-\prod_{i=1}^m(1-I_{A_i}(u)).
+```
+
+Jika $u$ tidak berada di himpunan mana pun, semua indikator nol, produk 1, ruas kanan 0. Jika ia berada di minimal satu himpunan, faktor terkait nol, produk nol, ruas kanan 1.
+
+Distribusikan produk. Setiap himpunan indeks $I$ memberi suku $(-1)^{|I|}\prod_{i\in I}I_{A_i}(u)$. Produk kosong adalah 1. Setelah mengurangi dari 1, suku kosong batal. Produk indikator adalah indikator irisan. Jumlahkan atas semua $u\in U$ dan kita memperoleh formula pencacahan di atas.
+
+Ini versi aljabar dari pembuktian K6 Problem 14.52.
+
+Pembuktian alternatif: jika $u$ muncul dalam tepat $r\ge1$ himpunan, ia memperoleh bobot total $\sum_{j=1}^r(-1)^{j+1}\binom rj=1$ melalui teorema binomial $(1-1)^r=0$. Jika $r=0$, bobot 0. Kedua bukti memberi alasan yang sama secara berbeda.
+
+##### Menghitung syarat terlarang secara menyeluruh
+
+Jumlah konfigurasi sah ketika $A_i$ merupakan syarat pelanggaran adalah
+
+```math
+\left|U\setminus\bigcup_i A_i\right|
+=\sum_{I\subseteq\{1,\ldots,m\}}
+(-1)^{|I|}\left|\bigcap_{i\in I}A_i\right|,
+```
+
+dengan irisan kosong ditetapkan $U$.
+
+Contoh: hitung string panjang 7 di atas empat simbol yang harus menggunakan tiga simbol tertentu sekurang-kurangnya sekali. Simbol keempat boleh absen.
+
+Total $4^7$. Untuk masing-masing dari tiga simbol wajib yang absen, ada $3^7$ string; jika dua absen, $2^7$; jika ketiganya absen, $1^7$. Maka
+
+```math
+4^7-3\cdot3^7+3\cdot2^7-1
+=10\,206.
+```
+
+Sebelum mengelompokkan tanda dengan koefisien binomial, pastikan setiap irisan dengan jumlah syarat sama memiliki ukuran sama. Tidak semua soal memenuhi keseragaman itu.
+
+##### Batas atas pada stars-and-bars
+
+Hitung $x_1+\cdots+x_k=n$, masing-masing $0\le x_i\le u_i$.
+
+Ambil $U$ sebagai semua solusi tanpa batas atas. Definisikan $A_i$ sebagai solusi dengan $x_i\ge u_i+1$.
+
+Untuk irisan pelanggaran pada himpunan indeks $I$, kurangi $u_i+1$ dari variabel yang terkait. Total tersisa
+
+```math
+n_I=n-\sum_{i\in I}(u_i+1).
+```
+
+Jika $n_I\ge0$, irisan berukuran $\binom{n_I+k-1}{k-1}$; jika tidak, irisan kosong. Terapkan formula tanda bergantian.
+
+Contoh: total 8 unit ke tiga kotak, masing-masing paling banyak 4.
+
+Tanpa batas atas ada $\binom{10}{2}=45$. Pelanggaran satu kotak: kurangi 5, tersisa 3, sehingga $\binom52=10$ per kotak. Dua pelanggaran mustahil karena minimal total 10. Hasil $45-3\cdot10=15$.
+
+Jika batas bawah juga ada, hilangkan batas bawah terlebih dahulu dan ubah batas atas sesuai substitusi variabel. Bila batas atas lebih kecil dari batas bawah, tidak ada solusi.
+
+##### Derangement: permutasi tanpa titik tetap
+
+*Derangement* berarti permutasi yang tidak menempatkan unsur mana pun pada posisi asalnya. Sebut $D_n$ jumlah derangement pada $n$ objek berbeda.
+
+Ambil ruang seluruh $n!$ permutasi. Definisikan $A_i$ sebagai permutasi yang membiarkan unsur ke-$i$ pada posisi $i$. Untuk himpunan $I$ dengan $|I|=j$, seluruh posisi I dipaksa tetap, sedangkan $n-j$ posisi lain bisa dipermutasikan bebas. Ukurannya $(n-j)!$.
+
+Maka
+
+```math
+D_n=\sum_{j=0}^n(-1)^j\binom nj(n-j)!
+=n!\sum_{j=0}^n\frac{(-1)^j}{j!}.
+```
+
+Contoh $n=4$:
+
+```math
+D_4=24-4\cdot6+6\cdot2-4+1=9.
+```
+
+Kasus kosong $D_0=1$ dan $D_1=0$. Tepat $r$ titik tetap: pilih posisi yang tetap dan lakukan derangement pada sisanya, yaitu $\binom nrD_{n-r}$.
+
+Rasio $D_n/n!$ merupakan proporsi permutasi yang derangement. Deret eksponensial yang telah dibuktikan di kalkulus II menunjukkan
+
+```math
+\lim_{n\to\infty}\frac{D_n}{n!}=e^{-1}.
+```
+
+Ini limit proporsi, bukan berarti $D_n=n!/e$ tepat. Remainder deret selang-seling memberi galat kurang atau sama dengan $1/(n+1)!$ pada proporsi; maka galat untuk jumlah dibanding $n!/e$ paling besar $1/(n+1)$. Untuk $n\ge2$ batas di bawah 1/2, sehingga $D_n$ bilangan bulat terdekat ke $n!/e$.
+
+##### Surjeksi sebagai pengisian tanpa wadah kosong
+
+Fungsi $f:A\to B$ surjektif jika setiap elemen kodomain memiliki sekurang-kurangnya satu asal. Asumsikan $|A|=n,|B|=m$, $m\ge1$.
+
+Ruang seluruh fungsi total $m^n$. Untuk tiap elemen kodomain $b$, peristiwa pelanggaran adalah $b$ tidak digunakan. Jika $j$ elemen kodomain dilarang, hanya $m-j$ keluaran tersedia di setiap posisi, sehingga jumlah fungsi $(m-j)^n$.
+
+Inklusi–eksklusi memberi
+
+```math
+\#\{\text{surjeksi}\}=
+\sum_{j=0}^m(-1)^j\binom mj(m-j)^n.
+```
+
+Konvensi $0^0=1$ di sini berarti satu fungsi kosong; untuk $m=0$ tangani langsung: satu surjeksi jika $n=0$, tidak ada jika $n>0$.
+
+Jika $n<m$, mustahil karena prinsip pigeonhole dalam arah pemenuhan semua wadah. Jika $n=m$, fungsi surjektif juga bijektif; jumlah $n!$.
+
+Contoh dari 5 masukan ke 3 keluaran:
+
+```math
+3^5-3\cdot2^5+3\cdot1^5=150.
+```
+
+Persamaan ini juga menghitung alokasi lima objek berbeda ke tiga wadah berbeda dengan semua wadah terisi. Jika wadah tidak berlabel dan semua terisi, setiap partisi ke tiga kelompok tak kosong dapat diberi label $3!$ cara, sehingga jumlah partisi 25. Ukuran kelompok bisa berbeda namun semua label wadah bisa ditukar, karena tidak ada syarat ukuran khusus per label. Bilangan tersebut adalah contoh bilangan Stirling jenis kedua, dengan faktor $m!$ bila label kelompok ditambahkan.
+
+##### Totien Euler
+
+Fungsi totien Euler $\varphi(n)$ menghitung banyak residu $0\le a<n$ yang relatif prima terhadap $n$. Istilah *totient* berasal dari Latin *tot*, sebanyak/jumlah. Untuk $n=1$, ada satu residu 0 dan $\gcd(0,1)=1$, sehingga $\varphi(1)=1$.
+
+Untuk $n>1$, misalkan faktor prima berbeda dari $n$ adalah $p_1,\ldots,p_r$. Sebuah residu tidak relatif prima terhadap $n$ jika terbagi setidaknya satu $p_i$.
+
+Untuk setiap subset indeks $I$, bilangan yang habis dibagi semua prima terkait adalah kelipatan produk $d_I=\prod_{i\in I}p_i$. Karena $d_I\mid n$, pada rentang $0,\ldots,n-1$ ada tepat $n/d_I$ kelipatan (termasuk 0).
+
+Maka
+
+```math
+\begin{aligned}
+\varphi(n)&=\sum_{I\subseteq\{1,\ldots,r\}}
+(-1)^{|I|}\frac{n}{\prod_{i\in I}p_i}\\
+&=n\prod_{i=1}^r\left(1-\frac1{p_i}\right).
+\end{aligned}
+```
+
+Untuk contoh 72, faktor prima berbeda 2 dan 3, sehingga $\varphi(72)=72(1-1/2)(1-1/3)=24$.
+
+Jika $a,b$ relatif prima, faktor prima berbeda pada keduanya tidak tumpang tindih; rumus produk memberi $\varphi(ab)=\varphi(a)\varphi(b)$. Tanpa syarat relatif prima, kesetaraan tidak selalu berlaku: $\varphi(4)=2$, tetapi $\varphi(2)\varphi(2)=1$.
+
+##### Menghitung nonprima dalam rentang
+
+Setiap komposit $c\le N$ mempunyai faktor prima $p\le\sqrt N$. Jika kita menghitung semua angka $2,\ldots,N$ yang habis dibagi p, angka p sendiri tidak boleh dikurangi sebagai komposit.
+
+Definisikan $C_p=\{2p,3p,\ldots,\lfloor N/p\rfloor p\}$. Maka $|C_p|=\lfloor N/p\rfloor-1$ bagi $p\le N$. Untuk irisan dua atau lebih prima berbeda, kelipatan produk otomatis lebih besar dari setiap prima, sehingga ukuran irisan adalah $\lfloor N/\prod p\rfloor$.
+
+Contoh $N=30$. Prima yang tak melebihi $\sqrt{30}$ adalah 2,3,5. Ukuran tunggal 14,9,5. Irisan berdua masing-masing $\lfloor30/6\rfloor=5$, $\lfloor30/10\rfloor=3$, dan $\lfloor30/15\rfloor=2$. Irisan bertiga $\lfloor30/30\rfloor=1$. Komposit berjumlah $14+9+5-5-3-2+1=19$. Dari 29 bilangan pada interval 2 sampai 30, ada 10 prima.
+
+Formula ini bukan pengganti semua algoritma saringan secara efisiensi. Ia menunjukkan teknik eksak menghitung gabungan kondisi pembagian.
+
+##### Lintasan dan pola yang tumpang tindih
+
+Pada lintasan kisi monoton, menghitung jalur yang melewati titik tertentu dapat dilakukan dengan menyambungkan segmen awal dan akhir. Jika dua titik wajib dilewati, hanya mungkin jika keduanya terurut koordinat secara komponen (atau bertepatan). Jika titik-titik tidak dapat dilalui oleh satu jalur monoton, irisan jalur yang melewati keduanya kosong.
+
+Contoh dari $(0,0)$ ke $(4,4)$, titik terlarang P=(1,2) dan Q=(3,3). Total $\binom84=70$. Lewat P: $\binom31\binom53=3\cdot10=30$. Lewat Q: $\binom63\binom21=20\cdot2=40$. Lewat kedua titik berurutan: $\binom31\binom32\binom21=3\cdot3\cdot2=18$. Jalur tidak lewat keduanya $70-30-40+18=18$.
+
+Pada string, kemunculan substring dapat bertumpang tindih. Untuk pola 101 pada dua posisi awal berbeda:
+
+- Selisih posisi 1 tidak mungkin karena satu sel dipaksa menjadi 0 dan 1 sekaligus.
+- Selisih posisi 2 mungkin karena digit akhir dan awal sama-sama 1; lima sel menjadi 10101.
+- Selisih minimal 3 membuat pola tidak tumpang tindih.
+
+Dalam setiap irisan yang konsisten, hitung posisi yang benar-benar dipaksa (gabungan rentang), bukan tiga kali banyak kemunculan bila ada tumpang tindih. Sisa sel bebas memberi pangkat 2.
+
+Contoh panjang 5: ada tiga posisi awal bagi 101, masing-masing mempunyai $2^2=4$ string. Irisan posisi 1 dan 3 berukuran 1, irisan bersebelahan kosong. Tidak ada irisan tiga. Jadi total string yang memuat 101 adalah $3\cdot4-1=11$.
+
+#### RDI06.09 — Identitas kombinatorial dan pembuktian dua cara
+
+##### Menghitung objek sama dengan dua metode
+
+Pembuktian kombinatorial bukan sekadar menguji contoh kecil. Kita mendefinisikan himpunan $S$, lalu menunjukkan dua ekspresi berbeda menghitung semua anggota $S$ secara tepat. Karena keduanya sama dengan $|S|$, kedua ekspresi sama.
+
+Pertama: simetri
+
+```math
+\binom nk=\binom n{n-k}.
+```
+
+Pemetaan sebuah subset berukuran $k$ ke komplemennya dalam himpunan $n$ unsur bijektif dengan subset ukuran $n-k$.
+
+Kedua: identitas Pascal. Pilih $k$ unsur dari $n$ unsur dan tetapkan satu unsur khusus. Setiap subset atau memuat unsur tersebut (pilih $k-1$ dari $n-1$ sisanya), atau tidak memuatnya (pilih $k$).
+
+```math
+\binom nk=\binom{n-1}{k-1}+\binom{n-1}{k}.
+```
+
+Bukti berlaku untuk $n\ge1$ dan $0\le k\le n$ bila kombinasi di luar rentang bernilai nol. Inilah dasar menghitung segitiga Pascal.
+
+##### Identitas Vandermonde
+
+Pilih $k$ unsur dari gabungan dua himpunan saling lepas berukuran $r$ dan $s$.
+
+Menghitung langsung memberi $\binom{r+s}{k}$. Mengelompokkan berdasarkan jumlah $j$ yang dipilih dari himpunan pertama memberi
+
+```math
+\binom{r+s}{k}
+=\sum_{j=0}^{k}\binom rj\binom s{k-j}.
+```
+
+Konvensi nol untuk pilihan di luar rentang memastikan suku yang tidak mungkin tidak menyumbang.
+
+Contoh pilih tiga dari dua kelompok ukuran 2 dan 4:
+
+```math
+\binom63=\binom20\binom43+
+\binom21\binom42+\binom22\binom41
+=4+12+4=20.
+```
+
+##### Menandai anggota terpilih
+
+Hitung pasangan $(A,a)$, dengan $A$ subset himpunan $n$ unsur dan $a\in A$ merupakan anggota yang ditandai.
+
+Berdasarkan ukuran A, jumlah pasangan adalah $\sum_{k=1}^n k\binom nk$.
+
+Berdasarkan penanda lebih dahulu, ada $n$ pilihan a, lalu seluruh $n-1$ unsur lainnya bebas masuk A atau tidak. Jadi
+
+```math
+\sum_{k=1}^n k\binom nk=n2^{n-1},\qquad n\ge1.
+```
+
+Variasi dua penanda terurut berbeda: pilih dua anggota yang akan ditandai dan kelompok lain bebas. Maka
+
+```math
+\sum_{k=2}^n k(k-1)\binom nk=n(n-1)2^{n-2},
+\qquad n\ge2.
+```
+
+Kita dapat membuktikan keduanya secara aljabar dengan menurunkan $(1+x)^n$ satu atau dua kali, lalu memasukkan $x=1$. Karena polinom berhingga, turunan tidak membutuhkan pertukaran limit deret. Bukti kombinatorial menjelaskan arti faktor penanda.
+
+Identitas lain: pilih subset ukuran r, lalu tandai subset ukuran k di dalamnya, $0\le k\le r\le n$. Kalau pilih subset r dulu hasil $\binom nr\binom rk$. Kalau pilih k yang ditandai dulu, lalu $r-k$ dari sisa, hasil $\binom nk\binom{n-k}{r-k}$. Jadi kedua ekspresi sama.
+
+##### Jumlah koefisien dan pembatalan tanda
+
+Mempartisi semua subset berdasarkan ukuran memberi
+
+```math
+\sum_{k=0}^n\binom nk=2^n.
+```
+
+Menghitung subset berukuran genap dan ganjil: untuk $n\ge1$, pilih unsur khusus. Operasi memasukkan unsur itu jika absen dan mengeluarkannya jika hadir mengubah paritas ukuran. Operasi tersebut involusi tanpa titik tetap dan memberi bijeksi antara kelompok genap dan ganjil.
+
+Maka kedua kelompok sama besar, yaitu $2^{n-1}$. Sehingga
+
+```math
+\sum_{k=0}^n(-1)^k\binom nk=0,\qquad n\ge1.
+```
+
+Untuk $n=0$, satu subset kosong berukuran genap; jumlah berganti tanda bernilai 1. Jangan memasukkan $n=0$ ke rumus yang menuntut unsur khusus.
+
+##### Hockey-stick dan urutan penggabungan
+
+Identitas berbentuk segitiga Pascal dikenal sebagai *hockey-stick identity*, dinamai dari bentuk pilihan diagonal dan ujungnya.
+
+```math
+\sum_{j=r}^{n}\binom jr=\binom{n+1}{r+1},\qquad 0\le r\le n.
+```
+
+Bukti: pilih subset $r+1$ dari $\{1,\ldots,n+1\}$. Jika unsur terbesarnya $j+1$, maka pilih $r$ unsur dari $\{1,\ldots,j\}$. Nilai maksimum unik, dan rentang j adalah r sampai n. Aturan jumlah menyelesaikan.
+
+Contoh pilih tiga dari 6 unsur: $\binom63=\binom22+\binom32+\binom42+\binom52=1+3+6+10=20$.
+
+Untuk pemisahan tiga kelompok ukuran $a,b,c$ dengan $a+b+c=n$, kita juga dapat menghitung berdasarkan kelompok yang didahulukan:
+
+```math
+\binom na\binom{n-a}b
+=\binom n{a+c}\binom{a+c}a
+=\binom n{a,b,c}.
+```
+
+Sisi pertama memilih A lalu B; sisi kedua menentukan gabungan A∪C lalu A di dalamnya. Keduanya menetapkan seluruh partisi yang sama.
+
+##### Identitas faktorial melalui posisi terakhir yang tidak tetap
+
+Untuk $n$ objek berbeda yang ditempatkan dalam permutasi, perhatikan posisi terbesar $k$ yang tidak tetap. Jika seluruh posisi tetap, ada tepat satu permutasi.
+
+Jika posisi terbesar yang tidak tetap adalah k, posisi $k+1,\ldots,n$ harus tetap; permutasi pada $1,\ldots,k$ mempunyai $\pi(k)\ne k$. Ada $k-1$ pilihan untuk citra $\pi(k)$, lalu $(k-1)!$ susunan sisa. Maka
+
+```math
+n!=1+\sum_{k=1}^n(k-1)(k-1)!.
+```
+
+Bukti lain: $(k-1)(k-1)!=k!-(k-1)!$, sehingga jumlah meneleskop menjadi $n!-1$. Pembuktian kombinatorial mengajarkan cara membagi ruang berdasarkan posisi kesalahan terakhir, yang juga berguna saat merancang keadaan rekursif.
+
+##### Dua warna pada graf lengkap
+
+Contoh pengayaan pencacahan ganda dari keluarga masalah K6 Ch14: warnai setiap sisi graf lengkap enam verteks dengan salah satu dari dua warna. Kita akan membuktikan sekurang-kurangnya dua segitiga monokromatik (semua sisinya satu warna).
+
+Di setiap verteks, terdapat lima sisi keluar, dengan $r$ merah dan $b=5-r$ biru. Jumlah pasangan sisi yang bertemu pada verteks dan berbeda warna adalah $rb\le6$ karena produk maksimum untuk bilangan bulat berjumlah 5 terjadi pada 2 dan 3.
+
+Total pasangan sisi bertemu dan berbeda warna dalam seluruh graf paling banyak $6\cdot6=36$.
+
+Setiap pasangan seperti itu menentukan tepat satu segitiga dengan menghubungkan kedua ujung lain. Sebuah segitiga campur warna dalam pewarnaan dua warna memiliki tepat dua sudut dengan warna kedua sisi yang bertemu berbeda. Karena itu jumlah segitiga campur warna paling banyak 18.
+
+Total segitiga $\binom63=20$, maka minimal dua monokromatik.
+
+Pembuktian tidak membutuhkan pencarian semua pewarnaan yang mungkin. Kita menghitung pasangan sisi berbeda warna, lalu menggunakan pemetaan dua-ke-satu ke segitiga campur warna. Ini contoh konkret bagaimana pencacahan mengubah klaim keberadaan menjadi argumen yang ketat.
+
+#### Latihan bertingkat
+
+Tentukan peran label, urutan, dan syarat terlebih dahulu. Jika menggunakan pembagian, nyatakan ukuran serat yang konstan.
+
+##### Tingkat A — Multinomial
+
+**1.** Alokasikan 10 tugas berbeda pada tiga tim berlabel dengan ukuran 2,3,5. Hitung.
+
+**2.** Alokasikan delapan objek berbeda ke tiga kelompok tidak berlabel dengan ukuran 2,3,3. Jelaskan pembagian tambahan.
+
+**3.** Hitung string panjang 7 dengan tepat tiga A, dua B, dua C.
+
+**4.** Hitung semua tipe frekuensi string panjang 7 atas tiga simbol. Bedakan jawaban ini dari soal 3 dan jumlah semua string.
+
+**5.** String terdiri dari huruf dalam kata MATEMATIKA. Hitung jumlah susunan berbeda tanpa label pada huruf yang sama.
+
+**6.** Banyak jalur monoton dari $(1,1,1)$ ke $(3,4,2)$ dengan langkah positif satu per sumbu?
+
+**7.** Banyak pohon berlabel pada 6 verteks dengan derajat masing-masing ditetapkan $(3,3,1,1,1,1)$? Berapa bila dua label derajat 3 belum ditentukan?
+
+**8.** Cari koefisien $x^2y^3$ pada $(3x-2y)^5$.
+
+**9.** Cari koefisien $a^2bc$ pada $(a+2b+3c)^4$.
+
+**10.** Cari koefisien $x^4y^6$ pada $(x^2+2y^3)^4$. Mengapa koefisien $x^3y^6$ nol?
+
+**11.** Berapa monomial berbeda dalam $(a+b+c+d)^5$ setelah penggabungan, dan berapa jumlah koefisiennya?
+
+**12.** Buktikan $(x+y+z)^5\equiv x^5+y^5+z^5\pmod5$ bagi bilangan bulat x,y,z menggunakan multinomial.
+
+##### Tingkat B — Pencacahan campuran
+
+Untuk soal 13–17, terdapat enam jenis token, masing-masing memiliki empat varian berbeda. Pilih tiga token berbeda tanpa urutan.
+
+**13.** Berapa hasil dengan tiga jenis berbeda?
+
+**14.** Berapa hasil dengan dua dari satu jenis dan satu dari jenis lain?
+
+**15.** Berapa hasil ketika semua token sejenis?
+
+**16.** Jumlahkan jawaban 13–15 dan cocokkan dengan jumlah seluruh hasil.
+
+**17.** Berapa hasil dengan tiga jenis berturut-turut (jenis 1 sampai 6, tanpa melingkar), dan varian ketiganya sama?
+
+**18.** Empat benda berbeda dimasukkan pada tiga kotak berlabel, tanpa batas kapasitas. Hitung. Bagaimana jika bendanya identik?
+
+**19.** Empat objek berbeda dibagikan ke enam kotak berlabel, kapasitas satu. Hitung. Bagaimana jika objek identik?
+
+**20.** Pilih 4 token dari 5 jenis dan masing-masing 2 varian. Tepat dua jenis harus digunakan, masing-masing dua token. Hitung. Apakah memilih urutan jenis lalu membagi dua sah?
+
+##### Tingkat C — Pigeonhole dan protokol
+
+**21.** Di antara 46 objek berkategori salah satu dari 9 kategori, berapa minimal anggota suatu kategori yang dijamin?
+
+**22.** Berapa minimal objek untuk menjamin 7 objek berada di satu dari 6 kategori, dengan tidak ada batas kapasitas?
+
+**23.** Ada 2000 objek berbeda dengan kode biner 8 digit. Berapa minimal jumlah objek yang berbagi suatu kode yang dijamin?
+
+**24.** Tunjukkan bahwa dari 18 bilangan bulat harus ada dua dengan selisih kelipatan 17.
+
+**25.** Tunjukkan bahwa dari 9 bilangan berbeda dalam $1,\ldots,16$ ada dua yang hasil baginya pangkat positif 2.
+
+**26.** Ada 10 bilangan bulat positif, masing-masing tidak melebihi 50. Buktikan ada dua subset posisi berbeda dengan jumlah sama, lalu jelaskan bagaimana memperoleh dua subset tak kosong yang saling lepas.
+
+**27.** Dalam graf sederhana tak berarah pada 10 verteks, mengapa dua verteks memiliki derajat sama?
+
+**28.** Matriks diwarnai dengan tiga warna, mempunyai empat kolom dan 19 baris. Buktikan ada persegi panjang satu warna.
+
+**29.** Protokol menyembunyikan satu dari $k=3$ token dan mengirim dua dalam urutan. Untuk $N=9$ token, buktikan tidak mungkin selalu berhasil.
+
+**30.** Untuk $k=3,N=8$, buktikan kondisi Hall melalui derajat graf dan simpulkan bahwa pengodean eksak secara teori ada.
+
+**31.** Pada protokol tiga jenis dan lima residu yang dijelaskan di bab, pengirim menerima P1, P4, Q2, R0. Tentukan sinyal, gunakan urutan jenis P<Q<R, lalu dekode.
+
+**32.** Prinsip pigeonhole membuktikan bahwa dua subset mempunyai jumlah sama. Apakah prinsip itu membuktikan pencarian pasangan selalu dapat dilakukan jauh lebih cepat daripada memeriksa semua subset? Jelaskan.
+
+##### Tingkat D — Inklusi–eksklusi
+
+**33.** Sebuah ruang mempunyai 100 objek. Himpunan A berisi 30, B 49, irisan 19. Hitung gabungan dan jumlah di luar gabungan.
+
+**34.** Tiga himpunan masing-masing mempunyai 15,20,23 unsur. Ukuran irisan AB=5, AC=7, BC=8, ABC=3. Hitung gabungan.
+
+**35.** Hitung string panjang 6 dari alfabet 3 simbol yang memuat ketiganya.
+
+**36.** Hitung solusi $x+y+z=7$ dengan $0\le x,y,z\le3$.
+
+**37.** Hitung $D_3$ dan $D_5$ melalui formula derangement.
+
+**38.** Berapa permutasi enam objek yang mempunyai tepat dua titik tetap?
+
+**39.** Hitung surjeksi dari 4 objek ke 3 keluaran; lalu hitung pembagian empat objek tersebut ke tiga kelompok tak berlabel dan tak kosong.
+
+**40.** Hitung $\varphi(90)$ melalui faktor prima berbeda.
+
+**41.** Dengan inklusi–eksklusi, hitung banyak komposit pada interval 2 sampai 24, lalu jumlah prima.
+
+**42.** Hitung jalur monoton dari $(0,0)$ ke $(3,3)$ yang tidak melewati $(1,1)$.
+
+**43.** Hitung string biner panjang 4 yang mengandung pola 010. Perhatikan kemungkinan tumpang tindih.
+
+##### Tingkat E — Bukti kombinatorial
+
+**44.** Buktikan $\binom n3=\binom n{n-3}$ untuk $n\ge3$ dengan bijeksi.
+
+**45.** Buktikan identitas Pascal dengan mempartisi subset menurut apakah suatu elemen khusus terpilih.
+
+**46.** Gunakan Vandermonde untuk menghitung $\sum_{j=0}^3\binom4j\binom5{3-j}$.
+
+**47.** Gunakan argumen penanda untuk memperoleh nilai $\sum_{k=1}^6k\binom6k$; lalu, sebagai cek, gunakan turunan polinom.
+
+**48.** Buktikan bahwa untuk $n\ge1$, banyak subset berukuran genap sama dengan ganjil.
+
+**49.** Hitung $\binom33+\binom43+\binom53+\binom63$, menggunakan unsur terbesar sebuah subset.
+
+**50.** Buktikan $n!=1+\sum_{k=1}^n(k-1)(k-1)!$ dengan partisi permutasi berdasarkan posisi terbesar yang tidak tetap. Verifikasi untuk $n=4$.
+
+#### Evaluasi bab
+
+Setiap butir 4 poin: 1 poin model, 2 penalaran, 1 hasil. Target 32/40 dan minimal 3 poin pada E3, E5, E7, E8, E10.
+
+**E1.** Dari sembilan modul berbeda, buat kelompok berlabel A,B,C berukuran 4,3,2. Hitung dengan koefisien multinomial dan buktikan aturan serat.
+
+**E2.** Cari koefisien $x^3y^2z$ dalam $(x-2y+4z)^6$. Berapa jumlah semua koefisien jika peubah diset 1, dan mengapa berbeda dari banyak monomial?
+
+**E3.** Ada empat jenis token dengan masing-masing empat varian. Pilih empat token berbeda. Hitung subset dengan pola frekuensi $(2,1,1)$ dan pola $(2,2)$. Jelaskan mengapa tidak boleh menghitung pasangan jenis pada pola kedua secara berurutan tanpa koreksi.
+
+**E4.** Pilih 25 bilangan berbeda dari $1,\ldots,48$. Buktikan dua bilangan mempunyai hasil bagi pangkat positif 2. Nyatakan secara tepat fungsi pigeonhole.
+
+**E5.** Pada protokol menyembunyikan satu dari $k$ token yang diterima, buktikan syarat perlu dan cukup $N\le k!+k-1$ bagi eksistensi pengodean injektif, untuk $N\ge k\ge1$. Untuk arah cukup gunakan sisi graf bipartit dan Hall, serta jelaskan bagaimana decoder memulihkan token.
+
+**E6.** Hitung string biner panjang 6 yang memuat substring 101. Periksa semua pasangan posisi awal, konsistensi tumpang tindih, dan irisan tiga yang mungkin.
+
+**E7.** Buktikan inklusi–eksklusi melalui indikator keanggotaan. Gunakan untuk menghitung solusi $u+v+w+t=9$, setiap variabel antara 0 dan 3 (inklusif).
+
+**E8.** Turunkan derangement $D_n$ dan surjeksi $n$-ke-$m$ menggunakan keluarga himpunan pelanggaran yang berbeda. Hitung $D_6$ dan surjeksi dari lima ke empat.
+
+**E9.** Turunkan formula $\varphi(n)$ dengan faktor prima yang berbeda, lalu hitung $\varphi(84)$. Mengapa eksponen prima tidak muncul sebagai faktor tambahan dalam produk selain melalui n?
+
+**E10.** Beri bukti penanda untuk $\sum_{k=2}^n k(k-1)\binom nk$. Hitung nilainya untuk $n=7$, dan jelaskan bagaimana memilih penanda tidak terurut mengubah identitas.
+
+#### Pembahasan latihan
+
+##### Tingkat A
+
+**1.** Tim berlabel dan ukuran ditetapkan. Ada $10!/(2!3!5!)=2520$ alokasi.
+
+**2.** Jumlah berlabel $8!/(2!3!3!)=560$. Dua kelompok ukuran tiga dapat dipertukarkan tanpa mengubah hasil, tiap partisi dua penamaan. Hasil 280.
+
+**3.** Susun semua posisi dengan frekuensi tertentu: $7!/(3!2!2!)=210$.
+
+**4.** Tipe adalah tuple frekuensi $(a,b,c)$ nonnegatif berjumlah 7. Ada $\binom92=36$ tipe. Soal 3 menghitung string untuk satu tipe tertentu, sedangkan seluruh string panjang 7 atas tiga simbol ada $3^7=2187$.
+
+**5.** MATEMATIKA terdiri dari 10 huruf: A tiga kali, M dua, T dua, E satu, I satu, K satu. Hasil $10!/(3!2!2!)=151200$.
+
+**6.** Selisih koordinat $(2,3,1)$, setiap jalur menggunakan frekuensi tersebut. Hasil $6!/(2!3!1!)=60$.
+
+**7.** Kode Prüfer panjang 4, label 1 dan 2 muncul masing-masing dua kali, lainnya nol. $4!/(2!2!)=6$. Jika label derajat tiga bebas dipilih, ada $\binom62=15$ pilihan, total 90.
+
+**8.** Pilih dua dari lima faktor yang menghasilkan 3x. Sisa tiga menghasilkan −2y. Koefisien $\binom52 3^2(-2)^3=10\cdot9\cdot(-8)=-720$.
+
+**9.** Frekuensi $(2,1,1)$: $\binom4{2,1,1}1^2\cdot2\cdot3=12\cdot6=72$.
+
+**10.** Perlu dua faktor $x^2$ dan dua faktor $2y^3$. Koefisien $\binom42\,2^2=24$. Pangkat x selalu genap, sehingga monomial x berpangkat 3 tidak muncul.
+
+**11.** Monomial: solusi empat pangkat nonnegatif berjumlah 5, yaitu $\binom83=56$. Jumlah koefisien: substitusi semua peubah 1, hasil $4^5=1024$.
+
+**12.** Semua kontribusi pengeluaran dari lima faktor yang mencampur dua atau tiga peubah mempunyai frekuensi tiap peubah kurang dari 5. Pembilang 5! mengandung tepat satu faktor 5, sedangkan penyebut faktorial frekuensi tidak memilikinya. Karena koefisien bilangan bulat, ia habis dibagi 5. Tiga kasus murni dengan frekuensi (5,0,0) dan permutasi komponennya mempunyai koefisien 1. Maka kongruensi berlaku.
+
+##### Tingkat B
+
+**13.** Pilih tiga jenis dari enam, satu varian per jenis: $\binom63\,4^3=20\cdot64=1280$.
+
+**14.** Pilih jenis berulang, dua varian dari empat, jenis kedua dari lima, serta satu varian jenis kedua. Hasil $6\cdot6\cdot5\cdot4=720$.
+
+**15.** Jenis dipilih enam cara dan tiga variannya $\binom43=4$ cara. Hasil 24.
+
+**16.** Total $1280+720+24=2024=\binom{24}{3}$. Tiga pola frekuensi ini saling lepas dan lengkap.
+
+**17.** Tiga jenis berturut-turut memiliki $6-3+1=4$ blok. Varian sama dipilih 4 cara. Hasil 16.
+
+**18.** Benda berbeda: tiga pilihan wadah bagi masing-masing, $3^4=81$. Benda identik: tuple isi tiga kotak berjumlah 4, $\binom62=15$.
+
+**19.** Benda berbeda: $P(6,4)=360$. Benda identik: $\binom64=15$.
+
+**20.** Pilih dua jenis dari lima, masing-masing harus mengambil seluruh dua varian: $\binom52=10$. Jika memilih jenis secara berurutan, ada $5\cdot4=20$ deskripsi, tepat dua untuk setiap pasangan jenis, sehingga pembagian dua sah.
+
+##### Tingkat C
+
+**21.** Pembulatan atas $46/9$ adalah 6. Jika tiap kategori paling banyak 5, total paling banyak 45, kontradiksi.
+
+**22.** $6(7-1)+1=37$. Dengan 36 objek kategori berisi enam masing-masing masih mungkin, jadi batas minimal.
+
+**23.** Ada $2^8=256$ kode. $\lceil2000/256\rceil=8$. Setidaknya delapan objek berbagi satu kode.
+
+**24.** Peta ke residu modulo 17. Ada 17 residu; 18 bilangan memaksa satu residu diulang. Selisih dua bilangan itu habis dibagi 17.
+
+**25.** Tuliskan setiap angka unik $2^j u$ dengan u ganjil. Ada delapan nilai ganjil 1,3,...,15. Dua dari sembilan bilangan punya bagian ganjil sama; karena angka berbeda, pangkat 2 berbeda. Hasil bagi yang besar terhadap kecil merupakan pangkat positif 2.
+
+**26.** Sepuluh posisi memiliki $2^{10}=1024$ subset. Jumlah antara 0 dan 500, sehingga paling banyak 501 nilai. Dua subset berbeda mempunyai jumlah sama. Hilangkan irisan dari masing-masing; jumlah sisa tetap sama. Karena semua bilangan positif dan subset awal berbeda, tidak mungkin salah satu sisa kosong kecuali keduanya kosong, yang bertentangan dengan perbedaan subset. Maka dua subset sisa tak kosong dan lepas.
+
+**27.** Nilai derajat pada interval 0–9. Tetapi bila ada derajat 9, semua verteks lain punya setidaknya satu tetangga, sehingga derajat 0 absen. Bila derajat 9 absen, juga paling banyak 9 kemungkinan. Sepuluh verteks memberi tabrakan derajat.
+
+**28.** Pada empat kolom dengan tiga warna, setiap baris memiliki dua sel berwarna sama. Pilih satu pasangan kolom secara deterministik dan catat warnanya. Ada $\binom42\cdot3=18$ label. Sembilan belas baris membuat dua label cocok, membentuk empat sudut persegi panjang sewarna.
+
+**29.** Jumlah pesan masuk $\binom93=84$; sinyal urutan dua token berbeda $9\cdot8=72$. Injeksi mustahil karena lebih banyak pesan dibanding sinyal.
+
+**30.** Untuk $N=8,k=3$, setiap subset kiri memiliki $3!=6$ sinyal sah dan setiap sinyal kanan bertetangga dengan $8-2=6$ subset. Setiap kelompok S dari verteks kiri mempunyai $6|S|$ sisi ke tetangganya, paling banyak 6 per tetangga. Maka $|N(S)|\ge|S|$, kondisi Hall. Ada pencocokan meliputi kiri. Sinyal unik untuk setiap subset, sehingga penerima dapat memulihkan subset dan token yang tidak tampak.
+
+**31.** Antara P4 dan P1, arah dari 4 ke 1 berjarak 2 modulo 5. Tunjukkan P4 dahulu dan sembunyikan P1. Q2 dan R0 dikirim dalam urutan menurun, yaitu R0 lalu Q2, untuk mengirim jarak 2. Sinyal $(P4,R0,Q2)$. Decoder menafsirkan jenis P dan $(4+2)\bmod5=1$, jadi P1.
+
+**32.** Tidak. Prinsip tersebut menyatakan bahwa saksi ada, tetapi tidak menentukan waktunya untuk menemukan. Kita mungkin merancang algoritma lain yang memanfaatkan struktur, namun bukti jumlah objek dan jumlah tempat saja tidak membatasi biaya pencarian secara efisien.
+
+##### Tingkat D
+
+**33.** Gabungan $30+49-19=60$. Komplemen dalam ruang 100 objek berjumlah 40.
+
+**34.** $15+20+23-5-7-8+3=41$.
+
+**35.** Total $3^6=729$. Hilangkan string yang absen satu simbol, tambahkan kembali string yang absen dua simbol. Yang absen semua tiga tidak ada karena panjang 6. Hasil $729-3\cdot2^6+3\cdot1=540$.
+
+**36.** Semua solusi nonnegatif $\binom92=36$. Untuk tiap variabel minimal 4, kurangi 4, tersisa 3; ukuran pelanggaran $\binom52=10$. Dua pelanggaran sekaligus mustahil. Hasil $36-30=6$.
+
+**37.** $D_3=6-3\cdot2+3-1=2$. Untuk lima:
+
+```math
+D_5=120-120+60-20+5-1=44.
+```
+
+**38.** Pilih dua posisi tetap, derangement empat sisanya. $\binom62 D_4=15\cdot9=135$.
+
+**39.** Surjeksi $3^4-3\cdot2^4+3=81-48+3=36$. Setiap partisi ke tiga kelompok tidak kosong punya $3!=6$ pelabelan, sehingga 6 kelompok-partisi.
+
+**40.** $90=2\cdot3^2\cdot5$. Totien $90(1-1/2)(1-1/3)(1-1/5)=24$.
+
+**41.** Prima sampai $\sqrt{24}$ ialah 2 dan 3. Kelipatan komposit pertama sebanyak $\lfloor24/2\rfloor-1=11$, kedua 7. Irisan kelipatan 6 adalah 4. Komposit $11+7-4=14$. Dari 23 bilangan terdapat $23-14=9$ prima.
+
+**42.** Semua jalur $\binom63=20$. Lewat $(1,1)$: $\binom21\binom42=2\cdot6=12$. Tidak lewat titik itu: 8.
+
+**43.** Ada dua posisi awal, masing-masing memaksa tiga sel dan menyisakan satu sel bebas, jadi dua string per posisi. Jika keduanya terjadi, posisi 2 harus 1 dari kemunculan pertama dan 0 dari kemunculan kedua, kontradiksi. Irisan kosong. Total 4.
+
+##### Tingkat E
+
+**44.** Ambil himpunan S dengan n unsur. Komplemen dari setiap 3-subset adalah $(n-3)$-subset. Komplemen kedua kali kembali ke subset semula. Jadi pemetaan bijektif, kedua jumlah sama.
+
+**45.** Tetapkan satu unsur u. Subset k mempunyai dua kasus terpisah: memuat u (ambil k−1 dari n−1 lainnya) atau tidak (ambil k dari n−1). Jumlah kasus sama dengan semua k-subset, maka Pascal berlaku.
+
+**46.** Sudah ada dua kelompok saling lepas ukuran 4 dan 5. Pilih 3 dari gabungan 9, lalu hitung juga menurut jumlah pilihan dari kelompok pertama. Hasil $\binom93=84$.
+
+**47.** Hitung semua subset dari enam unsur dengan satu anggota ditandai. Pilih anggota pertama 6 cara, tiap lima unsur lain bebas ikut atau tidak, $6\cdot2^5=192$. Cek dengan menurunkan $(1+x)^6$ dan memasukkan $x=1$, menghasilkan $6(1+1)^5=192$.
+
+**48.** Pilih satu unsur khusus, mungkin karena $n\ge1$. Pemetaan toggle menambah unsur tersebut jika absen dan menghapus jika hadir. Toggle dua kali mengembalikan subset asal, dan paritas ukuran berubah. Maka bijeksi antara kelompok genap dan ganjil, keduanya mempunyai $2^{n-1}$ objek.
+
+**49.** Pertimbangkan semua 4-subset dari himpunan tujuh unsur. Ukuran terbesar mungkin 4,5,6,7. Jika unsur terbesar $j+1$, pilih tiga unsur lebih kecil dari j unsur, menghasilkan suku yang diminta. Total $\binom74=35$. Cek $1+4+10+20=35$.
+
+**50.** Satu permutasi seluruhnya tetap. Untuk lainnya, posisi non-tetap terbesar k unik. Posisi lebih besar sudah tetap; pada k, pilih citra bukan k dari k−1 kemungkinan, kemudian permutasikan sisa k−1 bebas. Total kasus $(k-1)(k-1)!$. Jumlah seluruh kasus menjadi identitas. Untuk n=4: $1+0+1+4+18=24$.
+
+#### Pembahasan evaluasi
+
+**E1.** Total daftar berlabel $9!$. Bagi daftar menjadi tiga blok ukuran 4,3,2. Setelah mengabaikan urutan internal, setiap alokasi mempunyai tepat $4!3!2!$ daftar asal, karena setiap blok dapat diurutkan bebas secara independen. Aturan serat memberi $9!/(4!3!2!)=1260$.
+
+**E2.** Frekuensi $(3,2,1)$ memberi $\binom6{3,2,1}(-2)^2\cdot4=60\cdot16=960$. Jumlah koefisien dengan substitusi 1 adalah $(1-2+4)^6=3^6=729$. Monomial berbeda berjumlah $\binom82=28$, karena tiap triple pangkat nonnegatif berjumlah 6 memberi satu monomial dengan koefisien nonnol. Jumlah koefisien mempertimbangkan tanda dan bobot; bukan jumlah tipe pangkat.
+
+**E3.** Pola $(2,1,1)$: pilih jenis berulang 4, pilih dua dari empat variannya 6, pilih dua dari tiga jenis lain 3, lalu satu dari empat varian masing-masing $4^2$. Hasil $4\cdot6\cdot3\cdot16=1152$. Pola $(2,2)$: pilih dua jenis dari empat, lalu masing-masing dua varian, hasil $\binom42\binom42^2=216$. Kedua jenis pada pola kedua mempunyai peran sama; pemilihan berurutan menghitung tiap subset dua kali. Pada pola pertama jenis berulang justru dapat dibedakan dari jenis tunggal.
+
+**E4.** Fungsi dari bilangan terpilih ke bagian ganjilnya: tulis $a=2^ju$ dengan u ganjil, lalu $f(a)=u$. Ada paling banyak 24 nilai ganjil pada 1..48, tetapi ada 25 bilangan berbeda. Maka dua berbagi u. Pangkatnya berbeda karena bilangan berbeda. Rasio kontribusi u batal dan menjadi $2^{|i-j|}$ dengan eksponen positif.
+
+**E5.** Ruang pesan $\binom Nk$ dan sinyal $P(N,k-1)$; rasio jumlah $ (N-k+1)/k!$. Jika lebih dari 1, tidak ada injeksi. Jadi perlu $N\le k!+k-1$. Untuk arah cukup, buat graf subset/sinyal, sisi berarti token dalam sinyal anggota subset. Setiap kiri memiliki $k!$ tetangga, kanan $N-k+1$. Bagi setiap himpunan kiri S, $k!|S|\le(N-k+1)|N(S)|$. Bila syarat batas dipenuhi, $|S|\le|N(S)|$. Kondisi Hall menjamin pencocokan semua kiri. Pengirim menggunakan sinyal yang dipasangkan dengan subset; penerima menginvers pencocokan dan mengambil token yang tidak ditampilkan. Untuk $k=1$, batasnya N=1; sinyal kosong cukup membedakan satu-satunya subset.
+
+**E6.** Posisi awal 1..4 dan setiap kemunculan memaksa tiga sel, jadi 8 string per posisi; jumlah tunggal 32. Pasangan posisi berjarak 1 konflik. Pasangan jarak 2 adalah (1,3) dan (2,4), masing-masing memaksa 5 sel sehingga ukuran dua string. Pasangan jarak 3 adalah (1,4), memaksa seluruh 6 sel tanpa tumpang tindih sehingga ukuran 1. Tidak ada tiga posisi awal tanpa pasangan berjarak 1, maka irisan tiga kosong. Inklusi–eksklusi memberi $32-2-2-1=27$ string.
+
+**E7.** Indikator gabungan $1-\prod_i(1-I_i)$. Distribusikan produk, hapus suku kosong, lalu jumlahkan atas seluruh objek; indikator irisan menjadi kardinalitas irisan, dengan tanda $(-1)^{|I|+1}$. Untuk masalah batas atas: tanpa batas ada $\binom{12}3=220$. Satu variabel minimal 4 menyisakan 5, memberi $\binom83=56$; ada empat pilihan variabel. Dua pelanggaran menyisakan 1, memberi $\binom43=4$; ada enam pasangan. Tiga pelanggaran membutuhkan minimal 12>9, sehingga kosong. Hasil $220-4\cdot56+6\cdot4=20$.
+
+**E8.** Derangement: pelanggaran $A_i$ adalah permutasi yang membuat posisi i tetap; irisan j posisi tetap memiliki $(n-j)!$ permutasi, sehingga $D_n=\sum_{j=0}^n(-1)^j\binom nj(n-j)!$. Hitung $D_6=720-720+360-120+30-6+1=265$.
+
+Surjeksi: pelanggaran $B_i$ adalah fungsi total yang tidak memakai keluaran i; irisan j keluaran hilang memiliki $(m-j)^n$ fungsi. Jumlah surjeksi $\sum_{j=0}^m(-1)^j\binom mj(m-j)^n$. Dari lima ke empat: $4^5-4\cdot3^5+6\cdot2^5-4=1024-972+192-4=240$.
+
+Keduanya menggunakan pola tanda yang sama tetapi ukuran irisan berbeda karena objek dan syarat berbeda.
+
+**E9.** Residu yang tidak relatif prima berada dalam gabungan kelipatan prima pembagi n. Untuk kumpulan prima berbeda I, irisan kelipatan memiliki ukuran $n/\prod_{i\in I}p_i$ karena produk membagi n. Komplemen melalui inklusi–eksklusi memberi $n\prod_i(1-1/p_i)$. Faktor prima berulang tidak memberikan kondisi keterbagian baru: a tidak relatif prima jika satu faktor prima membaginya, tak perlu semua pangkat. $84=2^2\cdot3\cdot7$, jadi $\varphi(84)=84(1-1/2)(1-1/3)(1-1/7)=24$.
+
+**E10.** Definisikan himpunan triple $(A,a,b)$ dengan A subset n unsur dan dua penanda berbeda terurut $(a,b)$ di A. Kelompok berdasar ukuran k memberi $k(k-1)\binom nk$. Pilih penanda dahulu: $n(n-1)$ cara; sisa n−2 anggota bebas ikut atau tidak, memberi $n(n-1)2^{n-2}$ untuk $n\ge2$. Untuk 7, hasil $7\cdot6\cdot2^5=1344$. Jika penanda tidak terurut, setiap pasangan berbeda mempunyai tepat dua urutan. Faktor keduanya dibagi 2, memberi $\sum_{k=2}^n\binom k2\binom nk=\binom n2\,2^{n-2}$.
+
+#### Sumber dan cakupan
+
+- [K6] Eric Lehman, F. Thomson Leighton dan Albert R. Meyer, [*Mathematics for Computer Science*](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), revisi 18 Mei 2015. Bagian aktual yang dipakai: §§14.6–14.10, pp564–591, dan keluarga latihan §§14.6–14.10 pp602–624. Lingkup meliputi pemisahan, multiset, teorema multinomial, derajat pohon, jalur kisi, frekuensi kartu, pigeonhole dan pengodean terbatas, pembuktian Hall, inklusi–eksklusi indikator, derangement, totien dan penghitungan prima, substring tumpang tindih, bukti Pascal/Vandermonde, identitas penanda, dan faktorial. Rincian alokasi sumber tidak berarti menyalin soal asli.
+- Contoh, latihan, evaluasi dan penyelesaiannya menggunakan soal orisinal. Protokol 15 token dengan tiga jenis dan lima residu merupakan contoh pedagogis yang berbeda dari permainan 52 kartu K6. Rumus batas dan pembuktian umum graf disertakan agar syarat keberadaan dan metode eksplisit tidak tertukar.
+- Konsep dasar graf, fungsi, modular, rekursi dan deret eksponensial yang telah diajarkan sebelumnya digunakan sebagai pengetahuan prasyarat. Teknik di sini berfokus pada pencacahan serta hubungan dengan representasi informasi; tidak mengklaim pengoptimalan algoritma atau keamanan sistem kriptografi.
+
+**Checklist:** Saya bisa menghitung pola frekuensi dan koefisien, menemukan pemetaan yang menunjukkan tabrakan, membedakan bukti keberadaan dari konstruksi, menggunakan Hall dengan syarat derajat yang tepat, membangun inklusi–eksklusi dari indikator, dan membuktikan identitas melalui dua cara menghitung objek yang sama.
+
+### Bab 8.1 A — Poset, DAG dan struktur ketergantungan
+
+Pernahkah kita menyusun daftar pekerjaan yang harus selesai dalam urutan tertentu? Membeli cat harus mendahului mengecat meja. Namun memilih warna tirai dapat berjalan bersamaan dengan membeli cat. Daftar itu bukan sekadar urutan biasa: hanya sebagian pasangan pekerjaan yang mempunyai aturan pendahuluan.
+
+Dalam bab ini kita mengubah gagasan tersebut menjadi matematika. Kita akan membedakan suatu relasi ketergantungan langsung dari ketergantungan melalui beberapa tahap, membuktikan batas penjadwalan, dan melihat hubungan antara graf, himpunan dan pengelompokan.
+
+Prasyarat: himpunan, relasi, induksi, graf berarah dan lintasan dari bab sebelumnya. Semua graf dalam contoh penjadwalan berhingga. Jangan menganggap setiap hasil di sini berlaku otomatis untuk graf tak berhingga.
+
+#### RDI08.01 — Pengurutan topologis dan DAG
+
+Istilah *acyclic* berarti tanpa siklus (awalan Yunani *a-* berarti tanpa). Sebuah *directed acyclic graph* atau DAG adalah graf berarah yang tidak mempunyai siklus berarah. Sisi $u\to v$ pada graf ketergantungan berarti tugas $u$ harus mendahului tugas $v$.
+
+Pengurutan topologis (*topological ordering*) adalah daftar semua simpul, masing-masing tepat sekali, sehingga untuk setiap sisi, pangkalnya lebih dahulu daripada ujungnya. Kata *topological* di sini menunjuk susunan hubungan, bukan pengukuran jarak.
+
+Misalkan tugasnya $a,b,c,d,e$ dengan sisi:
+
+```math
+a\to c,\quad b\to c,\quad c\to d,\quad b\to e.
+```
+
+Daftar $a,b,c,d,e$ sah. Daftar $b,e,a,c,d$ juga sah. Tetapi $c,a,b,d,e$ gagal sebab $a\to c$ mewajibkan $a$ lebih dahulu.
+
+Mengapa tidak perlu memeriksa semua lintasan? Jika setiap sisi memperbesar posisi dalam daftar, maka sepanjang lintasan $u_0\to u_1\to\cdots\to u_k$ posisi selalu bertambah. Jadi setiap ketergantungan melalui beberapa tahap turut dipenuhi.
+
+**Teorema.** Graf berarah berhingga mempunyai pengurutan topologis jika dan hanya jika merupakan DAG.
+
+Untuk arah pertama, andaikan suatu siklus mempunyai urutan yang sah. Posisi harus meningkat sepanjang siklus tetapi akhirnya kembali ke simpul semula. Maka posisi semula harus lebih kecil daripada dirinya sendiri. Kontradiksi.
+
+Untuk arah sebaliknya, kita memerlukan sebuah fakta.
+
+Setiap DAG berhingga yang tidak kosong memiliki simpul tanpa sisi masuk, disebut *source* (sumber). Jika semua simpul mempunyai sisi masuk, pilih satu simpul dan berulang kali pilih pendahulunya. Karena jumlah simpul berhingga, akhirnya ada simpul yang terulang. Rangkaian terulang itu memberikan siklus berarah. Jadi dugaan bahwa semua simpul memiliki pendahulu mustahil.
+
+Sekarang pilih sebuah sumber, hapus simpul itu beserta sisi-sisinya, lalu ulangi. Graf tersisa tetap tidak mempunyai siklus. Proses berhenti karena tiap langkah mengurangi jumlah simpul. Daftar penghapusan adalah urutan topologis: jika sisi $u\to v$ masih ada ketika $v$ hendak dihapus, maka $v$ bukan sumber. Karena itu $u$ pasti telah dihapus.
+
+Ini juga memberikan prosedur pengecekan. Bila graf tersisa tidak kosong tetapi tidak memiliki sumber, pengurutan mustahil. Jangan mengganti kegagalan ini dengan memilih simpul sembarang.
+
+Sebuah sumber adalah minimal terhadap relasi ketercapaian ketat. Ia tidak harus merupakan minimum: minimum harus mendahului setiap simpul lain, sedangkan minimal hanya tidak memiliki pendahulu. Pada dua tugas terpisah ada dua minimal dan tidak ada minimum.
+
+**Epistemologi.** Sebuah daftar topologis membuktikan bahwa ketergantungan dapat dipenuhi secara berurutan. Ia bukan bukti bahwa semua tugas memiliki durasi sama, atau bahwa daftar tersebut mengoptimalkan waktu.
+
+#### RDI08.02 — Rantai, kedalaman dan penjadwalan unit
+
+Kita sebut dua simpul dapat dibandingkan jika salah satunya mendahului yang lain melalui lintasan positif. Rantai (*chain*) adalah himpunan simpul yang tiap pasang anggotanya dapat dibandingkan.
+
+Jika $a\to c\to d$, himpunan $\{a,c,d\}$ ialah rantai meskipun sisi $a\to d$ tidak ditulis.
+
+Tinggi graf ketergantungan adalah ukuran rantai terbesar; ukuran di sini menghitung simpul, bukan sisi. Untuk DAG tidak kosong, definisikan kedalaman tugas sebagai jumlah simpul dalam lintasan terpanjang yang berakhir padanya:
+
+```math
+d(v)=1+\max_{u\to v}d(u).
+```
+
+Untuk sumber tetapkan $d(v)=1$. Definisi ini dapat dihitung dalam pengurutan topologis. Panjang lintasan dalam satuan sisi berbeda satu dari kedalaman.
+
+Rantai dapat digabung menjadi lintasan yang memuat semua anggotanya: susun rantai dari yang paling awal, sambungkan lintasan antaranggota berurutan. Sambungan tidak mungkin mengulang simpul karena akan menghasilkan siklus. Sebaliknya, simpul sepanjang lintasan adalah rantai. Maka tinggi sama dengan jumlah simpul dalam lintasan terpanjang.
+
+Misalkan semua tugas memerlukan tepat satu satuan waktu, jumlah pekerja tidak dibatasi, dan tugas baru boleh mulai setelah semua pendahulunya selesai. Kita menggunakan slot waktu $1,2,\ldots$.
+
+Suatu penjadwalan $s$ sah apabila:
+
+```math
+u\to v\ \Longrightarrow\ s(u)<s(v).
+```
+
+Tidak cukup hanya melarang sisi yang berbalik arah: dua tugas yang berkaitan juga tidak boleh berada dalam slot yang sama.
+
+**Batas bawah.** Rantai berukuran $h$ memerlukan sedikitnya $h$ slot berbeda karena slot harus meningkat.
+
+**Konstruksi yang mencapai batas.** Jadwalkan $v$ pada slot $d(v)$. Untuk setiap sisi, $d(v)\ge d(u)+1$. Semua tugas sah. Slot terbesar ialah tinggi $h$.
+
+Karena batas bawah dan konstruksi sama, durasi optimum tepat $h$.
+
+Contoh baru. Tugas $p,q,r,s,t,u$ mempunyai sisi $p\to r$, $q\to r$, $q\to s$, $r\to t$, $s\to t$, $t\to u$. Kedalaman berturut-turut:
+
+```math
+d(p)=d(q)=1,\quad d(r)=d(s)=2,\quad d(t)=3,\quad d(u)=4.
+```
+
+Slot adalah $\{p,q\}$, $\{r,s\}$, $\{t\}$, $\{u\}$. Tinggi dan minimum waktu sama-sama empat.
+
+Istilah *critical path* berarti lintasan kritis: lintasan yang menentukan batas waktu karena tugas-tugasnya tidak dapat dikerjakan bersamaan. Pada model unit, rantai maksimum menentukan empat slot. Jika hanya ada satu pekerja, enam tugas memerlukan enam slot. Oleh karena itu asumsi kapasitas pekerja merupakan bagian dari teorema, bukan detail tambahan.
+
+#### RDI08.03 — Partisi antirantai dan batas tinggi-lebar
+
+Antirantai (*antichain*) adalah himpunan simpul yang tidak ada dua anggota berbeda yang dapat dibandingkan. Berbeda dengan rantai, anggota antirantai boleh dikerjakan bersamaan tanpa konflik ketergantungan internal.
+
+Lebar $w$ ialah ukuran antirantai terbesar. Tinggi $h$ ialah ukuran rantai terbesar. Untuk graf tanpa simpul, ambil $h=w=0$.
+
+Pertimbangkan partisi kedalaman yang baru kita bangun. Setiap slot kedalaman merupakan antirantai: jika $u$ mendahului $v$, kedalaman $v$ lebih besar. Jadi simpul dapat dipartisi menjadi $h$ antirantai.
+
+Sebaliknya, rantai berukuran $h$ memiliki paling banyak satu anggota dalam tiap antirantai. Setiap partisi seluruh simpul menjadi antirantai memerlukan paling sedikit $h$ bagian.
+
+Maka:
+
+```math
+\min\{\text{jumlah bagian antirantai dalam partisi}\}=h.
+```
+
+Hasil ini dikenal sebagai teorema Mirsky. Teorema dual Dilworth menghubungkan lebar dengan jumlah minimum bagian rantai; kita belum membuktikan teorema dual itu di sini.
+
+Karena tiap lapisan memiliki paling banyak $w$ simpul dan ada $h$ lapisan, untuk $n$ simpul kita memperoleh
+
+```math
+n\le hw.
+```
+
+Jika $h\le t$ untuk bilangan bulat positif $t$, sedikitnya satu lapisan berukuran minimal $\lceil n/t\rceil$ (prinsip sangkar merpati). Akibatnya $w\ge \lceil n/t\rceil$.
+
+Lebih umum, untuk $n>0$, paling sedikit salah satu dari $h,w$ tidak kurang daripada $\sqrt n$. Jika keduanya lebih kecil, hasil kalinya lebih kecil daripada $n$, bertentangan dengan batas.
+
+Contoh: poset tiga rantai terpisah, masing-masing empat simpul, memiliki $n=12$, $h=4$, $w=3$. Kedua ukuran batas tepat. Poset yang berbentuk satu rantai memiliki $h=n,w=1$; poset tanpa ketergantungan memiliki $h=1,w=n$.
+
+Lebar bukan jumlah pekerja minimum yang pasti diperlukan pada setiap jadwal optimum. Sebagai contoh, dua rantai panjang tiga memiliki lebar dua; tetapi simpul terpisah ketujuh menaikkan lebar menjadi tiga. Jadwal tiga slot dengan hanya dua pekerja mustahil karena total kapasitasnya enam. Sebaliknya, bila rantai pertama panjang empat dan kedua panjang dua, ditambah satu simpul terpisah, lebar tiga tetapi dua pekerja cukup menyelesaikan tujuh tugas dalam empat slot. Jadi lebar adalah maksimum potensi paralelisme suatu antirantai, bukan formula universal kapasitas.
+
+#### RDI08.04 — Poset, penutupan dan diagram Hasse
+
+*Poset* berasal dari *partially ordered set*, himpunan berurutan parsial. Kata relasi menunjuk kumpulan pasangan terurut; kita tidak menyatakan semua pasangan harus mempunyai relasi.
+
+Relasi ketat $\prec$ adalah urutan parsial ketat bila memenuhi:
+
+- Irrefleksif: tidak ada $x\prec x$.
+- Transitif: jika $x\prec y$ dan $y\prec z$, maka $x\prec z$.
+
+Kedua sifat mengimplikasikan asimetri: $x\prec y$ meniadakan $y\prec x$. Jika keduanya benar, transitivitas menghasilkan $x\prec x$.
+
+Relasi lemah $\preceq$ adalah urutan parsial bila refleksif, transitif, dan antisimetris:
+
+```math
+x\preceq y,\ y\preceq x\ \Longrightarrow\ x=y.
+```
+
+Dari relasi ketat, tambahkan pasangan $(x,x)$ untuk setiap $x$. Hasilnya relasi lemah. Dari relasi lemah, buang pasangan diagonal. Hasilnya relasi ketat. Pembuktian transitivitas saat membuang diagonal: jika $x\preceq y\preceq z$ dengan kedua perbandingan ketat dan $z=x$, antisimetris memaksa $x=y$, kontradiksi.
+
+Untuk DAG, relasi $u\prec v$ berarti terdapat lintasan berarah positif dari $u$ ke $v$. Relasi ini transitif dan irrefleksif. Penutupan refleksif-transitif mengizinkan lintasan panjang nol dan menghasilkan poset lemah. Sisi awal sendiri belum tentu transitif.
+
+**Diagram Hasse.** Untuk poset berhingga, tulis sisi dari $u$ ke $v$ hanya bila $u\prec v$ dan tidak ada $z$ dengan $u\prec z\prec v$. Kita mengatakan $v$ menutupi (*covers*) $u$. Diagram biasanya meletakkan unsur lebih besar di atas, tanpa menggambar semua sisi transitif.
+
+Misalkan $\{1,2,3,6\}$ berurutan pembagian: $a\preceq b$ jika $a$ membagi $b$. Sisi penutup $1\to2$, $1\to3$, $2\to6$, $3\to6$. Sisi $1\to6$ tidak perlu, karena tersedia lintasan melalui 2 atau 3.
+
+Mengapa penutupan transitif diagram Hasse memulihkan relasi? Untuk setiap $u\prec v$, jika tidak merupakan hubungan penutup, pilih $z$ di antaranya. Pecah menjadi $u\prec z$ dan $z\prec v$. Proses berhenti karena interval berhingga; lebih formal, induksi terhadap jumlah unsur antara dua ujung. Maka seluruh pasangan ketat mempunyai lintasan sisi penutup.
+
+Mengapa transitive reduction (reduksi transitif) ini unik? Dalam setiap graf yang penutupan positifnya sama dengan relasi ketat, pasangan penutup harus menjadi sisi: suatu lintasan panjang dua atau lebih akan memberikan unsur antara. Semua sisi lain dapat dihapus karena telah dijangkau melalui sisi penutup. Dengan demikian graf minimum yang merepresentasikan relasi secara transitif unik.
+
+Pada himpunan tak berhingga, argumen pemecahan interval mungkin tidak berakhir. Pada bilangan rasional dengan urutan biasa, tidak ada pasangan penutup: selalu terdapat rasional di tengah dua rasional berbeda. Maka diagram penutup kosong tidak memulihkan seluruh urutan tersebut.
+
+#### RDI08.05 — Downset, containment dan isomorfisme poset
+
+*Containment* berarti hubungan termuat, atau inklusi himpunan. *Downset* (himpunan bawah) ialah subset $D$ dalam poset $P$ yang tertutup ke bawah: jika $y\in D$ dan $x\preceq y$, maka $x\in D$.
+
+Himpunan bawah utama yang dibangkitkan oleh $a$ adalah
+
+```math
+\downarrow a=\{x\in P:x\preceq a\}.
+```
+
+Kita dapat mewakili setiap unsur poset sebagai suatu himpunan. Teorema representasinya:
+
+```math
+a\preceq b\quad\Longleftrightarrow\quad
+\downarrow a\subseteq\downarrow b.
+```
+
+Bukti arah maju: jika $x\in\downarrow a$, berarti $x\preceq a$. Dengan $a\preceq b$ dan transitivitas, $x\preceq b$, sehingga $x\in\downarrow b$.
+
+Bukti arah balik: $a\in\downarrow a$ karena refleksivitas. Jika inklusi benar, $a\in\downarrow b$. Artinya $a\preceq b$.
+
+Representasi ini injektif. Jika $\downarrow a=\downarrow b$, berlaku kedua inklusi, sehingga $a\preceq b$ dan $b\preceq a$, maka $a=b$.
+
+Isomorfisme (*iso-* sama, *morphē* bentuk) antara poset adalah bijeksi yang mempertahankan dan memantulkan urutan. Pemetaan $a\mapsto\downarrow a$ ialah isomorfisme antara $P$ dan koleksi himpunan bawah utamanya, berurutan inklusi. Tidak berarti setiap himpunan bawah merupakan himpunan bawah utama.
+
+Contoh poset pembagian di atas, hasilnya:
+
+```math
+\downarrow1=\{1\},\quad
+\downarrow2=\{1,2\},\quad
+\downarrow3=\{1,3\},\quad
+\downarrow6=\{1,2,3,6\}.
+```
+
+Subset $\{1,2,3\}$ adalah himpunan bawah, tetapi bukan utama.
+
+Untuk urutan ketat, gunakan inklusi proper antara himpunan bawah utama yang tetap didefinisikan dengan relasi lemah. Jangan mengganti definisi menjadi semua pendahulu ketat. Pada antirantai dua unsur, keduanya mempunyai himpunan pendahulu ketat kosong, sehingga pemetaan itu tidak injektif.
+
+**Epistemologi.** Isomorfisme tidak berarti benda aslinya sama secara fisik. Ia menyatakan struktur perbandingannya sama. Dengan ini kita boleh memindahkan teorema struktural tanpa menyamakan atribut luar seperti ukuran atau bahan.
+
+#### RDI08.06 — Urutan total, produk dan keterbandingan
+
+Urutan parsial disebut total (*linear order*) jika setiap pasangan dapat dibandingkan: $a\preceq b$ atau $b\preceq a$. Kata total di sini berbeda dari relasi total sebagai relasi yang memberikan sedikitnya satu keluaran bagi setiap masukan.
+
+Bilangan bulat dengan urutan biasa merupakan urutan total. Pembagian pada bilangan positif merupakan urutan parsial: 2 dan 3 tidak dapat dibandingkan. Inklusi subset juga tidak total jika ada dua subset masing-masing memiliki anggota yang tidak dimiliki yang lain.
+
+Jika $P,Q$ poset, definisikan urutan produk pada $P\times Q$:
+
+```math
+(p,q)\preceq(p',q')\iff p\preceq_P p'\ \text{dan}\ q\preceq_Q q'.
+```
+
+Refleksivitas, transitivitas, dan antisimetris langsung mengikuti sifat di kedua koordinat. Namun, produk dua urutan total umumnya tidak total. Pada pasangan bilangan bulat, $(1,5)$ dan $(2,4)$ tidak dapat dibandingkan karena koordinat pertama dan kedua bertukar arah.
+
+Urutan leksikografis membandingkan koordinat pertama dahulu, kemudian koordinat kedua jika yang pertama sama. Untuk dua urutan total, ini memberikan urutan total. Ia bukan urutan produk karena dapat memutuskan pasangan yang sebelumnya tidak sebanding.
+
+Sebuah ekstensi linear dari poset berhingga adalah urutan total pada unsur yang sama yang mempertahankan semua hubungan lama. Ambil diagram Hasse dan pengurutan topologisnya; definisikan $u\preceq_L v$ bila posisi $u$ tidak lebih besar daripada posisi $v$. Seluruh relasi lama dipertahankan karena lintasan sisi penutup. Ekstensi tidak harus unik.
+
+Contoh tiga bahan dengan pasangan (biaya, waktu) yang lebih kecil dianggap lebih baik: $(3,8),(4,5),(6,6)$. Pasangan pertama dan kedua tidak sebanding; kedua lebih baik pada kedua koordinat daripada ketiga. Urutan produk adalah parsial. Jika dua benda berbeda mempunyai pasangan yang sama, pembandingan koordinat pada benda tersebut hanya menghasilkan preorder, bukan antisimetris: kedua arah benar tetapi benda berbeda. Gunakan kelas ekivalen pasangan sama, atau pemecah seri bila memang hendak menghasilkan urutan total.
+
+#### RDI08.07 — Relasi ekuivalen, quotient dan SCC
+
+Relasi ekuivalen $\sim$ memenuhi refleksivitas, simetri, transitivitas. Simetri berbeda dari antisimetris poset: hubungan dua arah tidak mewajibkan unsur identik.
+
+Kelas ekuivalen suatu unsur $a$ ialah
+
+```math
+[a]=\{x:x\sim a\}.
+```
+
+Kelas selalu tidak kosong. Bila dua kelas bertumpang tindih, pilih $z$ dalam keduanya. Untuk setiap $x$ pada kelas pertama, transitivitas dan simetri menghasilkan $x\sim z\sim b$, jadi $x$ pada kelas kedua. Arah inklusi lain sama. Maka dua kelas identik atau saling lepas. Seluruh kelas mempartisi himpunan.
+
+Sebaliknya, diberikan partisi menjadi blok tidak kosong saling lepas yang menutupi himpunan, definisikan $x\sim y$ jika berada dalam blok yang sama. Refleksivitas, simetri, transitivitas berlaku. Himpunan kelas disebut quotient (hasil bagi), dinotasikan $X/{\sim}$.
+
+Jika $f:X\to Y$ fungsi total, definisikan $x\sim_f y$ jika $f(x)=f(y)$. Kesamaan keluaran memenuhi tiga sifat ekuivalensi. Kelas-kelas ialah serat dari nilai keluaran yang benar-benar dicapai.
+
+Contoh $f:\{0,1,2,3,4,5\}\to\{0,1,2\}$, $f(x)=x\bmod3$. Kelasnya $\{0,3\},\{1,4\},\{2,5\}$.
+
+Pada graf berarah umum, relasi ketercapaian yang mengizinkan panjang nol refleksif dan transitif, tetapi mungkin tidak antisimetris. Definisikan $u\sim v$ bila keduanya saling mencapai. Relasi ini ekuivalen; transitivitas diperoleh dengan menyambungkan lintasan masing-masing arah.
+
+Kelas-kelasnya disebut *strongly connected components* (SCC), komponen terhubung kuat. Setelah setiap kelas diganti dengan satu simpul, tambahkan sisi antar kelas jika ada sisi lama antara anggotanya; abaikan sisi internal. Graf hasil disebut graf kondensasi.
+
+**Teorema kondensasi.** Graf kondensasi ialah DAG. Bila ada siklus kelas berbeda, kita dapat menyambungkan sisi antarkelas dan lintasan internal dalam setiap SCC. Semua kelas dalam siklus menjadi saling mencapai. Mereka harus menjadi satu SCC, kontradiksi.
+
+Jadi ketercapaian pada quotient SCC adalah poset. Hubungan antisimetris baru muncul setelah mengidentifikasi unsur yang saling mencapai.
+
+Contoh sisi $a\to b$, $b\to a$, $b\to c$, $c\to d$, $d\to c$, $d\to e$: kelas $A=\{a,b\}$, $B=\{c,d\}$, $C=\{e\}$. Kondensasinya $A\to B\to C$. Pengurutan topologis dapat dilakukan atas kelas, bukan atas seluruh simpul awal.
+
+**Batas.** Quotient mengikuti relasi tertentu. Pengelompokan simpul berdasarkan warna yang kebetulan sama, misalnya, belum tentu menghasilkan kondensasi DAG. Jangan mengganti SCC oleh pengelompokan visual tanpa bukti.
+
+#### Latihan bertahap
+
+Gunakan definisi dan pembuktian, bukan hanya gambar. Pada soal yang meminta contoh, jawaban lain boleh benar jika memenuhi semua kondisi.
+
+1. Uji apakah graf $a\to b,b\to c,a\to c$ merupakan DAG.
+2. Apakah graf $x\to y,y\to z,z\to x$ memiliki pengurutan topologis?
+3. Susun satu urutan topologis untuk $a\to d,b\to d,b\to c$.
+4. Daftar seluruh urutan sah graf tiga simpul dengan hanya sisi $a\to b$.
+5. Berikan DAG dua simpul yang tidak memiliki minimum.
+6. Bilamana sebuah graf dengan sisi $a\to b,c\to b$ memiliki urutan dengan $b$ di awal?
+7. Jelaskan mengapa sisi $x\to x$ mencegah urutan topologis.
+8. Apakah penghapusan sembarang satu simpul DAG dapat menciptakan siklus?
+9. Hitung kedalaman graf rantai empat simpul.
+10. Untuk sisi $a\to c,b\to d,c\to e,d\to e$, tentukan semua kedalaman.
+11. Tambahkan $e\to f$ pada soal 10. Berapa durasi unit optimum?
+12. Dapatkah $a,e$ pada soal 10 ditempatkan pada slot sama?
+13. Pada graf soal 10 dengan satu pekerja saja, berapa waktu minimum?
+14. Buktikan rantai maksimum graf berhingga tidak lebih panjang daripada jumlah seluruh simpul.
+15. Tentukan tinggi dan lebar antirantai lima simpul.
+16. Tentukan tinggi dan lebar rantai enam simpul.
+17. Dua rantai terpisah, ukuran 3 dan 5. Tentukan tinggi, lebar.
+18. Poset 27 unsur memiliki tinggi 4. Beri batas bawah lebar.
+19. Poset 20 unsur memiliki lebar 3. Beri batas bawah tinggi.
+20. Dapatkah poset 19 unsur memiliki tinggi 4 dan lebar 4?
+21. Bangun poset sembilan unsur dengan tinggi dan lebar 3.
+22. Buktikan minimal satu dari tinggi dan lebar pada poset 50 unsur paling sedikit 8.
+23. Uji apakah relasi $<$ pada bilangan bulat merupakan urutan ketat.
+24. Uji apakah $\ne$ pada $\{1,2,3\}$ merupakan urutan ketat.
+25. Uji apakah pembagian pada bilangan bulat positif merupakan urutan lemah.
+26. Buat relasi refleksif dan simetris yang tidak antisimetri.
+27. Tentukan penutupan positif graf $a\to b,b\to c$.
+28. Tulis sisi Hasse poset pembagian $\{1,2,4,8\}$.
+29. Tulis sisi Hasse poset inklusi seluruh subset $\{p,q\}$.
+30. Jelaskan mengapa menambahkan diagonal pada urutan ketat masih transitif.
+31. Hitung $\downarrow4$ pada poset pembagian $\{1,2,3,4,6,12\}$.
+32. Hitung $\downarrow6$ pada poset soal 31.
+33. Apakah $\downarrow4\subseteq\downarrow6$?
+34. Berikan himpunan bawah bukan utama pada poset soal 31.
+35. Mengapa himpunan pendahulu ketat antirantai tiga unsur tidak memberi representasi injektif?
+36. Jika dua poset isomorfik, jelaskan mengapa tinggi keduanya sama.
+37. Apakah $(2,1)\preceq(3,1)$ dalam urutan produk bilangan bulat?
+38. Bandingkan $(2,8)$ dan $(3,7)$ dalam urutan produk.
+39. Bandingkan pasangan soal 38 secara leksikografis.
+40. Susun ekstensi linear selain $1,2,3,6$ dari poset pembagian $\{1,2,3,6\}$.
+41. Beri dua benda berbeda dengan atribut sama yang menggagalkan antisimetris.
+42. Uji apakah relasi sama sisa modulo 4 merupakan ekuivalensi pada bilangan bulat.
+43. Tuliskan kelas modulo 4 pada $\{0,\ldots,9\}$.
+44. Partisi $\{\{a,b\},\{c\}\}$ mendefinisikan berapa pasangan relasi terurut?
+45. Mengapa kelas ekuivalen selalu memuat wakilnya?
+46. Untuk $f(x)=x^2$ pada $\{-2,-1,0,1,2\}$, tulis kelas berdasarkan kesamaan keluaran.
+47. Tentukan SCC graf rantai $a\to b\to c$.
+48. Tentukan SCC graf $a\leftrightarrow b,\ b\to c,\ c\leftrightarrow d$; notasi panah dua arah berarti dua sisi.
+49. Tentukan SCC satu siklus berarah empat simpul.
+50. Mengapa graf kondensasi tidak boleh memiliki siklus antara dua kelas berbeda?
+
+#### Pembahasan latihan
+
+**1.** Ya. Daftar $a,b,c$ memenuhi seluruh sisi; keberadaan urutan membuktikan asiklik.
+
+**2.** Tidak. Syarat posisi meningkat di sepanjang tiga sisi kembali ke $x$.
+
+**3.** Salah satu daftar ialah $b,a,d,c$. Posisi awal $b$ mendahului $d,c$ dan $a$ mendahului $d$.
+
+**4.** $a,b,c$; $a,c,b$; $c,a,b$. Tiga permutasi lain menempatkan $b$ sebelum $a$.
+
+**5.** Dua simpul tanpa sisi. Keduanya minimal, tidak ada yang mendahului simpul lainnya.
+
+**6.** Tidak pernah. Dua sisi masuk membuat $b$ bukan sumber pada langkah pertama.
+
+**7.** Syarat posisi menjadi $s(x)<s(x)$, mustahil.
+
+**8.** Tidak. Semua sisi dan simpul yang tersisa juga terdapat sebelum penghapusan, sehingga siklus baru tidak mungkin.
+
+**9.** Kedalaman sepanjang rantai adalah $1,2,3,4$.
+
+**10.** $d(a)=d(b)=1$, $d(c)=d(d)=2$, $d(e)=3$. Untuk $e$, maksimum dua pendahulu adalah 2.
+
+**11.** Kedalaman $f=4$. Batas rantai dan konstruksi kedalaman memberi optimum 4.
+
+**12.** Tidak. Terdapat lintasan $a\to c\to e$ sehingga slot $e$ harus lebih besar.
+
+**13.** Lima slot. Ada lima tugas berdurasi unit dan satu pekerja; urutan topologis mencapai batas.
+
+**14.** Rantai adalah subset simpul. Ukurannya tidak mungkin melebihi ukuran himpunan seluruh simpul.
+
+**15.** Tinggi 1, lebar 5.
+
+**16.** Tinggi 6, lebar 1.
+
+**17.** Tinggi 5, lebar 2. Rantai tak dapat melompat antar komponen; antirantai mengambil maksimal satu dari setiap rantai.
+
+**18.** $w\ge\lceil27/4\rceil=7$.
+
+**19.** $h\ge\lceil20/3\rceil=7$.
+
+**20.** Tidak, $19>4\cdot4$.
+
+**21.** Tiga rantai terpisah, masing-masing berukuran tiga.
+
+**22.** Bila keduanya maksimal 7, maka $hw\le49$, padahal $n=50$.
+
+**23.** Ya. $x<x$ salah dan transitivitas berlaku.
+
+**24.** Tidak. Misalnya $1\ne2$ dan $2\ne1$ tetapi $1\ne1$ salah.
+
+**25.** Ya. Setiap positif membagi dirinya, pembagian transitif, dan dua bilangan positif saling membagi hanya jika sama.
+
+**26.** Relasi semua pasangan pada himpunan dua unsur. Kedua arah untuk dua unsur berbeda melanggar antisimetris.
+
+**27.** $\{(a,b),(b,c),(a,c)\}$.
+
+**28.** $1\to2,2\to4,4\to8$. Pasangan lain dapat dijangkau melalui sisi ini.
+
+**29.** Empat sisi: $\varnothing\to\{p\}$, $\varnothing\to\{q\}$, $\{p\}\to\{p,q\}$, $\{q\}\to\{p,q\}$.
+
+**30.** Jika salah satu hubungan dalam premis adalah diagonal, kesimpulannya sama dengan hubungan lain. Jika keduanya bukan diagonal, transitivitas awal berlaku.
+
+**31.** $\{1,2,4\}$.
+
+**32.** $\{1,2,3,6\}$.
+
+**33.** Tidak: 4 tidak berada dalam himpunan kanan dan 4 tidak membagi 6.
+
+**34.** $\{1,2,3\}$ tertutup ke bawah, tetapi tidak sama dengan downset utama unsur manapun.
+
+**35.** Ketiga himpunan pendahulu ketat kosong, sehingga tiga unsur berbeda memperoleh citra sama.
+
+**36.** Bijeksi yang mempertahankan dan memantulkan urutan membawa setiap rantai ke rantai berukuran sama, juga arah invers. Kedua maksimum sama.
+
+**37.** Ya, kedua koordinat memenuhi ketidaksamaan lemah.
+
+**38.** Tidak sebanding; koordinat pertama naik, kedua turun.
+
+**39.** $(2,8)$ lebih dahulu karena koordinat pertama 2 lebih kecil daripada 3.
+
+**40.** $1,3,2,6$. Keduanya 2 dan 3 harus di antara 1 dan 6, tetapi saling tidak sebanding.
+
+**41.** Dua buku berbeda yang sama-sama memiliki (harga, berat) $(5,2)$. Perbandingan atribut berlaku kedua arah, walaupun buku berbeda.
+
+**42.** Ya. Kesamaan sisa setara dengan kesamaan keluaran fungsi sisa total.
+
+**43.** $\{0,4,8\}$, $\{1,5,9\}$, $\{2,6\}$, $\{3,7\}$.
+
+**44.** $2^2+1^2=5$: empat pasangan dalam blok pertama, satu dalam blok kedua.
+
+**45.** Refleksivitas memberi $a\sim a$.
+
+**46.** $\{-2,2\},\{-1,1\},\{0\}$.
+
+**47.** $\{a\},\{b\},\{c\}$. Tidak ada lintasan balik antara simpul berbeda.
+
+**48.** $\{a,b\}$ dan $\{c,d\}$; kondensasinya satu sisi dari kelas pertama ke kelas kedua.
+
+**49.** Satu kelas berisi semua empat simpul karena setiap simpul dapat mengelilingi siklus menuju simpul lain.
+
+**50.** Siklus antarkelas memberikan lintasan kedua arah antara anggota kelas tersebut (sambungkan sisi antar kelas dengan lintasan internal), sehingga mereka harus berada dalam satu kelas.
+
+#### Evaluasi mandiri
+
+Kerjakan tanpa membaca kunci. Beri empat poin per soal: satu untuk definisi tepat, dua untuk penalaran, satu untuk simpulan. Target 32 dari 40. Kesalahan pada pembuktian perlu diperbaiki sekalipun jawaban numerik benar.
+
+1. Buktikan bahwa graf berarah berhingga tidak kosong tanpa sumber tidak dapat mempunyai urutan topologis.
+2. Untuk graf dengan sisi $p\to r,q\to r,q\to s,r\to u,s\to u,p\to t,t\to v,u\to v$, hitung kedalaman, slot optimum, dan tunjuk satu rantai kritis.
+3. Sebuah poset berisi 72 unsur dan tinggi paling banyak 8. Buktikan keberadaan antirantai minimal sembilan unsur. Beri contoh batas tepat.
+4. Buktikan graf penutup dari poset berhingga tidak dapat kehilangan suatu sisi penutup tanpa mengubah penutupan positif.
+5. Pada poset pembagian $\{1,2,3,5,6,10,15,30\}$, tentukan semua sisi Hasse dan $\downarrow15$.
+6. Buktikan pemetaan $a\mapsto\downarrow a$ memantulkan urutan serta injektif.
+7. Beri poset produk empat unsur yang bukan total. Susun dua ekstensi linear berbeda.
+8. Jika fungsi $f:X\to Y$ total, buktikan bahwa quotient berdasarkan kesamaan keluaran bijektif dengan citra $f(X)$.
+9. Graf berarah memiliki sisi $a\to b,b\to c,c\to a,c\to d,d\to e,e\to d,e\to f,g\to f$. Temukan SCC dan kondensasi; berapa sumber dan berapa minimal?
+10. Tunjukkan mengapa mengambil kelompok berdasarkan ketercapaian satu arah saja bukan pembentukan kelas ekuivalen pada graf umum. Buktikan bagaimana syarat arah balik memperbaikinya.
+
+#### Pembahasan evaluasi
+
+**1.** Dalam daftar topologis, simpul pertama tidak mungkin memiliki sisi masuk: pangkal sisi itu harus lebih awal, padahal daftar tidak memiliki posisi sebelum pertama. Karena tidak ada sumber, tidak mungkin ada simpul pertama.
+
+**2.** Mulai dari sumber $p,q$. Perhitungan:
+
+```math
+d(p)=d(q)=1,\quad d(r)=d(s)=d(t)=2,\quad d(u)=3,\quad d(v)=4.
+```
+
+Slot optimum adalah $\{p,q\}$, $\{r,s,t\}$, $\{u\}$, $\{v\}$. Rantai kritis $p,r,u,v$ berukuran 4, sehingga tidak mungkin selesai dalam tiga slot.
+
+**3.** Partisi kedalaman memiliki paling banyak delapan antirantai. Andaikan semuanya berisi maksimal delapan unsur, total maksimal 64, kontradiksi. Setidaknya satu berisi sembilan. Contoh sembilan rantai terpisah berukuran delapan: 72 unsur, tinggi 8 dan lebar 9.
+
+**4.** Bila sisi penutup $u\to v$ hilang tetapi $u\prec v$ masih dijangkau, lintasan pengganti harus memiliki simpul tengah $z$. Ini memberikan $u\prec z\prec v$, melanggar definisi penutup. Karena itu setiap sisi penutup wajib.
+
+**5.** Lapisan pertama $\{1\}$, kedua $\{2,3,5\}$, ketiga $\{6,10,15\}$, terakhir $\{30\}$. Sisi: 1 ke 2,3,5; 2 ke 6,10; 3 ke 6,15; 5 ke 10,15; 6,10,15 masing-masing ke 30. Total 12 sisi. $\downarrow15=\{1,3,5,15\}$.
+
+**6.** Dari inklusi $\downarrow a\subseteq\downarrow b$ dan $a\in\downarrow a$ (refleksif), kita peroleh $a\preceq b$. Jika citra dua unsur sama, kedua inklusi memberi $a\preceq b$ dan $b\preceq a$. Antisimetris memberi kesamaan unsur, jadi injektif.
+
+**7.** Ambil $\{0,1\}^2$. Pasangan $(0,1),(1,0)$ tidak sebanding. Dua daftar:
+
+```math
+(0,0),(0,1),(1,0),(1,1)
+```
+
+```math
+(0,0),(1,0),(0,1),(1,1).
+```
+
+Keduanya mempertahankan semua relasi produk.
+
+**8.** Definisikan $F([x])=f(x)$. Ia terdefinisi baik karena semua wakil kelas sama keluaran. Jika $F([x])=F([y])$, maka $x\sim y$ sehingga kelas sama, jadi injektif. Setiap $z\in f(X)$ memiliki $x$ dengan $f(x)=z$, sehingga surjektif ke citra. Tidak harus surjektif ke seluruh kodomain $Y$.
+
+**9.** Kelas $A=\{a,b,c\}$, $B=\{d,e\}$, $C=\{f\}$, $D=\{g\}$. Kondensasi memiliki sisi $A\to B$, $B\to C$, $D\to C$. Sumber A dan D. Minimal terhadap urutan ketercapaian ialah A dan D juga: masing-masing tanpa pendahulu.
+
+**10.** Pada graf $a\to b$, $a$ mencapai $b$ tetapi $b$ tidak mencapai $a$. Ketercapaian tidak simetris, jadi bukan ekuivalensi. Definisikan $a\sim b$ bila masing-masing mencapai yang lain. Refleksif dengan lintasan nol; simetri langsung dari definisi; transitivitas karena lintasan $a\to^{*} b\to^{*} c$ dan $c\to^{*} b\to^{*} a$ dapat disambung. Maka relasi baru ekuivalen.
+
+#### Kredit dan batas cakupan sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, edisi 18 Mei 2015, MIT, Bab 9 §§9.4–9.11, halaman cetak 326–343. [PDF resmi MIT OpenCourseWare](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+
+Rujukan substantif: pengurutan dan DAG; rantai, antirantai dan penjadwalan; urutan ketat/lemah dan representasi melalui himpunan; urutan total, ekuivalensi. Contoh, pembuktian penjelas dan latihan di sini disusun ulang secara orisinal; bukan salinan tabel atau soal buku.
+
+Penjelasan syarat slot mempertegas Definisi 9.5.7 halaman 333: dua tugas yang dapat dibandingkan tidak boleh memiliki slot yang sama. Batas tinggi-lebar mengikuti pelapisan; identitas partisi antirantai dibedakan dari teorema dual Dilworth. Reduksi transitif dan keterbatasan pada poset tak berhingga serta quotient SCC diperinci sebagai pengayaan konseptual.
+
+Cakupan tidak mengklaim algoritme jadwal dengan sumber daya terbatas ataupun pembuktian semua teorema graf lanjutan.
+
+### Bab 9.1 A — Fondasi peluang diskret
+
+#### RDI09.01 — Ruang sampel, kejadian dan ukuran peluang
+
+Pernahkah kamu menguji apakah suatu sensor membaca tanda A atau B? Sebelum pengujian, hasilnya belum diketahui. Kita tidak harus mengatakan bahwa sensor itu tidak memiliki keadaan fisik. Yang kita nyatakan adalah informasi kita sebelum pembacaan belum menentukan hasil.
+
+**Percobaan** adalah prosedur dengan hasil yang hendak diamati. Sebuah **hasil** (outcome) adalah satu kemungkinan lengkap menurut model. **Ruang sampel** (sample space) $\Omega$ adalah himpunan seluruh hasil yang dimasukkan ke model.
+
+Misalkan satu pencatat membaca dua panel biner secara berurutan.
+
+```math
+\Omega=\{00,01,10,11\}.
+```
+
+Kejadian "panel berbeda" adalah himpunan $D=\{01,10\}$. Kata kejadian menyatakan subset, bukan hasil baru. Hasil $01$ termasuk $D$; sedangkan $D$ merupakan bagian dari $\Omega$.
+
+Kita memberi setiap hasil $\omega$ bobot $p(\omega)\geq 0$. Untuk ruang sampel hingga atau terhitung, syarat normalisasi adalah
+
+```math
+\sum_{\omega\in\Omega}p(\omega)=1.
+```
+
+Peluang kejadian $E$ didefinisikan:
+
+```math
+P(E)=\sum_{\omega\in E}p(\omega).
+```
+
+Dari sini $P(\varnothing)=0$, $P(\Omega)=1$, dan apabila $E_i$ saling lepas, peluang gabungannya adalah jumlah peluang masing-masing. Pada keluarga terhitung, penjumlahan tak hingga berlaku karena semua suku nonnegatif.
+
+Kata *probabilitas* berakar dari bahasa Latin *probabilis*, yang berkaitan dengan sesuatu yang dapat diterima atau dibuktikan layak. Dalam matematika, kita tidak menggunakan asal kata sebagai definisi: ukuran peluang di atas adalah definisi tepat.
+
+Misalkan bobot empat hasil berturut-turut adalah $0.4,0.2,0.1,0.3$. Maka
+
+```math
+P(D)=0.2+0.1=0.3.
+```
+
+Tidak sah menyimpulkan $P(D)=2/4$. Perbandingan banyak hasil hanya berlaku jika seluruh hasil elementer sama peluangnya.
+
+Jika $E\subseteq F$, bagi $F$ menjadi $E$ dan $F\setminus E$. Karena bobot positif atau nol,
+
+```math
+P(F)=P(E)+P(F\setminus E)\geq P(E).
+```
+
+Ini adalah teorema dari definisi. Sebaliknya, klaim bahwa setiap panel biner adil merupakan asumsi tentang mekanisme fisik, bukan akibat definisi ruang sampel.
+
+#### RDI09.02 — Hasil tidak ekuiprobabel dan pohon kejadian
+
+Kata *ekuiprobabel* menyatukan gagasan Latin *aequus* (setara) dan probabilitas. Dua hasil ekuiprobabel apabila memiliki peluang yang sama.
+
+Bayangkan sebuah komponen dipilih melalui dua cabang. Cabang merah dipilih dengan peluang $1/4$, cabang biru $3/4$. Merah memiliki dua hasil yang setara, biru memiliki tiga.
+
+```math
+p(R_1)=p(R_2)=\frac18,\qquad
+p(B_1)=p(B_2)=p(B_3)=\frac14.
+```
+
+Lima daun pohon tidak sama peluang. Menebak bahwa merah memiliki peluang $2/5$ mengabaikan prosedur pemilihan cabang.
+
+Gunakan empat langkah:
+
+1. Definisikan percobaan dan setiap hasil lengkap.
+2. Tentukan kejadian sebagai kumpulan hasil.
+3. Tetapkan bobot hasil berdasarkan mekanisme dan asumsi.
+4. Jumlahkan bobot hasil dalam kejadian.
+
+Pohon kejadian mengatur tahap berurutan dari akar menuju daun. Jika peluang sisi berikutnya sudah ditentukan untuk cabang itu, bobot daun merupakan hasil kali bobot sisi sepanjang jalurnya. Pembuktian umum menggunakan peluang bersyarat, dibahas pada Bab 10. Kita boleh memakai aturan pohon sekarang sebagai bagian dari definisi mekanisme generatif.
+
+Contoh: dua kartu bertanda berbeda diambil tanpa pengembalian dari lima kartu, tiga hijau dan dua jingga. Semua urutan dua kartu yang dibedakan secara fisik ada $5\cdot4=20$ dan sama peluangnya.
+
+```math
+P(\text{dua hijau})=\frac{3\cdot2}{5\cdot4}=\frac3{10}.
+```
+
+Pola warna HH, HJ, JH, JJ tidak sama peluangnya. Untuk dua kartu jingga, hasil fisik yang cocok hanya dua. Jadi peluangnya $1/10$, bukan $1/4$.
+
+Jika urutan tidak penting, kita dapat menggunakan sepuluh pasangan tak berurutan dan tiga pasangan hijau. Keduanya memberikan jawaban yang sama karena setiap pasangan memiliki dua urutan.
+
+#### RDI09.03 — Model kebijakan observasi dan peristiwa tersembunyi
+
+**Kebijakan observasi** adalah aturan yang menentukan data apa yang ditampilkan. Mengamati suatu tanda dan mengetahui bahwa tanda itu ada merupakan kejadian berbeda.
+
+Tiga laci $A,B,C$ berisi tepat satu token. Letaknya dipilih seragam. Pemeriksa mengetahui letak token dan selalu membuka satu laci kosong di antara $B,C$. Jika keduanya kosong, ia memilih secara adil. Kamu hanya diberi tahu bahwa ia membuka $B$.
+
+Daftar daun yang menghasilkan observasi itu:
+
+- Token di $A$, buka $B$: bobot $1/6$.
+- Token di $C$, buka $B$: bobot $1/3$.
+
+Jumlah bobot observasi adalah $1/2$. Di antara kejadian tersebut, bobot token di $C$ dua kali bobot token di $A$.
+
+```math
+\frac{1/3}{1/2}=\frac23.
+```
+
+Sekarang ubah kebijakan: pemeriksa memilih $B$ atau $C$ secara adil sebelum mengetahui isi, lalu kita kebetulan melihat laci kosong $B$. Kedua daun token di $A$ dan token di $C$ memiliki bobot $1/6$. Peluang relatif token di $C$ sekarang $1/2$.
+
+Informasi "laci B kosong" sendirian tidak menentukan kebijakan. Perbedaan ini penting ketika merekonstruksi kejadian tersembunyi dari data yang telah disaring.
+
+Contoh tiga laci merupakan model seleksi data, bukan anjuran mengambil risiko. Rekonstruksi probabilitas berlaku hanya jika mekanisme pembukaan yang diasumsikan benar.
+
+#### RDI09.04 — Komplemen, tabrakan dan batas union
+
+**Komplemen** (Latin *complementum*, pelengkap) kejadian $E$ adalah $E^c=\Omega\setminus E$. Karena $E$ dan $E^c$ membagi ruang sampel,
+
+```math
+P(E^c)=1-P(E).
+```
+
+Gabungan (*union*) mencakup hasil yang masuk setidaknya salah satu kejadian; irisan mencakup hasil yang masuk keduanya. Dari pembagian menjadi tiga bagian saling lepas, kita memperoleh
+
+```math
+P(A\cup B)=P(A)+P(B)-P(A\cap B).
+```
+
+Akibatnya, untuk sejumlah kejadian,
+
+```math
+P\left(\bigcup_{i=1}^n E_i\right)\leq\sum_{i=1}^nP(E_i).
+```
+
+Ini disebut batas gabungan (*union bound*). Buktinya dengan induksi; tidak perlu asumsi independensi.
+
+Misalkan $k$ label dipilih secara independen dan seragam dari $m$ kode. Tabrakan adalah adanya dua label yang sama. Jika $k\leq m$, kejadian tidak bertabrakan memiliki peluang
+
+```math
+P(\text{tidak bertabrakan})=
+\prod_{j=0}^{k-1}\left(1-\frac jm\right).
+```
+
+Faktor pertama adalah 1. Faktor kedua menghindari satu kode sebelumnya. Faktor ketiga menghindari dua kode sebelumnya, asalkan kedua kode sebelumnya berbeda.
+
+Untuk $m=10,k=3$, peluang tabrakan adalah
+
+```math
+1-\frac9{10}\frac8{10}=\frac7{25}.
+```
+
+Batas gabungan atas berasal dari $\binom{k}{2}$ pasangan, setiap pasangan bertabrakan dengan peluang $1/m$. Maka
+
+```math
+P(\text{tabrakan})\leq
+\min\left(1,\frac{\binom{k}{2}}m\right).
+```
+
+Dengan $1-t\leq e^{-t}$ untuk $t\geq0$, kita juga memperoleh batas bawah
+
+```math
+P(\text{tabrakan})\geq
+1-\exp\left(-\frac{k(k-1)}{2m}\right).
+```
+
+Syarat $k\leq m$ digunakan dalam produk; jika $k\gt m$, tabrakan pasti karena prinsip rumah merpati. Jika pilihan kode berkorelasi atau distribusinya tidak seragam, rumus produk tadi tidak otomatis berlaku.
+
+#### RDI09.05 — Kejadian tak hingga terhitung dan pengulangan
+
+Himpunan disebut **terhitung** jika elemen-elemennya dapat didaftar dalam urutan bilangan asli (atau jumlahnya hingga). Ruang sampel tidak harus hingga.
+
+Sebuah alat terus membaca bit independen dengan peluang sukses $p$ sampai pertama kali memperoleh 1. Jika $0\lt p\leq1$, hasil dapat dinyatakan melalui banyak pembacaan $n=1,2,\ldots$, ditambah kemungkinan tidak pernah berhasil jika hendak menyertakannya secara eksplisit.
+
+```math
+p(n)=(1-p)^{n-1}p.
+```
+
+Untuk $0<p\lt 1$, deret geometri memberi
+
+```math
+\sum_{n=1}^{\infty}p(1-p)^{n-1}=1.
+```
+
+Peluang tidak berhasil dalam $N$ pembacaan adalah $(1-p)^N$. Karena nilainya menuju nol, peluang tidak pernah berhasil adalah nol. Peristiwa yang berlangsung dengan peluang 1 disebut **hampir pasti** (*almost surely*). Ini tidak sama dengan kemustahilan logis terhadap semua urutan bit.
+
+Untuk $p=0$, alat tidak akan berhenti. Rumus bobot yang semuanya nol tidak dapat dinormalisasi pada $\{1,2,\ldots\}$. Kita perlu menambahkan satu hasil "tidak pernah berhasil" dengan probabilitas 1.
+
+Ada kehati-hatian lain. Ruang semua urutan bit tak hingga bukan terhitung. Kita tidak dapat memberi setiap urutan bobot positif, menambahkannya sebagai deret biasa, lalu menerapkan definisi awal secara naif. Model uji tak hingga yang baku menetapkan peluang untuk kejadian yang ditentukan prefiks hingga dan menggunakan ukuran peluang yang lebih umum. Di bab ini, distribusi waktu berhenti yang terhitung sudah mencukupi.
+
+Dari dua bit independen yang sama-sama bias, kita dapat menghasilkan bit adil melalui prosedur berikut. Ambil pasangan; jika sama, buang dan ulangi. Jika $01$, keluarkan 0. Jika $10$, keluarkan 1.
+
+Kedua pasangan berbeda memiliki probabilitas sama, $p(1-p)$. Jika $0<p<1$, peluang penerimaan setiap percobaan adalah $2p(1-p)\gt 0$. Maka prosedur berhenti hampir pasti dan keluaran bersifat adil. Jika $p=0$ atau $1$, prosedur tidak berhenti.
+
+Keberhasilan argumen bergantung pada bit independen dan parameter $p$ konstan. Prosedur matematika tidak menjamin bahwa sumber bit fisik benar-benar memenuhi syarat tersebut.
+
+#### RDI09.06 — Perbandingan distribusi dan batas model
+
+Distribusi adalah aturan pemberian bobot probabilitas kepada nilai atau hasil. Kata ini berasal dari Latin *distribuere*, membagi atau menyalurkan.
+
+Dua proses dapat sama rata-rata tetapi berbeda bentuk. Satu alat memberi angka 4 secara pasti. Alat lain memberi 0 atau 8 dengan peluang masing-masing $1/2$. Kedua rata-rata sama, tetapi risiko pernah memberi nilai terlalu rendah berbeda.
+
+Perbandingan berpasangan pun dapat tidak transitif. Pertimbangkan tiga profil respons dengan empat kemungkinan sama peluang dan hasil berikut.
+
+- $A$: $0,4,4,4$.
+- $B$: $3,3,3,3$.
+- $C$: $2,2,2,6$.
+
+Jika setiap profil menghasilkan nilai secara independen, $P(A>B)=3/4$, $P(B>C)=3/4$ dan $P(C>A)=7/16$. Contoh ini **tidak** menghasilkan siklus mayoritas ketat; ini menunjukkan bahwa dua kemenangan tidak menjamin perbandingan ketiga diketahui tanpa menghitungnya.
+
+Sekarang gunakan profil asli berikut, masing-masing enam nilai yang setara:
+
+- $U$: $2,2,4,4,9,9$.
+- $V$: $1,1,6,6,8,8$.
+- $W$: $3,3,5,5,7,7$.
+
+Untuk menghitung $P(U>V)$, gunakan tiga nilai berbeda dengan peluang $1/3$. Nilai 2 mengalahkan 1; nilai 4 mengalahkan 1; nilai 9 mengalahkan tiga nilai. Kita memperoleh $5/9$.
+
+Dengan cara yang sama, $P(V>W)=5/9$ dan $P(W>U)=5/9$. Hubungan "lebih sering menghasilkan angka lebih besar" tidak transitif dalam model ini, walaupun hubungan $>$ pada bilangan transitif. Tidak ada kontradiksi: dua kejadian perbandingan dapat menggunakan hasil yang berbeda.
+
+Jika dua pengamatan independen dari profil yang sama ditambahkan, distribusi jumlah tidak ditentukan oleh satu perbandingan berpasangan. Untuk profil dengan massa $p(a)$, peluang jumlah $s$ adalah
+
+```math
+P(X_1+X_2=s)=\sum_{a}p(a)p(s-a).
+```
+
+Pada contoh profil $U,V$, bandingkan dua pembacaan independen masing-masing. Jumlah U mempunyai sembilan hasil terurut dengan bobot $1/9$, yaitu $4,6,11,6,8,13,11,13,18$. Jumlah V mempunyai hasil $2,7,9,7,12,14,9,14,16$. Pasangkan setiap hasil U dengan setiap hasil V.
+
+Terdapat 37 kemenangan U dari 81 pasangan tanpa seri. Artinya $P(U_1+U_2>V_1+V_2)=37/81\lt 1/2$. Keunggulan berpasangan sebelumnya berbalik ketika dua hasil dijumlahkan. Tabel enumerasi hingga merupakan bukti, bukan perkiraan simulasi.
+
+Lakukan penjumlahan hanya sepanjang nilai yang mungkin. Aturan ini adalah dasar konvolusi diskret dalam bab selanjutnya. Bila dua pengamatan bergantung, hasil kali massa tidak sah tanpa informasi gabungan.
+
+Epistemologi bab ini mempunyai tiga lapisan. Aksioma dan aljabar menghasilkan teorema. Model menetapkan apa yang disebut hasil dan bagaimana bobot diberikan. Pengukuran empiris menilai apakah model itu cocok dengan dunia nyata. Ketiga lapisan tidak dapat saling menggantikan.
+
+#### Latihan berjenjang
+
+Kerjakan dengan model eksplisit. Angka desimal yang ditulis merupakan nilai eksak.
+
+##### Tingkat A — Kejadian dan massa
+
+**1.** Tiga panel biner dibaca. Berapa banyak hasil lengkap jika urutan penting?
+
+**2.** Dari dua panel, tulis kejadian tepat satu nilai 1.
+
+**3.** Bobot $00,01,10,11$ adalah $0.1,0.2,0.3,0.4$. Tentukan peluang panel sama.
+
+**4.** Pada tiga hasil $a,b,c$, bobot $a$ adalah $1/3$, bobot $b=1/6$. Cari bobot $c$.
+
+**5.** Apakah bobot $0.2,0.3,0.6$ membentuk distribusi?
+
+**6.** Jika $E\subseteq F$, $P(E)=0.2$ dan $P(F)=0.7$, cari $P(F\setminus E)$.
+
+**7.** Empat hasil seragam, kejadian memuat tiga hasil. Cari peluangnya.
+
+**8.** Hasil $a,b,c$ berbobot $1/2,1/3,1/6$. Cari peluang $\{a,c\}$.
+
+**9.** Apakah $P(E)=0$ mengharuskan $E$ kosong? Berikan contoh hingga.
+
+**10.** Jika semua hasil elementer ruang hingga memiliki bobot sama dan ada $n$ hasil, buktikan bobot masing-masing $1/n$.
+
+##### Tingkat B — Pohon, urutan dan kebijakan
+
+**11.** Cabang A berbobot $1/3$ dengan dua daun seragam; B berbobot $2/3$ dengan empat daun seragam. Temukan bobot tiap daun.
+
+**12.** Ulangi 11 jika B hanya memiliki dua daun. Apakah empat daun sama peluang?
+
+**13.** Pilih satu dari kelima kartu berbeda secara seragam, lalu satu lagi tanpa pengembalian. Berapa urutan yang mungkin?
+
+**14.** Ada 4 kartu biru dan 3 putih. Dua diambil tanpa pengembalian. Cari peluang dua putih.
+
+**15.** Pada 14, cari peluang tepat satu putih.
+
+**16.** Enam label berbeda diletakkan acak pada enam posisi. Berapa peluang label pertama tepat di posisi 1?
+
+**17.** Pilih tiga dari delapan objek unik tanpa pengembalian dan tanpa memperhatikan urutan. Berapa banyak kemungkinan?
+
+**18.** Cabang A berpeluang $0.6$ dan menghasilkan tanda 1 dengan peluang $0.2$; B berpeluang $0.4$ dan menghasilkan 1 dengan peluang $0.7$. Cari peluang keluaran 1.
+
+**19.** Sebuah sistem mengambil satu simbol dari alfabet empat karakter secara seragam; simbol diulang dua kali. Apakah 16 pasangan mungkin?
+
+**20.** Pada contoh laci, jika token di A dan pemeriksa selalu memilih buka B, cari peluang relatif token C setelah melihat B dibuka.
+
+**21.** Jika letak token seragam dan pemeriksa tanpa pengetahuan membuka B yang kebetulan kosong, cari peluang relatif A.
+
+**22.** Pemeriksa mengetahui isi; ketika token di A, ia membuka B dengan peluang $r$. Ia wajib membuka B ketika token di C. Cari peluang relatif C setelah B terbuka.
+
+**23.** Pada 22, tentukan $r$ agar peluang relatif C sama dengan $4/5$.
+
+**24.** Jelaskan mengapa melaporkan hanya data yang berhasil dapat mengubah distribusi hasil teramati.
+
+##### Tingkat C — Komplemen dan tabrakan
+
+**25.** Jika $P(E)=3/8$, cari $P(E^c)$.
+
+**26.** Jika $P(A)=0.4,P(B)=0.5,P(A\cap B)=0.2$, cari $P(A\cup B)$.
+
+**27.** Dapatkah dua kejadian memiliki peluang $0.8$ dan $0.7$ tetapi saling lepas?
+
+**28.** Tiga kejadian masing-masing berpeluang $0.1$. Cari batas atas gabungannya tanpa independensi.
+
+**29.** Dua kode seragam dari 16 kode dipilih independen. Cari peluang tabrakan.
+
+**30.** Tiga kode seragam dari 5 kode dipilih independen. Cari peluang tabrakan eksak.
+
+**31.** Untuk 31 label independen seragam dari 30 kode, cari peluang tabrakan.
+
+**32.** Empat label dari 100 kode. Gunakan batas gabungan.
+
+**33.** Empat label dari 100 kode. Tulis produk peluang tanpa tabrakan.
+
+**34.** Buktikan bahwa rumus peluang tabrakan seragam tidak berlaku bila empat kode dipilih selalu sama.
+
+**35.** Empat kejadian dengan peluang 0.25 masing-masing semuanya identik. Bandingkan batas gabungan dan nilai eksak.
+
+**36.** Jika dua kejadian saling lepas dengan peluang $0.2$ dan $0.4$, cari peluang keduanya tidak terjadi.
+
+##### Tingkat D — Pengulangan dan perbandingan
+
+**37.** Bit sukses independen dengan peluang $1/4$. Cari peluang sukses pertama pada upaya ketiga.
+
+**38.** Pada 37, cari peluang belum sukses setelah enam upaya.
+
+**39.** Pada 37, buktikan peluang tidak pernah sukses nol.
+
+**40.** Jika $p=1$, bagaimana distribusi jumlah upaya?
+
+**41.** Jika $p=0$, apakah model waktu berhenti pada bilangan asli saja ternormalisasi?
+
+**42.** Dua bit independen dengan $p=0.2$ untuk nilai 1. Cari peluang pasangan berbeda.
+
+**43.** Pada 42, berapa peluang penerimaan dalam maksimal tiga pasangan?
+
+**44.** Pada pasangan independen dengan peluang sukses $p$, jelaskan mengapa keluaran ekstraktor adil.
+
+**45.** Berikan contoh dua bit marginal adil tetapi tidak pernah menghasilkan pasangan berbeda.
+
+**46.** Profil $A$ bernilai 0 atau 10 seragam, $B$ bernilai 4 pasti. Cari $P(A>B)$.
+
+**47.** Profil $A$ bernilai 1,4,9 seragam; $B$ bernilai 3,5,8 seragam, independen. Cari $P(A>B)$.
+
+**48.** Pada profil $U,V,W$ di atas, hitung $P(V>W)$ secara eksplisit.
+
+**49.** Dua keluaran independen dengan nilai 0 atau 2 dan peluang masing-masing $1/2$. Cari distribusi jumlah.
+
+**50.** Ulangi 49 jika kedua keluaran selalu sama. Jelaskan perubahan distribusi.
+
+#### Kunci latihan
+
+**1.** $2^3=8$.
+
+**2.** $\{01,10\}$.
+
+**3.** $0.1+0.4=0.5$.
+
+**4.** $1-1/3-1/6=1/2$.
+
+**5.** Tidak, jumlahnya $1.1$.
+
+**6.** $0.7-0.2=0.5$.
+
+**7.** $3/4$.
+
+**8.** $1/2+1/6=2/3$.
+
+**9.** Tidak. Ambil $\Omega=\{a,b\}$ dengan $p(a)=1,p(b)=0$; kejadian $\{b\}$ memiliki peluang nol.
+
+**10.** Jika bobot bersama $c$, normalisasi memberikan $nc=1$.
+
+**11.** A menghasilkan $1/6$ per daun; B juga $1/6$ per daun.
+
+**12.** A menghasilkan $1/6$, B $1/3$ per daun. Tidak ekuiprobabel.
+
+**13.** $5\cdot4=20$.
+
+**14.** $(3/7)(2/6)=1/7$.
+
+**15.** Dua urutan, masing-masing berbobot $(3/7)(4/6)=2/7$; total $4/7$.
+
+**16.** $1/6$, karena setiap posisi simetris.
+
+**17.** $\binom83=56$.
+
+**18.** $0.6(0.2)+0.4(0.7)=0.4$.
+
+**19.** Tidak. Hanya empat pasangan dengan dua simbol identik.
+
+**20.** Kedua daun A dan C memiliki bobot $1/3$, sehingga relatif C $1/2$.
+
+**21.** Kedua posisi A,C sama peluang; relatif A $1/2$.
+
+**22.** Bobot A adalah $r/3$, bobot C $1/3$. Rasio C terhadap total $1/(1+r)$.
+
+**23.** $1/(1+r)=4/5$, sehingga $r=1/4$.
+
+**24.** Keberhasilan adalah syarat seleksi. Jika kemungkinan keberhasilan bergantung pada hasil tersembunyi, proporsi hasil yang dipertahankan berbeda.
+
+**25.** $5/8$.
+
+**26.** $0.4+0.5-0.2=0.7$.
+
+**27.** Tidak; peluang gabungan akan $1.5\gt 1$.
+
+**28.** Maksimal $0.3$.
+
+**29.** $1/16$.
+
+**30.** $1-(4/5)(3/5)=13/25$.
+
+**31.** Pasti, bernilai 1.
+
+**32.** $\binom42/100=0.06$.
+
+**33.** $(99/100)(98/100)(97/100)$.
+
+**34.** Jika semua pilihan sama, peluang tabrakan adalah 1; asumsi independensi tidak terpenuhi. Pada empat kode seragam independen, hasil tidak tabrakan memiliki massa positif.
+
+**35.** Batas atas 1; nilai eksak hanya $0.25$.
+
+**36.** Komplemen gabungan, $1-0.2-0.4=0.4$.
+
+**37.** $(3/4)^2(1/4)=9/64$.
+
+**38.** $(3/4)^6=729/4096$.
+
+**39.** Kejadian tidak pernah sukses terkandung dalam gagal pada $N$ upaya pertama untuk setiap $N$. Peluangnya paling banyak $(3/4)^N$, yang menuju 0.
+
+**40.** $P(N=1)=1$.
+
+**41.** Tidak, semua bobot berhingga nol. Perlu hasil tambahan waktu tak hingga.
+
+**42.** $2(0.2)(0.8)=0.32$.
+
+**43.** $1-0.68^3=0.685568$.
+
+**44.** Dua hasil penerimaan mempunyai bobot yang sama. Peluang keluaran 0 setelah jumlah pengulangan tertentu adalah peluang keluaran 1 setelah jumlah sama; jumlah keduanya satu ketika berhenti hampir pasti.
+
+**45.** Ambil bit pertama adil dan tetapkan bit kedua sama persis dengan pertama.
+
+**46.** $1/2$.
+
+**47.** Nilai 1 tidak mengalahkan apa pun, 4 mengalahkan 3, 9 mengalahkan semuanya. Total $4/9$.
+
+**48.** Nilai 1 tidak menang, 6 mengalahkan 3 dan 5, 8 mengalahkan ketiga nilai. Total $5/9$.
+
+**49.** Nilai 0 berpeluang $1/4$, 2 berpeluang $1/2$, 4 berpeluang $1/4$.
+
+**50.** Nilai 0 dan 4 masing-masing berpeluang $1/2$; 2 tidak mungkin. Marginal sama tetapi ketergantungan berbeda.
+
+#### Evaluasi mandiri
+
+**E1.** Beri model ruang sampel empat label dengan massa $2x,3x,x,4x$. Cari $x$ dan peluang label kedua atau keempat.
+
+**E2.** Dua simbol dipilih dari lima simbol unik tanpa pengembalian; dua simbol adalah vokal. Cari peluang setidaknya satu vokal.
+
+**E3.** Cabang A berbobot 0.7 dengan empat daun seragam, cabang B berbobot 0.3 dengan tiga daun seragam. Hitung peluang dua daun B dan satu daun A.
+
+**E4.** Dalam kebijakan laci berpengetahuan, pemeriksa membuka B dengan peluang $1/5$ jika token di A. Hitung peluang relatif C setelah B dibuka.
+
+**E5.** Lima kode dipilih independen dari delapan kode seragam. Hitung peluang tabrakan eksak.
+
+**E6.** Sepuluh label seragam dari 1000 kode, independen. Berikan batas atas peluang tabrakan dan jelaskan apa yang membuat batas tersebut sah.
+
+**E7.** Bit sukses berpeluang 0.3 dan pembacaan independen. Cari peluang sukses pertama dalam lima upaya.
+
+**E8.** Untuk bit independen dengan parameter $0<p<1$, buktikan prosedur ekstraksi melalui pasangan berbeda tidak bias dan berhenti hampir pasti.
+
+**E9.** Verifikasi perbandingan ketiga profil $W>U$ pada contoh siklus mayoritas.
+
+**E10.** Dua sistem memberi keluaran 0 atau 1 marginal seragam. Satu pasangan independen, lainnya selalu berlawanan. Bandingkan peluang jumlah 1.
+
+#### Pembahasan evaluasi
+
+**E1.** Jumlah massa $10x=1$, sehingga $x=1/10$. Peluang yang diminta $7/10$.
+
+**E2.** Komplemen: dua konsonan, peluang $(3/5)(2/4)=3/10$. Hasil $7/10$.
+
+**E3.** $2(0.3/3)+0.7/4=0.375$.
+
+**E4.** Bobot token A dan B dibuka adalah $1/15$; token C dan B dibuka $1/3$. Normalisasi menghasilkan $(1/3)/(1/15+1/3)=5/6$.
+
+**E5.** Peluang tidak tabrakan $(7/8)(6/8)(5/8)(4/8)=105/512$. Peluang tabrakan $407/512$.
+
+**E6.** Ada 45 pasangan; setiap pasangan memiliki peluang tabrakan $1/1000$. Batas 0.045 mengikuti union bound, meskipun kejadian pasangan tidak seluruhnya independen satu sama lain.
+
+**E7.** $1-0.7^5=0.83193$.
+
+**E8.** Peluang penerimaan $s=2p(1-p)\gt 0$. Peluang gagal $N$ kali $(1-s)^N\to0$. Pada setiap percobaan, peluang 01 dan 10 sama, masing-masing $p(1-p)$. Jumlah massa untuk keluaran 0 dan 1 identik, totalnya satu; masing-masing $1/2$.
+
+**E9.** Nilai 3 mengalahkan 2; 5 mengalahkan 2 dan 4; 7 mengalahkan 2 dan 4. Lima dari sembilan pasangan bernilai $W>U$, jadi peluang $5/9$.
+
+**E10.** Pada pasangan independen, dua hasil 01 dan 10 masing-masing bermassa $1/4$; peluang jumlah 1 adalah $1/2$. Pada pasangan selalu berlawanan, peluang jumlah 1 adalah 1. Kesamaan marginal tidak cukup untuk menyimpulkan peluang fungsi gabungan.
+
+#### Sumber dan lingkup
+
+- Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 16 §§16.1–16.5, hlm. 667–690, keluarga soal pada hlm. 691–696. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf). Cakupan diadaptasi dengan contoh asli: model empat langkah, massa nonuniform, kebijakan observasi, penghitungan tanpa pengembalian, nontransitivitas, tabrakan, ruang terhitung, serta ekstraksi bit adil. Pembuktian dan latihan disusun ulang untuk kesinambungan kurikulum ini.
+- Peluang bersyarat, variabel acak, nilai harapan, varians, dan batas ekor akan dipisahkan pada bab berikutnya. Ini bukan pembuktian independensi keluaran sensor nyata, melainkan fondasi model matematis.
+
+### Bab 10.1 A — Peluang bersyarat dan inferensi
+
+#### RDI10.01 — Peluang bersyarat dan informasi pengamatan
+
+Pada Bab 9, kita mendefinisikan bobot untuk seluruh hasil yang mungkin. Sekarang bayangkan kita menerima informasi baru. Informasi itu menyisakan sebagian hasil saja.
+
+Misalkan $\Omega=\{a,b,c,d\}$ dengan bobot berturut-turut $0.1,0.2,0.3,0.4$. Kita mengetahui kejadian $B=\{a,b,c\}$ terjadi. Apa peluang hasil termasuk $A=\{b,d\}$?
+
+Setelah informasi baru diterima, hasil $d$ tidak lagi mungkin. Di dalam $B$, bobot hasil yang juga berada di $A$ adalah $0.2$. Total bobot yang tersisa $0.6$. Kita menormalisasi ulang:
+
+```math
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}=\frac13.
+```
+
+Istilah **bersyarat** menyatakan bahwa kita hanya mempertimbangkan hasil yang memenuhi suatu kondisi. Garis vertikal dibaca "dengan syarat". Secara formal, definisi ini berlaku untuk $P(B)\gt 0$.
+
+Jika $P(B)=0$, pembagian tersebut tidak didefinisikan. Bab ini tidak mencoba mendefinisikan peluang bersyarat umum terhadap kejadian nol; ada teori lanjutan yang membutuhkan struktur tambahan.
+
+Untuk $B$ tetap dengan bobot positif, fungsi $Q(A)=P(A\mid B)$ sendiri merupakan ukuran peluang pada ruang sampel (terpusat di B). Kita memperoleh $Q(\Omega)=1$, bobot nonnegatif dan aditivitas untuk kejadian saling lepas. Sebab irisan dari setiap kejadian dengan B mempertahankan sifat saling lepas itu.
+
+Akibatnya:
+
+```math
+P(A^c\mid B)=1-P(A\mid B).
+```
+
+```math
+P(A\cup C\mid B)=P(A\mid B)+P(C\mid B)-P(A\cap C\mid B).
+```
+
+Syarat B tidak berubah di setiap ruas persamaan. Sebaliknya, mengganti syarat dengan gabungan dua kejadian tidak memberikan rumus aditif sederhana.
+
+Contoh: empat hasil seragam, $A=\{1\}$, $B=\{1,2\}$ dan $C=\{1,3\}$. Peluang $P(A\mid B\cup C)$ adalah $1/3$. Jika seseorang menjumlahkan $P(A\mid B)+P(A\mid C)-P(A\mid B\cap C)$, hasilnya nol. Ini bukan hukum probabilitas.
+
+#### RDI10.02 — Aturan rantai dan pohon bersyarat
+
+Dari definisi, pindahkan faktor $P(B)$ ke ruas kiri.
+
+```math
+P(A\cap B)=P(B)P(A\mid B).
+```
+
+Jika kita juga mempunyai $P(A)\gt 0$, hasil ini dapat ditulis $P(A)P(B\mid A)$. Kedua urutan menghasilkan massa irisan yang sama.
+
+Untuk tiga kejadian dengan $P(A)\gt 0$ dan $P(A\cap B)\gt 0$:
+
+```math
+P(A\cap B\cap C)=P(A)P(B\mid A)P(C\mid A\cap B).
+```
+
+Rantai ini mengikuti aturan dua kejadian berulang kali, bukan asumsi independensi. Jika suatu prefiks peluang nol, jalurnya sudah bermassa nol; tidak perlu membagi nol untuk meneruskan jalur.
+
+Contoh: sebuah sistem memilih mode X dengan peluang 0.4. Dengan syarat X, peluang panggilan pertama berhasil adalah 0.8. Dengan syarat X dan sukses pertama, peluang sukses kedua adalah 0.5. Massa jalur lengkap tersebut:
+
+```math
+0.4\cdot0.8\cdot0.5=0.16.
+```
+
+Kita tidak dapat mengganti faktor terakhir dengan peluang sukses kedua tanpa syarat, karena keberhasilan sebelumnya dapat membawa informasi mengenai kondisi sistem.
+
+Pohon memisahkan kasus yang saling lepas. Misalkan dua sensor dipanggil berurutan. Sensor pertama memberi hasil A atau B dengan peluang $1/3$ dan $2/3$. Sensor kedua cocok dengan pertama dengan peluang $3/4$ jika pertama A, dan peluang $1/2$ jika pertama B.
+
+Bobot daun AA, AB, BA, BB masing-masing adalah $1/4,1/12,1/3,1/3$. Peluang kedua sensor cocok adalah $1/4+1/3=7/12$.
+
+Perhatikan bagaimana jumlah massa keempat daun adalah 1. Ini adalah pemeriksaan sederhana terhadap pohon yang lengkap.
+
+#### RDI10.03 — Sampling tanpa pengembalian dan campuran
+
+Kata *sampling* berarti pengambilan sampel. Kita memilih objek dari populasi untuk memperoleh sebagian informasi.
+
+##### Pengambilan tanpa pengembalian
+
+Ada delapan kartu unik; tiga bertanda T dan lima bertanda F. Kita mengambil tiga kartu secara seragam tanpa mengembalikan kartu yang sudah diambil.
+
+Peluang tiga tanda T dalam urutan tertentu adalah
+
+```math
+\frac38\frac27\frac16=\frac1{56}.
+```
+
+Setelah satu T diambil, hanya dua T tersisa. Peluang bersyarat tahap berikutnya berubah.
+
+Jika urutan tidak diperhatikan, peluang subset tertentu berukuran tiga adalah $1/\binom83$. Alasannya: setiap subset memiliki $3!$ permutasi, masing-masing dengan peluang $1/(8\cdot7\cdot6)$.
+
+Secara umum, dari $n$ objek, $m$ bertanda T, dan $k$ diambil tanpa pengembalian:
+
+```math
+P(J=j)=\frac{\binom mj\binom{n-m}{k-j}}{\binom nk}.
+```
+
+Pembilang memilih $j$ T dan $k-j$ F; penyebut memilih seluruh subset ukuran $k$. Rentang $j$ memenuhi $0\leq j\leq m$ dan $0\leq k-j\leq n-m$. Distribusi ini dikenal sebagai hipergeometrik, nama historis yang mengacu pada keluarga fungsi terkait. Definisi peluang tidak bergantung pada asal nama itu.
+
+Jangan menyatakan bahwa elemen *terkecil* pada subset seragam memiliki distribusi seragam pada populasi. Dari $\{1,2,3\}$, tiga subset ukuran dua adalah $\{1,2\},\{1,3\},\{2,3\}$. Dua memiliki minimum 1. Jadi peluang minimum 1 adalah $2/3$, bukan $1/3$. Pemilihan posisi pertama pada urutan acak berbeda dari pemilihan minimum sesudah pengurutan.
+
+##### Campuran
+
+Misalkan suatu sistem memilih konfigurasi $C_i$ sebelum menjalankan tes. Konfigurasi-konfigurasi itu membagi $\Omega$ menjadi kejadian saling lepas.
+
+```math
+P(A)=\sum_iP(C_i)P(A\mid C_i).
+```
+
+Jika $P(C_i)=0$, kontribusinya nol tanpa mengambil peluang bersyarat yang tidak terdefinisi.
+
+Ini **hukum peluang total**. Buktinya adalah membagi A menjadi irisan $A\cap C_i$ yang saling lepas, lalu menerapkan aturan rantai.
+
+Contoh: konfigurasi X dipilih dengan peluang $0.2$ dan menghasilkan tanda 1 dengan peluang $0.9$. Konfigurasi Y dipilih dengan peluang $0.8$ dan menghasilkan tanda 1 dengan peluang $0.1$. Peluang keluaran 1 adalah $0.18+0.08=0.26$.
+
+#### RDI10.04 — Bayes, base rate dan invers likelihood
+
+Aturan Bayes dinamai dari Thomas Bayes, matematikawan abad ke-18. Jika $A$ adalah hipotesis dan $B$ observasi, aturan ini menukar arah kondisi melalui massa irisan.
+
+```math
+P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}.
+```
+
+Definisi memerlukan $P(B)\gt 0$ dan $P(A)\gt 0$ untuk ruas dengan $P(B\mid A)$. Bila $P(A)=0$, pembilang irisan bernilai nol; jangan menggunakan likelihood yang tidak terdefinisi.
+
+**Prior** adalah bobot awal hipotesis, **likelihood** adalah peluang observasi jika hipotesis tertentu benar, dan **posterior** adalah bobot hipotesis setelah observasi. *Prior* dan *posterior* berasal dari kata Latin yang menunjukkan lebih dahulu dan lebih kemudian. *Likelihood* merujuk pada kelayakan suatu hasil di bawah model, bukan otomatis peluang hipotesis.
+
+Untuk partisi hipotesis $H_i$, rumus menjadi
+
+```math
+P(H_i\mid B)=
+\frac{P(B\mid H_i)P(H_i)}
+{\sum_jP(B\mid H_j)P(H_j)}.
+```
+
+**Base rate** (tingkat dasar) adalah frekuensi atau peluang awal kelas yang relevan sebelum melihat observasi. Mengabaikannya dapat menghasilkan inferensi yang sangat keliru.
+
+Contoh orisinal: sebuah koleksi berisi 1000 komponen. Peluang cacat dianggap 0.01; alat inspeksi mendeteksi komponen cacat dengan peluang 0.9 dan memberi alarm palsu pada komponen baik dengan peluang 0.05.
+
+```math
+P(+)=0.01(0.9)+0.99(0.05)=0.0585.
+```
+
+```math
+P(D\mid +)=\frac{0.009}{0.0585}=\frac2{13}.
+```
+
+Walaupun sensitivitas 0.9, hanya sekitar 15.4 persen komponen dengan alarm dalam model ini berasal dari kelas cacat.
+
+Tidak terjadi paradoks. Ada banyak komponen baik, sehingga kontribusi alarm palsu dari kelas itu besar. Angka tersebut hanya model latihan, bukan hasil uji alat tertentu.
+
+Bayes tidak membuktikan kausalitas. Jika peluang alarm berubah setelah mengetahui konfigurasi, belum tentu konfigurasi *menyebabkan* alarm. Model dapat menyertakan variabel tersembunyi yang memengaruhi keduanya.
+
+#### RDI10.05 — Paradoks Simpson dan interpretasi peluang
+
+Paradoks Simpson adalah pembalikan perbandingan statistik ketika penggabungan kelompok mengubah bobot campuran. Namanya terkait kajian Edward H. Simpson mengenai interpretasi tabel kontingensi.
+
+Dua metode X dan Y diuji pada kasus mudah dan sulit:
+
+- X mudah: 9 sukses dari 10.
+- Y mudah: 80 sukses dari 100.
+- X sulit: 20 sukses dari 100.
+- Y sulit: 1 sukses dari 10.
+
+Di kasus mudah, X memiliki tingkat sukses 0.9 dan Y 0.8. Di kasus sulit, X 0.2 dan Y 0.1. Namun gabungan X adalah $29/110$, sedangkan gabungan Y $81/110$.
+
+```math
+\frac{29}{110}\lt\frac{81}{110}.
+```
+
+Bobot campuran berbeda. X kebanyakan mengerjakan kasus sulit; Y kebanyakan mengerjakan kasus mudah. Jika keduanya diberi distribusi kasus yang sama, misalnya mudah dan sulit masing-masing 1/2, peluang sukses model X adalah 0.55 dan Y 0.45.
+
+Perbandingan setelah menyamakan bobot merupakan perubahan definisi populasi target, bukan perbaikan aritmetika. Pemilihan kelompok mana yang harus dikondisikan memerlukan pengetahuan desain percobaan, bukan sekadar tabel.
+
+Ada dua cara memahami probabilitas yang sering dibedakan. Dalam interpretasi frekuentis, peluang dikaitkan dengan keteraturan frekuensi pada pengulangan ideal. Dalam interpretasi Bayesian, peluang dapat menyatakan derajat keyakinan model atas hipotesis yang belum diketahui.
+
+Keduanya menggunakan aturan peluang yang sama apabila model matematikanya cocok. Aksioma tidak sendiri menentukan apakah peluang hipotesis fisik dibenarkan. Data, prosedur seleksi, hipotesis dan model pengamatan tetap harus dinyatakan.
+
+#### RDI10.06 — Independensi pasangan dan peristiwa
+
+Dalam bahasa sehari-hari, independen berarti tidak bergantung. Istilah ini berasal dari Latin *in-* yang menyatakan negasi dan *dependere* yang berarti bergantung. Pada peluang, kita membutuhkan definisi berupa persamaan.
+
+Dua kejadian A dan B independen jika
+
+```math
+P(A\cap B)=P(A)P(B).
+```
+
+Bila $P(B)\gt 0$, ini ekuivalen dengan $P(A\mid B)=P(A)$. Mengetahui B tidak mengubah bobot A. Bentuk hasil kali tetap sah ketika ada peluang nol.
+
+Contoh dua bit independen dan adil, A adalah bit pertama 1 dan B adalah bit kedua 1. Massa irisan adalah $1/4$; kedua marginal $1/2$. Persamaan independensi terpenuhi.
+
+Bandingkan keluaran dua bit yang selalu sama. $P(A)$ dan $P(B)$ tetap masing-masing $1/2$, tetapi massa irisan $1/2$, bukan $1/4$. Marginal saja tidak menentukan independensi.
+
+Kejadian saling lepas memiliki irisan kosong. Jika kedua bobot positif, hasil kali positif, sedangkan massa irisan nol. Jadi saling lepas justru memastikan tidak independen pada kasus ini.
+
+Jika A dan B independen, A dan komplemen B juga independen. Buktikan melalui pengurangan:
+
+```math
+\begin{aligned}
+P(A\cap B^c)&=P(A)-P(A\cap B)\\
+&=P(A)(1-P(B))\\
+&=P(A)P(B^c).
+\end{aligned}
+```
+
+Dengan penggantian serupa, komplemen A independen terhadap B maupun komplemen B.
+
+Independensi merupakan sifat distribusi bersama. Dua objek fisik yang terpisah tidak otomatis independen; keduanya mungkin menerima input, catu daya atau gangguan lingkungan yang sama. Sebaliknya, kita dapat merancang model independen melalui pemilihan hasil terpisah.
+
+#### RDI10.07 — Independensi k-arah dan batas asumsi
+
+Untuk kejadian $A_1,\ldots,A_n$, independensi **bersama** memerlukan bagi setiap himpunan indeks tak kosong $I$:
+
+```math
+P\left(\bigcap_{i\in I} A_i\right)=\prod_{i\in I}P(A_i).
+```
+
+Jika syarat hanya untuk subset dengan ukuran sampai $k$, disebut independensi $k$-arah. Independensi pasangan adalah kasus $k=2$. Independensi bersama menyiratkan independensi pasangan, tetapi kebalikannya gagal.
+
+Contoh: ambil dua bit independen adil X dan Y. Definisikan $Z=X\oplus Y$ dengan $\oplus$ operasi XOR. Tabel hasil lengkap:
+
+- $(0,0,0)$ bermassa $1/4$.
+- $(0,1,1)$ bermassa $1/4$.
+- $(1,0,1)$ bermassa $1/4$.
+- $(1,1,0)$ bermassa $1/4$.
+
+Masing-masing bit marginal adil. Untuk pasangan X,Y, setiap pola 00,01,10,11 muncul tepat sekali. Hal yang sama untuk X,Z dan Y,Z. Maka pasangan-pasangan independen.
+
+Namun peluang ketiganya sama dengan 1 adalah nol, bukan
+
+```math
+(1/2)^3=1/8.
+```
+
+Contoh ini juga menunjukkan bahwa mengalikan peluang tiga peristiwa kecil tanpa memeriksa independensi bersama dapat memberikan hasil salah.
+
+Jika peristiwa $A_1,\ldots,A_n$ independen bersama, komplemennya juga dapat dikombinasikan secara independen. Pilih subset dengan beberapa A dan beberapa komplemennya. Untuk mengganti satu kejadian dengan komplemen, kurangi massa irisan yang sudah memuat A dari massa irisan dengan A tidak disyaratkan. Kedua suku memenuhi hasil kali, sehingga faktor $1-P(A)$ muncul. Ulangi untuk seluruh komplemen yang diperlukan.
+
+Bahkan jika beberapa sinyal tampak independen secara berpasangan dalam sampel data, hasil pengukuran itu belum membuktikan independensi bersama. Ia juga belum membuktikan bahwa model akan berlaku pada input yang berbeda.
+
+#### Latihan berjenjang
+
+##### Tingkat A — Definisi dan aturan rantai
+
+**1.** $P(A\cap B)=0.12,P(B)=0.3$. Hitung $P(A\mid B)$.
+
+**2.** $P(A\mid B)=0.8,P(B)=0.25$. Cari $P(A\cap B)$.
+
+**3.** Jika $B\subseteq A$ dan $P(B)\gt 0$, cari $P(A\mid B)$.
+
+**4.** Jika A dan B saling lepas, $P(B)\gt 0$, cari $P(A\mid B)$.
+
+**5.** Mengapa definisi rasio tidak berlaku bila $P(B)=0$?
+
+**6.** Jika $P(A\mid B)=0.35$, cari $P(A^c\mid B)$.
+
+**7.** Jika dalam kondisi B, peluang A dan C masing-masing 0.5 dan 0.6 dengan irisan 0.2, cari peluang gabungan.
+
+**8.** Enam hasil seragam, $A=\{2,4,6\}$, $B=\{1,2,3,4\}$. Hitung $P(A\mid B)$ dan $P(B\mid A)$.
+
+**9.** Dalam contoh berantai, $P(A)=0.3,P(B\mid A)=0.4,P(C\mid A\cap B)=0.5$. Cari massa irisan ketiganya.
+
+**10.** Tulis jalur massa tiga kejadian dalam urutan C,A,B.
+
+**11.** Apakah kejadian setelah prefiks bermassa nol harus memiliki peluang bersyarat yang terdefinisi?
+
+**12.** Cabang X dengan peluang 0.2 memiliki daun sukses 0.9; Y dengan peluang 0.8 memiliki daun sukses 0.3. Hitung massa daun kegagalan masing-masing.
+
+**13.** Dalam 12, cari total peluang sukses.
+
+**14.** Dalam 12, cari bobot relatif X di antara seluruh sukses.
+
+**15.** Dua bacaan biner, bacaan pertama 1 dengan peluang 0.6. Bacaan kedua akan mengulang nilai pertama dengan peluang 0.8 di kedua kasus. Tulis empat bobot pasangan.
+
+##### Tingkat B — Pengambilan sampel dan campuran
+
+**16.** Dari 9 objek unik (4 merah, 5 biru), ambil dua tanpa pengembalian. Cari peluang dua merah.
+
+**17.** Pada 16, peluang tepat satu merah?
+
+**18.** Dari 10 komponen dengan 3 bertanda T, ambil 4 tanpa pengembalian. Hitung peluang tepat dua T.
+
+**19.** Pada 18, cari peluang tidak ada T.
+
+**20.** Apakah j=4 dapat terjadi pada 18?
+
+**21.** Dari 5 objek unik diambil 3. Bandingkan banyak urutan dan subset.
+
+**22.** Buktikan bahwa peluang subset tertentu berukuran k dari n objek sama dengan $1/\binom nk$.
+
+**23.** Pilih subset ukuran dua dari $\{1,2,3,4\}$ secara seragam. Cari peluang minimum 2.
+
+**24.** Pada 23, cari peluang minimum 4.
+
+**25.** Pada 23, cari peluang elemen 4 termasuk subset.
+
+**26.** Tiga konfigurasi berbobot $0.2,0.3,0.5$ dengan peluang keluaran 1 berturut-turut $0.1,0.4,0.6$. Cari total peluang keluaran 1.
+
+**27.** Dua cabang bobot $w,1-w$ memiliki tingkat sukses 0.8 dan 0.2. Bila campuran sukses 0.5, cari w.
+
+**28.** Jika seluruh komponen campuran memiliki peluang sukses yang sama, apa akibatnya pada peluang campuran?
+
+**29.** Jika salah satu konfigurasi bermassa nol, bagaimana memasukkannya dalam hukum peluang total?
+
+**30.** Jelaskan perbedaan peluang elemen 4 dipilih dan peluang elemen pertama dalam urutan acak adalah 4 pada 23.
+
+##### Tingkat C — Bayes dan interpretasi
+
+**31.** Prior cacat 0.05, alarm pada cacat 0.8, alarm pada baik 0.1. Cari posterior cacat setelah alarm.
+
+**32.** Pada 31, cari probabilitas cacat setelah tidak ada alarm.
+
+**33.** Dua hipotesis prior sama. Likelihood observasi masing-masing 0.3 dan 0.9. Cari posterior hipotesis pertama.
+
+**34.** Prior hipotesis $H_1,H_2,H_3$ adalah $0.1,0.2,0.7$, likelihood observasi masing-masing $0.8,0.5,0.4$. Cari posterior $H_2$.
+
+**35.** Pada 34, cari posterior $H_1$ dan $H_3$.
+
+**36.** Hipotesis awal bermassa nol. Observasi bermassa positif. Apa posterior hipotesis?
+
+**37.** Mengapa likelihood 0.99 untuk H tidak membuktikan posterior H juga 0.99?
+
+**38.** X mudah 18/20 dan sulit 10/50, Y mudah 12/15 dan sulit 1/10. Bandingkan per kelompok.
+
+**39.** Pada 38, bandingkan nilai gabungan.
+
+**40.** Pada 38, gunakan bobot mudah/sulit 1/2 masing-masing. Bandingkan hasil distandardisasi.
+
+**41.** Apakah pembalikan Simpson sendiri membuktikan metode unggul secara kausal?
+
+##### Tingkat D — Independensi
+
+**42.** $P(A)=0.4,P(B)=0.5,P(A\cap B)=0.2$. Independen?
+
+**43.** Pada 42, cari peluang A tetapi bukan B.
+
+**44.** $P(A)=0.3,P(B)=0.7,P(A\cap B)=0$. Independen?
+
+**45.** Jika $P(A)=0$, apakah A independen terhadap sembarang B?
+
+**46.** Dua bit marginal adil selalu berlawanan. Peluang keduanya 1? Independen?
+
+**47.** Pada contoh XOR, hitung $P(X=1,Z=0)$.
+
+**48.** Pada contoh XOR, hitung peluang X,Y,Z semua 0 dan bandingkan hasil kali marginal.
+
+**49.** Tiga kejadian independen bersama, bobot masing-masing 0.2,0.5,0.4. Cari peluang A, bukan B, C.
+
+**50.** Tiga kejadian masing-masing bermassa 1/2; semua sama persis. Bandingkan massa irisan dengan hasil kali.
+
+#### Kunci latihan
+
+**1.** $0.12/0.3=0.4$.
+
+**2.** $0.8(0.25)=0.2$.
+
+**3.** $P(A\cap B)=P(B)$, jadi 1.
+
+**4.** Nol karena irisan kosong.
+
+**5.** Penyebut nol; rasio tidak terdefinisi.
+
+**6.** 0.65.
+
+**7.** $0.5+0.6-0.2=0.9$.
+
+**8.** Irisan $\{2,4\}$, sehingga $P(A\mid B)=2/4=1/2$ dan $P(B\mid A)=2/3$.
+
+**9.** $0.3(0.4)(0.5)=0.06$.
+
+**10.** $P(C)P(A\mid C)P(B\mid C\cap A)$ bila prefiks positif.
+
+**11.** Tidak. Jalurnya bermassa nol dan rasio bersyarat tidak diperlukan.
+
+**12.** X gagal $0.02$; Y gagal $0.56$.
+
+**13.** $0.18+0.24=0.42$.
+
+**14.** $0.18/0.42=3/7$.
+
+**15.** Massa 11: 0.48; 10: 0.12; 00: 0.32; 01: 0.08.
+
+**16.** $\binom42/\binom92=6/36=1/6$.
+
+**17.** $4\cdot5/36=5/9$.
+
+**18.** $\binom32\binom72/\binom{10}4=63/210=3/10$.
+
+**19.** $\binom74/\binom{10}4=35/210=1/6$.
+
+**20.** Tidak, hanya tiga T.
+
+**21.** Jumlah urutan $5\cdot4\cdot3=60$; subset $\binom53=10$. Setiap subset mempunyai 6 urutan.
+
+**22.** Masing-masing subset memiliki $k!$ urutan berbeda dari total $n!/(n-k)!$ urutan seragam. Rasio $k!(n-k)!/n!=1/\binom nk$.
+
+**23.** Minimum 2 terjadi pada $\{2,3\},\{2,4\}$, sehingga $2/6=1/3$.
+
+**24.** Nol; tidak ada elemen lain lebih besar dari 4.
+
+**25.** Tiga subset memuat 4, jadi $1/2$.
+
+**26.** $0.02+0.12+0.3=0.44$.
+
+**27.** $0.8w+0.2(1-w)=0.5$, jadi $w=1/2$.
+
+**28.** Campuran memiliki peluang sukses bersama tersebut karena bobot berjumlah satu.
+
+**29.** Massanya nol, dapat dikeluarkan tanpa membentuk kondisi yang tidak terdefinisi.
+
+**30.** Elemen terpilih adalah kejadian yang mencakup dua posisi. Pada urutan pengambilan, peluang posisi pertama 4 hanya $1/4$.
+
+**31.** Massa alarm cacat 0.04; massa alarm baik 0.095. Posterior $0.04/0.135=8/27$.
+
+**32.** Massa tidak alarm cacat 0.01, tidak alarm baik 0.855. Posterior $0.01/0.865=2/173$.
+
+**33.** $0.15/(0.15+0.45)=1/4$.
+
+**34.** $P(B)=0.08+0.10+0.28=0.46$. Posterior $5/23$.
+
+**35.** $4/23$ dan $14/23$; bersama jawaban 34 jumlah satu.
+
+**36.** Nol, sebab irisan dengan hipotesis bermassa nol.
+
+**37.** Posterior juga memerlukan prior dan likelihood hipotesis alternatif.
+
+**38.** X unggul pada mudah $0.9\gt 0.8$ dan sulit $0.2\gt 0.1$.
+
+**39.** X $28/70=0.4$, Y $13/25=0.52$. Perbandingan terbalik.
+
+**40.** X $(0.9+0.2)/2=0.55$, Y $(0.8+0.1)/2=0.45$.
+
+**41.** Tidak. Pembalikan menyatakan perbedaan campuran. Interpretasi sebab memerlukan desain atau asumsi kausal.
+
+**42.** Ya, karena $0.4(0.5)=0.2$.
+
+**43.** $0.4-0.2=0.2$.
+
+**44.** Tidak, hasil kali 0.21 tetapi irisan nol.
+
+**45.** Ya, massa irisan selalu nol dan hasil kali juga nol.
+
+**46.** Massa nol, hasil kali marginal $1/4$; tidak independen.
+
+**47.** Hanya $(1,1,0)$, berpeluang $1/4$.
+
+**48.** Hanya $(0,0,0)$, berpeluang $1/4$, bukan $1/8$.
+
+**49.** $0.2(0.5)(0.4)=0.04$.
+
+**50.** Massa irisan $1/2$, hasil kali $1/8$. Tidak independen bersama.
+
+#### Evaluasi mandiri
+
+**E1.** Dari ruang sampel dengan bobot 0.2,0.3,0.1,0.4, A mencakup hasil pertama dan kedua, B mencakup hasil kedua dan ketiga. Hitung kedua arah kondisi.
+
+**E2.** Buat contoh yang menunjukkan bahwa menjumlahkan peluang bersyarat atas dua syarat yang berbeda tidak sama dengan peluang atas syarat gabungan.
+
+**E3.** Kotak memiliki 5 komponen baik dan 3 komponen perlu diperiksa. Ambil tiga tanpa pengembalian. Temukan peluang tepat dua perlu diperiksa.
+
+**E4.** Tiga mode terpilih dengan peluang $1/2,1/3,1/6$, keberhasilan bersyaratnya $1/2,1/4,1$. Cari peluang sukses dan posterior mode ketiga setelah sukses.
+
+**E5.** Inspeksi memberi alarm dengan peluang 0.9 jika rusak dan 0.2 jika baik. Prior rusak 0.1. Berapa posterior setelah alarm? Setelah tidak ada alarm?
+
+**E6.** Pada kasus mudah, X sukses 4/5, Y 60/100; pada sulit, X sukses 15/100, Y 1/10. Hitung perbandingan kelompok dan gabungan.
+
+**E7.** Tunjukkan bahwa jika A dan B independen, $A^c$ dan $B^c$ juga independen.
+
+**E8.** Berikan tiga kejadian yang independen pasangan tetapi tidak bersama; hitung irisan ketiga.
+
+**E9.** Empat bit independen adil $X_1,\ldots,X_4$. Tetapkan $X_5=X_1\oplus X_2\oplus X_3\oplus X_4$. Jelaskan mengapa lima bit independen 4-arah tetapi tidak 5-arah.
+
+**E10.** Seorang analis menilai tiga indikator masing-masing berpeluang 0.01 dan menyatakan peluang ketiganya muncul $10^{-6}$ hanya berdasarkan kesamaan peluang marginal. Bangun contoh yang membantahnya.
+
+#### Pembahasan evaluasi
+
+**E1.** $P(A)=0.5,P(B)=0.4,P(A\cap B)=0.3$. Jadi $P(A\mid B)=3/4$ dan $P(B\mid A)=3/5$.
+
+**E2.** Empat hasil seragam, A memuat hasil 1, B memuat 1 dan 2, C memuat 1 dan 3. Kondisi $B\cup C$ memberi $1/3$, sedangkan jumlah $P(A\mid B)+P(A\mid C)=1$. Bahkan mengurangi kondisi irisan B,C menghasilkan nol, tetap salah.
+
+**E3.** Pembilang memilih dua dari tiga dan satu dari lima; penyebut memilih tiga dari delapan. Hasil $3\cdot5/56=15/56$.
+
+**E4.** Peluang sukses $1/4+1/12+1/6=1/2$. Massa mode 3 dan sukses $1/6$. Posterior mode 3 $1/3$.
+
+**E5.** Alarm: $0.09/(0.09+0.18)=1/3$. Tidak alarm: $0.01/(0.01+0.72)=1/73$.
+
+**E6.** X mudah 0.8 lebih tinggi dari 0.6, X sulit 0.15 lebih tinggi dari 0.1. Gabungan X $19/105$, Y $61/110$, sehingga pembalikan terjadi.
+
+**E7.** Dari komplemen gabungan dan aturan inklusi-eksklusi,
+
+```math
+\begin{aligned}
+P(A^c\cap B^c)&=1-P(A\cup B)\\
+&=1-P(A)-P(B)+P(A)P(B)\\
+&=(1-P(A))(1-P(B)).
+\end{aligned}
+```
+
+**E8.** Gunakan A: X=1, B: Y=1, C: XOR X,Y=1. Setiap pasangan mempunyai massa irisan $1/4$ karena dua bit asal adil independen. Irisan ketiga kosong, berbeda dari $1/8$.
+
+**E9.** Ada 16 vektor valid dengan paritas genap. Memilih nilai empat koordinat apa pun secara bebas menentukan tepat satu nilai koordinat yang hilang oleh syarat paritas. Empat koordinat tersebut karena itu mempunyai distribusi seragam atas 16 kombinasi; subset lebih kecil juga seragam. Kelima koordinat tidak independen: pola semua 1 memiliki paritas ganjil, mustahil, tetapi hasil kali marginal adalah $1/32$.
+
+**E10.** Semua indikator berasal dari satu kejadian berpeluang 0.01 dan selalu aktif bersamaan. Seluruh peluang marginal 0.01, namun irisan juga 0.01. Klaim analis membutuhkan asumsi independensi bersama.
+
+#### Sumber dan catatan koreksi
+
+- Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 17 §§17.1–17.8, hlm. 697–720, keluarga soal hlm. 721–738. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+- Sumber §17.4.1 hlm. 704 menggunakan penjelasan yang dapat keliru bila "elemen terkecil" dianggap seragam dalam subset. Contoh minimum eksplisit dan bukti pengambilan urutan/subset di sini membedakan dua mekanisme tersebut. Contoh hlm. 711–712 tentang kondisi gabungan diperiksa melalui kontracontoh yang asli.
+- Pembahasan sensor, kebijakan seleksi, campuran, Simpson, dan bit XOR merupakan materi asli yang disusun dari prinsip yang diaudit, bukan data empiris atau salinan soal buku.
+
+### Bab 11.1 A — Variabel acak dan distribusi diskret
+
+#### RDI11.01 — Variabel acak, kejadian dan indikator
+
+Pada Bab 9, hasil lengkap percobaan adalah anggota ruang sampel. Tetapi kita sering tidak ingin mencatat seluruh hasil. Kita ingin mencatat satu besaran yang diturunkan dari hasil tersebut.
+
+Dua panel biner memberikan hasil $00,01,10,11$. Misalkan X menghitung banyak panel bernilai 1:
+
+```math
+X(00)=0,\quad X(01)=X(10)=1,\quad X(11)=2.
+```
+
+X adalah fungsi dari ruang sampel ke himpunan bilangan real. Ia disebut **variabel acak** (*random variable*). Istilah variabel berasal dari Latin *variabilis*, dapat berubah; kata acak di sini menandai bahwa nilai fungsi bergantung pada hasil percobaan yang belum diketahui.
+
+Fungsinya sendiri tetap. Yang belum diketahui adalah input $\omega$.
+
+Secara formal, untuk ruang sampel diskret:
+
+```math
+X:\Omega\longrightarrow\mathbb R.
+```
+
+Notasi $P(X=x)$ merupakan singkatan untuk peluang kejadian $\{\omega:X(\omega)=x\}$. Begitu pula $P(X\leq x)$ adalah peluang bahwa hasil fungsi tidak melebihi x.
+
+Jika empat hasil panel sama peluang, $P(X=1)=1/2$, walaupun ada tiga kemungkinan nilai X. Jangan menyamakan himpunan nilai X dengan ruang sampel asli.
+
+**Indikator** kejadian A adalah variabel yang bernilai 1 apabila A benar dan 0 jika tidak:
+
+```math
+I_A(\omega)=
+\begin{cases}1,&\omega\in A,\\0,&\omega\notin A.\end{cases}
+```
+
+Kata indikator berasal dari Latin *indicare*, menunjukkan. Kita dapat memakai indikator untuk mengubah pertanyaan logis menjadi penjumlahan.
+
+Jika A berarti panel pertama menyala dan B berarti panel kedua menyala, X sama dengan $I_A+I_B$. Identitas ini berlaku pada setiap hasil, tanpa membutuhkan independensi.
+
+Lebih lanjut, $I_{A^c}=1-I_A$ dan $I_{A\cap B}=I_AI_B$. Uji empat kemungkinan status A,B untuk membuktikan kedua identitas. Kita akan memakai fakta ini ketika menghitung rata-rata pada bagian selanjutnya.
+
+#### RDI11.02 — Distribusi gabungan, independensi dan transformasi
+
+Dua variabel X,Y pada ruang sampel yang sama dapat dicatat bersamaan. Distribusi gabungannya menyatakan peluang setiap pasangan nilai.
+
+Misalkan empat hasil berurutan $00,01,10,11$ mempunyai bobot $1/8,1/4,3/8,1/4$. X adalah nilai pertama, Y nilai kedua. Peluang marginal X=1 adalah $3/8+1/4=5/8$. Peluang marginal Y=1 adalah $1/4+1/4=1/2$.
+
+Marginal diperoleh dengan menjumlahkan terhadap nilai variabel lainnya, misalnya
+
+```math
+P(X=x)=\sum_yP(X=x,Y=y).
+```
+
+X dan Y independen jika, untuk semua nilai x,y,
+
+```math
+P(X=x,Y=y)=P(X=x)P(Y=y).
+```
+
+Pada contoh, massa pasangan (1,1) adalah $1/4$, sedangkan hasil kali marginal $5/16$. Jadi tidak independen.
+
+Distribusi gabungan menentukan distribusi fungsi dari kedua variabel. Misalnya $Z=X+Y$ memiliki peluang $P(Z=0)=1/8$, $P(Z=1)=5/8$, $P(Z=2)=1/4$.
+
+Untuk fungsi g dan variabel diskret X, peluang transformasi diperoleh dengan mengumpulkan semua praimaj:
+
+```math
+P(g(X)=u)=\sum_{x:g(x)=u}P(X=x).
+```
+
+Praimaj adalah himpunan input yang menghasilkan keluaran tertentu; awalan *pra-* berarti sebelum. Transformasi tidak harus satu-satu. Misalnya $g(x)=x^2$ menyatukan nilai x dan −x.
+
+Fungsi dari dua variabel independen tetap independen apabila masing-masing hanya menggunakan salah satu variabel. Untuk X,Y independen:
+
+```math
+\begin{aligned}
+P(g(X)=u,h(Y)=v)
+&=\sum_{g(x)=u}\sum_{h(y)=v}P(X=x,Y=y)\\
+&=\left(\sum_{g(x)=u}P(X=x)\right)
+\left(\sum_{h(y)=v}P(Y=y)\right).
+\end{aligned}
+```
+
+Ini membuktikan klaim. Namun $g(X)$ dan $h(X)$ tidak otomatis independen; keduanya berbagi input X. Jika X adalah bit adil, X dan $1-X$ justru selalu berlawanan.
+
+Apabila dua variabel independen ditambahkan, formula distribusi jumlah disebut **konvolusi diskret**:
+
+```math
+P(X+Y=s)=\sum_xP(X=x)P(Y=s-x).
+```
+
+Konvolusi berasal dari Latin *convolvere*, menggulung bersama. Dalam kasus ini, kita menjumlahkan bobot untuk semua pasangan nilai dengan jumlah s. Tanpa independensi, gunakan massa gabungan, bukan hasil kali marginal.
+
+#### RDI11.03 — PMF, CDF dan dukungan
+
+**Probability mass function** (PMF), atau fungsi massa peluang, adalah fungsi $p_X(x)=P(X=x)$. Ia bernilai nonnegatif dan jumlah massa pada seluruh nilai diskret adalah 1. Istilah massa membedakannya dari kerapatan probabilitas kontinu; sebuah titik diskret dapat memiliki massa positif.
+
+**Dukungan** (*support*) diskret adalah himpunan nilai x dengan $p_X(x)\gt 0$. Himpunan nilai yang mungkin secara formal dapat lebih luas bila terdapat hasil dengan bobot nol.
+
+**Cumulative distribution function** (CDF), atau fungsi distribusi kumulatif, menjumlahkan massa sampai ke suatu batas.
+
+```math
+F_X(t)=P(X\leq t)=\sum_{x\leq t}p_X(x).
+```
+
+Kata kumulatif berasal dari Latin *cumulare*, menimbun. Untuk contoh X dengan nilai −1,2,4 dan massa $1/4,1/2,1/4$, CDF adalah
+
+```math
+F_X(t)=
+\begin{cases}
+0,&t\lt -1,\\
+1/4,&-1\leq t\lt 2,\\
+3/4,&2\leq t\lt 4,\\
+1,&4\leq t.
+\end{cases}
+```
+
+Perhatikan bahwa batas kiri inklusif: ketika t tepat sama dengan nilai diskret, massa di titik tersebut sudah dihitung.
+
+CDF tidak menurun, berada antara 0 dan 1, memiliki limit 0 pada arah negatif tak hingga dan 1 pada arah positif tak hingga. Sifat monoton berasal dari inklusi kejadian. Sifat limit berasal dari total massa satu.
+
+CDF bersifat kontinu dari kanan: apabila $t_n$ turun menuju t, kejadian $X\leq t_n$ turun menuju $X\leq t$. Pada distribusi diskret, massa bagian yang tersisa dapat dibuat kecil dengan mengambil kumpulan hingga yang massanya mendekati 1; maka peluangnya ikut turun menuju $F_X(t)$.
+
+Lompatan pada titik x adalah massa di titik tersebut:
+
+```math
+p_X(x)=F_X(x)-F_X(x^-).
+```
+
+Di sini $F_X(x^-)$ adalah limit dari kiri. Contohnya pada titik 2, massa $3/4-1/4=1/2$.
+
+Dua variabel pada ruang sampel berbeda dapat memiliki PMF dan CDF yang sama. Misalnya bit adil dari sebuah koin ideal dan indikator apakah sebuah pilihan seragam dari empat label berada pada dua label awal. Distribusi yang sama tidak membuktikan mekanisme fisiknya sama.
+
+#### RDI11.04 — Bernoulli, uniform diskret dan binomial
+
+Variabel **Bernoulli** dinamai dari Jacob Bernoulli. Di sini konvensi kita adalah X=1 untuk sukses, X=0 untuk gagal, dengan parameter $p=P(X=1)$. Maka $P(X=0)=1-p$.
+
+Parameter p berada dalam interval tertutup [0,1]. Parameter 0 dan 1 menghasilkan variabel konstan. Sebagian buku memilih label atau parameter terbalik; selalu baca definisinya.
+
+Distribusi **uniform diskret** memberi massa yang sama kepada seluruh n nilai yang berbeda pada dukungannya. Masing-masing bermassa $1/n$. Nama uniform berkaitan dengan bentuk yang sama (*uniformis* dalam Latin).
+
+Misalkan kita mempunyai n percobaan Bernoulli independen dengan parameter p yang sama. Jumlah sukses $S=X_1+\cdots+X_n$ berdistribusi binomial.
+
+```math
+P(S=k)=\binom nkp^k(1-p)^{n-k},\qquad 0\leq k\leq n.
+```
+
+Kata binomial berarti dua suku; identitas normalisasi berasal dari teorema binomial. Pembuktiannya: setiap konfigurasi k sukses mempunyai massa $p^k(1-p)^{n-k}$, dan ada $\binom nk$ konfigurasi seperti itu. Dengan menjumlahkan semua k, kita mendapat $(p+(1-p))^n=1$.
+
+Pada p=0, semua massa terkumpul di 0; pada p=1, di n. Ini menghindari kebingungan jika notasi $0^0$ muncul pada rumus batas.
+
+Contoh: empat pesan diperiksa independen, dengan peluang masing-masing bertanda T sebesar $1/4$. Peluang tepat dua T adalah
+
+```math
+\binom42\left(\frac14\right)^2
+\left(\frac34\right)^2=\frac{27}{128}.
+```
+
+Peluang setidaknya satu T adalah komplemen dari tidak ada T: $1-(3/4)^4=175/256$.
+
+Jika parameter berbeda atau percobaan tidak independen, distribusi jumlah tidak otomatis binomial. Contoh ekstrem: empat bit selalu sama. Masing-masing Bernoulli adil tetapi jumlah hanya 0 atau 4, bukan binomial dengan n=4 dan p=1/2.
+
+#### RDI11.05 — Ambang acak dan perbandingan distribusi
+
+Terkadang variabel acak digunakan sebagai bagian dari prosedur keputusan, bukan sekadar sesuatu yang diamati.
+
+Pertimbangkan dua angka integer tersembunyi yang berbeda, L dan H, dengan $0\leq L\lt H\leq n$. Algoritma hendak menentukan apakah angka yang diperlihatkan adalah yang lebih tinggi. Satu dari kedua angka diperlihatkan dengan peluang sama. Kita juga memilih ambang T secara seragam dari n bilangan setengah-integer $1/2,3/2,\ldots,n-1/2$.
+
+Prosedur: jika angka yang terlihat melampaui T, duga bahwa ia adalah H; jika tidak, duga bahwa ia adalah L.
+
+Jika T berada di antara L dan H, dugaan selalu tepat. Terdapat H−L ambang semacam itu. Kalau T berada di luar interval, dugaan tepat hanya ketika angka yang kebetulan diperlihatkan sesuai dengan arah keputusan; peluangnya 1/2.
+
+Dengan hukum peluang total:
+
+```math
+P(\text{tepat})=\frac{H-L}{n}+
+\frac12\left(1-\frac{H-L}{n}\right)
+=\frac12+\frac{H-L}{2n}.
+```
+
+Contoh, n=8, L=2, H=5. Peluang tepat adalah $1/2+3/16=11/16$.
+
+Algoritma memberikan lebih dari 1/2 pada setiap pasangan tetap, dengan asumsi pilihan angka yang terlihat adil dan ambang independen darinya. Kesimpulan tidak berlaku jika sumber observasi sengaja memilih angka setelah mengetahui ambang.
+
+Ini bukan pengetahuan pasti bahwa angka yang tidak terlihat lebih besar atau lebih kecil. Ini adalah batas performa rata-rata pada mekanisme acak yang dinyatakan.
+
+Epistemologi: distribusi massa adalah objek matematis, ditentukan oleh model. Kesamaan distribusi dapat dibuktikan dengan menyamakan PMF. Klaim bahwa perangkat fisik mengikuti distribusi tertentu membutuhkan pemeriksaan mekanisme atau pengukuran.
+
+#### Latihan berjenjang
+
+**1.** Dua bit independen adil. X menghitung nilai 1. Tulis X untuk semua hasil.
+
+**2.** Pada 1, cari $P(X=1)$.
+
+**3.** X adalah indikator kejadian A dengan $P(A)=0.3$. Tulis PMF.
+
+**4.** Jika A,B keduanya terjadi, cari $I_A+I_B$ dan $I_AI_B$.
+
+**5.** Tulis indikator gabungan A,B menggunakan indikator masing-masing.
+
+**6.** Pada 3, cari distribusi $1-X$.
+
+**7.** Empat hasil seragam diberi nilai X=2,2,5,7. Cari dukungan dan massa.
+
+**8.** X bernilai −2,0,2 dengan peluang 0.2,0.3,0.5. Cari distribusi $X^2$.
+
+**9.** Pada 8, cari distribusi $X+1$.
+
+**10.** Berikan dua variabel pada ruang sampel berbeda dengan distribusi Bernoulli adil.
+
+**11.** Massa gabungan 00,01,10,11 adalah 0.1,0.2,0.3,0.4. Cari kedua marginal nilai 1.
+
+**12.** Pada 11, apakah kedua variabel independen?
+
+**13.** Pada 11, cari distribusi jumlah.
+
+**14.** Dua variabel independen Bernoulli dengan p=0.3 dan q=0.6. Cari massa pasangan 11.
+
+**15.** Pada 14, cari massa 00.
+
+**16.** Pada 14, cari peluang jumlah 1.
+
+**17.** X dan Y independen uniform pada $\{1,2\}$. Cari distribusi XY.
+
+**18.** X dan Y independen uniform pada $\{1,2,3\}$. Cari peluang jumlah 4.
+
+**19.** Jika X,Y independen, jelaskan mengapa $X^2$ dan $3Y+7$ independen.
+
+**20.** Berikan noncontoh independensi X dan transformasinya.
+
+**21.** Massa X pada 0,2,3 adalah 0.25,0.25,0.5. Cari $F_X(1)$.
+
+**22.** Pada 21, cari $F_X(2)$ dan $F_X(2^-)$.
+
+**23.** Pada 21, cari $P(1\lt X\leq3)$.
+
+**24.** Jika CDF melompat dari 0.3 ke 0.8 di 5, cari massa 5.
+
+**25.** Dapatkah CDF bernilai 0.6 di 0 tetapi 0.5 di 1?
+
+**26.** CDF bernilai 0 sebelum 1, 0.4 pada $1\leq t\lt 3$, lalu 1 setelah dan termasuk 3. Tulis PMF.
+
+**27.** Untuk variabel konstan 7, tulis CDF.
+
+**28.** Sebuah variabel memiliki nilai 0,1,2 dengan massa 1/2,0,1/2. Cari dukungan.
+
+**29.** Massa pada integer positif adalah $2^{-k}$. Apakah memenuhi normalisasi?
+
+**30.** Pada 29, hitung $P(X\gt 3)$.
+
+**31.** Bernoulli p=0.65. Cari peluang gagal.
+
+**32.** Uniform pada 10 bilangan berbeda. Cari massa setiap nilai.
+
+**33.** Binomial n=5,p=1/2. Cari peluang semua sukses.
+
+**34.** Pada 33, cari peluang tepat dua sukses.
+
+**35.** Pada 33, cari peluang setidaknya satu sukses.
+
+**36.** Binomial n=4,p=0.2. Cari peluang tepat satu sukses.
+
+**37.** Pada 36, cari peluang tidak sukses.
+
+**38.** Binomial n=3,p=1. Cari dukungan.
+
+**39.** Tiga bit selalu sama tetapi marginal adil. Apakah jumlah binomial?
+
+**40.** Buktikan normalisasi binomial dengan teorema binomial.
+
+**41.** Dua Bernoulli independen parameter 0.2 dan 0.8. Cari distribusi jumlah.
+
+**42.** Pada prosedur ambang, n=10,L=2,H=8. Cari peluang tepat.
+
+**43.** n=20,L=6,H=7. Cari peluang tepat.
+
+**44.** n=12,L=0,H=12. Cari peluang tepat.
+
+**45.** Dengan prosedur ambang, untuk n tetap, pasangan mana yang memberi keuntungan terkecil di atas 1/2?
+
+**46.** Jika ambang selalu berada di bawah L, berapa peluang tepat?
+
+**47.** Jika ambang selalu berada antara L dan H, berapa peluang tepat?
+
+**48.** Jelaskan perlunya angka yang diperlihatkan dipilih secara adil.
+
+**49.** Dapatkah dua variabel dengan PMF sama mempunyai ketergantungan berbeda pada variabel ketiga?
+
+**50.** Jika X,Y marginal sama, apakah pasti X=Y pada setiap hasil?
+
+#### Kunci latihan
+
+**1.** 00→0,01→1,10→1,11→2.
+
+**2.** $1/2$.
+
+**3.** Massa 1=0.3, 0=0.7.
+
+**4.** 2 dan 1.
+
+**5.** $I_A+I_B-I_AI_B$.
+
+**6.** Massa 1=0.7, 0=0.3.
+
+**7.** Dukungan $\{2,5,7\}$, massa $1/2,1/4,1/4$.
+
+**8.** Massa 0=0.3, 4=0.7.
+
+**9.** Nilai −1,1,3; massa 0.2,0.3,0.5.
+
+**10.** Satu hasil koin ideal; indikator label pertama dari dua label seragam.
+
+**11.** X=1 bermassa 0.7; Y=1 bermassa 0.6.
+
+**12.** Tidak, $P(11)=0.4$ berbeda dari $0.7(0.6)=0.42$.
+
+**13.** Massa 0=0.1,1=0.5,2=0.4.
+
+**14.** 0.18.
+
+**15.** $0.7(0.4)=0.28$.
+
+**16.** $0.3(0.4)+0.7(0.6)=0.54$.
+
+**17.** Massa 1=1/4,2=1/2,4=1/4.
+
+**18.** Tiga dari sembilan pasangan, $1/3$.
+
+**19.** Gunakan pengelompokan praimaj independen: setiap pasangan massa hasil kali dan penjumlahan terpisah menjadi hasil kali jumlah.
+
+**20.** X bit adil, Y=X; massa pasangan 11 adalah 1/2, bukan 1/4.
+
+**21.** 0.25.
+
+**22.** 0.5 dan 0.25.
+
+**23.** $0.25+0.5=0.75$.
+
+**24.** 0.5.
+
+**25.** Tidak, CDF tidak menurun.
+
+**26.** Massa 1=0.4, 3=0.6.
+
+**27.** Nol sebelum 7, satu sejak 7.
+
+**28.** $\{0,2\}$.
+
+**29.** Ya, deret geometri jumlahnya 1.
+
+**30.** $\sum_{k=4}^{\infty}2^{-k}=1/8$.
+
+**31.** 0.35.
+
+**32.** $1/10$.
+
+**33.** $1/32$.
+
+**34.** $\binom52/32=5/16$.
+
+**35.** $31/32$.
+
+**36.** $4(0.2)(0.8)^3=0.4096$.
+
+**37.** $(0.8)^4=0.4096$.
+
+**38.** $\{3\}$.
+
+**39.** Tidak; hanya 0 dan 3 mungkin.
+
+**40.** $\sum_{k=0}^n\binom nk p^k(1-p)^{n-k}=(p+1-p)^n=1$; parameter ujung ditangani sebagai distribusi konstan.
+
+**41.** Massa 0=0.16,2=0.16,1=0.68.
+
+**42.** $1/2+6/20=0.8$.
+
+**43.** $1/2+1/40=21/40$.
+
+**44.** 1.
+
+**45.** Pasangan bertetangga, selisih 1, karena keuntungan tepat $(H-L)/(2n)$.
+
+**46.** 1/2; prosedur selalu menduga angka terlihat adalah H.
+
+**47.** 1.
+
+**48.** Di luar interval, keputusan sudah tetap arahnya. Jika observasi tidak adil, peluang angka yang sesuai tidak lagi pasti 1/2.
+
+**49.** Ya. X,Y,Z bit; ambil X=Z dan Y independen dari Z, seluruhnya marginal adil.
+
+**50.** Tidak. Dua bit independen adil memiliki marginal sama tetapi berbeda dengan peluang 1/2.
+
+#### Evaluasi mandiri
+
+**E1.** Tiga bit adil independen. Cari PMF jumlah dan CDF pada t=1.
+
+**E2.** X memiliki massa $1/8,3/8,1/2$ pada −2,1,2. Tentukan PMF $X^2$.
+
+**E3.** X,Y bit dengan marginal 1/2 masing-masing, dan massa 11=0.1. Cari massa pasangan lain dan uji independensi.
+
+**E4.** X,Y independen uniform pada 1,2,3,4. Cari peluang jumlah 5 dan jumlah setidaknya 7.
+
+**E5.** CDF di titik 1,2,5 bernilai 0.2,0.7,1, konstan di antara titik dan nol sebelum 1. Cari PMF dan peluang X melebihi 2.
+
+**E6.** Buktikan $I_{A\cup B}=I_A+I_B-I_AI_B$.
+
+**E7.** Binomial n=6,p=1/3. Hitung peluang tepat dua sukses.
+
+**E8.** Pada E7, cari peluang setidaknya satu sukses.
+
+**E9.** Prosedur ambang dengan n=16 dan pasangan 3,11. Hitung peluang tepat, lalu jelaskan bagaimana aturan observasi yang bergantung pada T dapat merusak bukti.
+
+**E10.** Jelaskan perbedaan kesamaan PMF dengan kesamaan variabel, dan berikan pasangan variabel yang memenuhi satu tetapi tidak yang lain.
+
+#### Pembahasan evaluasi
+
+**E1.** PMF 0,1,2,3 berturut-turut $1/8,3/8,3/8,1/8$. CDF di 1 adalah 1/2.
+
+**E2.** Massa 1 adalah $3/8$; massa 4 adalah $1/8+1/2=5/8$.
+
+**E3.** Massa 10=0.4,01=0.4,00=0.1. Hasil kali marginal 11 seharusnya 0.25; jadi tidak independen.
+
+**E4.** Jumlah 5 memiliki empat pasangan, peluang 1/4. Jumlah 7 atau 8 mempunyai tiga pasangan, peluang 3/16.
+
+**E5.** Lompatan CDF: massa 1=0.2,2=0.5,5=0.3. Peluang melebihi 2 adalah 0.3.
+
+**E6.** Jika tak satu pun terjadi, kedua ruas nol. Jika tepat satu terjadi, kedua ruas satu. Jika keduanya terjadi, ruas kanan $2-1=1$.
+
+**E7.** $\binom62(1/3)^2(2/3)^4=80/243$.
+
+**E8.** $1-(2/3)^6=665/729$.
+
+**E9.** $1/2+8/32=3/4$. Jika pengamat memilih angka terlihat setelah melihat ambang, ia dapat memilih L ketika ambang di bawah L, lalu prosedur selalu salah pada kasus itu. Kondisi pemilihan adil independen tidak lagi terpenuhi.
+
+**E10.** Kesamaan PMF menyamakan bobot nilai, bukan nilai pada setiap hasil. X bit adil dan Y=1−X memiliki PMF sama tetapi selalu berbeda.
+
+#### Sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 18 §§18.1–18.3, hlm. 739–750, keluarga soal terkait pada hlm. 772–788. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf). Massa diskret diistilahkan PMF untuk membedakannya dari densitas kontinu; parameter Bernoulli dinyatakan eksplisit karena konvensi penamaan nilai sukses pada sumber bisa berbeda. Semua contoh, tabel dan soal disusun asli.
 
 ## Referensi
 

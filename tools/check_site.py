@@ -7,7 +7,8 @@ from html.parser import HTMLParser
 
 root = Path(__file__).resolve().parents[1]
 site = root / "site"
-domains = ("basic-math", "precalculus", "calculus-1", "linear-algebra", "calculus-2", "principles-of-computation")
+from prepare_site import DOMAINS
+domains = tuple(slug for slug, _ in DOMAINS)
 assert (site / "index.html").is_file(), "Missing home page"
 for slug in domains:
     domain = site / slug / "index.html"
@@ -173,6 +174,15 @@ for chapter in pco.glob('ch*.md'):
 for asset in (pco / 'assets').glob('*.svg'):
     assert (site / 'principles-of-computation/assets' / asset.name).is_file()
 
+# Additional computing domains are active only when their source ledger exists.
+for slug, label in DOMAINS[6:]:
+    folder = root / 'books' / slug
+    assert (site / slug / 'coverage/index.html').is_file(), f'Missing {slug} coverage map'
+    assert f'href="{slug}/"' in home and f'href="{slug}/coverage/"' in home
+    for chapter in folder.glob('ch*.md'):
+        heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+        assert book.index('## '+label) < book.index('### '+heading)
+        assert (site / slug / chapter.stem / 'index.html').is_file()
 # The complete source manuscript is now intentionally NOT one giant HTML page.
 # Read the contents links inside the article, excluding the sidebar/navigation.
 class BookContentsParser(HTMLParser):

@@ -20,6 +20,7 @@ DOMAINS = (
     ("linear-algebra", "Linear Algebra"),
     ("calculus-2", "Calculus II"),
     ("principles-of-computation", "Principles of Computation"),
+    ("representation-and-discrete-math", "Representation of Information & Discrete Mathematics"),
 )
 SLOTS = {
     "ch00-02-arithmetic.md": "Bab 0.2 — Perkalian, pembagian, faktor dan bilangan prima",
@@ -113,9 +114,9 @@ def normalize_headings(text: str, slug: str, name: str, depth: int = 2) -> str:
 def make_book() -> str:
     parts = [
         "# Math-Machine — Naskah matematika dan komputasi monolitik",
-        "*Lima domain matematika selesai sesuai cakupan. Fase komputasi dimulai dari Principles of Computation.*",
+        "*Lima domain matematika dan Principles of Computation selesai sesuai peta. Fase komputasi berlanjut dengan representasi informasi dan matematika diskret.*",
         "[Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)",
-        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation. "
+        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics. "
         "Bagian yang belum ditulis diberi status yang eksplisit."
     ]
     for slug, label in DOMAINS:
@@ -253,6 +254,10 @@ def prepare_site(book: str) -> None:
             coverage = "books/principles-of-computation/COVERAGE.md"
             targets[coverage] = "principles-of-computation/coverage.md"
             items.insert(1, {"Audit unit Principles of Computation": targets[coverage]})
+        if slug not in {"basic-math", "precalculus", "calculus-1", "linear-algebra", "calculus-2", "principles-of-computation"}:
+            coverage = f"books/{slug}/COVERAGE.md"
+            targets[coverage] = f"{slug}/coverage.md"
+            items.insert(1, {f"Audit unit {label}": targets[coverage]})
         if slug == "basic-math":
             coverage = "books/basic-math/COVERAGE.md"
             targets[coverage] = "basic-math/coverage.md"
