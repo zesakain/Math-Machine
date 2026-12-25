@@ -200134,7 +200134,7 @@ Ketika U nol, $C=xy$. Semua loop dalam selesai karena nilai awal register mereka
 Pengurangan biasa pada bilangan asli bisa menghasilkan nilai di luar $\mathbb N$. Karena itu kita definisikan pengurangan terpotong:
 
 ```math
-x\mathbin{\dotminus}y=\max(x-y,0).
+x\ominusy=\max(x-y,0).
 ```
 
 Untuk menghitungnya, salin x dan y ke dua register sementara. Selama keduanya positif, kurangi keduanya satu. Jika salinan x nol terlebih dulu, hasil nol. Jika salinan y nol dulu, sisa salinan x adalah hasil.
@@ -200726,7 +200726,7 @@ Kesetaraan formal tidak membuktikan semua fenomena fisik dapat disimulasikan den
 9. Tentukan konfigurasi akhir COPY untuk A=4, B=T=0.
 10. Hitung penjumlahan 5+8 dengan invarian transfer salinan.
 11. Pada perkalian 3 kali 4, tulis pasangan (U,C) di setiap titik masuk loop.
-12. Hitung $2\dotminus5$ dan $8\dotminus3$.
+12. Hitung $2\ominus5$ dan $8\ominus3$.
 13. Bagi 17 oleh 5, tulis jejak (Q,R).
 14. Mengapa pemeriksaan komparasi perlu salinan?
 15. Hitung pangkat dua dengan x=4.
