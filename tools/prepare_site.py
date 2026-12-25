@@ -6,6 +6,7 @@ import json
 import posixpath
 import re
 import shutil
+import zipfile
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -158,6 +159,52 @@ def title(text: str) -> str:
     return first[2:]
 
 
+def make_book_index() -> str:
+    """Lightweight reading entry point; never render the whole book in one DOM."""
+    parts = [
+        "# Naskah utuh — daftar isi",
+        "Seluruh naskah tetap disusun menjadi satu file Markdown. Pilih bab di bawah untuk membaca dengan MathJax per halaman; browser tidak perlu merender seluruh buku sekaligus.",
+        "**[Unduh naskah utuh (.zip)](downloads/math-machine.zip)** · [Lihat sumber BOOK.md](https://github.com/zesakain/Math-Machine/blob/main/BOOK.md)",
+        "Arsip ZIP berisi BOOK.md, referensi, kurikulum, naskah kanonik, audit cakupan, dan diagram. Isi BOOK.md sama persis dengan monolit di repositori. Untuk membaca rumus secara offline gunakan Markdown viewer yang mendukung TeX/fenced math atau bangun situs dari repo.",
+    ]
+    for slug, label in DOMAINS:
+        entries = chapters(slug)
+        geo = geometry_chapters() if slug == "basic-math" else {}
+        parts.extend([f"## {label}", f"[Peta pembelajaran](books/{slug}/README.md) · {len(entries) + len(geo)} halaman naskah."])
+        ordinary = [key for key in entries if slug != "basic-math" or not is_bridge_chapter(key)]
+        if ordinary:
+            parts.append("\n".join(f"- [{title(read(entries[key]))}]({entries[key]})" for key in ordinary))
+        if geo:
+            parts.extend(["### High School Geometry", "[Peta geometri](books/basic-math/geometry/README.md)",
+                          "\n".join(f"- [{title(read(path))}]({path})" for path in geo.values())])
+        if slug == "basic-math":
+            bridge = [key for key in entries if is_bridge_chapter(key)]
+            if bridge:
+                parts.extend(["### Fondasi jembatan", "\n".join(f"- [{title(read(entries[key]))}]({entries[key]})" for key in bridge)])
+    parts.extend(["## Referensi", "[Register referensi](REFERENCES.md) · [Kurikulum](CURRICULUM.md)"])
+    return "\n\n".join(parts) + "\n"
+
+
+def write_offline_archive(book: str) -> None:
+    """Distribute the exact monolith and its relative links without making another HTML page."""
+    dest = DOCS / "downloads" / "math-machine.zip"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    paths = [ROOT / "CURRICULUM.md", ROOT / "REFERENCES.md"]
+    for slug, _ in DOMAINS:
+        paths.extend(p for p in (ROOT / "books" / slug).rglob("*")
+                     if p.is_file() and p.suffix in {".md", ".svg", ".json"})
+    with zipfile.ZipFile(dest, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        def add(name: str, data: bytes) -> None:
+            # Fixed timestamp and mode keep the archive deterministic.
+            info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+        add("BOOK.md", book.encode("utf-8"))
+        for path in sorted(paths):
+            add(path.relative_to(ROOT).as_posix(), path.read_bytes())
+
+
 def prepare_site(book: str) -> None:
     if DOCS.exists():
         shutil.rmtree(DOCS)  # Fixed, generated path only.
@@ -167,6 +214,7 @@ def prepare_site(book: str) -> None:
         "CURRICULUM.md": "curriculum.md",
         "REFERENCES.md": "references.md",
         "BOOK.md": "book.md",
+        "downloads/math-machine.zip": "downloads/math-machine.zip",
         "README.md": "index.md",
     }
     nav = [{"Beranda": "index.md"}]
@@ -224,20 +272,21 @@ def prepare_site(book: str) -> None:
                 items.append({'Fondasi jembatan': bridge_items})
         nav.append({label: items})
     nav.extend([{"Kurikulum": "curriculum.md"}, {"Referensi": "references.md"},
-                {"Naskah utuh": "book.md"}])
+                {"Naskah utuh – daftar isi": "book.md"}])
     for source, target in targets.items():
-        if source == "README.md":
+        if source in {"README.md", "downloads/math-machine.zip"}:
             continue
         if source.endswith(".svg"):
             destination = DOCS / target
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / source, destination)
             continue
-        content = book if source == "BOOK.md" else read(source)
+        content = make_book_index() if source == "BOOK.md" else read(source)
         content = rewrite_links(content, source, targets)
         # GitHub-native math fences become MathJax display equations via Arithmatex.
         content = MATH.sub(lambda m: "\n\n$$\n" + m[1].strip() + "\n$$\n\n", content)
         write(DOCS / target, content)
+    write_offline_archive(book)
     shutil.copytree(ROOT / "web" / "assets", DOCS / "assets")
     write(ROOT / "mkdocs.generated.yml",
           json.dumps({"INHERIT": "mkdocs.yml", "nav": nav}, ensure_ascii=False, indent=2) + "\n")

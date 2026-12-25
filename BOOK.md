@@ -126258,7 +126258,7 @@ Sebelum melanjutkan, pastikan Anda dapat menjelaskan perbedaan antara ruang masu
 
 Jika masih bingung antara keberadaan dan keunikan, ulangi latihan 39–42. Jika kesulitan menentukan bentuk hasil, ulangi latihan 9–16. Jika kesulitan memahami parameter, ulangi latihan 28–29 dan evaluasi E7–E9.
 
-### Bab LA 1.1 C — Evaluasi sistem linear dan struktur himpunan solusi
+### Bab 1.1 C — Evaluasi sistem linear dan struktur himpunan solusi
 
 Dalam Basic Math kita telah belajar memanipulasi persamaan. Pada Linear Algebra kita melangkah lebih jauh: mengapa eliminasi sah, bagaimana bentuk suatu himpunan solusi, dan bagaimana membaca sistem melalui kolom matriks.
 
@@ -128062,7 +128062,7 @@ Sebelum lanjut, jelaskan tiga invers operasi baris tanpa menghafal matriksnya. B
 
 Jika sering salah urutan, ulangi latihan 16–18 dan 34–37. Jika ragu apakah invers ada, ulangi latihan 3–7 dan 22–24. Jika terbiasa menganggap matriks seperti bilangan, ulangi latihan 40–42 dan E10.
 
-### Bab LA 2.1 C — Evaluasi aljabar matriks dan invers
+### Bab 2.1 C — Evaluasi aljabar matriks dan invers
 
 Matriks bukan hanya cara ringkas menulis sistem persamaan. Ia merupakan objek aljabar dengan dimensi, operasi dan syarat yang tidak selalu sama dengan bilangan biasa.
 
@@ -130352,7 +130352,7 @@ Sebelum melanjutkan, Anda harus dapat:
 
 Philip Korman, manuskrip lengkap 20 Agustus 2023 (R5b), §7.1 hlm. cetak 254–263, [naskah pada situs penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), mendukung LDU, LDL-transpos, minor awal, dan keluarga latihan 8–9. Naskah R5a berhenti di hlm. 191, sehingga halaman tersebut merupakan sumber tambahan resmi yang berbeda, bukan halaman dari berkas pengguna. Istilah minor utama terdepan dibuat eksplisit untuk membedakan dari minor utama sembarang. Kriteria Sylvester lengkap dijadwalkan pada bab definit positif; Hessian dan aplikasinya menunggu prasyarat kalkulus multivariabel. Analisis pembulatan, residual, dan latihan merupakan pengembangan orisinal; tidak ada klaim pengukuran waktu perangkat.
 
-### Bab LA 3.1 C — Evaluasi faktorisasi LU, pivoting dan struktur eliminasi
+### Bab 3.1 C — Evaluasi faktorisasi LU, pemilihan pivot dan struktur eliminasi
 
 Kita telah mengubah eliminasi dari prosedur yang dijalankan ulang menjadi representasi matriks yang menyimpan informasi proses tersebut. Evaluasi ini menuntut kita memahami syarat faktorisasi, membuktikan produk, dan menjelaskan mengapa pivoting serta urutan matriks penting.
 
@@ -132089,7 +132089,7 @@ Anda siap melanjutkan bila dapat memperluas atau mereduksi daftar basis dengan a
 
 Pernyataan umum dimensi kernel pada hlm. 70 dilengkapi bukti bahwa setiap arah bebas menghasilkan daftar bebas linear dan membentang. Pengelompokan koefisien pada contoh hlm. 72 perlu memasukkan kontribusi $c_4$ bersama $c_5$ pada koefisien kolom keempat. Pernyataan hlm. 73 tentang komponen terakhir ruang kolom dijelaskan sebagai keberadaan vektor dengan komponen berbeda, bukan sifat semua vektor. Ruang baris, rank produk/Sylvester, dan identitas irisan dengan kernel pangkat kedua diperdalam secara orisinal dengan bukti. Semua contoh dan latihan disusun baru.
 
-### Bab LA 4.1 C — Evaluasi basis, subruang, kernel dan rank
+### Bab 4.1 C — Evaluasi basis, subruang, kernel dan rank
 
 Pada bab awal, sistem persamaan terlihat seperti pekerjaan menghilangkan variabel. Sekarang kita dapat melihat struktur yang tersembunyi: mana arah yang benar-benar baru, berapa dimensi ruang, dan berapa derajat kebebasan yang hilang ketika sebuah matriks bekerja.
 
@@ -134367,7 +134367,7 @@ Dua koreksi sumber utama perlu dicatat: soal hlm. 101 mengenai singularitas adju
 
 Bukti kedua sisi identitas adjugat, komplemen Schur, orientasi dan kendala degenerasi diperkuat secara eksplisit. Contoh, soal latihan, dan evaluasi merupakan naskah orisinal. Cakupan LA05.08–LA05.13.
 
-### Bab LA 5.1 C — Evaluasi determinan, adjugate, orientasi dan blok matriks
+### Bab 5.1 C — Evaluasi determinan, adjugat, orientasi dan blok matriks
 
 Determinan menghubungkan operasi matriks dengan satu bilangan yang memiliki informasi kuat: invertibilitas, orientasi dan skala volume. Tetapi sifatnya bukan sifat penjumlahan bilangan biasa, dan rumus matriks blok tidak dapat ditebak hanya dari pola 2×2 skalar.
 
@@ -136630,7 +136630,7 @@ Jika jumlah koefisien berbeda dari 1, suku translasi pada kedua ruas berbeda seb
 
 Dekomposisi idempoten, kondisi simetri proyeksi, proyeksi miring umum, derivasi koordinat homogen serta pembuktian isometri affine adalah penguatan orisinal berdasarkan teori linear dan geometri yang tersedia. Tidak ada asumsi penggunaan perangkat lunak atau sistem grafis khusus. Seluruh contoh, latihan, dan evaluasi dibuat baru. Cakupan LA06.06–LA06.09.
 
-### Bab LA 6.1 C — Evaluasi transformasi linear dan perubahan basis
+### Bab 6.1 C — Evaluasi transformasi linear dan perubahan basis
 
 Satu transformasi dapat memiliki banyak matriks representasi, karena matriks selalu bergantung pada pilihan koordinat. Tujuan evaluasi ini adalah membedakan objek geometris, koordinat vektor, matriks operator, serta perubahan basis. Kita juga akan menguji kapan suatu translasi atau peta affine dapat dituliskan sebagai matriks homogen.
 
@@ -138590,7 +138590,7 @@ Sebelum lanjut, jelaskan mengapa nilai eigen berulang tidak otomatis menghalangi
 
 Untuk aplikasi pangkat dan akar, bedakan rumus yang memerlukan basis eigen lengkap dari teorema Cayley–Hamilton yang tidak memerlukan asumsi tersebut. Ulangi E6 dan E10 untuk menguatkan dua bukti terpenting bagian ini.
 
-### Bab LA 7.1 C — Evaluasi eigenvalue, eigenspace dan diagonalization
+### Bab 7.1 C — Evaluasi nilai eigen, ruang eigen dan diagonalisasi
 
 Eigenvalue dan eigenvector memberi cara memilih arah yang sederhana di bawah suatu transformasi. Jika tersedia basis eigenvector yang lengkap, matriks menjadi diagonal dalam koordinat tersebut. Akan tetapi, tidak setiap matriks dapat didiagonalkan dan pilihan field (real atau kompleks) penting.
 
@@ -140833,7 +140833,7 @@ Naskah ini memperkuat hasil sumber dengan bukti keberadaan basis ortonormal seca
 
 Seluruh contoh dan latihan disusun secara orisinal. Cakupan LA08.06–LA08.09. Gram–Schmidt secara algoritmik, QR, kuadrat terkecil dan pembahasan stabilitas numerik merupakan materi lanjutan.
 
-### Bab LA 8.1 C — Evaluasi produk dalam, ortogonalitas dan proyeksi
+### Bab 8.1 C — Evaluasi produk dalam, ortogonalitas dan proyeksi
 
 Sebelumnya, arah dan panjang vektor sudah muncul dari geometri. Sekarang kita menggunakan produk dalam untuk membuktikan independensi, penguraian ruang, pencarian jarak terdekat, dan syarat keberadaan solusi melalui ruang orthogonal.
 
@@ -143069,7 +143069,7 @@ Perluasan ke rank rendah, keunikan hasil prediksi dan residual tetapi tidak sela
 
 Cakupan bagian ini LA09.08–LA09.10. Pseudoinvers formal, analisis stabilitas numerik tingkat lanjut, regresi statistik dan optimasi nonlinear belum menjadi pokok bahasan. Evaluasi terpadu bab Gram–Schmidt, QR, transformasi ortogonal, Hadamard dan kuadrat terkecil mengikuti pada LA09.11.
 
-### Bab LA 9.1 C — Evaluasi Gram–Schmidt, QR dan least squares
+### Bab 9.1 C — Evaluasi Gram–Schmidt, QR dan kuadrat terkecil
 
 Basis orthogonal menyederhanakan proyeksi, tetapi matriks awal sering tidak mempunyai kolom-kolom orthogonal. Gram–Schmidt membuat arah orthogonal secara bertahap tanpa mengubah span setiap awalan keluarga. QR mencatat perubahan itu dalam bentuk matriks. Least squares menggunakan proyeksi ke ruang kolom untuk menyelesaikan masalah yang mungkin tidak konsisten.
 
@@ -145853,7 +145853,7 @@ Sebelum melanjutkan, Anda harus dapat:
 
 Philip Korman, manuskrip lengkap 20 Agustus 2023 (R5b), §7.5 hlm. cetak 288–291, [naskah resmi penulis](https://homepages.uc.edu/~kormanp/Text1.pdf), diperiksa bersama bagian dan latihan yang relevan. Sumber pada hlm. 288 menyatakan $B^{-1}A$ simetris, padahal tidak selalu; bukti di sini memakai matriks simetris yang serupa $B^{-1/2}AB^{-1/2}$. Hlm. 289–290 membahas Rayleigh tergeneralisasi dalam dimensi dua dengan nilai eigen berbeda; perluasan pada semua dimensi hingga dan nilai berulang dibuktikan secara eksplisit dengan basis lengkap $B$-ortonormal. Hlm. 291 latihan 3 perlu menyebut vektor tak nol pada keluarga $B$-ortogonal, dan latihan 4 mengenai persamaan $B^{-1}x=\lambda A^{-1}x$ dikaitkan dengan resiprokal spektrum $BA^{-1}$ dengan kedua matriks invertibel, bukan disamakan dengan resiprokal spektrum pasangan $(A,B)$. Materi permukaan dan kelengkungan pada hlm. 284–291 tidak dianggap selesai; aplikasi itu memerlukan prasyarat diferensial multivariabel yang ditempatkan pada jembatan kalkulus. Semua contoh dan latihan dirancang baru, dengan bukti aljabar dan pemeriksaan eksak.
 
-### LA 10.1 D — Evaluasi spektral, SVD dan bentuk kuadratik
+### Bab 10.1 D — Evaluasi spektral, SVD dan bentuk kuadratik
 
 Cobalah dahulu tanpa melihat pembahasan. Tuliskan ruang vektor yang digunakan dan hipotesis dari setiap teorema. Di sini, sebuah jawaban yang benar secara numerik tetapi memakai teorema yang tidak berlaku belum dianggap benar.
 
@@ -146855,7 +146855,7 @@ Tiga ketelitian pada sumber: ruang $P_n$ harus mencakup derajat paling tinggi $n
 
 Inner product fungsi, Gram–Schmidt polinomial, Legendre dan Rodrigues pada hlm. 186–187 serta 190–191 merupakan bagian tersendiri setelah dasar aljabar abstrak ini. Bab sekarang tidak mengklaim seluruh §5.7 selesai.
 
-### LA 11.1 B — Produk dalam fungsi, Legendre dan pendekatan ortogonal
+### Bab 11.1 B — Produk dalam fungsi, Legendre dan pendekatan ortogonal
 
 Sebelumnya kita memandang polinomial sebagai vektor melalui koefisiennya. Hari ini kita akan mengukur kemiripan berdasarkan nilai fungsi di suatu interval, bukan sekadar kemiripan antar-koefisien.
 
@@ -147527,7 +147527,7 @@ Anda siap ke evaluasi integratif jika dapat melakukan Gram–Schmidt pada tiga p
 
 Sumber utama R5a Philip Korman, *Lectures on Linear Algebra and its Applications*, versi pengguna 15 Agustus 2023, §5.7 hlm.184–191 (khususnya hlm.186–187 dan latihan hlm.190–191). R5a §5.6 hlm.173–184 memasok bukti matriks Hilbert definit positif (hlm.184). Source lengkap aktual telah dibaca; keluarga latihan norma, Gram–Schmidt, proyeksi dan Rodrigues seluruhnya tercakup dengan soal berbeda. R5c koreksi resmi penulis dan konsistensi internal §5.7 menetapkan normalisasi Legendre pada $1$. Bukti norma kuadrat umum, bobot, proyeksi terbaik dan batas fungsi tak kontinu ialah pengayaan yang diturunkan secara eksplisit. Materi ruang abstrak dan transformasi polinomial/matriks berada pada bagian A, sedangkan integrasi parsial umum dan deret takhingga masih milik Calculus II.
 
-### LA 11.1 C — Evaluasi ruang abstrak dan polinomial ortogonal
+### Bab 11.1 C — Evaluasi ruang abstrak dan polinomial ortogonal
 
 Matriks hanyalah salah satu jenis objek yang bisa berada dalam ruang vektor. Polinomial juga dapat memiliki basis, koordinat, proyeksi dan jarak. Evaluasi ini menguji kemampuan menggunakan struktur abstrak tanpa keliru memperlakukan semua objek sebagai kolom real standar.
 
@@ -150454,7 +150454,7 @@ Pembuktian, contoh matriks, eksperimen angka, kontra contoh SPD dan latihan ditu
 
 Kita menggunakan konstruksi Jordan hingga untuk membuktikan masalah nilai awal homogen koefisien konstan, bukan mengambil bukti konvergensi deret eksponensial secara diam-diam. Deret matriks umum, analisis konvergensinya, metode sinus/eksponensial melalui deret, sistem nonhomogen dan koefisien variabel tetap menjadi materi Kalkulus II. Latihan pemrograman sumber secara eksplisit ditunda, sementara matematika algoritme dan keluarga latihan terkait sudah dipelajari.
 
-### LA 12.1 D — Evaluasi Jordan, sistem diskret dan batas model kontinu
+### Bab 12.1 D — Evaluasi Jordan, sistem diskret dan batas model kontinu
 
 Di bab ini kita bergerak dari matriks yang mempunyai basis eigen menuju matriks yang tidak memilikinya. Fokusnya adalah struktur aljabar; pangkat matriks, recurrence dan solusi eksplisit terbatas dapat dipahami tanpa implementasi komputer.
 
@@ -151370,7 +151370,7 @@ Jika Anda dapat menjelaskan perbedaan representasi koordinat dengan transformasi
 
 Jangan melompati batas antara bukti aljabar yang kita selesaikan di sini dan teorema kalkulus yang masih harus dibuktikan. Kekuatannya justru terletak pada pemisahan yang jelas: kita sudah mengetahui bagaimana mengolah data matriks lokal, sebelum mempelajari bagaimana turunan menghasilkan data tersebut dari suatu fungsi atau permukaan.
 
-### LA 13.1 B — Audit teorema dan batas penggunaan
+### Bab 13.1 B — Audit teorema dan batas penggunaan
 
 Selesainya satu rangkaian materi tidak berarti seluruh teorema dapat dipakai tanpa syarat. Bab penutup ini membuat daftar pertanyaan yang harus Anda ajukan sebelum menggunakan hasil linear algebra.
 
@@ -151585,7 +151585,7 @@ Gerbang sebelum evaluasi akhir: pilih setidaknya satu counterexample buatan send
 
 Kredit: audit aktual R5a Ch1–5 dan R5b Ch6–7 dalam cakupan aljabar, serta R5c koreksi penulis. R8 geometri merupakan prasyarat yang telah dituntaskan pada Basic Math. Seluruh rumusan audit dan counterexample di sini merupakan sintesis orisinal. Ledger mencatat cakupan naskah, bukan jaminan bahwa pembaca sudah menguasai semua materi atau bahwa seluruh bagian kalkulus dalam R5b selesai.
 
-### LA 13.1 C — Gerbang akhir Linear Algebra
+### Bab 13.1 C — Gerbang akhir Linear Algebra
 
 Ini adalah ujian integratif terhadap tiga belas bab LA-v1. Tujuannya menguji kemampuan memilih teorema yang tepat, menghitung dengan verifikasi, dan menjelaskan mengapa suatu hipotesis diperlukan.
 
@@ -151999,7 +151999,7 @@ Kredit: R5a Korman, *Lectures on Linear Algebra and its Applications*, versi pen
 
 [Peta domain](books/calculus-2/README.md)
 
-### 1.1 A. Kuadratur numerik: dari taksiran menuju jaminan galat
+### Bab 1.1 A — Kuadratur numerik: dari taksiran menuju jaminan galat
 
 Integral tertentu sudah dipelajari dalam Kalkulus I. Sekarang kita menghadapi masalah yang berbeda: bagaimana menghitung nilainya apabila antiturunannya tidak diketahui, atau apabila kita hanya memiliki tabel pengukuran?
 
@@ -152596,7 +152596,7 @@ Kerjakan dengan pecahan eksak bila memungkinkan. Tulis simpul, lebar, dan satuan
 
 **Catatan sumber dan batas cakupan.** R6 hlm. 83–102 juga mengulang jumlah Riemann, FTC, integral bertanda, dan antiturunan; materi tersebut sudah dibuktikan dalam Kalkulus I dan di sini dipakai, bukan dihitung lagi sebagai bab baru. R4 soal 47–49 memberi dasar galat dengan interpolasi dan Rolle, termasuk interpolasi kubik Hermite yang mempertahankan bobot Simpson. Metode titik tengah orde dua, partisi tak seragam, analisis pembulatan, dan contoh ketidakmungkinan sertifikat dari sampel terbatas merupakan pengayaan asli. Integral tak wajar belum dikerjakan dalam bab ini.
 
-### CII 1.1 B — Gerbang kesiapan dan evaluasi kuadratur
+### Bab 1.1 B — Gerbang kesiapan dan evaluasi kuadratur
 
 Calculus II tidak dimulai dengan menghafal lebih banyak antiturunan. Kita perlu dapat memperkirakan hasil integral, menyatakan batas galat dan menentukan kapan sebuah rumus tidak sah. Evaluasi ini juga membantu Anda menemukan bagian Calculus I yang perlu diulang tanpa mengulang seluruh buku.
 
@@ -154187,7 +154187,7 @@ Jika dua pertanyaan terakhir masih sulit, ulangi latihan 27–30 dan 33–45. Ja
 
 Semua contoh, pertanyaan dan pembahasan pada bagian ini disusun ulang secara mandiri. Cakupan bagian ini adalah CII02.06–08.
 
-### CII 2.1 C — Evaluasi strategi substitusi
+### Bab 2.1 C — Evaluasi strategi substitusi
 
 Substitusi bukan aturan yang mengizinkan kita mengganti huruf dengan bebas. Ia adalah cara membaca aturan rantai secara terbalik, atau mengubah koordinat integral pada cabang yang sah. Evaluasi ini menguji metode dan batasnya.
 
@@ -154438,7 +154438,7 @@ Target minimal 77 dari 96 poin serta 17 dari 24 pada tiap kelompok. Sebelum lulu
 
 Kredit R6 Zegarelli, *Calculus II For Dummies*, 2008, Bab 4–5 hlm.105–134; R4 Spivak, *Calculus*, edisi keempat Ch19 hlm.363–388; R3 Thompson–Gardner, *Calculus Made Easy*, XX hlm.227–234. Semua soal dan pembahasan adalah orisinal, termasuk domain absolut dan cabang inverse trig, substitusi bertingkat, missing factors dan contoh integral improper. Pendalaman integral tak wajar dan hiperbolik sistematis tetap pada bab yang sesuai.
 
-### 3.1 A. Integrasi parsial — membalik aturan hasil kali
+### Bab 3.1 A — Integrasi parsial — membalik aturan hasil kali
 
 Pernahkah kita mencoba mencari antiturunan dari $x e^x$? Kita mengenal antiturunan $x$ dan $e^x$ secara terpisah. Tetapi mengalikan kedua antiturunan tidak mengembalikan fungsi semula.
 
@@ -155746,7 +155746,7 @@ Jangan menghafal rumus tambahan sebelum dapat menjawab pertanyaan tersebut denga
 
 Seluruh contoh, latihan dan evaluasi ditulis secara mandiri. Bagian ini mencakup CII03.05–08.
 
-### CII 3.1 C — Evaluasi integrasi parsial dan pembatalan osilasi
+### Bab 3.1 C — Evaluasi integrasi parsial dan pembatalan osilasi
 
 Integrasi parsial memindahkan turunan dari satu faktor ke faktor lain. Ia berguna jika pemindahan itu membuat masalah lebih sederhana atau menghasilkan identitas yang dapat diselesaikan. Tidak berarti pilihan pertama selalu berhasil.
 
@@ -156809,7 +156809,7 @@ Semua contoh, turunan, penjelasan dan latihan disusun orisinal. Koreksi penting:
 
 Substitusi trig bagi radikal kuadrat, pemilihan cabang sine/tangent/secant, segitiga dan substitusi alternatif merupakan materi bagian berikut. Tidak ada cakupan yang diklaim selesai untuk teknik tersebut dalam bab ini.
 
-### Substitusi trigonometri dan hiperbolik
+### Bab 4.1 B — Substitusi trigonometri dan hiperbolik
 
 Kita sudah mengintegralkan pangkat fungsi trigonometri. Sekarang kita akan memanfaatkan identitas fungsi tersebut untuk mengubah bentuk akar yang sulit.
 
@@ -157421,7 +157421,7 @@ Materi asli bab ini disusun dari keluarga konsep serta metode dalam sumber R6 Ma
 
 Contoh dan latihan dibuat baru. Audit terhadap sumber memperhatikan koefisien kuadrat radikal dan pangkat penyebut, nilai mutlak pada secant dan logaritma, serta cabang invers. Prasyarat identitas trigonometri telah dibahas sebelumnya. Kurva panjang busur yang memakai hiperbolik dan integral tak wajar dengan singularitas ujung dibahas lebih lanjut dalam bab aplikasi; bab ini tidak menyatakan kedua topik itu selesai.
 
-### CII 4.1 C — Evaluasi integral trigonometri dan substitusi trig/hiperbolik
+### Bab 4.1 C — Evaluasi integral trigonometri dan substitusi trigonometri serta hiperbolik
 
 Tujuan bab ini ialah memilih identitas dengan sadar. Ketika pangkat ganjil muncul, kita sering dapat menyisakan faktor turunan; ketika akar kuadrat mengandung bentuk Pythagoras, pilihan parameter dan cabang menjadi penting. Evaluasi ini meminta Anda memeriksa keduanya.
 
@@ -157658,7 +157658,7 @@ Target 77/96 poin dan minimal 17/24 tiap kelompok. Jika salah tanda, cek domain 
 
 Sumber utama R6 Mark Zegarelli, Bab 7 hlm.151–172; R4 Spivak Ch19 hlm.363–388; R3 Thompson–Gardner XX,XXIII dan tabel hlm.227–234,263–278. Seluruh latihan dan solusi orisinal, dengan koreksi tanda/cabang, faktor skala dan recurrence. Teori improper secara lengkap dibangun di bab tersendiri.
 
-### 5.1 A. Integrasi fungsi rasional — faktor linear
+### Bab 5.1 A — Integrasi fungsi rasional — faktor linear
 
 Sebuah pecahan polinom dapat terlihat jauh lebih rumit daripada integralnya. Misalnya, penyebut derajat tinggi dapat mempunyai sejumlah faktor linear. Dengan memecah penyebut tersebut menjadi bagian-bagian sederhana, integral yang semula sulit berubah menjadi integral logaritma dan pangkat.
 
@@ -159136,7 +159136,7 @@ Semua koefisien real harus ditentukan terpisah. Derajat pembilang atas dasar $Q^
 
 Seluruh contoh dan latihan disusun mandiri. Bagian ini mencakup CII05.05–08.
 
-### CII 5.1 C — Evaluasi fungsi rasional dan pecahan parsial
+### Bab 5.1 C — Evaluasi fungsi rasional dan pecahan parsial
 
 Aljabar pecahan parsial menentukan bentuk yang harus diuraikan; analisis menentukan bagaimana setiap bagian diintegralkan dan di interval mana hasilnya berlaku. Evaluasi ini menggabungkan keduanya.
 
@@ -159414,7 +159414,7 @@ Target 77/96 poin dan minimal 17/24 tiap kelompok. Jika keliru memilih degree nu
 
 Kredit R6 Zegarelli Ch8 hlm.173–194, R4 Spivak Ch19 hlm.363–388, R3 Thompson–Gardner XIII dan XX hlm.139–149,227–234. Aljabar dekomposisi telah dikenalkan pada Precalculus; di sini kelengkapan pembuktian dan teknik integrasi, recurrence serta pemilihan metode adalah pendalaman. Semua contoh dan solusi orisinal. Kesalahan sumber mengenai real irreducibility, numerator base degree, tanda log, dan repeated quadratic diperbaiki dalam materi.
 
-### 6.1 A. Integral tak wajar — memberi makna pada batas yang tidak biasa
+### Bab 6.1 A — Integral tak wajar — memberi makna pada batas yang tidak biasa
 
 Dalam Kalkulus I, integral Riemann diperkenalkan pada selang tertutup dan terbatas, dengan fungsi yang terbatas dan Riemann-integrabel. Sekarang kita memperluas gagasan tersebut melalui limit.
 
@@ -160871,7 +160871,7 @@ Untuk setiap integral tak wajar, jelaskan konvergensinya dahulu. Untuk persoalan
 
 Semua contoh, latihan dan evaluasi disusun mandiri. Bagian ini mencakup CII06.05–08.
 
-### Integral khusus: Frullani, Wallis dan perubahan parameter
+### Bab 6.1 C — Integral khusus: Frullani, Wallis dan perubahan parameter
 
 Sebuah integral tak wajar bukan integral biasa dengan simbol tak hingga yang ditambahkan.
 
@@ -161479,7 +161479,7 @@ R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 19 hlm. 388–398, teru
 
 Bukti Wallis di sini memakai relasi rekurensi dan apitan; hasil tentang produk sinus Euler yang menjadi konteks R7 tidak diasumsikan maupun dibuktikan di sini. Bukti nilai integral sinc memakai peredaman eksponensial dengan estimasi ekor eksplisit, sebagai alternatif terhadap pendekatan deret trigonometri R4. Bentuk khusus Frullani dan varian ekor konvergen dipertahankan, bukan sekadar pernyataan formula. Semua contoh dan latihan baru. Evaluasi Gaussian dan normalisasi Stirling penuh disediakan pada bab berikutnya yang relevan.
 
-### CII 6.1 D — Evaluasi integral tak wajar dan integral khusus
+### Bab 6.1 D — Evaluasi integral tak wajar dan integral khusus
 
 Pada integral tentu biasa, FTC memberikan cara hitung. Pada integral tak wajar, kita harus terlebih dahulu memeriksa limit pada titik yang hilang atau batas takhingga. Antiturunan yang benar tidak cukup untuk menyatakan integral konvergen.
 
@@ -161748,7 +161748,7 @@ Target 77/96 poin dan minimal 17/24 setiap kelompok. Jika gagal A atau B, ulangi
 
 Kredit R6 Zegarelli Ch9 hlm.197–204; R4 Spivak Ch19 hlm.388–398 dan Ch23 hlm.471–498, Ch21 hlm.442–451 (factorial integral), R7 Courant–Robbins Supplement VIII §3 hlm.482 (Wallis). Semua soal dan pembahasan orisinal dan hipotesis dikoreksi. Integral Gaussian dan $\Gamma(1/2)$ akan diselesaikan pada integrasi berganda, bukan dianggap terbukti di sini.
 
-### 7.1 A. Integral sebagai pengukuran luas dan volume
+### Bab 7.1 A — Integral sebagai pengukuran luas dan volume
 
 Integral tentu bukan hanya cara menghitung luas di bawah grafik. Kita dapat mengukur daerah di antara beberapa kurva, daerah yang lebih mudah ditulis dalam koordinat polar, serta benda ruang yang mempunyai penampang berubah-ubah.
 
@@ -162370,7 +162370,7 @@ Volume diperoleh dari integral luas penampang untuk benda teratur. Penampang tid
 
 R4 Appendix hlm. 403–408 juga mengembangkan luas permukaan putar, termasuk bola/ellipsoid/torus dan terompet tak hingga, sedangkan R6 Bab 9–10 mencakup nilai rata-rata, panjang kurva, dan luas permukaan. Bagian ini menyelesaikan luas dan volume; keluarga panjang, permukaan, dan aplikasi lainnya diulas pada locator sesudahnya, bukan dihitung selesai di sini.
 
-### Volume, luas permukaan, kerja dan titik berat
+### Bab 7.1 B — Volume, luas permukaan, kerja dan titik berat
 
 Integral yang sama dapat menggambarkan besaran fisik yang berbeda. Kuncinya adalah mengetahui unsur kecil apa yang dijumlahkan: potongan volume, luas selimut, kerja, atau momen massa.
 
@@ -162942,7 +162942,7 @@ R4 Michael Spivak, *Calculus*, edisi keempat (2008), Lampiran Bab 19 hlm. 402–
 
 Contoh dan latihan disusun baru. Variasi momen, centroid, dan teorema Pappus merupakan pengembangan dari metode irisan dan jumlah berbobot; tidak diatribusikan sebagai kutipan dari sumber. Integral ganda dan permukaan umum akan dibahas dalam bab multivariabel.
 
-### CII 7.1 C — Evaluasi aplikasi integral geometris
+### Bab 7.1 C — Evaluasi aplikasi integral geometris
 
 Satu gambar dapat menghasilkan beberapa integral yang berbeda: luas di bidang, volume dalam ruang, luas permukaan, kerja, dan momen. Pilihan irisan atau koordinat harus sesuai dengan besaran yang dicari.
 
@@ -164118,7 +164118,7 @@ Untuk setiap kurva, nyatakan interval parameter, dan perhatikan apakah kurva reg
 
 Seluruh contoh dan latihan ditulis secara mandiri. Bagian ini mencakup CII08.01–05.
 
-### Kelengkungan kurva dan hukum orbit planet
+### Bab 8.1 B — Kelengkungan kurva dan hukum orbit planet
 
 Panjang busur mengukur seberapa jauh kita bergerak sepanjang kurva. Tetapi dua kurva dengan panjang yang sama dapat berbelok dengan sangat berbeda. Di sini kita mempelajari ukuran perubahan arah tersebut, lalu menerapkan kalkulus kurva pada matematika astronomi.
 
@@ -164802,7 +164802,7 @@ R3 Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy* (1998), Bab XXI
 
 Bukti konik menggunakan persamaan dalam $u=1/r$ sebagai derivasi alternatif terhadap integrasi vektor kecepatan dalam variabel sudut pada R4. Kasus $M=0$, tanda luas, dan sudut nonunik dipisahkan secara eksplisit. Semua contoh dan latihan baru. Geometri diferensial permukaan umum ditangani pada bab selanjutnya.
 
-### CII 8.1 C — Evaluasi panjang kurva, kelengkungan dan orbit
+### Bab 8.1 C — Evaluasi panjang kurva, kelengkungan dan orbit
 
 Kurva bukan sekadar gambar grafik fungsi. Parameter dapat menggambarkan lintasan yang melewati titik lebih dari sekali; panjang adalah akumulasi speed, sedangkan kelengkungan mengukur perubahan arah tangent terhadap panjang lintasan. Dalam orbit, luas sapuan dan momentum sudut menautkan kalkulus dengan geometri.
 
@@ -165068,7 +165068,7 @@ Target minimal 77/96 dan 17/24 per kelompok. Jika tidak mencatat regularity dan 
 
 Kredit R6 Zegarelli Ch9 hlm.215–217, R4 Spivak Ch12 Appendix hlm.244–252, Ch17 hlm.330–338 dan Ch19 hlm.388–398, R3 Thompson–Gardner XXII–XXIII hlm.249–275, R5b Korman §7.3 hlm.268–276. Semua soal dan solusi orisinal. Geometri differential surfaces dan principal normal curvature secara penuh tetap pada bab lanjut.
 
-### 9.1 A. Barisan, subbarisan, dan kelengkapan bilangan real
+### Bab 9.1 A — Barisan, subbarisan, dan kelengkapan bilangan real
 
 Kita akan mempelajari suatu proses yang dapat diteruskan tanpa batas. Bukan berarti ada suku bernomor tak hingga; setiap suku selalu mempunyai indeks bilangan asli. Pertanyaannya ialah apakah suku-suku pada indeks yang makin besar akhirnya semakin dekat dengan suatu bilangan tertentu.
 
@@ -165629,7 +165629,7 @@ Barisan monoton dengan batas yang tepat konvergen melalui supremum atau infimum.
 
 **Batas cakupan sumber.** R4 Bab 22 hlm. 460–470 juga berisi teknik limit pangkat dan akar, barisan rekursif Newton/titik tetap, continued fraction, konstanta Euler, Stirling, limsup/liminf, distribusi seragam, perluasan eksponensial dan analisis titik diskontinuitas. Keluarga yang berhubungan langsung dengan definisi, subbarisan, boundedness, kelengkapan, titik akumulasi dan perluasan kontinu telah dibahas di bagian ini; keluarga limit dan iterasi yang tersisa berada pada bagian selanjutnya. R6 Bab 11 hlm. 247–260 beralih ke deret, jumlah parsial, geometrik dan p-series; bagian ini belum mengklaim semua materi deret selesai.
 
-### CII 9.1 B — Limit atas, iterasi, skala pertumbuhan dan sampling
+### Bab 9.1 B — Limit atas, iterasi, skala pertumbuhan dan pengambilan sampel
 
 Sekarang kita mempunyai definisi limit barisan dan kriteria Cauchy. Kita akan menangani barisan yang tidak memiliki satu limit, membangun iterasi yang benar-benar converge, membandingkan pertumbuhan, dan melihat mengapa pengambilan sampel dapat menghasilkan integral.
 
@@ -166146,7 +166146,7 @@ Target minimal 8 dari 10 evaluasi dengan alasan. Anda harus mampu membedakan lim
 
 R4 Spivak *Calculus* Ch22 actual hlm.452–470, terutama masalah 5–10 hlm.461–463, 12–29 hlm.463–468, 30–33 hlm.469–470; R7 Courant–Robbins VIII Supplement §2 hlm.469–472. R6 Ch11 adalah pengantar barisan/deret; unit ini mendalami dengan sumber rigor. Semua latihan baru dan solusi orisinal. Source correction: contraction memerlukan satu bound &lt;1 untuk semua pasangan, bukan sekadar pointwise strict; asymptotic akar factorial tidak bisa dipangkatkan kembali tanpa kontrol; power tower endpoint memerlukan proof tersendiri. Distribusi seragam dibuktikan sebagai matematika, bukan implementasi.
 
-### CII 9.1 C — Evaluasi barisan dan kelengkapan
+### Bab 9.1 C — Evaluasi barisan dan kelengkapan
 
 Deret takhingga akan dipelajari berikutnya. Sebelum itu, kita harus dapat membicarakan limit barisan secara ketat: kapan suatu barisan menuju bilangan tertentu, kapan suatu subsequence membantu, dan mengapa Cauchy criterion sah dalam bilangan real.
 
@@ -166326,7 +166326,7 @@ Target minimal 64/80 poin utama dan 14/20 tiap kelompok; tantangan memperdalam p
 
 Kredit R6 Zegarelli Ch11 hlm.243–260; R4 Spivak Ch22 hlm.452–470; R7 Courant–Robbins Supplement VIII §2 hlm.469–472. Semua soal/solusi orisinal, memperdalam completeness yang digunakan di Calculus I tanpa mengulang unit lama. Strong Stirling, power series dan infinite products masih pada bab berikutnya.
 
-### 10.1 A. Deret numerik — dari jumlah hingga menuju uji perbandingan
+### Bab 10.1 A — Deret numerik — dari jumlah hingga menuju uji perbandingan
 
 Pada bab barisan, kita belajar kapan suku-suku $a_n$ menuju suatu nilai. Sekarang pertanyaannya berbeda: kapan jumlah suku-suku tersebut mempunyai batas berhingga?
 
@@ -167856,7 +167856,7 @@ Maka $T_m=S_{4m}+\frac12(H_{2m}-H_m)$. Perhatikan pula $S_{2m}=H_{2m}-H_m$, deng
 
 Semua contoh, latihan dan pembahasan disusun mandiri. Bagian ini mencakup CII10.06–10.
 
-### Penjumlahan Abel, produk deret dan produk Euler
+### Bab 10.1 C — Penjumlahan Abel, produk deret dan produk Euler
 
 Kita telah memiliki berbagai uji untuk deret tak hingga. Sekarang kita mempelajari operasi yang lebih halus: mengalikan dua deret, mengubah urutan penjumlahan, memberikan bobot pada deret, dan mengalikan tak hingga banyak faktor.
 
@@ -168454,7 +168454,7 @@ R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 23 hlm. 471–498, teru
 
 Semua latihan dan penjelasan disusun baru. Pembuktian Mertens, kontrol ekor produk, dan pembedaan definisi nonnol menegaskan batas operasi simbol. Produk sinus Euler, perluasan kompleks, deret pangkat dan diferensiasi suku demi suku ditangani pada bab selanjutnya.
 
-### CII 10.1 D — Evaluasi deret numerik
+### Bab 10.1 D — Evaluasi deret numerik
 
 Ketika menghadapi deret, pertanyaan pertama bukan selalu “berapa jumlahnya?” Pertanyaan pertama adalah apakah jumlah parsial mempunyai limit real. Setelah mengetahui konvergensi, kita dapat memilih teknik pembuktian dan menilai sisa atau operasi yang sah.
 
@@ -168660,7 +168660,7 @@ Target 77/96 poin dan minimal 17/24 pada tiap kelompok. Jika belum bisa memilih 
 
 Kredit: R6 Zegarelli Ch11–12 hlm.243–282, R4 Spivak Ch23 hlm.471–498 dan R7 Courant–Robbins Supplement VIII §3 hlm.472–482. Semua soal dan solusi orisinal. Uji series hanya diterapkan dengan hipotesis, termasuk absolute/conditional dan finite product. Power series, Taylor representation dan heuristik PNT penuh tetap pada bab masing-masing.
 
-### Polinomial Taylor dan pengendalian galat
+### Bab 11.1 A — Polinomial Taylor dan pengendalian galat
 
 Sebuah fungsi dapat sulit dihitung, walaupun turunannya memiliki pola sederhana. Polinomial jauh lebih mudah dievaluasi, dijumlahkan, dan diintegralkan. Kita akan membangun polinomial yang meniru perilaku fungsi di dekat sebuah titik, serta membuktikan seberapa besar kesalahannya.
 
@@ -169319,7 +169319,7 @@ R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 20 hlm. 411–441: poli
 
 Klaim bahwa setiap deret Taylor yang konvergen harus sama dengan fungsi asal (R6 hlm. 301) tidak berlaku secara umum; contoh penyangkal berupa fungsi datar di atas memperjelas syarat tambahan. Contoh dan latihan baru; pembuktian sisa Cauchy dan Lagrange memakai pusat bergerak sebagaimana gagasan R4. Deret binomial umum, radius konvergensi, operasi deret pangkat dan pemecahan persamaan diferensial melalui pendekatan polinomial akan dikembangkan pada bagian terkait, bukan dinyatakan selesai di sini.
 
-### 11.1 B. Menggunakan polinom Taylor dengan kendali galat
+### Bab 11.1 B — Menggunakan polinom Taylor dengan kendali galat
 
 Polinom Taylor bukan hanya daftar koefisien turunan. Kita dapat membangun polinom yang mendekati fungsi tertentu, melakukan operasi aljabar pada pendekatan tersebut, memperkirakan angka dan akar persamaan, serta menentukan kapan seluruh deret Taylor benar-benar mewakili fungsi.
 
@@ -170026,7 +170026,7 @@ Formula turunan kedua Schwarz mengikuti Taylor orde dua jika turunan kedua biasa
 
 **Batas cakupan sumber:** R4 Bab 20 hlm. 436–441 juga mengembangkan bentuk sisa Cauchy, binomial umum dan pembuktian keberadaan/keunikan solusi ODE linear. Bentuk sisa dasar diberikan pada bagian Taylor A; binomial dan ODE diteruskan pada bab khusus. R4 Bab 24 hlm. 499–525 membahas konvergensi seragam, integrasi/diferensiasi deret pangkat, Cauchy product, teorema Abel dan analitik; bagian ini hanya memakai operasi polinom hingga dan konvergensi sisa Taylor untuk fungsi dasar. Hal-hal yang memerlukan teori deret pangkat umum tidak diklaim selesai.
 
-### CII 11.1 C — Evaluasi Taylor dan galat aproksimasi
+### Bab 11.1 C — Evaluasi Taylor dan galat aproksimasi
 
 Taylor polynomial adalah pendekatan lokal yang mencocokkan derivative pada sebuah titik. Ada tiga pertanyaan yang terpisah: koefisien polinomial mana yang benar, seberapa besar remainder pada interval tertentu, dan apakah limit polinomial Taylor benar-benar merepresentasikan fungsi.
 
@@ -171195,7 +171195,7 @@ Jadi seragam pada domain tersebut.
 
 Seluruh contoh, latihan dan evaluasi disusun mandiri. Bagian ini mencakup CII12.01–05.
 
-### Konvergensi seragam, pendekatan bertangga dan kurva tak mulus
+### Bab 12.1 B — Konvergensi seragam, pendekatan bertangga dan kurva tak mulus
 
 Limit titik demi titik memberi tahu kita perilaku fungsi pada setiap titik secara terpisah. Limit seragam memberi kontrol untuk seluruh domain sekaligus. Setelah mempelajari kriteria dasarnya, kita akan melihat kapan kontrol ini diperoleh secara otomatis, bagaimana ia membangun konsep integral, dan mengapa ia belum menjamin panjang kurva ataupun turunan.
 
@@ -171748,7 +171748,7 @@ R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 24 hlm. 499–525, teru
 
 Konstruksi Takagi yang dikenal dalam analisis real disajikan sebagai alternatif pedagogis terhadap versi segitiga basis desimal dalam R4; bukti paritas diberikan lengkap, termasuk kasus titik di ujung kisi. Karakterisasi regulated dibuktikan dua arah, dan limit panjang dibedakan dari limit poligon pada partisi tetap. Semua contoh dan latihan disusun baru. Deret pangkat dan operasinya dibahas pada bagian selanjutnya.
 
-### CII 12.1 C — Evaluasi konvergensi seragam
+### Bab 12.1 C — Evaluasi konvergensi seragam
 
 Konvergensi pada setiap titik tidak cukup untuk menjaga seluruh sifat fungsi. Pada bab ini kita telah membedakan dua urutan kuantifier dan belajar mengapa estimasi uniform memungkinkan pertukaran limit dengan operasi tertentu.
 
@@ -171920,7 +171920,7 @@ Target 64/80 dan 14/20 tiap kelompok. Jika gagal membedakan pointwise dan unifor
 
 Kredit utama R4 Michael Spivak Ch24 pp499–525 actual source, dengan fondasi CI uniform continuity dan R4 Ch22 sequential completeness yang telah dipelajari. Semua latihan dan solusi orisinal, termasuk counterexamples atas batas theorem. Deret pangkat akan memakai uniform convergence pada compact subinterval, bukan otomatis boundary.
 
-### 13.1 A. Deret pangkat real — radius, operasi, dan analitik
+### Bab 13.1 A — Deret pangkat real — radius, operasi, dan analitik
 
 Deret pangkat menghubungkan dua objek yang telah kita pelajari: polinom dan deret bilangan. Sebuah deret pangkat dapat menghasilkan fungsi yang memiliki turunan dari semua orde pada suatu interval. Tetapi sebelum melakukan operasi terhadap deret itu, kita harus mengetahui di mana deret konvergen dan mengapa operasi tersebut sah.
 
@@ -173148,7 +173148,7 @@ Kerjakan tanpa melihat penyelesaian. Pada setiap deret pangkat, tuliskan interva
 
 Semua contoh dan latihan di atas dikembangkan secara mandiri. Penerapan pada deret bilangan kompleks dipisahkan ke bab berikut yang secara khusus memperkenalkan analisis kompleks elementer.
 
-### CII 13.1 C — Evaluasi deret pangkat dan representasi analitik
+### Bab 13.1 C — Evaluasi deret pangkat dan representasi analitik
 
 Deret pangkat dapat dipandang sebagai polinomial takhingga hanya setelah memahami konvergensi. Untuk menggunakan derivative, integral, perkalian atau perluasan titik pusat, kita harus tahu di mana operasi sah.
 
@@ -173386,7 +173386,7 @@ Target 77/96 poin serta 17/24 setiap kelompok. Jika gagal, kembali ke convergenc
 
 Kredit R6 Zegarelli Bab 13 hlm.283–304; R4 Spivak Ch20 hlm.411–441, Ch23–24 hlm.471–525 dan Ch27 pengantar radius/series hlm.555–578; R7 Courant–Robbins Supplement VIII §3 hlm.472–482. Soal dan solusi orisinal, dengan pemisahan convergence, representation, interval, Abel theorem, formal identities dan product yang dinyatakan. Fungsi kompleks penuh dan asymptotic Bernoulli/Stirling dibangun pada bab mendatang.
 
-### Bukti irasionalitas dan transendensi
+### Bab 14.1 A — Bukti irasionalitas dan transendensi
 
 Kalkulus tidak hanya membantu menghitung luas atau laju perubahan. Dengan menggabungkan integral, polinomial, dan aritmetika bilangan bulat, kita dapat membuktikan sifat mendasar beberapa konstanta matematika.
 
@@ -174157,7 +174157,7 @@ R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 16 hlm. 324–329, untu
 
 Identitas Gamma telah dibangun pada bagian integral tak wajar sebelumnya (R4 Bab 19). Semua contoh dan latihan disusun baru. Estimasi galat diperjelas dengan batas interval tetap, pemakaian prima dan pembatalan turunan. Ketaksamaan Liouville, contoh bilangan transendental melalui pendekatan rasional ekstrem, serta ketakterhitungan himpunan bilangan akan dibahas pada bagian berikutnya.
 
-### 14.1 B. Tak terhitung, transendensi dan batas penalaran asimtotik
+### Bab 14.1 B — Tak terhitung, transendensi dan batas penalaran asimtotik
 
 Kalkulus membantu kita bukan hanya menghitung fungsi, tetapi juga membuktikan pernyataan tentang banyaknya bilangan dan titik khusus suatu fungsi. Dalam bagian ini kita menggunakan pengurutan, limit, Teorema Nilai Rata-Rata, dan integral untuk mempelajari beberapa hasil yang menghubungkan analisis dan teori bilangan.
 
@@ -174849,7 +174849,7 @@ Fungsi monoton memiliki titik diskontinu yang terhitung karena jumlah lompatan t
 
 Rumus Legendre, identitas log faktorial, serta estimasi integral monoton adalah bagian yang telah dibuktikan. PNT adalah teorema yang dinyatakan; motivasi R7 hlm. 482–486 tidak menghapus kebutuhan kendali galat dan pembuktian kepadatan prima. Diferensiasi kesetaraan asimtotik bukan operasi yang selalu sah.
 
-### CII 14.1 C — Evaluasi irasionalitas, transendensi dan validitas heuristik
+### Bab 14.1 C — Evaluasi irasionalitas, transendensi dan validitas heuristik
 
 Kalkulus tidak hanya menghasilkan nilai integral atau pendekatan numerik. Dengan integrasi, estimasi, dan struktur bilangan, kita dapat membuktikan beberapa sifat aritmetika. Evaluasi ini juga membedakan sebuah argumentasi yang sah dari heuristik yang sangat meyakinkan tetapi belum menjadi bukti.
 
@@ -175051,7 +175051,7 @@ Target 64/80 poin dan minimal 14/20 pada tiap kelompok. Tantangan T1–T2 merupa
 
 Kredit R4 Spivak Ch16 hlm.324–329 dan Ch21 hlm.442–451, R7 Courant–Robbins VIII Supplement §4 hlm.482–486. Semua latihan, angka dan rumusan pembahasan orisinal berdasarkan struktur pembuktian yang telah dipelajari. Status aritmetika yang tidak dibuktikan atau masalah histori tidak diklaim selesai dari heuristik. Tujuan latihan adalah kemampuan memisahkan bukti, conjecture, dan perkiraan numerik.
 
-### Lapangan bilangan, perluasan dan batas aturan aljabar
+### Bab 15.1 A — Lapangan bilangan, perluasan dan batas aturan aljabar
 
 Selama mempelajari kalkulus kita memakai bilangan rasional, real dan kompleks. Masing-masing memiliki penjumlahan, perkalian, pengurangan, serta pembagian oleh unsur bukan nol.
 
@@ -176259,7 +176259,7 @@ Pada latihan ini, simbol bilangan real tidak boleh dipakai untuk membuktikan keb
 - [R4] hlm. 581–587 (medan, keterurutan, sifat Archimedes, kelengkapan); lihat unit CII15 sebelumnya. Hlm. 598–600 menawarkan konstruksi alternatif dengan urutan Cauchy dan representasi desimal; itu bukan bagian yang diasumsikan di sini dan dibahas berikutnya.
 - Semua contoh, latihan, dan penyelesaian di unit ini disusun baru. Pembuktian hanya menggunakan sifat medan terurut $\mathbb Q$, dasar teori himpunan, Archimedes rasional dan induksi; keberadaan $\mathbb R$ tidak digunakan untuk membuktikan keberadaannya sendiri.
 
-### 15.1 C. Konstruksi Cauchy, desimal, dan keunikan sistem real
+### Bab 15.1 C — Konstruksi Cauchy, desimal, dan keunikan sistem real
 
 Pada bagian sebelumnya kita membangun bilangan menggunakan potongan Dedekind. Sekarang kita akan membangun sistem yang sama melalui pendekatan yang berbeda: barisan rasional yang Cauchy, lalu representasi desimal.
 
@@ -176899,7 +176899,7 @@ Setiap medan terurut lengkap bersifat Archimedean dan memiliki salinan rasional 
 
 **Catatan cakupan sumber:** R4 Bab 29 latihan 1–2 secara eksplisit meminta pembangunan alternatif Cauchy dan desimal; pembuktian di sini menutup kelengkapan/LUB kedua model dan memberi koreksi tanda perkalian terhadap petunjuk singkat hlm. 600. R4 Bab 30 hlm. 601–606 dituntaskan sebagai pembuktian isomorfisme serta keunikan dan transfer sifat, meliputi keluarga latihan karakteristik, akar, komposisi dan konjugasi kompleks (tanpa mengklaim kompleks terurut).
 
-### CII 15.1 D — Evaluasi field dan konstruksi bilangan real
+### Bab 15.1 D — Evaluasi lapangan dan konstruksi bilangan real
 
 Kita telah menggunakan bilangan real sejak Basic Math. Pada domain akhir ini, kita melihat mengapa beberapa sifat real merupakan struktur, bukan sekadar daftar bilangan. Fokus evaluasi adalah membuktikan bahwa operasi terdefinisi dengan baik, menguji kelengkapan, dan memahami arti keunikan up to ordered isomorphism.
 
@@ -177087,7 +177087,7 @@ Target minimal 64/80 dan 14/20 per kelompok. Jika gagal konstruksi cut, ulangi p
 
 Kredit R4 Spivak, *Calculus*, edisi keempat, Ch28–30 hlm.581–606 actual. Semua rumusan dan solusi orisinal. Proof field dan real construction merupakan pengayaan matematis formal yang menjelaskan fondasi kelengkapan sebelumnya, bukan pengulangan operasi bilangan sekolah. Tidak mengasumsikan bahwa bentuk encoding tertentu satu-satunya real numbers.
 
-### Turunan fungsi banyak variabel
+### Bab 16.1 A — Turunan fungsi banyak variabel
 
 Dalam kalkulus satu variabel, masukan sebuah fungsi adalah satu bilangan real. Tetapi luas, volume, energi dan banyak besaran geometri dapat bergantung pada beberapa masukan sekaligus.
 
@@ -178505,7 +178505,7 @@ Tidak semua persamaan gradien menghasilkan maksimum atau minimum. Yang menentuka
 - [R3] Silvanus P. Thompson/ Martin Gardner, *Calculus Made Easy*, Ch XVI hlm. 184–190: diferensial parsial/total, optimasi dua variabel, luas segitiga, kotak tanpa tutup, keluarga geometri dan hasil kali berkendala. Pembuktian global diperkuat melalui AM–GM, analisis batas, regularitas kendala dan Hessian; turunan satu lintasan saja tidak menggantikan analisis semua arah.
 - Metode kontraksi, teorema fungsi implisit, pengali Lagrange umum, serta uji orde dua terikat disusun sebagai pengembangan rigor dari fondasi sebelumnya. Perhitungan integral ganda/tripel dan perubahan koordinat dengan faktor Jacobian absolut menyusul di bab integral multivariabel. Semua contoh dan latihan disusun mandiri.
 
-### CII 16.1 C — Evaluasi kalkulus multivariabel, Jacobian dan optimisasi
+### Bab 16.1 C — Evaluasi kalkulus multivariabel, Jacobian dan optimisasi
 
 Dalam satu variabel, derivative adalah bilangan. Untuk fungsi dari ruang berdimensi lebih tinggi, derivative adalah pemetaan linear yang mendekati perubahan fungsi. Sekumpulan partial derivatives tidak otomatis memberikan derivative total; karena itu semua perhitungan Jacobian harus disertai perhatian terhadap domain dan regularitas.
 
@@ -178710,7 +178710,7 @@ Target minimal 77/96 poin dan 17/24 pada tiap kelompok. Jika masih menganggap di
 
 Kredit R6 Zegarelli Bab 14 hlm.307–323; R3 Thompson–Gardner XVI hlm.184–190; R5b Korman §§7.1–7.2 hlm.254–268, serta fondasi aljabar LA10 dan completeness CII09. Uraian IFT/implicit/total derivative rigorous dan Lagrange adalah pendalaman dari sumber. Seluruh latihan dan pembahasan orisinal, tanpa menyatakan seluruh kalkulus multivariabel atau geometri diferensial selesai hanya melalui pengantar ini.
 
-### 17.1 A. Integral berganda, daerah variabel, dan perubahan koordinat
+### Bab 17.1 A — Integral berganda, daerah variabel, dan perubahan koordinat
 
 Pada bab sebelumnya, fungsi beberapa variabel dianalisis melalui perubahan lokal. Sekarang kita akan mengakumulasi nilai fungsi di seluruh daerah pada bidang atau ruang.
 
@@ -179445,7 +179445,7 @@ Determinan Jacobian mengukur perubahan ukuran lokal; nilai absolut menjaga area/
 
 **Batas cakupan sumber:** R5b §7.2 juga memuat koordinat bola, volume ellipsoid tiga dimensi, serta representasi lokal permukaan menggunakan minor Jacobian. Prinsip lokal dan aturan invers/komposisi digunakan di sini, sedangkan koordinat bola/silinder dan aplikasi integral ruang diteruskan setelahnya. R6 hlm. 325 dikoreksi pada evaluasi angka contoh batas variabel; langkah integrasi rangkap tiga bertingkat hlm. 325–326 telah dicakup melalui contoh baru. Tidak ada klaim tentang pertukaran integral tak wajar umum yang tidak memenuhi hipotesis Fubini yang dibuktikan di bagian ini.
 
-### Perubahan koordinat, integral Gaussian dan pusat massa ruang
+### Bab 17.1 B — Perubahan koordinat, integral Gaussian dan pusat massa ruang
 
 Integral banyak variabel memberi kita cara menjumlahkan besaran yang tersebar pada bidang atau ruang. Namun batas daerah dan bentuk fungsi kadang menjadi rumit dalam koordinat Kartesian.
 
@@ -180136,7 +180136,7 @@ R6 Mark Zegarelli, *Calculus II For Dummies* (2008), Bab 14 hlm. 307–330, untu
 
 Bukti Gaussian melalui apitan persegi dan cakram disajikan sebagai alternatif perubahan variabel dua dimensi, dengan semua integral awal berhingga. Contoh kerapatan, pusat massa dan momen inersia merupakan pengembangan matematis dari integral berbobot. Semua latihan baru. Geometri diferensial permukaan umum ditangani pada bab selanjutnya.
 
-### CII 17.1 C — Evaluasi integral berganda dan perubahan koordinat
+### Bab 17.1 C — Evaluasi integral berganda dan perubahan koordinat
 
 Integral berganda menambah dimensi akumulasi. Urutan integral, batas region, dan faktor Jacobian adalah bagian dari model, bukan hiasan notasi. Pada perubahan variabel, luas/volume diukur memakai nilai absolut determinant yang sesuai.
 
@@ -181041,7 +181041,7 @@ Belum ada pembahasan tentang cara permukaan membengkok menjauh dari bidang singg
 - §7.5 hlm. 284–288 menghubungkan metrik SPD dengan pembengkokan permukaan dan generalized eigenproblem. Unit ini hanya mengambil fakta metrik SPD dan ruang singgung yang menjadi prasyarat; bentuk fundamental kedua, kelengkungan normal, utama, Gaussian dan rata-rata tidak diklaim selesai di sini.
 - Pembuktian perubahan chart dengan teorema invers lokal, arah sebaliknya dari kriteria konformal, regularitas versus multiplikitas, serta batas interpretasi triangulasi dikembangkan untuk ketepatan rigor. Contoh dan latihan disusun secara mandiri.
 
-### Kelengkungan normal dan kelengkungan utama permukaan
+### Bab 18.1 B — Kelengkungan normal dan kelengkungan utama permukaan
 
 Permukaan dapat memiliki panjang, luas, dan sudut yang sama secara lokal pada arah tertentu, tetapi membengkok berbeda di dalam ruang tiga dimensi.
 
@@ -181801,7 +181801,7 @@ R5b Philip Korman, *Lectures on Linear Algebra and its Applications*, revisi 20 
 
 Dua ketelitian penting diperjelas dibandingkan pembacaan singkat sumber: $B^{-1}A$ pada hlm. 288 bukan otomatis simetris Euclidean, tetapi self-adjoint dalam hasil kali dalam $B$ dan serupa dengan matriks simetris; dan gambaran kuadrik lokal pada hlm. 294–295 merupakan pendekatan orde dua, bukan kesamaan eksak. Normal masuk pada contoh sumber dibedakan dari konvensi normal keluar yang digunakan di sini. Seluruh latihan disusun baru.
 
-### CII 18.1 C — Evaluasi permukaan, dua bentuk fundamental dan kelengkungan
+### Bab 18.1 C — Evaluasi permukaan, dua bentuk fundamental dan kelengkungan
 
 Sebuah permukaan di ruang dapat dilihat melalui peta koordinat dua variabel. Metrik pada bidang tangent, luas permukaan dan kelengkungan normal tergantung pada turunan peta tersebut. Kita memakai Linear Algebra untuk mengolah bentuk bilinear, tetapi tetap harus memperhatikan regularitas chart serta tanda normal.
 
@@ -182764,7 +182764,7 @@ Kekompakan dan akar pangkat yang telah dibuktikan memberikan fondasi berikutnya:
 - [R4] Ch26 hlm. 541–547, 551–553 latihan 1, 2, 5: fungsi kompleks, limit komponen, kontinuitas, argumen dan cabang akar, kekompakan serta ekstrem modulus. Bukti BW bidang dan ekstrem yang didelegasikan ke latihan pada sumber diberikan di sini secara lengkap. Argumen global dan akar kontinu seluruh lingkaran diperjelas melalui hasil bagi diskret.
 - Ch26 hlm. 548–551 dan latihan 3, 4, 6–10 dibaca sebagai batas materi: Teorema Fundamental Aljabar, faktorisasi umum, jumlah kuadrat, bukti alternatif akar tanpa trigonometri, akar turunan, dan diferensiasi kompleks akan dibahas di bagian berikut. Kita hanya memakai teorema akar pangkat khusus dari trigonometri yang telah terbukti. Eksponensial, sinus, logaritma dan pangkat kompleks via deret akan mendapat definisi yang tepat pada bab seri kompleks.
 
-### Teorema fundamental aljabar dan turunan kompleks
+### Bab 19.1 B — Teorema fundamental aljabar dan turunan kompleks
 
 Bilangan kompleks memberi cara menyelesaikan persamaan yang tidak selalu mempunyai solusi real. Tetapi mengapa semua polinomial kompleks berderajat positif memiliki akar?
 
@@ -183414,7 +183414,7 @@ R4 Michael Spivak, *Calculus*, edisi keempat (2008), Bab 26 hlm. 541–554, khus
 
 Semua contoh dan latihan disusun baru. Fungsi kompleks dasar, cabang akar dan argumen telah dibahas sebelumnya; deret pangkat kompleks serta fungsi eksponensial kompleks dan pembuktian lanjut akan dibahas pada bagian masing-masing.
 
-### CII 19.1 C — Evaluasi bilangan kompleks dan fungsi yang terdiferensialkan
+### Bab 19.1 C — Evaluasi bilangan kompleks dan fungsi yang terdiferensialkan
 
 Dalam bab ini, kita beralih dari operasi bilangan kompleks menuju analisis fungsi pada bidang kompleks. Ada dua perbedaan yang perlu dijaga: keberadaan akar tidak menjamin adanya pilihan akar yang kontinu, dan keberadaan turunan parsial tidak menjamin adanya turunan kompleks.
 
@@ -185260,7 +185260,7 @@ Rumus $\ln(n!)\sim n\ln n$ adalah informasi skala utama. Rumus Stirling $n!\sim 
 - [R7] Richard Courant dan Herbert Robbins, direvisi Ian Stewart, *What Is Mathematics?*, edisi 2, Supplement VIII §2–3 hlm. 472–482. Hlm. 472 memberi gambaran skala pertama $\ln n!$; hlm. 477–479 menekankan Euler melalui manipulasi formal belum menjadi pembuktian sampai eksponensial kompleks ditetapkan, serta hubungan radius Taylor dengan singularitas kompleks. Di sini operasi deret kompleks didasarkan pada konvergensi absolut yang telah dibuktikan di unit sebelumnya, dan Wallis digunakan dengan pembuktian integral independen. Pembahasan produk Euler dan zeta sudah ditangani di unit CII13, bukan diduplikasi sebagai unit baru.
 - Nama Bernoulli, konvensi $B_1=-1/2$, dan notasi jumlah setengah terbuka dipertahankan konsisten. Hukum pangkat dan klaim konvergensi untuk orde Euler–Maclaurin tak hingga dibatasi dengan hipotesis yang diperlukan. Semua contoh, latihan, serta penyelesaian disusun mandiri.
 
-### CII 20.1 C — Evaluasi deret kompleks, cabang fungsi, dan asimtotik
+### Bab 20.1 C — Evaluasi deret kompleks, cabang fungsi, dan asimtotik
 
 Di bidang kompleks, disk konvergensi menggantikan interval terbuka deret pangkat real. Fungsi logaritma membutuhkan pemilihan cabang, sedangkan deret pangkat yang konvergen dapat dijumlahkan dan diturunkan dengan kontrol seragam pada setiap disk kompak di interior. Bagian terakhir mempertemukan deret dengan aproksimasi jumlah berhingga melalui bilangan Bernoulli dan rumus Stirling.
 
@@ -185565,7 +185565,7 @@ Lulus bila pembaca mampu menjelaskan domain konvergensi, operasi interior, caban
 
 Rujukan: Spivak, *Calculus*, edisi keempat, Ch27 hlm.555–578; Courant–Robbins, *What Is Mathematics?*, edisi kedua, VIII Supplement §§2–3 hlm.469–482. Keluarga soal mencakup deret kompleks, cabang, fungsi pembangkit, bilangan Bernoulli, Euler–Maclaurin dan normalisasi Stirling. Seluruh soal dan solusi disusun orisinal.
 
-### Persamaan diferensial orde pertama
+### Bab 21.1 A — Persamaan diferensial orde pertama
 
 Dalam kalkulus sebelumnya, kita sering diberi fungsi lalu mencari turunannya. Persamaan diferensial membalik persoalan itu: hubungan antara fungsi dan turunannya diketahui, tetapi fungsi yang memenuhinya perlu ditentukan.
 
@@ -187087,7 +187087,7 @@ u=x^2+4t^2+\frac12\sin x\sin2t.
 - Saya dapat memperoleh dua profil gelombang, menerapkan data awal, dan menjelaskan domain pengaruh.
 - Saya tidak menganggap solusi seluruh garis otomatis memenuhi kondisi batas suatu tali terbatas.
 
-### CII 21.1 C — Evaluasi persamaan diferensial skalar dan persamaan gelombang
+### Bab 21.1 C — Evaluasi persamaan diferensial skalar dan persamaan gelombang
 
 Setiap persamaan diferensial menghubungkan fungsi yang belum diketahui dengan satu atau lebih turunannya. Pada latihan berikut, tujuan pertama bukan mencari sebuah rumus, tetapi mengenali tipe persamaan, memilih interval, dan menentukan apakah suatu manipulasi menghilangkan solusi tertentu. Setelah memperoleh calon solusi, masukkan kembali ke persamaan dan data awal.
 
@@ -187368,7 +187368,7 @@ Lulus bila pembaca dapat memilih metode berdasarkan klasifikasi, memeriksa ekuil
 
 Rujukan akademik: Mark Zegarelli, *Calculus II For Dummies*, Ch15 hlm.327–340; Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, XVI, XXI hlm.184–190 dan 235–248. Semua soal disusun orisinal, dengan pembahasan untuk keluarga yang benar-benar dibaca dari sumber. Pembahasan bentuk eksak pada domain berlubang memperjelas syarat topologis yang penting.
 
-### Sistem linear homogen: mode, kestabilan dan matriks solusi
+### Bab 22.1 A — Sistem linear homogen: mode, kestabilan dan matriks solusi
 
 Persamaan diferensial skalar mengatur perubahan satu fungsi. Untuk beberapa besaran yang saling bergantung, kita menulis sistem persamaan dalam bentuk matriks.
 
@@ -188798,7 +188798,7 @@ e^{At}e_4=e^{-3t}(e_4+4te_3+6t^2e_2+4t^3e_1).
 - Saya dapat menggunakan rantai Jordan dan pasangan kompleks untuk menulis solusi, termasuk panjang rantai lebih dari dua.
 - Saya tidak mencampur syarat peluruhan kontinu dengan syarat peluruhan diskret.
 
-### CII 22.1 C — Evaluasi sistem diferensial linear homogen
+### Bab 22.1 C — Evaluasi sistem diferensial linear homogen
 
 Sistem linear homogen dengan matriks konstan mengubah persoalan turunan menjadi operasi pada ruang vektor. Namun hubungan ini baru sah setelah eksponensial matriks didefinisikan melalui deret yang konvergen, dibuktikan dapat diturunkan, dan dipakai membangun solusi untuk data awal.
 
@@ -190465,7 +190465,7 @@ Total 40 poin; masing-masing 4 poin. Sasaran 32.
 - Saya dapat menilai stabilitas berdasarkan modulus multiplier dan ukuran blok Jordan marginal, dengan penghubung waktu kontinu yang sah.
 - Saya memahami bagaimana faktorisasi kompleks Floquet dibuat dan mengapa faktor real berperiode sama tidak selalu tersedia.
 
-### CII 23.1 C — Sistem Hamiltonian dan struktur simplektik
+### Bab 23.1 C — Sistem Hamiltonian dan struktur simplektik
 
 Sistem diferensial dapat memiliki struktur yang lebih kuat daripada sekadar linearitas. Dalam sistem Hamiltonian, gradien sebuah fungsi energi digabung dengan matriks skew-symmetric tertentu. Pada kasus otonom, energi dipertahankan. Untuk sistem linear, struktur lain dapat dibuktikan secara langsung: aliran mempertahankan bentuk bilinear simplektik.
 
@@ -190989,7 +190989,7 @@ Jika $S$ indefinite, tidak ada bound positif tersebut. Contoh hiperbolik dari ba
 
 Korman, *Lectures on Linear Algebra and its Applications*, manuskrip resmi penulis §6.5 hlm.237–240 dan 243 sesuai pembacaan aktual sumber. Konsep Hessian dan spektrum dibangun dari Linear Algebra terdahulu serta CII16 dan CII22. Bukti pairing, determinant, dan spektrum resiprok dikembangkan eksplisit. Hamiltonian kuadratik, contoh otonom/nonotonom, dan seluruh 50 latihan serta 10 evaluasi ditulis orisinal. Tidak diklaim bahwa bagian ini menuntaskan seluruh geometri simplektik nonlinier.
 
-### CII 23.1 D — Evaluasi sistem linear tak homogen, periodik dan Hamiltonian
+### Bab 23.1 D — Evaluasi sistem linear tak homogen, periodik dan Hamiltonian
 
 Ketika koefisien berubah atau ada gaya paksa, metode eksponensial matriks konstan tidak lagi dapat dipindahkan tanpa syarat. Kita mengandalkan matriks fundamental, propagator, dan hubungan antara solusi homogen dan tak homogen. Sistem periodik memerlukan pemeriksaan peta satu periode; sistem Hamiltonian memberi struktur lain berupa invariansi simplektik.
 
@@ -191252,7 +191252,7 @@ Lulus bila pembaca dapat membuktikan variasi parameter, Liouville tanpa sirkular
 
 Rujukan akademik: Philip Korman, *Lectures on Linear Algebra and its Applications*, manuskrip resmi penulis, §6.5 hlm.228–243. Bukti Picard dan faktorisasi Floquet kompleks dinyatakan sebagai pengayaan yang membuat hipotesis eksplisit. Seluruh soal dan pembahasan disusun orisinal.
 
-### CII 24.1 A — Sintesis Calculus II: memilih metode dan membuktikan keberlakuan
+### Bab 24.1 A — Sintesis Calculus II: memilih metode dan membuktikan keberlakuan
 
 Setelah melalui seluruh domain matematika, kita dapat membaca sebuah masalah dari lebih dari satu sudut. Satu integral dapat diselesaikan dengan substitusi atau simetri. Satu fungsi dapat dipelajari lewat turunan, deret pangkat, atau persamaan diferensial. Persoalannya bukan memilih metode yang paling terlihat canggih, melainkan metode yang sah dan menjawab pertanyaan dengan jelas.
 
@@ -191495,7 +191495,7 @@ Kita menggunakan integran positif dan exhaustion yang tepat, bukan pertukaran in
 
 Seluruh bab mengintegrasikan materi yang telah dibaca dan ditulis di CII01–23, berdasarkan Zegarelli Ch1–17 hlm.11–352, Spivak Ch19–30 hlm.363–606 dan Ch16–17 hlm.324–338, Thompson–Gardner XX–XXIII hlm.227–275, Korman §§6.1–7.6 hlm.192–296, dan Courant–Robbins VIII Supplement hlm.462–486. Contoh dan soal dibuat orisinal. Sumber memberi dasar konsep; metode tidak dipaksakan bila alternatif yang lebih sederhana tersedia.
 
-### CII 24.1 B — Rekreasi matematika: lintasan, paradoks limit, dan fraktal
+### Bab 24.1 B — Rekreasi matematika: lintasan, paradoks limit, dan fraktal
 
 Dalam soal rekreasi, intuisi sering menghasilkan tebakan yang cepat. Nilai pendidikan terbesar muncul ketika kita mengubah tebakan itu menjadi model matematis yang jelas, lalu membuktikan hasilnya atau menunjukkan mengapa model tersebut tidak mempunyai solusi unik.
 
@@ -191881,7 +191881,7 @@ Dengan analisis deret $p$, benda ini mempunyai volume berhingga tetapi area perm
 
 Rujukan: Silvanus P. Thompson dan Martin Gardner, *Calculus Made Easy*, Appendix hlm.296–308, dibaca lengkap. Bagian lintasan mengikuti keluarga soal gerak linear dan lengkung, poligon, lintasan waktu minimum, zigzag dan pembalikan waktu; semua nilai, derivasi, serta soal di sini disusun orisinal. Loxodrome terkait metrik permukaan yang telah diajarkan dari Korman, §7.4 hlm.276–284. Bagian limit memakai teori konvergensi dan panjang dari Spivak, Ch24 hlm.499–525. Catatan historis mengenai tetrahedron dikreditkan sesuai koreksi sumber, bukan diklaim sebagai hasil sendiri; tidak ada implementasi atau komputasi yang dimasukkan.
 
-### CII 24.1 C — Rekreasi matematika: ekstrem, penampang, dan kurva menggelinding
+### Bab 24.1 C — Rekreasi matematika: ekstrem, penampang, dan kurva menggelinding
 
 Sebuah persoalan ekstrem yang sama dapat memiliki pembuktian melalui turunan, geometri, atau ketaksamaan. Kita akan membandingkan metode-metode tersebut. Kemudian kita gunakan integral dan prinsip penampang untuk menguji kesimpulan geometris, termasuk koreksi atas satu klaim konveksitas pada sumber.
 
@@ -192357,7 +192357,7 @@ Kembali ke semangat sumber: pembuktian geometris, ketaksamaan, atau simetri sama
 
 Thompson–Gardner, *Calculus Made Easy*, Appendix hlm.308–325 dibaca lengkap, serta XI hlm.116–131 dan XVI hlm.184–190 sebagai landasan. R4 Spivak, Ch19 Appendix hlm.402–408, terkait perbandingan penampang. Seluruh contoh, nilai dan solusi ditulis baru. Teorema isoperimetrik dan poligon reguler, hasil klasik Kakeya, serta optimalitas Prince Rupert dipisahkan dari bukti yang benar-benar diberikan; status riset historis tidak diubah menjadi klaim saat ini. Konstruksi sumbat dari sumber diuji terhadap konveksitas dengan titik tengah dan dihitung ulang untuk hull dengan syarat eksplisit. Tidak ada komputasi perangkat lunak.
 
-### CII 24.1 D — Audit validitas: hipotesis, bukti, batas dan remedi
+### Bab 24.1 D — Audit validitas: hipotesis, bukti, batas dan remedi
 
 Sebuah pernyataan matematika tidak menjadi benar hanya karena terlihat mirip dengan rumus pada buku, atau karena cocok pada satu contoh. Kita menutup Calculus II dengan memeriksa kembali kondisi yang membuat setiap langkah sah. Audit ini adalah latihan intelektual bagi pembaca sekaligus daftar batas kejujuran akademik bagi penulis.
 
@@ -192499,7 +192499,7 @@ Audit ini mengikuti CII01–24 dan domain prasyarat. Setiap klaim sumber diperik
 
 Rujukan: Zegarelli Ch1–17 hlm.11–352; Spivak Ch16–17 dan Ch19–30 hlm.324–338 serta 363–606; Thompson–Gardner bagian integral, ODE dan Appendix; Korman §§6.1–7.6 hlm.192–296; Courant–Robbins VIII Supplement hlm.462–486. Kredit rinci per unit disediakan dalam ledger dan register sumber.
 
-### CII 24.1 E — Evaluasi akhir seluruh Calculus II
+### Bab 24.1 E — Evaluasi akhir seluruh Calculus II
 
 Evaluasi ini terdiri dari empat bagian, masing-masing 24 soal, dan empat tantangan pembuktian opsional. Setiap bagian meliputi enam bab. Kerjakan secara bertahap, jangan membuka solusi sebelum mencoba. Nilai akhir bukan sekadar jumlah jawaban numerik benar: pemeriksaan hipotesis, pemilihan metode, dan bukti menjadi bagian dari penguasaan.
 

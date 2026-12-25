@@ -143,10 +143,10 @@ def main():
         parser.feed(book_html)
         if canonical != book:
             errors.append(f"BOOK.md changed chapter formulas: missing {list((canonical-book).items())[:3]}; extra {list((book-canonical).items())[:3]}")
-        if book != Counter(parser.formulas) or parser.raw:
-            errors.append("Monolithic HTML changed or exposed canonical TeX formulas")
+        if parser.formulas or parser.raw:
+            errors.append("Book table of contents must not embed or expose chapter math")
         if re.search(r'\$<span class="arithmatex">|</span>\$', book_html):
-            errors.append("Monolithic HTML contains literal dollar next to math")
+            errors.append("Book table of contents contains literal dollar next to math")
     except ValueError as exc:
         errors.append(f"BOOK.md: {exc}")
     if errors:

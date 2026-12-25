@@ -11,7 +11,7 @@ Seri buku matematika dan komputasi monolitik orisinal berbahasa Indonesia. Lima 
 - [Calculus II](https://zesakain.github.io/Math-Machine/calculus-2/)
 - [Principles of Computation](https://zesakain.github.io/Math-Machine/principles-of-computation/) (sedang ditulis)
 
-[Naskah monolitik](BOOK.md) · [Kurikulum](CURRICULUM.md) · [Kredit akademik](REFERENCES.md)
+[Naskah monolitik](BOOK.md) · [Daftar isi lengkap dan unduh ZIP](https://zesakain.github.io/Math-Machine/book/) · [Kurikulum](CURRICULUM.md) · [Kredit akademik](REFERENCES.md)
 
 ## Penulisan
 

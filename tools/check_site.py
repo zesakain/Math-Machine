@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import re
+import zipfile
+from html.parser import HTMLParser
 
 root = Path(__file__).resolve().parents[1]
 site = root / "site"
@@ -170,3 +172,84 @@ for chapter in pco.glob('ch*.md'):
     assert (site / 'principles-of-computation' / chapter.stem / 'index.html').is_file()
 for asset in (pco / 'assets').glob('*.svg'):
     assert (site / 'principles-of-computation/assets' / asset.name).is_file()
+
+# The complete source manuscript is now intentionally NOT one giant HTML page.
+# Read the contents links inside the article, excluding the sidebar/navigation.
+class BookContentsParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.article = False
+        self.links = []
+        self.headings = []
+        self.h2 = False
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == 'article' and 'md-content__inner' in (attributes.get('class') or '').split():
+            self.article = True
+        if not self.article:
+            return
+        if tag == 'a' and 'href' in attributes:
+            self.links.append(attributes['href'])
+        if tag == 'h2':
+            self.h2 = True
+
+    def handle_endtag(self, tag):
+        if tag == 'article':
+            self.article = False
+        if tag == 'h2':
+            self.h2 = False
+
+    def handle_data(self, data):
+        if self.h2 and data.strip() and data.strip() != '¶':
+            self.headings.append(data.strip())
+
+from collections import Counter
+from prepare_site import DOMAINS, chapters, geometry_chapters
+book_page = site / 'book' / 'index.html'
+assert book_page.stat().st_size < 512 * 1024, 'Book hub is oversized; chapter content must stay on individual pages'
+contents_html = book_page.read_text(encoding='utf-8')
+assert 'class="arithmatex"' not in contents_html, 'Math belongs on individual chapter pages, not the hub'
+contents = BookContentsParser()
+contents.feed(contents_html)
+assert contents.headings == [label for _, label in DOMAINS] + ['Referensi'], contents.headings
+expected_paths = []
+for slug, _ in DOMAINS:
+    ordinary = list(chapters(slug).values())
+    if slug == 'basic-math':
+        from prepare_site import is_bridge_chapter
+        ordinary = ([p for p in ordinary if not is_bridge_chapter(Path(p).name)] +
+                    list(geometry_chapters().values()) +
+                    [p for p in ordinary if is_bridge_chapter(Path(p).name)])
+    expected_paths.extend(ordinary)
+expected = ['../' + str(Path(p).relative_to('books').with_suffix('')).replace('\\', '/') + '/' for p in expected_paths]
+chapter_hrefs = [href for href in contents.links if href in set(expected)]
+assert chapter_hrefs == expected, 'Book hub must contain every chapter once and in canonical order'
+assert '../downloads/math-machine.zip' in contents.links, 'Missing direct offline download'
+archive_path = site / 'downloads' / 'math-machine.zip'
+with zipfile.ZipFile(archive_path) as archive:
+    assert archive.testzip() is None, 'Corrupt offline archive'
+    assert archive.read('BOOK.md') == (root / 'BOOK.md').read_bytes(), 'Offline monolith differs from canonical book'
+    for p in expected_paths:
+        assert archive.read(p) == (root / p).read_bytes(), f'Offline archive missing or changed chapter {p}'
+    for slug, _ in DOMAINS:
+        for p in (root / 'books' / slug).rglob('*.svg'):
+            assert archive.read(p.relative_to(root).as_posix()) == p.read_bytes(), f'Offline archive missing or changed diagram {p}'
+print(f'Book hub: {book_page.stat().st_size} bytes; {len(chapter_hrefs)} ordered chapter links; zero embedded equations; verified offline archive {archive_path.stat().st_size} bytes.')
+
+# A filename is the source of truth for chapter numbering, and canonical H1 is
+# the source of truth for sidebar, hub and domain index captions.
+from prepare_site import title
+nav = json.loads((root / 'mkdocs.generated.yml').read_text())['nav']
+for slug, label in [('linear-algebra', 'Linear Algebra'), ('calculus-2', 'Calculus II')]:
+    index_text = (root / 'books' / slug / 'README.md').read_text()
+    domain_nav = next(entry[label] for entry in nav if label in entry)
+    for path in (root / 'books' / slug).glob('ch*.md'):
+        match = re.match(r'ch(\d+)-(\d+)([a-z]?)', path.name)
+        assert match, path
+        prefix = f'Bab {int(match[1])}.{int(match[2])}' + (f' {match[3].upper()}' if match[3] else '') + ' — '
+        heading = title(path.read_text())
+        assert heading.startswith(prefix), f'Inconsistent chapter title: {path}: {heading}'
+        assert {heading: f'{slug}/{path.name}'} in domain_nav, f'Sidebar chapter title differs: {path}'
+        assert f'[{heading}]({path.name})' in index_text, f'Index chapter title differs: {path}'
+print('Linear Algebra and Calculus II canonical H1/sidebar/domain index numbering match.')
