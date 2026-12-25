@@ -1,0 +1,1502 @@
+{
+  "MDE01.01": {
+    "source_pages": [
+      "K57 official Mesa source tree, README.rst and driver docs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.01 — Mesa, API dan implementasi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE01.02": {
+    "source_pages": [
+      "K57 source tree; K59 DRM UAPI official; original layer model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.02 — Lapisan user-mode, kernel-mode dan hardware"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE01.03": {
+    "source_pages": [
+      "K57 vk_instance.c/vk_device.c/vk_queue.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.03 — Common Vulkan runtime dan backend"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE01.04": {
+    "source_pages": [
+      "K57 spirv_to_nir.c, nir.h, lvp_pipeline.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.04 — NIR dan compiler shader dalam arsitektur"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE01.05": {
+    "source_pages": [
+      "K57 release 26.2.4 notes/official archive, signed tag and exact source hashes, archive index"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.05 — Snapshot sumber, versi dan evidence attribution"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE01.06": {
+    "source_pages": [
+      "K57 docs/sourcetree.rst and selected source tree actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.06 — Membaca source tree dan mengenali batas proyek"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE01.07": {
+    "source_pages": [
+      "K57 README.rst/docs/meson.rst; official Meson documentation, unexecuted staging"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.07 — Build staging, isolasi dan alat kerja"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE01.08": {
+    "source_pages": [
+      "K57 exact source and GEV actual previous evidence; original provenance fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch01-01-mesa-source-contract.md",
+        "heading": "MDE01.08 — Tingkat bukti dan langkah kerja engineer"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.01": {
+    "source_pages": [
+      "K58 Vulkan-Loader v1.4.372 actual architecture/driver/layer docs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.01 — Batas loader, layer dan ICD"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.02": {
+    "source_pages": [
+      "K58 loader driver manifest/discovery actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.02 — Manifest dan discovery"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.03": {
+    "source_pages": [
+      "K58 loader interface version negotiation actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.03 — Negosiasi interface version"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.04": {
+    "source_pages": [
+      "K58 loader.c/trampoline.c actual dispatch"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.04 — Dispatch table loader"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.05": {
+    "source_pages": [
+      "K58 loader.c and K54 initialization procAddr table"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.05 — vkGetInstanceProcAddr dan vkGetDeviceProcAddr"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.06": {
+    "source_pages": [
+      "K58 loader.c/trampoline.c actual scopes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.06 — Instance, physical-device dan device dispatch"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.07": {
+    "source_pages": [
+      "K58 loader.c multi-ICD enum/filter actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.07 — Multi-ICD enumeration dan filtering"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.08": {
+    "source_pages": [
+      "K54 initialization features/current spec; K58 entrypoint lookup"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.08 — Availability, enablement dan feature"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE02.09": {
+    "source_pages": [
+      "K58 loader docs lifetime/debug; original model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch02-01a-loader-icd-dispatch.md",
+        "heading": "MDE02.09 — Lifetime aman dan tracing debug"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.01": {
+    "source_pages": [
+      "K57 vk_object.h/.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.01 — vk_object_base dan lifetime"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.02": {
+    "source_pages": [
+      "K57 vk_instance.c actual, runtime docs base objs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.02 — vk_instance"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.03": {
+    "source_pages": [
+      "K57 vk_physical_device.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.03 — vk_physical_device"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.04": {
+    "source_pages": [
+      "K57 vk_device.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.04 — vk_device"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.05": {
+    "source_pages": [
+      "K57 runtime/meson.build, vk_entrypoints_gen.py, vk_extensions_gen.py, vk_dispatch_table_gen.py"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.05 — Table entrypoint dan extension yang dihasilkan"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.06": {
+    "source_pages": [
+      "K57 dispatch docs, vk_entrypoints_gen.py and override behavior"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.06 — Common entrypoints dan override driver"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.07": {
+    "source_pages": [
+      "K57 vk_queue.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.07 — Queue dan runtime submit"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.08": {
+    "source_pages": [
+      "K57 vk_command_pool.c/vk_command_buffer.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.08 — Command pool dan recycling"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.09": {
+    "source_pages": [
+      "K57 vk_pipeline.c/vk_graphics_state.c/vk_render_pass.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.09 — Pipeline, graphics state dan common render pass"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE03.10": {
+    "source_pages": [
+      "K57 vk_device.c/vk_queue.c actual; original teardown model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch03-01a-mesa-vulkan-runtime.md",
+        "heading": "MDE03.10 — Error, ownership dan teardown"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.01": {
+    "source_pages": [
+      "K55 SPIR-V official, K54 spirvenv; K57 spirv_to_nir.c"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.01 — Module, entry point, capability dan validasi SPIR-V"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.02": {
+    "source_pages": [
+      "K57 spirv_to_nir.c and nir_spirv.h actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.02 — Front-end Mesa spirv_to_nir"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.03": {
+    "source_pages": [
+      "K57 vtn_variables.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.03 — Tipe, storage class dan representasi pointer"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.04": {
+    "source_pages": [
+      "K57 vtn_cfg.c actual temporary local phi then SSA"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.04 — SSA, CFG dan pemetaan phi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.05": {
+    "source_pages": [
+      "K57 vtn_variables.c, nir_lower_explicit_io.c, anv_nir_apply_pipeline_layout.c"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.05 — Descriptor, resource index dan lowering akses"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.06": {
+    "source_pages": [
+      "K57 spirv_to_nir.c scope/memory semantics actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.06 — Barrier, scope dan memory semantics"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.07": {
+    "source_pages": [
+      "K57 spirv_to_nir.c specialization, nir_spirv.h"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.07 — Specialization constants"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.08": {
+    "source_pages": [
+      "K57 vk_shader.c, spirv_to_nir.c actual stage options"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.08 — Stage-specific lowering"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE04.09": {
+    "source_pages": [
+      "K57 _vtn_fail/vk_shader.c; K55 validation scope; original model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch04-01a-spirv-nir.md",
+        "heading": "MDE04.09 — Diagnosis, validasi dan batas robustness"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.01": {
+    "source_pages": [
+      "K57 nir.h actual shader/function/block"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.01 — nir_shader, function dan block"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.02": {
+    "source_pages": [
+      "K57 nir.h SSA/ALU actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.02 — SSA definition, use dan ALU"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.03": {
+    "source_pages": [
+      "K57 nir.h CFG/phi and builder source"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.03 — Control flow, dominance dan phi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.04": {
+    "source_pages": [
+      "K57 nir.h intrinsic/texture actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.04 — Intrinsic instruction dan texture instruction"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.05": {
+    "source_pages": [
+      "K57 NIR metadata source actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.05 — Metadata, preservation dan invalidasi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.06": {
+    "source_pages": [
+      "K57 nir_opt_dce/constant folding actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.06 — Constant folding dan dead code elimination"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.07": {
+    "source_pages": [
+      "K57 copy propagation/CSE pass source actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.07 — Copy propagation dan CSE"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.08": {
+    "source_pages": [
+      "K57 NIR lowering and optimization actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.08 — Lowering dan optimasi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.09": {
+    "source_pages": [
+      "K57 NIR pass/progress actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.09 — Pass ordering, progress dan fixed point"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE05.10": {
+    "source_pages": [
+      "K57 NIR tests/meson registration actual; original pedagogic model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch05-01a-nir-passes.md",
+        "heading": "MDE05.10 — NIR unit test dan invariant sebelum/sesudah IR"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.01": {
+    "source_pages": [
+      "K57 radv_shader.c, aco_interface.cpp actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01a-backend-register-scheduling.md",
+        "heading": "MDE06.01 — Shader stage dan pipeline backend"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.02": {
+    "source_pages": [
+      "K57 RADV NIR lowering, ACO selection actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01a-backend-register-scheduling.md",
+        "heading": "MDE06.02 — NIR lowering ke backend IR"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.03": {
+    "source_pages": [
+      "K57 aco_select_nir.cpp/aco_select_nir_alu.cpp actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01a-backend-register-scheduling.md",
+        "heading": "MDE06.03 — Instruction selection"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.04": {
+    "source_pages": [
+      "K57 aco_live_var_analysis.cpp/aco_spill.cpp/aco_register_allocation.cpp"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01a-backend-register-scheduling.md",
+        "heading": "MDE06.04 — Register, liveness dan spilling"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.05": {
+    "source_pages": [
+      "K57 aco_scheduler.cpp/aco_ir.h actual; original budget model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01a-backend-register-scheduling.md",
+        "heading": "MDE06.05 — Scheduling dan tradeoff occupancy"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.06": {
+    "source_pages": [
+      "K57 ACO backend actual; K54 subgroup/FP/memory contract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01b-pipeline-semantics-cache.md",
+        "heading": "MDE06.06 — Subgroup, floating-point dan semantik memori"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.07": {
+    "source_pages": [
+      "K57 radv_pipeline.c/pipeline_graphics.c, vk_shader.c"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01b-pipeline-semantics-cache.md",
+        "heading": "MDE06.07 — Specialization, linking dan pipeline key"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.08": {
+    "source_pages": [
+      "K57 vk_pipeline_cache.c/radv_pipeline_cache.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01b-pipeline-semantics-cache.md",
+        "heading": "MDE06.08 — Pipeline cache key, versi dan serialisasi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE06.09": {
+    "source_pages": [
+      "K57 aco_interface.cpp actual dump producer, docs/envvars.rst; original cache model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch06-01b-pipeline-semantics-cache.md",
+        "heading": "MDE06.09 — Debug, disassembly dan reproduktibilitas"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.01": {
+    "source_pages": [
+      "K57 Gallium official and Lavapipe actual source"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01a-gallium-lavapipe-workgroups.md",
+        "heading": "MDE07.01 — Gallium interface, screen dan context"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.02": {
+    "source_pages": [
+      "K57 lvp_device.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01a-gallium-lavapipe-workgroups.md",
+        "heading": "MDE07.02 — Vulkan runtime dan device Lavapipe"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.03": {
+    "source_pages": [
+      "K57 lvp_pipeline.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01a-gallium-lavapipe-workgroups.md",
+        "heading": "MDE07.03 — Pipeline dan NIR"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.04": {
+    "source_pages": [
+      "K57 lvp_execute.c/pipeline.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01a-gallium-lavapipe-workgroups.md",
+        "heading": "MDE07.04 — Pipe/state mapping dan command execution"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.05": {
+    "source_pages": [
+      "K57 lvp_execute.c handle_dispatch and Gallium"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01a-gallium-lavapipe-workgroups.md",
+        "heading": "MDE07.05 — Compute workgroup"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.06": {
+    "source_pages": [
+      "K57 LLVMpipe docs and actual source selected"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01b-llvmpipe-sync-discovery.md",
+        "heading": "MDE07.06 — Software raster, LLVMpipe JIT dan SIMD"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.07": {
+    "source_pages": [
+      "K57 lvp_device.c/lvp_execute.c synchronization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01b-llvmpipe-sync-discovery.md",
+        "heading": "MDE07.07 — Memory dan synchronization software backend"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.08": {
+    "source_pages": [
+      "K57 Lavapipe physical/device property actual; GEV runtime"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01b-llvmpipe-sync-discovery.md",
+        "heading": "MDE07.08 — Discovery, properties dan identitas software"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE07.09": {
+    "source_pages": [
+      "K57 GEV actual prior workflow 51736967331, software limits; original model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch07-01b-llvmpipe-sync-discovery.md",
+        "heading": "MDE07.09 — Validasi software dan batas bukti"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.01": {
+    "source_pages": [
+      "K57 radv_physical_device.c actual; K59 AMD DRM docs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.01 — Penemuan perangkat fisik AMD"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.02": {
+    "source_pages": [
+      "K57 radv_device.c/radv_queue.c, winsys actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.02 — Device, queue dan batas winsys RADV"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.03": {
+    "source_pages": [
+      "K57 radv_shader.c/aco_interface.cpp actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.03 — Jalur kompilasi NIR menuju ACO"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.04": {
+    "source_pages": [
+      "K57 ACO selection/IR/register allocation actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.04 — Instruction selection dan backend IR"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.05": {
+    "source_pages": [
+      "K57 ACO registers and AMD docs selected; original model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.05 — Wave AMD dan tekanan register"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.06": {
+    "source_pages": [
+      "K57 radv_pipeline.c/radv_pipeline_cache.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.06 — Pipeline state dan cache"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.07": {
+    "source_pages": [
+      "K57 radv_cmd_buffer.c radv_get_pm4_cs actual; source boundary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.07 — Tracking command buffer dan batas PM4"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.08": {
+    "source_pages": [
+      "K57 radv_device_memory.c / amdgpu winsys/CS actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.08 — BO, resource dan barrier"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE08.09": {
+    "source_pages": [
+      "K57 docs/drivers/radv.rst, original source/repro model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch08-01a-radv-aco.md",
+        "heading": "MDE08.09 — Debug RADV dan ruang reproduksi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.01": {
+    "source_pages": [
+      "K57 anv_physical_device.c/nvk_physical_device.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.01 — Capability perangkat dan batas vendor"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.02": {
+    "source_pages": [
+      "K57 anv_device.c/KMD backend i915/Xe, anv_shader_compile.c"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.02 — ANV, device, KMD backend dan compiler Intel"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.03": {
+    "source_pages": [
+      "K57 anv_nir_apply_pipeline_layout.c/anv_shader_compile.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.03 — Lowering NIR ANV untuk graphics dan compute"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.04": {
+    "source_pages": [
+      "K57 nvk_device.c/nvk_queue.c/nouveau winsys actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.04 — NVK, device dan Nouveau winsys"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.05": {
+    "source_pages": [
+      "K57 nvk_shader.c/nak api.rs/from_nir.rs/lib.rs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.05 — NAK compiler"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.06": {
+    "source_pages": [
+      "K59 official DRM/Xe/Nouveau/amdgpu docs; K57 vendor backend sources"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.06 — Perbedaan antarmuka DRM kernel"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.07": {
+    "source_pages": [
+      "K57 vk_device.c/vk_queue.c and vendor callback source"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.07 — Common Vulkan runtime dan backend vendor"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.08": {
+    "source_pages": [
+      "K57 physical device actual feature/limits independent"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.08 — Tabel feature dan limit independen"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE09.09": {
+    "source_pages": [
+      "K57 vendor source actual; original driver contract model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch09-01a-anv-nvk.md",
+        "heading": "MDE09.09 — Perbandingan semantis lintas driver"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.01": {
+    "source_pages": [
+      "K59 DRM GEM naming/lifetime; K57 radv_amdgpu_bo.c/nouveau_bo.c"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.01 — BO, GEM dan namespace handle"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.02": {
+    "source_pages": [
+      "K57 radv_device_memory.c/nvk_device_memory.c/anv_allocator.c"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.02 — Memory type, heap dan alokasi driver"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.03": {
+    "source_pages": [
+      "K59 GPUVM official; K57 nouveau winsys mapping actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.03 — GPU virtual address, VM mapping dan residency"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.04": {
+    "source_pages": [
+      "K59 dma-buf sync actual; K57 nvk_InvalidateMappedMemoryRanges"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.04 — CPU mapping, cache dan coherency"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.05": {
+    "source_pages": [
+      "K59 DRM modifiers; K57 radv_image.c/anv_image.c/nvk_image.c"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.05 — Image tiling dan modifier"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.06": {
+    "source_pages": [
+      "K59 dma_resv/dma_fence actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.06 — Synchronization, dma_resv dan dma_fence"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.07": {
+    "source_pages": [
+      "K59 GEM lifetime/residency; K57 nouveau_bo.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.07 — Resource lifetime, referensi dan eviction"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.08": {
+    "source_pages": [
+      "K59 external DMA-BUF docs; K57 memory/image source"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.08 — External memory dan interoperabilitas"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE10.09": {
+    "source_pages": [
+      "K57 memory source and K59 docs; original range/refcount model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch10-01a-linux-memory.md",
+        "heading": "MDE10.09 — Source debugging dan invalidation yang aman"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.01": {
+    "source_pages": [
+      "K57 radv_cmd_buffer.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.01 — Vulkan command recording versus driver command stream"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.02": {
+    "source_pages": [
+      "K57 radv_queue.c/winsys amdgpu_cs.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.02 — Winsys, batch dan queue"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.03": {
+    "source_pages": [
+      "K59 Linux v6.12 UAPI amdgpu and amdgpu_cs_ioctl actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.03 — DRM ioctl boundary dan UAPI"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.04": {
+    "source_pages": [
+      "K57 radv_amdgpu_bo.c/radv_amdgpu_cs.c; K59 UAPI"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.04 — BO, relocation, VA dan dependencies"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.05": {
+    "source_pages": [
+      "K59 DRM syncobj v6.12 timeline actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.05 — Syncobj binary dan timeline"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.06": {
+    "source_pages": [
+      "K59 Linux scheduler/dma_fence v6.12 actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.06 — dma_fence dan scheduler jobs"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.07": {
+    "source_pages": [
+      "K57 radv_CmdPipelineBarrier2 actual; K59 memory semantics"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.07 — Barriers, cache visibility versus execution"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.08": {
+    "source_pages": [
+      "K59 scheduler jobs/priority actual; original credit model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.08 — Queue priority dan scheduling bounds"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.09": {
+    "source_pages": [
+      "K59 AMD/DRM kernel docs; K57 vk_queue.c and driver loss"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.09 — GPU hang, reset dan device lost"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE11.10": {
+    "source_pages": [
+      "K57/K59 actual source; original deterministic trace model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch11-01-command-submission-kernel.md",
+        "heading": "MDE11.10 — Deterministic trace validation"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.01": {
+    "source_pages": [
+      "K57 wsi_common.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.01 — Common Mesa WSI"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.02": {
+    "source_pages": [
+      "K57 wsi_common_x11.c/wsi_common_wayland.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.02 — X11 dan Wayland surface platform backend"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.03": {
+    "source_pages": [
+      "K57 wsi_common_drm.c/modifier handling; K59 DRM"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.03 — Swapchain image allocation dan DRM modifier"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.04": {
+    "source_pages": [
+      "K57 wsi_common.c and platform backend acquire/present"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.04 — Acquire/present contract dalam implementation"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.05": {
+    "source_pages": [
+      "K57 wsi_common.c, K54/K55 semaphore/present docs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.05 — Per-image ownership, semaphore tracking dan present fences"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.06": {
+    "source_pages": [
+      "K57 wsi_signal_dma_buf_from_semaphore; K59 dma-fence external FD"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.06 — External memory dan synchronization FD sharing"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.07": {
+    "source_pages": [
+      "K57 zink_context.c and vn_queue.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.07 — Zink dan Venus versus native driver"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE12.08": {
+    "source_pages": [
+      "K57 WSI platform source; original lifecycle tests"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch12-01-wsi-interoperability.md",
+        "heading": "MDE12.08 — Platform limitation dan diagnostic"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.01": {
+    "source_pages": [
+      "K57 meson.options, docs/meson.rst actual; unexecuted source staging"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.01 — Exact source build dengan Meson/Ninja dan staging"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.02": {
+    "source_pages": [
+      "K57 docs/envvars.rst actual; original repro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.02 — Minimal reproduction dan environment variables"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.03": {
+    "source_pages": [
+      "K57 src/compiler/nir/meson.build and tests/dce_tests.cpp actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.03 — Mesa shader dan NIR unit tests"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.04": {
+    "source_pages": [
+      "K60 VK-GL-CTS vulkan-cts-1.4.4.0 README/mustpass selected actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.04 — CTS dEQP selection, version dan conformance distinction"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.05": {
+    "source_pages": [
+      "K57 official GPU debugging docs and safe scopes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.05 — Driver hang atau misrendering: safe debugging"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.06": {
+    "source_pages": [
+      "K57 source and official git workflow; original bisect model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.06 — Regression bisect"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.07": {
+    "source_pages": [
+      "K57 docs/ci/index.rst actual; original matrix"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.07 — Test matrix dan platform evidence"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.08": {
+    "source_pages": [
+      "K57 docs/submittingpatches.rst actual; no submitted patch"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.08 — Upstream patch/issue process, style dan tests"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE13.09": {
+    "source_pages": [
+      "K57 review/release guidance actual; original readiness model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch13-01-testing-debug-contribution.md",
+        "heading": "MDE13.09 — Review dan responsible release evidence"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE14.01": {
+    "source_pages": [
+      "K57 release notes official archive and pinned source hashes; actual archive audit"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch14-01a-mesa-source-runtime-capstone.md",
+        "heading": "MDE14.01 — Provenance source archive resmi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE14.02": {
+    "source_pages": [
+      "K57 lvp_pipeline.c and spirv_to_nir.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch14-01a-mesa-source-runtime-capstone.md",
+        "heading": "MDE14.02 — Trace source actual: pipeline compute Lavapipe"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE14.03": {
+    "source_pages": [
+      "K57 lvp_device.c, lvp_execute.c actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch14-01a-mesa-source-runtime-capstone.md",
+        "heading": "MDE14.03 — Trace source actual: command, submit dan eksekusi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE14.04": {
+    "source_pages": [
+      "K57 spirv_to_nir.c mesa_spirv_debug_init actual; K55 tools; GEV host runtime trace"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch14-01a-mesa-source-runtime-capstone.md",
+        "heading": "MDE14.04 — Menjalankan ulang shader dan menangkap jejak translator"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE14.05": {
+    "source_pages": [
+      "K57 nir_opt_dce.c actual; original 1681 oracle model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch14-01a-mesa-source-runtime-capstone.md",
+        "heading": "MDE14.05 — NIR DCE model dan penalaran sebelum usulan patch"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE14.06": {
+    "source_pages": [
+      "All prior domains evidence and K57 contribution docs actual; scope"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch14-01a-mesa-source-runtime-capstone.md",
+        "heading": "MDE14.06 — Gerbang kesiapan belajar dan kontribusi"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  },
+  "MDE14.07": {
+    "source_pages": [
+      "Integrative MDE01–14.06 original 65 questions and five cases"
+    ],
+    "manuscript": [
+      {
+        "path": "books/mesa-vulkan-driver-engineering/ch14-02-final-assessment.md",
+        "heading": "MDE14.07 — Evaluasi integratif dan gerbang akhir kurikulum"
+      }
+    ],
+    "audit": "Definisi, terminologi/epistemologi, trace simbol aktual atau model, batas dan latihan/solusi orisinal; exact source blobs and fixture verification separately."
+  }
+}

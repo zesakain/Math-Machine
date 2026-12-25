@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika dan tujuh domain komputasi sebelumnya selesai sesuai peta. Fase komputasi berlanjut dengan rekayasa grafis dan Vulkan.*
+*Empat belas domain matematika dan komputasi memiliki naskah sesuai peta cakupan. Kelengkapan naskah bukan klaim penguasaan pembaca, source build penuh atau conformance hardware.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering → Programming Language Design → C++ Basic to Wizard → Graphics Engineering & Vulkan. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering → Programming Language Design → C++ Basic to Wizard → Graphics Engineering & Vulkan → Mesa / Vulkan Driver Engineering. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -281337,6 +281337,5554 @@ E1. 3 grup, 12 invocation, 2 invalid; hasil 7,10,13,...,34. E2. Create buffer, q
 **Kasus 4.** Frame slot command/fence, acquired image index attachment dan present-completion proof, semaphores sesuai reuse boundary, handle OUT_OF_DATE/SUBOPTIMAL, jangan destroy pending; device loss cleanup/recovery sesuai kondisi. Beri 5 poin definisi/kontrak, 5 penalaran, 5 uji dan batas.
 
 **Kredit dan batas:** K53–K56 actual sources selected; soal dan oracle original. Tidak mengklaim implementasi pbrt lengkap, GPU hardware, WSI, driver conformance, maupun produk siap pakai. Domain berikutnya Mesa/Vulkan Driver Engineering.
+
+## Mesa / Vulkan Driver Engineering
+
+[Peta domain](books/mesa-vulkan-driver-engineering/README.md)
+
+### Bab 1.1 A — Mesa: dari kontrak aplikasi menuju implementasi driver
+
+Domain terakhir ini mempertemukan matematika, C/C++, compiler, grafik dan Vulkan. Kita tidak akan mencoba memodifikasi kernel atau driver sistem utama secara membabi buta. Kita belajar membaca jalur aktual, menguji asumsi, dan membuat reproduksi yang cukup kecil untuk kontribusi upstream di kemudian hari.
+
+Kurikulum tidak menyatakan pembaca otomatis menjadi pengembang Mesa hanya karena selesai membaca. Keterampilan itu ditunjukkan oleh pemahaman source, test yang dapat diulang, review, dan kerja nyata.
+
+#### MDE01.01 — Mesa, API dan implementasi
+
+Mesa adalah proyek implementasi 3D graphics yang mencakup beberapa API dan driver. Vulkan adalah kontrak aplikasi, bukan nama proyek Mesa atau hardware vendor.
+
+Satu aplikasi Vulkan dapat berjalan melalui driver yang berbeda. RADV adalah driver Vulkan keluarga AMD, ANV untuk Intel, NVK untuk NVIDIA tertentu, Lavapipe menggunakan jalur software melalui Gallium. Dukungan perangkat, versi dan extension harus dicek pada driver/perangkat tertentu.
+
+Nama Mesa tidak berarti setiap driver mempunyai implementasi internal sama. Kita memakai common runtime sebagai titik temu dan vendor backend sebagai jalur berbeda.
+
+*Driver* berarti penggerak atau perantara yang memungkinkan software meminta kerja dari sistem/perangkat. Implementasi nyata dapat berada di user mode dan kernel mode, serta melibatkan compiler shader.
+
+#### MDE01.02 — Lapisan user-mode, kernel-mode dan hardware
+
+User-mode driver (UMD) menjalankan banyak pekerjaan API, pengelolaan pipeline/resource, dan compiler shader. Kernel-mode driver (KMD) menangani antarmuka kernel tertentu, proteksi resource, pengajuan pekerjaan dan interaksi hardware sesuai platform.
+
+Satu jalur contoh:
+
+```text
+Aplikasi Vulkan
+  → Loader / ICD user space
+  → Mesa Vulkan runtime + driver spesifik
+  → compiler shader dan command stream
+  → winsys / DRM UAPI / kernel driver
+  → perangkat GPU
+```
+
+Jalur ini sengaja skema tinggi. Pada Lavapipe, tidak berarti ada command stream fisik GPU atau DRM submission untuk shader compute. Ia dapat mengeksekusi kerja melalui CPU software.
+
+*Kernel* berasal dari gagasan inti. Kode kernel tidak sama dengan API pengguna. UAPI adalah kontrak antara userspace dan kernel; jangan mencampur alamat virtual userspace, GPU VA dan physical memory.
+
+#### MDE01.03 — Common Vulkan runtime dan backend
+
+Mesa menyediakan kode bersama pada `src/vulkan/runtime/` untuk bagian hardware-agnostic, misalnya struktur instance/device, queue dan command buffer. Driver dapat memasukkan struktur common sebagai anggota dan menyediakan fungsi spesifik.
+
+Periksa source aktual:
+
+- `src/vulkan/runtime/vk_instance.c` menyediakan `vk_instance_init` dan `vk_instance_finish`.
+- `src/vulkan/runtime/vk_device.c` menyimpan pengelolaan device bersama.
+- `src/vulkan/runtime/vk_queue.c` mengelola mekanisme queue yang dapat dihubungkan ke callback driver.
+
+Ini bukan inheritance bahasa C++ yang otomatis. Implementasi banyak memakai komposisi struktur C dan konvensi callback.
+
+Driver-specific code menggunakan common runtime tetapi menentukan bagaimana resource dan operasi dipetakan ke backend. Kita harus menelusuri field/function pointer aktual sebelum menyimpulkan siapa yang melakukan pekerjaan.
+
+#### MDE01.04 — NIR dan compiler shader dalam arsitektur
+
+NIR adalah intermediate representation dan kumpulan pass compiler shader di Mesa. *Intermediate* berarti berada di antara bahasa masukan dan hasil backend.
+
+SPIR-V Vulkan memuat instruction, tipe, control flow dan execution environment. `src/compiler/spirv/spirv_to_nir.c` memiliki fungsi `spirv_to_nir` yang membuat builder, membuat `nir_shader` dan menerjemahkan input sesuai stage/options.
+
+NIR bukan kode mesin GPU dan bukan sekadar string shader GLSL. Backend melakukan lowering serta kompilasi menuju target.
+
+Untuk CPU Lavapipe, source `lvp_pipeline.c` menunjukkan aliran NIR dan Gallium state. Untuk RADV, ACO dapat mengolah NIR yang telah diturunkan. ANV dan NVK memiliki backend/opsi berbeda. Tidak benar mengasumsikan semua memakai LLVM.
+
+#### MDE01.05 — Snapshot sumber, versi dan evidence attribution
+
+Kita membekukan source Mesa **26.2.4**, rilis 1 Oktober 2026. [Release notes resmi](https://docs.mesa3d.org/relnotes/26.2.4.html) menjelaskan rilis perbaikan bug dan memperingatkan bahwa versi Vulkan bergantung driver. [Indeks archive resmi](https://archive.mesa3d.org/) juga sudah mencatat 26.3.3 tanggal 21 Desember 2026. Kita sengaja mematok 26.2.4 karena source ini cocok dengan basis versi eksperimen software sebelumnya, bukan karena mengklaim rilis paling baru.
+
+Upstream resmi adalah [GitLab freedesktop Mesa](https://gitlab.freedesktop.org/mesa/mesa). Alat pembacaan pada sesi ini memakai replica GitHub `chaotic-cx/mesa-mirror` sebagai transport file, bukan proyek upstream. Tag `mesa-26.2.4` mengarah objek 3c479d6ab629eb9f6e2219fc77173058798e9795, commit 96cb43121031992b85767f9c1be8f3f48e22b1d2; connector melaporkan signature tag valid. Mirror independen Sikarugir-App memberikan objek tag yang sama.
+
+Untuk memastikan isi file bukan perubahan fork, gerbang final mengambil archive rilis resmi dan memeriksa SHA256 terhadap angka resmi, lalu menghitung Git blob hash pada file yang dirujuk. Ini bukti kesamaan source file terpilih, bukan claim membangun seluruh tree.
+
+Runtime GEV sebelumnya memakai paket distro `mesa-vulkan-drivers 26.2.4-1ubuntu1~26.04.1`; perangkat software melaporkan API 1.4.354. Itu bukan proof package binary dibangun dari commit upstream yang persis sama tanpa patch distro.
+
+#### MDE01.06 — Membaca source tree dan mengenali batas proyek
+
+Peta resmi source tree membedakan direktori compiler, vulkan common runtime, frontend dan vendor-specific code.
+
+| Area | Lokasi contoh dalam snapshot |
+|---|---|
+| SPIR-V frontend | `src/compiler/spirv/` |
+| NIR | `src/compiler/nir/` |
+| Shared Vulkan runtime | `src/vulkan/runtime/` |
+| AMD Vulkan / ACO | `src/amd/vulkan/`, `src/amd/compiler/` |
+| Intel Vulkan | `src/intel/vulkan/` |
+| Nouveau Vulkan | `src/nouveau/vulkan/` |
+| Lavapipe | `src/gallium/frontends/lavapipe/` |
+| Docs | `docs/` |
+
+Jangan mulai dengan membaca jutaan baris secara berurutan. Tetapkan pertanyaan, cari titik masuk, ikuti caller/callee dan field yang berperan, lalu baca test sejajar.
+
+Contoh pertanyaan: dari mana `vkCmdDispatch` akhirnya menjadi kerja compute pada Lavapipe? Kita mencari command recording, common dispatch table, handler backend, Gallium context dan batas shader-state.
+
+#### MDE01.07 — Build staging, isolasi dan alat kerja
+
+*Build* membuat artifact dari source dan konfigurasi. *Staging* menempatkan artifact pada direktori terisolasi agar dapat diuji tanpa mengganti driver sistem.
+
+Mesa memakai Meson/Ninja. Instruksi resmi dapat diperiksa pada `docs/meson.rst`, tetapi opsi valid bergantung revisi. Jangan menjalankan sudo install untuk sekadar belajar source.
+
+Contoh prosedur konseptual, **belum dieksekusi sebagai build source pada buku ini**:
+
+```text
+git clone https://gitlab.freedesktop.org/mesa/mesa.git mesa-study
+cd mesa-study
+git checkout mesa-26.2.4
+meson setup build-study
+meson configure build-study
+ninja -C build-study
+```
+
+Konfigurasi nyata perlu dependencies, opsi driver yang dipilih (misalnya software), prefix/staging dan alat Meson sesuai revisi. Cek output konfigurasi sebelum build. Jangan memasang hasil ke `/usr` atau mengganti ICD sistem.
+
+Gunakan process-local manifest selection untuk uji, tidak mengubah setting global. Catat source revision dan environment per run.
+
+#### MDE01.08 — Tingkat bukti dan langkah kerja engineer
+
+Bukti source adalah nama fungsi, isi jalur aktual dan revision. Bukti model adalah perhitungan/fixture orisinal yang membantu memahami konsep. Bukti runtime adalah hasil program nyata pada implementasi tertentu. Bukti hardware dan conformance membutuhkan alat/perangkat/test suite sendiri.
+
+Jangan menukar satu jenis bukti dengan yang lain.
+
+Fixture berikut adalah model source locator dan provenance. Ia tidak membaca source Mesa, tidak memverifikasi signature, tidak membuat driver. Tujuannya melatih identitas evidence yang tepat.
+
+<!-- python-test: mde-provenance-model -->
+```python
+from hashlib import sha1, sha256
+
+def git_blob(data):
+    return sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()
+
+def check_ref(expected, observed):
+    return all(observed.get(k)==v for k,v in expected.items())
+
+a=b"revision A\n"
+b=b"revision B\n"
+assert git_blob(a)!=git_blob(b)
+assert git_blob(a)==git_blob(bytes(a))
+assert sha256(a).hexdigest()!=sha256(b).hexdigest()
+expected={"source":"26.2.4","kind":"software-icd","test":"compute"}
+assert check_ref(expected,{"source":"26.2.4","kind":"software-icd","test":"compute"})
+assert not check_ref(expected,{"source":"26.2.4","kind":"physical-gpu","test":"compute"})
+assert not check_ref(expected,{"source":"26.2.4","kind":"software-icd","test":"CTS"})
+print("provenance model: revision, workload, implementation identity")
+```
+
+Hash membuktikan kesamaan byte dengan kepercayaan terhadap expected digest, bukan benar/salah semantik. Tag signed dan release hash membantu provenance, tetapi tetap tidak mengklaim full runtime safety.
+
+##### Latihan
+
+1. Apakah Mesa sama dengan Vulkan?
+2. Sebutkan empat contoh driver Vulkan Mesa.
+3. Apa perbedaan UMD dan KMD?
+4. Apakah Lavapipe perlu GPU fisik untuk compute?
+5. Apa kegunaan winsys?
+6. Apa location common runtime?
+7. Apa lokasi NIR?
+8. Apa fungsi spirv_to_nir?
+9. Apakah semua backend menggunakan LLVM?
+10. Apa snapshot source yang dipatok?
+11. Apa perbedaan tag object dan commit?
+12. Mengapa mirror bukan upstream?
+13. Apa arti archive SHA256?
+14. Apakah Git blob hash membuktikan algorithm benar?
+15. Apakah package Mesa distro sama persis upstream tag?
+16. Mengapa source build perlu staging?
+17. Apa risiko sudo install?
+18. Mengapa version header bukan runtime capability?
+19. Mengapa source tree dibaca berdasarkan pertanyaan?
+20. Tunjukkan satu fungsi pada common runtime.
+21. Apa bukti fixture Python?
+22. Apa bukti real compute GEV?
+23. Apa yang tidak dibuktikan compute 257 hasil?
+24. Sebutkan empat metadata reproduksi.
+25. Apakah kelengkapan kurikulum berarti siap mengirim PR?
+
+##### Jawaban
+
+1. Tidak; Vulkan kontrak API, Mesa proyek implementasi.
+2. RADV, ANV, NVK, Lavapipe.
+3. UMD API/device-facing user space; KMD kernel/hardware resource sesuai UAPI.
+4. Tidak, software CPU.
+5. Jembatan backend ke window/system/kernel interface yang diperlukan.
+6. src/vulkan/runtime.
+7. src/compiler/nir.
+8. Menerjemahkan shader SPIR-V menjadi NIR.
+9. Tidak.
+10. Mesa 26.2.4 commit 96cb43121031992b85767f9c1be8f3f48e22b1d2.
+11. Tag object menunjuk commit dan metadata/signature; commit menunjuk tree serta sejarah.
+12. Official upstream GitLab; mirror hanya byte transport, tidak berwenang menentukan kebijakan source.
+13. Digest untuk file archive rilis; perbandingan menunjukkan kesamaan bytes dengan rujukan.
+14. Tidak.
+15. Belum tentu, distro dapat menerapkan patch.
+16. Uji hasil tanpa mengganti system driver.
+17. Bisa memodifikasi library/ICD global dan memengaruhi program lain.
+18. Header compile-time, perangkat mengumumkan support runtime.
+19. Fokus pada caller/callee dan invariant, bukan hafal direktori.
+20. vk_instance_init atau fungsi sesuai kode actual.
+21. Model provenance, bukan actual source runtime.
+22. Software Lavapipe CPU, dua compiler, 257 nilai benar/validation error nol, versi paket tercatat.
+23. GPU hardware, WSI, latency, CTS, source build, full Vulkan coverage.
+24. Exact source/version, compiler, OS, driver/device, input/command, output.
+25. Tidak; harus benar-benar memahami perubahan, test, berkomunikasi sesuai upstream dan membuat kontribusi manusia yang bertanggung jawab.
+
+##### Evaluasi
+
+E1. Gambar layer aplikasi hingga hardware dan alternatif software. E2. Tentukan file yang dibaca untuk SPIR-V→NIR dan queue. E3. Sebutkan source provenance dan package runtime provenance secara terpisah. E4. Rancang eksperimen staging yang tidak mengganti sistem. E5. Definisikan empat tingkat bukti.
+
+##### Solusi
+
+E1. Loader/ICD/runtime/backend/KMD/hardware; Lavapipe dapat menuju Gallium/software CPU. E2. spirv_to_nir.c, vk_queue.c, lvp_device.c/lvp_pipeline.c. E3. Signed tag+commit/archive digest; package distro versi/build mungkin patched, device/api version aktual. E4. Checkout exact tag, pilih build dir/prefix, dependencies sesuai docs, process-local driver manifest, tanpa install global; metadata dicatat. E5. Source, model, runtime software, hardware/CTS; setiap tingkat tidak menggantikan yang lain.
+
+**Kredit:** K57 Mesa official [source code tree](https://docs.mesa3d.org/sourcetree.html), [Vulkan runtime](https://docs.mesa3d.org/vulkan/index.html), [NIR](https://docs.mesa3d.org/nir/index.html), [26.2.4 release notes](https://docs.mesa3d.org/relnotes/26.2.4.html), pinned actual README.rst, VERSION, docs/sourcetree.rst, vk_instance.c, vk_device.c, vk_queue.c, nir.h dan spirv_to_nir.c di commit tersebut. Diagram, fixture dan latihan asli; bukan full Mesa build atau upstream patch.
+
+### Bab 2.1 A — Vulkan Loader, ICD dan dispatch lintas driver
+
+Aplikasi Vulkan memanggil fungsi dengan nama standar, tetapi komputer dapat mempunyai dua GPU, driver software, dan layer diagnostik sekaligus. Siapa memilih fungsi yang benar? Bab ini memisahkan API publik, loader, layer, dan driver. Kita tidak memasang driver atau mengubah konfigurasi sistem; fixture hanya memodelkan identitas dan routing di CPU.
+
+#### MDE02.01 — Batas loader, layer dan ICD
+
+Loader berarti komponen yang memuat. Dalam Vulkan desktop, loader menjadi perantara antara aplikasi dan implementasi driver. Ia menemukan driver, membuat jalur panggilan, dan menyediakan entrypoint publik yang sesuai dengan API Vulkan.
+
+Layer adalah lapisan perantara opsional, misalnya validasi atau observasi. Layer dapat mencegat beberapa command, meneruskan ke chain berikutnya, atau memberi sebagian implementasi sesuai kontraknya. Layer bukan shader stage dan tidak otomatis menjadi GPU driver.
+
+ICD adalah Installable Client Driver, istilah historis untuk driver yang dapat ditemukan loader. Driver mengimplementasikan command Vulkan dan memetakan kewajiban API ke backend tertentu. Driver dapat memakai Mesa common runtime atau implementasi lain.
+
+```text
+Aplikasi
+  ↓ entrypoint publik / function pointer
+Vulkan Loader
+  ↓ chain layer yang aktif
+Layer A → Layer B
+  ↓ terminator atau dispatch yang sesuai
+ICD / driver A atau B
+  ↓ runtime/hardware-specific backend
+Kernel / firmware / GPU (atau CPU software renderer)
+```
+
+Diagram ini adalah peta peran, bukan jaminan setiap call selalu melewati semua node fisik. Device function pointer dapat langsung ke lokasi chain yang lebih relevan. Vulkan loader tidak mengimplementasikan seluruh shader compiler atau hardware command stream driver.
+
+Epistemologi: untuk mengetahui siapa penyebab error, kita perlu bukti per batas. Jika driver belum ditemukan, memperbaiki NIR pass tidak akan menyelesaikan discovery. Jika submit telah sampai backend dan GPU gagal, log discovery saja tidak membuktikan benar atau salahnya command stream.
+
+#### MDE02.02 — Manifest dan discovery
+
+Manifest berasal dari manifestus, nyata atau terlihat. ICD manifest adalah dokumen JSON metadata yang memberi petunjuk loader tentang shared library driver dan API version. Discovery adalah proses mencari manifest yang layak, bukan otomatis memilih GPU terbaik.
+
+Contoh konfigurasi ilustratif, tidak untuk dipasang:
+```json
+{
+  "file_format_version": "1.0.1",
+  "ICD": {
+    "library_path": "./libcontoh.so",
+    "api_version": "1.3.0",
+    "library_arch": "64",
+    "is_portability_driver": false
+  }
+}
+```
+Field library_path relatif terhadap direktori manifest jika berupa relative pathname; jika hanya filename, pencarian shared library mengikuti mekanisme sistem. Manifest tidak membuktikan binary ada, cocok ABI, atau dapat di-load. API version di manifest bukan versi loader-driver interface.
+
+Lokasi discovery berbeda menurut platform. Dokumen K58 memiliki bagian Windows, Linux, macOS, Android dan lainnya. Pada desktop loader yang dibahas, VK_DRIVER_FILES menggantikan default driver discovery (versi baru mengutamakan variabel itu dari VK_ICD_FILENAMES lama). VK_ADD_DRIVER_FILES menambahkan lokasi bila tidak menggunakan override pengganti. Separator berbeda: colon Linux/macOS, semicolon Windows. Untuk jalan belajar, gunakan proses/VM terisolasi dan manifest milik sendiri; jangan mengubah konfigurasi mesin orang lain.
+
+Pada elevated privilege, beberapa environment variables tidak dihormati demi keamanan. Jangan meminta proses privileged untuk mengabaikan kebijakan. Manifest third-party merupakan masukan, tidak boleh dianggap perintah untuk mengeksekusi sesuatu.
+
+Trace source v1.4.372: loader/trampoline.c, vkCreateInstance memanggil loader_icd_scan; loader/loader.c, loader_parse_icd_manifest memproses file_format_version dan field ICD, kemudian loader_scanned_icd_add memuat driver dan mencari entrypoint. Kegagalan file, parsing, loading atau simbol adalah masalah yang berbeda.
+
+#### MDE02.03 — Negosiasi interface version
+
+Negotiation adalah kesepakatan. Ada setidaknya tiga angka versi yang terpisah:
+- Versi API Vulkan yang diminta aplikasi.
+- Versi API yang dilaporkan loader pada instance level dan physical device.
+- Versi private loader–driver interface (bukan Vulkan 1.x).
+
+Dokumen K58 versi interface 2 ke atas mendefinisikan vk_icdNegotiateLoaderICDInterfaceVersion. Loader mengirim versi interface yang ia inginkan, driver mengubah nilai menjadi versi saat keduanya kompatibel. Untuk rentang dukungan kontigu, versi umum tertinggi adalah minimum dari dua maksimum, asalkan memenuhi minimum masing-masing.
+
+Contoh loader mendukung 4..7, driver 2..5. Irisan 4..5, pilih 5. Driver 2..3 tidak kompatibel dengan loader yang minimum 4. Model yang tidak mendukung seluruh versi intermediate harus memeriksa himpunan, bukan sekadar min(max).
+
+Private interface 4 memberi vk_icdGetPhysicalDeviceProcAddr untuk membantu menangani physical-device command yang belum dikenal loader. Interface 5 menandai loader mampu menangani validasi versi API yang diminta (ada rincian kompatibilitas legacy). Interface 6 menambah mekanisme sorting physical device pada Windows. Interface 7 melonggarkan kewajiban mengekspor beberapa simbol negosiasi/physical procaddr secara langsung: simbol tersebut harus dapat diperoleh via vk_icdGetInstanceProcAddr dengan NULL instance. Export lama masih boleh untuk kompatibilitas.
+
+Jangan menganggap negosiasi sukses berarti physical device mendukung Vulkan 1.4 atau extension tertentu. Itu hanya kesepakatan jalur ABI privat. Pada kegagalan kompatibilitas driver, loader dapat tidak menggunakan driver itu; aplikasi masih mungkin menemukan driver lain.
+
+#### MDE02.04 — Dispatch table loader
+
+Dispatch berarti mengirim ke tujuan. Dispatch table memetakan nama/index command ke function pointer yang perlu dipanggil untuk object tertentu. Karena ada beberapa driver, bukan satu global table yang aman untuk semua VkDevice.
+
+K58 mensyaratkan struktur object dispatchable driver dapat dipakai loader untuk menemukan slot dispatch (awal object dapat diakses sebagai pointer-pointer). Driver mengisi magic yang ditentukan ICD_LOADER_MAGIC sebelum loader mengisi lokasi dispatch yang diperlukan. Untuk C++ object, layout vtable compiler dapat mengganggu ABI ini; driver harus memenuhi kontrak struktur yang ditentukan.
+
+Dispatchable handles mencakup VkInstance, VkPhysicalDevice, VkDevice, VkQueue, VkCommandBuffer. Non-dispatchable handle seperti VkBuffer/VkImage tidak dijadikan object pertama untuk routing command ini; command device-level menerima parent dispatchable object yang sesuai.
+
+Trampoline adalah pintu masuk umum yang menemukan chain dari dispatchable handle; terminator adalah bagian akhir loader yang mengarahkan ke driver/menangani pekerjaan loader. Dalam layer chain, layer harus menggunakan next dispatch table yang sesuai, bukan memanggil kembali entrypoint publik tanpa kendali. Kesalahan chain bisa menyebabkan recursion.
+
+Source trace K58: loader/trampoline.c, vkGetDeviceProcAddr mengembalikan wrapper loader untuk beberapa command yang perlu pengelolaan loader seperti DestroyDevice, GetDeviceQueue, AllocateCommandBuffers; untuk kasus lain ia melakukan routing sesuai chain. Tidak semua device function pointer merupakan alamat raw driver yang langsung menghindari seluruh loader.
+
+#### MDE02.05 — vkGetInstanceProcAddr dan vkGetDeviceProcAddr
+
+ProcAddr berarti procedure address. Query function pointer menggunakan PFN_vkVoidFunction, kemudian caller harus cast ke tipe function pointer command yang tepat (calling convention dan signature benar).
+
+K54 Command Function Pointers menjelaskan:
+- vkGetInstanceProcAddr(NULL, nama global yang sah) memberi fungsi global. Contoh CreateInstance, EnumerateInstanceExtensionProperties, EnumerateInstanceLayerProperties, EnumerateInstanceVersion bila versi mendukung. Vulkan 1.2 memungkinkan query diri vkGetInstanceProcAddr dari NULL.
+- Dengan instance valid, vkGetInstanceProcAddr dapat memberi core dispatchable command, enabled instance extension command, dan command dari available device extension. Available device extension di sini berarti didukung oleh paling tidak satu physical device dalam instance.
+- Pointer yang diperoleh harus dipakai dengan instance yang sama atau child yang sesuai.
+- vkGetDeviceProcAddr memakai device valid dan nama device-level command versi core yang diminta atau extension enabled. Physical-device-level command bukan device-level untuk query ini.
+
+Untuk core device command setelah versi API yang diminta, pointer yang tidak NULL belum memberi izin panggil. K54 menyatakan aturan tambahan maintenance5; tanpa feature itu implementasi bisa memilih NULL atau pointer untuk core command lebih baru yang didukung, tetapi caller tidak boleh menggunakannya melalui versi API lama.
+
+Alias command akibat promosi extension mempunyai kondisi retrieval masing-masing. Nama dengan akhiran KHR dan nama core dapat mempunyai efek identik, namun retrieval tidak interchangeable tanpa mengecek versi/extension yang memperkenalkan alias.
+
+Contoh: GIPA instance dapat memberi pointer device-extension X karena GPU A mendukung X, tetapi GPU B tidak. Memanggil fungsi itu pada device B tanpa kondisi sah salah. GDPA khusus device membantu menghindari routing yang salah, tetapi bukan pengganti valid usage.
+
+Pada private interface driver, vk_icdGetInstanceProcAddr berbeda dari API publik GIPA. Application tidak seharusnya mengasumsikan symbol internal ICD sebagai entrypoint normal.
+
+#### MDE02.06 — Instance, physical-device dan device dispatch
+
+Instance adalah ruang state aplikasi. VkPhysicalDevice mewakili pilihan perangkat/implementasi yang ditemukan dalam instance, tidak identik dengan logical device yang dibuat aplikasi. VkDevice adalah state logical device dengan fitur dan extension yang diaktifkan tertentu.
+
+Instance-level chain dapat menyentuh banyak ICD untuk enumeration. Physical-device-level call (misal GetPhysicalDeviceProperties2) memakai identitas physical yang merujuk driver tertentu, meski diperoleh via GIPA. Device-level call (misal QueueSubmit2) memakai device atau child queue/command buffer tertentu.
+
+Tiga pertanyaan saat men-debug:
+1. Apa first dispatchable parameter pada signature?
+2. Parent instance atau device mana yang memiliki handle?
+3. Table chain mana yang harus dipakai sebelum mencapai backend?
+
+Contoh dua GPU A dan B, D_A dibuat dari A dan D_B dari B. Command buffer C_A milik D_A. Pointer GDPA(D_B,"vkCmdDraw") tidak boleh dipakai dengan C_A meski nama sama dan tipe Vulkan sama. Hubungan ancestry dan lifetime tetap mengikat.
+
+Instance-layer intercept dapat digabung ke jalur device sesuai aturan creation chain. Device-specific pointer dapat mengurangi pekerjaan internal dispatch, bukan jaminan penghematan latency tertentu. Pengukuran workload dan driver sebenarnya diperlukan.
+
+#### MDE02.07 — Multi-ICD enumeration dan filtering
+
+Enumeration berarti menyebut anggota suatu himpunan. vkEnumeratePhysicalDevices dapat mengembalikan perangkat dari banyak ICD. Dua-call idiom: panggil dengan pPhysicalDevices NULL untuk mendapatkan jumlah, sediakan buffer cukup, panggil lagi; count dapat berubah dan VK_INCOMPLETE memerlukan penanganan ulang bila caller ingin daftar penuh.
+
+Jangan membuat asumsi device pertama selalu discrete GPU atau driver tertentu. Ordering dapat dipengaruhi kebijakan loader/platform, layer atau sorting. Ambil properties, queue families, device extensions dan features, kemudian pilih sesuai kebutuhan.
+
+Filter driver discovery berbeda dari pemilihan physical device atas daftar. K58 desktop filter VK_LOADER_DRIVERS_SELECT dan VK_LOADER_DRIVERS_DISABLE (loader dibangun dengan header 1.3.234 ke atas) bekerja terhadap nama manifest yang sudah ditemukan, dengan daftar glob dipisah koma. Select yang tidak cocok semua dapat membuat tak ada driver. Ini alat diagnostik dalam lingkungan terkendali, bukan syarat aplikasi produksi.
+
+Portability driver dapat memerlukan VK_KHR_portability_enumeration dan flag ENUMERATE_PORTABILITY pada instance agar perangkat yang relevan ikut enumerasi; dukungan extension/flag tetap harus diperiksa. Tidak terlihatnya suatu device bukan bukti hardware tidak ada.
+
+Dalam mixed-driver instance extension, loader bisa menyaring requested extension names per-ICD dan menyediakan emulasi yang terdefinisi untuk sebagian extension yang dikenal. Jangan menyimpulkan semua device mempunyai support yang sama dari satu daftar instance extensions. Verifikasi per physical device.
+
+#### MDE02.08 — Availability, enablement dan feature
+
+Available berarti tersedia atau didukung. Enabled berarti diaktifkan untuk object yang bersangkutan melalui kontrak creation. Feature adalah kemampuan spesifik yang sering memiliki bit atau struct tersendiri.
+
+Contoh extension device X didukung P_A. Saat vkCreateDevice, hanya extension yang diminta dan didukung menjadi enabled. Jika X mempunyai feature flag f yang harus aktif, caller juga mengisi struct feature pNext sesuai ketentuan, setelah query support. Extension enabled tanpa feature yang disyaratkan belum cukup.
+
+Core promosi dapat menyediakan command tanpa nama extension lama enabled apabila aplikasi menggunakan versi yang memenuhi syarat. Tetapi feature tertentu yang optional tetap memerlukan enablement. Jangan menggeneralisasi semua promosi sebagai fitur otomatis.
+
+Untuk physical-device-level command dari device extension, K54 memperbolehkan pemakaian sebelum logical device dibuat bila extension tersebut tersedia pada physical device dan persyaratan properties2/core yang relevan terpenuhi. Ini alasan GIPA dapat mengembalikan pointer physical-device command tanpa device enablement; bukan izin memanggil physical handle yang tidak mendukung.
+
+Bukti minimal saat query gagal: API version instance, API version physical, daftar extension supported/enabled yang tepat, feature pNext supported/enabled, nama alias command, dan object yang dipakai. Validation layer dapat mendeteksi banyak pelanggaran namun bukan bukti seluruh program benar.
+
+#### MDE02.09 — Lifetime aman dan tracing debug
+
+Lifetime adalah masa object sah untuk dipakai. Ptr function yang valid saat query tidak menghidupkan kembali parent device yang dihancurkan. Dispatch yang menggunakan child handle setelah parent destroy merupakan masalah lifetime. Jangan menguji dengan sengaja menjalankan invalid Vulkan handles di GPU.
+
+Log yang berguna: urutan instance creation, driver discovery, negosiasi, enumeration, selection, device creation, entrypoint lookup, hasil VkResult, dan destruction. Simpan identifier logis untuk parent-child relasi, bukan sekadar alamat yang dapat dipakai ulang. Redaksi path pribadi jika log dibagikan.
+
+K58 LoaderInterfaceArchitecture bagian Debugging Issues menjelaskan VK_LOADER_DEBUG untuk pesan diagnostik. Logging bisa meningkatkan waktu dan mengubah timing, sehingga bukan alat mengklaim latency release. Jangan memakai environment overrides global pada mesin produksi tanpa alasan; gunakan child process eksplisit dan kembalikan setelan.
+
+Fixture Python berikut model tertutup dengan dua ICD dan function pointer token. Ia menguji mismatch ancestry, extension support/enablement, negosiasi versi dan salah urutan penghancuran. Tidak memuat shared library, mengubah environment atau membuat VkInstance sungguhan.
+
+<!-- python-test: mde-multi-icd-dispatch-model -->
+```python
+from dataclasses import dataclass
+from fnmatch import fnmatchcase
+
+def negotiate(loader, driver):
+    common=set(loader)&set(driver)
+    return max(common) if common else None
+
+def select_manifests(known, select=(), disable=()):
+    # Simplified policy: selected then disabled. Only known basenames.
+    return [n for n in known
+            if (not select or any(fnmatchcase(n,p) for p in select))
+            and not any(fnmatchcase(n,p) for p in disable)]
+
+@dataclass(frozen=True)
+class Physical:
+    instance: int
+    id: str
+    driver: str
+    extensions: frozenset
+    features: frozenset
+
+@dataclass
+class Device:
+    id: int
+    physical: Physical
+    enabled_extensions: frozenset
+    enabled_features: frozenset
+    live: bool = True
+
+@dataclass
+class Child:
+    parent: Device
+    live: bool=True
+
+@dataclass(frozen=True)
+class Pointer:
+    scope: str
+    owner: object
+    command: str
+
+class Loader:
+    def __init__(self, instance, physicals):
+        self.instance=instance
+        self.physicals=list(physicals)
+        self.live=True
+        self.devices=[]
+    def create(self,p,ext,feat):
+        assert self.live and p in self.physicals
+        if not set(ext)<=p.extensions:
+            raise ValueError("extension")
+        if not set(feat)<=p.features:
+            raise ValueError("feature")
+        d=Device(len(self.devices)+1,p,frozenset(ext),frozenset(feat))
+        self.devices.append(d)
+        return d
+    def gipa(self,name):
+        assert self.live
+        if name=="Draw" or name=="Properties":
+            return Pointer("instance",self.instance,name)
+        if name=="DrawX" and any("X" in p.extensions for p in self.physicals):
+            return Pointer("instance",self.instance,name)
+        return None
+    def gdpa(self,d,name):
+        assert self.live and d.live and d in self.devices
+        if name=="Draw" or (name=="DrawX" and "X" in d.enabled_extensions):
+            return Pointer("device",d,name)
+        return None
+    def call(self,ptr,d,child=None):
+        if not self.live or not d.live:
+            raise ValueError("dead")
+        if child is not None and (not child.live or child.parent is not d):
+            raise ValueError("child ownership")
+        if ptr.scope=="instance" and ptr.owner!=d.physical.instance:
+            raise ValueError("instance ownership")
+        if ptr.scope=="device" and ptr.owner is not d:
+            raise ValueError("device ownership")
+        if ptr.command=="Properties":
+            raise ValueError("physical command")
+        if ptr.command=="DrawX" and ("X" not in d.enabled_extensions
+                                      or "xFeature" not in d.enabled_features):
+            raise ValueError("extension/feature not enabled")
+        return d.physical.driver, ptr.command
+    def finish(self):
+        if any(d.live for d in self.devices):
+            raise ValueError("live devices")
+        self.live=False
+
+def rejects(f,msg):
+    try: f()
+    except ValueError as e: assert str(e)==msg
+    else: raise AssertionError("expected error")
+
+assert negotiate(range(4,8),range(2,6))==5
+assert negotiate({4,6},{5,7}) is None
+assert select_manifests(["a.json","b.json","soft.json"],("*",),("soft*",))==["a.json","b.json"]
+assert select_manifests(["a.json"],("missing*",))==[]
+A=Physical(7,"gpu-a","A",frozenset({"X"}),frozenset({"xFeature"}))
+B=Physical(7,"gpu-b","B",frozenset(),frozenset())
+L=Loader(7,[A,B])
+a=L.create(A,{"X"},{"xFeature"})
+b=L.create(B,set(),set())
+a0=L.create(A,{"X"},set())
+rejects(lambda:L.create(B,{"X"},set()),"extension")
+rejects(lambda:L.create(B,set(),{"xFeature"}),"feature")
+px=L.gipa("DrawX")
+assert px is not None and L.gdpa(b,"DrawX") is None
+assert L.gdpa(a,"Properties") is None
+assert L.call(px,a)==("A","DrawX")
+rejects(lambda:L.call(px,b),"extension/feature not enabled")
+rejects(lambda:L.call(px,a0),"extension/feature not enabled")
+pa=L.gdpa(a,"Draw")
+c=Child(a)
+assert L.call(pa,a,c)==("A","Draw")
+rejects(lambda:L.call(pa,b),"device ownership")
+rejects(lambda:L.call(L.gdpa(b,"Draw"),b,c),"child ownership")
+rejects(L.finish,"live devices")
+c.live=False
+rejects(lambda:L.call(pa,a,c),"child ownership")
+a.live=b.live=a0.live=False
+L.finish()
+rejects(lambda:L.call(pa,a),"dead")
+```
+
+Model filter disederhanakan (case-sensitive Python glob dan urutan sendiri), bukan emulasi lengkap environment priority/case rules K58. Pointer adalah token pedagogis, bukan alamat executable. Per-device fitur dan extension X bersifat fiktif. Tidak ada klaim runtime Vulkan, driver build atau hardware.
+
+##### Sumber aktual
+
+K58 — Khronos Vulkan-Loader, tag v1.4.372: [LoaderInterfaceArchitecture.md](https://github.com/KhronosGroup/Vulkan-Loader/blob/v1.4.372/docs/LoaderInterfaceArchitecture.md), Instance Versus Device, Dispatch Tables and Call Chains, Elevated Privilege Caveats, Debugging Issues (blob d6c74baa21092caa4b72ef857f420202b756036d); [LoaderDriverInterface.md](https://github.com/KhronosGroup/Vulkan-Loader/blob/v1.4.372/docs/LoaderDriverInterface.md), Driver Discovery, Manifest, Entry Point Discovery, Mixed Driver Instance Extension Support, Driver Dispatchable Object Creation, Interface Version Negotiation (blob 281ed80f2e93579841999b5e1c74b2ab1dcefd1a); [LoaderLayerInterface.md](https://github.com/KhronosGroup/Vulkan-Loader/blob/v1.4.372/docs/LoaderLayerInterface.md), Call Chains and Distributed Dispatch (blob baefca611245b11b79b6a21e317490d9a384c8c7); actual source [loader.c](https://github.com/KhronosGroup/Vulkan-Loader/blob/v1.4.372/loader/loader.c) loader_parse_icd_manifest, loader_scanned_icd_add, loader_icd_scan (blob 04463666bd5a1fa09e8d7dc5c4f36414b85415f2), [trampoline.c](https://github.com/KhronosGroup/Vulkan-Loader/blob/v1.4.372/loader/trampoline.c) vkGetInstanceProcAddr, vkGetDeviceProcAddr, vkCreateInstance (blob 780bb4b096f830fea8667a2b215ebf608a1f4a94).
+
+K54 — Vulkan-Docs v1.4.372 exact commit 52a587d618bb7be59f3ed023843ac813c65c2247, [initialization.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/initialization.adoc), Command Function Pointers, Extending Physical Device From Device Extensions, Instances (blob fe8b519f8744ce415620561dbb118902deb6fe33), [fundamentals.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/fundamentals.adoc), Object Model/Lifetime, Array Results, Valid Usage (blob 9df294e5aded67a86a65e0fddd4366fd8cca3cc6). Semua model, contoh dan soal asli.
+
+#### Latihan bertahap
+
+1. Apa peran loader?
+2. Apa peran layer?
+3. Apa kepanjangan ICD?
+4. Apakah loader selalu mengirim GPU command stream sendiri?
+5. Apakah layer wajib aktif?
+6. Fungsi manifest driver JSON?
+7. Apakah manifest valid membuktikan library bisa di-load?
+8. Relative library_path terhadap apa?
+9. Apakah API version dan private interface version sama?
+10. VK_DRIVER_FILES menambah atau mengganti default?
+11. VK_ADD_DRIVER_FILES menambah atau mengganti?
+12. Mengapa elevated privilege dapat mengabaikan override?
+13. Loader mendukung 2..7, driver 2..4, hasil negosiasi?
+14. Loader 5..7, driver 2..4, hasil?
+15. Interface 4 menambah private function apa?
+16. Apa perubahan interface 7?
+17. Apakah negosiasi sukses menjamin Vulkan 1.4?
+18. Dispatch table berisi apa?
+19. Apa peran trampoline?
+20. Apa peran terminator?
+21. Sebutkan dua contoh dispatchable handle.
+22. Apakah VkBuffer adalah first dispatchable routing object untuk vkDestroyBuffer?
+23. Apa risiko layer memanggil ulang entrypoint publik sendiri?
+24. GIPA(NULL,"vkCreateInstance") berguna?
+25. Dari Vulkan 1.2 dapatkah GIPA query diri dengan NULL?
+26. Apakah GDPA dapat memperoleh physical-device-level commands?
+27. Pointer GDPA D_A boleh dipakai command buffer D_B?
+28. Apakah pointer tidak NULL menjamin extension/feature aktif?
+29. Apakah alias KHR dan core selalu punya retrieval sama?
+30. VkPhysicalDevice dan VkDevice identik?
+31. Apakah semua instance call hanya ke satu ICD?
+32. Physical properties command melibatkan handle apa?
+33. Apa manfaat two-call enumeration?
+34. Apa yang dilakukan saat VK_INCOMPLETE bila ingin seluruh daftar?
+35. Apakah device pertama selalu GPU diskret?
+36. Apakah select glob dapat menyisakan nol manifest?
+37. Apa beda discovery filter dan physical selection?
+38. Apakah portability enumeration otomatis selalu ada?
+39. Apakah daftar extension instance membuktikan semua physical device sama?
+40. Beda supported dan enabled?
+41. Extension X aktif, feature f tidak; boleh memakai operasi yang mewajibkan f?
+42. Kapan physical-device-level device extension command bisa dipakai sebelum device dibuat?
+43. Apakah function pointer membuat device tetap hidup?
+44. Mengapa identifier logis berguna?
+45. Mengapa debug logging bukan benchmark release?
+46. Apa arti VkResult error di discovery dibanding error submit?
+47. Model negotiate himpunan {2,4,6} dan {3,4,7}?
+48. Model select ["a","b"] select a*, disable a*?
+49. Mengapa model Python bukan actual loader test?
+50. Apakah validasi layer tanpa error menjamin driver benar?
+
+#### Evaluasi mandiri
+
+1. Gambarkan jalur fungsi dari aplikasi ke perangkat untuk sistem dua ICD, dengan batas layer dan backend.
+2. Jelaskan perbedaan manifest version, API version dan interface version menggunakan contoh.
+3. Loader dukung {3,4,5,6,7}, driver {1,2,3,4}; versi? Apakah Vulkan API bisa disimpulkan?
+4. Jelaskan aturan interface 7 terhadap export negosiasi.
+5. Dua physical device, hanya A mendukung extension X. GIPA memberi pointer X. Mengapa call pada B berbahaya?
+6. Berikan langkah memilih device yang memenuhi grafik dan feature tertentu, tanpa mengandalkan urutan.
+7. Apa yang berbeda dari physical-device command dibanding device-level command untuk retrieval dan ancestry?
+8. Jelaskan bagaimana layer recursion terjadi dan bagaimana distributed dispatch menjaganya.
+9. Buat skenario destruction dengan dua logical device dan satu child yang menjelaskan urutan ownership.
+10. Beri satu kesalahan discovery, satu kesalahan feature enablement, dan bukti minimal untuk memisahkannya.
+
+#### Pembahasan latihan
+
+1. Discovery, entrypoint publik, dispatch dan koordinasi multi-driver/layer.
+2. Intercept/penerusan command sesuai kontrak, misalnya validasi.
+3. Installable Client Driver.
+4. Tidak, backend driver yang memetakan ke hardware.
+5. Tidak.
+6. Metadata library dan versi/platform tertentu untuk discovery.
+7. Tidak.
+8. Direktori file JSON.
+9. Tidak.
+10. Mengganti default.
+11. Menambah jika override pengganti tidak digunakan.
+12. Mengurangi risiko memuat library tidak terpercaya dengan privilege tinggi.
+13. 4.
+14. Tidak kompatibel, irisan kosong.
+15. vk_icdGetPhysicalDeviceProcAddr.
+16. Fungsi interface terkait dapat di-query melalui private GIPA NULL, export langsung opsional.
+17. Tidak.
+18. Pemetaan entrypoint ke function pointer sesuai chain/object.
+19. Masuk ke dispatch chain yang sesuai.
+20. Akhir chain loader dan routing ke driver yang tepat.
+21. VkInstance dan VkDevice, misalnya.
+22. Tidak, VkDevice adalah first dispatchable parameter.
+23. Dapat berulang kembali memasuki layer.
+24. Ya, command global.
+25. Ya.
+26. Tidak.
+27. Tidak, beda parent.
+28. Tidak.
+29. Tidak, kondisi retrieval alias berbeda.
+30. Tidak.
+31. Tidak, enumeration dapat banyak ICD.
+32. VkPhysicalDevice.
+33. Mengetahui kapasitas sebelum mengambil array.
+34. Ulangi query/allocate sampai sukses atau kebijakan batas retry.
+35. Tidak.
+36. Ya.
+37. Filter menyaring manifest; selection memilih physical yang memenuhi kebutuhan.
+38. Tidak, perlu support dan flag/extension relevan.
+39. Tidak.
+40. Didukung implementasi vs diaktifkan instance/device tertentu.
+41. Tidak.
+42. Jika extension ter-enumerasi pada physical itu dan syarat properties2/core terpenuhi.
+43. Tidak.
+44. Menelusuri hubungan meskipun alamat dapat digunakan ulang.
+45. Logging mengubah workload/timing.
+46. Discovery terjadi sebelum driver dipakai; submit setelah device/queue, membutuhkan diagnosis lain.
+47. 4.
+48. Daftar kosong pada model.
+49. Tidak memuat library/ABI/hardware; hanya model token.
+50. Tidak.
+
+#### Pembahasan evaluasi
+
+1. Aplikasi melewati loader/chain layer; loader membentuk instance yang dapat menggabungkan ICD A/B. Physical selection menentukan driver logical device. Device/child dispatch kemudian menuju ICD terkait dan backendnya.
+2. Format manifest 1.0.1 menjelaskan struktur JSON; api_version 1.3.0 menyatakan kemampuan API yang diiklankan; interface 7 adalah versi ABI privat antara loader dan ICD.
+3. Irisan 3,4, pilih 4. Tidak menyimpulkan API 1.x.
+4. Fungsi interface yang ditentukan dapat tidak diekspor langsung, tetapi wajib dapat di-query private GIPA dengan NULL; export lama opsional untuk kompatibilitas.
+5. GIPA available device extension berarti paling tidak satu physical mendukung. B tidak memenuhi support/enablement yang dibutuhkan, pointer nonnull bukan izin.
+6. Enumerasi dengan count dan buffer, tangani INCOMPLETE. Query properties, queue family untuk grafik, ext/features support per physical. Pilih yang memenuhi seluruh kebutuhan, lalu enable fitur/extension saat device creation.
+7. Physical-level diperoleh melalui GIPA, handle harus child instance dan memenuhi physical support. GDPA device-level hanya untuk device/child yang tepat, bukan physical command.
+8. Jika layer memakai entrypoint publik yang kembali menemuinya, call berulang tanpa jalan keluar. Next dispatch table yang disediakan saat chain dibentuk meneruskan call ke bagian berikutnya.
+9. Selesaikan pekerjaan yang memakai child, lepaskan resource sesuai aturan Vulkan, lalu destroy D_A; destroy D_B juga sebelum instance. Tidak boleh menggunakan child atau pointer device setelah parent berakhir.
+10. Manifest salah path menyebabkan binary tidak ditemukan; bukti log discovery/path/library. Feature gagal karena bit unsupported/tidak enabled; bukti physical feature query serta VkDeviceCreateInfo pNext, API result dan command valid usage.
+
+### Bab 3.1 A — Mesa Vulkan runtime: object, dispatch, queue dan common rendering
+
+Kita sudah mengenal loader. Sekarang masuk ke kode Mesa setelah panggilan mencapai ICD. Runtime Mesa menyediakan bagian Vulkan yang dapat digunakan ulang antar-driver, tetapi backend tetap harus mengimplementasikan tanggung jawab hardware atau software miliknya.
+
+Agar dapat mengikuti file dan symbol yang sama, bab ini mematok Mesa tag mesa-26.2.4 pada commit 96cb43121031992b85767f9c1be8f3f48e22b1d2 (signed tag object 3c479d6ab629eb9f6e2219fc77173058798e9795). Source dibaca melalui transport mirror chaotic-cx/mesa-mirror pada commit identik; alamat upstream resmi adalah GitLab Mesa. Bukti byte terhadap official source archive merupakan pemeriksaan terpisah, bukan hasil build. Nomor versi ini tidak menjanjikan semua platform telah menggunakannya.
+
+#### MDE03.01 — vk_object_base dan lifetime
+
+Base berarti fondasi. Mesa memakai composition struktur C untuk pola pewarisan manual: object driver yang menggunakan runtime meletakkan vk_object_base atau struktur turunannya sebagai member pertama. Ini memungkinkan address base sama dengan address object driver sebagaimana kontrak helper.
+
+Di src/vulkan/runtime/vk_object.h, struct vk_object_base memuat VK_LOADER_DATA di awal, type (VkObjectType), client_visible, referensi device atau instance, serta metadata object. VK_DEFINE_HANDLE_CASTS dan VK_DEFINE_NONDISP_HANDLE_CASTS menghasilkan helper untuk cast antara handle Vulkan dan pointer struct driver. Macro memakai pemeriksaan type dan static assertion offset sesuai aturan. Helper bukan alat memvalidasi semua handle stale atau sembarang pointer dari attacker.
+
+Di vk_object.c, vk_object_base_init mengisi ICD_LOADER_MAGIC, type, client_visible=false, parent device, instance=NULL, object_name dan sparse private_data. Untuk object instance-level tersedia vk_object_base_instance_init, dengan parent instance dan device=NULL. vk_object_base_finish merapikan private data dan object name; vk_object_free memanggil base_finish kemudian allocator yang sesuai.
+
+Perhatikan:
+- Allocate storage tidak sama dengan object selesai.
+- Object di-init belum tentu client_visible.
+- Base finish bukan penghancur seluruh resource backend; driver harus menghancurkan miliknya.
+- Pointer hasil cast tidak menambah ownership.
+- Allocator dan parent perlu hidup saat cleanup bergantung padanya.
+
+Epistemologi: ikuti lifecycle dari create sampai publish handle, return failure, dan destroy. Jika satu tahap gagal, tanyakan resource mana sudah diperoleh. Jangan sekadar mencari free di akhir fungsi dan menganggap semua jalur aman.
+
+#### MDE03.02 — vk_instance
+
+Instance runtime mewakili konteks instance milik driver, bukan seluruh loader global. Struct vk_instance memuat allocator, app_info, supported dan enabled instance extensions, dispatch table, daftar/callback physical devices, debug state.
+
+Trace di vk_instance.c:
+1. vk_instance_init mengosongkan base struct, melakukan instance init dan menyimpan allocator.
+2. Debug callback untuk create/destroy dipersiapkan awal agar diagnostic tersedia selama creation.
+3. Versi aplikasi dan extension yang diminta diproses sesuai kontrak.
+4. Dispatch table driver dapat ditambah common entrypoints.
+5. Physical device management memakai daftar dan callback yang ditentukan driver.
+6. vk_instance_finish menjalankan destroy_physical_devices, teardown callback debug dan resource runtime sesuai konfigurasi.
+
+vk_common_EnumeratePhysicalDevices memanggil enumerate_physical_devices(instance), menggunakan output-array helper dan menyalin handle dari daftar physical_devices. Callback driver boleh menemukan nol perangkat yang kompatibel tanpa mengubahnya menjadi kegagalan seluruh enumeration, menurut dokumen runtime. Kegagalan nyata seperti out-of-memory tetap error.
+
+Pada common runtime, try_create_for_drm dapat digunakan untuk enumerasi DRM yang sesuai. Tidak semua platform menggunakan DRM; jangan menggeneralisasi Linux mechanism ke Windows/macOS atau renderer software.
+
+Periksa official docs Base object structs untuk kontrak callback dan source pinned untuk implementasi. Jika latest docs berbeda dari tag, gunakan source tag sebagai fakta implementasi.
+
+#### MDE03.03 — vk_physical_device
+
+Physical device merepresentasikan kemampuan perangkat yang dipilih oleh aplikasi dari suatu instance. Ia menyimpan properties, supported features dan supported extensions sebelum logical device dibuat.
+
+Dalam vk_physical_device.c, vk_physical_device_init mengosongkan struct, menginisialisasi base instance-level, menyimpan pointer instance, menyalin table support/properties bila pointer yang diberikan tidak NULL, dan menyusun physical-device dispatch table. Bila pointer support NULL, awalnya nol; driver wajib mengisi kemampuan yang benar sebelum mengeksposnya.
+
+Khronos API membedakan daftar device extensions, features bit, limits/properties, queue families, memory properties. Satu fitur bisa memerlukan beberapa syarat. Jangan mengiklankan extension karena entrypoint ada saja; resource limits, semantics, synchronization, shader support dan test conformance harus memenuhi kontrak.
+
+Trace vk_common_EnumerateDeviceExtensionProperties memakai support table physical device. vk_physical_device_check_device_features dipakai saat logical device initialization untuk memeriksa permintaan feature.
+
+Contoh P1 mendukung timelineSemaphore, P2 tidak. Common runtime bisa membantu representasi sync dan emulasi di backend yang sesuai, tetapi driver harus tetap melaporkan kemampuan berdasarkan implementasi lengkap. Nama hardware yang sama tidak menjamin dukungan semua build/OS.
+
+#### MDE03.04 — vk_device
+
+Logical device memiliki enabled extensions/features, allocator, physical parent, device-level dispatch table, queue list, sync/timeline mode serta resource runtime lainnya. Metadata supported physical dan metadata enabled logical tidak boleh disatukan.
+
+Source vk_device_init:
+- Memulai base device dan memilih allocator dari parameter atau instance fallback.
+- Menyimpan physical parent.
+- Menyalin driver dispatch table yang diberikan, menambahkan common entries tanpa overwrite.
+- Memeriksa setiap requested device extension terhadap table support physical.
+- Memanggil vk_physical_device_check_device_features, lalu collect_enabled_features.
+- Menyiapkan queue list, timeline/submit mode dan resource runtime lain.
+
+Jika extension tidak tersedia, hasil dapat VK_ERROR_EXTENSION_NOT_PRESENT; bila feature tidak didukung dapat VK_ERROR_FEATURE_NOT_PRESENT sesuai check. Source actual menggunakan VkDeviceCreateInfo::ppEnabledExtensionNames; halaman latest docs Base object structs bagian penjelasan vk_device_init menyebut VkInstanceCreateInfo di satu kalimat, tetapi itu ketidaksesuaian dokumentasi dengan signature dan source. Jangan mengikuti nama struct yang salah.
+
+vk_device_get_proc_addr memakai vk_device_dispatch_table_get_if_supported dengan API version instance, instance enabled extensions, device enabled extensions. Function pointer lookup masih bukan pemeriksaan setiap valid usage command.
+
+vk_device_finish mengasumsikan driver telah merapikan queue sendiri (assert list kosong), finalize sync dan cleanup runtime. Driver yang memanggil finish sebelum queue/thread selesai dapat melanggar invariant. Tanggung jawab backend harus dibuktikan pada create/destroy driver nyata, bukan diasumsikan dari common runtime.
+
+#### MDE03.05 — Table entrypoint dan extension yang dihasilkan
+
+Generate berarti menghasilkan. Registry Vulkan XML mendeskripsikan command, parameter, alias, extension dan version/guard. Mesa menggunakan script Python/Meson untuk membentuk table C yang konsisten dengan registry.
+
+Source pinned:
+- src/vulkan/util/vk_entrypoints.py mengurai data entrypoint/alias dari XML.
+- vk_entrypoints_gen.py membentuk declaration, prefix-specific entrypoint tables, weak optional symbol pada platform yang mendukung atau mekanisme alternatename MSVC. Simbol yang tidak diimplementasikan dapat menjadi NULL dalam table tertentu.
+- vk_extensions_gen.py menghasilkan VkExtensionProperties arrays dan bool extension table terpisah instance/device.
+- vk_dispatch_table_gen.py membentuk table dispatch dan lookup logic; alias dapat berbagi slot, tetapi nama lookup masih mengikuti syarat support.
+- runtime/meson.build menambahkan custom targets untuk vk_common_entrypoints, vk_cmd_queue, vk_cmd_enqueue_entrypoints, vk_dispatch_trampolines.
+
+Perbedaan entrypoint table dan dispatch table penting. Entry table mencatat simbol konkrit yang tersedia dalam source driver; dispatch table menggabungkan alias/implementasi yang seharusnya dipanggil runtime. Guard platform menjaga layout table tetap sesuai konfigurasi; jangan edit file generated langsung ketika perbaikannya berasal dari XML atau generator.
+
+Pada official Dispatch docs, table driver dapat dihasilkan dengan prefix tertentu. Runtime menawarkan fungsi vk_instance_dispatch_table_from_entrypoints, vk_physical_device_dispatch_table_from_entrypoints, vk_device_dispatch_table_from_entrypoints dengan parameter overwrite. Untuk alias yang digabung, cek source generator: konflik dua implementasi alias tidak boleh diasumsikan bebas; tujuan alias adalah semantics yang sama sesuai API. Model di bawah menolak konflik dalam satu kelompok agar lebih jelas; ini kebijakan model, bukan klaim semua rincian generator.
+
+Epistemologi: untuk perubahan generator, bukti bukan hanya satu output yang terlihat baik. Regenerate, cek diff yang dimaksud, compile berbagai guard/platform yang relevan, dan test lookup alias serta unsupported names. Kita tidak melakukan build tersebut di fixture.
+
+#### MDE03.06 — Common entrypoints dan override driver
+
+Override berarti mengganti atau mengungguli. Common runtime menyediakan fallback untuk sebagian command yang hardware-agnostic atau wrapper lama, tetapi driver dapat memberikan implementasi sendiri.
+
+Pola inisialisasi umum:
+1. Isi table dari entrypoint driver dengan overwrite true.
+2. Tambahkan table WSI atau komponen lain sesuai urutan driver.
+3. vk_*_init menambahkan common entrypoints tanpa menimpa slot yang sudah diisi.
+4. Panggilan kemudian memakai slot sesuai object.
+
+Official docs memberi pola BindBufferMemory lama yang membentuk struct BindBufferMemoryInfo lalu meneruskan ke BindBufferMemory2 melalui device dispatch table. Ini membantu satu implementasi modern melayani wrapper, dengan valid usage yang tetap harus dipenuhi.
+
+Jika fungsi common memanggil slot yang menunjuk balik padanya tanpa kemajuan, recursion. Jika driver mengganti slot yang tidak mengimplementasikan semua semantics yang dipakai wrapper common, masalah backend. Periksa actual call graph antar-slot, unit test wrapper dengan stub, dan jalankan CTS yang relevan sebelum menyatakan extension tersedia.
+
+Jangan menyamakan "slot function pointer tidak NULL" dengan conformance. Dispatch map hanya menunjukkan alamat implementasi yang dipilih, bukan kebenaran GPU operation.
+
+#### MDE03.07 — Queue dan runtime submit
+
+Queue berarti antrean. Submit berarti menyerahkan pekerjaan. Dalam Vulkan, vkQueueSubmit2 menerima waits, command buffers, signals dan fence yang sesuai. Host call yang berhasil bukan bukti semua GPU pekerjaan telah selesai.
+
+Di src/vulkan/runtime/vk_queue.c:
+- vk_queue_init menginisialisasi base queue, lock, memasukkan queue dalam daftar device, menyimpan family/index, dan menyiapkan submit mode/list.
+- vk_common_QueueSubmit2 memeriksa device loss, menangani submitCount=0 (jika fence ada, jalur signal sync), membentuk vulkan_submit_info, membuat vk_queue_submit, dan dapat menggabungkan beberapa submission. Fence terkait submission terakhir pada struktur ini.
+- vk_queue_submit memilih immediate, deferred atau threaded sesuai mode dan kondisi.
+- vk_queue_submit_final mencapai driver_submit callback dengan lock yang relevan, menangani hasil dan memasang signal timeline points sesuai jalurnya.
+
+Timeline mode di vk_device.c/header:
+- NONE atau NATIVE biasanya memilih immediate.
+- EMULATED memakai deferred queue; runtime membantu menyelesaikan dependensi wait-before-signal melalui vk_device_flush dan vk_queue_flush.
+- ASSISTED dapat memakai thread atau on-demand sesuai konfigurasi; vk_queue_submit memeriksa VK_SYNC_WAIT_PENDING untuk melihat apakah dependensi telah diserahkan kepada kernel.
+- Pending berarti operasi/kepastian signal telah diajukan pada jalur yang relevan, tidak sama dengan signal selesai.
+
+Contoh Q0 menunggu timeline value 5 yang belum submitted, Q1 kemudian menyerahkan pekerjaan signal value 5. Dalam model deferred, informasi bahwa signal point telah dipasang dapat membuat Q0 layak disubmit ke backend, tetapi Q0 belum boleh dianggap selesai sebelum dependency benar-benar terpenuhi. Queue ordering dan aturan stage/access Vulkan tetap menentukan execution/memory dependency; jangan mengganti semuanya dengan FIFO CPU.
+
+Untuk failure, vk_queue_submit mempunyai jalur cleanup; device loss ditangani menurut contract runtime. Jangan mengasumsikan kegagalan batch selalu berarti semua pekerjaan sebelumnya rollback, sebab implementasi dapat telah submit beberapa bagian sebelum error tertentu. Jika butuh membuktikan transactional semantics, audit seluruh jalur dan spesifikasi yang relevan.
+
+#### MDE03.08 — Command pool dan recycling
+
+Pool adalah tempat menyimpan resource yang dapat digunakan ulang. Command pool Vulkan mengelola command buffer terkait queue family dan lifetime. External synchronization tetap harus dipenuhi oleh aplikasi; common pool bukan jaminan thread-safe untuk akses liar.
+
+Source vk_command_pool.c:
+- vk_command_pool_init menyimpan flags, queue family, allocator, ops dari device, list aktif dan free lists.
+- should_recycle_command_buffers hanya mengaktifkan recycling jika AllocateCommandBuffers menunjuk common implementation dan callback reset tersedia.
+- vk_common_AllocateCommandBuffers mengambil object bebas dengan level yang sesuai atau memanggil ops->create. Jika allocation gagal di tengah, ia recycle/destroy yang sudah dibuat dan menulis NULL pada semua output slots.
+- vk_common_FreeCommandBuffers melakukan recycle_or_destroy untuk handle nonnull.
+- vk_common_ResetCommandPool meneruskan reset ke live buffers, dengan flag yang terkait.
+- vk_command_pool_trim dan finish menghancurkan free cached objects; finish merapikan active list juga.
+
+vk_command_buffer.c, vk_command_buffer_recycle memanggil ops->reset dengan RELEASE_RESOURCES_BIT lalu vk_object_base_recycle. vk_command_buffer_reset meluruskan dynamic graphics state, recording result, render pass state, command queue/meta objects, debug labels. vk_command_buffer_finish melepaskan resource common dan base. Driver ops bertanggung jawab pada batch buffers, upload buffers dan state backend.
+
+Recycling membedakan logical lifetime dari storage. Sesudah vkFreeCommandBuffers, aplikasi tidak lagi memiliki handle hidup, walaupun runtime menyimpan object untuk dipakai alokasi baru. Alamat dapat sama pada object baru. Debug oracle sebaiknya memakai generation identifier; Mesa tidak diklaim mengimplementasikan generation token persis seperti model.
+
+Jangan reset/free command buffer pending yang masih dipakai GPU. Tunggu completion sesuai Vulkan synchronization. Pool recycling tidak memaksa pekerjaan GPU selesai. Trim juga bukan mekanisme synchronization.
+
+#### MDE03.09 — Pipeline, graphics state dan common render pass
+
+Pipeline adalah susunan tahap kerja. Graphics pipeline mencakup shader stages, input assembly, rasterization, multisample, depth/stencil dan blend state, serta kebutuhan interface rendering. Mesa common runtime menyediakan representasi state yang dapat dipakai driver.
+
+Source vk_graphics_state.c:
+- vk_graphics_pipeline_state_fill mengambil VkGraphicsPipelineCreateInfo dan membentuk sub-state yang relevan, memperhitungkan state dynamic dan bagian yang hilang.
+- State yang tidak diperlukan (misal karena rasterizer discard atau seluruh group dynamic) bisa NULL.
+- Driver dapat memakai struct all_state sementara pada stack atau mengalokasikan state untuk lifetime pipeline/library sesuai kontrak.
+- vk_dynamic_graphics_state_init/clear membentuk state default runtime dan mempertahankan storage pointer tertentu sambil mengosongkan isi yang perlu.
+- Merge state pipeline libraries hanya sah menurut asumsi kompatibilitas/identik untuk field yang tumpang tindih; bukan bebas overwrite conflict.
+
+vk_pipeline.c menyediakan vk_common_CreateGraphicsPipelines dan helper compile logic untuk driver yang mengadopsi common pipeline path. Source memeriksa cache dan batch creation; kegagalan sebagian pipeline mengikuti aturan API, bukan klaim seluruh batch atomik. Backend shader ops tetap harus menghasilkan representasi yang benar.
+
+Render pass common di vk_render_pass.c, vk_common_CreateRenderPass2 membentuk state attachment/subpass/dependency. Common implementation dapat menurunkan subpass ke dynamic rendering:
+- vk_common_CmdBeginRenderPass2 mengikat render_pass/framebuffer/render_area pada command buffer.
+- begin_subpass menyusun attachments, load ops dan layout transition, meneruskan CmdBeginRendering melalui dispatch.
+- vk_common_CmdNextSubpass2 mengakhiri subpass sebelumnya dan memulai berikutnya.
+- vk_common_CmdEndRenderPass2 mengakhiri subpass dan menyusun transition final layouts/barriers sesuai state.
+
+Official Render Passes docs menjelaskan common code tidak menghilangkan semua kewajiban driver. Input attachments dapat memerlukan lowering NIR dan dukungan feedback/self-dependencies. Dynamic rendering sendiri bukan otomatis layout transition umum atau synchronization lengkap. Jangan menerjemahkan seluruh render pass menjadi satu begin/end tanpa mempertahankan dependency, resolve, multiview, initial/final layout dan state lain yang diwajibkan.
+
+#### MDE03.10 — Error, ownership dan teardown
+
+Teardown berarti membongkar komponen dalam urutan sesuai dependensi. Driver harus membuktikan setiap object yang dibuat memiliki owner dan cleanup, termasuk partial initialization.
+
+Prinsip praktis:
+- Buat resource dengan allocator yang sesuai, rilis menggunakan pasangan yang benar.
+- Catat tahap yang sudah berhasil; unwind hanya tahap tersebut.
+- Jangan publish handle sebelum object siap.
+- Jalur device lost harus merapikan queue/thread/submit sesuai kontrak dan melaporkan error yang tepat; jangan menyembunyikan error dengan mengembalikan sukses.
+- Bedakan assertion internal (invariant programmer) dari dukungan input/feature yang harus menghasilkan VkResult sesuai API.
+
+Source _vk_device_set_lost di vk_device.c menandai state lost dan melaporkan VK_ERROR_DEVICE_LOST. Ada opsi debug abort pada konfigurasi tertentu, bukan mekanisme recovery umum. vk_queue_finish menghentikan submit thread bila mode threaded, mengosongkan queued submissions sesuai kondisi device lost, lalu cleanup sync/list. vk_device_finish memeriksa queue kosong. Ini memberi contoh urutan queue dahulu, device kemudian, tetapi aplikasi juga wajib mematuhi object lifetime Vulkan.
+
+Trace ownership dari root:
+```text
+vk_instance
+  └─ vk_physical_device (parent instance, capabilities)
+      └─ vk_device (logical enablement, allocator, dispatch)
+          ├─ vk_queue (submit state, driver callback)
+          └─ vk_command_pool
+              ├─ command buffers live
+              └─ cached free slots (internal storage)
+```
+Diagram menunjukkan ancestry dan resource grouping; vk_physical_device tidak otomatis meng-own semua logical device untuk dihancurkan melalui instance. Aplikasi harus mematuhi urutan destruction dan driver harus menangani backend ownership miliknya.
+
+##### Fixture CPU model runtime
+
+Model ini menguji table override, supported/enablement, lifecycle, allocation failure rollback, cached slot reuse dan dependency pending vs completion. Generation handle hanya model, bukan format handle Mesa. Scheduler kecil ini merepresentasikan satu kondisi wait-before-signal, bukan implementasi vk_sync atau Vulkan memory model.
+
+<!-- python-test: mde-runtime-dispatch-pool-submit -->
+```python
+from dataclasses import dataclass
+
+def overlay(table, entries, overwrite=False):
+    for name,func in entries.items():
+        if func is not None and (overwrite or table.get(name) is None):
+            table[name]=func
+
+def compact(entries, aliases):
+    result={}
+    for name,func in entries.items():
+        slot=aliases.get(name,name)
+        if func is None: continue
+        if slot in result and result[slot]!=func:
+            raise ValueError("alias conflict")
+        result[slot]=func
+    return result
+
+def init_device(supported_ext,supported_feat,requested_ext,requested_feat):
+    if not set(requested_ext)<=set(supported_ext):
+        return "EXTENSION_NOT_PRESENT", None
+    if not set(requested_feat)<=set(supported_feat):
+        return "FEATURE_NOT_PRESENT", None
+    return "SUCCESS",(frozenset(requested_ext),frozenset(requested_feat))
+
+@dataclass(frozen=True)
+class Handle:
+    slot: int
+    generation: int
+
+class Pool:
+    def __init__(self):
+        self.next_slot=0
+        self.free=[]
+        self.live={}
+        self.generations={}
+    def alloc(self):
+        if self.free:
+            s=self.free.pop()
+        else:
+            s=self.next_slot
+            self.next_slot+=1
+        gen=self.generations.get(s,0)+1
+        self.generations[s]=gen
+        h=Handle(s,gen)
+        self.live[h]="initial"
+        return h
+    def batch(self,n,fail_at=None):
+        result=[]
+        for i in range(n):
+            if fail_at==i:
+                for h in reversed(result): self.release(h)
+                return [None]*n
+            result.append(self.alloc())
+        return result
+    def record(self,h):
+        assert self.live.get(h)=="initial"
+        self.live[h]="executable"
+    def submit(self,h):
+        assert self.live.get(h)=="executable"
+        self.live[h]="pending"
+    def complete(self,h):
+        assert self.live.get(h)=="pending"
+        self.live[h]="executable"
+    def release(self,h):
+        if h not in self.live or self.live[h]=="pending":
+            raise ValueError("invalid or pending")
+        del self.live[h]
+        self.free.append(h.slot)
+    def trim(self):
+        self.free.clear()
+
+@dataclass
+class Job:
+    name: str
+    waits: frozenset
+    signals: frozenset
+    submitted: bool=False
+    complete: bool=False
+
+class Scheduler:
+    def __init__(self):
+        self.queues=[[],[]]
+        self.pending=set()
+        self.signaled=set()
+        self.lost=False
+        self.log=[]
+    def push(self,q,job):
+        if self.lost: raise ValueError("device lost")
+        self.queues[q].append(job)
+    def flush(self):
+        if self.lost: raise ValueError("device lost")
+        while True:
+            progress=False
+            for queue in self.queues:
+                # Head of each queue in this abstract submission model.
+                for j in queue:
+                    if j.submitted: continue
+                    if j.waits<=self.pending:
+                        j.submitted=True
+                        self.pending.update(j.signals)
+                        self.log.append(j.name)
+                        progress=True
+                    break
+            if not progress: return
+    def complete_job(self,q,job):
+        if not job.submitted or not job.waits<=self.signaled:
+            raise ValueError("dependency incomplete")
+        for j in self.queues[q]:
+            if j is job: break
+            if not j.complete: raise ValueError("queue order")
+        job.complete=True
+        self.signaled.update(job.signals)
+
+def rejects(f,msg):
+    try: f()
+    except ValueError as e: assert str(e)==msg
+    else: raise AssertionError("expected error")
+
+aliases={"DrawKHR":"Draw"}
+assert compact({"Draw":None,"DrawKHR":"driver-draw"},aliases)=={"Draw":"driver-draw"}
+rejects(lambda:compact({"Draw":"A","DrawKHR":"B"},aliases),"alias conflict")
+table={}
+overlay(table,{"Create":"driver-create","Draw":"driver-draw"},True)
+overlay(table,{"Draw":"common-draw","Destroy":"common-destroy"})
+assert table=={"Create":"driver-create","Draw":"driver-draw","Destroy":"common-destroy"}
+assert init_device({"X"},{"f"},{"Y"},set())[0]=="EXTENSION_NOT_PRESENT"
+assert init_device({"X"},{"f"},{"X"},{"g"})[0]=="FEATURE_NOT_PRESENT"
+assert init_device({"X"},{"f"},{"X"},{"f"})==("SUCCESS",(frozenset({"X"}),frozenset({"f"})))
+p=Pool()
+h=p.alloc(); p.record(h); p.submit(h)
+rejects(lambda:p.release(h),"invalid or pending")
+p.complete(h); p.release(h)
+h2=p.alloc()
+assert h2.slot==h.slot and h2.generation!=h.generation
+rejects(lambda:p.release(h),"invalid or pending")
+before=set(p.live)
+assert p.batch(3,fail_at=2)==[None,None,None]
+assert set(p.live)==before
+p.release(h2); p.trim()
+assert not p.live and not p.free
+
+s=Scheduler()
+waiting=Job("wait",frozenset({5}),frozenset({6}))
+producer=Job("signal",frozenset(),frozenset({5}))
+s.push(0,waiting); s.flush()
+assert s.log==[]
+s.push(1,producer); s.flush()
+assert s.log==["signal","wait"]
+assert s.pending=={5,6} and s.signaled==set()
+rejects(lambda:s.complete_job(0,waiting),"dependency incomplete")
+s.complete_job(1,producer); s.complete_job(0,waiting)
+assert s.signaled=={5,6}
+s.lost=True
+rejects(lambda:s.push(0,Job("later",frozenset(),frozenset())),"device lost")
+```
+
+Fixture pending set menandai signal point yang dapat menjadi dependency backend setelah submission, bukan hasil GPU selesai. Ia tidak memodelkan semaphore binary, external import/export, partial pipeline failure, threading, memory visibility, queue family transfers atau device-lost races. Uji ini hanya local reasoning dengan expected outputs; bukan CTS, driver build, conformance atau hardware run.
+
+##### Sumber aktual dan trace pinned
+
+K57 — official Mesa [Base object structs](https://docs.mesa3d.org/vulkan/base-objs.html), [Dispatch](https://docs.mesa3d.org/vulkan/dispatch.html), [Command Pools](https://docs.mesa3d.org/vulkan/command-pools.html), [Graphics state](https://docs.mesa3d.org/vulkan/graphics-state.html), [Render Passes](https://docs.mesa3d.org/vulkan/renderpass.html). Dokumentasi latest menjelaskan desain; source pinned menentukan rincian versi.
+
+Source upstream resmi: [Mesa GitLab mesa-26.2.4](https://gitlab.freedesktop.org/mesa/mesa/-/tree/mesa-26.2.4), tag object 3c479d6ab629eb9f6e2219fc77173058798e9795, commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. Daftar blob Git yang dibaca via mirror transport commit identik berikut menunjukkan exact attribution; mirror bukan upstream resmi. Perbandingan dengan official archive adalah pekerjaan verifikasi terpisah.
+
+| Path dalam source | Git blob | Symbol/isi yang diaudit |
+| --- | --- | --- |
+| src/vulkan/runtime/vk_object.h | 6bbfaa412f8533d2ac313234b74357f528468b24 | vk_object_base, cast macros |
+| src/vulkan/runtime/vk_object.c | c1e9535315f4c4dea7a7b0a9e4bdead42be869c6 | base init/finish/recycle, alloc/free |
+| src/vulkan/runtime/vk_instance.c | 420ab21cd0b92a57d8b2d642b3245f6f867221bb | init/finish, EnumeratePhysicalDevices, get_proc_addr |
+| src/vulkan/runtime/vk_physical_device.c | 35703867c797bcb3c767de0e02335e5c6eac047e | init/finish, extension enumeration, feature check |
+| src/vulkan/runtime/vk_device.c | 1b422dc8a6c5e8aab69622f13ac647a55f193087 | init/finish, get_proc_addr, flush, device lost |
+| src/vulkan/runtime/meson.build | 7da99c886ea4dce01ff5c74cb820101009d031f3 | generated custom targets |
+| src/vulkan/util/vk_entrypoints.py | a8280bae2ffc6919c722bf3397ea614061c9ba9d | parsing entrypoint definitions |
+| src/vulkan/util/vk_entrypoints_gen.py | 9dbe00eefbe35c0d165c986366211df085d34144 | templates, weak/multiple dispatch-level tables |
+| src/vulkan/util/vk_extensions_gen.py | 556e8fcb9e052956ee90ed9a5e4f58fac5921000 | instance/device extension generation |
+| src/vulkan/util/vk_dispatch_table_gen.py | c2776d26083539157566cef9272143ef6e694baa | alias compaction, generated dispatch lookup |
+| src/vulkan/runtime/vk_queue.c | b6b8ba7e2b4d5b8a3f29f8d190a2fa7f5e5c9d33 | init/finish, QueueSubmit2, submit/final/flush |
+| src/vulkan/runtime/vk_command_pool.c | 3eea789135323bd8162c51cc8dddc2e81fb060b5 | should_recycle, allocation rollback, free/reset/trim |
+| src/vulkan/runtime/vk_command_buffer.c | f23ad4b0211a5ec7b1d1076af568c68249861c7d | init/reset/recycle/finish |
+| src/vulkan/runtime/vk_pipeline.c | 4c06e7db9067394192dd44f554a95f1c161e0855 | common graphics pipelines |
+| src/vulkan/runtime/vk_graphics_state.c | 990c3d5f3781db770aff201834fc2b5be834b0d2 | state fill, dynamic initialization/clear |
+| src/vulkan/runtime/vk_render_pass.c | 446ad828ad458b46145ee9c7521c3b2a8712e1e3 | CreateRenderPass2, Begin/EndRenderPass2, begin_subpass |
+
+K54 — Vulkan-Docs v1.4.372 pinned 52a587d618bb7be59f3ed023843ac813c65c2247, [fundamentals.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/fundamentals.adoc) Object Model, Object Lifetime, Queue Operation, Valid Usage; [initialization.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/initialization.adoc) Command Function Pointers. K58 — official loader Driver Interface v1.4.372, Driver Dispatchable Object Creation. Semua contoh, oracle dan latihan adalah model pendidikan asli.
+
+#### Latihan bertahap
+
+1. Mengapa vk_object_base diletakkan pertama?
+2. Apa tujuan VK_LOADER_DATA?
+3. Apa fungsi VkObjectType pada base?
+4. Apakah helper cast membuktikan handle stale aman?
+5. Apa client_visible saat base baru di-init?
+6. Apa beda base init device vs instance-level?
+7. Apakah base_finish membebaskan seluruh resource backend?
+8. Siapa harus menjaga allocator hidup?
+9. Apa saja state vk_instance?
+10. Apa tujuan callback debug awal?
+11. Bagaimana common physical enumeration menangani hasil array?
+12. Apakah nol perangkat kompatibel selalu error?
+13. Apakah DRM enumeration wajib semua platform?
+14. Apa isi vk_physical_device?
+15. Apa arti support pointer NULL saat init?
+16. Apakah ada entrypoint cukup untuk menyatakan extension support?
+17. Beda supported vs enabled feature?
+18. vk_device_init memakai allocator mana bila parameter NULL?
+19. Bagaimana common table ditambahkan ke driver table?
+20. Apa error untuk extension yang tidak didukung?
+21. Apa error untuk feature yang tidak didukung?
+22. Apakah procaddr lookup memvalidasi segala valid usage?
+23. Apa invariant queue pada vk_device_finish?
+24. Apa input generator Vulkan?
+25. Apa beda entrypoint table dan dispatch table?
+26. Mengapa tidak mengedit generated file langsung?
+27. Apa maksud weak symbol optional?
+28. Mengapa extension tables terpisah instance dan device?
+29. Jika slot Draw diisi driver dan common, mana menang ketika overwrite=false?
+30. Apa guna wrapper Foo menjadi Foo2?
+31. Kapan common wrapper bisa menyebabkan recursion?
+32. Apakah slot nonnull membuktikan conformance?
+33. Apakah QueueSubmit2 sukses berarti GPU selesai?
+34. Apa komponen penting vk_queue_submit?
+35. Fence dalam batch submit common dipasang pada bagian mana?
+36. Apa fungsi driver_submit callback?
+37. Apa beda pending dan signaled?
+38. Apa strategi umum EMULATED timeline mode?
+39. Apa tujuan WAIT_PENDING dalam on-demand submit thread?
+40. Apakah failure batch pasti rollback semua submit?
+41. Kapan recycling command buffer common diaktifkan?
+42. Apa yang terjadi pada batch allocation jika item ke-3 gagal?
+43. Apakah alamat buffer reuse berarti object lama masih hidup?
+44. Apa tujuan trim command pool?
+45. Bolehkah free buffer pending?
+46. Apa tujuan graphics_pipeline_state_fill?
+47. Apakah semua sub-state harus nonnull?
+48. Apa asumsi merge overlapping pipeline library state?
+49. Apa yang common renderpass turunkan saat begin_subpass?
+50. Mengapa common rendering tidak otomatis menyelesaikan semua synchronization?
+51. Apa tugas driver terhadap input attachment?
+52. Mengapa device lost tidak boleh disamarkan sebagai success?
+53. Apa urutan queue dan device finish?
+54. Apa arti generation token dalam fixture?
+55. Apakah Python model membuktikan Mesa conformance?
+
+#### Evaluasi mandiri
+
+1. Jelaskan lifecycle object driver dari allocation sampai publish dan destroy, termasuk base metadata dan cleanup.
+2. Beri dua contoh kesalahan yang muncul jika physical supported dan logical enabled disatukan.
+3. Jelaskan hubungan registry XML, generator, entrypoint table, dispatch table, lookup alias dan support gate.
+4. Driver menyediakan Draw dan Create; common menyediakan Draw dan Destroy. Hasil overlay tanpa overwrite?
+5. Dua queue, Q0 wait5 signal6, Q1 signal5. Jelaskan kapan Q0 dapat disubmit dan kapan selesai dalam model pending/completion.
+6. Pada batch command allocation 4, gagal saat index 2. Jelaskan rollback dan output contract.
+7. Satu cached command buffer slot 8 dibebaskan dan dipakai ulang. Mengapa handle lama tetap tidak sah? Apa yang diuji model generation?
+8. Jelaskan dua strategi penyimpanan state pipeline (stack sementara dan owned allocation) serta risiko lifetime.
+9. Sebutkan empat tanggung jawab common render pass dan dua tanggung jawab yang masih diperlukan backend.
+10. Buat checklist debugging device creation / submit failure yang memisahkan source evidence, CPU model, driver build dan GPU runtime.
+
+#### Pembahasan latihan
+
+1. Agar address driver object dan base sesuai kontrak cast dan runtime logging.
+2. Slot ABI loader untuk magic/dispatch terkait.
+3. Pemeriksaan runtime type object pada helper/debug.
+4. Tidak, pointer dangling tidak aman.
+5. False.
+6. Device base menyimpan device, instance-level menyimpan instance.
+7. Tidak, backend mesti cleanup resource miliknya.
+8. Owner object sesuai hierarchy/lifecycle.
+9. Allocator, app info, extensions, dispatch, physical management, debug state.
+10. Diagnostic selama create/destroy tersedia.
+11. Menggunakan output-array helper, isi dari daftar perangkat setelah enumeration.
+12. Tidak, driver dapat sukses dengan daftar kosong.
+13. Tidak.
+14. Instance parent, support/features/properties, physical dispatch dan state lain.
+15. Awalnya nol; driver mengisi kemampuan yang benar sebelum expose.
+16. Tidak, semantics dan kemampuan aktual harus lengkap.
+17. Supported dapat diiklankan physical, enabled dipilih logical device.
+18. Allocator parent instance.
+19. Common entrypoint ditambahkan tanpa overwrite driver.
+20. VK_ERROR_EXTENSION_NOT_PRESENT.
+21. VK_ERROR_FEATURE_NOT_PRESENT.
+22. Tidak.
+23. Queue list harus kosong setelah driver tear down.
+24. Vulkan API XML registry.
+25. Entrypoint table mencatat simbol, dispatch table menggabungkan slot implementation/alias.
+26. Regenerasi dapat menghapus edits; perbaiki sumber pembentuknya.
+27. Simbol yang tidak ada dapat menjadi NULL sesuai mekanisme platform.
+28. Scope dan enablement berbeda.
+29. Driver Draw.
+30. Satu implementasi modern melayani command lama dengan translasi input.
+31. Jika slot yang dipanggil menunjuk kembali wrapper tanpa kemajuan.
+32. Tidak.
+33. Tidak, pekerjaan dapat asinkron.
+34. Waits, command buffers, signals, fence/state tambahan.
+35. Submission terakhir dalam pembentukan info normal.
+36. Menyerahkan kerja ke backend driver sesuai kontrak.
+37. Signal point sudah diajukan/pending beda dari signal telah selesai.
+38. Deferred dan flush saat dependency bisa diselesaikan.
+39. Mengetahui apakah dependency belum submitted sehingga thread mungkin perlu dibuat.
+40. Tidak otomatis; sebagian pekerjaan mungkin telah diserahkan.
+41. Common AllocateCommandBuffers dan reset callback tersedia.
+42. Recycle/destroy yang sudah berhasil, seluruh output NULL.
+43. Tidak; reuse storage berbeda dari hidupnya handle.
+44. Melepaskan cached free resources.
+45. Tidak, harus menunggu sesuai aturan.
+46. Membentuk canonical graphics sub-state dari create info.
+47. Tidak; state yang tidak relevan/sepenuhnya dynamic dapat NULL.
+48. Umumnya identik; render pass state ada pengecualian spesifik.
+49. Dynamic rendering attachments/state, dengan transitions/barriers yang perlu.
+50. Dependensi, layout dan memory scopes harus tetap diwujudkan sesuai semantics.
+51. Lowering sesuai pipeline/compiler dan support input/feedback yang relevan.
+52. Kontrak VkResult harus benar, caller harus mengetahui device tidak tersedia.
+53. Queue teardown dahulu, device finish sesudah list kosong.
+54. Mendeteksi stale logical object walau cached slot reuse; bukan ABI Mesa.
+55. Tidak.
+
+#### Pembahasan evaluasi
+
+1. Allocate storage dengan allocator benar; init base type/loader data/parent/metadata; init backend state; publish handle setelah siap. Jika gagal, unwind bagian yang sudah dibangun. Destroy resource backend, finish base metadata, lalu free storage sesuai allocator.
+2. Menganggap feature yang didukung tetapi tidak diminta sudah aktif dapat melanggar valid usage; membuat logical enablement global dapat mempengaruhi device lain yang memilih set fitur berbeda.
+3. XML sumber metadata command/extension/alias. Generator membentuk declarations, entrypoint arrays dan compact dispatch maps. Alias dapat share implementasi, tetapi retrieval nama harus memenuhi core/extension availability. Jangan mengubah generated output tanpa source rule.
+4. Create driver, Draw driver, Destroy common.
+5. Saat Q1 submit memasang signal point 5, pendency menjadi diketahui sehingga backend dapat menerima Q0 dengan wait dependency. Q0 belum complete sampai 5 benar-benar signaled; model lalu menghasilkan signal6 setelah Q0 selesai.
+6. Item 0 dan 1 sudah sukses, recycle/destroy keduanya, hasil VkResult failure, output semua NULL sebanyak 4.
+7. Storage dipakai ulang tetapi logical lifetime pertama berakhir. Generation model membedakan (8,g) dan (8,g+1), sehingga release/use token lama ditolak. Actual Vulkan handle tidak boleh dipakai setelah free.
+8. Stack all_state efisien untuk pemakaian segera selama stack hidup; state yang disimpan pipeline/library membutuhkan owned allocation yang bertahan cukup lama. Menyimpan pointer stack ke pipeline menciptakan dangling. Owned state harus dibebaskan pada teardown.
+9. Common membentuk attachments/subpasses/dependencies, memilih load/store, menurunkan begin/end rendering dan menjamin transition/barrier yang diimplementasikan. Backend tetap melakukan rendering, shader lowering dan hardware synchronization/input feedback menurut kontrak.
+10. Catat exact revision/manifest, instance API version, physical support dan requested device features; trace create/submit symbol dan VkResult. Uji model logis dahulu, lalu build exact driver jika tersedia, kemudian test runtime yang relevan pada perangkat/OS/driver tertentu dengan validation/CTS. Jangan menyatakan hardware PASS dari model saja.
+
+### Bab 4.1 A — Front-end SPIR-V menuju NIR
+
+Dalam bab ini kita membuka batas antara shader portable yang diserahkan aplikasi Vulkan dan representasi internal compiler Mesa. Tujuan kita bukan menghafal ribuan opcode, melainkan memahami invariant yang harus dipelihara ketika bentuk program berubah.
+
+Rujukan kode Mesa dipatok pada tag mesa-26.2.4, tag object 3c479d6ab629eb9f6e2219fc77173058798e9795, commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. Nama fungsi dan perilaku yang disebut merujuk revisi tersebut, bukan janji API internal tidak pernah berubah.
+
+#### MDE04.01 — Module, entry point, capability dan validasi SPIR-V
+
+SPIR-V adalah representasi antara shader berbentuk stream word 32 bit. Module adalah unit yang memuat deklarasi dan instruksi, bukan satu invocation shader yang sedang berjalan.
+
+Pada urutan word yang telah dinormalisasi byte order-nya, lima word header pertama adalah magic number, version, generator, bound ID, dan schema yang dicadangkan. Magic number yang diharapkan adalah 0x07230203.
+
+Setiap instruksi mulai dengan satu word. Setengah atas 16 bit berisi word count termasuk word pertama itu; setengah bawah berisi opcode.
+
+```math
+\mathrm{header}=(\mathrm{count}\ll16)\mathbin{|}\mathrm{opcode}.
+```
+
+Untuk count=3 dan opcode=17, nilai word awal adalah 0x00030011.
+
+Parser harus memastikan count positif dan tidak melampaui sisa word sebelum membaca operand. Mengetahui count dan opcode belum membuktikan tipe operand, ID atau semantik benar.
+
+##### Tiga lapisan aturan
+
+1. SPIR-V menetapkan layout, aturan instruksi, SSA, tipe, structured control flow, dan capability.
+2. Vulkan environment menambahkan aturan yang berlaku untuk stage, memory model, API version, fitur dan extension.
+3. Implementasi tertentu mempunyai kemampuan yang dilaporkan dan dapat diaktifkan sesuai kontrak Vulkan.
+
+Capability menyatakan kemampuan bahasa yang diperlukan module; mendeklarasikan capability bukan mengaktifkan fitur perangkat.
+
+Entry point mengaitkan execution model, fungsi dan nama. Dalam module yang memuat dua entry point berbeda, pemilihan stage dan nama menentukan fungsi yang akan diterjemahkan. Bukan hanya memilih fungsi bernama main secara bebas.
+
+Interface entry point SPIR-V 1.4 dan setelahnya mencakup global variables yang digunakan menurut aturan versi itu; jangan menganggap versi terdahulu mengharuskan daftar yang identik.
+
+#### MDE04.02 — Front-end Mesa spirv_to_nir
+
+NIR adalah representasi antara yang dipakai oleh sebagian besar compiler shader Mesa. Front-end SPIR-V menafsirkan module dan mengubahnya menjadi nir_shader beserta struktur internal lain.
+
+Pada kode revisi ini, fungsi spirv_to_nir di src/compiler/spirv/spirv_to_nir.c menerima pointer word, jumlah word, specialization, stage, nama entry point dan opsi SPIR-V/NIR.
+
+Alur utamanya:
+
+1. vtn_create_builder membangun konteks penerjemahan dan memeriksa bagian header.
+2. vtn_foreach_instruction menelusuri instruksi. Handler terpisah memproses preamble, tipe, konstanta dan variable.
+3. Penerjemah memilih entry point berdasarkan stage dan nama, lalu merekam execution mode.
+4. Specialization diterapkan dalam proses penanganan konstanta. Execution mode yang memakai ID konstanta diinterpretasi setelah konstanta tersedia.
+5. vtn_build_cfg membangun informasi graf fungsi. Fungsi yang direferensikan diterbitkan ke NIR.
+6. Front-end melakukan penyesuaian graf/lowering awal dan validasi NIR pada titik yang ditentukan sumber.
+
+Sumber juga menyediakan mode create_library dan pengecualian/workaround masalah kompatibilitas tertentu. Alur di atas merangkum jalur module shader Vulkan biasa, bukan semua cabang.
+
+Terdapat tabel implemented_capabilities yang menjelaskan implementasi penerjemah, dan supported_capabilities yang mencerminkan opsi dukungan. Pada preamble, capability yang tidak diimplementasikan dapat memicu kegagalan; capability yang tidak didukung oleh opsi dapat dicatat sebagai warning. Jangan menyamakan pemeriksaan internal ini dengan validator Vulkan lengkap.
+
+Di runtime Vulkan Mesa, kode yang dibaca dalam vk_shader.c memanggil vk_spirv_to_nir dengan stage, pName dan pSpecializationInfo, serta opsi yang dipilih driver. Sesudahnya dapat terdapat preprocessing dan lowering tambahan.
+
+Compiler tidak mengeksekusi shader pada GPU selama membuat IR ini. Hasil penerjemahan merupakan program yang masih perlu melewati tahap optimasi dan backend sesuai driver.
+
+#### MDE04.03 — Tipe, storage class dan representasi pointer
+
+Storage class mengelompokkan penggunaan penyimpanan dalam arti shader semantik: Function, Private, Workgroup, Input, Output, Uniform, StorageBuffer, dan lain-lain.
+
+Dalam SPIR-V, pointer memiliki tipe dan storage class. Storage class bukan sekadar label debug; ia menentukan aturan akses, domain berbagi data, dan batas validitas.
+
+Pada src/compiler/spirv/vtn_variables.c, vtn_storage_class_to_mode memetakan class ke mode internal vtn dan NIR menurut konteks. Contoh jalur yang diperiksa:
+
+| SPIR-V | Mode NIR pada kasus sederhana terkait |
+|---|---|
+| Function | nir_var_function_temp |
+| Workgroup | nir_var_mem_shared |
+| StorageBuffer | nir_var_mem_ssbo |
+| PhysicalStorageBuffer | nir_var_mem_global |
+| Uniform dengan Block | nir_var_mem_ubo |
+
+Uniform dapat dipetakan berbeda berdasarkan interface type dan dekorasi (misalnya bentuk lama BufferBlock atau environment lain). Tabel bukan kontrak satu-ke-satu semua versi dan storage class.
+
+Fungsi vtn_handle_type membentuk tipe internal dari deklarasi SPIR-V, termasuk jenis scalar dan ukuran bit. Struktur vtn_value mencatat tipe dan kategori, misalnya constant, pointer, function, block atau SSA.
+
+Pointer logis shader tidak otomatis menjadi alamat mesin sederhana. Ia dapat direpresentasikan melalui dereference terstruktur atau resource handle/offset sesuai opsi alamat untuk mode terkait. Lowering berikutnya menentukan representasi eksplisit yang diperlukan driver.
+
+Dalam vtn_variables.c, vtn_pointer_to_deref memastikan pointer mempunyai representasi deref yang dibutuhkan. OpAccessChain diolah pada handler variable. Proses ini harus menjaga aturan layout, stride dan offset; bukan sekadar menjumlahkan semua indeks sebagai byte.
+
+#### MDE04.04 — SSA, CFG dan pemetaan phi
+
+SSA berarti *Static Single Assignment*. Setiap ID hasil mempunyai satu definisi statis, tetapi eksekusi dinamis instruksi dalam loop dapat terjadi berkali-kali.
+
+Control-flow graph atau CFG merepresentasikan blok dan successor. OpLabel memberi identitas blok, instruksi branch menentukan perpindahan kendali, dan OpSelectionMerge serta OpLoopMerge menambahkan struktur kontrol untuk environment yang mensyaratkannya.
+
+OpPhi menyatakan nilai berdasarkan predecessor yang digunakan untuk masuk ke blok.
+
+```text
+entry: branch p ? left : right
+left:  a = 6; goto join
+right: b = 9; goto join
+join:  x = phi[(a,left),(b,right)]
+```
+
+Jika kendali tiba dari left, x=6. Jika tiba dari right, x=9. Phi bukan eksekusi kedua cabang sekaligus.
+
+##### Perilaku penerjemah yang aktual
+
+Di revisi Mesa ini, jangan mengira OpPhi langsung diterjemahkan menjadi instruksi nir_phi_instr pada setiap kasus. src/compiler/spirv/vtn_cfg.c menggunakan pendekatan sementara berupa variable lokal.
+
+vtn_handle_phis_first_pass menciptakan temporary phi dan memuatnya di titik phi. vtn_handle_phi_second_pass memasang store nilai dari predecessor yang bersangkutan setelah emisi blok; predecessor unreachable yang belum diterbitkan dilewati.
+
+vtn_function_emit memanggil emitter terstruktur atau, pada kasus khusus yang disebut kode, emitter tidak terstruktur. Ia menjalankan pass kedua phi dan beberapa penyesuaian lain.
+
+Komentar kode menjelaskan bahwa SSA construction dari variable dapat diserahkan pada lowering variable-to-SSA, daripada mengulang analisis dominasi selama parsing. Ini merupakan keputusan implementasi, bukan aturan SPIR-V.
+
+Dalam contoh di atas, penyimpanan sementara 6 atau 9 sebelum join dan pembacaan sesudah join mempertahankan nilai yang sesuai jalur. Untuk loop dan beberapa phi sekaligus, penanganan edge serta nilai lama membutuhkan perhatian lebih. Jangan menyusun pass sendiri hanya dari contoh diamond.
+
+#### MDE04.05 — Descriptor, resource index dan lowering akses
+
+Shader menjelaskan descriptor menggunakan identitas logis: DescriptorSet, Binding, dan posisi array jika descriptor merupakan array.
+
+Identitas (set 1, binding 4, elemen 2) bukan otomatis alamat GPU numerik. Pipeline layout dan mekanisme descriptor aktual menentukan bagaimana resource diakses.
+
+Pada vtn_variables.c, handler dekorasi mengambil nilai set dan binding. Fungsi vtn_variable_resource_index menciptakan intrinsic nir_intrinsic_vulkan_resource_index, membawa source index array dan indeks metadata desc_set, binding, desc_type serta resource_type. Fungsi terkait membuat intrinsic load_vulkan_descriptor dengan tipe descriptor dan bentuk hasil menurut format alamat.
+
+Penerjemah dapat pula mempertahankan metadata descriptor pada nir_variable. Ini masih representasi compiler, bukan bukti GPU telah membaca descriptor.
+
+##### Lowering lebih lanjut
+
+Pada ANV, src/intel/vulkan/anv_nir_apply_pipeline_layout.c mempunyai fungsi anv_nir_apply_pipeline_layout yang menerima shader, device, robustness flags dan set layout. Kode itu mengumpulkan binding yang digunakan dan memetakan akses menurut struktur layout driver.
+
+Rumus contoh pedagogis untuk descriptor data offset (bukan ABI ANV):
+
+```math
+o=b_s+b_k+i\,q+d.
+```
+
+$b_s$ adalah dasar set, $b_k$ dasar binding dalam set, q stride per descriptor, i indeks array, d offset field dalam descriptor.
+
+Jika $b_s=128$, $b_k=64$, $i=3$, q=32 dan d=4, hasilnya 292 byte dalam model. Angka ini tidak boleh dipakai sebagai offset nyata ANV tanpa membaca layout dan kontrak backend.
+
+NIR explicit I/O lowering juga mengubah akses deref tertentu menjadi operasi alamat yang lebih eksplisit menurut mode dan format alamat. Tahapan tersebut tidak mengizinkan menghilangkan aturan alignment, nonuniform indexing, robustness atau efek akses.
+
+#### MDE04.06 — Barrier, scope dan memory semantics
+
+*Barrier* adalah pembatas yang menetapkan hubungan eksekusi atau akses memori tertentu. Kontraknya tidak sama dengan menghentikan seluruh GPU.
+
+Tiga bagian harus dibedakan:
+
+- Execution scope: kelompok invocation yang terlibat dalam sinkronisasi eksekusi.
+- Memory scope: lingkup yang digunakan pengaturan akses memori.
+- Memory semantics dan kategori storage: ordering serta jenis memori yang dicakup.
+
+OpMemoryBarrier membawa memory scope dan semantics. OpControlBarrier membawa execution scope, memory scope dan semantics.
+
+Acquire dan Release berkaitan dengan ordering, visibility serta hubungan sinkronisasi sesuai memory model. Jangan mendefinisikannya semata-mata sebagai flush seluruh cache.
+
+##### Pembacaan source Mesa
+
+Pada spirv_to_nir.c, fungsi vtn_handle_barrier mengambil nilai operand konstanta bagi scope dan semantics. vtn_translate_scope memetakan scope seperti Workgroup ke SCOPE_WORKGROUP.
+
+vtn_mem_semantics_to_nir_mem_semantics mengubah ordering menjadi flag NIR_MEMORY_ACQUIRE, NIR_MEMORY_RELEASE, dan kombinasi terkait. vtn_mem_semantics_to_nir_var_modes memetakan kategori storage, misalnya WorkgroupMemory ke nir_var_mem_shared.
+
+Akhir jalur yang relevan membentuk nir_barrier dengan parameter memory/execution scope, semantics dan mode memori. Source juga mempunyai penyederhanaan barrier dan workaround untuk kasus tertentu, termasuk sejarah generator shader. Hal itu bukan izin menghapus barrier secara umum.
+
+Contoh abstrak: invocation A menulis nilai ke shared workgroup memory, kemudian semua anggota kelompok menjalankan barrier yang sah. Invocation B membaca setelah barrier. Jika scope dan semantics tepat untuk akses ini, kita mengharapkan hubungan sinkronisasi sesuai memory model.
+
+Jika hanya A memasuki control barrier dan B tidak mencapai barrier yang dipersyaratkan, program dapat melanggar syarat uniformity. Jika memory mode yang relevan hilang, ordering yang dimaksud tidak otomatis berlaku.
+
+Barrier shader juga berbeda dari barrier/synchronization API Vulkan antara command atau queue. Barrier workgroup tidak menyinkronkan dua dispatch terpisah secara otomatis.
+
+#### MDE04.07 — Specialization constants
+
+Konstanta specialization memiliki nilai default dalam module dan dapat diberi nilai akhir ketika tahap shader disiapkan sesuai API. Ia bukan uniform yang boleh berubah bebas setiap draw tanpa perubahan state kompilasi.
+
+SpecId adalah identitas eksternal yang menghubungkan konstanta specialization dengan value eksternal. Ia berbeda dari result ID SPIR-V.
+
+Dalam Vulkan, VkSpecializationInfo memuat data bytes dan array map entry. Setiap entry memetakan constantID ke offset dan size di dalam buffer data. Perlu mematuhi syarat ukuran, batas dan keunikan ID; boolean memakai ukuran VkBool32.
+
+Pada spirv_to_nir.c, spec_constant_decoration_cb membaca SpecId dan mencocokkan id entry specialization. Handler konstanta mengisi nilai sesuai tipe bit dan dekorasi terkait.
+
+Misal konstanta shader default W=8 dengan SpecId 3. Specialization memberi 16 untuk ID itu, kemudian ekspresi konstanta yang memakai W ikut menggunakan nilai baru. Bila W mempengaruhi workgroup size melalui mekanisme execution mode yang sah, ukuran workgroup dapat berubah; ini tunduk pada limit perangkat.
+
+Konstanta biasa OpConstant tidak boleh dianggap sebagai patch target bebas untuk mengganti nilai setelah transform yang sudah mengandalkannya.
+
+Cache shader perlu menghormati specialization dan opsi kompilasi yang mempengaruhi hasil. Tidak cukup berasumsi hash module tanpa specialization selalu mengidentifikasi binary akhir.
+
+#### MDE04.08 — Stage-specific lowering
+
+Shader stage mengubah kontrak operasi. Vertex shader, fragment shader, compute shader, dan stage lainnya memiliki execution model, built-ins, input/output serta keterbatasan berbeda.
+
+NIR menyimpan informasi stage, sehingga pass dapat memilih transform yang sah untuk stage tersebut.
+
+Dalam spirv_to_nir.c, vtn_handle_execution_mode memeriksa stage sebelum menerapkan mode fragment seperti EarlyFragmentTests atau OriginUpperLeft. Handler lain mengolah execution mode yang bergantung pada ID setelah konstanta tersedia. Pada jalur compute, workgroup size dan aturan subgroup menjadi aspek penting.
+
+Descriptor dan I/O lowering dapat berlangsung pada tahap berbeda sesuai driver. Tidak setiap operasi lowering tersedia atau harus diterapkan bagi setiap shader. Misalnya mengubah sebuah akses input vertex menjadi interpolasi fragment tidak mempertahankan semantik stage.
+
+Perhatikan juga OpKill, demote dan terminate. Operasi tersebut berbeda pada kontrak kelanjutan invocation dan helper. Sumber mempunyai workaround khusus generator dan opsi yang relevan; jangan menyalin kebijakan tersebut ke semua operasi tanpa prasyarat.
+
+Untuk bug perbedaan stage, simpan entry point yang tepat, specialization, pipeline state yang mempengaruhi shader, serta revisi driver. Dump satu module tidak selalu cukup mereproduksi masalah.
+
+#### MDE04.09 — Diagnosis, validasi dan batas robustness
+
+*Diagnostic* berarti keterangan yang membantu menemukan penyebab masalah. *Robustness* berarti kontrak perilaku untuk kondisi akses tertentu sesuai fitur yang digunakan, bukan janji bahwa setiap shader invalid akan bekerja.
+
+Source spirv_to_nir.c memiliki offset instruksi SPIR-V dan informasi lokasi yang dapat dipakai dalam laporan. _vtn_fail mencatat kegagalan parse, dapat melakukan dump menurut opsi debug, dan melalui mekanisme fail_jump dapat mengembalikan NULL dari jalur penerjemahan tertentu.
+
+Hal ini tidak membuktikan seluruh input invalid ditangani tanpa crash. SPIR-V dan Vulkan menetapkan tanggung jawab valid usage bagi aplikasi; front-end bukan security sandbox untuk arbitrary bytes.
+
+Workflow diagnosis yang aman untuk shader lokal milik sendiri:
+
+1. Catat revisi Mesa, driver, stage, entry point, API version, feature dan pipeline options.
+2. Simpan module kecil yang diperbolehkan dibagikan; disassemble dengan SPIRV-Tools.
+3. Jalankan spirv-val dengan target environment Vulkan yang tepat.
+4. Jika valid, bandingkan NIR sebelum/sesudah pass yang dicurigai.
+5. Uji hasil yang dapat diamati, bukan hanya jumlah instruksi atau ketiadaan crash.
+
+Dokumentasi SPIR-V Debugging Mesa menyebut shader capture melalui MESA_SPIRV_DUMP_PATH dan pembatasan terkait cache. Gunakan hanya shader yang memang berhak diperiksa; hindari menyimpan atau membagikan proprietary shader tanpa izin. Contoh command lokal yang belum dijalankan:
+
+```sh
+spirv-dis owned_shader.spv -o owned_shader.spvasm
+spirv-val --target-env vulkan1.3 owned_shader.spv
+```
+
+Pilih target environment menurut aplikasi, bukan selalu vulkan1.3. Validation sukses tidak membuktikan kecocokan pipeline layout aktual, semua perilaku runtime, atau kebenaran hasil visual.
+
+##### Fixture CPU pedagogis
+
+Model ini hanya memeriksa framing word, representasi spec map sederhana, dan nilai phi abstrak. Ia bukan parser SPIR-V lengkap; opcode contoh dipakai hanya untuk frame, tidak untuk menjalankan shader.
+
+<!-- python-test: mde04-spirv-frame-phi -->
+```python
+MAGIC = 0x07230203
+
+def frame(op, count):
+    assert 0 <= op < 65536 and 1 <= count < 65536
+    return (count << 16) | op
+
+def scan(words):
+    if len(words) < 5 or words[0] != MAGIC or words[4] != 0:
+        raise ValueError("invalid modeled header")
+    at = 5
+    out = []
+    while at < len(words):
+        n, op = words[at] >> 16, words[at] & 0xFFFF
+        if not 1 <= n <= len(words)-at:
+            raise ValueError("invalid frame")
+        out.append((op, tuple(words[at+1:at+n])))
+        at += n
+    return out
+
+header = [MAGIC, 0x00010300, 0, 12, 0]
+assert frame(17, 3) == 0x00030011
+assert scan(header + [frame(17, 2), 1]) == [(17, (1,))]
+for bad in ([17], [frame(17, 4), 1]):
+    try:
+        scan(header + bad)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("accepted broken framing")
+
+def choose_phi(pred, values):
+    if pred not in values:
+        raise ValueError("missing predecessor")
+    return values[pred]
+
+assert choose_phi("left", {"left": 6, "right": 9}) == 6
+assert choose_phi("right", {"left": 6, "right": 9}) == 9
+
+def spec(defaults, overrides):
+    return {k: overrides.get(k, v) for k, v in defaults.items()}
+
+assert spec({3: 8, 9: 4}, {3: 16, 7: 99}) == {3: 16, 9: 4}
+
+def descriptor_offset(setbase, bindingbase, index, stride, field):
+    return setbase + bindingbase + index*stride + field
+
+assert descriptor_offset(128, 64, 3, 32, 4) == 292
+```
+
+Fixture ini sengaja tidak mengklaim bahwa header dan frame yang diterima merupakan shader legal. Ia menguji invariant yang lebih kecil: batas pembacaan word, pemilihan phi sesuai predecessor, penggantian konstanta yang dikenali, dan perhitungan offset model.
+
+#### Latihan bertahap
+
+1. Berapa lebar word SPIR-V?
+2. Berapa word header module?
+3. Apa magic number SPIR-V dalam model ini?
+4. Di bit mana word count?
+5. Jika word count nol, apa respons parser framing?
+6. Header instruksi count=2 opcode=5 dalam heksadesimal?
+7. Jika word count 4 dan sisa 3, apa kesimpulan?
+8. Apakah capability mengaktifkan feature device?
+9. Mengapa validasi SPIR-V universal saja belum cukup untuk Vulkan?
+10. Apa dua informasi yang memilih entry point?
+11. Apa tugas vtn_create_builder?
+12. Apa tugas vtn_foreach_instruction?
+13. Apa bentuk keluaran spirv_to_nir?
+14. Apakah kode itu langsung mengeksekusi invocation shader pada GPU?
+15. Apa beda implemented_capabilities dan supported_capabilities pada source?
+16. Function storage class dipetakan ke mode apa pada kasus sederhana?
+17. Workgroup ke mode mana?
+18. StorageBuffer ke mode mana?
+19. Mengapa Uniform tidak selalu mempunyai mapping tunggal?
+20. Apakah semua pointer SPIR-V adalah raw machine address?
+21. Apa arti SSA?
+22. Apa fungsi OpPhi?
+23. Dalam contoh diamond, jika berasal dari right, berapa x?
+24. Apakah source VTN revisi ini langsung membuat NIR phi untuk setiap OpPhi?
+25. Apa tugas pass kedua phi?
+26. Descriptor set=1, binding=4, array element=2 adalah apa: alamat fisik atau identitas logis?
+27. Hitung offset model dengan setbase 16, bindingbase 32, i=2, stride=16, field=4.
+28. Mengapa hasil offset soal 27 tidak boleh dianggap ABI ANV?
+29. Apa beda execution scope dan memory scope?
+30. Apakah OpMemoryBarrier selalu mempunyai execution scope operand terpisah?
+31. WorkgroupMemory dipetakan ke mode NIR mana?
+32. Apakah barrier Workgroup otomatis menyinkronkan dispatch berikutnya?
+33. Apa risiko control barrier tidak dicapai invocation yang wajib berpartisipasi?
+34. Apa beda SpecId dan result ID?
+35. Jika tidak ada override, dari mana nilai specialization berasal?
+36. Mengapa shader cache perlu mempertimbangkan specialization?
+37. Apakah mode EarlyFragmentTests cocok untuk semua stage?
+38. Apakah semua lowering berlaku untuk semua stage?
+39. Apakah spirv-val yang berhasil membuktikan pipeline layout cocok?
+40. Apakah robustness mengizinkan arbitrary invalid module?
+
+#### Pembahasan latihan
+
+1. 32 bit.
+2. Lima.
+3. 0x07230203 pada word yang telah dinormalisasi.
+4. 16 bit atas word instruksi.
+5. Tolak frame; parser tidak boleh melangkah dengan count nol.
+6. 0x00020005.
+7. Frame terpotong dan harus ditolak.
+8. Tidak.
+9. Vulkan environment menambahkan syarat stage, version, capability, feature dan lain-lain.
+10. Stage/execution model dan nama.
+11. Membangun konteks front-end serta memeriksa header terkait.
+12. Menelusuri word instruksi dan menjalankan handler.
+13. nir_shader atau NULL pada jalur kegagalan terkait.
+14. Tidak; ia membangun representasi compiler.
+15. Yang pertama kemampuan parsing/lowering yang diimplementasi front-end, yang kedua dukungan berdasarkan opsi perangkat/environment.
+16. nir_var_function_temp.
+17. nir_var_mem_shared.
+18. nir_var_mem_ssbo.
+19. Interface type, dekorasi dan environment turut menentukan mapping.
+20. Tidak; dapat berupa pointer logis, deref, resource handle/offset dan representasi lainnya.
+21. Static Single Assignment.
+22. Memilih nilai yang terkait dengan predecessor aktual.
+23. 9.
+24. Tidak. Source memakai variable temporer kemudian mekanisme lowering SSA.
+25. Memasang store pada predecessor yang relevan.
+26. Identitas logis.
+27. $16+32+2(16)+4=84$ byte pada model.
+28. ABI aktual bergantung pada pipeline layout, device dan representasi driver.
+29. Execution scope mengatur partisipasi eksekusi; memory scope mengatur lingkup relevan semantik akses memori.
+30. Tidak; ia memiliki memory scope dan semantics.
+31. nir_var_mem_shared.
+32. Tidak.
+33. Pelanggaran syarat uniformity/sinkronisasi dan perilaku yang tidak dijamin.
+34. SpecId dipakai untuk override eksternal; result ID menamai hasil/deklarasi dalam module.
+35. Nilai default module.
+36. Binary dan IR yang dihasilkan dapat berbeda.
+37. Tidak, mode itu terkait fragment.
+38. Tidak; setiap pass mempunyai syarat.
+39. Tidak, kecocokan runtime memerlukan informasi lain.
+40. Tidak.
+
+#### Evaluasi mandiri
+
+1. Header instruksi 0x0005002A. Temukan count dan opcode. Jika sisa stream hanya 4 word, apa yang harus dilakukan?
+2. Module memakai capability yang dikenali penerjemah tetapi fitur Vulkan terkait belum diaktifkan. Bedakan validasi format, kemampuan front-end, dan valid usage.
+3. Jelaskan jalur spirv_to_nir dari header hingga fungsi diterbitkan dan validasi NIR, tanpa menyatakan bahwa backend GPU sudah selesai.
+4. Bandingkan akses ke Workgroup dan StorageBuffer. Mengapa storage class perlu dipertahankan selama lowering pointer?
+5. Pada diamond, left=13, right=21, join memiliki phi dua predecessor. Gambarkan mekanisme temporary pada VTN Mesa revisi ini; jelaskan mengapa membaca temporary tanpa store pada salah satu jalur salah.
+6. Hitung offset contoh dengan setbase 80, bindingbase 48, index 4, stride 24, field 8. Apa metadata yang harus dipertahankan jika descriptor array di-lower?
+7. Invocation A menulis Workgroup memory lalu menjalankan control barrier; invocation B tidak masuk barrier yang sama karena cabang berbeda. Apakah membaca hasil pada B aman berdasarkan barrier A saja? Jelaskan.
+8. SpecId 5 default 12. Map entry id 5 memberi 24. Ada pula entry id 8 yang tidak digunakan. Apa nilai konstanta terkait dan alasan memperhitungkan specialization dalam cache?
+9. Module memuat vertex dan fragment entry. Sebuah pass mengasumsikan EarlyFragmentTests berlaku untuk semua fungsi. Mengapa salah, dan informasi apa dibutuhkan untuk diagnosis?
+10. Buat rencana isolasi bug hasil shader valid tetapi salah setelah lowering. Sebutkan tiga jenis bukti yang harus dibedakan.
+
+#### Pembahasan evaluasi
+
+**1.** Count=5, opcode=0x002A=42. Sisa 4 tidak cukup memuat instruksi. Parser framing harus menolak sebelum membaca operand yang tidak tersedia.
+
+**2.** Header dan framing dapat benar; aturan universal instruksi juga mungkin terpenuhi. Implemented capability hanya menunjukkan penerjemah mengenali kemampuan tertentu. Valid usage Vulkan tetap bergantung pada versi/extension/fitur yang benar-benar tersedia dan diaktifkan, serta aturan environment. Jangan mengganti validasi dengan warning internal.
+
+**3.** Buat builder dan periksa header, baca preamble dan pemilihan entry point, execution mode awal, konstanta/tipe/variable dengan specialization, mode berdasarkan ID, bangun CFG, emisi fungsi yang dibutuhkan, penyesuaian awal dan validasi NIR yang ditetapkan. Hasilnya IR internal, bukan machine code atau bukti shader telah dirender.
+
+**4.** Workgroup memetakan ke shared mode, digunakan anggota kelompok sesuai aturan sinkronisasi. StorageBuffer memetakan ke SSBO mode dengan layout dan akses descriptor terkait. Menyamakan bentuk alamat tanpa menjaga mode dapat mengubah aturan visibility, alignment, scope, dan akses yang relevan.
+
+**5.** Buat temporary lokal untuk hasil phi. Left menyimpan 13 dan right menyimpan 21. Join memuat temporary. Jika right hilang store, pembacaan pada jalur itu tidak lagi mewakili OpPhi; nilai sebelumnya atau tak terdefinisi dapat muncul. Mekanisme real VTN menggunakan pass pertama/dua dan lowering SSA kemudian, bukan membangun temporary sembarang tanpa analisis edge.
+
+**6.** $80+48+4(24)+8=232$ byte. Set, binding, index, descriptor type, format alamat serta syarat akses seperti nonuniform/robustness perlu dipertahankan menurut desain driver. Formula hanya model edukasi.
+
+**7.** Tidak. Control barrier memerlukan partisipasi sesuai execution scope dan syarat uniformity. Memory ordering/visibility juga terkait memory scope dan semantics. Barrier yang hanya dijalankan A tidak memberikan jaminan sinkronisasi lengkap tersebut.
+
+**8.** SpecId 5 menjadi 24. Map entry yang tidak digunakan tidak mempengaruhi konstanta yang dideklarasikan. Binary hasil dapat berubah karena konstanta mempengaruhi folding, ukuran atau alur. Identitas cache harus membedakan konfigurasi yang mempengaruhi hasil sesuai kontrak.
+
+**9.** Execution mode melekat pada entry point dan stage terkait. EarlyFragmentTests bukan mode vertex. Catat pilihan nama/stage, module version, specialization, pipeline state, pass dan revisi Mesa. Periksa metadata stage pada shader yang benar.
+
+**10.** Pertama verifikasi module legal dengan target environment. Kedua bandingkan IR yang valid secara struktural sebelum/sesudah pass dan periksa invariants seperti dominance, descriptor mapping serta efek. Ketiga uji hasil teramati dengan reproducible shader dan pipeline kecil. Legal SPIR-V, valid NIR, dan hasil runtime benar adalah bukti berbeda; lulus salah satunya tidak otomatis meluluskan yang lain.
+
+#### Jejak sumber aktual
+
+**K57 Mesa 26.2.4**, commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. Source bytes dibaca melalui mirror GitHub chaotic-cx/mesa-mirror untuk commit yang sama, dengan locator resmi upstream berikut; kesamaan archive resmi harus diperiksa tersendiri pada gate.
+
+- [src/compiler/spirv/spirv_to_nir.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/spirv/spirv_to_nir.c), blob eea1dc99dd4ee58cd6b66a966ce4a6975ef3d689, spirv_to_nir, vtn_create_builder, vtn_foreach_instruction, vtn_handle_entry_point, vtn_handle_preamble_instruction, vtn_handle_type, spec_constant_decoration_cb, vtn_handle_barrier, vtn_translate_scope, vtn_mem_semantics_to_nir_mem_semantics, vtn_mem_semantics_to_nir_var_modes, vtn_handle_execution_mode, _vtn_fail.
+- [src/compiler/spirv/vtn_variables.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/spirv/vtn_variables.c), blob 399a6e35aac9cf1f76f711d23471e5bc51b7327f, vtn_storage_class_to_mode, vtn_pointer_to_deref, vtn_handle_variables, vtn_variable_resource_index, descriptor decoration and load intrinsic.
+- [src/compiler/spirv/vtn_cfg.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/spirv/vtn_cfg.c), blob 9a58eec01751c7b38d8223c3b46fabad10304b06, vtn_build_cfg, vtn_handle_phis_first_pass, vtn_handle_phi_second_pass, vtn_function_emit.
+- [src/compiler/spirv/nir_spirv.h](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/spirv/nir_spirv.h), blob 8f604e5b169f1c5706fc4bbb991d508c39a42b19, nir_spirv_specialization, spirv_to_nir_options.
+- [src/vulkan/runtime/vk_shader.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/vulkan/runtime/vk_shader.c), blob 6354e51d364cd2f92314ac4e55143dc3b5c73d79, jalur vk_spirv_to_nir dan preprocess_nir. [src/compiler/nir/nir_lower_explicit_io.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_lower_explicit_io.c), blob 143a9c83af896d20e88eb700bafc13fb085d7806, nir_lower_explicit_io. [src/intel/vulkan/anv_nir_apply_pipeline_layout.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/intel/vulkan/anv_nir_apply_pipeline_layout.c), blob d77dce1c1c9b8beb8c591d0bbb664deb3daa9742, anv_nir_apply_pipeline_layout, pemeriksaan intrinsic resource_index/load_vulkan_descriptor. Rujukan ANV adalah contoh driver tertentu.
+- Dokumentasi resmi Mesa [Vulkan Runtime](https://docs.mesa3d.org/vulkan/index.html), pembuka arsitektur; [SPIR-V Debugging](https://docs.mesa3d.org/spirv/index.html), bagian capture dan cache.
+
+**K55** [SPIR-V 1.6 rev 9 Unified Specification](https://registry.khronos.org/SPIR-V/specs/unified1/SPIRV.html), §2.3–2.4 framing/logical layout, §2.12 Specialization, SpecId, dan bagian instruksi OpPhi/OpControlBarrier (struktur yang digunakan). 
+
+**K54** Vulkan-Docs snapshot 52a587d618bb7be59f3ed023843ac813c65c2247: [appendices/spirvenv.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/appendices/spirvenv.adoc) blob 7ead09935c3b938771cb4f3ccbf859b684781399, Vulkan Environment for SPIR-V, capability dan valid usage; [chapters/pipelines.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/pipelines.adoc), blob 97c35f7acc3dc16091ff7d7525b83af320330af3, VkSpecializationInfo dan VkSpecializationMapEntry.
+
+Naskah dan fixture ini tidak menyalin implementasi Mesa, tidak mengeksekusi penerjemah pada input invalid, dan tidak mengklaim telah menguji driver, GPU, atau seluruh SPIR-V validator. Yang dibuktikan adalah konsep dan model terbatas, sedangkan locator sumber menyatakan perilaku code path yang diperiksa.
+
+### Bab 5.1 A — Struktur NIR, optimasi dan regression test
+
+NIR bukan sekadar teks assembly. Ia mempunyai struktur data, keterkaitan definisi-penggunaan, control-flow graph, dan metadata hasil analisis. Mengubah satu instruksi dapat memerlukan pembaruan beberapa struktur.
+
+Kita memakai Mesa 26.2.4 commit 96cb43121031992b85767f9c1be8f3f48e22b1d2 untuk simbol internal. Kode latihan CPU merupakan model terbatas, bukan implementasi Mesa.
+
+#### MDE05.01 — nir_shader, function dan block
+
+NIR adalah intermediate representation yang dipakai banyak driver Mesa untuk optimasi serta lowering shader.
+
+Pada nir.h revisi ini, nir_shader memuat daftar variable, daftar fungsi dan shader_info, bersama opsi compiler yang berhubungan dengan driver.
+
+nir_function mendeskripsikan fungsi, termasuk parameter dan penanda entry point. Implementasinya disimpan dalam nir_function_impl; nilainya dapat null untuk fungsi yang hanya dideklarasikan.
+
+nir_function_impl memiliki body control-flow nodes, daftar locals, end block, indeks alokasi definisi SSA dan valid_metadata.
+
+nir_block menyimpan daftar nir_instr, predecessor/successor, dan beberapa informasi analisis seperti immediate dominator. Blok bukan objek memori GPU, dan indeks blok bukan alamat mesin.
+
+```text
+nir_shader
+  function main
+    implementation
+      block entry
+      if (...)
+        then block
+        else block
+      block join
+```
+
+NIR mempunyai bentuk control flow terstruktur dan, pada keadaan tertentu, bentuk tidak terstruktur dengan aturan validasi berbeda. Jangan menganggap setiap block NIR berisi terminator eksplisit yang sama dengan LLVM.
+
+Gunakan helper control-flow/builder yang sesuai, bukan menghubungkan linked list secara sembarang.
+
+#### MDE05.02 — SSA definition, use dan ALU
+
+nir_def adalah definisi SSA. Di revisi yang diperiksa, ia mencatat jumlah komponen, ukuran bit, indeks dan daftar use, bersama informasi analisis divergence.
+
+nir_src menunjuk nilai yang digunakan oleh instruksi atau kondisi if. Ketika mengganti suatu use, daftar penggunaan definisi lama dan baru perlu ikut diperbarui.
+
+```text
+v0 = constant 3
+v1 = constant 7
+v2 = iadd v0, v1
+output v2
+```
+
+Jika v2 diganti dengan definisi konstanta 10, penggunaan yang relevan harus diarahkan ke definisi pengganti. Mengubah raw pointer saja dapat merusak use-list.
+
+nir.h menyediakan helper seperti nir_src_rewrite dan nir_def_rewrite_uses yang menangani hubungan use. Definisi pengganti tetap harus memenuhi dominance dan bentuk nilai yang dipersyaratkan oleh pengguna.
+
+##### ALU dan tipe
+
+ALU (*arithmetic logic unit*) adalah keluarga operasi aritmetika dan logika. Dalam NIR, operasi ALU bersifat murni terhadap operand dan kontrak operasi.
+
+Nilai SSA NIR terutama mempunyai jumlah komponen dan bit size, bukan tipe semantik lengkap seperti float atau int yang melekat pada setiap definisi. Opcode dan metadata nir_op_info menentukan interpretasi bit.
+
+Pola bit 0x3f800000 dapat dibaca sebagai integer atau float sesuai opcode. Ia tidak otomatis bernilai 1 dalam setiap konteks; dalam IEEE-754 float32 pola itu mewakili 1.0.
+
+Swizzle memilih komponen sumber. Misalkan vector (4,9) digunakan dengan swizzle (1,0). Operand efektif adalah (9,4). Mengganti sumber tanpa mempertahankan pemilihan komponen dapat salah walaupun indeks definisinya masih valid.
+
+ALU juga mempunyai flag precision/float-control dan integer wrapping tertentu. Jangan melakukan simplifikasi FP dengan hukum aljabar real tanpa memeriksa NaN, infinity, signed zero, rounding atau kontrol lainnya yang relevan.
+
+#### MDE05.03 — Control flow, dominance dan phi
+
+nir_if membawa kondisi dan daftar then/else control-flow. nir_loop menyatakan struktur loop. Blok memiliki hubungan predecessor yang dipelihara oleh helper IR.
+
+Dalam graf diamond, definisi yang hanya muncul pada jalur kiri tidak otomatis mendominasi join karena jalur kanan dapat sampai tanpa definisi itu.
+
+nir_phi_instr menyimpan definisi hasil dan daftar nir_phi_src. Setiap source mempunyai kaitan dengan predecessor. Pembaca phi memilih nilai berdasarkan edge masuk.
+
+```text
+left:  t = 4
+right: f = 11
+join:  u = phi[left: t, right: f]
+```
+
+Menghapus predecessor right dari CFG tetapi membiarkan incoming f menghasilkan struktur yang tidak konsisten. Sebaliknya mengganti phi dengan t membutuhkan bukti bahwa setiap eksekusi relevan memperoleh t atau predecessor lain tidak lagi mungkin dijangkau.
+
+Pada nir_validate.c, validate_phi_instr mengecek jumlah sumber phi terhadap jumlah predecessor. Pemeriksaan source dilakukan terkait predecessor agar tidak keliru memeriksa penggunaan phi sebagai penggunaan biasa di join.
+
+Def-use dominance ordinary mengharuskan definisi tersedia sebelum use; untuk phi, posisi sumber berkaitan dengan edge, bukan sekadar nomor baris phi. Gunakan helper yang tepat ketika memindahkan atau menyisipkan blok.
+
+Validasi struktur hanya salah satu syarat; phi yang structurally valid masih bisa memilih nilai salah bila source dipasangkan ke predecessor yang salah.
+
+#### MDE05.04 — Intrinsic instruction dan texture instruction
+
+Intrinsic adalah instruksi dengan makna khusus dalam suatu IR. Nama ini tidak berarti otomatis satu instruksi hardware.
+
+NIR intrinsic merepresentasikan operasi seperti load/store, akses variable, system value, dan barrier. Sumber dan konstanta indeks mempunyai makna tertentu menurut intrinsic opcode.
+
+Sebagian intrinsic dapat dieliminasi ketika hasil tidak digunakan, sebagian memiliki efek yang harus dipertahankan. Metadata intrinsic memberi informasi seperti apakah instruksi dapat dieliminasi atau direorder dalam syarat yang berlaku.
+
+Perhatikan dua load dari lokasi sama dengan store di antaranya. Walaupun alamat sama, penggabungan load tidak sah jika nilai memori dapat berubah. Tidak boleh memperlakukan semua intrinsic sebagai ALU murni.
+
+##### Texture instruction
+
+NIR menyediakan nir_tex_instr tersendiri karena kombinasi operasi tekstur banyak. Selain kumpulan source, setiap source mempunyai jenis, seperti coordinate, lod, derivative, texture index/deref/handle atau sampler index/deref/handle.
+
+Texture dan sampler direpresentasikan terpisah. Ini diperlukan pada Vulkan: image dan sampler dapat dikombinasikan dengan cara berbeda.
+
+Informasi dimensi sampler, tipe hasil dan parameter operasi turut memberi makna. Jika resource sudah menjadi index atau handle tanpa tipe variabel awal, informasi tersebut masih diperlukan.
+
+Mengubah texture op implicit LOD menjadi explicit LOD tidak sah sembarangan. Derivative, stage, helper invocation, koordinat dan filter yang diharapkan harus sesuai. Dokumentasi Mesa mencatat nir_lower_tex sebagai lowering berbagai operasi kompleks menjadi bentuk yang didukung hardware, dengan opsi.
+
+#### MDE05.05 — Metadata, preservation dan invalidasi
+
+Metadata analisis adalah fakta turunan tentang IR. Misalnya block index, dominance, liveness, instr index, divergence dan loop analysis.
+
+nir_metadata_require(impl, required, ...) menghitung metadata yang diminta jika belum valid. Untuk loop analysis ada opsi tambahan yang memengaruhi hasil.
+
+Pada nir_metadata.c revisi ini, nir_progress(progress, impl, preserved) menyatakan kemajuan dan metadata yang tetap sah. Jika progress false, semua metadata aktual dipertahankan; jika true, informasi yang tidak dinyatakan preserved dibuang dari valid_metadata.
+
+Secara himpunan, untuk V valid dan P dipertahankan:
+
+```math
+V_{\mathrm{baru}}=V_{\mathrm{lama}}\cap P.
+```
+
+P tidak membuat analisis yang belum dihitung menjadi benar. Ia hanya mempertahankan analisis yang sebelumnya valid.
+
+nir_metadata_control_flow pada nir.h mencakup block index, dominance serta dominance LCA. Ia tidak mencakup liveness.
+
+Pass yang hanya mengganti operasi ALU dalam satu block dapat mempertahankan metadata CFG bila struktur graf memang tidak berubah. Namun perubahan definisi/use dapat menginvalidasi liveness atau divergence. Perubahan instruksi dapat menginvalidasi instr index.
+
+Jika pass menghapus edge, menambah block atau mengubah bentuk loop, metadata control-flow harus ditinjau ulang. Menggunakan dominance basi setelah perubahan CFG dapat menyebabkan keputusan optimasi salah.
+
+Source juga memakai flag validasi debug untuk mendeteksi pass yang membuat perubahan tanpa mengatur metadata dengan tepat. Flag itu membantu pemeriksaan, bukan bukti seluruh preserved-set benar.
+
+#### MDE05.06 — Constant folding dan dead code elimination
+
+Constant folding menghitung operasi yang operand relevannya telah diketahui saat kompilasi, sesuai semantik opcode.
+
+Dalam model integer 8-bit modular, $250+9$ menghasilkan $259\bmod256=3$. Jika opcode mempunyai kontrak overflow berbeda, simplifikasi harus mempertimbangkannya. Untuk FP, jangan menyalin hasil Python float sebagai oracle semua bit-size dan float controls.
+
+Pada nir_opt_constant_folding.c, const_value_for_alu menyiapkan operand, memanggil nir_eval_const_opcode dengan bentuk nilai dan float controls, lalu membentuk immediate result. Pass nir_opt_constant_folding memakai generic lower-instructions dan menangani kasus lain di luar ALU sederhana.
+
+Dead code elimination (DCE) membuang instruksi yang tidak diperlukan. Tentukan root yang harus dipertahankan, misalnya operasi non-removable dan sumber kontrol relevan.
+
+```text
+a = add 2, 3
+b = mul a, 4
+c = add 9, 1
+store_output b
+```
+
+c tidak digunakan. Jika tidak memiliki efek, c dapat dibuang. a tetap diperlukan secara transitif untuk b, dan b untuk store.
+
+Pada nir_opt_dce.c, algoritma berjalan mundur, menandai source dari instruksi yang tidak boleh dibuang, kemudian mengikuti dependensi. Untuk loop, sumber phi dapat memerlukan kunjungan tambahan. nir_intrinsic_infos memuat flag NIR_INTRINSIC_CAN_ELIMINATE yang dipertimbangkan.
+
+Memeriksa hanya apakah semua definisi mempunyai use tidak cukup: sebuah siklus def-use dapat saling menggunakan tanpa mencapai operasi yang harus dipertahankan. Root-based liveness lebih kuat.
+
+DCE tidak otomatis menyelesaikan penghapusan jalur CFG yang tak terjangkau; terdapat pass lain seperti nir_opt_dead_cf. Jangan menghilangkan store, barrier atau efek lain hanya karena hasil SSA tidak digunakan.
+
+#### MDE05.07 — Copy propagation dan CSE
+
+Copy propagation berarti menggunakan sumber sebenarnya daripada copy redundant, dengan mempertahankan semantik sumber.
+
+```text
+a = input
+b = mov a
+c = add b, a
+```
+
+Jika mov adalah salinan identitas dengan bentuk/bit-size cocok, pengguna c dapat memakai a langsung. b kemudian dapat menjadi dead.
+
+Pada nir_opt_copy_propagate.c, copy propagation juga memperhatikan swizzle serta vector construction. Ia bukan sekadar mengganti semua indeks source dengan satu definisi.
+
+Misalkan copy b memilih komponen (1,0) dari a. Pengguna memilih komponen 0 dari b. Sesudah copy propagation, pengguna harus memilih komponen 1 dari a.
+
+##### Common subexpression elimination
+
+CSE mencari komputasi setara yang dapat dipakai kembali.
+
+```text
+a = add x, y
+b = add x, y
+store a+b
+```
+
+Bila bentuk operasi, sumber, flag dan kondisi lain setara, a dapat menggantikan b jika definisi a mendominasi penggunaan yang relevan.
+
+Pada nir_opt_cse.c, nir_opt_cse_impl meminta metadata dominance dan memakai nir_instr_set_add_or_rewrite. Source nir_instr_set.c mempunyai logika kelayakan, hashing, equality/rewrite, dan penggabungan flag tertentu yang ditentukan semantik NIR. Kesamaan bukan hanya teks opcode sama.
+
+Kontra: dua branch masing-masing mempunyai add x,y, lalu join memilih hasil phi. Definisi di kiri tidak mendominasi kanan. CSE yang memakai hasil kiri untuk semua jalan merusak dominance. Hoisting ke dominator bersama merupakan transformasi lain yang memerlukan bukti legalitas pemindahan.
+
+Derivatives dan texture operations mempunyai keadaan eksekusi yang relevan. Source actual mempunyai pengecualian khusus derivative CSE; itu bukan izin reorder lintas terminates yang mengubah helper invocation.
+
+#### MDE05.08 — Lowering dan optimasi
+
+*Lowering* mengubah representasi operasi menuju bentuk yang dapat dikonsumsi tahap berikutnya. Tujuannya dapat berupa legalisasi target, penyederhanaan representasi atau pemetaan resource.
+
+Contoh: akses dengan dereference variable dapat diturunkan menuju alamat/offset eksplisit, atau operasi vector lebar tertentu dipecah menjadi operasi yang tersedia pada hardware.
+
+*Optimization* berusaha mendapatkan representasi yang lebih baik menurut metrik yang dipilih sambil mempertahankan semantik yang dijanjikan.
+
+Lowering dapat meningkatkan jumlah instruksi. Itu bukan otomatis kegagalan: hardware mungkin tidak mempunyai operasi kompleks aslinya. Optimasi berikutnya dapat mengurangi redundant work.
+
+nir_lower_explicit_io adalah lowering berparameter mode/format alamat; nir_opt_constant_folding merupakan optimasi. Beberapa pass melakukan keduanya, sehingga prefix nama bukan satu-satunya bukti peran.
+
+Kontrak compiler harus menentukan kapan suatu bentuk diizinkan, kapan harus diturunkan, dan capability apa yang dimiliki target. Menggunakan ALU width yang tidak didukung demi jumlah instruksi lebih sedikit tidak menghasilkan backend valid.
+
+#### MDE05.09 — Pass ordering, progress dan fixed point
+
+Urutan pass berpengaruh. Constant folding dapat menyingkap konstanta bagi branch. Dead CFG dapat menghapus jalur. Copy propagation dapat membuat instruksi mati yang kemudian dihapus DCE.
+
+*Fixed point* adalah keadaan yang tidak berubah di bawah transformasi yang diterapkan. Jika F adalah satu putaran pass:
+
+```math
+F(S^\star)=S^\star.
+```
+
+Bukan berarti S* optimal secara global. Ini hanya menyatakan stabil terhadap putaran yang dipilih.
+
+Progress flag harus mencerminkan perubahan yang benar-benar dilakukan. Jika pass mengubah IR tetapi melaporkan false, scheduler bisa berhenti terlalu dini dan metadata mungkin salah dipertahankan. Jika pass melaporkan true tanpa perubahan, iterasi dapat tidak selesai.
+
+Tidak semua rangkaian transform otomatis konvergen. Dua pass yang terus menukar bentuk A dan B dapat berosilasi. Pembuktian terminasi memerlukan ukuran yang menurun, canonicalization atau strategi pembatasan lain.
+
+NIR_PASS pada nir.h menjalankan pass dan mengelola pelaporan progress serta hook validasi/debug yang relevan. Jangan mengira semua validator aktif dalam setiap release build.
+
+Contoh actual driver: radv_optimize_nir di src/amd/vulkan/radv_shader.c mempunyai putaran copy propagation, remove phis, DCE, dead control flow, CSE, constant folding dan pass lain. Loop memakai progress dan kebijakan optimize_conservatively; ada wrapper NIR_LOOP_PASS yang menggunakan skip-set. Ini konfigurasi RADV revisi tersebut, bukan urutan universal yang wajib ditiru semua driver.
+
+#### MDE05.10 — NIR unit test dan invariant sebelum/sesudah IR
+
+Unit test memeriksa perilaku kecil dengan masukan terkontrol. Test optimasi sebaiknya memiliki kejadian yang ingin diubah dan efek teramati yang wajib tetap ada.
+
+Dokumentasi docs/nir/unit-testing.rst dan src/compiler/nir/tests/nir_test.h menunjukkan pola gtest, nir_builder, nir_validate_shader dan perbandingan teks expected. Meson build NIR mencantumkan target nir_tests.
+
+Contoh actual yang perlu dibaca ketika mengembangkan DCE ialah tests/dce_tests.cpp, test return_before_loop. Ia menciptakan control flow kasus batas, memakai phi dan store, memeriksa hasil progress pass, lalu memvalidasi shader. Tujuannya menangkap bug penghapusan definisi yang masih dibutuhkan pada CFG yang tidak biasa.
+
+##### Sketsa test baru, belum dikompilasi
+
+Contoh berikut dirancang berdasarkan API revisi yang diperiksa. Ia bukan kode yang sudah dibangun atau dijalankan. Gunakan fixture fragment agar shader output sesuai konteks.
+
+```cpp
+// Proposed gtest in the Mesa NIR test suite.
+#include "nir_test.h"
+
+class custom_fold_test : public nir_test {
+protected:
+   custom_fold_test() : nir_test("custom_fold_test", MESA_SHADER_FRAGMENT) {}
+};
+
+TEST_F(custom_fold_test, constant_add_reaches_store)
+{
+   nir_variable *out = nir_variable_create(b->shader,
+       nir_var_shader_out, glsl_int_type(), "out");
+   out->data.location = FRAG_RESULT_DATA0;
+   nir_def *sum = nir_iadd(b, nir_imm_int(b, 14), nir_imm_int(b, 23));
+   nir_store_var(b, out, sum, 0x1);
+
+   nir_validate_shader(b->shader, "before fold");
+   bool progress = nir_opt_constant_folding(b->shader);
+   ASSERT_TRUE(progress);
+   nir_validate_shader(b->shader, "after fold");
+
+   unsigned stores = 0;
+   nir_foreach_block(block, b->impl) {
+      nir_foreach_instr(instr, block) {
+         if (instr->type != nir_instr_type_intrinsic)
+            continue;
+         nir_intrinsic_instr *intr = nir_instr_as_intrinsic(instr);
+         if (intr->intrinsic != nir_intrinsic_store_deref)
+            continue;
+         ++stores;
+         ASSERT_TRUE(nir_src_is_const(intr->src[1]));
+         EXPECT_EQ(nir_src_as_int(intr->src[1]), 37);
+      }
+   }
+   EXPECT_EQ(stores, 1u);
+}
+```
+
+Sketsa mengajarkan assertion terhadap nilai yang benar-benar mencapai store, bukan hanya jumlah instruksi. Detail integrasi harus diverifikasi dengan build dan validator aktual. Jangan menonaktifkan validator jika fixture perlu diperbaiki.
+
+Setelah fixture dan source siap, contoh command di build directory Mesa yang telah dikonfigurasi dengan tests:
+
+```sh
+meson test -C build nir_tests --print-errorlogs
+python bin/nir-test-runner.py -Bbuild
+```
+
+Command belum dieksekusi. Runner dapat menawarkan perubahan reference shader; teliti setiap diff sebelum menerima. Memperbarui expected agar test hijau tanpa memeriksa semantik dapat menyembunyikan bug.
+
+##### Model optimizer yang dapat dijalankan di CPU
+
+Kita latihan membuat oracle untuk IR linear scalar 8-bit. Model memiliki const, add, copy, load, store. Load membaca satu variabel memori; store menulisnya dan dicatat pada trace.
+
+CSE hanya diterapkan pada add murni. DCE menghapus const/add/copy yang mati, tetapi model mempertahankan load/store agar trace akses yang dipilih tetap lengkap.
+
+<!-- python-test: mde05-model-nir-passes -->
+```python
+# tuple: (destination or None, operation, arguments)
+def execute(code, initial):
+    env, mem, trace = {}, initial, []
+    for dst, op, args in code:
+        if op == "const":
+            env[dst] = args[0]
+        elif op == "add":
+            env[dst] = (env[args[0]] + env[args[1]]) % 256
+        elif op == "copy":
+            env[dst] = env[args[0]]
+        elif op == "load":
+            env[dst] = mem
+            trace.append(("load", mem))
+        elif op == "store":
+            mem = env[args[0]]
+            trace.append(("store", mem))
+        else:
+            raise ValueError(op)
+    return mem, tuple(trace)
+
+def simplify(code):
+    known, copies, sums, out = {}, {}, {}, []
+    def root(x):
+        while x in copies:
+            x = copies[x]
+        return x
+
+    for dst, op, args in code:
+        if op != "const":
+            args = tuple(root(x) for x in args)
+        if op == "add" and all(x in known for x in args):
+            op, args = "const", ((known[args[0]] + known[args[1]]) % 256,)
+        if op == "add":
+            key = tuple(sorted(args))
+            if key in sums:
+                op, args = "copy", (sums[key],)
+            else:
+                sums[key] = dst
+        if op == "copy":
+            copies[dst] = args[0]
+            continue
+        if op == "const":
+            known[dst] = args[0]
+        out.append((dst, op, args))
+
+    live, kept = set(), []
+    for dst, op, args in reversed(out):
+        if op in ("load", "store") or dst in live:
+            kept.append((dst, op, args))
+            if op != "const":
+                live.update(args)
+    return list(reversed(kept))
+
+p = [("a","const",(250,)), ("b","const",(9,)),
+     ("k","add",("a","b")), ("x","load",()),
+     ("u","add",("x","k")), ("v","add",("k","x")),
+     ("z","copy",("v",)), ("junk","const",(77,)),
+     (None,"store",("z",)), ("after","load",()),
+     (None,"store",("after",))]
+q = simplify(p)
+assert len(q) < len(p)
+assert sum(op == "add" for _, op, _ in q) == 1
+assert sum(op == "load" for _, op, _ in q) == 2
+assert q == simplify(q)
+for initial in range(256):
+    assert execute(p, initial) == execute(q, initial)
+```
+
+Fixture menguji seluruh 256 nilai input pada model finite ini, mencocokkan memori akhir dan urutan load/store. Ia tidak menguji CFG, texture, derivative, vector swizzle, overflow flag NIR nyata atau GPU. Pengujian terbatas ini tidak menggantikan test Mesa upstream.
+
+#### Latihan bertahap
+
+1. Apa struktur yang memuat daftar fungsi NIR?
+2. Apa beda nir_function dan nir_function_impl?
+3. Apakah nir_function boleh tidak mempunyai implementation?
+4. Apa hubungan nir_block dengan instruksi?
+5. Apakah block index adalah alamat hardware?
+6. Apa informasi yang dimiliki nir_def?
+7. Apa fungsi nir_src?
+8. Mengapa raw pointer rewrite dapat merusak use-list?
+9. Sebutkan helper penggantian penggunaan definisi.
+10. Apa beda jumlah komponen dan bit-size?
+11. Vector (8,3,5) diswizzle (2,0); apa hasil operand?
+12. Apakah float32 bit pattern 0x3f800000 selalu bermakna integer 1?
+13. Apa fungsi phi pada join?
+14. Apakah definisi yang hanya berada di left branch mendominasi right branch?
+15. Apa yang harus disesuaikan saat predecessor phi dihapus?
+16. Apakah phi valid struktural pasti semantik benar?
+17. Apa contoh intrinsic dengan efek?
+18. Apakah intrinsic selalu instruksi hardware tunggal?
+19. Apa masalah menyatukan dua load dengan store di antaranya?
+20. Apakah NIR texture dan sampler wajib berupa resource yang sama?
+21. Apa beda implicit dan explicit LOD?
+22. Apa fungsi nir_metadata_require?
+23. Apa fungsi nir_progress?
+24. Jika valid set awal {block,dom,live} dan preserved {block,dom}, apa set akhir?
+25. Apakah nir_metadata_control_flow memuat liveness?
+26. Jika pass mengubah def-use, mengapa liveness perlu dinilai ulang?
+27. Jika pass menghapus edge, bolehkah langsung memakai dominance lama?
+28. Hitung constant folding add modular 8-bit dari 252 dan 9.
+29. Apakah floating-point folding boleh dianggap identik aritmetika real?
+30. Apa inti DCE?
+31. Apakah store tanpa hasil SSA pasti dead?
+32. Mengapa siklus def-use dapat menyulitkan DCE berbasis jumlah use?
+33. Apa copy propagation identitas?
+34. Jika a=(4,6), b=mov a.yx, c mengambil b.x, komponen mana yang diperlukan sesudah rewrite?
+35. Apa tujuan CSE?
+36. Apakah dua instruksi dengan opcode sama pasti ekuivalen?
+37. Apa beda lowering dan optimasi?
+38. Apakah fixed point berarti optimum seluruh program?
+39. Apa bahaya progress flag false padahal terjadi perubahan?
+40. Apa tiga lapisan pemeriksaan utama bagi test pass NIR?
+
+#### Pembahasan latihan
+
+1. nir_shader.
+2. Yang pertama deklarasi/identitas fungsi; yang kedua body dan data implementasi.
+3. Ya, misalnya deklarasi saja.
+4. Blok menyimpan daftar instruksi.
+5. Tidak.
+6. Jumlah komponen, bit-size, indeks, daftar use, dan informasi analisis tambahan dalam revisi terkait.
+7. Menunjuk definisi SSA yang digunakan oleh instruksi atau kondisi.
+8. Hubungan use pada definisi lama dan baru tidak ikut diperbarui.
+9. nir_def_rewrite_uses atau nir_src_rewrite sesuai kasus.
+10. Jumlah komponen adalah banyak channel; bit-size adalah lebar setiap channel.
+11. (5,8).
+12. Tidak; float32 menginterpretasikan sebagai 1.0, integer membaca pola lain.
+13. Memilih nilai dari predecessor aktual.
+14. Tidak dalam diamond biasa.
+15. Daftar sumber phi dan semua struktur control flow/metadata terkait.
+16. Tidak; pasangan predecessor dan nilai bisa keliru.
+17. store atau barrier.
+18. Tidak.
+19. Store dapat mengubah nilai yang dibaca.
+20. Tidak.
+21. Implicit menggunakan derivative/aturan sampling yang relevan; explicit membawa nilai atau informasi LOD/gradient eksplisit sesuai operasi.
+22. Memastikan analisis yang diperlukan tersedia dan menghitung ulang apabila stale.
+23. Melaporkan progress sambil mempertahankan hanya metadata yang sah bila terjadi perubahan.
+24. {block,dom}.
+25. Tidak.
+26. Dependensi dan titik hidup nilai dapat berubah.
+27. Tidak, kecuali telah dibuktikan metadata tetap benar dan struktur terkait dipertahankan.
+28. $(252+9)\bmod256=5$.
+29. Tidak; bit-size dan float controls dapat mengubah hasil.
+30. Menemukan dan membuang instruksi yang tidak diperlukan bagi operasi yang harus dipertahankan.
+31. Tidak.
+32. Setiap definisi mungkin mempunyai use dari siklus itu sendiri walaupun tidak terhubung dengan root penting.
+33. Mengganti penggunaan copy dengan definisi sumber yang ekuivalen.
+34. Komponen y dari a, yaitu 6.
+35. Menggunakan kembali komputasi ekuivalen yang sah.
+36. Tidak; operand, bentuk, flag, efek dan dominance perlu diperhatikan.
+37. Lowering mengubah bentuk agar sesuai tahap/target; optimasi memperbaiki metrik dengan menjaga kontrak.
+38. Tidak, hanya stabil terhadap transformasi yang digunakan.
+39. Scheduler dapat berhenti terlalu dini dan analisis basi dianggap valid.
+40. Validasi before/after, invariant hasil transformasi, dan kesesuaian efek/semantik yang ditargetkan.
+
+#### Evaluasi mandiri
+
+1. Jelaskan mengapa nir_def dan nir_src tidak boleh diperlakukan sekadar integer ID. Apa yang harus dilakukan saat mengganti seluruh penggunaan definisi v dengan w?
+2. Pada vector a=(2,5,8), mov b memilih komponen (2,0). Pengguna c membaca b dengan swizzle (1,0). Tentukan pemilihan langsung dari a sesudah copy propagation.
+3. Graf memiliki s→p,q, p→j, q→j. Definisi t hanya di p dan phi di j memilih t atau u dari q. Bolehkah mengganti phi dengan t? Bagaimana perubahan jika q benar-benar tak lagi predecessor?
+4. Pass mengubah bentuk ALU dan use-list, tetapi tidak mengubah CFG. Sebelumnya valid metadata adalah dominance, block index, live defs dan instr index. Mana yang perlu ditinjau dan apa alasan?
+5. Model linear memiliki a=const 250, b=const 13, c=add a,b modular 8-bit, d=copy c, e=const 99, store d. Susun hasil folding, copy propagation dan DCE. Apa keadaan memori akhir?
+6. Ada load x, store 9, load y pada alamat yang sama. Sebuah CSE tanpa analisis memori menyamakan x dan y. Berikan keadaan awal yang membuktikan transform salah.
+7. Dua add x,y sama berada pada branch terpisah. Jelaskan mengapa mengganti salah satunya dengan definisi dari cabang lain bisa invalid. Sebutkan transform alternatif dan prasyarat yang belum terbukti.
+8. Suatu lowering menambah tiga instruksi menggantikan satu operasi yang tidak didukung target. Apakah diterima? Apa yang harus diuji?
+9. Pass A mengubah X menjadi Y, pass B mengubah Y menjadi X; keduanya melaporkan progress true. Jelaskan masalah pengulangan dan rancangan pencegahan.
+10. Buat rencana test unit untuk constant folding yang hasilnya dipakai store. Pisahkan assertion terhadap progress, semantik output, dan validitas struktur. Mengapa expected-string update harus diperiksa?
+
+#### Pembahasan evaluasi
+
+**1.** nir_def mempunyai daftar use dan bentuk nilai, nir_src terkait pemakai serta source aktual. Mengganti v dengan w membutuhkan bentuk nilai dan dominance yang sah, lalu helper rewrite yang memperbarui semua use terkait. Validasi sesudahnya penting. Jangan menulis pointer langsung tanpa membereskan hubungan data.
+
+**2.** b=(8,2), sehingga c memakai (2,8). Pemilihan langsung dari a ialah (0,2). Swizzle gabungan harus dihitung, bukan dibuang.
+
+**3.** Tidak, karena jalur q tidak memperoleh definisi t. Phi harus tetap memilih berdasarkan predecessor. Jika q benar-benar dihapus dari CFG dan j hanya dapat dicapai melalui p, sumber phi yang berkaitan dengan q perlu dibuang dengan helper yang sesuai. Phi satu sumber kemudian bisa disederhanakan bila syarat dominance/IR terpenuhi.
+
+**4.** Dominance dan block index bisa dipertahankan bila CFG dan indeks blok tetap benar. Live defs harus dinilai ulang karena definisi/use berubah. Instr index perlu ditinjau bila posisi atau jumlah instruksi berubah. Jangan memakai nir_metadata_control_flow sebagai klaim bahwa liveness juga valid.
+
+**5.** c menghasilkan $(250+13)\bmod256=7$. Semua penggunaan d dapat diarahkan ke konstanta 7. a,b,d,e yang tidak lagi diperlukan dapat dibuang, menyisakan definisi 7 dan store. Memori akhir 7.
+
+**6.** Misal isi awal 4. Load x menghasilkan 4, store mengganti isi menjadi 9, load y harus menghasilkan 9. Jika y diganti x, hasilnya 4. Kesamaan alamat tidak cukup untuk menjamin kesamaan nilai sepanjang efek intervening.
+
+**7.** Definisi dari kiri tidak selalu tersedia pada jalur kanan; dominasi gagal. Hoisting komputasi ke dominator bersama mungkin memungkinkan kedua jalur memakai satu definisi. Itu memerlukan operand tersedia di titik baru, operasi boleh dijalankan pada jalur tambahan, dan efek, kontrol, precision serta syarat lain dipertahankan.
+
+**8.** Bisa diterima bila menjadikan operasi legal menurut target dan menjaga semantik, walaupun jumlah bertambah. Uji legalitas bentuk output, bit-size, efek, dan hasil teramati. Ukur biaya jika kinerja menjadi tujuan; jumlah instruksi bukan satu-satunya metrik.
+
+**9.** Putaran penuh kembali ke X tetapi kedua pass selalu melaporkan perubahan. Scheduler yang hanya mengandalkan progress dapat berulang. Tentukan bentuk kanonik, urutan pass yang mencegah pembalikan terus-menerus, atau ukuran terminasi dan batas iterasi yang sah. Jangan menekan progress menjadi false apabila perubahan sungguh terjadi.
+
+**10.** Buat dua konstanta dan operasi add yang nilai hasilnya disimpan ke output sah. Validasi shader sebelum pass. Assert pass melaporkan progress ketika folding memang dilakukan. Sesudah pass pastikan sumber store adalah konstanta yang benar dan jumlah efek store tetap. Jalankan validator lagi. Jika expected string berubah, tinjau mengapa; perubahan baseline dapat menyembunyikan hasil salah walaupun test baru hijau.
+
+#### Jejak sumber aktual dan batas
+
+**K57 Mesa 26.2.4**, signed tag object 3c479d6ab629eb9f6e2219fc77173058798e9795 menuju commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. Source bytes aktual diperoleh melalui chaotic-cx/mesa-mirror pada commit yang sama. Verifikasi silang archive upstream merupakan gate terpisah.
+
+- [src/compiler/nir/nir.h](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir.h), blob 584cf3e7abca5f3df3ebb6b6fc5f26522b218e95, nir_shader, nir_function, nir_function_impl, nir_block, nir_def, nir_src, nir_alu_instr, nir_phi_instr, nir_intrinsic_instr, nir_tex_instr, nir_src_rewrite, nir_def_rewrite_uses, metadata flags dan NIR_PASS.
+- [src/compiler/nir/nir_metadata.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_metadata.c), blob 3ba7337e44b017e80d835e8ef8f957c0469adf4a, nir_metadata_require, nir_progress dan debug validation flag. [nir_validate.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_validate.c), blob de6b6a5ad23f3eb27917eaed959cf281c4964be9, validate_phi_instr dan validate_src_dominance.
+- [nir_opt_constant_folding.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_opt_constant_folding.c), blob 07d8b5f80d7e1f2252782158675b8fe7092884c3, const_value_for_alu, nir_opt_constant_folding; [nir_opt_dce.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_opt_dce.c), blob b83133afd1dc46d5da500451e458a86d078539fa, algoritma liveness, intrinsic flags, nir_opt_dce_impl, nir_opt_dce.
+- [nir_opt_copy_propagate.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_opt_copy_propagate.c), blob b5eb0e7121c26e9a8391377e340d02de72b53e98, copy_propagate_alu, nir_opt_copy_prop_impl; [nir_opt_cse.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_opt_cse.c), blob a209ef27c8ca9582f7e2fce763f8a1aefeb9df27, nir_opt_cse_impl; [nir_instr_set.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/nir_instr_set.c), blob c14b9bc38252a8afdc933798fb79ab55dddbf8a0, instr_can_rewrite, nir_instr_set_add_or_rewrite.
+- [src/amd/vulkan/radv_shader.c](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/amd/vulkan/radv_shader.c), blob a60972a110a4fee8bf6c6fc07d00f2aa81e7c974, radv_optimize_nir dan radv_optimize_nir_algebraic_early sebagai contoh scheduler yang spesifik.
+- [src/compiler/nir/tests/nir_test.h](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/tests/nir_test.h), blob b7f8ecb08afdb808e79cde747690bd74093bdb93, nir_test, check_nir_string; [tests/dce_tests.cpp](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/tests/dce_tests.cpp), blob f54d6735938e3f752fcea5a7eec7e1a725282a95, return_before_loop; [src/compiler/nir/meson.build](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/src/compiler/nir/meson.build), blob 1218a50144d969e4603632a2cdacd128d61445df, nir_tests.
+- Dokumentasi official NIR yang diperiksa: [ALU](https://docs.mesa3d.org/nir/alu.html), pinned docs/nir/alu.rst blob 19e63280e13dbae84b55da96d3988c73d8bae8a9; [Texture Instructions](https://docs.mesa3d.org/nir/tex.html), docs/nir/tex.rst blob a21330fd68292eea11cb5628d811f3428c203ef4; [Unit testing](https://docs.mesa3d.org/nir/unit-testing.html), docs/nir/unit-testing.rst blob 6df529a07b201c281a9fee76ceb545cfa240076b. Bagian source dan docs dikutip berdasarkan pembacaan aktual simbol yang disebut, bukan seluruh repo.
+
+K55 SPIR-V dan K54 Vulkan adalah konteks semantik shader yang dibahas pada bab sebelumnya. Optimasi NIR harus mempertahankan kontrak environment yang dipakai, bukan hanya menyederhanakan bentuk teks IR.
+
+Semua contoh dan soal adalah orisinal. Program Python adalah model pembelajaran yang dapat diuji tanpa Mesa. Sketsa gtest merupakan contoh untuk pengembangan lokal yang belum dibangun/dijalankan. Tidak mengklaim Mesa test suite, shader compiler atau GPU sudah diverifikasi oleh fixture tersebut.
+
+### Bab 6.1 A — Backend shader, register dan scheduling
+
+Kita sudah mengenal SPIR-V dan NIR. Kini kita mengikuti perubahan sebuah shader dari representasi compiler menuju instruksi target. Bab ini tidak mengasumsikan semua driver Mesa memakai backend yang sama.
+
+Sumber K57 dikunci pada rilis mesa-26.2.4: tag object 3c479d6ab629eb9f6e2219fc77173058798e9795, commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. Source diperiksa pada commit tersebut melalui mirror transport; upstream resmi https://gitlab.freedesktop.org/mesa/mesa . Blob Git di akhir mencatat identitas file yang diperiksa.
+
+#### MDE06.01 — Shader stage dan pipeline backend
+
+Shader stage adalah tahapan program dalam pipeline. Vertex stage menghasilkan informasi per vertex, fragment stage menangani fragment sesuai aturan rasterisasi; compute shader memproses invocations dalam workgroup. Backend harus mematuhi input-output, builtin, descriptor, dan semantik stage tersebut.
+
+Backend berarti bagian akhir compiler yang membawa IR menuju target. Secara umum, frontend menerjemahkan bahasa sumber atau SPIR-V; NIR menjalani transformasi dan analisis; backend memilih instruksi target, menetapkan register, menjadwalkan operasi dan mengeluarkan kode. Urutan ini bukan satu standar baku bagi semua backend.
+
+Contoh nyata: driver RADV pada konfigurasi ACO dapat memanggil aco_compile_shader dari radv_shader.c. Di aco_interface.cpp, fungsi itu menjalankan select_program, postprocess, emit_program dan pembuatan binary melalui callback. Di postprocess aktual, proses meliputi dominator/SSA repair, lowering phi, optimisasi, exec mask, liveness, spill, scheduling, register allocation, lowering ke instruksi hardware, scheduling tertentu lagi, dan insertion waitcnt/NOP. Urutan terperinci penting saat mencari pass yang merusak semantics.
+
+Jangan menganggap ACO menghasilkan LLVM IR hanya karena variabel lokal di aco_interface.cpp bernama llvm_ir: jalur record_ir mengisi string dengan aco_print_program. LLVM backend merupakan jalur lain pada konfigurasi tertentu. LLVMpipe CPU juga berbeda dari ACO untuk GPU AMD.
+
+Epistemologi: urutan tadi merupakan fakta source pada revisi terkunci, bukan kontrak Vulkan atau jaminan urutan di rilis lain. Kode aktual mungkin mengambil cabang yang berbeda tergantung stage dan opsi.
+
+#### MDE06.02 — NIR lowering ke backend IR
+
+Lowering (menurunkan) memperjelas operasi pada tingkat representasi lebih dekat ke target. Misalnya builtin tingkat tinggi, address calculation, subgroup operation atau IO stage dapat diterjemahkan ke bentuk yang didukung target.
+
+NIR memakai nilai SSA dan tipe/ukuran komponen, termasuk ALU, intrinsic, phi dan control flow. Backend IR dapat memiliki temporary dengan register class, pseudo-instruction, mask eksekusi dan operasi target. Lowering tidak boleh sembarang mengubah rounding, side effect atau ordering.
+
+Contoh model: operasi clamp integer x ke [0,7] dapat diterjemahkan menjadi max(x,0) kemudian min(hasil,7). Ini ekuivalen untuk integer dalam domain dengan ordering biasa. Jika operasi floating dapat menjumpai NaN atau signed zero, pilih instruksi yang benar-benar sesuai kontrak clamp tersebut.
+
+Dalam ACO source instruction_selection/aco_select_nir.cpp, visit_block memproses phi dan mendispatch berdasarkan jenis instruksi NIR, termasuk ALU. Phi diterjemahkan ke pseudo-instruction yang mempertahankan relasi predecessor; backend kemudian menangani phi lowering. Bentuk pseudo belum instruksi yang langsung dijalankan.
+
+Lowering bit-width juga perlu hati-hati. Menghitung penjumlahan u8 menggunakan u32 lalu mask 0xff ekuivalen modulo 256, tetapi penggeseran atau pembandingan signed butuh konversi yang sesuai. Tidak semua operasi yang diturunkan dari SPIR-V memiliki semantik yang sama dengan operator C signed.
+
+#### MDE06.03 — Instruction selection
+
+Instruction selection memilih urutan instruksi target atau pseudo yang merealisasikan operasi IR. Satu operasi IR dapat menjadi satu atau beberapa instruksi bergantung generasi GPU, lebar data, sifat uniform/divergent, register class dan operand constraints.
+
+Contoh source pin: case nir_op_iadd di aco_select_nir_alu.cpp berisi pemilihan berbeda untuk destination register scalar s1 serta varian vector berdasarkan lebar dan gfx_level (misalnya s_add_u32, v_add_u16 pada kondisi tertentu). Ini ilustrasi konkret bahwa kata iadd tidak menentukan satu opcode universal.
+
+Uniform value adalah nilai yang sama pada seluruh lane yang relevan, bukan sekadar konstanta compile time. Backend dapat menempatkan beberapa nilai uniform pada scalar register. Divergent value dapat berbeda per lane, sehingga representasi vector atau mekanisme lain diperlukan. Pemilihan register kelas juga terkait operasi dan aturan hardware, bukan hanya hasil analisis divergence.
+
+Pseudo model u8: target ADD8 dapat melakukan (a+b) modulo 256. Bila target hanya ADD32, lakukan operasi lebih lebar lalu mask. Jika a=250,b=10, hasil 4. Kedua cara harus dibandingkan pada seluruh input u8. Penggunaan opcode lebih sedikit bukan bukti hasil lebih cepat; throughput, latency, dependency dan eksekusi lane juga berpengaruh.
+
+#### MDE06.04 — Register, liveness dan spilling
+
+Register adalah tempat penyimpanan kecil yang dapat diakses instruksi target. Register virtual menyatakan temporary di IR sebelum pemilihan register fisik. Liveness (kehidupan nilai) menyatakan apakah nilai masih akan digunakan sebelum didefinisikan ulang menurut alur kontrol.
+
+Pada satu basic block, telusuri instruksi ke belakang. Jika instruksi mendefinisikan d dan menggunakan U:
+
+```math
+\operatorname{LiveBefore}=
+(\operatorname{LiveAfter}\setminus\{d\})\cup U
+```
+
+Untuk CFG diperlukan analisis aliran data fixed point dengan treatment phi pada edge pendahulu. Nilai live di jalur A tidak otomatis live di seluruh jalur; perhitungan harus mempertimbangkan alur yang benar.
+
+Contoh SSA:
+
+```text
+p = load A
+q = load B
+r = add p,q
+s = mul r,3
+store s
+```
+
+Sebelum add, p dan q live. Sesudah add, r live. Register yang menyimpan p bisa dipakai ulang setelah penggunaan terakhir, jika aturan operand fisik mengizinkan. Jumlah live temporary sederhana adalah indikator tekanan, bukan jumlah register pasti: tipe lebar, fixed register, alignment dan register class memengaruhi kebutuhan.
+
+Spilling menyimpan nilai yang tak bisa terus berada di register ke lokasi storage lain dan memuatnya kembali sebelum digunakan. Rematerialization kadang lebih murah daripada store+load bila nilai mudah dihitung ulang. GPU scratch access dapat mahal; backend juga dapat memakai strategi berbeda tergantung register class/hardware.
+
+Pada source ACO live_var_analysis, implementasi memproses live temp per block ke belakang dan memperhitungkan register demand serta precolored operand. aco_spill.cpp memakai limit berdasarkan min_waves, mencatat spilled registers dan scratch bytes; aco_register_allocation.cpp mengatur register file, phi, bounds SGPR/VGPR dan constraints. Ini jauh lebih kompleks daripada interval coloring linear.
+
+#### MDE06.05 — Scheduling dan tradeoff occupancy
+
+Instruction scheduling menyusun urutan instruksi sambil menjaga data dependence dan side effect. DAG dependency menyatakan instruksi mana harus mendahului instruksi lain. Hazard memori, barrier, kontrol, dan target constraints perlu ikut.
+
+Contoh load A latency 4 cycle (asumsi model), load B independen juga 4. Jika instruksi tunggal issue per cycle, issue A di cycle 0 dan B di cycle 1, hasil tersedia cycle 4 dan 5, add pertama boleh cycle 5. Menunggu load A selesai sebelum issue B menunda B ke cycle 4, add baru cycle 8. Ini model ideal, bukan pengukuran GPU.
+
+Occupancy adalah jumlah wave/subgroup aktif relatif terhadap kapasitas eksekusi yang relevan. Jika sebuah model register file memberi budget 512 slot dan setiap resident wave membutuhkan 80 slot, batas register saja floor(512/80)=6 wave. Jika hardware limit 8, batas model min(8,6)=6. Shared memory, jumlah workgroup, granularitas allocation, SGPR, dan batas target lain dapat menurunkannya.
+
+Meningkatkan instruction-level parallelism dapat memperpanjang live range; lebih banyak register per wave bisa menurunkan occupancy. ACO schedule_program pada pin menghitung demand, fixed register demand, wave minimum dan tradeoff untuk memperbaiki scheduling dengan sebagian tambahan VGPR. Tidak ada aturan bahwa occupancy tertinggi selalu tercepat.
+
+##### Praktikum: model backend CPU
+
+Fixture ini orisinal, bukan compiler Mesa. Ia merealisasikan operasi add modulo 256 dengan target lebih lebar dan menghitung live set untuk straight-line SSA serta schedule dependency kecil. Operand register reuse di dalam satu instruksi tidak dimodelkan.
+
+<!-- python-test: mde06-backend-model -->
+```python
+from itertools import product
+def narrow_add(a,b): return (a+b)&255
+def oracle(a,b):
+    total=a+b
+    return total-256 if total>=256 else total
+for a,b in product(range(256),repeat=2):
+    assert narrow_add(a,b)==oracle(a,b)
+
+prog=[("p",()),("q",()),("r",("p","q")),
+      ("s",("r",)),(None,("s",))]
+def liveness(program):
+    live=set()
+    result=[]
+    for d,uses in reversed(program):
+        after=frozenset(live)
+        if d is not None:live.discard(d)
+        live.update(uses)
+        result.append((frozenset(live),after))
+    return list(reversed(result))
+assert liveness(prog)==[
+    (frozenset(),frozenset({"p"})),
+    (frozenset({"p"}),frozenset({"p","q"})),
+    (frozenset({"p","q"}),frozenset({"r"})),
+    (frozenset({"r"}),frozenset({"s"})),
+    (frozenset({"s"}),frozenset())]
+assert max(len(s) for pair in liveness(prog) for s in pair)==2
+
+# Units: integer issue cycles, one issue per cycle; dependencies
+# must complete before the consumer issues.
+def schedule(order, deps, latency):
+    ready={}; issue={}
+    current=0
+    for op in order:
+        earliest=max([current]+[ready[d] for d in deps[op]])
+        issue[op]=earliest
+        ready[op]=earliest+latency[op]
+        current=earliest+1
+    return issue,ready
+d={"loadA":[],"loadB":[],"add":["loadA","loadB"]}
+lat={"loadA":4,"loadB":4,"add":1}
+i,r=schedule(["loadA","loadB","add"],d,lat)
+assert i=={"loadA":0,"loadB":1,"add":5} and r["add"]==6
+# Explicit extra dependency serializes loads in this alternative model.
+d2={**d,"loadB":["loadA"]}
+i2,r2=schedule(["loadA","loadB","add"],d2,lat)
+assert i2["loadB"]==4 and i2["add"]==8
+assert min(8,512//80)==6
+assert min(8,512//64)==8
+```
+
+Uji 65.536 pasangan u8 terhadap pengurangan modular independen, live set persis, dan jadwal ideal. Model belum CFG/phi edge, belum register allocator nyata, belum GPU instruction scheduling, belum pengukuran.
+
+##### Locator source K57
+
+Semua di official URL pattern https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/ diikuti path:
+
+- src/amd/vulkan/radv_shader.c (blob a60972a110a4fee8bf6c6fc07d00f2aa81e7c974), aco_compile_shader call, subgroup lowering.
+- src/amd/compiler/aco_interface.cpp (84a56cad109cf54cbf6bd91d37f43616c8cf60fe), aco_compile_shader, aco_postprocess_shader.
+- src/amd/compiler/instruction_selection/aco_select_nir.cpp (a12f44c9c1403d8f5f44ec30683b808c6f284e21), visit_block, visit_phi.
+- src/amd/compiler/instruction_selection/aco_select_nir_alu.cpp (d509130f4d8ce69362ceabf5fcc9539a1a5a3c04), visit_alu_instr case nir_op_iadd.
+- src/amd/compiler/aco_live_var_analysis.cpp (3d89f0db35c8bdbb5f78cfbba33f22ed3f75f811), process_live_temps_per_block/live_var_analysis.
+- src/amd/compiler/aco_spill.cpp (3e238f1d97b97849afd68d6ccbc7e1ae49996c22), spill and register limits.
+- src/amd/compiler/aco_register_allocation.cpp (50bf1bc1550737e7e865f690c7ca5941235af71b), register_allocation and get_reg_bounds.
+- src/amd/compiler/aco_scheduler.cpp (a27c904b6589fcfd28276cbb8008f4d4a98ea219), schedule_program.
+
+
+#### Latihan bertahap
+
+**L1.** Apa shader stage?
+
+**L2.** Apa backend?
+
+**L3.** Apakah seluruh Mesa memakai ACO?
+
+**L4.** RADV konfigurasi ACO memanggil apa?
+
+**L5.** Apakah variabel llvm_ir ACO membuktikan LLVM IR?
+
+**L6.** Apa lowering?
+
+**L7.** Pseudo instruction langsung executable?
+
+**L8.** Clamp integer [0,7] untuk x=9?
+
+**L9.** Clamp untuk x=-3?
+
+**L10.** Apakah lowering floating boleh mengubah NaN/signed zero?
+
+**L11.** Instruction selection memilih apa?
+
+**L12.** Apa uniform value?
+
+**L13.** Divergent berarti apa?
+
+**L14.** 250+10 modulo 256?
+
+**L15.** 255+1 modulo 256?
+
+**L16.** Apakah opcode iadd selalu satu instruksi target?
+
+**L17.** SGPR/VGPR berkaitan dengan apa?
+
+**L18.** Apa virtual register?
+
+**L19.** Apa liveness?
+
+**L20.** LiveAfter={r}, d=r, U={p,q}; LiveBefore?
+
+**L21.** LiveAfter={s}, d=s, U={r}; LiveBefore?
+
+**L22.** Mengapa CFG memerlukan fixed point?
+
+**L23.** Phi uses dikaitkan dengan apa?
+
+**L24.** Apa spilling?
+
+**L25.** Apa rematerialization?
+
+**L26.** Apakah semua live temporary sama dengan satu register?
+
+**L27.** Apa precolored operand?
+
+**L28.** Apa scheduling?
+
+**L29.** Load A issue0 latency4; ready?
+
+**L30.** Load B issue1 latency4; ready?
+
+**L31.** Add memakai keduanya paling awal?
+
+**L32.** Jika B baru issue4?
+
+**L33.** Apa occupancy?
+
+**L34.** Budget512, cost80/wave, max8?
+
+**L35.** Budget512, cost64/wave, max8?
+
+**L36.** Apa batas occupancy selain register?
+
+**L37.** Apakah scheduling dapat meningkatkan pressure?
+
+**L38.** Apakah occupancy tertinggi selalu optimal?
+
+**L39.** Apakah fixture mengeluarkan ISA GPU?
+
+**L40.** Apa yang diuji exhaustive?
+
+#### Evaluasi mandiri
+
+**E1.** Uraikan pipeline ACO pinned dari selection sampai binary.
+
+**E2.** Mengapa nama lokal llvm_ir tidak cukup untuk mengidentifikasi IR?
+
+**E3.** Buktikan low8 dari add32 pada input u8 sama modulo256.
+
+**E4.** LiveAfter={a,c}, d=c, U={b}. LiveBefore?
+
+**E5.** Trace x=load; y=load; z=add x,y; store z. Peak live set?
+
+**E6.** Mengapa peak live 2 bukan jaminan RA hanya dua register?
+
+**E7.** Load A issue0 latency3, B issue1 latency6, consumer latency2. Earliest issue/ready?
+
+**E8.** Budget1024 slots, wave cost150, capacity8. Bound?
+
+**E9.** Perbandingan schedule X peak64 slot/wave dan Y peak80 pada budget512, limit8. Kesimpulan?
+
+**E10.** Bagaimana menilai optimisasi backend nyata?
+
+#### Solusi latihan
+
+**L1.** Tahapan shader dengan kontrak input-output tertentu.
+
+**L2.** Bagian compiler yang menghasilkan representasi target.
+
+**L3.** Tidak.
+
+**L4.** aco_compile_shader.
+
+**L5.** Tidak; inspect record_ir yang memakai aco_print_program.
+
+**L6.** Transformasi operasi menuju bentuk lebih eksplisit/dekat target.
+
+**L7.** Tidak selalu; perlu lowering/encoding.
+
+**L8.** 7.
+
+**L9.** 0.
+
+**L10.** Tidak jika semantik menuntut preservasi.
+
+**L11.** Instruksi atau urutan target yang merealisasikan operasi IR.
+
+**L12.** Nilai sama di lane relevan.
+
+**L13.** Nilai dapat berbeda per lane.
+
+**L14.** 4.
+
+**L15.** 0.
+
+**L16.** Tidak; width, target, class dan operand memengaruhi.
+
+**L17.** Kelas register scalar/vector target AMD.
+
+**L18.** Temporary compiler sebelum penetapan lokasi fisik.
+
+**L19.** Nilai mungkin masih diperlukan sebelum redefinisi.
+
+**L20.** {p,q}.
+
+**L21.** {r}.
+
+**L22.** Info hidup bergantung successor dan loop.
+
+**L23.** Edge predecessor yang memasok operand.
+
+**L24.** Menyimpan nilai di luar register lalu reload.
+
+**L25.** Menghitung ulang nilai yang murah daripada menyimpan/memuat.
+
+**L26.** Tidak.
+
+**L27.** Operand yang memiliki register fisik tertentu.
+
+**L28.** Mengurutkan instruksi dengan constraints dependensi.
+
+**L29.** Cycle4.
+
+**L30.** Cycle5.
+
+**L31.** Cycle5.
+
+**L32.** Ready8; add issue8.
+
+**L33.** Kapasitas eksekusi yang ditempati wave/workgroup menurut metrik target.
+
+**L34.** 6 wave.
+
+**L35.** 8 wave.
+
+**L36.** Shared memory, hardware, workgroup, granularitas dan lainnya.
+
+**L37.** Ya.
+
+**L38.** Tidak; ILP, latency dan spill juga penting.
+
+**L39.** Tidak.
+
+**L40.** 65.536 pasangan penjumlahan u8 modulo.
+
+#### Solusi evaluasi
+
+**E1.** Select_program; postprocess dominator/SSA/phi/opt/exec mask/liveness/spill/scheduling/RA/hardware lowering/wait; emit_program dan callback binary. Cabang opsi bervariasi.
+
+**E2.** Harus periksa producer; record_ir menggunakan aco_print_program sehingga nama string tidak mendefinisikan format.
+
+**E3.** a+b∈[0,510], mask low8 memberi residu modulo256; jika ≥256, kurangi256.
+
+**E4.** {a,b}.
+
+**E5.** Sesudah y/sebelum add {x,y}, peak2.
+
+**E6.** Fixed operands, width, alignment, alias, constraints dan reuse instruction dapat mengubah kebutuhan.
+
+**E7.** A ready3, B ready7, consumer issue7, ready9.
+
+**E8.** floor(1024/150)=6; min(8,6)=6.
+
+**E9.** Bound X8, Y6; performa akhir belum diketahui karena ILP, memory dan spill.
+
+**E10.** Bandingkan output benar, ISA/register/spill stats, build/driver/target flags dan pengukuran workload identik.
+
+### Bab 6.1 B — Semantik shader, specialization dan pipeline cache
+
+#### MDE06.06 — Subgroup, floating-point dan semantik memori
+
+Subgroup adalah kelompok invocation yang dapat melakukan operasi kolektif sesuai kemampuan yang dilaporkan perangkat dan konfigurasi pipeline. Subgroup bukan selalu workgroup penuh, dan ukurannya tidak harus 32. Wave adalah istilah eksekusi tertentu pada arsitektur AMD; kernel/driver lain menggunakan istilah berbeda.
+
+Ballot mengodekan predicate per lane menjadi bitmask. Shuffle memungkinkan pengambilan nilai dari invocation lain sesuai kontrak operasi. Bila hanya tiga lane aktif dari empat, mask hasil ballot untuk kondisi benar di lane 0 dan 2 adalah bit 0 dan 2 saja, jika dua lane itu aktif. Jangan membaca hasil shuffle dari lane yang tidak terdefinisi menurut aturan operasi.
+
+Pada source RADV radv_shader.c, NIR pass nir_lower_subgroups diberi parameter subgroup_size dari nir->info.api_subgroup_size dan beberapa pilihan lowering tergantung target dan LLVM/ACO. Ini bukti configurable behavior, bukan jaminan ukuran subgroup tertentu pada semua GPU.
+
+Floating point memiliki mode rounding, denormals, NaN, infinity dan signed zero. Kontrak SPIR-V serta Vulkan float controls menentukan kebebasan yang tersedia. Contoh aritmetika finite: (10^20 + (-10^20)) + 3 menghasilkan 3 pada model floating presisi biasa, sedangkan 10^20 + ((-10^20) + 3) dapat menghasilkan nol karena 3 hilang dalam pembulatan. Transformasi reassociation tidak otomatis sah untuk semua mode.
+
+FMA dapat menghasilkan hasil berbeda dari mul lalu add karena membulatkan sekali, bukan dua kali. Compiler harus menghormati batas contraction, decoration dan float controls yang relevan, bukan menerapkan fast-math sepihak. ACO postprocess pinned memanggil insert_fp_mode jika program membutuhkan insertion, serta insert_waitcnt untuk kebutuhan target; tidak berarti setiap shader memerlukan semua langkah identik.
+
+Memory semantics mencakup ordering, scope, availability/visibility dan atomic. Penjadwalan ulang store dan load yang berhubungan dapat mengubah hasil yang diizinkan. Barrier workgroup, subgroup collective, atomic dan pipeline barrier bukan substitusi otomatis. Barrier shader harus mengikuti aturan control-flow dan scope; jangan menambahkan atau menghapus secara spekulatif.
+
+IR verifier dan validation layer membantu memeriksa bentuk/kontrak, tetapi tidak membuktikan semua pengurutan GPU benar. Uji race pada shader dengan program valid dan oracle, bukan mengharapkan hasil pasti dari data race.
+
+#### MDE06.07 — Specialization, linking dan pipeline key
+
+Specialization constant memungkinkan konfigurasi tertentu dibaca saat pembuatan pipeline tanpa mengubah kode sumber shader. Contoh constant_id=7 memilih jumlah langkah tetap 4 atau 8. Nilai specialization berbeda dapat menghasilkan program berbeda. Jika backend menghilangkan cabang bergantung konstanta, cache tanpa nilai tersebut berpotensi mengembalikan kode salah.
+
+Linking menyatukan informasi antar stage dan interface. Misalnya vertex output location 2 yang dibaca fragment harus sesuai aturan interface yang berlaku. Optimisasi antar-stage mungkin menghapus output yang tidak dipakai atau memilih layout internal. Library pipeline dan link-time optimization mempunyai syarat tersendiri; kode shader sama belum tentu cukup untuk kompatibilitas pipeline.
+
+Pipeline key merupakan representasi input relevan untuk hasil kompilasi atau objek pipeline. Key berbeda berdasarkan lapisan: stage cache, IR cache, shader binary cache, dan pipeline cache dapat memakai field berbeda.
+
+Pada pin, vk_pipeline_shader_stage_to_nir dalam vk_pipeline.c mengirim SPIR-V, stage, pName dan pSpecializationInfo ke vk_spirv_to_nir. Fungsi vk_pipeline_hash_shader_stage_blake3 menggabungkan flags tertentu, stage, hash module atau module identifier, robustness state jika ada, entry point, map entry specialization dan data, descriptor heap mapping bila ada, serta required subgroup size. Ini bukan daftar lengkap semua key backend.
+
+RADV radv_hash_graphics_spirv_to_nir juga menggabungkan stage key, options, shader hash serta informasi layout set yang tersedia. radv_pipeline_graphics.c menggunakan cache NIR untuk tahap tertentu dan membedakan fast-linking serta retained shaders. Jadi key stage NIR, key backend dan pipeline hash merupakan tingkat yang berbeda.
+
+**Prinsip desain:** data yang memengaruhi hasil harus berada dalam domain identitas key atau dijamin sama oleh konteks cache. Jangan hash pointer alamat proses, padding tanpa nilai pasti atau seluruh struct dari pengguna secara buta. Key canonical perlu encoding field yang konsisten. Jika keadaan dinamis tidak memengaruhi kompilasi, memasukkannya ke key compiled shader mungkin hanya mengurangi hit; jika berpengaruh, wajib dibedakan.
+
+#### MDE06.08 — Pipeline cache key, versi dan serialisasi
+
+Cache menyimpan hasil kerja yang dapat digunakan ulang. *Serialization* berarti mengubah objek menjadi byte yang dapat disimpan atau dipindahkan, lalu direkonstruksi sesuai skema. Vulkan pipeline cache dapat membantu biaya pembuatan pipeline, tetapi data cache tidak dianggap binary portabel umum.
+
+Mesa runtime vk_pipeline_cache.c mengisi header dengan header size/version, vendor id, device id dan UUID. Fungsi vk_pipeline_cache_load membaca header dan count, menolak overrun atau header yang tidak sama, lalu membaca tipe objek, panjang key dan data dengan alignment. Operasi per tipe melakukan deserialisasi; header yang benar saja tidak membuktikan isi objek valid.
+
+Periksa batas panjang sebelum alokasi/deserialisasi. Data yang terpotong, versi tidak cocok atau key tidak sama harus menghasilkan cache miss/rejection yang aman, bukan eksekusi binary sembarang. Jangan mengimpor cache dari sumber tidak tepercaya.
+
+Cache hit berkontrak equivalence terhadap kompilasi tanpa cache untuk input yang dicakup. Periksa golden output shader, cold/warm run dan invalidation. Perbedaan compiler revision, target feature, driver version atau UUID dapat membuat cache lama tidak cocok; jangan mengedit header untuk memaksa kompatibilitas.
+
+Cache internal driver/disk dan VkPipelineCache milik aplikasi berbeda. Source vk_pipeline_cache.h mencatat weak-reference mode untuk deduplikasi internal serta batasnya. RADV serialisasi pipeline menyimpan referensi hash shader dan data; deserialisasi menolak jika referenced shader gagal diperoleh. Kode runtime cache lock menjaga tabel pada jalur yang relevan, tidak menetapkan semua aturan eksternal sinkronisasi aplikasi.
+
+##### Praktikum: model cache kecil
+
+Ini format teaching orisinal, bukan format VkPipelineCache atau Mesa. Key JSON canonical mencakup target, stage, entrypoint, spec, layout, rounding, compiler. SHA-256 label digunakan sebagai hash deterministik; bukan klaim Mesa memakai SHA-256 pada lokasi tersebut. Byte record mempunyai magic, versi payload, key digest dan panjang payload. Parser menolak trailing data dan ketidaksesuaian key. Digest payload digunakan untuk mendeteksi perubahan tidak disengaja, bukan otentikasi keamanan.
+
+<!-- python-test: mde06-cache-key-model -->
+```python
+import hashlib,json,struct
+def digest(b):return hashlib.sha256(b).digest()
+def key(cfg):
+    return digest(json.dumps(cfg,sort_keys=True,separators=(",",":"),
+                             allow_nan=False).encode("utf-8"))
+base={"target":"toy-32","compiler":"toy-v1","stage":"compute",
+      "entry":"main","spec":{"7":4},"layout":[[0,0,"storage"]],
+      "rounding":"RTE"}
+# Representation of one 32-bit specialization value.
+def compile_model(cfg):
+    n=cfg["spec"]["7"]
+    return struct.pack("<I",n)
+header=struct.Struct("<4sH32sI32s")
+def save(cfg,body):
+    return header.pack(b"DEMO",1,key(cfg),len(body),digest(body))+body
+def load(cfg,record):
+    if len(record)<header.size:return None
+    magic,version,k,n,h=header.unpack_from(record)
+    if magic!=b"DEMO" or version!=1 or k!=key(cfg):return None
+    if n!=len(record)-header.size:return None
+    body=record[header.size:]
+    if digest(body)!=h:return None
+    return body
+body=compile_model(base)
+record=save(base,body)
+assert load(base,record)==body==b"\x04\x00\x00\x00"
+assert key(dict(reversed(list(base.items()))))==key(base)
+for field,value in [("target","toy-64"),("compiler","toy-v2"),
+                    ("stage","vertex"),("entry","other"),
+                    ("spec",{"7":8}),("layout",[[0,1,"storage"]]),
+                    ("rounding","RTZ")]:
+    cfg={**base,field:value}
+    assert key(cfg)!=key(base)
+    assert load(cfg,record) is None
+assert compile_model({**base,"spec":{"7":8}})!=body
+for i in range(len(record)):
+    assert load(base,record[:i]) is None
+assert load(base,record+b"x") is None
+assert load(base,record[:-1]+bytes([1])) is None
+bad_version=bytearray(record)
+bad_version[4]=2
+assert load(base,bad_version) is None
+```
+
+Fixture memeriksa satu format kecil, determinisme field order, perubahan key, truncation setiap prefix, panjang, payload checksum, dan versi. Tidak membuktikan cryptographic security atau parser Mesa. Producer malicious yang dapat menghitung ulang digest tidak dicegah dengan checksum ini.
+
+#### MDE06.09 — Debug, disassembly dan reproduktibilitas
+
+Disassembly berarti menyajikan byte instruksi mesin sebagai mnemonic target. NIR dump memperlihatkan IR yang masih lebih abstrak; ACO dump menunjukkan backend IR; disassembly GPU menampilkan instruksi target. Ketiganya tidak dapat saling menggantikan.
+
+Untuk investigasi shader salah:
+
+1. Simpan shader sumber atau SPIR-V, specialization, pipeline layout/state, GPU/device features serta versi driver dan compiler.
+2. Reproduksi outcome minimal dengan shader valid dan nilai expected. Catat apakah cold/warm cache.
+3. Kumpulkan IR sebelum dan sesudah pass relevan dan disassembly jika driver menyediakan opsi.
+4. Identifikasi transformasi pertama yang tidak sesuai oracle.
+5. Buat regression dengan outcome, bukan hanya string opcode yang mungkin berubah secara sah.
+
+Dokumentasi envvars.rst pinned mencatat RADV_DEBUG flags spirv, nir, ir, asm, shaderstats, preoptir, psocachestats serta stage flags seperti cs/ps. ACO interface source menyediakan dump_preoptir, record_ir, record_asm dan validasi RA tertentu. Opsi dapat bergantung pada build dan rilis.
+
+Contoh diagnostik ilustratif, belum dieksekusi pada mesin ini:
+
+```bash
+RADV_DEBUG=cs,nir,ir,asm,shaderstats ./repro
+```
+
+Berlaku pada RADV dan konfigurasi yang mendukung flag. Jangan menjalankannya pada ICD Lavapipe lalu menyimpulkan tidak ada shader. Dump shader dapat mengandung kode aplikasi sensitif; arsipkan hanya yang diizinkan. Jangan menggunakan skip pass atau fullsync sebagai bukti bug telah diperbaiki; itu alat isolasi, dapat mengubah behavior/performance.
+
+Reproducibility tidak berarti binary dari dua host pasti sama. Pastikan exact source pin, konfigurasi debug/release, cache, target ISA, LLVM version jika digunakan, driver/device properties dan commands. Hasil fungsional yang sama dapat dihasilkan oleh machine code berbeda.
+
+##### Locator K57
+
+Official upstream base https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/ :
+
+- src/amd/vulkan/radv_shader.c blob a60972a110a4fee8bf6c6fc07d00f2aa81e7c974, nir_lower_subgroups.
+- src/amd/compiler/aco_interface.cpp blob 84a56cad109cf54cbf6bd91d37f43616c8cf60fe, insert_fp_mode/waitcnt/dump paths.
+- src/vulkan/runtime/vk_pipeline.c blob 4c06e7db9067394192dd44f554a95f1c161e0855, vk_pipeline_shader_stage_to_nir dan vk_pipeline_hash_shader_stage_blake3.
+- src/amd/vulkan/radv_pipeline_cache.c blob b7b72e4e8841f9ccd6ef56d29efa9247c1a215bb, radv_hash_graphics_spirv_to_nir, radv_pipeline_cache_object_deserialize dan cache stats.
+- src/amd/vulkan/radv_pipeline_graphics.c blob 87f35f86835a00d03538bfad49b10e7a1a27abd6, NIR cache, fast linking, retained shader.
+- src/vulkan/runtime/vk_pipeline_cache.c blob 97f184c1bc700b7900dc6a3f1a4610e2f33dc35a, vk_pipeline_cache_load, lookup, header.
+- src/vulkan/runtime/vk_pipeline_cache.h blob 05f778b1a43d4ae891f50efffca5261238e682b0, struct cache dan weak_ref.
+- docs/envvars.rst blob 068bd192bb268636afe2a2d53a36cba5da1e8a8b, RADV_DEBUG.
+
+
+#### Latihan bertahap
+
+**L1.** Apa subgroup?
+
+**L2.** Subgroup size selalu 32?
+
+**L3.** Ballot lane0,2 true aktif?
+
+**L4.** Apakah shuffle lane tidak aktif selalu valid?
+
+**L5.** Apa float control?
+
+**L6.** Apakah reassociation selalu aman?
+
+**L7.** FMA membulatkan berapa kali pada model fused?
+
+**L8.** Atomic menggantikan semua barrier?
+
+**L9.** Shader barrier scope apa yang perlu dicek?
+
+**L10.** Apa specialization constant?
+
+**L11.** Konstanta 4 vs8 harus dipertimbangkan dalam key?
+
+**L12.** Apa linking stage?
+
+**L13.** Apakah shader code sama menjamin binary pipeline sama?
+
+**L14.** Cache stage dan cache pipeline key identik?
+
+**L15.** Apa entry point?
+
+**L16.** Robustness configuration dapat memengaruhi codegen?
+
+**L17.** Required subgroup size perlu identitas key bila berbeda?
+
+**L18.** Mengapa jangan hash pointer proses?
+
+**L19.** Apakah dynamic state wajib selalu masuk compiled shader key?
+
+**L20.** Apa serialization?
+
+**L21.** Apa fungsi version header?
+
+**L22.** Vulkan pipelineCacheUUID bermakna apa?
+
+**L23.** Header sama menjamin payload valid?
+
+**L24.** Cache byte terpotong?
+
+**L25.** Digest tanpa secret memastikan autentikasi?
+
+**L26.** Cold run vs warm?
+
+**L27.** Hash canonical reorder field JSON?
+
+**L28.** Apakah fixture SHA-256 adalah format Mesa?
+
+**L29.** Apakah driver disk cache sama dengan VkPipelineCache app?
+
+**L30.** Weak-ref cache cocok menggantikan semua app cache?
+
+**L31.** Apa disassembly?
+
+**L32.** Apakah NIR dump machine code?
+
+**L33.** Apa manfaat IR sebelum/ sesudah pass?
+
+**L34.** RADV_DEBUG cocok untuk ICD apa?
+
+**L35.** Skip pass membuat bug hilang berarti fix?
+
+**L36.** Apa manfaat cold/warm comparison?
+
+**L37.** Dua binary berbeda dapat sama secara fungsi?
+
+**L38.** Apa reproduksi minimal?
+
+**L39.** Mengapa jangan blind compare assembly string dalam regression?
+
+**L40.** Apakah source audit sama dengan runtime test?
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan kasus floating reassociation yang menghasilkan beda.
+
+**E2.** Mengapa menghapus barrier shader karena output tampak sama berbahaya?
+
+**E3.** Dua pipeline memiliki SPIR-V sama, local size specialization beda. Mengapa key hanya module hash salah?
+
+**E4.** Key hanya pointer layout. Apa perbaikannya?
+
+**E5.** Sebutkan perbedaan stage key dan pipeline key.
+
+**E6.** Mengapa menaikkan versi format membuat cache miss aman?
+
+**E7.** Berikan test truncation dan tampering untuk format model.
+
+**E8.** Apa perbedaan checksum dan tanda tangan?
+
+**E9.** Rancang investigasi shader output salah hanya warm cache.
+
+**E10.** Mengapa membatasi klaim disassembly ke target dan revisi?
+
+#### Solusi latihan
+
+**L1.** Kelompok invocation untuk operasi kolektif sesuai kemampuan.
+
+**L2.** Tidak.
+
+**L3.** Bit mask 0101 (5).
+
+**L4.** Tidak; periksa semantik operasi.
+
+**L5.** Mode dan aturan evaluasi floating-point yang relevan.
+
+**L6.** Tidak, rounding dapat mengubah hasil.
+
+**L7.** Sekali.
+
+**L8.** Tidak.
+
+**L9.** Execution dan memory scope serta semantics.
+
+**L10.** Nilai yang ditentukan untuk spesialisasi pipeline.
+
+**L11.** Ya jika memengaruhi hasil.
+
+**L12.** Menyelaraskan interface/menggabungkan informasi yang relevan antar stage.
+
+**L13.** Tidak.
+
+**L14.** Tidak, layer berbeda.
+
+**L15.** Fungsi shader yang dipilih saat pipeline creation.
+
+**L16.** Ya.
+
+**L17.** Ya bila memengaruhi hasil.
+
+**L18.** Alamat dapat berubah tanpa perubahan isi semantik.
+
+**L19.** Hanya bila memengaruhi hasil/identitas lapisan cache.
+
+**L20.** Encoding objek ke byte.
+
+**L21.** Menolak format cache yang tidak kompatibel.
+
+**L22.** Identitas kompatibilitas cache menurut device/driver.
+
+**L23.** Tidak.
+
+**L24.** Tolak atau miss aman.
+
+**L25.** Tidak.
+
+**L26.** Cold tanpa hasil cache relevan; warm setelah priming.
+
+**L27.** Pada fixture sama.
+
+**L28.** Tidak.
+
+**L29.** Tidak.
+
+**L30.** Tidak, punya batas internal.
+
+**L31.** Representasi mnemonic machine code.
+
+**L32.** Tidak.
+
+**L33.** Melacak transformasi pertama yang menyimpang.
+
+**L34.** RADV; bukan Lavapipe.
+
+**L35.** Tidak; hanya evidence isolasi.
+
+**L36.** Memisahkan potensi cache dan jalur compile.
+
+**L37.** Ya.
+
+**L38.** Input dan langkah sesingkat mungkin yang memunculkan gejala.
+
+**L39.** Instruction choice dapat berubah sah tanpa perubahan outcome.
+
+**L40.** Tidak.
+
+#### Solusi evaluasi
+
+**E1.** (1e20−1e20)+3 menghasilkan3; 1e20+(−1e20+3) dapat menghasilkan0 dalam presisi biasa.
+
+**E2.** Satu run tidak membuktikan semua ordering valid; memory scope, control flow dan race perlu kontrak.
+
+**E3.** Codegen dan dispatch requirements dapat berubah; cached binary dari konfigurasi lain tidak identik.
+
+**E4.** Representasi canonical layout atau semantic identity yang stabil dan kompatibel.
+
+**E5.** Stage key mencakup input kompilasi stage; pipeline key mencakup kombinasi serta state/linking yang relevan.
+
+**E6.** Reader lama menolak record versi berbeda daripada menginterpretasikan skema yang salah.
+
+**E7.** Potong setiap prefix; tambahkan trailing byte; ubah payload tanpa update digest; semua ditolak.
+
+**E8.** Checksum mendeteksi perubahan tertentu; autentikasi membutuhkan key/trusted signature atau mekanisme sejenis.
+
+**E9.** Bandingkan fresh/warm, exact stage inputs, key/UUID, dumps, invalidation; buat test outcome cold dan warm yang benar.
+
+**E10.** Encoding, instruction selection, features dan debug flags bervariasi; hasil satu target tidak universal.
+
+### Bab 7.1 A — Lavapipe sebagai frontend Vulkan di Gallium
+
+Software Vulkan driver adalah cara menjalankan kontrak Vulkan melalui implementasi perangkat lunak. Di Mesa, Lavapipe dan LLVMpipe bekerja pada lapisan berbeda. Kita akan mengikuti jalur panggilan tanpa menyamakan nama driver Vulkan dengan seluruh backend.
+
+Referensi K57 sama dengan bab sebelumnya: official Mesa 26.2.4, commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. Source dibaca melalui mirror transport; official upstream GitLab path dan blob dicatat di akhir.
+
+#### MDE07.01 — Gallium interface, screen dan context
+
+Interface adalah batas komunikasi antar komponen. Gallium adalah infrastruktur Mesa yang menyediakan abstraksi driver grafik/compute, termasuk interface pipe. Ia bukan Vulkan API dan bukan GPU ISA.
+
+Dokumentasi Gallium membedakan screen dan context:
+
+- pipe_screen berisi layanan dan kemampuan relatif independen dari context, seperti resource creation, format, context creation, limits dan fence.
+- pipe_context menyimpan state operasi rendering/compute, binding, draw, dispatch dan flush.
+- pipe_resource mewakili resource driver yang dikelola melalui aturan lifetime dan referensi.
+
+Screen di sini bukan jendela atau monitor. Context bukan VkDevice secara otomatis. Resource allocation per-screen memungkinkan beberapa context memakai resource screen yang sama sesuai kontrak, tetapi tidak membebaskan sinkronisasi.
+
+Constant State Object (CSO) mengemas state seperti blend/rasterizer, dengan pola create, bind dan delete. State kecil dapat diubah langsung. Gallium juga memiliki set_constant_buffer, set_framebuffer_state, set_vertex_buffers dan operasi lain. Tidak semua implementasi mengaktifkan seluruh capability.
+
+Contoh konseptual: screen S membuat resource R dan dua context C1,C2. C1 bind R sebagai target, C2 sebagai input. Resource yang sama tidak perlu dicopy hanya karena context berbeda. Namun akses baca/tulis yang saling bertentangan memerlukan ordering dan sinkronisasi yang tepat.
+
+Epistemologi: pembagian ini berasal dari interface aktual dan dokumentasi Mesa, bukan definisi Vulkan. Nama fungsi dan struktur berikut dikunci pada source pin.
+
+#### MDE07.02 — Vulkan runtime dan device Lavapipe
+
+ICD (*Installable Client Driver*) menyediakan implementasi API yang dipanggil Vulkan loader. Lavapipe adalah frontend Vulkan yang menggunakan layanan runtime Mesa dan Gallium software backend. LLVMpipe adalah driver Gallium yang menghasilkan kode CPU dengan LLVM. Nama dari vkGetPhysicalDeviceProperties dapat memuat llvmpipe, meskipun API yang digunakan Vulkan.
+
+Jalur tingkat tinggi:
+
+```text
+Vulkan application
+    -> Vulkan loader / optional layers
+    -> Lavapipe ICD
+    -> Vulkan runtime helpers + lvp state/commands
+    -> Gallium pipe_screen / pipe_context
+    -> LLVMpipe CPU backend
+```
+
+Di lvp_device.c pinned, jalur enumerasi physical device memakai software pipe loader, menginisialisasi lvp_physical_device dan menambahkan hasil pada daftar. lvp_CreateDevice mengalokasikan struktur device dan mengisi dispatch table dengan entrypoints, termasuk enqueue commands. lvp_queue_init membuat pipe context dari screen, CSO dan uploader, serta mengaktifkan submit thread runtime.
+
+Perhatikan: diagram menyederhanakan call flow dan tidak mengatakan setiap entrypoint langsung meneruskan satu panggilan Gallium. Driver memelihara state dan dapat menggabungkan beberapa operasi internal.
+
+Device reference adalah handle sesuai aturan Vulkan. Data pointer internal struktur lvp_device tidak boleh diperlakukan sebagai API publik; instance/device destruction dan object lifetime tetap sesuai kontrak Vulkan.
+
+#### MDE07.03 — Pipeline dan NIR
+
+Lavapipe menggunakan compiler frontend SPIR-V ke NIR, tetapi backend kompilasinya berbeda dari RADV/ACO.
+
+Pada lvp_pipeline.c, lvp_spirv_to_nir memanggil helper konversi stage melalui vk_pipeline_shader_stage_to_nir dengan opsi addressing dan environment Vulkan. lvp_shader_lower menjalankan berbagai pass, termasuk system values, subgroup dan lower material khusus. Stage NIR disimpan dalam pipeline_nir sesuai jalur.
+
+lvp_shader_compile memanggil pscreen->finalize_nir, mengambil lock queue jika diperlukan dan memanggil lvp_shader_compile_stage. Compute memakai pipe_compute_state IR NIR dan create_compute_state. Graphics memilih callback create_fs_state, create_vs_state, dan lainnya berdasarkan stage.
+
+Ini adalah jembatan penting: Lavapipe menyajikan state shader dalam format Gallium. LLVMpipe mengelola variant untuk kode CPU berdasarkan shader serta state yang relevan. Waktu pembentukan NIR, pembuatan state Gallium, pembentukan variant/JIT tidak harus semuanya terjadi pada satu panggilan create pipeline.
+
+Source lvp_pipeline.c bahkan melakukan lower blend dengan representasi IO yang berbeda kemudian mengembalikan representasi sesuai kebutuhan llvmpipe. Ini menegaskan pilihan IR dipengaruhi target, bukan hanya nama pass.
+
+Jangan membaca pipeline cache sebagai penyimpanan seluruh pointer LLVM JIT secara universal. Cache bisa berada di layer runtime, shader NIR, backend variant dan disk; tiap layer memiliki data dan lifecycle sendiri.
+
+#### MDE07.04 — Pipe/state mapping dan command execution
+
+Command buffer Vulkan merekam operasi; submit memungkinkan operasi tersebut dikerjakan menurut aturan. Lavapipe tidak harus menjalankan setiap draw ketika aplikasi memanggil vkCmdDraw.
+
+Pada lvp_execute.c pinned, rendering_state menyimpan info draw dan dispatch, dirty state dan binding. Saat menangani VK_CMD_DRAW, implementasi memanggil emit_state kemudian handle_draw. handle_draw mengisi pipe_draw_start_count_bias serta info instance, lalu memanggil pctx->draw_vbo. Saat VK_CMD_DISPATCH, implementasi emit_compute_state lalu handle_dispatch, yang mengatur grid info dan memanggil launch_grid.
+
+Dirty flag menandakan state yang perlu ditransmisikan kembali ke backend. Jika tiga perubahan blend terjadi sebelum draw tanpa operasi observabel yang membutuhkan state perantara, implementasi dapat menerapkan state terakhir. Ini bukan izin untuk mengurutkan ulang draw yang sudah tercatat.
+
+Di lvp_device.c, lvp_queue_submit menunggu submit wait sync, memproses sparse binds dan command buffers, flush context jika ada command buffer, lalu signal sync menggunakan fence yang berkaitan. Dengan submit thread dan backend tasks, jangan berasumsi aplikasi bisa membaca hasil segera setelah call tanpa sinkronisasi.
+
+Contoh konseptual: record bind pipeline P, bind buffer A, dispatch D1, bind buffer B, dispatch D2. Executor harus mengaitkan D1 dengan A dan D2 dengan B. Jika menyimpan satu binding global dan menggunakannya pada seluruh dispatch, D1 akan salah dengan B.
+
+#### MDE07.05 — Compute workgroup
+
+Workgroup adalah kelompok invocation shader compute yang berbagi local invocations dan workgroup storage menurut model Vulkan. Dispatch menetapkan jumlah workgroup, bukan langsung jumlah scalar invocation. Dengan grid G=(Gx,Gy,Gz), local size L=(Lx,Ly,Lz), local coordinate l dan group coordinate g:
+
+```math
+\mathbf{GlobalID}=(g_xL_x+l_x,\ g_yL_y+l_y,\ g_zL_z+l_z)
+```
+
+Jika dispatch base bukan nol, group coordinate harus memperhitungkan base sesuai API. Jumlah invocation logis:
+
+```math
+G_xG_yG_z L_xL_yL_z
+```
+
+Pada local size (4,2,1), grid (3,2,1), total 48. Invocation dengan group (2,1,0), local (3,0,0) mempunyai GlobalID=(11,2,0). Jika dibutuhkan 257 elemen dengan local size 64, jumlah group satu dimensi ceil(257/64)=5, sehingga 320 invocation; shader harus memeriksa index sebelum akses bagi 63 invocation berlebih.
+
+Di LLVMpipe lp_state_cs.c, llvmpipe_launch_grid mengisi job_info dari grid_size, grid_base, block_size dan req_local_mem, mengantre task ke thread pool lalu menunggu task. cs_exec_fn memperoleh koordinat grid dari iter_idx dan menyiapkan shared memory; zero initialization dilakukan jika disyaratkan oleh flag shader. Jalur pembentukan compute LLVM memakai coroutine ketika nir->info.uses_control_barrier atau kondisi mesh yang relevan. Ini bukti mekanisme implementasi, bukan model bahwa satu invocation = satu OS thread.
+
+Barrier dalam shader yang valid mengatur operasi antara invocation sesuai scope dan semantics. Mengelompokkan fungsi CPU atau menjalankan seluruh loop satu per satu tanpa meniru shared memory serta barrier tidak otomatis ekuivalen.
+
+##### Praktikum CPU: model dispatch dan rekaman state
+
+Fixture ini bukan Vulkan/Lavapipe. Ia merekam perintah bind dan dispatch, mengeksekusi state saat command diproses, menghitung local/global ID, membatasi akses buffer, serta memeriksa dispatch base. Tidak ada concurrency, synchronization GPU, descriptor validation atau LLVM JIT.
+
+<!-- python-test: mde07-command-workgroups -->
+```python
+from itertools import product
+def invocations(grid,local,base=(0,0,0)):
+    for gz,gy,gx in product(range(grid[2]),range(grid[1]),range(grid[0])):
+        g=(gx+base[0],gy+base[1],gz+base[2])
+        for lz,ly,lx in product(range(local[2]),range(local[1]),range(local[0])):
+            l=(lx,ly,lz)
+            yield g,l,tuple(g[i]*local[i]+l[i] for i in range(3))
+ids=list(invocations((3,2,1),(4,2,1)))
+assert len(ids)==48
+assert len({r[2] for r in ids})==48
+assert ((2,1,0),(3,0,0),(11,2,0)) in ids
+seq=list(invocations((1,1,1),(2,1,1),(3,0,0)))
+assert [r[2] for r in seq]==[(6,0,0),(7,0,0)]
+assert not list(invocations((0,2,1),(4,2,1)))
+
+def execute(cmds,buffers):
+    bound=None; events=[]
+    for op,arg in cmds:
+        if op=="bind":
+            bound=arg
+        elif op=="dispatch":
+            if bound not in buffers:raise ValueError("unbound")
+            n,local,groups,scale=arg
+            if not (0<=n<=len(buffers[bound]) and local>0 and groups>=0):
+                raise ValueError("invalid dispatch model")
+            touched=0
+            for _,_,gid in invocations((groups,1,1),(local,1,1)):
+                i=gid[0]
+                if i<n:
+                    buffers[bound][i]=scale*i+1
+                    touched+=1
+            events.append((bound,touched))
+        else:raise ValueError(op)
+    return events
+# Extra canary element must remain untouched.
+buffers={"A":[-1]*258,"B":[-1]*258}
+commands=[("bind","A"),("dispatch",(257,64,5,2)),
+          ("bind","B"),("dispatch",(257,64,5,3))]
+assert execute(commands,buffers)==[("A",257),("B",257)]
+assert buffers["A"]==[2*i+1 for i in range(257)]+[-1]
+assert buffers["B"]==[3*i+1 for i in range(257)]+[-1]
+assert sum(1 for _,_,g in invocations((5,1,1),(64,1,1)) if g[0]>=257)==63
+try:
+    execute([("dispatch",(1,1,1,1))],{})
+except ValueError:
+    pass
+else:
+    raise AssertionError("dispatch without binding")
+```
+
+Uji outcome 257×2 elemen, canary untouched dan identitas semua 48 invocations. Ini model pedagogis berbeda dari prior GEV compute capstone yang benar-benar menjalankan ICD software.
+
+##### Locator K57
+
+Official upstream base https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/ :
+
+- docs/gallium/screen.rst (303502ee48832be28df7c01bf2a2a8f32752d5dc), docs/gallium/context.rst (acfc6ed712cd1d218acd7d3c0863e6f8361a29dc); official HTML https://docs.mesa3d.org/gallium/screen.html dan context.html actual.
+- src/gallium/include/pipe/p_screen.h (f17ea2110a42e6ae9c587814bf12aa6b065c986c), p_context.h (51bb420ea8a255fe132f8f6746ea68b28aee8df2).
+- src/gallium/frontends/lavapipe/lvp_device.c (5dc1ace07e9a10a73b17fdf30718b62063cd61c8), physical device, lvp_CreateDevice, lvp_queue_init/submit.
+- src/gallium/frontends/lavapipe/lvp_pipeline.c (a6a2a6aaf8e74f7f465dd5cb91cae3c2f6558c27), lvp_spirv_to_nir, lvp_shader_lower/compile/stage.
+- src/gallium/frontends/lavapipe/lvp_execute.c (b6d9ce44f3d88215436956137a0ec0ff828553d3), emit_state, handle_draw, handle_dispatch, switch command.
+- src/gallium/drivers/llvmpipe/lp_state_cs.c (6577ba52f896b25efbc5e0a7215602d4d6f49e1e), llvmpipe_launch_grid, cs_exec_fn, coroutine condition.
+
+
+#### Latihan bertahap
+
+**L1.** Apa Gallium?
+
+**L2.** Apa pipe_screen?
+
+**L3.** Apa pipe_context?
+
+**L4.** Apakah pipe_screen selalu monitor?
+
+**L5.** Apa CSO?
+
+**L6.** Apa pipe_resource?
+
+**L7.** Resource per-context atau per-screen?
+
+**L8.** Dua context berbagi resource; sinkronisasi otomatis selalu aman?
+
+**L9.** Apa ICD?
+
+**L10.** Lavapipe dan LLVMpipe sama lapisan?
+
+**L11.** Loader bisa memakai validation layer?
+
+**L12.** lvp_CreateDevice mengisi apa?
+
+**L13.** lvp_queue_init membuat apa?
+
+**L14.** Apakah handle Vulkan selalu pointer yang bisa didereferensi aplikasi?
+
+**L15.** Jalur SPIR-V ke NIR helper?
+
+**L16.** lvp_shader_lower berfungsi apa?
+
+**L17.** pscreen->finalize_nir dipanggil oleh apa?
+
+**L18.** Compute stage menuju create state mana?
+
+**L19.** Fragment stage menuju create state mana?
+
+**L20.** Apakah semua JIT selesai tepat pada vkCreatePipeline?
+
+**L21.** vkCmdDraw langsung mengerjakan draw?
+
+**L22.** Handle VK_CMD_DRAW pinned melakukan apa?
+
+**L23.** Callback Gallium draw?
+
+**L24.** Callback Gallium compute?
+
+**L25.** Dirty flag menunjukkan apa?
+
+**L26.** Record bind A, dispatch, bind B, dispatch. Dispatch pertama memakai?
+
+**L27.** Dispatch kedua?
+
+**L28.** Submit mengabaikan wait semaphores?
+
+**L29.** Flush sama dengan hasil pasti siap bagi host?
+
+**L30.** Apa workgroup?
+
+**L31.** Grid (3,2,1), local (4,2,1), jumlah group?
+
+**L32.** Jumlah invocation?
+
+**L33.** g=(2,1,0), l=(3,0,0), L=(4,2,1), global?
+
+**L34.** 257 elemen local64; dispatch group count?
+
+**L35.** Invocation ekstra?
+
+**L36.** Apa tujuan bounds check shader?
+
+**L37.** Dispatch base (3,0,0), local x2; global x?
+
+**L38.** Apakah satu invocation = satu OS thread?
+
+**L39.** Shared memory selalu di-zero initialize?
+
+**L40.** Apakah fixture mengeksekusi Vulkan?
+
+#### Evaluasi mandiri
+
+**E1.** Gambarkan jalur Vulkan application sampai software backend.
+
+**E2.** Apa perbedaan screen dan context saat dua command streams memakai buffer yang sama?
+
+**E3.** Uraikan jalur vk_pipeline_shader_stage_to_nir ke fragment state.
+
+**E4.** Mengapa dirty flag tidak boleh menggabungkan state melintasi draw?
+
+**E5.** Bagaimana flush dan fence berhubungan di lvp_queue_submit?
+
+**E6.** Grid (2,3,2), local (8,2,1), invocation?
+
+**E7.** Group (1,2,1), local (7,1,0), L=(8,2,1), GlobalID?
+
+**E8.** N=1025, local128; groups/excess?
+
+**E9.** Mengapa coroutine diperlukan dalam contoh workgroup barrier?
+
+**E10.** Apa yang dibuktikan model dua dispatch 257 elemen?
+
+#### Solusi latihan
+
+**L1.** Abstraksi driver Mesa, bukan Vulkan API/ISA.
+
+**L2.** Bagian perangkat independen context, caps/resource/services.
+
+**L3.** State operasi rendering/compute dan fungsi eksekusi.
+
+**L4.** Tidak.
+
+**L5.** Constant State Object yang dibuat, di-bind dan dihancurkan.
+
+**L6.** Representasi resource driver.
+
+**L7.** Per-screen menurut interface.
+
+**L8.** Tidak.
+
+**L9.** Installable Client Driver.
+
+**L10.** Tidak; Vulkan frontend vs Gallium CPU backend.
+
+**L11.** Ya, sesuai konfigurasi.
+
+**L12.** Struktur device dan dispatch table.
+
+**L13.** Pipe context, CSO, uploader dan submit thread runtime.
+
+**L14.** Tidak; opaque sesuai spec.
+
+**L15.** vk_pipeline_shader_stage_to_nir.
+
+**L16.** Pass lowering untuk target/kontrak.
+
+**L17.** lvp_shader_compile pada source pin.
+
+**L18.** create_compute_state.
+
+**L19.** create_fs_state.
+
+**L20.** Tidak wajib; state dan variant berbeda fase.
+
+**L21.** Tidak harus; record command.
+
+**L22.** emit_state lalu handle_draw.
+
+**L23.** draw_vbo.
+
+**L24.** launch_grid.
+
+**L25.** State perlu dipancarkan ulang.
+
+**L26.** A.
+
+**L27.** B.
+
+**L28.** Tidak; lvp_queue_submit menunggu sync sesuai jalur.
+
+**L29.** Tidak otomatis tanpa completion/sync yang sesuai.
+
+**L30.** Kelompok local invocation yang berbagi scope/state tertentu.
+
+**L31.** 6.
+
+**L32.** 48.
+
+**L33.** (11,2,0).
+
+**L34.** 5.
+
+**L35.** 63.
+
+**L36.** Mencegah akses di luar N.
+
+**L37.** 6 dan 7 untuk satu group.
+
+**L38.** Tidak.
+
+**L39.** Tidak; sesuai syarat/flag yang berlaku.
+
+**L40.** Tidak; model command dan ID CPU.
+
+#### Solusi evaluasi
+
+**E1.** App→loader/layers→Lavapipe ICD→Mesa Vulkan runtime/lvp→Gallium→LLVMpipe CPU.
+
+**E2.** Screen menangani resource/caps, context menyimpan binding dan state; resource shared tetap perlu lifetime dan sinkronisasi.
+
+**E3.** Convert SPIR-V dengan entry point/spec/options, lvp lowering, finalize_nir, lvp_shader_compile_stage create_fs_state.
+
+**E4.** Draw sebelumnya mengamati state sebelumnya; menggantinya mengubah output.
+
+**E5.** Setelah command buffers context flush menghasilkan last_fence; signal sync dikaitkan fence.
+
+**E6.** 2×3×2×8×2×1=192.
+
+**E7.** (15,5,1).
+
+**E8.** 9 group, 1152 invocation, 127 ekstra.
+
+**E9.** Backend CPU perlu mempertahankan progress beberapa lane/subgroup sehingga semua mencapai kontrol barrier sesuai semantik, bukan menjalankan satu invocation tuntas sebelum lainnya.
+
+**E10.** Binding resolusi per perintah, jumlah write, nilai expected dan canary; tidak membuktikan Vulkan driver, memory semantics, concurrency atau JIT.
+
+### Bab 7.1 B — LLVMpipe, memori dan bukti software Vulkan
+
+#### MDE07.06 — Software raster, LLVMpipe JIT dan SIMD
+
+Rasterization menerjemahkan primitive menjadi coverage pada grid sampel pixel (lihat GEV03). Software rasterizer menjalankan perhitungan tersebut melalui CPU, bukan otomatis hardware rasterizer GPU. LLVMpipe menggunakan LLVM untuk pembentukan kode runtime, serta multithreading dan SIMD untuk memproses pekerjaan yang bisa dikelompokkan.
+
+JIT (*just in time*) berarti menghasilkan kode saat program berjalan untuk digunakan dalam pekerjaan berikutnya. Ia berbeda dari interpreter yang mengeksekusi IR melalui loop instruksi virtual, dan berbeda dari AOT compilation sebelum program dijalankan. Biaya kompilasi JIT dapat muncul pada penggunaan variant baru; biaya eksekusi berikutnya bisa berbeda dari cold start.
+
+Pada lp_state_fs.c pinned, generate_variant menghubungkan NIR dengan fragment variant key dan pemeriksaan disk cache. Pada jalur yang membentuk LLVM IR, fragment variant memperoleh function pointer melalui gallivm_jit_function. lp_state_cs.c juga memakai gallivm_jit_function untuk compute variant. gallivm_compile_module dari lp_bld_init.c menginisialisasi execution engine, menggunakan pass manager jika diperlukan, serta memiliki jalur cache. gallivm_jit_function mengambil pointer kode dari execution engine. lp_bld_misc.cpp memuat lp_build_create_jit_compiler_for_module, yang menggunakan mekanisme MCJIT/engine builder. String dalam source debug mungkin mencetak mnemonic/command LLVM generasi tertentu; jangan menganggap semua command lama valid pada LLVM 22.
+
+Pada rasterizer lp_rast.c, lp_rast_queue_scene menempatkan scene ke queue dan thread dapat memprosesnya; bila thread count nol ada jalur non-threaded. lp_rast_shade_quads_mask_sample bekerja dengan masks dan fragment variant. Ini bukan klaim setiap pixel pipeline memakai satu jalur yang sama.
+
+SIMD (Single Instruction Multiple Data) menjalankan operasi terhadap beberapa elemen secara bersamaan pada satu representasi instruksi. Misalnya vector 256 bit dengan elemen 32 bit memiliki 8 lane nominal. Backend bisa memilih lebar berbeda untuk operasi tertentu. Lebar SIMD CPU bukan subgroup size Vulkan yang wajib sama, dan bukan jumlah core CPU.
+
+Contoh mask: olah 10 elemen dengan vector width 4. Ada 3 batch. Dua batch awal mempunyai 4 lane valid; batch terakhir 2 lane valid. Store pada lane dengan index ≥10 harus dicegah. Divergence antara lane pada control-flow perlu mask atau mekanisme lain. Menjadikan masked lane output nol saja tidak mencegah out-of-bounds jika memory load/store sudah dilakukan sebelum mask.
+
+JIT state variant memungkinkan specialize format, blend, sampler dan parameter tertentu sesuai key. Namun terlalu banyak variant dapat memperbesar compile time dan cache footprint. Ukur cold/warm dan jumlah variant, bukan menyimpulkan software selalu lambat/cepat tanpa data.
+
+#### MDE07.07 — Memory dan synchronization software backend
+
+Lavapipe menggunakan host CPU memory untuk implementasi resource, tetapi model Vulkan tetap berlaku. Host-visible artinya memory type dapat di-map untuk akses host. Host-coherent menghilangkan kebutuhan explicit flush/invalidate untuk kasus yang tercakup, bukan menghapus kebutuhan execution/memory ordering.
+
+Pada lvp_device.c pinned, salah satu jalur GetPhysicalDeviceMemoryProperties mengumumkan memory type dengan device-local, host-visible, host-coherent, host-cached. Device-local di CPU device ini tidak berarti VRAM kartu grafis. lvp_MapMemory2KHR mengembalikan pointer internal ditambah offset; flush dan invalidate return success tanpa pekerjaan tambahan dalam implementasi tersebut. Ini fakta revisi, bukan saran membuang flush untuk driver yang memory-nya noncoherent.
+
+Dalam lvp_queue_submit, driver menunggu wait sync, mengeksekusi command buffers dan flush ke fence. Jalur lvp_pipe_sync di lvp_pipe_sync.c mempunyai mutex, condition variable, signaled state/fence; wait dapat menunggu fence atau perubahan state. lvp_execute.c handle_pipeline_barrier memanggil finish_fence, yang flush dan menunggu backend fence. Implementasi konservatif yang lebih kuat dari barrier tertentu dapat benar walau tidak optimal; jangan mengasumsikan hardware driver akan selalu melakukan finish global.
+
+Race: host menulis buffer sementara job CPU mungkin membaca buffer yang sama tanpa sinkronisasi aplikasi. Fakta kedua pihak memakai RAM yang dapat diakses CPU tidak membuat race valid. Vulkan lifecycle dan synchronization tetap berlaku, termasuk external synchronization untuk handle yang membutuhkannya.
+
+Perbedaan istilah:
+
+- Fence adalah sinkronisasi completion yang dapat digunakan host sesuai API.
+- Semaphore menghubungkan submission/wait-signal sesuai aturan.
+- Pipeline barrier menyatakan dependency di dalam command stream dan scope tertentu.
+- Flush memory noncoherent adalah operasi visibilitas host-device, bukan pengganti completion wait.
+
+Jangan sengaja menjalankan akses data race agar "melihat apakah error"; hasil race yang kebetulan nol atau benar bukan bukti valid.
+
+#### MDE07.08 — Discovery, properties dan identitas software
+
+Loader menemukan driver melalui mekanisme manifest/platform. Pada target Lavapipe pinned, src/gallium/targets/lavapipe/meson.build membentuk shared library vulkan_lvp yang menghubungkan liblavapipe_st, Gallium dan driver_llvmpipe, serta menghasilkan manifest ICD. Build development environment menyetel VK_DRIVER_FILES ke manifest yang dihasilkan. Ini menjelaskan jalur source build, bukan klaim bahwa kita sudah membangunnya.
+
+Contoh Linux debugging yang ilustratif:
+
+```bash
+VK_DRIVER_FILES=/path/to/lvp_icd.json vulkaninfo --summary
+```
+
+Path harus diganti dengan manifest aktual yang valid. Tidak mengubah instalasi global. Variable ini mengatur pemilihan driver melalui loader yang mendukungnya; periksa output perangkat aktual. LIBGL_ALWAYS_SOFTWARE adalah pengaturan libGL/OpenGL, bukan otomatis pemilih ICD Vulkan.
+
+Di lvp_device.c source pin:
+
+- deviceType ditetapkan VK_PHYSICAL_DEVICE_TYPE_CPU.
+- driverID ditetapkan VK_DRIVER_ID_MESA_LLVMPIPE.
+- driverName diisi llvmpipe; driverInfo menyertakan Mesa version dan LLVM version bila tersedia.
+- LVP_API_VERSION memakai Vulkan 1.4 plus VK_HEADER_VERSION pada LLVM major ≥10 dalam source tersebut, dan cabang lebih lama pada kondisi lain.
+- deviceName dapat berasal dari screen atau override debug. Jangan jadikan string deviceName satu-satunya bukti.
+
+API version yang dilaporkan bukan bukti semua optional feature aktif. Periksa VkPhysicalDeviceFeatures2, properties, limits, extensions, queue family dan format capability. ConformanceVersion juga bukan hal yang sama dengan apiVersion. CPU device tidak menyatakan keberadaan kartu GPU fisik tertentu.
+
+#### MDE07.09 — Validasi software dan batas bukti
+
+Sebelumnya, GEV capstone menjalankan compute shader pada packaged Lavapipe di CI. Ini evidence riil yang berbeda dari fixture Python pedagogis di bab ini.
+
+Atribusi exact:
+
+- GEV main revision 00f5b6a03f91f1af52e086867ebcad13fd8ff09d.
+- CI + Pages SUCCESS: https://github.com/zesakain/Math-Machine/actions/runs/51736967331 ; job 159938760468, artifact bukti https://github.com/zesakain/Math-Machine/actions/runs/51736967331/artifacts/17830110617 .
+- Package Mesa 26.2.4-1ubuntu1~26.04.1; device llvmpipe (LLVM 22.1.2, 256 bits), Vulkan apiVersion 1.4.354, driverVersion 109060100, queue family 0.
+- lvp_icd.json SHA-256 8468db31369dbd0140b68783f1a7943e6158cadcf5314e949e6be31f42068e13.
+- Build host C++ dengan g++ dan clang++ O2 + UBSan, shader compiled/validated, compute dispatch menghasilkan 257/257 sesuai oracle, validation error count=0. Manifest software eksplisit dan host menolak device bukan CPU.
+
+Evidence ini mendukung bahwa workload compute tertentu berjalan benar pada packaged software ICD tersebut, melalui loader dan host code yang diuji. Ia bukan bukti build Mesa source pada pin upstream, bukan bukti compiler pass internal teruji seluruhnya, bukan CTS full, bukan proof tidak ada bug, bukan hardware GPU run, bukan performa real-time. Package distro mungkin menyertakan patch/build flags berbeda walau version number sesuai upstream.
+
+Vertex+fragment shader yang dikompilasi/validasi di GEV tidak menjadi bukti graphics draw/presentation aktual. Untuk menguji rasterisasi, kita membutuhkan pipeline graphics nyata, framebuffer/render target, vertex/fragment, readback serta oracle pixel. Untuk WSI, kita membutuhkan swapchain/surface dan present yang valid. Untuk hardware, pilih driver/device target secara nyata dan rekam identity.
+
+##### Praktikum: masked SIMD dan dependency model
+
+Kode Python berikut adalah model scalar batched, bukan SIMD instruksi, LLVM IR/JIT, atau Vulkan synchronization. Ia menunjukkan dua masalah: masked lane tidak boleh mengakses elemen yang tidak valid; dan dependency wait harus terjadi sebelum consumer membaca data. Count write dipakai untuk mendeteksi pekerjaan yang hilang atau ganda.
+
+<!-- python-test: mde07-masked-lanes-sync-model -->
+```python
+def batched(values,width):
+    out=[None]*len(values)
+    writes=[0]*len(values)
+    for base in range(0,len(values),width):
+        for lane in range(width):
+            idx=base+lane
+            if idx>=len(values):continue
+            out[idx]=values[idx]*2+5
+            writes[idx]+=1
+    return out,writes
+for n in range(0,65):
+    data=list(range(n))
+    for width in (1,2,4,8,16):
+        out,w=batched(data,width)
+        assert out==[2*x+5 for x in data]
+        assert w==[1]*n
+
+# A toy state machine with one job. State rules require completion
+# before a consumer can read. Not a Vulkan sync implementation.
+class Job:
+    def __init__(self):
+        self.phase="recorded"
+        self.value=None
+    def submit(self):
+        if self.phase!="recorded":raise ValueError("bad submit")
+        self.phase="pending"
+    def complete(self):
+        if self.phase!="pending":raise ValueError("bad complete")
+        self.value=42
+        self.phase="completed"
+    def wait(self):
+        if self.phase!="completed":return False
+        self.phase="observed"
+        return True
+    def read(self):
+        if self.phase!="observed":raise ValueError("no completion observed")
+        return self.value
+j=Job()
+j.submit()
+assert not j.wait()
+try:
+    j.read()
+except ValueError:
+    pass
+else:
+    raise AssertionError("premature read accepted")
+j.complete()
+assert j.wait() and j.read()==42
+```
+
+Fixture memeriksa 325 kombinasi panjang vector/width dengan hasil scalar oracle, lalu model job synchronization sederhana. Tidak mengukur kinerja LLVMpipe dan tidak menyimulasikan visibility tiap scope Vulkan. Model mensyaratkan wait explicit sebagai satu-satunya jalur observed untuk pelajaran; Vulkan memiliki mekanisme sinkronisasi lebih kaya.
+
+##### Locator K57 dan K61
+
+Official upstream base https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/ :
+
+- docs/drivers/llvmpipe.rst (a6dced4c6bd564907a5ade44c264ba3ce01ab9a9), official HTML https://docs.mesa3d.org/drivers/llvmpipe.html (Introduction/Requirements; jangan gunakan seluruh instruksi historis sebagai minimum version modern).
+- src/gallium/drivers/llvmpipe/lp_state_fs.c (8d08c144f3a532fa1548307b63a345f90abdc3ff), generate_variant / gallivm_jit_function.
+- src/gallium/drivers/llvmpipe/lp_state_cs.c (6577ba52f896b25efbc5e0a7215602d4d6f49e1e), compute variant.
+- src/gallium/drivers/llvmpipe/lp_rast.c (64de2cebdc95e0cde47c2639d163674b531945d7), lp_rast_queue_scene, lp_rast_shade_quads_mask_sample.
+- src/gallium/auxiliary/gallivm/lp_bld_init.c (f5b6110f91206c50c0ee6c20149380d404ab129b), gallivm_compile_module/jit_function.
+- src/gallium/auxiliary/gallivm/lp_bld_misc.cpp (be8bb6e7223b45e852069cd3a0f63962dd750d92), lp_build_create_jit_compiler_for_module.
+- src/gallium/frontends/lavapipe/lvp_pipe_sync.c (02348f4768c91f8f52bcc732d6d925370528f675), wait, fence and signal.
+- src/gallium/frontends/lavapipe/lvp_device.c (5dc1ace07e9a10a73b17fdf30718b62063cd61c8), memory properties, map/flush/invalidate, queue submit, device identity.
+- src/gallium/frontends/lavapipe/lvp_execute.c (b6d9ce44f3d88215436956137a0ec0ff828553d3), handle_pipeline_barrier/finish_fence.
+- src/gallium/targets/lavapipe/meson.build (41de1e5a0f1166d12632fd6cafd4a8e96538101d), target, ICD manifest, development environment.
+
+K61 LLVM backend discussion here rests on actual Gallivm source calling LLVM execution engine, not an assertion that all LLVM JIT mechanisms match a specific tutorial. Prior GEV source and artifact above are distinct from upstream code inspection.
+
+
+#### Latihan bertahap
+
+**L1.** Apa software rasterizer?
+
+**L2.** Apa JIT?
+
+**L3.** JIT sama dengan interpreter?
+
+**L4.** Apa SIMD?
+
+**L5.** 256-bit vector dengan item32-bit, lane?
+
+**L6.** Lebar SIMD selalu sama subgroup Vulkan?
+
+**L7.** N10 width4, berapa batch?
+
+**L8.** Batch terakhir lane valid?
+
+**L9.** Apakah masked store aman jika load sudah OOB sebelum mask?
+
+**L10.** Apa variant key LLVMpipe?
+
+**L11.** Cold/warm JIT berbeda karena apa?
+
+**L12.** Apakah fixture benar-benar SIMD?
+
+**L13.** Host-visible berarti apa?
+
+**L14.** Host-coherent menghapus kebutuhan completion wait?
+
+**L15.** Device-local pada Lavapipe berarti VRAM GPU?
+
+**L16.** Flush mapped range no-op source LVP berarti boleh hilangkan global?
+
+**L17.** Fence berhubungan dengan apa?
+
+**L18.** Semaphore?
+
+**L19.** Pipeline barrier?
+
+**L20.** Apakah flush memori sama dengan fence wait?
+
+**L21.** CPU shared memory otomatis race-free?
+
+**L22.** Apa manifest ICD?
+
+**L23.** Apa nama shared target Lavapipe?
+
+**L24.** Apa VK_DRIVER_FILES?
+
+**L25.** LIBGL_ALWAYS_SOFTWARE otomatis memilih ICD Vulkan?
+
+**L26.** deviceType Lavapipe pinned?
+
+**L27.** driverID?
+
+**L28.** deviceName string selalu bukti tunggal?
+
+**L29.** apiVersion berarti semua optional feature aktif?
+
+**L30.** Apa perlu query selain apiVersion?
+
+**L31.** GEV packaged Mesa version?
+
+**L32.** LLVM device string?
+
+**L33.** API version evidence?
+
+**L34.** GEV compute hasil?
+
+**L35.** Validation error count?
+
+**L36.** GEV membangun Mesa dari source pin?
+
+**L37.** GEV membuktikan GPU fisik?
+
+**L38.** GEV menjamin seluruh Vulkan 1.4?
+
+**L39.** Model Job boleh read setelah submit sebelum wait?
+
+**L40.** Model batch n=7,width4: valid terakhir?
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan perbedaan ACO dan Gallivm JIT.
+
+**E2.** N17,width8. Berapa batch dan mask valid terakhir?
+
+**E3.** Mengapa menghitung payload zero pada lane inactive tidak cukup?
+
+**E4.** Apa kontrak memory yang tetap berlaku walau Lavapipe pakai CPU RAM?
+
+**E5.** Jelaskan bagaimana lvp_pipe_sync merepresentasikan completion.
+
+**E6.** Bagaimana memilih software ICD secara lokal dan memverifikasi?
+
+**E7.** Mengapa apiVersion 1.4.354 bukan conformance test lengkap?
+
+**E8.** Apa tepatnya bukti GEV dan batasnya?
+
+**E9.** Rancang uji graphics software melampaui shader compile.
+
+**E10.** Bagaimana memperkuat uji model synchronization menjadi Vulkan evidence?
+
+#### Solusi latihan
+
+**L1.** Rasterization dengan CPU implementation.
+
+**L2.** Runtime code generation.
+
+**L3.** Tidak.
+
+**L4.** Single Instruction Multiple Data.
+
+**L5.** 8 nominal.
+
+**L6.** Tidak.
+
+**L7.** 3.
+
+**L8.** 2.
+
+**L9.** Tidak.
+
+**L10.** Identitas shader/state yang relevan untuk variant.
+
+**L11.** Pembentukan/lookup code dan cache.
+
+**L12.** Tidak, scalar batched.
+
+**L13.** Memory type dapat dipetakan ke host.
+
+**L14.** Tidak.
+
+**L15.** Tidak.
+
+**L16.** Tidak.
+
+**L17.** Completion sesuai API.
+
+**L18.** Dependency wait/signal antar operasi/submission.
+
+**L19.** Dependency dan scope yang ditentukan.
+
+**L20.** Tidak.
+
+**L21.** Tidak.
+
+**L22.** Metadata discovery/library driver bagi loader.
+
+**L23.** vulkan_lvp.
+
+**L24.** Pemilihan manifest driver pada loader yang mendukung.
+
+**L25.** Tidak.
+
+**L26.** VK_PHYSICAL_DEVICE_TYPE_CPU.
+
+**L27.** VK_DRIVER_ID_MESA_LLVMPIPE.
+
+**L28.** Tidak.
+
+**L29.** Tidak.
+
+**L30.** Features, limits, extension, queue dan format properties.
+
+**L31.** 26.2.4-1ubuntu1~26.04.1.
+
+**L32.** llvmpipe (LLVM 22.1.2, 256 bits).
+
+**L33.** 1.4.354.
+
+**L34.** 257/257 sesuai oracle.
+
+**L35.** 0 untuk workload itu.
+
+**L36.** Tidak.
+
+**L37.** Tidak.
+
+**L38.** Tidak.
+
+**L39.** Tidak.
+
+**L40.** 3.
+
+#### Solusi evaluasi
+
+**E1.** ACO memilih instruksi GPU AMD; Gallivm LLVMpipe membentuk LLVM IR dan kode CPU. Keduanya bukan backend tunggal.
+
+**E2.** 3 batch; terakhir satu lane valid, tujuh masked.
+
+**E3.** Predikasi harus mencegah load/store invalid sebelum terjadi, bukan hanya ubah hasil.
+
+**E4.** Execution/memory ordering, object lifetime, host access/extern sync, coherent vs noncoherent rules.
+
+**E5.** Signaled/fence dengan mutex dan condition variable; wait path menunggu keadaan atau backend fence.
+
+**E6.** Gunakan manifest aktual dengan VK_DRIVER_FILES pada loader yang mendukung, catat manifest hash, query deviceType, driverID, properties, library/versions.
+
+**E7.** Version properti menunjukkan level API yang diiklankan; optional capabilities dan seluruh test suite memerlukan verifikasi terpisah.
+
+**E8.** Compute 257 hasil benar pada packaged Mesa26.2.4/LLVM22.1.2 CPU, GCC/Clang O2 UBSan, validation0; bukan source build, WSI, graphics draw, CTS atau hardware.
+
+**E9.** Buat target offscreen, pipeline draw minimal, command+sync, readback pixel dengan expected tertentu, identitas device dan validation.
+
+**E10.** Gunakan workload API valid, buffer dan dependencies sesuai specification, completion wait, readback oracle, validation layer dan exact logs, bukan hanya kode state machine.
+
+### Bab 8.1 A — RADV dan backend ACO
+
+#### MDE08.01 — Penemuan perangkat fisik AMD
+
+Driver Vulkan adalah implementasi kontrak Vulkan. RADV merupakan driver user-mode AMD di Mesa; amdgpu adalah kernel-mode driver Linux. Jangan menyamakan keduanya.
+
+Pada revisi Mesa yang dipelajari, radv_physical_device_try_create dalam src/amd/vulkan/radv_physical_device.c membuka render node DRM, memeriksa versi driver kernel dan meneruskan penentuan perangkat yang dapat diterima. Gagal membuka node bukan bukti GPU tidak ada; permission, driver kernel, dan lingkungan juga relevan.
+
+Perangkat fisik Vulkan menyatakan capability yang dilaporkan implementasi. Jangan menyimpulkannya hanya dari nama pemasaran kartu. GFX generation dan IP block dapat berpengaruh berbeda terhadap fitur.
+
+#### MDE08.02 — Device, queue dan batas winsys RADV
+
+Winsys adalah lapisan penghubung ke sistem/windowing dalam sejarah Mesa; pada RADV ia juga mengabstraksi interaksi dengan KMD melalui implementasi amdgpu. User-mode driver menyiapkan shader, state dan stream perintah. Kernel mengelola resource kernel, scheduling dan pengajuan perangkat sesuai uAPI.
+
+radv_CreateDevice memeriksa parameter, membangun device dan menginisialisasi queue melalui radv_queue_init. File radv_queue.c menampung jalur submit dan sparse binding. winsys/amdgpu/radv_amdgpu_winsys.c menghubungkan operasi dengan DRM.
+
+Alur konseptual: aplikasi → loader → entry point RADV → command/queue dan winsys → DRM amdgpu. Ini bukan call graph persis setiap extension.
+
+#### MDE08.03 — Jalur kompilasi NIR menuju ACO
+
+NIR adalah IR shader Mesa. SPIR-V dari aplikasi diterjemahkan ke NIR, dioptimasi dan dilowering mengikuti stage, layout dan hardware target, baru diberikan pada backend.
+
+Pada radv_shader.c, radv_optimize_nir menjalankan rangkaian pass seperti copy propagation. radv_shader_nir_to_asm memilih jalur compiler menurut compiler info dan membangun binary. ACO adalah default RADV; jalur LLVM yang tersedia secara bersyarat bukan alasan memaksa semua pengguna beralih.
+
+Output NIR setelah lowering bergantung pipeline dan fitur; SPIR-V identik tidak selalu berarti ISA identik.
+
+#### MDE08.04 — Instruction selection dan backend IR
+
+Instruction selection mengubah operasi IR menjadi representasi instruksi target. aco_compile_shader di aco_interface.cpp membuat Program, memanggil select_program, menjalankan aco_postprocess_shader lalu emit_program. Backend IR ada dalam aco_ir.h.
+
+Postprocessing mencakup validasi CFG, dominator, repair SSA bila perlu, lower phi, optimasi dan pass backend berikutnya. Ini bukan sekadar terjemahan token NIR satu-ke-satu. Register allocation dan penempatan instruksi memenuhi batas target.
+
+Contoh model: operasi IR "tambah konstanta 0" dapat disederhanakan sebelum selection. Jika hasil masih dibutuhkan, virtual temporary dipetakan ke register yang sah. Tidak menyatakan opcode AMD tertentu tanpa membaca tabel instruksi yang relevan.
+
+#### MDE08.05 — Wave AMD dan tekanan register
+
+Dokumentasi RADV menjelaskan wave berukuran 32 atau 64 lane pada arsitektur terkait, VGPR per-lane dan SGPR nilai bersama pada wave. Jangan menjadikan angka tersebut universal untuk subgroup Vulkan.
+
+Register pressure adalah kebutuhan nilai yang harus tersedia bersamaan. Jika model wave membutuhkan 40 slot register per wave dan budget model 160, batas aritmetis 4 wave. Jika 65, batas 2. Ini model sederhana; granularitas alokasi, SGPR/VGPR, wave size, LDS dan limit hardware lain membuat occupancy aktual berbeda.
+
+aco_register_allocation.cpp berisi allocator backend nyata. Mengubah allocator memerlukan oracle ketepatan, bukan hanya melihat lebih sedikit register pada satu shader.
+
+#### MDE08.06 — Pipeline state dan cache
+
+Pipeline mengikat stage, state dan kompatibilitas layout. Cache menyimpan hasil kompilasi dengan identitas yang cukup membedakan input relevan.
+
+radv_pipeline_get_shader_key memasukkan state/flag terkait kompilasi, termasuk capture dan optimization flags. radv_pipeline_stage_init memproses stage dan entrypoint. radv_pipeline_skip_shaders_cache menunjukkan kondisi debug/capture yang melewatkan cache shader.
+
+Cache key yang tidak memasukkan variabel semantis dapat mengembalikan program salah. Cache hit rate tidak membuktikan hasil benar. Bedakan cache Vulkan aplikasi, cache internal Mesa dan cache hardware.
+
+#### MDE08.07 — Tracking command buffer dan batas PM4
+
+Command stream menyimpan representasi perintah yang diperlukan perangkat. Dokumentasi RADV menjelaskan PM4 untuk graphics/async compute, dan format berbeda untuk SDMA/video. Tidak semua queue memakai PM4.
+
+radv_get_pm4_cs memilih stream sesuai hw_ip; pada jalur SDMA tertentu fungsi memilih gang.cs. radv_cmd_set_line_width menandai dirty state. Ini bukti tracking implementasi, bukan deskripsi bitfield paket yang tidak dibaca.
+
+radv_amdgpu_cs.c mengelola informasi IB dan BO list. IB berarti indirect buffer. Jangan menerjemahkan satu vkCmd menjadi satu paket secara universal; state emission bisa menambah paket.
+
+#### MDE08.08 — BO, resource dan barrier
+
+BO berarti buffer object, penyimpanan yang direferensikan command stream. VkDeviceMemory dan VkBuffer mempunyai relasi pengelolaan yang berbeda dari BO kernel.
+
+radv_alloc_memory menafsirkan memory allocation info dan jalur import/export/dedicated. radv_amdgpu_cs_add_buffer_internal menghindari penambahan duplikat handle pada daftar CS serta menandai kegagalan alokasi host. Daftar resource bukan bukti visibility.
+
+radv_CmdPipelineBarrier2 meneruskan ke radv_barrier dengan alasan barrier. radv_handle_image_transition menangani layout/range melalui jalur terkait. Detail cache hardware tergantung konfigurasi. Jangan menebak instruksi flush, dan jangan menggunakan implementasi yang mengembalikan sukses pada mapped-range sebagai izin aplikasi mengabaikan Vulkan memory flags.
+
+#### MDE08.09 — Debug RADV dan ruang reproduksi
+
+Mulai dari reproduksi minimal yang valid. Catat Mesa commit, GPU, kernel, enabled features, shader module, state pipeline, validation output, serta hasil yang diharapkan dan aktual.
+
+Dokumentasi RADV merujuk debug flags dan mekanisme dump. Source radv_pipeline_skip_shaders_cache bahkan menunjukkan bahwa mode dump dapat mengubah perilaku cache. Karena itu hasil debug bukan pengukuran performa produksi.
+
+Jangan menghidupkan mode debug global tanpa tujuan atau mengeksekusi paket mentah ke perangkat. Gunakan test shader kecil, compiler test, CTS/Piglit yang sesuai, dan hardware yang memang diotorisasi. Model berikut membantu memeriksa cache key, batas register abstrak dan deduplikasi resource; bukan test RADV sebenarnya.
+
+<!-- python-test: mde08-radv-model -->
+```python
+def key(shader,stage,gfx,robust,opt):
+    return (shader,stage,gfx,robust,opt)
+cache={key("s","compute","GFX-A",True,True):"binary-A"}
+assert key("s","compute","GFX-A",True,True) in cache
+assert key("s","compute","GFX-B",True,True) not in cache
+assert key("s","compute","GFX-A",False,True) not in cache
+assert key("s","compute","GFX-A",True,False) not in cache
+def waves(budget,slots):
+    assert slots>0 and budget>=0
+    return budget//slots
+assert waves(160,40)==4 and waves(160,65)==2
+def bo_list(handles):
+    return list(dict.fromkeys(handles))
+assert bo_list([2,1,2,3,1])==[2,1,3]
+```
+
+##### Audit sumber
+
+K57 Mesa tag mesa-26.2.4, tag object 3c479d6ab629eb9f6e2219fc77173058798e9795, commit 96cb43121031992b85767f9c1be8f3f48e22b1d2 (transport mirror chaotic-cx/mesa-mirror; otoritas upstream [Mesa GitLab](https://gitlab.freedesktop.org/mesa/mesa/-/tree/96cb43121031992b85767f9c1be8f3f48e22b1d2)). Lokator dan blob yang dibaca:
+
+- [docs/drivers/radv.rst](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/docs/drivers/radv.rst) d7c61ded9294b01be4be43bd2c5d2beb25418225; Basics, Responsibilities, Command submission, Shader compilation/execution, Debugging.
+- src/amd/vulkan/radv_physical_device.c e23d3755745161d1492e76d4046c9665ccde25a5; radv_physical_device_try_create.
+- src/amd/vulkan/radv_device.c 2e249deac6841148a9f1d981b56cb33e80d676b9; radv_CreateDevice; radv_queue.c 44090def7390a68785cda0e346b58b7cad67ff86.
+- src/amd/vulkan/radv_shader.c a60972a110a4fee8bf6c6fc07d00f2aa81e7c974; radv_optimize_nir, radv_shader_nir_to_asm.
+- src/amd/compiler/aco_interface.cpp 84a56cad109cf54cbf6bd91d37f43616c8cf60fe; aco_compile_shader, aco_postprocess_shader; aco_ir.h 4082a9519ed49ee6600c0af2745a2d511fc6154a; RegClass; aco_register_allocation.cpp 50bf1bc1550737e7e865f690c7ca5941235af71b.
+- src/amd/vulkan/radv_pipeline.c c73afe08e149f4fbdbce774fbe8afdfd24db54b1; radv_pipeline_get_shader_key, radv_pipeline_stage_init, radv_pipeline_skip_shaders_cache; radv_cmd_buffer.c a8319c60d33a059314c1e0116c4745108c1dbed2; radv_get_pm4_cs, radv_CmdPipelineBarrier2.
+- src/amd/vulkan/radv_device_memory.c dc137cfa890f0867b1de5b26f3d41638ddb45da9; radv_alloc_memory; winsys/amdgpu/radv_amdgpu_winsys.c c47d421456505f8fad4e421cf558db7d15523c0e; radv_amdgpu_cs.c 3abb1ee199d858ba5ee345bc3431750439e6bb92, radv_amdgpu_cs_add_buffer_internal.
+- K59 [AMDGPU core infrastructure](https://docs.kernel.org/gpu/amdgpu/driver-core.html), GPU hardware structure; [DRM UAPI](https://docs.kernel.org/gpu/drm-uapi.html), render nodes dan user/kernel mode driver.
+
+#### Latihan
+
+1. RADV UMD atau KMD?
+2. KMD Linux AMD terkait?
+3. Apa render node?
+4. Gagal membuka node membuktikan GPU absent?
+5. Capability Vulkan hanya berdasarkan nama kartu?
+6. Apa fungsi radv_CreateDevice?
+7. Winsys berhubungan dengan apa?
+8. Loader langsung menjalankan shader GPU?
+9. NIR adalah apa?
+10. ACO default RADV?
+11. SPIR-V identik selalu binary sama?
+12. Apa fungsi instruction selection?
+13. aco_compile_shader memanggil select_program?
+14. Apa SSA repair lakukan secara konsep?
+15. Apa emit_program hasilkan?
+16. Apakah opcode AMD dapat ditebak dari NIR?
+17. VGPR per-lane atau scalar wave?
+18. SGPR digunakan untuk?
+19. Budget 120, slot per wave 24. Batas model?
+20. Budget 120, slot 31. Batas?
+21. Model register menjamin occupancy nyata?
+22. Apa pipeline key harus bedakan?
+23. Cache hit menjamin benar?
+24. Mode dump dapat memengaruhi cache?
+25. Apakah PM4 semua queue?
+26. IB singkatan?
+27. Dirty state berarti?
+28. Satu vkCmd satu paket selalu?
+29. BO singkatan?
+30. Daftar BO menjamin memory visible?
+31. Source add_buffer_internal deduplikasi apa?
+32. Jika realloc gagal, apa dicatat?
+33. radv_CmdPipelineBarrier2 delegasi ke?
+34. Apakah hasil no-op flush source berlaku semua driver?
+35. Apa catatan minimal bug GPU?
+36. Debug mode sama benchmark produksi?
+37. Apakah CPU test menjalankan PM4?
+38. Apa hazard cache key meninggalkan robust flag?
+39. Handle [4,4,7,4] dedup?
+40. Mengapa hardware validation terpisah?
+
+#### Evaluasi
+
+1. Jelaskan batas aplikasi–RADV–amdgpu.
+2. Jelaskan jalur SPIR-V→ISA.
+3. Apa risiko pass backend salah meski SSA frontend valid?
+4. Budget model 512, slot 80. Batas resident?
+5. Buat dua input yang wajib berbeda cache key.
+6. Mengapa PM4 tidak universal?
+7. Apa fungsi daftar BO dibanding barrier?
+8. Apa bug jika dirty flag tidak ditandai?
+9. Apa alasan debug dump dan reproduksi berbeda dari benchmark?
+10. Apa ruang bukti model ini?
+
+#### Kunci latihan
+
+1. UMD.
+2. amdgpu.
+3. Antarmuka DRM untuk operasi render sesuai UAPI.
+4. Tidak.
+5. Tidak.
+6. Membentuk logical device dan menginisialisasi state/queue.
+7. Lapisan sistem/DRM untuk resource dan submission.
+8. Tidak, dispatch ke implementasi.
+9. IR shader Mesa.
+10. Ya pada revisi sumber ini.
+11. Tidak, target dan state bisa berbeda.
+12. Menentukan operasi backend target.
+13. Ya.
+14. Memulihkan invariant SSA jika perubahan memerlukannya.
+15. Kode target dan informasi relevan sesuai backend.
+16. Tidak.
+17. Per-lane.
+18. Nilai bersama satu wave menurut model dokumentasi.
+19. 5.
+20. 3.
+21. Tidak.
+22. Input/state target dan semantik kompilasi relevan.
+23. Tidak.
+24. Ya, source menunjukkan pengecualian.
+25. Tidak.
+26. Indirect buffer.
+27. State perlu diperbarui/dipertimbangkan sebelum emission.
+28. Tidak.
+29. Buffer object.
+30. Tidak.
+31. Handle BO.
+32. VK_ERROR_OUT_OF_HOST_MEMORY.
+33. radv_barrier.
+34. Tidak.
+35. Commit, hardware, kernel, fitur, input, expected/actual.
+36. Tidak.
+37. Tidak.
+38. Reuse binary yang tidak sesuai kontrak.
+39. [4,7].
+40. Model tidak menguji perangkat/driver nyata.
+
+#### Kunci evaluasi
+
+1. App memanggil loader/UMD; winsys menghubungkan UMD ke DRM KMD yang mengelola resource/submission.
+2. Translate NIR, optimize/lower, link sesuai stage, ACO selection/postprocessing/emission.
+3. Backend punya invariant dan constraint register/ISA sendiri.
+4. 6, bukan occupancy nyata.
+5. Shader sama tetapi target GFX atau robustness berbeda.
+6. Format queue dan hardware generation berbeda.
+7. Daftar resource pengajuan; barrier dependency akses.
+8. State baru tidak diprogram sebelum operasi pengguna.
+9. Dump/policy cache bisa mengubah jalur dan timing.
+10. Hanya key, dedup dan budget model; tidak menguji shader/driver/hardware nyata.
+
+### Bab 9.1 A — Perbandingan ANV, NVK dan RADV
+
+#### MDE09.01 — Capability perangkat dan batas vendor
+
+Capability adalah kemampuan yang dilaporkan perangkat/driver. Sebuah aplikasi Vulkan harus meminta fitur yang diperlukan dan menguji nilai limit yang relevan. Nama vendor tidak cukup.
+
+Misalkan A mendukung feature F dan subgroup maksimum 64; B mendukung F dan maksimum 32. Program yang memerlukan F dan subgroup 64 belum tentu portable pada B. Jika shader dapat memakai algoritme alternatif, pilih berdasarkan query, bukan nama vendor.
+
+NVK nvk_get_device_features bahkan membedakan chip tertentu dalam generasi yang sama. Ini contoh konkret bahwa nama generasi saja tidak menentukan seluruh tabel feature.
+
+#### MDE09.02 — ANV, device, KMD backend dan compiler Intel
+
+ANV adalah driver Vulkan Mesa untuk Intel. Source anv_physical_device_try_create membuka node DRM. anv_CreateDevice menginisialisasi logical device. anv_device_setup_context_or_vm memilih jalur i915 atau Xe menurut kmd_type.
+
+anv_kmd_backend_get di anv_kmd_backend.c mengembalikan backend I915/XE dan jalur stub tertentu. Jangan menyamakan stub dengan GPU fisik. Pada source, subdirectory i915 dan xe memiliki implementasi berbeda.
+
+Compiler Intel berada pada jalur terpisah dari administrasi device. Source anv_shader_compile.c memanggil brw_compile atau jay_compile bila intel_use_jay mengizinkan. Tidak sah menyebut ANV hanya memiliki satu backend compiler pada revisi tersebut.
+
+#### MDE09.03 — Lowering NIR ANV untuk graphics dan compute
+
+NIR common tidak menghilangkan kebutuhan lowering yang khusus driver. anv_nir_apply_pipeline_layout menghubungkan representasi resource dengan layout pipeline ANV. Source compile membangun key stage, robustness dan parameter linking, termasuk fragment/tessellation/mesh.
+
+Dokumentasi ANV membedakan state pipeline yang relatif statik dan dynamic state emission. Binding table dan surface state mempunyai representasi hardware yang diurus driver; descriptor Vulkan tidak identik dengan satu register.
+
+Compute tidak memakai alur rasterizer, namun tetap membutuhkan program key, workgroup size, resource binding dan dispatch state. Stage key dapat memengaruhi binary.
+
+#### MDE09.04 — NVK, device dan Nouveau winsys
+
+NVK adalah driver Vulkan Mesa NVIDIA. Kernel Nouveau menyediakan antarmuka DRM yang berbeda dari driver proprietary dan dari amdgpu/i915/Xe.
+
+nvk_physical_device.c mengisi feature/extension/properties. nvk_device.c menyediakan state device, dan nvk_queue_submit_exec memproses submission, termasuk flush map tabel descriptor dan upload shader yang relevan. Source nouveau/winsys/nouveau_device.c menyediakan fungsi seperti nouveau_ws_device_new.
+
+Dokumentasi NVK revisi ini menyebut batas kernel Linux 6.6 untuk dukungan driver. Itu tidak membuktikan setiap kernel/GPU/firmware lokal berfungsi; uji konfigurasi aktual.
+
+#### MDE09.05 — NAK compiler
+
+NAK adalah backend shader compiler NVK. nvk_preprocess_nir memanggil nak_preprocess_nir, dengan lowering spesifik stage seperti input attachment fragment. nvk_shader.c memanggil nak_compile_shader dan menerima kode serta informasi shader.
+
+src/nouveau/compiler/nak/lib.rs mendaftarkan modul from_nir, ir, liveness, assign_regs, legalization dan optimasi/scheduling. api.rs memuat nak_compile_shader_internal; from_nir.rs mencabangkan lowering nir_op_iadd menurut bit size. Ini source Rust dengan antarmuka ke C, bukan berarti seluruh NVK ditulis Rust.
+
+Semantik operasi integer 32/64 bit perlu dijaga sekalipun backend mengeluarkan jumlah instruksi berbeda. Tidak perlu menebak instruction opcode GPU.
+
+#### MDE09.06 — Perbedaan antarmuka DRM kernel
+
+Linux DRM memberi kerangka umum render nodes, memory sharing dan ioctl. UAPI spesifik driver tetap berbeda. AMD menggunakan amdgpu, Intel memakai i915 atau Xe sesuai perangkat dan konfigurasi, NVK menggunakan Nouveau.
+
+IOCTL adalah operasi kontrol pada file descriptor. Jenis argumen, struktur resource, context/VM, synchronization dan error handling berbeda antar KMD. Jangan mengirim struktur ioctl vendor A ke vendor B. Gunakan backend yang cocok.
+
+Intel Xe memiliki dokumentasi memory management dan execution queues; Nouveau dokumentasi NVKM; AMD dokumentasi core infrastructure. Ketiga dokumen membantu memahami batas kernel, bukan manual lengkap firmware.
+
+#### MDE09.07 — Common Vulkan runtime dan backend vendor
+
+Mesa memiliki kode common pada src/vulkan/runtime. vk_device_init menginisialisasi bagian device common; vk_queue_init menyiapkan objek queue, lock, index dan mode submit. vk_queue_submit_alloc menyiapkan data submission.
+
+Driver dapat menyisipkan operasi khusus di atas runtime common. Karena itu bug validasi object lifetime yang dapat ditelusuri ke routine common mungkin berdampak beberapa backend, sedangkan bug lowering target mungkin hanya backend tertentu. Jangan menyimpulkan cakupan tanpa reproduksi.
+
+Gunakan pola debugging: cek call graph dan state common dahulu, lalu jalur khusus driver di mana data berubah.
+
+#### MDE09.08 — Tabel feature dan limit independen
+
+Feature table memberi flag kemampuan. Extension table menyatakan dukungan extension. Properties/limits memberi nilai seperti alignment, jumlah descriptor atau ukuran subgroup. Hubungan masing-masing mengikuti Vulkan dan syarat fitur/extension.
+
+nvk_get_device_extensions, nvk_get_device_features dan nvk_get_device_properties merupakan tiga lokator berbeda. anv_physical_device_init_heaps mengisi informasi heap yang bergantung perangkat. Jangan mengubah satu flag demi membuat aplikasi lolos validasi tanpa memastikan seluruh implementasi memenuhi kontrak.
+
+Tabel di dokumentasi adalah peta awal, bukan pengganti query runtime. Sertakan revision Mesa, kernel, firmware, hardware dan enabled features pada laporan.
+
+#### MDE09.09 — Perbandingan semantis lintas driver
+
+Perbandingan semantis memakai input yang valid dan oracle yang sama: misalnya compute menghasilkan integer tertentu, atau citra dibanding toleransi yang dijustifikasi. Floating point, filter, rasterization dan operasi implementation-dependent perlu oracle yang sesuai spesifikasi, bukan menuntut byte identik universal.
+
+Jika RADV benar dan NVK salah pada input tertentu, itu bukti kasus reproduksi pada konfigurasi yang diuji, bukan bukti RADV selalu benar atau NVK selalu lebih lambat. Jika semua driver berbeda, cek undefined behavior aplikasi, state shader dan oracle dahulu.
+
+Model CPU berikut mengecek feature negotiation dan oracle terdefinisi. Ini tidak melakukan query, compile atau dispatch driver.
+
+<!-- python-test: mde09-driver-model -->
+```python
+drivers=[
+    {"name":"A","features":{"compute","f"},"max_local":64},
+    {"name":"B","features":{"compute","f"},"max_local":32},
+    {"name":"C","features":{"compute"},"max_local":128},
+]
+def accepts(d,required,local):
+    return required<=d["features"] and 0<local<=d["max_local"]
+assert [d["name"] for d in drivers if accepts(d,{"f"},64)]==["A"]
+assert [d["name"] for d in drivers if accepts(d,{"f"},32)]==["A","B"]
+def oracle(xs):
+    return [(x*3+1)%256 for x in xs]
+xs=[0,2,255]
+assert oracle(xs)==[1,7,254]
+def matches(got):
+    return got==oracle(xs)
+assert matches([1,7,254])
+assert not matches([1,7,255])
+```
+
+##### Rujukan source
+
+K57 Mesa tag mesa-26.2.4, object 3c479d6ab629eb9f6e2219fc77173058798e9795 → commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. [Pohon upstream](https://gitlab.freedesktop.org/mesa/mesa/-/tree/96cb43121031992b85767f9c1be8f3f48e22b1d2). Transport mirror chaotic-cx/mesa-mirror. Blob aktual:
+
+- [ANV docs](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/docs/drivers/anv.rst) 3e6b4b343e6ddd676fd3df81b660bea33c43a669, Binding Model, Pipeline state emission.
+- src/intel/vulkan/anv_physical_device.c 86a86f72264042914dee81cb765c8894258f4d37; anv_physical_device_try_create, anv_physical_device_init_heaps; anv_device.c 58b7b36861665b9e4dc3f0c7d4fab03d60a62a77; anv_device_setup_context_or_vm; anv_kmd_backend.c 8ce882bba26aea281fcfc05ecdca36882cd5bb0a; anv_kmd_backend_get.
+- src/intel/vulkan/i915/anv_kmd_backend.c d7e4e38e88a781eb3b795945b75da0a343c2a05f; xe/anv_kmd_backend.c 08252478ac296d2f8ed1d2318c32951cc2fefb1a.
+- src/intel/vulkan/anv_shader_compile.c ea04075bacee1abdd41c73308dc91011a65144d8; anv_shader_hash_state, brw_compile/jay_compile; anv_nir_apply_pipeline_layout.c d77dce1c1c9b8beb8c591d0bbb664deb3daa9742.
+- [NVK docs](https://gitlab.freedesktop.org/mesa/mesa/-/blob/96cb43121031992b85767f9c1be8f3f48e22b1d2/docs/drivers/nvk.rst) 21475984595b7ecb61f376bc92e8ec7560dd5d64, Hardware, Kernel requirements, Debugging.
+- src/nouveau/vulkan/nvk_physical_device.c 71242e72cd91dc34258f161860ee551394799f99; nvk_get_device_extensions/features/properties; nvk_device.c 40decf9b119e975f7743c63cee9b2335dbd70566; nvk_queue.c 4061705eb56056ba336bcf84ae7977d99fb5535b; nvk_queue_submit_exec; nvk_shader.c 6f649f8572649d11ec15895d188a47da9796da34; nvk_preprocess_nir, nak_compile_shader.
+- src/nouveau/winsys/nouveau_device.c f5ad9d5db0f15d52162585258bda7bffc765e52a; nouveau_ws_device_new.
+- src/nouveau/compiler/nak/lib.rs 55cb3e17d165377a0c99e9cba2661997e65a8ffa; api.rs f091e3d3702c648dd0e3ec61f0cc019f6cf102fc; from_nir.rs fa3dd21f507138cdf5efbf00242c6350e717ed53, nir_op_iadd.
+- src/vulkan/runtime/vk_device.c 1b422dc8a6c5e8aab69622f13ac647a55f193087; vk_device_init; vk_queue.c b6b8ba7e2b4d5b8a3f29f8d190a2fa7f5e5c9d33; vk_queue_init, vk_queue_submit_alloc.
+- K59 [DRM UAPI](https://docs.kernel.org/gpu/drm-uapi.html), [Xe](https://docs.kernel.org/gpu/xe/index.html), [Nouveau](https://docs.kernel.org/gpu/nouveau.html), [AMDGPU core](https://docs.kernel.org/gpu/amdgpu/driver-core.html).
+
+#### Latihan
+
+1. Nama vendor cukup untuk feature?
+2. F didukung tetapi limit local 32; program local64?
+3. Feature query berasal dari apa?
+4. Apa ANV?
+5. ANV KMD bisa apa?
+6. Apa kegunaan stub?
+7. anv_CreateDevice menginisialisasi apa?
+8. BRW satu-satunya backend pada revisi ini?
+9. Apa fungsi anv_nir_apply_pipeline_layout?
+10. Graphics dan compute sama state rasterizer?
+11. Descriptor Vulkan identik register tunggal?
+12. Kenapa key tahap penting?
+13. Apa NVK?
+14. KMD terkait NVK Linux?
+15. nvk_queue_submit_exec mem-flush apa sebelum kerja yang relevan?
+16. Apakah kernel 6.6 membuktikan setiap perangkat berjalan?
+17. Backend compiler NVK?
+18. NAK menggunakan bahasa apa dalam source yang dibaca?
+19. Apakah semua NVK Rust?
+20. from_nir membedakan iadd berdasarkan apa?
+21. Mengapa opcode target tidak ditebak?
+22. IOCTL adalah apa?
+23. Boleh memakai ioctl vendor A pada driver B?
+24. DRM common menghilangkan semua vendor difference?
+25. Apa fungsi vk_queue_init?
+26. Apa fungsi vk_queue_submit_alloc?
+27. Bug common pasti berdampak semua driver?
+28. Fitur table sama properties?
+29. Limit 32 dan fitur benar, requirement local64 valid?
+30. Extension tersedia menjamin semua fitur extension aktif?
+31. Mengapa flag feature tidak boleh diaktifkan paksa?
+32. Apakah dokumentasi mengganti runtime query?
+33. Oracle integer modulo 256 untuk x=4,3x+1?
+34. x=255?
+35. Citra driver berbeda satu LSB selalu bug?
+36. Satu kegagalan backend membuktikan semua perangkat gagal?
+37. Semua driver gagal sama, apa cek pertama?
+38. Model menguji feature A/B/C nyata?
+39. Apa bukti runtime butuh?
+40. Apa informasi penting pada laporan?
+
+#### Evaluasi
+
+1. Driver A F+64, B F+32, C tanpa F+128. Program F+48 memilih?
+2. Bedakan ANV device/KMD dan shader backend.
+3. Jelaskan NIR lowering ANV resource.
+4. Jelaskan NVK→NAK berdasarkan source.
+5. Mengapa satu NIR tidak satu ISA universal?
+6. Apa risiko mengganti ioctl tanpa backend?
+7. Bagaimana menilai bug common vs vendor?
+8. Apa beda extension, feature, property?
+9. Rancang oracle floating point.
+10. Apa batas hasil model?
+
+#### Kunci latihan
+
+1. Tidak.
+2. Tidak memenuhi.
+3. Implementasi/perangkat runtime.
+4. Driver Vulkan Mesa Intel.
+5. i915 atau Xe sesuai konfigurasi.
+6. Jalur backend model/tes sesuai source, bukan hardware fisik.
+7. Logical device.
+8. Tidak; terdapat jalur JAY bersyarat.
+9. Lowering resource/interface layout ke representasi ANV.
+10. Tidak.
+11. Tidak.
+12. State/kontrak dapat memengaruhi kompilasi.
+13. Driver Vulkan Mesa NVIDIA.
+14. Nouveau.
+15. Map descriptor table dan shader heap sesuai source.
+16. Tidak.
+17. NAK.
+18. Rust.
+19. Tidak.
+20. Bit size.
+21. Harus berdasarkan source/ISA dan semantik target.
+22. Operasi kontrol atas file descriptor.
+23. Tidak.
+24. Tidak.
+25. Inisialisasi bagian common queue.
+26. Menyiapkan data submission.
+27. Belum, perlukan reproduksi.
+28. Tidak.
+29. Tidak.
+30. Tidak.
+31. Implementasi harus memenuhi seluruh kontrak.
+32. Tidak.
+33. 13.
+34. 254.
+35. Tidak; bergantung toleransi kontrak.
+36. Tidak.
+37. Validitas aplikasi dan oracle, lalu shared path.
+38. Tidak, data fiktif.
+39. Test nyata dengan device/driver/config yang diketahui.
+40. Commit, kernel, GPU, enabled features, input dan hasil.
+
+#### Kunci evaluasi
+
+1. A saja.
+2. Device memilih i915/Xe untuk interaksi kernel; compiler BRW/JAY menghasilkan code target dengan kondisi.
+3. Layout Vulkan dipetakan ke representasi driver/target via pass, lalu backend menggunakan key dan lowering.
+4. nvk_preprocess_nir memanggil preprocessing NAK, nvk shader compile memanggil NAK, source Rust memilih IR dan register/code.
+5. Target/constraint dan state berbeda.
+6. Argumen/protokol tidak cocok dengan KMD, operasi gagal atau kontrak rusak.
+7. Isolasi perubahan di call graph common/target, bandingkan reproduksi terkontrol.
+8. Dukungan extension, kemampuan dapat diaktifkan, dan nilai/limit yang dilaporkan.
+9. Tentukan hasil sesuai operasi, rounding dan toleransi yang dijustifikasi spesifikasi; jangan menuntut bit-identik sembarang.
+10. Hanya negotiation dan integer oracle fiktif; tidak membuktikan Mesa/driver nyata.
+
+### Bab 10.1 A — Memori GPU Linux, resource dan interoperability
+
+#### MDE10.01 — BO, GEM dan namespace handle
+
+BO (*buffer object*) merepresentasikan penyimpanan atau objek backing yang dikelola driver. GEM (*Graphics Execution Manager*) ialah dukungan pengelolaan objek memori pada DRM, bukan hanya nama allocator userspace.
+
+Handle GEM bersifat lokal pada DRM file, bukan identitas global objek dan bukan pointer CPU. Dua aplikasi yang membuka DRM file terpisah dapat menerima angka handle sama untuk objek berbeda; dua descriptor yang menduplikasi file description juga perlu dibedakan dari dua pembukaan independen.
+
+PRIME/dma-buf menyediakan pertukaran file descriptor yang merujuk buffer bersama melalui kontrak kernel. Angka FD juga lokal pada tabel descriptor proses; mengirim integer tanpa memindahkan hak referensi yang sah tidak membagikan buffer.
+
+Source nouveau_ws_bo_from_dma_buf_locked menggunakan drmPrimeFDToHandle, mencari handle pada tabel BO, dan menambah referensi jika BO sudah dikenal. Ini contoh bahwa import tidak selalu berarti membuat backing storage baru.
+
+#### MDE10.02 — Memory type, heap dan alokasi driver
+
+Memory type Vulkan menentukan properti dan heap terkait. Driver mentranslasikan pilihan type serta flag alokasi ke kebijakan backing storage perangkat. GEM/TTM dan allocator vendor memberi mekanisme berbeda sesuai perangkat.
+
+Source radv_alloc_memory memproses import/export dan dedicated allocation info. anv_device_alloc_bo serta nvk_AllocateMemory berada pada jalur Intel/NVIDIA yang sesuai. Jangan mengasumsikan alokasi selalu benar-benar di VRAM atau semua heap independen secara fisik.
+
+Jika dua type merujuk heap sama berukuran 1024 unit, satu allocation 600 dan lainnya 500 tidak berarti tersedia 2048 unit hanya karena ada dua type. Ketersediaan nyata juga bergantung budget dan resource yang telah dipakai.
+
+#### MDE10.03 — GPU virtual address, VM mapping dan residency
+
+VA adalah virtual address. GPU VM memetakan rentang VA ke backing penyimpanan dengan aturan page/mapping. Reservasi rentang address tidak selalu berarti backing telah tersedia/resident.
+
+Residency berarti backing dapat dipakai perangkat sesuai kontrak saat operasi yang relevan; detail page fault/migrasi tergantung driver dan hardware. GPU VA bukan alamat virtual CPU. VkDeviceAddress yang valid tidak berarti host dapat dereference pointer itu.
+
+Dokumentasi DRM GPUVM menjelaskan drm_gpuvm dan mapping drm_gpuva yang melacak GEM backing. Source radv_amdgpu_bo_va_op mengatur operasi VA AMD; nouveau_ws_bo_bind_vma menyiapkan DRM_NOUVEAU_VM_BIND_OP_MAP beserta handle/range/offset. Mekanisme berbeda, kebutuhan dasar menjaga mapping dan lifetime serupa.
+
+Contoh model page 4096 byte: mapping backing 8192 byte pada VA 0x2000 meliputi [0x2000,0x4000). VA 0x4000 di luar range. Ini aritmetika interval, bukan format page table perangkat.
+
+#### MDE10.04 — CPU mapping, cache dan coherency
+
+Mapping host menyediakan akses virtual CPU ke penyimpanan yang sesuai. Coherency mengatur kesesuaian tampilan data, ordering mengatur kapan akses berkonflik boleh terjadi. Keduanya bukan hal sama.
+
+Kernel dma-buf menetapkan penanda start/end akses CPU melalui DMA_BUF_IOCTL_SYNC untuk pengelolaan coherency bila mapping dma-buf dipakai. Ini bukan mekanisme mutual exclusion; aplikasi harus menunggu pekerjaan perangkat/driver lain sesuai kontrak sebelum mengakses, lalu menerbitkan pekerjaan berikutnya setelah akses selesai. EINTR/EAGAIN pada ioctl perlu ditangani sesuai dokumentasi.
+
+Vulkan vkFlushMappedMemoryRanges/vkInvalidateMappedMemoryRanges merupakan kontrak lain, pada allocation noncoherent Vulkan yang relevan. Jangan mencampur API. Source RADV pinned memiliki fungsi flush/invalidate yang mengembalikan sukses tanpa kerja tambahan pada jalur tersebut; source NVK mempunyai jalur invalidate dengan granularitas atom. Perbedaan itu tidak memberi aplikasi izin mengabaikan memory properties.
+
+#### MDE10.05 — Image tiling dan modifier
+
+Tiling berarti menata texel dalam blok untuk pola akses hardware, bukan hanya matriks row-major biasa. DRM format modifier mendeskripsikan layout tertentu bersama FourCC/format, plane, offset, pitch dan parameter terkait. Modifier dapat mencakup aspek kompresi/layout yang spesifik.
+
+Dua image berformat nominal sama dapat memiliki modifier berbeda. Mengirim dma-buf FD saja tidak memberi importer pengetahuan layout texel. Format, dimensi, plane, pitch, offset, modifier dan kemampuan penggunaan perlu disepakati.
+
+Source radv_select_modifier memilih modifier sesuai format dan daftar yang diizinkan; nvk_get_drm_format_modifier_properties_list melaporkan properti modifier; nvk_image_plane_bind memeriksa alignment plane dan kondisi compression. Jangan menyimpulkan algoritme swizzle nyata tanpa definisi layout source yang relevan.
+
+#### MDE10.06 — Synchronization, dma_resv dan dma_fence
+
+dma_fence merepresentasikan completion pekerjaan asinkron kernel. dma_resv mengelola himpunan fence yang terkait buffer untuk protokol implicit synchronization; detail usage category/locking merupakan kontrak kernel.
+
+Reservation di sini bukan memesan byte heap. Ia berkaitan dengan dependency/resource synchronization. Jangan menyamakan fence kernel dengan VkFence secara langsung: driver dapat memetakan lewat sync objects, sync files atau mekanisme lain.
+
+Device A menulis buffer, device B akan membaca. B harus memperoleh dependency completion dan visibility yang sesuai interop, bukan sekadar menerima FD. Implicit synchronization mengandalkan protokol dan fence yang dikelola kernel; explicit synchronization melalui signal/wait yang disepakati. Kedua pihak harus mengetahui kontrak yang mereka pakai.
+
+#### MDE10.07 — Resource lifetime, referensi dan eviction
+
+Eviction memindahkan atau menarik resource dari lokasi tertentu karena kebutuhan memori, tanpa selalu menghapus identitas logis. Destruction mengakhiri kepemilikan objek menurut API. Unbind menghapus mapping virtual. Ketiganya berbeda.
+
+GEM memiliki reference counting; handle, attachment, mapping dan pekerjaan terkait dapat memperpanjang lifetime sesuai mekanisme driver. Melepas satu handle tidak otomatis membebaskan objek jika referensi lain masih hidup.
+
+TTM menangani resource placement dan migration sesuai driver. Source allocator Intel anv_device_release_bo dan RADV winsys bo_destroy menunjukkan jalur pelepasan, tetapi setiap sumber harus diperiksa locking/refcount dan error path sebelum perubahan.
+
+Jangan memaksa eviction atau unbind pada resource pending tanpa protokol yang menjamin keselamatan. Device lost juga bukan izin mengabaikan semua cleanup API.
+
+#### MDE10.08 — External memory dan interoperabilitas
+
+Interoperability berarti komponen berbeda bekerja bersama melalui kontrak yang sama. External memory Vulkan membutuhkan query dan handle type yang sesuai, import/export flags, parameter resource, ownership dan synchronization. OPAQUE_FD dan DMA_BUF adalah handle type dengan semantik berbeda; jangan mengganti satu dengan yang lain.
+
+Source anv_device_import_bo/export_bo, radv_amdgpu_winsys_bo_from_fd dan nouveau_ws_bo_from_dma_buf menunjukkan jalur backing import/export vendor. ANV export memeriksa BO bertanda external. Source ini tidak menyatakan setiap resource Vulkan bisa dibagikan.
+
+Untuk interop image, sepakati modifier/layout dan batas fitur format, serta protocol release/acquire yang relevan. Untuk FD, ikuti aturan ownership spesifik API sukses/gagal: beberapa operasi mengonsumsi FD, yang lain membiarkan pemanggil menutup. Jangan memakai atau menutup FD yang sudah dipindah kepemilikannya.
+
+#### MDE10.09 — Source debugging dan invalidation yang aman
+
+Invalidation dapat berarti menghapus cache CPU, mengubah validitas mapping atau cache bookkeeping driver. Selalu sebutkan lapisannya. Cache invalidation host tidak menyelesaikan dependency eksekusi GPU, dan invalidating entry internal driver tidak otomatis membuat pointer lama sah.
+
+Audit bug memori: catat identity BO dan namespace handle, ukuran/alignment, range mapping, import/export lifetime, modifier, fence/dependency dan hasil syscall. Reproduksi dengan resource milik test sendiri, jangan membaca memori perangkat yang tidak diotorisasi. Jangan menjalankan ioctl mentah, merusak mapping atau mengusik resource sistem demi coba-coba.
+
+Model Python berikut menggunakan namespace dan referensi abstrak. Ia tidak membuka DRM device, FD, atau mmap, serta tidak mereproduksi ioctl/kernel nyata.
+
+<!-- python-test: mde10-memory-model -->
+```python
+class Handles:
+    def __init__(self):
+        self.refs={}
+        self.table={}
+    def add(self,file,h,obj):
+        assert (file,h) not in self.table
+        self.table[file,h]=obj
+        self.refs[obj]=self.refs.get(obj,0)+1
+    def close(self,file,h):
+        obj=self.table.pop((file,h))
+        self.refs[obj]-=1
+        if self.refs[obj]==0:
+            del self.refs[obj]
+h=Handles()
+h.add("drm-A",7,"BO1")
+h.add("drm-B",7,"BO2")
+h.add("drm-C",2,"BO1")
+assert h.table["drm-A",7]!=h.table["drm-B",7]
+assert h.refs["BO1"]==2
+h.close("drm-A",7)
+assert h.refs["BO1"]==1
+h.close("drm-C",2)
+assert "BO1" not in h.refs
+assert h.refs["BO2"]==1
+def translate(va,start,size,backing_offset):
+    if not start<=va<start+size:
+        raise ValueError("outside mapping")
+    return backing_offset+va-start
+assert translate(0x2000,0x2000,8192,0)==0
+assert translate(0x3fff,0x2000,8192,0)==8191
+try: translate(0x4000,0x2000,8192,0)
+except ValueError: pass
+else: raise AssertionError("range")
+def allow_read(completed,visible,layout_matches):
+    return completed and visible and layout_matches
+assert not allow_read(True,False,True)
+assert not allow_read(False,True,True)
+assert not allow_read(True,True,False)
+assert allow_read(True,True,True)
+```
+
+Model refcount hanya menghitung handle model, tidak meliputi attachment, FD, mapping atau pending jobs. Mapping tidak memodelkan page faults maupun residency. Predicate read hanya tiga prasyarat abstrak, bukan bukti lengkap Vulkan/DRM.
+
+##### Audit sumber
+
+K57 Mesa mesa-26.2.4, object 3c479d6ab629eb9f6e2219fc77173058798e9795 → commit 96cb43121031992b85767f9c1be8f3f48e22b1d2. [Pohon upstream](https://gitlab.freedesktop.org/mesa/mesa/-/tree/96cb43121031992b85767f9c1be8f3f48e22b1d2); transport mirror chaotic-cx/mesa-mirror. Blob aktual:
+
+- src/amd/vulkan/radv_device_memory.c dc137cfa890f0867b1de5b26f3d41638ddb45da9; radv_alloc_memory, radv_FlushMappedMemoryRanges, radv_InvalidateMappedMemoryRanges.
+- src/amd/vulkan/winsys/amdgpu/radv_amdgpu_bo.c 8e66ef80e79a584dbe9e711e0213ae41aa05e972; radv_amdgpu_bo_va_op, radv_amdgpu_winsys_bo_map/from_fd/destroy.
+- src/amd/vulkan/radv_image.c 2fc9a4a5be159d1d8f4fd0f82e2a5acfc5c81990; radv_select_modifier, radv_bind_image_memory; radv_buffer.c 645654f153cbfcfae1412e10b0684b6429f12493; radv_get_buffer_memory_requirements, radv_bo_virtual_bind.
+- src/intel/vulkan/anv_allocator.c 51e36e44c4032ad7df1a32286aef2349178a9ced; anv_device_alloc_bo, anv_device_import_bo/export_bo/release_bo; anv_image.c 270f885274b4e194c7d97138b3fb947085ad74c4; anv_bind_image_memory, anv_image_get_memory_requirements.
+- src/nouveau/winsys/nouveau_bo.c 2859b751071b559e275251c362454a79aa1b01ae; nouveau_ws_bo_bind_vma, nouveau_ws_bo_from_dma_buf_locked, nouveau_ws_bo_map/destroy.
+- src/nouveau/vulkan/nvk_device_memory.c c035c4712694b436dd4c74b6338ce2ea3310b5c3; nvk_AllocateMemory, nvk_InvalidateMappedMemoryRanges; nvk_image.c e5267ef20ce313dd17d96bd990d8bf0760ac3487; nvk_get_drm_format_modifier_properties_list, nvk_image_plane_bind.
+- K59 [DRM Memory Management](https://docs.kernel.org/gpu/drm-mm.html), GEM Lifetime/Naming/Mapping, TTM, PRIME, GPUVM; [dma-buf](https://docs.kernel.org/driver-api/dma-buf.html), export/import, dma-fence/resv, DMA_BUF_IOCTL_SYNC; [DRM UAPI](https://docs.kernel.org/gpu/drm-uapi.html), framebuffer modifiers, dma-buf interoperability, render/cross-device UAPI.
+
+#### Latihan
+
+1. BO singkatan?
+2. GEM singkatan?
+3. Handle GEM global?
+4. FD 8 pada dua proses pasti buffer sama?
+5. Import dma-buf selalu copy data?
+6. Dua handle ke objek sama, lepas satu. Objek pasti bebas?
+7. Dua memory type satu heap 1024, kapasitas 2048?
+8. Vulkan memory type sama dengan GEM handle?
+9. Apa VA?
+10. Reservasi VA berarti backing resident?
+11. GPU VA boleh dereference CPU?
+12. Mapping [4096,8192), VA 8191 valid?
+13. Mapping itu VA 8192 valid?
+14. VA 4200, start4096, backing offset100. Terjemahan?
+15. Apa coherency?
+16. Apakah coherency memastikan mutual exclusion?
+17. DMA_BUF_IOCTL_SYNC START/END mengganti wait device?
+18. EINTR/EAGAIN harus bagaimana?
+19. Vulkan flush dan dma-buf sync identik?
+20. No-op flush RADV berarti semua allocation coherent?
+21. Tiling selalu row-major?
+22. Modifier menggambarkan apa?
+23. Dua image format sama modifier berbeda. Interpretasi sama?
+24. FD saja cukup menginterpretasi image?
+25. dma_fence mewakili apa?
+26. dma_resv menyimpan apa?
+27. dma_resv memesan ukuran memory heap?
+28. Menerima FD membuktikan write selesai?
+29. Eviction sama destruction?
+30. Unbind sama free objek?
+31. Boleh unbind pending resource tanpa bukti?
+32. External memory semua resource didukung?
+33. OPAQUE_FD dan DMA_BUF dapat dipertukarkan bebas?
+34. Siapa menutup FD setelah import?
+35. Apa yang perlu disepakati interop image?
+36. Invalidation CPU cache menyelesaikan GPU execution?
+37. Apa log minimal bug mapping?
+38. Model handle menghitung attachment nyata?
+39. Model VA membuktikan residency?
+40. CPU test membuka DRM?
+
+#### Evaluasi
+
+1. Dua DRM file memiliki handle 7. Mengapa perlu pair (file,handle)?
+2. BO memiliki 3 referensi, dua lepas. Bebas?
+3. Mapping start 0x8000 size 4096. Alamat akhir inklusif?
+4. Mapping CPU coherent tetapi device sedang menulis. Boleh baca?
+5. Jelaskan DMA_BUF_IOCTL_SYNC boundary.
+6. Apa risiko importer menebak stride image tiled?
+7. Bedakan dma_fence dan dma_resv.
+8. Bedakan eviction, unbind dan destroy.
+9. Rancang audit transfer buffer external.
+10. Apa batas proof model?
+
+#### Kunci latihan
+
+1. Buffer object.
+2. Graphics Execution Manager.
+3. Tidak, lokal DRM file.
+4. Tidak.
+5. Tidak.
+6. Tidak.
+7. Tidak.
+8. Tidak.
+9. Virtual address.
+10. Tidak.
+11. Tidak secara umum.
+12. Ya.
+13. Tidak.
+14. 204.
+15. Kesesuaian tampilan data menurut domain/kontrak.
+16. Tidak.
+17. Tidak.
+18. Tangani/retry sesuai dokumentasi.
+19. Tidak, API/kontrak berbeda.
+20. Tidak dapat disimpulkan universal.
+21. Tidak.
+22. Layout spesifik bersama metadata format.
+23. Tidak dijamin.
+24. Tidak.
+25. Completion operasi asinkron.
+26. Informasi fence terkait buffer sesuai usage.
+27. Tidak.
+28. Tidak.
+29. Tidak.
+30. Tidak.
+31. Tidak.
+32. Tidak, query handle/usage compatibility.
+33. Tidak.
+34. Sesuai aturan API sukses/gagal dan transfer ownership.
+35. Format, plane, modifier, pitch, offset, dimensi, ownership/sync.
+36. Tidak.
+37. Namespace/identity, range/size, flags, lifetime, dependency, syscall result.
+38. Tidak.
+39. Tidak.
+40. Tidak.
+
+#### Kunci evaluasi
+
+1. Angka handle hanya unik lokal file; pair menghindari salah identitas.
+2. Tidak, satu referensi masih hidup.
+3. 0x8fff; 0x9000 di luar.
+4. Tidak tanpa sinkronisasi akses yang diperlukan.
+5. START sebelum CPU akses, END sesudah, flag yang sesuai; wait/ordering eksternal terpisah.
+6. Membaca lokasi texel salah atau melanggar kontrak layout.
+7. Fence completion tunggal; reservation mengelola himpunan dependency fence buffer.
+8. Eviction mengubah placement/residency, unbind menghapus mapping, destroy mengakhiri objek.
+9. Cek handle type kompatibel, rights/ownership FD, parameter resource, metadata dan dependency sinkronisasi.
+10. Hanya namespace/refcount sederhana, interval VA dan predicate; bukan validasi kernel/GPU nyata.
+
+### Bab 11.1 A — Command submission dan batas kernel
+
+Kita menelusuri perjalanan command dari aplikasi menuju driver userspace, kernel dan GPU. Contoh implementasi utama adalah RADV pada Mesa 26.2.4 yang dipin. Linux v6.12 dipakai sebagai contoh source kernel yang terpisah; ini bukan bukti kedua versi tersebut telah dibangun atau diuji bersama.
+
+#### MDE11.01 — Vulkan command recording versus driver command stream
+
+*Record* berarti mencatat. Vulkan command buffer mencatat kerja yang akan disubmit; command recording sendiri tidak berarti GPU telah menjalankan pekerjaan. Driver dapat menyimpan state dan menerjemahkan perintah menjadi representasi internal, yang bentuknya berbeda antar-implementation.
+
+Pada RADV, source radv_cmd_buffer.c menunjukkan radv_BeginCommandBuffer memanggil runtime vk_command_buffer_begin, lalu menyiapkan state yang relevan untuk queue family. radv_EndCommandBuffer mengambil cmd_buffer->cs dan stream gang ACE bila ada, menangani flush state dan menyelesaikan command buffer. Ini bukti bahwa record/end juga menyentuh state driver, bukan hanya daftar nama API.
+
+*Command stream* adalah urutan instruksi atau data command internal yang akan ditafsirkan oleh perangkat. Stream bukan SPIR-V shader: shader menguraikan program invocation, sedangkan stream mengatur kerja, state, referensi resource, dan dispatch/draw.
+
+Contoh abstraksi: aplikasi record bind pipeline, bind buffer, draw 3. Driver dapat menyiapkan hardware state dan packet ketika record atau saat tahap lain yang sah. GPU belum wajib menggambar ketika fungsi record kembali.
+
+<!-- python-test: mde11-record-submit-model -->
+```python
+commands=[]
+completed=[]
+def record(op):
+    commands.append(op)
+def execute(submitted):
+    completed.extend(submitted)
+record("bind")
+record("draw")
+assert completed==[]
+snapshot=list(commands)
+execute(snapshot)
+assert completed==["bind","draw"]
+```
+
+Model tidak meniru format packet hardware dan tidak menjamin ordering semua Vulkan commands. Ia hanya membedakan waktu recording dan execution.
+
+#### MDE11.02 — Winsys, batch dan queue
+
+*Winsys* adalah singkatan window system, tetapi pada driver Mesa istilah ini juga dipakai untuk lapisan abstraksi platform/kernel yang mengelola buffer, context dan submission. Jangan menyamakan winsys RADV dengan WSI swapchain.
+
+*Batch* adalah kumpulan kerja yang dapat disubmit bersama. Queue API adalah objek Vulkan yang menerima submission. Di bawah API, driver memiliki queue/context dan channel perangkat sesuai hardware.
+
+Source radv_queue.c memperlihatkan radv_queue_submit membedakan sparse binding, submission kosong, dan submission normal. radv_queue_submit_normal memperbarui preambles, memilih command stream array, dan memanggil jalur winsys. Pada source radv_amdgpu_cs.c, request mengandung IP type, ring, indirect buffers serta sequence number; struktur command stream memiliki daftar BO dan buffer IB.
+
+Preamble mengandung kerja pendahuluan yang diperlukan sebelum batch; *indirect buffer* (IB) adalah buffer berisi command stream yang akan diambil perangkat. Penggabungan beberapa submit dapat mengurangi overhead, tetapi harus menjaga semantik wait/signal, ordering dan resource lifetime.
+
+Contoh alur konseptual:
+
+```text
+vkQueueSubmit2
+  -> vk_queue runtime
+  -> radv_queue_submit / radv_queue_submit_normal
+  -> device winsys cs_submit
+  -> request dengan IB, BO, sync chunks
+  -> kernel submission
+```
+
+Diagram menyederhanakan branches, termasuk threaded submit dan gang/empty paths. Bukan call graph universal.
+
+#### MDE11.03 — DRM ioctl boundary dan UAPI
+
+DRM berarti Direct Rendering Manager, subsistem kernel graphics Linux. UAPI berarti user-space API: antarmuka yang dapat digunakan proses userspace. ioctl, singkatan input/output control, adalah operasi sistem pada file descriptor dengan command dan struktur yang ditentukan.
+
+Render node memberi jalur penggunaan GPU tanpa seluruh fungsi display control primary node. Akses masih bergantung permission dan kernel driver. Vulkan loader dan Mesa userspace tidak identik dengan kernel DRM.
+
+Pada Mesa pinned, radv_amdgpu_cs_submit menyusun drm_amdgpu_cs_chunk termasuk daftar BO, wait/signal synchronization, dan memanggil ac_drm_cs_submit_raw2. Pada Linux v6.12 include/uapi/drm/amdgpu_drm.h, DRM_IOCTL_AMDGPU_CS merujuk union drm_amdgpu_cs; struktur input memuat identifier context, jumlah chunk dan referensi daftar chunk. Source kernel amdgpu_cs_ioctl memiliki parser submission dan tahap validasi serta penanganan kegagalan. amdgpu_cs_submit memasang dependency jobs dan memasukkannya ke scheduler.
+
+Ini dua jalur source teridentifikasi, bukan bukti trace runtime lintas patch/version. Kita tidak menjalankan ioctl atau membuat packet raw. UAPI tertentu memiliki kontrak kernel/version dan driver-specific behavior. Aplikasi sebaiknya memakai Vulkan sesuai spesifikasi, bukan membangun raw ioctl payload untuk mengganti driver.
+
+#### MDE11.04 — BO, relocation, VA dan dependencies
+
+BO berarti buffer object, representasi alokasi memori yang dilacak driver/kernel. VA berarti virtual address, alamat dalam ruang virtual GPU. BO dapat dipetakan ke VA dengan izin dan lifetime tertentu. Alamat tidak selalu physical address atau pointer CPU.
+
+Relocation adalah penyesuaian referensi alamat ketika lokasi atau mapping berubah. Implementasi GPU VA modern dapat memakai alamat yang stabil dalam virtual mapping; tidak semua command memerlukan relocation manual. Kernel memory management mencakup migrasi placement, mapping dan referensi BO sesuai driver.
+
+Contoh model BO A size 4096 dengan VA 0x10000 dan B size 8192 dengan VA 0x20000. Akses A offset 128 memberikan VA 0x10080; rentang 128+256=384 berada dalam ukuran A. Akses offset 4000 length128 melewati 4096, maka ditolak pada model.
+
+<!-- python-test: mde11-bo-range-model -->
+```python
+def addr(base,size,offset,length):
+    if offset<0 or length<0 or offset>size or length>size-offset:
+        return None
+    return base+offset
+assert addr(0x10000,4096,128,256)==0x10080
+assert addr(0x10000,4096,4000,128) is None
+assert addr(0x10000,4096,4096,0)==0x11000
+```
+
+Model hanya pemeriksaan aritmetika. VA allocation nyata, mapping permissions, memory residency dan binding perlu mekanisme kernel/driver. Pada RADV, radv_amdgpu_cs.c memuat request->handles pada AMDGPU_CHUNK_ID_BO_HANDLES. Kernel amdgpu_cs_submit melacak fence dan BO selama submit. Semantik lifetime objek tidak selesai hanya karena daftar BO selesai dibentuk.
+
+#### MDE11.05 — Syncobj binary dan timeline
+
+Syncobj berarti synchronization object DRM. Objek ini menyimpan referensi synchronization primitive yang dapat diakses melalui antarmuka DRM sesuai kontrak. Syncobj binary mewakili state/fence terkait, sedangkan timeline syncobj menyematkan point bernilai integer.
+
+Timeline Vulkan memiliki nilai monotonik menurut aturan signal. Wait pada point 5 dapat dipenuhi ketika progress yang dijamin mencapai 5 atau lebih; submit point 5 tidak berarti selesai point 5.
+
+Pada Mesa vk_sync.c, vk_sync_signal memanggil fungsi signal pada sync type. vk_queue.c memiliki jalur threaded-on-demand yang memeriksa WAIT_PENDING; point yang sudah disubmit berbeda dari point yang telah lengkap. Pada RADV winsys, radv_amdgpu_cs_submit memilih chunk timeline wait/signal bila has_timeline_syncobj, atau chunk binary IN/OUT jika sesuai jalur non-timeline.
+
+Linux v6.12 drm_syncobj_find_fence mencari fence untuk handle/point; flag WAIT_FOR_SUBMIT menangani point yang belum tersedia melalui mekanisme tertentu. Timeline signal ioctl mengecek dukungan DRIVER_SYNCOBJ_TIMELINE. Ini bukan ajakan membuat ioctl langsung.
+
+<!-- python-test: mde11-timeline-model -->
+```python
+submitted=7
+completed=3
+def ready(point):
+    return completed>=point
+assert submitted>=5 and not ready(5)
+completed=5
+assert ready(5) and not ready(7)
+completed=7
+assert ready(7)
+```
+
+Model memakai satu domain progress monotonik. Binary semaphore consumption dan timeline sequencing lintas proses memiliki aturan tambahan.
+
+#### MDE11.06 — dma_fence dan scheduler jobs
+
+Fence menandai penyelesaian kerja tertentu. Linux dma_fence adalah mekanisme sinkronisasi kernel yang digunakan lintas driver dan perangkat. Kernel dapat mereferensikan fence dengan context/signaling, mengaitkan callback, dan melaporkan status kerjanya. Jangan menganggap semua fence signaled berarti semua pekerjaan berhasil: fence dapat menyampaikan error.
+
+Scheduler menerima job dalam entity/queue software dan memilih job siap menurut dependency serta kebijakan. Scheduler tidak melihat semua algoritme Vulkan sebagai satu perintah atomik.
+
+Pada Linux v6.12 drm_sched_job_init menyimpan entity, credits, alokasi scheduler fence dan dependency array. drm_sched_run_job_work memilih entity, pop job, memanggil ops->run_job dan menautkan callback completion fence. *Scheduled* fence dan *finished* fence berbeda: penjadwalan ke backend bukan penyelesaian kerja.
+
+<!-- python-test: mde11-job-dag -->
+```python
+deps={"upload":set(),"compute":{"upload"},"copy":{"compute"}}
+complete=set()
+def ready():
+    return sorted(j for j,d in deps.items() if j not in complete and d<=complete)
+assert ready()==["upload"]
+complete.add("upload")
+assert ready()==["compute"]
+complete.add("compute")
+assert ready()==["copy"]
+```
+
+Ini model DAG berhingga. Tidak ada kernel scheduler, preemption atau hardware priority nyata.
+
+#### MDE11.07 — Barriers, cache visibility versus execution
+
+Barrier adalah batas dependency, bukan selalu "stop semua GPU". Execution dependency mengatur kapan operasi dapat berjalan relatif operasi lain. Memory dependency juga mengatur availability dan visibility untuk akses yang terkait.
+
+Contoh: compute A menulis storage buffer, compute B membaca hasil. Menunggu A dijadwalkan tidak cukup. Memory dependency compute/storage-write menuju compute/storage-read membuat urutan dan visibilitas yang diperlukan pada scope yang tepat.
+
+Pada radv_cmd_buffer.c, radv_CmdPipelineBarrier2 memilih alasan barrier berdasarkan context runtime render pass, lalu memanggil radv_barrier dengan VkDependencyInfo. State flush_bits dalam command buffer menampung keputusan terkait cache/flush. radv_EndCommandBuffer juga menangani flush tertentu. Implementasi detail bergantung GPU generation, image state, format dan queue type.
+
+Cache writeback/invalidation adalah mekanisme hardware-specific; jangan mengganti Vulkan barrier dengan dugaan satu cache instruction. Shader/program yang tampak benar pada satu GPU bisa gagal pada GPU lain bila dependency salah.
+
+Contoh trace: A write X; B read X. Bila hanya ada event "A dispatched" lalu B, data mungkin belum siap. Bila trace memiliki A completion dan memory visibility yang relevan, model producer-consumer bisa divalidasi. Fence scheduler bukan pengganti scope memory Vulkan secara universal.
+
+#### MDE11.08 — Queue priority dan scheduling bounds
+
+Priority berarti tingkat pilihan relatif, bukan deadline. Vulkan queue priority memberi petunjuk sesuai aturan API. Global priority extension/feature, kernel policy, permission dan hardware dapat memberi kelas tambahan. Jangan menjanjikan preemption latency atau fairness yang tidak dijamin.
+
+Kernel DRM scheduler memiliki entities dan priority run queues; credit accounting membatasi jumlah kerja di backend pada desain tertentu. Linux v6.12 drm_sched_job_init memerlukan credits bukan nol; drm_sched_run_job_work menambahkan credits ketika job dijalankan. Credit adalah accounting unit, bukan otomatis microsecond.
+
+Model: budget 8 credits; job J1=3, J2=4, J3=3. J1 dan J2 dapat memakai 7; J3 tidak muat sampai kredit dilepas. Priority tinggi tidak membolehkan melanggar kapasitas dalam model.
+
+<!-- python-test: mde11-credit-model -->
+```python
+capacity=8
+used=0
+def can_submit(credits):
+    return 0<credits<=capacity-used
+assert can_submit(3)
+used+=3
+assert can_submit(4)
+used+=4
+assert not can_submit(3)
+used-=3
+assert can_submit(3)
+```
+
+Model hanya admission accounting, bukan algoritme scheduler aktual. Scheduling bound yang benar harus menyatakan asumsi tentang job duration, preemption, queue contention, power state, dependency, dan kebijakan. Jangan menyimpulkan hard-real-time dari priority atau finite benchmark.
+
+#### MDE11.09 — GPU hang, reset dan device lost
+
+*Hang* adalah gejala kerja tidak menunjukkan progress yang diharapkan. Timeout, GPU page fault, error submission, firmware/kernel bug, overheating atau invalid API usage dapat berkontribusi; satu status tidak membuktikan penyebab.
+
+Kernel driver dapat mendeteksi timeout dan menjalankan recovery/reset menurut mekanisme dan support perangkat. Aplikasi Vulkan dapat menerima VK_ERROR_DEVICE_LOST. Di radv_queue.c, radv_queue_submit mempunyai failure branch yang melaporkan GPUVM fault dan memakai vk_device_set_lost ketika state submission dianggap tidak dapat dilanjutkan aman. Ini keputusan source tertentu, bukan semua kegagalan pasti berasal dari hang hardware.
+
+Tindakan aman: hentikan submit baru, jangan sengaja membuat workload hang, simpan log aplikasi/kernel yang dapat diakses secara sah, rekam hardware/driver/commit dan reproducer kecil. Jangan mengubah parameter watchdog, reset, firmware atau permission sistem untuk eksperimen pemula. Jika device lost, cleanup dan recreation hanya bila device masih tersedia dan aplikasi dapat memulihkan state dari sumber yang tepercaya.
+
+#### MDE11.10 — Deterministic trace validation
+
+Trace adalah rekaman peristiwa dan relasi. Validasi berarti memeriksa trace terhadap invariant, bukan sekadar mencetak command names. Trace minimum toy: record, submit, schedule, complete; resource acquire/release; wait/signal point dan error.
+
+Contoh kontrak model: submit setelah record, schedule setelah submit, complete setelah schedule, destroy setelah complete. Jika job bergantung upload, schedule compute hanya ketika upload selesai. Dalam real driver, kapan fungsi return, job scheduled, hardware completion, memory visibility dan presentation merupakan peristiwa berbeda.
+
+<!-- python-test: mde11-trace-validator -->
+```python
+def valid(trace):
+    state={}
+    for ident,event in trace:
+        expected={"record":None,"submit":"record","schedule":"submit",
+                  "complete":"schedule","destroy":"complete"}
+        if event not in expected or ident in state and state[ident]=="destroy":
+            return False
+        if state.get(ident)!=expected[event]:
+            return False
+        state[ident]=event
+    return True
+good=[("A","record"),("A","submit"),("A","schedule"),
+      ("A","complete"),("A","destroy")]
+assert valid(good)
+assert not valid([("A","submit")])
+assert not valid(good[:3]+[("A","destroy")])
+assert not valid(good+[("A","record")])
+```
+
+Model sengaja sederhana; tidak mencakup reset/re-record reusable command buffer, interleaving barriers, errors, atau multiple queue. Validasi actual harus memakai trace schema dan ownership/version identity nyata.
+
+**Landasan epistemologi.** Source code menjelaskan jalur implementation yang dibaca pada revision tertentu. Kernel source terpisah menjelaskan mekanisme versi tertentu. Model CPU menguji suatu invariant buatan, bukan validasi GPU, ioctl, kernel schedule, hang/reset atau klaim latency.
+
+
+#### Latihan (50 soal)
+
+1. Recording berarti GPU selesai?
+2. Apa command stream?
+3. SPIR-V sama dengan stream?
+4. radv_BeginCommandBuffer memanggil apa?
+5. Apa batas record/submit fixture?
+6. Apa winsys?
+7. Apa batch?
+8. IB berarti apa?
+9. Queue Vulkan sama dengan hardware queue?
+10. Batching boleh menghapus wait/signal?
+11. DRM singkatan?
+12. UAPI singkatan?
+13. ioctl dilakukan melalui apa?
+14. API kernel contoh AMDGPU submit?
+15. Bolehkah menyimpulkan trace nyata dari dua source revision?
+16. BO singkatan?
+17. VA singkatan?
+18. VA sama dengan alamat fisik?
+19. Base 0x10000 offset 0x20?
+20. Size1024 offset1000 length32?
+21. Apa syncobj?
+22. Timeline submitted7 completed3, wait5 siap?
+23. Point5 selesai, wait4?
+24. Binary object sama dengan timeline?
+25. WAIT_PENDING membuktikan completion?
+26. Apa dma_fence?
+27. Fence signaled selalu sukses?
+28. Scheduled berarti finished?
+29. A→B→C, A complete, siap?
+30. Apakah DAG model merepresentasikan seluruh scheduler?
+31. Apa execution dependency?
+32. Apa memory dependency?
+33. A scheduled berarti hasil visible?
+34. RADV barrier Vulkan memanggil apa?
+35. Flush packet sama pada seluruh GPU?
+36. Priority berarti deadline?
+37. Credit 8, digunakan7, job3 diterima?
+38. Setelah melepas4, sisa penggunaan?
+39. Credit sama dengan microsecond?
+40. Finite benchmark membuktikan hard real-time?
+41. Device lost pasti hang hardware?
+42. Apa tindakan pertama saat device lost?
+43. Sengaja membuat hang untuk uji pemula?
+44. Reset logical device sama memulihkan?
+45. Bukti log diperlukan untuk apa?
+46. Trace berisi complete sebelum submit valid?
+47. Destroy sebelum complete?
+48. Trace diagnostic perlu identity?
+49. Recording dan presentation event sama?
+50. Apakah model validasi membuktikan benar semua Vulkan workload?
+
+#### Evaluasi (10 soal)
+
+1. Jelaskan empat batas record/API, winsys, UAPI, kernel.
+2. Mengapa amdgpu_cs source beda versi tidak otomatis menunjukkan jalur runtime Mesa?
+3. BO base1000 size64, offset60 length8?
+4. Timeline submitted11 completed8, wait9 dan7?
+5. Scheduled job A tetapi finished fence belum signal. Dependency B membutuhkan finish. B siap?
+6. Compute A write storage dan B read, jelaskan dua aspek dependency.
+7. Budget10, jobs4,6,1. Setelah dua pertama dan sebelum completion, ketiga?
+8. GPU loss setelah submit; langkah aman?
+9. Trace record, submit, schedule, destroy. Valid?
+10. Apa bukti tambahan untuk klaim latency nyata?
+
+#### Kunci latihan
+
+1. Tidak.
+2. Representasi perintah internal perangkat.
+3. Tidak, shader program berbeda dari command stream.
+4. vk_command_buffer_begin.
+5. Model CPU, bukan eksekusi hardware.
+6. Lapisan abstraksi platform/kernel untuk driver.
+7. Kumpulan pekerjaan yang disubmit.
+8. Indirect buffer.
+9. Tidak selalu satu-ke-satu.
+10. Tidak.
+11. Direct Rendering Manager.
+12. Userspace API.
+13. File descriptor dan struktur command.
+14. DRM_IOCTL_AMDGPU_CS.
+15. Tidak.
+16. Buffer object.
+17. Virtual address.
+18. Tidak.
+19. 0x10020.
+20. Invalid, melewati size.
+21. Objek DRM yang mengelola synchronization primitive.
+22. Tidak.
+23. Siap pada model monotonik.
+24. Tidak.
+25. Tidak.
+26. Primitive kernel untuk completion dan synchronization.
+27. Tidak, bisa melaporkan error.
+28. Tidak.
+29. B.
+30. Tidak.
+31. Mengatur relasi waktu eksekusi.
+32. Mengatur availability/visibility akses terkait.
+33. Tidak.
+34. radv_barrier.
+35. Tidak.
+36. Tidak.
+37. Tidak.
+38. 3.
+39. Tidak.
+40. Tidak.
+41. Tidak.
+42. Hentikan submit baru.
+43. Tidak.
+44. Tidak.
+45. Membedakan penyebab yang mungkin.
+46. Tidak pada model.
+47. Tidak.
+48. Ya, terkait object/job/revision.
+49. Tidak.
+50. Tidak.
+
+#### Kunci evaluasi
+
+1. API menyatakan kontrak; driver membentuk stream; winsys mengemas request; kernel memvalidasi dan menjadwalkan.
+2. Build/kernel/device config dan runtime dispatch harus dibuktikan.
+3. Invalid karena 68>64.
+4. 9 belum,7 siap.
+5. Tidak.
+6. Execution ordering dan availability/visibility pada source write/destination read.
+7. Tidak muat; tunggu credit dilepas.
+8. Hentikan submit, simpan diagnostic, cleanup sesuai kontrak, pulihkan hanya bila mungkin.
+9. Tidak, completion hilang.
+10. Actual timestamp/trace schema, device/config/version, expected outcomes, scope dan data sampel.
+
+#### Kredit dan batas sumber
+
+- K57 Mesa [official tree 96cb43121031992b85767f9c1be8f3f48e22b1d2](https://gitlab.freedesktop.org/mesa/mesa/-/tree/96cb43121031992b85767f9c1be8f3f48e22b1d2), signed mesa-26.2.4 tag object 3c479d6ab629eb9f6e2219fc77173058798e9795 menurut baseline kurikulum; actual source transport mirror chaotic-cx/mesa-mirror: src/amd/vulkan/radv_cmd_buffer.c (blob a8319c60d33a059314c1e0116c4745108c1dbed2; radv_BeginCommandBuffer, radv_EndCommandBuffer, radv_CmdPipelineBarrier2); src/amd/vulkan/radv_queue.c (44090def7390a68785cda0e346b58b7cad67ff86; radv_queue_submit_normal, radv_queue_submit); src/amd/vulkan/winsys/amdgpu/radv_amdgpu_cs.c (3abb1ee199d858ba5ee345bc3431750439e6bb92; radv_amdgpu_cs_submit); src/vulkan/runtime/vk_queue.c (b6b8ba7e2b4d5b8a3f29f8d190a2fa7f5e5c9d33; vk_queue_submit, vk_queue_submit_final); src/vulkan/runtime/vk_sync.c (e5eb1346f4d1f3b14c8f6da7fc70538e19040e0f; vk_sync_signal, __vk_sync_wait_many).
+- K59: [Linux kernel v6.12](https://github.com/torvalds/linux/tree/v6.12), include/uapi/drm/amdgpu_drm.h (efe5de6ce208a141499dd66d45b196f33e10886b; DRM_IOCTL_AMDGPU_CS, chunk definitions), drivers/gpu/drm/amd/amdgpu/amdgpu_cs.c (d891ab779ca7f5168f8fd4e80c4f100c9b643186; amdgpu_cs_ioctl, amdgpu_cs_submit), drivers/gpu/drm/scheduler/sched_main.c (e97c6c60bc96efc452b3045b3e0d359fd2d51ac0; drm_sched_job_init, drm_sched_run_job_work), drivers/gpu/drm/drm_syncobj.c (8e3d2d7060f80ec8035ad5de49b6d849e3fa49f6; drm_syncobj_find_fence, drm_syncobj_timeline_signal_ioctl), drivers/dma-buf/dma-fence.c (0393a9bba3a8a9b9977b6f7e00e0d20c6d890a33; fence documentation); [DRM memory management](https://docs.kernel.org/gpu/drm-mm.html), sections DRM Sync Objects/GPU Scheduler.
+- Model dan soal asli. Tidak ada raw ioctl, hardware packet injection, kernel build, hang/reset atau benchmark aktual. Source Linux v6.12 merupakan contoh independen dan bukan pasangan runtime teruji dengan Mesa 26.2.4.
+
+### Bab 12.1 A — WSI, interoperabilitas dan driver boundary
+
+Bab Vulkan sebelumnya mempelajari WSI dari sisi pengguna API. Di sini kita mengikuti implementation Mesa 26.2.4 yang dipin, khususnya lapisan common WSI dan backend X11/Wayland/DRM. Source menyediakan bukti desain dan branch tertentu, bukan hasil display aktual.
+
+#### MDE12.01 — Common Mesa WSI
+
+*Common* berarti bagian yang dipakai bersama. Common WSI membantu driver Vulkan mengimplementasikan fungsi surface, swapchain, acquire dan present dengan logika yang dapat digunakan pada beberapa platform.
+
+Pada src/vulkan/wsi/wsi_common.c, wsi_CreateSwapchainKHR mengambil surface platform dari VkIcdSurfaceBase dan memilih wsi_interface di physical device WSI. Ada branch force_headless_swapchain. Interface tersebut mengandung callback terkait kemampuan platform dan pembuatan swapchain; backend platform memiliki implementasi spesifik.
+
+Diagram konseptual:
+
+```text
+Vulkan entry point
+  -> common WSI
+  -> wsi_interface / wsi_swapchain callbacks
+  -> backend X11, Wayland, headless, atau platform lainnya
+  -> compositor / display system
+```
+
+Jalur headless berbeda dari display nyata. WSI common juga dapat memakai driver callbacks untuk memory allocation, image ownership dan semaphores. Abstraksi bersama tidak menghapus perbedaan platform. Saat membaca source, telusuri interface selection serta callback assignment, kemudian buka fungsi target.
+
+**Landasan pengetahuan.** Common WSI adalah pola source Mesa ini, bukan tipe wajib Vulkan untuk setiap implementation.
+
+#### MDE12.02 — X11 dan Wayland surface platform backend
+
+X11 dan Wayland adalah sistem/protokol window/display yang berbeda. X server menerima request display, sementara Wayland compositor mengoordinasikan surface/buffer melalui protokol Wayland. Detail release, synchronization, present timing dan capability tidak sama.
+
+Pada wsi_common_x11.c, x11_acquire_next_image membaca status error swapchain, kemudian memakai jalur explicit sync release submission atau menarik indeks dari acquire_queue. Timeout nol dapat menghasilkan VK_NOT_READY. x11_queue_present memeriksa status, menyiapkan damage region X11 yang relevan dan mengikuti jalur presentasi backend.
+
+Pada wsi_common_wayland.c, callback acquire dipilih antara fungsi wsi_wl_swapchain_acquire_next_image_explicit dan _implicit sesuai image_info.explicit_sync. wsi_wl_swapchain_queue_present menyesuaikan keadaan dan memanggil wl_surface_attach, wl_surface_commit dan wl_display_flush pada jalur terkait. buffer_handle_release menandai image busy=false saat event release yang sesuai diterima.
+
+Perbedaan konseptual: release event bukan otomatis identik dengan present request, render fence, atau display timestamp. Compositor dapat menahan image lebih lama. Window resize, damage, scale dan protocol extensions harus ditangani menurut backend.
+
+<!-- python-test: mde12-backend-selection-model -->
+```python
+def choose(platform, available, force_headless=False):
+    key="headless" if force_headless else platform
+    return key if key in available else None
+assert choose("wayland",{"x11","wayland"})=="wayland"
+assert choose("x11",{"wayland"}) is None
+assert choose("x11",{"headless"},True)=="headless"
+```
+
+Model dispatch sederhana, bukan platform probe aktual.
+
+#### MDE12.03 — Swapchain image allocation dan DRM modifier
+
+Modifier berarti informasi tambahan yang mengubah interpretasi layout. DRM format modifier menjelaskan layout buffer seperti tiling/compression tertentu; FourCC format menjelaskan format pixel. Format yang sama dapat memakai modifier berbeda, sehingga consumer harus memahami pasangan tersebut.
+
+Di wsi_common_drm.c, wsi_drm_configure_image memilih wsi_configure_prime_image bila chain->blit.type merupakan WSI_SWAPCHAIN_BUFFER_BLIT, atau wsi_configure_native_image pada jalur lain. Source juga memeriksa kondisi seperti same_gpu, modifier lists dan scanout support dalam pemilihan jalur yang relevan. Buffer blit dapat diperlukan ketika native sharing/layout tidak cocok. Ini menunjukkan kerangka driver bukan sekadar "swapchain dibuat langsung scanout".
+
+Contoh negosiasi abstrak: producer menawarkan modifier {linear,tiledA}; compositor menerima {linear,tiledB}. Irisan ialah {linear}. Jika tidak ada irisan, diperlukan jalur fallback/copy atau kegagalan yang sah; tidak boleh menafsirkan tiledA sebagai linear karena keduanya memiliki format warna sama.
+
+<!-- python-test: mde12-modifier-intersection -->
+```python
+def shared(producer,consumer):
+    return sorted(set(producer)&set(consumer))
+assert shared(["linear","tiledA"],["linear","tiledB"])==["linear"]
+assert shared(["tiledA"],["tiledB"])==[]
+```
+
+Model tidak mengonversi modifier nyata. Image allocation harus memenuhi alignment, usage flags, external format, planes, stride/offset dan platform restrictions. Memory layout merupakan kontrak lintas producer/consumer.
+
+#### MDE12.04 — Acquire/present contract dalam implementation
+
+wsi_common_acquire_next_image2 memanggil swapchain->acquire_next_image, menerima VK_SUCCESS atau VK_SUBOPTIMAL_KHR, lalu mendapatkan wsi_image dan menandai image->acquired=true. Bila semaphore/fence aplikasi tidak null, common WSI menyiapkan signaling melalui helper terkait image. Jika driver menyediakan set_memory_ownership, callback dipanggil untuk memory image yang diperoleh.
+
+Source ini menegaskan beda antara indeks dan synchronization. Backend mengetahui kapan image tersedia, common layer menerjemahkan ketersediaan ke primitive Vulkan yang diperlukan. Aplikasi tetap harus menunggu acquire signal.
+
+Pada wsi_common_queue_present, common WSI menjalankan bagian throttle fences per image, mempersiapkan wait semaphores client, blit bila diperlukan, serta signal per-image synchronization. Pada jalur present, source memeriksa image->acquired, memberi false, dan menambah present_serial. Backend queue_present kemudian mengurus mekanisme platform.
+
+Present dapat menerima error sebelum/selama berbagai tahap. Jangan menyimpulkan satu assignment acquired=false berarti image sudah ditampilkan. Ownership internal, swapchain status, synchronization release dan actual display berbeda.
+
+<!-- python-test: mde12-acquire-present-model -->
+```python
+state=["free","free","free"]
+def acquire(i):
+    assert state[i]=="free"
+    state[i]="acquired"
+def present_request(i):
+    assert state[i]=="acquired"
+    state[i]="pending"
+def release(i):
+    assert state[i]=="pending"
+    state[i]="free"
+acquire(2)
+present_request(2)
+assert state==["free","free","pending"]
+release(2)
+assert state[2]=="free"
+```
+
+Model state sederhana. Actual WSI dapat mempunyai lebih banyak fase, acquire synchronization, blit queue, errors dan present completion fences.
+
+#### MDE12.05 — Per-image ownership, semaphore tracking dan present fences
+
+Per-image berarti resource diindeks image swapchain, bukan frame slot aplikasi. Pada wsi_common_queue_present, fences[image_index] dipakai throttle sesuai logika WSI. Source juga mengumpulkan signal info untuk semaphore/fences per image. Struktur present_fence_info menambahkan fence aplikasi yang diminta menurut extension dan jalur terkait.
+
+Jangan menyamakan internal throttle fence dengan fence submit aplikasi atau fence present extension. Masing-masing memiliki kontrak berbeda. Present fence extension mengizinkan pelacakan completion sesuai semantiknya; tidak semua platform/configuration mendukungnya. Vulkan Guide menjelaskan fallback per-image render-finished semaphore yang direcycle setelah acquire image sama dan menunggu acquire signal.
+
+Kasus 2 frame slot dan 3 image: selesai submit slot 0 untuk image 2 tidak membuktikan image 2 selesai dipakai presentation engine. Jika slot 0 memperoleh image 1, semaphore per-image 1 digunakan; semaphore per-image 2 menunggu bukti reuse yang benar.
+
+<!-- python-test: mde12-image-lifetime-model -->
+```python
+pending={"im2"}
+frame0_done=True
+assert frame0_done and "im2" in pending
+assert "im1" not in pending
+# Simulasi event completion/reacquire-wait yang memang sah dalam model.
+pending.remove("im2")
+assert not pending
+```
+
+Dalam source Wayland, busy flag dan release events membantu platform tracking. Dalam common layer, acquire state dan present serial membantu monitoring/API semantics. Jangan menggabungkan semuanya menjadi satu boolean tanpa memahami scope.
+
+#### MDE12.06 — External memory dan synchronization FD sharing
+
+External memory memungkinkan resource backing dipakai antar-API/proses/device yang kompatibel. Pada Linux, dma-buf dapat diekspor sebagai file descriptor dan diimpor oleh consumer sesuai handle type dan format/layout. File descriptor adalah handle proses, bukan alamat memory GPU atau blob data yang dapat ditafsirkan tanpa kontrak.
+
+External synchronization berbeda dari external memory. dma-buf dapat memiliki implicit synchronization melalui dma_resv; explicit synchronization dapat memakai sync_file atau syncobj FD sesuai handle type. sync_file mewakili fence tertentu, sedangkan syncobj menyimpan primitive yang dapat diperbarui menurut kontrak kernel. Vulkan external semaphore/fence handle types memiliki import/export dan temporary/permanent payload semantics masing-masing.
+
+Contoh source wsi_common.c: jika swapchain->dma_buf_semaphore ada pada jalur implicit-sync, source memakai wsi_signal_dma_buf_from_semaphore sebelum present. Jalur explicit sync berbeda. Common DRM code mengelola pilihan image path ketika sharing diperlukan.
+
+Kontrak interoperabilitas:
+
+1. Query support handle type pada format/usage dan device yang tepat.
+2. Sepakati modifier, planes, offset/stride, memory size/alignment yang relevan.
+3. Sepakati siapa memiliki FD dan kapan close terjadi; aturan Vulkan dapat mengambil ownership FD pada successful import tertentu.
+4. Atur memory synchronization dan release/acquire antara producer dan consumer.
+5. Pertahankan resource sampai penggunaan berakhir.
+
+Jangan membagikan handle lewat jaringan atau proses tak berwenang. Naskah tidak melakukan FD sharing aktual. Model kontrak hanya menunjukkan bahwa data sharing tanpa synchronization tidak cukup.
+
+#### MDE12.07 — Zink dan Venus versus native driver
+
+Zink adalah driver Gallium yang menerjemahkan kerja graphics dari jalur OpenGL/Gallium ke Vulkan. Zink bukan native Vulkan driver baru yang mengganti RADV/ANV/NVK. Di zink_context.c, zink_flush menyiapkan state dan batch, menangani flush/clears serta resource semantics. Hasil Vulkan-nya masih diproses implementation Vulkan yang digunakan.
+
+Venus adalah driver Vulkan untuk virtualisasi menggunakan protokol virtio-gpu/Venus. Jalur guest/host menambah lapisan transport/serialization dan synchronization. Di src/virtio/vulkan/vn_queue.c, vn_QueueSubmit2 melakukan vn_wsi_flush, mengiterasi submit info, memanggil vn_queue_submit_2 dan menangani fence, termasuk empty submit. vn_queue_submit menyiapkan submission, do_submit, signal syncs, cleanup.
+
+Diagram perbandingan konseptual:
+
+```text
+Native Vulkan: app -> ICD RADV -> DRM -> GPU
+Zink: OpenGL/Gallium -> Zink -> Vulkan ICD -> backend
+Venus: guest Vulkan -> Venus guest transport -> renderer host -> backend
+```
+
+Diagram tidak menunjukkan seluruh loader/compositor, host renderer atau software path. Jangan mengasumsikan Venus selalu memakai GPU tertentu. Capability bisa berbeda dari host karena transport dan feature exposure. Debug harus mengidentifikasi lapisan yang gagal.
+
+#### MDE12.08 — Platform limitation dan diagnostic
+
+Driver engineering berurusan dengan kombinasi OS, kernel, GPU, display server, compositor, Mesa build, loader, enabled extensions dan application workload. Keberhasilan X11 pada satu mesin tidak membuktikan Wayland pada mesin lain.
+
+Saat issue WSI ditemukan:
+
+- Catat Mesa SHA, driver name/UUID, Vulkan loader version, OS/kernel, GPU/firmware yang diketahui, compositor/backend dan surface type.
+- Catat surface formats, present modes, usage caps, image count, extent dan queue support yang dilaporkan.
+- Catat per-image acquire/present results, semaphore/fence lifecycle, resize/minimize dan format/modifier negotiation.
+- Pisahkan error aplikasi valid usage dari driver bug, platform issue dan transport issue.
+- Gunakan reproducer kecil dan aman; jangan berulang kali memaksa hang atau memodifikasi akses perangkat.
+
+Comparison X11/Wayland dapat berguna bila konfigurasi sah dan tersedia. Headless rendering dapat mengisolasi shader/graphics correctness tetapi tidak menguji presentasi. Software driver dapat membantu isolasi logic, namun tidak membuktikan hardware layout/timing.
+
+**Landasan epistemologi.** Source inspection membuktikan branch dan kontrak yang tertulis di Mesa revision ini. Diagnosis driver memerlukan reproduksi actual. Tidak ada WSI, compositor, external-memory import/export, Zink/Venus run atau scanout pada perangkat di naskah ini.
+
+
+#### Latihan (40 soal)
+
+1. Apa common WSI?
+2. wsi_CreateSwapchainKHR memilih apa?
+3. Headless menguji present nyata?
+4. Apa callback?
+5. Apakah common WSI wajib untuk semua implementasi Vulkan?
+6. X11 acquire membaca apa sebelum lanjut?
+7. Wayland explicit/implicit dipilih berdasarkan apa?
+8. wl_surface_attach di jalur mana?
+9. Buffer release berarti pixel pasti tampil?
+10. Timeout nol tanpa image dapat memberi apa?
+11. Modifier menjelaskan apa?
+12. FourCC dan modifier sama?
+13. Irisan {A,B} dan {B,C}?
+14. Jika irisan kosong?
+15. wsi_drm_configure_image memilih jalur apa?
+16. Common acquire menerima status sukses apa?
+17. Apa yang ditandai setelah acquire?
+18. Index cukup untuk langsung write?
+19. Present serial bertambah berarti display selesai?
+20. State model free→acquired→pending→?
+21. Frame slot sama image index?
+22. 3 images memerlukan berapa R semaphore per-image?
+23. Fence submit membuktikan present selesai?
+24. Present fence extension tersedia universal?
+25. Apa syarat recycle R setelah reacquire?
+26. dma-buf FD sama dengan VA?
+27. Apa external memory?
+28. Apa external sync?
+29. Apa dma_resv?
+30. Apa risiko close FD salah?
+31. Zink menerjemahkan API apa?
+32. Zink native Vulkan ICD?
+33. Venus berhubungan apa?
+34. VN submit empty path ada?
+35. Apakah host GPU selalu sama?
+36. Data minimal WSI diagnostic?
+37. Software rendering membuktikan timing GPU hardware?
+38. Headless membuktikan swapchain compositor?
+39. Apakah X11 lulus otomatis Wayland lulus?
+40. Jika validasi bersih tapi artifact ada?
+
+#### Evaluasi (10 soal)
+
+1. Mengapa wsi interface selection bukan fungsi display tunggal?
+2. X11 timeout tanpa image dalam model: apakah menandai image acquired?
+3. Producer modifier A/B, consumer C/B. Apa pilihan?
+4. SUBOPTIMAL acquire memperoleh image. Apa langkah?
+5. Slot fence selesai dan present pending pada image2. Semaphore per-slot R2 aman?
+6. External memory import berhasil, tetapi consumer baca sebelum producer selesai. Benar?
+7. Bedakan sync_file dan syncobj.
+8. Zink di atas RADV mengalami artifact. Di mana investigasi?
+9. Venus guest berbeda capability dari host. Kenapa?
+10. Tiga tahap bukti untuk issue Wayland?
+
+#### Kunci latihan
+
+1. Lapisan implementasi bersama platform.
+2. Backend interface sesuai surface platform/kebijakan.
+3. Tidak.
+4. Fungsi backend yang dipilih melalui interface.
+5. Tidak.
+6. Status swapchain.
+7. image_info.explicit_sync.
+8. wsi_wl_swapchain_queue_present.
+9. Tidak.
+10. VK_NOT_READY.
+11. Layout memory/tiling/kompresi menurut format tertentu.
+12. Tidak.
+13. {B}.
+14. Fallback/copy yang sah atau gagal.
+15. Prime/buffer blit atau native image.
+16. SUCCESS atau SUBOPTIMAL.
+17. image->acquired=true.
+18. Tidak, sinkronisasi acquire.
+19. Tidak.
+20. free setelah release.
+21. Tidak.
+22. 3 untuk pola ini.
+23. Tidak.
+24. Tidak.
+25. Acquire image sama dan wait signal sesuai kontrak.
+26. Tidak.
+27. Resource backing dapat dibagi kompatibel.
+28. Primitive koordinasi antar producer/consumer.
+29. Objek reservation untuk fence implicit.
+30. Leak atau kehilangan handle sesuai ownership.
+31. Jalur OpenGL/Gallium ke Vulkan.
+32. Tidak.
+33. Vulkan virtualisasi via virtio transport.
+34. Ya berdasarkan source vn_QueueSubmit2.
+35. Tidak.
+36. Revision, driver/device/platform/backend, capability dan result.
+37. Tidak.
+38. Tidak.
+39. Tidak.
+40. Periksa reproducer, interface, platform dan implementation; validasi bukan bukti pixel.
+
+#### Kunci evaluasi
+
+1. Backend platform memakai callback berbeda dan capability berbeda.
+2. Tidak, hasil gagal/NOT_READY tidak memberi image sukses.
+3. B jika syarat lain cocok.
+4. Ikuti synchronization/present atau release yang sah, lalu pertimbangkan recreate.
+5. Tidak; per-image reuse setelah reacquire+wait atau mekanisme completion sah.
+6. Tidak; butuh synchronization yang tepat.
+7. sync_file mengacu fence tertentu, syncobj mengelola primitive/payload yang dapat diperbarui menurut kontrak.
+8. Periksa OpenGL/Gallium translation, Vulkan valid usage/ICD, backend dan input; tidak langsung menyalahkan kernel.
+9. Transport, virtualization dan feature exposure membatasi guest.
+10. Pin environment/repro; log capability/lifecycle; reproduksi dan pisahkan application validity vs backend/driver issue.
+
+#### Kredit dan batas sumber
+
+- K57 Mesa [official tree 96cb43121031992b85767f9c1be8f3f48e22b1d2](https://gitlab.freedesktop.org/mesa/mesa/-/tree/96cb43121031992b85767f9c1be8f3f48e22b1d2), source transport mirror chaotic-cx/mesa-mirror: src/vulkan/wsi/wsi_common.c blob 411ee3ea4bc7d3aa6caa1aaff7017d4c9f5819b4 (wsi_CreateSwapchainKHR, wsi_common_acquire_next_image2, wsi_common_queue_present, wsi_signal_dma_buf_from_semaphore); src/vulkan/wsi/wsi_common_x11.c a077afeb352546c62fc17ed071e5ab05611756d8 (x11_acquire_next_image, x11_queue_present); src/vulkan/wsi/wsi_common_wayland.c 33a4059617c0689ebc9c703a0ec1ae537692fe43 (wsi_wl_swapchain_acquire_next_image_explicit/_implicit, wsi_wl_swapchain_queue_present, buffer_handle_release); src/vulkan/wsi/wsi_common_drm.c dbf65b2d423cb3e00961a1d39926b1a540e59ebe (wsi_drm_configure_image, wsi_configure_prime_image, wsi_configure_native_image); src/virtio/vulkan/vn_queue.c 057842a524e248335a080755455b0e5bdf21d833 (vn_QueueSubmit2, vn_queue_submit); src/gallium/drivers/zink/zink_context.c e17815079ec671413e3bd386454cf8bd96b5aaa8 (zink_flush).
+- K59: [Linux DRM Memory Management](https://docs.kernel.org/gpu/drm-mm.html), PRIME Buffer Sharing dan DRM Sync Objects; [DMA-BUF](https://docs.kernel.org/driver-api/dma-buf.html); Linux v6.12 drivers/dma-buf/dma-fence.c blob 0393a9bba3a8a9b9977b6f7e00e0d20c6d890a33 bagian documentation cross-driver fencing.
+- K54/K55: Vulkan WSI dan [Vulkan Guide Swapchain Semaphore Reuse](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html) sebagai basis kontrak aplikasi.
+- Semua model asli. Tidak ada actual display, swapchain, WSI platform, external sharing, Zink/Venus execution atau GPU benchmark.
+
+### Bab 13.1 A — Testing, debugging dan kontribusi Mesa
+
+Bab terakhir menghubungkan teori driver dengan kebiasaan engineering yang diperlukan sebelum membawa perubahan ke upstream. Tujuannya bukan mengumpulkan klaim "lulus" sebanyak mungkin, melainkan menghasilkan bukti yang dapat diulang pada scope yang dinyatakan.
+
+#### MDE13.01 — Exact source build dengan Meson/Ninja dan staging
+
+*Build* berarti mengubah program sumber menjadi artefak. Meson mengonfigurasi dependency dan menghasilkan build files; Ninja menjalankan dependency graph yang dihasilkan. Mesa menggunakan build options untuk menentukan driver, platform, tools dan test yang diperlukan.
+
+Baseline buku adalah Mesa commit 96cb43121031992b85767f9c1be8f3f48e22b1d2 dari release mesa-26.2.4. Jangan memakai label latest untuk reproduksi. Rekam commit, status dirty, dependencies, compiler, Meson dan Ninja version, OS/kernel, target architecture.
+
+Contoh prosedur manual Linux pada checkout terpisah yang sah:
+
+```text
+git rev-parse HEAD
+git status --short
+meson --version
+ninja --version
+cc --version
+meson setup build-study -Dbuildtype=debugoptimized -Dbuild-tests=true -Dvulkan-drivers=amd,swrast --prefix="$PWD/stage-study"
+meson compile -C build-study
+meson test -C build-study --list
+meson install -C build-study
+```
+
+Perintah bersifat ilustratif, belum dijalankan. Prasyarat build harus dipenuhi berdasarkan dokumentasi/sistem; jangan memasang paket global tanpa keputusan pemilik mesin. Opsi dalam pinned meson.options mengizinkan amd dan swrast sebagai vulkan-drivers, build-tests sebagai boolean. Driver lainnya dan dependency default mungkin ikut terbangun; periksa configuration summary. Gunakan checkout/build directory terpisah, dan prefix lokal stage-study, bukan install system dengan sudo.
+
+Staging berarti menyiapkan hasil instalasi di lokasi terisolasi untuk audit dan pengujian. Meson juga mendukung DESTDIR untuk staging sesuai prefix. Jalur artefak dapat berbeda berdasarkan multiarch/libdir. Jangan mengasumsikan manifest ICD tertentu terletak pada direktori yang sama di setiap distro. Cari manifest yang dihasilkan dan periksa library_path, architecture, serta dynamic dependencies.
+
+**Landasan pengetahuan.** Build berhasil membuktikan konfigurasi kompilasi tertentu; bukan bukti driver itu dipilih loader, dipakai hardware, atau conformance. Naskah tidak melakukan build Mesa aktual.
+
+#### MDE13.02 — Minimal reproduction dan environment variables
+
+*Reproducer* adalah input dan prosedur terkecil yang masih memperlihatkan masalah. Jangan memulai debug dengan aplikasi jutaan baris jika satu compute dispatch cukup menunjukkan mismatch.
+
+Susun reproducer secara bertahap: pin expected/actual, kurangi resource, kurangi shader, kurangi ukuran workload, buang dependency yang tidak perlu. Ulangi hasil pada setiap pengurangan. Jangan menghapus syarat yang sebenarnya menyebabkan gejala.
+
+Environment variable memengaruhi perilaku loader/driver untuk satu proses atau environment tertentu. Pinned docs/envvars.rst menjelaskan VK_DRIVER_FILES untuk memilih manifest ICD tertentu, menggantikan VK_ICD_FILENAMES deprecated. DRI_PRIME dapat memilih GPU dengan aturan yang berbeda antara OpenGL/Vulkan; MESA_VK_DEVICE_SELECT_DEBUG membantu diagnosis pemilihan device. RADV_DEBUG memiliki flag seperti checkir, jika LLVM path dan konfigurasi relevan. Jangan mengaktifkan flag spekulatif yang mengubah synchronization hanya agar reproducer lulus.
+
+Contoh alur manual, bukan run aktual:
+
+```text
+VK_DRIVER_FILES="/absolute/path/to/staged-driver.json" vulkaninfo --summary
+VK_DRIVER_FILES="/absolute/path/to/staged-driver.json" ./minimal-repro
+```
+
+Ganti path dengan artefak yang benar. vulkaninfo harus tersedia. Periksa device/driver identity dan manifest; sekadar setting variable belum membuktikan library yang diuji. Jangan mengubah loader system-wide. Simpan output stdout/stderr serta exit status.
+
+#### MDE13.03 — Mesa shader dan NIR unit tests
+
+Unit test memeriksa kontrak komponen tertentu. Pada Mesa, NIR adalah intermediate representation shader yang memiliki optimisasi/lowering dan validator. Unit test memungkinkan menguji perubahan IR tanpa harus menjalankan GPU untuk setiap kasus.
+
+Pinned src/compiler/nir/meson.build mendaftarkan nir_tests dengan suite ['compiler','nir'] dan protocol gtest; nir_algebraic_parser memakai script Python. src/compiler/nir/tests/dce_tests.cpp memiliki regression return_before_loop untuk nir_opt_dce dan memanggil nir_validate_shader. Kasus jump_before_constant_if menguji dead control-flow removal dan validator. Source actual ini menunjukkan bahwa test harus membedakan behavior pass serta IR invariants, bukan hanya berhasil membuat object.
+
+Contoh latihan original: eliminasi dead value pada toy SSA yang memiliki pure expressions dan output. Jika a=3, b=a+2, c=99, output=b, maka c tidak memiliki pengguna dan boleh dihapus jika pure. a tetap diperlukan oleh b.
+
+<!-- python-test: mde13-toy-dce-oracle -->
+```python
+defs={"a":(),"b":("a",),"c":()}
+effects={"b"}
+def live(roots):
+    needed=set()
+    work=list(roots)
+    while work:
+        name=work.pop()
+        if name in needed:
+            continue
+        needed.add(name)
+        work.extend(defs[name])
+    return needed
+assert live(effects)=={"a","b"}
+assert "c" not in live(effects)
+assert live({"b","c"})=={"a","b","c"}
+```
+
+Model tidak memproses CFG, phi nodes, memory effects atau actual NIR. Untuk pass nyata, periksa side effect, metadata invalidation, dominance, type dan control flow, serta run validator. Jangan menyalin toy algorithm ke NIR tanpa memahami aturan.
+
+Perintah ilustratif setelah build/tests tersedia:
+
+```text
+meson test -C build-study --list
+meson test -C build-study --suite nir --print-errorlogs
+```
+
+Daftar test aktual menentukan target yang tersedia. NIR tests dapat berjalan tanpa actual shader execution sesuai scope tertentu; beberapa ACO/RADV tests memiliki konfigurasi tersendiri. Pinned meson.options menyatakan build-radv-tests dan build-aco-tests terpisah. Lulus test shader IR tidak membuktikan pixel benar pada hardware.
+
+#### MDE13.04 — CTS dEQP selection, version dan conformance distinction
+
+CTS berarti Conformance Test Suite. dEQP adalah framework drawElements Quality Program yang menjadi dasar VK-GL-CTS. Khronos repository menyediakan Vulkan tests melalui external/vulkancts.
+
+Gunakan revision CTS tetap. Contoh source yang dibaca: tag vulkan-cts-1.4.4.0, README utama dan external/vulkancts/README.md, serta mustpass/main/vk-default.txt. README pinned menjelaskan dependencies fetch, CMake out-of-source, build deqp-vk, dan parameter mustpass. File vk-default.txt adalah daftar sublist test suite seperti api, binding-model, compute, renderpasses, synchronization dan lainnya. Jangan menyamakan satu file sublist dengan semua CTS.
+
+Prosedur pembelajaran, belum dijalankan:
+
+1. Checkout tag/version CTS yang benar; rekam resolved commit dan dependencies.
+2. Baca README pinned; siapkan build sesuai platform.
+3. Build deqp-vk sesuai target yang disediakan.
+4. Untuk reproduksi awal, pilih case tepat dari test log atau suite listing pada build terkait.
+5. Jalankan pada manifest/device yang terverifikasi; simpan command dan log QPA.
+
+Untuk conformance run, README pinned mensyaratkan caselist mustpass dan opsi log tertentu. Ikuti juga prosedur Khronos submission yang berlaku. Menjalankan beberapa test, bahkan banyak test, bukan klaim conformance resmi. Conformance membutuhkan scope implementasi yang relevan dan proses resmi; jangan mengiklankan status Khronos tanpa otorisasi/bukti.
+
+Model contoh status: 80 selected, 75 PASS, 3 FAIL, 2 NOT_SUPPORTED. Jangan laporkan 100% lulus. PASS selected = 75/80; status lain tetap dipisahkan. NOT_SUPPORTED dapat memiliki makna berbeda menurut feature/case dan aturan test campaign.
+
+<!-- python-test: mde13-cts-ledger -->
+```python
+from collections import Counter
+statuses=["PASS"]*75+["FAIL"]*3+["NOT_SUPPORTED"]*2
+counts=Counter(statuses)
+assert len(statuses)==80
+assert counts=={"PASS":75,"FAIL":3,"NOT_SUPPORTED":2}
+assert counts["PASS"]/len(statuses)==0.9375
+```
+
+Tidak ada CTS binary dijalankan, dan model angka dibuat untuk mengajarkan ledger.
+
+#### MDE13.05 — Driver hang atau misrendering: safe debugging
+
+Misrendering adalah output visual yang tidak sesuai hasil yang diharapkan; hang adalah tidak tercapainya progress yang wajar. Keduanya perlu reproduksi hati-hati. Jangan sengaja membuat GPU hang untuk melihat reset, menjalankan raw packet yang tidak dipahami, mematikan watchdog, atau mengganti firmware.
+
+Untuk misrendering:
+
+- Mulai dari shader/resource kecil dan known-answer output.
+- Periksa Vulkan valid usage dan synchronization terlebih dahulu.
+- Rekam format, layout, colorspace, command state dan shader binary hash.
+- Jika aman, bandingkan software path atau driver lain untuk isolasi; perbedaan bukan langsung bukti salah satu driver bermasalah tanpa oracle.
+- Pisahkan source shader, NIR lowering, backend compilation, command state, resource layout serta presentation.
+
+Untuk hang/device lost: hentikan pekerjaan baru, catat log aplikasi/kernel yang dapat dibaca secara sah, waktu/gejala, revision dan device. Recovery sesuai mekanisme resmi driver/platform. Jangan mengulang workload yang membuat sistem tidak stabil tanpa izin dan environment terisolasi.
+
+Pinned docs/envvars.rst mendokumentasikan beberapa RADV debug flags; gunakan hanya yang sesuai diagnosis, dukungan build dan perangkat. Debug dump/capture dapat memuat data shader/resource yang sensitif. Jangan mengunggah dump tanpa meninjau isi serta izin.
+
+#### MDE13.06 — Regression bisect
+
+*Regression* berarti perilaku yang sebelumnya benar menjadi salah. *Bisect* berarti membelah ruang pencarian; git bisect memakai status known good dan bad untuk mempersempit kandidat commit.
+
+Contoh urutan manual pada checkout sementara, bukan branch kerja utama:
+
+```text
+git bisect start
+git bisect bad BAD_COMMIT
+git bisect good GOOD_COMMIT
+# Build and run exact safe reproducer, mark good/bad/skip.
+git bisect reset
+```
+
+GOOD_COMMIT dan BAD_COMMIT harus diganti dengan SHA yang benar. Pastikan revision ordering sesuai ancestry dan reproducer stabil. Jangan menyebut build failure sebagai bug behavior kecuali itulah masalah yang sedang ditelusuri. Jika commit tidak dapat diuji, gunakan skip dan catat batas. Setelah kandidat ditemukan, verifikasi parent/candidate dan bila perlu revert/fix pada branch eksperimen.
+
+<!-- python-test: mde13-bisect-model -->
+```python
+# Model monotonik: revision >= 11 bad, 0..17 range.
+good,bad=0,17
+checks=0
+while bad-good>1:
+    m=(good+bad)//2
+    checks+=1
+    if m>=11:
+        bad=m
+    else:
+        good=m
+assert (good,bad)==(10,11) and checks<=5
+```
+
+Model mengasumsikan satu perubahan monotonik. Actual history memiliki merge, multiple bugs/fixes dan flaky runs. Bisect output adalah kandidat causal evidence; baca patch dan konfirmasi dengan regression tests.
+
+#### MDE13.07 — Test matrix dan platform evidence
+
+Matrix adalah susunan kondisi yang ingin diuji. Driver berbeda dalam GPU generation, compiler backend, feature flags, kernel, loader, WSI backend, optimization build dan resource limits. Matrix membantu membatasi klaim.
+
+Contoh synthetic evidence table:
+
+| Target | Workload | Status |
+|---|---|---|
+| CPU NIR unit test | dead value | PASS model |
+| RADV hardware | shader readback | NOT RUN |
+| Lavapipe | selected compute | NOT RUN |
+| Wayland | acquire/present | NOT RUN |
+| Vulkan CTS | mustpass | NOT RUN |
+
+PASS model hanya berlaku pada toy algorithm. NOT RUN bukan SKIP dan bukan PASS. SKIP harus memiliki alasan; FAIL perlu log; blocked berarti dependency/environment belum tersedia. Catat exact revision, config, command, expected/actual result, timestamp, exit status, asset/shader hash serta siapa atau alat yang menjalankan.
+
+Jika matrix memiliki 3 GPU × 2 kernel × 2 WSI × 2 build, kombinasi penuh 24. Tidak selalu perlu menguji semua kombinasi untuk setiap patch, tetapi pilih scope berdasarkan risiko serta kebijakan project dan nyatakan yang belum diuji. Hardware family yang tidak didukung tidak boleh dinyatakan tested.
+
+<!-- python-test: mde13-matrix-model -->
+```python
+from itertools import product
+matrix=list(product(("gpuA","gpuB","gpuC"),("k1","k2"),
+                    ("x11","wayland"),("debug","release")))
+assert len(matrix)==24
+tested={matrix[0],matrix[7]}
+assert len(tested)==2 and len(set(matrix)-tested)==22
+```
+
+Model matrix tidak memilih hardware atau melakukan test.
+
+#### MDE13.08 — Upstream patch/issue process, style dan tests
+
+Patch adalah perubahan sumber yang terfokus. Upstream berarti repository utama proyek sumber. Mesa menggunakan GitLab merge requests; pinned docs/submittingpatches.rst menjelaskan persiapan patch, review dan testing, termasuk bisectability. Kebijakan dapat berubah: baca dokumentasi official terbaru sebelum berkontribusi.
+
+Workflow belajar:
+
+1. Cari issue/reproducer yang benar-benar dipahami.
+2. Verifikasi apakah masalah tetap ada pada revision relevan.
+3. Buat branch terpisah dari baseline yang dipilih.
+4. Perbaiki penyebab terkecil, ikuti gaya lokal file, dan tambahkan regression test bila memungkinkan.
+5. Pastikan commit coherent, pesan menjelaskan masalah dan alasan perbaikan, bukan hanya daftar file.
+6. Jalankan test yang sesuai dan catat yang tidak dapat dijalankan.
+7. Tinjau diff sendiri, kemudian siapkan MR dengan reproduksi, expected/actual, scope dan bukti.
+
+Jika menggunakan bantuan AI, developer harus memeriksa dan memahami patch serta mematuhi kebijakan proyek yang berlaku, disclosure bila diwajibkan, dan licensing. Tidak ada issue, patch, MR, atau komunikasi ke maintainers yang dilakukan dalam naskah ini. Pengguna sendiri menilai kesiapan dan mengirim kontribusi bila terotorisasi.
+
+#### MDE13.09 — Review dan responsible release evidence
+
+Review berarti pemeriksaan ulang oleh pembaca yang memahami konteks. Bukti release harus menjelaskan revision yang divalidasi, bukan menyamakan HEAD yang menambahkan dokumen dengan production revision yang diuji.
+
+Template ledger engineering:
+
+- Candidate implementation commit dan exact build/configuration.
+- Test ID, command, tool/kernel/driver versions, target device, expected outcome.
+- Actual outcome, result status, logs/hash yang tersedia, limitations.
+- Reviewer, defect/reproduction, perbaikan, rerun dan perubahan coverage scope.
+- Release decision berdasarkan gate yang dinyatakan, bukan hype angka.
+
+Contoh: patch NIR mengubah dead-code elimination. Test unit CPU lulus; actual shader readback pada satu GPU belum dilakukan. Status unit gate PASS, GPU gate NOT RUN. Jangan mencatat "driver validated" secara universal. Jika perubahan hanya dokumentasi, jangan menaikkan hasil production verification tanpa alasan.
+
+Perhatikan informasi sensitif pada logs/captures, termasuk file paths, shader komersial, scene assets dan identifiers. Bagikan artefak yang diperlukan dan sudah disetujui. Kebenaran, performa dan compatibility adalah klaim berbeda; masing-masing membutuhkan evidence yang berbeda.
+
+<!-- python-test: mde13-release-gate-model -->
+```python
+gates={"source_audit":"PASS","unit_model":"PASS","gpu":"NOT RUN"}
+def ready(required):
+    return all(gates.get(k)=="PASS" for k in required)
+assert ready(("source_audit","unit_model"))
+assert not ready(("unit_model","gpu"))
+assert not ready(("cts",))
+```
+
+**Penutup epistemologi.** Selesai membaca kurikulum tidak otomatis berarti menjadi maintainer Mesa. Kemampuan nyata dibangun dari membaca source, membuat reproducer, menguji patch, memahami feedback, dan memperbaiki kesalahan. Model yang lulus menunjukkan model berfungsi pada domain yang ditulis. Build, driver runtime, CTS dan upstream review memerlukan bukti tersendiri. Jangan merendahkan pencapaian belajar, tetapi jangan menggantikannya dengan sertifikat yang tidak pernah diperoleh.
+
+
+#### Latihan (45 soal)
+
+1. Apa Meson?
+2. Apa Ninja?
+3. Kenapa pin SHA?
+4. Apa staging?
+5. Apakah berhasil build membuktikan driver dipakai?
+6. Apa minimal reproducer?
+7. Apa VK_DRIVER_FILES?
+8. Apakah env variable membuktikan ICD terpilih?
+9. Kenapa jangan ubah system-wide?
+10. Apa log yang dicatat?
+11. NIR unit test memeriksa apa?
+12. Apakah nir_tests terdaftar gtest?
+13. Apa fungsi nir_validate_shader?
+14. Toy a→b output b, c dead: mana live?
+15. Apakah DCE boleh menghapus semua instruction tanpa user?
+16. CTS berarti apa?
+17. Apa dEQP?
+18. Apa mustpass?
+19. 75 PASS dari80 selected?
+20. Selected cases lulus berarti Khronos conformance?
+21. Apa misrendering?
+22. Apa langkah awal hang?
+23. Boleh mematikan watchdog untuk eksperimen belajar?
+24. Apa risiko capture?
+25. Apakah cross-driver mismatch otomatis bukti salah satu bug?
+26. Apa regression?
+27. Apa git bisect?
+28. Build failure saat mencari bug rendering: mark bad?
+29. Model good10 bad11 berakhir?
+30. Bisect kandidat berarti sebab terbukti?
+31. Matrix 3×2×2×2 berapa?
+32. 2 dari24 tested, sisanya?
+33. NOT RUN sama dengan PASS?
+34. Apa SKIP?
+35. Satu hardware tested membuktikan semua?
+36. Di mana Mesa MR menurut docs pinned?
+37. Apa patch bisectable?
+38. Apa isi pesan commit?
+39. Bantuan AI menghapus kewajiban memahami patch?
+40. Apakah naskah membuka MR?
+41. Apa production SHA?
+42. HEAD dokumentasi sama production evidence?
+43. Unit PASS GPU NOT RUN, release GPU gate?
+44. Kenapa log hash berguna?
+45. Apa batas pencapaian domain ini?
+
+#### Evaluasi (10 soal)
+
+1. Butuh build Mesa eksperimen tanpa ganti system driver. Rancang langkah.
+2. App besar misrenders. Cara mengecilkan?
+3. Model output c punya b→a dan c→b; d dead pure. Yang live?
+4. 300 CTS selected:290 PASS,5 FAIL,5 NOT_SUPPORTED. Lapor?
+5. GPU hang pada mesin kerja. Tindakan?
+6. Good dan bad berbeda tetapi reproduksi flaky. Bisect aman?
+7. 2 device ×3 kernel ×2 backend=berapa? 4 diuji?
+8. Patch memperbaiki NIR dan mengubah 20 file unrelated. Saran review?
+9. Production commit A diuji, commit B hanya ledger. Klaim baseline?
+10. Unit tests PASS dan actual CTS tidak dijalankan, apa status kesiapan?
+
+#### Kunci latihan
+
+1. Build configurator/generator.
+2. Eksekutor build graph.
+3. Reproduksi source tepat.
+4. Menyiapkan artefak di lokasi terisolasi.
+5. Tidak.
+6. Kasus kecil yang tetap memperlihatkan gejala.
+7. Environment variable loader untuk manifest driver tertentu.
+8. Tidak, verifikasi identity.
+9. Menghindari efek samping sistem lain.
+10. Command, stdout/stderr, exit status dan environment relevan.
+11. IR/pass dan invariant pada scope kasus.
+12. Ya pada source pinned.
+13. Memeriksa invariant shader IR yang dipersyaratkan.
+14. a dan b.
+15. Tidak jika memiliki efek yang perlu dipertahankan.
+16. Conformance Test Suite.
+17. Framework test graphics asal VK-GL-CTS.
+18. Daftar caselist wajib sesuai suite/version.
+19. 93,75% selected.
+20. Tidak.
+21. Output tidak sesuai oracle/kontrak.
+22. Hentikan submit baru, kumpulkan bukti aman.
+23. Tidak.
+24. Dapat memuat aset dan data sensitif.
+25. Tidak tanpa oracle.
+26. Perilaku yang sebelumnya benar menjadi salah.
+27. Mencari kandidat perubahan dengan good/bad.
+28. Tidak otomatis; skip bila tidak dapat diuji.
+29. Kandidat 11.
+30. Belum; review patch dan uji konfirmasi.
+31. 24.
+32. 22 belum diuji.
+33. Tidak.
+34. Test sengaja dilewati dengan alasan tepat.
+35. Tidak.
+36. GitLab freedesktop.org Mesa.
+37. Commit yang dapat diuji secara coherent saat ditelusuri.
+38. Alasan masalah dan perubahan terfokus.
+39. Tidak.
+40. Tidak.
+41. Revision implementasi yang benar-benar divalidasi.
+42. Tidak otomatis.
+43. Belum terpenuhi.
+44. Memastikan provenance/integritas artefak.
+45. Source-grounded learning + model; bukan build/runtime/conformance/upstream aktual.
+
+#### Kunci evaluasi
+
+1. Checkout exact commit; konfigurasi Meson/Ninja di build directory terpisah, prefix staging, compile,test,install lokal, pilih manifest per-process dan verifikasi identity.
+2. Pin oracle/gejala, kurangi shader/resource/workload satu per satu dan reproduksi setelah tiap perubahan.
+3. a,b,c, d boleh dibuang hanya jika pure dan tak diperlukan.
+4. 290/300 PASS=96,67%, 5 FAIL, 5 NOT_SUPPORTED; bukan conformance.
+5. Hentikan workload, simpan bukti yang sah, jangan paksa hang/reset atau ubah watchdog; recovery sesuai sistem.
+6. Tidak langsung; stabilkan reproducer, ulangi run atau skip sesuai aturan.
+7. 12 kombinasi; 8 tidak diuji.
+8. Pisah perbaikan terfokus dan test reproduksi dari refactor tak terkait; pertahankan commit coherent.
+9. A revision validated; B menyimpan bukti, bukan production revision baru yang diuji.
+10. Unit scope lulus, CTS NOT RUN; tidak boleh mengklaim conformance atau complete runtime validation.
+
+#### Kredit dan batas sumber
+
+- K57 Mesa [official source tree 96cb43121031992b85767f9c1be8f3f48e22b1d2](https://gitlab.freedesktop.org/mesa/mesa/-/tree/96cb43121031992b85767f9c1be8f3f48e22b1d2), actual source transport mirror chaotic-cx/mesa-mirror: docs/meson.rst blob f2ba9e4772c6d35c7554abd26c6515793a4fc525 (build/install/prefix/DESTDIR/compiler configuration); meson.options 93a60e3047b91efb89394fddacacf927009f26d6 (vulkan-drivers, build-tests, build-radv-tests, build-aco-tests); docs/envvars.rst 068bd192bb268636afe2a2d53a36cba5da1e8a8b (VK_DRIVER_FILES, DRI_PRIME, MESA_VK_DEVICE_SELECT_DEBUG, RADV_DEBUG); src/compiler/nir/meson.build 1218a50144d969e4603632a2cdacd128d61445df (nir_tests, nir_algebraic_parser); src/compiler/nir/tests/dce_tests.cpp f54d6735938e3f752fcea5a7eec7e1a725282a95 (return_before_loop, jump_before_constant_if); docs/submittingpatches.rst 187ed200e08495009444f1e883011e8809aafcab (testing, bisectable patches, submitting GitLab MR); docs/ci/index.rst d0a46f4cf216fdac80d0001e2372769014cd2b39. Official docs moving [Mesa CI](https://docs.mesa3d.org/ci/index.html), [Submitting Patches](https://docs.mesa3d.org/submittingpatches.html).
+- K60 [Khronos VK-GL-CTS vulkan-cts-1.4.4.0](https://github.com/KhronosGroup/VK-GL-CTS/tree/vulkan-cts-1.4.4.0), README.md blob 2d885cef1063ac415d591b17194b2fe3ffe6f1f4 (selected targets and conformance distinction), external/vulkancts/README.md 425182eee325b234419c489f41bd5cc4b279b5c1 (requirements, build, running CTS/mustpass flags), external/vulkancts/mustpass/main/vk-default.txt c2cd931f5e5c94c7aabd0e5c027a4c026b04a351 (sublist families). Tag read as explicit scope; no CTS run or certification.
+- Semua model, kasus dan pertanyaan baru. Build commands dan diagnostics manual belum dijalankan. Tidak ada build Mesa, NIR test execution, dEQP/CTS campaign, driver/hardware test atau kontribusi upstream yang diklaim.
+
+### Bab 14.1 A — Proyek akhir: mengikuti satu shader hingga Mesa
+
+Kita menyelesaikan kurikulum dengan jejak nyata yang dapat diulang, bukan memodifikasi driver sistem. Kita menghubungkan source snapshot, kontrak Vulkan, shader SPIR-V, NIR, Lavapipe dan hasil compute sebelumnya.
+
+Tujuan: menemukan titik masuk actual source, menguji bukti byte source, memeriksa instruksi shader, menjalankan packaged software ICD dengan diagnostic compiler, lalu menyusun rencana kontribusi yang tidak melebih-lebihkan hasil.
+
+#### MDE14.01 — Provenance source archive resmi
+
+Kita mematok tag Mesa 26.2.4 serta membaca file dari mirror tag yang berisi commit yang sama. Rilis resmi tersedia pada [archive Mesa](https://archive.mesa3d.org/mesa-26.2.4.tar.xz), sekitar 65 MiB pada indeks resmi.
+
+SHA256 yang diterbitkan release notes resmi:
+
+```text
+bce5f7fbebb934373b86c999a064d52fb5065878dc57f287f95346648ec832e9
+```
+
+Gerbang source membaca archive tanpa mengeksekusi file di dalamnya. Untuk setiap file source terpilih pada manifest:
+
+1. Cocokkan SHA256 archive dengan digest resmi.
+2. Ambil isi file yang namanya sesuai path.
+3. Hitung Git blob SHA-1 dari prefiks `blob <length>\0` ditambah bytes.
+4. Cocokkan dengan hash source yang sebelumnya dibaca pada commit pinned.
+
+Kesesuaian menunjukkan isi file-file tersebut sama antara archive release dan snapshot tag. Kita tidak menyimpulkan archive ini membuktikan setiap file di tree atau build binary sama.
+
+#### MDE14.02 — Trace source actual: pipeline compute Lavapipe
+
+Mulai dari kontrak vkCreateComputePipelines. Dalam snapshot, `src/gallium/frontends/lavapipe/lvp_pipeline.c` (blob a6a2a6aaf8e74f7f465dd5cb91cae3c2f6558c27) memperlihatkan `lvp_compute_pipeline_init` mengatur tipe pipeline, layout/descriptor state, lalu memanggil `lvp_shader_compile_to_ir`.
+
+Fungsi itu memanggil `lvp_spirv_to_nir`. Bagian tersebut mengompilasi SPIR-V, menghubungkan informasi shader/pipeline/layout, mengisi robustness state dan memanggil lowering shader. Setelah berhasil, compute pipeline menyimpan state hasil kompilasi.
+
+Di `lvp_shader_compile_stage`, cabang compute memasukkan NIR ke struktur pipe_compute_state dan memakai create_compute_state pada Gallium context. Ini jembatan nyata antara Vulkan frontend dan software backend.
+
+Rantai ringkas, bukan call graph lengkap:
+
+```text
+Compute pipeline Vulkan
+  lvp_compute_pipeline_init
+  lvp_shader_compile_to_ir / lvp_spirv_to_nir
+  lvp_shader_compile / lvp_shader_compile_stage
+  Gallium create_compute_state
+```
+
+Bandingkan `src/compiler/spirv/spirv_to_nir.c` blob eea1dc99dd4ee58cd6b66a966ce4a6975ef3d689. Fungsi spirv_to_nir menerima words, word count, specialization, stage, entry point dan options. Penerjemahan membutuhkan konteks, bukan sekadar menyalin opcode.
+
+#### MDE14.03 — Trace source actual: command, submit dan eksekusi
+
+Pada `lvp_device.c` blob 5dc1ace07e9a10a73b17fdf30718b62063cd61c8, lvp_queue_init menginisialisasi common queue, mengaktifkan submit thread dan membuat Gallium context. Ia memasang lvp_queue_submit sebagai callback driver.
+
+lvp_queue_submit menunggu synchronization relevan, mengunci queue, memproses bind yang perlu lalu menjalankan command buffers melalui lvp_execute_cmds. Ia flush Gallium context jika command buffer ada dan menghubungkan signal synchronization dengan fence.
+
+Pada `lvp_execute.c` blob b6d9ce44f3d88215436956137a0ec0ff828553d3, handle_dispatch mengisi tiga dimensi grid dari command entry dan memanggil launch_grid melalui Gallium pipe context.
+
+Jangan mengasumsikan launch_grid langsung melakukan setiap invocation serial. Backend boleh menjadwalkan dan mengoptimalkan kerja sesuai kontrak. Baca implementasi context target bila perlu.
+
+Jalur actual source ini menerangkan hubungan shader module, pipeline, descriptor, submission, fence, dan oracle readback pada GEV. Source trace belum membuktikan setiap fungsi internal dalam paket distro dieksekusi; debug run memberi bukti tambahan pada jalur tertentu.
+
+#### MDE14.04 — Menjalankan ulang shader dan menangkap jejak translator
+
+GEV sebelumnya telah menjalankan C++ host dan GLSL compute dengan software ICD. Pada MDE runner memakai **source fixture GEV yang sama**, bukan menyalin kode ke varian yang tak sinkron.
+
+Langkah CI:
+
+- Ekstrak marker GLSL dan host program GEV dari naskah.
+- Compile GLSL ke SPIR-V target Vulkan 1.0 dan jalankan validator.
+- Disassemble modul dengan spirv-dis. Periksa entry point, local size dan akses storage yang diharapkan.
+- Build host C++ dengan compiler yang diketahui, pilih Lavapipe ICD.
+- Jalankan dengan environment process-local MESA_SPIRV_DEBUG=asm yang terkait fungsi mesa_spirv_debug_init di source. MESA_SHADER_CACHE_DISABLE=true meminta disk cache dinonaktifkan agar observasi translator lebih langsung.
+- Simpan stdout/stderr dan periksa hasil 257 integer serta validation callback.
+
+Jika trace compiler tidak muncul pada build tertentu, runner harus melaporkannya, bukan menyatakan tracing lulus dari hasil numerik saja. Jika trace memuat SPIR-V entry point, itu bukti diagnostic translator pada packaged driver. Disassembly offline dari spirv-dis adalah bukti terpisah.
+
+Shader trace bukan NIR pass dump, bukan instruction machine code AMD/Intel/NVIDIA dan bukan pengukuran waktu GPU.
+
+#### MDE14.05 — NIR DCE model dan penalaran sebelum usulan patch
+
+Salah satu jalur actual source yang diperiksa adalah `src/compiler/nir/nir_opt_dce.c` blob b83133afd1dc46d5da500451e458a86d078539fa. Fungsi nir_opt_dce_impl menggunakan himpunan SSA defs live, menangani control-flow list dan dead instructions. Ia melaporkan progress dan metadata yang tetap valid. nir_opt_dce mengunjungi function implementation.
+
+Kita tidak mengeksekusi pass actual ini. Kita membuat model SSA single block (tanpa memory, phi atau side effect selain output eksplisit) untuk memahami oracle perubahan dataflow.
+
+Diberikan daftar definisi berurutan, mulai dari root yang dikembalikan atau dipublikasikan, lalu temukan dependency transitif. Buang pure instruction yang tidak live. Karena semua definisi pure dan terdefinisi, hasil mempertahankan output untuk model ini.
+
+<!-- python-test: mde-dce-capstone-model -->
+```python
+from itertools import product
+ops=[
+    ("a","arg",0),
+    ("b","arg",1),
+    ("c","add","a","b"),
+    ("d","mul","c","b"),
+    ("dead1","add","a","a"),
+    ("dead2","mul","dead1","b"),
+    ("e","add","d","a"),
+]
+def interpret(program, args, root):
+    values={}
+    for name,op,*xs in program:
+        if op=="arg":
+            values[name]=args[xs[0]]
+        elif op=="add":
+            values[name]=values[xs[0]]+values[xs[1]]
+        elif op=="mul":
+            values[name]=values[xs[0]]*values[xs[1]]
+        else:
+            raise ValueError(op)
+    return values[root]
+
+def dce(program, roots):
+    live=set(roots)
+    kept=[]
+    for row in reversed(program):
+        name,op,*xs=row
+        if name in live:
+            kept.append(row)
+            if op!="arg":
+                live.update(xs)
+    return kept[::-1]
+
+opt=dce(ops,["e"])
+assert [x[0] for x in opt]==["a","b","c","d","e"]
+assert dce(opt,["e"])==opt
+for a,b in product(range(-20,21),repeat=2):
+    expected=(a+b)*b+a
+    assert interpret(ops,(a,b),"e")==expected
+    assert interpret(opt,(a,b),"e")==expected
+print("pure SSA DCE model: 1681 independent oracle cases")
+```
+
+Bukti bebas efek model sederhana tidak dapat dipindahkan begitu saja ke NIR. Actual NIR mempunyai texture, intrinsic, memory, atomic, barrier, control flow dan metadata.
+
+Sebelum suatu patch nyata, tulis reproduksi minimum, test yang gagal sebelumnya, alasan invariant, test yang lulus setelah perubahan, dan konfigurasi/pemilik kode. Tidak perlu mengganti seluruh compiler atau menambah optimisasi yang tidak diminta.
+
+#### MDE14.06 — Gerbang kesiapan belajar dan kontribusi
+
+| Tahap | Bukti yang diminta |
+|---|---|
+| Matematika | Definisi, derivasi, latihan, evaluasi |
+| Prinsip komputasi dan representasi | Model dan batas komputasi |
+| Arsitektur komputer | Model state/ISA/cache |
+| C dan C++ | Fixture nyata compiler, ownership/lifetime |
+| Compiler dan language design | IR nyata, evaluator/VM |
+| Graphics dan Vulkan | CPU oracle, shader validation, software compute |
+| Mesa | Source exact selected, model/test, runtime diagnostic dari paket software |
+
+Jangan menyatakan full NIR unit test, perangkat AMD/Intel/NVIDIA, DRM submission, WSI, CTS atau build Mesa source telah diuji jika belum benar-benar dilakukan. Script source audit memeriksa file, tidak melakukan Meson setup pada tree yang diambil.
+
+Untuk langkah karier berikut, ambil satu bug atau feature terdefinisi, periksa kebijakan upstream saat itu, buat reproduksi, baca source aktual, tulis perbaikan kecil yang kamu pahami sendiri dan uji lokal. Jangan mem-posting patch atau meminta maintainer review sebelum kamu siap bertanggung jawab atasnya.
+
+##### Latihan
+
+1. Apa SHA256 archive membuktikan?
+2. Mengapa source blob dibandingkan lagi dengan tag?
+3. Apa beda source upstream dan packaged binary?
+4. File mana yang mengandung lvp_compute_pipeline_init?
+5. Apa peran lvp_spirv_to_nir?
+6. Apa output lvp_shader_compile_stage?
+7. Apa peran lvp_queue_init?
+8. Apa yang dilakukan handle_dispatch?
+9. Mengapa tidak menyimpulkan actual GPU executing dari source name?
+10. Apa beda SPIR-V disassembly offline vs trace runtime?
+11. Apa alasan process-local MESA_SPIRV_DEBUG?
+12. Mengapa shader cache disable dapat membantu?
+13. Berapa oracle expected untuk i=256?
+14. Berapa banyak invocation invalid dari dispatch 5×64 untuk 257 elemen?
+15. Mengapa dce model menjaga output?
+16. Apa yang terjadi jika instruksi yang dibuang adalah barrier?
+17. Mengapa metadata penting setelah pass?
+18. Apa bukti bahwa test gagal sebelum fix?
+19. Apa yang diperlukan untuk actual NIR pass test?
+20. Apakah runtime packaged test berarti source build pass?
+21. Bagaimana menyatakan klaim CTS yang jujur?
+22. Apa yang belum diketahui tentang RADV/ANV/NVK dari Lavapipe?
+23. Apa yang wajib dipertahankan saat optimizing driver?
+24. Mengapa owner sebaiknya memahami patch sebelum kontribusi?
+25. Bagaimana membedakan bug aplikasi Vulkan dari bug driver?
+
+##### Jawaban
+
+1. Kesamaan byte archive terhadap digest resmi.
+2. Membuktikan file yang dibaca cocok dengan release archive, bukan mirror fork.
+3. Source upstream commit; package dibangun distro termasuk konfigurasi/patch sendiri.
+4. src/gallium/frontends/lavapipe/lvp_pipeline.c.
+5. Compile shader ke NIR, kaitkan state dan lowering.
+6. Gallium compute/shader state yang dikembalikan backend sesuai cabang.
+7. Inisialisasi queue common, context dan callback submit.
+8. Mengisi grid dan memanggil Gallium launch_grid.
+9. Source path bukan runtime trace; software driver berbeda dari GPU.
+10. Offline menganalisis biner, runtime diagnostic muncul ketika translator berjalan dalam paket.
+11. Membatasi perubahan behavior pada proses eksperimen.
+12. Mengurangi peluang reuse disk cache melewati jalur yang ingin diamati, bukan jaminan semua cache kosong.
+13. 775.
+14. 63.
+15. Hanya pure instruction yang tidak memengaruhi root dibuang, dependency ditelusuri.
+16. Dapat merusak ordering/visibility; model tidak mencakup efek itu.
+17. Analisis berikutnya harus tahu mana informasi masih valid.
+18. Test terhadap revision awal, assertion yang sungguh gagal untuk bug dan log.
+19. Build unit-test source dengan toolchain/dependency cocok, jalankan test actual dan simpan bukti.
+20. Tidak.
+21. Sebut suite/version/subset/platform/device dan status; full conformance membutuhkan bukti disyaratkan.
+22. Vendor compiler, hardware, queue/DRM, performance dan capability aktual.
+23. Semantik, valid usage, lifetime, error, synchronization; ukur perf setelah benar.
+24. Agar dapat menjelaskan keputusan, review dan bertanggung jawab atas patch.
+25. Validasi usage, reproduksi minimal, bandingkan implementasi dengan kontrak, periksa logs.
+
+**Kredit.** K57 official Mesa upstream tag mesa-26.2.4, pinned 96cb43121031992b85767f9c1be8f3f48e22b1d2; actual lvp_pipeline.c/lvp_device.c/lvp_execute.c, nir_opt_dce.c dan spirv_to_nir.c sebagaimana hash di atas; release notes/archive SHA256. K54 Vulkan, K55 SPIR-V tools, K58 loader, K59 kernel DRM dan K60 CTS. Source/model/fixture dan runtime evidence adalah jenis berbeda; tidak ada klaim source build atau upstream patch.
+
+### Bab 14.2 A — Evaluasi akhir Mesa / Vulkan Driver Engineering
+
+#### MDE14.07 — Evaluasi integratif dan gerbang akhir kurikulum
+
+65 soal ×3 =195, lima kasus ×15 =75. Total 270; target 216/270 serta minimal 10/15 tiap kasus. Gunakan sumber exact, jelaskan asumsi dan batas bukti. Jangan mengirim kontribusi atau mengubah driver global sebagai bagian ujian.
+
+##### Soal
+
+1. Apa beda API Vulkan dan Mesa?
+2. Apa beda UMD dan KMD?
+3. Apa fungsi NIR?
+4. Mengapa source pin 26.2.4 bukan latest?
+5. Apa bukti archive checksum dan blob hash?
+6. Apa hubungan loader dan ICD?
+7. Apa fungsi manifest ICD?
+8. Kapan vkGetInstanceProcAddr dipakai?
+9. Mengapa pointer procAddr nonnull tidak cukup?
+10. Mengapa validation layer bukan ICD?
+11. Apa itu vk_object_base?
+12. Apa peran vk_physical_device?
+13. Apa peran generated dispatch/extension tables?
+14. Apa risiko reuse command pending?
+15. Apa beda common queue dan callback driver submit?
+16. Mengapa SPIR-V harus sesuai target environment?
+17. Apa selain words diperlukan spirv_to_nir?
+18. Apa peran storage class?
+19. Apa peran phi pada CFG?
+20. Mengapa lowering barrier menjaga memory semantics?
+21. Apa peran nir_shader/function_impl?
+22. Apa beda ALU dan intrinsic?
+23. Mengapa DCE mengenali side effects?
+24. Apa metadata invalidation?
+25. Kenapa fixed point butuh progress benar?
+26. Apa beda NIR lowering dan instruction selection?
+27. Apa live range?
+28. Apa akibat spilling?
+29. Mengapa occupancy bukan throughput?
+30. Apa yang dicakup pipeline cache key?
+31. Apa peran Gallium pipe_screen/context?
+32. Apa fungsi lvp_compute_pipeline_init?
+33. Apa yang dilakukan create_compute_state?
+34. Apa bukti software device llvmpipe?
+35. Apa bukti 257 readback?
+36. Apa beda RADV dan ACO?
+37. Apa peran winsys AMD?
+38. Mengapa wave/reg pressure vendor-specific?
+39. Apa beda NIR dan PM4?
+40. Apa risiko menilai semua driver dari satu benchmark?
+41. Apa beda ANV dan NVK?
+42. Apa peran BRW/JAY dan NAK?
+43. Bagaimana common runtime mengurangi duplikasi?
+44. Apa BO?
+45. Apa beda GEM handle dan dma-buf FD?
+46. Apa GPU virtual address?
+47. Apakah DMA_BUF_IOCTL_SYNC mutex semua akses?
+48. Apa beda dma_fence dan storage?
+49. Apa peran DRM ioctl?
+50. Apa syncobj timeline?
+51. Apa dikelola scheduler job?
+52. Apa akibat GPU reset?
+53. Apa WSI common Mesa?
+54. Apakah submit fence cukup untuk reuse semaphore present?
+55. Apa peran modifier external image?
+56. Apa beda Zink dan Venus?
+57. Mengapa staging bukan install global?
+58. Apa beda NIR test dan CTS?
+59. Apa syarat reproduksi bug?
+60. Apa kegunaan bisect?
+61. Apa beda source trace dan Mesa runtime debug?
+62. Apa batas spirv-val?
+63. Apa syarat MR Mesa?
+64. Bagaimana membedakan model, runtime dan hardware?
+65. Apakah kurikulum selesai berarti upstream PR terkirim?
+
+##### Studi kasus
+
+**Kasus 1 — Trace loader/runtime.** Diberikan dua ICD dan feature opsional, rancang discovery/enable/dispatch, lifecycle dan log.
+
+**Kasus 2 — NIR pass.** Rancang pure SSA DCE dengan instruksi output dan memory side effect; oracle, failure, metadata.
+
+**Kasus 3 — Resource submission.** Jelaskan BO/GPU VA/syncobj/submit/fence/present dan satu hazard.
+
+**Kasus 4 — Contribution readiness.** Rancang kontribusi tanpa mengganti system driver, dari bug sampai review.
+
+**Kasus 5 — Audit software driver.** Jelaskan checksum archive, source blob, SPIR-V offline, runtime debug dan readback.
+
+##### Jawaban soal
+
+1. Vulkan kontrak, Mesa kumpulan implementasi driver dan compiler.
+2. User-mode API/backend vs kernel interface/resource/hardware sesuai platform.
+3. Intermediate representation plus optimization/lowering shader.
+4. Mencocokkan basis versi software runtime sebelumnya dan menjaga reproducibility.
+5. Kesamaan byte archive/file terhadap digest, bukan correctness.
+6. Loader discovery/dispatch, ICD implementasi vendor/software.
+7. Menyatakan library dan metadata discovery sesuai loader contract.
+8. Untuk memperoleh entrypoint menurut instance/global lookup contract.
+9. Tidak menjamin support/enablement dan valid usage.
+10. Layer mengintersep/meneruskan, ICD mewujudkan API.
+11. Struktur common runtime untuk metadata/lifetime object sesuai source.
+12. Representasi common physical device dan capability tertentu.
+13. Pemetaan entrypoint/extension dari registry dengan override/lookup.
+14. Masih diakses; invalid lifecycle.
+15. Common mengelola submit/synchronization, callback memetakan kerja backend.
+16. Valid universal saja belum menjamin Vulkan capability/rules.
+17. Stage, entry point, specialization dan options.
+18. Menggolongkan storage/access dan lowering.
+19. Memilih SSA berdasarkan predecessor yang dieksekusi.
+20. Mengubah order/visibility merusak program walau nilai lokal benar.
+21. Representasi shader serta implementasi fungsi/control flow.
+22. ALU operasi nilai; intrinsic operasi khusus termasuk resource/efek.
+23. Output/memory/barrier tetap penting walau hasil tidak digunakan.
+24. Analisis tidak lagi sah setelah transformasi; perlu hitung ulang atau preserve.
+25. Progress salah bisa berhenti terlalu awal atau loop tak selesai.
+26. Lowering menyesuaikan representasi; selection memilih operasi backend/ISA.
+27. Wilayah penggunaan nilai masih diperlukan.
+28. Nilai disimpan/dimuat lewat storage, biaya target-specific.
+29. Bottleneck/workload berbeda, occupancy tinggi bukan guarantee.
+30. Input yang mengubah semantik/cache compatibility, specialization/version/backend.
+31. Screen capability/resource, context state/operation interface.
+32. Mengatur pipeline, compile ke IR dan state compute.
+33. Membentuk state backend dari NIR/parameter.
+34. DeviceType CPU, name/API/package aktual; bukan hardware.
+35. Outcome workload di software ICD/configuration itu.
+36. RADV driver AMD; ACO shader compiler backend terkait.
+37. Jembatan memory/resource/submit ke kernel.
+38. Hardware/compiler generations berbeda.
+39. NIR shader IR; PM4 command packet AMD, fungsi berbeda.
+40. Workload/device/version/features/memory berbeda.
+41. Driver Intel vs NVIDIA/nouveau, backend/kernel path berbeda.
+42. Jalur compiler vendor sesuai generation dan fitur aktual; NAK di NVK.
+43. Shared object/dispatch/state helpers.
+44. Buffer object dengan lifetime/handle sesuai driver/kernel.
+45. Handle namespace lokal vs FD shared object menurut transfer contract.
+46. Alamat virtual GPU dengan mapping/residency.
+47. Tidak; CPU coherency, exclusion/ordering perlu protokol.
+48. Fence dependency/completion, bukan isi buffer.
+49. UAPI request userspace→kernel dengan validasi/resource rules.
+50. Objek sinkronisasi bertitik nilai sesuai UAPI.
+51. Dependency, eligibility/run, completion/error; bukan latency guarantee.
+52. Eksekusi/data dapat gagal atau invalid, tangani device loss.
+53. Kode bersama platform/surface/swapchain.
+54. Tidak umum; bukti wait presentation selesai diperlukan.
+55. Mengomunikasikan layout/tiling/compression kompatibel.
+56. OpenGL-on-Vulkan vs virtio Vulkan virtualization/protocol.
+57. Menghindari mengganti library/ICD sebelum verifikasi.
+58. Unit IR/function vs suite API conformance/platform.
+59. Exact version/device/input/command, expected vs actual, minimal case/log.
+60. Mencari perubahan kandidat berdasarkan predicate test.
+61. Source jalur potensial, runtime diagnostic jalur pada eksperimen paket.
+62. Memeriksa modul/environment, bukan proof binding/hardware/performance.
+63. Pemilik memahami patch, ikuti current policy, reproduksi/test/review.
+64. Catat jenis pelaksanaan, device/driver/revision/workload.
+65. Tidak; perlu kontribusi nyata manusia yang dipahami dan diuji.
+
+##### Rubrik
+
+**Kasus 1.** Periksa manifest/runtime support, instance/device enable, queue; jangan call unsupported; track handles/pending resources. Beri 5 poin kontrak/source, 5 penalaran, 5 evidence/batas.
+
+**Kasus 2.** Roots termasuk efek. Model bukan actual pass; before/after NIR test, validate metadata/control-flow, actual build/unit tests. Beri 5 poin kontrak/source, 5 penalaran, 5 evidence/batas.
+
+**Kasus 3.** Handle namespace/ownership, mapping, kernel deps, memory vs execution, fence completion, present proof; tidak raw ioctl. Beri 5 poin kontrak/source, 5 penalaran, 5 evidence/batas.
+
+**Kasus 4.** Exact source, staging Meson, reproduksi, failing actual test, narrow patch, current policy/review dan verifikasi. Beri 5 poin kontrak/source, 5 penalaran, 5 evidence/batas.
+
+**Kasus 5.** Archive+selected blob identity, source trace, compile/validation, actual packaged CPU driver diagnostic/result; tidak source build/hardware/CTS/upstream. Beri 5 poin kontrak/source, 5 penalaran, 5 evidence/batas.
+
+**Kredit dan batas.** K57–K61 dan K54/K55 actual selected sources. Pertanyaan, model dan pembahasan baru. Kelengkapan naskah 14 domain bukan sertifikasi pembaca atau bukti kontribusi Mesa, driver production, CTS atau upstream LLVM. Pembelajaran berikutnya adalah proyek dan kontribusi nyata yang dipahami serta diuji oleh pemilik.
 
 ## Referensi
 

@@ -90,6 +90,15 @@ jobs:
         with:
           name: gev-example-evidence
           path: gev-example-evidence.json
+      - name: Check Mesa Vulkan Driver Engineering evidence
+        run: python tools/check_mde.py --require-complete
+      - name: Verify official Mesa source archive and software driver trace
+        run: python tools/check_mesa_examples.py
+      - name: Preserve Mesa source and runtime trace evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: mde-example-evidence
+          path: mde-example-evidence.json
       - name: Assemble and check manuscript
         run: python tools/prepare_site.py --check-book
       - name: Build documentation
