@@ -1,0 +1,1109 @@
+{
+  "version": "CPW-v1",
+  "status": "frozen",
+  "unit_count": 130,
+  "chapters": {
+    "CPW01": {
+      "title": "Kontrak C++ dan program pertama",
+      "count": 8
+    },
+    "CPW02": {
+      "title": "Ekspresi, tipe dan konversi",
+      "count": 8
+    },
+    "CPW03": {
+      "title": "Fungsi, referensi dan interface",
+      "count": 8
+    },
+    "CPW04": {
+      "title": "Class, object lifetime dan value semantics",
+      "count": 10
+    },
+    "CPW05": {
+      "title": "Ownership, RAII dan exception safety",
+      "count": 9
+    },
+    "CPW06": {
+      "title": "Polimorfisme dan komposisi",
+      "count": 8
+    },
+    "CPW07": {
+      "title": "Standard library, container dan ranges",
+      "count": 10
+    },
+    "CPW08": {
+      "title": "Templates dan generic programming",
+      "count": 10
+    },
+    "CPW09": {
+      "title": "Compile-time dan forwarding",
+      "count": 8
+    },
+    "CPW10": {
+      "title": "Abstraksi nilai, error dan module",
+      "count": 8
+    },
+    "CPW11": {
+      "title": "Concurrency dan memory model",
+      "count": 10
+    },
+    "CPW12": {
+      "title": "Coroutine, runtime dan ABI",
+      "count": 9
+    },
+    "CPW13": {
+      "title": "Data layout dan performance",
+      "count": 9
+    },
+    "CPW14": {
+      "title": "Build, test dan engineering tools",
+      "count": 9
+    },
+    "CPW15": {
+      "title": "Proyek registry dan evaluasi akhir",
+      "count": 6
+    }
+  },
+  "units": [
+    {
+      "id": "CPW01.01",
+      "heading": "CPW01.01 — C dan C++ sebagai bahasa yang berbeda",
+      "source_pages": [
+        "K51 PPP3 Preface pp ix–x and Ch0 §§0.1–0.2 actual; K49 intro.scope"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW01.02",
+      "heading": "CPW01.02 — Standar bahasa, implementasi dan versi",
+      "source_pages": [
+        "K49 intro.compliance.general and intro.abstract; N4951 version report; K51 PPP3 Preface; N5071 2026-12-15 current draft report and N5069 actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW01.03",
+      "heading": "CPW01.03 — Program pertama, entry point dan namespace",
+      "source_pages": [
+        "K49 basic.start.main, narrow.stream.objects, basic.scope.namespace"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW01.04",
+      "heading": "CPW01.04 — Deklarasi, tipe, nilai dan scope",
+      "source_pages": [
+        "K49 basic.def, basic.scope.block, basic.life"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW01.05",
+      "heading": "CPW01.05 — Membaca teks dan menangani error input",
+      "source_pages": [
+        "K49 ios.iostate, istream.formatted.reqmts, istream.unformatted, narrow.stream.objects"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW01.06",
+      "heading": "CPW01.06 — Percabangan, iterasi dan invariant",
+      "source_pages": [
+        "K49 stmt.if, stmt.for, stmt.ranged; original loop proof"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW01.07",
+      "heading": "CPW01.07 — Undefined, unspecified dan implementation-defined behavior",
+      "source_pages": [
+        "K49 intro.abstract, intro.compliance.general"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW01.08",
+      "heading": "CPW01.08 — Menulis, mengompilasi dan membuktikan program kecil",
+      "source_pages": [
+        "K49 basic.start.main, istream.formatted.reqmts; original invoice fixture"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.01",
+      "heading": "CPW02.01 — Tipe fundamental dan tipe extended",
+      "source_pages": [
+        "K49 basic.fundamental, basic.types, conv.rank"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.02",
+      "heading": "CPW02.02 — CV qualifier dan reference",
+      "source_pages": [
+        "K49 dcl.ref, dcl.type.cv, dcl.init.ref"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.03",
+      "heading": "CPW02.03 — Kategori nilai",
+      "source_pages": [
+        "K49 basic.lval, expr.pre"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.04",
+      "heading": "CPW02.04 — Inisialisasi dan narrowing",
+      "source_pages": [
+        "K49 dcl.init.general, dcl.init.list"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.05",
+      "heading": "CPW02.05 — Operator dan precedence",
+      "source_pages": [
+        "K49 expr.pre, expr.call; K50 ES.23"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.06",
+      "heading": "CPW02.06 — Promosi dan konversi",
+      "source_pages": [
+        "K49 conv.prom, conv.integral, conv.fpint, expr.arith.conv; K50 ES.46/100"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.07",
+      "heading": "CPW02.07 — Dasar overload resolution",
+      "source_pages": [
+        "K49 over.match.viable, over.match.best"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW02.08",
+      "heading": "CPW02.08 — Kontrol dan batas kesalahan",
+      "source_pages": [
+        "K49 stmt.select/stmt.iter, intro.abstract; K50 ES.20"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.01",
+      "heading": "CPW03.01 — Signature dan overload fungsi",
+      "source_pages": [
+        "K49 dcl.fct, dcl.fct.default, expr.call"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.02",
+      "heading": "CPW03.02 — Pass by value, reference dan const reference",
+      "source_pages": [
+        "K49 dcl.ref, dcl.init.ref; K50 F.16/18"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.03",
+      "heading": "CPW03.03 — Forwarding dan rvalue reference",
+      "source_pages": [
+        "K49 forward, temp.deduct.call; K50 F.19"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.04",
+      "heading": "CPW03.04 — Return dan lifetime reference",
+      "source_pages": [
+        "K49 basic.life, class.temporary; K50 F.43"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.05",
+      "heading": "CPW03.05 — Lambda capture",
+      "source_pages": [
+        "K49 expr.prim.lambda.closure, expr.prim.lambda.capture; K50 F.53/54"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.06",
+      "heading": "CPW03.06 — Function object",
+      "source_pages": [
+        "K49 func.wrap.func, func.wrap.move"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.07",
+      "heading": "CPW03.07 — Optional dan expected",
+      "source_pages": [
+        "K49 optional.observe, expected.object.obs (C++23)"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW03.08",
+      "heading": "CPW03.08 — Precondition, postcondition dan noexcept",
+      "source_pages": [
+        "K49 except.spec; K50 F.16/18/19"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.01",
+      "heading": "CPW04.01 — Class dan invariant objek",
+      "source_pages": [
+        "K49 class.ctor.general; K50 C.41"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.02",
+      "heading": "CPW04.02 — Constructor dan urutan inisialisasi",
+      "source_pages": [
+        "K49 class.base.init; K50 C.47"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.03",
+      "heading": "CPW04.03 — Destructor dan RAII",
+      "source_pages": [
+        "K49 class.dtor, except.ctor"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.04",
+      "heading": "CPW04.04 — Lifetime dan storage duration",
+      "source_pages": [
+        "K49 basic.life, basic.stc"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.05",
+      "heading": "CPW04.05 — Copy semantics",
+      "source_pages": [
+        "K49 class.copy.ctor, class.copy.assign; K50 C.20/21"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.06",
+      "heading": "CPW04.06 — Move semantics",
+      "source_pages": [
+        "K49 class.copy.ctor, lib-intro moved-from, unique.ptr.single.ctor; K50 C.64/66"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.07",
+      "heading": "CPW04.07 — Rule of zero dan rule of five",
+      "source_pages": [
+        "K49 class.copy.ctor, class.copy.assign, class.dtor; K50 C.20/21"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.08",
+      "heading": "CPW04.08 — Generasi special member functions",
+      "source_pages": [
+        "K49 class.default.ctor, dcl.fct.def.default/delete"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.09",
+      "heading": "CPW04.09 — Copy elision",
+      "source_pages": [
+        "K49 class.copy.elision, stmt.return"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW04.10",
+      "heading": "CPW04.10 — Temporary lifetime dan dangling",
+      "source_pages": [
+        "K49 basic.life, class.temporary, dcl.init.ref"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.01",
+      "heading": "CPW05.01 — RAII dan siklus hidup resource",
+      "source_pages": [
+        "K49 memory.tex, except.ctor; K50 R.1"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.02",
+      "heading": "CPW05.02 — Unique ownership dengan unique_ptr",
+      "source_pages": [
+        "K49 unique.ptr.single.ctor/dtor/modifiers; K50 R.23"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.03",
+      "heading": "CPW05.03 — Shared ownership dengan shared_ptr",
+      "source_pages": [
+        "K49 util.smartptr.shared.general/dest"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.04",
+      "heading": "CPW05.04 — Weak_ptr dan siklus kepemilikan",
+      "source_pages": [
+        "K49 util.smartptr.weak.obs; K50 R.24"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.05",
+      "heading": "CPW05.05 — Pinjaman dan view yang tidak memiliki resource",
+      "source_pages": [
+        "K49 basic.life; K50 R.3/ownership"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.06",
+      "heading": "CPW05.06 — Deleter dan pengelola resource khusus",
+      "source_pages": [
+        "K49 unique.ptr.single.dtor/modifiers"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.07",
+      "heading": "CPW05.07 — Jaminan exception safety",
+      "source_pages": [
+        "K49 except.ctor, except.spec, except.terminate; K50 C.35/36"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.08",
+      "heading": "CPW05.08 — Kepemilikan dalam bentuk API",
+      "source_pages": [
+        "K49 unique.ptr, shared_ptr; K50 R.20/R.23/24"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW05.09",
+      "heading": "CPW05.09 — Kegagalan alokasi dan cleanup parsial",
+      "source_pages": [
+        "K49 allocator.members, except.ctor; K51 Tour3 §12.7 pp167–168"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.01",
+      "heading": "CPW06.01 — Enkapsulasi dan representasi",
+      "source_pages": [
+        "K49 class.access; K50 C.2"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.02",
+      "heading": "CPW06.02 — Virtual dispatch dan tipe dinamis",
+      "source_pages": [
+        "K49 class.virtual, class.derived"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.03",
+      "heading": "CPW06.03 — Antarmuka abstrak",
+      "source_pages": [
+        "K49 class.abstract"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.04",
+      "heading": "CPW06.04 — Override, final dan penghancuran polimorfik",
+      "source_pages": [
+        "K49 class.virtual, class.dtor, expr.delete; K50 C.35/C.127"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.05",
+      "heading": "CPW06.05 — Object slicing",
+      "source_pages": [
+        "K49 class.copy.ctor; K50 C.145"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.06",
+      "heading": "CPW06.06 — Multiple inheritance dan diamond",
+      "source_pages": [
+        "K49 class.mi, class.base.init"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.07",
+      "heading": "CPW06.07 — Polimorfisme statis",
+      "source_pages": [
+        "K49 expr.prim.req, templates.tex"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW06.08",
+      "heading": "CPW06.08 — Komposisi dan substitusi Liskov",
+      "source_pages": [
+        "K49 class.derived; K50 guidelines; K51 Tour3 §12.2.1; original contracts"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.01",
+      "heading": "CPW07.01 — Iterator, sentinel dan model range",
+      "source_pages": [
+        "K49 iterators.tex iterator requirements, ranges"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.02",
+      "heading": "CPW07.02 — Vector dan string",
+      "source_pages": [
+        "K49 containers.tex vector and string requirements; K51 Tour3 Ch12 sample"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.03",
+      "heading": "CPW07.03 — Deque dan list",
+      "source_pages": [
+        "K49 deque/list requirements"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.04",
+      "heading": "CPW07.04 — Map, set dan relasi urutan",
+      "source_pages": [
+        "K49 associative.reqmts"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.05",
+      "heading": "CPW07.05 — Unordered container dan hash",
+      "source_pages": [
+        "K49 unord.req"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.06",
+      "heading": "CPW07.06 — Stack, queue dan priority_queue",
+      "source_pages": [
+        "K49 container adaptors"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.07",
+      "heading": "CPW07.07 — Invalidasi dan kompleksitas",
+      "source_pages": [
+        "K49 vector.capacity/modifiers, container requirements"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.08",
+      "heading": "CPW07.08 — Algoritma generik dan sorting",
+      "source_pages": [
+        "K49 algorithms.tex sorting/requirements"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.09",
+      "heading": "CPW07.09 — Ranges, projection dan lazy views",
+      "source_pages": [
+        "K49 ranges.tex views/projections"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW07.10",
+      "heading": "CPW07.10 — Span, string_view dan kontrak lifetime",
+      "source_pages": [
+        "K49 views/span and string.view"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.01",
+      "heading": "CPW08.01 — Function template",
+      "source_pages": [
+        "K49 temp.param, temp.deduct"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.02",
+      "heading": "CPW08.02 — Class template",
+      "source_pages": [
+        "K49 temp.class, temp.param"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.03",
+      "heading": "CPW08.03 — Deduksi argumen template",
+      "source_pages": [
+        "K49 temp.deduct.call"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.04",
+      "heading": "CPW08.04 — Specialization",
+      "source_pages": [
+        "K49 temp.spec, temp.class.spec"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.05",
+      "heading": "CPW08.05 — Non-type template parameter",
+      "source_pages": [
+        "K49 temp.param, temp.arg.nontype"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.06",
+      "heading": "CPW08.06 — Parameter pack dan fold expression",
+      "source_pages": [
+        "K49 temp.variadic, expr.prim.fold"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.07",
+      "heading": "CPW08.07 — Dependent name dan two-phase lookup",
+      "source_pages": [
+        "K49 temp.res.general, temp.dep, temp.dep.candidate"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.08",
+      "heading": "CPW08.08 — Instansiasi dan ODR",
+      "source_pages": [
+        "K49 temp.inst, temp.explicit, basic.def.odr"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.09",
+      "heading": "CPW08.09 — SFINAE",
+      "source_pages": [
+        "K49 temp.deduct.general"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW08.10",
+      "heading": "CPW08.10 — Concepts dan requires",
+      "source_pages": [
+        "K49 temp.constr, temp.concept, expr.prim.req; K50 T.10/T.20"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.01",
+      "heading": "CPW09.01 — Constexpr, consteval dan constinit",
+      "source_pages": [
+        "K49 dcl.constexpr, dcl.constinit, expr.const"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.02",
+      "heading": "CPW09.02 — Type traits",
+      "source_pages": [
+        "K49 meta type traits; K50 templates guidance"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.03",
+      "heading": "CPW09.03 — If constexpr",
+      "source_pages": [
+        "K49 stmt.if constexpr"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.04",
+      "heading": "CPW09.04 — Tag dispatch",
+      "source_pages": [
+        "K49 overload/deduction; original tag dispatch"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.05",
+      "heading": "CPW09.05 — Perfect forwarding dan reference collapsing",
+      "source_pages": [
+        "K49 temp.deduct.call, dcl.ref, forward"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.06",
+      "heading": "CPW09.06 — Forwarding constructor dan hijacking",
+      "source_pages": [
+        "K49 temp.deduct.call, class.copy.ctor; original forwarding guard"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.07",
+      "heading": "CPW09.07 — Constrained overload dan partial ordering",
+      "source_pages": [
+        "K49 temp.constr, temp.func.order"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW09.08",
+      "heading": "CPW09.08 — CRTP, policy dan type erasure",
+      "source_pages": [
+        "K49 temp, class.derived, func.wrap; original design comparison"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.01",
+      "heading": "CPW10.01 — Pair, tuple dan structured binding",
+      "source_pages": [
+        "K49 utilities pair/tuple, dcl.struct.bind"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.02",
+      "heading": "CPW10.02 — Optional",
+      "source_pages": [
+        "K49 optional"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.03",
+      "heading": "CPW10.03 — Variant dan visitation",
+      "source_pages": [
+        "K49 variant and visitation"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.04",
+      "heading": "CPW10.04 — Expected C++23",
+      "source_pages": [
+        "K49 expected (C++23)"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.05",
+      "heading": "CPW10.05 — Error code",
+      "source_pages": [
+        "K49 diagnostics/error_code"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.06",
+      "heading": "CPW10.06 — Allocation dan polymorphic memory resources",
+      "source_pages": [
+        "K49 memory PMR and memory_resource"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.07",
+      "heading": "CPW10.07 — Type-erased function wrapper",
+      "source_pages": [
+        "K49 func.wrap.func/move"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW10.08",
+      "heading": "CPW10.08 — Modul, unit terjemahan dan dukungan build",
+      "source_pages": [
+        "K49 module.unit/module.import; exact support limitation"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.01",
+      "heading": "CPW11.01 — Execution thread dan task",
+      "source_pages": [
+        "K49 thread.thread.member; K50 CP.2–4"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.02",
+      "heading": "CPW11.02 — std::jthread dan stop_token",
+      "source_pages": [
+        "K49 thread.jthread.cons/mem/stop, thread.stoptoken.intro"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.03",
+      "heading": "CPW11.03 — Mutex, lock dan RAII",
+      "source_pages": [
+        "K49 thread.mutex.requirements; K50 CP.20–26"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.04",
+      "heading": "CPW11.04 — Condition variable dan predicate",
+      "source_pages": [
+        "K49 thread.condition.condvar; K50 CP.42"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.05",
+      "heading": "CPW11.05 — Data race dan happens-before",
+      "source_pages": [
+        "K49 intro.multithread, basic.tex"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.06",
+      "heading": "CPW11.06 — Atomic dan read-modify-write",
+      "source_pages": [
+        "K49 atomics.order/lockfree"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.07",
+      "heading": "CPW11.07 — Memory order dan acquire-release",
+      "source_pages": [
+        "K49 atomics.order, intro.multithread"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.08",
+      "heading": "CPW11.08 — Relaxed counter dan publikasi",
+      "source_pages": [
+        "K49 atomics.order, atomics.wait"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.09",
+      "heading": "CPW11.09 — Future, promise dan kebijakan async",
+      "source_pages": [
+        "K49 futures.promise, futures.async"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW11.10",
+      "heading": "CPW11.10 — Bounded queue, protokol dan teardown",
+      "source_pages": [
+        "K49 thread.condition.condvar, jthread; K50 CP.42–44/50; original bounded queue"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.01",
+      "heading": "CPW12.01 — Coroutine, promise dan handle",
+      "source_pages": [
+        "K49 dcl.fct.def.coroutine, coroutine.traits"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.02",
+      "heading": "CPW12.02 — Suspend, resume dan masa hidup state",
+      "source_pages": [
+        "K49 coroutine.handle.resumption/promise"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.03",
+      "heading": "CPW12.03 — Awaiter, penjadwalan dan pembatalan",
+      "source_pages": [
+        "K49 expr.await; K50 CP.51–53"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.04",
+      "heading": "CPW12.04 — Generator dan co_yield",
+      "source_pages": [
+        "K49 expr.yield; original generator"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.05",
+      "heading": "CPW12.05 — Pengangkutan exception",
+      "source_pages": [
+        "K49 dcl.fct.def.coroutine, exception transport"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.06",
+      "heading": "CPW12.06 — Allocator, PMR dan monotonic resource",
+      "source_pages": [
+        "K49 mem.res.class, mem.poly.allocator.class, mem.res.monotonic.buffer"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.07",
+      "heading": "CPW12.07 — Alignment, object storage dan placement new",
+      "source_pages": [
+        "K49 basic.align/basic.life, new.delete.placement"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.08",
+      "heading": "CPW12.08 — Dynamic library dan batas ABI",
+      "source_pages": [
+        "K52 Microsoft official CRT DLL boundary; K49 dcl.link"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW12.09",
+      "heading": "CPW12.09 — C ABI, FFI dan ownership",
+      "source_pages": [
+        "K49 dcl.link; original same-TU C boundary, not DLL"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.01",
+      "heading": "CPW13.01 — Array of Structures dan Structure of Arrays",
+      "source_pages": [
+        "K49 basic.types.general, containers; K50 Per.16–19"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.02",
+      "heading": "CPW13.02 — Alignment, padding dan object layout",
+      "source_pages": [
+        "K49 basic.align, class.mem.general, class.prop"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.03",
+      "heading": "CPW13.03 — Locality, cache dan pengukuran",
+      "source_pages": [
+        "K49 containers, class layout; K50 Per.1–7"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.04",
+      "heading": "CPW13.04 — False sharing dan partitioning kerja",
+      "source_pages": [
+        "K49 intro.multithread; K50 Per.16–19; original partition work"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.05",
+      "heading": "CPW13.05 — Copy, move, biaya dan value semantics",
+      "source_pages": [
+        "K49 class.copy.ctor, class.copy.elision, lib-intro; K50 C.61/64–66"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.06",
+      "heading": "CPW13.06 — Allocation, polymorphic memory resource dan profiling",
+      "source_pages": [
+        "K49 memory_resource/allocator; K50 Per and K52 profiler scope"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.07",
+      "heading": "CPW13.07 — SIMD, autovectorization dan optimization report",
+      "source_pages": [
+        "K52 GCC/Clang official vectorization docs; original model"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.08",
+      "heading": "CPW13.08 — Undefined behavior, aliasing dan representasi objek C++",
+      "source_pages": [
+        "K49 basic.types, basic.life, expr; K50 ES"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW13.09",
+      "heading": "CPW13.09 — Benchmark design dan efek optimizer",
+      "source_pages": [
+        "K50 Per.1–7; K52 compiler optimization documentation; original benchmark design"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.01",
+      "heading": "CPW14.01 — Separate compilation, header, module dan ODR",
+      "source_pages": [
+        "K49 basic.def.odr, basic.link, modules"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.02",
+      "heading": "CPW14.02 — CMake target interface",
+      "source_pages": [
+        "K52 CMake target docs actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.03",
+      "heading": "CPW14.03 — ABI, library visibility dan versioning",
+      "source_pages": [
+        "K49 dcl.link; K52 ABI/visibility docs actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.04",
+      "heading": "CPW14.04 — Warnings dan static checks",
+      "source_pages": [
+        "K52 compiler warning/static analysis docs actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.05",
+      "heading": "CPW14.05 — Debugger dan lifetime bugs",
+      "source_pages": [
+        "K52 debugger/lifetime docs actual; K49 basic.life"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.06",
+      "heading": "CPW14.06 — Sanitizer scope",
+      "source_pages": [
+        "K52 sanitizer official docs actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.07",
+      "heading": "CPW14.07 — Unit test, property test dan fuzz test",
+      "source_pages": [
+        "K52 fuzz/test diagnostics actual; original test strategy"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.08",
+      "heading": "CPW14.08 — Reproducible benchmark",
+      "source_pages": [
+        "K50 Per.1–7; original reproducible benchmark protocol"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW14.09",
+      "heading": "CPW14.09 — Code review dan API contracts",
+      "source_pages": [
+        "K50 I/F/C/R/CP; original review checklist"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW15.01",
+      "heading": "CPW15.01 — Kontrak domain dan invariant",
+      "source_pages": [
+        "K49 basic.life, optional; original handle contract"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW15.02",
+      "heading": "CPW15.02 — Desain tipe dan ownership RAII",
+      "source_pages": [
+        "K49 class.copy.ctor, optional; K50 C.20/R.1"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW15.03",
+      "heading": "CPW15.03 — Algoritma publikasi dan exception safety",
+      "source_pages": [
+        "K49 vector.capacity/modifiers, optional; original transactional design"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW15.04",
+      "heading": "CPW15.04 — Program lengkap dan uji identitas",
+      "source_pages": [
+        "K49 optional, vector.modifiers; original C++ fixture"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW15.05",
+      "heading": "CPW15.05 — Analisis biaya, batas dan tindak lanjut",
+      "source_pages": [
+        "K49 vector.capacity, complexity; K50 performance guidance, original limits"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    },
+    {
+      "id": "CPW15.06",
+      "heading": "CPW15.06 — Evaluasi integratif dan gerbang penguasaan",
+      "source_pages": [
+        "Integrative CPW01–CPW15.05 original 65 questions and four cases"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal ditandai; C++23 draft pinned, contoh bahasa dan compiler/library sesuai marker, bukan klaim seluruh buku atau semua platform."
+    }
+  ]
+}

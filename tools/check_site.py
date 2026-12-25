@@ -243,6 +243,7 @@ with zipfile.ZipFile(archive_path) as archive:
     assert archive.read('tools/check_c_examples.py') == (root / 'tools/check_c_examples.py').read_bytes(), 'Offline C fixture runner differs from repository'
     assert archive.read('tools/check_compiler_examples.py') == (root / 'tools/check_compiler_examples.py').read_bytes(), 'Offline compiler fixture runner differs from repository'
     assert archive.read('tools/check_language_examples.py') == (root / 'tools/check_language_examples.py').read_bytes(), 'Offline programming language fixture runner differs from repository'
+    assert archive.read('tools/check_cpp_examples.py') == (root / 'tools/check_cpp_examples.py').read_bytes(), 'Offline C++ fixture runner differs from repository'
     for p in expected_paths:
         assert archive.read(p) == (root / p).read_bytes(), f'Offline archive missing or changed chapter {p}'
     for slug, _ in DOMAINS:

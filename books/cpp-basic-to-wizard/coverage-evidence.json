@@ -1,0 +1,1562 @@
+{
+  "CPW01.01": {
+    "source_pages": [
+      "K51 PPP3 Preface pp ix–x and Ch0 §§0.1–0.2 actual; K49 intro.scope"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.01 — C dan C++ sebagai bahasa yang berbeda"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW01.02": {
+    "source_pages": [
+      "K49 intro.compliance.general and intro.abstract; N4951 version report; K51 PPP3 Preface; N5071 2026-12-15 current draft report and N5069 actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.02 — Standar bahasa, implementasi dan versi"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW01.03": {
+    "source_pages": [
+      "K49 basic.start.main, narrow.stream.objects, basic.scope.namespace"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.03 — Program pertama, entry point dan namespace"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW01.04": {
+    "source_pages": [
+      "K49 basic.def, basic.scope.block, basic.life"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.04 — Deklarasi, tipe, nilai dan scope"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW01.05": {
+    "source_pages": [
+      "K49 ios.iostate, istream.formatted.reqmts, istream.unformatted, narrow.stream.objects"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.05 — Membaca teks dan menangani error input"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW01.06": {
+    "source_pages": [
+      "K49 stmt.if, stmt.for, stmt.ranged; original loop proof"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.06 — Percabangan, iterasi dan invariant"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW01.07": {
+    "source_pages": [
+      "K49 intro.abstract, intro.compliance.general"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.07 — Undefined, unspecified dan implementation-defined behavior"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW01.08": {
+    "source_pages": [
+      "K49 basic.start.main, istream.formatted.reqmts; original invoice fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch01-01-cpp-contract-first-program.md",
+        "heading": "CPW01.08 — Menulis, mengompilasi dan membuktikan program kecil"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.01": {
+    "source_pages": [
+      "K49 basic.fundamental, basic.types, conv.rank"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.01 — Tipe fundamental dan tipe extended"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.02": {
+    "source_pages": [
+      "K49 dcl.ref, dcl.type.cv, dcl.init.ref"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.02 — CV qualifier dan reference"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.03": {
+    "source_pages": [
+      "K49 basic.lval, expr.pre"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.03 — Kategori nilai"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.04": {
+    "source_pages": [
+      "K49 dcl.init.general, dcl.init.list"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.04 — Inisialisasi dan narrowing"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.05": {
+    "source_pages": [
+      "K49 expr.pre, expr.call; K50 ES.23"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.05 — Operator dan precedence"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.06": {
+    "source_pages": [
+      "K49 conv.prom, conv.integral, conv.fpint, expr.arith.conv; K50 ES.46/100"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.06 — Promosi dan konversi"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.07": {
+    "source_pages": [
+      "K49 over.match.viable, over.match.best"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.07 — Dasar overload resolution"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW02.08": {
+    "source_pages": [
+      "K49 stmt.select/stmt.iter, intro.abstract; K50 ES.20"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch02-01a-expressions-types-conversions.md",
+        "heading": "CPW02.08 — Kontrol dan batas kesalahan"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.01": {
+    "source_pages": [
+      "K49 dcl.fct, dcl.fct.default, expr.call"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.01 — Signature dan overload fungsi"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.02": {
+    "source_pages": [
+      "K49 dcl.ref, dcl.init.ref; K50 F.16/18"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.02 — Pass by value, reference dan const reference"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.03": {
+    "source_pages": [
+      "K49 forward, temp.deduct.call; K50 F.19"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.03 — Forwarding dan rvalue reference"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.04": {
+    "source_pages": [
+      "K49 basic.life, class.temporary; K50 F.43"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.04 — Return dan lifetime reference"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.05": {
+    "source_pages": [
+      "K49 expr.prim.lambda.closure, expr.prim.lambda.capture; K50 F.53/54"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.05 — Lambda capture"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.06": {
+    "source_pages": [
+      "K49 func.wrap.func, func.wrap.move"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.06 — Function object"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.07": {
+    "source_pages": [
+      "K49 optional.observe, expected.object.obs (C++23)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.07 — Optional dan expected"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW03.08": {
+    "source_pages": [
+      "K49 except.spec; K50 F.16/18/19"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch03-01a-functions-reference-interfaces.md",
+        "heading": "CPW03.08 — Precondition, postcondition dan noexcept"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.01": {
+    "source_pages": [
+      "K49 class.ctor.general; K50 C.41"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.01 — Class dan invariant objek"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.02": {
+    "source_pages": [
+      "K49 class.base.init; K50 C.47"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.02 — Constructor dan urutan inisialisasi"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.03": {
+    "source_pages": [
+      "K49 class.dtor, except.ctor"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.03 — Destructor dan RAII"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.04": {
+    "source_pages": [
+      "K49 basic.life, basic.stc"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.04 — Lifetime dan storage duration"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.05": {
+    "source_pages": [
+      "K49 class.copy.ctor, class.copy.assign; K50 C.20/21"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.05 — Copy semantics"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.06": {
+    "source_pages": [
+      "K49 class.copy.ctor, lib-intro moved-from, unique.ptr.single.ctor; K50 C.64/66"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.06 — Move semantics"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.07": {
+    "source_pages": [
+      "K49 class.copy.ctor, class.copy.assign, class.dtor; K50 C.20/21"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.07 — Rule of zero dan rule of five"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.08": {
+    "source_pages": [
+      "K49 class.default.ctor, dcl.fct.def.default/delete"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.08 — Generasi special member functions"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.09": {
+    "source_pages": [
+      "K49 class.copy.elision, stmt.return"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.09 — Copy elision"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW04.10": {
+    "source_pages": [
+      "K49 basic.life, class.temporary, dcl.init.ref"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch04-01a-class-object-lifetime.md",
+        "heading": "CPW04.10 — Temporary lifetime dan dangling"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.01": {
+    "source_pages": [
+      "K49 memory.tex, except.ctor; K50 R.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.01 — RAII dan siklus hidup resource"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.02": {
+    "source_pages": [
+      "K49 unique.ptr.single.ctor/dtor/modifiers; K50 R.23"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.02 — Unique ownership dengan unique_ptr"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.03": {
+    "source_pages": [
+      "K49 util.smartptr.shared.general/dest"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.03 — Shared ownership dengan shared_ptr"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.04": {
+    "source_pages": [
+      "K49 util.smartptr.weak.obs; K50 R.24"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.04 — Weak_ptr dan siklus kepemilikan"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.05": {
+    "source_pages": [
+      "K49 basic.life; K50 R.3/ownership"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.05 — Pinjaman dan view yang tidak memiliki resource"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.06": {
+    "source_pages": [
+      "K49 unique.ptr.single.dtor/modifiers"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.06 — Deleter dan pengelola resource khusus"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.07": {
+    "source_pages": [
+      "K49 except.ctor, except.spec, except.terminate; K50 C.35/36"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.07 — Jaminan exception safety"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.08": {
+    "source_pages": [
+      "K49 unique.ptr, shared_ptr; K50 R.20/R.23/24"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.08 — Kepemilikan dalam bentuk API"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW05.09": {
+    "source_pages": [
+      "K49 allocator.members, except.ctor; K51 Tour3 §12.7 pp167–168"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch05-01a-ownership-raii.md",
+        "heading": "CPW05.09 — Kegagalan alokasi dan cleanup parsial"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.01": {
+    "source_pages": [
+      "K49 class.access; K50 C.2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.01 — Enkapsulasi dan representasi"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.02": {
+    "source_pages": [
+      "K49 class.virtual, class.derived"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.02 — Virtual dispatch dan tipe dinamis"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.03": {
+    "source_pages": [
+      "K49 class.abstract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.03 — Antarmuka abstrak"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.04": {
+    "source_pages": [
+      "K49 class.virtual, class.dtor, expr.delete; K50 C.35/C.127"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.04 — Override, final dan penghancuran polimorfik"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.05": {
+    "source_pages": [
+      "K49 class.copy.ctor; K50 C.145"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.05 — Object slicing"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.06": {
+    "source_pages": [
+      "K49 class.mi, class.base.init"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.06 — Multiple inheritance dan diamond"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.07": {
+    "source_pages": [
+      "K49 expr.prim.req, templates.tex"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.07 — Polimorfisme statis"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW06.08": {
+    "source_pages": [
+      "K49 class.derived; K50 guidelines; K51 Tour3 §12.2.1; original contracts"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch06-01a-polymorphism.md",
+        "heading": "CPW06.08 — Komposisi dan substitusi Liskov"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.01": {
+    "source_pages": [
+      "K49 iterators.tex iterator requirements, ranges"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.01 — Iterator, sentinel dan model range"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.02": {
+    "source_pages": [
+      "K49 containers.tex vector and string requirements; K51 Tour3 Ch12 sample"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.02 — Vector dan string"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.03": {
+    "source_pages": [
+      "K49 deque/list requirements"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.03 — Deque dan list"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.04": {
+    "source_pages": [
+      "K49 associative.reqmts"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.04 — Map, set dan relasi urutan"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.05": {
+    "source_pages": [
+      "K49 unord.req"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.05 — Unordered container dan hash"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.06": {
+    "source_pages": [
+      "K49 container adaptors"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.06 — Stack, queue dan priority_queue"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.07": {
+    "source_pages": [
+      "K49 vector.capacity/modifiers, container requirements"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.07 — Invalidasi dan kompleksitas"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.08": {
+    "source_pages": [
+      "K49 algorithms.tex sorting/requirements"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.08 — Algoritma generik dan sorting"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.09": {
+    "source_pages": [
+      "K49 ranges.tex views/projections"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.09 — Ranges, projection dan lazy views"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW07.10": {
+    "source_pages": [
+      "K49 views/span and string.view"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch07-01a-stl.md",
+        "heading": "CPW07.10 — Span, string_view dan kontrak lifetime"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.01": {
+    "source_pages": [
+      "K49 temp.param, temp.deduct"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01a-template-deduction.md",
+        "heading": "CPW08.01 — Function template"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.02": {
+    "source_pages": [
+      "K49 temp.class, temp.param"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01a-template-deduction.md",
+        "heading": "CPW08.02 — Class template"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.03": {
+    "source_pages": [
+      "K49 temp.deduct.call"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01a-template-deduction.md",
+        "heading": "CPW08.03 — Deduksi argumen template"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.04": {
+    "source_pages": [
+      "K49 temp.spec, temp.class.spec"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01a-template-deduction.md",
+        "heading": "CPW08.04 — Specialization"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.05": {
+    "source_pages": [
+      "K49 temp.param, temp.arg.nontype"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01a-template-deduction.md",
+        "heading": "CPW08.05 — Non-type template parameter"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.06": {
+    "source_pages": [
+      "K49 temp.variadic, expr.prim.fold"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01b-template-lookup-constraints.md",
+        "heading": "CPW08.06 — Parameter pack dan fold expression"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.07": {
+    "source_pages": [
+      "K49 temp.res.general, temp.dep, temp.dep.candidate"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01b-template-lookup-constraints.md",
+        "heading": "CPW08.07 — Dependent name dan two-phase lookup"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.08": {
+    "source_pages": [
+      "K49 temp.inst, temp.explicit, basic.def.odr"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01b-template-lookup-constraints.md",
+        "heading": "CPW08.08 — Instansiasi dan ODR"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.09": {
+    "source_pages": [
+      "K49 temp.deduct.general"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01b-template-lookup-constraints.md",
+        "heading": "CPW08.09 — SFINAE"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW08.10": {
+    "source_pages": [
+      "K49 temp.constr, temp.concept, expr.prim.req; K50 T.10/T.20"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch08-01b-template-lookup-constraints.md",
+        "heading": "CPW08.10 — Concepts dan requires"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.01": {
+    "source_pages": [
+      "K49 dcl.constexpr, dcl.constinit, expr.const"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.01 — Constexpr, consteval dan constinit"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.02": {
+    "source_pages": [
+      "K49 meta type traits; K50 templates guidance"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.02 — Type traits"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.03": {
+    "source_pages": [
+      "K49 stmt.if constexpr"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.03 — If constexpr"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.04": {
+    "source_pages": [
+      "K49 overload/deduction; original tag dispatch"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.04 — Tag dispatch"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.05": {
+    "source_pages": [
+      "K49 temp.deduct.call, dcl.ref, forward"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.05 — Perfect forwarding dan reference collapsing"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.06": {
+    "source_pages": [
+      "K49 temp.deduct.call, class.copy.ctor; original forwarding guard"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.06 — Forwarding constructor dan hijacking"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.07": {
+    "source_pages": [
+      "K49 temp.constr, temp.func.order"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.07 — Constrained overload dan partial ordering"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW09.08": {
+    "source_pages": [
+      "K49 temp, class.derived, func.wrap; original design comparison"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch09-01a-compiletime-forwarding.md",
+        "heading": "CPW09.08 — CRTP, policy dan type erasure"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.01": {
+    "source_pages": [
+      "K49 utilities pair/tuple, dcl.struct.bind"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.01 — Pair, tuple dan structured binding"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.02": {
+    "source_pages": [
+      "K49 optional"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.02 — Optional"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.03": {
+    "source_pages": [
+      "K49 variant and visitation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.03 — Variant dan visitation"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.04": {
+    "source_pages": [
+      "K49 expected (C++23)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.04 — Expected C++23"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.05": {
+    "source_pages": [
+      "K49 diagnostics/error_code"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.05 — Error code"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.06": {
+    "source_pages": [
+      "K49 memory PMR and memory_resource"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.06 — Allocation dan polymorphic memory resources"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.07": {
+    "source_pages": [
+      "K49 func.wrap.func/move"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.07 — Type-erased function wrapper"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW10.08": {
+    "source_pages": [
+      "K49 module.unit/module.import; exact support limitation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch10-01a-modern-values-resources-modules.md",
+        "heading": "CPW10.08 — Modul, unit terjemahan dan dukungan build"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.01": {
+    "source_pages": [
+      "K49 thread.thread.member; K50 CP.2–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.01 — Execution thread dan task"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.02": {
+    "source_pages": [
+      "K49 thread.jthread.cons/mem/stop, thread.stoptoken.intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.02 — std::jthread dan stop_token"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.03": {
+    "source_pages": [
+      "K49 thread.mutex.requirements; K50 CP.20–26"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.03 — Mutex, lock dan RAII"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.04": {
+    "source_pages": [
+      "K49 thread.condition.condvar; K50 CP.42"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.04 — Condition variable dan predicate"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.05": {
+    "source_pages": [
+      "K49 intro.multithread, basic.tex"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.05 — Data race dan happens-before"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.06": {
+    "source_pages": [
+      "K49 atomics.order/lockfree"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.06 — Atomic dan read-modify-write"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.07": {
+    "source_pages": [
+      "K49 atomics.order, intro.multithread"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.07 — Memory order dan acquire-release"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.08": {
+    "source_pages": [
+      "K49 atomics.order, atomics.wait"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.08 — Relaxed counter dan publikasi"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.09": {
+    "source_pages": [
+      "K49 futures.promise, futures.async"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.09 — Future, promise dan kebijakan async"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW11.10": {
+    "source_pages": [
+      "K49 thread.condition.condvar, jthread; K50 CP.42–44/50; original bounded queue"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch11-01a-concurrency.md",
+        "heading": "CPW11.10 — Bounded queue, protokol dan teardown"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.01": {
+    "source_pages": [
+      "K49 dcl.fct.def.coroutine, coroutine.traits"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.01 — Coroutine, promise dan handle"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.02": {
+    "source_pages": [
+      "K49 coroutine.handle.resumption/promise"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.02 — Suspend, resume dan masa hidup state"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.03": {
+    "source_pages": [
+      "K49 expr.await; K50 CP.51–53"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.03 — Awaiter, penjadwalan dan pembatalan"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.04": {
+    "source_pages": [
+      "K49 expr.yield; original generator"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.04 — Generator dan co_yield"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.05": {
+    "source_pages": [
+      "K49 dcl.fct.def.coroutine, exception transport"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.05 — Pengangkutan exception"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.06": {
+    "source_pages": [
+      "K49 mem.res.class, mem.poly.allocator.class, mem.res.monotonic.buffer"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.06 — Allocator, PMR dan monotonic resource"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.07": {
+    "source_pages": [
+      "K49 basic.align/basic.life, new.delete.placement"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.07 — Alignment, object storage dan placement new"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.08": {
+    "source_pages": [
+      "K52 Microsoft official CRT DLL boundary; K49 dcl.link"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.08 — Dynamic library dan batas ABI"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW12.09": {
+    "source_pages": [
+      "K49 dcl.link; original same-TU C boundary, not DLL"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch12-01a-runtime-coroutine.md",
+        "heading": "CPW12.09 — C ABI, FFI dan ownership"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.01": {
+    "source_pages": [
+      "K49 basic.types.general, containers; K50 Per.16–19"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01a-data-layout.md",
+        "heading": "CPW13.01 — Array of Structures dan Structure of Arrays"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.02": {
+    "source_pages": [
+      "K49 basic.align, class.mem.general, class.prop"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01a-data-layout.md",
+        "heading": "CPW13.02 — Alignment, padding dan object layout"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.03": {
+    "source_pages": [
+      "K49 containers, class layout; K50 Per.1–7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01a-data-layout.md",
+        "heading": "CPW13.03 — Locality, cache dan pengukuran"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.04": {
+    "source_pages": [
+      "K49 intro.multithread; K50 Per.16–19; original partition work"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01a-data-layout.md",
+        "heading": "CPW13.04 — False sharing dan partitioning kerja"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.05": {
+    "source_pages": [
+      "K49 class.copy.ctor, class.copy.elision, lib-intro; K50 C.61/64–66"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01a-data-layout.md",
+        "heading": "CPW13.05 — Copy, move, biaya dan value semantics"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.06": {
+    "source_pages": [
+      "K49 memory_resource/allocator; K50 Per and K52 profiler scope"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01b-allocation-vectorization-benchmark.md",
+        "heading": "CPW13.06 — Allocation, polymorphic memory resource dan profiling"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.07": {
+    "source_pages": [
+      "K52 GCC/Clang official vectorization docs; original model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01b-allocation-vectorization-benchmark.md",
+        "heading": "CPW13.07 — SIMD, autovectorization dan optimization report"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.08": {
+    "source_pages": [
+      "K49 basic.types, basic.life, expr; K50 ES"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01b-allocation-vectorization-benchmark.md",
+        "heading": "CPW13.08 — Undefined behavior, aliasing dan representasi objek C++"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW13.09": {
+    "source_pages": [
+      "K50 Per.1–7; K52 compiler optimization documentation; original benchmark design"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch13-01b-allocation-vectorization-benchmark.md",
+        "heading": "CPW13.09 — Benchmark design dan efek optimizer"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.01": {
+    "source_pages": [
+      "K49 basic.def.odr, basic.link, modules"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01a-build-abi-diagnostics.md",
+        "heading": "CPW14.01 — Separate compilation, header, module dan ODR"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.02": {
+    "source_pages": [
+      "K52 CMake target docs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01a-build-abi-diagnostics.md",
+        "heading": "CPW14.02 — CMake target interface"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.03": {
+    "source_pages": [
+      "K49 dcl.link; K52 ABI/visibility docs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01a-build-abi-diagnostics.md",
+        "heading": "CPW14.03 — ABI, library visibility dan versioning"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.04": {
+    "source_pages": [
+      "K52 compiler warning/static analysis docs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01a-build-abi-diagnostics.md",
+        "heading": "CPW14.04 — Warnings dan static checks"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.05": {
+    "source_pages": [
+      "K52 debugger/lifetime docs actual; K49 basic.life"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01a-build-abi-diagnostics.md",
+        "heading": "CPW14.05 — Debugger dan lifetime bugs"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.06": {
+    "source_pages": [
+      "K52 sanitizer official docs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01b-testing-benchmark-review.md",
+        "heading": "CPW14.06 — Sanitizer scope"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.07": {
+    "source_pages": [
+      "K52 fuzz/test diagnostics actual; original test strategy"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01b-testing-benchmark-review.md",
+        "heading": "CPW14.07 — Unit test, property test dan fuzz test"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.08": {
+    "source_pages": [
+      "K50 Per.1–7; original reproducible benchmark protocol"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01b-testing-benchmark-review.md",
+        "heading": "CPW14.08 — Reproducible benchmark"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW14.09": {
+    "source_pages": [
+      "K50 I/F/C/R/CP; original review checklist"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch14-01b-testing-benchmark-review.md",
+        "heading": "CPW14.09 — Code review dan API contracts"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW15.01": {
+    "source_pages": [
+      "K49 basic.life, optional; original handle contract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch15-01a-capstone-asset-registry.md",
+        "heading": "CPW15.01 — Kontrak domain dan invariant"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW15.02": {
+    "source_pages": [
+      "K49 class.copy.ctor, optional; K50 C.20/R.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch15-01a-capstone-asset-registry.md",
+        "heading": "CPW15.02 — Desain tipe dan ownership RAII"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW15.03": {
+    "source_pages": [
+      "K49 vector.capacity/modifiers, optional; original transactional design"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch15-01a-capstone-asset-registry.md",
+        "heading": "CPW15.03 — Algoritma publikasi dan exception safety"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW15.04": {
+    "source_pages": [
+      "K49 optional, vector.modifiers; original C++ fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch15-01a-capstone-asset-registry.md",
+        "heading": "CPW15.04 — Program lengkap dan uji identitas"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW15.05": {
+    "source_pages": [
+      "K49 vector.capacity, complexity; K50 performance guidance, original limits"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch15-01a-capstone-asset-registry.md",
+        "heading": "CPW15.05 — Analisis biaya, batas dan tindak lanjut"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  },
+  "CPW15.06": {
+    "source_pages": [
+      "Integrative CPW01–CPW15.05 original 65 questions and four cases"
+    ],
+    "manuscript": [
+      {
+        "path": "books/cpp-basic-to-wizard/ch15-02-final-assessment.md",
+        "heading": "CPW15.06 — Evaluasi integratif dan gerbang penguasaan"
+      }
+    ],
+    "audit": "Definisi, dasar pengetahuan/asal istilah, contoh dan counterexample, latihan/rubrik orisinal, batas UB/version/lifetime; gerbang fixture aktual yang terkait dan struktur sumber."
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Tujuan fase aktif
 
-Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Representation of Information & Discrete Mathematics RDI-v1 129/129 unit dalam 14 bab berdasarkan peta cakupan terpilih; RDI strict CI/Pages sukses. TCA-v1 selesai 101/101 unit dalam 12 bab; TCA strict CI/Pages sukses; CSP-v1 119/119 unit dalam 13 bab; CSP compiler gate 164/164 dan strict CI/Pages sukses; CTE-v1 selesai naskah 104/104 unit dalam 12 bab; gate runtime/CI/Pages sukses; Programming Language Design PLD-v1 95/95 naskah dalam 12 bab; setelah gerbang verifikasi, C++ Basic to Wizard.
+Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Representation of Information & Discrete Mathematics RDI-v1 129/129 unit dalam 14 bab berdasarkan peta cakupan terpilih; RDI strict CI/Pages sukses. TCA-v1 selesai 101/101 unit dalam 12 bab; TCA strict CI/Pages sukses; CSP-v1 119/119 unit dalam 13 bab; CSP compiler gate 164/164 dan strict CI/Pages sukses; CTE-v1 selesai naskah 104/104 unit dalam 12 bab; gate runtime/CI/Pages sukses; Programming Language Design PLD-v1 95/95 naskah dalam 12 bab; gerbang verifikasi/Pages sukses; C++ Basic to Wizard CPW-v1 130/130 naskah dalam 15 bab; lanjut graphics setelah gerbang runtime/CI/Pages.
 
 | Urutan | Domain | Batas materi |
 |---|---|---|
@@ -56,7 +56,7 @@ Kelengkapan naskah tidak berarti pembaca sudah lulus, dan pemeriksaan otomatis t
 | 9 | [C Basic to Systems Programming](books/c-basic-to-systems-programming/README.md) | 119/119: object representation, pointer, algoritma, memory, OS/ABI, C17/POSIX fixtures |
 | 10 | [Compiler Theory & Engineering](books/compiler-theory-and-engineering/README.md) | 104/104: parsing, semantik, IR/SSA, analisis, code generation, LLVM |
 | 11 | [Programming Language Design](books/programming-language-design/README.md) | 95/95: semantik, tipe, VM, runtime, desain dan implementasi bahasa |
-| 12 | C++ Basic → Wizard | Rencana: modern C++, lifetime, templates, concurrency, performance |
+| 12 | [C++ Basic to Wizard](books/cpp-basic-to-wizard/README.md) | 130/130: language semantics, object lifetime, STL, templates, concurrency, ABI, engineering |
 | 13 | Graphics Engineering & Vulkan | Rencana: rendering, GPU, shader, sinkronisasi, PBR dan optimasi |
 | 14 | Mesa / Vulkan Driver Engineering | Rencana: loader, runtime, NIR, RADV/ACO, NVK/ANV dan DRM |
 

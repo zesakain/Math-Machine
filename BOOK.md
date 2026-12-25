@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika, PCO, RDI, TCA, CSP dan CTE selesai sesuai peta. Fase komputasi berlanjut dengan desain bahasa pemrograman.*
+*Lima domain matematika dan enam domain komputasi sebelumnya selesai sesuai peta. Fase komputasi berlanjut dengan C++ dari dasar hingga rekayasa sistem.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering → Programming Language Design. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering → Programming Language Design → C++ Basic to Wizard. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -268332,6 +268332,6638 @@ Kerjakan tanpa solusi. Enam puluh soal masing-masing bernilai 3 poin. Empat stud
 **Kasus 4.** Integer×integer eksak; oracle tangan dan kedua backend; stack effect -1; bool error, cabang nonaktif tidak dievaluasi; tidak mengklaim parser, resource, keamanan atau performa production. Beri 5 poin kontrak, 5 poin penalaran, 5 poin tes dan batas model.
 
 **Kriteria penguasaan.** Jangan hanya menghafal istilah. Jelaskan mengapa perubahan spesifikasi menghasilkan perubahan implementasi, tunjukkan observasi konkret, dan gunakan uji negatif. K44–K47 merupakan rujukan section-scope yang diaudit, bukan klaim pembacaan setiap halaman buku Pierce dan Harper. Soal serta jawaban merupakan karya orisinal.
+
+## C++ Basic to Wizard
+
+[Peta domain](books/cpp-basic-to-wizard/README.md)
+
+### Bab 1.1 A — Belajar C++ dengan kontrak, program kecil dan bukti
+
+Kita sudah memahami C, representasi bit, compiler dan desain bahasa. Kini kita akan memakai C++ sebagai bahasa untuk membangun sistem yang tetap efisien, tetapi memungkinkan kita menyatakan kepemilikan resource, invariants, dan abstraksi secara eksplisit.
+
+Tujuan pertama bukan hafal seluruh kata kunci, melainkan dapat menulis program kecil, menjelaskan setiap bagian, dan memeriksa apa yang benar-benar dijamin.
+
+#### CPW01.01 — C dan C++ sebagai bahasa yang berbeda
+
+C++ berasal dari rancangan Bjarne Stroustrup yang menggabungkan akses tingkat mesin dengan abstraksi. Simbol ++ pada nama berasal dari operator increment dalam C; sejarah itu tidak berarti C++ adalah superset tepat dari setiap versi C.
+
+C mengizinkan beberapa bentuk program yang tidak sah dalam C++ dan sebaliknya. Contohnya konversi implisit dari `void*` ke pointer objek pada C bukan konversi implisit umum yang sama dalam C++.
+
+Pada C, programmer dapat memilih pasangan alokasi/pembebasan manual. Dalam C++, kita biasanya ingin objek yang memegang resource melepaskannya ketika lifetime berakhir. Kita akan mempelajari RAII secara tuntas sebelum memakai mekanisme rumit.
+
+*Abstraction* berasal dari Latin *abstrahere*, menarik keluar atau memisahkan. Kita memilih bentuk yang menyatakan tujuan, sambil menyembunyikan rincian yang tidak perlu bagi pemanggil.
+
+C++ bukan hanya OOP. Ia mencakup pemrograman prosedural, generik, compile-time, fungsional, dan teknik mesin-dekat.
+
+#### CPW01.02 — Standar bahasa, implementasi dan versi
+
+*Standard* dalam engineering berarti acuan kontrak yang disepakati. Peta ini mengambil aturan C++23 dari naskah WG21 N4950, snapshot komite tanggal Mei 2023. N4950 merupakan final working draft C++23, bukan seluruh standar ISO berbayar atau dokumen C++26 yang masih berkembang.
+
+Compiler adalah implementasi. GCC, Clang dan MSVC boleh menggunakan struktur internal berbeda. Compiler dan standard library juga dapat berasal dari vendor berbeda.
+
+Kita memilih C++20 sebagai baseline fixture portabel, dan C++23 untuk fitur spesifik yang tersedia pada toolchain uji. Contoh C++26 harus ditandai sebagai draft dan tidak dianggap bagian dari program baseline.
+
+Catatan status 15 Desember 2026: laporan editor WG21 [N5071](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/n5071.html) menyebut N5070 sebagai working draft **C++29**, bukan C++26. Ballot DIS C++26 versi 1 belum disetujui dan WG21 menyiapkan DIS versi 2 untuk ballot berikut; laporan resmi [N5069](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/n5069.pdf) menjelaskan konteks. Ini alasan untuk tidak mencampur proposal, working draft, standar terbit, dan support compiler. Kita tidak mengklaim telah mengaudit isi lengkap N5070 atau mengimplementasikan fitur Contracts.
+
+Untuk memulai, simpan program sebagai `main.cpp`. Di terminal yang telah memasang GCC, jalankan:
+
+```text
+g++ -std=c++20 -Wall -Wextra -Wpedantic main.cpp -o main
+./main
+```
+
+Pada PowerShell dengan GCC, nama executable biasanya `main.exe` dan jalankan `.\main.exe`. Clang dapat mengganti `g++` menjadi `clang++`. Instalasi dan path compiler tergantung sistem operasi.
+
+Tulis `g++ --version` atau `clang++ --version` dan simpan hasilnya. Ini membuat eksperimen dapat direproduksi, tetapi versi saja tidak menjamin semua library features tersedia.
+
+#### CPW01.03 — Program pertama, entry point dan namespace
+
+Dalam lingkungan hosted standar, fungsi `main` merupakan titik masuk program. *Entry point* artinya tempat masuk, bukan instruksi mesin pertama yang pasti dijalankan; runtime dapat melakukan inisialisasi sebelumnya.
+
+```cpp
+#include <iostream>
+int main() {
+    std::cout << "Hello, Teras!\n";
+    return 0;
+}
+```
+
+Baris pertama menyediakan deklarasi library I/O. `int main()` memperkenalkan fungsi dengan nilai kembali jenis integer. `std::cout` adalah objek output bernama cout dalam namespace std.
+
+*Namespace* adalah ruang penamaan. Notasi `std::` membuat kita tahu nama mana yang dimaksud. Jangan mengawali setiap header dengan `using namespace std;`; itu dapat memperluas nama yang dipertimbangkan saat lookup.
+
+`return 0` menyatakan penyelesaian yang berhasil pada model hosted. Detail pemetaan ke sistem operasi bergantung lingkungan. Freestanding tidak selalu memerlukan main dalam bentuk yang sama.
+
+#### CPW01.04 — Deklarasi, tipe, nilai dan scope
+
+*Declaration* berasal dari Latin *declarare*, membuat sesuatu jelas. Deklarasi memperkenalkan nama, tipe, atau entitas. Definisi menyediakan entitas secara lengkap pada konteks yang sesuai.
+
+```cpp
+int square(int x);    // deklarasi fungsi
+int square(int x) {   // definisi fungsi
+    return x * x;
+}
+```
+
+Hasil perkalian sah hanya jika dapat direpresentasikan dalam tipe hasil. Jangan mencoba overflow signed untuk belajar dari hasilnya.
+
+Variabel `int count{0};` memulai objek integer dengan nilai 0. Kurung kurawal membantu menolak beberapa konversi narrowing. Tidak setiap deklarasi adalah definisi, dan tidak setiap definisi berarti alokasi heap.
+
+Scope adalah wilayah di mana nama dapat dirujuk mengikuti aturan lookup. Lifetime adalah waktu ketika objek hidup. Keduanya bukan hal yang sama. Misalnya objek dengan storage statis yang namanya hanya ada dalam scope fungsi dapat hidup melampaui satu pemanggilan fungsi.
+
+#### CPW01.05 — Membaca teks dan menangani error input
+
+Aplikasi nyata harus menolak masukan yang tidak sah. Kita akan mengurai satu baris seperti `24 3`, yang berarti 24 unit dengan harga 3.
+
+`std::istringstream` adalah stream dengan sumber string. *Stream* berarti aliran elemen yang diproses berurutan. Memodelkan input sebagai stream dapat memisahkan logika dari keyboard sehingga mudah diuji.
+
+Langkah:
+
+1. Buat stream dari teks yang diterima.
+2. Ekstrak dua integer.
+3. Jika format salah atau di luar representasi integer, laporkan kegagalan.
+4. Tolak teks tambahan setelah kedua integer.
+5. Tolak jumlah/harga negatif serta batas yang telah dipilih.
+
+Jangan memakai nilai variabel setelah ekstraksi gagal seolah-olah nilai itu benar. Flag `failbit`, `badbit`, dan `eofbit` mempunyai arti berbeda. `eofbit` saja dapat terjadi setelah ekstraksi sukses. Kondisi `if (stream >> x)` memeriksa keberhasilan operasi, bukan sekadar belum mencapai akhir file.
+
+Pola membaca file serupa: buka dengan `std::ifstream`, periksa state, konsumsi baris, catat kegagalan I/O jika relevan. Resource file ditutup oleh objek stream ketika lifetime berakhir. Fixture di bawah menggunakan stream memori; tidak mengakses file pengguna.
+
+#### CPW01.06 — Percabangan, iterasi dan invariant
+
+*Iteration* berasal dari Latin *iterare*, mengulangi. Invariant adalah pernyataan yang tetap benar pada tahap-tahap tertentu dari algoritma.
+
+Misalnya kita ingin menghitung total harga untuk $n$ item identik dengan harga $p$.
+
+Setelah memproses $k$ item, invariant jumlah adalah
+
+```math
+S_k=kp.
+```
+
+Basis: sebelum iterasi pertama, $k=0$ sehingga $S_0=0$.
+
+Langkah: jika $S_k=kp$, tambahkan satu harga sehingga
+
+```math
+S_{k+1}=kp+p=(k+1)p.
+```
+
+Jika loop mengulangi tepat $n$ kali tanpa overflow, hasil adalah $np$. Batas representasi harus dibuktikan sebelum operasi, bukan diuji setelah signed overflow.
+
+Di C++ `for (int i=0; i<n; ++i)` menjalankan kondisi sebelum tiap putaran. `continue` pada for biasa tetap menjalankan ekspresi increment sebelum kondisi berikut. Gunakan kurung kurawal untuk menghindari ambiguitas pembacaan if/else.
+
+#### CPW01.07 — Undefined, unspecified dan implementation-defined behavior
+
+K49 membedakan aturan-aturan penting.
+
+*Undefined behavior* (UB) berarti standar tidak memberi persyaratan terhadap pelaksanaan yang terkena kondisi itu. Jangan menyebut semua UB pasti crash atau selalu wrap.
+
+*Unspecified behavior* berarti ada beberapa kemungkinan yang diizinkan tanpa perlu pemilihan didokumentasikan. Urutan evaluasi argumen fungsi adalah contoh yang memerlukan kehati-hatian.
+
+*Implementation-defined behavior* berarti implementasi memiliki pilihan yang harus didokumentasikan. Ukuran int merupakan contoh karakteristik yang tidak harus sama pada semua mesin.
+
+Program *ill-formed* melanggar aturan bahasa. Banyak pelanggaran memerlukan diagnostic, tetapi ada pelanggaran yang tidak memerlukan diagnostic. Kompilasi sukses bukan pembuktian program sah.
+
+As-if rule memberi kebebasan implementasi mengubah struktur eksekusi selama observasi yang diwajibkan dipertahankan. Ia tidak memberi izin kepada programmer mengandalkan UB.
+
+#### CPW01.08 — Menulis, mengompilasi dan membuktikan program kecil
+
+Kita akan membangun program tagihan. Kontrak: tepat dua integer dari 0 sampai 1000, tidak ada token tambahan, dan hasil tagihan adalah perkalian. Produk maksimum 1.000.000, sehingga kita memakai `long long`, dengan jangkauan yang cukup pada implementasi C++ conforming.
+
+*Assertion* berasal dari Latin *asserere*, menyatakan atau menegaskan. Assert menyatakan klaim yang dapat diuji pada program. Assert runtime hanya dijalankan jika tidak dinonaktifkan; ia bukan validasi input production.
+
+Fixture lengkap berikut memakai C++20. Gerbang menguji GCC dan Clang dalam mode debug dan optimisasi dengan UBSan; hasil aktual tercatat dalam artifact per commit.
+
+<!-- cxx20-test: cpw-first-invoice -->
+```cpp
+#include <cassert>
+#include <iostream>
+#include <optional>
+#include <sstream>
+#include <string>
+
+std::optional<long long> invoice(const std::string& text) {
+    std::istringstream in(text);
+    long long units{}, price{};
+    if (!(in >> units >> price)) return std::nullopt;
+    in >> std::ws;
+    if (!in.eof()) return std::nullopt;
+    if (units < 0 || price < 0 || units > 1000 || price > 1000)
+        return std::nullopt;
+    return units * price;
+}
+
+int main() {
+    assert(invoice("24 3")==72);
+    assert(invoice("0 1000")==0);
+    assert(invoice("1000 1000")==1000000);
+    assert(invoice("  4   12  ")==48);
+    assert(!invoice("bad 1"));
+    assert(!invoice("1"));
+    assert(!invoice("1 2 extra"));
+    assert(!invoice("-1 2"));
+    assert(!invoice("1001 2"));
+    assert(!invoice("999999999999999999999999 1"));
+    for (int n=0;n<=100;++n) {
+        for (int p=0;p<=100;++p) {
+            long long oracle=0;
+            for (int k=0;k<n;++k) oracle+=p;
+            assert(invoice(std::to_string(n)+" "+std::to_string(p))==oracle);
+        }
+    }
+    std::cout << "invoice: 10201 cases and 10 boundaries\n";
+}
+```
+
+Perulangan memeriksa 101×101 = 10.201 pasangan. Oracle memakai penjumlahan berulang, sedangkan implementasi memakai perkalian. Bukti invariant menjelaskan mengapa hasil harus sama.
+
+Batas: model harga integer bukan sistem penagihan finansial, tidak mengurus pecahan mata uang, locale khusus, pajak, resource tak terbatas, atau input jaringan.
+
+##### Latihan
+
+1. Apa beda C++ dan C?
+2. Sebutkan dua paradigma selain object-oriented.
+3. Mengapa versi compiler perlu dicatat?
+4. Mana acuan versi ini: N4950 atau C++26?
+5. Apakah GCC dan Clang harus mempunyai internal structure sama?
+6. Apa fungsi header iostream?
+7. Apa arti namespace std?
+8. Apakah main selalu instruksi pertama CPU?
+9. Bedakan deklarasi dan definisi fungsi.
+10. Bedakan scope dan lifetime menggunakan contoh.
+11. Mengapa variabel diinisialisasi sebelum digunakan?
+12. Apa fungsi istringstream?
+13. Mengapa nilai hasil ekstraksi gagal tidak boleh dipakai?
+14. Apa perbedaan failbit dan eofbit?
+15. Apakah input `4 5xyz` valid untuk invoice?
+16. Apa hasil invoice untuk `0 100`?
+17. Apa batas hasil terbesar kontrak?
+18. Tulis basis invariant penjumlahan berulang.
+19. Tulis langkah induksi.
+20. Mengapa loop berhenti setelah n iterasi bila n nonnegatif?
+21. Apa perbedaan UB dan unspecified behavior?
+22. Mengapa ukuran int harus diperiksa pada platform tertentu?
+23. Apakah berhasil compile membuktikan tidak ada UB?
+24. Apakah assert boleh menggantikan validasi eksternal?
+25. Berikan lima kasus negatif tambahan.
+
+##### Jawaban
+
+1. Dua bahasa dengan aturan berbeda walau sejarah berkaitan.
+2. Prosedural, generik, compile-time.
+3. Hasil dan fitur library dapat berbeda antar konfigurasi.
+4. N4950 sebagai working draft C++23; baseline fixture C++20.
+5. Tidak, selama memenuhi persyaratan standar.
+6. Memberi deklarasi/fasilitas stream.
+7. Ruang penamaan library standar.
+8. Tidak; runtime dapat menginisialisasi sebelum main.
+9. Deklarasi memperkenalkan signature; definisi menyediakan body.
+10. Nama variabel lokal statis hanya terlihat dalam scope, objek hidup melintasi panggilan.
+11. Agar tidak membaca nilai indeterminate pada konteks yang tidak sah.
+12. Membaca dari string sebagai stream.
+13. Operasi telah gagal, sehingga tidak ada input bernilai yang sah bagi kontrak.
+14. Failbit menyatakan kegagalan operasi tertentu; eofbit menunjukkan end-of-file.
+15. Tidak, terdapat token/karakter tambahan.
+16. 0.
+17. 1.000.000.
+18. $S_0=0=0p$.
+19. $S_{k+1}=S_k+p=(k+1)p$.
+20. i bertambah setiap iterasi, invariant $0\le i\le n$ dan kondisi i<n.
+21. UB tak ada persyaratan; unspecified adalah salah satu kemungkinan yang dibolehkan.
+22. Ukuran dan jangkauan bergantung implementasi dalam batas standar.
+23. Tidak.
+24. Tidak; assert bisa nonaktif dan program perlu kebijakan input/error.
+25. Kosong, spasi saja, dua bilangan terlalu besar, `5.0 2`, `5 2 0`.
+
+##### Evaluasi
+
+**E1.** Jelaskan tiga kontrak perilaku standar dengan contoh tanpa mengeksekusi UB. **E2.** Ubah batas invoice menjadi 5000 dengan tipe hasil yang benar. **E3.** Tulis tes whitespace, extra token, negatif. **E4.** Buktikan oracle penjumlahan. **E5.** Jelaskan apa yang belum dijamin oleh hasil CI.
+
+##### Solusi evaluasi
+
+E1. UB signed overflow; unspecified urutan argumen; implementation-defined sizeof(int). E2. Produk 25 juta, long long memberi jangkauan sah; ubah guard dan uji 5000,5001. E3. `" 2 8 "`→16, `"2 8 x"`→gagal, `"-2 8"`→gagal. E4. Basis dan langkah induksi seperti CPW01.06, dengan batas representasi awal. E5. Tes finite, dua compiler/mode, bukan bukti seluruh platform atau seluruh program C++.
+
+Target 16/20; setiap soal 4 poin.
+
+**Kredit.** K49 WG21 N4950: [intro.abstract], [intro.compliance.general], [basic.def], [basic.start.main], [basic.scope.block], [stmt.for], [stmt.ranged], [ios.iostate], [istream.formatted.reqmts], [narrow.stream.objects], actual n4950 commit 4e4de1df8ee941255b653b61d0a62050b34cf8c9. K51 Stroustrup *Programming: Principles and Practice Using C++* edisi 3 official Preface pp ix–x dan Ch0 §§0.1–0.2 pp1–7 yang dapat dibaca. Preface/Tour dan sumber gratis terpilih bukan klaim pembacaan semua bab textbook. Contoh invoice, fixture, matematika dan soal orisinal.
+
+### Bab 2.1 A — Ekspresi, tipe dan konversi C++
+
+Kita mengenal perbedaan sintaks dan semantik dari C serta teori bahasa. Sekarang sebuah ekspresi C++ perlu dianalisis dari tiga arah: tipe, kategori nilai, dan kapan evaluasi terjadi. Ketiga informasi itu tidak selalu tertulis eksplisit di source.
+
+Baseline bab ini adalah C++20, dengan bagian C++23 diberi tanda. Kesimpulan yang tergantung implementasi tidak boleh dianggap pasti hanya karena komputer kita menggunakan int 32 bit.
+
+#### CPW02.01 — Tipe fundamental dan tipe extended
+
+Fundamental berarti dasar atau fondasi. Standar C++ membedakan tipe fundamental seperti void, integral, dan floating-point dari tipe majemuk seperti pointer, reference, array, class dan fungsi.
+
+Bool menyimpan nilai logis. Char, signed char, unsigned char merupakan tiga tipe berbeda. Signedness char biasa ditentukan implementasi. Tipe char8_t dari C++20 berbeda dari char. Wchar_t, char16_t, char32_t berguna sebagai tipe kode unit sesuai aturan masing-masing; satu kode unit bukan jaminan satu karakter Unicode utuh.
+
+Integer standar bertanda adalah signed char, short, int, long, long long dengan lebar minimal sesuai standar. Ukuran aktual tidak harus berbeda. Jika mesin menyediakan tipe integer extended, tipe itu dapat menjadi bagian implementasi C++ tanpa menjadikan semua nama ekstensi portabel.
+
+Contoh: long dapat berukuran 32 bit atau 64 bit. Jangan memilih long hanya karena ingin format file 64 bit. Tipe seperti std::uint32_t tersedia hanya bila implementasi memiliki tipe tepat 32 bit yang memenuhi persyaratannya. Untuk menulis algoritma batas nilai, gunakan `std::numeric_limits<T>`. Ukuran sizeof dihitung dalam byte C++; CHAR_BIT tidak harus 8.
+
+Floating-point memiliki tipe standar float, double, long double. C++23 memperluas model konversi dengan rank dan subrank floating-point serta mendukung tipe extended bila implementasi menyediakan. Tidak otomatis semua lingkungan memiliki std::float16_t.
+
+Epistemologi: standar menentukan batas; dokumentasi compiler menentukan implementasi yang dipilih; tes melaporkan perilaku pada konfigurasi tertentu. Ketiganya bukan sumber bukti yang sama.
+
+#### CPW02.02 — CV qualifier dan reference
+
+CV adalah singkatan const dan volatile. Const membatasi modifikasi melalui akses yang berkualifikasi const; tidak otomatis membuktikan seluruh objek tidak berubah melalui alias lain.
+
+Pada contoh deklarasi:
+
+```cpp
+int n = 5;
+const int& view = n;
+n = 8; // view sekarang membaca 8
+```
+
+Reference (dari refer, merujuk) adalah alias dalam model bahasa. Setelah diinisialisasi, assignment pada reference adalah assignment ke referent, bukan mengikat ulang reference.
+
+Top-level const pada pointer membatasi perubahan pointer itu sendiri, sedangkan pointee const membatasi perubahan objek melalui pointer. Baca deklarasi ini:
+- const int* p: pointer ke int yang dibaca sebagai const.
+- int* const p: pointer yang tidak dapat diarahkan ulang melalui p.
+- const int* const p: kedua pembatasan.
+
+Volatile bukan alat sinkronisasi antar-thread dan tidak mengganti atomics. Efek akses volatile sesuai aturan abstract machine dan implementasi untuk konteks tertentu; bab concurrency membahas data race.
+
+Const correctness adalah kontrak akses, bukan mekanisme ownership. Const reference tidak menjamin objek hidup cukup lama, dan tidak otomatis milik pemanggil atau penerima.
+
+#### CPW02.03 — Kategori nilai
+
+Value category adalah klasifikasi ekspresi, bukan jenis objek. Lima istilah modern: lvalue, xvalue, prvalue, glvalue, rvalue. Lvalue dan xvalue merupakan glvalue: ekspresi menunjukkan identitas objek atau fungsi. Prvalue menghitung nilai atau menginisialisasi hasil. Xvalue adalah glvalue yang sumber dayanya dapat digunakan kembali. Rvalue mencakup prvalue dan xvalue.
+
+Huruf l secara historis terkait sisi kiri assignment, tetapi definisi modern tidak sama dengan "bisa ditulis di kiri". Const lvalue sering tidak dapat di-assign. Huruf x berasal dari expiring; p dari pure pada prvalue; g dari generalized.
+
+```text
+expressions
+├─ glvalue: lvalue, xvalue
+└─ rvalue: xvalue, prvalue
+```
+
+Contoh int n=1; ekspresi n adalah lvalue. Ekspresi 2 adalah prvalue. std::move(n) adalah xvalue, tetapi tidak memindahkan data sendirinya. Ia menyiapkan kategori agar overload move mungkin dipilih.
+
+Jika deklarasi int&& r=3; ekspresi nama r tetap lvalue. Tipe deklarasi r adalah int&&. Ini alasan forwarding menggunakan cast kategori, bukan hanya nama parameter.
+
+Decltype(p) untuk unparenthesized id-expression p memberi tipe deklarasi yang relevan. Decltype((p)) mengikuti kategori ekspresi: lvalue T menghasilkan T&, xvalue T&&, prvalue T. Gunakan aturan ini untuk menguji hipotesis secara compile-time.
+
+#### CPW02.04 — Inisialisasi dan narrowing
+
+Initialization berasal dari initial: menetapkan keadaan awal. Assignment terjadi setelah objek ada. Deklarasi int x{}; zero-initialize hasil int menjadi nol. Deklarasi int x; pada automatic local tidak otomatis menghasilkan nilai yang bisa dibaca; membaca nilai indeterminate int biasa dilarang dalam C++20/23.
+
+Tiga bentuk yang sering ditemui:
+- int a = 7; copy-initialization.
+- int b(7); direct-initialization.
+- int c{7}; direct-list-initialization.
+
+Braces membantu menolak narrowing. Misalnya int x{3.5}; ill-formed, sedangkan int x=3.5; melakukan floating-integral conversion yang membuang pecahan jika nilai representabel. Conversion float-ke-int di luar batas representabel tidak aman.
+
+Jangan menganggap braces selalu setara parentheses. Untuk `vector<int>`, `vector<int>`(3,7) membentuk tiga elemen bernilai 7, sedangkan `vector<int>`{3,7} membentuk dua elemen 3 dan 7. List-initialization dapat memberi prioritas initializer_list constructor.
+
+Narrowing dalam list-init mengikuti aturan spesifik, termasuk pengecualian constant expression yang tepat representabel untuk beberapa integral conversion. Braces bukan bukti bahwa seluruh perhitungan runtime bebas overflow. Cek batas sebelum operasi, bukan setelah overflow.
+
+#### CPW02.05 — Operator dan precedence
+
+Operator menentukan komputasi atau efek. Precedence menentukan pengelompokan ekspresi, associativity memilih pengelompokan ketika operator punya tingkat sama. Istilah precedence berasal dari mendahului, associativity dari asosiasi atau pengelompokan.
+
+a+b*c menjadi a+(b*c). a−b−c dikelompokkan (a−b)−c. Assignment dikelompokkan kanan: a=b=c adalah a=(b=c). Namun pengelompokan tidak menyatakan semua urutan evaluasi.
+
+Contoh f(g(), h()) pada C++20/23: evaluasi argumen tidak berurutan pasti kiri dahulu; inisialisasi parameter indeterminately sequenced satu terhadap lainnya, bukan interleaving bebas. Jangan menggantungkan hasil pada apakah g dipanggil sebelum h.
+
+Built-in && dan || mengevaluasi kiri, short-circuit kanan. Built-in conditional ?: memilih hanya satu cabang. Overload operator && atau || menjadi pemanggilan operator function; ia tidak memberi short-circuit seperti operator bawaan.
+
+Operator overload tidak dapat mengubah precedence atau jumlah operand dari operator tersebut. Ia dapat mempunyai arti yang berbeda untuk tipe class. Pilih arti yang sesuai harapan pengguna API.
+
+#### CPW02.06 — Promosi dan konversi
+
+Promotion bukan semua conversion. Integral promotions mengubah tipe integer kecil ke int jika seluruh nilainya representabel, jika tidak ke unsigned int (aturan untuk tipe karakter khusus memiliki rincian tersendiri). Bool menjadi int 0/1. Float ke double merupakan floating-point promotion.
+
+Usual arithmetic conversions memilih tipe umum untuk operator tertentu. Jika satu operand unsigned dan satu signed setelah promotion, keputusan mempertimbangkan rank dan representasi. Bila rank unsigned setidaknya rank signed, signed menjadi unsigned. Bila signed dapat merepresentasikan seluruh nilai unsigned, unsigned menjadi signed. Jika tidak, keduanya menjadi versi unsigned dari tipe signed.
+
+Contoh int(-1) dan unsigned int(1) menjadi dua unsigned int untuk perbandingan. Nilai −1 berubah menjadi UINT_MAX, sehingga perbandingan kurang-dari antara −1 dan 1u salah. Jangan berharap tipe operand kiri menentukan tipe hasil.
+
+Unsigned integer arithmetic menggunakan modulo 2^N; signed overflow pada built-in arithmetic merupakan undefined behavior. Ini berbeda dari konversi integral C++20/23 yang memilih nilai tujuan kongruen modulo lebar tujuan. Konversi tidak membenarkan mengeksekusi overflow signed lebih dahulu.
+
+Contoh unsigned max + 1u memberi 0. Untuk int max + 1, periksa batas sebelum menghitung. Fungsi std::cmp_less sejak C++20 membantu membandingkan integer signed/unsigned tanpa jebakan konversi campuran, dengan kategori tipe yang didukungnya.
+
+Explicit cast menuliskan maksud, tetapi bukan validasi. `static_cast<int>`(d) dapat tetap salah bila d di luar batas. Pilih tipe awal, ketahui kontrak, dan validasi representabilitas.
+
+#### CPW02.07 — Dasar overload resolution
+
+Overload berasal dari load, menambahkan beban atau beberapa makna pada nama. Dua fungsi mempunyai satu nama dengan parameter yang berbeda secara sah. C++ mencari kandidat, memilih yang viable (dapat dipanggil menurut arity, konversi dan constraint), lalu memilih satu best viable.
+
+Untuk fungsi f(int) dan f(double), f(2) memilih int (exact), f(2.0) memilih double. Jika f(short) dan f(double) dipanggil int, keduanya memakai konversi; tidak selalu ada pemenang.
+
+Secara umum peringkat standard conversion sequence adalah exact match, promotion, conversion. Terdapat aturan tie-break dan urutan partial, jadi bukan sekadar menjumlahkan skor. Jika kandidat A lebih baik pada parameter pertama dan B lebih baik pada parameter kedua, bisa ambigu.
+
+Contoh overload g(int,double) dan g(double,int), dipanggil g(1,1). Masing-masing menang pada satu argumen dan kalah pada yang lain; panggilan ambigu. Jangan mengeksekusi contoh ill-formed; diagnostic compiler adalah bukti penolakan.
+
+Return type saja tidak membedakan overload fungsi biasa. Default argument mempengaruhi viability, tetapi tidak menambah signature pembeda. Fungsi deleted tetap dapat menjadi kandidat terbaik; jika terpilih, panggilan ill-formed.
+
+#### CPW02.08 — Kontrol dan batas kesalahan
+
+If, switch, while, for, dan range-for memberi bentuk kontrol. Kondisi if memerlukan contextual conversion to bool; ini dapat menggunakan explicit conversion operator bool dari class yang sesuai. Switch memakai integral/enum atau conversion class yang sah, bukan arbitrary string.
+
+If constexpr (C++17) membuang cabang berdasarkan constant expression sesuai aturan template dan konteks. Ini bukan pengganti runtime if dan tidak membuat semua syntax error tersembunyi. Dalam template, cabang discarded yang memenuhi ketentuan tidak diinstansiasi; di luar template kode masih diperiksa secara semantik.
+
+Kesalahan perlu diklasifikasikan:
+- Ill-formed: program melanggar aturan pembentukan; dalam banyak kasus diagnostic diperlukan, tetapi terdapat aturan no diagnostic required.
+- Undefined behavior: standar tidak memberikan jaminan perilaku.
+- Implementation-defined: implementasi memilih dan mendokumentasikan.
+- Unspecified: implementasi mendapat pilihan yang diizinkan tanpa wajib mendokumentasikan pilihan itu.
+
+Asserts berguna memeriksa invariant saat debug, tetapi dapat dihapus melalui NDEBUG. Jangan menggunakan assert sebagai satu-satunya validasi input publik. Exception adalah mekanisme kontrol error yang berbeda dari UB atau diagnostic.
+
+##### Fixture C++20
+
+Fixture berikut membuktikan contoh portabel tanpa sengaja mengeksekusi UB. Tipe diuji dengan static_assert, nilai dan jejak diuji dengan assert biasa. Tidak mengasumsikan ukuran int tepat 32 bit.
+
+<!-- cxx20-test: cpw-expression-conversion-contract -->
+```cpp
+#include <cassert>
+#include <limits>
+#include <optional>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
+constexpr int chosen(int) { return 1; }
+constexpr int chosen(double) { return 2; }
+
+std::optional<int> checked_add(int a, int b) {
+    constexpr int hi = std::numeric_limits<int>::max();
+    constexpr int lo = std::numeric_limits<int>::min();
+    if ((b > 0 && a > hi - b) || (b < 0 && a < lo - b))
+        return std::nullopt;
+    return a + b;
+}
+int main() {
+    int x = 3;
+    const int& read = x;
+    x = 9;
+    assert(read == 9);
+
+    int&& r = 4;
+    static_assert(std::is_same_v<decltype(r), int&&>);
+    static_assert(std::is_same_v<decltype((r)), int&>);
+    static_assert(std::is_same_v<decltype(std::move(x)), int&&>);
+    static_assert(std::is_same_v<decltype(4), int>);
+    static_assert(chosen(1) == 1);
+    static_assert(chosen(1.0) == 2);
+    static_assert(std::is_same_v<decltype(true + true), int>);
+
+    std::vector<int> a(3, 7);
+    std::vector<int> b{3, 7};
+    assert((a == std::vector<int>{7,7,7}));
+    assert((b == std::vector<int>{3,7}));
+    unsigned u = std::numeric_limits<unsigned>::max();
+    assert(u + 1u == 0u);
+    assert(static_cast<unsigned>(-1) == u);
+    assert(std::cmp_less(-1, 1u));
+
+    constexpr int hi = std::numeric_limits<int>::max();
+    constexpr int lo = std::numeric_limits<int>::min();
+    assert(!checked_add(hi, 1));
+    assert(!checked_add(lo, -1));
+    assert(checked_add(hi, 0) == hi);
+    assert(checked_add(lo, 0) == lo);
+    assert(checked_add(8, -3) == 5);
+    int calls = 0;
+    auto side = [&calls] { ++calls; return true; };
+    assert(!(false && side()));
+    assert((true || side()));
+    assert(calls == 0);
+    assert((true && side()));
+    assert(calls == 1);
+    int total = 0;
+    for (int v : b) total += v;
+    assert(total == 10);
+}
+```
+
+Uji checked_add aman karena hi−b hanya dihitung bila b positif, lo−b hanya bila b negatif. Kedua batas representabel. Penjumlahan dijalankan setelah pemeriksaan. Tidak ada klaim benchmark atau dukungan library C++23 dari fixture ini.
+
+##### Kredit dan batas sumber
+
+K49 — WG21 N4950, draf C++23, tag n4950 commit 4e4de1df8ee941255b653b61d0a62050b34cf8c9. Naskah resmi [basic.tex](https://github.com/cplusplus/draft/blob/n4950/source/basic.tex) [basic.fundamental], [basic.types], [conv.rank]; [expressions.tex](https://github.com/cplusplus/draft/blob/n4950/source/expressions.tex) [basic.lval], [expr.pre], [expr.call], [conv.prom], [conv.integral], [conv.fpint], [expr.arith.conv]; [declarations.tex](https://github.com/cplusplus/draft/blob/n4950/source/declarations.tex) [dcl.ref], [dcl.init.general], [dcl.init.list], [dcl.init.ref]; [overloading.tex](https://github.com/cplusplus/draft/blob/n4950/source/overloading.tex) [over.match.viable], [over.match.best], [over.ics.rank]; [statements.tex](https://github.com/cplusplus/draft/blob/n4950/source/statements.tex) [stmt.select], [stmt.iter].
+
+K50 — [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md), actual source blob b4065b4d7ecb11d6e13b4e3738344452ccccc252, ES.20, ES.23, ES.46, ES.100. Pedoman bukan standar normatif. Sampel K51 belum menjadi dasar bab ini. Semua soal dan fixture asli; baseline utilitas std::cmp_less C++20, bukan klaim mencakup seluruh N4950.
+
+#### Latihan bertahap
+
+1. Apakah long pasti 64 bit?
+2. Apa arti `std::numeric_limits<int>`::max()?
+3. Apakah CHAR_BIT pasti 8?
+4. Mengapa std::uint32_t bersyarat?
+5. Apakah char dan signed char tipe sama?
+6. Apakah satu char16_t selalu satu karakter Unicode?
+7. Bedakan const int* dan int* const.
+8. Const reference ke int nonconst: apakah nilai referent dapat berubah melalui alias?
+9. Apakah assignment reference mengikat ulang?
+10. Apakah volatile menghapus data race?
+11. Kategori ekspresi variabel int x?
+12. Kategori ekspresi 2?
+13. Kategori std::move(x)?
+14. int&& r=2; kategori ekspresi r?
+15. Apa tipe decltype((r))?
+16. int a{}; nilai a?
+17. Apakah int a; local dapat selalu dibaca?
+18. int a{2.5}; kategori kesalahan?
+19. int a=2.5; nilai a?
+20. Bedakan `vector<int>`(2,5) dan `vector<int>`{2,5}.
+21. Kelompokkan 1+2*3.
+22. Kelompokkan 9−3−2.
+23. Apakah f(g(),h()) menjamin g dahulu?
+24. false && side(); side jalan?
+25. Apakah overloaded operator&& short-circuit?
+26. Bool + bool bertipe apa?
+27. Apakah unsigned overflow sama dengan signed overflow?
+28. Maks unsigned +1u?
+29. Nilai `static_cast<unsigned>`(−1)?
+30. Apakah cast menjamin nilai float masuk batas int?
+31. f(int), f(double); f(3.0) memilih?
+32. g(int,double), g(double,int); g(1,1)?
+33. Dapatkah overload hanya dibedakan return type?
+34. Apakah fungsi deleted bisa dipilih overload resolution?
+35. Jika bool condition false, apakah body while berjalan?
+36. Apakah if constexpr sama dengan runtime if?
+37. Kategori char signedness?
+38. Apakah assert wajib berjalan saat NDEBUG?
+39. Mengapa checked_add menghindari menghitung a+b lebih dahulu?
+40. Bedakan unspecified dan implementation-defined.
+
+#### Evaluasi mandiri
+
+1. Jelaskan mengapa decltype(r) dan decltype((r)) berbeda untuk int&& r=8.
+2. Berikan contoh dua alias yang menunjukkan const reference bukan immutable object.
+3. Jelaskan hasil `vector<int>`(4,2) vs `vector<int>`{4,2}.
+4. Analisis tipe dan hasil int(−1) dibanding unsigned int(1), serta alternatif aman.
+5. Buktikan pemeriksaan checked_add tidak overflow pada evaluasi batasnya.
+6. Jelaskan mengapa mengganti built-in && dengan fungsi dua argumen tidak menjaga short-circuit.
+7. Beri kondisi overload ambigu dari dua parameter dan alasan.
+8. Beda diagnostic narrowing, UB signed overflow, dan pilihan ukuran long.
+9. Apa risiko mengubah assert validasi input menjadi build release?
+10. Buat tiga pengujian checked_add pada batas atas, batas bawah, dan nilai normal.
+
+#### Pembahasan latihan
+
+1. Tidak, ukuran tergantung implementasi dan batas standar.
+2. Nilai int terbesar yang representabel.
+3. Tidak, paling sedikit delapan.
+4. Hanya bila implementasi punya tipe unsigned tepat 32 bit yang memenuhi syarat.
+5. Tidak, tipe berbeda.
+6. Tidak, UTF-16 dapat memakai pasangan surrogate.
+7. Pertama pembatasan pointee, kedua pointer tidak dapat diarahkan ulang.
+8. Ya, alias nonconst boleh menulis objek yang memang nonconst.
+9. Tidak, mengubah referent.
+10. Tidak, perlu atomics/sinkronisasi sesuai model memori.
+11. Lvalue.
+12. Prvalue.
+13. Xvalue.
+14. Lvalue karena ekspresi nama.
+15. int&.
+16. Nol.
+17. Tidak; int automatic belum diinisialisasi tidak aman dibaca.
+18. Ill-formed narrowing.
+19. 2, representabel dan truncation menuju nol.
+20. [5,5] versus [2,5].
+21. 1+(2*3)=7.
+22. (9−3)−2=4.
+23. Tidak.
+24. Tidak, short-circuit.
+25. Tidak, kedua operand dievaluasi untuk operator function.
+26. Int karena integral promotion.
+27. Tidak; unsigned modulo, signed overflow UB.
+28. Nol.
+29. Nilai maksimum unsigned.
+30. Tidak; cek range dahulu.
+31. f(double).
+32. Ambigu: masing-masing unggul hanya pada satu posisi.
+33. Tidak untuk fungsi biasa.
+34. Ya; pemanggilan menjadi ill-formed bila terpilih.
+35. Tidak, nol iterasi.
+36. Tidak; compile-time discarded statement dengan ketentuan khusus.
+37. Implementation-defined.
+38. Tidak; NDEBUG dapat menghapus.
+39. Karena perhitungan signed overflow sudah UB sebelum dapat diperiksa.
+40. Implementation-defined harus didokumentasi, unspecified tidak harus menentukan satu pilihan terdokumentasi.
+
+#### Pembahasan evaluasi
+
+1. Unparenthesized id-expression mengikuti tipe deklarasi int&&. Parenthesized expression r adalah lvalue int, maka decltype memberi int&.
+2. int n=1; const int& v=n; n=9; v membaca 9, alias v tidak boleh menulis.
+3. Pertama empat elemen 2; kedua dua elemen 4,2. List-init mengutamakan initializer_list yang viable.
+4. Rank sama, int dikonversi ke unsigned; −1 menjadi UINT_MAX dan perbandingan kurang dari 1 salah. Gunakan std::cmp_less(−1,1u) yang benar.
+5. Jika b>0, hi−b di antara 0 dan hi. Jika b<0, lo−b di antara lo dan 0. Short-circuit mencegah batas salah dihitung. Bila a memenuhi batas, a+b representabel. b=0 aman.
+6. Pada fungsi, kedua argumen dievaluasi sebelum tubuh fungsi; built-in && dapat tidak mengevaluasi kanan sama sekali.
+7. g(int,double) dan g(double,int), g(1,1); kedua punya satu exact dan satu conversion, tidak ada pemenang keseluruhan.
+8. Narrowing list-init melanggar aturan pembentukan, overflow signed melanggar perilaku runtime, ukuran long pilihan implementasi berdasar batas standar.
+9. Build release bisa melewati validasi; input tetap berbahaya. Gunakan conditional error biasa.
+10. checked_add(max,1) kosong; checked_add(min,−1) kosong; checked_add(2,3) berisi 5. Ketiganya tidak mengeksekusi overflow.
+
+### Bab 3.1 A — Fungsi, reference dan kontrak antarmuka
+
+Fungsi bukan hanya potongan kode yang dapat dipanggil. Setiap fungsi memiliki kontrak: apa yang boleh diberikan, apa yang dikembalikan, apakah ia memodifikasi objek, dan siapa menjaga hasil tetap hidup. Di sini kita merancang API kecil yang dapat dipahami oleh pemanggil tanpa membaca seluruh implementasi.
+
+#### CPW03.01 — Signature dan overload fungsi
+
+Signature berasal dari signare, menandai. Dalam C++, istilah signature mempunyai definisi khusus yang berbeda menurut jenis fungsi/template/member. Untuk fungsi non-template namespace biasa, nama, parameter-type-list dan namespace relevan. Return type dan nama parameter bukan pembeda overload biasa.
+
+Deklarasi int scale(int value); menyatakan kontrak tipe dan nama, definisi menyediakan tubuh. Deklarasi int scale(int n); merujuk fungsi yang sama, karena nama parameter tidak mempengaruhi tipe fungsi. Deklarasi double scale(int); tidak dapat menjadi overload baru berdasar return type saja.
+
+Top-level const pada parameter by value diabaikan dalam function type. void set(int) dan void set(const int) bukan dua overload berbeda. Tetapi void read(int&) dan void read(const int&) dibedakan karena referent const berubah.
+
+Default argument ditentukan pada deklarasi yang tersedia pada call site. Default bukan bagian tipe fungsi dan tidak membuat overload baru. Jika dua kandidat sama-sama viable karena default, panggilan dapat ambigu. Hindari kombinasi default dan overload yang tidak jelas.
+
+Overload resolution dari bab sebelumnya memilih kandidat berdasarkan jenis argumen. Untuk member function, cv/ref qualifier juga dapat membatasi object argument. C++23 menambah explicit object parameter; bab ini menggunakan member function tradisional C++20 agar baseline luas.
+
+#### CPW03.02 — Pass by value, reference dan const reference
+
+By value membuat parameter objek tersendiri dari argument initializer. Mengubah parameter int tidak mengubah int asli. Untuk class, inisialisasi parameter dapat melibatkan copy, move atau konstruksi langsung; pemindahan tergantung ekspresi dan tipe.
+
+By reference menggunakan alias. Parameter T& dapat mengubah objek caller jika kontraknya mengizinkan. Parameter const T& memungkinkan pembacaan tanpa membuat salinan objek semata-mata karena passing; tetapi referent harus valid dan mungkin diubah oleh alias lain.
+
+Pilih by value untuk tipe murah disalin atau jika fungsi memerlukan nilai miliknya sendiri; gunakan const reference untuk objek besar yang dibaca, serta nonconst reference ketika memang memodifikasi caller. "Murah" merupakan pertimbangan biaya nyata, bukan rumus universal.
+
+Contoh:
+```cpp
+int incremented(int v) { return v + 1; }
+void increment(int& v) { ++v; }
+```
+Cuplikan ini hanya mendemonstrasikan pilihan parameter, bukan kontrak arithmetic tanpa batas; caller harus memastikan nilai representabel.
+
+Untuk pointer, pointer sendiri juga bisa dilewatkan by value; ia masih memungkinkan perubahan pointee. Reference bukan mekanisme ownership, dan const reference bukan jaminan pure function (fungsi masih bisa berinteraksi dengan state lain).
+
+#### CPW03.03 — Forwarding dan rvalue reference
+
+Forwarding berarti meneruskan. Bedakan parameter T&& dalam non-template dengan forwarding reference yang terjadi ketika T deduced adalah cv-unqualified template type parameter sesuai aturan. T&& yang tidak memenuhi kondisi itu hanyalah rvalue reference.
+
+Di dalam fungsi, parameter bernama x adalah lvalue expression, bahkan ketika tipe deklarasinya T&&. std::move(x) mengubah kategori menjadi xvalue sesuai tipe. `std::forward<T>`(x) mempertahankan kategori yang diwakili deduction T.
+
+Untuk template wrapper(T&& q):
+- Argumen int lvalue: T deduced int&, T&& collapse ke int&.
+- Argumen const int lvalue: T deduced const int&, collapse ke const int&.
+- Argumen prvalue int: T deduced int, parameter int&&; `std::forward<T>`(q) menjadi xvalue.
+
+Reference collapsing: ketika reference-to-reference muncul melalui alias/template deduction, jika salah satu adalah &, hasil &; hanya && dengan && menghasilkan &&.
+
+Tidak semua template perlu forwarding. Jika fungsi hanya membaca data, const reference biasanya cukup. Jika fungsi mengonsumsi kepemilikan, T&& non-template atau by value dapat lebih jelas. Jangan memanggil std::forward pada parameter berkali-kali untuk secara logis memindahkan sumber yang sama.
+
+#### CPW03.04 — Return dan lifetime reference
+
+Return value biasa memberi hasil objek yang diinisialisasi menurut aturan C++ dan lifetime tersendiri. Return reference memberi alias ke objek yang sudah ada. Ia tidak memperpanjang lifetime objek secara otomatis.
+
+Contoh aman: fungsi const int& first(const int (&a)[2]) yang mengembalikan a[0] hanya selama array caller masih hidup. Contoh tidak aman: mengembalikan reference ke local automatic variable. Setelah fungsi selesai, local itu telah berakhir lifetime-nya; dereference reference tersebut berbahaya.
+
+Returning object value adalah pilihan default yang baik ketika hasil dimiliki caller, terutama karena C++17 prvalue initialization dapat membangun hasil langsung dalam storage tujuan. Jangan mengembalikan std::string_view ke string local. View adalah pinjaman, bukan pemilik karakter.
+
+Lifetime extension punya aturan terbatas. const T& r = T{}; dapat memperpanjang temporary terkait sampai lifetime reference lokal. Tetapi const T& bad() { return T{}; } tidak memperpanjang temporary sampai caller; pada baseline C++20/23 return reference itu dangling. Jangan jalankan kode tersebut.
+
+Jika fungsi memang mengembalikan reference, dokumentasikan pemilik, durasi valid, serta operasi yang menginvalidasi reference. Misalnya reference vector element dapat invalid ketika reallocation.
+
+#### CPW03.05 — Lambda capture
+
+Lambda berasal dari huruf Yunani λ, digunakan dalam kalkulus lambda untuk abstraksi fungsi. Dalam C++, lambda expression membuat closure object dari tipe class unik yang tidak bernama langsung.
+
+Capture by value [x] menyimpan salinan (atau copy dari referent untuk capture variabel reference sesuai aturan tipe). Capture by reference [&x] merujuk objek asal, dan lifetime objek asal tetap harus dijaga. [=] dan [&] adalah capture default, bukan jaminan tanpa masalah ownership.
+
+Contoh int n=2; auto snapshot=[n]{return n;}; auto live=[&n]{return n;}; n=5; snapshot() menghasilkan 2, live() menghasilkan 5. Jika live keluar dari cakupan n, jangan panggil closure itu.
+
+Lambda mutable memungkinkan mengubah state capture by value dalam closure; bukan mengubah objek asal. Init-capture [v=std::move(obj)] dapat mengambil ownership dengan memindahkan objek (jika tipe mendukung). Capture this menyimpan pointer; tidak menyalin seluruh objek. Capture *this (C++17) menyalin object subject to applicable copy semantics.
+
+Periksa lifetime saat lambda disimpan atau diserahkan ke thread. C++ tidak otomatis memperpanjang semua referent capture seperti bahasa dengan garbage collection.
+
+#### CPW03.06 — Function object
+
+Function object atau functor ialah objek yang dapat dipanggil, misalnya class dengan operator(). Ia dapat membawa keadaan dan overload. Lambda adalah bentuk closure object yang memenuhi pola callable.
+
+Contoh struct Offset { int amount; int operator()(int x) const { return x+amount; } }; objek Offset{3} bila dipanggil dengan 7 menghasilkan 10, selama perhitungan representabel.
+
+Generic algorithm dapat menerima callable sebagai template parameter tanpa type erasure. `std::function<R(Args...)>` adalah wrapper type-erased untuk menyimpan target yang memenuhi kontrak (termasuk CopyConstructible target yang relevan); empty std::function ketika dipanggil melempar std::bad_function_call. Type erasure menyembunyikan tipe konkrit, bukan selalu alokasi heap atau jaminan zero-overhead.
+
+C++23 std::move_only_function mendukung callable move-only dengan kontrak berbeda, termasuk precondition target valid saat dipanggil. Jangan menganggap aturan empty call sama dengan std::function. Pilih wrapper sesuai ownership, copyability dan interface.
+
+#### CPW03.07 — Optional dan expected
+
+Optional berarti opsional, ada atau tidak ada nilai. `std::optional<T>` sejak C++17 memuat nilai T atau keadaan disengaged. Ia cocok ketika absensi memiliki satu makna yang normal, misalnya pencarian tidak menemukan item.
+
+Expected berarti hasil yang diharapkan. `std::expected<T,E>` sejak C++23 memuat nilai T atau error E. Gunakan ketika caller membutuhkan alasan gagal, misalnya format input salah vs angka di luar range.
+
+Keduanya bukan pointer mentah, dan optional tidak otomatis mengalokasikan T terpisah. Operator * memerlukan nilai tersedia. value() dapat melempar bila tidak ada, sesuai kontrak tipe. Untuk expected, error() memerlukan keadaan error; jangan mengaksesnya ketika sukses.
+
+Contoh ilustratif C++23, tidak ditandai sebagai executable fixture:
+```cpp
+#include <expected>
+
+enum class ParseCode { negative };
+std::expected<unsigned, ParseCode> nonnegative(int x) {
+    if (x < 0)
+        return std::unexpected(ParseCode::negative);
+    return static_cast<unsigned>(x);
+}
+```
+Panggil fungsi, uji has_value terlebih dahulu, kemudian pilih value atau error. Ketersediaan header dan feature-test macro tergantung implementasi pustaka C++23, bukan hanya flag compiler.
+
+Epistemologi API: apa yang ingin diketahui caller? Jika hanya "tidak ketemu" gunakan optional. Jika ada beberapa penyebab dan tindakan berbeda, gunakan expected. Exception bisa cocok untuk skenario lain; tidak ada satu kebijakan error yang optimal untuk semua API.
+
+#### CPW03.08 — Precondition, postcondition dan noexcept
+
+Precondition adalah syarat sebelum fungsi dijalankan; postcondition adalah jaminan setelah keberhasilan. Invariant adalah sifat yang dipertahankan di titik yang telah ditentukan. Tiga istilah ini menyusun contract, dari gagasan perjanjian.
+
+Contoh function get(index) pada array: precondition index valid. API publik yang menerima indeks tak terkontrol sebaiknya melakukan validasi terdefinisi atau mengembalikan error, bukan hanya assert yang bisa dinonaktifkan.
+
+Noexcept merupakan exception specification non-throwing, bukan jaminan fungsi sukses, bukan keterangan UB-free, dan bukan berarti tidak pernah menggunakan try/throw. Jika exception keluar dari fungsi noexcept, std::terminate dipanggil. Fungsi boleh menangani exception internal dan selesai normal.
+
+Deklarasi noexcept(condition) dapat mengikuti sifat operasi yang digunakan, misalnya template wrapper noexcept(noexcept(target(...))). Operator noexcept(e) menilai apakah ekspresi berpotensi melempar menurut aturan, tidak mengevaluasi e. Jangan memberi noexcept bila implementasi dapat melempar akibat alokasi, I/O atau kontrak error yang menjanjikan exception keluar.
+
+##### Fixture C++20
+
+Fixture ini menguji overload kategori, alias, lambda, function object dan optional. Fungsi aritmetika memakai nilai kecil dalam kontrak yang dinyatakan; tidak ada contoh dangling yang dieksekusi.
+
+<!-- cxx20-test: cpw-functions-reference-interfaces -->
+```cpp
+#include <array>
+#include <cassert>
+#include <cstddef>
+#include <functional>
+#include <memory>
+#include <optional>
+#include <type_traits>
+#include <utility>
+
+constexpr int category(int&) noexcept { return 1; }
+constexpr int category(const int&) noexcept { return 2; }
+constexpr int category(int&&) noexcept { return 3; }
+template<class T>
+constexpr int relay(T&& v) noexcept(noexcept(category(std::forward<T>(v)))) {
+    return category(std::forward<T>(v));
+}
+int bumped(int v) { return v + 1; } // pre: v < INT_MAX
+void bump(int& v) { ++v; } // same precondition
+const int& first(const std::array<int, 2>& a) noexcept { return a[0]; }
+
+std::optional<int> find_at(const std::array<int, 2>& a,
+                           std::size_t i) noexcept {
+    if (i >= a.size()) return std::nullopt;
+    return a[i];
+}
+
+struct Offset {
+    int amount;
+    int operator()(int x) const { return x + amount; } // representable sum
+};
+auto make_reader() {
+    int local = 21;
+    return [local] { return local; }; // value capture
+}
+
+int main() {
+    int n = 6;
+    assert(bumped(n) == 7 && n == 6);
+    bump(n);
+    assert(n == 7);
+    const int c = 8;
+    assert(relay(n) == 1);
+    assert(relay(c) == 2);
+    assert(relay(9) == 3);
+    static_assert(noexcept(relay(1)));
+
+    std::array<int, 2> a{11, 22};
+    const int& view = first(a);
+    assert(view == 11);
+    a[0] = 30;
+    assert(view == 30);
+    assert(find_at(a, 0).value() == 30);
+    assert(!find_at(a, 2));
+
+    auto snap = [n] { return n; };
+    auto live = [&n] { return n; };
+    auto private_counter = [n]() mutable { return ++n; };
+    n = 10;
+    assert(snap() == 7 && live() == 10);
+    assert(private_counter() == 8 && n == 10);
+    assert(make_reader()() == 21);
+    auto owner = [p = std::make_unique<int>(13)] { return *p; };
+    static_assert(!std::is_copy_constructible_v<decltype(owner)>);
+    assert(owner() == 13);
+    Offset shift{5};
+    assert(shift(3) == 8);
+    std::function<int(int)> erased = shift;
+    assert(erased(4) == 9);
+    std::function<int()> empty;
+    assert(!empty);
+    bool caught = false;
+    try { empty(); } catch (const std::bad_function_call&) { caught = true; }
+    assert(caught);
+}
+```
+
+Noexcept relay menggunakan kondisi operator noexcept pada expression yang benar-benar dipanggil. Fixture tidak membuktikan semua reference API aman; hanya kasus yang dikonstruksi dengan pemilik hidup dan batas input sesuai kontrak. C++23 expected diberikan sebagai ilustrasi, bukan klaim eksekusi aktual.
+
+##### Kredit dan batas sumber
+
+K49 — N4950 C++23 pinned 4e4de1df8ee941255b653b61d0a62050b34cf8c9, [declarations.tex](https://github.com/cplusplus/draft/blob/n4950/source/declarations.tex) [dcl.fct], [dcl.fct.default], [dcl.ref], [dcl.init.ref]; [expressions.tex](https://github.com/cplusplus/draft/blob/n4950/source/expressions.tex) [expr.call], [expr.prim.lambda.closure], [expr.prim.lambda.capture]; [basic.tex](https://github.com/cplusplus/draft/blob/n4950/source/basic.tex) [basic.life], [class.temporary]; [utilities.tex](https://github.com/cplusplus/draft/blob/n4950/source/utilities.tex) [forward], [optional.observe], [expected.object.obs]; [exceptions.tex](https://github.com/cplusplus/draft/blob/n4950/source/exceptions.tex) [except.spec]. Rujukan template [temp.deduct.call] dan fungsi wrapper [func.wrap.func]/[func.wrap.move] diperiksa pada sumber terkait.
+
+K50 — [CppCoreGuidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md), actual blob b4065b4d7ecb11d6e13b4e3738344452ccccc252, F.16, F.18, F.19, F.43, F.53, F.54. Pedoman desain, bukan syarat normatif. Contoh, soal dan fixture disusun mandiri. Bagian expected hanya C++23, dan K51 belum digunakan.
+
+#### Latihan bertahap
+
+1. Apakah int f(int x) dan int f(int y) overload?
+2. Apakah return type berbeda cukup untuk overload?
+3. Apakah void f(int) dan void f(const int) berbeda?
+4. Apakah void f(int&) dan void f(const int&) berbeda?
+5. Apakah default argument bagian function type?
+6. Parameter by value int diubah, apakah caller berubah?
+7. Parameter int& diubah, apakah caller berubah?
+8. Const reference ke vector berarti copy seluruh vector?
+9. Apakah const reference memastikan pure function?
+10. Apa pilihan umum untuk input int kecil?
+11. Apa pilihan umum untuk vector besar yang hanya dibaca?
+12. Apa syarat T&& menjadi forwarding reference?
+13. Kategori ekspresi parameter bernama v bertipe int&&?
+14. T deduced ketika template T&& menerima int lvalue?
+15. Collapse int& &&?
+16. Collapse int&& &&?
+17. Apa efek langsung std::move(x)?
+18. Mengapa `std::forward<T>`(v) diperlukan?
+19. Apakah return reference memiliki objek baru?
+20. Amankah return reference ke int local?
+21. Apakah view ke string local aman?
+22. const int& r=7; lifetime temporary ini bagaimana?
+23. Apakah return const T& ke T{} memperpanjang ke caller?
+24. Capture [x] setelah x luar berubah: mana nilai yang dibaca?
+25. Capture [&x] setelah x luar berubah, x hidup?
+26. Apa efek mutable pada value capture?
+27. Apa yang disimpan capture this?
+28. Apa risiko lambda reference yang disimpan melebihi lifetime objek?
+29. Apa itu operator()?
+30. Apakah std::function selalu mengalokasi?
+31. Apa efek empty std::function dipanggil?
+32. Apa baseline std::optional?
+33. Apa baseline std::expected?
+34. Kapan optional cocok?
+35. Kapan expected cocok?
+36. Bolehkah dereference optional disengaged?
+37. Bolehkah expected.error() saat sukses?
+38. Apakah noexcept menjamin fungsi selalu sukses?
+39. Apa efek exception keluar dari noexcept?
+40. Apakah noexcept(e) mengevaluasi e?
+
+#### Evaluasi mandiri
+
+1. Jelaskan jenis overload F(int&), F(const int&), F(int&&) untuk mutable lvalue, const lvalue, literal int.
+2. Mengapa relay tanpa std::forward memanggil overload yang tidak dimaksudkan?
+3. Berikan kontrak lifetime aman untuk fungsi yang mengembalikan reference ke elemen array.
+4. Jelaskan risiko return string_view ke string automatic local, berikan pengganti milik sendiri.
+5. Nilai lambda snapshot, live, mutable_counter sebelum dan setelah perubahan n pada fixture.
+6. Mengapa closure dengan unique_ptr tidak CopyConstructible?
+7. Pilih tipe hasil untuk pencarian nama, dan parser dengan 3 error berbeda.
+8. Mengapa noexcept tidak boleh digunakan pada fungsi alokasi tanpa menangani kemungkinan exception?
+9. Rancang fungsi pengakses array yang menjamin tidak keluar batas, dengan representasi error.
+10. Bedakan precondition, postcondition, invariant pada kontrak transfer dua nilai tanpa overflow/negatif.
+
+#### Pembahasan latihan
+
+1. Tidak, nama parameter tidak membedakan.
+2. Tidak.
+3. Tidak, top-level const by value diabaikan pada function type.
+4. Ya, tipe referent berbeda.
+5. Tidak.
+6. Tidak, parameter tersendiri.
+7. Ya, melalui alias ke caller yang sah.
+8. Tidak, passing reference sendiri tidak menyalin objek.
+9. Tidak, fungsi masih bisa mengubah state lain.
+10. By value.
+11. Const reference, bila tidak perlu memiliki salinan.
+12. Deduced cv-unqualified template type parameter dengan bentuk yang memenuhi aturan T&&.
+13. Lvalue.
+14. int&.
+15. int&.
+16. int&&.
+17. Cast ke kategori rvalue yang sesuai; move actual terjadi bila operasi selanjutnya memindah.
+18. Memulihkan kategori dan constness sesuai deduction.
+19. Tidak, alias ke objek.
+20. Tidak, local berakhir ketika fungsi selesai.
+21. Tidak, view tidak memiliki data.
+22. Temporary terikat langsung, dapat hidup selama reference lokal.
+23. Tidak, baseline C++20/23 dangling.
+24. Salinan saat capture.
+25. Nilai baru referent.
+26. Dapat mengubah field capture closure, bukan objek asal.
+27. Pointer this, bukan salinan objek.
+28. Dangling reference, tidak boleh dipakai.
+29. Member callable operator.
+30. Tidak; implementasi bisa memakai small-object storage.
+31. Melempar bad_function_call.
+32. C++17.
+33. C++23.
+34. Absensi biasa, tanpa kebutuhan rincian error.
+35. Ketika penyebab error penting.
+36. Tidak, precondition membutuhkan nilai.
+37. Tidak, harus berada pada state error.
+38. Tidak, hanya terkait exception yang keluar.
+39. std::terminate.
+40. Tidak, operand unevaluated.
+
+#### Pembahasan evaluasi
+
+1. Mutable lvalue pilih int&; const lvalue pilih const int&; literal int pilih int&&.
+2. Nama parameter sendiri lvalue. Tanpa forwarding, rvalue asli menjadi panggilan lvalue.
+3. Caller array harus hidup sepanjang pemakaian reference; index berada dalam batas; tidak ada operasi yang mengakhiri lifetime elemen.
+4. String local hancur pada return, view menunjuk storage tak lagi sah. Kembalikan std::string by value, atau dokumentasikan pinjaman dari pemilik yang dijaga caller.
+5. n saat capture 7; kemudian n=10. Snapshot 7, live 10, private counter pertama 8 dan n tetap 10.
+6. Closure berisi member unique_ptr yang tidak dapat disalin. Move dapat tersedia sesuai tipe closure dan member.
+7. Optional untuk tidak ditemukan; `expected<Result,ErrorCode>` untuk membedakan tiga error.
+8. Bila bad_alloc atau error lain keluar, noexcept memicu terminate. Gunakan kontrak potentially-throwing atau tangani exception sesuai janji API.
+9. Terima array const& dan size_t i. Jika i di luar ukuran, return nullopt, selain itu return salinan nilai a[i].
+10. Precondition saldo cukup dan semua perhitungan representabel, invariant saldo tidak negatif, postcondition sukses saldo asal berkurang dan tujuan bertambah dengan jumlah sama. Kegagalan harus mengikuti kontrak eksplisit, misalnya tidak mengubah saldo.
+
+### Bab 4.1 A — Class, objek dan lifetime
+
+Di C++ sebuah object memiliki identitas, tipe, storage, dan waktu hidup (lifetime). Class memberi kita alat untuk mendesain hubungan di antara data dan operasi. Yang paling penting bagi programmer systems bukan menghafal semua keyword, melainkan mengetahui kapan objek valid, siapa pemilik resource, dan apa yang terjadi ketika objek disalin atau dipindah.
+
+#### CPW04.01 — Class dan invariant objek
+
+Class berasal dari classis, penggolongan. Class mendefinisikan tipe: anggota data, fungsi anggota, akses, hubungan dengan tipe lain. Object adalah instance yang hidup dalam program, bukan nama tipe.
+
+Invariant berarti sifat yang tetap berlaku pada titik observasi yang ditentukan. Contoh class BoundedCount menyimpan bilangan dari 0 sampai batas. Invariant dapat dinyatakan:
+
+```math
+0\leq \mathrm{count}\leq\mathrm{limit}
+```
+
+Bila anggota count dibiarkan public dan sembarang kode dapat menulis −1, invariant mudah rusak. Dengan anggota private dan operasi add yang memeriksa batas, class dapat menjaga representasi.
+
+Private tidak melindungi data dari semua kesalahan memori. Ia merupakan aturan akses bahasa. Invariant juga bukan sekadar const: objek dapat mutable secara sah sepanjang setiap operasi publik menjaga kontrak.
+
+Class vs struct dalam C++ bukan "object oriented versus data". Perbedaan default adalah akses member/base private untuk class, public untuk struct. Keduanya dapat memiliki fungsi anggota, constructor dan destructor.
+
+Epistemologi: kita menilai desain dari apakah setiap jalur konstruksi dan operasi berhasil menghasilkan keadaan sah, serta setiap jalur gagal memenuhi kontrak perubahan. Ini pembuktian berdasarkan operasi, bukan asumsi bahwa ketentuan private saja cukup.
+
+#### CPW04.02 — Constructor dan urutan inisialisasi
+
+Constructor berasal dari construct, membangun. Constructor menginisialisasi subobject dan menjalankan tubuh setelah inisialisasi terkait. Ia tidak memiliki return type biasa.
+
+Gunakan member initializer list untuk membentuk member. Menulis member=nilai di tubuh constructor adalah assignment setelah inisialisasi, bukan pengganti universal initializer. Reference member dan const member tertentu membutuhkan initializer.
+
+Urutan inisialisasi pada most-derived object: virtual bases sesuai traversal yang ditentukan, direct bases dalam urutan base-specifier, nonstatic data members dalam urutan deklarasi class, lalu body constructor. Urutan daftar initializer yang kita tulis tidak mengubah urutan member.
+
+Contoh:
+```cpp
+struct Pair {
+    int first;
+    int second;
+    explicit Pair(int x) : first{x}, second{first+1} {}
+};
+```
+Contoh ilustratif ini mengasumsikan x+1 representabel. first dibentuk sebelum second karena deklarasinya lebih dahulu.
+
+Default member initializer memberi nilai saat constructor tidak menyebut member tersebut. Delegating constructor memilih constructor lain pada class sendiri untuk membangun subobject. Explicit pada converting constructor dapat mencegah implicit conversion yang tidak diinginkan; bukan berarti object tidak dapat dibuat secara langsung.
+
+Jika constructor melempar, lifetime objek utuh tidak berhasil dimulai seperti normal. Base/member yang telah selesai dibangun dihancurkan; member yang belum selesai tidak dihancurkan sebagai object selesai. Tubuh destructor object utuh biasanya tidak berjalan pada kegagalan konstruk nondelegating. Jika delegating target sudah selesai dan delegating constructor kemudian melempar, aturan khusus menghancurkan object utuh.
+
+#### CPW04.03 — Destructor dan RAII
+
+Destructor berasal dari destruct, membongkar. Destructor menjalankan pekerjaan akhir object saat lifetime berakhir, contohnya melepaskan resource milik objek. Destructor tidak berarti memori storage selalu langsung dibebaskan: storage automatic, dynamic atau container diatur oleh mekanisme lain.
+
+RAII adalah Resource Acquisition Is Initialization: pengelolaan resource diikat dengan lifetime pemilik. Misalnya unique_ptr memiliki ownership pointer, lock_guard menjaga mutex terkunci selama scope. Ketika keluar dari scope melalui return atau exception biasa, objek automatic yang sudah terkonstruksi dihancurkan sesuai aturan.
+
+Destruction terjadi berlawanan dengan urutan yang relevan untuk construction: tubuh destructor dulu, kemudian member/base yang terkait menurut urutan terbalik. Local automatic object yang dibuat berurutan juga dihancurkan terbalik ketika scope berakhir.
+
+Destructor sebaiknya tidak membiarkan exception keluar; destructor implicit exception specification bergantung pada subobject dan aturan khusus. Jika exception lolos dari noexcept destructor, terminate terjadi. Jika destructor yang sedang dijalankan dalam stack unwinding melempar keluar, terminate juga dapat terjadi. Untuk operasi tutup resource yang mungkin gagal tetapi kegagalan penting bagi caller, sediakan close/commit eksplisit dengan kontrak hasil, destructor sebagai fallback aman.
+
+RAII tidak menjamin sinkronisasi resource atau keberhasilan penyimpanan data. Ia menjamin struktur tanggung jawab sesuai kontrak object; efek eksternal memiliki batas tersendiri.
+
+#### CPW04.04 — Lifetime dan storage duration
+
+Lifetime adalah waktu hidup object konkret dalam model runtime. Storage duration adalah durasi penyimpanan minimal potensial. Ada empat kategori: automatic, static, thread, dynamic.
+
+Contoh:
+- Local nonstatic biasa: automatic storage.
+- Global atau local static: static storage.
+- thread_local: thread storage, terkait thread tertentu.
+- Object yang dibuat dengan new expression: dynamic storage, sesuai pengelolaan.
+
+Storage yang tersedia dengan ukuran/alignment sesuai belum otomatis berarti object T hidup. Umumnya lifetime object dimulai ketika storage sesuai tersedia dan inisialisasi selesai. Ada pengecualian khusus seperti union member dan implicit-lifetime type yang dibahas nanti; jangan mengandalkan byte buffer untuk semua class.
+
+Untuk object class, lifetime berakhir saat destructor call dimulai, atau storage dilepas/dipakai kembali oleh object yang tidak bersarang, sesuai detail [basic.life]. Aturan khusus selama construction/destruction memungkinkan operasi yang ditentukan; tidak berarti object valid untuk semua penggunaan biasa.
+
+Contoh `optional<T>` dapat memiliki storage untuk T tetapi belum memuat T. emplace membentuk T dan reset mengakhiri lifetime T, sementara object optional tetap hidup. Hal ini menunjukkan storage dan lifetime tidak identik.
+
+Pointer/reference tidak otomatis menjadi null ketika referent berakhir lifetime. Ownership menentukan siapa bertanggung jawab mengakhiri lifetime; pinjaman harus mengikuti pemilik.
+
+#### CPW04.05 — Copy semantics
+
+Copy berarti menyalin keadaan menurut kontrak tipe. Copy constructor membentuk object baru dari object sumber. Copy assignment mengganti keadaan object yang sudah hidup.
+
+Tipe dengan value semantics biasanya menghasilkan dua nilai independen, misalnya `vector<int>` yang disalin. Menulis elemen vector salinan tidak menulis elemen vector asal. Namun menyalin pointer atau shared_ptr memberi alias ke resource yang sama menurut kontrak. Deep copy dan shallow copy menjelaskan hubungan representasi, bukan keberhasilan semua salinan.
+
+Copy memberwise default menyalin tiap base/member menggunakan operasi copy masing-masing. Jika member adalah pointer mentah yang memiliki resource eksklusif, menyalin pointer saja tidak menduplikasi resource. Dua destructor dapat mencoba melepas resource sama. Gunakan tipe ownership RAII, bukan sekadar menambahkan destructor manual.
+
+Copy assignment perlu menangani self-assignment sesuai kontrak class. Untuk tipe value sederhana, member yang aman biasanya cukup. Copy-swap terkadang membantu jaminan exception, tetapi tidak universal optimal untuk resource besar atau allocator yang berbeda.
+
+#### CPW04.06 — Move semantics
+
+Move berarti memindahkan atau mengalihkan. Move constructor membentuk tujuan dari sumber rvalue, move assignment mengganti tujuan yang telah hidup. Nama move bukan jaminan pointer dipindah, bukan jaminan O(1), dan bukan jaminan sumber kosong.
+
+std::move sendiri adalah cast kategori. Sumber tetap hidup sampai lifetime berakhir. Move operation yang dipilih menentukan perubahan. Untuk tipe pustaka standar yang moved-from, jaminan umum valid but unspecified kecuali kontrak lebih spesifik. unique_ptr setelah move construction ke owner baru tidak lagi memiliki pointer tersebut; vector moved-from dapat diperiksa atau diisi ulang sesuai kontrak, tetapi jangan mengasumsikan size nol pada semua keadaan.
+
+Rvalue dari const object biasanya bukan kandidat untuk move constructor T&& nonconst. std::move(const x) menghasilkan const T&&, dapat memilih copy jika tersedia. Jadi jangan memberi std::move pada const hanya berdasarkan nama.
+
+Untuk custom class, definisikan keadaan sumber yang valid. Bila memuat resource pointer dan size, pemindahan pointer saja dapat meninggalkan size tak konsisten. Gunakan invariant yang memperbolehkan empty state atau sinkronkan member. Pilih noexcept move hanya bila benar-benar tidak dapat melempar.
+
+#### CPW04.07 — Rule of zero dan rule of five
+
+Rule of zero menyarankan class biasa menggunakan anggota yang mengurus lifetime sendiri, sehingga class tidak perlu menulis copy/move/destructor custom. Misalnya string, vector, unique_ptr atau tipe RAII khusus.
+
+Rule of five adalah pedoman meninjau lima operasi terkait lifetime bila salah satunya perlu custom:
+- Destructor.
+- Copy constructor.
+- Copy assignment.
+- Move constructor.
+- Move assignment.
+
+Tidak berarti semua harus ditulis atau semua harus public. Tipe pemilik eksklusif boleh menghapus copy dan menyediakan move. Tipe immovable dapat menghapus copy dan move. Tipe rule-of-zero dapat memanfaatkan operasi default.
+
+Contoh class UserRecord dengan string name dan `vector<int>` scores dapat memperoleh value semantics dari member; tidak perlu destructor manual. Contoh SingleOwner dengan unique_ptr tidak dapat copy secara default, tetapi move default dapat tersedia bila tidak ada deklarasi special member yang menekannya.
+
+Epistemologi: tinjau apakah kontrak object independen, berbagi ownership, pinjaman, atau tidak bisa dipindah. Baru putuskan implementasi. Rule of five adalah heuristik desain, bukan teorema bahwa lima fungsi custom selalu meningkatkan kualitas.
+
+#### CPW04.08 — Generasi special member functions
+
+Special member functions mencakup default constructor, copy/move constructors, copy/move assignment dan destructor. Mereka bisa implicit-declared, user-declared, user-provided, explicitly defaulted atau deleted. Istilah ini tidak sama: =default pada deklarasi pertama dapat user-declared namun bukan user-provided menurut aturan.
+
+Jika tidak ada constructor user-declared (atau constructor template sesuai aturan), default constructor biasanya implicit-declared. Tetapi subobject yang tidak bisa default-construct dapat menyebabkan fungsi defaulted deleted. Menambah constructor berparameter menekan deklarasi default implicit.
+
+Copy constructor implicit-declared bila belum user-declared; jika class mendeklarasikan move constructor atau move assignment, copy yang dihasilkan menjadi deleted. Copy assignment memiliki aturan terkait. Deklarasi move constructor implicit hanya bila tidak ada user-declared copy constructor, move constructor, copy assignment, move assignment, destructor; move assignment memiliki kondisi terkait yang sejalan. Member yang tidak movable/copyable dapat menyebabkan operasi defaulted deleted.
+
+User-declared destructor, termasuk =default, dapat menekan implicit move tetapi tidak otomatis membuat object mustahil dibentuk dari rvalue, karena copy constructor const& dapat menerima rvalue. Trait `is_move_constructible<T>` menguji apakah T dapat dibentuk dari T&&, bukan apakah benar-benar memanggil move constructor.
+
+Defaulted move yang deleted diabaikan dalam overload resolution sesuai syarat standar; jangan menyamakan semua deleted move dengan fallback copy. Jika move constructor secara eksplisit ditulis =delete dan menjadi kandidat terbaik, panggilan gagal.
+
+Gunakan =delete untuk menyatakan operasi yang bukan bagian kontrak; =default ketika member default sesuai makna. Jangan menambahkan destructor kosong sekadar kebiasaan karena dapat mengubah generation rules.
+
+#### CPW04.09 — Copy elision
+
+Elision berarti penghilangan. Ada dua konsep yang sering disebut copy elision secara longgar. Sejak C++17, prvalue dari tipe class yang sama pada konteks tertentu menginisialisasi result object langsung. Tidak ada temporary terpisah yang harus dimove dari sumber itu. Ini kewajiban model, bukan hanya optimasi yang bisa dimatikan.
+
+Contoh:
+```cpp
+struct Token {
+    Token() = default;
+    Token(const Token&) = delete;
+    Token(Token&&) = delete;
+};
+Token create() { return Token{}; }
+```
+Konstruksi return prvalue sejenis dapat valid meski copy/move deleted, **asalkan destructor accessible dan tidak deleted** pada konteks terkait.
+
+Named return value optimization (NRVO) pada return local nonvolatile automatic object yang eligible merupakan izin optimasi, bukan jaminan universal. Return named local yang immovable tidak otomatis menjadi valid karena compiler biasanya melakukan NRVO.
+
+Return std::move(local) sering menghilangkan kesempatan NRVO karena ekspresi bukan nama local sesuai syarat NRVO. Return local dapat memakai implicit move apabila syarat terpenuhi. C++23 menyederhanakan aturan move-eligible return; jangan memperluas jaminan itu ke semua return atau semua tipe.
+
+Jangan menguji jumlah copy/move NRVO sebagai expected count universal. Tes tipe immovable pada return prvalue memberikan bukti aturan yang lebih stabil.
+
+#### CPW04.10 — Temporary lifetime dan dangling
+
+Temporary object muncul dari materialization prvalue atau konteks lain yang didefinisikan. Umumnya temporary dihancurkan sebagai langkah terakhir evaluasi full-expression yang memuat penciptaannya. Full-expression bukan setiap subekspresi.
+
+Const reference lokal yang langsung diinisialisasi dari temporary dapat memperpanjang lifetime temporary menurut [class.temporary]. Namun reference parameter yang menerima temporary biasanya tidak memperpanjang beyond full-expression pemanggilan. Mengembalikan reference parameter tidak meneruskan lifetime extension secara rekursif.
+
+Contoh aman:
+```cpp
+const std::string& s = std::string("abc");
+```
+Jika s adalah reference lokal biasa pada konteks ini, temporary string hidup selama s. Contoh tak aman: const std::string& r = identity(std::string("abc")); bila identity mengembalikan reference parameter, temporary berakhir di akhir full-expression inisialisasi, lalu r dangling.
+
+View seperti std::span dan std::string_view tidak melakukan lifetime extension. Iterator dan reference container bisa invalid tanpa owner hancur karena reallocation atau operasi lainnya. Jangan membaca pointer dangling sekadar untuk melihat apakah output "masih benar". UB dapat tampak normal.
+
+C++23 memperluas lifetime beberapa temporary dalam range-based for initializer; aturan tersebut tidak menyelamatkan semua kasus seperti reference ke parameter by value yang telah dihancurkan. Kita mengutamakan pemilik bernama dengan lifetime eksplisit untuk kompatibilitas baseline C++20.
+
+##### Fixture C++20
+
+Fixture menguji invariant, konstruksi member berurutan, penghancuran terbalik, partial construction, copy independence, move ownership, suppression, optional lifetime dan prvalue result. Semua resource memiliki pemilik sah. Contoh yang ill-formed atau dangling hanya dijelaskan di atas.
+
+<!-- cxx20-test: cpw-class-object-lifetime -->
+```cpp
+#include <array>
+#include <cassert>
+#include <cstddef>
+#include <memory>
+#include <optional>
+#include <stdexcept>
+#include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
+class Counter {
+    int limit_;
+    int count_;
+public:
+    explicit Counter(int bound) : limit_{bound}, count_{0} {
+        if (bound < 0) throw std::invalid_argument("negative limit");
+    }
+    bool add(int n) noexcept {
+        if (n < 0 || n > limit_ - count_) return false;
+        count_ += n;
+        return true;
+    }
+    int count() const noexcept { return count_; }
+};
+
+struct Events {
+    std::array<int, 16> data{};
+    std::size_t used{};
+    void push(int n) noexcept {
+        // At most eight entries in each scenario below.
+        assert(used < data.size());
+        data[used++] = n;
+    }
+};
+struct Member {
+    Events& events;
+    int id;
+    Member(Events& e, int j, bool fail=false) : events(e), id(j) {
+        if (fail) throw std::runtime_error("second member");
+        events.push(id);
+    }
+    ~Member() noexcept { events.push(-id); }
+    Member(const Member&) = delete;
+    Member& operator=(const Member&) = delete;
+};
+struct Pair {
+    Member first;
+    Member second;
+    explicit Pair(Events& e, bool fail=false)
+        : first(e, 1), second(e, 2, fail) {}
+};
+
+struct Record {
+    std::string name;
+    std::vector<int> values;
+};
+struct Owner {
+    std::unique_ptr<int> item;
+};
+struct CopyOnly {
+    int* copies;
+    explicit CopyOnly(int& n) : copies(&n) {}
+    CopyOnly(const CopyOnly& other) : copies(other.copies) { ++*copies; }
+};
+struct Token {
+    int value = 19;
+    Token() = default;
+    Token(const Token&) = delete;
+    Token(Token&&) = delete;
+};
+Token create() { return Token{}; }
+
+int main() {
+    Counter c(10);
+    assert(c.add(8) && c.count() == 8);
+    assert(!c.add(3) && c.count() == 8);
+    assert(!c.add(-1) && c.count() == 8);
+    assert(c.add(2) && c.count() == 10);
+    bool invalid = false;
+    try { Counter bad(-2); (void)bad; }
+    catch (const std::invalid_argument&) { invalid = true; }
+    assert(invalid);
+
+    Events e;
+    {
+        Pair p(e);
+        assert(e.used == 2 && e.data[0] == 1 && e.data[1] == 2);
+    }
+    assert(e.used == 4 && e.data[2] == -2 && e.data[3] == -1);
+    Events f;
+    bool failed = false;
+    try { Pair bad(f, true); (void)bad; }
+    catch (const std::runtime_error&) { failed = true; }
+    assert(failed && f.used == 2 && f.data[0] == 1 && f.data[1] == -1);
+
+    Record a{"sample", {1,2}};
+    Record b = a;
+    b.values[0] = 9;
+    assert(a.values[0] == 1 && b.values[0] == 9);
+    static_assert(!std::is_copy_constructible_v<Owner>);
+    Owner before{std::make_unique<int>(23)};
+    Owner after = std::move(before);
+    assert(!before.item && *after.item == 23);
+
+    int copied = 0;
+    CopyOnly x(copied);
+    static_assert(std::is_move_constructible_v<CopyOnly>);
+    CopyOnly y(std::move(x)); // copy constructor, no move constructor
+    assert(copied == 1 && y.copies == &copied);
+
+    Events g;
+    std::optional<Member> slot;
+    assert(!slot && g.used == 0);
+    slot.emplace(g, 7);
+    assert(slot && g.used == 1 && g.data[0] == 7);
+    slot.reset();
+    assert(!slot && g.used == 2 && g.data[1] == -7);
+
+    Token token = create();
+    assert(token.value == 19);
+    const std::string& extended = std::string("alive");
+    assert(extended.size() == 5);
+}
+```
+
+Counter menjaga invariant count_ dari 0 sampai limit_. Pemeriksaan limit_−count_ aman karena kedua operand nonnegatif dan count_ tidak melebihi limit_. Jika add menolak, keadaan tidak berubah. Event fixture tidak mengalokasikan log dari destructor, kapasitas cukup untuk jumlah langkah yang diketahui.
+
+CopyOnly membuktikan bahwa trait is_move_constructible bisa true tanpa move constructor. Token tidak menguji NRVO; ia menggunakan prvalue sejenis yang langsung membentuk result. Optional memperlihatkan lifetime Member bisa berakhir sebelum lifetime wrapper.
+
+##### Kredit dan batas sumber
+
+K49 — WG21 N4950 C++23 pinned n4950 4e4de1df8ee941255b653b61d0a62050b34cf8c9: [basic.tex](https://github.com/cplusplus/draft/blob/n4950/source/basic.tex) [basic.life], [basic.stc], [class.temporary]; [classes.tex](https://github.com/cplusplus/draft/blob/n4950/source/classes.tex) [class.ctor.general], [class.default.ctor], [class.copy.ctor], [class.copy.assign], [class.dtor], [class.base.init], [class.copy.elision]; [exceptions.tex](https://github.com/cplusplus/draft/blob/n4950/source/exceptions.tex) [except.ctor], [except.spec]; [declarations.tex](https://github.com/cplusplus/draft/blob/n4950/source/declarations.tex) [dcl.fct.def.default], [dcl.fct.def.delete], [dcl.init.ref]; [statements.tex](https://github.com/cplusplus/draft/blob/n4950/source/statements.tex) [stmt.return], [stmt.ranged]. Jaminan standard moved-from [lib-intro.tex](https://github.com/cplusplus/draft/blob/n4950/source/lib-intro.tex) [lib.types.movedfrom] dan unique_ptr [memory.tex](https://github.com/cplusplus/draft/blob/n4950/source/memory.tex) [unique.ptr.single.ctor] dibedakan dari custom type.
+
+K50 — [Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md) actual blob b4065b4d7ecb11d6e13b4e3738344452ccccc252: C.20, C.21, C.41, C.47, C.64, C.66. Pedoman rule-of-zero/five berbeda dari aturan standar. K51: halaman resmi PPP3 dan daftar slide tersedia, tetapi slide Ch2/7/8/12 berformat PPTX tidak dapat dibuka pada audit ini; tidak dijadikan rujukan isi. Contoh dan fixture asli, tidak mengeksekusi sengaja UB, tidak mengklaim CI sebelum bukti.
+
+#### Latihan bertahap
+
+1. Apa beda class dan object?
+2. Apa invariant BoundedCount?
+3. Apakah private otomatis menjamin invariant?
+4. Apa perbedaan default access class dan struct?
+5. Apa beda initialization dan assignment di constructor?
+6. Apa urutan inisialisasi member?
+7. Apakah urutan initializer list mengubahnya?
+8. Apa fungsi default member initializer?
+9. Apa dampak explicit converting constructor?
+10. Jika constructor kedua member melempar, apakah member pertama dihancurkan?
+11. Kapan destructor object utuh tidak berjalan pada konstruksi gagal?
+12. Apa kepanjangan RAII?
+13. Destruction urutan local a,b,c?
+14. Apakah destructor selalu membebaskan storage?
+15. Apa yang terjadi jika destructor noexcept membiarkan exception keluar?
+16. Sebutkan empat storage duration.
+17. Apakah storage sesuai ukuran selalu berarti T hidup?
+18. Optional disengaged memuat T hidup?
+19. Apa efek optional.reset()?
+20. Apakah pointer otomatis null setelah lifetime referent berakhir?
+21. Beda copy constructor dan assignment?
+22. Apakah menyalin `vector<int>` berbagi element storage biasa?
+23. Apakah menyalin shared_ptr menggandakan resource objek?
+24. Mengapa raw owning pointer default copy berisiko?
+25. Apakah std::move sendiri memindah resource?
+26. Apakah sumber moved-from masih hidup?
+27. Apa jaminan umum moved-from tipe standard library?
+28. Apa keadaan unique_ptr sumber setelah move construction biasa?
+29. Apa risiko pointer dipindah tetapi size tetap nonzero?
+30. Apa rule of zero?
+31. Apa lima operasi rule of five?
+32. Apakah rule of five mengharuskan semua copy/move tersedia?
+33. Apa dampak constructor berparameter pada default constructor implicit?
+34. Apa dampak deklarasi destructor custom/default pada implicit move?
+35. Apakah is_move_constructible true membuktikan ada move constructor?
+36. Apa beda defaulted dan user-provided?
+37. Mengapa Token create() dapat valid meskipun copy/move deleted?
+38. Apakah NRVO wajib?
+39. Apakah return std::move(local) selalu membantu?
+40. Apakah string_view memperpanjang lifetime string?
+41. Kapan temporary biasanya dihancurkan?
+42. Apakah lifetime extension diteruskan melalui return reference?
+43. Apakah membaca pointer dangling aman jika alamat masih sama?
+44. Bagaimana memeriksa invariant Counter saat add gagal?
+45. Mengapa fixture tidak menguji jumlah copy pada NRVO?
+46. Apakah object class dapat memiliki storage static tetapi lifetime belum mulai?
+47. Mengapa object parameter harus valid selama pemakaian reference?
+48. Apa yang dapat menginvalidasi iterator vector?
+49. Apakah noexcept move harus selalu dipaksakan?
+50. Apa tujuan penggunaan RAII untuk partial construction?
+
+#### Evaluasi mandiri
+
+1. Rancang invariant class Range dengan lower dan upper serta kontrak constructor bila lower melebihi upper.
+2. Tentukan urutan construction/destruction Pair, termasuk jika second melempar.
+3. Bedakan storage dan lifetime pada `optional<Member>` emplace/reset.
+4. Jelaskan copy independence Record dan mengapa shared_ptr berbeda.
+5. Rancang moved-from invariant untuk class yang menyimpan unique_ptr dan ukuran.
+6. Kenapa CopyOnly dalam fixture is_move_constructible true, tetapi penjumlahan counter copy terjadi?
+7. Bandingkan destructor =default user-declared dengan tidak mendeklarasikan destructor dalam konteks implicit move.
+8. Mengapa guaranteed prvalue result berbeda dari NRVO named local?
+9. Jelaskan semantik lifetime const string& terikat temporary langsung dan melalui identity returning reference.
+10. Susun tiga uji invariant untuk Counter bound=5, termasuk kegagalan, serta pembuktian tidak overflow.
+
+#### Pembahasan latihan
+
+1. Class tipe, object instance dengan identitas/lifetime.
+2. 0 sampai limit, inklusif.
+3. Tidak; operasi publik masih harus menjaga kontrak.
+4. Class private, struct public; juga default base access terkait.
+5. Initialization membangun awal, assignment mengganti keadaan setelah ada.
+6. Sesuai urutan deklarasi member, setelah base terkait.
+7. Tidak.
+8. Nilai awal jika constructor tidak menyediakan initializer member sendiri.
+9. Membatasi implicit conversion, direct-init tetap mungkin.
+10. Ya jika first selesai dibangun.
+11. Pada kegagalan konstruksi nondelegating sebelum object utuh selesai; pengecualian delegating dibahas.
+12. Resource Acquisition Is Initialization.
+13. c,b,a.
+14. Tidak; destructor dan pelepasan storage berbeda.
+15. Terminate.
+16. Automatic, static, thread, dynamic.
+17. Tidak; perlu aturan lifetime dan inisialisasi.
+18. Tidak, T belum hidup di wrapper disengaged.
+19. Mengakhiri lifetime nilai T jika ada, wrapper tetap hidup.
+20. Tidak.
+21. Constructor membentuk object baru, assignment mengubah object yang sudah hidup.
+22. Tidak untuk vector nilai biasa yang disalin.
+23. Tidak, pemilik bersama atas resource sama.
+24. Pointer alamat sama disalin, dua pemilik dapat melepas resource yang sama.
+25. Tidak, hanya cast kategori.
+26. Ya sampai lifetime berakhir.
+27. Valid but unspecified kecuali jaminan spesifik.
+28. Tidak memiliki pointer yang baru dipindahkan.
+29. Invariant resource-size tidak konsisten.
+30. Serahkan pengelolaan lifecycle pada member RAII, hindari custom special members bila cocok.
+31. Destructor, copy ctor/assign, move ctor/assign.
+32. Tidak; review dan delete operasi yang tidak diizinkan.
+33. Menekan deklarasi implicit default ctor.
+34. Menekan implicit move ctor/assign sesuai kondisi, bahkan jika =default.
+35. Tidak; copy const& mungkin menerima rvalue.
+36. Explicit default pada deklarasi pertama tidak user-provided, walaupun user-declared.
+37. C++17 prvalue sejenis langsung menginisialisasi result, destructor harus sah.
+38. Tidak.
+39. Tidak; dapat mencegah NRVO.
+40. Tidak.
+41. Pada akhir full-expression terkait kecuali extension khusus.
+42. Tidak otomatis.
+43. Tidak; UB dapat tampak normal.
+44. Nilai count sebelum dan sesudah harus sama apabila add menolak.
+45. Karena NRVO diizinkan bukan wajib.
+46. Ya; ketersediaan storage dan initialization/lifetime adalah konsep berbeda.
+47. Reference tidak memperpanjang semua lifetime pemilik.
+48. Reallocation, erase dan operasi lain sesuai invalidation rules.
+49. Tidak; hanya jika benar-benar memenuhi non-throwing contract.
+50. Member RAII yang selesai dibuat dihancurkan saat pembangunan berikutnya gagal.
+
+#### Pembahasan evaluasi
+
+1. Invariant lower tidak melebihi upper. Constructor memeriksa input dan menolak via exception sebelum object dianggap siap; hindari keadaan setengah valid yang dapat diamati.
+2. first dibangun, second dibangun; normal destructor menghancurkan second lalu first. Jika second melempar saat construction, second belum selesai, first dihancurkan; Pair utuh tidak selesai.
+3. Wrapper menyimpan area potensial untuk Member. emplace memulai lifetime Member, reset menghancurkannya. Wrapper masih hidup sehingga emplace dapat dilakukan lagi. Reference lama tidak boleh dipakai tanpa memenuhi aturan lifetime baru.
+4. Vector member copy memberi element independen, sehingga perubahan b tidak mengubah a. shared_ptr copy menambah pemilik atas object yang sama, sehingga perubahan pointee dapat diamati melalui pemilik lain.
+5. Jika pointer null, ukuran 0; jika pointer nonnull, ukuran sesuai resource. Move transfer pointer/size ke tujuan, set ukuran sumber 0, pertahankan sumber null. Default move memberwise belum tentu menjaga invariant ini.
+6. Trait menguji konstruksi dari rvalue, bukan tipe constructor terpilih. Copy ctor const& menerima xvalue. Karena custom copy menekan implicit move, copy dipilih, counter menjadi satu.
+7. User-declared destructor, bahkan =default, salah satu kondisi yang menekan implicit move. Tanpa deklarasi dan tanpa kondisi penekan lain, move dapat implicit-declared, tergantung kelayakan member. Copy tidak otomatis hilang.
+8. Result prvalue same-type tidak memerlukan object sumber terpisah; named local eligible NRVO hanya izin optimasi. Tanpa NRVO masih harus ada operasi yang valid menurut aturan.
+9. Binding langsung ke temporary string memperpanjang lifetime lokal sesuai aturan. Temporary argument identity bertahan sampai akhir full-expression panggilan; returning reference tidak memperpanjang lagi, sehingga reference dapat dangling.
+10. Dari 0, add(3) sukses count=3; add(4) gagal count tetap 3; add(2) sukses count=5. Karena limit-count berada 0..5, n hanya diterima jika 0≤n≤limit-count, maka count+n ≤limit, tidak overflow.
+
+### Bab 5.1 A — Kepemilikan, RAII dan pemulihan kegagalan
+
+Kita akan melihat siapa yang mempunyai kewajiban melepaskan suatu resource, kapan kewajiban itu berpindah, dan apa yang terjadi saat fungsi gagal.
+
+Resource berarti sesuatu yang diperoleh dan harus dilepaskan mengikuti aturan tertentu. Contohnya memori dinamis, file terbuka, dan lock. Pointer yang dapat digunakan belum tentu merupakan pemilik resource.
+
+#### CPW05.01 — RAII dan siklus hidup resource
+
+RAII adalah singkatan *Resource Acquisition Is Initialization*. Gagasannya menghubungkan kepemilikan resource dengan umur objek pengelola.
+
+Konstruktor atau factory memperoleh resource dan memastikan pengelola mulai hidup dalam keadaan sah. Destruktor melepaskan resource bila pengelola masih memilikinya.
+
+Objek lokal dengan automatic storage duration yang telah berhasil dikonstruksi akan dihancurkan ketika keluar dari lingkup secara normal. Ketika exception merambat menuju handler melalui stack unwinding, objek lokal terkait yang telah dikonstruksi juga dihancurkan dengan urutan kebalikan dari penyelesaian konstruksi.
+
+Contoh sederhana ialah `std::lock_guard<std::mutex>`. Lock diperoleh ketika guard dibuat dan dilepaskan saat guard dihancurkan. Tidak perlu menambahkan unlock manual pada setiap return.
+
+RAII tidak menjanjikan destruktor dijalankan pada semua kemungkinan penghentian proses. `std::abort`, penghentian paksa, atau beberapa situasi `std::terminate` tidak memberikan jaminan unwinding penuh.
+
+##### Konstruksi gagal
+
+Jika konstruktor objek biasa gagal, destruktor objek lengkap yang tidak selesai dibangun tidak dijalankan. Base dan member yang telah selesai dikonstruksi dihancurkan sesuai aturan unwinding.
+
+Karena itu, member pengelola resource harus sudah memiliki resource-nya sebelum operasi lain yang dapat gagal dilakukan. Member `std::unique_ptr` yang dibangun dengan benar membantu memenuhi syarat ini.
+
+#### CPW05.02 — Unique ownership dengan unique_ptr
+
+`std::unique_ptr<T>` adalah pengelola yang memegang kepemilikan unik. Header-nya `<memory>`.
+
+```cpp
+auto p = std::make_unique<int>(17);
+auto q = std::move(p);
+```
+
+Baris pertama membuat int dengan nilai 17. Baris kedua memindahkan kepemilikan kepada q. Sesudah move construction ini, p kosong.
+
+`std::move` sendiri bukan operasi pemindahan resource. Ia menyajikan argumen sebagai rvalue yang memungkinkan move constructor atau move assignment dipilih.
+
+Core operation:
+
+- `get()` mengambil pointer pinjaman; tidak memindahkan kepemilikan.
+- `reset()` melepaskan resource lama, dan bila diberikan pointer baru, mengelolanya.
+- `release()` mengembalikan pointer tanpa menghapus objek dan mengosongkan pengelola. Penerima menjadi bertanggung jawab atas pelepasan.
+- `*p` dan `p->member` mensyaratkan pointer dapat dipakai dan tidak kosong.
+
+Jangan pernah mengadopsi pointer `p.get()` ke unique_ptr lain. Dua pengelola akan merasa berhak menghancurkan objek yang sama.
+
+Untuk array dinamis, `std::make_unique<T[]>(n)` menggunakan bentuk array. Jangan mencampurkan pasangan alokasi array dengan delete objek tunggal.
+
+#### CPW05.03 — Shared ownership dengan shared_ptr
+
+`std::shared_ptr<T>` menyatakan kepemilikan bersama. Resource terkait dilepaskan ketika pemilik kuat terakhir berakhir.
+
+```cpp
+auto a = std::make_shared<int>(9);
+auto b = a;
+a.reset();
+```
+
+b masih memiliki objek yang berisi 9. Mengosongkan a tidak menghapus objek selama b masih memiliki bagian kepemilikan.
+
+Secara konseptual kepemilikan diwakili oleh control block, yaitu informasi pengelolaan bersama. Jangan menyatukan konsep pointer yang disimpan dengan identitas kepemilikan. Konstruktor aliasing, misalnya, dapat menghasilkan shared_ptr yang menunjukkan subobjek tetapi berbagi kepemilikan objek lain.
+
+Membuat dua shared_ptr independen dari raw pointer yang sama bukan membuatnya berbagi control block. Cara itu berbahaya. Salin shared_ptr yang ada atau buat dengan factory yang sesuai.
+
+`use_count()` dapat membantu ilustrasi single-threaded, tetapi bukan dasar sinkronisasi untuk menganggap akses ke objek pasti eksklusif. Berbagi umur objek bukan berarti objeknya bebas data race.
+
+`make_shared` biasanya mengurangi kebutuhan alokasi terpisah, tetapi tidak menjamin ukuran control block tertentu atau waktu tetap. Pemilik objek terakhir dan pelepasan seluruh penyimpanan control block juga bisa berbeda apabila masih ada weak_ptr.
+
+#### CPW05.04 — Weak_ptr dan siklus kepemilikan
+
+Gambarkan kepemilikan kuat sebagai graf. Sisi A ke B berarti A mempertahankan umur B melalui shared_ptr.
+
+Jika A dan B masing-masing memiliki satu referensi kuat ke yang lain, menghapus seluruh pemilik eksternal tidak otomatis menghancurkan keduanya. Masing-masing masih memiliki pemilik dari siklus.
+
+`std::weak_ptr<T>` mencatat hubungan terhadap kepemilikan bersama tanpa mempertahankan objek melalui kepemilikan kuat. Panggilan `lock()` secara atomik mencoba memperoleh shared_ptr jika objek masih hidup.
+
+Gunakan pola ini:
+
+```cpp
+if (auto kept = observer.lock()) {
+    // Gunakan objek melalui kept selama diperlukan.
+}
+```
+
+Memeriksa `expired()` lalu dereferensi raw pointer bukan pengganti lock. Dalam konteks konkuren, keadaan dapat berubah di antara dua langkah.
+
+Dalam graf keluarga sederhana, orangtua dapat memiliki anak, sedangkan anak mengamati orangtua melalui weak_ptr. Dengan demikian hubungan kembali tidak mempertahankan seluruh siklus.
+
+Weak_ptr tidak cocok untuk mengamati resource yang dimiliki unique_ptr tanpa pengaturan lain; ia terkait sistem kepemilikan shared_ptr.
+
+#### CPW05.05 — Pinjaman dan view yang tidak memiliki resource
+
+Pointer T* dapat mewakili alamat atau pinjaman. Referensi T& dapat menyatakan kebutuhan objek yang ada. Pilihan ini tidak memberikan jaminan umur secara otomatis.
+
+`std::span<T>` mewakili rentang kontigu tanpa mengambil kepemilikan penyimpanan. `std::string_view` mengamati urutan karakter tanpa menyalinnya.
+
+Jika pemilik mati, view dapat menggantung (*dangling*). Jika vector melakukan realokasi, span lama yang merujuk elemen vector juga menjadi invalid.
+
+Bahkan view yang bertipe const tidak memperpanjang umur resource. Const membatasi operasi melalui jalur akses itu, bukan membuat penyimpanan abadi.
+
+Tulis kontrak API secara eksplisit. Misalnya `int sum(std::span<const int>)` meminjam rentang selama fungsi berlangsung, dengan prasyarat seluruh elemennya hidup dan dapat dibaca.
+
+Jangan menyimpan parameter view untuk digunakan kelak jika pemilik tidak menjamin umur yang cukup.
+
+#### CPW05.06 — Deleter dan pengelola resource khusus
+
+*Deleter* adalah operasi pelepasan yang digunakan pengelola. Default deleter unique_ptr menggunakan delete sesuai bentuk tipe. Resource lain membutuhkan pasangan yang berbeda.
+
+File C yang dibuka dengan fopen harus ditutup dengan fclose, bukan delete. Memori yang berasal dari malloc dilepaskan dengan free, bukan delete. Jangan mencampur keluarga alokasi.
+
+Kita dapat memberi unique_ptr tipe deleter khusus:
+
+```cpp
+struct Closer {
+    void operator()(FILE* p) const noexcept {
+        if (p) std::fclose(p);
+    }
+};
+```
+
+Potongan ini hanya ilustrasi. Ia memerlukan header `<cstdio>` dan penanganan pembukaan gagal.
+
+Jika kegagalan penutupan file penting untuk integritas data, kontrak dapat menyediakan metode close eksplisit yang melaporkan status. Destruktor tetap melaksanakan cleanup yang tidak melempar. Jangan menganggap keberhasilan cleanup terbukti hanya karena fungsi close dipanggil.
+
+Untuk unique_ptr, perilaku tidak terdefinisi apabila deleter pada destruktornya melempar. Karena itu deleter harus memenuhi kontrak tanpa exception, bukan sekadar diberi label noexcept lalu diasumsikan benar.
+
+State yang dipakai deleter juga harus hidup hingga pemanggilan terakhir.
+
+#### CPW05.07 — Jaminan exception safety
+
+Jaminan ini berbicara tentang kondisi sistem jika operasi gagal.
+
+- **Basic guarantee:** invariant tetap berlaku dan tidak terjadi kebocoran resource, tetapi keadaan dapat berubah.
+- **Strong guarantee:** bila gagal, keadaan teramati dalam kontrak operasi tidak berubah.
+- **No-throw guarantee:** operasi tidak keluar dengan exception; dapat melaporkan kegagalan melalui mekanisme lain jika kontraknya mengizinkan.
+
+No-throw bukan berarti setiap operasi sukses. `noexcept` adalah exception specification bahasa. Bila exception keluar dari batas fungsi noexcept, mekanisme terminasi berlaku. Ini bukan cara mengubah operasi yang gagal menjadi aman.
+
+##### Prepare lalu commit
+
+Misalkan objek memiliki vector bilangan. Kita ingin mengganti isinya berdasarkan data baru. Membangun vector kandidat di luar state aktif memungkinkan seluruh alokasi dan konstruksi yang dapat gagal terjadi sebelum commit.
+
+Jika kandidat sukses, swap yang memenuhi syarat noexcept dapat menukar state aktif dengan kandidat. Kandidat kemudian menghancurkan state lama.
+
+Argumen strong guarantee berlaku jika pembangunan calon tidak mengubah state aktif, semua perubahan yang masuk kontrak dilakukan pada commit yang tidak gagal, dan cleanup kandidat benar.
+
+Output log atau efek luar yang sudah dikirim sebelum kandidat gagal tidak otomatis dibatalkan. Selalu nyatakan lingkup jaminan.
+
+#### CPW05.08 — Kepemilikan dalam bentuk API
+
+Tipe parameter dan hasil memberi petunjuk siapa yang menjaga umur resource.
+
+| Bentuk parameter | Kontrak yang lazim |
+|---|---|
+| const T& | pinjam untuk dibaca |
+| T& | pinjam untuk diubah |
+| T* | pinjam, dapat null jika kontrak mengizinkan |
+| unique_ptr<T> by value | fungsi menerima kepemilikan |
+| unique_ptr<T>& | fungsi dapat mengganti pemilik |
+| shared_ptr<T> by value | fungsi memperoleh bagian kepemilikan |
+| weak_ptr<T> | pengamat atas kepemilikan bersama |
+
+Ini konvensi desain, bukan aturan otomatis bahwa pointer selalu pinjaman.
+
+Untuk penyerahan unique_ptr, gunakan move secara eksplisit di pemanggil. Bila fungsi menerima unique_ptr by value lalu gagal sesudah kepemilikan dipindah, parameter lokal dapat dihancurkan saat unwinding. Jangan berasumsi pemanggil tetap memiliki resource-nya setelah exception.
+
+Jika kontrak harus memberikan kembali resource saat gagal, rancangkan outcome yang menyimpan kepemilikan atau gunakan prepare lalu commit yang sesuai.
+
+#### CPW05.09 — Kegagalan alokasi dan cleanup parsial
+
+Alokasi dan konstruksi adalah tindakan berbeda. `std::allocator<T>::allocate(n)` memperoleh storage sesuai aturan allocator; ia tidak memulai umur semua elemen T di dalam storage itu. Konstruksi elemen adalah langkah lain.
+
+Allocator standar dapat melempar bad_alloc apabila storage tidak dapat diperoleh, atau bad_array_new_length untuk ukuran yang melanggar batasnya.
+
+Jika melakukan konstruksi beberapa elemen secara manual, kode harus mencatat berapa yang selesai dikonstruksi. Bila elemen keempat gagal, hancurkan tiga elemen yang telah selesai secara terbalik, lalu lepaskan storage melalui pasangan allocator yang tepat.
+
+Untuk pekerjaan sehari-hari, lebih baik serahkan ini kepada kontainer standar. Implementasi allocator manual memerlukan pemahaman syarat ukuran, alignment dan lifetime.
+
+Kegagalan harus diuji tanpa mencoba menghabiskan memori mesin. Suntikkan failure yang deterministik melalui konstruktor atau allocator uji.
+
+##### Fixture: ownership dan pembuktian cleanup
+
+Contoh berikut menggunakan resource uji berupa objek heap kecil dan penghitung destruktor. Tidak membutuhkan file, jaringan, atau input.
+
+<!-- cxx20-test: cpw05-raii-ownership-cleanup -->
+```cpp
+#include <cassert>
+#include <memory>
+#include <stdexcept>
+#include <vector>
+#include <utility>
+
+struct Resource {
+    int* released;
+    explicit Resource(int& n) : released(&n) {}
+    ~Resource() noexcept { ++*released; }
+};
+
+struct HalfBuilt {
+    std::unique_ptr<Resource> first;
+    explicit HalfBuilt(int& n)
+        : first(std::make_unique<Resource>(n)) {
+        throw std::runtime_error("injected failure");
+    }
+};
+
+struct Node {
+    std::shared_ptr<Node> child;
+    std::weak_ptr<Node> parent;
+};
+
+struct CountDelete {
+    int* calls;
+    void operator()(int* p) const noexcept {
+        ++*calls;
+        delete p;
+    }
+};
+
+void replace(std::vector<int>& active, bool fail) {
+    std::vector<int> candidate{9, 4};
+    if (fail) throw std::runtime_error("before commit");
+    active.swap(candidate);
+}
+
+int main() {
+    int released = 0;
+    try {
+        HalfBuilt t(released);
+        assert(false);
+    } catch (const std::runtime_error&) {
+        assert(released == 1);
+    }
+
+    {
+        auto p = std::make_unique<Resource>(released);
+        auto q = std::move(p);
+        assert(!p && q);
+    }
+    assert(released == 2);
+
+    int calls = 0;
+    {
+        std::unique_ptr<int, CountDelete> p(new int(7), CountDelete{&calls});
+        assert(*p == 7);
+        p.reset();
+        assert(calls == 1);
+    }
+    assert(calls == 1);
+
+    std::weak_ptr<Node> observer;
+    {
+        auto root = std::make_shared<Node>();
+        root->child = std::make_shared<Node>();
+        root->child->parent = root;
+        observer = root;
+        assert(root->child->parent.lock() == root);
+    }
+    assert(observer.expired());
+    assert(!observer.lock());
+
+    std::vector<int> active{1, 2};
+    try {
+        replace(active, true);
+        assert(false);
+    } catch (const std::runtime_error&) {
+        assert((active == std::vector<int>{1, 2}));
+    }
+    replace(active, false);
+    assert((active == std::vector<int>{9, 4}));
+}
+```
+
+Suntikan exception berada setelah first berhasil dikonstruksi, sebelum HalfBuilt selesai. Pengujian membuktikan exact cleanup pada contoh itu. Uji vector memeriksa keadaan yang dipertahankan, bukan sekadar bahwa exception tertangkap. Ini belum merupakan bukti seluruh skenario allocator failure atau kegagalan proses.
+
+#### Latihan bertahap
+
+1. Apa kepanjangan RAII?
+2. Sebutkan resource selain memori.
+3. Kapan pengelola lokal normal dihancurkan?
+4. Apakah objek lengkap selalu dihancurkan bila konstruktornya gagal?
+5. Apa yang terjadi pada member yang selesai dibangun sebelum konstruktor gagal?
+6. Apakah abort menjamin semua destruktor lokal dipanggil?
+7. Apa perbedaan unique_ptr dengan raw pointer pinjaman?
+8. Apa hasil move construction unique_ptr bagi sumber?
+9. Apakah std::move sendiri menghapus objek?
+10. Apa fungsi get?
+11. Apa fungsi reset tanpa parameter?
+12. Apa fungsi release?
+13. Mengapa mengadopsi get() ke unique_ptr kedua salah?
+14. Apa bentuk pemilik array yang sesuai?
+15. a adalah shared_ptr lalu b=a. Berapa pemilik kuat dalam model tanpa pemilik lain?
+16. Jika a.reset(), apakah b tetap valid?
+17. Kapan resource shared dilepaskan?
+18. Apakah membuat shared_ptr kedua dari raw pointer yang sama menjamin berbagi kepemilikan?
+19. Apakah use_count() membuktikan akses concurrent aman?
+20. Apa masalah siklus strong ownership?
+21. Apa beda weak_ptr dan shared_ptr?
+22. Apa hasil lock jika sudah expired?
+23. Apa hasil lock jika memperoleh pemilik yang masih hidup?
+24. Apakah weak_ptr menahan umur resource sebagai pemilik kuat?
+25. Apa yang dimiliki span atas vector?
+26. Kapan view dapat menggantung?
+27. Apakah const string_view memperpanjang umur string?
+28. Mengapa view yang disimpan perlu kontrak umur?
+29. Pasangan pelepasan malloc apa?
+30. Pasangan pelepasan fopen apa?
+31. Bolehkah deleter unique_ptr melempar saat destruksi?
+32. Apa arti basic guarantee?
+33. Apa arti strong guarantee?
+34. Apa arti no-throw guarantee?
+35. Apakah noexcept berarti operasi selalu sukses?
+36. Parameter apa yang cocok untuk transfer unique ownership?
+37. Parameter apa yang cukup untuk pembacaan objek wajib ada selama pemanggilan?
+38. Apakah allocator::allocate membangun semua elemen?
+39. Jika tiga dari lima elemen telah dikonstruksi lalu gagal, berapa elemen harus dihancurkan?
+40. Mengapa menggunakan suntikan kegagalan deterministik daripada menghabiskan RAM?
+
+#### Pembahasan latihan
+
+1. Resource Acquisition Is Initialization.
+2. File atau lock.
+3. Pada akhir umur, misalnya keluar scope.
+4. Tidak, jika konstruksi objek biasa tidak selesai.
+5. Member yang sudah selesai dikonstruksi dihancurkan sesuai aturan unwinding.
+6. Tidak.
+7. Unique_ptr mengelola pelepasan; pointer pinjaman tidak.
+8. Sumber menjadi kosong.
+9. Tidak. Pemilihan move operation yang melakukan transfer.
+10. Mengamati pointer yang disimpan tanpa mengambil kepemilikan.
+11. Mengosongkan dan melepas resource lama jika ada.
+12. Mengambil pointer dan mengosongkan pemilik tanpa melepaskan resource.
+13. Membuat dua pemilik unik dari resource sama.
+14. unique_ptr<T[]> atau make_unique<T[]>(n).
+15. Dua.
+16. Ya.
+17. Ketika pemilik kuat terakhir berakhir.
+18. Tidak, dapat membentuk dua control block terpisah.
+19. Tidak, umur dan data-race safety merupakan kontrak berbeda.
+20. Pemilik saling mempertahankan hidup setelah pemilik eksternal hilang.
+21. Weak_ptr mengamati kepemilikan tanpa memegang strong ownership.
+22. shared_ptr kosong.
+23. Shared_ptr yang sementara mempertahankan objek hidup.
+24. Tidak.
+25. Span meminjam rentang, tidak memiliki penyimpanannya.
+26. Jika storage mati atau menjadi invalid melalui perubahan pemilik.
+27. Tidak.
+28. Agar akses berikutnya masih menunjuk objek hidup yang valid.
+29. free.
+30. fclose.
+31. Tidak; kontrak destruktornya dilanggar.
+32. Invariant terjaga dan resource tidak bocor, walau state dapat berubah.
+33. State teramati yang dijanjikan tetap sama jika gagal.
+34. Operasi tidak keluar melalui exception.
+35. Tidak.
+36. unique_ptr<T> by value.
+37. const T&.
+38. Tidak, elemen perlu konstruksi.
+39. Tiga elemen, dalam urutan terbalik, lalu lepaskan storage.
+40. Kegagalan dapat diulang dengan aman dan hasil cleanup terukur.
+
+#### Evaluasi mandiri
+
+1. Objek memiliki member unique_ptr yang dibangun sukses, kemudian konstruktor melempar. Jelaskan cleanup lengkap.
+2. p memiliki int 8, q dibuat melalui move p. Jelaskan state dan tindakan destruksi yang terjadi.
+3. Dua pemanggil memerlukan resource setelah fungsi pembuatnya kembali. Bandingkan return unique_ptr dengan shared_ptr untuk kebutuhan ini.
+4. Graf root memiliki child kuat, child menyimpan parent kuat. Jelaskan masalah ketika root eksternal direset, lalu desain perbaikannya.
+5. Fungsi mengembalikan string_view dari string lokal. Apa yang salah? Usulkan alternatif.
+6. Saat custom deleter memerlukan state berupa pointer ke penghitung lokal, apa invariant umurnya?
+7. Buat argumen strong guarantee untuk prepare lalu swap vector default allocator.
+8. Sebuah operasi menulis output eksternal sebelum konstruksi kandidat gagal. Apakah strong guarantee seluruh efek sudah dipenuhi?
+9. Fungsi menerima unique_ptr by value, lalu melempar. Apakah pemanggil pasti masih memiliki objek?
+10. Jelaskan prosedur cleanup manual apabila konstruktor elemen ketiga gagal setelah alokasi storage untuk lima elemen.
+
+#### Pembahasan evaluasi
+
+**1.** Destruktor objek lengkap tidak digunakan karena belum selesai. Member unique_ptr telah dikonstruksi, sehingga dihancurkan pada unwinding menuju handler. Resource dikeluarkan satu kali oleh deleter; storage objek yang dialokasikan melalui new-expression ditangani sesuai aturan konstruksi gagal.
+
+**2.** q menjadi pemilik int 8, p kosong. Akhir umur p tidak melepaskan int; akhir umur q melepaskannya tepat sekali jika tidak ditransfer lagi.
+
+**3.** Unique_ptr dapat diberikan kepada satu penerima, sementara penerima lain meminjam dengan batas umur. Jika kedua pemanggil benar-benar harus menjaga umur secara independen, shared_ptr menyatakan kepemilikan tersebut. Jangan menambahkan reference counting bila tidak diperlukan.
+
+**4.** Child mempertahankan root dan root mempertahankan child, sehingga reset eksternal belum membuat hitungan keduanya nol. Jadikan parent weak_ptr; root menjadi pemilik kuat child, child memperoleh parent melalui lock hanya selama diperlukan.
+
+**5.** String lokal mati saat fungsi kembali; string_view tetap merujuk penyimpanan yang sudah tidak valid. Kembalikan string yang memiliki storage, atau terima string milik pemanggil dan dokumentasikan view hanya valid selama pemilik mempertahankan storage.
+
+**6.** Penghitung harus hidup hingga seluruh deleter terkait selesai dipanggil. Letakkan pengelola di dalam scope yang lebih pendek daripada penghitung, atau berikan state deleter yang memiliki umur sendiri.
+
+**7.** Semua alokasi atau pengisian yang mungkin gagal dilakukan pada kandidat. State aktif tidak berubah sampai kandidat siap. Dengan allocator default yang kompatibel, swap tidak melempar. Jika fase persiapan gagal, destruktor kandidat membersihkan resource tanpa mengubah state aktif. Jika sukses, commit menukar isi; objek kandidat kemudian memiliki state lama untuk dihancurkan.
+
+**8.** Tidak untuk lingkup efek eksternal. Output yang sudah dikirim tidak dikembalikan oleh penghancuran kandidat. Jaminan bisa dibatasi pada state in-memory, atau perlu mekanisme staging sebelum efek dipublikasikan.
+
+**9.** Tidak. Parameter menerima kepemilikan melalui move. Saat unwinding, parameter atau owner yang menerima transfer dapat dihancurkan. Jika pemanggil harus memperoleh resource kembali, kontrak khusus perlu dirancang.
+
+**10.** Catat jumlah elemen yang selesai dibangun, yakni dua. Jangan menghancurkan elemen ketiga yang konstruksinya gagal sebagai objek lengkap. Hancurkan elemen kedua lalu pertama, kemudian deallocate storage dengan allocator dan ukuran yang sesuai.
+
+#### Jejak sumber dan batas
+
+- **K49** WG21 N4950, C++23 working draft, snapshot `4e4de1df8ee941255b653b61d0a62050b34cf8c9`: [memory.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/memory.tex), blob `4b01ba40068f505649ef345350c434135e354f70`, [unique.ptr], [unique.ptr.single.ctor], [unique.ptr.single.dtor], [unique.ptr.single.modifiers], [util.smartptr.shared.general], [util.smartptr.shared.dest], [util.smartptr.weak.obs], [allocator.members]. [exceptions.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/exceptions.tex), blob `f7ce5ae44c3cbc3d6f420f36942dfc5332f395cc`, [except.ctor], [except.spec], [except.terminate]. Ini sumber normatif untuk model operasi yang dipilih, bukan klaim seluruh draft telah dibaca.
+- **K50** [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), R.1, R.23, R.24 dan ringkasan R.20–R.37; C.35–36. Pedoman desain, bukan aturan bahasa normatif.
+- **K51** Stroustrup, [A Tour of C++, ed. 3, Ch12 sample](https://www.stroustrup.com/tour3-12-Cont.pdf), §12.7 pp167–168 membahas alasan pemilihan allocator; contoh performa sumber tidak digeneralisasi menjadi jaminan. Tidak mengklaim membaca bab ownership yang tidak diterbitkan dalam sample.
+
+Bahasa contoh C++20. Semua kode dan latihan orisinal; pengujian tidak mengeksekusi UB. Contoh tidak menggantikan pemeriksaan syarat khusus allocator, konkurensi, atau resource OS lain.
+
+### Bab 6.1 A — Polimorfisme, hierarki dan komposisi objek
+
+Kita mempelajari bagaimana suatu tipe menjaga invariant dan bagaimana beberapa tipe dapat memenuhi kontrak operasi yang sama. Hierarki bukan tujuan. Ia hanya salah satu sarana untuk menyatakan desain.
+
+#### CPW06.01 — Enkapsulasi dan representasi
+
+*Encapsulation* berarti membungkus. Dalam class, kita dapat memisahkan antarmuka luar dari representasi internal.
+
+Misalkan tipe Battery menyimpan jumlah energi integer antara 0 dan 100. Invariant-nya:
+
+```math
+0\leq\mathrm{charge}\leq100.
+```
+
+Jika field bebas ditulis oleh semua kode, sulit mempertahankan invariant. Dengan private field, constructor dapat memastikan nilai awal valid dan metode dapat membatasi pembaruan.
+
+Private bukan mekanisme keamanan terhadap semua akses memori. Ia merupakan aturan akses nama dalam bahasa; member dan friend tertentu memiliki akses. Mengekspos referensi mutable terhadap field dapat merusak tujuan enkapsulasi.
+
+Class yang memiliki invariant harus menjelaskan kapan ia berlaku. Destruksi atau fase sementara dapat mempunyai keadaan khusus yang tidak dapat digunakan sebagai objek lengkap.
+
+C++ `struct` dan `class` mempunyai mekanisme class yang sama; perbedaan default utamanya adalah akses member dan base class: public untuk struct, private untuk class. Pilih berdasarkan antarmuka yang memang ingin diungkapkan.
+
+#### CPW06.02 — Virtual dispatch dan tipe dinamis
+
+*Polymorphism* berasal dari Yunani *poly* (banyak) dan *morphe* (bentuk).
+
+Dalam polimorfisme runtime, antarmuka yang sama dapat mengarah ke implementasi berbeda berdasarkan objek aktual.
+
+Jika `Device& d` merujuk suatu objek `Sensor`, tipe statis ekspresi d adalah Device. Tipe objek aktual yang lengkap adalah Sensor. Pada pemanggilan virtual yang tidak dikualifikasi secara eksplisit dan di luar fase khusus konstruksi/destruksi, pemilihan final overrider mengikuti tipe dinamis.
+
+Contoh potongan deklarasi:
+
+```cpp
+struct Device {
+    virtual int read() const = 0;
+    virtual ~Device() = default;
+};
+struct Sensor : Device {
+    int read() const override { return 28; }
+};
+```
+
+Melalui referensi Device yang menunjuk Sensor, `d.read()` menghasilkan 28.
+
+Vtable dan vptr adalah teknik implementasi umum. Standar menentukan perilaku virtual, tidak menentukan ukuran tabel, letak vptr, atau representasi ABI universal.
+
+Pemanggilan nonvirtual dipilih menurut aturan resolusi nama dan overload, bukan virtual dispatch. Bahkan saat fungsi virtual, argumen default dipilih dari deklarasi yang terlihat pada tipe statis. Hindari argumen default yang berbeda untuk override.
+
+#### CPW06.03 — Antarmuka abstrak
+
+*Abstract* berarti menarik keluar detail yang tidak diperlukan. Sebuah abstract class memiliki paling sedikit satu virtual function yang final overrider-nya pure. Notasi pure virtual adalah `= 0` pada deklarasi.
+
+Base abstrak tidak dapat dibuat sebagai objek lengkap. Ia tetap dapat muncul sebagai subobjek dalam tipe turunan konkret ketika semua kewajiban pure virtual telah terpenuhi.
+
+Antarmuka abstrak kecil memisahkan apa yang dijanjikan dari bagaimana implementasi bekerja.
+
+Misalnya pengukur memiliki `measure() const` yang mengembalikan nilai pada satuan yang telah ditetapkan. Kita dapat memiliki pengukur nyata dan pengukur uji yang mengembalikan data deterministik.
+
+Nama metode dan jenis return tidak cukup menjadi kontrak. Dokumentasikan domain, satuan, efek, kondisi gagal, dan umur objek.
+
+Pure virtual tidak selalu berarti fungsi tidak boleh memiliki definisi. Definisi di luar class dapat tersedia untuk kasus yang diperbolehkan, misalnya pemanggilan berkualifikasi. Pure virtual destructor yang dinyatakan pure tetap memerlukan definisi apabila dibutuhkan untuk penghancuran objek turunan.
+
+#### CPW06.04 — Override, final dan penghancuran polimorfik
+
+Gunakan `override` ketika suatu member benar-benar dimaksudkan menggantikan virtual function base. Jika tanda tangan tidak cocok, program ill-formed.
+
+Misalkan base mendeklarasikan `int read() const` virtual. Turunan yang memiliki `int read()` tanpa const tidak menggantikan deklarasi tersebut. Dengan override, compiler dapat menunjukkan kesalahan.
+
+`final` pada fungsi virtual melarang penggantian lebih lanjut. Pada class, final melarang derivasi dari class tersebut. Ini bukan jaminan optimasi tertentu, tetapi bagian dari kontrak program.
+
+Nama fungsi yang sama juga dapat menyembunyikan overload base; hiding berbeda dari override. `using Base::f;` dapat memperkenalkan overload base ke kumpulan fungsi yang dicari, bila sesuai desain.
+
+##### Destruktor
+
+Jika API memungkinkan delete melalui pointer base ke objek turunan dengan mekanisme penghancuran biasa, gunakan destruktor virtual public. Tanpanya, penghapusan melalui base dapat menjadi UB; jangan memodelkan UB itu sebagai sekadar "destruktor turunan tidak dipanggil".
+
+Alternatif untuk base yang tidak boleh dihapus melalui pointer base adalah destruktor protected nonvirtual. Ini membuat tindakan tersebut tidak tersedia bagi pemanggil biasa.
+
+Ada mekanisme khusus dalam standar seperti destroying delete yang memiliki ketentuan tersendiri; bukan pendekatan yang kita gunakan.
+
+Virtual call pada constructor/destructor memilih perilaku sesuai class yang sedang dibangun atau dihancurkan, bukan melompat ke override class yang belum siap atau sudah dihancurkan. Jangan menggunakan constructor base sebagai tempat memanggil fungsi virtual yang membutuhkan keadaan turunan.
+
+#### CPW06.05 — Object slicing
+
+*Slicing* berarti mengiris. Saat objek turunan disalin sebagai objek base konkret by value, bagian turunan tidak ikut menjadi bagian dari objek hasil.
+
+```cpp
+struct Base { int id = 1; virtual int kind() const { return 1; }
+              virtual ~Base() = default; };
+struct Derived : Base { int detail = 9;
+                       int kind() const override { return 2; } };
+```
+
+Jika `Derived d; Base b=d;`, b merupakan objek Base tersendiri. b.kind() menghasilkan 1; d.kind() menghasilkan 2.
+
+Melewatkan Derived ke fungsi `use(Base b)` juga dapat menyebabkan slicing.
+
+Jika tujuannya mempertahankan identitas dan perilaku objek yang sama, gunakan referensi atau pointer dengan kontrak umur. Untuk kontainer heterogen yang memiliki objek, `std::vector<std::unique_ptr<Base>>` lazim bila base sesuai untuk penghancuran polimorfik.
+
+Untuk penyalinan polimorfik yang benar-benar dimaksudkan, desain operasi clone dengan kontrak kepemilikan jelas. Penyalinan melalui base biasa tidak berubah menjadi clone otomatis.
+
+#### CPW06.06 — Multiple inheritance dan diamond
+
+Multiple inheritance berarti satu class mempunyai lebih dari satu direct base.
+
+Kasus diamond dibentuk ketika L dan R masing-masing mewarisi A, kemudian D mewarisi L dan R.
+
+```text
+     A
+    / \
+   L   R
+    \ /
+     D
+```
+
+Dengan inheritance nonvirtual, D mengandung dua A subobject. Konversi D ke A secara langsung menjadi ambigu; memilih jalur L atau R membedakan subobjek yang dimaksud.
+
+Dengan `struct L : virtual A` dan `struct R : virtual A`, sebuah D mempunyai satu subobjek A virtual bersama. Konstruktor most-derived D bertanggung jawab menginisialisasi virtual base tersebut.
+
+Virtual inheritance berbeda dari virtual function meskipun memakai keyword sama.
+
+Multiple inheritance juga dapat menghasilkan konflik final overrider apabila dua jalur memberi implementasi berbeda atas virtual function yang sama dalam virtual base. Turunan harus menyelesaikan konflik sesuai aturan; bukan memilih secara acak.
+
+Kita dapat menggunakan beberapa antarmuka kecil tanpa data bersama ketika memang membutuhkan beberapa peran. Jangan menggunakan diamond hanya untuk menghindari sedikit kode yang dapat disusun dengan komposisi.
+
+#### CPW06.07 — Polimorfisme statis
+
+Polimorfisme statis bergantung pada resolusi saat compile, misalnya function template yang menerima tipe berbeda selama operasi yang diminta valid.
+
+```cpp
+template<class T>
+int sample(const T& t) {
+    return t.read();
+}
+```
+
+Template dapat digunakan dengan berbagai tipe yang menyediakan operasi read yang cocok, tanpa mewajibkan base class sama.
+
+C++20 concept dapat memperjelas persyaratan secara eksplisit. Misalnya, requires-expression menguji bahwa ekspresi read tersedia dengan tipe hasil sesuai kontrak.
+
+Ini berbeda dari virtual dispatch runtime. Template biasanya diinstansiasi untuk tipe tertentu, dapat mendukung optimasi langsung, tetapi dapat menambah jumlah instansiasi dan biaya kompilasi. Standar tidak menjamin bahwa template selalu lebih cepat daripada virtual.
+
+CRTP (*curiously recurring template pattern*) adalah salah satu teknik static dispatch yang memakai tipe turunan sebagai parameter template base. Ia bukan pengganti wajib virtual interface. Pilih berdasarkan kebutuhan kontrak dan perubahan tipe pada runtime.
+
+#### CPW06.08 — Komposisi dan substitusi Liskov
+
+Komposisi berarti menyusun objek yang memiliki atau menggunakan objek lain. Sebuah Dashboard dapat memiliki Sensor; Dashboard bukan Sensor.
+
+Gunakan inheritance public jika tipe turunan memang memenuhi kontrak base. Prinsip substitusi Liskov (LSP) menuntut agar pemakai base dapat menggunakan turunan tanpa kehilangan jaminan yang diandalkannya.
+
+Misalnya antarmuka penyimpanan menjanjikan mampu menerima setiap item valid dan mengembalikan jumlah item sesudah penyimpanan. Turunan yang selalu menolak item valid hanya karena alasan yang tidak diizinkan kontrak bukan pengganti yang kompatibel.
+
+Jenis return yang sama dan tanda tangan override yang benar belum membuktikan LSP. Compiler dapat memeriksa tanda tangan, tetapi kontrak perilaku memerlukan argumen dan uji.
+
+Jika kebijakan operasi berubah, komposisi sering memungkinkan penggantian kebijakan tanpa mengubah hubungan jenis.
+
+##### Fixture: satu desain dan beberapa mekanisme
+
+Program berikut menguji static dan dynamic dispatch, lifecycle base, slicing yang disengaja dengan tipe konkret, diamond virtual dan invariant enkapsulasi. Tidak mengeksekusi contoh delete tidak aman atau konversi ambigu.
+
+<!-- cxx20-test: cpw06-dispatch-substitution -->
+```cpp
+#include <cassert>
+#include <concepts>
+#include <memory>
+#include <stdexcept>
+#include <vector>
+
+class Battery {
+    int charge_;
+public:
+    explicit Battery(int n) : charge_(n) {
+        if (n < 0 || n > 100) throw std::invalid_argument("charge");
+    }
+    int read() const { return charge_; }
+    bool consume(int n) {
+        if (n < 0 || n > charge_) return false;
+        charge_ -= n;
+        return true;
+    }
+};
+
+struct Meter {
+    virtual int read() const = 0;
+    virtual ~Meter() = default;
+};
+struct Fixed final : Meter {
+    int* destroyed;
+    explicit Fixed(int& n) : destroyed(&n) {}
+    int read() const override { return 28; }
+    ~Fixed() override { ++*destroyed; }
+};
+struct Plain {
+    int read() const { return 14; }
+};
+
+template<class T>
+concept Readable = requires(const T& t) {
+    { t.read() } -> std::same_as<int>;
+};
+template<Readable T>
+int sample(const T& t) { return t.read(); }
+
+struct Base {
+    virtual int kind() const { return 1; }
+    virtual ~Base() = default;
+};
+struct Derived : Base {
+    int detail = 9;
+    int kind() const override { return 2; }
+};
+
+struct Common {
+    int n;
+    explicit Common(int v) : n(v) {}
+};
+struct Left : virtual Common { Left() : Common(1) {} };
+struct Right : virtual Common { Right() : Common(2) {} };
+struct Diamond : Left, Right { Diamond() : Common(3) {} };
+
+int main() {
+    Battery b(50);
+    assert(!b.consume(80) && b.read() == 50);
+    assert(b.consume(12) && sample(b) == 38);
+    assert(!b.consume(-2) && b.read() == 38);
+    assert(sample(Plain{}) == 14);
+
+    int destroyed = 0;
+    {
+        std::vector<std::unique_ptr<Meter>> meters;
+        meters.push_back(std::make_unique<Fixed>(destroyed));
+        assert(meters.front()->read() == 28);
+        assert(sample(*meters.front()) == 28);
+    }
+    assert(destroyed == 1);
+
+    Derived d;
+    Base& ref = d;
+    Base sliced = d; // intentionally demonstrate value slicing
+    assert(ref.kind() == 2 && sliced.kind() == 1 && d.detail == 9);
+
+    Diamond dia;
+    Common* via_left = static_cast<Left*>(&dia);
+    Common* via_right = static_cast<Right*>(&dia);
+    assert(via_left == via_right && via_left->n == 3);
+}
+```
+
+Pada sample yang menerima Meter&, template instantiation tetap dapat memanggil virtual method milik Meter; static generic programming dan dynamic dispatch tidak harus saling eksklusif.
+
+Uji destructor hanya mengamati lifecycle pada konstruksi yang diuji. Ia bukan bukti kompatibilitas ABI atau universal performance.
+
+#### Latihan bertahap
+
+1. Apa itu invariant class?
+2. Apa invariant Battery pada contoh?
+3. Apakah private berarti seluruh data aman dari semua akses mesin?
+4. Mengapa mengembalikan referensi mutable ke field pribadi dapat bermasalah?
+5. Apa default akses member struct?
+6. Apa default akses member class?
+7. Apa arti tipe statis referensi Meter&?
+8. Jika referensi itu menunjuk Fixed, apa tipe dinamis objek lengkap?
+9. Berapa hasil read virtual Fixed pada contoh?
+10. Apakah ukuran vtable ditentukan universal oleh standar?
+11. Apa arti pure virtual?
+12. Apakah base abstrak dapat dibuat sebagai objek lengkap?
+13. Apakah semua abstract class harus tanpa data member?
+14. Apa yang membuat turunan konkret?
+15. Apa tujuan override?
+16. Apakah read() mengoverride read() const pada contoh?
+17. Apa fungsi final pada class?
+18. Apa fungsi final pada virtual function?
+19. Apakah default argument selalu dipilih menurut tipe dinamis?
+20. Kapan base destructor sebaiknya virtual public?
+21. Mengapa protected nonvirtual dapat menjadi alternatif?
+22. Apakah memanggil virtual dari constructor base pasti mencapai override turunan?
+23. Apa arti slicing?
+24. Pada Derived d; Base b=d;, apa tipe objek b?
+25. Pada Base& r=d;, apakah d teriris?
+26. Pada contoh, berapa hasil r.kind()?
+27. Kontainer owning heterogen base dapat menggunakan tipe elemen apa?
+28. Apakah penyalinan base otomatis melakukan clone seluruh turunan?
+29. Apa struktur diamond?
+30. Berapa subobjek A dalam diamond nonvirtual sederhana?
+31. Berapa subobjek A dalam diamond virtual yang dijelaskan?
+32. Siapa yang menginisialisasi virtual base pada D?
+33. Apakah virtual inheritance sama dengan virtual dispatch?
+34. Apa yang terjadi jika dua final overrider bertentangan dan tidak diselesaikan?
+35. Apa arti static polymorphism?
+36. Apa kegunaan concept Readable?
+37. Apakah template dijamin lebih cepat?
+38. Apa beda composition "has-a" dengan inheritance public "is-a"?
+39. Apa yang dituntut LSP?
+40. Apakah tanda tangan override yang benar membuktikan LSP?
+
+#### Pembahasan latihan
+
+1. Syarat keadaan yang harus dipertahankan menurut kontrak tipe.
+2. Charge ada pada rentang 0 sampai 100.
+3. Tidak; aturan akses nama bukan sandbox memori.
+4. Pemanggil bisa menulis keadaan yang melanggar invariant.
+5. Public.
+6. Private.
+7. Tipe yang diketahui compiler untuk penggunaan referensi, yakni Meter.
+8. Fixed.
+9. 28.
+10. Tidak.
+11. Virtual function yang dinyatakan dengan pure specifier.
+12. Tidak; dapat menjadi subobjek base.
+13. Tidak; antarmuka murni merupakan keputusan desain yang lebih sempit.
+14. Tidak lagi memiliki final overrider pure yang membuat class abstrak.
+15. Memastikan deklarasi benar-benar mengganti virtual function base.
+16. Tidak, kualifikasi const berbeda.
+17. Melarang class dijadikan base.
+18. Melarang fungsi virtual di-override lebih lanjut.
+19. Tidak. Default argument berasal dari deklarasi yang terlihat secara statis.
+20. Saat API memperbolehkan penghancuran biasa melalui pointer base ke derived.
+21. Ia melarang delete tersebut dari pemanggil biasa, sambil membolehkan destructor derived menghancurkan base.
+22. Tidak; fase konstruksi memiliki aturan dispatch khusus.
+23. Menyalin bagian base sehingga objek baru tidak membawa bagian derived.
+24. Base.
+25. Tidak. Referensi merujuk objek asli.
+26. 2.
+27. Misalnya unique_ptr<Base>, dengan base yang dapat dihancurkan benar.
+28. Tidak.
+29. Dua jalur turunan bertemu kembali pada satu tipe base A.
+30. Dua.
+31. Satu.
+32. Most-derived D.
+33. Tidak.
+34. Program ill-formed bila tidak memiliki final overrider unik yang diperlukan.
+35. Operasi generik dipilih berdasarkan tipe saat compile.
+36. Membatasi tipe yang dapat digunakan melalui persyaratan ekspresi read.
+37. Tidak, perlu pengukuran dalam konteks.
+38. Composition memiliki komponen; inheritance public menyatakan pengganti subtype yang seharusnya sesuai kontrak.
+39. Subtipe memelihara jaminan yang dapat diandalkan melalui antarmuka base.
+40. Tidak; semantik juga harus diuji dan dipertanggungjawabkan.
+
+#### Evaluasi mandiri
+
+1. Desain class Clock dengan invariant menit 0 sampai 59. Apa masalah mengekspos int& minute(), dan bagaimana alternatifnya?
+2. Base menyediakan virtual int f() const. Derived mendeklarasikan int f() override. Jelaskan hasil kompilasi dan perbaikannya.
+3. Mengapa abstract base berguna untuk pengukuran uji dan produksi? Nyatakan kontrak yang tidak tertangkap tipe int saja.
+4. Jelaskan risiko delete melalui pointer base biasa jika destruktor base public nonvirtual dan objek sesungguhnya derived. Apa desain perbaikannya?
+5. Dari contoh Base dan Derived, bandingkan parameter by-value Base dengan const Base& ketika menerima Derived yang method kind-nya const.
+6. Untuk diamond A-L/R-D nonvirtual, jelaskan identitas subobjek A dan konversi yang ambigu. Ubah desain agar A dibagi.
+7. Dalam diamond virtual, L memanggil constructor A(1), R memakai A(2), D memakai A(3). Berapa nilai A jika objek lengkapnya D? Jelaskan.
+8. Usulkan bentuk template yang meminta read() const dengan hasil int. Apa yang dapat diketahui compiler, dan apa yang belum diketahui?
+9. Sebuah interface menjanjikan read tidak gagal untuk semua keadaan valid, namun turunan selalu melempar pada keadaan valid. Apakah override ini substitutable?
+10. Dashboard membutuhkan pengukur yang bisa diganti saat runtime. Desain komposisi owning dan sebutkan kontrak umur serta destructor.
+
+#### Pembahasan evaluasi
+
+**1.** Referensi mutable membuka akses untuk menulis nilai 99 atau -1 tanpa validasi. Simpan field private, berikan getter by value dan setter yang memeriksa rentang atau operasi perubahan yang menjaga invariant. Konstruktor juga harus memastikan keadaan valid.
+
+**2.** Program ill-formed karena mengabaikan const pada fungsi anggota, sehingga tidak mengoverride deklarasi base. Ubah menjadi int f() const override dengan tanda tangan yang sesuai.
+
+**3.** Pemanggil bekerja terhadap antarmuka yang sama, sehingga implementasi deterministik dapat menggantikan perangkat saat pengujian. Nyatakan satuan, rentang valid, arti hasil gagal, efek yang diperbolehkan, dan apakah operasi const dapat mengubah keadaan eksternal.
+
+**4.** Penghapusan biasa melalui base dengan tipe dinamis berbeda dan destructor nonvirtual dapat menjadi UB, bukan hanya kebocoran tertentu. Gunakan public virtual destructor jika delete melalui pointer base adalah bagian API. Alternatif protected nonvirtual bila penghancuran melalui base dilarang.
+
+**5.** Parameter Base by value membuat objek base terpisah, sehingga kind() memilih Base. const Base& merujuk Derived asli; virtual call memilih override Derived dan detail objek tetap ada.
+
+**6.** D mempunyai dua A subobject, masing-masing melalui L dan R. Konversi langsung tidak mengetahui jalur mana. Jika keduanya mewarisi A secara virtual, D mempunyai satu A virtual bersama. Konversi public yang tidak ambigu dapat mengacu ke A itu.
+
+**7.** 3. D adalah most-derived class dan menginisialisasi virtual base A. Inisialisasi virtual base dari L/R diabaikan dalam konstruksi D.
+
+**8.** Concept dengan requires(const T& t) dan syarat compound requirement untuk hasil std::same_as<int>, kemudian template<Readable T>. Compiler dapat mengetahui bentuk ekspresi dan tipe hasilnya. Ia tidak mengetahui apakah hasil selalu berada pada satuan atau rentang yang dijanjikan, maupun kinerja di perangkat nyata tanpa bukti lain.
+
+**9.** Tidak, jika kontrak read tidak mengizinkan kegagalan itu. Tanda tangan dan override sah tidak cukup; turunan memperkenalkan syarat atau kegagalan yang melanggar jaminan base.
+
+**10.** Dashboard dapat memiliki unique_ptr<Meter> sebagai komponen. Constructor menerima kepemilikan Meter yang valid, operasi Dashboard memanggil read melalui interface. Bila penggantian diperbolehkan, validasi pengganti sebelum commit. Destructor Meter harus virtual public agar unique_ptr dapat menghancurkan objek turunan dengan benar.
+
+#### Jejak sumber dan batas
+
+- **K49** WG21 N4950 snapshot 4e4de1df8ee941255b653b61d0a62050b34cf8c9, [classes.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/classes.tex), blob 8735ff7c11a218d4d579b56999c97e1b6954bd5f: [class.access], [class.derived], [class.mi], [class.virtual], [class.abstract], [class.dtor], [class.base.init], [class.cdtor]. [expressions.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/expressions.tex), blob 8026d159678f85cbdc8dac00d2ac8c0af9e786ad, [expr.delete], [expr.prim.req]. [templates.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/templates.tex), blob edac0e2650b935ff5c29a069682b26bc4027a8ff, [temp.constr.decl].
+- **K50** [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), C.35–36 tentang destructor, bagian hierarchy C.120–C.130 tentang antarmuka dan pemisahan implementasi. Desain composition dan LSP disajikan sebagai penjelasan orisinal, bukan aturan ABI.
+- **K51** Stroustrup, [A Tour of C++, ed. 3, Ch12](https://www.stroustrup.com/tour3-12-Cont.pdf), §12.2.1 pp160–161 tentang pemilihan kontainer bagi objek polimorfik. Hanya sample yang tersedia, bukan seluruh buku.
+
+Contoh runtime tidak menggunakan dynamic cast yang gagal, delete tidak valid, atau konversi ambigu yang dijalankan. Ini bukan audit ABI, desain hierarchy produksi lengkap, atau jaminan performa virtual/template.
+
+### Bab 7.1 A — STL, kontainer, iterator dan range
+
+STL adalah singkatan *Standard Template Library*. Dalam penggunaan umum, istilah itu merujuk pada gaya pemrograman kontainer, iterator dan algoritma generik dalam standard library C++.
+
+Kita tidak perlu menulis semua struktur data sendiri. Kita perlu mengetahui operasi dan kontrak yang tersedia supaya pemilihan struktur sesuai kebutuhan.
+
+#### CPW07.01 — Iterator, sentinel dan model range
+
+*Iterator* berarti pengulang atau alat penelusur. Ia merupakan abstraksi posisi pada urutan elemen; tidak harus pointer mentah.
+
+Sebuah rentang dapat dinyatakan melalui iterator awal dan sentinel akhir. Interval setengah terbuka $[first,last)$ mencakup seluruh elemen yang dapat ditelusuri dari first hingga sebelum last.
+
+Untuk vector kosong, begin dan end sama. Iterator akhir tidak menunjukkan elemen yang dapat didereferensi.
+
+Model kapasitas iterator:
+
+| Model | Kemampuan utama |
+|---|---|
+| input | membaca dan maju, bisa single-pass |
+| output | menulis dan maju menurut kontrak |
+| forward | maju dan multi-pass |
+| bidirectional | juga bergerak mundur |
+| random access | melompat dan menghitung jarak konstan |
+| contiguous | juga menjamin penyimpanan elemen kontigu |
+
+Kategori output bukan rantai subtipe input yang sederhana. Suatu iterator dapat memenuhi beberapa konsep berbeda.
+
+Sentinel dalam C++ ranges dapat mempunyai tipe berbeda dari iterator. Karena itu jangan mengasumsikan hasil end selalu dapat diperlakukan sebagai iterator yang bisa dibalik.
+
+Range-based for menelusuri begin hingga end. Dengan `for (auto& x : v)`, x dapat merujuk elemen; dengan `auto x`, ia memperoleh nilai menurut deduksi tipe dan sifat iterator. Pada iterator proxy, arti deduksi auto memerlukan perhatian khusus.
+
+#### CPW07.02 — Vector dan string
+
+`std::vector<T>` mengelola urutan elemen dinamis. Tipe T selain bool memperoleh kontinuitas penyimpanan yang dijanjikan. Spesialisasi vector<bool> tidak boleh diasumsikan seperti array bool biasa.
+
+Bedakan size dari capacity.
+
+```cpp
+std::vector<int> v{7, 3, 5};
+v.reserve(20);
+```
+
+Setelah operasi sukses, size tetap 3 dan capacity paling sedikit 20. Tidak ada 17 elemen tambahan yang dapat diakses. `resize(20)` barulah mengubah jumlah elemen.
+
+Vector mendukung akses indeks konstan. Penambahan di akhir mempunyai biaya diamortisasi konstan; penambahan di tengah bisa linear.
+
+`std::string` memiliki urutan char kontigu. Ia bisa berisi karakter null di tengah; size menghitung jumlah char, bukan panjang Unicode dalam grapheme atau code point. Data string yang sah memiliki null terminator pada data()+size(), tetapi jangan menafsirkan seluruh isi sebagai C-string jika ada null internal.
+
+String dan vector mengelola storage sendiri. Algoritma resize, reserve dan aturan invalidasi tidak identik. Jangan menyalin aturan vector bulat-bulat ke string.
+
+Untuk vector, `at(i)` memeriksa batas dan melempar out_of_range jika indeks tidak sah. `operator[]` menuntut indeks sah; akses di luar batas bukan cara aman untuk memeriksa keberadaan elemen.
+
+String memiliki ketentuan khusus pada indeks size() yang merujuk nilai terminator; kita tidak memperlakukannya sebagai elemen isi ataupun tempat menulis karakter bukan null.
+
+#### CPW07.03 — Deque dan list
+
+Deque (*double-ended queue*) memungkinkan penambahan dan pengurangan pada kedua ujung dengan biaya konstan untuk satu elemen. Ia mendukung random access tetapi tidak menjamin seluruh storage kontigu.
+
+List adalah urutan dengan iterator bidirectional. Penyisipan atau penghapusan satu elemen pada posisi iterator yang sudah diketahui mempunyai biaya konstan. Tetapi mencari posisi elemen ke-k dengan berjalan dari awal membutuhkan hingga $O(k)$ langkah.
+
+Contoh: jika pekerjaan selalu menambah item ke depan dan belakang serta membutuhkan akses indeks, deque patut dipertimbangkan. Jika pekerjaan memerlukan penyisipan di lokasi yang sudah diketahui dengan iterator dan kestabilan referensi elemen lain, list dapat cocok.
+
+Performa juga dipengaruhi locality, alokasi, ukuran elemen dan pola akses. Biaya konstan algoritmik tidak menjamin list lebih cepat daripada vector.
+
+Forward_list menawarkan iterator forward saja dan tidak memiliki size() biasa. Pilih jika operasinya sesuai, bukan semata karena nama lebih pendek.
+
+#### CPW07.04 — Map, set dan relasi urutan
+
+Ordered associative container memakai relasi pengurutan terhadap key.
+
+Map menyimpan pasangan key dan mapped value. Set menyimpan key. Keduanya mendukung key unik menurut ekuivalensi comparator.
+
+Jika `comp` adalah relasi pengurutan, dua key a dan b ekuivalen bila:
+
+```math
+\neg\mathrm{comp}(a,b)\land\neg\mathrm{comp}(b,a).
+```
+
+Ekuivalensi ini tidak harus sama dengan operator==.
+
+Comparator harus memenuhi strict weak ordering: tidak kurang dari dirinya sendiri, transitif, dan relasi ekuivalensi yang diinduksi juga transitif. Comparator `a <= b` tidak sah karena `comp(a,a)` benar.
+
+Map menawarkan lookup logaritmik. Implementasi sering memakai pohon seimbang, tetapi standar tidak menentukan red-black tree sebagai satu-satunya cara.
+
+`m[key]` pada map mutable dapat menyisipkan key yang belum ada dan value yang sesuai value-initialization. Untuk pembacaan yang tidak boleh menambah entri, gunakan find, contains, atau at sesuai kontrak.
+
+Set tidak menyimpan mapped value. Multimap dan multiset mengizinkan key ekuivalen lebih dari satu; gunakan equal_range bila ingin menelusuri kelompok terkait.
+
+Key yang menjadi dasar urutan tidak boleh diubah melalui iterator seolah-olah key biasa yang bebas diganti. Perubahan key memerlukan operasi kontainer yang sesuai agar invariant terjaga.
+
+#### CPW07.05 — Unordered container dan hash
+
+Hash function memetakan key ke kode hash. Unordered_map dan unordered_set memakai hash dan relasi kesetaraan key.
+
+Kewajiban penting: jika predikat kesetaraan menyatakan a dan b sama, hash(a) dan hash(b) harus sama. Kebalikannya tidak diwajibkan. Dua key berbeda dapat mempunyai hash sama; ini collision.
+
+Kontainer mengorganisasi elemen ke bucket. Rata-rata banyak operasi lookup dapat berbiaya konstan; worst-case-nya dapat linear. Hasil bergantung distribusi hash dan kondisi kontainer.
+
+Load factor adalah perbandingan jumlah elemen dengan jumlah bucket:
+
+```math
+\mathrm{load\ factor}=\frac{n}{b}.
+```
+
+Jika n=24 dan bucket_count=12, load factor adalah 2. Angka ini bukan jumlah pasti per bucket. Distribusinya bisa tidak merata.
+
+`reserve` dan `rehash` pada unordered container berkaitan dengan kapasitas bucket, bukan aturan kapasitas elemen vector. Rehash mengubah posisi iterasi dan membatalkan iterator, tetapi tidak membatalkan pointer atau referensi ke elemen yang tetap ada.
+
+Jangan bergantung pada urutan traversal hash map untuk hasil yang harus deterministik menurut key. Jika butuh urutan, urutkan key atau pilih ordered map.
+
+#### CPW07.06 — Stack, queue dan priority_queue
+
+Container adaptor membatasi antarmuka suatu kontainer dasar supaya cocok dengan pola aktivitas tertentu.
+
+Stack menerapkan LIFO (*last in, first out*). Item terakhir yang dimasukkan keluar pertama.
+
+Queue menerapkan FIFO (*first in, first out*). Item pertama yang masuk keluar pertama.
+
+Priority_queue mengambil item menurut prioritas comparator, bukan urutan kedatangan. Dengan std::less<int> default, top adalah elemen terbesar. Untuk mendapatkan elemen terkecil memakai int, std::greater<int> dapat digunakan.
+
+Contoh urutan push 4, 8, 2.
+
+- Stack: top 2.
+- Queue: front 4.
+- Priority queue default: top 8.
+
+Pop tidak mengembalikan nilai elemen sebagai return. Baca top atau front dahulu jika diperlukan, lalu pop. Operasi front/top/pop mensyaratkan kontainer tidak kosong.
+
+Jika dua item mempunyai prioritas ekuivalen, jangan asumsikan priority_queue mempertahankan kedatangan. Tambahkan tie-breaker yang sah jika kebutuhan memerlukan urutan pasti.
+
+#### CPW07.07 — Invalidasi dan kompleksitas
+
+*Invalidation* berarti identitas posisi atau akses yang sebelumnya sah tidak lagi boleh dipakai. Memori mungkin terlihat masih sama pada debugger, tetapi kontrak iterator tidak mengizinkan penggunaannya.
+
+Aturan umum bagi operasi yang dipilih:
+
+| Operasi | Iterator/referensi yang perlu diperhatikan |
+|---|---|
+| vector insert dengan realokasi | semua iterator, pointer, referensi elemen dan end menjadi invalid |
+| vector insert tanpa realokasi | posisi insertion dan sesudahnya, termasuk end, menjadi invalid |
+| vector erase | iterator dan referensi di posisi hapus dan sesudahnya invalid |
+| deque insert di ujung | semua iterator invalid, referensi elemen lama tetap valid |
+| deque insert tengah | iterator dan referensi elemen invalid |
+| list insert | iterator dan referensi elemen lama tetap valid |
+| list erase | iterator/referensi elemen terhapus invalid |
+| map/set insert | iterator/referensi elemen lama tetap valid |
+| unordered rehash | iterator invalid, referensi/pointer elemen yang masih ada tetap valid |
+
+Tabel hanya mencakup operasi itu. Deque erase, swap, assign, string modification, dan adaptor lainnya memiliki aturan lebih rinci. Untuk deque erase di ujung pertama yang tidak menghapus elemen terakhir, hanya akses elemen terhapus yang invalid; erase tengah dapat menginvalidasi semuanya termasuk end.
+
+Jangan menguji invalidation dengan dereferensi iterator invalid. Gunakan model logis, peroleh iterator baru, dan periksa hasil yang masih berada dalam kontrak.
+
+##### Amortisasi bukan batas satu panggilan
+
+Jika model vector tumbuh dengan menggandakan kapasitas, pemindahan elemen pada realokasi sampai kapasitas $2^k$ membutuhkan jumlah:
+
+```math
+1+2+4+\cdots+2^{k-1}=2^k-1.
+```
+
+Jadi total biaya relocation untuk banyak append pada model pertumbuhan tersebut linear terhadap kapasitas akhir. Biaya rata-rata sepanjang rangkaian konstan, walau satu append mungkin mahal.
+
+Standar menjanjikan amortized complexity dalam kondisi yang ditetapkan, bukan faktor pertumbuhan tepat 2, alokasi tertentu, atau deadline mikrodetik.
+
+#### CPW07.08 — Algoritma generik dan sorting
+
+Algoritma menerima iterator atau range sesuai operasi yang dibutuhkan. Dengan begitu struktur data dan metode pemrosesan dapat dipisahkan.
+
+`std::find` mencari nilai pada rentang. Hasil dibandingkan dengan akhir rentang sebelum dereferensi.
+
+`std::sort` memerlukan random access iterator dan relasi pengurutan yang sah. Ia menyediakan batas $O(N\log N)$ perbandingan, bukan jaminan durasi tertentu.
+
+List tidak mempunyai iterator random access sehingga tidak cocok diberikan ke std::sort. Gunakan list.sort().
+
+Jika urutan relatif antara elemen ekuivalen harus dipertahankan, std::stable_sort mempunyai jaminan stabilitas itu. std::sort tidak menjaminnya.
+
+##### Erase-remove
+
+`std::remove` mengatur ulang elemen yang dipertahankan menjadi prefiks dan mengembalikan iterator akhir logis. Fungsi ini tidak mengubah size kontainer. Panggil erase untuk membuang ekor yang tidak lagi diperlukan.
+
+C++20 menyediakan `std::erase(v, value)` untuk kontainer yang memiliki overload yang sesuai.
+
+Jangan membaca elemen ekor setelah remove dengan asumsi masih memiliki nilai lama tertentu. Unsur yang tertinggal masih valid menurut kontrak tipe, tetapi nilainya dapat berada dalam keadaan tidak ditentukan.
+
+#### CPW07.09 — Ranges, projection dan lazy views
+
+C++20 ranges mendukung algoritma yang menerima range, misalnya `std::ranges::sort(records, {}, &Record::score)`. Parameter pointer member pada contoh adalah projection: memilih bagian yang dibandingkan dari setiap Record.
+
+Comparator mengurutkan nilai hasil projection. Data lain tetap melekat pada record yang dipindahkan oleh sort.
+
+View dapat membentuk pipeline yang memfilter dan mengubah elemen tanpa langsung materialisasi seluruh hasil.
+
+```text
+data | filter(positive) | transform(double) | take(2)
+```
+
+Untuk data -1, 3, 0, 5, 7, filter memperoleh 3, 5, 7, transform memperoleh 6, 10, 14, dan take memilih dua hasil pertama, 6 dan 10.
+
+*Lazy* berarti pemrosesan dilakukan ketika hasil diperlukan menurut kontrak operasi view. Ini tidak berarti transform hanya sekali jika view ditelusuri berulang; jangan mengandalkan jumlah panggilan efek samping pada predicate atau transform sebagai mekanisme workflow.
+
+View concept sendiri tidak sinonim dengan semua tipe non-owning. Sebagian view dapat memiliki range dasarnya, misalnya owning_view. Pipeline di atas bila dibuat dari lvalue vector biasa merujuk vector yang harus tetap hidup.
+
+Range C++20 juga memiliki gagasan borrowed_range. Property tersebut berkaitan dengan validitas iterator setelah objek range wrapper berakhir, bukan jaminan bahwa storage eksternal akan tetap hidup selamanya.
+
+#### CPW07.10 — Span, string_view dan kontrak lifetime
+
+Span adalah view atas rentang elemen kontigu. String_view adalah view atas urutan karakter yang dapat dibaca tanpa kepemilikan.
+
+`std::span<const int>` cocok untuk menerima array atau vector int hidup tanpa menyalin seluruh nilai. `std::span<int>` memungkinkan mutasi elemen melalui view.
+
+Const pada objek span sendiri tidak sama dengan const pada tipe elemen. `const std::span<int>` masih dapat merujuk elemen yang boleh ditulis.
+
+Span menyimpan atau mengetahui batas rentangnya. Batas itu tidak menjamin umur underlying storage, dan operator[] dalam C++20/23 masih mempunyai prasyarat indeks sah.
+
+String_view::data() tidak dijamin diakhiri null pada akhir view. Jika perlu memberikan C-string kepada API, gunakan penyimpanan yang benar-benar memiliki terminator dalam cakupan kontrak.
+
+Misalnya string "abcd" dapat melahirkan string_view substr(1,2) yang mewakili "bc". Pointer data menunjuk b, tetapi karakter berikut dua posisi sesudah b adalah d, bukan terminator.
+
+Jangan mengembalikan view atas string lokal. Saat mengadaptasi lvalue vector menjadi filter view, jangan merusak storage dengan realokasi selama penelusuran.
+
+##### Fixture: memilih operasi tepat
+
+<!-- cxx20-test: cpw07-containers-ranges -->
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <deque>
+#include <functional>
+#include <list>
+#include <map>
+#include <queue>
+#include <ranges>
+#include <set>
+#include <span>
+#include <stack>
+#include <string>
+#include <string_view>
+#include <unordered_map>
+#include <vector>
+
+struct Record { int id; int score; };
+
+int main() {
+    std::vector<int> v{7, 3, 5};
+    v.reserve(20);
+    assert(v.size() == 3 && v.capacity() >= 20);
+    const int& first = v.front();
+    v.push_back(4); // no reallocation because size <= reserved capacity
+    assert(first == 7);
+    std::erase(v, 3);
+    assert((v == std::vector<int>{7, 5, 4}));
+
+    std::deque<int> d{2, 4};
+    int& kept = d.front();
+    d.push_back(8); // reference to existing elements remains valid
+    assert(kept == 2);
+    std::list<int> l{4, 1, 3};
+    auto i = l.begin();
+    l.push_front(8);
+    assert(*i == 4);
+    l.sort();
+    assert(l.front() == 1 && l.back() == 8);
+
+    std::map<int, int> ordered{{4, 8}, {1, 9}};
+    assert(ordered.begin()->first == 1 && !ordered.contains(3));
+    auto n = ordered.size();
+    auto missing = ordered.find(3);
+    assert(missing == ordered.end() && ordered.size() == n);
+    assert(ordered[3] == 0 && ordered.size() == n + 1);
+    std::set<int> keys{4, 1, 4};
+    assert(keys.size() == 2);
+
+    std::unordered_map<int, int> hash{{5, 20}, {7, 40}};
+    int& hold = hash.at(5);
+    hash.rehash(hash.bucket_count() + 10);
+    assert(hold == 20 && hash.at(7) == 40);
+
+    std::stack<int> stack;
+    std::queue<int> queue;
+    std::priority_queue<int> high;
+    std::priority_queue<int, std::vector<int>, std::greater<int>> low;
+    for (int x : {4, 8, 2}) {
+        stack.push(x); queue.push(x); high.push(x); low.push(x);
+    }
+    assert(stack.top() == 2 && queue.front() == 4);
+    assert(high.top() == 8 && low.top() == 2);
+
+    std::vector<Record> rows{{10, 6}, {11, 2}, {12, 4}};
+    std::ranges::sort(rows, {}, &Record::score);
+    assert(rows[0].id == 11 && rows[2].id == 10);
+
+    std::vector<int> data{-1, 3, 0, 5, 7};
+    auto view = data | std::views::filter([](int x){ return x > 0; })
+                     | std::views::transform([](int x){ return x * 2; })
+                     | std::views::take(2);
+    std::vector<int> result;
+    for (int x : view) result.push_back(x);
+    assert((result == std::vector<int>{6, 10}));
+
+    std::array<int, 3> a{4, 8, 12};
+    std::span<int> all{a};
+    auto middle = all.subspan(1, 1);
+    middle[0] = 9;
+    assert(a[1] == 9);
+    std::string word = "abcd";
+    std::string_view suffix{word};
+    auto part = suffix.substr(1, 2);
+    assert(part == "bc" && part.size() == 2);
+}
+```
+
+Setiap assert hanya memakai objek yang masih hidup dan akses yang dijamin sah. Pada contoh rehash, kita menyimpan referensi, bukan iterator; pada deque kita juga mengamati referensi lama. Uji semacam ini tidak membuktikan keseluruhan implementasi library, tetapi menunjukkan kontrak operasi yang sedang dipelajari.
+
+#### Latihan bertahap
+
+1. Apa arti interval setengah terbuka [first,last)?
+2. Apakah end() boleh didereferensi?
+3. Apa yang membedakan forward iterator dan input single-pass?
+4. Apa kemampuan tambahan bidirectional iterator?
+5. Apakah random access otomatis contiguous?
+6. Jika vector kosong, bagaimana begin dan end?
+7. Setelah vector size 3 melakukan reserve(12), berapa size?
+8. Berapa batas bawah capacity sesudah reserve sukses?
+9. Apa syarat mengakses v[5] pada vector?
+10. Apa beda at dan operator[] pada vector?
+11. Apakah vector<bool> memiliki jaminan kontinuitas bool seperti vector<int>?
+12. Apakah size string selalu menghitung huruf yang terlihat manusia?
+13. Kontainer apa yang efisien menambah elemen di kedua ujung dan mendukung indeks?
+14. Apakah posisi iterator list ke-k dapat dicapai dalam waktu konstan untuk semua k?
+15. Jika iterator posisi list telah diketahui, apa kompleksitas insert satu elemen?
+16. Apa beda map dan set?
+17. Apa syarat ekuivalensi dua key ordered map?
+18. Apakah a<=b comparator sorting yang sah?
+19. Apa efek map[k] jika k belum ada dan mapped type int?
+20. Apa operasi lookup yang tidak menyisipkan?
+21. Apa beda unordered_map dan map mengenai urutan?
+22. Apakah key ekuivalen harus mempunyai hash sama?
+23. Apakah collision berarti key sama?
+24. Hitung load factor dengan 18 item dan 9 bucket.
+25. Apa risiko kompleksitas worst-case hash lookup?
+26. Apa efek rehash terhadap iterator?
+27. Apakah rehash menghapus referensi elemen yang masih ada?
+28. Dengan push 3, 6, 1, apa top stack?
+29. Untuk urutan sama apa front queue?
+30. Apa top priority_queue default?
+31. Apakah pop mengembalikan nilai?
+32. Apakah insert dengan realokasi vector mempertahankan pointer lama?
+33. Apakah push_back deque mempertahankan referensi elemen lama?
+34. Apakah list insert mempertahankan iterator elemen lain?
+35. Apakah amortized O(1) berarti satu append pasti konstan?
+36. Apa beda sort dan stable_sort?
+37. Apakah std::remove mengubah size vector?
+38. Apa projection pada ranges sort?
+39. Urutan 2, -1, 4, 7 difilter positif lalu ditambah 1 dan diambil dua pertama. Apa hasil?
+40. Mengapa string_view substr tidak boleh diasumsikan null-terminated?
+
+#### Pembahasan latihan
+
+1. Dimulai pada first, berakhir sebelum last.
+2. Tidak, past-the-end bukan elemen.
+3. Forward memberi multi-pass guarantee dan kemampuan copy/equality yang sesuai.
+4. Bergerak mundur.
+5. Tidak. Deque memiliki random access tanpa kontinuitas menyeluruh.
+6. Sama.
+7. 3.
+8. 12.
+9. Size paling sedikit 6 dan elemen valid.
+10. at memeriksa batas dan melempar ketika tidak sah; operator[] membutuhkan indeks yang sah.
+11. Tidak.
+12. Tidak, menghitung unit char; Unicode dan tampilan manusia dapat berbeda.
+13. Deque.
+14. Tidak, berjalan dari awal dapat membutuhkan k langkah.
+15. Konstan.
+16. Map menyimpan mapped value per key; set hanya key.
+17. Comparator tidak menganggap a sebelum b ataupun b sebelum a.
+18. Tidak, relasinya tidak irrefleksif.
+19. Menambahkan key dengan int value-initialized menjadi 0.
+20. find atau contains; at juga tidak menyisipkan dan dapat melempar.
+21. Map traversal terurut comparator; unordered tidak menjanjikan urutan key.
+22. Ya.
+23. Tidak.
+24. $18/9=2$.
+25. Dapat linear.
+26. Iterator menjadi invalid.
+27. Tidak, rehash mempertahankan referensi dan pointer ke elemen yang tetap ada.
+28. 1.
+29. 3.
+30. 6.
+31. Tidak. Ambil top atau front dulu.
+32. Tidak.
+33. Ya.
+34. Ya.
+35. Tidak; satu realokasi bisa linear.
+36. Stable_sort mempertahankan urutan relatif elemen ekuivalen; sort tidak menjamin.
+37. Tidak; remove mengembalikan akhir logis.
+38. Operasi yang mengambil bagian atau nilai yang dibandingkan dari elemen.
+39. 3 dan 5.
+40. Ia dapat berhenti di tengah underlying string, dan tidak memiliki terminator sendiri.
+
+#### Evaluasi mandiri
+
+1. Vector int size 4 capacity 8. Simpan referensi ke elemen pertama, push dua elemen. Jelaskan size, capacity minimum, validitas referensi dan old end iterator.
+2. Vector yang mulai dengan capacity 1 memakai kebijakan model doubling. Hitung total relocation ketika menambah hingga tepat 8 elemen. Apa yang tidak boleh disimpulkan tentang implementasi standar?
+3. Anda sering memilih lokasi menggunakan iterator yang sudah diketahui, menyisipkan satu item, dan harus mempertahankan referensi item lama. Bandingkan list dan vector.
+4. Buat comparator yang mengurutkan record berdasarkan score saja. Jelaskan ekuivalensi dua score sama dan kaitan stable_sort.
+5. Mengapa hash yang membedakan dua key yang dinyatakan setara oleh equality melanggar kontrak? Apakah semua key yang berbeda harus mendapat hash berbeda?
+6. Map berisi key 10 dan 30; akses m[20] pada mapped type int. Tentukan jumlah elemen sebelum dan setelah, value key baru, dan alternatif lookup nonmutasi.
+7. Urutan push tugas prioritas 3, 9, 4. Jelaskan urutan pengambilan stack, queue dan priority_queue default hingga kosong, dengan prasyarat akses.
+8. Kontainer vector berisi 8, 3, 8, 5. Setelah remove 8 tentukan prefiks dan size. Bagaimana membuat size mencerminkan prefiks?
+9. Data 0, 2, 5, 6, 8. Pipeline filter genap lalu transform x menjadi x+3 lalu take(3). Apa hasil dan apa yang terjadi bila view memakai vector lokal yang mati sebelum ditelusuri?
+10. Sebuah string "pintu" dipinjam dengan string_view substr(1,3). Apa isi dan ukuran? Mengapa tidak boleh langsung diperlakukan sebagai C-string? Berikan solusi.
+
+#### Pembahasan evaluasi
+
+**1.** Dengan dua push, size menjadi 6. Karena kapasitas 8 cukup dan tidak ada operasi lain, realokasi tidak diperlukan. Referensi elemen pertama tetap valid. Past-the-end iterator lama invalid setelah penambahan, sehingga harus diperoleh ulang. Capacity tetap 8 dalam skenario yang ditetapkan.
+
+**2.** Saat tumbuh dari 1 ke 2, pindahkan 1 elemen. Dari 2 ke 4, pindahkan 2. Dari 4 ke 8, pindahkan 4. Total 7 relocation. Ini analisis kebijakan model, bukan bukti faktor pertumbuhan standar harus dua atau bahwa biaya waktu nyata tertentu.
+
+**3.** List menyediakan insert satu elemen konstan dengan posisi diketahui serta tidak menginvalidasi akses elemen lain. Vector insert di tengah dapat memindahkan banyak elemen dan membatalkan referensi. List tidak selalu terbaik: locality, biaya alokasi, dan pencarian posisi harus diperhitungkan.
+
+**4.** Comparator dapat berbentuk [](const Record& a,const Record& b){return a.score < b.score;}. Jika score sama, kedua arah perbandingan false, sehingga ekuivalen. Stable_sort menjamin urutan relatif record dengan score sama tidak berubah.
+
+**5.** Kontainer harus dapat mencari key yang ekuivalen melalui sistem hash. Jika equality menganggap sama tetapi hash berbeda, kontrak fungsi hash tidak dipenuhi. Key berbeda boleh collision; equality digunakan untuk membedakan.
+
+**6.** Awalnya dua entri. Akses m[20] menyisipkan key baru dengan int 0, sehingga size menjadi tiga. find dapat mencari tanpa menyisipkan; at melempar bila key hilang; contains menjawab keberadaan.
+
+**7.** Stack mengeluarkan 4,9,3. Queue 3,9,4. Priority queue default 9,4,3. Pada setiap langkah, periksa tidak kosong dan baca top/front sebelum memanggil pop.
+
+**8.** Prefiks yang dipertahankan ialah 3,5. Size tetap 4; akhir logis baru berada dua posisi dari begin. Panggil v.erase(it,v.end()) dengan it hasil remove agar size menjadi 2. Jangan mengasumsikan nilai ekor akan sama dengan nilai awalnya.
+
+**9.** Filter memberi 0,2,6,8. Transform memberi 3,5,9,11. Take menghasilkan 3,5,9. View yang meminjam vector lokal tidak memperpanjang umur vector itu; setelah mati akses view dapat menggantung. Pemilik harus tetap hidup atau gunakan mekanisme kepemilikan/materialisasi yang sesuai.
+
+**10.** Isi "int", ukuran 3. Karakter keempat setelah awal view bukan otomatis null; pada sumber masih ada u. Gunakan std::string yang dibuat dari view bila API memerlukan C-string, dan pastikan umur string meliputi pemanggilan.
+
+#### Jejak sumber dan batas
+
+- **K49** WG21 N4950 snapshot 4e4de1df8ee941255b653b61d0a62050b34cf8c9: [containers.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/containers.tex), blob c2b3a424fad4e63e714ffa283eec2cca8f78e50a: [vector.overview], [vector.capacity], [vector.modifiers], [deque.overview], [deque.modifiers], [list.overview], [list.modifiers], [associative.reqmts.general], [unord.req.general], [queue.defn], [priqueue.overview], [span.overview].
+- [iterators.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/iterators.tex), blob d4f5e240ae5d02bc87e04abf2d0a776666e21f7f, [iterator.requirements.general], [iterator.concept.sentinel], [iterator.concept.forward], [iterator.concept.random.access], [iterator.concept.contiguous]; [algorithms.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/algorithms.tex), blob ed1d8d1cf0d8b123b2ce641566b562ee4dee87fa, [alg.find], [alg.remove], [alg.sorting.general], [sort], [stable.sort]; [ranges.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/ranges.tex), blob 851ed0248eaa663829909408ecd4c5bb6398e164, [range.range], [range.view], [range.filter], [range.transform], [range.take]; [strings.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/strings.tex), blob ccc85dcf885a318d21a3791a48f6f39d8a9d0b83, [basic.string.general], [string.capacity], [string.access], [string.view.general]. Bagian ini dipilih dari isi aktual source; bukan klaim membaca seluruh draft.
+- **K50** [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), SL.str.1–2 untuk ownership dan view; R.14 tentang rentang. Sumber merupakan pedoman, bukan spesifikasi normatif iterator.
+- **K51** Bjarne Stroustrup [A Tour of C++, edisi 3, Chapter 12 sample](https://www.stroustrup.com/tour3-12-Cont.pdf), pp158–161 vector, pp162–165 list/map dan unordered, pp167–169 allocator dan ringkasan kontainer. Contoh pertumbuhan dua kali lipat merupakan model pedagogis, bukan jaminan faktor pertumbuhan; struktur aktual library tidak diasumsikan. Sample yang tersedia hanya bab tersebut.
+
+Contoh memakai C++20. Ini bukan katalog lengkap STL. Aturan invalidasi dirumuskan untuk operasi yang disebut, tidak digeneralisasi kepada semua overload, allocator, exception guarantee, dan tipe khusus. Semua latihan dan program ditulis baru; pengujian hanya menjalankan akses yang valid.
+
+### Bab 8.1 A — Template fungsi, kelas dan deduksi
+
+C++ memungkinkan satu definisi ditulis dengan tipe atau nilai yang belum ditentukan. Saat kode menggunakan definisi tersebut, aturan bahasa membentuk atau memilih spesialisasi yang sesuai. Ini berbeda dari menjalankan interpreter yang memeriksa tipe setiap panggilan.
+
+Sumber normatif pembelajaran bab ini adalah working draft C++23 N4950, tag n4950, commit 4e4de1df8ee941255b653b61d0a62050b34cf8c9. Contoh executable memakai subset C++20, bukan klaim bahwa semua fitur C++23 tersedia di semua compiler.
+
+#### CPW08.01 — Function template
+
+Template (pola) mengacu pada deskripsi yang menerima parameter. Function template adalah keluarga fungsi yang diparameterkan, misalnya:
+
+```cpp
+template<class T>
+T clamp_low(T x, T lower) {
+    return x < lower ? lower : x;
+}
+```
+
+Panggilan `clamp_low(3, 5)` memakai T=int. Panggilan `clamp_low(2.0, 1.0)` memakai T=double. Untuk tiap tipe, operator, konversi, dan return harus valid.
+
+Template bukan macro substitusi teks. Tipe, scope, overload resolution, dan aturan kehidupan objek tetap berlaku. Template juga bukan jaminan bahwa operator < memberi urutan matematis total: double dapat melibatkan NaN, tipe pengguna dapat memberi semantik berbeda. Jika fungsi dijanjikan sebagai batas bawah, kontrak ordering harus ditentukan.
+
+Istilah generic (dari Latin genus, jenis) berarti berlaku untuk keluarga jenis. Kekuatan template adalah menyatakan operasi yang sama terhadap tipe yang memenuhi persyaratan, bukan menyamarkan setiap hal sebagai tipe tak diketahui.
+
+#### CPW08.02 — Class template
+
+Class template mendefinisikan keluarga tipe kelas. Misalnya wadah dua nilai bertipe sama:
+
+```cpp
+template<class T>
+struct Duo {
+    T first;
+    T second;
+};
+```
+
+`Duo<int>` dan `Duo<double>` adalah tipe berbeda. Masing-masing mempunyai field dengan tipe yang sesuai. `Duo<int>` bukan kelas dasar bagi `Duo<double>`.
+
+Anggota static dari class template dapat memiliki satu state per spesialisasi. Jika `Counter<int>` dan `Counter<char>` mempunyai anggota static, kedua anggota tersebut bukan otomatis satu variabel bersama. Jangan menyamakan parameter T dengan nilai data yang dibawa semua instance.
+
+Dalam template type parameter, kata class dan typename mempunyai semantik yang sama (N4950 [temp.param]). Namun typename juga dipakai pada konteks dependent type dengan aturan lain.
+
+#### CPW08.03 — Deduksi argumen template
+
+*Deduction* berasal dari Latin deducere, menarik keluar kesimpulan. Compiler membandingkan pola tipe parameter fungsi P dengan tipe argumen A sesuai aturan deduction. Ia tidak melakukan pencarian semua kemungkinan konversi hingga menemukan tipe bersama.
+
+```cpp
+template<class T>
+T choose(T a, T b) { return a; }
+```
+
+Untuk `choose(2, 3)` kedua argumen memberi int. Untuk `choose(2, 3.5)`, argumen pertama memberi int, kedua double. Deduksi konflik. Menyebut `choose<double>(2, 3.5)` menetapkan T eksplisit; konversi argumen pertama kini diperiksa untuk parameter double.
+
+Jika fungsi menerima T by value, cv top-level dan referensi tidak dipertahankan seperti parameter referensi; array dan fungsi dapat mengalami penyesuaian pointer. Parameter `T&` berbeda: referensi memungkinkan deduction tipe array lengkap dan const pada pointee/objek yang dituju.
+
+Class template argument deduction (CTAD) C++17 dapat menentukan parameter kelas dari initializer lewat aturan deduction guide. Misalnya kelas `Sample(T)` dapat membentuk `Sample<int>` dari nilai 4. Guide juga dapat dideklarasikan eksplisit bila perlu. Tidak semua constructor otomatis memberi deduction yang diinginkan; aturan untuk aggregate, initializer-list dan context tetap berlaku.
+
+*Non-deduced context* tidak menyumbang informasi untuk menebak parameter. Contohnya tipe nested `typename Box<T>::value_type` dapat membutuhkan T diketahui dari parameter lain atau diberikan eksplisit.
+
+#### CPW08.04 — Specialization
+
+Specialization berarti salah satu anggota keluarga template. *Explicit specialization* memberikan definisi khusus untuk argumen template tertentu. *Partial specialization* menjelaskan pola alternatif bagi sebagian argumen, bukan satu set argumen penuh.
+
+Class dan variable template dapat mempunyai partial specialization. Function template tidak memiliki partial specialization; gunakan overload atau mekanisme dispatch lain.
+
+Contoh kelas klasifikasi:
+
+```cpp
+template<class T> struct Kind { static constexpr int id = 0; };
+template<class T> struct Kind<T*> { static constexpr int id = 1; };
+template<> struct Kind<bool> { static constexpr int id = 2; };
+```
+
+Kind<int> memakai primary (0), Kind<int*> memakai partial (1), Kind<bool> memakai explicit (2). Jika beberapa partial cocok, aturan partial ordering menentukan apakah ada yang paling khusus; bila tidak, diagnosis ambiguous pada kasus biasa.
+
+Function specialization bukan overload independen yang berlomba langsung dengan semua fungsi. Overload resolution memilih fungsi/template sesuai aturan, lalu spesialisasi template terpilih berperan. Karena itu, overload terbatasi lebih mudah dipahami daripada menumpuk explicit specialization fungsi.
+
+Explicit specialization harus dapat dijangkau sebelum penggunaan yang akan menginstansiasi definisi primary untuk spesialisasi itu, sesuai [temp.expl.spec]. Jangan membuat definisi khusus belakangan dan mengharapkan compiler mengganti hasil sebelumnya.
+
+#### CPW08.05 — Non-type template parameter
+
+Parameter template tidak harus tipe. Nilai template non-type (NTTP) dapat berupa nilai konstan yang memenuhi syarat jenis dan kategori parameter. Contoh ukuran array:
+
+```cpp
+template<class T, std::size_t N>
+struct Buffer {
+    std::array<T, N> slots{};
+};
+```
+
+Buffer<int, 4> dan Buffer<int, 8> berbeda tipe, sebab N bagian dari identitas spesialisasi. Ukuran bukan input runtime yang dapat diubah pada satu objek Buffer.
+
+C++20 memperluas jenis yang diizinkan, termasuk tipe structural class yang memenuhi aturan [temp.param]. Tidak sembarang objek mutable atau string literal dapat langsung menjadi template argument. Untuk pemula gunakan integral constant dan enum terlebih dahulu; pointer/reference NTTP memiliki batas tambahan.
+
+Nilai dari input pengguna biasa bukan constant expression. Untuk kapasitas dinamis, pilih vector atau alokasi yang sesuai. Jangan membuat ribuan spesialisasi bila masalah tidak menuntutnya; compile time, ukuran kode, dan biaya distribusi perlu diukur.
+
+##### Praktikum
+
+```cpp
+// Potongan yang sengaja tidak valid (jangan dieksekusi):
+// int n = read_input();
+// Buffer<int, n> dynamic; // n bukan constant expression.
+```
+
+<!-- cxx20-test: cpw08-template-basics -->
+```cpp
+#include <array>
+#include <cassert>
+#include <cstddef>
+#include <type_traits>
+
+template<class T>
+T pick(T a, T b) { return a < b ? b : a; }
+
+template<class T> struct Kind {
+    static constexpr int id = 0;
+};
+template<class T> struct Kind<T*> {
+    static constexpr int id = 1;
+};
+template<> struct Kind<bool> {
+    static constexpr int id = 2;
+};
+
+template<class T, std::size_t N>
+struct Buffer {
+    std::array<T,N> slots{};
+};
+
+template<class T> struct Sample {
+    T val;
+    explicit Sample(T x) : val(x) {}
+};
+
+template<class T, std::size_t N>
+constexpr std::size_t extent(T (&)[N]) { return N; }
+
+int main() {
+    static_assert(Kind<int>::id == 0);
+    static_assert(Kind<int*>::id == 1);
+    static_assert(Kind<bool>::id == 2);
+    static_assert(Kind<bool*>::id == 1);
+    static_assert(!std::is_same_v<Buffer<int, 4>, Buffer<int, 8>>);
+    static_assert(std::is_same_v<decltype(Sample{3}), Sample<int>>);
+    int local[7]{};
+    assert(extent(local) == 7);
+    assert(pick(3, 8) == 8);
+    assert(pick<double>(2, 3.5) == 3.5);
+    Buffer<int, 4> b;
+    assert(b.slots.size() == 4 && b.slots[2] == 0);
+}
+```
+
+Uji expected hasil berdasarkan tipe dan nilai dari definisi, bukan berdasarkan dugaan ukuran generated code. Dynamic profiling tidak dilakukan oleh fixture ini.
+
+Sumber: K49 draft [temp.param], [temp.arg.nontype], [temp.class], [temp.deduct.guide], [temp.deduct.call], [temp.deduct.type], [temp.spec.partial.general], [temp.spec.partial.match], [temp.expl.spec], [temp.fct] pada https://github.com/cplusplus/draft/blob/n4950/source/templates.tex. K50 Core Guidelines T.1, T.10–T.11 dan T.47, saran desain bukan aturan bahasa.
+
+
+#### Latihan bertahap
+
+**L1.** Apa template?
+
+**L2.** Apakah template substitusi teks macro?
+
+**L3.** T pada pick(2,5)?
+
+**L4.** T pada pick(2.0,5.0)?
+
+**L5.** Apakah operator < selalu total order?
+
+**L6.** Apa syarat operasi yang dipakai template?
+
+**L7.** Duo<int> dan Duo<double> satu tipe?
+
+**L8.** Apakah class dan typename sebagai type parameter beda?
+
+**L9.** Anggota static Counter<int> dan Counter<char> satu variabel?
+
+**L10.** Apa kegunaan class template?
+
+**L11.** Deduksi pick(2,3.0)?
+
+**L12.** pick<double>(2,3.0)?
+
+**L13.** Apa P dan A dalam deduction?
+
+**L14.** T pada fungsi by-value menerima const int lvalue?
+
+**L15.** T pada fungsi T& menerima const int lvalue?
+
+**L16.** T pada fungsi by-value dari array int[7]?
+
+**L17.** T dan N pada extent(local) untuk int[7]?
+
+**L18.** Apa CTAD?
+
+**L19.** Tipe Sample{3}?
+
+**L20.** Apakah setiap initializer list dapat dideduksi oleh template T?
+
+**L21.** Apa non-deduced context?
+
+**L22.** Bagaimana memberi T eksplisit?
+
+**L23.** Apa primary template?
+
+**L24.** Kind<int>::id?
+
+**L25.** Kind<int*>::id?
+
+**L26.** Kind<bool>::id?
+
+**L27.** Kind<bool*>::id?
+
+**L28.** Function template dapat partial specialization?
+
+**L29.** Alternatif partial fungsi?
+
+**L30.** Class partial cocok dua pola tanpa pemenang?
+
+**L31.** Kapan explicit specialization harus dideklarasikan?
+
+**L32.** Apa NTTP?
+
+**L33.** Buffer<int,4> vs Buffer<int,8>?
+
+**L34.** N dapat dibaca dari stdin lalu langsung dipakai?
+
+**L35.** Apakah semua tipe class memenuhi NTTP C++20?
+
+**L36.** Pilihan bila kapasitas ditentukan runtime?
+
+**L37.** Apakah deduksi menggunakan return type secara umum untuk call biasa?
+
+**L38.** Ukuran slots Buffer<int,4>?
+
+**L39.** Apakah template menjamin kinerja tertentu?
+
+**L40.** Apa sifat static_assert dalam fixture?
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan pick(2,3.5) vs pick<double>(2,3.5).
+
+**E2.** Tentukan tipe hasil Sample{4.0}.
+
+**E3.** Mengapa Kind<bool*> tidak mendapat id=2?
+
+**E4.** Tulis class template untuk dua nilai berbeda tipe.
+
+**E5.** Jelaskan pengaruh const pada deduction by-value vs T&.
+
+**E6.** Mengapa fungsi extent menerima referensi array?
+
+**E7.** Apa yang terjadi bila dua partial specialization sama-sama cocok tetapi tidak dapat diurutkan?
+
+**E8.** Rancang NTTP kapasitas tetap dan alternatif dinamis.
+
+**E9.** Beri contoh semantik yang tidak dijamin oleh pemeriksaan operator <.
+
+**E10.** Mengapa tidak membuat seluruh template unconstrained?
+
+#### Solusi latihan
+
+**L1.** Definisi berparameter yang membentuk keluarga entitas.
+
+**L2.** Tidak, aturan tipe dan lookup berlaku.
+
+**L3.** int.
+
+**L4.** double.
+
+**L5.** Tidak, misalnya NaN.
+
+**L6.** Valid untuk spesialisasi yang digunakan dan kontraknya terpenuhi.
+
+**L7.** Tidak.
+
+**L8.** Tidak.
+
+**L9.** Tidak, masing-masing spesialisasi punya anggota sendiri.
+
+**L10.** Membentuk tipe data generik.
+
+**L11.** Konflik int dan double.
+
+**L12.** Keduanya menjadi parameter double; 2 dikonversi.
+
+**L13.** P pola tipe parameter, A tipe argumen.
+
+**L14.** int, top-level const tidak dipertahankan.
+
+**L15.** const int.
+
+**L16.** int* setelah penyesuaian array.
+
+**L17.** int dan 7.
+
+**L18.** Deduksi argumen template kelas dari initializer.
+
+**L19.** Sample<int>.
+
+**L20.** Tidak; braced-init-list tanpa tipe deduksi yang sesuai gagal.
+
+**L21.** Posisi tipe yang tidak menghasilkan informasi deduction.
+
+**L22.** Misalnya pick<double>(2, 3.5).
+
+**L23.** Definisi dasar keluarga.
+
+**L24.** 0.
+
+**L25.** 1.
+
+**L26.** 2.
+
+**L27.** 1.
+
+**L28.** Tidak.
+
+**L29.** Overload atau dispatch.
+
+**L30.** Ambigu.
+
+**L31.** Sebelum penggunaan yang akan menginstansiasi primary untuk spesialisasi tersebut.
+
+**L32.** Parameter template berupa nilai yang memenuhi syarat.
+
+**L33.** Tipe berbeda.
+
+**L34.** Tidak, bukan constant expression.
+
+**L35.** Tidak, harus structural dan memenuhi aturan lain.
+
+**L36.** Vector atau penyimpanan dinamis.
+
+**L37.** Tidak, return-only T perlu argumen eksplisit atau konteks deduction lain.
+
+**L38.** 4 elemen.
+
+**L39.** Tidak; harus diukur.
+
+**L40.** Verifikasi kondisi pada compile time.
+
+#### Solusi evaluasi
+
+**E1.** Deduksi pertama konflik; kedua T diketahui double dan 2 dikonversi.
+
+**E2.** Sample<double> lewat CTAD dari constructor.
+
+**E3.** Explicit Kind<bool> hanya bool; pola pointer parsial cocok bool*.
+
+**E4.** Misalnya template<class A,class B> struct Duo2 { A a; B b; };
+
+**E5.** By-value membuang top-level cv; T& mempertahankan const objek yang dirujuk.
+
+**E6.** Agar N dan T tetap tersedia tanpa decay ke pointer.
+
+**E7.** Instansiasi ambigu; ubah pola atau beri spesialisasi yang jelas.
+
+**E8.** Buffer<T,N> untuk N konstan; std::vector<T> untuk ukuran runtime.
+
+**E9.** NaN menyebabkan perbandingan floating tertentu false; operator pengguna dapat melanggar transitivitas.
+
+**E10.** Kandidat dapat menang tanpa semantik tepat, diagnosis sulit, dan kontrak tidak jelas.
+
+### Bab 8.1 B — Pack, instansiasi dan constraints
+
+#### CPW08.06 — Parameter pack dan fold expression
+
+Pack adalah urutan parameter template atau argumen fungsi berjumlah nol atau lebih. `template<class... Ts>` mendeklarasikan pack tipe. `Ts... values` membentuk parameter pack fungsi dan `sizeof...(Ts)` adalah banyaknya elemen.
+
+Fold expression (C++17) mengurangi pack dengan suatu operator. Dengan argumen 1,2,3:
+
+```cpp
+template<class... Ts>
+auto total(Ts... v) { return (0 + ... + v); }
+```
+
+Ini binary left fold, mengelompokkan ((0+1)+2)+3, menghasilkan 6. Jika pack kosong hasilnya 0, initializer. Binary right fold `(v + ... + 0)` mengelompokkan v1+(v2+(v3+0)). Untuk operasi non-asosiatif, hasil dapat berbeda. Dengan 10,3,2, left fold pengurangan dari 100 menghasilkan 85, sedangkan right fold `(v - ... - 100)` menghasilkan 10-(3-(2-100))=-91.
+
+Fold menentukan pengelompokan operator, bukan otomatis urutan evaluasi untuk setiap operator. Untuk efek yang perlu berurutan, pilih operator comma built-in atau mekanisme urutan eksplisit; operator overloaded harus diperhatikan. Unary fold kosong hanya mempunyai identitas yang didefinisikan untuk && (true), || (false), comma (void()). Jangan menggunakan unary sum kosong tanpa kontrak.
+
+#### CPW08.07 — Dependent name dan two-phase lookup
+
+Nama dependent bergantung pada parameter template. Nama nondependent umumnya dicari dan ditetapkan pada konteks definisi template. Nama dependent dicari menurut aturan ketika spesialisasi diketahui; sebagian dependent name juga diperiksa saat parsing untuk menentukan struktur sintaks.
+
+Istilah two-phase lookup membantu mengingat dua konteks tersebut, tetapi tidak berarti compiler menunda seluruh parsing hingga instansiasi. Argument-dependent lookup (ADL) dapat menemukan fungsi dari namespace atau kelas yang terkait dengan tipe argumen. Ia tidak menjadikan semua deklarasi yang baru muncul sebagai kandidat bebas.
+
+Untuk dependent nested type, gunakan typename pada konteks yang memerlukannya, agar parser mengetahui bahwa nama menandakan tipe. Untuk dependent member template, kata template membedakan token < dari operator perbandingan pada konteks yang memerlukannya.
+
+```cpp
+template<class Collection>
+typename Collection::value_type head(Collection const& c) {
+    return c.front();
+}
+```
+
+Kata typename di return type tersebut valid. Beberapa konteks C++20 mengizinkan penghilangan typename karena tata bahasa sudah menentukan tipe; menuliskannya secara tepat tetap membantu belajar.
+
+Contoh `obj.template read<int>()` bila obj mempunyai tipe dependent. Untuk dependent base class, anggota yang hendak dicari saat instansiasi sering dapat diakses via `this->member`. Jangan menganggap nama base selalu ditemukan melalui lookup tanpa kualifikasi.
+
+#### CPW08.08 — Instansiasi dan ODR
+
+Instansiasi membentuk spesialisasi dari template ketika diperlukan oleh aturan. Class template specialization biasanya diinstansiasi saat tipe lengkap diperlukan atau kelengkapan memengaruhi semantik. Instansiasi kelas tidak otomatis berarti setiap body member function yang tidak digunakan ikut diinstansiasi.
+
+Explicit instantiation definition dapat digunakan untuk menginstansiasi kombinasi tertentu di satu translation unit. Deklarasi `extern template` pada kondisi yang sesuai menekan instansiasi implisit, dengan kewajiban memberikan definisi yang dibutuhkan di tempat lain.
+
+```cpp
+// Ilustrasi multi-file (tidak dijalankan oleh fixture):
+// scale.hpp:
+template<class T> T scale(T x) { return x + x; }
+extern template int scale<int>(int);
+
+// scale.cpp (setelah include header):
+// template int scale<int>(int);
+```
+
+ODR adalah One Definition Rule, seperangkat aturan jumlah dan kesesuaian definisi. Template biasanya membutuhkan definisi reachable pada penggunaan yang menginstansiasi. Banyak definisi template lintas translation unit dapat diizinkan jika syarat ODR dipenuhi: misalnya token sama dan lookup yang diwajibkan konsisten, serta batas modul. Bukan berarti semua definisi bebas diduplikasi. Pelanggaran tertentu tidak wajib didiagnosis.
+
+Risiko nyata: macro berbeda ketika header yang sama di-include di dua translation unit dapat menghasilkan body berbeda meski nama sama. Jangan mengandalkan linker untuk menemukan seluruh pelanggaran ODR. Explicit specialization fungsi yang bukan inline juga tidak otomatis mendapat kelonggaran yang sama dengan primary template.
+
+#### CPW08.09 — SFINAE
+
+SFINAE, *Substitution Failure Is Not An Error*, adalah aturan bahwa kegagalan substitusi tertentu pada immediate context deduksi menyebabkan kandidat fungsi template dibuang, bukan langsung membuat seluruh overload set tidak valid.
+
+Contoh lama:
+
+```cpp
+template<class T>
+std::enable_if_t<std::is_integral_v<T>, int>
+code(T) { return 1; }
+int code(...) { return 0; }
+```
+
+Jika T adalah double, enable_if_t<false,int> tidak memiliki tipe yang diminta. Kandidat template ini dibuang; fallback ellipsis dapat dipilih. Jika typo terjadi di dalam body fungsi template terpilih, itu bukan kegagalan immediate context dan dapat menjadi hard error.
+
+Immediate context penting: evaluasi yang memicu instansiasi template lain sebagai efek samping dapat menghasilkan error di luar immediate context. SFINAE bukan mekanisme exception untuk compile error umum. Kode baru C++20 sering lebih jelas dengan requires atau konsep.
+
+#### CPW08.10 — Concepts dan requires
+
+Concept adalah predikat bernama atas argumen template. Requires-clause membatasi kandidat: ia harus memenuhi constraint yang berasosiasi agar dapat dipilih. Requires-expression memeriksa keberadaan ekspresi, tipe atau kondisi tertentu dalam konteks yang tidak mengevaluasi ekspresi untuk efek runtime.
+
+```cpp
+template<class T>
+concept HasCount = requires(T const& t) {
+    { t.count() } -> std::same_as<int>;
+};
+```
+
+Ini memeriksa bahwa count() valid pada const T& dan hasil ekspresinya sesuai dengan konsep same_as<int>. Ia tidak membuktikan bahwa count nonnegatif atau benar-benar menghitung jumlah elemen. Nama konsep harus cocok dengan kekuatan kontraknya.
+
+Empat bentuk requirement: simple (ekspresi valid), type (nama tipe valid), compound (ekspresi dengan syarat noexcept atau tipe), nested (constraint yang harus terpenuhi). Constraint normalization memengaruhi subsumption, bukan sekadar kesetaraan logis dua rumus yang ditulis terpisah. Konsep bernama ulang membantu compiler mengenali atomic constraints yang identik.
+
+**Praktikum.** Fixture menguji pack, ADL, constrained overload, SFINAE dan dependent type. Contoh dengan error sengaja tidak dimasukkan ke fixture.
+
+<!-- cxx20-test: cpw08-pack-constraints -->
+```cpp
+#include <cassert>
+#include <concepts>
+#include <type_traits>
+#include <vector>
+template<class... V> constexpr int sum(V... v) { return (0 + ... + v); }
+template<class... V> constexpr int left(V... v) { return (100 - ... - v); }
+template<class... V> constexpr int right(V... v) { return (v - ... - 100); }
+template<class... V> constexpr bool all(V... v) { return (v && ...); }
+
+template<class C>
+typename C::value_type read_front(C const& c) { return c.front(); }
+
+namespace data { struct Key {}; }
+template<class T> int via_adl(T x) { return measure(x); }
+namespace data { int measure(Key) { return 31; } }
+
+template<class T>
+std::enable_if_t<std::is_integral_v<T>, int> old_code(T) { return 1; }
+int old_code(...) { return 0; }
+
+template<class T>
+concept HasCount = requires(T const& t) {
+    { t.count() } -> std::same_as<int>;
+};
+struct Good { int count() const { return 4; } };
+struct Wrong { double count() const { return 4.0; } };
+template<class T> int quote(T const&) { return -1; }
+template<HasCount T> int quote(T const& t) { return t.count(); }
+
+int main() {
+    static_assert(sum() == 0 && sum(1,2,3) == 6);
+    static_assert(left(10,3,2) == 85);
+    static_assert(right(10,3,2) == -91);
+    static_assert(all() && !all(true,false));
+    static_assert(HasCount<Good> && !HasCount<Wrong>);
+    assert(read_front(std::vector<int>{6,7}) == 6);
+    assert(via_adl(data::Key{}) == 31);
+    assert(old_code(2) == 1 && old_code(2.5) == 0);
+    assert(quote(Good{}) == 4 && quote(Wrong{}) == -1);
+}
+```
+
+Sumber K49 N4950 [temp.variadic], [temp.res.general], [temp.dep], [temp.dep.candidate], [temp.inst], [temp.explicit], [temp.deduct.general], [temp.constr], [temp.concept] (templates.tex), [expr.prim.fold], [expr.prim.req] (expressions.tex), [basic.def.odr] (basic.tex). K50 Core Guidelines T.10, T.20, T.47, T.48, T.60, T.120 memberikan pertimbangan desain.
+
+
+#### Latihan bertahap
+
+**L1.** Pack boleh kosong?
+
+**L2.** sizeof...(Ts) pada tiga tipe?
+
+**L3.** sum() pada fixture?
+
+**L4.** sum(2,4,6)?
+
+**L5.** left(10,3,2)?
+
+**L6.** right(10,3,2)?
+
+**L7.** all() dengan unary &&?
+
+**L8.** Unary sum kosong?
+
+**L9.** Fold menentukan urutan evaluasi semua operator?
+
+**L10.** Operator built-in comma digunakan untuk apa?
+
+**L11.** Apa dependent name?
+
+**L12.** Nama nondependent umumnya dicari kapan?
+
+**L13.** ADL mencari di mana?
+
+**L14.** Apakah ADL berarti fungsi lain yang baru dideklarasikan selalu tersedia?
+
+**L15.** typename pada Collection::value_type menandakan apa?
+
+**L16.** obj.template read<int>() membedakan apa?
+
+**L17.** Bagaimana mencari dependent base member?
+
+**L18.** Apa implikasi lookup pada fungsi virtual?
+
+**L19.** Kapan class template diinstansiasi secara implisit?
+
+**L20.** Apakah setiap unused member body ikut diinstansiasi?
+
+**L21.** Apa explicit instantiation definition?
+
+**L22.** Apa extern template?
+
+**L23.** Apakah extern template sendiri menyediakan body?
+
+**L24.** Apa ODR?
+
+**L25.** Header yang dipengaruhi macro antar-TU berisiko apa?
+
+**L26.** Apakah linker selalu mendeteksi ODR?
+
+**L27.** Apa SFINAE?
+
+**L28.** enable_if_t<false,int> menyediakan tipe?
+
+**L29.** old_code(2.5)?
+
+**L30.** old_code(2)?
+
+**L31.** Apakah typo body terpilih biasa SFINAE?
+
+**L32.** Apa concept?
+
+**L33.** Requires-expression mengevaluasi count untuk efek runtime?
+
+**L34.** HasCount<Good>?
+
+**L35.** HasCount<Wrong>?
+
+**L36.** quote(Good{})?
+
+**L37.** quote(Wrong{})?
+
+**L38.** Apakah HasCount menjamin hasil nonnegatif?
+
+**L39.** Empat jenis requirement?
+
+**L40.** Apakah dua constraint yang logis ekuivalen selalu dianggap atomic constraint identik?
+
+#### Evaluasi mandiri
+
+**E1.** Hitung left(5,2) dan right(5,2).
+
+**E2.** Mengapa tidak mengganti semua fold dengan loop runtime homogen?
+
+**E3.** Bagaimana ADL pada via_adl(data::Key{}) menemukan measure?
+
+**E4.** Uraikan penyebab error dependent nested name tanpa typename di konteks ambigu.
+
+**E5.** Rancang distribusi template hanya untuk int dengan extern declaration.
+
+**E6.** Kenapa definisi template yang bergantung macro bisa melanggar ODR?
+
+**E7.** Bedakan SFINAE dan requires untuk tipe float pada fungsi integral-only.
+
+**E8.** Beri kasus yang lolos HasCount tetapi melanggar kontrak jumlah.
+
+**E9.** Apa yang harus diperiksa ketika dua constrained overload sama-sama cocok?
+
+**E10.** Apa batas fixture ADL?
+
+#### Solusi latihan
+
+**L1.** Ya.
+
+**L2.** 3.
+
+**L3.** 0, initializer.
+
+**L4.** 12.
+
+**L5.** 85.
+
+**L6.** -91.
+
+**L7.** true.
+
+**L8.** Tidak memiliki identitas didefinisikan.
+
+**L9.** Tidak; pengelompokan bukan sequencing universal.
+
+**L10.** Sequencing kiri lalu kanan.
+
+**L11.** Nama yang bergantung parameter template.
+
+**L12.** Konteks definisi template.
+
+**L13.** Entitas/namespace terkait tipe argumen menurut aturan ADL.
+
+**L14.** Tidak.
+
+**L15.** Nama tipe dependent.
+
+**L16.** Template argument list dari operator <.
+
+**L17.** Misalnya dengan this->member.
+
+**L18.** Lookup nama dan dispatch runtime adalah mekanisme berbeda.
+
+**L19.** Saat tipe lengkap diperlukan atau kelengkapan memengaruhi semantik.
+
+**L20.** Tidak.
+
+**L21.** Meminta instansiasi spesialisasi tertentu.
+
+**L22.** Explicit instantiation declaration.
+
+**L23.** Tidak.
+
+**L24.** Aturan jumlah dan kesesuaian definisi.
+
+**L25.** Definisi tidak ekuivalen dan pelanggaran ODR.
+
+**L26.** Tidak.
+
+**L27.** Kegagalan substitusi tertentu membuang kandidat.
+
+**L28.** Tidak.
+
+**L29.** Fallback 0.
+
+**L30.** Kandidat integral, 1.
+
+**L31.** Tidak, dapat menjadi hard error.
+
+**L32.** Predikat bernama atas argumen template.
+
+**L33.** Tidak.
+
+**L34.** true.
+
+**L35.** false, hasil double berbeda dari int.
+
+**L36.** 4.
+
+**L37.** -1.
+
+**L38.** Tidak.
+
+**L39.** Simple, type, compound, nested.
+
+**L40.** Tidak.
+
+#### Solusi evaluasi
+
+**E1.** (100-5)-2=93; 5-(2-100)=103.
+
+**E2.** Pack dapat heterogen, operasi dan tipe dipilih compile time; loop memerlukan representasi homogen atau mekanisme lainnya.
+
+**E3.** Key terkait namespace data; dependent call memakai ADL.
+
+**E4.** Parser tidak wajib menafsirkan nama sebagai tipe; gunakan typename tepat.
+
+**E5.** Header definisi dan extern template int scale<int>(int); TU implementasi explicit instantiation definition, klien link TU tersebut.
+
+**E6.** Token hasil preprocessing atau lookup dapat berbeda antar TU, sehingga syarat banyak definisi gagal.
+
+**E7.** SFINAE membuang kandidat saat immediate context gagal; requires menolak kandidat karena constraint false.
+
+**E8.** struct X { int count() const { return -3; } };
+
+**E9.** Conversion ranking, partial ordering dan subsumption constraint.
+
+**E10.** Menguji satu kasus namespace terkait; bukan seluruh lookup, overload, modul dan ODR.
+
+### Bab 9.1 A — Metaprogramming dan pemilihan kode
+
+Metaprogramming adalah penulisan program yang bekerja terhadap representasi atau pembentukan program. Di C++, beberapa teknik memindahkan perhitungan atau pilihan tipe ke compile time. Tidak setiap teknik memerlukan template; fungsi constexpr sering lebih sederhana.
+
+#### CPW09.01 — Constexpr, consteval dan constinit
+
+Ketiganya berkaitan dengan evaluasi konstan, tetapi menjamin hal berbeda.
+
+- constexpr pada fungsi mengizinkan pemanggilan menjadi bagian constant expression apabila syarat terpenuhi. Fungsi tetap dapat dipanggil pada runtime.
+- constexpr pada variabel mewajibkan initializer konstan yang sesuai dan objek const.
+- consteval mendeklarasikan immediate function. Immediate invocation harus memenuhi aturan constant expression; pemanggilan di konteks immediate function mempunyai aturan tersendiri.
+- constinit menjamin variabel static atau thread storage duration tidak memerlukan dynamic initialization. Ia tidak menjadikan variabel const.
+
+Misalkan `constexpr int square(int n){return n*n;}` dapat digunakan untuk `static_assert(square(3)==9);` atau dipanggil dengan nilai runtime. Overflow signed tetap tidak diperbolehkan dalam constant expression: constexpr bukan aritmetika tak terbatas.
+
+`consteval int offset(int n){return n+1;}` menuntut komputasi konstan pada pemanggilan biasa. Fungsi ini tepat untuk menghasilkan konfigurasi yang harus valid compile time. `constinit int current=offset(3);` menciptakan variabel bernilai awal 4 yang boleh diubah.
+
+Epistemologi: compiler menolak ketika bahasa mewajibkan constant expression dan syarat gagal; ini bukan prediksi performa. Optimization as-if dapat menghilangkan operasi runtime tanpa membuat kode sumber menjadi constant expression yang sah.
+
+#### CPW09.02 — Type traits
+
+Trait berarti sifat yang digunakan untuk menggolongkan atau mengubah tipe. Header type_traits menyediakan template predikat seperti is_integral, is_same, dan transformasi seperti remove_reference serta remove_cvref.
+
+Langkah contoh:
+
+1. T = const int&.
+2. remove_reference_t<T> menghasilkan const int.
+3. remove_cvref_t<T> menghasilkan int.
+4. is_integral_v<T> false, karena T adalah tipe referensi.
+5. is_integral_v<remove_cvref_t<T>> true.
+
+Decay lebih luas daripada remove_cvref, karena array dapat berubah menjadi pointer dan fungsi menjadi pointer fungsi. Untuk int(&)[4], remove_cvref_t menghasilkan int[4], decay_t menghasilkan int*.
+
+Trait bukan introspeksi nilai runtime. Tipe Int tidak menjamin nilai positif, dan is_trivially_copyable tidak secara otomatis membuktikan bahwa byte serialization portabel antar-ABI. Beberapa trait punya syarat kelengkapan tipe dan batas spesialisasi pengguna; baca kontraknya.
+
+#### CPW09.03 — If constexpr
+
+If constexpr memilih satu statement berdasarkan constant expression Bool. Dalam instansiasi templated entity, cabang yang discarded tidak diinstansiasi setelah kondisi tidak dependent lagi. Ini memungkinkan cabang berbeda memakai operasi yang tidak valid untuk semua tipe.
+
+```cpp
+template<class T>
+std::size_t footprint(T const& x) {
+    if constexpr (std::is_integral_v<T>)
+        return sizeof(T);
+    else
+        return x.size();
+}
+```
+
+Untuk int, x.size() tidak diinstansiasi. Untuk string, cabang else memanggil size. Nama nondependent yang invalid atau sintaks salah masih dapat ditolak; if constexpr bukan pengganti preprocessor untuk menyembunyikan sembarang kode rusak. Di luar template, cabang discarded tetap diperiksa secara semantik.
+
+Return type auto yang dideduksi tidak mempertimbangkan return di discarded statement pada instansiasi terkait. Pilihan compile time ini berbeda dari if biasa, yang membutuhkan kedua cabang sah dan memilih ketika dieksekusi.
+
+#### CPW09.04 — Tag dispatch
+
+Tag adalah penanda tipe atau nilai yang membawa kategori ke proses pemilihan. Tag dispatch memilih overload dengan mengirim objek tag, misalnya `std::true_type{}` atau `std::false_type{}`. Teknik ini digunakan sebelum if constexpr dan masih berguna ketika beberapa fungsi khusus dipisahkan.
+
+```cpp
+template<class T>
+int label_impl(T const&, std::true_type) { return 1; }
+template<class T>
+int label_impl(T const&, std::false_type) { return 2; }
+
+template<class T>
+int label(T const& t) {
+    return label_impl(t, std::is_integral<T>{});
+}
+```
+
+Tipe tag ditentukan compile time. Overload resolution memilih satu label_impl sesuai tipe tag. Tag sendiri bukan dispatch virtual atau pemeriksaan dinamis. Compiler dapat menghilangkan penyimpanan tag kosong, tetapi jangan menjanjikan layout tertentu atau waktu eksekusi nol tanpa melihat hasil.
+
+#### CPW09.05 — Perfect forwarding dan reference collapsing
+
+*Forwarding* berarti meneruskan argumen. Perfect forwarding mempertahankan cv-qualification dan value category yang relevan agar fungsi tujuan dapat memilih overload sebagaimana pemanggilan langsung.
+
+Untuk parameter template yang dideduksi `T&&` dengan T parameter tipe cv-unqualified dari fungsi itu, argumen lvalue membuat T dideduksi sebagai referensi lvalue. Ini disebut forwarding reference. Bentuk `const T&&` bukan forwarding reference; demikian pula T yang sudah dipilih oleh class template tidak otomatis forwarding reference pada member biasa.
+
+Reference collapsing ketika substitusi membentuk referensi ke tipe referensi:
+
+| Bentuk konsep | Hasil |
+|---|---|
+| T& lalu & | T& |
+| T& lalu && | T& |
+| T&& lalu & | T& |
+| T&& lalu && | T&& |
+
+Karena parameter bernama adalah lvalue expression walaupun tipe deklarasinya int&&, `sink(x)` tidak mempertahankan kategori rvalue asal. Gunakan `std::forward<T>(x)`, yang melakukan cast ke T&& sesuai collapse.
+
+std::move tidak memindahkan objek dengan sendirinya; ia mengubah kategori ekspresi menjadi xvalue menurut tipe, sehingga operasi yang dipilih dapat melakukan move. std::forward juga cast, bukan jaminan tidak terjadi copy. Setelah argumen diteruskan ke operasi yang mengonsumsi objek, jangan memakai keadaan asal tanpa memeriksa kontraknya.
+
+#### CPW09.06 — Forwarding constructor dan hijacking
+
+Constructor template dengan `U&&` dapat menang atas copy constructor `Widget(const Widget&)` pada lvalue Widget nonconst, karena deduction memberi Widget& dan tidak memerlukan konversi const.
+
+Jika body forwarding constructor mencoba membentuk anggota string dari Widget, kompilasi gagal walaupun copy constructor tersedia. Solusinya batasi kandidat agar tidak menerima tipe kelas sendiri, serta syaratkan anggota memang constructible dari argumen.
+
+```cpp
+template<class U>
+    requires (!std::same_as<std::remove_cvref_t<U>, Widget> &&
+              std::constructible_from<std::string, U&&>)
+explicit Widget(U&& u) : name(std::forward<U>(u)) {}
+```
+
+Suatu kelas yang menghendaki derived types diproses oleh copy dari base mungkin perlu pembatasan lebih ketat daripada mengecualikan tipe sendiri. Desain ini tidak menyelesaikan semua overload API; tambahkan tes untuk const, lvalue, rvalue, dan tipe turunan yang relevan.
+
+#### CPW09.07 — Constrained overload dan partial ordering
+
+Overload resolution tidak sekadar memilih fungsi yang punya paling banyak requires. Kandidat harus viable; conversion sequence comparison dan aturan pemilihan best candidate berlaku. Pada template dengan bentuk parameter setara, constraint dapat menentukan yang lebih khusus melalui subsumption.
+
+```cpp
+template<class T> concept Whole = std::integral<T>;
+template<class T> concept SignedWhole = Whole<T> && std::is_signed_v<T>;
+
+template<Whole T> int route(T) { return 1; }
+template<SignedWhole T> int route(T) { return 2; }
+```
+
+SignedWhole menyertakan atomic constraint dari Whole lewat normalisasi konsep. Untuk int, keduanya terpenuhi, tetapi versi SignedWhole lebih constrained pada parameter yang sama. Untuk unsigned, versi Whole berlaku.
+
+Jangan menyamakan C++ subsumption dengan theorem prover atas semua fungsi boolean. Dua ekspresi trait yang ditulis ulang di lokasi berbeda dapat membentuk atomic constraint berbeda. Gunakan konsep bernama yang reusable.
+
+Partial ordering template juga membandingkan bentuk parameter: overload `f(T*)` lebih khusus daripada `f(T)` dalam situasi yang sesuai. Ini bukan bentuk partial specialization fungsi; keduanya overload.
+
+#### CPW09.08 — CRTP, policy dan type erasure
+
+CRTP (Curiously Recurring Template Pattern) adalah teknik kelas dasar berparameter dengan tipe turunan sendiri, misalnya `struct Meter : Base<Meter>`. Base dapat memanggil operasi pada Derived melalui static_cast pada receiver yang benar.
+
+Prasyarat sangat penting: ketika cast dan penggunaan terjadi, objek harus benar-benar bagian dari Derived yang sesuai. Jangan memakai base terpisah atau cast ke derived lain. CRTP tidak menyediakan heterogenitas runtime melalui satu Base<T> yang sama.
+
+*Policy* adalah strategi yang ditetapkan sebagai parameter. Misalnya kelas Reporter<Policy> memakai operasi Policy::format tanpa memerlukan inheritance. Policy dipilih saat pembentukan tipe; state policy bisa juga disimpan sebagai member.
+
+Type erasure menyembunyikan tipe implementasi konkret di balik antarmuka seragam, misalnya std::function<int(int)>. Ia dapat menyimpan berbagai callable yang memenuhi tanda tangan. Implementasi dapat memakai indirect call dan storage dinamis atau optimisasi lain. Jangan menjanjikan bahwa template selalu inline atau type erasure selalu mengalokasi.
+
+##### Praktikum
+
+<!-- cxx20-test: cpw09-compiletime-forwarding -->
+```cpp
+#include <cassert>
+#include <concepts>
+#include <functional>
+#include <string>
+#include <type_traits>
+#include <utility>
+
+constexpr int square(int n) { return n*n; }
+consteval int offset(int n) { return n+1; }
+constinit int current = offset(3);
+
+template<class T> int category(T const& v) {
+    if constexpr (std::is_integral_v<T>) return v != 0;
+    else return static_cast<int>(v.size());
+}
+template<class T> int tag_impl(T const&, std::true_type) { return 1; }
+template<class T> int tag_impl(T const&, std::false_type) { return 2; }
+template<class T> int tag(T const& x) {
+    return tag_impl(x, std::is_integral<T>{});
+}
+int sink(int&) { return 1; }
+int sink(int const&) { return 2; }
+int sink(int&&) { return 3; }
+template<class T> int send(T&& x) { return sink(std::forward<T>(x)); }
+
+struct Widget {
+    std::string name;
+    Widget(Widget const&) = default;
+    Widget(Widget&&) = default;
+    template<class U>
+        requires (!std::same_as<std::remove_cvref_t<U>, Widget> &&
+                  std::constructible_from<std::string, U&&>)
+    explicit Widget(U&& u) : name(std::forward<U>(u)) {}
+};
+
+template<class T> concept Whole = std::integral<T>;
+template<class T> concept SignedWhole = Whole<T> && std::is_signed_v<T>;
+template<Whole T> int route(T) { return 1; }
+template<SignedWhole T> int route(T) { return 2; }
+
+template<class D> struct Base {
+    int run() const { return static_cast<D const&>(*this).value(); }
+};
+struct Meter : Base<Meter> {
+    int value() const { return 21; }
+};
+struct Twice { static int run(int n) { return n*2; } };
+template<class P> int execute(int n) { return P::run(n); }
+
+int main() {
+    static_assert(square(3) == 9);
+    static_assert(std::is_same_v<std::remove_cvref_t<const int&>,int>);
+    static_assert(std::is_same_v<std::remove_cvref_t<int(&)[4]>,int[4]>);
+    static_assert(std::is_same_v<std::decay_t<int(&)[4]>,int*>);
+    static_assert(!std::is_integral_v<int&>);
+    assert(current == 4);
+    ++current;
+    assert(square(current) == 25);
+    assert(category(7) == 1 && category(std::string("abc")) == 3);
+    assert(tag(3) == 1 && tag(3.0) == 2);
+    int a = 0; const int b = 0;
+    assert(send(a) == 1 && send(b) == 2 && send(2) == 3);
+    Widget w("meter");
+    Widget copy(w);
+    Widget moved(std::move(copy));
+    assert(w.name == "meter" && moved.name == "meter");
+    assert(route(3) == 2 && route(3u) == 1);
+    assert(Meter{}.run() == 21 && execute<Twice>(4) == 8);
+    std::function<int(int)> erased = [](int n){return n+3;};
+    assert(erased(4) == 7);
+}
+```
+
+Uji kategori value melalui overload berbeda, bukan asumsi tentang jumlah copy dari assembly. Fixture tidak menyimpan referensi ke temporary atau menguji constructor yang gagal kompilasi.
+
+Sumber K49 N4950 [dcl.constexpr], [dcl.constinit], [dcl.ref], [expr.const], [stmt.if], [meta.unary.cat], [meta.trans.ref], [meta.trans.other], [forward], [temp.deduct.call], [temp.func.order], [temp.constr.order] serta [func.wrap.func], dari source/declarations.tex, expressions.tex, statements.tex, meta.tex, utilities.tex, templates.tex pada pin n4950. K50 F.19 (forwarding), T.10, T.20, T.49 dan T.120 (konsep, type erasure dan pembatasan metaprogramming). CRTP dan policy adalah pola desain yang dijelaskan dengan contoh orisinal, bukan keyword bahasa.
+
+
+#### Latihan bertahap
+
+**L1.** constexpr fungsi selalu dieksekusi compile time?
+
+**L2.** consteval biasa dengan argumen runtime?
+
+**L3.** constinit membuat variabel immutable?
+
+**L4.** Constinit berlaku untuk storage duration apa?
+
+**L5.** Overflow signed dalam constant expression dapat diterima?
+
+**L6.** remove_reference_t<const int&>?
+
+**L7.** remove_cvref_t<const int&>?
+
+**L8.** is_integral_v<int&>?
+
+**L9.** decay_t<int(&)[4]>?
+
+**L10.** remove_cvref_t<int(&)[4]>?
+
+**L11.** Trait membuktikan nilai aktual positif?
+
+**L12.** If constexpr condition perlu apa?
+
+**L13.** Cabang discarded instansiasi template?
+
+**L14.** If constexpr dapat menyembunyikan semua sintaks invalid?
+
+**L15.** Auto return deduction mempertimbangkan discarded return?
+
+**L16.** Apa tag dispatch?
+
+**L17.** label(3) menggunakan tag apa?
+
+**L18.** label(3.0) menggunakan tag apa?
+
+**L19.** Apakah tag dispatch virtual dispatch?
+
+**L20.** T deduksi saat send(a) untuk int lvalue?
+
+**L21.** T deduksi saat send(2)?
+
+**L22.** T deduksi saat send(b) untuk const int lvalue?
+
+**L23.** int& && collapse?
+
+**L24.** int&& && collapse?
+
+**L25.** int&& & collapse?
+
+**L26.** Parameter bernama int&& adalah ekspresi apa?
+
+**L27.** std::move memindahkan objek?
+
+**L28.** std::forward<T>(x) mempertahankan apa?
+
+**L29.** const T&& forwarding reference?
+
+**L30.** Mengapa generic constructor dapat mengalahkan const copy constructor?
+
+**L31.** Apa fungsi remove_cvref dalam constraint Widget?
+
+**L32.** Mengapa konstruktibilitas string juga diperiksa?
+
+**L33.** route(3)?
+
+**L34.** route(3u)?
+
+**L35.** Apakah banyak requires selalu menang?
+
+**L36.** Apa fungsi subsumption dalam contoh?
+
+**L37.** CRTP adalah apa?
+
+**L38.** Policy template dipilih kapan?
+
+**L39.** Apa type erasure?
+
+**L40.** std::function selalu mengalokasikan heap?
+
+#### Evaluasi mandiri
+
+**E1.** Bedakan constexpr int n=square(3) dan int n=square(input).
+
+**E2.** Mengapa consteval tidak sama dengan constinit?
+
+**E3.** Tentukan remove_cvref_t<const double(&)[2]> dan decay_t referensi tersebut.
+
+**E4.** Mengapa if constexpr untuk int mengabaikan x.size(), tetapi `bad_identifier()` nondependent dapat gagal?
+
+**E5.** Uraikan send(const int lvalue) dan send(5).
+
+**E6.** Mengapa forwarding constructor perlu mengecualikan Widget?
+
+**E7.** Rancang constraint overload untuk integer dan signed integer.
+
+**E8.** Apa beda CRTP dan virtual dispatch untuk koleksi heterogen?
+
+**E9.** Pilih policy atau type erasure bila strategi baru dipilih dari konfigurasi runtime.
+
+**E10.** Apa yang dibuktikan fixture dan apa yang tidak?
+
+#### Solusi latihan
+
+**L1.** Tidak.
+
+**L2.** Ditolak jika bukan constant expression.
+
+**L3.** Tidak.
+
+**L4.** Static atau thread.
+
+**L5.** Tidak.
+
+**L6.** const int.
+
+**L7.** int.
+
+**L8.** false.
+
+**L9.** int*.
+
+**L10.** int[4].
+
+**L11.** Tidak.
+
+**L12.** Constant expression setelah konversi Bool.
+
+**L13.** Tidak diinstansiasi setelah kondisi tidak dependent.
+
+**L14.** Tidak.
+
+**L15.** Tidak pada instansiasi itu.
+
+**L16.** Pemilihan overload berdasarkan tag tipe.
+
+**L17.** std::true_type.
+
+**L18.** std::false_type.
+
+**L19.** Tidak.
+
+**L20.** int&.
+
+**L21.** int.
+
+**L22.** const int&.
+
+**L23.** int&.
+
+**L24.** int&&.
+
+**L25.** int&.
+
+**L26.** Lvalue.
+
+**L27.** Tidak sendiri, ia menghasilkan xvalue.
+
+**L28.** Kategori nilai yang dikodekan dalam T serta cv yang relevan.
+
+**L29.** Tidak.
+
+**L30.** Deduksi lvalue nonconst memberi kecocokan referensi lebih baik.
+
+**L31.** Mengenali tipe Widget tanpa variasi cv/reference.
+
+**L32.** Agar kandidat hanya menerima argumen yang dapat menginisialisasi member.
+
+**L33.** 2.
+
+**L34.** 1.
+
+**L35.** Tidak; viability, ranking dan ordering juga menentukan.
+
+**L36.** SignedWhole menyertakan constraint Whole dan lebih khusus.
+
+**L37.** Base<Derived> dengan Derived mewarisi instans base tersebut.
+
+**L38.** Saat argumen template ditentukan.
+
+**L39.** Menyembunyikan tipe konkret di balik interface seragam.
+
+**L40.** Tidak; bergantung callable dan implementasi.
+
+#### Solusi evaluasi
+
+**E1.** Pertama membutuhkan constant expression; kedua dapat berjalan runtime.
+
+**E2.** Constexpr evaluation berlaku immediate function; constinit memastikan fase inisialisasi variabel static/thread, tidak const.
+
+**E3.** double[2] (remove_cv pada array juga menghapus kualifikasi elemen const) dan const double*.
+
+**E4.** Yang pertama dependent discarded; nama nondependent diperiksa menurut lookup sebelum instansiasi.
+
+**E5.** T=const int&, collapse const int&, forward lvalue memilih sink const; T=int, forward int&& memilih overload rvalue.
+
+**E6.** Candidate U=Widget& dapat menjadi kecocokan lebih baik daripada const copy, lalu body mencoba konstruksi string yang tidak sah.
+
+**E7.** Konsep Whole = integral, SignedWhole = Whole && is_signed_v<T>; gunakan pada dua overload parameter sama.
+
+**E8.** Spesialisasi CRTP berbeda tipe; virtual interface memungkinkan base pointer/reference seragam ketika kontrak dan lifetime sesuai.
+
+**E9.** Type erasure atau interface runtime; policy template cocok bila pilihan diketahui saat pembentukan tipe.
+
+**E10.** Static asserts dan outcome overload/kontrak contoh; tidak membuktikan inlining, biaya, atau seluruh overload set.
+
+### Bab 10.1 A — Nilai majemuk, kegagalan, resource dan modul
+
+C++ modern menyediakan tipe library yang membuat sebagian pilihan desain menjadi eksplisit. Kita dapat menyatakan ada/tidaknya nilai, satu dari beberapa alternatif, atau hasil sukses/gagal, tanpa menggunakan sentinels yang mudah ambigu.
+
+#### CPW10.01 — Pair, tuple dan structured binding
+
+Pair adalah pasangan dua komponen. Tuple menggeneralisasi pasangan ke urutan elemen berjumlah tetap dan bertipe mungkin berbeda. Dalam matematika, produk tipe menyatakan semua kombinasi nilai dari tiap komponen.
+
+```cpp
+std::pair<int, bool> flag{4, true};
+std::tuple<int, std::string, double> entry{3, "sensor", 2.5};
+```
+
+std::get<0>(entry) mengakses int, std::get<1>(entry) mengakses string. Indeks dimulai dari nol dan merupakan argumen template. get<T> hanya berlaku jika T muncul tepat satu kali pada tuple yang relevan.
+
+Structured binding (C++17) memberikan nama untuk komponen: `auto [index,name,value] = entry;`. Pada contoh lvalue entry ini, objek tersembunyi dibuat sebagai salinan, kemudian nama komponen terkait objek tersebut. `auto& [index,name,value] = entry;` mengikat pada komponen entry, sehingga perubahan dapat memengaruhi entry. Nama-nama structured binding memiliki aturan decltype khusus; jangan menyederhanakan semuanya menjadi assignment dari get.
+
+Structured binding juga bekerja pada array dan kelas dengan struktur yang memenuhi syarat [dcl.struct.bind]; tuple-like protocol bukan satu-satunya cara. std::tie membuat tuple referensi lvalue dan bukan pemilik nilai independen. Jaga lifetime objek rujukan. Untuk entitas dengan identitas domain yang jelas, struct bernama field sering lebih informatif daripada posisi tuple.
+
+#### CPW10.02 — Optional
+
+Optional berasal dari optional, sesuatu yang dapat ada atau tidak. std::optional<T> menyimpan objek T atau keadaan disengaged. Ia cocok bila ketiadaan merupakan hasil yang sah dan tidak memerlukan penjelasan penyebab.
+
+Contoh pencarian sensor: nomor sensor 0 adalah nilai valid. Jika API mengembalikan 0 untuk "tidak ditemukan", pemakai tidak dapat membedakan nomor 0 asli. optional<int> menyatakan kedua keadaan secara terpisah.
+
+`if (result)` dan has_value() menguji keberadaan, bukan kebenaran nilai T. optional<bool>{false} tetap engaged. Operator * dan -> memiliki prasyarat nilai tersedia. value() melakukan pemeriksaan dan melempar bad_optional_access jika kosong. value_or(fallback) memberi nilai cadangan (argumennya tetap dievaluasi ketika memanggil fungsi).
+
+Optional tidak menjamin bebas dari alokasi dinamis dalam T. Pembungkus menyimpan nilai di dalam objek optional, sedangkan T mungkin memiliki alokasi sendiri. Jangan menyimpan referensi langsung lewat optional<T&> pada C++23; gunakan representasi yang sah seperti pointer non-owning atau reference_wrapper, dengan lifetime jelas.
+
+#### CPW10.03 — Variant dan visitation
+
+Variant merepresentasikan satu alternatif dari himpunan tipe yang diketahui compile time. Misalnya variant<int, std::string> dapat menyimpan sebuah int atau string. Ini mirip tipe sum yang telah dipelajari.
+
+`std::visit` menjalankan visitor dengan alternatif aktif. Visitor harus valid untuk seluruh alternatif (atau seluruh kombinasi jika banyak variant) sesuai ketentuan value category dan tipe hasil overload visit. Pada kasus return type deduksi biasa, hasil alternatif harus memiliki tipe dan value category sama. Overload dengan return R eksplisit memakai aturan INVOKE<R>.
+
+std::get<T>(v) membutuhkan T unik dan melempar bad_variant_access jika alternatif aktif berbeda. std::get_if<T>(&v) dapat mengembalikan pointer jika cocok atau null jika tidak. index() memberi posisi alternatif aktif.
+
+variant bisa valueless_by_exception dalam kondisi tertentu, misalnya exception saat perpindahan alternatif. Tidak setiap exception memicu keadaan ini dan program tidak boleh bergantung pada kemunculannya untuk semua jenis assignment. std::visit melempar bad_variant_access bila input valueless. std::monostate dapat dipakai sebagai alternatif kosong normal, berbeda dari keadaan valueless akibat exception.
+
+#### CPW10.04 — Expected C++23
+
+std::expected<T,E> adalah abstraksi nilai sukses T atau galat E. Tidak seperti optional, ia menyatakan penyebab kegagalan. Tidak seperti variant yang hanya memuat alternatif umum, expected memiliki makna sukses/gagal dan operasi observasi/komposisi khusus.
+
+Contoh pembagian integer yang valid jika penyebut positif dan pembilang nonnegatif. Kegagalan dapat berjenis invalid_numerator atau invalid_denominator. API memeriksa syarat sebelum melakukan pembagian, sehingga penyebut nol tidak dievaluasi.
+
+`has_value()` atau konversi bool menguji sukses. Operator * mensyaratkan sukses. error() mensyaratkan keadaan gagal. value() pada gagal melempar bad_expected_access<E> dengan ketentuan tipe E yang berlaku. expected<void,E> mewakili operasi sukses tanpa payload atau gagal dengan E.
+
+Expected menjamin keadaan sukses atau gagal tanpa ketiga valueless. Namun operasi pembentukan atau akses masih bisa melempar berdasarkan jenis yang dipakai. Expected bukan pengganti seluruh exception dan tidak otomatis menangkap exception dari operasi pemakai.
+
+Operasi monadic C++23 and_then menerapkan fungsi yang mengembalikan expected dengan tipe error yang sama jika sukses, atau meneruskan error. Transform mengubah payload ketika sukses; or_else menangani kegagalan dan transform_error memetakan error sesuai kontraknya. Dukungan library bisa berbeda antara basic expected dan monadic operations; periksa feature-test macro dan kompilasi aktual, bukan hanya flag -std=c++23.
+
+<!-- cxx23-test: cpw10-expected-result -->
+```cpp
+#include <cassert>
+#include <expected>
+enum class Err { numerator, denominator };
+std::expected<int,Err> divide_nonnegative(int x, int y) {
+    if (x < 0) return std::unexpected(Err::numerator);
+    if (y <= 0) return std::unexpected(Err::denominator);
+    return x/y;
+}
+int main() {
+    auto good = divide_nonnegative(7,3);
+    auto zero = divide_nonnegative(0,3);
+    auto bad = divide_nonnegative(7,0);
+    auto negative = divide_nonnegative(-2,3);
+    assert(good && *good == 2);
+    assert(zero && *zero == 0);
+    assert(!bad && bad.error() == Err::denominator);
+    assert(!negative && negative.error() == Err::numerator);
+    try { (void)bad.value(); }
+    catch (std::bad_expected_access<Err> const& e) {
+        assert(e.error() == Err::denominator);
+        return 0;
+    }
+    return 1;
+}
+```
+
+Fixture hanya memakai expected dasar; belum menguji operasi monadic. Ia memerlukan standard library yang benar-benar menyediakan header dan API expected (C++23). Run harus digolongkan unsupported jika toolchain yang dipakai belum mendukung fitur, bukan dianggap lulus. Versi compiler saja tidak menentukan library yang dipakai.
+
+#### CPW10.05 — Error code
+
+std::error_code memuat nilai integer dan error_category. Kesamaan dua kode ditentukan dari nilai dan kategori, bukan angka mentah. Kode dari API yang berbeda dapat mempunyai angka sama dengan arti berbeda.
+
+std::error_condition memberi representasi kondisi portabel; perbandingan code terhadap condition memakai mekanisme equivalence kategori. std::errc menyatakan kondisi umum seperti invalid_argument. Gunakan make_error_code atau make_error_condition sesuai jenis yang diinginkan.
+
+Konversi bool error_code menguji code.value()!=0; default constructed error_code mempunyai nilai nol. Ini bukan sama dengan bool expected: expected true berarti sukses, error_code true berarti galat nonzero. Tulis kontrak pengecekan dengan jelas.
+
+Jika kategori custom digunakan, objek error_category harus mempunyai lifetime mencukupi seluruh error_code yang merujuknya. Jangan menafsirkan tekstual message sebagai API stabil atau angka errno tertentu lintas OS. Untuk error handling tanpa exception, pastikan resource tetap dilepas, galat diteruskan, dan tidak diabaikan.
+
+#### CPW10.06 — Allocation dan polymorphic memory resources
+
+*Resource* adalah sumber daya yang diperlukan program, termasuk penyimpanan. Allocator memediasi perolehan/pelepasan storage menurut kontraknya. C++17 menyediakan std::pmr::memory_resource, antarmuka runtime untuk alokasi/dealokasi.
+
+Container std::pmr::vector<int> dapat memakai polymorphic_allocator terkait resource tertentu. Strategi resource dapat diubah saat konstruksi container tanpa mengubah tipe container PMR. Ini berbeda dari memilih tipe allocator via class template biasa.
+
+Monotonic buffer resource dapat memakai buffer awal lalu resource upstream. Dealokasi individual tidak melepaskan alokasi seperti heap biasa; release() atau destructor resource mengembalikan storage upstream dan mereset resource sesuai kontrak. Objek yang menggunakan storage harus dihancurkan atau tidak lagi digunakan sebelum resource dilepas; resource bukan pemilik lifetime seluruh objek C++ yang ditempatkan di storage tersebut.
+
+Contoh buffer lokal memerlukan urutan: buffer dibuat, resource dibuat, vector dibuat. Destructor berjalan terbalik: vector, resource, buffer. Bila resource berakhir sebelum vector, allocator dapat menunjuk resource tidak hidup. Jangan mengembalikan container yang merujuk resource lokal dari fungsi itu.
+
+Upstream null_memory_resource dapat menolak alokasi ketika buffer habis. Ukuran yang dibutuhkan termasuk alignment dan overhead; jangan menyimpulkan jumlah byte aktual dari ukuran buffer saja. Resource monotonic bukan jaminan thread safety atau nol latency; ukur sesuai penggunaan.
+
+#### CPW10.07 — Type-erased function wrapper
+
+std::function<R(Args...)> menyembunyikan tipe callable di balik call signature. Pemakai dapat menyimpan fungsi bebas, lambda yang menangkap state, atau function object yang memenuhi persyaratan.
+
+std::function adalah wrapper copyable; callable target yang disimpan harus memenuhi syarat konstruksi termasuk copy. Lambda dengan unique_ptr hasil move-capture biasanya move-only dan tidak bisa disimpan langsung ke std::function. C++23 menyediakan std::move_only_function untuk target yang dapat dipindahkan, dengan variasi cv/ref/noexcept pada signature. Periksa dukungan library sebelum menggunakannya.
+
+std::function kosong menghasilkan bad_function_call jika dipanggil. Jangan memakai aturan itu untuk move_only_function: invocation kosong melanggar prasyaratnya. Uji `if (f)` terlebih dahulu.
+
+Wrapper dapat memiliki callable yang memegang pointer atau reference ke objek lain. Menyalin wrapper tidak otomatis memperpanjang umur objek yang dirujuk. Lambda capture by reference tetap dapat dangling. Gunakan capture by value atau ownership yang sesuai kebutuhan.
+
+##### Praktikum: abstraksi nilai dan resource
+
+<!-- cxx20-test: cpw10-values-errors-pmr -->
+```cpp
+#include <array>
+#include <cassert>
+#include <cstddef>
+#include <functional>
+#include <memory_resource>
+#include <optional>
+#include <string>
+#include <system_error>
+#include <tuple>
+#include <type_traits>
+#include <utility>
+#include <variant>
+#include <vector>
+
+std::optional<int> find_number(bool found) {
+    if (found) return 0;
+    return std::nullopt;
+}
+
+int main() {
+    std::tuple<int,std::string,double> entry{3,"meter",2.5};
+    auto [i,name,value] = entry;
+    i = 8;
+    assert(i==8 && std::get<0>(entry)==3 && name=="meter" && value==2.5);
+    auto& [ri,rname,rv] = entry;
+    ri=9; rname="probe"; rv=4.0;
+    assert(std::get<0>(entry)==9 && std::get<1>(entry)=="probe");
+    assert(std::get<2>(entry)==4.0);
+    auto present = find_number(true);
+    auto absent = find_number(false);
+    assert(present && *present==0);
+    assert(!absent && absent.value_or(-1)==-1);
+    std::optional<bool> not_true{false};
+    assert(not_true.has_value() && !*not_true);
+
+    using Value = std::variant<int,std::string>;
+    auto score = [](Value const& v) {
+        return std::visit([](auto const& x) -> std::size_t {
+            if constexpr (std::is_same_v<std::remove_cvref_t<decltype(x)>,int>)
+                return x >= 0 ? static_cast<std::size_t>(x) : 0;
+            else return x.size();
+        }, v);
+    };
+    Value item = 5;
+    assert(item.index()==0 && score(item)==5);
+    item = std::string("xyz");
+    assert(item.index()==1 && score(item)==3);
+    assert(std::get_if<int>(&item)==nullptr);
+    assert(std::get_if<std::string>(&item)!=nullptr);
+
+    std::error_code ec = std::make_error_code(std::errc::invalid_argument);
+    assert(ec && ec==std::errc::invalid_argument);
+    assert(ec.category()==std::generic_category());
+    std::error_code other(ec.value(), std::system_category());
+    assert(ec!=other);
+    ec.clear(); assert(!ec);
+
+    alignas(std::max_align_t) std::array<std::byte,1024> storage{};
+    std::pmr::monotonic_buffer_resource pool(
+        storage.data(), storage.size(), std::pmr::null_memory_resource());
+    {
+        std::pmr::vector<int> data(&pool);
+        // Small bounded allocation; the fixture checks success on CI hosts.
+        data.reserve(8);
+        for(int n=0;n<8;++n) data.push_back(n*n);
+        assert(data.size()==8 && data.back()==49);
+        assert(data.get_allocator().resource()==&pool);
+    }
+    pool.release();
+
+    std::function<int(int)> f = [base=7](int x){return base+x;};
+    auto copied=f;
+    assert(copied(3)==10);
+    f=nullptr; assert(!f && copied(3)==10);
+    try { (void)f(3); }
+    catch(std::bad_function_call const&) { return 0; }
+    return 1;
+}
+```
+
+Buffer 1024 menyediakan ruang cukup pada lingkungan yang diuji, bukan klaim standar tentang strategi alokasi vector. Program sengaja memakai null upstream agar alokasi yang melebihi kapasitas tidak tersembunyi; jika library mengambil strategi berbeda dan kehabisan buffer, fixture harus gagal atau disesuaikan dengan kontrak lingkungan. Release dilakukan setelah vector hancur.
+
+#### CPW10.08 — Modul, unit terjemahan dan dukungan build
+
+Modul C++20 memisahkan deklarasi yang diekspor, implementation unit, dan hubungan import. Unit modul adalah translation unit yang mengandung module declaration. Named module dapat terdiri dari beberapa unit, termasuk satu primary interface unit dan partition yang sesuai aturan.
+
+Ilustrasi tiga file berikut adalah kode sumber contoh, bukan fixture CI: tidak mengklaim build modul telah dilakukan.
+
+```cpp
+// geometry.cppm (interface)
+export module geometry;
+export int rectangle(int w, int h);
+
+// geometry.cpp (implementation)
+module geometry;
+int rectangle(int w, int h) { return w*h; }
+
+// main.cpp
+import geometry;
+int main() { return rectangle(3,4)==12 ? 0 : 1; }
+```
+
+Jangan gabungkan ketiga blok tersebut dalam satu file; komentar menandai unit terpisah. Antarmuka harus diproses sebelum importer. Compiler/build system lazimnya menghasilkan binary module interface atau artefak sejenis; representasi file dan opsi tidak ditentukan standar C++. File object juga tetap perlu link.
+
+Import bukan substitusi tekstual header biasa. Pemisahan nama exported dan reachable memiliki aturan khusus; modul juga bukan ABI distribusi universal. Perubahan definisi interface atau compiler/flag dapat menuntut rebuild artefak dependency. Header unit dan C++23 import std adalah fitur berbeda dengan kompatibilitas toolchain tersendiri. Cek dukungan compiler, standard library dan build system yang benar-benar dipakai sebelum migrasi.
+
+Sumber K49 N4950 [dcl.struct.bind], [pair.astuple], [tuple], [tuple.elem], [tuple.creation], [optional.general], [optional.observe], [variant.general], [variant.status], [variant.get], [variant.visit], [expected.general], [expected.object.obs], [expected.object.monadic], [expected.void], [syserr.errcode], [syserr.errcondition], [syserr.errcat], [syserr.compare], [mem.res.class], [mem.poly.allocator.mem], [mem.res.monotonic.buffer], [func.wrap.func], [func.wrap.func.inv], [func.wrap.move.class], [module.unit], [module.interface], [module.import], [module.reach]. Pinned source files utilities.tex, declarations.tex, diagnostics.tex, memory.tex, modules.tex. K50 E.27 mengingatkan pemakaian error code yang sistematis, T.49 memberi pertimbangan type erasure. Contoh, kontrak dan latihan adalah orisinal.
+
+
+#### Latihan bertahap
+
+**L1.** Pair berapa komponen?
+
+**L2.** Tuple dapat menyimpan tipe berbeda?
+
+**L3.** Indeks get pertama?
+
+**L4.** get<T> pada tuple<int,int> valid?
+
+**L5.** Structured binding auto dari lvalue tuple mengubah sumber jika nama diubah?
+
+**L6.** Structured binding auto&?
+
+**L7.** std::tie menyimpan apa?
+
+**L8.** Mengapa struct bernama kadang lebih baik?
+
+**L9.** Optional<int>{0} engaged?
+
+**L10.** Optional<bool>{false} dalam if optional?
+
+**L11.** Akses *optional kosong?
+
+**L12.** value() pada optional kosong?
+
+**L13.** value_or(-1) untuk empty optional<int>?
+
+**L14.** Apakah optional menyimpan error reason terpisah?
+
+**L15.** Optional<T&> valid C++23?
+
+**L16.** Variant<int,string> menyimpan berapa alternatif normal?
+
+**L17.** index() untuk string pada variant<int,string>?
+
+**L18.** get_if<int> saat string aktif?
+
+**L19.** get<int> saat string aktif?
+
+**L20.** std::visit visitor harus valid pada alternatif apa?
+
+**L21.** valueless_by_exception sama dengan monostate?
+
+**L22.** Expected bool true berarti apa?
+
+**L23.** Expected<int,Err> dengan nilai 0 sukses?
+
+**L24.** divide_nonnegative(7,3)?
+
+**L25.** divide_nonnegative(7,0)?
+
+**L26.** divide_nonnegative(-2,3)?
+
+**L27.** error() ketika expected sukses?
+
+**L28.** Expected<void,E> berguna kapan?
+
+**L29.** Apa and_then expected?
+
+**L30.** Error_code bool true berarti apa?
+
+**L31.** Dua error_code dengan angka sama dan kategori berbeda sama?
+
+**L32.** Error_condition memberi apa?
+
+**L33.** Resource PMR memediasi apa?
+
+**L34.** Monotonic deallocate individual melepas storage langsung?
+
+**L35.** Urutan kehancuran buffer, pool dan vector?
+
+**L36.** Resource lokal boleh berakhir sebelum container yang menggunakannya?
+
+**L37.** std::function kosong dipanggil?
+
+**L38.** move_only_function kosong dipanggil?
+
+**L39.** Capture reference memperpanjang lifetime?
+
+**L40.** Apakah file modul BMI portabel antar compiler?
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan perbedaan auto [x,y]=p dan auto& [x,y]=p pada pair lvalue.
+
+**E2.** Rancang hasil pencarian dengan nomor 0 valid dan ketiadaan.
+
+**E3.** Variant<int,string> menerima visitor hanya untuk int. Mengapa tidak cukup?
+
+**E4.** Bedakan valueless_by_exception, monostate dan nullopt.
+
+**E5.** Mengapa expected cocok untuk parsing dengan beberapa kategori error?
+
+**E6.** Beri kesalahan penggunaan bool error_code vs bool expected.
+
+**E7.** Jelaskan alasan resource lifetime harus lebih panjang daripada vector PMR.
+
+**E8.** Cara menguji monotonic buffer tidak fallback ke heap?
+
+**E9.** Lambda menangkap unique_ptr by move, perlu wrapper move-only. Apa pilihan?
+
+**E10.** Apa dependency yang harus diproses untuk build geometry module?
+
+#### Solusi latihan
+
+**L1.** Dua.
+
+**L2.** Ya.
+
+**L3.** 0.
+
+**L4.** Tidak, T muncul dua kali.
+
+**L5.** Tidak, mengacu pada salinan tersembunyi.
+
+**L6.** Mengacu pada sumber.
+
+**L7.** Referensi lvalue.
+
+**L8.** Arti field jelas tanpa mengandalkan posisi.
+
+**L9.** Ya.
+
+**L10.** true, karena engaged.
+
+**L11.** Melanggar prasyarat; periksa dulu.
+
+**L12.** Melempar bad_optional_access.
+
+**L13.** -1.
+
+**L14.** Tidak.
+
+**L15.** Tidak.
+
+**L16.** Satu aktif.
+
+**L17.** 1.
+
+**L18.** nullptr.
+
+**L19.** bad_variant_access.
+
+**L20.** Semua kombinasi alternatif yang relevan.
+
+**L21.** Tidak.
+
+**L22.** Sukses/has_value.
+
+**L23.** Ya.
+
+**L24.** Sukses 2.
+
+**L25.** Err::denominator.
+
+**L26.** Err::numerator.
+
+**L27.** Melanggar prasyarat.
+
+**L28.** Operasi tanpa payload sukses namun dapat gagal.
+
+**L29.** Komposisi fungsi expected pada keadaan sukses dengan error type sama.
+
+**L30.** Nilai galat nonzero.
+
+**L31.** Tidak.
+
+**L32.** Representasi kondisi yang dapat dibandingkan lewat equivalence kategori.
+
+**L33.** Alokasi dan dealokasi storage.
+
+**L34.** Tidak.
+
+**L35.** Vector, pool, buffer.
+
+**L36.** Tidak jika container masih membutuhkan resource/storage.
+
+**L37.** bad_function_call.
+
+**L38.** Melanggar prasyarat target tersedia.
+
+**L39.** Tidak otomatis.
+
+**L40.** Tidak dijamin standar.
+
+#### Solusi evaluasi
+
+**E1.** Auto membuat hidden object salinan, nama mengacu komponennya; auto& mengikat komponen asli.
+
+**E2.** std::optional<int>: 0 engaged berarti nomor 0, nullopt berarti tidak ditemukan.
+
+**E3.** std::visit mengharuskan ekspresi valid pada setiap alternatif yang mungkin aktif.
+
+**E4.** Valueless adalah keadaan exceptional variant; monostate alternatif normal; nullopt disengaged optional.
+
+**E5.** Payload sukses T terpisah dari E; penyebab tidak harus dikodekan ke sentinel T.
+
+**E6.** if(ec) berarti ada kode nonzero, sedangkan if(expected) berarti sukses; membalik salah satunya menukar alur.
+
+**E7.** Allocator merujuk resource, storage berasal darinya; destructor vector masih harus menghancurkan elemen dan memanggil allocator.
+
+**E8.** Berikan null_memory_resource upstream; jika buffer kurang, alokasi gagal. Jangan mengklaim jumlah byte tepat tanpa ukur.
+
+**E9.** std::move_only_function C++23 jika didukung, atau template/owner yang sesuai; std::function memerlukan copyable target.
+
+**E10.** Primary interface dahulu, implementation dan importer sesuai dependency, lalu object code dilink. Format dan flag bergantung toolchain.
+
+### Bab 11.1 A — Konkurensi C++ dan protokol penghentian
+
+#### CPW11.01 — Execution thread dan task
+
+Konkurensi berarti beberapa pekerjaan dapat sedang berlangsung dalam rentang waktu yang saling tumpang tindih. Paralelisme berarti pekerjaan benar-benar berjalan bersamaan. Konkurensi tetap mungkin pada satu inti yang bergantian menjalankan pekerjaan.
+
+Thread adalah jalur eksekusi. Task adalah unit pekerjaan logis, misalnya menghitung hasil satu file yang telah berada di memori. Satu thread dapat menjalankan banyak task secara berurutan; runtime juga dapat membagi task ke beberapa thread.
+
+Objek std::thread mengelola representasi sebuah thread, bukan seluruh data yang digunakan pekerjaan. Jika pekerja memperoleh referensi ke variabel lokal, pemiliknya harus memastikan variabel bertahan sampai penggunaan terakhir. Join berhasil menunggu penyelesaian dan memberi sinkronisasi dari akhir pekerja ke pemanggil join. Detach tidak memberikan jaminan tersebut.
+
+#### CPW11.02 — std::jthread dan stop_token
+
+jthread dari C++20 memiliki mekanisme penghentian kooperatif dan destructor yang, bila masih joinable, meminta stop lalu join. Stop token adalah pandangan ke keadaan stop bersama, bukan sakelar yang paksa membunuh thread.
+
+Pekerja dapat memeriksa stop_requested, memakai callback yang sesuai atau memakai wait yang mendukung token. Permintaan stop tidak dapat ditarik kembali. Jika pekerjaan mengabaikannya atau terblokir pada operasi tanpa mekanisme pembatalan, destructor masih dapat menunggu.
+
+Urutan deklarasi penting: sumber daya yang dipinjam pekerja harus dibuat sebelum objek jthread, sehingga jthread hancur dahulu pada keluar scope. Jangan mengunci mutex yang dibutuhkan pekerja sambil melakukan join.
+
+std::thread yang masih joinable ketika destructor dipanggil menyebabkan terminate. Ini tidak sama dengan jthread.
+
+#### CPW11.03 — Mutex, lock dan RAII
+
+Mutex berasal dari mutual exclusion: pengeluaran bersama, hanya satu pemilik eksklusif pada saat yang sama untuk mutex biasa. Critical section adalah bagian yang memerlukan perlindungan terhadap akses bersamaan yang berkonflik.
+
+RAII (*Resource Acquisition Is Initialization*) mengikat masa kepemilikan resource pada masa hidup objek. std::lock_guard mengunci mutex saat dibuat dan membuka saat dihancurkan. std::unique_lock dapat membuka dan mengunci kembali, sehingga cocok untuk condition variable.
+
+Jika data saldo dan jumlah transaksi saling berkaitan, lindungi keduanya dengan protokol mutex yang sama. Atomic terpisah pada tiap field tidak otomatis menjaga invarian gabungan.
+
+Untuk dua mutex, urutan penguncian yang bertentangan dapat membentuk deadlock. std::scoped_lock dapat mengambil banyak mutex dengan algoritme penguncian yang menghindari deadlock dalam pemakaian tersebut. Itu bukan jaminan menghapus semua deadlock aplikasi. Hindari callback tak dikenal di bawah kunci.
+
+#### CPW11.04 — Condition variable dan predicate
+
+Condition variable memungkinkan thread menunggu sampai keadaan bersama memenuhi syarat. Predicate berarti pernyataan Boolean tentang keadaan, misalnya antrean tidak kosong.
+
+wait dengan unique_lock melepas mutex dan menunggu secara atomik dalam kontrak operasi tersebut; sebelum kembali ia mengunci mutex lagi. Wakeup dapat terjadi walaupun syarat belum terpenuhi. Karena itu bentuk wait(lock,predicate) menilai ulang syarat.
+
+Notifikasi sendiri bukan elemen antrean dan tidak menyimpan jumlah kejadian seperti counter. Jika produsen mengisi antrean sebelum konsumen mulai menunggu, konsumen harus melihat predicate benar dan tidak tidur.
+
+Untuk shutdown, predicate sering berbentuk closed atau ada data. Setelah bangun, konsumen membedakan data yang tersedia dari antrean kosong yang sudah ditutup.
+
+#### CPW11.05 — Data race dan happens-before
+
+Pada model C++, dua aksi berpotensi bersamaan berkonflik jika salah satunya menulis atau memulai/mengakhiri lifetime lokasi memori dan aksi lain membaca/menulis atau menyentuh lifetime penyimpanan yang konflik. Detail lengkap ada pada [intro.multithread].
+
+Data race terjadi bila terdapat aksi berkonflik tersebut, setidaknya satu bukan atomic, dan tiada hubungan happens-before yang diperlukan. Data race menyebabkan undefined behavior. Ini bukan sekadar kemungkinan angka salah.
+
+Happens-before adalah hubungan formal pengurutan, bukan tebakan urutan jam dinding. Dalam thread, sequenced-before memberi bagian pengurutan. Synchronizes-with, misalnya unlock terhadap lock berikutnya yang memperoleh mutex sama, menghubungkan thread. Transitivitas memungkinkan kesimpulan lintas langkah.
+
+Jangan jalankan contoh balapan sengaja untuk membuktikannya. Analisis kontrak dan uji hanya program terdefinisi.
+
+#### CPW11.06 — Atomic dan read-modify-write
+
+Atomic menamai operasi yang tidak dapat terbelah relatif terhadap operasi atomic relevan pada objek yang sama. RMW (*read-modify-write*) membaca nilai lama dan menulis nilai baru sebagai satu operasi atomic.
+
+Misalkan counter 0 dan dua pekerja masing-masing melakukan fetch_add(1) sebanyak 100 kali. Tanpa reset atau overflow, nilai akhir setelah join adalah 200.
+
+Bandingkan dua operasi atomic terpisah: load lalu store hasil penambahan. Dua thread bisa sama-sama memuat 0 lalu sama-sama menyimpan 1. Tiada data race pada objek atomic itu, tetapi protokol kehilangan increment. RMW menyelesaikan masalah khusus tersebut.
+
+compare_exchange_weak dapat gagal spuriously; pola loop perlu menghitung ulang desired memakai expected yang diperbarui saat gagal. Atomic tidak menjamin lock-free untuk semua tipe atau platform; periksa is_lock_free dan is_always_lock_free sesuai kebutuhan.
+
+#### CPW11.07 — Memory order dan acquire-release
+
+Setiap objek atomic memiliki modification order. Memory order juga menentukan jaminan pengurutan terhadap operasi lain.
+
+- relaxed menjaga atomicity objek tanpa memberi hubungan pengurutan memori lain.
+- release pada publikasi dapat menghubungkan pekerjaan sebelumnya dengan acquire yang membaca nilai dari rilis tersebut (atau release sequence yang sesuai).
+- acquire mencegah pembacaan setelahnya kehilangan jaminan yang diberikan sinkronisasi tersebut.
+- acq_rel dipakai pada operasi yang mempunyai bagian baca dan tulis, misalnya RMW yang cocok.
+- seq_cst menambah aturan total order untuk operasi seq_cst sesuai model, bukan jaminan semua operasi non-SC masuk urutan yang sama.
+
+C++23 juga memiliki consume; preferensi praktis acquire harus dibedakan dari semantik formal consume. Jangan memakai release pada load atau acquire pada store yang tidak mendukung order tersebut.
+
+#### CPW11.08 — Relaxed counter dan publikasi
+
+Angka statistik yang berdiri sendiri dapat memakai fetch_add(relaxed) bila tidak dipakai untuk menerbitkan data lain. Setelah join, pembacaan dapat mengamati jumlah akhir karena semua thread telah selesai dengan sinkronisasi yang sesuai.
+
+Untuk publikasi sekali pakai, produsen menulis payload non-atomic lalu menyimpan ready=true dengan release. Konsumen menunggu ready dengan acquire yang mengamati publikasi itu, baru membaca payload. Ini aman jika payload tidak ditulis ulang tanpa protokol tambahan.
+
+Diagram hubungan:
+
+```text
+Write payload → Store release flag
+                       |
+               synchronizes-with
+                       v
+              Load acquire flag → Read payload
+```
+
+Mengubah flag menjadi relaxed sambil tetap mengandalkan sinkronisasi payload tidak cukup. Sukses pada satu mesin tidak membuktikan portabilitas. volatile bukan mekanisme sinkronisasi C++.
+
+#### CPW11.09 — Future, promise dan kebijakan async
+
+Future ialah handle untuk memperoleh hasil yang mungkin belum tersedia. Promise ialah sisi yang menetapkan nilai atau exception ke shared state.
+
+future.get menunggu bila perlu, lalu mengambil hasil atau melempar exception yang tersimpan. future biasa dikonsumsi oleh get; shared_future melayani beberapa pembaca sesuai kontrak.
+
+std::async dengan kebijakan launch::async menjalankan fungsi secara as-if pada thread baru. launch::deferred menunda eksekusi sampai permintaan tunggu non-timed yang memenuhi syarat. Kebijakan default mengizinkan pilihan keduanya. Jadi std::async bukan otomatis pool pekerjaan ataupun jaminan paralelisme tertentu. Penghancuran future terkait async bisa menunggu dalam kondisi tertentu.
+
+#### CPW11.10 — Bounded queue, protokol dan teardown
+
+Antrean berbatas memiliki kapasitas positif. Produsen menunggu bila penuh; konsumen menunggu bila kosong. Saat closed, produsen gagal menambah; konsumen masih menguras data. Setelah kosong dan closed, pop mengembalikan status selesai.
+
+Invarian: ukuran selalu antara 0 dan kapasitas. Semua perubahan antrean dan flag closed memakai mutex sama. Notifikasi setelah perubahan memungkinkan pihak lain menilai predicate.
+
+Shutdown dilakukan dengan close dan notify_all, lalu join semua pekerja sebelum antrean dan condition variable dihancurkan. Menggunakan stop saja tidak otomatis membangunkan semua API wait biasa.
+
+##### Laboratorium terdefinisi
+
+<!-- cxx20-test: cpw11-concurrency-contract -->
+```cpp
+#include <atomic>
+#include <cassert>
+#include <condition_variable>
+#include <deque>
+#include <future>
+#include <mutex>
+#include <optional>
+#include <stdexcept>
+#include <thread>
+#include <vector>
+
+class Queue {
+    std::mutex m;
+    std::condition_variable cv;
+    std::deque<int> data;
+    const std::size_t cap;
+    bool closed=false;
+public:
+    explicit Queue(std::size_t n):cap(n) {
+        if (!n) throw std::invalid_argument("capacity");
+    }
+    bool push(int v) {
+        std::unique_lock lk(m);
+        cv.wait(lk,[&]{return closed || data.size()<cap;});
+        if (closed) return false;
+        data.push_back(v);
+        lk.unlock();
+        cv.notify_all();
+        return true;
+    }
+    std::optional<int> pop() {
+        std::unique_lock lk(m);
+        cv.wait(lk,[&]{return closed || !data.empty();});
+        if (data.empty()) return std::nullopt;
+        int v=data.front(); data.pop_front();
+        lk.unlock();
+        cv.notify_all();
+        return v;
+    }
+    void close() {
+        { std::lock_guard lk(m); closed=true; }
+        cv.notify_all();
+    }
+};
+
+int main() {
+    std::atomic<unsigned> count{0};
+    {
+        std::jthread a([&]{for(int i=0;i<100;++i) count.fetch_add(1,std::memory_order_relaxed);});
+        std::jthread b([&]{for(int i=0;i<100;++i) count.fetch_add(1,std::memory_order_relaxed);});
+    }
+    assert(count.load(std::memory_order_relaxed)==200);
+    int payload=0;
+    std::atomic<bool> ready{false};
+    {
+        std::jthread writer([&]{
+            payload=37;
+            ready.store(true,std::memory_order_release);
+            ready.notify_one();
+        });
+        std::jthread reader([&]{
+            ready.wait(false,std::memory_order_acquire);
+            assert(payload==37);
+        });
+    }
+    Queue q(2);
+    std::vector<int> out;
+    {
+        std::jthread consumer([&]{while(auto x=q.pop()) out.push_back(*x);});
+        for(int i=0;i<10;++i) assert(q.push(i));
+        q.close();
+        assert(!q.push(10));
+    }
+    assert(out.size()==10);
+    for(int i=0;i<10;++i) assert(out[i]==i);
+    assert(!q.pop());
+    std::promise<int> p;
+    auto f=p.get_future();
+    { std::jthread worker([&]{p.set_value(9);}); }
+    assert(f.get()==9);
+    auto lazy=std::async(std::launch::deferred,[]{return 11;});
+    assert(lazy.get()==11);
+    std::atomic<bool> observed{false};
+    {
+        std::jthread worker([&](std::stop_token stop){
+            while(!stop.stop_requested()) std::this_thread::yield();
+            observed.store(true,std::memory_order_relaxed);
+        });
+        worker.request_stop();
+    }
+    assert(observed.load(std::memory_order_relaxed));
+}
+```
+
+Test ini menguji hasil dan teardown pada kasus tertentu. Tidak mengklaim bebas semua data race, wait-free atau lock-free. UBSan bukan TSan. Dalam CI, assert harus aktif; jangan tempatkan efek esensial program produksi dalam assert.
+
+##### Sumber
+
+K49 N4950, [threads.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/threads.tex): thread.thread.member, thread.jthread.cons/mem/stop, thread.stoptoken.intro, thread.mutex.requirements, thread.condition.condvar, atomics.order, atomics.lockfree, atomics.wait, futures.promise, futures.async. [basic.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/basic.tex), intro.multithread. K50 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-concurrency), CP.2–4, CP.8, CP.20–26, CP.42–44, CP.50. Panduan bukan teks normatif ISO.
+
+#### Latihan
+
+1. Konkurensi menjamin dua inti?
+2. Task dan thread identik?
+3. Apa efek join sukses?
+4. Detach menjamin variabel lokal bertahan?
+5. Destructor std::thread joinable?
+6. Destructor jthread joinable?
+7. Stop token memaksa pekerjaan berhenti?
+8. Apa risiko worker mengabaikan stop?
+9. Urutan deklarasi resource dan jthread pinjaman?
+10. Mutex berasal dari?
+11. Apa RAII lakukan pada exception?
+12. unique_lock berbeda dari lock_guard?
+13. Dua field atomic menjamin invarian gabungan?
+14. scoped_lock menghapus semua deadlock program?
+15. Predicate antrean konsumen?
+16. Wakeup menjamin predicate true?
+17. Notifikasi sebelum waiter selalu hilang secara semantik?
+18. wait(lock,pred) mengunci ulang sebelum return?
+19. Dua load non-atomic pada objek biasa konflik?
+20. Dua write non-atomic tanpa HB pada lokasi sama?
+21. Sleep merupakan synchronizes-with?
+22. volatile sebagai sinkronisasi?
+23. Dua increment fetch_add dari 3 dan nilai akhir?
+24. Load lalu store terpisah dari 0 oleh dua pekerja. Bisa akhir 1?
+25. compare_exchange_weak pasti berhasil jika nilai sama?
+26. Atomic selalu lock-free?
+27. Apa jaminan relaxed?
+28. Acquire membaca release flag yang sesuai. Efek?
+29. Boleh store memory_order_acquire?
+30. seq_cst semua non-atomic otomatis bebas race?
+31. Counter relaxed dapat menghitung jumlah setelah join?
+32. Payload publikasi ditulis ulang bersamaan pembaca?
+33. Promise dapat mengirim exception?
+34. future get biasa mengonsumsi shared state?
+35. async default pasti thread baru?
+36. Kebijakan deferred mengeksekusi kapan?
+37. Kapasitas 2, ukuran 2. Push menunggu sampai?
+38. Antrean closed berisi 1 item. Pop?
+39. Apa yang harus selesai sebelum destructor condition variable?
+40. Apakah UBSan bukti tidak ada data race?
+
+#### Evaluasi
+
+1. Tiga worker 70 fetch_add dari 5. Hasil?
+2. Jelaskan lost update tanpa data race.
+3. Tunjukkan urutan yang menjamin payload terbaca setelah publish.
+4. Mengapa relaxed ready tidak cukup?
+5. Buat predicate producer kapasitas C.
+6. Buat predicate consumer.
+7. Apa deadlock saat join di bawah mutex?
+8. Bagaimana promise menyampaikan kegagalan?
+9. Bedakan default async dengan async eksplisit.
+10. Rancang teardown queue.
+
+#### Kunci latihan
+
+1. Tidak.
+2. Tidak, task pekerjaan logis, thread jalur eksekusi.
+3. Menunggu selesai dan sinkronisasi dari akhir thread.
+4. Tidak.
+5. std::terminate.
+6. Meminta stop lalu join.
+7. Tidak, kooperatif.
+8. Join/destructor bisa terus menunggu.
+9. Resource dahulu agar jthread dihancurkan dahulu.
+10. Mutual exclusion.
+11. Destructor scope guard melepas lock.
+12. Mendukung unlock/relock dan pemindahan sesuai kontrak.
+13. Tidak.
+14. Tidak.
+15. closed atau tidak kosong.
+16. Tidak, cek ulang.
+17. Predicate yang persisten mencegah kehilangan keadaan.
+18. Ya.
+19. Tidak jika tidak ada konflik lifetime/write.
+20. Data race dan UB.
+21. Tidak secara umum.
+22. Tidak.
+23. 5.
+24. Ya.
+25. Tidak, boleh gagal spurious.
+26. Tidak.
+27. Atomicity dan aturan objek atomic sendiri, bukan publikasi data lain.
+28. Sinkronisasi operasi sebelum release ke sesudah acquire.
+29. Tidak untuk atomic store.
+30. Tidak.
+31. Ya bila protokol sesuai dan tidak overflow/reset.
+32. Tidak aman tanpa protokol tambahan.
+33. Ya.
+34. Ya, future tidak valid lagi setelah get.
+35. Tidak, dapat deferred.
+36. Saat permintaan tunggu non-timed yang memenuhi syarat.
+37. Ada slot atau closed.
+38. Ambil item dahulu; berikutnya selesai.
+39. Semua wait/protokol penggunaan usai; pekerja sudah join.
+40. Tidak.
+
+#### Kunci evaluasi
+
+1. 215.
+2. Load dan store atomic terpisah dapat membaca nilai lama yang sama dan menulis hasil sama.
+3. Write payload sequenced-before release; acquire membaca publikasi; read setelah acquire.
+4. Tidak membentuk sinkronisasi yang menjaga payload non-atomic.
+5. closed atau size<C.
+6. closed atau !empty; pilih drain atau selesai.
+7. Worker membutuhkan mutex untuk selesai, join menunggu worker sementara pemanggil memegang mutex.
+8. set_exception menyimpan exception; get melempar kembali.
+9. Default dapat memilih deferred/async; eksplisit async menjalankan sesuai kebijakan async.
+10. Close di bawah lock, notify semua, pekerja keluar/drain, join, baru destroy resource.
+
+Ketuntasan: 8/10 dan benar seluruh soal HB/teardown.
+
+### Bab 12.1 A — Runtime lanjutan, coroutine dan batas ABI
+
+#### CPW12.01 — Coroutine, promise dan handle
+
+Coroutine adalah fungsi yang dapat menangguhkan eksekusinya dan melanjutkan kemudian. Kata co mengisyaratkan kerja sama; tidak ada jaminan thread baru. Dalam C++, keberadaan co_await, co_yield atau co_return membuat definisi memenuhi sintaks coroutine.
+
+Promise type mengatur protokol antara bahasa dan tipe hasil coroutine. Ia bukan std::promise dari futures. Pada contoh kita, promise menyimpan nilai terakhir dan exception.
+
+coroutine_handle adalah handle terhadap coroutine state. Handle dasar bukan pemilik otomatis. Menyalin handle tanpa kebijakan kepemilikan dapat menghasilkan dua pihak yang menghancurkan state sama. Buat RAII wrapper yang memegang hak destroy tunggal dan memindahkan hak itu saat move.
+
+#### CPW12.02 — Suspend, resume dan masa hidup state
+
+Suspend berarti menunda kemajuan eksekusi, bukan menghapus state. Resume meneruskan eksekusi dari titik penangguhan sesuai protokol. Compiler menyimpan informasi yang diperlukan untuk melanjutkan, termasuk parameter dan lokal yang hidup lintas suspend.
+
+initial_suspend menentukan apakah tubuh mulai segera atau ditunda. final_suspend menentukan perilaku ketika fungsi selesai. Jika final_suspend menangguhkan, owner dapat menghancurkan frame setelah done. Jika frame otomatis dihancurkan, handle lama tidak boleh dipakai.
+
+resume hanya sah pada coroutine suspended dan bukan di final suspend. destroy juga mempunyai prasyarat state suspended yang sah. done bukan pemeriksa pointer usang. Handle yang dangling tetap tidak sah.
+
+Referensi sebagai parameter tidak memperpanjang lifetime referent. Coroutine yang meminjam lokal pemanggil dapat kembali dari suspend setelah lokal itu hilang. Hindari lambda coroutine dengan tangkapan yang berakhir terlalu awal. Gunakan nilai yang dimiliki jika cocok.
+
+#### CPW12.03 — Awaiter, penjadwalan dan pembatalan
+
+Awaiter adalah objek protokol yang dipakai co_await. Secara konseptual:
+
+1. await_ready menentukan apakah perlu suspend.
+2. Jika belum siap, await_suspend menerima handle dan mengatur kelanjutan. Bentuk void, bool, dan handle memberikan perilaku berbeda.
+3. await_resume memberi nilai hasil atau melaporkan kegagalan pada kelanjutan.
+
+Promise dapat menyediakan await_transform untuk transformasi operand yang relevan; operator co_await dapat memilih awaiter. Ini bukan event loop otomatis. Scheduler dan I/O library harus menyediakan kapan kelanjutan siap.
+
+Pemanggilan await_suspend bisa menerbitkan handle ke thread lain. Coroutine mungkin dilanjutkan sebelum await_suspend kembali. Desain tidak boleh mengakses state yang sudah tidak valid setelah publikasi. Jangan resume bersamaan, jangan destroy ketika operasi masih menyimpan hak resume, dan jangan memegang mutex lintas suspend tanpa kontrak yang benar.
+
+Cancellation adalah protokol kerja sama. Stop request saja tidak membatalkan callback terdaftar. Pastikan unregister atau completion telah terkoordinasi sebelum menghancurkan state.
+
+#### CPW12.04 — Generator dan co_yield
+
+Generator menghasilkan nilai bertahap. co_yield e setara dengan penerapan co_await terhadap hasil promise.yield_value(e). Ini memungkinkan pembaca meminta nilai berikutnya satu per satu.
+
+Misalkan generator menghasilkan 4, 7, 10. Setelah panggilan next pertama, state berhenti pada yield 4. Panggilan berikutnya melanjutkan, menghasilkan 7. Ketika tubuh selesai, pembaca mendapat status tidak ada nilai lagi.
+
+C++23 menyediakan std::generator dengan kontrak range/input yang spesifik; ketersediaan pustaka bergantung toolchain. Kita mengimplementasikan generator integer minimal C++20 agar protokol terlihat, bukan pengganti std::generator.
+
+Nilai yang dikembalikan berupa referensi ke frame hanya dapat dipakai selama lifetime yang dijanjikan. Contoh kita mengembalikan integer salinan sehingga pembaca tidak menyimpan referensi yang akan tertimpa.
+
+#### CPW12.05 — Pengangkutan exception
+
+Exception yang keluar dari tubuh coroutine ditangani melalui promise.unhandled_exception sesuai transformasi coroutine. Implementasi dapat menyimpan std::exception_ptr dan melempar kembali saat konsumen mengambil hasil. Exception pada tahap pembuatan state atau parameter dapat memiliki alur lain; jangan menyimpulkan semua exception disimpan promise.
+
+Dalam model kita, pemanggil next mengamati exception setelah resume mengakhiri coroutine di final suspend. Ia tidak mencoba resume lagi. RAII owner kemudian destroy state tepat sekali.
+
+#### CPW12.06 — Allocator, PMR dan monotonic resource
+
+Allocator memasok penyimpanan sesuai kontrak tipe dan container. PMR (*polymorphic memory resources*) memisahkan antarmuka resource dari kebijakan alokasi runtime. std::pmr::vector<int> dapat menerima resource berbeda tanpa mengganti tipe container.
+
+monotonic_buffer_resource cocok untuk alokasi banyak objek sementara yang dilepas serentak. Deallocate individual tidak mengembalikan ruang kepada resource untuk penggunaan kembali menurut model monotonic. Saat buffer tidak cukup, resource dapat meminta penyimpanan upstream.
+
+Release resource bukan pemanggilan destructor semua objek yang dibangun di dalamnya. Hancurkan container dan objek yang menggunakan resource lebih dahulu; baru release atau destroy resource. Resource juga harus hidup lebih lama dari allocator/container yang menggunakannya.
+
+Tidak ada jaminan bahwa PMR membuat semua operasi lebih cepat atau bebas thread safety. Gunakan resource dan pengukuran yang sesuai pola alokasi.
+
+#### CPW12.07 — Alignment, object storage dan placement new
+
+Alignment berasal dari penjajaran alamat. Tipe mempunyai persyaratan alignment dan size. Buffer berisi byte tidak otomatis menjadi objek T yang hidup hanya karena ukuran cukup.
+
+Untuk membangun objek secara eksplisit, gunakan penyimpanan yang cukup dan terjajar, lalu placement new atau construct_at sesuai kontrak. Placement new standar untuk pointer yang diberikan tidak mengalokasikan ruang baru. Setelah dipakai, panggil destructor/destroy_at yang sesuai sebelum menggunakan ulang storage atau membebaskannya.
+
+Jangan delete pointer ke objek yang dibangun pada array byte lokal dengan placement new. Penyimpanan itu tidak berasal dari allocating new yang sesuai.
+
+Lifetime berbeda dari alamat; pointer lama tidak selalu otomatis dapat dipakai setelah reuse. Aturan transparent replaceability dan std::launder mempunyai kondisi spesifik. Cara sederhana adalah memakai pointer hasil konstruksi baru.
+
+#### CPW12.08 — Dynamic library dan batas ABI
+
+API menjelaskan bagaimana sumber memanggil layanan. ABI (*application binary interface*) menjelaskan kontrak pada level representasi biner, misalnya calling convention, export symbol, alignment/layout, dan aturan interoperabilitas toolchain.
+
+Library dinamis dapat dimuat atau ditaut secara dinamis melalui mekanisme OS/toolchain. ISO C++ tidak menyediakan satu API portable untuk seluruh proses tersebut. extern "C" meminta language linkage, tetapi bukan jaminan kompatibilitas seluruh ABI lintas platform/compiler.
+
+Mempertukarkan std::string, exception, kelas polymorphic, atau allocator lintas library yang dibangun dengan runtime/setting berbeda dapat melanggar kontrak implementasi. Gunakan API sempit, versi eksplisit, handle opaque dan fungsi penghancuran yang disediakan library. Jangan unload library saat masih ada objek, callback atau thread yang akan memakai kodenya.
+
+Microsoft mendokumentasikan khusus risiko alokasi di satu CRT/heap dan dealokasi di CRT/heap lain. Ini contoh platform konkret, bukan hukum bahwa setiap batas DLL harus memakai C ABI.
+
+#### CPW12.09 — C ABI, FFI dan ownership
+
+FFI (*foreign function interface*) memungkinkan bahasa atau runtime saling memanggil. Desain kontrak bukan sekadar menyamakan parameter.
+
+Contoh layanan opaque: make_handle memperoleh pointer atau null bila gagal; read_handle menerima handle hidup dan pointer output valid; destroy_handle menerima handle dan membebaskannya pada sisi pembuat. Pemilik tidak menggunakan handle setelah destroy. Status numerik membawa kegagalan tanpa exception melewati batas.
+
+Buffer caller-owned memerlukan ukuran, kapasitas, lifetime dan encoding yang diketahui. Untuk struct versi biner, sepakati layout target, ukuran, alignment, versi dan aturan ekspansi. Jangan menyamakan fixed-width integer dengan jaminan ABI lintas semua sistem.
+
+##### Laboratorium C++20: coroutine, PMR, storage dan kontrak handle
+
+Kode ini satu translation unit, bukan tes DLL lintas toolchain. Ia mencakup penghancuran state, exception, arena dan pasangan fungsi C linkage.
+
+<!-- cxx20-test: cpw12-runtime-contract -->
+```cpp
+#include <cassert>
+#include <coroutine>
+#include <cstddef>
+#include <exception>
+#include <memory>
+#include <memory_resource>
+#include <new>
+#include <optional>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+class IntStream {
+public:
+    struct promise_type {
+        int value=0;
+        std::exception_ptr error;
+        IntStream get_return_object() noexcept {
+            return IntStream{std::coroutine_handle<promise_type>::from_promise(*this)};
+        }
+        std::suspend_always initial_suspend() noexcept { return {}; }
+        std::suspend_always final_suspend() noexcept { return {}; }
+        std::suspend_always yield_value(int v) noexcept {
+            value=v; return {};
+        }
+        void return_void() noexcept {}
+        void unhandled_exception() noexcept {error=std::current_exception();}
+    };
+private:
+    std::coroutine_handle<promise_type> h;
+    explicit IntStream(std::coroutine_handle<promise_type> v) noexcept:h(v){}
+public:
+    IntStream(IntStream const&)=delete;
+    IntStream& operator=(IntStream const&)=delete;
+    IntStream(IntStream&& other) noexcept:h(std::exchange(other.h,{})){}
+    ~IntStream(){if(h) h.destroy();}
+    std::optional<int> next(){
+        if(!h || h.done()) return std::nullopt;
+        h.resume();
+        if(h.promise().error) std::rethrow_exception(h.promise().error);
+        if(h.done()) return std::nullopt;
+        return h.promise().value;
+    }
+};
+struct Guard {
+    int* n;
+    explicit Guard(int& v):n(&v){++*n;}
+    ~Guard(){--*n;}
+};
+IntStream series(int& active){
+    Guard g(active);
+    co_yield 4; co_yield 7; co_yield 10;
+}
+IntStream failure(){
+    co_yield 5;
+    throw std::runtime_error("example");
+}
+struct alignas(32) Item {
+    int x;
+    explicit Item(int v):x(v){}
+};
+struct Handle { int v; };
+extern "C" Handle* demo_make(int value) noexcept {
+    try { return new Handle{value}; }
+    catch(...) { return nullptr; }
+}
+extern "C" int demo_read(Handle const* h,int* out) noexcept {
+    if(!h || !out) return 1;
+    *out=h->v;
+    return 0;
+}
+extern "C" void demo_drop(Handle* h) noexcept {delete h;}
+
+int main(){
+    int active=0;
+    {
+        auto stream=series(active);
+        assert(active==0);
+        assert(stream.next()==4);
+        assert(active==1);
+        auto moved=std::move(stream);
+        assert(!stream.next());
+        assert(moved.next()==7);
+        assert(moved.next()==10);
+        assert(!moved.next());
+        assert(active==0);
+    }
+    {
+        auto early=series(active);
+        assert(early.next()==4);
+        assert(active==1);
+    }
+    assert(active==0);
+    auto bad=failure();
+    assert(bad.next()==5);
+    bool caught=false;
+    try { (void)bad.next(); }
+    catch(std::runtime_error const&) {caught=true;}
+    assert(caught);
+    assert(!bad.next());
+
+    alignas(std::max_align_t) std::byte buffer[1024];
+    std::pmr::monotonic_buffer_resource arena(buffer,sizeof buffer);
+    {
+        std::pmr::vector<int> v(&arena);
+        v.push_back(9); v.push_back(12);
+        assert(v[0]+v[1]==21);
+    }
+    arena.release();
+
+    alignas(Item) std::byte storage[sizeof(Item)];
+    Item* item=::new(static_cast<void*>(storage)) Item(31);
+    assert(item->x==31);
+    std::destroy_at(item);
+
+    Handle* h=demo_make(17);
+    assert(h!=nullptr);
+    int out=0;
+    assert(demo_read(h,&out)==0 && out==17);
+    assert(demo_read(nullptr,&out)==1);
+    demo_drop(h);
+}
+```
+
+Parameter active pada generator sengaja dipinjam dari main yang bertahan lebih lama daripada seluruh frame; ini bukan izin referensi coroutine umum. Contoh next hanya untuk generator sinkron dengan yield/final_suspend, bukan awaiter asinkron. Assertion perlu aktif untuk tes; kode produksi jangan memasukkan efek penting di dalam assertion.
+
+##### Referensi
+
+K49 N4950 [declarations.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/declarations.tex), dcl.fct.def.coroutine dan dcl.link; [expressions.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/expressions.tex), expr.await/yield/new; [support.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/support.tex), coroutine.traits, coroutine.handle.resumption, coroutine.handle.promise, new.delete.placement; [memory.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/memory.tex), mem.res.class, mem.poly.allocator.class, mem.res.monotonic.buffer, obj.lifetime; [basic.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/basic.tex), basic.life dan basic.align. K50 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#sscp-coro), CP.51–53. Dokumentasi resmi Microsoft [DLL CRT boundary](https://learn.microsoft.com/en-us/cpp/c-runtime-library/potential-errors-passing-crt-objects-across-dll-boundaries), bagian Causes dan contoh CRT, sebagai rujukan platform tambahan; bukan jaminan ABI universal.
+
+#### Latihan
+
+1. Coroutine menjamin thread baru?
+2. Apa beda coroutine promise dan std::promise?
+3. Handle biasa owner otomatis?
+4. Menyalin dua owner destroy dapat menghasilkan apa?
+5. initial_suspend always berarti?
+6. final_suspend always berarti?
+7. Boleh resume saat final suspend?
+8. Apakah done memvalidasi handle dangling?
+9. Parameter referensi memperpanjang lifetime?
+10. Mengapa capture lambda coroutine berbahaya?
+11. await_ready true, perlu suspend?
+12. await_suspend menerima apa?
+13. await_resume memberi apa?
+14. Apakah co_await otomatis membuat event loop?
+15. Menghancurkan frame sementara callback menyimpan handle?
+16. Boleh resume dua thread bersamaan?
+17. co_yield diterjemahkan melalui?
+18. Urutan 2,5,8. next ketiga?
+19. Setelah final suspend, next dalam wrapper kita?
+20. Generator menyimpan referensi ke hasil di frame. Risiko?
+21. unhandled_exception pada wrapper kita melakukan apa?
+22. Apakah semua exception saat konstruksi coroutine selalu disimpan promise?
+23. PMR singkatan?
+24. Allocator menentukan apa?
+25. Monotonic deallocate individual mengembalikan ruang untuk reused?
+26. Resource release memanggil destructor seluruh objek?
+27. Urutan lifetime vector PMR dan resource?
+28. Apakah PMR otomatis thread-safe?
+29. Ukuran cukup, alignment salah. Placement new sah?
+30. Apa fungsi placement new standar dengan pointer?
+31. Bagaimana mengakhiri objek pada buffer lokal?
+32. Pointer hasil konstruksi baru dipakai karena?
+33. ABI berbeda dari API?
+34. extern C menjamin ABI semua sistem?
+35. ISO C++ punya mekanisme load DLL universal?
+36. Kenapa hindari objek STL lintas runtime incompatible?
+37. Kapan library boleh unload?
+38. Apa fungsi opaque handle?
+39. Siapa membebaskan handle?
+40. Satu translation unit lulus tes. Bukti ABI silang DLL?
+
+#### Evaluasi
+
+1. Jelaskan urutan initial suspend→yield→final suspend wrapper.
+2. Bagaimana mencegah double destroy ketika wrapper move?
+3. Apa prasyarat destroy pada contoh?
+4. Tunjukkan bug referensi lifetime.
+5. Mengapa cancellation perlu koordinasi callback?
+6. Jelaskan pengangkutan exception pada generator.
+7. Mengapa destroy vector sebelum arena.release?
+8. Apa syarat placement new aman?
+9. Rancang API C linkage untuk resource.
+10. Apa yang harus diverifikasi sebelum library biner didistribusikan?
+
+#### Kunci latihan
+
+1. Tidak.
+2. Coroutine promise protokol bahasa; std::promise shared state future.
+3. Tidak.
+4. Double destroy, pelanggaran lifetime.
+5. Tubuh ditunda sebelum langkah pertama.
+6. State tetap suspended di akhir, owner destroy.
+7. Tidak.
+8. Tidak.
+9. Tidak.
+10. Closure dapat hancur sebelum resume.
+11. Tidak untuk mekanisme await tersebut.
+12. Coroutine handle.
+13. Hasil atau exception sesuai protokol.
+14. Tidak.
+15. Tidak aman; selesaikan protokol pembatalan.
+16. Tidak tanpa kontrak yang menjamin; risiko data race.
+17. co_await promise.yield_value.
+18. 8.
+19. nullopt tanpa resume.
+20. Referensi dapat tertimpa atau dangling.
+21. Menyimpan current_exception.
+22. Tidak.
+23. Polymorphic memory resources.
+24. Kontrak penyediaan storage bagi objek/container.
+25. Tidak.
+26. Tidak.
+27. Vector dihancurkan dahulu, kemudian resource.
+28. Tidak.
+29. Tidak.
+30. Membangun objek di storage yang diberikan; tidak mengalokasikan ruang baru.
+31. destroy_at/destructor, bukan delete pointer itu.
+32. Menjaga referensi pada lifetime objek baru tanpa asumsi reuse.
+33. ABI kontrak biner; API antarmuka pada sumber/kontrak penggunaan.
+34. Tidak.
+35. Tidak.
+36. Layout, allocator, implementasi bisa tidak kompatibel.
+37. Setelah tak ada penggunaan kode/objek/callback terkait yang masih hidup.
+38. Menyembunyikan layout internal dan memberi akses melalui kontrak.
+39. Fungsi penghancuran dari pihak pembuat menurut kontrak.
+40. Tidak.
+
+#### Kunci evaluasi
+
+1. Buat state tertunda, resume mencapai yield dan menangguh, resume berikutnya lanjut, selesai di final suspend lalu owner destroy.
+2. Transfer handle dan kosongkan sumber; larang copy.
+3. Handle menunjuk coroutine valid suspended, tidak ada resume/callback bersamaan.
+4. Coroutine menyimpan referensi lokal pemanggil, suspend, pemanggil keluar scope lalu coroutine resume membaca referensi usang.
+5. Stop request tidak otomatis menghapus hak resume; callback masih dapat memakai frame yang dihancurkan.
+6. unhandled_exception menyimpan exception_ptr; setelah resume next memeriksa dan rethrow.
+7. Vector masih memiliki objek/storage yang dikaitkan resource; release dapat membuat storage tidak valid tanpa destructor objek.
+8. Storage size/alignment cukup, lifetime yang sesuai, pakai pointer hasil konstruksi dan hancurkan sebelum storage berakhir.
+9. Fungsi create/status/null, fungsi operasi dengan pointer dan ukuran sah, destroy dari pihak pembuat; jangan lempar exception melewati batas.
+10. Target ABI, compiler/runtime/flags, versi, layout, export, ownership, linking dan tes lintas boundary aktual.
+
+Ketuntasan: 8/10; seluruh soal lifetime, cancellation dan ownership harus benar.
+
+### Bab 13.1 A — Data layout, locality dan biaya pemindahan nilai
+
+Performa C++ tidak berasal dari satu keyword. Program harus terlebih dahulu benar, kemudian kita mengukur di mana waktu dan memori digunakan. Bab ini memperkenalkan model tata letak data dan biaya akses, dengan contoh yang menguji hasil semantik, bukan mengklaim angka benchmark nyata.
+
+Rujukan standar adalah working draft C++23 N4950 (tag n4950, commit 4e4de1df8ee941255b653b61d0a62050b34cf8c9). Contoh yang ditandai C++20 menghindari fitur C++23 yang belum tentu tersedia pada setiap toolchain.
+
+#### CPW13.01 — Array of Structures dan Structure of Arrays
+
+*Array of Structures* (AoS) berarti daftar record, setiap record memuat seluruh field. *Structure of Arrays* (SoA) berarti kumpulan array field yang indeksnya berkaitan. Keduanya bisa merepresentasikan entitas yang sama dengan penempatan data berbeda.
+
+Misal partikel memiliki tiga koordinat x,y,z dan massa. AoS menyusun x0,y0,z0,m0 lalu x1,y1,z1,m1. SoA menyusun seluruh x terlebih dahulu, seluruh y, seluruh z dan seluruh massa dalam array terpisah.
+
+Jika satu sistem hanya menjumlahkan x, SoA memberi urutan x yang berdekatan. Pada AoS, jarak x berikutnya adalah stride record. *Stride* berarti jarak antara dua elemen yang diakses berturut-turut dalam pola tertentu.
+
+Model hipotetis: tiap field 4 byte, record 16 byte tanpa padding, cache line 64 byte, array dimulai pada batas line. Untuk N=1024:
+
+```math
+B_{\mathrm{AoS}}=1024\cdot16=16384\text{ byte}
+```
+
+Bagian record x yang benar-benar digunakan 4096 byte. Jika setiap line AoS yang disentuh dimuat sekali, lintasan dapat menyentuh 256 line. Untuk SoA, x saja menempati 4096 byte atau 64 line. Jumlah line pada model berbeda empat kali, tetapi itu bukan jaminan latency empat kali; hardware prefetch, bandwidth, cache state dan compiler memengaruhi.
+
+Jika setiap operasi memerlukan seluruh x,y,z,m dari satu record, AoS mungkin lebih nyaman karena semua field berdekatan. SoA membutuhkan invariant tambahan: empat array mempunyai jumlah dan pemetaan indeks konsisten. Jika satu array dipindahkan tanpa array lainnya, entitas menjadi tidak sinkron.
+
+Kode berikut membandingkan hasil dua layout secara fungsional. Perhitungan integer kecil menghindari perbedaan rounding.
+
+<!-- cxx20-test: cpw13-aos-soa -->
+```cpp
+#include <array>
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+
+struct Particle {
+    std::uint32_t x, y, z, mass;
+};
+
+int main() {
+    constexpr std::size_t n = 32;
+    std::array<Particle,n> aos{};
+    std::array<std::uint32_t,n> xs{}, ys{}, zs{}, masses{};
+    for (std::size_t i=0; i<n; ++i) {
+        const auto v=static_cast<std::uint32_t>(i);
+        aos[i]={v,2u*v,3u*v,1u};
+        xs[i]=v; ys[i]=2u*v; zs[i]=3u*v; masses[i]=1u;
+    }
+    std::uint64_t a=0,b=0, all_a=0,all_b=0;
+    for (std::size_t i=0; i<n; ++i) {
+        a+=aos[i].x; b+=xs[i];
+        all_a+=aos[i].x+aos[i].y+aos[i].z+aos[i].mass;
+        all_b+=xs[i]+ys[i]+zs[i]+masses[i];
+    }
+    assert(a==496 && a==b);
+    assert(all_a==3008 && all_a==all_b);
+}
+```
+
+Jumlah x adalah 0+1+...+31=496. Jumlah semua field adalah 6×496+32=3008. Test memverifikasi ekuivalensi hasil pada data ini, bukan throughput, jarak cache aktual atau vectorization.
+
+**Landasan pengetahuan.** Tata letak adalah hipotesis terhadap pola akses. Ukur workload nyata sebelum memilih; hindari mengubah interface publik semata demi tebakan cache.
+
+#### CPW13.02 — Alignment, padding dan object layout
+
+*Alignment* berarti syarat keselarasan alamat penyimpanan objek. *Padding* adalah ruang tambahan yang dapat dipakai implementasi untuk memenuhi alignment atau layout. Layout adalah penempatan subobjek dalam representasi objek.
+
+Dalam C++, sizeof(T) memberi ukuran objek lengkap tipe T dalam satuan byte C++. Byte C++ tidak secara universal delapan bit; CHAR_BIT memberi banyak bit per byte. alignof(T) memberi kebutuhan alignment untuk objek lengkap. Array T memiliki elemen berurutan, stride sizeof(T), sehingga padding antar-elemen tercakup dalam ukuran objek T.
+
+Model ABI hipotetis dengan char ukuran/alignment 1, int32 ukuran/alignment 4, int16 ukuran/alignment 2. Pertimbangkan record char c, int32 x, int16 y.
+
+Langkah layout pendekatan biasa:
+
+1. c di offset 0, ukuran 1.
+2. x perlu offset kelipatan 4, jadi mulai 4; ada 3 byte padding.
+3. y di offset 8, ukuran 2.
+4. Ukuran akhir dibulatkan ke alignment record 4; total 12, tail padding 2.
+
+Jika urutan x,y,c, offset 0,4,6, lalu total dibulatkan menjadi 8. Payload tetap 7 byte, padding 1. Ini perhitungan model ABI, bukan ketentuan universal setiap compiler dan tipe.
+
+Gunakan fungsi pembulatan ke kelipatan a untuk model placement:
+
+```math
+\operatorname{alignup}(x,a)=a\left\lceil\frac{x}{a}\right\rceil
+```
+
+Untuk x=10,a=4, hasil 12. Jangan memakai formula yang menyebabkan unsigned overflow pada nilai mesin yang sangat besar tanpa pemeriksaan.
+
+C++23 N4950 memberi aturan member layout untuk non-variant non-static data members dengan ukuran nonzero: anggota yang dideklarasikan lebih kemudian mempunyai alamat lebih tinggi dalam class object; tetapi alignment, inheritance, virtual function, bit-field, no_unique_address, dan ABI dapat menambah detail. Jangan memperluas aturan ini menjadi jaminan offset tertentu untuk semua class atau semua edisi C++.
+
+Standard-layout dan trivially copyable adalah properti berbeda. Standard-layout membantu penalaran tertentu tentang kompatibilitas layout dan offsetof; trivially copyable terkait aturan menyalin representasi byte untuk tipe tertentu. Keduanya tidak berarti bentuk file portabel lintas platform.
+
+alignas meminta alignment tertentu bila sah dan didukung. alignas tidak boleh melemahkan alignment natural objek. Padding ekstra meningkatkan memory footprint; sering bermanfaat atau merugikan tergantung pola akses.
+
+Fixture berikut memeriksa properti standar pada compiler yang menjalankan test, tanpa mengunci offset hipotetis di atas. offsetof hanya digunakan pada tipe standard-layout.
+
+<!-- cxx20-test: cpw13-layout-inspection -->
+```cpp
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <type_traits>
+
+struct A {
+    char c;
+    std::uint32_t x;
+    std::uint16_t y;
+};
+struct B {
+    std::uint32_t x;
+    std::uint16_t y;
+    char c;
+};
+struct alignas(16) Aligned {
+    int value;
+};
+
+int main() {
+    static_assert(std::is_standard_layout_v<A>);
+    static_assert(std::is_trivially_copyable_v<A>);
+    static_assert(std::is_standard_layout_v<B>);
+    static_assert(offsetof(A,c)==0);
+    static_assert(offsetof(A,x)>offsetof(A,c));
+    static_assert(offsetof(A,y)>offsetof(A,x));
+    static_assert(sizeof(A)>=sizeof(char)+sizeof(std::uint32_t)+sizeof(std::uint16_t));
+    static_assert(sizeof(A)%alignof(A)==0);
+    static_assert(sizeof(B)%alignof(B)==0);
+    static_assert(alignof(Aligned)>=16);
+    static_assert(sizeof(Aligned)%alignof(Aligned)==0);
+    A a{'q',42u,7u};
+    assert(a.c=='q' && a.x==42u && a.y==7u);
+}
+```
+
+Pada Linux CI, tipe uint32_t/uint16_t dan alignment 16 tersedia pada target yang ditentukan. Test tidak mengasumsikan ukuran persis A/B, dan tidak menyatakan B selalu lebih kecil. Hasil sizeof aktual harus diobservasi pada target.
+
+**Landasan pengetahuan.** Standar menentukan constraint, ABI menentukan banyak detail, compiler aktual menghasilkan layout. Gunakan sizeof/alignof/offsetof dengan syarat yang tepat dan dokumentasikan target. Jangan serialisasi raw struct memakai asumsi padding.
+
+#### CPW13.03 — Locality, cache dan pengukuran
+
+*Locality* berarti kecenderungan akses data yang berdekatan waktu atau tempat. Temporal locality: data yang baru digunakan mungkin segera dipakai lagi. Spatial locality: alamat dekat mungkin segera diakses.
+
+Array kontigu membantu spatial locality pada traversal sekuensial. Linked structure dapat tersebar di heap, meningkatkan indirection dan cache/TLB miss. Namun linked structure mungkin cocok untuk operasi tertentu yang membutuhkan identitas/node stability. Pilihan container harus mempertimbangkan kompleksitas, lifetime dan pola akses, bukan hanya satu loop.
+
+Model matriks row-major 16×16 dengan elemen 4 byte. Satu baris memerlukan 64 byte. Jika cache line 64 byte dan matriks ter-align dengan batas line, traversal per baris memanfaatkan seluruh 16 elemen dalam line. Traversal per kolom mengakses stride 64 byte; satu kolom menyentuh 16 line. Jika cache cukup menahan seluruh matriks, kolom berikutnya dapat reuse line, sehingga model tidak boleh menghitung semua line sebagai miss baru tanpa asumsi kapasitas.
+
+Cache hit/miss counter dari performance monitoring unit bukan identik dengan semua operasi memori program. Event yang tersedia dan definisinya tergantung CPU/OS. Event cache-misses pada alat tertentu mungkin tidak mewakili semua level cache, dan sampling memiliki bias. Periksa dokumentasi target.
+
+Misalkan lintasan membaca N=1.000.000 nilai uint32 pada platform 8-bit byte. Payload minimal 4.000.000 byte. Jika durasi terukur 2 ms, throughput payload nominal:
+
+```math
+\frac{4\cdot10^6}{0.002}=2\cdot10^9\text{ byte/s}
+```
+
+Angka ini bukan bandwidth DRAM yang wajib terjadi. Data bisa sudah di cache, hardware dapat membaca tambahan line, dan operasi lain ikut memengaruhi waktu. Jika payload hanya bagian record, traffic actual dapat lebih besar atau lebih kecil dari model tergantung reuse.
+
+Cara menguji locality secara bertanggung jawab:
+
+1. Pastikan dua algoritme memproduksi hasil yang sama.
+2. Tentukan ukuran data yang melintasi beberapa kapasitas cache (jika diketahui), pola traversal dan state awal.
+3. Pisahkan setup/allocation dari waktu akses jika itu pertanyaan yang diukur.
+4. Ulangi, simpan metrik distribusi serta konfigurasi.
+5. Jika tersedia, kumpulkan counter dengan definisi event yang sesuai; jangan menganggap semua counter dapat dibandingkan antar-CPU.
+
+**Landasan pengetahuan.** C++ tidak menjanjikan latency cache. Model menjelaskan hipotesis; pengukuran dengan lingkungan tertentu memberi bukti performa. Jangan menganggap kode yang tampak sekuensial pasti di-vectorize atau memory-bound.
+
+#### CPW13.04 — False sharing dan partitioning kerja
+
+*False sharing* berarti thread berbeda memodifikasi data berbeda yang kebetulan berada pada unit koherensi/cache line yang sama, sehingga hardware dapat memindahkan kepemilikan line bolak-balik. Ini bisa terjadi meski program bebas data race.
+
+Misal dua counter atomik masing-masing 8 byte, line model 64 byte. Bila counter A berada offset 0 dan B offset 8 dari line yang sama, setiap thread mengubah counter sendiri. Lokasi bahasa berbeda, tetapi protokol koherensi hardware mungkin bekerja pada line yang sama. Mengubah keduanya menjadi nonatomik tanpa protokol bukan solusi.
+
+Salah satu strategi ialah partitioning (pembagian) data: tiap worker mengelola block/array sendiri, lalu menggabungkan hasil sekali. Pada kasus counter yang independen, padding/alignment sesuai platform mungkin memisahkan counter. Namun ukuran line berbeda, padding memperbesar working set, dan tidak otomatis mengatasi true sharing (dua thread memang membutuhkan lokasi sama).
+
+C++17 memperkenalkan hardware_destructive_interference_size dan hardware_constructive_interference_size pada implementasi yang mendukungnya. Nilai pertama merupakan offset minimum yang direkomendasikan implementasi untuk menghindari destructive interference, bukan pengukuran pasti semua cache line/perangkat. Ketersediaan library dan konfigurasi compiler perlu dipastikan.
+
+Model pembagian kerja: jumlah 1 sampai N. Dua worker memproses interval disjoint [0,500) dan [500,1000) pada indeks 0-based, masing-masing menjumlahkan i+1. Gabung setelah join.
+
+```math
+1+2+\cdots+1000=\frac{1000\cdot1001}{2}=500500
+```
+
+Kode menggunakan partial result berbeda per thread dan membaca setelah join. alignas(64) menunjukkan opsi layout pada target yang menerima alignment tersebut. Test ini tidak mengukur koherensi hardware, durasi atau false sharing.
+
+<!-- cxx20-test: cpw13-partitioned-sum -->
+```cpp
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <thread>
+
+struct alignas(64) Partial {
+    std::uint64_t sum = 0;
+};
+
+int main() {
+    std::array<Partial,2> p{};
+    auto work = [&](unsigned k, unsigned first, unsigned last) {
+        std::uint64_t local=0;
+        for (unsigned i=first;i<last;++i)
+            local += i+1u;
+        p[k].sum=local;
+    };
+    std::thread a(work,0u,0u,500u);
+    std::thread b(work,1u,500u,1000u);
+    a.join();
+    b.join();
+    assert(p[0].sum==125250u);
+    assert(p[1].sum==375250u);
+    assert(p[0].sum+p[1].sum==500500u);
+}
+```
+
+Dua worker menulis objek partial berbeda, tidak ada akses konflik ke objek sama. Main membaca setelah join. Padding bukan penyebab program bebas data race; pemisahan ownership dan sinkronisasi yang membuatnya aman.
+
+Untuk data array besar, pembagian block kontigu dapat mengurangi false sharing dibanding interleaved assignment seperti thread0 mengubah indeks genap dan thread1 ganjil. Tetapi jika chunk boundary jatuh pada line yang sama, konflik masih mungkin pada perbatasan. Ukur dengan data size dan target yang jelas; jangan memprediksi universal.
+
+#### CPW13.05 — Copy, move, biaya dan value semantics
+
+*Copy* berarti membentuk nilai baru yang setara dengan sumber sesuai kontrak tipe. *Move* berarti memindahkan atau memanfaatkan keadaan sumber ketika sumber boleh berubah. Value semantics berarti objek berperilaku seperti nilai independen, tidak sekadar dua handle yang tanpa sengaja berbagi mutasi.
+
+Untuk std::vector besar, copy dapat mengalokasikan dan menyalin elemen. Move constructor pada kondisi allocator yang sesuai dapat memindahkan storage secara efisien; move dengan allocator tertentu atau move assignment yang allocator-nya tidak kompatibel dapat memerlukan pemindahan per elemen. Untuk std::array<T,N>, move bekerja per elemen, bukan sekadar berpindah pointer ke heap.
+
+std::move adalah cast yang menghasilkan xvalue, tidak otomatis melakukan pemindahan data. Overload resolution memilih operasi yang tersedia. Jika sumber const, move biasa yang membutuhkan non-const rvalue mungkin tidak dapat dipilih; copy mungkin terjadi.
+
+Moved-from standard-library objects pada umumnya valid tetapi state tidak ditentukan kecuali aturan tipe memberi janji lebih kuat. Artinya dapat dihancurkan dan operasi yang memenuhi precondition masih sah; jangan menganggap semua objek moved-from kosong.
+
+Return by value tidak selalu copy/move. C++17 ke atas memiliki guaranteed elision untuk bentuk prvalue tertentu. NRVO (named return value optimization) untuk named local tertentu boleh dilakukan tetapi bukan semua kondisi wajib. Menulis return std::move(local) dapat menghambat NRVO; jangan menambah move tanpa alasan.
+
+Fixture berikut membedakan biaya konseptual dengan counter copy/move milik tipe belajar. Test menghindari elision ambigu dengan copy dari lvalue yang sudah ada dan move dari xvalue yang eksplisit.
+
+<!-- cxx20-test: cpw13-copy-move-count -->
+```cpp
+#include <cassert>
+#include <utility>
+#include <vector>
+
+struct Buffer {
+    std::vector<int> data;
+    inline static int copies=0;
+    inline static int moves=0;
+    explicit Buffer(int value):data{value, value+1} {}
+    Buffer(const Buffer& other):data(other.data) { ++copies; }
+    Buffer(Buffer&& other) noexcept:data(std::move(other.data)) { ++moves; }
+};
+
+int main() {
+    Buffer a(4);
+    Buffer b(a);
+    assert(Buffer::copies==1 && Buffer::moves==0);
+    b.data[0]=99;
+    assert(a.data[0]==4);
+    Buffer c(std::move(b));
+    assert(Buffer::copies==1 && Buffer::moves==1);
+    assert(c.data.size()==2 && c.data[0]==99 && c.data[1]==5);
+    b.data.clear();
+    assert(b.data.empty());
+}
+```
+
+Kita memeriksa copy independence dan bahwa objek dipindah masih dapat dipakai sesuai operasi clear yang sah. Tidak memeriksa bahwa b.data kosong segera sesudah move. Counter menunjukkan jumlah constructor, tidak mengukur alokasi, byte traffic atau wall time.
+
+Rule of Zero: gunakan tipe anggota yang sudah mengelola ownership/copy/move/destruction jika cukup, sehingga class tidak perlu manual special members. Tipe Buffer di atas sengaja menambah constructor untuk instrumentation; bukan desain yang selalu diperlukan pada produksi.
+
+**Landasan pengetahuan.** Biaya copy/move tergantung tipe, allocator, value category, compiler dan kondisi runtime. Uji semantik dahulu, ukur biaya bila memang critical. Jangan mengorbankan ownership/lifetime untuk menghilangkan copy yang belum terbukti bermasalah.
+
+
+#### Latihan (40 soal)
+
+Kerjakan delapan soal per unit. Pastikan membedakan angka model dan hasil pengukuran.
+
+1. Apa AoS?
+2. Apa SoA?
+3. N=128 record 16B, total?
+4. N=128 x 4B, SoA x saja?
+5. Line64, awal aligned, data 512 byte. Jumlah line?
+6. AoS 16B, jarak x antarrecord?
+7. Mengapa SoA perlu index invariant?
+8. Apakah SoA selalu lebih cepat?
+9. Apa sizeof(T)?
+10. Apa alignof(T)?
+11. alignup(13,4)?
+12. Model char1,int32align4. Offset int setelah char?
+13. Record char1 int4, align4. Total model?
+14. Apakah offsetof aman untuk semua class?
+15. Apakah trivially copyable berarti standard-layout?
+16. Apakah C++ byte selalu 8 bit?
+17. Apa temporal locality?
+18. Apa spatial locality?
+19. Matriks row-major 8 kolom, elem4. Stride kolom?
+20. N=2000 elemen 4B. Payload?
+21. Payload 8000 byte/1 ms. Throughput?
+22. Apakah throughput payload sama DRAM BW?
+23. Mengapa mengukur warm/cold cache berbeda?
+24. Apakah setiap cache counter bisa dibandingkan antar-CPU?
+25. Apa false sharing?
+26. Apakah false sharing sama data race?
+27. Apa true sharing?
+28. Dua worker menulis index berbeda lalu main baca setelah join. Apa manfaat join?
+29. Jumlah1..100?
+30. Mengapa padding tidak otomatis mempercepat?
+31. Apa manfaat local reduction?
+32. Apakah alignas64 membuktikan cache line64?
+33. Apa std::move lakukan langsung?
+34. Apakah move selalu O(1)?
+35. Copy vector A ke B, ubah B. A harus ikut berubah?
+36. Apakah moved-from vector pasti kosong?
+37. Apa NRVO?
+38. Mengapa return std::move(local) berisiko?
+39. Apa rule of zero?
+40. Counter constructor sama dengan waktu?
+
+#### Evaluasi (10 soal)
+
+Target 32/40; tiap soal 4 poin: konsep 1, metode 2, hasil/batas 1.
+
+1. N=256 record 32 byte, hanya field4 byte, line64 awal aligned. Hitung model line AoS/SoA.
+2. Model field ukuran/alignment 1/1,8/8,2/2. Layout urutan tersebut dan total.
+3. Reorder 8/8,2/2,1/1. Total model?
+4. Matriks 32 kolom uint32 row-major. Stride per kolom?
+5. Payload 12 MB selesai 4 ms. BW payload?
+6. Thread A/B mengubah counter berbeda dalam line sama. Rancang mitigasi tanpa menghilangkan sinkronisasi.
+7. Jumlah 1..400 dibagi1..200 dan201..400. Cek partial.
+8. Copy constructor satu dan move constructor satu, apa yang belum diketahui?
+9. Mengapa move dari const vector mungkin copy?
+10. Rancang tes yang membedakan value correctness dari layout perf.
+
+#### Solusi latihan
+
+1. Array record, field satu entitas berdekatan.
+2. Array terpisah per field, indeks berkaitan.
+3. 2048 byte.
+4. 512 byte.
+5. 8.
+6. 16 byte.
+7. Field entitas harus tetap saling terkait.
+8. Tidak.
+9. Ukuran objek lengkap dalam byte C++.
+10. Kebutuhan alignment objek lengkap tipe T.
+11. 16.
+12. 4.
+13. 8.
+14. Tidak, standard-layout portable; lain conditionally-supported.
+15. Tidak.
+16. Tidak, periksa CHAR_BIT.
+17. Akses lokasi sama berdekatan waktu.
+18. Akses alamat dekat.
+19. 32 byte.
+20. 8000 byte.
+21. 8 MB/s desimal.
+22. Tidak.
+23. Keadaan awal cache memengaruhi hit/miss.
+24. Tidak; event definition berbeda.
+25. Thread mengubah objek berbeda dalam line koherensi sama.
+26. Tidak.
+27. Akses pada data/lokasi yang sama memang diperlukan.
+28. Sinkronisasi selesai dan pembacaan hasil setelah worker.
+29. 5050.
+30. Working set membesar dan target berbeda.
+31. Kurangi update shared line dan gabung sekali.
+32. Tidak.
+33. Cast kategori nilai xvalue.
+34. Tidak.
+35. Tidak untuk value semantics vector.
+36. Tidak.
+37. Optimisasi elisi copy/move untuk named return local yang memenuhi syarat.
+38. Dapat menghambat NRVO.
+39. Andalkan member yang sudah mengelola resource, hindari special member manual jika cukup.
+40. Tidak.
+
+#### Solusi evaluasi
+
+1. AoS 8192/64=128 line; SoA 1024/64=16 line. Bukan rasio latency.
+2. Offset0,8,16; raw18, total24 alignment8.
+3. Offset0,8,10; raw11, total16. ABI actual perlu ukur.
+4. 128 byte, baris memuat 128 B; cache miss aktual tergantung reuse.
+5. 3 GB/s desimal, bukan BW DRAM terukur.
+6. Local accumulators, partition alignment berdasarkan platform, gabung setelah join; uji race-freedom dan ukur.
+7. 20100 dan 60100; total80200.
+8. Alokasi/bytes/time/traffic; hanya hitungan operasi instrumentasi.
+9. Move constructor umum membutuhkan non-const rvalue; overload copy const& bisa dipilih.
+10. Uji hasil identik AoS/SoA semua input penting, lalu benchmark terukur dengan lingkungan, ukuran, setup dan distribusi terpisah.
+
+#### Kredit dan batas sumber
+
+- K49 WG21 N4950 commit 4e4de1df8ee941255b653b61d0a62050b34cf8c9: [source/basic.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/basic.tex) [basic.align], [basic.types.general]; [source/classes.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/classes.tex) [class.mem.general], [class.prop], [class.copy.ctor], [class.copy.elision]; [source/containers.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/containers.tex) container layout/requirements, [source/lib-intro.tex](https://github.com/cplusplus/draft/blob/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source/lib-intro.tex) moved-from library types. Working draft, contoh C++20 subset.
+- K50 [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), Per.1–7 (performance evidence), Per.16–19 (compact/predictable data), C.61, C.64–66 (copy/move contract). Guidance bukan aturan ABI atau hasil pengukuran.
+
+Model layout/cache/partition dan semua kode/soal original. C++20 fixtures menguji output dan invariant portabel pada compiler CI (dengan alignment/tipe target yang disebutkan). Tidak mengklaim benchmark, counter, cache line aktual, vectorization atau performa hardware.
+
+### Bab 13.1 B — Allocation, vectorization, representasi byte dan benchmark
+
+Bagian ini menutup dasar optimisasi C++ dengan pemisahan penting: kode berdasarkan kontrak bahasa, hipotesis hardware, dan pengukuran. Kita tidak memanfaatkan undefined behavior atau menghapus bagian yang diperlukan hanya agar benchmark tampak cepat.
+
+#### CPW13.06 — Allocation, polymorphic memory resource dan profiling
+
+*Allocation* berarti memperoleh storage; construction membentuk objek di storage yang sesuai. Deallocation melepaskan storage; destruction mengakhiri lifetime objek class menurut aturan. Keduanya berkaitan tetapi tidak identik.
+
+Banyak container melakukan alokasi ketika kapasitas perlu bertambah. std::vector::reserve dapat membantu bila jumlah elemen diperkirakan. reserve mengubah kapasitas bila perlu, bukan size. Akses element lewat operator[] di luar size tetap tidak sah meskipun kapasitas mencukupi.
+
+Polymorphic memory resource (PMR) adalah abstraksi allocator runtime di namespace std::pmr. std::pmr::memory_resource menyediakan antarmuka allocate/deallocate dengan jumlah byte dan alignment; polymorphic_allocator memilih resource melalui pointer. Dua pmr::vector dengan tipe statis sama dapat memakai resource berbeda.
+
+Pilihan resource seperti monotonic_buffer_resource berguna untuk pola alokasi sekumpulan objek dan pelepasan storage bersama. Individual deallocate pada monotonic resource tidak mengembalikan ruang seperti allocator umum; release atau destruction resource dapat melepaskan seluruh storage yang diperoleh dari upstream.
+
+Resource lifetime harus melampaui semua container/objek yang masih menggunakannya. Jangan release arena ketika vector masih memiliki elemen/storage di arena. Pelepasan storage tidak menjalankan destructor setiap objek secara otomatis; destruction yang diperlukan tetap harus dilakukan.
+
+Allocation profiling mengukur aktivitas allocator: jumlah permintaan, byte yang diminta, ukuran blok, live high-water mark, dan durasi bila diukur. Requested bytes bukan resident memory; allocator overhead, page mapping, fragmentation, cache dan kapasitas upstream dapat berbeda.
+
+Model: 1000 record × 24 byte membutuhkan payload 24.000 byte. Jika allocator membuat overhead model 16 byte tiap request dan setiap record dialokasikan terpisah, overhead 16.000 byte. Jika satu request kontigu, overhead model 16 byte. Ini bukan angka allocator nyata; contoh menunjukkan mengapa batching bisa mengurangi overhead.
+
+Kode berikut CountingResource mengukur jumlah permintaan dan byte outstanding pada boundary resource. Ia meneruskan permintaan ke new_delete_resource; tidak mengganti operator new global. Test menguji balance deallocation tanpa mengasumsikan strategi pertumbuhan vector atau jumlah allocation spesifik.
+
+<!-- cxx20-test: cpw13-pmr-counter -->
+```cpp
+#include <cassert>
+#include <cstddef>
+#include <memory_resource>
+#include <vector>
+
+class CountingResource final : public std::pmr::memory_resource {
+    std::pmr::memory_resource* upstream_ = std::pmr::new_delete_resource();
+public:
+    std::size_t calls=0, frees=0, outstanding=0;
+private:
+    void* do_allocate(std::size_t bytes, std::size_t align) override {
+        void* p=upstream_->allocate(bytes,align);
+        ++calls;
+        outstanding+=bytes;
+        return p;
+    }
+    void do_deallocate(void* p, std::size_t bytes, std::size_t align) override {
+        assert(outstanding>=bytes);
+        upstream_->deallocate(p,bytes,align);
+        ++frees;
+        outstanding-=bytes;
+    }
+    bool do_is_equal(const std::pmr::memory_resource& other) const noexcept override {
+        return this==&other;
+    }
+};
+
+int main() {
+    CountingResource counted;
+    {
+        std::pmr::vector<int> values(&counted);
+        values.reserve(64);
+        assert(values.capacity()>=64 && values.empty());
+        for (int i=0;i<64;++i) values.push_back(i);
+        assert(values.size()==64 && values.back()==63);
+        assert(counted.calls>0 && counted.outstanding>=64*sizeof(int));
+    }
+    assert(counted.outstanding==0 && counted.calls==counted.frees);
+
+    alignas(std::max_align_t) std::byte arena_storage[256]{};
+    std::pmr::monotonic_buffer_resource arena(
+        arena_storage,sizeof(arena_storage),std::pmr::null_memory_resource());
+    {
+        std::pmr::vector<int> small(&arena);
+        small.push_back(7);
+        assert(small.front()==7);
+    }
+    arena.release();
+}
+```
+
+Resource counting tidak thread-safe karena hanya dipakai satu thread pada contoh. Penghitung dibatasi oleh ukuran data kecil dan tidak wrap. null_memory_resource sebagai upstream pada arena menyebabkan kegagalan bila ruang awal tidak mencukupi. Test arena pada implementasi CI yang dapat memenuhi request kecil tersebut; tidak menjamin semua capacity growth policy muat dalam arena 256 byte.
+
+Profiling sendiri menambah overhead. Jangan menyimpulkan std::pmr lebih cepat hanya karena kode di atas memakai resource khusus. Bandingkan alokasi yang sama, pola lifetime, peak memory dan workload.
+
+**Landasan pengetahuan.** Allocation count adalah bukti pada boundary yang diinstrumentasi. Jumlah malloc seluruh program, waktu allocator dan memory resident memerlukan pengukuran tersendiri.
+
+#### CPW13.07 — SIMD, autovectorization dan optimization report
+
+SIMD (*single instruction, multiple data*) adalah cara operasi instruksi memproses beberapa lane data sekaligus. Autovectorization berarti compiler mengubah loop scalar menjadi bentuk vektor jika legality dan profitability terpenuhi.
+
+Misalkan loop mengisi out[i]=a[i]+b[i]. Bila array tidak overlap secara mengganggu dan setiap iterasi independen, compiler dapat memproses beberapa elemen sekaligus. Jika out bertumpang tindih dengan input pada offset tertentu, store iterasi sebelumnya mungkin mengubah load iterasi berikutnya; reorder/vectors bisa salah tanpa analisis atau runtime check.
+
+Lane width bukan jaminan kecepatan. Jika vector 128 bit memproses int32, model memuat 4 lane. Untuk 10 elemen, ada dua kelompok penuh dan tail 2 elemen. Compiler dapat memakai scalar tail, masking atau strategi lain yang sah. Jika bottleneck memory bandwidth, peningkatan lebar vektor belum tentu meningkatkan throughput sebanding.
+
+Floating-point sum punya pertanyaan tambahan. Penjumlahan floating-point berurutan dapat menghasilkan rounding yang berbeda dari reduction tree. Jangan mengaktifkan asumsi yang mengubah semantik float tanpa memahami kontrak numerical, NaN, signed zero, exception dan flags.
+
+Kode berikut memakai unsigned arithmetic dengan nilai kecil, menguji hasil pada ukuran bukan kelipatan lane. Tidak ada intrinsic platform atau klaim assembly mengandung SIMD.
+
+<!-- cxx20-test: cpw13-vectorizable-loop -->
+```cpp
+#include <array>
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <span>
+
+void add_arrays(std::span<const std::uint32_t> a,
+                std::span<const std::uint32_t> b,
+                std::span<std::uint32_t> out) {
+    assert(a.size()==b.size() && a.size()==out.size());
+    for (std::size_t i=0;i<out.size();++i)
+        out[i]=a[i]+b[i];
+}
+
+int main() {
+    std::array<std::uint32_t,10> a{},b{},out{};
+    for (std::size_t i=0;i<a.size();++i) {
+        const auto x=static_cast<std::uint32_t>(i);
+        a[i]=x; b[i]=3u*x;
+    }
+    add_arrays(a,b,out);
+    for (std::size_t i=0;i<out.size();++i)
+        assert(out[i]==4u*static_cast<std::uint32_t>(i));
+    std::array<std::uint32_t,0> empty{};
+    add_arrays(empty,empty,empty);
+}
+```
+
+Contoh tidak memaksa asumsi noalias yang tidak sah. Jika caller ingin hasil dari input snapshot yang tidak berubah sepanjang loop, ia perlu menetapkan/disiplin non-overlap atau membuat copy sesuai kontrak. Contoh test memakai tiga array disjoint.
+
+Optimization report adalah pesan compiler tentang keputusan transformasi. Contoh perintah manual pada file loop.cpp, dengan toolchain yang mendukung option:
+
+```text
+clang++ -std=c++20 -O3 -Rpass=loop-vectorize -Rpass-missed=loop-vectorize -Rpass-analysis=loop-vectorize -c loop.cpp
+g++ -std=c++20 -O3 -fopt-info-vec-optimized -fopt-info-vec-missed -c loop.cpp
+```
+
+Clang Rpass melaporkan transformasi, Rpass-missed peluang terlewat dan Rpass-analysis alasan analisis bila pass mendukung. GCC fopt-info-vec-* melaporkan optimizer vectorization pada kelompok yang tersedia. Nama pass, detail pesan dan pilihan default berubah antar-versi; cek dokumentasi dan --version.
+
+Kedua command tidak dijalankan oleh naskah ini. CI menguji correctness fixture di O0/O2/UBSan, bukan vectorization report atau actual SIMD. Untuk memeriksa assembly, gunakan -S atau disassembler object, target/ISA flags yang jelas, lalu temukan function terkait dan bukti instruksi. Jangan mengaktifkan ISA fitur yang host target tidak dukung untuk menjalankan executable.
+
+**Landasan pengetahuan.** Compiler report dapat membantu menjelaskan keputusan; actual executable dan pengukuran terpisah diperlukan untuk klaim speedup. Loop yang dapat divectorize secara teori belum tentu di-vectorize.
+
+#### CPW13.08 — Undefined behavior, aliasing dan representasi objek C++
+
+*Undefined behavior* (UB) berarti standar tidak menetapkan perilaku pada keadaan tertentu. *Aliasing* berarti beberapa pointer/reference dapat merujuk storage/objek yang sama. Compiler menggunakan aturan akses tipe, lifetime dan alias untuk melakukan optimisasi yang mempertahankan perilaku terdefinisi.
+
+Dalam C ada istilah effective type untuk aturan akses objek tertentu. C++ memiliki model object lifetime, dynamic type dan type accessibility; jangan sekadar menyalin aturan effective type C ke C++. Alokasi storage, reinterpret_cast pointer, dan awal lifetime objek T merupakan persoalan yang berbeda.
+
+Pointer yang berhasil dikonversi tidak membuktikan akses melalui pointer baru sah. Jika sebuah objek int ada dalam storage, membaca dengan glvalue float yang tidak memenuhi aturan type-accessibility/lifetime umumnya UB, bahkan jika sizeof kedua tipe kebetulan sama. Compiler dapat berasumsi akses tak sah tidak terjadi.
+
+N4950 [basic.lval] menjelaskan akses melalui tipe yang mirip dengan dynamic type atau signed/unsigned yang bersesuaian, serta char, unsigned char atau std::byte untuk representasi. Signed char tidak secara otomatis termasuk pengecualian byte yang sama. Aturan akses class dan subobjek memiliki rincian tambahan.
+
+Object representation adalah seluruh byte dari objek; value representation adalah bit yang berpartisipasi dalam nilai. Padding bukan field semantik yang harus sama untuk dua nilai identik. Oleh karena itu memcmp dua struct bukan equality nilai universal.
+
+Untuk tipe trivially copyable yang memenuhi kondisi, std::memcpy dapat menyalin representasi antara objek sejenis yang hidup atau mengambil snapshot ke array byte dan mengembalikan isi. std::bit_cast (C++20) membuat nilai To dari representasi From bila syarat ukuran dan trivially copyable terpenuhi; tidak mengubah pointer ke objek lain. Representasi yang tidak memiliki nilai sah pada tipe tujuan atau bit indeterminate membutuhkan perhatian sesuai standar. Jangan bit_cast byte sembarang ke type yang mempunyai representasi tidak sah.
+
+Fixture berikut melakukan copy representasi uint32_t yang telah diinisialisasi, lalu memeriksa roundtrip; uint32_t tersedia pada CI dan mempunyai lebar 32 tanpa padding. Tidak mengasumsikan orde byte atau format file.
+
+<!-- cxx20-test: cpw13-object-bytes -->
+```cpp
+#include <array>
+#include <bit>
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <type_traits>
+
+int main() {
+    const std::uint32_t original=0x1234ABCDu;
+    static_assert(std::is_trivially_copyable_v<std::uint32_t>);
+    using Bytes=std::array<std::byte,sizeof(std::uint32_t)>;
+    static_assert(sizeof(Bytes)==sizeof(std::uint32_t));
+    Bytes bits=std::bit_cast<Bytes>(original);
+    auto recovered=std::bit_cast<std::uint32_t>(bits);
+    assert(recovered==original);
+    std::uint32_t other=0;
+    std::memcpy(&other,&original,sizeof other);
+    assert(other==original);
+    std::uint32_t restored=0;
+    std::memcpy(&restored,bits.data(),sizeof restored);
+    assert(restored==original);
+}
+```
+
+Ini bukan konversi endian. Untuk penyimpanan file/protokol, definisikan byte urutan eksplisit dengan shift/mask atau fasilitas endian yang benar, bukan menyalin layout native. Jangan gunakan union type punning tanpa memahami aturan active member dan pengecualian common initial sequence yang sangat terbatas.
+
+Optimizer dapat menghapus code yang hanya berguna dalam jalur UB; output "kelihatannya benar" pada O0 bukan bukti legal. UBSan mendeteksi sebagian UB pada jalur yang dijalankan, bukan seluruh aturan alias/lifetime.
+
+**Landasan pengetahuan.** Asumsi legality harus berasal dari model objek standar, bukan hasil compiler yang kebetulan bekerja. Bila model tidak menjamin akses tipe tertentu, ubah representasi melalui operasi yang sah.
+
+#### CPW13.09 — Benchmark design dan efek optimizer
+
+*Benchmark* adalah eksperimen pengukuran biaya performa workload tertentu. Minimum yang perlu dicatat: input, operasi yang diukur, hasil oracle, compiler dan flags, hardware/OS, thread/affinity jika relevan, warmup, jumlah run dan distribusi.
+
+C++ memakai abstract machine dan as-if rule: implementasi dapat menghilangkan perhitungan yang tidak memengaruhi perilaku observable sesuai kontrak. Loop yang hanya menambah nilai lokal lalu membuang hasil dapat hilang pada O2. Bahkan bila nilai dipakai, input konstan dapat memungkinkan compiler menghitung hasil sekali atau mengganti algoritme dengan bentuk yang lebih sederhana.
+
+Jangan mematikan optimizer semata supaya loop terlihat pada assembly bila tujuan mengukur build produksi. Pilih input yang bermakna, konsumsi hasil, periksa generated code bila dibutuhkan, dan gunakan harness yang membatasi elimination secara sesuai. Menulis volatile pada semua data bukan benchmark solution umum; ia mengubah semantics akses dan biaya.
+
+Contoh model pengukuran: 1000 operasi dalam total 200 mikrodetik memberi rata-rata 0,2 mikrodetik per operasi. Jika 50 mikrodetik adalah setup yang sengaja dikeluarkan, waktu kernel 150 mikrodetik atau 0,15 mikrodetik/op. Kedua angka menjawab pertanyaan berbeda; jangan memilih yang lebih kecil tanpa menjelaskan scope.
+
+Metrik rata-rata tidak sama dengan percentile. Misal lima durasi mikrodetik [9,10,10,11,60]. Median 10, maximum 60, mean 20. Dengan nearest-rank P90, posisi ceil(0,9×5)=5 memberi 60. Sampel kecil tidak boleh dipakai untuk klaim tail latency kuat.
+
+Fixture C++20 di bawah menghitung statistik data contoh deterministik. Ia tidak menjalankan timer, tidak mengukur performa atau memalsukan hasil real.
+
+<!-- cxx20-test: cpw13-benchmark-stat-model -->
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstddef>
+#include <numeric>
+
+int main() {
+    std::array<unsigned,5> us{60u,10u,9u,11u,10u};
+    std::sort(us.begin(),us.end());
+    const auto total=std::accumulate(us.begin(),us.end(),0u);
+    const auto median=us[us.size()/2];
+    const std::size_t p90_rank=(90u*us.size()+99u)/100u;
+    assert(total==100u && median==10u);
+    assert(us[p90_rank-1]==60u && us.back()==60u);
+    assert(total/us.size()==20u);
+}
+```
+
+Untuk timing manual, std::chrono::steady_clock menyediakan clock monotonik yang sesuai interval; resolusi dan biaya now bergantung platform. Ukur kerja cukup besar relatif overhead timer, ulangi run dan laporkan distribusi. Contoh naskah tidak menganggap satu timer call memberi akurasi hardware tak terbatas.
+
+Hindari benchmark UB: jangan membaca data tak terinisialisasi, indexing di luar batas atau membuat data race agar akses nampak cepat. Performa kode salah tidak menjadi bukti desain lebih baik. Pisahkan benchmark release dari sanitizer run; sanitizer berguna menemukan masalah, tetapi mengubah overhead.
+
+**Landasan pengetahuan.** Benchmark menguji sistem dalam kondisi yang dinyatakan. Kebenaran di luar workload atau klaim optimisasi universal memerlukan bukti lain. Pengukuran harus dapat dibantah dan diulang.
+
+
+
+#### Latihan (40 soal)
+
+1. Bedakan allocation dan construction.
+2. Apa akibat lupa destruction class yang mengelola file?
+3. 100 objek 32 B, jumlah payload?
+4. 50 allocation, overhead model 12 B tiap request?
+5. Satu batch 50 objek dengan overhead 12 B model?
+6. Kenapa reserve tidak menjamin jumlah byte persis?
+7. Apa peran memory_resource?
+8. Apakah resource boleh mati sebelum vector pengguna?
+9. Apa arti upstream null resource?
+10. Apakah monotonic resource mengembalikan masing-masing blok segera?
+11. SIMD 256 bit, lane 32 bit, berapa lane?
+12. 17 elemen dalam grup 8?
+13. 19 elemen dengan 4 lane?
+14. Mengapa dependency antar iterasi dapat menghambat vectorization?
+15. Apa arti laporan missed vectorization?
+16. Mengapa input/output overlap penting?
+17. Apakah optimization report membuktikan percepatan?
+18. Apakah ISA target selalu mendukung width 256 bit?
+19. Apa arti tail handling?
+20. Apa oracle bagi loop mengalikan nilai dengan 2?
+21. Mengapa buffer byte bukan otomatis objek kelas?
+22. Apa yang diizinkan saat inspeksi object representation memakai unsigned char?
+23. Apakah signed char selalu termasuk pengecualian akses tipe?
+24. Apa alasan bit_cast memerlukan ukuran sama?
+25. Apakah bit_cast selalu sah untuk nilai bit sembarang?
+26. Apakah reinterpret_cast pointer menciptakan lifetime objek pointee?
+27. Kenapa memcpy sebaiknya untuk tipe trivially copyable saat roundtrip?
+28. Apakah ukuran uint32_t pasti empat byte C++ pada semua target?
+29. Bagaimana membedakan endian dari representasi byte?
+30. Apakah sanitizers mendeteksi semua pelanggaran aliasing?
+31. 1000 operasi, 300 µs: rata-rata?
+32. Total 300 µs termasuk setup 100 µs; 1000 operasi kernel?
+33. Data 3,4,5,8,20: median?
+34. Data itu: mean?
+35. Data itu: P80 nearest-rank?
+36. Data itu: maximum?
+37. Mengapa benchmark tanpa konsumsi hasil berisiko?
+38. Apakah volatile pengganti harness profesional?
+39. Apa arti steady_clock?
+40. Apakah dua angka timing dari hardware berbeda langsung adil?
+
+#### Evaluasi (10 soal)
+
+1. 64 objek 24 B, overhead 16 tiap permintaan: total model 64 requests dan satu batch?
+2. Design resource lifetime untuk vector PMR dan storage eksternal.
+3. 256-bit lane 64, 21 elemen, berapa grup dan sisa?
+4. Loop input berpotensi overlap output. Langkah sebelum memberi klaim autovectorization?
+5. Boleh membaca float lewat pointer int dengan ukuran sama?
+6. Penyimpanan empat byte dikonversi menjadi nilai integer lintas mesin, apakah aman tanpa kontrak endian?
+7. Data [4,9,10,12,25,40]: median dan P95?
+8. 2.000 operasi, total 420 µs, setup 20 µs: dua metrik?
+9. Mengapa membandingkan run UBSan vs release sebagai bukti optimizer keliru tidak valid?
+10. Sebutkan batas klaim ketika fixture statistik dan vector loop lulus.
+
+#### Kunci latihan
+
+1. Allocation memperoleh storage; construction memulai pembentukan objek.
+2. Cleanup file mungkin tidak dijalankan; melepas storage saja bukan pengganti destruction.
+3. 3200 B.
+4. 600 B.
+5. 12 B.
+6. Capacity, alignment dan implementasi allocator berpengaruh.
+7. Antarmuka memperoleh/melepas storage dengan size dan alignment.
+8. Tidak; vector dan allocator masih memerlukan resource selama operasi/destruction.
+9. Permintaan fallback allocation gagal, bukan otomatis memakai heap.
+10. Tidak harus; storage dilepas bersama saat release/destruction.
+11. 8.
+12. 2 grup penuh dan tail 1.
+13. 4 grup penuh dan tail 3.
+14. Iterasi berikutnya mungkin memerlukan hasil sebelumnya.
+15. Compiler tidak memilih transformasi tersebut pada loop/konfigurasi tertentu.
+16. Akses pada iterasi berbeda dapat saling memengaruhi.
+17. Tidak; ukur kinerja aktual dengan workload dan kondisi dinyatakan.
+18. Tidak; tergantung target dan fasilitas eksekusi.
+19. Menangani elemen sisa yang tidak mengisi satu grup penuh.
+20. Periksa tiap keluaran sama dengan hasil scalar untuk input dan domain yang sah.
+21. Lifetime, alignment dan aturan type access harus terpenuhi.
+22. Membaca representasi byte objek hidup sesuai batas.
+23. Tidak menurut daftar tipe akses C++ yang dibahas.
+24. Ia membentuk representasi destination dari bit representasi source sesuai kontrak.
+25. Tidak; destination harus memiliki representasi yang sah dan memenuhi aturan terkait.
+26. Tidak dengan sendirinya.
+27. Aturan tipe tersebut mendukung penyalinan representasi dan pemulihan nilai sesuai kondisi.
+28. Tidak jika CHAR_BIT tidak 8; uint32_t berjumlah 32 bit jika tersedia.
+29. Endian mengatur urutan byte dalam representasi multibyte, bukan nilai matematis.
+30. Tidak.
+31. 0,3 µs/op.
+32. 0,2 µs/op.
+33. 5.
+34. 8.
+35. 8.
+36. 20.
+37. Optimizer dapat menghapus kerja yang tak observable.
+38. Tidak; mengubah kontrak akses dan overhead.
+39. Clock yang nilainya tidak mundur menurut kontrak.
+40. Tidak; kondisi, workload dan konfigurasi harus dibandingkan dan dicatat.
+
+#### Kunci evaluasi
+
+1. Payload 1536 B; total 2560 B dan 1552 B. Ini model, bukan allocator asli.
+2. Storage hidup paling luar, resource berikutnya, vector paling dalam; destruction urutan balik.
+3. 4 lane, 5 grup, tail 1.
+4. Tentukan aliasing yang sah, dependency, oracle scalar, periksa report dan generated code, kemudian ukur.
+5. Tidak otomatis; ukuran sama bukan izin type accessibility. Gunakan teknik representasi yang sesuai.
+6. Tidak; encoding harus menentukan urutan byte, panjang dan validasi.
+7. Median (10+12)/2=11; nearest-rank P95=40.
+8. End-to-end 0,21 µs/op; kernel 0,2 µs/op.
+9. Instrumentasi mengubah kerja; kontrak yang diukur berbeda.
+10. Hanya oracle fungsi deterministik pada kasus uji; tidak membuktikan vectorization, latency hardware, atau UB-free universal.
+
+#### Kredit dan batas sumber
+
+- K49: ISO C++ working draft N4950, pinned [source](https://github.com/cplusplus/draft/tree/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source): [mem.res.class], [mem.res.monotonic.buffer], [mem.poly.allocator.class], [basic.life], [basic.align], [basic.types.general], [basic.lval], [expr.reinterpret.cast], [bit.cast], [intro.abstract]. Ini draft bahasa, bukan pengukuran mesin.
+- K50: [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), Per.1–7 dan Per.14–19, C.61, C.64–66; prinsip pengukuran, locality dan biaya salin. Guidelines bukan norma bahasa.
+- K52: [Clang optimization reports](https://clang.llvm.org/docs/UsersManual.html#options-to-emit-optimization-reports), [GCC Developer Options](https://gcc.gnu.org/onlinedocs/gcc/Developer-Options.html) dan [Optimize Options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html); opsi target dan laporan, bukan hasil run aktual. Semua contoh angka, latihan dan fixture adalah konstruksi baru. Fixture ditujukan untuk CI deterministik; benchmark hardware, inspection assembly serta laporan optimizer belum dilakukan di naskah ini.
+
+### Bab 14.1 A — Build, ABI, diagnostics dan debugging
+
+Program yang benar dalam satu file belum tentu tetap benar ketika dibuat menjadi library. Kita perlu mengenali tahap build, batas antarmuka, dan bukti yang tersedia ketika masalah terjadi.
+
+#### CPW14.01 — Separate compilation, header, module dan ODR
+
+*Compile* berasal dari bahasa Latin compilare, dalam pemakaian modern berarti mengolah sumber menjadi bentuk yang dapat digunakan. *Translation unit* (TU) adalah satu unit sumber yang diterjemahkan setelah pengolahan preprocessing yang relevan. Header yang disertakan melalui include menjadi bagian TU pemakainya.
+
+Perhatikan tiga file kecil berikut. Ini contoh proyek manual, bukan fixture multi-TU yang sudah dijalankan.
+
+```text
+// scale.hpp
+#ifndef SCALE_HPP
+#define SCALE_HPP
+int scale(int x);
+#endif
+
+// scale.cpp
+#include "scale.hpp"
+int scale(int x) { return 3 * x; }
+
+// main.cpp
+#include "scale.hpp"
+#include <cassert>
+int main() { assert(scale(7) == 21); }
+```
+
+Langkah pemisahan kerja:
+
+1. Header memberi deklarasi: nama, tipe parameter dan tipe hasil.
+2. Compiler menerjemahkan scale.cpp menjadi object file.
+3. Compiler menerjemahkan main.cpp menjadi object file.
+4. Linker menghubungkan referensi scale dari main dengan definisi library.
+
+Perintah ilustratif untuk GCC pada lingkungan POSIX:
+
+```text
+g++ -std=c++20 -c scale.cpp -o scale.o
+g++ -std=c++20 -c main.cpp -o main.o
+g++ main.o scale.o -o scale-demo
+./scale-demo
+```
+
+Domain scale contoh dibatasi agar perkalian tidak melebihi rentang int. Untuk API nyata, kontrak itu perlu ditegaskan atau operasi perlu dicek.
+
+Jika object scale.o hilang, deklarasi tetap memberi compiler informasi tipe, tetapi linker umumnya tidak menemukan implementasi. Jika header dan implementasi mendeklarasikan signature yang tidak cocok, kita dapat memiliki dua fungsi berbeda atau kesalahan diagnosis. Karena itu implementation file memasukkan header miliknya sendiri.
+
+*One Definition Rule* (ODR) adalah aturan C++ mengenai jumlah dan kesetaraan definisi. Dalam satu TU, suatu item yang dapat didefinisikan tidak boleh didefinisikan dua kali. Beberapa entitas seperti inline function dan class dapat memiliki definisi di beberapa TU apabila seluruh syarat ODR berlaku, termasuk kesetaraan token dan lookup yang relevan. Definisi yang melekat pada named module memiliki aturan tersendiri.
+
+Include guard mencegah pengulangan header dalam TU yang sama, bukan pelanggaran ODR antar-TU. Menaruh definisi fungsi biasa dengan external linkage pada header yang dipakai dua TU dapat melanggar ODR. Tidak semua pelanggaran ODR wajib didiagnosis; lolos linker tidak membuktikan program sah.
+
+<!-- cxx20-test: cpw14-inline-header-semantics -->
+```cpp
+#include <cassert>
+
+inline constexpr int rate = 3;
+inline constexpr int scale_small(int value) {
+    return value * rate;
+}
+static_assert(scale_small(7) == 21);
+int main() {
+    assert(scale_small(-4) == -12);
+}
+```
+
+Fixture ini memeriksa nilai fungsi inline dalam satu TU. Ia bukan pengujian ODR lintas TU.
+
+*C++ module* adalah organisasi deklarasi berdasarkan unit modul dan impor; bukan sekadar header dengan nama baru. Contoh interface named module:
+
+```text
+export module scale;
+export constexpr int triple(int x) { return 3 * x; }
+```
+
+Pemakai menggunakan import scale; setelah interface disiapkan oleh toolchain. Build graph harus mengetahui dependency modul. Format artefak modul, scanning dependency, dan dukungan compiler tidak seragam. Contoh sintaks di atas belum dibangun sebagai proyek modul.
+
+**Landasan pengetahuan.** ODR adalah aturan bahasa. Berhasil link adalah observasi toolchain, bukan pembuktian ODR. Pisahkan fakta normatif dari hasil eksperimen.
+
+#### CPW14.02 — CMake target interface
+
+*Target* adalah sasaran build seperti executable atau library. *Interface* di sini berarti syarat yang harus diketahui pemakai target. CMake menghasilkan sistem build; Ninja atau Make dapat menjalankan build tersebut. CMake bukan compiler.
+
+Kita dapat mengatur proyek scale tadi dengan struktur:
+
+```text
+CMakeLists.txt
+include/scale.hpp
+src/scale.cpp
+src/main.cpp
+```
+
+Contoh CMake 3.30, disediakan untuk pembelajaran manual, belum dijalankan:
+
+```text
+cmake_minimum_required(VERSION 3.30)
+project(ScaleStudy LANGUAGES CXX)
+add_library(scale STATIC src/scale.cpp)
+target_include_directories(scale PUBLIC include)
+target_compile_features(scale PUBLIC cxx_std_20)
+add_executable(scale_demo src/main.cpp)
+target_link_libraries(scale_demo PRIVATE scale)
+enable_testing()
+add_test(NAME scale_demo COMMAND scale_demo)
+```
+
+PRIVATE memberi properti build target itu saja. PUBLIC memberi properti build target dan usage requirement kepada pemakainya. INTERFACE menyatakan usage requirement saja. Ketiganya berlaku pada properti yang dibangun oleh perintah target terkait; perilaku link static library dapat tetap membutuhkan link dependency transitif meskipun detail compile-nya PRIVATE.
+
+Mengapa include path scale PUBLIC? Pemakai termasuk scale_demo membaca header scale. Mengapa link dari executable PRIVATE? Kita tidak merancang executable ini sebagai interface library bagi target lainnya.
+
+Contoh pemisahan:
+
+- Header membutuhkan C++20: letakkan compile feature pada PUBLIC atau INTERFACE sesuai target.
+- Warning lint internal library: PRIVATE agar tidak memaksakan warning policy pada customer.
+- Dependency yang muncul pada signature public: deklarasikan syarat pemakai secara tepat, bukan menyembunyikannya dalam set global.
+
+Perintah ilustratif:
+
+```text
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Ninja harus tersedia. Build type di atas cocok dengan generator konfigurasi tunggal; generator multi-config memerlukan pemilihan konfigurasi. Build tree dapat memiliki cache; gunakan build directory terpisah saat membandingkan compiler atau flags.
+
+**Landasan pengetahuan.** Diagram dependency dan properti target membantu memeriksa alasan build. Sekadar berhasil pada mesin penulis tidak menjamin paket dapat dikonsumsi dari environment bersih.
+
+#### CPW14.03 — ABI, library visibility dan versioning
+
+API adalah *application programming interface*: kontrak sumber yang dipakai programmer. ABI adalah *application binary interface*: aturan interaksi object code, termasuk representasi data, calling convention, simbol, dan pengelolaan exception yang relevan.
+
+Dua library dapat menyediakan API dengan nama sama tetapi tidak binary compatible. Misalnya, perubahan anggota struct yang diekspos dapat mengubah offset field yang sudah dikompilasi ke program client.
+
+Sebuah ABI platform menentukan aspek yang tidak dipatok universal oleh standar C++. Dokumen Itanium C++ ABI mendeskripsikan layout, virtual table, mangling dan convention bagi platform yang mengadopsinya. Jangan menyamakan semua platform dengan ABI tersebut.
+
+*Name mangling* mengubah nama sumber menjadi bentuk simbol yang dapat membedakan karakteristik fungsi dan tipe. Language linkage extern "C" berguna untuk antarmuka C sesuai implementasi, tetapi tidak membuat tipe C++ seperti std::string langsung cocok sebagai kontrak lintas compiler.
+
+Pilih antarmuka lintas binary dengan perhatian pada:
+
+1. Tipe dan ukuran yang disepakati.
+2. Calling convention dan export symbol.
+3. Siapa mengalokasikan dan siapa melepaskan objek.
+4. Bagaimana kegagalan disampaikan.
+5. Versi yang dapat diterima caller.
+
+Visibility mengatur simbol yang terlihat di luar unit/library pada toolchain tertentu. GCC menyediakan pengaturan seperti -fvisibility; atribut export/import berbeda antarplatform. Menyembunyikan simbol internal tidak memperbaiki kontrak lifetime yang keliru. Versioning pun perlu kebijakan: perubahan API dan ABI harus dibedakan, serta kompatibilitas lama diuji dengan konsumen lama, bukan diasumsikan.
+
+Contoh kontrak data portabel memiliki versi dan encoding eksplisit. Fixture berikut menulis dua octet dalam urutan tinggi-rendah. Ia menguji format data dengan asumsi CHAR_BIT=8 dan keberadaan uint16_t, bukan binary ABI nyata.
+
+<!-- cxx20-test: cpw14-versioned-wire-format -->
+```cpp
+#include <array>
+#include <cassert>
+#include <climits>
+#include <cstdint>
+#include <optional>
+static_assert(CHAR_BIT == 8);
+
+using Packet = std::array<unsigned char, 3>;
+Packet encode(std::uint16_t n) {
+    return {1, static_cast<unsigned char>(n >> 8),
+            static_cast<unsigned char>(n & 0xffu)};
+}
+std::optional<std::uint16_t> decode(Packet p) {
+    if (p[0] != 1) return std::nullopt;
+    const auto hi = static_cast<unsigned>(p[1]);
+    const auto lo = static_cast<unsigned>(p[2]);
+    return static_cast<std::uint16_t>((hi << 8) | lo);
+}
+int main() {
+    auto p = encode(0x1234u);
+    assert(p[1] == 0x12u && p[2] == 0x34u);
+    assert(decode(p).value() == 0x1234u);
+    p[0] = 2;
+    assert(!decode(p));
+}
+```
+
+**Landasan pengetahuan.** Format eksplisit mengurangi asumsi tentang layout mesin. Kompatibilitas ABI tetap membutuhkan bukti binary target yang sesuai; satu roundtrip format tidak membuktikannya.
+
+#### CPW14.04 — Warnings dan static checks
+
+*Diagnostic* berasal dari akar Yunani yang berkaitan dengan membedakan atau mengenali. Compiler diagnosis melaporkan kondisi yang ditemukan saat menerjemahkan program. Warning tidak selalu berarti program melanggar standar; ia dapat menunjukkan pola berisiko.
+
+GCC dan Clang memiliki kelompok warning termasuk -Wall dan -Wextra. GCC -Wpedantic berguna memeriksa sebagian penyimpangan dari dialect standar. -Werror dapat mengubah warning menjadi error build. Flag tertentu memiliki arti, dukungan atau keluaran berbeda antarversi.
+
+Contoh latihan manual:
+
+```text
+g++ -std=c++20 -Wall -Wextra -Wpedantic -O0 -g main.cpp
+clang++ -std=c++20 -Wall -Wextra -Wpedantic -O0 -g main.cpp
+```
+
+Tidak ada klaim bahwa perintah di atas telah dijalankan untuk proyek manual. Pada proyek produksi, rekam compiler, versi, konfigurasi, dan diagnostic asli.
+
+Static analysis memeriksa program tanpa harus menjalankan setiap input. Compiler warning, clang-tidy dan analyzer aliran data dapat memberi bukti berbeda. False positive berarti alat melaporkan dugaan yang ternyata bukan masalah dalam kontrak; false negative berarti masalah nyata tidak terdeteksi. Jangan menghilangkan warning tanpa menjelaskan alasan.
+
+static_assert memeriksa kondisi konstan saat kompilasi. Atribut nodiscard mendorong diagnosis ketika hasil penting diabaikan; ia tidak otomatis mencegah semua salah pakai.
+
+<!-- cxx20-test: cpw14-static-contract -->
+```cpp
+#include <cassert>
+#include <optional>
+#include <type_traits>
+[[nodiscard]] constexpr std::optional<unsigned>
+halve_even(unsigned n) {
+    if (n % 2 != 0) return std::nullopt;
+    return n / 2;
+}
+static_assert(halve_even(12).value() == 6);
+static_assert(!halve_even(3));
+static_assert(std::is_same_v<decltype(halve_even(0)),
+                             std::optional<unsigned>>);
+int main() {
+    auto result = halve_even(24);
+    assert(result && *result == 12);
+}
+```
+
+Static assertion berlaku pada kondisi yang tertulis; runtime assertion menguji eksekusi yang benar-benar ditempuh. Program ini tidak membuktikan analyzer bebas false negative.
+
+#### CPW14.05 — Debugger dan lifetime bugs
+
+*Debugging* adalah proses mencari dan memperbaiki penyebab cacat. Debugger dapat menghentikan eksekusi, memeriksa frame, dan melihat nilai yang tersedia. Breakpoint adalah titik penghentian yang dipilih. Backtrace menampilkan rantai frame aktif, sesuai informasi yang dapat dipulihkan debugger.
+
+Prosedur manual untuk GDB:
+
+```text
+g++ -std=c++20 -g -O0 demo.cpp -o demo
+gdb ./demo
+break main
+run
+next
+print variable_name
+backtrace
+quit
+```
+
+Nama variable_name harus diganti dengan variabel yang berada dalam scope. Perintah ini adalah panduan; tidak ada sesi GDB aktual dalam fixture. Build optimized dapat menghapus variabel, menggabungkan instruksi atau melakukan inlining.
+
+Kesalahan lifetime sulit dikenali bila angka alamat masih sama. Pointer, reference, iterator dan string_view bukan bukti bahwa objek yang dirujuk masih hidup. Vector reallocation dapat membatalkan pointer/reference ke elemen. Membaca pointer yang telah tidak valid bukan cara yang aman untuk menguji apakah masih dapat dipakai.
+
+Kasus perbaikan: simpan salinan nilai sebelum operasi yang dapat mengubah storage. Bila identitas stabil dibutuhkan, pilih representation dengan kontrak identitas yang sesuai, bukan hanya indeks tanpa dokumentasi.
+
+<!-- cxx20-test: cpw14-owning-snapshot -->
+```cpp
+#include <cassert>
+#include <string>
+#include <vector>
+
+int main() {
+    std::vector<std::string> names{"Lima"};
+    const std::string snapshot = names.at(0);
+    names.clear();
+    names.push_back("Baru");
+    assert(snapshot == "Lima");
+    assert(names.at(0) == "Baru");
+}
+```
+
+Salinan snapshot hidup secara independen dari elemen vector. Tidak ada invalid pointer yang dibuat atau dibaca dalam test ini.
+
+**Cara diagnosis.** Pertama reproduksi masalah dengan input minimal. Lalu identifikasi operasi yang mengubah owner atau lifetime. Cari kontrak invalidation di dokumentasi. Perbaiki sumber ownership, bukan hanya mengubah alamat. Setelah itu tambahkan test yang mengecek hasil semantik. Satu breakpoint yang kebetulan tidak crash bukan bukti keberhasilan.
+
+
+#### Latihan (40 soal)
+
+1. Apa TU?
+2. Apa fungsi header deklarasi?
+3. Apa yang menghubungkan referensi dengan definisi object?
+4. Apakah include guard mencegah multiple definition antar-TU?
+5. Apakah semua pelanggaran ODR wajib didiagnosis?
+6. Mengapa src sendiri memasukkan header public?
+7. Apa fungsi export module?
+8. Apa batas fixture inline single TU?
+9. Apa target CMake?
+10. Apa PRIVATE pada compile options?
+11. Apa PUBLIC?
+12. Apa INTERFACE?
+13. Header memakai feature C++20. Scope tepat bila library juga membutuhkannya?
+14. Warning internal library?
+15. Apa fungsi ctest?
+16. Kenapa gunakan build directory terpisah?
+17. Apa ABI?
+18. Apa API?
+19. Apakah C++ menjamin layout kelas sama pada semua platform?
+20. Apa perubahan field public struct berpotensi lakukan?
+21. Apa name mangling?
+22. Apakah extern C membuat std::string menjadi data C portabel?
+23. Kenapa version byte diperlukan dalam format contoh?
+24. Byte 1 dan 2 adalah 0x01 dan 0x02. Nilai yang dipulihkan?
+25. Apa warning compiler?
+26. Apakah -Wall mengaktifkan semua warning?
+27. Apa -Werror?
+28. Apa static analysis?
+29. Apa false positive?
+30. Apa false negative?
+31. halve_even(18) menghasilkan?
+32. halve_even(19) menghasilkan?
+33. Apa breakpoint?
+34. Apa backtrace?
+35. Apa arti optimized out?
+36. Kapan vector reference dapat batal?
+37. Apakah alamat sama membuktikan lifetime sama?
+38. Mengapa string_view tidak menggantikan owner?
+39. Kenapa snapshot string disalin sebelum clear?
+40. Apa langkah setelah memperbaiki lifetime bug?
+
+#### Evaluasi (10 soal)
+
+1. Dua TU memasukkan header yang berisi fungsi external linkage non-inline. Include guard ada. Apa risiko dan solusi?
+2. Main dikompilasi tapi link gagal menemukan scale. Langkah pemeriksaan?
+3. Library public header memakai C++20 dan internal warning-only flags. Pilih scope.
+4. Kenapa PRIVATE static dependency masih dapat dibutuhkan pada link consumer?
+5. Mengganti layout class yang melintasi DLL berarti customer source tetap compile. Apakah binary lama aman?
+6. Packet {1,0xAB,0xCD}: nilai? Bila byte pertama 2?
+7. Compile -Wall tanpa warning. Apakah program bebas bug?
+8. Jelaskan static_assert vs assert runtime.
+9. Debugger optimized menunjukkan nilai hilang. Apa tindakan?
+10. Simpan pointer elemen vector sebelum clear lalu baca jika alamat tampak sama. Perbaikan?
+
+#### Kunci latihan
+
+1. Unit yang diterjemahkan setelah preprocessing yang relevan.
+2. Memberi tipe/nama yang dibutuhkan pengguna.
+3. Linker.
+4. Tidak.
+5. Tidak.
+6. Agar deklarasi dan implementasi dapat diperiksa konsistensinya.
+7. Menetapkan unit interface modul bernama.
+8. Tidak membuktikan konsistensi antar-TU.
+9. Sasaran build logis seperti library atau executable.
+10. Properti build target sendiri.
+11. Build specification dan usage requirement.
+12. Usage requirement pemakai.
+13. PUBLIC.
+14. PRIVATE.
+15. Menjalankan test yang terdaftar dalam build tree.
+16. Mengurangi campuran cache, compiler dan konfigurasi.
+17. Kontrak object code dan runtime mengenai komunikasi binary.
+18. Kontrak penggunaan antarmuka pada level sumber.
+19. Tidak.
+20. Mengubah layout yang diasumsikan client binary.
+21. Pembentukan nama simbol berdasarkan karakteristik deklarasi sesuai ABI.
+22. Tidak.
+23. Agar format tak dikenal bisa ditolak.
+24. 0x0102 = 258.
+25. Diagnosis pola yang berisiko atau perlu perhatian.
+26. Tidak.
+27. Kebijakan mengubah warning terpilih/umum menjadi error menurut opsi.
+28. Analisis program tanpa harus mengeksekusi semua input.
+29. Dugaan masalah yang tidak berlaku dalam kasus ditinjau.
+30. Masalah nyata yang tidak terdeteksi.
+31. Optional berisi 9.
+32. Optional kosong.
+33. Titik hentikan eksekusi yang dipilih.
+34. Rantai frame aktif yang dapat dipulihkan.
+35. Debugger tidak memiliki nilai yang dapat ditampilkan dari build teroptimasi.
+36. Misalnya reallocation atau operasi erase/clear yang menghapus elemen terkait.
+37. Tidak.
+38. Ia hanya merujuk data, tidak memperpanjang lifetime owner secara umum.
+39. Agar data salinan hidup independen.
+40. Test hasil semantik, jalankan konfigurasi relevan dan dokumentasikan batas.
+
+#### Kunci evaluasi
+
+1. ODR antar-TU; pisahkan deklarasi/definisi ke header/source atau gunakan inline jika sesuai syarat ODR.
+2. Periksa definisi, signature dan object/library yang di-link, bukan mengubah tipe acak.
+3. PUBLIC compile feature, PRIVATE warning.
+4. Object library static dapat memuat referensi yang perlu diselesaikan saat final link; compile interface dan link closure berbeda.
+5. Belum tentu; perlu ABI/versioning evidence, termasuk konsumen lama.
+6. 0xABCD=43981; versi 2 ditolak.
+7. Tidak; tambah static checks, runtime tests dan review.
+8. static_assert memeriksa konstanta saat kompilasi; assert runtime mengecek kondisi saat dieksekusi bila tidak dinonaktifkan.
+9. Gunakan simbol/build debug untuk observasi relevan, atau analisis state lain; tetap uji build produksi.
+10. Jangan baca pointer invalid. Ambil nilai owning sebelumnya atau revisi lifetime/identity contract.
+
+#### Kredit dan batas sumber
+
+- K49: [N4950 pinned](https://github.com/cplusplus/draft/tree/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source), [basic.def.odr], [basic.life], [module.unit], [module.interface], [module.import], [basic.link].
+- K52: [CMake 3.30.9 buildsystem](https://cmake.org/cmake/help/v3.30/manual/cmake-buildsystem.7.html), Build Specification and Usage Requirements; [Itanium C++ ABI](https://itanium-cxx-abi.github.io/cxx-abi/abi.html), Chapters 1–3 and 5; [GCC Warning Options](https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html); [GDB Backtrace](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html). 
+- Semua proyek, pertanyaan dan fixture adalah konstruksi asli. Contoh multi-file, CMake, modul, ABI dan GDB adalah prosedur pembelajaran yang tidak diklaim telah dijalankan. Fixture single-TU dapat dijalankan dalam gate C++20.
+
+### Bab 14.1 B — Sanitizer, pengujian, reproduksi dan review
+
+Tujuan pengujian bukan mempercantik angka laporan. Tujuannya menemukan apakah program melakukan hal yang dijanjikan dan menyediakan bukti bila seseorang perlu memeriksanya kembali.
+
+#### CPW14.06 — Sanitizer scope
+
+*Sanitize* berkaitan dengan membuat sesuatu lebih bersih; dalam toolchain, sanitizer adalah instrumentasi yang membantu mendeteksi kelas kesalahan runtime tertentu. Ia bukan proses yang otomatis memperbaiki semua kesalahan.
+
+Tiga kelompok penting:
+
+- AddressSanitizer (ASan) mendeteksi sejumlah akses memori tidak sah, misalnya heap out-of-bounds dan use-after-free.
+- UndefinedBehaviorSanitizer (UBSan) mendeteksi kategori UB tertentu, misalnya signed integer overflow, shift yang tidak valid, dan beberapa akses pointer bermasalah.
+- ThreadSanitizer (TSan) mendeteksi data race pada eksekusi yang dianalisisnya.
+
+Setiap alat mempunyai batas. Misalnya, UBSan tidak mencakup setiap kategori UB, dan TSan tidak membuktikan bahwa algoritme lock-free bebas starvation. ASan dapat melewatkan kesalahan yang tidak terjangkau run atau pelanggaran semantik yang tidak tampak sebagai akses memori invalid. Build sanitizer juga membawa overhead dan dapat mengubah timing.
+
+Perintah ilustratif Clang untuk file aman demo.cpp:
+
+```text
+clang++ -std=c++20 -g -O1 -fsanitize=address -fno-omit-frame-pointer demo.cpp -o asan-demo
+clang++ -std=c++20 -g -O1 -fsanitize=undefined -fno-sanitize-recover=undefined demo.cpp -o ubsan-demo
+clang++ -std=c++20 -g -O1 -fsanitize=thread -pthread demo.cpp -o tsan-demo
+```
+
+Jalankan executable secara terpisah pada platform runtime sanitizer terkait. Jangan mengasumsikan ASan dan TSan dapat digabung dalam satu executable. Flag dan dukungan harus diperiksa untuk versi dan platform. Perintah ini belum dijalankan sebagai tiga campaign sanitizer.
+
+Salah satu pola aman ialah memeriksa domain sebelum menghitung:
+
+<!-- cxx20-test: cpw14-checked-division -->
+```cpp
+#include <cassert>
+#include <limits>
+#include <optional>
+std::optional<int> divide_checked(int a, int b) {
+    if (b == 0) return std::nullopt;
+    if (a == (std::numeric_limits<int>::min)() && b == -1)
+        return std::nullopt;
+    return a / b;
+}
+int main() {
+    assert(divide_checked(12, 3).value() == 4);
+    assert(divide_checked(-7, 3).value() == -2);
+    assert(!divide_checked(1, 0));
+    assert(!divide_checked((std::numeric_limits<int>::min)(), -1));
+}
+```
+
+Kondisi kedua mencegah pembagian signed minimum dengan -1 pada domain C++20. Kita tidak mengeksekusi UB untuk membuktikan alat dapat menangkapnya.
+
+Proses diagnosis:
+
+1. Simpan input reproduksi, versi binary dan perintah.
+2. Baca kategori diagnosis serta stack trace.
+3. Periksa kontrak dan source yang terkait.
+4. Perbaiki penyebab.
+5. Ulangi reproduksi dan pengujian sekitar batas.
+
+**Landasan pengetahuan.** Sanitizer memberikan bukti dari instrumentasi dan run yang dilakukan. Tidak adanya laporan bukan bukti matematis bahwa semua eksekusi benar.
+
+#### CPW14.07 — Unit test, property test dan fuzz test
+
+*Unit* adalah satuan yang dipilih untuk diuji. Unit test memeriksa kontrak fungsi atau komponen yang terbatas. Integration test memeriksa interaksi komponen. End-to-end test menilai jalur pengguna atau sistem yang lebih lengkap.
+
+*Property* berarti sifat. Property test memeriksa hubungan umum, misalnya decode(encode(n)) menghasilkan n dalam domain encoding. Hubungan itu harus dilengkapi oracle independen, karena encoder dan decoder yang sama-sama salah dapat tetap lolos roundtrip.
+
+*Fuzzing* adalah pengujian dengan input yang dibentuk atau dimutasi secara otomatis. Coverage-guided fuzzing memakai informasi coverage untuk mencari input yang menjangkau jalur baru. LibFuzzer adalah contoh mesin fuzzing yang bekerja dengan fungsi target tertentu; ia tidak otomatis membuktikan parser benar.
+
+Berikut kontrak parser toy: byte pertama adalah panjang payload, maksimum 8. Input sah harus berukuran tepat panjang + 1. Hasil fungsi merupakan jumlah payload, bukan panjang. Input malformed ditolak tanpa membaca di luar batas.
+
+<!-- cxx20-test: cpw14-parser-properties -->
+```cpp
+#include <cassert>
+#include <cstddef>
+#include <optional>
+#include <span>
+#include <vector>
+std::optional<unsigned> sum_packet(std::span<const unsigned char> bytes) {
+    if (bytes.empty()) return std::nullopt;
+    const auto n = static_cast<std::size_t>(bytes[0]);
+    if (n > 8 || bytes.size() - 1 != n) return std::nullopt;
+    unsigned total = 0;
+    for (auto b : bytes.subspan(1)) total += b;
+    return total;
+}
+int main() {
+    const std::vector<unsigned char> fixed{3, 9, 2, 7};
+    assert(sum_packet(fixed) == 18u);
+    assert(!sum_packet(std::span<const unsigned char>{}));
+    for (unsigned n = 0; n <= 8; ++n) {
+        for (unsigned value = 0; value <= 255; ++value) {
+            std::vector<unsigned char> p(n+1,
+                static_cast<unsigned char>(value));
+            p[0] = static_cast<unsigned char>(n);
+            assert(sum_packet(p) == n * value);
+            p.push_back(0);
+            assert(!sum_packet(p));
+            p.pop_back();
+            if (n != 0) {
+                p.pop_back();
+                assert(!sum_packet(p));
+            }
+        }
+    }
+    const std::vector<unsigned char> too_long{9,0,0,0,0,0,0,0,0,0};
+    assert(!sum_packet(too_long));
+}
+```
+
+Bukti terbatas:
+
+- Satu input beragam dengan oracle jumlah 18.
+- 9 × 256 = 2304 kasus nilai payload seragam, dengan hasil perkalian independen.
+- Mutasi tambahan byte, truncation untuk input nonkosong, dan panjang terlalu besar.
+
+Loop tidak menjalankan setiap kemungkinan payload campuran. Kita tidak mengklaim coverage-guided fuzzing telah dilakukan.
+
+Target fuzz manual harus menerima panjang apa pun sesuai batas yang dipilih, memanggil parser tanpa akses berbahaya, menyimpan reproducer ketika terjadi kegagalan, dan bila mungkin memeriksa property. Corpus awal sebaiknya mencakup input sah, kosong, truncated dan batas maksimum. Untuk coverage, gunakan alat sesuai compiler dan rekam seed, corpus, durasi, versi dan konfigurasi.
+
+Unit test tidak boleh hanya memeriksa bahwa fungsi dipanggil. Tanyakan apakah state akhir benar, apakah error tidak menyebabkan efek samping tak diinginkan, dan apakah boundary teruji.
+
+#### CPW14.08 — Reproducible benchmark
+
+*Reproduce* berarti menghasilkan kembali hasil dengan prosedur yang diketahui. Reproducibility tidak selalu berarti semua angka waktu akan identik, tetapi orang lain dapat menjalankan pekerjaan dan menilai variasinya.
+
+Tentukan terlebih dahulu pertanyaan. Misalnya: "berapa waktu untuk menjumlahkan N nilai yang sudah tersedia?" berbeda dari "berapa waktu sejak membaca data sampai hasil muncul?" Jangan mencampur biaya initialization, I/O, allocation, atau synchronization bila pertanyaannya berbeda.
+
+Checklist catatan:
+
+1. Commit sumber dan dependency pin.
+2. Compiler, versi, flags dan link configuration.
+3. OS, CPU, RAM, target ISA dan pengaturan relevan.
+4. Dataset, seed, ukuran, jumlah operasi dan expected outcome.
+5. Warmup, repetitions, timer, serta cara memilih sampel.
+6. Hasil seluruh run, ringkasan statistik, dan aturan outlier.
+7. Perubahan yang diuji, perbandingan kontrol dan batas generalisasi.
+
+Contoh sintetis berikut bukan pengukuran hardware. Model mempunyai sampel 8, 12, 16, 20, 44 mikrodetik. Mean 20, median 16, maximum 44. P80 nearest-rank 20. Total 100 mikrodetik untuk lima sampel.
+
+<!-- cxx20-test: cpw14-benchmark-report-model -->
+```cpp
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <numeric>
+#include <cstddef>
+int main() {
+    std::array<unsigned,5> us{44,8,20,12,16};
+    std::sort(us.begin(), us.end());
+    auto sum = std::accumulate(us.begin(),us.end(),0u);
+    const std::size_t rank80 = (80u*us.size()+99u)/100u;
+    assert(sum == 100u);
+    assert(sum/us.size() == 20u);
+    assert(us[us.size()/2] == 16u);
+    assert(us[rank80-1] == 20u && us.back() == 44u);
+}
+```
+
+Unit waktu harus jelas. Jika satu batch berisi 500 operasi dan membutuhkan 150 mikrodetik, rata-rata batch per operasi 0,3 mikrodetik. Itu tidak berarti latency setiap operasi 0,3 mikrodetik, terutama jika ada overlap. Throughput dan latency tidak identik.
+
+Jangan mengejar percentiles besar dari sampel terlalu kecil. P99 pada lima sampel nearest-rank akan menjadi maximum. Laporkan definisi percentile agar dua harness dapat dibandingkan.
+
+**Landasan pengetahuan.** Statistik merupakan inferensi dari data yang dikumpulkan. Klaim bahwa perubahan mempercepat suatu workload memerlukan perbandingan yang sejajar, outcome yang sama, dan variasi yang cukup untuk membedakan signal dari noise.
+
+#### CPW14.09 — Code review dan API contracts
+
+*Contract* berasal dari gagasan kesepakatan. Kontrak API mencakup precondition (yang harus benar sebelum operasi), postcondition (yang benar setelah hasil), invariant (yang harus tetap benar sepanjang keadaan sah), dan aturan ownership serta error.
+
+Tidak semua fungsi memiliki precondition yang sama. Parser yang menghadapi input publik sebaiknya mampu menolak data invalid; tidak berguna menganggap data publik selalu benar lalu memanggil operasi di luar domain.
+
+Contoh objek saldo toy dengan invariant saldo berada antara 0 dan 100 unit. Deposit gagal bila saldo baru melewati batas. Withdraw gagal bila dana kurang. Kedua kegagalan harus menjaga saldo.
+
+<!-- cxx20-test: cpw14-transactional-balance -->
+```cpp
+#include <cassert>
+class Balance {
+    unsigned value_ = 0;
+public:
+    static constexpr unsigned cap = 100;
+    [[nodiscard]] unsigned value() const noexcept { return value_; }
+    [[nodiscard]] bool deposit(unsigned n) noexcept {
+        if (n > cap - value_) return false;
+        value_ += n;
+        return true;
+    }
+    [[nodiscard]] bool withdraw(unsigned n) noexcept {
+        if (n > value_) return false;
+        value_ -= n;
+        return true;
+    }
+};
+int main() {
+    for (unsigned initial=0; initial<=Balance::cap; ++initial) {
+        for (unsigned n=0; n<=Balance::cap+1; ++n) {
+            Balance a;
+            assert(a.deposit(initial));
+            const bool d = a.deposit(n);
+            assert(d == (initial+n<=Balance::cap));
+            assert(a.value() == (d ? initial+n : initial));
+            Balance b;
+            assert(b.deposit(initial));
+            const bool w = b.withdraw(n);
+            assert(w == (n<=initial));
+            assert(b.value() == (w ? initial-n : initial));
+        }
+    }
+}
+```
+
+Oracle pengujian memakai jumlah initial dan n yang kecil, sehingga tidak overflow. Implementasi memeriksa n terhadap sisa kapasitas sebelum penjumlahan, sehingga juga menolak input unsigned sangat besar dengan aman. Invariant awal value_ = 0; setiap transition yang berhasil menjaga batas, dan kegagalan tidak mengubah state.
+
+Ini bukan sistem uang nyata: tidak ada mata uang, autentikasi, persistence, thread safety, atau transaksi lintas objek. Nama objek hanya membantu memahami perubahan state atomik secara logis dalam satu thread.
+
+Review yang bermanfaat:
+
+1. Cocokkan kebutuhan dan kontrak.
+2. Periksa tipe, range, signedness, lifetime dan ownership.
+3. Cari perubahan state sebelum validation serta efek samping saat gagal.
+4. Periksa kasus batas, errors dan concurrency jika relevan.
+5. Tinjau test, bukan hanya coverage.
+6. Tinjau performa hanya setelah correctness dipertahankan.
+7. Beri komentar dengan contoh reproduksi atau alasan spesifik; hindari perubahan spekulatif yang tidak diperlukan.
+
+Reviewer harus memisahkan temuan pasti, hipotesis, preference gaya, dan pertanyaan terbuka. Patch kecil dengan test reproduksi dapat lebih mudah ditinjau daripada refactor besar yang mengaburkan perubahan perilaku.
+
+**Landasan pengetahuan.** Review menggabungkan bukti kontrak, penalaran atas implementasi dan hasil uji. Tidak ada satu alat yang menggantikan seluruh proses tersebut.
+
+
+#### Latihan (40 soal)
+
+1. ASan menguji kategori apa?
+2. UBSan menguji kategori apa?
+3. TSan membantu mendeteksi apa?
+4. Apakah TSan membuktikan bebas deadlock?
+5. Apakah ASan lulus berarti semua input aman?
+6. Kenapa pisahkan sanitizer build dari benchmark?
+7. divide_checked(12,4)?
+8. divide_checked(2,0)?
+9. divide_checked(-5,2)?
+10. Kenapa minimum signed / -1 ditolak?
+11. Apa unit test?
+12. Apa integration test?
+13. Apa property test?
+14. Apa corpus fuzz?
+15. Apa coverage-guided fuzz?
+16. sum_packet {2,5,6} menghasilkan?
+17. sum_packet {3,5,6}?
+18. sum_packet {0}?
+19. sum_packet {0,0}?
+20. Berapa kasus uniform untuk panjang 0–8 dan nilai 0–255?
+21. Apa reproducibility?
+22. Kenapa catat compiler?
+23. 100 operasi dalam 50 µs: rata-rata batch/op?
+24. Apakah angka itu selalu latency individu?
+25. Data [1,3,5,7,9], mean?
+26. Data itu median?
+27. Data itu P80 nearest-rank?
+28. Data itu maximum?
+29. Kenapa simpan semua run?
+30. Kenapa input/expected outcome sama?
+31. Apa precondition?
+32. Apa postcondition?
+33. Apa invariant?
+34. Saldo 30, deposit 20?
+35. Saldo 90, deposit 11?
+36. Saldo 20, withdraw 21?
+37. Saldo 20, withdraw 20?
+38. Saldo 100, deposit 0?
+39. Apakah unit test saldo membuktikan thread safety?
+40. Mengapa reviewer memisahkan hipotesis dan temuan pasti?
+
+#### Evaluasi (10 soal)
+
+1. Tidak ada laporan ASan tetapi hasil parser salah ketika versi data tak dikenal. Apakah ASan gagal?
+2. Bagaimana memeriksa dugaan data race tanpa klaim universal?
+3. Mengapa mengecek b==0 saja tidak cukup untuk pembagian signed?
+4. Payload {4,1,2,3,4} sah; dua mutasi agar ditolak?
+5. Mengapa roundtrip saja tidak cukup sebagai oracle encoding?
+6. Data 2,6,7,10,15,20: median, mean, P90?
+7. 1000 operasi dalam 400 µs termasuk setup 100 µs. Metrik total dan kernel?
+8. Saldo 98, deposit unsigned maksimum. Mengapa tidak overflow?
+9. Berapakah jumlah pasangan initial,n untuk masing-masing operasi pada fixture?
+10. Review patch optimisasi menghilangkan validasi agar lebih cepat. Apa putusan?
+
+#### Kunci latihan
+
+1. Akses memori tidak sah tertentu.
+2. UB tertentu yang diinstrumentasi.
+3. Data race dalam eksekusi yang dianalisis.
+4. Tidak.
+5. Tidak.
+6. Instrumentasi mengubah overhead dan timing.
+7. 3.
+8. Optional kosong.
+9. -2 karena truncation menuju nol.
+10. Hasil melebihi rentang representabel.
+11. Pengujian komponen dengan kontrak terbatas.
+12. Pengujian interaksi komponen.
+13. Uji hubungan umum antar input/output.
+14. Kumpulan input awal atau yang dipertahankan untuk mutasi.
+15. Pembangkitan/mutasi input dengan feedback coverage.
+16. 11.
+17. Ditolak karena panjang tidak cocok.
+18. 0.
+19. Ditolak karena trailing byte.
+20. 9×256=2304.
+21. Kemampuan mengulangi prosedur yang dicatat dan menilai hasil.
+22. Generated code dan instrumentasi dapat berubah.
+23. 0,5 µs.
+24. Tidak.
+25. 5.
+26. 5.
+27. 7.
+28. 9.
+29. Menghindari cherry-picking dan memungkinkan audit variasi.
+30. Untuk membandingkan fungsi dan scope yang setara.
+31. Syarat sebelum operasi.
+32. Hasil yang dijanjikan setelah operasi.
+33. Sifat yang tetap berlaku pada keadaan sah.
+34. Berhasil, saldo 50.
+35. Gagal, saldo tetap 90.
+36. Gagal, saldo tetap 20.
+37. Berhasil, saldo 0.
+38. Berhasil, saldo tetap 100.
+39. Tidak.
+40. Agar prioritas perbaikan berdasarkan bukti yang tepat.
+
+#### Kunci evaluasi
+
+1. Belum tentu; ini pelanggaran semantik di luar tujuan sanitizer. Tambah oracle rejection.
+2. Audit synchronization, reproduksi dengan TSan sesuai target, tambah test outcome; nyatakan keterbatasan run.
+3. Minimum int / -1 tidak dapat direpresentasikan.
+4. Hapus elemen terakhir atau tambahkan byte; panjang jadi tidak cocok.
+5. Encoder/decoder dapat memiliki error konsisten; gunakan known-answer atau model independen.
+6. Median 8,5; mean 60/6=10; nearest-rank P90=20.
+7. 0,4 dan 0,3 µs per operasi batch.
+8. Periksa n > cap-value sebelum penjumlahan, gagal tanpa mutation.
+9. 101×102=10302 pasangan; dua operasi masing-masing diperiksa.
+10. Tolak jika kontrak berubah; cari perbaikan valid, ukur workload yang sama hanya setelah acceptance tests benar.
+
+#### Kredit dan batas sumber
+
+- K49: [N4950 pinned](https://github.com/cplusplus/draft/tree/4e4de1df8ee941255b653b61d0a62050b34cf8c9/source), [expr.mul], [basic.life], [intro.races], [intro.abstract], [dcl.attr.nodiscard]. Kontrak normatif C++ berbeda dari bukti tool.
+- K50: [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines), I.5/I.8 dan Per.1–7, prinsip pre/postcondition dan pengukuran.
+- K52: [Clang AddressSanitizer](https://clang.llvm.org/docs/AddressSanitizer.html), [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html), [ThreadSanitizer](https://clang.llvm.org/docs/ThreadSanitizer.html), dan [LibFuzzer](https://llvm.org/docs/LibFuzzer.html), bagian introduction, usage, checks dan batas tool. Dokumentasi resmi bergerak; versi lokal harus dicatat ketika menjalankan.
+- Seluruh contoh, fixture, pertanyaan, dan statistik merupakan hasil konstruksi asli. Tidak ada machine timing, fuzz campaign, ASan/TSan run atau kontribusi eksternal yang diklaim. Fixture deterministik ditujukan untuk gate C++20 dan sanitizer gate yang benar-benar tersedia.
+
+### Bab 15.1 A — Proyek akhir: registry aset yang memegang invariant
+
+Kita menggabungkan RAII, tipe, reference lifetime, standard library, template, exception safety, dan pengujian dalam satu komponen kecil yang relevan untuk engine.
+
+Registry ini bukan engine lengkap. Ia menyimpan aset bernama, memberi identitas handle generasional, dan tidak mengembalikan pointer tanpa kontrak lifetime. Kita menggunakan model sekuensial terlebih dahulu.
+
+#### CPW15.01 — Kontrak domain dan invariant
+
+*Registry* adalah tempat pencatatan. Dalam model ini setiap aset yang hidup mempunyai satu slot dan generasi. Handle menyimpan dua integer: indeks slot dan nomor generasi.
+
+Bila kita menghapus aset A lalu menyimpan aset B pada slot sama, handle lama A tidak boleh mengacu ke B.
+
+Invariant:
+
+1. Slot kosong tidak dapat diakses.
+2. Slot hidup hanya dapat dibaca dengan handle yang generasinya sama.
+3. Penghapusan menaikkan generasi.
+4. Generasi yang mencapai nilai maksimum tidak boleh wrap dan menghidupkan handle lama; slot dipensiunkan.
+5. Hasil baca adalah salinan optional, sehingga tidak tergantung lifetime slot.
+
+Identitas ini hanya sah untuk satu registry. Handle dari registry lain dapat mempunyai bit yang sama. Registry tidak mengklaim keamanan capability atau identitas global.
+
+#### CPW15.02 — Desain tipe dan ownership RAII
+
+Tipe `Asset` berisi nama dan byte vector. `std::vector` dan `std::string` mengelola memorinya secara RAII.
+
+Slot menggunakan `std::optional<Asset>`: ada aset atau tidak ada. Ini berbeda dari string kosong yang mungkin masih nilai sah.
+
+Registry sendiri tidak bisa dicopy dan tidak bisa dipindah pada model ini. Tujuan pembatasannya agar pemilik dan ruang handle lebih jelas, bukan karena copy atau move selalu buruk.
+
+Saat baca, registry mengembalikan salinan `std::optional<Asset>`. Pembaca dapat menyimpannya setelah aset dihapus. Hal ini menghindari dangling reference, tetapi menambah biaya copy.
+
+Pada desain lain, kita bisa memilih immutable shared ownership atau bounded borrow. Kita harus membuat kontrak lifetime dan concurrency baru sebelum mengubah API.
+
+#### CPW15.03 — Algoritma publikasi dan exception safety
+
+Insert mencari slot kosong yang belum retired. Jika ada, konstruksi objek pada slot dengan move. Jika tidak, buat slot baru di vector.
+
+Kita menggunakan tipe asset yang dapat dipindah tanpa melempar exception untuk allocator standar. `static_assert` dalam fixture memeriksa asumsi ini. Penyalinan aset sebelum menjadi parameter boleh gagal tanpa mengubah registry. Pertumbuhan vector dari slot yang nothrow movable menjaga jaminan yang relevan saat alokasi gagal.
+
+Penghapusan tidak melakukan dereference jika indeks tidak valid. Setelah memastikan handle valid, reset optional dan ubah generasi. Jika generasi telah maksimum, slot retired.
+
+Perhatikan urutannya: periksa dahulu, lakukan operasi, baru terbitkan handle sah. Ini mengurangi keadaan separuh jadi. Jangan menyebut semua exception safety kuat sebelum memeriksa operasi mana yang bisa gagal dan invariant yang dipertahankan.
+
+#### CPW15.04 — Program lengkap dan uji identitas
+
+Fixture C++20 ini tidak membutuhkan GPU, jaringan, sistem file, atau database. Ia menggunakan generasi 8-bit agar kejadian batas dapat diuji dengan iterasi terbatas. Dalam produk, bentuk handle, kapasitas, domain persistensi dan generasi perlu desain eksplisit.
+
+<!-- cxx20-test: cpw-asset-registry -->
+```cpp
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <iostream>
+#include <limits>
+#include <optional>
+#include <string>
+#include <type_traits>
+#include <utility>
+#include <vector>
+
+struct Asset {
+    std::string name;
+    std::vector<unsigned char> bytes;
+};
+struct Handle {
+    std::size_t slot;
+    std::uint8_t generation;
+};
+
+class Registry {
+    struct Slot {
+        std::uint8_t generation{1};
+        bool retired{false};
+        std::optional<Asset> value;
+    };
+    static_assert(std::is_nothrow_move_constructible_v<Asset>);
+    static_assert(std::is_nothrow_move_constructible_v<Slot>);
+    std::vector<Slot> slots_;
+
+    bool valid(Handle h) const noexcept {
+        return h.slot < slots_.size() &&
+            slots_[h.slot].value.has_value() &&
+            slots_[h.slot].generation == h.generation;
+    }
+public:
+    Registry() = default;
+    Registry(const Registry&) = delete;
+    Registry& operator=(const Registry&) = delete;
+    Registry(Registry&&) = delete;
+    Registry& operator=(Registry&&) = delete;
+
+    Handle insert(Asset value) {
+        for (std::size_t i=0; i<slots_.size(); ++i) {
+            Slot& s=slots_[i];
+            if (!s.retired && !s.value) {
+                s.value.emplace(std::move(value));
+                return {i,s.generation};
+            }
+        }
+        slots_.push_back(Slot{1,false,std::move(value)});
+        return {slots_.size()-1,1};
+    }
+
+    std::optional<Asset> read(Handle h) const {
+        if (!valid(h)) return std::nullopt;
+        return slots_[h.slot].value;
+    }
+
+    bool erase(Handle h) noexcept {
+        if (!valid(h)) return false;
+        Slot& s=slots_[h.slot];
+        s.value.reset();
+        if (s.generation==std::numeric_limits<std::uint8_t>::max()) {
+            s.retired=true;
+        } else {
+            ++s.generation;
+        }
+        return true;
+    }
+};
+
+int main() {
+    Registry r;
+    Handle a=r.insert({"stone",{1,2,3}});
+    assert(r.read(a)->name=="stone");
+    auto snapshot=r.read(a);
+    assert(r.erase(a));
+    Handle b=r.insert({"sky",{4}});
+    assert(b.slot==a.slot && b.generation!=a.generation);
+    assert(!r.read(a) && !r.erase(a));
+    assert(snapshot->bytes.size()==3);
+    assert(r.read(b)->bytes[0]==4);
+
+    // Retire one slot after generation exhaustion.
+    Handle current=b;
+    while (current.generation<255) {
+        Handle old=current;
+        assert(r.erase(current));
+        current=r.insert({"snow",{7}});
+        assert(old.slot==current.slot);
+        assert(!r.read(old));
+    }
+    assert(current.generation==255);
+    const auto retired=current.slot;
+    assert(r.erase(current));
+    Handle next=r.insert({"tree",{8}});
+    assert(next.slot!=retired);
+    assert(!r.read(a) && !r.read(b) && !r.read(current));
+    assert(!r.read(Handle{999999,1}));
+    assert(r.read(next)->name=="tree");
+
+    // Vector reallocation cannot invalidate value-based handles.
+    std::vector<Handle> hs;
+    for (int i=0;i<1024;++i)
+        hs.push_back(r.insert({std::to_string(i),{9}}));
+    for (int i=0;i<1024;++i)
+        assert(r.read(hs[static_cast<std::size_t>(i)])->name==std::to_string(i));
+    assert(r.read(next)->bytes[0]==8);
+    std::cout << "registry generation retirement, snapshot and growth verified\n";
+}
+```
+
+Satu hal penting adalah operator and `&&` pada valid melakukan short-circuit. Bila indeks melewati ukuran vector, dua ekspresi berikutnya tidak membaca slot.
+
+Fixture mengejar mutasi generasi sampai maksimum. Pengujian ini lebih kuat daripada sekadar memasukkan satu aset dan menghapusnya, karena memeriksa skenario identitas lama dan wrap.
+
+#### CPW15.05 — Analisis biaya, batas dan tindak lanjut
+
+Insert pada model ini mencari slot kosong secara linear. Jika jumlah slot adalah $s$, worst-case pencarian adalah $O(s)$. Vector growth bisa menyebabkan perpindahan sejumlah slot. Read validasi indeks $O(1)$, tetapi salinan payload memerlukan waktu sesuai ukuran data.
+
+Erase validasi $O(1)$ plus penghancuran resource. Deallocation aktual dapat memiliki karakteristik implementasi sendiri.
+
+Jangan mengubah kompleksitas menjadi angka mikrodetik tanpa benchmark yang benar. Perbaikan berikutnya dapat menggunakan free-list dan kontrak exception safety yang sesuai. Tetapi kita tidak mengambil optimisasi itu jika membuat invariant identitas rusak.
+
+Registry ini tidak thread-safe. Jika beberapa thread membaca/menulis bersama tanpa protokol sinkronisasi, data race mungkin terjadi. Unit concurrency mengajarkan cara membangun kontrak tersebut; kode ini sengaja tidak mengklaimnya.
+
+##### Latihan
+
+1. Jelaskan mengapa nama aset saja tidak cukup sebagai identitas.
+2. Tunjukkan masalah handle yang hanya menyimpan indeks.
+3. Apa yang terjadi pada generation 255 setelah dihapus?
+4. Mengapa slot retired tidak digunakan lagi?
+5. Apa yang terjadi jika copy snapshot gagal sebelum operasi selesai?
+6. Mengapa vector reallocation tidak merusak handle nilai?
+7. Apa akibat jika read mengembalikan `Asset&`?
+8. Mengapa non-owning pointer dapat dangling setelah erase?
+9. Jelaskan biaya read payload berukuran m.
+10. Mengapa insert belum O(1)?
+11. Buat free-list konseptual; invariant apa yang harus dipertahankan?
+12. Mengapa tidak boleh mengklaim thread-safe dari test sekuensial?
+13. Bagaimana menguji kegagalan alokasi secara deterministik?
+14. Berikan counterexample bahwa generasi mengidentifikasi lintas registry.
+15. Rancang versi ABI C yang memberikan handle integer dan mekanisme copy-out.
+
+##### Jawaban
+
+1. Nama dapat berulang atau berubah.
+2. A dihapus, B memakai indeks sama; handle A akan keliru menunjuk B.
+3. Slot dikosongkan dan retired.
+4. Menghindari wrap sehingga handle awal valid lagi.
+5. Operasi read gagal; registry tidak berubah karena hanya membaca.
+6. Handle tidak menyimpan alamat, melainkan indeks/generasi; indeks logis elemen tetap pada push_back.
+7. Pemanggil harus mematuhi lifetime dan invalidation; erase/reallocation dapat merusak referensi.
+8. Objek telah berakhir lifetime atau pindah storage.
+9. Validasi indeks O(1), copy nama dan byte sebanding ukuran payload.
+10. Scan slot dari awal.
+11. Daftar hanya slot kosong yang boleh dipakai, tanpa duplikasi dan tidak mencakup retired; penghapusan menambah satu kali; insert mengambil hanya setelah keberhasilan.
+12. Tidak menguji interleaving atau happens-before.
+13. Pakai allocator/injection yang menolak alokasi tertentu; verifikasi registry tetap invariant setelah error.
+14. Registry A dan B sama-sama punya slot 0 dan generation 1.
+15. Tentukan handle domain, tipe fixed-width, error code, panjang buffer, siapa mengalokasi/membebaskan, batas exception, dan lifetime.
+
+##### Evaluasi proyek
+
+**E1.** Gambarkan lifecycle slot dari 1 sampai retired. **E2.** Jelaskan exception safety insert read erase dengan asumsi. **E3.** Rancang test negatif lintas domain, overflow generasi, invalid index. **E4.** Buat rencana free-list tanpa mengganti kontrak. **E5.** Jelaskan apa yang diperlukan untuk shared registry multithread.
+
+##### Solusi
+
+E1. Kosong gen1, hidup gen1, erase → kosong gen2, berulang, terakhir hidup gen255, erase→retired. E2. Move asset/slot nothrow diperiksa, alokasi vector dapat gagal sebelum publikasi; read menyalin dan tidak mutasi; erase tidak melempar dalam tipe resource ini. E3. Lintas domain belum dicegah sehingga harus menjadi documented limitation atau ubah handle; two others wajib ditolak. E4. Free-list menyimpan indeks yang reusable, invariant eksplisit, uji exception injection; jangan revive retired. E5. Define lock scope, handle validation dan access atomic terhadap erase, return snapshot atau ownership aman, shutdown dan pengujian race. Tidak mengklaim thread-safe sebelum dibangun/diuji.
+
+**Kredit:** K49 N4950 [basic.life], [class.copy.ctor], [vector.capacity], [vector.modifiers], [optional] dan [except]; K50 Core Guidelines R.1/R.20, C.20/C.66. Registry, handle generasi, kode, oracle dan latihan orisinal. Tidak menyatakan kompatibilitas ABI atau performa production.
+
+### Bab 15.2 A — Evaluasi akhir C++ Basic to Wizard
+
+#### CPW15.06 — Evaluasi integratif dan gerbang penguasaan
+
+65 soal masing-masing 3 poin, empat kasus masing-masing 15 poin. Total 255; target 204/255 dan 10/15 pada setiap kasus. Jangan mengeksekusi snippet UB sebagai percobaan. Tuliskan alasan dan batas versi/platform.
+
+##### Soal
+
+1. Apa beda C++ dan C?
+2. Apa beda standar dan compiler?
+3. Apa arti N4950 di kurikulum ini?
+4. Apa makna ill-formed dan UB?
+5. Apa beda deklarasi fungsi dengan definisinya?
+6. Mengapa input integer perlu guard?
+7. Bedakan scope dan lifetime.
+8. Apa arti const pada const T&?
+9. Apakah std::move selalu memindahkan objek?
+10. Apakah signed overflow boleh dipakai untuk modulo?
+11. Apa beda direct initialization dengan list initialization untuk narrowing?
+12. Apakah precedence menetapkan urutan evaluasi operand?
+13. Apa beda lvalue dan xvalue?
+14. Kapan const reference dapat dangling?
+15. Untuk sebuah fungsi cheap value int, pilih value atau const reference?
+16. Apa beda overload dan override?
+17. Apa risiko lambda menangkap local by reference lalu dikembalikan?
+18. Kapan optional dan expected berguna?
+19. Apa makna noexcept?
+20. Apa arti rule of zero?
+21. Apa beda constructor dan assignment?
+22. Urutan konstruksi member ditentukan oleh apa?
+23. Kapan destructor dipanggil pada objek otomatis?
+24. Apa arti copy elision C++17 untuk prvalue?
+25. Kenapa moved-from object tidak boleh diasumsikan kosong?
+26. Apa kegunaan unique_ptr?
+27. Apa risiko shared_ptr cycle?
+28. Apa guna weak_ptr?
+29. Apa beda basic dan strong exception guarantee?
+30. Apa kontrak non-owning span?
+31. Mengapa base polymorphic destructor sering virtual?
+32. Apa itu object slicing?
+33. Apa risiko multiple inheritance diamond?
+34. Kapan CRTP cocok dibanding virtual dispatch?
+35. Apa syarat behavioral substitutability?
+36. Kapan vector reallocation menginvalidasi pointer/iterator?
+37. Apa beda map dan unordered_map?
+38. Apa arti iterator end?
+39. Apa risiko range view lazy?
+40. Apa beda stable_sort dan sort?
+41. Apa beda template parameter type dan non-type?
+42. Apa tujuan dependent typename?
+43. Apa arti SFINAE?
+44. Concepts berbeda dari test runtime bagaimana?
+45. Apa beda constexpr, consteval dan constinit?
+46. Apa arti forwarding reference?
+47. Apa manfaat std::variant?
+48. Kapan polymorphic allocator berguna?
+49. Apa itu data race?
+50. Apa beda atomic relaxed counter vs publish?
+51. Mengapa condition_variable wait memakai predicate?
+52. Apa porsi jthread pada shutdown?
+53. Apa beda coroutine dan thread?
+54. Apa bahaya coroutine frame dangling?
+55. Apa kelemahan pointer ke objek lintas DLL?
+56. Apa itu false sharing?
+57. Mengapa benchmark memakai input variatif dan hasil dikonsumsi?
+58. Apa bukti UBSan pass?
+59. Registry menghapus handle gen255; apa yang dilakukan?
+60. Pakailah satu kontrak untuk membaca hasil dan manajemen resource pada registry.
+61. Apa beda penguasaan teori dan verifikasi engineering?
+62. Mengapa tidak mengoptimasi registry sebelum tes identitas?
+63. Apa yang perlu untuk API asset engine yang thread-safe?
+64. Apa langkah menerjemahkan contoh C++20 ke proyek C++23?
+65. Apa batas 1:1 kurikulum ini?
+
+##### Studi kasus
+
+**Kasus 1 — Lifetime dan resource.** Desain pemilik socket/memori move-only; jelaskan ctor yang gagal, destructor, move, pinjaman, dan uji.
+
+**Kasus 2 — Template dan API.** Desain sum untuk range angka dengan konsep yang jelas; jelaskan overflow, type deduction, return type, compile-time rejection.
+
+**Kasus 3 — Concurrency.** Rancang bounded queue dengan close/drain, mutex dan condition variable; jelaskan data race, wake, stop dan teardown.
+
+**Kasus 4 — Capstone engine.** Tambahkan free-list pada Registry, rancang test untuk identitas, allocation failure dan performa.
+
+##### Jawaban soal
+
+1. Dua bahasa dengan aturan berbeda, C++ mengembangkan abstraksi, lifetime, template dan resource semantics.
+2. Standar kontrak; compiler salah satu implementasi yang dapat mempunyai extension.
+3. Final working draft C++23; bukan C++26 atau jaminan semua library vendor.
+4. Ill-formed melanggar rule; UB membuat standar tidak memberi persyaratan eksekusi terkena kondisi itu.
+5. Deklarasi signature; definisi menyertakan body.
+6. Format/jangkauan dapat gagal; operasi berikutnya tidak boleh memakai nilai invalid.
+7. Scope wilayah nama, lifetime interval objek hidup.
+8. Akses melalui referensi tidak boleh mutasi T melalui operasi non-const; objek asli bisa saja mutable dan berubah via alias lain.
+9. Tidak; cast menuju xvalue, operasi move baru terjadi bila dipilih.
+10. Tidak; UB. Tipe unsigned memiliki aritmetika modulo untuk tipe hasil operasi.
+11. List init menolak narrowing yang didefinisikan aturan; direct init tertentu mengizinkan konversi.
+12. Tidak; precedence menentukan pengelompokan sintaks.
+13. Keduanya glvalue beridentitas; xvalue menunjukkan objek yang dapat digunakan ulang resource, lvalue bukan xvalue.
+14. Bila objek tujuan telah dihancurkan; lifetime extension hanya pada situasi tertentu.
+15. Biasanya value; nyatakan alasan biaya dan semantik.
+16. Overload beberapa fungsi dengan signature berbeda; override menggantikan virtual function pada derived.
+17. Reference dangling setelah local berakhir.
+18. Optional presence/absence; expected value atau error detail, C++23.
+19. Spesifikasi tidak melempar keluar; jika exception lolos dari fungsi non-throwing, terminate.
+20. Gunakan anggota resource-owning yang mengelola special member sehingga tidak perlu mendefinisikan manual.
+21. Constructor memulai objek; assignment mengubah objek yang sudah hidup.
+22. Urutan deklarasi member, bukan initializer list.
+23. Saat lifetime berakhir pada keluar scope normal atau unwinding sesuai aturan.
+24. Pada situasi tertentu hasil dibangun langsung; tidak sama dengan semua NRVO dijamin.
+25. Kontrak umum valid tetapi state unspecified untuk banyak tipe library; tipe dapat menetapkan keadaan tertentu.
+26. Ownership eksklusif dengan cleanup otomatis.
+27. Reference count tak nol walau graph tidak terjangkau.
+28. Referensi non-owning ke shared ownership; lock menghasilkan shared owner bila masih hidup.
+29. Basic menjaga invariant dan tidak bocor; strong perubahan gagal tanpa efek teramati yang dijanjikan.
+30. Range contiguity dan ukuran, tidak memperpanjang lifetime data.
+31. Delete objek derived melalui base pointer perlu destructor virtual sesuai kontrak.
+32. Menyalin derived ke base by value membuang bagian derived.
+33. Duplikasi base subobject atau ambigu; virtual inheritance memodelkan shared base bila tepat.
+34. Statik, compile-time relationship dan trade-offs yang berbeda; tidak otomatis lebih cepat.
+35. Perilaku subtype memenuhi kontrak penggunaan base.
+36. Ketika storage berubah akibat kapasitas baru; rujukan elemen lama invalid.
+37. Ordered map berbasis comparator; unordered hash, average complexity dan worst-case berbeda.
+38. Sentinel/posisi one-past; tidak untuk dereference.
+39. Menunda akses; sumber harus masih valid ketika view digunakan.
+40. Stable_sort menjaga relative order elemen ekuivalen; sort tidak menjanjikan itu.
+41. Satu mewakili tipe; lain representasi nilai parameter sesuai aturan.
+42. Memberi tahu parser nama dependent yang dimaksud sebagai tipe pada konteks yang memerlukan.
+43. Substitution failure pada konteks immediate tertentu bukan hard error kandidat; kandidat dapat terhapus.
+44. Constraints menentukan kelayakan template saat compile-time.
+45. constexpr memungkinkan constant evaluation sesuai konteks; consteval immediate; constinit static/thread storage initialization requirement, tidak menjadikan const.
+46. T&& dengan T yang dideduksi dan persyaratan khusus, kategori dipertahankan via forward.
+47. Mewakili satu alternatif dari set tipe dan mengunjungi dengan std::visit; tangani valueless bila relevan.
+48. Memilih memory_resource runtime untuk kelompok alokasi; lifetime resource harus melampaui pengguna.
+49. Akses konflik antarthread tanpa happens-before, setidaknya satu bukan atomic sesuai definisi; UB.
+50. Relaxed menyelaraskan operasi objek atomic sendiri; publication data lain memerlukan synchronization seperti release/acquire.
+51. Wake spuriously atau perubahan keadaan; periksa ulang kondisi di bawah lock.
+52. Destructor meminta stop dan join bila joinable; task harus cooperative untuk responsiveness.
+53. Coroutine dapat suspend/resume state; tidak membuat thread baru secara otomatis.
+54. Handle bisa merujuk frame sudah destroyed; ownership handle eksplisit dan jangan resume setelah done.
+55. ABI, runtime allocator, ownership, exceptions dan compiler/toolchain dapat berbeda.
+56. Data independen pada cache line sama memicu traffic coherence dalam situasi tertentu.
+57. Mengurangi dead-code elimination/constant folding dan bias workload; tetap ukur dengan protokol.
+58. Fixture yang dijalankan tidak memicu check UBSan aktif; bukan proof absence all UB.
+59. Retire slot, tidak wrap.
+60. Return salinan optional bila handle valid; registry RAII menjaga asset, snapshot tidak pinjam storage.
+61. Teori memberi alasan umum; engineering membutuhkan test, version, platform dan batas reproduksi.
+62. Performa tak bernilai jika identitas rusak; invariant dahulu dan ukur setelah itu.
+63. Lock/ownership protocol, synchronization dan lifecycle; testing interleaving/race, batas platform.
+64. Periksa feature/version/compiler/library, migrasi terukur, ulangi tests.
+65. Semua unit peta sumber terpilih; tidak mengklaim seluruh buku berbayar atau kepakaran pembaca.
+
+##### Rubrik
+
+**Kasus 1.** Gunakan RAII dan no copy; resource dilepas sekali, moved-from valid; jangan menyimpan borrowed view setelah owner mati; simulated resource/leak counter dan error injection. Beri 5 poin kontrak, 5 poin penalaran, 5 poin uji dan batas.
+
+**Kasus 2.** Constraints range dan operasi, accumulator representasi cukup/guard, jenis return jelas; tes int/double, empty, invalid type dan no silent overflow. Beri 5 poin kontrak, 5 poin penalaran, 5 poin uji dan batas.
+
+**Kasus 3.** Satu mutex untuk state, predicate not empty or closed, producer menolak close, consumer drain, notify dan join; finite race-free protocol argument plus actual stress/Tsan jika tersedia terpisah. Beri 5 poin kontrak, 5 poin penalaran, 5 poin uji dan batas.
+
+**Kasus 4.** Free-list merekam reusable slots unik, retired dikeluarkan; transaksi perubahan ketika alokasi gagal; tests stale, generation exhaustion, invalid index, corpus dan benchmark after correctness. Beri 5 poin kontrak, 5 poin penalaran, 5 poin uji dan batas.
+
+**Kredit dan batas:** K49–K52 source-selected, soal, kasus dan solusi orisinal. Kelulusan latihan bukan audit production, sertifikasi C++, atau jaminan kemampuan hardware/driver. Domain berikutnya Graphics Engineering & Vulkan.
 
 ## Referensi
 
