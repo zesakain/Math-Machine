@@ -1,0 +1,1013 @@
+{
+  "version": "CSP-v1",
+  "status": "frozen",
+  "unit_count": 119,
+  "chapters": {
+    "CSP01": {
+      "title": "Program pertama dan kontrak C",
+      "count": 8
+    },
+    "CSP02": {
+      "title": "Tipe, nilai dan konversi",
+      "count": 10
+    },
+    "CSP03": {
+      "title": "Ekspresi, kontrol dan validasi",
+      "count": 8
+    },
+    "CSP04": {
+      "title": "Fungsi, array dan string",
+      "count": 9
+    },
+    "CSP05": {
+      "title": "Pointer, objek dan memori",
+      "count": 10
+    },
+    "CSP06": {
+      "title": "Aggregate, generic dan resource",
+      "count": 10
+    },
+    "CSP07": {
+      "title": "Toolchain, linking dan pengujian",
+      "count": 9
+    },
+    "CSP08": {
+      "title": "ABI, optimisasi dan profiling",
+      "count": 9
+    },
+    "CSP09": {
+      "title": "Algoritma dan struktur data",
+      "count": 11
+    },
+    "CSP10": {
+      "title": "OS, process dan virtual memory",
+      "count": 10
+    },
+    "CSP11": {
+      "title": "File, storage, I/O dan IPC",
+      "count": 10
+    },
+    "CSP12": {
+      "title": "Thread, concurrency dan atomic",
+      "count": 10
+    },
+    "CSP13": {
+      "title": "Proyek integratif dan evaluasi akhir",
+      "count": 5
+    }
+  },
+  "units": [
+    {
+      "id": "CSP01.01",
+      "heading": "CSP01.01 — Program, bahasa sumber dan implementasi C",
+      "source_pages": [
+        "K23 N3096 §5.1.2; K33 official C23 page; Ritchie history actual Bell Labs"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP01.02",
+      "heading": "CSP01.02 — Source file, compiler, executable dan proses",
+      "source_pages": [
+        "K23 N3096 §5.1.1.2; K36 GCC flags; illustrative toolchain"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP01.03",
+      "heading": "CSP01.03 — main, header, statement dan return",
+      "source_pages": [
+        "K23 N3096 §§5.1.2.2.1–3,7.2,7.23.6.1; marked C17 example"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP01.04",
+      "heading": "CSP01.04 — Token, identifier, literal dan struktur sintaks",
+      "source_pages": [
+        "K23 N3096 §6.4 actual; K33 Ch2 public intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP01.05",
+      "heading": "CSP01.05 — Objek, nilai, deklarasi dan assignment",
+      "source_pages": [
+        "K23 N3096 §§6.2.4–5,6.5.16,6.7.10; K33 Ch2 public intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP01.06",
+      "heading": "CSP01.06 — Format output, tipe argumen dan status I/O",
+      "source_pages": [
+        "K23 N3096 §7.23.6.1/5; output contract"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP01.07",
+      "heading": "CSP01.07 — Spesifikasi, assertion dan invariant pertama",
+      "source_pages": [
+        "K23 N3096 §7.2; original invariant and test"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP01.08",
+      "heading": "CSP01.08 — Diagnostik, undefined dan pengujian yang jujur",
+      "source_pages": [
+        "K23 N3096 §§3,5.1.1.3,5.1.2.3; actual draf"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.01",
+      "heading": "CSP02.01 — Sistem tipe, domain nilai dan operasi yang sah",
+      "source_pages": [
+        "K23 N3096 §6.2.5; types"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.02",
+      "heading": "CSP02.02 — Byte C, CHAR_BIT, sizeof dan alignment",
+      "source_pages": [
+        "K23 N3096 §§5.2.4.2.1,6.2.8,6.5.3.4; marked implementation observation"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.03",
+      "heading": "CSP02.03 — signed, unsigned dan batas limits.h",
+      "source_pages": [
+        "K23 N3096 §§6.2.5–6.2.6.2,5.2.4.2.1; N1570 historical sign baseline"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.04",
+      "heading": "CSP02.04 — Tipe exact-width, least-width dan size_t",
+      "source_pages": [
+        "K23 N3096 §7.22.1–5 pp315–318; C17 stdint/inttypes"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.05",
+      "heading": "CSP02.05 — Integer constants, basis dan suffix",
+      "source_pages": [
+        "K23 N3096 §6.4.4.1 actual; K33 C23 author page"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.06",
+      "heading": "CSP02.06 — Floating types, representasi dan batas float.h",
+      "source_pages": [
+        "K23 N3096 §§5.2.4.2.2,6.2.5; RDI03 prerequisite"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.07",
+      "heading": "CSP02.07 — char, byte, encoding dan string literal",
+      "source_pages": [
+        "K23 N3096 §§6.2.5,6.4.4.4,6.4.5; K33 library notes Unicode"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.08",
+      "heading": "CSP02.08 — Boolean, kondisi dan perbandingan",
+      "source_pages": [
+        "K23 N3096 §6.3.1.2; bool change C23; C17 marked test"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.09",
+      "heading": "CSP02.09 — const, initialization dan representasi nilai",
+      "source_pages": [
+        "K23 N3096 §§6.7.3,6.7.10; K33 author official summary"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP02.10",
+      "heading": "CSP02.10 — Konversi eksplisit, unit pengukuran dan kontrak numerik",
+      "source_pages": [
+        "K23 N3096 §§6.3.1.4–5,6.5.4; original unit conversion"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.01",
+      "heading": "CSP03.01 — Ekspresi, operator dan precedence",
+      "source_pages": [
+        "K23 N3096 §6.5 actual; K33 Ch3/4 public intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.02",
+      "heading": "CSP03.02 — Konversi implisit, promotions dan usual arithmetic conversions",
+      "source_pages": [
+        "K23 N3096 §6.3.1 actual; N1570 baseline"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.03",
+      "heading": "CSP03.03 — Short-circuit, sequencing dan unsequenced behavior",
+      "source_pages": [
+        "K23 N3096 §6.5 actual; sequencing and logical operators"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.04",
+      "heading": "CSP03.04 — Checked arithmetic dan validasi overflow",
+      "source_pages": [
+        "K23 N3096 §7.20.1 and §6.5 actual; checked helper original"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.05",
+      "heading": "CSP03.05 — if/else, switch dan fallthrough",
+      "source_pages": [
+        "K23 N3096 §6.8.4; K33 Ch3 public intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.06",
+      "heading": "CSP03.06 — Loop, break, continue dan invariant",
+      "source_pages": [
+        "K23 N3096 §6.8.5–6; loop proof"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.07",
+      "heading": "CSP03.07 — Nested loop, early return dan goto cleanup",
+      "source_pages": [
+        "K23 N3096 §6.8.2–6; cleanup pattern original"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP03.08",
+      "heading": "CSP03.08 — Input parsing, batas dan kontrak kesalahan",
+      "source_pages": [
+        "K23 N3096 §§7.23.7.1–2,7.24.1.7; parser fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.01",
+      "heading": "CSP04.01 — Deklarasi, definisi dan prototype fungsi",
+      "source_pages": [
+        "K23 N3096 §§6.7.6,6.9.1; N1570 §6.7.6.3; K33 Ch7 intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.02",
+      "heading": "CSP04.02 — Pass-by-value, parameter dan return",
+      "source_pages": [
+        "K23 N3096 §6.5.2.2,6.9.1; pass-by-value"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.03",
+      "heading": "CSP04.03 — Scope, linkage dan recursion",
+      "source_pages": [
+        "K23 N3096 §§6.2.1–4,6.9.1; recursion"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.04",
+      "heading": "CSP04.04 — Array, indexing dan batas",
+      "source_pages": [
+        "K23 N3096 §§6.3.2.1,6.5.2.1,6.7.6"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.05",
+      "heading": "CSP04.05 — Array parameter, length dan multidimensional array",
+      "source_pages": [
+        "K23 N3096 §§6.3.2.1,6.7.6; N1570 baseline"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.06",
+      "heading": "CSP04.06 — C string, terminator dan length",
+      "source_pages": [
+        "K23 N3096 §7.26.2–4,7.26.6.4; K33 Ch6/7 intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.07",
+      "heading": "CSP04.07 — String parsing, copying dan capacity",
+      "source_pages": [
+        "K23 N3096 §§7.26.2–4,7.23.6.5; parsed bounded string"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.08",
+      "heading": "CSP04.08 — Struct awal, output parameter dan API contract",
+      "source_pages": [
+        "K23 N3096 §6.7.2.1 and string functions; original contract"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP04.09",
+      "heading": "CSP04.09 — Test kasus batas dan decomposition fungsi",
+      "source_pages": [
+        "K23 N3096 §7.2/7.26; independent boundary fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.01",
+      "heading": "CSP05.01 — Objek, alamat, pointer dan null pointer",
+      "source_pages": [
+        "K23 N3096 §§6.2.4,6.3.2.1–4; K33 Ch11/12 intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.02",
+      "heading": "CSP05.02 — Pointer arithmetic, one-past dan perbandingan",
+      "source_pages": [
+        "K23 N3096 §§6.5.6/8/9; pointer arithmetic"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.03",
+      "heading": "CSP05.03 — Array decay, pointer to array dan pointer-to-pointer",
+      "source_pages": [
+        "K23 N3096 §§6.3.2.1,6.5.2,6.7.6"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.04",
+      "heading": "CSP05.04 — Const, volatile, restrict dan akses",
+      "source_pages": [
+        "K23 N3096 §6.7.3 qualifiers; restrict"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.05",
+      "heading": "CSP05.05 — Lifetime, storage duration dan dangling",
+      "source_pages": [
+        "K23 N3096 §6.2.4 lifetime"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.06",
+      "heading": "CSP05.06 — malloc/calloc/realloc/free dan ownership",
+      "source_pages": [
+        "K23 N3096 §7.24.3 actual; K33 Ch12 intro"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.07",
+      "heading": "CSP05.07 — Alignment, padding, object representation dan effective type",
+      "source_pages": [
+        "K23 N3096 §§6.2.6/8,6.5 p6–7 effective type"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.08",
+      "heading": "CSP05.08 — Aliasing, memcpy, union dan batas type punning",
+      "source_pages": [
+        "K23 N3096 §§6.5 p6–7,7.26.2.1–3"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.09",
+      "heading": "CSP05.09 — Buffer bounds, size_t dan checked allocation",
+      "source_pages": [
+        "K23 N3096 §7.24.3,6.5; checked allocation fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP05.10",
+      "heading": "CSP05.10 — Error path, cleanup dan failure atomicity",
+      "source_pages": [
+        "K23 N3096 §7.24.3; original failure atomicity"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.01",
+      "heading": "CSP06.01 — Struct dan layout kontrak",
+      "source_pages": [
+        "K23 N3096 §§6.7.2.1–2,6.5.2.3; aggregate layout"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.02",
+      "heading": "CSP06.02 — Union, tag dan variant manual",
+      "source_pages": [
+        "K23 N3096 §§6.5.2.3,6.7.2.1; tagged variant original"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.03",
+      "heading": "CSP06.03 — Enum, bit-field dan portabilitas",
+      "source_pages": [
+        "K23 N3096 §§6.7.2.1–2; C17 baseline N1570"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.04",
+      "heading": "CSP06.04 — Function pointer dan callback",
+      "source_pages": [
+        "K23 N3096 §§6.3.2.3,6.5.2.2; callback"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.05",
+      "heading": "CSP06.05 — Opaque type, API handle dan ownership",
+      "source_pages": [
+        "K23 N3096 §6.7.2; opaque handle test"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.06",
+      "heading": "CSP06.06 — Preprocessor macro, include guard dan evaluation",
+      "source_pages": [
+        "K23 N3096 §6.10.4 macro/repeated evaluation actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.07",
+      "heading": "CSP06.07 — _Generic, static assert dan type-generic interface",
+      "source_pages": [
+        "K23 N3096 §§6.5.1.1,6.7.11 actual generic/static assertion"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.08",
+      "heading": "CSP06.08 — C23 nullptr, typeof, auto, constexpr dan attribute",
+      "source_pages": [
+        "K23 N3096 §§6.7.9 auto,6.7.2.5 typeof,6.7.1 constexpr,6.3.2.3 nullptr; K33 official notes"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.09",
+      "heading": "CSP06.09 — Flexible array member dan variable-length array",
+      "source_pages": [
+        "K23 N3096 §§6.7.6.2 VLA,6.7.2.1p20 FAM actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP06.10",
+      "heading": "CSP06.10 — Resource lifecycle dan robust module boundary",
+      "source_pages": [
+        "K23 N3096 §§6.2.4,7.24.3; original module lifecycle"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.01",
+      "heading": "CSP07.01 — Translation unit, preprocessing dan token",
+      "source_pages": [
+        "K23 N3096 §§5.1.1.2,6.10 actual; K36 GCC14.2"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.02",
+      "heading": "CSP07.02 — Object file, symbol dan relocation",
+      "source_pages": [
+        "K35 CSAPP Ch7 main-relo.d/main.c; K36 GNU binutils2.44"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.03",
+      "heading": "CSP07.03 — Linkage, tentative definition dan separate compilation",
+      "source_pages": [
+        "K23 N3096 §§6.2.2,6.9.2; C17 fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.04",
+      "heading": "CSP07.04 — Static library, shared library dan loader",
+      "source_pages": [
+        "K35 CSAPP Ch7 selected actual; K36 GNU ld/loader docs"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.05",
+      "heading": "CSP07.05 — Build dependency, Make/CMake dan reproducibility",
+      "source_pages": [
+        "K36 GCC14.2/binutils2.44/CMake3.30 actual docs"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.06",
+      "heading": "CSP07.06 — Compiler diagnostics, standard modes dan feature detection",
+      "source_pages": [
+        "K23 N3096 pp11/194/672; K36 GCC14.2 Diagnostics/Dialect, Clang18.1.8"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.07",
+      "heading": "CSP07.07 — Debug info, debugger dan stack trace",
+      "source_pages": [
+        "K36 GCC14.2 debug docs, GDB current trace actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.08",
+      "heading": "CSP07.08 — Sanitizer, static analysis dan differential testing",
+      "source_pages": [
+        "K36 Clang18.1.8 ASan/UBSan/TSan and GCC14.2 analyzer actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP07.09",
+      "heading": "CSP07.09 — Unit/integration test, assert dan contract",
+      "source_pages": [
+        "K23 N3096 §7.2; K35 CSAPP vec.c; original tests"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.01",
+      "heading": "CSP08.01 — Mapping C ke ISA dan as-if rule",
+      "source_pages": [
+        "K23 N3096 as-if and conversions; K19 RV32I; K36 GCC"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.02",
+      "heading": "CSP08.02 — Calling convention, register dan stack frame",
+      "source_pages": [
+        "K31 RISC-V psABI v1.0; x86-64 SysV pinned commit730c89b4 Scalar Types/Register Usage/Stack Frame"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.03",
+      "heading": "CSP08.03 — ABI, padding, alignment dan interoperability",
+      "source_pages": [
+        "K23 N3096 struct layout; K31 and x86-64 SysV pinned Parameter Passing"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.04",
+      "heading": "CSP08.04 — Assembly inspection dan signed/unsigned ops",
+      "source_pages": [
+        "K19 RV32I actual; K36 GCC/ABI; marked C17 semantic comparison"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.05",
+      "heading": "CSP08.05 — Cache locality, loop stride dan data layout",
+      "source_pages": [
+        "K35 CSAPP3e Ch6 mountain.c actual, Ch5 vec.c; K36 GCC14.2"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.06",
+      "heading": "CSP08.06 — Optimization, aliasing, inlining dan LTO",
+      "source_pages": [
+        "K23 N3096 §§5.1.2.3,6.7.3.1; K36 GCC14.2 optimize options/LTO actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.07",
+      "heading": "CSP08.07 — Profiling, timer, warmup dan measurement bias",
+      "source_pages": [
+        "K23 N3096 §7.29.2.1 clock; K35 mountain.c actual; K36 kernel perf docs"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.08",
+      "heading": "CSP08.08 — Defensive arithmetic, bounds dan portable bit manipulation",
+      "source_pages": [
+        "K23 N3096 §§6.3.1.1–3,6.5/.7; manual checked/rotate fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP08.09",
+      "heading": "CSP08.09 — Performance investigation dan reproducible benchmark",
+      "source_pages": [
+        "K33 Ch16 public intro; K35 mountain.c/vec.c; K36 GCC14.2 optimize options and Linux kernel perf docs"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.01",
+      "heading": "CSP09.01 — Algorithm, invariant dan complexity by operation",
+      "source_pages": [
+        "K37 MIT6.006 L1–3 pp1–4/5; K23 original invariant"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.02",
+      "heading": "CSP09.02 — Linear/binary search dan ordered range",
+      "source_pages": [
+        "K37 MIT6.006 L1–3; K23 §7.24.5.1–2"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.03",
+      "heading": "CSP09.03 — Selection, insertion dan merge sort",
+      "source_pages": [
+        "K37 MIT6.006 L1–3 actual sorting; K23 qsort/fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.04",
+      "heading": "CSP09.04 — Quicksort partition dan worst-case",
+      "source_pages": [
+        "K37 MIT6.046J S15 L6 pp3–6; quicksort threeway/randomization"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.05",
+      "heading": "CSP09.05 — Dynamic array, amortized growth dan allocation",
+      "source_pages": [
+        "K37 MIT6.006 L1–3; K23 §§7.24.3.6–7"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.06",
+      "heading": "CSP09.06 — Linked list, stack dan queue",
+      "source_pages": [
+        "K37 MIT6.006 L2/4/6 actual; K23 allocation and lifetime"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.07",
+      "heading": "CSP09.07 — Hash table, collision dan load factor",
+      "source_pages": [
+        "K37 MIT6.006 L8 actual hashing"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.08",
+      "heading": "CSP09.08 — Binary search tree, heap dan priority queue",
+      "source_pages": [
+        "K37 MIT6.006 L4/6 actual trees and priority"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.09",
+      "heading": "CSP09.09 — Graph representation, BFS dan DFS",
+      "source_pages": [
+        "K37 MIT6.006 L9–13 actual BFS/DFS"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.10",
+      "heading": "CSP09.10 — Shortest path, topological sort dan complexity",
+      "source_pages": [
+        "K37 MIT6.006 L9–13 actual shortest paths and DAG"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP09.11",
+      "heading": "CSP09.11 — Algorithm selection, testing dan error contract",
+      "source_pages": [
+        "K37 L1–13 selected; original independent tests"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.01",
+      "heading": "CSP10.01 — OS, kernel, user mode dan system call",
+      "source_pages": [
+        "K34 OSTEP v1.10 Ch4 §§4.1–5, Ch6 §§6.1–3"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.02",
+      "heading": "CSP10.02 — Process, state dan context switch",
+      "source_pages": [
+        "K34 Ch4 §§4.1–5,Ch6 §§6.1–3"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.03",
+      "heading": "CSP10.03 — fork, exec/wait dan exit status",
+      "source_pages": [
+        "K34 Ch5 §§5.1–4; K38 Linux fork/execve/waitpid/_exit actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.04",
+      "heading": "CSP10.04 — Scheduling FIFO, SJF, STCF dan round robin",
+      "source_pages": [
+        "K34 Ch7 §§7.1–7.7 actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.05",
+      "heading": "CSP10.05 — MLFQ, priority, starvation dan fairness",
+      "source_pages": [
+        "K34 Ch8 §§8.1–6 actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.06",
+      "heading": "CSP10.06 — Virtual memory, address space dan protection",
+      "source_pages": [
+        "K34 Ch13,15 actual VM"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.07",
+      "heading": "CSP10.07 — Segmentation, paging dan TLB model",
+      "source_pages": [
+        "K34 Ch16,18,19 actual segmentation/paging/TLB"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.08",
+      "heading": "CSP10.08 — Demand paging, replacement dan swapping",
+      "source_pages": [
+        "K34 Ch21,22 actual replacement/swapping"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.09",
+      "heading": "CSP10.09 — mmap/munmap, copy-on-write dan allocator boundary",
+      "source_pages": [
+        "K34 Ch13/18/21; K38 Linux mmap/munmap actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP10.10",
+      "heading": "CSP10.10 — Signals, process lifecycle dan resource cleanup",
+      "source_pages": [
+        "K38 Linux sigaction/sigprocmask/fork/wait actual; K34 Ch5"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.01",
+      "heading": "CSP11.01 — File descriptor, stream dan buffering",
+      "source_pages": [
+        "K23 N3096 §7.23; K34 Ch39/40 actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.02",
+      "heading": "CSP11.02 — open/read/write/close dan short I/O",
+      "source_pages": [
+        "K38 Linux man-pages6.20 open/read/write/close actual; K34 Ch39"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.03",
+      "heading": "CSP11.03 — errno, EINTR, partial write dan cleanup",
+      "source_pages": [
+        "K38 Linux man-pages6.20 read/write/close actual EINTR boundary"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.04",
+      "heading": "CSP11.04 — Seek, metadata, directory dan permission",
+      "source_pages": [
+        "K38 Linux man-pages6.20 lseek; K34 Ch39"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.05",
+      "heading": "CSP11.05 — File-system layout, inode dan persistence",
+      "source_pages": [
+        "K34 OSTEP Ch39/40 actual inode/filesystem"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.06",
+      "heading": "CSP11.06 — Cache, fsync, crash consistency dan atomic rename",
+      "source_pages": [
+        "K34 Ch42 actual; K38 Linux fsync/rename actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.07",
+      "heading": "CSP11.07 — Pipe, redirection dan bounded IPC",
+      "source_pages": [
+        "K38 Linux pipe actual; local fork/pipe fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.08",
+      "heading": "CSP11.08 — TCP/UDP, socket API dan framing",
+      "source_pages": [
+        "K38 Linux man-pages6.20 tcp/udp actual; framing model"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.09",
+      "heading": "CSP11.09 — Robust serialization dan endian-safe I/O",
+      "source_pages": [
+        "K23 N3096 byte/stdio; original serialization fixture"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP11.10",
+      "heading": "CSP11.10 — Logging, diagnostics dan reproducible file-format tests",
+      "source_pages": [
+        "K34 storage chapters; original fixture/diagnostics"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.01",
+      "heading": "CSP12.01 — Thread, shared memory dan race",
+      "source_pages": [
+        "K34 OSTEP Ch26 actual; K23 N3096 §5.1.2.4"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.02",
+      "heading": "CSP12.02 — Mutex, critical section dan invariant",
+      "source_pages": [
+        "K34 Ch28 actual; K23 threads/atomic contracts"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.03",
+      "heading": "CSP12.03 — Condition variable, predicate dan spurious wakeup",
+      "source_pages": [
+        "K34 Ch30 actual predicate"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.04",
+      "heading": "CSP12.04 — Semaphore, bounded buffer dan producer-consumer",
+      "source_pages": [
+        "K34 Ch31 actual semaphore"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.05",
+      "heading": "CSP12.05 — Deadlock, livelock dan lock order",
+      "source_pages": [
+        "K34 Ch32 actual deadlock"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.06",
+      "heading": "CSP12.06 — Atomic object, RMW dan data-race freedom",
+      "source_pages": [
+        "K23 N3096 §5.1.2.4 and stdatomic; K34 concurrency"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.07",
+      "heading": "CSP12.07 — Memory ordering relaxed/acquire/release/seq_cst",
+      "source_pages": [
+        "K23 N3096 stdatomic actual memory order"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.08",
+      "heading": "CSP12.08 — Happens-before, publication dan litmus model",
+      "source_pages": [
+        "K23 N3096 §5.1.2.4 actual happens-before"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.09",
+      "heading": "CSP12.09 — Thread lifetime, cancellation dan ownership",
+      "source_pages": [
+        "K34 concurrency; K38 pthread lifecycle actual"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP12.10",
+      "heading": "CSP12.10 — Concurrent testing, TSan limitation dan liveness",
+      "source_pages": [
+        "K36 Clang TSan docs; K34 Ch32; concurrency test boundary"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP13.01",
+      "heading": "CSP13.01 — Spesifikasi format dan API yang dapat diaudit",
+      "source_pages": [
+        "K23 N3096 §§6.3.1.3,6.5,7.22; original 7-byte record format"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP13.02",
+      "heading": "CSP13.02 — Implementasi C17, ownership dan kontrak kegagalan",
+      "source_pages": [
+        "K23 N3096 §§7.24.3,6.3.1.3; marked original C17 record library"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP13.03",
+      "heading": "CSP13.03 — Berkas, buffering dan batas persistensi",
+      "source_pages": [
+        "K23 N3096 §7.23; K34 OSTEP Ch39 actual, original stream boundary test"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP13.04",
+      "heading": "CSP13.04 — Concurrency, benchmark dan ledger pengujian",
+      "source_pages": [
+        "K34 OSTEP Ch26 actual, K35 selected official resources; original evidence ledger"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    },
+    {
+      "id": "CSP13.05",
+      "heading": "CSP13.05 — Evaluasi akhir C Basic hingga Systems Programming",
+      "source_pages": [
+        "Synthesized CSP01–13 actual locators K23,K33–K38; original evaluation"
+      ],
+      "source_status": "Locator primer/preview aktual dipetakan; bukan klaim seluruh buku atau norma final. Kode contoh ditulis mandiri."
+    }
+  ]
+}

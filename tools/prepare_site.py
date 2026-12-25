@@ -22,6 +22,7 @@ DOMAINS = (
     ("principles-of-computation", "Principles of Computation"),
     ("representation-and-discrete-math", "Representation of Information & Discrete Mathematics"),
     ("from-transistor-to-computer-architecture", "From Transistor to Computer Architecture"),
+    ("c-basic-to-systems-programming", "C Basic to Systems Programming"),
 )
 SLOTS = {
     "ch00-02-arithmetic.md": "Bab 0.2 — Perkalian, pembagian, faktor dan bilangan prima",
@@ -115,9 +116,9 @@ def normalize_headings(text: str, slug: str, name: str, depth: int = 2) -> str:
 def make_book() -> str:
     parts = [
         "# Math-Machine — Naskah matematika dan komputasi monolitik",
-        "*Lima domain matematika, Principles of Computation dan Representation of Information & Discrete Mathematics selesai sesuai peta. Fase komputasi berlanjut dari transistor ke arsitektur komputer.*",
+        "*Lima domain matematika, PCO, RDI dan TCA selesai sesuai peta. Fase komputasi berlanjut dari C dasar ke pemrograman sistem.*",
         "[Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)",
-        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture. "
+        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming. "
         "Bagian yang belum ditulis diberi status yang eksplisit."
     ]
     for slug, label in DOMAINS:
@@ -191,7 +192,7 @@ def write_offline_archive(book: str) -> None:
     """Distribute the exact monolith and its relative links without making another HTML page."""
     dest = DOCS / "downloads" / "math-machine.zip"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    paths = [ROOT / "CURRICULUM.md", ROOT / "REFERENCES.md"]
+    paths = [ROOT / "CURRICULUM.md", ROOT / "REFERENCES.md", ROOT / "tools/check_c_examples.py"]
     for slug, _ in DOMAINS:
         paths.extend(p for p in (ROOT / "books" / slug).rglob("*")
                      if p.is_file() and p.suffix in {".md", ".svg", ".json"})

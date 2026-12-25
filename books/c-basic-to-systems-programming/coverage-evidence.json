@@ -1,0 +1,1430 @@
+{
+  "CSP01.01": {
+    "source_pages": [
+      "K23 N3096 §5.1.2; K33 official C23 page; Ritchie history actual Bell Labs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01a-first-program.md",
+        "heading": "CSP01.01 — Program, bahasa sumber dan implementasi C"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP01.02": {
+    "source_pages": [
+      "K23 N3096 §5.1.1.2; K36 GCC flags; illustrative toolchain"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01a-first-program.md",
+        "heading": "CSP01.02 — Source file, compiler, executable dan proses"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP01.03": {
+    "source_pages": [
+      "K23 N3096 §§5.1.2.2.1–3,7.2,7.23.6.1; marked C17 example"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01a-first-program.md",
+        "heading": "CSP01.03 — main, header, statement dan return"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP01.04": {
+    "source_pages": [
+      "K23 N3096 §6.4 actual; K33 Ch2 public intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01a-first-program.md",
+        "heading": "CSP01.04 — Token, identifier, literal dan struktur sintaks"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP01.05": {
+    "source_pages": [
+      "K23 N3096 §§6.2.4–5,6.5.16,6.7.10; K33 Ch2 public intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01b-state-validation.md",
+        "heading": "CSP01.05 — Objek, nilai, deklarasi dan assignment"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP01.06": {
+    "source_pages": [
+      "K23 N3096 §7.23.6.1/5; output contract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01b-state-validation.md",
+        "heading": "CSP01.06 — Format output, tipe argumen dan status I/O"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP01.07": {
+    "source_pages": [
+      "K23 N3096 §7.2; original invariant and test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01b-state-validation.md",
+        "heading": "CSP01.07 — Spesifikasi, assertion dan invariant pertama"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP01.08": {
+    "source_pages": [
+      "K23 N3096 §§3,5.1.1.3,5.1.2.3; actual draf"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch01-01b-state-validation.md",
+        "heading": "CSP01.08 — Diagnostik, undefined dan pengujian yang jujur"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.01": {
+    "source_pages": [
+      "K23 N3096 §6.2.5; types"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01a-integer-types.md",
+        "heading": "CSP02.01 — Sistem tipe, domain nilai dan operasi yang sah"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.02": {
+    "source_pages": [
+      "K23 N3096 §§5.2.4.2.1,6.2.8,6.5.3.4; marked implementation observation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01a-integer-types.md",
+        "heading": "CSP02.02 — Byte C, CHAR_BIT, sizeof dan alignment"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.03": {
+    "source_pages": [
+      "K23 N3096 §§6.2.5–6.2.6.2,5.2.4.2.1; N1570 historical sign baseline"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01a-integer-types.md",
+        "heading": "CSP02.03 — signed, unsigned dan batas limits.h"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.04": {
+    "source_pages": [
+      "K23 N3096 §7.22.1–5 pp315–318; C17 stdint/inttypes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01a-integer-types.md",
+        "heading": "CSP02.04 — Tipe exact-width, least-width dan size_t"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.05": {
+    "source_pages": [
+      "K23 N3096 §6.4.4.1 actual; K33 C23 author page"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01a-integer-types.md",
+        "heading": "CSP02.05 — Integer constants, basis dan suffix"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.06": {
+    "source_pages": [
+      "K23 N3096 §§5.2.4.2.2,6.2.5; RDI03 prerequisite"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01b-floating-char-conversions.md",
+        "heading": "CSP02.06 — Floating types, representasi dan batas float.h"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.07": {
+    "source_pages": [
+      "K23 N3096 §§6.2.5,6.4.4.4,6.4.5; K33 library notes Unicode"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01b-floating-char-conversions.md",
+        "heading": "CSP02.07 — char, byte, encoding dan string literal"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.08": {
+    "source_pages": [
+      "K23 N3096 §6.3.1.2; bool change C23; C17 marked test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01b-floating-char-conversions.md",
+        "heading": "CSP02.08 — Boolean, kondisi dan perbandingan"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.09": {
+    "source_pages": [
+      "K23 N3096 §§6.7.3,6.7.10; K33 author official summary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01b-floating-char-conversions.md",
+        "heading": "CSP02.09 — const, initialization dan representasi nilai"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP02.10": {
+    "source_pages": [
+      "K23 N3096 §§6.3.1.4–5,6.5.4; original unit conversion"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch02-01b-floating-char-conversions.md",
+        "heading": "CSP02.10 — Konversi eksplisit, unit pengukuran dan kontrak numerik"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.01": {
+    "source_pages": [
+      "K23 N3096 §6.5 actual; K33 Ch3/4 public intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01a-expressions-checked-arithmetic.md",
+        "heading": "CSP03.01 — Ekspresi, operator dan precedence"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.02": {
+    "source_pages": [
+      "K23 N3096 §6.3.1 actual; N1570 baseline"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01a-expressions-checked-arithmetic.md",
+        "heading": "CSP03.02 — Konversi implisit, promotions dan usual arithmetic conversions"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.03": {
+    "source_pages": [
+      "K23 N3096 §6.5 actual; sequencing and logical operators"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01a-expressions-checked-arithmetic.md",
+        "heading": "CSP03.03 — Short-circuit, sequencing dan unsequenced behavior"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.04": {
+    "source_pages": [
+      "K23 N3096 §7.20.1 and §6.5 actual; checked helper original"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01a-expressions-checked-arithmetic.md",
+        "heading": "CSP03.04 — Checked arithmetic dan validasi overflow"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.05": {
+    "source_pages": [
+      "K23 N3096 §6.8.4; K33 Ch3 public intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01b-control-input-parsing.md",
+        "heading": "CSP03.05 — if/else, switch dan fallthrough"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.06": {
+    "source_pages": [
+      "K23 N3096 §6.8.5–6; loop proof"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01b-control-input-parsing.md",
+        "heading": "CSP03.06 — Loop, break, continue dan invariant"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.07": {
+    "source_pages": [
+      "K23 N3096 §6.8.2–6; cleanup pattern original"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01b-control-input-parsing.md",
+        "heading": "CSP03.07 — Nested loop, early return dan goto cleanup"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP03.08": {
+    "source_pages": [
+      "K23 N3096 §§7.23.7.1–2,7.24.1.7; parser fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch03-01b-control-input-parsing.md",
+        "heading": "CSP03.08 — Input parsing, batas dan kontrak kesalahan"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.01": {
+    "source_pages": [
+      "K23 N3096 §§6.7.6,6.9.1; N1570 §6.7.6.3; K33 Ch7 intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01a-functions-arrays.md",
+        "heading": "CSP04.01 — Deklarasi, definisi dan prototype fungsi"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.02": {
+    "source_pages": [
+      "K23 N3096 §6.5.2.2,6.9.1; pass-by-value"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01a-functions-arrays.md",
+        "heading": "CSP04.02 — Pass-by-value, parameter dan return"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.03": {
+    "source_pages": [
+      "K23 N3096 §§6.2.1–4,6.9.1; recursion"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01a-functions-arrays.md",
+        "heading": "CSP04.03 — Scope, linkage dan recursion"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.04": {
+    "source_pages": [
+      "K23 N3096 §§6.3.2.1,6.5.2.1,6.7.6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01a-functions-arrays.md",
+        "heading": "CSP04.04 — Array, indexing dan batas"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.05": {
+    "source_pages": [
+      "K23 N3096 §§6.3.2.1,6.7.6; N1570 baseline"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01a-functions-arrays.md",
+        "heading": "CSP04.05 — Array parameter, length dan multidimensional array"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.06": {
+    "source_pages": [
+      "K23 N3096 §7.26.2–4,7.26.6.4; K33 Ch6/7 intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01b-strings-api-contract.md",
+        "heading": "CSP04.06 — C string, terminator dan length"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.07": {
+    "source_pages": [
+      "K23 N3096 §§7.26.2–4,7.23.6.5; parsed bounded string"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01b-strings-api-contract.md",
+        "heading": "CSP04.07 — String parsing, copying dan capacity"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.08": {
+    "source_pages": [
+      "K23 N3096 §6.7.2.1 and string functions; original contract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01b-strings-api-contract.md",
+        "heading": "CSP04.08 — Struct awal, output parameter dan API contract"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP04.09": {
+    "source_pages": [
+      "K23 N3096 §7.2/7.26; independent boundary fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch04-01b-strings-api-contract.md",
+        "heading": "CSP04.09 — Test kasus batas dan decomposition fungsi"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.01": {
+    "source_pages": [
+      "K23 N3096 §§6.2.4,6.3.2.1–4; K33 Ch11/12 intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01a-pointers-lifetime.md",
+        "heading": "CSP05.01 — Objek, alamat, pointer dan null pointer"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.02": {
+    "source_pages": [
+      "K23 N3096 §§6.5.6/8/9; pointer arithmetic"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01a-pointers-lifetime.md",
+        "heading": "CSP05.02 — Pointer arithmetic, one-past dan perbandingan"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.03": {
+    "source_pages": [
+      "K23 N3096 §§6.3.2.1,6.5.2,6.7.6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01a-pointers-lifetime.md",
+        "heading": "CSP05.03 — Array decay, pointer to array dan pointer-to-pointer"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.04": {
+    "source_pages": [
+      "K23 N3096 §6.7.3 qualifiers; restrict"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01a-pointers-lifetime.md",
+        "heading": "CSP05.04 — Const, volatile, restrict dan akses"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.05": {
+    "source_pages": [
+      "K23 N3096 §6.2.4 lifetime"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01a-pointers-lifetime.md",
+        "heading": "CSP05.05 — Lifetime, storage duration dan dangling"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.06": {
+    "source_pages": [
+      "K23 N3096 §7.24.3 actual; K33 Ch12 intro"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01b-allocation-safety.md",
+        "heading": "CSP05.06 — malloc/calloc/realloc/free dan ownership"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.07": {
+    "source_pages": [
+      "K23 N3096 §§6.2.6/8,6.5 p6–7 effective type"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01b-allocation-safety.md",
+        "heading": "CSP05.07 — Alignment, padding, object representation dan effective type"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.08": {
+    "source_pages": [
+      "K23 N3096 §§6.5 p6–7,7.26.2.1–3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01b-allocation-safety.md",
+        "heading": "CSP05.08 — Aliasing, memcpy, union dan batas type punning"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.09": {
+    "source_pages": [
+      "K23 N3096 §7.24.3,6.5; checked allocation fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01b-allocation-safety.md",
+        "heading": "CSP05.09 — Buffer bounds, size_t dan checked allocation"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP05.10": {
+    "source_pages": [
+      "K23 N3096 §7.24.3; original failure atomicity"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch05-01b-allocation-safety.md",
+        "heading": "CSP05.10 — Error path, cleanup dan failure atomicity"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.01": {
+    "source_pages": [
+      "K23 N3096 §§6.7.2.1–2,6.5.2.3; aggregate layout"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01a-aggregates-handles.md",
+        "heading": "CSP06.01 — Struct dan layout kontrak"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.02": {
+    "source_pages": [
+      "K23 N3096 §§6.5.2.3,6.7.2.1; tagged variant original"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01a-aggregates-handles.md",
+        "heading": "CSP06.02 — Union, tag dan variant manual"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.03": {
+    "source_pages": [
+      "K23 N3096 §§6.7.2.1–2; C17 baseline N1570"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01a-aggregates-handles.md",
+        "heading": "CSP06.03 — Enum, bit-field dan portabilitas"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.04": {
+    "source_pages": [
+      "K23 N3096 §§6.3.2.3,6.5.2.2; callback"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01a-aggregates-handles.md",
+        "heading": "CSP06.04 — Function pointer dan callback"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.05": {
+    "source_pages": [
+      "K23 N3096 §6.7.2; opaque handle test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01a-aggregates-handles.md",
+        "heading": "CSP06.05 — Opaque type, API handle dan ownership"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.06": {
+    "source_pages": [
+      "K23 N3096 §6.10.4 macro/repeated evaluation actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01b-generic-resource.md",
+        "heading": "CSP06.06 — Preprocessor macro, include guard dan evaluation"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.07": {
+    "source_pages": [
+      "K23 N3096 §§6.5.1.1,6.7.11 actual generic/static assertion"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01b-generic-resource.md",
+        "heading": "CSP06.07 — _Generic, static assert dan type-generic interface"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.08": {
+    "source_pages": [
+      "K23 N3096 §§6.7.9 auto,6.7.2.5 typeof,6.7.1 constexpr,6.3.2.3 nullptr; K33 official notes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01b-generic-resource.md",
+        "heading": "CSP06.08 — C23 nullptr, typeof, auto, constexpr dan attribute"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.09": {
+    "source_pages": [
+      "K23 N3096 §§6.7.6.2 VLA,6.7.2.1p20 FAM actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01b-generic-resource.md",
+        "heading": "CSP06.09 — Flexible array member dan variable-length array"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP06.10": {
+    "source_pages": [
+      "K23 N3096 §§6.2.4,7.24.3; original module lifecycle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch06-01b-generic-resource.md",
+        "heading": "CSP06.10 — Resource lifecycle dan robust module boundary"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.01": {
+    "source_pages": [
+      "K23 N3096 §§5.1.1.2,6.10 actual; K36 GCC14.2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01a-translation-linking.md",
+        "heading": "CSP07.01 — Translation unit, preprocessing dan token"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.02": {
+    "source_pages": [
+      "K35 CSAPP Ch7 main-relo.d/main.c; K36 GNU binutils2.44"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01a-translation-linking.md",
+        "heading": "CSP07.02 — Object file, symbol dan relocation"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.03": {
+    "source_pages": [
+      "K23 N3096 §§6.2.2,6.9.2; C17 fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01a-translation-linking.md",
+        "heading": "CSP07.03 — Linkage, tentative definition dan separate compilation"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.04": {
+    "source_pages": [
+      "K35 CSAPP Ch7 selected actual; K36 GNU ld/loader docs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01a-translation-linking.md",
+        "heading": "CSP07.04 — Static library, shared library dan loader"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.05": {
+    "source_pages": [
+      "K36 GCC14.2/binutils2.44/CMake3.30 actual docs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01a-translation-linking.md",
+        "heading": "CSP07.05 — Build dependency, Make/CMake dan reproducibility"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.06": {
+    "source_pages": [
+      "K23 N3096 pp11/194/672; K36 GCC14.2 Diagnostics/Dialect, Clang18.1.8"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01b-diagnostics-testing.md",
+        "heading": "CSP07.06 — Compiler diagnostics, standard modes dan feature detection"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.07": {
+    "source_pages": [
+      "K36 GCC14.2 debug docs, GDB current trace actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01b-diagnostics-testing.md",
+        "heading": "CSP07.07 — Debug info, debugger dan stack trace"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.08": {
+    "source_pages": [
+      "K36 Clang18.1.8 ASan/UBSan/TSan and GCC14.2 analyzer actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01b-diagnostics-testing.md",
+        "heading": "CSP07.08 — Sanitizer, static analysis dan differential testing"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP07.09": {
+    "source_pages": [
+      "K23 N3096 §7.2; K35 CSAPP vec.c; original tests"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch07-01b-diagnostics-testing.md",
+        "heading": "CSP07.09 — Unit/integration test, assert dan contract"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.01": {
+    "source_pages": [
+      "K23 N3096 as-if and conversions; K19 RV32I; K36 GCC"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01a-isa-abi-layout.md",
+        "heading": "CSP08.01 — Mapping C ke ISA dan as-if rule"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.02": {
+    "source_pages": [
+      "K31 RISC-V psABI v1.0; x86-64 SysV pinned commit730c89b4 Scalar Types/Register Usage/Stack Frame"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01a-isa-abi-layout.md",
+        "heading": "CSP08.02 — Calling convention, register dan stack frame"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.03": {
+    "source_pages": [
+      "K23 N3096 struct layout; K31 and x86-64 SysV pinned Parameter Passing"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01a-isa-abi-layout.md",
+        "heading": "CSP08.03 — ABI, padding, alignment dan interoperability"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.04": {
+    "source_pages": [
+      "K19 RV32I actual; K36 GCC/ABI; marked C17 semantic comparison"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01a-isa-abi-layout.md",
+        "heading": "CSP08.04 — Assembly inspection dan signed/unsigned ops"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.05": {
+    "source_pages": [
+      "K35 CSAPP3e Ch6 mountain.c actual, Ch5 vec.c; K36 GCC14.2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01b-performance-verification.md",
+        "heading": "CSP08.05 — Cache locality, loop stride dan data layout"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.06": {
+    "source_pages": [
+      "K23 N3096 §§5.1.2.3,6.7.3.1; K36 GCC14.2 optimize options/LTO actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01b-performance-verification.md",
+        "heading": "CSP08.06 — Optimization, aliasing, inlining dan LTO"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.07": {
+    "source_pages": [
+      "K23 N3096 §7.29.2.1 clock; K35 mountain.c actual; K36 kernel perf docs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01b-performance-verification.md",
+        "heading": "CSP08.07 — Profiling, timer, warmup dan measurement bias"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.08": {
+    "source_pages": [
+      "K23 N3096 §§6.3.1.1–3,6.5/.7; manual checked/rotate fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01b-performance-verification.md",
+        "heading": "CSP08.08 — Defensive arithmetic, bounds dan portable bit manipulation"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP08.09": {
+    "source_pages": [
+      "K33 Ch16 public intro; K35 mountain.c/vec.c; K36 GCC14.2 optimize options and Linux kernel perf docs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch08-01b-performance-verification.md",
+        "heading": "CSP08.09 — Performance investigation dan reproducible benchmark"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.01": {
+    "source_pages": [
+      "K37 MIT6.006 L1–3 pp1–4/5; K23 original invariant"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01a-search-sort-vector.md",
+        "heading": "CSP09.01 — Algorithm, invariant dan complexity by operation"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.02": {
+    "source_pages": [
+      "K37 MIT6.006 L1–3; K23 §7.24.5.1–2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01a-search-sort-vector.md",
+        "heading": "CSP09.02 — Linear/binary search dan ordered range"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.03": {
+    "source_pages": [
+      "K37 MIT6.006 L1–3 actual sorting; K23 qsort/fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01a-search-sort-vector.md",
+        "heading": "CSP09.03 — Selection, insertion dan merge sort"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.04": {
+    "source_pages": [
+      "K37 MIT6.046J S15 L6 pp3–6; quicksort threeway/randomization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01a-search-sort-vector.md",
+        "heading": "CSP09.04 — Quicksort partition dan worst-case"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.05": {
+    "source_pages": [
+      "K37 MIT6.006 L1–3; K23 §§7.24.3.6–7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01a-search-sort-vector.md",
+        "heading": "CSP09.05 — Dynamic array, amortized growth dan allocation"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.06": {
+    "source_pages": [
+      "K37 MIT6.006 L2/4/6 actual; K23 allocation and lifetime"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01b-structures-graph.md",
+        "heading": "CSP09.06 — Linked list, stack dan queue"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.07": {
+    "source_pages": [
+      "K37 MIT6.006 L8 actual hashing"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01b-structures-graph.md",
+        "heading": "CSP09.07 — Hash table, collision dan load factor"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.08": {
+    "source_pages": [
+      "K37 MIT6.006 L4/6 actual trees and priority"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01b-structures-graph.md",
+        "heading": "CSP09.08 — Binary search tree, heap dan priority queue"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.09": {
+    "source_pages": [
+      "K37 MIT6.006 L9–13 actual BFS/DFS"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01b-structures-graph.md",
+        "heading": "CSP09.09 — Graph representation, BFS dan DFS"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.10": {
+    "source_pages": [
+      "K37 MIT6.006 L9–13 actual shortest paths and DAG"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01b-structures-graph.md",
+        "heading": "CSP09.10 — Shortest path, topological sort dan complexity"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP09.11": {
+    "source_pages": [
+      "K37 L1–13 selected; original independent tests"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch09-01b-structures-graph.md",
+        "heading": "CSP09.11 — Algorithm selection, testing dan error contract"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.01": {
+    "source_pages": [
+      "K34 OSTEP v1.10 Ch4 §§4.1–5, Ch6 §§6.1–3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01a-process-scheduling.md",
+        "heading": "CSP10.01 — OS, kernel, user mode dan system call"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.02": {
+    "source_pages": [
+      "K34 Ch4 §§4.1–5,Ch6 §§6.1–3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01a-process-scheduling.md",
+        "heading": "CSP10.02 — Process, state dan context switch"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.03": {
+    "source_pages": [
+      "K34 Ch5 §§5.1–4; K38 Linux fork/execve/waitpid/_exit actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01a-process-scheduling.md",
+        "heading": "CSP10.03 — fork, exec/wait dan exit status"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.04": {
+    "source_pages": [
+      "K34 Ch7 §§7.1–7.7 actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01a-process-scheduling.md",
+        "heading": "CSP10.04 — Scheduling FIFO, SJF, STCF dan round robin"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.05": {
+    "source_pages": [
+      "K34 Ch8 §§8.1–6 actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01a-process-scheduling.md",
+        "heading": "CSP10.05 — MLFQ, priority, starvation dan fairness"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.06": {
+    "source_pages": [
+      "K34 Ch13,15 actual VM"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01b-memory-lifecycle.md",
+        "heading": "CSP10.06 — Virtual memory, address space dan protection"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.07": {
+    "source_pages": [
+      "K34 Ch16,18,19 actual segmentation/paging/TLB"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01b-memory-lifecycle.md",
+        "heading": "CSP10.07 — Segmentation, paging dan TLB model"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.08": {
+    "source_pages": [
+      "K34 Ch21,22 actual replacement/swapping"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01b-memory-lifecycle.md",
+        "heading": "CSP10.08 — Demand paging, replacement dan swapping"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.09": {
+    "source_pages": [
+      "K34 Ch13/18/21; K38 Linux mmap/munmap actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01b-memory-lifecycle.md",
+        "heading": "CSP10.09 — mmap/munmap, copy-on-write dan allocator boundary"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP10.10": {
+    "source_pages": [
+      "K38 Linux sigaction/sigprocmask/fork/wait actual; K34 Ch5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch10-01b-memory-lifecycle.md",
+        "heading": "CSP10.10 — Signals, process lifecycle dan resource cleanup"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.01": {
+    "source_pages": [
+      "K23 N3096 §7.23; K34 Ch39/40 actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01a-file-storage.md",
+        "heading": "CSP11.01 — File descriptor, stream dan buffering"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.02": {
+    "source_pages": [
+      "K38 Linux man-pages6.20 open/read/write/close actual; K34 Ch39"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01a-file-storage.md",
+        "heading": "CSP11.02 — open/read/write/close dan short I/O"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.03": {
+    "source_pages": [
+      "K38 Linux man-pages6.20 read/write/close actual EINTR boundary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01a-file-storage.md",
+        "heading": "CSP11.03 — errno, EINTR, partial write dan cleanup"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.04": {
+    "source_pages": [
+      "K38 Linux man-pages6.20 lseek; K34 Ch39"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01a-file-storage.md",
+        "heading": "CSP11.04 — Seek, metadata, directory dan permission"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.05": {
+    "source_pages": [
+      "K34 OSTEP Ch39/40 actual inode/filesystem"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01a-file-storage.md",
+        "heading": "CSP11.05 — File-system layout, inode dan persistence"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.06": {
+    "source_pages": [
+      "K34 Ch42 actual; K38 Linux fsync/rename actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01b-durable-ipc-format.md",
+        "heading": "CSP11.06 — Cache, fsync, crash consistency dan atomic rename"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.07": {
+    "source_pages": [
+      "K38 Linux pipe actual; local fork/pipe fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01b-durable-ipc-format.md",
+        "heading": "CSP11.07 — Pipe, redirection dan bounded IPC"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.08": {
+    "source_pages": [
+      "K38 Linux man-pages6.20 tcp/udp actual; framing model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01b-durable-ipc-format.md",
+        "heading": "CSP11.08 — TCP/UDP, socket API dan framing"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.09": {
+    "source_pages": [
+      "K23 N3096 byte/stdio; original serialization fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01b-durable-ipc-format.md",
+        "heading": "CSP11.09 — Robust serialization dan endian-safe I/O"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP11.10": {
+    "source_pages": [
+      "K34 storage chapters; original fixture/diagnostics"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch11-01b-durable-ipc-format.md",
+        "heading": "CSP11.10 — Logging, diagnostics dan reproducible file-format tests"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.01": {
+    "source_pages": [
+      "K34 OSTEP Ch26 actual; K23 N3096 §5.1.2.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01a-thread-coordination.md",
+        "heading": "CSP12.01 — Thread, shared memory dan race"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.02": {
+    "source_pages": [
+      "K34 Ch28 actual; K23 threads/atomic contracts"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01a-thread-coordination.md",
+        "heading": "CSP12.02 — Mutex, critical section dan invariant"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.03": {
+    "source_pages": [
+      "K34 Ch30 actual predicate"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01a-thread-coordination.md",
+        "heading": "CSP12.03 — Condition variable, predicate dan spurious wakeup"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.04": {
+    "source_pages": [
+      "K34 Ch31 actual semaphore"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01a-thread-coordination.md",
+        "heading": "CSP12.04 — Semaphore, bounded buffer dan producer-consumer"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.05": {
+    "source_pages": [
+      "K34 Ch32 actual deadlock"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01a-thread-coordination.md",
+        "heading": "CSP12.05 — Deadlock, livelock dan lock order"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.06": {
+    "source_pages": [
+      "K23 N3096 §5.1.2.4 and stdatomic; K34 concurrency"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01b-memory-order-lifetime.md",
+        "heading": "CSP12.06 — Atomic object, RMW dan data-race freedom"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.07": {
+    "source_pages": [
+      "K23 N3096 stdatomic actual memory order"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01b-memory-order-lifetime.md",
+        "heading": "CSP12.07 — Memory ordering relaxed/acquire/release/seq_cst"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.08": {
+    "source_pages": [
+      "K23 N3096 §5.1.2.4 actual happens-before"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01b-memory-order-lifetime.md",
+        "heading": "CSP12.08 — Happens-before, publication dan litmus model"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.09": {
+    "source_pages": [
+      "K34 concurrency; K38 pthread lifecycle actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01b-memory-order-lifetime.md",
+        "heading": "CSP12.09 — Thread lifetime, cancellation dan ownership"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP12.10": {
+    "source_pages": [
+      "K36 Clang TSan docs; K34 Ch32; concurrency test boundary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch12-01b-memory-order-lifetime.md",
+        "heading": "CSP12.10 — Concurrent testing, TSan limitation dan liveness"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP13.01": {
+    "source_pages": [
+      "K23 N3096 §§6.3.1.3,6.5,7.22; original 7-byte record format"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch13-01a-record-library.md",
+        "heading": "CSP13.01 — Spesifikasi format dan API yang dapat diaudit"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP13.02": {
+    "source_pages": [
+      "K23 N3096 §§7.24.3,6.3.1.3; marked original C17 record library"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch13-01a-record-library.md",
+        "heading": "CSP13.02 — Implementasi C17, ownership dan kontrak kegagalan"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP13.03": {
+    "source_pages": [
+      "K23 N3096 §7.23; K34 OSTEP Ch39 actual, original stream boundary test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch13-01a-record-library.md",
+        "heading": "CSP13.03 — Berkas, buffering dan batas persistensi"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP13.04": {
+    "source_pages": [
+      "K34 OSTEP Ch26 actual, K35 selected official resources; original evidence ledger"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch13-01a-record-library.md",
+        "heading": "CSP13.04 — Concurrency, benchmark dan ledger pengujian"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  },
+  "CSP13.05": {
+    "source_pages": [
+      "Synthesized CSP01–13 actual locators K23,K33–K38; original evaluation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/c-basic-to-systems-programming/ch13-01b-final-assessment.md",
+        "heading": "CSP13.05 — Evaluasi akhir C Basic hingga Systems Programming"
+      }
+    ],
+    "audit": "Kontrak, definisi, derivasi, contoh dan latihan orisinal ditinjau; fixture bertanda pada chapter terkait harus lulus gate GCC/Clang. Potongan ilustratif, C23 dan benchmark yang tidak dieksekusi tidak diklaim lulus runtime."
+  }
+}

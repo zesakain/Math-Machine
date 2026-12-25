@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika, Principles of Computation dan Representation of Information & Discrete Mathematics selesai sesuai peta. Fase komputasi berlanjut dari transistor ke arsitektur komputer.*
+*Lima domain matematika, PCO, RDI dan TCA selesai sesuai peta. Fase komputasi berlanjut dari C dasar ke pemrograman sistem.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -243187,6 +243187,10488 @@ Target penguasaan: minimal 160/200, minimal 7/10 pada tiap kelompok dasar, dan m
 - K19 [RISC-V 20240411 RV32I](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), spesifikasi primer untuk perbandingan batas ISA; MM8 tidak kompatibel dengan RISC-V.
 
 Validasi model dilakukan dalam JavaScript V8 yang tersedia: seluruh 256 pilihan input, enam fault dan dua properti wrap/HALT. Perintah reproduksi diberikan; tidak ada klaim versi Node tertentu, implementasi RTL/FPGA, hasil timing, atau pengukuran perangkat nyata. Cakupan materi dan kunci bukan pengganti pembuktian hardware.
+
+## C Basic to Systems Programming
+
+[Peta domain](books/c-basic-to-systems-programming/README.md)
+
+### Bab 1.1 A — Program C pertama dan kontrak eksekusi
+
+Kita telah membangun gambaran komputer dari transistor sampai instruksi. Sekarang kita menggunakan bahasa yang dapat mendeskripsikan pekerjaan secara lebih ringkas daripada deretan instruksi mesin.
+
+Di bagian ini kita memakai C sebagai bahasa pemrograman sistem. Penggunaan pertama akan sederhana: program menghitung jumlah beberapa bilangan, memeriksa hasil, lalu mengakhiri eksekusi. Jangan khawatir jika sintaks baru terlihat asing; setiap bagian akan dijelaskan.
+
+#### CSP01.01 — Program, bahasa sumber dan implementasi C
+
+Program adalah deskripsi pekerjaan yang dapat diinterpretasikan oleh mesin melalui aturan yang disepakati. Bahasa sumber adalah notasi yang dibaca manusia dan alat penerjemah.
+
+C dikembangkan dari keluarga bahasa B/BCPL pada awal 1970-an; nama C mengikuti nama B. Dennis Ritchie menjelaskan hubungan bahasa dan pengembangan Unix dalam [artikel sejarah asli](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html). Sejarah ini memberikan alasan mengapa C dekat dengan sistem, tetapi tidak berarti semua program C harus menggunakan Unix.
+
+Bahasa C bukan compiler tertentu. GCC, Clang, dan implementasi lain menyediakan aturan dan fasilitas untuk menerjemahkan dan menjalankan program C pada lingkungan yang dipilih.
+
+Kita akan memakai subset ISO C17 sebagai basis contoh portabel yang dapat diuji. Fitur C23 akan diperkenalkan secara eksplisit, bukan dicampur diam-diam sehingga contoh hanya bekerja pada satu compiler.
+
+C17 mengacu edisi ISO/IEC 9899:2018; C23 mengacu edisi yang terbit sebagai ISO/IEC 9899:2024. Draf N1570 merupakan dokumen publik pra-C11, N3096 merupakan draf 1 April 2023 sebelum final C23, dan N3220 merupakan draf awal sesudah siklus C23. Kita menyebut versi sumber sesuai dokumen, bukan menyamakan seluruh draf dengan dokumen ISO final.
+
+**Epistemologi.** Ada tiga lapisan yang dapat ditanya. Pertama, apakah suatu konstruksi memiliki arti menurut bahasa? Kedua, apakah implementasi menyediakan semua fitur yang dibutuhkan? Ketiga, apakah program bekerja pada lingkungan nyata yang dimaksud? Kompilasi berhasil hanya menjawab sebagian pertanyaan itu.
+
+#### CSP01.02 — Source file, compiler, executable dan proses
+
+Compiler berarti alat yang menerjemahkan suatu program dalam bahasa sumber ke representasi lain, sering kali kode target. Proses build C umum terdiri atas preprocessing, kompilasi, assembly dan linking. Ini pembagian praktis; implementasi dapat menggabungkan fase.
+
+Berkas sumber biasanya memakai ekstensi .c. Header biasanya .h. Ekstensi adalah konvensi tooling, bukan sifat matematis teks.
+
+Pada sistem yang menyediakan GCC, contoh langkah:
+
+```sh
+cc -std=c17 -Wall -Wextra -Wpedantic -g hello.c -o hello
+./hello
+```
+
+Perintah shell ini bukan sintaks C. Opsi -std memilih mode bahasa, -Wall/-Wextra/-Wpedantic meminta diagnostik, -g meminta debug information, -o menentukan nama keluaran. Bentuk perintah bergantung compiler serta sistem operasi. Pada Windows, program dapat bernama hello.exe dan cara menjalankannya berbeda. Jangan menganggap perintah Linux selalu berlaku.
+
+*Executable* adalah berkas yang dapat dimuat lingkungan target. *Process* adalah instans program yang berjalan dengan state, resource dan lingkungan eksekusi. Dua proses dapat menjalankan executable sama tetapi mempunyai state berbeda.
+
+Contoh perintah di atas belum menyatakan executable dapat berjalan di arsitektur lain, OS lain, atau dengan library yang berbeda.
+
+#### CSP01.03 — main, header, statement dan return
+
+Simpan contoh berikut sebagai hello.c. Ini program lengkap. Marker HTML sebelum kode menandai contoh yang akan diperiksa oleh CI proyek dengan compiler C17, bukan menandai kode yang harus disalin.
+
+<!-- c17-test: hello-contract -->
+```c
+#include <assert.h>
+#include <stdio.h>
+
+int main(void)
+{
+    int count = 3;
+    int total = count + 4;
+    assert(total == 7);
+    if (printf("total = %d\n", total) < 0) {
+        return 1;
+    }
+    return 0;
+}
+```
+
+Baca baris demi baris:
+
+1. `#include <assert.h>` dan `#include <stdio.h>` meminta deklarasi dan fasilitas header terkait. Preprocessor mengolah direktif sebelum bagian translasi berikutnya.
+2. `int main(void)` mendefinisikan fungsi main dengan hasil tipe int, tanpa parameter. Ini salah satu bentuk main yang dapat digunakan pada lingkungan hosted.
+3. Kurung kurawal membentuk badan fungsi.
+4. Baris count mendefinisikan objek bertipe int dan memberi nilai awal 3.
+5. Baris total menghitung 3+4 lalu memberi nilai awal 7 pada objek baru.
+6. Assert memeriksa bahwa total bernilai 7 saat pemeriksaan aktif. Ia bukan pengganti validasi input program produksi.
+7. printf menerima format dan nilai, mencoba menulis ke standard output. Hasil negatif menandakan kesalahan output menurut kontraknya. Kita mengembalikan status gagal bila hal itu terjadi.
+8. Return 0 mengakhiri pemanggilan awal main dengan status keberhasilan pada lingkungan hosted.
+
+Output biasa di lingkungan yang berhasil:
+
+```text
+total = 7
+```
+
+C membedakan huruf besar dan kecil; Count bukan count. Tanda titik koma menutup beberapa bentuk statement/declaration. Titik koma setelah badan definisi fungsi tidak dibutuhkan.
+
+**Catatan.** Dalam lingkungan freestanding, entry point dan fasilitas library yang tersedia dapat berbeda. Program firmware tidak harus menyediakan printf. Kita tidak menyatakan contoh hosted ini berjalan pada setiap mikrokontroler.
+
+#### CSP01.04 — Token, identifier, literal dan struktur sintaks
+
+*Syntax* berasal dari gagasan menyusun bersama. Sintaks menentukan bentuk kalimat yang dapat dipahami bahasa. *Semantics* berarti makna: apa yang terjadi ketika konstruksi sah dievaluasi.
+
+*Token* adalah satuan leksikal yang dikenali grammar. Dalam pernyataan:
+
+```c
+int coins = 5 + 2;
+```
+
+token-nya antara lain keyword int, identifier coins, punctuator =, integer constant 5, operator +, integer constant 2, dan ;.
+
+*Identifier* adalah nama yang mengidentifikasi entitas, misalnya objek atau fungsi. Tidak setiap kata dapat menjadi identifier: keyword int, return, if memiliki peran bahasa sendiri.
+
+*Literal* dalam pemakaian pengajaran berarti notasi langsung bagi nilai, misalnya 5, 2.5 atau string "halo". Grammar C membedakan constants dan string literals; istilah literal digunakan secara praktis, bukan menyamakan kedua kategori.
+
+Tanda kutip tunggal dan ganda berbeda:
+
+- 'A' adalah character constant biasa, bertipe int pada C.
+- "A" adalah string literal yang membentuk array karakter berisi A dan terminator nol dalam model C.
+- A tanpa kutip merupakan identifier.
+
+Komentar dapat menjelaskan maksud, tetapi tidak mengubah fungsi program setelah diproses sesuai aturan bahasa. Jangan memakai komentar untuk menyembunyikan masalah logika.
+
+Syntax yang sah belum menjamin program menghitung tujuan benar. Misalnya program total = 3-4; sah jika tipe cocok, tetapi bukan jawaban jumlah 3+4. Kebenaran perlu kontrak.
+
+#### Latihan berjenjang
+
+1. Jika count=1 dan total=count+2, hitung total yang diharapkan.
+2. Jika count=3 dan total=count+5, hitung total yang diharapkan.
+3. Jika count=7 dan total=count+4, hitung total yang diharapkan.
+4. Jika count=12 dan total=count+8, hitung total yang diharapkan.
+5. Jika count=0 dan total=count+9, hitung total yang diharapkan.
+6. Jika count=15 dan total=count+3, hitung total yang diharapkan.
+7. Jika count=8 dan total=count+11, hitung total yang diharapkan.
+8. Jika count=14 dan total=count+2, hitung total yang diharapkan.
+9. Jika count=5 dan total=count+6, hitung total yang diharapkan.
+10. Jika count=19 dan total=count+2, hitung total yang diharapkan.
+11. Klasifikasikan token `int`.
+12. Klasifikasikan token `total`.
+13. Klasifikasikan token `7`.
+14. Klasifikasikan token `return`.
+15. Klasifikasikan token `=`.
+16. Klasifikasikan token `;`.
+17. Klasifikasikan token `"A"`.
+18. Klasifikasikan token `'A'`.
+19. Klasifikasikan token `main`.
+20. Klasifikasikan token `printf`.
+21. Apa beda compiler dan bahasa C?
+22. Apakah .c merupakan bagian dari grammar bahasa?
+23. Apa beda executable dan process?
+24. Mengapa main void pada contoh tidak berarti hasil void?
+25. Apa peran #include?
+26. Mengapa printf memakai %d untuk total int?
+27. Apa arti status return 0?
+28. Apakah C freestanding pasti punya printf?
+29. Apa beda syntax dan semantics?
+30. Apa beda nama count dan Count?
+31. Apa beda 'A' dan "A"?
+32. Mengapa status error printf diperiksa?
+33. Apakah assert selalu aktif?
+34. Apa tujuan -std=c17?
+35. Apa tujuan -g?
+36. Apa fungsi -o hello?
+37. Apakah main suatu program berarti CPU langsung mulai dari alamat fungsi itu?
+38. Apakah kompilasi menjamin program benar?
+39. Apakah contoh shell Linux pasti berjalan sama di Windows?
+40. Apakah C23 adalah versi compiler?
+
+#### Pembahasan latihan
+
+1. 3. Ini penjumlahan dua int kecil yang muat.
+2. 8. Ini penjumlahan dua int kecil yang muat.
+3. 11. Ini penjumlahan dua int kecil yang muat.
+4. 20. Ini penjumlahan dua int kecil yang muat.
+5. 9. Ini penjumlahan dua int kecil yang muat.
+6. 18. Ini penjumlahan dua int kecil yang muat.
+7. 19. Ini penjumlahan dua int kecil yang muat.
+8. 16. Ini penjumlahan dua int kecil yang muat.
+9. 11. Ini penjumlahan dua int kecil yang muat.
+10. 21. Ini penjumlahan dua int kecil yang muat.
+11. keyword.
+12. identifier.
+13. integer constant.
+14. keyword.
+15. punctuator/operator assignment.
+16. punctuator.
+17. string literal.
+18. character constant.
+19. identifier.
+20. identifier nama fungsi library.
+21. Bahasa menetapkan aturan; compiler adalah salah satu implementasi penerjemah.
+22. Tidak, ekstensi file konvensi tooling.
+23. Executable berkas; process instans eksekusi dengan state dan resource.
+24. Pada int main(void), void di daftar parameter berarti tanpa parameter; hasilnya int.
+25. Memproses header sehingga fasilitas deklarasinya tersedia.
+26. Format ini meminta argumen int sesuai kontrak formatted output.
+27. Keberhasilan pemanggilan awal main pada hosted.
+28. Tidak; fasilitas bergantung implementasi dan persyaratan standar yang berlaku.
+29. Bentuk program vs makna/behavior.
+30. Identifier berbeda karena case-sensitive.
+31. Character constant int vs array karakter string dengan terminator.
+32. Agar program membedakan kegagalan output dari keberhasilan.
+33. Tidak jika NDEBUG didefinisikan; jangan mengandalkannya untuk validasi input.
+34. Memilih mode bahasa dari compiler yang mendukung opsi itu.
+35. Meminta debug info; bukan jaminan program bebas bug.
+36. Menentukan output file pada compiler yang memakai konvensi opsi tersebut.
+37. Tidak harus. Lingkungan/runtime menyediakan startup dan memanggil main.
+38. Tidak, banyak kesalahan logika valid secara bahasa.
+39. Tidak; tool, executable suffix dan shell berbeda.
+40. Tidak, merupakan revisi standar C. Dukungan compiler perlu diperiksa.
+
+#### Evaluasi mandiri
+
+1. Baca program hello di atas, sebutkan nilai count, total dan status normal.
+2. Jika printf melaporkan hasil negatif, apa yang dilakukan kode?
+3. Klasifikasikan int value = 4; dari bentuk dan makna.
+4. Sebutkan alur source hingga executable.
+5. Mengapa hosted/freestanding harus dibedakan?
+6. Bagaimana membuktikan penerjemahan dan perilaku contoh?
+7. Jelaskan beda C17 dan N1570.
+8. Tulis tujuan dari kode sebelum menulis kode untuk jumlah 4 dan 8.
+9. Apa kelemahan memeriksa program hanya dengan membaca syntax?
+10. Jelaskan alasan memisahkan contoh runnable dan potongan ilustratif.
+
+#### Pembahasan evaluasi
+
+1. count 3, total 7, status 0 bila printf berhasil.
+2. Return 1 melalui cabang if, bukan mengklaim sukses.
+3. Token int, identifier value, =, constant4, ;. Definisikan objek int dengan nilai awal 4.
+4. Preprocess, compile, assemble, link dalam model toolchain umum; implementasi dapat menggabungkan tahap.
+5. Kontrak startup dan library berbeda; printf/main hosted bukan asumsi universal.
+6. Jalankan compiler dengan flags yang tercatat, jalankan executable dan cek expected output/assert. Ini bukti kasus tertentu, bukan semua program.
+7. C17 revisi ISO 2018, N1570 draf 2011; banyak aturan dasar sama tetapi bukan dokumen final sama.
+8. Terima dua nilai int kecil, program menghasilkan 12 dan status sukses bila output berhasil.
+9. Syntax bukan spesifikasi tujuan, tidak menjamin area batas atau operasi valid pada semua input.
+10. Runnable memiliki program lengkap dan gate yang dapat dieksekusi; potongan perlu konteks sehingga tidak boleh mengklaim hasil runtime penuh.
+
+Target 24/30; tiga poin per soal untuk kontrak, langkah, dan interpretasi. Jangan melompati pengetahuan syntax/semantics.
+
+#### Kredit sumber
+
+- K23 WG14 [N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §§5.1.1.2–3,5.1.2.1–3 actual pp10–13; §6.4 lexical elements, §6.7 deklarasi. [N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) versi draf C11; [N2310](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2310.pdf) diff dari ISO C17; [N3220](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf) draf awal C2y sesudah C23. Versi berbeda dicatat; tidak mengklaim seluruh dokumen norma dibaca.
+- K33 Jens Gustedt Modern C3, [author's official C23 page](https://gustedt.gitlabpages.inria.fr/modern-c/) actual, [publisher Ch2 public introduction](https://livebook.manning.com/book/modern-c-third-edition/chapter-2) actual struktur dan syntax/semantics. HAL full PDF mengembalikan Access Denied; tidak mengklaim membaca seluruh buku. K&R full tidak tersedia. Contoh kode dan soal original; program bermarker menjadi bagian gate CI, status dan compiler exact dilaporkan oleh hasil gate.
+
+### Bab 1.1 B — Nilai, state dan cara memeriksa program
+
+Program pertama kita mencetak satu hasil. Sekarang kita belajar membaca perubahan state secara bertahap dan membedakan keluaran yang terlihat dari kebenaran seluruh perhitungan.
+
+#### CSP01.05 — Objek, nilai, deklarasi dan assignment
+
+Dalam C, objek adalah area penyimpanan yang dapat mewakili nilai. Ini bukan pengertian class/object dari C++.
+
+Deklarasi memberi informasi nama dan tipe. Definisi objek menyediakan objek sesuai aturan penyimpanan. Inisialisasi memberi nilai awal, sedangkan assignment mengubah nilai objek setelah terbentuk.
+
+Potongan berikut hanya ilustrasi di dalam badan fungsi, bukan program lengkap:
+
+```c
+int energy = 12;
+energy = 15;
+int duplicate = energy;
+energy = 8;
+```
+
+Setelah langkah pertama energy bernilai 12. Setelah assignment, energy 15. Setelah duplicate diinisialisasi, duplicate 15. Mengubah energy menjadi 8 tidak otomatis mengubah duplicate; keduanya objek terpisah.
+
+| Tahap | energy | duplicate |
+|---|---:|---:|
+| awal | 12 | belum dibuat |
+| assignment pertama | 15 | belum dibuat |
+| inisialisasi duplicate | 15 | 15 |
+| assignment akhir | 8 | 15 |
+
+Tanda = di C adalah assignment dalam ekspresi, bukan persamaan aljabar yang berlaku dua arah. Tanda == digunakan untuk membandingkan kesamaan nilai.
+
+Objek lokal tanpa inisialisasi tidak boleh langsung dianggap nol. Kita akan mempelajari storage duration dan detail nilai indeterminate lebih lanjut; untuk sekarang, beri nilai eksplisit sebelum membaca.
+
+#### CSP01.06 — Format output, tipe argumen dan status I/O
+
+Formatted output berarti penulisan teks dengan pola format. Fungsi printf mengambil format, lalu argumen yang diperlukan. Format literal memuat karakter biasa dan penanda konversi.
+
+Contoh potongan ilustratif:
+
+```c
+int pieces = 7;
+unsigned int capacity = 12u;
+double ratio = 0.5;
+printf("pieces=%d capacity=%u ratio=%.2f\n",
+       pieces, capacity, ratio);
+```
+
+%d digunakan untuk int, %u untuk unsigned int, %f untuk double pada printf. Penanda .2 memilih dua digit setelah titik desimal untuk konversi f dalam locale yang sesuai. Jangan menukar aturan printf dan scanf; keduanya memiliki kontrak berbeda.
+
+Untuk menghasilkan satu persen literal pada printf, gunakan %% dalam string format.
+
+Nilai kembalian printf biasa adalah banyaknya karakter yang berhasil ditransmisikan jika sukses, atau negatif jika terjadi kesalahan output/encoding sesuai kontrak. Buffering dapat menunda kesalahan lebih lanjut sampai flush/close; memeriksa status satu pemanggilan bukan jaminan persistensi.
+
+##### Format string sebagai data
+
+Jangan mengirim string dari pengguna langsung sebagai format. Gunakan format tetap, misalnya printf("%s", message), setelah memastikan message merupakan string yang memenuhi kontrak akses. Dalam bab lanjutan kita akan membahas kapasitas, terminator dan parsing. Ini kebiasaan defensif, bukan eksploitasi.
+
+#### CSP01.07 — Spesifikasi, assertion dan invariant pertama
+
+*Specification* adalah pernyataan perilaku yang diharapkan. *Assertion* adalah pernyataan yang harus benar pada titik tertentu. *Invariant* berarti kondisi yang tetap benar sepanjang langkah yang ditentukan.
+
+Contoh program memiliki saldo awal 20 dan pengeluaran kecil berturut-turut 4 dan 5. Spesifikasi: setelah dua pengeluaran, saldo harus 11. Kita bisa mencatat state:
+
+```math
+b_0=20,\quad b_1=20-4=16,\quad b_2=16-5=11.
+```
+
+Kondisi nonnegatif berlaku pada jejak ini, karena tiap pengeluaran tidak melampaui saldo sebelumnya.
+
+Program lengkap berikut ditandai untuk gate C17. Kita menguji nilai yang dihitung dengan oracle yang berbeda ekspresi: jumlah pengeluaran + saldo akhir sama dengan saldo awal.
+
+<!-- c17-test: state-invariant -->
+```c
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    const int initial = 20;
+    int balance = initial;
+    int spent = 0;
+
+    balance -= 4;
+    spent += 4;
+    assert(balance + spent == initial);
+    balance -= 5;
+    spent += 5;
+    assert(balance >= 0);
+    assert(balance == 11);
+    assert(balance + spent == initial);
+
+    char text[32];
+    int result = snprintf(text, sizeof text, "balance=%d", balance);
+    assert(result >= 0);
+    assert((size_t)result < sizeof text);
+    assert(strcmp(text, "balance=11") == 0);
+    return 0;
+}
+```
+
+Di sini snprintf menulis paling banyak ukuran buffer yang diberikan, termasuk terminator jika kapasitas memungkinkan. Nilai return menunjukkan panjang yang akan ditulis tanpa terminator jika tidak terbatas, atau error negatif. Karena kita mengecek tanda negatif lebih dahulu, konversi ke size_t tidak keliru mengubah nilai negatif menjadi unsigned besar. Angka 32 adalah kapasitas dalam byte C, bukan jumlah karakter Unicode.
+
+Kode tersebut memeriksa satu jejak. Overflow int tidak terjadi karena semua nilai kecil. Untuk input bebas, kita perlu pemeriksaan tambahan. Assertion tidak hilang dari konsep matematika hanya karena macro assert dapat dimatikan; tetapi sebagai alat runtime, assert bergantung konfigurasi NDEBUG.
+
+#### CSP01.08 — Diagnostik, undefined dan pengujian yang jujur
+
+*Diagnostic* adalah pesan yang dibuat implementasi saat mendeteksi masalah tertentu. Standar menetapkan kebutuhan diagnostik pada pelanggaran syntax/constraint tertentu. Compiler tetap dapat menghasilkan executable setelah diagnostik, bergantung pilihan/tool.
+
+*Undefined behavior* berarti bahasa tidak menetapkan persyaratan terhadap perilaku sebuah eksekusi yang melakukan operasi tersebut. Ini bukan sinonim pasti crash. Suatu tes mungkin tampak berhasil, namun hasil itu tidak memberikan jaminan portable.
+
+*Implementation-defined behavior* adalah pilihan yang ditentukan dan didokumentasikan implementasi. *Unspecified behavior* memungkinkan lebih dari satu kemungkinan tanpa kewajiban mendokumentasikan pilihan tertentu untuk setiap kasus. Jangan menyempitkannya menjadi UB.
+
+Sebagai contoh, plain char signed atau unsigned bergantung implementasi. Hal ini berbeda dari akses di luar array yang tidak sah. Kita belum perlu menulis contoh UB untuk menjalankannya, karena tidak dapat dijadikan oracle hasil tertentu.
+
+Prosedur awal debug:
+1. Baca pesan pertama compiler dan lokasi tepat.
+2. Kurangi ke contoh yang lebih sempit.
+3. Nyatakan input, precondition, expected output.
+4. Periksa apakah operasi sah menurut bahasa.
+5. Jalankan tes dengan toolchain dan konfigurasi yang tercatat.
+6. Jika hasil berbeda, laporkan selisih dan batas, lalu perbaiki sumber.
+
+Suatu kode lengkap bermarker di buku ini menjadi bahan gate yang benar-benar dicompile dan dieksekusi dalam runner CI. Potongan tanpa marker adalah ilustrasi; jangan menyimpulkan semua potongan memperoleh pengujian sama.
+
+#### Latihan berjenjang
+
+1. Objek a diinisialisasi 3, b diinisialisasi 7, lalu a=5. Berapa nilai a,b?
+2. Objek a diinisialisasi 4, b diinisialisasi 2, lalu a=8. Berapa nilai a,b?
+3. Objek a diinisialisasi 11, b diinisialisasi 9, lalu a=1. Berapa nilai a,b?
+4. Objek a diinisialisasi 8, b diinisialisasi 5, lalu a=0. Berapa nilai a,b?
+5. Objek a diinisialisasi 0, b diinisialisasi 2, lalu a=3. Berapa nilai a,b?
+6. Objek a diinisialisasi 5, b diinisialisasi 5, lalu a=7. Berapa nilai a,b?
+7. Objek a diinisialisasi 9, b diinisialisasi 2, lalu a=4. Berapa nilai a,b?
+8. Objek a diinisialisasi 10, b diinisialisasi 1, lalu a=8. Berapa nilai a,b?
+9. Objek a diinisialisasi 12, b diinisialisasi 4, lalu a=6. Berapa nilai a,b?
+10. Objek a diinisialisasi 6, b diinisialisasi 0, lalu a=2. Berapa nilai a,b?
+11. Saldo awal 14, keluarkan 2, kemudian 5. Hitung saldo akhir dan invariant jumlah.
+12. Saldo awal 20, keluarkan 4, kemudian 8. Hitung saldo akhir dan invariant jumlah.
+13. Saldo awal 25, keluarkan 0, kemudian 15. Hitung saldo akhir dan invariant jumlah.
+14. Saldo awal 8, keluarkan 3, kemudian 1. Hitung saldo akhir dan invariant jumlah.
+15. Saldo awal 50, keluarkan 5, kemudian 7. Hitung saldo akhir dan invariant jumlah.
+16. Saldo awal 100, keluarkan 21, kemudian 11. Hitung saldo akhir dan invariant jumlah.
+17. Saldo awal 13, keluarkan 4, kemudian 7. Hitung saldo akhir dan invariant jumlah.
+18. Saldo awal 12, keluarkan 0, kemudian 0. Hitung saldo akhir dan invariant jumlah.
+19. Saldo awal 16, keluarkan 9, kemudian 4. Hitung saldo akhir dan invariant jumlah.
+20. Saldo awal 18, keluarkan 8, kemudian 10. Hitung saldo akhir dan invariant jumlah.
+21. Apa beda deklarasi dan assignment?
+22. Apa beda initialization dan assignment?
+23. Apakah int lokal tanpa initializer otomatis nol?
+24. Apa beda = dan ==?
+25. Format printf int?
+26. Format printf unsigned int?
+27. Format printf double?
+28. Bagaimana mencetak persen literal?
+29. Apa risiko format berasal langsung dari data pengguna?
+30. Apa arti return printf negatif?
+31. Apa beda snprintf kapasitas dengan hasil yang akan ditulis?
+32. Apa itu invariant?
+33. Apakah assert aktif dengan NDEBUG?
+34. Apakah lulus satu assert membuktikan semua input?
+35. Apa arti undefined behavior?
+36. Apa itu implementation-defined?
+37. Apa itu unspecified?
+38. Apakah compiler harus menghasilkan pesan pada setiap UB runtime?
+39. Apa itu expected output?
+40. Apa beda ilustrasi dan test runnable?
+
+#### Pembahasan latihan
+
+1. a=5, b=7; assignment tidak mengubah objek b.
+2. a=8, b=2; assignment tidak mengubah objek b.
+3. a=1, b=9; assignment tidak mengubah objek b.
+4. a=0, b=5; assignment tidak mengubah objek b.
+5. a=3, b=2; assignment tidak mengubah objek b.
+6. a=7, b=5; assignment tidak mengubah objek b.
+7. a=4, b=2; assignment tidak mengubah objek b.
+8. a=8, b=1; assignment tidak mengubah objek b.
+9. a=6, b=4; assignment tidak mengubah objek b.
+10. a=2, b=0; assignment tidak mengubah objek b.
+11. Saldo 7, pengeluaran 7, jumlah tetap 14.
+12. Saldo 8, pengeluaran 12, jumlah tetap 20.
+13. Saldo 10, pengeluaran 15, jumlah tetap 25.
+14. Saldo 4, pengeluaran 4, jumlah tetap 8.
+15. Saldo 38, pengeluaran 12, jumlah tetap 50.
+16. Saldo 68, pengeluaran 32, jumlah tetap 100.
+17. Saldo 2, pengeluaran 11, jumlah tetap 13.
+18. Saldo 12, pengeluaran 0, jumlah tetap 12.
+19. Saldo 3, pengeluaran 13, jumlah tetap 16.
+20. Saldo 0, pengeluaran 18, jumlah tetap 18.
+21. Deklarasi memperkenalkan informasi entitas; assignment menulis nilai objek setelah terbentuk.
+22. Initialization menetapkan nilai awal saat objek dibentuk, assignment mengubah nilai kemudian.
+23. Tidak untuk objek otomatis biasa.
+24. Assignment dan perbandingan kesamaan.
+25. %d.
+26. %u.
+27. %f (untuk desimal bentuk f; konversi lain juga tersedia).
+28. %% pada format.
+29. Karakter % dapat ditafsirkan sebagai penanda konversi, tidak sesuai argumen. Gunakan format tetap.
+30. Kesalahan output/encoding dalam kontrak pemanggilan.
+31. Kapasitas membatasi hasil fisik; return sukses menyatakan jumlah yang akan ditulis tanpa terminator.
+32. Kondisi yang tetap benar sepanjang langkah tertentu.
+33. Tidak untuk macro assert standar.
+34. Tidak, hanya kondisi pada eksekusi itu.
+35. Bahasa tidak menetapkan persyaratan behavior pada operasi tersebut.
+36. Pilihan implementasi yang harus didokumentasikan sesuai standar.
+37. Standar memberi kemungkinan yang diizinkan tanpa wajib mendokumentasikan pilihan tertentu.
+38. Tidak. Ketentuan diagnostik terutama syntax/constraint yang ditetapkan.
+39. Keluaran menurut spesifikasi yang dapat dibandingkan dengan hasil aktual.
+40. Test runnable adalah program lengkap dengan marker dan gate; ilustrasi memerlukan konteks.
+
+#### Evaluasi mandiri
+
+1. Jejak int x=5; int y=x; x=9; tentukan nilai akhir.
+2. Beri kondisi precondition untuk mengurangi saldo 7 dari saldo nonnegatif.
+3. Turunkan invariant saldo ditambah pengeluaran dari dua assignment.
+4. Mengapa assert tidak menggantikan pemeriksaan input eksternal?
+5. Beri format printf yang benar untuk int 12 dan unsigned int 3u.
+6. Buffer 5 byte, snprintf return 7. Apa maknanya?
+7. Status printf sukses. Apakah data sudah persisten di disk?
+8. Beri contoh implementation-defined yang tidak UB.
+9. Suatu executable berperilaku konsisten pada akses array salah. Apakah dapat dijadikan hasil benar?
+10. Bagaimana menulis laporan uji yang jujur?
+
+#### Pembahasan evaluasi
+
+1. x=9, y=5, dua objek terpisah.
+2. Saldo sekurang-kurangnya 7 dan komputasi dalam representasi int yang digunakan.
+3. Jika b+s=B, setelah b'=b-k dan s'=s+k, jumlah b'+s'=B, asalkan operasi sah.
+4. Dapat dinonaktifkan; kegagalan input perlu jalur error yang didefinisikan.
+5. printf("%d %u\\n", 12, 3u); format tetap.
+6. Hasil akan membutuhkan 7 karakter tanpa terminator; buffer terlalu kecil, hasil terpotong jika operasi berhasil.
+7. Tidak; buffering, sistem file dan sinkronisasi terpisah.
+8. Signedness plain char, didokumentasikan implementasi.
+9. Tidak; konsistensi satu implementasi tidak membuat operasi defined.
+10. Tulis source revision, compiler versi/mode, perintah, lingkungan, input, oracle dan hasil; sebutkan batas yang belum diuji.
+
+Target 24/30. Pastikan sendiri dapat membedakan assignment, equality, jenis behavior, dan makna hasil uji.
+
+#### Kredit sumber
+
+- K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §§3,5.1.1.3,5.1.2.3,6.2.4–5,6.5.16,6.7.10,7.2,7.23.6.1 dan snprintf. N1570 draf C11 untuk konsep baseline. K33 [Modern C3 Ch2 introduction](https://livebook.manning.com/book/modern-c-third-edition/chapter-2) actual grammar/declaration/definition, bukan pembacaan lengkap buku. Kode dan soal orisinal. Gate marked examples melaporkan compiler serta hasil nyata; illustrative snippets tidak dianggap diuji.
+
+### Bab 2.1 A — Tipe dasar, lebar dan rentang bilangan
+
+Di RDI kita mempelajari bit dan bilangan mesin sebagai model matematis. Saat memasuki C, pertanyaan berubah: tipe bahasa mana yang menggunakan model tersebut, dan apa yang benar-benar dijamin?
+
+Jangan langsung menghafal int sebagai 32 bit. Sering benar pada PC modern, tetapi bukan aturan universal bahasa.
+
+#### CSP02.01 — Sistem tipe, domain nilai dan operasi yang sah
+
+Tipe (*type*, kategori) menentukan himpunan nilai dan aturan penggunaan suatu ekspresi/objek. Tipe bukan sekadar label yang menentukan jumlah byte.
+
+Dalam C, integer, floating, pointer, array, struct, union dan fungsi mempunyai aturan berbeda. Kita mulai dari tipe dasar.
+
+Tipe int mampu menyimpan bilangan bulat dalam rentangnya. Tipe double mampu menyimpan sejumlah nilai floating yang mungkin menggunakan pendekatan terhadap bilangan real. Operasi + terhadap nilai int dan terhadap double dapat menghasilkan mekanisme komputasi dan batas yang berbeda.
+
+Misalnya 7/2 dari dua operand int memberi hasil 3, berdasarkan pembagian integer. 7.0/2.0 dari operand double memberi 3,5 pada sistem floating yang mampu merepresentasikan nilai sederhana ini. Kita membahas konversi campuran pada Bab 3.
+
+Tipe yang sama besar dalam byte tidak otomatis sama. Dua implementasi mungkin memilih ukuran int dan float sama, tetapi keduanya tetap tipe berbeda, dengan interpretasi dan operasi berbeda.
+
+**Epistemologi.** Aturan C ditetapkan dari tipe ekspresi dan semantik operasi, bukan dugaan bahwa semua data akhirnya bit yang bisa dibaca sesuka hati. Bukti representasi RDI menjadi prasyarat, tetapi C memberikan kontrak tambahan.
+
+#### CSP02.02 — Byte C, CHAR_BIT, sizeof dan alignment
+
+Byte dalam C adalah unit penyimpanan yang ukurannya ditetapkan implementasi. Satu char mempunyai ukuran satu byte C menurut sizeof. Banyak PC memakai delapan bit per byte, tetapi standar C tidak memaksa semua byte berukuran delapan bit.
+
+Macro CHAR_BIT dalam limits.h memberi jumlah bit dalam byte C. Bahasa menetapkan sekurang-kurangnya delapan.
+
+Untuk objek tipe T yang lengkap, sizeof(T) memberi ukuran dalam byte C. Maka jumlah bit penyimpanan objek adalah sizeof(T) × CHAR_BIT. Ini dapat mencakup padding bits, sehingga bukan otomatis jumlah bit nilai.
+
+Contoh hipotesis: CHAR_BIT=8, sizeof(int)=4. Penyimpanan int adalah 32 bit dalam implementasi ini. Bila implementasi mempunyai padding, belum cukup untuk menyimpulkan semua 32 bit menentukan nilai.
+
+*Alignment* berarti persyaratan posisi/alamat objek relatif unit penyimpanan. C17 menyediakan operator _Alignof pada tipe untuk mendapatkan persyaratan alignment dalam byte. Ukuran dan alignment tidak harus sama. Array dan struct mengikuti aturan yang dibahas pada Bab 4–6.
+
+Contoh program lengkap pengamatan implementasi:
+
+<!-- c17-test: implementation-type-observation -->
+```c
+#include <assert.h>
+#include <limits.h>
+#include <stddef.h>
+#include <stdio.h>
+
+int main(void)
+{
+    assert(sizeof(char) == 1);
+    assert(CHAR_BIT >= 8);
+    assert(sizeof(short) <= sizeof(int));
+    assert(sizeof(int) <= sizeof(long));
+    assert(sizeof(long) <= sizeof(long long));
+    printf("CHAR_BIT=%d\n", CHAR_BIT);
+    printf("int size=%zu, alignment=%zu\n",
+           sizeof(int), _Alignof(int));
+    return 0;
+}
+```
+
+Output size/alignment bergantung lingkungan. Jangan menyalin angka dari komputer teman sebagai jaminan standar. Gate memastikan assertion dan menampilkan pengamatan runner.
+
+#### CSP02.03 — signed, unsigned dan batas limits.h
+
+Signed berarti dapat memuat nilai negatif dan nonnegatif. Unsigned menyimpan nilai nonnegatif dan aritmetika pada tipe unsigned mengikuti modulo 2 pangkat lebar nilai.
+
+Tipe integer signed standar meliputi signed char, short int, int, long int, long long int. Setiap mempunyai tipe unsigned pasangannya. Plain char adalah tipe berbeda; apakah rentangnya seperti signed char atau unsigned char merupakan pilihan implementasi.
+
+Untuk C17, int minimum harus mempunyai rentang yang setidaknya mencakup -32767 sampai 32767. C23 mewajibkan komplemen dua untuk representasi signed, sehingga batas bawah tipe dengan lebar N adalah:
+
+```math
+-2^{N-1},\qquad\text{batas atas }2^{N-1}-1.
+```
+
+Jangan menyamakan peraturan C23 dengan seluruh implementasi C17 lama. C17 masih mengizinkan beberapa representasi signed historis. Kode ranah C17 sebaiknya tetap memakai INT_MIN dan INT_MAX dari limits.h untuk batas aktual.
+
+Unsigned dari lebar nilai n memiliki 0 sampai $2^n-1$, dan untuk operasi yang benar-benar bertipe unsigned, hasil dipilih modulo $2^n$.
+
+```c
+unsigned int a = 0u;
+unsigned int b = a - 1u;
+```
+
+b sama dengan UINT_MAX. Ini bukan contoh signed underflow. Jika operasi melibatkan tipe kecil atau campuran, promotions dapat mengubah tipe perhitungan; kita akan membahasnya pada bab berikutnya.
+
+Signed overflow tidak dapat dianggap wrap secara portable. Periksa batas sebelum menjumlah; contoh checked arithmetic tersedia pada Bab 3.
+
+#### CSP02.04 — Tipe exact-width, least-width dan size_t
+
+Header stdint.h menyediakan pilihan tipe integer yang memberi informasi lebar. Nama uint32_t hanya ada jika implementasi mempunyai tipe unsigned tepat 32 bit tanpa padding sesuai kontrak. Jika ada, UINT32_MAX bernilai $2^{32}-1$.
+
+Tipe uint_least32_t memberi sekurangnya 32 bit. Tipe uint_fast32_t memberi setidaknya 32 bit yang dianggap cocok untuk kecepatan menurut implementasi; tidak menjamin tercepat untuk semua workload.
+
+*Size_t* adalah tipe integer unsigned yang digunakan untuk hasil sizeof dan parameter ukuran tertentu. Ia bukan sinonim int dan bukan otomatis 64 bit. *Ptrdiff_t* adalah tipe signed untuk selisih posisi pointer dalam kondisi yang diperbolehkan, dibahas pada Bab 5.
+
+Pemakaian size_t untuk jumlah elemen masuk akal, tetapi operasi ukurannya bisa melampaui SIZE_MAX. Sebelum mengalokasikan n objek ukuran s, kita perlu memeriksa perkalian agar tidak wrap.
+
+Contoh program lengkap:
+
+<!-- c17-test: fixed-width-boundaries -->
+```c
+#include <assert.h>
+#include <stdint.h>
+#include <inttypes.h>
+#include <limits.h>
+#include <stdio.h>
+
+int main(void)
+{
+    unsigned int u = UINT_MAX;
+    assert(u + 1u == 0u);
+    uint_least32_t value = UINT32_C(3000000000);
+    assert(value > UINT32_C(1000000000));
+    printf("value=%" PRIuLEAST32 "\n", value);
+#ifdef UINT32_MAX
+    uint32_t exact = UINT32_MAX;
+    assert((uintmax_t)exact == UINTMAX_C(4294967295));
+#endif
+    return 0;
+}
+```
+
+Macro PRIuLEAST32 berasal dari inttypes.h dan cocok untuk format integer terkait. Jangan menganggap semua uint32_t merupakan unsigned int pada setiap platform.
+
+#### CSP02.05 — Integer constants, basis dan suffix
+
+Konstanta integer dalam kode C memiliki nilai serta tipe yang ditentukan ejaan, basis, suffix dan nilai yang muat.
+
+- 42 adalah desimal.
+- 052 adalah oktal, berarti 42 desimal.
+- 0x2A adalah heksadesimal, berarti 42.
+- Pada C23, 0b101010 adalah bentuk biner resmi. Beberapa compiler dahulu mendukungnya sebagai ekstensi, tetapi tidak diklaim sebagai C17 portable.
+- Suffix u/U meminta kandidat unsigned; l/L dan ll/LL memengaruhi tipe kandidat.
+- Dalam C17, 012 bukan 12 desimal, melainkan 10 desimal.
+
+Untuk literal desimal tanpa suffix, C mencoba kandidat int, long int, long long int dalam urutan sesuai aturan yang berlaku. Oktal/heksadesimal mempunyai daftar kandidat yang dapat memasukkan tipe unsigned lebih awal. Jika tidak ada tipe yang dapat merepresentasikan nilai, masalah tidak diselesaikan dengan menebak wrap.
+
+Tanda negatif dalam -5 merupakan operator unary minus pada konstanta positif 5. Hal ini penting untuk nilai batas: -2147483648 tidak selalu merupakan literal int tunggal karena tipe konstanta 2147483648 ditentukan dulu. Gunakan INT_MIN untuk batas tipe int aktual.
+
+**Contoh.** Konstanta 0xFF memiliki nilai 255. Tidak berarti otomatis uint8_t. C memilih tipe menurut aturan literal, bukan panjang ejaan heksadesimal.
+
+#### Latihan berjenjang
+
+1. sizeof(T)=1, CHAR_BIT=8. Berapa bit penyimpanan?
+2. sizeof(T)=2, CHAR_BIT=8. Berapa bit penyimpanan?
+3. sizeof(T)=4, CHAR_BIT=8. Berapa bit penyimpanan?
+4. sizeof(T)=4, CHAR_BIT=16. Berapa bit penyimpanan?
+5. sizeof(T)=8, CHAR_BIT=8. Berapa bit penyimpanan?
+6. sizeof(T)=2, CHAR_BIT=16. Berapa bit penyimpanan?
+7. sizeof(T)=1, CHAR_BIT=16. Berapa bit penyimpanan?
+8. sizeof(T)=3, CHAR_BIT=8. Berapa bit penyimpanan?
+9. sizeof(T)=8, CHAR_BIT=16. Berapa bit penyimpanan?
+10. sizeof(T)=2, CHAR_BIT=32. Berapa bit penyimpanan?
+11. Tipe unsigned model dengan 8 bit nilai. Beri rentang maksimum.
+12. Tipe unsigned model dengan 16 bit nilai. Beri rentang maksimum.
+13. Tipe unsigned model dengan 4 bit nilai. Beri rentang maksimum.
+14. Tipe unsigned model dengan 5 bit nilai. Beri rentang maksimum.
+15. Tipe unsigned model dengan 12 bit nilai. Beri rentang maksimum.
+16. Misalkan signed komplemen dua 8 bit nilai termasuk tanda, tanpa padding. Beri rentang.
+17. Misalkan signed komplemen dua 9 bit nilai termasuk tanda, tanpa padding. Beri rentang.
+18. Misalkan signed komplemen dua 12 bit nilai termasuk tanda, tanpa padding. Beri rentang.
+19. Misalkan signed komplemen dua 16 bit nilai termasuk tanda, tanpa padding. Beri rentang.
+20. Misalkan signed komplemen dua 20 bit nilai termasuk tanda, tanpa padding. Beri rentang.
+21. Baca nilai literal `012`.
+22. Baca nilai literal `017`.
+23. Baca nilai literal `0x10`.
+24. Baca nilai literal `0x2A`.
+25. Baca nilai literal `005`.
+26. Baca nilai literal `0x100`.
+27. Baca nilai literal `075`.
+28. Baca nilai literal `0x0F`.
+29. Baca nilai literal `25u`.
+30. Baca nilai literal `0b10110` (C23).
+31. Apakah char, signed char, unsigned char merupakan tipe sama?
+32. Apakah sizeof(char) bisa 2 dalam C?
+33. Apakah int pasti 32 bit?
+34. Kapan uint32_t tersedia?
+35. Apa arti uint_least32_t?
+36. Apa arti uint_fast32_t?
+37. Apa makna size_t?
+38. Mengapa ukuran objek tidak menunjukkan semua bit nilai?
+39. Apa yang terjadi pada UINT_MAX+1u?
+40. Apakah signed INT_MAX+1 boleh diasumsikan wrap?
+
+#### Pembahasan latihan
+
+1. $1\cdot8=8$ bit; belum tentu semua bit nilai.
+2. $2\cdot8=16$ bit; belum tentu semua bit nilai.
+3. $4\cdot8=32$ bit; belum tentu semua bit nilai.
+4. $4\cdot16=64$ bit; belum tentu semua bit nilai.
+5. $8\cdot8=64$ bit; belum tentu semua bit nilai.
+6. $2\cdot16=32$ bit; belum tentu semua bit nilai.
+7. $1\cdot16=16$ bit; belum tentu semua bit nilai.
+8. $3\cdot8=24$ bit; belum tentu semua bit nilai.
+9. $8\cdot16=128$ bit; belum tentu semua bit nilai.
+10. $2\cdot32=64$ bit; belum tentu semua bit nilai.
+11. 0 sampai $2^{8}-1=255$.
+12. 0 sampai $2^{16}-1=65535$.
+13. 0 sampai $2^{4}-1=15$.
+14. 0 sampai $2^{5}-1=31$.
+15. 0 sampai $2^{12}-1=4095$.
+16. -128 sampai 127.
+17. -256 sampai 255.
+18. -2048 sampai 2047.
+19. -32768 sampai 32767.
+20. -524288 sampai 524287.
+21. 10 desimal.
+22. 15 desimal.
+23. 16 desimal.
+24. 42 desimal.
+25. 5 desimal.
+26. 256 desimal.
+27. 61 desimal.
+28. 15 desimal.
+29. 25 desimal.
+30. 22 desimal.
+31. Tidak; tipe berbeda meski representasi/rentang plain char mengikuti implementasi.
+32. Tidak, sizeof(char)=1 byte C; bit per byte dapat berbeda.
+33. Tidak; batas dan ukuran ditentukan implementasi sesuai standar.
+34. Jika implementasi menyediakan tipe unsigned tepat 32 bit tanpa padding sesuai kontrak.
+35. Tipe unsigned minimal setidaknya 32 bit, tidak harus persis 32.
+36. Tipe dengan minimal lebar 32 yang dipilih implementasi sebagai tipe fast, tidak jamin universal benchmark.
+37. Tipe unsigned untuk ukuran objek dan ukuran terkait.
+38. Padding bits mungkin ada.
+39. Nol dengan operasi unsigned int modulo.
+40. Tidak; signed overflow tidak defined secara portable.
+
+#### Evaluasi mandiri
+
+1. Hipotetis CHAR_BIT=16, sizeof(int)=2. Apakah int pasti memiliki 32 bit nilai?
+2. Tulis cara mengamati batas int aktual secara portable.
+3. Buktikan batas unsigned n bit nilai.
+4. Jelaskan C17 vs C23 untuk signed representation.
+5. Sebutkan alasan gunakan uint_least32_t vs uint32_t.
+6. Jelaskan mengapa %u belum tentu benar untuk uint32_t.
+7. Hitung 011+0xA sebagai nilai literal integer biasa.
+8. Apa beda negasi -5 dengan konstanta 5u?
+9. Sebutkan alasan cek overflow ukuran alokasi.
+10. Bagaimana menulis bukti portable vs ukuran aktual?
+
+#### Pembahasan evaluasi
+
+1. Tidak, 32 bit penyimpanan; lihat representasi, tanda dan padding.
+2. Gunakan INT_MIN dan INT_MAX dari limits.h; sizeof(int) dan CHAR_BIT mengamati storage.
+3. Jumlah seluruh bobot 2^0 sampai 2^(n−1) sama 2^n−1.
+4. C17 dapat memakai beberapa representasi historis; C23 komplemen dua. Keduanya bukan izin signed overflow wrap.
+5. least memastikan minimal lebar dan tersedia menurut persyaratan hosted; exact bila format benar-benar memerlukan 32 dan tipe ada.
+6. typedef dapat menunjuk tipe unsigned selain unsigned int; gunakan macro PRIu32 dari inttypes bila tipe ada.
+7. Oktal 9 + heksadesimal 10=19; tipe int kecil.
+8. -5 unary minus pada int kecil; 5u unsigned int. Tipe berbeda dan operasi mixed membutuhkan konversi.
+9. size_t unsigned bisa wrap; hasil kecil salah akan memberi kapasitas kurang daripada permintaan.
+10. Gunakan jaminan standar untuk rentang minimal, amati macro/sizeof di lingkungan teruji, catat versi dan jangan ekstrapolasi.
+
+Target 24/30. Jangan lanjut sebelum membedakan lebar storage, tipe ekspresi dan rentang nilai.
+
+#### Kredit sumber
+
+- K23 WG14 [N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §§5.2.4.2.1,6.2.5–6.2.8,6.4.4.1,7.22.1–5 actual pp22,37–43,315–318. [N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) §6.2.6.2 baseline historis, stdint.h §7.20, [N2310](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n2310.pdf) early C2x diff dari standar 2018.
+- K33 Jens Gustedt, [C23 implications for C libraries](https://gustedt.gitlabpages.inria.fr/c23-library/) actual bit-precise, integer format macros dan library boundary. Contoh tidak mengklaim dukungan C23 semua compiler; marker C17 diuji melalui gate. Full Modern C3 HAL tidak dapat diakses; sumber publisher dan primary draf saja. Tidak menyalin naskah.
+
+### Bab 2.1 B — Floating, karakter, boolean dan konversi
+
+Integer tepat untuk jumlah diskret yang muat. Tidak semua data merupakan jumlah bulat. Kita sekarang memilih tipe untuk pengukuran, teks dan kondisi, serta memeriksa bagaimana konversi memengaruhi nilai.
+
+#### CSP02.06 — Floating types, representasi dan batas float.h
+
+Tipe floating adalah kategori nilai dengan representasi berhingga yang meliputi pendekatan pada banyak bilangan real. Tipe dasar real-floating C meliputi float, double, long double.
+
+Double memiliki himpunan nilai setidaknya mencakup float; long double setidaknya mencakup double. Namun ukuran, basis floating dan presisi tidak boleh ditebak dari nama. Banyak implementasi memakai IEEE754 binary32 untuk float dan binary64 untuk double, tetapi C tidak mewajibkan semua platform memakai format itu.
+
+Header float.h memberikan karakterisasi implementasi, misalnya FLT_RADIX untuk basis, DBL_MANT_DIG untuk banyaknya digit significand dalam basis tersebut, DBL_DIG untuk presisi digit desimal menurut makna macro, DBL_MAX untuk batas positif berhingga, dan DBL_EPSILON untuk jarak dari 1 ke nilai double berikutnya.
+
+DBL_EPSILON bukan galat absolut yang berlaku di seluruh rentang, bukan juga toleransi tujuan aplikasi. ULP berubah mengikuti besar nilai seperti dibuktikan dalam RDI03.
+
+Konstanta 2.5 bertipe double, 2.5f bertipe float, dan 2.5L bertipe long double. Suffix memilih tipe literal, bukan menjamin setiap angka desimal tepat.
+
+Contoh program lengkap model C17:
+
+<!-- c17-test: floating-observation -->
+```c
+#include <assert.h>
+#include <float.h>
+#include <math.h>
+#include <stdio.h>
+
+int main(void)
+{
+    double rate = 0.5;
+    double amount = 12.0 * rate;
+    assert(amount == 6.0);
+    assert(DBL_MANT_DIG >= FLT_MANT_DIG ||
+           DBL_DIG >= FLT_DIG);
+    assert(DBL_MAX >= FLT_MAX);
+    printf("radix=%d, double mantissa digits=%d\n",
+           FLT_RADIX, DBL_MANT_DIG);
+    return 0;
+}
+```
+
+Pada lingkungan yang memenuhi format yang dapat merepresentasikan 0,5 dan 6 secara tepat, assertion nilai contoh benar. Runner Linux yang dipakai menyediakan representasi yang harus dilaporkan. Jangan mengganti tes umum floating dengan equality pada hasil yang harus dibulatkan tanpa analisis.
+
+##### Toleransi yang memiliki arti
+
+Jika spesifikasi sensor mengizinkan selisih 0,02 unit, kita dapat memakai batas domain 0,02 sebagai toleransi. Bukan selalu DBL_EPSILON.
+
+Untuk dua nilai berhingga dalam skala tertentu, satu model perbandingan:
+
+```math
+\lvert x-y\rvert\le a+r\max(\lvert x\rvert,\lvert y\rvert).
+```
+
+a adalah toleransi absolut, r relatif. Keduanya perlu dipilih dari kontrak aplikasi; model juga memerlukan penanganan overflow, NaN dan infinity. Ini model matematis, bukan program C universal yang aman terhadap setiap input.
+
+#### CSP02.07 — char, byte, encoding dan string literal
+
+C membedakan char, signed char dan unsigned char. Plain char lazim dipakai menyimpan unit teks, sedangkan unsigned char dapat mengakses representasi byte objek dengan aturan yang akan dijelaskan pada Bab 5.
+
+Satu char mengandung satu byte C, tidak sama dengan satu karakter Unicode. Di UTF-8, beberapa code point memerlukan lebih dari satu unit byte, dan satu grapheme dapat mengandung beberapa code point.
+
+Character constant biasa 'A' memiliki tipe int, bukan char. Nilai numerik A bergantung execution character set; jangan menebak ASCII semua implementasi kecuali format mengharuskan ASCII. Huruf '0' sampai '9' memiliki urutan dan jarak satu yang dijamin oleh character set dasar C, sehingga pengurangan ch-'0' setelah validasi digit dapat digunakan.
+
+Contoh potongan ilustratif:
+
+```c
+char letter = 'A';
+unsigned char octet = 0x2Au;
+const char *greeting = "hi";
+```
+
+String literal "hi" membentuk array berisi 'h', 'i', dan null character penutup '\0'. Ukuran array itu tiga byte C. Pointer greeting menunjuk elemen awal. Tidak boleh mencoba mengubah isi string literal; gunakan array yang dibuat sendiri jika perubahan diperlukan. Bab 4 membahas pointer, panjang dan capacity.
+
+Jangan menyamakan null character, null pointer dan angka nol. Null character bernilai nol dalam konteks char, null pointer adalah nilai pointer khusus, bilangan 0 adalah integer constant yang juga dapat berperan dalam konstruksi null pointer menurut aturan konversi.
+
+#### CSP02.08 — Boolean, kondisi dan perbandingan
+
+Boolean dinamai George Boole, yang memformalkan aljabar logika. Pada C17 tipe _Bool memuat 0 dan 1; header stdbool.h memberi nama bool, true dan false. C23 menjadikan bool, true dan false bagian bahasa dengan perubahan terkait keyword.
+
+Ketika scalar dikonversi menjadi _Bool, hasil nol bila membanding equal to 0 dan satu bila tidak. Kondisi if memeriksa apakah scalar membanding tidak sama dengan nol. Ini mencakup pointer berdasarkan null, tetapi tidak berarti semua representasi bit nol adalah null pointer.
+
+Contoh program C17 yang lengkap:
+
+<!-- c17-test: boolean-and-char -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+static bool is_decimal_digit(char ch)
+{
+    return ch >= '0' && ch <= '9';
+}
+
+int main(void)
+{
+    assert((bool)0 == false);
+    assert((bool)(-4) == true);
+    assert(is_decimal_digit('0'));
+    assert(is_decimal_digit('9'));
+    assert(is_decimal_digit('5'));
+    assert(!is_decimal_digit('Q'));
+    assert(('7' - '0') == 7);
+    const char *p = NULL;
+    assert(!p);
+    return 0;
+}
+```
+
+Dalam perbandingan, nilai 1 dari suatu hubungan menunjukkan benar, 0 salah. Ini tidak menyatakan nilai true selalu memiliki ukuran satu bit fisik. sizeof(bool) mengukur penyimpanan menurut implementasi.
+
+#### CSP02.09 — const, initialization dan representasi nilai
+
+Qualifier const membatasi modifikasi objek melalui lvalue berkualifikasi tersebut. Ia tidak selalu berarti nilai dapat dihitung saat kompilasi dan tidak otomatis berarti object immutable di semua alias.
+
+Potongan ilustratif:
+
+```c
+const int limit = 10;
+int value = 3;
+int copy = limit;
+```
+
+limit didefinisikan sebagai int const. Mengubah limit dengan manipulasi qualifier tidak menjadi sah hanya karena compiler menerima cast. copy adalah objek int biasa, nilainya mula-mula 10.
+
+Pada C17, const int lokal tidak otomatis menjadi integer constant expression yang dapat digunakan di semua tempat yang memerlukan nilai compile-time. C23 menambah fitur constexpr untuk named constant dengan syarat tertentu. Bab 6 menjelaskan fitur tersebut bersama typeof dan auto.
+
+Initialization berbeda dari assignment. Contoh array int dengan initializer list parsial mengisi sisa elemen sesuai aturan default initialization; contoh objek otomatis tanpa initializer tidak otomatis demikian. C23 memperluas empty initializer {}, tetapi C17 memakai bentuk seperti {0} untuk aggregate yang cocok.
+
+Representasi seluruh byte nol tidak dijamin merupakan nilai floating nol atau null pointer pada semua implementasi. Untuk inisialisasi nilai gunakan sintaks yang menyatakan tipe dan nilai, bukan menyimpulkan semua bit nol merepresentasikan semua jenis nol.
+
+#### CSP02.10 — Konversi eksplisit, unit pengukuran dan kontrak numerik
+
+Cast adalah operator konversi eksplisit, ditulis sebagai nama tipe dalam tanda kurung. Cast mengubah cara nilai diperlakukan sesuai aturan; ia tidak menjamin nilai asli dapat direpresentasikan dalam tipe target.
+
+Contoh aman karena nilai kecil:
+
+```c
+int a = 7;
+int b = 2;
+double t = (double)a / (double)b;
+```
+
+t hasil 3,5 pada representasi biasa karena kedua operand dikonversi sebelum pembagian. Jika cast dilakukan setelah a/b, hasil integer 3 sudah dihitung, dan konversi ke double tidak memulihkan pecahan yang terbuang.
+
+Konversi floating berhingga ke integer membuang bagian pecahan menuju nol jika hasil bulat dapat direpresentasikan. Jika tidak dapat direpresentasikan, kontraknya bukan "wrap" umum. Jangan melakukan cast terhadap input tak terverifikasi hanya untuk memaksa kerapian tipe.
+
+Contoh nilai dalam rentang:
+- (int)3.9 menghasilkan 3 jika nilai floating yang dievaluasi berada di antara 3 dan 4.
+- (int)(-3.9) menghasilkan -3 bila berada di antara -4 dan -3.
+
+Saat mengubah besaran fisik, satuan juga merupakan kontrak. Bilangan 1000 tanpa konteks dapat berarti mikrodetik, milidetik, byte atau count. Gunakan nama seperti duration_us dan bytes_used; hindari mencampur unit.
+
+Untuk mengonversi milidetik ke mikrodetik secara integer, perkalian 1000 membutuhkan pemeriksaan overflow terhadap tipe target. Algoritma integer checked pada Bab 3 dan alokasi Bab 5 menjaga batas ini.
+
+**Epistemologi.** Keberhasilan test pada nilai contoh tidak membuktikan konversi aman pada seluruh domain. Nyatakan rentang input, target dan kebijakan pembulatan. C23 checked arithmetic menambah fasilitas untuk operasi integer; ia tidak memperbaiki semua cast atau aritmetika floating secara otomatis.
+
+#### Latihan berjenjang
+
+1. Dua operand int 7, 2. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+2. Dua operand int 11, 2. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+3. Dua operand int 9, 4. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+4. Dua operand int 18, 5. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+5. Dua operand int 3, 2. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+6. Dua operand int 4, 3. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+7. Dua operand int 12, 5. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+8. Dua operand int 2, 2. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+9. Dua operand int 16, 8. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+10. Dua operand int 5, 2. Bandingkan pembagian integer dan pembagian setelah cast ke double.
+11. Asumsikan nilai floating 3.25 tepat, dalam rentang int. Hitung cast ke int.
+12. Asumsikan nilai floating -3.25 tepat, dalam rentang int. Hitung cast ke int.
+13. Asumsikan nilai floating 8.75 tepat, dalam rentang int. Hitung cast ke int.
+14. Asumsikan nilai floating -7.75 tepat, dalam rentang int. Hitung cast ke int.
+15. Asumsikan nilai floating 1.25 tepat, dalam rentang int. Hitung cast ke int.
+16. Asumsikan nilai floating -0.75 tepat, dalam rentang int. Hitung cast ke int.
+17. Asumsikan nilai floating 2.5 tepat, dalam rentang int. Hitung cast ke int.
+18. Asumsikan nilai floating -2.5 tepat, dalam rentang int. Hitung cast ke int.
+19. Asumsikan nilai floating 10.125 tepat, dalam rentang int. Hitung cast ke int.
+20. Asumsikan nilai floating -12.125 tepat, dalam rentang int. Hitung cast ke int.
+21. Tentukan nilai atau arti `'2'-'0'`.
+22. Tentukan nilai atau arti `'8'-'0'`.
+23. Tentukan nilai atau arti `'0'-'0'`.
+24. Tentukan nilai atau arti `(bool)0`.
+25. Tentukan nilai atau arti `(bool)-3`.
+26. Tentukan nilai atau arti `(bool)4`.
+27. Tentukan nilai atau arti `sizeof("A")`.
+28. Tentukan nilai atau arti `sizeof("abc")`.
+29. Tentukan nilai atau arti `sizeof(char)`.
+30. Tentukan nilai atau arti `char q = 'A';`.
+31. Apakah double selalu IEEE binary64?
+32. Apa arti DBL_EPSILON?
+33. Mengapa char bukan Unicode grapheme?
+34. Apakah execution character set selalu ASCII?
+35. Apa beda (bool)0 dan sizeof(bool)?
+36. Apakah const int lokal C17 selalu constant expression?
+37. Apakah string literal boleh diubah?
+38. Mengapa cast sesudah pembagian int tidak memulihkan pecahan?
+39. Apakah cast floating out-of-range aman?
+40. Apa beda C17 bool dan C23 bool?
+
+#### Pembahasan latihan
+
+1. Integer 3, hasil real model 3.5; floating dapat membulatkan hasil real.
+2. Integer 5, hasil real model 5.5; floating dapat membulatkan hasil real.
+3. Integer 2, hasil real model 2.25; floating dapat membulatkan hasil real.
+4. Integer 3, hasil real model 3.6; floating dapat membulatkan hasil real.
+5. Integer 1, hasil real model 1.5; floating dapat membulatkan hasil real.
+6. Integer 1, hasil real model 1.3333333333333333; floating dapat membulatkan hasil real.
+7. Integer 2, hasil real model 2.4; floating dapat membulatkan hasil real.
+8. Integer 1, hasil real model 1; floating dapat membulatkan hasil real.
+9. Integer 2, hasil real model 2; floating dapat membulatkan hasil real.
+10. Integer 2, hasil real model 2.5; floating dapat membulatkan hasil real.
+11. 3, pemotongan menuju nol.
+12. -3, pemotongan menuju nol.
+13. 8, pemotongan menuju nol.
+14. -7, pemotongan menuju nol.
+15. 1, pemotongan menuju nol.
+16. 0, pemotongan menuju nol.
+17. 2, pemotongan menuju nol.
+18. -2, pemotongan menuju nol.
+19. 10, pemotongan menuju nol.
+20. -12, pemotongan menuju nol.
+21. 2.
+22. 8.
+23. 0.
+24. false.
+25. true.
+26. true.
+27. 2 byte C.
+28. 4 byte C.
+29. 1 byte C.
+30. objek char dengan nilai karakter A representabel.
+31. Tidak menurut jaminan bahasa umum; lihat karakteristik implementasi.
+32. Selisih positif dari 1 ke nilai double berikutnya, bukan toleransi universal.
+33. Char satu byte C, encoding dan segmentasi teks merupakan tingkat berbeda.
+34. Tidak; C tidak memaksakan ASCII secara universal.
+35. Yang pertama nilai false, yang kedua ukuran penyimpanan tipe.
+36. Tidak.
+37. Tidak; gunakan array salinan mutable.
+38. Pembagian sudah menghasilkan integer terpotong.
+39. Tidak; validasi keterwakilan sebelum cast.
+40. C17 stdbool.h memberi nama bool; C23 bool menjadi keyword.
+
+#### Evaluasi mandiri
+
+1. Apa yang dapat disimpulkan dari FLT_RADIX dan DBL_MANT_DIG?
+2. Mengapa 0.1+0.2 tidak selayaknya diasumsikan tepat 0.3 di semua implementasi?
+3. Bandingkan sizeof("a") dengan jumlah grapheme 'a'.
+4. Buktikan digit '7'-'0'=7 dari aturan karakter dasar.
+5. Apakah pointer null harus direpresentasikan seluruh bit nol?
+6. Berikan perbedaan const dan constexpr pada C17/C23.
+7. Hitung (double)(9/4) dan (double)9/4.
+8. Mengapa nama duration_ms dan duration_us membantu?
+9. Jika nilai floating tepat -1,9 dalam rentang int, hasil cast?
+10. Apa perbedaan bukti konversi satu kasus dan konversi seluruh domain?
+
+#### Pembahasan evaluasi
+
+1. Basis representasi floating dan jumlah digit significand dalam basis itu; bukan seluruh format objek.
+2. Representasi berhingga dan pembulatan dapat membuat hasil berbeda. Perlu format, operasi, kontrak toleransi.
+3. String size dua byte C karena terminator; grapheme satu. Ukuran byte tidak identik jumlah grapheme.
+4. Digit dasar berurutan dengan jarak satu, jadi selisih tujuh.
+5. Tidak dijamin; gunakan null pointer constant atau initialization bertipe.
+6. Const memberi batas perubahan; C17 const bukan jaminan constant expression. C23 constexpr punya kontrak named constant yang baru.
+7. Pertama 2.0, kedua 2.25 pada representasi yang tepat.
+8. Menjaga unit kontrak dan mencegah penggunaan nilai salah skala.
+9. -1, pemotongan menuju nol.
+10. Satu kasus menguji contoh; seluruh domain perlu range proof, aturan tipe dan overflow serta pembulatan yang sesuai.
+
+Target 24/30. Cek perbedaan tipe sebelum dan sesudah operasi; bab berikutnya mengembangkan promotions dan kontrak overflow.
+
+#### Kredit sumber
+
+- K23 WG14 [N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §§5.2.4.2.2,6.2.5–6,6.3.1.2/.4/.5,6.4.4.4,6.4.5,6.7.3/6.7.10 actual; N1570 draf untuk baseline C11, tidak menggantikan ISO C17.
+- K33 Gustedt [C23 library notes](https://gustedt.gitlabpages.inria.fr/c23-library/) actual Unicode, const-contract, type feature macro; [Modern C3](https://gustedt.gitlabpages.inria.fr/modern-c/) official summary tentang nullptr, constexpr, auto, typeof dan initializer. HAL full PDF tidak terbaca. Model floating juga merujuk pembuktian RDI03 yang sudah diajarkan, tidak dihitung ulang. Kode marked baru diuji oleh gate CI; potongan lain ilustratif.
+
+### Bab 3.1 A — Ekspresi, konversi dan keselamatan aritmetika
+
+Prasyarat: tipe nilai C dari bab sebelumnya, representasi integer dari RDI, gerbang dan ALU dari TCA. Ketika menulis C, instruksi mesin bukan satu-satunya aturan yang harus dipenuhi. Bahasa C mempunyai kontrak abstrak tentang tipe, nilai, efek dan urutan evaluasi.
+
+#### CSP03.01 — Ekspresi, operator dan precedence
+
+Ekspresi ialah susunan kode yang dapat menghitung nilai, menunjuk objek/fungsi, atau menghasilkan efek samping. **Operator** menyatakan operasi; **operand** adalah ekspresi yang dikenai operator. *Precedence* berarti prioritas pengikatan dalam tata bahasa, bukan urutan waktu CPU.
+
+Contoh `2 + 3 * 4` mengikat perkalian sebagai operand kanan penjumlahan, menjadi `2 + (3 * 4)`, bernilai 14. Dengan `(2 + 3) * 4` hasilnya 20. Tanda kurung membentuk struktur sintaksis berbeda.
+
+Asosiativitas mengatur operator yang berada pada tingkat sama. `10 - 3 - 2` dikelompokkan sebagai `(10 - 3) - 2` (=5), bukan `10 - (3 - 2)` (=9). Assignment mengikat ke kanan: `a = b = 7` berarti `a = (b = 7)`, jika kedua objek memiliki tipe dan konversi yang sah.
+
+Tingkat prioritas dari kuat ke lemah untuk subset penting:
+
+| tingkat | operator atau kelompok |
+|---:|---|
+| 1 | postfix: panggilan, indeks, anggota, increment postfix |
+| 2 | unary: NOT, complement, tanda, increment prefix, dereference, address-of, sizeof; cast |
+| 3 | perkalian, pembagian, remainder |
+| 4 | tambah, kurang |
+| 5 | shift kiri dan kanan |
+| 6 | perbandingan urutan |
+| 7 | perbandingan equality |
+| 8 | AND bitwise |
+| 9 | XOR bitwise |
+| 10 | OR bitwise |
+| 11 | AND logis |
+| 12 | OR logis |
+| 13 | operator kondisional |
+| 14 | assignment termasuk compound |
+| 15 | comma |
+
+Tabel ini adalah ringkasan grammar, bukan pengganti constraint operator. Sebagian sintaks seperti conditional dan assignment memiliki pembatasan operand yang tidak ditunjukkan hanya oleh tabel. Jika ragu gunakan tanda kurung dan ekspresi sederhana.
+
+Perhatikan perbedaan:
+
+- `x == 5` menguji kesetaraan, memberi int 0 atau 1.
+- `x = 5` mengubah x dan menghasilkan nilai assignment. Legal sebagai kondisi, tetapi sering kesalahan ketik.
+- `x++` memberi nilai lama dan menjadwalkan perubahan x.
+- `++x` menginkrementasi x dan memberi nilai baru.
+- `x & y` AND bitwise, tidak memberikan jaminan short-circuit.
+- `x && y` AND logis, memberi int 0/1 serta aturan urutan tertentu.
+
+Remainder integer (%) tidak sama dengan modulo nonnegatif matematika untuk operand negatif. C membulatkan quotient menuju nol. Contoh `-7 / 3` =−2 dan `-7 % 3`=−1. Identitas $a=qb+r$ berlaku jika quotient dapat direpresentasikan dan pembagi bukan nol. Pembagian dan remainder dengan nol tidak sah; demikian pula ketika quotient signed keluar dari rentang, termasuk INT_MIN dibagi −1 pada representasi asimetris.
+
+`a < b < c` tidak berarti rantai ketidaksamaan matematika. Dengan a=5,b=2,c=4, bagian pertama menghasilkan int 0, lalu `0 < 4` benar. Tulis `a < b && b < c`. Begitu pula pengujian mask harus jelas: `(flags & mask) == mask`. Jika tanda kurung dihilangkan, equality mengikat lebih kuat dari AND bitwise.
+
+Perintah pembaca (ilustrasi, bukan unit tes):
+
+```c
+int x = 2;
+int y = (x + 3) * 4;
+int z = x * 4 + 3;
+```
+
+Nilai y=20 dan z=11. Nilai variabel bukan ekspresi simbolik matematika yang berubah otomatis ketika x diubah; assignment menyimpan nilai hasil evaluasi saat itu.
+
+#### CSP03.02 — Konversi implisit, promotions dan usual arithmetic conversions
+
+*Conversion* berarti pengubahan nilai ke representasi tipe lain. **Konversi implisit** terjadi menurut aturan bahasa tanpa cast eksplisit. Banyak kesalahan terjadi ketika pengguna memahami nilai matematis tetapi lupa tipe ekspresi perantara.
+
+**Integer promotion** (kenaikan tipe integer) mendahului banyak operator. Pada tipe standar kecil seperti signed char, unsigned char, short, unsigned short: jika seluruh nilai tipe asal dapat direpresentasikan oleh int, ubah ke int. Jika tidak, gunakan unsigned int. Bool C17 (_Bool) juga dipromosikan ke int. Plain char dapat signed atau unsigned menurut implementasi. Tidak semua tipe integer otomatis menjadi int, dan C23 menambahkan aturan tersendiri untuk tipe _BitInt.
+
+Contoh `unsigned char x = 25;` lalu `x + 1`. Pada implementasi biasa dengan int mencakup seluruh unsigned char, hasil bertipe int, bukan unsigned char. Assignment ke objek kecil terjadi setelah operasi. Karena itu `~x` memproses nilai yang telah dipromosikan; jangan menebak bahwa hasilnya hanya selebar char. Kontrak bit level paling mudah memakai unsigned dengan lebar dan rentang yang diketahui, lalu mask/cast yang tepat.
+
+**Usual arithmetic conversions** adalah aturan menyamakan tipe operand untuk banyak operator binary aritmetika/perbandingan/bitwise.
+
+Untuk dua operand integer biasa setelah promosi:
+
+1. Jika tipe sama, tidak ada perubahan.
+2. Jika keduanya signed atau keduanya unsigned, ubah tipe dengan rank lebih rendah menjadi rank yang lebih tinggi.
+3. Jika signedness berbeda dan rank unsigned sekurang-kurangnya rank signed, ubah signed ke unsigned tersebut.
+4. Jika rank signed lebih tinggi dan tipe signed dapat mewakili semua nilai unsigned, ubah unsigned ke signed.
+5. Jika rank signed lebih tinggi tetapi rentangnya tidak memuat seluruh unsigned, ubah keduanya ke tipe unsigned yang berpasangan dengan tipe signed tersebut.
+
+Rank bukan selalu jumlah byte. Misal long int ber-rank lebih tinggi dari int, walaupun keduanya dapat punya lebar sama pada target tertentu. Untuk tipe floating real biasa, jika salah satu long double, common type long double; jika tidak dan ada double, double; jika tidak dan ada float, float. Evaluasi intermediate mungkin memakai presisi/rentang tambahan sesuai implementasi. Complex dan decimal floating memiliki aturan tambahan.
+
+Contoh `-1 < 1u` bernilai salah. Kedua operand int/unsigned int mempunyai rank sama; −1 berubah menjadi UINT_MAX sebelum dibandingkan.
+
+Contoh `long s = -1; unsigned int u = 1u;`. `s < u` benar jika LONG_MAX sekurang-kurangnya UINT_MAX sehingga u diubah ke long. Jika long tidak bisa mewakili seluruh unsigned int, konversi ke unsigned long membuat hasil salah. Tidak boleh memaksakan hasil berdasarkan ukuran long pada satu komputer.
+
+Shift berbeda. Kedua operand menjalani integer promotion, tetapi tipe hasil adalah tipe promoted operand kiri; tidak menggunakan common type kedua operand. Shift count negatif atau melebihi/sama lebar promoted kiri memicu undefined behavior. Untuk unsigned, left shift legal bermakna modulo rentang tipe; right shift legal membuang bit rendah. Hindari shift kiri signed negatif atau hasil tak representable. Right shift nilai signed negatif tidak dijadikan dasar portabilitas C17.
+
+##### Cast bukan pengecekan
+
+`(double)(7 / 2)` menghasilkan 3.0, karena operasi int terjadi dahulu. `(double)7 / 2` menghasilkan 3.5. Menempatkan cast pada hasil tidak memperbesar rentang operasi yang sudah berlangsung. Jika `a * b` overflow signed, cast hasil ke long long bukan perbaikan.
+
+Konversi integer ke unsigned mereduksi ke rentang modulo (MAX+1). Konversi nilai tak representable ke signed pada C17 dapat memberikan hasil implementation-defined atau sinyal implementation-defined, bukan jaminan hasil tertentu. Float ke integer: bagian pecahan dibuang menuju nol; hasil integral tak representable tidak boleh dipakai sebagai cara membungkus angka. Sebelum cast, periksa rentang dengan tipe sumber dan metode yang tidak membulatkan batas secara salah.
+
+Contoh C17: sebelum mengonversi long dari strtol menjadi int, cek `v >= INT_MIN && v <= INT_MAX`. INT_MIN dan INT_MAX dikonversi ke long (long dapat mewakili int). Setelah pemeriksaan, cast aman. Jika mengubah nilai negative ke size_t, konversi memang terdefinisi, tetapi dapat menghasilkan ukuran sangat besar; validasi semantik diperlukan.
+
+Portabilitas: unsigned small type mungkin dipromosikan ke int. Bahkan ekspresi seperti `a * b` ketika a dan b bertipe uint16_t pada int 32 bit bisa overflow signed, padahal kedua operand awal unsigned 16. Kalikan setelah mengonversi *sebelum* operasi ke tipe yang memuat produk, misalnya unsigned long (batas minimumnya 4294967295, muat produk dua nilai 65535), jika kontrak memang uint16_t tersedia.
+
+#### CSP03.03 — Short-circuit, sequencing dan unsequenced behavior
+
+*Sequence* berarti urutan. C membedakan pengelompokan sintaks dan relasi waktu evaluasi. `f() + g()` secara sintaks menambah kedua hasil, tetapi C tidak menetapkan apakah f atau g dipanggil pertama.
+
+Relasi penting:
+
+- **Sequenced before**: operasi A harus mendahului B.
+- **Indeterminately sequenced**: salah satu terjadi dahulu secara lengkap, tetapi tidak ditentukan mana.
+- **Unsequenced**: tidak ada relasi urutan yang dijamin antara evaluasi terkait.
+
+Dua full expression yang berjalan berurutan (misalnya dua statement ekspresi) menyelesaikan efek yang pertama sebelum yang berikutnya. Tetapi meletakkan dua operasi dalam satu ekspresi tidak membuatnya otomatis berurutan.
+
+Jika suatu efek samping pada objek scalar tidak diurutkan terhadap efek lain pada objek sama, atau terhadap pembacaan nilai objek sama, perilaku undefined. Bahasa tidak memberikan hasil yang wajib, walaupun pengujian satu compiler tampak konsisten.
+
+Jangan eksekusi ilustrasi berikut; semuanya contoh buruk:
+
+```c
+/* undefined behavior: jangan dijalankan */
+i = i++ + 1;
+j = i++ + i;
+f(i++, i++);
+```
+
+Assignment update terjadi setelah value computation operand, tetapi tidak memberikan jaminan bahwa perubahan postfix dan assignment terhadap i diurutkan seperti yang dibayangkan. Pecah ke beberapa statement. Jika yang dimaksud fungsi menerima nilai lama dua kali berturut-turut, simpan nilai pertama lalu increment pada statement tersendiri, kemudian lakukan berikutnya.
+
+**Short-circuit** berarti evaluasi bisa berhenti lebih awal:
+
+- `x && y` mengevaluasi x dulu; jika x bernilai nol, y tidak dievaluasi.
+- `x || y` mengevaluasi x dulu; jika x bukan nol, y tidak dievaluasi.
+- `cond ? a : b` mengevaluasi cond dulu, kemudian tepat satu cabang.
+- Operator comma `(a,b)` mengevaluasi a dan kemudian b; hasilnya b. Koma pemisah argumen fungsi bukan operator comma.
+
+Contoh guard aman: `den != 0 && (num / den > 2)` mencegah pembagian oleh nol, tetapi belum mencegah signed quotient tak representable pada INT_MIN/−1. Kontrak lengkap perlu memeriksa kasus overflow pembagian juga.
+
+Contoh array: `i < n && a[i] == key` bisa melindungi akses dari indeks terlalu besar jika i tidak negatif, a menunjuk array sah sepanjang n, dan indeks valid merupakan implikasi `i<n`. Jangan membalik urutan kondisi.
+
+Kondisi integer: nol false, selain nol true, termasuk nilai negatif. Pointer null false, pointer nonnull true (validitas akses pointer bukan hanya nonnull). Logical result bertipe int. Dalam C17, header stdbool.h menyediakan bool, true, false sebagai makro untuk _Bool,1,0; C23 mengubah status bahasa mereka, tetapi contoh di sini menggunakan subset C17.
+
+##### Ketidakpastian urutan yang sah
+
+Dua pemanggilan fungsi yang tidak berbagi keadaan bermasalah dan masing-masing menghasilkan nilai dapat berurutan mana saja. Misalnya fungsi murni luas persegi 2 dan 3 lalu ditambah: hasil 13 tidak bergantung urutan. Akan tetapi fungsi I/O dapat menghasilkan urutan pesan berbeda; kontrak ekspresi tidak menjanjikan urutan kiri ke kanan.
+
+Jika pengguna menginginkan urutan, nyatakan:
+
+```c
+int first = f();
+int second = g();
+int total = first + second;
+```
+
+Ini potongan ilustratif; fungsi f/g perlu didefinisikan, serta total harus representable. Jangan menambahkan side effect dalam argumen assert, sebab NDEBUG dapat meniadakan evaluasi assert. Tes penuh berikut memanggil fungsi sebelum assertion untuk kasus yang menetapkan nilai keluaran.
+
+#### CSP03.04 — Checked arithmetic dan validasi overflow
+
+*Checked arithmetic* adalah operasi yang terlebih dahulu memeriksa representabilitas, lalu mengeluarkan status hasil. Penjumlahan signed di luar rentang adalah UB. Penjumlahan unsigned membungkus modulo, tetapi pembungkusan pada ukuran alokasi, indeks atau jumlah byte biasanya salah secara aplikasi.
+
+Misal ingin menghitung jumlah signed int a+b. Jika b>0, perlu a≤INT_MAX−b. Jika b<0, perlu a≥INT_MIN−b. Pengurangan batas tersebut sendiri representable pada cabang yang relevan. Jika b=0, selalu aman.
+
+```math
+\begin{aligned}
+b>0&\ \Rightarrow\ a\le INT_{\max}-b,\\
+b<0&\ \Rightarrow\ a\ge INT_{\min}-b.
+\end{aligned}
+```
+
+Untuk subtraction a−b, jika b>0 perlu a≥INT_MIN+b; jika b<0 perlu a≤INT_MAX+b. Jangan ubah menjadi a+(−b) tanpa memeriksa bahwa negasi b representable.
+
+Untuk unsigned ukuran a*b pada size_t, jika a=0 hasil nol sah. Jika a≠0, perlu $b\le\lfloor SIZE_{\max}/a\rfloor$. Pembagian tidak overflow, dan guard mencegah pembagi nol. Tulis syarat sebelum melaksanakan perkalian. Untuk tipe unsigned kecil yang mengalami integer promotions, produk yang sudah dibuktikan muat dalam tipe tersebut tentu juga muat dalam int jika tipe kecil dapat dipromosikan ke int.
+
+Perkalian signed int membutuhkan tanda. Pada a,b nonnol:
+
+- Keduanya positif: a≤INT_MAX/b.
+- a positif, b negatif: b≥INT_MIN/a.
+- a negatif, b positif: a≥INT_MIN/b.
+- Keduanya negatif: a≥INT_MAX/b (pembagi b negatif membalik ketidaksamaan; pembagian integer menuju nol memberikan batas integer yang benar).
+
+Jangan menghitung abs(INT_MIN) atau -INT_MIN secara otomatis: pada rentang signed asimetris nilai positif terkait tidak muat.
+
+##### Implementasi portabel C17
+
+Kontrak fungsi di bawah: true berarti sukses dan *out berisi hasil, false berarti tidak sukses dan objek keluaran tidak diubah. out harus menunjuk objek int/size_t valid yang masih hidup atau null (null ditolak). Tidak ada validasi pointer arbitrer yang aman hanya dari angka alamat.
+
+<!-- c17-test: checked-integer-operations -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <limits.h>
+#include <stdint.h>
+#include <stddef.h>
+
+static bool add_int(int a, int b, int *out)
+{
+    if (!out) return false;
+    if ((b > 0 && a > INT_MAX - b) ||
+        (b < 0 && a < INT_MIN - b)) return false;
+    *out = a + b;
+    return true;
+}
+
+static bool sub_int(int a, int b, int *out)
+{
+    if (!out) return false;
+    if ((b > 0 && a < INT_MIN + b) ||
+        (b < 0 && a > INT_MAX + b)) return false;
+    *out = a - b;
+    return true;
+}
+
+static bool mul_int(int a, int b, int *out)
+{
+    if (!out) return false;
+    if (a > 0) {
+        if ((b > 0 && a > INT_MAX / b) ||
+            (b < 0 && b < INT_MIN / a)) return false;
+    } else if (a < 0) {
+        if ((b > 0 && a < INT_MIN / b) ||
+            (b < 0 && a < INT_MAX / b)) return false;
+    }
+    *out = a * b;
+    return true;
+}
+
+static bool mul_size(size_t a, size_t b, size_t *out)
+{
+    if (!out || (a != 0 && b > SIZE_MAX / a)) return false;
+    *out = a * b;
+    return true;
+}
+
+int main(void)
+{
+    int x = 123;
+    bool ok = add_int(INT_MAX, 1, &x);
+    assert(!ok && x == 123);
+    ok = add_int(INT_MIN, 0, &x);
+    assert(ok && x == INT_MIN);
+    ok = sub_int(INT_MIN, 1, &x);
+    assert(!ok && x == INT_MIN);
+    ok = sub_int(-5, -2, &x);
+    assert(ok && x == -3);
+    ok = mul_int(INT_MAX, 2, &x);
+    assert(!ok && x == -3);
+    ok = mul_int(INT_MIN, 1, &x);
+    assert(ok && x == INT_MIN);
+    ok = mul_int(-7, -8, &x);
+    assert(ok && x == 56);
+    ok = mul_int(1, 1, NULL);
+    assert(!ok);
+    size_t bytes = 13;
+    ok = mul_size(SIZE_MAX, 2, &bytes);
+    assert(!ok && bytes == 13);
+    ok = mul_size(0, SIZE_MAX, &bytes);
+    assert(ok && bytes == 0);
+    ok = mul_size(7, 9, &bytes);
+    assert(ok && bytes == 63);
+    return 0;
+}
+```
+
+Tes di atas ditujukan untuk eksekusi CI compiler C17; tidak menyatakan telah diuji pada setiap target. Kontrak fungsi tidak menggunakan flag CPU secara langsung, karena C tidak menjanjikan signed wrap.
+
+Untuk checked division, tolak b=0, dan jika a=INT_MIN,b=−1 serta rentang asimetris ($INT_{\min}<-INT_{\max}$), tolak quotient yang tidak representable. Pada implementasi C17 dengan rentang simetris, quotient tersebut dapat sah. Pada C23 komplemen dua, rentang asimetris berlaku.
+
+##### C23 sebagai opsi, bukan baseline
+
+Draft WG14 N3096 §7.20 memperkenalkan stdckdint.h: ckd_add, ckd_sub, ckd_mul. Status true untuk ketidakrepresentabelan; false berarti hasil tepat. Operasi membayangkan perhitungan mathematical integer tanpa batas lalu konversi ke tipe keluaran. Pada kasus gagal, draft mendefinisikan nilai hasil dibungkus; jangan memakai hasil tersebut sebagai nilai sukses.
+
+Kontrak berbeda dari helper C17 kita, yang mempertahankan objek keluaran saat gagal dan true berarti sukses. Bungkus API jika perlu agar pemanggil memiliki satu konvensi. Macro checked C23 tidak menerima setiap tipe integer: plain char, bool, bit-precise dan enum dikecualikan dalam draft ini. Pastikan library compiler memang mendukung header. Fitur ini tidak menyediakan checked division secara otomatis.
+
+##### Kredit sumber
+
+K33 Jens Gustedt, Modern C edisi ketiga, [preview Chapter 4](https://livebook.manning.com/book/modern-c-third-edition/chapter-4), §§4.1–4.6 sebagai cakupan judul dan pembuka yang terbaca; [preview Chapter 3](https://livebook.manning.com/book/modern-c-third-edition/chapter-3/8), pengantar dan §3.1 pembuka. Teks penuh edisi tidak tersedia pada jalur akses ini, maka tidak diklaim audit lengkap atau sumber semua derivasi. K23 [WG14 N3096 2023 working draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), §§6.3.1.1–.8, 6.5, 6.5.5, 6.5.7–.17, 7.20.1 actual; tambahan [WG14 N1570 C11 committee draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) §§6.3,6.5, untuk aturan dasar pre-C23 yang dipakai dalam subset C17. Kode dan soal baru, bukan reproduksi bab buku. N3096 adalah draft, bukan pengganti seluruh ISO C23 final. N1570 bukan dokumen C17 final.
+
+#### Latihan bertahap
+
+1. Nilai `5+2*6`?
+2. Nilai `(5+2)*6`?
+3. Nilai `16/4/2`?
+4. Nilai `-8/3` dan `-8%3`?
+5. `a=b=4` untuk int valid. Hasil a,b?
+6. Bedakan `==` dan `=`.
+7. Mengapa `1 < x < 9` tidak aman sebagai tes rentang?
+8. Tulis tes flags mask seluruh bit aktif.
+9. Nilai awal x=8. `int a=x++;` setelah full expression?
+10. Nilai awal x=8. `int a=++x;`?
+11. Di target int32 dan unsigned char8, tipe `unsigned char` setelah promotion?
+12. Di target int16 dan unsigned short16, promotion unsigned short?
+13. Apakah plain char selalu signed?
+14. Nilai `-2 < 2u`?
+15. Nilai `(unsigned int)-1`?
+16. Long 64 bit yang muat unsigned int32; `-1L < 3u`?
+17. Jika long signed tidak memuat UINT_MAX, `-1L < 3u`?
+18. `(double)(9/4)`?
+19. `(double)9/4`?
+20. Apakah cast setelah perkalian int yang overflow memperbaiki UB?
+21. `0 && f()` memanggil f?
+22. `7 || f()` memanggil f?
+23. `0 || f()` memanggil f?
+24. `cond ? f() : g()` jika cond=−1?
+25. Apakah `f()+g()` selalu memanggil f dahulu?
+26. Koma pada `f(a(),b())` memaksa a dulu?
+27. Apakah `i++ + i` sah untuk membaca i?
+28. `i++; j=i;` dengan i awal4. Nilai j?
+29. Mengapa `i < n && a[i] == 4` belum selalu aman?
+30. Jelaskan risiko `assert(++x == 1)` jika NDEBUG.
+31. Signed add a=INT_MAX,b=1. Hasil helper?
+32. Signed add a=INT_MIN,b=-1. Hasil?
+33. Signed add a=INT_MAX,b=-1. Hasil?
+34. Signed sub a=INT_MAX,b=-1. Hasil?
+35. Signed sub a=INT_MIN,b=1. Hasil?
+36. Signed mul a=-8,b=-7. Hasil?
+37. Signed mul a=INT_MAX,b=2. Hasil?
+38. Size mul a=0,b=SIZE_MAX. Hasil?
+39. Size mul a=SIZE_MAX,b=2. Hasil?
+40. Pada ckd_add C23, arti bool true?
+
+#### Evaluasi mandiri
+
+1. Rumus `mask & flags == mask` ketika mask=2,flags=2, analisis dan perbaiki.
+2. Dengan target int32 dan unsigned int32, analisis `int x=-4; unsigned y=2;` lalu x+y dan `x<y`.
+3. Kenapa `(long long)(x * y)` untuk int berpotensi salah? Beri dua strategi.
+4. Beri ekspresi aman untuk memeriksa integer quotient `num/den > 5`, pada int komplemen dua.
+5. Perbaiki `f(i++, i++)` jika kontrak ingin menerima i awal dan i awal+1 dengan urutan, asumsi dua increment muat.
+6. Buktikan guard add untuk b<0 tidak menghitung batas yang overflow.
+7. Buktikan guard multiply unsigned dengan a>0.
+8. Ambil int rentang −32768..32767; a=−200,b=−200. Guard dan hasil?
+9. Jika `add_int(3,4,NULL)` dipanggil, apa hasil dan kenapa?
+10. Bandingkan helper C17 dan ckd_add C23, termasuk nilai output saat error.
+
+#### Pembahasan latihan
+
+1. 17; multiplication lebih kuat.
+
+2. 42.
+
+3. 2, dikelompokkan (16/4)/2.
+
+4. −2 dan −2; −8=3(−2)−2.
+
+5. Keduanya 4, assignment mengikat ke kanan.
+
+6. Equality menghasilkan int 0/1; assignment menyimpan nilai dan menghasilkan nilai yang disimpan.
+
+7. Perbandingan pertama memberi 0/1, lalu dibanding dengan 9, selalu benar. Gunakan `1 < x && x < 9`.
+
+8. `(flags & mask) == mask`.
+
+9. a=8,x=9.
+
+10. a=9,x=9.
+
+11. int; seluruh rentang 0..255 muat.
+
+12. unsigned int jika int tidak bisa mewakili 65535.
+
+13. Tidak, pilihan signedness implementation-defined.
+
+14. False: -2 dikonversi ke unsigned int menjadi UINT_MAX−1.
+
+15. UINT_MAX.
+
+16. True; 3u diubah ke long.
+
+17. False; kedua ke unsigned long.
+
+18. 2.0, pembagian integer terjadi dulu.
+
+19. 2.25.
+
+20. Tidak. Perbesar tipe sebelum perkalian atau cek dulu.
+
+21. Tidak.
+
+22. Tidak.
+
+23. Ya, karena operand pertama false.
+
+24. Hanya f, nonzero true.
+
+25. Tidak; urutan operand + tidak ditentukan.
+
+26. Tidak; pemisah argumen bukan comma operator.
+
+27. Tidak, UB karena efek dan pembacaan objek scalar sama tidak diurutkan.
+
+28. 5; dua full expression berurutan, selama increment muat.
+
+29. Perlu i nonnegatif bila signed, a array sah sedikitnya n elemen, dan n benar.
+
+30. Increment mungkin sama sekali tidak berjalan; efek samping tidak boleh diandalkan di assert.
+
+31. false dan output lama tetap.
+
+32. false; kurang dari minimum.
+
+33. true, INT_MAX−1.
+
+34. false; hasil melebihi INT_MAX.
+
+35. false.
+
+36. true, 56 (muat pada int C17 minimum).
+
+37. false.
+
+38. true; 0, tanpa pembagian oleh nol.
+
+39. false; hasil tidak muat.
+
+40. Ketidakrepresentabelan/overflow, berbeda dari helper true=sukses.
+
+#### Pembahasan evaluasi
+
+1. Terurai mask & (flags==mask)=2 & 1=0. Pakai `(flags & mask)==mask`, hasil true.
+
+2. x dikonversi ke unsigned 2^32−4. Hasil tambah 2^32−2, comparison false. Representasi 32 bit sesuai asumsi.
+
+3. Operand int dikalikan dulu; signed overflow UB sebelum cast. Cast salah satu operand ke tipe yang cukup luas sebelum operasi (pastikan rentang), atau gunakan checked multiply.
+
+4. `den != 0 && !(num == INT_MIN && den == -1) && num / den > 5`. Short circuit menolak dua kasus tak sah sebelum division.
+
+5. `int first=i; i++; int second=i; i++; f(first,second);`. Full expressions memastikan urutan perubahan.
+
+6. INT_MIN−b berada antara INT_MIN+1 dan 0 ketika b negatif; maksimum saat b=INT_MIN ialah 0. Jika a lebih kecil dari batas, a+b kurang dari INT_MIN; selain itu aman.
+
+7. ab≤SIZE_MAX iff b≤floor(SIZE_MAX/a), karena b bilangan bulat nonnegatif. Pembagian batas sendiri sah.
+
+8. INT_MAX/b menuju nol =−163. a=−200 lebih kecil dari −163, tolak; hasil matematis 40000 melampaui INT_MAX.
+
+9. false, no dereference. Fungsi tidak dapat membuktikan pointer nonnull arbitrer valid, itu precondition terpisah.
+
+10. Helper true=sukses, false mempertahankan output. N3096 ckd_add false=hasil matematis tepat, true=tidak representable dan nilai terbungkus. Jangan memakai hasil error; adaptasi API jika perlu.
+
+### Bab 3.1 B — Kendali alur, perulangan dan input tervalidasi
+
+Program bukan hanya kumpulan ekspresi. Program perlu memilih langkah, mengulang pekerjaan, berhenti saat selesai, dan menjelaskan mengapa suatu input tidak dapat diterima.
+
+#### CSP03.05 — if/else, switch dan fallthrough
+
+Statement adalah perintah dalam tata bahasa C. Compound statement atau blok memakai kurung kurawal dan dapat berisi deklarasi maupun statement lain. **Control flow** adalah alur perpindahan eksekusi dari satu bagian program ke bagian lain.
+
+Struktur if memeriksa ekspresi scalar. Nol atau null berarti false; nilai lain true. Tulis blok eksplisit agar pembaca tidak menebak statement mana yang dikendalikan.
+
+```c
+if (temperature < 0) {
+    mode = 1;
+} else if (temperature < 30) {
+    mode = 2;
+} else {
+    mode = 3;
+}
+```
+
+Ini potongan ilustratif dengan variabel int yang telah dideklarasikan. Input −1 menghasilkan mode 1; 0 dan 29 mode 2; tepat 30 mode 3. "else if" merupakan if yang menjadi substatement dari else. Cabang pertama yang true dipilih, bukan semuanya.
+
+Waspada *dangling else*: tanpa braces, else melekat pada if terdekat yang secara sintaks belum punya else, bukan menurut indentasi visual. Potongan:
+
+```c
+/* Tidak disarankan; else adalah milik if (b). */
+if (a)
+    if (b)
+        x = 1;
+    else
+        x = 2;
+```
+
+Jika a=0, tidak ada assignment x. Jika a=1,b=0, x=2. Tulis braces untuk mengungkap struktur. Semicolon tunggal adalah null statement; `if (a);` sah tetapi mengendalikan statement kosong. Blok setelahnya tidak lagi tergantung a.
+
+##### Pemilihan multiple dengan switch
+
+Switch memilih label berdasarkan nilai ekspresi integer (dengan integer promotions). Label case wajib integer constant expression dan tidak boleh mempunyai nilai duplikat setelah konversi ke promoted controlling type. Label default opsional dan maksimal satu dalam switch yang sama. Label bukan kondisi yang diperiksa berurutan seperti if/else.
+
+Contoh potongan:
+
+```c
+switch (command) {
+case 0:
+    result = 10;
+    break;
+case 1:
+case 2:
+    result = 20;
+    break;
+default:
+    result = -1;
+    break;
+}
+```
+
+Case 1 dan 2 berbagi statement yang sama. Jika tidak cocok dan default tidak ada, seluruh tubuh switch dilewati. Untuk range seperti usia 0..17, gunakan if dengan comparison, bukan case nonkonstan atau syntax range ekstensi apabila portabilitas C17 diinginkan.
+
+*Fallthrough* berarti alur meneruskan statement berikutnya tanpa berhenti di label case lain. Tekankan bahwa break mengakhiri switch terdekat, bukan keluar dari fungsi.
+
+```c
+switch (level) {
+case 2:
+    flags |= 4u;
+    /* sengaja fall through: tambah kemampuan dasar */
+case 1:
+    flags |= 1u;
+    break;
+default:
+    break;
+}
+```
+
+Jika flags awal 0 dan level=2, hasil 5. Jika level=1, hasil 1. Jika level lain hasil 0. C23 memiliki attribute [[fallthrough]]; pada C17 gunakan komentar atau struktur tanpa fallthrough yang tidak disengaja. Jangan mengasumsikan semua compiler mengenali pola komentar yang sama untuk warning.
+
+Case adalah label, bukan blok lingkup sendiri. Dalam C17, label harus mendahului statement, bukan langsung deklarasi. Gunakan braces apabila butuh objek lokal:
+
+```c
+case 5: {
+    int value = 12;
+    result = value + 1;
+    break;
+}
+```
+
+Potongan ini hanya sah di dalam switch. Hindari deklarasi dengan initializer di awal switch sebelum case yang kemudian dilewati ketika kontrol melompat ke label; pembacaan objek otomatis yang belum diinisialisasi bermasalah. Badan switch bukan daftar fungsi yang dipanggil satu per satu.
+
+#### CSP03.06 — Loop, break, continue dan invariant
+
+Loop ialah pengulangan. Tiga bentuk C: while, do-while, dan for. Pilih berdasarkan kapan kondisi harus diperiksa.
+
+```c
+/* tiga potongan ilustratif terpisah */
+while (x > 0) {
+    --x;
+}
+do {
+    ++attempts;
+} while (attempts < 3);
+
+for (int i = 0; i < 4; ++i) {
+    sum += i;
+}
+```
+
+while dapat tidak menjalankan body sama sekali. do-while menjalankan body sebelum pemeriksaan kondisi, jadi minimal sekali jika alur masuk normal. for menjalankan inisialisasi sekali, memeriksa kondisi sebelum iterasi, lalu menjalankan increment/update setelah setiap iterasi normal atau continue. Ketika loop berakhir karena break, update berikutnya tidak dijalankan.
+
+Jika sum awal 0, contoh for menghasilkan 6 (0+1+2+3). Variabel i yang dideklarasikan pada kepala for berlingkup dalam loop tersebut, bukan seluruh sisa fungsi.
+
+**Invariant** berarti sesuatu yang tetap benar. Bukan berarti semua nilai tetap. Dalam loop penjumlahan array, setelah k elemen diproses:
+
+```math
+0\le k\le n,\qquad
+S=\sum_{j=0}^{k-1}a_j .
+```
+
+Asumsi semua penjumlahan representable, dan a menunjuk array n elemen. Awalnya k=0, S=0 (jumlah kosong). Bila `k<n`, baca a[k] sah, tambahkan ke S, lalu naikkan k. Invarian benar untuk k+1. Pada kondisi gagal, k=n, maka S jumlah seluruh elemen. Ini membuktikan hasil, bukan hanya memprediksi jumlah iterasi.
+
+Pembuktian terminasi menggunakan ukuran yang menurun: $n-k$ integer tidak negatif dan turun satu setiap iterasi. Jika user dapat memberikan n besar, invariants tidak otomatis membatasi waktu yang diterima oleh produk; kontrak kinerja terpisah.
+
+Hindari off-by-one: untuk array dengan n elemen, indeks valid 0..n−1. Bentuk `i < n` bekerja juga saat n=0; `i <= n-1` salah jika n unsigned dan n=0 karena n−1 membungkus. Bahkan `i <= n` membaca indeks one-past ketika digunakan untuk akses array.
+
+Hitung turun size_t dengan aman:
+
+```c
+for (size_t i = n; i != 0; ) {
+    --i;
+    /* gunakan indeks i */
+}
+```
+
+untuk n=3: 2,1,0; n=0: tidak berjalan. Bentuk `i >= 0` untuk unsigned selalu true, bukan penghentian yang berguna. Jangan memakai decrement yang membungkus sebagai pengendalian loop tanpa kontrak.
+
+**Break** keluar dari loop atau switch terdekat. **Continue** mengakhiri iterasi sekarang dalam loop terdekat; untuk for, lanjut ke bagian expression-3 lalu kondisi; untuk while, ke kondisi; untuk do-while, ke pemeriksaan di bawah. Continue di dalam switch yang berada di dalam loop berlaku terhadap loop, bukan switch.
+
+Contoh potongan:
+
+```c
+int acc = 0;
+for (int i = 0; i < 6; ++i) {
+    if (i == 4) break;
+    if (i % 2 == 0) continue;
+    acc += i;
+}
+```
+
+acc=1+3=4. Ketika i=4, break mencegah iterasi berikutnya. Jika i=0,2, continue masih menjalankan increment for. Dalam while manual, continue sebelum update dapat membuat loop tak maju.
+
+##### Loop tak terbatas
+
+`for (;;)` mempunyai kondisi yang dianggap true. Harus ada cara keluar melalui break, return, interupsi terdefinisi sistem, atau memang kontrak berjalan terus. Pada model C, beberapa loop tanpa efek teramati yang kondisinya bukan ekspresi konstanta boleh diasumsikan terminasi oleh implementasi (N1570/N3096 §6.8.5). Jangan mengandalkan polling objek biasa tanpa synchronization untuk menunggu perubahan thread. Konkurensi dan atomics dibahas kemudian.
+
+#### CSP03.07 — Nested loop, early return dan goto cleanup
+
+Loop bersarang (*nested loop*) berarti body loop luar berisi loop lain. Setiap iterasi luar dapat menjalankan seluruh iterasi dalam.
+
+Contoh mencari pasangan $i,j$ dalam kotak 3×4 yang memenuhi i+j=4:
+
+```c
+int count = 0;
+for (int i = 0; i < 3; ++i) {
+    for (int j = 0; j < 4; ++j) {
+        if (i + j == 4) ++count;
+    }
+}
+```
+
+Dua pasangan memenuhi: (1,3) dan (2,2). Ada 12 loop-body dalam; jangan menyatakan selalu $n^2$ jika kedua rentang berbeda atau batas dalam bergantung i. Segitiga `j<i` memberi jumlah $0+1+\cdots+(n-1)=n(n-1)/2$, dengan risiko overflow apabila menghitung rumus di tipe kecil.
+
+Break hanya keluar dari loop terdalam. Untuk pencarian satu hasil, *early return* dapat keluar dari fungsi ketika hasil ditemukan. Ini cocok jika seluruh kewajiban resource telah dipenuhi atau tidak ada resource yang harus dilepas.
+
+Kontrak fungsi pencarian contoh: terima array, panjang n, key; hasil bool dan indeks melalui output parameter. Jika tidak ditemukan, false dan indeks lama dipertahankan.
+
+```c
+/* Potongan ilustratif; membutuhkan <stddef.h>, <stdbool.h>. */
+static bool find_first(const int *a, size_t n, int key,
+                       size_t *out)
+{
+    if (!out || (!a && n != 0)) return false;
+    for (size_t i = 0; i < n; ++i) {
+        if (a[i] == key) {
+            *out = i;
+            return true;
+        }
+    }
+    return false;
+}
+```
+
+Early return menggantikan flag ditemukan dan break ganda. Invarian sebelum setiap iterasi: tidak ada key di prefiks yang telah diperiksa; maka indeks yang ditemukan adalah yang pertama.
+
+##### Goto untuk cleanup
+
+Goto melompat ke label dalam fungsi sama. Ia bukan loop abstrak tersendiri dan tidak dapat melompat ke fungsi lain. Pembatasan penting: tidak boleh melompat dari luar ke dalam scope identifier bertipe variably modified (misalnya VLA). Bahkan ketika grammar mengizinkan melompati initializer biasa, jangan membaca objek yang belum diinisialisasi.
+
+C tidak punya destructor otomatis umum ketika meninggalkan blok. Resource yang diperoleh harus dipertanggungjawabkan pada semua jalur keluar. Salah satu pola yang dapat diaudit adalah satu blok cleanup.
+
+Ilustrasi, belum fixture tes (memakai malloc/free yang dipelajari lebih dalam kemudian):
+
+```c
+#include <stdlib.h>
+#include <stddef.h>
+#include <stdbool.h>
+
+static bool temporary_pair(size_t n, bool allowed)
+{
+    bool success = false;
+    unsigned char *a = NULL;
+    unsigned char *b = NULL;
+    if (n == 0) goto cleanup;
+    a = malloc(n);
+    if (!a) goto cleanup;
+    b = malloc(n);
+    if (!b) goto cleanup;
+    if (!allowed) goto cleanup;
+    a[0] = 1;
+    b[0] = a[0];
+    success = b[0] == 1;
+cleanup:
+    free(b);
+    free(a);
+    return success;
+}
+```
+
+free(NULL) sah no-op; inisialisasi kedua pointer null sebelum setiap lompatan. Jika alokasi kedua gagal, pertama dibersihkan. Jika semuanya berhasil tetapi kebijakan menolak penggunaan, dua resource dibebaskan. Jika sukses, keduanya juga dibebaskan karena fungsi tidak mengalihkan ownership (kepemilikan resource). Jangan menambahkan return di tengah yang melewati cleanup, atau free dua kali. Prinsip serupa untuk file, tetapi fclose(NULL) tidak mempunyai kontrak no-op seperti free(NULL), sehingga perlu guard.
+
+#### CSP03.08 — Input parsing, batas dan kontrak kesalahan
+
+Parsing berarti menganalisis teks menjadi struktur atau nilai. Membaca byte dan memahami bilangan adalah dua langkah terpisah. Contoh menerima teks "42", mengubah menjadi int 42, tetapi "42abc" harus ditolak apabila kontrak hanya mengizinkan bilangan desimal utuh.
+
+Hindari atoi untuk data yang harus tervalidasi: ia tidak memberikan pembeda andal antara "0" dan tidak ada konversi, dan konversi di luar representabilitas tidak mempunyai mekanisme error yang memadai. scanf dengan conversion integer juga perlu kehati-hatian: angka yang tidak muat pada objek target tidak dapat dianggap tertangani oleh pengujian return count saja. Gunakan strtol pada string terminasi null yang sah, dengan end pointer dan errno.
+
+strtol (string to long):
+
+- Menerima whitespace awal dan tanda opsional.
+- Dengan base=10, membaca desimal, berhenti pada karakter pertama yang tak cocok.
+- endptr menunjuk lokasi berhenti; jika tidak ada konversi, menunjuk awal.
+- Bila hasil di luar rentang long, ia mengembalikan batas dan menyetel errno=ERANGE.
+- Hasil LONG_MIN/MAX dapat juga legal, sehingga errno dan endptr harus diperiksa.
+- errno bukan otomatis nol setelah fungsi sukses; set nol sebelum panggilan untuk pemeriksaan ERANGE.
+
+Locale dapat mengubah bentuk input yang diterima. Untuk protokol kecil, nyatakan grammar yang diizinkan dan periksa sendiri. Contoh menerima satu tanda opsional kemudian minimal satu digit C execution character set ('0'..'9'), tanpa spasi atau akhiran; tidak mengklaim kode byte ASCII tertentu. Bilangan ditolak jika di luar int. Fungsi lengkap:
+
+<!-- c17-test: strict-decimal-parser -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stdlib.h>
+#include <errno.h>
+#include <limits.h>
+#include <stddef.h>
+
+static bool parse_int_decimal(const char *s, int *out)
+{
+    if (!s || !out) return false;
+    const char *p = s;
+    if (*p == '+' || *p == '-') ++p;
+    if (*p == '\0') return false;
+    while (*p >= '0' && *p <= '9') ++p;
+    if (*p != '\0') return false;
+
+    char *end = NULL;
+    errno = 0;
+    long v = strtol(s, &end, 10);
+    if (end == s || *end != '\0' || errno == ERANGE)
+        return false;
+    if (v < INT_MIN || v > INT_MAX) return false;
+    *out = (int)v;
+    return true;
+}
+
+static unsigned sum_odd_before_four(void)
+{
+    unsigned acc = 0;
+    for (unsigned i = 0; i < 6u; ++i) {
+        if (i == 4u) break;
+        if (i % 2u == 0u) continue;
+        acc += i;
+    }
+    return acc;
+}
+
+int main(void)
+{
+    int x = 18;
+    bool ok = parse_int_decimal("+0042", &x);
+    assert(ok && x == 42);
+    ok = parse_int_decimal("-0", &x);
+    assert(ok && x == 0);
+    ok = parse_int_decimal("-17", &x);
+    assert(ok && x == -17);
+    ok = parse_int_decimal(" 9", &x);
+    assert(!ok && x == -17);
+    ok = parse_int_decimal("12x", &x);
+    assert(!ok && x == -17);
+    ok = parse_int_decimal("+", &x);
+    assert(!ok && x == -17);
+    ok = parse_int_decimal("", &x);
+    assert(!ok && x == -17);
+    ok = parse_int_decimal(NULL, &x);
+    assert(!ok && x == -17);
+    ok = parse_int_decimal("0", NULL);
+    assert(!ok);
+    /* more decimal digits than any value bit in long */
+    char huge[sizeof(long) * CHAR_BIT + 2];
+    for (size_t i = 0; i + 1 < sizeof huge; ++i)
+        huge[i] = '9';
+    huge[sizeof huge - 1] = '\0';
+    ok = parse_int_decimal(huge, &x);
+    assert(!ok && x == -17);
+    unsigned result = sum_odd_before_four();
+    assert(result == 4u);
+    return 0;
+}
+```
+
+Ukuran huge dibangun dari bound representasi long, bukan asumsi long 64 bit. Test fixture tidak bergantung masukan interaktif. Parser punya precondition: s null atau menunjuk string terminasi null yang valid; fungsi tidak dapat menguji alamat arbitrer agar menjadi string yang aman.
+
+##### Membaca baris terbatas
+
+fgets(buf,n,stream) memerlukan buffer valid minimal n byte dan n positif sesuai kontrak; gunakan n≥2 untuk pembacaan yang bermakna. Fungsi membaca maksimum n−1 karakter dan menambahkan null terminator pada sukses. Newline, bila terbaca, dipertahankan. Jika EOF sebelum karakter apa pun atau terjadi error, hasil null, jangan parse buffer sebagai baris baru.
+
+Apabila newline tidak muncul dalam buffer sukses, bisa berarti baris sangat panjang atau baris final yang tidak diakhiri newline. Kebijakan harus membedakan: baca karakter berikutnya, terima bila EOF normal atau newline (jika kontrak panjang pas), tolak dan buang sisa baris jika ada karakter tambahan. Sebagai alternatif untuk data yang dapat mengandung byte NUL, gunakan pembaca berbasis fgetc yang menangani karakter satu per satu, karena strlen tidak mencerminkan panjang data yang memuat NUL.
+
+Pada fgetc, simpan hasil dalam int, bukan char; perlu membedakan EOF dari nilai unsigned char yang dikonversi ke int menurut kontrak pustaka. Pada platform di mana int tidak dapat mewakili semua unsigned char, perbedaan representasi bisa memerlukan pemeriksaan indicator stream; jangan memakai trik pemeriksaan EOF semata sebagai validasi format biner universal. Pada stream teks biasa, cek ferror dan feof pada hasil EOF, jangan loop tanpa kemajuan.
+
+Pisahkan kondisi normal, data rusak, data terlalu panjang, dan error I/O. Untuk program yang menggunakan exit status, nilai EXIT_SUCCESS/EXIT_FAILURE dari stdlib.h mengungkap kategori sukses/gagal portable; jangan menjanjikan makna numerik semua exit code lintas OS.
+
+##### Kredit sumber
+
+K33 [Modern C, Third Edition preview Ch3](https://livebook.manning.com/book/modern-c-third-edition/chapter-3/8), pembuka actual dan pengantar §3.1; heading §§3.2–3.3 serta Ch7/19/8.5 adalah penunjuk cakupan, bukan klaim membaca seluruh teks penuh. K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §§6.8.2–.6 actual, §7.23.7.1–.2, §7.24.1.7 actual, khususnya case/default, jump, loop, strtol dan EOF. Tambahan [N1570 C11 draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf), §§6.8, 7.21.7, 7.22.1.4 untuk subset C17. Semua contoh/fixture dan validasi grammar merupakan karya asli. Kode fixture belum dinyatakan berhasil pada GCC/Clang sampai hasil CI diterima.
+
+#### Latihan bertahap
+
+1. if cond=−5, cabang mana?
+2. if cond=0 dan ada else?
+3. if pertama salah, else if kedua benar, else terakhir?
+4. `if (n); { x=2; }` dengan n=0. x?
+5. Tanpa braces, else melekat pada if mana?
+6. Bolehkah `switch` mengendalikan ekspresi double langsung?
+7. Bolehkah case menggunakan variabel int runtime?
+8. Tidak ada case cocok/default. Body switch dijalankan?
+9. Case 3 menyetel x=1 tanpa break, case 4 menambah 2 lalu break. Input 3?
+10. Mengapa braces di case berguna?
+11. while awal kondisi false. Iterasi?
+12. do-while awal kondisi false setelah body. Iterasi?
+13. `for (int i=0; i<5; ++i)`. Nilai i yang diproses?
+14. `for (int i=0; i<5; ++i)` dengan continue di i=1. Apakah increment terjadi?
+15. `for (int i=0; i<5; ++i)` dengan break pada i=2. Iterasi sesudahnya?
+16. Jika sum=0 lalu menjumlah i dari 0..4, hasil?
+17. Loop unsigned indeks dari i=n; i!=0; --i sebagai update, mengakses i-1 di body. Untuk n=3, indeks?
+18. Mengapa `i>=0` selalu true untuk unsigned?
+19. Invarian pencarian first occurrence sebelum iterasi i?
+20. Ukuran terminasi untuk indeks i yang naik dari 0 menuju n?
+21. Nested 4×5, jumlah iterasi body terdalam?
+22. Nested for i=0..3, j=0..i-1. Iterasi total?
+23. Break pada loop dalam. Loop luar ikut selesai?
+24. Continue di switch di dalam loop. Apa target?
+25. Early return setelah menemukan indeks. Apa manfaat?
+26. Early return ketika file masih dibuka. Risiko?
+27. Goto dapat melompat label di fungsi lain?
+28. Goto ke scope VLA dari luar diperbolehkan?
+29. Mengapa pointer resource diinisialisasi NULL sebelum goto cleanup?
+30. Apakah fclose(NULL) sama dengan free(NULL)?
+31. Parser strict menerima `+3`?
+32. Parser strict menerima `-0`?
+33. Parser strict menerima ` 3`?
+34. Parser strict menerima `3.0`?
+35. Parser strict menerima `0012`?
+36. strtol menerima awalan digit pada `12abc`. Mengapa parser menolak?
+37. strtol return LONG_MAX. Pasti overflow?
+38. fgets sukses tanpa newline. Pasti input terlalu panjang?
+39. Fungsi fgets gagal dan mengembalikan null. Boleh memakai isi buffer sebagai baris terbaru?
+40. Mengapa simpan hasil fgetc ke int?
+
+#### Evaluasi mandiri
+
+1. Buat if/else untuk status x: negatif=0, 0..9=1, mulai10=2; uji −1,0,9,10.
+2. Switch code 0: x=2 lalu break; case1:x=3 tanpa break; case2:x+=4 lalu break; default x=9. x awal0. Input 0,1,2,9?
+3. Dengan for i=0..7, break saat i==6 dan continue saat i genap, jumlah i yang ditambahkan?
+4. Buktikan loop menghitung jumlah n elemen dengan k, S. Syarat apa selain invarian?
+5. Nested i=0..4, j=0..i−1, jika j=1 break, berapa body masuk dan berapa aksi setelah pemeriksaan break?
+6. Jelaskan semua jalur cleanup temporary_pair ketika n=0, alokasi pertama gagal, alokasi kedua gagal, allowed false, dan sukses.
+7. Perbaiki pola `while(n>0){ if(skip) continue; --n; }` agar terminasi tetap maju ketika skip terus true.
+8. Parser strict: `-08`, `+`, `12 `, `000`, `++1`. Hasil?
+9. Diberi string angka tepat INT_MAX dan satu string lebih besar. Jelaskan pemeriksaan yang membedakan keduanya bahkan jika long lebih lebar.
+10. Buffer fgets ukuran5, line berisi empat karakter lalu newline; hasil awal tanpa newline. Kenapa tidak langsung reject dan bagaimana protokol memperbaiki?
+
+#### Pembahasan latihan
+
+1. Cabang if; nonzero true.
+
+2. Else dijalankan.
+
+3. Hanya cabang kedua dijalankan.
+
+4. 2. If mengendalikan null statement; blok selalu berjalan.
+
+5. If terdekat yang belum mempunyai else dan legal secara grammar.
+
+6. Tidak; controlling expression harus integer.
+
+7. Tidak; label perlu integer constant expression.
+
+8. Tidak.
+
+9. x=3; alur jatuh ke case4.
+
+10. Membuat blok statement dengan scope lokal; C17 label tidak langsung mengawali deklarasi.
+
+11. 0.
+
+12. 1 dari entri normal.
+
+13. 0,1,2,3,4.
+
+14. Ya.
+
+15. Tidak; expression-3 untuk putaran yang break tidak dievaluasi.
+
+16. 10.
+
+17. 2,1,0.
+
+18. Tak ada representasi negatif pada tipe unsigned.
+
+19. Tidak ada key di indeks kurang dari i yang sudah diperiksa.
+
+20. n−i menurun satu hingga 0, dengan invarian $i\le n$.
+
+21. 20 tanpa break/continue yang memotong.
+
+22. 0+1+2+3=6.
+
+23. Tidak otomatis; hanya struktur switch/loop terdalam.
+
+24. Loop yang membungkus switch; switch bukan target continue.
+
+25. Keluar fungsi segera; tidak perlu break dua tingkat/flag tambahan.
+
+26. Resource bocor jika kontrak mengharuskan menutupnya sebelum return.
+
+27. Tidak.
+
+28. Tidak; constraint C.
+
+29. Agar seluruh jalur cleanup punya nilai diketahui; free(NULL) no-op.
+
+30. Tidak; fclose memerlukan stream valid. Guard sebelum menutup.
+
+31. Ya, nilai3.
+
+32. Ya, nilai0.
+
+33. Tidak; grammar menolak whitespace.
+
+34. Tidak; titik bukan digit.
+
+35. Ya, basis10, nilai12.
+
+36. Akhiran tidak habis; endptr harus menunjuk null terminator, dan validasi grammar menolak a.
+
+37. Tidak; hasil bisa tepat batas. Cek errno yang disetel nol sebelum panggilan.
+
+38. Tidak; EOF akhir baris tanpa newline juga mungkin. Cek karakter lanjutan/kebijakan.
+
+39. Tidak. EOF/no chars atau error; periksa indicator.
+
+40. Kontrak mengembalikan int untuk byte/EOF; char dapat kehilangan pembedaan atau mengubah nilai.
+
+#### Pembahasan evaluasi
+
+1. `if (x<0) r=0; else if (x<10) r=1; else r=2;` gunakan braces. Hasil 0,1,1,2.
+
+2. 2,7,4,9. Case1 fallthrough; case2 langsung memakai x awal.
+
+3. 1+3+5=9. i6 break.
+
+4. S sum prefix, k=0 dan S=0; setiap `k<n` baca a[k] sah dan tambah representable, k naik. Berhenti k=n dengan n−k menurun. Perlu array sah, aritmetika muat, tidak ada mutasi eksternal yang melanggar model.
+
+5. Per i=0,1,2,3,4 masuk 0,1,2,2,2 total7; aksi 0,1,1,1,1 total4.
+
+6. n0/alloc1 fail: pointer null dibebaskan no-op. alloc2 fail: b null,a dilepas. allowed false: dua resource dilepas. Sukses: dua dilepas karena temporary, return true.
+
+7. Kurangi n sebelum continue atau buat update pada for: `for (; n>0; --n) { if(skip) continue; ... }`. Pilih sesuai posisi indeks yang dibutuhkan.
+
+8. −8, invalid, invalid, 0, invalid. Basis10 dan satu tanda opsional.
+
+9. Grammar valid; strtol parse dan ERANGE jika di luar long. Jika long cukup lebar, bandingkan v dengan INT_MAX sebelum cast. INT_MAX legal, yang lebih besar invalid.
+
+10. fgets memuat 4 karakter + terminator. Baca karakter tambahan; jika newline, baris panjang pas; EOF normal dapat diterima jika kebijakan membolehkan. Jika data lain, tolak overlength dan buang sisa; ferror berarti error I/O.
+
+### Bab 4.1 A — Fungsi, lingkup dan array
+
+Tujuan: memecah program menjadi unit kecil yang memiliki kontrak, memahami apa yang dikirim ke fungsi, kemudian memproses kumpulan elemen tanpa melampaui batas.
+
+#### CSP04.01 — Deklarasi, definisi dan prototype fungsi
+
+Fungsi adalah unit kode yang dipanggil untuk melakukan pekerjaan. Sebelum pemanggilan, compiler perlu mengetahui tipe fungsi. **Deklarasi** mengenalkan nama dan tipe. **Definisi** fungsi adalah deklarasi yang juga menyediakan badan implementasi. **Prototype** menetapkan tipe parameter sehingga panggilan dapat diperiksa.
+
+Contoh deklarasi `int clamp_nonnegative(int x);`. Tipe hasil int, nama clamp_nonnegative, satu parameter int. Nama parameter pada prototype opsional; `int clamp_nonnegative(int);` juga deklarasi sah. Definisi:
+
+```c
+int clamp_nonnegative(int x)
+{
+    if (x < 0) return 0;
+    return x;
+}
+```
+
+Jika definisi terlihat sebelum pemanggilan, deklarasi tambahan tidak selalu perlu. Jika implementasi berada setelah fungsi pemanggil atau di file lain, deklarasikan dahulu. Jangan membiarkan pemanggilan tanpa deklarasi: C17 tidak lagi memiliki implicit function declaration yang valid.
+
+Perhatikan:
+
+- `int count(void);` menyatakan fungsi tanpa parameter.
+- `void reset(void);` menyatakan fungsi tanpa hasil dan tanpa parameter.
+- Di C17, deklarasi `int count();` tidak memberi informasi tentang jumlah atau tipe parameter (deklarasi gaya lama tanpa prototype). Ini bukan pilihan yang tepat untuk fungsi nol parameter.
+- C23 menghapus definisi dengan identifier list gaya lama dan mengubah daftar parameter kosong menjadi tanpa parameter. Untuk kode lintas C17/C23, pakai (void) secara eksplisit.
+
+Deklarasi berbeda yang merujuk ke satu fungsi harus bertipe kompatibel. Jika satu file mengira hasilnya int sementara definisi returning double, bukan berarti compiler otomatis menyesuaikan link antarfile. Antarmuka bersama dalam header mencegah ketidaksesuaian. Contoh ilustrasi multi-file, tidak termasuk fixture C17:
+
+```c
+/* clamp.h */
+#ifndef CLAMP_H
+#define CLAMP_H
+int clamp_nonnegative(int x);
+#endif
+```
+
+```c
+/* clamp.c */
+#include "clamp.h"
+int clamp_nonnegative(int x)
+{
+    return x < 0 ? 0 : x;
+}
+```
+
+File pemanggil juga meng-include clamp.h. Kompilasi masing-masing translation unit, kemudian link. Header guard mencegah isi dibaca ulang dalam translation unit sama. Tidak perlu menaruh function body biasa non-static di header yang dibaca banyak translation unit; hal itu dapat menghasilkan lebih dari satu external definition.
+
+Return type tidak boleh array atau function type. Struct bisa menjadi nilai balik, dan pointer bisa merujuk data sesuai kontrak masa hidup (bab berikut). void berarti tidak ada nilai hasil yang bisa dipakai sebagai operand.
+
+#### CSP04.02 — Pass-by-value, parameter dan return
+
+*Argument* adalah nilai/ekspresi pada sisi pemanggil. *Parameter* adalah objek lokal yang menerima nilai argument di dalam fungsi. C menggunakan **pass-by-value**: perubahan parameter scalar tidak langsung mengubah objek pemanggil.
+
+Contoh ilustratif:
+
+```c
+static int bumped(int x)
+{
+    ++x;
+    return x;
+}
+```
+
+Jika int a=8 lalu `int b=bumped(a);`, a tetap 8 dan b=9. Preconditions: x tidak INT_MAX sebelum increment. Fungsi tidak melakukan magis pass-by-reference.
+
+Pointer adalah nilai yang dapat menunjuk objek. Pointer pun dikirim by value. Dalam fungsi `void set_zero(int *p)`, menulis *p mengubah objek yang ditunjuk, bukan karena pointer parameter dikirim by reference. Menetapkan p=NULL hanya mengubah salinan pointer lokal, tidak mengubah variabel pointer pemanggil.
+
+```c
+/* ilustrasi, membutuhkan NULL dari header yang benar */
+static void set_zero_if_present(int *p)
+{
+    if (p != NULL) *p = 0;
+}
+```
+
+Pemanggilan dengan &a menyediakan alamat a. Syarat: p null atau menunjuk objek int yang dapat ditulis dan masih hidup. Tidak ada pemeriksaan C umum untuk membuktikan setiap alamat nonnull valid. Deklarasi pointer const int *p menyatakan tidak boleh memodifikasi int melalui p; ia tidak menjamin data tidak bisa berubah dari jalur lain.
+
+Return membuat kontrol kembali ke pemanggil. Nilai ekspresi return dikonversi ke tipe hasil jika perlu. Untuk fungsi yang mengembalikan nilai, pastikan setiap jalur yang dicapai memiliki return bermakna; pada C17 jika pemanggil menggunakan hasil ketika fungsi selain main berakhir tanpa return, UB. Host main mempunyai aturan khusus: mencapai akhir main ekuivalen return 0. Gunakan int main(void) atau main dengan parameter argc/argv sesuai hosted environment.
+
+Fungsi void dapat return; tanpa operand, atau end body. Jangan try mengembalikan nilai int dari fungsi void. Keduanya memiliki constraint berbeda.
+
+Kontrak yang sederhana:
+
+- Precondition: kondisi yang harus dipenuhi pemanggil.
+- Postcondition: kondisi yang dijanjikan ketika fungsi selesai sesuai status.
+- Efek samping: perubahan yang dilakukan pada objek/file/keadaan luar.
+- Failure mode: cara fungsi menandai kegagalan, termasuk status output.
+
+Contoh min(int a,int b) selalu menerima semua int, tidak punya side effect, mengembalikan nilai yang lebih kecil (tanpa melakukan pengurangan yang mungkin overflow). Kontrak dapat dibuktikan dua kasus comparison.
+
+#### CSP04.03 — Scope, linkage dan recursion
+
+**Scope** (lingkup) adalah bagian teks program tempat nama terlihat. **Linkage** adalah aturan apakah beberapa deklarasi di scope atau file berbeda menunjuk entitas yang sama. **Storage duration** menentukan masa penyimpanan objek. Jangan menyamakan ketiganya.
+
+Contoh:
+
+```c
+int total = 0;             /* file scope, external linkage */
+static int local_total;    /* file scope, internal linkage */
+static void add_tick(void)
+{
+    int step = 1;          /* block scope, automatic */
+    static int calls;      /* block scope, static storage */
+    ++calls;
+    total += step;
+    local_total += step;
+}
+```
+
+Ilustrasi saja: jika dipanggil tanpa batas, increment signed dapat overflow. local_total dan calls diinisialisasi nol secara statis. calls hanya terlihat di blok fungsi tetapi masa hidupnya sepanjang program; step dibuat saat masuk blok (setiap panggilan). Linkage calls adalah none (nama objek lokal static ini bukan satu simbol external yang dapat dirujuk dari file lain). Fungsi static pada file scope mempunyai internal linkage; pemanggilan bisa dari fungsi yang melihat deklarasinya di translation unit itu.
+
+Parameter prototype memiliki function prototype scope; nama berakhir pada akhir deklarator. Label goto memiliki function scope. Identifier objek/fungsi di luar blok mempunyai file scope mulai dari titik deklarasinya. Identifier dalam blok memiliki block scope. Shadowing terjadi ketika nama lokal menyembunyikan nama di scope luar; jangan menduga kedua objek otomatis sama.
+
+Contoh ilustrasi:
+
+```c
+int x = 4;
+{
+    int x = 9;
+    /* x di sini 9 */
+}
+/* x luar tetap 4 */
+```
+
+Potongan ini dipahami di dalam fungsi, bukan potongan lengkap file. Memakai nama sama mengurangi keterbacaan ketika kedua nilai bermakna.
+
+##### Rekursi
+
+*Recursion* berasal dari recur, kembali mengulang. Fungsi rekursif memanggil dirinya sendiri secara langsung atau tidak langsung. C mengizinkan direct dan indirect recursion. Setiap pemanggilan mempunyai objek otomatis tersendiri. Implementasi biasanya memakai call stack (tumpukan aktivasi), tetapi standar tidak mewajibkan struktur stack tertentu atau optimisasi tail-call.
+
+Contoh Euclid gcd unsigned dengan $gcd(a,0)=a$:
+
+```math
+\gcd(a,b)=\gcd(b,a\bmod b)\quad(b>0).
+```
+
+Pembagi b bukan nol pada langkah recursion. Sisa unsigned kurang dari b, sehingga ukuran terminasi turun ke nol. Untuk gcd(0,0), kita memilih kontrak return 0 (konvensi aplikasi); tidak mengklaim bahwa gcd positif matematika terdefinisi unik melalui semua pembagi pada kasus itu.
+
+Jika a=48,b=18:
+
+- gcd(48,18) memanggil gcd(18,12).
+- gcd(18,12) memanggil gcd(12,6).
+- gcd(12,6) memanggil gcd(6,0).
+- Base case mengembalikan 6, lalu semua panggilan meneruskan hasil.
+
+Jangan mengandalkan optimisasi tail-call untuk rekursi sangat dalam. Cabang fibonacci naif mengulang submasalah, berbeda biaya dengan loop atau memoization. Selain waktu, integer overflow dan batas kedalaman harus dipikirkan. Untuk program yang menerima jumlah tak terbatas dari pengguna, iterasi sering lebih tepat.
+
+Contoh factorial checked dengan parameter terbatas: factorial(n) membawa risiko overflow sejak n cukup besar. Menaruh guard setelah perkalian tidak memperbaiki UB atau unsigned wrap; cek dahulu. Fungsi rekursif yang berhenti pada n=0 juga perlu mengurangi n menuju base case hanya saat n positif. Algoritma benar secara bilangan bulat tak terbatas belum tentu benar sebagai C.
+
+#### CSP04.04 — Array, indexing dan batas
+
+Array adalah kumpulan objek berurutan dengan tipe elemen sama. Untuk C17, array ukuran tetap seperti `int a[4] = {2,4,6,8};` terdiri dari empat objek int yang tersimpan berurutan. Indeks 0-based: a[0]=2, a[3]=8. Ukuran satu elemen sizeof(int) byte C, keseluruhan 4*sizeof(int). C byte didefinisikan unit char, tidak perlu diasumsikan 8 bit.
+
+Contoh initializer parsial `int a[4]={5,7};` menetapkan sisa elemen nol. Tetapi `int a[4];` sebagai objek otomatis tanpa initializer mempunyai nilai indeterminate; jangan langsung menjumlah isinya. Array static tanpa initializer mendapat initial zero. Ukuran biasa dari initializer dapat disimpulkan compiler: `int a[]={1,3,5};` length tiga.
+
+Subscript `a[i]` secara semantik setara dengan `*(a+i)`: array expression umumnya dikonversi menjadi pointer elemen pertama, tambah i, lalu dereference. Pointer arithmetic memasuki/bergerak dalam array yang sama termasuk one-past; hasil di luar batas tersebut tidak legal. Pointer tepat setelah elemen terakhir boleh terbentuk sebagai sentinel, tetapi tidak boleh didereference.
+
+Batas array tidak dikontrol otomatis oleh C. a[4] pada array empat elemen adalah akses di luar array (UB). Belum tentu langsung crash, dan tidak boleh dianggap benar hanya karena program mencetak angka yang "masuk akal". Bahkan jika dua array berdampingan, melangkahi akhir array pertama bukan cara portabel mengakses array kedua.
+
+Salah satu sifat array: objek array bukan pointer. Jika a array aktual lokal, sizeof(a) adalah seluruh byte array. `sizeof(a)/sizeof(a[0])` memberikan jumlah elemen (array dengan ukuran lengkap dan nonzero element size), bukan nilai pointer. Ketika a adalah parameter pointer, rumus itu keliru.
+
+Array assignment langsung seperti `a=b` untuk dua array tidak diizinkan. Copy elemen dapat dilakukan dengan loop atau fungsi perpustakaan dengan kontrak panjang/overlap. Struct yang berisi array bisa di-assign sebagai struct, bukan berarti array expression sendiri assignable.
+
+##### Mencari maksimum dengan loop
+
+Untuk array kosong, maksimum tidak mempunyai nilai int tunggal yang bisa dipilih tanpa kebijakan. Return status agar −1 atau INT_MIN tidak diam-diam dijadikan sentinel yang bercampur dengan data sah.
+
+Mulai dari a[0] jika n>0. Untuk tiap indeks $i\ge1$, bandingkan dan simpan terbesar. Invarian sebelum iterasi i: best adalah maksimum a[0..i−1]. Tidak melakukan penjumlahan, jadi semua nilai int legal termasuk batas ekstrem.
+
+#### CSP04.05 — Array parameter, length dan multidimensional array
+
+Ketika menyatakan parameter `int a[10]`, C menyesuaikan deklarasi tersebut menjadi parameter pointer ke int. Angka 10 bukan panjang otomatis yang dikirim saat call. Contoh `void f(const int a[], size_t n);` ekuivalen tipe parameter pointer dengan `void f(const int *a, size_t n);`.
+
+Panjang perlu disampaikan eksplisit atau melalui struktur/kontrak khusus. Sumber panjang yang benar adalah array aktual di pemanggil, bukan pointer parameter di dalam callee.
+
+Syntax `int a[static 10]` pada parameter berarti kontrak akses sedikitnya 10 elemen pada argumen; bukan alokasi static dan bukan pemeriksaan runtime yang wajib. Jangan menggunakannya jika API menerima array kosong atau null. Untuk API generik a boleh null hanya ketika n=0 dan fungsi tidak mengaksesnya. Bahkan pada n=0, jangan melakukan pointer arithmetic pada null.
+
+Array 2 dimensi `int matrix[2][3];` adalah array dua elemen, masing-masing array 3 int. Baris berurutan dan elemen di tiap baris juga berurutan. Urutan tata letak row major:
+
+```text
+matrix[0][0], matrix[0][1], matrix[0][2],
+matrix[1][0], matrix[1][1], matrix[1][2]
+```
+
+Indeks yang sah: row 0..1, col 0..2. Offset byte relatif terhadap awal secara representasi: $(3r+c)\cdot sizeof(int)$ untuk indeks legal. Jangan meratakan akses dengan int* ke semua baris tanpa memperhatikan batas subarray menurut aturan pointer; gunakan matrix[r][c] atau pointer-ke-baris. `matrix[0][3]` tidak sah walaupun lokasinya bersebelahan dengan baris berikut.
+
+Parameter `const int m[][3]` disesuaikan menjadi pointer ke array 3 const int, bukan pointer ke pointer. Untuk C17, konversi dari array-of-nonconst ke pointer-to-array-of-const mempunyai batas qualifier; gunakan matrix const sejak deklarasi saat contoh interface const (C23 menyelaraskan array qualification lebih luas). Dimensi pertama bisa dikirim length terpisah. Dimensi berikutnya harus diketahui supaya pointer arithmetic tahu ukuran baris.
+
+VLA (variable length array) menyediakan tipe dengan ukuran runtime apabila didukung. Contoh `int m[rows][cols]` dalam fungsi memerlukan bound positif dan ukuran yang layak; C17 mengizinkan implementasi tanpa dukungan VLA. Baseline di sini memakai dimensi baris konstan atau array satu dimensi dengan panjang eksplisit, bukan mengandalkan VLA. Untuk representasi dinamis matriks datar, periksa rows*cols tidak overflow size_t dan indeks r,c sah sebelum perhitungan offset.
+
+##### Fixture C17
+
+Gabungkan helper fungsi scalar, output parameter, rekursi dan array. Tes menggunakan data kecil yang deterministik, tanpa input eksternal.
+
+<!-- c17-test: functions-arrays-contracts -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <limits.h>
+
+static int clamp_nonnegative(int x);
+static unsigned gcd(unsigned a, unsigned b);
+static bool max_int(const int *a, size_t n, int *out);
+static bool cell3(const int (*m)[3], size_t rows,
+                  size_t row, size_t col, int *out);
+
+static int clamp_nonnegative(int x)
+{
+    return x < 0 ? 0 : x;
+}
+
+static unsigned gcd(unsigned a, unsigned b)
+{
+    if (b == 0u) return a;
+    return gcd(b, a % b);
+}
+
+static bool max_int(const int *a, size_t n, int *out)
+{
+    if (!out || !a || n == 0) return false;
+    int best = a[0];
+    for (size_t i = 1; i < n; ++i) {
+        if (a[i] > best) best = a[i];
+    }
+    *out = best;
+    return true;
+}
+
+static bool cell3(const int (*m)[3], size_t rows,
+                  size_t row, size_t col, int *out)
+{
+    if (!out || !m || row >= rows || col >= 3u) return false;
+    *out = m[row][col];
+    return true;
+}
+
+int main(void)
+{
+    int source = -7;
+    int answer = clamp_nonnegative(source);
+    assert(source == -7 && answer == 0);
+    answer = clamp_nonnegative(7);
+    assert(answer == 7);
+    unsigned d = gcd(48u, 18u);
+    assert(d == 6u);
+    d = gcd(0u, 0u);
+    assert(d == 0u);
+    const int data[] = { INT_MIN, -3, INT_MAX, 5 };
+    size_t n = sizeof data / sizeof data[0];
+    bool ok = max_int(data, n, &answer);
+    assert(ok && answer == INT_MAX);
+    ok = max_int(NULL, 0, &answer);
+    assert(!ok && answer == INT_MAX);
+    ok = max_int(data, 0, &answer);
+    assert(!ok && answer == INT_MAX);
+    const int m[2][3] = { {2, 4, 6}, {8, 10, 12} };
+    ok = cell3(m, 2u, 1u, 2u, &answer);
+    assert(ok && answer == 12);
+    ok = cell3(m, 2u, 0u, 3u, &answer);
+    assert(!ok && answer == 12);
+    ok = cell3(m, 2u, 2u, 0u, &answer);
+    assert(!ok && answer == 12);
+    return 0;
+}
+```
+
+Precondition pointer output pada setiap helper: null atau alamat objek int yang dapat ditulis. a/m bukan data yang dapat ditebak panjangnya oleh fungsi. Tes menolak indeks ilegal *sebelum* mengevaluasi subscript. Perhatikan max_int menolak null karena ia mensyaratkan n>0; fungsi lain yang mengembalikan total kosong mungkin menerima null,n=0. Tidak ada klaim compile pass sampai CI dijalankan.
+
+##### Kredit sumber
+
+K33 Jens Gustedt, [Modern C, Third Edition, Chapter 7 preview](https://livebook.manning.com/book/modern-c-third-edition/chapter-7), actual pembuka fungsi modular, §7.1–7.3 heading; tidak diklaim membaca seluruh isi bab. K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), §§6.2.1–.4, 6.3.2.1, 6.5.2.1–.2, 6.7.6.2–.3, 6.9.1 actual; [WG14 N1570](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) untuk subset aturan C17 §§6.2–6.9, khususnya declarator lama, penyesuaian array dan type qualification. Kedua dokumen adalah draft dalam edisi berbeda. Contoh API, invarian, test cases dan penjelasan dibuat baru; tidak menjamin stack fisik tertentu.
+
+#### Latihan bertahap
+
+1. Apakah `int sum(int, int);` definisi?
+2. Apakah `int sum(int a,int b){ return a+b; }` prototype dan definisi?
+3. Dalam C17 beda `int f();` dan `int f(void);`?
+4. Mengapa header deklarasi dipakai oleh implementasi dan pemanggil?
+5. Bolehkah fungsi return array langsung?
+6. Apa arti void dalam tipe hasil?
+7. `f` dipanggil sebelum deklarasi pada C17. Legal?
+8. Mengapa function body biasa nonstatic dalam header yang di-include dua TU bermasalah?
+9. `a=5; b=bumped(a);` dengan bumped menambah x satu dan return. a,b?
+10. Jika fungsi mengubah parameter int lokal, objek pemanggil berubah?
+11. Jika fungsi `*p=7` dengan p=&a yang valid, a?
+12. Jika fungsi menetapkan pointer parameter p=NULL, pointer pemanggil berubah?
+13. Parameter `const int *p` melarang apa?
+14. Pointer nonnull selalu valid untuk dereference?
+15. Jika hosted main berakhir tanpa return, status?
+16. Fungsi biasa nonvoid mencapai akhir lalu nilai dipakai. Legal?
+17. Apa precondition?
+18. Apa postcondition?
+19. Objek lokal otomatis dideklarasikan dalam blok. Scope?
+20. File-scope `static int x;` linkage?
+21. Block-scope `static int x;` linkage dan duration?
+22. Parameter nama dalam prototype scope sampai mana?
+23. Label goto mempunyai scope apa?
+24. Jika global x=4, lalu lokal x=9 dalam blok, sesudah blok global?
+25. gcd(21,14) memanggil apa sebelum base?
+26. Mengapa rekursi gcd terminasi?
+27. Apakah C menjamin optimisasi tail recursive?
+28. Apa beda beberapa recursive invocations terhadap automatic local variables?
+29. int a[4]={5,7}; nilai a[2],a[3]?
+30. int a[]={2,3,4}; jumlah elemen?
+31. Array empat elemen int; indeks valid?
+32. Bolehkah membentuk a+4 pada array panjang 4?
+33. Bolehkah mengakses a[4]?
+34. Apa rumus panjang array aktual?
+35. Apakah array langsung dapat diassign dengan a=b?
+36. Parameter `int a[10]`: apakah compiler mengirim length 10?
+37. Arti `int a[static 10]` pada parameter?
+38. Array matrix[2][3] int; indeks terakhir?
+39. Apakah matrix[0][3] legal walaupun row-major?
+40. Parameter `int m[][3]` setara int**?
+
+#### Evaluasi mandiri
+
+1. Buat prototype fungsi min int dua operand dan implementasi aman pada rentang int penuh.
+2. Jelaskan a sebelum/sesudah dua pemanggilan set_zero_if_present(&a) dan set_zero_if_present(NULL), a awal9.
+3. Perbaiki header `int sample();` untuk API nol parameter lintas C17/C23; mengapa?
+4. File-scope total, file-scope static helper, block-scope static count. Klasifikasikan scope/linkage/duration yang relevan.
+5. Buktikan gcd(35,22) dengan trace dan ukuran terminasi.
+6. Array int a[6]={1,8,-3,8,0}; nilai elemen terakhir dan max?
+7. Fungsi max_int menerima n=0 dan output awal −5. Bagaimana status dan output? Mengapa?
+8. Jelaskan mengapa sizeof(a)/sizeof(a[0]) dalam `void f(int a[10])` tidak menghitung 10.
+9. matrix[3][4], hitung offset legal matrix[2][1] dalam unit int; tolak matrix[1][4].
+10. Buat kontrak cell3 untuk n baris dan out, jelaskan kapan tidak mengevaluasi m[row][col].
+
+#### Pembahasan latihan
+
+1. Bukan; itu prototype, tanpa body.
+
+2. Definisi juga deklarasi ber-prototype; addition harus representable.
+
+3. Yang pertama tidak menyatakan parameter secara lengkap; yang kedua menetapkan nol parameter.
+
+4. Agar compiler memeriksa tipe kompatibel dari satu sumber antarmuka.
+
+5. Tidak; gunakan struct yang memuat array atau pointer dengan kontrak yang tepat.
+
+6. Tidak menghasilkan nilai yang dapat dipakai sebagai operand.
+
+7. Tidak untuk pemanggilan tanpa deklarasi; butuh proper declaration.
+
+8. Bisa menghasilkan dua external definition untuk fungsi sama.
+
+9. a=5,b=6.
+
+10. Tidak, parameter menerima salinan nilai.
+
+11. a menjadi 7 karena objek yang ditunjuk diubah.
+
+12. Tidak, kecuali ia diberikan alamat pointer untuk dimodifikasi lewat indirection.
+
+13. Modifikasi int melalui p. Bukan jaminan universal data tak berubah.
+
+14. Tidak; harus menunjuk objek sesuai tipe, lifetime, batas dan akses.
+
+15. Seperti return 0.
+
+16. UB; semua jalur nilai harus memberikan return.
+
+17. Syarat yang harus dipenuhi pemanggil agar kontrak berlaku.
+
+18. Jaminan keadaan/hasil sesudah fungsi sukses atau sesuai status kontrak.
+
+19. Dari titik deklarasi sampai akhir blok, kecuali tersembunyi; lifetime mengikuti blok/entry.
+
+20. Internal; static storage duration.
+
+21. No linkage, static duration; nama lokal, objek hidup sepanjang program.
+
+22. Akhir declarator.
+
+23. Function scope.
+
+24. Tetap 4 jika tidak dimodifikasi melalui jalur lain.
+
+25. gcd(14,7), lalu gcd(7,0); hasil7.
+
+26. Jika b positif, `a%b < b` dan nonnegatif; ukuran b menurun.
+
+27. Tidak.
+
+28. Setiap invocation punya instance otomatis terpisah.
+
+29. 0,0.
+
+30. 3.
+
+31. 0..3.
+
+32. Ya one-past; jangan dereference.
+
+33. Tidak, UB.
+
+34. sizeof a / sizeof a[0]. Tidak berlaku pointer parameter.
+
+35. Tidak, array bukan modifiable lvalue untuk assignment.
+
+36. Tidak, parameter disesuaikan ke int*. Panjang perlu kontrak terpisah.
+
+37. Argumen wajib memberi akses setidaknya 10 elemen; bukan otomatis alokasi atau pemeriksaan runtime.
+
+38. matrix[1][2].
+
+39. Tidak, melewati subarray pertama.
+
+40. Tidak, pointer ke array 3 int (int (*)[3]).
+
+#### Pembahasan evaluasi
+
+1. `int min_int(int a,int b);` lalu body `return a < b ? a : b;`, tidak mengurangkan operand.
+
+2. Call pertama menulis a=0, call kedua tidak melakukan dereference dan a tetap0.
+
+3. `int sample(void);`. C17 daftar kosong tidak prototype, C23 bermakna nol parameter; (void) konsisten.
+
+4. total file/external/static storage; helper function file/internal (storage duration kategori objek, bukan fungsi); count block/no linkage/static storage.
+
+5. gcd(22,13),gcd(13,9),gcd(9,4),gcd(4,1),gcd(1,0), hasil1. Argumen kedua turun sampai 0, setiap remainder hanya ketika pembagi nonzero.
+
+6. a[5]=0 karena partial initializer; maksimum8.
+
+7. false, tetap−5. Tidak ada maksimum konvensional untuk array kosong; output tidak diubah pada error.
+
+8. Array declarator pada parameter disesuaikan ke pointer. Pembilang ukuran pointer; penyebut ukuran int. Kebetulan angka sama tidak mengubah fakta.
+
+9. Offset 4·2+1=9 int. Kolom4 di luar baris panjang4 walau byte berikut mungkin row2.
+
+10. m null atau pointer array baris legal n, out null atau writable int; tolak null, row≥rows atau col≥3 sebelum subscript. Berhasil menghasilkan nilai; gagal output lama tetap.
+
+### Bab 4.1 B — String C, kapasitas dan kontrak API
+
+Array char bukan otomatis teks yang aman. Dalam bahasa C, string memiliki aturan terminasi dan masa hidup. Setelah memahami batas, kita dapat membuat fungsi kecil untuk mengambil data, menyalinnya tanpa memotong diam-diam, dan mengembalikan status kesalahan.
+
+#### CSP04.06 — C string, terminator dan length
+
+String C adalah rangkaian karakter berurutan yang diakhiri null character pertama (nilai nol, ditulis '\0'). **Terminator** berasal dari terminate: penanda akhir data. Karakter '0' (digit nol) adalah karakter yang berbeda dari '\0'.
+
+Contoh:
+
+```c
+char word[] = "bus";
+```
+
+Compiler membentuk array empat char: 'b','u','s','\0'. Panjang string 3; capacity array 4 byte C. sizeof word = 4 karena sizeof(char)=1, dan strlen(word)=3.
+
+Kata kosong `""` memiliki panjang 0 tetapi tetap membutuhkan satu terminator. Karena itu string kosong bukan null pointer. Null pointer berarti tidak menunjuk objek yang sah untuk pembacaan string.
+
+Perhatikan tiga deklarasi berikut (contoh terpisah):
+
+```c
+char a[5] = "bus";         /* b,u,s,0,0 */
+char b[3] = "bus";         /* b,u,s; tidak ada terminator */
+const char *p = "bus";     /* pointer ke string literal */
+```
+
+b sah diinisialisasi oleh karakter string literal yang muat, tetapi bukan string C terterminasi dalam array itu. Jangan memanggil strlen(b). Pointer p bukan array ukuran empat di variabel p; sizeof p memberi ukuran pointer. String literal C memiliki storage duration static, dan mencoba memodifikasinya adalah UB, walaupun tipe literal bukan array const char dalam C. Karena itu gunakan const char *p untuk menyatakan tidak menulisnya.
+
+Array char dapat memiliki embedded null:
+
+```c
+char bytes[] = { 'a', '\0', 'b', '\0' };
+```
+
+strlen(bytes)=1. sizeof bytes=4. Dua nilai tersebut menjawab pertanyaan berbeda. Jika data merupakan buffer biner, pakai panjang eksplisit; jangan membuang data setelah zero byte hanya karena memakai fungsi string.
+
+Panjang string menghitung unit char, bukan grapheme, bukan jumlah karakter visual manusia, dan bukan jumlah Unicode code point. Pada UTF-8, beberapa code point terdiri dari beberapa byte. C tidak menjamin execution character set tertentu; untuk format Unicode atau protokol, bicarakan encoding eksplisit (materi RDI). Tidak boleh mengklaim strlen sebagai penghitung huruf, terutama untuk emoji atau aksara dengan combining marks.
+
+##### Panjang yang dibatasi
+
+strlen mensyaratkan string valid. Ia memeriksa hingga null pertama; tidak tahu capacity buffer. Jangan memanggil strlen pada data tak terbukti terterminasi. Fungsi bounded_length dapat memeriksa paling banyak cap char:
+
+```c
+/* ilustrasi; membutuhkan <stdbool.h>, <stddef.h> */
+static bool bounded_length(const char *s, size_t cap, size_t *out)
+{
+    if (!s || !out) return false;
+    for (size_t i = 0; i < cap; ++i) {
+        if (s[i] == '\0') {
+            *out = i;
+            return true;
+        }
+    }
+    return false;
+}
+```
+
+Precondition: s null atau mengacu rangkaian minimal cap byte yang boleh dibaca. out null atau objek size_t valid yang dapat ditulis. Jika terminator dalam batas, true dan panjang ditulis; jika tidak, false dan output tidak diubah. Fungsi tidak membuat pointer arbitrer aman: capacity harus sesuai objek nyata, bukan angka yang diklaim input.
+
+Jika cap=0, loop tidak mengevaluasi s[i] sedikit pun. Tidak ada terminator dalam rentang kosong, maka false. Jika cap=5 dan terminator di indeks4, sukses panjang4. Jika semua lima byte nonzero, gagal tanpa membaca indeks5.
+
+Invarian sebelum iterasi i: semua indeks 0..i−1 valid dan nonzero. Jika menemukan nol pada i, i adalah indeks nol pertama. Jika loop sampai cap, tidak ada terminator di area yang boleh dibaca.
+
+#### CSP04.07 — String parsing, copying dan capacity
+
+**Capacity** adalah jumlah elemen yang boleh dipakai di buffer, **length** adalah jumlah elemen data aktual sebelum terminator. Untuk string length L, destination butuh minimal L+1 byte. Hindari menghitung L+1 sebelum memahami batas tipe; syarat `L < cap` sekaligus menjamin L+1 representable dan ≤cap ketika keduanya size_t.
+
+Fungsi pustaka bukan otomatis aman:
+
+| fungsi | kontrak penting |
+|---|---|
+| strlen | string sumber valid dan terminasi |
+| strcpy | sumber string valid, tujuan cukup untuk length+1, tidak overlap |
+| strncpy | tulis n byte (padding bila sumber pendek); dapat tidak terterminasi bila sumber panjang≥n |
+| strcat | tujuan sudah berisi string, kapasitas cukup untuk kedua isinya dan terminator, tidak overlap |
+| strncat | n merupakan batas karakter sumber yang diappend, bukan total capacity destination |
+| memcpy | salin byte tepat n; dua region tidak boleh overlap |
+| memmove | salin n byte dengan semantik overlap yang aman; kedua region tetap harus sah |
+| strcmp | dua string valid; hasil tanda negatif/nol/positif, bukan wajib tepat −1/0/1 |
+
+Tidak ada fungsi yang mengetahui capacity secara ajaib melalui pointer umum. Jangan memakai strncpy sebagai substitusi drop-in "safe strcpy"; jika sumber tepat panjang n, terminator tidak ditambahkan. Menulis null manual setelah truncation dapat membuat string valid, tetapi mengubah data; kontrak harus mengungkap truncation.
+
+Contoh copy string dengan kontrak *reject* (tolak bila tak muat), bukan truncate:
+
+1. Pastikan sumber terbukti terterminasi dalam src_cap.
+2. Dapatkan length L.
+3. Jika L≥dst_cap, kembalikan status tidak cukup.
+4. Gunakan memmove(dst,src,L+1), setelah kedua region valid.
+
+memmove membolehkan overlap, seperti menghapus karakter awal string dari buffer sama. Namun perlu memastikan semua pembacaan valid sebelum menulis. Untuk append, periksa dlen valid dan src_len≤cap−dlen−1. Hindari overflow pada rumus dlen+src_len+1. Jika source dan destination overlap, gunakan memmove hanya dengan panjang snapshot yang dibuktikan; jangan memakai memcpy/strcat.
+
+snprintf untuk format berkapasitas terbatas: bila n positif, ia membatasi tulisan ke n−1 karakter dan menambahkan terminator sesuai kontrak sukses. Return adalah jumlah yang *akan* ditulis jika kapasitas cukup (tanpa terminator), atau nilai negatif bila error encoding. Jadi periksa return negatif dahulu; jika tidak, periksa `(uintmax_t)r >= (uintmax_t)cap` untuk truncation; pada target biasa `(size_t)r >= cap` juga sah jika r representable sebagai size_t. Perbandingan uintmax_t menjaga rentang; konversi size_t/unsigned int yang relevan harus representable pada uintmax_t di C17. Untuk proyek kecil dengan cap dan format bounded di sini, pemeriksaan uintmax_t mudah.
+
+Contoh ilustrasi:
+
+```c
+/* potongan; membutuhkan stdio.h */
+char note[5];
+int r = snprintf(note, sizeof note, "%s", "abcdef");
+```
+
+Pada output karakter dasar, r=6, note berisi "abcd"; truncation terdeteksi. Ini bukan success penuh, walaupun note terterminasi. Untuk cap 0, snprintf bisa dipanggil dengan null pointer sebagai tujuan untuk menghitung panjang yang diharapkan, tanpa penulisan; tidak semua fungsi string mengizinkan pointer null, bahkan pada n=0.
+
+Jangan memakai data tak dipercaya sebagai format string langsung. Untuk mencetak data teks dengan printf/snprintf, gunakan format tetap "%s" dan parameter string valid. Jika data tidak terterminasi, API dengan panjang yang sesuai lebih tepat.
+
+##### Parsing tanpa mengubah buffer
+
+Misal input konfigurasi sederhana "mode:12". Tujuan parse adalah membagi bidang nama dan count, lalu memeriksa bahwa count berada dalam rentang yang disepakati. Jangan menulis null pada separator string literal atau buffer const. Gunakan indeks/panjang untuk memandang substring.
+
+Grammar untuk latihan:
+
+- Nama 1..7 karakter dari a..z (execution alphabet C tidak dijamin seluruh huruf berurutan secara nilai, maka fixture menggunakan daftar karakter eksplisit).
+- Tepat satu pemisah ':'.
+- Count minimal satu digit desimal, 0..999.
+- Tidak ada whitespace, sign, atau ekor; terminator harus berada dalam src_cap.
+
+Digit char '0'..'9' berurutan menurut C. Akumulasi nilai digit dengan v baru = 10v+d; pastikan v≤(999−d)/10 sebelum operasi. Ini menghindari overflow dan menegakkan batas bisnis yang lebih kecil dari batas unsigned.
+
+Leading zero legal dalam grammar ini; "a:000" menghasilkan count 0. Tidak boleh pakai strlen langsung untuk sumber belum terverifikasi. Setelah bounded_length, semua indeks yang lebih kecil daripada length aman untuk dibaca di bawah precondition. Embedded null menjadikan s string berakhir di sana: bytes tambahan setelah null tidak termasuk record. Jika kontrak protokol mensyaratkan seluruh buffer sebagai record exact length, perlu versi span berbasis panjang yang menolak embedded null; jangan menyebut fungsi string ini memvalidasi semua byte capacity.
+
+#### CSP04.08 — Struct awal, output parameter dan API contract
+
+**Struct** (structure) mengelompokkan beberapa objek sebagai satu nilai; tiap anggota punya tipe dan nama. Misalnya konfigurasi berisi char name[8] dan unsigned count. Anggota diakses dengan dot jika objek struct, arrow jika pointer ke struct.
+
+```c
+struct Entry {
+    char name[8];
+    unsigned count;
+};
+```
+
+Definisi ini membuat tag Entry, bukan instance. Deklarasi `struct Entry entry = {0};` membuat instance dengan anggota diinisialisasi nol. Bisa menggunakan initializer bernama:
+
+```c
+struct Entry entry = { .name = "mode", .count = 12u };
+```
+
+Tag struct berada di namespace tag yang berbeda dari identifier biasa. typedef dapat memberi alias tipe tanpa kata struct; bukan membuat tipe baru yang independen.
+
+Struct dapat di-assign atau dikembalikan by value. Anggota array turut tersalin secara nilai bersama struct; sebagai array expression terpisah anggota tersebut tidak assignable secara langsung. Ukuran sizeof(struct Entry) bisa lebih besar dari jumlah sizeof anggota karena padding/alignment. Jangan serialisasi struct mentah sebagai format file lintas platform, dan jangan menguji equality semantik dengan memcmp seluruh struct. Padding dan representasi integer bisa berbeda. Untuk equality, bandingkan field menurut kontrak, misal count dan strcmp(name).
+
+**API** (application programming interface) berarti kontrak cara bagian lain memanggil layanan. Precondition, status, ownership, kapasitas, nullability dan efek samping harus dinyatakan. Untuk parser:
+
+- input pointer dapat null (ditolak) atau menunjuk src_cap byte readable.
+- out pointer null (ditolak) atau menunjuk objek struct Entry writable yang valid.
+- Sukses: isi entry baru.
+- Error: out tidak berubah.
+- Pemanggil tetap memiliki seluruh buffer; fungsi tidak mengalokasi atau menyimpan pointer input.
+- Status membedakan null arg, no terminator, syntax, name length, dan numeric range.
+
+Gunakan temporary struct entry, isi sementara, kemudian commit `*out = temp;` setelah seluruh validasi. Ini menghindari sebagian state berubah pada error pertengahan parse. Untuk fungsi yang melibatkan resource atau concurrent observation, commit membutuhkan disiplin tambahan; struct assignment bukan jaminan atomic.
+
+#### CSP04.09 — Test kasus batas dan decomposition fungsi
+
+*Decomposition* berarti memecah pekerjaan menjadi bagian yang dapat dijelaskan dan dibuktikan sendiri. Uji batas bukan hanya menambah angka random; pilih titik di mana kontrak berubah dari sah menjadi tidak sah. Untuk parser, bagian helper:
+
+- bounded_length memvalidasi terminator.
+- copy_text memeriksa muat dan menangani overlap.
+- valid_name_char memeriksa alfabet.
+- parse_count menghitung count dengan batas.
+- parse_entry menggabungkan dan memberi status.
+
+Fixture berikut dapat dijalankan sendiri. Ia tidak memakai platform-specific API, input eksternal atau optimisasi yang tak ditentukan. Return status dibandingkan secara eksplisit; panggilan yang mengubah hasil dilakukan di luar assert.
+
+<!-- c17-test: bounded-string-entry-api -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+
+struct Entry {
+    char name[8];
+    unsigned count;
+};
+
+enum Status {
+    ST_OK, ST_NULL, ST_TERMINATOR, ST_SYNTAX,
+    ST_NAME_LENGTH, ST_RANGE
+};
+
+static bool bounded_length(const char *s, size_t cap,
+                           size_t *out)
+{
+    if (!s || !out) return false;
+    for (size_t i = 0; i < cap; ++i) {
+        if (s[i] == '\0') {
+            *out = i;
+            return true;
+        }
+    }
+    return false;
+}
+
+static bool copy_text(char *dst, size_t dst_cap,
+                      const char *src, size_t src_cap)
+{
+    if (!dst || !src) return false;
+    size_t len;
+    if (!bounded_length(src, src_cap, &len)) return false;
+    if (len >= dst_cap) return false;
+    memmove(dst, src, len + 1u);
+    return true;
+}
+
+static bool valid_name_char(char c)
+{
+    const char allowed[] = "abcdefghijklmnopqrstuvwxyz";
+    for (size_t i = 0; i < sizeof allowed - 1u; ++i) {
+        if (c == allowed[i]) return true;
+    }
+    return false;
+}
+
+static enum Status parse_count(const char *s, size_t n,
+                               unsigned *out)
+{
+    if (n == 0u) return ST_SYNTAX;
+    unsigned v = 0;
+    for (size_t i = 0; i < n; ++i) {
+        if (s[i] < '0' || s[i] > '9') return ST_SYNTAX;
+        unsigned digit = (unsigned)(s[i] - '0');
+        if (v > (999u - digit) / 10u) return ST_RANGE;
+        v = v * 10u + digit;
+    }
+    *out = v;
+    return ST_OK;
+}
+
+static enum Status parse_entry(const char *src, size_t cap,
+                               struct Entry *out)
+{
+    if (!src || !out) return ST_NULL;
+    size_t len;
+    if (!bounded_length(src, cap, &len)) return ST_TERMINATOR;
+
+    size_t sep = 0;
+    while (sep < len && src[sep] != ':') {
+        if (!valid_name_char(src[sep])) return ST_SYNTAX;
+        ++sep;
+    }
+    if (sep == len || sep == 0u) return ST_SYNTAX;
+    struct Entry temp = {0};
+    if (sep >= sizeof temp.name) return ST_NAME_LENGTH;
+
+    /* sep < len, hence sep+1 <= len; no underflow */
+    enum Status status = parse_count(src + sep + 1u,
+                                    len - sep - 1u, &temp.count);
+    if (status != ST_OK) return status;
+    memmove(temp.name, src, sep);
+    temp.name[sep] = '\0';
+    *out = temp;
+    return ST_OK;
+}
+
+int main(void)
+{
+    char buffer[5] = "old";
+    bool ok = copy_text(buffer, sizeof buffer, "abcd", 5u);
+    assert(ok && strcmp(buffer, "abcd") == 0);
+    ok = copy_text(buffer, sizeof buffer, "abcde", 6u);
+    assert(!ok && strcmp(buffer, "abcd") == 0);
+    ok = copy_text(buffer, sizeof buffer, buffer + 1, 4u);
+    assert(ok && strcmp(buffer, "bcd") == 0);
+    ok = copy_text(buffer, sizeof buffer, "", 1u);
+    assert(ok && buffer[0] == '\0');
+    char no_null[] = {'a', ':', '5'};
+    size_t len = 90u;
+    ok = bounded_length(no_null, sizeof no_null, &len);
+    assert(!ok && len == 90u);
+
+    struct Entry e = { .name = "old", .count = 55u };
+    enum Status st = parse_entry("router:999", 11u, &e);
+    assert(st == ST_OK && strcmp(e.name,"router") == 0
+           && e.count == 999u);
+    st = parse_entry("abcdefg:0", 10u, &e);
+    assert(st == ST_OK && strcmp(e.name,"abcdefg") == 0
+           && e.count == 0u);
+    st = parse_entry("abcdefgh:0", 11u, &e);
+    assert(st == ST_NAME_LENGTH && strcmp(e.name,"abcdefg") == 0
+           && e.count == 0u);
+    st = parse_entry("a:1000", 7u, &e);
+    assert(st == ST_RANGE && e.count == 0u);
+    st = parse_entry("a:-1", 5u, &e);
+    assert(st == ST_SYNTAX && e.count == 0u);
+    st = parse_entry("a:", 3u, &e);
+    assert(st == ST_SYNTAX);
+    st = parse_entry(no_null, sizeof no_null, &e);
+    assert(st == ST_TERMINATOR);
+    st = parse_entry(NULL, 0u, &e);
+    assert(st == ST_NULL);
+    st = parse_entry("a:000", 6u, &e);
+    assert(st == ST_OK && e.count == 0u && strcmp(e.name,"a") == 0);
+    char note[8];
+    int written = snprintf(note, sizeof note, "%s", "abcdef");
+    assert(written >= 0 && (uintmax_t)written < sizeof note);
+    assert(strcmp(note, "abcdef") == 0);
+    int required = snprintf(NULL, 0u, "%s", "abcdef");
+    assert(required == 6);
+    return 0;
+}
+```
+
+Sumber cap pada fixture sesuai ukuran literal (termasuk terminator). Perhatikan panjang "router:999"=10 karakter, capacity 11; "abcdefg:0"=9, capacity 10. Tidak ada panggilan yang menjanjikan kapasitas lebih besar daripada objeknya. parse_count adalah helper internal dengan precondition n karakter readable dan out valid; hanya parse_entry yang memanggil setelah memastikan area tersebut. ST_RANGE dapat muncul sebelum karakter ekor yang invalid jika nilai lebih dulu melebihi batas; kontrak mengembalikan kegagalan yang pertama ditemukan, bukan prioritas universal seluruh error.
+
+Test minimum:
+
+| kasus | alasan |
+|---|---|
+| empty name | syntax boundary |
+| name 7 char | maksimal muat plus terminator |
+| name 8 char | pertama terlalu panjang |
+| count 0 dan 999 | sah, ujung rentang |
+| count 1000 | tepat di luar rentang |
+| missing separator, empty count | grammar tidak lengkap |
+| invalid sign/letter | bukan digit |
+| terminator pos terakhir | valid |
+| tanpa terminator | reject, tidak membaca lebih jauh |
+| dst_cap 0 dan length=cap | reject |
+| copy overlap | semantik memmove |
+| output lama pada error | properti transaksi |
+
+Fixture bukan bukti compiler/library portability semua target. Tambahkan test untuk branch error lain, dan jalankan compiler/warning/sanitizer yang telah dikonfigurasi. Sanitizer membantu mendeteksi kesalahan pada jalur yang dijalankan; tidak membuktikan tidak ada bug pada input lain. Jangan sengaja menjalankan UB sebagai tes keberhasilan.
+
+##### Kredit sumber
+
+K33 Jens Gustedt [Modern C, Third Edition, Chapter 6 preview](https://livebook.manning.com/book/modern-c-third-edition/chapter-6), actual pembuka jenis aggregate, array dan struct, serta [Chapter 7 preview](https://livebook.manning.com/book/modern-c-third-edition/chapter-7) pembuka modularitas. Preview Ch8 penuh tidak tersedia; tidak diklaim membaca seluruh bab library. K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §§6.4.5, 6.5.2.3, 6.7.2.1, 7.23.6.5, 7.26.2–.4 dan 7.26.6.4 actual, termasuk strncpy, memcpy/memmove, strcmp, strlen dan snprintf. Tambahan [WG14 N1570 C11 draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) §§7.21.6.5, 7.24.2–.6 untuk API yang diterapkan dalam C17. Semua kode, grammar, contoh dan test baru; tidak mengklaim CI telah lulus sebelum laporan aktual.
+
+#### Latihan bertahap
+
+1. char s[]="hi"; sizeof s dan strlen(s)?
+2. char s[8]="hi"; sizeof s dan strlen?
+3. char s[2]="hi"; apakah string terterminasi?
+4. char s[]=""; ukuran dan panjang?
+5. char b[]={'x','\0','y','\0'}; sizeof dan strlen?
+6. Apakah `NULL` string kosong?
+7. Boleh menulis pada string literal melalui char*?
+8. Apakah strlen menghitung jumlah grapheme Unicode?
+9. bounded_length cap=0, apakah membaca byte?
+10. Sumber lima byte, null di indeks4; bounded length?
+11. Sumber lima byte nonzero semua, bounded_length cap5?
+12. String length 9 perlu capacity minimum?
+13. Destination cap4, source length4. Sukses copy reject?
+14. Destination cap1, source kosong. Sukses?
+15. Mengapa strncpy dengan n sama length sumber berbahaya untuk string output?
+16. Memmove untuk dua region overlap boleh?
+17. Memcpy untuk region overlap boleh?
+18. strcmp mengembalikan −7. Apa artinya?
+19. strncat parameter n berarti total capacity tujuan?
+20. snprintf cap5 menulis teks enam char, return6. Sukses penuh?
+21. snprintf cap0 dan s=NULL legal?
+22. Format pengguna tidak dipercaya dalam printf; cara aman untuk string valid?
+23. Destination capacity 8, length awal3, append length4. Muat?
+24. Destination capacity8, length awal5, append length3. Muat?
+25. Parser Entry menerima `a:7`?
+26. Parser `abcdefg:999`?
+27. Parser `abcdefgh:1`?
+28. Parser `:12`?
+29. Parser `foo`?
+30. Parser `abc:001`?
+31. Parser `abc:-1`?
+32. Parser `abc:1000`?
+33. Apa perbedaan `e.count` dan `p->count`?
+34. Apakah `typedef struct Entry Entry;` membuat tipe independen baru?
+35. Apakah sizeof Entry pasti 8+sizeof(unsigned)?
+36. Mengapa tidak memcmp seluruh struct sebagai equality?
+37. Mengapa temporary struct diisi dahulu?
+38. Apakah struct assignment selalu atomik terhadap thread?
+39. Test panjang nama tepat 7 dan 8 menguji apa?
+40. Apakah sanitizer tanpa error berarti program benar semua input?
+
+#### Evaluasi mandiri
+
+1. Diberi char a[4]={'A','B','C','D'} dan char b[4]={'A','B','\0','D'}. Bounded length dan strlen?
+2. Kontrak copy reject dst cap4 awal "old", src string "abcdef". Output sesudah gagal?
+3. Buffer b awal "abcd" capacity5. copy_text(b,5,b+2,3). Hasil dan mengapa overlap legal?
+4. Pembanding dua string menghasilkan nilai -12, fungsi menguji `strcmp(a,b)==-1`. Masalah?
+5. Buktikan guard append `slen <= cap-dlen-1`, setelah `dlen < cap`. Mengapa aman dari unsigned wrap?
+6. snprintf(buffer,4,"%s","hex") return3. Hasil? Lalu "hexa" return4?
+7. Parse `rate:999`, `rate:1000`, `rate:`, `rate:3x`, `ratE:3`. Status masing-masing?
+8. Buktikan guard v≤(999−d)/10 dalam parse_count. Mengapa 999−d tidak wrap?
+9. e lama {"old",8}; parser gagal setelah nama valid karena count out-of-range. Kontrak apa harus diuji?
+10. Buat daftar minimum tes tambahan untuk parser setelah fixture tanpa menjalankan UB.
+
+#### Pembahasan latihan
+
+1. 3 dan 2.
+
+2. 8 dan 2.
+
+3. Tidak, hanya h,i; jangan strlen.
+
+4. 1 dan 0.
+
+5. 4 dan 1.
+
+6. Tidak; string kosong mempunyai objek dengan null terminator.
+
+7. Tidak, UB. Gunakan array salinan jika butuh modifikasi.
+
+8. Tidak, unit char sebelum null.
+
+9. Tidak; false karena tidak ada terminator dalam rentang.
+
+10. 4, sukses.
+
+11. false tanpa membaca byte6.
+
+12. 10 byte C termasuk terminator.
+
+13. Tidak, butuh 5 byte.
+
+14. Ya, menyalin terminator.
+
+15. Tidak menambahkan terminator; tidak boleh dipakai sebagai string tanpa pembuktian terminator.
+
+16. Ya jika region valid sepanjang n byte; semantics seolah lewat buffer sementara.
+
+17. Tidak.
+
+18. String pertama lebih kecil menurut perbedaan unsigned-char leksikografis.
+
+19. Tidak, batas karakter sumber yang diappend.
+
+20. Tidak, truncation; 4 char plus terminator.
+
+21. Ya untuk fungsi ini, tanpa menulis; return panjang seharusnya atau error.
+
+22. Gunakan `printf("%s", user_string);`, format tetap.
+
+23. Ya; 3+4+1=8.
+
+24. Tidak; perlu9.
+
+25. Ya; nama a,count7.
+
+26. Ya; 7 huruf dan 999.
+
+27. ST_NAME_LENGTH, 8 melebihi 7.
+
+28. ST_SYNTAX, nama kosong.
+
+29. ST_SYNTAX, tidak ada separator.
+
+30. ST_OK count1, leading zero legal.
+
+31. ST_SYNTAX, tanda dilarang.
+
+32. ST_RANGE, melebihi batas 999.
+
+33. Yang pertama anggota objek struct, yang kedua anggota objek yang ditunjuk p.
+
+34. Tidak; memberi alias.
+
+35. Tidak, padding/alignment dapat menambah ukuran.
+
+36. Padding/representasi nilai dapat berbeda walau field bermakna sama.
+
+37. Agar hasil lama tetap jika validasi akhir gagal; assignment commit hanya setelah sukses.
+
+38. Tidak, tidak ada jaminan atomik biasa.
+
+39. Batas perubahan sukses menjadi tidak cukup kapasitas.
+
+40. Tidak; hanya deteksi kelas error pada kasus dan jalur yang dijalankan.
+
+#### Pembahasan evaluasi
+
+1. a: bounded_length false, strlen tak boleh dipanggil. b: bounded_length sukses panjang2, strlen2, capacity4.
+
+2. false, dst tetap "old"; periksa length6≥4 sebelum memmove.
+
+3. "cd" (panjang2); tiga byte {c,d,0}; memmove mengizinkan overlap. Capacity sumber3 sah.
+
+4. Keluaran negatif bukan wajib −1. Uji `<0` untuk urutan.
+
+5. cap−dlen≥1, maka pengurangan 1 sah. slen tidak melebihi sisa slot selain terminator, sehingga dlen+slen+1≤cap, representable.
+
+6. Pertama "hex" penuh (3 lebih kecil dari 4). Kedua "hex" terpotong karena 4≥4, return menyatakan kebutuhan lebih besar; jangan mengaku sukses penuh.
+
+7. OK, RANGE, SYNTAX, SYNTAX, SYNTAX. Huruf kapital bukan anggota alfabet yang ditetapkan.
+
+8. d di 0..9, 999−d≥990. v integer nonnegatif, guard ekuivalen 10v+d≤999. Hasil operasi representable unsigned dan memenuhi batas.
+
+9. Status ST_RANGE, name tetap old dan count tetap8; temp lokal boleh berubah tetapi out tidak.
+
+10. Missing separator, empty name, huruf kapital, digit trailing, cap=0, terminator tepat akhir, copy cap=0, output NULL, embedded null sesuai kontrak string. Uji pointer sah/buffer sah; jangan sengaja memberi alamat arbitrer atau capacity palsu.
+
+### Bab 5.1 A — Pointer dan masa hidup objek
+
+C menyediakan pointer, tetapi tidak menjanjikan bahwa setiap alamat numerik sah untuk membaca memori. Kita membangun aturan portabel dari objek yang masih hidup, tipe, dan batas array. Contoh uji memakai C17; fitur C23 diberi label tersendiri.
+
+#### CSP05.01 — Objek, alamat, pointer dan null pointer
+
+Object (objek) adalah bagian penyimpanan data yang dapat merepresentasikan nilai. Variabel bernama merupakan salah satu cara merujuk objek. Tidak semua objek memiliki nama.
+
+Pointer adalah nilai bertipe yang dapat merujuk objek atau fungsi. Dari bahasa Inggris *point*, menunjuk. Variabel pointer sendiri juga objek: ia menyimpan nilai pointer.
+
+Potongan ilustratif:
+
+```c
+int score = 12;
+int *p = &score;
+*p = 18;
+```
+
+Baris pertama membuat objek int bernilai 12. Deklarator int *p berarti p ialah pointer ke int. Operator &score mengambil alamat objek score. Operator *p mendereferensikan pointer, yakni merujuk objek yang ditunjuk. Penugasan mengubah score menjadi 18, bukan mengubah p.
+
+Tanda * dalam deklarasi menyatakan tipe pointer; dalam ekspresi berarti indirection, akses tidak langsung. Ekspresi p dan *p berbeda tipe: p bertipe pointer ke int, sedangkan *p merupakan lvalue bertipe int. Lvalue adalah ekspresi yang menunjuk objek potensial, bukan sekadar istilah "di sebelah kiri". Jika dievaluasi tanpa objek sah, perilaku dapat tak terdefinisi.
+
+Memberi pointer ke fungsi memungkinkan fungsi mengubah objek milik pemanggil. Parameter tetap diteruskan *by value*: fungsi menerima salinan nilai pointer, bukan variabel pointer pemanggil.
+
+Pointer null tidak merujuk objek maupun fungsi. Dalam C17, integer constant expression bernilai nol, atau bentuk yang dikonversi ke void pointer sesuai aturan, merupakan null pointer constant. Makro `NULL` dari header standar menyediakan konstanta null yang sesuai.
+
+```c
+#include <stddef.h>
+int *p = NULL;
+```
+
+Ini potongan deklarasi. Uji `p == NULL` sebelum operasi yang mensyaratkan pointer bukan null. Namun bukan null saja belum membuktikan dereferensi sah: objek harus masih hidup, tipe akses sesuai, posisi valid.
+
+Jangan berasumsi bit null seluruhnya nol atau merupakan alamat fisik 0. Bahasa menjamin semantik perbandingan null, bukan layout universal. C23 menambahkan konstanta `nullptr` bertipe khusus; dibahas pada CSP06.08.
+
+Pointer objek boleh dikonversi ke `void *` dan kembali ke tipe objek semula; hasil round-trip dijamin membandingkan sama. Void pointer berarti pointer objek tanpa tipe akses tertentu yang dinyatakan. Ia tidak dapat didereferensikan langsung untuk mengambil nilai objek, dan aritmetika void pointer bukan operasi standar C.
+
+Jika mencetak pointer objek dengan printf, gunakan %p dan konversi argumen ke (void *)p. Format hasil ditentukan implementasi; jangan menganggapnya pasti bilangan heksadesimal yang bisa diolah sebagai alamat fisik.
+
+**Epistemologi.** C adalah mesin abstrak. Validitas pointer didasarkan pada aturan bahasa, bukan apakah suatu bilangan terlihat seperti alamat RAM masuk akal.
+
+#### CSP05.02 — Pointer arithmetic, one-past dan perbandingan
+
+Array menyediakan rangkaian objek elemen bertipe sama. Jika pointer menunjuk elemen, penambahan integer bergerak sejumlah elemen, bukan byte mentah.
+
+```c
+int a[4] = {11, 22, 33, 44};
+int *p = a;
+```
+
+Pada deklarasi ini, a pada ruas kanan berubah menjadi pointer ke elemen pertama. p + 2 menunjuk a[2]. Ekspresi *(p + 2) menghasilkan 33.
+
+Jika sizeof(int) pada platform tertentu empat byte, jarak penyimpanan antara elemen berurutan adalah empat byte. Aturan standar tetap berbicara dalam elemen, tidak bergantung angka empat.
+
+Aturan validitas utama:
+- Pointer dan hasil aritmetika harus berada di dalam array yang sama, atau tepat satu posisi sesudah elemen terakhir (*one-past*).
+- Pointer one-past boleh dibentuk untuk membandingkan batas atau dikurangi kembali, tetapi tidak boleh didereferensikan.
+- Membentuk pointer jauh di luar batas sudah salah menurut aturan aritmetika, walaupun belum membaca nilai.
+
+Untuk array panjang $n>0$, indeks pointer sah secara aritmetika adalah $0,\ldots,n$. Indeks sah untuk akses elemen hanya $0,\ldots,n-1$.
+
+Potongan ilustratif:
+
+```c
+for (int *it = a; it != a + 4; ++it) {
+    /* it menunjuk elemen valid pada setiap iterasi */
+}
+```
+
+Iterator mulai indeks 0. Setelah setiap iterasi ia maju satu. Ketika indeks 4, kondisi berhenti; tubuh loop tidak mengevaluasi dereferensi one-past. Invarian loop sama dengan indeks biasa.
+
+Pengurangan dua pointer dalam array yang sama, termasuk one-past, menghasilkan selisih indeks bertipe ptrdiff_t dari header stddef.h apabila nilainya dapat direpresentasikan. Contoh (a+3)-(a+1) bernilai 2. Jangan mengurangkan pointer dari array berbeda.
+
+Perbandingan relasional seperti operator kurang dari dan lebih dari pada elemen array sama mengikuti urutan indeks. Bahasa juga mempunyai aturan khusus anggota agregat yang sama, tetapi tidak memberikan urutan alamat total yang portabel bagi semua objek terpisah.
+
+Pointer ke objek non-array diperlakukan seperti elemen tunggal dalam array panjang satu untuk aritmetika. Maka &x+1 dapat merepresentasikan batas one-past objek x, tetapi bukan izin mengakses variabel lain.
+
+Kesetaraan pointer berbeda dari pengurangan. Pointer valid ke objek berbeda dengan tipe kompatibel dapat dibandingkan dengan ==. Rincian khusus seperti pointer one-past dari objek yang bersebelahan tidak memberi bukti bahwa dua objek merupakan satu array. Jangan menyimpulkan dari kesetaraan alamat numerik bahwa aritmetika lintas array dibolehkan.
+
+#### CSP05.03 — Array decay, pointer to array dan pointer-to-pointer
+
+Array dan pointer bukan tipe yang sama. *Decay* adalah konversi otomatis ekspresi array menjadi pointer ke elemen pertama dalam kebanyakan konteks.
+
+```c
+int values[6] = {0};
+int *p = values;
+```
+
+sizeof values adalah ukuran seluruh array yaitu $6\cdot\text{sizeof(int)}$, sedangkan sizeof p ukuran objek pointer. Ukuran pointer tidak dijamin sama dengan ukuran array atau int.
+
+Dalam C17, konversi array tidak terjadi pada operand sizeof, unary &, dan string literal untuk menginisialisasi array. C23 menambahkan konteks typeof. Ambil &values: tipenya pointer ke seluruh array enam int, yaitu int (*)[6].
+
+```c
+int *list[3];
+int (*row)[3];
+int **pp;
+```
+
+List array tiga pointer ke int. Row pointer ke array tiga int. Pp pointer ke pointer int. Kurung bulat pada row mengubah pembacaan deklarator.
+
+Pada array dua dimensi int grid[2][3], elemen array terluarnya ialah baris bertipe array tiga int. Jadi decay grid menjadi int (*)[3], bukan int **. Pointer ke pointer umumnya merujuk objek pointer yang kemudian merujuk int, bukan representasi baris array kontigu.
+
+```c
+int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};
+int (*row)[3] = grid;
+int value = row[1][2];  /* 6 */
+```
+
+Row + 1 menunjuk baris kedua; langkahnya sebesar satu array tiga int. Jangan melintasi akhir baris dengan aritmetika int pointer dari baris pertama, meski penyimpanan array luar bersebelahan. Gunakan kedua indeks.
+
+Parameter fungsi yang ditulis int a[8] disesuaikan menjadi int *a dalam deklarasi parameter (tanpa membawa ukuran array otomatis). Karena itu sizeof a di badan fungsi adalah ukuran pointer. Kirim ukuran terpisah.
+
+Potongan ilustratif antarmuka:
+
+```c
+#include <stddef.h>
+
+static int first_or_zero(const int *a, size_t n)
+{
+    if (n == 0) {
+        return 0;
+    }
+    return a[0];
+}
+```
+
+Prasyarat: jika n positif, a menunjuk array valid minimal n elemen. Jika n nol, fungsi tidak mengakses memori sehingga pointer null dapat diterima. Fungsi tidak punya cara umum menemukan panjang objek hanya dari pointer.
+
+Pointer-to-pointer bermanfaat jika fungsi perlu mengubah variabel pointer pemanggil. Fungsi menerima int **out, lalu menulis *out untuk mengubah tujuan pointer pemanggil. Masih berlaku by value: fungsi menerima salinan alamat dari pointer itu.
+
+Const int ** bukan pengganti aman bagi int **. Jika konversi itu diizinkan, dapat menyelundupkan alamat objek const ke variabel pointer int biasa, kemudian mencoba memodifikasinya. Gunakan tipe yang cocok pada setiap tingkat indirection.
+
+#### CSP05.04 — Const, volatile, restrict dan akses
+
+Qualifier (pemberi kualifikasi) menambahkan aturan akses pada tipe.
+
+- `const int *p`: pointer dapat diarahkan ulang, tetapi objek tidak boleh dimodifikasi melalui lvalue *p.
+- `int *const p`: pointer sendiri tidak dapat diarahkan ulang setelah inisialisasi, tetapi objek int dapat dimodifikasi melalui *p jika memang modifiable.
+- `const int *const p`: kedua batas berlaku.
+
+Contoh const int *view = &x; dengan x int biasa memperbolehkan membaca x melalui view, dan mengubah x melalui nama x. Const pada view bukan jaminan nilai x tidak pernah berubah dari jalur lain.
+
+Jika objek memang didefinisikan const, membuang qualifier dengan cast tidak membuatnya dapat dimodifikasi. Upaya menulis melalui pointer hasil cast terhadap objek const menyebabkan undefined behavior (UB).
+
+Volatile berasal dari kata yang berarti mudah berubah. Akses melalui tipe volatile memiliki aturan observabilitas khusus dalam mesin abstrak C; objek dapat terpengaruh hal di luar pengetahuan implementasi. Pada platform tertentu, digunakan untuk antarmuka perangkat dengan alamat I/O terdokumentasi. Detail aksesnya implementation-defined. Ini bukan mekanisme atomik, bukan barrier universal, bukan cara aman menyinkronisasi dua thread.
+
+Restrict menyatakan kontrak asosiasi akses melalui suatu pointer dan turunan yang berasal darinya pada eksekusi blok. Secara praktis, bila fungsi mengubah objek melalui pointer restrict, akses relevan terhadap objek tersebut harus mengikuti asosiasi yang disyaratkan. Tidak cukup mengatakan dua nilai pointer tidak sama. Dua rentang dapat tumpang tindih meski alamat awal berbeda; sebaliknya dua pointer yang hanya membaca tidak otomatis melanggar kontrak hanya karena menunjuk data sama. Aturan lengkap ada pada N3096 §6.7.3.1.
+
+Contoh ilustratif fungsi salin array dengan rentang src dan dst tidak tumpang tindih:
+
+```c
+#include <stddef.h>
+
+static void copy_ints(size_t n,
+                      int *restrict dst,
+                      const int *restrict src)
+{
+    for (size_t i = 0; i < n; ++i) {
+        dst[i] = src[i];
+    }
+}
+```
+
+Kontrak: untuk n positif, src dan dst menyediakan rentang valid masing-masing n int dan tidak tumpang tindih. Syarat ini cukup untuk pemakaian restrict pada fungsi tersebut. Misalnya pemanggilan dst=a+1, src=a, n=3 pada array besar yang sama melanggar asumsi dan dapat menyebabkan UB. Gunakan memmove untuk penyalinan byte tumpang tindih sesuai kontraknya, bukan menambah restrict dan berharap hasil benar.
+
+Compiler dapat menggunakan qualifier untuk optimasi sesuai semantik. Jangan memakai restrict sebagai permintaan performa tanpa mampu membuktikan prasyarat setiap pemanggilan.
+
+#### CSP05.05 — Lifetime, storage duration dan dangling
+
+Lifetime adalah interval eksekusi selama objek memiliki penyimpanan yang dijamin tersedia. Storage duration adalah kategori yang menentukan masa hidup objek. Standar mengenal static, thread, automatic dan allocated.
+
+- Static: objek hidup selama eksekusi program.
+- Thread: objek terkait eksekusi satu thread. C17 menyediakan _Thread_local, C23 juga thread_local.
+- Automatic: objek lokal biasa hidup selama eksekusi blok terkait; deklarasi VLA memiliki rincian berbeda.
+- Allocated: objek dari alokasi dinamis hidup sejak alokasi berhasil sampai penyimpanan dibebaskan atau diubah melalui operasi yang mengakhiri lifetime.
+
+Scope adalah bagian teks program tempat nama dapat dipakai, bukan masa hidup objek. Contoh static int count di dalam fungsi punya scope lokal tetapi storage duration static.
+
+Dangling pointer adalah istilah informal untuk pointer yang pernah menunjuk objek, tetapi objek itu tidak lagi hidup. Memakai pointer lama setelah lifetime berakhir bukan cara sah menentukan apakah alamat "masih ada". N3096 §6.2.4 menjelaskan bahwa penggunaan nilai pointer setelah lifetime objek berakhir tidak terdefinisi. Menimpa variabel pointer dengan null tidak memerlukan pembacaan nilai lamanya; salinan lain tetap tidak boleh digunakan.
+
+Contoh sengaja tidak sah, jangan dieksekusi: fungsi membuat int local=7; lalu melakukan return &local;. Saat fungsi selesai, lifetime local berakhir. Pointer hasil tidak boleh digunakan untuk membaca int itu.
+
+Solusi bergantung tujuan: kembalikan nilai int jika hanya nilainya dibutuhkan, minta pemanggil menyediakan objek keluaran yang masih hidup jika perlu memodifikasi, atau gunakan alokasi dinamis dengan kepemilikan eksplisit jika harus bertahan lebih lama.
+
+Rekursi dapat membuat beberapa objek automatic bernama sama tetapi instans berbeda. Nama sama tidak membuat alamat dan keadaan sama.
+
+Objek automatic tak terinisialisasi tidak boleh diasumsikan nol. Beri nilai awal sebelum membaca. Static duration dengan aturan inisialisasi implisit menghasilkan nilai awal nol sesuai tipe; bukan berarti bit setiap tipe seluruhnya nol.
+
+##### Contoh uji C17 mandiri
+
+Program berikut menguji aritmetika pointer, pointer ke array, pointer-to-pointer, dan pemanggilan restrict pada rentang terpisah. Tidak memerlukan input luar. Assert menyatakan hasil yang diharapkan; keberhasilan eksekusi tetap perlu dibuktikan oleh pengujian compiler dan runtime.
+
+<!-- c17-test: csp05-pointer-ranges -->
+```c
+#include <assert.h>
+#include <stddef.h>
+
+static void select_last(int **out, int *a, size_t n)
+{
+    /* Contract: out is valid; a is valid for n elements if n > 0. */
+    *out = n == 0 ? NULL : &a[n - 1];
+}
+
+static void copy_ints(size_t n,
+                      int *restrict dst,
+                      const int *restrict src)
+{
+    for (size_t i = 0; i < n; ++i) {
+        dst[i] = src[i];
+    }
+}
+
+int main(void)
+{
+    int a[4] = {3, 6, 9, 12};
+    int b[4] = {0};
+    int grid[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    int (*row)[3] = grid;
+    int *last = NULL;
+    int sum = 0;
+
+    for (const int *p = a; p != a + 4; ++p) {
+        sum += *p;
+    }
+    assert(sum == 30);
+    assert((a + 4) - a == 4);
+    assert(row[1][2] == 6);
+
+    select_last(&last, a, 4);
+    assert(last == &a[3]);
+    *last = 15;
+    copy_ints(4, b, a);
+    assert(b[0] == 3 && b[3] == 15);
+    select_last(&last, NULL, 0);
+    assert(last == NULL);
+    return 0;
+}
+```
+
+Sum paling besar dalam loop ini 30, sehingga aman untuk tipe int standar. Loop berhenti sebelum mendereferensikan one-past, fungsi memilih elemen terakhir hanya jika ukuran positif. Copy_ints memakai dua array berbeda. Semua objek yang dirujuk masih hidup.
+
+#### Latihan bertahap
+
+1. Apa beda objek dengan pointer yang menunjuk objek itu?
+2. Jika x=7 dan p=&x, apa nilai *p?
+3. Jika setelah soal 2 dilakukan *p=9, apa nilai x?
+4. Apakah pass-by-pointer mengubah C menjadi bahasa pass-by-reference?
+5. Apa arti pointer null?
+6. Apakah bukan-null membuktikan dereferensi valid?
+7. Apakah representasi null pasti semua bit nol?
+8. Apakah pointer objek dapat dikonversi ke void pointer dan kembali?
+9. Apakah aritmetika pada void pointer bagian standar C?
+10. Format printf apa yang digunakan untuk pointer objek?
+11. Array a panjang 5; a+2 menunjuk indeks mana?
+12. Apakah a+5 boleh dibentuk?
+13. Apakah dereferensi a+5 sah?
+14. Apakah a+6 boleh dibentuk untuk kemudian langsung dikurangi?
+15. Jika p=a+1 dan q=a+4, berapa q-p?
+16. Apa tipe hasil pengurangan pointer?
+17. Apakah dua pointer dari dua array berbeda boleh dikurangkan?
+18. Pada a panjang 5, apakah a+1 mendahului a+4 menurut relasional?
+19. Apa yang boleh dilakukan pada one-past agar kembali ke elemen terakhir?
+20. Mengapa loop p != a+n dapat berhenti aman?
+21. Apa tipe decay int a[7]?
+22. Apa tipe &a pada soal 21?
+23. Apakah sizeof a di tempat deklarasi selalu sama dengan sizeof pointer?
+24. Apa tipe decay int g[5][3]?
+25. Apakah pointer int ** cocok menerima g?
+26. Apa beda int *a[3] dan int (*a)[3]?
+27. Pada parameter int a[8], apakah compiler otomatis mengetahui panjang nyata dari tipe itu?
+28. Apa yang perlu dikirim ke fungsi pemroses array?
+29. Mengapa pointer-to-pointer membantu mengubah target pointer pemanggil?
+30. Mengapa int ** tidak secara aman berubah menjadi const int **?
+31. Pada const int *p, apakah p dapat diarahkan ulang?
+32. Pada int *const p, apakah nilai objek yang ditunjuk dapat diubah jika objek modifiable?
+33. Apakah cast menghapus sifat const objek yang benar-benar didefinisikan const?
+34. Apakah volatile cukup untuk memastikan bebas data race?
+35. Apakah dua pointer berbeda nilai awal pasti tidak overlap?
+36. Apa yang salah dengan copy_ints(3,a+1,a) pada array minimal empat?
+37. Static lokal mempunyai storage duration apa?
+38. Apakah lifetime dan scope sama?
+39. Mengapa return alamat local automatic tidak sah untuk kemudian dereferensi?
+40. Jika pointer dangling kemudian satu variabel ditimpa NULL, apakah semua alias otomatis menjadi NULL?
+
+#### Pembahasan latihan
+
+**1.** Objek adalah penyimpanan nilai. Pointer menyimpan nilai yang merujuk objek; pointer sendiri pun objek bila disimpan sebagai variabel.
+
+**2.** 7.
+
+**3.** 9.
+
+**4.** Tidak. Nilai pointer diteruskan sebagai salinan.
+
+**5.** Nilai pointer yang tidak menunjuk objek atau fungsi.
+
+**6.** Tidak, juga perlu lifetime valid, posisi sah dan tipe akses sesuai.
+
+**7.** Tidak dijamin standar.
+
+**8.** Ya, round-trip ke tipe objek asal membandingkan sama.
+
+**9.** Tidak.
+
+**10.** %p dengan argumen dikonversi ke void pointer.
+
+**11.** 2.
+
+**12.** Ya, one-past.
+
+**13.** Tidak.
+
+**14.** Tidak, hasil di luar array dan one-past.
+
+**15.** 3 elemen.
+
+**16.** ptrdiff_t, jika selisih representable.
+
+**17.** Tidak.
+
+**18.** Ya, keduanya dalam array sama.
+
+**19.** Kurangi satu untuk memperoleh pointer ke elemen terakhir (bila array tak kosong).
+
+**20.** Invarian pointer bergerak dari elemen valid ke one-past hanya saat berhenti, tidak mengevaluasi tubuh pada one-past.
+
+**21.** int pointer.
+
+**22.** int (*)[7].
+
+**23.** Tidak. Ukuran array dan ukuran pointer adalah besaran berbeda.
+
+**24.** int (*)[3].
+
+**25.** Tidak; pointer ke baris array tiga int berbeda dengan pointer ke objek pointer int.
+
+**26.** Deklarasi pertama array tiga pointer; kedua pointer ke satu array tiga int.
+
+**27.** Tidak. Parameter disesuaikan menjadi pointer.
+
+**28.** Pointer dan jumlah elemen yang benar, disertai kontrak lifetime dan tipe.
+
+**29.** Dereferensi pointer-to-pointer menunjuk objek pointer pemanggil yang dapat ditugasi.
+
+**30.** Konversi dapat menyelundupkan alamat objek const ke variabel pointer int biasa; level indirection memerlukan kecocokan tipe.
+
+**31.** Ya, pointer itu tidak const, tetapi objek tidak boleh ditulis melalui lvalue tersebut.
+
+**32.** Ya, jika objek memang boleh dimodifikasi; p sendiri tidak dapat diarahkan ulang.
+
+**33.** Tidak. Upaya modifikasi objek yang didefinisikan const tetap UB.
+
+**34.** Tidak. Perlu atomik atau sinkronisasi yang tepat.
+
+**35.** Tidak. A dan a+1 bisa menunjuk rentang yang overlap.
+
+**36.** Rentang baca dan tulis overlap, melanggar kontrak restrict pada fungsi ini.
+
+**37.** Static, sepanjang eksekusi program.
+
+**38.** Tidak; scope lokasi teks untuk nama, lifetime waktu eksekusi keberadaan objek.
+
+**39.** Lifetime objek berakhir saat blok fungsi selesai.
+
+**40.** Tidak. Setiap alias merupakan nilai yang disimpan terpisah; jangan gunakan alias dangling.
+
+#### Evaluasi mandiri
+
+Empat poin tiap soal, target 32 dari 40.
+
+1. Jelaskan perubahan state saat int x=2; int *p=&x; int *q=p; *q=8;. Apakah p berubah?
+2. Array int a[5]. Klasifikasikan pembentukan a+4, a+5, a+6 serta dereferensi masing-masing.
+3. Buktikan invarian traversal pointer dari awal array sampai one-past; bagaimana menangani rentang nol dengan pointer null?
+4. Jelaskan perbedaan int g[2][4], int (*p)[4], int **q dan ukuran saat g dipakai sebagai parameter fungsi.
+5. Tulis pendekatan fungsi yang mengubah pointer pemanggil agar menunjuk elemen terakhir jika n positif, dan null jika n nol.
+6. Bandingkan const int *p dan int *const p; apakah akses melalui view const menjamin nilai objek immutable?
+7. Jelaskan mengapa volatile tidak membuktikan sinkronisasi dua thread.
+8. Kenapa restrict pada fungsi copy_ints membutuhkan kontrak rentang, bukan hanya dst!=src?
+9. Bandingkan scope dan lifetime pada static lokal, automatic lokal, dan objek alokasi yang sudah dibebaskan.
+10. Uji logika program mandiri pada bab: mengapa select_last(&last,NULL,0) tidak memerlukan aritmetika pada null, dan mengapa sum/indirection aman?
+
+#### Pembahasan evaluasi
+
+**1.** X awal 2. P memegang alamat x, q menerima salinan pointer yang sama. Menulis melalui q mengubah objek x menjadi 8. P maupun q masih menunjuk x; nilai pointer tidak berubah.
+
+**2.** a+4 menunjuk elemen terakhir, boleh diakses selama lifetime dan tipe sesuai. a+5 one-past, boleh dibentuk tetapi tidak boleh didereferensi. a+6 merupakan hasil di luar rentang aritmetika sah; pembentukannya sendiri tidak terdefinisi.
+
+**3.** Untuk n positif dan a valid, sebelum iterasi k, p=a+k dengan $0\le k<n$ ketika kondisi benar. Akses valid. Increment memberi indeks k+1 maksimal n. Pada k=n, kondisi berhenti sebelum akses. Untuk n nol dan a mungkin null, jangan membentuk a+0; tangani ukuran nol lebih dahulu atau gunakan loop indeks yang tidak mengevaluasi pointer arithmetic.
+
+**4.** G adalah array dua baris, tiap baris array empat int. P pointer ke satu baris, jadi cocok menerima decay g. Q pointer ke pointer int, bukan tipe baris. Parameter array pada fungsi disesuaikan ke pointer; jika parameter ditulis int g[2][4], tipe parameter aktual pointer ke array empat int, sizeof parameter merupakan ukuran pointer.
+
+**5.** Gunakan fungsi dengan parameter int **out, int *a, size_t n. Prasyarat out menunjuk objek pointer modifiable, a menyediakan n elemen jika n positif. Tugasnya *out = n == 0 ? NULL : &a[n-1];. Conditional operator hanya mengevaluasi cabang terpilih.
+
+**6.** Const int *p membatasi penulisan melalui p; p sendiri dapat diarahkan ulang. Int *const p melarang penugasan ulang ke p, tetapi akses objek boleh menulis jika modifiable. View const terhadap int biasa tidak melarang penulisan melalui nama atau alias nonconst yang sah.
+
+**7.** Volatile mengatur observabilitas akses melalui tipe terkait; ia tidak memberikan atomisitas read-modify-write atau happens-before. Data race membutuhkan pencegahan dengan mekanisme sinkronisasi atau atomik yang sesuai.
+
+**8.** Alamat awal berbeda tidak menjamin tidak ada elemen yang sama dalam dua rentang. Contoh dst=a+1,src=a,n=3 mengakses a[1] dan a[2] pada kedua rentang, termasuk akses modifikasi. Fungsi memerlukan rentang terpisah agar kontrak restrict yang dipakai sah.
+
+**9.** Static lokal: nama terlihat dalam blok, objek hidup sepanjang program. Automatic lokal: objek hidup selama instans blok sesuai tipe dan aturan. Objek alokasi dinamis bisa dirujuk oleh pointer dari scope lain, tetapi lifetime berakhir ketika dibebaskan; adanya nama pointer tersisa tidak menghidupkan kembali objek.
+
+**10.** Pada operator kondisional n nol, ruas NULL dipilih; &a[n-1] tidak dievaluasi. Loop sum hanya membaca empat elemen valid; hasil 30 terwakili int. Pointer last dipakai sebelum lifetime a berakhir; dua array tujuan/sumber copy terpisah. Karena itu precondition contoh dipenuhi. Eksekusi actual masih perlu CI.
+
+#### Kredit dan batas cakupan sumber
+
+K23: WG14, [N3096, working draft C23, 1 April 2023](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), §6.2.4 (halaman cetak 36–37), §6.3.2.1–4 (48–50), §6.5.3.2 (80), §6.5.6–9 (83–87), §6.7.3–6.7.3.1 (118–122), §6.7.6.3 (parameter). N3096 adalah draf; perbedaan fitur C17/C23 ditandai, bukan menganggap seluruh draf identik dengan setiap standar terbitan.
+
+K33: Jens Gustedt, *Modern C, Third Edition*, Manning, [Ch11 Pointers](https://livebook.manning.com/book/modern-c-third-edition/chapter-11) dan [Ch12 The C memory model](https://livebook.manning.com/book/modern-c-third-edition/chapter-12) (isi pembuka yang tersedia), [panduan cakupan resmi penerbit](https://livebook.manning.com/learn/modern-c-third-edition), Ch11 §§11.1–11.4, Ch12 §§12.1–12.7, Ch13 §13.2, Ch16 §16.2 sebagai pemetaan. Akses isi lengkap Ch13/publikasi HAL tidak tersedia; tidak diklaim dibaca seluruhnya. Penjelasan teknis terutama ditopang draf WG14 dan latihan orisinal, bukan salinan kode buku.
+
+### Bab 5.1 B — Memori dinamis dan keamanan batas
+
+Pointer bukan pemilik otomatis. Ketika program mengalokasikan penyimpanan, kita harus menentukan siapa yang bertanggung jawab membebaskannya, kapan alias menjadi tidak valid, dan berapa banyak byte yang tersedia.
+
+#### CSP05.06 — malloc/calloc/realloc/free dan ownership
+
+Fungsi alokasi dari stdlib.h memberikan penyimpanan dinamis. Malloc meminta sejumlah byte, mengembalikan pointer ke penyimpanan jika berhasil atau pointer null jika gagal. Isi awal tidak ditentukan sehingga perlu diinisialisasi sebelum dibaca sebagai nilai.
+
+Calloc menerima jumlah elemen dan ukuran tiap elemen, menginisialisasi semua bit penyimpanan menjadi nol. Ini tidak berarti semua tipe mempunyai representasi nilai nol berupa semua bit nol; jangan menyamakan dengan inisialisasi pointer null atau floating-point 0 secara portabel.
+
+Free mengakhiri lifetime alokasi yang diberikan. Argumen berupa pointer awal dari fungsi alokasi yang cocok dan belum dibebaskan, atau null (tidak melakukan apa pun). Pointer ke elemen tengah bukan argumen free yang sah. Membebaskan dua kali alokasi yang sama merupakan UB.
+
+Ownership (kepemilikan) adalah disiplin desain API, bukan fitur tipe pointer C otomatis. Pemilik diberi tanggung jawab melepaskan resource. Borrower (peminjam) boleh mengakses sesuai kontrak lifetime, tetapi tidak membebaskan tanpa transfer kepemilikan.
+
+Contoh ilustratif:
+
+```c
+#include <stdlib.h>
+int *p = malloc(4 * sizeof *p);
+if (p != NULL) {
+    for (size_t i = 0; i < 4; ++i) {
+        p[i] = (int)i;
+    }
+    free(p);
+    p = NULL;
+}
+```
+
+Ini potongan di dalam fungsi, bukan unit kompilasi lengkap. Untuk jumlah dinamis, periksa overflow sebelum perkalian seperti di CSP05.09. Pemakaian sizeof *p menghitung ukuran tipe yang ditunjuk tanpa mengevaluasi p untuk tipe non-VLA ini.
+
+Realloc dengan ukuran baru positif mencoba mengganti alokasi. Bila berhasil, lifetime objek lama berakhir dan hasil menunjuk objek baru; isi awal dipertahankan sampai ukuran minimum lama/baru. Bagian yang membesar tidak otomatis nol. Bila gagal, hasil null dan alokasi lama tetap valid, sehingga pemilik harus mempertahankan pointer lama.
+
+Pola ilustratif setelah ukuran baru diperiksa positif dan sesuai:
+
+```c
+int *tmp = realloc(p, new_bytes);
+if (tmp != NULL) {
+    p = tmp;
+    /* Perbarui kapasitas; inisialisasi elemen tambahan sebelum dibaca. */
+}
+```
+
+Jangan langsung menulis p = realloc(p,new_bytes) ketika kegagalan harus dipulihkan karena hasil null dapat menimpa satu-satunya referensi pemilik. Bila sukses, jangan mengevaluasi pointer lama atau alias lama, termasuk membandingkannya untuk menebak apakah alamat berpindah. Objek lama tidak hidup lagi menurut kontrak, meskipun hasil tampak numerik sama. Buat ulang pointer interior dari pointer baru dan indeks yang disimpan sebelumnya.
+
+Realloc dengan ptr null dan ukuran positif sepadan dengan malloc. Kebijakan kami menghindari ukuran nol untuk semua operasi alokasi: tangani ukuran nol eksplisit dengan kondisi sendiri. N3096 §7.24.3.7 menetapkan realloc terhadap pointer nonnull dengan size nol sebagai UB; C17 mempunyai aturan historis implementasi-defined/deprecated yang berbeda, sehingga pola portabel aman tidak menggunakan ukuran nol sebagai free implisit.
+
+#### CSP05.07 — Alignment, padding, object representation dan effective type
+
+Alignment adalah syarat penjajaran alamat untuk objek tipe tertentu. C17 menyediakan _Alignof dan _Alignas (makro alignof/alignas tersedia pada stdalign.h). C23 menggunakan ejaan alignof dan alignas sebagai keyword.
+
+Misalkan suatu ABI hipotetis memiliki char ukuran/alignment 1 byte dan int ukuran/alignment 4 byte. Struktur dengan anggota char lalu int dapat memerlukan 3 byte padding (pengisi) setelah char agar int mulai offset 4. Ukuran struktur pada contoh itu bisa 8 byte. Ini contoh ABI, bukan jaminan bahwa semua int 4 byte atau seluruh layout sama.
+
+Gunakan sizeof untuk ukuran objek, offsetof dari stddef.h untuk offset anggota yang sah, serta alignof untuk syarat penjajaran pada implementasi. Fundamental alignment tidak sama dengan alignment khusus yang lebih ketat (*over-aligned*). Malloc menjamin alignment yang sesuai dengan aturan standar untuk tipe alignment fundamental yang muat; kebutuhan extended alignment perlu fasilitas dan prasyarat yang sesuai, misalnya aligned_alloc dengan alignment dan ukuran yang valid (periksa versi standar dan dukungan).
+
+Cast pointer tidak memindahkan data ke alamat baru dan tidak mengoreksi alignment. Mengonversi pointer ke tipe objek berbeda dengan alignment tidak terpenuhi melanggar aturan C. Bahkan bila alignment benar, masih perlu validitas tipe akses.
+
+Object representation adalah urutan byte yang merepresentasikan nilai objek dalam penyimpanan. Ukuran satu byte C sama dengan sizeof(char)=1 dan jumlah bitnya CHAR_BIT dari limits.h, minimal delapan. Representasi nilai tidak selalu memenuhi seluruh bit; beberapa tipe/struct mempunyai padding. Nilai yang sama dapat memiliki object representation berbeda. Membaca pola byte sebagai tipe yang tidak memiliki nilai valid untuk pola itu dapat menyebabkan UB.
+
+Effective type (tipe efektif) menentukan tipe yang sah untuk akses nilai objek. Untuk objek bertipe deklarasi, tipe deklarasinya berlaku. Penyimpanan alokasi tanpa declared type dapat memperoleh tipe efektif melalui penulisan lvalue non-character yang sesuai. Misalnya pointer int hasil malloc, lalu tulis int ke penyimpanan dan aksesnya sebagai int.
+
+Cast sendiri tidak menetapkan tipe efektif melalui penulisan. Memasang pointer float pada lokasi objek int yang dideklarasikan tidak mengubah tipe int objek itu menjadi float.
+
+Jika memcpy/memmove menyalin nilai dari objek bertipe ke penyimpanan tanpa declared type, aturan effective type mengambil tipe efektif sumber untuk akses yang relevan. Detailnya bergantung jenis akses dan apakah nilai dimodifikasi; rujuk §6.5 paragraf 6–7 N3096.
+
+#### CSP05.08 — Aliasing, memcpy, union dan batas type punning
+
+Aliasing ialah situasi ketika dua ekspresi dapat merujuk penyimpanan objek sama. Alias yang sah bukan masalah intrinsik. Int *p dan int *q dapat menunjuk int yang sama dan membaca/menulisnya mengikuti aturan sekuensial.
+
+Namun standar membatasi tipe lvalue untuk mengakses nilai objek. Daftar §6.5 mencakup tipe kompatibel dengan tipe efektif, versi qualifier yang sesuai, tipe signed/unsigned pasangan yang memenuhi syarat, tipe agregat/union yang mencakup tipe terkait, dan tipe karakter sesuai aturan. Ini bukan kebebasan menafsirkan semua pola bit melalui tipe sembarang.
+
+Contoh yang tidak sah: mendereferensikan pointer float yang diperoleh dari cast alamat objek int untuk mengambil nilai float. Ada potensi pelanggaran tipe efektif, alignment, representasi atau ukuran. Jangan diuji dengan menjalankan kode UB untuk membuktikan portabilitas.
+
+Untuk melihat representasi byte, gunakan array unsigned char dan memcpy. Misalnya salin int yang sudah diinisialisasi ke unsigned char bytes[sizeof x], lalu jika diperlukan kembalikan ke int lain dengan ukuran sama. Menyalin representasi yang memang valid untuk tipe tujuan ke objek tipe sama dapat mempertahankan nilai. Jangan mengasumsikan urutan byte, padding, atau format lintas platform.
+
+Memcmp membandingkan byte, bukan kesetaraan semantik objek. Dua struct dengan anggota bernilai sama dapat memiliki padding berbeda. Floating-point dan pointer dapat memiliki representasi yang berbeda walau nilai membandingkan sama. Serialisasi portabel harus mendefinisikan format, misalnya urutan byte serta rentang nilai, bukan sekadar dump struct.
+
+Memcpy membutuhkan kedua rentang valid dan tidak overlap. Memmove memperbolehkan overlap dengan semantik seolah byte sumber disalin dahulu ke penyimpanan sementara, lalu ke tujuan. Kedua fungsi tetap mensyaratkan ukuran yang benar dan argumen pointer sah. Untuk panjang nol pada API sendiri, tangani lebih dahulu agar tidak meneruskan null ke fungsi pustaka yang tetap mensyaratkan pointer valid.
+
+Type punning ialah penafsiran ulang representasi melalui tipe lain. C mempunyai aturan khusus membaca anggota union berbeda dari anggota terakhir yang ditulis: representasi dapat ditafsirkan ulang menurut tipe anggota baru, tetapi mungkin bukan representasi nilai yang valid, byte yang tidak tercakup dapat unspecified, dan hasil tidak otomatis portabel. Jangan membawa aturan ini ke cast pointer lintas tipe tanpa union.
+
+Union dengan dua struct yang memiliki common initial sequence tertentu memiliki izin khusus untuk memeriksa bagian awal yang sama ketika definisi union yang lengkap terlihat, sesuai kontrak standar. Ini bukan izin membaca seluruh anggota inactive tanpa batas. Praktik aman untuk varian data: simpan tag yang menyatakan anggota aktif dan baca hanya anggota yang sesuai.
+
+#### CSP05.09 — Buffer bounds, size_t dan checked allocation
+
+Size_t adalah tipe unsigned yang dapat menyatakan ukuran objek sebagaimana dikembalikan sizeof. Batas maksimumnya SIZE_MAX dari stdint.h. Aritmetik unsigned membungkus modulo batas representasi; pembungkusan didefinisikan bahasa, tetapi dapat menghasilkan jumlah byte yang terlalu kecil untuk alokasi.
+
+Jika kita membutuhkan n elemen dengan ukuran s byte, harus memastikan perkalian muat:
+
+```math
+s>0\quad\Longrightarrow\quad n\le\left\lfloor\frac{\text{SIZE\_MAX}}s\right\rfloor.
+```
+
+Potongan ilustratif fungsi:
+
+```c
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+
+static bool mul_size(size_t a, size_t b, size_t *out)
+{
+    if (b != 0 && a > SIZE_MAX / b) {
+        return false;
+    }
+    *out = a * b;
+    return true;
+}
+```
+
+Prasyarat out valid. Pembagian dilakukan sebelum perkalian; short-circuit memastikan penyebut tidak nol. Hasil out tetap tidak berubah pada kegagalan. Untuk penjumlahan a+b, uji a > SIZE_MAX-b sebelum menjumlahkan.
+
+Jika ingin mengakses rentang buffer mulai offset off sepanjang len, jangan menulis pengecekan off+len<=cap karena penjumlahan mungkin wrap. Gunakan off<=cap dan len<=cap-off dengan evaluasi terurut (short-circuit). Hanya setelah batas valid, bentuk pointer yang sesuai; bila buffer kosong dan base null, tangani panjang nol tanpa aritmetika pointer.
+
+Jangan mencampur size_t dengan bilangan bertanda negatif tanpa validasi. Konversi nilai negatif ke unsigned dapat menghasilkan nilai besar. Untuk ukuran yang berasal dari masukan, periksa domain sebelum konversi dan beri batas sumber daya yang masuk akal, bukan hanya mampu direpresentasikan di size_t.
+
+Alokasi berhasil tidak menjamin semua elemen terinisialisasi. Tulis setiap elemen sebelum membaca. Kapasitas (jumlah elemen tersedia) berbeda dari panjang (jumlah elemen berisi nilai). Invarian umum vektor:
+
+```math
+0\le \text{len}\le\text{cap}.
+```
+
+Jika cap positif, buffer menunjuk penyimpanan valid minimal cap elemen. Akses biasa hanya pada indeks i kurang dari len ketika membaca; penambahan elemen menulis di indeks len hanya jika len kurang dari cap. C23 menyediakan checked arithmetic dari stdckdint.h; pemeriksaan C17 di atas tetap berguna secara portabel.
+
+#### CSP05.10 — Error path, cleanup dan failure atomicity
+
+Error path ialah jalur eksekusi ketika operasi tidak dapat dilanjutkan. Karena C tidak otomatis memanggil destructor pada akhir scope resource, kita perlu memastikan setiap jalur bertanggung jawab.
+
+Prinsip umum:
+1. Inisialisasi pemilik resource ke keadaan kosong yang sah.
+2. Periksa hasil setiap akuisisi resource.
+3. Jika gagal, lepaskan hanya resource yang benar-benar berhasil diambil.
+4. Setelah keberhasilan, commit perubahan keadaan metadata.
+5. Dokumentasikan apakah kegagalan mempertahankan input atau meninggalkan keadaan parsial.
+
+Failure atomicity berarti operasi yang gagal mempertahankan keadaan yang terlihat pemanggil sebagaimana kontrak. Istilah ini berbeda dari atomisitas antar-thread atau durability penyimpanan. Kita bisa membuat fungsi update vektor failure-atomic tanpa menjadikannya thread-safe.
+
+Contoh: grow buffer dengan realloc. Hitung byte baru secara aman, panggil realloc melalui pointer sementara. Jika gagal, pointer/kapasitas/lokasi bernilai awal tetap. Jika sukses, ganti pointer dan kapasitas. Panjang tetap, bagian tambahan belum diinisialisasi.
+
+Contoh lain, dua alokasi berurutan. Jika yang kedua gagal, lepaskan yang pertama sebelum return, atau gunakan satu label cleanup. Pendekatan label cleanup bisa mengurangi duplikasi jalur pembebasan; pastikan variabel pemilik sudah diinisialisasi null, dan return status yang sesuai. Jangan melompat melewati inisialisasi state penting lalu membersihkan resource yang belum diambil.
+
+##### Contoh uji C17 mandiri
+
+Program berikut menguji grow buffer yang tidak mengubah keadaan pada penolakan overflow, menyalin representasi int valid ke objek int lain, dan memindahkan rentang overlap dengan memmove. Penolakan overflow merupakan skenario deterministik; kita tidak berpura-pura dapat memaksa malloc gagal secara deterministik dengan meminta ukuran besar. Jalur kegagalan allocator nyata ditangani, keberhasilan runtime masih memerlukan CI.
+
+<!-- c17-test: csp05-checked-buffer -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stddef.h>
+#include <stdlib.h>
+#include <string.h>
+
+struct Buffer {
+    int *data;
+    size_t len;
+    size_t cap;
+};
+
+static bool reserve(struct Buffer *b, size_t cap)
+{
+    if (cap <= b->cap) {
+        return true;
+    }
+    if (cap > SIZE_MAX / sizeof *b->data) {
+        return false;
+    }
+    int *next = realloc(b->data, cap * sizeof *b->data);
+    if (next == NULL) {
+        return false;
+    }
+    b->data = next;
+    b->cap = cap;
+    return true;
+}
+
+int main(void)
+{
+    struct Buffer b = {NULL, 0, 0};
+    if (!reserve(&b, 4)) {
+        return EXIT_FAILURE;
+    }
+    b.data[0] = 7;
+    b.data[1] = 11;
+    b.len = 2;
+
+    if (!reserve(&b, 8)) {
+        free(b.data);
+        return EXIT_FAILURE;
+    }
+    assert(b.len == 2 && b.cap == 8);
+    assert(b.data[0] == 7 && b.data[1] == 11);
+
+    if (sizeof *b.data > 1) {
+        int *before = b.data;
+        bool refused = !reserve(&b, SIZE_MAX);
+        assert(refused);
+        assert(b.data == before && b.cap == 8 && b.len == 2);
+    }
+
+    int x = 42, y = 0;
+    unsigned char bytes[sizeof x];
+    memcpy(bytes, &x, sizeof x);
+    memcpy(&y, bytes, sizeof y);
+    assert(x == y);
+
+    unsigned char a[4] = {1, 2, 3, 4};
+    memmove(a + 1, a, 3);
+    assert(a[0] == 1 && a[1] == 1 && a[2] == 2 && a[3] == 3);
+
+    free(b.data);
+    b.data = NULL;
+    b.len = b.cap = 0;
+    assert(b.data == NULL && b.len == 0 && b.cap == 0);
+    return EXIT_SUCCESS;
+}
+```
+
+Perhatikan uji overflow hanya dipanggil bila sizeof int lebih dari satu, sehingga perkalian dengan SIZE_MAX pasti tidak dapat direpresentasikan. Pada platform C dengan int satu byte (jika CHAR_BIT besar), cabang dilewati. Tidak ada evaluasi alias lama setelah realloc sukses. Penyalinan bytes dari x ke y mengembalikan representasi yang valid untuk tipe int yang sama, dan memmove sah pada overlap dalam array unsigned char.
+
+#### Latihan bertahap
+
+1. Header mana mendeklarasikan malloc dan free?
+2. Apa nilai hasil malloc jika gagal?
+3. Apakah isi malloc otomatis terinisialisasi?
+4. Apakah calloc menginisialisasi semua bit menjadi nol atau semua pointer menjadi null menurut semua platform?
+5. Apakah free(NULL) sah?
+6. Apakah free(p+1) sah jika p menunjuk awal alokasi array?
+7. Apa beda owner dan borrower dalam disiplin kontrak?
+8. Mengapa sizeof *p disukai dibanding mengulang nama tipe dalam alokasi biasa?
+9. Realloc ukuran positif gagal. Apakah blok lama masih valid?
+10. Jika realloc berhasil, apakah alias lama boleh dipakai bila alamat tampak sama?
+11. Apakah bagian baru pada realloc yang membesar otomatis nol?
+12. Mengapa kebijakan eksplisit perlu untuk ukuran alokasi nol?
+13. Apa alignment?
+14. Apakah cast pointer ke tipe lebih ketat memperbaiki penjajaran?
+15. Apa padding?
+16. Apakah sizeof struct selalu jumlah sizeof seluruh anggota?
+17. Header mana menyediakan offsetof?
+18. Apa beda alignment fundamental dan extended?
+19. Apakah ukuran byte C selalu delapan bit?
+20. Apa yang menentukan effective type objek yang mempunyai deklarasi tipe?
+21. Apakah cast dari int * ke float * mengubah tipe efektif objek int?
+22. Apakah dua int pointer sah menunjuk int sama?
+23. Apakah unsigned char dapat digunakan memeriksa representasi objek valid?
+24. Mengapa memcmp tidak tepat sebagai perbandingan semantik semua struct?
+25. Apakah memcpy sah untuk rentang overlap?
+26. Fungsi apa yang memberi semantik salin seolah buffer sementara bila overlap?
+27. Apakah membaca inactive union member selalu menghasilkan nilai portabel?
+28. Apakah pola byte sembarang selalu valid untuk seluruh tipe?
+29. Apa tipe hasil sizeof?
+30. Mengapa perkalian size_t dapat berbahaya meski unsigned wrap terdefinisi?
+31. Jika SIZE_MAX hipotetis 255 dan ukuran elemen 5, berapa jumlah maksimum elemen yang muat?
+32. Apakah n=52 pada soal 31 muat?
+33. Dengan cap=20, off=18,len=2, apakah rentang valid?
+34. Dengan cap=20, off=18,len=3, apakah valid?
+35. Mengapa uji off+len<=cap dapat salah ketika overflow?
+36. Mengapa nilai negatif harus diperiksa sebelum cast ke size_t?
+37. Apa beda len dan cap dalam vektor?
+38. Pada len=3,cap=4, indeks terakhir yang dapat dibaca jika elemen valid?
+39. Apa arti failure atomicity?
+40. Jika alokasi pertama berhasil dan kedua gagal, apa tindakan cleanup umum?
+
+#### Pembahasan latihan
+
+**1.** stdlib.h.
+
+**2.** Null pointer.
+
+**3.** Tidak. Representasi awal indeterminate.
+
+**4.** Semua bit nol. Tidak dijamin setiap tipe pointer mempunyai representasi null seluruh bit nol.
+
+**5.** Ya, tidak melakukan apa pun.
+
+**6.** Tidak. Free mensyaratkan pointer alokasi yang cocok, bukan interior.
+
+**7.** Owner bertanggung jawab melepaskan resource, borrower mengakses dengan lifetime yang dijamin tanpa membebaskan secara sewenang-wenang.
+
+**8.** Otomatis mengikuti tipe pointee dan mengurangi ketidaksesuaian ketika tipe berubah.
+
+**9.** Ya menurut kontrak realloc nonzero.
+
+**10.** Tidak. Lifetime lama sudah berakhir.
+
+**11.** Tidak. Inisialisasi sebelum membaca.
+
+**12.** Aturan ukuran nol berbeda antar versi/kondisi, termasuk realloc nonnull ukuran nol UB dalam C23. Tangani eksplisit.
+
+**13.** Syarat penjajaran alamat objek sesuai tipe.
+
+**14.** Tidak, cast tidak memindahkan lokasi.
+
+**15.** Bagian representasi pengisi, misalnya byte antara anggota struct untuk memenuhi alignment.
+
+**16.** Tidak, dapat terdapat padding.
+
+**17.** stddef.h.
+
+**18.** Fundamental didukung untuk objek pada storage duration yang relevan sesuai standar; extended memerlukan dukungan khusus.
+
+**19.** Tidak, CHAR_BIT minimal delapan.
+
+**20.** Tipe yang dideklarasikan.
+
+**21.** Tidak.
+
+**22.** Ya, alias bukan otomatis pelanggaran.
+
+**23.** Ya, misalnya menyalin representasi objek ke unsigned char array.
+
+**24.** Padding dan representasi alternatif bisa berbeda walau nilai anggota sama.
+
+**25.** Tidak untuk penyalinan dengan overlap.
+
+**26.** Memmove.
+
+**27.** Tidak. Representasi dapat memiliki pola yang tidak merupakan nilai sah untuk tipe lain atau hasil bergantung platform.
+
+**28.** Tidak, tipe tertentu memiliki non-value/trap representations.
+
+**29.** Size_t.
+
+**30.** Hasil wrap bisa menjadi ukuran alokasi lebih kecil daripada kebutuhan, lalu loop melampaui buffer.
+
+**31.** $\lfloor255/5\rfloor=51$.
+
+**32.** Tidak, $52(5)=260>255$.
+
+**33.** Ya, off<=cap dan len<=cap-off=2.
+
+**34.** Tidak, 3 melebihi 2.
+
+**35.** Jumlah dapat membungkus menjadi nilai kecil sehingga pengecekan lolos salah.
+
+**36.** Konversi unsigned dapat menghasilkan nilai besar, bukan ukuran negatif yang dapat dideteksi sesudahnya secara langsung.
+
+**37.** Len jumlah elemen bernilai yang sedang digunakan; cap jumlah elemen yang dapat disimpan.
+
+**38.** 2.
+
+**39.** Kegagalan operasi mempertahankan state teramati sesuai kontrak.
+
+**40.** Lepaskan resource pertama jika tidak ditransfer, lalu laporkan kegagalan.
+
+#### Evaluasi mandiri
+
+Empat poin tiap soal, target 32 dari 40.
+
+1. Jelaskan urutan kondisi untuk malloc n elemen tipe int, termasuk n nol, overflow, pemeriksaan hasil, inisialisasi dan free.
+2. Realloc ukuran positif gagal pada owner p. Mengapa penggunaan pointer sementara diperlukan? Jelaskan pula alias setelah sukses.
+3. Jelaskan mengapa calloc tidak identik dengan inisialisasi nilai C untuk setiap tipe.
+4. Suatu ABI hipotetis char ukuran/alignment 1, int ukuran/alignment 4. Struktur char,int,char dengan alignment struct 4. Hitung layout bila memakai penempatan minimal yang sesuai, dan jelaskan apakah standar mewajibkan angka ini.
+5. Mengapa cast float * dari alamat int bukan cara portabel type punning? Berikan alternatif membaca representasi.
+6. Buffer byte 1,2,3,4,5. Operasi memmove dari indeks 0 ke 2 sepanjang 3 byte menghasilkan apa? Mengapa memcpy tidak cocok?
+7. Buktikan pengecekan n<=SIZE_MAX/s memadai untuk mencegah overflow perkalian jika s positif. Apa yang harus dilakukan saat s nol?
+8. Untuk cap=64, off=60 dan len=8, tunjukkan pemeriksaan rentang tanpa penjumlahan overflow.
+9. Jelaskan invarian len<=cap dan failure atomicity pada reserve. Apa yang berubah jika reserve berhasil tumbuh?
+10. Mengapa uji C17 pada bab tidak menggunakan pointer lama sesudah realloc sukses, dan mengapa uji overflow dijaga oleh sizeof int lebih dari satu?
+
+#### Pembahasan evaluasi
+
+**1.** Tangani n nol secara eksplisit sesuai kontrak. Untuk n positif cek n<=SIZE_MAX/sizeof(int). Bila muat, panggil malloc(n*sizeof *p). Jika hasil null, laporkan gagal. Bila berhasil, inisialisasi n elemen sebelum membaca, gunakan hanya batas yang sah, dan free tepat sekali oleh owner saat selesai.
+
+**2.** Realloc mengembalikan null ketika alokasi positif gagal, sedangkan p lama masih valid. Menyimpan hasil ke pointer sementara mencegah kehilangan satu-satunya owner. Jika berhasil, lifetime lama berakhir; semua alias lama dilarang digunakan. Simpan indeks sebelum panggilan, buat ulang pointer interior dari hasil baru bila masih dalam batas.
+
+**3.** Calloc menjamin semua bit nol, tetapi C tidak menjamin null pointer maupun floating-point zero direpresentasikan pola tersebut. Jika membutuhkan nilai tertentu, inisialisasi melalui penugasan tipe yang sesuai.
+
+**4.** Char pertama di offset 0; padding offset 1–3; int offset 4–7; char kedua offset 8; padding tail 9–11 agar ukuran 12 sesuai alignment empat. Ini layout contoh minimal dengan asumsi ABI, bukan layout universal standar. Periksa sizeof/offsetof di implementasi.
+
+**5.** Cast tidak mengubah alignment, effective type, atau representasi int. Dereferensi sebagai float bisa melanggar aturan tipe dan representasi. Untuk inspeksi byte, memcpy objek int ke unsigned char array sepanjang sizeof int. Jangan menafsirkan pola itu sebagai float kecuali representasi valid terjamin oleh protokol/platform.
+
+**6.** Secara seolah buffer sementara sumber 1,2,3 disalin dahulu, lalu diletakkan pada indeks 2,3,4. Hasil 1,2,1,2,3. Rentang sumber 0–2 dan tujuan 2–4 overlap, sehingga memcpy tidak memenuhi kontrak.
+
+**7.** Jika s positif, n<=floor(SIZE_MAX/s) berarti ns<=SIZE_MAX secara matematika. Maka perkalian unsigned tidak perlu wrap. Jika s nol, hasil matematis nol, jangan membagi nol; tangani kasus terpisah dan tentukan kebijakan ukuran nol pada API.
+
+**8.** Off 60 tidak melebihi cap 64; sisa cap-off=4. Len 8 melebihi 4, jadi ditolak sebelum membentuk pointer untuk rentang tersebut.
+
+**9.** Panjang tidak melebihi kapasitas; setiap elemen 0 hingga len-1 menyediakan nilai valid menurut kontrak. Reserve gagal mempertahankan pointer/cap/len lama jika pengecekan overflow atau realloc gagal. Jika berhasil, pointer dan cap dapat berubah, len tetap; data lama yang relevan terjaga dan elemen baru belum boleh dibaca sebelum inisialisasi.
+
+**10.** Realloc sukses mengakhiri lifetime lama. Program hanya memakai b.data hasil baru. Uji refusal menyimpan before hanya untuk jalur yang secara aritmetika pasti ditolak sebelum realloc: SIZE_MAX dikalikan ukuran int lebih besar dari satu akan overflow. Bila ukuran int satu byte, asumsi ini tidak berlaku, jadi uji dilewati. Tidak ada klaim bahwa allocator gagal secara deterministik.
+
+#### Kredit dan batas cakupan sumber
+
+K23: WG14, [N3096 working draft C23, 1 April 2023](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), §§6.2.4, 6.2.6.1–2 (halaman cetak 41–42), 6.2.8 (43–44), 6.5 paragraf 6–7 (71–72), 7.24.3 (362–364), 7.26.2.1–3 (374–375), 7.26.1. Draf C23 dan batas C17 dibedakan, khususnya ukuran nol realloc.
+
+K33: Jens Gustedt, *Modern C, Third Edition*, Manning, [Ch12 pembuka](https://livebook.manning.com/book/modern-c-third-edition/chapter-12), [pemetaan cakupan resmi penerbit](https://livebook.manning.com/learn/modern-c-third-edition) Ch12 §§12.1–12.7, Ch13 §§13.1–13.4, Ch15 §§15.5–15.6. Isi lengkap Ch13 dan HAL tidak tersedia; klaim aturan dan contoh baru bertumpu pada draf WG14 yang dibaca. Tidak ada reproduksi program sumber, runtime baru diverifikasi setelah pengujian.
+
+### Bab 6.1 A — Agregat, varian dan batas antarmuka
+
+Program besar membutuhkan kelompok nilai yang mempunyai makna bersama. C menyediakan struct untuk menggabungkan anggota, union untuk pilihan representasi, function pointer untuk perilaku yang dapat dipilih, dan tipe tidak lengkap untuk menyembunyikan implementasi.
+
+#### CSP06.01 — Struct dan layout kontrak
+
+Struct, singkatan *structure*, menggabungkan beberapa anggota bernama dalam satu tipe. Setiap anggota mempunyai tipe dan nilai sendiri.
+
+```c
+struct Point {
+    int x;
+    int y;
+};
+
+struct Point p = {.x = 3, .y = 4};
+```
+
+Ini potongan deklarasi. Tag Point berada pada name space tag; untuk menyatakan tipe, tulis struct Point atau gunakan typedef yang sesuai. Designated initializer (inisialisasi bernama) menetapkan anggota secara eksplisit. Anggota yang tidak disebut dalam initializer agregat yang sah diinisialisasi implisit sesuai aturan tipe, bukan dibiarkan acak.
+
+Operator titik memilih anggota dari objek struct. Operator panah -> memilih anggota melalui pointer valid ke struct. Misal p.x bernilai 3; jika q=&p, q->x juga 3. Ekspresi tersebut ekuivalen dengan (*q).x pada pointer yang valid.
+
+Penugasan struct menyalin nilai anggota. Jika struct mempunyai anggota array, penugasan seluruh struct mencakup nilai elemen array. Jika anggota pointer, penugasan hanya menyalin nilai pointer, bukan memperbanyak objek yang dirujuk. Ini disebut *shallow copy* atau salinan dangkal. Jika struct memegang resource milik sendiri, copy biasa dapat membuat dua representasi kepemilikan yang bertabrakan. Definisikan copy/deep copy atau larang penyalinan pada tingkat API.
+
+Layout adalah penempatan anggota dan padding dalam penyimpanan. Anggota non-bit-field mengikuti urutan deklarasi dan tidak ada padding sebelum anggota pertama. Tetapi padding antaranggota atau setelah anggota terakhir diperbolehkan. Alignment setiap anggota sesuai tipe. Ukuran struct tidak wajib sama dengan jumlah sizeof semua anggota.
+
+Contoh hipotetis ABI: char ukuran/align 1; int ukuran/align 4; struct { char flag; int amount; } memakai offset 0 dan 4, ukuran 8 bila penempatan minimum. Ini ilustrasi, bukan jaminan semua implementasi. Ukur sizeof dan offsetof anggota pada implementasi. Offset bit-field tidak bisa diperoleh seperti anggota biasa.
+
+Kontrak layout lintas bahasa atau binary interface memerlukan kesepakatan ABI, ukuran, alignment, calling convention, urutan byte dan versi. Standar C saja tidak menetapkan semua itu. Simpan data ke format eksternal dengan aturan encoding anggota, bukan menulis seluruh struct mentah dan berharap portabel.
+
+Memberi struct sebagai argumen fungsi menyalin nilai (semantik by value). Compiler boleh menerapkan ABI efisien tetapi perilaku logis tetap sesuai kontrak. Bila fungsi harus mengubah objek asli, terima pointer valid ke struct.
+
+#### CSP06.02 — Union, tag dan variant manual
+
+Union berarti gabungan: beberapa anggota menggunakan penyimpanan yang tumpang tindih. Ukuran union cukup untuk anggota terbesar dan dapat mencakup padding. Berbeda dengan struct, union menyimpan nilai salah satu anggota pada satu waktu dalam pola pemakaian variant.
+
+Variant adalah pilihan beberapa bentuk data. C dapat membangun *tagged union*, yakni union yang didampingi tag diskriminan (penanda) untuk memberitahu anggota mana yang sedang digunakan.
+
+```c
+enum Kind { KIND_EMPTY, KIND_COUNT, KIND_RATIO };
+
+struct Item {
+    enum Kind kind;
+    union {
+        int count;
+        double ratio;
+    } payload;
+};
+```
+
+Ini potongan deklarasi. Invarian:
+- KIND_EMPTY tidak memiliki payload yang perlu dibaca.
+- KIND_COUNT menyatakan payload.count telah diinisialisasi dan boleh diakses.
+- KIND_RATIO menyatakan payload.ratio telah diinisialisasi dan boleh diakses.
+
+Pemanggil tidak boleh membaca anggota hanya karena secara sintaks tersedia. Periksa tag terlebih dahulu. Penugasan payload baru dan tag perlu dilakukan menurut kontrak sehingga objek dikembalikan dalam keadaan valid. Jika ada thread lain yang mengakses, urutan ini saja belum cukup untuk sinkronisasi; concurrency memerlukan mekanisme tambahan.
+
+Contoh fungsi pembaca Count dengan keluaran melalui pointer dan status bool:
+
+```c
+#include <stdbool.h>
+#include <stddef.h>
+
+static bool item_count(const struct Item *x, int *out)
+{
+    if (x == NULL || out == NULL || x->kind != KIND_COUNT) {
+        return false;
+    }
+    *out = x->payload.count;
+    return true;
+}
+```
+
+Ini potongan yang memerlukan definisi struct Item di atas, dan prasyarat pointer bukan null menunjuk objek hidup sah. Bila salah tag, keluaran tidak dimodifikasi. Null check bukan pemeriksaan semua invalid pointer.
+
+C memiliki aturan tambahan mengenai type punning union dan common initial sequence struct, sudah dibahas pada CSP05.08. Penggunaan variant tag di sini sengaja memilih anggota aktif, bukan bergantung interpretasi ulang bit platform. Union tidak meningkatkan jumlah bytes untuk semua nilai sekaligus; menulis anggota baru dapat menimpa bagian representasi anggota lama.
+
+Apabila pilihan payload mengandung pointer owner ke resource, mengganti tag tanpa melepas resource lama dapat menyebabkan kebocoran. Jika payload berganti, lifecycle variant harus menentukan kapan cleanup anggota lama dilakukan. Tag perlu mewakili keadaan ownership, bukan hanya penampilan data.
+
+#### CSP06.03 — Enum, bit-field dan portabilitas
+
+Enum, singkatan *enumeration*, memberi nama integer constant untuk pilihan yang bermakna. Pada C17:
+
+```c
+enum State {
+    STATE_IDLE,
+    STATE_BUSY = 5,
+    STATE_DONE
+};
+```
+
+Nilai enumerator: idle 0, busy 5, done 6. Enumerator yang tidak memiliki penetapan eksplisit melanjutkan nilai sebelumnya ditambah satu, atau nol jika pertama.
+
+Dalam C17, enumerator merupakan int constant dan nilainya harus dapat direpresentasikan oleh int. Akan tetapi tipe objek enum memiliki tipe integer kompatibel pilihan implementasi. Jangan menganggap sizeof(enum State) selalu sizeof(int) hanya karena enumerator bertipe int. C23 menambahkan kemampuan enum fixed underlying type dan aturan enumerator yang lebih luas, dibahas pada sumber N3096 §6.7.2.2; kode pemula di sini tetap C17.
+
+Enum bukan pilihan yang otomatis divalidasi pada runtime. Masukan luar dapat membawa angka yang bukan label yang dimaksud. Validasi sebelum menginterpretasikan nilai; switch sebaiknya mempunyai penanganan default bila domain eksternal tidak dijamin.
+
+Bit-field memungkinkan anggota struct memakai sejumlah bit tertentu. Contoh:
+
+```c
+struct Flags {
+    unsigned enabled : 1;
+    unsigned mode : 3;
+};
+```
+
+Enabled mempunyai rentang 0–1 dan mode 0–7. Pilih tipe dengan signedness eksplisit. Signedness bit-field bertipe int polos implementation-defined. Alokasi arah bit dalam storage unit, boundary, ukuran unit dan alignment bergantung implementasi.
+
+Bit-field tidak mempunyai alamat biasa dengan unary &: tidak bisa mengambil pointer ke bit-field. Lebar nol pada bit-field tanpa nama memaksa bit-field berikutnya tidak berbagi unit penyimpanan dengan yang sebelumnya, sesuai aturan. Bit-field tanpa nama dapat mengisi ruang.
+
+Contoh field flag internal berguna untuk menamai bit, tetapi jangan menyalin object representation ke file atau protokol dan menganggap layout bit-field pasti sama lintas compiler. Untuk format bit eksplisit, gunakan shift/mask pada tipe unsigned yang lebar dan range-nya diketahui, lalu tulis byte sesuai format.
+
+Misalkan satu byte format logis memiliki enable pada bit 0 dan mode pada posisi 1–3. Dengan input mode telah divalidasi 0–7 dan enable 0–1:
+
+```c
+unsigned packed = (mode << 1) | enable;
+unsigned decoded_mode = (packed >> 1) & 7u;
+unsigned decoded_enable = packed & 1u;
+```
+
+Potongan ilustratif ini mengasumsikan mode dan enable bertipe unsigned. Hasil paling besar 15, terwakili oleh unsigned C. Mask 7 mengambil tiga bit rendah. Tidak bergantung pada urutan bit-field struct. Bila menyimpan ke byte dalam format eksternal, pastikan asumsi delapan bit/unit sesuai target; unsigned char C dapat lebih lebar.
+
+#### CSP06.04 — Function pointer dan callback
+
+Function pointer adalah pointer yang merujuk fungsi sesuai tipe fungsi. Berbeda dari pointer objek, ia tidak merujuk penyimpanan nilai int/struct biasa.
+
+```c
+static int add_small(int x, int y)
+{
+    return x + y; /* precondition: sum is representable */
+}
+
+int (*op)(int, int) = add_small;
+```
+
+Deklarator op dibaca: pointer ke fungsi dengan dua parameter int dan nilai balik int. Pemanggilan op(2,3) memberi lima. Nama fungsi biasanya dikonversi ke function pointer; unary & fungsi juga sah.
+
+Typedef dapat menyederhanakan deklarasi:
+
+```c
+typedef int (*BinaryOp)(int, int);
+BinaryOp operation = add_small;
+```
+
+Callback berarti fungsi yang disediakan pemanggil untuk kemudian dipanggil oleh penerima API. Fungsi pengunjung dapat menerima nilai dan pointer konteks.
+
+```c
+typedef bool (*VisitFn)(int value, void *ctx);
+```
+
+Kontrak callback mencakup tipe, kapan dipanggil, makna status return, lifetime ctx, dan aturan mutasi. Void pointer dapat dipakai untuk menunjuk objek konteks yang tipenya disepakati; callback mengonversinya kembali ke tipe objek benar. Jangan memakai void pointer sebagai penyimpanan function pointer portabel: C menjamin round-trip void pointer untuk pointer objek, bukan umum untuk pointer fungsi.
+
+Konversi antar tipe function pointer dan kembali memang diperbolehkan sesuai standar, tetapi memanggil fungsi melalui tipe pointer fungsi yang tidak kompatibel merupakan UB. Casting tidak mengubah calling convention atau jumlah parameter fungsi nyata. Pilih adapter bertipe benar.
+
+Jika callback boleh mengubah koleksi yang sedang ditelusuri, iterator bisa invalid. Kontrak harus menentukan bahwa callback tidak boleh memodifikasi/membebaskan koleksi, atau traversal harus dirancang untuk perubahan tersebut. *Reentrancy* berarti fungsi dipanggil kembali sebelum pemanggilan sebelumnya selesai; jangan menjanjikan reentrancy bila state global atau resource sedang dalam keadaan sementara.
+
+#### CSP06.05 — Opaque type, API handle dan ownership
+
+Opaque berarti tidak tembus pandang. Tipe opaque menyembunyikan definisi detail struktur dari klien, sementara pointer ke tipe itu dapat dipakai melalui fungsi yang terdokumentasi.
+
+Contoh header ilustratif:
+
+```c
+#ifndef COUNTER_H
+#define COUNTER_H
+
+#include <stdbool.h>
+
+typedef struct Counter Counter;
+
+Counter *counter_create(void);
+void counter_destroy(Counter *c);
+bool counter_increment(Counter *c);
+unsigned counter_value(const Counter *c);
+
+#endif
+```
+
+Klien mengetahui nama Counter, tetapi definisi struct Counter belum lengkap di header. Ia tidak dapat membuat Counter sebagai objek by-value dengan ukuran yang belum diketahui, menghitung sizeof Counter, atau mengakses anggota langsung. Ia boleh menyimpan pointer Counter, membandingkannya menurut aturan pointer, atau memanggil fungsi.
+
+File implementasi memberi definisi sebenarnya:
+
+```c
+struct Counter {
+    unsigned value;
+};
+```
+
+Keuntungan: detail representation dapat berubah tanpa membuat kode klien yang mengikuti antarmuka bergantung pada nama anggota. Namun ini bukan jaminan kompatibilitas ABI seluruh versi: signature fungsi, konvensi panggilan, kontrak, dan pengelolaan alokasi masih harus konsisten.
+
+Handle ialah nilai yang menandai resource melalui suatu API. Bisa berupa pointer opaque atau ID integer yang dikelola tabel. Hak untuk menggunakan handle tidak identik dengan ownership. Jika API mengembalikan pointer owner, dokumentasikan destroy yang tepat; jika ia hanya memberikan borrowed pointer, dokumentasikan lifetime dan larangan free. Klien tidak boleh mengakses resource setelah destroy, meski handle masih mempunyai bit lama.
+
+Kode klien tidak dapat membuktikan validitas handle hanya dari bukan-null. Untuk pointer opaque, API juga membutuhkan prasyarat handle berasal dari create yang belum dihancurkan. Menambah fungsi validasi handle memerlukan strategi registrasi/identity yang sesuai; membaca object pointer dangling bukan validasi aman.
+
+##### Contoh uji C17 mandiri
+
+Program di bawah memberi simulasi satu translation unit: deklarasi opaque tampil sebelum fungsi, lalu definisi implementasi. Dalam proyek sesungguhnya, letakkan deklarasi public di header dan definisi private di file .c. Test memeriksa callback, tagged union dan lifecycle objek; tidak mengklaim pengujian ABI lintas bahasa.
+
+<!-- c17-test: csp06-variant-callback-handle -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <limits.h>
+#include <stdlib.h>
+
+typedef struct Counter Counter;
+
+static Counter *counter_create(void);
+static void counter_destroy(Counter *c);
+static bool counter_increment(Counter *c);
+static unsigned counter_value(const Counter *c);
+
+struct Counter {
+    unsigned value;
+};
+
+static Counter *counter_create(void)
+{
+    Counter *c = malloc(sizeof *c);
+    if (c != NULL) {
+        c->value = 0;
+    }
+    return c;
+}
+
+static void counter_destroy(Counter *c)
+{
+    free(c);
+}
+
+static bool counter_increment(Counter *c)
+{
+    if (c == NULL || c->value == UINT_MAX) {
+        return false;
+    }
+    ++c->value;
+    return true;
+}
+
+static unsigned counter_value(const Counter *c)
+{
+    assert(c != NULL);
+    return c->value;
+}
+
+enum Kind { KIND_EMPTY, KIND_COUNT, KIND_RATIO };
+
+struct Item {
+    enum Kind kind;
+    union {
+        int count;
+        double ratio;
+    } payload;
+};
+
+static bool item_count(const struct Item *x, int *out)
+{
+    if (x == NULL || out == NULL || x->kind != KIND_COUNT) {
+        return false;
+    }
+    *out = x->payload.count;
+    return true;
+}
+
+typedef bool (*VisitFn)(int value, void *ctx);
+
+static bool visit(const int *a, size_t n, VisitFn fn, void *ctx)
+{
+    if (fn == NULL || (n != 0 && a == NULL)) {
+        return false;
+    }
+    for (size_t i = 0; i < n; ++i) {
+        if (!fn(a[i], ctx)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+static bool count_positive(int value, void *ctx)
+{
+    if (value > 0) {
+        return counter_increment(ctx);
+    }
+    return true;
+}
+
+int main(void)
+{
+    struct Item item = {
+        .kind = KIND_COUNT, .payload.count = 7
+    };
+    int out = -1;
+    bool ok = item_count(&item, &out);
+    assert(ok && out == 7);
+    item.payload.ratio = 0.5;
+    item.kind = KIND_RATIO;
+    ok = item_count(&item, &out);
+    assert(!ok && out == 7);
+
+    Counter *c = counter_create();
+    if (c == NULL) {
+        return EXIT_FAILURE;
+    }
+    int values[] = {3, 0, -2, 7};
+    ok = visit(values, sizeof values / sizeof values[0],
+               count_positive, c);
+    assert(ok && counter_value(c) == 2);
+    counter_destroy(c);
+    c = NULL;
+    assert(c == NULL);
+    return EXIT_SUCCESS;
+}
+```
+
+Prasyarat visit: jika n>0, a merujuk n int valid dan callback tidak menginvalidasinya. Callback count_positive menerima ctx yang menunjuk Counter hidup. Ia menambah counter hanya untuk dua nilai positif. Pemeriksaan UINT_MAX menghindari wrap jika contract counter menghendaki gagal alih-alih membungkus. Callback false menghentikan traversal; perubahan yang telah terjadi tidak otomatis di-rollback, sehingga fungsi visit tidak mengklaim failure atomicity.
+
+#### Latihan bertahap
+
+1. Apa beda struct dan array?
+2. Apa nilai p.y pada Point p = {.x=3,.y=4}?
+3. Apa arti designated initializer?
+4. Jika q=&p, ekspresi apa memilih anggota x melalui q?
+5. Apakah assignment seluruh struct menyalin anggota array menurut semantik nilai?
+6. Apakah assignment struct yang memiliki pointer menyalin objek yang ditunjuk secara mendalam?
+7. Mengapa shallow copy owner dapat bermasalah?
+8. Apakah sebelum anggota pertama struct boleh terdapat padding tak bernama?
+9. Apakah antara anggota boleh terdapat padding?
+10. Apakah pengurutan anggota struct boleh diubah semaunya oleh compiler menurut model standar?
+11. Apa fungsi offsetof?
+12. Bolehkah mengambil offsetof pada bit-field biasa?
+13. Apakah dump struct mentah format file portabel?
+14. Apa beda union dan struct dari penyimpanan anggotanya?
+15. Apakah sizeof union minimal cukup untuk anggota terbesar?
+16. Apa fungsi tag dalam tagged union?
+17. Jika kind=KIND_COUNT, anggota mana sah menurut kontrak Item?
+18. Jika kind=KIND_RATIO, apakah item_count seharusnya membaca count?
+19. Jika item_count gagal karena tag, apa kontrak out pada contoh?
+20. Mengapa mengganti tag pada variant owner tanpa cleanup dapat bocor?
+21. Pada enum {A,B=4,C}, apa nilai A,B,C?
+22. Apakah enum C17 menjadikan sizeof objek enum selalu sizeof(int)?
+23. Apakah enumerator C17 boleh bernilai di luar representasi int menurut standar?
+24. Apakah nilai numerik eksternal otomatis divalidasi sebagai salah satu label enum?
+25. Berapa nilai maksimum unsigned bit-field lebar 3?
+26. Apakah signedness bit-field int polos selalu signed?
+27. Apakah unary & boleh ke bit-field?
+28. Mengapa bit-field kurang cocok untuk format kabel portabel?
+29. Untuk enable=1, mode=5, berapa packed dengan bit 0 enable dan bit 1–3 mode?
+30. Dekode packed=10 menjadi enable dan mode.
+31. Apa tipe int (*op)(int,int)?
+32. Apakah cast function pointer ke tipe lain mengubah signature fungsi nyata?
+33. Apa fungsi callback?
+34. Apa peran ctx pada callback generic dengan void pointer?
+35. Apakah void pointer standar C selalu dapat menyimpan pointer fungsi secara portabel?
+36. Jika callback membebaskan array yang sedang diiterasi, apa risiko?
+37. Apa arti tipe opaque?
+38. Apakah klien dengan hanya deklarasi struct Counter; dapat menghitung sizeof(struct Counter)?
+39. Apa beda handle owner dan handle borrower?
+40. Apakah handle pointer bukan null cukup membuktikan resource masih hidup?
+
+#### Pembahasan latihan
+
+**1.** Struct menggabungkan anggota bernama yang dapat berbeda tipe; array berisi elemen bertipe sama dan diindeks.
+
+**2.** 4.
+
+**3.** Inisialisasi yang menamai tujuan anggota/elemen, bukan hanya posisi.
+
+**4.** q->x, ekuivalen dengan (*q).x.
+
+**5.** Ya, nilai elemen anggota array ikut tersalin saat struct diberikan nilai.
+
+**6.** Tidak, hanya nilai pointer.
+
+**7.** Dua salinan dapat menganggap dirinya owner resource sama, berisiko double free atau lifetime rancu.
+
+**8.** Tidak untuk awal struct menurut aturan layout.
+
+**9.** Ya.
+
+**10.** Tidak. Alamat anggota non-bit-field naik mengikuti deklarasi.
+
+**11.** Menghasilkan offset byte anggota struct yang sah menurut implementasi.
+
+**12.** Tidak, bit-field tidak memiliki alamat anggota biasa yang dapat diambil.
+
+**13.** Tidak, padding, alignment, endianness dan representasi dapat berbeda.
+
+**14.** Struct menyediakan penyimpanan anggota bersama; union menggunakan penyimpanan tumpang tindih untuk alternatif anggota.
+
+**15.** Ya, bisa lebih besar karena padding/alignment.
+
+**16.** Menyatakan anggota alternatif mana yang berlaku menurut kontrak.
+
+**17.** Payload.count.
+
+**18.** Tidak. Harus menolak atau menangani sesuai tipe aktif.
+
+**19.** Tidak berubah jika fungsi mengembalikan false sebelum penulisan.
+
+**20.** Resource milik payload lama bisa kehilangan referensi owner tanpa dilepas.
+
+**21.** 0,4,5.
+
+**22.** Tidak, tipe integer kompatibel bagi objek enum dipilih implementasi.
+
+**23.** Tidak dalam aturan C17, berbeda dengan ekstensi atau C23.
+
+**24.** Tidak. Perlu validasi domain input sendiri.
+
+**25.** $2^3-1=7$.
+
+**26.** Tidak, implementation-defined.
+
+**27.** Tidak.
+
+**28.** Arah penyusunan bit, unit penyimpanan dan layout bergantung implementasi.
+
+**29.** $5\cdot2+1=11$.
+
+**30.** Enable 0, mode 5.
+
+**31.** Pointer ke fungsi dua parameter int dengan hasil int.
+
+**32.** Tidak, memanggil melalui tipe tidak kompatibel menyebabkan UB.
+
+**33.** Memberikan perilaku yang akan dipanggil penerima API sesuai kontrak.
+
+**34.** Membawa pointer konteks objek untuk state callback yang tipenya diketahui implementasi callback.
+
+**35.** Tidak dijamin standar untuk function pointer.
+
+**36.** Iterator atau pointer dapat dangling; akses berikutnya tidak valid.
+
+**37.** Detail definisi tipe tidak diekspos ke klien melalui deklarasi incomplete.
+
+**38.** Tidak, tipe belum lengkap.
+
+**39.** Owner bertanggung jawab menutup/menghancurkan resource, borrower hanya menggunakan dalam lifetime sah.
+
+**40.** Tidak, handle bisa dangling atau melanggar kontrak asal.
+
+#### Evaluasi mandiri
+
+Empat poin tiap soal, target 32 dari 40.
+
+1. Jelaskan layout struct {char a; int b; char c;} pada ABI hipotetis char 1/1 dan int 4/4 dengan penempatan minimal. Apakah layout tersebut universal?
+2. Struct mempunyai int *data yang merupakan pointer owner. Apa yang terjadi jika struct disalin dengan assignment? Rancang prinsip kontrak aman.
+3. Jelaskan invarian tagged union Item serta perubahan Count ke Ratio. Apa yang harus dilakukan jika Count sebenarnya menyimpan resource owner?
+4. Enum C17 {MODE_A=2,MODE_B,MODE_C=9}. Hitung nilai, lalu jelaskan mengapa ukuran enum tidak boleh dijadikan format serialisasi universal.
+5. Rancang packed flags dengan bit 0 status, bit 1–3 mode, bit 4–5 level. Input 1,3,2. Hitung packed; beri cara decode.
+6. Jelaskan bagaimana callback menerima konteks yang menunjuk Counter, termasuk lifetime.
+7. Mengapa ketidakcocokan tipe function pointer tidak dapat diperbaiki hanya dengan cast?
+8. Bedakan declare incomplete struct dan define struct. Apa yang klien opaque Counter dapat dan tidak dapat lakukan?
+9. Program uji menjalankan visit pada array 3,0,-2,7. Jelaskan nilai Counter dan mengapa tidak overflow.
+10. Jika callback false menghentikan visit setelah beberapa elemen, apakah visit failure-atomic? Jelaskan kontrak alternatif yang diperlukan.
+
+#### Pembahasan evaluasi
+
+**1.** A di offset 0, padding 1–3, b offset 4–7, c offset 8, trailing padding 9–11; total 12 pada asumsi model. C standar tidak menjamin ukuran/alignment int, atau semua pilihan padding ABI. Ukur implementasi dan jangan menggunakan model sebagai format file universal.
+
+**2.** Assignment menyalin nilai data pointer. Keduanya menunjuk alokasi sama, tetapi tidak otomatis memperoleh dua alokasi terpisah. Ini berisiko double free jika dua salinan dianggap owner. Tetapkan API yang tidak mengizinkan copy owner biasa, atau fungsi clone yang mengalokasikan resource baru, atau transfer eksplisit yang membuat sumber kosong.
+
+**3.** Count berarti hanya payload.count yang dapat dibaca menurut variant. Untuk Ratio, simpan nilai ratio lalu nyatakan tag Ratio sebelum keluar dari operasi. Jika payload lama memegang resource owner, bersihkan resource sesuai kontrak sebelum meninggalkan alternatif itu, atau siapkan resource baru terlebih dahulu untuk failure atomicity. Perubahan antar-thread perlu sinkronisasi terpisah.
+
+**4.** 2,3,9. Tipe enum kompatibel dengan tipe integer yang dipilih implementasi pada C17; ukuran, alignment, representasi dan byte order tidak universal. Serialize nilai menggunakan format dengan lebar dan encoding yang ditetapkan serta validasi range.
+
+**5.** Packed $=1+(3\cdot2)+(2\cdot16)=39$. Decode status packed & 1u, mode (packed >> 1) & 7u, level (packed >> 4) & 3u. Seluruh input harus memenuhi rentang status 0–1, mode 0–7, level 0–3; gunakan unsigned.
+
+**6.** Visit meneruskan void pointer ctx ke callback. Karena caller mengirim pointer ke Counter hidup, callback dapat mengonversi kembali melalui parameter counter_increment yang bertipe Counter pointer. Counter harus hidup selama panggilan dan aksesnya mengikuti kontrak, termasuk tidak menghancurkannya di tengah visit.
+
+**7.** Cast mengubah tipe ekspresi pointer, bukan definisi fungsi nyata, parameter atau ABI. C mengharuskan kompatibilitas tipe saat dipanggil, jadi cast bukan jaminan validitas. Buat wrapper dengan signature yang benar dan konversi argumen secara sah.
+
+**8.** Decl incomplete memberi identitas tag tanpa ukuran/member. Definisi memberikan daftar anggota dan menyelesaikan tipe. Klien boleh menyimpan Counter pointer, menerima/meneruskannya melalui API. Ia tidak boleh mengalokasikan objek Counter sendiri berdasarkan sizeof tipe incomplete atau membaca member yang tidak ia ketahui.
+
+**9.** Dua nilai positif ialah 3 dan 7. Counter bermula 0, kemudian naik dua kali menjadi 2. Nilai jauh di bawah UINT_MAX; fungsi juga mengecek batas sebelum increment untuk kontrak umum.
+
+**10.** Tidak. Callback sebelumnya dapat telah memodifikasi Counter sebelum callback berikutnya gagal. Visit mendokumentasikan penghentian traversal, bukan rollback state. Agar failure-atomic, diperlukan mekanisme transaksi atau state sementara yang dapat dibuang bila salah satu callback gagal, dan operasi eksternal harus memiliki kontrak kompensasi/commit yang sesuai.
+
+#### Kredit dan batas cakupan sumber
+
+K23: WG14, [N3096 working draft C23](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), §6.5.2.2–3 (halaman cetak 74–76), §6.7.2.1–3 (102–109), §6.3.2.3 (49), §6.7.6.3, §6.2.6.1, §7.24.3. Draf C23 dibedakan dari default C17, terutama enum dan tipe fungsi.
+
+K33: Jens Gustedt, *Modern C, Third Edition*, Manning, [panduan cakupan resmi](https://livebook.manning.com/learn/modern-c-third-edition) Ch6 §§6.2–6.4, Ch10 §10.1, Ch11 §§11.2,11.4, Ch12 §12.2; [pembuka actual Ch11](https://livebook.manning.com/book/modern-c-third-edition/chapter-11) dan [Ch12](https://livebook.manning.com/book/modern-c-third-edition/chapter-12). Tidak mengklaim isi lengkap seluruh buku karena akses dibatasi. Kode, pembahasan dan contoh API orisinal, dengan validasi runtime diserahkan ke CI.
+
+### Bab 6.1 B — Generic, preprocessor dan lifecycle module
+
+Abstraksi kode tidak hanya berarti memanggil fungsi. C memiliki preprocessor, pemilihan tipe, dan pada C23 alat inferensi tipe yang lebih baru. Kita akan membedakan substitusi token dari evaluasi ekspresi, lalu membangun batas module yang bisa diperiksa.
+
+#### CSP06.06 — Preprocessor macro, include guard dan evaluation
+
+Preprocessor adalah tahap translasi sebelum analisis utama program C. Macro adalah aturan ekspansi token, bukan fungsi dengan tipe parameter.
+
+Object-like macro mengganti nama dengan daftar token. Function-like macro memakai daftar parameter sebagai token yang dapat diganti. Contoh ilustratif:
+
+```c
+#define LIMIT 16
+#define TWICE(x) (2 * (x))
+```
+
+TWICE(3+1) menjadi (2*(3+1)). Kurung pada parameter dan seluruh hasil membantu menjaga precedence.
+
+Tetapi kurung tidak menyelesaikan masalah evaluasi berulang. Macro SQUARE(x) yang mengganti menjadi ((x)*(x)) akan menduplikasi argumen. Jangan memanggil SQUARE(i++) karena ekspansi memodifikasi i dua kali tanpa sequencing yang diperlukan, menyebabkan undefined behavior. Pilih fungsi yang menerima nilai sekali.
+
+```c
+static inline int square_small(int x)
+{
+    return x * x; /* precondition: product fits int */
+}
+```
+
+Fungsi inline memiliki parameter bertipe dan argumen dievaluasi sekali pada pemanggilan. Kata inline tidak menjamin compiler memasukkan tubuh fungsi langsung di lokasi panggilan. Ia juga memiliki aturan linkage; static inline pada header biasa berguna untuk memberi definisi dengan internal linkage di setiap translation unit.
+
+Macro untuk beberapa statement sering menggunakan pola do-while(0) agar bertindak sebagai satu statement struktur. Namun pola itu tidak membuat ekspansi hygienic: nama lokal dapat bentrok dan argumen tetap mungkin dievaluasi berulang. Untuk kontrak keamanan, sedapat mungkin pilih fungsi untuk operasi yang mempunyai side effect.
+
+Operator # dalam replacement list melakukan stringization terhadap token argumen. Operator ## menempelkan token menjadi satu preprocessing token valid. Misalnya macro #define JOIN(a,b) a ## b, JOIN(item_,count) membentuk item_count. Stringization/pasting punya aturan expansion tersendiri; bila ingin ekspansi macro argumen sebelum token-paste, sering perlu macro perantara. Jangan mengandalkan concatenation token untuk mengganti pemeriksaan tipe.
+
+Variadic macro C99 memakai ... dan __VA_ARGS__. C23 menambahkan __VA_OPT__ untuk menyisipkan token hanya ketika argumen variadik mempunyai isi yang relevan. Fitur itu bukan C17 portable. Pilih fitur bersama versi bahasa yang jelas.
+
+Include guard melindungi satu header agar kontennya tidak diproses berulang dalam satu translation unit:
+
+```c
+#ifndef EXAMPLE_COUNTER_H
+#define EXAMPLE_COUNTER_H
+
+unsigned example_counter_value(void);
+
+#endif
+```
+
+Saat pertama kali header dimasukkan, macro guard belum terdefinisi, maka deklarasi diproses. Saat dimasukkan lagi, kondisi salah. Guard bekerja per translation unit; ia bukan solusi definisi external global ganda dalam beberapa .c. Letakkan deklarasi eksternal di header, definisi tunggal di file .c (atau pola inline yang sesuai aturan).
+
+Conditional compilation dapat memilih cabang berdasarkan standar yang dikompilasi. Jangan menyimpulkan dari compiler merek tertentu saja bahwa seluruh fitur suatu versi sudah didukung.
+
+#### CSP06.07 — _Generic, static assert dan type-generic interface
+
+Generic berarti antarmuka dapat dipakai pada beberapa tipe dengan pemilihan implementasi yang benar. _Generic (mulai C11) memilih ekspresi berdasarkan tipe controlling expression, bukan membaca nilainya.
+
+Contoh ilustratif:
+
+```c
+static int inc_int(int x)
+{
+    return x + 1; /* precondition: x < INT_MAX */
+}
+
+static double inc_double(double x)
+{
+    return x + 1.0;
+}
+
+#define INCREMENT(x) \
+    _Generic((x), int: inc_int, double: inc_double)(x)
+```
+
+Pemilihan berdasarkan tipe x. Argumen controlling expression tidak dievaluasi; hanya hasil asosiasi yang dipilih dievaluasi. Karena macro memilih nama fungsi kemudian memanggilnya dengan x satu kali, efek samping argumen terjadi sekali pada pemanggilan ini. Ini tidak berarti semua _Generic macro aman; jika ekspansi menggunakan x dua kali pada ekspresi terpilih, masih dapat terjadi evaluasi berulang.
+
+Setiap asosiasi harus memakai tipe objek lengkap non-variably-modified, dan tidak boleh ada dua tipe kompatibel dalam daftar. Default bersifat opsional. Tanpa default, tipe input harus cocok tepat satu asosiasi. Jika kita menambah alias typedef dari int sebagai cabang lain di samping int, cabang itu bukan tipe berbeda yang sah.
+
+Cabang yang tidak dipilih tidak dievaluasi, tetapi tetap harus merupakan kode yang memenuhi persyaratan sintaks dan constraint yang berlaku. Tidak aman menempatkan ekspresi yang salah tipe dalam cabang lain hanya karena tidak dipilih. Pilih nama fungsi seperti contoh, kemudian argumen diperiksa pada pemanggilan fungsi terpilih.
+
+N3096 memperjelas controlling expression mengalami konversi tipe lvalue/array/function sesuai aturan (tanpa mengevaluasi). Dalam C11/C17 pernah ada area interpretasi sekunder terkait qualifier; hindari dispatch rapuh yang mengandalkan const tingkat teratas atau decay tak jelas. Pilih tipe dasar yang tidak ambigu atau kendalikan ekspresi input eksplisit.
+
+Static assertion adalah pemeriksaan pada translasi, bukan runtime. C17 memakai _Static_assert dengan pesan; assert.h juga menyediakan static_assert sebagai makro pada versi tersebut. Contoh:
+
+```c
+#include <limits.h>
+_Static_assert(CHAR_BIT >= 8, "C byte has at least eight bits");
+```
+
+Syarat false menyebabkan diagnostic ketika translasi. C23 menambah static_assert sebagai keyword serta bentuk tanpa pesan. Static assertion tidak dapat memeriksa ukuran buffer runtime atau hasil allocator. Assert dari assert.h adalah pemeriksaan runtime yang bisa dinonaktifkan melalui NDEBUG; jangan menaruh operasi wajib di dalam assert.
+
+Type-generic API tetap perlu kontrak numerik. Fungsi inc_int dapat menyebabkan UB jika overflow; pemilihan generik tidak membuat operasi semula aman. Periksa batas atau gunakan varian yang menerima status.
+
+#### CSP06.08 — C23 nullptr, typeof, auto, constexpr dan attribute
+
+Bagian berikut menggambarkan fitur C23 menurut N3096, bukan kode target C17. Dukungan toolchain aktual harus diuji dengan mode standar yang sesuai. Jangan menyamakan fitur C dengan fitur bernama sama pada C++.
+
+**nullptr.** Konstanta null bertipe nullptr_t dapat dikonversi ke tipe pointer dan menghasilkan nilai null. Ini menghindari sebagian ambiguitas literal 0 dan makro NULL bertipe berbeda. Null tetap tidak dapat didereferensikan. Contoh C23 ilustratif:
+
+```c
+#include <stddef.h>
+int *p = nullptr;
+```
+
+**typeof.** Menyebut tipe ekspresi atau type-name, mempertahankan qualifier. typeof_unqual menghasilkan tipe non-atomic unqualified pada tingkat yang sesuai. Untuk tipe bukan variably modified, operand typeof tidak dievaluasi. Bila tipe variably modified, aturan evaluasi berbeda; jangan memasukkan side effect ke dalam operand sembarang.
+
+```c
+const int amount = 5;
+typeof(amount) another = 6;        /* const int */
+typeof_unqual(amount) mutable = 6; /* int */
+```
+
+Ini C23, bukan compile test C17. Typeof array biasa mempertahankan tipe array di konteks tersebut; parameter array yang sudah disesuaikan tetap pointer.
+
+**Auto inference.** C23 mengizinkan deklarasi tipe disimpulkan dari initializer. Auto tidak berarti objek berubah tipe saat assignment berikutnya.
+
+```c
+auto x = 4;       /* int */
+auto q = &x;      /* int * */
+auto y = 1.25;    /* double */
+```
+
+Tipe disimpulkan setelah konversi yang dinyatakan standar. Gunakan bentuk deklarator identifier langsung, satu deklarasi dengan initializer yang sesuai. N3096 membatasi bentuk sintaks portabel; jangan menyalin bentuk auto *p C++ secara otomatis. Scope identifier inferensi baru juga memiliki aturan khusus; jangan merujuk nama yang sama dalam initializer untuk shadowing. C17 auto dengan tipe eksplisit memiliki makna storage-class, bukan type inference.
+
+**Constexpr.** Dalam C23, constexpr menyediakan objek konstan dengan initializer konstan yang memenuhi syarat. Bukan dukungan umum fungsi constexpr seperti C++. Contoh:
+
+```c
+constexpr int lanes = 4;
+int scratch[lanes]; /* bound constant in C23 */
+```
+
+Const int biasa pada C17 tidak otomatis menjadi integer constant expression untuk bound array atau label case. Untuk konstanta aritmetika kecil C17, enum dapat digunakan sesuai batas int.
+
+**Attribute.** Atribut C23 menggunakan sintaks [[...]] untuk informasi pada entitas. Contoh nodiscard menganjurkan diagnostic bila hasil fungsi diabaikan; maybe_unused menandai entitas yang mungkin sengaja tidak digunakan; deprecated menandai interface lama. Atribut bukan pemeriksa kebenaran runtime. Contoh deklarasi:
+
+```c
+[[nodiscard]] bool update_value(int *out);
+```
+
+Perlu stdbool.h pada mode yang memerlukannya. Nodiscard mendorong peringatan, tidak memastikan pemanggil benar-benar memeriksa hasil. Bila atribut tidak didukung oleh toolchain, gunakan versi antarmuka yang kompatibel, dan tetap dokumentasikan status yang wajib diperiksa.
+
+#### CSP06.09 — Flexible array member dan variable-length array
+
+Flexible array member (FAM) ialah anggota array dengan ukuran tidak lengkap pada posisi terakhir dalam struct yang memenuhi syarat anggota bernama. Ia memungkinkan header metadata dan kapasitas elemen tambahan berada pada satu alokasi.
+
+```c
+struct Packet {
+    size_t len;
+    unsigned char data[];
+};
+```
+
+Sizeof struct Packet tidak mencakup jumlah elemen dinamis; ia memperhitungkan header dan kemungkinan padding. Offset data ialah offsetof(struct Packet,data). Untuk menampung n elemen, pola konservatif adalah sizeof(struct Packet)+n*sizeof(element), dengan pengecekan overflow perkalian serta penjumlahan. Jumlah yang ditulis pada len harus sesuai kapasitas yang benar-benar dialokasikan; mengubah len saja tidak memperbesar alokasi.
+
+Jika n nol, header masih dapat dialokasikan, tetapi jangan mengakses data[0] atau membentuk end pointer dari array tanpa elemen; standar memiliki rincian khusus kasus FAM kosong. Tidak perlu bergantung pada padding yang kebetulan cukup untuk satu elemen.
+
+Assignment struct yang memuat FAM hanya menyalin anggota tetap sesuai aturan, bukan otomatis seluruh payload dinamis. Untuk clone, alokasikan ukuran yang tepat, salin metadata dan konten sesuai panjang yang valid, dan perjelas owner.
+
+VLA (*variable-length array*) adalah array yang bound-nya ditentukan runtime, misalnya parameter n yang telah diperiksa positif:
+
+```c
+void example(size_t n)
+{
+    /* For illustration only: caller must bound n to a safe range. */
+    int tmp[n];
+    tmp[0] = 1;
+    /* use only valid initialized elements */
+}
+```
+
+Ukuran VLA tidak berubah selama lifetime instans tersebut. Ukuran harus positif saat dievaluasi, dan terlalu besar bisa menghabiskan storage tanpa mekanisme pelaporan malloc. VLA automatic merupakan fitur opsional C11/C17, dan dukungan VLA automatic tetap conditional di C23; C23 membedakan dukungan variably modified type untuk konteks lain. Jangan bergantung pada VLA automatic ketika target tidak diketahui. Gunakan batas kapasitas kecil teruji atau alokasi dinamis dengan error handling.
+
+VLA berbeda dari FAM. VLA menentukan ukuran satu objek array saat dibuat; FAM adalah anggota tail dari objek struct yang ukuran penyimpanannya disediakan melalui alokasi. Tidak boleh membuat member dengan tipe variably modified sembarang dalam struct.
+
+#### CSP06.10 — Resource lifecycle dan robust module boundary
+
+Module mengelompokkan fungsi/tipe dan mendefinisikan interface public serta implementasi private. Resource lifecycle adalah urutan akuisisi, penggunaan dan pelepasan sesuai kontrak.
+
+Untuk setiap fungsi, jelaskan:
+- input: null boleh atau tidak, kapasitas, lifetime dan range;
+- ownership: diterima, dipinjam, atau ditransfer;
+- hasil: status, nilai keluaran, kapan state berubah;
+- failure: perubahan parsial atau failure atomicity;
+- concurrency: apakah diperlukan sinkronisasi luar.
+
+Pola resource yang sering dipakai:
+- initializer mengembalikan keadaan kosong sah;
+- create memperoleh resource dan mengembalikan owner pada keberhasilan;
+- operasi memerlukan handle masih hidup dan memeriksa status;
+- destroy melepaskan tepat resource yang dimiliki;
+- jika perlu, fungsi caller menimpa handle null setelah destroy, tetapi alias lain tidak otomatis berubah.
+
+Cleanup bisa lebih sulit ketika ada beberapa resource atau callback. Gunakan jalur yang melepaskan seluruh resource yang telah diakuisisi sesuai urutan dependensi. Jangan memanggil callback dengan state setengah valid jika callback berhak masuk kembali. Pisahkan preparation dan commit agar error tidak merusak invariannya. Thread safety, reentrancy, idempotent destroy, dan failure atomicity adalah jaminan berbeda; definisikan masing-masing bila dibutuhkan.
+
+##### Contoh uji C17 mandiri
+
+Program ini menguji generic dispatch dengan evaluasi satu kali, static assertion, FAM berukuran positif, dan cleanup yang menimpa owner. Uji tidak memakai VLA opsional atau fitur C23; kode C23 sebelumnya bersifat ilustratif. Jalur alokasi gagal ditangani melalui status.
+
+<!-- c17-test: csp06-generic-flexible-packet -->
+```c
+#include <assert.h>
+#include <limits.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+
+_Static_assert(CHAR_BIT >= 8, "byte width");
+
+static int identity_int(int x)
+{
+    return x;
+}
+
+static unsigned identity_unsigned(unsigned x)
+{
+    return x;
+}
+
+#define IDENTITY(x) \
+    _Generic((x), int: identity_int, unsigned: identity_unsigned)(x)
+
+struct Packet {
+    size_t len;
+    unsigned char data[];
+};
+
+static struct Packet *packet_create(size_t n)
+{
+    if (n > SIZE_MAX - sizeof(struct Packet)) {
+        return NULL;
+    }
+    struct Packet *p = malloc(sizeof *p + n);
+    if (p == NULL) {
+        return NULL;
+    }
+    p->len = n;
+    for (size_t i = 0; i < n; ++i) {
+        p->data[i] = 0;
+    }
+    return p;
+}
+
+static bool packet_set(struct Packet *p, size_t i,
+                       unsigned char value)
+{
+    if (p == NULL || i >= p->len) {
+        return false;
+    }
+    p->data[i] = value;
+    return true;
+}
+
+static void packet_destroy(struct Packet **owner)
+{
+    if (owner != NULL) {
+        free(*owner);
+        *owner = NULL;
+    }
+}
+
+int main(void)
+{
+    int n = 5;
+    int value = IDENTITY(n++);
+    assert(value == 5 && n == 6);
+    unsigned u = IDENTITY(4u);
+    assert(u == 4u);
+
+    struct Packet *p = packet_create(3);
+    if (p == NULL) {
+        return EXIT_FAILURE;
+    }
+    bool ok = packet_set(p, 1, 9);
+    assert(ok && p->data[0] == 0 && p->data[1] == 9);
+    ok = packet_set(p, 3, 8);
+    assert(!ok && p->data[1] == 9);
+
+    packet_destroy(&p);
+    assert(p == NULL);
+    packet_destroy(&p);
+    assert(p == NULL);
+    return EXIT_SUCCESS;
+}
+```
+
+Pada IDENTITY(n++), tipe controlling expression ditentukan tanpa mengevaluasi ekspresinya. Argumen fungsi yang dipilih mengevaluasi n++ sekali. Penjumlahan ukuran allocation diperiksa; karena elemen unsigned char mempunyai sizeof satu, n sama dengan jumlah byte elemen. Indeks 3 ditolak untuk panjang 3 sebelum akses. Destroy kedua aman untuk variabel owner yang sudah diubah menjadi null, tidak memberi izin melepas alias dangling.
+
+#### Latihan bertahap
+
+1. Apakah macro merupakan fungsi dengan parameter bertipe?
+2. Apa beda object-like dan function-like macro?
+3. Mengapa parameter macro ekspresi sering diberi kurung?
+4. Apakah kurung mencegah evaluasi ganda SQUARE(i++)?
+5. Mengapa inline function dapat lebih aman untuk argumen berefek samping?
+6. Apakah inline menjamin tidak ada call instruction?
+7. Apa fungsi operator # pada replacement list macro?
+8. Apa fungsi operator ##?
+9. Apa kegunaan include guard?
+10. Apakah include guard menjamin definisi external global tidak berganda di translation unit berbeda?
+11. Apakah _Generic memilih berdasarkan nilai runtime?
+12. Apakah controlling expression _Generic dievaluasi?
+13. Jika macro memilih function designator kemudian memanggil fungsi dengan argumen sekali, berapa evaluasi argumen runtime?
+14. Bolehkah asosiasi int dan typedef int MyInt menjadi dua cabang berbeda dalam satu _Generic?
+15. Apakah cabang tidak dipilih boleh melanggar constraint sintaks?
+16. Apa tujuan default pada generic selection?
+17. Apakah static assertion bisa menguji kegagalan malloc runtime?
+18. Apa beda _Static_assert C17 dan assert runtime?
+19. Mengapa operasi wajib tidak boleh ditulis dalam assert?
+20. Apa tipe peran nullptr pada C23?
+21. Bolehkah dereferensi nullptr?
+22. Apa perbedaan typeof dan typeof_unqual?
+23. Apakah typeof selalu mengevaluasi operand?
+24. Mengapa operand variably modified perlu perhatian?
+25. Dalam C23 auto x=4;, tipe x?
+26. Apakah auto x dapat berubah tipe setelah assignment lain?
+27. Apa beda auto C17 dengan inferensi auto C23?
+28. Apakah constexpr C23 otomatis menyediakan fungsi constexpr model C++?
+29. Apa manfaat [[nodiscard]]?
+30. Apakah [[nodiscard]] membuktikan status sudah ditangani?
+31. Apa posisi FAM dalam struct?
+32. Apakah sizeof struct FAM mencakup payload n elemen yang diminta runtime?
+33. Menambah len saja pada FAM apakah memperbesar blok?
+34. Bagaimana menghitung ukuran alokasi FAM secara aman?
+35. Apakah copy assignment header FAM menyalin semua byte payload?
+36. Apa beda VLA dan FAM?
+37. Apakah C17 menjamin semua implementasi mendukung VLA automatic?
+38. Apakah n=0 valid sebagai bound VLA biasa?
+39. Apa arti idempotent destroy untuk variabel owner yang dikosongkan?
+40. Apakah fungsi yang failure-atomic otomatis thread-safe?
+
+#### Pembahasan latihan
+
+**1.** Tidak. Macro mengganti token sebelum analisis program utama.
+
+**2.** Object-like mengganti nama tanpa argumen; function-like menerima daftar argumen token.
+
+**3.** Menjaga struktur precedence ketika argumen berupa ekspresi kompleks.
+
+**4.** Tidak. Ekspansi masih menduplikasi i++, menghasilkan modifikasi tak tersekuens.
+
+**5.** Fungsi mempunyai parameter bertipe dan evaluasi argumen sekali per pemanggilan.
+
+**6.** Tidak. Compiler memilih implementasi sesuai aturan dan optimasi.
+
+**7.** Stringization: menghasilkan literal string dari token parameter sesuai aturan.
+
+**8.** Token-pasting: menyatukan token menjadi preprocessing token valid.
+
+**9.** Mencegah konten header diproses berulang dalam satu translation unit.
+
+**10.** Tidak. Guard berlaku per translation unit.
+
+**11.** Tidak, tipe controlling expression.
+
+**12.** Tidak.
+
+**13.** Sekali dalam pola tersebut.
+
+**14.** Tidak. Alias typedef int kompatibel dengan int, sehingga dua asosiasi tidak sah.
+
+**15.** Tidak. Cabang tidak dievaluasi, tetapi harus memenuhi aturan kode.
+
+**16.** Menyediakan pilihan ketika tidak ada tipe yang cocok, jika kontrak memang mengizinkan.
+
+**17.** Tidak, static assertion memerlukan ekspresi konstan pada translasi.
+
+**18.** Static assertion diperiksa saat translasi; assert memeriksa kondisi runtime ketika diaktifkan.
+
+**19.** NDEBUG dapat menghapus evaluasinya, menghilangkan operasi wajib.
+
+**20.** Konstanta null bertipe nullptr_t, dikonversi menjadi null pointer pada tipe pointer.
+
+**21.** Tidak.
+
+**22.** Typeof mempertahankan qualifier; typeof_unqual menghasilkan tipe non-atomic unqualified yang sesuai.
+
+**23.** Tidak.
+
+**24.** Jika tipe operand variably modified, aturan evaluasi berbeda; side effect mungkin terjadi.
+
+**25.** Int.
+
+**26.** Tidak. Tipe disimpulkan pada deklarasi.
+
+**27.** Auto C17 merupakan storage-class dengan tipe eksplisit; C23 menambah type inference dengan initializer.
+
+**28.** Tidak. C23 constexpr yang dibahas ialah specifier objek dengan initializer konstan yang memenuhi syarat.
+
+**29.** Mendorong diagnostic bila hasil fungsi yang ditandai diabaikan.
+
+**30.** Tidak. Diagnostic bukan bukti tindakan pemanggil.
+
+**31.** Anggota terakhir struct yang memenuhi syarat anggota bernama.
+
+**32.** Tidak, ukuran header statis plus padding yang diizinkan; payload memerlukan alokasi tambahan.
+
+**33.** Tidak, metadata berubah tetapi ukuran penyimpanan tidak.
+
+**34.** Periksa perkalian n*ukuran elemen dan penjumlahan dengan sizeof header sebelum malloc.
+
+**35.** Tidak otomatis. Metadata tetap dan konten dinamis membutuhkan copy yang disengaja.
+
+**36.** VLA adalah objek array dengan ukuran runtime pada deklarasi; FAM adalah tail array anggota struct yang memerlukan penyimpanan tambahan.
+
+**37.** Tidak, VLA automatic conditional/opsional pada C17.
+
+**38.** Tidak. Bound VLA yang dievaluasi harus positif.
+
+**39.** Pemanggilan destroy kedua pada variabel owner yang sudah kosong tidak melakukan pelepasan ilegal; alias dangling tetap tidak sah.
+
+**40.** Tidak. Failure atomicity adalah kontrak kegagalan, bukan sinkronisasi antar-thread.
+
+#### Evaluasi mandiri
+
+Empat poin per soal, target 32 dari 40.
+
+1. Jelaskan ekspansi macro TWICE(x) yang ditulis tanpa kurung pada x atau hasil. Mengapa ekspresi kompleks dan konteks luar dapat mengubah makna? Beri perbaikan.
+2. Macro SQUARE(x) didefinisikan ((x)*(x)). Jelaskan mengapa SQUARE(i++) tak sah dan bagaimana menggantinya dengan fungsi.
+3. Dua file .c memasukkan header dengan include guard dan definisi global external sama. Mengapa guard tidak mencegah masalah? Beri struktur deklarasi/definisi.
+4. Buktikan IDENTITY(n++) pada test menaikkan n tepat sekali dengan menjelaskan pemilihan _Generic.
+5. Jelaskan mengapa _Generic tidak boleh memiliki int dan typedef int sebagai asosiasi berbeda, serta mengapa syntax error dalam cabang tidak dipilih tetap masalah.
+6. Bandingkan static assert, runtime assert dan error check biasa untuk kondisi hasil malloc.
+7. Untuk C23 auto q=&x; jika x bertipe int, apa tipe q? Bedakan typeof(x) dan typeof_unqual(x) jika x const int.
+8. Rancang syarat checked allocation untuk FAM struct berukuran H dan elemen s byte, n elemen. Beri batas perkalian dan penjumlahan.
+9. Bandingkan VLA automatic dengan alokasi dinamis untuk masukan n yang berasal dari user; bahas risiko, pengujian dan penanganan gagal.
+10. Jelaskan mengapa packet_destroy(&p) dapat dipanggil dua kali pada test, tetapi tidak boleh memanggil destroy terhadap alias yang menyimpan pointer lama.
+
+#### Pembahasan evaluasi
+
+**1.** Misalnya macro TWICE(x) 2*x dengan argumen 3+1 menghasilkan token 2*3+1, bernilai 7, bukan 8. Konteks luar juga dapat mengikat operator dengan cara tak diinginkan bila tidak ada kurung hasil. Gunakan #define TWICE(x) (2*(x)). Ini memperbaiki precedence tetapi tidak memberi jaminan overflow matematis.
+
+**2.** Ekspansi ((i++)*(i++)) dapat memodifikasi i dua kali tanpa sequencing yang dipersyaratkan; UB. Ganti dengan fungsi static inline int square_small(int x) yang menerima satu nilai dan mengembalikan x*x dengan prasyarat produk muat. Panggil square_small(i++); hanya satu evaluasi increment, selama increment dan produk sendiri sah.
+
+**3.** Guard mencegah pengulangan dalam satu translation unit, bukan menghapus definisi dalam file lain. Header sebaiknya berisi deklarasi extern yang sesuai; satu file .c memuat definisi external tunggal. Jika memakai static inline fungsi pada header, ikuti aturan linkage internal yang berbeda.
+
+**4.** Controlling expression _Generic bertipe int, tidak dievaluasi. Asosiasi int memilih identity_int. Argumen pada pemanggilan fungsi hasil seleksi adalah n++ yang dievaluasi sekali: nilai lama 5 dikirim, n menjadi 6. Hasil fungsi 5.
+
+**5.** Typedef tidak membuat tipe berbeda; kedua nama menunjuk tipe kompatibel, melanggar aturan tidak ada asosiasi kompatibel ganda. Ekspresi tidak dipilih memang tidak dievaluasi, tetapi translator masih memproses sintaks dan constraint. Gunakan pilihan function designator bertipe benar, bukan ekspresi salah tipe yang diharapkan hilang.
+
+**6.** Static assertion memeriksa sifat konstan saat translasi (misalnya tipe cukup lebar). Runtime assert memeriksa kondisi saat eksekusi jika aktif, cocok untuk asumsi internal dan test. Kegagalan malloc merupakan kemungkinan runtime biasa yang perlu if dan status/cleanup; jangan hanya assert karena bisa hilang dengan NDEBUG atau menghentikan program tanpa penanganan.
+
+**7.** Q bertipe int pointer bila x int biasa. Jika x const int, typeof(x) menghasilkan const int; typeof_unqual(x) menghasilkan int. Typeof mempertahankan qualifier sedangkan typeof_unqual menghapus pada tingkat yang ditentukan. Sintaks ini hanya ditargetkan C23.
+
+**8.** Untuk s positif, cek $n\le\lfloor\text{SIZE\_MAX}/s\rfloor$. Hitung $b=ns$ hanya jika sah. Lalu cek $b\le\text{SIZE\_MAX}-H$ sebelum menambah H+b. Jika s nol, tangani kebijakan tipe/ukuran terlebih dahulu tanpa pembagian nol. Pada FAM tipe elemen lengkap, sizeof elemen positif; alokasikan H+b, periksa hasil, inisialisasi metadata dan payload yang digunakan.
+
+**9.** VLA automatic membutuhkan bound positif dan kapasitas penyimpanan yang cocok; ukuran dari user harus dibatasi agar tidak menghabiskan stack/penyimpanan automatic, dan dukungan VLA conditional. Alokasi dinamis memungkinkan pemeriksaan overflow dan hasil allocator eksplisit, plus kewajiban free. Keduanya membutuhkan bounds dan lifetime. Jangan membuat VLA besar dari nilai tak dipercaya tanpa kebijakan batas.
+
+**10.** Destroy mengambil alamat variabel owner p, memanggil free pada blok valid atau null, lalu menulis p=NULL. Panggilan berikutnya melihat null dan free(NULL) tidak melakukan apa pun. Sebaliknya alias lama ke blok yang sama tetap dangling; bukan nilai null otomatis dan tidak boleh dipakai lagi, termasuk untuk free.
+
+#### Kredit dan batas cakupan sumber
+
+K23: WG14, [N3096 working draft C23](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), §§6.10.1–2, 6.10.4–6.10.4.5 (halaman cetak 177–184), 6.5.1.1 (72–73), 6.7.11 (140), 6.3.2.3–4 (49–50), 6.7.2.5 (115–118), 6.7.9 (133–134), 6.7.1 (97–101), 6.7.12 (atribut), 6.7.2.1 paragraf 20 (105–106), 6.7.6.2 (126–127), 7.24.3. Klaim C23 dibatasi fitur draf dan dukungan compiler.
+
+K33: Jens Gustedt, *Modern C, Third Edition*, Manning, [panduan cakupan resmi penerbit](https://livebook.manning.com/learn/modern-c-third-edition) Ch10 §§10.1–10.2, Ch13 §13.1.3, Ch15 §§15.5–15.6, Ch17 §§17.1–17.4, Ch18 §§18.1–18.3, Ch5 §5.6.5. Isi lengkap tidak dinyatakan dibaca karena akses naskah lengkap terbatas. Aturan teknis dipastikan dari bagian draf WG14 yang tersedia, naskah dan contoh uji ditulis orisinal.
+
+### Bab 7.1 A — Dari source C menuju executable
+
+Kode C yang dapat dianalisis compiler belum tentu dapat dilink atau dijalankan. Bab ini mengikuti perubahan bentuk program melewati source, object, library dan build.
+
+Baseline latihan adalah ISO C17. WG14 N3096 merupakan draft April 2023 menuju C23; konsep yang digunakan di sini juga berlaku pada C17. Perintah toolchain merupakan resep reproduksi Linux ELF, belum log hasil eksekusi.
+
+#### CSP07.01 — Translation unit, preprocessing dan token
+
+*Translate* berasal dari Latin *transferre*, membawa melintasi. Unit translasi merupakan hasil pengolahan satu source dan header yang disertakan beserta kondisi preprocessing yang berlaku. main.c dan calc.c masing-masing memiliki unit sendiri meskipun menyertakan calc.h yang sama.
+
+Token adalah satuan simbol yang dianalisis. Dalam unsigned n = 12u + 3u; terdapat keyword unsigned, identifier n, punctuator =, konstanta 12u, operator +, konstanta 3u dan punctuator ;.
+
+Preprocessing berarti pemrosesan sebelum analisis utama C. Standar menetapkan fase konseptual, bukan kewajiban menyediakan delapan program terpisah:
+
+1. Pemetaan karakter dan akhir baris.
+2. Penggabungan baris ketika backslash diikuti newline.
+3. Pemisahan preprocessing token dan white-space; komentar diganti spasi.
+4. Eksekusi directive, macro expansion dan inclusion.
+5. Penanganan karakter/literal sesuai versi bahasa.
+6. Penggabungan string literal bersebelahan.
+7. Analisis token, sintaks, semantik dan translasi unit.
+8. Penyelesaian referensi eksternal dan pembentukan program.
+
+Macro bukan fungsi yang menerima nilai. Definisi SCALE(x) sebagai ((x)*3) memperluas token sehingga SCALE(2+4) menjadi 18. Tanpa tanda kurung bisa menjadi 14. Macro yang memakai operand berulang masih dapat mengulang evaluasi ekspresi, meskipun tanda kurung sudah benar. Jangan memakai i++ pada macro yang menggandakan operand.
+
+Berikut pengujian standalone C17. Exit 0 diharapkan bila assert aktif; compiler gate akan memeriksa kode.
+
+<!-- c17-test: csp07-translation -->
+```c
+#include <assert.h>
+#define SCALE(x) ((x) * 3)
+int count;
+int count;
+static int local_count;
+int main(void) {
+    const char word[] = "ab" "cd";
+    assert(SCALE(2+4) == 18);
+    assert(sizeof word == 5);
+    assert(word[3] == 'd' && word[4] == '\0');
+    assert(count == 0 && local_count == 0);
+    count = 9;
+    assert(count == 9);
+    return 0;
+}
+```
+
+Epistemologi: preprocessor output menunjukkan konfigurasi konkret. Ia bukan bukti konfigurasi macro lainnya valid.
+
+#### CSP07.02 — Object file, symbol dan relocation
+
+Object file menyimpan hasil translasi dalam format biner yang biasanya belum lengkap untuk dijalankan. *Symbol* melalui Yunani *symbolon* berarti tanda pengenal. ELF relocatable lazim mempunyai section .text (kode), .data (data terinisialisasi), .bss (penyimpanan zero-initialized), tabel simbol dan relocation. C tidak mewajibkan format ELF.
+
+*Relocation* berarti menempatkan ulang referensi alamat. Bila suatu fungsi belum diketahui lokasinya ketika main.o dibuat, relocation memberi informasi kepada linker untuk memperbaiki referensi setelah layout diputuskan.
+
+Contoh perhitungan abstrak relocation PC-relative: simbol S di alamat 1200, tempat patch P=1000, addend A=-4.
+
+```math
+D=S+A-P=1200-4-1000=196.
+```
+
+Definisi place dan addend bergantung tipe relocation, bukan satu rumus universal. Arsip resmi CS:APP3e Ch7 main-relo.d memperlihatkan object x86-64 dengan referensi sum yang belum didefinisikan serta relocation untuk pemanggilan dan alamat array. Kita membuat contoh berbeda.
+
+Simpan source berikut sebagai tiga berkas. calc.h:
+
+```c
+#ifndef EXAMPLE_CALC_H
+#define EXAMPLE_CALC_H
+int triple(int x);
+#endif
+```
+
+calc.c:
+
+```c
+#include "calc.h"
+int triple(int x) { return x * 3; }
+```
+
+main.c:
+
+```c
+#include "calc.h"
+#include <assert.h>
+int main(void) {
+    assert(triple(7) == 21);
+    return 0;
+}
+```
+
+Reproduksi GCC/Linux ELF, dengan GNU binutils:
+
+```sh
+gcc -std=c17 -E main.c -o main.i
+gcc -std=c17 -S main.i -o main.s
+gcc -std=c17 -c main.c -o main.o
+gcc -std=c17 -c calc.c -o calc.o
+nm main.o
+nm calc.o
+readelf -s main.o
+readelf -r main.o
+objdump -dr main.o
+gcc main.o calc.o -o app
+./app
+```
+
+Ekspektasi, bukan output yang telah diukur: main.o mempunyai simbol eksternal belum terselesaikan triple; calc.o memiliki definisinya. Linker menyelesaikan referensi, app keluar 0. Bentuk assembly dan jenis relocation bergantung target, PIE/PIC dan versi compiler.
+
+#### CSP07.03 — Linkage, tentative definition dan separate compilation
+
+Linkage menentukan apakah beberapa deklarasi nama merujuk entitas sama. Scope menentukan wilayah nama terlihat. Storage duration menentukan durasi penyimpanan objek. Tiga konsep ini berbeda.
+
+| Bentuk C | Linkage pada contoh |
+| --- | --- |
+| int total = 3; file scope | external |
+| static int total = 3; file scope | internal |
+| int f(void); file scope tanpa deklarasi terdahulu | external |
+| variabel otomatis lokal | none |
+| static int cache; di fungsi | none; storage duration static |
+
+Extern yang mengikuti deklarasi terlihat dengan internal linkage dapat mempertahankan internal linkage. Extern tidak otomatis membuat nama external dalam setiap konteks.
+
+Tentative definition adalah definisi sementara unit translasi. File scope int total; tanpa initializer atau extern adalah contoh. Jika tak ada definisi lengkap pada unit, ia berperilaku seperti definisi zero-initialized pada akhir translasi.
+
+Dua tentative definition kompatibel dalam unit yang sama tidak menciptakan dua objek. Namun memasukkan int total; di header yang disertakan beberapa unit menimbulkan beberapa definisi. Linker lama dengan common symbol mungkin menerimanya, tetapi ini bukan desain C portabel.
+
+Pola benar: extern int total; pada header dan tepat satu int total = 0; pada implementation file. Extern dengan initializer pada file scope juga merupakan definisi.
+
+Separate compilation adalah penerjemahan unit secara terpisah sebelum digabung. Sertakan header juga pada source implementasi supaya compiler memeriksa kesesuaian deklarasi. Berhasil link tidak membuktikan kompatibilitas semua tipe C lintas unit; simbol sering tidak membawa informasi tipe lengkap yang diperiksa linker.
+
+#### CSP07.04 — Static library, shared library dan loader
+
+Static library lazim berupa archive .a pada ELF. Anggota archive adalah object file yang dipilih linker sesuai penyelesaian simbol.
+
+```sh
+ar rcs libcalc.a calc.o
+gcc main.o -L. -lcalc -o app-static-part
+```
+
+Nama app-static-part tidak mengatakan keseluruhan program static: libc masih bisa terhubung dinamis. Opsi -static berbeda dan memerlukan library sistem tersedia.
+
+Urutan archive relatif terhadap object yang memerlukan simbol penting pada GNU linker; untuk kasus sederhana, main.o sebelum -lcalc. Aturan library group berbeda.
+
+Shared library ELF lazim .so. Mach-O dan PE/COFF memiliki format dan jalur loader lain.
+
+```sh
+gcc -std=c17 -fPIC -shared calc.c -o libcalc.so
+gcc main.o -L. -lcalc -Wl,-rpath,'$ORIGIN' -o app
+readelf -d app
+./app
+```
+
+PIC adalah position-independent code. Token ELF `$ORIGIN` membantu runtime loader mencari shared library di direktori aplikasi pada resep lokal ini. Gunakan direktori terpercaya. Bila kedua .a dan .so tersedia, GCC/Linux pada konfigurasi biasa memilih shared kecuali opsi mengubahnya.
+
+*Loader* memetakan program, menyiapkan startup dan, bila dibutuhkan, dynamic linker menyelesaikan rujukan. Ia bukan compiler.
+
+Jika program link berhasil tetapi shared library tidak ditemukan pada runtime, periksa dependency dan pencarian loader, bukan sekadar include path.
+
+#### CSP07.05 — Build dependency, Make/CMake dan reproducibility
+
+Dependency berarti ketergantungan. Misal main.o berasal dari main.c dan calc.h; perubahan header harus membangun ulang object.
+
+```text
+main.c, calc.h -> main.o
+calc.c, calc.h -> calc.o
+main.o, calc.o -> app
+```
+
+GNU Make menggunakan target, prerequisite dan recipe. Recipe diawali tab pada Makefile biasa.
+
+```make
+CC = gcc
+CFLAGS = -std=c17 -Wall -Wextra -Wpedantic
+app: main.o calc.o
+	$(CC) main.o calc.o -o app
+main.o: main.c calc.h
+	$(CC) $(CFLAGS) -c main.c -o main.o
+calc.o: calc.c calc.h
+	$(CC) $(CFLAGS) -c calc.c -o calc.o
+.PHONY: clean
+clean:
+	rm -f main.o calc.o app
+```
+
+Setelah build sukses, make berikutnya tidak mengulang recipe bila dependency timestamp tidak berubah. Ubah calc.h, dan kedua object perlu dibuat ulang. Ini prediksi model dependency, bukan log pengujian. GCC -MMD -MP dapat menghasilkan dependency .d; perubahan flags perlu dependency konfigurasi atau clean build.
+
+CMake menghasilkan build system untuk generator tertentu, bukan compiler. Contoh CMake 3.30:
+
+```cmake
+cmake_minimum_required(VERSION 3.20)
+project(Example LANGUAGES C)
+add_library(calc STATIC calc.c)
+add_executable(app main.c)
+target_link_libraries(app PRIVATE calc)
+set_target_properties(calc app PROPERTIES
+    C_STANDARD 17
+    C_STANDARD_REQUIRED YES
+    C_EXTENSIONS NO)
+enable_testing()
+add_test(NAME example COMMAND app)
+```
+
+```sh
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+Reproducibility berarti dapat memproduksi kembali artefak atau hasil dengan input ditetapkan. Build sukses bukan bukti bit-identical.
+
+Catat commit, compiler, linker, target, standard mode, flags, dependencies, generated source, lingkungan. Clean build di dua direktori lalu bandingkan hash; bila berbeda periksa timestamp, debug paths, archive order, metadata. Jangan langsung membuang debug info tanpa mendiagnosis penyebab.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa beda source file dan unit translasi?
+
+**L2.** Dua .c menyertakan satu .h. Berapa unit?
+
+**L3.** Apa token dalam n=7;?
+
+**L4.** Apa yang terjadi pada komentar dalam fase preprocessing?
+
+**L5.** Apa urutan logis -E, -S, -c, linking?
+
+**L6.** Macro #define F(x) x*3, F(2+4) menjadi?
+
+**L7.** Mengapa macro yang menggandakan x berbahaya untuk i++?
+
+**L8.** Berapa sizeof "ab" "cd"?
+
+**L9.** Apa kegunaan include guard?
+
+**L10.** Apakah include guard mengatasi definisi global di dua unit?
+
+**L11.** Apa fungsi object relocatable?
+
+**L12.** Apakah C mewajibkan ELF?
+
+**L13.** Simbol U di nm GNU biasanya apa?
+
+**L14.** Simbol T di nm GNU biasanya apa?
+
+**L15.** Apa fungsi relocation?
+
+**L16.** Relocation PC-relative ilustratif S=100,P=40,A=-4. D?
+
+**L17.** Apakah object file selalu executable?
+
+**L18.** Apa fungsi readelf -s?
+
+**L19.** Apa fungsi readelf -r?
+
+**L20.** Apa fungsi objdump -dr?
+
+**L21.** Apa beda scope dengan linkage?
+
+**L22.** Apa linkage static objek file-scope?
+
+**L23.** Apa linkage static lokal?
+
+**L24.** Apakah extern selalu external linkage?
+
+**L25.** int x; dua kali di satu unit, tanpa initializer lain. Hasil?
+
+**L26.** extern int x=5; pada file scope deklarasi saja?
+
+**L27.** Header berisi int x; dimasukkan 2 unit. Risiko?
+
+**L28.** Pola yang benar untuk global bersama?
+
+**L29.** Mengapa implementasi menyertakan header miliknya sendiri?
+
+**L30.** Apakah linker sukses membuktikan tipe kompatibel?
+
+**L31.** Apa isi archive .a lazimnya?
+
+**L32.** Untuk simbol triple, tempatkan -lcalc sebelum atau sesudah main.o pada resep GNU sederhana?
+
+**L33.** Apakah static library berarti libc juga statis?
+
+**L34.** Apa bentuk shared library ELF lazim?
+
+**L35.** Apa kepanjangan PIC?
+
+**L36.** Apa beda loader dan compiler?
+
+**L37.** Make melihat header baru. Target mana berubah pada contoh?
+
+**L38.** Apa tanda recipe Makefile biasa?
+
+**L39.** Apakah CMake compiler?
+
+**L40.** Dua build sukses berarti byte-identical?
+
+#### Evaluasi mandiri
+
+Skor 4 per soal, metode 2 hasil 2. Target 32/40. Jangan menebak tipe relocation spesifik jika target belum ditetapkan.
+
+**E1.** Rancang pemisahan file fungsi triple sehingga deklarasi konsisten.
+
+**E2.** Jika -E sukses tapi -c gagal, apa kesimpulannya?
+
+**E3.** Jika main.o U triple dan calc.o T triple tetapi link tanpa calc.o gagal, perbaikan?
+
+**E4.** Relocation contoh S=0x1200,P=0x1000,A=-4. Hitung.
+
+**E5.** Header memiliki static int x;. Dua unit menyertakan. Apakah x satu objek bersama?
+
+**E6.** Mengapa keberhasilan linker common symbol lama tidak sah sebagai bukti portabilitas?
+
+**E7.** Shared library ditemukan saat link tetapi tidak runtime. Investigasi?
+
+**E8.** Apa risiko jika Makefile hanya mendaftarkan .c bukan .h?
+
+**E9.** Mengubah -O0 ke -O2 tanpa source baru, Make tidak rebuild. Perbaikan?
+
+**E10.** Tulis rencana audit reproducible build.
+
+#### Kunci dan pembahasan
+
+**L1.** Unit mencakup hasil inclusion dan conditional preprocessing source.
+
+**L2.** Dua bila dikompilasi sebagai dua source terpisah.
+
+**L3.** Identifier n, =, integer constant 7, ;.
+
+**L4.** Diganti spasi.
+
+**L5.** Preprocess, compilation ke assembly, assembly ke object, link.
+
+**L6.** 14 menurut precedence 2+4*3; beri kurung.
+
+**L7.** Dapat menghasilkan evaluasi berganda dan bahkan UB bila tidak terurut.
+
+**L8.** 5 termasuk null terminator.
+
+**L9.** Menghindari pengolahan isi header berulang dalam satu unit.
+
+**L10.** Tidak, ia tidak mengatur unit lain.
+
+**L11.** Membawa kode/data/simbol/relocation sebelum layout lengkap.
+
+**L12.** Tidak.
+
+**L13.** Undefined; referensi yang belum didefinisikan pada object.
+
+**L14.** Simbol dalam code/text section.
+
+**L15.** Memberi informasi untuk menyesuaikan rujukan setelah lokasi ditentukan.
+
+**L16.** 56.
+
+**L17.** Tidak, relocatable object biasanya membutuhkan linking.
+
+**L18.** Menampilkan tabel simbol.
+
+**L19.** Menampilkan relocation.
+
+**L20.** Disassembly bersama relocation yang relevan.
+
+**L21.** Scope visibilitas nama; linkage kesamaan entitas lintas deklarasi.
+
+**L22.** Internal.
+
+**L23.** None, walaupun storage duration static.
+
+**L24.** Tidak jika mengikuti deklarasi terlihat ber-linkage internal.
+
+**L25.** Satu objek tentative menjadi zero-initialized.
+
+**L26.** Definisi, karena initializer.
+
+**L27.** Beberapa definisi eksternal; tidak portabel.
+
+**L28.** Header extern, satu source implementasi definisi.
+
+**L29.** Compiler dapat memeriksa konsistensi deklarasi dan definisi.
+
+**L30.** Tidak.
+
+**L31.** Object files dan indeks simbol sesuai format.
+
+**L32.** Sesudah main.o.
+
+**L33.** Tidak.
+
+**L34.** File .so.
+
+**L35.** Position-independent code.
+
+**L36.** Loader menyiapkan program untuk eksekusi; compiler menerjemahkan source.
+
+**L37.** main.o dan calc.o, kemudian app.
+
+**L38.** Tab pada awal baris.
+
+**L39.** Tidak, generator/manajer build system.
+
+**L40.** Tidak; perlu hash pembanding dan provenance.
+
+**E1.** calc.h deklarasi+guard, calc.c include dan definisi, main.c include dan panggil; compile object terpisah dan link.
+
+**E2.** Preprocessing belum membuktikan sintaks/semantik valid; periksa diagnostic compile.
+
+**E3.** Sertakan calc.o atau library berisi definisi, sesuai urutan.
+
+**E4.** 0x1fc (508). Tidak universal untuk semua relocation.
+
+**E5.** Tidak; internal linkage masing-masing unit, dua objek terpisah.
+
+**E6.** Ekstensi/konvensi dapat menerima program yang melanggar aturan satu definisi eksternal C.
+
+**E7.** readelf -d app, dependency/runtime search path, ABI/versi dan lokasi library tepercaya.
+
+**E8.** Perubahan header tidak memicu rebuild, sehingga object bisa stale.
+
+**E9.** Catat flags sebagai dependency konfigurasi atau clean build sebelum membandingkan.
+
+**E10.** Pin revisi/toolchain/flags/deps, clean build di dua direktori, simpan hash/log, selidiki perbedaan metadata/debug paths.
+
+#### Kredit sumber
+
+- K23 [WG14 N3096 §5.1.1.2, §6.2.2, §6.9.2, §6.10](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), pp10–11,35–36,160–162, draft C23, bukan naskah ISO C17 final. Konsep baseline lama saja digunakan.
+- K35 CS:APP3e, Ch7 actual [main-relo.d](https://csapp.cs.cmu.edu/3e/ics3/code/link/main-relo.d), [main.c](https://csapp.cs.cmu.edu/3e/ics3/code/link/main.c), source resmi penulis; contoh naskah berbeda.
+- K36 [GCC 14.2 Overall Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Overall-Options.html), [Link Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Link-Options.html), [GNU binutils 2.44 §§nm/readelf/objdump](https://sourceware.org/binutils/docs-2.44/binutils.html), [GNU Make manual Ch2–4](https://www.gnu.org/software/make//manual/make.pdf), [CMake 3.30 tutorial langkah 2](https://cmake.org/cmake/help/v3.30/guide/tutorial/Adding%20a%20Library.html), [langkah 5](https://cmake.org/cmake/help/v3.30/guide/tutorial/Installing%20and%20Testing.html). Tool-command keluaran hanya prediksi/resep sampai CI atau pembaca membuktikannya.
+- K33 [Modern C edisi 3, situs penulis](https://gustedt.gitlabpages.inria.fr/modern-c/), penekanan peralihan C23; tidak mengklaim membaca seluruh naskah edisi ketiga. Contoh tetap C17.
+
+### Bab 7.1 B — Diagnostik, debugger dan pengujian
+
+Membangun executable bukan akhir pekerjaan. Kita harus membuktikan program memenuhi kontrak. Pada tahap ini, bedakan kesalahan yang terdeteksi compiler, analyzer, runtime, dan hasil pengujian.
+
+#### CSP07.06 — Compiler diagnostics, standard modes dan feature detection
+
+*Diagnostic* berasal dari Yunani *diagnostikos*, membedakan atau mengenali. Diagnostic compiler memberi lokasi atau alasan untuk kondisi yang terdeteksi. C mensyaratkan setidaknya satu diagnostic untuk pelanggaran syntax rule atau constraint pada unit translasi; compiler tidak wajib menemukan setiap undefined behavior (UB).
+
+Contoh: sebuah fungsi yang menerima int dipanggil tanpa deklarasi pada C17. Program membutuhkan diagnostic. Sebaliknya, indeks array out-of-bounds yang baru diketahui saat runtime mungkin tidak terdeteksi pada saat compile.
+
+Mulai build dengan:
+
+```sh
+gcc -std=c17 -Wall -Wextra -Wpedantic -g -O0 example.c -o example
+clang -std=c17 -Wall -Wextra -Wpedantic -g -O0 example.c -o example
+```
+
+Ini perintah ilustratif, bukan log. -Wall tidak berarti semua warning yang tersedia. -Werror menjadikan warning sebagai error; berguna untuk CI proyek dengan baseline bersih, tetapi versi compiler baru dapat mengubah kategori warning. Jangan langsung menyembunyikan warning yang tidak dipahami.
+
+GCC membedakan -std=c17 dari -std=gnu17. Mode GNU mengizinkan ekstensi tambahan. Mode ISO sendiri tidak menjamin semua extension ditolak; gunakan pedantic diagnostic sesuai kebutuhan.
+
+Feature detection berbeda dari menebak versi. Macro standar __STDC_VERSION__ pada C17 bernilai 201710L. Ini menyatakan mode bahasa, tidak membuktikan library tertentu lengkap atau semua fasilitas opsional tersedia.
+
+Khusus compiler, Clang menyediakan macro seperti __has_feature dan __has_builtin yang dapat digunakan dengan guard. Jangan mengandalkan macro extension itu pada implementasi lain tanpa memeriksa ketersediaan. C23 menambahkan sejumlah fasilitas baru; ketersediaannya perlu dicek sesuai toolchain/library.
+
+Contoh defensif C17:
+
+```c
+#if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201710L
+#error "This example needs C17 or later"
+#endif
+```
+
+Tipe data dan library juga punya feature check, misalnya UINT32_MAX hanya tersedia jika tipe uint32_t tersedia pada implementasi. Compile probe dan link probe dapat memastikan kemampuan aktual yang dibutuhkan.
+
+Epistemologi: compiler success hanya menunjukkan bahwa translator menerima satu input di bawah flags tertentu. Peringatan merupakan petunjuk, bukan bukti otomatis bahwa seluruh semantik benar.
+
+#### CSP07.07 — Debug info, debugger dan stack trace
+
+*Debug* berarti mencari dan memperbaiki kesalahan. Debug information memetakan lokasi kode biner ke informasi source, tipe dan variabel. ELF biasanya memakai DWARF, tetapi format berbeda pada platform lain.
+
+Flag -g meminta informasi debug. Ia dapat digabung dengan optimisasi. Dengan -O2, debugger mungkin tidak dapat melihat variabel yang dihapus, urutan baris berubah, fungsi ter-inline, atau stack frame tidak tampak seperti source. -g -Og sering membantu investigasi.
+
+*Stack trace* adalah urutan frame pemanggilan yang berhasil direkonstruksi. Unwinder memakai metadata atau aturan platform. Ini tidak dijamin oleh ISO C, dapat dipengaruhi tail call, kerusakan stack dan compiler flags.
+
+Simpan contoh standalone pada debug_example.c. Ia sengaja tidak memiliki UB:
+
+<!-- c17-test: csp07-debug-contract -->
+```c
+#include <assert.h>
+static int square_small(int x) {
+    assert(x >= -100 && x <= 100);
+    return x * x;
+}
+static int score(int x) {
+    return square_small(x) + 2;
+}
+int main(void) {
+    assert(score(4) == 18);
+    assert(score(-3) == 11);
+    return 0;
+}
+```
+
+Perintah demonstrasi untuk GCC/GDB Linux, belum dieksekusi dalam penyusunan naskah:
+
+```sh
+gcc -std=c17 -g -O0 -Wall -Wextra debug_example.c -o demo
+gdb ./demo
+```
+
+Dalam GDB:
+
+```text
+break score
+run
+print x
+step
+bt
+finish
+continue
+quit
+```
+
+Ekspektasi breakpoint pertama score(4), print menunjukkan 4, setelah step menuju square_small frame tambahan terlihat. Nama frame/offset bergantung implementasi. Jika breakpoint tidak tercapai, pastikan binary yang dipakai berasal dari source dan flags terbaru, dan assert tidak dinonaktifkan.
+
+Debugger memperlambat atau mengubah eksekusi. Race yang menghilang di bawah debugger belum tentu diperbaiki. Catat input yang menyebabkan masalah, ulangi, temukan perubahan pertama yang salah; jangan hanya memperbaiki gejala terakhir.
+
+#### CSP07.08 — Sanitizer, static analysis dan differential testing
+
+*Sanitizer* adalah alat yang menambah pemeriksaan runtime atau pelacakan pada program; kata *sanitary* melalui Latin *sanitas* berhubungan dengan kesehatan. ASan menggunakan compiler instrumentation dan runtime untuk mendeteksi banyak error memori, antara lain out-of-bounds dan use-after-free. UBSan mendeteksi jenis UB tertentu, misalnya signed overflow, shift invalid atau dereference misaligned. TSan mendeteksi data race yang dilalui eksekusinya.
+
+Pemakaian Clang 18.1.8 pada platform yang menyediakan runtime:
+
+```sh
+clang -std=c17 -g -O1 -fsanitize=address,undefined \
+  -fno-omit-frame-pointer example.c -o example-asan
+./example-asan
+clang -std=c17 -g -O1 -fsanitize=thread example.c -o example-tsan
+./example-tsan
+```
+
+ASan dan TSan dijalankan dalam build terpisah. Jangan menggabungkan semuanya dalam satu executable tanpa memeriksa dukungan. Untuk UBSan, sebagian error dapat dilaporkan dan eksekusi berlanjut; CI perlu menentukan kebijakan recover/trap/exit. Flag -fno-sanitize-recover=undefined berguna untuk membuat error pada grup tersebut menggagalkan proses.
+
+Sanitizer tidak membuktikan keamanan memori seluruh program. Ia hanya memeriksa operasi terinstrumentasi pada jalur yang dijalankan; hasil negatif tidak menjamin bug tidak ada. Overhead-nya juga membuat angka benchmark sanitizer bukan angka produksi.
+
+Static analysis menganalisis source/representasi intermediate tanpa harus menjalankan program pada input tertentu. GCC -fanalyzer atau Clang Static Analyzer dapat memeriksa berbagai jalur simbolik. Tetapi analyzer memiliki batas model, false positive dan false negative. Temuan harus direproduksi atau dijelaskan; jangan menyebut seluruh laporan sebagai confirmed bug.
+
+Differential testing membandingkan dua implementasi atau oracle independen. Jika keduanya punya kesalahan semantik sama, hasil cocok masih tidak membuktikan kebenaran. Untuk memperbaiki kualitas oracle, gunakan definisi matematis atau cara hitung berbeda, dan uji batas input.
+
+Contoh soal: fungsi abs berkontrak menerima int representable kecuali INT_MIN. Oracle dapat menghitung magnitude dengan tipe yang dapat menampung rentang yang relevan, bukan mengulang ekspresi yang sama. Jangan menjalankan abs(INT_MIN) hanya untuk memperoleh nilai yang diasumsikan portable.
+
+#### CSP07.09 — Unit/integration test, assert dan contract
+
+Unit test mengecek bagian kecil dengan input terkendali. Integration test mengecek beberapa bagian yang terhubung. Misal unit triple(7)=21; integration membangun kedua object, link dan menjalankan app. Keduanya menjawab pertanyaan berbeda.
+
+*Contract* adalah kesepakatan. Precondition menyatakan syarat input; postcondition menyatakan hasil atau perubahan; invariant menyatakan kondisi yang selalu terjaga. Nama berasal dari Latin prae (sebelum), post (sesudah), dan in- plus varians (tidak berubah).
+
+Assert adalah cara diagnostik kondisi program. Bila NDEBUG didefinisikan saat `<assert.h>` disertakan, ekspresi assert tidak dievaluasi. Bila aktif dan kondisi salah, assert melaporkan kondisi dan memanggil abort. Jangan memakai assert untuk validasi penting yang harus bekerja di release.
+
+Contoh buruk (ilustrasi jangan digunakan): assert(read_input(&n) == 0);. Pada NDEBUG, read_input tidak dipanggil. Perbaiki dengan memanggil dulu, menyimpan status, kemudian menangani error secara eksplisit. Assert dapat memeriksa properti internal setelahnya.
+
+Boundary test mencakup nilai pertama valid, terakhir valid, dan pertama tidak valid. Untuk fungsi lookup dengan array empat elemen, indeks 0 dan 3 valid, 4 invalid; jangan membaca array saat menguji indeks 4. Kegagalan harus meninggalkan output tetap bila kontrak menjanjikannya.
+
+Contoh standalone differential + outcome regression, dengan fungsi penjagaan indeks:
+
+<!-- c17-test: csp07-outcome-regression -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+static bool lookup(const int *a, size_t n, size_t i, int *out) {
+    if (a == NULL || out == NULL || i >= n) return false;
+    *out = a[i];
+    return true;
+}
+int main(void) {
+    const int a[] = {4,8,-2,11};
+    for (size_t i=0; i<6; ++i) {
+        int actual = 999;
+        bool ok = lookup(a,4,i,&actual);
+        int expected = 999;
+        bool valid = false;
+        for (size_t j=0; j<4; ++j) {
+            if (j == i) {
+                expected = a[j];
+                valid = true;
+            }
+        }
+        assert(ok == valid && actual == expected);
+    }
+    int out = 999;
+    bool ok = lookup(NULL,4,0,&out);
+    assert(!ok && out == 999);
+    ok = lookup(a,4,0,NULL);
+    assert(!ok);
+    return 0;
+}
+```
+
+Pengujian assert aktif pada CI C17; hasil yang diharapkan exit sukses. Fungsi lookup tetap memiliki precondition bahwa a menunjuk array yang cukup panjang dan out menunjuk objek int yang dapat ditulis. Null check tidak membuktikan validitas pointer lainnya.
+
+Regression test menyimpan kasus bug yang sudah diperbaiki agar tidak muncul kembali. Jangan hanya menguji bahwa fungsi dipanggil; cek hasil, perubahan state yang diharapkan dan state yang seharusnya tidak berubah. Untuk branch coverage, jalur yang tak dijalankan perlu ditandai; coverage tinggi bukan jaminan oracle benar.
+
+
+#### Latihan bertingkat
+
+**L1.** Apakah compiler wajib menemukan semua UB?
+
+**L2.** Apa beda warning dan error?
+
+**L3.** Apakah -Wall menyalakan semua warning?
+
+**L4.** Apa pengaruh -Werror?
+
+**L5.** Apa beda c17 dan gnu17?
+
+**L6.** Apakah -std=c17 berarti setiap ekstensi langsung ditolak?
+
+**L7.** Nilai macro __STDC_VERSION__ untuk C17?
+
+**L8.** Apakah macro mode bahasa membuktikan semua library opsional?
+
+**L9.** Mengapa feature probe lebih baik daripada menebak dari nama compiler?
+
+**L10.** Apa fungsi #error?
+
+**L11.** Apa fungsi -g?
+
+**L12.** Apakah -g selalu mematikan optimisasi?
+
+**L13.** Mengapa variabel hilang saat debug -O2?
+
+**L14.** Apa arti stack trace?
+
+**L15.** Apakah ISO C mewajibkan format DWARF?
+
+**L16.** GDB break score lalu run. Prediksi berhenti pertama?
+
+**L17.** Apa fungsi GDB bt?
+
+**L18.** Apa akibat tail-call terhadap trace?
+
+**L19.** Bug hilang ketika debugger aktif. Bukti perbaikan?
+
+**L20.** Mengapa pastikan binary cocok source?
+
+**L21.** Apa kategori ASan?
+
+**L22.** Apa kategori UBSan?
+
+**L23.** Apa kategori TSan?
+
+**L24.** Apakah ASan + TSan harus digabung?
+
+**L25.** Apakah UBSan selalu langsung berhenti?
+
+**L26.** Mengapa benchmark ASan tidak dibandingkan langsung dengan produksi?
+
+**L27.** Sanitizer bersih pada satu input. Apa batas bukti?
+
+**L28.** Apa beda static analyzer dengan sanitizer?
+
+**L29.** Apa arti false positive?
+
+**L30.** Apa arti false negative?
+
+**L31.** Apa tujuan oracle independen?
+
+**L32.** Apakah dua implementasi yang memberi hasil sama pasti benar?
+
+**L33.** Apa definisi unit test?
+
+**L34.** Apa definisi integration test?
+
+**L35.** Apa makna precondition?
+
+**L36.** Apa makna postcondition?
+
+**L37.** Apa makna invariant?
+
+**L38.** Apa efek NDEBUG pada assert?
+
+**L39.** Array empat elemen: indeks batas valid dan pertama invalid?
+
+**L40.** Apakah coverage 100% membuktikan oracle benar?
+
+#### Evaluasi mandiri
+
+Setiap soal 4 poin. Target 32/40. Jelaskan batas bukti tiap alat, jangan hanya menyebut namanya.
+
+**E1.** Compiler menerima indeks yang keliru saat runtime. Strategi investigasi?
+
+**E2.** Tuliskan perintah ASan/UBSan untuk file test.c dengan no-recover UBSan.
+
+**E3.** Sebuah -O2 binary mempunyai trace yang kehilangan satu frame. Mengapa bukan otomatis salah?
+
+**E4.** Perbaiki assert(load(&x)==0) agar tetap memanggil load ketika NDEBUG.
+
+**E5.** lookup(a,4,4,&out) saat out=999. Prediksi hasil dan perubahan.
+
+**E6.** lookup(NULL,4,0,&out). Prediksi.
+
+**E7.** Rancang differential test abs dengan rentang terbatas −100..100.
+
+**E8.** Uji integrasi link yang berbeda dari unit test triple.
+
+**E9.** Apa regression test yang baik untuk out-of-bounds yang pernah mengubah output?
+
+**E10.** Susun urutan validasi release sederhana.
+
+#### Kunci dan pembahasan
+
+**L1.** Tidak; diagnostic diwajibkan bila unit melanggar syntax rule/constraint, bukan seluruh UB.
+
+**L2.** Keduanya diagnostic; error mencegah penerjemahan normal pada tool tertentu, warning biasanya tidak kecuali kebijakan.
+
+**L3.** Tidak.
+
+**L4.** Mengangkat warning menjadi error.
+
+**L5.** Mode ISO baseline versus dialek GNU dengan ekstensi tambahan.
+
+**L6.** Tidak; gunakan pedantic diagnostic dan verifikasi.
+
+**L7.** 201710L.
+
+**L8.** Tidak.
+
+**L9.** Probe langsung memeriksa fasilitas yang diperlukan.
+
+**L10.** Menghasilkan diagnostic preprocessing dalam kondisi tertentu.
+
+**L11.** Meminta debug information.
+
+**L12.** Tidak.
+
+**L13.** Optimizer mungkin tidak mematerialisasi variabel atau menyingkirkan komputasi.
+
+**L14.** Frame pemanggilan yang berhasil direkonstruksi pada suatu titik.
+
+**L15.** Tidak.
+
+**L16.** score dipanggil dengan x=4 jika assert aktif.
+
+**L17.** Menampilkan backtrace.
+
+**L18.** Frame caller bisa tidak tampil secara biasa.
+
+**L19.** Tidak; timing dan scheduling dapat berubah.
+
+**L20.** Debug info dan alamat bisa berasal dari build lain.
+
+**L21.** Banyak kesalahan akses memori saat runtime, seperti use-after-free dan out-of-bounds.
+
+**L22.** Jenis UB tertentu, misalnya overflow signed dan shift invalid.
+
+**L23.** Data race yang terdeteksi melalui instrumentasi runtime.
+
+**L24.** Tidak, gunakan build terpisah sesuai dukungan.
+
+**L25.** Tidak; recovery dan trap bergantung flag dan jenis check.
+
+**L26.** Instrumentasi menambah overhead dan dapat mengubah perilaku timing.
+
+**L27.** Hanya jalur yang dieksekusi dan check terinstrumentasi.
+
+**L28.** Analyzer memodelkan jalur tanpa eksekusi konkret; sanitizer memantau runtime.
+
+**L29.** Laporan masalah ketika kondisi yang diklaim sebenarnya tidak terjadi.
+
+**L30.** Masalah ada tetapi alat tidak melaporkan.
+
+**L31.** Membandingkan hasil tanpa mengulang cara hitung yang sama.
+
+**L32.** Tidak jika keduanya keliru dengan cara sama.
+
+**L33.** Uji bagian kecil dalam lingkungan terkendali.
+
+**L34.** Uji interaksi beberapa komponen.
+
+**L35.** Syarat sebelum suatu operasi berlaku.
+
+**L36.** Hasil/perubahan yang harus terpenuhi sesudah operasi.
+
+**L37.** Kondisi yang harus selalu terjaga.
+
+**L38.** Ekspresi tidak dievaluasi saat assert dinonaktifkan.
+
+**L39.** 0,3 valid; 4 invalid.
+
+**L40.** Tidak.
+
+**E1.** Reproduksi input, build simbol debug, gunakan sanitizer/trace, periksa kontrak indeks.
+
+**E2.** clang -std=c17 -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined test.c -o test; jalankan sesuai platform.
+
+**E3.** Inlining atau tail call dapat mengubah frame terlihat; verifikasi provenance dan metadata.
+
+**E4.** Panggil load sekali, simpan status, tangani status gagal dengan if/error return; assert tambahan boleh memeriksa invariant.
+
+**E5.** false, out tetap 999; jangan akses a[4].
+
+**E6.** false, out tetap; null check bukan validasi pointer arbitrary.
+
+**E7.** Iterasi semua input, oracle magnitude dari rumus piecewise tanpa overflow, cek hasil, uji batas dan jangan memasukkan INT_MIN tanpa kontrak.
+
+**E8.** Compile main+calc terpisah, link, jalankan executable dan cek status; unit hanya menguji triple.
+
+**E9.** Input pertama invalid, assert status gagal dan snapshot output tak berubah; uji batas valid juga.
+
+**E10.** Compile dengan warnings dua compiler, unit/negative/integration test, analyzer, sanitizer build terpisah, ulang build produksi dengan outcome checks; catat keterbatasan.
+
+#### Kredit sumber
+
+- K23 [WG14 N3096 §5.1.1.3, §7.2.1.1 dan Annex M.3](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), printed pp11,194,672. Draft C23 mempunyai assert variadic; contoh naskah hanya memakai bentuk satu ekspresi C17.
+- K36 GCC 14.2 [C Dialect Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/C-Dialect-Options.html), [Warning Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html), [Static Analyzer Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Static-Analyzer-Options.html), [Debugging Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Debugging-Options.html), [GDB Backtrace](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Backtrace.html) dokumentasi hidup untuk konsep backtrace, tidak dipin versi GDB.
+- K36 Clang 18.1.8 [Language Extensions](https://releases.llvm.org/18.1.8/tools/clang/docs/LanguageExtensions.html), [AddressSanitizer](https://releases.llvm.org/18.1.8/tools/clang/docs/AddressSanitizer.html), [UndefinedBehaviorSanitizer](https://releases.llvm.org/18.1.8/tools/clang/docs/UndefinedBehaviorSanitizer.html), [ThreadSanitizer](https://releases.llvm.org/18.1.8/tools/clang/docs/ThreadSanitizer.html), khusus cakupan dan usage. Tidak ada log runtime sanitizer buatan.
+- K35 [CS:APP3e Ch5 vec.c](https://csapp.cs.cmu.edu/3e/ics3/code/opt/vec.c), contoh pemeriksaan indeks dan nilai status; implementasi lookup dan kasus latihan mandiri.
+
+### Bab 8.1 A — Hubungan kode C, instruksi dan ABI
+
+Kita telah mengetahui bagaimana beberapa unit C digabung. Sekarang kita menelusuri bagaimana fungsi C dipanggil dan nilai C direpresentasikan pada target mesin.
+
+#### CSP08.01 — Mapping C ke ISA dan as-if rule
+
+C mempunyai mesin abstrak; aturan bahasa menetapkan perilaku selama syarat operasi dipenuhi. Mesin konkret menggunakan ISA dan organisasi hardware tertentu.
+
+*As-if rule* merujuk kebebasan implementasi menjalankan bentuk lain selama memenuhi perilaku yang diwajibkan oleh mesin abstrak C. Tidak semua perhitungan internal perlu dilakukan secara literal. Nilai lokal yang tidak dipakai dan tidak menghasilkan efek yang diperlukan dapat dihapus.
+
+Misalnya:
+
+```c
+unsigned twice(unsigned x) {
+    return x + x;
+}
+```
+
+Compiler dapat memilih add, shift atau instruksi lain yang memberikan hasil yang diwajibkan. Unsigned addition bersifat modulo menurut lebar tipe C. Jika target mempunyai unsigned int 32 bit, hasil x+x adalah:
+
+```math
+y=(2x)\bmod 2^{32}.
+```
+
+Instruksi mesin yang dipilih masih harus konsisten dengan tipe dan semantik sumber. Jika kode melakukan signed overflow, wrap 32 bit pada mesin bukan janji bahwa bahasa C mengizinkan program tersebut.
+
+Observable behavior mencakup efek yang dipersyaratkan terhadap file, interaksi I/O dan akses volatile. Optimizer tidak boleh menghapus efek yang diperlukan semata-mata karena nilai hasil tidak dipakai.
+
+Volatile bukan alat sinkronisasi antarthread. Ia juga bukan janji bahwa setiap ekspresi menjadi tepat satu instruksi mesin. Standar atomics dan platform menentukan aturan konkurensi.
+
+Epistemologi: sebuah listing assembly menunjukkan pilihan translator versi/target tertentu. Tidak menyatakan semua C harus diterjemahkan demikian. Untuk memahami kinerja, kita memerlukan bukti assembly dan pengukuran nyata, bukan hanya jumlah baris C.
+
+#### CSP08.02 — Calling convention, register dan stack frame
+
+Calling convention adalah aturan siapa meletakkan argumen, siapa menyimpan register dan bagaimana fungsi kembali. Caller ialah pemanggil, callee yang dipanggil. *Convention* berasal dari Latin *convenire*, bersepakat.
+
+Kita bandingkan dua ABI yang dipin: RISC-V ELF psABI v1.0 dan System V x86-64 psABI low-level-sys-info.tex commit 730c89b4. Windows x64 memakai aturan berbeda, walaupun ISA sama. Tidak semua jenis parameter mengikuti aturan integer sederhana.
+
+| Fungsi | RISC-V ABI integer standar | x86-64 SysV integer sederhana |
+| --- | --- | --- |
+| argumen integer awal | a0–a7 | rdi,rsi,rdx,rcx,r8,r9 |
+| hasil integer sederhana | a0 | rax |
+| alamat kembali | ra (x1), sesuai konvensi | didorong call ke stack |
+| register preserved contoh | s0–s11 | rbx,rbp,r12–r15 |
+| stack pointer | sp (x2) | rsp |
+
+Floating-point, aggregate, argumen variadic dan hasil besar memakai aturan klasifikasi tambahan. Pada x86-64 SysV, argumen scalar float/double biasa menggunakan register xmm yang tersedia; pada RISC-V hardware floating-point convention, fa0–fa7 dipakai bila aturan ABI mengizinkan.
+
+Callee-saved berarti nilai masuk harus dipulihkan sebelum kembali jika register diubah. Caller-saved berarti caller jangan menganggap nilai lama bertahan melintasi call. Tidak semua register harus disimpan setiap saat; simpan yang diperlukan untuk memenuhi kontrak.
+
+##### Contoh stack frame
+
+Stack frame ialah daerah penyimpanan runtime yang berhubungan dengan pemanggilan. Ukurannya bergantung kebutuhan menyimpan register, temporaries, argumen stack dan alignment. Compiler dapat menghilangkan frame fisik pada fungsi leaf tertentu.
+
+RISC-V standard ABI memakai sp selaras 16 byte pada entry dan selama eksekusi. Misalkan sp awal 0x2000 dan fungsi memerlukan 24 byte. Alokasikan 32 byte agar alignment terjaga:
+
+```math
+0x2000-0x20=0x1fe0.
+```
+
+Jika fungsi harus memanggil fungsi lain sambil mempertahankan ra, simpan link lama di frame yang sesuai. Pada fungsi kembali, sp dipulihkan.
+
+Pada x86-64 SysV biasa, rsp sebelum call selaras 16. Instruksi call menyimpan return address delapan byte; pada entry, rsp+8 selaras 16. Jika rsp sebelum call 0x2000, entry menjadi 0x1ff8. Ini berbeda dari aturan RISC-V. Syarat alignment dapat lebih ketat untuk beberapa argumen stack lebar.
+
+x86-64 SysV menyediakan red zone 128 byte di bawah rsp pada konteks yang ditentukan, dapat dipakai leaf untuk data sementara yang tidak dibutuhkan melintasi call. Jangan memakai asumsi itu untuk semua ABI atau kernel.
+
+Frame pointer bukan kewajiban bahwa setiap fungsi harus memiliki rbp khusus. Unwind metadata dapat membantu debugger mengetahui frame tanpa frame pointer eksplisit.
+
+Pada psABI x86-64 commit tersebut, excess bits untuk nilai kelas INTEGER yang tidak terdapat dalam representasi tipe tidak ditentukan. Jangan bergantung pada upper register bits untuk argumen kecil. RISC-V ABI memiliki aturan perluasan tersendiri.
+
+#### CSP08.03 — ABI, padding, alignment dan interoperability
+
+ABI adalah kontrak antarbinary, termasuk tipe, layout, cara passing, symbol conventions dan interaksi runtime. *Interoperability* berarti bagian yang dibuat terpisah dapat bekerja bersama dengan kontrak yang cocok.
+
+Padding adalah ruang tambahan yang mungkin ada untuk alignment member atau ukuran total struct. C menentukan urutan member struct non-bit-field meningkat sesuai deklarasi dan mengizinkan padding di antara atau di akhir (bukan sebelumnya).
+
+Asumsikan target byte 8 bit dengan uint32_t size/alignment 4 dan uint16_t size/alignment 2; struct alignment 4, compiler memakai minimal padding sesuai alignment. Contoh:
+
+```c
+struct Record {
+    unsigned char tag;
+    uint32_t value;
+    uint16_t code;
+};
+```
+
+tag mulai offset 0, satu byte. value perlu kelipatan 4 sehingga offset 4. code mulai offset 8. Ukuran minimum field+padding sampai 10; array struct membutuhkan elemen berikut selaras 4, sehingga ukuran struct 12 pada ABI/asumsi ini.
+
+| Offset | Isi |
+| --- | --- |
+| 0 | tag |
+| 1–3 | padding |
+| 4–7 | value |
+| 8–9 | code |
+| 10–11 | padding akhir |
+
+Jangan mengklaim sizeof selalu 12 pada seluruh C. Ukur offsetof, sizeof dan _Alignof. Jika protokol memerlukan layout tertentu, gunakan serialisasi eksplisit; jangan mengirim raw struct berisi padding dan endianness host.
+
+Data model LP64 lazim pada x86-64 SysV Linux: int 32, long dan pointer 64. LLP64 pada Windows x64 mempunyai long 32 dan pointer 64. ILP32 menggunakan int, long dan pointer 32. Tipe C tidak memiliki lebar identik pada seluruh target.
+
+C17 mencakup tipe exact-width seperti uint32_t hanya bila tersedia. uintptr_t juga opsional. Gunakan size_t untuk ukuran objek, ptrdiff_t untuk selisih pointer yang diizinkan, dan format printf yang cocok.
+
+Contoh standalone yang memeriksa properti portable layout struct tanpa memaksakan offset ABI tertentu, serta membaca representasi melalui unsigned char:
+
+<!-- c17-test: csp08-layout -->
+```c
+#include <assert.h>
+#include <stddef.h>
+#include <string.h>
+struct Record {
+    unsigned char tag;
+    unsigned int value;
+    unsigned short code;
+};
+int main(void) {
+    struct Record r = {1, 17, 4};
+    assert(offsetof(struct Record, tag) == 0);
+    assert(offsetof(struct Record,value) >= sizeof r.tag);
+    assert(offsetof(struct Record,code) >=
+           offsetof(struct Record,value) + sizeof r.value);
+    assert(sizeof r >= offsetof(struct Record,code)+sizeof r.code);
+    assert(sizeof r % _Alignof(struct Record) == 0);
+    unsigned char bytes[sizeof r];
+    memcpy(bytes, &r, sizeof r);
+    assert(bytes[0] == 1);
+    return 0;
+}
+```
+
+Membaca object representation melalui unsigned char sah; jangan membandingkan seluruh raw struct dengan memcmp untuk kesamaan nilai, karena padding dapat berbeda.
+
+Library ABI harus konsisten dalam calling convention, tipe/packing/alignment dan compiler flags yang memengaruhi layout. Fungsi dari bahasa lain memerlukan bridge kompatibel C, konvensi pemilikan memori, status kesalahan dan lifetime yang disepakati. Linker sukses saja tidak membuktikan kesepakatan itu.
+
+#### CSP08.04 — Assembly inspection dan signed/unsigned ops
+
+Mari menulis fungsi terpisah:
+
+```c
+int less_signed(int a, int b) { return a < b; }
+int less_unsigned(unsigned a, unsigned b) { return a < b; }
+```
+
+Dengan target RV32I dan int/unsigned 32 bit, representasi a0,a1 membawa argumen. Implementasi ilustratif, bukan disassembly aktual:
+
+```asm
+less_signed:
+    slt a0,a0,a1
+    ret
+less_unsigned:
+    sltu a0,a0,a1
+    ret
+```
+
+Keduanya membandingkan bit register yang sama, tetapi kontrak interpretasinya berbeda. Untuk pola 0xffffffff dan 1, SLT benar, SLTU salah. Ini sesuai C bila tipe sumber masing-masing benar dan target mengikuti asumsi.
+
+Periksa mixed signed/unsigned: pada int dan unsigned int dengan rank sama, usual arithmetic conversions mengubah int ke unsigned int. Ekspresi -1 < 1u menjadi false secara matematis, karena -1 dikonversi menjadi UINT_MAX.
+
+C17 unsigned conversion menggunakan residu modulo. Signed right shift nilai negatif bersifat implementation-defined; jangan menyamakan SRA RV32I dengan perilaku universal C. Pembagian signed -7/2 membulat menuju nol (-3), sedangkan arithmetic right shift -7 satu bit pada RV32I memberi -4.
+
+Pengujian C17 portable:
+
+<!-- c17-test: csp08-isa-semantics -->
+```c
+#include <assert.h>
+#include <limits.h>
+static int signed_less(int a, int b) { return a < b; }
+static int unsigned_less(unsigned a, unsigned b) { return a < b; }
+int main(void) {
+    assert(signed_less(-1, 1));
+    assert(!unsigned_less((unsigned)-1, 1u));
+    assert((unsigned)-1 == UINT_MAX);
+    assert(UINT_MAX + 1u == 0u);
+    assert(-7 / 2 == -3);
+    return 0;
+}
+```
+
+Untuk menginspeksi assembly secara nyata, simpan fungsi less_signed dan less_unsigned sebagai ops.c. Jalankan GCC versi/target host yang tersedia:
+
+```sh
+gcc -std=c17 -O2 -S ops.c -o ops.s
+gcc -std=c17 -O2 -c ops.c -o ops.o
+objdump -dr ops.o
+```
+
+Untuk RISC-V gunakan cross-compiler dengan target serta ABI sesuai, bukan opsi -march target yang tidak didukung oleh host compiler. Contoh perintah clang jika instalasi mendukung backend RISC-V:
+
+```sh
+clang --target=riscv32-unknown-elf -march=rv32i -mabi=ilp32 \
+  -std=c17 -O2 -S ops.c -o ops-rv32.s
+```
+
+Prediksi perbedaan instruksi signed/unsigned perlu diperiksa dari assembly yang benar-benar dihasilkan. Jangan melaporkan instruksi di atas sebagai output compiler sampai reproduksi berhasil. Objdump host mungkin tidak mendukung disassembly semua target.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa perbedaan mesin abstrak C dan ISA?
+
+**L2.** Apa arti as-if rule?
+
+**L3.** Apakah x+x harus diterjemahkan ADD?
+
+**L4.** Unsigned 32-bit x=0x80000000, twice(x)?
+
+**L5.** Apakah wrap signed hardware membuktikan signed overflow C legal?
+
+**L6.** Apakah komputasi lokal tak terpakai harus dipertahankan?
+
+**L7.** Apakah volatile sama dengan atomic?
+
+**L8.** Apakah melihat satu listing assembly membuktikan output semua compiler?
+
+**L9.** Apa caller?
+
+**L10.** Apa callee?
+
+**L11.** Register argumen pertama pada RISC-V integer standar?
+
+**L12.** Register argumen kedua pada x86-64 SysV integer?
+
+**L13.** Register hasil integer sederhana pada x86-64 SysV?
+
+**L14.** Register hasil sederhana RISC-V?
+
+**L15.** Apakah Windows x64 pasti memakai register argumen x86-64 SysV?
+
+**L16.** Apa arti callee-saved?
+
+**L17.** Apakah semua register caller-saved perlu disimpan setiap call?
+
+**L18.** RISC-V s3 diubah. Siapa harus memulihkannya?
+
+**L19.** x86-64 SysV rbx diubah. Siapa harus memulihkannya?
+
+**L20.** RISC-V sp=0x1000, butuh frame 20 byte. Alokasi minimal kelipatan16?
+
+**L21.** x86-64 SysV rsp sebelum call 0x1000, sesudah push return?
+
+**L22.** Apakah frame pointer selalu wajib?
+
+**L23.** Apa batas red zone SysV?
+
+**L24.** Apa arti padding?
+
+**L25.** Apa fungsi offsetof?
+
+**L26.** Apa fungsi _Alignof?
+
+**L27.** Apakah C mengizinkan padding sebelum member pertama non-bit-field?
+
+**L28.** Model tag byte, uint32 align4: offset value?
+
+**L29.** Tambahkan code uint16 align2. Offset code?
+
+**L30.** Ukuran model struct tersebut?
+
+**L31.** Apakah sizeof(struct Record) universal 12?
+
+**L32.** Apa beda LP64 dan LLP64?
+
+**L33.** Mengapa tidak kirim raw struct sebagai format wire portabel?
+
+**L34.** Apakah uint32_t wajib pada semua implementasi?
+
+**L35.** Apa tipe C lazim untuk sizeof?
+
+**L36.** RV32I SLT 0xffffffff dan 1 menghasilkan?
+
+**L37.** SLTU operand sama menghasilkan?
+
+**L38.** C -1 < 1u pada rank yang sama?
+
+**L39.** C signed -7/2?
+
+**L40.** RV32I SRA -7 satu bit?
+
+#### Evaluasi mandiri
+
+Skor 4 per soal, target 32/40. Nyatakan asumsi ABI/type width sebelum menghitung layout atau register hasil.
+
+**E1.** Beri contoh optimisasi as-if yang tidak legal.
+
+**E2.** RISC-V callee memanggil fungsi lain, masih perlu ra; jelaskan frame.
+
+**E3.** SysV sebelum call rsp0x3000. Entry dan alignment?
+
+**E4.** Susun layout asumsi align4 pada struct {char c; unsigned short s; unsigned int i;}, sizes1,2,4.
+
+**E5.** Susun layout asumsi sama {unsigned int i; char c; unsigned short s;}.
+
+**E6.** Bagaimana menguji portable layout tanpa hardcode ukuran?
+
+**E7.** Jika dua nilai struct sama tetapi memcmp tidak sama, diagnosis?
+
+**E8.** Apakah argumen float/double SysV mengikuti rdi/rsi?
+
+**E9.** Mengapa kode asm harus membedakan operasi signed/unsigned walaupun pola bit sama?
+
+**E10.** Tulis rencana memverifikasi C-to-ISA untuk less_signed/less_unsigned.
+
+#### Kunci dan pembahasan
+
+**L1.** C menentukan semantik bahasa; ISA menentukan operasi mesin konkret.
+
+**L2.** Implementasi boleh memilih cara berbeda asalkan memenuhi perilaku yang dipersyaratkan.
+
+**L3.** Tidak, shift atau cara lain dapat setara.
+
+**L4.** 0 modulo 2^32.
+
+**L5.** Tidak, C17 signed overflow UB.
+
+**L6.** Tidak bila efek yang diperlukan tidak hilang.
+
+**L7.** Tidak.
+
+**L8.** Tidak, hanya toolchain/flags/target itu.
+
+**L9.** Fungsi pemanggil.
+
+**L10.** Fungsi yang dipanggil.
+
+**L11.** a0.
+
+**L12.** rsi.
+
+**L13.** rax.
+
+**L14.** a0.
+
+**L15.** Tidak, ABI berbeda.
+
+**L16.** Nilai masuk harus tetap ketika callee kembali.
+
+**L17.** Hanya nilai yang dibutuhkan melintasi call, jika akan ter-clobber.
+
+**L18.** Callee.
+
+**L19.** Callee.
+
+**L20.** 32 byte, sp=0x0fe0.
+
+**L21.** 0x0ff8.
+
+**L22.** Tidak.
+
+**L23.** 128 byte dalam konteks ABI user-space terkait; bukan jaminan lintas call/platform.
+
+**L24.** Ruang tambahan di antara anggota atau akhir struct untuk layout/alignment.
+
+**L25.** Offset dalam byte C dari awal struct ke member yang valid.
+
+**L26.** Alignment requirement tipe.
+
+**L27.** Tidak.
+
+**L28.** 4.
+
+**L29.** 8.
+
+**L30.** 12 karena pembulatan ukuran sampai kelipatan4.
+
+**L31.** Tidak, tergantung ABI/implementasi.
+
+**L32.** LP64 long dan pointer 64; LLP64 long 32, pointer64; int biasa32 pada dua model.
+
+**L33.** Padding, endianness dan layout ABI berbeda.
+
+**L34.** Tidak, exact-width tersedia jika representasi yang memenuhi ada.
+
+**L35.** size_t.
+
+**L36.** 1, interpretasi signed -1<1.
+
+**L37.** 0.
+
+**L38.** False, -1 dikonversi ke UINT_MAX.
+
+**L39.** -3, truncation toward zero.
+
+**L40.** -4; C negative signed shift bukan kontrak universal.
+
+**E1.** Menghapus akses volatile atau output yang wajib terjadi hanya karena nilai hasil tidak dipakai.
+
+**E2.** Simpan ra lama sebelum call, jaga sp 16-byte alignment, pulihkan ra/sp ketika kembali.
+
+**E3.** 0x2ff8, rsp+8=0x3000 selaras16.
+
+**E4.** c0, padding1, s2–3, i4–7, total8.
+
+**E5.** i0–3,c4,padding5,s6–7,total8.
+
+**E6.** Gunakan offsetof untuk urutan/ukuran minimum, sizeof untuk batas akhir, _Alignof untuk alignment; jangan hardcode12.
+
+**E7.** Padding bisa berbeda; bandingkan member yang relevan atau serialisasi eksplisit.
+
+**E8.** Biasanya xmm sesuai klasifikasi; aturan integer sederhana tidak universal.
+
+**E9.** Urutan matematis berbeda, seperti pola semua satu dianggap -1 vs UINT_MAX.
+
+**E10.** Compile ops.c dengan target dan ABI dipin, inspeksi assembly/object actual, cocokkan tipe/semantik signed/unsigned, jalankan test outcome tanpa mengklaim listing prediksi sebagai output.
+
+#### Kredit sumber
+
+- K23 [WG14 N3096 §5.1.2.3, §6.2.6–8, §6.3.1.1–8, §6.5.5/.7, §6.7.2.1](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), draft C23 pp12–14,41–43,44–48,83,85,102–106. Untuk latihan C17, jangan menggunakan perubahan C23 seperti asumsi representasi signed universal.
+- K31 [RISC-V ELF psABI v1.0, 74936a9, Integer Register/Calling Conventions](https://github.com/riscv-non-isa/riscv-elf-psabi-doc/blob/v1.0/riscv-cc.adoc), aturan entry, passing, preservation. K19 [RV32I v2.1 20240411 §1.4.2](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), SLT/SLTU/SRA.
+- K36 [x86-64 System V psABI source resmi commit 730c89b4, Low Level System Information](https://gitlab.com/x86-psABIs/x86-64-ABI/-/raw/730c89b4/x86-64-ABI/low-level-sys-info.tex), Scalar Types, Register Usage, Stack Frame, Parameter Passing/Returning; revisi dipin, source actual, bukan klaim audit PDF penuh. [GCC14.2 Overall Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Overall-Options.html) dan [GNU binutils 2.44 objdump](https://sourceware.org/binutils/docs-2.44/binutils.html).
+- K35 [CS:APP3e Ch7 main-relo.d](https://csapp.cs.cmu.edu/3e/ics3/code/link/main-relo.d), actual disassembly resmi sebagai contoh bukti konkret, bukan kode program yang diklaim dihasilkan oleh contoh naskah.
+
+### Bab 8.1 B — Locality, optimisasi aman dan pengukuran
+
+Tujuan optimisasi bukan membuat source terlihat rumit. Tujuan kita ialah memperbaiki ukuran biaya yang benar-benar penting sambil mempertahankan hasil dan batas keselamatan.
+
+#### CSP08.05 — Cache locality, loop stride dan data layout
+
+Locality adalah pola penggunaan kembali data atau alamat berdekatan. *Local* berasal dari Latin *locus*, tempat.
+
+Temporal locality: data yang dipakai sekarang cenderung dipakai lagi. Spatial locality: data dekat dengan alamat terbaru cenderung segera dipakai. Cache memanfaatkan pola tersebut melalui line yang memuat beberapa byte.
+
+Asumsikan line 64 byte, elemen empat byte, array selaras terhadap batas line. Satu line memuat:
+
+```math
+64/4=16\ \text{elemen}.
+```
+
+Jika membaca 256 elemen berturut-turut, jumlah line berbeda minimal 16 pada asumsi ini. Jika hanya membaca indeks 0,16,32,...,240, 16 elemen pun menyentuh 16 line: spatial reuse dalam operasi itu berbeda.
+
+*Stride* adalah jarak antarakses berurutan. C menyimpan array dua dimensi dengan subarray baris contiguous. Pada array a[8][16], akses a[i][j] mempunyai offset elemen:
+
+```math
+16i+j.
+```
+
+Loop i di luar, j di dalam berjalan dengan stride satu. Loop j di luar, i di dalam memiliki stride 16 antarbaris. Ini tidak menjamin urutan kedua selalu lambat: working set kecil mungkin muat cache; prefetching, TLB, cache associativity dan mikroarsitektur memengaruhi hasil. Ukur.
+
+Array of Structures (AoS) menyimpan setiap record bersama seluruh member; Structure of Arrays (SoA) menyimpan field dalam array terpisah. Jika algoritme hanya memproses satu field, SoA dapat mengurangi byte yang harus dibawa. Jika algoritme selalu membaca semua field record, AoS dapat cocok. Padding, ukuran field, vectorization dan biaya transformasi data harus ikut dianalisis.
+
+Contoh correctness test C17 dua urutan traversal. Hasil sama untuk sum integer kecil yang representable; ini bukan benchmark.
+
+<!-- c17-test: csp08-locality-equivalence -->
+```c
+#include <assert.h>
+#include <stddef.h>
+enum { ROWS=8, COLS=16 };
+static unsigned row_sum(unsigned a[ROWS][COLS]) {
+    unsigned result=0;
+    for(size_t i=0;i<ROWS;++i)
+        for(size_t j=0;j<COLS;++j) result+=a[i][j];
+    return result;
+}
+static unsigned col_sum(unsigned a[ROWS][COLS]) {
+    unsigned result=0;
+    for(size_t j=0;j<COLS;++j)
+        for(size_t i=0;i<ROWS;++i) result+=a[i][j];
+    return result;
+}
+int main(void) {
+    unsigned a[ROWS][COLS];
+    for(size_t i=0;i<ROWS;++i)
+        for(size_t j=0;j<COLS;++j)
+            a[i][j]=(unsigned)(COLS*i+j);
+    assert(row_sum(a)==8128);
+    assert(col_sum(a)==8128);
+    return 0;
+}
+```
+
+#### CSP08.06 — Optimization, aliasing, inlining dan LTO
+
+Optimization berarti perubahan program untuk mengurangi biaya sambil mempertahankan semantik yang disyaratkan. Kita mengukur biaya: waktu, memori, bandwidth, ukuran biner atau energi.
+
+Aliasing terjadi ketika lebih dari satu jalur akses dapat menunjuk objek sama. Kode yang menulis melalui pointer dapat memengaruhi pembacaan pointer lain. Compiler hanya boleh memindah atau menghapus operasi berdasarkan asumsi yang sah.
+
+Aturan effective type C membatasi jenis lvalue yang dapat mengakses objek. Membaca unsigned char dari representasi objek berbeda dengan meng-cast pointer ke tipe arbitrary lalu dereference. Untuk menyalin representasi, gunakan memcpy jika syarat ukuran/tipe sesuai. Hati-hati: hasil representasi tidak otomatis merupakan nilai valid dari tipe tujuan.
+
+Restrict adalah qualifier C yang memberi janji tentang hubungan akses melalui pointer. Penjelasan sederhana: ketika objek dimodifikasi melalui jalur restricted dalam blok, akses yang relevan harus menaati association berdasarkan pointer tersebut. Ia bukan pemeriksaan runtime dan bukan janji bahwa semua pointer di program tidak pernah beririsan.
+
+Contoh:
+
+```c
+void add_vectors(size_t n, unsigned *restrict dst,
+                 const unsigned *restrict src) {
+    for(size_t i=0;i<n;++i) dst[i]+=src[i];
+}
+```
+
+Untuk n>0, beri fungsi dua region non-overlap yang valid dan cukup panjang. Pemanggilan dengan dst==src melanggar kontrak akses restricted karena objek yang sama dimodifikasi dan dibaca melalui jalur lain. Tanpa restrict, operasi itu bisa valid bila semua syarat lain terpenuhi. Jangan menambahkan restrict hanya untuk memaksa vectorization.
+
+Inlining berarti mengganti panggilan dengan tubuh operasi pada call site (secara konseptual). Keyword inline pada C bukan kewajiban optimizer; ia juga mempunyai aturan linkage/definisi. Untuk fungsi kecil header-only yang punya internal linkage, static inline lazim digunakan. Jangan menggunakan aturan inline C++ sebagai aturan C.
+
+LTO (*link-time optimization*) membawa informasi antar-unit ke tahap optimisasi link. GCC 14.2 dapat menggunakan -flto ketika membuat object dan saat link. Ia membantu inlining antar-file atau analisis lintas unit, tetapi tidak menjamin percepatan dan dapat memperpanjang waktu build.
+
+```sh
+gcc -std=c17 -O2 -flto -c calc.c -o calc.o
+gcc -std=c17 -O2 -flto -c main.c -o main.o
+gcc -O2 -flto main.o calc.o -o app
+```
+
+Perintah ini adalah resep belum dieksekusi, bukan log. -O2, -O3, -Os mempunyai tujuan berbeda dan pass aktual tergantung target/versi. Pada GCC 14.2 strict aliasing diaktifkan pada -O2/-O3/-Os; kesalahan UB tidak menjadi legal hanya dengan mematikan optimizer.
+
+#### CSP08.07 — Profiling, timer, warmup dan measurement bias
+
+Profiling berarti mengumpulkan gambaran biaya eksekusi untuk mengetahui bagian mana yang dominan. Jangan memulai dengan mengoptimisasi fungsi yang mungkin hanya memakai 1% waktu program.
+
+Timer wall-clock mengukur waktu berlalu termasuk menunggu jadwal; CPU time mengukur perkiraan waktu prosesor yang digunakan program. Dalam C17, clock() menyediakan pendekatan CPU time, bukan jaminan monotonic wall-clock. Periksa hasil (clock_t)-1, konversi menggunakan CLOCKS_PER_SEC. Nilai ticks bukan otomatis cycle CPU.
+
+```math
+t=\frac{\Delta\mathrm{ticks}}{\mathrm{CLOCKS\_PER\_SEC}}.
+```
+
+C17 timespec_get dengan TIME_UTC mengakses calendar time jika berhasil, bukan jaminan clock monotonic. Untuk interval wall-time gunakan API monotonic yang terverifikasi pada OS ketika dibutuhkan; jangan menganggap TIME_MONOTONIC draft C23 tersedia pada baseline C17.
+
+Warmup berarti menjalankan kerja awal sebelum sampel yang secara sengaja mengukur steady state. Jika targetnya cold start, warmup justru mengubah pertanyaan. Reset state sesuai kontrak benchmark, catat cold/warm dan jangan mencampur.
+
+Bias pengukuran berarti prosedur menggeser hasil secara sistematis. Misalnya satu implementasi selalu diuji pertama saat cache dingin, implementasi kedua selalu sesudahnya. Alternasikan urutan atau randomisasikan dengan seed tercatat; lakukan pengulangan.
+
+Untuk Linux, perf stat dapat mengumpulkan cycles, instructions, cache-misses dan sebagainya jika counter tersedia dan izin memadai. Contoh ilustratif:
+
+```sh
+perf stat -r 10 -e cycles,instructions,cache-misses ./app
+```
+
+Counter availability dan definisi event bergantung CPU/kernel. Jangan menganggap cache-misses sama dengan L1 miss tanpa memeriksa event. Jika counter multiplexed, perhatikan scaling dan waktu aktif. Jangan mengubah izin kernel atau meminta root hanya untuk memaksa sebuah benchmark tanpa kebutuhan.
+
+IPC (instructions per cycle) hanya rasio:
+
+```math
+\mathrm{IPC}=\frac{N_{\mathrm{instruksi}}}{N_{\mathrm{cycles}}}.
+```
+
+IPC meningkat belum tentu waktu berkurang bila jumlah instruksi, frekuensi, atau pekerjaan berubah.
+
+Perhatikan mean, median dan sebaran. Data ilustratif 12, 13, 14, 100 mikrodetik memiliki median 13.5 dan mean 34.75 mikrodetik. Outlier penting bila kita peduli tail latency; jangan dihapus tanpa aturan yang ditetapkan sebelum pengukuran.
+
+#### CSP08.08 — Defensive arithmetic, bounds dan portable bit manipulation
+
+Defensive arithmetic berarti memeriksa bahwa sebuah operasi aman sebelum mengeksekusinya. Pemeriksaan setelah signed overflow terlambat karena UB sudah terjadi.
+
+Untuk a,b bertipe int, penjumlahan aman bila:
+
+- Jika b>0, a tidak melampaui INT_MAX-b.
+- Jika b<0, a tidak kurang dari INT_MIN-b.
+
+Kedua pengurangan di atas representable pada kondisi yang disebut. Jangan menghitung -b untuk b==INT_MIN.
+
+Alokasi n objek dengan ukuran k byte tidak boleh menghitung n*k sebelum memastikan:
+
+```math
+k=0\quad\text{atau}\quad n\le
+\left\lfloor\frac{\mathrm{SIZE\_MAX}}{k}\right\rfloor.
+```
+
+Jika k=0, produk nol; perlakuan ukuran alokasi nol perlu kontrak terpisah. Jika k positif dan syarat gagal, jangan alokasikan buffer hasil wrap kecil.
+
+Shift unsigned tetap perlu count valid. Untuk rotasi lebar 32, gunakan uint32_t bila tersedia, tetapi pertimbangkan integer promotion. Contoh memakai uintmax_t agar operand unsigned dengan lebar setidaknya 32. Handle count nol supaya tidak menghitung shift 32 pada lebar tepat 32.
+
+<!-- c17-test: csp08-defensive-arithmetic -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <limits.h>
+#include <stdint.h>
+#include <stddef.h>
+static bool add_int(int a,int b,int *out) {
+    if(out==NULL) return false;
+    if((b>0 && a>INT_MAX-b) ||
+       (b<0 && a<INT_MIN-b)) return false;
+    *out=a+b;
+    return true;
+}
+static bool multiply_size(size_t n,size_t k,size_t *out) {
+    if(out==NULL) return false;
+    if(k!=0 && n>SIZE_MAX/k) return false;
+    *out=n*k;
+    return true;
+}
+#if defined(UINT32_MAX)
+static uint32_t rotl32(uint32_t x,unsigned k) {
+    k%=32u;
+    if(k==0u) return x;
+    uintmax_t w=x;
+    return (uint32_t)(((w<<k)|(w>>(32u-k))) & UINT32_MAX);
+}
+#endif
+int main(void) {
+    int a=99;
+    bool ok=add_int(INT_MAX,1,&a);
+    assert(!ok && a==99);
+    ok=add_int(INT_MIN,-1,&a);
+    assert(!ok && a==99);
+    ok=add_int(INT_MIN,1,&a);
+    assert(ok && a==INT_MIN+1);
+    size_t bytes=99;
+    ok=multiply_size(SIZE_MAX,2,&bytes);
+    assert(!ok && bytes==99);
+    ok=multiply_size(7,4,&bytes);
+    assert(ok && bytes==28);
+    ok=multiply_size(SIZE_MAX,0,&bytes);
+    assert(ok && bytes==0);
+#if defined(UINT32_MAX)
+    assert(rotl32(UINT32_C(0x80000001),1)==3);
+    assert(rotl32(UINT32_C(0x12345678),32)==UINT32_C(0x12345678));
+    assert(rotl32(UINT32_C(0x80000000),31)==UINT32_C(0x40000000));
+#endif
+    return 0;
+}
+```
+
+C23 menyediakan checked arithmetic dan bit utilities baru, seperti stdckdint.h dan stdbit.h yang dibahas situs penulis Modern C edisi ketiga. Baseline C17 menggunakan cara di atas; jangan menambahkan header C23 tanpa feature gate.
+
+#### CSP08.09 — Performance investigation dan reproducible benchmark
+
+Benchmark adalah eksperimen, bukan slogan. Nyatakan pertanyaan terlebih dahulu: apakah perubahan mengurangi latency commit, throughput per elemen, total waktu program atau penggunaan memori?
+
+Untuk contoh locality, bandingkan sum yang sama pada dua urutan traversal. Pastikan hasil cocok sebelum mencatat waktu. Uji ukuran yang memuat berbagai working set, bukan satu ukuran saja. Untuk mencegah optimizer menghilangkan pekerjaan, gunakan kernel dalam unit terpisah tanpa LTO dan konsumsi hasilnya. Periksa assembly aktual; jangan menganggap volatile pada seluruh data adalah cara netral karena mengubah akses.
+
+Berikut resep eksperimen yang dapat dijalankan pembaca. Kode standalone tes sebelumnya dipakai untuk verifikasi hasil; kode berikut sengaja dua file dan belum diuji eksekusi waktunya.
+
+kernel.c:
+
+```c
+#include <stddef.h>
+unsigned long row_kernel(const unsigned *a,size_t n) {
+    unsigned long sum=0;
+    for(size_t i=0;i<n;++i)
+        for(size_t j=0;j<n;++j) sum+=a[i*n+j];
+    return sum;
+}
+unsigned long col_kernel(const unsigned *a,size_t n) {
+    unsigned long sum=0;
+    for(size_t j=0;j<n;++j)
+        for(size_t i=0;i<n;++i) sum+=a[i*n+j];
+    return sum;
+}
+```
+
+Kontrak dua kernel: n*n representable dalam size_t, a menunjuk setidaknya n*n objek valid. Driver tetap n=256, data dibatasi 0..31.
+
+bench.c:
+
+```c
+#include <time.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
+enum { SIDE=256, REPS=100 };
+static unsigned data[(size_t)SIDE*SIDE];
+unsigned long row_kernel(const unsigned *,size_t);
+unsigned long col_kernel(const unsigned *,size_t);
+typedef unsigned long (*kernel)(const unsigned *,size_t);
+static int run(const char *name,kernel k,unsigned long target) {
+    unsigned long sum=0;
+    clock_t begin=clock();
+    if(begin==(clock_t)-1) return 0;
+    for(int i=0;i<REPS;++i) sum+=k(data,SIDE);
+    clock_t end=clock();
+    if(end==(clock_t)-1 || end<begin) return 0;
+    if(sum!=(unsigned long)REPS*target) return 0;
+    printf("%s CPU seconds %.9f checksum %lu\n",name,
+           ((double)end-(double)begin)/CLOCKS_PER_SEC,sum);
+    return 1;
+}
+int main(int argc,char **argv) {
+    (void)argv;
+    for(size_t i=0;i<(size_t)SIDE*SIDE;++i) data[i]=(unsigned)(i%32);
+    unsigned long a=row_kernel(data,SIDE), b=col_kernel(data,SIDE);
+    if(a!=1015808ul || b!=a) return EXIT_FAILURE;
+    if(argc>1)
+        return run("column",col_kernel,a)&&run("row",row_kernel,a)
+               ? EXIT_SUCCESS:EXIT_FAILURE;
+    return run("row",row_kernel,a)&&run("column",col_kernel,a)
+           ? EXIT_SUCCESS:EXIT_FAILURE;
+}
+```
+
+Prediksi checksum satu traversal:
+
+```math
+\frac{256^2}{32}\cdot\frac{31\cdot32}{2}
+=1015808.
+```
+
+Untuk 100 traversal, checksum 101580800, representable unsigned long yang minimal 32 bit. Resep ini mengasumsikan target umum yang dapat menyimpan array tersebut; bukan target embedded minimal.
+
+```sh
+gcc -std=c17 -O2 -fno-lto -c kernel.c -o kernel.o
+gcc -std=c17 -O2 -fno-lto -c bench.c -o bench.o
+gcc kernel.o bench.o -o bench
+./bench
+./bench reverse
+objdump -dr kernel.o
+```
+
+Jalankan order bergantian banyak kali dan simpan stdout+environment. CPU seconds adalah estimasi CPU time setelah warmup, bukan wall latency. Jika interval terlalu pendek atau tidak terwakili timer, tambah REPS yang masih memenuhi tipe/checksum, bukan mengarang angka.
+
+Buat ledger hasil dengan commit, compiler/version/target, CPU/OS, flags, seed, ukuran, REPS, mode warm/cold, command, checksum, seluruh sampel, median, persentil bila sampel cukup, dan batas ekstrapolasi. Catat apakah kernel mengalami vectorization atau perubahan traversal oleh optimizer.
+
+Jika perubahan mengurangi waktu suatu bagian sebesar 10%, dan bagian itu mencakup 20% total waktu, dampak end-to-end dibatasi: waktu awal dinormalisasi 1, bagian lain 0.8, bagian yang diperbaiki 0.2 menjadi 0.18 (pengurangan waktu 10%). Total 0.98, bukan 0.90. Speedup:
+
+```math
+1/0.98\approx 1.0204.
+```
+
+Ini model sederhana, bukan hasil benchmark. Gunakan profiling untuk memilih bagian dominan, perbaiki satu hipotesis per eksperimen, uji regresi hasil, kemudian ulangi pengukuran.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa temporal locality?
+
+**L2.** Apa spatial locality?
+
+**L3.** Line64 byte, elemen4 byte. Kapasitas?
+
+**L4.** 256 elemen contiguous, selaras64, size4. Jumlah line?
+
+**L5.** Akses indeks 0,16,...,240. Berapa elemen dan line?
+
+**L6.** Offset a[2][3] untuk kolom16?
+
+**L7.** Row-major: j inner. Stride?
+
+**L8.** Row-major: i inner, kolom16. Stride?
+
+**L9.** Apakah stride besar pasti lebih lambat?
+
+**L10.** Kapan SoA layak dipertimbangkan?
+
+**L11.** Apa aliasing?
+
+**L12.** Mengapa compiler perlu informasi aliasing?
+
+**L13.** Apakah cast pointer arbitrary lalu dereference cara portable membaca representasi?
+
+**L14.** Apa cara membaca representasi byte objek yang sah?
+
+**L15.** Apakah restrict melakukan pengecekan overlap runtime?
+
+**L16.** dst==src untuk add_vectors restrict n>0. Sah?
+
+**L17.** Apakah inline selalu menghasilkan inline machine code?
+
+**L18.** Apa arti LTO?
+
+**L19.** Apakah -O3 selalu lebih cepat dari -O2?
+
+**L20.** Apakah -O0 membuat UB legal?
+
+**L21.** Apa beda CPU time dan wall time?
+
+**L22.** CLOCKS_PER_SEC=1000, delta ticks50. Waktu?
+
+**L23.** Apa arti clock()=(clock_t)-1?
+
+**L24.** Apakah TIME_UTC menjamin monotonic time?
+
+**L25.** Kapan warmup salah untuk tujuan uji?
+
+**L26.** Apa risiko selalu menjalankan A lalu B?
+
+**L27.** IPC 600 instruksi, 300 cycle?
+
+**L28.** IPC naik tetapi instruksi berlipat. Kesimpulan speedup?
+
+**L29.** Median data 12,13,14,100 µs?
+
+**L30.** Mean data sama?
+
+**L31.** Apakah outlier otomatis harus dibuang?
+
+**L32.** Mengapa cek overflow signed sebelum operasi?
+
+**L33.** INT_MAX+1, hasil kontrak add_int?
+
+**L34.** INT_MIN−1, hasil?
+
+**L35.** SIZE_MAX×2, multiply_size?
+
+**L36.** SIZE_MAX×0, multiply_size?
+
+**L37.** Mengapa rotasi count0 ditangani terpisah?
+
+**L38.** Apakah cache-misses perf selalu berarti L1 misses?
+
+**L39.** Mengapa checksum benchmark penting?
+
+**L40.** Mengapa benchmark perlu merekam compiler flags?
+
+#### Evaluasi mandiri
+
+Skor 4 per soal, target 32/40. Jangan menggunakan angka ilustratif sebagai benchmark nyata. Jawaban yang memakai asumsi cache atau ABI harus menyatakan asumsi.
+
+**E1.** Array 512×32, elemen 4 byte, alamat awal aligned64. Line berbeda satu traversal penuh?
+
+**E2.** Offset elemen a[4][3] pada matriks dengan 32 kolom, byte offset bila size4?
+
+**E3.** Dua pointer overlap hanya untuk pembacaan tanpa perubahan. Apakah restrict selalu melarang overlap itu?
+
+**E4.** Rancang uji A/B -O2 vs -O3.
+
+**E5.** clock ticks awal100, akhir155, CLOCKS_PER_SEC1000. CPU time dan µs?
+
+**E6.** Rotasi 0x80000001 kiri1 bit?
+
+**E7.** Rotasi 0x80000000 kiri31 bit?
+
+**E8.** Hitung checksum satu traversal 256×256 dengan nilai i mod32, dan 100 traversal.
+
+**E9.** Bagian 25% waktu dipercepat dengan mengurangi waktu bagiannya 40%. Total normalized dan speedup?
+
+**E10.** Susun evidence ledger benchmark lengkap.
+
+#### Kunci dan pembahasan
+
+**L1.** Penggunaan kembali data baru-baru ini.
+
+**L2.** Penggunaan alamat dekat satu sama lain.
+
+**L3.** 16 elemen bila selaras.
+
+**L4.** 16 line.
+
+**L5.** 16 elemen menyentuh 16 line pada asumsi.
+
+**L6.** 2×16+3=35 elemen.
+
+**L7.** Satu elemen.
+
+**L8.** 16 elemen.
+
+**L9.** Tidak; cache/working set/hardware menentukan.
+
+**L10.** Ketika operasi sering memakai sebagian field, SIMD atau dense access field.
+
+**L11.** Beberapa jalur akses dapat menunjuk objek yang sama.
+
+**L12.** Write via satu pointer mungkin mengubah nilai yang dibaca pointer lain.
+
+**L13.** Tidak; effective type dan alignment membatasi akses.
+
+**L14.** Melalui unsigned char atau memcpy yang memenuhi syarat.
+
+**L15.** Tidak; kontrak atas akses yang diasumsikan compiler.
+
+**L16.** Tidak pada kontrak contoh.
+
+**L17.** Tidak.
+
+**L18.** Link-time optimization, optimisasi lintas unit saat link.
+
+**L19.** Tidak, ukur workload.
+
+**L20.** Tidak.
+
+**L21.** CPU time aktif prosesor; wall time waktu berlalu termasuk menunggu.
+
+**L22.** 0.05 s.
+
+**L23.** Processor time tak tersedia.
+
+**L24.** Tidak.
+
+**L25.** Ketika targetnya cold-start.
+
+**L26.** B memperoleh kondisi cache/thermal berbeda secara sistematis.
+
+**L27.** 2.
+
+**L28.** Belum pasti; hitung waktu/total cycles dan beban.
+
+**L29.** (13+14)/2=13.5 µs.
+
+**L30.** 139/4=34.75 µs.
+
+**L31.** Tidak; tetapkan alasan/kebijakan dan pertahankan tail jika relevan.
+
+**L32.** Setelah overflow, UB sudah terjadi.
+
+**L33.** false, output tidak berubah.
+
+**L34.** false, output tidak berubah.
+
+**L35.** false, output tidak berubah.
+
+**L36.** true, produk nol.
+
+**L37.** Rumus umum akan shift selebar32 pada salah satu sisi, invalid jika width tepat32.
+
+**L38.** Tidak, baca definisi event dan dukungan CPU.
+
+**L39.** Mempertahankan outcome yang dibandingkan dan mendeteksi hasil salah.
+
+**L40.** Flags dapat mengubah instruksi, optimisasi dan kontrak semantik yang diizinkan.
+
+**E1.** 512×32×4/64=1024 line pada model.
+
+**E2.** (4×32+3)×4=524 byte.
+
+**E3.** Tidak; restrict mengatur association akses terutama objek yang dimodifikasi. Kontrak fungsi add_vectors sendiri berbeda.
+
+**E4.** Pin source/input/target, build bersih dua flags, cek outcome, inspeksi assembly, order bergantian, ukur sampel dan sebaran.
+
+**E5.** 0.055 s = 55000 µs.
+
+**E6.** 0x00000003.
+
+**E7.** 0x40000000.
+
+**E8.** 2048×496=1015808; ×100=101580800.
+
+**E9.** 0.75+0.25×0.6=0.90; speedup 1/0.9≈1.111.
+
+**E10.** Revisi, target/CPU/OS/toolchain, flags, command, data/seed/dimensi, warm/cold, checksum, sampel mentah, statistik, batas dukungan counter dan ekstrapolasi.
+
+#### Kredit sumber dan batas
+
+- K33 [Modern C edisi 3, Ch16 Performance, pengantar actual terbuka](https://livebook.manning.com/book/modern-c-third-edition/chapter-16) serta [situs penulis](https://gustedt.gitlabpages.inria.fr/modern-c/). Pengantar membahas prioritas keselamatan dan lingkup inline/restrict/measurement. Isi penuh §§16.1–16.4 tidak tersedia di preview; tidak diklaim dibaca. Standar/API pendukung di bawah dipakai untuk rincian teknis. Kode naskah C17 independen, tidak memakai fasilitas stdckdint.h/stdbit.h C23.
+- K35 [CS:APP3e Ch6 mountain.c](https://csapp.cs.cmu.edu/3e/ics3/code/mem/mountain/mountain.c) actual source resmi penulis, pola variasi working set/stride, warmup dan pengukuran, bukan reproduction kode. [Ch5 vec.c](https://csapp.cs.cmu.edu/3e/ics3/code/opt/vec.c), batas indeks dan storage.
+- K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §5.1.2.3, §6.3.1.1–3, §6.5/.7, §6.7.3.1 serta §7.29.2.1, draft C23 pp12–14,44–46,71,85,120–122,399. C17 clock() baseline dan checked arithmetic manual; jangan memakai fitur baru draft sebagai portabilitas C17.
+- K36 [GCC 14.2 Optimize Options](https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Optimize-Options.html), -O2/-O3/-Os, -fstrict-aliasing, -flto; [Linux kernel userspace debugging, perf section](https://docs.kernel.org/process/debugging/userspace_debugging_guide.html), counter support and measurement. Perintah benchmark adalah resep reproduksi yang belum dijalankan di lingkungan ini. Tidak ada angka performa aktual yang diklaim.
+
+Audit perhitungan independen JavaScript: 131.461 kasus model (rotasi 32 bit, cek signed addition 8 bit dan perkalian ukuran 8 bit secara exhaustive, checksum dan statistik). Ini memeriksa matematika algoritme, bukan hasil kompilasi/runtime C. Gate C17 terpisah memeriksa contoh bertanda.
+
+### Bab 9.1 A — Algoritma pencarian, pengurutan dan array dinamis
+
+#### CSP09.01 — Algorithm, invariant dan complexity by operation
+
+Di bab ini kita tidak berhenti pada program yang menghasilkan jawaban benar pada sebuah input. Kita ingin memastikan program benar untuk seluruh input yang sah, memahami biaya operasinya dan menanganinya secara aman dalam C17.
+
+Istilah **algoritma** berasal dari bentuk Latin nama al-Khwārizmī. Algoritma adalah prosedur berlangkah terbatas untuk menyelesaikan masalah yang terdefinisi. Misalnya mencari posisi pertama suatu integer dalam array. Masalah menentukan input, output dan syarat yang harus dipenuhi; algoritma menentukan cara.
+
+**Invariant** berasal dari Latin *invarians*, tidak berubah. Invariant loop adalah proposisi yang benar sebelum setiap iterasi, walaupun variabel loop berubah. Misalnya pada pencarian linear sebelum posisi i, semua posisi kurang dari i sudah diperiksa dan tidak memuat target.
+
+Bukti loop terdiri dari tiga langkah:
+
+1. Inisialisasi: invariant benar sebelum iterasi pertama.
+2. Pemeliharaan: satu iterasi yang legal mempertahankannya.
+3. Terminasi: ketika loop berhenti, invariant dan kondisi keluar menghasilkan postcondition.
+
+Terminasi perlu alasan sendiri. Sebagai contoh, banyak elemen yang belum diperiksa adalah integer nonnegatif yang turun setiap iterasi.
+
+**Complexity** mengukur pertumbuhan biaya terhadap ukuran input di bawah model operasi. Pada word-RAM yang dibahas di PCO, membaca array satu elemen berlebar word dan membandingkan dua word dihitung sebagai satuan abstrak. Operasi terhadap integer arbitrer sangat besar atau perpindahan memori nyata tidak otomatis memiliki biaya sama.
+
+Untuk loop yang membandingkan semua n elemen, biaya worst-case $\Theta(n)$; untuk dua loop bersarang yang masing-masing n, biaya $\Theta(n^2)$ jika operasinya konstan. Big-O adalah batas atas; $\Theta$ adalah batas atas dan bawah seorde. "Worst-case O(n)" tidak menyatakan bahwa setiap input memerlukan n langkah.
+
+Pada program nyata biaya dapat berubah karena cache, compiler, allocator dan data, sebagaimana domain arsitektur sebelumnya. Penghitungan operasi bukan benchmark.
+
+**ADT** (abstract data type) adalah kontrak operasi, bukan struktur penyimpanan tertentu. Sebuah sequence dapat diimplementasikan sebagai array atau linked list. Pertanyaan yang benar bukan "struktur mana tercepat?", tetapi "untuk operasi mana dan pola input apa?".
+
+#### CSP09.02 — Linear/binary search dan ordered range
+
+Linear search untuk menemukan indeks pertama target k:
+
+```text
+untuk i dari 0 sampai n−1:
+    jika A[i] = k: kembalikan i
+kembalikan n
+```
+
+Kembalikan n sebagai sentinel karena indeks legal hanya 0..n−1. Pada array kosong n=0, tidak pernah ada akses elemen. Invariant: semua indeks sebelum i tidak mengandung k. Jika ditemukan, i pertama yang sesuai; jika tidak, seluruh array telah diperiksa. Worst-case n perbandingan, best-case satu pada array tidak kosong.
+
+Binary search memerlukan array **terurut** nonmenurun. Kita terlebih dahulu mempelajari lower bound, yakni indeks pertama dengan nilai ≥k (atau n jika semua lebih kecil). Gunakan interval setengah terbuka [lo,hi), mula-mula [0,n). Invariant:
+
+- Untuk semua `i<lo`, `A[i]<k`.
+- Untuk semua i≥hi, A[i]≥k.
+- $0\leq lo\leq hi\leq n$.
+
+Saat lo<hi, pilih midpoint $m=lo+\lfloor(hi-lo)/2\rfloor$. Jika A[m]<k, geser lo=m+1. Jika tidak, geser hi=m. Karena terurut, invariant tetap benar. Panjang interval turun, sehingga berhenti ketika lo=hi; posisi itu lower bound.
+
+Di C, ekspresi midpoint lo+(hi−lo)/2 aman dari overflow penjumlahan lo+hi jika invariant terpenuhi menggunakan size_t. Hindari mid−1 pada size_t ketika mid=0.
+
+Upper bound adalah indeks pertama dengan nilai >k, dengan kondisi pemindahan lo memakai A[m]≤k. Semua kemunculan k berada pada [lower,upper). Contoh A=[1,3,3,3,6], lower(3)=1 dan upper(3)=4; ada tiga kecocokan. Lower(4)=upper(4)=4; tidak ada kecocokan.
+
+Binary search memerlukan $\Theta(\log(n+1))$ perbandingan worst-case dalam model half-open, jarak indeks berkurang sekitar setengah. Untuk array tidak terurut, prosedur tidak memenuhi kontrak. Jika hanya satu query pada data awal tak terurut, linear search dapat lebih cocok daripada mengurutkan dahulu. Untuk banyak query pada data tetap, pengurutan awal dapat menghemat waktu.
+
+C17 juga memiliki bsearch dari stdlib.h. Jika ada beberapa elemen ekuivalen, fungsi tidak menjamin elemen pertama; jangan menjadikannya lower_bound tanpa kontrak tambahan.
+
+#### CSP09.03 — Selection, insertion dan merge sort
+
+Output pengurutan harus memenuhi dua sifat: nonmenurun dan merupakan permutasi input (termasuk jumlah duplikasi). Sekadar menguji bahwa semuanya terurut tidak membuktikan permutasi jika program bisa kehilangan elemen.
+
+**Selection sort** memilih minimum dari suffix [i,n), lalu menukarnya ke posisi i. Invariant: prefix [0,i) berisi i nilai terkecil dalam urutan benar. Ada $\sum_{i=0}^{n-1}(n-i-1)=n(n-1)/2$ perbandingan, terlepas dari urutan input. Versi iteratif biasa memakai ruang tambahan konstan; pertukaran jauh dapat mengubah urutan record berkunci sama, sehingga tidak stabil secara umum.
+
+**Insertion sort** mempertahankan prefix terurut dan menyisipkan nilai berikutnya ke tempat benar dengan menggeser elemen yang lebih besar. Jika hanya menggunakan perbandingan ketat > ketika menggeser, urutan record setara tetap dipertahankan. Ini **stabilitas**: untuk dua record dengan key sama, urutan relatif awal tidak berubah.
+
+Contoh [5,2,4,2]. Setelah menyisipkan 2: [2,5,4,2]. Berikutnya [2,4,5,2]. Terakhir [2,2,4,5]. Banyak shift sama dengan jumlah inversi awal (pasangan indeks `i<j` dengan `A[i]>A[j]`) pada implementasi shift standar. Best-case $\Theta(n)$ untuk terurut; worst-case $\Theta(n^2)$ terbalik. Ruang tambahan konstan.
+
+**Merge sort** membagi array menjadi dua bagian, mengurutkan masing-masing, lalu merge. Merge membandingkan dua elemen depan yang belum dipakai, menyalin yang lebih kecil ke buffer, lalu memajukan indeksnya. Invariant: prefix buffer berisi semua elemen terkecil yang sudah diambil, dalam urutan benar; elemen belum dipakai tetap terurut dalam masing-masing bagian.
+
+Jika key setara, ambil dari bagian kiri agar stabil. Satu merge berbiaya linear terhadap panjang total. Rekurensi
+
+```math
+T(n)=T(\lfloor n/2\rfloor)+T(\lceil n/2\rceil)+\Theta(n)
+```
+
+memberikan $\Theta(n\log n)$ karena total kerja per level linear dan kedalaman logaritmik. Implementasi klasik memiliki buffer tambahan n elemen dan stack rekursi O(log n), bukan ruang tambahan konstan.
+
+C17 qsort memiliki kontrak pengurutan, tidak menjamin algoritma quicksort, stabilitas atau kompleksitas tertentu. Comparator int harus mengembalikan tanda negatif, nol atau positif sesuai urutan konsisten. Jangan mengembalikan x-y untuk integer sembarang karena signed overflow dapat terjadi; gunakan ekspresi (x>y)-(x<y).
+
+#### CSP09.04 — Quicksort partition dan worst-case
+
+Quicksort membagi array di sekitar pivot, mengurutkan bagian-bagian, lalu gabungan sudah terurut. Kata partition berasal dari Latin *partitio*, pembagian.
+
+Untuk menangani duplikasi, kita gunakan three-way partition. Pilih pivot p dari salah satu elemen, simpan nilainya sebelum swap. Gunakan indeks lt,i,gt dan invariant:
+
+- [lo,lt) berisi nilai `<p`.
+- [lt,i) berisi nilai =p.
+- [i,gt) belum diproses.
+- [gt,hi) berisi nilai >p.
+
+Jika A[i]<p, tukar A[i] dengan A[lt], majukan lt,i. Jika A[i]>p, turunkan gt, tukar A[i] dengan A[gt], jangan majukan i karena nilai yang datang belum diperiksa. Jika sama, naikkan i. Interval belum diperiksa menyusut satu, sehingga berhenti. Lalu urutkan [lo,lt) dan [gt,hi), tanpa mengurutkan ulang blok setara.
+
+Contoh A=[4,1,4,6,2], pivot4. Hasil partition boleh [1,2,4,4,6] atau permutasi lain dengan kelompok benar. Jika seluruh elemen sama, partition selesai linear dan kedua rekursi kosong.
+
+Dengan pivot minimum/maksimum terus-menerus pada n elemen berbeda, satu submasalah berukuran n−1 dan lainnya kosong. Maka $T(n)=T(n-1)+\Theta(n)=\Theta(n^2)$. Jika pembagian seimbang, $\Theta(n\log n)$. Pivot acak uniform independen tiap rekursi memberi expected $\Theta(n\log n)$ untuk input berbeda pada model biasa; worst-case tetap kuadrat. Ekspektasi atas pilihan pivot bukan jaminan setiap eksekusi.
+
+Quicksort in-place biasa tidak stabil karena pertukaran jauh. Stack rekursi dapat tumbuh linear pada pembagian buruk; memilih rekursi pada bagian lebih kecil dan mengulang bagian lebih besar dapat membatasi stack logaritmik, tetapi tidak menghilangkan worst-case waktu kuadrat. Contoh kode berikut hanya untuk input terbatas; ia bukan quicksort produksi dengan bounded stack.
+
+#### CSP09.05 — Dynamic array, amortized growth dan allocation
+
+Dynamic array adalah sequence dengan buffer berkapasitas lebih besar atau sama dengan panjang logis. Invariant:
+
+```math
+0\leq \text{len}\leq\text{cap}.
+```
+
+Jika len<cap, append menulis satu elemen, menaikkan len. Jika penuh, tumbuhkan kapasitas, salin/pertahankan elemen lama dan baru menulis. Pertumbuhan geometrik, misalnya penggandaan 1,2,4,8,..., memberi biaya amortisasi konstan untuk append.
+
+**Amortisasi** mengalokasikan biaya operasi mahal ke rangkaian operasi, bukan rata-rata probabilistik. Dengan kapasitas awal satu, sebelum N append, total elemen lama yang perlu disalin dalam realokasi yang memindah semua elemen paling banyak 1+2+4+...<2N. Ditambah N penulisan baru, total O(N). Satu append tetap bisa O(N) jika tepat terjadi growth; jangan mengklaim batas latency setiap append konstan.
+
+Dalam C, gunakan size_t untuk hitungan. Sebelum mengalikan kapasitas dengan sizeof elemen, cek terhadap SIZE_MAX/sizeof elemen. Sebelum menggandakan, cek cap terhadap SIZE_MAX/2. Jangan meminta realloc dengan ukuran nol sebagai pengganti free; kontraknya berbeda lintas versi C.
+
+Jika realloc buffer nonnol gagal, pointer lama dan datanya tetap sah. Simpan hasil realloc dalam pointer sementara, baru commit pointer/cap jika berhasil. Jika sukses, pointer/alias lama ke storage tidak boleh dipakai lagi, meskipun alamat tampak sama. Elemen di luar len yang belum ditulis tidak boleh dibaca sebagai data terinisialisasi.
+
+Pop di belakang dapat O(1) jika tidak langsung menyusutkan buffer. Untuk mengurangi ruang, shrink saat len jauh lebih kecil dari cap (misalnya len≤cap/4, kemudian cap dibagi dua), bukan saat baru ada satu ruang kosong. Ambang terpisah mencegah append-pop bergantian selalu memicu realokasi.
+
+##### Program verifikasi C17
+
+Program mandiri berikut menguji batas pencarian, tiga jenis pengurutan serta quicksort, konservasi multiset melalui pembanding referensi, dan append dynamic array. Comparator referensi menghindari pengurangan signed. Kode tidak mengakses jaringan atau file eksternal.
+
+<!-- c17-test: csp09-search-sort-vector -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <limits.h>
+
+static size_t linear_first(const int *a,size_t n,int k) {
+    for(size_t i=0;i<n;++i) if(a[i]==k) return i;
+    return n;
+}
+static size_t bound(const int *a,size_t n,int k,bool upper) {
+    size_t lo=0,hi=n;
+    while(lo<hi) {
+        size_t m=lo+(hi-lo)/2;
+        if(a[m]<k || (upper && a[m]==k)) lo=m+1;
+        else hi=m;
+    }
+    return lo;
+}
+static void swap(int *a,int *b){int t=*a;*a=*b;*b=t;}
+static void select_sort(int *a,size_t n) {
+    for(size_t i=0;i<n;++i) {
+        size_t m=i;
+        for(size_t j=i+1;j<n;++j) if(a[j]<a[m]) m=j;
+        swap(&a[i],&a[m]);
+    }
+}
+static void insertion(int *a,size_t n) {
+    for(size_t i=1;i<n;++i) {
+        int key=a[i];size_t j=i;
+        while(j>0 && a[j-1]>key) {a[j]=a[j-1];--j;}
+        a[j]=key;
+    }
+}
+static void merge(int *a,int *work,size_t lo,size_t hi) {
+    if(hi-lo<2) return;
+    size_t mid=lo+(hi-lo)/2;
+    merge(a,work,lo,mid);merge(a,work,mid,hi);
+    size_t i=lo,j=mid,k=lo;
+    while(i<mid && j<hi)
+        work[k++]=a[i]<=a[j]?a[i++]:a[j++];
+    while(i<mid) work[k++]=a[i++];
+    while(j<hi) work[k++]=a[j++];
+    for(k=lo;k<hi;++k) a[k]=work[k];
+}
+static void quick(int *a,size_t lo,size_t hi) {
+    if(hi-lo<2) return;
+    int pivot=a[lo+(hi-lo)/2];
+    size_t lt=lo,i=lo,gt=hi;
+    while(i<gt) {
+        if(a[i]<pivot) {swap(&a[lt],&a[i]);++lt;++i;}
+        else if(a[i]>pivot) {--gt;swap(&a[i],&a[gt]);}
+        else ++i;
+    }
+    quick(a,lo,lt);quick(a,gt,hi);
+}
+static int cmp(const void *p,const void *q) {
+    int a=*(const int *)p,b=*(const int *)q;
+    return (a>b)-(a<b);
+}
+typedef struct {int *data;size_t len,cap;} Vec;
+static bool push(Vec *v,int x) {
+    if(v->len==v->cap) {
+        if(v->cap>SIZE_MAX/2) return false;
+        size_t c=v->cap?v->cap*2:1;
+        if(c>SIZE_MAX/sizeof *v->data) return false;
+        int *p=realloc(v->data,c*sizeof *v->data);
+        if(!p) return false;
+        v->data=p;v->cap=c;
+    }
+    v->data[v->len++]=x;
+    return true;
+}
+int main(void) {
+    int a[]={1,3,3,3,6};
+    assert(linear_first(a,5,3)==1);
+    assert(linear_first(NULL,0,3)==0);
+    assert(bound(a,5,3,false)==1);
+    assert(bound(a,5,3,true)==4);
+    assert(bound(a,5,4,false)==4);
+    assert(bound(a,5,9,false)==5);
+    assert(bound(NULL,0,42,true)==0);
+    for(unsigned code=0;code<243;++code) {
+        int x[5],ref[5],w[5];
+        unsigned z=code;
+        for(size_t i=0;i<5;++i){x[i]=(int)(z%3)-1;z/=3;}
+        memcpy(ref,x,sizeof ref);qsort(ref,5,sizeof(int),cmp);
+        int s[5],t[5],u[5],v[5];
+        memcpy(s,x,sizeof s);memcpy(t,x,sizeof t);
+        memcpy(u,x,sizeof u);memcpy(v,x,sizeof v);
+        select_sort(s,5);insertion(t,5);merge(u,w,0,5);quick(v,0,5);
+        for(size_t i=0;i<5;++i)
+            assert(s[i]==ref[i] && t[i]==ref[i] &&
+                   u[i]==ref[i] && v[i]==ref[i]);
+    }
+    int edge[]={INT_MAX,0,INT_MIN,INT_MAX};
+    quick(edge,0,4);
+    assert(edge[0]==INT_MIN && edge[3]==INT_MAX);
+    select_sort(NULL,0);insertion(NULL,0);
+    merge(NULL,NULL,0,0);quick(NULL,0,0);
+    Vec v={NULL,0,0};
+    for(int i=0;i<100;++i) if(!push(&v,i)){free(v.data);return EXIT_FAILURE;}
+    assert(v.len==100 && v.cap>=100);
+    for(size_t i=0;i<v.len;++i) assert(v.data[i]==(int)i);
+    free(v.data);
+    return EXIT_SUCCESS;
+}
+```
+
+Input kosong menerima pointer NULL hanya untuk fungsi buatan kita yang tidak mengakses elemen. Jangan menganggap aturan itu otomatis berlaku untuk setiap fungsi pustaka C. Program ini menguji semua 243 urutan panjang lima dengan elemen −1,0,1, sehingga duplikasi dan urutan terbalik tercakup; menguji ekstrem integer dan pertumbuhan buffer. Alasan invariant dan kompleksitas tetap diperlukan melampaui enumerasi terbatas.
+
+#### Latihan berjenjang
+
+**1.** Bedakan spesifikasi masalah dan algoritma.
+
+**2.** Apa invariant pencarian linear pertama?
+
+**3.** Apa kondisi terminasi pencarian linear?
+
+**4.** Loop memeriksa setiap elemen n satu kali. Worst-case kompleksitas?
+
+**5.** Dua loop bersarang masing-masing n, kerja tetap di dalam. Kompleksitas?
+
+**6.** Apakah Big-O(n²) selalu berarti tepat n² operasi?
+
+**7.** Contoh struktur berbeda dengan ADT sequence sama?
+
+**8.** Linear first untuk [4,2,4], target4. Hasil?
+
+**9.** Untuk array sama, target9. Hasil sentinel?
+
+**10.** Linear first array kosong. Indeks keluaran?
+
+**11.** A=[1,2,2,5], lower(2) dan upper(2)?
+
+**12.** Pada 11, lower(3) dan upper(3)?
+
+**13.** Pada 11, lower(0) dan upper(9)?
+
+**14.** Mengapa binary search perlu array terurut?
+
+**15.** lo=6,hi=13. Midpoint dengan formula aman?
+
+**16.** Apakah bsearch C17 menjamin kecocokan pertama?
+
+**17.** Selection sort n=6, jumlah perbandingan?
+
+**18.** Selection sort [3,1,2] setelah iterasi pertama?
+
+**19.** Apakah selection swap biasa stabil?
+
+**20.** Insertion sort [4,1,3] setelah menyisipkan 1 dan 3?
+
+**21.** Berapa inversi [3,2,1]?
+
+**22.** Pada 21, berapa shift insertion?
+
+**23.** Worst dan best-case insertion sort?
+
+**24.** Merge [1,4,7] dan [2,4,8] dengan tie kiri dahulu. Hasil?
+
+**25.** Mengapa merge tie kiri menjaga stabilitas?
+
+**26.** Kompleksitas waktu merge sort biasa?
+
+**27.** Ruang buffer merge sort klasik?
+
+**28.** Apa dua syarat keluaran pengurutan benar?
+
+**29.** Apakah qsort wajib memakai quicksort?
+
+**30.** Mengapa comparator x-y berbahaya?
+
+**31.** Three-way partition pivot4 pada [4,2,6,4,1]. Sebutkan kelompok.
+
+**32.** Mengapa indeks i tidak naik ketika menukar elemen >pivot ke suffix belum diproses?
+
+**33.** Jika semua elemen sama, apakah three-way partition harus rekursi pada blok sama?
+
+**34.** Worst-case quicksort pivot min tiap langkah?
+
+**35.** Expected O(n log n) pivot acak berarti setiap eksekusi pasti log-linear?
+
+**36.** Vector len=3,cap=4, append sekali. Len/cap akhir?
+
+**37.** Pada 36 setelah append kedua dengan doubling. Len/cap?
+
+**38.** Growth 1,2,4,8, hingga cap8. Berapa total elemen lama yang tersalin pada growth sebelum cap8?
+
+**39.** Jika realloc gagal, apa akibat pada pointer lama dan data?
+
+**40.** Mengapa alias lama tidak boleh dipakai setelah realloc sukses?
+
+#### Kunci latihan
+
+**1.** Spesifikasi menentukan hasil benar dan domain; algoritma menentukan langkah yang menghasilkan hasil itu.
+
+**2.** Sebelum indeks i, semua indeks lebih kecil telah diperiksa dan tidak cocok.
+
+**3.** Ketika ditemukan atau i mencapai n; jumlah elemen tersisa terus turun.
+
+**4.** Θ(n).
+
+**5.** Θ(n²).
+
+**6.** Tidak, batas atas asimtotik, bukan jumlah operasi eksak.
+
+**7.** Array dinamis dan linked list.
+
+**8.** 0.
+
+**9.** 3.
+
+**10.** 0=n.
+
+**11.** 1 dan3.
+
+**12.** Keduanya3.
+
+**13.** 0 dan4.
+
+**14.** Perbandingan midpoint mengizinkan membuang setengah hanya jika urutannya dijamin.
+
+**15.** $6+\lfloor(13-6)/2\rfloor=9$.
+
+**16.** Tidak; kecocokan mana dari duplikat tidak ditentukan.
+
+**17.** $6(5)/2=15$.
+
+**18.** [1,3,2].
+
+**19.** Tidak secara umum; swap jauh dapat membalik record key sama.
+
+**20.** [1,4,3], kemudian [1,3,4].
+
+**21.** 3.
+
+**22.** 3.
+
+**23.** Worst Θ(n²), best Θ(n).
+
+**24.** [1,2,4,4,7,8].
+
+**25.** Record setara di kiri semula mendahului record setara kanan dan dikeluarkan lebih dulu.
+
+**26.** Θ(n log n).
+
+**27.** O(n) buffer, ditambah O(log n) stack rekursi standar.
+
+**28.** Terurut dan permutasi (multiset terpelihara).
+
+**29.** Tidak; nama fungsi bukan kontrak algoritma.
+
+**30.** Pengurangan signed dapat overflow. Gunakan perbandingan tanda tanpa pengurangan besar.
+
+**31.** Kecil {2,1}; sama {4,4}; besar {6}. Urutan dalam kelompok tidak harus tetap.
+
+**32.** Nilai yang baru datang dari suffix belum diperiksa; harus tetap di posisi i sampai diproses.
+
+**33.** Tidak, kedua kelompok kecil/besar kosong.
+
+**34.** Θ(n²).
+
+**35.** Tidak, ekspektasi atas pilihan acak; realisasi buruk tetap mungkin.
+
+**36.** len4,cap4.
+
+**37.** len5,cap8.
+
+**38.** $1+2+4=7$.
+
+**39.** Untuk ukuran permintaan positif, pointer lama masih sah dan data dipertahankan; jangan menimpanya dengan NULL.
+
+**40.** Objek lama berakhir masa hidup pada keberhasilan realloc; pointer storage baru harus dipakai, walaupun alamat numerik tampak sama.
+
+#### Evaluasi mandiri
+
+**E1.** Untuk pencarian pertama k dalam array, beri invariant, postcondition jika ditemukan dan tidak ditemukan, serta alasan terminasi.
+
+**E2.** A=[0,2,2,2,7,8], lacak interval lower(2), lalu hitung upper(2).
+
+**E3.** Data unsorted panjang n, dilakukan q query equality; bandingkan biaya model pencarian linear seluruhnya vs sort merge di awal kemudian binary search.
+
+**E4.** Selection sort [5,1,4,2] lacak setiap iterasi dan hitung perbandingan.
+
+**E5.** Insertion sort [5,1,4,2] hitung jumlah shift melalui inversi.
+
+**E6.** Mengapa merge sort membutuhkan permutasi dan stabilitas sebagai properti berbeda? Beri contoh.
+
+**E7.** Jelaskan invariant dan penurunan interval yang belum diproses pada three-way partition.
+
+**E8.** Quicksort dengan pivot maksimum setiap langkah pada n=5 key berbeda. Tulis ukuran submasalah, jumlah perbandingan terhadap pivot jika partition membandingkan tiap elemen lain sekali, dan orde umum.
+
+**E9.** Vector mulai cap1, tambahkan sembilan elemen. Berapa cap akhir, total elemen lama yang dipindahkan saat growth, dan mengapa amortized O(1)?
+
+**E10.** Susun kontrak push saat allocation failure, overflow ukuran, dan success. Jelaskan tes yang dapat membedakan kehilangan data vs urutan benar.
+
+#### Pembahasan evaluasi
+
+**E1.** Invariant: sebelum indeks i, semua posisi lebih kecil tidak cocok. Jika A[i]=k, i adalah indeks pertama. Ketika i=n, seluruh array telah diperiksa tanpa cocok; kembalikan n. Tiap iterasi tanpa return mengurangi n−i, yang nonnegatif.
+
+**E2.** Awal [0,6), mid3 nilai2, hi3. [0,3), mid1 nilai2, hi1. [0,1), mid0 nilai0, lo1. Berhenti lower=1. Upper menggunakan kondisi ≤k: [0,6) mid3→lo4; [4,6) mid5 nilai8→hi5; [4,5) mid4 nilai7→hi4; selesai4. Tiga kecocokan.
+
+**E3.** Linear biaya worst O(qn). Merge awal O(n log n), kemudian O(q log n), dengan biaya buffer tambahan. Untuk q kecil, sort awal bisa lebih mahal; jika urutan input harus dipertahankan perlu representasi tambahan.
+
+**E4.** [1,5,4,2] lalu [1,2,4,5] dan tetap [1,2,4,5]. Perbandingan $3+2+1=6$.
+
+**E5.** 5 menginversi 1,4,2; 4 menginversi 2. Total 4 shift. Trace [1,5,4,2]→[1,4,5,2]→[1,2,4,5].
+
+**E6.** Permutasi menjaga semua record dan duplikat. Stabilitas memastikan urutan relatif record dengan key sama. [2a,2b,1]→[1,2b,2a] permutasi terurut, tetapi tidak stabil.
+
+**E7.** Prefix <p, zona sama p, interval belum diproses, suffix >p. Setiap langkah memperpanjang kawasan yang diklasifikasi satu elemen dan mengurangi gt−i satu. Pertukaran menjaga multiset; setelah i=gt seluruh elemen diklasifikasi. Rekursi hanya untuk kelompok ketat kecil/besar.
+
+**E8.** Ukuran sisi nonkosong 4,3,2,1,0. Perbandingan 4+3+2+1=10. Secara umum n(n−1)/2, Θ(n²). Ini model partition yang menghitung sekali tiap elemen selain pivot, tidak menyatakan kode three-way melakukan jumlah comparator yang sama.
+
+**E9.** Growth 1→2→4→8→16. Total elemen lama $1+2+4+8=15$, cap16. Secara umum deret geometrik pemindahan <2N, ditambah N penulisan, total O(N), amortized O(1) per append.
+
+**E10.** Pada overflow atau gagal alokasi, len,cap,pointer dan seluruh data lama tidak berubah. Pada sukses, len bertambah satu, data lama tetap berurutan, elemen baru di akhir, cap≥len. Uji pertumbuhan melintasi kapasitas, seluruh prefix dan elemen akhir; uji failure injection terpisah bila ingin menjamin jalur allocator gagal. Cek hanya bahwa hasil terurut tidak memverifikasi semua elemen lama dipertahankan.
+
+#### Sumber
+
+K37 MIT 6.006 Spring 2020, actual [L1 pp1–4](https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf), [L2 pp1–4](https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf), [L3 pp1–5](https://www.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6d1ae5278d02bbecb5c4428928b24194_MIT6_006S20_lec3.pdf), untuk spesifikasi, Word-RAM, ADT, growth amortized dan sorting. Tambahan [MIT 6.046J Spring 2015 L6 pp3–6](https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/cb55cb123a557eed0738a1187a452c24_MIT6_046JS15_lec06.pdf) untuk partition tiga kelompok dan analisis pivot. Tidak mengklaim membaca CLRS lengkap.
+
+K23 [WG14 N3096 working draft April 2023](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf) §§7.24.3.6–7 dan 7.24.5.1–2, malloc/realloc dan bsearch/qsort. Ini draft C23, bukan teks normatif final C17; kode menggunakan subset C17 dan menghindari realloc ukuran nol yang berbeda lintas versi. Program, bukti loop, latihan dan kunci original. Pengujian compiler pada CI menjadi gerbang terpisah dari pembuktian dan rancangan test.
+
+### Bab 9.1 B — Struktur data dan algoritma graf
+
+#### CSP09.06 — Linked list, stack dan queue
+
+**Linked list** menyimpan node dengan data dan pointer ke node berikutnya. Node tidak harus bersebelahan di memori. Sebuah singly linked list mempunyai head yang menunjuk node pertama atau NULL bila kosong.
+
+Sisipkan node baru di depan: alokasikan node, isi data, set new.next=head lama, lalu ubah head. Biaya operasi link O(1), dengan asumsi biaya allocator dipisahkan. Jika alokasi gagal, head dan struktur lama harus tidak berubah.
+
+Hapus node depan: simpan nilai, simpan pointer ke node berikutnya, pindahkan head, kemudian free node lama. Jangan membaca next setelah free. Pada list kosong, pop harus mengembalikan status gagal tanpa dereference NULL.
+
+Akses ke indeks i memerlukan traversal dari head, O(i+1); tidak ada random access seperti array. Sisip/hapus setelah node yang sudah diketahui dapat O(1), tetapi mencari node itu sendiri bisa O(n). Jika list menyimpan tail, append dapat O(1); deleting tail pada singly linked list masih dapat membutuhkan predecessor. Doubly linked list menambah pointer prev, mengurangi biaya unlink node yang sudah diketahui tetapi memerlukan invariant dua arah.
+
+**Stack** adalah ADT LIFO (last in first out): push, pop dan peek pada satu ujung. **Queue** adalah ADT FIFO (first in first out): enqueue di belakang, dequeue di depan. Keduanya dapat diimplementasikan dengan list atau array.
+
+Queue array melingkar menggunakan buffer cap, head dan len. Posisi tail logis $(head+len)\bmod cap$ bila cap positif. Dalam C perlu mencegah overflow pada penjumlahan sebelum modulo untuk ukuran ekstrem; dapat memecah operasi berdasarkan sisa ruang atau menggunakan invariant batas yang memastikan penjumlahan representabel. Saat kosong len=0; saat penuh len=cap. Head==tail saja tidak dapat membedakan keduanya tanpa metadata tambahan.
+
+Invariant linked queue: kosong jika dan hanya jika head dan tail NULL; tail.next NULL; traversal dari head mencapai tail. Saat dequeue satu-satunya node, set head dan tail NULL. Jika lupa tail, append berikutnya dapat dereference pointer yang sudah dibebaskan.
+
+#### CSP09.07 — Hash table, collision dan load factor
+
+Hash table memetakan key ke indeks bucket memakai fungsi hash. **Collision** terjadi jika key berbeda memiliki indeks sama. Bila domain key lebih besar dari banyak bucket, pigeonhole menjamin collision mungkin.
+
+Dalam **separate chaining**, setiap bucket merupakan kumpulan node. Lookup menghitung indeks, lalu membandingkan key aktual sepanjang chain. Kesamaan hash tidak berarti key sama. **Load factor** $\alpha=n/m$ adalah banyak key dibandingkan jumlah bucket.
+
+Jika setiap pasangan key berbeda bertabrakan dengan probabilitas paling banyak 1/m di bawah pemilihan hash acak universal, ekspektasi banyak key lain yang bertabrakan dengan key tetap paling banyak $(n-1)/m$ melalui linearitas indikator. Panjang chain yang diharapkan paling banyak $1+(n-1)/m$. Dengan load factor dibatasi konstan, lookup expected O(1) pada model pembandingan key konstan. Worst-case tetap O(n), misalnya semua key masuk bucket sama.
+
+Pada **open addressing**, seluruh key disimpan dalam slot table. Linear probing memeriksa slot h(k), (h(k)+1) mod m, dan seterusnya. Untuk terminasi, batasi paling banyak m probe, bahkan ketika table penuh. Bila ditemukan slot yang belum pernah dipakai, pencarian boleh berhenti karena key tidak berada lebih jauh dalam probe chain yang sah.
+
+Penghapusan membutuhkan tombstone, yaitu penanda slot pernah ditempati tetapi dihapus. Jika langsung dijadikan never-used, pencarian key yang dulu mengalami collision dapat berhenti prematur. Lookup melewati tombstone; insert dapat mengingat tombstone pertama tetapi harus meneruskan pengecekan duplikat sampai ditemukan key sama, slot never-used, atau satu putaran selesai.
+
+Open addressing membatasi live key di bawah kapasitas dan performanya memburuk jika α atau tombstone mendekati penuh. Rehash membuat table baru, menginsert ulang key aktif berdasarkan kapasitas baru; tidak cukup menyalin bucket mentah. Jika rehash gagal alokasi, table lama harus tetap benar.
+
+Untuk signed integer k, operator remainder C dapat negatif. Gunakan desain hash yang menyatakan bagaimana bilangan negative dipetakan (misalnya konversi unsigned yang terdefinisi lalu modulo m); jangan menggunakan hasil remainder negatif sebagai indeks. Modulo m memerlukan m>0.
+
+#### CSP09.08 — Binary search tree, heap dan priority queue
+
+**Tree** berakar memuat node dengan hubungan induk dan anak tanpa siklus. Pada binary tree, setiap node mempunyai maksimal dua anak. **Binary search tree** (BST) tambahan invariant: semua key subtree kiri lebih kecil dari node, dan semua key subtree kanan lebih besar, untuk model key unik.
+
+Pencarian membandingkan target dengan node; turun kiri atau kanan sesuai urutan. Waktu O(h+1) untuk tinggi h dihitung dalam edge. Traversal inorder (kiri, node, kanan) memberi urutan key naik melalui induksi atas subtree.
+
+Insert mencari posisi NULL yang tepat, alokasikan node sebelum mengubah link. Delete memiliki tiga kasus: daun, satu anak, atau dua anak. Jika dua anak, ambil successor (minimum subtree kanan), salin atau pindahkan key/payload sesuai kontrak, lalu hapus node successor yang memiliki paling banyak satu anak. Jika pointer terhadap identitas node diberikan ke luar struktur, menukar key bukan otomatis sah; kontrak identitas harus dipertimbangkan.
+
+BST tanpa balancing dapat merosot menjadi rantai bila key dimasukkan terurut. O(h)=O(n), bukan selalu O(log n). AVL tree menjaga perbedaan tinggi anak maksimal satu melalui rotasi sambil mempertahankan inorder. Detail kode balancing bukan prasyarat contoh BST sederhana di sini, namun jaminan kompleksitas membutuhkan invariant tambahan.
+
+**Priority queue** melayani elemen menurut prioritas, bukan FIFO. Heap biner adalah implementasi efisien. Min-heap menjaga $A[parent]\leq A[child]$ dalam pohon lengkap. Susun pohon dalam array zero-based:
+
+```math
+\text{parent}(i)=\left\lfloor\frac{i-1}{2}\right\rfloor\quad(i>0),\quad
+\text{left}(i)=2i+1,\quad
+\text{right}(i)=2i+2.
+```
+
+Hitung anak hanya jika indeks dapat direpresentasikan dan lebih kecil dari len. Untuk sift-down kita dapat memakai kondisi i<len/2 agar anak kiri pasti ada dan perkalian 2i+1 aman dalam size_t.
+
+Insert di akhir, sift-up selama parent lebih besar. Hapus minimum: ambil root, pindahkan elemen akhir ke root, kurangi len, sift-down dengan anak lebih kecil sampai invariant pulih. Akses minimum O(1) dengan heap tak kosong; insert/delete min O(log n) di luar biaya realokasi. Build heap bottom-up dari node internal terakhir ke root memerlukan O(n): biaya per node dibatasi tingginya, dan banyak node tinggi h turun geometrik. Heap tidak merupakan array terurut penuh.
+
+#### CSP09.09 — Graph representation, BFS dan DFS
+
+Graf G=(V,E) berisi simpul dan sisi; graf berarah membedakan asal/tujuan sisi. **Adjacency matrix** memakai tabel |V|×|V|. Uji keberadaan sisi O(1), tetapi menyimpan O(V²) dan memindai tetangga satu simpul O(V). **Adjacency list** menyimpan daftar tetangga; total O(V+E) untuk graf berarah, atau dua entri per edge tak berarah biasa.
+
+**BFS** (breadth-first search) menjelajah per lapisan jarak jumlah edge dari sumber. Gunakan queue; tandai saat enqueue, bukan baru saat dequeue agar vertex tidak dimasukkan berkali-kali. Mula-mula jarak sumber nol, vertex lain unknown. Ketika mengeluarkan u, setiap v belum terlihat menerima distance[u]+1 dan parent u.
+
+Bukti: queue memproses vertex dalam urutan jarak nonmenurun. Ketika v pertama dilihat dari u, lintasan itu mempunyai satu edge tambahan. Jika ada lintasan lebih pendek, predecessor pada lintasan tersebut sudah diproses terlebih dahulu, kontradiksi. BFS memberi shortest path untuk graf tak berbobot atau semua edge berbiaya sama positif, bukan bobot arbitrer.
+
+**DFS** (depth-first search) mengikuti satu cabang sampai habis, kemudian kembali. Bisa rekursif atau stack eksplisit. Tandai visited sebelum menuruni tetangga agar cycle tidak menyebabkan rekursi tak berhingga. DFS memberi reachability dan informasi struktur; jalur DFS pertama tidak otomatis terpendek.
+
+Pada adjacency list, kedua traversal O(V+E) dengan enumerasi setiap vertex dan edge relevan; pada matrix, O(V²) pada graf yang seluruh vertex tercapai. Rekursi DFS dapat memakai stack O(V) dan stack fisik terbatas, maka untuk graf besar pertimbangkan stack eksplisit.
+
+#### CSP09.10 — Shortest path, topological sort dan complexity
+
+**Topological sort** adalah pengurutan vertex graf berarah acyclic (DAG) supaya setiap edge u→v menempatkan u sebelum v.
+
+Kahn's algorithm menghitung indegree (jumlah edge masuk), enqueue semua vertex indegree nol, lalu berulang mengeluarkan satu vertex dan menghapus secara logis edge keluar dengan menurunkan indegree tetangga. Invariant: indegree tersisa menghitung edge dari vertex belum dihapus. Ketika indegree v menjadi nol, v aman diproses. Jika output kurang dari |V| setelah queue habis, terdapat cycle dalam subgraf tersisa: setiap simpul tersisa memiliki pendahulu tersisa, mengikuti pendahulu berulang pasti menemui simpul yang sama. O(V+E) dengan adjacency list. DFS alternatif memakai tiga warna white/gray/black, mendeteksi back edge ke gray dan membalik urutan selesai jika tidak ada cycle.
+
+Shortest path berbobot memakai **relaxation**: d[v] diganti d[u]+w(u,v) jika usulan lebih kecil dan d[u] terdefinisi. Invariant: setiap d finite adalah panjang lintasan nyata, sehingga tidak kurang dari optimum. Jangan menambahkan INF sentinel dengan bobot; cek reachable dan overflow sebelum operasi penjumlahan.
+
+- Pada DAG, proses topological order, relax setiap edge satu kali. Edge negatif boleh: semua pendahulu vertex sudah final, O(V+E).
+- Dijkstra untuk bobot nonnegatif: pilih vertex belum final dengan d terkecil, tetapkan final, relax edge keluar. Mengapa benar? Bila lintasan lebih pendek ke u ada, simpul pertama yang belum final pada lintasan mempunyai estimasi paling banyak panjang prefix lintasan itu karena predecessor sudah final. Bobot nonnegatif membuat prefix tidak melebihi total; u yang dipilih minimal tidak bisa lebih besar dari jarak sebenarnya. Invariant relaxation memberi batas lawan, jadi sama. Dengan matrix atau array min scan, O(V²) untuk graf sederhana. Dengan adjacency list dan indexed binary min-heap, O((V+E)log V).
+- Bellman–Ford menerima bobot negatif: lakukan hingga |V|−1 ronde relaxation. Bila memakai salinan d ronde sebelumnya, setelah k ronde d adalah lintasan optimal dengan paling banyak k edge (induksi). Tanpa cycle negatif yang dapat mencapai v, lintasan terpendek finite memiliki versi sederhana, maksimal |V|−1 edge. Jika masih ada penurunan pada ronde |V|, ada cycle negatif yang reachable dari sumber dan dapat memengaruhi vertex terkait; vertex lain yang tidak reachable dari cycle masih bisa memiliki jarak finite. O(VE+V) untuk implementasi edge-list in-place lazim (inisialisasi termasuk). Jangan menyebut semua jarak −∞ hanya karena ada cycle negatif di komponen lain.
+
+Contoh edge s→a bobot4, s→b bobot1, b→a bobot2, a→t bobot1, b→t bobot7. Dijkstra memfinalisasi s,b,a,t dengan jarak 0,1,3,4. BFS memilih s→a→t atau s→b→t sama-sama dua edge tetapi bobot 5 atau8, bukan jarak berbobot optimal.
+
+#### CSP09.11 — Algorithm selection, testing dan error contract
+
+Pilihan algoritma mengikuti operasi dan data. Jika mayoritas lookup key dan tidak perlu urutan, hash table cocok pada asumsi distribusi dan kapasitas. Jika butuh range query, sorted array atau balanced BST menyediakan urutan. Jika sering menghapus minimum, heap sesuai. Jika graf dense berukuran cukup kecil, matrix dapat memberi akses edge sederhana; graf sparse biasanya adjacency list menghemat storage.
+
+**Error contract** adalah aturan kegagalan: input tidak valid, kapasitas penuh, key tidak ada, allocation failure atau overflow. Bedakan sentinel yang tidak bertabrakan dengan nilai legal dari kode status terpisah. Misalnya pop boolean plus out parameter, agar semua int legal bisa dikembalikan tanpa reserved value.
+
+Test yang bermakna memeriksa hasil dan invariant: kosong, satu elemen, duplikat, benturan hash, tombstone, kapasitas penuh, graf disconnected, cycle, bobot negatif (ditolak Dijkstra), dan jarak yang melampaui representasi. Test finite bukan bukti seluruh domain; kombinasi bukti invariant, validasi masukan dan pengujian membantu menemukan ketidaksesuaian implementasi.
+
+##### Program C17 verifikasi mandiri
+
+Contoh memakai kapasitas tetap kecil agar seluruh batas eksplisit. Hash set open addressing mendukung key integer nonnegatif, tombstone dan duplicate rejection; queue melingkar, min-heap, BFS/Dijkstra matrix dan topological sort. Struktur tetap tidak menggunakan pengalokasian node produksi; contoh linked list dibahas melalui invariant sebelumnya.
+
+<!-- c17-test: csp09-structures-graph -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <limits.h>
+#include <stdlib.h>
+enum { CAP=8, V=5, INF=INT_MAX };
+typedef struct { int a[CAP]; size_t head,len; } Queue;
+static bool enqueue(Queue *q,int x) {
+    if(q->len==CAP) return false;
+    q->a[(q->head+q->len)%CAP]=x;++q->len;return true;
+}
+static bool dequeue(Queue *q,int *out) {
+    if(q->len==0) return false;
+    *out=q->a[q->head];q->head=(q->head+1)%CAP;--q->len;return true;
+}
+typedef struct {int a[CAP];size_t n;} Heap;
+static void swap_int(int *a,int *b){int t=*a;*a=*b;*b=t;}
+static bool insert_heap(Heap *h,int x) {
+    if(h->n==CAP)return false;
+    size_t i=h->n++;h->a[i]=x;
+    while(i>0){size_t p=(i-1)/2;if(h->a[p]<=h->a[i])break;
+        swap_int(&h->a[p],&h->a[i]);i=p;}
+    return true;
+}
+static bool min_pop(Heap *h,int *out) {
+    if(h->n==0)return false;
+    *out=h->a[0];--h->n;
+    if(h->n==0)return true;
+    h->a[0]=h->a[h->n];size_t i=0;
+    while(i<h->n/2){
+        size_t c=2*i+1;
+        if(c+1<h->n && h->a[c+1]<h->a[c])++c;
+        if(h->a[i]<=h->a[c])break;
+        swap_int(&h->a[i],&h->a[c]);i=c;
+    }
+    return true;
+}
+typedef struct {int key[CAP];unsigned state[CAP];} Set;
+static size_t get_index(const Set *s,int k) {
+    if(k<0)return CAP;
+    size_t h=(size_t)k%CAP;
+    for(size_t j=0;j<CAP;++j){
+        size_t i=(h+j)%CAP;
+        if(s->state[i]==0)return CAP;
+        if(s->state[i]==1 && s->key[i]==k)return i;
+    } return CAP;
+}
+static bool insert_key(Set *s,int k) {
+    if(k<0)return false;
+    size_t h=(size_t)k%CAP,first=CAP;
+    for(size_t j=0;j<CAP;++j){
+        size_t i=(h+j)%CAP;
+        if(s->state[i]==1 && s->key[i]==k)return false;
+        if(s->state[i]!=1 && first==CAP)first=i;
+        if(s->state[i]==0)break;
+    }
+    if(first==CAP)return false;
+    s->key[first]=k;s->state[first]=1;return true;
+}
+static bool delete_key(Set *s,int k){
+    size_t i=get_index(s,k);
+    if(i==CAP)return false;
+    s->state[i]=2;return true;
+}
+/* w[u][v] == -1 means no edge; weights otherwise nonnegative. */
+static bool bfs(int w[V][V],int start,int d[V]) {
+    if(start<0||start>=V)return false;
+    Queue q={{0},0,0};
+    for(int i=0;i<V;++i)d[i]=-1;
+    d[start]=0;if(!enqueue(&q,start))return false;
+    int u;
+    while(dequeue(&q,&u)) for(int v=0;v<V;++v)
+        if(w[u][v]>=0 && d[v]==-1){
+            d[v]=d[u]+1;
+            if(!enqueue(&q,v))return false;
+        }
+    return true;
+}
+static bool dijkstra(int w[V][V],int start,int d[V]) {
+    if(start<0||start>=V)return false;
+    for(int i=0;i<V;++i)for(int j=0;j<V;++j)
+        if(w[i][j]<-1 || w[i][j]>INT_MAX/(V+1))return false;
+    bool used[V]={false};
+    for(int i=0;i<V;++i)d[i]=INF;
+    d[start]=0;
+    for(int round=0;round<V;++round){
+        int u=-1;
+        for(int v=0;v<V;++v)
+            if(!used[v] && (u==-1||d[v]<d[u]))u=v;
+        if(u==-1||d[u]==INF)break;
+        used[u]=true;
+        for(int v=0;v<V;++v)
+            if(!used[v] && w[u][v]>=0 &&
+                d[u]<=INT_MAX-w[u][v] && d[u]+w[u][v]<d[v])
+                d[v]=d[u]+w[u][v];
+    }
+    return true;
+}
+static bool topo(int w[V][V],int order[V]){
+    int deg[V]={0};Queue q={{0},0,0};
+    for(int u=0;u<V;++u)for(int v=0;v<V;++v)
+        if(w[u][v]>=0)++deg[v];
+    for(int v=0;v<V;++v)if(deg[v]==0 && !enqueue(&q,v))return false;
+    int n=0,u;
+    while(dequeue(&q,&u)){
+        order[n++]=u;
+        for(int v=0;v<V;++v)
+            if(w[u][v]>=0 && --deg[v]==0 && !enqueue(&q,v))return false;
+    }
+    return n==V;
+}
+int main(void){
+    int x;
+    Queue q={{0},0,0};
+    assert(!dequeue(&q,&x));
+    for(int i=0;i<CAP;++i)assert(enqueue(&q,i));
+    assert(!enqueue(&q,99));
+    for(int i=0;i<4;++i){assert(dequeue(&q,&x));assert(x==i);}
+    for(int i=8;i<12;++i)assert(enqueue(&q,i));
+    for(int i=4;i<12;++i){assert(dequeue(&q,&x));assert(x==i);}
+    Heap h={{0},0};
+    int input[]={5,1,9,1,-2,8,0,4};
+    int expected[]={-2,0,1,1,4,5,8,9};
+    for(size_t i=0;i<CAP;++i)assert(insert_heap(&h,input[i]));
+    assert(!insert_heap(&h,42));
+    for(size_t i=0;i<CAP;++i){assert(min_pop(&h,&x));assert(x==expected[i]);}
+    assert(!min_pop(&h,&x));
+    Set s={{0},{0}};
+    assert(insert_key(&s,1)&&insert_key(&s,9)&&insert_key(&s,17));
+    assert(delete_key(&s,1));assert(get_index(&s,17)!=CAP);
+    assert(!insert_key(&s,17));assert(insert_key(&s,25));
+    for(int k=2;k<7;++k)assert(insert_key(&s,k));
+    assert(!insert_key(&s,99));assert(get_index(&s,99)==CAP);
+    int w[V][V];for(int i=0;i<V;++i)for(int j=0;j<V;++j)w[i][j]=-1;
+    w[0][1]=4;w[0][2]=1;w[2][1]=2;w[1][3]=1;w[2][3]=7;
+    int d[V],order[V],pos[V];
+    assert(bfs(w,0,d));assert(d[3]==2 && d[4]==-1);
+    assert(dijkstra(w,0,d));assert(d[1]==3 && d[3]==4 && d[4]==INF);
+    assert(topo(w,order));
+    for(int i=0;i<V;++i)pos[order[i]]=i;
+    for(int u=0;u<V;++u)for(int v=0;v<V;++v)
+        if(w[u][v]>=0)assert(pos[u]<pos[v]);
+    w[3][0]=1;assert(!topo(w,order));
+    w[3][0]=-2;assert(!dijkstra(w,0,d));
+    return EXIT_SUCCESS;
+}
+```
+
+Sentinel -1 pada matrix berarti tidak ada sisi; bobot negatif tidak merupakan input sah kode Dijkstra. Nilai bobot dibatasi INT_MAX/(V+1) sehingga lintasan sederhana valid dapat ditampung; guard penjumlahan tetap disertakan. Tes topology memeriksa setiap edge, bukan hanya satu urutan yang diharapkan, dan menolak cycle.
+
+#### Latihan berjenjang
+
+**1.** Apa invariant head dan tail queue list kosong?
+
+**2.** Mengapa tail perlu direset saat node terakhir dihapus?
+
+**3.** Biaya membaca indeks i singly linked list?
+
+**4.** Biaya unlink node yang diketahui bersama predecessor?
+
+**5.** Jika alokasi node baru gagal, bagaimana kondisi list lama?
+
+**6.** Stack push1,push2,pop,push3,pop. Nilai pop?
+
+**7.** Queue enqueue1,enqueue2,dequeue,enqueue3,dequeue. Nilai keluar?
+
+**8.** Circular queue cap8,head6,len3. Indeks tail berikutnya?
+
+**9.** Mengapa head==tail tidak cukup membedakan penuh dan kosong?
+
+**10.** Hash h(k)=k mod5, key7,12,22. Bucket mana?
+
+**11.** Apa beda collision dan key equality?
+
+**12.** Table chains m=10,n=25. Load factor?
+
+**13.** Dengan universal hashing dan n=25,m=10, batas ekspektasi chain untuk key tetap?
+
+**14.** Apakah expected O(1) lookup menyatakan worst-case O(1)?
+
+**15.** Linear probing cap5, hash k mod5. Insert1,6,11. Slot mana?
+
+**16.** Pada 15, delete1. Mengapa slot1 tidak boleh diubah menjadi never-used?
+
+**17.** Apakah tombstone dapat langsung dianggap key yang cocok?
+
+**18.** Mengapa maksimum m probe perlu ditetapkan?
+
+**19.** Apa yang terjadi ketika rehash gagal alokasi?
+
+**20.** BST key7,3,9,1,5 diinsert urut itu. Beri inorder traversal.
+
+**21.** Pada 20, cari key5 melalui urutan node apa?
+
+**22.** Pada 20, delete7 dengan successor. Key baru root?
+
+**23.** Insert key1..n ke BST tanpa balancing. Tinggi edge?
+
+**24.** Apakah BST selalu memberi O(log n) search?
+
+**25.** Pada min-heap, apa syarat parent-child?
+
+**26.** Parent dari index7, anak kiri dan kanan index2?
+
+**27.** Min-heap [1,3,2,7,6]. Minimum?
+
+**28.** Insert0 pada heap 27 melalui sift-up. Tampilkan array akhir.
+
+**29.** Pada heap 27, delete min (pindahkan elemen akhir dan sift-down). Hasil?
+
+**30.** Kompleksitas insert, min, pop min heap dengan kapasitas cukup?
+
+**31.** Graf berarah V=100,E=120. Bandingkan orde ruang matrix dan list.
+
+**32.** BFS source s, edge s→a,s→b,a→t,b→t. Jarak t?
+
+**33.** Mengapa tandai visited pada enqueue BFS?
+
+**34.** Apakah DFS memberi jalur terpendek tak berbobot selalu?
+
+**35.** Jika cycle ada, bagaimana DFS mencegah rekursi tanpa akhir?
+
+**36.** DAG edge A→B,A→C,C→D,B→D. Berikan topological order.
+
+**37.** Jika tambahkan D→A, apakah topological order masih ada?
+
+**38.** Mengapa Dijkstra membutuhkan bobot nonnegatif?
+
+**39.** Algoritma shortest path untuk DAG dengan edge negatif?
+
+**40.** Mengapa INF sentinel tidak langsung dijumlah dengan bobot?
+
+#### Kunci latihan
+
+**1.** Head dan tail NULL jika dan hanya jika kosong.
+
+**2.** Supaya pointer tail tidak menggantung ke memori node yang sudah dibebaskan.
+
+**3.** O(i+1), worst O(n).
+
+**4.** O(1) untuk update link, di luar pencarian node/allocator.
+
+**5.** Tidak berubah.
+
+**6.** 2 kemudian 3.
+
+**7.** 1 kemudian 2.
+
+**8.** $(6+3)\bmod8=1$.
+
+**9.** Keduanya dapat memiliki head dan tail pada indeks sama. Perlu len, flag atau strategi slot cadangan.
+
+**10.** Bucket2 untuk semuanya.
+
+**11.** Collision berarti indeks/hash sama; key tetap bisa berbeda dan harus dibandingkan secara aktual.
+
+**12.** 2.5.
+
+**13.** $1+(25-1)/10=3.4$.
+
+**14.** Tidak, seluruh key bisa berada chain sama.
+
+**15.** Slot1,2,3.
+
+**16.** Lookup6 atau11 yang mulai slot1 akan berhenti prematur. Tombstone menandakan probe harus diteruskan.
+
+**17.** Tidak, tidak ada key aktif; bisa dianggap calon lokasi insert setelah memastikan tidak ada duplikat.
+
+**18.** Probe melingkar dapat tidak menemukan slot baru; batas m memastikan terminasi.
+
+**19.** Struktur lama harus tetap sah; jangan commit struktur baru yang gagal dibuat.
+
+**20.** 1,3,5,7,9.
+
+**21.** 7→3→5.
+
+**22.** 9, minimum subtree kanan.
+
+**23.** n−1 untuk n≥1.
+
+**24.** Tidak; perlu invariant balancing.
+
+**25.** Parent ≤ anak.
+
+**26.** Parent3, anak index2 adalah5 dan6.
+
+**27.** 1.
+
+**28.** Append0: [1,3,2,7,6,0], swap dengan index2: [1,3,0,7,6,2], swap root: [0,3,1,7,6,2].
+
+**29.** Root diganti6 lalu swap anak lebih kecil2, menghasilkan [2,3,6,7].
+
+**30.** O(log n),O(1),O(log n).
+
+**31.** O(V²) vs O(V+E). Dalam bentuk ini matrix 10000 entri; list sekitar 100 header simpul+120 entri sisi.
+
+**32.** 2 edge.
+
+**33.** Agar vertex yang ditemukan melalui beberapa tetangga tidak masuk queue berulang.
+
+**34.** Tidak, ia dapat menuruni lintasan panjang sebelum mengecek lintasan pendek.
+
+**35.** Tandai visited sebelum rekursi/menjelajahi tetangga.
+
+**36.** A,B,C,D (atau A,C,B,D).
+
+**37.** Tidak, cycle A→B→D→A.
+
+**38.** Bobot nonnegatif menjamin prefix lintasan tidak melebihi total akhir; edge negatif dapat memperbaiki jarak vertex yang sudah dianggap final.
+
+**39.** Relaxation menurut topological order.
+
+**40.** Sentinel berarti tidak terjangkau, bukan bilangan biasa; penjumlahan dapat overflow atau menghasilkan distance palsu.
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan operasi enqueue dan dequeue linked queue termasuk kasus satu node, kegagalan alokasi dan queue kosong.
+
+**E2.** Table open addressing kapasitas7, hash k mod7, linear probing. Insert2,9,16; hapus9. Tunjukkan probe lookup16 dan mengapa tombstone diperlukan.
+
+**E3.** Hash chaining dengan m=20,n=50 dan probabilitas collision antarkey ≤1/20. Derive batas expected panjang chain untuk key tetap.
+
+**E4.** BST dari insert 8,4,12,2,6,10,14. Cari inorder, search10, dan successor untuk delete8.
+
+**E5.** Min-heap array [2,5,4,8,9]. Lacak insert1 lalu pop min.
+
+**E6.** Graf s→a,s→b,a→c,b→c,c→t. Jelaskan BFS layer dan distance t, serta kompleksitas dengan adjacency list.
+
+**E7.** Graf berbobot s→a=4,s→b=1,b→a=2,a→t=1,b→t=7. Lacak Dijkstra distance final.
+
+**E8.** Berikan counterexample kecil Dijkstra jika bobot negatif diizinkan, tanpa cycle negatif.
+
+**E9.** Jelaskan bukti Kahn: output kurang dari |V| saat queue kosong menyatakan terdapat cycle.
+
+**E10.** Pilih struktur untuk fungsi lookup key unordered, range query terurut dinamis, dan repeatedly extract-min. Sertakan kompleksitas dan error contract yang relevan.
+
+#### Pembahasan evaluasi
+
+**E1.** Enqueue mengalokasikan node, mengisi nilai dan next=NULL, baru menghubungkannya ke tail lama atau head jika kosong. Jika allocator gagal, tidak mengubah head/tail. Dequeue kosong mengembalikan gagal. Dequeue sukses menyimpan nilai dan next, mengubah head, menghapus node lama; jika baru kosong set tail=NULL. Invariant kedua pointer dan rantai dipelihara.
+
+**E2.** Ketiga key hash 2. Slot2 menyimpan2,3 menyimpan9,4 menyimpan16. Hapus9 dengan tombstone slot3. Lookup16 memeriksa2 (key2),3 (tombstone, lanjut),4 (key16). Bila slot3 menjadi never-used, lookup berhenti salah sebelum slot4.
+
+**E3.** Indikator collision antara key tetap dan tiap 49 key lain memiliki ekspektasi ≤1/20. Linearitas memberi expected panjang chain ≤$1+49/20=3.45$. Tidak memerlukan independensi semua collision.
+
+**E4.** Inorder 2,4,6,8,10,12,14. Search10 melewati 8→12→10. Successor root8 adalah10, minimum subtree kanan.
+
+**E5.** Append1: [2,5,4,8,9,1]; swap parent4 →[2,5,1,8,9,4]; swap root →[1,5,2,8,9,4]. Pop1, pindahkan4 ke root [4,5,2,8,9], swap dengan2 →[2,5,4,8,9]. Hasil kembali seperti awal.
+
+**E6.** Lapisan0 {s},1 {a,b},2 {c},3 {t}. Distance t=3. Tandai ketika enqueue, setiap vertex sekali, setiap edge keluar diperiksa paling banyak sekali; O(V+E).
+
+**E7.** Mulai d(s)=0, lain∞. Dari s d(a)=4,d(b)=1. Final b, perbaiki a=3,t=8. Final a, perbaiki t=4. Final t. Jarak 0,3,1,4 sesuai urutan s,a,b,t.
+
+**E8.** s→a=1,s→b=3,b→a=−5. Dijkstra memfinalisasi a=1 sebelum b=3, tetapi lintasan s,b,a bernilai −2. Tidak ada cycle. Premis nonnegatif gagal, sehingga alasan finalisasi salah.
+
+**E9.** Jika queue kosong dan masih ada vertex, tiap vertex tersisa indegree positif di subgraf tersisa. Pilih satu predecessor berulang. Himpunan tersisa hingga; sebuah vertex akhirnya diulang dan terbentuk cycle. Jadi DAG pasti menghapus semuanya.
+
+**E10.** Hash table untuk lookup key unordered, expected O(1) dengan load dan hash model baik, worst O(n); tentukan duplicate policy/failure alokasi. Balanced BST untuk range query dinamis, lookup/update O(log n) dan melaporkan k hasil menambah O(k), butuh balancing serta kontrak iterator. Min-heap untuk extract-min O(log n), minimum O(1), define empty/failure kapasitas. Tidak ada satu ADT yang memenangkan semua operasi.
+
+#### Sumber
+
+K37 MIT 6.006 Spring 2020 [L2 data structures](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/), pp1–4; [L4 hashing](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/), pp1–4; [L6 binary trees](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec6/), pp1–5; [L8 heaps](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec8/), pp1–6; [L9–13 lecture notes](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/), DFS, BFS, DAG relaxation, Bellman–Ford, Dijkstra (lembar aktual masing-masing). Pembuktian dan kode C17 orisinal; sumber mengajar Python dan teori Word-RAM, bukan implementasi C. K23 WG14 N3096 §7.24.3 untuk alokasi dan lifetime, bukan standar C17 final. Tidak mengklaim CLRS lengkap atau benchmark. Kompilasi/run oleh CI adalah gerbang implementasi terpisah.
+
+### Bab 10.1 A — Sistem operasi, proses dan penjadwalan
+
+#### CSP10.01 — OS, kernel, user mode dan system call
+
+Pada domain arsitektur sebelumnya kita melihat CPU menjalankan instruksi. Namun komputer yang dipakai sehari-hari harus melayani banyak program sekaligus, berbagi perangkat dan menjaga agar program satu tidak merusak program lain.
+
+**Operating system** (OS, sistem operasi) mengelola sumber daya dan menyediakan abstraksi untuk menjalankan program, menyimpan data, berkomunikasi dan mengakses perangkat. **Kernel** adalah inti OS yang mempunyai akses khusus terhadap mekanisme hardware tertentu. Kata kernel berasal dari bahasa Inggris Lama yang berarti inti/biji. Kernel bukan seluruh aplikasi, shell, desktop atau toolkit.
+
+**User mode** adalah tingkat privilege dengan pembatasan operasi tertentu. **Kernel mode** adalah sebutan umum untuk tingkat yang dapat mengelola mekanisme terproteksi. Arsitektur nyata dapat mempunyai lebih dari dua mode, misalnya mode supervisor dan machine terpisah; model ini menyederhanakan untuk belajar.
+
+Program user dapat menjalankan banyak instruksi biasa secara langsung. OS tidak menafsirkan setiap instruksi program satu per satu. **Limited direct execution** berarti program berjalan langsung tetapi dalam batas privilege, dan hardware menyediakan cara untuk kembali ke kernel.
+
+**System call** adalah permintaan layanan OS melalui antarmuka terlindungi. Alur konseptual:
+
+1. Program menyiapkan argumen sesuai ABI sistem.
+2. Instruksi/service mechanism memasuki trap yang sah.
+3. Hardware menyimpan keadaan yang diperlukan dan mengalihkan kontrol ke handler yang telah disepakati.
+4. Kernel memvalidasi nomor layanan, argumen dan izin.
+5. Layanan berjalan atau menolak; kernel mengembalikan hasil sesuai kontrak.
+6. Proses dapat berlanjut, atau scheduler memilih pekerjaan lain jika perlu.
+
+Panggilan fungsi C biasa tidak otomatis merupakan system call. Fungsi malloc sering mengelola buffer melalui pustaka tanpa masuk kernel pada setiap panggilan. Fungsi printf dapat membuffer keluaran. Keduanya dapat memicu system call dalam kondisi tertentu, tetapi API library dan syscall berbeda.
+
+Trap ke kernel juga tidak selalu context switch ke proses lain. Kernel dapat menangani layanan dan kembali ke proses yang sama. Interrupt timer memberi OS kesempatan merebut kontrol walaupun program user tidak secara sukarela melakukan syscall. Pilihan proses berikut adalah kebijakan scheduler, sedangkan mekanisme menyimpan register adalah implementasinya.
+
+#### CSP10.02 — Process, state dan context switch
+
+**Proses** (*process*, dari Latin *procedere*, bergerak maju) adalah instance program yang berjalan beserta konteks dan sumber daya yang dikelolanya. Program di disk adalah artefak; dua peluncuran executable yang sama dapat menghasilkan dua proses berbeda.
+
+Konteks meliputi register, PC, stack, address space, metadata proses, file descriptor dan informasi penyelenggaraan lain. Thread dalam satu proses dapat berbagi address space namun masing-masing memiliki konteks eksekusi; pembahasan thread akan diperluas pada bab concurrency.
+
+Model state sederhana:
+
+- **Ready/runnable**: dapat berjalan jika CPU diberikan.
+- **Running**: sedang mendapat waktu CPU.
+- **Blocked/waiting**: sedang menunggu kejadian atau sumber daya.
+- **Terminated**: tidak menjalankan instruksi lagi, meskipun metadata status dapat tersisa.
+
+Proses running yang meminta operasi I/O belum selesai bisa blocked. Ketika operasi I/O selesai, OS dapat membuatnya ready; ia belum tentu langsung running. Timer dapat memindahkan running ke ready jika jatahnya habis. Scheduler memilih ready menjadi running.
+
+**Context switch** adalah penyimpanan konteks pekerjaan saat ini dan pemulihan konteks pekerjaan berikut. Di sistem nyata, sebagian state disimpan oleh mekanisme trap hardware, sebagian oleh software kernel. Perubahan pemetaan alamat, stack kernel atau metadata lain mungkin dibutuhkan sesuai arsitektur.
+
+Satu core menjalankan pekerjaan secara bergantian. **Concurrency** menyatakan pekerjaan dapat berkembang dalam interval bertumpang tindih, sedangkan **parallelism** menyatakan eksekusi simultan yang sungguh terjadi pada sumber daya berbeda. Time-sharing dapat memberi concurrency pada satu core tanpa parallelism instruksi dua proses pada saat sama.
+
+PCB (*process control block*) adalah nama konseptual struktur kernel yang menyimpan metadata proses. Bentuk field bukan ABI universal. PID adalah pengenal proses pada ruang PID tertentu; PID dapat dipakai ulang setelah hidup proses selesai dan tidak boleh diasumsikan identitas kekal.
+
+Context switch memiliki overhead langsung dan efek locality karena cache/TLB. Tidak semua switch menghapus seluruh cache atau seluruh TLB, bergantung pada hardware dan OS. Model penjadwalan nanti mula-mula mengabaikan overhead agar kebijakan dapat dianalisis secara terpisah.
+
+#### CSP10.03 — fork, exec/wait dan exit status
+
+Bagian ini memakai POSIX/Linux, bukan ISO C17 murni. Header unistd.h dan sys/wait.h menyediakan API di lingkungan POSIX. Windows memiliki API pembuatan proses berbeda; jangan mengganti namanya saja dan menganggap semantics sama.
+
+**fork** membuat child process. Pada sukses, kedua proses kembali dari panggilan yang sama: parent menerima PID child positif, child menerima 0. Pada kegagalan, parent menerima −1 dan tidak ada child yang berhasil dibuat.
+
+Child memiliki address space logis terpisah (kecuali pemetaan yang sengaja berbagi). Isi awal private memory sama, tetapi perubahan variabel biasa pada child tidak otomatis mengubah parent. Implementasi Linux umumnya memakai copy-on-write, sehingga tidak harus menyalin setiap byte secara langsung. Detail COW menyusul di bagian virtual memory.
+
+File descriptor tertentu diwarisi. Descriptor parent dan child yang mengacu pada open file description sama dapat berbagi offset dan status file, meskipun tabel descriptor proses berbeda. Jangan menyimpulkan semua sumber daya terpisah hanya karena private memory terpisah.
+
+**exec** (kata execution merujuk pelaksanaan) mengganti image program di proses yang memanggilnya. PID tidak otomatis berubah. Bila exec berhasil, program lama tidak kembali dari panggilan itu; bila gagal, fungsi dapat kembali dengan −1 sesuai kontrak. Keluarga ini mempunyai varian path eksplisit, pencarian PATH dan environment. Untuk menjalankan program dalam pembelajaran, pilih executable yang sudah diketahui dan argumen terpisah; jangan membangun perintah shell dari string input tanpa kontrak.
+
+**wait/waitpid** memungkinkan parent menerima informasi perubahan status child. Untuk waitpid dengan pid child positif dan options 0 pada child biasa, kita menunggu terminasi child tersebut. Jika waitpid diinterupsi sinyal dan errno=EINTR, ulangi sesuai kebutuhan. Status keluaran bukan langsung exit code; cek WIFEXITED dahulu sebelum WEXITSTATUS, dan WIFSIGNALED sebelum WTERMSIG.
+
+Process yang sudah selesai tetapi status belum dikumpulkan dapat menyisakan record zombie. Ia tidak menjalankan kode lagi. Reaping melalui wait yang sesuai memungkinkan kernel melepaskan metadata status. Zombie bukan sinonim proses blocked, orphan atau proses yang memakan CPU.
+
+Dalam child setelah fork yang hendak gagal/berhenti sebelum exec, _exit dapat menghindari pemanggilan handler atexit dan flushing buffer stdio warisan. Ini penting karena output user-space yang belum di-flush sebelum fork dapat tersalin ke kedua proses. Di program multithread, antara fork dan exec ada pembatasan tambahan terhadap operasi yang aman; contoh kita hanya proses single-thread.
+
+##### Uji POSIX terbatas
+
+Program berikut membuat tepat satu child, menguji perubahan private variable dan mengumpulkan exit status. Tidak menjalankan command eksternal, tidak mengakses jaringan. Pengurutan diperoleh dari waitpid, bukan asumsi siapa yang dijadwalkan dahulu.
+
+<!-- posix-test: csp10-fork-wait -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <errno.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+int main(void) {
+    int own = 17;
+    pid_t p = fork();
+    if (p < 0) return EXIT_FAILURE;
+    if (p == 0) {
+        own = 99;
+        _exit(own == 99 ? 42 : 43);
+    }
+    int status = 0;
+    pid_t got;
+    do { got = waitpid(p, &status, 0); }
+    while (got == -1 && errno == EINTR);
+    if (got != p) return EXIT_FAILURE;
+    assert(own == 17);
+    assert(WIFEXITED(status));
+    assert(WEXITSTATUS(status) == 42);
+    return EXIT_SUCCESS;
+}
+```
+
+Perubahan child tidak mengubah integer private parent. Status42 dipakai sebagai sinyal terencana dalam tes, bukan definisi sukses universal; main parent menerjemahkan hasil tes benar menjadi EXIT_SUCCESS.
+
+#### CSP10.04 — Scheduling FIFO, SJF, STCF dan round robin
+
+**Scheduling** adalah kebijakan memilih pekerjaan yang berjalan pada CPU. Untuk memisahkan mekanisme dan kebijakan, tetapkan model satu CPU, job dengan waktu arrival a dan service burst b>0, tanpa I/O maupun overhead switch kecuali disebutkan.
+
+Metrik:
+
+```math
+T_{\rm turnaround}=T_{\rm finish}-T_{\rm arrival},\qquad
+T_{\rm response}=T_{\rm first-run}-T_{\rm arrival}.
+```
+
+Waiting time dalam model CPU-only ini adalah turnaround dikurangi service burst. Pada model yang juga memiliki waktu blocked I/O, rumus itu tidak otomatis menyatakan hanya waktu ready menunggu.
+
+**FIFO** atau FCFS menjalankan job menurut kedatangan tanpa preemption. Jika A,B,C tiba 0 dengan burst 6,3,1 dan urutan A,B,C, jadwal A[0,6), B[6,9), C[9,10). Turnaround rata-rata (6+9+10)/3=25/3. Job pendek menunggu job panjang; convoy effect.
+
+**SJF** (shortest job first) memilih burst terkecil dari job siap, tanpa memotong job yang sudah berjalan. Pada contoh, C[0,1),B[1,4),A[4,10), rata-rata (1+4+10)/3=5.
+
+Jika seluruh job tiba bersamaan dan durasi diketahui, SJF meminimalkan jumlah completion dalam model nonpreemptive. Buktinya, dua job bertetangga berdurasi p>q, mulai t: urutan p,q menyumbang completion (t+p)+(t+p+q); urutan q,p menyumbang (t+q)+(t+q+p). Selisih p−q positif. Menghilangkan inversi tidak mengubah waktu job lain dan mengurangi jumlah completion.
+
+**STCF** (shortest time-to-completion first, juga SRTF) bersifat preemptive: pilih job ready dengan waktu tersisa paling sedikit. Contoh A tiba0 burst6, B tiba2 burst2. Pada t=2, A tersisa4, B2, maka jadwal A[0,2),B[2,4),A[4,8). Turnaround A8,B2, rata-rata5. FIFO/SJF nonpreemptive dalam kasus ini A[0,6),B[6,8), turnaround 6 dan6, rata-rata6.
+
+STCF optimal untuk rata-rata turnaround pada model satu CPU yang memperbolehkan preemption, job independen, durasi diketahui, tanpa biaya switch dan dengan release time yang dinyatakan. Tidak berarti scheduler dunia nyata tahu durasi job atau selalu memilih STCF.
+
+**Round robin** adalah pembagian jatah waktu (*quantum*) bagi antrean ready bergiliran. Untuk A,B,C tiba0 dengan burst 6,3,1 dan q=2, urutan awal A,B,C:
+
+```text
+A[0,2), B[2,4), C[4,5), A[5,7),
+B[7,8), A[8,10)
+```
+
+Turnaround A10,B8,C5; response A0,B2,C4. RR memperbaiki response bagi banyak job dibanding FCFS, tetapi dapat menaikkan turnaround rata-rata dibanding SJF.
+
+Quantum besar mendekati FIFO bila semua burst muat; quantum kecil meningkatkan frekuensi pergantian. Jika satu quantum q diikuti overhead switch c untuk konvensi steady-state itu, proporsi overhead c/(q+c). Pada jadwal terbatas, hitung switch yang sungguh terjadi, jangan menagih switch setelah selesai bila model tidak melakukannya.
+
+Metrik fairness dan throughput berbeda: fairness mengukur distribusi layanan menurut aturan, throughput jumlah job selesai per waktu. Tidak ada satu metrik yang otomatis mengoptimalkan seluruh tujuan.
+
+#### CSP10.05 — MLFQ, priority, starvation dan fairness
+
+**MLFQ** (multi-level feedback queue) mengatur beberapa queue prioritas dan mengubah prioritas job berdasarkan perilaku yang telah diamati. Tujuannya mendekati responsiveness interaktif dan turnaround baik tanpa mengetahui panjang job tepat sebelumnya.
+
+Aturan model:
+
+1. Pilih job dari queue ready berprioritas tertinggi; jika setara, round robin dengan quantum level tersebut.
+2. Job baru masuk level tertinggi.
+3. Ketika akumulasi waktu CPU pada level mencapai allotment, turunkan satu level jika ada. Yield atau block sebelum quantum habis tidak otomatis mereset akumulasi.
+4. Secara berkala lakukan **priority boost** (menaikkan kembali prioritas) agar job lama mendapat kesempatan dan perubahan perilaku dapat diakomodasi.
+
+Allotment adalah total jatah CPU di level, yang bisa terdiri atas beberapa quantum. Contoh Q2 tertinggi q=2, allotment4; Q1 q=4, allotment8; Q0 terendah q=8. Job yang memakai 2+2 unit CPU pada Q2 diturunkan ke Q1. Node yang memakai 1 unit lalu memblokir I/O, lalu 1+2 unit setelah bangun, juga telah memakai total4, sehingga turun. Ini berbeda dari aturan awal yang mereset jatah setiap yield.
+
+**Starvation** adalah penundaan layanan yang dapat berlangsung tanpa batas karena job lain terus diprioritaskan. Strict priority tanpa boost atau aging bisa menyebabkan starvation bagi queue rendah. Boost periodik plus layanan adil pada level yang sama dapat mengurangi atau, dengan asumsi jumlah job/aturan antrean tertentu, mencegah starvation. Jangan menjanjikan batas waktu universal tanpa model kedatangan, kapasitas dan boost yang jelas.
+
+**Fairness** mengacu pada pembagian layanan sesuai kebijakan, misalnya kesempatan CPU dalam jangka waktu tertentu. Tidak berarti semua job selesai serentak. Proses blocked tidak membutuhkan CPU saat blocked; membaginya sama dengan proses ready bukan otomatis definisi adil yang tepat.
+
+Model MLFQ adalah satu keluarga desain, bukan klaim bahwa semua kernel aktual memakai parameter identik. Kebijakan real-time, bobot prioritas, multicore dan workload interaktif memperumit desain.
+
+##### Uji C17 model scheduler
+
+Kode berikut menyimulasikan job CPU-only integer dengan arrival dan burst, satu unit langkah, tanpa overhead dan tanpa I/O. FIFO/SJF memilih nonpreemptive; STCF memilih setiap unit. Tes memeriksa completion dan fairness tidak diklaim dari model ini.
+
+<!-- c17-test: csp10-scheduler-model -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stdlib.h>
+enum {N=3};
+typedef struct {int arrival,burst,remaining,first,finish;} Job;
+typedef enum {FIFO,SJF,STCF} Policy;
+static void run(Job jobs[N],Policy policy) {
+    int done=0,t=0,current=-1;
+    for(int i=0;i<N;++i){
+        assert(jobs[i].arrival>=0 && jobs[i].burst>0);
+        jobs[i].remaining=jobs[i].burst;
+        jobs[i].first=jobs[i].finish=-1;
+    }
+    while(done<N){
+        if(current<0||policy==STCF){
+            int chosen=-1;
+            for(int i=0;i<N;++i){
+                if(jobs[i].arrival>t||jobs[i].remaining==0)continue;
+                if(chosen<0){chosen=i;continue;}
+                int x=policy==FIFO?jobs[i].arrival:
+                    policy==SJF?jobs[i].burst:jobs[i].remaining;
+                int y=policy==FIFO?jobs[chosen].arrival:
+                    policy==SJF?jobs[chosen].burst:jobs[chosen].remaining;
+                if(x<y)chosen=i;
+            }
+            current=chosen;
+        }
+        if(current<0){++t;continue;}
+        Job *p=&jobs[current];
+        if(p->first<0)p->first=t;
+        --p->remaining;++t;
+        if(p->remaining==0){p->finish=t;++done;current=-1;}
+    }
+}
+static void base(Job a[N],bool staggered) {
+    a[0]=(Job){0,6,0,0,0};
+    a[1]=(Job){staggered?2:0,3,0,0,0};
+    a[2]=(Job){staggered?3:0,1,0,0,0};
+}
+int main(void){
+    Job a[N];
+    base(a,false);run(a,FIFO);
+    assert(a[0].finish==6&&a[1].finish==9&&a[2].finish==10);
+    base(a,false);run(a,SJF);
+    assert(a[2].finish==1&&a[1].finish==4&&a[0].finish==10);
+    base(a,true);run(a,STCF);
+    assert(a[0].first==0 && a[1].first==2 && a[2].first==3);
+    assert(a[2].finish==4 && a[1].finish==6 && a[0].finish==10);
+    for(int i=0;i<N;++i) assert(a[i].remaining==0);
+    return EXIT_SUCCESS;
+}
+```
+
+Tie-break memilih indeks pertama model. Kasus staggered STCF: A0–2, B2–3, C3–4, B4–6, A6–10. Program bukan penjadwal OS nyata; ia memastikan aljabar trace kebijakan yang ditetapkan.
+
+#### Latihan berjenjang
+
+**1.** Bedakan kernel dan shell.
+
+**2.** Mengapa user mode membatasi instruksi privileged?
+
+**3.** Apakah setiap fungsi C merupakan syscall?
+
+**4.** Bedakan trap ke kernel dan context switch.
+
+**5.** Apa fungsi timer interrupt pada program tidak kooperatif?
+
+**6.** Bedakan mekanisme dan kebijakan scheduler.
+
+**7.** Bedakan program executable dan proses.
+
+**8.** Berikan tiga bagian konteks proses.
+
+**9.** Proses menunggu I/O. State model apa?
+
+**10.** I/O selesai. Apakah proses langsung running?
+
+**11.** Timer habis, proses masih memiliki kerja CPU. State selanjutnya?
+
+**12.** Apakah concurrency pada satu CPU berarti parallelism dua proses simultan?
+
+**13.** Mengapa PID bukan identitas kekal?
+
+**14.** Apakah context switch selalu mengosongkan seluruh cache/TLB?
+
+**15.** Nilai return fork di child?
+
+**16.** Nilai return sukses di parent?
+
+**17.** Jika fork mengembalikan −1, berapa child berhasil dibuat?
+
+**18.** Child mengubah variabel private. Apakah parent otomatis berubah?
+
+**19.** Apakah fork menjamin parent berjalan dahulu?
+
+**20.** Apakah exec sukses kembali pada instruksi berikut di image lama?
+
+**21.** Apakah exec membuat PID baru secara otomatis?
+
+**22.** Untuk menafsirkan WEXITSTATUS, makro apa diuji dahulu?
+
+**23.** Apa yang dilakukan bila waitpid gagal dengan EINTR dalam model tes?
+
+**24.** Bedakan zombie dan proses blocked.
+
+**25.** Mengapa child yang gagal sebelum exec dapat memakai _exit daripada exit biasa?
+
+**26.** Job arrival3, first run5, finish12. Cari turnaround dan response.
+
+**27.** Jika burst4 pada 26, model CPU-only. Waiting time?
+
+**28.** A,B tiba0 burst5,2, FIFO A lalu B. Completion dan rata-rata turnaround?
+
+**29.** Pada 28, SJF. Completion dan rata-rata?
+
+**30.** A tiba0 burst5, B tiba1 burst1. FIFO. Turnaround A,B?
+
+**31.** Pada 30, STCF. Jadwal dan turnaround?
+
+**32.** A,B tiba0 burst3,2, RR q1 urutan A,B. Beri unit jadwal.
+
+**33.** Pada 32, response A,B?
+
+**34.** Pada 32, completion A,B?
+
+**35.** Quantum9 dan biaya switch1 pada model steady-state. Fraksi overhead?
+
+**36.** Apa beda SJF dan STCF?
+
+**37.** Dalam MLFQ, dua job ready di tingkat sama. Aturan model untuk pilih?
+
+**38.** Allotment4, job memakai 1,2,1 terpisah oleh I/O. Apakah turun prioritas sesudah itu?
+
+**39.** Apa starvation?
+
+**40.** Bagaimana priority boost membantu, dan apa batas klaimnya?
+
+#### Kunci latihan
+
+**1.** Kernel inti OS yang menjalankan mekanisme privileged; shell adalah program user sebagai antarmuka perintah.
+
+**2.** Supaya program user tidak bebas mengakses resource atau konfigurasi terproteksi tanpa validasi kernel.
+
+**3.** Tidak, banyak fungsi pustaka bekerja di user-space atau membuffer sebelum syscall.
+
+**4.** Trap mengganti mode/handler; context switch mengganti konteks pekerjaan. Trap dapat kembali ke proses sama.
+
+**5.** Memberi kesempatan kernel mengambil kendali tanpa menunggu syscall sukarela.
+
+**6.** Mekanisme menyimpan/pemulihan konteks; kebijakan memilih siapa mendapat CPU.
+
+**7.** Executable artefak; proses instance eksekusi dan resource.
+
+**8.** Misalnya PC, register, address space, stack, metadata descriptor.
+
+**9.** Blocked/waiting.
+
+**10.** Tidak otomatis; menjadi ready dan menunggu pemilihan.
+
+**11.** Ready jika preempted dan masih runnable.
+
+**12.** Tidak, concurrency dapat berupa interleaving.
+
+**13.** PID dapat dipakai ulang.
+
+**14.** Tidak; tergantung hardware dan OS, sebagian state bisa tetap.
+
+**15.** Nol.
+
+**16.** PID child positif.
+
+**17.** Nol.
+
+**18.** Tidak, private address space berbeda secara logis.
+
+**19.** Tidak.
+
+**20.** Tidak, program lama diganti.
+
+**21.** Tidak, PID tetap.
+
+**22.** WIFEXITED.
+
+**23.** Ulangi waitpid untuk child yang sama sesuai kebutuhan.
+
+**24.** Zombie sudah terminated namun metadata status belum direap; blocked masih hidup menunggu kejadian.
+
+**25.** _exit tidak menjalankan handler atexit atau flush stdio warisan seperti exit biasa.
+
+**26.** Turnaround9, response2.
+
+**27.** $9-4=5$.
+
+**28.** A5,B7; rata-rata6.
+
+**29.** B2,A7; rata-rata4.5.
+
+**30.** A5; B finish6, arrival1, turnaround5.
+
+**31.** A[0,1),B[1,2),A[2,6). Turnaround A6,B1.
+
+**32.** A,B,A,B,A.
+
+**33.** A0,B1.
+
+**34.** A5,B4.
+
+**35.** $1/(9+1)=0.1$.
+
+**36.** SJF memilih burst terkecil nonpreemptively; STCF memilih remaining paling kecil dengan preemption.
+
+**37.** RR pada quantum level itu.
+
+**38.** Ya, total waktu4 menghabiskan allotment; tidak direset oleh I/O.
+
+**39.** Penundaan layanan berulang yang dapat berlangsung tanpa batas.
+
+**40.** Boost menaikkan kembali prioritas job lama sehingga mendapat peluang; batas waktu pasti memerlukan asumsi jumlah job, kapasitas dan aturan antrean.
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan alur user program meminta baca melalui syscall dan bedakan perpindahan mode dari context switch.
+
+**E2.** Proses berjalan, memulai I/O, menunggu, I/O selesai, lalu timer preempt setelah ia kembali berjalan. Tulis urutan state.
+
+**E3.** Parent membuat satu child dengan fork, child mengatur private x=5 dan _exit(37), parent sebelumnya x=1. Jelaskan hasil private x serta cara membaca status yang sah.
+
+**E4.** Mengapa exec sukses tidak kembali, dan apa tindakan child jika exec gagal? Jelaskan kaitan dengan buffer stdio.
+
+**E5.** A,B,C tiba0 burst7,2,4. Bandingkan FIFO urutan A,B,C dan SJF dengan completion serta rata-rata turnaround.
+
+**E6.** A tiba0 burst7, B tiba2 burst2. STCF: tulis jadwal dan rata-rata turnaround. Bandingkan FIFO.
+
+**E7.** A,B,C tiba0 burst4,3,1, RR q=2, urutan awal A,B,C. Hitung jadwal, completion dan rata-rata response.
+
+**E8.** Bandingkan quantum2 dengan quantum20 jika biaya switch1 dalam model steady-state. Apa trade-off?
+
+**E9.** MLFQ dengan level tinggi allotment6 q=2. Job memakai 2 unit, I/O, 1 unit, I/O, 3 unit CPU. Kapan turun? Mengapa reset setiap I/O salah?
+
+**E10.** Bedakan fairness dan turnaround, beri contoh starvation pada strict priority, dan jelaskan asumsi model yang dibutuhkan sebelum mengklaim priority boost memberi batas waktu.
+
+#### Pembahasan evaluasi
+
+**E1.** Argumen disiapkan menurut ABI, system call trap memindahkan kontrol ke handler kernel. Kernel memvalidasi permintaan dan melakukan layanan; jika segera siap, kembali ke konteks user yang sama. Jika proses menunggu I/O, scheduler dapat memilih proses lain dan context switch menyimpan/memulihkan register pekerjaan terkait. Trap tidak sendiri mengharuskan pergantian proses.
+
+**E2.** Running → blocked → ready (saat I/O selesai) → running (saat dipilih) → ready (timer preemption).
+
+**E3.** Parent tetap x=1 karena private memory terpisah. Tunggu PID child melalui waitpid, tangani EINTR jika relevan, periksa return sukses dan WIFEXITED(status) sebelum WEXITSTATUS(status), yang di sini 37.
+
+**E4.** Exec sukses mengganti image sehingga instruksi lama berikutnya tidak dijalankan. Jika gagal, child dapat melaporkan kegagalan dan _exit dengan status yang disepakati, menghindari flushing buffer stdio duplikat/handler warisan. Program multithread mempunyai pembatasan tambahan setelah fork.
+
+**E5.** FIFO A0–7,B7–9,C9–13; completion 7,9,13, rata-rata29/3. SJF B0–2,C2–6,A6–13; completion B2,C6,A13, rata-rata21/3=7.
+
+**E6.** A0–2, B2–4, A4–9. Turnaround A9,B2, rata-rata5.5. FIFO A0–7,B7–9, turnaround A7,B7, rata-rata7.
+
+**E7.** A0–2,B2–4,C4–5,A5–7,B7–8. Completion A7,B8,C5; response 0,2,4 rata-rata2.
+
+**E8.** Overhead q2:1/3; q20:1/21. Quantum kecil dapat memberi kesempatan first-run lebih cepat tetapi biaya switch relatif lebih besar; quantum besar mengurangi overhead namun menunda respons.
+
+**E9.** Akumulasi 2+1+3=6; turun setelah unit CPU terakhir mencapai allotment. Dalam model q=2, tiga unit CPU terakhir dapat terbagi 2+1 secara RR. Reset setiap I/O memungkinkan job terus berada di prioritas tinggi meski banyak memakai CPU.
+
+**E10.** Turnaround mengukur waktu hingga selesai; fairness pembagian layanan. Jika job tinggi terus tiba, job rendah dapat tidak pernah dijadwalkan. Boost dan RR dapat mengurangi starvation, tetapi batas waktu membutuhkan jumlah/kepadatan kedatangan yang dibatasi, periode boost, jatah serta aturan tie yang jelas.
+
+#### Sumber
+
+K34 Remzi dan Andrea Arpaci-Dusseau, *Operating Systems: Three Easy Pieces*, v1.10: [Ch4 Process](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf) §§4.1–4.5, [Ch5 Process API](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-api.pdf) §§5.1–5.4, [Ch6 Limited Direct Execution](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf) §§6.1–6.3, [Ch7 Scheduling Introduction](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf) §§7.1–7.7, [Ch8 MLFQ](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf) §§8.1–8.6. Materi ini model single CPU sederhana dan bukan klaim kebijakan kernel modern tertentu.
+
+Sumber API Linux aktual: [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html), [execve(2)](https://man7.org/linux/man-pages/man2/execve.2.html), [wait(2)/waitpid](https://man7.org/linux/man-pages/man2/waitpid.2.html), [_exit(2)](https://man7.org/linux/man-pages/man2/_exit.2.html). Kontrak POSIX/Linux dibedakan dari kode C17 standar. Test C17 dan test POSIX mandiri, contoh numerik, latihan dan pembahasan ditulis asli. Keberhasilan compiler/run di CI merupakan gerbang terpisah; tidak ada klaim pengukuran scheduler fisik.
+
+### Bab 10.1 B — Virtual memory dan siklus hidup resource
+
+#### CSP10.06 — Virtual memory, address space dan protection
+
+Setiap proses melihat ruang alamatnya sendiri. Dua proses dapat menggunakan alamat virtual yang bernilai sama tetapi menunjuk frame fisik berbeda. OS dan hardware bekerja sama membuat abstraksi ini sekaligus membatasi akses.
+
+**Virtual memory** bukan sekadar swap. Ia mencakup pengaturan address space, translasi dari alamat virtual ke fisik, izin akses, dan kebijakan keberadaan data di RAM/penyimpanan. Kata virtual terkait Latin *virtus*; di sini merujuk abstraksi yang terlihat oleh program walaupun direalisasi dengan mekanisme fisik berbeda.
+
+**Address space** adalah himpunan alamat virtual yang digunakan dalam konteks proses. Ruang alamat teoritis lebih luas dari rentang yang saat ini boleh diakses. Ada wilayah belum dipetakan, guard region dan wilayah khusus OS. Contoh wilayah logis termasuk code, static data, heap, stack, dan mapping lain. Letak dan arah pertumbuhan aktual bergantung ABI, OS dan mitigasi seperti address-space randomization; jangan mengandalkan gambar tipikal sebagai kontrak layout C.
+
+**MMU** (memory management unit) menerjemahkan alamat dan memeriksa syarat proteksi. OS menyiapkan struktur pemetaan, bukan menghitung setiap alamat program satu per satu melalui handler.
+
+Model dasar menggunakan base dan bounds. Misal rentang virtual [0,L) ditranslasikan ke fisik [B,B+L). Untuk alamat virtual v dengan ukuran akses s positif:
+
+```math
+v\lt L,\quad s\leq L-v,\qquad p=B+v.
+```
+
+Kedua syarat memastikan seluruh akses berada di rentang. Dalam implementasi integer, validasi B+v dan batas fisik juga harus tidak overflow. Pemakaian syarat s≤L−v setelah `v<L` menghindari pembentukan v+s yang dapat wrap.
+
+Contoh base=1000, limit=128. Akses satu byte virtual127 memiliki fisik1127. Akses dua byte virtual127 ditolak karena byte kedua di luar rentang. OS mengganti base/limit secara privileged saat konteks berganti.
+
+Proteksi tidak hanya batas angka: read, write dan execute bisa memiliki izin berbeda. Halaman code dapat read/execute tanpa write. Hak baca tidak berarti hak menulis. Sebuah pointer C juga perlu memenuhi aturan objek/lifetime/alignment bahasa meskipun alamatnya dapat dibaca oleh MMU; UB tidak otomatis menjadi page fault.
+
+#### CSP10.07 — Segmentation, paging dan TLB model
+
+**Segmentation** membagi ruang alamat ke wilayah logis ukuran variabel. Alih-alih satu base/limit seluruh address space, tiap segmen mempunyai base, bounds dan izin. Segmen code dapat read/execute, data read/write. Contoh segmen ID0 base2000 length100 dan ID1 base5000 length60. Alamat logis (1,20) menunjuk5020 jika izin cocok; (1,60) tidak sah.
+
+Segmentasi dapat menghindari alokasi fisik untuk hole besar antara wilayah virtual, tetapi pengalokasian blok fisik variabel menyebabkan **external fragmentation**: ruang kosong total cukup, namun tidak ada blok kontigu cukup besar.
+
+**Paging** membagi address space virtual menjadi page berukuran tetap, memori fisik menjadi frame dengan ukuran yang sesuai. Dengan page size B, untuk alamat byte a:
+
+```math
+VPN=\lfloor a/B\rfloor,\quad offset=a\bmod B.
+```
+
+Jika page table mempunyai mapping VPN→PFN valid dan izin cocok,
+
+```math
+PA=PFN\cdot B+offset.
+```
+
+Contoh B=4096, alamat virtual 0x2345 mempunyai VPN=2 dan offset0x345. Bila VPN2→PFN9, PA=0x9345. Halaman virtual berdampingan tidak harus berada pada frame fisik berdampingan.
+
+PTE (page table entry) memuat mapping dan flag sesuai arsitektur, misalnya informasi valid/present, proteksi, accessed dan dirty. Makna bit valid vs present tidak universal. Pada model kita, flag valid berarti alamat mempunyai mapping logis yang diizinkan, present berarti page resident di RAM. Mapping valid tetapi tidak present dapat memerlukan demand fault.
+
+Paging mengurangi fragmentasi eksternal untuk alokasi frame tetap, tetapi tetap dapat menghasilkan **internal fragmentation** pada page terakhir yang tidak terpakai seluruhnya. Contoh kebutuhan 9000 byte dengan page4096 memerlukan tiga page (12288 byte) jika wilayah itu berdiri sendiri dan semuanya dialokasikan; 3288 byte ruang page terakhir tidak diperlukan oleh objek. OS/allocator dapat berbagi halaman antar objek, jadi ini bukan klaim overhead aktual malloc tertentu.
+
+Page table flat dapat besar. Untuk VA32 bit, page4 KiB, PTE4 byte, terdapat $2^{20}$ virtual page dan table penuh membutuhkan 4 MiB per konteks. Table bertingkat memungkinkan tidak mengalokasikan sebagian subtree yang tidak dipakai, tetapi meningkatkan jumlah kemungkinan lookup saat page walk.
+
+**TLB** menyimpan terjemahan VPN→PFN serta informasi izin untuk mempercepat translasi. Hit menggunakan mapping yang tersimpan setelah pemeriksaan izin; miss mencari page table melalui hardware/software menurut model platform. TLB miss tidak berarti page fault; PTE mungkin valid dan resident.
+
+Pada context switch, gunakan ASID/context identifier atau invalidasi mapping yang sesuai. Ketika page table berubah, entry TLB lama harus tidak lagi dipakai. Detail mekanisme fence translasi dan shootdown antar core bergantung ISA. Fence ordering memori biasa tidak otomatis sama dengan invalidasi translasi.
+
+#### CSP10.08 — Demand paging, replacement dan swapping
+
+**Demand paging** membawa atau membuat page resident saat pertama dibutuhkan, bukan selalu memuat semua bagian image di awal. Jika akses tidak dapat diterjemahkan karena page tidak resident, terjadi fault yang harus diperiksa kernel.
+
+Alur model untuk mapping sah tetapi belum resident:
+
+1. Hardware mendeteksi fault dan masuk handler dengan informasi alamat/jenis akses.
+2. Kernel memeriksa bahwa akses sesuai mapping serta izin. Jika ilegal, pilih aksi kegagalan yang sesuai.
+3. Cari frame kosong atau pilih victim. Jika korban dirty dan harus dipertahankan, tulis/pertahankan datanya terlebih dahulu.
+4. Muat data dari backing object/swap atau buat page zero-filled sesuai mapping.
+5. Perbarui PTE dan invalidasi terjemahan stale yang diperlukan.
+6. Lanjutkan/retry instruksi sesuai kontrak arsitektural.
+
+Page fault tidak selalu berarti kesalahan fatal. Misalnya demand-zero allocation dan copy-on-write memakai fault yang diharapkan dan dapat dipulihkan. Sebaliknya akses tanpa izin tidak menjadi sah hanya karena OS mampu membuat page baru.
+
+**Swap** menyediakan backing storage untuk sebagian data page yang tidak resident. File-backed page bersih dapat dibuang dan dibaca ulang dari file, sehingga tidak semua eviksi harus ditulis ke swap. Swap bukan RAM tambahan yang identik: biaya fault dan storage berbeda, dan kapasitas backing/aturan commit terbatas.
+
+**Replacement policy** memilih page korban. Pada model frame uniform:
+
+- FIFO mengganti page paling lama masuk.
+- LRU mengganti page paling lama diakses.
+- OPT mengganti page yang penggunaan berikutnya paling jauh, memerlukan pengetahuan masa depan; dipakai baseline analisis, bukan kebijakan kausal aktual.
+- Clock/second-chance memakai bit accessed/referenced; memberi kesempatan kedua dengan menghapus tanda dan melanjutkan pencarian.
+
+Contoh dua frame, trace page 1,2,1,3,1. FIFO miss pada1,2,3,1 terakhir (4 miss), LRU miss pada1,2,3 (3 miss). Peningkatan kapasitas tidak selalu mengurangi miss untuk FIFO. Trace terkenal dari analisis replacement berikut dalam bentuk angka sederhana:
+
+```text
+1 2 3 4 1 2 5 1 2 3 4 5
+```
+
+FIFO tiga frame menghasilkan sembilan fault model, empat frame sepuluh. Ini Belady anomaly, dinamai dari László Bélády. Exact LRU mempunyai stack property untuk frame identik: isi cache k frame merupakan subset isi k+1 pada trace sama, maka tidak mengalami anomali ini. Kebijakan aproksimasi LRU belum otomatis memiliki sifat tersebut.
+
+**Thrashing** terjadi ketika sistem menghabiskan porsi besar waktu memindahkan page karena working set aktif melebihi frame yang tersedia. Menambah proses aktif bisa memperburuk keadaan. Prinsip locality, batas working set dan pengendalian tekanan memori membantu; strategi aktual tergantung OS.
+
+Model waktu akses serial: jika waktu akses normal h, peluang fault f, biaya tambahan fault P, rata-rata $h+fP$. Dengan h=100 ns, f=0.001, P=1 ms=1 juta ns, maka 1100 ns. Angka ini hanya ilustrasi: biaya storage dan fault fisik tidak konstan, dan sebagian fault tidak membutuhkan I/O.
+
+#### CSP10.09 — mmap/munmap, copy-on-write dan allocator boundary
+
+Dalam POSIX/Linux, mmap membuat sebuah mapping pada virtual address space. Ukuran length harus positif, argumen prot menentukan izin, flags menentukan sifat mapping. Mapping file dan anonymous mapping bukan konsep identik.
+
+**MAP_PRIVATE** memberi efek write pribadi yang tidak disebarkan ke mapping proses lain atau file sebagai perubahan shared. **MAP_SHARED** mengizinkan perubahan terlihat pada mapping peer sesuai sharing dan sinkronisasi yang tepat. Untuk file-backed mapping, visibility dan persistence (durabilitas) berbeda; msync atau mekanisme lain mungkin diperlukan sesuai kontrak. Jangan menganggap mmap otomatis menyimpan semua byte secara permanen saat program mati.
+
+Alamat NULL pada mmap membolehkan kernel memilih lokasi; periksa hasil terhadap MAP_FAILED, bukan NULL. Anonymous mapping Linux memakai MAP_ANONYMOUS dan tidak memerlukan descriptor file (fd=−1, offset0 lazim). munmap melepas mapping yang bersangkutan. Setelah unmap, pointer lama tidak boleh dipakai. Ukuran dan alignment mengikuti aturan platform.
+
+**Copy-on-write** (COW) menunda penyalinan sampai perubahan diperlukan. Pada fork, private writable page dapat mula-mula memakai frame yang sama dengan proteksi/metadata COW. Saat satu proses menulis, kernel mengenali fault COW dan membuat salinan privat jika diperlukan; proses lain tetap membaca nilai awal. Jika pemilik tunggal telah tersisa, implementasi dapat mengoptimalkan tanpa menyalin. COW menjelaskan efisiensi, tidak mengubah kontrak private memory.
+
+**Allocator boundary**: malloc/free mengelola objek C, sedangkan mmap/munmap mengelola mapping OS. Allocator dapat memperoleh wilayah besar kemudian membagi menjadi blok kecil tanpa syscall per objek; free tidak wajib segera mengembalikan page ke OS. Sebaliknya pointer dari mmap harus dipasangkan dengan munmap sesuai API, bukan free.
+
+Tidak boleh mencampur keluarga pembebasan. Banyak bug karena double free, use-after-free, atau akses keluar objek, walaupun page masih resident dan MMU memperbolehkannya. Alokasi virtual yang berhasil juga tidak berarti seluruh page fisik sudah ditempatkan; kebijakan overcommit bisa memengaruhi kondisi gagal saat akses aktual di beberapa OS.
+
+#### CSP10.10 — Signals, process lifecycle dan resource cleanup
+
+**Signal** pada POSIX adalah pemberitahuan asinkron atau akibat kejadian tertentu yang dikirimkan ke proses/thread. Ia bukan panggilan fungsi biasa pada posisi kode yang sengaja dipilih program. Signal mempunyai disposition: aksi default, ignore, atau handler jika diizinkan.
+
+SIGTERM biasanya meminta penghentian, yang dapat ditangani program; SIGKILL dan SIGSTOP tidak dapat ditangkap atau diabaikan dengan sigaction. Jangan memakai sinyal terminasi tanpa memastikan target dan otorisasi. Dalam latihan hanya sinyal lokal SIGUSR1 yang dikirim pada proses tes sendiri melalui raise.
+
+**Blocked signal** ditunda delivery sesuai mask; pending berarti sinyal telah dihasilkan tetapi belum disampaikan. Signal standar dapat digabung ketika pending; jangan mengandalkannya sebagai counter event tanpa protokol yang mendukung. Pada multithread, mask per thread memerlukan API sesuai model threading.
+
+Handler berjalan pada saat yang oleh program biasa tidak dapat diasumsikan aman untuk seluruh operasi. Banyak fungsi seperti printf atau malloc tidak async-signal-safe. Handler minimal dapat mengatur flag volatile sig_atomic_t; main loop membaca flag pada titik yang sesuai. Volatile sig_atomic_t bukan mekanisme sinkronisasi thread umum dan tidak membuktikan operasi kompleks atomic. Jika sinyal dapat menyela syscall, periksa errno dan kebijakan restart; jangan ulangi operasi non-idempotent secara buta.
+
+Sumber daya milik proses: memory allocation, mapping, file descriptor, stream, child dan resource aplikasi lainnya. Kernel melepaskan banyak resource proses saat terminasi, tetapi cleanup terencana masih penting selama proses hidup. Buffer stdio yang belum flush, data persistensi, lock eksternal atau child yang masih berjalan dapat memiliki kontrak lifecycle sendiri.
+
+Untuk fungsi yang memiliki banyak alokasi, definisikan jalur cleanup yang konsisten dari akhir ke awal. Hanya free pointer yang dimiliki dan masih sah; close descriptor yang valid; munmap mapping yang berhasil; waitpid child yang berhasil dibuat. Jangan menimpa satu-satunya pointer allocation sebelum memeriksa sukses fungsi baru.
+
+Perbedaan exit normal dan _exit telah dibahas. signal termination juga tidak menjamin handler pembersihan aplikasi berjalan (SIGKILL tidak dapat ditangkap). Sistem yang membutuhkan durabilitas harus merancang protokol penyimpanan sendiri dan tidak hanya mengandalkan atexit.
+
+##### Dua uji mandiri
+
+Pertama model C17 murni untuk translasi dan replacement FIFO/LRU. Ia memeriksa bounds seluruh akses, proteksi, page tidak resident dan Belady anomaly. Ini bukan MMU fisik.
+
+<!-- c17-test: csp10-vm-model -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+typedef enum {OK,UNMAPPED,NOT_PRESENT,DENIED} Result;
+typedef struct {bool valid,present,writable;size_t frame;} Pte;
+static Result translate(const Pte *t,size_t n,size_t va,bool write,
+                        size_t page,size_t *pa) {
+    if(page==0)return UNMAPPED;
+    size_t vpn=va/page,off=va%page;
+    if(vpn>=n||!t[vpn].valid)return UNMAPPED;
+    if(write&&!t[vpn].writable)return DENIED;
+    if(!t[vpn].present)return NOT_PRESENT;
+    if(t[vpn].frame>(SIZE_MAX-off)/page)return UNMAPPED;
+    *pa=t[vpn].frame*page+off;return OK;
+}
+static unsigned faults(const unsigned *trace,size_t n,size_t cap,bool lru){
+    unsigned frame[4]={0},stamp[4]={0},total=0;
+    bool valid[4]={false};
+    assert(cap>0&&cap<=4&&n<100);
+    for(size_t i=0;i<n;++i){
+        size_t pos=cap;
+        for(size_t j=0;j<cap;++j)
+            if(valid[j]&&frame[j]==trace[i]){pos=j;break;}
+        if(pos<cap){if(lru)stamp[pos]=(unsigned)i;continue;}
+        ++total;size_t victim=cap;
+        for(size_t j=0;j<cap;++j)
+            if(!valid[j]){victim=j;break;}
+        if(victim==cap){
+            victim=0;
+            for(size_t j=1;j<cap;++j)
+                if(stamp[j]<stamp[victim])victim=j;
+        }
+        valid[victim]=true;frame[victim]=trace[i];
+        stamp[victim]=(unsigned)i;
+    }
+    return total;
+}
+int main(void){
+    Pte t[4]={{true,true,true,3},{true,true,false,7},
+              {true,false,true,0},{false,false,false,0}};
+    size_t pa=0;
+    assert(translate(t,4,15,true,16,&pa)==OK&&pa==63);
+    assert(translate(t,4,19,false,16,&pa)==OK&&pa==115);
+    assert(translate(t,4,19,true,16,&pa)==DENIED);
+    assert(translate(t,4,32,false,16,&pa)==NOT_PRESENT);
+    assert(translate(t,4,48,false,16,&pa)==UNMAPPED);
+    assert(translate(t,4,64,false,16,&pa)==UNMAPPED);
+    unsigned tr[]={1,2,3,4,1,2,5,1,2,3,4,5};
+    size_t n=sizeof tr/sizeof tr[0];
+    assert(faults(tr,n,3,false)==9);
+    assert(faults(tr,n,4,false)==10);
+    assert(faults(tr,n,4,true)<=faults(tr,n,3,true));
+    return EXIT_SUCCESS;
+}
+```
+
+Uji kedua memakai Linux/POSIX. Anonymous private mapping, child tunggal, signal lokal ke diri sendiri. Tidak membuka file eksternal atau mengirim sinyal ke proses lain. Handler hanya menetapkan flag sederhana.
+
+<!-- posix-test: csp10-private-mapping-signal -->
+```c
+#define _DEFAULT_SOURCE
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <errno.h>
+#include <signal.h>
+#include <stdlib.h>
+#include <sys/mman.h>
+#include <sys/wait.h>
+#include <unistd.h>
+static volatile sig_atomic_t seen=0;
+static void on_signal(int sig){if(sig==SIGUSR1)seen=1;}
+int main(void){
+    long sz=sysconf(_SC_PAGESIZE);
+    if(sz<=0)return EXIT_FAILURE;
+    size_t length=(size_t)sz;
+    unsigned char *p=mmap(NULL,length,PROT_READ|PROT_WRITE,
+                          MAP_PRIVATE|MAP_ANONYMOUS,-1,0);
+    if(p==MAP_FAILED)return EXIT_FAILURE;
+    p[0]=11;
+    pid_t child=fork();
+    if(child<0){munmap(p,length);return EXIT_FAILURE;}
+    if(child==0){
+        p[0]=22;
+        int good=p[0]==22;
+        if(munmap(p,length)!=0)_exit(2);
+        _exit(good?0:1);
+    }
+    int st=0;pid_t r;
+    do{r=waitpid(child,&st,0);}while(r<0&&errno==EINTR);
+    if(r!=child||!WIFEXITED(st)||WEXITSTATUS(st)!=0||
+       p[0]!=11){munmap(p,length);return EXIT_FAILURE;}
+    if(munmap(p,length)!=0)return EXIT_FAILURE;
+    struct sigaction sa={0},old;
+    sa.sa_handler=on_signal;
+    if(sigemptyset(&sa.sa_mask)!=0)return EXIT_FAILURE;
+    if(sigaction(SIGUSR1,&sa,&old)!=0)return EXIT_FAILURE;
+    sigset_t set,oldmask;
+    if(sigemptyset(&set)!=0||sigaddset(&set,SIGUSR1)!=0)return EXIT_FAILURE;
+    if(sigprocmask(SIG_UNBLOCK,&set,&oldmask)!=0)return EXIT_FAILURE;
+    int ok=raise(SIGUSR1)==0 && seen==1;
+    if(sigprocmask(SIG_SETMASK,&oldmask,NULL)!=0)return EXIT_FAILURE;
+    if(sigaction(SIGUSR1,&old,NULL)!=0)return EXIT_FAILURE;
+    return ok?EXIT_SUCCESS:EXIT_FAILURE;
+}
+```
+
+Perbedaan nilai private parent dan child menunjukkan semantik mapping private; uji ini tidak membuktikan secara fisik bahwa kernel memilih strategi COW tertentu atau berapa jumlah page yang disalin. Linux dapat merealisasikan kontrak lewat strategi berbeda. Handler mengatur satu flag; tidak mengukur waktu delivery.
+
+#### Latihan berjenjang
+
+**1.** Bedakan virtual memory dengan swap.
+
+**2.** Mengapa dua proses dapat mempunyai alamat virtual 0x1000 yang sama?
+
+**3.** Apakah seluruh address space teoritis pasti dipetakan?
+
+**4.** Base1000,limit100. Alamat virtual99 akses 1 byte. PA?
+
+**5.** Pada 4, akses2 byte virtual99. Sah?
+
+**6.** Base3000,limit200, virtual80 akses4 byte. PA awal?
+
+**7.** Jika page dapat dibaca tetapi tidak ditulis, apakah load sah dan store sah?
+
+**8.** Mengapa MMU tidak otomatis mendeteksi semua UB pointer C?
+
+**9.** Segmen base500,length60. Offset59 akses1. PA?
+
+**10.** Pada 9, offset60. Sah?
+
+**11.** Apa external fragmentation?
+
+**12.** Page16 byte, VA67. VPN dan offset?
+
+**13.** Pada 12, VPN memetakan PFN6. PA?
+
+**14.** Page4 KiB, VA0x1ABC. VPN dan offset?
+
+**15.** Pada 14, PFN4. PA?
+
+**16.** Wilayah independen panjang4097 byte, page4096. Berapa page dan unused byte terakhir?
+
+**17.** VA32 bit, page4 KiB, PTE4 byte. Berapa byte page table flat?
+
+**18.** Apakah page table bertingkat harus mengalokasikan semua bagian untuk address space sparse?
+
+**19.** Apa yang di-cache dalam TLB?
+
+**20.** Apakah TLB hit selalu berarti izin write terpenuhi?
+
+**21.** Apakah TLB miss pasti page fault?
+
+**22.** Mengapa ASID atau invalidasi TLB diperlukan saat context berubah?
+
+**23.** Page valid tetapi belum resident. Apa yang dapat terjadi ketika diakses?
+
+**24.** Apakah demand page fault selalu membunuh proses?
+
+**25.** File-backed page bersih dievict, apakah selalu harus ditulis ke swap?
+
+**26.** Apa beda FIFO dan LRU replacement?
+
+**27.** Dua frame, trace1,2,1,3,1. Miss FIFO?
+
+**28.** Pada 27, miss LRU?
+
+**29.** Apa maksud Belady anomaly?
+
+**30.** Hit memory100 ns, fault rate0.001, tambahan fault2 ms. AMAT serial model?
+
+**31.** Apa yang dimaksud thrashing?
+
+**32.** Apa yang dikembalikan mmap Linux bila gagal?
+
+**33.** Apa perbedaan MAP_PRIVATE dan MAP_SHARED?
+
+**34.** Apakah free wajib mengembalikan satu page ke OS setiap kali dipanggil?
+
+**35.** Bagaimana membebaskan mapping yang diperoleh mmap?
+
+**36.** Jelaskan COW pada fork.
+
+**37.** Apakah handler signal aman memanggil semua fungsi libc?
+
+**38.** Apakah SIGKILL dan SIGSTOP dapat ditangkap?
+
+**39.** Bedakan pending dan blocked signal.
+
+**40.** Mengapa cleanup normal tak boleh menjadi satu-satunya strategi durabilitas?
+
+#### Kunci latihan
+
+**1.** Virtual memory mencakup address translation, protection, mapping dan residency. Swap hanya salah satu backing storage.
+
+**2.** Konteks pemetaan terpisah dapat memetakan VPN sama ke PFN berbeda.
+
+**3.** Tidak, terdapat hole atau wilayah tidak diizinkan.
+
+**4.** 1099.
+
+**5.** Tidak, byte kedua melampaui limit.
+
+**6.** 3080.
+
+**7.** Load dapat sah sesuai syarat lain; store ditolak karena izin write tidak ada.
+
+**8.** MMU memeriksa granularitas pemetaan/proteksi hardware, sedangkan bahasa juga mensyaratkan lifetime, objek, alignment dan batas pointer.
+
+**9.** 559.
+
+**10.** Tidak, offset legal 0..59.
+
+**11.** Ruang kosong total mencukupi tetapi tidak tersedia blok kontigu besar yang diperlukan.
+
+**12.** VPN4, offset3.
+
+**13.** $6(16)+3=99$.
+
+**14.** VPN1, offset0xABC.
+
+**15.** 0x4ABC.
+
+**16.** Dua page, 8192 byte total; 4095 byte pada page terakhir tidak diperlukan wilayah.
+
+**17.** $2^{20}\cdot4=2^{22}$ byte=4 MiB.
+
+**18.** Tidak, sebagian subtree dapat tidak dialokasikan bila tidak dipakai.
+
+**19.** Translasi virtual page ke physical frame dan metadata proteksi/context.
+
+**20.** Tidak, check izin write tetap diperlukan.
+
+**21.** Tidak, page walk dapat berhasil menemukan mapping valid resident.
+
+**22.** VPN sama bisa mewakili page fisik berbeda pada konteks berbeda; entry lama tidak boleh dipakai salah konteks.
+
+**23.** Demand fault; kernel memuat atau membuat page resident bila akses sah.
+
+**24.** Tidak, demand-zero/COW dapat dipulihkan.
+
+**25.** Tidak, dapat dibuang dan dibaca ulang dari backing file jika syarat bersih/kontrak terpenuhi.
+
+**26.** FIFO mengganti yang paling lama masuk; LRU yang paling lama digunakan.
+
+**27.** Empat.
+
+**28.** Tiga.
+
+**29.** Pada sebagian trace/policy seperti FIFO, menambah frame justru dapat menambah fault.
+
+**30.** $100+0.001(2000000)=2100$ ns.
+
+**31.** Proporsi besar waktu habis untuk pergantian/page fault akibat working set tidak muat.
+
+**32.** MAP_FAILED, bukan sekadar NULL.
+
+**33.** Private write tidak diteruskan sebagai perubahan shared; shared mengizinkan perubahan terlihat oleh pemetaan peer sesuai kontrak.
+
+**34.** Tidak, allocator dapat menyimpan buffer untuk reuse.
+
+**35.** munmap dengan alamat/length yang sesuai, bukan free.
+
+**36.** Share frame privat awal secara logis terlindungi; write memicu pembuatan salinan privat bila diperlukan; parent/child mempertahankan isi masing-masing.
+
+**37.** Tidak, gunakan hanya operasi async-signal-safe yang sesuai; flag sig_atomic_t sederhana adalah pola umum.
+
+**38.** Tidak.
+
+**39.** Blocked berarti mask menunda delivery; pending berarti sinyal dihasilkan tetapi belum disampaikan.
+
+**40.** Program dapat mati tanpa handler/flush normal. Durabilitas membutuhkan protokol yang benar dan semantik storage yang diperiksa.
+
+#### Evaluasi mandiri
+
+**E1.** Base4096, limit256. Uji akses virtual252 ukuran4 dan virtual253 ukuran4. Jelaskan pemeriksaan aman sebelum penjumlahan.
+
+**E2.** Page64 byte, VA197. VPN3 memetakan frame10 dan read-only. Cari PA untuk load dan hasil store.
+
+**E3.** VA24 bit, page1 KiB, PTE8 byte. Berapa entry table flat dan ukuran byte?
+
+**E4.** Jelaskan perbedaan TLB miss, fault page valid tapi nonresident, dan protection fault.
+
+**E5.** Trace1,2,3,4,1,2,5,1,2,3,4,5, FIFO dengan 3 frame dan 4 frame. Lacak fault dan jelaskan anomali.
+
+**E6.** Hit memory80 ns, fault probability0.0002, tambahan fault 5 ms. Cari model rata-rata.
+
+**E7.** Jelaskan beda mmap anonymous private, mmap file shared, malloc, free dan munmap berdasarkan tipe resource serta pasangannya.
+
+**E8.** Parent mempunyai private mapping isi byte7, fork child mengubah ke11 lalu exit, parent wait. Nilai parent yang sah? Apakah tes ini membuktikan jumlah frame fisik yang disalin?
+
+**E9.** Buat model handler signal minimal yang memberi tahu main loop tanpa malloc/printf. Mengapa volatile sig_atomic_t bukan mekanisme sinkronisasi thread umum?
+
+**E10.** Fungsi memperoleh buffer malloc, mapping mmap, lalu gagal membuat child. Jelaskan jalur cleanup yang mematuhi ownership; bedakan ketika proses mati oleh SIGKILL.
+
+#### Pembahasan evaluasi
+
+**E1.** v252<L256, s4≤256−252=4; seluruh akses sah dari PA4348 hingga4351. v253 memiliki s4>3, tolak sebelum membentuk alamat akhir. Periksa base+offset dan batas fisik agar tidak overflow.
+
+**E2.** VPN=floor(197/64)=3, offset5. PA=$10(64)+5=645$. Load sah jika izin baca ada; store ditolak karena read-only.
+
+**E3.** Page size $2^{10}$, VPN14 bit, entry $2^{14}=16384$. Ukuran $16384(8)=131072$ byte=128 KiB.
+
+**E4.** TLB miss hanya cache translasi tidak memiliki entry; page walk dapat sukses. Page logis sah tapi nonresident dapat dihadirkan melalui demand fault. Protection fault menunjukkan izin akses tidak cocok; penanganannya menurut OS/ISA, tidak otomatis menambahkan izin.
+
+**E5.** FIFO tiga frame memiliki fault saat indeks akses dari1: 1,2,3,4,5,6,7,10,11 (sembilan). Empat frame: 1,2,3,4,7,8,9,10,11,12 (sepuluh). Lebih banyak frame meningkatkan fault pada trace/policy ini; Belady anomaly menunjukkan kapasitas saja tidak menjamin monotonic pada FIFO.
+
+**E6.** 5 ms=5 juta ns. $80+0.0002(5000000)=1080$ ns pada model penalti serial tanpa overlap.
+
+**E7.** Anonymous private mmap menyediakan mapping tanpa file backing eksplisit dan write pribadi. File shared mmap menghubungkan mapping ke objek file dengan semantics sharing. Malloc memberi objek allocator; free membebaskannya kembali ke allocator. Mmap dipasangkan dengan munmap, bukan free. Visibilitas shared dan persistensi file bukan hal yang sama.
+
+**E8.** Parent tetap7 karena mapping private. Tidak; observasi membuktikan isolasi logis pada tes itu, bukan strategi COW fisik atau jumlah page disalin.
+
+**E9.** Handler sederhana mengatur flag volatile sig_atomic_t menjadi1, lalu main loop memproses pekerjaan berat pada konteks aman. Handler tidak mengalokasikan atau mencetak. Tipe/qualifier ini mendukung komunikasi signal sederhana yang dimaksud, tidak menyediakan semua ordering dan atomic operations yang diperlukan thread bersamaan.
+
+**E10.** Karena child gagal dibuat, tidak ada PID child sah untuk wait. Munmap hanya mapping yang sukses, free hanya buffer milik fungsi, reset status ownership jika perlu, dan kembalikan kegagalan. Jika mati SIGKILL, handler/cleanup user tidak dijamin berjalan; kernel melepaskan banyak resource proses tetapi durabilitas data/operasi luar perlu protokol tersendiri.
+
+#### Sumber
+
+K34 OSTEP v1.10, actual [Ch13 Address Spaces](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-intro.pdf) §§13.1–13.4, [Ch15 Address Translation](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-mechanism.pdf), [Ch16 Segmentation](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-segmentation.pdf), [Ch18 Paging](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf), [Ch19 TLBs](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-tlbs.pdf), [Ch21 Beyond Physical Memory: Mechanisms](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf), [Ch22 Policies](https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf), termasuk mapping, protection, demand fault, replacement dan Belady anomaly. Konfigurasi/latency di sini model, bukan ukuran hardware aktual.
+
+Linux man-pages proyek aktual [mmap/munmap(2)](https://man7.org/linux/man-pages/man2/mmap.2.html), [sigaction(2)](https://man7.org/linux/man-pages/man2/sigaction.2.html), [sigprocmask(2)](https://man7.org/linux/man-pages/man2/sigprocmask.2.html), [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html), [wait(2)](https://man7.org/linux/man-pages/man2/waitpid.2.html). Model C17 murni terpisah dari tes POSIX/Linux. Kode asli hanya mapping anonymous private lokal, child tunggal, sinyal pada diri sendiri dan resource cleanup. Compiler/run di CI merupakan gerbang terpisah dari bukti konseptual; tidak mengklaim eksekusi hardware atau mengukur COW.
+
+### Bab 11.1 A — File, stream, descriptor dan penyimpanan
+
+Data pada register atau heap tidak otomatis bertahan ketika program berakhir. Sistem operasi menyediakan abstraksi file untuk memenuhi kebutuhan penyimpanan dan komunikasi. Kita akan mempelajari antarmuka ISO C dan POSIX secara terpisah.
+
+Contoh kode bertanda pengujian di sini mandiri, menggunakan file sementara milik program sendiri. POSIX bukan bagian wajib dari ISO C; contoh POSIX ditujukan lingkungan Linux/POSIX dengan compiler C17. Hasil pada sistem lain perlu diverifikasi.
+
+#### CSP11.01 — File descriptor, stream dan buffering
+
+*File* adalah objek data yang dibuka melalui sistem operasi. *Descriptor* berarti pengenal: pada POSIX, file descriptor adalah bilangan bulat nonnegatif yang merujuk pada entri descriptor proses. Entri itu merujuk ke open file description, yang antara lain menyimpan offset dan flag status. Dua descriptor bisa merujuk pada open file description yang sama, misalnya setelah dup, tanpa menjadi dua salinan file.
+
+*Stream* berarti aliran. Dalam ISO C, objek FILE mengelola keadaan antarmuka stdio: buffering, indikator posisi, EOF, kesalahan dan aspek lain. Pada POSIX, stream file biasa umumnya memiliki descriptor di bawahnya; ISO C tidak menetapkan konsep descriptor.
+
+Buffering menampung data sementara. Jika program menulis banyak potongan kecil dengan fwrite, pustaka bisa menggabungkannya sebelum meminta I/O sistem operasi. Buffer pustaka berbeda dari cache kernel dan cache perangkat penyimpanan. Flush buffer pustaka tidak dengan sendirinya berarti data sudah tahan kehilangan daya.
+
+Ukuran buffer 4096 byte dapat menampung 128 potongan berukuran 32 byte:
+
+```math
+4096/32=128
+```
+
+Ini hitungan kapasitas, bukan jaminan tepat satu system call. Implementasi stdio dan mode buffering menentukan kapan flush terjadi.
+
+Mode text vs binary dalam ISO C dapat memberi transformasi representasi yang berbeda, seperti baris baru pada beberapa platform. File format byte sebaiknya dibuka dengan mode binary. Di POSIX, pembeda b pada mode standar tidak mengubah perilaku biasa, tetapi tetap berguna untuk portabilitas C.
+
+fread dan fwrite mengembalikan jumlah elemen, bukan jumlah byte kecuali size=1. Jika meminta 4 elemen masing-masing 8 byte dan hasil 3, tiga elemen lengkap telah dihitung. Jangan membaca elemen keempat sebagai data lengkap. Gunakan feof/ferror setelah hasil kurang untuk membedakan kondisi. Jangan memakai feof sebagai prediksi EOF sebelum melakukan baca.
+
+Contoh berikut menunjukkan file sementara, byte nol di tengah data, hasil baca pendek dan indikator EOF.
+
+<!-- c17-test: csp11-stdio-roundtrip -->
+```c
+#include <assert.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    const unsigned char src[] = {0x41, 0, 0xff, 0x42};
+    unsigned char dst[8] = {0};
+    FILE *f = tmpfile();
+    assert(f != NULL);
+    assert(fwrite(src, 1, sizeof src, f) == sizeof src);
+    assert(fflush(f) == 0);
+    assert(fseek(f, 0L, SEEK_SET) == 0);
+    assert(fread(dst, 1, sizeof dst, f) == sizeof src);
+    assert(feof(f) != 0);
+    assert(ferror(f) == 0);
+    assert(memcmp(src, dst, sizeof src) == 0);
+    assert(fclose(f) == 0);
+    return 0;
+}
+```
+
+Kompilasi sebagai program C17 dengan assertion aktif (jangan gunakan NDEBUG pada test). tmpfile membuat file biner sementara yang dihapus menurut kontrak pustaka ketika ditutup normal. Kita tidak bergantung pada nama file global.
+
+Ketika stream update mengizinkan baca dan tulis, arah operasi tidak boleh dibalik sembarang: perpindahan output ke input memerlukan fflush atau operasi positioning; perpindahan input ke output memerlukan positioning kecuali input menemui EOF. Contoh melakukan fflush dan fseek sebelum membaca.
+
+**Landasan pengetahuan.** Nilai kembalian dan status memberikan bukti tentang operasi pada antarmuka itu. Data yang terlihat di buffer bukan jaminan telah disimpan secara persisten.
+
+#### CSP11.02 — open/read/write/close dan short I/O
+
+POSIX open menerima pathname, flag akses dan bila diperlukan mode pembuatan. Jika sukses, hasilnya descriptor nonnegatif. Angka 0 juga valid; jangan memperlakukannya sebagai kegagalan. Kegagalan dilaporkan melalui -1 dan errno.
+
+O_RDONLY, O_WRONLY, O_RDWR memilih akses. O_CREAT dapat menciptakan file; parameter mode wajib disediakan bila menggunakan O_CREAT. O_TRUNC dapat merusak isi file lama, maka jangan menggunakannya tanpa niat. O_EXCL bersama O_CREAT meminta pembuatan eksklusif.
+
+read menerima descriptor, alamat buffer, jumlah yang diminta. Ia mengembalikan ssize_t: nilai positif menyatakan byte yang benar-benar dibaca, nol berarti EOF pada aliran byte yang relevan (untuk request dengan ukuran bukan nol), dan -1 menyatakan error. Satu read dapat mengembalikan data kurang karena tersisa sedikit, sinyal, atau karakteristik objek.
+
+write juga mengembalikan banyak byte yang benar-benar diterima operasi. Jika program ingin memindahkan tepat n byte, ia harus mengakumulasi kemajuan, bukan menganggap hasil selalu sama dengan request.
+
+Misal n=13 dan hasil berturut-turut 5, 3, 5. Offset buffer setelah tiap keberhasilan:
+
+```math
+0\longrightarrow5\longrightarrow8\longrightarrow13
+```
+
+Permintaan berikutnya harus menunjuk ke buffer+5, lalu buffer+8, dan masing-masing jumlah tersisa. Pointer hanya boleh bergerak dalam objek buffer dan batas akhir one-past yang sah.
+
+Dengan descriptor seekable, operasi biasa mengubah offset open file description berdasarkan jumlah aktual. dup menghasilkan descriptor baru ke description yang sama; perubahan posisi dari satu dapat terlihat melalui yang lain. Dua open terpisah pada file yang sama umumnya memiliki open file description terpisah.
+
+close melepaskan descriptor. Jangan gunakan kembali bilangan descriptor lama sebagai bukti identitas objek; sistem dapat menggunakan ulang angka itu. close tidak menjamin data file tahan crash.
+
+**Landasan pengetahuan.** Kita harus membaca kontrak objek (file biasa, pipe, socket) dan nilai kembalian. Hasil pendek bukan otomatis error, dan nol pada read berukuran nol bukan bukti EOF.
+
+#### CSP11.03 — errno, EINTR, partial write dan cleanup
+
+errno adalah indikator kesalahan pada antarmuka tertentu. Ia bermakna setelah fungsi memberi indikasi gagal yang sesuai kontraknya; nilai lama dapat tetap ada setelah sukses. Jangan memeriksa errno saja.
+
+EINTR berarti operasi dapat gagal karena gangguan sinyal sebelum transfer yang dilaporkan. Jika write atau read telah memindahkan beberapa byte dan mengembalikan jumlah positif, majukan offset sebanyak jumlah itu. Jika hasil -1 dan errno==EINTR, retry sesuai kontrak fungsi yang bersangkutan.
+
+Untuk descriptor blocking biasa, loop write_all:
+
+1. Simpan offset kemajuan d, awal 0.
+2. Jika d<n, write dari buffer+d dengan ukuran n−d yang masih representable.
+3. Jika hasil positif, tambahkan hasil ke d.
+4. Jika -1/EINTR, ulangi tanpa menambah d.
+5. Jika error lain atau hasil nol tanpa kemajuan, berhenti dan laporkan kegagalan.
+
+EAGAIN/EWOULDBLOCK pada nonblocking I/O bukan permintaan busy-loop tak terbatas; perlu readiness dan kebijakan waktu yang sesuai. Kode belajar berikut hanya untuk file blocking kecil; tidak mengklaim pengujian sinyal atau filesystem penuh.
+
+<!-- posix-test: csp11-fd-io -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+static int write_all(int fd, const unsigned char *p, size_t n) {
+    size_t done = 0;
+    while (done < n) {
+        size_t left = n - done;
+        if (left > (size_t)SSIZE_MAX) left = (size_t)SSIZE_MAX;
+        ssize_t r = write(fd, p + done, left);
+        if (r > 0) done += (size_t)r;
+        else if (r < 0 && errno == EINTR) continue;
+        else {
+            if (r == 0) errno = EIO;
+            return -1;
+        }
+    }
+    return 0;
+}
+
+int main(void) {
+    char name[] = "./csp11-io-XXXXXX";
+    int fd = mkstemp(name);
+    assert(fd >= 0);
+    assert(unlink(name) == 0);
+    const unsigned char src[] = {0, 1, 2, 0xff, 4};
+    unsigned char dst[8] = {0};
+    assert(write_all(fd, src, sizeof src) == 0);
+    assert(lseek(fd, 0, SEEK_SET) == 0);
+    size_t done = 0;
+    while (done < sizeof dst) {
+        ssize_t n = read(fd, dst + done, sizeof dst - done);
+        if (n > 0) done += (size_t)n;
+        else if (n == 0) break;
+        else if (errno != EINTR) assert(0);
+    }
+    assert(done == sizeof src);
+    assert(memcmp(src, dst, done) == 0);
+    int fd2 = dup(fd);
+    assert(fd2 >= 0);
+    assert(lseek(fd2, 1, SEEK_SET) == 1);
+    assert(read(fd, dst, 1) == 1 && dst[0] == 1);
+    assert(close(fd2) == 0);
+    assert(close(fd) == 0);
+    return 0;
+}
+```
+
+mkstemp menggunakan nama unik, lalu unlink menghapus nama dari direktori selagi descriptor masih hidup. File tetap dapat dipakai sampai referensi terakhir ditutup. Test dijalankan di folder sementara yang dapat ditulis dan assertion aktif.
+
+Untuk produksi, pisahkan cleanup dari pelaporan error. Simpan errno utama sebelum operasi cleanup yang mungkin mengubah errno, tutup setiap resource yang dimiliki tepat sekali, lalu laporkan error semula. Kegagalan write di tengah berarti awalan mungkin sudah tertulis; retry seluruh buffer dari awal dapat menduplikasi awalan.
+
+Ada perbedaan penting pada close: Linux dapat melepaskan descriptor sebelum mengetahui error flush. Mengulang close secara membabi buta berisiko menutup descriptor lain yang sudah memakai nomor sama. Menurut catatan man-pages 6.20, POSIX.1-2024 menstandarkan bahwa descriptor tetap terbuka pada close yang gagal dengan EINTR, berbeda dari Linux; baca aturan platform target. Contoh Linux tidak retry close dan memeriksa hasilnya sekali.
+
+**Kontra contoh.** Jika penulis mengirim 100 byte, hasil pertama 40 dan kedua gagal EIO, melaporkan bahwa tidak ada byte ditulis adalah salah. Kontrak operasi harus mengkomunikasikan apakah awalan dapat dipakai atau transaksi harus dianggap tidak lengkap.
+
+#### CSP11.04 — Seek, metadata, directory dan permission
+
+*Seek* berarti berpindah posisi. lseek mengubah offset open file description pada objek seekable. SEEK_SET relatif awal, SEEK_CUR relatif posisi sekarang, SEEK_END relatif akhir file. Hasil sukses merupakan posisi baru, bukan isi byte.
+
+Jika file berukuran 100 byte dan posisi 12, lseek(fd, -3, SEEK_CUR) menghasilkan posisi 9. Membaca 4 byte menghasilkan posisi 13 jika semua byte tersedia. Pipe tidak memiliki offset seekable; lseek pada pipe gagal ESPIPE.
+
+Seek melewati EOF tidak otomatis memperbesar file. Jika kemudian menulis, gap yang belum tertulis dapat menjadi hole (area sparse) dan read pada gap memberi byte nol menurut semantik file regular POSIX. Jumlah blok yang benar-benar dialokasikan adalah masalah filesystem.
+
+Metadata adalah data tentang data: ukuran, mode, kepemilikan, waktu, identitas inode dan tipe objek. fstat bekerja pada descriptor yang telah dibuka; stat bekerja pada pathname, sedangkan lstat memberi informasi tentang symbolic link itu sendiri. Jangan mengasumsikan pemeriksaan pathname diikuti open akan membuka objek yang sama jika pihak lain mengubah direktori antara keduanya.
+
+Direktori memetakan nama ke entri file/objek. opendir/readdir/closedir dipakai untuk menelusuri entri. Urutan readdir bukan urutan alfabet yang dijamin. Jika program memerlukan urutan deterministik, kumpulkan dan urutkan sendiri. Nama file bukan identifier unik global: hard link berbeda dapat merujuk pada inode sama.
+
+Mode izin klasik POSIX memiliki bit read, write dan execute untuk pemilik, grup dan pihak lain. Pada direktori, execute berarti izin menelusuri (search); read berarti membaca daftar nama; write mengizinkan perubahan entri dengan ketentuan lain. Mode 0640 berarti owner rw, group r, others tidak memiliki bit akses. Umask menyaring bit izin pembuatan. Jika mode diminta 0666 dan umask 0027:
+
+```math
+(0666)_8\ \mathrm{AND}\ (\mathrm{NOT}\ (0027)_8)=(0640)_8
+```
+
+Hak efektif dapat dipengaruhi ACL, kredensial dan kebijakan sistem; mode klasik tidak selalu seluruh jawabannya.
+
+**Landasan pengetahuan.** Metadata pathname adalah snapshot, bukan janji tidak berubah. Gunakan descriptor yang dimiliki untuk memeriksa dan melakukan operasi pada objek yang sama bila kontrak menuntut identitas stabil.
+
+#### CSP11.05 — File-system layout, inode dan persistence
+
+File system mengorganisasi penyimpanan menjadi data dan metadata. Model sederhana OSTEP vsfs memakai blok tetap dan wilayah superblock, bitmap inode/data, tabel inode serta blok data. Ini bukan layout universal ext4, XFS, ZFS atau filesystem lain.
+
+*Inode* adalah identitas/struktur metadata file pada model Unix. Ia dapat menyimpan ukuran, tipe, izin, referensi blok atau extent, dan jumlah link. Nama biasanya tersimpan dalam entri direktori, bukan bagian dari identitas inode itu sendiri.
+
+Jika sebuah filesystem hipotetis memakai blok 4096 byte dan file berukuran 9300 byte, kebutuhan blok data penuh atau sebagian:
+
+```math
+N=\left\lceil\frac{9300}{4096}\right\rceil=3
+```
+
+Ruang data teralokasi 12288 byte pada model tanpa sparse, kompresi atau alokasi khusus. Slack internal adalah 2988 byte. Metadata tidak termasuk angka tersebut.
+
+Jika inode mempunyai 6 pointer langsung ke blok 4096 byte, jangkauan langsung adalah 24576 byte. Sebuah blok pointer tidak langsung berisi pointer 4 byte, berarti 1024 pointer. Jika inode juga memiliki satu pointer tidak langsung tunggal, rentang data yang bisa dijangkau dalam model:
+
+```math
+(6+1024)\cdot4096=4218880\text{ byte}
+```
+
+Mengakses blok di wilayah indirect dapat memerlukan membaca blok pointer dahulu; cache dapat mengurangi biaya aktual. Banyak filesystem memakai extent atau pohon, sehingga perhitungan ini bukan ukuran file maksimum universal.
+
+Persistence berarti data diharapkan tetap ada melampaui durasi proses atau kehilangan daya sesuai kontrak perangkat. File system menerjemahkan operasi nama/offset menjadi operasi data dan metadata. Karena sebuah perubahan file sering mengubah beberapa blok, kegagalan di tengah dapat meninggalkan struktur konsisten atau tidak tergantung protokol recovery.
+
+Contoh pembuatan file baru memerlukan alokasi inode, entri direktori, dan mungkin blok data. Jika bitmap menyatakan blok bebas tetapi inode menunjuk ke blok tersebut, invariant alokasi rusak. Ini menjelaskan mengapa persistence berbeda dari sekadar menulis byte ke RAM cache.
+
+**Landasan pengetahuan.** Algoritme layout model dapat dihitung, tetapi data aktual filesystem hanya bisa diketahui melalui dokumentasi dan bukti observasi implementasi yang benar. Hindari mengubah filesystem atau disk nyata untuk latihan dasar.
+
+
+#### Latihan bertahap (40 soal)
+
+1. Apakah fd 0 merupakan error open?
+2. Apa beda descriptor dan FILE?
+3. fread size=4, nmemb=5 mengembalikan 3. Berapa byte elemen lengkap?
+4. Apakah fflush menjamin power-loss durability?
+5. Buffer 2048 byte dan potongan 16 byte, muat berapa?
+6. Mengapa feof sebelum read tidak dapat menentukan akhir?
+7. Mengapa gunakan unsigned char untuk data byte?
+8. Apa bedanya text/binary stream?
+9. open dengan O_CREAT harus menyertakan apa?
+10. Kapan O_TRUNC berbahaya?
+11. read 8 byte mengembalikan 3. Apakah error?
+12. write 10 byte mengembalikan 6. Permintaan berikutnya?
+13. read nonzero request pada file biasa menghasilkan 0. Apa artinya?
+14. Apakah dua descriptor hasil dup memiliki offset independen?
+15. Apa hasil open -1?
+16. Kenapa descriptor lama jangan digunakan sesudah close?
+17. write hasil 4, errno lama EINTR. Apa dilakukan?
+18. read -1/EINTR pada descriptor blocking. Apa kebijakan loop?
+19. write 0 padahal masih 9 byte. Apa risiko loop?
+20. write -1/EAGAIN nonblocking. Apa yang tidak tepat?
+21. Transfer 12, hasil 5 lalu 2. Offset dan sisa?
+22. Mengapa simpan errno sebelum cleanup?
+23. Mengapa Linux close EINTR tidak diulang buta?
+24. write 8 dari 12 lalu gagal. Apakah rollback otomatis?
+25. Seek posisi 14 plus offset −6 SEEK_CUR. Posisi?
+26. File 23 byte, SEEK_END−5. Posisi?
+27. lseek pipe memberi apa?
+28. Seek melampaui EOF tetapi tidak menulis. Ukuran berubah?
+29. 0644 artinya?
+30. Umask 0022 dan mode 0666. Izin klasik hasil?
+31. Mengapa fstat dapat membantu stabilitas identitas?
+32. Apakah readdir wajib urut alfabet?
+33. File 4097 byte, blok 4096. Jumlah blok data tanpa sparse?
+34. File 12000 byte, blok 4096. Slack internal?
+35. Blok indirect 4096, pointer 8. Jumlah pointer?
+36. 8 pointer langsung, blok 1024. Kapasitas langsung?
+37. Hard link A dan B menunjuk inode sama. Apakah data otomatis dua salinan?
+38. Apa peran inode bitmap?
+39. Apa risiko inode menunjuk blok yang bitmap tandai bebas?
+40. Apakah layout vsfs sama dengan semua filesystem?
+
+#### Evaluasi mandiri (10 soal)
+
+Target minimal 32/40, tiap soal 4 poin: konsep 1, langkah 2, batas 1.
+
+1. Bandingkan stream FILE, descriptor, open file description.
+2. fwrite 3 elemen size 5, hasil 2. Berapa byte lengkap dan bagaimana cek error?
+3. Tulis algoritma read_exact 10 byte dengan hasil 4, -1/EINTR, 6.
+4. write 6,2,-1/EIO dari total 15. Apa yang dilaporkan?
+5. Dua open berbeda ke file sama dan satu dup dari yang pertama. Siapa berbagi posisi?
+6. File 20 byte, seek ke 50, tulis 1. Ukuran dan gap?
+7. Jelaskan izin execute direktori dan mengapa tidak sama dengan eksekusi program.
+8. Block 4096, inode 4 langsung dan satu indirect pointer 4 byte. Kapasitas model?
+9. File 10000 byte, blok 1024. Alokasi dan slack?
+10. Mengapa satu write sukses belum membuktikan inode dan data tahan crash?
+
+#### Solusi latihan
+
+1. Tidak; error -1.
+2. Descriptor adalah handle POSIX; FILE merupakan keadaan stream pustaka C.
+3. 12 byte.
+4. Tidak; hanya flush pada lapisan pustaka.
+5. 128.
+6. Indikator baru ditetapkan setelah operasi baca menjumpai EOF.
+7. Memberi representasi nilai byte tanpa tanda, termasuk 0 dan bit tinggi.
+8. Text boleh menerapkan transformasi implementasi; binary untuk representasi data byte.
+9. Mode pembuatan.
+10. Saat file lama tidak dimaksudkan dikosongkan.
+11. Bukan; tiga byte tersedia/berhasil.
+12. Pointer +6, panjang 4.
+13. EOF pada posisi tersebut.
+14. Tidak; open file description sama.
+15. Gagal; baca errno.
+16. Angkanya dapat dipakai ulang.
+17. Majukan 4; errno lama tidak relevan.
+18. Retry tanpa kemajuan, sesuai kontrak.
+19. Tidak maju, loop tanpa akhir; laporkan no-progress.
+20. Busy-loop tak terbatas; gunakan readiness/kebijakan waktu.
+21. 7, sisa 5.
+22. Cleanup dapat mengubah errno.
+23. Descriptor dapat telah ditutup lalu dipakai ulang.
+24. Tidak; 8 byte mungkin terlanjur tertulis.
+25. 8.
+26. 18.
+27. Error ESPIPE.
+28. Tidak.
+29. Owner rw, group r, others r.
+30. 0644.
+31. Mengamati objek yang dirujuk descriptor yang sudah dibuka.
+32. Tidak.
+33. 2.
+34. 12288−12000=288 byte.
+35. 512.
+36. 8192 byte.
+37. Tidak.
+38. Melacak inode bebas/teralokasi dalam model.
+39. Blok dapat dialokasikan ulang dan korupsi data.
+40. Tidak; model pedagogis.
+
+#### Solusi evaluasi
+
+1. FILE mengelola stdio; descriptor index handle proses; description memuat status dan offset, bisa dibagi oleh dup.
+2. 10; hasil pendek, periksa ferror/kontrak, jangan asumsikan elemen ketiga lengkap.
+3. Offset 4, ulangi tanpa kemajuan, lalu 10 selesai.
+4. 8 byte telah diterima, sisa 7 tidak berhasil; tidak menjanjikan rollback.
+5. Descriptor pertama dan dup; open kedua punya description terpisah.
+6. 51 byte; offset 20–49 berisi nol secara logis, alokasi fisik bergantung filesystem.
+7. Execute pada direktori memberi search/traversal; operasi list/ubah entri punya izin terkait.
+8. (4+1024)×4096=4210688 byte.
+9. 10 blok =10240 byte, slack 240.
+10. Penyimpanan mungkin buffered, update beberapa struktur dapat belum durable; recovery dan sync diperlukan.
+
+#### Kredit dan batas sumber
+
+- K23 [WG14 N3096 (2023 draft), §7.23.3, §§7.23.5–10](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), stream, direct I/O, posisi, error; contoh memakai subset C17.
+- K34 OSTEP v1.10, [Ch39 Files and Directories](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), [Ch40 File System Implementation](https://pages.cs.wisc.edu/~remzi/OSTEP/file-implementation.pdf), §§40.1–40.4: abstraksi, layout dan inode.
+- K38 Linux man-pages 6.20, [open(2)](https://man7.org/linux/man-pages/man2/open.2.html), [read(2)](https://man7.org/linux/man-pages/man2/read.2.html), [write(2)](https://man7.org/linux/man-pages/man2/write.2.html), [close(2)](https://man7.org/linux/man-pages/man2/close.2.html) (termasuk perbedaan POSIX.1-2024 EINTR), [lseek(2)](https://man7.org/linux/man-pages/man2/lseek.2.html); dokumentasi primer Linux. Halaman Open Group POSIX.1-2024 tidak dapat diakses pada pembacaan ini; tidak mengklaim cakupan lengkap standar tersebut.
+
+Program original mandiri menargetkan pengujian C17/POSIX Linux dengan assertion aktif. Tidak ada klaim power-loss, short write/EINTR fault injection, atau pengukuran I/O fisik.
+
+### Bab 11.1 B — Durability, komunikasi lokal dan format data
+
+Bagian lalu membedakan descriptor, stream dan penyimpanan. Sekarang kita memperluasnya menjadi kontrak yang dapat dipakai untuk menyimpan data dengan aman, berkomunikasi dan membaca format data yang rusak tanpa menimbulkan undefined behavior.
+
+#### CSP11.06 — Cache, fsync, crash consistency dan atomic rename
+
+Cache adalah salinan data sementara yang mempercepat akses. *Durability* (daya tahan data) berarti suatu hasil tetap dapat diperoleh setelah jenis kegagalan yang ditentukan. Kita perlu menyebutkan jenis kegagalannya: proses mati, OS crash, daya hilang, atau kerusakan media adalah keadaan berbeda.
+
+Untuk FILE, fflush menyerahkan data buffer pustaka ke lingkungan I/O. Untuk descriptor file pada Linux, fsync meminta sinkronisasi data file dan metadata ke perangkat penyimpanan, lalu memeriksa respons. fdatasync mempunyai cakupan metadata yang diperlukan untuk pembacaan kembali, bukan semua metadata. Jika ada error, perlakukan hasil durability sebagai gagal atau tidak pasti.
+
+fsync file tidak otomatis menyinkronkan perubahan nama pada direktori. Pada Linux, strategi penggantian file di filesystem yang mendukung operasi tersebut:
+
+1. Buat file sementara unik pada direktori tujuan yang sama.
+2. Tulis konten baru secara lengkap, periksa hasil.
+3. Jika memakai stdio, fflush; lalu fsync file dan periksa.
+4. Tutup dan periksa hasil sesuai aturan target.
+5. rename file sementara ke nama tujuan secara atomik.
+6. fsync direktori untuk meminta durability entri nama dan periksa hasil.
+
+Dalam operasi rename yang didukung pada filesystem yang sama, pembaca nama tujuan melihat nama lama atau baru, bukan keadaan nama tujuan hilang selama penggantian. Descriptor yang sudah membuka objek lama tetap merujuk ke objek lama. Atomic rename adalah atomisitas perubahan namespace, bukan transaksi seluruh sistem file atau bukti daya tahan setelah crash. Rename lintas filesystem dapat gagal EXDEV.
+
+Jika program crash sebelum rename, target lama masih diharapkan menjadi referensi publik dalam model. Jika crash setelah rename namun sebelum direktori sync, status tahan crash tidak boleh dijanjikan. Error setelah rename sulit dibatalkan: jangan mengatakan rollback berhasil tanpa bukti.
+
+*Crash consistency* berarti struktur data tetap dalam keadaan yang dapat dipulihkan menurut protokol saat kegagalan terjadi. OSTEP membahas FSCK (pemeriksa filesystem) dan journaling. Journal menyimpan informasi transaksi yang diperlukan, menandai commit sesuai aturan, dan membantu pemulihan. Copy-on-write mempunyai strategi berbeda: tulis struktur baru dan publikasikan akar baru secara terkoordinasi. Keduanya tidak otomatis memberi backup dari kegagalan media atau logika aplikasi.
+
+Test berikut hanya menguji penggantian nama dan identitas descriptor pada folder privat sementara. Ia memeriksa fsync, tetapi tidak memutus daya dan tidak mengklaim crash consistency.
+
+<!-- posix-test: csp11-rename-replacement -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+int main(void) {
+    char dir[] = "./csp11-replace-XXXXXX";
+    assert(mkdtemp(dir) != NULL);
+    char target[128], temp[128];
+    int n = snprintf(target, sizeof target, "%s/current", dir);
+    assert(n > 0 && (size_t)n < sizeof target);
+    n = snprintf(temp, sizeof temp, "%s/staged", dir);
+    assert(n > 0 && (size_t)n < sizeof temp);
+    int oldfd = open(target, O_CREAT|O_EXCL|O_RDWR, 0600);
+    assert(oldfd >= 0);
+    assert(write(oldfd, "A", 1) == 1);
+    int newfd = open(temp, O_CREAT|O_EXCL|O_WRONLY, 0600);
+    assert(newfd >= 0);
+    assert(write(newfd, "B", 1) == 1);
+    assert(fsync(newfd) == 0);
+    assert(close(newfd) == 0);
+    assert(rename(temp, target) == 0);
+    int dirfd = open(dir, O_RDONLY|O_DIRECTORY);
+    assert(dirfd >= 0);
+    assert(fsync(dirfd) == 0);
+    assert(close(dirfd) == 0);
+    int current = open(target, O_RDONLY);
+    assert(current >= 0);
+    char c;
+    assert(read(current, &c, 1) == 1 && c == 'B');
+    assert(lseek(oldfd, 0, SEEK_SET) == 0);
+    assert(read(oldfd, &c, 1) == 1 && c == 'A');
+    assert(close(current) == 0);
+    assert(close(oldfd) == 0);
+    assert(unlink(target) == 0);
+    assert(rmdir(dir) == 0);
+    return 0;
+}
+```
+
+O_DIRECTORY dan directory fsync di sini ditargetkan Linux; bila filesystem CI tidak mendukung fsync direktori, test gagal sebagai batas lingkungan, bukan bukti rename tidak atomik.
+
+**Landasan pengetahuan.** Test normal tidak dapat membuktikan kondisi setelah power loss. Uji kegagalan harus memakai lingkungan yang terisolasi, model restart dan invariant recovery, bukan memutus daya komputer sehari-hari.
+
+#### CSP11.07 — Pipe, redirection dan bounded IPC
+
+IPC berarti *inter-process communication* atau komunikasi antarproses. Pipe adalah saluran byte searah. POSIX pipe memberi dua descriptor: read end dan write end. Data dimasukkan pada write end dan dibaca berurutan pada read end.
+
+Pipe memiliki kapasitas terbatas. Jika penuh, write blocking dapat menunggu pembaca. Jika kosong namun ada writer, read blocking dapat menunggu data. Jika semua write end ditutup dan buffer kosong, read memberi EOF. Menyisakan satu salinan write end pada proses yang tidak menggunakannya dapat menyebabkan pembaca menunggu terus.
+
+Redirection berarti pengalihan stream. Shell dapat mengganti descriptor stdin (0), stdout (1) atau stderr (2) sebelum menjalankan program. dup2 memasang referensi descriptor ke nomor tujuan, menggantikan descriptor lama sesuai kontraknya. Ini bukan manipulasi isi file, tetapi perubahan hubungan handle.
+
+POSIX menjamin aturan atomisitas penulisan pipe sampai PIPE_BUF dengan syarat yang relevan; penulisan yang lebih besar dapat bercampur antarwriter. Bahkan satu write atomik bukan berarti satu read mengembalikan tepat satu pesan. Pipe adalah stream byte; aplikasi perlu framing bila membutuhkan batas pesan.
+
+Contoh berikut menggunakan pipe, fork, dup2 dan waitpid untuk komunikasi lokal, tanpa menjalankan perintah luar atau mengakses jaringan. Child menulis lima byte dan menutup stdout yang dialihkan. Parent menutup write end, membaca hingga EOF, lalu memeriksa exit status.
+
+<!-- posix-test: csp11-pipe-redirection -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <errno.h>
+#include <string.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+int main(void) {
+    int f[2];
+    assert(pipe(f) == 0);
+    pid_t child = fork();
+    assert(child >= 0);
+    if (child == 0) {
+        if (close(f[0]) != 0) _exit(1);
+        if (dup2(f[1], STDOUT_FILENO) == -1) _exit(2);
+        if (f[1] != STDOUT_FILENO && close(f[1]) != 0) _exit(3);
+        const char msg[] = "hello";
+        size_t done = 0;
+        while (done < sizeof msg - 1) {
+            ssize_t n = write(STDOUT_FILENO, msg + done,
+                              sizeof msg - 1 - done);
+            if (n > 0) done += (size_t)n;
+            else if (n < 0 && errno == EINTR) continue;
+            else _exit(4);
+        }
+        if (close(STDOUT_FILENO) != 0) _exit(5);
+        _exit(0);
+    }
+    assert(close(f[1]) == 0);
+    char got[8] = {0};
+    size_t used = 0;
+    for (;;) {
+        assert(used < sizeof got);
+        ssize_t n = read(f[0], got + used, sizeof got - used);
+        if (n > 0) used += (size_t)n;
+        else if (n == 0) break;
+        else if (errno != EINTR) assert(0);
+    }
+    assert(close(f[0]) == 0);
+    int status;
+    pid_t w;
+    do { w = waitpid(child, &status, 0); } while (w < 0 && errno == EINTR);
+    assert(w == child);
+    assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
+    assert(used == 5 && memcmp(got, "hello", 5) == 0);
+    return 0;
+}
+```
+
+Dalam kode ini stdin/stdout/stderr pada proses test diasumsikan descriptor biasa yang sudah terbuka. _exit pada child menghindari flush ulang buffer stdio milik proses parent. Untuk proses lebih kompleks, close-on-exec dan kontrol descriptor warisan penting. Jangan menunggu writer selesai sebelum mulai menguras pipe untuk data besar: writer dapat tertahan oleh kapasitas pipe dan parent tertahan menunggu writer.
+
+*Backpressure* adalah penahanan laju produsen ketika konsumen tidak cukup cepat. Batas buffer memaksa sistem menentukan kebijakan: tunggu, laporkan penuh, atau buang data secara eksplisit sesuai kebutuhan; kehilangan diam-diam bukan kebijakan yang aman.
+
+#### CSP11.08 — TCP/UDP, socket API dan framing
+
+Socket adalah endpoint komunikasi. Dalam POSIX, socket menghasilkan descriptor dengan domain dan tipe. TCP menyediakan aliran byte tersambung dan berurutan; UDP menyediakan datagram, yaitu unit pesan tersendiri, tanpa jaminan semua datagram sampai atau terurut.
+
+Untuk TCP, server konseptual membuat socket, bind alamat/port, listen, accept koneksi, lalu berkomunikasi dengan descriptor koneksi. Client membuat socket dan connect. Pada UDP, aplikasi umumnya memakai sendto/recvfrom dengan alamat peer, atau dapat memakai socket UDP yang di-connect untuk menentukan peer. UDP connect tidak berarti handshake dan reliabilitas TCP.
+
+TCP tidak mempertahankan batas write. Satu send 100 byte dapat dibaca sebagai 30 lalu 70. Dua send kecil dapat dibaca bersamaan. recv mengembalikan nol pada koneksi stream yang peer-nya menutup arah kirim secara teratur, tetapi nol dapat pula berkaitan dengan permintaan nol byte; aturan datagram berbeda, datagram kosong sah.
+
+Framing berarti menentukan batas pesan dalam stream. Misalnya protokol memakai header panjang 2 byte big-endian. Setiap pesan memiliki 2 byte header diikuti payload sejumlah yang ditetapkan.
+
+Jika data 00 03 41 42 43 dikirim melalui TCP, receiver bisa melihat potongan 00, 03 41, lalu 42 43. Parser perlu state: kumpulkan dua byte header, hitung n=3, kumpulkan seluruh tiga byte, baru keluarkan satu pesan.
+
+Jika header menetapkan maksimum 1024 byte, nilai 65535 ditolak sebelum alokasi. Saat EOF tiba di tengah header/payload, laporkan pesan terpotong. Jika payload nol diperbolehkan, 00 00 menghasilkan pesan kosong, bukan EOF stream.
+
+UDP mempertahankan batas datagram, tetapi jika receive buffer terlalu kecil, pesan bisa terpotong/dibuang sisanya sesuai API dan flag. Pengiriman UDP berhasil pada pengirim tidak membuktikan penerima mendapat data. TCP mengatur reliabilitas stream, tetapi bukan bukti aplikasi peer telah memproses atau menyimpan data. ACK tingkat aplikasi diperlukan jika kontrak membutuhkan bukti itu.
+
+Untuk pengujian ini kita hanya memakai model chunk sequence di memori. Loopback 127.0.0.1 secara konseptual memungkinkan komunikasi pada host sendiri, tetapi tidak ada socket atau lalu lintas jaringan yang dibuat pada test bab ini.
+
+**Landasan pengetahuan.** Kontrak transport, protokol aplikasi, dan keberhasilan bisnis adalah tiga lapisan berbeda. Jangan menggunakan hasil send sebagai bukti operasi aplikasi terpenuhi.
+
+#### CSP11.09 — Robust serialization dan endian-safe I/O
+
+Serialisasi adalah konversi data ke urutan byte yang ditetapkan. Deserialize membaliknya setelah memvalidasi bentuk. Menulis struct C langsung dengan fwrite bukan format pertukaran yang stabil: padding, ukuran tipe, endianness dan representasi dapat berbeda.
+
+Tentukan format byte secara eksplisit. Contoh format satu record:
+
+| Offset | Arti |
+| --- | --- |
+| 0–1 | Magic bytes 4D 4D (identitas format) |
+| 2 | Versi, harus 1 |
+| 3–4 | Panjang payload unsigned big-endian |
+| 5–akhir | Payload, maksimal 4 byte pada model |
+
+Big-endian berarti byte paling signifikan dahulu. Untuk 513, dua byte 02 01:
+
+```math
+2\cdot256+1=513
+```
+
+Gunakan operasi dengan tipe unsigned yang cukup lebar dan validasi panjang sebelum mengakses buffer. Misal n total minimal 5. Periksa dahulu n>=5, kemudian payload length sama dengan n−5 dan maksimum 4. Jangan menghitung n−5 sebelum memastikan n>=5, karena size_t unsigned dapat wrap.
+
+Kode C17 berikut menyusun record dan mendekode tanpa cast pointer ke struct, tanpa akses melewati batas. Test menggunakan golden bytes dan input terpotong, versi salah, ukuran terlalu besar, magic salah, dan payload nol.
+
+<!-- c17-test: csp11-record-format -->
+```c
+#include <assert.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <string.h>
+
+enum { HEADER = 5, LIMIT = 4 };
+
+static size_t encode(unsigned char *out, size_t cap,
+                     const unsigned char *data, size_t len) {
+    if (len > LIMIT || cap < HEADER || len > cap - HEADER) return 0;
+    out[0] = 0x4d; out[1] = 0x4d; out[2] = 1;
+    out[3] = (unsigned char)(len / 256u);
+    out[4] = (unsigned char)(len % 256u);
+    if (len != 0) memcpy(out + HEADER, data, len);
+    return HEADER + len;
+}
+
+static int decode(const unsigned char *in, size_t n,
+                  unsigned char *out, size_t cap, size_t *len) {
+    if (n < HEADER || in[0] != 0x4d || in[1] != 0x4d || in[2] != 1)
+        return 0;
+    uint32_t wanted = (uint32_t)in[3] * 256u + (uint32_t)in[4];
+    if (wanted > LIMIT || wanted > cap || wanted != n - HEADER)
+        return 0;
+    if (wanted != 0) memcpy(out, in + HEADER, (size_t)wanted);
+    *len = (size_t)wanted;
+    return 1;
+}
+
+int main(void) {
+    const unsigned char data[] = {0x00, 0xff, 0x41};
+    const unsigned char golden[] = {0x4d,0x4d,1,0,3,0,0xff,0x41};
+    unsigned char buf[9], out[4] = {0};
+    size_t n = encode(buf, sizeof buf, data, sizeof data);
+    assert(n == sizeof golden && memcmp(buf, golden, n) == 0);
+    size_t len = 99;
+    assert(decode(buf, n, out, sizeof out, &len));
+    assert(len == sizeof data && memcmp(data,out,len) == 0);
+    for (size_t i=0;i<n;i++) {
+        len = 99;
+        assert(!decode(buf,i,out,sizeof out,&len) && len == 99);
+    }
+    buf[2] = 2;
+    assert(!decode(buf,n,out,sizeof out,&len));
+    buf[2] = 1; buf[3] = 0xff;
+    assert(!decode(buf,n,out,sizeof out,&len));
+    buf[3] = 0; buf[0] = 0;
+    assert(!decode(buf,n,out,sizeof out,&len));
+    assert(encode(buf,4,data,sizeof data) == 0);
+    n = encode(buf,sizeof buf,NULL,0);
+    assert(n == HEADER && decode(buf,n,out,sizeof out,&len) && len == 0);
+    return 0;
+}
+```
+
+Kontrak pointer: buffer valid untuk panjang yang diberikan; encode input/output tidak overlap bila len>0, demikian pula decode. Contoh menargetkan platform dengan octet 8-bit dan uint32_t yang tersedia (Linux CI). Ia tidak mendefinisikan format teks locale. Jika payload adalah UTF-8, tambahkan validasi UTF-8 terpisah. Decoder record lengkap di atas baru dipanggil setelah framing menyediakan satu record utuh; jangan menggunakan parser sebagai pengganti framing stream.
+
+#### CSP11.10 — Logging, diagnostics dan reproducible file-format tests
+
+Log adalah catatan kejadian. Diagnostic memberi informasi yang membantu mengisolasi penyebab kegagalan. Reproducible berarti pengujian dapat diulang dari input, versi, langkah dan hasil yang diketahui.
+
+Format log sebaiknya membedakan stage, status, offset, jumlah yang diminta dan jumlah aktual, tanpa menumpahkan data pengguna yang sensitif. Misal decoder menolak record karena header panjang 3 tetapi payload hanya 2. Log yang berguna mencatat stage=decode, expected=3, actual=2, status=truncated.
+
+Perhatikan tiga kelas pengujian:
+
+- Golden test membandingkan byte yang dihasilkan dengan byte acuan yang ditulis independen.
+- Roundtrip menguji decoder(encoder(x))=x untuk domain yang ditentukan.
+- Negative test menguji kegagalan input rusak atau melanggar batas.
+
+Roundtrip saja tidak cukup. Encoder dan decoder yang sama-sama membalik endianness dari spesifikasi tetap bisa lolos roundtrip, tetapi golden test mendeteksinya. Negative test memeriksa bahwa kegagalan tidak mengubah output publik atau menyebabkan akses ilegal.
+
+Test format di atas memeriksa setiap prefix terpotong serta versi, panjang dan magic. Tambahkan kasus trailing byte, kapasitas output kurang, batas panjang maksimum dan input kosong. Catat compiler/flag yang benar-benar digunakan, input hex, dan exit status. Sanitizer dapat membantu menemukan akses di luar batas pada jalur yang teruji, tetapi bukan pembuktian semua input.
+
+Ketika error I/O terjadi, pertahankan bukti error awal, jangan mencetak sukses setelah cleanup gagal, dan jangan mencampur data biner ke stdout jika stdout digunakan untuk protokol. Diagnostic dapat diarahkan ke stderr atau log terstruktur.
+
+**Landasan pengetahuan.** Hasil pengujian harus memuat lingkungan dan cakupannya. Tidak ada klaim reliability jaringan, persistence power-loss, atau pengukuran performa dari tes program lokal yang singkat.
+
+
+#### Latihan (40 soal)
+
+1. Apakah fflush sama dengan fsync?
+2. fsync file sukses, direktori belum disinkronkan. Apa belum dijamin?
+3. Rename lintas filesystem dapat gagal dengan error apa?
+4. Apakah descriptor lama berubah menunjuk file baru setelah rename replacement?
+5. Crash sebelum rename. Apakah konten staging sudah menjadi target publik?
+6. Crash setelah rename tetapi sebelum directory fsync. Apa kesimpulan?
+7. Apa peran journal?
+8. Apakah journaling pengganti backup?
+9. Pipe kosong, writer masih terbuka. read blocking dapat apa?
+10. Pipe kosong, semua writer tutup. read nonzero request?
+11. Mengapa parent perlu close write end?
+12. Apa fungsi dup2(fd,1)?
+13. Apakah satu write atomik PIPE_BUF selalu satu read?
+14. Pipe penuh, writer blocking, parent wait sebelum baca: risiko?
+15. Apa fungsi waitpid?
+16. Mengapa bounded buffer membutuhkan backpressure?
+17. TCP mengirim 12 byte, recv 4. Sisa?
+18. Dua send TCP masing-masing 5. Apakah recv wajib dua kali 5?
+19. Header panjang 00 04, payload dua byte lalu EOF. Hasil?
+20. Header 00 00 dan panjang nol diizinkan. Apa artinya?
+21. Siapa memakai listen dan accept?
+22. UDP connect apakah sama dengan handshake TCP?
+23. UDP send sukses menjamin penerima menyimpan data?
+24. Buffer UDP lebih kecil dari datagram. Apa risiko?
+25. Ubah nilai 258 ke header big-endian 2 byte.
+26. Decode 01 00 sebagai panjang big-endian.
+27. Mengapa fwrite struct tidak format portabel?
+28. Record format contoh dengan n=4. Valid?
+29. Record header length=4, total 8. Valid?
+30. Magic salah tetapi panjang cocok. Valid?
+31. Mengapa cek n>=HEADER sebelum n−HEADER?
+32. Kapan memcpy boleh untuk encode/decode contoh?
+33. Apa arti golden byte test?
+34. Encoder/dekoder sama-sama little-endian padahal spec big-endian. Roundtrip?
+35. Apakah sanitizer membuktikan semua input aman?
+36. Apa yang dicatat saat payload terpotong?
+37. Output biner lewat stdout, log di mana?
+38. Mengapa dokumentasikan compiler/flag?
+39. Jika cleanup gagal, boleh lapor sukses total?
+40. Sebutkan tiga kasus negatif record.
+
+#### Evaluasi (10 soal)
+
+Target 32/40, masing-masing 4 poin: konsep 1, metode 2, batas/hasil 1.
+
+1. Susun urutan replacement file tahan crash sesuai dukungan Linux.
+2. Apa bedanya atomic rename dan durable rename?
+3. Dua proses memiliki write end pipe. Satu tutup, buffer kosong. EOF?
+4. Parent harus mengirim 1 MiB dan child menerima melalui pipe kapasitas kecil. Bagaimana mencegah deadlock?
+5. TCP menerima chunk 00,03 41,42 43,00 00. Parser mengeluarkan apa jika panjang nol sah?
+6. Mengapa TCP send sukses tidak sama dengan ACK bisnis?
+7. Record payload 01 02 03 dari format contoh. Golden bytes?
+8. Header panjang FF FF pada maksimum 4. Kapan reject?
+9. Rancang tiga tes komplementer untuk endianness, kerusakan input dan roundtrip.
+10. Apakah test rename normal membuktikan power loss? Bagaimana perluasan bukti?
+
+#### Solusi latihan
+
+1. Tidak; lapisan pustaka vs sinkronisasi file pada OS.
+2. Durability entri nama.
+3. EXDEV.
+4. Tidak; tetap objek lama.
+5. Belum; target lama masih referensi publik pada model.
+6. Namespace saat berjalan berubah, durability setelah restart belum terjamin.
+7. Mencatat informasi transaksi untuk recovery sesuai protokol.
+8. Tidak.
+9. Menunggu data.
+10. 0, EOF.
+11. Agar reader dapat melihat EOF setelah writer lain tutup.
+12. Pasang fd ke nomor stdout; bukan menyalin isi.
+13. Tidak; stream tidak mempertahankan batas pesan.
+14. Deadlock tunggu writer dan ruang pipe.
+15. Menunggu/mengambil status child tertentu.
+16. Untuk mencegah pertumbuhan/kebocoran data tanpa batas; pilih kebijakan saat penuh.
+17. 8 byte belum dibaca dari stream.
+18. Tidak.
+19. Truncated, tidak mengeluarkan pesan lengkap.
+20. Pesan kosong.
+21. Server TCP konseptual, pada socket pendengar.
+22. Tidak; UDP menetapkan peer default.
+23. Tidak.
+24. Truncation dan sisa datagram dapat hilang sesuai API.
+25. 01 02.
+26. 256.
+27. Padding, ukuran tipe, endian dan representasi dapat berbeda.
+28. Tidak, header minimal 5 byte.
+29. Tidak, payload aktual 3.
+30. Tidak.
+31. Mencegah unsigned wrap.
+32. Buffer sah, cukup besar dan tak overlap ketika panjang nonnol.
+33. Bandingkan hasil dengan byte acuan independen.
+34. Dapat lolos; golden test mendeteksi.
+35. Tidak, memeriksa jalur yang dieksekusi.
+36. Stage, panjang harapan/aktual, status; jangan data sensitif.
+37. stderr atau saluran terpisah.
+38. Reproduksi dan atribusi hasil uji.
+39. Tidak; status akhir harus mencerminkan kegagalan.
+40. Header terpotong, versi salah, panjang melebihi limit (atau trailing/magic).
+
+#### Solusi evaluasi
+
+1. Temp unik satu direktori, tulis lengkap/flush, fsync file, close check, rename, fsync direktori, laporkan error.
+2. Atomic berkaitan observasi namespace selama operasi; durable memastikan recovery setelah kegagalan sesuai sync/perangkat.
+3. Belum; writer lain masih terbuka.
+4. Consumer menguras secara concurrent; tutup ujung yang tak dipakai, jangan wait child sebelum transfer memungkinkan selesai.
+5. Pesan ABC dan satu pesan kosong; kumpulkan header/payload lintas chunk.
+6. Transport belum membuktikan peer memproses atau commit data; butuh response aplikasi.
+7. 4D 4D 01 00 03 01 02 03.
+8. Setelah header lengkap, sebelum alokasi atau pembacaan payload.
+9. Golden byte multi-byte, negative truncation/length/versi, roundtrip nilai batas. Ketiganya memeriksa properti berbeda.
+10. Tidak; perlu simulasi/injeksi crash terisolasi, restart, invariant recovery, perangkat/FS yang ditentukan.
+
+#### Kredit dan batas sumber
+
+- K34 [OSTEP v1.10 Ch42 Crash Consistency: FSCK and Journaling](https://pages.cs.wisc.edu/~remzi/OSTEP/file-journaling.pdf), §§42.1–42.3, dan Ch39 untuk operasi file.
+- K38 Linux man-pages 6.20: [fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html), [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html), [pipe(7)](https://man7.org/linux/man-pages/man7/pipe.7.html), [tcp(7)](https://man7.org/linux/man-pages/man7/tcp.7.html), [udp(7)](https://man7.org/linux/man-pages/man7/udp.7.html): perilaku Linux, bukan semua platform. Halaman langsung POSIX.1-2024 Open Group tidak terbaca pada audit ini.
+- K23 [WG14 N3096 §§6.2.6, 7.23, 7.26](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf): representasi objek, I/O dan operasi byte (subset C17 pada contoh). Skema record, kode, pengujian dan soal original.
+
+Tidak ada koneksi jaringan, penulisan file di luar folder privat test, injeksi crash, atau klaim durability daya hilang. Assertion test harus aktif. Test Linux menggunakan filesystem yang mendukung fsync direktori.
+
+### Bab 12.1 A — Thread, mutex, condition variable dan koordinasi
+
+Komputer modern dapat menjalankan beberapa alur pekerjaan. Tetapi menjalankan beberapa pekerjaan bersamaan tidak berarti semua urutan akses data menjadi sah. Kita akan membangun aturan koordinasi secara bertahap.
+
+Contoh program menggunakan pthread POSIX pada Linux dengan C17 dan opsi -pthread, assertion aktif. Semua thread contoh di-join sebelum objek bersama dihancurkan. Kode yang salah dijelaskan sebagai model peristiwa, bukan program C dengan undefined behavior yang dijalankan.
+
+#### CSP12.01 — Thread, shared memory dan race
+
+*Thread* berarti benang: satu alur pelaksanaan instruksi. Thread dalam satu proses berbagi ruang alamat (misalnya heap dan data global), tetapi memiliki register, PC, dan stack pelaksanaan tersendiri. Stack bukan proteksi memori antar-thread; pointer yang dibagikan dapat merujuk objek di stack thread lain jika lifetime dan sinkronisasi benar.
+
+Concurrency (konkurensi) berarti beberapa aktivitas bisa tumpang tindih secara logis. Parallelism (paralelisme) berarti pekerjaan benar-benar berlangsung bersamaan secara fisik. Satu core dapat menangani konkurensi melalui scheduling; beberapa core memungkinkan paralelisme.
+
+*Race condition* berarti hasil bergantung pada urutan kejadian yang tidak diatur. *Data race* dalam model bahasa C lebih spesifik: dua tindakan bertentangan pada lokasi memori sama, pada thread berbeda, setidaknya satu nonatomik, dan tanpa hubungan happens-before yang diperlukan. Data race adalah undefined behavior, bukan sekadar jawaban salah yang dapat diprediksi.
+
+Perhatikan model baca-hitung-tulis counter awal 0.
+
+| Waktu | Thread A | Thread B |
+| --- | --- | --- |
+| 1 | Baca 0 | |
+| 2 | | Baca 0 |
+| 3 | Hitung 1 | Hitung 1 |
+| 4 | Tulis 1 | |
+| 5 | | Tulis 1 |
+
+Dalam model langkah ini, peningkatan hilang: hasil 1 bukan 2. Tetapi dalam program C nonatomik yang tidak disinkronkan, kita tidak boleh menyimpulkan hanya 1 atau 2 mungkin terjadi; program mempunyai data race dan semantik C tidak menetapkan hasil.
+
+Bahkan operasi atomik terpisah dapat menimbulkan race condition logis. Dua thread dapat sama-sama load counter atomik 0 dan store 1. Tidak ada data race pada counter atomik, tetapi algoritme kehilangan satu increment karena load+store tidak merupakan satu RMW.
+
+Cakupan data bersama harus didokumentasikan: siapa pemiliknya, kapan dipublikasikan, dan operasi apa yang diizinkan. Jika setiap thread hanya mengubah data miliknya, kemudian main membaca hasil setelah join, konkurensi bisa aman tanpa mutex pada objek itu selama lifetime benar.
+
+**Landasan pengetahuan.** Urutan print atau hasil satu run tidak menetapkan urutan antar-thread yang dijamin. Kita membutuhkan relasi sinkronisasi yang dijelaskan standar bahasa dan pustaka.
+
+#### CSP12.02 — Mutex, critical section dan invariant
+
+Mutex berasal dari *mutual exclusion*, pengecualian bersama. Hanya satu thread boleh memegang mutex yang sama pada suatu waktu. Critical section adalah bagian kode yang perlu perlindungan agar invariant data tidak rusak oleh interleaving.
+
+Invariant adalah pernyataan yang harus tetap benar pada batas transaksi yang ditentukan. Perhatikan inventaris awal 100 unit. Dua pekerjaan memindahkan stok dari A ke B. Invariant:
+
+```math
+A+B=100
+```
+
+Jika sebuah thread mengurangi A lalu menaikkan B di dalam satu critical section, invariant mungkin sesaat tidak benar selama mutex dipegang. Thread pengamat yang menggunakan mutex sama baru boleh membaca setelah update lengkap.
+
+Mengunci hanya store A dan store B secara terpisah tidak cukup; thread lain dapat mengamati kondisi antara. Mutex harus melindungi invariant, bukan hanya variabel yang kebetulan sama.
+
+Pada POSIX, pthread_mutex_lock/unlock memiliki nilai balik error number langsung, bukan konvensi umum -1 dan errno seperti read. Periksa nilai balik. Mutex perlu inisialisasi sebelum dipakai dan destroy setelah tidak ada pengguna.
+
+Program berikut menjalankan empat thread, masing-masing 1000 transaksi memindahkan satu unit dari salah satu penghitung ke yang lain. Seluruh perubahan dilakukan di bawah satu mutex. Assertion final memeriksa semua pekerjaan selesai.
+
+<!-- posix-test: csp12-mutex-invariant -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <pthread.h>
+
+enum { WORKERS = 4, ITERATIONS = 1000 };
+static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
+static int left = WORKERS * ITERATIONS;
+static int right = 0;
+
+static void *worker(void *arg) {
+    (void)arg;
+    for (int i = 0; i < ITERATIONS; i++) {
+        assert(pthread_mutex_lock(&lock) == 0);
+        assert(left > 0);
+        left--;
+        right++;
+        assert(left + right == WORKERS * ITERATIONS);
+        assert(pthread_mutex_unlock(&lock) == 0);
+    }
+    return NULL;
+}
+
+int main(void) {
+    pthread_t th[WORKERS];
+    for (int i = 0; i < WORKERS; i++)
+        assert(pthread_create(&th[i], NULL, worker, NULL) == 0);
+    for (int i = 0; i < WORKERS; i++)
+        assert(pthread_join(th[i], NULL) == 0);
+    assert(left == 0 && right == WORKERS * ITERATIONS);
+    assert(pthread_mutex_destroy(&lock) == 0);
+    return 0;
+}
+```
+
+Kompilasi dengan -std=c17 -Wall -Wextra -pthread. Assertion harus aktif, karena kode pengujian menggunakan assertion untuk melakukan operasi yang diperiksa. Pada kode produksi hindari side effect yang hanya muncul dalam assert jika build release menonaktifkannya.
+
+Join memastikan main menunggu terminasi semua worker sebelum membaca hasil dan menghancurkan mutex. Tidak ada klaim urutan thread tertentu.
+
+Kelemahan mutex meliputi contention (perebutan lock), overhead dan kemungkinan deadlock jika protokol salah. Mutex tidak menjamin fairness (giliran adil) kecuali kontrak khusus menentukannya. Menggunakan mutex yang berbeda untuk data yang sama tidak memberikan mutual exclusion yang dibutuhkan.
+
+#### CSP12.03 — Condition variable, predicate dan spurious wakeup
+
+Condition variable adalah objek sinkronisasi untuk menunggu perubahan kondisi, bukan objek yang menyimpan data kondisi itu sendiri. *Predicate* adalah proposisi benar/salah, misalnya jumlah item > 0 atau done == true.
+
+Untuk menunggu kondisi secara aman, thread memegang mutex yang melindungi state. Ia memeriksa predicate. Jika false, pthread_cond_wait melepaskan mutex dan menunggu dengan mekanisme atomik sesuai kontrak. Sebelum kembali, ia memperoleh mutex lagi. Ini mencegah celah antara memeriksa kondisi dan tertidur yang dapat kehilangan notification.
+
+Saat wait kembali, periksa predicate kembali. *Spurious wakeup* adalah kembalinya wait tanpa jaminan predicate sudah true. Bahkan jika notification sah, thread lain mungkin mengonsumsi item dahulu. Karena itu pola yang benar adalah while (!predicate) wait, bukan if.
+
+Pemberitahuan signal atau broadcast bukan penyimpanan event permanen. Jika belum ada waiter, signal bisa berlalu, tetapi predicate yang sudah true di bawah mutex dapat tetap diamati oleh waiter yang datang kemudian.
+
+Contoh producer satu kali mengisi struktur kecil dan mengubah ready. Consumer menunggu predicate. Tidak ada sleep atau asumsi bahwa thread tertentu dimulai lebih dahulu.
+
+<!-- posix-test: csp12-condition-predicate -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <pthread.h>
+#include <stdbool.h>
+
+static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t cv = PTHREAD_COND_INITIALIZER;
+static bool ready = false;
+static int value = 0;
+
+static void *produce(void *ignored) {
+    (void)ignored;
+    assert(pthread_mutex_lock(&m) == 0);
+    value = 73;
+    ready = true;
+    assert(pthread_cond_signal(&cv) == 0);
+    assert(pthread_mutex_unlock(&m) == 0);
+    return NULL;
+}
+
+static void *consume(void *ignored) {
+    (void)ignored;
+    assert(pthread_mutex_lock(&m) == 0);
+    while (!ready)
+        assert(pthread_cond_wait(&cv, &m) == 0);
+    assert(value == 73);
+    assert(pthread_mutex_unlock(&m) == 0);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t p, c;
+    assert(pthread_create(&p, NULL, produce, NULL) == 0);
+    assert(pthread_create(&c, NULL, consume, NULL) == 0);
+    assert(pthread_join(c, NULL) == 0);
+    assert(pthread_join(p, NULL) == 0);
+    assert(pthread_cond_destroy(&cv) == 0);
+    assert(pthread_mutex_destroy(&m) == 0);
+    return 0;
+}
+```
+
+Jika producer selesai sebelum consumer mulai, ready tetap true dan consumer tidak menunggu. Jika consumer lebih dulu, ia menunggu hingga predicate terpenuhi. Jika wait kembali sebelum siap, loop menjaga akses value.
+
+Signal dapat membangunkan setidaknya satu waiter sesuai kontrak; broadcast membangunkan seluruh waiter yang relevan. Setelah bangun, thread masih harus memperoleh mutex dan mengecek predicate masing-masing. Pemilihan signal/broadcast bergantung apakah satu perubahan dapat memungkinkan satu atau beberapa waiter, serta apakah mereka menunggu predicate berbeda.
+
+**Landasan pengetahuan.** Kebenaran bukan berasal dari berapa kali signal dipanggil. Ia berasal dari perubahan state di bawah mutex dan pemeriksaan predicate pada setiap kesempatan.
+
+#### CSP12.04 — Semaphore, bounded buffer dan producer-consumer
+
+*Semaphore* berasal dari gagasan sinyal atau tanda koordinasi. Pada POSIX sem_t dapat menyimpan sejumlah izin (permit) yang diambil menggunakan sem_wait dan dikembalikan/ditambah melalui sem_post. sem_wait blocking menunggu ketika izin tidak tersedia. sem_wait dapat gagal EINTR, sehingga retry perlu memeriksa errno. sem_post dapat gagal bila melebihi batas.
+
+Mutex memiliki konsep kepemilikan; semaphore penghitung tidak otomatis menetapkan bahwa thread yang menambah izin sama dengan thread yang mengambil izin. Keduanya bukan substitusi sembarang.
+
+Bounded buffer adalah buffer kapasitas terbatas. Untuk producer-consumer, satu semaphore empty menghitung slot yang tersedia, satu full menghitung item tersedia. Mutex melindungi indeks dan isi buffer. Urutan operasi penting:
+
+- Producer menunggu izin empty **sebelum** mengambil mutex. Lalu menulis ke slot, melepaskan mutex, menambah full.
+- Consumer menunggu izin full sebelum mengambil mutex. Lalu membaca slot, melepaskan mutex, menambah empty.
+
+Menunggu slot sambil memegang mutex dapat memblokir consumer yang dibutuhkan untuk mengosongkan slot.
+
+Pada saat tidak ada operasi tengah jalan, empty+full=C. Selama operasi berlangsung, suatu permit dapat sudah diambil tetapi item/slot belum dipublikasikan. Maka jangan memeriksa penjumlahan dua sem_getvalue sebagai snapshot invariant global. Invariant yang lebih tepat: setiap slot dimiliki oleh salah satu fase bebas, reserved producer, tersedia untuk consumer, atau reserved consumer. Jumlah seluruh fase adalah kapasitas.
+
+Kode berikut satu producer, satu consumer, ring kapasitas 3. Banyak item 80. Setiap item ditulis sekali dan dibaca kembali dalam urutan yang sama; indeks wrap modulo kapasitas. Count dan isi diperiksa di bawah mutex.
+
+<!-- posix-test: csp12-semaphore-ring -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <errno.h>
+#include <pthread.h>
+#include <semaphore.h>
+
+enum { CAP = 3, N = 80 };
+static int data[CAP];
+static unsigned head = 0, tail = 0, count = 0;
+static pthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;
+static sem_t empty_slots, full_slots;
+
+static void wait_permit(sem_t *s) {
+    int r;
+    do { r = sem_wait(s); } while (r == -1 && errno == EINTR);
+    assert(r == 0);
+}
+
+static void *producer(void *ignored) {
+    (void)ignored;
+    for (int i = 0; i < N; i++) {
+        wait_permit(&empty_slots);
+        assert(pthread_mutex_lock(&m) == 0);
+        assert(count < CAP);
+        data[tail] = i;
+        tail = (tail + 1u) % CAP;
+        count++;
+        assert(pthread_mutex_unlock(&m) == 0);
+        assert(sem_post(&full_slots) == 0);
+    }
+    return NULL;
+}
+
+static void *consumer(void *ignored) {
+    (void)ignored;
+    for (int i = 0; i < N; i++) {
+        wait_permit(&full_slots);
+        assert(pthread_mutex_lock(&m) == 0);
+        assert(count > 0 && count <= CAP);
+        int v = data[head];
+        head = (head + 1u) % CAP;
+        count--;
+        assert(pthread_mutex_unlock(&m) == 0);
+        assert(sem_post(&empty_slots) == 0);
+        assert(v == i);
+    }
+    return NULL;
+}
+
+int main(void) {
+    assert(sem_init(&empty_slots, 0, CAP) == 0);
+    assert(sem_init(&full_slots, 0, 0) == 0);
+    pthread_t p, c;
+    assert(pthread_create(&p, NULL, producer, NULL) == 0);
+    assert(pthread_create(&c, NULL, consumer, NULL) == 0);
+    assert(pthread_join(p, NULL) == 0);
+    assert(pthread_join(c, NULL) == 0);
+    assert(count == 0 && head == tail);
+    assert(sem_destroy(&empty_slots) == 0);
+    assert(sem_destroy(&full_slots) == 0);
+    assert(pthread_mutex_destroy(&m) == 0);
+    return 0;
+}
+```
+
+Kapasitas 3 dan N=80 berarti indeks producer akhir 80 mod 3 = 2, dan consumer sama. Batas hitungan tidak berarti producer selalu lebih cepat atau consumer selalu mendapat giliran segera. Program mendemonstrasikan koordinasi jumlah tetap, belum menyediakan protokol penutupan untuk producer jumlah pesan tak diketahui.
+
+Untuk jumlah dinamis, definisikan state close, tanda akhir atau mekanisme wake yang cocok; jangan sekadar membebaskan semaphore sementara waiter masih hidup.
+
+#### CSP12.05 — Deadlock, livelock dan lock order
+
+*Deadlock* berarti pekerjaan tidak dapat maju karena saling menunggu. *Livelock* berarti pekerjaan tetap aktif tetapi perubahan yang dilakukan tidak menghasilkan kemajuan. Starvation berarti satu pekerjaan terus tertunda walaupun pekerjaan lain maju.
+
+Deadlock klasik pada mutex memerlukan empat kondisi secara bersamaan: mutual exclusion, hold and wait (memegang resource sambil menunggu resource lain), no preemption (resource tidak diambil paksa), dan circular wait. Menghilangkan salah satu kondisi yang relevan merupakan strategi preventif.
+
+Contoh:
+
+- Thread A memegang lock X, ingin Y.
+- Thread B memegang lock Y, ingin X.
+
+Keduanya tidak bisa melepaskan lock jika alur hanya melepas setelah memperoleh lock kedua.
+
+Jika semua thread memperoleh X sebelum Y, siklus ini tidak bisa terjadi. Secara umum beri peringkat total pada lock dan izinkan akuisisi bersarang hanya dengan rank naik. Bila ada siklus, rantai rank harus semakin besar lalu kembali ke rank awal, kontradiksi. Ini membuktikan tidak ada circular wait yang melibatkan hanya lock dengan protokol tersebut; tidak membuktikan seluruh sistem bebas deadlock yang melibatkan join, condition variable, callback atau resource lain.
+
+Livelock dapat terjadi jika kedua thread terus melepas lock setelah gagal lalu kembali mencoba bersamaan. Mereka tidak terblokir permanen, tetapi tidak menyelesaikan transaksi. Menambah retry tanpa batas bukan perbaikan umum; gunakan protokol akuisisi yang jelas dan tangani kegagalan sesuai syarat liveness.
+
+Jangan menahan mutex saat memanggil callback tak dikenal yang mungkin masuk kembali ke objek yang sama. Hindari join worker sambil memegang mutex yang worker perlukan untuk selesai. Pisahkan resource ownership dan sinkronisasi.
+
+*Safety* berarti hal buruk tidak terjadi, seperti tidak ada dua thread mengubah invariant tanpa proteksi. *Liveness* berarti suatu kemajuan yang diinginkan akhirnya terjadi, dengan asumsi scheduling dan lingkungan yang sudah ditetapkan. Program dapat memenuhi safety tetapi gagal liveness karena deadlock.
+
+**Landasan pengetahuan.** Tes cepat tanpa deadlock bukan bukti absennya deadlock. Buat graph tunggu, cek urutan resource, dan uji interleaving yang berbeda. Batas waktu test membantu mendeteksi hang, tetapi tidak membuktikan fairness atau liveness universal.
+
+
+#### Latihan (40 soal)
+
+1. Apa beda thread dan process?
+2. Apakah stack thread tak dapat diakses thread lain?
+3. Concurrency satu core mungkin?
+4. Dua increment biasa membaca 0 dan menulis 1. Model hasil?
+5. Dua load+store atomik terpisah dapat lost update?
+6. Apa syarat konflik data race?
+7. Mengapa sleep bukan sinkronisasi?
+8. Main membaca hasil worker setelah join. Apa yang perlu dipastikan?
+9. Mutex X dan Y melindungi objek sama tanpa protokol. Aman?
+10. A+B=50; pindah 3 dari A=20 ke B=30. Hasil?
+11. Mengapa dua store terkait perlu satu critical section?
+12. 4×1000 increment aman dari 0. Hasil?
+13. pthread_mutex_lock gagal, nilai balik?
+14. Kapan mutex dihancurkan?
+15. Apakah mutex menjamin FIFO fairness?
+16. Apa yang dilindungi lock?
+17. Apa beda condition variable dengan predicate?
+18. Mengapa while, bukan if, pada cond_wait?
+19. Apa kerja cond_wait dengan mutex?
+20. Producer signal sebelum consumer mulai tetapi ready=true. Consumer?
+21. Signal tanpa mengubah predicate menjadi true. Consumer boleh pakai data?
+22. Dua waiter berebut satu item. Mengapa recheck?
+23. Kapan broadcast berguna?
+24. Apakah CV menyimpan jumlah notification seperti semaphore?
+25. Buffer kapasitas 5 kosong. Empty dan full awal?
+26. Producer sudah mengambil empty, belum menulis. Apakah empty+full harus sama 5 saat itu?
+27. Mengapa tunggu empty sebelum lock?
+28. Cap 4, tail=3, tambah satu. Tail baru?
+29. Cap 3, 17 enqueue berhasil. Tail akhir dari nol?
+30. sem_wait gagal EINTR. Apa tindakan?
+31. Apakah mutex dan semaphore biner selalu identik semantik?
+32. Bagaimana shutdown ring jumlah dinamis?
+33. Sebutkan empat kondisi deadlock klasik.
+34. A lock X→Y, B Y→X. Apa risiko?
+35. Semua lock rank meningkat saat nesting. Apa yang dicegah?
+36. Dua thread berulang melepas lalu mencoba bersamaan, tidak selesai. Istilah?
+37. Satu thread selalu kalah mendapat lock sementara lain maju. Istilah?
+38. Apakah test selesai sekali membuktikan deadlock freedom?
+39. Mengapa join sambil pegang mutex worker berbahaya?
+40. Bedakan safety dan liveness.
+
+#### Evaluasi (10 soal)
+
+Masing-masing 4 poin: definisi 1, metode 2, batas 1. Target 32/40.
+
+1. Jelaskan data race vs race condition secara formal dan beri counterexample atomik.
+2. A+B=80, dua pekerja memindah 7 dan 9 A→B dari A=40. Hasil dan protokol.
+3. Rancang predicate untuk shutdown queue: item ada atau closed. Apa loop tunggu?
+4. Mengapa consumer harus recheck predicate saat cond_wait selesai?
+5. CAP=6, awal empty=6 full=0. Producer mengambil empty 2 kali sebelum publish. Apa invariant fase?
+6. Rancang urutan operasi producer/consumer dengan dua sem dan mutex.
+7. Dua lock rank X=1,Y=2,Z=3. Pilih satu urutan sah dan satu tidak.
+8. Buktikan penambahan rank tidak bisa membentuk siklus.
+9. Sebuah test ring 80 item selesai. Apa bukti dan keterbatasan?
+10. Protokol callback saat mutex dipegang dapat reenter lock sama. Apa solusi desain?
+
+#### Solusi latihan
+
+1. Thread berbagi ruang alamat proses; proses memiliki konteks ruang alamat yang dapat berbeda.
+2. Tidak otomatis; pointer bisa dibagikan jika lifetime/sinkronisasi benar.
+3. Ya, alur dijadwalkan berselang.
+4. Lost update 1; program C data race sendiri UB.
+5. Ya, indivisibilitas pasangan tidak dijamin.
+6. Akses lokasi sama, setidaknya penulisan/konflik, beda thread, paling sedikit satu nonatomik, tanpa happens-before.
+7. Delay tidak membuat hubungan akses yang dijamin.
+8. Join sukses, lifetime sah, worker tidak bertentangan dengan thread lain.
+9. Tidak; mutual exclusion hanya untuk mutex yang sama.
+10. 17 dan 33, jumlah 50.
+11. Pembaca dapat melihat state antara jika kunci dilepas.
+12. 4000.
+13. Error number langsung; bukan selalu -1/errno.
+14. Tidak ada pemegang/waiter atau pengguna tersisa.
+15. Tidak secara umum.
+16. Invariant/shared state menurut protokol, bukan hanya baris yang memanggil lock.
+17. CV koordinasi tunggu; predicate adalah state benar/salah.
+18. Bangun tidak menjamin predicate true.
+19. Melepas mutex saat menunggu, memperoleh kembali sebelum return.
+20. Tidak perlu menunggu, membaca predicate di bawah mutex.
+21. Tidak.
+22. Waiter lain dapat mengonsumsi item lebih dulu.
+23. Perubahan state dapat memungkinkan banyak waiter/predicate; semua tetap recheck.
+24. Tidak.
+25. 5 dan 0.
+26. Tidak, satu slot reserved.
+27. Jika memegang mutex, consumer mungkin tidak dapat mengosongkan slot.
+28. 0 modulo 4.
+29. 17 mod 3=2.
+30. Retry sesuai API, tanpa menganggap permit diperoleh.
+31. Tidak; ownership dan aturan penggunaan berbeda.
+32. Protokol close/akhir dan wake; jangan destroy dengan waiter hidup.
+33. Mutual exclusion, hold and wait, no preemption, circular wait.
+34. Siklus tunggu.
+35. Circular wait di antara lock yang mengikuti protokol.
+36. Livelock.
+37. Starvation.
+38. Tidak.
+39. Worker menunggu mutex, main menunggu worker.
+40. Safety mencegah keadaan buruk; liveness meminta kemajuan sesuai asumsi.
+
+#### Solusi evaluasi
+
+1. Data race C konflik tak terurut antar-thread dengan akses nonatomik, UB. Dua atomic load lalu store dapat lost update walau tidak data race.
+2. A=24 B=56; pegang mutex sama selama kedua update tiap transaksi; baca di bawah mutex.
+3. while count==0 && !closed wait. Setelah bangun, jika count>0 konsumsi; jika kosong dan closed keluar.
+4. Spurious wakeup dan consumer lain dapat mengambil item, sehingga bangun tidak sama dengan hak konsumsi.
+5. Empty=4, full=0, producer reserved=2, total fase=6; ini model tanpa consumer aktif.
+6. wait empty/full di luar mutex; lock, tulis/baca dan update, unlock; post full/empty. Periksa error.
+7. Sah X→Y→Z; tidak Z→X. Rank meniadakan siklus jika semua mengikuti.
+8. Rank strictly meningkat di tiap edge nesting; untuk kembali ke awal harus sama, kontradiksi.
+9. Urutan dan kuantitas pada jadwal yang terjadi; bukan fairness atau shutdown dinamis, bukan semua jadwal.
+10. Jangan panggil callback tak dikenal di dalam critical section; buat snapshot/ownership yang aman, lepaskan lock, baru callback sesuai kontrak.
+
+#### Kredit dan batas sumber
+
+- K23 [WG14 N3096 §5.1.2.4 (multi-threaded executions and data races)](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), definisi data race dan sinkronisasi; kode memakai C17/POSIX.
+- K34 OSTEP v1.10, [Ch26 Concurrency](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf), [Ch28 Locks](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-locks.pdf), [Ch30 Condition Variables](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-cv.pdf), [Ch31 Semaphores](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-sema.pdf), [Ch32 Common Concurrency Problems](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf), abstraksi, mutual exclusion, predicate, bounded buffer dan deadlock. Kode dan seluruh contoh/soal original.
+- K38 antarmuka pthread/sem POSIX pada Linux; actual [pthread_create(3)](https://man7.org/linux/man-pages/man3/pthread_create.3.html), [sem_wait(3)](https://man7.org/linux/man-pages/man3/sem_wait.3.html). Halaman langsung POSIX.1-2024 Open Group tidak terbaca; tidak mengklaim kepatuhan lengkap standar.
+
+Semua program merupakan test kecil, memakai assertion aktif. Tidak ada eksekusi program data race UB, tidak ada klaim fairness, TSan atau liveness universal dari run terbatas.
+
+### Bab 12.1 B — Atomics, happens-before, lifetime dan pengujian concurrent
+
+Mutex memberi aturan kepemilikan yang mudah dibuktikan. Tetapi beberapa kebutuhan sederhana, seperti counter statistik, dapat memakai operasi atomik tanpa menyimpan mutex di setiap objek. Kita akan membedakan operasi indivisibel, urutan pengamatan, dan lifetime resource.
+
+Contoh memakai subset C17 dari stdatomic.h dan pthread POSIX. N3096 adalah working draft C23, bukan final standar C17; pembahasan mengambil konsep yang sudah ada pada C17. Jangan menebak aturan memory model berdasarkan satu arsitektur CPU.
+
+#### CSP12.06 — Atomic object, RMW dan data-race freedom
+
+*Atomic* berasal dari gagasan tidak terbagi. Objek atomik memiliki operasi yang ditentukan oleh model memori C. Seluruh modifikasi pada objek atomik tertentu memiliki modification order, yaitu urutan total sesuai kendala standar. Objek atomik berbeda belum tentu memiliki satu urutan total bersama untuk semua operasinya.
+
+C menyediakan tipe _Atomic dan typedef di stdatomic.h. Deklarasikan atomic object dan inisialisasi sebelum thread lain mengakses. Jangan menggunakan cast pointer untuk menjadikan objek biasa sebagai atomic object. Jangan mengasumsikan ukuran/alignment atomik sama dengan tipe biasa pada semua implementasi.
+
+RMW (*read-modify-write*) adalah operasi yang membaca nilai lama dan melakukan update atomik. atomic_fetch_add menambah nilai dan mengembalikan nilai lama. atomic_exchange menukar nilai dan mengembalikan nilai lama. Compare-and-exchange (CAS) mengubah nilai jika nilai aktual cocok dengan expected, dan saat gagal mengisi expected dengan nilai aktual yang dibaca. Varian weak dapat gagal secara spurious, sehingga algoritme biasanya retry dengan aturan yang benar.
+
+Dua thread melakukan fetch_add 1 pada counter awal 4. Modification order memilih salah satu dulu; yang pertama menerima 4 dan yang kedua 5. Nilai akhir 6 jika kedua operasi sukses dan tidak ada wrap/reset. Tidak perlu mengetahui thread mana lebih dulu untuk membuktikan jumlah akhir.
+
+Atomik tidak berarti semua pasangan tindakan otomatis indivisibel. Misal satu counter atomik menyimpan 1 slot. A dan B sama-sama load 1, lalu masing-masing store 0. Keduanya dapat menganggap telah mengambil slot. Perlu CAS/RMW yang memeriksa dan mengubah dalam satu operasi, atau mutex yang melindungi invariant.
+
+Atomic tidak berarti lock-free. atomic_is_lock_free dan macro ATOMIC_*_LOCK_FREE memberi informasi implementasi untuk tipe/objek. Lock-free adalah sifat progress algoritme tertentu; satu primitive lock-free belum membuktikan seluruh algoritme wait-free. Wait-free berarti tiap operasi selesai dalam jumlah langkah terikat menurut model asumsi. Pengertian liveness memerlukan analisis lebih dari flag pustaka.
+
+Test berikut empat worker meningkatkan counter atomik 1000 kali, lalu memeriksa CAS success dan failure setelah join.
+
+<!-- posix-test: csp12-atomic-rmw -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <stdbool.h>
+#include <pthread.h>
+#include <stdatomic.h>
+
+enum { WORKERS = 4, N = 1000 };
+static atomic_uint total = 0u;
+
+static void *worker(void *arg) {
+    (void)arg;
+    for (unsigned i = 0; i < N; i++)
+        (void)atomic_fetch_add_explicit(&total, 1u, memory_order_relaxed);
+    return NULL;
+}
+
+int main(void) {
+    pthread_t ts[WORKERS];
+    for (int k=0;k<WORKERS;k++)
+        assert(pthread_create(&ts[k],NULL,worker,NULL)==0);
+    for (int k=0;k<WORKERS;k++)
+        assert(pthread_join(ts[k],NULL)==0);
+    assert(atomic_load_explicit(&total,memory_order_relaxed)==WORKERS*N);
+    unsigned expected = 0u;
+    bool ok = atomic_compare_exchange_strong(&total,&expected,11u);
+    assert(!ok && expected==WORKERS*N);
+    ok = atomic_compare_exchange_strong(&total,&expected,11u);
+    assert(ok && atomic_load(&total)==11u);
+    return 0;
+}
+```
+
+Counter tidak membagikan payload lain. Akhir worker disinkronkan oleh join. Oleh sebab itu relaxed cukup untuk operasi statistik ini. Kita tidak menyimpulkan relaxed cukup untuk semua publication.
+
+#### CSP12.07 — Memory ordering relaxed/acquire/release/seq_cst
+
+Memory ordering mengatur bagaimana tindakan memori saling berhubungan dan hasil apa yang diizinkan untuk diamati. Compiler dan prosesor bebas mengimplementasikan program selama memenuhi aturan abstrak. C memory model berbeda dari instruksi hardware tertentu.
+
+- memory_order_relaxed: operasi atomik dengan aturan objek atomik, tetapi tidak menciptakan sinkronisasi release/acquire untuk objek lain dengan sendirinya.
+- memory_order_release: digunakan untuk mempublikasikan efek sebelumnya melalui operasi atomik yang memenuhi pasangan sinkronisasi.
+- memory_order_acquire: penerima memperoleh hubungan sinkronisasi ketika membaca release atau release sequence yang sesuai.
+- memory_order_acq_rel: menggabungkan acquire dan release pada operasi yang mengizinkannya, seperti RMW.
+- memory_order_seq_cst: kendala tambahan berupa satu urutan total untuk operasi seq_cst sesuai aturan standar, selain efek acquire/release yang relevan.
+
+Memory_order_consume memiliki aturan dependency ordering dalam draft yang dibaca; tidak digunakan pada contoh. Pemilihan order bukan tingkatan angka cepat/lambat universal.
+
+Store atomik biasa tidak menerima acquire atau acq_rel; load biasa tidak menerima release atau acq_rel. CAS memiliki order sukses dan gagal; failure tidak boleh release/acq_rel, serta aturan lain versi standar harus dipenuhi. Gunakan default seq_cst atau kombinasi yang dipahami sampai pembuktian kebutuhan pengurutan jelas.
+
+*Publication* adalah penerbitan state ke thread lain. Jika produser menyiapkan objek payload nonatomik, kemudian store flag true dengan release, consumer load flag dengan acquire yang benar-benar membaca nilai release itu, maka write payload terjadi sebelum read payload melalui rantai sinkronisasi.
+
+Salah satu model:
+
+```text
+Producer:  write payload -> release store ready=true
+                                      |
+                                      | synchronizes-with jika dibaca
+                                      v
+Consumer:                    acquire load ready=true -> read payload
+```
+
+Jika consumer hanya membaca flag dengan relaxed, tidak ada hubungan release/acquire dari flag tersebut. Mengakses payload nonatomik tanpa proteksi lain dapat menimbulkan data race. Jika payload juga atomik, data race dapat hilang, tetapi hubungan nilai flag/payload masih mungkin salah secara logis.
+
+C tidak mendefinisikan volatile sebagai pengganti atomic atau mutex. volatile berkaitan dengan akses objek sesuai aturan bahasa; ia bukan protokol sinkronisasi antar-thread.
+
+**Landasan pengetahuan.** Gunakan order minimal hanya jika dapat menyatakan hubungan happens-before dan invariant yang dibutuhkan. Optimasi dengan mengganti semua operasi menjadi relaxed bukan alasan yang sah tanpa pembuktian dan pengukuran.
+
+#### CSP12.08 — Happens-before, publication dan litmus model
+
+*Happens-before* adalah relasi yang digunakan model memori untuk menentukan pengurutan yang bermakna. Dalam contoh release/acquire tanpa consume, kita dapat menggunakan rantai sequenced-before dalam thread serta synchronizes-with yang sesuai antar-thread, dan transisinya.
+
+Producer menulis dua field biasa, lalu mempublikasikan flag. Consumer membaca flag dengan acquire hingga true; sesudah itu ia memeriksa dua field. Producer tidak menulis ulang field setelah publikasi. Objek hidup sampai kedua thread selesai. Dengan aturan ini, pembacaan payload aman karena store release dibaca oleh acquire.
+
+<!-- posix-test: csp12-release-acquire-publication -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <stdbool.h>
+#include <pthread.h>
+#include <sched.h>
+#include <stdatomic.h>
+
+struct payload {
+    int x;
+    int y;
+};
+static struct payload message;
+static atomic_bool ready = false;
+
+static void *producer(void *unused) {
+    (void)unused;
+    message.x = 19;
+    message.y = 23;
+    atomic_store_explicit(&ready,true,memory_order_release);
+    return NULL;
+}
+static void *consumer(void *unused) {
+    (void)unused;
+    while (!atomic_load_explicit(&ready,memory_order_acquire))
+        (void)sched_yield();
+    assert(message.x == 19 && message.y == 23);
+    assert(message.x + message.y == 42);
+    return NULL;
+}
+int main(void) {
+    pthread_t p,c;
+    assert(pthread_create(&c,NULL,consumer,NULL)==0);
+    assert(pthread_create(&p,NULL,producer,NULL)==0);
+    assert(pthread_join(p,NULL)==0);
+    assert(pthread_join(c,NULL)==0);
+    return 0;
+}
+```
+
+sched_yield bukan sinkronisasi data, dan tidak menjamin fairness atau batas waktu. Loop cocok sebagai demonstrasi publikasi satu kali pada test kecil; untuk produksi yang mungkin menunggu lama, condition variable atau mekanisme blocking yang tepat sering lebih baik. Tidak ada reset flag selama consumer membaca.
+
+Litmus test adalah contoh kecil untuk membedakan perilaku memory model. Pertimbangkan dua atomik x,y awal 0:
+
+Thread A: store x=1; load y menjadi rA.
+
+Thread B: store y=1; load x menjadi rB.
+
+Jika semuanya seq_cst, hasil rA=rB=0 tidak sah dalam model ini. Buktinya: rA=0 memerlukan load y sebelum store y di urutan SC; rB=0 memerlukan load x sebelum store x. Tetapi urutan masing-masing thread juga harus store sebelum load. Keempat kendala membentuk siklus:
+
+```text
+store x < load y < store y < load x < store x
+```
+
+Urutan total tidak memiliki siklus. Untuk relaxed, relasi SC total ini tidak diwajibkan sehingga hasil 0,0 bisa diizinkan. Ini bukan jaminan hasil itu muncul pada perangkat tertentu. Ketiadaan pengamatan hasil 0,0 bukan bukti bahwa hasil itu dilarang standar.
+
+Program C17 di bawah mengenumerasi model sequential consistency untuk empat event tadi. Ia bukan percobaan menjalankan weak-memory hardware dan tidak menciptakan thread.
+
+<!-- c17-test: csp12-sc-litmus-model -->
+```c
+#include <assert.h>
+
+enum { SX, LY, SY, LX };
+static unsigned observed[2][2];
+
+static void walk(unsigned a, unsigned b, int x, int y, int ra, int rb) {
+    if (a == 2 && b == 2) {
+        assert(ra >= 0 && ra <= 1 && rb >= 0 && rb <= 1);
+        observed[ra][rb]++;
+        return;
+    }
+    if (a == 0) walk(1,b,1,y,ra,rb);       /* SX */
+    else if (a == 1) walk(2,b,x,y,y,rb);   /* LY */
+    if (b == 0) walk(a,1,x,1,ra,rb);      /* SY */
+    else if (b == 1) walk(a,2,x,y,ra,x);  /* LX */
+}
+
+int main(void) {
+    walk(0,0,0,0,-1,-1);
+    assert(observed[0][0]==0);
+    assert(observed[0][1]==1);
+    assert(observed[1][0]==1);
+    assert(observed[1][1]==4);
+    return 0;
+}
+```
+
+Ada enam cara menyisipkan dua event A dan dua event B yang masing-masing mempertahankan urutan internal. Hasil model: satu masing-masing 0,1 dan 1,0; empat 1,1; nol 0,0. Aritmetika kombinasi memberi:
+
+```math
+\binom42=6
+```
+
+Model ini hanya mencakup empat event atomik dan urutan SC; tidak mengenumerasi seluruh model C relaxed, tidak memodelkan cache, dan bukan alat formal conformance.
+
+#### CSP12.09 — Thread lifetime, cancellation dan ownership
+
+*Lifetime* adalah interval ketika objek ada dan sah digunakan. *Ownership* adalah aturan siapa bertanggung jawab memelihara dan melepaskan objek. Dalam pthread, create memulai thread baru dengan pointer argumen. Pastikan objek argumen tetap hidup selama thread menggunakannya.
+
+Jangan memulai thread dengan alamat variabel lokal yang akan keluar dari scope sebelum worker selesai. Jangan menggunakan alamat satu variabel loop yang terus diubah tanpa sinkronisasi untuk semua thread. Satu solusi: array argumen tetap hidup di main, setiap worker diberi &args[i], dan main join sebelum array habis lifetime.
+
+Thread joinable memiliki resource yang harus diambil kembali melalui pthread_join atau pengaturan detach yang benar. Detach tidak berarti thread selesai; ia hanya mengubah pengelolaan resource. Jika thread detached masih memakai data main yang sudah dibebaskan, tetap terjadi use-after-free.
+
+Program berikut memberi tiap worker satu objek masukan/keluaran sendiri. Main hanya membaca setelah join. Tidak ada shared counter yang harus disinkronkan antar-worker.
+
+<!-- posix-test: csp12-thread-ownership -->
+```c
+#define _POSIX_C_SOURCE 200809L
+#include <assert.h>
+#include <pthread.h>
+#include <stddef.h>
+
+struct task {
+    unsigned input;
+    unsigned output;
+};
+static void *compute(void *arg) {
+    struct task *t = arg;
+    t->output = t->input * t->input;
+    return NULL;
+}
+int main(void) {
+    struct task args[] = {{2,0},{4,0},{7,0},{9,0}};
+    pthread_t threads[sizeof args / sizeof args[0]];
+    for (size_t i=0;i<sizeof args / sizeof args[0];i++)
+        assert(pthread_create(&threads[i],NULL,compute,&args[i])==0);
+    for (size_t i=0;i<sizeof args / sizeof args[0];i++)
+        assert(pthread_join(threads[i],NULL)==0);
+    assert(args[0].output==4 && args[1].output==16 &&
+           args[2].output==49 && args[3].output==81);
+    return 0;
+}
+```
+
+Kita tidak mengembalikan alamat objek lokal milik stack worker. Output tersimpan dalam objek args yang hidup di main sampai join selesai.
+
+*Cancellation* adalah permintaan membatalkan thread. POSIX pthread_cancel mengirim permintaan, bukan konfirmasi bahwa thread sudah selesai. Cancellation deferred terjadi pada cancellation point yang relevan. Asynchronous cancellation dapat menghentikan thread di banyak posisi dan sulit aman bila ada resource lock/heap.
+
+Jika memakai cancellation, protokol cleanup harus mengembalikan resource dan lock sesuai ownership. pthread_cleanup_push/pop memiliki aturan pasangan/leksikal yang perlu dipatuhi. Untuk desain awal, lebih mudah memakai cooperative shutdown: set stop flag atau closed predicate yang disinkronkan, wake waiter, worker keluar pada batas kerja yang aman, join, lalu destroy/free. Ini bukan jaminan bahwa semua pekerjaan selesai jika worker sedang terjebak I/O yang tak dapat dibatalkan; perlu kontrak waktu dan pembatalan terpisah.
+
+Jangan menunggu thread sambil memegang lock yang diperlukannya untuk keluar. Jangan membebaskan struktur antrean sebelum semua producer/consumer berhenti menggunakan. Keberhasilan pthread_cancel, signal, atau stop flag saja belum memenuhi ownership.
+
+#### CSP12.10 — Concurrent testing, TSan limitation dan liveness
+
+ThreadSanitizer (TSan) adalah alat deteksi data race berbasis instrumentasi. Ia melacak kejadian tertentu pada eksekusi yang terinstrumentasi. TSan mendeteksi banyak data race, tetapi tidak membuktikan program bebas error pada semua interleaving, tidak menjamin kemajuan, dan tidak menggantikan pemeriksaan lifetime/protokol logis.
+
+Pada Clang/GCC yang mendukung, contoh opsi kompilasi untuk program pthread C17:
+
+```text
+cc -std=c17 -g -O1 -fsanitize=thread -pthread file.c -o test
+./test
+```
+
+Ini perintah reproduksi konseptual, bukan klaim TSan telah berjalan pada lingkungan ini. Dukungan sanitizer bergantung toolchain, OS dan arsitektur; catat versi aktual dan pesan error bila startup gagal. TSan bukan kombinasi yang otomatis dapat disatukan dengan semua sanitizer lain.
+
+Untuk test concurrency yang berguna:
+
+1. Nyatakan invariant dan kepemilikan data.
+2. Uji state sebelum/selama/setelah operasi, termasuk shutdown.
+3. Buat jadwal tertentu menggunakan primitive sinkronisasi, bukan hanya sleep.
+4. Ulangi beberapa jadwal/konfigurasi yang relevan; gunakan timeout untuk mendeteksi hang secara praktis.
+5. Jalankan alat deteksi race bila tersedia dan simpan log.
+6. Jika menemukan bug, simpan kasus reproduksi minimal dan test regresi yang gagal sebelum perbaikan bila memungkinkan.
+
+Race condition logis tidak harus memunculkan laporan TSan. Atomic load+store terpisah dapat kehilangan update tanpa data race; test harus memeriksa hasil domain, bukan hanya laporan sanitizer. Deadlock dapat terjadi dalam program data-race-free. Starvation mungkin tidak tampak pada stress test singkat.
+
+Dalam concurrency, safety dan liveness tidak sama. Bukti mutex untuk invariant tidak memberi jaminan setiap waiter memperoleh mutex segera. Bukti bahwa queue tidak overflow tidak memberi jaminan semua pekerjaan diproses jika producer/consumer berhenti. Batasi kesimpulan pada asumsi scheduler, jumlah pekerjaan, dan shutdown yang diperiksa.
+
+**Landasan pengetahuan.** Pengujian finite adalah bukti untuk jalur yang dijalankan. Pembuktian memory ordering membutuhkan aturan formal; pembuktian liveness membutuhkan asumsi scheduling dan progress. Laporan yang jujur menyebutkan keduanya.
+
+
+#### Latihan (40 soal)
+
+1. Apa modification order?
+2. fetch_add 2 dari awal 7 mengembalikan apa dan state?
+3. Dua fetch_add 1 dari 5. Nilai lama yang terdistribusi dan akhir?
+4. CAS expected=2, aktual=4, desired=7, strong. Hasil?
+5. Apakah weak CAS dapat gagal meski expected cocok?
+6. Dapatkah pointer cast biasa mengubah objek menjadi atomic sah?
+7. Apa beda atomicity dan lock-free?
+8. Mengapa atomic load+store terpisah bukan pengganti fetch_add?
+9. Relaxed cocok untuk counter statistik dengan join?
+10. Apakah relaxed menciptakan synchronizes-with pada payload biasa?
+11. Store biasa boleh memory_order_acquire?
+12. Load biasa boleh memory_order_release?
+13. RMW dapat acq_rel?
+14. Mengapa volatile bukan pengganti atomic?
+15. Apa tambahan seq_cst?
+16. Apakah acquire mempublikasikan semua data global tanpa sumber release?
+17. Producer write data lalu release ready. Consumer melihat ready lewat acquire yang sesuai. Apa relasi?
+18. Consumer memakai relaxed pada flag, data biasa. Risiko?
+19. Bolehkah producer reset payload saat consumer mungkin membacanya?
+20. Pada litmus SC, berapa interleaving 2+2 event?
+21. Apakah hasil rA=rB=0 di SC store-buffer model sah?
+22. Apakah 0,0 yang tidak terlihat pada relaxed hardware berarti dilarang?
+23. Apa peran sched_yield pada contoh?
+24. Mengapa SC model empat event bukan conformance test lengkap?
+25. Pointer ke objek stack main diberikan worker. Kapan aman?
+26. Detached thread berarti sudah selesai?
+27. Apa bahaya alamat variabel loop sama untuk semua worker?
+28. Kapan membebaskan array argumen?
+29. pthread_cancel sukses menjamin worker telah keluar?
+30. Apa beda deferred dan asynchronous cancellation?
+31. Bagaimana cooperative shutdown menjaga ownership?
+32. Mengapa tidak mengembalikan pointer ke local worker?
+33. Apa yang dideteksi TSan terutama?
+34. Apakah TSan selalu mendeteksi lost update antarakses atomik?
+35. Apakah timeout mengidentifikasi penyebab deadlock secara pasti?
+36. Mengapa test harus memeriksa invariant output?
+37. Apakah no-report TSan bukti semua jadwal aman?
+38. Apa yang dicatat jika TSan tidak bisa startup?
+39. Apa beda stress test dan jadwal terkontrol?
+40. Mengapa safety tidak menjamin liveness?
+
+#### Evaluasi (10 soal)
+
+Target 32/40; 1 konsep, 2 penalaran, 1 hasil/batas tiap soal.
+
+1. Empat thread melakukan fetch_add 1000 pada unsigned awal 10 tanpa reset/wrap. Buktikan hasil.
+2. Bandingkan CAS strong dan weak untuk memperoleh slot atomik.
+3. Producer store payload nonatomik, release flag; consumer acquire flag membaca release. Gambarkan happens-before.
+4. Mengapa mengubah acquire menjadi relaxed dapat merusak contoh?
+5. Buktikan hasil 0,0 mustahil untuk litmus SC 4 event.
+6. Enam interleaving SC menghasilkan 0,1 dan 1,0 masing-masing satu. Berapa 1,1 dan 0,0?
+7. Desain ownership untuk tiga worker dengan tugas dari array main.
+8. Shutdown worker menunggu queue CV. Bagaimana mencegah release prematur?
+9. Race-free test counter atomic load+store menghasilkan 99 dari 100. Apa analisis dan perbaikan?
+10. TSan lulus 1000 run tetapi suatu thread kelaparan di jadwal lain. Apa batas bukti?
+
+#### Solusi latihan
+
+1. Urutan total modifikasi pada satu atomic object sesuai aturan C.
+2. 7, state 9.
+3. 5 dan 6; akhir 7.
+4. Gagal, objek tetap 4, expected menjadi 4.
+5. Ya, spurious failure diperbolehkan.
+6. Tidak.
+7. Atomicity efek indivisibel; lock-free sifat implementasi/kemajuan tertentu.
+8. Interleaving dapat menyebabkan lost update.
+9. Ya bila hanya kuantitas counter, bukan publikasi payload lain.
+10. Tidak dengan sendirinya.
+11. Tidak.
+12. Tidak.
+13. Ya jika operasi/kontrak mengizinkan.
+14. Tidak menentukan sinkronisasi antar-thread.
+15. Urutan total operasi SC sesuai kendala model.
+16. Tidak; butuh relasi sinkronisasi yang sesuai.
+17. Write data happens-before read data sesudah acquire.
+18. Tidak ada relasi publikasi yang diperlukan; dapat data race.
+19. Tidak tanpa protokol ownership/sinkronisasi baru.
+20. 6.
+21. Tidak.
+22. Tidak.
+23. Memberi kesempatan scheduler; bukan sinkronisasi/fairness.
+24. Hanya memodelkan interleaving khusus, bukan seluruh aturan C/hardware.
+25. Objek hidup selama penggunaan dan akses disinkronkan/eksklusif.
+26. Tidak.
+27. Nilai dapat berubah saat dibaca, lifetime/race.
+28. Sesudah semua pengguna tidak lagi mengakses, misalnya setelah join sukses.
+29. Tidak, hanya request diterima.
+30. Deferred ditangani pada cancellation point; asynchronous bisa terjadi di banyak posisi.
+31. Set stop/closed, wake, worker keluar aman, join, lalu release.
+32. Lifetime local berakhir setelah worker keluar.
+33. Data race pada eksekusi terinstrumentasi.
+34. Tidak, bisa race condition logis tanpa data race.
+35. Tidak, hanya indikasi gagal maju pada batas waktu.
+36. Jalur yang race-free masih bisa salah secara bisnis/logis.
+37. Tidak.
+38. Versi compiler, OS, error dan status belum diuji.
+39. Stress mencoba banyak kejadian; jadwal terkontrol memaksa urutan tertentu dengan sinkronisasi.
+40. Sistem dapat mencegah korupsi sambil tak pernah menyelesaikan kerja.
+
+#### Solusi evaluasi
+
+1. Modification order memuat 4000 RMW; masing-masing menambah 1, hasil 4010.
+2. Strong gagal jika mismatch (dengan aturan standar); weak dapat gagal spurious. Periksa bool, expected diperbarui, retry sesuai algoritme.
+3. Write sequenced-before release; release synchronizes-with acquire yang membaca release; acquire sequenced-before read; transitif.
+4. Rantai synchronizes-with hilang; read/write payload tanpa happens-before dapat data race.
+5. Memerlukan SX<LY<SY<LX<SX, siklus pada urutan total.
+6. 4 dan 0.
+7. Tiap worker mendapat elemen unik, objek main hidup; tidak ada akses bersamaan pada elemen sama, main join sebelum baca/release.
+8. Set closed/stop di bawah mutex, broadcast sesuai predicate, worker keluar setelah kontrak drain/cancel, join, destroy/free.
+9. Race logis lost update, tidak harus terdeteksi TSan; gunakan fetch_add/mutex sesuai invariant; regresi periksa 100.
+10. No-report hanya eksekusi teruji, data-race freedom bukan fairness/liveness. Analisis jadwal dan kontrak progress diperlukan.
+
+#### Kredit dan batas sumber
+
+- K23 [WG14 N3096 §5.1.2.4, §§7.17.3–7](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf): data race, modification order, synchronization, memory order, lock-free, atomic operations. Working draft C23, contoh C17 subset yang dipakai sejak C11; bukan cakupan semua aturan consume/fence/RMW.
+- K34 [OSTEP Ch26](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf), [Ch32](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-bugs.pdf): thread, race dan concurrency bug.
+- K38 Linux man-pages 6.20, [pthread_cancel(3)](https://man7.org/linux/man-pages/man3/pthread_cancel.3.html), [pthread_join(3)](https://man7.org/linux/man-pages/man3/pthread_join.3.html): lifecycle POSIX/Linux; Open Group POSIX.1-2024 langsung tidak terbaca dalam audit ini.
+- Tambahan primer [Clang ThreadSanitizer documentation](https://clang.llvm.org/docs/ThreadSanitizer.html), usage dan limitations.
+
+Kode, model SC, latihan dan solusi original. Test memakai assertion aktif, pthread -pthread pada Linux. Tidak menjalankan data race UB atau eksperimen live jaringan, tidak mengklaim hasil TSan maupun semua hasil weak-memory/liveness dari test finite.
+
+### Bab 13.1 A — Proyek integratif: pustaka rekaman biner yang dapat diuji
+
+Sekarang kita telah mempelajari C dari tipe hingga sistem operasi, pengelolaan memori, file, concurrency dan pengujian. Kita akan menyatukan beberapa bagian melalui proyek kecil yang bisa diperiksa secara lengkap.
+
+Tujuan proyek bukan membuat database produksi. Kita merancang kontrak data dan pustaka sederhana untuk menyimpan serangkaian pengukuran. Proyek dibatasi supaya pembaca dapat memahami setiap operasi, termasuk kegagalan.
+
+#### CSP13.01 — Spesifikasi format dan API yang dapat diaudit
+
+Satu record memuat ID sensor 16 bit, pengukuran signed 16 bit dalam satuan seperempat unit, dan flag satu byte. Format diskret ini mirip gagasan kontrak RDI, tetapi contoh kali ini benar-benar ditulis di C.
+
+Format tetap tujuh octet:
+
+| Offset octet | Isi |
+|---:|---|
+| 0 | Versi, tepat 1 |
+| 1–2 | ID unsigned big-endian |
+| 3–4 | Pengukuran signed two's complement 16-bit big-endian |
+| 5 | Flag; bit 0 aktif, bit lain harus nol |
+| 6 | Checksum jumlah enam octet sebelumnya modulo 256 |
+
+Kita tidak melakukan cast pointer buffer ke struct. Layout C dapat mempunyai padding dan endian host yang berbeda. Kode mengodekan setiap octet secara eksplisit.
+
+Waktu API:
+- encode menerima record yang lengkap, memvalidasi flag, menulis frame tujuh byte.
+- decode menerima buffer dengan panjang persis tujuh, memvalidasi versi, flag dan checksum. Hanya setelah semua valid, ia mengubah objek output.
+- append menyimpan record dalam array dinamis; kegagalan alokasi tidak menghilangkan data lama.
+- file reader pada level berikutnya membaca frame dengan loop yang memeriksa jumlah byte, membedakan akhir normal dari frame terpotong.
+
+"Failure atomicity" pada model API berarti jika fungsi memberi status gagal, objek keluaran atau koleksi yang sudah ada tetap pada nilai sebelum pemanggilan. Ini tidak sama dengan atomic operation C untuk thread.
+
+Kontrak frame ini memerlukan octet delapan bit dan tipe exact-width 16 dan 32 bit. Lingkungan lain harus menyediakan port adaptasi atau menolak build. Kita membuat syarat ini eksplisit.
+
+Checksum modular mendeteksi pengubahan satu octet apabila nilainya benar-benar berubah. Ia tidak mendeteksi semua pengubahan beberapa octet dan bukan autentikasi kriptografis. Kita tidak mengklaim format mencegah manipulasi jahat.
+
+#### CSP13.02 — Implementasi C17, ownership dan kontrak kegagalan
+
+Berikut model modul kecil dalam satu translation unit untuk praktikum. Pada aplikasi yang lebih besar, deklarasi publik dapat dipisah ke header dan definisi implementasi ke .c. Jangan mengubah visibility tanpa menyesuaikan kontrak API.
+
+Contoh lengkap bermarker diuji oleh gate compiler. Asumsi: char delapan bit, uint16_t/int16_t dan uint32_t/int32_t tersedia. Record memakai int16_t sebagai nilai sumber; saat encode bilangan negatif dikonversi ke uint16_t sesuai modulo; saat decode perkalian dan penjumlahan dibatasi, nilai signed direkonstruksi secara numerik sebelum cast ke int16_t yang sudah dalam rentang. Tidak mengandalkan cast unsigned out-of-range ke signed pada C17.
+
+<!-- c17-test: record-library -->
+```c
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <limits.h>
+#include <stddef.h>
+#include <stdlib.h>
+
+_Static_assert(CHAR_BIT == 8, "octet required");
+
+enum { FRAME_SIZE = 7 };
+
+struct record {
+    uint16_t id;
+    int16_t quarter_units;
+    unsigned char flags;
+};
+
+static unsigned char checksum(const unsigned char *src)
+{
+    unsigned int sum = 0;
+    for (size_t i = 0; i < FRAME_SIZE - 1; ++i) {
+        sum += src[i];
+    }
+    return (unsigned char)(sum % 256u);
+}
+
+static bool encode(struct record rec,
+                   unsigned char dst[FRAME_SIZE])
+{
+    if (dst == NULL || rec.flags > 1u) {
+        return false;
+    }
+
+    uint16_t raw = (uint16_t)rec.quarter_units;
+    unsigned char frame[FRAME_SIZE] = {
+        1,
+        (unsigned char)(rec.id >> 8),
+        (unsigned char)(rec.id & 255u),
+        (unsigned char)(raw >> 8),
+        (unsigned char)(raw & 255u),
+        rec.flags,
+        0
+    };
+    frame[6] = checksum(frame);
+    for (size_t i = 0; i < FRAME_SIZE; ++i) {
+        dst[i] = frame[i];
+    }
+    return true;
+}
+
+static bool decode(const unsigned char *src, size_t len,
+                   struct record *out)
+{
+    if (src == NULL || out == NULL || len != FRAME_SIZE) {
+        return false;
+    }
+    if (src[0] != 1 || src[5] > 1u ||
+        src[6] != checksum(src)) {
+        return false;
+    }
+
+    uint32_t id = (uint32_t)src[1] * 256u + src[2];
+    uint32_t raw = (uint32_t)src[3] * 256u + src[4];
+    int32_t signed_value = (int32_t)raw;
+    if (raw >= 32768u) {
+        signed_value -= 65536;
+    }
+    struct record next = {
+        (uint16_t)id, (int16_t)signed_value, src[5]
+    };
+    *out = next;
+    return true;
+}
+
+struct records {
+    struct record *data;
+    size_t len;
+    size_t cap;
+};
+
+static bool append(struct records *array, struct record rec)
+{
+    if (rec.flags > 1u) {
+        return false;
+    }
+    if (array->len == array->cap) {
+        /* Check capacity before multiplying. */
+        size_t next = array->cap == 0 ? 4 : array->cap;
+        if (array->cap != 0) {
+            if (next > SIZE_MAX / 2) {
+                return false;
+            }
+            next *= 2;
+        }
+        if (next > SIZE_MAX / sizeof *array->data) {
+            return false;
+        }
+        struct record *fresh =
+            realloc(array->data, next * sizeof *array->data);
+        if (fresh == NULL) {
+            return false;
+        }
+        array->data = fresh;
+        array->cap = next;
+    }
+    array->data[array->len] = rec;
+    ++array->len;
+    return true;
+}
+
+static bool equal_record(struct record a, struct record b)
+{
+    return a.id == b.id &&
+           a.quarter_units == b.quarter_units &&
+           a.flags == b.flags;
+}
+
+int main(void)
+{
+    struct records items = {0};
+    const int16_t samples[] = {
+        INT16_MIN, -300, -1, 0, 1, 1100, INT16_MAX
+    };
+    for (size_t i = 0; i < sizeof samples / sizeof samples[0]; ++i) {
+        struct record value = {
+            (uint16_t)(100u + i), samples[i], (unsigned char)(i % 2)
+        };
+        unsigned char frame[FRAME_SIZE];
+        struct record got = {0};
+        bool ok = encode(value, frame);
+        assert(ok);
+        ok = decode(frame, sizeof frame, &got);
+        assert(ok && equal_record(value, got));
+
+        /* For each altered octet, the result must be rejected. */
+        for (size_t j = 0; j < FRAME_SIZE; ++j) {
+            unsigned char prior = frame[j];
+            frame[j] ^= 1u;
+            struct record unchanged = got;
+            ok = decode(frame, sizeof frame, &got);
+            assert(!ok && equal_record(got, unchanged));
+            frame[j] = prior;
+        }
+
+        ok = decode(frame, sizeof frame - 1, &got);
+        assert(!ok && equal_record(value, got));
+        ok = append(&items, got);
+        assert(ok);
+    }
+    assert(items.len == 7);
+    assert(items.cap >= items.len);
+    size_t prior_len = items.len;
+    bool ok = append(&items, (struct record){1, 0, 2});
+    assert(!ok && items.len == prior_len);
+
+    free(items.data);
+    items.data = NULL;
+    items.len = items.cap = 0;
+    return 0;
+}
+```
+
+**Pemeriksaan.** Test tujuh nilai batas, tujuh pengubahan satu bit pada setiap frame, record terpotong, growth melalui alokasi ulang, serta flag tidak sah. Assertion menentukan expected outcome. Pada kegagalan alokasi aktual, kode mempertahankan pointer lama karena realloc ditampung di pointer sementara. Test ini tidak memaksa kegagalan malloc, jadi bukti failure path itu berasal dari analisis kode dan kontrak fungsi, bukan injeksi runtime.
+
+Precondition internal append: array tidak null, len≤cap, data menunjuk alokasi cukup jika cap>0, objek dimiliki caller dan tidak dimutasi serentak. Jika ingin API publik yang menolak pointer null, tambahkan pemeriksaan sebelum membaca array. Kode ini memakai helper private dengan precondition terdefinisi.
+
+Mengapa checksum memerlukan tujuh byte meskipun hanya menghitung enam? Byte checksum sendiri dibandingkan dengan nilai hasil, sehingga perubahan checksum juga terdeteksi bila enam byte lain tetap.
+
+#### CSP13.03 — Berkas, buffering dan batas persistensi
+
+Koleksi rekaman dapat ditulis berurutan ke sebuah stream, masing-masing frame tujuh octet. File tidak harus menyimpan metadata ukuran struct atau pointer.
+
+Reader membuat perbedaan penting:
+- tidak ada byte baru dan EOF normal: selesai,
+- 1–6 byte sebelum EOF: rusak/terpotong,
+- tujuh byte: validasi frame,
+- error stream: laporkan kegagalan, jangan disamakan dengan EOF.
+
+Contoh lengkap menggunakan tmpfile; tidak menyentuh nama berkas pengguna atau layanan jaringan. Byte contoh merupakan dua frame sederhana. Library stdio mengurus stream sementara. File dihapus otomatis ketika ditutup sesuai kontrak tmpfile jika operasi berhasil. Tes melakukan putaran tulis-baca; tidak mengklaim berkas persisten terhadap listrik mati.
+
+<!-- c17-test: frame-stream-boundary -->
+```c
+#include <assert.h>
+#include <stdio.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <string.h>
+
+enum status { RECORD_OK, RECORD_END, RECORD_TRUNCATED, RECORD_IO };
+enum { N = 7 };
+
+static enum status read_frame(FILE *stream, unsigned char dst[N])
+{
+    unsigned char temp[N];
+    size_t offset = 0;
+    while (offset < N) {
+        size_t n = fread(temp + offset, 1, N - offset, stream);
+        offset += n;
+        if (ferror(stream)) {
+            return RECORD_IO;
+        }
+        if (offset == N) {
+            memcpy(dst, temp, N);
+            return RECORD_OK;
+        }
+        if (feof(stream)) {
+            return offset == 0 ? RECORD_END : RECORD_TRUNCATED;
+        }
+        if (n == 0) {
+            return RECORD_IO;
+        }
+    }
+    return RECORD_IO;
+}
+
+int main(void)
+{
+    FILE *f = tmpfile();
+    assert(f != NULL);
+    unsigned char frame[N] = {1, 0, 2, 0, 4, 0, 7};
+    size_t n = fwrite(frame, 1, N, f);
+    assert(n == N);
+    n = fwrite(frame, 1, 3, f);
+    assert(n == 3);
+    int result = fflush(f);
+    assert(result == 0);
+    result = fseek(f, 0, SEEK_SET);
+    assert(result == 0);
+
+    unsigned char readback[N] = {0};
+    enum status status = read_frame(f, readback);
+    assert(status == RECORD_OK);
+    assert(memcmp(readback, frame, N) == 0);
+    status = read_frame(f, readback);
+    assert(status == RECORD_TRUNCATED);
+    assert(memcmp(readback, frame, N) == 0);
+    status = read_frame(f, readback);
+    assert(status == RECORD_END);
+    result = fclose(f);
+    assert(result == 0);
+    return 0;
+}
+```
+
+Penulisan seluruh file baru melalui temporary file kemudian rename dapat membantu menghindari pembaca melihat sebagian data dalam model sistem yang sesuai. Namun atomic rename, sinkronisasi file dan direktori, serta crash consistency bergantung API OS dan filesystem; lihat Bab 11. Tidak menyatakan tmpfile+fflush menjamin persistensi.
+
+#### CSP13.04 — Concurrency, benchmark dan ledger pengujian
+
+Model pustaka record saat ini single-owner. Bila dua thread memanggil append secara bersamaan ke array sama tanpa sinkronisasi, akses pada len, cap dan data dapat bertentangan. Realloc dapat mengganti alamat, sehingga pembaca lama juga berisiko memakai pointer yang sudah tidak berlaku.
+
+Pilihan sederhana:
+- satu thread memiliki koleksi, produsen mengirim salinan record melalui queue yang terlindungi;
+- atau satu mutex melindungi setiap perubahan dan pembacaan shared state, termasuk waktu selama pointer dipakai.
+
+Invariant queue dan ownership merupakan kontrak berbeda dari format byte. Test encode/decode tidak membuktikan data race freedom. Test thread perlu semantik happens-before dan aturan lifetime; sanitizers membantu menemukan sebagian pelanggaran, tidak membuktikan semua schedule telah diuji.
+
+##### Benchmark yang tidak dibesar-besarkan
+
+Pisahkan jumlah record yang diproses dari waktu:
+- encode/decode CPU saja,
+- append dan reallocation,
+- I/O buffered,
+- flush dan bila perlu persistensi,
+- kontak sistem operasi lainnya.
+
+Mengukur seribu record dan membagi waktu dapat memberikan rata-rata pada kondisi percobaan, tetapi tidak memberikan P99, jaminan deadline, atau hasil semua mesin. Catat compiler build mode, arsitektur, ukuran dataset, keadaan cache dan distribusi. Jangan memasukkan satuan nanosekon saat data sebenarnya mikrodetik.
+
+Ledger pengujian proyek:
+1. Revisi source tepat.
+2. Versi GCC/Clang dan flags.
+3. Daftar program utuh yang dieksekusi.
+4. Input/oracle, test outcome dan exit status.
+5. Batas yang belum diuji: allocation failure injection, thread stress kompetitif, crash persistensi, hardware lainnya.
+6. Tidak mengganti hasil gagal dengan "lulus" hanya karena contoh dapat dikompilasi.
+
+#### Latihan proyek
+
+1. Encode ID=1, quarter_units=0, flag=0; beri tujuh octet desimal.
+2. Encode ID=2, quarter_units=-1, flag=1; beri tujuh octet desimal.
+3. Encode ID=256, quarter_units=-4, flag=0; beri tujuh octet desimal.
+4. Encode ID=65535, quarter_units=32767, flag=1; beri tujuh octet desimal.
+5. Encode ID=1024, quarter_units=-32768, flag=1; beri tujuh octet desimal.
+6. Encode ID=17, quarter_units=1024, flag=0; beri tujuh octet desimal.
+7. Encode ID=255, quarter_units=-300, flag=1; beri tujuh octet desimal.
+8. Encode ID=4096, quarter_units=123, flag=0; beri tujuh octet desimal.
+9. Encode ID=42, quarter_units=2, flag=1; beri tujuh octet desimal.
+10. Encode ID=9, quarter_units=-9, flag=0; beri tujuh octet desimal.
+11. Koleksi kapasitas 4, target jumlah 1 (mulai len=0). Beri kapasitas setelah append n kali.
+12. Koleksi kapasitas 4, target jumlah 4 (mulai len=0). Beri kapasitas setelah append n kali.
+13. Koleksi kapasitas 4, target jumlah 7 (mulai len=0). Beri kapasitas setelah append n kali.
+14. Koleksi kapasitas 8, target jumlah 9 (mulai len=0). Beri kapasitas setelah append n kali.
+15. Koleksi kapasitas 8, target jumlah 15 (mulai len=0). Beri kapasitas setelah append n kali.
+16. Koleksi kapasitas 16, target jumlah 17 (mulai len=0). Beri kapasitas setelah append n kali.
+17. Koleksi kapasitas 16, target jumlah 32 (mulai len=0). Beri kapasitas setelah append n kali.
+18. Koleksi kapasitas 16, target jumlah 33 (mulai len=0). Beri kapasitas setelah append n kali.
+19. Koleksi kapasitas 4, target jumlah 10 (mulai len=0). Beri kapasitas setelah append n kali.
+20. Koleksi kapasitas 32, target jumlah 1 (mulai len=0). Beri kapasitas setelah append n kali.
+21. Apa beda struct layout C dan format file?
+22. Mengapa periksa len sebelum checksum?
+23. Mengapa decode menunda menulis out?
+24. Apakah checksum sum mendeteksi semua dua perubahan?
+25. Apa arti flag >1?
+26. Mengapa cast signed ke uint16_t saat encode sah?
+27. Mengapa decode kurangi 65536 sebelum cast signed?
+28. Apa risiko realloc langsung ditaruh pada pointer lama?
+29. Mengapa ukuran dikalikan sesudah pemeriksaan?
+30. Kapankah append menulis len?
+31. Apa precondition pointer output encode?
+32. Mengapa EOF setelah 3 byte berbeda dari EOF sebelum membaca byte?
+33. Apakah fflush menjamin persistensi crash?
+34. Apakah tmpfile test menguji power failure?
+35. Apa risiko operasi append concurrent?
+36. Bagaimana satu owner melindungi koleksi?
+37. Apakah benchmark rata-rata memberi P99?
+38. Apa informasi compiler yang harus disimpan?
+39. Apakah build berhasil membuktikan file decoder benar?
+40. Apa beda failure path ditinjau dan diuji injeksi?
+
+#### Pembahasan latihan
+
+1. 1 0 1 0 0 0 2; checksum sisa jumlah enam byte.
+2. 1 0 2 255 255 1 2; checksum sisa jumlah enam byte.
+3. 1 1 0 255 252 0 253; checksum sisa jumlah enam byte.
+4. 1 255 255 127 255 1 126; checksum sisa jumlah enam byte.
+5. 1 4 0 128 0 1 134; checksum sisa jumlah enam byte.
+6. 1 0 17 4 0 0 22; checksum sisa jumlah enam byte.
+7. 1 0 255 254 212 1 211; checksum sisa jumlah enam byte.
+8. 1 16 0 0 123 0 140; checksum sisa jumlah enam byte.
+9. 1 0 42 0 2 1 46; checksum sisa jumlah enam byte.
+10. 1 0 9 255 247 0 0; checksum sisa jumlah enam byte.
+11. 4, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+12. 4, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+13. 8, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+14. 16, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+15. 16, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+16. 32, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+17. 32, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+18. 64, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+19. 16, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+20. 32, dengan doubling ketika penuh (anggap alokasi sukses dan tidak overflow).
+21. Layout bisa padding/endian host; format file menentukan byte posisi secara eksplisit.
+22. Mencegah membaca byte yang tidak tersedia.
+23. Menjaga failure atomicity.
+24. Tidak, perubahan berlawanan dapat membatalkan.
+25. Ada bit yang dilarang oleh kontrak.
+26. Konversi ke unsigned mengikuti modulo 65536.
+27. Membentuk nilai signed matematis di rentang, menghindari narrowing unsigned out-of-range.
+28. Jika gagal, return null dan pointer alokasi lama hilang dari variabel.
+29. Mencegah wrap ukuran dan alokasi terlalu kecil.
+30. Setelah record berhasil disimpan.
+31. Non-null dan menunjuk area minimal tujuh octet yang writable.
+32. Yang pertama record terpotong, kedua akhir normal.
+33. Tidak; OS/filesystem sync terpisah.
+34. Tidak.
+35. Race pada len/cap/data dan realloc mengganti alamat.
+36. Produsen mengirim copy lewat mekanisme synchronized, satu owner melakukan perubahan.
+37. Tidak.
+38. Identitas compiler, versi, flags dan revision source.
+39. Tidak, harus menjalankan test dengan expected output.
+40. Tinjauan menganalisis kode/kontrak, injeksi memicu kegagalan runtime yang benar-benar diperiksa.
+
+#### Evaluasi proyek
+
+1. Encode ID=0x1234, quarter_units=-2, flag=1. Hitung checksum.
+2. Buktikan satu perubahan octet terdeteksi checksum model.
+3. Beri dua perubahan yang tak terdeteksi checksum tetapi lolos kontrak.
+4. Decode raw=32768 dan raw=65535 menurut signed16.
+5. Buktikan failure atomicity decode untuk len salah dan checksum buruk.
+6. Array cap=8,len=8, append record. Apa perubahan ketika sukses/gagal alokasi?
+7. Aliran berisi 21 byte frame valid dan 2 trailing byte. Status pembacaan.
+8. Jelaskan batas public API ketika pointer dst menunjuk kapasitas kurang dari tujuh.
+9. Apa bukti yang dibutuhkan sebelum mengklaim thread safe?
+10. Sebutkan empat gate sebelum menyebut prototipe bisa dipakai belajar.
+
+#### Pembahasan evaluasi
+
+1. Byte 1,18,52,255,254,1; jumlah581, sisa69; frame 1 18 52 255 254 1 69.
+2. Perubahan d berada antara -255 dan 255 dan bukan nol, sehingga d tidak kongruen nol modulo256. Jika checksum byte berubah sendiri, pembanding juga gagal.
+3. Dalam dua byte ID, tambah satu pada satu byte dan kurangi satu pada byte lain dalam rentang, versi serta flag tetap. Jumlah tetap sama.
+4. 32768−65536=−32768, 65535−65536=−1.
+5. Kedua jalur return false sebelum assignment *out=next; dengan input/output valid pada precondition, nilai output tidak diubah.
+6. Sukses cap16,len9 dan data mungkin berpindah. Gagal tetap cap8,len8,pointer lama; realloc hasil sementara.
+7. Tiga RECORD_OK, kemudian RECORD_TRUNCATED, bukan RECORD_END untuk trailing tersebut.
+8. Precondition dilanggar. Parameter pointer sendiri tidak membawa kapasitas; ubah API menerima length atau dokumentasikan syarat dan validasi di caller.
+9. Aturan ownership/mutex, happens-before, semua jalur error, pengujian kompetisi/alat; finite test bukan bukti semua schedule.
+10. Build dan runtime tested, input batas termasuk corrupted frame, error contract, dokumen/ledger jelas. Produksi membutuhkan validasi tambahan.
+
+Target 24/30. Jika gagal, ulangi kontrak format, pointer dan failure path sebelum mencoba proyek lebih besar.
+
+#### Kredit dan batas
+
+- K23 WG14 N3096 §§6.3.1.3,6.5,7.22,7.23,7.24.3 dan N1570 baseline; format orisinal, pemeriksaan integer dan file berdasar kontrak.
+- K34 OSTEP v1.10 actual [File and Directories](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf) dan bab file system/crash yang dialokasikan CSP11; [Concurrency](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf) dasar ownership/thread. Model proyek tidak menyalin program sumber. K35 CS:APP official resources actual model sistem dan pengujian; akses buku penuh tidak diklaim.
+- Kode bermarker masuk gate compiler C17; versi/perintah/outcome dicatat CI. Tidak mengklaim alokasi failure injection, data-race sanitizer, crash test, network atau perangkat keras yang belum dilakukan.
+
+### Bab 13.1 B — Evaluasi akhir C Basic hingga Systems Programming
+
+#### CSP13.05 — Evaluasi akhir C Basic hingga Systems Programming
+
+Tujuan evaluasi ini bukan menghafal semua syntax. Kamu harus mampu menerangkan bagaimana kode berperilaku menurut bahasa C, mengelola batas dan lifetime, menerapkan kontrak API, serta membedakan correctness dari kinerja, dan correctness lokal dari jaminan OS atau konkurensi.
+
+Siapkan kertas untuk trace dan tulis asumsi setiap kali suatu hasil bergantung pada tipe, compiler, ABI, OS atau spesifikasi eksternal. Evaluasi terbagi menjadi 65 soal pendek dan 4 studi kasus masing-masing 5 bagian.
+
+##### Aturan pengerjaan
+
+- Baseline portable teaching: C17 kecuali tertulis C23. Bagian OS menyebut target Linux/POSIX dengan sengaja, bukan bagian standar bahasa C.
+- Kode atau pseudocode pada soal dan pembahasan adalah ilustrasi untuk dianalisis. Tidak ada tuntutan mengeksekusi contoh UB, input invalid yang melanggar precondition, atau operasi file yang berpotensi merusak data.
+- Jawab mandiri dahulu. Setelah seluruh jawaban ditulis, gunakan pembahasan. Jika menemukan bug dalam kode yang kamu tulis, revisi dan catat alasan; bukan sekadar mengubah output expected.
+- Jika pertanyaan menyebut rentang model tertentu, gunakan rentang tersebut, bukan asumsi mesin pribadi. Pada record wire, satu oktet = 8 bit.
+- Jawaban alternatif sah bila memenuhi kontrak dan dapat diterangkan.
+
+##### Skor dan kriteria ketuntasan
+
+| bagian | jumlah | skor |
+|---|---:|---:|
+| A, 13 bab × 5 soal pendek | 65 | 130 (2 per soal) |
+| B, 4 studi kasus × 5 bagian | 20 | 120 (6 per bagian) |
+| Total | 85 | 250 |
+
+Soal pendek: 2 poin bila jawaban benar dengan sebab/asumsi ketika relevan; 1 poin bila gagasan inti benar tetapi syarat penting atau perhitungan hilang; 0 bila salah atau tidak dijawab. Soal studi kasus memakai pembagian poin yang disebutkan di pembahasan. Tidak ada pengurangan nilai karena jawaban salah.
+
+Target ketuntasan minimum adalah **200/250**, dengan sedikitnya **6/10 pada setiap kelompok bab** dan **18/30 pada setiap studi kasus**. Ketiga syarat harus terpenuhi; nilai tinggi pada topik yang sudah dikuasai tidak boleh menutupi kelemahan topik lain.
+
+Selain itu, jangan menganggap siap mengimplementasikan program systems secara mandiri bila masih menggunakan perilaku yang jelas tidak terdefinisi, melanggar lifetime atau batas array, kehilangan ownership saat realloc, menelan kegagalan I/O tanpa status, atau menganggap data race dan volatile sebagai aman. Perbaiki bagian tersebut, tulis tes regresi aman dan jawab ulang konsep terkait sebelum melanjutkan. Ini kriteria remediasi kompetensi, bukan klaim bahwa nilai ujian adalah sertifikasi profesional.
+
+#### Bagian A — Soal pendek per bab
+
+##### A01 — Program, main dan diagnostic
+
+1. Apa perbedaan program sumber C, source file, translation unit, dan executable?
+2. Untuk hosted C, tulis signature main tanpa argumen dan jelaskan return 0.
+3. Kesalahan constraint terdeteksi saat translation vs undefined behavior pada program yang valid secara sintaks. Apa beda jaminannya?
+4. Mengapa compiler menerima kode dengan warning belum cukup sebagai verifikasi?
+5. Output dari tool build berhasil, tetapi user berkata program menghasilkan angka salah. Sebutkan langkah pertama yang terukur.
+
+##### A02 — Tipe, representasi dan edisi bahasa
+
+6. Apa beda byte C, bit dan oktet?
+7. Bila int 32 bit dan unsigned int 32 bit, berapa rentang unsigned int?
+8. Mengapa `sizeof(long)==8` tidak boleh diasumsikan dari mesin 64 bit?
+9. Sebutkan dua perbedaan C17/C23 yang memengaruhi kode buku ini.
+10. Jika protocol mewajibkan oktet dan uint16_t, syarat apa yang perlu diverifikasi saat porting?
+
+##### A03 — Ekspresi, kontrol dan checked arithmetic
+
+11. Apa hasil `11 - 2 * 3` dan `-11 % 4`?
+12. `-1 < 1u` memberikan apa dalam C17?
+13. Perbaiki `f(i++,i++)` untuk menyampaikan nilai i dan i+1 dalam urutan, asumsi dua increment representable.
+14. Diberi size_t n dan s positif. Sebelum n*s, tes apa untuk menghindari wrap ukuran?
+15. Pada `for (int i=0;i<6;++i)`, continue saat genap, break saat i=5 sebelum penambahan. Berapa jumlah i yang diproses?
+
+##### A04 — Fungsi, array dan string
+
+16. Mengapa `void scan(int a[9])` tidak memberikan panjang 9 ke callee?
+17. Deklarasi `int run();` pada C17 dan C23 bermakna sama?
+18. Diberi `char s[6]="abc"`. Nilai sizeof s dan strlen(s)?
+19. Mengapa `strncpy(dst,src,cap)` tidak menjamin dst merupakan string?
+20. Fungsi output max mengembalikan false pada length=0 dan out awal 15. Apa postcondition bila kontrak failure-unmodified?
+
+##### A05 — Pointer, lifetime dan alokasi
+
+21. Array a[4] mempunyai pointer `a+4`. Apakah membentuk pointer dan membaca `*(a+4)` legal?
+22. Mengapa fungsi tidak boleh mengembalikan alamat variabel otomatis lokal untuk dipakai sesudah return?
+23. Apa bahaya `p = realloc(p,new_count)` ketika alokasi nonzero gagal?
+24. Bila realloc sukses, pointer alias ke objek alokasi lama boleh tetap digunakan karena alamat numerik sama?
+25. Buat urutan pemeriksaan sebelum malloc untuk n elemen berukuran s.
+
+##### A06 — Aggregate, generik dan opaque API
+
+26. Apa perbedaan struct dengan union?
+27. Mengapa `memcmp(&a,&b,sizeof a)==0` bukan tes equality universal untuk struct?
+28. Bolehkah mengirim struct mentah sebagai format jaringan stabil?
+29. Apa tujuan `_Generic` di C17?
+30. Bagaimana opaque API menyembunyikan layout object?
+
+##### A07 — Translation, link, build dan tes
+
+31. Preprocessing, compile, assemble, link: bedakan artefak utama menurut pipeline lazim compiler.
+32. Dua file mendefinisikan fungsi external sama dengan body biasa. Mengapa masalah?
+33. Source meng-include header yang mendeklarasikan fungsi, tetapi object definisinya tidak disertakan saat linking. Hasil lazim?
+34. Mengapa test dengan assert yang punya side effect buruk untuk release?
+35. Sebutkan kegunaan serta batas ASan/UBSan dan perbedaan test debug vs optimized release.
+
+##### A08 — ABI, optimasi dan profil
+
+36. ABI berbeda dari API bagaimana?
+37. Apa maksud aturan as-if dalam optimasi C?
+38. Mengapa volatile bukan pengganti mutex untuk shared counter?
+39. Dua rangkaian tes: satu memakai hasil fungsi, satu membuang hasil fungsi murni. Mengapa benchmark kedua dapat menyesatkan?
+40. Sampel latency 2, 3, 3, 5, 100 µs. Median dan apa yang tampak?
+
+##### A09 — Algoritma dan struktur data
+
+41. Linear search pada array n elemen yang tidak memuat key: jumlah perbandingan equality?
+42. Binary search mencari dengan invariant [lo,hi) dan target terurut. Mengapa `lo+(hi-lo)/2` lebih aman dari `(lo+hi)/2`?
+43. Mengapa push dynamic array yang doubling memiliki amortized O(1), bukan worst-case O(1)?
+44. Queue FIFO berbentuk ring buffer. Nilai head dan tail sama ambigu apa?
+45. Hash table dengan collision: apakah lookup selalu O(1)?
+
+##### A10 — OS, process dan virtual memory
+
+46. Pada host Linux, fork sukses memberikan apa kepada parent dan child?
+47. Apa tujuan waitpid setelah child selesai?
+48. Mengapa pointer virtual sama di dua process tidak membuktikan mereka menunjuk objek fisik sama?
+49. Apa beda page fault dan segmentation fault?
+50. Apa beda process dan thread terhadap address space?
+
+##### A11 — File, stream, crash dan IPC
+
+51. Apa beda file descriptor POSIX dan FILE* C stdio?
+52. Pada read(fd,buf,8) di Linux, hasil 3 berarti error?
+53. Fwrite berhasil dan fflush sukses. Apakah otomatis persisten setelah listrik padam?
+54. Sebutkan bagaimana pipe byte-stream mempertahankan framing record ukuran 7.
+55. Mengapa `fclose(fp)` dapat menjadi langkah penting pemeriksaan error?
+
+##### A12 — Threads, atomic dan synchronization
+
+56. Dua thread menulis integer biasa sama tanpa happens-before. Bagaimana status C?
+57. Relaxed atomic increment untuk counter independen memberi apa yang tidak diberikan volatile?
+58. Kapan store release flag dan load acquire flag dapat memublikasikan data nonatomik sebelumnya?
+59. Mengapa condition variable wait lazim dikelilingi while predicate belum terpenuhi?
+60. Dua thread masing-masing memiliki counter berbeda di cache line sama. Apa itu false sharing?
+
+##### A13 — Record integratif dan verifikasi
+
+61. Record wire berukuran 7: byte version 1, id uint16 BE, measurement int16 two's complement BE quarter units, flag 0/1, checksum sum 6 byte mod256. Berapa banyak byte id dan measurement masing-masing?
+62. Byte record `01 00 02 00 04 00 07` valid? Decode.
+63. Byte measurement `FF FE` mewakili apa?
+64. Mengapa validasi version, flags, length dan checksum sebelum mengubah output?
+65. Apakah checksum sum modulo 256 menjamin autentikasi atau deteksi semua corruption?
+
+#### Bagian B — Studi kasus terintegrasi
+
+##### Kasus A — Record codec dan transaksi append
+
+Sebuah koleksi record tunggal memakai format wire tetap (lihat CSP13 A). Satu oktet 8 bit; platform mendukung integer exact-width yang diperlukan. Setiap record terdiri dari 7 byte:
+
+| offset | field |
+|---:|---|
+| 0 | version, wajib 1 |
+| 1–2 | id uint16 big-endian |
+| 3–4 | measurement int16 two's complement big-endian, unit raw adalah seperempat unit fisik |
+| 5 | flag, hanya 0 atau 1 |
+| 6 | checksum jumlah enam byte sebelumnya modulo 256 |
+
+API decode menerima panjang exact 7; output tidak berubah bila salah. Append koleksi single-owner menolak invalid record dan tidak mengubah state bila alokasi gagal.
+
+a. Encode id=0x2345, measurement −12,75 unit, flag1. Tunjukkan raw signed, pola dua byte, dan checksum lengkap.
+
+b. Decode `01 12 34 80 00 00 C7`. Beri id, measurement, flag dan validitas.
+
+c. Buat dua input invalid dari record A1: satu checksum salah karena data berubah, satu checksum benar tetapi flag ilegal. Apa yang harus terjadi pada output lama?
+
+d. Koleksi punya len=cap=8, pointer valid. Susun langkah append satu record yang bisa gagal, target kapasitas 16 jika representable.
+
+e. Bedakan bukti failure atomicity API, validasi integritas wire, dan atomicity persistence/concurrency. Apakah checksum membuktikan ketiganya?
+
+##### Kasus B — Algoritma C, bounds dan pengujian
+
+Sebuah array int monoton nondecreasing A berisi [-3,-1,-1,0,4,4,9]. API lower_bound menerima n dan key. Ia mengembalikan indeks pertama i yang memenuhi A[i]≥key, atau n jika tidak ada. Pointer A boleh null hanya bila n=0. Gunakan indeks size_t dan interval [lo,hi).
+
+a. Untuk key −1, 3, 10, dan array kosong, tentukan keluaran.
+
+b. Tulis pseudocode lower_bound dengan midpoint aman dan kondisi pembaruan yang tepat.
+
+c. Nyatakan invariant yang cukup untuk membuktikan hasil, jelaskan preservation dan termination.
+
+d. Tentukan worst-case jumlah iterasi untuk n=7, dan mengapa linear scan tidak sama complexity.
+
+e. Buat rencana test deterministic termasuk duplicate, empty, target INT_MIN/INT_MAX, dan satu implementation defect yang setiap test relevan dapat mendeteksi.
+
+##### Kasus C — Framing file, error dan crash consistency
+
+Pada Linux, sebuah file atau byte-stream menyimpan rangkaian record 7 byte. Pembaca memakai read dengan request positif dan mengumpulkan data sampai tepat 7 sebelum decode. Penulis hendak mengganti file snapshot keadaan koleksi, dengan satu writer. File sementara dibuat aman di direktori target yang sama.
+
+a. Urutan hasil read dari satu record: 2 byte, 3 byte, 2 byte. Berapa decode yang sah? Apa yang dilakukan dengan tiap fragmen?
+
+b. Jika hasil read berikut variabel: (i) 0 ketika offset0; (ii) 0 ketika offset3; (iii) −1 EINTR sebelum transfer; (iv) −1 EIO. Klasifikasikan.
+
+c. Sebutkan perbedaan fflush, fsync pada file, rename dalam direktori sama, fsync direktori. Apa batas jaminan?
+
+d. Rancang urutan publikasi snapshot baru tanpa menimpa file produksi sebelum snapshot lengkap; apa bila disk penuh saat menulis?
+
+e. Seorang worker process memproduksi record lewat pipe untuk parent. Mengapa parent membaca sampai EOF (menutup write end yang tidak dipakai) dan memanggil waitpid?
+
+##### Kasus D — Concurrency, cache dan profil ilmiah
+
+Satu producer mengisi struct Record payload dan kemudian menetapkan atomic ready flag dari 0 ke 1. Satu consumer menunggu flag lalu membaca payload. Payload tidak diubah lagi hingga consumer selesai melalui mekanisme koordinasi lain; flag diinisialisasi sebelum kedua thread mulai. Sistem terpisah memakai shared queue dynamic untuk record, yang awalnya hanya single-owner. Lalu tim mengukur latensi append.
+
+a. Apakah ready volatile int memberi jaminan sinkronisasi payload? Jelaskan.
+
+b. Gunakan store release dan load acquire untuk pola one-shot. Nyatakan kondisi yang membuat pembacaan payload sah.
+
+c. Bolehkah mengganti ready pada queue multi-producer dengan atomic len saja sementara realloc berlangsung? Beri desain yang benar dahulu.
+
+d. Dua counter atomik yang berbeda mengalami latency buruk ketika ditulis dua core. Apa false sharing dan eksperimen pembeda yang berkualitas?
+
+e. Latensi lima operasi 2,3,3,5,100 µs, lalu satu run lain 2,2,3,4,10 µs setelah perubahan. Apa yang dapat dan tidak dapat disimpulkan?
+
+#### Pembahasan Bagian A
+
+##### A01 — Program, main dan diagnostic
+
+1. Source file berisi kode sebelum preprocessing. Translation unit adalah hasil sumber termasuk header/konfigurasi preprocessing yang relevan. Program dapat terdiri dari beberapa translation unit; executable merupakan produk build yang dapat dimuat untuk dijalankan oleh lingkungan yang sesuai.
+
+2. `int main(void)`; return 0 menyatakan terminasi berhasil ke host. Pada main hosted, mencapai akhir body ekuivalen return 0.
+
+3. Pelanggaran syntax/constraint mengharuskan diagnostic sesuai aturan standar; tidak menjamin compiler menolak seluruh executable. UB berarti bahasa tidak menentukan hasil eksekusi pada keadaan tersebut; diagnostic tidak selalu diwajibkan.
+
+4. Warning menemukan pola potensial, bukan bukti correctness. Perlu kontrak, pemeriksaan hasil tes, boundary dan untuk UB analisis/sanitizer; compiler yang berbeda juga dapat menemukan hal berbeda.
+
+5. Reproduksi dengan input dan hasil expected yang tepat, catat versi/build/environment, kemudian buat tes pembeda antara fungsi yang seharusnya dan output aktual. Kompilasi sukses tidak menjamin fungsi benar.
+
+##### A02 — Tipe, representasi dan edisi bahasa
+
+6. Bit adalah pilihan biner. Byte C adalah unit sizeof(char)=1 dengan CHAR_BIT bit, pada C minimal 8. Oktet tepat 8 bit.
+
+7. 0 sampai 2^32−1=4,294,967,295; untuk unsigned gunakan nilai modulo 2^32.
+
+8. Ukuran long ditentukan ABI/implementasi dan tidak otomatis mengikuti ukuran pointer; LP64 vs LLP64 berbeda. Gunakan sizeof dan batas dari limits.h, atau fixed-width yang ada jika format wajib.
+
+9. Contohnya daftar parameter kosong berubah menjadi nol parameter (C17 deklarasi tanpa prototype), stdckdint.h untuk checked add/sub/mul C23, dan C23 two's complement signed. Periksa compiler/library sebelum memakai fitur.
+
+10. CHAR_BIT==8 untuk array byte biasa mewakili oktet dan tipe exact-width uint16_t tersedia. Definisikan urutan byte eksplisit, jangan bergantung endian host.
+
+##### A03 — Ekspresi, kontrol dan checked arithmetic
+
+11. 5 dan −3. Perkalian mengikat dahulu; quotient −2 menuju nol sehingga remainder −3.
+
+12. False; int −1 dikonversi ke unsigned int menjadi UINT_MAX.
+
+13. `int a=i; ++i; int b=i; ++i; f(a,b);`. Statement berurutan; bentuk awal dua perubahan unsequenced pada i adalah UB.
+
+14. Tolak jika `n > SIZE_MAX / s`. Pembagi s positif, syarat setara produk matematika melebihi batas. Jika n nol hasil nol sah.
+
+15. 4 = 1+3. Continue tetap melakukan increment for; break pada 5 keluar tanpa menjumlah.
+
+##### A04 — Fungsi, array dan string
+
+16. Deklarasi parameter array disesuaikan menjadi pointer. Angka 9 tidak menjadi metadata panjang; kirim length eksplisit atau kontrak minimum.
+
+17. Tidak. Dalam deklarasi C17 ia tidak memberikan informasi parameter; C23 daftar kosong berarti nol parameter. Pakai `int run(void);` lintas edisi.
+
+18. 6 dan 3; kapasitas total berbeda dari data sebelum terminator.
+
+19. Jika tidak ada null dalam cap byte sumber, hasil tidak memiliki terminator. Ia juga menulis hingga cap byte dan mensyaratkan region tujuan valid.
+
+20. out tetap 15; tidak membaca a[0]. Bool/status diperlukan sebab tidak ada maksimum biasa untuk koleksi kosong.
+
+##### A05 — Pointer, lifetime dan alokasi
+
+21. Membentuk one-past pointer legal untuk array sama; dereference yang dievaluasi tidak.
+
+22. Masa hidup objek berakhir ketika blok/fungsi ditinggalkan, sehingga alamat tidak boleh dipakai mengakses objek lama.
+
+23. Null menimpa satu-satunya pointer lama, sehingga allocation lama yang masih hidup bocor. Pakai temporary, cek null, baru commit. Ukuran nol punya aturan edisi berbeda, hindari bila kontrak tidak mengizinkan.
+
+24. Tidak. Objek lama berakhir, pointer lama/alias tidak lagi boleh digunakan mengaksesnya; pakai pointer hasil dan bentuk ulang alias yang sah.
+
+25. Validasi n dan s sesuai kontrak, tolak `s != 0 && n > SIZE_MAX/s`, tangani requested zero secara eksplisit, hitung bytes, panggil malloc, cek hasil null sebelum dereference dan tetapkan ownership.
+
+##### A06 — Aggregate, generik dan opaque API
+
+26. Struct memiliki objek anggota yang berbeda, umumnya tersusun menurut urutan deklarasi dengan padding. Union menyimpan anggota pada storage yang tumpang tindih; penggunaan tag/active member dan batas representasi perlu dipahami.
+
+27. Padding dan encoding representasi dapat berbeda bagi field semantik sama; bandingkan anggota menurut kontrak (termasuk string/float khusus).
+
+28. Tidak secara portabel; padding, alignment, endian, dan ukuran tipe bisa berbeda. Encode field berlebar tertentu secara eksplisit.
+
+29. Pemilihan ekspresi berdasarkan tipe controlling expression saat translation; bukan switch tipe runtime. Asosiasi harus memenuhi constraint, dan controlling expression tidak dievaluasi.
+
+30. Header mendeklarasikan tag incomplete misalnya `struct Engine;`, mengekspos pointer dan fungsi create/destroy/read; definisi struct berada di implementation. Ownership dan lifetime harus jelas; pengguna tidak dapat sizeof incomplete object.
+
+##### A07 — Translation, link, build dan tes
+
+31. Preprocessing mengolah directive/macro/header; compile menerjemahkan TU ke bentuk target/IR/assembly; assembler menghasilkan object machine code/relocation; linker memadukan object/library menyelesaikan symbol. Compiler bisa menggabungkan fase menurut implementasi.
+
+32. Program melanggar requirement definisi external tunggal; linker umumnya memberi duplicate symbol. Nama internal dari static terpisah antar TU.
+
+33. Unresolved external / undefined reference pada link, bukan bukti bahwa prototype tidak benar. Tambahkan object/library yang menyediakan definisi kompatibel.
+
+34. Bila NDEBUG disetel, assert dapat tidak mengevaluasi ekspresi sehingga side effect hilang. Lakukan pekerjaan bersyarat di luar assert.
+
+35. Sanitizer membantu mendeteksi kelas akses/lifetime dan UB tertentu pada jalur teruji, bukan bukti bebas semua bug. Debug/release bisa berbeda karena optimization, assert, layout dan timing; jalankan tests keduanya.
+
+##### A08 — ABI, optimasi dan profil
+
+36. API adalah kontrak pemanggilan tingkat sumber; ABI mengatur interaksi binary: calling convention, ukuran/alignment, layout, mangling/link symbol, register/stack dan aturan platform.
+
+37. Compiler bebas mentransformasi program selama perilaku teramati yang diwajibkan model abstrak tetap dipertahankan. UB tidak menyediakan kontrak yang sama.
+
+38. Volatile tidak menyediakan atomic read-modify-write atau hubungan happens-before yang diperlukan. Data race nonatomik tetap UB.
+
+39. Optimizer dapat menghapus pekerjaan yang tidak memengaruhi hasil teramati. Pastikan output yang benar-benar dikonsumsi dan harness tidak mengukur kerja kosong.
+
+40. Median 3 µs; satu tail outlier 100 µs. Jangan mengatakan semua operasi 3 µs; nyatakan sampel, workload, metode pengukuran dan distribusi.
+
+##### A09 — Algoritma dan struktur data
+
+41. n, kasus terburuk Θ(n).
+
+42. Jika 0≤lo≤hi≤n maka hi−lo aman; midpoint tidak melebihi hi. lo+hi dapat overflow size_t meski kedua indeks valid.
+
+43. Realloc/copy saat kapasitas penuh dapat O(n), tetapi total copy dari kapasitas geometris sampai n berjumlah O(n). Biaya keseluruhan n push O(n), per push rata-rata amortized konstan; gagal alokasi ditangani.
+
+44. Dapat berarti kosong atau penuh bergantung kontrak. Gunakan count, status, atau sisakan satu slot; jangan menebak.
+
+45. Tidak; expected O(1) memerlukan asumsi hash/load factor dan penanganan collision. Kasus terburuk dapat linear; correctness tetap membutuhkan equality key.
+
+##### A10 — OS, process dan virtual memory
+
+46. Parent menerima PID child (positif), child menerima 0; jika gagal parent menerima −1 dan errno, tidak ada child baru. Bukan satu alur dengan dua nilai return pada satu objek proses.
+
+47. Mengambil state/status child dan melepaskan resource status child yang telah terminasi. Tanpa wait/reaping yang sesuai, child dapat menjadi zombie.
+
+48. Masing-masing memiliki address-space mappings dan proteksi sendiri; alamat numerik yang sama dapat diterjemahkan ke physical page berbeda atau shared mapping disengaja.
+
+49. Page fault adalah exception translasi/proteksi yang dapat ditangani OS (misalnya load page/demand allocation). Akses yang tidak sah bisa menghasilkan SIGSEGV pada Linux; tidak setiap page fault fatal.
+
+50. Process biasanya punya address space terpisah; threads dalam process berbagi address space dan resource tertentu, masing-masing punya alur eksekusi/stack. Shared data memerlukan sinkronisasi.
+
+##### A11 — File, stream, crash dan IPC
+
+51. Descriptor adalah handle integer OS untuk open file description; FILE* mengacu objek stream C dengan buffering/state library. Jangan mencampur I/O keduanya tanpa aturan sinkronisasi yang benar.
+
+52. Tidak; short read sukses. Proses 3 byte dan lanjut baca sisa jika kontrak menuntut tepat 8. Return 0 untuk request nonzero pada EOF/stream end sesuai objek; −1 error dengan errno.
+
+53. Tidak. fflush membawa buffered stdio ke lapisan bawah, belum menjamin device durable. Pada Linux perlu cek fsync untuk file dan, bila nama file baru/rename harus persisten, sync direktori serta kontrak filesystem/storage.
+
+54. Penerima mengakumulasi byte hingga buffer tepat 7 sebelum decode. Short read bukan batas pesan. EOF sebelum record berikut bersih berbeda EOF setelah sebagian record (truncated).
+
+55. fclose dapat gagal menyelesaikan write/flush tertunda; periksa hasil dan jangan menganggap semua data sukses hanya karena fwrite sebelumnya. Pointer stream tidak boleh dipakai sesudah close.
+
+##### A12 — Threads, atomic dan synchronization
+
+56. Dua akses conflicting, minimal satu nonatomik dan tanpa urutan happens-before menghasilkan data race dan UB.
+
+57. Atomic read-modify-write dan per-object modification order; tidak dengan sendirinya memublikasikan nonatomik payload atau menyinkronkan data lain.
+
+58. Jika load acquire membaca store release atau nilai dari release sequence yang relevan; write payload sequenced-before release, read payload setelah acquire, membentuk happens-before. Harus cegah overwrite/race lain.
+
+59. Wakeup bisa terjadi tanpa predicate benar, dan thread lain dapat mengubah keadaan sebelum mutex diperoleh. Predicate dibaca dengan mutex yang sama, ulangi pemeriksaan.
+
+60. Secara logis objek berbeda, tetapi coherence line yang sama dipindah/invalidate ketika ditulis, berpotensi memperlambat. Bukan data race otomatis; ukur sebelum/selesai memperbaiki layout.
+
+##### A13 — Record integratif dan verifikasi
+
+61. Dua byte untuk id dan dua untuk measurement. Posisi 1..2 dan 3..4 jika indeks awal 0; flag byte5, checksum byte6.
+
+62. Ya: checksum 1+0+2+0+4+0=7. id=2, measurement raw4=1 unit, flag0.
+
+63. Unsigned pola 65534, signed two's complement 65534−65536=−2 quarter units, yaitu −0,5 unit.
+
+64. Jika error, output lama harus tetap sesuai kontrak. Decode ke temporary lalu commit; partial write merusak failure atomicity program.
+
+65. Tidak. Dua kenaikan/penurunan yang saling mengimbangi atau pertukaran byte bisa lolos. Ia hanya pemeriksaan integritas sederhana, bukan MAC atau tanda tangan.
+
+#### Pembahasan Bagian B
+
+##### Kasus A — Record codec dan transaksi append
+
+a. −12,75×4=−51. Pola uint16 adalah 65536−51=65485=0xFFCD. Id=0x23 0x45. Enam byte 01 23 45 FF CD 01, jumlah desimal 1+35+69+255+205+1=566. 566 mod256=54=0x36. Record final `01 23 45 FF CD 01 36`. **6 poin:** raw 2, pola/field 2, checksum/final 2.
+
+b. Checksum dihitung 1+18+52+128+0+0=199=0xC7, valid. id=0x1234=4660. Measurement 0x8000 adalah −32768 raw, =−8192 unit. Flag0, version1. **6 poin:** checksum 2, id 1, signed conversion 2, flag/version 1.
+
+c. Pertama ubah id byte 23 menjadi 24, pertahankan 36: `01 24 45 FF CD 01 36`; checksum mestinya 37, invalid. Kedua ubah flag01 menjadi02 dan checksum36 menjadi37: `01 23 45 FF CD 02 37`; checksum benar tetapi flag bukan 0/1, invalid. Output lama tetap pada kedua kasus. **6 poin:** invalid checksum 2, flag+checksum 2, unchanged 2.
+
+d. Validasi record dulu ke temp. Pastikan len+1 representable dan target pertumbuhan 16 sesuai invariant len≤cap. Cek cap baru ≤SIZE_MAX/sizeof *data. Untuk ukuran nonzero gunakan pointer tmp=realloc(data,new_cap*sizeof *data); jika null, pointer/length/cap lama tetap. Jika sukses jangan pakai alias lama, update pointer dan cap; tulis record temp pada indeks len, baru increment len. Tidak ada langkah yang masih dapat gagal setelah commit kecuali kontrak lain yang belum ditangani; penulisan record temp sah dengan alias aman. **6 poin:** validation/overflow 2, temporary realloc dan failure 2, publish state/index 2.
+
+e. Failure atomicity API: fungsi error tidak mengubah state yang dapat diamati sesuai kontrak single-owner, dicapai dengan validasi/temp/commit. Integritas wire: panjang/version/flag/checksum menguji properti format, checksum bukan autentikasi dan dapat collision. Persistence/concurrency memerlukan protokol file durable atau synchronization; struct assignment, realloc dan checksum bukan atomics atau crash transaction. **6 poin:** setiap kategori 2.
+
+##### Kasus B — Algoritma C, bounds dan pengujian
+
+a. −1→1 (duplikat pertama); 3→4 (A[4]=4); 10→7 (sentinel n); array kosong→0. **6 poin:** 1,5 per hasil.
+
+b. `lo=0; hi=n; while(lo<hi){ mid=lo+(hi-lo)/2; if(A[mid]<key) lo=mid+1; else hi=mid; } return lo;` Jika n=0 loop tidak membaca A. Untuk n positif A harus menunjuk n elemen sah. **6 poin:** midpoint 2, kedua update 2, terminasi dan n0 2.
+
+c. 0≤lo≤hi≤n; semua indeks `j<lo` memiliki `A[j]<key`; semua j≥hi, `j<n` memiliki A[j]≥key. Awalnya kedua wilayah hasil empty. mid∈[lo,hi); bila `A[mid]<key`, urutan menjamin semua indeks sampai mid kurang dari key; lo=mid+1 aman. Sebaliknya semua indeks ≥mid memenuhi ≥key, hi=mid. Panjang hi−lo turun ketat. Saat lo=hi, kedua wilayah menyatu sehingga batas pertama ditemukan. **6 poin:** invariant 2, dua cabang 2, terminasi/hasil 2.
+
+d. Pada n=7, setelah setiap iterasi interval tersisa maksimal floor(length/2), jadi 7→3→1→0, paling banyak 3 iterasi. Linear scan bisa memeriksa 7 dibanding 3. Untuk umum lower_bound berbiaya O(log(n+1)), linear O(n); precondition sorted dan akses acak penting. **6 poin:** 3 dan trace 2, complexity 2, precondition 2.
+
+e. Tes existing array key −1 untuk duplikat (deteksi salah `<=` yang melewati equals), key 3 (insertion), key 10 (sentinel), NULL n=0 (tidak membaca), singleton, semua sama, nilai ekstrem array `{INT_MIN,0,INT_MAX}` dengan dua key batas. Model acuan linear first ≥key, bukan menyalin binary search. Defect `hi=mid-1` bisa menghilangkan kandidat dan underflow; test target di indeks0 menemukan. Jalankan debug, optimized dan sanitizer pada input valid. **6 poin:** jenis tes 2, oracle dan mutant 2, boundary/safety/CI 2.
+
+##### Kasus C — Framing file, error dan crash consistency
+
+a. Satu decode setelah 2+3+2=7. Simpan offset 2 kemudian5; request berikutnya maksimal sisa 5 lalu2. Jangan parse fragmen pendek atau reset offset. **6 poin:** jumlah 2, offset 2, batas/request 2.
+
+b. (i) EOF bersih (request nonzero pada stream yang dimodelkan). (ii) truncated record, bukan EOF bersih dan tidak commit. (iii) retry dengan offset sama untuk EINTR sesuai kontrak Linux read sebelum data. (iv) laporan I/O error, jangan menganggap EOF normal. **6 poin:** masing-masing kasus 1,5.
+
+c. fflush membuang buffer stdio ke OS; fsync file meminta data/metadata file durable sebelum lanjut, cek error. Rename same-filesystem mengubah namespace secara atomik dari sudut pandang observer (bukan otomatis durable seluruh transaksi). fsync direktori membantu persistensi nama/rename pada Linux filesystem yang mendukung. Hardware/filesystem dan penanganan error tetap berpengaruh; tidak ada jaminan universal hanya dari nama syscalls. **6 poin:** 4 fungsi masing-masing 1,5, termasuk batas.
+
+d. Buat temporary eksklusif di direktori target; tulis seluruh data (ulang short writes sesuai kontrak, deteksi error), flush stdio jika dipakai, fsync file dan cek close. Jika semua berhasil, rename ke target pada filesystem sama, lalu fsync direktori. Jika disk penuh sebelum rename, laporkan error dan hapus/recover temporary milik program, snapshot lama tidak diganti. Jika error setelah rename, jangan mengklaim rollback otomatis; laporkan state durability uncertain/recovery. **6 poin:** write/temp dan checks 2, rename/sync 2, failure sebelum/sesudah 2.
+
+e. Setiap process harus menutup ujung pipe yang tidak digunakan; EOF baru muncul setelah seluruh writer descriptors yang relevan ditutup. Parent membaca fragmen sesuai framing dan membedakan record truncated. waitpid mengambil status child dan reap resource. Baca sambil child menghasilkan data untuk menghindari deadlock buffer penuh bila parent menunggu terlebih dahulu. **6 poin:** close/EOF 2, framing 1, wait 2, deadlock 1.
+
+##### Kasus D — Concurrency, cache dan profil ilmiah
+
+a. Tidak. Volatile bukan atomic atau synchronization. Akses flag konflik nonatomik sendiri dapat data race. Payload write/read tanpa happens-before juga race. **6 poin:** volatile vs atomic 2, data-race flag 2, payload ordering 2.
+
+b. Producer menulis seluruh payload, kemudian atomic_store_explicit(&ready,1,memory_order_release). Consumer melakukan atomic_load_explicit(&ready,memory_order_acquire) dan membaca payload hanya setelah membaca 1 dari store release yang relevan. Sequenced-before + synchronizes-with membentuk happens-before. Payload tidak diubah/diakhiri lifetime sampai consumer selesai sesuai precondition. **6 poin:** producer 2, consumer/reads-from 2, happens-before/lifetime 2.
+
+c. Tidak. Atomic len tidak melindungi pointer data, capacity, lifetime maupun penulisan record. Gunakan mutex melindungi invariant bersama: lock saat check/grow/realloc/append dan access/snapshot; reader tidak menyimpan alias setelah unlock bila writer dapat realloc. Alternatif handoff ownership dengan lifetime protocol eksplisit. **6 poin:** invariant/atomic len insufficiency 2, desain 2, lifetime alias 2.
+
+d. Dua objek dapat berbagi cache coherence line dan menyebabkan invalidation meski tidak ada data race. Bandingkan layout berdampingan dan terpisah menurut alignment/cache-line target yang diverifikasi, sama operasi, jumlah thread, affinity/CPU configuration, compiler/optimization/workload. Catat ukuran dan efek locality lain. Gunakan counter/event profil yang tersedia dan beberapa run, bukan menebak. **6 poin:** penjelasan 2, desain A/B 2, control/profil 2.
+
+e. Run pertama median3, max100; kedua median3,max10. Pada sampel kecil ini median sama dan maksimum observasi turun. Tidak dapat mengklaim tail guarantee atau peningkatan universal, P99 tidak stabil pada n=5. Ulangi banyak observasi pada workload jelas, simpan raw samples dan state platform, ukur distribusi dan deadline misses, validasi kesamaan hasil/semantik. **6 poin:** statistik 2, batas 2, metodologi 2.
+
+#### Rekap dan jalur remediasi
+
+Isi tabel setelah mengoreksi. Untuk setiap kelompok dengan skor kurang dari 6, kembali ke subbab terkait dan kerjakan dua contoh baru tanpa membaca kunci. Untuk setiap kasus kurang dari 18, ulangi seluruh kontrak dan trace, bukan hanya bagian yang salah.
+
+| Kelompok | Maksimum | Skor |
+|---|---:|---|
+| A01 Program, main dan diagnostic | 10 | |
+| A02 Tipe, representasi dan edisi bahasa | 10 | |
+| A03 Ekspresi, kontrol dan checked arithmetic | 10 | |
+| A04 Fungsi, array dan string | 10 | |
+| A05 Pointer, lifetime dan alokasi | 10 | |
+| A06 Aggregate, generik dan opaque API | 10 | |
+| A07 Translation, link, build dan tes | 10 | |
+| A08 ABI, optimasi dan profil | 10 | |
+| A09 Algoritma dan struktur data | 10 | |
+| A10 OS, process dan virtual memory | 10 | |
+| A11 File, stream, crash dan IPC | 10 | |
+| A12 Threads, atomic dan synchronization | 10 | |
+| A13 Record integratif dan verifikasi | 10 | |
+| Kasus A — Record codec dan transaksi append | 30 | |
+| Kasus B — Algoritma C, bounds dan pengujian | 30 | |
+| Kasus C — Framing file, error dan crash consistency | 30 | |
+| Kasus D — Concurrency, cache dan profil ilmiah | 30 | |
+| Total | 250 | |
+
+Latihan lanjutan yang disarankan berdasarkan pola kesalahan:
+
+- **Bab 1–4:** reproduksi ekspresi/flow kecil dan tulis kontrak fungsi, pertahankan tipe, pemeriksaan overflow, terminator, dan boundary.
+- **Bab 5–7:** gambar graf ownership/lifetime lalu uji error alokasi secara terkendali. Pisahkan compile-time error, link-time error dan runtime failure.
+- **Bab 8–9:** buktikan invariant, buat model acuan terpisah dan baru ukur biaya. Jangan menyimpulkan correctness hanya dari profil.
+- **Bab 10–12:** tulis klasifikasi hasil system call dan status, lalu urutkan synchronization dan lifetime. Bedakan file buffer, crash persistence, atomicity, race, dan performance contention.
+- **Bab 13:** encode/decode golden vector, tes invalid format, failure injection yang terkontrol pada langkah append, framing fragment, lalu validasi state lama saat error.
+
+#### Kredit dan batas evaluasi
+
+Soal, angka, trace, kasus dan pembahasannya asli, dirancang dari cakupan kurikulum CSP01–13, bukan soal yang disalin dari buku. Rujukan pokok K23: [WG14 N3096 2023 working draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), bagian 5.1.2, 5.2.4.2.1, 6.2–6.9, 7.17, 7.20, 7.23, 7.24, 7.26, 7.28; untuk aturan pre-C23 yang digunakan dalam subset C17, [WG14 N1570 C11 committee draft](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf) khususnya 6.3.1.8 dan 6.7.6.3. Dokumen tersebut adalah draft masing-masing edisi, tidak diklaim naskah final lengkap C17 atau C23.
+
+K33 Jens Gustedt, Modern C edisi ketiga, [preview Ch3](https://livebook.manning.com/book/modern-c-third-edition/chapter-3/8), [Ch4](https://livebook.manning.com/book/modern-c-third-edition/chapter-4), [Ch6](https://livebook.manning.com/book/modern-c-third-edition/chapter-6) dan [Ch7](https://livebook.manning.com/book/modern-c-third-edition/chapter-7): pengantar yang dapat diakses, bukan pembacaan lengkap buku. Ruang lingkup OS/Linux diperiksa terhadap [read(2)](https://man7.org/linux/man-pages/man2/read.2.html), [fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html), [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html) [waitpid(2)](https://man7.org/linux/man-pages/man2/waitpid.2.html), [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html) dan [pipe(7)](https://man7.org/linux/man-pages/man7/pipe.7.html), bagian Description/Return Value. Rujukan bab CSP10–12 sebelumnya untuk VM, pipe, rename, threads, atomics dan profiling tetap berlaku; tidak memperluas jaminan Linux menjadi jaminan portable ISO C atau semua storage.
+
+Evaluasi adalah pengukuran pemahaman oleh pembelajar, bukan klaim bahwa kode yang belum ditulis telah lolos compiler, sanitizer, concurrency stress atau crash recovery. Program dan project aktual memerlukan verifikasi terpisah.
 
 ## Referensi
 

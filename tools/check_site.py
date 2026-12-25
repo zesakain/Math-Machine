@@ -240,6 +240,7 @@ archive_path = site / 'downloads' / 'math-machine.zip'
 with zipfile.ZipFile(archive_path) as archive:
     assert archive.testzip() is None, 'Corrupt offline archive'
     assert archive.read('BOOK.md') == (root / 'BOOK.md').read_bytes(), 'Offline monolith differs from canonical book'
+    assert archive.read('tools/check_c_examples.py') == (root / 'tools/check_c_examples.py').read_bytes(), 'Offline C fixture runner differs from repository'
     for p in expected_paths:
         assert archive.read(p) == (root / p).read_bytes(), f'Offline archive missing or changed chapter {p}'
     for slug, _ in DOMAINS:
