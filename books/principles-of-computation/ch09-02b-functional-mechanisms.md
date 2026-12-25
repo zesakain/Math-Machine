@@ -244,6 +244,16 @@ Dalam teori Piccinini, komputasi konkret merupakan salah satu jenis aktivitas me
 
 Teori fungsi merupakan perdebatan filosofis tersendiri, tidak hanya persoalan matematika.
 
+### Eksperimen pikiran tentang sejarah fungsi
+
+K17 hlm. 102–103 dan 114–115 memakai eksperimen pikiran yang membandingkan organisme dengan duplikat fisik hipotetis yang muncul tanpa sejarah evolusi yang sama.
+
+Andaikan sebuah organisme dan duplikatnya mempunyai bagian tubuh dengan daya kausal yang sama. Keduanya dapat, misalnya, mengalirkan zat yang diperlukan bagi kelangsungan hidup. Pertanyaannya ialah apakah kita harus memberikan fungsi yang berbeda hanya karena sejarah kemunculannya berbeda.
+
+Teori berbasis sejarah dapat memberi peranan penting pada sejarah tersebut. Piccinini ingin menjelaskan pengertian fungsi yang juga dapat mencakup kontribusi stabil dari daya kausal saat ini.
+
+Ini bukan klaim bahwa organisme tanpa sejarah evolusi benar-benar ditemukan di alam. Eksperimen pikiran hanya mempertajam perbedaan kondisi yang dianggap penting oleh teori fungsi.
+
 ### Empat pendekatan yang dibandingkan
 
 Pertama, pendekatan historis atau etiologis.
@@ -359,6 +369,16 @@ Fungsi yang relevan dapat bergantung pada bagaimana komponen berhubungan dengan 
 Pertanyaan yang harus kita ajukan ialah: apa yang dilakukan bagian itu ketika bekerja bersama bagian lain dalam cara yang ditentukan?
 
 Ini tidak otomatis menjadikan fungsi sebagai opini bebas pengamat. Interaksi aktual dapat diteliti.
+
+### Tujuan organisme dan fungsi yang berkonflik
+
+Dalam pembahasan K17 hlm. 106–117, tujuan objektif tidak sekadar keadaan yang kebetulan berlangsung lama. Organisme mempertahankan diri melalui kerja dan pengeluaran energi dalam kondisi lingkungannya. Kontribusi terhadap kelangsungan individu dan reproduksi atau kelangsungan kerabat dapat menjadi tujuan yang tidak selalu sejalan.
+
+Sebagai contoh ilustratif, organisme dapat memakai sumber daya untuk merawat keturunannya sehingga sumber daya untuk dirinya sendiri berkurang. Suatu ciri dapat berkontribusi pada satu tujuan meskipun menimbulkan biaya terhadap tujuan lain.
+
+Tujuan subjektif, misalnya mencari pengetahuan atau mencapai kenyamanan, juga dapat berbeda dari tujuan kelangsungan hidup. Karena itu K17 memperluas pengertian fungsi teleologisnya untuk mencakup kontribusi yang stabil pada tujuan yang dinyatakan, bukan menganggap semua tujuan selalu serasi.
+
+Pembedaan tujuan ini tidak menuntut kita menerima satu teori biologi untuk setiap perangkat. Ia mengajarkan mengapa fungsi harus dinilai menurut tujuan dan kondisi yang relevan, tidak berdasarkan semua akibat suatu bagian secara merata.
 
 ### Artefak yang dipakai ulang
 
