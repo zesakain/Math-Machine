@@ -124,5 +124,197 @@
       }
     ],
     "audit": "Actual CHM backward difference versus original forward synchronous example, induction squares and n²+2n, higher difference polynomial, finite range and modular contrast; latihan 25–36 E9–12. Derivasi/kunci orisinal diperiksa; sumber aktual bagian terkait, tidak mengklaim seluruh buku."
+  },
+  "PCO03.01": {
+    "source_pages": [
+      "K6 §§3.3–3.4 hlm. 49–53"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch03-01-logic-invariants.md",
+        "heading": "PCO03.01 — Proposisi, predikat dan kondisi transisi"
+      }
+    ],
+    "audit": "Truth tables, implication, satisfiability, CNF/DNF construction with proof and examples Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO03.02": {
+    "source_pages": [
+      "K6 §3.6 hlm. 58–60; §§9.4,9.10 hlm. 326–327,341–343"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch03-01-logic-invariants.md",
+        "heading": "PCO03.02 — Relasi, kuantor dan komposisi"
+      }
+    ],
+    "audit": "Quantifier order and negation, relation properties, congruence classes and composition proof Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO03.03": {
+    "source_pages": [
+      "K6 §§9.2–9.4 hlm. 320–327"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch03-01-logic-invariants.md",
+        "heading": "PCO03.03 — Graf berarah, jalur dan keterjangkauan"
+      }
+    ],
+    "audit": "Directed graph/walk/path/cycle, cycle deletion and adjacency-power counting Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO03.04": {
+    "source_pages": [
+      "K6 §5.4 hlm. 130–139; §9.2 hlm. 320–323; pengayaan konstruksi BFS"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch03-01-logic-invariants.md",
+        "heading": "PCO03.04 — Pencarian keadaan yang dapat dijangkau"
+      }
+    ],
+    "audit": "Reachable set iteration inductive correctness, BFS layers and finite termination vs infinite counterexample Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO03.05": {
+    "source_pages": [
+      "K6 §§5.4.2–5.4.4 hlm. 131–139"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch03-01-logic-invariants.md",
+        "heading": "PCO03.05 — Invarian dan bukti keselamatan"
+      }
+    ],
+    "audit": "Preserved invariants and stronger safety predicates, modular examples and reachability witness distinction Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO03.06": {
+    "source_pages": [
+      "K6 §§5.4.5–5.4.7 hlm. 140–144"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch03-01-logic-invariants.md",
+        "heading": "PCO03.06 — Terminasi, variabel penurunan dan kebenaran total"
+      }
+    ],
+    "audit": "Natural/well-ordered ranking and counterexamples, partial/total proof, fast exponentiation and domain Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.01": {
+    "source_pages": [
+      "K7 L1 pp6–8"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01a-finite-automata.md",
+        "heading": "PCO04.01 — Alfabet, kata dan bahasa formal"
+      }
+    ],
+    "audit": "Alphabet/epsilon/words/language and count Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.02": {
+    "source_pages": [
+      "K7 L1 pp6–9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01a-finite-automata.md",
+        "heading": "PCO04.02 — Mesin keadaan berhingga dan DFA"
+      }
+    ],
+    "audit": "Formal DFA and extended delta, run/acceptance, proof invariants Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.03": {
+    "source_pages": [
+      "K7 L1 pp9–12"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01a-finite-automata.md",
+        "heading": "PCO04.03 — Operasi bahasa dan ekspresi reguler"
+      }
+    ],
+    "audit": "Regular operations and regex semantics with proofs Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.04": {
+    "source_pages": [
+      "K7 L1 pp10–12; L3 pp9–10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01a-finite-automata.md",
+        "heading": "PCO04.04 — Produk mesin, komplemen dan irisan"
+      }
+    ],
+    "audit": "Product Boolean operations and witness, totality Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.05": {
+    "source_pages": [
+      "K7 L2 pp3–5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01a-finite-automata.md",
+        "heading": "PCO04.05 — NFA dan transisi epsilon"
+      }
+    ],
+    "audit": "NFA epsilon-closure and exact finite acceptance branch Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.06": {
+    "source_pages": [
+      "K7 L2 pp3–6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01b-regular-language-proofs.md",
+        "heading": "PCO04.06 — Konstruksi himpunan bagian dan kesetaraan NFA–DFA"
+      }
+    ],
+    "audit": "Subset construction exact acceptance and lower-bound example Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.07": {
+    "source_pages": [
+      "K7 L2 pp6–10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01b-regular-language-proofs.md",
+        "heading": "PCO04.07 — Ketertutupan dan konstruksi ekspresi reguler ke NFA"
+      }
+    ],
+    "audit": "Union/concat/star and structural regex to NFA Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.08": {
+    "source_pages": [
+      "K7 L3 pp2–5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01b-regular-language-proofs.md",
+        "heading": "PCO04.08 — GNFA dan eliminasi keadaan"
+      }
+    ],
+    "audit": "GNFA elimination path invariant with simultaneous update Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.09": {
+    "source_pages": [
+      "K7 L3 pp6–10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01b-regular-language-proofs.md",
+        "heading": "PCO04.09 — Lemma pemompaan dan bukti ketidakregularan"
+      }
+    ],
+    "audit": "Pumping quantifiers, nonregular proof and converse failure Full relevant official source reread; original examples and separate solved practice/evaluation."
+  },
+  "PCO04.10": {
+    "source_pages": [
+      "K7 L1–3; pengayaan pembuktian Myhill–Nerode/minimisasi"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch04-01b-regular-language-proofs.md",
+        "heading": "PCO04.10 — Ekuivalensi keadaan dan minimisasi DFA"
+      }
+    ],
+    "audit": "State equivalence/refinement/minimization and Myhill–Nerode proof enrichment Full relevant official source reread; original examples and separate solved practice/evaluation."
   }
 }

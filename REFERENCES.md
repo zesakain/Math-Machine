@@ -554,3 +554,12 @@ Rujukan lanjutan sesuai urutan kurikulum, akan diperinci ketika domain dibuka:
 - **K5** [Computer History Museum, *How it Works*](https://www.computerhistory.org/babbage/howitworks), Principle of the Difference Engines actual. Metode beda hingga dan kapasitas desain; register beda mundur sumber dibandingkan secara eksplisit dengan model serentak beda maju orisinal, polinomial kuadrat/kubik, batas 0–99 dan modulo, bukti induksi. Tidak ada klaim uji fisik.
 
 PCO02.01–06 seluruhnya berisi pembuktian fungsi, representasi dan pengodean, entropi sederhana, dan tabel mesin dengan 36 latihan +12 evaluasi terpisah. Detail data mesin dan teori kode lengkap dialokasikan ke domain berikutnya.
+
+### Principles of Computation — Bab 3.1 dan 4.1
+
+- **K6** Lehman–Leighton–Meyer [*Mathematics for Computer Science* revisi 2015](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §§3.3–3.4/3.6, 5.4, 9.2–9.4/9.10 actual. 
+- **K7** Michael Sipser [MIT 18.404J Fall 2020 official lecture notes](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/pages/lecture-notes/), L1 pp6–12, L2 pp3–10, L3 pp2–10 actual. Pengayaan Myhill–Nerode/minimization ditulis sebagai bukti tersendiri, bukan klaim hasil audit seluruh buku Sipser.
+
+PCO03.01–06 meliputi logika proposisional, relasi, kuantor, graf, keterjangkauan, invarian dan terminasi (36+12 soal berjawab). PCO04.01–10 meliputi DFA/NFA, operasi bahasa, konversi, regex, GNFA, pumping lemma, Myhill–Nerode dan minimisasi (100+20 soal berjawab).
+
+**Pembaruan sumber 25 Desember 10:11 WIB:** Piccinini (2015) diunggah dan dapat dibaca sebagai teks; audit aktual masih berlangsung. Petzold *Code* (Microsoft Press 2000, edisi pertama) diunggah sebagai PDF scan; [sampel resmi penerbit](https://www.microsoftpressstore.com/content/images/9780735611313/samplepages/9780735611313.pdf) dan [halaman penulis](https://www.charlespetzold.com/code/) tersedia. Belum ada klaim pembacaan lengkap scan maupun edisi kedua.

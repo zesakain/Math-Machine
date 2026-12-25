@@ -1,5 +1,5 @@
 {
-  "version": "PCO-draft1",
+  "version": "PCO-draft2",
   "status": "provisional",
   "units": [
     {
@@ -76,6 +76,118 @@
       "heading": "PCO02.06 — Mesin beda hingga sebagai jembatan matematika dan komputasi",
       "source_pages": [
         "K5 Principle of the Difference Engines (bagian web museum)"
+      ]
+    },
+    {
+      "id": "PCO03.01",
+      "heading": "PCO03.01 — Proposisi, predikat dan kondisi transisi",
+      "source_pages": [
+        "K6 §§3.3–3.4 hlm. 49–53"
+      ]
+    },
+    {
+      "id": "PCO03.02",
+      "heading": "PCO03.02 — Relasi, kuantor dan komposisi",
+      "source_pages": [
+        "K6 §3.6 hlm. 58–60; §§9.4,9.10 hlm. 326–327,341–343"
+      ]
+    },
+    {
+      "id": "PCO03.03",
+      "heading": "PCO03.03 — Graf berarah, jalur dan keterjangkauan",
+      "source_pages": [
+        "K6 §§9.2–9.4 hlm. 320–327"
+      ]
+    },
+    {
+      "id": "PCO03.04",
+      "heading": "PCO03.04 — Pencarian keadaan yang dapat dijangkau",
+      "source_pages": [
+        "K6 §5.4 hlm. 130–139; §9.2 hlm. 320–323; pengayaan konstruksi BFS"
+      ]
+    },
+    {
+      "id": "PCO03.05",
+      "heading": "PCO03.05 — Invarian dan bukti keselamatan",
+      "source_pages": [
+        "K6 §§5.4.2–5.4.4 hlm. 131–139"
+      ]
+    },
+    {
+      "id": "PCO03.06",
+      "heading": "PCO03.06 — Terminasi, variabel penurunan dan kebenaran total",
+      "source_pages": [
+        "K6 §§5.4.5–5.4.7 hlm. 140–144"
+      ]
+    },
+    {
+      "id": "PCO04.01",
+      "heading": "PCO04.01 — Alfabet, kata dan bahasa formal",
+      "source_pages": [
+        "K7 L1 pp6–8"
+      ]
+    },
+    {
+      "id": "PCO04.02",
+      "heading": "PCO04.02 — Mesin keadaan berhingga dan DFA",
+      "source_pages": [
+        "K7 L1 pp6–9"
+      ]
+    },
+    {
+      "id": "PCO04.03",
+      "heading": "PCO04.03 — Operasi bahasa dan ekspresi reguler",
+      "source_pages": [
+        "K7 L1 pp9–12"
+      ]
+    },
+    {
+      "id": "PCO04.04",
+      "heading": "PCO04.04 — Produk mesin, komplemen dan irisan",
+      "source_pages": [
+        "K7 L1 pp10–12; L3 pp9–10"
+      ]
+    },
+    {
+      "id": "PCO04.05",
+      "heading": "PCO04.05 — NFA dan transisi epsilon",
+      "source_pages": [
+        "K7 L2 pp3–5"
+      ]
+    },
+    {
+      "id": "PCO04.06",
+      "heading": "PCO04.06 — Konstruksi himpunan bagian dan kesetaraan NFA–DFA",
+      "source_pages": [
+        "K7 L2 pp3–6"
+      ]
+    },
+    {
+      "id": "PCO04.07",
+      "heading": "PCO04.07 — Ketertutupan dan konstruksi ekspresi reguler ke NFA",
+      "source_pages": [
+        "K7 L2 pp6–10"
+      ]
+    },
+    {
+      "id": "PCO04.08",
+      "heading": "PCO04.08 — GNFA dan eliminasi keadaan",
+      "source_pages": [
+        "K7 L3 pp2–5"
+      ]
+    },
+    {
+      "id": "PCO04.09",
+      "heading": "PCO04.09 — Lemma pemompaan dan bukti ketidakregularan",
+      "source_pages": [
+        "K7 L3 pp6–10"
+      ]
+    },
+    {
+      "id": "PCO04.10",
+      "heading": "PCO04.10 — Ekuivalensi keadaan dan minimisasi DFA",
+      "source_pages": [
+        "K7 L1–3; pengayaan pembuktian Myhill–Nerode/minimisasi"
       ]
     }
   ]

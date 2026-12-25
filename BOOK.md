@@ -193962,6 +193962,1971 @@ Target penguasaan 10/12; E3, E6 dan E10 wajib dapat dijelaskan sendiri. Bila sal
 
 Berikutnya: logika diskret, relasi, graf transisi, keterjangkauan, invarian dan terminasi.
 
+### Bab 3.1 — Logika diskret, graf transisi dan bukti kebenaran mesin
+
+Satu jejak yang benar tidak membuktikan semua jejak benar. Komputasi yang akan dipakai untuk persoalan umum harus diperiksa terhadap seluruh domain masukan sah. Kita akan mengubah pertanyaan tersebut menjadi logika, relasi, graf, dan pembuktian.
+
+Prasyaratnya ialah himpunan, fungsi, logika dasar dan induksi dari lima domain matematika. Kita tidak mengulang seluruh matematika diskret. Fokus sekarang ialah menyatakan dan membuktikan sifat komputasi; teori graf, penghitung kombinatorial dan aritmetika diskret yang lebih luas disimpan untuk domain selanjutnya.
+
+#### PCO03.01 — Proposisi, predikat dan kondisi transisi
+
+**Proposisi** adalah pernyataan yang dapat bernilai benar atau salah. Contoh pada mesin penghitung: $P$ menyatakan keadaan sekarang adalah nol. Nilai $P$ dapat berubah ketika keadaan berubah, tetapi pada satu keadaan tertentu nilai kebenarannya tertentu.
+
+**Predikat**, dari Latin *praedicatum* (sesuatu yang dinyatakan tentang subjek), adalah pernyataan dengan parameter, misalnya $P(q)$ berarti keadaan $q$ bernilai genap. Setelah parameter diberikan, kita memperoleh proposisi.
+
+Gunakan nilai logis 1 untuk benar, 0 untuk salah. Operator utama:
+
+| P | Q | AND | OR inklusif | XOR | P menyiratkan Q |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 0 | 1 |
+
+NOT menukar dua nilai. AND meminta kedua kondisi, OR inklusif meminta sedikitnya satu, dan XOR meminta tepat satu. Implikasi $P\Rightarrow Q$ hanya salah jika P benar tetapi Q salah. Ini sesuai peran implikasi sebagai kondisi yang harus dipenuhi saat premis benar; premis salah tidak memberi klaim baru tentang Q.
+
+Contoh: sebuah aturan hanya boleh mengubah data jika masukan sah dan mesin sedang siap. Tetapkan predikat $S$ dan $V$. Kondisi izin $S\land V$ bernilai satu hanya pada baris keduanya bernilai satu.
+
+Suatu formula **valid** adalah benar pada semua penugasan variabel. **Satisfiable** berarti mempunyai sekurangnya satu penugasan yang membuat formula benar. Formula $P\land\neg P$ tidak dapat dipenuhi. Formula $P\lor\neg P$ valid dalam logika klasik. Formula $P\land Q$ dapat dipenuhi tetapi tidak valid.
+
+Dua formula ekuivalen jika tabel kebenarannya sama untuk semua masukan. Dapat dibuktikan bahwa
+
+```math
+P\Rightarrow Q\ \equiv\ \neg P\lor Q.
+```
+
+Periksa empat baris: keduanya salah hanya pada pasangan $(1,0)$. Implikasi terbalik $Q\Rightarrow P$ tidak selalu ekuivalen; pasangan $(0,1)$ menjadi penyangkal.
+
+##### Disjungsi dan konjungsi normal
+
+Setiap fungsi Boolean dengan $n$ variabel memiliki tabel berhingga $2^n$ baris. Kita dapat membangun formula dengan menggabungkan setiap baris bernilai benar menggunakan OR. Untuk setiap baris, bentuk AND yang menyatakan seluruh nilai variabel pada baris tersebut. Formula itu benar tepat pada penugasan itu.
+
+Contoh fungsi XOR untuk dua variabel mempunyai baris benar $(0,1)$ dan $(1,0)$. Bentuk normal disjungtif atau DNF:
+
+```math
+(\neg P\land Q)\lor(P\land\neg Q).
+```
+
+Sebaliknya, setiap baris salah dapat dilarang dengan OR yang salah tepat pada baris tersebut; gabungkan menggunakan AND. Untuk XOR baris salah adalah $(0,0)$ dan $(1,1)$, maka CNF:
+
+```math
+(P\lor Q)\land(\neg P\lor\neg Q).
+```
+
+Bukti konstruksi mencakup semua baris. Jika tabel selalu salah, DNF kosong diperlakukan sebagai konstanta 0; jika selalu benar, CNF kosong sebagai 1. Ini konvensi identitas OR dan AND yang tepat.
+
+Tabel kebenaran memberi prosedur keputusan berhingga bagi formula proposisional, tetapi biayanya tumbuh eksponensial dalam jumlah variabel. Fakta adanya prosedur belum menyatakan ia efisien. Bab kompleksitas akan membedakan kedua hal itu.
+
+K6 Lehman–Leighton–Meyer, *Mathematics for Computer Science*, §3.3–3.4 hlm.49–53, memberi definisi ekuivalensi/validitas/pemenuhan dan konstruksi bentuk normal. Contoh perizinan dan XOR di sini ditulis sendiri.
+
+#### PCO03.02 — Relasi, kuantor dan komposisi
+
+##### Kondisi semua keadaan atau satu keadaan?
+
+Kuantor universal $\forall q$ berarti untuk setiap $q$ pada domain, sedangkan kuantor eksistensial $\exists q$ berarti terdapat sekurangnya satu $q$. Ketika menguji mesin, satu contoh yang mencapai keadaan tertentu membuktikan kemungkinan. Untuk menyatakan semua jejak aman, satu contoh tidak cukup.
+
+Misalkan terdapat dua keadaan sah A dan B dan dua input $x,y$. Klaim bahwa setiap keadaan memiliki sedikitnya satu input yang mempertahankan keadaan ditulis
+
+```math
+\forall q\ \exists a:\ \delta(q,a)=q.
+```
+
+Klaim bahwa ada satu input yang mempertahankan semua keadaan ditulis
+
+```math
+\exists a\ \forall q:\ \delta(q,a)=q.
+```
+
+Kedua klaim berbeda. Jika x mempertahankan A dan menukar B ke A, sedangkan y mempertahankan B dan menukar A ke B, klaim pertama benar dan kedua salah.
+
+Negasi $\forall q\,P(q)$ adalah $\exists q\,\neg P(q)$. Negasi $\exists q\,P(q)$ adalah $\forall q\,\neg P(q)$. Maka untuk menyangkal klaim bahwa semua transisi memenuhi suatu kondisi, cukup satu pasangan keadaan dan input sah yang melanggar.
+
+##### Relasi dan fungsi
+
+Relasi biner antara himpunan $X,Y$ adalah subset $R\subseteq X\times Y$. Kita menulis $xRy$ jika $(x,y)\in R$. Fungsi total merupakan relasi khusus yang memasangkan setiap unsur domain dengan tepat satu keluaran.
+
+Transisi tidak selalu merupakan fungsi tunggal. Contoh relasi $R=\{(A,B),(A,C),(B,C)\}$. Dari A ada dua alternatif. Relasi ini tidak merupakan fungsi total dari $\{A,B,C\}$ karena A punya dua keluaran dan C tidak punya keluaran.
+
+Relasi pada satu himpunan dapat memiliki beberapa sifat.
+
+- Refleksif: $qRq$ untuk setiap q.
+- Simetris: $qRr$ mengakibatkan $rRq$.
+- Transitif: $qRr$ dan $rRs$ mengakibatkan $qRs$.
+
+Relasi ekuivalensi memenuhi ketiganya. Sebagai contoh, dua bilangan memiliki sisa sama modulo 3 jika selisihnya kelipatan 3. Refleksivitas berasal dari selisih nol, simetri dari membalik tanda, dan transitivitas dari penjumlahan kelipatan tiga.
+
+Kelas ekuivalensi mempartisi himpunan, karena setiap unsur berada pada kelasnya sendiri; jika dua kelas beririsan, simetri dan transitivitas membuat kedua kelas sama. Ini dasar formal pemetaan abstraksi banyak-ke-satu dari Bab 2.
+
+##### Komposisi
+
+Untuk $R\subseteq X\times Y$ dan $S\subseteq Y\times Z$, komposisi $S\circ R$ didefinisikan oleh
+
+```math
+(x,z)\in S\circ R\quad\Longleftrightarrow\quad
+\exists y\in Y:\ (x,y)\in R\land(y,z)\in S.
+```
+
+Jika $R$ mewakili satu langkah, $R\circ R$ mewakili dua langkah. Tidak harus kedua langkah memakai keadaan perantara sama untuk semua pasangan; definisinya mempunyai kuantor eksistensial.
+
+Komposisi asosiatif. Untuk tiga relasi, baik $(T\circ S)\circ R$ maupun $T\circ(S\circ R)$ berarti terdapat dua keadaan perantara yang menghubungkan seluruh tiga langkah. Kedua ekspansi memiliki syarat identik.
+
+K6 §3.6 hlm.58–60 mengenai kuantor serta §9.4, khususnya definisi komposisi relasi hlm.326–327, dan §9.10 hlm.341–343 mendasari pembahasan ini. Kita menggunakan relasi untuk transisi dan memperkenalkan sifatnya tanpa mengklaim seluruh teori relasi di sini selesai.
+
+#### PCO03.03 — Graf berarah, jalur dan keterjangkauan
+
+**Graf** dalam konteks diskret bukan grafik fungsi numerik. Ia terdiri dari simpul dan sisi. Graf berarah, atau *digraph*, mempunyai sisi berurutan $(u,v)$ yang bermakna arah dari u ke v. Istilah terkait berasal dari Yunani *graphein*, menulis/menggambar; makna formalnya ditentukan struktur simpul dan sisi.
+
+Tulis $G=(V,E)$, $E\subseteq V\times V$. Untuk model mesin, V adalah keadaan dan E adalah transisi yang diizinkan (dengan label input jika diperlukan).
+
+Ambil simpul A,B,C,D dengan sisi A→B, A→C, B→C, C→B, C→D. Dari A kita dapat mencapai D melalui A→C→D; dari D tidak ada transisi keluar.
+
+Sebuah *walk* adalah urutan simpul yang setiap pasangan bertetangga mengikuti sisi berarah. Panjangnya jumlah sisi, bukan jumlah simpul. *Path* sederhana adalah walk tanpa simpul berulang. A→B→C→B→C→D adalah walk tetapi bukan path sederhana. Satu simpul sendiri adalah jalur panjang nol.
+
+Siklus adalah walk tertutup positif yang tidak mengulang simpul lain selain awal/akhir. C→B→C adalah siklus panjang dua. Simpul dengan sisi ke dirinya sendiri mempunyai siklus panjang satu.
+
+##### Jalan terpendek
+
+Jika v dapat dicapai dari u, ada walk dengan panjang minimum karena panjang merupakan bilangan bulat nonnegatif. Jika walk terpendek mengulang simpul, hapus bagian antara dua kunjungan pada simpul sama; bagian sebelum dan sesudah tetap dapat digabung. Walk lebih pendek tetap sah, kontradiksi.
+
+Jadi untuk graf berhingga dengan $N$ simpul, bila v dapat dicapai dari u, ada path sederhana panjang paling besar $N-1$ (kasus u=v panjang nol). Ini tidak berarti semua eksekusi berhenti setelah $N-1$ langkah; sebuah mesin dapat mengulang siklus arbitrer.
+
+##### Representasi matriks
+
+Urutan A,B,C,D memberi matriks ketetanggaan
+
+```math
+M=\begin{pmatrix}
+0&1&1&0\\
+0&0&1&0\\
+0&1&0&1\\
+0&0&0&0
+\end{pmatrix}.
+```
+
+Entri $(M^k)_{ij}$ menghitung jumlah walk panjang tepat k dari simpul i ke simpul j. Bukti induksi: k=1 langsung dari definisi. Untuk k+1, setiap walk mempunyai satu simpul sebelum langkah terakhir; jumlahkan jumlah walk panjang k yang tiba pada simpul perantara dikalikan kemungkinan sisi terakhir. Itu tepat perkalian matriks.
+
+Untuk k=0, $M^0=I$ mewakili satu walk kosong dari setiap simpul ke dirinya sendiri. Jangan menyamakan jumlah walk dengan jumlah path sederhana; pengulangan simpul boleh terjadi.
+
+K6 §9.2–9.4 hlm.320–327 memberikan konsep walk, path, penghapusan siklus pada minimum, matriks ketetanggaan dan relasi. Graf di atas serta semua jejak dibuat baru.
+
+#### PCO03.04 — Pencarian keadaan yang dapat dijangkau
+
+##### Menjaga himpunan yang telah ditemukan
+
+Untuk graf berhingga, mulai dari keadaan $q_0$. Definisikan $S_0=\{q_0\}$. Untuk tiap tahap,
+
+```math
+S_{k+1}=S_k\cup\{r:\exists q\in S_k,\ (q,r)\in E\}.
+```
+
+Setiap tahap menambahkan simpul yang dapat ditempuh satu langkah lagi. Dengan induksi, $S_k$ adalah tepat himpunan keadaan yang mempunyai walk panjang paling banyak k dari $q_0$.
+
+Bukti: untuk k=0 hanya keadaan awal. Untuk langkah induksi, anggota lama mempunyai walk panjang paling banyak k, anggota baru dicapai dengan menambah satu sisi sehingga panjang paling banyak k+1. Sebaliknya, suatu walk panjang maksimal k+1 sudah berada di $S_k$ jika panjangnya paling banyak k, atau ujung langkah terakhir sebelumnya berada di $S_k$.
+
+Karena $S_k\subseteq S_{k+1}$ dan V berhingga, jika tidak ada tambahan baru, seluruh keadaan terjangkau telah ditemukan. Jika selalu ada tambahan, paling banyak $N-1$ tahap perlu memperbesar himpunan sejak keadaan awal. Posisi tak terdaftar tidak dapat dicapai.
+
+##### Contoh jejak
+
+Gunakan graf di bagian 3.3.
+
+| Tahap | Himpunan ditemukan |
+|---:|---|
+| 0 | A |
+| 1 | A, B, C |
+| 2 | A, B, C, D |
+| 3 | A, B, C, D |
+
+Dari D, tidak ada tambahan dari awal, sehingga hanya D dapat dicapai. Dari B terdapat B,C,D, tetapi bukan A. Graf berarah tidak otomatis simetris.
+
+Metode ini ialah bentuk sederhana **pencarian melebar** (breadth-first search, BFS) jika disusun menggunakan antrean dan menandai simpul saat ditemukan. Antrean memastikan lapisan yang lebih dekat diproses dahulu. Untuk graf tanpa bobot, lapisan pertama di mana simpul ditemukan memberi panjang walk terpendek. Bukti dari identitas $S_k$ di atas, bukan sekadar dari nama algoritma.
+
+Pada graf tak berhingga, prosedur dapat tidak selesai meski setiap tahap menghasilkan himpunan berhingga. Misalnya keadaan bilangan asli dengan sisi $n\to n+1$. Dari 0 setiap bilangan dapat dicapai, tetapi tidak ada satu tahap berhingga yang memuat seluruh bilangan. Jadi argumen berhenti membutuhkan keberhinggaan atau syarat tambahan.
+
+K6 §5.4 dan §9.2 mendasari definisi keterjangkauan dan path minimum. Algoritma penutupan di sini diturunkan sendiri; pembandingan biaya BFS akan diperluas kemudian.
+
+#### PCO03.05 — Invarian dan bukti keselamatan
+
+**Invarian**, dari unsur *in-* yang meniadakan dan *variant* (berubah), adalah sifat yang dipertahankan. Dalam bukti mesin, kita membedakan kondisi yang benar pada setiap keadaan terjangkau dari kondisi yang terbukti terpelihara oleh seluruh transisi pada domain relevan.
+
+Prinsip invarian:
+
+Jika predikat $I(q_0)$ benar pada keadaan awal, dan untuk setiap transisi sah $q\to r$ berlaku $I(q)\Rightarrow I(r)$, maka $I$ benar pada setiap keadaan yang dapat dicapai.
+
+Bukti dengan induksi panjang eksekusi. Kasus nol: keadaan awal. Bila suatu keadaan dicapai setelah k+1 langkah, ia berasal dari keadaan setelah k langkah. Hipotesis induksi memberi $I$ pada keadaan sebelumnya, dan syarat ketertutupan memberi $I$ pada keadaan baru.
+
+##### Contoh asli: dua kotak
+
+Terdapat dua kotak dengan jumlah kelereng awal (6,4). Operasi sah memindahkan dua kelereng dari satu kotak ke kotak lainnya, hanya jika asal memiliki sedikitnya dua. Keadaan $(x,y)$ dengan $x,y$ nonnegatif. Transisi mungkin $(x-2,y+2)$ atau $(x+2,y-2)$ selama syarat cukup kelereng.
+
+Dua invarian:
+
+```math
+x+y=10,\qquad x\equiv0\pmod2.
+```
+
+Pada awal keduanya benar. Setiap transisi mempertahankan jumlah dan mengubah x dengan ±2. Maka semua keadaan terjangkau memenuhi keduanya.
+
+Keadaan (3,7) mustahil dicapai karena x ganjil. Namun kondisi x genap dan jumlah 10 saja bukan bukti setiap keadaan yang memenuhi itu terjangkau untuk semua sistem lain. Untuk model ini dapat kita konstruksi jejak: memindah dua dari kotak pertama berulang kali memberi (4,6),(2,8),(0,10); memindah dari kotak kedua memberi (8,2),(10,0). Semua pasangan genap yang memenuhi domain memang tercapai.
+
+Klaim mustahil didukung invarian. Klaim mungkin didukung jejak konkret. Sebuah invarian umumnya syarat perlu keterjangkauan; kebutuhan membuktikan kecukupan adalah tugas terpisah.
+
+##### Fungsi benda keselamatan
+
+Sistem dapat memiliki kondisi keamanan abstrak $Safe(q)$. Kita ingin $\forall q$ terjangkau, $Safe(q)$. Kadang $Safe$ sendiri tidak tertutup di seluruh ruang keadaan karena transisi dari keadaan tak terjangkau. Maka cari predikat lebih kuat I dengan:
+
+- I benar pada awal.
+- I terpelihara oleh transisi.
+- I mengimplikasikan Safe.
+
+Contoh mesin keadaan A,B,C dengan A→B, B→A, C→D, keadaan D tidak aman. Predikat Safe benar pada A,B,C tetapi tidak tertutup karena C→D. Predikat I berupa q∈{A,B} benar pada awal A dan tertutup. Jadi keamanan seluruh keadaan terjangkau terbukti tanpa perlu menyatakan C aman untuk semua jejak dari keadaan C.
+
+K6 §5.4.2–5.4.4 hlm.131–139 menyusun prinsip invarian dan contoh keterjangkauan. Model kelereng di sini orisinal dan sengaja tidak menyalin skenario sumber.
+
+#### PCO03.06 — Terminasi, variabel penurunan dan kebenaran total
+
+##### Terminasi adalah sifat berbeda
+
+Terminasi berarti proses sampai pada keadaan yang ditetapkan berhenti. Kata tersebut berakar pada Latin *terminus*, batas atau akhir.
+
+Mesin yang memenuhi invarian keamanan dapat berjalan selamanya. Contoh A→B→A tanpa keadaan berhenti: jika kedua keadaan aman, seluruh eksekusi aman tetapi tidak terminasi.
+
+Untuk membuktikan terminasi, gunakan fungsi peringkat $V(q)$ yang nilainya bilangan bulat nonnegatif dan **turun ketat** pada setiap transisi yang belum berhenti. Jika mulai pada nilai $m$, setiap langkah mengurangi sedikitnya satu. Tidak mungkin ada lebih dari m langkah, sebab nilai akan negatif. Maka setiap eksekusi maksimum m langkah selama transisi yang dimodelkan memang memakai fungsi tersebut.
+
+Penurunan lemah tidak cukup: $V(q')\le V(q)$ membolehkan nilai tetap selamanya. Penurunan ketat pada bilangan real positif juga tidak cukup: barisan $1,1/2,1/4,\ldots$ turun ketat namun tidak pernah mencapai nol. Kita memerlukan himpunan terurut baik, misalnya bilangan asli, yang tidak memiliki barisan turun tak berhingga.
+
+##### Kebenaran parsial dan total
+
+Kebenaran parsial suatu algoritma berarti: jika eksekusi dari masukan sah berhenti, hasilnya sesuai spesifikasi. Kebenaran total menggabungkan kebenaran parsial dengan bukti terminasi untuk seluruh masukan sah.
+
+Contoh mesin penjumlahan dua register nonnegatif. Mulai $(a,b)=(0,n)$ dan selama $b>0$, lakukan $(a,b)\mapsto(a+1,b-1)$. Berhenti saat $b=0$.
+
+Invarian $a+b=n$ dan $a,b\ge0$ terpelihara. Saat berhenti, $b=0$ sehingga $a=n$ (kebenaran parsial). Peringkat $V=b$ adalah bilangan asli yang berkurang satu tiap langkah; proses berhenti setelah tepat n langkah (terminasi). Kedua bukti bersama memberi kebenaran total.
+
+Contoh lain pemangkatan cepat. Mulai $(x,y,z)=(a,1,b)$ dengan $b$ bilangan bulat nonnegatif. Untuk $z>0$, jika z genap gunakan $(x^2,y,z/2)$; jika ganjil gunakan $(x^2,xy,(z-1)/2)$. Semua ruas kanan menggunakan nilai lama.
+
+Invarian $y x^z=a^b$ mengikuti hukum pangkat. Untuk z genap,
+
+```math
+y(x^2)^{z/2}=y x^z.
+```
+
+Untuk z ganjil,
+
+```math
+(xy)(x^2)^{(z-1)/2}=y x^z.
+```
+
+Peringkat z turun ketat karena z positif. Ketika z=0, $y=a^b$ dengan konvensi pangkat nol =1 pada model operasi ini. Untuk kasus $a=b=0$, jelaskan konvensi komputasi itu secara eksplisit alih-alih mengklaim seluruh analisis matematika memakai konvensi sama.
+
+Bukti kebenaran tidak menjamin nilai register fisik dapat ditampung; ukuran intermediate dapat besar. Itu masalah domain representasi dan model biaya, bukan kesalahan induksi.
+
+K6 §5.4.5–5.4.7 hlm.140–144 memberi pemangkatan cepat dan fungsi penurunan; penyajian di sini ditulis sendiri dengan syarat dan contoh penyangkal.
+
+#### Latihan bertingkat
+
+**1.** Buat tabel kebenaran NOT P untuk P=0,1.
+
+**2.** Hitung $(P\lor Q)\land\neg P$ pada semua empat baris.
+
+**3.** Berikan penyangkal klaim $P\Rightarrow Q$ ekuivalen dengan $Q\Rightarrow P$.
+
+**4.** Apakah $P\land\neg P$ satisfiable? Apakah valid?
+
+**5.** Buat DNF untuk fungsi dua variabel yang bernilai benar hanya pada $(0,0)$ dan $(1,1)$.
+
+**6.** Buat CNF untuk fungsi soal 5.
+
+**7.** Negasikan pernyataan "setiap keadaan memiliki suatu input yang sah".
+
+**8.** Bedakan $\forall x\exists y:x<y$ dengan $\exists y\forall x:x<y$ pada bilangan asli.
+
+**9.** Relasi $\{(1,2),(2,3),(1,3)\}$ pada $\{1,2,3\}$: periksa transitivitas.
+
+**10.** Apakah relasi soal 9 refleksif atau simetris?
+
+**11.** Untuk relasi $R=\{(A,B),(B,C),(C,C)\}$, hitung $R\circ R$.
+
+**12.** Tentukan kelas ekuivalensi modulo empat dari 0 sampai 11.
+
+**13.** Pada graf contoh, sebutkan walk panjang tiga dari A ke B.
+
+**14.** Beri path panjang dua dari A ke D.
+
+**15.** Sebutkan satu siklus positif pada graf contoh.
+
+**16.** Apakah D dapat mencapai A? Jelaskan.
+
+**17.** Hitung entri $(M^2)_{AD}$ pada matriks graf contoh.
+
+**18.** Hitung entri $(M^2)_{AC}$ dan jelaskan maknanya sebagai hitungan walk.
+
+**19.** Untuk graf A→B, A→C, B→D, C→D, D→E, susun $S_0,S_1,S_2,S_3$ dari A.
+
+**20.** Berapa jarak minimum A ke E pada soal 19?
+
+**21.** Graf berarah dengan tujuh simpul: jika suatu target dapat dijangkau, berapa batas panjang path sederhana minimum?
+
+**22.** Berikan contoh graf berhingga yang memiliki eksekusi lebih panjang daripada jumlah simpul karena siklus.
+
+**23.** Mulai (8,2) dengan operasi pindah dua kelereng. Apakah (5,5) dapat dicapai?
+
+**24.** Pada model soal 23, apakah (2,8) tercapai? Buat jejak.
+
+**25.** Jika operasi pindah berubah menjadi satu kelereng, apakah paritas masih invarian?
+
+**26.** Berikan predikat yang lebih kuat daripada jumlah total konstan untuk model pindah dua kelereng.
+
+**27.** Mesin memiliki transisi A→B, B→A, C→D dan awal A. Apakah D terjangkau? Beri invarian.
+
+**28.** Mengapa satu jejak yang aman tidak membuktikan seluruh jejak aman?
+
+**29.** Buktikan mesin yang mengurangi register $n$ dua per langkah bila $n\ge2$, berhenti untuk semua $n\in\mathbb N$.
+
+**30.** Dalam soal 29, apakah setiap nilai awal berakhir dengan 0? Jelaskan.
+
+**31.** Beri contoh peringkat real positif turun ketat tetapi tidak menjamin terminasi.
+
+**32.** Mesin $x\to x$ dengan $V(x)=1$ mempunyai peringkat tidak meningkat. Apakah terminasi terbukti?
+
+**33.** Jalankan algoritma penjumlahan di bagian 3.6 dengan $n=4$.
+
+**34.** Dalam soal 33, buktikan bahwa sesudah berhenti a=4.
+
+**35.** Jalankan pemangkatan cepat untuk $a=2,b=5$. Tuliskan keadaan lengkap.
+
+**36.** Jelaskan perbedaan kebenaran parsial dan total pada mesin yang mungkin loop.
+
+#### Pembahasan latihan
+
+**1.** NOT 0=1, NOT 1=0.
+
+**2.** Baris $(0,0),(0,1),(1,0),(1,1)$ menghasilkan 0,1,0,0.
+
+**3.** Ambil P=0,Q=1. Implikasi pertama benar, kedua salah.
+
+**4.** Tidak satisfiable karena selalu salah; maka tidak valid.
+
+**5.** $(\neg P\land\neg Q)\lor(P\land Q)$.
+
+**6.** $(P\lor\neg Q)\land(\neg P\lor Q)$.
+
+**7.** "Terdapat keadaan yang tidak memiliki input sah": $\exists q\,\forall a\,\neg Sah(q,a)$.
+
+**8.** Pertama benar karena pilih y=x+1. Kedua salah karena untuk calon y, pilihan x=y menyangkal.
+
+**9.** Ya. Satu-satunya pasangan transisi beruntun 1→2→3 dan sisi 1→3 ada.
+
+**10.** Tidak refleksif; tidak simetris, karena sisi 1→2 tanpa 2→1.
+
+**11.** A→C, B→C, C→C.
+
+**12.** $\{0,4,8\}$, $\{1,5,9\}$, $\{2,6,10\}$, $\{3,7,11\}$.
+
+**13.** A→B→C→B. Tiga sisi.
+
+**14.** A→C→D.
+
+**15.** B→C→B.
+
+**16.** Tidak. D tidak mempunyai sisi keluar.
+
+**17.** Satu. Perantara C memungkinkan A→C→D; B tidak punya sisi ke D.
+
+**18.** Satu, yaitu A→B→C.
+
+**19.** $\{A\}$, $\{A,B,C\}$, $\{A,B,C,D\}$, $\{A,B,C,D,E\}$.
+
+**20.** Tiga sisi: A→B→D→E atau A→C→D→E.
+
+**21.** Paling banyak enam sisi, sebab path minimum tidak mengulang simpul.
+
+**22.** A→B→A; dapat mengulang dua sisi sebanyak kali yang diinginkan.
+
+**23.** Tidak. x awal genap dan tetap genap; 5 ganjil.
+
+**24.** Ya. (8,2)→(6,4)→(4,6)→(2,8).
+
+**25.** Tidak. Mengurangi atau menambah satu menukar paritas.
+
+**26.** $x+y=10$ dan x genap. Keduanya terpelihara.
+
+**27.** Tidak. Predikat $q\in\{A,B\}$ benar awal dan tertutup.
+
+**28.** Ada kemungkinan pilihan input atau transisi lain menuju keadaan tidak aman; perlu bukti semua keadaan terjangkau.
+
+**29.** Peringkat $V=n$ turun dua dan tidak negatif. Setelah paling banyak n langkah tidak tersedia transisi; secara lebih tepat jumlah langkah $\lfloor n/2\rfloor$.
+
+**30.** Tidak; nilai akhir adalah sisa n modulo 2, 0 atau 1.
+
+**31.** $x\to x/2$ untuk real x>0 tanpa keadaan berhenti. V(x)=x turun ketat selamanya.
+
+**32.** Tidak. Nilai peringkat konstan, transisi dapat berulang.
+
+**33.** (0,4)→(1,3)→(2,2)→(3,1)→(4,0).
+
+**34.** Invarian a+b=4 benar awal dan terpelihara. Pada berhenti b=0, maka a=4.
+
+**35.** $(2,1,5)\to(4,2,2)\to(16,2,1)\to(256,32,0)$. Hasil 32.
+
+**36.** Parsial: jika berhenti, hasil benar. Total: juga membuktikan bahwa eksekusi dari seluruh masukan sah pasti berhenti. Loop dapat memenuhi kondisi parsial secara vakum tetapi gagal total.
+
+#### Evaluasi penguasaan
+
+**E1.** Buktikan dengan tabel bahwa $\neg(P\land Q)\equiv\neg P\lor\neg Q$.
+
+**E2.** Buat DNF dan CNF fungsi dua variabel yang bernilai salah hanya pada $(1,0)$.
+
+**E3.** Untuk domain $\mathbb N$, negasikan "ada a sehingga untuk setiap b, a>b".
+
+**E4.** Untuk relasi sisa sama modulo 5, buktikan tiga syarat ekuivalensi.
+
+**E5.** Pada graf dengan simpul 0,1,2,3,4, sisi 0→1, 0→2, 1→3, 2→3, 3→2, 3→4, buat lapisan pencarian hingga konvergen dari 0.
+
+**E6.** Buktikan bahwa walk minimum pada graf berhingga tidak mengulang simpul. Jelaskan batas panjangnya.
+
+**E7.** Dua kotak mulai (3,9), boleh pindah tiga kelereng. Buktikan apakah (4,8) terjangkau, dan buat jejak ke (9,3).
+
+**E8.** Rancang invarian untuk sistem dengan awal A, transisi A→B,B→C,C→A,D→E. E tidak aman.
+
+**E9.** Beri contoh sistem aman yang tidak terminasi.
+
+**E10.** Buktikan terminasi algoritma yang berulang kali mengurangi $n$ menjadi $\lfloor n/2\rfloor$ selama $n>0$.
+
+**E11.** Jalankan pemangkatan cepat bagian 3.6 untuk $a=3,b=4$, dan nyatakan invarian pada setiap langkah.
+
+**E12.** Sebuah algoritma hanya diverifikasi dari lima jejak. Apa yang diperlukan untuk membuktikan kebenaran total?
+
+#### Pembahasan evaluasi
+
+**E1.** Pada baris 00,01,10,11, kedua ruas bernilai 1,1,1,0. Maka ekuivalen.
+
+**E2.** DNF $(\neg P\land\neg Q)\lor(\neg P\land Q)\lor(P\land Q)$. CNF untuk baris salah 10 adalah $\neg P\lor Q$.
+
+**E3.** $\forall a\in\mathbb N\ \exists b\in\mathbb N:\ a\le b$. Ambil b=a.
+
+**E4.** Untuk relasi $aRb$ jika 5 membagi a−b: refleksif karena a−a=0; simetris karena negatif dari kelipatan tetap kelipatan; transitif karena $(a-b)+(b-c)=a-c$.
+
+**E5.** $S_0=\{0\}$; $S_1=\{0,1,2\}$; $S_2=\{0,1,2,3\}$; $S_3=\{0,1,2,3,4\}$, stabil berikutnya.
+
+**E6.** Jika simpul terulang, hapus bagian positif antara kedua kunjungan dan gabungkan pada simpul sama; walk lebih pendek, kontradiksi. Path sederhana maksimal N−1 sisi untuk N simpul.
+
+**E7.** Jumlah 12 dan kelipatan tiga pada kedua kotak invarian; 4 bukan kelipatan tiga. Jejak (3,9)→(6,6)→(9,3).
+
+**E8.** I(q) berarti q∈{A,B,C}. Benar awal dan semua transisi dari kelompok itu tetap di dalamnya. E tidak terjangkau.
+
+**E9.** A→B→A, keduanya aman, tanpa keadaan berhenti dan dapat berulang tak hingga.
+
+**E10.** Peringkat n bilangan asli dan $\lfloor n/2\rfloor<n$ untuk n>0, sehingga tidak ada rantai turun tak hingga. Berhenti pada nol.
+
+**E11.** $(3,1,4)\to(9,1,2)\to(81,1,1)\to(6561,81,0)$. Setiap keadaan memenuhi $yx^z=81$; hasil 81.
+
+**E12.** Spesifikasi domain dan kondisi hasil, invarian atau pembuktian yang mencakup setiap jejak sah, serta argumen terminasi. Pengujian lima jejak merupakan bukti kasus, bukan teorema penuh. Uji fisik diperlukan terpisah untuk memastikan implementasi menjalankan transisi yang dimodelkan.
+
+Target 10/12; E6, E7, E10 dan E12 wajib dapat dipertanggungjawabkan. Bila bingung, kembali ke kuantor semua atau ada, dan pisahkan sifat keamanan dari bukti terminasi.
+
+#### Referensi yang dipakai langsung
+
+- **K6** Eric Lehman, F. Thomson Leighton dan Albert R. Meyer, [*Mathematics for Computer Science*, revisi 18 Mei 2015, MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §3.3–3.4 hlm.49–53, §3.6 hlm.58–60, §5.4 hlm.130–144, §9.2–9.4 hlm.320–327, §9.10 hlm.341–343. Bagian terkait telah diperiksa, bukan klaim seluruh buku diskret dibaca. Contoh, pembuktian, graf dan latihan orisinal; topik formula, graf, invarian dan terminasi dipakai sebagai alat untuk membuktikan mesin.
+
+Berikutnya: mesin keadaan berhingga, bahasa reguler, dan batas model memori berhingga.
+
+### Bab 4.1 A — Bahasa formal dan mesin keadaan berhingga
+
+**Cakupan:** PCO04.01–05. Prasyarat: himpunan, fungsi, relasi, induksi, produk Kartesius, logika kuantor.
+
+**Sumber:** Michael Sipser, MIT OpenCourseWare 18.404J/6.840J *Theory of Computation*, Fall 2020, [Lecture 1: Introduction, Finite Automata, Regular Expressions](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/b4d9bf1573dccea21bee82cfba4224d4_MIT18_404f20_lec1.pdf), hlm. 6–12; [Lecture 2: Nondeterminism, Closure Properties, Regular Expressions → Finite Automata](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/d741901d23b4522588e267177c77d10d_MIT18_404f20_lec2.pdf), hlm. 3–10. Ini adalah audit catatan kuliah resmi, bukan klaim bahwa setiap halaman buku Sipser edisi ketiga telah dipetakan. Pembuktian dan latihan di bawah disusun kembali secara mandiri.
+
+#### PCO04.01 — Alfabet, kata dan bahasa formal
+
+##### Apa yang kita modelkan?
+
+Ketika sebuah mesin membaca masukan, kita perlu mendefinisikan apa yang boleh dibaca dan apa yang dimaksud dengan masukan yang sah. Kita tidak harus memulai dengan manusia, jaringan, atau bahasa pemrograman. Kita mulai dengan simbol.
+
+**Alfabet** adalah himpunan berhingga simbol. Biasanya alfabet dinyatakan dengan huruf Yunani $\Sigma$ (sigma). Istilah alfabet berasal dari dua huruf awal Yunani, alpha dan beta. Huruf dalam matematika ini boleh berupa apa pun yang dianggap satu simbol.
+
+Contohnya:
+
+- $\Sigma=\{0,1\}$, alfabet biner.
+- $\Sigma=\{a,b,c\}$, tiga simbol berbeda.
+- $\Sigma=\{\mathtt{on},\mathtt{off}\}$, dua simbol. Setiap token dianggap satu simbol walaupun tulisan token menggunakan beberapa karakter.
+
+Pilihan unit atomis ini penting. Istilah *token* berarti satu unit masukan, bukan otomatis satu huruf teks.
+
+Sebuah **kata** (word, string) atas $\Sigma$ adalah urutan berhingga simbol dari alfabet tersebut. Urutan boleh memiliki pengulangan. Jadi $101$ dan $110$ berbeda, walaupun kedua kata memiliki jumlah simbol nol dan satu yang sama.
+
+Kata kosong dilambangkan $\varepsilon$ (epsilon). Ia tidak memiliki simbol sama sekali. Panjang kata $w$ adalah $|w|$. Misalnya $|101|=3$ dan $|\varepsilon|=0$.
+
+##### Pangkat alfabet
+
+Dengan $\Sigma^n$ kita nyatakan himpunan semua kata sepanjang $n$. Misalnya untuk alfabet biner,
+
+```math
+\Sigma^0=\{\varepsilon\},\qquad
+\Sigma^1=\{0,1\},\qquad
+\Sigma^2=\{00,01,10,11\}.
+```
+
+Mengapa $\Sigma^0$ memiliki satu anggota? Hanya ada satu cara menyusun urutan tanpa posisi, yaitu urutan kosong. Ini juga konsisten dengan aturan banyak kata $\lvert\Sigma^n\rvert=s^n$ bagi $|\Sigma|=s>0$.
+
+Setiap posisi dapat diisi secara independen dengan $s$ pilihan. Aturan perkalian memberi $s^n$.
+
+Definisikan
+
+```math
+\Sigma^*=\bigcup_{n=0}^\infty \Sigma^n,\qquad
+\Sigma^+=\bigcup_{n=1}^\infty \Sigma^n.
+```
+
+$\Sigma^*$ terdiri dari seluruh kata berhingga, termasuk epsilon. $\Sigma^+$ mengecualikan epsilon. Bintang disebut *Kleene star*, menghormati Stephen Cole Kleene (1909–1994).
+
+Jika alfabet berhingga dan tidak kosong, $\Sigma^*$ terhitung tak hingga: urutkan kata menurut panjang, kemudian menurut urutan simbol yang telah dipilih. Setiap kata akhirnya muncul. Jangan mengacaukannya dengan himpunan semua urutan tak hingga, yang merupakan objek berbeda.
+
+##### Konkatenasi kata
+
+Konkatenasi (dari Latin *concatenare*, merantai) berarti menyambungkan dua urutan.
+
+Jika $u=010$ dan $v=11$, maka $uv=01011$. Kita tidak menjumlahkan angka biner. Kita hanya menyusun simbol berturut-turut.
+
+Sifat dasar:
+
+```math
+|uv|=|u|+|v|,\qquad
+(uv)w=u(vw),\qquad
+u\varepsilon=\varepsilon u=u.
+```
+
+Namun $uv$ belum tentu sama dengan $vu$. Contoh $u=0$, $v=1$ memberi $01\ne10$.
+
+Jika $w^k$ berarti konkatenasi $k$ salinan $w$, kita definisikan $w^0=\varepsilon$ untuk setiap kata. Maka $w^2$ berarti dua salinan berurutan, tidak berkaitan dengan pemangkatan nilai integer.
+
+Prefiks adalah bagian awal kata, sufiks bagian akhir, dan substring atau subkata bersebelahan adalah potongan posisi berturut-turut. Istilah prefiks/sufiks berasal dari Latin *praefigere* (memasang di depan) dan *suffigere* (memasang di belakang).
+
+Pada kata $abcab$, $abc$ prefiks, $cab$ sufiks, dan $bca$ substring. Kata $ac$ merupakan subsekuens (boleh melewati posisi), tetapi bukan substring kata tersebut.
+
+##### Bahasa formal
+
+Bahasa formal adalah sembarang himpunan kata atas alfabet tertentu.
+
+```math
+L\subseteq\Sigma^*.
+```
+
+Contoh:
+
+```math
+L_1=\{00,11\},\qquad
+L_2=\{0^n1^n:n\ge0\},\qquad
+L_3=\{w\in\{0,1\}^*:|w|\text{ genap}\}.
+```
+
+$L_1$ berhingga, $L_2,L_3$ tak hingga, tetapi setiap kata di dalamnya berhingga.
+
+Objek $\varnothing$ berbeda dari $\{\varepsilon\}$:
+
+- $\varnothing$ adalah bahasa yang tidak memiliki kata.
+- $\{\varepsilon\}$ memiliki satu kata, yaitu kata kosong.
+
+Oleh karena itu $\varepsilon\notin\varnothing$ tetapi $\varepsilon\in\{\varepsilon\}$. Simbol epsilon bukan suatu karakter rahasia yang dibaca mesin.
+
+**Pertanyaan keanggotaan.** Diberikan kata $w$, apakah $w\in L$? Dalam teori komputasi, ini merupakan salah satu bentuk masalah keputusan: jawab ya atau tidak.
+
+Namun mendefinisikan bahasa tidak otomatis menyediakan prosedur untuk memutuskan keanggotaan. Kita akan membedakan bahasa yang dapat dikenali mesin sederhana dan bahasa yang membutuhkan model lebih kuat.
+
+##### Dua kata yang hampir sama tetapi berbeda
+
+Pertimbangkan bahasa $L$ yang memuat setiap kata biner dengan jumlah angka satu genap. Kata $11$ diterima, $101$ diterima, $111$ tidak diterima, dan $\varepsilon$ diterima karena jumlah angka satu nol (bilangan genap).
+
+Mesin tidak perlu mengingat seluruh kata. Cukup mengetahui apakah jumlah satu yang telah dibaca genap atau ganjil.
+
+Pengamatan ini menjadi pintu masuk automata berhingga.
+
+#### PCO04.02 — Mesin keadaan berhingga dan DFA
+
+##### Keadaan adalah ringkasan riwayat
+
+Bayangkan mesin membaca kata dari kiri ke kanan dan, setelah setiap simbol, menyimpan informasi terbatas.
+
+**Keadaan** (state) adalah ringkasan dari riwayat pembacaan yang masih diperlukan untuk perilaku selanjutnya.
+
+*Automaton* berasal dari Yunani *automatos*, bertindak sendiri. Automata adalah bentuk jamak. Finite automaton berarti automaton yang memiliki jumlah keadaan berhingga, walaupun panjang masukan tidak dibatasi di muka.
+
+DFA adalah singkatan dari *deterministic finite automaton*, automaton berhingga deterministik. Deterministik berarti setiap pasangan keadaan dan simbol menentukan tepat satu keadaan berikutnya.
+
+##### Definisi lima unsur
+
+DFA dinyatakan sebagai
+
+```math
+M=(Q,\Sigma,\delta,q_0,F).
+```
+
+- $Q$ adalah himpunan keadaan berhingga dan tidak kosong.
+- $\Sigma$ alfabet masukan.
+- $\delta:Q\times\Sigma\to Q$ fungsi transisi total.
+- $q_0\in Q$ keadaan awal.
+- $F\subseteq Q$ himpunan keadaan penerima.
+
+Kata *transisi* berarti perpindahan dari satu keadaan ke keadaan lain (Latin *transire*, menyeberang). Total berarti setiap pasangan dalam $Q\times\Sigma$ mempunyai tepat satu hasil. Dalam diagram, sebuah simbol mungkin melabeli loop, tetapi tidak boleh hilang begitu saja jika kita memakai definisi DFA total.
+
+Keadaan penerima bukan instruksi untuk menghentikan mesin sebelum akhir masukan. Mesin menerima hanya jika keadaan setelah seluruh kata dibaca termasuk $F$.
+
+##### Fungsi transisi diperpanjang
+
+Untuk membaca satu kata, kita perlu memperluas $\delta$ menjadi $\delta^*:Q\times\Sigma^*\to Q$.
+
+Definisi rekursif:
+
+```math
+\delta^*(q,\varepsilon)=q,\qquad
+\delta^*(q,wa)=\delta(\delta^*(q,w),a),\quad a\in\Sigma.
+```
+
+Baris pertama mengatakan tidak ada transisi jika tidak ada simbol.
+
+Baris kedua mengatakan baca prefiks $w$, kemudian simbol terakhir $a$.
+
+DFA menerima $w$ tepat ketika $\delta^*(q_0,w)\in F$. Bahasa mesin adalah
+
+```math
+L(M)=\{w\in\Sigma^*:\delta^*(q_0,w)\in F\}.
+```
+
+Bahasa disebut reguler bila terdapat DFA yang menerimanya. Istilah reguler (Latin *regularis*, mengikuti aturan) di sini adalah kelas matematis tertentu, bukan sinonim sembarang pola yang tampak rapi.
+
+##### Contoh 1: paritas jumlah satu
+
+Ambil $Q=\{E,O\}$; $E$ berarti jumlah satu yang dibaca sejauh ini genap, $O$ ganjil. Keadaan awal $E$, penerima $F=\{E\}$.
+
+| Keadaan | Input 0 | Input 1 | Penerima? |
+|---|---|---|---|
+| E (awal) | E | O | Ya |
+| O | O | E | Tidak |
+
+Untuk $w=10110$,
+
+```math
+E\xrightarrow{1}O\xrightarrow{0}O\xrightarrow{1}E
+\xrightarrow{1}O\xrightarrow{0}O.
+```
+
+Akhir $O$, sehingga kata ditolak.
+
+**Bukti bahwa mesin tepat.** Kita gunakan invariant: setelah membaca setiap prefiks $u$, keadaan adalah $E$ jika banyaknya angka satu pada $u$ genap, dan $O$ jika ganjil.
+
+Kata *invariant* berasal dari Latin *invarians*, tidak berubah. Yang tidak berubah bukan nilai keadaan, melainkan hubungan antara keadaan dan isi prefiks.
+
+Basis induksi: prefiks kosong memiliki nol angka satu, mesin berada di $E$.
+
+Langkah: membaca nol tidak mengubah jumlah satu; transisi mempertahankan keadaan. Membaca satu mengubah paritas; transisi bertukar antara $E,O$. Invariant tetap berlaku.
+
+Setelah seluruh kata dibaca, penerimaan tepat berarti paritas genap. Jadi mesin benar.
+
+##### Contoh 2: menyimpan sufiks yang relevan
+
+Bahasa $L$ terdiri dari kata biner yang berakhir dengan $01$.
+
+Kita perlu membedakan tiga keadaan:
+
+- $q_0$: belum ada sufiks yang merupakan prefiks nonkosong dari $01$.
+- $q_1$: sufiks saat ini $0$.
+- $q_2$: kata saat ini berakhir $01$.
+
+| Keadaan | Input 0 | Input 1 |
+|---|---|---|
+| q0 (awal) | q1 | q0 |
+| q1 | q1 | q2 |
+| q2 (penerima) | q1 | q0 |
+
+Dalam keadaan $q_2$, membaca nol membuat sufiks relevan menjadi $0$. Membaca satu membuat akhir kata $11$, jadi kembali $q_0$.
+
+Contoh kata $0101$: $q_0\to q_1\to q_2\to q_1\to q_2$, diterima. Kata $011$ berakhir $q_0$, ditolak.
+
+Perhatikan perbedaan dengan bahasa yang **mengandung** substring $01$. Jika sudah mengandung, informasi itu tidak dapat hilang oleh simbol berikutnya. Keadaan penerima dalam mesin untuk substring tersebut akan menjadi sink penerima dengan loop pada semua simbol. Untuk sufiks, keadaan penerima dapat ditinggalkan.
+
+##### Contoh 3: bilangan modulo tiga
+
+Kata biner ditafsirkan sebagai bilangan nonnegatif (nol awal diperbolehkan). Kita definisikan $\varepsilon$ sebagai nilai nol untuk contoh ini.
+
+Setelah prefiks bernilai $v$, membaca bit $a\in\{0,1\}$ membuat nilai baru $2v+a$. Jika sisa bagi tiga adalah $r$, sisa baru adalah $(2r+a)\bmod3$.
+
+Keadaan $Q=\{0,1,2\}$, awal nol, penerima nol.
+
+| Sisa | Input 0 | Input 1 |
+|---|---:|---:|
+| 0 (awal, penerima) | 0 | 1 |
+| 1 | 2 | 0 |
+| 2 | 1 | 2 |
+
+Invariant: keadaan setelah prefiks $u$ sama dengan nilai biner $u$ modulo tiga. Basis nilai kosong nol. Langkah mengikuti formula $2v+a$. Maka bahasa mesin memuat tepat kata yang nilai binernya habis dibagi tiga.
+
+Jika aturan bahasa melarang kata kosong, kita harus mengubah mesin: tambahkan keadaan awal baru yang bukan penerima, lalu transisi pertama mengikuti perhitungan dari nol. Jangan mengubah definisi domain secara diam-diam.
+
+##### Keadaan mati dan keterjangkauan
+
+Keadaan mati (sink penolak) adalah keadaan bukan penerima yang semua transisinya kembali ke dirinya sendiri. Jika format masukan telah dilanggar secara permanen, kita bisa masuk ke keadaan mati.
+
+Contoh: bahasa $0^*1^*$ memuat kata dengan semua nol sebelum semua satu. Setelah membaca satu, simbol nol berikutnya merusak format. Kita gunakan keadaan $Z$ (belum membaca satu), $U$ (sudah membaca satu), dan $D$ (format salah).
+
+| Keadaan | Input 0 | Input 1 | Penerima? |
+|---|---|---|---|
+| Z (awal) | Z | U | Ya |
+| U | D | U | Ya |
+| D | D | D | Tidak |
+
+Sebuah keadaan yang tidak terjangkau dari awal tidak memengaruhi bahasa, karena tidak ada prefiks yang membawa mesin ke keadaan tersebut.
+
+Untuk membuktikan mesin benar, uji beberapa kata membantu mendeteksi kesalahan, tetapi bukan bukti semua kata. Bukti invariant menggunakan induksi pada seluruh panjang kata.
+
+#### PCO04.03 — Operasi bahasa dan ekspresi reguler
+
+##### Mengoperasikan himpunan kata
+
+Ambil bahasa $A,B\subseteq\Sigma^*$. Operasi union memilih kata yang berada pada salah satu, irisan memilih kata yang berada pada keduanya, dan komplemen selalu relatif terhadap alfabet tetap.
+
+```math
+A\cup B=\{w:w\in A\text{ atau }w\in B\},
+```
+
+```math
+A\cap B=\{w:w\in A\text{ dan }w\in B\},\qquad
+\overline A=\Sigma^*\setminus A.
+```
+
+Konkatenasi bahasa berbeda dari konkatenasi satu kata:
+
+```math
+AB=\{uv:u\in A,\ v\in B\}.
+```
+
+Contoh $A=\{a,ab\}$ dan $B=\{\varepsilon,b\}$. Kita memperoleh $AB=\{a,ab,abb\}$. Dua pasangan yang menghasilkan $ab$ tetap memberi satu anggota yang sama.
+
+$A\{\varepsilon\}=A=\{\varepsilon\}A$. Sebaliknya, $A\varnothing=\varnothing=\varnothing A$, karena tidak ada faktor yang dapat dipilih dari bahasa kosong.
+
+Definisikan
+
+```math
+A^0=\{\varepsilon\},\qquad A^{n+1}=A^n A,
+\qquad A^*=\bigcup_{n\ge0}A^n,\qquad
+A^+=\bigcup_{n\ge1}A^n.
+```
+
+Setiap kata dalam $A^*$ adalah konkatenasi sejumlah berhingga kata dari $A$, termasuk nol pilihan. Jadi $\varepsilon\in A^*$ untuk semua $A$.
+
+Akibat penting: $\varnothing^*=\{\varepsilon\}$, dan $\{\varepsilon\}^*=\{\varepsilon\}$. Jika $A$ memuat epsilon, $A^+$ juga memuat epsilon; tanda plus untuk bahasa berarti satu atau lebih faktor, bukan selalu kata hasil yang panjangnya positif.
+
+##### Ekspresi reguler sebagai tata bentuk
+
+Ekspresi reguler atau regex formal bukan kode implementasi tertentu. Ia adalah ekspresi yang dibangun dari kasus dasar dan tiga operasi.
+
+Kasus dasar:
+
+- $\varnothing$ menyatakan bahasa kosong.
+- $\varepsilon$ menyatakan bahasa singleton $\{\varepsilon\}$.
+- Untuk tiap $a\in\Sigma$, ekspresi $a$ menyatakan bahasa $\{a\}$.
+
+Jika $R,S$ ekspresi reguler, bentuk baru:
+
+- $(R\mid S)$ menyatakan union bahasa keduanya.
+- $(RS)$ menyatakan konkatenasi.
+- $(R^*)$ menyatakan Kleene star.
+
+Kita tulis $\mathcal L(R)$ untuk bahasa yang dinyatakan ekspresi $R$.
+
+```math
+\mathcal L(R\mid S)=\mathcal L(R)\cup\mathcal L(S),
+```
+
+```math
+\mathcal L(RS)=\mathcal L(R)\mathcal L(S),\qquad
+\mathcal L(R^*)=\mathcal L(R)^*.
+```
+
+Prioritas umum: star terlebih dahulu, lalu konkatenasi, lalu union. Gunakan tanda kurung jika ragu.
+
+Contoh $ab^*$ berarti $a$ diikuti sejumlah $b$, sehingga $a,ab,abb,\ldots$ termasuk. Ekspresi $(ab)^*$ berarti nol atau lebih salinan blok $ab$: $\varepsilon,ab,abab,\ldots$. Keduanya berbeda.
+
+Dalam regex formal dasar, penulisan $R^+$ boleh digunakan sebagai singkatan $RR^*$, dan $R?$ sebagai singkatan $(\varepsilon\mid R)$. Kita sedang mendefinisikan singkatan matematika, bukan mengandalkan fitur pustaka tertentu. Fitur tambahan dalam mesin regex praktis, seperti backreference, tidak otomatis termasuk ekspresi reguler formal.
+
+##### Membaca dan merancang pola
+
+**Contoh 1.** Semua kata biner berakhir $01$.
+
+```math
+R=(0\mid1)^*01.
+```
+
+Alasan dua arah: bila kata dibangkitkan oleh ekspresi, dua simbol terakhir adalah $01$. Sebaliknya, bila kata berakhir $01$, prefiks sebelumnya adalah kata biner sembarang yang berada dalam $(0\mid1)^*$.
+
+**Contoh 2.** Semua kata biner dengan tepat dua angka satu.
+
+```math
+R=0^*10^*10^*.
+```
+
+Setiap blok nol boleh kosong. Tidak ada sumber angka satu lain, jadi tepat dua.
+
+**Contoh 3.** Jumlah angka satu genap.
+
+```math
+R=0^*(10^*10^*)^*.
+```
+
+Setelah nol awal, setiap pengulangan mengandung dua angka satu yang boleh dipisahkan dan diikuti nol. Sebaliknya, setiap kata dengan jumlah satu genap dapat dipartisi menjadi pasangan satu menurut urutan, dengan blok nol ditempatkan sesuai ekspresi.
+
+**Contoh 4.** Kata terdiri dari blok $ab$ atau simbol $c$:
+
+```math
+R=(ab\mid c)^*.
+```
+
+Kata $abcab$ dapat dipisah $ab,c,ab$, maka termasuk. Kata $acb$ tidak dapat dipisah seperti itu.
+
+##### Kesetaraan ekspresi bukan kesamaan tulisan
+
+Dua regex bisa menyatakan bahasa sama tanpa tulisan identik. Contoh $(a\mid b)$ dan $(b\mid a)$ memiliki bahasa sama karena union komutatif.
+
+Identitas berikut benar secara bahasa:
+
+```math
+R\varepsilon=\varepsilon R=R,\qquad
+R\varnothing=\varnothing R=\varnothing,
+```
+
+```math
+(R\mid\varnothing)=R,\qquad
+(R^*)^*=R^*.
+```
+
+Tanda sama di sini berarti bahasanya sama, bukan string ekspresinya sama.
+
+Untuk identitas terakhir, setiap faktor dalam $(A^*)^*$ merupakan gabungan sejumlah berhingga kata dari $A$. Meratakan daftar faktor tetap menghasilkan sejumlah berhingga kata dari $A$, jadi termasuk $A^*$. Arah sebaliknya: setiap kata pada $A^*$ dapat dipilih sebagai satu faktor pada $(A^*)^*$.
+
+Konkatenasi mendistribusi union: $A(B\cup C)=AB\cup AC$. Namun $(A\cup B)^*$ tidak sama secara umum dengan $A^*\cup B^*$. Ambil $A=\{a\}$ dan $B=\{b\}$; kata $ab$ berada di kiri tetapi tidak kanan.
+
+**Batas tahap ini.** Kita telah mendefinisikan makna ekspresi reguler secara struktural. Bukti bahwa semua regex dapat dikenali DFA (dan setiap DFA mempunyai regex yang setara) akan melibatkan NFA serta konversi mesin, dibahas berikutnya.
+
+#### PCO04.04 — Produk mesin, komplemen dan irisan
+
+##### Menjalankan dua mesin pada simbol sama
+
+Jika dua DFA memiliki alfabet sama, kita bisa menyimpan kedua keadaan sekaligus dalam pasangan.
+
+Misalkan
+
+```math
+M_1=(Q_1,\Sigma,\delta_1,s_1,F_1),\qquad
+M_2=(Q_2,\Sigma,\delta_2,s_2,F_2).
+```
+
+Mesin produk mempunyai $Q=Q_1\times Q_2$, keadaan awal $(s_1,s_2)$, dan transisi
+
+```math
+\delta((p,q),a)=(\delta_1(p,a),\delta_2(q,a)).
+```
+
+Setelah suatu kata, invariant pasangan:
+
+```math
+\delta^*((p,q),w)
+=(\delta_1^*(p,w),\delta_2^*(q,w)).
+```
+
+Bukti induksi: untuk epsilon, kedua ruas sama dengan $(p,q)$. Bila identitas benar untuk $w$, transisi berikut pada $a$ menerapkan $\delta_1,\delta_2$ komponen demi komponen, memberi identitas untuk $wa$.
+
+Dengan produk sama, kita dapat memilih kriteria penerimaan berbeda.
+
+| Operasi | Kondisi penerimaan pasangan (p,q) |
+|---|---|
+| Union | p penerima pada mesin pertama ATAU q penerima pada mesin kedua |
+| Irisan | p penerima DAN q penerima |
+| Selisih A dikurangi B | p penerima DAN q bukan penerima |
+| Beda simetris | Tepat satu dari p dan q penerima |
+
+Karena invariant, kondisi pasangan tersebut persis menyatakan operasi keanggotaan bahasa.
+
+Maka bahasa reguler tertutup terhadap operasi ini: jika kedua bahasa reguler, hasil operasi mempunyai DFA berhingga.
+
+Istilah *closure* (ketertutupan) berarti operasi tidak membawa kita keluar dari kelas, bukan berarti bahasa individual selalu tetap sama setelah operasi.
+
+##### Komplemen
+
+Untuk DFA total $M=(Q,\Sigma,\delta,q_0,F)$, ganti himpunan penerima menjadi $Q\setminus F$. Semua kata tetap mengikuti jalur yang sama, tetapi keputusan akhir dibalik.
+
+Bahasa mesin baru adalah $\Sigma^*\setminus L(M)$.
+
+Syarat total penting. Jika diagram mengizinkan simbol tanpa transisi dan dianggap langsung menolak, membalik label penerima saja mungkin tetap menolak kata yang jalurnya hilang. Lengkapi lebih dahulu mesin dengan keadaan mati dan transisi yang belum ada.
+
+Komplemen juga relatif terhadap $\Sigma$. Bahasa seluruh kata atas $\{a,b\}$ berbeda dari seluruh kata atas $\{a,b,c\}$. Jika dua mesin memakai alfabet berbeda, untuk produk/komplemen tentukan dulu alfabet bersama dan bagaimana merespons simbol tambahan; umumnya tambahkan keadaan mati untuk simbol di luar alfabet asli.
+
+##### Contoh produk lengkap
+
+Bahasa $A$: jumlah angka satu genap. Bahasa $B$: panjang kata ganjil.
+
+Mesin pertama $E,O$ seperti sebelumnya. Mesin kedua $P$ (panjang genap) dan $G$ (panjang ganjil), dengan setiap simbol menukar keadaan. Keadaan awal produk $(E,P)$.
+
+Kita ingin $A\cap B$, sehingga penerima hanya $(E,G)$.
+
+| Pasangan | Input 0 | Input 1 | Penerima? |
+|---|---|---|---|
+| (E,P) (awal) | (E,G) | (O,G) | Tidak |
+| (E,G) | (E,P) | (O,P) | Ya |
+| (O,P) | (O,G) | (E,G) | Tidak |
+| (O,G) | (O,P) | (E,P) | Tidak |
+
+Kata $010$ mempunyai panjang tiga dan satu angka satu, jadi tidak diterima. Kata $011$ mempunyai panjang tiga dan dua angka satu, jadi diterima.
+
+Contoh jalur $011$:
+
+```math
+(E,P)\xrightarrow{0}(E,G)\xrightarrow{1}(O,P)
+\xrightarrow{1}(E,G).
+```
+
+Untuk union $A\cup B$, tabel transisi sama, tetapi penerima menjadi $(E,P),(E,G),(O,G)$. Ini menunjukkan bahwa logika penerimaan berbeda dapat memakai sistem transisi sama.
+
+##### Komplemen menjadi alat pembuktian
+
+Identitas De Morgan memberi
+
+```math
+A\cap B=\overline{\,\overline A\cup\overline B\,}.
+```
+
+Jadi ketertutupan union dan komplemen juga cukup membuktikan ketertutupan irisan. Produk langsung menunjukkan konstruksi keadaan dan memberi cara membangun mesin eksplisit.
+
+Beda simetris adalah bahasa kata yang diterima tepat oleh satu mesin:
+
+```math
+A\triangle B=(A\setminus B)\cup(B\setminus A).
+```
+
+Dua mesin mengenali bahasa sama tepat ketika bahasa beda simetris kosong. Untuk memeriksanya secara berhingga, bangun produk dengan penerimaan XOR, lalu cari apakah ada keadaan penerima yang terjangkau. Jika ada jalur, label jalur memberi kata saksi yang membedakan kedua mesin.
+
+Ini merupakan contoh keputusan yang menggunakan graf keadaan, bukan mencoba tak hingga banyak kata satu per satu.
+
+##### Mengapa konkatenasi lebih sulit?
+
+Untuk union atau irisan, kedua mesin membaca kata lengkap pada saat sama. Untuk konkatenasi, kita harus membagi kata menjadi $uv$ sehingga mesin pertama menerima $u$ dan mesin kedua menerima $v$.
+
+Masalahnya: titik pembagian belum diketahui saat mulai membaca. Bila pertama kali mesin pertama berada pada keadaan penerima, belum tentu titik itu adalah pembagian yang berhasil. Memilihnya secara rakus dapat gagal.
+
+Contoh $A=\{a,ab\}$, $B=\{c\}$, kata $abc$. Pembagian $a\mid bc$ gagal karena $bc\notin B$. Pembagian $ab\mid c$ berhasil. Mesin yang langsung berpindah ketika menerima prefiks pertama kehilangan kemungkinan kedua.
+
+Kita membutuhkan cara matematis mempertimbangkan banyak kemungkinan jalur. NFA memberi model itu.
+
+#### PCO04.05 — NFA dan transisi epsilon
+
+##### Nondeterminisme bukan acak
+
+NFA adalah *nondeterministic finite automaton*, automaton berhingga nondeterministik.
+
+Dalam DFA, satu keadaan dan satu simbol menentukan tepat satu keadaan berikut. Dalam NFA, mungkin terdapat nol, satu, atau banyak pilihan.
+
+Nondeterminisme di sini bukan probabilitas. Kita tidak memilih satu cabang secara acak. Sebuah kata diterima apabila **terdapat** sedikitnya satu lintasan yang menerima. Jika seluruh lintasan gagal, kata ditolak.
+
+Kita akan menggunakan NFA dengan transisi epsilon. Epsilon memungkinkan perpindahan tanpa membaca simbol masukan.
+
+##### Definisi
+
+```math
+N=(Q,\Sigma,\delta,q_0,F),
+\qquad
+\delta:Q\times(\Sigma\cup\{\varepsilon\})\to\mathcal P(Q).
+```
+
+$\mathcal P(Q)$ adalah himpunan kuasa (power set), yaitu himpunan semua subset $Q$. Jadi setiap transisi menghasilkan subset keadaan, termasuk subset kosong.
+
+Tidak ada karakter epsilon dalam masukan; epsilon hanya penanda perpindahan tanpa konsumsi. Himpunan $Q$ tetap berhingga.
+
+Sebuah lintasan menerima kata $w$ apabila dimulai pada $q_0$, berakhir pada keadaan anggota $F$, dan gabungan semua label selain epsilon pada lintasan persis sama dengan $w$.
+
+Lintasan harus berhingga, walaupun diagram memiliki loop epsilon. Lintasan yang berhenti sebelum seluruh input dibaca tidak menerima.
+
+Jika ada lintasan epsilon dari keadaan awal ke penerima, kata kosong diterima.
+
+##### Contoh tanpa epsilon: simbol ketiga dari akhir
+
+Bahasa terdiri dari semua kata biner yang simbol ketiga dari akhirnya adalah satu. Mesin dapat menebak kapan simbol yang diinginkan muncul, lalu memastikan tepat dua simbol berikutnya masih tersisa.
+
+Ambil $Q=\{s,p,q,f\}$, awal $s$, penerima $f$.
+
+| Keadaan | Input 0 | Input 1 |
+|---|---|---|
+| s (awal) | {s} | {s,p} |
+| p | {q} | {q} |
+| q | {f} | {f} |
+| f (penerima) | ∅ | ∅ |
+
+Mesin selalu mempunyai pilihan tetap di $s$. Ketika membaca satu, mesin juga dapat memilih $p$; cabang itu kemudian membutuhkan dua simbol untuk tiba di $f$. Jika masih ada simbol setelah mencapai $f$, cabangnya gagal karena tidak ada transisi.
+
+Contoh kata $0101$: simbol ketiga dari akhir adalah satu (posisi kedua). Cabang dari $s$ memilih $p$ ketika membaca angka satu posisi kedua, lalu membaca $0$ ke $q$, membaca $1$ ke $f$. Ada lintasan menerima.
+
+Pada kata $0011$, simbol ketiga dari akhir adalah nol. Setiap cabang yang memilih $p$ pada angka satu hanya mempunyai satu atau nol simbol tersisa. Tidak ada lintasan mencapai $f$ tepat di akhir, sehingga ditolak.
+
+##### Epsilon closure
+
+Himpunan penutupan epsilon dari subset $S\subseteq Q$, ditulis $E(S)$, berisi semua keadaan yang dapat dicapai dari suatu keadaan dalam $S$ melalui nol atau lebih transisi epsilon.
+
+Nol transisi diperbolehkan, sehingga $S\subseteq E(S)$. Jika $S=\varnothing$, hasilnya kosong.
+
+Cara menghitung:
+
+1. Mulai dengan semua keadaan dalam $S$ ditandai.
+2. Jika suatu keadaan bertanda mempunyai panah epsilon ke keadaan tak bertanda, tandai tujuan.
+3. Ulangi sampai tidak ada penambahan.
+
+Karena hanya ada $|Q|$ keadaan, penandaan akhirnya berhenti, bahkan jika terdapat siklus epsilon.
+
+Untuk membaca kata secara sistematis, definisikan himpunan kemungkinan awal $S_0=E(\{q_0\})$. Jika simbol berikut $a$, tetapkan
+
+```math
+S_{k+1}=E\left(\bigcup_{q\in S_k}\delta(q,a)\right).
+```
+
+Setelah seluruh masukan $w=a_1\cdots a_n$, kata diterima bila $S_n\cap F\ne\varnothing$.
+
+**Bukti invariant.** $S_k$ persis kumpulan keadaan yang dapat dicapai dari awal melalui lintasan dengan gabungan label non-epsilon sama dengan prefiks panjang $k$.
+
+Basis $k=0$: lintasan tidak mengonsumsi simbol apa pun, berarti semua panahnya epsilon; hasilnya $E(\{q_0\})$.
+
+Langkah: sebuah lintasan untuk prefiks panjang $k+1$ memiliki transisi yang mengonsumsi simbol terakhir $a_{k+1}$. Sebelum transisi itu, lintasan telah mengonsumsi prefiks panjang $k$, sehingga keadaan sumber berada di $S_k$; sesudahnya hanya ada epsilon. Maka tujuan final ada pada ruas kanan formula.
+
+Sebaliknya, setiap keadaan di ruas kanan dicapai dengan memilih jalur untuk suatu sumber dalam $S_k$, menambahkan satu transisi $a_{k+1}$, lalu beberapa epsilon. Jadi setiap keadaan dalam rumus benar-benar dapat dicapai. Kedua arah membuktikan invariant.
+
+##### Contoh epsilon dan siklus
+
+Ambil NFA dengan alfabet $\{a,b\}$, keadaan $s,p,q,f$, awal $s$, penerima $f$.
+
+| Keadaan | Epsilon | Input a | Input b |
+|---|---|---|---|
+| s | {p,q} | ∅ | ∅ |
+| p | {s} | {p} | {f} |
+| q | ∅ | {f} | {q} |
+| f (penerima) | ∅ | ∅ | ∅ |
+
+Perhatikan siklus epsilon $s\to p\to s$. Himpunan awal $E(\{s\})=\{s,p,q\}$; penutupan tidak berarti menjelajahi siklus tanpa henti.
+
+Baca kata $ab$:
+
+- Awal $\{s,p,q\}$.
+- Setelah $a$: tujuan simbol $\{p,f\}$, penutupan $\{s,p,q,f\}$ karena $p$ menuju $s$, kemudian $s$ menuju $q$.
+- Setelah $b$: tujuan simbol dari himpunan sebelumnya $\{f,q\}$, penutupan tetap $\{f,q\}$.
+- Himpunan akhir memuat $f$, maka diterima.
+
+Pada kata kosong, himpunan awal tidak memuat $f$, jadi ditolak.
+
+Salah satu kesalahan umum adalah memeriksa penerima segera saat pertama kali mencapainya. Pada contoh di atas, cabang menuju $f$ setelah membaca $a$ belum selesai membaca kata $ab$; cabang tersebut sendiri gagal pada simbol berikut. Namun cabang lain tetap tersedia.
+
+##### Jembatan ke konversi mesin
+
+Setiap DFA otomatis dapat dianggap NFA dengan $\delta_N(q,a)=\{\delta_D(q,a)\}$ dan tanpa transisi epsilon. Arah ini mudah karena hanya ada satu lintasan konsumsi simbol.
+
+Sebaliknya, cara memperbarui himpunan $S_k$ di atas menggunakan fungsi deterministik atas subset berhingga dari $Q$. Karena jumlah subset $2^{|Q|}$, ini mengisyaratkan konversi NFA menjadi DFA berhingga. Pembuktian konstruksi lengkap dan batas jumlah keadaan kita lanjutkan pada unit berikut.
+
+NFA bukan berarti bahasa yang lebih kuat daripada DFA untuk model berhingga ini. Kelebihannya adalah sering memudahkan rancangan dan membuat representasi tertentu lebih ringkas. Kata "nondeterministik" menerangkan cara mendefinisikan lintasan, bukan klaim bahwa mesin nyata harus menebak dengan entropi atau probabilitas.
+
+**Peta sumber.** Lecture 1 hlm. 6–9 mendasari DFA, kata, bahasa, keadaan dan penerimaan; hlm. 10 operasi bahasa/regex; hlm. 11–12 union produk dan motivasi konkatenasi. Lecture 2 hlm. 3–5 memperkenalkan nondeterminisme dan epsilon, hlm. 6 membangun dasar subset, hlm. 7–10 menghubungkan NFA dengan closure serta konversi regex. Bukti dan implementasi penuh konversi diletakkan di bagian lanjutan; belum ditandai selesai di sini.
+
+#### Latihan bertahap
+
+##### A — Alfabet dan bahasa (1–10)
+
+1. Untuk $\Sigma=\{a,b,c\}$, berapa banyak kata dengan panjang empat?
+2. Tuliskan seluruh $\{0,1\}^2$ dan jelaskan perbedaan $\Sigma^0$ dengan bahasa kosong.
+3. Untuk $u=aba$ dan $v=bb$, tentukan $uv,vu,|uv|$.
+4. Tulis tiga prefiks berbeda, dua sufiks berbeda dan satu subsekuens yang bukan substring dari $abcab$.
+5. Tentukan apakah epsilon berada dalam $\{a^nb^n:n\ge1\}$.
+6. Jika $A=\{a,ab\}$ dan $B=\{b,ba\}$, tulis semua anggota $AB$.
+7. Jika $A=\{a,bb\}$, tulis $A^0,A^1,A^2$.
+8. Hitung $\varnothing^*$ dan $\{\varepsilon\}^+$.
+9. Dengan alfabet $\Sigma=\{a,b\}$, beri contoh kata yang berada di komplemen $\{a\}^*$ tetapi bukan di $\{b\}^*$.
+10. Jelaskan mengapa setiap kata berhingga atas alfabet berhingga dan tak kosong dapat didaftar dalam urutan tanpa melewatkan kata apa pun.
+
+##### B — DFA (11–20)
+
+11. Buat DFA atas $\{0,1\}$ bagi kata dengan jumlah nol ganjil.
+12. Gunakan mesin soal 11 untuk menentukan penerimaan $10100$.
+13. Buat DFA atas $\{a,b\}$ bagi kata yang panjangnya kelipatan tiga.
+14. Buat DFA atas $\{0,1\}$ bagi kata yang berakhir dengan satu.
+15. Buat DFA atas $\{0,1\}$ bagi kata yang mengandung substring $00$.
+16. Pada DFA soal 15, jelaskan mengapa keadaan penerima menjadi sink.
+17. Buat DFA yang menerima kata dalam $a^*b^*$.
+18. Buat DFA atas $\{0,1\}$ yang menerima tepat kata dengan dua angka satu.
+19. Buat DFA bagi kata biner bernilai habis dibagi dua, termasuk epsilon sebagai nilai nol.
+20. Buktikan untuk setiap DFA dan kata $u,v$ bahwa $\delta^*(q,uv)=\delta^*(\delta^*(q,u),v)$.
+
+##### C — Ekspresi reguler (21–30)
+
+21. Beri regex semua kata biner yang dimulai dengan nol.
+22. Beri regex semua kata biner yang mempunyai tepat satu angka nol.
+23. Beri regex bagi kata atas $\{a,b\}$ yang terdiri dari blok $aa$ atau $b$.
+24. Jelaskan perbedaan bahasa $(ab)^*$ dan $a^*b^*$ dengan satu saksi di masing-masing selisih.
+25. Beri regex semua kata atas $\{a,b\}$ yang tidak memuat $b$.
+26. Beri regex semua kata biner yang panjangnya genap.
+27. Apakah $aba$ berada dalam $\mathcal L((a\mid ab)^*)$? Apakah $abb$?
+28. Buat regex semua kata biner dengan panjang tepat tiga dan simbol pertama satu.
+29. Buktikan $A\varnothing=\varnothing$ dan $A\{\varepsilon\}=A$ dari definisi.
+30. Beri contoh yang menyangkal $A^*B^*=(AB)^*$ untuk semua bahasa.
+
+##### D — Produk dan komplemen (31–40)
+
+31. Buat mesin produk yang menerima kata biner bila jumlah angka nol genap dan jumlah angka satu genap.
+32. Pada soal 31, apakah epsilon diterima? Apakah $0101$ diterima?
+33. Gunakan mesin soal 31 untuk menerima kata bila tepat satu dari kedua jumlah genap. Ubah hanya himpunan penerima.
+34. Ubah DFA soal 14 menjadi DFA untuk kata yang tidak berakhir satu (ingat epsilon).
+35. Mengapa membalik keadaan penerima pada DFA parsial tanpa melengkapi transisinya dapat gagal memberi komplemen? Beri contoh.
+36. Jika dua DFA mempunyai tiga dan lima keadaan, berapa keadaan produk sebelum membuang keadaan tak terjangkau?
+37. Nyatakan himpunan penerima produk untuk $L(M_1)\setminus L(M_2)$.
+38. Buktikan dengan logika keanggotaan bahwa $A\triangle B$ kosong tepat ketika $A=B$.
+39. Jika $A$ dan $B$ reguler, buktikan $A\cap B$ reguler hanya memakai ketertutupan union dan komplemen.
+40. Beri contoh mengapa memilih prefiks diterima terpendek belum tentu berhasil mengenali konkatenasi bahasa.
+
+##### E — NFA dan epsilon (41–50)
+
+41. Buat NFA atas $\{a,b\}$ untuk kata yang simbol kedua dari akhirnya adalah $a$.
+42. Pada mesin soal 41, tentukan penerimaan $bab$ dan $bba$.
+43. Jika $s$ awal bukan penerima dan terdapat panah epsilon menuju $f$ penerima, apakah epsilon diterima?
+44. Diberikan panah epsilon $p\to q$, $q\to r$, $r\to p$ dan tidak ada panah lain, hitung $E(\{q\})$.
+45. Pada soal 44 tambah keadaan $s$ terisolasi. Hitung $E(\{s,r\})$ dan $E(\varnothing)$.
+46. Pada contoh NFA simbol ketiga dari akhir, catat himpunan keadaan setelah setiap simbol kata $101$.
+47. Pada contoh NFA dengan siklus epsilon di pelajaran, tentukan himpunan akhir untuk kata $b$.
+48. Pada contoh yang sama, tentukan himpunan akhir untuk kata $aa$.
+49. Buat NFA dengan epsilon yang mengenali $\{a,b\}$. Pakai dua cabang berbeda dari awal, masing-masing membaca satu simbol ke penerima.
+50. Jelaskan secara bukti singkat mengapa menganggap DFA sebagai NFA singleton tidak mengubah bahasanya.
+
+#### Pembahasan latihan
+
+##### A
+
+1. Empat posisi, masing-masing tiga pilihan; jumlah $3^4=81$.
+2. $\{00,01,10,11\}$. $\Sigma^0=\{\varepsilon\}$ mempunyai tepat satu anggota, sedangkan $\varnothing$ tidak mempunyai anggota.
+3. $uv=ababb$, $vu=bbaba$, panjang lima.
+4. Contoh prefiks $\varepsilon,a,abc$; sufiks $b,cab$; subsekuens $aa$ muncul pada posisi 1 dan 4 tetapi bukan substring bersebelahan.
+5. Tidak. Untuk $n\ge1$ panjangnya $2n\ge2$.
+6. Hasil pasangan $ab,aba,abb,abba$; jadi $AB=\{ab,aba,abb,abba\}$.
+7. $A^0=\{\varepsilon\}$, $A^1=\{a,bb\}$, $A^2=\{aa,abb,bba,bbbb\}$.
+8. $\varnothing^*=\{\varepsilon\}$ karena hanya pangkat nol berisi anggota. $\{\varepsilon\}^+=\{\varepsilon\}$ karena satu atau lebih salinan kata kosong tetap kata kosong.
+9. Kata $ab$ bukan hanya huruf $a$, tetapi juga bukan hanya huruf $b$.
+10. Pilih urutan tetap pada alfabet. Daftar menurut panjang 0,1,2 dan seterusnya; pada tiap panjang, daftar leksikografis. Setiap panjang memiliki anggota berhingga dan setiap kata memiliki panjang berhingga, sehingga muncul setelah sejumlah langkah berhingga.
+
+##### B
+
+11. Keadaan $E,O$ untuk paritas nol, awal $E$, penerima $O$. Input nol menukar keadaan, input satu mempertahankannya. Invariant paritas nol dipertahankan oleh kedua transisi.
+12. Kata $10100$ mempunyai tiga nol. Jalur $E\to E\to O\to O\to E\to O$, diterima.
+13. Keadaan $0,1,2$ adalah sisa panjang modulo tiga, awal dan penerima nol. Untuk kedua simbol, transisi $r\mapsto(r+1)\bmod3$.
+14. Keadaan $N,Y$, awal $N$, penerima $Y$. Dari keadaan mana pun, simbol nol menuju $N$, simbol satu menuju $Y$. Invariant $Y$ berarti prefiks berakhir satu.
+15. Keadaan $S$ (belum ada $00$, akhir bukan nol termasuk kosong), $Z$ (belum ada $00$, akhir nol), $F$ (sudah ada $00$). Awal $S$, penerima $F$. Dari $S$: nol ke $Z$, satu ke $S$. Dari $Z$: nol ke $F$, satu ke $S$. Dari $F$: kedua simbol tetap $F$.
+16. Jika sebuah prefiks telah mengandung $00$, menambahkan simbol apa pun tidak dapat menghapus substring yang sudah ada. Invariant itu tetap benar.
+17. Keadaan $A$ (hanya $a$ sejauh ini), $B$ (sudah membaca $b$ tanpa pelanggaran), $D$ (sudah ada $a$ setelah $b$). Awal $A$, penerima $A,B$. Transisi: $A\xrightarrow a A$, $A\xrightarrow b B$, $B\xrightarrow a D$, $B\xrightarrow b B$, $D$ loop pada keduanya.
+18. Keadaan $0,1,2,3+$ menghitung angka satu hingga jenuh pada tiga. Awal nol, penerima dua. Input nol mempertahankan, input satu menaikkan $0\to1\to2\to3+$, dan tetap di $3+$. Setelah setiap prefiks, keadaan mengodekan jumlah satu dibatasi atas tiga.
+19. Keadaan $E,O$ menyimpan sisa nilai modulo dua. Awal/penerima $E$. Karena $2v+a$ modulo dua adalah $a$, setiap keadaan pada nol menuju $E$ dan pada satu menuju $O$.
+20. Induksi pada panjang $v$. Untuk $v=\varepsilon$, kedua ruas $\delta^*(q,u)$. Andaikan identitas berlaku bagi $v$, lalu tambahkan simbol $a$. Definisi rekursif memberi $\delta^*(q,uva)=\delta(\delta^*(q,uv),a)=\delta(\delta^*(\delta^*(q,u),v),a)=\delta^*(\delta^*(q,u),va)$. Selesai.
+
+##### C
+
+21. $0(0\mid1)^*$; simbol awal dipaksa nol, prefiks berikutnya bebas.
+22. $1^*01^*$; satu-satunya nol berada di tengah, dua blok satu boleh kosong.
+23. $(aa\mid b)^*$.
+24. $abab$ berada di $(ab)^*$ tetapi tidak di $a^*b^*$ karena ada $a$ setelah $b$. Kata $aab$ berada di $a^*b^*$ tetapi bukan pengulangan blok $ab$.
+25. $a^*$, termasuk epsilon.
+26. $((0\mid1)(0\mid1))^*$, setiap pengulangan panjang dua.
+27. $aba$ dapat dipartisi $ab,a$, jadi termasuk. $abb$ tidak bisa dipartisi menjadi blok $a$ atau $ab$; setelah memakai $ab$, tersisa $b$, jadi tidak termasuk.
+28. $1(0\mid1)(0\mid1)$.
+29. Konkatenasi menuntut pemilihan satu faktor dari tiap bahasa. Tidak ada anggota dari $\varnothing$, sehingga $A\varnothing=\varnothing$. Untuk $\{\varepsilon\}$, satu-satunya faktor kedua epsilon, dan $u\varepsilon=u$; jadi hasil $A$.
+30. Ambil $A=\{a\}$, $B=\{b\}$. Kata $aa$ ada di $A^*B^*$ tetapi tidak di $(AB)^*=(ab)^*$. Kata $abab$ berada di $(AB)^*$ tetapi tidak di $A^*B^*$.
+
+##### D
+
+31. Keadaan $(e_0,e_1)$ dengan setiap koordinat $E$ atau $O$ untuk paritas nol dan satu. Awal/penerima $(E,E)$. Input nol menukar koordinat pertama dan input satu menukar kedua. Tabel:
+   
+   | Keadaan | 0 | 1 |
+   |---|---|---|
+   | EE | OE | EO |
+   | EO | OO | EE |
+   | OE | EE | OO |
+   | OO | EO | OE |
+
+   Invariant pasangan paritas membuktikan bahasa tepat.
+32. Epsilon memiliki nol angka nol dan nol angka satu, keduanya genap. Kata $0101$ memiliki masing-masing dua; keduanya diterima.
+33. Himpunan penerima $\{(E,O),(O,E)\}$.
+34. DFA total: pertahankan transisi, ganti penerima menjadi $N$. Epsilon berakhir pada keadaan awal $N$ dan diterima.
+35. Misalnya mesin satu keadaan awal/penerima dengan transisi $a$ loop tetapi tidak punya transisi $b$. Dengan aturan jalur hilang berarti menolak, bahasa $a^*$. Setelah penerima dibalik menjadi kosong, $b$ tetap ditolak, padahal $b$ harus berada di komplemen atas $\{a,b\}$. Tambahkan sink penolak untuk transisi $b$ sebelum membalik.
+36. $3\cdot5=15$ keadaan hasil produk.
+37. $F_1\times(Q_2\setminus F_2)$.
+38. Jika $A=B$, tak ada kata yang hanya berada pada salah satu, sehingga beda simetris kosong. Jika beda simetris kosong, setiap $w\in A$ mesti di $B$ dan sebaliknya; maka $A=B$.
+39. Komplemen $A,B$ reguler, union kedua komplemen reguler, dan komplemen dari union itu reguler. Identitas De Morgan memberi irisan $A\cap B$.
+40. Ambil $A=\{a,aba\}$, $B=\{b\}$, masukan $abab$. Prefiks diterima terpendek $a$ meninggalkan $bab\notin B$, tetapi $aba$ meninggalkan $b\in B$. Jadi kata berada di $AB$.
+
+##### E
+
+41. Keadaan $s,p,f$, awal $s$, penerima $f$. Dari $s$, input $b$ menuju $\{s\}$, input $a$ menuju $\{s,p\}$. Dari $p$, kedua simbol menuju $\{f\}$. Dari $f$, tidak ada tujuan. Cabang yang memilih $p$ menebak posisi $a$ sebagai kedua dari akhir; tepat satu simbol kemudian mencapai penerima.
+42. $bab$ simbol kedua dari akhir $a$, diterima. $bba$ simbol kedua dari akhir $b$, ditolak.
+43. Ya. Lintasan dari $s$ ke $f$ mengonsumsi nol simbol.
+44. Setiap keadaan pada siklus dapat mencapai semua keadaan lain, serta dirinya sendiri. $E(\{q\})=\{p,q,r\}$.
+45. $E(\{s,r\})=\{s,p,q,r\}$. Dari himpunan kosong tidak ada keadaan asal, sehingga $E(\varnothing)=\varnothing$.
+46. Awal $\{s\}$. Setelah $1$: $\{s,p\}$. Setelah $0$: $\{s,q\}$. Setelah $1$: $\{s,p,f\}$. Diterima.
+47. Awal $\{s,p,q\}$. Tujuan $b$: dari $p$ ke $f$, dari $q$ ke $q$, dari $s$ kosong. Tidak ada epsilon dari $f,q$. Akhir $\{f,q\}$, diterima.
+48. Setelah $a$ pertama, himpunan $\{s,p,q,f\}$ seperti contoh. Setelah $a$ kedua, tujuan simbol $\{p,f\}$ lalu penutupan $\{s,p,q,f\}$. Diterima.
+49. Keadaan $s,p,q,f$, awal $s$, penerima $f$. Panah epsilon dari $s$ ke $p$ dan $q$; panah $a$ dari $p$ ke $f$, panah $b$ dari $q$ ke $f$; semua transisi lain kosong. Tepat satu simbol dibaca untuk mencapai $f$, sehingga kata panjang nol atau lebih dari satu ditolak.
+50. Untuk setiap pasangan $(q,a)$, transisi NFA hanya memiliki satu tujuan, sama dengan transisi DFA. Tanpa epsilon, melalui induksi pada panjang kata satu-satunya keadaan yang mungkin dicapai adalah $\delta^*(q_0,w)$. Kondisi penerimaan sama.
+
+#### Evaluasi penguasaan
+
+Masing-masing soal bernilai 4 poin, total 40. Sasaran 32 poin. Tuliskan invariant untuk soal konstruksi mesin, bukan hanya tabel.
+
+1. Jelaskan hubungan dan perbedaan alfabet, kata, bahasa, epsilon, bahasa kosong dan Kleene star. Beri contoh yang membedakan $\varnothing^*$ dengan $\varnothing$.
+2. Buktikan konkatenasi bahasa asosiatif dan distribusi terhadap union dari definisi anggota.
+3. Buat DFA total atas $\{a,b\}$ untuk kata dengan tepat dua simbol $b$ dan berakhir dengan $a$. Buktikan invariant.
+4. Buat DFA untuk kata biner yang nilai binernya habis dibagi lima, dengan epsilon didefinisikan sebagai nilai nol. Beri tabel dan invariant.
+5. Buat regex untuk semua kata biner yang berakhir nol dan memiliki tepat dua angka satu. Buktikan kedua arah.
+6. Andaikan $M_1,M_2$ DFA total dengan alfabet sama. Buktikan bahwa mesin produk dengan penerimaan XOR mengenali beda simetris; jelaskan bagaimana memberikan kata saksi jika bahasa berbeda.
+7. Buktikan komplemen DFA total hanya membutuhkan perubahan himpunan penerima; sebutkan dua asumsi yang diperlukan.
+8. Buat NFA untuk bahasa yang kata binernya memiliki angka satu pada posisi ketiga dari awal atau kedua dari akhir. Gunakan dua cabang epsilon dan jelaskan penerimaan.
+9. Pada NFA soal 8, hitung secara eksplisit himpunan keadaan yang mungkin setelah kata $1001$ dengan epsilon closure.
+10. Buktikan invariant perhitungan subset $S_k$ untuk NFA epsilon dari definisi lintasan, termasuk mengapa siklus epsilon tidak mengharuskan penutupan tak hingga.
+
+##### Kunci evaluasi
+
+1. Alfabet $\Sigma$ himpunan berhingga simbol; kata urutan berhingga simbol; bahasa subset $\Sigma^*$. Epsilon merupakan satu kata dengan panjang nol. Bahasa kosong tidak memuat kata apa pun. Kleene star bahasa $A$ berisi konkatenasi nol atau lebih anggota $A$. Maka $\varnothing^*=\{\varepsilon\}$ sedangkan $\varnothing$ tidak memiliki anggota. $\Sigma^*$ adalah star dari bahasa yang berisi setiap simbol alfabet sebagai kata panjang satu.
+2. Jika $w\in(AB)C$, ada $u\in A,v\in B,t\in C$ dengan $w=(uv)t=u(vt)$, sehingga $w\in A(BC)$. Argumen sebaliknya menggunakan asosiativitas konkatenasi kata. Jika $w\in A(B\cup C)$, faktor pertama di $A$ dan faktor kedua di $B$ atau $C$, sehingga $w\in AB\cup AC$. Sebaliknya, anggota $AB$ atau $AC$ dapat memakai faktor kedua di $B\cup C$. Kedua identitas dibuktikan melalui inklusi dua arah.
+3. Keadaan produk $(k,\ell)$ dengan $k\in\{0,1,2,3+\}$ jumlah $b$ hingga jenuh tiga, $\ell\in\{N,Y\}$ indikator apakah prefiks berakhir $a$. Awal $(0,N)$, penerima $(2,Y)$. Transisi untuk $a$ mempertahankan $k$, menetapkan $\ell=Y$; transisi $b$ menaikkan $k$ hingga jenuh tiga, menetapkan $\ell=N$. Induksi: komponen pertama tepat menghitung jumlah $b$ terpotong, komponen kedua tepat menunjukkan akhir $a$; maka keduanya benar hanya untuk kata yang diminta. Seluruh pasangan mempunyai transisi untuk kedua simbol.
+4. Keadaan $0,1,2,3,4$ untuk sisa modulo lima. Awal/penerima nol, transisi $(2r+a)\bmod5$.
+   
+   | r | 0 | 1 |
+   |---|---|---|
+   | 0 | 0 | 1 |
+   | 1 | 2 | 3 |
+   | 2 | 4 | 0 |
+   | 3 | 1 | 2 |
+   | 4 | 3 | 4 |
+   
+   Invariant: setelah setiap prefiks, $r$ adalah sisa nilai binernya. Basis epsilon nilai nol. Menambahkan bit $a$ mengganti nilai menjadi $2v+a$, persis transisi. Maka penerimaan tepat untuk kelipatan lima.
+5. $R=0^*10^*100^*$. Pembacaan: blok nol sebelum satu pertama, blok nol di antara kedua satu, lalu kedua satu diikuti setidaknya satu nol (simbol nol literal sebelum $0^*$). Setiap kata dalam ekspresi memiliki tepat dua satu dan berakhir nol. Sebaliknya, setiap kata dengan tepat dua satu dan akhir nol dapat dipartisi menjadi tiga blok nol dengan blok terakhir nonkosong, jadi masuk ekspresi.
+6. Invariant produk menyatakan keadaan akhir $(\delta_1^*(s_1,w),\delta_2^*(s_2,w))$. XOR menerima tepat ketika satu komponen penerima dan lainnya tidak. Ini setara $w\in(L_1\setminus L_2)\cup(L_2\setminus L_1)$. Cari jalur dari keadaan awal produk menuju penerima. Jika ditemukan, label jalur merupakan kata diterima beda simetris dan menjadi saksi. Bila tidak ada keadaan penerima terjangkau, bahasa beda simetris kosong.
+7. Mesin komplemen memakai keadaan dan fungsi transisi sama, jadi setiap kata mencapai keadaan akhir sama. Penerimaan baru $q\in Q\setminus F$ tepat ketika penerimaan lama tidak berlaku. Asumsinya transisi total (semua kata memiliki keadaan akhir) dan komplemen relatif terhadap alfabet yang sama. Tanpa totalitas, jalur hilang dapat tetap menolak setelah pembalikan.
+8. Awal $s$ memiliki epsilon ke $p_0$ dan $q_0$. Cabang pertama: $p_0\xrightarrow{0,1}p_1\xrightarrow{0,1}p_2\xrightarrow1p_3$, dengan loop $0,1$ pada $p_3$ dan penerima $p_3$. Cabang kedua: dari $q_0$ kedua simbol boleh tetap $q_0$; pada satu juga boleh menuju $q_1$. Dari $q_1$, kedua simbol menuju $q_2$ penerima, lalu semua transisi kosong. Penerima $\{p_3,q_2\}$. Cabang pertama menerima jika simbol ketiga dari awal satu. Cabang kedua menerima jika simbol kedua dari akhir satu. Epsilon dari $s$ memungkinkan memilih salah satu; tidak ada hubungan cabang lain.
+9. Untuk mesin yang dibangun pada jawaban 8, $S_0=\{s,p_0,q_0\}$.
+   
+   - Setelah $1$: $\{p_1,q_0,q_1\}$.
+   - Setelah $0$: $\{p_2,q_0,q_2\}$.
+   - Setelah $0$: $\{q_0\}$ (cabang pertama gagal melihat satu sebagai simbol ketiga; cabang $q_2$ tidak punya transisi).
+   - Setelah $1$: $\{q_0,q_1\}$.
+   
+   Himpunan akhir tidak beririsan dengan $\{p_3,q_2\}$, jadi ditolak.
+10. Untuk $k=0$, semua lintasan tanpa konsumsi terdiri dari panah epsilon, sehingga keadaan mungkin persis $E(\{q_0\})$. Misalkan invariant berlaku untuk prefiks panjang $k$. Setiap lintasan dengan label non-epsilon prefiks panjang $k+1$ dapat dipisah pada transisi simbol terakhir: sebelum transisi itu, sumber di $S_k$; setelahnya, hanya epsilon yang tersisa. Maka keadaan akhirnya berada dalam $E(\bigcup_{q\in S_k}\delta(q,a_{k+1}))$. Sebaliknya, setiap keadaan yang diperoleh rumus tersebut mempunyai lintasan dengan menggabungkan lintasan prefiks, transisi satu simbol, dan lintasan epsilon. Jadi kedua himpunan sama. Penutupan epsilon dapat dihitung dengan menandai simpul terjangkau; setiap simpul ditandai paling banyak sekali, dan $Q$ berhingga. Siklus tidak menambah simpul baru setelah seluruh komponennya ditandai.
+
+#### Daftar periksa
+
+- Saya membedakan kata kosong dari bahasa kosong.
+- Saya dapat merancang keadaan sebagai ringkasan informasi dan membuktikan invariant dengan induksi.
+- Saya tidak menganggap memasuki keadaan penerima sebelum input selesai sebagai penerimaan.
+- Saya memahami semantik regex formal dan membedakannya dari fitur regex praktis yang lebih umum.
+- Saya dapat membuat produk untuk operasi Boolean dan melengkapi DFA sebelum mengambil komplemen.
+- Saya memahami penerimaan NFA sebagai keberadaan satu lintasan berhingga yang tepat, bukan peluang acak.
+- Saya dapat menghitung epsilon closure dan memperbarui semua keadaan yang mungkin tanpa terjebak siklus.
+
+### Bab 4.1 B — Konversi automata, batas bahasa reguler, dan minimisasi
+
+**Cakupan:** PCO04.06–10. Prasyarat: alfabet dan bahasa formal, DFA, ekspresi reguler formal, produk mesin, NFA dan penutupan epsilon.
+
+**Sumber:** Michael Sipser, MIT OpenCourseWare 18.404J/6.840J *Theory of Computation*, Fall 2020, [Lecture 2: Nondeterminism, Closure Properties, Regular Expressions → Finite Automata](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/d741901d23b4522588e267177c77d10d_MIT18_404f20_lec2.pdf), hlm. 3–10; [Lecture 3: The Regular Pumping Lemma, Finite Automata → Regular Expressions, CFGs](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/a77711ed3d212bf472f3485883a121e0_MIT18_404f20_lec3.pdf), hlm. 2–10. Materi ekuivalensi residual dan minimisasi DFA adalah perluasan mandiri dengan pembuktian, bukan klaim bahwa ia dibahas dalam slide tersebut. Seluruh contoh dan soal disusun baru.
+
+#### PCO04.06 — Konstruksi himpunan bagian dan kesetaraan NFA–DFA
+
+##### Mengubah pilihan menjadi satu keadaan baru
+
+DFA harus mengetahui dengan pasti satu keadaan berikutnya. NFA dapat mempunyai beberapa kemungkinan lintasan. Tetapi pada akhirnya, jumlah keadaan NFA berhingga.
+
+Gagasan utama: jangan memilih satu cabang NFA. Simpan himpunan dari semua keadaan NFA yang dapat dicapai setelah membaca prefiks.
+
+Konstruksi ini dikenal sebagai *subset construction*, konstruksi himpunan bagian, atau determinisasi. Determinisasi berarti mengubah model menjadi model dengan satu transisi yang ditentukan secara unik bagi setiap keadaan dan simbol.
+
+Jika NFA memiliki $m$ keadaan, terdapat tepat $2^m$ subset dari himpunan keadaannya. Setiap keadaan DFA baru akan berupa salah satu subset tersebut.
+
+##### Teorema kesetaraan
+
+Ambil NFA epsilon $N=(Q,\Sigma,\delta,q_0,F)$. Penutupan epsilon suatu himpunan $S$ dilambangkan $E(S)$.
+
+Definisikan DFA $D=(Q_D,\Sigma,\Delta,s_D,F_D)$:
+
+```math
+Q_D=\mathcal P(Q),\qquad s_D=E(\{q_0\}),
+```
+
+```math
+\Delta(S,a)=E\left(\bigcup_{q\in S}\delta(q,a)\right),
+\qquad
+F_D=\{S\subseteq Q:S\cap F\ne\varnothing\}.
+```
+
+Fungsi $\Delta$ total: untuk setiap $S$ dan $a$, hasilnya subset yang terdefinisi, termasuk himpunan kosong. Jika keadaan DFA $\varnothing$, semua transisi menuju $\varnothing$.
+
+**Invariant.** Setelah DFA membaca kata $w$, keadaan DFA $\Delta^*(s_D,w)$ sama persis dengan kumpulan keadaan NFA yang dapat dicapai melalui lintasan dengan rangkaian simbol konsumsi $w$.
+
+Bukti induksi pada panjang $w$:
+
+- Basis epsilon. NFA mengonsumsi nol simbol sehingga hanya dapat bergerak melalui epsilon. Himpunan kemungkinan tepat $E(\{q_0\})=s_D$.
+- Langkah $wa$. Andaikan semua keadaan mungkin bagi $w$ telah tersimpan di $S$. Lintasan untuk $wa$ mengonsumsi $a$ terakhir dari keadaan di $S$, lalu hanya melalui epsilon. Jadi tujuan akhir tepat $\Delta(S,a)$. Sebaliknya setiap anggota $\Delta(S,a)$ mempunyai lintasan gabungan seperti itu, sehingga tidak ada keadaan palsu yang ditambahkan.
+
+Maka $D$ menerima $w$ jika dan hanya jika subset akhirnya beririsan $F$, yaitu jika dan hanya jika NFA memiliki lintasan menerima. Jadi
+
+```math
+L(D)=L(N).
+```
+
+Sebaliknya, setiap DFA menjadi NFA jika setiap transisinya dianggap subset singleton dan semua transisi epsilon kosong. Kedua model memiliki kemampuan mengenali bahasa yang sama.
+
+##### Contoh determinisasi lengkap
+
+Ambil NFA atas $\{a,b\}$ dengan keadaan $s,p,f$, awal $s$, penerima $f$.
+
+| Keadaan | Epsilon | a | b |
+|---|---|---|---|
+| s | {p} | ∅ | {s} |
+| p | ∅ | {p,f} | ∅ |
+| f | ∅ | ∅ | {f} |
+
+Mulai dari $S=E(\{s\})=\{s,p\}$.
+
+Untuk input $a$, dari $s$ tidak ada tujuan, dari $p$ tujuan $\{p,f\}$. Penutupan epsilon tidak menambah apa pun. Maka $\Delta(\{s,p\},a)=\{p,f\}$.
+
+Untuk input $b$, dari $s$ menuju $s$, lalu epsilon ke $p$, jadi $\Delta(\{s,p\},b)=\{s,p\}$.
+
+Lanjutkan hanya dari himpunan yang terjangkau:
+
+| Nama | Subset | a | b | Penerima? |
+|---|---|---|---|---|
+| A (awal) | {s,p} | B | A | Tidak |
+| B | {p,f} | B | C | Ya |
+| C | {f} | D | C | Ya |
+| D | ∅ | D | D | Tidak |
+
+Setelah tidak ada nama keadaan baru, konstruksi selesai. Empat keadaan terjangkau, walaupun himpunan kuasa awal berisi delapan subset.
+
+Uji kata $baab$: jalur $A\to A\to B\to B\to C$, diterima. Uji $babaa$: $A\to A\to B\to C\to D\to D$, ditolak.
+
+Bahasa sebenarnya $b^*aa^*b^*$. Baca $b$ nol atau lebih kali di $s$, berpindah epsilon ke $p$, baca setidaknya satu $a$ untuk mencapai $f$ (mungkin membaca beberapa $a$ di $p$ sebelum itu), lalu baca $b$ nol atau lebih di $f$. Tidak ada perpindahan kembali dari $f$ ke $p$. Jadi kata yang sudah mulai blok $b$ terakhir tidak boleh memiliki $a$ baru.
+
+##### Mengapa jumlah keadaan dapat tumbuh eksponensial?
+
+Batas $2^m$ adalah batas atas, bukan prediksi jumlah keadaan yang pasti dicapai.
+
+Ada keluarga bahasa yang memang memerlukan sangat banyak keadaan DFA. Misalnya, kata biner dengan simbol ke-$k$ dari akhir sama dengan satu. NFA dapat menebak angka satu yang menjadi posisi penting dan kemudian membaca tepat $k-1$ simbol tersisa. Dengan keadaan awal yang terus membaca serta rantai $k$ keadaan berikut, cukup $k+1$ keadaan.
+
+Mengapa DFA membutuhkan sedikitnya $2^k$ keadaan? Perhatikan seluruh $2^k$ kata panjang $k$. Jika $u$ dan $v$ berbeda pada posisi $j$ (dihitung dari kiri, $1\le j\le k$), tambahkan sufiks $0^{j-1}$. Panjang total menjadi $k+j-1$; posisi ke-$k$ dari akhir adalah posisi $j$ pada kata awal. Maka tepat satu dari $u0^{j-1}$ dan $v0^{j-1}$ diterima.
+
+Jika DFA berada di keadaan sama sesudah $u$ dan $v$, ia harus memberikan hasil akhir sama ketika dibaca sufiks sama. Kontradiksi. Jadi seluruh $2^k$ kata panjang $k$ harus membawa ke keadaan berbeda.
+
+Ini bukan berarti NFA lebih kuat dalam jenis bahasa yang dikenali. Ia dapat lebih ringkas dalam jumlah keadaan.
+
+#### PCO04.07 — Ketertutupan dan konstruksi ekspresi reguler ke NFA
+
+##### Memecahkan masalah titik pembagian
+
+Pada konkatenasi bahasa $AB$, sebuah kata $w$ diterima bila ada pembagian $w=uv$ dengan $u\in A,v\in B$.
+
+Kita tidak tahu di awal di mana pembagian yang benar. NFA dapat membuat pilihan tanpa harus menetapkan satu titik yang pasti sebelum seluruh kata diketahui.
+
+Ambil dua NFA dengan himpunan keadaan saling lepas (jika perlu, beri nama baru). Awal mesin pertama menjadi awal mesin gabungan. Tambahkan panah epsilon dari setiap keadaan penerima mesin pertama menuju keadaan awal mesin kedua. Hanya keadaan penerima mesin kedua menjadi penerima mesin gabungan.
+
+**Bukti.** Jika $w=uv$ dengan $u\in A,v\in B$, ikuti lintasan penerima pertama untuk $u$, ambil panah epsilon ke mesin kedua, dan ikuti lintasan penerima kedua untuk $v$. Maka gabungan menerima $w$.
+
+Sebaliknya, setiap lintasan menerima gabungan harus melewati salah satu panah baru untuk memasuki mesin kedua; tidak ada panah kembali ke mesin pertama. Pecah lintasan pada perpindahan itu. Bagian pertama mengonsumsi $u$ dan berakhir di penerima mesin pertama, bagian kedua mengonsumsi $v$ dan berakhir di penerima mesin kedua. Jadi $w=uv\in AB$.
+
+Pembagian memungkinkan $u$ atau $v$ kosong apabila mesin terkait menerima epsilon.
+
+##### Union
+
+Tambahkan keadaan awal baru $s$ dengan panah epsilon menuju masing-masing awal kedua NFA, dan gunakan gabungan kedua himpunan penerima. Tidak ada perpindahan silang. Setiap lintasan menerima memilih salah satu mesin, sehingga bahasa hasil $A\cup B$.
+
+Meskipun union bisa dibangun langsung melalui produk DFA, konstruksi NFA ini sering menggunakan lebih sedikit keadaan.
+
+##### Star
+
+Untuk NFA $N$ dengan awal $q_0$ dan penerima $F$, tambahkan awal baru $s$ yang juga penerima, panah epsilon $s\to q_0$, dan panah epsilon dari setiap $f\in F$ kembali ke $q_0$. Pertahankan semua penerima lama.
+
+Mengapa awal baru harus penerima? Karena nol kali pemilihan faktor menghasilkan epsilon, terlepas dari apakah bahasa asal menerima epsilon.
+
+**Bukti.** Jika $w=u_1u_2\cdots u_k$ dengan setiap $u_i\in A$, untuk $k=0$ gunakan lintasan panjang nol pada $s$. Untuk $k>0$, masuk ke mesin lama dan ikuti lintasan menerima $u_1$, lalu jika masih ada faktor, ambil epsilon kembali awal, dan seterusnya sampai menerima $u_k$.
+
+Sebaliknya, jika lintasan menerima berhenti di $s$, ia mengonsumsi nol simbol (tidak ada panah menuju $s$ dari mesin lama). Jika berhenti pada penerima lama, pecah lintasan pada penggunaan panah epsilon tambahan yang kembali ke awal lama. Setiap potongan dimulai pada $q_0$ dan berakhir di penerima lama, jadi label konsumsi setiap potongan merupakan anggota $A$. Gabungan potongan berada di $A^*$.
+
+Bila bahasa asal memuat epsilon dan muncul siklus epsilon, pemompaan siklus tidak menciptakan masalah: definisi menerima mensyaratkan adanya lintasan berhingga. Setiap lintasan berhingga mengandung sejumlah berhingga potongan.
+
+##### Contoh konstruksi regex secara struktural
+
+Bentuk ekspresi reguler dasar terdiri dari $\varnothing,\varepsilon$, simbol alfabet, union, konkatenasi dan star.
+
+Untuk setiap kasus dasar, buat NFA dua keadaan $s,f$ dengan awal $s$, penerima $f$:
+
+- Untuk $\varnothing$, tidak ada panah dari $s$ menuju $f$.
+- Untuk $\varepsilon$, ada panah epsilon dari $s$ menuju $f$.
+- Untuk simbol $a$, ada panah berlabel $a$ dari $s$ menuju $f$.
+
+Bagi ekspresi gabungan, gunakan konstruksi union, konkatenasi, star tadi pada komponen yang keadaannya diberi nama lepas.
+
+Pembuktian induksi struktural: untuk kasus dasar, bahasa mesin tepat mengikuti makna definisi. Untuk ekspresi yang dibentuk oleh operasi, hipotesis induksi menyediakan NFA yang benar untuk setiap subekspresi. Konstruksi operasi telah dibuktikan menjaga bahasa sesuai semantik ekspresi. Maka setiap regex mempunyai NFA yang setara.
+
+Dari determinisasi, setiap regex menyatakan bahasa reguler.
+
+**Contoh.** Buat NFA bagi $(a\mid b)c^*$.
+
+Pecahan pertama $a\mid b$ dapat direpresentasikan dengan awal $s$, penerima $p$, dua panah dari $s$ ke $p$ berlabel $a$ dan $b$. Pecahan kedua $c^*$ dapat berupa satu keadaan $r$ yang awal sekaligus penerima dengan loop $c$.
+
+Gabungkan melalui epsilon $p\to r$, lalu jadikan hanya $r$ penerima. Tabel:
+
+| Keadaan | ε | a | b | c |
+|---|---|---|---|---|
+| s (awal) | ∅ | {p} | {p} | ∅ |
+| p | {r} | ∅ | ∅ | ∅ |
+| r (penerima) | ∅ | ∅ | ∅ | {r} |
+
+Kata $a$ diterima karena setelah $a$ dapat mengambil epsilon menuju $r$; kata $bc^3$ diterima; kata $c$ ditolak karena dari awal tidak ada jalur membaca $c$.
+
+Ini versi yang disederhanakan dari konstruksi struktural. Penyederhanaan boleh dilakukan hanya setelah bahasa tetap terjamin.
+
+##### Ketertutupan bahasa reguler
+
+Dengan definisi bahasa reguler sebagai bahasa DFA:
+
+1. Jika $A,B$ reguler, keduanya memiliki DFA.
+2. Setiap DFA merupakan NFA khusus.
+3. Konstruksi di atas menghasilkan NFA untuk $A\cup B$, $AB$, $A^*$.
+4. Determinisasi memberi DFA untuk setiap bahasa hasil.
+
+Maka kelas bahasa reguler tertutup terhadap union, konkatenasi dan star. Bersama komplemen dan irisan dari produk, ini memberi alat untuk merancang mesin dan membuktikan sifat bahasa.
+
+Jangan menganggap argumen serupa otomatis berlaku untuk operasi yang belum dibuktikan. Kita perlu konstruksi atau teorema untuk setiap operasi yang hendak diklaim menjaga kelas.
+
+#### PCO04.08 — GNFA dan eliminasi keadaan
+
+##### Mengubah mesin kembali menjadi deskripsi pola
+
+Kita telah mengetahui arah regex menuju NFA lalu DFA. Sekarang kita buktikan arah sebaliknya.
+
+GNFA adalah *generalized nondeterministic finite automaton*, automaton berhingga nondeterministik yang diperumum. Transisinya dilabeli ekspresi reguler, bukan hanya satu simbol atau epsilon. Sebuah panah dengan label $R$ dapat mengonsumsi sembarang satu kata dari $\mathcal L(R)$.
+
+Kata *generalisasi* berarti memperluas definisi agar mencakup objek lebih umum. GNFA tidak menambah jenis bahasa yang dapat dinyatakan; label regex memberi cara menggabungkan banyak lintasan menjadi satu panah.
+
+Kita gunakan GNFA bentuk khusus:
+
+- Ada keadaan awal baru $s$ tanpa panah masuk.
+- Ada keadaan penerima tunggal baru $f$ tanpa panah keluar.
+- Untuk setiap pasangan keadaan yang diizinkan, tersedia satu label regex; jika tidak ada lintasan satu transisi antara pasangan itu, labelnya $\varnothing$.
+- Label paralel digabung dengan union.
+
+##### Mengubah DFA/NFA menjadi GNFA
+
+Tambahkan awal baru $s$ dengan panah epsilon menuju awal lama. Tambahkan penerima baru $f$ dengan panah epsilon dari setiap penerima lama. Semua keadaan lama kini bukan penerima.
+
+Perlakukan setiap panah simbol sebagai regex simbol dan setiap epsilon sebagai regex epsilon. Gabungkan panah paralel dengan union. Panah tidak ada dianggap label $\varnothing$, bukan $\varepsilon$.
+
+Mengapa kedua simbol berbeda? Label epsilon berarti dapat berpindah dan mengonsumsi kata kosong. Label kosong berarti tidak ada kata yang dapat mengizinkan perpindahan.
+
+Konstruksi ini mempertahankan bahasa: lintasan menerima asli dapat dibungkus dengan dua panah epsilon baru, dan setiap lintasan menerima GNFA melalui $f$ berasal dari lintasan asli yang berhenti pada penerima lama.
+
+##### Rumus eliminasi
+
+Misalkan kita ingin menghapus keadaan internal $r$ (bukan $s$ atau $f$). Sebelum dihapus, terdapat label $R_{ij}$, $R_{ir}$, $R_{rr}$ dan $R_{rj}$.
+
+Perbarui label dari $i$ ke $j$, bagi semua $i,j$ yang tersisa:
+
+```math
+R'_{ij}=R_{ij}\mid R_{ir}(R_{rr})^*R_{rj}.
+```
+
+Penafsiran: jalur dari $i$ ke $j$ bisa menghindari $r$ dan memakai panah lama, atau masuk $r$, melakukan nol atau lebih loop di $r$, lalu keluar ke $j$.
+
+**Invariant eliminasi.** Sesudah menghapus himpunan keadaan internal $K$, bahasa label $R_{ij}$ adalah himpunan kata yang dikonsumsi oleh lintasan berhingga dari $i$ ke $j$ dengan setidaknya satu sisi, semua keadaan internal lintasan berada di $K$. Di sini $i,j$ sendiri belum dihapus. Untuk $i=j$, yang dihitung tetap lintasan dengan setidaknya satu sisi; lintasan tanpa sisi ditangani oleh operasi star ketika dibutuhkan.
+
+Basis $K=\varnothing$: lintasan yang tidak mempunyai keadaan internal adalah satu panah dari $i$ ke $j$, dengan label yang sudah ditetapkan.
+
+Langkah menghapus $r$: lintasan yang keadaan internalnya berada di $K\cup\{r\}$ memiliki dua kemungkinan.
+
+- Tidak mengunjungi $r$, maka kata berada di label lama $R_{ij}$.
+- Mengunjungi $r$. Pisahkan lintasan pada kemunculan pertama dan terakhir $r$, dan pada setiap kemunculan $r$ di antaranya. Bagian sebelum $r$ pertama memiliki kata pada $R_{ir}$, setiap bagian antar kemunculan $r$ pada $R_{rr}$, dan bagian akhir pada $R_{rj}$. Maka kata berada di $R_{ir}(R_{rr})^*R_{rj}$.
+
+Sebaliknya, setiap konkatenasi dari label-label ini dapat diwujudkan dengan menggabungkan lintasan yang dijamin invariant lama. Jadi tidak ada kata palsu dan tidak ada kata yang hilang. Perbarui seluruh label menggunakan nilai **sebelum** penghapusan $r$, bukan mencampur label lama dan yang baru saja diubah.
+
+Setelah semua keadaan internal dihapus, hanya $s,f$ tersisa. Karena tidak ada panah masuk ke $s$ dan tidak ada panah keluar dari $f$, seluruh lintasan dari awal ke penerima sekarang diringkas oleh satu label $R_{sf}$.
+
+Maka setiap bahasa DFA mempunyai ekspresi reguler yang setara.
+
+##### Contoh eliminasi dua keadaan
+
+Ambil DFA untuk kata atas $\{a,b\}$ dengan jumlah $a$ genap. Keadaan $E,O$, awal dan penerima $E$, setiap $b$ loop, setiap $a$ menukar $E$ dan $O$.
+
+Tambahkan $s\xrightarrow{\varepsilon}E$ dan $E\xrightarrow{\varepsilon}f$.
+
+Eliminasi $O$ terlebih dahulu. Label loop pada $E$ semula $b$:
+
+```math
+R'_{EE}=b\mid ab^*a.
+```
+
+Alasannya: tetap di $E$ dengan $b$, atau pergi ke $O$ melalui $a$, membaca nol atau lebih $b$, lalu kembali ke $E$ melalui $a$.
+
+Label $s\to E$ tetap epsilon dan $E\to f$ tetap epsilon. Eliminasi $E$:
+
+```math
+R_{sf}=\varnothing\mid\varepsilon(b\mid ab^*a)^*\varepsilon
+=(b\mid ab^*a)^*.
+```
+
+Ekspresi menyatakan kata dengan jumlah $a$ genap, sesuai mesin awal.
+
+Jika urutan eliminasi berbeda, ekspresi yang dihasilkan dapat berbeda bentuk atau ukuran, tetapi invariant menjamin bahasa sama.
+
+##### Kesetaraan tiga representasi
+
+Kita telah membuktikan sirkuit konstruksi:
+
+```math
+\text{regex}\longrightarrow\text{NFA}
+\longrightarrow\text{DFA}
+\longrightarrow\text{GNFA}\longrightarrow\text{regex}.
+```
+
+Ketiga model awal mendefinisikan kelas bahasa reguler yang sama. Namun cara memecahkan tugas dapat berbeda: regex nyaman untuk pola, DFA untuk keputusan deterministik per simbol, NFA untuk konstruksi fleksibel.
+
+Kesetaraan daya ekspresi tidak berarti ukuran atau biaya komputasi representasi selalu sama.
+
+#### PCO04.09 — Lemma pemompaan dan bukti ketidakregularan
+
+##### Mengapa kita perlu bukti negatif?
+
+Untuk membuktikan bahasa reguler, cukup menyediakan DFA yang tepat. Tetapi jika kita mencoba beberapa DFA dan gagal, kegagalan desain tidak membuktikan tidak ada DFA yang mungkin.
+
+Kita membutuhkan sifat yang wajib dimiliki seluruh bahasa reguler.
+
+Lemma (Yunani *lēmma*, sesuatu yang diambil sebagai bantuan) adalah hasil yang digunakan dalam pembuktian hasil lain. *Pumping* atau pemompaan berarti mengulang suatu bagian kata.
+
+##### Lemma pemompaan reguler
+
+Jika $L$ reguler, terdapat bilangan bulat $p\ge1$ sehingga untuk setiap $w\in L$ dengan $|w|\ge p$, terdapat kata $x,y,z$ yang memenuhi
+
+```math
+w=xyz,\qquad |xy|\le p,\qquad |y|\ge1,
+\qquad xy^iz\in L\quad\text{untuk semua }i\ge0.
+```
+
+Notasi pangkat $y^i$ adalah pengulangan kata, termasuk $y^0=\varepsilon$.
+
+**Urutan kuantor penting.**
+
+1. Ada $p$ yang bergantung pada bahasa/mesin.
+2. Untuk **setiap** kata panjang yang memenuhi syarat, ada sedikitnya satu pemisahan yang baik.
+3. Untuk pemisahan tersebut, semua jumlah pengulangan $i$ berhasil.
+
+Tidak dikatakan bahwa setiap pemisahan berhasil.
+
+##### Pembuktian dari prinsip rumah merpati
+
+Ambil DFA yang mengenali $L$ dengan $p$ keadaan. Untuk kata $w$ sepanjang paling sedikit $p$, lihat $p+1$ keadaan pada lintasan setelah membaca panjang prefiks $0,1,\ldots,p$.
+
+Karena hanya ada $p$ keadaan, dua keadaan sama. Pilih indeks $j<k\le p$ dengan $q_j=q_k$.
+
+Pecah kata menjadi $x$ (prefiks panjang $j$), $y$ (bagian posisi $j+1$ sampai $k$), dan $z$ sisa. Karena $k>j$, $y$ tidak kosong, dan $|xy|=k\le p$.
+
+Lintasan membaca $y$ membawa mesin dari $q_j$ kembali ke $q_j$. Menghapus loop itu atau mengulangnya berapa pun kali tetap membuat mesin berada pada $q_j$ sebelum membaca $z$. Karena kata asli diterima, membaca $z$ dari keadaan itu mengarah ke keadaan penerima.
+
+Maka setiap $xy^iz$ diterima. Lemma terbukti.
+
+##### Negasi yang benar
+
+Untuk membuktikan bahasa tidak reguler dengan lemma, kita menunjukkan tidak ada $p$ yang dapat memenuhi sifat pemompaan.
+
+Secara logis, syarat yang perlu kita buktikan:
+
+- Untuk setiap $p\ge1$, pilih satu kata $w\in L$ dengan $|w|\ge p$.
+- Untuk **setiap** pemisahan $w=xyz$ yang memenuhi $|xy|\le p$, $|y|\ge1$,
+- temukan $i\ge0$ (boleh bergantung pemisahan) sehingga $xy^iz\notin L$.
+
+Ini seperti permainan kuantor. Kita tidak boleh memilih satu pemisahan yang mudah rusak, karena lemma hanya menjamin ada satu pemisahan yang baik.
+
+##### Contoh terstruktur: panjang dua blok sama
+
+Bahasa
+
+```math
+L=\{a^nb^n:n\ge0\}
+```
+
+tidak reguler.
+
+Andaikan reguler dan ambil $p$ dari lemma. Pilih $w=a^pb^p$. Kata ini anggota $L$ dan panjang $2p$.
+
+Untuk pemisahan sah apa pun $w=xyz$ dengan $|xy|\le p$, seluruh $y$ terletak dalam blok $a$ pertama. Karena $|y|\ge1$, $y=a^r$ dengan $1\le r\le p$.
+
+Ambil $i=0$. Maka $xy^0z=a^{p-r}b^p$, yang mempunyai jumlah $a$ lebih sedikit daripada jumlah $b$, jadi bukan anggota $L$.
+
+Ini berlaku untuk setiap pemisahan sah. Kontradiksi dengan lemma. Jadi $L$ tidak reguler.
+
+##### Contoh: jarak antarpangkat kuadrat
+
+Bahasa unary
+
+```math
+S=\{a^{n^2}:n\ge0\}
+```
+
+tidak reguler.
+
+Andaikan reguler dengan panjang pemompaan $p$. Ambil $w=a^{p^2}$, sebuah anggota panjang paling sedikit $p$. Pada setiap pemisahan sah, $y=a^r$ dengan $1\le r\le p$.
+
+Pompa $i=2$, sehingga panjang baru $p^2+r$. Namun
+
+```math
+p^2<p^2+r\le p^2+p<(p+1)^2.
+```
+
+Tidak ada bilangan kuadrat sempurna di antara dua kuadrat berurutan tersebut. Jadi kata hasil bukan anggota $S$.
+
+Contoh ini menunjukkan pumping dapat membuktikan batas pola panjang unary, tidak hanya pola dua simbol.
+
+##### Menggunakan ketertutupan
+
+Bahasa semua kata biner dengan jumlah nol sama dengan jumlah satu tidak reguler. Kita dapat membantu bukti dengan irisan.
+
+Andaikan $B$ reguler. Bahasa $0^*1^*$ reguler karena dinyatakan regex. Maka $B\cap 0^*1^*$ reguler oleh ketertutupan irisan.
+
+Tetapi irisan itu tepat $\{0^n1^n:n\ge0\}$, yang baru dibuktikan tidak reguler (hanya mengganti alfabet $a,b$). Kontradiksi.
+
+Strategi: gunakan operasi yang terbukti menjaga kelas untuk menyaring bahasa menuju sebuah bahasa tidak reguler yang telah diketahui.
+
+##### Bukan karakterisasi dua arah
+
+Lemma pemompaan adalah sifat perlu bagi bahasa reguler. Kebalikannya tidak benar: ada bahasa tidak reguler yang memenuhi sifat pemompaan.
+
+Contoh yang dapat diperiksa:
+
+```math
+L=\{a^ib^jc^k:i,j,k\ge0,\ i=0\text{ atau }j=k\}.
+```
+
+Bahasa ini tidak reguler. Irisan dengan $ab^*c^*$ adalah $\{ab^nc^n:n\ge0\}$. Jika terdapat DFA untuk irisan itu, mulai mesin dari keadaan yang dicapai setelah membaca huruf $a$ dan batasi alfabet menjadi $\{b,c\}$; mesin tersebut akan mengenali $\{b^nc^n:n\ge0\}$, tidak mungkin.
+
+Tetapi $L$ memenuhi sifat pemompaan dengan $p=1$:
+
+- Jika kata dimulai $a$, maka $i\ge1,j=k$. Ambil $y$ simbol $a$ pertama. Semua pemompaan mempertahankan $j=k$; bahkan jika seluruh $a$ hilang, syarat $i=0$ mengizinkan.
+- Jika kata tidak dimulai $a$, maka $i=0$. Ambil simbol pertama yang ada (karena panjang minimal satu); ia $b$ atau $c$. Mengulang atau menghapus simbol itu mempertahankan bentuk $b^jc^k$ dan $i=0$.
+
+Jadi pemisahan baik tersedia bagi setiap kata nonkosong; semua pengulangan mempertahankan keanggotaan. Namun bahasa tetap tidak reguler.
+
+Kesimpulan epistemologis: lolos dari satu pengujian yang diperlukan belum membuktikan objek memenuhi seluruh definisi. Lemma pemompaan dapat membuktikan ketidakregularan saat dilanggar, bukan regularitas ketika berhasil.
+
+#### PCO04.10 — Ekuivalensi keadaan dan minimisasi DFA
+
+Bagian ini adalah pengayaan dengan pembuktian mandiri. Kita mencari representasi DFA yang tidak menyimpan perbedaan keadaan yang tidak relevan terhadap keputusan mendatang.
+
+##### Kesetaraan keadaan
+
+Untuk DFA total $M=(Q,\Sigma,\delta,q_0,F)$, dua keadaan $p,q$ ekuivalen jika untuk setiap sufiks $w$,
+
+```math
+\delta^*(p,w)\in F
+\quad\Longleftrightarrow\quad
+\delta^*(q,w)\in F.
+```
+
+Tulis $p\sim q$.
+
+Dengan kata lain, kedua keadaan memberi keputusan akhir sama untuk setiap masukan lanjutan yang mungkin. Istilah ekuivalensi berasal dari Latin *aequivalere*, bernilai sama. Di sini "sama" berarti perilaku penerimaan masa depan sama, bukan nomor keadaan sama.
+
+Sifat refleksif, simetris, transitif mengikuti kesamaan semua hasil Boolean, sehingga $\sim$ merupakan relasi ekuivalensi.
+
+Jika $p\sim q$, maka untuk setiap simbol $a$, $\delta(p,a)\sim\delta(q,a)$. Buktinya untuk sufiks $w$:
+
+```math
+\delta^*(\delta(p,a),w)=\delta^*(p,aw).
+```
+
+Karena $p\sim q$, penerimaan ruas kanan sama dengan penerimaan $\delta^*(q,aw)=\delta^*(\delta(q,a),w)$. Maka keadaan tujuan ekuivalen.
+
+Selain itu $p\sim q$ mengharuskan keduanya sama-sama penerima atau sama-sama bukan penerima, dari sufiks $\varepsilon$.
+
+##### DFA quotient
+
+Hapus dulu keadaan tak terjangkau. Lalu bentuk keadaan baru dari kelas ekuivalensi $[p]$.
+
+Definisikan transisi baru
+
+```math
+\widehat\delta([p],a)=[\delta(p,a)].
+```
+
+Definisi ini sah karena jika wakil $p$ diganti $q$ ekuivalen, tujuan mereka berada di kelas sama. Keadaan awal $[q_0]$, penerima semua kelas yang anggotanya penerima.
+
+Induksi menunjukkan setelah kata $w$, keadaan quotient tepat kelas keadaan mesin asli setelah $w$. Karena kelas tidak mencampur penerima dengan penolak, bahasa tetap sama.
+
+##### Algoritma refinement partisi
+
+*Partisi* ialah pemecahan suatu himpunan menjadi blok-blok tidak kosong, saling lepas, yang union-nya seluruh himpunan. *Refinement* berarti memperhalus partisi dengan memecah blok menjadi blok lebih kecil tanpa menggabungkan blok terpisah.
+
+Mulai dengan partisi berdasarkan penerimaan: $F$ dan $Q\setminus F$, buang blok kosong. Ini memisahkan keadaan yang dapat dibedakan oleh kata kosong.
+
+Pada setiap langkah, dua keadaan dalam blok sama harus dipisahkan jika untuk suatu simbol, tujuan mereka berada di blok berbeda pada partisi langkah sebelumnya.
+
+Ulangi hingga partisi tidak berubah. Proses berhenti: setiap perubahan menambah jumlah blok dan jumlah blok paling banyak jumlah keadaan.
+
+Bukti kebenaran melalui relasi $\sim_k$: dua keadaan tidak dapat dibedakan oleh sufiks panjang paling banyak $k$.
+
+- $\sim_0$ tepat pembagian berdasarkan status penerima karena satu-satunya kata panjang nol epsilon.
+- $\sim_{k+1}$ berlaku tepat ketika keduanya $\sim_k$ dan setiap pasangan tujuan untuk simbol sama berada dalam $\sim_k$. Sufiks panjang paling banyak $k+1$ berupa epsilon atau sebuah simbol diikuti sufiks panjang paling banyak $k$.
+
+Maka partisi pada langkah ke-$k$ adalah kelas $\sim_k$. Jika satu langkah tidak mengubah partisi, aturan yang sama tidak akan mengubahnya pada langkah berikut; induksi memberi semua relasi $\sim_j$ selanjutnya sama. Setiap kata berhingga mempunyai panjang tertentu, sehingga partisi stabil adalah kelas $\sim$.
+
+##### Contoh minimisasi lengkap
+
+Ambil DFA berikut atas $\{0,1\}$:
+
+| Keadaan | 0 | 1 | Penerima? |
+|---|---|---|---|
+| A (awal) | B | C | Tidak |
+| B | B | D | Tidak |
+| C | B | C | Ya |
+| D | B | D | Ya |
+| U | U | U | Tidak |
+
+Keadaan $U$ tidak terjangkau dari $A$, jadi hapus.
+
+Partisi awal $\{\{A,B\},\{C,D\}\}$. Dalam blok $A,B$, keduanya pada input nol menuju blok $\{A,B\}$ dan pada satu menuju $\{C,D\}$. Dalam blok $C,D$, nol menuju blok bukan penerima, satu menuju blok penerima. Tidak ada pemisahan lagi.
+
+Hasil quotient:
+
+| Kelas | 0 | 1 | Penerima? |
+|---|---|---|---|
+| N={A,B} (awal) | N | Y | Tidak |
+| Y={C,D} | N | Y | Ya |
+
+Bahasanya semua kata yang berakhir satu. Dua keadaan memang perlu, sebab kata epsilon ditolak dan kata $1$ diterima. DFA satu keadaan memiliki hasil sama untuk semua kata (keadaan tidak pernah berubah), sehingga mustahil.
+
+##### Minimalitas melalui kata pembeda
+
+Mengapa quotient selalu minimal, bukan hanya lebih kecil?
+
+Untuk setiap dua kelas berbeda $[p]\ne[q]$, dari definisi ekuivalensi terdapat suatu sufiks $w$ yang membuat penerimaan dari $p$ dan $q$ berbeda. Karena semua keadaan quotient terjangkau, pilih prefiks $u_p,u_q$ yang membawa dari awal ke masing-masing kelas.
+
+Jika mesin DFA lain yang mengenali bahasa sama membawa $u_p$ dan $u_q$ ke keadaan sama, maka melanjutkan sufiks $w$ memberi hasil sama. Namun pada mesin quotient hasilnya berbeda, berarti bahasa sama tidak mungkin.
+
+Maka setiap kelas berbeda membutuhkan keadaan berbeda di mesin mana pun yang mengenali bahasa ini. Jadi quotient memiliki jumlah keadaan terkecil.
+
+##### Residual bahasa dan keunikan minimal
+
+Untuk bahasa $L$, definisikan residual oleh prefiks $u$:
+
+```math
+u^{-1}L=\{v\in\Sigma^*:uv\in L\}.
+```
+
+Notasi invers di sini bukan membalik kata secara fisik; ia menyatakan himpunan kelanjutan yang membuat prefiks $u$ diterima.
+
+Dua prefiks $u,v$ ekuivalen bila residualnya sama, yaitu apabila untuk setiap kelanjutan $w$, $uw\in L$ tepat ketika $vw\in L$.
+
+Jika $L$ reguler, residual prefiks hanya bergantung pada keadaan DFA setelah prefiks. Ada berhingga banyak residual.
+
+Sebaliknya, jika hanya ada berhingga banyak residual, buat DFA dengan keadaan residual $u^{-1}L$; awal $\varepsilon^{-1}L=L$; penerima residual yang mengandung epsilon; transisi pada $a$ menuju $(ua)^{-1}L$. Definisi transisi sah: jika residual $u,v$ sama, maka untuk setiap $w$, $uaw\in L$ tepat ketika $vaw\in L$, sehingga residual $ua,va$ sama. Induksi memberi keadaan setelah membaca $u$ adalah residual $u^{-1}L$, dan penerimaan ekuivalen $\varepsilon\in u^{-1}L$, yakni $u\in L$.
+
+Ini bentuk teorema Myhill–Nerode: bahasa reguler tepat ketika jumlah residual berbeda berhingga. Nama ini menghormati John Myhill dan Anil Nerode.
+
+Setiap DFA minimal memiliki satu keadaan untuk setiap residual yang terjangkau. Karena transisi dan status penerima ditentukan oleh residual, dua DFA minimal untuk bahasa sama isomorfik (sama strukturnya hingga penamaan ulang keadaan).
+
+**Contoh bukti negatif dengan residual.** Untuk $L=\{a^nb^n:n\ge0\}$, prefiks $a^i$ dan $a^j$ berbeda residual bila $i\ne j$: kelanjutan $b^i$ membuat $a^ib^i\in L$, tetapi $a^jb^i\notin L$. Jadi residual tak hingga, sehingga bahasa tidak reguler. Ini bukti lain selain lemma pemompaan.
+
+**Peta sumber.** Lecture 2 hlm. 3–6 mendasari subset dan epsilon, hlm. 7–10 ketertutupan serta regex→NFA. Lecture 3 hlm. 2–5 GNFA dan penghapusan keadaan, hlm. 6–10 pumping lemma dan aplikasi dengan closure. PCO04.10 bukan perluasan klaim sumber; ia adalah pembuktian aljabar/graf mandiri untuk memberi dasar minimisasi dan bukti negatif alternatif.
+
+#### Latihan bertahap
+
+##### A — Determinisasi (1–10)
+
+1. Sebuah NFA mempunyai lima keadaan. Berapa batas atas jumlah keadaan DFA hasil subset?
+2. Mengapa subset kosong harus memiliki transisi yang terdefinisi untuk setiap simbol?
+3. NFA mempunyai keadaan $s,p,f$; epsilon $s\to p$, panah $p\xrightarrow{a}f$, tidak ada panah lain. Awal $s$, penerima $f$. Tentukan subset awal.
+4. Determinisasikan NFA soal 3 pada alfabet $\{a,b\}$ dengan daftar hanya keadaan terjangkau.
+5. Pada hasil soal 4, tentukan apakah epsilon, $a$, $aa$, dan $b$ diterima.
+6. NFA tanpa epsilon dengan awal $s$, penerima $f$; untuk simbol satu, $\delta(s,1)=\{s,f\}$; untuk nol, $\delta(s,0)=\{s\}$; semua transisi dari $f$ kosong. Determinisasikan.
+7. Jelaskan bahasa NFA soal 6 melalui invariant DFA.
+8. Jika NFA memiliki satu keadaan awal sekaligus penerima dan panah epsilon loop ke dirinya, tetapi tidak ada transisi simbol atas alfabet $\{a\}$, tentukan DFA hasil.
+9. Buktikan subset yang beririsan dengan penerima asli harus menjadi penerima dalam hasil determinisasi.
+10. Untuk bahasa biner dengan simbol kelima dari akhir satu, berapa keadaan NFA berdasarkan tebakan posisi dan batas bawah DFA berdasarkan kata panjang lima?
+
+##### B — Closure dan regex (11–20)
+
+11. Buat NFA untuk $\{a\}\cup\{bb\}$ dengan awal epsilon ke dua cabang.
+12. Buat NFA untuk $\{a\}\{b\}$ menggunakan panah epsilon antar mesin.
+13. Bangun NFA untuk $\{a\}^*$ dengan konstruksi star (awal baru yang penerima).
+14. Apakah NFA star dari bahasa kosong menerima epsilon? Apakah ia menerima $a$?
+15. Buat regex semua kata yang terdiri dari nol atau lebih salinan blok $ab$ atau $ba$.
+16. Buat NFA langsung bagi regex $(a\mid b)^*c$.
+17. Buat NFA bagi $\varepsilon\mid ab$ dengan dua cabang.
+18. Jelaskan mengapa concatenation memerlukan penerima mesin pertama diubah menjadi nonpenerima dalam konstruksi dua mesin, kecuali ada alasan lain yang dibuktikan.
+19. Buktikan $A^*A^*=A^*$ dari definisi.
+20. Jika $A,B$ reguler, apakah $A^*BC$ pasti reguler jika $C$ reguler? Sebutkan rangkaian ketertutupan.
+
+##### C — GNFA (21–30)
+
+21. Beri makna label $\varnothing$ dan label $\varepsilon$ pada panah GNFA. Mengapa berbeda?
+22. Dua panah paralel dari $i$ ke $j$ berlabel $a$ dan $bb$. Apa label gabungannya?
+23. Jika label $i\to r$ adalah $a$, loop $r\to r$ adalah $b$, dan $r\to j$ adalah $c$, serta label langsung $i\to j$ adalah $\varnothing$, tentukan label baru setelah eliminasi $r$.
+24. Ulangi soal 23 dengan label langsung $d$.
+25. Jika $R_{ir}=\varnothing$, hitung hasil eliminasi pada label $i\to j$.
+26. Jika $R_{rr}=\varnothing$ tetapi kedua label masuk dan keluar adalah $a,b$, hitung kontribusi melalui $r$.
+27. DFA satu keadaan awal/penerima dengan loop $a$ dan $b$. Bentuk GNFA standar lalu eliminasi keadaan lama.
+28. DFA untuk kata atas $\{a\}$ dengan panjang ganjil memiliki keadaan $E,O$, awal $E$, penerima $O$, transisi $a$ menukar keadaan. Beri regex melalui eliminasi $O$ setelah menambah awal/penerima baru.
+29. Mengapa kita tidak boleh menghapus keadaan awal GNFA khusus sebelum menyelesaikan konversi?
+30. Buktikan invariant eliminasi untuk satu keadaan internal tanpa mengasumsikan bahwa lintasan mengunjungi keadaan itu hanya satu kali.
+
+##### D — Pumping lemma (31–40)
+
+31. Nyatakan lemma pemompaan dengan urutan kuantor yang benar.
+32. Untuk DFA dengan tujuh keadaan, mengapa melihat delapan prefiks dari kata panjang minimal tujuh cukup menemukan pengulangan keadaan?
+33. Buktikan $\{0^n1^{2n}:n\ge0\}$ tidak reguler.
+34. Buktikan $\{a^{3n}b^n:n\ge0\}$ tidak reguler.
+35. Buktikan bahasa unary $\{a^{n^3}:n\ge0\}$ tidak reguler.
+36. Untuk bahasa $\{a^nb^n:n\ge0\}$ dan $p=4$, pilih kata saksi dan jelaskan seluruh kemungkinan panjang bagian yang dipompa.
+37. Mengapa memilih satu pemisahan yang gagal dipompa tidak cukup membuktikan bahasa tidak reguler?
+38. Buktikan semua kata atas $\{a,b\}$ dengan jumlah $a$ dua kali jumlah $b$ tidak reguler, menggunakan irisan.
+39. Beri contoh bahasa reguler tak hingga dan tunjukkan satu panjang pemompaan yang benar dari DFA.
+40. Pada bahasa pengayaan yang memenuhi pumping namun tidak reguler di pelajaran, jelaskan mengapa kata $a^3b^2c^2$ masih termasuk setelah huruf pertama dipompa nol kali.
+
+##### E — Ekuivalensi dan minimalitas (41–50)
+
+41. Untuk dua keadaan ekuivalen, apa yang dapat dikatakan tentang status penerima keduanya? Bukti dengan sufiks kosong.
+42. Buktikan jika $p\sim q$, maka $\delta(p,a)\sim\delta(q,a)$.
+43. Dalam DFA dengan keadaan $A,B$, awal $A$, penerima $B$, input $0$ tetap, input $1$ menukar, tunjukkan $A,B$ tidak ekuivalen.
+44. Sebuah DFA memiliki keadaan $s,p,q$; semua penerima, seluruh transisi total, semua terjangkau. Berapa keadaan minimal untuk bahasa mesin?
+45. DFA atas $\{a\}$ memiliki keadaan $s,p,q$; awal $s$, penerima $p,q$; transisi $s\to p\to q\to q$. Minimalkan.
+46. Pada soal 45, beri bahasa DFA minimal.
+47. Untuk $L=\{a^nb^n:n\ge0\}$, tunjukkan prefiks $a^2,a^5$ mempunyai residual berbeda.
+48. Untuk bahasa kata biner berakhir nol, tentukan semua residual berbeda dan berapa keadaan minimum.
+49. Jika refinement partisi pada suatu langkah tidak berubah, jelaskan mengapa semua langkah kemudian tidak berubah.
+50. Beri alasan mengapa dua DFA minimal yang sama bahasanya dapat berbeda nama keadaan tetapi tidak berbeda struktur transisi hingga isomorfisme.
+
+#### Pembahasan latihan
+
+##### A
+
+1. $2^5=32$ subset, termasuk himpunan kosong.
+2. DFA membutuhkan fungsi transisi total. Jika tidak ada keadaan NFA yang mungkin, tidak ada lintasan yang dapat dilanjutkan; union atas himpunan kosong kosong dan penutupannya tetap kosong. Jadi semua simbol membawa subset kosong ke dirinya.
+3. $E(\{s\})=\{s,p\}$.
+4. Definisikan $A=\{s,p\}$ (awal), $B=\{f\}$ (penerima), $D=\varnothing$. Tabel:
+   
+   | Keadaan | a | b |
+   |---|---|---|
+   | A | B | D |
+   | B | D | D |
+   | D | D | D |
+   
+   Tidak ada subset terjangkau lain.
+5. Epsilon berakhir $A$, ditolak. $a$ berakhir $B$, diterima. $aa$ dan $b$ berakhir $D$, ditolak.
+6. Awal $A=\{s\}$, penerima $B=\{s,f\}$. Dari kedua subset, nol menuju $A$, satu menuju $B$. Karena $f$ tidak punya transisi keluar, hanya cabang $s$ yang dapat melanjutkan.
+7. Setelah setiap prefiks, $s$ selalu mungkin; $f$ mungkin tepat ketika simbol terakhir satu. Maka bahasa seluruh kata biner berakhir satu, tidak termasuk epsilon.
+8. Subset awal $\{s\}$ penerima; pada $a$ menuju $\varnothing$ penolak; $\varnothing$ loop pada $a$. Bahasa $\{\varepsilon\}$.
+9. Invariant determinisasi menjamin subset akhir persis semua keadaan yang dapat dijangkau NFA setelah konsumsi kata. NFA menerima bila terdapat satu lintasan yang berakhir pada penerima, tepat ketika subset beririsan dengan $F$. Maka aturan penerima diperlukan untuk kesetaraan.
+10. NFA menggunakan enam keadaan: satu awal menebak dan lima keadaan rantai setelah membaca posisi yang ditebak. DFA memerlukan paling sedikit $2^5=32$, karena dua kata berbeda panjang lima dapat dibedakan oleh sufiks nol dengan panjang yang membuat posisi perbedaannya tepat kelima dari akhir.
+
+##### B
+
+11. Awal baru $s$ epsilon ke $p$ dan $q$. Cabang pertama $p\xrightarrow a f_1$. Cabang kedua $q\xrightarrow b r\xrightarrow b f_2$. Penerima $\{f_1,f_2\}$, tidak ada panah lain. Hanya kata $a$ atau $bb$ mencapai penerima.
+12. Mesin pertama $p\xrightarrow a q$, mesin kedua $r\xrightarrow b f$. Tambahkan epsilon $q\to r$. Awal $p$, hanya $f$ penerima. Kata yang diterima persis $ab$.
+13. Awal baru $s$ penerima, epsilon $s\to p$; mesin lama $p\xrightarrow a f$, penerima lama $f$ juga penerima; epsilon $f\to p$. Epsilon atau setiap jumlah salinan $a$ dapat mencapai penerima.
+14. Ya, awal baru menerima tanpa membaca masukan. Tidak, karena tidak ada lintasan penerima yang mengonsumsi anggota bahasa kosong; star-nya hanya epsilon.
+15. $(ab\mid ba)^*$.
+16. Keadaan awal $s$ loop pada $a,b$; panah $c$ menuju $f$ penerima tanpa transisi keluar. Bahasa tepat blok biner huruf $a,b$ diakhiri satu $c$.
+17. Awal $s$ epsilon menuju $f$ penerima untuk cabang kosong dan epsilon ke $p$; cabang kedua $p\xrightarrow a q\xrightarrow b f$. Semua panah lain kosong. Bahasa $\{\varepsilon,ab\}$.
+18. Jika penerima lama tetap penerima, lintasan dapat berhenti setelah kata dari $A$ tanpa membaca kata dari $B$, menghasilkan penerimaan ekstra bila kata itu tidak berada dalam $AB$. Dengan hanya penerima mesin kedua, setiap lintasan menerima harus melewati bagian kedua. Bila $B$ menerima epsilon, pengaruh tersebut sudah ditangani panah epsilon antar mesin dan lintasan menerima kosong di mesin kedua.
+19. Jika $u,v\in A^*$, masing-masing berupa daftar berhingga anggota $A$. Gabungkan kedua daftar, sehingga $uv\in A^*$. Jadi $A^*A^*\subseteq A^*$. Sebaliknya $\varepsilon\in A^*$, maka setiap $w\in A^*$ dapat ditulis $w\varepsilon\in A^*A^*$. Kedua inklusi memberi kesamaan.
+20. Ya. $A^*$ reguler oleh closure star; $A^*B$ reguler oleh closure konkatenasi; lalu $(A^*B)C$ reguler dengan operasi yang sama.
+
+##### C
+
+21. $\varnothing$ tidak menawarkan satu pun kata untuk melewati panah, sehingga setara tidak ada panah. $\varepsilon$ menawarkan tepat kata kosong, sehingga perpindahan sah tanpa mengonsumsi simbol. Makna bahasanya berbeda.
+22. $a\mid bb$.
+23. Dengan formula eliminasi, $\varnothing\mid ab^*c=ab^*c$.
+24. $d\mid ab^*c$.
+25. Kontribusi $\varnothing(R_{rr})^*R_{rj}=\varnothing$, sehingga label tetap $R_{ij}$.
+26. Karena $\varnothing^*=\{\varepsilon\}$ sebagai bahasa, kontribusinya $a\varepsilon b=ab$.
+27. Tambahkan $s\xrightarrow{\varepsilon}q$, $q\xrightarrow{\varepsilon}f$, loop $q\to q$ berlabel $a\mid b$. Eliminasi $q$ memberi $\varepsilon(a\mid b)^*\varepsilon=(a\mid b)^*$.
+28. Tambah $s\xrightarrow{\varepsilon}E$ dan $O\xrightarrow{\varepsilon}f$. Eliminasi $O$; karena tidak ada loop lama $O$, label $E\to E$ menjadi $aa$ lewat $O$, label $E\to f$ menjadi $a$. Eliminasi $E$ memberi $(aa)^*a$, semua kata unary panjang ganjil.
+29. Invariant akhir meringkas lintasan dari awal tetap $s$ ke penerima tetap $f$. Menghapus $s$ akan menghilangkan titik asal untuk bahasa tersebut dan merusak bentuk akhir dua keadaan. Konstruksi menyediakan keadaan internal yang dapat dihapus tanpa mengubah kedua ujung.
+30. Untuk label lama dengan internal dalam $K$, setelah menghapus $r$ setiap lintasan dari $i$ ke $j$ yang menggunakan $r$ dapat dipisah pada semua kemunculan $r$. Potongan masuk berlabel $R_{ir}$, potongan antara kunjungan berlabel $R_{rr}$ dan dapat sebanyak nol atau lebih, potongan keluar $R_{rj}$. Jadi kontribusi $R_{ir}(R_{rr})^*R_{rj}$. Sebaliknya setiap rangkaian kata pada label itu mempunyai lintasan gabungan. Tambahkan label langsung untuk lintasan yang tidak memakai $r$. Kedua arah membuktikan kesetaraan.
+
+##### D
+
+31. Jika $L$ reguler, ada $p\ge1$ sehingga untuk setiap $w\in L$ dengan $|w|\ge p$ terdapat $x,y,z$ dengan $w=xyz$, $|xy|\le p$, $|y|\ge1$ dan untuk setiap $i\ge0$, $xy^iz\in L$.
+32. Prefiks panjang 0 sampai 7 menghasilkan delapan keadaan yang dikunjungi, tetapi hanya ada tujuh keadaan berbeda yang tersedia. Prinsip rumah merpati menjamin dua kunjungan pada keadaan sama. Bagian kata di antaranya tak kosong dan membentuk loop.
+33. Andaikan reguler dengan panjang pemompaan $p$. Pilih $0^p1^{2p}$. Semua pemisahan sah mempunyai $y=0^r$ untuk $r\ge1$ karena $|xy|\le p$. Dengan $i=0$, hasil $0^{p-r}1^{2p}$ tidak memenuhi jumlah satu dua kali jumlah nol. Kontradiksi.
+34. Pilih $w=a^{3p}b^p$. Pemisahan sah memompa $y=a^r$ dengan $1\le r\le p$. Pemompaan nol mengurangi jumlah $a$ tanpa mengubah jumlah $b$, jadi bukan anggota.
+35. Pilih $w=a^{p^3}$. Semua pemisahan sah memiliki $|y|=r$ dengan $1\le r\le p$. Pompa $i=2$ menghasilkan panjang $p^3+r$, yang memenuhi $p^3<p^3+r\le p^3+p<(p+1)^3$. Bukan panjang kubus sempurna.
+36. Pilih $w=aaaabbbb=a^4b^4$. Karena $|xy|\le4$ dan $y$ nonkosong, panjang $y$ mungkin 1,2,3,4; semuanya hanya huruf $a$. Pada semua kemungkinan, $i=0$ merusak kesamaan jumlah simbol.
+37. Lemma hanya menyatakan **ada** satu pemisahan yang baik bagi tiap kata panjang. Satu pemisahan buruk mungkin hidup berdampingan dengan pemisahan baik. Negasinya menuntut semua pemisahan sah dapat dirusak untuk kata saksi tiap $p$.
+38. Andaikan bahasa $L$ reguler. Irisan $L\cap a^*b^*$ adalah $\{a^{2n}b^n:n\ge0\}$. Bahasa $a^*b^*$ reguler, sehingga irisan seharusnya reguler. Namun pumping pada kata $a^{2p}b^p$ menghapus bagian $a$ saja dan merusak perbandingan dua banding satu. Kontradiksi.
+39. $L=a^*$ direalisasikan DFA satu keadaan awal/penerima dengan loop $a$. Panjang pemompaan $p=1$ benar: setiap kata nonkosong memiliki simbol $a$ pertama sebagai $y$, dan seluruh jumlah pengulangan tetap kata atas $a$.
+40. Mengambil $x=\varepsilon$, $y=a$, $z=a^2b^2c^2$, pompa nol menghasilkan $a^2b^2c^2$. Jumlah $b$ dan $c$ masih sama, maka syarat $j=k$ terpenuhi. Bahkan saat jumlah awal $a$ hanya satu, penghapusan menghasilkan $i=0$, yang juga diperbolehkan.
+
+##### E
+
+41. Sufiks $\varepsilon$ tidak mengubah keadaan. Dari ekuivalensi, $p\in F$ jika dan hanya jika $q\in F$.
+42. Untuk setiap sufiks $w$, penerimaan dari $\delta(p,a)$ pada $w$ sama dengan penerimaan dari $p$ pada $aw$. Karena $p\sim q$, hasil sama dengan dari $q$ pada $aw$, lalu sama dengan dari $\delta(q,a)$ pada $w$. Jadi ekuivalen.
+43. Sufiks kosong membedakan $A$ penolak dan $B$ penerima. Tidak perlu menguji kata lain.
+44. Semua kata diterima karena fungsi total dan seluruh keadaan penerima. Semua keadaan ekuivalen; DFA minimal satu keadaan penerima dengan loop seluruh simbol.
+45. Partisi awal $\{\{s\},\{p,q\}\}$. Transisi $p,q$ sama-sama menuju kelas penerima $\{p,q\}$, sehingga tak perlu dipecah. Quotient dua keadaan: $S=\{s\}$ penolak, $P=\{p,q\}$ penerima, $a$ membawa $S$ ke $P$ dan $P$ tetap $P$.
+46. $a^+$, semua kata nonkosong yang hanya berisi $a$.
+47. Sufiks $b^2$ menjadi anggota residual $(a^2)^{-1}L$ (residual prefiks $a^2$), karena $a^2b^2\in L$; tetapi $a^5b^2\notin L$. Jadi residual berbeda.
+48. Ada dua residual. Jika prefiks berakhir nol, kelanjutan epsilon diterima; semua kelanjutan nonkosong diterima tepat ketika berakhir nol. Jika prefiks tidak berakhir nol (termasuk kosong), epsilon tidak diterima, dan kelanjutan nonkosong tetap diterima tepat ketika berakhir nol. Kedua residual berbeda oleh epsilon, dan hanya dua kemungkinan. DFA minimal dua keadaan.
+49. Aturan langkah berikut hanya bergantung pada blok asal sekarang dan blok tujuan sekarang. Jika partisi tidak berubah satu langkah, kondisi pemisahan berikutnya identik dengan sebelumnya, sehingga tidak ada pemisahan lagi. Induksi memberi stabil semua langkah.
+50. Setiap keadaan terjangkau dalam DFA minimal berkorespondensi tepat satu residual bahasa. Karena transisi dari residual prefiks $u$ pada simbol $a$ harus menuju residual $ua$ dan penerimaan ditentukan oleh apakah residual memuat epsilon, struktur ditentukan oleh bahasa. Pemberian nama keadaan bebas, tetapi korespondensi residual memberi isomorfisme.
+
+#### Evaluasi penguasaan
+
+Masing-masing 4 poin. Total 40 poin, sasaran 32.
+
+1. Nyatakan konstruksi determinisasi NFA epsilon secara lengkap dan buktikan invariant yang menghubungkan lintasan.
+2. Determinisasikan NFA berikut atas $\{a,b\}$: keadaan $s,p,q,f$, awal $s$, penerima $f$; epsilon $s\to p,q$; $p\xrightarrow a p$, $p\xrightarrow b f$, $q\xrightarrow b q$, $q\xrightarrow a f$; panah lain kosong. Tampilkan semua subset terjangkau dan bahasa hasil.
+3. Buktikan NFA concatenation menerima tepat $AB$, termasuk jika salah satu bahasa menerima epsilon. Mengapa konstruksi NFA star membutuhkan cara menerima nol faktor?
+4. Bangun NFA yang tepat bagi regex $(ab\mid b)^*a$. Buktikan dua arah dari jalur penerima.
+5. Turunkan rumus eliminasi keadaan GNFA melalui invariant, termasuk alasan operasi star digunakan dan semantik label kosong.
+6. Untuk DFA unary dengan keadaan $0,1,2$ menyimpan panjang modulo tiga, awal/penerima nol dan simbol $a$ menaikkan sisa modulo tiga, konversikan ke regex dengan eliminasi keadaan.
+7. Buktikan bahasa $\{a^nb^{n+2}:n\ge0\}$ tidak reguler melalui pumping lemma. Tuliskan struktur kuantor.
+8. Buktikan bahasa unary $\{a^{2^n}:n\ge0\}$ tidak reguler melalui jarak antar panjang.
+9. Minimalkan DFA berikut: keadaan $A,B,C,D$, awal $A$, penerima $C,D$, transisi nol/satu dari $A$ menuju $B,C$, dari $B$ ke $B,D$, dari $C$ ke $C,A$, dari $D$ ke $C,B$. Tunjukkan refinement sampai stabil dan bahasa quotient melalui invariant.
+10. Buktikan dua arah teorema residual Myhill–Nerode dalam versi jumlah residual berhingga. Gunakan untuk memberi bukti alternatif bahwa $\{a^nb^{2n}:n\ge0\}$ tidak reguler.
+
+##### Kunci evaluasi
+
+1. Ambil $Q_D=\mathcal P(Q)$, awal $E(\{q_0\})$, penerima semua subset beririsan $F$, transisi $\Delta(S,a)=E(\bigcup_{q\in S}\delta(q,a))$. Basis: lintasan yang tidak mengonsumsi simbol hanya epsilon, sehingga kumpulan awal tepat. Langkah: setiap lintasan yang mengonsumsi $wa$ terdiri dari lintasan yang mengonsumsi $w$, kemudian transisi $a$ terakhir dan mungkin epsilon. Sumber transisi terakhir berada pada subset untuk $w$. Sebaliknya setiap anggota himpunan rumus mempunyai lintasan gabungan. Maka subset sama tepat dengan seluruh tujuan mungkin; beririsan $F$ tepat berarti ada lintasan menerima.
+2. Subset awal $S=\{s,p,q\}$. Tabel:
+   
+   | Subset | a | b | Penerima? |
+   |---|---|---|---|
+   | S={s,p,q} | P={p,f} | Q={q,f} | Tidak |
+   | P={p,f} | R={p} | Z={f} | Ya |
+   | Q={q,f} | Z={f} | T={q} | Ya |
+   | R={p} | R | Z | Tidak |
+   | T={q} | Z | T | Tidak |
+   | Z={f} | D=∅ | D | Ya |
+   | D=∅ | D | D | Tidak |
+   
+   Cabang $p$ membaca nol atau lebih $a$ diikuti satu $b$ terakhir; cabang $q$ membaca nol atau lebih $b$ diikuti satu $a$ terakhir. Bahasa $a^*b\mid b^*a$. Contoh $a,b$ diterima; $aa,bb$ ditolak; $aaab$ dan $bbba$ diterima.
+3. Tambah epsilon dari seluruh penerima mesin pertama menuju awal kedua, hanya penerima kedua tetap penerima. Jika $w=uv$, rangkai lintasan penerima $u$ di pertama, epsilon baru, lalu lintasan penerima $v$ di kedua. Bila salah satunya epsilon, lintasannya tetap sah tanpa simbol. Sebaliknya setiap lintasan gabungan menerima harus berpindah dari mesin pertama ke kedua; satu perpindahan terjadi karena tak ada panah balik. Bagian sebelum/sesudah perpindahan memberi $u\in A,v\in B$. Untuk star, nol faktor berarti epsilon harus diterima untuk setiap bahasa asal, termasuk bahasa kosong. Keadaan awal baru penerima menyediakan lintasan tanpa transisi untuk kasus itu.
+4. Gunakan keadaan $s,p,f$, awal $s$, penerima hanya $f$. Dari $s$ pada $b$ kembali $s$ (blok $b$). Dari $s$ pada $a$ dapat menuju $p$ (awal blok $ab$) atau menuju $f$ (simbol $a$ terakhir). Dari $p$ pada $b$ kembali $s$; tidak ada transisi lain. Setiap lintasan menerima melakukan nol atau lebih putaran di $s$ yang membaca $b$ atau $ab$, kemudian mengambil panah $a$ menuju $f$, setelah itu harus habis input. Maka bahasa berada dalam regex. Sebaliknya untuk setiap faktorisasi kata sesuai regex, ikuti putaran untuk tiap blok dan panah terakhir; ada lintasan menerima.
+5. Invariant: label $R_{ij}$ menyatakan semua kata dari lintasan dengan setidaknya satu sisi dari keadaan tersisa $i$ ke $j$ dan keadaan internalnya hanya yang telah dihapus. Jika $r$ dihapus, lintasan yang tidak melewatinya tetap di $R_{ij}$. Lintasan yang melewati $r$ terurai menjadi bagian masuk $R_{ir}$, nol atau lebih lintasan antar kunjungan $R_{rr}$, dan bagian keluar $R_{rj}$. Star merepresentasikan seluruh jumlah kunjungan ulang; kontribusi total $R_{ir}(R_{rr})^*R_{rj}$. Arah sebaliknya melalui penggabungan lintasan dari label lama. Union dengan label langsung memberi formula. Label $\varnothing$ menandakan tidak ada perpindahan mungkin; label epsilon menandakan perpindahan berlabel kosong mungkin. Mengganti satu dengan lainnya mengubah bahasa.
+6. Tambahkan $s\xrightarrow{\varepsilon}0$ dan $0\xrightarrow{\varepsilon}f$. Mesin lama mempunyai panah $0\xrightarrow a1\xrightarrow a2\xrightarrow a0$. Eliminasi $1$ menghasilkan label $aa$ dari $0$ ke $2$. Eliminasi $2$ menghasilkan loop $aaa$ pada $0$. Eliminasi $0$ memberi $\varepsilon(aaa)^*\varepsilon=(aaa)^*$. Bahasa tepat panjang kelipatan tiga.
+7. Andaikan reguler dan biarkan $p\ge1$ adalah panjang pemompaan. Pilih $w=a^pb^{p+2}$. Untuk setiap pemisahan $xyz=w$ dengan $|xy|\le p$ dan $|y|\ge1$, $y=a^r$, $1\le r\le p$. Pilih $i=0$. Kata hasil memiliki $p-r$ huruf $a$ dan $p+2$ huruf $b$; jumlah kedua bukan $(p-r)+2$. Jadi hasil di luar bahasa. Karena berlaku untuk setiap pemisahan sah, tidak ada pemisahan baik sebagaimana disyaratkan lemma. Kontradiksi.
+8. Untuk setiap $p\ge1$, pilih $m$ sehingga $2^m>p$. Kata $w=a^{2^m}$ anggota dengan panjang paling sedikit $p$. Pada setiap pemisahan sah, panjang bagian pompa $r$ memenuhi $1\le r\le p$. Ambil $i=2$: panjang $2^m+r$ memenuhi $2^m<2^m+r<2^{m+1}$. Tidak ada pangkat dua di antara dua panjang itu, maka kata hasil bukan anggota. Jadi lemma gagal untuk setiap $p$.
+9. Semua keadaan terjangkau: $B,C$ dari $A$, $D$ dari $B$ pada satu. Partisi awal $\{\{A,B\},\{C,D\}\}$. Dalam blok pertama, nol menuju blok pertama dan satu menuju blok kedua. Dalam blok kedua, nol menuju blok kedua dan satu menuju blok pertama. Tidak ada pemisahan. Quotient dua keadaan $N=\{A,B\}$ (awal, penolak), $Y=\{C,D\}$ penerima. Nol mempertahankan kelas, satu menukar. Invariant $Y$ tepat saat jumlah satu yang dibaca ganjil. Kedua kelas berbeda oleh epsilon, jadi DFA minimal dan bahasanya kata dengan jumlah satu ganjil.
+10. Jika $L$ reguler, residual $u^{-1}L$ ditentukan hanya oleh keadaan akhir setelah prefiks $u$, sehingga jumlah residual paling besar jumlah keadaan DFA. Sebaliknya jika residual berbeda berhingga, jadikan residual sebagai keadaan. Awal $L$, penerima residual yang memuat epsilon, transisi dari $u^{-1}L$ pada $a$ ke $(ua)^{-1}L$. Definisi sah karena kesamaan residual memastikan keanggotaan setiap kelanjutan $aw$ sama, jadi residual berikutnya sama. Induksi memberi residual setelah prefiks $u$ persis $u^{-1}L$, sehingga menerima tepat ketika $u\in L$. Untuk bahasa $\{a^nb^{2n}:n\ge0\}$, prefiks $a^i,a^j$ untuk $i\ne j$ mempunyai residual berbeda: kelanjutan $b^{2i}$ menerima prefiks $a^i$ saja. Ada tak hingga banyak residual, sehingga tidak reguler.
+
+#### Daftar periksa
+
+- Saya dapat membangun DFA subset dan membuktikan bahwa tidak ada lintasan penerima NFA yang hilang.
+- Saya dapat membuktikan closure union, concatenation dan star dengan konstruksi NFA, lalu membuktikan regex dapat dikonversi.
+- Saya memahami GNFA sebagai ringkasan lintasan dan dapat menggunakan rumus eliminasi dengan label lama.
+- Saya dapat menggunakan pumping lemma dengan urutan kuantor yang benar.
+- Saya tidak menyimpulkan regularitas hanya karena sifat pemompaan terlihat terpenuhi.
+- Saya dapat menghitung partisi ekuivalensi keadaan, membangun quotient, dan membuktikan minimalitas melalui kata pembeda.
+- Saya memahami residual sebagai himpunan semua kelanjutan dan dapat memakainya untuk bukti ketidakregularan.
+
 ## Referensi
 
 Kredit per bagian terdapat dalam naskah. Lihat [register referensi lengkap](REFERENCES.md).

@@ -38,7 +38,7 @@
 
 ## Principles of Computation
 
-- Peta awal `books/principles-of-computation/COVERAGE.md` dan JSON bersifat provisional. Gunakan `python tools/check_principles.py`; jangan mengumumkan persentase keseluruhan sebelum denominator ditinjau dari materi sumber aktual. K1/K2/K3 bagian yang sudah dibaca dipakai pada Bab 1.1. Buku Sipser/Piccinini/Petzold tidak tersedia sebagai file penuh dari pencarian awal; gunakan sumber primer yang sah dan bedakan rencana dari bacaan.
+- Peta awal `books/principles-of-computation/COVERAGE.md` dan JSON bersifat provisional. Gunakan `python tools/check_principles.py`; jangan mengumumkan persentase keseluruhan sebelum denominator ditinjau dari materi sumber aktual. K1/K2/K3 bagian yang sudah dibaca dipakai pada Bab 1.1. Piccinini 2015 diunggah pada 25 Desember 10:11 WIB, pembacaan aktual sedang berlangsung; Petzold 2000 (edisi pertama) diunggah sebagai scan, teks tidak dapat dibaca melalui Library. Buku Sipser belum tersedia penuh; gunakan sumber primer yang sah dan bedakan rencana dari bacaan. Jangan bekukan denominator sampai audit Piccinini dan pemisahan lingkup Petzold tuntas.
 - Pertahankan kualitas pedagogi dan etimologi/epistemologi. Jelaskan tingkat abstraksi, model ideal, keadaan fisik yang dapat diamati, dan kondisi material. Jangan menyamakan semua proses yang dapat dimodelkan dengan implementasi komputasi. Uji tabel lengkap dan jejak secara independen, nyatakan jika perangkat fisik hanya rancangan, serta bedakan bukti matematis dan hasil eksperimen.
 - Pertahankan semua strict gates lima domain matematika, site, monolit dan MathJax. Peta komputasi tidak dihitung sebagai unit matematika.
 
