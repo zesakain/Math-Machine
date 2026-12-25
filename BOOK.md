@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika dan Principles of Computation selesai sesuai peta. Fase komputasi berlanjut dengan representasi informasi dan matematika diskret.*
+*Lima domain matematika, Principles of Computation dan Representation of Information & Discrete Mathematics selesai sesuai peta. Fase komputasi berlanjut dari transistor ke arsitektur komputer.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -234474,6 +234474,8719 @@ Evaluasi ini disusun sebagai soal asli yang menggunakan definisi dan pembuktian 
 - [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html) §§3–4, dan [Unicode 16.0.0 Core Specification Ch.3](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/) §§3.6,3.8–3.11, encoding well-formed dan perbedaan scalar/grapheme.
 
 Soal floating-point memakai model mainan yang didefinisikan eksplisit; tidak mengklaim seluruh teks normatif IEEE 754 dibaca atau seluruh perilakunya dicakup. Format frame R1 merupakan rancangan pembelajaran Bab 14.1 A, bukan standar eksternal. Tidak ada klaim pengujian program komputer, pengukuran perangkat, atau cakupan sumber yang belum dibaca hanya karena evaluasi ini tersedia.
+
+## From Transistor to Computer Architecture
+
+[Peta domain](books/from-transistor-to-computer-architecture/README.md)
+
+### Bab 1.1 A — Dari besaran fisik ke sinyal digital
+
+Saat membaca bilangan 0110, kita tidak lagi bingung dengan cara menghitung nilainya. Namun sebuah chip tidak melihat tulisan 0110. Ia hanya mempunyai material yang bisa mengalami perubahan fisik.
+
+Bab ini menjawab pertanyaan baru: apa yang membuat satu pola bit bisa mengendalikan pola bit lain secara andal? Kita tidak mengulang teori informasi RDI. Kita membangun model listrik yang diperlukan untuk memahami transistor.
+
+Semua contoh tegangan dan rangkaian dalam bab ini merupakan model konseptual, bukan instruksi menghubungkan listrik rumah. Nilai perangkat nyata harus mengikuti spesifikasi komponennya.
+
+#### TCA01.01 — Muatan, arus, tegangan dan referensi
+
+*Muatan* adalah sifat listrik suatu materi. Arus (*current*, aliran) mengukur berapa banyak muatan yang melewati permukaan per satuan waktu. Secara matematika, apabila $q(t)$ adalah muatan yang telah lewat sampai waktu $t$,
+
+```math
+i(t)=\frac{dq}{dt}.
+```
+
+Satuan muatan adalah coulomb (C), satuan arus ampere (A). Satu ampere berarti satu coulomb per sekon. Ini definisi besaran, bukan jumlah elektron tertentu yang dapat kita hitung dari sebuah angka voltase saja.
+
+Tegangan (*voltage*, dari nama Alessandro Volta) adalah beda potensial listrik. Dalam model rangkaian, beda potensial satu volt berkaitan dengan transfer satu joule energi per coulomb:
+
+```math
+1\ \mathrm{V}=1\ \mathrm{J/C}.
+```
+
+Arus memiliki arah konvensional searah pergerakan muatan positif. Elektron bermuatan negatif, sehingga arah kecepatan hanyut elektronnya pada penghantar logam dapat berlawanan dengan arus konvensional.
+
+Kita menyebut suatu titik sebagai *node*, simpul yang dianggap mempunyai satu potensial dalam model terkumpul. Tegangan selalu relatif terhadap titik referensi kedua.
+
+##### Ground dan rel catu
+
+Ground (GND) adalah referensi potensial yang disepakati oleh rangkaian. Ground logika tidak harus identik dengan bumi fisik. Rel catu (*power rail*) menyediakan beda potensial yang diperlukan oleh perangkat.
+
+Jika simpul A memiliki 1,1 V terhadap GND dan simpul B 0,3 V terhadap referensi yang sama, beda potensial A terhadap B adalah:
+
+```math
+V_{AB}=1.1-0.3=0.8\ \mathrm{V}.
+```
+
+Jika arah dibalik, hasilnya -0,8 V. Tidak ada konflik; orientasinya berbeda.
+
+**Epistemologi.** Tegangan dan arus adalah besaran fisik yang dapat diukur dengan alat dan metode tertentu. Bit adalah interpretasi yang akan kita tetapkan. Mengukur 0,8 V belum membuktikan nilai bit tertentu tanpa referensi serta aturan decode.
+
+#### TCA01.02 — Resistansi, rangkaian dan neraca arus
+
+*Resistor* berasal dari gagasan menahan aliran. Resistansi menyatakan hubungan beda potensial dan arus pada elemen ohmik. Untuk resistor ideal dengan resistansi konstan:
+
+```math
+v=iR.
+```
+
+Satuan resistansi adalah ohm, disimbolkan $\Omega$. Periksa satuan: volt dibagi ampere adalah ohm. Hubungan ini berlaku untuk elemen model ohmik; transistor tidak otomatis mengikuti satu nilai R untuk seluruh tegangan.
+
+**Contoh.** Elemen model 2 kΩ mempunyai beda potensial 1 V.
+
+```math
+i=\frac{1\ \mathrm{V}}{2000\ \Omega}=0.0005\ \mathrm{A}=0.5\ \mathrm{mA}.
+```
+
+Rangkaian seri adalah elemen pada satu jalur tanpa cabang di antara keduanya. Dalam keadaan yang tidak menyimpan muatan pada simpul perantara, arus yang melintasi setiap elemen sama.
+
+Dengan menjumlah beda potensial:
+
+```math
+v=iR_1+iR_2=i(R_1+R_2).
+```
+
+Maka resistansi ekuivalen seri ialah $R_1+R_2$.
+
+Pada hubungan paralel, kedua elemen memiliki pasangan simpul ujung yang sama. Tegangannya sama, arus cabangnya dapat berbeda. Neraca arus menghasilkan:
+
+```math
+i=\frac{v}{R_1}+\frac{v}{R_2}.
+```
+
+```math
+R_{\mathrm{eq}}=\frac{R_1R_2}{R_1+R_2}.
+```
+
+Untuk 3 kΩ dan 6 kΩ, ekuivalennya 2 kΩ. Seri keduanya memberi 9 kΩ. Jangan memilih rumus dari bentuk gambar saja; periksa simpul manakah yang benar-benar sama.
+
+##### Kekekalan muatan
+
+Hukum arus Kirchhoff dalam model terkumpul menyatakan jumlah arus masuk sama dengan jumlah arus keluar jika simpul tidak menyimpan muatan neto. Bila ada kapasitor yang menyimpan muatan, arus menuju kapasitor dimasukkan sebagai cabang.
+
+Misalnya arus masuk 0,9 mA dan dua arus cabang keluar 0,2 mA, 0,4 mA. Cabang ketiga membawa 0,3 mA apabila tidak ada akumulasi lain.
+
+**Epistemologi.** Kesimpulan seri/paralel merupakan derivasi dari hubungan resistor ideal dan neraca muatan. Angka hasil hitungan bukan spesifikasi resistor fisik tertentu yang berubah karena toleransi, suhu atau frekuensi.
+
+#### TCA01.03 — Kapasitansi, energi dan waktu RC
+
+*Capacitance* (kapasitansi) terkait gagasan kapasitas untuk menyimpan muatan saat terdapat beda potensial. Kapasitor ideal linear mempunyai hubungan:
+
+```math
+q=Cv.
+```
+
+Huruf C di persamaan ini adalah kapasitansi, diukur dalam farad (F), bukan coulomb. Huruf yang sama bisa berarti hal berbeda; konteks satuan membedakannya.
+
+Diferensiasikan untuk C konstan:
+
+```math
+i=C\frac{dv}{dt}.
+```
+
+Kita dapat menurunkan model pengisian kapasitor lewat resistor. Misalkan sumber ideal menghasilkan tegangan tetap $V_S$, kapasitor mula-mula nol, dan satu resistor R berada di jalur pengisian. Hukum tegangan model rangkaian memberi:
+
+```math
+V_S=Ri+v.
+```
+
+Substitusi arus kapasitor:
+
+```math
+RC\frac{dv}{dt}=V_S-v.
+```
+
+Pisahkan variabel, integrasikan dan gunakan kondisi awal $v(0)=0$. Hasilnya:
+
+```math
+v(t)=V_S\left(1-e^{-t/(RC)}\right).
+```
+
+Periksa dengan substitusi: turunan ialah $V_Se^{-t/(RC)}/(RC)$. Dikalikan RC, hasilnya sama dengan $V_S-v(t)$; kondisi awal juga tepat.
+
+Konstanta waktu $\tau=RC$ memiliki satuan sekon. Pada $t=\tau$, tegangan mencapai sekitar 63,2 persen dari nilai akhir. Pada waktu berhingga dalam model ideal, ia mendekat tetapi belum tepat mencapai nilai akhir.
+
+Untuk pelepasan muatan ke referensi nol dengan $v(0)=V_0$:
+
+```math
+v(t)=V_0e^{-t/(RC)}.
+```
+
+**Contoh.** R=2 kΩ, C=3 pF, sehingga:
+
+```math
+\tau=2000(3\times10^{-12})=6\times10^{-9}\ \mathrm{s}.
+```
+
+Ini 6 ns dalam contoh model, bukan pengukuran waktu suatu chip. Berapa waktu mencapai 90 persen ketika mengisi?
+
+```math
+0.9=1-e^{-t/\tau}.
+```
+
+```math
+t=\tau\ln 10\approx13.82\ \mathrm{ns}.
+```
+
+Waktu mencapai ambang lebih rendah berbeda. Kita akan memakai fakta ini ketika membahas gerbang.
+
+##### Energi kapasitor
+
+Energi untuk menambah muatan kecil $dq$ pada tegangan yang saat itu bernilai $v=q/C$ ialah $v\,dq$. Integrasikan dari 0 hingga muatan akhir Q.
+
+```math
+E=\int_0^Q\frac{q}{C}\,dq=\frac{Q^2}{2C}=\frac12 CV^2.
+```
+
+Sumber energi ideal memasok $VQ=CV^2$ saat mengisi kapasitor dari nol melalui resistor dengan tegangan sumber tetap. Separuh akhirnya tersimpan, separuh terdisipasi pada resistor; pelepasan kemudian bisa mendisipasikan energi tersimpan. Ini berlaku pada model tersebut, bukan batas termodinamika semua komputasi.
+
+**Epistemologi.** Persamaan RC adalah model terkumpul pertama. Jalur fisik dapat mempunyai kapasitansi terdistribusi, resistansi berubah, induktansi, sambungan dan kopling. Verifikasi model dengan substitusi mendukung matematika, bukan membuktikan bahwa parameternya tepat untuk jalur nyata.
+
+#### TCA01.04 — Sinyal kontinu, noise dan regenerasi
+
+*Signal* (sinyal) adalah besaran yang dipakai sebagai pembawa informasi. *Noise* (gangguan) adalah perubahan dari besaran yang diinginkan, misalnya karena variasi material, kopling atau suhu.
+
+Bayangkan sebuah pengirim mewakili intensitas pada rentang 0–1 V. Dua intensitas yang berbeda sangat sedikit mungkin sulit dibedakan. Jika ada ketidakpastian 10 mV, maka nilai ukur 0,501 V tidak membuktikan bahwa nilai asli tepat angka tersebut.
+
+Model penyalin analog dengan galat tambahan $e_i$ mempunyai hubungan:
+
+```math
+v_{i+1}=v_i+e_i.
+```
+
+Setelah k blok,
+
+```math
+v_k=v_0+\sum_{i=0}^{k-1}e_i.
+```
+
+Jika masing-masing galat dibatasi $\lvert e_i\rvert\le\epsilon$, pertidaksamaan segitiga menghasilkan batas terburuk:
+
+```math
+\lvert v_k-v_0\rvert\le k\epsilon.
+```
+
+Galat bisa saling membatalkan; kita tidak menyatakan selalu sebesar batas atas. Namun tanpa asumsi tambahan, tidak dapat menjanjikan galat tetap kecil untuk semua k.
+
+Dalam representasi digital, kita sengaja memilih himpunan makna diskret. Alih-alih setiap voltase merupakan pesan berbeda, banyak voltase dapat berarti bit yang sama. Sebuah penyangga digital yang berfungsi dengan kontraknya mengembalikan tegangan keluaran ke daerah sah untuk bit tersebut.
+
+Itulah regenerasi: mengembalikan representasi yang masih dapat dibaca ke daerah keluaran yang lebih ketat. Regenerasi tidak memperbaiki semua gangguan. Bila gangguan telah melintasi batas atau sinyal tidak stabil saat dibaca, tidak ada jaminan bit benar.
+
+**Contoh pemisahan.** Pada suatu model, 0–0,2 V dikirim sebagai nol, 0,8–1 V dikirim sebagai satu. Jika alat penerima mengizinkan 0–0,3 V untuk nol, maka keluaran 0,18 V yang mendapat gangguan +0,08 V tetap terbaca nol. Penerima kemudian dapat menghasilkan keluaran baru dekat nol, tidak wajib menyalin 0,26 V secara analog.
+
+Model ini tetap membutuhkan waktu untuk mencapai keluaran stabil. Suatu bit digital bukan metode yang membuat fenomena listrik tiba-tiba berhenti kontinu.
+
+#### Latihan bertingkat
+
+1. Sebanyak 5 μC lewat dalam 2 ms. Hitung arus rata-rata.
+2. Sebanyak 12 μC lewat dalam 3 ms. Hitung arus rata-rata.
+3. Sebanyak 9 μC lewat dalam 2 ms. Hitung arus rata-rata.
+4. Sebanyak 18 μC lewat dalam 9 ms. Hitung arus rata-rata.
+5. Sebanyak 7 μC lewat dalam 4 ms. Hitung arus rata-rata.
+6. Model resistor 2 kΩ dengan tegangan 1 V. Hitung arus.
+7. Model resistor 4 kΩ dengan tegangan 2 V. Hitung arus.
+8. Model resistor 6 kΩ dengan tegangan 3 V. Hitung arus.
+9. Model resistor 3 kΩ dengan tegangan 1.2 V. Hitung arus.
+10. Model resistor 2 kΩ dengan tegangan 0.8 V. Hitung arus.
+11. Dua resistor 2 dan 3 kΩ. Hitung ekuivalen seri dan paralel.
+12. Dua resistor 3 dan 6 kΩ. Hitung ekuivalen seri dan paralel.
+13. Dua resistor 4 dan 12 kΩ. Hitung ekuivalen seri dan paralel.
+14. Dua resistor 6 dan 9 kΩ. Hitung ekuivalen seri dan paralel.
+15. Dua resistor 8 dan 8 kΩ. Hitung ekuivalen seri dan paralel.
+16. R=3 kΩ, C=2 pF. Hitung konstanta waktu RC.
+17. R=1 kΩ, C=5 pF. Hitung konstanta waktu RC.
+18. R=8 kΩ, C=2 pF. Hitung konstanta waktu RC.
+19. R=4 kΩ, C=4 pF. Hitung konstanta waktu RC.
+20. R=10 kΩ, C=1 pF. Hitung konstanta waktu RC.
+21. Kapasitor 2 pF di 1 V. Hitung energi tersimpan.
+22. Kapasitor 8 pF di 0.5 V. Hitung energi tersimpan.
+23. Kapasitor 5 pF di 2 V. Hitung energi tersimpan.
+24. Kapasitor 4 pF di 1.5 V. Hitung energi tersimpan.
+25. Kapasitor 6 pF di 1 V. Hitung energi tersimpan.
+26. Penyalin analog 2 blok, tiap galat maksimal 5 mV. Beri batas terburuk.
+27. Penyalin analog 10 blok, tiap galat maksimal 3 mV. Beri batas terburuk.
+28. Penyalin analog 7 blok, tiap galat maksimal 2 mV. Beri batas terburuk.
+29. Penyalin analog 20 blok, tiap galat maksimal 4 mV. Beri batas terburuk.
+30. Penyalin analog 100 blok, tiap galat maksimal 1 mV. Beri batas terburuk.
+31. Apakah ground logika selalu bumi fisik?
+32. Apa beda satuan farad dan coulomb?
+33. Mengapa bit tidak identik dengan tegangan tertentu?
+34. Apakah semua transistor merupakan resistor ohmik konstan?
+35. Apa beda arah arus konvensional dengan elektron pada logam?
+36. Kapan arus seri sama?
+37. Apakah konstanta waktu merupakan waktu tepat mencapai tegangan final?
+38. Apakah noise dijamin saling membatalkan?
+39. Beri kondisi ketika regenerasi tidak menjamin hasil benar.
+40. Beri alasan tidak mengklaim RC contoh sama dengan chip nyata.
+
+#### Pembahasan latihan
+
+1. $5/2=2.5$ mA, karena μC/ms = mA.
+2. $12/3=4$ mA, karena μC/ms = mA.
+3. $9/2=4.5$ mA, karena μC/ms = mA.
+4. $18/9=2$ mA, karena μC/ms = mA.
+5. $7/4=1.75$ mA, karena μC/ms = mA.
+6. $1/2=0.5$ mA.
+7. $2/4=0.5$ mA.
+8. $3/6=0.5$ mA.
+9. $1.2/3=0.39999999999999997$ mA.
+10. $0.8/2=0.4$ mA.
+11. Seri 5 kΩ; paralel $6/5=1.2$ kΩ.
+12. Seri 9 kΩ; paralel $18/9=2$ kΩ.
+13. Seri 16 kΩ; paralel $48/16=3$ kΩ.
+14. Seri 15 kΩ; paralel $54/15=3.6$ kΩ.
+15. Seri 16 kΩ; paralel $64/16=4$ kΩ.
+16. $3\cdot2=6$ ns.
+17. $1\cdot5=5$ ns.
+18. $8\cdot2=16$ ns.
+19. $4\cdot4=16$ ns.
+20. $10\cdot1=10$ ns.
+21. $\frac12 2\cdot1^2=1$ pJ.
+22. $\frac12 8\cdot0.5^2=1$ pJ.
+23. $\frac12 5\cdot2^2=10$ pJ.
+24. $\frac12 4\cdot1.5^2=4.5$ pJ.
+25. $\frac12 6\cdot1^2=3$ pJ.
+26. $2\cdot5=10$ mV. Ini batas, bukan prediksi galat aktual.
+27. $10\cdot3=30$ mV. Ini batas, bukan prediksi galat aktual.
+28. $7\cdot2=14$ mV. Ini batas, bukan prediksi galat aktual.
+29. $20\cdot4=80$ mV. Ini batas, bukan prediksi galat aktual.
+30. $100\cdot1=100$ mV. Ini batas, bukan prediksi galat aktual.
+31. Tidak, ia adalah titik referensi rangkaian.
+32. Farad mengukur q/V; coulomb mengukur muatan.
+33. Maknanya ditetapkan oleh kontrak; beberapa tegangan bisa mengodekan bit yang sama.
+34. Tidak, hubungan arus-tegangan bergantung kondisi operasi.
+35. Arus konvensional mengikuti arah muatan positif; elektron bergerak berlawanan.
+36. Jika tidak ada cabang/akumulasi muatan pada node perantara model.
+37. Tidak. Saat satu konstanta waktu pengisian mencapai sekitar 63,2 persen.
+38. Tidak tanpa model tambahan; batas terburuk menjumlah magnitudo.
+39. Sinyal masuk keluar dari daerah sah, timing gagal, atau noise menembus batas.
+40. Resistansi/kapasitansi dan model harus sesuai perangkat dengan kondisi operasi dan pengukuran yang sah.
+
+#### Evaluasi mandiri
+
+1. A=0,7 V dan B=0,2 V terhadap ground sama. Hitung beda A-B dan B-A.
+2. Arus masuk 1,4 mA, cabang keluar 0,3 dan 0,6 mA. Hitung cabang ketiga.
+3. Buktikan seri dan paralel resistor ideal dari KCL/KVL.
+4. Turunkan ODE pengisian kapasitor ideal.
+5. R=5 kΩ,C=4 pF. Hitung waktu mencapai setengah tegangan akhir.
+6. Kapasitor 10 pF di 0,8 V. Hitung energi dan sumber ideal saat pengisian.
+7. Setelah 3 tau pelepasan, berapa persentase tegangan awal?
+8. Buktikan batas galat penyalin analog k tahap.
+9. Output nol 0,12 V mendapat noise 0,19 V, batas nol input 0,3 V. Apakah decoder wajib nol?
+10. Apakah pengujian formula RC cukup untuk menyatakan implementasi silikon benar?
+
+#### Pembahasan evaluasi
+
+1. 0,5 V dan -0,5 V.
+2. 0,5 mA, dengan neraca simpul.
+3. Seri punya arus sama, tegangan dijumlah sehingga R ekuivalen jumlah. Paralel memiliki tegangan sama, arus dijumlah sehingga konduktansi ekuivalen jumlah.
+4. $V_S=Ri+v$ dan $i=Cv'$, jadi $RCv'=V_S-v$.
+5. $\tau=20$ ns; $t=\tau\ln 2\approx13.86$ ns.
+6. Tersimpan 3,2 pJ, sumber memberi 6,4 pJ, model pengisian resistor mendisipasikan 3,2 pJ.
+7. $e^{-3}\cdot100\%\approx4.98\%$.
+8. Ekspansi rekursi menjadi jumlah galat; gunakan pertidaksamaan segitiga, masing-masing maksimal epsilon.
+9. Tidak: 0,31 V melewati daerah nol yang dijamin.
+10. Tidak; itu menguji solusi model. Diperlukan model perangkat, PVT, beban dan validasi fisik/karakterisasi yang relevan.
+
+Skor 0–3 per soal: model dan satuan, derivasi, interpretasi. Target 24/30. Ulangi jika satuan atau kondisi model belum jelas.
+
+#### Kredit sumber
+
+- K29, Chris Terman, MIT 6.004 Spring 2017 [Lecture 2: The Digital Abstraction](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/), bagian actual representasi voltase, galat analog, digital regeneration.
+- K29 [Lecture 3: CMOS](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/), bagian actual model RC, arus Ohm, resistansi dan kapasitansi jalur. [Lecture 8](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/) bagian energi switching ditinjau; derivasi RC/energi di atas dibuat dari model dasar, tidak menyalin slide. Tidak ada pengukuran komponen nyata. K18 Petzold 2000 scan dan buku CMOS Weste/Harris tidak diklaim terbaca lengkap.
+
+### Bab 1.1 B — Ambang tegangan, noise margin dan kontrak digital
+
+Kita sekarang memahami bahwa tegangan berubah secara kontinu dan membutuhkan waktu untuk berubah. Bagaimana membangun jutaan komponen sehingga keluaran satu komponen dapat menjadi masukan komponen lain?
+
+Jawabannya bukan menuntut voltase selalu tepat. Kita menetapkan daerah tegangan yang dijamin dan ruang toleransi di antaranya.
+
+#### TCA01.05 — Ambang input/output dan daerah tak terjamin
+
+*Threshold* berarti ambang, batas nilai yang digunakan untuk menentukan jaminan. Pada model logika dua tingkat, tentukan empat ambang:
+
+- $V_{\mathrm{IL}}$: nilai terbesar masukan yang harus terbaca nol.
+- $V_{\mathrm{IH}}$: nilai terkecil masukan yang harus terbaca satu.
+- $V_{\mathrm{OL}}$: nilai terbesar keluaran yang dapat dikirim saat bit nol.
+- $V_{\mathrm{OH}}$: nilai terkecil keluaran yang dapat dikirim saat bit satu.
+
+Subskrip I berarti input, O output, L low (rendah), H high (tinggi). Model berikut menganggap logika positif, dengan tegangan antara 0 dan VDD dalam kondisi operasi yang ditentukan.
+
+```math
+0\le V_{\mathrm{OL}}<V_{\mathrm{IL}}<V_{\mathrm{IH}}<V_{\mathrm{OH}}\le V_{\mathrm{DD}}.
+```
+
+Ambang tidak universal. Nilainya bergantung keluarga teknologi, tegangan catu, kondisi operasi, beban, dan desain.
+
+**Contoh orisinal.** VDD=1,2 V, VOL=0,15 V, VIL=0,35 V, VIH=0,8 V, VOH=1,05 V.
+
+| Tegangan masuk | Jaminan decode |
+|---:|---|
+| 0,12 V | 0 |
+| 0,35 V | 0 |
+| 0,55 V | tidak dijamin |
+| 0,80 V | 1 |
+| 1,10 V | 1 |
+
+Pada daerah antara VIL dan VIH, model tidak menentukan nilai. Ini bukan bit ketiga yang selalu dapat disimpan. Perangkat nyata bisa bereaksi berbeda bergantung masukan dan riwayat.
+
+Batas tegangan aman perangkat berbeda dari daerah logika. Di luar rentang catu, kita tidak menggunakan kontrak ini untuk menyimpulkan aman atau tidak; hal itu memerlukan spesifikasi elektris lain.
+
+**Epistemologi.** Tabel benar berdasarkan kontrak yang kita pilih. Untuk komponen nyata, ambang bukan nilai yang boleh dikarang: perlu datasheet atau karakterisasi yang sesuai tegangan, suhu dan beban.
+
+#### TCA01.06 — Noise margin dan komposisi regeneratif
+
+*Margin* berarti selisih atau ruang cadangan. Noise margin adalah batas gangguan tegangan pada satu sambungan model yang masih dapat ditoleransi.
+
+Untuk bit nol, gangguan berbahaya menaikkan tegangan. Keluaran paling tinggi yang masih sah adalah VOL. Masukan masih wajib nol sampai VIL.
+
+```math
+NM_L=V_{\mathrm{IL}}-V_{\mathrm{OL}}.
+```
+
+Untuk bit satu, gangguan berbahaya menurunkan tegangan:
+
+```math
+NM_H=V_{\mathrm{OH}}-V_{\mathrm{IH}}.
+```
+
+Jika ingin satu batas magnitudo aman untuk kedua bit dalam kondisi model, pilih nilai terkecil dari keduanya.
+
+```math
+NM=\min(NM_L,NM_H).
+```
+
+Menggunakan contoh sebelumnya, margin rendah 0,20 V dan margin tinggi 0,25 V. Batas terkecil 0,20 V.
+
+**Bukti komposisi.** Misalkan perangkat A mengirim nol dan perangkat B menerima tegangan A dengan gangguan $\eta$. Jika $v_A\le V_{\mathrm{OL}}$ dan $\eta\le NM_L$, maka:
+
+```math
+v_B=v_A+\eta
+\le V_{\mathrm{OL}}+NM_L
+=V_{\mathrm{IL}}.
+```
+
+Dengan asumsi semua batas operasi lain dipenuhi, B wajib membaca nol. Untuk satu, jika $v_A\ge V_{\mathrm{OH}}$ dan $\eta\ge-NM_H$, maka $v_B\ge V_{\mathrm{IH}}$.
+
+Ketika B mengeluarkan hasil logika yang benar di daerah keluarannya sendiri, tahap berikutnya tidak harus menerima akumulasi galat analog dari seluruh rantai. Kita membuktikan komposisi dengan induksi, asalkan setiap sambungan memenuhi batas dan perangkat diberi waktu stabil yang cukup.
+
+Namun jika satu sambungan gagal, kita tidak dapat memulihkan informasi yang telah hilang hanya melalui rumus margin. Contoh keluaran nol 0,15 V mendapat gangguan 0,30 V menjadi 0,45 V; daerah input tidak terjamin. Tidak dapat menyatakan nilai pasti.
+
+Untuk dua keluarga perangkat berbeda, margin dihitung silang: VOL keluaran A dengan VIL masukan B, VOH keluaran A dengan VIH masukan B. Arus penggerak, kapasitas beban, domain tegangan dan timing juga harus kompatibel; margin positif saja tidak cukup.
+
+#### TCA01.07 — Voltage transfer characteristic dan gain
+
+*Transfer characteristic* adalah karakteristik alih, hubungan antara tegangan masuk dan keluar dalam keadaan yang telah stabil. VTC merupakan singkatan *voltage transfer characteristic*. Untuk inverter:
+
+- Masukan rendah harus menyebabkan keluaran tinggi.
+- Masukan tinggi harus menyebabkan keluaran rendah.
+- Di antara dua ambang masukan, kontrak bit tidak mengharuskan nilai tertentu.
+
+Gunakan model kurva sederhana:
+
+```math
+f(v)=
+\begin{cases}
+1.2,&0\le v\le0.35,\\
+1.2(0.8-v)/0.45,&0.35<v<0.8,\\
+0,&0.8\le v\le1.2.
+\end{cases}
+```
+
+Model ini bukan hasil pengukuran transistor. Ini contoh fungsi yang memenuhi ambang sebelumnya. Pada masukan sah rendah, keluar 1,2 V melebihi VOH=1,05 V. Pada masukan sah tinggi, keluar 0 V tidak melebihi VOL=0,15 V.
+
+*Gain* adalah penguatan, rasio perubahan keluaran terhadap perubahan masukan. Pada kurva yang dapat didiferensiasi, gain lokal adalah $df/dv$.
+
+Di daerah tengah model, kemiringannya:
+
+```math
+-\frac{1.2}{0.45}=-\frac83.
+```
+
+Tanda negatif menunjukkan ketika masukan meningkat, keluaran menurun. Magnitudo lebih dari satu berarti perubahan kecil masukan dapat menyebabkan perubahan keluaran yang lebih besar di bagian tersebut.
+
+##### Mengapa diperlukan nonlinieritas?
+
+Untuk inverter kontinu yang memenuhi noise margin positif, beda keluaran pada dua ambang masukan sekurang-kurangnya VOH-VOL, lebih besar daripada VIH-VIL.
+
+```math
+V_{\mathrm{OH}}-V_{\mathrm{OL}}
+=(V_{\mathrm{OH}}-V_{\mathrm{IH}})
++(V_{\mathrm{IH}}-V_{\mathrm{IL}})
++(V_{\mathrm{IL}}-V_{\mathrm{OL}}).
+```
+
+Dua suku margin positif, sehingga rentang keluaran itu lebih besar daripada lebar daerah input transisi. Jika fungsi dapat didiferensiasi di interval tersebut, teorema nilai rata-rata memastikan ada titik dengan magnitudo gain lebih dari satu.
+
+Tetapi pada rentang penuh 0–VDD model keluaran juga terikat 0–VDD. Fungsi affine dengan magnitudo kemiringan lebih dari satu akan melampaui rentang keluaran. Maka satu fungsi affine dengan kemiringan tetap tidak dapat memenuhi semua syarat. Dibutuhkan perilaku nonlinier.
+
+Tidak semua sistem nonlinier merupakan gerbang digital; syarat input, output, tabel fungsi dan waktu tetap perlu dibuktikan.
+
+#### TCA01.08 — Abstraksi gerbang, model timing dan batas fisik
+
+*Abstraction* (abstraksi) berarti memilih aspek relevan dan menyembunyikan rincian yang tidak diperlukan pada tingkat analisis tertentu. Gerbang (*gate*, pintu kendali) adalah komponen yang memetakan masukan bit ke keluaran bit.
+
+Kontrak gerbang kombinasi harus menjawab empat pertanyaan:
+
+1. Masukan fisik mana yang sah untuk setiap bit?
+2. Keluaran fisik manakah yang dijamin untuk setiap bit?
+3. Fungsi logika apakah yang dijalankan untuk seluruh pola masukan sah?
+4. Berapa lama harus menunggu sebelum keluaran baru dijamin sah?
+
+Contoh buffer adalah fungsi $y=x$. Inverter adalah $y=1-x$ untuk $x\in\{0,1\}$. Persamaan bit tidak mengandung detik, volt, suhu, arus atau beban; itu fungsi abstrak.
+
+*Propagation delay* ialah batas atas waktu dari masukan telah sah dan stabil menuju keluaran baru yang dijamin sah. Kita belum membahas contamination delay dan jalur kritis lengkap; keduanya diteruskan pada Bab 3.
+
+Misalkan sebuah gerbang model memiliki batas 2 ns. Jika input terakhir menjadi sah pada 5 ns, keluaran baru dijamin sah paling lambat 7 ns dalam kondisi spesifikasi. Bisa lebih awal. Angka 7 ns bukan ramalan persis kapan fisik berubah.
+
+Jika dua gerbang model dengan batas 2 dan 3 ns disusun seri tanpa jalur lain, output terakhir dijamin paling lambat 5 ns setelah input awal sah. Kita tidak mengukur waktu sebenarnya dari rangkaian ini. Batas diturunkan dari penjumlahan dua kontrak.
+
+Pada rangkaian kombinasi tanpa siklus, evaluasi dapat mengikuti urutan topologis seperti yang telah dipelajari pada RDI08. Bila terdapat umpan balik, pola saat ini dapat bergantung pada riwayat. Bab sekuensial membahas kondisi itu secara terpisah.
+
+**Epistemologi.** Tabel fungsi membuktikan hubungan bit. Analisis timing membuktikan jaminan waktu dalam model. Uji pada komponen nyata mempertimbangkan variasi proses, tegangan catu dan suhu (PVT). Tiga jenis bukti ini saling melengkapi, tetapi tidak sama.
+
+#### Latihan berjenjang
+
+1. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0 V?
+2. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0.35 V?
+3. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0.36 V?
+4. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0.55 V?
+5. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0.8 V?
+6. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0.79 V?
+7. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0.81 V?
+8. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 1 V?
+9. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 1.2 V?
+10. Untuk VIL=0,35 V dan VIH=0,8 V, apa decode masukan 0.15 V?
+11. VOL=0.1, VIL=0.3, VIH=0.7, VOH=0.9 volt. Hitung dua margin.
+12. VOL=0.2, VIL=0.4, VIH=0.6, VOH=0.9 volt. Hitung dua margin.
+13. VOL=0.05, VIL=0.25, VIH=0.8, VOH=0.95 volt. Hitung dua margin.
+14. VOL=0.25, VIL=0.3, VIH=0.75, VOH=0.9 volt. Hitung dua margin.
+15. VOL=0.12, VIL=0.4, VIH=0.6, VOH=0.92 volt. Hitung dua margin.
+16. Dengan contoh bab, tegangan keluaran 0.1 V mendapat gangguan 0.1 V. Beri jaminan masukan.
+17. Dengan contoh bab, tegangan keluaran 0.15 V mendapat gangguan 0.2 V. Beri jaminan masukan.
+18. Dengan contoh bab, tegangan keluaran 0.15 V mendapat gangguan 0.22 V. Beri jaminan masukan.
+19. Dengan contoh bab, tegangan keluaran 1.05 V mendapat gangguan -0.25 V. Beri jaminan masukan.
+20. Dengan contoh bab, tegangan keluaran 1.05 V mendapat gangguan -0.26 V. Beri jaminan masukan.
+21. Hitung VTC contoh untuk masukan 0.1 V.
+22. Hitung VTC contoh untuk masukan 0.35 V.
+23. Hitung VTC contoh untuk masukan 0.575 V.
+24. Hitung VTC contoh untuk masukan 0.8 V.
+25. Hitung VTC contoh untuk masukan 1.1 V.
+26. Input valid pada 1 ns; propagation delay maksimal 2 ns. Kapan output dijamin?
+27. Input valid pada 5 ns; propagation delay maksimal 7 ns. Kapan output dijamin?
+28. Input valid pada 12 ns; propagation delay maksimal 4 ns. Kapan output dijamin?
+29. Input valid pada 4 ns; propagation delay maksimal 0.5 ns. Kapan output dijamin?
+30. Input valid pada 1.2 ns; propagation delay maksimal 3.4 ns. Kapan output dijamin?
+31. Mengapa ambang tunggal tanpa daerah tak terjamin membuat toleransi lebih sulit?
+32. Apakah wilayah tidak terjamin selalu menghasilkan nol?
+33. Apa beda noise margin dan batas tegangan aman?
+34. Apakah VTC mengukur latency?
+35. Mengapa gain inverter bertanda negatif?
+36. Apakah gain >1 saja cukup untuk gerbang?
+37. Satu keluarga memberi VOH 1 V, keluarga lain meminta VIH 1,4 V. Apakah kompatibel?
+38. Apakah tabel gerbang membuktikan noise margin?
+39. Apa risiko evaluasi rangkaian bersiklus sebagai kombinasi?
+40. Model memberi propagation delay 3 ns. Apakah output pasti berubah tepat 3 ns?
+
+#### Pembahasan latihan
+
+1. Nol dijamin.
+2. Nol dijamin.
+3. Tidak dijamin.
+4. Tidak dijamin.
+5. Satu dijamin.
+6. Tidak dijamin.
+7. Satu dijamin.
+8. Satu dijamin.
+9. Satu dijamin.
+10. Nol dijamin.
+11. $NM_L=0.20$ V; $NM_H=0.20$ V. Batas bersama 0.20 V.
+12. $NM_L=0.20$ V; $NM_H=0.30$ V. Batas bersama 0.20 V.
+13. $NM_L=0.20$ V; $NM_H=0.15$ V. Batas bersama 0.15 V.
+14. $NM_L=0.05$ V; $NM_H=0.15$ V. Batas bersama 0.05 V.
+15. $NM_L=0.28$ V; $NM_H=0.32$ V. Batas bersama 0.28 V.
+16. Masukan 0.20 V, nol dijamin.
+17. Masukan 0.35 V, nol dijamin.
+18. Masukan 0.37 V, tidak dijamin.
+19. Masukan 0.80 V, satu dijamin.
+20. Masukan 0.79 V, tidak dijamin.
+21. $f(0.1)=1.2$ V (sesuai bagian fungsi).
+22. $f(0.35)=1.2$ V (sesuai bagian fungsi).
+23. $f(0.575)=0.6$ V (sesuai bagian fungsi).
+24. $f(0.8)=0$ V (sesuai bagian fungsi).
+25. $f(1.1)=0$ V (sesuai bagian fungsi).
+26. Paling lambat 3 ns, bukan waktu transit pasti.
+27. Paling lambat 12 ns, bukan waktu transit pasti.
+28. Paling lambat 16 ns, bukan waktu transit pasti.
+29. Paling lambat 4.5 ns, bukan waktu transit pasti.
+30. Paling lambat 4.6 ns, bukan waktu transit pasti.
+31. Tegangan sangat dekat ambang harus dipilah secara sempurna atau bisa salah akibat gangguan kecil.
+32. Tidak, nilai tidak dikontrakkan.
+33. Margin menentukan jaminan logika dalam kondisi operasi; batas aman menentukan risiko kerusakan listrik.
+34. Tidak. VTC mengukur transfer keadaan stabil.
+35. Keluaran menurun ketika masukan meningkat pada daerah transisi.
+36. Tidak. Syarat jangkauan, fungsi, masukan/keluaran dan timing turut diperlukan.
+37. Tidak ada jaminan satu: margin tinggi negatif.
+38. Tidak. Tabel adalah kontrak bit, margin berasal dari karakterisasi elektris.
+39. Keluaran bisa bergantung pada riwayat atau keadaan tak stabil.
+40. Tidak, itu batas atas dengan kondisi yang ditentukan.
+
+#### Evaluasi mandiri
+
+1. Buktikan toleransi noise rendah dan tinggi melalui pertidaksamaan.
+2. Ambang 0,15;0,25;0,6;0,9 V. Apakah gangguan magnitudo 0,12 V terjamin aman untuk kedua bit?
+3. Tunjukkan bahwa margin positif memaksa rentang keluaran melampaui lebar input transisi.
+4. Berikan alasan affine dengan gain mutlak lebih dari satu gagal dalam batas 0..VDD.
+5. Nilai VTC contoh pada 0,575 V, apakah bit output harus sah?
+6. Dua inverter seri menjadi fungsi apa? Tentukan batas delay jika masing-masing 3 dan 5 ns.
+7. Buktikan regresi terhadap akumulasi noise dalam rantai gerbang ideal.
+8. Tentukan empat bagian kontrak gerbang dan contoh pelanggaran.
+9. Sebutkan tiga batas model ketika perangkat nyata dihubungkan.
+10. Bandingkan bukti tabel, model timing dan pengukuran.
+
+#### Pembahasan evaluasi
+
+1. Untuk nol $v_A\le VOL$, tambahkan noise paling besar VIL-VOL, sehingga $v_B\le VIL$. Untuk satu $v_A\ge VOH$, kurangi paling banyak VOH-VIH, sehingga $v_B\ge VIH$.
+2. Tidak: margin rendah 0,10 V dan tinggi 0,30 V. Gangguan 0,12 melampaui margin rendah.
+3. Selisih VOH-VOL = margin tinggi + lebar transisi + margin rendah.
+4. Rentang fungsi affine sepanjang VDD masukan adalah magnitudo gain kali VDD, lebih dari seluruh rentang keluaran yang diizinkan.
+5. 0,6 V; input di daerah tak terjamin, tidak ada keharusan output bit sah.
+6. Fungsi identitas; batas 8 ns setelah input sah dengan syarat komposisi.
+7. Basis satu sambungan memenuhi margin. Langkah induksi: perangkat membaca bit sah, melakukan fungsi benar, menghasilkan keluaran sah; sambungan berikutnya tetap memenuhi margin. Tidak membutuhkan penjumlahan galat semua tahap.
+8. Input sah, output sah, fungsi, timing. Contoh keluaran yang benar tetapi terlambat tidak memenuhi timing.
+9. Kompatibilitas tegangan/arus, beban dan timing; variasi PVT harus masuk batas yang berlaku.
+10. Tabel memeriksa fungsi bit; timing membuktikan jaminan waktu dari model; pengukuran menguji perilaku fisik di kondisi yang benar-benar dicoba.
+
+Target 24/30, tiga poin per soal untuk kontrak, derivasi, interpretasi. Sebelum lanjut, bedakan daerah tak terjamin dari nilai bit ketiga dan batas aman fisik.
+
+#### Kredit sumber
+
+- K29 Chris Terman, MIT 6.004 S17 [Lecture 2](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/) bagian actual digital thresholds, static discipline, noise margins, VTC dan gain; [Lecture 3](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/) bagian actual propagation delay. Model angka, fungsi dan soal dibuat orisinal; bukan karakterisasi chip nyata.
+
+### Bab 2.1 A — MOSFET dan gerbang CMOS
+
+Pada bab sebelumnya kita mendapatkan persyaratan yang agak sulit: keluaran harus mampu kembali ke daerah tegangan yang kuat, dan transisi harus mempunyai penguatan. Kita sekarang menengok komponen yang membuat hal ini mungkin.
+
+Fokusnya bukan fabrikasi transistor atau desain layout manufaktur. Kita menggunakan model perangkat, kemudian menurunkan rangkaian gerbang statis yang dapat diuji melalui logika.
+
+#### TCA02.01 — Semikonduktor, doping dan terminal MOSFET
+
+*Semiconductor* berarti bahan dengan sifat hantaran yang tidak sama dengan logam penghantar ideal atau isolator ideal. Dalam silikon kristalin, elektron menempati keadaan energi tertentu. Energi, suhu dan penambahan atom tertentu dapat mengubah jumlah pembawa muatan yang dapat bergerak.
+
+*Doping* berarti penambahan pengotor yang terkontrol untuk mengubah karakter bahan. Bahan tipe n memiliki elektron sebagai pembawa mayoritas; tipe p memiliki hole (keadaan kosong efektif yang bertindak seperti muatan positif) sebagai pembawa mayoritas. Jangan mengartikan seluruh potongan sebagai bermuatan positif atau negatif neto hanya dari huruf p/n.
+
+MOSFET adalah singkatan *metal–oxide–semiconductor field-effect transistor*. Kata *field effect* menekankan pengendalian hantaran melalui medan listrik. Nama historis tetap dipakai meskipun teknologi gate/dielektrik modern tidak harus persis material asalnya.
+
+Empat terminal model:
+
+- Gate (G): terminal pengendali medan.
+- Source (S): terminal pembawa terkait sumber dalam model operasi.
+- Drain (D): terminal terkait aliran pembawa lainnya.
+- Body atau bulk (B): terminal badan bahan semikonduktor.
+
+Pada n-channel MOSFET enhancement, gerbang dan body dipisahkan lapisan dielektrik; perubahan tegangan gate relatif terhadap source mengubah kondisi dekat permukaan body. Jika cukup kuat, kanal inversi yang dapat menghantarkan muncul antara source dan drain.
+
+Dalam model sederhana, nMOS pada rangkaian pull-down memerlukan gate tinggi relatif source rendah agar menghantar. pMOS adalah jenis komplementer dalam rangkaian pull-up; gate rendah relatif source tinggi membuat kanal menghantar.
+
+**Epistemologi.** Model kanal dan jenis pembawa berasal dari fisika perangkat dan karakterisasi. Kita tidak akan menebak jumlah pembawa atau parameter sebuah proses dari nama node nanometer. Rangkaian logika nanti menggunakan abstraksi yang lebih sederhana dan batasnya dinyatakan.
+
+#### TCA02.02 — VGS, tegangan threshold dan wilayah operasi
+
+Tegangan gate-source adalah beda potensial antara gate dan source:
+
+```math
+V_{\mathrm{GS}}=V_G-V_S.
+```
+
+Tegangan drain-source:
+
+```math
+V_{\mathrm{DS}}=V_D-V_S.
+```
+
+Untuk enhancement nMOS model kanal panjang, threshold $V_T$ positif. Di bawah ambang, model sakelar ideal menganggap kanal off. Pada perangkat nyata masih ada arus subthreshold.
+
+Perlu membedakan threshold transistor, yang berhubungan pembentukan kanal, dari VIL dan VIH sebuah gerbang. Ketiganya tidak identik.
+
+Berikut model arus kanal panjang sangat disederhanakan, untuk nMOS dengan $V_{\mathrm{DS}}\ge0$ dan source dan body pada potensial sama, mobilitas konstan dan body effect diabaikan. Parameter $\beta>0$ bergantung dimensi dan mobilitas kanal.
+
+```math
+I_D\approx
+\begin{cases}
+0,&V_{\mathrm{GS}}\le V_T,\\
+\beta((V_{\mathrm{GS}}-V_T)V_{\mathrm{DS}}-V_{\mathrm{DS}}^2/2),&
+0\le V_{\mathrm{DS}}<V_{\mathrm{GS}}-V_T,\\
+\beta(V_{\mathrm{GS}}-V_T)^2/2,&V_{\mathrm{DS}}\ge V_{\mathrm{GS}}-V_T,\quad V_{\mathrm{GS}}>V_T.
+\end{cases}
+```
+
+Kondisi wilayah kedua juga mengandaikan $V_{\mathrm{GS}}>V_T$. Rumus ini adalah bentuk pengayaan model square-law kanal panjang; bukan model teknologi silikon tertentu.
+
+Wilayah tengah disebut linear/triode, tempat arus bergantung pada VDS dan overdrive $V_{\mathrm{GS}}-V_T$. Pada VDS kecil, suku kuadratnya lebih kecil, sehingga kemiringan kurva arus terhadap VDS mendekati $\beta(V_{\mathrm{GS}}-V_T)$.
+
+Wilayah terakhir disebut saturasi. Ini tidak berarti sakelar pasti menghantar tanpa resistansi; arus mendekati batas ideal model untuk overdrive tetap. Batas model yang benar ialah VDS sama dengan overdrive, bukan VDS sama dengan VGS. K29 menerangkan pinch-off secara kualitatif; kita menyatakan syarat ideal lebih tepat dan tidak memakai penjelasan tunneling sebagai mekanisme umum arus setelah pinch-off.
+
+**Contoh.** Ambil VGS=0,9 V, VT=0,4 V, beta=2 mA/V².
+
+Untuk VDS=0,1 V, overdrive=0,5 V, sehingga triode.
+
+```math
+I_D=2(0.5(0.1)-0.1^2/2)=0.09\ \mathrm{mA}.
+```
+
+Untuk VDS=0,6 V, model saturasi:
+
+```math
+I_D=\frac{2(0.5)^2}{2}=0.25\ \mathrm{mA}.
+```
+
+Keduanya hanya keluaran model. Parameter nyata dan channel-length modulation, body effect, subthreshold, kecepatan pembawa serta efek kanal pendek memerlukan model perangkat yang lebih lengkap.
+
+#### TCA02.03 — nMOS, pMOS dan model sakelar
+
+Untuk membangun gerbang statis, kita sederhanakan transistor menjadi sakelar yang dikendalikan bit. Ingat asumsi: terminal source/bulk ditempatkan sesuai desain, masukan sah, catu sesuai, keadaan stabil.
+
+Dalam model saat gate mendapat bit A:
+
+| Bit A | nMOS pull-down | pMOS pull-up |
+|---|---|---|
+| 0 | terbuka | tertutup |
+| 1 | tertutup | terbuka |
+
+Sakelar terbuka memutus jalur dalam model; sakelar tertutup menyediakan jalur. Sifat itu bukan pernyataan résistansi nol nyata. Dua sakelar seri baru menyediakan jalur saat keduanya tertutup. Dua paralel menyediakan jalur ketika setidaknya satu tertutup.
+
+*Pull-down* adalah jaringan yang menarik simpul keluaran menuju GND. *Pull-up* menariknya menuju VDD. Kita akan menggunakan nMOS pada pull-down dan pMOS pada pull-up, bukan menganggap setiap transistor tunggal dapat mengirim semua level dengan kualitas sama.
+
+Kasus jaringan yang salah:
+
+- Kedua jaringan off: node dapat mengambang (*floating*); kapasitansi menyimpan muatan sementara, tetapi bukan keluaran logika kombinasi yang dijamin.
+- Kedua jaringan on: ada jalur dari catu ke ground (*contention* atau konflik), keluaran tidak dapat dipastikan dengan model sakelar sederhana. Arus nyata dibatasi resistansi, tetapi bukan kondisi logika sah yang direncanakan.
+
+Pada perubahan tegangan masukan, kedua jaringan bisa aktif sesaat. Kontrak gerbang stabil tidak mengatakan tidak pernah ada arus transien. Analisis energi dan delay akan membahasnya.
+
+#### TCA02.04 — Inverter CMOS dan jaringan komplementer
+
+CMOS adalah singkatan *complementary metal-oxide-semiconductor*, penggunaan nMOS dan pMOS secara komplementer.
+
+Inverter statis paling kecil menggunakan satu nMOS pull-down dan satu pMOS pull-up, kedua gate menerima bit yang sama. Gambarkan model sambungan:
+
+```text
+VDD
+ |
+pMOS (gate A)
+ |
+ +---- Y
+ |
+nMOS (gate A)
+ |
+GND
+```
+
+Untuk A=0, pMOS on, nMOS off. Y terhubung ke VDD, sehingga Y=1 setelah waktu stabil.
+
+Untuk A=1, pMOS off, nMOS on. Y terhubung ke ground, sehingga Y=0.
+
+```math
+Y=\neg A.
+```
+
+Di kedua masukan sah, tepat satu jaringan aktif. Inilah sifat komplementer. Saat masukan menyapu daerah transisi, hubungan listrik nonlinier menghasilkan karakteristik alih, tetapi tabel di atas tidak menentukan tegangan detailnya.
+
+Inverter kedua dapat dipasang setelah yang pertama untuk membentuk buffer. Fungsi bit kembali menjadi A. Gerbang kedua mengonsumsi ruang dan menambah delay, bahkan jika fungsi matematikanya identitas.
+
+**Epistemologi.** Hubungan logika dibuktikan dari model sakelar dan konektivitas. Gerbang fisik harus diuji atau dianalisis menggunakan model komponen untuk mendapatkan VTC, delay dan margin. Persamaan NOT bukan hasil karakterisasi silikon.
+
+#### TCA02.05 — NAND, NOR dan dualitas seri-paralel
+
+NAND adalah pemendekan NOT-AND. Untuk membangun NAND dua input, pilih jalur pull-down yang hanya aktif ketika A dan B bernilai satu: dua nMOS seri.
+
+Pull-up harus aktif pada kasus kebalikannya, yaitu ketika A=0 atau B=0. Dua pMOS paralel memenuhi tepat syarat tersebut.
+
+```math
+P_{\mathrm{down}}=A\land B,\qquad
+P_{\mathrm{up}}=\neg A\lor\neg B.
+```
+
+Dengan De Morgan, kedua kondisi saling berlawanan.
+
+```math
+Y=\neg(A\land B).
+```
+
+NOR adalah NOT-OR. Pull-down memakai dua nMOS paralel, pull-up memakai dua pMOS seri.
+
+```math
+Y=\neg(A\lor B).
+```
+
+| A | B | NAND | NOR |
+|---:|---:|---:|---:|
+| 0 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+
+Gerbang AND dapat dibuat dari NAND diikuti inverter. Gerbang OR dapat dibuat dari NOR dan inverter. Ini membuktikan fungsi model, bukan mengatakan desain pasti optimal untuk semua teknologi.
+
+##### Dualitas jaringan
+
+Dalam model seri-paralel, jika kondisi jalur nMOS adalah fungsi F dengan AND untuk seri dan OR untuk paralel, buat jaringan pMOS dengan bertukar seri/paralel dan menggunakan kondisi sakelar $\neg A$ untuk setiap gate A. Hasilnya $\neg F$.
+
+Bukti induktif pada pohon struktur:
+
+1. Satu sakelar: n aktif jika A, p aktif jika tidak A.
+2. Seri dua sub-jaringan: kondisi $F_1\land F_2$. Dual paralel memberi $\neg F_1\lor\neg F_2=\neg(F_1\land F_2)$.
+3. Paralel dua sub-jaringan: kondisi $F_1\lor F_2$. Dual seri memberi $\neg F_1\land\neg F_2=\neg(F_1\lor F_2)$.
+
+Karena setiap jaringan dalam kelas ini dibangun oleh operasi tersebut, sifat komplementer berlaku untuk semua pola gate sah. Ini prinsip desain, bukan klaim semua rangkaian transistor umum merupakan pohon seri-paralel.
+
+#### Latihan berjenjang
+
+1. Gate 1, source 0, drain 0.4 V. Hitung VGS dan VDS.
+2. Gate 0.9, source 0.2, drain 0.8 V. Hitung VGS dan VDS.
+3. Gate 0.3, source 0.1, drain 0.5 V. Hitung VGS dan VDS.
+4. Gate 0.7, source 0.4, drain 0.5 V. Hitung VGS dan VDS.
+5. Gate 1.2, source 0.3, drain 0.7 V. Hitung VGS dan VDS.
+6. nMOS model beta=2 mA/V², VGS=0.3, VT=0.4, VDS=0.2 V. Tentukan wilayah dan arus.
+7. nMOS model beta=2 mA/V², VGS=0.8, VT=0.4, VDS=0.1 V. Tentukan wilayah dan arus.
+8. nMOS model beta=2 mA/V², VGS=1, VT=0.5, VDS=0.6 V. Tentukan wilayah dan arus.
+9. nMOS model beta=2 mA/V², VGS=0.9, VT=0.4, VDS=0.5 V. Tentukan wilayah dan arus.
+10. nMOS model beta=2 mA/V², VGS=0.7, VT=0.3, VDS=0.2 V. Tentukan wilayah dan arus.
+11. nMOS model beta=2 mA/V², VGS=1.1, VT=0.5, VDS=0.2 V. Tentukan wilayah dan arus.
+12. nMOS model beta=2 mA/V², VGS=0.2, VT=0.3, VDS=0.7 V. Tentukan wilayah dan arus.
+13. nMOS model beta=2 mA/V², VGS=0.8, VT=0.3, VDS=0.7 V. Tentukan wilayah dan arus.
+14. nMOS model beta=2 mA/V², VGS=0.9, VT=0.5, VDS=0.1 V. Tentukan wilayah dan arus.
+15. nMOS model beta=2 mA/V², VGS=1.2, VT=0.4, VDS=0.4 V. Tentukan wilayah dan arus.
+16. NAND dengan A=0, B=0: jaringan mana aktif dan output?
+17. NOR dengan A=0, B=0: jaringan mana aktif dan output?
+18. NAND dengan A=0, B=1: jaringan mana aktif dan output?
+19. NOR dengan A=0, B=1: jaringan mana aktif dan output?
+20. NAND dengan A=1, B=0: jaringan mana aktif dan output?
+21. NOR dengan A=1, B=0: jaringan mana aktif dan output?
+22. NAND dengan A=1, B=1: jaringan mana aktif dan output?
+23. NOR dengan A=1, B=1: jaringan mana aktif dan output?
+24. Apa arti MOSFET?
+25. Apa fungsi gate?
+26. Apa beda tipe n dan p?
+27. Apa itu doping?
+28. Apakah VT transistor sama dengan VIH gerbang?
+29. Apakah transistor off selalu arus tepat nol?
+30. Apa yang terjadi jika pull-up dan pull-down keduanya off?
+31. Apa yang terjadi jika keduanya on?
+32. Apa hubungan gate pMOS dan nMOS pada inverter?
+33. Bagaimana membentuk AND dari NAND?
+34. Bagaimana membentuk OR dari NOR?
+35. Berapa transistor dalam inverter statis sederhana?
+36. Berapa transistor NAND dua input model komplementer?
+37. Berapa transistor NOR dua input model komplementer?
+38. Apakah resistor ekuivalen konstan cukup untuk seluruh operasi MOSFET?
+39. Jelaskan mengapa dualitas bukan jaminan timing.
+40. Apakah semua fabrikasi transistor memakai struktur material yang sama?
+
+#### Pembahasan latihan
+
+1. $V_{GS}=1$ V, $V_{DS}=0.4$ V.
+2. $V_{GS}=0.7$ V, $V_{DS}=0.6$ V.
+3. $V_{GS}=0.2$ V, $V_{DS}=0.4$ V.
+4. $V_{GS}=0.3$ V, $V_{DS}=0.1$ V.
+5. $V_{GS}=0.9$ V, $V_{DS}=0.4$ V.
+6. Overdrive -0.1 V; off ideal. Arus model 0 mA.
+7. Overdrive 0.4 V; triode. Arus model 0.07 mA.
+8. Overdrive 0.5 V; saturasi ideal (termasuk batas). Arus model 0.25 mA.
+9. Overdrive 0.5 V; saturasi ideal (termasuk batas). Arus model 0.25 mA.
+10. Overdrive 0.4 V; triode. Arus model 0.12 mA.
+11. Overdrive 0.6 V; triode. Arus model 0.2 mA.
+12. Overdrive -0.1 V; off ideal. Arus model 0 mA.
+13. Overdrive 0.5 V; saturasi ideal (termasuk batas). Arus model 0.25 mA.
+14. Overdrive 0.4 V; triode. Arus model 0.07 mA.
+15. Overdrive 0.8 V; triode. Arus model 0.48 mA.
+16. Pull-up aktif, pull-down mati, output 1.
+17. Pull-up aktif, pull-down mati, output 1.
+18. Pull-up aktif, pull-down mati, output 1.
+19. Pull-down aktif, pull-up mati, output 0.
+20. Pull-up aktif, pull-down mati, output 1.
+21. Pull-down aktif, pull-up mati, output 0.
+22. Pull-down aktif, pull-up mati, output 0.
+23. Pull-down aktif, pull-up mati, output 0.
+24. Metal–oxide–semiconductor field-effect transistor.
+25. Mengendalikan kanal melalui medan listrik; bukan terminal aliran utama kanal.
+26. Mayoritas pembawa elektron vs hole pada model semikonduktor.
+27. Pengotor terkontrol untuk mengubah sifat pembawa.
+28. Tidak. VT terkait kanal transistor; VIH terkait jaminan decode input gerbang.
+29. Tidak pada perangkat nyata; off ideal mengabaikan kebocoran.
+30. Node floating, nilai mungkin bergantung muatan dan kebocoran; tidak dijamin.
+31. Jalur catu ke ground, konflik dan keluaran tak terjamin oleh model.
+32. Masukan sama, perilaku sakelar komplementer.
+33. NAND diikuti NOT.
+34. NOR diikuti NOT.
+35. Dua, satu nMOS dan satu pMOS.
+36. Empat: dua nMOS seri, dua pMOS paralel.
+37. Empat: dua nMOS paralel, dua pMOS seri.
+38. Tidak, arus bergantung VGS/VDS dan parameter lain.
+39. Dualitas membuktikan konektivitas dan fungsi stabil; delay membutuhkan beban, arus dan karakterisasi.
+40. Tidak. Model dasar konseptual tidak menentukan proses aktual.
+
+#### Evaluasi mandiri
+
+1. Jelaskan prinsip MOSFET dari gate ke kanal, tanpa menyamakan gate dengan sakelar mekanik.
+2. Untuk VGS=0,8 V, VT=0,3 V, beta=1 mA/V², hitung arus pada VDS 0,2 V dan 0,7 V.
+3. Buktikan kontinuitas square-law di batas VDS=VGS-VT.
+4. Berikan tabel inverter dan jaringan komplementer.
+5. Tunjukkan mengapa dua nMOS seri dan dua pMOS seri bukan NAND yang sah.
+6. Buktikan komplementaritas NAND dua input dengan De Morgan.
+7. Buktikan dualitas paralel dua sub-jaringan.
+8. Gambar secara deskriptif NOR tiga input.
+9. Beri contoh alasan mengapa dua inverter tidak setara secara fisik dengan satu kawat.
+10. Apa yang harus diketahui sebelum mengklaim gate nyata valid?
+
+#### Pembahasan evaluasi
+
+1. Perubahan beda potensial gate terhadap source/body membentuk medan, memodulasi pembawa di permukaan sehingga jalur menghantar atau tidak. Sakelar adalah abstraksi kondisi operasi.
+2. Overdrive 0,5. Triode $0.5(0.2)-0.2^2/2=0.08$ mA; saturasi 0,125 mA.
+3. Misalkan overdrive k. Triode di d=k menjadi $\beta(k^2-k^2/2)=\beta k^2/2$, sama dengan saturasi.
+4. A=0: pMOS on, nMOS off, Y=1. A=1: pMOS off, nMOS on, Y=0.
+5. Saat A≠B, nMOS seri tidak aktif dan pMOS seri juga tidak aktif; keluaran floating.
+6. Kondisi down $A\land B$, up $\neg A\lor\neg B=\neg(A\land B)$; tepat satu aktif.
+7. Kondisi down $F_1\lor F_2$. Dual seri up $\neg F_1\land\neg F_2$, sama dengan negasinya.
+8. Tiga nMOS paralel ke ground, tiga pMOS seri ke VDD; keluaran satu hanya jika ketiga input nol.
+9. Fungsi bit mungkin sama, tetapi inverter menambah delay, kapasitansi, energi, regenerasi dan batas keluaran.
+10. Spesifikasi karakteristik input/output, operasi PVT, beban, timing dan pengujian/karakterisasi model perangkat.
+
+Skor 0–3 per soal, target 24/30. Pisahkan alasan fisik, model dan bukti fungsi logika.
+
+#### Kredit sumber dan batas
+
+- K29 Chris Terman, MIT 6.004 S17 [Lecture 3: CMOS](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/), bagian actual cross-section, terminal, NMOS/PMOS, complementary pull-up/down, inverter, NAND/NOR dan duality. Model square-law merupakan pengayaan kanal panjang, threshold overdrive diperjelas; tidak mengklaim parameter teknologi atau pembuatan chip. Persamaan dan contoh orisinal. Petzold 2000 scan, Weste/Harris CMOS dan Harris/Harris DDCA belum diperiksa penuh.
+
+- K32, MIT 6.012 Spring 2009 [Lecture 8](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/1aadf127cb5e71ec1577aa244e2b3773_MIT6_012S09_lec08.pdf) pp8–14 dan [Lecture 9](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-spring-2009/4dd0f37dcb3a9617b66b82a33894ef73_MIT6_012S09_lec09.pdf) pp2–5,8 actual, square-law dan pinch-off dengan body-source nol. Bentuk beta = W/L kali mobilitas dan kapasitansi oxide per luas. Tidak menganggap mekanisme tunneling sebagai syarat arus kanal setelah pinch-off.
+
+### Bab 2.1 B — Gerbang kompleks, delay, energi dan implementasi
+
+Satu inverter mempunyai dua transistor. Namun komputer membutuhkan jaringan yang bisa melakukan banyak fungsi dengan waktu dan energi yang masuk akal. Kita akan memperluas aturan gerbang komplementer tanpa kehilangan keterbacaan.
+
+#### TCA02.06 — Gerbang kompleks, AOI/OAI dan batas topologi
+
+AOI adalah singkatan AND–OR–Invert. OAI adalah OR–AND–Invert. Nama menunjukkan urutan operasi logika yang digabung dalam satu jaringan transistor statis.
+
+Ambil fungsi:
+
+```math
+Y=\neg((A\land B)\lor C).
+```
+
+Jaringan pull-down harus aktif jika A dan B satu, atau C satu. Susun dua nMOS A/B seri, paralel dengan nMOS C.
+
+Jaringan pull-up adalah dualnya: pMOS A/B paralel, seri dengan pMOS C. Kondisi aktifnya:
+
+```math
+(\neg A\lor\neg B)\land\neg C
+=\neg((A\land B)\lor C).
+```
+
+Ada tiga transistor nMOS dan tiga pMOS: enam untuk bentuk contoh. Jika C=1, output nol untuk semua A,B. Jika C=0, fungsi NAND(A,B).
+
+| A | B | C | Y |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 1 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 0 |
+
+Untuk fungsi OAI $Y=\neg((A\lor B)\land C)$, kebalikannya: jaringan nMOS A/B paralel, seri C; jaringan pMOS A/B seri, paralel C.
+
+##### Batas satu gerbang complementary
+
+Dengan masukan langsung A, B dan seterusnya pada gate, jaringan pull-down seri-paralel nMOS bersifat monoton terhadap kenaikan bit. Menambah bit satu tidak dapat memutus jalur nMOS yang sebelumnya aktif.
+
+Output logika negasinya bersifat non-increasing pada setiap input. AND bukan fungsi demikian: jika B=1, menaikkan A dari 0 ke 1 menaikkan output. XOR juga bisa menaikkan atau menurunkan hasil bergantung masukan lain.
+
+Karenanya, satu pasangan pull-down/pull-up dengan asumsi input langsung tidak otomatis dapat mengimplementasi seluruh fungsi. Kita perlu inverter tambahan, masukan yang telah dikomplemen atau jaringan gerbang lain. Secara abstrak NAND universal, tetapi universalitas jaringan tidak sama dengan kemampuan satu gerbang.
+
+**Epistemologi.** Bukti monotonicity didasarkan pada topologi sakelar ideal; ia tidak menuntut transistor nyata mempunyai arus monoton tanpa pengecualian pada seluruh kondisi. Ukuran area dan delay perlu karakterisasi teknologi.
+
+#### TCA02.07 — Kapasitansi beban, sizing dan delay gerbang
+
+*Load* (beban) dalam model gerbang berarti elemen listrik yang harus digerakkan keluaran, termasuk simpul dan gate transistor tahap berikutnya. *Sizing* berarti menentukan ukuran transistor untuk memenuhi kinerja.
+
+Ketika inverter menarik output turun, muatan beban mengalir lewat nMOS yang aktif. Model satu resistor dan satu kapasitor dari Bab 1 memberi waktu mencapai ambang keluaran rendah VOL dari VDD:
+
+```math
+t_{\mathrm{fall}}=R_nC_L\ln\left(\frac{V_{\mathrm{DD}}}{V_{\mathrm{OL}}}\right).
+```
+
+Pengisian melalui pMOS dari nol sampai VOH memberi:
+
+```math
+t_{\mathrm{rise}}=R_pC_L\ln\left(\frac{V_{\mathrm{DD}}}{V_{\mathrm{DD}}-V_{\mathrm{OH}}}\right).
+```
+
+Kedua formula mengandaikan ambang di antara 0 dan VDD, input sudah berpindah ideal, R konstan dan C linear.
+
+**Contoh.** Model VDD=1 V, VOL=0,1 V, VOH=0,9 V, Rn=2 kΩ, Rp=3 kΩ, CL=10 fF.
+
+```math
+R_nC_L=20\ \mathrm{ps},\qquad R_pC_L=30\ \mathrm{ps}.
+```
+
+```math
+t_{\mathrm{fall}}=20\ln 10\approx46.05\ \mathrm{ps}.
+```
+
+```math
+t_{\mathrm{rise}}=30\ln 10\approx69.08\ \mathrm{ps}.
+```
+
+Ini estimasi waktu model setelah input berubah seketika. Spesifikasi propagation delay sebenarnya perlu mempertimbangkan gelombang input, definisi threshold, variasi beban dan PVT; bukan mengambil nilai nominal ini sebagai jaminan.
+
+Memperlebar transistor dapat meningkatkan arus drive dan mengurangi resistansi efektif dalam model tertentu. Namun gate transistor yang diperlebar umumnya menambah kapasitansi yang harus digerakkan tahap sebelumnya. Mengurangi delay satu tahap dapat memperlambat tahap lain.
+
+Misalkan model buatan memiliki beban C=X+C0, dengan X proporsional lebar transistor berikutnya. Penggerak tahap sekarang membutuhkan waktu sebanding R(X+C0). Bila transistor berikutnya menjadi dua kali lebih lebar, waktu tahap berikutnya mungkin membaik, tetapi beban tahap sekarang bertambah. Tujuan optimasi adalah keseluruhan jalur, bukan hanya satu gerbang.
+
+#### TCA02.08 — Switching energy dan daya dinamis
+
+*Energy* adalah besaran kerja/energi dalam joule. *Power* (daya) adalah laju pemakaian energi per waktu, satuannya watt.
+
+Pada pengisian ideal dari 0 ke VDD, sumber tegangan tetap menyediakan:
+
+```math
+E_{\mathrm{supply}}=C_LV_{\mathrm{DD}}^2.
+```
+
+Separuh energi tersimpan pada kapasitor, separuh terdisipasi. Ketika kapasitor dikosongkan melalui resistor, sisa energi terdisipasi juga. Jadi satu siklus charge–discharge penuh memakai energi sumber $C_LV_{\mathrm{DD}}^2$ dalam model.
+
+Jika frekuensi peristiwa pengisian adalah $f_{01}$ per sekon:
+
+```math
+P_{\mathrm{dyn}}=f_{01}C_LV_{\mathrm{DD}}^2.
+```
+
+Bila clock berfrekuensi f dan rata-rata jumlah transisi 0→1 per siklus adalah $\alpha$, kita dapat menulis:
+
+```math
+P_{\mathrm{dyn}}=\alpha f C_LV_{\mathrm{DD}}^2.
+```
+
+Definisi aktivitas $\alpha$ harus disebutkan. Jika seseorang menghitung kedua tepi (0→1 dan 1→0) sebagai peristiwa, faktor 1/2 dapat muncul dalam model steady-state. Jangan mencampurkan konvensi.
+
+**Contoh.** CL=4 fF, VDD=0,8 V, clock 500 MHz, aktivitas 0,25.
+
+```math
+P=0.25(5\times10^8)(4\times10^{-15})(0.8)^2
+=3.2\times10^{-7}\ \mathrm W.
+```
+
+Itu 0,32 μW untuk satu simpul model. Jika ada 2000 simpul dengan asumsi sama, hasil penjumlahan model 0,64 mW. Bukan pengukuran daya perangkat.
+
+Mengurangi tegangan menjadi 0,7 V pada C, f dan aktivitas tetap memberi rasio daya:
+
+```math
+\frac{0.7^2}{0.8^2}=0.765625.
+```
+
+Pengurangan sekitar 23,4 persen dalam model. Namun menurunkan tegangan nyata dapat mengubah timing, noise margin, arus dan frekuensi yang aman. Tidak ada jaminan bahwa perangkat tetap menjalankan workload sama.
+
+K29 menggunakan satu angka frekuensi pada uraian satu siklus energi. Koreksi satuan penting: CV² adalah joule per siklus ideal; fCV² adalah watt, bukan joule.
+
+#### TCA02.09 — Leakage, short-circuit dan pengurangan aktivitas
+
+*Leakage* berarti kebocoran arus. Model sakelar off yang sempurna tidak mempunyai arus, tetapi transistor nyata dapat menghantar sedikit di bawah threshold atau melalui dielektrik dan sambungan.
+
+Komponen daya pertama adalah daya statis:
+
+```math
+P_{\mathrm{static}}\approx V_{\mathrm{DD}}I_{\mathrm{leak}}.
+```
+
+Komponen kedua daya switching seperti sebelumnya.
+
+Komponen ketiga *short-circuit power*: selama peralihan, pMOS dan nMOS dapat menghantar bersamaan, mengalirkan arus langsung dari catu untuk selang pendek. Bentuk peristiwa dan energi bergantung gelombang, transistor dan beban.
+
+Dalam model pemisahan komponen pertama:
+
+```math
+P_{\mathrm{total}}\approx P_{\mathrm{static}}+P_{\mathrm{switch}}+P_{\mathrm{sc}}.
+```
+
+Sering ada komponen tambahan seperti konsumsi interconnect, clock tree, I/O dan regulator. Penjumlahan harus konsisten supaya tidak terjadi hitung ganda.
+
+**Contoh.** VDD=1 V, kebocoran total model 40 μA; switching 150 μW; short-circuit 10 μW. Total 200 μW.
+
+Mengurangi aktivitas sebesar separuh dalam model dengan lainnya tetap menurunkan switching menjadi 75 μW, total menjadi 125 μW. Bukan separuh daya total.
+
+Ada tiga gagasan desain yang berbeda:
+
+- *Clock gating*: mencegah clock berubah pada kelompok register yang tidak perlu diperbarui, dengan rangkaian yang menjamin timing.
+- *Operand isolation*: menjaga input modul tak dipakai tetap stabil agar logika internal tidak terus menghitung.
+- *Power gating*: memutus pasokan suatu domain; memerlukan kebijakan retensi state, isolasi dan wake-up.
+
+Mematikan clock bukan otomatis mematikan seluruh kebocoran atau semua transisi kombinasi. Tidak asal menghubungkan gerbang AND ke clock karena glitch dapat menciptakan edge tak diinginkan.
+
+#### TCA02.10 — Layout, teknologi dan tingkat verifikasi
+
+*Integrated circuit* (IC) adalah rangkaian yang dibuat sebagai struktur terintegrasi pada material. *Layout* adalah representasi geometris bentuk lapisan dan sambungan. *Netlist* menyatakan daftar koneksi komponen; ia tidak selalu menggambarkan posisi atau dimensi fisik.
+
+Secara konseptual alur desain:
+
+1. Tentukan fungsi logika dan batas timing/daya.
+2. Bangun rangkaian atau deskripsi HDL.
+3. Sintesis ke jaringan sel.
+4. Penempatan dan routing pada model proses yang sesuai.
+5. Ekstrak parasitik dan periksa aturan fisik serta kesetaraan koneksi.
+6. Verifikasi fungsi, timing dan daya di kondisi yang ditetapkan.
+7. Implementasi dan karakterisasi fisik jika benar-benar ada akses teknologi.
+
+Istilah PVT merujuk *process, voltage, temperature*. Suatu batas nominal pada satu contoh bukan batas maksimum seluruh PVT. *Standard cell* adalah blok rangkaian yang telah didesain dan dikarakterisasi dalam library teknologi tertentu. Nama gerbang NAND di dua library tidak menjamin delay atau konsumsi sama.
+
+Gambar penampang planar MIT 6.004 adalah cara mengenalkan fungsi lapisan/difusi; teknologi lain menggunakan geometri berbeda. Hukum Moore adalah pengamatan historis tren integrasi transistor, bukan hukum fisika yang menjamin laju penyusutan, kecepatan atau biaya masa depan.
+
+Penting membedakan:
+- bukti matematis fungsi gerbang,
+- simulasi digital berbasis perubahan bit,
+- simulasi rangkaian dengan model transistor,
+- analisis timing statis,
+- pemeriksaan geometri dan konektivitas layout,
+- uji perangkat nyata.
+
+Masing-masing menemukan kelas kesalahan berbeda. Sebuah desain dapat lolos tabel kebenaran tetapi gagal timing; dapat lolos model timing tetapi gagal karena parameter dan kondisi yang berbeda.
+
+##### Praktikum model sakelar yang bisa diulang
+
+Kode berikut menguji AOI dan jaringan dual. JavaScript hanya dipakai sebagai alat model diskret; bab C akan membahas bahasa mesin secara lebih dekat. Tidak ada simulator SPICE, HDL atau pengukuran transistor yang dijalankan.
+
+```js
+let checked = 0;
+for (let a = 0; a < 2; a++) {
+  for (let b = 0; b < 2; b++) {
+    for (let c = 0; c < 2; c++) {
+      const down = Boolean((a && b) || c);
+      const up = Boolean((!a || !b) && !c);
+      const specification = !((a && b) || c);
+      if (up === down || up !== specification) {
+        throw Error("AOI mismatch");
+      }
+      checked++;
+    }
+  }
+}
+console.log(checked);
+```
+
+Keluaran yang diharapkan 8. Eksekusi JavaScript dalam lingkungan V8 pemeriksaan naskah menghasilkan 8; versi V8 tidak terekspos sehingga tidak membuat klaim toolchain perangkat spesifik. Coba jalankan sendiri sebagai skrip dengan Node.js yang terpasang dan catat `node --version` pada mesin sendiri. Pemeriksaan membuktikan delapan pola sah model, bukan tegangan atau delay fisik.
+
+#### Latihan berjenjang
+
+1. AOI A=0, B=0, C=0. Hitung output.
+2. AOI A=0, B=0, C=1. Hitung output.
+3. AOI A=0, B=1, C=0. Hitung output.
+4. AOI A=0, B=1, C=1. Hitung output.
+5. AOI A=1, B=0, C=0. Hitung output.
+6. AOI A=1, B=0, C=1. Hitung output.
+7. AOI A=1, B=1, C=0. Hitung output.
+8. AOI A=1, B=1, C=1. Hitung output.
+9. Model beban 5 fF, R=2 kΩ. Hitung RC dan waktu mencapai 90 persen saat mengisi.
+10. Model beban 8 fF, R=3 kΩ. Hitung RC dan waktu mencapai 90 persen saat mengisi.
+11. Model beban 7 fF, R=4 kΩ. Hitung RC dan waktu mencapai 90 persen saat mengisi.
+12. Model beban 9 fF, R=1 kΩ. Hitung RC dan waktu mencapai 90 persen saat mengisi.
+13. Model beban 4 fF, R=6 kΩ. Hitung RC dan waktu mencapai 90 persen saat mengisi.
+14. Energi satu siklus charge/discharge ideal C=2 fF dan V=1 V?
+15. Energi satu siklus charge/discharge ideal C=3 fF dan V=0.8 V?
+16. Energi satu siklus charge/discharge ideal C=5 fF dan V=0.6 V?
+17. Energi satu siklus charge/discharge ideal C=4 fF dan V=1.2 V?
+18. Energi satu siklus charge/discharge ideal C=10 fF dan V=0.5 V?
+19. C=4 fF, V=1 V, clock 100 MHz, aktivitas 0.1 rising/cycle. Hitung daya switching μW.
+20. C=2 fF, V=0.5 V, clock 200 MHz, aktivitas 0.5 rising/cycle. Hitung daya switching μW.
+21. C=5 fF, V=0.8 V, clock 500 MHz, aktivitas 0.25 rising/cycle. Hitung daya switching μW.
+22. C=8 fF, V=1 V, clock 250 MHz, aktivitas 0.2 rising/cycle. Hitung daya switching μW.
+23. C=10 fF, V=0.7 V, clock 100 MHz, aktivitas 0.4 rising/cycle. Hitung daya switching μW.
+24. VDD=1 V, leakage 5 μA, switching 22 μW, short-circuit 3 μW. Hitung total model.
+25. VDD=0.8 V, leakage 10 μA, switching 30 μW, short-circuit 2 μW. Hitung total model.
+26. VDD=1.2 V, leakage 5 μA, switching 16 μW, short-circuit 2 μW. Hitung total model.
+27. VDD=0.7 V, leakage 20 μA, switching 10 μW, short-circuit 3 μW. Hitung total model.
+28. VDD=1 V, leakage 50 μA, switching 20 μW, short-circuit 5 μW. Hitung total model.
+29. Apa itu AOI?
+30. Apa itu OAI?
+31. Mengapa AND langsung tidak dapat memakai satu pasangan jaringan n/p dengan input tanpa komplemen menurut model?
+32. Apakah membesarkan transistor selalu mempercepat seluruh rangkaian?
+33. Bedakan energi dan daya.
+34. Apakah gating clock menghapus leakage?
+35. Apa beda operand isolation dan clock gating?
+36. Mengapa power gating membutuhkan retensi?
+37. Apa beda netlist dan layout?
+38. Apa arti PVT?
+39. Apakah lulus simulasi digital menjamin chip dapat difabrikasi?
+40. Apa arti standard cell?
+
+#### Pembahasan latihan
+
+1. 1, dari negasi kondisi pull-down.
+2. 0, dari negasi kondisi pull-down.
+3. 1, dari negasi kondisi pull-down.
+4. 0, dari negasi kondisi pull-down.
+5. 1, dari negasi kondisi pull-down.
+6. 0, dari negasi kondisi pull-down.
+7. 0, dari negasi kondisi pull-down.
+8. 0, dari negasi kondisi pull-down.
+9. RC=10 ps; waktu $10\ln10\approx23.03$ ps.
+10. RC=24 ps; waktu $24\ln10\approx55.26$ ps.
+11. RC=28 ps; waktu $28\ln10\approx64.47$ ps.
+12. RC=9 ps; waktu $9\ln10\approx20.72$ ps.
+13. RC=24 ps; waktu $24\ln10\approx55.26$ ps.
+14. $CV^2=2$ fJ.
+15. $CV^2=1.92$ fJ.
+16. $CV^2=1.8$ fJ.
+17. $CV^2=5.76$ fJ.
+18. $CV^2=2.5$ fJ.
+19. $\alpha f CV^2=0.04$ μW (fF·MHz = nW).
+20. $\alpha f CV^2=0.05$ μW (fF·MHz = nW).
+21. $\alpha f CV^2=0.4$ μW (fF·MHz = nW).
+22. $\alpha f CV^2=0.4$ μW (fF·MHz = nW).
+23. $\alpha f CV^2=0.196$ μW (fF·MHz = nW).
+24. $1\cdot5+22+3=30$ μW.
+25. $0.8\cdot10+30+2=40$ μW.
+26. $1.2\cdot5+16+2=24$ μW.
+27. $0.7\cdot20+10+3=27$ μW.
+28. $1\cdot50+20+5=75$ μW.
+29. AND–OR–Invert, gabungan fungsi dengan keluaran terinversi.
+30. OR–AND–Invert.
+31. Kondisi down monoton dan output non-increasing; AND dapat meningkat ketika satu input meningkat.
+32. Tidak, input capacitance bertambah dan tahap penggerak sebelumnya dapat melambat.
+33. Energi dalam joule; daya energi per sekon.
+34. Tidak, mematikan perubahan clock berbeda dari memutus catu.
+35. Operand isolation menjaga data input stabil, clock gating menahan perubahan clock pada domain tertentu.
+36. Memutus catu dapat menghilangkan state volatil; kebijakan pemulihan perlu ditentukan.
+37. Netlist menyatakan konektivitas; layout memetakan geometri dan lapisan fisik.
+38. Process, voltage, temperature.
+39. Tidak; layout, aturan proses, timing, parasitik dan karakterisasi berbeda.
+40. Blok rangkaian yang didesain/karakterisasi untuk library proses tertentu.
+
+#### Evaluasi mandiri
+
+1. Buat jaringan pull-up/down OAI negasi ((A OR B) AND C), buktikan dual.
+2. Buktikan satu jaringan down seri-paralel monoton terhadap bit masukan.
+3. R=3 kΩ,C=20 fF,VDD=1, batas low 0,2 V. Hitung delay model pelepasan.
+4. Turunkan energi sumber dari pengisian kapasitor.
+5. Daya switching 12 μW pada V=1 V, ubah 0,8 V dengan parameter lain tetap.
+6. Jika 0→1 terjadi 25 kali per 100 clock dan 1→0 25 kali, definisikan alpha rising dan total edge.
+7. Total switching 80 μW dan statis 20 μW, abaikan lainnya. Aktivitas turun 25 persen. Hitung total.
+8. Berikan tiga alasan angka frekuensi tinggi tidak langsung menjadi bukti CPU lebih cepat.
+9. Urutkan deskripsi fungsi, netlist, layout dan validasi fisik. Jelaskan risiko tahap terlewat.
+10. Apakah uji AOI 8 pola membuktikan gate stabil pada semua suhu?
+
+#### Pembahasan evaluasi
+
+1. Down: nMOS A/B paralel, seri C. Up: pMOS A/B seri, paralel C. Kondisi up $(\neg A\land\neg B)\lor\neg C$, negasi kondisi down.
+2. Basis satu sakelar tidak berpindah dari on ke off ketika gate 0→1; AND dan OR mempertahankan monotonitas, sehingga induksi struktur.
+3. RC=60 ps; $t=60\ln5\approx96.57$ ps.
+4. Sumber konstan V menyediakan muatan Q=CV, maka energi VQ=CV²; energi tersimpan integral q/C menjadi setengah.
+5. Rasio 0,64, daya 7,68 μW. Bukan jaminan timing.
+6. Rising 0,25, total edge 0,5 per siklus. Rumus rising CV² vs edge 0,5CV² memberikan daya identik dalam steady state.
+7. Switching 60, total 80 μW; pengurangan 20 persen dari total 100.
+8. CPI, jumlah instruksi, beban/stall dan timing/termal berubah; pipeline dan memory behavior berbeda.
+9. Spesifikasi fungsi → netlist/sintesis → layout/ekstraksi → verifikasi dan karakterisasi. Tiap tahap menguji kontrak berbeda.
+10. Tidak. Ia memeriksa fungsi model diskret pada semua pola input, bukan kondisi analog, PVT atau timing.
+
+Target 24/30, tiga poin untuk kontrak, derivasi dan interpretasi. Setelah bab ini pembaca siap menghubungkan gerbang sebagai modul kombinasi, bukan menganggap fungsi bit sebagai seluruh perilaku listrik.
+
+#### Kredit dan batas sumber
+
+- K29 MIT 6.004 S17 [Lecture 3 CMOS](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/) bagian actual jaringan kompleks, model RC dan loading/sizing; [Lecture 8 Design Tradeoffs](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/) actual bagian static/dynamic power dan pengurangan transisi. Satuan CV² (energi) dan fCV² (daya) dikoreksi eksplisit.
+- K32 MIT 6.012 S09 L8–9 pp8–14/2–8 tentang kanal dan variasi arus; pengayaan derivasi dan test logika sepenuhnya orisinal. Model planar dan tren historis bukan spesifikasi proses mutakhir. Weste/Harris, Harris/Harris dan Petzold belum dibaca penuh; tidak ada klaim manufaktur atau simulator fisik.
+
+### Bab 3.1 A — Jalur data kombinasi dan pemilihan sinyal
+
+Prasyarat: RDI05, gerbang CMOS dan abstraksi digital dari dua bab pertama TCA. Operasi Boolean di sini diperlakukan sebagai kontrak nilai; sekarang kita akan membangun hubungan fisik antarport yang memenuhi kontrak itu.
+
+#### TCA03.01 — Spesifikasi kombinasi, port dan acyclic netlist
+
+Bayangkan sebuah kotak dengan dua masukan dan satu keluaran. Di dalam kotak itu boleh ada banyak transistor. Selama kontraknya dipenuhi, kotak dapat dipakai sebagai komponen tanpa mengetahui setiap transistornya.
+
+**Port** adalah titik antarmuka yang memiliki nama, arah dan lebar. Kata ini berasal dari gagasan pintu masuk atau keluar. Port masukan dibaca, port keluaran digerakkan oleh komponen. Beberapa antarmuka mempunyai arah dua arah, tetapi kontraknya perlu lebih teliti.
+
+**Net** adalah hubungan elektrik yang dipandang sebagai satu sinyal. **Netlist** adalah daftar komponen beserta hubungan antarpinnya. Sebuah pin bukan otomatis net baru: tiga pin dapat terhubung ke net yang sama.
+
+**Kombinasi** berarti nilai keluaran stabil hanya bergantung pada kombinasi nilai masukan saat ini. Tidak ada variabel keadaan sebelumnya dalam spesifikasi ideal:
+
+```math
+F:\{0,1\}^m\longrightarrow\{0,1\}^n.
+```
+
+Waktu tunggu tetap diperlukan secara fisik. Dua masukan sama yang diberikan setelah stabil harus menghasilkan keluaran sama, walaupun sejarah transisinya berbeda.
+
+Misalnya penguji ambang mempunyai tiga sensor $a,b,c$, semuanya bit. Spesifikasi $y=1$ jika sedikitnya dua sensor aktif.
+
+| a | b | c | y |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 |
+| 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+Gunakan tiga AND dan satu OR tiga masukan. Definisikan net perantara $u=ab$, $v=ac$, $w=bc$, dan $y=u+v+w$ (tanda tambah dalam persamaan Boolean berarti OR). Ini merupakan desain, bukan sekadar tabel.
+
+```text
+a ----+---- AND ---- u --\
+b ----|----/              \
+      |                    OR --- y
+      +---- AND ---- v ----/
+c ----------/             /
+b --------- AND ---- w --/
+c ----------/
+```
+
+Representasi yang tidak bergantung pada gambar:
+
+```text
+INPUT a, b, c
+OUTPUT y
+u = AND(a,b)
+v = AND(a,c)
+w = AND(b,c)
+y = OR3(u,v,w)
+```
+
+**Acyclic** berasal dari awalan a- (tanpa) dan cycle (putaran). Dalam model ini grafik dependensi diarahkan dari penghasil sinyal menuju konsumen; tidak boleh ada siklus.
+
+Buktikan bahwa sebuah netlist acyclic berhingga dengan keluaran setiap komponen merupakan fungsi total memiliki nilai stabil unik. Ambil urutan topologis komponen, yaitu urutan di mana seluruh pemasok dibahas sebelum konsumennya. Urutan tersebut ada: jika setiap simpul yang belum diurutkan punya pendahulu belum diurutkan, mengikuti pendahulu terus-menerus pada grafik berhingga akan membentuk siklus. Contradiksi.
+
+Masukan primer bernilai tertentu. Komponen pertama menentukan semua keluaran internalnya secara unik. Induksi pada urutan tersebut menentukan seluruh net yang digerakkan. Maka keluaran keseluruhan juga unik.
+
+Arah sebaliknya tidak mutlak. Sebuah rangkaian bersiklus dapat memiliki solusi untuk masukan tertentu, tetapi tidak memenuhi disiplin acyclic ini. Contoh $u=\neg u$ tidak mempunyai solusi Boolean. Contoh $u=u$ memiliki dua solusi. Kita tidak boleh menafsirkan keduanya sebagai gerbang kombinasi yang sah. Bab sekuensial kelak memakai umpan balik dengan kontrak waktu dan penyimpanan yang dirancang khusus.
+
+Kondisi tambahan:
+
+- Lebar port harus cocok; penggabungan dan pemotongan bit perlu ditulis jelas.
+- Net biasa pada arsitektur ini punya tepat satu penggerak aktif; aturan bus berbagi dibahas tersendiri.
+- Port masukan tidak boleh diam-diam menjadi keluaran.
+- Net keluaran tak boleh mengambang jika spesifikasi menjanjikan nilai digital valid.
+- Persamaan dan tabel harus mencakup seluruh masukan legal. Pola ilegal dapat dibedakan menggunakan bit valid, bukan diasumsikan mustahil tanpa alasan sistem.
+
+Tabel lengkap fungsi $m$ bit memiliki $2^m$ baris. Untuk dua operand 16 bit berarti $2^{32}$ baris hanya untuk operand. Maka fungsi besar dijelaskan menggunakan matematika, dan pembuktian modul memungkinkan kita menghindari mengisi tabel raksasa.
+
+#### TCA03.02 — Multiplexer, demultiplexer dan dekoder
+
+##### Mengarahkan data dengan select
+
+*Multiplexer* (MUX) berasal dari multiplex, menggabungkan banyak jalur menjadi satu kanal terpilih. MUX bukan OR biasa: keluaran mengikuti masukan yang dipilih, bahkan apabila pilihan itu bernilai 0 sementara input lain bernilai 1.
+
+MUX dua arah mempunyai $d_0,d_1,s$ sebagai masukan:
+
+```math
+y=(\neg s\land d_0)\lor(s\land d_1).
+```
+
+Jika $s=0$, hanya suku pertama yang mungkin aktif. Jika $s=1$, hanya suku kedua. Kontrak dapat dipakai per bit untuk membuat MUX bus $w$ bit. Satu sinyal select mengendalikan $w$ unit MUX bit. Sinyal select itu mempunyai fan-out besar, sehingga biaya fisiknya belum tentu sekadar $w$ kali satu angka ideal.
+
+Untuk empat masukan, tulis indeks $s=2s_1+s_0$. Gunakan:
+
+```math
+\begin{aligned}
+p&=\operatorname{MUX}(d_0,d_1,s_0),\\
+q&=\operatorname{MUX}(d_2,d_3,s_0),\\
+y&=\operatorname{MUX}(p,q,s_1).
+\end{aligned}
+```
+
+Apabila $s_1=0$ hasil berasal dari grup bawah (indeks 0 dan 1); jika $s_1=1$ hasil berasal dari grup atas. Bukti dua kasus memvalidasi pohon empat arah. Dengan induksi, pohon $2^k$ arah membutuhkan $2^k-1$ MUX dua arah dan panjang lintasan data $k$ level.
+
+Contoh $d_0=0011,d_1=0101,d_2=1000,d_3=1110$; $s_1s_0=10$. Maka $p=d_0$, $q=d_2$, dan $y=q=1000$. Masukan lain bukan data yang keluar.
+
+##### Memisahkan jalur
+
+*Demultiplexer* (DEMUX) melakukan pengarah sebaliknya, dari satu data masuk ke salah satu keluaran. Dalam kontrak aktif tinggi, keluaran yang tidak dipilih bernilai 0:
+
+```math
+y_0=d\land\neg s,\qquad y_1=d\land s.
+```
+
+Demikian pula empat arah: $y_j=d\land[s=j]$. Kurung siku di sini adalah indikator Boolean suatu kondisi.
+
+Jika data $d=0$, seluruh keluaran 0. Karena itu, inspeksi keluaran DEMUX saja tidak selalu mengungkap pilihan. Jika ingin menyimpan tujuan transfer, bawa sinyal pilihan terpisah.
+
+*Decoder* (dekoder) memetakan kode indeks menjadi jalur aktif. Untuk dua bit:
+
+```math
+\begin{array}{ll}
+e_0=\neg s_1\land\neg s_0,&e_1=\neg s_1\land s_0,\\
+e_2=s_1\land\neg s_0,&e_3=s_1\land s_0.
+\end{array}
+```
+
+Untuk tiap pola select stabil, tepat satu indikator bernilai satu. Pembuktian: setiap $k$ bit mengodekan tepat satu indeks dalam rentang $0$ hingga $2^k-1$. Dua indeks berbeda memiliki paling sedikit satu bit berbeda, sehingga minterm mereka tidak mungkin sama-sama 1.
+
+Dekoder dengan enable $E$ mengalikan setiap $e_j$ dengan $E$. Jika enable 0, semua keluaran 0. DEMUX adalah dekoder yang dikalikan data, bukan selalu perangkat dengan keluaran tiga keadaan.
+
+Contoh $s_1s_0=01$ dengan enable 1 menghasilkan urutan $(e_0,e_1,e_2,e_3)=(0,1,0,0)$. Jika ditampilkan sebagai kata biner $e_3e_2e_1e_0$, tampilannya 0010. Selalu sebutkan urutan.
+
+##### ROM dan table lookup
+
+*Read-only memory* (ROM) secara konseptual adalah penyimpan tabel yang dapat dibaca menurut alamat. Dalam desain kombinasi kecil, satu dekoder menggerakkan jalur baris dan setiap keluaran merupakan OR dari baris yang perlu bernilai 1.
+
+Contoh fungsi dua masukan $f_0=a\oplus b$, $f_1=a\land b$.
+
+- Dekode alamat $2a+b$ menjadi $e_0,\ldots,e_3$.
+- Hubungkan $f_0=e_1\lor e_2$.
+- Hubungkan $f_1=e_3$.
+
+Hasilnya mengodekan jumlah dua bit. Tidak ada penyimpanan yang berubah saat masukan berubah. ROM dua kolom ini dapat dilihat sebagai implementasi tabel kebenaran.
+
+Untuk sembarang fungsi $k$ input satu output, sebuah MUX $2^k$ arah dengan input datanya diikat pada nilai tabel kebenaran juga cukup. Jika tabel memuat banyak output, dekoder bersama dapat menghemat pengulangan pengujian kondisi. Tetapi biaya jumlah baris meningkat eksponensial, sehingga teknik ini bukan pilihan universal yang selalu praktis.
+
+#### TCA03.03 — Encoder, priority encoder dan valid
+
+*Encoder* (enkoder) adalah pemeta suatu pilihan ke kode. Kebalikan dari dekoder hanya pada himpunan masukan yang legal, misalnya kode one-hot.
+
+Enkoder empat input dengan urutan $(r_3,r_2,r_1,r_0)$ mempunyai kontrak exactly-one-hot. Rumus indeks:
+
+```math
+b_1=r_3\lor r_2,\qquad b_0=r_3\lor r_1.
+```
+
+Jika $r_2=1$ sendiri, indeks 10. Jika dua bit aktif, hasil rumus masih suatu pola biner, tetapi belum tentu indeks salah satu pilihan. Misalnya $r_2=r_1=1$ memberi 11, padahal $r_3=0$. Jadi kontrak domain sangat penting.
+
+Untuk encoder dengan valid tepat-satu, definisikan:
+
+```math
+V=(r_0\lor r_1\lor r_2\lor r_3)
+  \land\neg\bigvee_{i<j}(r_i\land r_j).
+```
+
+Dalam desain yang menerima banyak permintaan bersamaan, jangan memakai kontrak tersebut secara terselubung. Buat **priority encoder**, enkoder yang memberi urutan prioritas eksplisit.
+
+Ambil prioritas 3 tertinggi. Sinyal grant $g_i$ ditentukan oleh:
+
+```math
+g_i=r_i\land\bigwedge_{j>i}\neg r_j.
+```
+
+Jika $r_i=1$ dan semua yang lebih tinggi nol, permintaan $i$ menang. Permintaan tertinggi yang aktif unik; maka grant one-hot jika ada permintaan, atau semua nol jika tidak ada.
+
+```math
+\begin{aligned}
+V&=r_3\lor r_2\lor r_1\lor r_0,\\
+b_1&=g_3\lor g_2,\\
+b_0&=g_3\lor g_1.
+\end{aligned}
+```
+
+Untuk semua nol, keluaran indeks boleh ditetapkan 00, tetapi $V=0$. Untuk hanya $r_0$ aktif, indeks juga 00, tetapi $V=1$. Bit valid membuat keduanya dapat dibedakan.
+
+Tabel ringkas memakai tanda x untuk variabel yang tidak penting dalam satu baris. Tanda ini tidak berarti tegangan tak dikenal.
+
+| r3 | r2 | r1 | r0 | V | b1b0 |
+|---|---|---|---|---|---|
+| 1 | x | x | x | 1 | 11 |
+| 0 | 1 | x | x | 1 | 10 |
+| 0 | 0 | 1 | x | 1 | 01 |
+| 0 | 0 | 0 | 1 | 1 | 00 |
+| 0 | 0 | 0 | 0 | 0 | 00 |
+
+Desain ini tidak menjamin keadilan. Jika permintaan 3 terus aktif, permintaan 0 bisa terus tidak dilayani. Ini adalah batas kontrak prioritas kombinasi. Kebijakan putaran bergilir membutuhkan keadaan tentang layanan sebelumnya, bukan sekadar persamaan yang lebih panjang.
+
+##### Menggunakan grant untuk memilih data
+
+Empat sumber menawarkan bus $D_i$ dan permintaan $r_i$. Enkoder memberi indeks dan valid, MUX memberi bus satu sumber. Bila $V=0$, kita dapat mengeluarkan pola nol dengan MUX tambahan, tetapi konsumen tetap harus mengetahui bahwa data tidak valid. Alternatif: setiap sumber melewati AND dengan grant lalu seluruh hasil di-OR per bit. Kesetaraan berlaku karena tepat satu grant tinggi pada masukan legal. Jika dua grant tinggi, OR bukan pemilih.
+
+#### TCA03.04 — Bus, tri-state dan konflik driver
+
+**Bus** dalam konteks ini adalah kelompok konduktor yang diperlakukan sebagai satu antarmuka data. Bus lebar 8 mempunyai delapan net; bukan satu konduktor yang secara ajaib memuat delapan tegangan independen.
+
+**Driver** adalah rangkaian yang menggerakkan net. **Tri-state** berarti keluaran dapat menggerakkan logika 0, menggerakkan logika 1, atau berada pada impedansi tinggi $Z$ (praktis melepaskan jalur dalam model ideal).
+
+| Enable | Data | Output |
+|---|---|---|
+| 0 | 0 | Z |
+| 0 | 1 | Z |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+Impedansi tinggi bukan logika 0. Ketika semua driver melepaskan bus, tanpa mekanisme penahan atau bias, tegangan tidak dijamin memenuhi ambang logika. Simbol $X$ sering dipakai simulator untuk nilai tidak diketahui; simbol itu bukan tegangan fisik tertentu. Simbol $Z$ dan $X$ berbeda dari don't-care spesifikasi.
+
+Contoh tiga driver:
+
+| E0 E1 E2 | D0 D1 D2 | Interpretasi |
+|---|---|---|
+| 100 | 1 0 0 | 1 |
+| 010 | 1 0 1 | 0 |
+| 000 | 1 0 0 | Z |
+| 101 | 1 0 0 | konflik, bukan nilai digital terjamin |
+| 101 | 1 0 1 | sama nilai, tetapi dua driver aktif; kontrak eksklusif dilanggar |
+
+Konflik antara driver kuat dapat menghasilkan arus besar, tegangan tak valid, atau kerusakan bergantung perangkat. Bahkan jika dua driver kebetulan memegang nilai yang sama, jangan menganggap desain eksklusif aman ketika keduanya diizinkan aktif. Satu output dapat berubah lebih dahulu berikutnya.
+
+Untuk CMOS ideal, driver tri-state dapat dibuat dengan jaringan pull-up yang aktif hanya jika $E D=1$, dan pull-down aktif hanya jika $E\neg D=1$.
+
+```math
+U=E\land D,\qquad L=E\land\neg D.
+```
+
+Diimplementasikan dengan PFET yang menyala pada gerbang rendah, kontrol gerbangnya $\neg U$; kontrol NFET adalah $L$. Pada $E=0$, kedua jaringan mati. Pada $E=1$, hanya jaringan sesuai data menyala. Ini model keadaan stabil; overlap sementara karena delay kontrol, kebocoran dan batas tegangan perlu dianalisis terpisah.
+
+##### Aturan pergantian pemilik
+
+Spesifikasi arbiter harus mencegah enable aktif bersamaan, tidak hanya untuk masukan stabil. Dekoder one-hot matematis dapat mengalami glitch dalam transisi. Salah satu cara adalah protokol break-before-make: lepaskan pemilik lama, tunggu batas waktu pelepasan yang diketahui, baru aktifkan pemilik baru. Selama interval kosong, jangan membaca bus kecuali ditetapkan mekanisme yang sah.
+
+Bila tujuan hanya memilih satu dari beberapa sumber internal, MUX dengan satu driver keluaran sering lebih mudah dianalisis. MUX masih bisa mengalami glitch pada keluaran, tetapi bukan menyatukan beberapa keluaran push-pull aktif. Open-drain dengan pull-up merupakan jenis jaringan berbeda, tidak boleh dianggap sama dengan tri-state push-pull.
+
+Penting: tidak ada angka arus, impedansi atau waktu aman generik yang berlaku untuk semua IC. Perangkat nyata memakai spesifikasi dan desain fisik yang sesuai.
+
+##### Kredit sumber
+
+K29, MIT 6.004 Spring 2017, [L02 Digital Abstraction](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/), bagian static discipline dan komposisi acyclic; [L04 Combinational Logic](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/), slide 1–7, 21–28. K30, Nand2Tetris [Project 1](https://www.nand2tetris.org/project01), daftar chip, kontrak .tst/.cmp dan hierarki MUX/DEMUX. Tautan PDF resmi Bab 1 tidak berhasil diakses; tidak dinyatakan telah mengaudit bab tersebut secara penuh. Pembacaan tambahan: MIT 6.004 Spring 2009 [tutorial 4](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/1c5bd09b163f46ce16b929a3413c4892_MIT6_004s09_tutor04.pdf), Problem 3; [tutorial 11 solutions](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/d15c03bc8c78e5a0d730179558f3a00a_MIT6_004s09_tutor11_sol.pdf), Problem 1 A–B. Pembuktian dan contoh di sini asli; valid, grant dan perilaku konflik dirumuskan sebagai kontrak eksplisit.
+
+#### Latihan bertahap
+
+Kerjakan tanpa melihat bagian pembahasan. Urutan bit ditulis dari bit tinggi menuju bit rendah kecuali dinyatakan sebagai tuple.
+
+1. Port a[5], b[5], sel dan y[5]. Berapa bit input primer?
+2. Dua port 3 bit sebagai input dan output 2 bit. Berapa baris tabel lengkap?
+3. u=NOT(a), v=AND(u,b), y=OR(v,a). Berikan urutan evaluasi dan nilai a=0,b=1.
+4. u=AND(a,b), v=XOR(a,b), y=OR(u,v). Apa fungsi y?
+5. Jelaskan mengapa u=NOT(v), v=NOT(u) bukan netlist kombinasi acyclic.
+6. Satu pin output AND dan satu output OR dihubungkan ke net q. Apakah model satu-driver terpenuhi?
+7. Tentukan lebar result jika y merupakan konkatenasi p[3] lalu q[2].
+8. u=AND(a,b), v=OR(a,c), w=NOT(u), y=AND(v,w). a=b=c=1. Evaluasi.
+9. Buat netlist 2 gerbang untuk output tepat satu dari a,b dengan inverter tidak tersedia tetapi XOR tersedia.
+10. Buktikan mengapa menggabungkan dua netlist DAG secara seri, tanpa koneksi balik, mempertahankan acyclic.
+11. MUX d0=1,d1=0,s=1 menghasilkan?
+12. MUX 4 arah data 9,6,2,12, select 11, hasil dalam 4 bit?
+13. Pohon MUX 8 arah dari MUX dua arah. Jumlah modul dan tingkat lintasan data?
+14. Pohon MUX 16 arah bus 5 bit. Berapa MUX bit dua arah jika tidak berbagi selain select?
+15. DEMUX 4 arah d=1,s=10. Tulis (y0,y1,y2,y3).
+16. DEMUX 4 arah d=0,s=11. Bisakah pilihan diketahui dari output saja?
+17. Dekoder 3 bit aktif tinggi, enable 0, select 101. Output?
+18. Dekoder 3 bit aktif tinggi, enable 1, select 101. Jalur aktif?
+19. F(a,b)=NOT(a AND b). MUX 4 arah select 2a+b, berikan konstanta data indeks 0..3.
+20. ROM 3 input menghasilkan bit 1 hanya pada alamat 2,5,7. Rumus keluaran berbasis dekoder?
+21. Enkoder one-hot 4 jalur dengan hanya r3 aktif, hasil b1b0?
+22. Enkoder one-hot 4 jalur r0=1 dan r2=1. Apakah legal?
+23. Prioritas indeks tinggi, r3r2r1r0=0111. Grant dan indeks?
+24. Prioritas indeks tinggi, request 0000. Grant dan valid?
+25. Prioritas indeks tinggi, request 0001. Bedakan kasus nol semua.
+26. Prioritas indeks rendah untuk r3r2r1r0=1010. Siapa menang?
+27. Rancang g2 untuk prioritas tinggi dengan 6 permintaan 0..5.
+28. Tiga permintaan r2,r1,r0. Tulis valid exactly-one tanpa simbol hitung.
+29. Buktikan tidak ada dua grant tinggi dengan persamaan prioritas.
+30. Jika r2 terus 1 dan r0 terus 1, prioritas tinggi, apakah r0 memperoleh grant akhirnya?
+31. Bus 12 bit, 3 penerima. Apakah ada 36 net data terpisah?
+32. Driver E=0,D=1. Keluaran apa?
+33. Dua driver E0=E1=1, D0=0,D1=1. Hasil?
+34. E0=E1=1, D0=D1=0. Apakah kontrak at-most-one dipenuhi?
+35. Semua E=0, tanpa pull-up. Apakah konsumen pasti baca 0?
+36. Kontrol PMOS aktif rendah, E=1,D=0. Gate PMOS dan NFET?
+37. Kontrol PMOS aktif rendah, E=0,D=1. Gate PMOS dan NFET?
+38. Pemilik lama dilepas maksimum 7 ns setelah perintah. Pemilik baru dapat aktif segera. Berapa jeda minimum ideal agar tidak overlap?
+39. Apakah OR dua data bus tanpa grant setara MUX untuk semua masukan?
+40. Bedakan X dalam pola priority encoder dan X simulator.
+
+#### Evaluasi mandiri
+
+1. Tiga input a,b,c dan dua output parity dan majority. Berikan netlist logis dan hitung baris tabel.
+2. Diberi u=NOT(v), v=OR(u,a). Untuk a=1 apakah ada solusi? Apakah netlist sah?
+3. Rancang MUX 8 arah data 6 bit. Hitung modul bit dan level; pilih d6 jika s=110.
+4. Dekoder 2 bit dengan enable e, buat output y hanya bila alamat ganjil dan e aktif; buktikan rumus.
+5. Rancang encoder 3 permintaan prioritas tinggi dan kode default 00. Nyatakan grant, valid, indeks.
+6. Request 1110, prioritas tinggi. Data D3=0000,D2=1111,D1=1000. Gunakan grant dan OR per bit. Mengapa bukan OR biasa?
+7. Bus 3 driver memakai dekoder alamat 2 bit. Alamat 3 tidak punya sumber. Beri kontrak valid dan enable.
+8. Buktikan kontrol tri-state U=ED,L=E NOT D tidak menyalakan dua jaringan pada input stabil.
+9. Pelepasan driver lama berlangsung 4..8 ns, driver baru mengaktifkan diri 1..3 ns sesudah perintah. Jika perintah baru berjarak Δ, kondisi ideal agar tidak overlap?
+10. Bedakan pembuktian tabel kebenaran, unique-driver dan stabilitas fisik suatu netlist MUX.
+
+#### Pembahasan latihan
+
+1. 11, yaitu 5+5+1; y keluaran.
+
+2. 64 baris, karena ada 6 bit input. Dua kolom hasil per baris.
+
+3. u,v,y; u=1,v=1,y=1.
+
+4. OR(a,b); saat 11, u=1; saat tepat satu aktif, v=1; saat 00 keduanya nol.
+
+5. Ada siklus; pasangan (0,1) dan (1,0) sama-sama memenuhi persamaan. Tidak ada nilai unik.
+
+6. Tidak. Dua output menggerakkan q; gunakan MUX atau kontrak bus khusus.
+
+7. 5 bit; sebutkan p sebagai tiga bit tinggi, q dua bit rendah.
+
+8. u=1,v=1,w=0,y=0.
+
+9. Satu XOR sudah cukup; jika diperlukan dua unit gunakan buffer setelah XOR. Tidak wajib dua gerbang demi kontrak.
+
+10. Urutkan semua komponen pertama sebelum komponen kedua sesuai urutan topologis masing-masing; seluruh sisi tetap maju.
+
+11. 0 karena d1 terpilih; OR akan salah menghasilkan 1.
+
+12. 12=1100; indeks 3.
+
+13. 7 modul, 3 tingkat.
+
+14. 15×5=75.
+
+15. (0,0,1,0).
+
+16. Tidak; seluruh output nol untuk semua pilihan.
+
+17. Semua delapan keluaran nol.
+
+18. e5=1, selainnya nol.
+
+19. 1,1,1,0.
+
+20. e2 OR e5 OR e7.
+
+21. 11.
+
+22. Tidak, ada dua permintaan; indeks 10 secara rumus tidak membuktikan legalitas.
+
+23. 0100, indeks 10; V=1.
+
+24. 0000, V=0; indeks default 00.
+
+25. Grant 0001, V=1, indeks 00.
+
+26. r1; indeks 01.
+
+27. r2 AND NOT r3 AND NOT r4 AND NOT r5.
+
+28. (r2 OR r1 OR r0) AND NOT((r2 AND r1) OR (r2 AND r0) OR (r1 AND r0)).
+
+29. Untuk $i<j$, g_i=1 menyaratkan r_j=0, tetapi g_j=1 menyaratkan r_j=1, kontradiksi.
+
+30. Tidak dijamin; r2 menang setiap kali. Perlu kebijakan berkeadaan untuk keadilan.
+
+31. Tidak harus: 12 net bisa bercabang ke semua penerima; pin konsumen berjumlah 36.
+
+32. Z; tidak menggerakkan logika 1.
+
+33. Konflik; bukan 0 atau 1 terjamin.
+
+34. Tidak, walaupun keluaran ideal sama-sama nol.
+
+35. Tidak. Tegangan bus tidak dijamin valid.
+
+36. A=NOT(E AND D)=1, B=E AND NOT D=1; PMOS mati, NFET menyala.
+
+37. A=1,B=0; kedua perangkat mati.
+
+38. Sekurang-kurangnya 7 ns menurut bound tersebut; tambah margin fisik dan jangan konsumsi selama interval kosong.
+
+39. Tidak. Jika data tidak terpilih mempunyai bit 1 dan terpilih 0, OR salah. Mask masing-masing dengan grant one-hot baru setara.
+
+40. x baris tabel adalah bebas 0/1 di spesifikasi; X simulator menandai nilai tidak diketahui/konflik, bukan pilihan optimasi otomatis.
+
+#### Pembahasan evaluasi
+
+1. Parity = XOR(XOR(a,b),c). Majority=OR3(AND(a,b),AND(a,c),AND(b,c)). Delapan baris dengan dua output.
+
+2. a=1 memaksa v=1,u=0. Unik pada masukan ini, tetapi tetap siklus; untuk a=0 menjadi v=u dan u=NOT(u), tanpa solusi.
+
+3. 7×6=42 MUX bit, tiga level; s2=1 memilih grup 4..7, s1=1 memilih 6..7, s0=0 memilih 6.
+
+4. y=e1 OR e3=(e AND NOT s1 AND s0) OR (e AND s1 AND s0)=e AND s0.
+
+5. g2=r2; g1=r1 AND NOT r2; g0=r0 AND NOT r1 AND NOT r2. V=OR3(r0,r1,r2), b1=g2,b0=g1.
+
+6. Grant 1000, seluruh bus keluaran 0000. OR biasa memberi 1111, karena memasukkan sumber yang kalah.
+
+7. Enables e0,e1,e2 dari tiga minterm, V=(s!=3); ketika s=3 semua disable. Jangan membaca bus saat V=0.
+
+8. U AND L=E AND D AND NOT D=0. Jika E=1 tepat satu dari D/not D aktif; E=0 kedua nol. Ini tidak membuktikan bebas glitch saat transisi.
+
+9. Enable baru paling awal Δ+1; lama bisa sampai 8. Syarat Δ≥7 ns; margin desain dan timing penerima tetap perlu.
+
+10. Tabel membuktikan nilai hasil stabil, unique-driver adalah aturan koneksi elektrik, stabilitas fisik memakai delay, ambang, loading, dan kontrak pengambilan data. Yang pertama saja tidak memadai.
+
+### Bab 3.1 B — Komposisi modul, waktu tunda dan pengujian
+
+Pada bagian A kita menentukan nilai yang benar. Bagian ini mengajarkan kapan nilai tersebut benar dan bagaimana menyusun serta menguji rangkaian.
+
+#### TCA03.05 — Hierarki modul dan fan-out
+
+*Hierarchy* berasal dari gagasan tingkatan. Sebuah modul memiliki antarmuka, implementasi, dan instans. Modul seperti MUX2 didefinisikan satu kali, tetapi boleh dipasang beberapa kali. Setiap instans mewakili rangkaian berbeda.
+
+Misalnya modul AND4 dibentuk dari tiga AND2:
+
+```text
+left  = AND2(a,b)
+right = AND2(c,d)
+out   = AND2(left,right)
+```
+
+AND8 dapat dibuat dari dua AND4 dan satu AND2. Jika kita membuka semua kotak, jumlah AND2 akhirnya tujuh. Jika ternyata ada pustaka AND4 fisik tersendiri, pemetaan dapat berbeda. Nama modul bukan biaya fisik.
+
+Komposisi menghasilkan kontrak baru yang dapat dibuktikan dari kontrak anak. AND4 memang bernilai 1 hanya jika kedua AND2 pertama bernilai 1, dan keduanya hanya bernilai 1 jika keempat input bernilai 1. Hierarki memungkinkan bukti kecil menggantikan 16 baris manual.
+
+Perbedaan topologi:
+
+- Rantai AND8 memiliki tujuh gerbang sepanjang lintasan dari input paling awal.
+- Pohon AND8 berimbang mempunyai tiga gerbang sepanjang setiap lintasan data.
+- Jumlah gerbang sama, tetapi panjang dependensi berbeda.
+
+Untuk $n=2^k$ masukan, pohon AND2 mempunyai $n-1$ gerbang dan kedalaman $k$. Bukti dengan induksi: dua pohon $n/2$ masukan masing-masing memakai $n/2-1$ gerbang dan kedalaman $k-1$. Gabungkan dengan satu gerbang; jumlah $n-1$, kedalaman $k$.
+
+Untuk $n$ bukan pangkat dua, kita dapat membangun pohon yang membagi kelompok hampir sama. Kedalamannya paling banyak $\lceil\log_2 n\rceil$ untuk $n\ge1$. Kasus $n=1$ tidak membutuhkan AND. Untuk fungsi AND nol input, identitas matematika 1 dapat dipakai melalui konstanta jika kontrak demikian.
+
+##### Fan-in dan fan-out
+
+*Fan-in* adalah jumlah input yang diterima gerbang. *Fan-out* adalah jumlah input konsumen yang digerakkan satu net/driver; istilah fan menggambarkan cabang yang menyebar. Keduanya berbeda dari jumlah fungsi logika.
+
+Jika q masuk ke dua pin AND, satu pin XOR, dan satu pin NOT, fan-out terhadap pin adalah 4. Fan-out terhadap instans berbeda bisa 3. Untuk estimasi beban, pin dan kapasitansinya lebih relevan.
+
+Model kasar kapasitansi:
+
+```math
+C_L=C_{\text{wire}}+\sum_{j=1}^m C_{\text{in},j}.
+```
+
+Jika driver disederhanakan sebagai resistor efektif $R$, sebuah transisi RC orde pertama dari 0 mendekati $V_{\rm DD}$:
+
+```math
+v(t)=V_{\rm DD}(1-e^{-t/(RC_L)}).
+```
+
+Waktu mencapai setengah tegangan adalah $RC_L\ln2$. Model ini hanya ilustrasi; gerbang MOS nyata nonlinear, ambang dan slew tidak simetris. Namun hasil menjelaskan mengapa menambah beban dapat memperbesar waktu tunda.
+
+Misal $R=2\,{\rm k}\Omega$, $C_L=20\,{\rm fF}$, maka $RC_L=40$ ps; setengah tegangan tercapai sekitar 27,7 ps. Menggandakan $C_L$ pada asumsi R tetap menggandakan angka tersebut. Tidak ada klaim pengukuran perangkat.
+
+**Buffer** adalah penggerak yang menjaga nilai Boolean tetapi dapat memperbaiki kemampuan menggerakkan beban. Pohon buffer menambah gerbang, tetapi dapat membagi beban. Tidak otomatis lebih cepat: hitung timing dari pustaka nyata termasuk jalur buffer.
+
+Cara membaca diagram bus: satu garis tebal berlabel w melambangkan w sinyal. MUX bus selebar w membuat satu select menggerakkan banyak masukan select. Distribusi select sering layak diberi buffer. Membuat select terduplikasi secara logika dengan ekspresi yang sama tidak berarti secara fisik bebas biaya.
+
+#### TCA03.06 — Jalur kritis, propagation dan contamination delay
+
+*Propagation* adalah perambatan. $t_{\rm pd}$ merupakan batas atas waktu setelah masukan menjadi valid dan stabil sampai keluaran dijamin valid dengan nilai baru. *Contamination* menunjukkan saat hasil lama dapat mulai tercemar. $t_{\rm cd}$ merupakan batas bawah waktu selama hasil lama masih valid setelah masukan mulai keluar dari nilai valid lama.
+
+Kedua acuan tegangan/waktu dapat berbeda pada transisi kontinu: permulaan invalid lama untuk $t_{\rm cd}$, dan saat valid baru tercapai untuk $t_{\rm pd}$. Dalam latihan transisi ideal tiba tiba, keduanya memakai waktu masukan sama. Jika spesifikasi $t_{\rm cd}$ tidak tersedia, gunakan 0 sebagai batas konservatif.
+
+```text
+waktu   0        cd                 pd
+        |---------|------------------|
+input   perubahan ideal; tetap stabil
+output  lama sah    mungkin berubah    baru sah
+```
+
+Antara batas, keluaran tidak dijamin stabil, digital, atau berubah sekali saja. Dua angka ini bukan catatan delay tepat suatu transisi.
+
+Untuk DAG dengan delay konservatif per gerbang $p_v$ dan $d_v$, tetapkan waktu masukan primer siap $P_i$ dan waktu paling awal dapat terganggu $D_i$. Anggap jalur kabel ideal dulu.
+
+```math
+\begin{aligned}
+P_v&=\max_{u\in\operatorname{pred}(v)}P_u+p_v,\\
+D_v&=\min_{u\in\operatorname{pred}(v)}D_u+d_v.
+\end{aligned}
+```
+
+Jika masukan primer stabil pada waktu 0, batas atas di keluaran adalah maksimum jumlah delay propagasi sepanjang semua lintasan relevan. Batas bawah kontaminasi adalah minimum jumlah delay kontaminasi. Pembuktian dilakukan dengan induksi urutan topologis: gerbang harus memperoleh seluruh masukan baru sebelum memulai jaminan settling; gangguannya tidak dapat muncul sebelum setidaknya satu pendahulu terganggu ditambah batas minimum lokal.
+
+Untuk kabel dengan delay, sertakan biaya sisi. Untuk port yang memiliki delay berbeda bergantung pasangan pin dan transisi, gunakan batas konservatif atau arc timing spesifik.
+
+Contoh netlist:
+
+```text
+u = XOR(a,b)   pd=5, cd=2 ns
+v = AND(b,c)   pd=3, cd=1 ns
+w = NOT(u)    pd=2, cd=1 ns
+y = OR(w,v)   pd=4, cd=1 ns
+```
+
+Untuk masukan primer serempak:
+
+| net | P (ns) | D (ns) |
+|---|---:|---:|
+| u | 5 | 2 |
+| v | 3 | 1 |
+| w | 7 | 3 |
+| y | 11 | 2 |
+
+Jalur kritis (lintasan dengan batas propagasi terbesar) melalui XOR, NOT, OR. Jalur dengan kontaminasi terpendek melalui AND, OR.
+
+Jika XOR menjadi 4 ns, $P_y$ menjadi 10 ns. Jika AND menjadi 1 ns, $P_y$ tetap 11 ns; jalur itu semula bukan penentu maksimum. Namun perubahan AND mungkin memengaruhi kontaminasi dan hazard.
+
+Bila c baru stabil pada 10 ns, sedangkan a,b pada 0, waktu siap $v$ menjadi 13 ns dan $y$ menjadi 17 ns. Jalur kritis dipengaruhi waktu kedatangan, bukan jumlah gerbang saja.
+
+Tidak semua lintasan struktural dapat disensitisasi (dibuat memengaruhi output) pada suatu masukan. Misalnya $y=x\land0$ tidak berubah secara logika. Analisis maksimum struktural tetap berguna sebagai batas konservatif; untuk menyatakan delay terukur atau terpendek yang aktual dibutuhkan informasi tambahan. Jangan mengurangi batas secara optimistis hanya karena menguji beberapa vektor tanpa glitch.
+
+#### TCA03.07 — Hazard, glitch dan batas timing
+
+*Hazard* berarti potensi bahaya: sebuah mekanisme yang dapat menghasilkan transisi tidak diinginkan. *Glitch* adalah kejadian pulsa/perubahan sementara yang muncul. Truth table stabil dapat benar tetapi rangkaian masih memiliki hazard.
+
+Contoh dua jalur yang bergabung kembali:
+
+```math
+f=(a\land s)\lor(b\land\neg s).
+```
+
+Set $a=b=1$. Nilai ideal harus tetap 1 ketika s berubah dari 1 ke 0. Dalam implementasi tertentu, jalur $as$ menjadi 0 sebelum jalur $b\neg s$ menjadi 1.
+
+Asumsikan delay NOT 3 ns, AND 2 ns dan OR 1 ns, semuanya delay transport ideal (setiap transisi diteruskan). Pada t=0, s turun.
+
+- $as$ turun pada t=2.
+- $\neg s$ naik pada t=3.
+- $b\neg s$ naik pada t=5.
+- f turun pada t=3 dan naik pada t=6.
+
+Pulsa rendah panjang 3 ns muncul meskipun fungsi stabil tidak berubah. Model *inertial delay* dapat menyaring pulsa pendek sesuai parameter; dari batas pd/cd saja kita tidak dapat memastikan bentuk pulsa tepat.
+
+Hazard **static-1** berarti keluaran seharusnya tetap 1, tetapi berpotensi turun. **Static-0** sebaliknya. Hazard **dinamis** berarti keluaran yang semestinya berubah sekali berpotensi berubah berulang kali. Lintasan reconvergent dan perbedaan waktu adalah sumber umum.
+
+##### Konsensus menghilangkan hazard tertentu
+
+Tambah suku konsensus:
+
+```math
+f'=(as)\lor(b\neg s)\lor(ab).
+```
+
+Secara Boolean $ab=ab(s\lor\neg s)=abs\lor ab\neg s$. Kedua suku diserap f, sehingga $f'=f$. Namun pada a=b=1 yang stabil, suku $ab$ tetap 1. Gerbang OR yang mempunyai kontrak lenient (keluaran dijamin setelah input penentu cukup lama stabil) dapat mempertahankan 1 walau jalur lain berubah.
+
+Dual untuk static-0, misalnya $f=(a\lor s)\land(b\lor\neg s)$ dengan a=b=0. Tambah faktor $(a\lor b)$ yang redundan sehingga suatu faktor tetap 0.
+
+Karnaugh map mengelompokkan sel 1 yang bersebelahan dalam urutan Gray. Daerah valid group harus berukuran pangkat dua dan berbentuk subkubus, termasuk wrap kiri/kanan dan atas/bawah. Implikannya adalah suku produk yang tidak bernilai 1 pada sel 0. Prime implicant tidak dapat diperluas sambil mempertahankan sifat tersebut.
+
+Contoh f di atas, susun baris a,b dan kolom s:
+
+| ab | s=0 | s=1 |
+|---|---:|---:|
+| 00 | 0 | 0 |
+| 01 | 1 | 0 |
+| 11 | 1 | 1 |
+| 10 | 0 | 1 |
+
+Grup vertikal di kolom s=0 (baris 01,11) ialah $b\neg s$. Kolom s=1 (baris 11,10) ialah $as$. Kedua grup diperlukan. Tetapi transisi horizontal melintasi baris 11 tidak ditutup oleh grup yang sama. Tambahkan grup horizontal $ab$. Itu menutup kedua sel transisi dengan satu produk tetap aktif.
+
+Dalam SOP dua-level dengan gerbang lenient, satu input berubah saja, semua yang lain stabil, dan setiap pasangan sel 1 bertetangga tertutup oleh produk bersama, hasil tetap 1 sepanjang transisi yang berawal dan berakhir pada 1. Sebab produk bersama tidak memakai variabel yang berubah. Jangan memperluas klaim menjadi bebas seluruh hazard untuk transisi banyak input, logika multi-level atau keterlambatan arbitrer. Kode Gray membantu satu-perubahan pada urutan tertentu, bukan jaminan untuk semua pasangan.
+
+Jika dua input berpindah bersamaan dari 00 ke 11, fungsi XNOR bernilai 1 pada kedua ujung, tetapi keadaan sementara 01 atau 10 memang bernilai 0. Menambah suku konsensus tidak dapat mengubah baris sah tanpa mengubah fungsi. Gunakan protokol data-valid, timing register atau mekanisme sinkron yang sesuai. Register dapat mencegah sampling glitch asal syarat setup/hold terpenuhi; register tidak meniadakan glitch pada kawat sebelum sampling.
+
+#### TCA03.08 — HDL struktural dan verifikasi truth table
+
+*HDL*, hardware description language, adalah bahasa untuk mendeskripsikan perangkat keras. HDL struktural menyatakan instans dan koneksi, bukan urutan eksekusi instruksi CPU.
+
+Contoh orisinal menggunakan gaya struktural Verilog (port eksplisit, wire, primitive gate):
+
+```verilog
+module Choose3(
+    input wire a, b, c,
+    output wire out
+);
+    wire x, y, z;
+    and (x, a, b);
+    and (y, a, c);
+    and (z, b, c);
+    or (out, x, y, z);
+endmodule
+```
+
+Setiap baris instans memperluas netlist. Semua gerbang beroperasi sebagai jaringan serempak, bukan and pertama berakhir kemudian and kedua dipanggil seperti fungsi perangkat lunak. Nama port dan urutan pin primitive penting.
+
+Versi MUX:
+
+```verilog
+module ChooseBit(
+    input wire d0, d1, s,
+    output wire y
+);
+    wire n, p, q;
+    not (n, s);
+    and (p, d0, n);
+    and (q, d1, s);
+    or (y, p, q);
+endmodule
+```
+
+Untuk Nand2Tetris, kontrak proyek memakai file HDL chip, skrip tes dan file keluaran pembanding. Contoh chip orisinal dengan style HDL Nand2Tetris (bukan file proyek resmi):
+
+```text
+CHIP AllThree {
+    IN a, b, c;
+    OUT out;
+    PARTS:
+    And(a=a,b=b,out=ab);
+    And(a=ab,b=c,out=out);
+}
+```
+
+Simbol di sebelah kiri koneksi adalah nama pin modul anak; simbol kanan adalah nama net modul induk. Deklarasi port tidak identik dengan penulisan variabel umum.
+
+##### Verifikasi sebagai dua model independen
+
+*Testbench* adalah lingkungan pengujian yang memberi input dan memeriksa output. Model acuan sebaiknya dirumuskan berbeda dari implementasi: jika keduanya menyalin rumus keliru yang sama, pengujian dapat lulus tanpa memenuhi tujuan.
+
+Kode JavaScript berikut dapat dijalankan di lingkungan Node.js atau konsol modern. Ini model Boolean, bukan simulator HDL dan bukan simulasi transistor. Pilihan d0/d1 dirumuskan berbeda dari jaringan AND/NOT/OR.
+
+```javascript
+function muxNet(d0,d1,s) {
+  const n = 1-s;
+  return (d0 & n) | (d1 & s);
+}
+function decode2(index,e) {
+  const a = (index >> 1) & 1, b = index & 1;
+  return [e & (1-a) & (1-b), e & (1-a) & b,
+          e & a & (1-b), e & a & b];
+}
+function priority(req) {
+  const g = req.map((r,i) =>
+    r & Number(req.slice(i+1).every(v => v===0)));
+  return {
+    index: (g[3] | g[2])*2 + (g[3] | g[1]),
+    v: Number(g.some(Boolean)), g
+  };
+}
+function assert(ok, label) {
+  if (!ok) throw Error(label);
+}
+let checked=0;
+for(let d0=0;d0<2;d0++)
+ for(let d1=0;d1<2;d1++)
+  for(let s=0;s<2;s++) {
+   assert(muxNet(d0,d1,s)===[d0,d1][s], "mux");
+   checked++;
+  }
+for(let e=0;e<2;e++)
+ for(let i=0;i<4;i++) {
+   assert(decode2(i,e).every((x,j)=>x===Number(e===1&&i===j)), "decode");
+   checked++;
+ }
+for(let m=0;m<16;m++) {
+  let r=Array.from({length:4},(_,i)=>(m>>i)&1);
+  let p=priority(r), winner=r.lastIndexOf(1);
+  assert(p.v===Number(winner!==-1), "valid");
+  assert(p.index===Math.max(winner,0), "index");
+  assert(p.g.every((x,i)=>x===Number(i===winner)), "grant");
+  checked++;
+}
+console.log(checked); // 32
+```
+
+Dengan definisi di atas semua 32 kasus enumerasi lulus saat model dieksekusi. Tidak ada klaim bahwa kode Verilog dan Nand2Tetris sebelumnya telah dijalankan di simulator. Model Boolean di atas tidak memeriksa crossing tegangan, gate delay maupun konflik elektrik. Untuk HDL nyata, gunakan simulator sesuai dialek, cek juga elaborasi lebar dan driver; untuk hardware target, timing dan desain fisik memerlukan alat lain.
+
+Uji negatif paling sederhana adalah membalik select secara keliru, $d_0s\lor d_1\neg s$. Saat $d_0=0,d_1=1,s=0$, model benar memberi 0, model salah memberi 1. Tes seharusnya mendeteksi kesalahan tersebut, bukan hanya sekadar mencetak "lulus".
+
+Praktik yang disarankan: mulai dari kontrak, gambar/daftar net, evaluasi input kecil, verifikasi semua pola legal, uji pola ilegal sesuai kontrak, dan baru analisis timing. Jangan menyimpulkan keberhasilan langkah terakhir dari hasil langkah sebelumnya.
+
+##### Kredit sumber
+
+K29 MIT 6.004 S17 [L02](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c2/c2s1/), static discipline; [L03](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c3/c3s1/), slide 13–19; [L04](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/), slide 5,8–20; [L08](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/), slide 10 mengenai beban select. Tambahan tutorial S09 [tutor04](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/1c5bd09b163f46ce16b929a3413c4892_MIT6_004s09_tutor04.pdf), Problem 4–5. K30 [Project 1](https://www.nand2tetris.org/project01), kontrak HDL dan tes; PDF Chapter 1 dan HDL Guide tidak terbaca penuh sehingga tidak mengklaim cakupan penuh. Contoh RC, netlist, waveform dan program pengecekan adalah karya asli. Batas static-1 dinyatakan lebih sempit dari klaim bebas semua hazard, dan biaya implementasi tidak disamakan dengan jumlah operasi semata.
+
+#### Latihan bertahap
+
+Gunakan model delay yang dinyatakan; seluruh masukan primer serempak pada t=0 kecuali disebut lain.
+
+1. AND 16 input pohon AND2. Gerbang dan kedalaman?
+2. AND 16 input rantai AND2. Gerbang dan jalur terpanjang?
+3. AND 7 input. Beri pembagian pohon yang kedalamannya paling banyak 3.
+4. Output q memasok tiga pin pada satu instans dan dua pada lainnya. Fan-out terhadap pin?
+5. Cwire=4 fF, empat pin masing-masing 3 fF. Hitung CL.
+6. R=1 kΩ, CL=30 fF. Hitung RC dan waktu 50%.
+7. R tetap, CL naik 3 kali pada model RC. Waktu 50%?
+8. Jika dua modul MUX4 memakai masing-masing tiga MUX2, berapa instans MUX2 ketika keduanya dipasang?
+9. Apakah buffer selalu memperkecil delay?
+10. Mengapa menghitung transistor dari jumlah simbol modul saja tidak sah?
+11. Gerbang tunggal pd 8 ns cd 2 ns, input berubah ideal t=0. Kapan lama terjamin?
+12. Rantai tiga gerbang pd 2,4,3 dan cd 1,2,1 ns. Total bound?
+13. Dua lintasan ke output: pd 5 dan 9, cd 3 dan 2 ns. Bound keseluruhan?
+14. Dua jalur menuju OR pd 3 dengan masing-masing input tiba t=4 dan t=9. Kapan output terjamin?
+15. NOT pd2; AND pd5 mengambil NOT dan b primer; XOR pd4 mengambil AND dan c primer. PD seluruh?
+16. Pada rangkaian soal 15, cd NOT1, AND2, XOR1 ns. CD keseluruhan?
+17. CD sebuah sel tidak disediakan. Nilai konservatif?
+18. Jalur pd 15 dan 8 ns. Jalur 8 dipercepat 4 ns. Bound keseluruhan?
+19. Jalur pd 15 dan 8 ns. Jalur 15 dipercepat 10 ns. Bound baru?
+20. Apakah batas pd 12 ns membuktikan perubahan tepat t=12?
+21. f=a s OR b NOT s, a=b=1. s beralih. Nilai Boolean sebelum/sesudah?
+22. Pada f di atas, NOT=4 ns, AND=2 ns, OR=1 ns, s turun t=0, model transport. Kapan f turun/naik?
+23. Suku tambahan untuk f=a s OR b NOT s agar konsensus?
+24. Buktikan suku konsensus redundan secara stabil.
+25. f=(a OR t) AND (b OR NOT t), a=b=0. Hazard potensial?
+26. K-map kolom Gray 00,01,11,10. Apakah 00 dan 10 bertetangga?
+27. Dua sel 1 pada K-map berbeda dua bit. Bolehkah langsung membuat grup dua?
+28. Fungsi XNOR berubah masukan dari 00 ke 11 dengan satu bit tiba lebih dahulu. Hasil sementara?
+29. Apakah semua hazard hilang dengan konsensus dua-level?
+30. Apakah register menghilangkan glitch di semua net sebelumnya?
+31. Port output o mempunyai dua instans and yang masing-masing menggerakkan o. Masalah apa?
+32. Tuliskan Verilog struktural NOT 1 bit dengan port a,y.
+33. Netlist x=and(a,b); y=or(x,c). a=1,b=0,c=1. Output?
+34. Tes exhaustive untuk 5 input bit: jumlah pola?
+35. Mengapa acuan tes sebaiknya berbeda rumus dari implementasi?
+36. MUX salah membalik s. Pilih satu vektor pembeda.
+37. Tes MUX hanya d0=d1. Dapatkah mendeteksi pembalikan select?
+38. Pada Nand2Tetris, peran .tst dan .cmp?
+39. Apakah lulus seluruh truth table membuktikan timing 1 ns?
+40. Apakah JavaScript model gerbang dapat mengukur arus CMOS?
+
+#### Evaluasi mandiri
+
+1. Bandingkan pohon 32 input dan rantai 32 input dengan AND2 pd3 cd1 ns. Jumlah gate, pd konservatif dan cd?
+2. Satu select menggerakkan 24 pin C=2 fF, Cwire=12 fF, R=1 kΩ. Hitung RC. Apakah angka ini hasil hardware?
+3. u=and(a,b) pd4 cd1; v=not(c) pd3 cd1; w=xor(u,v) pd6 cd2; y=or(w,b) pd2 cd1. Hitung pd, cd.
+4. Pada soal E3, c stabil t=11 ns, a,b pada 0. Kapan output dijamin?
+5. Jalur f=as OR b NOT s, a=b=1, s turun, NOT=6, AND=3, OR=2 ns model transport. Tentukan pulsa dan solusi.
+6. Dual f=(a OR s) AND (b OR NOT s), b=a=0, bukti stabil bahwa faktor a OR b redundan.
+7. Untuk mux dua arah, masukan d0,d1,s, uji seluruh 8 kombinasi; buat acuan independen dan sebutkan tes salah yang lolos jika hanya d0=d1.
+8. Dekoder 3 bit enable, uji exhaustive jumlah pola dan invariant.
+9. Modul majority 3 input diaudit dengan uji semua pola. Buat acuan yang beda dari SOP.
+10. Sebutkan laporan validasi yang jujur setelah JavaScript berhasil dan sebelum simulator HDL dijalankan.
+
+#### Pembahasan latihan
+
+1. 15 gerbang, 4 level.
+
+2. 15 gerbang, 15 level.
+
+3. Bagi 4 dan 3, kelompok 4 dua level, kelompok 3 dua level, gabungkan tingkat ketiga. Total 6 AND.
+
+4. 5. Jumlah instans penerima hanya 2.
+
+5. 16 fF.
+
+6. 30 ps dan 30 ln2≈20,8 ps.
+
+7. Naik 3 kali.
+
+8. 6, bukan 3; definisi modul dipakai ulang, perangkat terpisah.
+
+9. Tidak; ia menambah delay sendiri sekaligus mungkin mengurangi beban driver sebelumnya.
+
+10. Pemetaan pustaka, lebar, jenis sel, distribusi dan implementasi tiap modul menentukan jumlah perangkat.
+
+11. Sebelum 2 ns; baru dijamin setelah 8 ns jika input stabil.
+
+12. pd=9 ns, cd=4 ns.
+
+13. pd=9, cd=2 ns.
+
+14. max(4,9)+3=12 ns.
+
+15. 2+5+4=11 ns.
+
+16. 1 ns melalui c langsung ke XOR.
+
+17. 0 ns; tidak mengarang batas positif.
+
+18. Tetap 15 ns bila tidak ada perubahan lintasan lain.
+
+19. max(5,8)=8 ns; jalur kritis berpindah.
+
+20. Tidak; ia batas atas setelah input stabil.
+
+21. Selalu 1, tetapi implementasi dapat glitch static-1.
+
+22. Turun t=3, naik t=7, pulsa rendah 4 ns.
+
+23. ab. Ketika a=b=1 suku itu tidak berubah.
+
+24. ab=abs OR ab NOT s; bagian pertama terserap as, bagian kedua b NOT s.
+
+25. Static-0; dua faktor dapat sama-sama 1 sesaat. Tambah faktor a OR b.
+
+26. Ya melalui wrap; beda tepat satu bit.
+
+27. Tidak; pasangan grup dua berbeda satu bit. Dua beda bit perlu grup empat yang sah bila seluruh sel tercakup.
+
+28. 0 pada 10 atau 01. Ini baris legal, bukan kesalahan fungsi stabil.
+
+29. Tidak: jaminan yang dibahas hanya transisi satu input dan asumsi lenient yang sesuai.
+
+30. Tidak. Ia dapat mengambil nilai benar saat syarat waktu dipenuhi; glitch masih bisa terjadi pada jaringan.
+
+31. Multiple driver, bukan netlist satu-driver sah.
+
+32. module Inv(input wire a, output wire y); not (y,a); endmodule.
+
+33. x=0,y=1.
+
+34. 32.
+
+35. Agar kesalahan yang sama tidak tersalin ke keduanya. Misalnya MUX acuan indeks array, implementasi gerbang.
+
+36. d0=1,d1=0,s=0; benar 1, salah 0.
+
+37. Tidak; kedua input identik, kedua desain selalu sama.
+
+38. Skrip input/tindakan tes dan keluaran acuan pembanding; keduanya berbeda dari implementasi .hdl.
+
+39. Tidak; tabel hanya nilai stabil. Perlu analisis delay spesifik.
+
+40. Tidak. Ia hanya mengoperasikan bit tanpa model tegangan atau transistor.
+
+#### Pembahasan evaluasi
+
+1. Keduanya 31 gate. Pohon seimbang pd15, cd5 ns. Rantai pd93, cd1 ns melalui input terakhir.
+
+2. CL=60 fF, RC=60 ps, waktu 50%≈41,6 ps. Hanya model analitis, bukan hasil pengukuran.
+
+3. P(u)=4,P(v)=3,P(w)=10,P(y)=12 ns. D(u)=1,D(v)=1,D(w)=3,D(y)=min(3,0)+1=1 ns.
+
+4. P(v)=14,P(w)=20,P(y)=22 ns.
+
+5. as turun t3; b NOT s naik t9; f turun t5 dan naik t11, panjang 6 ns. Tambah ab untuk satu transisi s dengan gerbang lenient.
+
+6. Jika f=1, salah satu s atau NOT s nol, sehingga pada masing-masing kasus a=1 atau b=1. Maka f mengimplikasikan a OR b; perkalian faktor tidak mengubah f.
+
+7. Acuan y=d_s. Loop 0..7 lalu bandingkan. Implementasi salah select terbalik selalu lolos pada d0=d1, tetapi gagal pada empat pola d0≠d1.
+
+8. 16 pola untuk 4 bit input; ketika e=0 jumlah output 1 adalah 0, ketika e=1 jumlah tepat satu dan indeksnya s.
+
+9. Hitung integer a+b+c dan bandingkan dengan ambang 2 (minimal 2). Delapan pola. SOP memakai tiga AND dan OR; acuan hitung ambang tidak menyalin netlist.
+
+10. Model Boolean MUX/dekoder/prioritas telah lulus 32 pola; elaborasi Verilog/Nand2Tetris, delay, slew, fan-out, net contention fisik belum diuji. Tidak menyebutnya hardware tervalidasi.
+
+### Bab 4.1 A — Rangkaian penjumlah, pembawa dan pembanding
+
+Prasyarat: representasi komplemen dua, operasi modulo $2^N$, dan MUX dari bab sebelumnya. Tujuan kita bukan mengulang aritmetika biner, melainkan membangun rangkaian yang mengerjakannya.
+
+#### TCA04.01 — Half-adder dan full-adder sebagai rangkaian
+
+Penjumlah satu kolom harus menghasilkan dua informasi: bit hasil pada posisi sekarang dan bit carry yang dikirim ke posisi dengan bobot dua kali lipat. *Carry* berarti bawaan atau pembawa.
+
+**Half-adder** menerima dua bit $a,b$. Ia memenuhi persamaan bilangan bulat $a+b=s+2c$:
+
+| a | b | c | s |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 0 |
+
+Dari tabel itu, $s=a\oplus b$ dan $c=a\land b$. Jadi rangkaiannya satu XOR dan satu AND. Keduanya berjalan paralel. Nama half (setengah) karena belum menerima carry dari kolom sebelumnya.
+
+**Full-adder** menerima $a,b,c_{\rm in}$. Hasilnya $s,c_{\rm out}$ dengan:
+
+```math
+a+b+c_{\rm in}=s+2c_{\rm out}.
+```
+
+Gunakan dua half-adder. HA pertama menjumlahkan a dan b, menghasilkan $p=a\oplus b$, $g=ab$. HA kedua menjumlahkan p dan carry masuk, menghasilkan $s=p\oplus c_{\rm in}$ dan $h=p c_{\rm in}$.
+
+```math
+c_{\rm out}=g\lor h.
+```
+
+Mengapa OR, bukan adder ketiga? $g=1$ menyiratkan a=b=1, maka $p=0$, sehingga $h=0$. Jadi g dan h tidak pernah keduanya 1 pada keadaan stabil. Dalam bilangan bulat $g+h$ sama dengan OR-nya.
+
+Bukti matematika: $a+b=p+2g$ dan $p+c_{\rm in}=s+2h$. Substitusi memberi $a+b+c_{\rm in}=s+2(g+h)$. Karena g,h eksklusif, persamaan kontrak terpenuhi.
+
+| a | b | cin | cout | s |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 0 | 1 |
+| 0 | 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 |
+| 1 | 0 | 1 | 1 | 0 |
+| 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 | 1 |
+
+Carry juga adalah fungsi majority dari tiga input. Identitas alternatif $c_{\rm out}=ab\lor ac_{\rm in}\lor bc_{\rm in}$. Kedua implementasi memenuhi fungsi sama; satu bentuk mungkin lebih sesuai dengan sel fisik tertentu karena jumlah gerbang, fan-out, dan timing.
+
+Rangkaian ini belum menerima satu bilangan tiga bit! Ketiga bit mewakili tiga kontribusi pada bobot posisi yang sama, bukan angka biner dengan bobot 4,2,1.
+
+#### TCA04.02 — Ripple-carry dan waktu tunda
+
+*Ripple* adalah riak yang bergerak berpindah. Ripple-carry adder merangkai full-adder dari posisi 0 (LSB) hingga posisi $N-1$ (MSB).
+
+Setiap posisi:
+
+```math
+\begin{aligned}
+a_i+b_i+c_i&=s_i+2c_{i+1},\\
+c_0&=C_{\rm in}.
+\end{aligned}
+```
+
+Kalikan persamaan posisi i dengan $2^i$ lalu jumlahkan. Semua carry di tengah muncul sekali di kedua sisi dan saling meniadakan.
+
+```math
+A+B+C_{\rm in}=S+2^N c_N.
+```
+
+Ini membuktikan hasil N bit adalah penjumlahan modulo $2^N$, sedangkan $c_N$ adalah carry keluar unsigned. Tidak ada kebutuhan mesin signed khusus untuk bit hasil; interpretasi dan flag berbeda.
+
+Contoh 5 bit: $A=10111_2=23$, $B=01101_2=13$, $c_0=0$.
+
+| i | ai | bi | ci | si | c(i+1) |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 1 | 1 | 0 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 0 | 1 |
+| 2 | 1 | 1 | 1 | 1 | 1 |
+| 3 | 0 | 1 | 1 | 0 | 1 |
+| 4 | 1 | 0 | 1 | 0 | 1 |
+
+S=00100 (4), carry 1. Pemeriksaan $23+13=36=32+4$. Untuk interpretasi signed 5 bit, A=-9, B=13, hasil 4, tidak overflow.
+
+Jika $c_0$ selalu nol, posisi 0 dapat memakai half-adder. Jika perlu menerima carry-in untuk menyambung beberapa blok, posisi itu tetap full-adder.
+
+Incrementer adalah rangkaian penambah 1. Untuk N bit:
+
+```math
+c_0=1,\quad s_i=a_i\oplus c_i,\quad
+c_{i+1}=a_i c_i.
+```
+
+Karena carry hanya lewat posisi yang berisi 1, incrementer dapat dibangun dengan jaringan AND/XOR, bukan selalu full-adder umum.
+
+##### Waktu tunda
+
+Asumsikan p dan g semua siap pada $t_0$, jalur carry-in ke carry-out tiap posisi memerlukan waktu maksimum $d_c$, dan sum setelah carry masuk memerlukan $d_s$. C0 siap no later than $t_0$.
+
+```math
+t(S_{N-1})\le t_0+(N-1)d_c+d_s,\qquad
+t(c_N)\le t_0+Nd_c.
+```
+
+Contoh $N=16$, $t_0=2$ ns, $d_c=1$ ns, $d_s=2$ ns, maka high sum 19 ns, carry-out 18 ns. Batas seluruh hasil 19 ns. Perhitungan contoh bukan spesifikasi perangkat tertentu.
+
+Pola A=semua 1, B=0 selain bit0=1, membuat carry menyebar dari kolom paling rendah hingga paling tinggi. Perambatan panjang tersebut bukan sekadar akibat gambar, tetapi ada vektor masukan yang membutuhkannya. Dengan biaya delay lokal konstan positif, pertumbuhan waktu terburuk linear terhadap N. Jumlah rangkaian juga $\Theta(N)$.
+
+#### TCA04.03 — Carry lookahead dan prefix
+
+*Lookahead* berarti melihat ke depan. Kita dapat menghitung carry suatu blok tanpa menunggu tiap sum. Definisikan:
+
+```math
+g_i=a_i b_i,\qquad p_i=a_i\oplus b_i,\qquad
+c_{i+1}=g_i\lor(p_i c_i).
+```
+
+$g_i$ disebut generate (menghasilkan carry), $p_i$ propagate (meneruskan). Jika kedua operand 0, carry masuk dibunuh; jika satu operand 1, carry diteruskan; jika keduanya 1, carry keluar pasti 1. Definisi alternatif $p_i=a_i\lor b_i$ juga memberi rumus carry benar karena g=1 saat perbedaan definisi muncul, tetapi tidak boleh dipakai menggantikan XOR dalam rumus sum.
+
+Untuk dua blok bersebelahan L (lebih rendah) dan H (lebih tinggi):
+
+```math
+\begin{aligned}
+G_{HL}&=G_H\lor(P_H G_L),\\
+P_{HL}&=P_H P_L.
+\end{aligned}
+```
+
+Pembuktiannya dengan komposisi fungsi $c\mapsto G\lor Pc$. Pertama keluar blok L, lalu masuk H. Hasilnya $G_H\lor P_H(G_L\lor P_L c)$, yang terurai tepat ke rumus tadi.
+
+Operasi pasangan $(G,P)$ asosiatif: kedua cara mengelompokkan tiga blok menghasilkan
+
+```math
+G_3\lor P_3G_2\lor P_3P_2G_1,\qquad P_3P_2P_1.
+```
+
+Urutan penting, tidak komutatif. Contoh pasangan generate $(1,0)$ berdampingan dengan kill $(0,0)$: jika kill di posisi tinggi, carry keluar 0; jika generate tinggi, carry keluar 1.
+
+Panjang empat bit, carry tertinggi langsung:
+
+```math
+\begin{aligned}
+c_4={}&g_3\lor p_3g_2\lor p_3p_2g_1\\
+ &\lor p_3p_2p_1g_0\lor p_3p_2p_1p_0c_0 .
+\end{aligned}
+```
+
+Mengembangkan semua suku untuk setiap posisi dapat menjadi mahal. Struktur pohon menghitung pasangan blok kemudian membagikan carry ke anak-anak.
+
+```text
+          [3:0]
+         /     \
+      [3:2]   [1:0]
+       / \     / \
+      3   2   1   0
+```
+
+Langkah naik: hitung G,P untuk blok kecil, lalu blok besar. Langkah turun: jika carry masuk suatu blok diketahui, kirim carry sama ke anak rendah; hitung carry masuk anak tinggi dari pasangan anak rendah. Setiap anak dapat dipecah lagi. Untuk N berupa pangkat dua, $N-1$ penggabung GP pada pohon naik, paling banyak $N-1$ penggabung carry pada pohon turun. Kedalaman kedua fase masing-masing $\log_2N$ pada model delay lokal seragam; sum final satu XOR tambahan.
+
+**Prefix** berarti awalan: untuk setiap posisi i, kita membutuhkan ringkasan blok bit 0 hingga i agar carry berikutnya diketahui. Sebuah jaringan prefix dapat pula dibuat dengan level stride 1,2,4,...; pada level j setiap posisi menggabungkan ringkasan saat ini dengan ringkasan yang berakhir $2^j$ posisi sebelumnya, jika ada. Gunakan array dari level lama; jangan menulis hasil baru ke tempat lama lalu menganggap semuanya paralel. Induksi menunjukkan setelah level j, ringkasan mencakup sampai $2^{j+1}$ posisi terakhir. Akhirnya tiap posisi punya prefix penuh.
+
+Pohon naik-turun dan jaringan semua-prefix memiliki trade-off berbeda dalam jumlah sel, panjang kawat, fan-out, dan kedalaman. Jaringan stride padat memiliki $O(N\log N)$ penggabung, sementara pohon naik-turun $O(N)$ dalam model ini. Jangan menyatakan satu sebagai selalu paling cepat di silikon tanpa implementasi.
+
+Contoh $A=1011$, $B=0101$, $c_0=0$. Dari bit0 ke bit3:
+
+- $g=(1,0,0,0)$.
+- $p=(0,1,1,1)$.
+- Semua carry c1,c2,c3,c4=1.
+- Sum low-to-high: $(0,0,0,0)$, carry keluar 1.
+
+Ini menghasilkan 16 dari 11+5. Prefix blok tinggi meneruskan generate posisi 0, bukan menunggu hasil sum tiga bit sebelumnya.
+
+##### Carry-select
+
+*Carry-select* menghitung dua hasil suatu blok tinggi lebih dahulu: satu dengan carry-in 0 dan satu dengan 1. Ketika carry sebenarnya datang dari blok rendah, pilih hasil yang sesuai memakai MUX.
+
+Untuk N=16, dua blok delapan bit; tiga adder delapan bit (satu blok rendah dan dua blok tinggi), plus MUX tinggi dan carry-out. Dibanding ripple 16 bit, kerja blok tinggi berlangsung bersamaan, tetapi biaya duplikasi dan beban select bertambah. Model kasar latency adder 8 bit + MUX, bukan dua kali adder 8 bit. Optimalisasi recursive/block-size dan timing nyata berbeda dari kesimpulan asimtotik.
+
+#### TCA04.04 — Adder/subtractor, pemilihan operasi dan flag
+
+Satu rangkaian dapat dipakai menambah atau mengurangkan. Port kontrol $m$ (mode) memilih:
+
+```math
+b'_i=b_i\oplus m,\quad c_0=m.
+```
+
+Jika m=0, b'=b dan c0=0. Jika m=1, setiap b dibalik dan c0=1. Hasilnya $A+\neg B+1\equiv A-B\pmod{2^N}$.
+
+Untuk unsigned subtraction, carry keluar 1 berarti tidak meminjam (no borrow), 0 berarti borrow. Alasannya nilai total yang dijumlahkan ialah $A+(2^N-1-B)+1=2^N+A-B$. Jika $A\ge B$, total sekurangnya $2^N$; jika lebih kecil, total di bawahnya. Definisi flag antar-ISA tidak seragam: sebagian memakai C=no-borrow, sebagian memakai borrow. Kontrak harus eksplisit.
+
+**Flag** adalah bit penanda kondisi hasil. Gunakan model umum:
+
+- Z, zero: seluruh bit hasil nol.
+- Nf, negative: bit tanda hasil, bukan tanda hasil matematis apabila overflow.
+- C: carry out dari adder ini.
+- V: signed overflow.
+
+Dalam adder dengan operand yang benar-benar masuk ($A,B'$), overflow signed:
+
+```math
+V=c_{N-1}\oplus c_N.
+```
+
+Bukti pada posisi tanda: jika dua tanda input berbeda, p=1,g=0, maka carry keluar sama dengan carry masuk, V=0. Jika kedua tanda 0, carry keluar 0, sum tanda sama dengan carry masuk; V=1 tepat jika sum tanda 1. Jika kedua tanda 1, carry keluar 1, sum tanda sama carry masuk; V=1 tepat jika sum tanda 0. Kondisi dua input tanda sama menghasilkan tanda berlawanan adalah overflow untuk penambahan signed (termasuk carry-in 0 atau 1). Dengan B' sebagai operand internal dan c0=m, rumus tetap sah untuk subtraction; pada operand asli:
+
+```math
+V_{\rm sub}=(a_{N-1}\oplus b_{N-1})
+            \land(a_{N-1}\oplus s_{N-1}).
+```
+
+Contoh N=4, 7+1: 0111+0001=1000. Carry keluar 0, V=1. Hasil bit -8, bukan jumlah signed matematis 8.
+
+Contoh 15+1 unsigned: 1111+0001=0000, C=1, V=0 karena signed -1+1=0. C dan V berbeda.
+
+Contoh signed -8 minus 1: 1000-0001=0111; no-borrow unsigned 1, V=1. Matematis -9 tak dapat ditampung dalam rentang -8 hingga 7.
+
+Contoh 3 minus 6: 0011-0110=1101; C=0, V=0. Borrow ada, signed hasil -3 valid.
+
+Jika menyediakan flag bagi operasi selain aritmetika, kontrak harus mendefinisikan: nol, nilai khusus, atau tak berlaku. Jangan membiarkan flag sisa unit aritmetika disalahanggap bermakna pada AND.
+
+#### TCA04.05 — Shifter, comparator dan zero detection
+
+*Shifter* adalah rangkaian penggeser. Pergeseran dengan jarak tetap adalah koneksi ulang bit ke posisi lain dan pengisian bit yang terbuka, bukan rangkaian aritmetika wajib.
+
+Misal N=8, logical right shift 3:
+
+```math
+y_i=\begin{cases}a_{i+3},&i+3<8,\\0,&i+3\ge8.\end{cases}
+```
+
+Dalam arithmetic right shift, bit isian adalah bit tanda asli. Left shift mengisi nol dari arah LSB. Rotate menggunakan indeks modulo N dan tidak membuang bit. Bedakan fungsi-fungsi ini dari register geser yang menyimpan keadaan dan bergeser per siklus.
+
+**Barrel shifter** adalah jaringan kombinasi yang dapat menggeser beberapa posisi sekaligus. Untuk N=8, k tiga bit, buat tahap MUX berturut-turut untuk geser 1,2,4. Tahap j memilih antara input sebelumnya dan versi tergeser $2^j$ posisi menurut bit k_j.
+
+Contoh $x=10110001$, shift kanan logis 5 (101):
+
+- Tahap 1: 01011000.
+- Tahap 2: tidak menggeser.
+- Tahap 4: 00000101.
+
+Total 5. Arithmetic right menghasilkan 11111101 (signed -79 dibagi 32 dibulatkan ke bawah = -3). Logical result 5. Jika N bukan pangkat dua, ada pola k yang melebihi N-1. Definisikan saturasi ke 0/tanda, modulo, atau illegal; jangan biarkan tak jelas. Untuk N=1 perlu kontrak khusus; nol bit select dapat berarti hanya shift 0.
+
+Untuk N pangkat dua, jaringan satu arah mempunyai paling banyak $N\log_2N$ MUX bit dan kedalaman $\log_2N$ tahap sebelum logika kontrol tambahan. Gerbang bisa disederhanakan pada jalur isian konstan.
+
+**Comparator** membandingkan dua kata. Equality:
+
+```math
+EQ=\neg\bigvee_{i=0}^{N-1}(a_i\oplus b_i).
+```
+
+Zero detection (deteksi nol) adalah kasus B=0, sehingga $Z=\neg\bigvee_i y_i$. Gunakan pohon OR seimbang lalu inverter (atau sel NOR); kedalaman logaritmik pada model dua-input.
+
+Untuk unsigned less-than, gunakan carry subtraction: $LT_u=\neg C$. Untuk signed less-than:
+
+```math
+LT_s=Nf\oplus V.
+```
+
+Pembuktian: jika selisih signed representable, V=0 dan bit tanda memang benar. Jika selisih overflow positif, bit tanda hasil terpotong 1 padahal selisih sebenarnya positif; jika overflow negatif, bit tanda terpotong 0 padahal selisih sebenarnya negatif. XOR dengan V memperbaikinya. Equality tetap menggunakan Z karena A−B modulo $2^N$ sama dengan 0 hanya bila pola A dan B sama.
+
+Contoh 4 bit A=0111 (+7), B=1111 (−1). A−B=1000; Nf=1,V=1, maka LT_s=0. Unsigned $7<15$, C=0 sehingga LT_u=1. Menguji tanda hasil saja memberi perbandingan signed salah.
+
+Alternatif comparator tanpa subtractor: telusuri bit dari MSB ke LSB. Pada bit berbeda pertama, unsigned A lebih kecil tepat jika bit A=0 dan B=1. Bentuk jaringan prefix equality dan less-than. Ini dapat berbagi beberapa ide lookahead tetapi bukan adder. Untuk signed, jika tanda berbeda, tanda 1 lebih kecil; bila tanda sama, aturan unsigned pada kata-kata itu cocok.
+
+##### Kredit sumber
+
+K29 MIT 6.004 S17 [L04](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/) slide 25–26; [L08](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/) slide 7–15, actual annotated text. K30 [Project 2](https://www.nand2tetris.org/project02) dan PDF resmi [Chapter 2, Boolean Arithmetic](https://www.nand2tetris.org/_files/ugd/44046b_89c60703ebfc4bf39acef13bdc050f5d.pdf), §§2.2.1, 2.3–2.4, pp32–39. Tambahan [MIT 6.004 S09 Lab 3](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/3c6bca5f331b2a89e120e8ca0b2c48d9_MIT6_004s09_lab03.pdf), bagian aritmetika, comparator dan shifter. Hack tidak mendeteksi overflow pada ALU aslinya; C dan V di sini merupakan rancangan generik dengan kontrak yang dinyatakan. Pembuktian carry, subtraction dan biaya jaringan adalah formulasi asli. Tidak mengklaim perangkat keras tertentu telah dibuat.
+
+#### Latihan bertahap
+
+1. HA a=1,b=0: sum, carry?
+2. HA a=b=1?
+3. FA a=b=cin=1?
+4. FA a=0,b=1,cin=1?
+5. Mengapa OR dua carry HA sah dalam FA?
+6. Tuliskan fungsi carry sebagai majority.
+7. FA input 101. Apakah dijumlahkan sebagai angka biner lima?
+8. Adder 8 bit dengan carry-in selalu 0. Berapa HA dan FA minimal dalam ripple biasa?
+9. Jumlahkan 0101+0011 4 bit. Carry keluar?
+10. 1110+0110, N=4, hasil?
+11. N=4, A=0110,B=0010, cin=1. Hasil?
+12. Increment 1111 lebar4. Hasil dan carry?
+13. Increment 0101 lebar4. Hasil?
+14. N=8, t0=2, dc=3, ds=1 ns. Bound sum tinggi dan carry?
+15. N=32, t0=1, dc=2, ds=3 ns. Bound keseluruhan?
+16. Mengapa menjumlah persamaan kolom menghilangkan carry internal?
+17. a=1,b=1: nilai g,p XOR?
+18. a=0,b=1: g,p?
+19. a=b=0: g,p?
+20. Blok L=(G,P)=(1,0), H=(0,1). Ringkasan HL?
+21. Balik urutan: L=(0,1),H=(1,0). Ringkasan?
+22. Blok kill H=(0,0), L=(1,0). Ringkasan?
+23. N=16 pohon GP naik. Jumlah penggabung dan level?
+24. N=32 jaringan prefix stride. Jumlah level?
+25. N=4 m=1,B=0011. B' dan cin?
+26. Dalam adder/subtractor N=4, 2−9 unsigned: S,C,borrow?
+27. 5−2 N=4: S dan C?
+28. −4 + −5, N=4: pola hasil dan V?
+29. 6+1 N=4 signed: S,C,V?
+30. −8−(−1) N=4 signed: S,V?
+31. −1−7 N=4 signed: S,V?
+32. 7−(−2) N=4 signed: S,V?
+33. Logical right shift 2 pada 10010110, N=8.
+34. Arithmetic right shift 2 pada 10010110, N=8.
+35. Left shift 3 pada 00110011, N=8.
+36. Rotate right 2 pada 00010111, N=8.
+37. N=16 barrel shifter, tahap geser dan batas MUX bit?
+38. EQ melalui XOR+OR: A=1100,B=1010.
+39. Compare 4 bit A=1110,B=0011. LT_unsigned dan LT_signed?
+40. Compare 4 bit A=1000,B=0001 dengan subtraction. S,Nf,V,LTsigned?
+
+#### Evaluasi mandiri
+
+1. Rancang FA dari dua HA dan OR, buktikan persamaan 1+1+0 dan 1+1+1.
+2. Ripple N=5 A=01111,B=00001,C0=0. Tulis urutan carry c1..c5 dan S.
+3. Adder 64 bit dengan t0=3, dc=1, ds=2 ns. Bound sum/carry; bandingkan GP pohon dengan 6 level naik, 6 turun, tiap level 2 ns, XOR akhir 2 ns setelah t0.
+4. Buktikan komposisi GP asosiatif melalui ekspansi ketiga blok.
+5. A=1100,B=0100,c0=0, lebar4. G,P low-to-high dan carry akhir.
+6. N=5, 01111−11111. Hitung S,C,V dan interpretasi unsigned/signed.
+7. N=5, 10000−00001. Hitung S,C,Nf,V,LTsigned.
+8. Shifter 8 bit x=11000101, count=6. Jalur logical right per tahap dan hasil arithmetic right.
+9. Buat kontrak shifter N=6 dengan 3 bit k yang saturasi; tentukan hasil logical right k=6/7 dan arithmetic right k=6/7.
+10. Buktikan EQ lewat subtraction modulo 2^N dan unsigned LT lewat no-borrow.
+
+#### Pembahasan latihan
+
+1. s=1,c=0.
+
+2. s=0,c=1 karena 2=0+2.
+
+3. s=1,cout=1 karena 3=1+2.
+
+4. s=0,cout=1.
+
+5. Carry pertama 1 memaksa p=0, sehingga carry kedua 0. Keduanya tidak bisa 1 bersama.
+
+6. ab OR a cin OR b cin.
+
+7. Tidak. Tiga bit berbobot sama: 1+0+1=2, s=0, cout=1.
+
+8. 1 HA LSB, 7 FA. Jika menerima carry-in, seluruhnya FA.
+
+9. 1000, C=0; 5+3=8.
+
+10. 10100 penuh, S=0100,C=1.
+
+11. 1001,C=0, 6+2+1=9.
+
+12. 0000,C=1.
+
+13. 0110,C=0.
+
+14. sum≤24 ns, carry≤26 ns.
+
+15. sum≤66 ns, carry≤65 ns, maksimum 66 ns.
+
+16. Carry c_i muncul dengan bobot 2^i di sisi kiri posisi i, dan bobot 2·2^(i−1)=2^i di sisi kanan posisi sebelumnya.
+
+17. g=1,p=0; generate pasti.
+
+18. g=0,p=1; carry diteruskan.
+
+19. keduanya nol; carry dibunuh.
+
+20. G=0 OR 1·1=1,P=0.
+
+21. (1,0); untuk contoh ini kebetulan sama. Bukan bukti komutatif semua pasangan.
+
+22. (0,0); jika H dan L dibalik hasil (1,0), membuktikan tidak komutatif.
+
+23. 15 penggabung, 4 level; fase distribusi carry tambahan.
+
+24. 5 stride 1,2,4,8,16. Setiap level membaca nilai dari level sebelumnya.
+
+25. B'=1100, cin=1.
+
+26. 0010−1001=1001 modulo16, C=0, borrow=1.
+
+27. 0011,C=1 (no-borrow).
+
+28. 1100+1011=10111, S=0111,C=1,V=1.
+
+29. 0111,C=0,V=0.
+
+30. 1000−1111=1001 (−7), V=0.
+
+31. 1111−0111=1000 (−8), V=0.
+
+32. 0111−1110=1001 (−7 terpotong), V=1 sebab hasil eksak +9.
+
+33. 00100101.
+
+34. 11100101; signed -106 floor(-106/4)=-27.
+
+35. 10011000, tiga bit tinggi hasil penuh dibuang sesuai modulo.
+
+36. 11000101; dua bit rendah 11 dipindah ke tinggi.
+
+37. 1,2,4,8; 16×4=64.
+
+38. XOR=0110 bukan nol, EQ=0.
+
+39. 14 lebih kecil dari 3: salah; signed −2 lebih kecil dari 3: benar.
+
+40. 1000−0001=0111, Nf=0,V=1, LT=1.
+
+#### Pembahasan evaluasi
+
+1. HA pertama p=0,g=1. cin0 → HA kedua s=0,h=0,cout1; cin1 → s=1,h=0,cout1. Persamaan masing-masing 2 dan 3.
+
+2. c1,c2,c3,c4=1; c5=0 karena a4=b4=0. S=10000, unsigned C=0, signed overflow.
+
+3. Ripple sum≤68, carry≤67 ns. Model lookahead 3+12×2+2=29 ns. Batas model saja; belum fan-out/kabel.
+
+4. Kedua parenthesization menghasilkan G3 OR P3G2 OR P3P2G1 dan P3P2P1, lewat distributivitas; urutan blok tidak boleh dibalik.
+
+5. g=(0,0,1,0),p=(0,0,0,1). c1=0,c2=0,c3=1,c4=1. S=0000,C=1.
+
+6. 15−31=−16 modulo32 →10000,C=0. Signed +15−(−1)=16 melebihi +15, V=1. Hasil signed terpotong −16.
+
+7. 01111,C=1,Nf=0,V=1, LT_s=1. −16−1=−17 overflow.
+
+8. Tahap 1 skip; 2 →00110001; 4 →00000011. Arithmetic right →11111111 (−59 floor(/64)=−1).
+
+9. Logical semua nol. Arithmetic semua bit tanda asli. Kontrak memilih hasil ini secara eksplisit, bukan modulo 6.
+
+10. A,B dalam 0..2^N−1. A−B dalam (−2^N,2^N), jadi hanya kelipatan 2^N yang mungkin 0. A−B+2^N melampaui atau sama 2^N iff A≥B; maka borrow iff A lebih kecil dari B.
+
+### Bab 4.1 B — ALU, perkalian, pembagian dan trade-off
+
+Rangkaian satu operasi sudah dapat dibangun. Sekarang kita menggabungkan beberapa operasi, membuktikan algoritma multi-langkah, dan mengukur biaya dengan model yang jelas.
+
+#### TCA04.06 — ALU berlebar N dan dekode kontrol
+
+ALU adalah *arithmetic logic unit*, unit aritmetika-logika. Ia menerima operand dan kode operasi, lalu menyediakan hasil. Jangan samakan ALU dengan CPU lengkap: pemilihan instruksi, penyimpanan operand dan pengendali urutan ada di luar rangkaian kombinasi yang sedang kita bahas.
+
+Rancang ALU pengajaran 8 operasi, untuk $N=2^k$ bit dengan $N\ge2$. Dua operand A dan B, kode op tiga bit. Ambil k bit rendah B sebagai jumlah shift. Ini pilihan kontrak, bukan aturan universal.
+
+| op | operasi | hasil |
+|---|---|---|
+| 000 | ADD | A+B modulo $2^N$ |
+| 001 | SUB | A−B modulo $2^N$ |
+| 010 | AND | AND per bit |
+| 011 | XOR | XOR per bit |
+| 100 | SHL | geser kiri, isi 0 |
+| 101 | SRL | geser kanan, isi 0 |
+| 110 | SRA | geser kanan, isi tanda |
+| 111 | SLT | 1 jika A signed lebih kecil dari B, selain itu 0 sebagai kata N bit |
+
+Pisahkan unit aritmetika (adder/subtractor), unit Boolean, unit shifter dan unit compare. Dekoder op mengatur mode aritmetika:
+
+```math
+m=[op=001]\lor[op=111].
+```
+
+Ini penting: SLT berbagi hasil subtraction, bukan addition. Unit compare menggunakan $Nf\oplus V$ dari hasil internal subtraction, bukan bit tanda hasil ALU akhir.
+
+Op menjadi select MUX hasil. Kita dapat memakai pohon 8 arah, dengan beberapa cabang berasal dari unit yang sama tetapi operasi internal dipilih kontrol. Z dan Nf untuk hasil akhir dihitung setelah MUX. Tentukan C dan V sebagai nilai aritmetika hanya pada ADD/SUB dan nol untuk operasi lain dalam desain pengajaran ini. Flag aritmetika internal untuk SLT tetap dipakai, tetapi tidak diterbitkan sebagai flag luar. Jika butuh C dan V tidak berlaku, desain alternatif menambahkan flag valid.
+
+Contoh N=4, A=0111,B=1110. Pada ADD, hasil 0101 (5), C=1, V=0, Z=0,Nf=0. Pada SLT, A=7,B=−2; keluaran 0000, Z=1,Nf=0,C=V=0 sesuai kontrak. Compare internal memakai subtraction 1001, dengan tanda 1 dan V=1, sehingga 1 XOR 1=0.
+
+##### Kebijakan kontrol beda arsitektur
+
+Hack dari Nand2Tetris memakai enam bit kontrol untuk rangkaian yang antara lain dapat meniadakan operand menjadi nol, membalik bit operand, memilih ADD atau AND, dan membalik hasil. Urutan transformasi menentukan fungsinya. ALU Hack dasar memberi $zr$ (zero) dan $ng$ (negative), bukan detektor overflow C/V yang kita desain.
+
+Guna memahami ide, tulis $X$ sebagai operand yang telah melalui tahap nol dan NOT sesuai kontrol, demikian juga $Y$. Lalu hasil internal $R$ dipilih dari $X+Y$ atau $X\land Y$; jika diminta, balik semua bit R. Dari ide ini ternyata OR dapat dihitung hanya dengan AND dan tiga complement melalui hukum De Morgan, dan pengurangan menggunakan manipulasi complement penjumlah. Tidak semua 64 pola kontrol merupakan fungsi berbeda.
+
+Contoh 5 bit A=10011 dan B=00101, untuk OR atur kedua operand dibalik, pilih AND, kemudian balik hasilnya:
+
+```math
+\neg(\neg A\land\neg B)=A\lor B=10111_2.
+```
+
+Ini bukan opcode tabel desain delapan operasi tadi, melainkan contoh bagaimana kontrol mikrorangkaian dapat berbeda dari kode instruksi ISA. CPU nanti menerjemahkan opcode menjadi sinyal kontrol yang sesuai.
+
+Rancangan Beta dari lab MIT menggabungkan blok aritmetika, Boolean, shifter, comparator. Contoh ide tambahan: per bit, MUX empat arah dengan select $2a_i+b_i$ dan empat data konstanta kontrol dapat merealisasikan salah satu fungsi Boolean dua input. Dengan satu pola kontrol untuk semua bit, N MUX tersebut menjadi unit Boolean fleksibel.
+
+Jika suatu unit tidak dipilih, bukan berarti unit itu tidak melakukan transisi internal. Semua input bisa tetap berubah. Isolasi operand atau strategi penghematan daya dapat menekan switching, tetapi memerlukan kontrak timing baru dan kadang biaya tambahan.
+
+##### Model yang dapat diulang
+
+Berikut model Boolean orisinal. Ia memeriksa rangkaian aritmetika bit-per-bit, jaringan prefix stride, dan barrel shifter tahap demi tahap menggunakan acuan integer yang berbeda. Lebar dibatasi 2 dan 4 supaya semua pola ALU dapat dienumerasi tanpa batas konversi bitwise JavaScript.
+
+```javascript
+function assert(ok,label) { if(!ok) throw Error(label); }
+function ripple(a,b,n,m) {
+  let c=m, into=0, s=0;
+  for(let i=0;i<n;i++) {
+    const x=(a>>i)&1, y=((b>>i)&1)^m;
+    const p=x^y, g=x&y;
+    into=c; s|=(p^c)<<i; c=g|(p&c);
+  }
+  return {s,C:c,V:into^c,N:(s>>(n-1))&1};
+}
+function prefix(a,b,n,cin) {
+  const p=Array.from({length:n},(_,i)=>((a^b)>>i)&1);
+  let P=p.slice();
+  let G=Array.from({length:n},(_,i)=>((a&b)>>i)&1);
+  for(let d=1;d<n;d*=2) {
+    const oldG=G.slice(),oldP=P.slice();
+    for(let i=d;i<n;i++) {
+      G[i]=oldG[i]|(oldP[i]&oldG[i-d]);
+      P[i]=oldP[i]&oldP[i-d];
+    }
+  }
+  const carry=[cin,...G.map((g,i)=>g|(P[i]&cin))];
+  const sum=p.reduce((s,x,i)=>s|((x^carry[i])<<i),0);
+  return {s:sum,C:carry[n],V:carry[n-1]^carry[n]};
+}
+function barrel(a,count,n,mode) {
+  const mask=(1<<n)-1, sign=(a>>(n-1))&1;
+  let x=a;
+  for(let d=1;d<n;d*=2) if(count&d) {
+    if(mode===4) x=(x<<d)&mask;
+    else {
+      x>>>=d;
+      if(mode===6 && sign) x|=mask^((1<<(n-d))-1);
+    }
+  }
+  return x;
+}
+function alu(a,b,n,op) {
+  const m=Number(op===1||op===7);
+  const r=ripple(a,b,n,m);
+  const s=op<=1?r.s:op===2?a&b:op===3?a^b:
+    op===7?r.N^r.V:barrel(a,b&(n-1),n,op);
+  return {s,Z:Number(s===0),N:(s>>(n-1))&1,
+      C:op<=1?r.C:0,V:op<=1?r.V:0};
+}
+let checked=0,prefixChecked=0;
+for(const n of [2,4]) {
+  const M=1<<n,mask=M-1,signed=x=>x>=M/2?x-M:x;
+  for(let a=0;a<M;a++) for(let b=0;b<M;b++) {
+    for(let cin=0;cin<2;cin++) {
+      const p=prefix(a,b,n,cin), exact=a+b+cin;
+      assert(p.s===(exact&mask)&&p.C===(exact>=M?1:0),"prefix");
+      const sx=signed(a)+signed(b)+cin;
+      assert(p.V===Number(sx< -M/2||sx>=M/2),"prefix V");
+      prefixChecked++;
+    }
+    for(let op=0;op<8;op++) {
+      const k=b&(n-1), sx=signed(a), sy=signed(b);
+      const xs=[a+b,a-b,a&b,a^b,a*2**k,
+                Math.floor(a/2**k),Math.floor(sx/2**k),Number(sx<sy)];
+      const expected=xs[op]&mask, r=alu(a,b,n,op);
+      assert(r.s===expected&&r.Z===Number(expected===0)
+        &&r.N===Number(expected>=M/2),"output");
+      const c=op===0?Number(a+b>=M):op===1?Number(a>=b):0;
+      const t=op===1?sx-sy:sx+sy;
+      const v=op<=1?Number(t< -M/2||t>=M/2):0;
+      assert(r.C===c&&r.V===v,"flags");
+      checked++;
+    }
+  }
+}
+console.log(checked,prefixChecked); // 2176, 544
+```
+
+Jumlah tersebut adalah kasus input lengkap ALU dan prefix yang terpisah. Jika satu assertion gagal, jangan melanjutkan ke klaim lulus. Verifikasi matematis model tidak menggantikan HDL, simulasi timing atau uji papan nyata.
+
+#### TCA04.07 — Perkalian shift-and-add dan signed hasil penuh
+
+*Partial product* adalah hasil kali parsial, kontribusi satu digit operand. Untuk unsigned A N bit dan B M bit:
+
+```math
+AB=\sum_{j=0}^{M-1}b_j A2^j.
+```
+
+Setiap $b_j$ hanya 0/1, jadi menghasilkan baris sesungguhnya dapat dilakukan dengan AND per bit A. Ada $NM$ AND sebelum penjumlahan kontribusi. Lebar penuh $N+M$ bit cukup karena $0\le AB<2^{N+M}$.
+
+Contoh 4×4 bit, 9×11:
+
+| j | bj | kontribusi desimal | kontribusi 8 bit |
+|---:|---:|---:|---|
+| 0 | 1 | 9 | 00001001 |
+| 1 | 1 | 18 | 00010010 |
+| 2 | 0 | 0 | 00000000 |
+| 3 | 1 | 72 | 01001000 |
+
+Jumlah 99=01100011. Jika hanya mengambil 4 bit rendah, hasil 0011; 99 modulo16=3. Jangan menyebut hasil terpotong sebagai hasil penuh.
+
+Versi berulang shift-and-add menggunakan akumulator P dengan $N+M$ bit, register X yang mula-mula A diperluas, Q berisi B.
+
+```text
+P = 0; X = zeroExtend(A); Q = B
+ulang M kali:
+    jika bit rendah Q = 1: P = P + X
+    X = X digeser kiri 1
+    Q = Q digeser kanan logis 1
+keluarkan P
+```
+
+Invarian tepat sebelum iterasi j:
+
+```math
+P=A(B\bmod2^j),\quad X=A2^j,\quad Q=\lfloor B/2^j\rfloor.
+```
+
+Langkah menambahkan X jika bit j pada B satu, sehingga P menjadi $A(B\bmod2^{j+1})$. Pergeseran X dan Q menghasilkan bentuk untuk iterasi berikutnya. Pada j=M, seluruh bit B sudah diproses; P=AB. Untuk lebar register X tetap, nilai setelah shift terakhir mungkin dibuang bila melebihi lebar, tetapi tidak dipakai lagi. Lebar N+M yang dipilih cukup sebelum semua penambahan.
+
+Versi kombinasi membuka M langkah sebagai jaringan tanpa register, sedangkan versi iteratif menggunakan unit penjumlah yang sama berkali-kali dan memerlukan register serta pengendali (dibahas TCA kemudian). Tidak sama latency per hasil.
+
+Carry-save adder (CSA) mengurangi beberapa baris menjadi dua tanpa carry panjang pada setiap baris. Pada tiap posisi, FA menerima tiga bit baris. Output sum di kolom yang sama; carry merupakan bit kolom berikutnya. Jika vektor hasil sum U dan hasil carry tak tergeser W:
+
+```math
+A+B+C=U+2W.
+```
+
+Jika membuat W yang sudah digeser, bentuknya U+W, jangan menggeser lagi. Kompresi kolom ini memelihara jumlah matematis dan dapat diulang hingga tinggal dua baris. Satu adder final menyelesaikan carry propagation. Struktur array yang terorganisasi atau pohon reduksi berbeda latency.
+
+##### Signed penuh
+
+Untuk B komplemen dua M bit:
+
+```math
+B=\sum_{j=0}^{M-2}b_j2^j-b_{M-1}2^{M-1}.
+```
+
+Maka kontribusi bit tanda B dikurangkan, bukan ditambahkan. A harus sign-extended ke lebar N+M sebelum membuat partial product. Lebar N+M cukup untuk produk dua komplemen dua, termasuk pasangan minimum kali minimum: produk terbesar positif $2^{N+M-2}$ masih muat.
+
+Contoh A=1101 (−3, 4 bit), B=1011 (−5, 4 bit). Sign-extended A=11111101 (8 bit −3).
+
+- j0=1: −3.
+- j1=1: −6.
+- j2=0: 0.
+- j3=1 (tanda): kurangi $A2^3=-24$, sehingga kontribusi +24.
+
+Hasil 15=00001111. Jika A dan B keliru dianggap unsigned, 13×11=143=10001111. Empat bit rendah tetap 1111 karena perkalian modulo, tetapi bit tinggi berbeda.
+
+Implementasi array signed yang lebih rapat dapat memakai transformasi bobot negatif. Untuk setiap monomial bit $t$ berbobot $-2^k$, tulis:
+
+```math
+-2^kt=2^k(1-t)-2^k.
+```
+
+Jadi produk dengan bobot negatif dapat memakai komplemen bit dan konstanta koreksi. Contoh signed 4×4: semua suku yang melibatkan tepat satu bit tanda berbobot negatif; suku yang melibatkan dua bit tanda berbobot positif. Ganti monomial negatif dengan komplemennya serta tambahkan konstanta negatif yang ditentukan. Setelah semua suku diperluas modulo $2^8$, konstanta koreksi adalah pola tetap. Teknik ini mengurangi sign-extension per baris; tidak perlu menghafal tabel susunan sebelum memahami identitas.
+
+Untuk fit dalam N bit signed, periksa apakah seluruh N bit tinggi sama dengan sign extension dari bit tanda N bit rendah. Jika tidak, overflow signed pada truncation. Untuk unsigned, fit jika bagian tinggi nol.
+
+#### TCA04.08 — Pembagian restoring dan batas
+
+*Restoring* berarti memulihkan. Pembagian bulat unsigned meminta Q quotient (hasil bagi) dan R remainder (sisa) untuk dividend U dan divisor D:
+
+```math
+U=DQ+R,\qquad 0\le R<D,\qquad D>0.
+```
+
+Rangkaian dapat memproses bit U dari MSB ke LSB. Mula-mula Q=R=0. Saat memperoleh bit berikutnya b, bentuk $T=2R+b$. Coba pengurangan $S=T-D$.
+
+- Jika $S\ge0$, output bit quotient berikut 1 dan R menjadi S.
+- Jika S negatif, output bit quotient 0 dan R dikembalikan ke T (dengan tambah D atau memilih T yang telah disimpan).
+- Geser quotient sebelumnya lalu masukkan bit quotient baru.
+
+Mengapa pengurangan satu kali cukup? Sebelum iterasi $0\le R<D$, maka $0\le T=2R+b\le2D-1$. Jadi T lebih kecil dari 2D. Jika T≥D, sisa T−D berada pada rentang 0..D−1. Jika T lebih kecil dari D, sisa T sudah legal.
+
+Bukti invarian terhadap prefix U yang telah dikonsumsi, sebut $U_j$. Asumsikan $U_j=DQ_j+R_j$ dengan sisa legal. Prefix berikut $U_{j+1}=2U_j+b=D(2Q_j)+T$. Setelah tentukan $q$ sebagai indikator $T\ge D$, maka $U_{j+1}=D(2Q_j+q)+(T-qD)$. Sisa baru legal dari argumen di atas. Induksi membuktikan kontrak setelah seluruh bit diproses.
+
+Contoh U=11011 (27), D=5, N=5:
+
+| bit U | R sebelumnya | T | S=T−5 | q | R baru | Q prefix |
+|---|---:|---:|---:|---:|---:|---|
+| 1 | 0 | 1 | −4 | 0 | 1 | 0 |
+| 1 | 1 | 3 | −2 | 0 | 3 | 0 |
+| 0 | 3 | 6 | 1 | 1 | 1 | 1 |
+| 1 | 1 | 3 | −2 | 0 | 3 | 10 |
+| 1 | 3 | 7 | 2 | 1 | 2 | 101 |
+
+Q=5, R=2, dan $27=5\cdot5+2$. Pada T=D, S=0 sah dan q=1. Kondisi harus nonnegatif, bukan positif ketat.
+
+##### Lebar perangkat
+
+Jika D M bit, R lama dapat memerlukan M bit. T memerlukan M+1 bit karena hampir 2D. Lakukan subtractor lebar M+1. S dapat negatif sampai −(2^M−1) atau positif sampai $D-1 \le2^M-2$; rentang ini muat komplemen dua M+1 bit. Maka bit tanda S atau no-borrow unsigned pada lebar M+1 dapat dipakai sebagai keputusan. Memotong T ke M bit sebelum pengurangan dapat kehilangan informasi.
+
+U N bit menghasilkan paling banyak N bit quotient. Register D tetap, register Q dan R diperbarui tiap langkah. N iterasi, ditambah waktu loading dan penyelesaian sesuai pengendali. Setiap iterasi membutuhkan subtractor, pemilihan/restore, dan wiring shift. Membuka N tahap kombinasi mengubah jumlah hardware dan lintasan kritis.
+
+##### Kasus yang harus diputuskan
+
+D=0 tidak memiliki Q,R yang memenuhi kontrak sisa. Model kita mengeluarkan status invalid, tanpa menjalankan pembagian. Arsitektur nyata dapat mendefinisikan hasil khusus atau trap; keputusan itu milik ISA, bukan teorema pembagian.
+
+Untuk signed, salah satu metode secara konseptual mengambil magnitudo, menjalankan unsigned, lalu memberi tanda Q menurut XOR tanda operand dan R menurut tanda dividend. Ini pembulatan menuju nol, bukan floor division ketika tanda berbeda. Misalnya −13/5 menghasilkan Q=−2,R=−3 dan persamaan −13=5(−2)−3.
+
+Magnitudo nilai signed terkecil $-2^{N-1}$ tidak muat sebagai signed positif N bit; simpan sebagai unsigned N bit atau perluas. Pembagian minimum signed oleh −1 menghasilkan $2^{N-1}$ yang tidak muat signed N bit. Tetapkan overflow eksplisit. Untuk kasus biasa, $\lvert R\rvert<\lvert D\rvert$ dan sisa 0 atau bertanda dividend.
+
+Sumber materi restoring kadang menulis q=1 jika hasil trial subtraction positif; kasus nol juga diperlukan, seperti dibuktikan. Algoritma non-restoring berbeda karena dapat membawa sisa negatif antar-langkah; kita tidak mengimplementasikannya di sini.
+
+##### Uji model perkalian dan pembagian
+
+Kode berikut memakai BigInt agar pergeseran tidak terkena aturan truncation 32-bit JavaScript. Operand input dibatasi lebar kecil untuk enumerasi, tetapi aritmetika model sendiri exact.
+
+```javascript
+function mulShift(a,b,m,signedB) {
+  let p=0n,x=a;
+  for(let j=0;j<m;j++) {
+    if (((b>>BigInt(j))&1n)!==0n)
+      p+=(signedB&&j===m-1)?-x:x;
+    x<<=1n;
+  }
+  return p;
+}
+function divide(U,D,n) {
+  if(D===0n) return {valid:false};
+  let Q=0n,R=0n;
+  for(let i=n-1;i>=0;i--) {
+    let T=(R<<1n)|((U>>BigInt(i))&1n), S=T-D;
+    const q=S>=0n?1n:0n;
+    R=q===1n?S:T;
+    Q=(Q<<1n)|q;
+    if(R<0n||R>=D) throw Error("invariant");
+  }
+  return {valid:true,Q,R};
+}
+let mulCases=0,divCases=0;
+for(let n=1;n<=5;n++) {
+  const M=1n<<BigInt(n), sign=x=>x>=M/2n?x-M:x;
+  for(let a=0n;a<M;a++) for(let b=0n;b<M;b++) {
+    if(mulShift(a,b,n,false)!==a*b) throw Error("unsigned mul");
+    if(mulShift(sign(a),b,n,true)!==sign(a)*sign(b))
+      throw Error("signed mul");
+    mulCases+=2;
+    let d=divide(a,b,n);
+    if(b===0n) {
+      if(d.valid) throw Error("divide zero");
+    } else if(!d.valid||d.Q!==a/b||d.R!==a%b)
+      throw Error("divide");
+    divCases++;
+  }
+}
+console.log(mulCases,divCases); // 2728,1364
+```
+
+Seluruh kasus di atas telah diperiksa pada eksekusi model. Ini bukan simulasi hardware aktual dan bukan benchmark. Model pembagian menyatakan invalid untuk D=0; ia tidak mengimplementasikan signed divide, yang dibahas sebagai kontrak dan pembuktian tanda.
+
+#### TCA04.09 — Trade-off area, latency, throughput dan pipeline
+
+*Area* mengacu luas perangkat atau model jumlah sel. *Latency* adalah waktu satu transaksi dari masukan diterima sampai hasil tersedia. *Throughput* adalah laju transaksi selesai per satuan waktu pada aliran yang ditentukan. *Pipeline* berasal dari gagasan jalur pipa bertahap, sehingga transaksi berbeda dapat berada pada tahap berbeda secara bersamaan.
+
+Rangkaian tanpa register penengah menerima data baru setelah proses yang diperlukan. Dalam model satu operasi per siklus tanpa overlap, laju ideal $1/T$. Rangkaian pipeline berisi register antartahap dan harus menangani data serta control bits yang sejalan.
+
+Contoh tiga tahap kombinasi berurutan dengan delay 5,8,3 ns. Abaikan clock-to-Q dan setup sementara, versi satu tahap mempunyai T=16 ns, latency satu siklus 16 ns, throughput ideal 62,5 juta hasil/s.
+
+Jika tiap batas diberi register, T harus sekurangnya max(5,8,3)=8 ns. Latency tiga siklus 24 ns; throughput setelah pengisian tiga tahap ideal 125 juta hasil/s. Latency justru bertambah.
+
+Bila overhead register/clock =2 ns per tahap, model perbandingan menjadi:
+
+| rancangan | T min model | latency | throughput ideal |
+|---|---:|---:|---:|
+| satu tahap | 18 ns | 18 ns | 55,56 juta/s |
+| tiga tahap | 10 ns | 30 ns | 100 juta/s |
+
+Jika M transaksi dapat diterima berturut-turut dan pipeline K tahap mengeluarkan satu hasil per siklus tanpa stall, waktu batch dari awal siklus input pertama ke akhir siklus hasil terakhir adalah $(K+M-1)T$. Dengan M=4,K=3,T=10ns, hasil terakhir pada 60 ns. Rangkaian satu tahap T=18ns selesai keempat pada 72 ns.
+
+Namun bila ALU berikutnya perlu hasil operasi pertama sebelum bisa menerima operand, *data dependency* membatasi keuntungan throughput. Kita belum membahas hazard pipeline CPU dan bypass; itu topik arsitektur berikut. Tidak ada jaminan throughput 1/T untuk semua workload.
+
+##### Perbandingan arsitektur perkalian
+
+- Array kombinasi penjumlah parsial persegi N×N memakai $\Theta(N^2)$ sel sederhana. Dengan jalur grid yang melintasi paling banyak O(N) baris/kolom, batas latency dalam model lokal dapat O(N); array berbeda bisa memakai jalur lebih panjang.
+- Kompresi carry-save bertingkat bisa mengurangi jumlah baris secara paralel. Jika mengelompokkan tiga baris menjadi dua, jumlah baris turun geometris hingga dua, membutuhkan O(log N) level kompresi, lalu satu adder final.
+- Desain berulang menggunakan satu penjumlah lebar O(N) dan register lebar O(N). Ia memerlukan N iterasi. Dengan ripple penjumlah per iterasi, delay siklus juga dapat tumbuh O(N), memberi latency total O(N²) pada model tersebut; carry-save/penjumlah lain mengubah biaya. Biaya area O(N) tidak sama dengan waktu O(N).
+- Pipeline di dalam array dapat menaikkan throughput, tetapi memperbanyak register dan tetap membutuhkan propagasi serta penempatan jalur kontrol yang tepat.
+
+Biaya energi pada model CMOS kapasitor: mengisi lalu membuang muatan $C$ dengan tegangan V menggunakan energi $CV^2$ per siklus penuh. Daya switching rata-rata $\alpha C V^2 f$ jika $\alpha$ jumlah pengisian per siklus rata-rata, f siklus/s. Jangan menulis $fCV^2$ sebagai energi per kejadian: dimensinya watt. Ada pula leakage dan konsumsi lain.
+
+Jika dua kandidat ALU berbeda area dan latency, pilih sesuai target. Misalnya perangkat A area 100 unit, latency 15ns; B area 160 unit, latency 9ns. Tanpa data daya, harga, dan target throughput, tidak ada pemenang universal. Jika budget area 120, hanya A memenuhi constraint; jika latency wajib paling banyak 10ns, hanya B. Jika kedua constraint berlaku sekaligus, tidak ada solusi dari dua desain itu. Pilihan yang dapat dipertanggungjawabkan berarti menyebut asumsi, metrik, dan batas.
+
+##### Kredit sumber
+
+K29 MIT 6.004 S17 [L08 Design Tradeoffs](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/), slide 1–6,16–22 aktual; koreksi dimensional pada narasi setelah slide 3: $CV^2$ joule per siklus pengisian/pengosongan, $fCV^2$ watt bila satu siklus per periode. K30 Nand2Tetris [Chapter 2](https://www.nand2tetris.org/_files/ugd/44046b_89c60703ebfc4bf39acef13bdc050f5d.pdf), §2.2.2, §§2.3–2.5, halaman 35–40, serta [Project 2](https://www.nand2tetris.org/project02). Hack di sana tidak menyediakan multiplication/division hardware; algoritma di atas merupakan perluasan. Tambahan [MIT 6.004 S09 Lab 3](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2009/3c6bca5f331b2a89e120e8ca0b2c48d9_MIT6_004s09_lab03.pdf), bagian B–F pp6–10; [UCSD CSE140 Multiplication/Division notes, Spring 2003](https://cseweb.ucsd.edu/classes/sp03/cse140/MultDiv.pdf), §2.1 restoring division (p4); catatan kasus nol dan prefix integer diberi bukti asli. Seluruh kode dan tabel contoh di sini merupakan karya asli dengan acuan independen. Tidak mengklaim simulasi HDL atau eksekusi di perangkat fisik.
+
+#### Latihan bertahap
+
+1. ALU N=4 op000 A=1111,B=0001. S,Z,Nf,C,V?
+2. op001 A=0011,B=0101, N=4. S,Z,Nf,C,V?
+3. op010 A=1010,B=0110, N=4. Hasil dan flag?
+4. op011 A=1001,B=1001. Hasil?
+5. op100 A=0011,B=0010, N=4. Hasil?
+6. op101 A=1101,B=0110, N=4. Hasil?
+7. op110 A=1101,B=0010. Hasil?
+8. op111 A=1000,B=0111. Hasil?
+9. Mengapa mode subtract aktif pada op111?
+10. Rancang operasi OR menggunakan complement dan AND.
+11. Unsigned 4×4, A=0110,B=1010. Tulis kontribusi nonnol dan hasil penuh.
+12. Unsigned 3×5, A=7,B=31. Lebar penuh dan hasil?
+13. A=5,B=6. Shift-add tiga iterasi j0,j1,j2 menghasilkan P berturut?
+14. A=9,B=13, akumulator sesudah dua iterasi (j0,j1 selesai)?
+15. Unsigned 4×4 15×15. Hasil penuh dan rendah4?
+16. Signed 4×4 1111×1000. Interpretasi dan hasil penuh?
+17. Signed 4×4 1000×1000. Hasil dan fit signed 4 bit?
+18. Signed 4 bit 1101×0010. Hasil penuh dan fit rendah4?
+19. Kompresi tiga bit 1,1,0 pada suatu kolom CSA. S dan carry?
+20. Jika kompresi menghasilkan U=0101 dan W=0011 (belum digeser), total?
+21. U=19,D=4. Q dan R?
+22. U=12,D=3. Q,R?
+23. U=0,D=7. Q,R?
+24. U=5,D=9. Q,R?
+25. U=13,D=0. Status?
+26. Pada iterasi R=3,D=5,b=1, tentukan T,S,q,R baru.
+27. R=2,D=5,b=0. T,S,q,R baru?
+28. R=2,D=5,b=1. T,S,q,R baru?
+29. D 4 bit=15,R=14,b=1. Berapa T dan lebar yang dibutuhkan?
+30. Signed −19/4 menuju nol. Q,R?
+31. Signed 19/(−4) menuju nol. Q,R?
+32. Signed 5 bit minimum dibagi −1. Apakah muat?
+33. Dua tahap delay 4 dan 7 ns tanpa overhead. Satu tahap vs pipeline dua tahap T dan latency?
+34. Pipeline K=4,T=5ns, batch M=10 tanpa stall. Waktu terakhir?
+35. Pipeline 3 tahap T=6 ns. Laju steady ideal?
+36. Stage delay 2,9,3 ns, overhead 1 ns. T min?
+37. Area A=70,B=120; budget90. Kandidat mana memenuhi area?
+38. Area dua kandidat sama, latency 20 dan 25 ns. Boleh mengklaim desain pertama lebih hemat energi?
+39. Jika C dan α tetap, V naik dua kali, f tetap. Daya switching model berubah berapa?
+40. Apakah operasi tidak terpilih pada MUX akhir pasti mengonsumsi daya switching nol?
+
+#### Evaluasi mandiri
+
+1. ALU N=4 A=0111,B=0001. Hitung ADD, SUB dan SLT termasuk flag akhir.
+2. ALU N=8 A=10010110,B=00000101. Hasil op100,101,110 dan Z,Nf masing-masing.
+3. Mengapa prefix code membaca oldG/oldP tiap level? Jelaskan risiko jika in-place.
+4. A=10,B=13, unsigned 4×4. Tulis partial products, akumulator P dan hasil biner penuh.
+5. A=1011 (−5), B=1110 (−2) signed 4×4. Tulis kontribusi dan hasil penuh.
+6. Buktikan alasan bit tinggi signed product perlu dicek dengan sign extension, bukan selalu nol.
+7. Lakukan restoring U=10101 (21), D=6. Tulis (T,q,R) tiap iterasi dan hasil.
+8. Buktikan S=T−D muat signed M+1 bit jika D unsigned M bit positif dan R legal.
+9. Pipeline 3 tahap delay 4,10,6 ns, overhead 2. Bandingkan batch 8 transaksi dengan satu tahap tanpa overlap.
+10. Usulkan validasi ALU setelah model JS lulus. Bedakan bukti source, model dan hardware.
+
+#### Pembahasan latihan
+
+1. S=0000,Z=1,Nf=0,C=1,V=0.
+
+2. S=1110,Z=0,Nf=1,C=0,V=0.
+
+3. S=0010,Z=0,Nf=0,C=V=0.
+
+4. S=0000,Z=1,Nf=C=V=0.
+
+5. Shift kiri 2 →1100, Z=0,Nf=1,C=V=0.
+
+6. Dua bit rendah B=10, jadi 1101 shift kanan logis 2 →0011.
+
+7. 1111 (signed −3 floor(/4)=−1).
+
+8. Signed −8 lebih kecil dari 7, keluaran 0001, Z=0,Nf=0,C=V=0.
+
+9. Pembanding signed memakai tanda dan overflow selisih A−B, bukan A+B.
+
+10. NOT(NOT A AND NOT B). Ini cara yang dipakai contoh keluarga kontrol Hack.
+
+11. B=10, j1 dan j3 aktif. 6·2+6·8=60=00111100.
+
+12. 8 bit, 217=11011001.
+
+13. 0, 10, 30.
+
+14. B mod4=1, P=9. Kontribusi bit j1 nol.
+
+15. 225=11100001, rendah4=0001.
+
+16. −1×−8=8=00001000.
+
+17. 64=01000000; tidak fit rentang −8..7.
+
+18. −3×2=−6=11111010, tinggi 1111 sesuai tanda rendah1010, fit.
+
+19. 0 dan 1; total 2, carry menuju kolom bobot dua kali.
+
+20. 5+2·3=11; bukan 8.
+
+21. 4 dan 3, 19=4·4+3.
+
+22. 4,0; trial T=D harus diterima.
+
+23. 0,0.
+
+24. 0,5; D lebih besar dari U legal.
+
+25. Invalid menurut kontrak; tidak ada R dengan $0\le R<0$.
+
+26. T=7,S=2,q=1,R=2.
+
+27. T=4,S=−1,q=0,R=4 (restored).
+
+28. T=5,S=0,q=1,R=0.
+
+29. T=29, perlu 5 bit. Pemotongan 4 bit memberi 13 dan salah membandingkan dengan 15.
+
+30. −4,−3; −19=4(−4)−3.
+
+31. −4,3; 19=(−4)(−4)+3.
+
+32. −16/−1=16 tidak muat signed 5 bit; overflow harus ditangani.
+
+33. T satu=11, latency11; pipeline T=7, latency14 ns. Throughput 1/7 ns lebih tinggi.
+
+34. (4+10−1)·5=65 ns.
+
+35. 1/(6ns)≈166,7 juta hasil/s.
+
+36. max(2,9,3)+1=10 ns; latency tiga siklus=30 ns.
+
+37. A saja; belum tentang metrik lain.
+
+38. Tidak; latency tidak menentukan energi tanpa switching, arus, tegangan dan aktivitas.
+
+39. 4 kali karena kuadrat tegangan.
+
+40. Tidak. Input dan net internal mungkin berubah. Perlu isolation/gating yang dirancang untuk mencegah transisi.
+
+#### Pembahasan evaluasi
+
+1. ADD=1000 Z0 Nf1 C0 V1; SUB=0110 Z0 Nf0 C1 V0; SLT=0000 Z1 Nf0 C0 V0. Signed 7 lebih kecil dari 1: salah.
+
+2. SHL5=11000000 Z0 Nf1; SRL5=00000100 Z0 Nf0; SRA5=11111100 (−106 floor(/32)=−4) Z0 Nf1. C,V nol seluruhnya.
+
+3. Seluruh sel level baru seharusnya menggabungkan dua blok dari level sebelumnya; pembaruan in-place dapat memakai blok yang sudah diperluas pada level yang sama, merusak cakupan prefix dan model dependensi paralel.
+
+4. Kontribusi j0=10,j1=0,j2=40,j3=80. P=10,10,50,130. Hasil 10000010.
+
+5. j0=0,j1=−10,j2=−20,j3=+40, total10=00001010. Tidak muat signed 4 bit karena +10 melebihi 7.
+
+6. Pola rendah menentukan wakil signed N bit. Nilai penuh mewakili nilai sama iff pola tinggi persis perluasan tanda wakil tersebut; contoh −2 penuh tinggi semua satu sah.
+
+7. (1,0,1),(2,0,2),(5,0,5),(10,1,4),(9,1,3). Q=00011=3, R=3; 21=6·3+3.
+
+8. $0\le T\le 2D-1$, sehingga $-D\le S\le D-1$. Karena $D\le 2^M-1$, rentang S terkandung $[-2^M,2^M-1]$. Jadi tanda S valid pada lebar M+1.
+
+9. Satu tahap T=22 ns, batch176ns. Pipeline T=12 ns, latency36ns, batch(3+8−1)·12=120ns. Model tanpa stall.
+
+10. Catat kontrak opcode/flags, kasus exhaustive kecil (2176 ALU dan 544 prefix), 2728 multiply dan 1364 divide di model, batas aritmetika lebih luas dibuktikan aljabar. HDL elaborasi/simulasi, timing berdasarkan target, dan uji hardware harus dilaksanakan terpisah sebelum klaim real hardware.
+
+### Bab 5.1 A — Penyimpanan keadaan dan waktu
+
+Dalam logika kombinatorial ideal, keluaran ditentukan oleh masukan sekarang. Tetapi komputer harus mengingat hasil sebelumnya. Kita akan mempelajari bagaimana sebuah rangkaian memiliki keadaan, bagaimana keadaan diperbarui, serta mengapa model diskret memerlukan syarat waktu fisik.
+
+Bedakan dua tingkat sejak awal: persamaan bit menjelaskan perilaku logis; tegangan, waktu perambatan, dan kestabilan adalah bagian implementasi fisik. Persamaan Boolean saja tidak menjamin rangkaian fisik bekerja.
+
+#### TCA05.01 — Umpan balik, bistabilitas dan penyimpanan bit
+
+Umpan balik (*feedback*) terjadi apabila keluaran memengaruhi masukannya kembali. Umpan balik positif memperkuat suatu perubahan. Ia dapat mempertahankan keadaan melalui penguatan berulang, tidak sekadar menghitung fungsi satu arah.
+
+Dua inverter yang disambung silang memberikan model:
+
+```math
+A=\neg B,\qquad B=\neg A.
+```
+
+Pada aljabar Boolean, ada dua solusi $(A,B)=(0,1)$ atau $(1,0)$. Bistabilitas berarti dua konfigurasi stabil yang dapat mewakili dua nilai. Istilah *bi-* berarti dua.
+
+Mengapa persamaan ini menyimpan bit? Jika sistem telah berada pada salah satu pasangan valid, masing-masing inverter mendukung nilai yang dibutuhkan inverter lain. Mengubah masukan luar tidak diperlukan selama energi diberikan dan gangguan tetap dalam batas kemampuan pemulihan.
+
+Namun dua solusi Boolean tidak sendiri membuktikan kestabilan fisik. Inverter nyata mempunyai karakteristik transfer tegangan kontinu. Gabungkan dua karakteristik inverter menjadi pemetaan $V_{\rm out}=F(V_{\rm in})$, lalu umpan balik memaksa keadaan setimbang memenuhi $v=F(v)$.
+
+Sebagai model iterasi ilustratif, dekat titik setimbang $v_*$, gangguan kecil $\delta$ setelah satu putaran kira-kira berubah menjadi $F'(v_*)\delta$. Jika magnitudonya kurang dari satu, gangguan kecil mengecil dalam model tersebut. Jika lebih besar dari satu, dapat menjauh. Model ini bukan pengganti analisis rangkaian waktu kontinu, tetapi menjelaskan mengapa titik setimbang belum tentu stabil.
+
+Pada penyimpanan nyata dengan umpan balik positif, biasanya terdapat dua keadaan logis stabil dan satu keadaan setimbang antara keduanya yang tidak stabil, disebut metastabil. Kita akan membahas akibatnya pada bagian B.
+
+Penyimpanan bit bukan persistensi tanpa daya. Sel berbasis umpan balik aktif umumnya kehilangan keadaan ketika daya dilepas; teknologi nonvolatil dibahas di bab memori.
+
+**Epistemologi.** Struktur umpan balik menjelaskan kemungkinan memori, tetapi validitas fisik bergantung pada perangkat, suplai, noise, waktu dan kondisi operasi.
+
+#### TCA05.02 — SR latch dan keadaan terlarang
+
+*Latch* berarti pengunci. SR berasal dari *set* (menetapkan satu) dan *reset* (menghapus menjadi nol). Kita menganalisis model latch aktif-tinggi dari dua gerbang NOR silang.
+
+Definisikan keluaran $Q,P$, dengan harapan $P=\neg Q$ pada keadaan valid. Persamaan setimbang:
+
+```math
+Q=\neg(R\lor P),\qquad P=\neg(S\lor Q).
+```
+
+Jika $S=R=0$, persamaan menjadi dua inversi silang. Dua keadaan valid sebelumnya bertahan. Jika $S=1,R=0$, persamaan kedua memaksa $P=0$, sehingga pertama memberi $Q=1$. Jika $S=0,R=1$, pertama memaksa $Q=0$, kedua memberi $P=1$.
+
+| S | R | Q yang dituju | P yang dituju | Makna |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | lama | komplemen lama | simpan |
+| 1 | 0 | 1 | 0 | set |
+| 0 | 1 | 0 | 1 | reset |
+| 1 | 1 | 0 | 0 | masukan terlarang |
+
+Kombinasi terakhir memaksa kedua keluaran nol, sehingga relasi komplemen tidak terpenuhi. Ketika kedua kontrol dilepas sekaligus, perambatan fisik dan ketidakseimbangan dapat menentukan keadaan akhir, atau menyebabkan metastabilitas sementara. Jangan memberi hasil pasti hanya berdasarkan tabel Boolean.
+
+Versi NAND silang menggunakan kontrol aktif-rendah, sering ditulis $\bar S,\bar R$. Operasi aktif ketika sinyal nol. Persamaan:
+
+```math
+Q=\neg(\bar S\land P),\qquad P=\neg(\bar R\land Q).
+```
+
+Jika $\bar S=\bar R=1$, simpan. Jika $\bar S=0,\bar R=1$, set. Jika $\bar S=1,\bar R=0$, reset. Jika keduanya nol, kedua keluaran menjadi satu dan keadaan tidak valid. Berhati-hatilah: keadaan terlarang bergantung pada polaritas kontrol, bukan aturan universal "kedua sinyal satu".
+
+SR latch merupakan contoh pedagogis untuk memahami umpan balik; materi MIT 6.004 yang dirujuk menggunakan implementasi alternatif D latch berbasis multiplexer. Kita tidak menyatakan bahwa seluruh rangkaian penyimpanan nyata wajib memakai bentuk SR tersebut.
+
+#### TCA05.03 — D latch, enable dan transparansi
+
+Huruf D berarti *data*. D latch menerima satu nilai data $D$ dan kontrol $G$ (gate atau enable). Pada model aktif-tinggi, ketika $G=1$, latch terbuka; ketika $G=0$, latch menyimpan keadaan.
+
+Relasi ideal:
+
+```math
+Q_{\rm next}=(G\land D)\lor(\neg G\land Q).
+```
+
+Ketika $G=0$, ruas kanan menjadi $Q$. Ketika $G=1$, ruas kanan menjadi $D$. Persamaan adalah fungsi pemilihan, bukan pernyataan bahwa keluaran fisik berubah tanpa waktu perambatan.
+
+Kita dapat membentuk model logis D latch dari SR dengan $S=G\land D$, $R=G\land\neg D$. Untuk masukan Boolean stabil, $S\land R=0$ karena $D\land\neg D=0$. Akan tetapi jalur $D$ dan $\neg D$ dapat memiliki delay berbeda. Syarat logis tidak otomatis menghilangkan seluruh hazard waktu fisik.
+
+Alternatif MIT 6.004 menggunakan multiplexer 2-ke-1. Masukan pertama adalah $Q$ yang diumpan balik, masukan kedua $D$, pemilihnya $G$. Saat pemilih nol, lintasan umpan balik menyimpan; saat satu, data mengalir.
+
+*Transparansi* berarti keluaran mengikuti perubahan input selama latch terbuka setelah delay yang diperlukan. Contoh latch terbuka dengan $D$ berubah dari 0 ke 1 lalu 0. Jika setiap nilai bertahan cukup lama, $Q$ dapat mengikuti semua perubahan itu. Ketika latch ditutup, ia mempertahankan nilai terakhir yang ditangkap secara sah.
+
+Hal penting: latch bukan sakelar yang memiliki batas waktu intrinsik nol. Saat memilih mode memori, input harus stabil cukup lama sebelum dan sesudah penutupan. Untuk MUX *lenient* abstrak MIT, misalkan batas perambatan $t_{\rm PD}$ berlaku bagi jalur yang ditentukan. Menunggu satu $t_{\rm PD}$ membuat keluaran data stabil; menunggu satu lagi membuat cabang umpan balik juga siap. Setelah kontrol menutup, tahan data satu $t_{\rm PD}$ lagi. Ini derivasi konservatif untuk model tersebut, bukan angka universal semua latch.
+
+Jika latch transparan dipakai dalam sistem dengan fungsi keadaan berikutnya $D=\neg Q$, membuka terlalu lama dapat membuat perubahan berulang di lingkar umpan balik. Persamaan $Q_{\rm next}=\neg Q$ seharusnya hanya berlaku sekali per update, bukan osilasi sepanjang fase terbuka. Ini memotivasi penyimpanan yang dipicu tepi.
+
+#### TCA05.04 — D flip-flop, edge dan register
+
+*Flip-flop* merujuk pada elemen penyimpanan yang dapat berpindah antara dua keadaan. Dalam konvensi bab ini, flip-flop D dipicu tepi; latch peka tingkat.
+
+Clock adalah sinyal periodik yang mengoordinasikan waktu pembaruan. Tepi naik (*rising edge*) adalah transisi 0 ke 1; tepi turun transisi 1 ke 0.
+
+Abstraksi flip-flop D tepi naik: pada tepi aktif ke-$k$, ambil data yang telah memenuhi syarat timing. Keadaan yang tampak setelah perambatan valid:
+
+```math
+Q_{k+1}=D_k.
+```
+
+Indeks $D_k$ berarti data yang disiapkan sebelum tepi tersebut, dan $Q_k$ keadaan sebelum tepi. Jika tidak ada tepi aktif yang sah, perubahan $D$ tidak seharusnya mengubah keadaan $Q$.
+
+Model dua latch master-slave memperjelas perbedaannya. Untuk flip-flop tepi naik, master terbuka saat clock rendah, slave tertutup. Master mengikuti $D$, tetapi keluaran slave masih tetap. Saat tepi naik, master menutup dan slave membuka, menerima nilai master yang stabil. Saat clock tinggi, master menyimpan sehingga slave walaupun terbuka tidak mendapatkan data baru. Saat tepi turun, slave menutup dan master membuka ulang.
+
+Ini model konseptual. Rangkaian fisik harus menjamin tidak ada transparansi langsung yang meloloskan perubahan data melewati kedua latch sekaligus. Delay pengendali, variasi, dan constraint hold antara latch penting. Membalik sinyal clock dengan gerbang sembarang bukan bukti otomatis kedua fase aman.
+
+Nand2Tetris memakai DFF sebagai primitif simulasi, dengan kontrak diskret bahwa keluaran pada langkah sekarang sama dengan masukan pada langkah sebelumnya. Simulasi logis ini mengabstraksikan rincian analog. Jangan menyamakan operasi tick/tock simulator dengan semua detail gelombang clock fisik.
+
+Sebuah register $w$ bit dapat dibentuk secara logis dari $w$ elemen penyimpan satu bit dengan clock bersama. Vektor keadaan dapat mengambil maksimal $2^w$ konfigurasi. Jika register memiliki sinyal load $L$, masukan tiap DFF memilih data baru saat $L=1$ atau keluaran lama saat $L=0$.
+
+```math
+\mathbf Q_{k+1}=
+\begin{cases}
+\mathbf D_k,&L_k=1,\\
+\mathbf Q_k,&L_k=0.
+\end{cases}
+```
+
+Contoh register 4 bit awal 0011. Pada tepi pertama, $L=1,D=1001$, keadaan menjadi 1001. Pada tepi berikut, $L=0,D=0110$, keadaan tetap 1001. Pada tepi ketiga $L=1,D=0000$, keadaan menjadi 0000.
+
+Tabel jejak tersebut menguji aturan update, belum menguji timing nyata atau keadaan awal setelah daya dipasang. Keadaan awal harus diberikan oleh reset atau mekanisme yang terdokumentasi.
+
+#### TCA05.05 — Setup, hold dan batas clock
+
+*Setup time* adalah waktu minimum data harus sudah stabil sebelum tepi sampel. *Hold time* adalah waktu minimum data harus tetap stabil setelah tepi sampel. Dua kondisi ini adalah syarat operasi perangkat penyimpan.
+
+Misalkan flip-flop sumber A mengirim data melalui logika kombinatorial ke flip-flop tujuan B. Tepi clock ideal keduanya bersamaan. Gunakan:
+- $t_{\rm cq,max}$: batas atas clock-to-Q sumber.
+- $t_{\rm cq,min}$: batas bawah waktu Q lama masih stabil setelah clock (contamination).
+- $t_{\rm comb,max}$: batas perambatan maksimum jalur kombinatorial.
+- $t_{\rm comb,min}$: batas perambatan minimum/contamination jalur.
+- $t_{\rm su,B},t_{\rm h,B}$: setup dan hold tujuan.
+
+Tepi pada waktu 0 meluncurkan data baru. Data tujuan paling lambat stabil pada
+
+```math
+t_{\rm arr,max}=t_{\rm cq,max}+t_{\rm comb,max}.
+```
+
+Tepi tujuan berikutnya pada $T$ menuntut data stabil setidaknya sejak $T-t_{\rm su,B}$. Karena itu:
+
+```math
+T\ge t_{\rm cq,max}+t_{\rm comb,max}+t_{\rm su,B}.
+```
+
+Ini syarat setup. Periksa semua jalur, gunakan maksimum ruas kanan. Frekuensi clock ideal maksimum $1/T_{\rm min}$.
+
+Untuk hold, data lama harus bertahan setelah tepi tujuan sekarang. Perubahan data baru paling dini pada
+
+```math
+t_{\rm arr,min}=t_{\rm cq,min}+t_{\rm comb,min}.
+```
+
+Syarat hold:
+
+```math
+t_{\rm cq,min}+t_{\rm comb,min}\ge t_{\rm h,B}.
+```
+
+Perhatikan: tidak ada $T$ dalam ketidaksamaan hold ini. Memperlambat clock tidak otomatis memperbaiki hold. Jalur terlalu cepat perlu ditangani dalam desain waktu, misalnya menambah delay minimum dengan analisis ulang setup, atau memilih elemen yang sesuai.
+
+Contoh hipotetis: $t_{\rm cq,max}=0{,}8$ ns, $t_{\rm comb,max}=3{,}2$ ns, $t_{\rm su}=0{,}5$ ns. Batas periode 4,5 ns, frekuensi sekitar 222,2 MHz sebelum margin. Jika delay minimum clock-to-Q 0,2 ns dan kombinatorial 0,1 ns, tetapi hold 0,4 ns, maka jalur lama hanya dijamin stabil 0,3 ns. Hold gagal sebesar 0,1 ns pada clock ideal. Tidak ada pilihan periode yang memperbaikinya tanpa perubahan kondisi lain.
+
+Clock skew adalah selisih waktu kedatangan clock. Definisikan $\Delta=t_{\rm capture}-t_{\rm launch}$ untuk tepi yang secara logis bersamaan. Tepi capture sekarang pada $\Delta$, berikutnya pada $T+\Delta$. Maka:
+
+```math
+T\ge t_{\rm cq,max}+t_{\rm comb,max}+t_{\rm su,B}-\Delta
+```
+
+```math
+t_{\rm cq,min}+t_{\rm comb,min}\ge t_{\rm h,B}+\Delta.
+```
+
+Skew positif memberi lebih banyak waktu setup tetapi membuat hold lebih ketat. Skew negatif sebaliknya. Jika hanya diketahui $|\Delta|\le s$, desain konservatif memasukkan $s$ pada ruas kanan masing-masing syarat (kasus terburuk berbeda). Clock jitter, ketidakpastian, variasi proses, tegangan dan suhu dapat menuntut margin tambahan.
+
+Jika masukan luar $X$ diolah oleh logika sebelum mencapai input register, setup relatif clock untuk $X$ perlu sekurang-kurangnya $t_{\rm comb,max}+t_{\rm su}$. Hold relatif clock untuk $X$ cukup memenuhi $t_{\rm hold,X}+t_{\rm comb,min}\ge t_{\rm h}$. Ini hanya model jalur dengan asumsi stabilitas masukan lainnya dan batas delay terpercaya.
+
+**Epistemologi.** Nilai delay dan syarat perangkat harus diketahui dari model karakterisasi yang sah untuk kondisi operasi yang dimaksud. Angka latihan bukan spesifikasi produk. Lulus simulasi Boolean tidak membuktikan setup/hold terpenuhi pada silikon.
+#### Latihan bertahap
+
+1. Apa beda logika kombinatorial dan sekuensial dalam model ideal?
+2. Sebut dua solusi Boolean dari inverter silang.
+3. Apakah adanya dua solusi Boolean membuktikan stabilitas fisik?
+4. Jika model iterasi memiliki $F'(v_*)=0{,}2$, apa akibat gangguan kecil menurut pendekatan linear?
+5. Jika $F'(v_*)=1{,}5$, apa akibatnya?
+6. Apakah latch aktif pasti menyimpan tanpa suplai daya?
+7. Pada SR NOR, apa hasil $S=1,R=0$?
+8. Pada SR NOR, apa hasil $S=0,R=1$?
+9. Pada SR NOR, apa makna $S=R=0$?
+10. Pada SR NOR, mengapa $S=R=1$ tidak valid?
+11. Pada SR NAND aktif-rendah, kontrol apa yang berarti simpan?
+12. Pada SR NAND aktif-rendah, kontrol apa yang berarti set?
+13. Pada SR NAND aktif-rendah, kontrol apa yang terlarang?
+14. Untuk D latch, $G=0,Q=1,D=0$. Hitung keadaan berikut ideal.
+15. Untuk D latch, $G=1,Q=1,D=0$. Hitung keadaan berikut.
+16. Buktikan $S=GD,R=G\neg D$ tidak sama-sama satu pada masukan stabil.
+17. Apakah pembuktian soal 16 menghapus semua glitch fisik?
+18. Pada latch terbuka, D berubah 0,1,0, tiap nilai stabil cukup lama. Jejak Q?
+19. Apa beda latch transparan dengan flip-flop tepi aktif?
+20. Jika delay model lenient MUX adalah 2 ns, berapa setup dan hold konservatif yang dijelaskan?
+21. Mengapa D latch terbuka dengan $D=\neg Q$ dapat bermasalah?
+22. Pada master-slave tepi naik, latch mana terbuka saat clock rendah?
+23. Pada tepi naik, apa yang terjadi pada master dan slave?
+24. Jika flip-flop tepi naik melihat tepi turun, apakah persamaan update aktif berlaku?
+25. DFF ideal mula-mula 0, data pra-tepi 1,0,1. Tulis Q pascatepi.
+26. Register 5 bit memiliki berapa konfigurasi maksimum?
+27. Register awal 1010, load 0 dan data 1111. Keadaan pascatepi?
+28. Register awal 1010, load 1 dan data 1111. Keadaan pascatepi?
+29. Apakah simulasi DFF primitif menunjukkan rangkaian analog internal?
+30. Apa beda propagation delay maksimum dan contamination delay minimum?
+31. Jika delay maksimum sumber 1 ns, logika 4 ns, setup 1 ns, hitung periode minimum ideal.
+32. Untuk soal 31, frekuensi maksimum ideal dalam MHz?
+33. Jika delay minimum sumber 0,2 ns, logika 0,3 ns dan hold 0,4 ns, apakah lolos?
+34. Jika hold pada soal 33 adalah 0,6 ns, berapa defisit?
+35. Apakah memperpanjang periode menyelesaikan defisit soal 34 secara langsung?
+36. Untuk $\Delta=0{,}2$ ns dan total batas setup 6 ns pada skew nol, hitung batas periode.
+37. Pada soal 33, jika $\Delta=0{,}2$ ns, apakah hold lolos?
+38. Jika $|\Delta|\le0{,}1$ ns dan batas setup nol-skew 4 ns, berapa periode konservatif?
+39. Jika logika sebelum register memiliki delay maksimum 3 ns dan setup 0,4 ns, berapa setup masukan luar?
+40. Apa arti lulus tes fungsi Boolean tetapi hold gagal?
+
+#### Pembahasan latihan
+
+**1.** Kombinatorial hanya bergantung masukan sekarang; sekuensial juga keadaan tersimpan.
+
+**2.** $(0,1),(1,0)$.
+
+**3.** Tidak, dibutuhkan kestabilan tegangan dan kondisi operasi nyata.
+
+**4.** Gangguan lokal mengecil kira-kira dengan faktor 0,2 setiap iterasi.
+
+**5.** Gangguan kecil dapat membesar dengan faktor sekitar 1,5.
+
+**6.** Tidak. Sel umpan balik aktif umumnya volatil.
+
+**7.** $Q=1,P=0$, set.
+
+**8.** $Q=0,P=1$, reset.
+
+**9.** Simpan keadaan valid sebelumnya.
+
+**10.** Kedua keluaran nol, bukan komplemen; melepas kontrol bersama dapat membuat keadaan akhir tak pasti.
+
+**11.** $\bar S=\bar R=1$.
+
+**12.** $\bar S=0,\bar R=1$.
+
+**13.** Keduanya nol.
+
+**14.** $Q_{\rm next}=1$.
+
+**15.** $Q_{\rm next}=D=0$.
+
+**16.** $S\land R=G\land D\land\neg D=0$.
+
+**17.** Tidak. Jalur berbeda dapat mempunyai delay berbeda.
+
+**18.** Setelah masing-masing delay, 0,1,0.
+
+**19.** Latch mengikuti data selama fase terbuka; flip-flop hanya memperbarui pada tepi aktif menurut kontrak.
+
+**20.** Setup $2(2)=4$ ns, hold 2 ns dalam model khusus tersebut.
+
+**21.** Perubahan keluaran memengaruhi data lagi saat latch masih terbuka; dapat terjadi perubahan berulang.
+
+**22.** Master; slave tertutup.
+
+**23.** Master menutup dan memegang data; slave membuka menerima nilai stabil master.
+
+**24.** Tidak, untuk perangkat tepi naik, tepi turun bukan tepi update yang didefinisikan.
+
+**25.** 1,0,1.
+
+**26.** $2^5=32$.
+
+**27.** 1010.
+
+**28.** 1111.
+
+**29.** Tidak. DFF dianggap kotak primitif diskret.
+
+**30.** Propagation maksimum membatasi kapan nilai baru valid; contamination minimum membatasi kapan nilai lama paling cepat dapat berubah.
+
+**31.** $1+4+1=6$ ns.
+
+**32.** $1/(6\ {\rm ns})\approx166{,}7$ MHz.
+
+**33.** Ya, $0{,}2+0{,}3=0{,}5\ge0{,}4$ ns.
+
+**34.** $0{,}6-0{,}5=0{,}1$ ns.
+
+**35.** Tidak, syarat hold nol-skew tidak mengandung periode.
+
+**36.** $6-0{,}2=5{,}8$ ns.
+
+**37.** Tidak, hold memerlukan $0{,}4+0{,}2=0{,}6$ ns; tersedia 0,5 ns.
+
+**38.** $4+0{,}1=4{,}1$ ns.
+
+**39.** $3{,}4$ ns sebelum tepi.
+
+**40.** Model fungsi benar pada nilai bit ideal, tetapi timing perangkat tidak memenuhi jaminan penangkapan data; validitas fisik belum terbukti.
+
+#### Evaluasi mandiri
+
+Empat poin setiap soal, target 32 dari 40.
+
+1. Tunjukkan kedua solusi Boolean inverter silang, lalu jelaskan mengapa solusi belum menentukan kestabilan fisik.
+2. Turunkan empat baris SR NOR dari persamaan gerbang dan bahas kontrol terlarang.
+3. Turunkan relasi D latch dari MUX, dan jelaskan kapan transparan.
+4. Jelaskan mengapa dua latch fase berlawanan mampu merealisasikan update tepi naik dalam model ideal, dan syarat fisik yang belum dibuktikan.
+5. Register awal 0101. Jejak input data 0011,1110,1000,0111 dengan load masing-masing 1,0,1,0. Hitung seluruh keadaan setelah tepi.
+6. Jalur A–B: $t_{\rm cq,max}=0{,}7$ ns, $t_{\rm comb,max}=2{,}9$ ns, setup 0,4 ns; delay minimum 0,15 ns dan 0,10 ns, hold 0,30 ns. Hitung setup dan hold nol-skew.
+7. Jalur lain batas setup 5 ns, delay minimum total 0,5 ns, hold 0,35 ns. Dengan skew positif 0,2 ns, hitung setup dan hold.
+8. Tiga jalur memiliki batas setup nol-skew 4, 6, 5 ns. Jika skew tidak diketahui tandanya dan besarnya maksimal 0,2 ns, berapa periode konservatif minimum? Apakah ini otomatis membuktikan hold?
+9. Jelaskan perbedaan fungsi sekuensial DFF ideal Nand2Tetris dengan flip-flop fisik.
+10. Dari data model sumber maksimum 1 ns, minimum 0,2 ns; logika maksimum 4 ns, minimum 0,1 ns; setup dan hold tujuan 1 ns dan 0,5 ns. Jika menambah delay model 0,3 ns yang menambah minimum dan maksimum persis 0,3 ns, evaluasi perubahan kedua constraint.
+
+#### Pembahasan evaluasi
+
+**1.** Substitusikan $A=\neg B$ dan $B=\neg A$. Jika $A=0$, $B=1$; jika $A=1$, $B=0$. Model tidak menyebut tegangan antara nol dan satu, gain, waktu atau noise. Titik setimbang analog tambahan bisa tidak stabil; karena itu persamaan saja tidak membuktikan pemulihan gangguan.
+
+**2.** $S=R=0$: dua pasangan komplemen valid. $S=1,R=0$ memaksa $P=0$ sehingga $Q=1$. $S=0,R=1$ memaksa $Q=0,P=1$. $S=R=1$ memaksa $Q=P=0$; keadaan tidak memenuhi kontrak komplemen. Pelepasan kontrol bersama tidak boleh diasumsikan memilih satu keadaan tertentu.
+
+**3.** MUX memilih $Q$ saat $G=0$ dan $D$ saat $G=1$, memberi $(\neg G\land Q)\lor(G\land D)$. Saat $G=1$, perubahan data yang memenuhi syarat perambatan dapat muncul di Q, sehingga transparan. Saat $G=0$ umpan balik menyimpan dalam model ideal.
+
+**4.** Pada fase rendah master mengikuti data, slave menyimpan. Tepi naik menutup master lalu slave mengikuti data yang sudah dipegang master. Fase tinggi data baru tidak melewati master; tepi turun menutup slave untuk menyimpan lagi. Asumsi harus dibuktikan pada perangkat: overlap fase, hold internal dan delay, kestabilan data serta variasi kondisi operasi.
+
+**5.** Setelah empat tepi: 0011,0011,1000,1000. Load nol mengabaikan data yang diajukan.
+
+**6.** Setup $T\ge0{,}7+2{,}9+0{,}4=4{,}0$ ns. Hold tersedia $0{,}15+0{,}10=0{,}25$ ns, kurang daripada 0,30 ns sebesar 0,05 ns. Tidak ada periode ideal yang mengoreksi hold itu sendiri.
+
+**7.** Setup $T\ge5-0{,}2=4{,}8$ ns. Hold menuntut $0{,}35+0{,}2=0{,}55$ ns tetapi tersedia 0,5 ns. Gagal sebesar 0,05 ns.
+
+**8.** Jalur kritis setup nol-skew 6 ns. Tambah margin 0,2, memberi $T\ge6{,}2$ ns. Hold harus diperiksa terpisah pada delay minimum dan hold tujuan.
+
+**9.** Simulasi diskret menjanjikan relasi $Q_{k+1}=D_k$ per langkah valid tanpa mensimulasikan tegangan. Flip-flop nyata memerlukan setup, hold, clock-to-Q, kondisi suplai dan kemungkinan metastabilitas saat constraint dilanggar. Simulasi fungsi tidak mengukur itu.
+
+**10.** Awalnya setup $1+4+1=6$ ns, hold tersedia $0{,}2+0{,}1=0{,}3$ ns, gagal 0,2 ns. Setelah tambahan delay model, setup 6,3 ns dan hold tersedia 0,6 ns, lebih besar daripada 0,5 ns. Dalam model yang dinyatakan, hold lolos dengan margin 0,1 ns tetapi clock perlu periode lebih panjang. Perangkat nyata harus dievaluasi dengan delay minimum/maksimum yang benar-benar terkarakterisasi.
+
+#### Kredit dan batas cakupan sumber
+
+Chris Terman, MIT 6.004 Computation Structures, Spring 2017, [§5.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/), bagian Digital State, D Latch, D Register, Single-clock Synchronous Discipline dan Worked Example. Noam Nisan dan Shimon Schocken, *The Elements of Computing Systems*, Bab 3 halaman cetak 41–55, khususnya §§3.1–3.2 dan 3.4, [PDF bab resmi](https://www.nand2tetris.org/_files/ugd/44046b_1801b5682e4d4a67bd05e14235665d8b.pdf) melalui [Project 03](https://www.nand2tetris.org/project03).
+
+Derivasi SR NOR/NAND dan contoh skew bertanda merupakan pengayaan konseptual; sumber MIT memakai D latch berbasis MUX dan hanya membahas efek skew secara umum. Tidak ada klaim bahwa naskah ini merupakan desain silikon terverifikasi. Nilai timing hipotetis dan soal disusun orisinal; tidak menyalin soal sumber.
+
+### Bab 5.1 B — Keadaan, sinkronisasi dan kendali
+
+Sistem sekuensial yang seluruh komponennya memakai clock sama dapat dianalisis dengan batas waktu sebelumnya. Tetapi masukan luar kadang tidak memiliki hubungan fase yang terjamin. Sistem juga perlu memulai dari keadaan yang diketahui dan menjalankan beberapa operasi dalam urutan yang benar.
+
+#### TCA05.06 — Metastabilitas dan sinkronisasi lintas clock
+
+Metastabilitas berasal dari *meta-* (di luar bentuk biasa) dan stabilitas. Dalam elemen bistabil, titik setimbang di antara dua keadaan logis dapat bersifat tidak stabil. Bila sinyal data tiba terlalu dekat tepi sampel, elemen penyimpan dapat memasuki daerah analog yang tidak sesuai level logika valid.
+
+Untuk memahami mengapa waktu penyelesaian tidak mempunyai batas pasti, gunakan model lokal hipotetis simpangan tegangan $x(t)$ dari titik metastabil:
+
+```math
+\frac{dx}{dt}=\frac{x}{\tau},\qquad x(t)=x(0)e^{t/\tau},\quad\tau>0.
+```
+
+Suatu ambang magnitude $a$ menandai keluarnya simpangan dari daerah kecil ini. Jika $0<|x(0)|<a$, waktu mencapai ambang:
+
+```math
+t=\tau\ln\frac{a}{|x(0)|}.
+```
+
+Ketika $|x(0)|$ mendekati nol, waktu tersebut tumbuh tanpa batas. Model ini menjelaskan secara konseptual mengapa menambah waktu membantu, tetapi tidak memberikan waktu maksimum deterministik.
+
+Jika distribusi simpangan awal memiliki density kira-kira konstan dekat nol, keadaan masih berada dekat titik metastabil setelah waktu $T$ hanya jika
+
+```math
+|x(0)|<ae^{-T/\tau}.
+```
+
+Untuk interval kecil, peluangnya kira-kira sebanding dengan lebar interval itu, sehingga ekor penyelesaian berperilaku eksponensial. Konstanta dan $\tau$ bergantung perangkat. Model probabilistik sederhana bukan spesifikasi universal atau bukti laju kegagalan suatu produk.
+
+*Clock domain crossing* (CDC) ialah perpindahan informasi antar kelompok elemen penyimpan yang menggunakan clock dengan hubungan fase/waktu berbeda atau tidak terjamin. Bahkan dua clock berfrekuensi nominal sama dapat berbeda fase atau drift jika berasal dari osilator independen.
+
+Untuk sinyal level satu bit yang cukup lama stabil, gunakan abstraksi sinkronisasi dua tahap di domain penerima. Register pertama menangkap sinyal lintas domain; register kedua menangkap keluaran pertama pada tepi berikutnya. Logika penerima menggunakan keluaran tahap kedua, bukan tahap pertama. Waktu tambahan memungkinkan keadaan analog pertama pulih.
+
+Bukan berarti kegagalan nol. Bila periode lebih pendek, waktu yang tersedia berkurang; routing antartahap, setup tahap kedua, dan karakteristik clock-to-Q juga memengaruhi waktu pemulihan. Penambahan tahap biasanya menambah latensi sekaligus mengurangi peluang propagasi metastabilitas, dengan syarat desain dan karakterisasi benar.
+
+**Batas: pulsa.** Pulsa singkat bisa terjadi seluruhnya di antara dua tepi clock penerima. Dua register tidak membuat peristiwa yang tidak pernah disampel menjadi terlihat. Gunakan protokol yang memang menjamin notifikasi bertahan cukup lama atau pengiriman melalui handshake.
+
+**Batas: bus banyak bit.** Jangan menerima satu kata atomik melalui sinkronizer independen untuk tiap bit. Jika kata berubah 0111 menjadi 1000, bit-bit dapat ditangkap pada siklus berbeda dan menghasilkan kombinasi campuran, walau semua bit akhirnya valid. Metastabilitas berkurang bukan berarti konsistensi kata terjamin.
+
+Handshake (jabat tangan) memisahkan informasi dari notifikasi. Dalam model satu transaksi, pengirim menahan kata stabil dan mengirim permintaan; penerima menunggu permintaan tersinkron dan kondisi data siap, menangkap kata lalu mengirim pengakuan. Pengirim baru boleh mengubah kata setelah pengakuan diterima sesuai protokol. Desain nyata harus memverifikasi kestabilan data, timing, reset dan kemungkinan backlog. FIFO asinkron menyediakan mekanisme penyimpanan untuk aliran kata; implementasinya perlu protokol pointer dan batas penuh/kosong yang benar.
+
+Sebuah simulasi diskret mungkin menampilkan bit langsung sebagai 0 atau 1 tanpa pernah menunjukkan metastabilitas. Ini adalah batas model, bukan bukti fisika tidak terjadi.
+
+#### TCA05.07 — Reset sinkron/asinkron dan enable
+
+Reset mengembalikan keadaan ke nilai awal yang ditentukan. *Assert* berarti membuat sinyal kontrol aktif, *deassert* melepaskannya. Aktif-tinggi berarti aktif pada 1, aktif-rendah aktif pada 0.
+
+Reset sinkron diinterpretasikan oleh register pada tepi clock aktif. Untuk reset aktif-tinggi $R$, enable $E$, data $D$:
+
+```math
+Q_{k+1}=
+\begin{cases}
+0,&R_k=1,\\
+D_k,&R_k=0,E_k=1,\\
+Q_k,&R_k=0,E_k=0.
+\end{cases}
+```
+
+Prioritas dinyatakan eksplisit: reset mengalahkan enable. Jika reset terjadi di antara tepi tetapi sudah dilepas sebelum tepi berikutnya, register mungkin tidak merespons. Clock perlu berjalan untuk menangkap reset sinkron, dan sinyal perlu memenuhi timing.
+
+Reset asinkron mengaktifkan fungsi reset tanpa menunggu tepi clock reguler, sesuai spesifikasi perangkat dan pulsa minimum. Namun pelepasan reset harus memenuhi syarat *recovery* dan *removal* relatif tepi clock. Keluarnya banyak elemen dari reset pada siklus berbeda dapat menghasilkan keadaan tidak konsisten. Pola umum pada perangkat yang mendukungnya ialah assert asinkron dan deassert disinkronkan per domain tujuan. Bukan aturan untuk menyambung rangkaian sembarang; gunakan kontrak perangkat yang telah dikarakterisasi.
+
+Enable menentukan apakah register memperbarui data pada tepi valid. Enable nol tidak berarti clock fisik berhenti. Dengan multiplexer, register tetap menerima clock namun data berikutnya sama dengan keadaan lama.
+
+Clock gating adalah pengendalian jalur clock sendiri. Meng-AND clock dengan suatu enable kombinatorial sembarang dapat menghasilkan pulsa pendek atau tepi tambahan bila enable berubah saat clock tinggi. Penghematan daya hanya sah jika gating dibuat melalui pembangkit clock/elemen yang mendukung dan diverifikasi timing. Untuk model dasar cukup gunakan enable data.
+
+Contoh keadaan awal 101, urutan kontrol $(R,E,D)$ pada tiga tepi: $(0,0,000)$, $(0,1,110)$, $(1,1,111)$. Hasil 101,110,000. Reset memiliki prioritas, sehingga data 111 tidak dimuat pada tepi terakhir.
+
+Reset juga bukan penghapusan semua data memori. Menyetel PC dan status kontrol ke nol tidak otomatis menulis semua alamat RAM menjadi nol. Kontrak reset harus menyatakan elemen mana terpengaruh.
+
+#### TCA05.08 — Counter, shift register dan register file
+
+Counter (pencacah) menyimpan bilangan yang berubah menurut operasi tertentu. Counter naik $w$ bit tanpa load/reset, setiap enable aktif:
+
+```math
+c_{k+1}=(c_k+1)\bmod 2^w.
+```
+
+Modulo menyatakan pembungkusan karena lebar tetap. Counter 3 bit berubah 110 (6) ke 111 (7) ke 000 (0). Jika aplikasi membutuhkan jumlah yang tidak membungkus, pilih lebar cukup atau deteksi overflow.
+
+Model PC Nand2Tetris mempunyai kontrol reset, load dan increment dengan urutan prioritas. Untuk lebar $w$:
+
+```math
+c_{k+1}=
+\begin{cases}
+0,&R=1,\\
+D,&R=0,L=1,\\
+(c_k+1)\bmod 2^w,&R=0,L=0,I=1,\\
+c_k,&R=0,L=0,I=0.
+\end{cases}
+```
+
+Implementasi logis memakai register dan logika kombinatorial: adder menghitung kandidat increment, rangkaian pemilih menerapkan prioritas, register menangkap hasil. Nand2Tetris menggunakan PC 16 bit dengan kontrak tersebut. Model ini bukan aturan semua arsitektur instruksi: PC byte-addressed pada instruksi lebar empat byte mungkin bertambah empat, dan cabang bisa memberi nilai lain.
+
+Shift register menyimpan deretan bit dan menggesernya. Tetapkan konvensi vektor $(q_3,q_2,q_1,q_0)$, dengan $q_3$ paling kiri. Geser kiri satu bit dan masukkan bit serial $x$ di kanan:
+
+```math
+(q_3',q_2',q_1',q_0')=(q_2,q_1,q_0,x).
+```
+
+Semua ruas kanan memakai keadaan lama. Dari 1010 dengan x=1, hasil 0101. Jangan memperbarui satu per satu sambil membaca bit yang baru terubah, karena itu berbeda dari update bersama.
+
+Jika tujuan adalah mengingat empat bit terakhir yang masuk, urutan input 1,0,1,1 dari keadaan nol memberi 0001,0010,0101,1011. Ini contoh sejarah berhingga yang diwakili keadaan.
+
+Register file adalah kumpulan register yang bisa dipilih melalui alamat. Contoh empat register 8 bit memiliki alamat dua bit. Dengan dua port baca dan satu port tulis, dua hasil baca dapat dipilih independen; port tulis memuat data ke satu register terpilih pada tepi aktif jika write enable aktif.
+
+Jika register $i$ memiliki enable tulis $W_i$ dan alamat tulis $a_w$, dekoder membentuk
+
+```math
+W_i=W\land[a_w=i].
+```
+
+Kurung siku bernilai satu jika pernyataan benar. Masukan data tulis dapat dibagi ke seluruh register, tetapi hanya register dengan enable aktif menangkapnya. Dua multiplexer independen memilih dua keluaran baca.
+
+Contoh register $(R_0,R_1,R_2,R_3)=(5,9,2,12)$. Port baca alamat 0,3 menghasilkan 5,12. Bila enable tulis aktif pada alamat 1 dengan data 7, setelah tepi isi menjadi $(5,7,2,12)$. Perilaku baca alamat yang sama dengan tulis harus ditentukan oleh waktu pengamatan dan kontrak read-during-write; tidak semua perangkat sama.
+
+#### TCA05.09 — Datapath sekuensial dan kendali FSM
+
+Datapath berarti jalur yang membawa dan mengolah data. Control path menghasilkan sinyal pemilih dan enable untuk menentukan operasi. FSM (*finite state machine*, mesin keadaan berhingga) mengatur urutan operasi.
+
+Secara matematika, untuk keadaan $s_k$ dan input $u_k$:
+
+```math
+s_{k+1}=F(s_k,u_k),\qquad y_k=G(s_k,u_k).
+```
+
+Pada Moore machine, keluaran logis hanya fungsi keadaan $G(s_k)$. Pada Mealy machine, keluaran juga dapat bergantung input sekarang. Kedua model masih memerlukan perhatian timing; keluaran Moore melalui logika kombinatorial dapat memiliki glitch saat bit keadaan berubah.
+
+Contoh original: sebuah akumulator 4 bit menerima dua masukan berurutan, kemudian menghasilkan jumlah modulo 16. Gunakan register A dan FSM kontrol dengan tiga keadaan:
+
+| Keadaan | Input yang diperhatikan | Operasi pada tepi | Berikut |
+| --- | --- | --- | --- |
+| S0 | valid=0 | tahan A | S0 |
+| S0 | valid=1 | A←d | S1 |
+| S1 | valid=0 | tahan A | S1 |
+| S1 | valid=1 | A←A+d (mod 16) | S2 |
+| S2 | ack=0 | tahan A | S2 |
+| S2 | ack=1 | tahan A | S0 |
+
+Keluaran ready pada S0 dan S1, done pada S2. Ketika done aktif, A memuat hasil. Tabel ini lengkap untuk input kontrol relevan; input ack dapat diabaikan pada S0/S1, dan valid pada S2, sesuai kontrak. Input yang dikirim saat ready nol tidak diterima. Reset menetapkan S0, dan dapat menetapkan A=0 jika spesifikasi menghendaki.
+
+Walkthrough: mula-mula S0,A=0. Pada tepi valid=1,d=11, A menjadi 11 dan masuk S1. Pada tepi valid=0, tetap. Berikut valid=1,d=7, A menjadi $(11+7)\bmod16=2$ dan keadaan S2. Saat ack=0 hasil tetap. Saat ack=1, kembali S0, siap menerima transaksi baru.
+
+Bukti invarian:
+- Di S0 tidak ada transaksi parsial yang belum selesai.
+- Di S1 A sama dengan operand pertama transaksi sekarang.
+- Di S2 A sama dengan jumlah dua operand modulo 16 dan tidak berubah sampai ack.
+
+Bukti induksi per tepi. Reset menetapkan S0. Tepi valid S0 menyimpan operand pertama dan masuk S1. Tepi valid S1 menerapkan penjumlahan pada A lama dan operand kedua, lalu masuk S2. Bila valid nol, keadaan dan A tetap. Di S2 setiap tepi menahan A, hanya ack mengembalikan ke S0. Maka kontrak hasil berlaku untuk semua jejak kontrol sah.
+
+Tiga keadaan dapat dienkode dua bit, misalnya 00,01,10. Encoding 11 belum digunakan; definisikan pemulihan ke S0 (dan keluaran ready/done aman menurut kontrak), bukan membiarkan hasil tak diketahui. Encoder one-hot tiga bit memberi alternatif dengan satu bit aktif per keadaan. Penghematan bit tidak selalu meminimalkan seluruh logika; pertimbangkan luas, delay dan kebutuhan pemulihan.
+
+FSM dapat direalisasikan menggunakan tabel ROM untuk fungsi next-state dan output atau dengan gerbang kombinatorial. Jika $k$ bit keadaan dan $m$ bit input digunakan sebagai alamat, ROM penuh membutuhkan $2^{k+m}$ lokasi. Lebar tiap lokasi adalah jumlah bit keadaan berikutnya dan keluaran yang dikodekan. Ini biaya model tabel penuh, bukan ukuran optimal seluruh implementasi.
+
+Dua FSM berhingga yang memiliki $M,N$ keadaan, masing-masing clock sama dan digabung tanpa keadaan tambahan, mempunyai paling banyak $MN$ keadaan gabungan. Sebagian mungkin tidak dapat dicapai. Kesamaan keluaran sesaat bukan ekuivalensi: ekuivalensi memerlukan keluaran sama untuk setiap jejak lanjutan. Untuk Moore, partisi awal menurut output, lalu bagi ulang berdasarkan blok tujuan setiap input sampai stabil. Jika dua keadaan tetap dalam blok sama, induksi panjang input membuktikan jejak keluaran masa depan sama. Dengan ini mereka dapat digabung tanpa perubahan perilaku eksternal.
+
+Contoh dua keadaan output 0: satu selalu tetap 0, lainnya menuju state output 1 bila input 1. Mereka tidak ekuivalen karena urutan input satu bit membedakan. Pengujian beberapa jejak terbatas tidak membuktikan ekuivalensi semua jejak kecuali batas dan metode cakupan yang tepat tersedia.
+
+#### Latihan bertahap
+
+1. Apa arti metastabil dalam penyimpanan fisik?
+2. Pada model $x'=x/\tau$, jika x awal positif, ke arah mana simpangan bergerak?
+3. Jika $\tau=1$ ns dan $a/|x(0)|=e^3$, berapa waktu keluar model?
+4. Apakah ada batas penyelesaian deterministik jika x awal dapat mendekati nol?
+5. Jika waktu tambahan $2\tau$, berapa faktor pengurangan peluang dalam model eksponensial?
+6. Apakah dua clock nominal sama pasti sinkron?
+7. Register mana pada sinkronizer dua tahap yang boleh menyediakan sinyal bagi konsumen?
+8. Apakah dua tahap meniadakan probabilitas metastabil?
+9. Mengapa pulsa singkat dapat hilang?
+10. Mengapa sinkronizer independen per bit tidak menjamin konsistensi kata?
+11. Di handshake, kapan pengirim boleh mengganti kata menurut model?
+12. Sebut peran FIFO dibanding handshake satu transaksi.
+13. Apa arti assert aktif-rendah?
+14. Reset sinkron aktif hanya di tengah antara tepi lalu dilepas. Apakah pasti ditangkap?
+15. Apa yang memicu reset asinkron?
+16. Mengapa pelepasan reset asinkron perlu diperhatikan?
+17. Reset prioritas, $R=1,E=1,D=1$. Hasil?
+18. $R=0,E=0,Q=1,D=0$. Hasil setelah tepi?
+19. Enable data nol: apakah clock fisik pasti berhenti?
+20. Mengapa AND sembarang pada clock berpotensi berbahaya bagi timing?
+21. Counter 4 bit bernilai 15, increment aktif. Nilai berikut?
+22. Counter 5 bit bernilai 22, increment aktif. Nilai berikut?
+23. PC model N2T, reset=1,load=1,inc=1,data=7. Hasil?
+24. PC reset=0,load=1,inc=1,data=7. Hasil?
+25. PC reset=0,load=0,inc=0, keadaan 9. Hasil?
+26. Shift kiri 4 bit 1101 dengan bit masuk 0. Hasil?
+27. Shift kiri 1011 dengan bit masuk 1. Hasil?
+28. Dari nol, masukkan bit 1,1,0,1 melalui shift kiri 4 bit. Jejak?
+29. Mengapa update shift harus memakai keadaan lama semua bit?
+30. Register file 8 register membutuhkan berapa bit alamat?
+31. Register file 16 register, 8 bit tiap register: kapasitas data?
+32. Pada alamat tulis 2, enable=1, register mana yang mendapat load?
+33. Apakah dua port baca dengan alamat sama wajib konflik?
+34. Apa perbedaan Moore dan Mealy dari fungsi output?
+35. FSM berhingga tujuh state membutuhkan paling sedikit berapa bit encoding biner biasa?
+36. Dua FSM 3 dan 4 state, batas keadaan gabungan?
+37. FSM 3 bit keadaan dan 2 input, ROM tabel penuh mempunyai berapa alamat?
+38. Jika output kontrol 5 bit pada soal 37, berapa lebar ROM termasuk next-state?
+39. Akumulator 4 bit menerima operand 14 dan 5, hasil?
+40. Apakah output sama sekarang membuktikan dua keadaan FSM ekuivalen?
+
+#### Pembahasan latihan
+
+**1.** Keadaan analog dekat titik setimbang tidak stabil, belum mewakili level logika valid dengan waktu penyelesaian terjamin.
+
+**2.** Menjauh ke arah positif; $x(t)=x(0)e^{t/\tau}$.
+
+**3.** $\tau\ln(e^3)=3$ ns.
+
+**4.** Tidak, waktu logaritmik tumbuh tak terbatas.
+
+**5.** $e^{-2}$ dalam model tersebut, bukan nilai universal produk.
+
+**6.** Tidak. Fase dapat berbeda atau drift tanpa hubungan timing terjamin.
+
+**7.** Keluaran tahap kedua, bukan pertama yang masih berpotensi metastabil.
+
+**8.** Tidak, hanya mengurangi peluang propagasi.
+
+**9.** Pulsa dapat terjadi di antara seluruh tepi sampel.
+
+**10.** Bit-bit dapat tertangkap pada siklus berbeda sehingga campuran kata lama dan baru tampak.
+
+**11.** Setelah pengakuan transaksi diterima dan kontrak protokol mengizinkan penggantian.
+
+**12.** FIFO menyimpan beberapa kata sambil memisahkan laju pengirim dan penerima; handshake satu transaksi menunggu pengakuan sebelum mengganti kata.
+
+**13.** Kontrol menjadi aktif ketika sinyal bernilai nol.
+
+**14.** Tidak.
+
+**15.** Aktivasi kontrol reset, tanpa harus menunggu tepi clock reguler, dalam batas spesifikasi perangkat.
+
+**16.** Pelepasan dekat tepi dapat melanggar recovery/removal dan menimbulkan metastabilitas atau ketidakkonsistenan keadaan.
+
+**17.** Nol.
+
+**18.** Tetap satu.
+
+**19.** Tidak, MUX enable dapat menahan nilai walau clock tetap berjalan.
+
+**20.** Perubahan enable saat clock tinggi dapat menciptakan pulsa pendek atau tepi tambahan.
+
+**21.** 0 karena modulo 16.
+
+**22.** 23.
+
+**23.** 0; reset tertinggi.
+
+**24.** 7; load mendahului increment.
+
+**25.** 9, tahan.
+
+**26.** 1010.
+
+**27.** 0111.
+
+**28.** 0001,0011,0110,1101.
+
+**29.** Semua elemen menangkap masukan dari keadaan lama pada tepi bersama menurut model; membaca bit yang sudah berubah mencampur waktu.
+
+**30.** Tiga.
+
+**31.** $16\cdot8=128$ bit.
+
+**32.** Register 2 saja.
+
+**33.** Tidak dalam model dua multiplexer baca independen; keduanya dapat membaca nilai sama.
+
+**34.** Moore hanya keadaan, Mealy keadaan dan input sekarang.
+
+**35.** Tiga, karena empat encoding dua bit tidak cukup dan delapan encoding tiga bit cukup.
+
+**36.** Maksimum $3\cdot4=12$.
+
+**37.** $2^{3+2}=32$ lokasi.
+
+**38.** $3+5=8$ bit.
+
+**39.** $(14+5)\bmod16=3$.
+
+**40.** Tidak. Jejak input lanjutan dapat membedakan.
+
+#### Evaluasi mandiri
+
+Empat poin tiap soal, target 32 dari 40.
+
+1. Turunkan waktu sampai ambang a dari model $dx/dt=x/\tau$, kemudian jelaskan batas klaim probabilistik.
+2. Dua clock masing-masing 100 MHz nominal tanpa sinkronisasi fase. Jelaskan apakah aman memperlakukannya sebagai satu domain sinkron.
+3. Sinyal satu-bit berupa pulsa 2 ns melewati domain dengan periode sampel 10 ns. Apakah dua register menjamin event terlihat? Beri alternatif konseptual.
+4. Bus data berubah dari 0000 ke 1111. Jelaskan bagaimana sinkronizer terpisah dapat menghasilkan kata yang tak pernah dikirim; nyatakan syarat handshake model.
+5. Bedakan reset sinkron dan asinkron serta risiko pelepasan asinkron.
+6. Counter 3 bit mulai 6. Kontrol $(R,L,I,D)$ berurutan $(0,0,1,0),(0,0,1,0),(0,1,1,5),(1,1,1,7),(0,0,0,2)$. Hitung jejak.
+7. Shift register empat bit mulai 0101, bit masuk 0,1,1. Hitung semua keadaan.
+8. Register file empat register awal $(2,4,6,8)$, baca alamat 0 dan 2, sekaligus tulis 9 ke alamat 2 pada tepi. Beri isi sebelum dan setelah tepi pada model baca kombinatorial, serta caveat.
+9. FSM akumulator dalam bab, input valid/data 1/9,0/3,1/12,0/8 dan ack seluruhnya 0. Tulis jejak state,A,done.
+10. Moore FSM memiliki keadaan A dan B output 0; A pada input 0 tetap A, input 1 menuju C output 1. B pada input apapun tetap B. Apakah A dan B ekuivalen? Jelaskan dengan jejak pembeda.
+
+#### Pembahasan evaluasi
+
+**1.** Solusi $x(t)=x(0)e^{t/\tau}$. Magnitude mencapai a jika $t=\tau\ln(a/|x(0)|)$. Ketika simpangan awal mendekati nol, t membesar. Dengan asumsi density lokal mendekati konstan, peluang simpangan awal berada di interval sangat kecil proporsional terhadap lebar interval; memberi ekor kira-kira eksponensial. Konstanta, distribusi, gain dan kondisi perangkat tidak diketahui dari model, jadi tidak boleh mengklaim MTBF numerik universal.
+
+**2.** Tidak. Nominal frekuensi sama tidak memberi batas fase/skew. Kedua sinyal bisa drift, sehingga data dapat tiba pada interval setup/hold tujuan. Perlu mekanisme CDC atau hubungan timing yang secara eksplisit dijamin dan dianalisis.
+
+**3.** Tidak. Pulsa dua ns dapat sepenuhnya berada di sela dua tepi sepuluh ns; tahap pertama tidak pernah melihat satu. Alternatif berupa notifikasi level yang ditahan sampai pengakuan tersinkron, atau protokol transfer event yang memenuhi kebutuhan frekuensi dan timing.
+
+**4.** Jika sebagian bit menangkap nilai baru lebih dahulu, kata sementara bisa 1010, tidak pernah dikirim oleh sumber. Dalam handshake model, sumber mempertahankan satu kata stabil sampai penerima menangkapnya dengan syarat timing sah dan pengakuan kembali; kontrol request/ack disinkronkan. Verifikasi fisik tetap diperlukan.
+
+**5.** Reset sinkron hanya diambil pada tepi clock aktif jika memenuhi timing. Reset asinkron mengaktifkan reset tanpa menunggu tepi menurut kontrak perangkat. Pelepasannya dapat terjadi terlalu dekat clock sehingga melanggar recovery/removal. Sinkronisasi pelepasan per domain merupakan pola yang digunakan untuk mengelola risiko.
+
+**6.** Keadaan 7,0,5,0,0. Dua increment membungkus; load mengalahkan increment; reset mengalahkan load dan increment; terakhir hold.
+
+**7.** 1010,0101,1011. Tiap langkah menggeser semua bit lama satu posisi ke kiri, menyisipkan bit baru dari kanan.
+
+**8.** Sebelum tepi isi $(2,4,6,8)$, keluaran baca (2,6). Sesudah tulis dan perambatan selesai isi $(2,4,9,8)$, keluaran baca (2,9), jika alamat tetap. Selama transisi tidak diklaim valid seketika. Register file lain dapat memiliki kontrak read-during-write berbeda, misalnya port baca sinkron.
+
+**9.** Setelah valid 9: S1,A=9,done=0. Setelah valid 0: S1,A=9,done=0. Setelah valid 12: S2,A=$(9+12)\bmod16=5$,done=1. Setelah valid 0 dan ack 0: S2,A=5,done=1. Input terakhir tidak diterima karena menunggu ack.
+
+**10.** Tidak. Input tunggal 1 membawa A ke C output 1, tetapi B tetap B output 0. Jejak pembeda membatalkan kesamaan keluaran masa depan.
+
+#### Kredit dan batas cakupan sumber
+
+Chris Terman, MIT 6.004 Computation Structures Spring 2017, [§6.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/) (FSM, reset, encoding, ekuivalensi state dan metastabilitas), [§5.1](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c5/c5s1/) (register), [§13.1](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s1/) (port register file). Nisan dan Schocken, *The Elements of Computing Systems*, Bab 3 §§3.2.2–3.3, halaman cetak 48–52, [Project 03](https://www.nand2tetris.org/project03), kontrak register dan PC.
+
+Pengayaan primer mengenai CDC: Altera, *HardCopy Series Handbook*, Vol. 1 Bab 11 (September 2008), [bagian transferring data, pp.11–4–11–6](https://cdrdv2-public.intel.com/654051/hc_h51011.pdf), dan AMD/Xilinx [UG1387 versi 2022.2: synchronous vs asynchronous reset](https://docs.amd.com/r/2022.2-English/ug1387-acap-hardware-ip-platform-dev-methodology/Synchronous-Reset-vs.-Asynchronous-Reset). Rekomendasi platform spesifik bukan hukum universal semua perangkat. Model ODE lokal dan contoh akumulator adalah pengayaan original. Bukti kelayakan logis tidak mengklaim analisis analog, implementasi FPGA/ASIC, hasil timing, ataupun MTBF terverifikasi perangkat nyata.
+
+### Bab 6.1 A — Memori beralamat dan sel penyimpanan
+
+Register menyimpan kata. Untuk menyimpan banyak kata, kita memerlukan identitas lokasi dan mekanisme pengaksesan. Bab ini membedakan kontrak memori logis dari teknologi nyata yang mewujudkannya.
+
+#### TCA06.01 — Address, data, read/write dan decoder memori
+
+Address (alamat) adalah indeks lokasi memori. Data ialah informasi bit yang dibaca atau ditulis di lokasi itu.
+
+Dalam model memori dengan $N$ lokasi, masing-masing $w$ bit, keadaan merupakan pemetaan
+
+```math
+M:\{0,\ldots,N-1\}\longrightarrow\{0,1\}^w.
+```
+
+Baca pada alamat $a$ menghasilkan $M(a)$ tanpa mengubah keadaan menurut kontrak logis. Tulis nilai $d$ pada alamat $a$ mengubah hanya lokasi tersebut:
+
+```math
+M'(i)=
+\begin{cases}
+d,&i=a,\\
+M(i),&i\ne a.
+\end{cases}
+```
+
+Asumsi $a$ valid dan operasi tulis diterima. Kontrak harus menyebut kapan hasil baca valid dan kapan tulis berkomitmen.
+
+Pada memori register ideal Nand2Tetris, baca kombinatorial memilih isi lokasi menurut alamat sekarang; tulis berkomitmen pada pembaruan clock jika load aktif. Dalam model indeks waktu:
+
+```math
+y_k=M_k(a_k),\qquad
+M_{k+1}(i)=
+\begin{cases}
+d_k,&L_k=1\text{ dan }i=a_k,\\
+M_k(i),&\text{lainnya}.
+\end{cases}
+```
+
+Ini bukan kontrak universal SRAM/DRAM fisik. Ada memori dengan port baca sinkron, latency beberapa siklus, pipeline, serta mode khusus jika baca dan tulis berbarengan.
+
+Contoh memori empat lokasi awal $(2,4,6,8)$ dengan pembacaan alamat 1. Keluaran 4. Tulis data 9 ke alamat 3. Setelah komit, keadaan $(2,4,6,9)$. Baca alamat 1 lagi masih 4.
+
+Untuk $N=2^a$ lokasi, tepat $a$ bit alamat dapat mewakili semua lokasi. Jika $N$ bukan pangkat dua, $\lceil\log_2N\rceil$ bit cukup, tetapi terdapat kode alamat tak valid yang perilakunya harus ditentukan. Contoh enam lokasi memerlukan tiga bit; 110 dan 111 tidak menunjuk lokasi valid.
+
+Decoder berasal dari *decode*, menerjemahkan atau membuka makna suatu kode. Pada dekoder alamat, kode biner menjadi sinyal seleksi one-hot: tepat satu pilihan aktif untuk alamat valid.
+
+Untuk 4 lokasi, masukan alamat $(a_1,a_0)$:
+
+```math
+s_0=\neg a_1\land\neg a_0,\quad
+s_1=\neg a_1\land a_0,\quad
+s_2=a_1\land\neg a_0,\quad
+s_3=a_1\land a_0.
+```
+
+Bila alamat 10, hanya $s_2=1$. Buktikan: masing-masing masukan mempunyai tepat satu nilai, sehingga hanya satu minterm cocok dengan kedua bit. Dalam logika ideal, semua keluaran lain nol. Dalam mode fisik, glitch dekoder saat alamat berubah perlu ditangani dengan timing atau protokol.
+
+Enable tulis per lokasi $W_i=W\land s_i$. Jika $W=0$, tidak ada lokasi ditulis. Jika $W=1$ dan alamat valid, hanya satu yang ditulis. Multiplexer baca memilih satu kata sesuai alamat. Ini adalah logika seleksi, bukan bukti perambatan instan.
+
+#### TCA06.02 — Register array, RAM hierarki dan port
+
+RAM, *random-access memory*, menunjuk memori yang dapat diakses melalui alamat tanpa harus menelusuri semua alamat sebelumnya. Istilah random bukan berarti pemilihan acak. Pada model logis Nand2Tetris, semua alamat mempunyai mekanisme akses langsung. Teknologi fisik dapat menunjukkan latensi berbeda karena row buffer, bank, arah operasi, dan antrian.
+
+Susunan register memberi realisasi logis RAM kecil. Untuk RAM $N\times w$, gunakan $N$ register lebar $w$. Distribusikan masukan kata ke register, demultiplexer/decoder menyalurkan enable ke satu register, dan multiplexer memilih output baca.
+
+Demultiplexer adalah kebalikan fungsi pemilihan multiplexer dalam arti sinyal input diarahkan ke satu dari beberapa keluaran. Ia bukan invers aljabar bijektif dari multiplexer, karena pemilihan MUX membuang informasi masukan yang tidak dipilih.
+
+Secara hierarkis, misalkan RAM 64 lokasi dibuat dari delapan unit RAM8, masing-masing delapan lokasi. Alamat enam bit dipisah menjadi tiga bit atas (pemilih modul) dan tiga bit bawah (alamat lokal).
+
+Untuk alamat bilangan bulat $j$:
+
+```math
+b=\left\lfloor\frac j8\right\rfloor,\qquad r=j\bmod8,\qquad j=8b+r.
+```
+
+Contoh alamat 43: $b=5,r=3$. Bentuk enam bit 101011; prefiks 101 memilih modul 5, sufiks 011 memilih lokasi 3. Enable global hanya diteruskan ke modul 5; alamat lokal dapat diberikan kepada semua modul karena modul yang tidak terpilih tidak boleh menulis.
+
+Pembuktian pencakupan hierarkis: setiap $j\in\{0,\ldots,63\}$ mempunyai pembagian Euclid unik menjadi $b,r$ pada rentang 0–7. Maka setiap alamat menunjuk tepat satu pasangan modul/lokasi, dan setiap pasangan tersebut punya satu alamat. Dengan induksi, kelipatan kapasitas dapat dibangun dengan menambah tingkat seleksi.
+
+Nand2Tetris Project 03 menetapkan RAM8, RAM64, RAM512, RAM4K dan RAM16K, masing-masing kata 16 bit dengan alamat 3,6,9,12,14 bit. Tingkat terakhir dapat menggunakan empat modul RAM4K. Ia memperlihatkan konstruksi modular logis. Tidak berarti memori produksi besar dibuat dari jutaan flip-flop identik; sel fisik khusus lebih hemat area.
+
+Port memori adalah antarmuka permintaan dan respons yang bisa melakukan operasi tertentu secara independen menurut kontraknya. Misalnya dua port baca memungkinkan dua alamat dipilih bersamaan, satu port tulis menerima alamat dan kata tulis. Port tidak sama dengan bank: bank adalah partisi penyimpanan, port adalah jalur akses yang diekspos.
+
+Saat dua port meminta akses lokasi sama, operasi harus mengikuti aturan yang ditentukan. Pada dua port baca ideal, keduanya boleh mendapat nilai sama. Jika satu baca dan satu tulis ke alamat sama, perangkat bisa mengembalikan lama, baru, atau memerlukan kebijakan lain. Jika dua tulis konflik, urutan prioritas atau perilaku tak terdefinisi harus ditangani kontrak, bukan diasumsikan.
+
+Setiap port tambahan dapat memerlukan lebih banyak rangkaian dekoder, jalur, pemilih, penguat baca, dan pengendali. Pada sel SRAM multiport, jumlah jalur dapat menambah dimensi fisik dua arah; contoh model MIT menunjukkan biaya area yang dapat tumbuh kira-kira kuadrat jumlah port pada susunan tertentu. Ini bukan rumus universal semua desain karena banyak organisasi alternatif.
+
+#### TCA06.03 — SRAM cell dan operasi bitline
+
+SRAM berarti *static random-access memory*. Static menunjuk penyimpanan yang tidak membutuhkan siklus refresh berkala selama daya dan kondisi operasi yang diperlukan tersedia. SRAM tetap volatil jika daya hilang.
+
+Salah satu struktur sel umum menggunakan enam transistor (6T): dua inverter CMOS silang terdiri empat transistor, ditambah dua transistor akses. Kita menggambarkannya secara konseptual, bukan memberi ukuran/layout.
+
+Dua simpul internal menyimpan nilai komplemen. *Wordline* (jalur kata) mengaktifkan transistor akses seluruh sel pada satu baris. *Bitline* (jalur bit) membawa informasi dari/ke sel. Sel biasa memiliki pasangan bitline, sering disebut BL dan BL komplemen.
+
+Mode simpan: wordline tidak aktif, simpul internal terisolasi dari bitline dan loop inverter mempertahankan keadaan.
+
+Mode baca konseptual:
+1. Siapkan kedua bitline pada tegangan awal, disebut *precharge*.
+2. Putuskan pemberi precharge sesuai prosedur.
+3. Aktifkan wordline yang memilih baris.
+4. Sel menyebabkan perbedaan tegangan pada pasangan bitline.
+5. *Sense amplifier* (penguat pengindraan) membedakan selisih kecil itu menjadi keluaran logika.
+
+Dalam model arus konstan kecil dan kapasitor efektif $C$, hubungan $\Delta Q=C\Delta V$ dan $\Delta Q=I\Delta t$ memberi
+
+```math
+\Delta t\approx\frac{C\Delta V}{I}.
+```
+
+Jika kapasitansi jalur naik dua kali sedangkan target selisih tegangan dan arus tetap, waktu yang dibutuhkan dalam pendekatan ini naik dua kali. Ini menjelaskan motivasi untuk membagi susunan besar menjadi segmen lokal. Arus aktual tidak selalu konstan; model bukan prediksi timing presisi.
+
+Mode tulis konseptual: penggerak tulis menetapkan pasangan bitline sesuai data yang dimaksud, wordline menghubungkannya ke simpul sel, dan sel berpindah ke keadaan stabil baru. Setelah akses ditutup, sel mempertahankan nilai. Rancangan fisik perlu menyeimbangkan kemampuan tulis terhadap kestabilan baca, noise, tegangan dan sizing. Naskah ini tidak menyatakan parameter transistor tertentu aman atau menghasilkan sel teruji.
+
+Pada SRAM yang bekerja sesuai spesifikasi, baca tidak perlu membalik keadaan sel, berbeda dari baca DRAM yang melibatkan pembagian muatan dan pemulihan. Tetapi realisasi baca mempunyai margin terhadap gangguan; tidak berarti mustahil mengalami read disturb di kondisi tidak sah.
+
+Contoh susunan delapan baris kata 6 bit: 48 sel penyimpanan data. Dekoder tiga bit memilih satu wordline; enam pasangan bitline membawa enam bit kata. Jumlah transistor penyimpanan ideal jika setiap sel 6T adalah 288, belum memasukkan decoder, sense amplifier, driver, jalur, redundansi, error correction atau area periferal. Jumlah transistor tidak langsung sama dengan area.
+
+#### TCA06.04 — DRAM cell, refresh dan row buffer
+
+DRAM berarti *dynamic random-access memory*. Sel umum konseptual menggunakan satu transistor akses dan satu kapasitor (1T1C). Kapasitor menyimpan muatan yang merepresentasikan data. Kapasitas muatan berkaitan dengan tegangan melalui $Q=CV$.
+
+Ketika transistor akses dimatikan, muatan tidak tetap sempurna karena kebocoran. Untuk model ideal muatan berkurang eksponensial:
+
+```math
+Q(t)=Q_0e^{-t/\tau},\qquad \tau>0.
+```
+
+Jika data tinggi perlu $Q(t)\ge Q_{\min}>0$, maka batas waktu model adalah
+
+```math
+t\le\tau\ln(Q_0/Q_{\min}).
+```
+
+Asumsi $Q_0\ge Q_{\min}$. Retensi nyata bervariasi antar sel, suhu, proses, tegangan dan standar perangkat. Jangan memakai konstan latihan sebagai periode refresh perangkat sebenarnya.
+
+Refresh (penyegaran) memulihkan isi secara berkala sebelum kehilangan margin. DRAM membutuhkan daya dan aktivitas refresh yang benar untuk mempertahankan keadaan.
+
+Baca DRAM konseptual memakai pembagian muatan. Misal kapasitor sel $C_s$ pada tegangan $V_s$ dan kapasitor bitline efektif $C_b$ pada tegangan precharge $V_p$. Saat terhubung ideal tanpa kebocoran ke sumber luar, muatan total terjaga:
+
+```math
+C_s V_s+C_bV_p=(C_s+C_b)V_f.
+```
+
+Maka
+
+```math
+V_f-V_p=\frac{C_s}{C_s+C_b}(V_s-V_p).
+```
+
+Jika $C_s$ jauh lebih kecil daripada $C_b$, perubahan tegangan bitline kecil. Sense amplifier mengindra tanda perubahan dan menguatkan menjadi level logika. Pembagian muatan mengubah keadaan sel, sehingga setelah pembacaan data harus dipulihkan (*restore*). Ini bukan sama dengan penghapusan logis yang terlihat oleh program; operasi baca normal mengembalikan isi, dengan mekanisme internal pemulihan.
+
+Contoh model: $C_s=1$ unit, $C_b=9$ unit, $V_p=0{,}5$ V dan $V_s=1$ V. $V_f=(1+4{,}5)/10=0{,}55$ V. Selisih hanya 0,05 V. Jika $V_s=0$, $V_f=0{,}45$ V, selisih negatif 0,05 V. Nilai ini ilustratif, bukan parameter chip tertentu.
+
+Sel disusun berbaris. Aktivasi satu baris memindahkan isi baris ke penguat pengindraan yang juga berperan sebagai row buffer (penyimpan baris terbuka). Pemilihan kolom kemudian memilih bagian baris yang dibutuhkan.
+
+Row hit berarti akses menuju baris yang sudah terbuka di bank. Row miss dapat berarti baris tertutup atau harus menutup baris lama lalu mengaktifkan baru. Waktu layanan berbeda karena tahapan tersebut. Mengakses kolom lain dari baris yang sudah terbuka sering lebih cepat dalam model perangkat ini. Refresh juga memakai sumber daya internal dan dapat memengaruhi waktu layanan.
+
+Jadi random access tidak berarti latensi setiap permintaan fisik sama. DRAM dioptimalkan untuk kapasitas data tinggi, tetapi mekanisme baris, penyegaran, dan antarmuka memengaruhi kinerja. SRAM menggunakan lebih banyak transistor per sel yang lazim dan tidak memerlukan refresh periodik, biasanya digunakan untuk ukuran lebih kecil dan waktu akses rendah. Pilihan bergantung desain, bukan perbandingan absolut.
+
+#### Latihan bertahap
+
+1. Apa beda address dan data?
+2. Memori 8 lokasi membutuhkan berapa bit alamat?
+3. Memori 10 lokasi membutuhkan berapa bit alamat minimum?
+4. Untuk memori soal 3, berapa kode alamat tak valid?
+5. Memori awal $(1,2,3,4)$, tulis 7 ke alamat 2. Keadaan berikut?
+6. Pada soal 5, baca alamat 0 setelah commit. Hasil?
+7. Baca tidak destruktif secara logis berarti apa?
+8. Dalam model N2T, apakah write berkomitmen ketika sekadar data input berubah tanpa load?
+9. Dekoder dua bit untuk alamat 11: seleksi aktif mana?
+10. Dekoder dua bit menghasilkan $s_0,\ldots,s_3$. Jika $W=0$, berapa enable lokasi aktif?
+11. Apakah MUX merupakan fungsi bijektif dari semua bit data masuk?
+12. RAM 32 lokasi tiap 8 bit: kapasitas data?
+13. RAM64 dibagi delapan modul RAM8. Alamat 27 memilih modul dan lokasi mana?
+14. Alamat 63 memilih modul dan lokasi mana?
+15. Alamat enam bit 011101 memilih modul dan lokasi mana?
+16. RAM128 dari modul RAM16: berapa jumlah modul?
+17. Pada soal 16, alamat 89 memilih modul lokal mana dan offset?
+18. RAM512 memerlukan berapa bit alamat?
+19. RAM16K memerlukan berapa bit alamat?
+20. RAM16K kata 16 bit: berapa kapasitas KiB?
+21. Port dan bank berbeda dalam hal apa?
+22. Apakah dua port baca pada alamat sama boleh menghasilkan nilai sama?
+23. Apakah write dan read simultan pada satu alamat selalu memberi data baru?
+24. Apa arti SRAM static?
+25. Apakah SRAM nonvolatil?
+26. Pada sel 6T, berapa transistor membentuk dua inverter silang?
+27. Apa peran dua transistor lainnya?
+28. Wordline aktif memilih apa?
+29. Bitline membawa apa?
+30. Apa fungsi precharge?
+31. Apa fungsi sense amplifier?
+32. Jika $C$ naik tiga kali, I dan target selisih tetap, perubahan waktu model?
+33. Array 16 kata, 8 bit tiap kata, berapa sel dan transistor ideal 6T?
+34. Apa beda baca SRAM normal dan baca DRAM secara internal?
+35. Apa arti refresh DRAM?
+36. Pada model $Q(t)=Q_0e^{-t/\tau}$, berapa fraksi Q setelah $t=\tau$?
+37. Jika $Q_0/Q_{\min}=e^2$, batas waktu model?
+38. Jika $C_s=2,C_b=8,V_s=1,V_p=0{,}5$, berapa $V_f$?
+39. Apa yang dilakukan row buffer?
+40. Mengapa row hit dapat lebih cepat daripada row miss?
+
+#### Pembahasan latihan
+
+**1.** Address memilih lokasi; data adalah kata bit di lokasi.
+
+**2.** Tiga.
+
+**3.** Empat karena $2^3=8$ kurang dan $2^4=16$ cukup.
+
+**4.** 6 kode (10–15).
+
+**5.** $(1,2,7,4)$, indeks mulai nol.
+
+**6.** 1.
+
+**7.** Pembacaan mengembalikan isi tanpa perubahan keadaan memori yang terlihat oleh pemakai.
+
+**8.** Tidak, perlu load aktif pada update yang sah.
+
+**9.** $s_3$.
+
+**10.** Nol.
+
+**11.** Tidak, karena informasi masukan lain tidak muncul pada keluaran yang dipilih.
+
+**12.** $32\cdot8=256$ bit.
+
+**13.** $27=8(3)+3$, modul 3, lokasi 3.
+
+**14.** $63=8(7)+7$, modul 7, lokasi 7.
+
+**15.** Modul 3, lokasi 5.
+
+**16.** $128/16=8$ modul.
+
+**17.** $89=16(5)+9$, modul 5 dan offset 9.
+
+**18.** Sembilan.
+
+**19.** Empat belas, karena $16\ {\rm Ki}=16384=2^{14}$ lokasi.
+
+**20.** $16384(16)=262144$ bit $=32768$ byte $=32$ KiB.
+
+**21.** Port adalah antarmuka operasi, bank adalah partisi penyimpanan fisik/logis.
+
+**22.** Ya dalam model multiplexer independen.
+
+**23.** Tidak, bergantung kontrak mode baca/tulis dan waktu pengamatan.
+
+**24.** Tidak perlu refresh periodik untuk retensi dalam kondisi daya dan operasi yang sah.
+
+**25.** Tidak, SRAM biasa volatil.
+
+**26.** Empat.
+
+**27.** Transistor akses menghubungkan simpul penyimpanan dan pasangan bitline ketika wordline aktif.
+
+**28.** Baris kata dalam organisasi model.
+
+**29.** Informasi dari/ke simpul sel untuk pembacaan/penulisan.
+
+**30.** Menyiapkan tegangan awal jalur sebelum akses.
+
+**31.** Mendeteksi perubahan tegangan kecil dan mengubahnya menjadi keluaran logika.
+
+**32.** Tiga kali lebih lama menurut pendekatan arus tetap.
+
+**33.** $16\cdot8=128$ sel, $128(6)=768$ transistor sel ideal; periferal belum dihitung.
+
+**34.** SRAM normal membaca keadaan loop tanpa pemulihan muatan berkala; DRAM membagi muatan pada baca dan perlu restore.
+
+**35.** Memulihkan muatan/keadaan sel secara berkala sebelum retensi hilang.
+
+**36.** $e^{-1}$ atau sekitar 0,368 kali muatan awal dalam model.
+
+**37.** $2\tau$.
+
+**38.** $(2\cdot1+8\cdot0{,}5)/(2+8)=0{,}6$ V.
+
+**39.** Menahan data baris yang aktif, sehingga kolom dapat dipilih tanpa selalu mengaktifkan ulang sel baris tersebut.
+
+**40.** Baris sudah aktif, sehingga dapat menghindari tahapan penutupan/aktivasi, menurut keadaan bank dan perangkat.
+
+#### Evaluasi mandiri
+
+Empat poin tiap soal, target 32 dari 40.
+
+1. Definisikan kontrak memori 5 lokasi lebar 3 bit. Berapa bit alamat dan kode tak valid? Beri kondisi update jika tulis diterima.
+2. Turunkan dekoder 2-bit lengkap dan buktikan tepat satu output aktif untuk input valid stabil.
+3. RAM 256 lokasi dibuat dari 16 modul RAM16. Tentukan modul dan offset alamat 173, dan buktikan pemetaan indeks unik.
+4. Jelaskan bagaimana load dan multiplexer mewujudkan RAM register kecil tanpa merusak lokasi lain.
+5. Dua baca dan dua tulis diminta ke alamat yang sama pada satu siklus. Apakah kapasitas empat port saja cukup menentukan hasil? Jelaskan kontrak yang diperlukan.
+6. SRAM array 32 lokasi, 16 bit. Hitung sel dan jumlah transistor sel ideal jika 6T, serta jelaskan biaya yang belum dihitung.
+7. Derivasikan pendekatan $\Delta t=C\Delta V/I$ dan jelaskan dua batasnya.
+8. DRAM model $Q_0=4$ unit, $Q_{\min}=1$ unit, $\tau=10$ ms. Berapa retensi matematis? Apakah dapat langsung menjadi parameter refresh nyata?
+9. DRAM $C_s=3,C_b=27,V_p=0{,}6$ V. Hitung $V_f$ jika $V_s=1{,}2$ V, lalu jika nol; jelaskan restore.
+10. Bandingkan dua permintaan berturut-turut pada baris sama vs berbeda dalam bank DRAM. Apa yang dapat dan tidak dapat disimpulkan tentang latensi?
+
+#### Pembahasan evaluasi
+
+**1.** Keadaan $M$ memetakan alamat 0–4 ke kata 3 bit. Perlu 3 bit alamat, sehingga kode 101,110,111 tak valid. Untuk tulis yang diterima ke alamat $a$ valid dengan data $d$, $M'(a)=d$ dan $M'(i)=M(i)$ untuk setiap $i\ne a$. Perilaku alamat tak valid harus didefinisikan terpisah.
+
+**2.** $s_0=\neg a_1\land\neg a_0$, $s_1=\neg a_1\land a_0$, $s_2=a_1\land\neg a_0$, $s_3=a_1\land a_0$. Setiap kombinasi dua bit cocok satu minterm. Dua minterm berbeda memerlukan sedikitnya satu bit dengan nilai berlawanan, sehingga tidak dapat keduanya benar.
+
+**3.** $173=16(10)+13$. Modul 10, offset 13. Pembagian Euclid memberi tepat satu hasil bagi dan sisa pada rentang $0\le r<16$. Karena $0\le j<256$, hasil bagi juga dalam 0–15. Setiap pasangan membentuk alamat unik $16b+r$.
+
+**4.** Decoder mengaktifkan satu enable lokasi ketika alamat valid dan write enable aktif. Hanya register itu menangkap data pada tepi. Register lain memiliki enable nol dan mempertahankan nilai melalui umpan balik. MUX baca hanya memilih salah satu keluaran; dalam model tidak mengubah register.
+
+**5.** Tidak. Perlu definisi konflik antara dua tulis (prioritas, larangan, atau mekanisme arbitrasi), hasil baca terhadap data lama/baru, latency dan timing komit. Jumlah port menunjukkan jalur akses potensial, bukan menentukan semantik akses simultan.
+
+**6.** $32(16)=512$ sel. Ideal 6T memberi $512(6)=3072$ transistor sel. Belum decoder, sense amplifier, driver, jalur, I/O, kontrol, redundansi atau ECC. Area juga tidak hanya ditentukan hitungan transistor.
+
+**7.** Kapasitor memenuhi $\Delta Q=C\Delta V$. Jika arus konstan, $\Delta Q=I\Delta t$, sehingga $\Delta t=C\Delta V/I$. Batas: arus/kapasitansi efektif dapat berubah selama transisi; target selisih dan pengindraan dipengaruhi noise/sense amplifier. Model bukan hasil pengukuran delay SRAM.
+
+**8.** $t\le10\ln4\ {\rm ms}\approx13{,}86$ ms. Tidak boleh langsung digunakan pada chip karena parameter hipotetis; retensi sel terburuk, suhu, variasi dan spesifikasi refresh harus dipertimbangkan.
+
+**9.** Bila $V_s=1{,}2$ V:
+
+```math
+V_f=\frac{3(1{,}2)+27(0{,}6)}{30}
+=\frac{19{,}8}{30}=0{,}66\ {\rm V}.
+```
+
+Bila $V_s=0$:
+
+```math
+V_f=\frac{27(0{,}6)}{30}=0{,}54\ {\rm V}.
+```
+
+Perubahan sekitar $+0{,}06$ V atau $-0{,}06$ V dapat dibedakan oleh penguat dalam model. Tegangan kapasitor sel ikut berubah akibat pembagian muatan. Restore menuliskan kembali nilai yang diindra supaya retensi logis dipertahankan.
+
+**10.** Permintaan baris sama dapat menggunakan row buffer yang sudah aktif, menghindari aktivasi ulang, sedangkan baris berbeda mungkin memerlukan precharge dan aktivasi. Ini memberi alasan struktural perbedaan latensi. Waktu aktual tetap bergantung timing perangkat, keadaan bank, penjadwalan controller, refresh serta antrian; tidak dapat mengklaim angka universal atau semua akses baris sama pasti lebih cepat pada sistem penuh.
+
+#### Kredit dan batas cakupan sumber
+
+Nisan dan Schocken, *The Elements of Computing Systems*, Bab 3 §§3.1–3.3, halaman cetak 43–52, [PDF bab resmi](https://www.nand2tetris.org/_files/ugd/44046b_1801b5682e4d4a67bd05e14235665d8b.pdf), [Project 03](https://www.nand2tetris.org/project03). Chris Terman, MIT 6.004 Computation Structures, Spring 2017, [§14.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/), bagian memory technologies: SRAM array, bit cell/read/write, multiport, DRAM cell/read/write dan refresh.
+
+Model matematis pembagian muatan, retensi eksponensial, dan pendekatan arus konstan dipakai sebagai pengayaan asli untuk menerangkan konsep, bukan parameter rancangan terverifikasi. Tidak ada klaim implementasi silikon, ukuran transistor, layout, refresh numerik atau performa produk. Semua latihan disusun orisinal.
+
+### Bab 6.1 B — Persistensi, organisasi dan kinerja memori
+
+Kapasitas, latensi, bandwidth dan retensi adalah ukuran berbeda. Memori yang besar belum tentu cepat; memori yang menyimpan data tanpa daya belum tentu menjamin bahwa setiap tulis yang baru diterima sudah bertahan terhadap kehilangan daya.
+
+#### TCA06.05 — ROM, flash dan persistensi
+
+ROM berarti *read-only memory*, memori hanya baca dalam kontrak operasi normal. Jika isi tetap, ROM logis merupakan fungsi alamat ke kata:
+
+```math
+y=f(a).
+```
+
+Dengan $k$ bit alamat dan $w$ bit keluaran, tabel penuh memuat $2^k$ kata $w$ bit. ROM dapat dipakai sebagai implementasi fungsi kombinatorial: alamat adalah vektor input, kata adalah hasil. Contoh tabel dua input $a,b$ menghasilkan dua output XOR dan AND:
+
+| a | b | XOR | AND |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+Decoder memilih satu baris dan jaringan tetap mengeluarkan kata baris tersebut. Implementasi fisik dapat berupa sambungan tetap atau sel yang diprogram. Perubahan alamat tetap memerlukan delay; decoder dapat mengalami glitch sebelum keluaran stabil.
+
+Kata ROM tidak selalu berarti tidak dapat diubah sama sekali pada tingkat teknologi. Mask ROM diprogram melalui proses manufaktur; teknologi program-once dapat diprogram sekali; teknologi memori dapat diprogram ulang menyediakan mekanisme khusus pengubahan. Dari sudut pandang antarmuka, area flash yang digunakan untuk firmware dapat disajikan hanya baca selama eksekusi walaupun prosedur pembaruan firmware berbeda.
+
+Flash merupakan penyimpanan nonvolatil. Pada model floating-gate klasik, muatan pada konduktor terisolasi memengaruhi ambang konduksi transistor. Membaca keadaan berarti mengindra perbedaan respons. Teknologi lain dapat memakai penyimpanan muatan pada lapisan perangkap; prinsip penyimpanan nonvolatil tidak berarti satu struktur fisik universal.
+
+Jika sel dapat membedakan $2^b$ rentang keadaan secara reliabel, ia dapat menyandikan $b$ bit. Empat level membentuk dua bit, delapan tiga bit, enam belas empat bit. Lebih banyak level dalam rentang tegangan yang terbatas dapat mengurangi margin antara keadaan; kompleksitas program, pembacaan, koreksi kesalahan dan retensi perlu dipertimbangkan. Ini tidak membuktikan bahwa semua sel dengan lebih banyak bit selalu mempunyai suatu besaran latency tertentu.
+
+Pada NAND flash, data diorganisasikan menjadi halaman dan blok. Program data lazimnya per halaman (aturan program parsial bergantung perangkat), sedangkan erase terjadi per blok, bukan menghapus sembarang satu byte begitu saja. Jika halaman yang sudah diprogram harus diganti, pengendali dapat menulis data baru ke halaman bebas dan mengubah pemetaan alamat logis. Halaman lama menjadi usang. Saat mengumpulkan kembali ruang, salin data yang masih diperlukan dari suatu blok sebelum menghapusnya.
+
+Contoh ilustratif: satu blok memiliki empat halaman, awalnya semua valid. Jika satu halaman perlu diganti, pengendali dapat menyimpan versi baru di lokasi lain, bukan menghapus tiga halaman valid lain. Ketika blok lama dihapus, tiga halaman valid yang tersisa perlu dipindahkan jika belum tersedia salinan yang sah. Jadi satu perubahan logis dapat menyebabkan lebih dari satu penulisan fisik.
+
+Wear leveling menyebarkan penggunaan siklus program/erase agar blok tertentu tidak menerima seluruh beban. Error correction dan pengelolaan blok buruk juga penting. Nonvolatil tidak berarti umur tulis tak terbatas atau retensi selamanya.
+
+**Persistensi dan durability.** Nonvolatil berarti medium dirancang mempertahankan data setelah daya hilang dalam kondisi spesifikasi. Durability transaksi merupakan jaminan lebih luas bahwa data yang dianggap selesai telah mencapai keadaan yang dapat dipulihkan berdasarkan kontrak sistem. Jika pengendali masih menahan tulisan dalam buffer volatil, kehilangan daya dapat membuang tulisan itu walaupun media NAND nonvolatil. Jangan mengasumsikan sinyal “write accepted” identik dengan “durable commit”. Semantik penyimpanan harus melihat cache, controller, prosedur sinkronisasi dan proteksi daya.
+
+HDD juga merupakan media nonvolatil dengan prinsip fisik magnetisasi. Waktu akses acak dapat dipengaruhi gerakan kepala baca-tulis dan rotasi, sementara transfer berurutan setelah posisi tercapai dapat jauh lebih efisien. Angka waktu nyata tergantung perangkat dan beban, bukan satu nilai universal.
+
+#### TCA06.06 — Kapasitas, organisasi bank dan alignment
+
+Satu byte biasanya delapan bit dalam arsitektur yang digunakan di bab ini. Kapasitas mentah $N$ kata dengan lebar $w$ bit:
+
+```math
+C_{\rm bit}=Nw,\qquad C_{\rm byte}=Nw/8.
+```
+
+Jika $w$ bukan kelipatan delapan, kapasitas byte dalam rumus merupakan nilai ekuivalen; organisasi fisik mungkin tidak menyajikan setiap fraksi byte sebagai alamat.
+
+Satuan biner: $1$ KiB $=2^{10}$ byte; $1$ MiB $=2^{20}$ byte. Satuan SI: $1$ kB $=1000$ byte dan $1$ MB $=10^6$ byte. Bedakan Mb (megabit) dan MB (megabyte). Selisih satuan dapat mengubah perhitungan kapasitas maupun throughput.
+
+Jika sistem byte-addressed memiliki $a$ bit alamat, ia dapat membedakan maksimal $2^a$ alamat byte. Ini ukuran ruang alamat teoretis, bukan jumlah RAM fisik terpasang. Sebagian rentang mungkin tidak dipetakan atau ditujukan ke perangkat. Jika word-addressed, satu alamat berarti satu kata, bukan satu byte.
+
+Contoh 1024 kata lebar 32 bit = 4096 byte =4 KiB. Dalam model word-addressed diperlukan 10 bit untuk indeks kata. Jika seluruh byte dapat diindeks individual, diperlukan 12 bit untuk 4096 alamat byte.
+
+*Alignment* (penjajaran) berarti letak awal objek memenuhi batas yang sesuai. Alamat byte $A$ aligned terhadap batas $B>0$ jika $A\bmod B=0$. Untuk ukuran objek empat byte, mulai di alamat 16 aligned terhadap empat; mulai di 18 tidak aligned.
+
+Misal transfer unit fisik 8 byte, alamat 6 dan panjang 4 byte: jangkau alamat 6,7,8,9. Sebagian berada dalam blok byte 0–7 dan sebagian dalam blok 8–15. Operasi dapat membutuhkan dua unit transfer dalam model tersebut. Arsitektur nyata berbeda: sebagian mendukung akses tidak aligned langsung, sebagian memecah atau melarang akses tertentu. Alignment tidak otomatis menjamin hanya satu transaksi jika ukuran objek lebih besar dari satu unit transfer.
+
+Bank berarti kelompok lokasi yang dapat memiliki sumber daya akses internal tersendiri. Contoh empat bank interleaved dengan indeks kata $j$:
+
+```math
+b=j\bmod4,\qquad r=\lfloor j/4\rfloor.
+```
+
+Lokasi j berturut-turut 0,1,2,3 berada di bank berbeda; j=4 kembali ke bank 0 pada offset 1. Tidak sama dengan organisasi hierarkis sebelumnya yang menggunakan bagian tinggi alamat sebagai pemilih modul. Untuk perbankan yang membagi berdasarkan bit rendah, rumus ini menyebarkan akses berurutan.
+
+Bila satu bank dapat melayani satu permintaan per slot dan empat bank bekerja independen, empat permintaan ke bank berbeda dapat diselesaikan bersama dalam satu slot pada model ideal. Empat permintaan dengan indeks kata 0,4,8,12 semuanya bank 0, membutuhkan setidaknya empat slot. Ini bank conflict, bentrok pemakaian sumber daya internal.
+
+Ukuran bank, pengaturan alamat dan paralelisme berbeda dari jumlah port. Controller fisik dapat membatasi bandwidth total, sehingga menambah bank tidak otomatis melipatgandakan throughput nyata.
+
+#### TCA06.07 — Latensi memori, bandwidth dan burst
+
+Latensi adalah selang waktu suatu permintaan dari titik awal yang didefinisikan sampai hasil atau komit teramati. Pastikan definisi: sejak submission (diajukan), sejak mulai dilayani, sampai data tersedia, atau sampai write durable? Ukuran berbeda tidak boleh dicampur.
+
+Bandwidth adalah jumlah data yang dapat dipindahkan per satuan waktu. Misalnya 8 byte setiap 2 ns memberi laju ideal
+
+```math
+R=\frac{8}{2\times10^{-9}}=4\times10^9\ {\rm byte/s}=4\ {\rm GB/s}.
+```
+
+Tinggi bandwidth tidak berarti tiap permintaan memiliki latency rendah. Banyak permintaan dapat dilayani bertumpang tindih sehingga throughput agregat besar meski tiap permintaan menunggu lama.
+
+Burst adalah transfer sekumpulan unit berurutan yang memanfaatkan satu rangkaian akses awal. Model sederhana: waktu hingga unit pertama selesai $L$, lalu setiap unit tambahan selesai setiap $t$.
+
+Untuk $m\ge1$ unit, waktu selesai seluruhnya:
+
+```math
+T(m)=L+(m-1)t.
+```
+
+Jika tiap unit $w$ byte, bandwidth efektif transfer:
+
+```math
+R(m)=\frac{mw}{L+(m-1)t}.
+```
+
+Ketika $m\to\infty$ dan $t>0$, laju mendekati $w/t$. Jika permintaan hanya satu unit, laju efektif $w/L$. Ini efek amortisasi biaya awal.
+
+Contoh hipotetis $L=30$ ns, $t=2$ ns, unit 8 byte. Satu unit: $8/30$ byte/ns sekitar 0,267 GB/s. Delapan unit: waktu 44 ns, bandwidth $64/44\approx1{,}455$ GB/s. Batas model burst panjang 4 GB/s. Jika hanya data unit pertama yang dibutuhkan, mengambil unit lain tidak memperbaiki latency pertama; bahkan dapat membuang bandwidth.
+
+Pada model layanan satu server tanpa overlap, satu permintaan memerlukan 50 ns; 20 permintaan berurutan selesai dalam 1000 ns. Pada pipeline ideal dengan initiation interval 5 ns dan latency masing-masing 50 ns, waktu permintaan ke-20 selesai sejak permintaan pertama dimulai adalah $50+19(5)=145$ ns. Latensi masing-masing masih 50 ns, tetapi throughput steady-state 1 per 5 ns. Ini hanya model tanpa stall dan dengan sumber daya mencukupi.
+
+Rata-rata tidak membatasi seluruh sampel individual. Contoh 9 akses 10 ns dan satu akses 210 ns: rata-rata $(9(10)+210)/10=30$ ns, maksimum 210 ns. Distribusi, tail, dan kondisi beban memengaruhi interpretasi. Angka benchmark harus menyebut ukuran transfer, pola alamat, topologi, queue depth, tingkat concurrency, cache, dan metrik waktu yang diukur.
+
+#### TCA06.08 — Hierarki register, cache, RAM dan penyimpanan
+
+Hierarki menyatukan tingkat penyimpanan yang mempunyai trade-off berbeda.
+
+- Register menyimpan sedikit data yang langsung dipakai datapath.
+- Cache menyimpan salinan blok dari tingkat bawah yang kemungkinan digunakan kembali.
+- Main memory umumnya menyediakan kapasitas lebih besar, sering menggunakan DRAM.
+- Penyimpanan nonvolatil menyediakan retensi jangka panjang, misalnya SSD flash atau HDD.
+
+Daftar ini merupakan pola umum, bukan batas mutlak arsitektur. Ada memori yang dikelola eksplisit oleh perangkat lunak, cache otomatis, dan berbagai organisasi campuran.
+
+*Locality* (lokalitas) menjelaskan mengapa cache dapat berguna. Lokalitas temporal: lokasi yang baru dipakai cenderung dipakai kembali. Lokalitas spasial: lokasi dekat yang diakses sekarang cenderung ikut dipakai. Contoh akses elemen berturut-turut array memiliki lokalitas spasial, dan mengulang penjumlahan data yang sama memiliki lokalitas temporal.
+
+Working set (himpunan kerja) adalah kumpulan lokasi yang direferensi dalam suatu interval aktivitas. Jika cache dapat memuat banyak himpunan kerja dan pemetaan/aturan penggantian tidak membuat bentrok berlebihan, banyak akses dapat dilayani di tingkat cepat. Namun program yang melompat-lompat atau mengakses lebih banyak data daripada kapasitas cache mungkin memiliki hit rate rendah.
+
+Cache hit berarti data yang diminta ditemukan valid di cache. Cache miss berarti harus mencari atau mengambil dari tingkat bawah. Salinan berpotensi berubah: kebijakan tulis dan sinkronisasi antar komponen menentukan bagaimana data dijaga konsisten. Detail tag/index/offset, replacement, write-through/write-back, coherence dan virtual memory dipelajari kemudian; di sini hanya gambaran dasar dan model rata-rata.
+
+Anggap setiap akses selalu memeriksa cache dengan waktu $H$. Dengan peluang miss $m$ (fraksi antara nol dan satu), biaya tambahan tingkat bawah $P$ konstan. Waktu rata-rata:
+
+```math
+\operatorname{AMAT}=(1-m)H+m(H+P)=H+mP.
+```
+
+AMAT singkatan *average memory access time*. Perhatikan $P$ adalah biaya tambahan, bukan waktu total miss. Jika yang diberikan adalah waktu total miss $M$, bentuknya $(1-m)H+mM$.
+
+Contoh hipotetis $H=3$ ns, $P=60$ ns, hit rate 95% sehingga $m=0{,}05$. AMAT $3+0{,}05(60)=6$ ns. Akses miss sendiri tetap 63 ns. Tidak berarti seluruh akses selesai 6 ns.
+
+Untuk dua tingkat cache serial, $H_1,H_2$ waktu pencarian lokal dan $m_1,m_2$ rasio miss masing-masing, dengan $m_2$ diukur dari permintaan yang benar-benar sampai pada L2. Biaya tingkat bawah terakhir $P$:
+
+```math
+\operatorname{AMAT}=H_1+m_1(H_2+m_2P).
+```
+
+Jangan mencampur local miss rate L2 dengan rasio global semua CPU references. Perkalian $m_1m_2$ merupakan fraksi yang melewati kedua tingkat dalam model tersebut.
+
+Contoh $H_1=1$ ns, $m_1=0{,}1$, $H_2=4$ ns, $m_2=0{,}2$, $P=80$ ns. Maka AMAT $1+0{,}1(4+0{,}2(80))=3$ ns. Fraksi akses yang mencapai DRAM $0{,}02$. Model ini tidak memasukkan overlap, bandwidth bottleneck, prefetch, antrean, pergantian dirty block, atau variasi hit/miss penalty. Nilai prediksi harus dinilai dengan data beban nyata.
+
+**Epistemologi.** Hierarki memberi harapan kinerja rata-rata baik tanpa menjanjikan tiap akses sama cepat. Untuk workload sensitif tail latency, periksa worst-case relevan, distribusi dan jaminan kontrak, bukan AMAT saja.
+
+#### Latihan bertahap
+
+1. Apa singkatan ROM?
+2. ROM 5 bit alamat dan 3 bit output membutuhkan berapa lokasi dan bit konten tabel penuh?
+3. Apakah ROM selalu memiliki output tanpa delay?
+4. Apakah read-only dalam mode operasi normal berarti medium pasti tidak pernah dapat diprogram ulang?
+5. Berapa keadaan berbeda untuk menyandikan 3 bit per sel?
+6. Empat level menyandikan berapa bit?
+7. Mengapa level tambahan menuntut perhatian margin tegangan?
+8. Pada NAND, apa beda page program dan block erase?
+9. Apa yang dilakukan wear leveling?
+10. Apakah flash nonvolatil menjamin setiap write accepted sudah durable?
+11. Apa mekanisme penyimpanan dasar HDD?
+12. Memori 512 kata 32 bit mempunyai berapa byte?
+13. Ubah 2048 byte ke KiB.
+14. Ubah 2 MB SI ke byte.
+15. Ubah 2 MiB ke byte.
+16. Berapa byte ekuivalen 80 megabit SI?
+17. Alamat byte 20 aligned terhadap batas 4?
+18. Alamat byte 22 aligned terhadap batas 4?
+19. Transfer unit 8 byte, objek empat byte dari alamat 7: berapa blok disentuh?
+20. Objek 16 byte pada alamat 16, unit 8 byte: berapa blok disentuh?
+21. Sistem byte-addressed 12 bit memiliki berapa alamat teoretis?
+22. Apakah semua alamat fisik pasti dipasangi RAM jika ruang alamat 32 bit?
+23. Memori empat bank interleaved: indeks 13 masuk bank dan offset mana?
+24. Pada bank soal 23, indeks 2,6,10 menimbulkan apa?
+25. Pada model satu permintaan per bank per slot, 0,1,2,3 selesai paling awal dalam berapa slot?
+26. 0,4,8,12 selesai paling awal dalam berapa slot?
+27. Apa beda latency dan bandwidth?
+28. Perangkat mentransfer 16 byte setiap 4 ns, bandwidth ideal?
+29. Burst $L=20$ ns, $t=3$ ns, lima unit: waktu penyelesaian?
+30. Tiap unit soal 29 lebar 8 byte, bandwidth efektif?
+31. Pada $w=16$ byte dan $t=2$ ns, berapa batas bandwidth burst panjang?
+32. Pipeline latency 60 ns, interval 10 ns, lima permintaan selesai dalam berapa waktu sejak pertama mulai?
+33. Apakah pipeline soal 32 mengubah latency setiap permintaan menjadi 10 ns?
+34. Apa beda lokalitas spasial dan temporal?
+35. Apa arti cache hit?
+36. Apa arti working set?
+37. Cache H=2 ns, penalty P=50 ns, miss 10%. AMAT?
+38. Pada soal 37, berapa waktu satu miss menurut model?
+39. Jika semua akses miss, apakah AMAT model itu lebih kecil daripada langsung akses tingkat bawah dengan waktu 50 ns?
+40. Dua cache serial dengan miss L1 20%, local miss L2 10%, berapa fraksi akses global yang mencapai tingkat bawah?
+
+#### Pembahasan latihan
+
+**1.** Read-only memory.
+
+**2.** $2^5=32$ lokasi, $32(3)=96$ bit isi.
+
+**3.** Tidak, decoder dan jalur keluaran mempunyai delay.
+
+**4.** Tidak, antarmuka operasi normal dapat memberlakukan baca saja walaupun prosedur terpisah memungkinkan update firmware.
+
+**5.** $2^3=8$.
+
+**6.** Dua.
+
+**7.** Semakin banyak rentang keadaan dalam jangkauan fisik tetap, jarak antarrentang dapat lebih kecil; pembacaan dan retensi memerlukan margin.
+
+**8.** Program lazimnya bekerja pada halaman, erase pada blok yang mengandung banyak halaman. Ukuran persis dan aturan bergantung perangkat.
+
+**9.** Menyebarkan siklus program/erase supaya blok tertentu tidak menerima semua keausan.
+
+**10.** Tidak, data bisa masih berada di buffer volatil atau belum mencapai kondisi yang dijamin kontrak persistensi.
+
+**11.** Magnetisasi medium, dibaca/diubah kepala baca-tulis.
+
+**12.** $512(32)/8=2048$ byte.
+
+**13.** 2 KiB.
+
+**14.** 2.000.000 byte.
+
+**15.** $2(2^{20})=2.097.152$ byte.
+
+**16.** $80.000.000/8=10.000.000$ byte.
+
+**17.** Ya, sisa pembagian nol.
+
+**18.** Tidak, sisa dua.
+
+**19.** Dua, alamat 7 di blok 0 dan 8–10 di blok 1.
+
+**20.** Dua, karena 16 byte mencakup 16–31, dua blok delapan byte.
+
+**21.** $2^{12}=4096$ alamat.
+
+**22.** Tidak; ruang alamat abstrak berbeda dari lokasi yang dipetakan atau dipasangi RAM.
+
+**23.** Bank $13\bmod4=1$, offset $\lfloor13/4\rfloor=3$.
+
+**24.** Ketiganya bank 2; bentrok bank dalam model satu layanan per slot.
+
+**25.** Satu slot pada kondisi ideal.
+
+**26.** Empat slot.
+
+**27.** Latensi adalah durasi per permintaan; bandwidth adalah data per satuan waktu.
+
+**28.** $16/4=4$ byte/ns $=4$ GB/s ideal.
+
+**29.** $20+4(3)=32$ ns.
+
+**30.** $5(8)/32=1{,}25$ GB/s.
+
+**31.** $16/2=8$ GB/s.
+
+**32.** $60+4(10)=100$ ns.
+
+**33.** Tidak, 10 ns adalah interval mulai, latency tetap 60 ns.
+
+**34.** Spasial mengacu alamat berdekatan; temporal penggunaan kembali alamat yang sama dalam waktu dekat.
+
+**35.** Data valid yang diminta ditemukan di cache.
+
+**36.** Kumpulan lokasi yang dipakai dalam interval aktivitas tertentu.
+
+**37.** $2+0{,}1(50)=7$ ns.
+
+**38.** $2+50=52$ ns.
+
+**39.** Tidak, semua miss menghasilkan 52 ns, lebih besar daripada 50 ns jika perbandingan menggunakan model serial yang sama.
+
+**40.** $0{,}2(0{,}1)=0{,}02$ atau 2%.
+
+#### Evaluasi mandiri
+
+Empat poin setiap soal, target 32 dari 40.
+
+1. ROM tabel penuh mengimplementasikan fungsi tujuh bit input dan lima bit output. Hitung ukuran konten dan jelaskan peran decoder.
+2. NAND blok berisi empat halaman valid. Salah satu diperbarui di lokasi baru. Jelaskan mengapa penghapusan blok lama memerlukan perhatian data tiga halaman lain dan akibatnya pada penulisan fisik.
+3. Sebuah media flash nonvolatil menerima perintah tulis, tetapi controller masih memiliki data dalam buffer volatil. Bolehkah kita menyimpulkan data tahan kehilangan daya? Jelaskan.
+4. Memori memiliki $2^{18}$ kata 32 bit. Hitung kapasitas MiB, bit alamat kata, bit alamat byte bila setiap byte terindeks.
+5. Akses panjang 12 byte dimulai alamat 14, unit transfer 8 byte. Sebut setiap blok tersentuh; apakah aligned pada 4 byte?
+6. Delapan bank interleaved dengan $b=j\bmod8$. Tentukan bank untuk indeks 5,13,21,29 dan 5,6,7,8. Jika tiap bank satu permintaan per slot, bandingkan waktu layanan ideal.
+7. Transfer burst 16 unit masing-masing 16 byte, $L=40$ ns, $t=4$ ns. Hitung waktu selesai, bandwidth efektif, dan batas asimtotik.
+8. Ada 100 permintaan, masing-masing latency 80 ns, interval mulai 5 ns pada pipeline ideal. Hitung waktu selesai seluruh batch. Bandingkan tanpa overlap.
+9. Cache $H=4$ ns, $P=80$ ns. Berapa hit rate minimum untuk AMAT paling banyak 12 ns? Apakah ini batas latency setiap akses?
+10. L1 $H_1=2$ ns dan $m_1=0{,}05$; L2 $H_2=10$ ns dan local miss $m_2=0{,}4$; biaya bawah $P=100$ ns. Hitung AMAT dan fraksi global yang mencapai bawah. Nyatakan dua asumsi penting.
+
+#### Pembahasan evaluasi
+
+**1.** $2^7=128$ lokasi, masing-masing lima bit, total 640 bit isi tabel. Decoder tujuh input memilih satu dari 128 baris; baris terpilih menentukan lima keluaran. Delay dan rangkaian periferal tidak terwakili hitungan bit tersebut.
+
+**2.** Erase berlaku satu blok fisik, sehingga tiga halaman valid lain juga akan terhapus. Controller perlu mempertahankan/memindahkan data itu sebelum erase jika belum memiliki salinan aman. Pembaruan satu halaman logis dapat menyebabkan penulisan tambahan untuk memindahkan data valid. Ini meningkatkan penggunaan media dibanding jumlah tulisan logis saja.
+
+**3.** Tidak. Nonvolatil hanya sifat retensi medium ketika data sudah tersimpan sah. Jika perintah baru pernah diterima buffer volatil, hilangnya daya dapat menghapus buffer sebelum program NAND selesai. Butuh kontrak durability/flush dan proteksi daya yang sesuai untuk menyimpulkan persistensi transaksi.
+
+**4.** Kapasitas $2^{18}\cdot4=2^{20}$ byte =1 MiB. Alamat kata 18 bit; bila setiap byte dapat diindeks, alamat 20 bit. Ukuran fisik nyata bisa punya overhead tambahan.
+
+**5.** Alamat 14 sampai 25 inklusif. Blok 8–15,16–23,24–31 disentuh (tiga blok). Alamat awal 14 mempunyai sisa 2 modulo 4, tidak aligned pada 4 byte.
+
+**6.** Pertama semua bank 5, karena masing-masing berbeda kelipatan delapan. Perlu empat slot ideal. Kedua memilih bank 5,6,7,0, berbeda, sehingga satu slot ideal bila koneksi dan sumber daya lain memungkinkan.
+
+**7.** $T=40+15(4)=100$ ns. Jumlah data $16(16)=256$ byte, sehingga bandwidth $256/100=2{,}56$ GB/s. Batas burst panjang $16/4=4$ GB/s. Angka hipotetis model, bukan benchmark.
+
+**8.** $80+99(5)=575$ ns. Tanpa overlap, $100(80)=8000$ ns. Pipeline memperbaiki throughput batch dalam model, tidak mengurangi latency masing-masing 80 ns.
+
+**9.** $4+80m\le12$ memberi $80m\le8$, jadi $m\le0{,}1$. Hit rate $h=1-m\ge0{,}9$ atau minimal 90%. Miss sendiri memerlukan $4+80=84$ ns, sehingga AMAT bukan batas latency tiap akses.
+
+**10.** $\operatorname{AMAT}=2+0{,}05(10+0{,}4(100))=2+2{,}5=4{,}5$ ns. Fraksi global mencapai tingkat bawah $0{,}05(0{,}4)=0{,}02$ atau 2%. Asumsi: setelah miss, akses tingkat berikutnya terjadi serial dan menambah biaya yang dinyatakan; rasio L2 lokal terhadap akses yang sampai ke L2, bukan semua akses CPU. Tidak memasukkan overlap maupun biaya write-back tambahan.
+
+#### Kredit dan batas cakupan sumber
+
+Chris Terman, MIT 6.004 Computation Structures, Spring 2017, [§4.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c4/c4s1/) (ROM synthesis dan decoder), [§7.1](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c7/c7s1/) (latency, throughput dan pipeline), [§14.1](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/) (flash/HDD, row accesses, hierarki, locality, hit/miss dan AMAT). Sumber primer tambahan: Micron, [Client vs. Data Center SSDs, hlm. 2](https://www.micron.com/content/dam/micron/global/public/products/technical-marketing-brief/client-vs-enterprise-performance-use-cases-tech-brief.pdf) untuk page/block erase dan garbage collection, serta [Choosing the Right NAND](https://www.micron.com/products/storage/nand-flash/choosing-the-right-nand) untuk tingkat sel dan pengelolaan media.
+
+Perhitungan alignment, interleaving bank, burst dan durability adalah pengayaan model konseptual; latihan dan angka hipotetis disusun orisinal. Tidak mengklaim timing atau endurance perangkat tertentu. Algoritme cache detail, perangkat virtual memory dan coherence tidak dinyatakan selesai dalam bagian fondasi ini.
+
+### Bab 7.1 A — Kontrak mesin dan format instruksi RV32I
+
+Pada bab sebelumnya, kita telah membangun pengertian tentang rangkaian yang menghitung dan menyimpan keadaan. Sekarang kita memerlukan kesepakatan yang memungkinkan suatu program mengendalikan rangkaian itu.
+
+Kita menggunakan RISC-V RV32I sebagai contoh utama. Angka dalam bab ini adalah contoh yang dibuat untuk pembelajaran. Kita tidak menganggap semua prosesor menggunakan encoding atau aturan RISC-V.
+
+#### TCA07.01 — ISA, arsitektur dan mikroarsitektur
+
+Bayangkan dua prosesor menerima bilangan biner yang sama sebagai instruksi. Jika keduanya menjanjikan perilaku mesin yang sama, program tidak harus mengetahui berapa banyak adder yang dimiliki masing-masing prosesor.
+
+**Instruction Set Architecture (ISA)** adalah kontrak tentang instruksi yang dapat diminta program, cara menyatakan operand, dan perubahan keadaan mesin yang dijanjikan. *Instruction* berasal dari bahasa Latin *instruere*, mengatur atau mengajarkan. *Architecture* melalui bahasa Latin berasal dari bahasa Yunani *arkhitekton*, pembangun utama.
+
+Istilah arsitektur komputer kadang mencakup rancangan sistem secara lebih luas. Dalam pembahasan lokal ini, kita membedakan kontrak ISA dan implementasinya secara tegas.
+
+**Mikroarsitektur** ialah organisasi internal yang mewujudkan kontrak tersebut. Awalan *micro-* berasal dari bahasa Yunani *mikros*, kecil. Kata ini merujuk pada tingkat detail implementasi, bukan ukuran fisik chip secara harfiah.
+
+Contoh: prosesor A menyelesaikan ADD dengan satu siklus. Prosesor B mengambil tiga siklus. Jika nilai arsitektural yang dihasilkan sama dan semua ketentuan ISA dipenuhi, keduanya dapat mengimplementasikan ISA yang sama.
+
+Tiga lapis pertanyaan perlu dibedakan:
+
+- ISA: apa yang harus terjadi?
+- Mikroarsitektur: bagaimana rangkaian melakukan itu?
+- ABI (*Application Binary Interface*): bagaimana bagian program biner bekerja sama, misalnya register argumen dan penempatan nilai kembali?
+
+Kita tidak dapat menyimpulkan jumlah siklus, jumlah transistor, atau penggunaan cache hanya dari opcode ADD. Sebaliknya, gambar datapath tidak cukup untuk membuktikan bahwa semua instruksi ISA dipenuhi.
+
+Dari sudut epistemologi, spesifikasi merupakan sumber aturan normatif. Pengamatan pada mesin tertentu merupakan bukti tentang implementasi tersebut, bukan bukti bahwa semua implementasi wajib bertindak sama.
+
+RISC dalam RISC-V berarti *Reduced Instruction Set Computer*. Penyebutan RISC bukan jaminan bahwa setiap instruksi memiliki latensi sama, atau bahwa semua implementasi selalu lebih cepat.
+
+MIT 6.004 menggunakan mesin Beta sebagai sarana belajar. Nand2Tetris menggunakan Hack. Keduanya memberi contoh cara menghubungkan instruksi dengan rangkaian. Encoding Beta dan Hack tidak identik dengan RISC-V.
+
+#### TCA07.02 — Stored program, PC dan register RV32I
+
+*Stored program* berarti representasi program disimpan di suatu memori yang dapat dibaca untuk memperoleh instruksi. Sebuah implementasi dapat memiliki jalur terpisah untuk instruksi dan data. Model program tersimpan tidak mewajibkan satu port fisik yang digunakan bergantian.
+
+Register adalah penyimpanan kecil yang dapat diberi nama oleh instruksi; kata ini melalui bahasa Latin *registrum* berhubungan dengan catatan. *Program counter* (PC) menyimpan alamat instruksi yang sedang dikerjakan pada model arsitektural.
+
+RV32I memiliki 32 register integer, masing-masing 32 bit. Register x0 selalu dibaca sebagai nol. Penulisan x0 tidak mengubah nilainya. Register x1 sampai x31 menyimpan pola bit yang dapat diinterpretasikan sesuai instruksi.
+
+Jumlah register yang diberi nama memerlukan lima bit pemilih:
+
+```math
+2^5=32.
+```
+
+Lebar register disebut XLEN. Pada RV32I, XLEN = 32. Pola register yang semuanya satu dapat diartikan sebagai $-1$ atau $2^{32}-1$. Instruksi menentukan interpretasinya.
+
+Kita menggunakan model arsitektural yang tidak sedang mengalami trap dan hanya menjalankan instruksi dasar 32 bit. Bila alamat instruksi kini 100 dan instruksi tidak mengalihkan eksekusi, alamat berikutnya ialah:
+
+```math
+100+4=104.
+```
+
+PC menyatakan alamat byte, bukan nomor instruksi. Empat byte pada instruksi 32 bit memberikan perpindahan empat.
+
+Jangan menyimpulkan semua RISC-V selalu memakai kenaikan empat. Ekstensi C mengizinkan instruksi terkompresi 16 bit, dan IALIGN dapat berubah. Pembahasan RV32I dasar menggunakan IALIGN = 32 bit.
+
+Contoh keadaan sebelum ADD:
+
+| Register | Nilai desimal |
+| --- | --- |
+| x0 | 0 |
+| x6 | 18 |
+| x7 | 25 |
+| x5 | 99 |
+
+Instruksi ADD x5,x6,x7 membaca nilai lama x6 dan x7. Hasilnya:
+
+```math
+18+25=43.
+```
+
+Pada akhir langkah, x5 menjadi 43. Bila tujuan instruksi x0, hasil tidak disimpan. Namun ini bukan izin untuk melewatkan semua efek instruksi yang bertujuan x0: load ke x0 masih dapat memunculkan pengecualian atau efek I/O.
+
+#### TCA07.03 — Format R, I, S, B, U dan J
+
+*Encoding* adalah pemetaan bentuk instruksi ke pola bit; *decoding* adalah pembacaan balik informasi dari pola itu. Kata *code* melalui bahasa Latin *codex* berhubungan dengan kumpulan catatan atau aturan.
+
+Format menjelaskan posisi bidang. Opcode menentukan kelompok operasi, funct3 dan kadang funct7 membedakan operasi dalam kelompok. Untuk register, rd adalah tujuan, rs1 dan rs2 adalah sumber.
+
+Notasi w[31:25] berarti tujuh bit pada posisi 31 hingga 25 dari kata instruksi w. Bit 0 memiliki bobot terkecil. Menulis suatu kata heksadesimal bukan menetapkan urutan byte memori.
+
+| Format | 31:25 | 24:20 | 19:15 | 14:12 | 11:7 | 6:0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| R | funct7 | rs2 | rs1 | funct3 | rd | opcode |
+| I | imm[11:5] | imm[4:0] | rs1 | funct3 | rd | opcode |
+| S | imm[11:5] | rs2 | rs1 | funct3 | imm[4:0] | opcode |
+| B | imm[12,10:5] | rs2 | rs1 | funct3 | imm[4:1,11] | opcode |
+| U | imm[31:25] | imm[24:20] | imm[19:15] | imm[14:12] | rd | opcode |
+| J | imm[20,10:5] | imm[4:1,11] | imm[19:15] | imm[14:12] | rd | opcode |
+
+Pada B dan J, susunan dalam satu sel berlangsung dari bit tinggi kata ke bit rendah. Misalnya B menyimpan imm[12] di bit 31, bukan di bit 12 kata instruksi.
+
+Format U meletakkan bidang 20 bit pada posisi 31:12. Bagian 12 bit rendah immediate hasil adalah nol. Format J memiliki bit immediate 0 yang implisit nol, begitu pula format B.
+
+Ingat: nama format bukan jenis operasi lengkap. Format I dipakai oleh ADDI, load, JALR dan beberapa instruksi lain; instruksi shift immediate mempunyai ketentuan tambahan untuk bit atas.
+
+##### Contoh encode R, langkah demi langkah
+
+Encode ADD x5,x6,x7. Gunakan opcode 0x33, funct3 = 0, funct7 = 0.
+
+1. Tujuan x5 menjadi angka 5 yang ditempatkan mulai bit 7.
+2. Sumber x6 ditempatkan mulai bit 15.
+3. Sumber x7 ditempatkan mulai bit 20.
+4. Tambahkan kontribusi ketiga bidang dan opcode; bidang tidak tumpang tindih.
+
+```math
+w=7\cdot2^{20}+6\cdot2^{15}+5\cdot2^7+51.
+```
+
+Hasil kata instruksi adalah 0x007302b3.
+
+Bila memori instruksi little-endian, empat byte dari alamat kecil menuju besar ialah b3, 02, 73, 00. Isi bit logis kata instruksi tetap sama.
+
+##### Mengapa bidang register tetap pada posisi serupa?
+
+Positioning tetap memudahkan rangkaian membaca pemilih register tanpa terlebih dahulu memindahkan bidang. Harganya adalah immediate B/J tersebar.
+
+Ini merupakan alasan rancangan yang dijelaskan spesifikasi, bukan teorema bahwa encoding tersebut selalu menghasilkan rangkaian tercepat.
+
+#### TCA07.04 — Encode/decode immediate dan instruksi ilegal
+
+*Immediate* secara harfiah menunjuk nilai yang langsung tersedia; di sini nilainya disandikan dalam instruksi. Tidak semua konstanta dapat disimpan dalam satu immediate.
+
+Untuk pola b bit dengan nilai tak bertanda u, perluasan tanda ke bilangan matematis didefinisikan:
+
+```math
+\operatorname{sx}_b(u)=
+\begin{cases}
+u,&0\le u<2^{b-1},\\
+u-2^b,&2^{b-1}\le u<2^b.
+\end{cases}
+```
+
+Untuk I dan S, lebar immediate bertanda 12. Rentang diperoleh dari definisi:
+
+```math
+-2^{11}\le i\le 2^{11}-1.
+```
+
+Untuk B, immediate hasil 13 bit dengan bit 0 nol. Rentang byte dari -4096 hingga 4094, dengan langkah dua.
+
+Untuk J, immediate hasil 21 bit, bit 0 nol. Rentang byte dari -1048576 hingga 1048574, dengan langkah dua.
+
+Keterwakilan encoding tidak menjamin alamat tujuan legal. Dalam RV32I dasar, target instruksi harus selaras empat byte.
+
+##### Contoh immediate negatif I
+
+Encode ADDI x5,x6,-12.
+
+1. Ambil residu modulo 4096:
+
+```math
+-12+4096=4084.
+```
+
+2. 4084 adalah 0xff4. Letakkan di bit 31:20.
+
+3. Gunakan rs1 = 6, rd = 5, funct3 = 0, opcode 0x13.
+
+```math
+w=4084\cdot2^{20}+6\cdot2^{15}+5\cdot2^7+19.
+```
+
+Hasil 0xff430293. Decoder membaca kembali 4084; perluasan tanda memberi -12, bukan +4084.
+
+##### Contoh pemisahan S dan B
+
+SW x9,-20(x8) menggunakan format S. Nilai immediate terenkode 4076 = 0xfec. Tujuh bit atas bernilai 127, lima bit bawah 12.
+
+```math
+w=127\cdot2^{25}+9\cdot2^{20}+8\cdot2^{15}
++2\cdot2^{12}+12\cdot2^7+35.
+```
+
+Kata hasil 0xfe942623. Pada decoding, gabungkan dua bagian immediate lalu perluas tanda.
+
+BEQ x6,x7,-16 mempunyai kata 0xfe7308e3. Decoder B membangun immediate secara berbeda:
+
+```math
+u= w[31]2^{12}+w[7]2^{11}
++w[30:25]2^5+w[11:8]2.
+```
+
+```math
+i=\operatorname{sx}_{13}(u).
+```
+
+Untuk kata di atas, $u=8176$. Hasil $8176-8192=-16$.
+
+##### Contoh J dan U
+
+JAL x1,28 dikodekan sebagai 0x01c000ef. Untuk J, rumus menyusun immediate:
+
+```math
+u=w[31]2^{20}+w[19:12]2^{12}
++w[20]2^{11}+w[30:21]2.
+```
+
+Hasilnya $i=\operatorname{sx}_{21}(u)=28$.
+
+Pada LUI, misalnya bidang atas 0x12345, hasil register RV32I ialah 0x12345000. Bit rendah bukan immediate bebas.
+
+##### Legal tidak sama dengan dikenali formatnya
+
+Opcode dan funct3 bisa membuat pola terlihat seperti ADD, tetapi funct7 yang berbeda menentukan instruksi lain atau pola yang tidak legal untuk subset kita.
+
+Contoh: opcode 0x33, funct3 = 0, funct7 = 0 berarti ADD; funct7 = 0x20 berarti SUB; funct7 = 1 berarti MUL jika ekstensi M tersedia.
+
+Decoder harus memeriksa semua bidang yang relevan. Untuk encoding reserved, spesifikasi versi ini membiarkan perilaku bergantung platform dalam batas yang ditentukan. Model pembelajaran dapat menolak pola tak didukung, tetapi jangan menyatakan setiap pola reserved pada seluruh implementasi pasti menghasilkan trap yang sama.
+
+#### TCA07.05 — Arithmetic, logical dan compare instructions
+
+Operasi aritmetika dan logika register RV32I bekerja pada 32 bit. ADD dan SUB memberikan residu modulo $2^{32}$. Tidak ada trap overflow aritmetika untuk ADD/SUB.
+
+Contoh: x6 berisi 0xffffffff dan x7 berisi 1. ADD menghasilkan 0.
+
+```math
+(2^{32}-1+1)\bmod 2^{32}=0.
+```
+
+AND, OR dan XOR membuat operasi per bit. Misalnya 0x3c dan 0x0f menghasilkan AND 0x0c, OR 0x3f, XOR 0x33.
+
+Shift register SLL, SRL, SRA menggunakan lima bit rendah register jumlah pergeseran. Shift immediate RV32I menggunakan shamt lima bit. SRL mengisi bit atas dengan nol; SRA memperbanyak bit tanda. SLL membuang bit yang keluar dari lebar.
+
+Jika 0xfffffff8 digeser kanan dua, SRL menghasilkan 0x3ffffffe; SRA menghasilkan 0xfffffffe.
+
+Compare (*comparare*, dibandingkan) SLT menghasilkan 1 atau 0 berdasarkan interpretasi bertanda. SLTU memakai interpretasi tak bertanda.
+
+Misalnya x6 = 0xffffffff, x7 = 1:
+
+```math
+-1<1,\qquad 2^{32}-1>1.
+```
+
+SLT menghasilkan 1, SLTU menghasilkan 0. SLTIU tetap memperluas tanda immediate sebelum membandingkan sebagai unsigned.
+
+ADDI, ANDI, ORI, XORI, SLTI, SLTIU menggunakan immediate sign-extended. XORI dengan -1 melakukan komplemen seluruh pola. LUI meletakkan immediate U; AUIPC menambahkan immediate U ke PC instruksi sekarang. Keduanya berguna ketika konstanta atau alamat melebihi rentang 12 bit.
+
+Jangan memindahkan aturan ini langsung ke bahasa C. Bahasa mempunyai aturan promosi dan representabilitas yang berbeda.
+
+
+#### Latihan bertingkat
+
+**L1.** Apakah perbedaan ISA dan mikroarsitektur?
+
+**L2.** Dua CPU menyelesaikan ADD dalam 1 dan 4 siklus. Apakah ini membuktikan ISA berbeda?
+
+**L3.** Apakah konvensi register argumen merupakan opcode?
+
+**L4.** Mengapa satu pengukuran latensi tidak membuktikan aturan ISA?
+
+**L5.** Bisakah program tersimpan menggunakan jalur baca instruksi dan data terpisah?
+
+**L6.** Apakah RISC memastikan CPI tepat 1?
+
+**L7.** Berapa bit pemilih untuk 32 register?
+
+**L8.** Berapa banyak bit penyimpanan register integer yang dapat ditulis RV32I secara abstrak?
+
+**L9.** PC 240, ADD selesai tanpa trap. Berapa PC?
+
+**L10.** Apakah 0xffffffff mesti berarti bilangan negatif?
+
+**L11.** ADD x0,x3,x4 dengan 8 dan 9. Berapa x0?
+
+**L12.** Apakah LW x0 dapat dihilangkan secara umum?
+
+**L13.** Sebutkan posisi opcode, rd dan rs1 pada R.
+
+**L14.** Mengapa store tidak punya rd pada format S?
+
+**L15.** Apa yang disimpan pada bidang 11:7 untuk format S?
+
+**L16.** Apakah nilai immediate bit 0 dari B berasal dari bit 7 instruksi?
+
+**L17.** Apa yang terjadi pada 12 bit rendah immediate U?
+
+**L18.** Mengapa decode ADDI berbeda dari SLLI?
+
+**L19.** Encode ADD x3,x4,x5.
+
+**L20.** Decode rd dari 0x007302b3.
+
+**L21.** Decode dua sumber dari 0x007302b3.
+
+**L22.** Tulis byte little-endian kata 0x005201b3.
+
+**L23.** Encode ADDI x1,x0,17.
+
+**L24.** Interpretasi signed immediate I 0x800.
+
+**L25.** Interpretasi signed immediate I 0x7ff.
+
+**L26.** Apakah +2048 bisa direct ADDI?
+
+**L27.** Apakah displacement B -4096 terwakili?
+
+**L28.** Apakah displacement B 4095 terwakili?
+
+**L29.** Apakah displacement J +1048576 terwakili?
+
+**L30.** Decode immediate S pada 0xfe942623.
+
+**L31.** Decode immediate B pada 0xfe7308e3.
+
+**L32.** Decode immediate J pada 0x01c000ef.
+
+**L33.** Hitung LUI x8,0xabcde.
+
+**L34.** Apa arti funct7=1, funct3=0, opcode=0x33?
+
+**L35.** ADD 0xfffffffe dan 3.
+
+**L36.** SUB 0 dan 1.
+
+**L37.** XOR 0x55 dan 0x0f.
+
+**L38.** AND 0x55 dan 0x0f.
+
+**L39.** SRA 0xfffffff8 dengan jumlah 1.
+
+**L40.** SLTU 0xffffffff,0x00000002.
+
+#### Evaluasi mandiri
+
+Kerjakan tanpa membaca kunci. Setiap jawaban bernilai 4: dua poin untuk metode dan dua untuk hasil. Target minimal 32/40. Ulangi topik encoding jika ada kesalahan posisi bit.
+
+**E1.** Jelaskan batas tiga lapis ISA, mikroarsitektur, ABI untuk fungsi.
+
+**E2.** Jika x0 tiba-tiba menjadi 9 setelah ADD x0,x1,x2, apa statusnya?
+
+**E3.** Encode SUB x5,x6,x7 dan bandingkan ADD.
+
+**E4.** Encode ADDI x5,x6,-1.
+
+**E5.** Decode 0xff430293.
+
+**E6.** B offset +2 dari PC 100. Legal encoding? Legal target bila diambil RV32I dasar?
+
+**E7.** Berapa hasil AUIPC x4,1 ketika PC 0x100?
+
+**E8.** SLTIU x5,x0,-1, hitung hasil.
+
+**E9.** Register shift count=35, SLL 1. Berapa hasil?
+
+**E10.** Apakah menerima format R saja cukup untuk validasi instruksi?
+
+#### Kunci dan pembahasan
+
+**L1.** ISA menetapkan perilaku terlihat program; mikroarsitektur merealisasikannya.
+
+**L2.** Tidak; latensi bukan bagian dari kontrak ADD RV32I.
+
+**L3.** Bukan. Itu ABI yang menggunakan register yang disediakan ISA.
+
+**L4.** Pengukuran mengamati satu implementasi; spesifikasi mendefinisikan kontrak.
+
+**L5.** Ya. Lokasi logis program dan organisasi port fisik berbeda.
+
+**L6.** Tidak; CPI merupakan properti implementasi dan beban.
+
+**L7.** 5, sebab 2 pangkat 5 adalah 32.
+
+**L8.** 31 × 32 = 992; x0 adalah konstanta.
+
+**L9.** 244, karena instruksi dasar empat byte.
+
+**L10.** Tidak; interpretasi unsigned adalah 4294967295.
+
+**L11.** Tetap nol. Hasil 17 dibuang.
+
+**L12.** Tidak. Access fault dan efek perangkat masih mungkin.
+
+**L13.** 6:0, 11:7 dan 19:15.
+
+**L14.** Store menulis memori, bukan register tujuan.
+
+**L15.** Lima bit rendah immediate, bukan rd.
+
+**L16.** Tidak. imm[0] nol; bit 7 adalah imm[11].
+
+**L17.** Semua nol.
+
+**L18.** SLLI memerlukan validasi encoding shift dan shamt, bukan signed immediate aritmetika biasa.
+
+**L19.** 0x005201b3: rs2=5, rs1=4, rd=3, funct3/7=0, opcode 0x33.
+
+**L20.** 5, ekstraksi bit 11:7.
+
+**L21.** rs1=6 dan rs2=7.
+
+**L22.** b3, 01, 52, 00.
+
+**L23.** 0x01100093: imm=17, rs1=0, rd=1.
+
+**L24.** -2048, sebab 2048-4096.
+
+**L25.** 2047, bit tanda nol.
+
+**L26.** Tidak; maksimum 2047.
+
+**L27.** Ya, immediate bertanda 13 bit dengan bit nol tetap.
+
+**L28.** Tidak, jumlah itu ganjil.
+
+**L29.** Tidak; maksimum genap 1048574.
+
+**L30.** Bit atas 127, bawah 12; 4076−4096 = −20.
+
+**L31.** 8176−8192=−16.
+
+**L32.** 28; bit 0, bit 11, bit tanda dan bagian atas nol.
+
+**L33.** x8=0xabcde000, bit 31 tetap satu.
+
+**L34.** MUL dengan M; tanpa M bukan instruksi ADD.
+
+**L35.** 1, modulo 2^32.
+
+**L36.** 0xffffffff, residu -1.
+
+**L37.** 0x5a.
+
+**L38.** 0x05.
+
+**L39.** 0xfffffffc, interpretasi -4.
+
+**L40.** 0 karena tak bertanda lhs lebih besar.
+
+**E1.** ISA menyediakan instruksi transfer dan register; mikroarsitektur mengeksekusi; ABI menetapkan register argumen dan alamat kembali.
+
+**E2.** Pelanggaran kontrak ISA; tidak terkait ABI.
+
+**E3.** 0x407302b3, berbeda funct7 0x20 yang memberi bit 30 satu.
+
+**E4.** 0xfff30293, immediate 0xfff.
+
+**E5.** ADDI x5,x6,-12; 0xff4=4084, dikurangi 4096.
+
+**E6.** Encoding legal; target 102 tidak selaras 4, pengecualian jika diambil.
+
+**E7.** 0x1100, yaitu 0x100+0x1000.
+
+**E8.** 1. Immediate -1 menjadi 0xffffffff sebelum dibandingkan tak bertanda.
+
+**E9.** 8; lima bit rendah 35 sama dengan 3.
+
+**E10.** Tidak. Harus memeriksa opcode, funct3, funct7 dan ekstensi yang didukung; setiap operasi mempunyai syarat.
+
+#### Kredit dan batas sumber
+
+- K19, [RISC-V Unprivileged ISA, edisi 20240411, RV32I v2.1](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), §§1.1–1.4, §1.5 untuk alignment; bidang/semantik adalah kontrak sumber, contoh dan soal dikembangkan secara mandiri.
+- K29, [MIT 6.004 Spring 2017, 9.1 Designing an Instruction Set](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c9/c9s1/) dan [13.1 Building the Beta](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s1/), model instruksi, file register dan pemisahan datapath/control. Beta bukan encoding RV32I.
+- K30, [Nand2Tetris Project 4](https://www.nand2tetris.org/project04) dan [Project 5](https://www.nand2tetris.org/project05), perbedaan representasi dan implementasi Hack.
+
+Audit numerik bab ini dilakukan pada model JavaScript operasi bit 32-bit: semua immediate I/S bertanda 12 bit, semua offset B genap, semua offset J genap melalui encode/decode balik, total 1.060.864 pemeriksaan. Bukan pengujian prosesor atau assembler RISC-V.
+
+### Bab 7.1 B — Memori, kendali program dan batas kontrak
+
+Kita telah mengenal posisi bit kode instruksi RV32I. Sekarang kita mengikuti perilakunya terhadap memori dan alur program, serta membedakan aturan ISA dari aturan pemanggilan fungsi.
+
+#### TCA07.06 — Load/store, byte addressing dan alignment
+
+*Load* berarti memuat, dan *store* berarti menyimpan. Pada RV32I, instruksi aritmetika tidak membaca operand langsung dari alamat data memori. Kita harus memuat operand ke register, menghitungnya, lalu menyimpan hasil bila perlu.
+
+Alamat efektif menyatakan lokasi byte:
+
+```math
+a=(R[rs1]+\operatorname{sx}_{12}(i))\bmod 2^{32}.
+```
+
+Misalkan x8 = 1000. Instruksi LW x5,12(x8) membaca empat byte mulai alamat 1012. Angka 12 adalah byte displacement, bukan indeks word.
+
+Misalkan memori mempunyai byte berikut, diurutkan dari alamat rendah:
+
+| Alamat | Byte heksadesimal |
+| --- | --- |
+| 1012 | 80 |
+| 1013 | 34 |
+| 1014 | ab |
+| 1015 | 12 |
+
+Pada data little-endian, byte pertama menentukan delapan bit rendah hasil.
+
+```math
+v=128+52\cdot 2^8+171\cdot 2^{16}+18\cdot 2^{24}.
+```
+
+Hasil LW ialah 0x12ab3480.
+
+LB x5,12(x8) hanya memuat byte 0x80 dan memperluas tanda sehingga x5 = 0xffffff80. LBU memuat byte identik tetapi mengisi bit atas dengan nol, menjadi 0x00000080. LH dan LHU bekerja serupa untuk 16 bit. LH pada alamat 1012 memuat halfword 0x3480, yang bertanda positif.
+
+SW menyimpan empat byte rendah register; SH dua, SB satu. Dengan x9 = 0xabcd1234, SB x9,0(x8) menulis 0x34 pada 1000, tidak menulis alamat 1001.
+
+*Alignment* berarti keselarasan alamat dengan batas ukuran akses. Untuk akses s byte, alignment alami memenuhi:
+
+```math
+a\bmod s=0.
+```
+
+Akses word ke 1012 memenuhi syarat karena 1012 habis dibagi empat. Ke 1013 tidak.
+
+RV32I versi ini tidak mengharuskan semua lingkungan menangani misaligned load/store dengan cara identik. Execution Environment Interface (EEI) menentukan kebijakan yang tersedia: mungkin selesai, mungkin trap atau access fault. Bahkan akses selaras tetap dapat gagal karena izin atau pemetaan alamat.
+
+Akses alami selaras memiliki jaminan atomisitas menurut kontrak akses dasar; akses misaligned tidak memperoleh jaminan yang sama. Atomisitas sebuah akses bukan jaminan rangkaian load-add-store bebas perlombaan antarthread.
+
+Endianness data juga ditetapkan EEI. Bila data big-endian pada contoh ini, nilai word adalah 0x8034ab12. Byte mandiri tidak berubah. Encoding instruksi berupa parcel sendiri mengikuti aturan urutan instruksi spesifikasi, sehingga jangan menyimpulkan endianness instruksi dari data EEI.
+
+#### TCA07.07 — Branch, JAL/JALR dan control flow
+
+*Branch* berarti cabang. Ada dua kemungkinan alamat berikutnya pada cabang bersyarat. *Jump* adalah perpindahan tanpa syarat berdasarkan target.
+
+BEQ membandingkan kesamaan pola register. BNE memeriksa ketidaksamaan. BLT/BGE memakai signed; BLTU/BGEU memakai unsigned.
+
+Bila cabang diambil, target relatif terhadap PC instruksi cabang, bukan PC+4:
+
+```math
+PC'=\begin{cases}
+PC+i_B,&\text{syarat benar},\\
+PC+4,&\text{syarat salah}.
+\end{cases}
+```
+
+Aritmetika alamat menggunakan lebar 32 bit. Pada contoh PC = 120 dan offset -16, branch true menuju 104. Branch false menuju 124.
+
+Apakah target yang tidak selaras selalu menyebabkan pengecualian cabang? Tidak. Pada ISA dasar, syarat harus benar agar misaligned target diperiksa dalam konteks cabang diambil.
+
+JAL (*jump and link*) menyimpan alamat kembali sekaligus melompat.
+
+```math
+R'[rd]=PC+4,\qquad PC'=PC+i_J.
+```
+
+Jika rd = x0, penyimpanan link dibuang. JAL x1,28 dari PC 100 menyebabkan x1 = 104 dan PC = 128.
+
+JALR memakai nilai register sumber sebagai basis. Setelah penjumlahan immediate, bit rendah dihapus:
+
+```math
+t=(R[rs1]+i_I)\bmod 2^{32},\qquad
+PC'=2\left\lfloor\frac{t}{2}\right\rfloor.
+```
+
+Misal x6 = 121 dan immediate 4. Jumlah 125, penghapusan bit 0 menghasilkan 124. Pada RV32I dasar target tersebut selaras empat byte.
+
+Jika rd sama dengan rs1, target tetap dihitung dari nilai sumber lama. Penulisan link terjadi sebagai hasil langkah. Jangan memakai nilai link sebagai basis target.
+
+Instruksi jump tidak memiliki delay slot terlihat ISA. Jika target valid alignment tetapi fetch di sana mengalami access fault, kesalahan fetch dilaporkan pada instruksi target; jika target misaligned pada jump dasar, pengecualian terkait instruksi jump.
+
+##### Contoh loop
+
+Program berikut dimulai pada PC = 100. Setiap instruksi empat byte. Nilai x5 awal 0, x6 awal 3.
+
+```asm
+add  x5,x5,x6      # 100
+addi x6,x6,-1      # 104
+bne  x6,x0,-8      # 108
+addi x7,x5,0       # 112
+```
+
+Putaran pertama x5 = 3, x6 = 2. BNE true menuju 100.
+
+Putaran kedua x5 = 5, x6 = 1. Putaran ketiga x5 = 6, x6 = 0. BNE false, menuju 112 lalu x7 = 6.
+
+Perhatikan bahwa target cabang adalah 108−8 = 100. Jika seseorang menghitung relatif dari PC+4, ia salah menuju 104.
+
+#### TCA07.08 — Pseudoinstruction, assembler dan ABI boundary
+
+Assembler menerjemahkan bahasa assembly ke representasi mesin. Kata *assemble* berasal dari bahasa Prancis lama *assembler*, mengumpulkan.
+
+Pseudoinstruction adalah bentuk mnemonic praktis yang diterjemahkan oleh assembler menjadi satu atau beberapa instruksi nyata. Awalan *pseudo-* dari Yunani *pseudes* berarti semu.
+
+Contoh dalam RV32I:
+
+| Bentuk praktis | Salah satu ekspansi dasar |
+| --- | --- |
+| nop | addi x0,x0,0 |
+| mv x5,x6 | addi x5,x6,0 |
+| ret | jalr x0,0(x1) |
+| j target | jal x0,target |
+| not x5,x6 | xori x5,x6,-1 |
+
+Ekspansi bisa berbeda dalam konteks ekstensi, assembler, atau relaxation linker. Mnemonic bukan jaminan jumlah kata biner tertentu.
+
+##### Menyusun konstanta 32 bit
+
+Misalkan kita ingin memuat 0x12345abc dengan LUI dan ADDI.
+
+Bagian rendah 0xabc memiliki bit tanda 1. Interpretasi sebagai signed immediate 12 bit ialah:
+
+```math
+2748-4096=-1348.
+```
+
+Agar hasil penjumlahan benar, bagian atas perlu ditambah satu.
+
+```asm
+lui  x5,0x12346
+addi x5,x5,-1348
+```
+
+Hasil 0x12346000 - 0x544 = 0x12345abc. Ini salah satu alasan pseudo li tidak selalu satu instruksi.
+
+##### Kesepakatan pemanggilan fungsi
+
+Gunakan RISC-V ELF psABI v1.0 (tag 74936a9). Pada konvensi integer standar:
+
+- x1 (ra) menyimpan link pemanggilan.
+- x2 (sp) adalah stack pointer.
+- x10–x17 (a0–a7) membawa argumen integer; a0/a1 juga digunakan untuk hasil sesuai tipe.
+- x5–x7 dan x28–x31 (t0–t6) adalah register sementara yang tidak wajib dipertahankan oleh callee.
+- x8–x9 dan x18–x27 (s0–s11) harus dikembalikan ke nilai masuk oleh callee bila diubah.
+- gp dan tp memiliki peran khusus; jangan digunakan sesuka hati.
+
+Stack adalah tumpukan penyimpanan; pada ABI standar ini ia tumbuh ke alamat lebih kecil. sp harus tetap selaras 16 byte. ABI khusus seperti ILP32E memiliki ketentuan berbeda.
+
+Contoh berikut adalah fungsi leaf (tidak memanggil fungsi lain), menerima dua integer sebesar satu register melalui a0/a1, mengembalikan penjumlahan modulo 32 bit melalui a0:
+
+```asm
+add  a0,a0,a1
+ret
+```
+
+Dengan argumen 4,7, nilai kembali 11. Bila fungsi memanggil fungsi lain dan masih membutuhkan ra sebelumnya, ia harus menyimpan link tersebut dengan tepat.
+
+Aturan ini bukan batas hardware: JAL x12,offset tetap valid. Tetapi memakai x12 sebagai link tidak otomatis mengikuti ABI standar.
+
+System-call interface bukan otomatis sama dengan calling convention fungsi. Nomor layanan ECALL dan register argumen layanan ditetapkan lingkungan.
+
+#### TCA07.09 — RV64, M dan ekstensi opsional
+
+RV64I memperlebar register ke 64 bit. Instruksi dasar masih memakai encoding 32 bit, bukan 64 bit hanya karena register lebih lebar.
+
+Operasi sufiks W, seperti ADDW, mengambil 32 bit rendah operand, menghitung residu 32 bit, lalu memperluas tanda hasil menjadi 64 bit.
+
+Contoh ADDW terhadap 0x000000007fffffff dan 1 menghasilkan:
+
+```math
+0x7fffffff+1=0x80000000.
+```
+
+Interpretasi bit tanda 32 bit menyebabkan hasil register 0xffffffff80000000.
+
+Pada RV64I, LW memperluas tanda 32 bit ke 64, LWU memperluas nol. LD memuat 64 bit dan SD menyimpan 64 bit. Shift penuh RV64 memakai enam bit jumlah pergeseran; shift W memakai lima bit.
+
+M adalah ekstensi perkalian dan pembagian integer. MUL memberikan XLEN bit rendah hasil. MULH, MULHU dan MULHSU memberikan XLEN bit tinggi dengan interpretasi signed-signed, unsigned-unsigned dan signed-unsigned.
+
+Pada RV32M, perkalian $-3\cdot 5=-15$ menghasilkan produk 64 bit 0xfffffffffffffff1. MUL memberi 0xfffffff1, MULH memberi 0xffffffff.
+
+DIV dan REM bertanda memakai pembulatan menuju nol. Misalnya:
+
+```math
+-17=(-3)\cdot5+(-2).
+```
+
+DIV -17,5 menghasilkan -3 dan REM -2.
+
+Pembagian nol pada M tidak menghasilkan trap aritmetika: quotient seluruh bit satu; remainder sama dengan dividend. Pembagian nilai bertanda terkecil dengan -1 menghasilkan quotient nilai minimum dan remainder nol.
+
+Zmmul hanya mencakup perkalian; M mencakup Zmmul. Tidak semua prosesor berlabel RV32I mendukung MUL atau DIV.
+
+Ekstensi C menyediakan encoding terkompresi; A menyediakan operasi atomik; F/D operasi floating-point; V operasi vektor. Ini contoh ekstensi terpisah, masing-masing memiliki versi dan syarat. Penyebutan nama tidak mengklaim audit seluruh extension tersebut.
+
+#### TCA07.10 — Kontrak trap, FENCE dan batas execution environment
+
+Trap ialah perpindahan kendali ke lingkungan penanganan peristiwa. *Exception* biasanya merupakan peristiwa terkait instruksi yang sedang berjalan; *interrupt* merupakan peristiwa asinkron dari sumber lain. Detail berbeda sesuai arsitektur dan privilege.
+
+Dalam RV32I, ECALL meminta layanan EEI, EBREAK meminta penanganan debug/lingkungan. Keduanya tidak memberikan nomor layanan universal atau mekanisme UI. Pengaturan privilege dan trap handler berada di luar definisi inti bab ini.
+
+Misaligned branch, ilegal instruksi yang benar-benar ditetapkan ilegal, dan gagal akses merupakan contoh pengecualian yang mungkin. Jangan menyamakan unsupported instruction pada emulator subset dengan klaim ilegal universal untuk semua ekstensi.
+
+*Fence* secara harfiah berarti pagar. FENCE menyediakan kendala pengurutan observasi operasi memori atau I/O antara predecessor dan successor. Ia bukan berarti flush semua cache, menyelesaikan semua perangkat eksternal, atau memberi mutual exclusion.
+
+Misalnya kita memilih FENCE w,r untuk mengurutkan penulisan sebelum pembacaan berikutnya menurut kontrak pengamatan memori. FENCE rw,rw memberi kendala lebih luas pada read/write memori. Ordering I/O menggunakan I dan O apabila EEI mengklasifikasikan akses tersebut demikian.
+
+FENCE biasa tidak menggantikan mekanisme sinkronisasi fetch instruksi. FENCE.I adalah bagian ekstensi Zifencei, dengan cakupan yang berbeda. Koherensi antarahart dan memory ordering dibahas lebih lanjut pada domain ini.
+
+HINT merupakan encoding yang dapat membawa saran optimasi. Implementasi boleh mengabaikan petunjuknya sesuai kontrak. ADD yang membuang hasil ke x0 dapat menjadi encoding hint, tetapi LW ke x0 tidak menjadi hint tanpa efek.
+
+Epistemologi: untuk menyimpulkan program portabel, diperlukan ISA yang cocok, ABI yang cocok, dan EEI yang menyediakan akses serta layanan yang diperlukan. Mengetahui register 32 bit saja tidak cukup.
+
+
+#### Latihan bertingkat
+
+**L1.** x8=200. Hitung alamat LW x5,-12(x8).
+
+**L2.** Word little-endian byte 78,56,34,12. Berapa nilainya?
+
+**L3.** Word big-endian byte yang sama?
+
+**L4.** LB membaca 0xf2. Berapa pola RV32?
+
+**L5.** LBU membaca 0xf2.
+
+**L6.** LH little-endian membaca 00,80.
+
+**L7.** LHU little-endian membaca 00,80.
+
+**L8.** SH dari register 0x1234abcd. Tuliskan dua byte little-endian.
+
+**L9.** Apakah alamat 18 selaras halfword?
+
+**L10.** Apakah alamat 18 selaras word?
+
+**L11.** Apakah word aligned pasti bebas access fault?
+
+**L12.** Mengapa load ke x0 tetap dilaksanakan?
+
+**L13.** PC=300, BEQ true offset +12.
+
+**L14.** PC=300, BEQ false offset +12.
+
+**L15.** PC=300, BNE false offset -14. Trap misalignment target?
+
+**L16.** PC=300, BNE true offset -14.
+
+**L17.** x10=0xffffffff, x11=2. BLT true?
+
+**L18.** Untuk operand sama BLTU true?
+
+**L19.** JAL x1,-8 dari PC 300.
+
+**L20.** JAL x0,16 dari PC 300.
+
+**L21.** JALR x1,1(x6), x6=302, PC=100.
+
+**L22.** JALR x1,1(x6), x6=303, PC=100.
+
+**L23.** JALR x6,4(x6), x6=100, PC=200.
+
+**L24.** Terjemahkan mv x7,x8 ke instruksi dasar.
+
+**L25.** Terjemahkan not x7,x8.
+
+**L26.** Terjemahkan ret.
+
+**L27.** Apakah li selalu sebuah instruksi native?
+
+**L28.** Susun 0x00123800 melalui LUI dan ADDI.
+
+**L29.** Register untuk argumen integer pertama ABI standar?
+
+**L30.** Callee mengubah s3. Tanggung jawabnya?
+
+**L31.** Caller ingin mempertahankan nilai t0 melintasi panggilan. Siapa menjaga?
+
+**L32.** sp=0x1000, alokasi 24 byte langsung menghasilkan sp berapa? Selaras?
+
+**L33.** RV64 ADDW 0xffffffff dan 1.
+
+**L34.** RV64 LW membaca 0x87654321.
+
+**L35.** RV64 LWU nilai sama.
+
+**L36.** RV32M MUL -1 dan 2.
+
+**L37.** RV32M MULHU 0xffffffff dan 2.
+
+**L38.** RV32M DIV 13,0 dan REM 13,0.
+
+**L39.** Zmmul mencakup DIV?
+
+**L40.** Apakah FENCE w,r merupakan lock?
+
+#### Evaluasi mandiri
+
+Setiap soal 4 poin: metode 2, hasil 2. Target minimal 32/40. Jangan lanjut ke implementasi jika masih mencampur alignment, target cabang dan link.
+
+**E1.** Memori little-endian mulai 40 berisi 01,02,ff,80. LH x5,2(x8), x8=40; hasil dan alignment?
+
+**E2.** Simpan SW dari 0xabcde123 ke alamat 100. Apa empat byte?
+
+**E3.** Loop 100: ADDI x5,x5,-1;104: BNE x5,x0,-4;108: NOP. x5 awal3. Berapa instruksi sebelum PC108?
+
+**E4.** JALR x1,0(x1) dengan x1 awal 0x200, PC 0x100. Hitung.
+
+**E5.** Encode JALR x0,0(x1), kata 32 bit.
+
+**E6.** Rakit konstanta 0x71234fed melalui LUI/ADDI.
+
+**E7.** Fungsi non-leaf menggunakan s0 dan ra. Apa yang harus dipertahankan?
+
+**E8.** Bandingkan ADD RV64 dan ADDW dari 0x000000007fffffff+1.
+
+**E9.** RV32M DIV minimum −1 dan REM minimum −1. Jelaskan batas.
+
+**E10.** Program meminta layanan ECALL dan menganggap nomor layanan universal, serta memakai FENCE untuk lock. Dua kesalahan?
+
+#### Kunci dan pembahasan
+
+**L1.** 188, karena offset signed −12.
+
+**L2.** 0x12345678.
+
+**L3.** 0x78563412.
+
+**L4.** 0xfffffff2, sign extension.
+
+**L5.** 0x000000f2.
+
+**L6.** 0xffff8000, karena 0x8000 bertanda negatif.
+
+**L7.** 0x00008000.
+
+**L8.** cd, ab; hanya 16 bit rendah.
+
+**L9.** Ya, 18 habis dibagi dua.
+
+**L10.** Tidak, residu dua.
+
+**L11.** Tidak, belum tentu alamat dapat diakses.
+
+**L12.** Efek akses, termasuk pengecualian, tetap harus terjadi.
+
+**L13.** 312.
+
+**L14.** 304.
+
+**L15.** Tidak dari target cabang karena tidak diambil.
+
+**L16.** Target 286 tidak selaras empat; exception RV32I dasar.
+
+**L17.** Ya, −1<2.
+
+**L18.** Tidak, 4294967295>2.
+
+**L19.** x1=304, PC=292.
+
+**L20.** x0 tetap 0, PC=316.
+
+**L21.** Jumlah303, clear bit0 menjadi302; target tidak selaras 4 pada RV32I dasar, trap.
+
+**L22.** Target304, link104.
+
+**L23.** Target104 menurut nilai lama, x6=204 sesudahnya.
+
+**L24.** addi x7,x8,0.
+
+**L25.** xori x7,x8,-1.
+
+**L26.** jalr x0,0(x1).
+
+**L27.** Tidak, ekspansi bergantung konstanta dan konteks.
+
+**L28.** lui x5,0x124 lalu addi x5,x5,-2048.
+
+**L29.** a0 (x10).
+
+**L30.** Mengembalikan nilai masuk s3 sebelum kembali.
+
+**L31.** Caller; t0 tidak termasuk callee-saved.
+
+**L32.** 0x0fe8, tidak selaras 16; untuk ABI standar perlu ukuran frame sesuai alignment.
+
+**L33.** 0, hasil 32 bit wrap lalu sign extend.
+
+**L34.** 0xffffffff87654321.
+
+**L35.** 0x0000000087654321.
+
+**L36.** 0xfffffffe.
+
+**L37.** 1, upper 32 dari produk 0x00000001fffffffe.
+
+**L38.** Quotient 0xffffffff, remainder 13.
+
+**L39.** Tidak, hanya kelompok perkalian.
+
+**L40.** Tidak; hanya mengatur observasi kelompok operasi, bukan eksklusi mutual.
+
+**E1.** Alamat42 selaras dua; halfword 0x80ff, sign extension 0xffff80ff.
+
+**E2.** 23,e1,cd,ab pada little-endian.
+
+**E3.** Enam: tiga ADDI dan tiga BNE, dua BNE diambil.
+
+**E4.** Target 0x200 dari nilai lama; link 0x104 menggantikan x1.
+
+**E5.** 0x00008067.
+
+**E6.** lui x5,0x71235; addi x5,x5,-19. 0xfed=4077→−19.
+
+**E7.** Nilai masuk s0 wajib dikembalikan; link ra masuk perlu disimpan sebelum call kedua bila masih digunakan untuk kembali; sp tetap selaras.
+
+**E8.** ADD: 0x0000000080000000; ADDW: 0xffffffff80000000.
+
+**E9.** Dividend −2147483648, divisor −1: quotient tetap −2147483648 karena overflow kontrak M, remainder 0.
+
+**E10.** Layanan ditentukan EEI, bukan opcode; FENCE menetapkan ordering, bukan atomisitas transaksi atau mutual exclusion.
+
+#### Kredit dan batas sumber
+
+- K19, [RISC-V Unprivileged ISA 20240411, RV32I §§1.5–1.9](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), [RV64I §§3.1–3.3](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv64.html), [M v2.0 dan Zmmul v1.0 §§12.1–12.3](https://docs.riscv.org/reference/isa/v20240411/unpriv/m-st-ext.html). Rujukan dipakai untuk semantik dan batas ISA; contoh dibuat sendiri.
+- K31, [RISC-V ELF psABI v1.0, tag 74936a9, register dan integer calling convention](https://github.com/riscv-non-isa/riscv-elf-psabi-doc/blob/v1.0/riscv-cc.adoc). Dipilih versi ratified yang dipin, bukan naskah prerelease yang bergerak; ABI khusus sistem tidak tercakup penuh.
+- K30, [Nand2Tetris Project 4](https://www.nand2tetris.org/project04) sebagai pembanding proses assembly; sintaks Hack tidak digunakan sebagai sintaks RISC-V.
+
+Audit contoh dan kasus representasi: 269.064 pemeriksaan nontrivial JavaScript, termasuk seluruh 65.536 halfword, seluruh 256 byte, konstruksi lima konstanta 32 bit dan kasus target/hasil. Ini bukan eksekusi RISC-V maupun pengujian ABI.
+
+### Bab 8.1 A — Dari kontrak instruksi menuju datapath
+
+Sebuah instruksi bukan rangkaian fisik. Ia merupakan permintaan yang harus diterjemahkan menjadi pemilihan register, operasi ALU, akses memori, dan perubahan keadaan.
+
+Dalam bab ini kita merancang model RV32I sebagian, dengan ADD, SUB, ADDI, LW, SW, BEQ, BNE, JAL dan JALR. Model tidak mengimplementasikan seluruh RV32I. Kita memilih subset kecil agar setiap jalur dapat diperiksa.
+
+#### TCA08.01 — Siklus fetch-decode-execute dan state arsitektural
+
+*Fetch* berarti mengambil; *decode* membaca kembali kode; *execute* melaksanakan. Ketiganya membantu menjelaskan tahapan logis sebuah instruksi.
+
+Keadaan arsitektural model kita terdiri dari PC, register integer R dan memori data M. PC adalah alamat byte. Program instruksi disediakan melalui memori instruksi terpisah yang tetap dalam latihan ini.
+
+Secara matematis, satu instruksi menentukan fungsi transisi sebagian:
+
+```math
+S=(PC,R,M),\qquad S'=F(S,w).
+```
+
+w adalah kata instruksi pada alamat PC. Fungsi sebagian berarti tidak semua pasangan keadaan dan instruksi mempunyai hasil normal; misalnya alamat data yang tidak valid memerlukan penanganan kegagalan.
+
+Urutan logis langkahnya:
+
+1. **Fetch:** baca kata instruksi dari alamat PC yang lama.
+2. **Decode:** ambil opcode dan bidang lain; tentukan jenis operasi dan immediate.
+3. **Read:** baca register sumber dari keadaan lama.
+4. **Execute:** hitung hasil ALU, alamat efektif atau target PC.
+5. **Memory:** baca data atau siapkan penulisan data jika instruksi memerlukannya.
+6. **Writeback dan commit:** tulis hasil yang sah, perbarui PC, dan jaga x0 nol.
+
+Urutan ini tidak menyatakan bahwa enam tahapan harus berarti enam siklus. Model single-cycle melaksanakan jalur logis antara dua tepi clock. Model multi-cycle menggunakan beberapa tepi clock. Pipeline dapat membuat beberapa instruksi berada di tahapan berbeda secara bersamaan.
+
+Contoh ADD x5,x5,x6, dengan x5 awal 10, x6 awal 7 dan PC awal 100:
+
+```math
+R'[5]=(10+7)\bmod 2^{32}=17,\qquad PC'=104.
+```
+
+Register x5 dipakai sebagai sumber dan tujuan. Pembacaan menggunakan nilai lama 10. Tidak boleh muncul ketergantungan melingkar dengan nilai hasil yang belum disimpan.
+
+*State* adalah keadaan yang cukup untuk menentukan perkembangan model berikutnya bila input diketahui. Ini bukan klaim bahwa cache, antrian internal dan register mikroarsitektur tidak ada. Yang dibedakan ialah keadaan terlihat ISA versus keadaan internal implementasi.
+
+Epistemologi: kita dapat membuktikan kesesuaian model dengan instruksi subset berdasarkan fungsi transisi dan aturan tiap instruksi. Namun gambar blok yang tampak masuk akal bukan bukti rangkaian fisik memenuhi setup, hold, atau perilaku setiap instruksi.
+
+#### TCA08.02 — Datapath register file, immediate dan ALU
+
+*Datapath* menggabungkan data dan path, yaitu jalur yang membawa serta mengolah data. *Register file* adalah kumpulan register dengan port pembacaan dan penulisan. *Port* melalui bahasa Latin *porta* berarti gerbang.
+
+Model kita memiliki dua port baca register dan satu port tulis. Dua instruksi berbeda belum dapat menulis dua register sekaligus hanya karena ada dua port baca.
+
+Masing-masing port baca mempunyai pemilih lima bit. Port tulis memiliki pemilih lima bit, data 32 bit, dan sinyal enable.
+
+Contoh register awal:
+
+| Register | Nilai |
+| --- | --- |
+| x0 | 0 |
+| x3 | 70 |
+| x4 | 21 |
+| x7 | 9 |
+
+ADD x7,x3,x4 menghasilkan 91. rs1 = 3, rs2 = 4 dan rd = 7.
+
+Untuk ADDI x7,x3,-12, operand pertama tetap 70. Operand kedua harus datang dari immediate, bukan port register kedua. Multiplexer memilih sumber.
+
+```math
+A=R[rs1],\qquad
+B=\begin{cases}
+R[rs2],&\mathrm{ImmSel}=0,\\
+i,&\mathrm{ImmSel}=1.
+\end{cases}
+```
+
+ALU (*Arithmetic Logic Unit*) menerima A, B dan kode operasi. Untuk ADD:
+
+```math
+Y=(A+B)\bmod 2^{32}.
+```
+
+Untuk SUB, ganti penjumlahan menjadi pengurangan. Hasil 70−12=58 untuk ADDI di atas.
+
+##### Immediate generator
+
+Decoder memerlukan rangkaian pembentukan immediate dari posisi bit yang sudah dibahas. Format I membaca bit 31:20; S menggabungkan 31:25 dan 11:7. B mengambil empat bagian, menambahkan bit 0 nol; J menyusun bagian berbeda.
+
+Perluasan tanda dapat dibangun dengan menyambungkan bit tanda ke bit-bit baru. MUX memilih jenis immediate sesuai instruksi. Ini tidak berarti semua proses decoding bebas delay; fanout, wiring dan pemilihan tetap mempunyai waktu fisik.
+
+```text
+PC -> memori instruksi -> bidang register -> register file -> A
+                     \-> immediate generator -> MUX ---------> B
+                     \-> decoder ----------------------------> ALU op
+A,B,ALU op -> ALU -> pilihan writeback -> register file
+```
+
+Diagram ini bukan netlist dan tidak menggambarkan semua sinyal. Ia menunjukkan hubungan dependensi data.
+
+##### Invariant x0
+
+Kata *invariant* melalui Latin *invarians* berarti tidak berubah. Dalam model, x0 harus selalu nol. Rangkaian dapat mengembalikan nol bila indeks baca 0 dan menolak penulisan bila tujuan 0.
+
+```math
+WE_{\mathrm{efektif}}=WE\land(rd\ne0)\land\mathrm{Commit}.
+```
+
+Syarat Commit di sini berarti operasi telah divalidasi dalam model. Kita tidak menghalangi akses memori hanya karena rd=0; syarat khusus register tidak menggantikan sinyal akses data.
+
+#### TCA08.03 — Control unit dan truth table sinyal
+
+*Control unit* ialah bagian yang memilih tindakan datapath. Istilah *control* berhubungan secara historis dengan pemeriksaan atau pengaturan, bukan kemampuan menghitung semua nilai data.
+
+Control unit menerima bidang opcode, funct3 dan funct7 yang relevan, beserta status yang dibutuhkan, misalnya hasil pembandingan. Ia menghasilkan sinyal kendali.
+
+Tabel berikut berlaku hanya untuk subset edukasional. A dan B adalah operand ALU. WB menunjukkan sumber nilai tulis register. PCSel normal memilih PC+4. Pada BEQ/BNE kita gunakan pembanding terpisah, sehingga ALU tidak diperlukan untuk memilih cabang.
+
+| Instruksi | RegWrite | ImmSel | ALU | MemRead | MemWrite | WB | PCSel |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ADD | 1 | 0 | ADD | 0 | 0 | ALU | next |
+| SUB | 1 | 0 | SUB | 0 | 0 | ALU | next |
+| ADDI | 1 | 1 | ADD | 0 | 0 | ALU | next |
+| LW | 1 | 1 | ADD | 1 | 0 | MEM | next |
+| SW | 0 | 1 | ADD | 0 | 1 | - | next |
+| BEQ | 0 | - | - | 0 | 0 | - | cond |
+| BNE | 0 | - | - | 0 | 0 | - | cond |
+| JAL | 1 | - | - | 0 | 0 | PC+4 | direct |
+| JALR | 1 | 1 | ADD | 0 | 0 | PC+4 | indirect |
+| unsupported | 0 | - | - | 0 | 0 | - | fault |
+
+Tanda minus hanya berarti jalur hasil tidak digunakan dan boleh memilih nilai aman. Sinyal yang menyebabkan perubahan keadaan tidak boleh ditinggalkan tidak terdefinisi.
+
+Definisikan indikator L untuk LW, S untuk SW, A untuk ADD/ADDI/SUB, J untuk JAL/JALR. Indikator dihasilkan setelah bidang encoding diperiksa.
+
+```math
+\mathrm{RegWrite}=A\lor L\lor J.
+```
+
+```math
+\mathrm{MemRead}=L,\qquad\mathrm{MemWrite}=S.
+```
+
+Dalam subset, indikator jenis instruksi tidak dapat lebih dari satu sekaligus. Bila dekoder gagal mengenali pola, ketiganya nol dan fault harus aktif.
+
+Untuk ADD, opcode 0x33, funct3 0, funct7 0. SUB menggunakan opcode dan funct3 sama, funct7 0x20. Jadi kontrol ALU yang hanya memeriksa opcode tidak cukup.
+
+Kita dapat merancang logika dengan gerbang kombinasi, atau tabel yang diindeks encoding ringkas, selama tabel menjalankan aturan yang sama. Menyalin tabel Beta langsung ke RV32I salah: nomor register konstanta Beta ialah 31; RV32I ialah x0. Bidang instruksi Beta juga berbeda.
+
+#### TCA08.04 — Load/store dan multiplexing writeback
+
+*Writeback* berarti pengembalian hasil ke tempat penyimpanan register. Hasil tidak selalu datang dari ALU.
+
+Untuk LW, ALU menghitung alamat efektif. Port data memori membaca word. Multiplexer writeback memilih nilai memori. Untuk SW, ALU menghitung alamat, tetapi register rs2 memasok data yang ditulis ke memori, bukan immediate.
+
+```math
+a=(R[rs1]+i)\bmod 2^{32}.
+```
+
+Contoh: x8 = 200, x9 = 0x01020304. SW x9,8(x8) membuat alamat 208. Pada memori data little-endian, byte 208–211 menjadi 04,03,02,01.
+
+LW x5,8(x8) berikutnya membaca kembali 0x01020304. Jalur writeback harus memilih nilai memori, bukan alamat 208.
+
+| Operasi | ALU menghasilkan | Jalur nilai register tujuan |
+| --- | --- | --- |
+| ADDI | hasil aritmetika | ALU |
+| LW | alamat | data memori |
+| SW | alamat | tidak menulis rd |
+| JAL | tidak dipakai untuk model ini | PC+4 |
+
+Untuk subset LW/SW, kita gunakan memori byte dengan alignment alami. Periksa alamat sebelum perubahan apa pun. Jika sebuah store membutuhkan empat byte, pastikan empat byte tersedia. Jangan menulis dua byte pertama lalu mengetahui dua byte akhir tidak valid.
+
+Definisi model lokal: akses misaligned atau keluar batas ditolak tanpa perubahan register, memori maupun PC. Ini aturan pengujian model, bukan spesifikasi trap handler lengkap RISC-V, terutama untuk I/O yang memiliki efek samping.
+
+##### Mengapa model single-cycle perlu cukup banyak jalur port?
+
+Dalam satu siklus load, instruksi harus dibaca dan data memori dimuat. Jika memori fisik yang sama hanya memiliki satu akses per siklus, keduanya tidak dapat dipenuhi sekaligus tanpa teknik tambahan.
+
+Desain edukasional menggunakan memori instruksi dan data terpisah; alternatif adalah memori multi-port. Kita tidak mengklaim seluruh komputer harus menggunakan Harvard architecture. Kata Harvard merujuk pada tradisi rancangan dengan ruang/jalur instruksi dan data yang dibedakan; memori terpisah pada model latihan merupakan penyederhanaan.
+
+Sebuah memori instruksi immutable pada model tidak cukup untuk mendukung semua program yang mungkin memodifikasi kode. Kontrak instruksi dasar jauh lebih luas daripada model.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa tiga komponen state dalam model ini?
+
+**L2.** Mengapa memori instruksi tidak termasuk state yang berubah?
+
+**L3.** Apa beda fetch dan decode?
+
+**L4.** Apakah enam langkah logis selalu enam siklus?
+
+**L5.** ADD x3,x3,x4, x3=10,x4=2. Nilai sumber lama dan hasil?
+
+**L6.** PC=16, ADD normal. PC baru?
+
+**L7.** Apa arti fungsi transisi sebagian?
+
+**L8.** Berapa port tulis model register file?
+
+**L9.** Berapa bit indeks masing-masing port?
+
+**L10.** Untuk ADDI, apa pilihan operand B?
+
+**L11.** Untuk SUB, apa pilihan operand B?
+
+**L12.** ADDI x7,x3,-13, x3=70. Hasil?
+
+**L13.** Bit tanda I=1, berapa isi bit tambahan sign-extend?
+
+**L14.** Bit tanda I=0, isi tambahan?
+
+**L15.** Apakah immediate generator dan MUX selalu tanpa delay?
+
+**L16.** Apa invariant x0?
+
+**L17.** WE=1, rd=0, Commit=1. WE efektif?
+
+**L18.** WE=1, rd=3, Commit=0. WE efektif?
+
+**L19.** WE=1, rd=3, Commit=1. WE efektif?
+
+**L20.** Apakah rd=0 boleh mematikan MemRead?
+
+**L21.** Apa yang mengganti kode operasi ADD menjadi SUB?
+
+**L22.** Bolehkah MemWrite SW menjadi don't care?
+
+**L23.** Bolehkah WB SW tidak digunakan?
+
+**L24.** Sebutkan ALU, RegWrite, MemWrite pada LW normal.
+
+**L25.** Sinyal yang aktif pada SW untuk data memori?
+
+**L26.** BEQ memakai pembanding terpisah. Apakah ALU wajib menghitung selisih?
+
+**L27.** JAL menyimpan nilai dari jalur mana?
+
+**L28.** Mengapa opcode saja tidak dapat membedakan ADD/SUB?
+
+**L29.** Jika decoder tidak mendukung instruksi, sebutkan sinyal efek samping.
+
+**L30.** Apa beda register konstanta Beta dan RV32I?
+
+**L31.** x8=80, LW offset12. ALU menghasilkan?
+
+**L32.** Jika memori di 92 berisi word 77, WB LW?
+
+**L33.** x8=80, x9=0x11223344, SW offset4. Alamat?
+
+**L34.** Byte pertama store tersebut little-endian?
+
+**L35.** WB store tersebut seharusnya?
+
+**L36.** Misalkan memori panjang 10 byte, word store di alamat 8. Valid?
+
+**L37.** Word store gagal setelah dua byte ditulis. Pelanggaran mana?
+
+**L38.** Apakah satu port memori dapat memenuhi fetch dan load simultan tanpa teknik tambahan?
+
+**L39.** Mengapa memori immutable tidak menguji program self-modifying?
+
+**L40.** Apa bukti yang diperlukan selain diagram untuk menunjukkan CPU fisik bekerja?
+
+#### Evaluasi mandiri
+
+Skor 4 per soal, target 32/40. Dua poin metode, dua hasil; khusus trace, tulis nilai register sebelum dan sesudah commit.
+
+**E1.** Trace ADD x3,x3,x4, x3=0xffffffff, x4=1, PC=12. Tentukan A,B,Y,rd,WE,PC'.
+
+**E2.** Trace ADDI x0,x6,-1, x6=10. Sinyal dan hasil?
+
+**E3.** LW x7,4(x8) dengan x8=100, M[104..107]=01,02,03,04. Hitung jalur.
+
+**E4.** SW x7,-4(x8), x8=100,x7=0xaabbccdd. Hitung alamat, bytes dan WE.
+
+**E5.** SW x7,-4(x0) dengan M panjang64. Mengapa tidak dapat menulis?
+
+**E6.** Jika sinyal WB LW salah memilih ALU, tes seperti apa menemukan bug?
+
+**E7.** Jika SW membuat x5 berubah, apa diagnosis pemula?
+
+**E8.** Decoder menerima funct7=1 sebagai ADD. Mengapa salah?
+
+**E9.** Tuliskan persamaan WE efektif dengan syarat keselamatan.
+
+**E10.** Bandingkan kesesuaian model dengan kepatuhan RV32I penuh.
+
+#### Kunci dan pembahasan
+
+**L1.** PC, register integer R, memori data M; program instruksi tetap.
+
+**L2.** Karena latihan menetapkan program immutable, bukan karena ISA melarang modifikasi kode.
+
+**L3.** Fetch mengambil kata dari alamat PC; decode menafsirkan bidang kata.
+
+**L4.** Tidak. Organisasi clock ialah keputusan mikroarsitektur.
+
+**L5.** 10+2=12; nilai sumber x3 adalah 10.
+
+**L6.** 20.
+
+**L7.** Tidak setiap keadaan/input memiliki hasil normal, misalnya alamat akses tidak valid.
+
+**L8.** Satu; dua port lainnya baca.
+
+**L9.** Lima.
+
+**L10.** Immediate sign-extended, ImmSel=1.
+
+**L11.** Register rs2, ImmSel=0.
+
+**L12.** 57.
+
+**L13.** Semua satu.
+
+**L14.** Semua nol.
+
+**L15.** Tidak; ada delay fisik pemilih, jalur dan fanout.
+
+**L16.** Selalu nol bagi pembacaan dan setelah setiap commit.
+
+**L17.** 0.
+
+**L18.** 0.
+
+**L19.** 1.
+
+**L20.** Tidak; load ke x0 masih perlu melakukan akses/efek.
+
+**L21.** Decoder funct7 membedakan kedua bentuk ketika opcode/funct3 sama.
+
+**L22.** Tidak, harus 1 untuk SW yang valid; 0 untuk instruksi lain.
+
+**L23.** Ya, RegWrite=0; pilih nilai aman.
+
+**L24.** ADD, 1, 0; juga MemRead=1.
+
+**L25.** MemWrite=1, RegWrite=0; ALU hitung alamat.
+
+**L26.** Tidak untuk model ini.
+
+**L27.** PC+4.
+
+**L28.** Keduanya opcode 0x33, funct3 sama, funct7 berbeda.
+
+**L29.** RegWrite=0, MemRead=0, MemWrite=0, fault aktif.
+
+**L30.** Beta memakai r31, RV32I x0.
+
+**L31.** 92, alamat, bukan data yang dibaca.
+
+**L32.** 77.
+
+**L33.** 84.
+
+**L34.** 0x44.
+
+**L35.** Tidak ada penulisan register.
+
+**L36.** Tidak; 8–11, di luar memori.
+
+**L37.** Kontrak model no-partial-commit.
+
+**L38.** Tidak; kedua permintaan perlu dijadwalkan atau port tambahan.
+
+**L39.** Model menolak perubahan instruksi, sehingga perilaku tersebut tidak tercakup.
+
+**L40.** Implementasi dan verifikasi logika/temporal dengan aturan ISA, pengujian kondisi serta timing.
+
+**E1.** A=0xffffffff, B=1, Y=0 modulo 2^32, rd=3, WE efektif1, PC'=16.
+
+**E2.** ImmSel1, ALU ADD, Y9, RegWrite1 namun WE efektif0, x0 tetap0.
+
+**E3.** ALU104, MemRead1, WB MEM 0x04030201, x7 menjadi nilai tersebut.
+
+**E4.** Alamat96; dd,cc,bb,aa; MemWrite1, RegWrite0.
+
+**E5.** Alamat wrap 0xfffffffc, di luar memori model; check sebelum commit.
+
+**E6.** Alamat dan data harus berbeda; misal alamat20 berisi100, hasil benar100 bukan20.
+
+**E7.** Periksa RegWrite dan jalur rd; store tidak menulis register tujuan.
+
+**E8.** Encoding tersebut adalah MUL dengan ekstensi M, bukan ADD; decoder subset harus menolak.
+
+**E9.** WE efektif = RegWrite AND rd≠0 AND Commit. Periksa juga MemWrite dan MemRead terpisah.
+
+**E10.** Model hanya membuktikan subset dan asumsi memori/penolakan lokal. RV32I penuh memerlukan instruksi lain, EEI, trap, dan perilaku yang belum dimodelkan.
+
+#### Kredit dan batas sumber
+
+- K29, MIT 6.004 Spring 2017 [13.1 Building the Beta](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s1/), slides 4–16, 29–30, bagian actual register ports, timing, incremental ALU datapath, load/store mux, control logic. Tabel dan diagram di sini model asli RV32I subset; Beta memiliki nomor register dan encoding berbeda.
+- K19, [RV32I v2.1 §§1.1–1.6 edisi 20240411](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html). Kontrak register, immediate dan operasi memori.
+- K30, [Nand2Tetris Project 5](https://www.nand2tetris.org/project05) (Memory, CPU, Computer unit and integration testing), pembanding pembangunan Hack, bukan implementasi RV32I.
+
+Audit model: 4.356 pemeriksaan logika write-enable, invariant x0, dan alamat efektif dengan pembanding BigInt. Pengujian model yang lebih lengkap ada di Bab 8.1 B.
+
+### Bab 8.1 B — Waktu eksekusi dan verifikasi mesin kecil
+
+Kita telah menghubungkan opcode dengan sinyal kendali. Sekarang kita menguji apakah jalur itu menjaga perubahan PC, register dan memori secara konsisten.
+
+#### TCA08.05 — Branch, next-PC dan invalid instruction
+
+Untuk instruksi normal RV32I subset, PC bertambah empat. Untuk branch BEQ/BNE, pembanding memeriksa operand lama dan memilih target.
+
+```math
+T_B=(PC+i_B)\bmod 2^{32}.
+```
+
+```math
+\mathrm{Take}=(\mathrm{BEQ}\land A=B)
+\lor(\mathrm{BNE}\land A\ne B).
+```
+
+Tanda kurung membuat hubungan logis eksplisit: setiap jenis instruksi disertai kondisi yang benar. Pada model edukasional, satu adder membuat PC+4, adder lain membuat target relatif. Kita dapat memakai satu adder dalam beberapa siklus sebagai rancangan alternatif.
+
+JAL memilih target relatif tanpa syarat. JALR mengambil operand register, menambahkan immediate, lalu menghapus bit rendah. Jalur PC memilih salah satu sumber berikut: sequential, branch target, jump target, atau hasil JALR.
+
+Untuk JAL dan JALR, jalur writeback memilih PC+4. Jalur PC dan jalur register menerima nilai berbeda.
+
+Contoh JALR x6,4(x6), x6 lama 100, PC lama 200. Target 104 dari nilai lama, link 204. Jika kita menulis x6 sebelum menghitung target, kita akan memilih 208 dan hasil salah.
+
+##### Menolak instruksi
+
+Instruksi yang tidak didukung model tidak boleh diam-diam diperlakukan sebagai ADDI atau NOP. Decoder memeriksa opcode, funct3 dan funct7 sesuai subset.
+
+Dalam model ini, kegagalan dilaporkan sebelum commit. Bila cabang tidak diambil, target cabang yang hipotetis tidak diperiksa alignment; PC sequential yang sebenarnya dipilih adalah sah.
+
+Dalam CPU yang lengkap, trap dapat mengubah register kontrol dan PC handler sesuai arsitektur privilege dan lingkungan. Model kita menolak dengan pengecualian JavaScript, tanpa implementasi handler. Hal ini sengaja bukan representasi keseluruhan perilaku RISC-V.
+
+#### TCA08.06 — Single-cycle critical path dan clock
+
+*Single-cycle* berarti dalam model ideal ini, satu instruksi selesai antara dua tepi clock. *Critical path* adalah jalur dependensi dengan waktu terlama yang membatasi clock. Istilah *critical* berasal dari Yunani *kritikos*, berkaitan dengan keputusan; jalur itu menentukan batas waktu.
+
+Misalkan delay dalam nanodetik:
+
+| Komponen | Delay ilustratif (ns) |
+| --- | ---: |
+| clock-to-Q PC | 0.4 |
+| baca instruksi | 2.0 |
+| baca register | 1.0 |
+| immediate generator | 0.6 |
+| MUX operand | 0.2 |
+| ALU alamat | 1.3 |
+| baca data | 2.5 |
+| MUX writeback | 0.3 |
+| setup register | 0.4 |
+
+Angka ini bukan hasil pengukuran chip. Kita mengasumsikan decode kendali tiba tepat waktu, tidak lebih lambat dari jalur operand, dan tidak ada overhead lain.
+
+Setelah instruksi tersedia, baca register dan pembentukan immediate dapat terjadi paralel. Maka waktu keduanya tidak dijumlahkan; ambil maksimum:
+
+```math
+\max(1.0,0.6)=1.0.
+```
+
+Untuk LW pada model jalur ini:
+
+```math
+T_{\mathrm{LW}}
+=0.4+2.0+1.0+0.2+1.3+2.5+0.3+0.4
+=8.1\ \mathrm{ns}.
+```
+
+ADD melewati jalur data memori, sehingga pada asumsi sama waktu jalurnya 5.6 ns. Namun periode clock global harus menutup semua jalur yang digunakan, bukan rata-rata waktu ADD dan LW.
+
+Jika jalur lain tidak melebihi 8.1 ns dan margin belum diperhitungkan, batas frekuensi model:
+
+```math
+f_{\max}=\frac{1}{8.1\cdot10^{-9}}\approx123.46\ \mathrm{MHz}.
+```
+
+Rangkaian nyata memerlukan pertimbangan clock skew, jitter, setup/hold, corner tegangan/suhu/proses dan wiring. Pembuktian fmax industri memerlukan analisis timing aktual.
+
+CPI adalah rata-rata jumlah siklus per instruksi. Pada single-cycle ideal tanpa stall, CPI = 1. Untuk N instruksi:
+
+```math
+T=N\cdot\mathrm{CPI}\cdot T_{\mathrm{clock}}.
+```
+
+100 instruksi memerlukan 810 ns pada periode 8.1 ns. Ini tidak berarti setiap prosesor dengan ISA sama memiliki waktu tersebut.
+
+#### TCA08.07 — Multi-cycle controller dan resource reuse
+
+*Multi-cycle* berarti sebuah instruksi berjalan melalui beberapa keadaan kendali. *Reuse* berarti penggunaan ulang rangkaian yang sama untuk kebutuhan berbeda pada siklus yang berbeda.
+
+Model single-cycle memerlukan beberapa jalur bekerja dalam satu siklus. Sebuah model multi-cycle dapat menggunakan satu ALU untuk PC+4, menghitung operand, dan menghitung alamat efektif, secara bergantian.
+
+Kita memperkenalkan register internal IR (instruction register), A/B (operand tersimpan), ALUOut (hasil sementara) dan MDR (data memori sementara). Register ini tidak terlihat program pada ISA.
+
+Contoh jadwal yang kita definisikan sendiri untuk subset:
+
+| State | Tindakan | Kelanjutan |
+| --- | --- | --- |
+| F | baca instruksi, simpan PC lama | D |
+| D | decode, baca sumber, siapkan PC+4 | X atau fault |
+| X | hitung hasil, alamat, atau kondisi/target | M atau W |
+| M | baca data atau siapkan data store | W |
+| W | commit hasil, store dan PC | F |
+
+Model ini menyimpan PC lama supaya cabang tetap relatif terhadap alamat instruksi asli. Untuk desain lain, PC dapat diperbarui lebih awal dan alamat asal disimpan di register internal khusus. Hasil arsitektural pada batas commit harus sama.
+
+Jika ingin menggunakan memori single-port dan satu ALU, state F dan M tidak bersamaan. Rangkaian ALUOut menahan hasil alamat saat data memori dibaca.
+
+Contoh jadwal: ADD 4 siklus F,D,X,W; LW dan SW 5 siklus F,D,X,M,W; branch/jump 4 siklus F,D,X,W. Kita mengasumsikan pembanding dan jalur target yang diperlukan tersedia pada X; jika hanya satu adder dan operasi X memiliki dependensi tambahan, perlu state X tambahan. Tidak ada klaim seluruh CPU multi-cycle memiliki jumlah siklus tersebut.
+
+Bila 60% instruksi ADD/ADDI/SUB, 25% load/store, 15% branch/jump:
+
+```math
+\mathrm{CPI}=0.60(4)+0.25(5)+0.15(4)=4.25.
+```
+
+Misalkan periode multi-cycle yang sudah dibuktikan oleh model timing lain ialah 2.5 ns. Rata-rata waktu:
+
+```math
+4.25\cdot2.5=10.625\ \mathrm{ns/instruksi}.
+```
+
+Single-cycle contoh 8.1 ns lebih cepat untuk asumsi tersebut. Multi-cycle masih mungkin menghemat hardware; keputusan desain bergantung pada area, energi, timing dan workload. Tidak ada kesimpulan universal dari dua angka ilustratif.
+
+#### TCA08.08 — Trace program, invariant x0 dan differential test
+
+*Trace* adalah catatan urutan keadaan. *Differential test* membandingkan hasil implementasi dengan model pembanding yang dibangun secara independen. Kata *differential* berhubungan dengan perbedaan.
+
+Kita gunakan model executable kecil dalam JavaScript. Pembaca tidak harus sudah menguasai bahasa itu: baca pseudocode mental dari langkah validasi, pembacaan sumber, perhitungan lalu commit. Kode lengkap tersedia agar hasil dapat direproduksi.
+
+Model memiliki program kata 32-bit, memori data byte little-endian terbatas, register Uint32Array, PC alamat byte dan sembilan mnemonic. Ia hanya memodelkan efek arsitektural subset; tidak memiliki clock hardware, pipeline, privilege, interrupt, perangkat I/O, instruksi C atau memory model multihart. Angka JS pada penjumlahan 32 bit masih eksak; operator >>> 0 menghasilkan pola unsigned 32 bit.
+
+##### Program dan implementasi yang dapat dijalankan
+
+Salin kode di bawah ke satu berkas JavaScript. Jalankan dengan lingkungan JavaScript modern yang mendukung typed array, DataView dan BigInt. Bila tidak ada exception, pengujian trace dasar lulus. Untuk melihat state akhir, tambahkan cetak variabel s dan steps di lingkungan yang mendukung console.
+
+
+```javascript
+function makeState(words, bytes = 64) {
+  return { words: Uint32Array.from(words),
+    mem: new Uint8Array(bytes), r: new Uint32Array(32), pc: 0 };
+}
+function sx(v, n) { return (v << (32-n)) >> (32-n); }
+function fail(reason) { throw new Error(reason); }
+
+function step(s) {
+  const pc = s.pc >>> 0;
+  if ((pc % 4) !== 0 || pc / 4 >= s.words.length)
+    fail("fetch");
+  const w = s.words[pc / 4];
+  const op = w & 127, rd = (w >>> 7) & 31;
+  const f3 = (w >>> 12) & 7;
+  const rs1 = (w >>> 15) & 31, rs2 = (w >>> 20) & 31;
+  const f7 = w >>> 25;
+  const a = s.r[rs1], b = s.r[rs2];
+  const i = sx(w >>> 20, 12);
+  const si = sx((f7 << 5) | rd, 12);
+  const bi = sx(((w >>> 31) << 12) |
+    (((w >>> 7) & 1) << 11) |
+    (((w >>> 25) & 63) << 5) |
+    (((w >>> 8) & 15) << 1), 13);
+  const ji = sx(((w >>> 31) << 20) |
+    (((w >>> 12) & 255) << 12) |
+    (((w >>> 20) & 1) << 11) |
+    (((w >>> 21) & 1023) << 1), 21);
+  let next = (pc + 4) >>> 0;
+  let write = false, value = 0, store = false, addr = 0;
+  const data = new DataView(s.mem.buffer, s.mem.byteOffset, s.mem.byteLength);
+  const checked = x => {
+    if (x % 4 !== 0 || x + 4 > s.mem.length) fail("data");
+    return x;
+  };
+
+  if (op === 0x33 && f3 === 0 && (f7 === 0 || f7 === 0x20)) {
+    write = true;
+    value = f7 === 0 ? a + b : a - b;
+  } else if (op === 0x13 && f3 === 0) {
+    write = true; value = a + i;
+  } else if (op === 0x03 && f3 === 2) {
+    addr = checked((a + i) >>> 0);
+    value = data.getUint32(addr, true); write = true;
+  } else if (op === 0x23 && f3 === 2) {
+    addr = checked((a + si) >>> 0); store = true;
+  } else if (op === 0x63 && (f3 === 0 || f3 === 1)) {
+    if (f3 === 0 ? a === b : a !== b) next = (pc + bi) >>> 0;
+  } else if (op === 0x6f) {
+    write = true; value = next; next = (pc + ji) >>> 0;
+  } else if (op === 0x67 && f3 === 0) {
+    write = true; value = next;
+    next = ((a + i) & ~1) >>> 0;
+  } else fail("unsupported");
+
+  if (next % 4 !== 0) fail("target");
+  // Commit: all normal effects follow the checks.
+  if (store) data.setUint32(addr, b, true);
+  if (write && rd !== 0) s.r[rd] = value >>> 0;
+  s.pc = next;
+  s.r[0] = 0;
+}
+const program = [
+  0x00300093, // addi x1,x0,3
+  0x00000113, // addi x2,x0,0
+  0x00110133, // add x2,x2,x1
+  0xfff08093, // addi x1,x1,-1
+  0xfe009ce3, // bne x1,x0,-8
+  0x00202023, // sw x2,0(x0)
+  0x00002183, // lw x3,0(x0)
+  0x0080026f, // jal x4,8
+  0x00100193, // skipped: addi x3,x0,1
+  0x06300013  // addi x0,x0,99
+];
+const s = makeState(program);
+let steps = 0;
+while (s.pc !== 40 && steps < 30) {
+  step(s); steps++;
+}
+if (s.pc !== 40 || steps !== 15 ||
+    s.r[0] !== 0 || s.r[1] !== 0 ||
+    s.r[2] !== 6 || s.r[3] !== 6 || s.r[4] !== 32 ||
+    s.mem[0] !== 6 || s.mem[1] !== 0) fail("trace");
+
+```
+
+Program memulai x1=3, x2=0. Tiga putaran menambahkan 3,2,1 ke x2. Cabang pada alamat 16 memakai offset -8 menuju 8. Instruksi JAL pada 28 melompati alamat 32.
+
+| Titik | PC setelah langkah | x1 | x2 |
+| --- | ---: | ---: | ---: |
+| dua inisialisasi | 8 | 3 | 0 |
+| putaran 1 lengkap | 8 | 2 | 3 |
+| putaran 2 lengkap | 8 | 1 | 5 |
+| putaran 3 lengkap | 20 | 0 | 6 |
+| store + load | 28 | 0 | 6 |
+| JAL | 36 | 0 | 6 |
+| ADDI x0 | 40 | 0 | 6 |
+
+Hasil akhir x3=6, x4=32, x0=0, memori byte 0..3 = 06,00,00,00. Jumlah instruksi yang diselesaikan 15. PC 40 dipilih oleh driver sebagai titik berhenti; tidak ada instruksi halt khusus yang dibuktikan.
+
+##### Pengujian diferensial
+
+Lanjutkan berkas yang sama dengan kode berikut. Kita membentuk instruksi dari deskriptor mnemonic dan operand; oracle menghitung hasil berdasarkan deskriptor, tidak melakukan decoding bit. Ini mengurangi risiko decoder dan oracle mengulangi kesalahan susunan bit yang sama.
+
+Pembanding memakai BigInt untuk hasil residu, aritmetika byte eksplisit untuk memori, dan operasi matematis untuk target JALR. PRNG deterministik memberi input yang sama pada eksekusi ulang. Ini tidak berarti seluruh ruang keadaan diuji.
+
+
+```javascript
+// Continue in the same JavaScript file, after the model above.
+let seed = 19;
+const rnd = () => {
+  seed = (Math.imul(seed,1664525)+1013904223) >>> 0;
+  return seed;
+};
+const U = x => Number(BigInt.asUintN(32, BigInt(x)));
+function encI(off,a,f,d,op) {
+  return (((off & 4095)<<20)|(a<<15)|(f<<12)|(d<<7)|op)>>>0;
+}
+function encR(f7,b,a,d) {
+  return ((f7<<25)|(b<<20)|(a<<15)|(d<<7)|0x33)>>>0;
+}
+function encS(off,b,a) {
+  return ((((off>>>5)&127)<<25)|(b<<20)|(a<<15)|
+    (2<<12)|((off&31)<<7)|0x23)>>>0;
+}
+function encB(off,b,a,f) {
+  return ((((off>>>12)&1)<<31)|(((off>>>5)&63)<<25)|
+    (b<<20)|(a<<15)|(f<<12)|(((off>>>1)&15)<<8)|
+    (((off>>>11)&1)<<7)|0x63)>>>0;
+}
+function encJ(off,d) {
+  return ((((off>>>20)&1)<<31)|(((off>>>1)&1023)<<21)|
+    (((off>>>11)&1)<<20)|(((off>>>12)&255)<<12)|
+    (d<<7)|0x6f)>>>0;
+}
+function equal(a,b,msg) {
+  if (a !== b) fail(msg);
+}
+let cases = 0;
+for (const op of ["add","sub","addi","lw","sw","beq","bne","jal","jalr"]) {
+  for (let k=0;k<256;k++) {
+    const t=makeState([0,0,0,0]);
+    t.pc=4;
+    for(let j=1;j<32;j++) t.r[j]=rnd();
+    for(let j=0;j<64;j++) t.mem[j]=rnd() & 255;
+    let a=1+(rnd()%31), b=1+(rnd()%31);
+    const d=rnd()%32;
+    let off=(rnd()%4096)-2048;
+    if(op==="lw" || op==="sw") {
+      t.r[a]=32; off=4*((rnd()%16)-8);
+    }
+    if(op==="beq" || op==="bne") {
+      if(k%2===0) b=a;
+      else { a=1; b=2; t.r[a]=123; t.r[b]=456; }
+      off=k%3===0?-4:8;
+    }
+    if(op==="jal") off=k%2===0?-4:8;
+    if(op==="jalr") { t.r[a]=4; off=k%2===0?1:5; }
+    // Independent oracle: use mnemonic semantics and the
+    // original operand numbers, never decoded bit fields.
+    const r=t.r.slice(), m=t.mem.slice();
+    let target=8, value=null, word=0;
+    const A=BigInt(r[a]), B=BigInt(r[b]);
+    if(op==="add" || op==="sub") {
+      value=U(op==="add"?A+B:A-B);
+      word=encR(op==="add"?0:32,b,a,d);
+    } else if(op==="addi") {
+      value=U(A+BigInt(off)); word=encI(off,a,0,d,0x13);
+    } else if(op==="lw" || op==="sw") {
+      const address=Number(A)+off;
+      if(op==="lw") {
+        value=m[address]+m[address+1]*256+
+          m[address+2]*65536+m[address+3]*16777216;
+        word=encI(off,a,2,d,3);
+      } else {
+        let v=B;
+        for(let j=0;j<4;j++) {
+          m[address+j]=Number(v%256n); v/=256n;
+        }
+        word=encS(off,b,a);
+      }
+    } else if(op==="beq" || op==="bne") {
+      if(op==="beq"?A===B:A!==B) target=4+off;
+      word=encB(off,b,a,op==="beq"?0:1);
+    } else if(op==="jal") {
+      value=8; target=4+off; word=encJ(off,d);
+    } else {
+      value=8; target=2*Math.floor((Number(A)+off)/2);
+      word=encI(off,a,0,d,0x67);
+    }
+    if(value!==null && d!==0) r[d]=value;
+    t.words[1]=word;
+    step(t);
+    equal(t.pc,target,"pc");
+    for(let j=0;j<32;j++) equal(t.r[j],r[j],"register");
+    for(let j=0;j<64;j++) equal(t.mem[j],m[j],"memory");
+    cases++;
+  }
+}
+// Negative tests. All checked state must remain unchanged.
+for(const word of [0xffffffff, 0x020000b3,
+                   encI(2,0,2,0,3), encS(62,1,0),
+                   encJ(2,1), encB(2,0,0,0)]) {
+  const t=makeState([word]); t.r[1]=9;
+  const before=JSON.stringify([t.pc,[...t.r],[...t.mem]]);
+  let rejected=false;
+  try { step(t); } catch { rejected=true; }
+  equal(rejected,true,"expected rejection");
+  equal(JSON.stringify([t.pc,[...t.r],[...t.mem]]),before,"partial commit");
+}
+// A non-taken branch may encode a misaligned target.
+const untaken=makeState([encB(2,1,0,0),0]);
+untaken.r[1]=1;
+step(untaken);
+equal(untaken.pc,4,"untaken target");
+// JALR reads the old source even if rd equals rs1.
+const alias=makeState([encI(1,1,0,1,0x67),0,0]);
+alias.r[1]=7;
+step(alias);
+equal(alias.pc,8,"old source target");
+equal(alias.r[1],4,"link");
+// A legal load to x0 still checks data addresses.
+const discard=makeState([encI(0,1,2,0,3)]);
+discard.r[1]=0xffffffff;
+let rejected=false;
+try { step(discard); } catch { rejected=true; }
+equal(rejected,true,"load x0 fault");
+
+```
+
+Eksekusi teks kode tersebut pada runtime V8 JavaScript di lingkungan pembuat naskah menghasilkan 2.304 kasus perbandingan keadaan (256 per mnemonic). Dalam setiap kasus dibandingkan PC, semua 32 register, seluruh 64 byte memori, yakni 223.488 pembandingan. Enam tes penolakan menambah 12 pemeriksaan, dan kasus tambahan menambah empat pemeriksaan. Trace contoh juga lulus.
+
+Hasil itu merupakan bukti yang terbatas namun dapat diulang. Tidak ada pengujian eksekusi pada hardware RISC-V atau emulator eksternal dalam penyusunan contoh ini. Model sengaja menolak unsupported opcode; hasil tersebut tidak membuktikan bahwa semua instruksi RV32I diimplementasikan.
+
+Mengapa memeriksa seluruh state? Sebuah bug bisa membuat nilai tujuan benar, tetapi mengubah register yang seharusnya tidak ditulis. Hanya memeriksa x3=6 tidak akan menemukan bug itu. Memeriksa memori penuh menemukan penulisan lokasi tidak diminta.
+
+Mengapa memerlukan tes negatif? Decoder dapat menghitung sebuah hasil, lalu menyadari target tidak sah. Tes snapshot sebelum/sesudah memastikan model tidak melakukan penulisan parsial sebelum penolakan.
+
+Bukti invariant x0 untuk subset dapat dibuat secara induksi:
+
+1. Keadaan awal makeState mempunyai seluruh register nol.
+2. Jika x0 nol sebelum langkah sah, writeback hanya dilakukan ketika rd bukan 0. Model juga menetapkan x0 nol.
+3. Bila langkah gagal, pemeriksaan terjadi sebelum commit, sehingga x0 tetap.
+4. Oleh karena langkah apa pun mempertahankan invariant, x0 tetap nol untuk seluruh urutan langkah model yang dimulai dari keadaan sah.
+
+Bukti ini berlaku dalam batas model dan asumsi input state. Ia tidak menggantikan verifikasi rangkaian fisik.
+
+
+#### Latihan bertingkat
+
+**L1.** Jika PC=100 dan BEQ true offset12, PC berikut?
+
+**L2.** Jika BEQ false dengan offset2, pada PC=100?
+
+**L3.** BNE true offset2 pada PC=100?
+
+**L4.** JAL dari PC=80 dengan offset -4. Link dan target?
+
+**L5.** JALR x1,1(x5) dengan x5=100, PC=20. Link dan target?
+
+**L6.** JALR x5,0(x5), x5=40, PC=12.
+
+**L7.** Mengapa mesin model tidak boleh memakai hasil writeback saat menghitung target JALR?
+
+**L8.** Apa respons model jika opcode 0xffffffff?
+
+**L9.** Apakah unsupported model sama dengan ilegal universal?
+
+**L10.** Apakah model mengimplementasikan register trap privilege?
+
+**L11.** Apa arti clock-to-Q?
+
+**L12.** Apa arti setup?
+
+**L13.** Baca register 1.5 ns dan immediate 0.7 ns paralel. Durasi gabungan?
+
+**L14.** Jika dua komponen 1.2 dan 0.8 ns seri?
+
+**L15.** Tclock=10 ns. Frekuensi ideal?
+
+**L16.** Tclock=4 ns. Frekuensi ideal?
+
+**L17.** CPI=1, periode 8 ns, 200 instruksi. Waktu?
+
+**L18.** Dalam mesin clock tunggal, apakah jalur ADD 5 ns membuat clock otomatis 5 ns?
+
+**L19.** Sebutkan dua alasan hasil fmax ilustratif tidak dapat digunakan sebagai spesifikasi chip.
+
+**L20.** Apa fungsi register IR pada multi-cycle?
+
+**L21.** Apa fungsi ALUOut?
+
+**L22.** Apa fungsi MDR pada load?
+
+**L23.** Apa fungsi PC lama ketika PC sudah dihitung lebih awal?
+
+**L24.** F,D,X,W memerlukan berapa siklus?
+
+**L25.** F,D,X,M,W memerlukan berapa siklus?
+
+**L26.** 40% instruksi 4 siklus, 60% 5. CPI?
+
+**L27.** CPI4.6, periode 2 ns. Waktu rata-rata?
+
+**L28.** Satu ALU dan dua operasi yang saling bergantung. Dapat dikerjakan serentak?
+
+**L29.** Mengapa memori single-port dapat dipakai pada F dan M multi-cycle?
+
+**L30.** Apakah register internal IR harus terlihat ISA?
+
+**L31.** Apa nilai awal x1 dalam program model setelah instruksi pertama?
+
+**L32.** Apa nilai x2 setelah putaran kedua?
+
+**L33.** Berapa kali BNE diambil dalam trace?
+
+**L34.** PC branch BNE program berada di mana?
+
+**L35.** Nilai link x4 setelah JAL di alamat28?
+
+**L36.** Apa hasil instruksi pada alamat36?
+
+**L37.** Berapa instruksi sebelum driver berhenti?
+
+**L38.** Mengapa driver membatasi langkah maksimum?
+
+**L39.** Apa beda oracle dengan decoder yang diuji?
+
+**L40.** Mengapa seluruh memori diperiksa?
+
+#### Evaluasi mandiri
+
+Masing-masing 4 poin; target 32/40. Jelaskan alasan untuk kesalahan target, model waktu, dan tes negatif. Jangan menganggap satu trace membuktikan kesesuaian ISA penuh.
+
+**E1.** BNE x3,x4 offset2, PC=12, x3=x4=8. Putuskan langkah dan hasil.
+
+**E2.** JALR x5,1(x5), awal x5=103, PC=8. Tentukan target/link.
+
+**E3.** Hitung jalur load tabel contoh bila baca memori data meningkat dari 2.5 ke 4.0 ns.
+
+**E4.** 300 instruksi, CPI 1, periode 9.6 ns. Waktu?
+
+**E5.** Multi-cycle 60% 4,40% 5 siklus, periode1.8 ns. Bandingkan single-cycle 9.6 ns.
+
+**E6.** Mengapa model F,D,X,M,W tidak otomatis membuktikan hardware punya satu adder?
+
+**E7.** Berapa pembandingan state untuk 2304 kasus × (1PC+32 register+64 byte)?
+
+**E8.** Rancang tes negatif store yang menjaga memori penuh.
+
+**E9.** Rancang tes JALR rd=rs1 yang membedakan nilai lama vs link baru.
+
+**E10.** Buktikan x0 selalu nol pada state sah dengan induksi singkat.
+
+#### Kunci dan pembahasan
+
+**L1.** 112.
+
+**L2.** 104; alignment target hipotetis tidak memicu trap.
+
+**L3.** Target102 tidak selaras; penolakan model.
+
+**L4.** Link84, target76.
+
+**L5.** Jumlah101, target100, link24.
+
+**L6.** Target40, x5=16.
+
+**L7.** Sumber harus berasal dari keadaan lama.
+
+**L8.** Unsupported, exception JS, tidak commit.
+
+**L9.** Tidak; subset model belum mencakup semua ekstensi/instruksi.
+
+**L10.** Tidak, hanya menolak langkah dengan exception JS.
+
+**L11.** Waktu dari tepi clock hingga output register tersedia.
+
+**L12.** Waktu input harus stabil sebelum tepi penulisan.
+
+**L13.** Maksimum 1.5 ns.
+
+**L14.** Jumlah 2 ns.
+
+**L15.** 100 MHz.
+
+**L16.** 250 MHz.
+
+**L17.** 1600 ns.
+
+**L18.** Tidak; periode ditentukan jalur terpanjang yang relevan.
+
+**L19.** Belum ada timing fisik/wiring dan margin skew/jitter/corner/hold.
+
+**L20.** Menahan kata instruksi lintas siklus.
+
+**L21.** Menahan hasil ALU, misalnya alamat efektif.
+
+**L22.** Menahan data memori sebelum writeback.
+
+**L23.** Basis target relatif branch/jump dan link yang tepat.
+
+**L24.** 4.
+
+**L25.** 5.
+
+**L26.** 0.4×4+0.6×5=4.6.
+
+**L27.** 9.2 ns/instruksi.
+
+**L28.** Tidak oleh satu ALU tanpa rancangan tambahan; jadwalkan siklus berbeda.
+
+**L29.** Kedua state berbeda siklus.
+
+**L30.** Tidak.
+
+**L31.** 3.
+
+**L32.** 5.
+
+**L33.** 2 kali; ketiga tidak diambil.
+
+**L34.** 16, dan target saat true adalah 8.
+
+**L35.** 32.
+
+**L36.** ADDI x0,x0,99 membuang hasil, x0 tetap 0.
+
+**L37.** 15.
+
+**L38.** Menghindari loop tak berakhir pada kasus kegagalan; 40 bukan opcode halt.
+
+**L39.** Oracle memakai mnemonic/operand asli, bukan membongkar kata biner.
+
+**L40.** Menangkap penulisan tak sengaja ke byte yang tidak seharusnya berubah.
+
+**E1.** False, sequential PC16, tidak ada perubahan register/memori; target14 tidak dipakai.
+
+**E2.** 103+1=104, bit rendah 0, target104; link12.
+
+**E3.** LW 8.1+1.5=9.6 ns, batas frekuensi ideal 104.17 MHz jika jalur lain lebih cepat.
+
+**E4.** 2880 ns.
+
+**E5.** CPI4.4, waktu rata-rata7.92 ns; lebih cepat dalam asumsi ini.
+
+**E6.** State hanya jadwal abstrak; perlu menetapkan dependensi operasi tiap state dan jalur data yang tersedia.
+
+**E7.** 2304×97=223488.
+
+**E8.** Gunakan alamat 62 pada M panjang64, word store berukuran empat dan misaligned/out-of-bounds; snapshot semua state sebelum, penolakan lalu snapshot harus sama.
+
+**E9.** x1 awal7, PC0, immediate1: target8 dan x1=4; jika memakai link baru akan target4, salah.
+
+**E10.** Awal nol; commit writeback tidak menulis rd0 dan menegakkan nol; kegagalan terjadi sebelum commit; karenanya nol setelah setiap langkah.
+
+#### Kredit dan batas sumber
+
+- K29, MIT 6.004 Spring 2017 [13.1 Building the Beta](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c13/c13s1/), slides 1–4, 6–8, 17–30 tentang kinerja, jalur fetch/decode, branch, trap dan control. Beta menghitung branch dari PC+4 dengan offset word dan menyimpan exception pointer sendiri; RISC-V tidak disamakan dengannya. Multi-cycle jadwal dan angka timing bab ini adalah model turunan sendiri, bukan hasil ukur atau salinan desain Beta.
+- K19, [RV32I v2.1 §§1.1–1.6 dan §1.8, edisi 20240411](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html). Model partial memakai kontrak instruksi yang dicantumkan dan penolakan lokal eksplisit.
+- K30, [Nand2Tetris Project 5](https://www.nand2tetris.org/project05), metodologi unit test dan program integration test Hack; program dan model JS di sini dibuat sendiri untuk RV32I subset.
+
+### Bab 9.1 A — Waktu CPU dan pipeline lima tahap
+
+#### TCA09.01 — Waktu CPU, instruction count, CPI dan frequency
+
+Pada bab sebelumnya, kita membangun jalur data yang mampu menjalankan satu instruksi. Kini pertanyaan berubah: seberapa cepat program dapat diselesaikan, tanpa mengubah makna instruksi yang telah ditetapkan ISA?
+
+**Waktu CPU** adalah waktu yang dihabiskan untuk eksekusi yang sedang dihitung. Tetapkan dahulu batas pengukuran. Waktu berlalu pada jam dinding dapat meliputi penjadwalan sistem operasi, waktu tidur, I/O, dan pekerjaan lain; tidak selalu sama dengan waktu CPU untuk satu thread.
+
+**Instruction count** (IC) adalah banyak instruksi dinamis yang sungguh selesai dalam interval pengukuran. Instruksi yang muncul sekali dalam source atau executable dapat dijalankan jutaan kali melalui loop. Instruksi salah prediksi yang kemudian dibatalkan tidak dihitung sebagai instruksi arsitektural selesai dalam IC.
+
+**CPI** adalah cycles per instruction, jumlah siklus rata-rata per instruksi selesai. **Frequency** adalah jumlah siklus per detik; istilah frekuensi berasal dari Latin *frequens*, yang berarti kerap. Dengan clock period $T_{\rm clk}=1/f$, hubungan dalam interval dengan frekuensi tetap adalah
+
+```math
+t_{\rm CPU}=IC\cdot CPI\cdot T_{\rm clk}=\frac{IC\cdot CPI}{f}.
+```
+
+Jika IC=120 juta, CPI=1.5 dan f=2 GHz, jumlah siklus 180 juta. Waktu 0.09 detik. Ini hasil model deterministik dengan data yang diasumsikan, bukan pengukuran CPU fisik.
+
+Sebagai contoh lain, sebuah rancangan A memiliki IC=100 juta, CPI=1, clock 1 GHz. Rancangan B menjalankan IC sama, CPI=1.4, clock 2 GHz. Waktu A=0.1 detik, B=0.07 detik. CPI B lebih besar tetapi waktu lebih kecil.
+
+**IPC** adalah instructions per cycle. Pada interval sama dengan jumlah siklus dan instruksi positif, IPC=1/CPI. Jangan merata-ratakan nilai CPI yang berasal dari kelompok dengan banyak instruksi berbeda tanpa pembobotan yang tepat.
+
+Untuk frekuensi berubah, pisahkan interval j dengan $C_j$ siklus dan $f_j$ frekuensi. Jumlahkan $t=\sum_j C_j/f_j$. Membagi total siklus dengan rata-rata aritmetika semua frekuensi tidak otomatis tepat.
+
+#### TCA09.02 — Pipelining, latency dan throughput
+
+**Latency** adalah waktu dari mula sebuah pekerjaan sampai hasilnya tersedia, dari Latin *latere* (tersembunyi/menunggu). **Throughput** adalah jumlah pekerjaan yang selesai per unit waktu. Keduanya berbeda.
+
+Bayangkan lima langkah pengolahan, dengan delay kombinasi 120,180,250,150,100 ps berturut-turut. Satu pelaksanaan tanpa pembagian tahap membutuhkan jumlah 800 ps, ditambah overhead register jika dimodelkan.
+
+**Pipeline** (jalur pengolahan bertahap) memisahkan langkah ke beberapa tahap, masing-masing dipisahkan register. Ketika instruksi pertama masuk tahap kedua, tahap pertama dapat memulai instruksi berikutnya.
+
+Clock period minimum dalam model sederhana dengan overhead register per tahap 30 ps adalah
+
+```math
+T_{\rm clk}\geq \max(120,180,250,150,100)+30=280\ \text{ps}.
+```
+
+Overhead dapat memuat clock-to-Q, setup dan margin skew yang ditentukan desain. Syarat hold adalah kendala delay minimum terpisah; menambah clock period saja tidak otomatis memperbaiki hold violation.
+
+Latency ideal satu instruksi melewati lima tahap adalah 5×280=1400 ps, lebih besar dari delay tanpa pipeline 800 ps. Tetapi setelah terisi penuh, satu instruksi dapat selesai setiap 280 ps.
+
+Dalam model k tahap yang masing-masing memerlukan satu siklus, N pekerjaan independen, tanpa bubble dan dengan satu pekerjaan baru per siklus:
+
+```math
+C(N)=N+k-1.
+```
+
+Pembuktian: pekerjaan pertama selesai pada akhir siklus k. Setiap pekerjaan berikutnya selesai satu siklus setelah sebelumnya. Pekerjaan terakhir selesai pada siklus k+(N−1).
+
+Untuk N=100, k=5, periode 280 ps, total 104×280=29120 ps=29.12 ns. Tanpa pipeline dengan waktu 800 ps per instruksi, total 80 ns. Speedup sekitar 2.75 kali, bukan otomatis lima kali.
+
+Dua biaya muncul: pengisian dan pengosongan pipeline, serta tahap paling lambat menentukan periode semua tahap. Lebih banyak tahap juga menambah register dan potensi hazard. Ini alasan mengapa "pipeline selalu mengurangi latency" adalah kesimpulan yang salah.
+
+#### TCA09.03 — Lima tahap IF-ID-EX-MEM-WB dan register pipeline
+
+Model pengajaran kita adalah pipeline **in-order single-issue** lima tahap. In-order berarti instruksi bergerak menurut urutan program; single-issue berarti paling banyak satu instruksi baru diterbitkan per siklus. Ini adalah rancangan abstrak yang lazim untuk menjelaskan RISC sederhana, bukan pernyataan bahwa setiap prosesor RISC-V menggunakan lima tahap.
+
+- **IF**, instruction fetch: baca instruksi menurut PC, hitung calon PC berikutnya.
+- **ID**, instruction decode: dekode opcode, baca register sumber, bentuk immediate dan sinyal kontrol.
+- **EX**, execute: lakukan operasi ALU, perhitungan alamat, atau keputusan cabang dalam model ini.
+- **MEM**, memory access: jalankan load/store; operasi nonmemori meneruskan hasil.
+- **WB**, write-back: commit hasil register sesuai izin penulisan.
+
+Gunakan register pipeline IF/ID, ID/EX, EX/MEM dan MEM/WB. Masing-masing menyimpan data yang dibutuhkan tahap berikutnya, termasuk PC instruksi, nilai operand, nomor register tujuan, sinyal kontrol, dan bit valid yang menandai apakah isi merupakan instruksi yang hidup.
+
+Jika register tujuan I1 tidak ikut bergerak bersama hasil I1, tahap WB bisa menulis hasil ke register instruksi yang lain. Pipeline benar membutuhkan data **dan identitas** tetap konsisten.
+
+Tiga instruksi independen A,B,C bergerak sebagai berikut.
+
+| Siklus | IF | ID | EX | MEM | WB |
+|---|---|---|---|---|---|
+| 1 | A | — | — | — | — |
+| 2 | B | A | — | — | — |
+| 3 | C | B | A | — | — |
+| 4 | — | C | B | A | — |
+| 5 | — | — | C | B | A |
+| 6 | — | — | — | C | B |
+| 7 | — | — | — | — | C |
+
+Tabel mengacu pada pekerjaan yang berada di tahap selama siklus. Register tahap berubah pada tepi clock yang disepakati. A selesai pada akhir siklus 5, C pada akhir siklus 7.
+
+Untuk operasi load, kita asumsikan data memory menghasilkan nilai di akhir tahap MEM dan hasil dapat dipakai melalui forwarding pada EX siklus berikutnya. Untuk store, alamat dihitung di EX, data disediakan ke MEM, store berizin boleh mengubah memori di MEM. Register WB tidak ditulis oleh store. Tahap kosong direpresentasikan oleh valid=0; jangan menyamakan bit kosong dengan sebuah instruksi NOP yang sah tanpa memeriksa kontrak penghitung instruksi.
+
+Catatan penting: sumber MIT menggunakan Beta dengan tahap RF/ALU dan jalur bypass ke RF. Ketersediaan data load berbeda menurut timing register dan memori. Trace di buku ini memakai asumsi yang telah disebutkan, bukan menyalin siklus Beta.
+
+#### TCA09.04 — Structural hazard dan resource conflict
+
+**Hazard** adalah kondisi yang jika diabaikan dapat merusak aturan kemajuan atau hasil yang benar. Kata ini dalam bahasa Inggris merujuk pada bahaya atau risiko. **Structural hazard** muncul ketika dua pekerjaan membutuhkan sumber daya yang sama pada waktu yang sama, tetapi kapasitas sumber daya tidak mencukupi.
+
+Misalkan IF dan MEM memakai satu port memori bersama, hanya satu akses per siklus. Saat sebuah load berada di MEM dan instruksi lain hendak melakukan fetch di IF, kedua akses konflik.
+
+Ada beberapa solusi desain:
+
+1. Prioritaskan akses data dan hentikan fetch pada siklus itu.
+2. Tambah port sehingga dua akses dapat berjalan, jika implementasi mendukungnya.
+3. Pisahkan instruction-cache dan data-cache pada tingkat tersebut, meskipun tingkat memori bawah bisa kembali berbagi bandwidth.
+
+Pilihan pertama mempertahankan arsitektur dengan biaya kesempatan fetch. Pilihan kedua dan ketiga menambah area, energi atau kompleksitas. Tidak ada satu solusi yang selalu terbaik.
+
+Trace contoh instruksi A=load independen, B,C,D=ALU independen. IF dilakukan pada siklus 1,2,3. A memakai port MEM siklus 4, sehingga D tidak bisa difetch pada saat itu. D masuk IF siklus 5 dan selesai siklus 9, dibandingkan siklus 8 tanpa konflik.
+
+Kita tidak boleh menambahkan stall kedua ke tahap EX A hanya karena IF berhenti; tahap depan dapat terhenti sementara tahap belakang tetap bergerak. Aturan valid, enable dan back-pressure (tekanan kembali ke tahap sebelumnya) harus dijelaskan secara eksplisit.
+
+Konflik juga bisa terjadi pada unit perkalian tunggal, register port atau jalur write-back. Hal ini berbeda dari data dependence: dua instruksi independen pun dapat mengalami konflik struktur.
+
+#### TCA09.05 — RAW dependence, forwarding dan interlock
+
+**Dependence** adalah hubungan semantik antar operasi, sedangkan hazard adalah persoalan timing implementasi. Contoh dua instruksi:
+
+```text
+ADD x5, x1, x2
+SUB x6, x5, x3
+```
+
+SUB membaca x5 yang ditulis ADD sebelumnya. Ini **RAW** (read after write), ketergantungan baca setelah tulis. Dalam model kita, ADD berada pada EX siklus 3 dan menghasilkan x5 pada akhir siklus itu. SUB normalnya berada pada EX siklus 4, tetapi pembacaan awal di ID dapat membawa nilai x5 lama.
+
+**Forwarding** atau bypassing mengalirkan nilai hasil langsung dari register pipeline yang tepat ke input EX, tanpa menunggu nilai ditulis ke register file lalu dibaca kembali. Pada contoh, EX/MEM ADD menyediakan nilai baru pada siklus EX SUB. Tidak diperlukan stall dalam asumsi timing ini.
+
+Jika beberapa instruksi terdahulu menulis register sama, pilih penulis termuda yang sudah lebih tua daripada konsumen dalam urutan program. Misal A menulis x5, lalu B menulis x5 lagi, C membaca x5. Mengambil nilai A sementara B lebih baru akan salah. Bila hasil B belum tersedia, konsumen harus menunggu, bahkan jika hasil A sudah ada.
+
+Untuk mendeteksi hazard, logika membandingkan nomor register tujuan instruksi yang valid dan diizinkan menulis dengan nomor register sumber instruksi konsumen yang sungguh dipakai. Register konstanta nol pada RV32I bukan tujuan penulisan yang efektif.
+
+**Interlock** adalah kendali yang mencegah instruksi maju ketika syarat operand atau sumber daya belum terpenuhi. Forwarding mengurangi sebagian stall, tetapi tidak dapat menghasilkan data yang belum dihitung. Jika operand tidak siap pada saat dibutuhkan, interlock harus menahan konsumen.
+
+WAW (write after write) dan WAR (write after read) adalah ketergantungan nama yang perlu diperhatikan pada desain yang memungkinkan penulisan atau pembacaan di luar urutan. Dalam pipeline lima tahap in-order dengan semua pembacaan/penulisan pada tahap tetap, urutan tersebut terjaga secara alami. Hal ini tidak berarti semua RAW hilang.
+
+#### Latihan berjenjang
+
+**1.** IC=80 juta, CPI=1.25, f=2 GHz. Cari waktu CPU.
+
+**2.** IC=50 juta, total siklus 75 juta. Cari CPI.
+
+**3.** CPI=0.8 pada interval yang sama. Cari IPC.
+
+**4.** Satu loop memiliki 6 instruksi dan berjalan 100 kali. Berapa IC dinamis loop jika tiap iterasi mengeksekusi keenamnya?
+
+**5.** IC=20 juta, CPI=2, f=4 GHz. Cari waktu CPU.
+
+**6.** Jika IC dan CPI tetap, apa akibat menggandakan f?
+
+**7.** Sistem A menghabiskan 30 juta siklus pada 1 GHz; B 60 juta siklus pada 3 GHz. Bandingkan waktunya untuk tugas sama.
+
+**8.** Dua fase mempunyai IC 10 dan 90, CPI 3 dan 1. Cari CPI keseluruhan.
+
+**9.** 20 juta siklus pada 1 GHz, 40 juta siklus pada 2 GHz. Cari waktu total.
+
+**10.** Jelaskan mengapa instruksi salah prediksi yang dibatalkan tidak boleh ditambahkan sebagai IC arsitektural selesai.
+
+**11.** Pipeline 4 tahap ideal, N=1. Berapa siklus?
+
+**12.** Pada 11, N=20. Berapa siklus?
+
+**13.** Pipeline 5 tahap, clock 200 ps, 40 instruksi ideal. Cari waktu.
+
+**14.** Pada 13, cari latency satu instruksi.
+
+**15.** Delay tahap 80,160,120 ps dan overhead 20 ps. Cari periode minimum model.
+
+**16.** Tanpa pipeline delay 360 ps, model 15 untuk 10 pekerjaan. Hitung speedup.
+
+**17.** Jika satu tahap dilambatkan dari 160 ke 200 ps, periode baru pada 15?
+
+**18.** Apakah throughput ideal lima tahap berarti lima instruksi selesai per siklus?
+
+**19.** Jelaskan bedanya latency dan throughput.
+
+**20.** Apakah memperkecil periode clock saja menyelesaikan semua kendala hold?
+
+**21.** Pada pipeline 5 tahap ideal, instruksi kedua berada di EX siklus berapa?
+
+**22.** Pada 21, instruksi keempat selesai pada akhir siklus berapa?
+
+**23.** Instruksi load membutuhkan hasil perhitungan alamat dari tahap apa?
+
+**24.** Tahap mana yang menulis hasil register?
+
+**25.** Mengapa nomor register tujuan harus ikut dibawa bersama data?
+
+**26.** Bit valid=0 pada tahap MEM. Bolehkah isinya menyebabkan store?
+
+**27.** Apa perbedaan bubble dan NOP arsitektural?
+
+**28.** Mengapa clock edge yang konsisten diperlukan?
+
+**29.** Jika IF memakai satu port memori dan MEM juga membutuhkan port itu pada siklus sama, apa jenis hazard?
+
+**30.** Dalam trace A load, B,C,D ALU independen satu port, kapan D mulai IF?
+
+**31.** Pada 30, kapan D selesai?
+
+**32.** Dua operasi independen memerlukan multiplier tunggal yang sibuk. Apakah data dependence diperlukan agar konflik terjadi?
+
+**33.** Sebutkan dua strategi terhadap konflik IF/MEM.
+
+**34.** Apa arti RAW pada urutan ADD x8,x1,x2; SUB x9,x8,x3?
+
+**35.** Pada 34, hasil ADD siap akhir EX, SUB memerlukan awal EX berikutnya. Apakah forwarding cukup?
+
+**36.** A menulis x5, B menulis x5, C membaca x5. Nilai siapa yang dibutuhkan C?
+
+**37.** Jika hasil B pada 36 belum siap, apakah C boleh memakai A?
+
+**38.** Mengapa register tujuan x0 tidak diperlakukan sama seperti register yang dapat ditulis?
+
+**39.** Bedakan forwarding dan interlock.
+
+**40.** Apakah pipeline lima tahap merupakan syarat ISA RV32I?
+
+#### Kunci latihan
+
+**1.** $80\cdot10^6(1.25)/(2\cdot10^9)=0.05$ s.
+
+**2.** 1.5.
+
+**3.** 1.25.
+
+**4.** 600.
+
+**5.** 0.01 s.
+
+**6.** Waktu menjadi setengah, dalam asumsi IC,CPI tak berubah.
+
+**7.** A=0.03 s, B=0.02 s; B lebih cepat meskipun siklus lebih banyak.
+
+**8.** $(10(3)+90(1))/100=1.2$.
+
+**9.** 0.02+0.02=0.04 s.
+
+**10.** Tidak menghasilkan efek instruksi arsitektural yang selesai; biayanya termasuk siklus terpakai, bukan IC yang sama.
+
+**11.** 4.
+
+**12.** 23.
+
+**13.** $(40+4)200=8800$ ps=8.8 ns.
+
+**14.** $5(200)=1000$ ps.
+
+**15.** 180 ps.
+
+**16.** $(10\cdot360)/(12\cdot180)=5/3$.
+
+**17.** 220 ps.
+
+**18.** Tidak, hanya satu instruksi per siklus pada pipeline single-issue ideal.
+
+**19.** Latency adalah waktu satu operasi, throughput laju operasi selesai.
+
+**20.** Tidak, hold bergantung pada delay minimum dan timing edge; memperlambat atau mempercepat periode tidak otomatis memperbaikinya.
+
+**21.** Siklus 4.
+
+**22.** Siklus 8.
+
+**23.** EX.
+
+**24.** WB.
+
+**25.** Untuk memastikan hasil instruksi ditulis ke tujuan yang sesuai, bukan tujuan instruksi lain yang berada di tahap berbeda.
+
+**26.** Tidak, valid=0 harus menonaktifkan efek.
+
+**27.** Bubble adalah slot tanpa instruksi aktif. NOP arsitektural adalah instruksi sah yang dapat dihitung sebagai retired walaupun tidak mengubah data tertentu.
+
+**28.** Supaya data dan kontrol antar register tahap mewakili instruksi dan siklus yang sama.
+
+**29.** Structural hazard.
+
+**30.** Siklus 5 karena port terpakai A di siklus 4.
+
+**31.** Siklus 9.
+
+**32.** Tidak, cukup kebutuhan sumber daya bersama melebihi kapasitas.
+
+**33.** Stall fetch, atau tambah port/pisahkan cache sesuai desain.
+
+**34.** SUB memerlukan hasil x8 dari ADD yang lebih tua.
+
+**35.** Ya pada asumsi jalur EX/MEM→EX yang tepat.
+
+**36.** Hasil B.
+
+**37.** Tidak; harus menunggu B.
+
+**38.** Pada RV32I x0 selalu nol; tulisan ke x0 tidak menghasilkan nilai baru untuk konsumen.
+
+**39.** Forwarding memberi hasil yang sudah tersedia lewat jalur langsung; interlock menahan instruksi jika syarat belum terpenuhi.
+
+**40.** Tidak. ISA menentukan perilaku arsitektural, bukan jumlah tahap internal.
+
+#### Evaluasi mandiri
+
+**E1.** Rancangan X memakai 200 juta instruksi, CPI=1.2, f=2 GHz; Y 180 juta instruksi, CPI=1.5, f=3 GHz. Bandingkan waktu dan speedup.
+
+**E2.** Dua fase dinamis, masing-masing 200 dan 800 instruksi dengan CPI 2 dan 0.75. Cari total siklus dan CPI.
+
+**E3.** Pipeline 4 tahap delay 150,210,120,180 ps, overhead 25 ps. Cari periode, latency satu instruksi, dan waktu 50 instruksi ideal.
+
+**E4.** Bandingkan E3 dengan model unpipelined yang memerlukan jumlah delay 660 ps per instruksi (tanpa overhead tambahan).
+
+**E5.** Buat tabel lima tahap untuk empat instruksi independen.
+
+**E6.** Jelaskan fungsi valid, nomor tujuan, sinyal write-enable dan operand yang dibawa register pipeline.
+
+**E7.** IF dan MEM berbagi satu port. Instruksi pertama load, diikuti empat ALU independen. Tunjukkan siklus fetch kelima instruksi.
+
+**E8.** Urutan ADD x3,x1,x2; ADD x4,x3,x5; SUB x6,x4,x7. Dengan forwarding ALU hasil akhir EX ke EX siklus berikutnya, cari siklus EX tiap instruksi dan jumlah stall.
+
+**E9.** A dan B berurutan menulis x3; C membaca x3. Jika B belum selesai, jelaskan prioritas dan syarat stall.
+
+**E10.** Jelaskan mengapa perubahan ISA untuk memaksakan jadwal pipeline tertentu dapat membatasi implementasi masa depan.
+
+#### Pembahasan evaluasi
+
+**E1.** X $200\cdot10^6(1.2)/(2\cdot10^9)=0.12$ s. Y $180\cdot10^6(1.5)/(3\cdot10^9)=0.09$ s. Speedup $0.12/0.09=4/3$.
+
+**E2.** Total $200(2)+800(0.75)=1000$ siklus. Total IC 1000, CPI 1.
+
+**E3.** Periode 210+25=235 ps; latency 4×235=940 ps; 53 siklus untuk 50 instruksi, waktu 12455 ps=12.455 ns.
+
+**E4.** Unpipelined $50(660)=33000$ ps. Speedup $33000/12455\approx2.65$.
+
+**E5.** Instruksi I1 masuk IF siklus 1, I2 siklus 2, I3 siklus 3, I4 siklus 4. Masing-masing berada di ID,EX,MEM,WB satu, dua, tiga, empat siklus setelah IF. Maka WB terjadi 5,6,7,8; tabel dapat dibaca sebagai diagonal tahap.
+
+**E6.** Valid membedakan instruksi hidup dan bubble, tujuan menunjukkan register hasil, write-enable mencegah penulisan yang tidak sah, operand/hasil membawa nilai yang dihitung. Semua harus bergerak sinkron dengan instruksi yang sama.
+
+**E7.** Fetch 1,2,3,5,6. Siklus 4 dipakai akses data load; setelah itu hanya ALU sehingga port bebas.
+
+**E8.** EX pada siklus 3,4,5. Ketergantungan masing-masing dipenuhi oleh hasil akhir EX sebelumnya yang tersedia di EX siklus berikutnya. Nol stall.
+
+**E9.** Pilih penulis terbaru sebelum C, yaitu B. Jika nilai B tersedia, forward B. Jika belum, stall C; hasil A tidak menggantikan nilai B.
+
+**E10.** Jumlah tahap, lokasi cabang dan jalur hasil merupakan pilihan microarchitecture. Jika ISA memaksakan jadwal tertentu, perubahan desain bisa menuntut mempertahankan efek historis yang tidak lagi efisien. Definisi arsitektural yang terpisah memungkinkan banyak implementasi benar.
+
+#### Pemeriksaan trace yang dapat direproduksi
+
+Kode model JavaScript berikut menyimulasikan hanya aliran lima tahap dengan instruksi independen. Ia tidak menyimulasikan register ISA, timing listrik, branch atau cache. Indeks instruksi dimulai dari nol. Aturan konflik menghentikan fetch jika LD dari tahap EX lama akan berada di MEM pada siklus baru.
+
+```javascript
+function trace(ops, singlePort) {
+  let pipe = [null,null,null,null,null], next = 0, cycle = 0;
+  const fetch = [], retire = [];
+  while (next < ops.length || pipe.slice(0,4).some(x => x !== null)) {
+    cycle++;
+    const conflict = singlePort && pipe[2] !== null &&
+      ops[pipe[2]] === "LD";
+    pipe = [
+      next < ops.length && !conflict ? next++ : null,
+      pipe[0], pipe[1], pipe[2], pipe[3]
+    ];
+    if (pipe[0] !== null) fetch.push(cycle);
+    if (pipe[4] !== null) retire.push(cycle);
+  }
+  return { fetch, retire };
+}
+console.log(trace(["LD","ALU","ALU","ALU","ALU"], true));
+```
+
+Perhitungan independen model ini menghasilkan fetch [1,2,3,5,6] dan retire [5,6,7,9,10]. Untuk empat ALU tanpa konflik, fetch [1,2,3,4] dan retire [5,6,7,8]. Hasilnya cocok dengan trace dan soal, bukan pengukuran CPU aktual.
+
+#### Sumber dan batas model
+
+K29 Chris Terman, MIT 6.004 *Computation Structures*, Spring 2017, [15.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s1/) (waktu CPU, tahap Beta, register, data hazard dan bypass); [21.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s1/) (overhead kedalaman, ILP). Model lima tahap IF-ID-EX-MEM-WB di sini berbeda detail timing dari Beta IF-RF-ALU-MEM-WB. Sumber K19 [RISC-V Unprivileged ISA versi 20240411, RV32I](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html) §1.1 untuk register x0 dan kebebasan implementasi ISA.
+
+Seluruh angka clock, trace, instruksi dan soal merupakan model pengajaran buatan; bukan benchmark CPU fisik.
+
+### Bab 9.1 B — Stall, prediksi, retirement dan batas kinerja
+
+#### TCA09.06 — Load-use hazard, stall dan bubble
+
+Pada pipeline sebelumnya, hasil ALU tersedia pada akhir EX. Namun load membutuhkan data memory pada akhir MEM. Perbedaan satu tahap ini menyebabkan **load-use hazard**, ketika instruksi berikutnya memakai hasil load terlalu cepat.
+
+Pertimbangkan:
+
+```text
+I1: LW  x5, 0(x1)
+I2: ADD x6, x5, x2
+I3: XOR x7, x3, x4
+```
+
+Dalam model lima tahap kita, I1 berada pada EX siklus 3, MEM siklus 4 dan WB siklus 5. Jika I2 maju biasa, ia akan membutuhkan x5 pada EX siklus 4, sebelum load selesai. Forwarding tidak memiliki nilai yang benar pada awal siklus itu.
+
+**Stall** adalah penahanan kemajuan suatu tahap. **Bubble** adalah slot tidak valid yang masuk ke tahap berikutnya agar instruksi yang lebih tua tetap dapat maju. Pada saat interlock mendeteksi load di EX dan konsumen di ID, tahan PC serta IF/ID dan masukkan bubble ke EX pada siklus 4. Setelah data tersedia, I2 boleh maju ke EX pada siklus 5.
+
+| Siklus | IF | ID | EX | MEM | WB |
+|---|---|---|---|---|---|
+| 1 | I1 | — | — | — | — |
+| 2 | I2 | I1 | — | — | — |
+| 3 | I3 | I2 | I1 | — | — |
+| 4 | I3 tertahan | I2 | — | I1 | — |
+| 5 | — | I3 | I2 | — | I1 |
+| 6 | — | — | I3 | I2 | — |
+| 7 | — | — | — | I3 | I2 |
+| 8 | — | — | — | — | I3 |
+
+Kolom IF siklus 4 menunjukkan slot front-end ditahan, bukan I3 diambil dan diterbitkan kedua kali. Satu bubble menyebabkan instruksi terakhir selesai pada akhir siklus 8, bukan 7.
+
+Dalam Beta pada K29, operand dibutuhkan pada tahap RF dan data load baru tersedia di WB, sehingga contoh load-use sumber memasukkan dua bubble meskipun punya bypass penuh. Jangan menempel angka "satu stall" atau "dua stall" ke semua arsitektur: ketersediaan nilai dan lokasi pemakaian menentukan jawabannya.
+
+Jika load terlewat cache, hasil bisa lebih lambat daripada akhir MEM nominal. Interlock harus memakai kondisi data benar-benar siap, bukan sekadar menghitung satu siklus. Model cache miss, non-blocking cache dan penjadwalan lebih lanjut berbeda.
+
+Compiler dapat menyusun ulang:
+
+```text
+LW  x5, 0(x1)
+XOR x7, x3, x4
+ADD x6, x5, x2
+```
+
+Instruksi XOR independen mengisi slot yang semula bubble, sehingga ADD memakai hasil load pada waktunya. Namun perpindahan instruksi hanya sah jika dependensi register, memori, kontrol dan semantik exception yang relevan tetap terjaga. Compiler tidak boleh memindahkan sembarang load/store hanya agar tabel pipeline tampak bagus.
+
+#### TCA09.07 — Control hazard, flush dan branch prediction
+
+**Control hazard** muncul ketika fetch berikutnya bergantung pada keputusan instruksi kontrol, seperti cabang. Jika keputusan belum diketahui, fetch dapat menunggu atau menebak.
+
+Dalam model RV32I tanpa instruksi compressed, PC berikutnya secara sekuensial adalah PC+4. Untuk cabang, PC target bergantung pada kondisi dan offset. Kita asumsikan keputusan cabang muncul di akhir EX.
+
+**Branch prediction** adalah prediksi jalur program sebelum keputusan nyata tersedia. Prediksi "selalu tidak diambil" (always not taken) melanjutkan PC+4. Jika cabang tidak diambil, tidak ada instruksi yang perlu dibatalkan. Jika diambil, dua instruksi yang lebih muda berada di ID dan IF ketika cabang menyelesaikan EX.
+
+**Flush** adalah membatalkan slot yang salah jalur dengan menghapus valid dan semua izin efek yang terkait. Fetch dialihkan ke target pada siklus setelah keputusan. Jangan menghapus instruksi yang lebih tua dan benar.
+
+Contoh branch B di IF siklus 1, kandidat salah W1 dan W2 di IF siklus 2 dan 3. Ketika B selesai EX siklus 3 dan memutuskan taken, W1/W2 dibatalkan. Target T di IF siklus 4 dan selesai WB siklus 8. Jika prediksi benar dan target telah difetch siklus 2, target selesai siklus 6. Selisih dua siklus pada model ini.
+
+Prediktor arah dan prediktor target adalah pertanyaan berbeda: bahkan mengetahui taken belum cukup jika alamat target belum siap. Implementasi aktual dapat memakai sejarah cabang, tabel target, atau struktur lain.
+
+Prediktor dua-bit abstrak memiliki empat keadaan saturating 0,1,2,3: prediksi taken pada 2,3; not taken pada 0,1; outcome taken menaikkan counter hingga maksimum 3, not taken menurunkannya hingga minimum 0.
+
+Mulai state 1 dan outcome T,T,N,T,N,N. Prediksi dan update:
+
+| Outcome | State sebelum | Prediksi | Benar? | State sesudah |
+|---|---|---|---|---|
+| T | 1 | N | Tidak | 2 |
+| T | 2 | T | Ya | 3 |
+| N | 3 | T | Tidak | 2 |
+| T | 2 | T | Ya | 3 |
+| N | 3 | T | Tidak | 2 |
+| N | 2 | T | Tidak | 1 |
+
+Empat salah dari enam outcome. Ini bukan klaim bahwa prediktor dua-bit selalu buruk; urutan outcome dan state awal menentukan hasil.
+
+Prediksi spekulatif boleh mengubah keadaan internal, termasuk metadata cache tertentu, walaupun efek arsitektural instruksi salah jalur dibatalkan. Karena itu pernyataan "flush mengembalikan seluruh keadaan fisik persis sama" terlalu kuat. Kita hanya menjamin efek arsitektural sesuai kontrak; efek mikroarsitektural merupakan isu tersendiri.
+
+#### TCA09.08 — Precise architectural effects dan exception boundary
+
+**Exception** adalah kejadian yang mengganggu pelaksanaan normal instruksi, misalnya instruction encoding yang tidak sah atau akses memori yang harus ditolak. **Interrupt** biasanya berasal dari peristiwa asinkron eksternal. Detail trap, penyebab dan alamat kembali ditentukan ISA serta execution environment.
+
+Precise exception berarti arsitektur menyajikan titik program yang konsisten. Dalam model fault sebelum instruksi selesai, efek semua instruksi yang lebih tua telah diterapkan, sedangkan instruksi penyebab fault dan semua instruksi yang lebih muda belum memiliki efek arsitektural yang dilarang. Handler menerima informasi penyebab serta lokasi sesuai ISA.
+
+Contoh urutan:
+
+```text
+I1: ADD ...   (benar)
+I2: LW  ...   (fault ketika akses alamat)
+I3: ADD ...   (benar secara encoding)
+I4: SW  ...   (muda)
+```
+
+Jika I2 fault, I1 harus menyelesaikan efeknya. I2 tidak boleh menulis hasil load yang tidak sah. I3 dan I4 salah karena secara urutan tidak seharusnya selesai sebelum trap; valid mereka dibatalkan.
+
+Jika I3 lebih dulu mendeteksi illegal instruction sementara I2 masih belum menyelesaikan akses, trap I3 belum boleh diumumkan secara irrevocable. Jika kemudian I2 fault, I2 memiliki prioritas karena lebih tua. Jika I2 ternyata sukses, I3 menjadi fault tertua yang relevan.
+
+Pada pipeline in-order, tahap yang lebih jauh biasanya berisi instruksi lebih tua, tetapi prioritas harus ditentukan oleh usia instruksi hidup, bukan sekadar nomor tahap jika terdapat mekanisme yang berbeda. Store tidak boleh menulis perangkat/memori secara irrevocable jika ada fault instruksi yang lebih tua belum terselesaikan. Untuk model sederhana, kita mengasumsikan pengecekan sebelumnya selesai dan izin store diaktifkan hanya jika aman; rancangan kompleks bisa memakai store queue dan commit.
+
+Untuk interrupt, pilih batas yang sah menurut mesin dan ISA: selesaikan prefix instruksi yang lebih tua, jangan mengumumkan hasil dari instruksi yang belum diizinkan. Tidak semua kejadian memiliki semantics fault yang sama. Sebagai contoh, pembagian nol pada ekstensi integer M RISC-V memiliki hasil yang ditentukan oleh ISA, bukan otomatis trap seperti contoh DIV pada Beta atau ISA lain.
+
+Hindari klaim bahwa pipeline bergantung pada sistem exception tertentu. Satu implementasi dapat menggunakan trap-record atau transformasi mikro-operasi; arsitektur menentukan hasil yang terlihat, bukan bagaimana hardware mencapainya.
+
+#### TCA09.09 — Superscalar, out-of-order dan retirement
+
+**Superscalar** adalah kemampuan mikroarsitektur menangani beberapa instruksi atau mikro-operasi dalam satu siklus, bukan jaminan semuanya selalu selesai bersamaan. Jika lebar retirement maksimum w instruksi arsitektural per siklus, batas ideal CPI untuk interval panjang adalah $1/w$.
+
+**Out-of-order execution** mengizinkan instruksi lebih muda yang operandnya siap berjalan lebih dahulu dari instruksi lebih tua yang menunggu. Hal ini berbeda dari **out-of-order retirement**, yang tidak digunakan dalam model kita. Retirement atau commit berarti menjadikan hasil instruksi bagian dari urutan arsitektural yang sah.
+
+Contoh:
+
+```text
+I1: LW  x5, 0(x1)   ; tertunda
+I2: ADD x6, x5, x2   ; RAW dari I1
+I3: XOR x8, x3, x4   ; independen
+I4: ADD x9, x8, x7   ; RAW dari I3
+```
+
+I1 belum siap dan I2 harus menunggu. I3 dan I4 dapat dieksekusi oleh unit tersedia, jika tidak ada kendala lain. Hasil I3/I4 ditahan sampai instruksi ini dapat retire secara urut setelah I1 dan I2.
+
+**Register renaming** memberi nama fisik unik bagi hasil penulisan baru. Misalkan:
+
+```text
+A: ADD x5, x1, x2
+B: SUB x6, x5, x3
+C: XOR x5, x7, x8
+```
+
+A menulis x5, B membaca x5, C menulis x5 lagi. Dengan renaming, A menghasilkan P10, B membaca P10 dan menghasilkan P11, C menghasilkan P12. Setelah C menjadi penulis arsitektural x5 terbaru, mapping aktif berubah ke P12. B tetap membaca P10 seperti semantik awal.
+
+WAW pada A,C dan WAR pada B,C dapat dieliminasi dengan nama fisik berbeda. RAW A→B tetap ada: B membutuhkan P10 dari A. Nama fisik tidak menyulap nilai sebelum tersedia.
+
+**Reorder buffer** (ROB) melacak hasil dan status penyelesaian menurut urutan program. Pada model umum, instruksi di head ROB yang siap dan bebas exception dapat retire; hasil instruksi lebih muda yang siap menunggu jika head belum siap. Akibatnya kapasitas ROB terbatas bisa habis dan menghambat dispatch.
+
+Jika branch salah prediksi, mapping renaming dan antrean spekulatif perlu dipulihkan ke checkpoint yang benar (atau metode pemulihan ekuivalen), hasil lebih muda dinyatakan tidak valid. Jika head ROB fault, trap muncul pada batas yang tepat, bukan berdasarkan instruksi mana yang kebetulan selesai dahulu.
+
+Memori membutuhkan aturan tambahan, karena alamat load atau store mungkin belum diketahui. Load yang melewati store sebelumnya hanya aman jika hubungan alamat, ordering ISA dan mekanisme pemulihan membenarkannya. Menyelesaikan operasi di luar urutan tidak berarti mempertahankan semua hasil dalam urutan memori yang bebas.
+
+Istilah **ILP**, instruction-level parallelism, menyatakan paralelisme yang tersedia pada level instruksi. Dependensi RAW, konflik unit, miss memori, prediksi cabang, bandwidth fetch/retire dan kapasitas buffer membatasi ILP yang dapat dimanfaatkan. Lebar empat tidak berarti speedup empat pada semua program.
+
+#### TCA09.10 — Amdahl, CPI model dan batas benchmark
+
+Dalam model aditif sederhana, CPI dapat diperkirakan dari CPI ideal ditambah siklus hilang per instruksi.
+
+```math
+CPI=CPI_{\rm ideal}+
+f_{\rm load}p_{\rm use}S_{\rm load}+
+f_{\rm br}p_{\rm mis}S_{\rm br}.
+```
+
+Di sini f_load adalah fraksi instruksi load, p_use fraksi load yang memicu load-use stall, S_load banyak siklus per kejadian. f_br adalah fraksi instruksi branch, p_mis probabilitas salah prediksi bersyarat pada branch, S_br penalti siklus per salah prediksi.
+
+Misalkan CPI ideal 1, load 25%, 40% load memicu satu stall, branch 20%, 10% branch salah prediksi dengan tiga siklus penalti. Tambahan load 0.25×0.4×1=0.1, branch 0.2×0.1×3=0.06. CPI model 1.16.
+
+Contoh ini mengasumsikan biaya tidak bertumpuk dan tidak saling menutupi, keadaan steady-state serta fill/drain diabaikan. Pada CPU kompleks, beberapa stall dapat overlap; menjumlahkannya tanpa memeriksa model dapat menghitung ganda biaya. Counter tertentu juga tidak langsung menyatakan jumlah stall yang akan hilang jika suatu fitur diperbaiki.
+
+**Hukum Amdahl**, dari Gene Amdahl, membatasi keuntungan dari mempercepat hanya sebagian waktu baseline. Jika fraksi waktu a dipercepat faktor s, sisanya tidak berubah,
+
+```math
+S_{\rm total}=\frac1{(1-a)+a/s}.
+```
+
+Bukti: normalisasi waktu awal menjadi 1; bagian yang tidak berubah tetap 1−a, bagian yang dipercepat menjadi a/s. Total speedup adalah rasio 1 terhadap waktu baru.
+
+Jika 30% waktu dihabiskan pada bagian yang dapat dipercepat tiga kali, total speedup $1/(0.7+0.1)=1.25$. Bahkan jika bagian itu instan, batas speedup $1/(1-a)=10/7$. Fraksi a harus diukur terhadap waktu awal untuk workload tertentu, bukan langsung fraksi instruksi kecuali waktu per instruksi yang relevan sama.
+
+**Benchmark** adalah prosedur pengukuran terhadap pekerjaan yang ditetapkan. Pengukuran yang dapat dibandingkan membutuhkan setidaknya input yang sama, hasil benar, konfigurasi hardware/software, compiler dan flags, mode power, kondisi warmup, metrik, dan distribusi pengulangan yang dilaporkan.
+
+Model siklus dapat menjelaskan mekanisme dan memberi prediksi relatif pada asumsi tertentu. Ia tidak sendiri menetapkan frekuensi, panas, noise sistem operasi atau kecepatan hardware produk nyata. Data historis pada sumber MIT adalah konteks sejarah, bukan prediksi performa prosesor saat ini.
+
+#### Latihan berjenjang
+
+**1.** Pada model load-use, load IF siklus 1. Kapan data tersedia?
+
+**2.** Instruksi pemakai langsung berada di EX normal siklus 4. Mengapa gagal?
+
+**3.** Dengan satu stall, kapan konsumen mencapai EX?
+
+**4.** Pada tiga instruksi load, pemakai langsung, ALU independen, kapan instruksi terakhir retire?
+
+**5.** Jika ALU independen dipindahkan di antara load dan pemakai, berapa stall nominal?
+
+**6.** Jelaskan beda stall IF/ID dan bubble EX.
+
+**7.** Jika load menghasilkan data dua siklus lebih lambat dari nominal, apakah satu stall pasti cukup?
+
+**8.** Apakah compiler boleh mengubah urutan semua instruksi untuk menghindari stall?
+
+**9.** Pada prediksi always-not-taken dan cabang sebenarnya taken, tahap apa yang dibatalkan bila cabang selesai di EX?
+
+**10.** Cabang IF pada siklus 1, keputusan taken akhir EX. Kapan target pertama difetch setelah salah prediksi?
+
+**11.** Pada 10, kapan target retire?
+
+**12.** Jika target benar diprediksi dan difetch siklus 2, kapan retire?
+
+**13.** Apakah flush perlu membatalkan instruksi lebih tua?
+
+**14.** Prediktor dua-bit state 0, outcome T. Prediksi dan state baru?
+
+**15.** Pada 14, outcome T lagi. Prediksi dan state baru?
+
+**16.** State 3 dengan outcome N. Prediksi dan state baru?
+
+**17.** State 2 dengan outcome N. Prediksi dan state baru?
+
+**18.** Mengapa flush tidak membuktikan seluruh keadaan fisik pulih?
+
+**19.** Jelaskan apa yang dimaksud precise exception pada fault instruksi.
+
+**20.** I1 benar, I2 fault load, I3 store. Instruksi mana yang boleh selesai secara arsitektural sebelum trap?
+
+**21.** I3 illegal decode lebih dahulu, I2 load fault belakangan. Fault mana dipilih?
+
+**22.** Mengapa efek store spekulatif perlu ditahan?
+
+**23.** Apakah pembagian nol selalu trap pada semua ISA?
+
+**24.** Pada prosesor retire width 4, berapa CPI ideal untuk aliran panjang maksimal?
+
+**25.** Jika 100 instruksi selesai dalam 50 siklus, berapa CPI dan IPC?
+
+**26.** I1 load tertunda, I2 memakai hasil, I3 independen. Dalam OoO, instruksi mana berpotensi dieksekusi sebelum I2?
+
+**27.** Dalam model ROB retirement in-order, I3 selesai lebih dulu. Bolehkah retire mendahului I1?
+
+**28.** Apa peran register renaming terhadap WAR?
+
+**29.** Apakah renaming menghapus RAW sejati?
+
+**30.** Apa yang terjadi jika head ROB menunggu dan ROB penuh?
+
+**31.** CPI ideal 1, load 30%, separuh trigger stall 1. Tambahan CPI load?
+
+**32.** Branch 20%, salah prediksi 25%, penalti 4. Tambahan CPI branch?
+
+**33.** Gabungkan 31 dan 32 secara aditif dengan ideal 1.
+
+**34.** IC 100 juta, CPI dari 33, f=2 GHz. Cari waktu model.
+
+**35.** Apakah dua jenis stall yang overlap selalu boleh dijumlahkan langsung?
+
+**36.** Bagian 40% waktu dipercepat dua kali. Speedup total?
+
+**37.** Bagian 20% dipercepat mendekati tak hingga. Batas speedup?
+
+**38.** Mengapa fraksi load tidak otomatis sama dengan fraksi waktu yang dihabiskan menunggu load?
+
+**39.** Sebutkan tiga kondisi pengukuran yang harus dicatat untuk benchmark.
+
+**40.** Apakah satu trace ideal cukup menyatakan performa seluruh workload nyata?
+
+#### Kunci latihan
+
+**1.** Akhir MEM siklus 4 dalam model ini.
+
+**2.** Pemakai memerlukan hasil sebelum akhir MEM yang menghasilkannya.
+
+**3.** Siklus 5.
+
+**4.** Akhir siklus 8.
+
+**5.** Nol, dengan hasil load tersedia sesuai model dan XOR sungguh independen.
+
+**6.** Stall menahan keadaan instruksi pada tahap depan; bubble adalah slot tidak valid ke tahap EX agar instruksi tua maju.
+
+**7.** Tidak. Tunggu data siap; jumlah stall bergantung timing.
+
+**8.** Tidak; dependensi, efek memori dan exception relevan harus dipertahankan.
+
+**9.** IF dan ID yang lebih muda/salah jalur.
+
+**10.** Siklus 4.
+
+**11.** Siklus 8.
+
+**12.** Siklus 6.
+
+**13.** Tidak, instruksi tua yang benar harus dipertahankan.
+
+**14.** Prediksi N, state 1.
+
+**15.** Prediksi N, state 2.
+
+**16.** Prediksi T, state 2.
+
+**17.** Prediksi T, state 1.
+
+**18.** Instruksi spekulatif dapat meninggalkan metadata atau efek cache internal walaupun efek arsitektural dibatalkan.
+
+**19.** Efek instruksi tua sudah selesai; fault dan instruksi muda tidak memiliki efek arsitektural terlarang; hasil trap cocok dengan batas urutan program.
+
+**20.** I1; I2 fault tidak menghasilkan load sah, I3 dibatalkan.
+
+**21.** I2, karena lebih tua.
+
+**22.** Jika cabang atau fault lebih tua membatalkannya, penulisan yang sudah tidak dapat dibalik akan merusak efek arsitektural.
+
+**23.** Tidak; lihat definisi ISA. Pada RISC-V integer M, pembagian nol memiliki hasil terdefinisi.
+
+**24.** 1/4 dalam batas ideal.
+
+**25.** CPI 0.5, IPC 2.
+
+**26.** I3, jika operand dan sumber daya siap.
+
+**27.** Tidak, retirement menunggu urutan.
+
+**28.** Penulisan berikutnya menggunakan nama fisik baru sehingga pembacaan lama tetap mendapat versi yang benar.
+
+**29.** Tidak, konsumen masih memerlukan hasil produsen.
+
+**30.** Dispatch/fetch dapat tertahan karena tidak tersedia slot baru.
+
+**31.** 0.3×0.5×1=0.15.
+
+**32.** 0.2×0.25×4=0.2.
+
+**33.** 1.35.
+
+**34.** 0.0675 s.
+
+**35.** Tidak; dapat menghitung ganda siklus sama.
+
+**36.** $1/(0.6+0.4/2)=1.25$.
+
+**37.** $1/0.8=1.25$.
+
+**38.** Load dapat hit, miss atau overlap dengan kerja lain; biaya waktu per instruksi tidak seragam.
+
+**39.** Misalnya input, versi compiler/flags, hardware, suhu/power, warmup dan metode metrik.
+
+**40.** Tidak; trace model hanya menjelaskan kasus dan asumsi yang digunakan.
+
+#### Evaluasi mandiri
+
+**E1.** Trace load x5, ADD memakai x5, ADD memakai hasil ADD sebelumnya. Beri siklus EX dan WB tiap instruksi dengan forwarding serta interlock nominal.
+
+**E2.** Cabang B di IF siklus 1, diprediksi not taken tetapi taken saat EX. Dua instruksi salah jalur telah masuk. Jelaskan valid dan kapan target retire.
+
+**E3.** Prediktor dua-bit mulai 1. Outcome N,T,T,T,N. Cari prediksi, state akhir dan banyak kesalahan.
+
+**E4.** I1 benar, I2 fault alamat saat MEM, I3 illegal decode terlebih dahulu dan I4 store. Nyatakan urutan efek yang boleh terlihat sebelum handler.
+
+**E5.** Beri contoh rename A menulis x7, B membaca x7, C menulis x7 menggunakan tiga nama fisik untuk hasil. Jelaskan ketergantungan yang tetap ada.
+
+**E6.** ROB berisi I1 menunggu load, I2 siap hasil, I3 siap hasil. Lebar retire 2. Berapa instruksi dapat retire sekarang? Setelah I1 siap dan semua bebas fault, berapa maksimum pada siklus retire berikutnya?
+
+**E7.** CPI ideal 0.5, load 30%, separuh load memicu 2 stall, branch 15%, 20% salah prediksi berpenalti 5. Hitung CPI model aditif.
+
+**E8.** Untuk E7, IC=40 juta, f=2 GHz. Hitung waktu.
+
+**E9.** 60% waktu awal dipercepat lima kali, sisanya tetap. Hitung speedup.
+
+**E10.** Sebuah benchmark menyatakan CPI turun 25%, tetapi frequency turun 30% dan IC sama. Hitung rasio waktu baru terhadap lama, lalu jelaskan mengapa CPI saja tidak cukup.
+
+#### Pembahasan evaluasi
+
+**E1.** Load EX3, WB5. ADD pertama EX5, WB7 karena satu bubble. ADD kedua EX6, WB8, hasil ALU sebelumnya dapat diforward. Total delapan siklus.
+
+**E2.** B menyelesaikan EX3. W1 di ID dan W2 di IF dibatalkan (valid=0 berikutnya); tidak boleh mengubah register atau memori. T difetch4, WB8.
+
+**E3.** State awal 1 prediksi N benar untuk N →0. Outcome T prediksi N salah →1. T prediksi N salah →2. T prediksi T benar →3. N prediksi T salah →2. Tiga kesalahan, state akhir 2.
+
+**E4.** I1 boleh menyelesaikan efek. Trap I2 harus mendahului I3 meskipun decode I3 mendeteksi lebih dahulu. I2 tidak menulis hasil load gagal; I3,I4 dibatalkan, store tidak boleh berubah memori.
+
+**E5.** A menulis P10 untuk x7, B memakai P10 dan menghasilkan P11, C menulis P12 untuk x7. WAW/WAR nama x7 tidak memaksa C menunggu pembacaan P10, tetapi B tetap bergantung RAW pada A.
+
+**E6.** Nol sekarang karena head belum siap. Setelah siap, maksimal dua instruksi pertama (I1 dan I2) retire, jika semua izin terpenuhi.
+
+**E7.** $0.5+0.3(0.5)(2)+0.15(0.2)(5)=0.95$.
+
+**E8.** $40\cdot10^6(0.95)/(2\cdot10^9)=0.019$ s.
+
+**E9.** $1/(0.4+0.6/5)=1/0.52=25/13$.
+
+**E10.** Rasio $(0.75)/(0.7)=15/14\approx1.0714$. Waktu naik sekitar 7.14 persen walaupun CPI turun karena clock lebih lambat. Harus memperhitungkan ketiga faktor.
+
+#### Pemeriksaan model yang dapat direproduksi
+
+Prediktor dua-bit dan penempatan EX dalam trace ketergantungan sederhana dapat diperiksa terpisah. Untuk model ALU hasil siap setelah satu siklus EX, load setelah dua siklus EX dihitung inklusif sampai tersedia untuk EX berikutnya. Jadwal EX single-issue berikut mencatat waktu paling awal operand tersedia; bukan simulator pipeline lengkap.
+
+```javascript
+function schedule(ops) {
+  const ready = new Map(), out = [];
+  let ex = 2;
+  for (const op of ops) {
+    ex = Math.max(ex + 1,
+      ...op.src.map(r => ready.get(r) ?? 0));
+    out.push({ex, wb: ex + 2});
+    if (op.dst !== "x0") ready.set(op.dst, ex + (op.load ? 2 : 1));
+  }
+  return out;
+}
+function predictor(initial, outcomes) {
+  let s = initial, misses = 0;
+  for (const taken of outcomes) {
+    if ((s >= 2) !== taken) misses++;
+    s = taken ? Math.min(3, s+1) : Math.max(0, s-1);
+  }
+  return {state: s, misses};
+}
+console.log(schedule([
+  {src:["x1"],dst:"x5",load:true},
+  {src:["x5","x2"],dst:"x6"},
+  {src:["x6","x3"],dst:"x7"}
+]));
+console.log(predictor(1,[false,true,true,true,false]));
+```
+
+Hasil perhitungan model: EX/WB berturut-turut (3,5), (5,7), (6,8); prediktor state akhir 2, tiga kesalahan. Asumsi operasinya hanya ALU dan load hit nominal, tanpa branch flush, tanpa konflik unit, tanpa fault, tanpa cache miss. Angka bukan performa perangkat nyata.
+
+#### Sumber dan batas
+
+- K29 Chris Terman, MIT 6.004 Spring 2017, [15.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c15/c15s1/), bagian load-to-use, control hazard, speculation, exception/interrupt dan prioritas instruksi tua.
+- K29 [21.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s1/), bagian CPI stall, pipeline depth/overhead, RAW/WAR/WAW, renaming, dispatch, reorder buffer dan retirement. Satu kalimat historis sumber menyebut peningkatan CPI ideal dari pelebaran, tetapi derivasi berikutnya menunjukkan benar bahwa CPI ideal turun menjadi 1/N.
+- K19 [RISC-V Unprivileged ISA, RV32I versi 20240411](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), perilaku PC dan register; [M extension div/rem](https://docs.riscv.org/reference/isa/v20240411/unpriv/m-st-ext.html), perilaku divisor nol tidak otomatis trap. Detail privileged trap/return ditunda pada bab sistem yang relevan. Amdahl adalah derivasi waktu ternormalisasi yang sudah dijelaskan di domain prinsip komputasi.
+
+Semua trace, tabel prediktor, model numerik dan latihan asli. Pemeriksaan JavaScript merupakan verifikasi aritmetika/jadwal abstrak, bukan pengukuran perangkat atau implementasi ISA lengkap.
+
+### Bab 10.1 A — Cache, mapping dan kebijakan penggantian
+
+#### TCA10.01 — Locality dan cache line
+
+Sebuah CPU tidak dapat memperoleh semua data dari penyimpanan berkapasitas besar dengan latency yang sama seperti register kecil. Salah satu solusi adalah **cache**, penyimpanan kecil yang memegang salinan blok data yang dipilih dari tingkat memori berikutnya.
+
+Kata cache berasal dari bahasa Prancis *cacher*, menyembunyikan atau menyimpan. Dalam arsitektur, cache tidak mengubah alamat atau nilai yang seharusnya terlihat oleh program, tetapi mengubah biaya akses pada implementasi tertentu.
+
+**Locality** (kelokalan) membuat cache berguna. Ada dua pola utama:
+
+- **Temporal locality**: akses terhadap suatu lokasi cenderung diulang dalam waktu dekat.
+- **Spatial locality**: lokasi yang berdekatan cenderung diakses bersama.
+
+Contoh temporal: loop selalu memperbarui counter yang sama. Contoh spatial: membaca array elemen 4 byte secara berurutan. Ini kecenderungan workload, bukan hukum bahwa semua program selalu mengakses secara lokal.
+
+Cache biasanya mengambil **line**, yaitu blok beralamat dasar yang selaras (*aligned*) dengan ukuran tertentu. Misalkan ukuran line B=16 byte. Alamat byte 35 berada pada line dengan alamat dasar 32 dan offset 3, mencakup alamat 32..47.
+
+**Hit** berarti cache memiliki line valid yang sesuai dan dapat memenuhi jenis akses pada model. **Miss** berarti line yang diperlukan tidak tersedia atau belum memiliki izin yang sesuai. Pada bab awal ini kita modelkan cache data tunggal, akses baca/tulis biasa, tanpa coherence, tanpa prefetch, tanpa akses terbelah kecuali disebutkan.
+
+Kapasitas data C adalah jumlah byte data dalam semua line; storage tag, valid, dirty dan metadata replacement adalah tambahan. Misalkan C=128 byte dan B=16 byte; terdapat delapan line data, terlepas dari overhead metadata.
+
+Memperbesar B mempertahankan lebih banyak byte tetangga dalam satu refill tetapi, dengan C tetap, mengurangi jumlah line berbeda yang bisa disimpan. Jika pola akses tersebar, line besar dapat membawa banyak byte yang tidak dipakai dan mengusir data berguna. Efektivitasnya harus diuji pada workload, bukan ditentukan dari kapasitas saja.
+
+#### TCA10.02 — Direct-mapped, index, tag dan offset
+
+**Direct-mapped cache** memetakan setiap blok memori ke tepat satu slot cache. Untuk jumlah line S dan ukuran blok B, definisikan alamat byte a nonnegatif.
+
+```math
+b=\left\lfloor\frac aB\right\rfloor,\quad
+o=a\bmod B,\quad
+i=b\bmod S,\quad
+t=\left\lfloor\frac bS\right\rfloor.
+```
+
+b adalah nomor blok global; o adalah **offset** (jarak dari awal line), i **index** (nomor slot yang diperiksa), dan t **tag** (penanda blok). Rekonstruksi alamat:
+
+```math
+a=(tS+i)B+o.
+```
+
+Jika B dan S berupa pangkat dua serta alamat memiliki lebar A bit, pembagian field berlangsung melalui bit: offset $\log_2B$, index $\log_2S$, tag sisa $A-\log_2B-\log_2S$.
+
+Contoh alamat 16-bit, B=16, S=8. Offset 4 bit, index 3 bit, tag 9 bit. Untuk a=0x012D=301:
+
+- Nomor blok floor(301/16)=18.
+- Offset 13.
+- Index 18 mod 8=2.
+- Tag floor(18/8)=2.
+
+Slot 2 hit hanya jika valid=1 dan tag=2. Slot yang tag-nya sama tetapi valid=0 tidak hit.
+
+Contoh dua alamat 0x012D dan 0x01AD (429). Kedua nomor blok 18 dan 26 memiliki index 2 tetapi tag berbeda 2 dan 3. Mereka konflik dalam direct-mapped, meskipun banyak slot lain kosong.
+
+Jika alamat kedua menunjuk byte lain dalam line pertama, misalnya 0x0120, nomor bloknya sama dan setelah refill pertama akses kedua hit. Ini spatial locality.
+
+Untuk B=16, akses 4 byte di alamat 46 mencakup 46..49. Alamat 46 berada pada line 32..47, sisanya pada line 48..63. Diperlukan dua lookup line dalam model yang mendukung akses terbelah. Alignment akses instruksi dan dukungan akses misaligned adalah syarat ISA/lingkungan terpisah; jangan menyatakan semua cross-line access selalu diizinkan.
+
+##### Trace contoh
+
+Cache direct-mapped 4 line, B=8 byte, awal invalid. Akses baca byte 0,4,32,0,8,12.
+
+| Alamat | Blok | Index | Tag | Hasil |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | miss |
+| 4 | 0 | 0 | 0 | hit |
+| 32 | 4 | 0 | 1 | miss |
+| 0 | 0 | 0 | 0 | miss |
+| 8 | 1 | 1 | 0 | miss |
+| 12 | 1 | 1 | 0 | hit |
+
+Empat miss, dua hit. Index 0 digantikan dua kali; index 1 diisi sekali. Hit ratio 2/6=1/3. Ini adalah hasil deterministik trace yang didefinisikan, bukan statistik aplikasi.
+
+#### TCA10.03 — Set associative dan replacement
+
+Dalam cache **set associative**, setiap blok dipetakan ke satu set, tetapi dapat menempati salah satu W slot dalam set tersebut. Slot alternatif disebut *way*. Kata associative terkait kemampuan menemukan data dengan kecocokan penanda, bukan menentukan satu posisi fisik saja.
+
+Jumlah line keseluruhan $L=C/B$. Jumlah set $S=L/W=C/(BW)$ dengan syarat pembagian tepat. Rumus index/tag sama seperti sebelumnya, tetapi index memilih set, lalu semua way yang relevan diperiksa.
+
+Direct-mapped adalah W=1. Fully associative adalah S=1, semua line dalam satu set. Banyak way tidak harus pangkat dua jika pemilihan way tidak berasal langsung dari field alamat; untuk rumus bit index/offset sederhana, ukuran line dan jumlah set yang kita pakai adalah pangkat dua.
+
+Contoh C=64 byte, B=8 byte, W=2. Ada delapan line dalam empat set. Blok 0 dan 4 sama-sama pada set 0 dengan tag 0 dan 1. Keduanya dapat tinggal bersama, menghilangkan konflik sebelumnya jika capacity/way itu cukup.
+
+**Replacement** adalah pemilihan line yang digantikan saat miss. Jika ada way invalid, pakai terlebih dahulu. Jika seluruh way valid, pilih berdasarkan kebijakan, misalnya:
+
+- **LRU** (*least recently used*): ganti blok yang paling lama tidak diakses.
+- **FIFO** (*first in, first out*): ganti blok yang paling lama masuk, walaupun baru saja diakses.
+- **Random**: pilih way memakai mekanisme acak yang ditentukan.
+
+Misalkan satu set 2-way awal kosong, trace blok 0,1,0,2,0. Pada LRU, urutan hasil M,M,H,M,H: saat 2 masuk, 1 diganti karena lebih lama digunakan. Pada FIFO, hasil M,M,H,M,M: saat 2 masuk, 0 diganti karena lebih dulu masuk. Hit pada FIFO tidak mengubah urutan kedatangan.
+
+LRU sering memanfaatkan pola temporal, tetapi tidak optimal untuk semua trace. Bahkan kebijakan acak tidak menjamin hit tinggi pada setiap workload, khususnya jika working set jauh lebih besar daripada kapasitas. Exact LRU membutuhkan metadata urutan, sehingga implementasi sering memakai aproksimasi. Klaim perbandingan harus menyebut kebijakan yang sebenarnya.
+
+#### TCA10.04 — Hit/miss, compulsory/capacity/conflict
+
+**Miss rate** adalah jumlah miss dibagi seluruh akses. Hit rate dan miss rate menjumlah satu pada sistem klasifikasi dua kemungkinan dalam model ini.
+
+Ada klasifikasi tiga C untuk miss demand (bukan akses spekulatif tambahan):
+
+- **Compulsory miss**: pertama kali blok diakses pada trace dengan cache awal kosong.
+- **Capacity miss**: miss bukan pertama pada cache referensi fully associative LRU berkapasitas data/line sama.
+- **Conflict miss**: miss aktual bukan pertama ketika cache referensi fully associative LRU tadi hit.
+
+Dalam definisi operasional ini, kita menelusuri cache model serta cache referensi dari keadaan awal sama dan **trace yang sama**. Hanya miss aktual yang diklasifikasikan. Kebijakan non-LRU lain dapat menyebabkan perbedaan yang tidak murni akibat mapping; untuk alasan itu klasifikasi harus menyebut baseline. Coherence invalidation dapat menambah jenis miss lain di luar tiga C sederhana.
+
+Trace blok 0,4,0,4 pada cache direct-mapped empat line: semua map index 0. Dua miss pertama compulsory, dua miss berikutnya conflict karena cache fully associative empat line dapat menahan kedua blok. Total empat miss.
+
+Trace blok 0,1,2,3,4,0 pada cache fully associative empat line LRU: lima blok pertama compulsory. Pada akses ulang 0, blok itu telah diganti karena kapasitas; miss capacity.
+
+Alternatif: caching line membesar dapat mengurangi compulsory per byte berurutan, karena beberapa byte pertama yang belum diakses sudah dibawa oleh satu line. Namun klasifikasi compulsory berbasis blok yang ditetapkan, tidak boleh dibandingkan per alamat tanpa menyamakan ukuran blok.
+
+Hit rate tidak cukup untuk menghitung waktu CPU. Cache lebih besar mungkin memiliki lookup lebih lambat; cache miss dapat overlap dengan akses lainnya. Kita akan menghitung AMAT dengan asumsi eksplisit pada bagian selanjutnya.
+
+#### TCA10.05 — Write-through/back, allocate dan dirty
+
+Kita perlu menentukan apa yang terjadi ketika CPU menulis data.
+
+**Write-through** meneruskan write ke tingkat memori bawah saat write dilakukan. Jika ada write buffer, data dapat menunggu di buffer sebelum efektif di bawah; umumnya tidak perlu mengusir line kotor dalam model write-through sederhana.
+
+**Write-back** mengubah salinan di cache dulu. Line diberi **dirty bit** (tanda data telah dimodifikasi dan perlu ditulis ke bawah). Saat line valid kotor diganti, isinya harus dipertahankan melalui writeback (atau mekanisme penyimpanan/transfer yang tepat) sebelum informasi hilang.
+
+Valid dan dirty berbeda: valid=1 berarti tag/data sah; dirty=1 bermakna line valid telah berubah sejak fill atau pembersihan. Platform dapat memberi aturan tambahan tentang flush dan coherence, yang nanti dibahas.
+
+**Write allocate** pada write miss berarti memuat/menyediakan line itu ke cache lalu menulis data. **No-write allocate** berarti meneruskan write ke tingkat bawah tanpa memasukkan line. Ini merupakan pilihan terpisah dari write-through/write-back, meskipun kombinasi WB+allocate dan WT+no-allocate umum dalam model.
+
+Contoh cache satu line, B=4 byte, awal invalid, WB+write allocate. Trace W(0), W(1), R(4), R(0).
+ 
+- W(0): miss, refill blok 0, tulis dan tandai dirty.
+- W(1): hit, ubah byte lain di blok 0, tetap dirty.
+- R(4): miss, blok 0 yang kotor ditulis balik, refill blok 1 bersih.
+- R(0): miss, blok 1 bersih diganti tanpa writeback, refill blok 0 bersih berisi nilai terakhir dari bawah.
+
+Total tiga refill, satu writeback line, satu hit dan tiga miss. Tidak ada writeback tambahan dari line bersih pada akhir trace.
+
+Write-through + no-write allocate untuk trace sama dan awal kosong:
+
+- W(0), W(1): keduanya write miss dan masing-masing meneruskan satu write ke bawah; cache tetap kosong.
+- R(4): miss, refill blok 1.
+- R(0): miss, refill blok 0 menggantikan blok 1 bersih.
+
+Total dua refill, dua write langsung, empat miss. Kedua kebijakan mempertahankan hasil baca sesuai write sebelumnya, tetapi pola traffic berbeda. Waktu total bergantung pada ukuran transfer dan kemampuan overlap; tidak cukup hanya menghitung hit.
+
+Jika data fisik berubah lewat komponen lain, cache tunggal tanpa mekanisme invalidasi dapat memegang data lama. Itu bukan solusi yang cukup untuk multicore dan DMA. Jangan menggunakan istilah "write-through membuat setiap pengamat langsung melihat nilai baru" tanpa memory ordering dan coherence.
+
+#### Latihan berjenjang
+
+**1.** Cache C=256 byte, B=32 byte. Berapa line data?
+
+**2.** B=16, alamat 53. Cari alamat dasar, nomor blok dan offset.
+
+**3.** B=32, alamat 95. Cari rentang byte line.
+
+**4.** Membaca elemen array berurutan, locality apa yang umumnya dimanfaatkan?
+
+**5.** Mengakses counter sama seratus kali, locality apa?
+
+**6.** Apakah B yang lebih besar selalu meningkatkan hit rate pada kapasitas tetap?
+
+**7.** Direct mapped B=8,S=4: alamat 51. Cari blok, index, tag, offset.
+
+**8.** Pada 7, rekonstruksi alamat dari field.
+
+**9.** Pada 7, beri alamat lain pada blok sama yang berbeda offset.
+
+**10.** Pada 7, beri alamat dari blok berbeda yang memetakan index sama.
+
+**11.** Alamat 32-bit, direct mapped B=64,S=128. Berapa bit offset/index/tag?
+
+**12.** Jika tag cocok tetapi valid=0, hit atau miss?
+
+**13.** B=8, akses 4 byte di alamat 6. Berapa line disentuh?
+
+**14.** Cache DM S=2,B=4 awal kosong. Trace alamat 0,1,8,9,0. Tulis H/M.
+
+**15.** Pada 14, cari hit rate.
+
+**16.** Cache C=4096,B=64,W=4. Cari jumlah line dan set.
+
+**17.** Pada 16, alamat 32-bit, berapa bit offset/index/tag?
+
+**18.** Jika S=1, organisasi cache apa?
+
+**19.** Jika W=1, organisasi apa?
+
+**20.** Apakah W harus pangkat dua dalam semua rancangan?
+
+**21.** Cache satu set 2-way LRU. Trace 0,1,0,2,1. Tulis H/M.
+
+**22.** Pada 21, blok mana terkandung setelah trace?
+
+**23.** Ulangi trace 21 dengan FIFO, beri H/M.
+
+**24.** Pada 23, blok mana terkandung setelah trace?
+
+**25.** Jika ada way invalid, apa pilihan umum pada miss?
+
+**26.** Empat akses, tiga hit. Hit dan miss rate?
+
+**27.** Trace blok 0,4,0 pada DM 4 line. Klasifikasikan tiga miss dengan baseline fully associative LRU 4 line.
+
+**28.** Trace 0,1,2,0 pada FA LRU 2 line. Klasifikasikan miss terakhir.
+
+**29.** Trace 0,0,1,1 awal cache kosong 2 line yang dapat menahan keduanya. Berapa compulsory miss?
+
+**30.** Mengapa klasifikasi capacity perlu baseline dengan kapasitas dan ukuran blok sama?
+
+**31.** Apakah invalidation coherence termasuk otomatis dalam tiga C sederhana?
+
+**32.** Apa dirty bit?
+
+**33.** Pada WB, apakah line bersih harus ditulis balik ketika diganti?
+
+**34.** Pada WT, kapan data diteruskan ke level bawah?
+
+**35.** Apa arti write allocate?
+
+**36.** Apa arti no-write allocate?
+
+**37.** Cache satu line B=4, WB+allocate. W0,W1,R4. Hit/miss, refill, writeback?
+
+**38.** Pada trace 37 dengan WT+no-allocate, apa hit/miss, refill, write langsung?
+
+**39.** Cache satu line WB+allocate. R0,R4. Berapa writeback?
+
+**40.** Mengapa write-through sendiri tidak menjamin semua thread melihat urutan operasi yang sama?
+
+#### Kunci latihan
+
+**1.** 8.
+
+**2.** Alamat dasar 48, blok 3, offset 5.
+
+**3.** 64..95.
+
+**4.** Spatial locality.
+
+**5.** Temporal locality.
+
+**6.** Tidak. Jumlah line turun pada C tetap, dapat memperburuk konflik atau capacity miss dan traffic.
+
+**7.** Blok 6, index 2, tag 1, offset 3.
+
+**8.** $(1\cdot4+2)\cdot8+3=51$.
+
+**9.** Misalnya 48 (offset 0).
+
+**10.** Misalnya alamat 80 pada blok10, index2, tag2.
+
+**11.** Offset 6, index 7, tag 19.
+
+**12.** Miss.
+
+**13.** Dua, line byte 0..7 dan 8..15.
+
+**14.** M,H,M,H,M.
+
+**15.** 2/5.
+
+**16.** Line 4096/64=64; set 64/4=16.
+
+**17.** Offset 6, index 4, tag 22.
+
+**18.** Fully associative.
+
+**19.** Direct mapped.
+
+**20.** Tidak, way tidak perlu dipilih oleh bit alamat. Jumlah set/line dan implementasi menentukan pemetaan.
+
+**21.** M,M,H,M,M.
+
+**22.** Blok 2 dan 1; blok 0 paling lama digunakan saat 1 kembali.
+
+**23.** M,M,H,M,H.
+
+**24.** Blok 1 dan 2.
+
+**25.** Pakai way invalid terlebih dahulu.
+
+**26.** 3/4 dan 1/4.
+
+**27.** Miss pertama blok 0 compulsory, blok4 compulsory, akses ulang 0 conflict karena baseline FA dapat menahan 0 dan 4.
+
+**28.** Capacity: blok 0 sudah pernah diakses dan baseline FA 2 line juga miss.
+
+**29.** Dua.
+
+**30.** Untuk mengisolasi efek pembatasan mapping tanpa secara diam-diam membandingkan kapasitas atau granularity yang berbeda.
+
+**31.** Tidak; dapat menjadi kategori tambahan di luar model baca tunggal.
+
+**32.** Metadata bahwa line valid telah dimodifikasi dan data perlu dipertahankan ke bawah saat penggantian/pembersihan.
+
+**33.** Tidak dalam model WB dengan dirty bit.
+
+**34.** Pada operasi write, mungkin melalui write buffer.
+
+**35.** Write miss memasukkan line ke cache sebelum/bersamaan penulisan menurut model.
+
+**36.** Write miss diteruskan ke bawah tanpa mengisi line cache.
+
+**37.** M,H,M; dua refill, satu writeback blok0.
+
+**38.** M,M,M; satu refill dari R4, dua write langsung.
+
+**39.** Nol; keduanya baca, line bersih.
+
+**40.** Coherence dan ordering antar core diperlukan. Buffer dan kebijakan memory model dapat mengubah timing keterlihatan antar lokasi.
+
+#### Evaluasi mandiri
+
+**E1.** Alamat 24-bit, cache 16 KiB, B=32,W=4. Cari line, set, dan pembagian bit tag/index/offset.
+
+**E2.** Untuk cache E1, alamat 0x01345A. Hitung blok, offset, index, tag dan cek rekonstruksi.
+
+**E3.** DM 4 line, B=8, trace alamat 0,4,32,0,8,12,32. Cari H/M, hit rate, compulsory/conflict/capacity dengan baseline FA LRU 4 line.
+
+**E4.** Cache 2-way satu set awal kosong. Trace blok 0,1,0,2,0,1. Bandingkan LRU dan FIFO.
+
+**E5.** Jelaskan perbedaan capacity miss dan conflict miss dengan satu trace asli untuk masing-masing.
+
+**E6.** Cache satu line B=4 WB+allocate. Trace W0,W1,R4,R0,W0,R8. Hit/miss dan banyak refill/writeback.
+
+**E7.** Pada E6, hitung WT+no-allocate: H/M, refill, write langsung. (Write hit memperbarui salinan dan meneruskan write.)
+
+**E8.** Jelaskan jika line berisi tag yang sesuai tetapi valid=0 dan dirty=1 akibat state yang tidak konsisten. Apakah label hit sah? Perbaikan desain apa dibutuhkan?
+
+**E9.** C=1024 byte, bandingkan B=16 dan B=64 untuk W=1. Jumlah line, lalu uraikan trade-off pada akses berurutan vs akses tersebar.
+
+**E10.** Apakah peningkatan hit rate dari 90 menjadi 95 persen menjamin program dua kali lebih cepat? Jelaskan asumsi yang diperlukan.
+
+#### Pembahasan evaluasi
+
+**E1.** C=16384 byte; line 512; set 128. Offset 5 bit, index 7 bit, tag 12 bit.
+
+**E2.** 0x01345A desimal 78938. Dengan B=32, blok 2466, offset 26. Index $2466\bmod128=34$. Tag floor(2466/128)=19. Rekonstruksi $(19\cdot128+34)32+26=78938$.
+
+**E3.** Trace blok 0,0,4,0,1,1,4. DM M,H,M,M,M,H,M; dua hit/7. Compulsory blok 0,4,1 masing-masing pertama, tiga miss; conflict pada ulang blok0 dan ulang blok4, dua miss. Capacity nol karena baseline mampu menahan tiga blok.
+
+**E4.** LRU M,M,H,M,H,M; FIFO M,M,H,M,M,M. LRU mengganti 1 saat 2 datang; FIFO mengganti 0. Hit LRU setelah 2 adalah akses 0; akses 1 berikutnya miss. Pada FIFO akses 0 kembali mengganti 1, dan 1 berikutnya miss.
+
+**E5.** Cache 2 line DM trace blok 0,2,0: akses ulang 0 miss conflict, tetapi FA 2 line hit. FA LRU 2 line trace 0,1,2,0: akses ulang 0 miss capacity karena tiga blok bersaing dua slot.
+
+**E6.** W0 M refill blok0 dirty; W1 H; R4 M writeback blok0/refill blok1 clean; R0 M refill blok0 clean; W0 H menjadi dirty; R8 M writeback blok0/refill blok2. Total M,H,M,M,H,M, empat refill, dua writeback.
+
+**E7.** W0 M dan W1 M diteruskan tanpa fill; R4 M refill blok1; R0 M refill blok0; W0 H update cache dan bawah; R8 M refill blok2. Tiga refill, tiga write langsung, M,M,M,M,H,M.
+
+**E8.** Tidak, valid=0 melarang hit. State dirty tanpa valid harus didefinisikan sebagai tidak relevan/dikosongkan, atau ditangani sesuai state machine yang menjaga bahwa writeback tidak dilakukan dari data invalid. Jangan membiarkan metadata lama mengizinkan efek tak sah.
+
+**E9.** B=16 memberi 64 line; B=64 memberi 16 line. Blok besar berpotensi mengurangi refill pada aliran berurutan, tetapi membawa data yang tidak terpakai dalam akses tersebar dan mengurangi banyak blok berbeda yang dapat disimpan. Penalti refill/metadata juga berubah.
+
+**E10.** Tidak. Harus diketahui hit time, miss penalty, frekuensi akses, overlap dan proporsi waktu program yang dipengaruhi. Jika ada perbedaan lookup latency atau bagian lain dominan, speedup total bisa kecil atau bahkan negatif.
+
+#### Pemeriksaan model yang dapat direproduksi
+
+Simulator JavaScript berikut menghitung hasil lookup demand pada cache set associative LRU atau FIFO untuk konfigurasi terbatas yang didefinisikan. Blok diperoleh dari alamat byte. Tidak ada coherent peer, prefetch atau akses yang terbelah.
+
+```javascript
+function cacheTrace(addresses, B, S, W, policy = "LRU") {
+  const sets = Array.from({length:S}, () => []);
+  return addresses.map(a => {
+    const block = Math.floor(a/B), set = sets[block % S];
+    const at = set.indexOf(block);
+    if (at !== -1) {
+      if (policy === "LRU") {
+        set.splice(at,1); set.push(block);
+      }
+      return "H";
+    }
+    if (set.length === W) set.shift();
+    set.push(block);
+    return "M";
+  }).join("");
+}
+console.log(cacheTrace([0,4,32,0,8,12,32],8,4,1));
+console.log(cacheTrace([0,1,0,2,0,1],1,1,2,"LRU"));
+console.log(cacheTrace([0,1,0,2,0,1],1,1,2,"FIFO"));
+```
+
+Hasil hit/miss: MHMMMHM, MMHMHM dan MMHMMM. Trace pertama mempunyai dua hit dan lima miss; dua trace lain sesuai E4. Simulator ini membuktikan konsistensi perhitungan trace kecil, bukan performa nyata.
+
+#### Sumber
+
+K29 Chris Terman, MIT 6.004 Spring 2017, [14.1 Annotated Slides: Caches and the Memory Hierarchy](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/) (line, locality, valid/tag/index, direct-mapped, block size, associativity, replacement, write-back dan dirty); [14.3 Worksheet](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s3/) keluarga tracing cache. Klasifikasi tiga C menyatakan baseline secara operasional dan contoh kebijakan write-allocate/no-allocate ditambahkan sebagai elaborasi model. Tidak ada klaim bahwa satu policy menang di semua trace, bahkan jika source historis menggunakan generalisasi demikian. Angka cache, trace dan kunci orisinal.
+
+### Bab 10.1 B — Hierarki cache, layout dan coherence
+
+#### TCA10.06 — AMAT dan multilevel cache
+
+**AMAT** (average memory access time) adalah rata-rata biaya akses pada model memori tertentu. Jika h adalah waktu lookup, m adalah fraksi miss dan P adalah penalti tambahan pada miss, model serial sederhana memberi
+
+```math
+AMAT=h+mP.
+```
+
+Buktinya: hit memakan h dan miss h+P. Ekspektasi berbobot $(1-m)h+m(h+P)$ menyederhana menjadi rumus tersebut. Jika miss total sudah mencakup hit time, jangan menambahkannya dua kali.
+
+Contoh h=2 siklus, m=0.05 dan P=60 siklus memberi AMAT=5 siklus. Ini hasil model, bukan pengukuran CPU fisik.
+
+##### Dua level
+
+Setiap L1 miss diserahkan ke L2 dalam model sederhana. Jika L2 hit time h2, miss rate lokal m2 dan penalti memori tambahan Pm:
+
+```math
+AMAT=h_1+m_1(h_2+m_2P_m).
+```
+
+Rumus berasal dari ekspektasi bersyarat. Miss rate lokal L2 memakai jumlah akses yang sampai ke L2 sebagai pembagi. Miss rate global sampai memori adalah $m_1m_2$. Kita tidak mengasumsikan independensi kejadian L1/L2, karena m2 memang peluang bersyarat atas L1 miss.
+
+Contoh 1000 demand load: 80 L1 miss; 20 dari 80 juga miss di L2. Jadi m1=0.08, m2=0.25, global memory miss=0.02. Jika h1=1, h2=10, Pm=100 siklus, AMAT=3.8 siklus.
+
+Pada write-back, korban dirty dapat menambah biaya. Jika penalti refill R, fraksi korban dirty pada miss d, dan writeback tambahan W tanpa overlap, P=R+dW. Tambahkan hanya bila biaya itu belum termasuk penalti lain.
+
+AMAT bukan CPI. Instruksi lain mungkin dapat maju selama cache miss. **Blocking** cache menahan akses baru selama permintaan sebelumnya belum selesai pada model sederhana. **Non-blocking** cache dapat menampung beberapa permintaan outstanding. Dua sistem dengan AMAT sama dapat memiliki throughput program berbeda karena kemampuan overlap.
+
+#### TCA10.07 — Data layout, stride, blocking dan false sharing
+
+**Data layout** adalah aturan posisi objek di memori. **Stride** adalah jarak byte antar alamat berturut-turut dalam pola akses. Kata stride dalam bahasa Inggris juga berarti panjang langkah.
+
+Misalkan array 64 elemen 4 byte dengan base aligned, line 64 byte. Baca semua elemen berurutan. Ada empat line berbeda; jika cache mampu menahan semuanya dan awal kosong, empat compulsory miss dan 60 hit. Jika stride 64 byte dan setiap line dibaca satu elemen 4 byte, hanya 6.25 persen isi line digunakan dalam satu kali kunjungan. Ini bukan angka bandwidth perangkat yang sesungguhnya.
+
+**AoS** (array of structures) menempatkan field satu objek berdekatan, sedangkan **SoA** (structure of arrays) menyimpan field sejenis dari banyak objek berdekatan. Ambil delapan record, masing-masing 16 byte tanpa padding, empat field 4 byte. Jika hanya field awal dari tiap record yang dibaca, layout AoS menyentuh dua line 64 byte; SoA untuk delapan field itu hanya memerlukan 32 byte dalam satu line jika aligned. Tetapi jika seluruh field tiap record selalu dipakai, AoS dapat memberikan locality baik. Ukuran, alignment, padding dan workload harus dinyatakan.
+
+##### Blocking
+
+Blocking atau tiling membagi pekerjaan besar menjadi bagian kecil untuk mempertahankan working set aktif di cache. Ambil matriks row-major 8×8, setiap elemen 4 byte, base aligned, line16 byte, FA empat line LRU.
+
+Urutan baris menyentuh 16 line berbeda; setiap line dibaca empat kali berturut-turut. Hasil: 16 miss, 48 hit.
+
+Urutan kolom menyentuh delapan line per kolom. Kapasitas hanya empat line. Antara dua penggunaan line yang sama pada kolom berdampingan terdapat tujuh line lain; line tersebut telah terusir. Pada konfigurasi ini semua 64 akses miss.
+
+Gunakan tile 4×4 dan baca dalam urutan kolom di setiap tile. Setiap tile menyentuh empat line (satu dari tiap baris). Setelah empat miss awal, line dapat dipertahankan untuk reuse. Empat tile memberi 16 miss,48 hit.
+
+Ukuran tile terbaik tergantung kapasitas, mapping, banyak array, register, compiler dan operasi. Mengubah urutan juga harus menjaga semantik yang dijanjikan. Pengelompokan ulang operasi floating-point, misalnya, dapat mengubah pembulatan.
+
+##### False sharing
+
+False sharing muncul ketika beberapa core mengakses objek logis berbeda tetapi objek itu berbagi cache line. Coherence bekerja pada granularitas line dalam model kita. Dua counter pada offset 0 dan 8 dalam line64, ditulis core yang berbeda, dapat menyebabkan kepemilikan line berpindah bolak-balik walaupun field yang satu tidak mengubah field lainnya.
+
+Pemisahan counter pada line terpisah dengan alignment sesuai dapat mengurangi perpindahan tersebut tetapi menambah footprint. False sharing bukan bukti data race: dua thread dapat mengakses objek berbeda dengan sah tetapi lambat. Sebaliknya, memindah objek ke line berbeda tidak menyelesaikan data race pada lokasi yang sama.
+
+#### TCA10.08 — Coherence MESI sebagai model dan consistency
+
+**Cache coherence** adalah aturan untuk mempertahankan keterpaduan salinan suatu lokasi/line antar cache. Kita gunakan model dua core, satu line, transaksi bus serial, write-back dan invalidasi.
+
+**MESI** berasal dari nama empat keadaan stabil:
+
+- M (Modified): salinan ini pemilik valid satu-satunya; nilai mungkin lebih baru dari tingkat bawah.
+- E (Exclusive): salinan valid satu-satunya dan bersih.
+- S (Shared): salinan bersih dapat dimiliki beberapa core.
+- I (Invalid): tidak mempunyai salinan valid.
+
+Jika satu core M atau E, core lain harus I pada line sama. Jika beberapa core memiliki salinan valid, semuanya S dengan data yang sama. Jika M ada, nilai pada tingkat bawah dapat stale.
+
+Aturan dalam model:
+
+1. Read miss I tanpa salinan peer: ambil dari bawah, masuk E. Jika peer E/S, keduanya S. Jika peer M, pemilik memasok data terbaru dan memperbarui bawah pada model ini; keduanya S.
+2. Read hit M/E/S tidak mengubah keadaan.
+3. Write pada E/M membuat atau mempertahankan M tanpa invalidasi peer.
+4. Write pada S/I memperoleh ownership sebelum perubahan. Peer menjadi I; bila peer sebelumnya M, data terbaru harus ditransfer untuk menjaga byte lain. Read-for-ownership/upgrade adalah mekanisme pengadaan izin ini.
+5. Eviction M memerlukan writeback atau transfer yang menjaga data. Line bersih dapat diganti tanpa penulisan balik sesuai kontrak.
+
+Trace x awal 0:
+
+| Tindakan | Core A | Core B | Nilai terbaru |
+|---|---|---|---|
+| Awal | I | I | bawah 0 |
+| A baca | E | I | 0 |
+| B baca | S | S | 0 |
+| A tulis 7 | M | I | A:7 |
+| B baca | S | S | A,B:7 dan bawah 7 |
+| B tulis 9 | I | M | B:9 |
+| B evict | I | I | bawah 9 |
+
+Pada B membaca setelah A M, mengambil langsung dari bawah tanpa pemilik M akan membaca nilai lama. Implementasi aktual dapat mempunyai state transien, queue, acknowledgement, retry, directory dan varian protokol. Tabel serial ini bukan implementasi seluruh perlombaan transaksi.
+
+##### Coherence dibandingkan consistency
+
+**Memory consistency model** menetapkan nilai load yang boleh diamati berdasarkan operasi memori. Sequential consistency (SC) mengharuskan ada satu urutan total operasi yang sesuai urutan program tiap hart dan setiap load membaca nilai yang cocok dalam urutan itu.
+
+Coherence per lokasi tidak sendiri menjamin SC antar alamat. Contoh *store buffering*, x=y=0:
+
+```text
+Hart 0: write x=1; read y -> r0
+Hart 1: write y=1; read x -> r1
+```
+
+Pada SC, r0=r1=0 mustahil. Read y=0 harus mendahului write y. Read x=0 harus mendahului write x. Tambahkan syarat write x sebelum read y serta write y sebelum read x dari urutan program. Terbentuk siklus.
+
+Dalam model lemah dengan store buffer, kedua store dapat tertunda sebelum terlihat oleh peer, sementara read alamat lain maju. Kedua read dapat melihat 0, dan coherence per lokasi tetap dapat dipenuhi saat store akhirnya dipublikasikan.
+
+RISC-V memakai RVWMO (RISC-V Weak Memory Ordering). Urutan yang diamati hart lain dapat berbeda dari seluruh urutan program, sesuai aturan preserved program order dan nilai load. Sinkronisasi eksplisit dapat diperlukan.
+
+Instruksi FENCE menetapkan ordering predecessor terhadap successor untuk kelas operasi tertentu. R/W mengacu pada memory read/write; I/O pada device input/output sesuai execution environment. FENCE RW,RW adalah fence luas untuk akses memori biasa; FENCE.TSO berbeda karena tidak memaksa ordering store biasa sebelum load biasa pada kasus tertentu.
+
+Dalam litmus sebelumnya, fence W,R pada kedua hart menegakkan store sebelumnya mendahului read berikutnya. Hasil dua nol akan bertentangan dengan ordering ini. Pernyataan tersebut berlaku pada model akses memori biasa dengan syarat ISA yang dipenuhi, bukan resep untuk program bahasa tingkat tinggi yang mengalami data race.
+
+Fence bukan sinonim flush seluruh cache. Kontrak ISA mengenai observasi urutan, tidak menentukan bahwa setiap cache line harus dikosongkan atau setiap bit harus segera persisten ke penyimpanan.
+
+#### TCA10.09 — Prefetch, TLB dan batas performance counters
+
+**Prefetch** mengambil data sebelum demand, berdasarkan prediksi atau petunjuk software. Ia berguna jika data tersedia tepat sebelum dipakai, dapat merugikan jika menghabiskan bandwidth, mengusir line berguna atau terlambat.
+
+Pisahkan coverage (fraksi baseline demand miss yang dihindari), accuracy (fraksi prefetch berguna) dan timeliness (apakah data tiba tepat waktu). Contoh 100 demand dengan 20 miss baseline. Enam belas prefetch dikirim, 12 menghindari miss, dua berguna tetapi terlambat, dua tidak digunakan. Tanpa pollution tambahan, miss baru delapan. Coverage 12/20=60 persen, accuracy menurut definisi yang memasukkan hasil terlambat adalah 14/16=87.5 persen. Definisi harus dinyatakan, dan angka accuracy tidak otomatis menjamin speedup.
+
+**TLB** (translation lookaside buffer) adalah cache terjemahan alamat, bukan cache data. Virtual page number (VPN) dipetakan ke physical page number (PPN); offset tetap sama jika ukuran halaman yang dipetakan sama.
+
+Untuk page 4096 byte, offset 12 bit. VA 0x1234 memiliki VPN1 dan offset0x234. Jika VPN1→PPN7 sah dan izin cocok, PA 0x7234.
+
+TLB hit berarti mapping tersedia. TLB miss memerlukan pemeriksaan struktur page table, bukan otomatis page fault. Page fault terkait mapping/izin yang gagal dalam mekanisme yang ditetapkan; detail penanganan OS dibahas kemudian.
+
+TLB **reach** adalah cakupan byte virtual maksimum dari mapping tersimpan dalam model sederhana. 32 entry × 4 KiB=128 KiB. Hit rate juga tergantung halaman yang disentuh, conflict, reuse, page size dan context. Reach bukan kapasitas cache data.
+
+Pada context switch, VPN sama dapat menunjuk PPN berbeda. TLB menggunakan ASID/context identifier atau invalidasi sesuai aturan. Perubahan mapping memerlukan penanganan terjemahan lama. Fence ordering biasa tidak identik dengan invalidasi TLB.
+
+**Performance counter** menghitung kejadian mesin tertentu. RISC-V Zicntr opsional menyediakan CYCLE, TIME dan INSTRET; Zihpm menyediakan counter tambahan dengan event bergantung platform. Akses bisa dibatasi execution environment. Pada RV32, pembacaan counter lebar 64 bit memerlukan penanganan high/low yang konsisten.
+
+Contoh hipotetis: delta cycle=10 juta dan delta instret=8 juta pada scope/interval sama. CPI=1.25. Jika demand load miss=100 ribu dan demand load access=2 juta dengan definisi konsisten, miss rate load=5 persen. Membagi load miss dengan seluruh retired instruction bukan load miss rate, melainkan miss per instruksi.
+
+Hati-hati terhadap definisi event (access speculative, request yang digabung, refill atau retired), multiplexing, privilege, migration thread, interrupt, overflow, warmup dan noise. Tidak semua event tersedia pada setiap platform; satu counter tidak membuktikan sebab bottleneck.
+
+#### Latihan berjenjang
+
+**1.** Hit time 2 siklus, miss rate 0.1, penalti tambah 40. Cari AMAT.
+
+**2.** Hit time 3 ns, miss total 53 ns, miss rate 0.04. Cari AMAT.
+
+**3.** h1=1,h2=8,Pm=80,m1=0.1,m2=0.25. Cari AMAT.
+
+**4.** Pada 3, cari fraksi global sampai memori.
+
+**5.** 1000 akses, 120 L1 miss, 30 dari 120 miss di L2. Cari kedua miss rate lokal dan miss global.
+
+**6.** Hit time 1, m=0.2, penalti refill 20, seperempat korban dirty dengan writeback tambah 8. Cari AMAT tanpa overlap.
+
+**7.** Jika hit rate dan hit time keduanya meningkat, apakah AMAT pasti turun?
+
+**8.** Memori dasar 100 siklus, cache hit time 4, miss penalty tambahan 100. Berapa hit rate minimum agar cache tidak memperburuk AMAT?
+
+**9.** Apa beda miss rate L2 lokal dan global?
+
+**10.** Mengapa AMAT tidak langsung sama dengan CPI?
+
+**11.** Array 128 elemen 4 byte, base aligned, line64. Berapa line?
+
+**12.** Pada 11, cache cukup, baca berurutan sekali. Berapa hit/miss?
+
+**13.** Stride64, tiap akses memakai 8 byte per line. Persentase penggunaan byte?
+
+**14.** AoS record32 byte, delapan record aligned, hanya field awal 4-byte dibaca. Berapa line64 disentuh?
+
+**15.** Pada 14, field yang dibaca dibuat SoA berdekatan aligned. Berapa line64?
+
+**16.** Apakah SoA selalu lebih baik untuk semua workload?
+
+**17.** Matriks 8×8 contoh di atas: mengapa semua akses kolom miss pada FA4 line?
+
+**18.** Pada 17, berapa miss urutan baris?
+
+**19.** Pada tile4×4, mengapa working set sesuai empat line?
+
+**20.** Dua counter berbeda pada line sama, ditulis dua core. Apa fenomenanya?
+
+**21.** Apakah false sharing membutuhkan penulisan ke variabel yang sama?
+
+**22.** Apakah padding mengatasi race pada objek yang sama?
+
+**23.** MESI dua core, line belum dimuat. State awal?
+
+**24.** A baca dari keadaan awal. State A,B?
+
+**25.** Pada 24, B baca. State?
+
+**26.** Pada 25, A tulis. State?
+
+**27.** Pada 26, B baca. State dan sumber nilai terbaru?
+
+**28.** A E, B I. A tulis. State baru?
+
+**29.** A M. Apakah nilai bawah pasti mutakhir?
+
+**30.** Apa kewajiban ketika cache mengusir line M?
+
+**31.** Bolehkah kedua core berada M pada line sama?
+
+**32.** Bedakan coherence dan consistency.
+
+**33.** Dalam litmus store buffering, apakah r0=r1=0 sah pada SC?
+
+**34.** Apakah coherence sendiri menjamin SC?
+
+**35.** Apa kontrak FENCE RW,RW?
+
+**36.** Apakah fence berarti setiap line cache harus dikosongkan?
+
+**37.** Page4 KiB, VA0x2ABC. Cari VPN,offset.
+
+**38.** Pada 37, VPN memetakan ke PPN9. Cari PA.
+
+**39.** Apakah TLB miss pasti page fault?
+
+**40.** Delta cycle4 juta, instret5 juta dalam interval yang sah. Cari CPI dan IPC.
+
+#### Kunci latihan
+
+**1.** $2+0.1(40)=6$ siklus.
+
+**2.** Penalti ekstra 50; AMAT $3+0.04(50)=5$ ns.
+
+**3.** $1+0.1(8+0.25(80))=3.8$.
+
+**4.** 0.025.
+
+**5.** m1=0.12, m2=30/120=0.25, global 0.03.
+
+**6.** $1+0.2(20+0.25(8))=5.4$.
+
+**7.** Tidak; penghematan penalti miss perlu melampaui kenaikan lookup.
+
+**8.** $4+(1-r)100\leq100$, sehingga r≥0.04.
+
+**9.** Lokal pembagi adalah request ke L2, global pembagi request demand awal.
+
+**10.** Instruksi lain dapat overlap, tidak semua instruksi melakukan akses data, dan cache bisa non-blocking.
+
+**11.** 8.
+
+**12.** 8 miss,120 hit.
+
+**13.** 12.5 persen.
+
+**14.** Empat line; dua record per line.
+
+**15.** Satu line, jika base aligned; total 32 byte.
+
+**16.** Tidak. AoS mungkin cocok jika semua field satu objek dipakai bersama.
+
+**17.** Delapan line berbeda disentuh per kolom, kapasitas hanya empat. Reuse berikut terjadi setelah line terusir.
+
+**18.** 16.
+
+**19.** Empat baris tile, tiap baris memakai tepat satu line.
+
+**20.** False sharing.
+
+**21.** Tidak; objek berbeda dalam line sama sudah cukup.
+
+**22.** Tidak; perlu sinkronisasi semantik pada objek bersama.
+
+**23.** I,I.
+
+**24.** E,I.
+
+**25.** S,S.
+
+**26.** M,I.
+
+**27.** S,S. A memasok nilai M terbaru dan bawah diperbarui dalam model ini.
+
+**28.** M,I.
+
+**29.** Tidak.
+
+**30.** Menjaga nilai terbaru melalui writeback atau transfer sebelum salinan M hilang.
+
+**31.** Tidak.
+
+**32.** Coherence berurusan dengan versi/keterlihatan per lokasi, consistency dengan aturan observasi operasi, termasuk lintas lokasi.
+
+**33.** Tidak, kendala SC menimbulkan siklus.
+
+**34.** Tidak, memory ordering antar lokasi bisa lemah.
+
+**35.** Menegakkan ordering read/write predecessor sebelum read/write successor sesuai RVWMO untuk memory biasa.
+
+**36.** Tidak, kontraknya ordering, bukan mekanisme flush tertentu.
+
+**37.** VPN2, offset0xABC.
+
+**38.** 0x9ABC.
+
+**39.** Tidak; page walk dapat menemukan mapping sah.
+
+**40.** CPI0.8, IPC1.25.
+
+#### Evaluasi mandiri
+
+**E1.** L1 h=2,m=0.05; L2 h=12,m lokal=0.2; memori tambah150 siklus. Cari AMAT dan fraksi global ke memori.
+
+**E2.** Cache A hit1, miss rate0.1, miss penalty60. Cache B hit3, miss rate0.05, miss penalty60. Bandingkan AMAT dan jelaskan batas kesimpulan.
+
+**E3.** 16 record16 byte aligned, field4 byte awal saja dibaca. Dengan line64, cari line AoS dan SoA. Sebutkan batasan hasil.
+
+**E4.** Jelaskan mengapa matriks 8×8 row-major, line16 dan cache FA4 line menghasilkan 16 miss baris,64 miss kolom dan16 miss tile4×4 dengan baca kolom di tiap tile.
+
+**E5.** MESI I,I, data awal2. A baca,A tulis5,B baca,B tulis6,A baca,B evict. Tulis state dan data terbaru setiap langkah.
+
+**E6.** Jelaskan mengapa coherence satu alamat tidak menjamin SC lintas dua alamat. Gunakan store buffering.
+
+**E7.** Awal x=y=0. Hart0 write x=1,FENCE W,R,read y; hart1 write y=1,FENCE W,R,read x. Mengapa dua read nol bertentangan dengan kendala ordering memory biasa?
+
+**E8.** Prefetch30 request,18 menghindari demand miss,4 dipakai terlambat,8 tak digunakan. Baseline60 miss, tidak ada pollution. Hitung coverage, accuracy termasuk terlambat, miss baru.
+
+**E9.** TLB64 entry page4 KiB. Hitung reach dan beri dua alasan mengapa hit rate tidak ditentukan reach saja.
+
+**E10.** Demand load access1 juta, demand load miss25 ribu, cycle5 juta, instret4 juta pada scope sama. Cari load miss rate/CPI dan dua syarat sebelum menyatakan cache bottleneck.
+
+#### Pembahasan evaluasi
+
+**E1.** $2+0.05(12+0.2(150))=4.1$ siklus. Miss global $0.05(0.2)=0.01$.
+
+**E2.** A=1+6=7, B=3+3=6 siklus. AMAT B lebih rendah dalam model serial; throughput CPU juga tergantung overlap, jumlah operasi memori dan komponen lain.
+
+**E3.** AoS field awal pada offset0,16,...,240 menyentuh empat line. SoA 16×4=64 byte aligned menyentuh satu line. Hasil berlaku pada pembacaan field awal dengan alignment dan layout yang dinyatakan, bukan semua pola akses.
+
+**E4.** Satu baris dua line, total16 line. Empat akses tiap line berurutan sehingga satu miss/tiga hit. Urutan kolom menyentuh delapan line; sebelum reuse suatu line ada tujuh line lain, cache FA4 LRU telah mengusirnya. Tile4×4 memakai empat line, dipertahankan selama empat kolom tiap tile; empat miss per tile dari empat tile.
+
+**E5.** I,I bawah2 → E,I nilai2 → M,I A:5 → S,S nilai5 dan bawah5 → I,M B:6 → S,S nilai6 dan bawah6 → S,I bawah6 serta A:6. S tidak memaksa harus ada dua salinan, sehingga A dapat tetap S sesudah B evict.
+
+**E6.** Coherence per alamat dapat dipenuhi walau store tertunda sampai setelah read alamat lain. Store buffering dapat menghasilkan kedua read nol di model lemah; pada SC read nol masing-masing harus mendahului store peer, yang bersama program order menciptakan siklus.
+
+**E7.** Fence W,R membuat store tiap hart mendahului read sesudahnya. Kedua read nol membutuhkan masing-masing read mendahului store peer yang menulis1. Kendala gabungan membentuk siklus, sehingga hasil tersebut dilarang pada akses biasa sesuai syarat model.
+
+**E8.** Coverage18/60=30 persen. Accuracy22/30=11/15. Miss baru60−18=42 tanpa pollution.
+
+**E9.** 256 KiB. Hit rate juga bergantung pola halaman/reuse, mapping set, kebijakan replacement, context dan page size yang dipakai.
+
+**E10.** Miss rate25000/1000000=2.5 persen. CPI5/4=1.25. Periksa definisi event (demand/spekulatif, refill/miss), hubungan biaya miss dan total runtime, workload, serta overlap stall. Counter tidak sendiri membuktikan penyebab bottleneck.
+
+#### Pemeriksaan model yang dapat direproduksi
+
+Kode berikut menelusuri cache FA LRU empat line, B=16 byte. Matriks 8×8, elemen4 byte dan base nol aligned. Tanpa prefetch, coherence, store atau timing.
+
+```javascript
+function countMiss(addresses, B=16, ways=4) {
+  let lru = [], miss = 0;
+  for (const a of addresses) {
+    const b = Math.floor(a/B), pos = lru.indexOf(b);
+    if (pos === -1) {
+      miss++;
+      if (lru.length === ways) lru.shift();
+    } else lru.splice(pos,1);
+    lru.push(b);
+  }
+  return miss;
+}
+const a = (r,c) => 4*(8*r+c);
+let row=[], col=[], tile=[];
+for(let r=0;r<8;r++) for(let c=0;c<8;c++) row.push(a(r,c));
+for(let c=0;c<8;c++) for(let r=0;r<8;r++) col.push(a(r,c));
+for(let rr=0;rr<8;rr+=4) for(let cc=0;cc<8;cc+=4)
+  for(let c=cc;c<cc+4;c++) for(let r=rr;r<rr+4;r++)
+    tile.push(a(r,c));
+console.log([row,col,tile].map(x=>countMiss(x)));
+```
+
+Keluaran model [16,64,16] cocok dengan E4. Ini verifikasi trace abstrak, bukan benchmark perangkat nyata.
+
+#### Sumber
+
+- K29 Chris Terman, MIT 6.004 Spring 2017, [14.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c14/c14s1/) untuk AMAT/hierarki/locality; [16.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s1/) untuk TLB, page map dan context; [21.1 Annotated Slides](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c21/c21s1/) untuk shared memory, MESI dan ordering. Contoh SC dalam sumber menggunakan aksi transaksi berurutan; tidak disimpulkan coherence saja menjamin SC.
+- K19 RISC-V Unprivileged ISA 20240411 [RV32I §1.7 Memory Ordering Instructions](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), [RVWMO Ch16](https://docs.riscv.org/reference/isa/v20240411/unpriv/rvwmo.html), [Zicntr/Zihpm §§7.1–7.2](https://docs.riscv.org/reference/isa/v20240411/unpriv/counters.html) untuk fence, ordering dan counter opsional. Bab ini tidak menggantikan aturan formal seluruh ISA atau memory model bahasa pemrograman.
+- Data layout, stride, blocking, false sharing dan soal merupakan contoh orisinal dari granularitas line, locality dan model coherence. Detail virtual memory, trap, atomics dan concurrency disampaikan sesuai bab masing-masing. Tidak ada klaim implementasi atau pengukuran perangkat fisik.
+
+### Bab 11.1 — Komunikasi sistem, I/O, proteksi dan paralelisme
+
+CPU yang bisa menghitung bukanlah komputer yang lengkap. Komputer juga menerima data, mengirim hasil, berbagi memori, dan menjamin bahwa suatu pekerjaan tidak merusak pekerjaan lain.
+
+Kita akan melihat komputer sebagai kumpulan komponen yang dihubungkan oleh kontrak. Fokusnya adalah prinsip umum dan contoh arsitektur RISC-V yang disebut secara eksplisit. Alamat perangkat, latensi dan kebijakan dalam contoh numerik adalah rancangan hipotetis, bukan spesifikasi sebuah papan nyata.
+
+#### TCA11.01 — Bus, interconnect dan memory-mapped I/O
+
+*Bus* berasal dari *omnibus*, istilah yang berarti untuk semua. Dalam komputer, bus adalah jalur komunikasi bersama dengan aturan transaksi. *Interconnect* berarti hubungan antarbagian: ia mencakup bus bersama, koneksi titik-ke-titik, dan jaringan internal.
+
+Transaksi baca atau tulis memerlukan informasi tentang alamat, arah operasi, data, dan kapan perpindahan itu sah. Pada bus hipotetis, pengirim menaruh alamat dan sinyal baca; penerima menjawab dengan data dan sinyal siap. Jika perangkat belum siap, transaksi belum selesai.
+
+Arbitrasi adalah proses memilih pemohon ketika beberapa komponen memerlukan jalur yang sama. Sebuah bus bersama tidak dapat sekaligus menerima dua penggerak data yang tidak terkoordinasi. Interconnect modern dapat memiliki banyak jalur dan mengizinkan beberapa transaksi yang tidak bertentangan.
+
+Jika jalur membawa 32 bit setiap siklus pada 100 MHz, batas idealnya:
+
+```math
+B=\frac{32}{8}\times 100\cdot 10^6
+=400\cdot 10^6 \text{ byte/s}
+```
+
+Bila hanya tiga dari empat siklus membawa payload, throughput data menjadi 300 MB/s (MB desimal). Ini bukan angka latency satu transaksi; throughput menghitung banyak data per waktu, sedangkan latency menghitung waktu sejak permintaan sampai jawaban.
+
+##### Perangkat dalam ruang alamat
+
+*Memory-mapped I/O* (MMIO) adalah pemetaan register perangkat pada alamat yang bisa dipakai CPU melalui operasi memori. CPU dapat menggunakan instruksi load atau store; pemilih alamat mengalihkan transaksi ke perangkat, bukan RAM biasa.
+
+Misalkan perangkat input satu-byte mempunyai register berikut:
+
+| Alamat hex | Nama | Kontrak |
+| --- | --- | --- |
+| 0800 | STATUS | Baca bit 0 = 1 jika data siap |
+| 0801 | RX | Baca data terdepan dan keluarkan dari FIFO |
+| 0802 | TX | Tulis byte untuk dikirim |
+| 0803 | ACK | Tulis 1 untuk mengakui event tertentu |
+
+Satu kali pembacaan RX dapat mengubah keadaan perangkat. Dua kali baca RX tidak harus menghasilkan data yang sama. ACK mungkin menggunakan aturan *write-one-to-clear*; menulis 0 tidak membersihkan event.
+
+Karena itu, register I/O tidak dapat diperlakukan sebagai RAM biasa. Optimasi penggabungan, pengulangan atau pemindahan operasi dapat merusak kontrak. Atribut pemetaan, lebar akses, alignment dan instruksi pengurutan mengikuti arsitektur dan perangkat. Jangan menganggap suatu instruksi load pada alamat sembarang aman.
+
+**Landasan pengetahuan.** Alamat hanyalah identitas dalam ruang alamat. Kita mengetahui apa yang terjadi melalui peta alamat, kontrak transaksi dan dokumentasi perangkat. Membaca sebuah register status tidak membuktikan bahwa perangkat terhubung ke RAM fisik.
+
+#### TCA11.02 — Polling, interrupt dan exception
+
+*Polling* berasal dari kegiatan meminta jawaban; CPU berulang memeriksa status perangkat. *Interrupt* berarti menyela: event asinkron meminta CPU mengalihkan eksekusi ke penangan. *Exception* berarti kejadian luar alur normal yang muncul terkait pelaksanaan instruksi, misalnya opcode ilegal atau akses yang tidak diizinkan.
+
+Dalam RISC-V, trap adalah pemindahan kontrol ke penangan akibat interrupt atau exception. Exception bersifat sinkron terhadap instruksi; interrupt berasal dari event asinkron terhadap instruksi. RISC-V ECALL adalah contoh exception yang sengaja diminta untuk pelayanan lingkungan.
+
+Polling sederhana: baca STATUS; jika belum siap, ulangi; jika siap, baca RX. Model waktu polling dengan interval tetap P dan event terdistribusi seragam antara dua pemeriksaan memberi penantian rata-rata:
+
+```math
+E[W]=\frac P2
+```
+
+Dengan P = 200 mikrodetik, nilai ideal rata-rata 100 mikrodetik; batas mendekati 200 mikrodetik, belum termasuk waktu menangani data. Asumsi ini tidak berlaku pada semua distribusi event.
+
+Interrupt mengubah alur. Perangkat menyalakan request, pengendali menentukan apakah request boleh dilayani, CPU menyimpan keadaan minimum yang ditetapkan ISA, lalu penangan membaca data atau menanggapi event. Sesudah penangan, program dapat dilanjutkan atau OS memilih pekerjaan lain.
+
+Penangan interrupt (interrupt service routine atau ISR) harus memenuhi kontrak perangkat. Untuk interrupt level-sensitive, mengakui event pada pengendali saja mungkin tidak cukup bila sumbernya masih aktif. Untuk event edge-triggered, penyimpanan event dan risiko event bergabung atau hilang bergantung perangkat.
+
+Latensi interrupt terdiri dari beberapa bagian: menunggu kesempatan pengenalan, masuk trap, penyimpanan register, dispatch, dan layanan. Jika CPU sedang menutup interrupt, latensi bisa lebih besar. Jangan menjanjikan batas keras tanpa mengetahui semua bagian tersebut.
+
+Contoh perangkat menghasilkan 300 event/s, setiap penangan memakai 60 mikrodetik CPU. Dengan satu penangan per event:
+
+```math
+U=300\cdot60\cdot10^{-6}=0.018
+```
+
+Artinya 1,8% waktu CPU pada model ini, belum termasuk overhead lain. Untuk event sangat sering, polling terjadwal atau penggabungan event bisa lebih efisien. Untuk event jarang, interrupt membantu menghindari pemeriksaan terus-menerus.
+
+**Kontra contoh.** FIFO berkapasitas 4 berisi 4 byte. Interrupt untuk byte kelima tidak menciptakan kapasitas tambahan. Perlu kemampuan menahan produsen, melaporkan overflow, atau strategi kehilangan yang didefinisikan. CPU cepat tidak membuktikan kehilangan mustahil.
+
+#### TCA11.03 — DMA dan ownership buffer
+
+DMA adalah *Direct Memory Access*, akses memori langsung oleh perangkat atau pengendali transfer tanpa CPU harus menyalin setiap byte. CPU tetap menyiapkan pekerjaan, memberikan alamat dan panjang yang sah, dan memeriksa penyelesaian.
+
+*Buffer* adalah penyimpanan sementara. *Ownership* berarti siapa yang mempunyai hak mengakses atau mengubah buffer pada fase tertentu. Kepemilikan adalah kontrak yang mencegah penulis bersamaan, bukan fitur fisik otomatis dari RAM.
+
+Sebuah transfer penerimaan bisa dibagi menjadi fase berikut.
+
+1. CPU menyiapkan buffer dan descriptor (catatan alamat, panjang, kontrol). Mapping alamat DMA dibuat sesuai platform.
+2. Setelah descriptor dan data awal siap dalam urutan yang disyaratkan, CPU memberi tahu perangkat.
+3. Perangkat memiliki akses buffer sesuai arah transfer. CPU tidak membaca/mengubah wilayah yang belum diserahkan kembali.
+4. Perangkat melaporkan completion.
+5. CPU menyinkronkan akses memori sesuai API dan platform, memeriksa status/panjang, lalu menggunakan data.
+6. Mapping atau buffer dilepas atau dipakai ulang setelah tidak ada akses perangkat yang tersisa.
+
+Alamat pointer virtual CPU bukan otomatis alamat yang bisa dikirim ke perangkat. IOMMU (input/output memory management unit) dapat menerjemahkan alamat DMA menjadi alamat fisik dan membatasi wilayah yang boleh diakses perangkat.
+
+Cache CPU dan DMA dapat koheren atau tidak koheren tergantung platform. Pada sistem tidak koheren, data terbaru mungkin masih berada dalam cache CPU ketika perangkat membaca RAM. Sebaliknya perangkat mungkin telah menulis RAM sementara CPU masih melihat salinan cache lama. Gunakan mekanisme sinkronisasi/mapping yang ditetapkan oleh sistem, bukan sekadar menambah delay.
+
+Bahkan DMA koheren bukan berarti semua urutan publikasi descriptor otomatis benar. Perangkat dapat melihat tanda siap sebelum data descriptor bila perangkat lunak tidak memakai pengurutan yang dipersyaratkan.
+
+Perhatikan satu contoh Linux 6.1: dokumentasinya membedakan pemetaan konsisten (coherent) dan streaming. Streaming bisa membutuhkan transfer kepemilikan CPU/perangkat dengan operasi sync yang sesuai, serta mapping/unmapping. Ini merupakan contoh API OS, bukan API semua komputer.
+
+##### Perhitungan biaya
+
+Misalkan CPU menyalin setiap byte pada laju 200 MB/s. Untuk 65536 byte, waktu salin ideal:
+
+```math
+T_{\mathrm{copy}}=\frac{65536}{200\cdot10^6}
+=327.68\ \mu \mathrm{s}
+```
+
+DMA dalam contoh mempunyai setup 12 mikrodetik, throughput 800 MB/s, dan completion overhead CPU 4 mikrodetik. Jika semuanya seri, latency:
+
+```math
+T_{\mathrm{DMA}}=12+81.92+4=97.92\ \mu \mathrm{s}
+```
+
+CPU hanya menghabiskan setup dan completion dalam model ini, tetapi perangkat dan memori tetap sibuk. Untuk 16 byte, setup dapat melebihi waktu salin CPU; DMA tidak selalu lebih cepat pada data kecil.
+
+**Landasan pengetahuan.** Tes satu transfer sukses tidak membuktikan semua interleaving (urutan kejadian yang saling berseling) aman. Uji completion terlambat, panjang nol atau maksimum, kegagalan mapping, pembatalan, penggunaan ulang buffer, dan pemisahan kepemilikan.
+
+#### TCA11.04 — Privilege, trap vector dan context boundary
+
+*Privilege* adalah hak khusus. CPU mempunyai aturan mengenai instruksi dan ruang alamat yang dapat diakses oleh pekerjaan pada tingkat tertentu.
+
+Pada RISC-V konfigurasi umum dapat memiliki M-mode (machine), S-mode (supervisor), dan U-mode (user). M-mode wajib; mode lain bergantung implementasi. Tingkat hak menentukan akses terhadap CSR (control and status registers), instruksi khusus dan mekanisme proteksi.
+
+Trap vector adalah mekanisme memilih alamat awal penangan. Pada RISC-V, CSR mtvec menyediakan basis dan mode vector M. Dalam mode direct, semua trap ke M memakai basis yang sama. Dalam mode vectored, exception sinkron memakai basis, interrupt memakai alamat basis ditambah empat kali nomor cause interrupt. Mode ini tidak berarti semua implementasi mendukung setiap pilihan alignment yang sama.
+
+Contoh basis hipotetis 0x1000 dan interrupt cause 7:
+
+```math
+\mathrm{1000}_{16}+4\cdot7=\mathrm{101C}_{16}
+```
+
+Pada M-mode, mepc, mcause dan bagian mstatus merekam informasi yang diperlukan untuk trap dan kembali; mtval dapat berisi informasi tambahan sesuai kasus. MRET mengembalikan kontrol dan privilege menurut aturan. Hardware tidak otomatis menyimpan seluruh register integer untuk penangan.
+
+Konteks adalah keadaan yang diperlukan untuk melanjutkan eksekusi: PC, register yang relevan, keadaan CSR, konteks translasi, serta keadaan ekstensi yang sedang digunakan. OS bertanggung jawab menyimpan/memulihkan keadaan yang diperlukan.
+
+ABI (application binary interface) adalah kesepakatan binari antarbagian perangkat lunak. Konvensi pemanggilan fungsi membedakan register yang harus dipertahankan callee dan yang boleh diubah oleh callee. Ini berbeda dari batas trap. Interrupt terjadi di luar pemanggilan fungsi biasa; program yang terputus tidak menyiapkan register caller-saved untuk penangan. Penangan harus memelihara keadaan yang diperlukan agar kelanjutan tidak rusak.
+
+Jika timer mengalihkan proses A ke B, B dapat memiliki nilai PC numerik sama dengan A tetapi ruang alamat berbeda. Menyalin PC saja tidak cukup. Penyimpanan keadaan, pemilihan konteks translasi, dan pemulihan register harus konsisten.
+
+**Landasan pengetahuan.** Privilege bukan sekadar label dalam perangkat lunak. Ia harus ditegakkan oleh aturan arsitektur dan mekanisme proteksi. Pengujian bahwa program normal berjalan tidak membuktikan akses tak sah ditolak.
+
+#### TCA11.05 — Virtual address, page table dan TLB
+
+Alamat virtual mengidentifikasi lokasi dalam ruang alamat suatu konteks. Alamat fisik menunjuk pada ruang alamat fisik yang diakses sistem. MMU (memory management unit) melakukan translasi dan pemeriksaan izin.
+
+Halaman (*page*) adalah blok alamat berukuran tetap pada pengodean tertentu. Misalkan ukuran halaman 4096 byte, alamat virtual 32-bit. Ada 12 bit offset dan 20 bit nomor halaman virtual (VPN).
+
+```math
+4096=2^{12}
+```
+
+```math
+\mathrm{VPN}=\left\lfloor\frac{a}{4096}\right\rfloor,
+\qquad
+o=a\bmod4096
+```
+
+Page table memetakan VPN ke nomor halaman fisik (PPN) dan menyimpan status/izin. Jika VPN 0x12 dipetakan ke PPN 0x9 dan alamat virtual 0x12345, offset adalah 0x345.
+
+```math
+a_{\mathrm{fisik}}=9\cdot4096+\mathrm{345}_{16}
+=\mathrm{9345}_{16}
+```
+
+Translasi mengganti nomor halaman, bukan offset. Izin tetap harus diperiksa: halaman baca-saja tidak boleh ditulis walaupun nomor halaman fisiknya valid.
+
+TLB (translation lookaside buffer) menyimpan hasil translasi terbaru agar CPU tidak perlu membaca tabel halaman pada setiap akses. TLB miss berarti entri tidak ada dalam cache translasi; page fault berarti akses tidak bisa diselesaikan menurut aturan translasi atau izin. Miss TLB dapat diikuti page-table walk sukses tanpa page fault.
+
+Page-table walk adalah penelusuran entri tabel, yang dapat punya beberapa tingkat. Untuk ruang 32-bit dengan halaman 4 KiB dan entri tabel 4 byte, tabel tingkat tunggal penuh membutuhkan:
+
+```math
+2^{20}\cdot4=4194304\text{ byte}=4\text{ MiB}
+```
+
+Tabel bertingkat mengurangi kebutuhan mengalokasikan semua bagian yang tidak digunakan, dengan biaya kemungkinan beberapa akses tabel pada miss TLB.
+
+Misalkan lookup TLB 1 ns, walk 60 ns tambahan ketika miss, dan akses data 10 ns. Hit ratio 0.98, tanpa page fault:
+
+```math
+E[T]=1+10+(1-0.98)\cdot60=12.2\text{ ns}
+```
+
+Ini model seri. Implementasi nyata bisa overlap lookup/akses, memiliki hierarki TLB, dan menggunakan cache untuk page table.
+
+Di RISC-V, satp mengontrol translasi supervisor, termasuk mode, ASID (address-space identifier) jika tersedia dan akar tabel. Pada mode paged tertentu, PTE memiliki bit izin dan status. Perubahan tabel memerlukan sinkronisasi dengan cache translasi. SFENCE.VMA berfungsi mengurutkan update struktur memori-manajemen dan translasi berikutnya pada hart yang menjalankan instruksi sesuai cakupannya. Ia bukan broadcast otomatis ke semua hart.
+
+Jika konteks lain masih dapat memakai translasi lama pada hart lain, OS perlu mekanisme koordinasi antarhart, sering disebut TLB shootdown. Tidak cukup hanya menulis PTE baru lalu memakai ulang halaman fisik lama.
+
+**Kontra contoh.** Dua proses memakai VPN 5, tetapi dipetakan ke PPN 8 dan PPN 9. Cache translasi tanpa identitas ruang alamat atau invalidasi ketika beralih dapat memberikan hasil proses sebelumnya. Proteksi bergantung pada konteks, bukan sekadar angka VPN.
+
+#### TCA11.06 — Atomic read-modify-write dan memory ordering
+
+*Atomic* berasal dari gagasan tidak terbagi. Dalam konteks ini, operasi memiliki efek yang tidak dapat diamati sebagai langkah baca dan tulis terpisah oleh pengamat sesuai kontrak arsitektur.
+
+Dua hart membaca counter 0, masing-masing menghitung 1, kemudian menulis 1. Hasil akhir 1, padahal dua increment diharapkan menghasilkan 2. Operasi baca, hitung dan tulis biasa bukan satu tindakan atomik.
+
+Atomic read-modify-write (RMW) menggabungkan pembacaan dan perubahan lokasi. RISC-V ekstensi A menyediakan AMO (atomic memory operation) dan LR/SC (load reserved/store conditional). AMOADD misalnya membaca nilai lama lalu menulis penjumlahan atomik pada lokasi sesuai syarat ISA.
+
+LR merekam reservasi; SC berupaya menyimpan jika persyaratan reservasi terpenuhi dan memberi status keberhasilan. Kegagalan SC tidak otomatis berarti nilai memori telah berubah menjadi angka lain; reservasi punya syarat tersendiri. Program yang memakai LR/SC harus memeriksa status serta aturan kemajuan dan keselarasan.
+
+Atomicity berbeda dari *memory ordering*, yaitu aturan urutan akses yang boleh diamati oleh hart lain. Bayangkan producer menulis data 37 lalu flag siap 1. Consumer membaca flag lalu data. Operasi atomik pada flag saja belum menjamin data dipublikasikan dengan urutan yang diperlukan.
+
+Pada RISC-V RVWMO, ekstensi A menyediakan bit aq dan rl untuk menambah kendala pengurutan dalam domain memori atau I/O yang diakses. Acquire (aq) menjaga akses berikutnya agar tidak teramati sebelum operasi acquire sesuai aturan; release (rl) menjaga akses sebelumnya agar tidak teramati sesudah operasi release. FENCE mempunyai kategori predecessor dan successor untuk mengurutkan akses yang sesuai. Keduanya tidak identik dengan sinkronisasi semua domain tanpa pengecualian.
+
+Dalam abstraksi producer/consumer, kita perlu serah terima:
+
+1. Producer memiliki buffer kosong dan menulis seluruh data.
+2. Producer mempublikasikan indikator siap dengan pengurutan release yang sesuai.
+3. Consumer mengamati indikator dengan acquire yang cocok.
+4. Consumer mengakses data, kemudian menyerahkan ruang kembali dengan sinkronisasi yang sesuai.
+
+Ini algoritme konseptual, bukan kode C atau C++ yang bisa langsung dipakai. Model memori bahasa juga harus dipenuhi; atomik ISA tidak otomatis melegalkan data race dalam bahasa tingkat tinggi.
+
+Coherence (koherensi) mengatur hubungan salinan/akses ke lokasi yang sama. Konsistensi atau ordering mengatur relasi akses ke berbagai lokasi. Cache yang koheren tidak berarti semua akses antarlokasi teramati dalam urutan program.
+
+**Landasan pengetahuan.** Satu hasil eksekusi tidak membuktikan bahwa suatu hasil alternatif dilarang oleh model memori. Pembuktian membutuhkan aturan ISA/bahasa dan hubungan sinkronisasi, ditambah tes yang mampu mendeteksi regresi.
+
+#### TCA11.07 — Multicore, SIMD dan accelerator overview
+
+*Core* adalah inti eksekusi. Multicore mempunyai beberapa inti yang mampu menjalankan aliran instruksi. Hart RISC-V adalah hardware thread; satu core dapat mempunyai lebih dari satu hart. Jumlah core dan jumlah hart tidak harus sama.
+
+SIMD adalah *single instruction, multiple data*: satu operasi pada beberapa elemen data. Misalkan operasi menjumlahkan empat pasangan angka dalam satu instruksi vektor, menghasilkan empat nilai.
+
+Multicore membagi pekerjaan independen antarunit eksekusi. SIMD membagi operasi terhadap elemen data. Keduanya dapat digunakan bersamaan, tetapi membutuhkan kemampuan yang berbeda dalam program.
+
+Accelerator adalah perangkat komputasi yang mengoptimalkan kelas tugas. GPU banyak memanfaatkan paralelisme data dan thread; akselerator jaringan atau matriks dapat mempunyai datapath yang lebih spesifik. Akselerator mempunyai biaya persiapan, transfer dan sinkronisasi, serta keterbatasan memori dan presisi. Tidak semua pekerjaan cocok.
+
+Misalkan 75% waktu program dapat diparalelkan ideal pada empat core, sisanya tidak. Hukum Amdahl:
+
+```math
+S=\frac{1}{(1-p)+p/N}
+```
+
+```math
+S=\frac{1}{0.25+0.75/4}
+=\frac{16}{7}\approx2.286
+```
+
+Empat core tidak memberi speedup empat kali karena bagian serial masih ada. Jika menambah overhead koordinasi 0,05 dari waktu dasar, speedup berkurang menjadi:
+
+```math
+\frac1{0.25+0.1875+0.05}\approx2.051
+```
+
+Contoh transfer akselerator: CPU membutuhkan 300 mikrodetik untuk suatu pekerjaan; akselerator menghitung 80 mikrodetik, tetapi setup dan transfer total 260 mikrodetik. Waktu total 340 mikrodetik, lebih lambat pada beban tersebut. Batching dapat mengubah perbandingan apabila setup diamortisasi, tetapi tidak menjamin hasil lebih cepat.
+
+**Epistemologi.** Ukur end-to-end latency dan throughput pada beban yang ditentukan. Jangan mengutip ukuran lane teoritis atau jumlah core sebagai hasil performa program. Percepatan ideal mengandaikan data tersedia, tidak ada bottleneck memori, dan pembagian kerja sempurna.
+
+#### TCA11.08 — Debug, simulation, formal verification dan hardware test
+
+*Debug* berarti mencari dan memperbaiki penyebab ketidaksesuaian. *Simulation* berarti menjalankan model perilaku suatu sistem; *formal verification* berarti memeriksa properti melalui aturan matematika/alat formal; *hardware test* menjalankan pengukuran pada perangkat nyata.
+
+Setiap teknik menjawab pertanyaan berbeda.
+
+| Teknik | Pertanyaan | Batas |
+| --- | --- | --- |
+| Unit test | Apakah satu komponen memenuhi contoh kontrak? | Tidak mencakup seluruh sistem |
+| Simulation RTL | Apakah logika dan urutan clock memenuhi stimulus? | Timing analog bukan otomatis dimodelkan |
+| Reference model | Apakah hasil instruksi sama dengan spesifikasi model? | Model dapat mempunyai bug atau cakupan terbatas |
+| Formal | Apakah properti berlaku pada semua keadaan yang dimodelkan, dalam asumsi/batas tertentu? | Asumsi, abstraksi dan batas pencarian penting |
+| Hardware test | Apakah implementasi fisik yang diuji bekerja pada kondisi tertentu? | Tidak membuktikan semua kondisi |
+
+Contoh properti FIFO kecil: occupancy (jumlah isi) selalu antara nol dan kapasitas C. Untuk transisi satu operasi setiap langkah, misalkan enqueue hanya jika belum penuh dan dequeue hanya jika belum kosong. Dari occupancy awal 0:
+
+- Enqueue sah mengubah n menjadi n+1 dengan n sebelumnya kurang dari C.
+- Dequeue sah mengubah n menjadi n−1 dengan n sebelumnya lebih besar dari nol.
+- Idle tidak mengubah n.
+
+Dengan induksi atas langkah, kita membuktikan:
+
+```math
+0\le n_t\le C
+```
+
+Properti ini tidak membuktikan bahwa isi FIFO berurutan atau tidak berubah. Kita perlu properti tambahan: setiap pengeluaran memberi elemen terdepan, urutan kedatangan dipertahankan, dan data tidak diduplikasi. Jika ada enqueue/dequeue bersamaan, aturan transisinya harus dimasukkan ke model.
+
+Strategi diagnosis: mulai dari kontrak; siapkan stimulus minimal; rekam state sebelum dan sesudah; cari transisi pertama yang tidak sesuai; tambahkan tes regresi. Tes yang hanya menguji nilai akhir dapat melewatkan store keliru di tengah, atau operasi yang terjadi dua kali tetapi menghasilkan nilai kebetulan sama.
+
+Pada hardware nyata, setup/hold time, reset, perpindahan domain clock, impedansi jalur, tegangan, suhu, dan firmware dapat memengaruhi hasil. Waveform simulasi digital tidak menggantikan pengukuran fisik. Tes board harus mengikuti datasheet dan kondisi aman.
+
+**Landasan pengetahuan.** Kesimpulan harus setara dengan bukti. Simulasi model lulus adalah bukti tentang model dan input yang diuji; bukti formal berlaku terhadap spesifikasi/asumsi; perangkat keras membutuhkan verifikasi tambahan. Label semua batas ini saat melaporkan hasil.
+
+#### Latihan bertahap (40 soal)
+
+Kerjakan lima soal per unit secara berurutan. Nyatakan asumsi dan satuan pada perhitungan.
+
+1. Bus 16-bit, 50 MHz, satu transfer/siklus. Hitung batas throughput.
+2. Bus 64-bit, 200 MHz, payload setiap dua siklus. Hitung throughput.
+3. Mengapa dua baca RX FIFO tidak harus sama?
+4. STATUS=0 pada contoh MMIO. Bolehkah menganggap RX berisi byte valid?
+5. Dua pemohon ingin satu bus bersama pada saat sama. Apa fungsi arbiter?
+6. Periode polling 80 µs, event seragam. Hitung penantian rata-rata.
+7. 500 interrupt/s, masing-masing 40 µs CPU. Berapa utilisasi?
+8. ECALL RISC-V adalah interrupt atau exception?
+9. FIFO penuh, byte baru datang. Apakah interrupt menjamin tak hilang?
+10. CPU menutup interrupt 2 ms. Bisakah menjanjikan latency 20 µs dari sumber biasa?
+11. DMA 32 KiB pada 400 MB/s; setup 8 µs, completion 2 µs. Hitung latency ideal.
+12. Mengapa pointer virtual tidak otomatis alamat DMA?
+13. Perangkat menulis buffer yang CPU masih cache pada sistem tidak koheren. Apa risikonya?
+14. Apakah DMA koheren otomatis mengurutkan semua store descriptor?
+15. Kapan buffer boleh dipakai ulang?
+16. mtvec basis 0x2000, vectored, interrupt cause 9. Hitung alamat.
+17. Basis 0x3000 mode vectored, exception sinkron. Alamat?
+18. Apakah trap otomatis menyimpan seluruh register integer RISC-V?
+19. Mengapa caller-saved ABI tidak cukup untuk aturan ISR?
+20. Sebutkan minimal konteks dua proses virtual berbeda.
+21. Halaman 4 KiB, VA 0x19ABC. Temukan VPN dan offset.
+22. VPN 0x19 dipetakan ke PPN 0x3. Alamat fisik VA 0x19ABC?
+23. VA 24-bit, halaman 1 KiB, entri 4 byte. Ukuran tabel tingkat tunggal penuh?
+24. Hit ratio TLB 95%, hit total 12 ns, miss tambahan 80 ns. Rata-rata?
+25. Apakah SFENCE.VMA lokal otomatis membersihkan semua hart?
+26. Dua increment biasa dari 8 sama-sama membaca 8 lalu menulis 9. Hasil dan masalah?
+27. Apa perbedaan atomicity dan ordering?
+28. LR/SC menghasilkan status SC gagal. Apa yang tidak boleh dilakukan?
+29. Producer mengirim flag sebelum data; bagaimana memperbaiki secara konseptual?
+30. Mengapa cache koheren tidak menjamin ordering antarlokasi?
+31. p=0,8 dan N=4 pada Amdahl ideal. Hitung speedup.
+32. Bagian serial 20%. Batas speedup jika N bertambah tanpa batas?
+33. Satu core memiliki dua hart; empat core berkonfigurasi sama memiliki berapa hart?
+34. SIMD 8 lane dan 19 elemen; berapa kelompok jika tiap kelompok menangani maksimal 8?
+35. CPU 250 µs, akselerator 80+120+90 µs. Mana lebih cepat?
+36. FIFO C=3 n=3, enqueue datang. Transisi aman?
+37. FIFO C=3 n=0, dequeue datang. Transisi aman?
+38. Bukti occupancy saja menjamin urutan FIFO?
+39. RTL simulation lulus. Apakah membuktikan timing fisik?
+40. Tes akhir lulus, tetapi suatu store terjadi dua kali. Alat diagnosis apa berguna?
+
+#### Evaluasi mandiri (10 soal)
+
+Setiap soal bernilai 4: aturan 1, langkah 2, batas kesimpulan 1. Target 32/40.
+
+1. Bus 32-bit 125 MHz, 60% siklus payload. Hitung bandwidth; sebutkan batas model.
+2. Event seragam pada interval polling 40 µs, penangan 15 µs; hitung rata-rata dan batas ideal total.
+3. CPU copy 100 MB/s, DMA 500 MB/s dengan setup+completion 10 µs. Mana untuk 1000 byte?
+4. Descriptor siap ditulis sebelum panjang, lalu perangkat membaca panjang lama. Jelaskan perbaikan.
+5. mtvec basis 0x8000, vectored, cause interrupt 11 dibanding exception 11.
+6. VA 0x7F123, halaman 4 KiB, PPN 0x4, izin hanya baca. Temukan PA dan hasil store.
+7. Mengapa mengganti PTE lalu menyerahkan frame lama ke proses lain tanpa koordinasi berbahaya?
+8. Model dua hart increment masing-masing 50 kali dengan atomic RMW, awal 7, tak ada overflow. Berapa akhir?
+9. Program p=0,9, N=8, overhead 0,05. Hitung speedup model.
+10. Rancang 3 properti selain hasil akhir untuk DMA/FIFO pengirim.
+
+#### Solusi latihan
+
+1. 16/8×50 juta=100 MB/s.
+2. 8×200 juta/2=800 MB/s.
+3. Setiap baca dapat mengeluarkan elemen; akses memiliki efek samping.
+4. Tidak; kontrak data siap belum terpenuhi.
+5. Memilih satu transaksi sesuai kebijakan untuk menghindari penggerak bersamaan.
+6. 80/2=40 µs, belum termasuk layanan.
+7. 500×40×10^-6=0,02=2%.
+8. Exception sinkron yang sengaja diminta.
+9. Tidak, perlu kontrak backpressure atau penangan overflow.
+10. Tidak tanpa mekanisme khusus, karena event bisa menunggu hingga CPU dapat melayani.
+11. 32768/(400×10^6) detik =81,92 µs, total 91,92 µs.
+12. MMU dan IOMMU dapat memiliki translasi berbeda, mapping ditentukan platform.
+13. CPU dapat membaca salinan lama; perlu mekanisme sync sesuai API.
+14. Tidak, visibilitas dan ordering adalah hal berbeda.
+15. Setelah completion sah, transfer kepemilikan/sync selesai, dan tiada akses perangkat tersisa.
+16. 0x2000+36=0x2024.
+17. 0x3000, karena offset cause hanya untuk interrupt.
+18. Tidak; penangan perangkat lunak harus menjaga register yang diperlukan.
+19. Interrupt bukan panggilan biasa; program mungkin memakai register caller-saved saat terputus.
+20. PC, register relevan, state privilege/CSR, konteks translasi, dan keadaan lain yang dipakai.
+21. VPN 0x19, offset 0xABC.
+22. 0x3ABC.
+23. 2^(24−10)×4=65536 byte=64 KiB.
+24. 12+0,05×80=16 ns.
+25. Tidak. Koordinasi antarhart diperlukan sesuai lingkup.
+26. 9 bukan 10, lost update.
+27. Atomicity membatasi pemecahan efek operasi; ordering mengatur observasi urutan akses.
+28. Tidak boleh menganggap store berhasil; tangani status sesuai algoritme.
+29. Tulis data dulu lalu publikasi release; consumer memakai acquire yang cocok sebelum membaca.
+30. Koherensi lokasi yang sama tidak menentukan semua relasi antara lokasi berbeda.
+31. 1/(0,2+0,8/4)=2,5.
+32. 1/0,2=5.
+33. 8 hart, sesuai asumsi.
+34. ceil(19/8)=3, kelompok terakhir 3 elemen aktif.
+35. CPU, 250 melawan 290 µs.
+36. Tolak/tahan enqueue; n tetap 3 sampai ada slot.
+37. Tolak/tahan dequeue; jangan kurangi menjadi −1.
+38. Tidak, perlu properti urutan/data.
+39. Tidak; timing fisik memerlukan analisis/pengukuran yang sesuai.
+40. Trace event dan state, lalu assertion jumlah store tepat satu.
+
+#### Solusi evaluasi
+
+1. 4×125 juta×0,6=300 MB/s. Tidak menentukan latency, overhead lain atau pola transaksi.
+2. 20+15=35 µs; mendekati 55 µs tanpa overhead atau antrean.
+3. CPU 10 µs; DMA 2+10=12 µs. CPU lebih cepat pada model seri.
+4. Siapkan semua field; sinkronisasi ordering sesuai API/platform; baru publish ownership/doorbell; tunggu completion sebelum recycle.
+5. Interrupt 0x802C, exception 0x8000. Keadaan kembali ditangani sesuai cause/CSR.
+6. 0x4123; store ditolak karena izin. Alamat fisik hasil hitungan tidak menghapus pemeriksaan izin.
+7. Hart lain mungkin memegang translasi lama; harus sinkronisasi translasi sesuai cakupan dan tunggu konfirmasi sebelum recycle.
+8. 7+100=107. Dengan RMW indivisibel tiap increment menyumbang 1.
+9. 1/(0,1+0,9/8+0,05)=1/0,2625≈3,810.
+10. Contoh: occupancy selalu dalam batas; setiap descriptor selesai tepat sekali; CPU tidak mengakses buffer selama device-owned; uji batas dan error. Tiga properti terpisah diperlukan.
+
+#### Kredit dan batas sumber
+
+- K29 MIT 6.004, Chris Terman: [L16 Virtual Memory](https://computationstructures.org/lectures/vm/vm.html), [L17 Virtualizing the Processor](https://computationstructures.org/lectures/virtual/virtual.html), [L18 Devices and Interrupts](https://computationstructures.org/lectures/interrupts/interrupts.html), [L19 Concurrency and Synchronization](https://computationstructures.org/lectures/synchronization/synchronization.html), [L20 System-level Communication](https://computationstructures.org/lectures/communications/communications.html), L21 Parallel Processing (rangkaian kuliah yang sama). Model perhitungan, alamat dan desain latihan adalah asli.
+- K19 RISC-V 20240411, [Machine-Level ISA](https://docs.riscv.org/reference/isa/v20240411/priv/machine.html), Supervisor-Level ISA (satp, SFENCE.VMA), [A Extension](https://docs.riscv.org/reference/isa/v20240411/unpriv/a-st-ext.html), [RVWMO](https://docs.riscv.org/reference/isa/v20240411/unpriv/rvwmo.html), [RV32I](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html): contoh privilege, trap dan ordering.
+- K31 [RISC-V psABI, register/konvensi pemanggilan](https://riscv-non-isa.github.io/riscv-elf-psabi-doc/): hanya membedakan ABI panggilan biasa dari batas trap, bukan aturan lengkap handler.
+- Referensi primer tambahan [Linux Kernel 6.1 Dynamic DMA mapping guide](https://docs.kernel.org/6.1/core-api/dma-api-howto.html): mapping, arah DMA, sinkronisasi buffer dan coherent/streaming mappings. Ini bukan spesifikasi universal DMA.
+
+Bab ini tidak mengklaim pengujian perangkat nyata, conformance RISC-V, implementasi kernel atau uji benchmark. Semua nilai waktu adalah contoh matematis dengan asumsi yang disebutkan.
+
+### Bab 12.1 — Membangun komputer kecil dan evaluasi akhir
+
+Kamu sudah belajar bagaimana keadaan listrik dapat diabstraksikan menjadi bit, bagaimana gerbang mengolahnya, dan bagaimana register mempertahankan hasil. Sekarang kita gabungkan semuanya menjadi satu mesin yang memiliki kontrak yang dapat kita periksa.
+
+Mesin ini dinamakan **MM8**, model pedagogis orisinal dengan datapath 8-bit. MM8 bukan Hack dari Nand2Tetris dan bukan RISC-V RV32I. Tidak ada klaim bahwa MM8 telah dibuat menjadi chip atau dieksekusi pada FPGA. Kita menguji model fungsionalnya melalui JavaScript.
+
+#### TCA12.01 — Komputer kecil: kontrak ISA dan state diagram
+
+ISA adalah *instruction set architecture*: aturan perilaku instruksi yang menjadi kontrak antara program dengan mesin. Dalam MM8, akumulator A adalah register 8-bit tempat operasi aritmetika memberikan hasil. Program counter (PC) adalah alamat byte 8-bit pada ROM instruksi.
+
+*Accumulator* berarti pengumpul, tempat hasil antara dikumpulkan. ROM adalah read-only memory untuk program; RAM menyimpan data berubah. Kita sengaja memisahkan ruang program dan ruang data.
+
+Keadaan arsitektural yang dapat diamati:
+
+- PC bernilai 0–255, tetapi selalu genap saat fetch.
+- A bernilai 0–255.
+- RAM data memiliki 254 byte pada alamat 00 sampai FD.
+- Port input FE memberikan satu byte konstan selama satu pengujian.
+- Port output FF adalah tulis-saja; setiap store mencatat satu byte ke log output.
+- Bit halted menandai bahwa mesin sudah berhenti. Setiap instruksi berhasil dihitung satu langkah.
+
+ROM memiliki 256 byte. Instruksi terdiri dari dua byte: opcode dan operand. Byte opcode adalah angka penuh, bukan empat bit tertentu. Operand memiliki makna sesuai instruksi.
+
+| Opcode hex | Mnemonik | Operand | Hasil |
+| --- | --- | --- | --- |
+| 00 | LDI | konstanta | A menjadi operand |
+| 01 | LDA | alamat data/input | A menjadi isi alamat |
+| 02 | STA | alamat data/output | Tulis A ke alamat |
+| 03 | ADD | alamat data/input | A ditambah isi alamat, modulo 256 |
+| 04 | SUB | alamat data/input | A dikurangi isi alamat, modulo 256 |
+| 05 | JZ | alamat ROM genap | Lompat jika A nol |
+| 06 | JMP | alamat ROM genap | Lompat tanpa syarat |
+| 07 | HALT | wajib 00 | Set halted dan tahan PC |
+
+Semua opcode lain tidak sah. Membaca port FF atau menulis FE juga tidak sah. Target lompat ganjil ditolak bahkan jika JZ tidak diambil, karena encoding instruksinya tidak sah dalam MM8.
+
+Reset menetapkan PC=0, A=0, RAM nol, halted=false, log output kosong. ROM diisi oleh image (citra byte) program, bukan oleh instruksi CPU. Byte ROM yang belum diisi bernilai FF (opcode tidak sah jika dieksekusi sebagai opcode). Input eksternal dipilih sebelum run.
+
+Update PC normal adalah:
+
+```math
+PC'=(PC+2)\bmod256
+```
+
+Jika JMP atau JZ yang diambil, update menjadi operand. HALT mempertahankan PC pada instruksi berhenti. Apabila terjadi fault (instruksi atau akses yang tidak sah), model melaporkan error dan tidak melakukan commit perubahan arsitektural dari instruksi tersebut.
+
+ALU MM8 memakai aritmetika modulo 256. Jadi nilai 250 ditambah 9 menghasilkan:
+
+```math
+(250+9)\bmod256=3
+```
+
+Untuk pengurangan, 2−5 memberi 253, karena hasil direpresentasikan modulo 256. MM8 tidak memiliki flag carry/overflow dan tidak boleh digunakan untuk mendeteksi overflow signed melalui flag yang tidak ada.
+
+##### Diagram keadaan dan datapath
+
+Dalam diagram tekstual ini, panah menunjukkan transisi konseptual dan tidak menyatakan satu tahap per clock hardware.
+
+```text
+RESET -> FETCH -> DECODE -> CHECK -> EXECUTE -> COMMIT
+                     ^                           |
+                     |                           +-> HALTED (HALT)
+                     +--------- next FETCH <-----+
+                               
+       CHECK -> FAULT apabila kontrak tidak sah
+```
+
+Dalam komponen fisik hipotetis, register PC memberi alamat ROM. Hasil dua byte masuk decoder. Decoder memilih operand, hasil ALU atau memori melalui multiplexer (pemilih sinyal), mengaktifkan sinyal write jika diperlukan, dan memilih PC berikutnya. Register diupdate pada batas clock sesuai rancangan.
+
+Model fungsional kita merepresentasikan satu commit instruksi, bukan timing rangkaian. Implementasi RTL (register-transfer level) membutuhkan tambahan: port ROM yang dapat memberi instruksi, decoder sinyal, register, memori dengan timing, multiplexing, aturan reset sama, dan kontrol terhadap write enable. Kita tidak menyimpulkan frekuensi maksimal dari model ini.
+
+Bila suatu instruksi mengubah A dan PC, keduanya harus dihitung dari keadaan sebelum instruksi menurut kontrak, bukan dari urutan penulisan internal sembarang.
+
+**Landasan pengetahuan.** Untuk memutuskan hasil sebuah program, pertama-tama tetapkan ISA, keadaan awal, input, serta semantik fault. Implementasi yang berbeda dapat mempunyai timing berbeda tetapi wajib memenuhi hasil arsitektural yang sama.
+
+#### TCA12.02 — Program dalam ROM, input output dan trace
+
+Tujuannya: membaca nilai n dari port FE, lalu menghasilkan jumlah bilangan 1 sampai n pada port FF, secara modulo 256. Gunakan tiga alamat RAM: 00 menyimpan counter tersisa, 01 menyimpan jumlah, 02 menyimpan konstanta satu.
+
+Semua alamat dan byte pada tabel di bawah ditulis hex. Nilai n dibaca sebagai bilangan unsigned.
+
+| PC | Byte | Instruksi | Makna |
+| --- | --- | --- | --- |
+| 00 | 00 01 | LDI 01 | A=1 |
+| 02 | 02 02 | STA 02 | Simpan konstanta |
+| 04 | 01 FE | LDA FE | Baca n |
+| 06 | 02 00 | STA 00 | Counter=n |
+| 08 | 00 00 | LDI 00 | A=0 |
+| 0A | 02 01 | STA 01 | Jumlah=0 |
+| 0C | 01 00 | LDA 00 | Ambil counter |
+| 0E | 05 1C | JZ 1C | Jika nol, keluar |
+| 10 | 03 01 | ADD 01 | A=counter+jumlah |
+| 12 | 02 01 | STA 01 | Simpan jumlah |
+| 14 | 01 00 | LDA 00 | Counter semula |
+| 16 | 04 02 | SUB 02 | Kurangi satu |
+| 18 | 02 00 | STA 00 | Simpan counter baru |
+| 1A | 06 0C | JMP 0C | Ulangi |
+| 1C | 01 01 | LDA 01 | Ambil total |
+| 1E | 02 FF | STA FF | Output |
+| 20 | 07 00 | HALT 00 | Berhenti |
+
+Mari buktikan hasil. Setelah inisialisasi, counter n dan jumlah 0. Pada awal pengulangan, misalkan counter c dan jumlah j. Invariannya:
+
+```math
+j\equiv\sum_{k=c+1}^{n}k\pmod{256}
+```
+
+Untuk c yang masih positif, badan loop menambahkan c ke j, lalu menurunkan c menjadi c−1. Invarian tetap berlaku karena jumlah baru mencakup tepat satu elemen tambahan.
+
+Counter tidak underflow karena JZ memeriksa nol sebelum pengurangan. Ketika counter nol, jumlah yang tersimpan sesuai dengan:
+
+```math
+j\equiv\frac{n(n+1)}2\pmod{256}
+```
+
+Setiap iterasi mengurangi counter satu. Untuk input unsigned 0–255, mesin pasti mencapai jalur keluar dalam batas langkah.
+
+Ada enam instruksi awal, delapan instruksi per iterasi sukses, dan lima instruksi pemeriksaan terakhir sampai HALT. Jadi:
+
+```math
+N_{\mathrm{step}}=11+8n
+```
+
+Untuk n=3, jumlah 6 dan langkah 35. Untuk n=255, secara matematis jumlah 32640; modulo 256 hasil 128, dan langkah 2051. Kita memperoleh hasil yang ditentukan ISA, bukan jumlah tanpa batas.
+
+*Trace* adalah catatan urutan keadaan. Berikut keadaan setelah beberapa instruksi untuk input n=3 (kolom PC dalam hex, nilai data desimal):
+
+| Langkah | PC lama | PC baru | A | RAM[00] | RAM[01] | Log output |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 00 | 02 | 1 | 0 | 0 | kosong |
+| 2 | 02 | 04 | 1 | 0 | 0 | kosong |
+| 3 | 04 | 06 | 3 | 0 | 0 | kosong |
+| 4 | 06 | 08 | 3 | 3 | 0 | kosong |
+| 5 | 08 | 0A | 0 | 3 | 0 | kosong |
+| 6 | 0A | 0C | 0 | 3 | 0 | kosong |
+| 7 | 0C | 0E | 3 | 3 | 0 | kosong |
+| 8 | 0E | 10 | 3 | 3 | 0 | kosong |
+| 9 | 10 | 12 | 3 | 3 | 0 | kosong |
+| 10 | 12 | 14 | 3 | 3 | 3 | kosong |
+| 11 | 14 | 16 | 3 | 3 | 3 | kosong |
+| 12 | 16 | 18 | 2 | 3 | 3 | kosong |
+| 13 | 18 | 1A | 2 | 2 | 3 | kosong |
+| 14 | 1A | 0C | 2 | 2 | 3 | kosong |
+| 15 | 0C | 0E | 2 | 2 | 3 | kosong |
+| 16 | 0E | 10 | 2 | 2 | 3 | kosong |
+| 17 | 10 | 12 | 5 | 2 | 3 | kosong |
+| 18 | 12 | 14 | 5 | 2 | 5 | kosong |
+| 19 | 14 | 16 | 2 | 2 | 5 | kosong |
+| 20 | 16 | 18 | 1 | 2 | 5 | kosong |
+| 21 | 18 | 1A | 1 | 1 | 5 | kosong |
+| 22 | 1A | 0C | 1 | 1 | 5 | kosong |
+| 23 | 0C | 0E | 1 | 1 | 5 | kosong |
+| 24 | 0E | 10 | 1 | 1 | 5 | kosong |
+| 25 | 10 | 12 | 6 | 1 | 5 | kosong |
+| 26 | 12 | 14 | 6 | 1 | 6 | kosong |
+| 27 | 14 | 16 | 1 | 1 | 6 | kosong |
+| 28 | 16 | 18 | 0 | 1 | 6 | kosong |
+| 29 | 18 | 1A | 0 | 0 | 6 | kosong |
+| 30 | 1A | 0C | 0 | 0 | 6 | kosong |
+| 31 | 0C | 0E | 0 | 0 | 6 | kosong |
+| 32 | 0E | 1C | 0 | 0 | 6 | kosong |
+| 33 | 1C | 1E | 6 | 0 | 6 | kosong |
+| 34 | 1E | 20 | 6 | 0 | 6 | 6 |
+| 35 | 20 | 20 | 6 | 0 | 6 | 6 |
+
+Perhatikan bahwa output baru muncul pada langkah 34. Tidak ada store tambahan setelah HALT. PC terakhir tepat 20 hex, karena kontrak HALT mempertahankan PC.
+
+#### TCA12.03 — Verifikasi end-to-end dan diagnosis kegagalan
+
+*End-to-end* berarti dari awal sampai akhir kontrak. Kita akan menguji image ROM, decode, perubahan RAM, akses I/O dan kondisi berhenti menggunakan satu model utuh. Kita juga menguji perilaku kesalahan.
+
+Salin seluruh blok berikut ke berkas toy8.js. Jalankan dengan JavaScript yang mendukung Uint8Array, misalnya dengan Node.js menggunakan perintah di bawah. Ini kode model original, tanpa pustaka pihak ketiga. Bahasa JavaScript dan operasi yang dipakai diuji pada runtime V8 yang tersedia untuk penulisan bab; tidak ada klaim telah menguji Node versi tertentu.
+
+```text
+node toy8.js
+```
+
+```javascript
+function makeCPU(program, input=0) {
+  if(!Array.isArray(program)||program.length>256||
+     program.some(x=>!Number.isInteger(x)||x<0||x>255)||
+     !Number.isInteger(input)||input<0||input>255) throw Error("bad image/input");
+  const rom = new Uint8Array(256).fill(255);
+  rom.set(program);
+  return {rom,ram:new Uint8Array(254),input,output:[],pc:0,a:0,halted:false,steps:0};
+}
+
+function step(s) {
+  if (s.halted) return;
+  const {pc,a}=s;
+  if(pc%2!==0) throw Error("unaligned PC");
+  const op=s.rom[pc], x=s.rom[pc+1];
+  const rd=(at)=>{
+    if(at===255) throw Error("write-only port");
+    return at===254?s.input:s.ram[at];
+  };
+  let next=(pc+2)%256, acc=a, write=null, halt=false;
+  switch(op){
+    case 0: acc=x; break;                          // LDI
+    case 1: acc=rd(x); break;                      // LDA
+    case 2: if(x===254) throw Error("read-only port");
+            write=x; break;                       // STA
+    case 3: acc=(a+rd(x))%256; break;              // ADD
+    case 4: acc=(a-rd(x)+256)%256; break;          // SUB
+    case 5: if(x%2!==0) throw Error("unaligned jump");
+            if(a===0) next=x; break;              // JZ
+    case 6: if(x%2!==0) throw Error("unaligned jump");
+            next=x; break;                        // JMP
+    case 7: if(x!==0) throw Error("reserved operand");
+            halt=true; next=pc; break;             // HALT
+    default: throw Error("invalid opcode");
+  }
+  if(write!==null){
+    if(write===255) s.output.push(a);
+    else s.ram[write]=a;
+  }
+  s.a=acc; s.pc=next; s.halted=halt; s.steps++;
+}
+
+function run(s, limit=3000) {
+  for(let i=0;i<limit&&!s.halted;i++) step(s);
+  if(!s.halted) throw Error("step budget exceeded");
+  return s;
+}
+
+function check(cond,msg) { if(!cond) throw Error(msg); }
+
+function expectFault(s) {
+  const before=JSON.stringify([s.pc,s.a,s.steps,s.halted,s.output,[...s.ram]]);
+  let failed=false;
+  try { step(s); } catch { failed=true; }
+  check(failed,"expected fault");
+  check(JSON.stringify([s.pc,s.a,s.steps,s.halted,s.output,[...s.ram]])===before,"fault mutated state");
+}
+
+const program = [0,1,2,2,1,254,2,0,0,0,2,1,1,0,5,28,3,1,2,1,1,0,4,2,2,0,6,12,1,1,2,255,7,0];
+
+let tested=0;
+for(let n=0;n<=255;n++){
+  const s=run(makeCPU(program,n));
+  check(s.output.length===1 && s.output[0]===(n*(n+1)/2)%256,"sum");
+  check(s.ram[0]===0 && s.ram[1]===s.output[0] && s.ram[2]===1,"RAM");
+  check(s.steps===11+8*n && s.pc===32,"trace");
+  tested++;
+}
+for(const img of [[255,0],[6,1],[5,1],[1,255],[2,254],[7,1]]) expectFault(makeCPU(img));
+const w=makeCPU([0,7,6,254]);
+w.rom[254]=0; w.rom[255]=9;
+step(w); step(w); step(w);
+check(w.a===9&&w.pc===0,"wrap");
+const h=run(makeCPU([7,0]));
+step(h); check(h.steps===1&&h.pc===0,"halt stable");
+const t=makeCPU(program,3);
+const rows=[];
+while(!t.halted){
+  const old=t.pc;
+  step(t);
+  rows.push([t.steps,old,t.pc,t.a,t.ram[0],t.ram[1],t.output.join(",")]);
+}
+console.log("PASS",tested,"inputs, 6 fault cases, wrap, halt");
+console.table(rows);
+
+```
+
+Model sengaja menunda mutasi ke akhir instruksi. Lihat bahwa fungsi membaca data tidak mengubah keadaan, port input model tidak mengonsumsi antrian. Ini memungkinkan kesalahan alamat atau opcode ditolak sebelum store, update A, atau update PC. Pada perangkat nyata, baca I/O dapat memiliki efek samping; model sederhana ini tidak memodelkan rollback transaksi perangkat semacam itu.
+
+Tes input menyapu 0 sampai 255. Oracle (acuan hasil uji) menggunakan rumus jumlah deret, bukan loop program ROM yang sama. Selain nilai akhir, pengujian memeriksa counter nol, jumlah RAM konsisten, konstanta satu tidak berubah, output tepat satu kali, langkah dan PC berhenti sesuai kontrak.
+
+Enam kasus negatif berikut diuji: opcode ilegal, target JMP ganjil, operand JZ ganjil, baca port output, tulis port input, dan operand HALT yang dicadangkan. Setiap fault harus meninggalkan keadaan arsitektural sama seperti sebelumnya. Tes wrap PC dan keadaan HALT stabil juga dijalankan.
+
+Hasil aktual model: 256 input berhasil, enam fault ditolak tanpa perubahan state, wrap PC dan HALT stabil. Trace n=3 di atas diambil dari eksekusi model. Ini bukan pengujian periferal fisik, transistor, timing FPGA, Nand2Tetris Hack atau RISC-V.
+
+##### Diagnosis melalui transisi pertama yang berbeda
+
+Bayangkan JZ target salah ke 1E, sehingga mengirim A=0 tanpa memuat jumlah di 1C. Untuk n=3, semua iterasi awal benar; langkah terakhir di cabang adalah penyimpangan pertama dari oracle. Jangan langsung menyalahkan ADD karena nilai output salah.
+
+Bayangkan ada fault decoder yang khusus membuat STA ke RAM[02] menulis operand 2, bukan A. Selama setup, store konstanta 1 ke RAM[02] justru menyimpan 2. Counter kemudian berkurang dua, sehingga input ganjil dapat menghasilkan loop yang tidak berhenti pada nol dalam aritmetika modulo 256. Kita perlu memeriksa state awal, tidak hanya menunggu output.
+
+Program dengan JMP 00 tanpa HALT bukan kesalahan opcode. Ia adalah program yang dapat terus berulang. Budget langkah pada model run adalah perlindungan alokasi waktu pengujian; ia tidak membuktikan bahwa semua program MM8 dapat diputuskan kapan berhentinya melalui algoritme itu. Untuk ruang keadaan dan input MM8 yang benar-benar tertutup dan hingga, siklus state dapat dianalisis; ini berbeda dari permasalahan penghentian pada komputasi umum dengan sumber daya tak berbatas.
+
+##### Perbandingan yang sah
+
+Nand2Tetris Project 4 melatih mesin Hack melalui program tingkat mesin dan emulator. Project 5 membangun Memory, CPU, dan Computer, kemudian menguji program pada simulator hardware. MM8 mengikuti prinsip integrasi dan tes bertahap yang sejenis, tetapi opcode, data width, ruang alamat, register, dan port I/O berbeda. Jadi program Hack tidak berjalan pada MM8.
+
+RV32I memiliki register integer 32-bit pada model ISA, format instruksi, load/store dan branch yang berbeda. MM8 tidak punya 32 register integer, register x0 atau konvensi encoding RISC-V; jangan memakai assembler RISC-V untuk image MM8.
+
+Bukti fungsi model adalah awal, bukan akhir pembangunan hardware. Jika suatu saat mengimplementasikan RTL, jalankan image dan input yang sama, bandingkan state setiap commit instruksi dan event I/O, kemudian lakukan analisis timing, reset, dan pengujian fisik yang terpisah.
+
+
+#### TCA12.04 — Evaluasi akhir From Transistor to Computer Architecture
+
+Evaluasi mandiri terdiri dari 60 soal dasar (lima per bab) dan empat kasus bertahap. Jangan melihat kunci sebelum menjawab. Tuliskan alasan, model dan satuan: angka yang kebetulan benar tanpa aturan belum cukup.
+
+##### Bagian I — Dasar per bab
+
+###### Bab 1 — Sinyal dan abstraksi digital
+
+1. Apa beda tegangan fisik dan bit logis?
+2. Input 0–0,6 V dianggap low, 1,4–2 V dianggap high. Apa arti 1,0 V?
+3. Sumber mengeluarkan high minimal 1,7 V, receiver mengenali high mulai 1,4 V. Hitung noise margin high.
+4. Sinyal perlu 4 ns untuk mencapai keadaan stabil setelah perubahan. Apakah baca setelah 2 ns pasti benar?
+5. Mengapa informasi logis yang sama dapat memakai teknologi listrik berbeda?
+
+###### Bab 2 — CMOS dan transistor
+
+6. Apa peran transistor MOS pada abstraksi switch?
+7. Pada inverter CMOS ideal, input high membuat jalur nMOS/pMOS bagaimana?
+8. NAND CMOS dua input dengan a=b=1 menghasilkan apa?
+9. Apa kaitan C dan V dengan energi ideal pengisian kapasitor?
+10. Mengapa menambah beban output dapat meningkatkan delay?
+
+###### Bab 3 — Logika kombinasi
+
+11. Hitung NOT(1 AND 0).
+12. Tuliskan keluaran mux 2:1 dengan s=0, input 0=1, input 1=0.
+13. Decoder 3-bit dengan satu keluaran per kombinasi punya berapa keluaran?
+14. Buktikan NOT(a AND b)=NOT a OR NOT b untuk a=1,b=0.
+15. Mengapa rangkaian kombinasi harus tidak mempunyai ketergantungan state lampau pada model?
+
+###### Bab 4 — ALU dan aritmetika
+
+16. 4-bit unsigned: 13+6, hasil dan carry?
+17. 4-bit two's complement: 0111+0001. Hasil bit dan signed overflow?
+18. 4-bit: 0011−0101 modulo 16.
+19. Shift kiri 8-bit 10000001 satu posisi, modulo 256.
+20. Apakah carry unsigned sama dengan signed overflow?
+
+###### Bab 5 — Logika sekuensial dan FSM
+
+21. D flip-flop edge-triggered, D=1 pada edge yang memenuhi timing. Q berikutnya?
+22. Counter modulo 8 dari state 7 naik satu. State berikutnya?
+23. FSM tiga state memerlukan minimal berapa bit encoding biner?
+24. Mengapa setup dan hold time tidak boleh diabaikan?
+25. Apa beda Moore dan Mealy pada model FSM?
+
+###### Bab 6 — Memori
+
+26. Memori 256 byte byte-addressable butuh berapa bit alamat?
+27. RAM 64 kata × 16 bit memiliki kapasitas berapa byte?
+28. Apa beda SRAM dan DRAM pada penyimpanan sel?
+29. Apa beda ROM dan RAM dalam MM8?
+30. Mengapa data persistent storage tidak identik dengan isi RAM ketika daya mati?
+
+###### Bab 7 — ISA dan representasi instruksi
+
+31. Apa perbedaan ISA dan mikroarsitektur?
+32. MM8 06 1C dimulai PC 08. PC berikutnya?
+33. MM8 00 7F memberi hasil apa pada A?
+34. Apakah ABI selalu sama untuk semua mesin dengan ISA sama?
+35. Apakah byte program MM8 bisa diasumsikan RV32I?
+
+###### Bab 8 — Datapath dan kontrol CPU
+
+36. Apa tugas decoder instruksi?
+37. Mengapa mux ditempatkan sebelum input PC?
+38. Saat ADD, mengapa signal MemWrite harus tidak aktif?
+39. Jika A=8, RAM[2]=4, jalankan MM8 SUB 02. Apa state A?
+40. Apa yang perlu diukur sebelum menentukan frekuensi maksimum CPU RTL?
+
+###### Bab 9 — Pipeline
+
+41. Pipeline 5 tahap, 10 instruksi, ideal satu instruksi baru tiap siklus. Berapa siklus total dari kosong?
+42. Apa data hazard RAW?
+43. Apa fungsi forwarding?
+44. Jika prediksi cabang salah, mengapa instruksi spekulatif muda tidak boleh commit?
+45. Pipeline tetap 5 tahap, 10 instruksi, 3 stall siklus tanpa overlap. Total?
+
+###### Bab 10 — Hierarki memori dan cache
+
+46. Cache 256 byte, line 16 byte. Berapa line?
+47. Direct-mapped 16 line, line 16 byte. Alamat 0x123 memberi offset, index?
+48. Hit time 2 ns, miss rate 0,1, penalty tambahan 40 ns. AMAT?
+49. Apa locality temporal dan spatial?
+50. Apa bahaya menganggap write-through selalu lebih cepat daripada write-back?
+
+###### Bab 11 — Sistem dan komunikasi
+
+51. MMIO read-to-clear dibaca dua kali. Apakah sama dengan RAM?
+52. Interrupt 1000/s, biaya 8 µs/event. Utilisasi ideal?
+53. VA 0x17AB, halaman 256 byte, PPN 0x4. PA?
+54. Mengapa RMW atomik diperlukan untuk counter bersama yang dibaca/ditulis banyak hart?
+55. Apa yang harus diselesaikan sebelum CPU memakai buffer device-owned hasil DMA?
+
+###### Bab 12 — Integrasi MM8
+
+56. MM8 input 4, hitung output.
+57. MM8 input 4, hitung langkah.
+58. MM8 instruksi JMP ke alamat ganjil. Apa akibatnya?
+59. Apa beda HALT dan berakhir karena step budget?
+60. Apa yang diuji oleh 256 input MM8 dan apa yang tidak?
+
+##### Bagian II — Empat kasus integrasi
+
+###### Kasus A — Sinyal menuju penghitung
+
+1. Rangkaian menerima low maksimal 0,4 V, high minimal 1,6 V; receiver VIL max 0,7 V dan VIH min 1,3 V. Hitung noise margin low dan high.
+2. Desain counter 4-bit dengan mode enable E: rumus update Q jika E=0 dan E=1.
+3. Mulai Q=14, input E pada empat edge: 1,1,0,1. Buat trace.
+4. Jelaskan perbedaan bukti trace, analisis timing dan pengujian hardware.
+
+###### Kasus B — CPU, pipeline dan memori
+
+1. Program hipotetis 40 instruksi, pipeline 5 tahap, ideal 1 instruksi/siklus. Siklus total?
+2. Terdapat lima stall RAW 1 siklus dan dua flush cabang masing-masing 3 siklus, tanpa overlap. Hitung siklus dan CPI.
+3. Clock 2 ns. Hitung waktu eksekusi model.
+4. Cache miss berbeda dari hazard RAW. Jika 12 akses memori memiliki miss rate 1/4, penalty tambahan 10 siklus per miss dan tidak overlap, berapa siklus total yang diharapkan?
+
+###### Kasus C — I/O dan translasi
+
+1. DMA mengisi 8192 byte pada laju 256 MB/s, setup 6 µs dan completion 3 µs. Hitung latency seri.
+2. Beri diagram kepemilikan buffer dari CPU ke device lalu kembali.
+3. Halaman 4 KiB, VA 0x2AE1 dan PPN 0x8. Hitung PA; apakah boleh mengirim VA sebagai alamat DMA tanpa mapping?
+4. Saat buffer akan segera digunakan ulang, tetapi completion belum tiba, apa keputusan dan pengujian minimum?
+
+###### Kasus D — MM8 dan validasi menyeluruh
+
+1. Input n=6. Hitung output, jumlah langkah, dan RAM[00]/RAM[01] ketika HALT.
+2. Ubah JZ di PC 0E menuju 1E. Output untuk n=6 dan penyebab?
+3. Tuliskan satu program MM8 yang membaca FE lalu mengeluarkan byte yang sama tepat sekali dan HALT; sertakan byte ROM.
+4. Rancang dua uji negatif yang memastikan fault tidak menghasilkan output palsu.
+
+#### Solusi evaluasi dasar
+
+##### Bab 1 — Sinyal dan abstraksi digital
+
+1. Tegangan kondisi fisik; bit adalah kategori logis berdasarkan rentang yang ditentukan.
+2. Tidak dijamin low/high; wilayah tak tentu.
+3. 1,7−1,4=0,3 V.
+4. Tidak; belum melewati waktu stabilisasi yang diasumsikan.
+5. Kontrak abstraksi menentukan nilai dan timing, bukan implementasi fisik tunggal.
+
+##### Bab 2 — CMOS dan transistor
+
+6. Mengendalikan jalur konduksi menggunakan tegangan gate; ini pendekatan, bukan switch ideal fisik.
+7. nMOS konduktif, pMOS tidak; output low pada model ideal.
+8. 0; pull-down seri aktif, pull-up tidak aktif pada model ideal.
+9. Energi tersimpan E=CV²/2; sumber, disipasi, frekuensi dan switching menentukan konsumsi nyata.
+10. Kapasitansi lebih besar membutuhkan perpindahan muatan lebih besar; model timing perlu memperhitungkan beban.
+
+##### Bab 3 — Logika kombinasi
+
+11. 1, karena AND menghasilkan 0.
+12. 1; s memilih input 0.
+13. 2³=8.
+14. Kiri NOT(1 AND 0)=1, kanan 0 OR 1=1. Ini satu baris, bukti umum membutuhkan semua empat baris atau aljabar Boolean.
+15. Output stabil didefinisikan sebagai fungsi input saat ini. Delay transien tidak mengubah kontrak steady-state.
+
+##### Bab 4 — ALU dan aritmetika
+
+16. 19=16+3, hasil 0011, carry 1.
+17. 1000, pola −8; overflow karena 8 di luar −8..7.
+18. 1110 =14 unsigned atau −2 signed.
+19. 00000010; bit tertinggi keluar.
+20. Tidak. Carry melaporkan luapan unsigned; overflow signed memeriksa rentang signed.
+
+##### Bab 5 — Logika sekuensial dan FSM
+
+21. 1 sesuai kontrak.
+22. 0.
+23. 2 bit, satu pola tidak terpakai.
+24. Data perlu stabil pada jendela sekitar edge; pelanggaran dapat menimbulkan perilaku tidak terjamin.
+25. Moore output fungsi state; Mealy output fungsi state dan input.
+
+##### Bab 6 — Memori
+
+26. 8.
+27. 64×16/8=128 byte.
+28. Predikat SRAM mempertahankan state selama daya ada tanpa refresh periodik seperti DRAM; DRAM menyimpan muatan dan memerlukan refresh. Implementasi sel detail berbeda.
+29. ROM berisi instruksi tidak dapat ditulis oleh CPU; RAM menyimpan data berubah.
+30. RAM volatil umumnya kehilangan keadaan; penyimpanan nonvolatil dirancang mempertahankan data tanpa daya, menurut media dan kondisinya.
+
+##### Bab 7 — ISA dan representasi instruksi
+
+31. ISA kontrak yang terlihat program; mikroarsitektur cara mengimplementasikannya.
+32. 1C, JMP tanpa syarat.
+33. A=0x7F=127.
+34. Tidak. ABI bergantung target, sistem dan konvensi; ISA tidak menetapkan semua kontrak perangkat lunak.
+35. Tidak, format dan semantik instruksi berbeda.
+
+##### Bab 8 — Datapath dan kontrol CPU
+
+36. Mengidentifikasi operasi dan memilih sinyal kontrol sesuai opcode/format.
+37. Memilih antara jalur sekuensial dan target control flow.
+38. ADD mengubah hasil register saja; write memori adalah efek samping tak sah.
+39. 4, RAM tidak berubah.
+40. Critical path, delay register dan logika, setup clock serta asumsi teknologi/timing yang berlaku.
+
+##### Bab 9 — Pipeline
+
+41. 5+10−1=14.
+42. Read after write: pembaca memerlukan hasil penulis sebelumnya yang belum tersedia.
+43. Meneruskan hasil dari tahap lebih awal tanpa menunggu writeback jika memenuhi timing.
+44. Instruksi itu berada pada jalur salah; efek arsitektural harus dibatalkan atau dicegah.
+45. 14+3=17 siklus.
+
+##### Bab 10 — Hierarki memori dan cache
+
+46. 16.
+47. Offset 3, index 2 (empat bit berikutnya).
+48. 2+0,1×40=6 ns.
+49. Temporal: akses lokasi baru-baru ini cenderung diulang. Spatial: lokasi berdekatan cenderung diakses.
+50. Beban bandwidth, buffering dan pola store menentukan hasil; kebijakan saja tidak menentukan performa.
+
+##### Bab 11 — Sistem dan komunikasi
+
+51. Tidak, baca pertama dapat menghapus status.
+52. 1000×8×10^-6=0,008=0,8%.
+53. VPN 0x17, offset 0xAB, PA 0x4AB setelah izin sah.
+54. Baca/tulis terpisah dapat lost update; RMW membuat perubahan indivisibel sesuai kontrak.
+55. Completion sah, transfer kepemilikan dan sinkronisasi/mapping sesuai platform.
+
+##### Bab 12 — Integrasi MM8
+
+56. 4×5/2=10.
+57. 11+8×4=43.
+58. Fault sebelum perubahan arsitektural.
+59. HALT adalah instruksi sah; budget habis adalah batas pengujian, bukan HALT arsitektur.
+60. Seluruh input byte untuk program tertentu pada model; tidak seluruh program, hardware timing atau semua implementasi.
+
+#### Solusi kasus integrasi
+
+##### Kasus A — Sinyal menuju penghitung
+
+1. Margin low=0,7−0,4=0,3 V; high=1,6−1,3=0,3 V.
+2. E=0: Q'=Q. E=1: Q'=(Q+1) mod 16, dapat memakai adder dan mux.
+3. 15,0,0,1. Pada edge ketiga Q tetap.
+4. Trace membuktikan contoh logis; timing memeriksa jendela setup/hold dan critical path; hardware menguji realisasi dalam kondisi tertentu.
+
+##### Kasus B — CPU, pipeline dan memori
+
+1. 5+40−1=44 siklus.
+2. 44+5+2×3=55; CPI=55/40=1,375.
+3. 55×2=110 ns.
+4. Miss harapan 12/4=3; tambahan 30; total 85 siklus atau 170 ns pada clock yang sama. Ini nilai harapan, bukan setiap trace.
+
+##### Kasus C — I/O dan translasi
+
+1. 8192/(256×10^6) detik=32 µs; total 41 µs.
+2. CPU siapkan/mapping → device-owned setelah publish dengan ordering → completion + sync → CPU-owned → unmap/reuse sesuai kontrak.
+3. VPN 2, offset AE1, PA 0x8AE1. VA belum tentu DMA address, gunakan mapping sesuai platform.
+4. Jangan reuse sampai transfer kepemilikan sah. Uji completion tertunda, data buffer asli tidak berubah oleh CPU, dan tidak ada dua completion/ownership simultan.
+
+##### Kasus D — MM8 dan validasi menyeluruh
+
+1. Output 6×7/2=21; 11+8×6=59 langkah; RAM00=0, RAM01=21.
+2. Output 0; pada branch terakhir A=0 dan target 1E melewati LDA 01. Trace pertama berbeda di PC setelah JZ.
+3. 01 FE 02 FF 07 00 (LDA FE, STA FF, HALT). Tiga langkah, output tunggal sama input.
+4. Contoh image 02 FE (tulis input) dan 01 FF (baca output). Jalankan step, pastikan gagal dan PC/A/log/RAM/steps sama sebelum dan sesudah.
+
+#### Rubrik penguasaan
+
+Bagian I: 60 soal × 2 poin = 120 poin (1 aturan/konsep, 1 jawaban tepat disertai alasan). Bagian II: 16 subsoal × 5 poin = 80 poin (2 model/kontrak, 2 langkah/hitungan/trace, 1 kesimpulan dan batas). Total 200 poin.
+
+Target penguasaan: minimal 160/200, minimal 7/10 pada tiap kelompok dasar, dan minimal 14/20 pada tiap kasus integrasi. Jika salah satu syarat belum tercapai, ulangi bab terkait, jelaskan kesalahan dan kerjakan kembali kasus tanpa melihat solusi. Ini rubrik belajar mandiri, bukan sertifikasi profesional atau klaim kompetensi hardware nyata.
+
+#### Kredit dan batas sumber
+
+- K30 Nand2Tetris, [Project 4 — Machine Language Programming](https://www.nand2tetris.org/project04) (machine-level program, emulator, I/O) dan [Project 5 — Computer Architecture](https://www.nand2tetris.org/project05) (CPU/Memory/Computer, unit test dan program integrasi). Model MM8, image ROM, trace, tes dan asesmen ditulis mandiri, tidak memakai kode Hack.
+- K29 MIT 6.004, [Sequential Logic](https://computationstructures.org/lectures/sequential/sequential.html), [Devices and Interrupts](https://computationstructures.org/lectures/interrupts/interrupts.html), [Virtual Memory](https://computationstructures.org/lectures/vm/vm.html); bab-bab sebelumnya menjadi dasar asesmen domain ini.
+- K19 [RISC-V 20240411 RV32I](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), spesifikasi primer untuk perbandingan batas ISA; MM8 tidak kompatibel dengan RISC-V.
+
+Validasi model dilakukan dalam JavaScript V8 yang tersedia: seluruh 256 pilihan input, enam fault dan dua properti wrap/HALT. Perintah reproduksi diberikan; tidak ada klaim versi Node tertentu, implementasi RTL/FPGA, hasil timing, atau pengukuran perangkat nyata. Cakupan materi dan kunci bukan pengganti pembuktian hardware.
 
 ## Referensi
 

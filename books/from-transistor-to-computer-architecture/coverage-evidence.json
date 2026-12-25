@@ -1,0 +1,1214 @@
+{
+  "TCA01.01": {
+    "source_pages": [
+      "K29 L2 digital voltage representation; L3 model arus dan referensi; derivasi satuan orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01a-physical-signals.md",
+        "heading": "TCA01.01 — Muatan, arus, tegangan dan referensi"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA01.02": {
+    "source_pages": [
+      "K29 L2–L3 IR drop, resistance; derivasi KCL/KVL dan resistor ideal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01a-physical-signals.md",
+        "heading": "TCA01.02 — Resistansi, rangkaian dan neraca arus"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA01.03": {
+    "source_pages": [
+      "K29 L3 actual RC model; L8 energy integral; derivasi ODE dan energi"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01a-physical-signals.md",
+        "heading": "TCA01.03 — Kapasitansi, energi dan waktu RC"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA01.04": {
+    "source_pages": [
+      "K29 L2 actual analog error accumulation, digital abstraction"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01a-physical-signals.md",
+        "heading": "TCA01.04 — Sinyal kontinu, noise dan regenerasi"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA01.05": {
+    "source_pages": [
+      "K29 L2 actual four thresholds and forbidden zone"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01b-digital-abstraction.md",
+        "heading": "TCA01.05 — Ambang input/output dan daerah tak terjamin"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA01.06": {
+    "source_pages": [
+      "K29 L2 actual noise margins dan regeneration"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01b-digital-abstraction.md",
+        "heading": "TCA01.06 — Noise margin dan komposisi regeneratif"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA01.07": {
+    "source_pages": [
+      "K29 L2 actual VTC and gain"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01b-digital-abstraction.md",
+        "heading": "TCA01.07 — Voltage transfer characteristic dan gain"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA01.08": {
+    "source_pages": [
+      "K29 L2 static discipline, acyclic composition; L3 propagation bounds"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch01-01b-digital-abstraction.md",
+        "heading": "TCA01.08 — Abstraksi gerbang, model timing dan batas fisik"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.01": {
+    "source_pages": [
+      "K29 L3 MOSFET terminal/substrate; K32 L8 pp2–4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01a-cmos-gates.md",
+        "heading": "TCA02.01 — Semikonduktor, doping dan terminal MOSFET"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.02": {
+    "source_pages": [
+      "K32 L8 pp8–14, L9 pp2–5,8 actual square-law and pinch-off; K29 L3 qualitative"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01a-cmos-gates.md",
+        "heading": "TCA02.02 — VGS, tegangan threshold dan wilayah operasi"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.03": {
+    "source_pages": [
+      "K29 L3 actual NMOS/PMOS switch model, pullup/down"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01a-cmos-gates.md",
+        "heading": "TCA02.03 — nMOS, pMOS dan model sakelar"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.04": {
+    "source_pages": [
+      "K29 L3 actual CMOS inverter complementary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01a-cmos-gates.md",
+        "heading": "TCA02.04 — Inverter CMOS dan jaringan komplementer"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.05": {
+    "source_pages": [
+      "K29 L3 actual NAND/NOR duality"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01a-cmos-gates.md",
+        "heading": "TCA02.05 — NAND, NOR dan dualitas seri-paralel"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.06": {
+    "source_pages": [
+      "K29 L3 actual series-parallel complex gate and inverting functions"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01b-cmos-timing-power.md",
+        "heading": "TCA02.06 — Gerbang kompleks, AOI/OAI dan batas topologi"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.07": {
+    "source_pages": [
+      "K29 L3 actual RC, load and transistor sizing; derivasi RC"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01b-cmos-timing-power.md",
+        "heading": "TCA02.07 — Kapasitansi beban, sizing dan delay gerbang"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.08": {
+    "source_pages": [
+      "K29 L8 slides2–5 actual energy and dynamic power, unit correction"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01b-cmos-timing-power.md",
+        "heading": "TCA02.08 — Switching energy dan daya dinamis"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.09": {
+    "source_pages": [
+      "K29 L8 slides2–6 actual leakage, power transitions, isolation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01b-cmos-timing-power.md",
+        "heading": "TCA02.09 — Leakage, short-circuit dan pengurangan aktivitas"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA02.10": {
+    "source_pages": [
+      "K29 L3 actual device geometry, layer and historical scaling; L8 tradeoff; verification enrichment"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch02-01b-cmos-timing-power.md",
+        "heading": "TCA02.10 — Layout, teknologi dan tingkat verifikasi"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.01": {
+    "source_pages": [
+      "K29 L2 static/DAG, L4 slides1–7; K30 Project1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01a-combinational-routing.md",
+        "heading": "TCA03.01 — Spesifikasi kombinasi, port dan acyclic netlist"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.02": {
+    "source_pages": [
+      "K29 L4 slides21–28; K30 Project1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01a-combinational-routing.md",
+        "heading": "TCA03.02 — Multiplexer, demultiplexer dan dekoder"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.03": {
+    "source_pages": [
+      "K29 L4; MIT6.004 S09 tutor04 P3 actual; priority/valid derivation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01a-combinational-routing.md",
+        "heading": "TCA03.03 — Encoder, priority encoder dan valid"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.04": {
+    "source_pages": [
+      "K29 L4; MIT6.004 S09 tutor11 solutions P1A–B actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01a-combinational-routing.md",
+        "heading": "TCA03.04 — Bus, tri-state dan konflik driver"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.05": {
+    "source_pages": [
+      "K29 L4 slides5,8–20 actual; K30 Project1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01b-combinational-timing.md",
+        "heading": "TCA03.05 — Hierarki modul dan fan-out"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.06": {
+    "source_pages": [
+      "K29 L3 slides13–19, L4 slides5,8–20; L8 slide10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01b-combinational-timing.md",
+        "heading": "TCA03.06 — Jalur kritis, propagation dan contamination delay"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.07": {
+    "source_pages": [
+      "K29 L3 slides13–19 lenience; L4 slides8–20"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01b-combinational-timing.md",
+        "heading": "TCA03.07 — Hazard, glitch dan batas timing"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA03.08": {
+    "source_pages": [
+      "K30 Project1 contract; K29 L4 hierarchy; executable JS model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch03-01b-combinational-timing.md",
+        "heading": "TCA03.08 — HDL struktural dan verifikasi truth table"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.01": {
+    "source_pages": [
+      "K29 L4 slides25–26; K30 Project2 linked Ch2 §§2.2.1,2.3–4 pp32–39"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01a-adders-shifters.md",
+        "heading": "TCA04.01 — Half-adder dan full-adder sebagai rangkaian"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.02": {
+    "source_pages": [
+      "K29 L8 slides7–15; K30 Ch2 pp32–39"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01a-adders-shifters.md",
+        "heading": "TCA04.02 — Ripple-carry dan waktu tunda"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.03": {
+    "source_pages": [
+      "K29 L8 slides7–15; prefix derivation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01a-adders-shifters.md",
+        "heading": "TCA04.03 — Carry lookahead dan prefix"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.04": {
+    "source_pages": [
+      "K29 L4/L8; K30 Ch2 §§2.2.1,2.3–4 pp32–39"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01a-adders-shifters.md",
+        "heading": "TCA04.04 — Adder/subtractor, pemilihan operasi dan flag"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.05": {
+    "source_pages": [
+      "MIT6.004 S09 Lab3 pp6–9 actual; K29 L8"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01a-adders-shifters.md",
+        "heading": "TCA04.05 — Shifter, comparator dan zero detection"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.06": {
+    "source_pages": [
+      "K29 L8 slides1–6,16–22; K30 Project2 linked Ch2 §2.2.2, §§2.3–5 pp35–40"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01b-alu-multiply-divide.md",
+        "heading": "TCA04.06 — ALU berlebar N dan dekode kontrol"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.07": {
+    "source_pages": [
+      "K29 L8 slides16–22; K30 Ch2 pp35–40"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01b-alu-multiply-divide.md",
+        "heading": "TCA04.07 — Perkalian shift-and-add dan signed hasil penuh"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.08": {
+    "source_pages": [
+      "UCSD CSE140 S03 §2.1 division p4 actual; restoring invariant orisinal; K29 L8"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01b-alu-multiply-divide.md",
+        "heading": "TCA04.08 — Pembagian restoring dan batas"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA04.09": {
+    "source_pages": [
+      "K29 L8 slides1–6,16–22; K30 Project2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch04-01b-alu-multiply-divide.md",
+        "heading": "TCA04.09 — Trade-off area, latency, throughput dan pipeline"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.01": {
+    "source_pages": [
+      "K29 L5.1 actual; K30 Ch3 §§3.1–3.2/3.4 pp41–55"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01a-storage-timing.md",
+        "heading": "TCA05.01 — Umpan balik, bistabilitas dan penyimpanan bit"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.02": {
+    "source_pages": [
+      "K29 L5.1; K30 Ch3 pp41–55; original SR NOR/NAND derivation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01a-storage-timing.md",
+        "heading": "TCA05.02 — SR latch dan keadaan terlarang"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.03": {
+    "source_pages": [
+      "K29 L5.1 actual D latch"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01a-storage-timing.md",
+        "heading": "TCA05.03 — D latch, enable dan transparansi"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.04": {
+    "source_pages": [
+      "K29 L5.1; K30 Project3 Ch3 pp41–55"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01a-storage-timing.md",
+        "heading": "TCA05.04 — D flip-flop, edge dan register"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.05": {
+    "source_pages": [
+      "K29 L5.1 setup/hold; original skew/minmax inequalities"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01a-storage-timing.md",
+        "heading": "TCA05.05 — Setup, hold dan batas clock"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.06": {
+    "source_pages": [
+      "K29 L5–6; Altera Handbook Ch11 pp11–4–11–6 actual CDC"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01b-cdc-fsm.md",
+        "heading": "TCA05.06 — Metastabilitas dan sinkronisasi lintas clock"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.07": {
+    "source_pages": [
+      "AMD UG1387 2022.2 reset release actual; K29 L6.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01b-cdc-fsm.md",
+        "heading": "TCA05.07 — Reset sinkron/asinkron dan enable"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.08": {
+    "source_pages": [
+      "K30 Ch3 pp48–52; K29 L13.1 port excerpt"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01b-cdc-fsm.md",
+        "heading": "TCA05.08 — Counter, shift register dan register file"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA05.09": {
+    "source_pages": [
+      "K29 L6.1 actual; K30 Ch3; FSM accumulator proof"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch05-01b-cdc-fsm.md",
+        "heading": "TCA05.09 — Datapath sekuensial dan kendali FSM"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.01": {
+    "source_pages": [
+      "K30 Ch3 §§3.1–3.3 pp43–52; K29 L14.1 memory organization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01a-memory-array.md",
+        "heading": "TCA06.01 — Address, data, read/write dan decoder memori"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.02": {
+    "source_pages": [
+      "K30 Ch3 §§3.1–3.3 pp43–52; K29 L14.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01a-memory-array.md",
+        "heading": "TCA06.02 — Register array, RAM hierarki dan port"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.03": {
+    "source_pages": [
+      "K29 L14.1 actual SRAM and bitline"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01a-memory-array.md",
+        "heading": "TCA06.03 — SRAM cell dan operasi bitline"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.04": {
+    "source_pages": [
+      "K29 L14.1 actual DRAM, row buffer; charge-sharing derivation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01a-memory-array.md",
+        "heading": "TCA06.04 — DRAM cell, refresh dan row buffer"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.05": {
+    "source_pages": [
+      "K29 L4.1 ROM, L14.1 flash/HDD; Micron technical brief p2 and Choosing Right NAND actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01b-memory-hierarchy.md",
+        "heading": "TCA06.05 — ROM, flash dan persistensi"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.06": {
+    "source_pages": [
+      "K30 Ch3 §§3.1–3.3 pp43–52; bank/alignment derivation; K29 L14.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01b-memory-hierarchy.md",
+        "heading": "TCA06.06 — Kapasitas, organisasi bank dan alignment"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.07": {
+    "source_pages": [
+      "K29 L7.1 throughput, L14.1 row accesses; burst model orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01b-memory-hierarchy.md",
+        "heading": "TCA06.07 — Latensi memori, bandwidth dan burst"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA06.08": {
+    "source_pages": [
+      "K29 L14/L16 actual hierarchical memory"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch06-01b-memory-hierarchy.md",
+        "heading": "TCA06.08 — Hierarki register, cache, RAM dan penyimpanan"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.01": {
+    "source_pages": [
+      "K19 RV32I v2.1 §§1.1–1.4; K29 L9.1/13.1; K30 Project4/5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01a-isa-encoding.md",
+        "heading": "TCA07.01 — ISA, arsitektur dan mikroarsitektur"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.02": {
+    "source_pages": [
+      "K19 RV32I §1.1; K29 L9.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01a-isa-encoding.md",
+        "heading": "TCA07.02 — Stored program, PC dan register RV32I"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.03": {
+    "source_pages": [
+      "K19 RV32I §§1.2–1.3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01a-isa-encoding.md",
+        "heading": "TCA07.03 — Format R, I, S, B, U dan J"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.04": {
+    "source_pages": [
+      "K19 RV32I §§1.2–1.3,1.5; original encoder"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01a-isa-encoding.md",
+        "heading": "TCA07.04 — Encode/decode immediate dan instruksi ilegal"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.05": {
+    "source_pages": [
+      "K19 RV32I §1.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01a-isa-encoding.md",
+        "heading": "TCA07.05 — Arithmetic, logical dan compare instructions"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.06": {
+    "source_pages": [
+      "K19 RV32I §1.6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01b-memory-control-abi.md",
+        "heading": "TCA07.06 — Load/store, byte addressing dan alignment"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.07": {
+    "source_pages": [
+      "K19 RV32I §1.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01b-memory-control-abi.md",
+        "heading": "TCA07.07 — Branch, JAL/JALR dan control flow"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.08": {
+    "source_pages": [
+      "K31 RISC-V ELF psABI v1.0 tag74936a9; K30 Project4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01b-memory-control-abi.md",
+        "heading": "TCA07.08 — Pseudoinstruction, assembler dan ABI boundary"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.09": {
+    "source_pages": [
+      "K19 RV64I §§3.1–3.3, M/Zmmul §§12.1–3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01b-memory-control-abi.md",
+        "heading": "TCA07.09 — RV64, M dan ekstensi opsional"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA07.10": {
+    "source_pages": [
+      "K19 RV32I §§1.7–1.9, execution environment"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch07-01b-memory-control-abi.md",
+        "heading": "TCA07.10 — Kontrak trap, FENCE dan batas execution environment"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.01": {
+    "source_pages": [
+      "K29 L13.1 slides4–16,29–30; K19 RV32I §§1.1–1.6; K30 Project5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01a-datapath-control.md",
+        "heading": "TCA08.01 — Siklus fetch-decode-execute dan state arsitektural"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.02": {
+    "source_pages": [
+      "K29 L13.1 slides4–16; K19 RV32I §§1.1–1.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01a-datapath-control.md",
+        "heading": "TCA08.02 — Datapath register file, immediate dan ALU"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.03": {
+    "source_pages": [
+      "K29 L13.1 actual control; K19 RV32I"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01a-datapath-control.md",
+        "heading": "TCA08.03 — Control unit dan truth table sinyal"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.04": {
+    "source_pages": [
+      "K29 L13.1 actual load/store mux; K19 RV32I §1.6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01a-datapath-control.md",
+        "heading": "TCA08.04 — Load/store dan multiplexing writeback"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.05": {
+    "source_pages": [
+      "K29 L13.1; K19 RV32I §§1.2,1.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01b-timing-verification.md",
+        "heading": "TCA08.05 — Branch, next-PC dan invalid instruction"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.06": {
+    "source_pages": [
+      "K29 L13.1 critical path; original timing model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01b-timing-verification.md",
+        "heading": "TCA08.06 — Single-cycle critical path dan clock"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.07": {
+    "source_pages": [
+      "K29 L13.1 slides1–4,6–8,17–30; model multi-cycle orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01b-timing-verification.md",
+        "heading": "TCA08.07 — Multi-cycle controller dan resource reuse"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA08.08": {
+    "source_pages": [
+      "K19 RV32I §§1.1–1.6; tested original JS subset"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch08-01b-timing-verification.md",
+        "heading": "TCA08.08 — Trace program, invariant x0 dan differential test"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.01": {
+    "source_pages": [
+      "K29 L15.1/L21.1; K19 RV32I §1.1; CPU time model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01a-pipeline-foundations.md",
+        "heading": "TCA09.01 — Waktu CPU, instruction count, CPI dan frequency"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.02": {
+    "source_pages": [
+      "K29 L15.1 actual pipeline timing"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01a-pipeline-foundations.md",
+        "heading": "TCA09.02 — Pipelining, latency dan throughput"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.03": {
+    "source_pages": [
+      "K29 L15.1 actual stages; EX-forward model distinct from Beta"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01a-pipeline-foundations.md",
+        "heading": "TCA09.03 — Lima tahap IF-ID-EX-MEM-WB dan register pipeline"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.04": {
+    "source_pages": [
+      "K29 L15.1 resource conflict"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01a-pipeline-foundations.md",
+        "heading": "TCA09.04 — Structural hazard dan resource conflict"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.05": {
+    "source_pages": [
+      "K29 L15.1 data hazard; L21.1 dependence"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01a-pipeline-foundations.md",
+        "heading": "TCA09.05 — RAW dependence, forwarding dan interlock"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.06": {
+    "source_pages": [
+      "K29 L15.1 load-to-use; one-stall model separate from Beta"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01b-pipeline-hazards.md",
+        "heading": "TCA09.06 — Load-use hazard, stall dan bubble"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.07": {
+    "source_pages": [
+      "K29 L15.1 control hazard and speculation; predictor model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01b-pipeline-hazards.md",
+        "heading": "TCA09.07 — Control hazard, flush dan branch prediction"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.08": {
+    "source_pages": [
+      "K29 L15.1 exception and retirement, K19 M §12.2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01b-pipeline-hazards.md",
+        "heading": "TCA09.08 — Precise architectural effects dan exception boundary"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.09": {
+    "source_pages": [
+      "K29 L21.1 actual OoO, ROB and renaming"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01b-pipeline-hazards.md",
+        "heading": "TCA09.09 — Superscalar, out-of-order dan retirement"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA09.10": {
+    "source_pages": [
+      "K29 L15/L21 actual CPI model, Amdahl derivation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch09-01b-pipeline-hazards.md",
+        "heading": "TCA09.10 — Amdahl, CPI model dan batas benchmark"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.01": {
+    "source_pages": [
+      "K29 L14.1 actual locality/cache line"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01a-cache-mapping.md",
+        "heading": "TCA10.01 — Locality dan cache line"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.02": {
+    "source_pages": [
+      "K29 L14.1 actual DM; worksheet14.3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01a-cache-mapping.md",
+        "heading": "TCA10.02 — Direct-mapped, index, tag dan offset"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.03": {
+    "source_pages": [
+      "K29 L14.1 actual associativity/replacement"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01a-cache-mapping.md",
+        "heading": "TCA10.03 — Set associative dan replacement"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.04": {
+    "source_pages": [
+      "K29 L14.1 actual cache miss classes, FA-LRU baseline"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01a-cache-mapping.md",
+        "heading": "TCA10.04 — Hit/miss, compulsory/capacity/conflict"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.05": {
+    "source_pages": [
+      "K29 L14.1 actual write policy, worksheet14.3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01a-cache-mapping.md",
+        "heading": "TCA10.05 — Write-through/back, allocate dan dirty"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.06": {
+    "source_pages": [
+      "K29 L14.1 actual AMAT and hierarchy"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01b-cache-hierarchy-coherence.md",
+        "heading": "TCA10.06 — AMAT dan multilevel cache"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.07": {
+    "source_pages": [
+      "K29 L14/L21 actual locality/coherence; stride/blocking test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01b-cache-hierarchy-coherence.md",
+        "heading": "TCA10.07 — Data layout, stride, blocking dan false sharing"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.08": {
+    "source_pages": [
+      "K29 L21.1 actual MESI; K19 RVWMO Ch16, RV32I §1.7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01b-cache-hierarchy-coherence.md",
+        "heading": "TCA10.08 — Coherence MESI sebagai model dan consistency"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA10.09": {
+    "source_pages": [
+      "K29 L14/L16; K19 Zicntr/Zihpm §§7.1–7.2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch10-01b-cache-hierarchy-coherence.md",
+        "heading": "TCA10.09 — Prefetch, TLB dan batas performance counters"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.01": {
+    "source_pages": [
+      "K29 L18/L20 actual devices/interconnect; K19 RV32I"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.01 — Bus, interconnect dan memory-mapped I/O"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.02": {
+    "source_pages": [
+      "K29 L18; K19 privileged Machine trap"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.02 — Polling, interrupt dan exception"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.03": {
+    "source_pages": [
+      "K29 L20; Linux6.1 DMA official docs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.03 — DMA dan ownership buffer"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.04": {
+    "source_pages": [
+      "K29 L17/L18; K19 Machine/Supervisor 20240411; K31 ABI boundary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.04 — Privilege, trap vector dan context boundary"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.05": {
+    "source_pages": [
+      "K29 L16; K19 Supervisor satp/SFENCE.VMA"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.05 — Virtual address, page table dan TLB"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.06": {
+    "source_pages": [
+      "K29 L19; K19 A extension/RVWMO"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.06 — Atomic read-modify-write dan memory ordering"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.07": {
+    "source_pages": [
+      "K29 L21 parallel; K19 optional ISA/vector overview"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.07 — Multicore, SIMD dan accelerator overview"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA11.08": {
+    "source_pages": [
+      "K29 L18–20; formal/system test original distinctions"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch11-01-system-io.md",
+        "heading": "TCA11.08 — Debug, simulation, formal verification dan hardware test"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA12.01": {
+    "source_pages": [
+      "K30 Project4/5 actual; K29 sequential lecture; original MM8 model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch12-01-integrated-computer.md",
+        "heading": "TCA12.01 — Komputer kecil: kontrak ISA dan state diagram"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA12.02": {
+    "source_pages": [
+      "K30 Project4/5 actual; K29 L18/L16; original MM8 trace"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch12-01-integrated-computer.md",
+        "heading": "TCA12.02 — Program dalam ROM, input output dan trace"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA12.03": {
+    "source_pages": [
+      "K30 Project5 unit/integration; K19 RV32I comparison; JS oracle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch12-01-integrated-computer.md",
+        "heading": "TCA12.03 — Verifikasi end-to-end dan diagnosis kegagalan"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  },
+  "TCA12.04": {
+    "source_pages": [
+      "Synthesis TCA01–12 actual source locators; original 60 questions and four cases"
+    ],
+    "manuscript": [
+      {
+        "path": "books/from-transistor-to-computer-architecture/ch12-01-integrated-computer.md",
+        "heading": "TCA12.04 — Evaluasi akhir From Transistor to Computer Architecture"
+      }
+    ],
+    "audit": "Bukti fungsi/model, contoh dan pembahasan orisinal ditinjau; batas sumber dan pemeriksaan independen dijelaskan pada naskah."
+  }
+}

@@ -2,7 +2,7 @@
 
 ## Tujuan fase aktif
 
-Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Representation of Information & Discrete Mathematics RDI-v1 129/129 unit dalam 14 bab berdasarkan peta cakupan terpilih; tahap berikutnya From Transistor to Computer Architecture sesudah strict CI dan Pages sukses.
+Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Representation of Information & Discrete Mathematics RDI-v1 129/129 unit dalam 14 bab berdasarkan peta cakupan terpilih; RDI strict CI/Pages sukses. TCA-v1 selesai 101/101 unit dalam 12 bab; berikutnya C Basic → Systems Programming sesudah CI/Pages sukses.
 
 | Urutan | Domain | Batas materi |
 |---|---|---|
@@ -52,7 +52,7 @@ Kelengkapan naskah tidak berarti pembaca sudah lulus, dan pemeriksaan otomatis t
 |---|---|---|
 | 6 | [Principles of Computation](books/principles-of-computation/README.md) | Selesai PCO-v1 129/129 unit dalam 12 bab; konsep komputasi, implementasi fisik, model formal dan batas |
 | 7 | [Representation of Information & Discrete Mathematics](books/representation-and-discrete-math/README.md) | 129/129: encoding bilangan/simbol/data, logika dan struktur diskret lanjutan |
-| 8 | From Transistor to Computer Architecture | Rencana: CMOS, gate, rangkaian, memori, CPU, ISA dan abstraksi perangkat keras |
+| 8 | [From Transistor to Computer Architecture](books/from-transistor-to-computer-architecture/README.md) | 101/101: CMOS, gate, rangkaian, memori, CPU, ISA dan abstraksi perangkat keras |
 | 9 | C Basic → Systems Programming | Rencana: object representation, pointer, algoritma, memory, OS/ABI |
 | 10 | Compiler Theory & Engineering | Rencana: parsing, semantik, IR/SSA, analisis, code generation, LLVM |
 | 11 | Programming Language Design | Rencana: semantics, VM, type systems, desain dan implementasi bahasa |

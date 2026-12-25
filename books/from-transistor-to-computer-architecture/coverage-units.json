@@ -1,0 +1,865 @@
+{
+  "version": "TCA-v1",
+  "status": "frozen",
+  "unit_count": 101,
+  "chapters": {
+    "TCA01": {
+      "title": "Besaran fisik dan abstraksi digital",
+      "count": 8
+    },
+    "TCA02": {
+      "title": "Transistor, CMOS dan energi",
+      "count": 10
+    },
+    "TCA03": {
+      "title": "Logika kombinasi dan koneksi",
+      "count": 8
+    },
+    "TCA04": {
+      "title": "ALU dan aritmetika rangkaian",
+      "count": 9
+    },
+    "TCA05": {
+      "title": "Logika sekuensial dan FSM",
+      "count": 9
+    },
+    "TCA06": {
+      "title": "Memori fisik dan hierarki",
+      "count": 8
+    },
+    "TCA07": {
+      "title": "ISA dan instruction encoding",
+      "count": 10
+    },
+    "TCA08": {
+      "title": "CPU, datapath dan kendali",
+      "count": 8
+    },
+    "TCA09": {
+      "title": "Pipeline dan performance",
+      "count": 10
+    },
+    "TCA10": {
+      "title": "Cache dan koherensi",
+      "count": 9
+    },
+    "TCA11": {
+      "title": "Sistem I/O, privilege dan concurrency",
+      "count": 8
+    },
+    "TCA12": {
+      "title": "Komputer kecil dan evaluasi akhir",
+      "count": 4
+    }
+  },
+  "units": [
+    {
+      "id": "TCA01.01",
+      "heading": "TCA01.01 — Muatan, arus, tegangan dan referensi",
+      "source_pages": [
+        "K29 L2 digital voltage representation; L3 model arus dan referensi; derivasi satuan orisinal"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA01.02",
+      "heading": "TCA01.02 — Resistansi, rangkaian dan neraca arus",
+      "source_pages": [
+        "K29 L2–L3 IR drop, resistance; derivasi KCL/KVL dan resistor ideal"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA01.03",
+      "heading": "TCA01.03 — Kapasitansi, energi dan waktu RC",
+      "source_pages": [
+        "K29 L3 actual RC model; L8 energy integral; derivasi ODE dan energi"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA01.04",
+      "heading": "TCA01.04 — Sinyal kontinu, noise dan regenerasi",
+      "source_pages": [
+        "K29 L2 actual analog error accumulation, digital abstraction"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA01.05",
+      "heading": "TCA01.05 — Ambang input/output dan daerah tak terjamin",
+      "source_pages": [
+        "K29 L2 actual four thresholds and forbidden zone"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA01.06",
+      "heading": "TCA01.06 — Noise margin dan komposisi regeneratif",
+      "source_pages": [
+        "K29 L2 actual noise margins dan regeneration"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA01.07",
+      "heading": "TCA01.07 — Voltage transfer characteristic dan gain",
+      "source_pages": [
+        "K29 L2 actual VTC and gain"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA01.08",
+      "heading": "TCA01.08 — Abstraksi gerbang, model timing dan batas fisik",
+      "source_pages": [
+        "K29 L2 static discipline, acyclic composition; L3 propagation bounds"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.01",
+      "heading": "TCA02.01 — Semikonduktor, doping dan terminal MOSFET",
+      "source_pages": [
+        "K29 L3 MOSFET terminal/substrate; K32 L8 pp2–4"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.02",
+      "heading": "TCA02.02 — VGS, tegangan threshold dan wilayah operasi",
+      "source_pages": [
+        "K32 L8 pp8–14, L9 pp2–5,8 actual square-law and pinch-off; K29 L3 qualitative"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.03",
+      "heading": "TCA02.03 — nMOS, pMOS dan model sakelar",
+      "source_pages": [
+        "K29 L3 actual NMOS/PMOS switch model, pullup/down"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.04",
+      "heading": "TCA02.04 — Inverter CMOS dan jaringan komplementer",
+      "source_pages": [
+        "K29 L3 actual CMOS inverter complementary"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.05",
+      "heading": "TCA02.05 — NAND, NOR dan dualitas seri-paralel",
+      "source_pages": [
+        "K29 L3 actual NAND/NOR duality"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.06",
+      "heading": "TCA02.06 — Gerbang kompleks, AOI/OAI dan batas topologi",
+      "source_pages": [
+        "K29 L3 actual series-parallel complex gate and inverting functions"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.07",
+      "heading": "TCA02.07 — Kapasitansi beban, sizing dan delay gerbang",
+      "source_pages": [
+        "K29 L3 actual RC, load and transistor sizing; derivasi RC"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.08",
+      "heading": "TCA02.08 — Switching energy dan daya dinamis",
+      "source_pages": [
+        "K29 L8 slides2–5 actual energy and dynamic power, unit correction"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.09",
+      "heading": "TCA02.09 — Leakage, short-circuit dan pengurangan aktivitas",
+      "source_pages": [
+        "K29 L8 slides2–6 actual leakage, power transitions, isolation"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA02.10",
+      "heading": "TCA02.10 — Layout, teknologi dan tingkat verifikasi",
+      "source_pages": [
+        "K29 L3 actual device geometry, layer and historical scaling; L8 tradeoff; verification enrichment"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.01",
+      "heading": "TCA03.01 — Spesifikasi kombinasi, port dan acyclic netlist",
+      "source_pages": [
+        "K29 L2 static/DAG, L4 slides1–7; K30 Project1"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.02",
+      "heading": "TCA03.02 — Multiplexer, demultiplexer dan dekoder",
+      "source_pages": [
+        "K29 L4 slides21–28; K30 Project1"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.03",
+      "heading": "TCA03.03 — Encoder, priority encoder dan valid",
+      "source_pages": [
+        "K29 L4; MIT6.004 S09 tutor04 P3 actual; priority/valid derivation"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.04",
+      "heading": "TCA03.04 — Bus, tri-state dan konflik driver",
+      "source_pages": [
+        "K29 L4; MIT6.004 S09 tutor11 solutions P1A–B actual"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.05",
+      "heading": "TCA03.05 — Hierarki modul dan fan-out",
+      "source_pages": [
+        "K29 L4 slides5,8–20 actual; K30 Project1"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.06",
+      "heading": "TCA03.06 — Jalur kritis, propagation dan contamination delay",
+      "source_pages": [
+        "K29 L3 slides13–19, L4 slides5,8–20; L8 slide10"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.07",
+      "heading": "TCA03.07 — Hazard, glitch dan batas timing",
+      "source_pages": [
+        "K29 L3 slides13–19 lenience; L4 slides8–20"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA03.08",
+      "heading": "TCA03.08 — HDL struktural dan verifikasi truth table",
+      "source_pages": [
+        "K30 Project1 contract; K29 L4 hierarchy; executable JS model"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.01",
+      "heading": "TCA04.01 — Half-adder dan full-adder sebagai rangkaian",
+      "source_pages": [
+        "K29 L4 slides25–26; K30 Project2 linked Ch2 §§2.2.1,2.3–4 pp32–39"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.02",
+      "heading": "TCA04.02 — Ripple-carry dan waktu tunda",
+      "source_pages": [
+        "K29 L8 slides7–15; K30 Ch2 pp32–39"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.03",
+      "heading": "TCA04.03 — Carry lookahead dan prefix",
+      "source_pages": [
+        "K29 L8 slides7–15; prefix derivation"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.04",
+      "heading": "TCA04.04 — Adder/subtractor, pemilihan operasi dan flag",
+      "source_pages": [
+        "K29 L4/L8; K30 Ch2 §§2.2.1,2.3–4 pp32–39"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.05",
+      "heading": "TCA04.05 — Shifter, comparator dan zero detection",
+      "source_pages": [
+        "MIT6.004 S09 Lab3 pp6–9 actual; K29 L8"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.06",
+      "heading": "TCA04.06 — ALU berlebar N dan dekode kontrol",
+      "source_pages": [
+        "K29 L8 slides1–6,16–22; K30 Project2 linked Ch2 §2.2.2, §§2.3–5 pp35–40"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.07",
+      "heading": "TCA04.07 — Perkalian shift-and-add dan signed hasil penuh",
+      "source_pages": [
+        "K29 L8 slides16–22; K30 Ch2 pp35–40"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.08",
+      "heading": "TCA04.08 — Pembagian restoring dan batas",
+      "source_pages": [
+        "UCSD CSE140 S03 §2.1 division p4 actual; restoring invariant orisinal; K29 L8"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA04.09",
+      "heading": "TCA04.09 — Trade-off area, latency, throughput dan pipeline",
+      "source_pages": [
+        "K29 L8 slides1–6,16–22; K30 Project2"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.01",
+      "heading": "TCA05.01 — Umpan balik, bistabilitas dan penyimpanan bit",
+      "source_pages": [
+        "K29 L5.1 actual; K30 Ch3 §§3.1–3.2/3.4 pp41–55"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.02",
+      "heading": "TCA05.02 — SR latch dan keadaan terlarang",
+      "source_pages": [
+        "K29 L5.1; K30 Ch3 pp41–55; original SR NOR/NAND derivation"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.03",
+      "heading": "TCA05.03 — D latch, enable dan transparansi",
+      "source_pages": [
+        "K29 L5.1 actual D latch"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.04",
+      "heading": "TCA05.04 — D flip-flop, edge dan register",
+      "source_pages": [
+        "K29 L5.1; K30 Project3 Ch3 pp41–55"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.05",
+      "heading": "TCA05.05 — Setup, hold dan batas clock",
+      "source_pages": [
+        "K29 L5.1 setup/hold; original skew/minmax inequalities"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.06",
+      "heading": "TCA05.06 — Metastabilitas dan sinkronisasi lintas clock",
+      "source_pages": [
+        "K29 L5–6; Altera Handbook Ch11 pp11–4–11–6 actual CDC"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.07",
+      "heading": "TCA05.07 — Reset sinkron/asinkron dan enable",
+      "source_pages": [
+        "AMD UG1387 2022.2 reset release actual; K29 L6.1"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.08",
+      "heading": "TCA05.08 — Counter, shift register dan register file",
+      "source_pages": [
+        "K30 Ch3 pp48–52; K29 L13.1 port excerpt"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA05.09",
+      "heading": "TCA05.09 — Datapath sekuensial dan kendali FSM",
+      "source_pages": [
+        "K29 L6.1 actual; K30 Ch3; FSM accumulator proof"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.01",
+      "heading": "TCA06.01 — Address, data, read/write dan decoder memori",
+      "source_pages": [
+        "K30 Ch3 §§3.1–3.3 pp43–52; K29 L14.1 memory organization"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.02",
+      "heading": "TCA06.02 — Register array, RAM hierarki dan port",
+      "source_pages": [
+        "K30 Ch3 §§3.1–3.3 pp43–52; K29 L14.1"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.03",
+      "heading": "TCA06.03 — SRAM cell dan operasi bitline",
+      "source_pages": [
+        "K29 L14.1 actual SRAM and bitline"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.04",
+      "heading": "TCA06.04 — DRAM cell, refresh dan row buffer",
+      "source_pages": [
+        "K29 L14.1 actual DRAM, row buffer; charge-sharing derivation"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.05",
+      "heading": "TCA06.05 — ROM, flash dan persistensi",
+      "source_pages": [
+        "K29 L4.1 ROM, L14.1 flash/HDD; Micron technical brief p2 and Choosing Right NAND actual"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.06",
+      "heading": "TCA06.06 — Kapasitas, organisasi bank dan alignment",
+      "source_pages": [
+        "K30 Ch3 §§3.1–3.3 pp43–52; bank/alignment derivation; K29 L14.1"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.07",
+      "heading": "TCA06.07 — Latensi memori, bandwidth dan burst",
+      "source_pages": [
+        "K29 L7.1 throughput, L14.1 row accesses; burst model orisinal"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA06.08",
+      "heading": "TCA06.08 — Hierarki register, cache, RAM dan penyimpanan",
+      "source_pages": [
+        "K29 L14/L16 actual hierarchical memory"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.01",
+      "heading": "TCA07.01 — ISA, arsitektur dan mikroarsitektur",
+      "source_pages": [
+        "K19 RV32I v2.1 §§1.1–1.4; K29 L9.1/13.1; K30 Project4/5"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.02",
+      "heading": "TCA07.02 — Stored program, PC dan register RV32I",
+      "source_pages": [
+        "K19 RV32I §1.1; K29 L9.1"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.03",
+      "heading": "TCA07.03 — Format R, I, S, B, U dan J",
+      "source_pages": [
+        "K19 RV32I §§1.2–1.3"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.04",
+      "heading": "TCA07.04 — Encode/decode immediate dan instruksi ilegal",
+      "source_pages": [
+        "K19 RV32I §§1.2–1.3,1.5; original encoder"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.05",
+      "heading": "TCA07.05 — Arithmetic, logical dan compare instructions",
+      "source_pages": [
+        "K19 RV32I §1.4"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.06",
+      "heading": "TCA07.06 — Load/store, byte addressing dan alignment",
+      "source_pages": [
+        "K19 RV32I §1.6"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.07",
+      "heading": "TCA07.07 — Branch, JAL/JALR dan control flow",
+      "source_pages": [
+        "K19 RV32I §1.5"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.08",
+      "heading": "TCA07.08 — Pseudoinstruction, assembler dan ABI boundary",
+      "source_pages": [
+        "K31 RISC-V ELF psABI v1.0 tag74936a9; K30 Project4"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.09",
+      "heading": "TCA07.09 — RV64, M dan ekstensi opsional",
+      "source_pages": [
+        "K19 RV64I §§3.1–3.3, M/Zmmul §§12.1–3"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA07.10",
+      "heading": "TCA07.10 — Kontrak trap, FENCE dan batas execution environment",
+      "source_pages": [
+        "K19 RV32I §§1.7–1.9, execution environment"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.01",
+      "heading": "TCA08.01 — Siklus fetch-decode-execute dan state arsitektural",
+      "source_pages": [
+        "K29 L13.1 slides4–16,29–30; K19 RV32I §§1.1–1.6; K30 Project5"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.02",
+      "heading": "TCA08.02 — Datapath register file, immediate dan ALU",
+      "source_pages": [
+        "K29 L13.1 slides4–16; K19 RV32I §§1.1–1.4"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.03",
+      "heading": "TCA08.03 — Control unit dan truth table sinyal",
+      "source_pages": [
+        "K29 L13.1 actual control; K19 RV32I"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.04",
+      "heading": "TCA08.04 — Load/store dan multiplexing writeback",
+      "source_pages": [
+        "K29 L13.1 actual load/store mux; K19 RV32I §1.6"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.05",
+      "heading": "TCA08.05 — Branch, next-PC dan invalid instruction",
+      "source_pages": [
+        "K29 L13.1; K19 RV32I §§1.2,1.5"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.06",
+      "heading": "TCA08.06 — Single-cycle critical path dan clock",
+      "source_pages": [
+        "K29 L13.1 critical path; original timing model"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.07",
+      "heading": "TCA08.07 — Multi-cycle controller dan resource reuse",
+      "source_pages": [
+        "K29 L13.1 slides1–4,6–8,17–30; model multi-cycle orisinal"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA08.08",
+      "heading": "TCA08.08 — Trace program, invariant x0 dan differential test",
+      "source_pages": [
+        "K19 RV32I §§1.1–1.6; tested original JS subset"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.01",
+      "heading": "TCA09.01 — Waktu CPU, instruction count, CPI dan frequency",
+      "source_pages": [
+        "K29 L15.1/L21.1; K19 RV32I §1.1; CPU time model"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.02",
+      "heading": "TCA09.02 — Pipelining, latency dan throughput",
+      "source_pages": [
+        "K29 L15.1 actual pipeline timing"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.03",
+      "heading": "TCA09.03 — Lima tahap IF-ID-EX-MEM-WB dan register pipeline",
+      "source_pages": [
+        "K29 L15.1 actual stages; EX-forward model distinct from Beta"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.04",
+      "heading": "TCA09.04 — Structural hazard dan resource conflict",
+      "source_pages": [
+        "K29 L15.1 resource conflict"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.05",
+      "heading": "TCA09.05 — RAW dependence, forwarding dan interlock",
+      "source_pages": [
+        "K29 L15.1 data hazard; L21.1 dependence"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.06",
+      "heading": "TCA09.06 — Load-use hazard, stall dan bubble",
+      "source_pages": [
+        "K29 L15.1 load-to-use; one-stall model separate from Beta"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.07",
+      "heading": "TCA09.07 — Control hazard, flush dan branch prediction",
+      "source_pages": [
+        "K29 L15.1 control hazard and speculation; predictor model"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.08",
+      "heading": "TCA09.08 — Precise architectural effects dan exception boundary",
+      "source_pages": [
+        "K29 L15.1 exception and retirement, K19 M §12.2"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.09",
+      "heading": "TCA09.09 — Superscalar, out-of-order dan retirement",
+      "source_pages": [
+        "K29 L21.1 actual OoO, ROB and renaming"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA09.10",
+      "heading": "TCA09.10 — Amdahl, CPI model dan batas benchmark",
+      "source_pages": [
+        "K29 L15/L21 actual CPI model, Amdahl derivation"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.01",
+      "heading": "TCA10.01 — Locality dan cache line",
+      "source_pages": [
+        "K29 L14.1 actual locality/cache line"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.02",
+      "heading": "TCA10.02 — Direct-mapped, index, tag dan offset",
+      "source_pages": [
+        "K29 L14.1 actual DM; worksheet14.3"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.03",
+      "heading": "TCA10.03 — Set associative dan replacement",
+      "source_pages": [
+        "K29 L14.1 actual associativity/replacement"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.04",
+      "heading": "TCA10.04 — Hit/miss, compulsory/capacity/conflict",
+      "source_pages": [
+        "K29 L14.1 actual cache miss classes, FA-LRU baseline"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.05",
+      "heading": "TCA10.05 — Write-through/back, allocate dan dirty",
+      "source_pages": [
+        "K29 L14.1 actual write policy, worksheet14.3"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.06",
+      "heading": "TCA10.06 — AMAT dan multilevel cache",
+      "source_pages": [
+        "K29 L14.1 actual AMAT and hierarchy"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.07",
+      "heading": "TCA10.07 — Data layout, stride, blocking dan false sharing",
+      "source_pages": [
+        "K29 L14/L21 actual locality/coherence; stride/blocking test"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.08",
+      "heading": "TCA10.08 — Coherence MESI sebagai model dan consistency",
+      "source_pages": [
+        "K29 L21.1 actual MESI; K19 RVWMO Ch16, RV32I §1.7"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA10.09",
+      "heading": "TCA10.09 — Prefetch, TLB dan batas performance counters",
+      "source_pages": [
+        "K29 L14/L16; K19 Zicntr/Zihpm §§7.1–7.2"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.01",
+      "heading": "TCA11.01 — Bus, interconnect dan memory-mapped I/O",
+      "source_pages": [
+        "K29 L18/L20 actual devices/interconnect; K19 RV32I"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.02",
+      "heading": "TCA11.02 — Polling, interrupt dan exception",
+      "source_pages": [
+        "K29 L18; K19 privileged Machine trap"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.03",
+      "heading": "TCA11.03 — DMA dan ownership buffer",
+      "source_pages": [
+        "K29 L20; Linux6.1 DMA official docs actual"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.04",
+      "heading": "TCA11.04 — Privilege, trap vector dan context boundary",
+      "source_pages": [
+        "K29 L17/L18; K19 Machine/Supervisor 20240411; K31 ABI boundary"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.05",
+      "heading": "TCA11.05 — Virtual address, page table dan TLB",
+      "source_pages": [
+        "K29 L16; K19 Supervisor satp/SFENCE.VMA"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.06",
+      "heading": "TCA11.06 — Atomic read-modify-write dan memory ordering",
+      "source_pages": [
+        "K29 L19; K19 A extension/RVWMO"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.07",
+      "heading": "TCA11.07 — Multicore, SIMD dan accelerator overview",
+      "source_pages": [
+        "K29 L21 parallel; K19 optional ISA/vector overview"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA11.08",
+      "heading": "TCA11.08 — Debug, simulation, formal verification dan hardware test",
+      "source_pages": [
+        "K29 L18–20; formal/system test original distinctions"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA12.01",
+      "heading": "TCA12.01 — Komputer kecil: kontrak ISA dan state diagram",
+      "source_pages": [
+        "K30 Project4/5 actual; K29 sequential lecture; original MM8 model"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA12.02",
+      "heading": "TCA12.02 — Program dalam ROM, input output dan trace",
+      "source_pages": [
+        "K30 Project4/5 actual; K29 L18/L16; original MM8 trace"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA12.03",
+      "heading": "TCA12.03 — Verifikasi end-to-end dan diagnosis kegagalan",
+      "source_pages": [
+        "K30 Project5 unit/integration; K19 RV32I comparison; JS oracle"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    },
+    {
+      "id": "TCA12.04",
+      "heading": "TCA12.04 — Evaluasi akhir From Transistor to Computer Architecture",
+      "source_pages": [
+        "Synthesis TCA01–12 actual source locators; original 60 questions and four cases"
+      ],
+      "source_status": "Locator sumber primer ditinjau; model dan latihan orisinal, tidak mengklaim seluruh buku/standar maupun eksekusi hardware."
+    }
+  ]
+}

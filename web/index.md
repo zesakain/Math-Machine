@@ -36,6 +36,10 @@ Buku ajar terbuka, dengan penjelasan bahasa Indonesia yang berangkat dari prinsi
 
     Pola bit, basis bilangan, representasi numerik dan simbolik, struktur diskret dan peluang.
 
+-   **08 — [From Transistor to Computer Architecture](from-transistor-to-computer-architecture/index.md)**
+
+    Sinyal, CMOS, logika kombinasi/sekuensial, memori, ISA RISC-V, datapath, pipeline dan cache.
+
 </div>
 
 ## Cara belajar
@@ -44,4 +48,4 @@ Setiap bab mengajarkan istilah dan asal-usulnya, intuisi, epistemologi, batas de
 
 [Kurikulum lengkap](curriculum.md) · [Kredit akademik dan referensi](references.md) · [Daftar isi naskah utuh dan unduhan offline](book.md)
 
-**Kelima domain telah mempunyai naskah lengkap menurut peta cakupan masing-masing: 942/942 entri atau unit.** [Basic Math 255/255](basic-math/coverage.md) · [Precalculus 148/148](precalculus/coverage.md) · [Calculus I 147/147](calculus-1/coverage.md) · [Linear Algebra 147/147](linear-algebra/coverage.md) · [Calculus II 245/245](calculus-2/coverage.md). [Evaluasi akhir Calculus II dengan 96 soal dan empat tantangan](calculus-2/ch24-01e-final-mastery.md) siap dipakai. Kelengkapan naskah tidak otomatis berarti penguasaan pembaca. **[Principles of Computation 129/129](principles-of-computation/coverage.md)** mencatat seluruh unit yang telah memiliki naskah menurut peta PCO-v1. [Evaluasi akhir: 60 soal dan 4 kasus integratif, rubrik serta solusi](principles-of-computation/ch12-03-final-assessment.md). Sumber yang tidak dapat dibaca lengkap tetap ditandai, dan domain berikutnya sedang ditulis. [Peta Representation of Information & Discrete Mathematics](representation-and-discrete-math/coverage.md) memuat 129/129 unit RDI-v1 dalam 14 bab, termasuk [evaluasi akhir 70 soal dan 4 kasus](representation-and-discrete-math/ch14-01b-final-assessment.md).
+**Kelima domain telah mempunyai naskah lengkap menurut peta cakupan masing-masing: 942/942 entri atau unit.** [Basic Math 255/255](basic-math/coverage.md) · [Precalculus 148/148](precalculus/coverage.md) · [Calculus I 147/147](calculus-1/coverage.md) · [Linear Algebra 147/147](linear-algebra/coverage.md) · [Calculus II 245/245](calculus-2/coverage.md). [Evaluasi akhir Calculus II dengan 96 soal dan empat tantangan](calculus-2/ch24-01e-final-mastery.md) siap dipakai. Kelengkapan naskah tidak otomatis berarti penguasaan pembaca. **[Principles of Computation 129/129](principles-of-computation/coverage.md)** mencatat seluruh unit yang telah memiliki naskah menurut peta PCO-v1. [Evaluasi akhir: 60 soal dan 4 kasus integratif, rubrik serta solusi](principles-of-computation/ch12-03-final-assessment.md). Sumber yang tidak dapat dibaca lengkap tetap ditandai, dan domain berikutnya sedang ditulis. [Peta Representation of Information & Discrete Mathematics](representation-and-discrete-math/coverage.md) memuat 129/129 unit RDI-v1 dalam 14 bab, termasuk [evaluasi akhir 70 soal dan 4 kasus](representation-and-discrete-math/ch14-01b-final-assessment.md). [Peta From Transistor to Computer Architecture](from-transistor-to-computer-architecture/coverage.md) memuat 101/101 unit TCA-v1 dalam 12 bab, [60 soal dan empat kasus evaluasi akhir](from-transistor-to-computer-architecture/ch12-01-integrated-computer.md).

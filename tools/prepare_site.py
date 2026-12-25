@@ -21,6 +21,7 @@ DOMAINS = (
     ("calculus-2", "Calculus II"),
     ("principles-of-computation", "Principles of Computation"),
     ("representation-and-discrete-math", "Representation of Information & Discrete Mathematics"),
+    ("from-transistor-to-computer-architecture", "From Transistor to Computer Architecture"),
 )
 SLOTS = {
     "ch00-02-arithmetic.md": "Bab 0.2 — Perkalian, pembagian, faktor dan bilangan prima",
@@ -114,9 +115,9 @@ def normalize_headings(text: str, slug: str, name: str, depth: int = 2) -> str:
 def make_book() -> str:
     parts = [
         "# Math-Machine — Naskah matematika dan komputasi monolitik",
-        "*Lima domain matematika dan Principles of Computation selesai sesuai peta. Fase komputasi berlanjut dengan representasi informasi dan matematika diskret.*",
+        "*Lima domain matematika, Principles of Computation dan Representation of Information & Discrete Mathematics selesai sesuai peta. Fase komputasi berlanjut dari transistor ke arsitektur komputer.*",
         "[Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)",
-        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics. "
+        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture. "
         "Bagian yang belum ditulis diberi status yang eksplisit."
     ]
     for slug, label in DOMAINS:
