@@ -146,6 +146,72 @@ Pada aljabar sakelar ideal, dua suku AND dapat dipandang sebagai dua jalur alter
 
 Sekali lagi kita hanya memberikan konstruksi simbolik. Kita tidak membahas hubungan kabel, parameter elektronika, atau desain relai nyata.
 
+### Ekspansi Shannon dan bentuk dual
+
+Shannon pada Bagian II reprint hlm. 475–476 menunjukkan cara menyusun suatu fungsi Boolean dengan memisahkan dua kemungkinan satu variabel. Teknik ini dikenal sebagai ekspansi Shannon.
+
+Untuk fungsi $f(x,\mathbf z)$ dengan satu bit x dan gabungan variabel lain $\mathbf z$, definisikan dua fungsi:
+
+```math
+f_0(\mathbf z)=f(0,\mathbf z),\qquad
+f_1(\mathbf z)=f(1,\mathbf z).
+```
+
+Kita dapat menyusun f dalam bentuk jumlah hasil kali Boolean:
+
+```math
+f(x,\mathbf z)
+=(\neg x\land f_0(\mathbf z))\lor(x\land f_1(\mathbf z)).
+```
+
+Buktikan berdasarkan dua kemungkinan x.
+
+- Jika x=0, suku pertama menjadi $f_0$ dan suku kedua menjadi 0. Hasilnya $f_0$.
+- Jika x=1, suku pertama menjadi 0 dan suku kedua menjadi $f_1$. Hasilnya $f_1$.
+
+Jadi identitas berlaku untuk seluruh nilai x dan seluruh masukan lain yang sah.
+
+Bentuk dualnya adalah hasil kali jumlah Boolean:
+
+```math
+f(x,\mathbf z)
+=(x\lor f_0(\mathbf z))\land(\neg x\lor f_1(\mathbf z)).
+```
+
+Jika x=0, faktor pertama bernilai $f_0$ dan faktor kedua bernilai 1. Jika x=1, faktor pertama bernilai 1 dan faktor kedua bernilai $f_1$. Hasilnya sama dengan fungsi f di kedua kasus.
+
+Jumlah dan hasil kali di sini berarti OR dan AND, bukan operasi aritmetika biasa.
+
+Ekspansi dapat diulang terhadap variabel lain hingga tersisa nilai 0 atau 1. Bentuk pertama menghasilkan jumlah hasil kali (SOP, *sum of products*); bentuk dual menghasilkan hasil kali jumlah (POS, *product of sums*).
+
+Dalam konvensi konduksi yang kita gunakan di sini, kedua bentuk logis dapat dianalisis sebagai organisasi jalur ideal. Jika memakai kode hambatan Shannon, lakukan penukaran arti kode dan operasi seperti pada pembahasan sebelumnya.
+
+### Contoh sintesis dua bentuk
+
+Kita menginginkan fungsi yang memilih c ketika a=0, dan memilih b ketika a=1.
+
+```math
+f(0,b,c)=c,\qquad f(1,b,c)=b.
+```
+
+Gunakan ekspansi Shannon untuk variabel a:
+
+```math
+f(a,b,c)=(\neg a\land c)\lor(a\land b).
+```
+
+Gunakan bentuk dual:
+
+```math
+f(a,b,c)=(a\lor c)\land(\neg a\lor b).
+```
+
+Misalnya a=0, b=0, c=1. Bentuk pertama memberi 1 dari suku $\neg a\land c$. Bentuk dual memberi $(0\lor1)\land(1\lor0)=1$.
+
+Untuk a=1, b=0, c=1, kedua bentuk memberi 0.
+
+Bukti berdasarkan dua kemungkinan a sudah mencakup seluruh delapan kombinasi. Kita tidak boleh menyimpulkan bentuk mana yang terbaik secara fisik hanya karena keduanya identik secara logis.
+
 ### Kesetaraan dan batas model
 
 Shannon menganalisis bagaimana hubungan seri-paralel dapat ditulis dan dimanipulasi melalui aljabar logika. Makna matematis temuan ini sangat penting: suatu kebutuhan fungsi yang dinyatakan dalam simbol dapat menjadi dasar analisis dan sintesis mekanisme.
@@ -183,6 +249,28 @@ H(X)=-\sum_i p_i\log_2 p_i.
 Untuk peluang nol, kontribusinya didefinisikan nol sesuai limit $-p\log_2 p\to0$ ketika $p\to0$ melalui nilai positif.
 
 Istilah *entropy* berasal dari Yunani yang berkaitan dengan perubahan atau transformasi; diperkenalkan dalam termodinamika dan kemudian digunakan Shannon untuk besaran probabilistik. Hubungan kedua pengertian ini akan dibahas dengan asumsi fisik yang tepat, bukan dianggap identik secara otomatis.
+
+Satuan bit berasal dari singkatan *binary digit*. Shannon mengatribusikan istilah bit kepada John W. Tukey dalam Pendahuluan makalah 1948.
+
+### Mengapa memilih bentuk entropi tersebut?
+
+Pada §6 makalah 1948 Shannon mengusulkan tiga sifat dasar yang perlu dipenuhi ukuran ketidakpastian rata-rata.
+
+1. Ukuran berubah kontinu ketika peluang berubah.
+2. Jika semua n hasil sama mungkin, ukuran bertambah ketika n bertambah.
+3. Jika pilihan dipecah menjadi dua tahap, jumlah ketidakpastian harus dapat diuraikan menjadi ketidakpastian pilihan kelompok, ditambah rata-rata ketidakpastian pilihan di dalam kelompok.
+
+Sifat pertama cocok dengan fungsi $-p\log_2p$ karena kontribusinya memiliki limit nol pada p menuju nol dari kanan. Untuk sifat kedua, distribusi seragam menghasilkan:
+
+```math
+H(1/n,\ldots,1/n)
+=-n\frac1n\log_2\frac1n
+=\log_2n.
+```
+
+Logaritma tersebut meningkat ketika n bertambah.
+
+Sifat ketiga akan terlihat melalui aturan rantai pada bagian berikutnya. Shannon membuktikan bahwa syarat-syarat yang dirumuskannya menentukan bentuk entropi hingga pilihan konstanta/satuan yang positif. Kita belum membuktikan teorema karakterisasi lengkap itu di sini; kita akan memeriksa mengapa fungsi entropi memenuhi sifat pengelompokan.
 
 ### Dua bit tidak selalu membawa dua bit ketidakpastian
 
@@ -300,6 +388,35 @@ H(X,Y)=1+\frac12=\frac32.
 ```
 
 Kita memperoleh nilai yang sama dengan menghitung peluang gabungan langsung.
+
+### Ilustrasi pengelompokan Shannon
+
+Anggap empat hasil A, B, C, D sama mungkin. Sebelum memilih hasil tertentu, kita terlebih dahulu mengidentifikasi kelompoknya: kelompok pertama memuat A, B, C, sedangkan kelompok kedua memuat D saja.
+
+Peluang kelompok pertama $3/4$, kelompok kedua $1/4$. Jika kelompok pertama diketahui, tersisa tiga pilihan sama mungkin. Jika kelompok kedua diketahui, tidak ada lagi ketidakpastian.
+
+Misalkan X adalah hasil lengkap dan G adalah kelompoknya. Karena G ditentukan oleh X, $H(G\mid X)=0$. Terapkan aturan rantai yang baru saja dibuktikan.
+
+```math
+\begin{aligned}
+H(X)&=H(X,G)\\
+&=H(G)+H(X\mid G)\\
+&=h_2(1/4)+\frac34\log_2 3+\frac14\cdot0.
+\end{aligned}
+```
+
+Di sini $h_2(p)$ adalah entropi dua kemungkinan berpangkal peluang p dan $1-p$.
+
+Hitung komponen pertama:
+
+```math
+h_2(1/4)
+=2-\frac34\log_2 3.
+```
+
+Maka jumlah keduanya adalah 2 bit, tepat sama dengan $\log_2 4$ sebelum pengelompokan.
+
+Ini memperlihatkan bahwa pemecahan pilihan menjadi dua tahap tidak mengubah ukuran total apabila peluang yang benar dipertahankan. Ketidakpastian bersyarat harus dirata-ratakan menurut peluang kelompok, bukan sekadar dijumlahkan tanpa bobot.
 
 ### Informasi bersama
 
@@ -815,9 +932,9 @@ q_{\rm akhir}
 
 ## Rujukan dan batas cakupan
 
-- K9 Claude E. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938, Transactions of the AIEE 57, 713–723. [Naskah reprint](https://www.cs.virginia.edu/~evans/greatworks/shannon38.pdf), terutama Bagian II (reprint hlm. 472–473 dan lanjutan manipulasi aljabar). Konvensi hambatan dan konduksi dibedakan secara eksplisit. Tesis MIT lengkap belum dapat dibaca; tidak ada klaim cakupan seluruh tesis.
+- K9 Claude E. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938, Transactions of the AIEE 57, 713–723. [Naskah reprint](https://www.cs.virginia.edu/~evans/greatworks/shannon38.pdf), terutama Bagian II (reprint hlm. 472–476; definisi/postulat, dualitas, De Morgan, dan ekspansi sekitar satu variabel/ekspansi berulang). Konvensi hambatan dan konduksi dibedakan secara eksplisit. Tesis MIT lengkap belum dapat dibaca; tidak ada klaim cakupan seluruh tesis.
 - K4 Claude E. Shannon, *A Mathematical Theory of Communication*, Bell System Technical Journal 27 (1948). [Reprint terkoreksi](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=1), Pendahuluan, Part I §6, Part II §§11–13 terutama hlm. 19–22 reprint, ditinjau untuk entropi, hubungan bersyarat, informasi bersama, kanal simetris dan batas pengodean. Pembuktian penuh teorema pengodean tidak diajarkan di sini.
 - K12 John von Neumann, *Probabilistic Logics and the Synthesis of Reliable Organisms from Unreliable Components*, 1956. [Salinan teks primer](https://personalpages.manchester.ac.uk/staff/nikolaos.kyparissas/uploads/VonNeumann1956.pdf#page=1), terutama §§VII–VIII reprint hlm. 10–13, untuk model organ gagal independen dan pemilih mayoritas. Rumus di bab ini diturunkan kembali secara elementer; tidak mengklaim pembuktian seluruh konstruksi jaringan reliabel von Neumann.
-- K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press 2015, PDF diberikan pengguna, hlm. 227–229 dan 235–239, tentang pembedaan informasi Shannon, makna semantik dan komputasi.
+- K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press 2015, PDF diberikan pengguna, hlm. 225–229 dan 235–239, tentang pembedaan informasi Shannon, makna semantik dan komputasi. K17 Ch14 mengakui kontribusi dasar Andrea Scarantino melalui artikel bersama Piccinini–Scarantino (2011), *Information Processing, Computation, and Cognition*, Journal of Biological Physics 37(1), 1–38; artikel itu tidak ditinjau penuh secara terpisah di sini.
 
 Semua tabel sakelar, distribusi biner, contoh kesalahan berkorelasi dan latihan dikonstruksi baru. Kesetaraan Boolean tidak dijadikan bukti kesetaraan fisik. Transformasi tidak injektif tidak selalu mengurangi entropi untuk semua distribusi. Definisi kapasitas dan teorema pengodean dibatasi pada model yang dinyatakan.
