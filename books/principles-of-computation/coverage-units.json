@@ -1,0 +1,39 @@
+{
+  "version": "PCO-draft1",
+  "status": "provisional",
+  "units": [
+    {
+      "id": "PCO01.01",
+      "heading": "PCO01.01 — Masalah, fungsi, dan komputasi",
+      "source_pages": [
+        "K1 §§1–2, hlm. 231–233",
+        "K2 hlm. 391–393"
+      ]
+    },
+    {
+      "id": "PCO01.02",
+      "heading": "PCO01.02 — Algoritma, jejak eksekusi, dan keadaan",
+      "source_pages": [
+        "K1 §§1–2, hlm. 231–233",
+        "K2 §2, hlm. 392–393"
+      ]
+    },
+    {
+      "id": "PCO01.03",
+      "heading": "PCO01.03 — Representasi dan implementasi fisik",
+      "source_pages": [
+        "K2 §2, hlm. 392–393 dan hlm. 398–399",
+        "K3 §1, hlm. 34–35"
+      ]
+    },
+    {
+      "id": "PCO01.04",
+      "heading": "PCO01.04 — Apakah semua mekanisme komputasi disebut komputer?",
+      "source_pages": [
+        "K3 hlm. 32–40",
+        "K2 hlm. 400",
+        "K1 §6 pembuka hlm. 241–242"
+      ]
+    }
+  ]
+}

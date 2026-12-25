@@ -5,7 +5,7 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 site = root / "site"
-domains = ("basic-math", "precalculus", "calculus-1", "linear-algebra", "calculus-2")
+domains = ("basic-math", "precalculus", "calculus-1", "linear-algebra", "calculus-2", "principles-of-computation")
 assert (site / "index.html").is_file(), "Missing home page"
 for slug in domains:
     domain = site / slug / "index.html"
@@ -158,3 +158,15 @@ for marker in ('942/942','255/255','148/148','147/147','245/245'):
 for href in ('basic-math/coverage/','precalculus/coverage/','calculus-1/coverage/','linear-algebra/coverage/','calculus-2/coverage/','calculus-2/ch24-01e-final-mastery/'):
     assert f'href="{href}"' in home, f'Missing final home link: {href}'
 assert (site / 'calculus-2/ch24-01e-final-mastery/index.html').is_file(), 'Missing final mastery chapter'
+
+# Computing pages extend the book after the mathematics baseline.
+pco = root / 'books/principles-of-computation'
+assert (site / 'principles-of-computation/coverage/index.html').is_file()
+assert 'href="principles-of-computation/"' in home
+assert 'href="principles-of-computation/coverage/"' in home
+for chapter in pco.glob('ch*.md'):
+    heading = chapter.read_text(encoding='utf-8').splitlines()[0][2:]
+    assert book.index('## Calculus II') < book.index('## Principles of Computation') < book.index('### '+heading)
+    assert (site / 'principles-of-computation' / chapter.stem / 'index.html').is_file()
+for asset in (pco / 'assets').glob('*.svg'):
+    assert (site / 'principles-of-computation/assets' / asset.name).is_file()

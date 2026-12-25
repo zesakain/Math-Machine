@@ -1,4 +1,4 @@
-"""Assemble the monolithic book and prepare the five-domain MkDocs site."""
+"""Assemble the monolithic book and prepare the active-domain MkDocs site."""
 from __future__ import annotations
 
 import argparse
@@ -18,6 +18,7 @@ DOMAINS = (
     ("calculus-1", "Calculus I"),
     ("linear-algebra", "Linear Algebra"),
     ("calculus-2", "Calculus II"),
+    ("principles-of-computation", "Principles of Computation"),
 )
 SLOTS = {
     "ch00-02-arithmetic.md": "Bab 0.2 — Perkalian, pembagian, faktor dan bilangan prima",
@@ -110,10 +111,10 @@ def normalize_headings(text: str, slug: str, name: str, depth: int = 2) -> str:
 
 def make_book() -> str:
     parts = [
-        "# Math-Machine — Naskah matematika monolitik",
-        "*Naskah dalam pengembangan. Lima domain matematika; komputasi ditunda.*",
+        "# Math-Machine — Naskah matematika dan komputasi monolitik",
+        "*Lima domain matematika selesai sesuai cakupan. Fase komputasi dimulai dari Principles of Computation.*",
         "[Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)",
-        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II. "
+        "Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation. "
         "Bagian yang belum ditulis diberi status yang eksplisit."
     ]
     for slug, label in DOMAINS:
@@ -200,6 +201,10 @@ def prepare_site(book: str) -> None:
             coverage = "books/calculus-2/COVERAGE.md"
             targets[coverage] = "calculus-2/coverage.md"
             items.insert(1, {"Audit unit Calculus II": targets[coverage]})
+        if slug == "principles-of-computation":
+            coverage = "books/principles-of-computation/COVERAGE.md"
+            targets[coverage] = "principles-of-computation/coverage.md"
+            items.insert(1, {"Audit unit Principles of Computation": targets[coverage]})
         if slug == "basic-math":
             coverage = "books/basic-math/COVERAGE.md"
             targets[coverage] = "basic-math/coverage.md"
@@ -250,7 +255,7 @@ def main() -> None:
     elif read("BOOK.md") != book:
         raise SystemExit("BOOK.md is out of sync; run python tools/prepare_site.py --write-book")
     prepare_site(book)
-    print(f"Prepared {len(DOMAINS)} math domains and monolithic book.")
+    print(f"Prepared {len(DOMAINS)} domains and monolithic book.")
 
 
 if __name__ == "__main__":

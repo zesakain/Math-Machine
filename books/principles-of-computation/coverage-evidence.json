@@ -1,0 +1,55 @@
+{
+  "PCO01.01": {
+    "source_pages": [
+      "K1 §§1–2, hlm. 231–233",
+      "K2 hlm. 391–393"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-01-computation.md",
+        "heading": "PCO01.01 — Masalah, fungsi, dan komputasi"
+      }
+    ],
+    "audit": "Fungsi dan implementasi dibedakan; dua prosedur ekuivalen dengan batas domain dan noncontoh; latihan 1–5,13,23 dan evaluasi 1–2."
+  },
+  "PCO01.02": {
+    "source_pages": [
+      "K1 §§1–2, hlm. 231–233",
+      "K2 §2, hlm. 392–393"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-01-computation.md",
+        "heading": "PCO01.02 — Algoritma, jejak eksekusi, dan keadaan"
+      }
+    ],
+    "audit": "Terminasi dalam masalah total, model deterministik berhingga, tabel lengkap, jejak dan keadaan tersembunyi; latihan 6–10 dan 24, evaluasi 3–4; jejak diperiksa independen."
+  },
+  "PCO01.03": {
+    "source_pages": [
+      "K2 §2, hlm. 392–393 dan hlm. 398–399",
+      "K3 §1, hlm. 34–35"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-01-computation.md",
+        "heading": "PCO01.03 — Representasi dan implementasi fisik"
+      }
+    ],
+    "audit": "Kode injektif, komutasi transisi, domain fisik, uji alternatif, bukti induksi; contoh roda/lampu dan kegagalan; latihan 11–19 dan evaluasi 5–8. Ilustrasi orisinal."
+  },
+  "PCO01.04": {
+    "source_pages": [
+      "K3 hlm. 32–40",
+      "K2 hlm. 400",
+      "K1 §6 pembuka hlm. 241–242"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-01-computation.md",
+        "heading": "PCO01.04 — Apakah semua mekanisme komputasi disebut komputer?"
+      }
+    ],
+    "audit": "Membedakan alat bantu, mekanisme khusus, perangkat terprogram dan universal ideal; model terbatas versus bahan fisik, posisi filosofis tidak disamakan. Latihan 20–22 serta evaluasi 9–10; bukti universalitas disimpan bab lanjut."
+  }
+}

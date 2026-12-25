@@ -1,8 +1,8 @@
-# Kurikulum Matematika Math-Machine
+# Kurikulum Math-Machine
 
 ## Tujuan fase aktif
 
-Menguasai lima domain matematika secara berurutan sebelum kembali ke komputasi. Seluruh materi adalah satu naskah terintegrasi dengan batas domain yang jelas; setiap domain dapat dibaca melalui navigasi sendiri. Komputasi, C/C++, compiler, LLVM, graphics dan Vulkan **ditunda**.
+Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation sedang ditulis. Domain komputasi sesudahnya menunggu prasyarat.
 
 | Urutan | Domain | Batas materi |
 |---|---|---|
@@ -44,6 +44,20 @@ Seluruh naskah yang direncanakan telah memiliki bukti menurut lima peta cakupan 
 
 Basic Math mencakup seluruh High School Geometry Lang–Murrow (55 seksi). Calculus II mencakup pendalaman analisis dan seluruh jembatan kalkulus Korman yang dipetakan, termasuk kalkulus multivariabel, geometri permukaan, fungsi kompleks dan sistem ODE. [Gerbang akhir Calculus II: 96 soal dan empat tantangan dengan solusi](books/calculus-2/ch24-01e-final-mastery.md) melengkapi evaluasi domain sebelumnya. [Buku utuh](BOOK.md) tetap disusun dari bagian canonical.
 
-Kelengkapan naskah tidak berarti pembaca sudah lulus, dan pemeriksaan otomatis tidak menjamin setiap interpretasi matematis sempurna. Remediasi dimulai dari hasil evaluasi tiap domain. Komputasi tetap ditunda sampai pemilik memutuskan fase berikutnya.
+Kelengkapan naskah tidak berarti pembaca sudah lulus, dan pemeriksaan otomatis tidak menjamin setiap interpretasi matematis sempurna. Remediasi dimulai dari hasil evaluasi tiap domain. Pemilik telah memutuskan fase berikutnya pada 25 Desember: Principles of Computation.
 
-[Rencana komputasi sebelumnya disimpan untuk fase berikutnya](roadmap/COMPUTING-DEFERRED.md). Arsip itu bukan urutan aktif.
+## Fase komputasi — urutan baru
+
+| Urutan | Domain | Status |
+|---|---|---|
+| 6 | [Principles of Computation](books/principles-of-computation/README.md) | Aktif: konsep komputasi, implementasi fisik, model formal, batas |
+| 7 | Representation of Information & Discrete Mathematics | Rencana: encoding bilangan/simbol/data, logika dan struktur diskret lanjutan |
+| 8 | From Transistor to Computer Architecture | Rencana: CMOS, gate, rangkaian, memori, CPU, ISA dan abstraksi perangkat keras |
+| 9 | C Basic → Systems Programming | Rencana: object representation, pointer, algoritma, memory, OS/ABI |
+| 10 | Compiler Theory & Engineering | Rencana: parsing, semantik, IR/SSA, analisis, code generation, LLVM |
+| 11 | Programming Language Design | Rencana: semantics, VM, type systems, desain dan implementasi bahasa |
+| 12 | C++ Basic → Wizard | Rencana: modern C++, lifetime, templates, concurrency, performance |
+| 13 | Graphics Engineering & Vulkan | Rencana: rendering, GPU, shader, sinkronisasi, PBR dan optimasi |
+| 14 | Mesa / Vulkan Driver Engineering | Rencana: loader, runtime, NIR, RADV/ACO, NVK/ANV dan DRM |
+
+Referensi akademik dan implementasi primer tercatat di register. Jangan mengklaim sumber penuh dibaca jika hanya judul, abstrak, atau sebagian halaman yang tersedia. Materi komputasi baru tidak masuk hitungan 942 unit matematika. [Rencana komputasi sebelum 25 Desember](roadmap/COMPUTING-DEFERRED.md) tersimpan sebagai arsip, bukan urutan aktif.

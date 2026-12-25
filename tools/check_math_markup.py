@@ -102,7 +102,7 @@ class ArticleParser(HTMLParser):
 
 
 def pages():
-    for domain in ("basic-math", "precalculus", "calculus-1", "linear-algebra", "calculus-2"):
+    for domain in ("basic-math", "precalculus", "calculus-1", "linear-algebra", "calculus-2", "principles-of-computation"):
         for chapter in sorted((ROOT / "books" / domain).rglob("ch*.md")):
             rel = chapter.relative_to(ROOT / "books")
             yield chapter, ROOT / "site" / rel.parent / rel.stem / "index.html"

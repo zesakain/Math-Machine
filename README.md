@@ -1,6 +1,6 @@
 # Math-Machine
 
-Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada lima domain matematika. Komputasi ditunda.
+Seri buku matematika dan komputasi monolitik orisinal berbahasa Indonesia. Lima domain matematika lengkap sesuai peta cakupannya; fase komputasi dimulai dari Principles of Computation.
 
 **[Baca situs Math-Machine](https://zesakain.github.io/Math-Machine/)**
 
@@ -9,6 +9,7 @@ Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada
 - [Calculus I](https://zesakain.github.io/Math-Machine/calculus-1/)
 - [Linear Algebra](https://zesakain.github.io/Math-Machine/linear-algebra/)
 - [Calculus II](https://zesakain.github.io/Math-Machine/calculus-2/)
+- [Principles of Computation](https://zesakain.github.io/Math-Machine/principles-of-computation/) (sedang ditulis)
 
 [Naskah monolitik](BOOK.md) · [Kurikulum](CURRICULUM.md) · [Kredit akademik](REFERENCES.md)
 
@@ -21,7 +22,9 @@ Seri buku matematika monolitik orisinal berbahasa Indonesia. Saat ini fokus pada
 - [Ledger dan audit](books/basic-math/COVERAGE.md) — halaman sumber, bagian naskah, metode, bukti, latihan dan pemeriksaan.
 - [Audit kualitas](QUALITY-AUDIT.md) — perbaikan keterbacaan, integritas rumus dan pengujian render.
 
-**Precalculus: naskah PC-v1 selesai, 148/148 unit dengan bukti.** [PC 1.1 A — Relasi, fungsi, domain, kodomain dan citra](books/precalculus/ch01-01a-functions.md), hingga [PC 1.1 F — Evaluasi integratif](books/precalculus/ch01-01f-mastery.md). Cakupan [PC-v1](books/precalculus/COVERAGE.md): 148/148 unit, PC1–PC11 selesai; [gerbang akhir lintas 11 bab dan pembahasan](books/precalculus/ch11-01d-final-mastery.md) tersedia. Peta sumber dan batas materi tersedia di [Precalculus](books/precalculus/README.md). **Calculus I: naskah CI-v1 selesai, 147/147 unit dengan bukti dalam 11 bab.** [Peta cakupan CI-v1](books/calculus-1/COVERAGE.md), [audit validitas](books/calculus-1/ch11-01c-validity-audit.md), dan [gerbang akhir lintas bab](books/calculus-1/ch11-01d-final-mastery.md). **Linear Algebra: LA-v1 selesai, 147/147 unit dalam 13 bab.** [Peta cakupan](books/linear-algebra/COVERAGE.md), [audit validitas](books/linear-algebra/ch13-01b-validity-audit.md), dan [gerbang akhir 52+4 soal](books/linear-algebra/ch13-01c-final-mastery.md), berdasarkan Korman sumber pengguna serta manuskrip resmi penulis untuk halaman yang hilang. **Calculus II: CII-v1 selesai, 245/245 unit dalam 24 bab.** [Peta cakupan](books/calculus-2/COVERAGE.md), [audit hipotesis dan remedi](books/calculus-2/ch24-01d-validity-audit.md), dan [evaluasi akhir 96+4 soal dengan solusi](books/calculus-2/ch24-01e-final-mastery.md). Meliputi integrasi lanjut, analisis real/kompleks, kalkulus multivariabel dan geometri permukaan serta sistem diferensial linear. **Kelima domain: 942/942 entri/unit dengan bukti naskah.** Materi komputasi tetap ditunda; kelengkapan naskah tidak otomatis berarti kelulusan pembaca.
+**Precalculus: naskah PC-v1 selesai, 148/148 unit dengan bukti.** [PC 1.1 A — Relasi, fungsi, domain, kodomain dan citra](books/precalculus/ch01-01a-functions.md), hingga [PC 1.1 F — Evaluasi integratif](books/precalculus/ch01-01f-mastery.md). Cakupan [PC-v1](books/precalculus/COVERAGE.md): 148/148 unit, PC1–PC11 selesai; [gerbang akhir lintas 11 bab dan pembahasan](books/precalculus/ch11-01d-final-mastery.md) tersedia. Peta sumber dan batas materi tersedia di [Precalculus](books/precalculus/README.md). **Calculus I: naskah CI-v1 selesai, 147/147 unit dengan bukti dalam 11 bab.** [Peta cakupan CI-v1](books/calculus-1/COVERAGE.md), [audit validitas](books/calculus-1/ch11-01c-validity-audit.md), dan [gerbang akhir lintas bab](books/calculus-1/ch11-01d-final-mastery.md). **Linear Algebra: LA-v1 selesai, 147/147 unit dalam 13 bab.** [Peta cakupan](books/linear-algebra/COVERAGE.md), [audit validitas](books/linear-algebra/ch13-01b-validity-audit.md), dan [gerbang akhir 52+4 soal](books/linear-algebra/ch13-01c-final-mastery.md), berdasarkan Korman sumber pengguna serta manuskrip resmi penulis untuk halaman yang hilang. **Calculus II: CII-v1 selesai, 245/245 unit dalam 24 bab.** [Peta cakupan](books/calculus-2/COVERAGE.md), [audit hipotesis dan remedi](books/calculus-2/ch24-01d-validity-audit.md), dan [evaluasi akhir 96+4 soal dengan solusi](books/calculus-2/ch24-01e-final-mastery.md). Meliputi integrasi lanjut, analisis real/kompleks, kalkulus multivariabel dan geometri permukaan serta sistem diferensial linear. **Kelima domain: 942/942 entri/unit dengan bukti naskah.** Kelengkapan naskah tidak otomatis berarti kelulusan pembaca.
+
+**Principles of Computation mulai ditulis pada 25 Desember.** [Bab 1.1](books/principles-of-computation/ch01-01-computation.md) dan [peta cakupan](books/principles-of-computation/COVERAGE.md) tersedia; empat unit terbit, penyebut domain final belum dibekukan. Lima ledger matematika tetap tidak berubah.
 
 ## Membangun situs
 
