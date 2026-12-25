@@ -1,4 +1,4 @@
-# 1.1 A. Kuadratur numerik: dari taksiran menuju jaminan galat
+# Bab 1.1 A — Kuadratur numerik: dari taksiran menuju jaminan galat
 
 Integral tertentu sudah dipelajari dalam Kalkulus I. Sekarang kita menghadapi masalah yang berbeda: bagaimana menghitung nilainya apabila antiturunannya tidak diketahui, atau apabila kita hanya memiliki tabel pengukuran?
 

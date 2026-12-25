@@ -1,4 +1,4 @@
-# CII 18.1 C — Evaluasi permukaan, dua bentuk fundamental dan kelengkungan
+# Bab 18.1 C — Evaluasi permukaan, dua bentuk fundamental dan kelengkungan
 
 Sebuah permukaan di ruang dapat dilihat melalui peta koordinat dua variabel. Metrik pada bidang tangent, luas permukaan dan kelengkungan normal tergantung pada turunan peta tersebut. Kita memakai Linear Algebra untuk mengolah bentuk bilinear, tetapi tetap harus memperhatikan regularitas chart serta tanda normal.
 

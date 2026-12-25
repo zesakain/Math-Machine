@@ -1,4 +1,4 @@
-# 6.1 A. Integral tak wajar — memberi makna pada batas yang tidak biasa
+# Bab 6.1 A — Integral tak wajar — memberi makna pada batas yang tidak biasa
 
 Dalam Kalkulus I, integral Riemann diperkenalkan pada selang tertutup dan terbatas, dengan fungsi yang terbatas dan Riemann-integrabel. Sekarang kita memperluas gagasan tersebut melalui limit.
 

@@ -1,4 +1,4 @@
-# CII 13.1 C — Evaluasi deret pangkat dan representasi analitik
+# Bab 13.1 C — Evaluasi deret pangkat dan representasi analitik
 
 Deret pangkat dapat dipandang sebagai polinomial takhingga hanya setelah memahami konvergensi. Untuk menggunakan derivative, integral, perkalian atau perluasan titik pusat, kita harus tahu di mana operasi sah.
 

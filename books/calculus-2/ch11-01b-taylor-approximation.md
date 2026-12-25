@@ -1,4 +1,4 @@
-# 11.1 B. Menggunakan polinom Taylor dengan kendali galat
+# Bab 11.1 B — Menggunakan polinom Taylor dengan kendali galat
 
 Polinom Taylor bukan hanya daftar koefisien turunan. Kita dapat membangun polinom yang mendekati fungsi tertentu, melakukan operasi aljabar pada pendekatan tersebut, memperkirakan angka dan akar persamaan, serta menentukan kapan seluruh deret Taylor benar-benar mewakili fungsi.
 

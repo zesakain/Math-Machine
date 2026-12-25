@@ -1,4 +1,4 @@
-# 9.1 A. Barisan, subbarisan, dan kelengkapan bilangan real
+# Bab 9.1 A — Barisan, subbarisan, dan kelengkapan bilangan real
 
 Kita akan mempelajari suatu proses yang dapat diteruskan tanpa batas. Bukan berarti ada suku bernomor tak hingga; setiap suku selalu mempunyai indeks bilangan asli. Pertanyaannya ialah apakah suku-suku pada indeks yang makin besar akhirnya semakin dekat dengan suatu bilangan tertentu.
 

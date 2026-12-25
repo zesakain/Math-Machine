@@ -1,4 +1,4 @@
-# CII 17.1 C — Evaluasi integral berganda dan perubahan koordinat
+# Bab 17.1 C — Evaluasi integral berganda dan perubahan koordinat
 
 Integral berganda menambah dimensi akumulasi. Urutan integral, batas region, dan faktor Jacobian adalah bagian dari model, bukan hiasan notasi. Pada perubahan variabel, luas/volume diukur memakai nilai absolut determinant yang sesuai.
 

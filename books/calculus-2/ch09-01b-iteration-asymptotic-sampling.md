@@ -1,4 +1,4 @@
-# CII 9.1 B — Limit atas, iterasi, skala pertumbuhan dan sampling
+# Bab 9.1 B — Limit atas, iterasi, skala pertumbuhan dan pengambilan sampel
 
 Sekarang kita mempunyai definisi limit barisan dan kriteria Cauchy. Kita akan menangani barisan yang tidak memiliki satu limit, membangun iterasi yang benar-benar converge, membandingkan pertumbuhan, dan melihat mengapa pengambilan sampel dapat menghasilkan integral.
 

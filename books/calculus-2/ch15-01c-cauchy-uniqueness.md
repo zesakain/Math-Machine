@@ -1,4 +1,4 @@
-# 15.1 C. Konstruksi Cauchy, desimal, dan keunikan sistem real
+# Bab 15.1 C — Konstruksi Cauchy, desimal, dan keunikan sistem real
 
 Pada bagian sebelumnya kita membangun bilangan menggunakan potongan Dedekind. Sekarang kita akan membangun sistem yang sama melalui pendekatan yang berbeda: barisan rasional yang Cauchy, lalu representasi desimal.
 

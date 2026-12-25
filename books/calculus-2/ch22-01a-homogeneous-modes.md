@@ -1,4 +1,4 @@
-# Sistem linear homogen: mode, kestabilan dan matriks solusi
+# Bab 22.1 A — Sistem linear homogen: mode, kestabilan dan matriks solusi
 
 Persamaan diferensial skalar mengatur perubahan satu fungsi. Untuk beberapa besaran yang saling bergantung, kita menulis sistem persamaan dalam bentuk matriks.
 

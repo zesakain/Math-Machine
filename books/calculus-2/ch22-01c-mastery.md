@@ -1,4 +1,4 @@
-# CII 22.1 C — Evaluasi sistem diferensial linear homogen
+# Bab 22.1 C — Evaluasi sistem diferensial linear homogen
 
 Sistem linear homogen dengan matriks konstan mengubah persoalan turunan menjadi operasi pada ruang vektor. Namun hubungan ini baru sah setelah eksponensial matriks didefinisikan melalui deret yang konvergen, dibuktikan dapat diturunkan, dan dipakai membangun solusi untuk data awal.
 

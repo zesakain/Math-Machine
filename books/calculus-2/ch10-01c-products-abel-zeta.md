@@ -1,4 +1,4 @@
-# Penjumlahan Abel, produk deret dan produk Euler
+# Bab 10.1 C — Penjumlahan Abel, produk deret dan produk Euler
 
 Kita telah memiliki berbagai uji untuk deret tak hingga. Sekarang kita mempelajari operasi yang lebih halus: mengalikan dua deret, mengubah urutan penjumlahan, memberikan bobot pada deret, dan mengalikan tak hingga banyak faktor.
 

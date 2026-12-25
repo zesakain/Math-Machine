@@ -1,4 +1,4 @@
-# CII 15.1 D — Evaluasi field dan konstruksi bilangan real
+# Bab 15.1 D — Evaluasi lapangan dan konstruksi bilangan real
 
 Kita telah menggunakan bilangan real sejak Basic Math. Pada domain akhir ini, kita melihat mengapa beberapa sifat real merupakan struktur, bukan sekadar daftar bilangan. Fokus evaluasi adalah membuktikan bahwa operasi terdefinisi dengan baik, menguji kelengkapan, dan memahami arti keunikan up to ordered isomorphism.
 

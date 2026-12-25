@@ -1,4 +1,4 @@
-# CII 6.1 D — Evaluasi integral tak wajar dan integral khusus
+# Bab 6.1 D — Evaluasi integral tak wajar dan integral khusus
 
 Pada integral tentu biasa, FTC memberikan cara hitung. Pada integral tak wajar, kita harus terlebih dahulu memeriksa limit pada titik yang hilang atau batas takhingga. Antiturunan yang benar tidak cukup untuk menyatakan integral konvergen.
 

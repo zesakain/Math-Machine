@@ -1,4 +1,4 @@
-# Konvergensi seragam, pendekatan bertangga dan kurva tak mulus
+# Bab 12.1 B — Konvergensi seragam, pendekatan bertangga dan kurva tak mulus
 
 Limit titik demi titik memberi tahu kita perilaku fungsi pada setiap titik secara terpisah. Limit seragam memberi kontrol untuk seluruh domain sekaligus. Setelah mempelajari kriteria dasarnya, kita akan melihat kapan kontrol ini diperoleh secara otomatis, bagaimana ia membangun konsep integral, dan mengapa ia belum menjamin panjang kurva ataupun turunan.
 

@@ -1,4 +1,4 @@
-# CII 1.1 B — Gerbang kesiapan dan evaluasi kuadratur
+# Bab 1.1 B — Gerbang kesiapan dan evaluasi kuadratur
 
 Calculus II tidak dimulai dengan menghafal lebih banyak antiturunan. Kita perlu dapat memperkirakan hasil integral, menyatakan batas galat dan menentukan kapan sebuah rumus tidak sah. Evaluasi ini juga membantu Anda menemukan bagian Calculus I yang perlu diulang tanpa mengulang seluruh buku.
 

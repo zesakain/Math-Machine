@@ -1,4 +1,4 @@
-# 13.1 A. Deret pangkat real — radius, operasi, dan analitik
+# Bab 13.1 A — Deret pangkat real — radius, operasi, dan analitik
 
 Deret pangkat menghubungkan dua objek yang telah kita pelajari: polinom dan deret bilangan. Sebuah deret pangkat dapat menghasilkan fungsi yang memiliki turunan dari semua orde pada suatu interval. Tetapi sebelum melakukan operasi terhadap deret itu, kita harus mengetahui di mana deret konvergen dan mengapa operasi tersebut sah.
 

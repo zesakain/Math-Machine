@@ -1,4 +1,4 @@
-# Bukti irasionalitas dan transendensi
+# Bab 14.1 A — Bukti irasionalitas dan transendensi
 
 Kalkulus tidak hanya membantu menghitung luas atau laju perubahan. Dengan menggabungkan integral, polinomial, dan aritmetika bilangan bulat, kita dapat membuktikan sifat mendasar beberapa konstanta matematika.
 

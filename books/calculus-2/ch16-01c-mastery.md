@@ -1,4 +1,4 @@
-# CII 16.1 C — Evaluasi kalkulus multivariabel, Jacobian dan optimisasi
+# Bab 16.1 C — Evaluasi kalkulus multivariabel, Jacobian dan optimisasi
 
 Dalam satu variabel, derivative adalah bilangan. Untuk fungsi dari ruang berdimensi lebih tinggi, derivative adalah pemetaan linear yang mendekati perubahan fungsi. Sekumpulan partial derivatives tidak otomatis memberikan derivative total; karena itu semua perhitungan Jacobian harus disertai perhatian terhadap domain dan regularitas.
 

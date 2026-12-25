@@ -1,4 +1,4 @@
-# Substitusi trigonometri dan hiperbolik
+# Bab 4.1 B — Substitusi trigonometri dan hiperbolik
 
 Kita sudah mengintegralkan pangkat fungsi trigonometri. Sekarang kita akan memanfaatkan identitas fungsi tersebut untuk mengubah bentuk akar yang sulit.
 

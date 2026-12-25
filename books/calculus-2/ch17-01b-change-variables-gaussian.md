@@ -1,4 +1,4 @@
-# Perubahan koordinat, integral Gaussian dan pusat massa ruang
+# Bab 17.1 B — Perubahan koordinat, integral Gaussian dan pusat massa ruang
 
 Integral banyak variabel memberi kita cara menjumlahkan besaran yang tersebar pada bidang atau ruang. Namun batas daerah dan bentuk fungsi kadang menjadi rumit dalam koordinat Kartesian.
 

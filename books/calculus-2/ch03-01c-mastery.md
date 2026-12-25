@@ -1,4 +1,4 @@
-# CII 3.1 C — Evaluasi integrasi parsial dan pembatalan osilasi
+# Bab 3.1 C — Evaluasi integrasi parsial dan pembatalan osilasi
 
 Integrasi parsial memindahkan turunan dari satu faktor ke faktor lain. Ia berguna jika pemindahan itu membuat masalah lebih sederhana atau menghasilkan identitas yang dapat diselesaikan. Tidak berarti pilihan pertama selalu berhasil.
 

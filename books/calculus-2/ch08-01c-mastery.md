@@ -1,4 +1,4 @@
-# CII 8.1 C — Evaluasi panjang kurva, kelengkungan dan orbit
+# Bab 8.1 C — Evaluasi panjang kurva, kelengkungan dan orbit
 
 Kurva bukan sekadar gambar grafik fungsi. Parameter dapat menggambarkan lintasan yang melewati titik lebih dari sekali; panjang adalah akumulasi speed, sedangkan kelengkungan mengukur perubahan arah tangent terhadap panjang lintasan. Dalam orbit, luas sapuan dan momentum sudut menautkan kalkulus dengan geometri.
 

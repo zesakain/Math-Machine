@@ -1,4 +1,4 @@
-# CII 20.1 C — Evaluasi deret kompleks, cabang fungsi, dan asimtotik
+# Bab 20.1 C — Evaluasi deret kompleks, cabang fungsi, dan asimtotik
 
 Di bidang kompleks, disk konvergensi menggantikan interval terbuka deret pangkat real. Fungsi logaritma membutuhkan pemilihan cabang, sedangkan deret pangkat yang konvergen dapat dijumlahkan dan diturunkan dengan kontrol seragam pada setiap disk kompak di interior. Bagian terakhir mempertemukan deret dengan aproksimasi jumlah berhingga melalui bilangan Bernoulli dan rumus Stirling.
 

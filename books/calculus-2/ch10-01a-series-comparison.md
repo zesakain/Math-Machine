@@ -1,4 +1,4 @@
-# 10.1 A. Deret numerik — dari jumlah hingga menuju uji perbandingan
+# Bab 10.1 A — Deret numerik — dari jumlah hingga menuju uji perbandingan
 
 Pada bab barisan, kita belajar kapan suku-suku $a_n$ menuju suatu nilai. Sekarang pertanyaannya berbeda: kapan jumlah suku-suku tersebut mempunyai batas berhingga?
 

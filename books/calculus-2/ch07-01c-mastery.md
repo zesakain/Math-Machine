@@ -1,4 +1,4 @@
-# CII 7.1 C — Evaluasi aplikasi integral geometris
+# Bab 7.1 C — Evaluasi aplikasi integral geometris
 
 Satu gambar dapat menghasilkan beberapa integral yang berbeda: luas di bidang, volume dalam ruang, luas permukaan, kerja, dan momen. Pilihan irisan atau koordinat harus sesuai dengan besaran yang dicari.
 

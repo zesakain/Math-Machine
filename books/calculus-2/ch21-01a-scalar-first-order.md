@@ -1,4 +1,4 @@
-# Persamaan diferensial orde pertama
+# Bab 21.1 A — Persamaan diferensial orde pertama
 
 Dalam kalkulus sebelumnya, kita sering diberi fungsi lalu mencari turunannya. Persamaan diferensial membalik persoalan itu: hubungan antara fungsi dan turunannya diketahui, tetapi fungsi yang memenuhinya perlu ditentukan.
 

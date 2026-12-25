@@ -1,4 +1,4 @@
-# Teorema fundamental aljabar dan turunan kompleks
+# Bab 19.1 B — Teorema fundamental aljabar dan turunan kompleks
 
 Bilangan kompleks memberi cara menyelesaikan persamaan yang tidak selalu mempunyai solusi real. Tetapi mengapa semua polinomial kompleks berderajat positif memiliki akar?
 

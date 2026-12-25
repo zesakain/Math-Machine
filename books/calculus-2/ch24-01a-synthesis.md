@@ -1,4 +1,4 @@
-# CII 24.1 A — Sintesis Calculus II: memilih metode dan membuktikan keberlakuan
+# Bab 24.1 A — Sintesis Calculus II: memilih metode dan membuktikan keberlakuan
 
 Setelah melalui seluruh domain matematika, kita dapat membaca sebuah masalah dari lebih dari satu sudut. Satu integral dapat diselesaikan dengan substitusi atau simetri. Satu fungsi dapat dipelajari lewat turunan, deret pangkat, atau persamaan diferensial. Persoalannya bukan memilih metode yang paling terlihat canggih, melainkan metode yang sah dan menjawab pertanyaan dengan jelas.
 

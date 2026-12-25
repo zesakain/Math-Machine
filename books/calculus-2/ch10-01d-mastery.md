@@ -1,4 +1,4 @@
-# CII 10.1 D — Evaluasi deret numerik
+# Bab 10.1 D — Evaluasi deret numerik
 
 Ketika menghadapi deret, pertanyaan pertama bukan selalu “berapa jumlahnya?” Pertanyaan pertama adalah apakah jumlah parsial mempunyai limit real. Setelah mengetahui konvergensi, kita dapat memilih teknik pembuktian dan menilai sisa atau operasi yang sah.
 

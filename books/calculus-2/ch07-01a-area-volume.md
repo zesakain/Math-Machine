@@ -1,4 +1,4 @@
-# 7.1 A. Integral sebagai pengukuran luas dan volume
+# Bab 7.1 A — Integral sebagai pengukuran luas dan volume
 
 Integral tentu bukan hanya cara menghitung luas di bawah grafik. Kita dapat mengukur daerah di antara beberapa kurva, daerah yang lebih mudah ditulis dalam koordinat polar, serta benda ruang yang mempunyai penampang berubah-ubah.
 

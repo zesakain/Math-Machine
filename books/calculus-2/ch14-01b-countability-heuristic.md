@@ -1,4 +1,4 @@
-# 14.1 B. Tak terhitung, transendensi dan batas penalaran asimtotik
+# Bab 14.1 B — Tak terhitung, transendensi dan batas penalaran asimtotik
 
 Kalkulus membantu kita bukan hanya menghitung fungsi, tetapi juga membuktikan pernyataan tentang banyaknya bilangan dan titik khusus suatu fungsi. Dalam bagian ini kita menggunakan pengurutan, limit, Teorema Nilai Rata-Rata, dan integral untuk mempelajari beberapa hasil yang menghubungkan analisis dan teori bilangan.
 

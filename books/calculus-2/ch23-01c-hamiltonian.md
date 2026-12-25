@@ -1,4 +1,4 @@
-# CII 23.1 C — Sistem Hamiltonian dan struktur simplektik
+# Bab 23.1 C — Sistem Hamiltonian dan struktur simplektik
 
 Sistem diferensial dapat memiliki struktur yang lebih kuat daripada sekadar linearitas. Dalam sistem Hamiltonian, gradien sebuah fungsi energi digabung dengan matriks skew-symmetric tertentu. Pada kasus otonom, energi dipertahankan. Untuk sistem linear, struktur lain dapat dibuktikan secara langsung: aliran mempertahankan bentuk bilinear simplektik.
 

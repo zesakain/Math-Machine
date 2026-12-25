@@ -1,4 +1,4 @@
-# CII 24.1 D — Audit validitas: hipotesis, bukti, batas dan remedi
+# Bab 24.1 D — Audit validitas: hipotesis, bukti, batas dan remedi
 
 Sebuah pernyataan matematika tidak menjadi benar hanya karena terlihat mirip dengan rumus pada buku, atau karena cocok pada satu contoh. Kita menutup Calculus II dengan memeriksa kembali kondisi yang membuat setiap langkah sah. Audit ini adalah latihan intelektual bagi pembaca sekaligus daftar batas kejujuran akademik bagi penulis.
 

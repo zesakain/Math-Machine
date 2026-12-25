@@ -1,4 +1,4 @@
-# CII 24.1 B — Rekreasi matematika: lintasan, paradoks limit, dan fraktal
+# Bab 24.1 B — Rekreasi matematika: lintasan, paradoks limit, dan fraktal
 
 Dalam soal rekreasi, intuisi sering menghasilkan tebakan yang cepat. Nilai pendidikan terbesar muncul ketika kita mengubah tebakan itu menjadi model matematis yang jelas, lalu membuktikan hasilnya atau menunjukkan mengapa model tersebut tidak mempunyai solusi unik.
 

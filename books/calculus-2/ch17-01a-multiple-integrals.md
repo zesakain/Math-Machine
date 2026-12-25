@@ -1,4 +1,4 @@
-# 17.1 A. Integral berganda, daerah variabel, dan perubahan koordinat
+# Bab 17.1 A — Integral berganda, daerah variabel, dan perubahan koordinat
 
 Pada bab sebelumnya, fungsi beberapa variabel dianalisis melalui perubahan lokal. Sekarang kita akan mengakumulasi nilai fungsi di seluruh daerah pada bidang atau ruang.
 

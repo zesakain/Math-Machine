@@ -1,4 +1,4 @@
-# CII 23.1 D — Evaluasi sistem linear tak homogen, periodik dan Hamiltonian
+# Bab 23.1 D — Evaluasi sistem linear tak homogen, periodik dan Hamiltonian
 
 Ketika koefisien berubah atau ada gaya paksa, metode eksponensial matriks konstan tidak lagi dapat dipindahkan tanpa syarat. Kita mengandalkan matriks fundamental, propagator, dan hubungan antara solusi homogen dan tak homogen. Sistem periodik memerlukan pemeriksaan peta satu periode; sistem Hamiltonian memberi struktur lain berupa invariansi simplektik.
 

@@ -1,4 +1,4 @@
-# Lapangan bilangan, perluasan dan batas aturan aljabar
+# Bab 15.1 A — Lapangan bilangan, perluasan dan batas aturan aljabar
 
 Selama mempelajari kalkulus kita memakai bilangan rasional, real dan kompleks. Masing-masing memiliki penjumlahan, perkalian, pengurangan, serta pembagian oleh unsur bukan nol.
 

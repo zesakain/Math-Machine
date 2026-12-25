@@ -1,4 +1,4 @@
-# Turunan fungsi banyak variabel
+# Bab 16.1 A — Turunan fungsi banyak variabel
 
 Dalam kalkulus satu variabel, masukan sebuah fungsi adalah satu bilangan real. Tetapi luas, volume, energi dan banyak besaran geometri dapat bergantung pada beberapa masukan sekaligus.
 

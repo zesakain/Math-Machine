@@ -1,4 +1,4 @@
-# 3.1 A. Integrasi parsial — membalik aturan hasil kali
+# Bab 3.1 A — Integrasi parsial — membalik aturan hasil kali
 
 Pernahkah kita mencoba mencari antiturunan dari $x e^x$? Kita mengenal antiturunan $x$ dan $e^x$ secara terpisah. Tetapi mengalikan kedua antiturunan tidak mengembalikan fungsi semula.
 

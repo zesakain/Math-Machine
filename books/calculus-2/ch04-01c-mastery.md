@@ -1,4 +1,4 @@
-# CII 4.1 C — Evaluasi integral trigonometri dan substitusi trig/hiperbolik
+# Bab 4.1 C — Evaluasi integral trigonometri dan substitusi trigonometri serta hiperbolik
 
 Tujuan bab ini ialah memilih identitas dengan sadar. Ketika pangkat ganjil muncul, kita sering dapat menyisakan faktor turunan; ketika akar kuadrat mengandung bentuk Pythagoras, pilihan parameter dan cabang menjadi penting. Evaluasi ini meminta Anda memeriksa keduanya.
 

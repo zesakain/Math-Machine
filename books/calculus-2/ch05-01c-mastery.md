@@ -1,4 +1,4 @@
-# CII 5.1 C — Evaluasi fungsi rasional dan pecahan parsial
+# Bab 5.1 C — Evaluasi fungsi rasional dan pecahan parsial
 
 Aljabar pecahan parsial menentukan bentuk yang harus diuraikan; analisis menentukan bagaimana setiap bagian diintegralkan dan di interval mana hasilnya berlaku. Evaluasi ini menggabungkan keduanya.
 

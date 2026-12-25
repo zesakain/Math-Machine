@@ -1,4 +1,4 @@
-# CII 14.1 C — Evaluasi irasionalitas, transendensi dan validitas heuristik
+# Bab 14.1 C — Evaluasi irasionalitas, transendensi dan validitas heuristik
 
 Kalkulus tidak hanya menghasilkan nilai integral atau pendekatan numerik. Dengan integrasi, estimasi, dan struktur bilangan, kita dapat membuktikan beberapa sifat aritmetika. Evaluasi ini juga membedakan sebuah argumentasi yang sah dari heuristik yang sangat meyakinkan tetapi belum menjadi bukti.
 

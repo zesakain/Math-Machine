@@ -1,4 +1,4 @@
-# CII 21.1 C — Evaluasi persamaan diferensial skalar dan persamaan gelombang
+# Bab 21.1 C — Evaluasi persamaan diferensial skalar dan persamaan gelombang
 
 Setiap persamaan diferensial menghubungkan fungsi yang belum diketahui dengan satu atau lebih turunannya. Pada latihan berikut, tujuan pertama bukan mencari sebuah rumus, tetapi mengenali tipe persamaan, memilih interval, dan menentukan apakah suatu manipulasi menghilangkan solusi tertentu. Setelah memperoleh calon solusi, masukkan kembali ke persamaan dan data awal.
 

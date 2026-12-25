@@ -1,4 +1,4 @@
-# Kelengkungan kurva dan hukum orbit planet
+# Bab 8.1 B — Kelengkungan kurva dan hukum orbit planet
 
 Panjang busur mengukur seberapa jauh kita bergerak sepanjang kurva. Tetapi dua kurva dengan panjang yang sama dapat berbelok dengan sangat berbeda. Di sini kita mempelajari ukuran perubahan arah tersebut, lalu menerapkan kalkulus kurva pada matematika astronomi.
 

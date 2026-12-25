@@ -1,4 +1,4 @@
-# Polinomial Taylor dan pengendalian galat
+# Bab 11.1 A — Polinomial Taylor dan pengendalian galat
 
 Sebuah fungsi dapat sulit dihitung, walaupun turunannya memiliki pola sederhana. Polinomial jauh lebih mudah dievaluasi, dijumlahkan, dan diintegralkan. Kita akan membangun polinomial yang meniru perilaku fungsi di dekat sebuah titik, serta membuktikan seberapa besar kesalahannya.
 

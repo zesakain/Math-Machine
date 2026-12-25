@@ -1,4 +1,4 @@
-# CII 9.1 C — Evaluasi barisan dan kelengkapan
+# Bab 9.1 C — Evaluasi barisan dan kelengkapan
 
 Deret takhingga akan dipelajari berikutnya. Sebelum itu, kita harus dapat membicarakan limit barisan secara ketat: kapan suatu barisan menuju bilangan tertentu, kapan suatu subsequence membantu, dan mengapa Cauchy criterion sah dalam bilangan real.
 

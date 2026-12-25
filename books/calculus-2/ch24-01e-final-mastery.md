@@ -1,4 +1,4 @@
-# CII 24.1 E — Evaluasi akhir seluruh Calculus II
+# Bab 24.1 E — Evaluasi akhir seluruh Calculus II
 
 Evaluasi ini terdiri dari empat bagian, masing-masing 24 soal, dan empat tantangan pembuktian opsional. Setiap bagian meliputi enam bab. Kerjakan secara bertahap, jangan membuka solusi sebelum mencoba. Nilai akhir bukan sekadar jumlah jawaban numerik benar: pemeriksaan hipotesis, pemilihan metode, dan bukti menjadi bagian dari penguasaan.
 

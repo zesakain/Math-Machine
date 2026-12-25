@@ -1,4 +1,4 @@
-# Integral khusus: Frullani, Wallis dan perubahan parameter
+# Bab 6.1 C — Integral khusus: Frullani, Wallis dan perubahan parameter
 
 Sebuah integral tak wajar bukan integral biasa dengan simbol tak hingga yang ditambahkan.
 

@@ -1,4 +1,4 @@
-# CII 12.1 C — Evaluasi konvergensi seragam
+# Bab 12.1 C — Evaluasi konvergensi seragam
 
 Konvergensi pada setiap titik tidak cukup untuk menjaga seluruh sifat fungsi. Pada bab ini kita telah membedakan dua urutan kuantifier dan belajar mengapa estimasi uniform memungkinkan pertukaran limit dengan operasi tertentu.
 

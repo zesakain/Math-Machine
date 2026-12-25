@@ -1,4 +1,4 @@
-# CII 2.1 C — Evaluasi strategi substitusi
+# Bab 2.1 C — Evaluasi strategi substitusi
 
 Substitusi bukan aturan yang mengizinkan kita mengganti huruf dengan bebas. Ia adalah cara membaca aturan rantai secara terbalik, atau mengubah koordinat integral pada cabang yang sah. Evaluasi ini menguji metode dan batasnya.
 

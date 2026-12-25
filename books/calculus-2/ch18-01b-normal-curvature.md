@@ -1,4 +1,4 @@
-# Kelengkungan normal dan kelengkungan utama permukaan
+# Bab 18.1 B — Kelengkungan normal dan kelengkungan utama permukaan
 
 Permukaan dapat memiliki panjang, luas, dan sudut yang sama secara lokal pada arah tertentu, tetapi membengkok berbeda di dalam ruang tiga dimensi.
 

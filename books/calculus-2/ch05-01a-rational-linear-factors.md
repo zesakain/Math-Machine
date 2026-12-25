@@ -1,4 +1,4 @@
-# 5.1 A. Integrasi fungsi rasional — faktor linear
+# Bab 5.1 A — Integrasi fungsi rasional — faktor linear
 
 Sebuah pecahan polinom dapat terlihat jauh lebih rumit daripada integralnya. Misalnya, penyebut derajat tinggi dapat mempunyai sejumlah faktor linear. Dengan memecah penyebut tersebut menjadi bagian-bagian sederhana, integral yang semula sulit berubah menjadi integral logaritma dan pangkat.
 

@@ -1,4 +1,4 @@
-# CII 24.1 C — Rekreasi matematika: ekstrem, penampang, dan kurva menggelinding
+# Bab 24.1 C — Rekreasi matematika: ekstrem, penampang, dan kurva menggelinding
 
 Sebuah persoalan ekstrem yang sama dapat memiliki pembuktian melalui turunan, geometri, atau ketaksamaan. Kita akan membandingkan metode-metode tersebut. Kemudian kita gunakan integral dan prinsip penampang untuk menguji kesimpulan geometris, termasuk koreksi atas satu klaim konveksitas pada sumber.
 

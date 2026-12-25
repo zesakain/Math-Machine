@@ -1,4 +1,4 @@
-# CII 11.1 C — Evaluasi Taylor dan galat aproksimasi
+# Bab 11.1 C — Evaluasi Taylor dan galat aproksimasi
 
 Taylor polynomial adalah pendekatan lokal yang mencocokkan derivative pada sebuah titik. Ada tiga pertanyaan yang terpisah: koefisien polinomial mana yang benar, seberapa besar remainder pada interval tertentu, dan apakah limit polinomial Taylor benar-benar merepresentasikan fungsi.
 

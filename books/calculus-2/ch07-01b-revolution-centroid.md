@@ -1,4 +1,4 @@
-# Volume, luas permukaan, kerja dan titik berat
+# Bab 7.1 B — Volume, luas permukaan, kerja dan titik berat
 
 Integral yang sama dapat menggambarkan besaran fisik yang berbeda. Kuncinya adalah mengetahui unsur kecil apa yang dijumlahkan: potongan volume, luas selimut, kerja, atau momen massa.
 

@@ -1,4 +1,4 @@
-# CII 19.1 C — Evaluasi bilangan kompleks dan fungsi yang terdiferensialkan
+# Bab 19.1 C — Evaluasi bilangan kompleks dan fungsi yang terdiferensialkan
 
 Dalam bab ini, kita beralih dari operasi bilangan kompleks menuju analisis fungsi pada bidang kompleks. Ada dua perbedaan yang perlu dijaga: keberadaan akar tidak menjamin adanya pilihan akar yang kontinu, dan keberadaan turunan parsial tidak menjamin adanya turunan kompleks.
 
