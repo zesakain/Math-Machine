@@ -1,4 +1,4 @@
-# Bab LA 3.1 C — Evaluasi faktorisasi LU, pivoting dan struktur eliminasi
+# Bab 3.1 C — Evaluasi faktorisasi LU, pemilihan pivot dan struktur eliminasi
 
 Kita telah mengubah eliminasi dari prosedur yang dijalankan ulang menjadi representasi matriks yang menyimpan informasi proses tersebut. Evaluasi ini menuntut kita memahami syarat faktorisasi, membuktikan produk, dan menjelaskan mengapa pivoting serta urutan matriks penting.
 

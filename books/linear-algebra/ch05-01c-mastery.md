@@ -1,4 +1,4 @@
-# Bab LA 5.1 C — Evaluasi determinan, adjugate, orientasi dan blok matriks
+# Bab 5.1 C — Evaluasi determinan, adjugat, orientasi dan blok matriks
 
 Determinan menghubungkan operasi matriks dengan satu bilangan yang memiliki informasi kuat: invertibilitas, orientasi dan skala volume. Tetapi sifatnya bukan sifat penjumlahan bilangan biasa, dan rumus matriks blok tidak dapat ditebak hanya dari pola 2×2 skalar.
 

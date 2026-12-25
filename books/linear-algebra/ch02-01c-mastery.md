@@ -1,4 +1,4 @@
-# Bab LA 2.1 C — Evaluasi aljabar matriks dan invers
+# Bab 2.1 C — Evaluasi aljabar matriks dan invers
 
 Matriks bukan hanya cara ringkas menulis sistem persamaan. Ia merupakan objek aljabar dengan dimensi, operasi dan syarat yang tidak selalu sama dengan bilangan biasa.
 

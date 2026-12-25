@@ -1,4 +1,4 @@
-# Bab LA 8.1 C — Evaluasi produk dalam, ortogonalitas dan proyeksi
+# Bab 8.1 C — Evaluasi produk dalam, ortogonalitas dan proyeksi
 
 Sebelumnya, arah dan panjang vektor sudah muncul dari geometri. Sekarang kita menggunakan produk dalam untuk membuktikan independensi, penguraian ruang, pencarian jarak terdekat, dan syarat keberadaan solusi melalui ruang orthogonal.
 

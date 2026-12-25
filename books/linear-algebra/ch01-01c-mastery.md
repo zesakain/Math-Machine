@@ -1,4 +1,4 @@
-# Bab LA 1.1 C — Evaluasi sistem linear dan struktur himpunan solusi
+# Bab 1.1 C — Evaluasi sistem linear dan struktur himpunan solusi
 
 Dalam Basic Math kita telah belajar memanipulasi persamaan. Pada Linear Algebra kita melangkah lebih jauh: mengapa eliminasi sah, bagaimana bentuk suatu himpunan solusi, dan bagaimana membaca sistem melalui kolom matriks.
 

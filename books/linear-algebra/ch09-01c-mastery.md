@@ -1,4 +1,4 @@
-# Bab LA 9.1 C — Evaluasi Gram–Schmidt, QR dan least squares
+# Bab 9.1 C — Evaluasi Gram–Schmidt, QR dan kuadrat terkecil
 
 Basis orthogonal menyederhanakan proyeksi, tetapi matriks awal sering tidak mempunyai kolom-kolom orthogonal. Gram–Schmidt membuat arah orthogonal secara bertahap tanpa mengubah span setiap awalan keluarga. QR mencatat perubahan itu dalam bentuk matriks. Least squares menggunakan proyeksi ke ruang kolom untuk menyelesaikan masalah yang mungkin tidak konsisten.
 

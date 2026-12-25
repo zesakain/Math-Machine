@@ -1,4 +1,4 @@
-# LA 11.1 B — Produk dalam fungsi, Legendre dan pendekatan ortogonal
+# Bab 11.1 B — Produk dalam fungsi, Legendre dan pendekatan ortogonal
 
 Sebelumnya kita memandang polinomial sebagai vektor melalui koefisiennya. Hari ini kita akan mengukur kemiripan berdasarkan nilai fungsi di suatu interval, bukan sekadar kemiripan antar-koefisien.
 

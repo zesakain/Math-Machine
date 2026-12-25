@@ -1,4 +1,4 @@
-# Bab LA 4.1 C — Evaluasi basis, subruang, kernel dan rank
+# Bab 4.1 C — Evaluasi basis, subruang, kernel dan rank
 
 Pada bab awal, sistem persamaan terlihat seperti pekerjaan menghilangkan variabel. Sekarang kita dapat melihat struktur yang tersembunyi: mana arah yang benar-benar baru, berapa dimensi ruang, dan berapa derajat kebebasan yang hilang ketika sebuah matriks bekerja.
 

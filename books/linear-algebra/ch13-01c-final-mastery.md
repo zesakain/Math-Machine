@@ -1,4 +1,4 @@
-# LA 13.1 C — Gerbang akhir Linear Algebra
+# Bab 13.1 C — Gerbang akhir Linear Algebra
 
 Ini adalah ujian integratif terhadap tiga belas bab LA-v1. Tujuannya menguji kemampuan memilih teorema yang tepat, menghitung dengan verifikasi, dan menjelaskan mengapa suatu hipotesis diperlukan.
 

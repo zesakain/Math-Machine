@@ -1,4 +1,4 @@
-# LA 11.1 C — Evaluasi ruang abstrak dan polinomial ortogonal
+# Bab 11.1 C — Evaluasi ruang abstrak dan polinomial ortogonal
 
 Matriks hanyalah salah satu jenis objek yang bisa berada dalam ruang vektor. Polinomial juga dapat memiliki basis, koordinat, proyeksi dan jarak. Evaluasi ini menguji kemampuan menggunakan struktur abstrak tanpa keliru memperlakukan semua objek sebagai kolom real standar.
 

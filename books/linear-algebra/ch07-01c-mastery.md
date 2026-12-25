@@ -1,4 +1,4 @@
-# Bab LA 7.1 C — Evaluasi eigenvalue, eigenspace dan diagonalization
+# Bab 7.1 C — Evaluasi nilai eigen, ruang eigen dan diagonalisasi
 
 Eigenvalue dan eigenvector memberi cara memilih arah yang sederhana di bawah suatu transformasi. Jika tersedia basis eigenvector yang lengkap, matriks menjadi diagonal dalam koordinat tersebut. Akan tetapi, tidak setiap matriks dapat didiagonalkan dan pilihan field (real atau kompleks) penting.
 

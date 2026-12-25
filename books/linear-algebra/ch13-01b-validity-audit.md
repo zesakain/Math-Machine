@@ -1,4 +1,4 @@
-# LA 13.1 B — Audit teorema dan batas penggunaan
+# Bab 13.1 B — Audit teorema dan batas penggunaan
 
 Selesainya satu rangkaian materi tidak berarti seluruh teorema dapat dipakai tanpa syarat. Bab penutup ini membuat daftar pertanyaan yang harus Anda ajukan sebelum menggunakan hasil linear algebra.
 

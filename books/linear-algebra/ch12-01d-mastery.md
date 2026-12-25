@@ -1,4 +1,4 @@
-# LA 12.1 D — Evaluasi Jordan, sistem diskret dan batas model kontinu
+# Bab 12.1 D — Evaluasi Jordan, sistem diskret dan batas model kontinu
 
 Di bab ini kita bergerak dari matriks yang mempunyai basis eigen menuju matriks yang tidak memilikinya. Fokusnya adalah struktur aljabar; pangkat matriks, recurrence dan solusi eksplisit terbatas dapat dipahami tanpa implementasi komputer.
 

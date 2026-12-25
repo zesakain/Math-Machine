@@ -1,4 +1,4 @@
-# Bab LA 6.1 C — Evaluasi transformasi linear dan perubahan basis
+# Bab 6.1 C — Evaluasi transformasi linear dan perubahan basis
 
 Satu transformasi dapat memiliki banyak matriks representasi, karena matriks selalu bergantung pada pilihan koordinat. Tujuan evaluasi ini adalah membedakan objek geometris, koordinat vektor, matriks operator, serta perubahan basis. Kita juga akan menguji kapan suatu translasi atau peta affine dapat dituliskan sebagai matriks homogen.
 

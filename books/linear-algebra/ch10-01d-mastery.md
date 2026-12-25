@@ -1,4 +1,4 @@
-# LA 10.1 D — Evaluasi spektral, SVD dan bentuk kuadratik
+# Bab 10.1 D — Evaluasi spektral, SVD dan bentuk kuadratik
 
 Cobalah dahulu tanpa melihat pembahasan. Tuliskan ruang vektor yang digunakan dan hipotesis dari setiap teorema. Di sini, sebuah jawaban yang benar secara numerik tetapi memakai teorema yang tidak berlaku belum dianggap benar.
 
