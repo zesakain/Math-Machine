@@ -1,0 +1,1622 @@
+{
+  "GEV01.01": {
+    "source_pages": [
+      "K53 PBRT4 §1.2 actual photorealistic rendering model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.01 — Rendering dan masalah invers"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV01.02": {
+    "source_pages": [
+      "K53 PBRT4 §1.2 actual geometry/rendering; original cross product"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.02 — Scene, mesh dan primitive"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV01.03": {
+    "source_pages": [
+      "K53 PBRT4 §8.1 sample/reconstruction; K54 resources; original padded offset"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.03 — Pixel, sample dan citra diskret"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV01.04": {
+    "source_pages": [
+      "K53 PBRT4 §1.2 camera rays; original simple pinhole model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.04 — Geometri kamera dan visibilitas"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV01.05": {
+    "source_pages": [
+      "K53 PBRT4 §4.6 actual color/spectrum; K56 Khronos data format transfer"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.05 — Warna linear dan encoding tampilan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV01.06": {
+    "source_pages": [
+      "K53 PBRT4 §8.1 actual sampling and reconstruction; original area oracle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.06 — Sampling, rekonstruksi dan aliasing"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV01.07": {
+    "source_pages": [
+      "K53 PBRT4 §1.2 ray-tracing model; K54 rasterization chapters"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.07 — Dua pendekatan: rasterization dan ray tracing"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV01.08": {
+    "source_pages": [
+      "K53 PBRT4 §§1.2,4.6,8.1; original CPU oracle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch01-01-graphics-principles.md",
+        "heading": "GEV01.08 — Oracle pertama: sample dan buffer CPU"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.01": {
+    "source_pages": [
+      "K53 PBRT4 §§3.1,3.9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.01 — Koordinat homogen"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.02": {
+    "source_pages": [
+      "K53 PBRT4 §§3.9,3.10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.02 — Matriks affine dan komposisi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.03": {
+    "source_pages": [
+      "K53 PBRT4 §5.2 camera model; §3.9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.03 — Basis kamera dan view"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.04": {
+    "source_pages": [
+      "K53 PBRT4 §5.2; K54 vertexpostproc clip coordinates"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.04 — Derivasi proyeksi perspektif"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.05": {
+    "source_pages": [
+      "K53 PBRT4 §5.2 projective camera"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.05 — Proyeksi ortografis"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.06": {
+    "source_pages": [
+      "K54 vertexpostproc actual default clip volume and extension"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.06 — Clip space Vulkan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.07": {
+    "source_pages": [
+      "K54 vertexpostproc actual clipping/interpolants"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.07 — Homogeneous clipping"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.08": {
+    "source_pages": [
+      "K54 vertexpostproc actual viewport/depth"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.08 — NDC dan viewport"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV02.09": {
+    "source_pages": [
+      "K53 PBRT4 §3.10; K54 vertexpostproc"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch02-01a-transforms-camera.md",
+        "heading": "GEV02.09 — Transformasi normal dan handedness"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.01": {
+    "source_pages": [
+      "K54 primsrast actual coverage/area; original edge function"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.01 — Edge function triangle"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.02": {
+    "source_pages": [
+      "K54 primsrast actual frontFace/cullMode"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.02 — Winding dan face culling"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.03": {
+    "source_pages": [
+      "K54 primsrast actual signed area; original barycentric"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.03 — Signed area dan barycentric coordinates"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.04": {
+    "source_pages": [
+      "K54 primsrast actual shared-edge coverage; original convention"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.04 — Sample pixel dan aturan shared edge"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.05": {
+    "source_pages": [
+      "K54 primsrast interpolation actual; original derivation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.05 — Atribut perspective-correct"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.06": {
+    "source_pages": [
+      "K54 fragops depth test, vertexpostproc viewport; original reverse Z"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.06 — Depth buffer dan pengujian"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.07": {
+    "source_pages": [
+      "K54 primsrast/fragops scissor, viewport"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.07 — Viewport, scissor dan batas image"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.08": {
+    "source_pages": [
+      "K54 primsrast raster samples, fragops; original masks"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.08 — MSAA, coverage mask dan sample shading"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV03.09": {
+    "source_pages": [
+      "K54 primsrast/fragops; original exhaustive CPU oracle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch03-01a-rasterization-depth.md",
+        "heading": "GEV03.09 — CPU rasterizer oracle"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.01": {
+    "source_pages": [
+      "K53 PBRT4 §§10.1,10.4; K54 samplers/textures"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.01 — Image texture, koordinat UV dan addressing"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.02": {
+    "source_pages": [
+      "K53 PBRT4 §10.4 image texture; K54 textures"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.02 — Nearest dan interpolasi bilinear"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.03": {
+    "source_pages": [
+      "K53 PBRT4 §10.4 filtering footprint, §8.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.03 — Mipmapping, footprint dan turunan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.04": {
+    "source_pages": [
+      "K53 PBRT4 §10.4; K54 samplers anisotropy"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.04 — Trilinear dan anisotropic filtering"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.05": {
+    "source_pages": [
+      "K53 PBRT4 §4.6; K56 Khronos Data Format §13.3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.05 — Ruang warna, linear light dan sRGB"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.06": {
+    "source_pages": [
+      "K54 framebuffer/blending format; K56 glTF §5.22.2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.06 — Alpha straight dan premultiplied blending"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.07": {
+    "source_pages": [
+      "K53 PBRT4 §4.6 color; original tone mapping"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.07 — HDR, exposure dan tone mapping"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.08": {
+    "source_pages": [
+      "K54 formats/features/images actual compression/feature support"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.08 — Format tekstur, kompresi dan dukungan fitur"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV04.09": {
+    "source_pages": [
+      "K53 PBRT4 §8.1; K53 §10.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch04-01a-textures-color.md",
+        "heading": "GEV04.09 — Aliasing, sampling dan rekonstruksi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.01": {
+    "source_pages": [
+      "K53 PBRT4 §4.1 radiometry actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.01 — Flux, intensity, irradiance dan radiance"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.02": {
+    "source_pages": [
+      "K53 PBRT4 §4.1 solid angle/cos; original integral"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.02 — Sudut ruang, proyeksi dan hukum kosinus"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.03": {
+    "source_pages": [
+      "K53 PBRT4 §4.6 Color intro/XYZ"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.03 — Spektrum, representasi RGB dan keterbatasan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.04": {
+    "source_pages": [
+      "K53 PBRT4 §§4.3.1,9.1.1 actual BRDF/BTDF/orientation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.04 — BSDF, BRDF dan satuan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.05": {
+    "source_pages": [
+      "K53 PBRT4 §9.2 Diffuse Reflection; original Lambert integral"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.05 — Penyusunan model diffuse Lambert"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.06": {
+    "source_pages": [
+      "K53 PBRT4 §§9.3.1–2,9.3.4–6 Fresnel, dielectric/conductor"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.06 — Fresnel, dielectric dan conductor"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.07": {
+    "source_pages": [
+      "K53 PBRT4 §§9.6.1–4,9.4,9.7 selected; original normalization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.07 — Microfacet, distribusi, masking dan shadowing"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.08": {
+    "source_pages": [
+      "K56 Khronos glTF2 §§3.9.2,5.22; K53 PBRT4 Reflection Models selected"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.08 — PBR metallic–roughness"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV05.09": {
+    "source_pages": [
+      "K53 PBRT4 §§12.2,12.4 point/area lights; original visibility estimator"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch05-01a-radiometry-materials.md",
+        "heading": "GEV05.09 — Direct illumination dan visibility"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.01": {
+    "source_pages": [
+      "K53 PBRT4 §§3.10,6.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01a-ray-shape-intersections.md",
+        "heading": "GEV06.01 — Parameter ray dan transformasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.02": {
+    "source_pages": [
+      "K53 PBRT4 §6.2 sphere intersection"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01a-ray-shape-intersections.md",
+        "heading": "GEV06.02 — Interseksi sphere dan akar kuadrat stabil"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.03": {
+    "source_pages": [
+      "K53 PBRT4 §6.5.3 triangle intersection"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01a-ray-shape-intersections.md",
+        "heading": "GEV06.03 — Interseksi triangle dan barycentric coordinates"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.04": {
+    "source_pages": [
+      "K53 PBRT4 §6.1/6.8 actual bounds/slabs"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01a-ray-shape-intersections.md",
+        "heading": "GEV06.04 — AABB dan metode slab"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.05": {
+    "source_pages": [
+      "K53 PBRT4 §§6.2,6.5.3,6.8; original closest hit"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01a-ray-shape-intersections.md",
+        "heading": "GEV06.05 — Closest hit, interval t dan self-intersection"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.06": {
+    "source_pages": [
+      "K53 PBRT4 §7.3 BVH construction"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01b-bvh-cpu-tracer.md",
+        "heading": "GEV06.06 — Konstruksi BVH"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.07": {
+    "source_pages": [
+      "K53 PBRT4 §7.3 traversal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01b-bvh-cpu-tracer.md",
+        "heading": "GEV06.07 — Traversal BVH"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.08": {
+    "source_pages": [
+      "K53 PBRT4 §7.3 SAH"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01b-bvh-cpu-tracer.md",
+        "heading": "GEV06.08 — Surface area heuristic dan biaya"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV06.09": {
+    "source_pages": [
+      "K53 PBRT4 §§6.1–6.8,7.3 selected; original CPU oracle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch06-01b-bvh-cpu-tracer.md",
+        "heading": "GEV06.09 — Batas robust dan CPU tracer"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.01": {
+    "source_pages": [
+      "K53 PBRT4 §§13.1,4.1,9.2 actual transport"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01a-rendering-equation-sampling.md",
+        "heading": "GEV07.01 — Rendering equation, BRDF dan faktor cosine"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.02": {
+    "source_pages": [
+      "K53 PBRT4 §§2.1.1–4,2.2.2–4 actual MC"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01a-rendering-equation-sampling.md",
+        "heading": "GEV07.02 — Estimator Monte Carlo dan support PDF"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.03": {
+    "source_pages": [
+      "K53 PBRT4 §§2.1–2.3, A.5.1–3 PDF conversion; original derivation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01a-rendering-equation-sampling.md",
+        "heading": "GEV07.03 — PDF solid angle dan area"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.04": {
+    "source_pages": [
+      "K53 PBRT4 §2.2.2–4 importance"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01a-rendering-equation-sampling.md",
+        "heading": "GEV07.04 — Importance sampling"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.05": {
+    "source_pages": [
+      "K53 PBRT4 A.5.1–3 cosine hemisphere"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01a-rendering-equation-sampling.md",
+        "heading": "GEV07.05 — Sampling cosine hemisphere"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.06": {
+    "source_pages": [
+      "K53 PBRT4 §§13.1–13.4 direct lighting"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01b-direct-mis-path-tracing.md",
+        "heading": "GEV07.06 — Direct lighting dan visibilitas"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.07": {
+    "source_pages": [
+      "K53 PBRT4 §2.2–2.3,13.1–4 MIS"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01b-direct-mis-path-tracing.md",
+        "heading": "GEV07.07 — Multiple importance sampling dan bobot"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.08": {
+    "source_pages": [
+      "K53 PBRT4 §§13.1–4 path throughput"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01b-direct-mis-path-tracing.md",
+        "heading": "GEV07.08 — Path throughput dan bounce"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.09": {
+    "source_pages": [
+      "K53 PBRT4 §§2.2.2–4,13.1–4 Russian roulette"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01b-direct-mis-path-tracing.md",
+        "heading": "GEV07.09 — Russian roulette dan unbiasedness"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV07.10": {
+    "source_pages": [
+      "K53 PBRT4 §§2.1–2.3,13.1–4; K56 OIDN RT filter docs; original variance model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch07-01b-direct-mis-path-tracing.md",
+        "heading": "GEV07.10 — Varians, konvergensi dan bias denoise"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.01": {
+    "source_pages": [
+      "K54 shaders/devsandqueues actual; K56 NVIDIA CUDA architecture vendor model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.01 — Perangkat GPU dan pengajuan pekerjaan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.02": {
+    "source_pages": [
+      "K55 Vulkan Guide subgroups, K56 NVIDIA SIMT"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.02 — SIMT, subgroup dan warp"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.03": {
+    "source_pages": [
+      "K54 shaders/interfaces actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.03 — Antarmuka vertex dan fragment shader"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.04": {
+    "source_pages": [
+      "K54 dispatch/limits actual; original invocation model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.04 — Workgroup compute dan indeks"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.05": {
+    "source_pages": [
+      "K56 official CUDA coalescing vendor model; K54 limits"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.05 — Registers, shared memory dan coalescing"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.06": {
+    "source_pages": [
+      "K54 shaders/limits actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.06 — Tahapan shader dan batas perangkat"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.07": {
+    "source_pages": [
+      "K54 spirvenv; K55 official SPIR-V introduction"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.07 — SPIR-V, environment dan entry point"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.08": {
+    "source_pages": [
+      "K54 interfaces, K55 shader_memory_layout and validator"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.08 — GLSL layout, binding dan validasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV08.09": {
+    "source_pages": [
+      "K54 shader/spirvenv and K56 SIMT vendor model; original divergence constraints"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch08-01a-gpu-shaders.md",
+        "heading": "GEV08.09 — Divergence, derivative dan constraint race"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.01": {
+    "source_pages": [
+      "K54 fundamentals host/device, execution, object model; official loader Guide"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.01 — API, loader, layer dan implementasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.02": {
+    "source_pages": [
+      "K54 v1.4.372 snapshot and current versions Guide; original core1.0 boundary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.02 — Core version dan extension"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.03": {
+    "source_pages": [
+      "K54 initialization instances, enabled layer/extension"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.03 — VkInstance dan daftar instance extension"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.04": {
+    "source_pages": [
+      "K54 devsandqueues Physical Devices and limits"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.04 — VkPhysicalDevice, properties, features dan limits"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.05": {
+    "source_pages": [
+      "K54 devsandqueues Queue Family Properties"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.05 — Queue family dan pemilihan pekerjaan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.06": {
+    "source_pages": [
+      "K54 devsandqueues Device Creation, Queue Creation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.06 — Logical device, enable feature dan queue handle"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.07": {
+    "source_pages": [
+      "K54 fundamentals Object Model/Object Lifetime/Valid Usage"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.07 — Handle, lifetime dan aturan valid usage"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.08": {
+    "source_pages": [
+      "K54 fundamentals valid usage, devsandqueues Lost Device"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.08 — Result codes, device loss dan strategi diagnostik"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV09.09": {
+    "source_pages": [
+      "K54 devsandqueues device discovery/queues; original CPU model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch09-01-vulkan-device-contract.md",
+        "heading": "GEV09.09 — Model pemilihan device yang dapat diuji"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.01": {
+    "source_pages": [
+      "K54 resources buffer/image/format"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.01 — Buffer, image, extent dan format"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.02": {
+    "source_pages": [
+      "K54 memory Device Memory Properties"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.02 — Memory type dan heap"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.03": {
+    "source_pages": [
+      "K54 resources memory requirements and memory alignment"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.03 — Memory requirements dan alignment"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.04": {
+    "source_pages": [
+      "K54 memory allocation/resources bind"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.04 — Allocation dan bind"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.05": {
+    "source_pages": [
+      "K54 memory Host Access; K55 sync examples"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.05 — Host-visible, coherent dan noncoherent"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.06": {
+    "source_pages": [
+      "K54 memory/resources, K55 Synchronization Examples"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.06 — Staging upload dan readback"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.07": {
+    "source_pages": [
+      "K54 resources image subresources and synchronization layouts"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.07 — Subresource dan image layout"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.08": {
+    "source_pages": [
+      "K54 resources image views, samplers"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.08 — Image view dan sampler"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.09": {
+    "source_pages": [
+      "K54 descriptorsets layout/pool/update"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.09 — Descriptor layout, pool, set dan update"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV10.10": {
+    "source_pages": [
+      "K54 fundamentals Object Lifetime, memory limits"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch10-01a-memory-resources.md",
+        "heading": "GEV10.10 — Masa hidup resource dan batas"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.01": {
+    "source_pages": [
+      "K54 cmdbuffers lifecycle/command pool"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.01 — Command pool, buffer dan lifecycle"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.02": {
+    "source_pages": [
+      "K54 devsandqueues Queue Submission, synchronization Fences"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.02 — Queue submit dan fence"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.03": {
+    "source_pages": [
+      "K54 synchronization Execution and Memory Dependencies"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.03 — Execution dependency dan memory dependency"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.04": {
+    "source_pages": [
+      "K54 synchronization Pipeline Stages/Access Types"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.04 — Pipeline stages dan access masks"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.05": {
+    "source_pages": [
+      "K54 synchronization Image Layout Transitions"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.05 — Image layout transition"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.06": {
+    "source_pages": [
+      "K54 synchronization Semaphores"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.06 — Semaphore binary dan timeline"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.07": {
+    "source_pages": [
+      "K54 synchronization Pipeline Barriers, synchronization2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.07 — Barrier2 dan synchronization2"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.08": {
+    "source_pages": [
+      "K54 synchronization memory range barriers/ownership, K55 Queues"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.08 — Queue family ownership"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.09": {
+    "source_pages": [
+      "K54 cmdbuffers pending + K55 sync examples"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.09 — Frame in flight dan aturan reuse"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV11.10": {
+    "source_pages": [
+      "K54 synchronization, K55 sync examples; original hazard model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch11-01a-command-sync.md",
+        "heading": "GEV11.10 — Hazard, validator dan pembuktian"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.01": {
+    "source_pages": [
+      "K54 pipelines Vertex Input State, interfaces"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.01 — Vertex input dan primitive assembly"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.02": {
+    "source_pages": [
+      "K54 interfaces, pipelines shader state"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.02 — Vertex shader dan fragment interface"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.03": {
+    "source_pages": [
+      "K54 descriptorsets Pipeline Layouts/Push Constants"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.03 — Pipeline layout, descriptor dan push constant"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.04": {
+    "source_pages": [
+      "K54 primsrast/pipelines raster state"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.04 — Fixed-function raster state"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.05": {
+    "source_pages": [
+      "K54 fragops depth/stencil"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.05 — Depth dan stencil"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.06": {
+    "source_pages": [
+      "K54 framebuffer/fragment output blend"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.06 — Blending dan attachment format"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.07": {
+    "source_pages": [
+      "K54 pipelines Dynamic State"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.07 — Dynamic versus static pipeline state"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.08": {
+    "source_pages": [
+      "K54 renderpass Dynamic Rendering and subpasses"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.08 — Render pass, subpass dan dynamic rendering"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.09": {
+    "source_pages": [
+      "K54 synchronization Image Layout Transitions, resources"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.09 — Depth/color image transitions"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV12.10": {
+    "source_pages": [
+      "K54 pipelines Pipeline Cache/Destruction, fundamentals lifetime"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch12-01-graphics-pipelines.md",
+        "heading": "GEV12.10 — Shader/pipeline cache dan resource lifetime"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.01": {
+    "source_pages": [
+      "K54 WSI surface capabilities"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.01 — Platform surface dan capabilities"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.02": {
+    "source_pages": [
+      "K54 WSI swapchain formats/colorspace/present modes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.02 — Swapchain formats, color space dan present modes"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.03": {
+    "source_pages": [
+      "K54 WSI image count/extent"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.03 — Image count dan extent"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.04": {
+    "source_pages": [
+      "K54 WSI acquire next image"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.04 — Acquire synchronization"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.05": {
+    "source_pages": [
+      "K54 WSI queue present/submit; synchronization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.05 — Submit dan present sequence"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.06": {
+    "source_pages": [
+      "K54 WSI; K55 Guide Swapchain Semaphore Reuse"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.06 — Per-frame versus per-image semaphore reuse hazards"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.07": {
+    "source_pages": [
+      "K54 WSI result status/recreation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.07 — OUT_OF_DATE, SUBOPTIMAL, recreate dan minimized"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.08": {
+    "source_pages": [
+      "K54 WSI present support, devsandqueues ownership"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.08 — Queue ownership dan surface present support"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV13.09": {
+    "source_pages": [
+      "K54 WSI teardown; K55 present semaphore guide"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch13-01-wsi-frame-lifecycle.md",
+        "heading": "GEV13.09 — Frame pacing dan teardown"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.01": {
+    "source_pages": [
+      "K54 dispatch, pipelines compute, limits"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.01 — Compute pipeline dan workgroup sizes"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.02": {
+    "source_pages": [
+      "K54 interfaces shader storage/layout; K55 layout"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.02 — Storage buffer, SSBO dan layout"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.03": {
+    "source_pages": [
+      "K54 dispatch and synchronization, K55 examples"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.03 — Dispatch bounds dan barriers"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.04": {
+    "source_pages": [
+      "K54 memory/transfer synchronization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.04 — Transfer dan readback"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.05": {
+    "source_pages": [
+      "K54 queries timestamp availability and validity"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.05 — GPU versus CPU timing dan timestamp query"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.06": {
+    "source_pages": [
+      "K54 fundamentals usage validation; K55 validation overview"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.06 — Validation layer dan debug labels"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.07": {
+    "source_pages": [
+      "K55 SPIRV-Tools official validator, K54 spirvenv"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.07 — Shader reflection dan SPIR-V validation"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.08": {
+    "source_pages": [
+      "K54 devsandqueues Lost Device/capability"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.08 — Device loss, recovery dan capability query"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV14.09": {
+    "source_pages": [
+      "K54 queries/device status; original benchmark/repro model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch14-01-compute-engineering.md",
+        "heading": "GEV14.09 — Reproducible captures, benchmark dan diagnostics"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV15.01": {
+    "source_pages": [
+      "K54 dispatch, shaders, limits; original oracle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch15-01a-vulkan-compute-capstone.md",
+        "heading": "GEV15.01 — Kontrak workload dan oracle"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV15.02": {
+    "source_pages": [
+      "K54 interfaces, descriptorsets, spirvenv; K55 compiler/validator; original shader"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch15-01a-vulkan-compute-capstone.md",
+        "heading": "GEV15.02 — Shader dan interface storage buffer"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV15.03": {
+    "source_pages": [
+      "K54 memory, descriptorsets, pipelines, cmdbuffers, synchronization; original host"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch15-01a-vulkan-compute-capstone.md",
+        "heading": "GEV15.03 — Host program, memory dan sinkronisasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV15.04": {
+    "source_pages": [
+      "K54 fundamentals Valid Usage, K55 validator; original software smoke/evidence"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch15-01a-vulkan-compute-capstone.md",
+        "heading": "GEV15.04 — Reproduksi dan interpretasi bukti"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV15.05": {
+    "source_pages": [
+      "K54 graphics/WSI, K55 guide; scope and next driver lessons"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch15-01a-vulkan-compute-capstone.md",
+        "heading": "GEV15.05 — Dari compute menuju renderer dan driver"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  },
+  "GEV15.06": {
+    "source_pages": [
+      "Integrative GEV01–15.05 original 65 questions and 4 case rubrics"
+    ],
+    "manuscript": [
+      {
+        "path": "books/graphics-engineering-and-vulkan/ch15-02-final-assessment.md",
+        "heading": "GEV15.06 — Evaluasi lintas rendering dan API"
+      }
+    ],
+    "audit": "Definisi, asal istilah, epistemologi, konvensi/derivasi/kontrak, batas dan original graded exercise/solution; source actual and appropriate fixture gate."
+  }
+}

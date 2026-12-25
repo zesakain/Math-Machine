@@ -1,0 +1,1149 @@
+{
+  "version": "GEV-v1",
+  "status": "frozen",
+  "unit_count": 135,
+  "chapters": {
+    "GEV01": {
+      "title": "Fondasi citra, scene dan sampling",
+      "count": 8
+    },
+    "GEV02": {
+      "title": "Transformasi, kamera dan clipping",
+      "count": 9
+    },
+    "GEV03": {
+      "title": "Rasterisasi, coverage dan depth",
+      "count": 9
+    },
+    "GEV04": {
+      "title": "Tekstur, color space dan filtering",
+      "count": 9
+    },
+    "GEV05": {
+      "title": "Radiometri, material dan BRDF",
+      "count": 9
+    },
+    "GEV06": {
+      "title": "Ray intersection, BVH dan tracer CPU",
+      "count": 9
+    },
+    "GEV07": {
+      "title": "Transport cahaya dan path tracing",
+      "count": 10
+    },
+    "GEV08": {
+      "title": "GPU, shader dan SPIR-V",
+      "count": 9
+    },
+    "GEV09": {
+      "title": "Vulkan instance, device, queue dan capability",
+      "count": 9
+    },
+    "GEV10": {
+      "title": "Resource, memory dan descriptor",
+      "count": 10
+    },
+    "GEV11": {
+      "title": "Command, synchronization dan lifecycle",
+      "count": 10
+    },
+    "GEV12": {
+      "title": "Graphics pipeline dan rendering",
+      "count": 10
+    },
+    "GEV13": {
+      "title": "WSI, swapchain dan frame lifecycle",
+      "count": 9
+    },
+    "GEV14": {
+      "title": "Compute, diagnostic dan engineering",
+      "count": 9
+    },
+    "GEV15": {
+      "title": "Proyek software Vulkan dan evaluasi akhir",
+      "count": 6
+    }
+  },
+  "units": [
+    {
+      "id": "GEV01.01",
+      "heading": "GEV01.01 — Rendering dan masalah invers",
+      "source_pages": [
+        "K53 PBRT4 §1.2 actual photorealistic rendering model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV01.02",
+      "heading": "GEV01.02 — Scene, mesh dan primitive",
+      "source_pages": [
+        "K53 PBRT4 §1.2 actual geometry/rendering; original cross product"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV01.03",
+      "heading": "GEV01.03 — Pixel, sample dan citra diskret",
+      "source_pages": [
+        "K53 PBRT4 §8.1 sample/reconstruction; K54 resources; original padded offset"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV01.04",
+      "heading": "GEV01.04 — Geometri kamera dan visibilitas",
+      "source_pages": [
+        "K53 PBRT4 §1.2 camera rays; original simple pinhole model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV01.05",
+      "heading": "GEV01.05 — Warna linear dan encoding tampilan",
+      "source_pages": [
+        "K53 PBRT4 §4.6 actual color/spectrum; K56 Khronos data format transfer"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV01.06",
+      "heading": "GEV01.06 — Sampling, rekonstruksi dan aliasing",
+      "source_pages": [
+        "K53 PBRT4 §8.1 actual sampling and reconstruction; original area oracle"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV01.07",
+      "heading": "GEV01.07 — Dua pendekatan: rasterization dan ray tracing",
+      "source_pages": [
+        "K53 PBRT4 §1.2 ray-tracing model; K54 rasterization chapters"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV01.08",
+      "heading": "GEV01.08 — Oracle pertama: sample dan buffer CPU",
+      "source_pages": [
+        "K53 PBRT4 §§1.2,4.6,8.1; original CPU oracle"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.01",
+      "heading": "GEV02.01 — Koordinat homogen",
+      "source_pages": [
+        "K53 PBRT4 §§3.1,3.9"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.02",
+      "heading": "GEV02.02 — Matriks affine dan komposisi",
+      "source_pages": [
+        "K53 PBRT4 §§3.9,3.10"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.03",
+      "heading": "GEV02.03 — Basis kamera dan view",
+      "source_pages": [
+        "K53 PBRT4 §5.2 camera model; §3.9"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.04",
+      "heading": "GEV02.04 — Derivasi proyeksi perspektif",
+      "source_pages": [
+        "K53 PBRT4 §5.2; K54 vertexpostproc clip coordinates"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.05",
+      "heading": "GEV02.05 — Proyeksi ortografis",
+      "source_pages": [
+        "K53 PBRT4 §5.2 projective camera"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.06",
+      "heading": "GEV02.06 — Clip space Vulkan",
+      "source_pages": [
+        "K54 vertexpostproc actual default clip volume and extension"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.07",
+      "heading": "GEV02.07 — Homogeneous clipping",
+      "source_pages": [
+        "K54 vertexpostproc actual clipping/interpolants"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.08",
+      "heading": "GEV02.08 — NDC dan viewport",
+      "source_pages": [
+        "K54 vertexpostproc actual viewport/depth"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV02.09",
+      "heading": "GEV02.09 — Transformasi normal dan handedness",
+      "source_pages": [
+        "K53 PBRT4 §3.10; K54 vertexpostproc"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.01",
+      "heading": "GEV03.01 — Edge function triangle",
+      "source_pages": [
+        "K54 primsrast actual coverage/area; original edge function"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.02",
+      "heading": "GEV03.02 — Winding dan face culling",
+      "source_pages": [
+        "K54 primsrast actual frontFace/cullMode"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.03",
+      "heading": "GEV03.03 — Signed area dan barycentric coordinates",
+      "source_pages": [
+        "K54 primsrast actual signed area; original barycentric"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.04",
+      "heading": "GEV03.04 — Sample pixel dan aturan shared edge",
+      "source_pages": [
+        "K54 primsrast actual shared-edge coverage; original convention"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.05",
+      "heading": "GEV03.05 — Atribut perspective-correct",
+      "source_pages": [
+        "K54 primsrast interpolation actual; original derivation"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.06",
+      "heading": "GEV03.06 — Depth buffer dan pengujian",
+      "source_pages": [
+        "K54 fragops depth test, vertexpostproc viewport; original reverse Z"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.07",
+      "heading": "GEV03.07 — Viewport, scissor dan batas image",
+      "source_pages": [
+        "K54 primsrast/fragops scissor, viewport"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.08",
+      "heading": "GEV03.08 — MSAA, coverage mask dan sample shading",
+      "source_pages": [
+        "K54 primsrast raster samples, fragops; original masks"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV03.09",
+      "heading": "GEV03.09 — CPU rasterizer oracle",
+      "source_pages": [
+        "K54 primsrast/fragops; original exhaustive CPU oracle"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.01",
+      "heading": "GEV04.01 — Image texture, koordinat UV dan addressing",
+      "source_pages": [
+        "K53 PBRT4 §§10.1,10.4; K54 samplers/textures"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.02",
+      "heading": "GEV04.02 — Nearest dan interpolasi bilinear",
+      "source_pages": [
+        "K53 PBRT4 §10.4 image texture; K54 textures"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.03",
+      "heading": "GEV04.03 — Mipmapping, footprint dan turunan",
+      "source_pages": [
+        "K53 PBRT4 §10.4 filtering footprint, §8.1"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.04",
+      "heading": "GEV04.04 — Trilinear dan anisotropic filtering",
+      "source_pages": [
+        "K53 PBRT4 §10.4; K54 samplers anisotropy"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.05",
+      "heading": "GEV04.05 — Ruang warna, linear light dan sRGB",
+      "source_pages": [
+        "K53 PBRT4 §4.6; K56 Khronos Data Format §13.3"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.06",
+      "heading": "GEV04.06 — Alpha straight dan premultiplied blending",
+      "source_pages": [
+        "K54 framebuffer/blending format; K56 glTF §5.22.2"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.07",
+      "heading": "GEV04.07 — HDR, exposure dan tone mapping",
+      "source_pages": [
+        "K53 PBRT4 §4.6 color; original tone mapping"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.08",
+      "heading": "GEV04.08 — Format tekstur, kompresi dan dukungan fitur",
+      "source_pages": [
+        "K54 formats/features/images actual compression/feature support"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV04.09",
+      "heading": "GEV04.09 — Aliasing, sampling dan rekonstruksi",
+      "source_pages": [
+        "K53 PBRT4 §8.1; K53 §10.4"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.01",
+      "heading": "GEV05.01 — Flux, intensity, irradiance dan radiance",
+      "source_pages": [
+        "K53 PBRT4 §4.1 radiometry actual"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.02",
+      "heading": "GEV05.02 — Sudut ruang, proyeksi dan hukum kosinus",
+      "source_pages": [
+        "K53 PBRT4 §4.1 solid angle/cos; original integral"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.03",
+      "heading": "GEV05.03 — Spektrum, representasi RGB dan keterbatasan",
+      "source_pages": [
+        "K53 PBRT4 §4.6 Color intro/XYZ"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.04",
+      "heading": "GEV05.04 — BSDF, BRDF dan satuan",
+      "source_pages": [
+        "K53 PBRT4 §§4.3.1,9.1.1 actual BRDF/BTDF/orientation"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.05",
+      "heading": "GEV05.05 — Penyusunan model diffuse Lambert",
+      "source_pages": [
+        "K53 PBRT4 §9.2 Diffuse Reflection; original Lambert integral"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.06",
+      "heading": "GEV05.06 — Fresnel, dielectric dan conductor",
+      "source_pages": [
+        "K53 PBRT4 §§9.3.1–2,9.3.4–6 Fresnel, dielectric/conductor"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.07",
+      "heading": "GEV05.07 — Microfacet, distribusi, masking dan shadowing",
+      "source_pages": [
+        "K53 PBRT4 §§9.6.1–4,9.4,9.7 selected; original normalization"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.08",
+      "heading": "GEV05.08 — PBR metallic–roughness",
+      "source_pages": [
+        "K56 Khronos glTF2 §§3.9.2,5.22; K53 PBRT4 Reflection Models selected"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV05.09",
+      "heading": "GEV05.09 — Direct illumination dan visibility",
+      "source_pages": [
+        "K53 PBRT4 §§12.2,12.4 point/area lights; original visibility estimator"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.01",
+      "heading": "GEV06.01 — Parameter ray dan transformasi",
+      "source_pages": [
+        "K53 PBRT4 §§3.10,6.1"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.02",
+      "heading": "GEV06.02 — Interseksi sphere dan akar kuadrat stabil",
+      "source_pages": [
+        "K53 PBRT4 §6.2 sphere intersection"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.03",
+      "heading": "GEV06.03 — Interseksi triangle dan barycentric coordinates",
+      "source_pages": [
+        "K53 PBRT4 §6.5.3 triangle intersection"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.04",
+      "heading": "GEV06.04 — AABB dan metode slab",
+      "source_pages": [
+        "K53 PBRT4 §6.1/6.8 actual bounds/slabs"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.05",
+      "heading": "GEV06.05 — Closest hit, interval t dan self-intersection",
+      "source_pages": [
+        "K53 PBRT4 §§6.2,6.5.3,6.8; original closest hit"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.06",
+      "heading": "GEV06.06 — Konstruksi BVH",
+      "source_pages": [
+        "K53 PBRT4 §7.3 BVH construction"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.07",
+      "heading": "GEV06.07 — Traversal BVH",
+      "source_pages": [
+        "K53 PBRT4 §7.3 traversal"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.08",
+      "heading": "GEV06.08 — Surface area heuristic dan biaya",
+      "source_pages": [
+        "K53 PBRT4 §7.3 SAH"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV06.09",
+      "heading": "GEV06.09 — Batas robust dan CPU tracer",
+      "source_pages": [
+        "K53 PBRT4 §§6.1–6.8,7.3 selected; original CPU oracle"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.01",
+      "heading": "GEV07.01 — Rendering equation, BRDF dan faktor cosine",
+      "source_pages": [
+        "K53 PBRT4 §§13.1,4.1,9.2 actual transport"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.02",
+      "heading": "GEV07.02 — Estimator Monte Carlo dan support PDF",
+      "source_pages": [
+        "K53 PBRT4 §§2.1.1–4,2.2.2–4 actual MC"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.03",
+      "heading": "GEV07.03 — PDF solid angle dan area",
+      "source_pages": [
+        "K53 PBRT4 §§2.1–2.3, A.5.1–3 PDF conversion; original derivation"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.04",
+      "heading": "GEV07.04 — Importance sampling",
+      "source_pages": [
+        "K53 PBRT4 §2.2.2–4 importance"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.05",
+      "heading": "GEV07.05 — Sampling cosine hemisphere",
+      "source_pages": [
+        "K53 PBRT4 A.5.1–3 cosine hemisphere"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.06",
+      "heading": "GEV07.06 — Direct lighting dan visibilitas",
+      "source_pages": [
+        "K53 PBRT4 §§13.1–13.4 direct lighting"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.07",
+      "heading": "GEV07.07 — Multiple importance sampling dan bobot",
+      "source_pages": [
+        "K53 PBRT4 §2.2–2.3,13.1–4 MIS"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.08",
+      "heading": "GEV07.08 — Path throughput dan bounce",
+      "source_pages": [
+        "K53 PBRT4 §§13.1–4 path throughput"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.09",
+      "heading": "GEV07.09 — Russian roulette dan unbiasedness",
+      "source_pages": [
+        "K53 PBRT4 §§2.2.2–4,13.1–4 Russian roulette"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV07.10",
+      "heading": "GEV07.10 — Varians, konvergensi dan bias denoise",
+      "source_pages": [
+        "K53 PBRT4 §§2.1–2.3,13.1–4; K56 OIDN RT filter docs; original variance model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.01",
+      "heading": "GEV08.01 — Perangkat GPU dan pengajuan pekerjaan",
+      "source_pages": [
+        "K54 shaders/devsandqueues actual; K56 NVIDIA CUDA architecture vendor model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.02",
+      "heading": "GEV08.02 — SIMT, subgroup dan warp",
+      "source_pages": [
+        "K55 Vulkan Guide subgroups, K56 NVIDIA SIMT"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.03",
+      "heading": "GEV08.03 — Antarmuka vertex dan fragment shader",
+      "source_pages": [
+        "K54 shaders/interfaces actual"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.04",
+      "heading": "GEV08.04 — Workgroup compute dan indeks",
+      "source_pages": [
+        "K54 dispatch/limits actual; original invocation model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.05",
+      "heading": "GEV08.05 — Registers, shared memory dan coalescing",
+      "source_pages": [
+        "K56 official CUDA coalescing vendor model; K54 limits"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.06",
+      "heading": "GEV08.06 — Tahapan shader dan batas perangkat",
+      "source_pages": [
+        "K54 shaders/limits actual"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.07",
+      "heading": "GEV08.07 — SPIR-V, environment dan entry point",
+      "source_pages": [
+        "K54 spirvenv; K55 official SPIR-V introduction"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.08",
+      "heading": "GEV08.08 — GLSL layout, binding dan validasi",
+      "source_pages": [
+        "K54 interfaces, K55 shader_memory_layout and validator"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV08.09",
+      "heading": "GEV08.09 — Divergence, derivative dan constraint race",
+      "source_pages": [
+        "K54 shader/spirvenv and K56 SIMT vendor model; original divergence constraints"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.01",
+      "heading": "GEV09.01 — API, loader, layer dan implementasi",
+      "source_pages": [
+        "K54 fundamentals host/device, execution, object model; official loader Guide"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.02",
+      "heading": "GEV09.02 — Core version dan extension",
+      "source_pages": [
+        "K54 v1.4.372 snapshot and current versions Guide; original core1.0 boundary"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.03",
+      "heading": "GEV09.03 — VkInstance dan daftar instance extension",
+      "source_pages": [
+        "K54 initialization instances, enabled layer/extension"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.04",
+      "heading": "GEV09.04 — VkPhysicalDevice, properties, features dan limits",
+      "source_pages": [
+        "K54 devsandqueues Physical Devices and limits"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.05",
+      "heading": "GEV09.05 — Queue family dan pemilihan pekerjaan",
+      "source_pages": [
+        "K54 devsandqueues Queue Family Properties"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.06",
+      "heading": "GEV09.06 — Logical device, enable feature dan queue handle",
+      "source_pages": [
+        "K54 devsandqueues Device Creation, Queue Creation"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.07",
+      "heading": "GEV09.07 — Handle, lifetime dan aturan valid usage",
+      "source_pages": [
+        "K54 fundamentals Object Model/Object Lifetime/Valid Usage"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.08",
+      "heading": "GEV09.08 — Result codes, device loss dan strategi diagnostik",
+      "source_pages": [
+        "K54 fundamentals valid usage, devsandqueues Lost Device"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV09.09",
+      "heading": "GEV09.09 — Model pemilihan device yang dapat diuji",
+      "source_pages": [
+        "K54 devsandqueues device discovery/queues; original CPU model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.01",
+      "heading": "GEV10.01 — Buffer, image, extent dan format",
+      "source_pages": [
+        "K54 resources buffer/image/format"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.02",
+      "heading": "GEV10.02 — Memory type dan heap",
+      "source_pages": [
+        "K54 memory Device Memory Properties"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.03",
+      "heading": "GEV10.03 — Memory requirements dan alignment",
+      "source_pages": [
+        "K54 resources memory requirements and memory alignment"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.04",
+      "heading": "GEV10.04 — Allocation dan bind",
+      "source_pages": [
+        "K54 memory allocation/resources bind"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.05",
+      "heading": "GEV10.05 — Host-visible, coherent dan noncoherent",
+      "source_pages": [
+        "K54 memory Host Access; K55 sync examples"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.06",
+      "heading": "GEV10.06 — Staging upload dan readback",
+      "source_pages": [
+        "K54 memory/resources, K55 Synchronization Examples"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.07",
+      "heading": "GEV10.07 — Subresource dan image layout",
+      "source_pages": [
+        "K54 resources image subresources and synchronization layouts"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.08",
+      "heading": "GEV10.08 — Image view dan sampler",
+      "source_pages": [
+        "K54 resources image views, samplers"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.09",
+      "heading": "GEV10.09 — Descriptor layout, pool, set dan update",
+      "source_pages": [
+        "K54 descriptorsets layout/pool/update"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV10.10",
+      "heading": "GEV10.10 — Masa hidup resource dan batas",
+      "source_pages": [
+        "K54 fundamentals Object Lifetime, memory limits"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.01",
+      "heading": "GEV11.01 — Command pool, buffer dan lifecycle",
+      "source_pages": [
+        "K54 cmdbuffers lifecycle/command pool"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.02",
+      "heading": "GEV11.02 — Queue submit dan fence",
+      "source_pages": [
+        "K54 devsandqueues Queue Submission, synchronization Fences"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.03",
+      "heading": "GEV11.03 — Execution dependency dan memory dependency",
+      "source_pages": [
+        "K54 synchronization Execution and Memory Dependencies"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.04",
+      "heading": "GEV11.04 — Pipeline stages dan access masks",
+      "source_pages": [
+        "K54 synchronization Pipeline Stages/Access Types"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.05",
+      "heading": "GEV11.05 — Image layout transition",
+      "source_pages": [
+        "K54 synchronization Image Layout Transitions"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.06",
+      "heading": "GEV11.06 — Semaphore binary dan timeline",
+      "source_pages": [
+        "K54 synchronization Semaphores"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.07",
+      "heading": "GEV11.07 — Barrier2 dan synchronization2",
+      "source_pages": [
+        "K54 synchronization Pipeline Barriers, synchronization2"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.08",
+      "heading": "GEV11.08 — Queue family ownership",
+      "source_pages": [
+        "K54 synchronization memory range barriers/ownership, K55 Queues"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.09",
+      "heading": "GEV11.09 — Frame in flight dan aturan reuse",
+      "source_pages": [
+        "K54 cmdbuffers pending + K55 sync examples"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV11.10",
+      "heading": "GEV11.10 — Hazard, validator dan pembuktian",
+      "source_pages": [
+        "K54 synchronization, K55 sync examples; original hazard model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.01",
+      "heading": "GEV12.01 — Vertex input dan primitive assembly",
+      "source_pages": [
+        "K54 pipelines Vertex Input State, interfaces"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.02",
+      "heading": "GEV12.02 — Vertex shader dan fragment interface",
+      "source_pages": [
+        "K54 interfaces, pipelines shader state"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.03",
+      "heading": "GEV12.03 — Pipeline layout, descriptor dan push constant",
+      "source_pages": [
+        "K54 descriptorsets Pipeline Layouts/Push Constants"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.04",
+      "heading": "GEV12.04 — Fixed-function raster state",
+      "source_pages": [
+        "K54 primsrast/pipelines raster state"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.05",
+      "heading": "GEV12.05 — Depth dan stencil",
+      "source_pages": [
+        "K54 fragops depth/stencil"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.06",
+      "heading": "GEV12.06 — Blending dan attachment format",
+      "source_pages": [
+        "K54 framebuffer/fragment output blend"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.07",
+      "heading": "GEV12.07 — Dynamic versus static pipeline state",
+      "source_pages": [
+        "K54 pipelines Dynamic State"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.08",
+      "heading": "GEV12.08 — Render pass, subpass dan dynamic rendering",
+      "source_pages": [
+        "K54 renderpass Dynamic Rendering and subpasses"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.09",
+      "heading": "GEV12.09 — Depth/color image transitions",
+      "source_pages": [
+        "K54 synchronization Image Layout Transitions, resources"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV12.10",
+      "heading": "GEV12.10 — Shader/pipeline cache dan resource lifetime",
+      "source_pages": [
+        "K54 pipelines Pipeline Cache/Destruction, fundamentals lifetime"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.01",
+      "heading": "GEV13.01 — Platform surface dan capabilities",
+      "source_pages": [
+        "K54 WSI surface capabilities"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.02",
+      "heading": "GEV13.02 — Swapchain formats, color space dan present modes",
+      "source_pages": [
+        "K54 WSI swapchain formats/colorspace/present modes"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.03",
+      "heading": "GEV13.03 — Image count dan extent",
+      "source_pages": [
+        "K54 WSI image count/extent"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.04",
+      "heading": "GEV13.04 — Acquire synchronization",
+      "source_pages": [
+        "K54 WSI acquire next image"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.05",
+      "heading": "GEV13.05 — Submit dan present sequence",
+      "source_pages": [
+        "K54 WSI queue present/submit; synchronization"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.06",
+      "heading": "GEV13.06 — Per-frame versus per-image semaphore reuse hazards",
+      "source_pages": [
+        "K54 WSI; K55 Guide Swapchain Semaphore Reuse"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.07",
+      "heading": "GEV13.07 — OUT_OF_DATE, SUBOPTIMAL, recreate dan minimized",
+      "source_pages": [
+        "K54 WSI result status/recreation"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.08",
+      "heading": "GEV13.08 — Queue ownership dan surface present support",
+      "source_pages": [
+        "K54 WSI present support, devsandqueues ownership"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV13.09",
+      "heading": "GEV13.09 — Frame pacing dan teardown",
+      "source_pages": [
+        "K54 WSI teardown; K55 present semaphore guide"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.01",
+      "heading": "GEV14.01 — Compute pipeline dan workgroup sizes",
+      "source_pages": [
+        "K54 dispatch, pipelines compute, limits"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.02",
+      "heading": "GEV14.02 — Storage buffer, SSBO dan layout",
+      "source_pages": [
+        "K54 interfaces shader storage/layout; K55 layout"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.03",
+      "heading": "GEV14.03 — Dispatch bounds dan barriers",
+      "source_pages": [
+        "K54 dispatch and synchronization, K55 examples"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.04",
+      "heading": "GEV14.04 — Transfer dan readback",
+      "source_pages": [
+        "K54 memory/transfer synchronization"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.05",
+      "heading": "GEV14.05 — GPU versus CPU timing dan timestamp query",
+      "source_pages": [
+        "K54 queries timestamp availability and validity"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.06",
+      "heading": "GEV14.06 — Validation layer dan debug labels",
+      "source_pages": [
+        "K54 fundamentals usage validation; K55 validation overview"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.07",
+      "heading": "GEV14.07 — Shader reflection dan SPIR-V validation",
+      "source_pages": [
+        "K55 SPIRV-Tools official validator, K54 spirvenv"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.08",
+      "heading": "GEV14.08 — Device loss, recovery dan capability query",
+      "source_pages": [
+        "K54 devsandqueues Lost Device/capability"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV14.09",
+      "heading": "GEV14.09 — Reproducible captures, benchmark dan diagnostics",
+      "source_pages": [
+        "K54 queries/device status; original benchmark/repro model"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV15.01",
+      "heading": "GEV15.01 — Kontrak workload dan oracle",
+      "source_pages": [
+        "K54 dispatch, shaders, limits; original oracle"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV15.02",
+      "heading": "GEV15.02 — Shader dan interface storage buffer",
+      "source_pages": [
+        "K54 interfaces, descriptorsets, spirvenv; K55 compiler/validator; original shader"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV15.03",
+      "heading": "GEV15.03 — Host program, memory dan sinkronisasi",
+      "source_pages": [
+        "K54 memory, descriptorsets, pipelines, cmdbuffers, synchronization; original host"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV15.04",
+      "heading": "GEV15.04 — Reproduksi dan interpretasi bukti",
+      "source_pages": [
+        "K54 fundamentals Valid Usage, K55 validator; original software smoke/evidence"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV15.05",
+      "heading": "GEV15.05 — Dari compute menuju renderer dan driver",
+      "source_pages": [
+        "K54 graphics/WSI, K55 guide; scope and next driver lessons"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    },
+    {
+      "id": "GEV15.06",
+      "heading": "GEV15.06 — Evaluasi lintas rendering dan API",
+      "source_pages": [
+        "Integrative GEV01–15.05 original 65 questions and 4 case rubrics"
+      ],
+      "source_status": "Locator primer actual, original example/derivation; scope selected, API spec version pinned and device features/query distinct. No production/GPU claim absent evidence."
+    }
+  ]
+}

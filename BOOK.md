@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika dan enam domain komputasi sebelumnya selesai sesuai peta. Fase komputasi berlanjut dengan C++ dari dasar hingga rekayasa sistem.*
+*Lima domain matematika dan tujuh domain komputasi sebelumnya selesai sesuai peta. Fase komputasi berlanjut dengan rekayasa grafis dan Vulkan.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering → Programming Language Design → C++ Basic to Wizard. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering → Programming Language Design → C++ Basic to Wizard → Graphics Engineering & Vulkan. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -274964,6 +274964,6379 @@ E1. Kosong gen1, hidup gen1, erase → kosong gen2, berulang, terakhir hidup gen
 **Kasus 4.** Free-list merekam reusable slots unik, retired dikeluarkan; transaksi perubahan ketika alokasi gagal; tests stale, generation exhaustion, invalid index, corpus dan benchmark after correctness. Beri 5 poin kontrak, 5 poin penalaran, 5 poin uji dan batas.
 
 **Kredit dan batas:** K49–K52 source-selected, soal, kasus dan solusi orisinal. Kelulusan latihan bukan audit production, sertifikasi C++, atau jaminan kemampuan hardware/driver. Domain berikutnya Graphics Engineering & Vulkan.
+
+## Graphics Engineering & Vulkan
+
+[Peta domain](books/graphics-engineering-and-vulkan/README.md)
+
+### Bab 1.1 A — Dari geometri, cahaya dan angka menuju citra
+
+Kita akan membuat fondasi grafik yang diperlukan untuk memahami Vulkan dan, sesudahnya, driver Mesa. Matematika sebelumnya memberi vektor, transformasi, integral dan probabilitas. C++ memberi lifetime, resource dan concurrency. Kini kita menyatukan konsep itu untuk menghasilkan gambar.
+
+Target kita bukan sekadar membuat satu segitiga muncul. Kita ingin memahami mengapa hasilnya benar, apa yang sebenarnya dihitung GPU, dan bagaimana memeriksa kegagalan.
+
+#### GEV01.01 — Rendering dan masalah invers
+
+*Graphics* berakar pada Yunani *graphein*, menulis atau menggambar. *Rendering* dalam konteks ini berarti membentuk citra dari deskripsi adegan. Deskripsi itu memuat geometri, material, pencahayaan dan kamera.
+
+Rendering adalah masalah maju: diberikan adegan dan aturan transport cahaya, hitung gambar. Merekonstruksi adegan dari foto adalah masalah invers yang umumnya tidak mempunyai satu jawaban. Bayangan gelap dapat berasal dari material gelap atau pencahayaan lemah.
+
+Kita pisahkan dua pertanyaan:
+
+1. Apakah sebuah bentuk terlihat pada posisi tertentu?
+2. Bila terlihat, berapa banyak cahaya yang sampai ke sensor?
+
+Jawab pertama dapat berguna dalam rasterizer. Jawab kedua memerlukan model cahaya. Renderer fotorealistik membutuhkan keduanya; rasterization dapat dipadukan dengan banyak teknik shading, sedangkan ray tracing juga memerlukan material dan sampling yang tepat.
+
+#### GEV01.02 — Scene, mesh dan primitive
+
+Scene adalah himpunan objek dan aturan penampilan. Mesh adalah representasi permukaan dengan vertex, edge dan face. *Vertex* berasal dari Latin *vertere*, memutar; titik sudut adalah tempat perubahan arah pada poligon.
+
+Segitiga memiliki tiga vertex yang tidak kolinear jika ingin memiliki luas positif. Dengan tiga titik $a,b,c$ di ruang tiga dimensi, vektor normal tak dinormalkan adalah
+
+```math
+n=(b-a)\times(c-a).
+```
+
+Luas segitiga:
+
+```math
+A=\frac12\lVert n\rVert.
+```
+
+Jika titik kolinear, $n=0$, luas nol, dan normal unit tidak dapat dibuat dengan membagi nol. Mesh production harus menangani degenerate primitive.
+
+Primitive ialah bentuk dasar yang diproses algoritma, misalnya triangle. Satu vertex dapat memuat posisi, normal, UV, warna atau atribut lain. Posisi sama tidak berarti semua atribut sama, misalnya batas UV atau tepi tajam.
+
+#### GEV01.03 — Pixel, sample dan citra diskret
+
+*Pixel* berasal dari gabungan picture dan element. Pixel citra digital adalah elemen representasi; pixel fisik monitor adalah perangkat pemancar cahaya. Keduanya tidak sama.
+
+Sample adalah evaluasi suatu fungsi pada posisi tertentu. Kita akan memakai koordinat indeks integer $i,j$, dimensi $W,H$, dan pusat sample pedagogis $(i+1/2,j+1/2)$. Ini bukan klaim semua sample MSAA berlokasi di pusat.
+
+Untuk array row-major satu kanal:
+
+```math
+k=jW+i,\qquad 0\le i<W,\quad 0\le j<H.
+```
+
+Untuk empat kanal interleaved berukuran satu byte, offset $4k$. Pada buffer dengan row pitch $P$ byte dan ukuran pixel $B$ byte:
+
+```math
+\operatorname{offset}=jP+iB.
+```
+
+Pitch dapat lebih besar daripada $WB$ karena padding. Jangan menduga setiap image GPU dapat dipetakan sebagai row-major linear; tiling dan layout adalah bagian kontrak resource.
+
+#### GEV01.04 — Geometri kamera dan visibilitas
+
+Kamera memetakan informasi ruang ke citra dua dimensi. *Projection* berasal dari Latin *proicere*, melempar ke depan. Proyeksi perspektif membuat objek seukuran sama tampak lebih kecil saat lebih jauh.
+
+Untuk model pinhole sederhana, dengan kamera di asal melihat arah positif $z$, titik $(x,y,z)$ untuk $z>0$ memiliki posisi film
+
+```math
+u=f\frac{x}{z},\qquad v=f\frac{y}{z},
+```
+
+dengan $f>0$ jarak bidang film virtual.
+
+Jika $x=2$ dan $z=4$ dengan $f=1$, proyeksi $u=1/2$. Jika $z=8$, proyeksi $u=1/4$.
+
+Ini konvensi khusus untuk model ini. Bab transformasi akan menggunakan konvensi kamera Vulkan yang dinyatakan dengan lengkap. Jangan campur handedness, arah pandang, dan sumbu buffer.
+
+Visibilitas menyatakan apakah sebuah permukaan dapat dilihat dari titik pengamatan tanpa terhalang. Proyeksi saja tidak menjawabnya: dua objek dapat memproyeksikan ke koordinat sama.
+
+#### GEV01.05 — Warna linear dan encoding tampilan
+
+Cahaya mempunyai distribusi spektral. Warna adalah representasi persepsi atau koordinat suatu color space. RGB tidak memberi informasi lengkap seluruh spektrum.
+
+Kita dapat menyimpan kanal linear sebagai bilangan 0–1 untuk model sederhana. Linear artinya operasi seperti penjumlahan energi dapat dilakukan secara proporsional pada basis yang sesuai. Encoding tampilan seperti sRGB menggunakan fungsi transfer, sehingga rata-rata nilai encoded bukan rata-rata cahaya linear.
+
+Pilih dua sample dengan intensitas linear 0 dan 1. Rata-rata energi adalah 0,5. Bila encode sRGB, nilai 0,5 linear menjadi sekitar 0,735. Merata-ratakan 0 dan 1 encoded memberi 0,5 encoded; decode menjadi sekitar 0,214 linear, terlalu gelap.
+
+Kita tidak akan menganggap semua RGB sama: primaries, white point, transfer function dan domain harus diketahui. Model sederhana tidak identik dengan spectral rendering PBRT.
+
+#### GEV01.06 — Sampling, rekonstruksi dan aliasing
+
+*Aliasing* berarti informasi berbeda tampak sama ketika diwakili oleh sample yang tidak cukup. Dalam grafik ia muncul sebagai tepi bergerigi, pola moiré atau flicker.
+
+Misalnya sebuah pixel menutup interval $[0,1]$ dan nilai fungsi 1 pada bagian $[0,1/4]$, 0 di luar itu. Rata-rata area eksak adalah
+
+```math
+\int_0^1 f(x)\,dx=\frac14.
+```
+
+Satu sample pusat di $x=1/2$ menghasilkan 0. Empat sample pusat subinterval pada $1/8,3/8,5/8,7/8$ menghasilkan rata-rata $1/4$.
+
+Hasil empat sample yang tepat pada contoh khusus bukan bukti semua fungsi direkonstruksi dengan empat sample. Sampling theorem membutuhkan asumsi bandlimit dan sampling rate yang tepat. Tepi diskontinu tidak bandlimited.
+
+#### GEV01.07 — Dua pendekatan: rasterization dan ray tracing
+
+Rasterization mengubah primitive yang diproyeksikan menjadi sample yang tercakup pada layar. Kata *raster* merujuk pada pola grid atau sapuan baris. Ray tracing menelusuri sinar (*ray*) untuk mencari interaksi adegan.
+
+Rasterizer umumnya mengolah segitiga menuju fragment, melakukan depth test dan shading. Ray tracer biasanya memulai dari kamera menuju adegan, mencari surface hit, lalu menghitung efek cahaya.
+
+Keduanya dapat muncul bersama dalam renderer hybrid. Bayangan, pantulan, pencahayaan global, transparansi dan efek temporal dapat memiliki teknik yang berbeda.
+
+Tidak tepat menyebut renderer tertentu selalu lebih fotorealistik semata karena memakai ray tracing. Model material, sampling, exposure, noise, filtering, denoise dan data scene menentukan kualitas.
+
+#### GEV01.08 — Oracle pertama: sample dan buffer CPU
+
+*Oracle* adalah jawaban yang diketahui untuk memeriksa implementasi. Kita mulai dari image buffer 5×3 dengan pitch 24 byte dan empat channel. Hasil ditulis ke buffer CPU; tidak menghasilkan gambar sintetis untuk dibandingkan dengan software tertentu, tidak memakai GPU.
+
+Fixture Python berikut menguji luas segitiga, alamat row-pitch, rata-rata sample dan transfer function sederhana. Ia sengaja tidak mengklaim menyamai kualitas renderer produksi.
+
+<!-- python-test: gev-image-principles -->
+```python
+from math import sqrt, isclose
+from fractions import Fraction as F
+
+def sub(a,b):
+    return tuple(x-y for x,y in zip(a,b))
+def cross(a,b):
+    x,y,z=a
+    p,q,r=b
+    return y*r-z*q, z*p-x*r, x*q-y*p
+def area(a,b,c):
+    n=cross(sub(b,a),sub(c,a))
+    return sqrt(sum(x*x for x in n))/2
+
+assert area((0,0,0),(6,0,0),(0,4,0))==12
+assert area((0,0,0),(2,2,2),(3,3,3))==0
+
+w,h,b,pitch=5,3,4,24
+buf=bytearray([255])*(h*pitch)
+for j in range(h):
+    for i in range(w):
+        offset=j*pitch+i*b
+        buf[offset:offset+b]=bytes((i,j,i+j,255))
+assert list(buf[2*pitch+4*b:2*pitch+5*b])==[4,2,6,255]
+for j in range(h):
+    assert buf[j*pitch+w*b:(j+1)*pitch]==bytes([255])*4
+
+def signal(x):
+    return int(x < F(1,4))
+assert signal(F(1,2))==0
+assert sum(signal(F(2*k+1,8)) for k in range(4))/4==0.25
+
+def encode(x):
+    return 12.92*x if x<=0.0031308 else 1.055*x**(1/2.4)-0.055
+def decode(s):
+    return s/12.92 if s<=0.04045 else ((s+0.055)/1.055)**2.4
+assert isclose(encode(0.5),0.7353569830524495)
+assert isclose(decode(0.5),0.21404114048223255)
+for n in range(1001):
+    x=n/1000
+    assert isclose(decode(encode(x)),x,rel_tol=1e-6,abs_tol=1e-8)
+print("image principles: area, row-pitch, sample, 1001 transfer checks")
+```
+
+Buffer berukuran 72 byte dan memuat 60 byte pixel serta 12 byte padding. Kita memastikan padding tidak ditulis.
+
+##### Latihan
+
+1. Apa beda rendering maju dan masalah invers?
+2. Apa peran material dalam renderer?
+3. Hitung luas segitiga (0,0,0),(3,0,0),(0,4,0).
+4. Mengapa segitiga kolinear tidak mempunyai normal unit?
+5. Bolehkah dua vertex dengan posisi sama memiliki UV berbeda?
+6. Hitung indeks pixel (3,2) pada citra 8×4.
+7. Hitung offset RGBA 4 byte pada indeks 19.
+8. Hitung offset (3,2) jika row pitch 40.
+9. Mengapa pitch tidak selalu W×B?
+10. Apa beda pixel fisik dan sample fungsi?
+11. Dengan f=2, x=3,z=6, hitung u.
+12. Apa akibat z bertambah dua kali?
+13. Mengapa projection tidak cukup untuk visibility?
+14. Apa perbedaan warna dan spektrum?
+15. Berapa rata-rata linear 0,2 dan 0,8?
+16. Mengapa average encoded sRGB dapat salah?
+17. Apa itu aliasing?
+18. Hitung area signal bernilai 1 di seperempat interval.
+19. Apakah sampling pusat selalu memberi average area?
+20. Jelaskan beda rasterization/ray tracing.
+21. Mengapa ray tracing tidak otomatis fotorealistik?
+22. Sebutkan dua output yang dapat dipakai sebagai oracle.
+23. Apa risiko membandingkan gambar dari dua renderer dengan exposure berbeda?
+24. Apa ukuran buffer 7×4 dengan pitch 32?
+25. Sebutkan tiga hal yang tidak diuji fixture.
+
+##### Jawaban
+
+1. Rendering menghitung citra dari scene; invers mencoba menemukan scene dari citra yang mungkin tak unik.
+2. Menentukan interaksi cahaya/permukaan.
+3. Setengah 12 = 6.
+4. Cross product nol sehingga norm nol.
+5. Ya, untuk seam/batas normal/material.
+6. 2×8+3=19.
+7. 76 byte.
+8. 2×40+3×4=92 byte.
+9. Padding/alignment atau layout khusus; tidak selalu bisa dimap linear.
+10. Sample bilangan atau nilai fungsi, pixel monitor perangkat.
+11. 1.
+12. u menjadi separuh jika x dan f tetap.
+13. Dua objek dapat memproyeksikan ke lokasi sama tetapi berbeda depth.
+14. Spektrum distribusi fisik panjang gelombang; warna representasi persepsi/basis.
+15. 0,5.
+16. Transfer nonlinear, hasil encoded bukan rata-rata energi.
+17. Hilangnya perbedaan signal saat sampling tidak memadai.
+18. 1/4.
+19. Tidak.
+20. Raster primitive ke coverage; ray menelusuri interaksi adegan.
+21. Material, cahaya, data scene, noise, filtering dan exposure penting.
+22. Luas segitiga analitik, offset buffer yang dihitung tangan.
+23. Perbedaan exposure dapat disalahartikan sebagai perbedaan material.
+24. 4×32=128 byte.
+25. GPU, shading material penuh, visibility 3D, hardware display, Vulkan WSI.
+
+##### Evaluasi
+
+E1. Jelaskan dua representasi scene dan citra. E2. Turunkan offset padded. E3. Buat satu signal yang miss pada sample pusat. E4. Bandingkan linear vs encoded. E5. Tentukan batas klaim renderer/fixture.
+
+##### Solusi
+
+E1. Scene mendeskripsikan geometri, material, lampu, kamera; citra mendeskripsikan sample/reconstruction dalam ruang warna. E2. Setiap j melewati pitch P, i melewati B byte; $jP+iB$. E3. Signal seperempat tepi seperti GEV01.06. E4. Rata energy computed linear lalu encode, bukan sebaliknya. E5. Fixture finite CPU, tidak menyatakan API driver atau renderer berkualitas produksi.
+
+Target 16/20 (4 per soal).
+
+**Kredit:** K53 Pharr, Jakob, Humphreys *Physically Based Rendering: From Theory to Implementation*, 4e, official actual §§1.2,4.6,8.1 (pengantar rendering, color, sampling). K54 Vulkan 1.4.372 official spec/documentation snapshot 52a587d618bb7be59f3ed023843ac813c65c2247. Contoh, fixture dan latihan orisinal.
+
+### Bab 2.1 A — Transformasi, kamera dan ruang clip Vulkan
+
+Kamera virtual mengubah posisi dunia menjadi lokasi gambar. Untuk belajar prosesnya, kita harus memisahkan geometri dari konvensi API. Matriks yang benar secara aljabar dapat memberi gambar terbalik apabila kita menggunakan konvensi sumbu yang berbeda.
+
+Bab ini memilih vektor kolom, matriks mengalikan dari kiri, dunia dan kamera tangan kanan, kamera melihat ke arah −z, x kamera ke kanan, y kamera ke atas. Vulkan tidak memaksa world space memiliki handedness tertentu. Kita gunakan clip volume Vulkan default (depth 0 sampai w, depth clipping aktif), tanpa extension pengubah clip volume.
+
+#### GEV02.01 — Koordinat homogen
+
+Homogen berasal dari Yunani homos (sama) dan genos (jenis). Koordinat homogen memakai satu komponen tambahan untuk menyatukan berbagai transformasi sebagai perkalian matriks.
+
+Titik ruang p=(x,y,z) direpresentasikan dengan (x,y,z,1). Vektor arah v direpresentasikan (v_x,v_y,v_z,0). Untuk titik dengan bobot w bukan nol:
+
+```math
+(x_h,y_h,z_h,w)\sim
+\left(\frac{x_h}{w},\frac{y_h}{w},\frac{z_h}{w},1\right).
+```
+
+Sebagai contoh (4,6,8,2) menunjukkan titik (2,3,4). Translasi menambah vektor ke titik, tidak mengubah vektor arah. Perbedaan ini penting bagi vertex position, tangent dan ray direction.
+
+Koordinat w=0 tidak boleh dibagi menjadi titik Euclidean hingga. Dalam transformasi affine, representasi vektor arah mempunyai w=0. Transformasi projective umum dapat mengubah w. Clip coordinate mempunyai aturan lain yang tidak invariant terhadap perkalian faktor negatif: walau titik projective dapat ekuivalen secara matematika, pipeline clip memakai half-space berorientasi.
+
+#### GEV02.02 — Matriks affine dan komposisi
+
+Affine berasal dari affinis, berkaitan. Transformasi affine mempunyai bentuk linear ditambah translasi:
+
+```math
+p'=Ap+t,\qquad
+M=\begin{pmatrix}A&t\\0&1\end{pmatrix}.
+```
+
+A adalah matriks 3×3, t kolom 3×1 dan baris bawah tiga nol diikuti 1. Untuk vektor arah, hasil Av; t dikalikan bobot nol.
+
+Translasi T(t) dengan t=(3,0,0) dan skala S=diag(2,2,2,1) tidak komutatif. Untuk p=(1,0,0), TSp memberi (5,0,0). STp memberi (8,0,0). Matriks paling kanan bekerja dahulu pada vektor kolom.
+
+Jika A invertible, inverse affine didapat dari p=A^{-1}(p'−t):
+
+```math
+M^{-1}=\begin{pmatrix}A^{-1}&-A^{-1}t\\0&1\end{pmatrix}.
+```
+
+Komposisi model, view lalu proyeksi adalah PVMp. Konvensi vektor baris akan mengubah urutan penulisan. Row-major/column-major penyimpanan array berbeda dari keputusan matematika vektor baris/kolom. Tuliskan indeks yang dipakai saat mengirim uniform buffer atau mengisi layout shader; jangan membalik matriks hanya karena nama array.
+
+Transformasi aktif memindahkan objek dalam frame yang sama. Perubahan koordinat pasif menyatakan objek sama dalam basis lain. Matriks basis kamera-ke-dunia, misalnya, tidak otomatis menjadi view; kita perlu inversenya.
+
+#### GEV02.03 — Basis kamera dan view
+
+View berasal dari pandangan. Kita menentukan posisi mata e, sasaran q, dan vektor up perkiraan a, dengan q≠e dan a tidak sejajar arah pandang. Definisikan:
+
+```math
+f=\frac{q-e}{\|q-e\|},\qquad
+r=\frac{f\times a}{\|f\times a\|},\qquad
+u=r\times f.
+```
+
+Vektor f adalah arah maju dunia, r kanan kamera, u atas kamera. Kamera melihat sepanjang −z kamera, jadi basis kamera-ke-dunia adalah r,u,−f. r×u=−f sehingga basis tangan kanan.
+
+Untuk mengubah titik dunia p menjadi kamera, kurangi e, lalu ambil dot product:
+```math
+p_v=(r\cdot(p-e),\,u\cdot(p-e),\,-f\cdot(p-e)).
+```
+
+Matriks view:
+```math
+V=\begin{pmatrix}
+r_x&r_y&r_z&-r\cdot e\\
+u_x&u_y&u_z&-u\cdot e\\
+-f_x&-f_y&-f_z&f\cdot e\\
+0&0&0&1
+\end{pmatrix}.
+```
+
+Bukti: koordinat dalam basis ortonormal adalah proyeksi dot product. Inverse view adalah kamera-ke-dunia, dengan rotasi transpose dan translasi e.
+
+Contoh e=(0,0,5), q=(0,0,0), up=(0,1,0). f=(0,0,−1), r=(1,0,0), u=(0,1,0). Titik dunia origin menjadi (0,0,−5), depan kamera.
+
+Jika arah hampir sejajar up, cross product mendekati nol dan normalisasi tidak stabil. Tolak input degenerat atau pilih sumbu up alternatif yang paling tidak sejajar. Jangan memakai epsilon sembarang sebagai bukti semua kasus aman; tetapkan batas berdasarkan skala dan presisi.
+
+#### GEV02.04 — Derivasi proyeksi perspektif
+
+Perspektif berasal dari perspicere, melihat menembus. Geometri pinhole menyatakan objek lebih jauh tampak lebih kecil. Dari segitiga sebangun, jika jarak depan kamera d=−z_v positif dan setengah tinggi bidang near h, proyeksi vertikal NDC adalah ny/(hd). Untuk vertical field of view θ, h=n tan(θ/2). Definisikan s=cot(θ/2), aspek a=width/height.
+
+```math
+x_d=\frac{s x_v}{a d},\qquad y_d=\frac{s y_v}{d}.
+```
+
+Untuk menghasilkan pembagian oleh d melalui clip w, pilih w_c=−z_v=d. Near n positif dan far F>n. Vulkan default ingin z_d=0 pada d=n dan z_d=1 pada d=F. Bentuk z_c=A d+B memberikan z_d=A+B/d. Selesaikan dua persamaan:
+
+```math
+A+\frac{B}{n}=0,\qquad A+\frac{B}{F}=1,
+```
+
+sehingga A=F/(F−n) dan B=−Fn/(F−n). Matriks proyeksi yang sesuai:
+
+```math
+P=\begin{pmatrix}
+s/a&0&0&0\\
+0&s&0&0\\
+0&0&-\frac{F}{F-n}&-\frac{Fn}{F-n}\\
+0&0&-1&0
+\end{pmatrix}.
+```
+
+Uji near (0,0,−n) menghasilkan z_c=0, w=n; far menghasilkan z_c=w=F. Titik (h a,h,−n) di sudut atas-kanan menghasilkan x_d=y_d=1. Bila n=1, F=9, θ=90°, aspek 1, titik (2,0,−4) menjadi x_d=1/2, z_d=27/32.
+
+Depth tidak linear terhadap jarak, karena A+B/d. Turunannya Fn/((F−n)d²) positif namun mengecil dengan jarak. Dekat kamera mendapat perubahan depth lebih besar per meter pada proyeksi biasa; presisi akhirnya bergantung pada format depth. Reverse-Z dijelaskan bersama depth test; ia memerlukan pasangan matriks, clear value, compare op dan depth-range yang konsisten.
+
+Syarat: θ di antara 0 dan π, aspek positif, far lebih besar dari near positif. Viewport Y convention dibahas nanti. Dalam Vulkan tidak ada matriks kamera otomatis; shader atau aplikasi menyediakan Position yang sesuai.
+
+#### GEV02.05 — Proyeksi ortografis
+
+Ortho berarti lurus atau tegak; graph berarti menggambar. Proyeksi ortografis memakai sinar paralel, sehingga ukuran proyeksi tidak berubah dengan d jika lebar/tinggi objek tetap.
+
+Ambil l lebih kecil dari r, b lebih kecil dari t, far lebih besar dari near positif, x_v dalam [l,r], y_v dalam [b,t], z_v=−d. Skala dan translasi yang memetakan interval ke NDC:
+
+```math
+x_d=\frac{2x_v-r-l}{r-l},\qquad
+y_d=\frac{2y_v-t-b}{t-b},\qquad
+z_d=\frac{-z_v-n}{F-n}.
+```
+
+Matriks (w_c=1):
+
+```math
+O=\begin{pmatrix}
+2/(r-l)&0&0&-(r+l)/(r-l)\\
+0&2/(t-b)&0&-(t+b)/(t-b)\\
+0&0&-1/(F-n)&-n/(F-n)\\
+0&0&0&1
+\end{pmatrix}.
+```
+
+Contoh l=−2,r=2,b=−1,t=1,n=1,F=5. Titik (1,1,−3) dipetakan (1/2,1,1/2). Pada z_v=−4, x,y tetap sama dan depth berubah menjadi 3/4.
+
+Ortografis berguna untuk editor, UI, map atau proyeksi directional light, tetapi tidak meniru efek perspective foreshortening. Near/far tetap diperlukan untuk clip depth default.
+
+#### GEV02.06 — Clip space Vulkan
+
+Clip berarti memotong bagian di luar batas. Setelah stage shader vertex processing terakhir menghasilkan Position, Vulkan default menentukan view volume melalui:
+
+```math
+-w_c\leq x_c\leq w_c,\quad
+-w_c\leq y_c\leq w_c,\quad
+0\leq z_c\leq w_c.
+```
+
+Ini adalah enam half-space linear dalam empat koordinat. Perhatikan depth Vulkan default dari nol sampai w, bukan −w sampai w seperti desain clip convention yang lain. Ekstensi depth-clip-control dapat mengubah batas bawah depth menjadi −w jika diaktifkan sesuai fitur. Depth clipping dapat pula dinonaktifkan melalui state/feature yang relevan; bab ini tidak melakukannya.
+
+Contoh (0,0,−1/2,1) berada di luar bidang near Vulkan default. (2,0,1,2) berada tepat di bidang kanan dan far? Tidak: x=w, tetapi z=1 lebih kecil dari w sehingga hanya berada di bidang kanan. (0,0,0,−1) tidak memenuhi pasangan batas x/y. w=0 dalam clip volume memaksa x=y=z=0; vektor nol bukan titik proyektif sah. Fixture hanya membagi w positif.
+
+Membuang seluruh triangle hanya karena salah satu vertex di luar merupakan kesalahan: sisi dapat memotong volume dan sebagian geometri tetap terlihat. Clipping pemotongan berbeda dari face culling berdasarkan winding.
+
+#### GEV02.07 — Homogeneous clipping
+
+Homogeneous clipping dilakukan sebelum perspective division agar koordinat tetap linear pada sisi. Untuk satu plane definisikan fungsi H(v) bernilai nonnegatif di dalam. Plane kiri x+w, kanan w−x, bawah y+w, atas w−y, near z, far w−z.
+
+Untuk sisi A ke B:
+```math
+Q(t)=(1-t)A+tB,\qquad H(Q(t))=(1-t)H(A)+tH(B).
+```
+Jika tanda H(A),H(B) berlawanan, intersection tercapai saat:
+```math
+t=\frac{H(A)}{H(A)-H(B)}.
+```
+
+Contoh edge A=(0,0,−1,2), B=(0,0,1,3). Near H=z, t=1/2, Q=(0,0,0,5/2). Membagi dulu pada kedua ujung memberi bentuk berbeda untuk interpolasi atribut.
+
+Algoritma Sutherland–Hodgman untuk polygon convex: kunjungi edge secara siklik, pertahankan B bila inside, masukkan intersection bila pindah side; inside→inside keluarkan B, inside→outside intersection saja, outside→inside intersection lalu B, outside→outside tidak keluaran. Ulangi enam plane. Polygon hasil dapat mempunyai lebih dari tiga vertex; triangulasi fan setelah membuang degenerasi selama polygon cembung.
+
+Atribut smooth di vertex hasil clipping mengikuti interpolasi yang sesuai pada posisi baru. Untuk sisi dalam original clip homogeneous parameter t, smooth value pada endpoint baru diperoleh dengan linear interpolation pada t sebelum perspective-correct interpolation saat rasterisasi. Flat tetap mengikuti provoking vertex semantics, bukan interpolasi smooth. Noperspective membutuhkan penanganan berbeda; oracle bab ini hanya posisi dan satu smooth atribut.
+
+Hasil di plane termasuk inside. Batas hampir nol untuk floating point membutuhkan kebijakan stabil; fixture memakai Fraction agar perpotongan matematis tepat, bukan mengklaim presisi hardware.
+
+#### GEV02.08 — NDC dan viewport
+
+NDC adalah normalized device coordinates. Normalized di sini berarti rentang koordinat dibuat seragam untuk pemetaan berikutnya. Dalam default Vulkan sesudah pembagian w positif:
+```math
+(x_d,y_d,z_d)=(x_c/w_c,y_c/w_c,z_c/w_c).
+```
+x,y berada −1 sampai 1, depth 0 sampai 1.
+
+Untuk viewport origin (X,Y), width W positif, height H bertanda, minDepth m dan maxDepth M:
+```math
+x_f=X+\frac{W}{2}(x_d+1),\quad
+y_f=Y+\frac{H}{2}(y_d+1),\quad
+z_f=m+(M-m)z_d.
+```
+
+Default framebuffer x kanan, y turun. Jika H positif, y_d=−1 dipetakan ke Y dan y_d=1 ke Y+H. Karena kamera kita y naik, tampilan dapat terbalik. Supaya y_d=+1 tampil di atas, kita dapat memakai Y=height, H=−height (dukungan core Vulkan 1.1 dan kondisi valid usage). Alternatif: flip y pada matriks proyeksi dengan viewport positif. Jangan melakukan keduanya tanpa maksud.
+
+Contoh viewport X=0,Y=600,W=800,H=−600. NDC (0,0,1/2) menjadi (400,300,1/2). NDC (−1,+1,0) menjadi (0,0,0). NDC (+1,−1,1) menjadi (800,600,1), batas kontinu, bukan indeks pixel terakhir.
+
+Viewport menentukan transformasi, sedangkan scissor membatasi sampel di framebuffer. Nilai m,M umumnya di [0,1] (ekstensi dapat mengubah batas); m≤M tidak wajib. Mengubah viewport height bertanda membalik signed area framebuffer, sehingga pengaturan frontFace harus konsisten.
+
+#### GEV02.09 — Transformasi normal dan handedness
+
+Normal berasal dari norma, alat siku atau aturan. Secara geometri normal bidang tegak lurus tangent. Bila p'=Ap+t, tangent berubah menjadi Av. Agar n' tetap tegak lurus semua tangent yang berubah, ambil:
+
+```math
+n'=A^{-T}n,\qquad
+(n')^T(Av)=n^TA^{-1}Av=n^Tv=0.
+```
+
+Syarat A invertible. Normal biasanya dinormalisasi ulang untuk shader lighting. Translasi tidak mempengaruhi normal. Untuk rotasi ortonormal, A^{-T}=A; untuk skala nonuniform, menggunakan A langsung sering keliru.
+
+Contoh tangent v=(1,1,0), normal n=(1,−1,0). A=diag(2,1,1). Av=(2,1,0); An=(2,−1,0) menghasilkan dot 3 (tidak ortogonal), A^{-T}n=(1/2,−1,0) menghasilkan dot 0.
+
+Handedness adalah orientasi basis. Transformasi affine dengan det A negatif menukar orientasi. Identitas cross product:
+```math
+(Au)\times(Av)=\det(A)\,A^{-T}(u\times v).
+```
+Bukti: ambil dot dengan Aw; kedua sisi memberi det(A) kali triple product awal untuk semua w. Karena A invertible, Aw merentang ruang. Tanda det menentukan apakah normal yang dihitung dari winding searah inverse-transpose normal. Refleksi dapat membuat winding terbalik; jangan sekadar menukar normal tanpa memperhatikan pengaturan culling dan definisi sisi luar.
+
+Jika A singular (misal skala satu sumbu nol), inverse normal matrix tidak ada. Pilih kebijakan: tolak transformasi untuk mesh yang memerlukan normal; atau bangun ulang normal geometri pada permukaan nondegenerate yang masih tersisa. Tidak ada inverse ajaib.
+
+##### Fixture CPU exact arithmetic
+
+Python Fraction dipakai untuk near/far dan clipping, float untuk basis orthonormal umum dengan tolerance. Fixture menguji matriks yang dipilih, bukan Vulkan device maupun shader execution.
+
+<!-- python-test: gev-camera-clip-oracle -->
+```python
+from fractions import Fraction as Q
+from math import sqrt, isclose
+
+def dot(a, b):
+    return sum(x*y for x, y in zip(a,b))
+
+def mm(a, b):
+    return tuple(tuple(dot(row, col) for col in zip(*b)) for row in a)
+
+def mv(a, v):
+    return tuple(dot(row,v) for row in a)
+
+def cross(a,b):
+    x,y,z=a; u,v,w=b
+    return (y*w-z*v,z*u-x*w,x*v-y*u)
+
+def unit(v):
+    n=sqrt(dot(v,v))
+    if n == 0:
+        raise ValueError("zero direction")
+    return tuple(x/n for x in v)
+
+def look_at(eye,target,up):
+    f=unit(tuple(t-e for e,t in zip(eye,target)))
+    r=unit(cross(f,up))
+    u=cross(r,f)
+    back=tuple(-x for x in f)
+    return tuple(tuple(row)+(-dot(row,eye),) for row in (r,u,back))+((0,0,0,1),)
+
+def perspective(s, aspect, n, far):
+    s,aspect,n,far=map(Q,(s,aspect,n,far))
+    assert s>0 and aspect>0 and far>n>0
+    return ((s/aspect,0,0,0),(0,s,0,0),
+            (0,0,-far/(far-n),-far*n/(far-n)),(0,0,-1,0))
+
+def ortho(l,r,b,t,n,far):
+    l,r,b,t,n,far=map(Q,(l,r,b,t,n,far))
+    return ((2/(r-l),0,0,-(r+l)/(r-l)),
+            (0,2/(t-b),0,-(t+b)/(t-b)),
+            (0,0,-1/(far-n),-n/(far-n)),(0,0,0,1))
+
+def ndc(v):
+    assert v[3]>0
+    return tuple(Q(x)/Q(v[3]) for x in v[:3])
+
+planes=(lambda v:v[3]+v[0],lambda v:v[3]-v[0],
+        lambda v:v[3]+v[1],lambda v:v[3]-v[1],
+        lambda v:v[2],lambda v:v[3]-v[2])
+
+def lerp(a,b,t):
+    return tuple((1-t)*x+t*y for x,y in zip(a,b))
+
+def clip(poly):
+    # Vertices may be (xc,yc,zc,wc,smooth_attribute).
+    poly=[tuple(map(Q,p)) for p in poly]
+    for H in planes:
+        if not poly:
+            break
+        out=[]
+        a=poly[-1]
+        for b in poly:
+            ha,hb=H(a),H(b)
+            if (ha>=0)!=(hb>=0):
+                p=lerp(a,b,ha/(ha-hb))
+                if not out or p!=out[-1]:
+                    out.append(p)
+            if hb>=0 and (not out or b!=out[-1]):
+                out.append(b)
+            a=b
+        if len(out)>1 and out[0]==out[-1]:
+            out.pop()
+        poly=out
+    return poly
+
+def viewport(p,X,Y,W,H,m=0,M=1):
+    x,y,z=p
+    return (Q(X)+Q(W)*(x+1)/2,Q(Y)+Q(H)*(y+1)/2,m+(M-m)*z)
+
+T=((1,0,0,3),(0,1,0,0),(0,0,1,0),(0,0,0,1))
+S=((2,0,0,0),(0,2,0,0),(0,0,2,0),(0,0,0,1))
+assert mv(mm(T,S),(1,0,0,1))==(5,0,0,1)
+assert mv(mm(S,T),(1,0,0,1))==(8,0,0,1)
+assert mv(T,(1,0,0,0))==(1,0,0,0)
+V=look_at((0,0,5),(0,0,0),(0,1,0))
+assert mv(V,(0,0,0,1))==(0,0,-5,1)
+assert mv(V,(0,0,5,1))==(0,0,0,1)
+V2=look_at((3,4,2),(1,1,-2),(0,1,0))
+assert all(isclose(x,0,abs_tol=1e-12) for x in mv(V2,(3,4,2,1))[:3])
+assert isclose(dot(V2[0][:3],V2[1][:3]),0,abs_tol=1e-12)
+P=perspective(1,1,1,9)
+assert ndc(mv(P,(0,0,-1,1)))==(0,0,0)
+assert ndc(mv(P,(0,0,-9,1)))==(0,0,1)
+assert ndc(mv(P,(2,0,-4,1)))==(Q(1,2),0,Q(27,32))
+assert ndc(mv(P,(1,1,-1,1)))==(1,1,0)
+O=ortho(-2,2,-1,1,1,5)
+assert ndc(mv(O,(1,1,-3,1)))==(Q(1,2),1,Q(1,2))
+tri=[(0,0,-1,2,0),(1,0,1,3,10),(0,1,1,3,20)]
+clipped=clip(tri)
+assert len(clipped)==4
+assert all(H(v)>=0 for H in planes for v in clipped)
+assert {(v[0],v[1],v[2],v[3],v[4]) for v in clipped if v[2]==0}=={
+    (Q(1,2),0,0,Q(5,2),5),(0,Q(1,2),0,Q(5,2),10)}
+assert clip([(4,0,1,2),(5,1,1,2),(5,-1,1,2)])==[]
+assert viewport((Q(0),Q(0),Q(1,2)),0,600,800,-600)==(400,300,Q(1,2))
+assert viewport((Q(-1),Q(1),Q(0)),0,600,800,-600)==(0,0,0)
+assert dot((2,1,0),(2,-1,0))==3
+assert dot((2,1,0),(Q(1,2),-1,0))==0
+```
+
+Fixture menyederhanakan projection cotangent sebagai parameter s yang diberikan. Near/far, corner dan clipping menggunakan expected value terpisah yang diturunkan dari geometri. Ia tidak mengukur perilaku GPU, subpixel rounding atau valid usage API.
+
+##### Sumber aktual
+
+K53 — Pharr, Jakob, Humphreys, Physically Based Rendering, 4e: [§3.1 Coordinate Systems](https://pbr-book.org/4ed/Geometry_and_Transformations/Coordinate_Systems), [§3.9 Transformations](https://pbr-book.org/4ed/Geometry_and_Transformations/Transformations), [§3.10 Applying Transformations](https://pbr-book.org/4ed/Geometry_and_Transformations/Applying_Transformations), [§5.2 Projective Camera Models](https://pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models). PBRT menggunakan camera convention sendiri dan NDC raster x/y 0..1; tidak disalin sebagai Vulkan clip matrix. Derivasi bab ini memakai tangan kanan dan Vulkan default.
+
+K54 — Khronos Vulkan-Docs v1.4.372, exact commit 52a587d618bb7be59f3ed023843ac813c65c2247, [chapters/vertexpostproc.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/vertexpostproc.adoc), Primitive Clipping, Clipping Shader Outputs, Coordinate Transformations, Controlling the Viewport, blob 015cd70237ed0b1b1e0b0ac9e6a78b227fd415bc. Bagian extension dipisahkan dari default; contoh dan fixture asli.
+
+#### Latihan bertahap
+
+1. Konversi (8,2,−4,2) ke titik 3D.
+2. Representasi homogen arah (3,2,1)?
+3. Apakah w=0 dapat dipakai pembagian perspective?
+4. Translasi t=(4,0,0) terhadap arah (1,0,0)?
+5. Translasi sama terhadap titik (1,0,0)?
+6. Untuk S skala 3 dan T translasi x=2, TSp untuk p=(1,0,0)?
+7. STp untuk p yang sama?
+8. Beda world-to-view dan camera-to-world.
+9. Apakah row-major menentukan urutan aljabar otomatis?
+10. Inverse translasi (3,−4,2)?
+11. f untuk eye (0,0,4), target origin?
+12. r untuk soal 11, up=(0,1,0)?
+13. u?
+14. Origin dalam view?
+15. Eye dalam view?
+16. Apa masalah up sejajar f?
+17. Jika θ=90°, berapa s?
+18. Untuk aspek 2, s=1, titik x=2,d=4, x_d?
+19. Near n=1,F=9; z_d pada d=1?
+20. Depth pada d=9?
+21. Depth pada d=3?
+22. Jika n=2,F=10, w_c pada z=−5?
+23. FOV terlalu mendekati π, apa risiko?
+24. Mengapa finite far harus lebih besar dari near?
+25. Ortho l=−4,r=4, x=2, x_d?
+26. Ortho n=2,F=6,d=4, z_d?
+27. Apakah ukuran ortho berubah karena d?
+28. Apakah posisi (0,0,−1,2) inside default Vulkan?
+29. (2,0,1,2) inside?
+30. (0,3,1,2) inside?
+31. (0,0,3,2) inside?
+32. Apakah satu vertex outside cukup membuang triangle?
+33. Near plane function H?
+34. Jika H(A)=−2,H(B)=6, t intersection?
+35. Inside→outside keluarkan vertex apa?
+36. Outside→inside keluarkan vertex apa?
+37. Apakah smooth dan flat diperlakukan sama?
+38. NDC (0,0,0) pada viewport 800×600 positif?
+39. NDC (−1,+1,0) pada viewport Y=600,H=−600?
+40. Apakah viewport sama dengan scissor?
+41. Depth range min=0.2,max=0.8,z_d=1/2, z_f?
+42. Apa efek viewport H negatif pada signed area?
+43. A=diag(3,1,1), v=(1,1,0), n=(1,−1,0); Av?
+44. A^{-T}n?
+45. Dot hasil soal 43–44?
+46. Mengapa An tidak tepat?
+47. Matriks rotasi ortonormal: A^{-T} sama dengan apa?
+48. A=diag(−1,1,1); determinant?
+49. Apakah normal inverse-transpose ada untuk A=diag(1,0,1)?
+50. Mengapa fixture CPU bukan bukti GPU?
+
+#### Evaluasi mandiri
+
+1. Turunkan inverse affine untuk p'=Ap+t, sebutkan syarat.
+2. Hitung view untuk eye (1,2,5), target (1,2,0), up (0,1,0), lalu titik dunia (3,6,1).
+3. Turunkan A,B dalam z_d=A+B/d untuk n=2,F=8.
+4. Dengan kriteria soal 3, d=4, s=1, aspek 2, titik x=2,y=1. Hitung NDC.
+5. Ortho l=−2,r=6,b=−1,t=3,n=1,F=9 pada titik (2,1,−5).
+6. Hitung intersection near A=(−1,0,−2,2), B=(1,0,2,4), smooth a_A=2,a_B=8.
+7. Jelaskan mengapa perspektif division sebelum clipping bisa menghasilkan hasil palsu.
+8. NDC (1/2,−1/2,3/4), viewport X=10,Y=210,W=400,H=−200,min=0,max=1.
+9. Buktikan inverse-transpose menjaga dot product n·v.
+10. Untuk refleksi x, jelaskan hubungan normal geometris cross product, inverse-transpose dan winding.
+
+#### Pembahasan latihan
+
+1. (4,1,−2).
+2. (3,2,1,0).
+3. Tidak, pembagian tidak terdefinisi.
+4. (1,0,0), translasi dikalikan w=0.
+5. (5,0,0).
+6. (5,0,0).
+7. (9,0,0).
+8. Inverse satu sama lain, view mengubah basis dunia ke kamera.
+9. Tidak; layout memori bukan konvensi aljabar.
+10. (−3,4,−2).
+11. (0,0,−1).
+12. (1,0,0).
+13. (0,1,0).
+14. (0,0,−4).
+15. (0,0,0).
+16. Cross product nol, basis tidak bisa dinormalisasi.
+17. 1.
+18. 1/4.
+19. 0.
+20. 1.
+21. 9/8−9/24=3/4.
+22. 5.
+23. s mendekati 0; perspektif degenerate pada θ=π dan konfigurasi ekstrem tidak stabil.
+24. Agar interval depth tak kosong dan denominator bukan nol.
+25. 1/2.
+26. 1/2.
+27. Tidak untuk skala kamera sama.
+28. Tidak, z negatif.
+29. Ya, tepat bidang kanan.
+30. Tidak karena y>w.
+31. Tidak karena z>w.
+32. Tidak, triangle dapat berpotongan view volume.
+33. H=z_c.
+34. (−2)/(−8)=1/4.
+35. Intersection saja.
+36. Intersection lalu vertex tujuan.
+37. Tidak; flat mengikuti provoking vertex.
+38. (400,300,0).
+39. (0,0,0).
+40. Tidak; viewport memetakan, scissor membatasi.
+41. 0.5.
+42. Membalik signed area untuk lebar positif tetap.
+43. (3,1,0).
+44. (1/3,−1,0).
+45. 0.
+46. An=(3,−1,0), dot=8.
+47. A.
+48. −1, orientasi berbalik.
+49. Tidak, A singular.
+50. Fixture menguji aritmetika model, bukan shader/driver/device atau precision rules.
+
+#### Pembahasan evaluasi
+
+1. A invertible; inverse p=A^{-1}p'−A^{-1}t. Matriks blok bawah tetap (0,1).
+2. Basis r=(1,0,0), u=(0,1,0), back=(0,0,1), translasi view −eye. Hasil (2,4,−4).
+3. A+B/2=0, A+B/8=1. Kurangi, B(1/8−1/2)=1, B=−8/3; A=4/3.
+4. x_d=2/(2*4)=1/4, y_d=1/4, z_d=4/3−8/12=2/3.
+5. x_d=(4−6+2)/8=0, y_d=(2−3+1)/4=0, z_d=(5−1)/(9−1)=1/2.
+6. H(A)=−2,H(B)=2, t=1/2. Q=(0,0,0,3), atribut 5.
+7. w dapat berubah di sepanjang sisi atau nol/negatif, sehingga projective division sebelum clip kehilangan half-space linear dan bisa memunculkan titik di belakang kamera seolah depan. Interpolasi t juga berubah.
+8. x=10+200*1.5=310, y=210−100*0.5=160, depth=3/4.
+9. (A^{-T}n)^T Av=n^TA^{-1}Av=n^Tv. Untuk tangent awal dot nol, hasil tetap nol.
+10. det A negatif. Cross product dua tangent berubah menjadi det(A)A^{-T} normal lama, berlawanan tanda dengan inverse-transpose normal yang mempertahankan sisi geometris sesuai definisi. Culling/front face dan pilihan orientation perlu disesuaikan.
+
+### Bab 3.1 A — Rasterisasi triangle, coverage dan depth
+
+Rasterisasi mengubah primitive geometris menjadi sampel yang dapat diproses fragment shader. Kita melanjutkan konvensi bab kamera: koordinat framebuffer x bertambah ke kanan, y bertambah ke bawah. Dalam bab ini model CPU mengerjakan triangle biasa yang sudah di-clip, viewport dan depth default, tanpa conservative rasterization, fragment shading rate khusus atau extension lain. Ini bukan implementasi semua aturan Vulkan.
+
+#### GEV03.01 — Edge function triangle
+
+Raster berasal dari gagasan kisi garis pemindaian. Pixel mewakili unit grid gambar; sample adalah lokasi tertentu di dalam atau pada batas unit pixel. Triangle di framebuffer adalah daerah kontinu; rasterizer memutuskan sample mana yang berada di dalamnya.
+
+Untuk edge dari A=(a_x,a_y) ke B=(b_x,b_y), gunakan determinant:
+
+```math
+E(A,B,P)=(b_x-a_x)(p_y-a_y)-(b_y-a_y)(p_x-a_x).
+```
+
+Nilai nol berarti P berada pada garis tak berhingga yang memuat AB. Tanda E memberi sisi garis. Karena y framebuffer bertambah ke bawah, interpretasi visual tanda terbalik dibandingkan diagram sumbu y ke atas.
+
+Contoh A=(0,0), B=(4,0). Untuk P=(1,1), E=4 positif. Untuk P=(1,−1), E=−4. P=(5,0) memberi 0, tetapi berada di luar ruas AB; sebab edge function menguji half-plane, bukan jarak pada ruas.
+
+Untuk triangle A,B,C dengan E(A,B,C) positif, interior memenuhi E(A,B,P), E(B,C,P), E(C,A,P) semuanya positif. Jika orientasi negatif, balik urutan dua vertex atau gunakan tanda yang konsisten. Equality di edge memerlukan kebijakan tie-break bab berikutnya.
+
+Karena E affine-linear terhadap P, kita dapat memperbarui nilai pada sample berikutnya:
+```math
+E(x+1,y)=E(x,y)-(b_y-a_y),\qquad
+E(x,y+1)=E(x,y)+(b_x-a_x).
+```
+Ini membantu implementasi incremental. CPU oracle kita sengaja menghitung ulang agar lebih mudah diverifikasi; optimasi bukan tujuan pertama.
+
+#### GEV03.02 — Winding dan face culling
+
+Winding adalah urutan melingkar vertex. Pada model kita, determinant E(A,B,C) positif berarti visual clockwise (y ke bawah), bukan counter-clockwise.
+
+Spesifikasi Vulkan memakai area a bertanda dengan minus pada shoelace framebuffer:
+```math
+a=-\frac12\sum_{i=0}^{n-1}
+(x_i y_{i+1}-x_{i+1}y_i),\qquad (i+1)\bmod n.
+```
+Untuk triangle, a=−E(A,B,C)/2. Vulkan frontFace COUNTER_CLOCKWISE memilih a positif; CLOCKWISE memilih a negatif. Zero-area triangle bukan front-facing.
+
+Contoh A=(0,0), B=(4,0), C=(0,4) mempunyai E=16, area Vulkan a=−8. Visual clockwise, front-facing jika CLOCKWISE. Dengan cullMode BACK dan frontFace COUNTER_CLOCKWISE, triangle dibuang. Jika winding dibalik, tanda berubah.
+
+Clip dapat menghasilkan polygon lebih dari tiga vertex; Vulkan mengizinkan area determination berdasarkan polygon clipped atau unclipped sebagaimana aturan rasterization. Oracle ini hanya menerima triangle yang sudah siap dalam framebuffer, lalu menghitung tanda dari tiga vertex.
+
+Cull mode memilih NONE, FRONT, BACK atau FRONT_AND_BACK. Culling tidak sama dengan clipping dan tidak selalu menentukan occlusion (tertutup oleh objek lain). Double-sided material dapat memilih tidak mencull. Skala negatif object dan flip viewport y dapat mengubah winding; tentukan frontFace dari convention yang benar-benar dipakai.
+
+#### GEV03.03 — Signed area dan barycentric coordinates
+
+Barycentric berasal dari barys (berat) dan center. Koordinat barycentric menggambarkan titik sebagai bobot tiga vertex. Untuk triangle nondegenerate dengan D=E(A,B,C), definisikan:
+
+```math
+\lambda_A=\frac{E(B,C,P)}D,\quad
+\lambda_B=\frac{E(C,A,P)}D,\quad
+\lambda_C=\frac{E(A,B,P)}D.
+```
+
+Karena edge function menurunkan signed subarea, ketiga bobot berjumlah satu. Bukti: ekspansi determinant menunjukkan E(B,C,P)+E(C,A,P)+E(A,B,P)=D; koefisien x dan y dari P saling menghapus. Dengan mengganti P=A,B,C, kita memperoleh (1,0,0), (0,1,0), (0,0,1). Karena pemetaan affine, hasil rekontruksi P=λ_A A+λ_B B+λ_C C benar untuk seluruh plane.
+
+Contoh A=(0,0), B=(4,0), C=(0,4), P=(1,2):
+```math
+\lambda_A=\frac14,\quad\lambda_B=\frac14,\quad\lambda_C=\frac12.
+```
+Rekonstruksi (1,2) dan jumlah satu. Ketiga bobot nonnegatif iff titik di dalam atau pada boundary untuk triangle nondegenerate.
+
+Degenerate triangle D=0 tidak memiliki koordinat barycentric unik; jangan membagi D. Model filled triangle kita tidak menghasilkan coverage untuk kasus ini. Mode rasterisasi lain, seperti conservative rasterization, dapat memiliki aturan tambahan yang tidak dicakup.
+
+#### GEV03.04 — Sample pixel dan aturan shared edge
+
+Single sample model Vulkan menempatkan sample di pusat fragment pixel biasa, yaitu (i+1/2,j+1/2) untuk raster 1×1 tanpa fitur khusus. Jika semua edge equality disertakan untuk setiap triangle, dua triangle berbagi diagonal dapat menggambar sample yang sama dua kali. Jika semua equality ditolak, muncul celah.
+
+Khronos Vulkan menjamin tepat satu polygon mencakup sample edge bersama ketika dua polygon terletak pada sisi berlawanan dari edge identik. Spesifikasi berlaku sesuai kondisi tersebut; bukan kewajiban menyebut semua vendor memakai implementasi top-left tertentu.
+
+Untuk CPU oracle kita memilih aturan top-left yang eksplisit. Normalisasikan winding menjadi D positif (visual clockwise pada y-down). Edge inclusion jika:
+- dy negatif (edge menuju ke atas); atau
+- dy nol dan dx positif (edge horizontal menuju kanan).
+
+Semua sample dengan E positif lolos edge; E=0 hanya lolos edge inclusive. E negatif ditolak. Ini memasukkan tepi kiri dan atas pada triangle dengan convention yang dipilih. Untuk edge nonzero, membalik orientasi mengubah dx,dy menjadi negatif sehingga tepat salah satu dari e dan reverse(e) inclusive.
+
+Bukti shared edge: setelah normalisasi orientasi, dua triangle bersebelahan mempunyai arah edge bersama yang berlawanan. Jika sample terletak pada interior edge (bukan salah satu vertex) dan memenuhi dua edge lainnya secara strict, satu triangle menerima equality, satunya menolak. Pada vertex pertemuan banyak primitive perlu aturan keseluruhan; oracle menguji partisi rectangle lengkap dengan beberapa grid.
+
+Contoh square (0,0),(4,0),(4,4),(0,4), dibagi diagonal. Dua triangle menutup 16 sample pixel pusat. Empat sample tepat diagonal x=y; aturan memastikan masing-masing hanya sekali. Rectangle half-open juga menjelaskan kenapa pixel indeks 0..3, bukan 0..4.
+
+Bounding box mempersempit iterasi kandidat sample; scissor dan extent tetap harus mencegah indeks di luar image. Floating epsilon simetris yang menganggap area hampir nol sebagai equality tidak otomatis menjaga shared-edge ownership. Fixed-point atau aritmetika presisi sesuai perangkat diperlukan untuk representasi konsisten.
+
+#### GEV03.05 — Atribut perspective-correct
+
+Interpolasi berarti memperkirakan atau menentukan nilai di antara titik. Untuk proyeksi perspektif, atribut asli tidak umumnya linear dalam x,y framebuffer karena pembagian w mengubah bobot.
+
+Misalkan clip vertices C_i mempunyai w_i positif dan atribut a_i. Bobot affine pada clip triangle adalah μ_i dengan jumlah satu. Titik clip yang sesuai adalah Σμ_i C_i. Setelah divide, screen point merupakan gabungan screen vertices dengan bobot:
+```math
+\lambda_i=\frac{\mu_i w_i}{\sum_j\mu_j w_j}.
+```
+Balik hubungan:
+```math
+\mu_i=\frac{\lambda_i/w_i}{\sum_j\lambda_j/w_j}.
+```
+Sehingga atribut smooth:
+```math
+a(P)=\frac{\sum_i\lambda_i a_i/w_i}
+{\sum_i\lambda_i/w_i}.
+```
+
+Contoh λ=(1/3,1/3,1/3), w=(1,2,4), atribut a=(0,1,0). Numerator 1/6, denominator 7/12, hasil 2/7, bukan 1/3. Jika semua w sama, rumus kembali ke linear interpolation.
+
+Untuk UV texture gunakan rumus per komponen. Noperspective sengaja memilih affine interpolation dalam framebuffer (berlaku sesuai shader interface); flat tidak menginterpolasi, memakai hasil flat shading sesuai provoking vertex. Centroid dan sample mengubah lokasi evaluasi interpolasi, bukan sekadar mencampur atribut dengan rumus lain.
+
+Depth rasterizer z_d= z_c/w_c adalah kasus berbeda. Pada screen point:
+```math
+z_d(P)=\sum_i\lambda_i\frac{z_{c,i}}{w_i}.
+```
+Bukti: z_d=Σμ_i z_ci / Σμ_i w_i, substitusi hubungan μ dan λ memberi rumus linear. Jangan melakukan perspective-correct formula kedua kali pada depth yang sudah dibagi.
+
+#### GEV03.06 — Depth buffer dan pengujian
+
+Depth buffer menyimpan depth pada lokasi raster, biasanya per sample untuk multisample. Depth test membandingkan incoming fragment depth dengan nilai depth attachment. Dalam desain proyeksi biasa near→0, far→1, clear depth 1, dan compare LESS, sample dengan depth lebih kecil menang.
+
+Contoh depth storage awal 1. Fragmen pertama depth 0.6 lolos dan menulis 0.6. Fragmen kedua 0.3 lolos, menulis 0.3. Fragmen 0.5 berikutnya gagal. Equality pada LESS gagal; LEQUAL menerima. Jika depth test lolos namun depth write tidak aktif, storage tidak berubah. Depth write bergantung pada state dan tahap test lain, bukan setiap pemanggilan fragment shader.
+
+Depth attachment tidak ada berarti depth test dilewati sesuai Vulkan. Berbagai state depth clamp/range, stencil, fragment shader output depth, early/late tests atau discard dapat mengubah proses. Model ini memakai opaque fill, tanpa stencil, tanpa shader depth replacement, compare dan write sederhana.
+
+Reverse-Z memilih near→1 dan far→0, clear 0, compare GREATER. Dari bab kamera d>0, formula finite:
+```math
+z_{\mathrm{rev}}(d)=1-z_d(d)=
+\frac{n}{F-n}\left(\frac Fd-1\right).
+```
+Saat F menuju tak hingga, z_rev=n/d. Ini sering membantu floating-point depth precision karena distribusi representasi float dekat nol. Bukan jaminan semua format fixed-point atau semua konfigurasi lebih baik. Semua state harus konsisten; jangan hanya mengganti compare op.
+
+Z-fighting dapat terjadi ketika dua permukaan menghasilkan depth sama atau hampir sama pada precision attachment. Menjauhkan near plane dari nol bila scene memungkinkan dapat mengurangi kehilangan presisi. Transparent blending membutuhkan urutan dan kebijakan depth write yang cocok; depth test saja tidak menyelesaikan seluruh transparansi.
+
+#### GEV03.07 — Viewport, scissor dan batas image
+
+Viewport memetakan NDC ke framebuffer secara kontinu. Scissor berasal dari scissors, gunting; ia membatasi sample pada rectangle. Dalam Vulkan, scissor rectangle memilih sample dengan koordinat dalam interval half-open pada x dan y:
+```math
+o_x\leq x_f<o_x+w,\qquad o_y\leq y_f<o_y+h.
+```
+
+Dengan scissor offset (1,1), extent (2,2), pixel pusat (1.5,1.5) lolos, (3,1.5) di luar. Scissor tidak memindahkan vertex dan tidak mengubah perspective matrix. Render area dan extent attachment juga membatasi area yang sah; jangan memproses alamat storage di luar.
+
+Jika viewport W=800,H=600,Y=0, NDC y=1 menjadi y_f=600. Ini batas kontinu, bukan pixel index sah; pusat terakhir ialah 599.5. Ketika viewport memakai negatif H, scissor masih menggunakan rectangle framebuffer yang sah, bukan height negatif.
+
+State viewport/scissor dapat statis di pipeline atau dinamis ketika command recorded sesuai pipeline configuration dan fitur. Mengubah scissor dapat mengurangi coverage tanpa mengubah projection, berguna untuk UI clipping atau render ke subregion.
+
+#### GEV03.08 — MSAA, coverage mask dan sample shading
+
+Anti-aliasing mengurangi artefak sampling. Multi-sample anti-aliasing (MSAA) mengambil beberapa lokasi sample per pixel untuk menentukan coverage geometri. Setiap sample attachment dapat menyimpan color/depth/stencil sesuai format dan konfigurasi.
+
+Contoh offline pattern empat titik (1/4,1/4), (3/4,1/4), (1/4,3/4), (3/4,3/4) dalam pixel. Triangle dengan jumlah x+y lebih kecil dari 1 mencakup titik pertama (sum=1/2). Dua sample sum=1 berada di boundary, hasil bergantung edge rule. Coverage mask adalah bitvector: mask 0001 berarti sample 0 tercakup.
+
+Sample positions hardware Vulkan dapat mengikuti standard sample locations atau lokasi lain sesuai property/feature. Empat titik ilustrasi ini bukan klaim pola standar device. Coverage mask dapat dikombinasikan dengan mask lain dan fragment operations. Resolve warna menggabungkan beberapa color sample menjadi satu pixel sesuai mode/format. Dalam CPU model kita memakai rata-rata sederhana.
+
+MSAA tidak otomatis berarti fragment shader empat kali per pixel pada 4×. Shader invocation dapat mencakup beberapa sample. Sample shading mengatur minimum unique sample evaluations; bila aktif pada N sample dan minSampleShading m, batas minimum invocation per fragment adalah max(ceil(mN),1), sesuai kondisi spesifikasi. Beberapa builtin/per-sample input dapat memaksa atau mengaktifkan evaluasi per sample. Feature serta batas device harus diperiksa.
+
+MSAA membantu geometric edge aliasing, tidak otomatis menghilangkan aliasing akibat tekstur, shader, specular highlight atau motion. SSAA mengevaluasi shading pada resolusi sampling lebih tinggi secara lebih umum; biaya dan keuntungan berbeda.
+
+#### GEV03.09 — CPU rasterizer oracle
+
+Oracle berarti rujukan hasil yang kita gunakan untuk memeriksa implementasi. Kita membangun rasterizer kecil menggunakan bilangan rasional exact, triangle yang telah berada di framebuffer, aturan top-left jelas, barycentric, depth dan sample mask.
+
+Tujuan bukan kecepatan. Dengan oracle, kita memeriksa counterexample konkret: coverage shared edge tepat satu, barycentric sum satu, perspective formula known result, depth order invariant untuk warna opaque dengan depth berbeda, scissor half-open, dan degenerasi.
+
+Khronos hanya mewajibkan coverage shared edge dalam kondisi spesifik. CPU edge selection boleh berbeda dari pilihan hardware untuk beberapa sample boundary yang tidak dijamin secara spesifik. Precision model GPU, fixed-point rounding serta sample locations dapat menghasilkan perbedaan yang legal; jangan menyimpulkan driver rusak hanya dari beda satu pixel tanpa membaca aturan.
+
+<!-- python-test: gev-raster-coverage-depth-oracle -->
+```python
+from fractions import Fraction as Q
+from itertools import permutations
+
+def E(a,b,p):
+    return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+
+def included(a,b):
+    dx,dy=b[0]-a[0],b[1]-a[1]
+    return dy<0 or (dy==0 and dx>0)
+
+def vertices_ccw_numeric(tri):
+    a,b,c=tri
+    d=E(a,b,c)
+    if d==0: return None
+    return (a,b,c) if d>0 else (a,c,b)
+
+def coverage(tri,p):
+    t=vertices_ccw_numeric(tri)
+    if t is None: return False
+    pairs=zip(t,(t[1],t[2],t[0]))
+    return all(E(a,b,p)>0 or (E(a,b,p)==0 and included(a,b))
+               for a,b in pairs)
+
+def bary(tri,p):
+    a,b,c=tri
+    d=E(a,b,c)
+    if d==0: raise ValueError("degenerate")
+    return tuple(Q(e)/Q(d) for e in (E(b,c,p),E(c,a,p),E(a,b,p)))
+
+def smooth(weights, ws, attribs):
+    inv=[l/Q(w) for l,w in zip(weights,ws)]
+    return sum(x*a for x,a in zip(inv,attribs))/sum(inv)
+
+def linear(weights, attribs):
+    return sum(l*a for l,a in zip(weights,attribs))
+
+def scissor(p,rect):
+    x,y=p; ox,oy,w,h=rect
+    return ox<=x<ox+w and oy<=y<oy+h
+
+def mask(tri, pixel, offsets, rect):
+    x,y=pixel
+    ans=0
+    for i,(dx,dy) in enumerate(offsets):
+        p=(x+dx,y+dy)
+        if scissor(p,rect) and coverage(tri,p):
+            ans|=1<<i
+    return ans
+
+def draw_depth(fragments, reverse=False, write=True):
+    depth=Q(0 if reverse else 1)
+    color=None
+    for z,c in fragments:
+        pass_depth=(z>depth) if reverse else (z<depth)
+        if pass_depth:
+            color=c
+            if write: depth=z
+    return depth,color
+
+# Rectangle tiles: all samples strictly within outer bounds
+# are owned once, including samples on their common edge.
+center=((Q(1,2),Q(1,2)),)
+four=((Q(1,4),Q(1,4)),(Q(3,4),Q(1,4)),
+      (Q(1,4),Q(3,4)),(Q(3,4),Q(3,4)))
+for w in range(1,7):
+    for h in range(1,6):
+        a,b,c,d=(0,0),(w,0),(w,h),(0,h)
+        for t0,t1 in [((a,b,c),(a,c,d)),((a,b,d),(b,c,d))]:
+            for x in range(w):
+                for y in range(h):
+                    for offsets,full in [(center,1),(four,15)]:
+                        m0=mask(t0,(x,y),offsets,(0,0,w,h))
+                        m1=mask(t1,(x,y),offsets,(0,0,w,h))
+                        assert (m0&m1)==0 and (m0|m1)==full
+            # Both original and reversed/cyclic winding give same coverage
+            # in this uncullled oracle.
+            p=(Q(1,2),Q(1,2))
+            assert all(coverage(t,p)==coverage(t0,p) for t in permutations(t0))
+
+tri=((0,0),(4,0),(0,4))
+p=(1,2)
+assert E(*tri)==16
+assert -Q(E(*tri),2)==-8 # Vulkan signed area
+weights=bary(tri,p)
+assert weights==(Q(1,4),Q(1,4),Q(1,2))
+assert sum(weights)==1
+assert tuple(sum(l*v[i] for l,v in zip(weights,tri)) for i in (0,1))==p
+assert not coverage(((0,0),(1,1),(2,2)),(1,1))
+w=(Q(1,3),)*3
+assert smooth(w,(1,2,4),(0,1,0))==Q(2,7)
+assert linear(w,(0,1,0))==Q(1,3)
+assert smooth(w,(2,2,2),(0,1,0))==Q(1,3)
+assert linear(w,(0,Q(1,2),1))==Q(1,2)
+assert scissor((Q(3,2),Q(3,2)),(1,1,2,2))
+assert not scissor((3,Q(3,2)),(1,1,2,2))
+small=((0,0),(1,0),(0,1))
+assert mask(small,(0,0),four,(0,0,1,1))==1
+assert mask(small,(0,0),four,(1,0,1,1))==0
+frags=[(Q(3,5),"far"),(Q(3,10),"near"),(Q(1,2),"middle")]
+for order in permutations(frags):
+    assert draw_depth(order)==(Q(3,10),"near")
+    assert draw_depth([(1-z,c) for z,c in order],reverse=True)==(Q(7,10),"near")
+assert draw_depth([(Q(1,2),"a"),(Q(1,2),"b")])==(Q(1,2),"a")
+assert draw_depth(frags,write=False)==(1,"middle")
+# CPU box resolve: four color values, only sample 0 covered white
+assert sum((1,0,0,0))/Q(4)==Q(1,4)
+```
+
+Fixture tidak mengalokasikan framebuffer nyata; depth oracle melewatkan satu sample berurutan untuk membuktikan keputusan. Rectangle coverage exhaustif pada dimensi kecil (dua diagonal, satu atau empat sample). Bias tie-break dan pola sample eksplisit, tidak diklaim bit-for-bit GPU.
+
+##### Sumber aktual
+
+K54 — Khronos Vulkan-Docs v1.4.372 pinned 52a587d618bb7be59f3ed023843ac813c65c2247, [chapters/primsrast.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/primsrast.adoc), Multisampling, Sample Shading, Basic Polygon Rasterization dan barycentric formulas (blob f67b904367757fdeca81853d4ea760e703d30d02); [chapters/fragops.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/fragops.adoc), Scissor Test, Depth Test, Depth Comparison, Depth Attachment Writes (blob aff641e0762198f0123e0cc1c8ed35c9232168f4); [chapters/vertexpostproc.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/v1.4.372/chapters/vertexpostproc.adoc), Clipping Shader Outputs, Controlling the Viewport (blob 015cd70237ed0b1b1e0b0ac9e6a78b227fd415bc). Derivasi top-left CPU adalah convention pedagogis dengan pembuktian sendiri, bukan klaim semua perangkat memakai aturan yang sama. Seluruh fixture dan soal asli.
+
+#### Latihan bertahap
+
+1. E((0,0),(3,0),(1,2))?
+2. E((0,0),(3,0),(1,−2))?
+3. P=(4,0) terhadap A=(0,0), B=(3,0) memiliki E nol; apakah di ruas?
+4. Apakah E affine-linear dalam P?
+5. Bagaimana E berubah bila P.x bertambah 1?
+6. Dengan y-down, D positif menunjukkan orientasi visual apa?
+7. Triangle (0,0),(3,0),(0,2): D?
+8. Area signed Vulkan?
+9. FrontFace mana membuat triangle soal 7 front-facing?
+10. Apakah zero-area triangle front-facing?
+11. CullMode FRONT_AND_BACK memberi apa?
+12. Apakah face culling menentukan objek mana menutupi objek lain?
+13. D mengapa tidak boleh nol pada barycentric?
+14. Untuk A=(0,0),B=(4,0),C=(0,4), P=(2,1), λ_B?
+15. λ_C?
+16. λ_A?
+17. Apakah jumlah λ selalu satu untuk triangle nondegenerate?
+18. Pada A, barycentric?
+19. Untuk P di luar, dapatkah salah satu bobot negatif?
+20. Apa masalah memasukkan semua equality edge?
+21. Apa masalah menolak semua equality edge?
+22. Edge (0,0)→(3,0), inclusive model?
+23. Reverse edge soal 22 inclusive?
+24. Edge (0,3)→(0,0), inclusive?
+25. Edge (0,0)→(0,3), inclusive?
+26. Berapa sample pusat untuk square 4×4?
+27. Mengapa top-left CPU bukan klaim normatif semua GPU?
+28. Jika w semua sama, formula smooth menjadi?
+29. λ=(1/3,1/3,1/3), w=(1,2,4), a=(0,1,0), hasil?
+30. Hasil affine untuk a soal 29?
+31. Apakah noperspective memakai formula perspective-correct?
+32. Apakah flat interpolasi nilai semua vertex?
+33. λ=(1/4,1/4,1/2), z_d=(0,0,1), depth?
+34. Normal clear 1, LESS incoming 0.7, lolos?
+35. Storage 0.7, LESS incoming 0.7, lolos?
+36. Storage 0.7, LEQUAL incoming 0.7?
+37. Reverse-Z clear dan compare apa?
+38. Infinite far reverse depth pada d=4n?
+39. Depth write false, incoming lolos; apa perubahan depth?
+40. Apakah depth test sama dengan alpha blending?
+41. Scissor (2,3,4,2), x=6,y=4 inside?
+42. Scissor sama, x=2,y=3 inside?
+43. Apakah scissor mengubah posisi vertex?
+44. Viewport 800×600 dengan NDC x=1, x_f?
+45. Apakah x=800 adalah indeks pixel terakhir?
+46. Coverage mask 0101 berarti sample mana tercakup?
+47. MSAA 4× otomatis empat shader invocation setiap pixel?
+48. N=4, minSampleShading=.5, minimum invocation sesuai mode aktif?
+49. Apakah semua GPU memakai pola empat titik fixture?
+50. Apakah uji CPU membuktikan Vulkan driver benar?
+
+#### Evaluasi mandiri
+
+1. Turunkan rumus incremental edge function ketika x atau y bertambah satu.
+2. Triangle A=(1,1), B=(5,1), C=(1,5), P=(2,3): hitung D, signed area Vulkan dan λ.
+3. Apabila viewport height dibalik sementara width tetap, apa efek terhadap signed area dan frontFace?
+4. Buktikan satu owner untuk sample interior edge bersama pada aturan top-left.
+5. λ=(1/2,1/4,1/4), w=(1,2,2), a=(0,4,8): hitung perspective-correct value.
+6. Pada bobot soal 5, z_d=(0,1/2,1), hitung depth. Mengapa tidak memakai rumus smooth lagi?
+7. Incoming depths .9,.3,.5, clear 1 dan LESS+write: urutan nilai storage. Ulangi reverse dengan 1−z dan GREATER.
+8. Scissor offset (10,20) extent (3,5). Tentukan status sample (12.5,24.5), (13,24), (10,25).
+9. Empat sample warna (1,0,1,0); CPU average resolve? Apakah ini membuktikan warna hardware identik?
+10. Jelaskan tiga uji oracle yang dapat menangkap kesalahan rasterizer serta dua aspek yang tidak diuji.
+
+#### Pembahasan latihan
+
+1. 6.
+2. −6.
+3. Tidak, pada perpanjangan garis.
+4. Ya, linear plus constant.
+5. Kurangi b_y−a_y.
+6. Clockwise.
+7. 6.
+8. −3.
+9. CLOCKWISE.
+10. Tidak.
+11. Semua triangle dibuang dalam mode tersebut.
+12. Tidak; occlusion membutuhkan depth atau metode lain.
+13. Karena pembagi nol, basis affine triangle tidak independen.
+14. 1/2.
+15. 1/4.
+16. 1/4.
+17. Ya, dari identitas edge sums.
+18. (1,0,0).
+19. Ya.
+20. Shared edge dapat ditulis dua kali.
+21. Shared edge dapat menjadi celah.
+22. Ya, dy=0 dan dx positif.
+23. Tidak.
+24. Ya, dy negatif.
+25. Tidak, dy positif.
+26. 16.
+27. Khronos menjamin ownership shared edge, tidak menyatakan semua hardware memilih model exact rule ini.
+28. Affine interpolation.
+29. 2/7.
+30. 1/3.
+31. Tidak, linear framebuffer.
+32. Tidak, nilai flat sesuai provoking vertex.
+33. 1/2.
+34. Ya.
+35. Tidak karena equality.
+36. Ya.
+37. Clear 0, GREATER.
+38. 1/4.
+39. Tetap, jika tidak ada depth write.
+40. Tidak.
+41. Tidak, ujung kanan eksklusif.
+42. Ya, batas kiri atas inklusif.
+43. Tidak.
+44. 800 (asal viewport x=0).
+45. Tidak, terakhir 799; sample pusat 799.5.
+46. Bit 0 dan 2.
+47. Tidak.
+48. max(ceil(2),1)=2.
+49. Tidak, periksa property/state.
+50. Tidak; menguji model, bukan driver.
+
+#### Pembahasan evaluasi
+
+1. E=(b_x−a_x)(y−a_y)−(b_y−a_y)(x−a_x). Increment x mengubah suku kedua sebesar −(b_y−a_y), increment y mengubah suku pertama sebesar b_x−a_x.
+2. D=16. Vulkan a=−8. Dari posisi relatif, λ_B=1/4, λ_C=1/2 dan λ_A=1/4.
+3. Transformasi Y mempunyai determinant 2D berubah tanda, maka area signed berubah tanda. Jika ingin mempertahankan sisi front-facing, ganti frontFace atau kompensasi flip di tempat lain, tidak keduanya tanpa alasan.
+4. Dalam D positif, edge bersama arahnya berlawanan. Untuk dy≠0, hanya satu arah dy negatif; horizontal dy=0 dan dx≠0, hanya satu dx positif. Sample tengah edge memenuhi edge lain strict, jadi tepat satu triangle menerima equality.
+5. Numerator=(1/2)*0+(1/4)*4/2+(1/4)*8/2=3/2. Denominator=1/2+1/8+1/8=3/4. Hasil 2.
+6. 0+1/8+1/4=3/8. Depth sudah z_c/w dan linear screen-space; membobot 1/w kembali mengubah makna.
+7. Normal 1→.9→.3→.3. Reverse 0→.1→.7→.7. Warna sampel depth terdekat menang pada kedua convention.
+8. Pertama inside, kedua outside karena batas kanan 13 eksklusif, ketiga outside karena batas bawah 25 eksklusif.
+9. Rata-rata 1/2 dalam model. Resolve hardware tergantung mode/format dan state; model tidak menguji itu.
+10. Tes partisi rectangle menangkap celah/double coverage; barycentric/atribut menangkap kesalahan pembagian w; depth order menangkap compare/clear salah. Tidak menguji device subpixel precision dan fragment shader actual/sample location vendor; juga tidak menguji sinkronisasi.
+
+### Bab 4.1 A — Tekstur, sampling dan pengolahan warna
+
+Gambar yang meyakinkan membutuhkan lebih dari model geometri. Kita perlu mengetahui nilai permukaan pada posisi tertentu, bagaimana mengambil nilai itu dari data diskret, serta bagaimana mengubah besaran cahaya menjadi sinyal untuk layar.
+
+Bab ini menggunakan model numerik sederhana di CPU. Ia bukan pengujian implementasi sampler GPU.
+
+#### GEV04.01 — Image texture, koordinat UV dan addressing
+
+*Texture* berasal dari Latin *texere*, menenun. Tekstur adalah fungsi yang memberikan parameter permukaan berdasarkan lokasi. Image texture menyimpan sampel diskret fungsi tersebut dalam array.
+
+Texel (*texture element*) berbeda dari pixel framebuffer. Sebuah pixel dapat mengambil informasi dari beberapa texel, dan satu texel dapat terlihat pada banyak pixel.
+
+UV adalah koordinat parameter dua dimensi, biasanya ditulis $(u,v)$. Pada image berukuran $W\times H$ dalam model koordinat ternormalisasi, titik tengah texel dengan indeks $i,j$ berada pada:
+
+```math
+u_i=\frac{i+\tfrac12}{W},\qquad
+v_j=\frac{j+\tfrac12}{H}.
+```
+
+Dengan W=4, pusat texel pertama pada u=0.125. Ujung u=0 dan u=1 adalah batas, bukan dua pusat texel.
+
+Kita memilih konvensi baris j=0 sebagai awal v untuk contoh ini. Orientasi foto, UV mesh dan transformasi yang diterapkan loader harus konsisten; membalik v sembarangan dapat memperbaiki satu model dan merusak model lain.
+
+##### Addressing
+
+Bagaimana sampler menangani indeks di luar image? Pada koordinat texel integer, model repeat memakai modulus positif W. Clamp-to-edge memilih elemen batas terdekat. Clamp-to-border memberi nilai border pada lokasi yang berada di luar menurut kontrak sampler.
+
+Untuk W=4 dan i=-1, repeat memilih 3; clamp-to-edge memilih 0. Mirrored repeat mengulang dengan orientasi bergantian. Misalnya pola indeks valid untuk i=0 hingga 7 adalah 0,1,2,3,3,2,1,0.
+
+Dalam filter yang mengambil beberapa tetangga, aturan address diterapkan pada indeks sampel yang diperlukan, bukan hanya mengubah satu koordinat lalu membuang tetangga di luar.
+
+Pada Vulkan, normalisasi serta mode U/V/W merupakan state sampler, dengan aturan tambahan untuk image cube, koordinat tidak ternormalisasi, dan tipe operasi tertentu. Tidak semua mode tersedia untuk semua kombinasi konfigurasi.
+
+#### GEV04.02 — Nearest dan interpolasi bilinear
+
+Nearest dalam model 2D memilih satu texel. Untuk sampel yang tidak tepat di batas antartexel, indeks awalnya adalah $\lfloor uW\rfloor,\lfloor vH\rfloor$, kemudian aturan address diterapkan.
+
+Linear filtering pada 2D menggabungkan empat tetangga. Ubahlah posisi ternormalisasi menjadi posisi dalam kisi pusat texel:
+
+```math
+x=uW-\tfrac12,\qquad y=vH-\tfrac12.
+```
+
+Tuliskan $i=\lfloor x\rfloor$, $j=\lfloor y\rfloor$, $a=x-i$, dan $b=y-j$. Nilai pada empat texel adalah $C_{00},C_{10},C_{01},C_{11}$.
+
+```math
+C=(1-a)(1-b)C_{00}+a(1-b)C_{10}
++(1-a)bC_{01}+abC_{11}.
+```
+
+Ini interpolasi bilinear: dua interpolasi sepanjang u, lalu satu interpolasi hasil sepanjang v.
+
+Bobot selalu tidak negatif karena a dan b berada pada interval [0,1). Jumlahnya:
+
+```math
+(1-b)((1-a)+a)+b((1-a)+a)=1.
+```
+
+Maka hasil skalar terletak antara nilai tetangga minimum dan maksimum.
+
+Ambil empat nilai 0, 4, 8, 12. Pada a=0.25, b=0.5, baris pertama memberi 1, baris kedua 9, dan rata-rata keduanya 5.
+
+Filter bilinear mengurangi batas blok yang tajam saat magnification; ia tidak dapat menciptakan detail yang tak tersimpan. Saat minification berat, empat texel juga belum cukup mewakili wilayah yang sangat luas.
+
+#### GEV04.03 — Mipmapping, footprint dan turunan
+
+Mipmap menyimpan beberapa versi tekstur yang telah diperkecil dan diprefilter. Nama historis MIP berasal dari ungkapan Latin *multum in parvo*, banyak dalam sedikit ruang.
+
+Pada chain 8x8, ukuran ideal berturut-turut 8x8, 4x4, 2x2, 1x1. Dengan format 4 byte/texel, seluruh chain memerlukan 4(64+16+4+1)=340 byte secara nominal.
+
+Mip yang baik tidak sekadar membuang sampel. Ia mengurangi kandungan frekuensi yang tidak dapat diwakili oleh resolusi baru.
+
+##### Footprint pada texture space
+
+Satu langkah pixel layar dapat mengubah koordinat UV. Gunakan turunan parsial terhadap posisi layar x dan y.
+
+```math
+\mathbf d_x=
+\left(W\frac{\partial u}{\partial x},H\frac{\partial v}{\partial x}\right),\quad
+\mathbf d_y=
+\left(W\frac{\partial u}{\partial y},H\frac{\partial v}{\partial y}\right).
+```
+
+Satuan kedua vektor adalah texel per pixel pada level dasar. Perkiraan sederhana untuk diameter footprint isotropik:
+
+```math
+r=\max(\|\mathbf d_x\|,\|\mathbf d_y\|),\qquad
+\lambda=\log_2(\max(r,\varepsilon)).
+```
+
+Ambil epsilon positif kecil untuk menghindari log nol dalam model. Jika r=4, LOD (level of detail) kira-kira 2. Jika r=0.5, LOD mentah -1 menunjukkan magnification.
+
+Ini pendekatan pendidikan, bukan rumus lengkap Vulkan. Vulkan mempunyai aturan pemilihan LOD, bias, clamp, mip yang tersedia, anisotropy dan implementasi terkait. Derivative implisit memakai koordinat invocation tetangga yang memenuhi aturan operasi derivative; dapat tidak tepat atau undefined ketika syarat tidak dipenuhi, misalnya kontrol nonuniform tertentu.
+
+Untuk tekstur 512x256, jika perubahan u per pixel x adalah 1/128 dan v tidak berubah, komponen x adalah 4 texel/pixel. Tanpa perubahan yang lebih besar pada arah y, pilih kira-kira mip 2.
+
+#### GEV04.04 — Trilinear dan anisotropic filtering
+
+Trilinear pada tekstur 2D bermip berarti bilinear dalam dua level mip tetangga dan interpolasi linear antara hasilnya. Ini bukan sampling volume 3D, walaupun istilah sama juga dapat digunakan dalam konteks lain.
+
+Jika LOD 2.25 dan hasil bilinear mip 2 sebesar 0.8 serta mip 3 sebesar 0.4, hasil campuran adalah:
+
+```math
+(1-0.25)(0.8)+0.25(0.4)=0.7.
+```
+
+Pilih dua level dalam chain yang valid. Jika hanya tersedia satu level, tidak ada level tambahan yang bisa dimunculkan filter.
+
+Anisotropi berarti ukuran atau sifat berbeda menurut arah. Ketika permukaan dilihat miring, footprint texture space dapat sangat panjang pada satu arah dan sempit pada arah lain. Memakai satu mip isotropik yang cukup kasar untuk arah panjang dapat mengaburkan detail pada arah sempit.
+
+Sebagai model, anggap footprint 12 texel sepanjang satu sumbu dan 2 texel pada sumbu lain. Rasionya 6:1. Filter anisotropik mencoba mengikuti bentuk footprint ini, misalnya melalui sejumlah sampel dengan filter yang memperhatikan arah.
+
+Model implementasi anisotropik GPU bersifat implementation-dependent di Vulkan. maxAnisotropy bukan janji jumlah tap tepat maupun biaya tetap. Aplikasi harus memeriksa dukungan samplerAnisotropy, mengaktifkan fitur bila diperlukan, dan memilih nilai sah sesuai batas perangkat maxSamplerAnisotropy.
+
+#### GEV04.05 — Ruang warna, linear light dan sRGB
+
+Warna RGB membutuhkan ruang warna: definisi primaries, white point dan transfer function, bukan tiga angka tanpa konteks.
+
+Dalam ruang RGB linear-light yang sama, menggandakan nilai menggandakan kontribusi cahaya model. Dalam encoding sRGB nonlinear, hubungan itu tidak linear.
+
+Untuk nilai sRGB standar c pada [0,1], konversi ke nilai linear l:
+
+```math
+l(c)=
+\begin{cases}
+c/12.92,&c\le0.04045,\\
+((c+0.055)/1.055)^{2.4},&c>0.04045.
+\end{cases}
+```
+
+Konversi balik untuk l pada [0,1]:
+
+```math
+c(l)=
+\begin{cases}
+12.92l,&l\le0.0031308,\\
+1.055l^{1/2.4}-0.055,&l>0.0031308.
+\end{cases}
+```
+
+Berikut konsekuensi yang sering terlihat pada hasil karakter 3D. Nilai sRGB 0.5 setara linear sekitar 0.214. Jika kita rata-ratakan hitam dan putih secara linear, hasilnya 0.5 dalam ruang linear, yang perlu di-encode menjadi sekitar 0.735 sRGB agar ditampilkan sesuai.
+
+Merata-ratakan dua kode sRGB menjadi 0.5 terlebih dahulu menghasilkan rata-rata energi yang berbeda.
+
+##### Warna dan data material
+
+Base color dan emissive yang memang disimpan dalam encoding sRGB perlu didecode sekali. Peta roughness, metallic, normal atau data mask umumnya bukan sinyal intensitas sRGB; patuhi kontrak aset. Jangan men-decode alpha sebagai sRGB.
+
+Pada Vulkan, format seperti VK_FORMAT_R8G8B8A8_SRGB menyatakan komponen RGB tersimpan nonlinear; operasi sampling biasa mengonversinya ke linear untuk penggunaan filter yang sesuai. Format UNORM biasa tidak melakukan decode warna itu. Jika sudah memakai image view sRGB, jangan kembali menerapkan decode manual tanpa alasan.
+
+Konversi sRGB menangani transfer function. Mengubah primaries atau white point membutuhkan transform warna tersendiri. Ia tidak menyesuaikan pencahayaan model secara otomatis.
+
+#### GEV04.06 — Alpha straight dan premultiplied blending
+
+Alpha dapat memodelkan coverage atau opacity sesuai kontrak. Alpha tidak otomatis merupakan koefisien transmisi fisik kaca.
+
+Straight color C disimpan tanpa perkalian alpha. Premultiplied color $P=\alpha C$ menyimpan kontribusi warna yang sudah tertimbang.
+
+Untuk komposisi *source over* dengan premultiplied color:
+
+```math
+P_o=P_s+(1-\alpha_s)P_d,\qquad
+\alpha_o=\alpha_s+(1-\alpha_s)\alpha_d.
+```
+
+Jika hasil ingin direpresentasikan sebagai straight color dan alpha output positif, gunakan $C_o=P_o/\alpha_o$. Bila alpha output nol, straight color tidak dapat dipulihkan secara unik; gunakan konvensi nol.
+
+Ambil satu komponen warna: source C=0.8, alpha=0.25, destination C=0.4, alpha=1. Premult source 0.2 dan dest 0.4. Hasil 0.2+0.75(0.4)=0.5, dengan alpha 1.
+
+Pada Vulkan fixed-function blending untuk source straight atas destination opaque atau destination premultiplied yang konsisten, gunakan faktor warna SRC_ALPHA dan ONE_MINUS_SRC_ALPHA. Untuk source premultiplied, gunakan ONE dan ONE_MINUS_SRC_ALPHA. Faktor alpha source ONE, destination ONE_MINUS_SRC_ALPHA untuk rumus coverage output di atas.
+
+Jika menggabungkan dua layer straight dengan alpha destination kurang dari satu, jangan memperlakukan formula RGB sederhana sebagai straight output umum tanpa perkalian alpha destination dan normalisasi.
+
+Filtering premultiplied dapat mencegah halo dari texel transparan yang RGB-nya tidak mewakili kontribusi terlihat. Kontrak encoding dan premultiplication harus disepakati: lakukan perkalian di ruang linear, bukan sembarang pada kode nonlinear.
+
+Blending source-over berurutan bukan operasi komutatif. Transparansi scene membutuhkan kebijakan urutan atau metode OIT tersendiri. Pengurutan berdasarkan pusat objek bukan solusi sempurna untuk semua mesh.
+
+#### GEV04.07 — HDR, exposure dan tone mapping
+
+HDR (*high dynamic range*) menyimpan atau mengolah rentang intensitas yang lebih luas daripada rentang keluaran yang terbatas. Nilai scene-linear dapat melebihi 1.
+
+Exposure dalam model sederhana adalah pengali intensitas. Bila EV dipakai sebagai jumlah stop yang diterapkan pada nilai scene:
+
+```math
+x=2^{EV}L.
+```
+
+EV=1 menggandakan L, EV=-1 membaginya dua. Ini definisi kompensasi relatif dalam model, bukan rumus kalibrasi kamera penuh.
+
+Jika menulis nilai 0.5, 2 dan 8 langsung ke representasi UNORM, nilai di atas 1 akan kehilangan perbedaan melalui clipping atau clamping sesuai operasi. Tone mapping memilih cara memadatkan rentang sebelum encoding keluaran.
+
+Kurva global sederhana seperti Reinhard:
+
+```math
+T(x)=\frac{x}{1+x},\qquad x\ge0.
+```
+
+T(0.5)=1/3, T(2)=2/3, T(8)=8/9. Turunannya positif, $T'(x)=1/(1+x)^2$. Maka nilai terang tetap berurutan tetapi jaraknya makin dipadatkan.
+
+Ini kurva skalar, bukan rekonstruksi seluruh metode fotografis Reinhard dkk. Pemetaan luminance, chroma, gamut dan adaptasi spasial merupakan keputusan tambahan. Menggunakan kurva nonlinear per channel dapat mengubah perbandingan channel dan penampilan warna.
+
+Urutan pipeline sederhana: shading scene-linear → exposure → tone mapping → transform/output color sesuai target → encode.
+
+Jangan menyamakan HDR format float dengan output HDR monitor; format buffer, transfer, color space hasil presentasi, sistem operasi dan display harus cocok. Bab ini tidak mengklaim dukungan HDR perangkat tertentu.
+
+#### GEV04.08 — Format tekstur, kompresi dan dukungan fitur
+
+Format menentukan representasi texel. UNORM mengubah bilangan tak bertanda menjadi nilai ternormalisasi; SFLOAT menyimpan pola floating-point; format SRGB menerapkan encoding warna yang relevan; format block compressed menyimpan sekumpulan texel sebagai satu blok.
+
+RGBA8 memiliki 4 byte nominal per texel. Untuk image 1024x1024 tanpa mip, ukuran nominal:
+
+```math
+1024^2\cdot4=4194304\ \text{byte}=4\ \text{MiB}.
+```
+
+Format blok 4x4 dengan 8 byte per blok, seperti contoh BC1, memiliki nominal 4 bit per texel pada ukuran kelipatan blok. Untuk image 10x7, jumlah blok adalah $\lceil10/4\rceil\lceil7/4\rceil=3\cdot2=6$, jadi 48 byte. Tidak boleh membagi ukuran pixel dengan 16 lalu membulatkan hanya sekali.
+
+Ukuran payload nominal bukan actual allocation device memory. Alignment, tiling, metadata, mip, array layer dan padding dapat menambah kebutuhan resource.
+
+BC, ETC2/EAC, dan ASTC mempunyai format serta kemampuan berbeda. Pilih format berdasarkan kebutuhan channel, kualitas, jenis data, dan dukungan perangkat. Kompresi lossy dapat merusak normal atau mask jika format dan setting keliru.
+
+Dalam Vulkan, periksa format properties pada tiling yang digunakan; bit SAMPLED_IMAGE dan SAMPLED_IMAGE_FILTER_LINEAR untuk penggunaan sampling linear yang relevan; COLOR_ATTACHMENT_BLEND untuk blending. Periksa image format properties juga bila kombinasi jenis image, usage, tiling, dan flags harus didukung. Dukungan format bukan izin semua penggunaan.
+
+Feature textureCompressionBC, ETC2 atau ASTC_LDR mempunyai jaminan yang ditentukan per spec; bila feature group tidak diaktifkan, jangan menyimpulkan semua format individual otomatis tidak dapat digunakan. Query properti aktual dan patuhi feature rules. Siapkan fallback sesuai kebutuhan.
+
+#### GEV04.09 — Aliasing, sampling dan rekonstruksi
+
+*Alias* berarti informasi lain yang tampak sama. Dalam sampling, sinyal frekuensi berbeda dapat menghasilkan sampel identik sehingga informasi asli tidak dapat dibedakan.
+
+Ambil frekuensi $f$ dalam siklus per satuan dan laju sampling $f_s$. Sampel sinus di $t=n/f_s$ untuk f dan $f+kf_s$ sama:
+
+```math
+\cos(2\pi(f+kf_s)n/f_s)
+=\cos(2\pi fn/f_s+2\pi kn)
+=\cos(2\pi fn/f_s).
+```
+
+Ini bukan sekadar masalah bentuk pixel: data diskret sendiri tidak dapat membedakan dua sinyal itu.
+
+Dengan laju 8 sampel per satuan, frekuensi 3 dan 11 menghasilkan sampel cosinus sama. Frekuensi Nyquist adalah 4. Untuk sinyal bandlimited di bawah Nyquist dan asumsi sampling/reconstruction ideal, rekonstruksi sinc dapat memulihkan sinyal. Pada tepat frekuensi Nyquist, kasus fase batas memerlukan perhatian; jangan menyatakan semua sinyal batas selalu dapat dipulihkan dari sampel sembarang.
+
+Prefilter low-pass mengurangi frekuensi yang terlalu tinggi sebelum downsampling. Filter box atau linear praktis bukan low-pass ideal, tetapi dapat mengurangi artefak tertentu.
+
+Edge geometri dan hard shadow bukan tekstur bandlimited. Mipmap tidak menghilangkan semua aliasing scene. MSAA, supersampling, temporal jitter dan reconstruction menangani aspek berbeda. TAA dapat memperkenalkan ghosting; tidak ada metode universal tanpa kompromi.
+
+##### Fixture CPU
+
+<!-- python-test: gev04-sampling-color-math -->
+```python
+import math
+
+def near(a, b):
+    return math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-9)
+
+def decode(c):
+    assert 0 <= c <= 1
+    return c / 12.92 if c <= 0.04045 else ((c + .055) / 1.055) ** 2.4
+
+def encode(l):
+    assert 0 <= l <= 1
+    return 12.92*l if l <= .0031308 else 1.055*l**(1/2.4)-.055
+
+def bilinear(c00, c10, c01, c11, a, b):
+    low = (1-a)*c00 + a*c10
+    high = (1-a)*c01 + a*c11
+    return (1-b)*low + b*high
+
+def address(i, size, mode):
+    if mode == "repeat":
+        return i % size
+    if mode == "edge":
+        return min(size-1, max(0, i))
+    raise ValueError(mode)
+
+def over(ps, a, pd, b):
+    return ps + (1-a)*pd, a + (1-a)*b
+
+assert address(-1, 4, "repeat") == 3
+assert address(-1, 4, "edge") == 0
+assert near(bilinear(0, 4, 8, 12, .25, .5), 5)
+assert near(math.log2(max(math.hypot(4,0), math.hypot(0,2))), 2)
+assert near(.75*.8 + .25*.4, .7)
+assert near(decode(.5), .21404114048223255)
+assert near(encode(.5), .7353569830524495)
+for c in [0, .02, .2, .5, .9, 1]:
+    assert near(encode(decode(c)), c)
+p, a = over(.25*.8, .25, .4, 1)
+assert near(p, .5) and near(a, 1)
+tone = lambda x: x/(1+x)
+assert near(tone(8), 8/9)
+assert math.ceil(10/4)*math.ceil(7/4)*8 == 48
+for n in range(8):
+    assert near(math.cos(2*math.pi*3*n/8),
+                math.cos(2*math.pi*11*n/8))
+```
+
+Uji ini mengonfirmasi perhitungan yang dipilih. Ia tidak menguji presisi, feature support, operasi sampler, format presentasi, atau kualitas gambar pada GPU tertentu.
+
+#### Latihan bertahap
+
+1. Apa beda texel dan pixel?
+2. Pada W=8, u pusat texel ke-0?
+3. Pada W=8, u pusat texel indeks 7?
+4. Repeat i=-2 dengan W=5 memberi indeks berapa?
+5. Clamp-to-edge untuk i=7, W=5?
+6. Mengapa orientasi v harus ditentukan?
+7. Jika u=0.3, W=10, berapa x untuk bilinear?
+8. Pada x soal 7, berapa i dan a?
+9. Jika dua texel 2 dan 6, interpolasi a=0.25 berapa?
+10. Bila empat nilai sama dengan 9, hasil bilinear?
+11. Empat nilai 0, 4, 8, 12 pada a=b=0.5 menghasilkan berapa?
+12. Apa tujuan prefilter mip?
+13. Chain persegi 16x16 sampai 1x1 memuat berapa level?
+14. Jika r=8, LOD sederhana berapa?
+15. Jika r=0.25, LOD mentah berapa?
+16. Untuk W=256 dan du/dx=1/64, perubahan u dalam texel per pixel?
+17. Jika LOD 1.5, dua hasil bilinear 0.2 dan 0.6, hasil trilinear?
+18. Apa arti footprint 10x2 dalam rasio anisotropi?
+19. Apakah maxAnisotropy=8 membuktikan tepat 8 kali sampling?
+20. Mengapa patch miring dapat tampak kabur menggunakan mip isotropik?
+21. Apakah kode sRGB 0.5 berarti intensitas linear 0.5?
+22. Berapa kira-kira decode sRGB 0.5?
+23. Berapa kira-kira encode linear 0.5?
+24. Mengapa averaging cahaya dilakukan di linear-light?
+25. Biasanya roughness berkontrak data linear atau sRGB?
+26. Apakah alpha didecode dengan kurva RGB sRGB?
+27. Straight C=0.6 alpha 0.5; premult P?
+28. Source P=0.2 alpha 0.5, destination P=0.6 alpha 1; P out?
+29. Berapa alpha output soal 28?
+30. Apakah source-over komutatif?
+31. EV=-2 memberi pengali exposure berapa?
+32. Kurva tone T(x)=x/(1+x) pada x=3?
+33. Mengapa HDR float buffer tidak otomatis menghasilkan output HDR?
+34. RGBA8 32x32 memerlukan payload berapa byte?
+35. Blok 4x4, 8 byte per blok pada image 5x9, payload berapa?
+36. Apa beda payload nominal dengan device memory allocation?
+37. Feature apa yang harus diperiksa untuk linear filter image format tertentu?
+38. Dua frekuensi 2 dan 12 dengan laju sampling 10 dapat memberi sampel cosinus sama atau tidak?
+39. Apa batas Nyquist jika laju 20?
+40. Mengapa mipmap bukan obat semua aliasing?
+
+#### Pembahasan latihan
+
+1. Texel adalah sampel fungsi tekstur; pixel adalah sampel atau lokasi image output.
+2. 0.5/8=0.0625.
+3. 7.5/8=0.9375.
+4. 3.
+5. 4.
+6. Agar pemetaan baris image dan parameter mesh konsisten.
+7. $3-0.5=2.5$.
+8. i=2, a=0.5.
+9. $0.75(2)+0.25(6)=3$.
+10. 9, sebab jumlah bobot 1.
+11. 6.
+12. Mengurangi frekuensi yang terlalu tinggi untuk level lebih kasar.
+13. Lima: 16,8,4,2,1.
+14. 3.
+15. -2.
+16. 4.
+17. 0.4.
+18. 5:1.
+19. Tidak; implementasi menentukan strategi.
+20. Filter kasar pada dua arah mengurangi detail yang sebenarnya masih dapat dipertahankan pada arah sempit.
+21. Tidak.
+22. 0.214.
+23. 0.735.
+24. Agar operasi aritmetika mewakili kontribusi intensitas model.
+25. Data linear, sesuai kontrak aset.
+26. Tidak.
+27. 0.3.
+28. $0.2+0.5(0.6)=0.5$.
+29. $0.5+0.5(1)=1$.
+30. Tidak.
+31. 1/4.
+32. 3/4.
+33. Format buffer bukan seluruh konfigurasi color space, transfer function dan display.
+34. $32^2(4)=4096$ byte.
+35. $\lceil5/4\rceil\lceil9/4\rceil8=48$ byte.
+36. Alokasi nyata mencakup syarat layout, alignment, metadata dan kebutuhan lain.
+37. SAMPLED_IMAGE dan SAMPLED_IMAGE_FILTER_LINEAR pada tiling yang relevan.
+38. Ya, beda frekuensi adalah satu kali laju sampel.
+39. 10 siklus per satuan.
+40. Aliasing dapat berasal dari edge, shadow, temporal sampling dan sumber lain.
+
+#### Evaluasi mandiri
+
+1. Image 8x4. Sampel u=0.3, v=0.5. Temukan posisi dalam kisi bilinear, indeks tetangga awal dan fraksi a,b. Empat nilai berturut 2,6,10,14; hitung hasil.
+2. Image satu dimensi berisi nilai [10,20,30,40], u=0, filter linear. Hitung hasil dengan repeat dan clamp-to-edge. Jelaskan.
+3. Untuk tekstur 1024x512, du/dx=1/256, dv/dx=0, du/dy=0, dv/dy=1/256. Hitung footprint model, LOD dan rasio sederhana antararah.
+4. Mengapa trilinear dengan LOD isotropik tidak selalu mengatasi footprint 16x1? Usulkan kebijakan dengan tetap menyatakan batas klaim Vulkan.
+5. Campurkan equal weight hitam sRGB 0 dan putih sRGB 1. Bandingkan pencampuran linear-light yang di-encode dan rata-rata kode sRGB langsung.
+6. Source straight 0.8 alpha 0.25, destination straight 0.4 alpha 0.5. Hitung P output, alpha output dan straight color hasil.
+7. Scene-linear 6 dengan EV=-1. Hitung nilai sesudah exposure dan tone T(x). Jelaskan tahapan berikutnya agar siap display.
+8. Bandingkan payload level dasar RGBA8 dan format block 4x4 16 byte pada image 13x9. Nyatakan keputusan fitur jika ingin linear filtering.
+9. Buktikan bahwa sinyal cosinus 1 dan 13 memberi sampel sama pada laju 12 untuk seluruh indeks integer.
+10. Berikan rencana debugging apabila tekstur base color tampak terlalu gelap sementara roughness menjadi salah. Pisahkan encoding, filter, pencahayaan dan tone mapping.
+
+#### Pembahasan evaluasi
+
+**1.** $x=8(0.3)-0.5=1.9$, $y=4(0.5)-0.5=1.5$. i=1, j=1; a=0.9 dan b=0.5. Tetangga ialah (1,1),(2,1),(1,2),(2,2). Interpolasi baris: 5.6 dan 13.6; campuran keduanya 9.6.
+
+**2.** x=-0.5, jadi i=-1 dan a=0.5. Repeat mengubah -1 menjadi 3, tetangga selanjutnya indeks 0, campuran $(40+10)/2=25$. Clamp-to-edge mengubah -1 menjadi 0; kedua sampel adalah 10, sehingga hasil 10. Hal ini menjelaskan mengapa addressing diterapkan pada setiap tetangga.
+
+**3.** d_x=(4,0), d_y=(0,2) texel/pixel. R maksimum 4, LOD mentah 2. Rasio panjang vektor 2:1 pada contoh ortogonal ini. Pada kasus turunan tidak ortogonal, rasio panjang dua vektor saja tidak sepenuhnya menentukan elips footprint.
+
+**4.** Trilinear memilih mip yang seragam terhadap kedua arah; mip yang cukup kasar untuk panjang 16 dapat mengaburkan lebar 1. Anisotropic sampling dapat mengikuti orientasi footprint untuk menjaga lebih banyak detail. Periksa fitur dan limit perangkat; jangan menyimpulkan jumlah tap atau hasil persis sama pada semua implementasi.
+
+**5.** Decode hitam dan putih menghasilkan 0 dan 1. Rata-rata linear =0.5. Encode hasilnya sekitar 0.735. Rata-rata kode langsung 0.5 didecode menjadi sekitar 0.214; berbeda dari rata-rata energi linear.
+
+**6.** P source=0.2, P destination=0.2. Output $P_o=0.2+0.75(0.2)=0.35$. Alpha $0.25+0.75(0.5)=0.625$. Straight color $0.35/0.625=0.56$.
+
+**7.** Exposure menghasilkan $6/2=3$. Tone menghasilkan $3/4=0.75$. Ini nilai linear hasil kurva model; kemudian lakukan transform/gamut mapping yang sesuai target dan encoding output. Jangan menerapkan sRGB dua kali apabila attachment melakukan encoding otomatis.
+
+**8.** RGBA8: $13\cdot9\cdot4=468$ byte. Blok: $\lceil13/4\rceil\lceil9/4\rceil16=4\cdot3\cdot16=192$ byte. Ini payload nominal tanpa mip. Periksa properti format dengan tiling/usage sebenarnya, termasuk SAMPLED_IMAGE dan SAMPLED_IMAGE_FILTER_LINEAR. Jika format kompresi tidak didukung pada konfigurasi, pilih fallback.
+
+**9.** Selisih frekuensi adalah 12. Pada $t=n/12$, sudut tambahan $2\pi(12)n/12=2\pi n$. Karena periodisitas cosinus, semua sampelnya sama. Sinyal kontinu di antara titik sampel masih berbeda.
+
+**10.** Pastikan metadata base color sesuai sRGB dan decode sekali; roughness dibaca sebagai data menurut kontrak. Periksa format/view dan raw texel numerik, lalu uji nearest atau debug visual linear sample untuk mengisolasi masalah filter. Gunakan pencahayaan dan exposure yang diketahui, tone mapping konsisten, serta pembanding scene-linear. Jangan memperbaiki roughness dengan gamma yang dipilih berdasarkan penampilan saja.
+
+#### Jejak sumber dan batas
+
+- **K53** Pharr, Jakob, Humphreys, *Physically Based Rendering*, 4th ed., [§10.1 Texture Sampling and Antialiasing](https://pbr-book.org/4ed/Textures_and_Materials/Texture_Sampling_and_Antialiasing) bagian awal dan 10.1.1, [§10.4 Image Texture](https://pbr-book.org/4ed/Textures_and_Materials/Image_Texture) definisi dan 10.4.1, [§8.1 Sampling Theory](https://pbr-book.org/4ed/Sampling_and_Reconstruction/Sampling_Theory) pengantar/Fourier, [§4.6 Color](https://pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Color) pengantar dan XYZ. Bagian terpilih dibaca dari isi aktual, tidak mengklaim seluruh chapter.
+- **K54** Vulkan specification 1.4.372 snapshot 52a587d618bb7be59f3ed023843ac813c65c2247. [samplers.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/samplers.adoc), blob 6ef124346dc729115b1a0c859724bcba1be073ca, VkSamplerCreateInfo. [textures.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/textures.adoc), blob f66640d76e3912eabca5f2ea2d7c7768c9cbb16c, Derivative Image Operations, LOD Operation, Wrapping Operation, Texel Filtering dan Texel Anisotropic Filtering.
+- [formats.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/formats.adoc), blob 4bebbb231459256b13801bb7f86c5fc376167464, Format Definition dan format features; [features.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/features.adoc), blob 2d4ff7d5647c596f9af5e5271d855fa36e7d52a5, samplerAnisotropy, textureCompressionBC/ETC2; [images.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/images.adoc), blob 5a31724b3c8bb1d56d9953fd85c525c3ed4a213d, numeric interpretation; [framebuffer.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/framebuffer.adoc), blob 1627dde80903a44cc8d57290f1e1d021740bfaf1, Blending, Blend Factors dan konversi sRGB attachment. Blend formula berasal dari kontrak framebuffer, bukan fragops.
+- Sumber tambahan resmi: [Khronos Data Format Specification 1.4 §13.3](https://registry.khronos.org/DataFormat/specs/1.4/dataformat.1.4.inline.html#sRGB) rumus EOTF dan invers; [glTF 2.0 §5.22.2](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#material-pbrmetallicroughness-basecolortexture) base color sRGB RGB dan alpha linear; Reinhard, Stark, Shirley, Ferwerda, [Photographic Tone Reproduction for Digital Images](https://web.tecgraf.puc-rio.br/~scuri/inf1378/pub/reinhard.pdf), pengantar dynamic range, sebagai konteks kurva skalar sederhana, bukan klaim implementasi seluruh metode.
+
+Semua contoh, soal, solusi dan fixture dibuat orisinal. Model ini mengajarkan perhitungan dan batas kontrak; tidak menjadi bukti visual parity dengan renderer tertentu atau dukungan format, sampler, HDR pada device.
+
+### Bab 5.1 A — Radiometri dan representasi material fisik
+
+Apa yang sebenarnya diwakili hasil shading? Tanpa definisi besaran cahaya, kita mudah mencampur daya lampu, cahaya yang diterima permukaan, dan warna display.
+
+Kita mulai dari energi dan geometri. Setelah itu, kita turunkan model Lambert, Fresnel, dan microfacet. Model yang dipakai adalah optika geometris, tanpa polarisasi eksplisit, fluoresensi, atau media yang mengubah cahaya di sepanjang lintasan kecuali disebut.
+
+#### GEV05.01 — Flux, intensity, irradiance dan radiance
+
+Radiometri mempelajari besaran energi radiasi elektromagnetik. Kata *radius* dalam Latin merujuk pada sinar; kita menggunakan besaran yang menyatakan bagaimana energi mengalir.
+
+Energi Q diukur dalam joule. Flux radiasi $\Phi$ adalah energi yang dipindahkan per satuan waktu:
+
+```math
+\Phi=\frac{dQ}{dt}.
+```
+
+Satuannya watt (joule/detik).
+
+Radiant intensity I adalah flux per sudut ruang. Ini berguna terutama untuk model sumber titik.
+
+```math
+I=\frac{d\Phi}{d\omega}.
+```
+
+Satuannya W/sr. Jika sumber titik isotropik memancarkan 20 W ke seluruh sphere, intensitasnya $20/(4\pi)$ W/sr.
+
+Irradiance E mengukur flux yang tiba per satuan luas permukaan:
+
+```math
+E=\frac{d\Phi_i}{dA}.
+```
+
+Satuannya W/m². Flux yang meninggalkan permukaan per satuan area disebut radiant exitance.
+
+Radiance L mengukur flux per luas **proyeksi tegak lurus arah** dan per sudut ruang:
+
+```math
+L=\frac{d^2\Phi}{dA\,|\cos\theta|\,d\omega}.
+```
+
+Satuannya W/(m² sr). Radiance incoming $L_i$ dan outgoing $L_o$ dapat berbeda pada permukaan karena scattering.
+
+Dalam medium vakum tanpa atenuasi, radiance sepanjang sinar tetap. Ini tidak bertentangan dengan penurunan irradiance dari point light terhadap jarak: area dan sudut ruang yang ditempati distribusi cahaya berubah.
+
+| Besaran | Satuan |
+|---|---|
+| energi | J |
+| flux | W |
+| intensity | W/sr |
+| irradiance | W/m² |
+| radiance | W/(m² sr) |
+
+Photometry berbeda dari radiometri. Photometry membobot spektrum menurut sensitivitas visual standar manusia. Luminance diukur cd/m²; ia bukan nama lain yang selalu dapat ditukar dengan radiance dalam W/(m² sr).
+
+#### GEV05.02 — Sudut ruang, proyeksi dan hukum kosinus
+
+Sudut ruang (*solid angle*) menakar bagian arah, bukan sekadar luas permukaan sumber.
+
+Untuk bagian selubung sphere radius r dengan luas A, sudut ruang:
+
+```math
+\Omega=\frac{A}{r^2}.
+```
+
+Seluruh sphere memiliki $4\pi$ steradian dan hemisphere $2\pi$ steradian.
+
+Dalam koordinat bola dengan sudut polar $\theta$ dari sumbu z dan azimut $\phi$, elemen sudut ruang:
+
+```math
+d\omega=\sin\theta\,d\theta\,d\phi.
+```
+
+Faktor sinus berasal dari panjang lingkaran paralel, yaitu $\sin\theta$ pada sphere satuan. Mengintegrasikan $\theta$ dari 0 sampai $\pi$ dan $\phi$ dari 0 sampai $2\pi$ menghasilkan $4\pi$.
+
+Untuk permukaan kecil dA, normal n, arah menuju sumber $\omega_i$, dan keduanya berupa vektor satuan, luas yang terlihat dari arah tersebut adalah $dA\max(0,n\cdot\omega_i)$ untuk sisi depan.
+
+Karena dot product vektor satuan sama dengan kosinus sudut, irradiance dari incoming radiance pada kerucut kecil adalah:
+
+```math
+dE=L_i(\omega_i)\max(0,n\cdot\omega_i)\,d\omega_i.
+```
+
+Untuk irradiance dari semua arah di sisi depan:
+
+```math
+E=\int_{\Omega^+}L_i(\omega_i)(n\cdot\omega_i)\,d\omega_i.
+```
+
+Jika $L_i=L_0$ konstan pada hemisphere, hasilnya $\pi L_0$, sebab:
+
+```math
+\int_0^{2\pi}\int_0^{\pi/2}
+\cos\theta\sin\theta\,d\theta\,d\phi=\pi.
+```
+
+Inilah faktor geometri penting dalam model Lambert.
+
+##### Inverse square
+
+Untuk sumber titik isotropik, flux $\Phi$ menyebar pada luas sphere $4\pi r^2$. Irradiance sebuah penerima kecil yang tegak lurus sinar menjadi $\Phi/(4\pi r^2)=I/r^2$.
+
+Jika penerima miring, kalikan dengan kosinus positif. Tidak boleh menggunakan model point light tepat di r=0. Sumber fisik mempunyai ukuran dan model kedekatan berbeda.
+
+#### GEV05.03 — Spektrum, representasi RGB dan keterbatasan
+
+Spektrum adalah distribusi menurut panjang gelombang. Spectral radiance $L_\lambda$ menyatakan radiance per interval panjang gelombang. Satuan bisa W/(m² sr nm) bila integrasi diukur dalam nm.
+
+```math
+L=\int_{\lambda_a}^{\lambda_b}L_\lambda\,d\lambda.
+```
+
+Jangan mencampur nm dengan meter tanpa konversi besaran.
+
+Sebuah sistem warna tristimulus memetakan spektrum melalui tiga fungsi respons. Secara umum:
+
+```math
+C_k=\int S(\lambda)m_k(\lambda)\,d\lambda,\quad k=1,2,3.
+```
+
+Pemetaan ini linear terhadap penjumlahan spektrum, tetapi tidak satu-ke-satu. Spektrum yang berbeda dapat menghasilkan tiga nilai sama bagi pengamat standar. Pasangan semacam ini disebut metamer.
+
+##### Mengapa operasi RGB tidak selalu setara spektral?
+
+Cahaya yang tiba dengan spektrum L dan reflektansi spektral R menghasilkan produk spektrum $L(\lambda)R(\lambda)$ dalam model refleksi lokal tanpa perubahan panjang gelombang. Mengonversi L dan R ke tiga angka terpisah lalu mengalikannya komponen demi komponen tidak umum setara dengan mengintegrasikan produk spektrum.
+
+Contoh diskret orisinal: model satu channel sensor menjumlahkan dua pita gelombang. Spektrum A=(1,0) dan B=(0,1) sama-sama memberi respons 1. Material dengan reflektansi R=(1,0) memantulkan A menjadi (1,0) dan B menjadi (0,0). Respons setelah refleksi berbeda, 1 lawan 0.
+
+Bukti ini memakai sensor sederhana, bukan data CIE. Ia menunjukkan hilangnya informasi saat proyeksi spektrum. RGB rendering tetap berguna dan efisien dalam banyak keadaan, tetapi tidak menjamin hasil identik spektral pada pencahayaan atau material tertentu.
+
+Pada pembentukan warna display, pemilihan primaries dan transfer function menjadi langkah terpisah dari transport cahaya.
+
+#### GEV05.04 — BSDF, BRDF dan satuan
+
+BRDF (*bidirectional reflectance distribution function*) menggambarkan seberapa banyak irradiance datang dari arah tertentu menjadi radiance keluar pada arah lain.
+
+Pakai konvensi kedua arah vektor satuan menunjuk menjauh dari titik p: $\omega_i$ menunjuk ke arah asal cahaya, $\omega_o$ menuju pengamat.
+
+```math
+f_r(p,\omega_i,\omega_o)
+=\frac{dL_o(\omega_o)}{dE_i(\omega_i)}.
+```
+
+Satuan BRDF sr⁻¹, diperoleh dari pembagian W/(m² sr) dengan W/m².
+
+Persamaan refleksi pada sisi depan:
+
+```math
+L_o(p,\omega_o)=
+L_e(p,\omega_o)+
+\int_{\Omega^+}f_r(p,\omega_i,\omega_o)L_i(p,\omega_i)
+(n\cdot\omega_i)\,d\omega_i.
+```
+
+$L_e$ adalah emission yang ditambahkan bila permukaan memancarkan cahaya. Untuk permukaan non-emissive, nilai ini nol.
+
+BTDF menggambarkan distribusi transmisi ke sisi berlawanan. BSDF menggabungkan refleksi dan transmisi dalam model scattering permukaan. BSDF dengan transmisi menuntut konvensi orientasi, bobot kosinus absolut dan transport mode yang cocok; jangan menyalin asumsi reciprocity refleksi secara naif untuk transmisi dengan perubahan indeks medium.
+
+Untuk BRDF pasif, nonnegative, dan reciprocal dalam model optik yang sesuai, kendala energi pada satu arah datang adalah:
+
+```math
+\int_{\Omega^+} f_r(\omega_i,\omega_o)
+(n\cdot\omega_o)\,d\omega_o\le1.
+```
+
+Batas tersebut berlaku pada integral, bukan menuntut nilai BRDF di setiap titik kurang dari satu. Refleksi yang sangat terpusat dapat memiliki nilai BRDF besar dalam rentang arah sempit.
+
+Cermin sempurna merupakan distribusi delta, tidak dapat direpresentasikan sebagai fungsi biasa dengan nilai terbatas pada semua arah. Menambahkan epsilon sembarang ke rumus BRDF bukan representasi umum delta.
+
+Untuk lapisan kulit, wax atau daun, cahaya dapat masuk pada satu titik dan keluar di titik lain. BRDF lokal mungkin tidak cukup; pendekatan BSSRDF atau transport media diperlukan sesuai material.
+
+#### GEV05.05 — Penyusunan model diffuse Lambert
+
+Lambertian ideal mempunyai BRDF konstan k terhadap arah dalam hemisphere. Kita ingin reflektansi hemisferis material sebesar $\rho$, dengan $0\le\rho\le1$.
+
+Mulai dari kendala energi dengan kesetaraan yang menyatakan fraksi yang dipantulkan:
+
+```math
+\rho=\int_{\Omega^+} k\cos\theta_o\,d\omega_o
+=k\pi.
+```
+
+Maka:
+
+```math
+f_r=\frac{\rho}{\pi}.
+```
+
+Dengan irradiance E yang sudah diintegrasikan dari semua arah datang, radiance keluar ialah:
+
+```math
+L_o=\frac{\rho E}{\pi}.
+```
+
+Untuk material dengan reflektansi 0.6 dan irradiance 10 W/m², radiance keluar $6/\pi$ W/(m² sr).
+
+Mengapa ada pembagian pi? Supaya integral energi kembali sama dengan fraksi reflektansi yang kita inginkan. Menggunakan BRDF $\rho$ tanpa pembagian pi memberi reflektansi hemisferis $\pi\rho$, yang bisa melampaui satu.
+
+Lambertian tidak berarti flux per sudut ruang dari patch sama dalam semua arah. Radiance keluar konstan, tetapi flux dari patch tetap dipengaruhi projected area pada arah pengamatan.
+
+Model ini sesuai sebagai pendekatan bahan matte tertentu, bukan semua kain, kulit, cat, atau material kasar. Pada sudut grazing, efek specular nyata dapat penting.
+
+#### GEV05.06 — Fresnel, dielectric dan conductor
+
+Fresnel merujuk pada Augustin-Jean Fresnel. Indeks bias $\eta$ menyatakan rasio kecepatan cahaya vakum terhadap kecepatan fase dalam medium sederhana.
+
+Ketika cahaya mendatangi antarmuka dua dielectric lossless, Snell menentukan sudut transmisi:
+
+```math
+\eta_i\sin\theta_i=\eta_t\sin\theta_t.
+```
+
+Dua koefisien refleksi amplitudo untuk polarisasi berbeda adalah:
+
+```math
+r_s=\frac{\eta_i\cos\theta_i-\eta_t\cos\theta_t}
+{\eta_i\cos\theta_i+\eta_t\cos\theta_t},
+\qquad
+r_p=\frac{\eta_t\cos\theta_i-\eta_i\cos\theta_t}
+{\eta_t\cos\theta_i+\eta_i\cos\theta_t}.
+```
+
+Untuk cahaya tak terpolarisasi, fraksi daya refleksi:
+
+```math
+F=\frac{r_s^2+r_p^2}{2}.
+```
+
+Kasus dielectric lossless dengan total internal reflection menghasilkan F=1. Kondisinya muncul ketika $\eta_i>\eta_t$ dan $\sin\theta_i>\eta_t/\eta_i$. Pada sudut kritis, cahaya transmisi propagating normal tidak membawa daya menembus antarmuka; reflektansi mencapai 1 dalam limit.
+
+Untuk medium sama, tidak ada kontras antarmuka dalam model; gunakan F=0 dan jangan mengevaluasi formula 0/0 pada batas grazing yang degenerat.
+
+Pada sudut 0, cosinus sama dengan 1 dan dua kuadrat koefisien sama. Maka:
+
+```math
+F_0=\left(\frac{\eta_t-\eta_i}{\eta_t+\eta_i}\right)^2.
+```
+
+Udara ideal $\eta_i=1$, dielectric $\eta_t=1.5$, memberi $F_0=0.04$. Ini penjelasan asal nilai umum 4 persen, bukan nilai universal semua nonmetal.
+
+##### Conductor
+
+Conductor menggunakan indeks bias kompleks, dengan bagian absorptif yang mengikuti konvensi tanda gelombang. Jika medium datang udara ideal, indeks relatif kompleks $\eta+ik$, dengan $\eta,k\ge0$, reflektansi normal:
+
+```math
+F_0=\left|\frac{\eta+ik-1}{\eta+ik+1}\right|^2
+=\frac{(\eta-1)^2+k^2}{(\eta+1)^2+k^2}.
+```
+
+Ketika $\eta>0$, penyebut lebih besar daripada pembilang sebesar $4\eta$, sehingga F0 berada di bawah satu. Gain energi tidak muncul pada antarmuka pasif model ini.
+
+Contoh $\eta=2$, k=3 menghasilkan $F_0=10/18=5/9$. Pada logam nyata, parameter ini berubah menurut panjang gelombang. Karena itu refleksi specular logam dapat berwarna.
+
+Untuk menghitung Fresnel conductor pada sudut lain, persamaan amplitudo digunakan dengan indeks kompleks, cosinus transmisi kompleks dari relasi Snell dan cabang akar fisik yang sesuai; gunakan modulus kuadrat amplitudo. Jangan menerapkan uji total internal reflection dielectric real secara langsung ke indeks kompleks.
+
+Energi transmisi dielectric lossless harus dihitung sebagai daya (dengan faktor geometri/impedansi yang sesuai), bukan sekadar kuadrat amplitudo transmisi. Untuk antarmuka lossless dengan dua arah propagasi yang sah, fraksi daya refleksi dan transmisi menjumlah menjadi satu.
+
+Schlick memberikan pendekatan murah untuk beberapa model refleksi:
+
+```math
+F(c)\approx F_0+(1-F_0)(1-c)^5.
+```
+
+Di sini c adalah kosinus sudut terhadap normal antarmuka atau microfacet yang relevan. Ia tepat pada c=1 terhadap F0 yang dipakai, dan menuju 1 pada c=0. Ia bukan persamaan Fresnel eksak untuk semua dielectric, conductor, atau total internal reflection.
+
+#### GEV05.07 — Microfacet, distribusi, masking dan shadowing
+
+*Facet* adalah permukaan kecil. Microfacet theory memodelkan permukaan kasar sebagai kumpulan patch mikroskopik yang tidak terselesaikan oleh pixel.
+
+N adalah normal makro. Vektor h menunjukkan normal microfacet yang bisa memantulkan arah datang ke arah keluar secara specular. Untuk refleksi dengan kedua arah pada hemisphere depan:
+
+```math
+h=\frac{\omega_i+\omega_o}{\|\omega_i+\omega_o\|}.
+```
+
+Rumus memerlukan jumlah vektor bukan nol. Pada kasus valid normal depan, kosinus kedua arah positif.
+
+Model isotropik GGX (Trowbridge-Reitz) menggunakan parameter distribusi roughness $\alpha>0$:
+
+```math
+D(h)=\frac{\alpha^2}
+{\pi((n\cdot h)^2(\alpha^2-1)+1)^2}.
+```
+
+D didefinisikan untuk normal microfacet pada hemisphere yang dipilih. Normalisasi yang diperlukan bukan integral D biasa:
+
+```math
+\int_{\Omega^+}D(h)(n\cdot h)\,d\omega_h=1.
+```
+
+##### Bukti normalisasi
+
+Karena isotropik, integrasikan azimut menjadi $2\pi$, lalu gunakan $t=\cos^2\theta$, sehingga $dt=-2\cos\theta\sin\theta\,d\theta$.
+
+```math
+\int_{\Omega^+}D(h)\cos\theta\,d\omega_h
+=\int_0^1\frac{\alpha^2}{(1+(\alpha^2-1)t)^2}\,dt.
+```
+
+Untuk $\alpha^2=1$, integrand adalah 1. Jika tidak, substitusi q=1+($\alpha^2-1$)t memberi:
+
+```math
+\frac{\alpha^2}{\alpha^2-1}
+\left(1-\frac{1}{\alpha^2}\right)=1.
+```
+
+D menyatakan densitas area normal microfacet, bukan probability density arah h biasa tanpa faktor projected area.
+
+Masking berarti patch tidak terlihat dari arah keluar karena terhalang patch lain. Shadowing berarti patch tidak menerima cahaya dari arah masuk. Keduanya merupakan geometri mikro, berbeda dari macro visibility akibat objek lain menutupi sumber.
+
+Model Smith GGX isotropik dengan arah w di hemisphere depan:
+
+```math
+\Lambda(w)=\frac{\sqrt{1+\alpha^2\tan^2\theta_w}-1}{2},
+\qquad
+G_1(w)=\frac{1}{1+\Lambda(w)}.
+```
+
+Salah satu model masking-shadowing berkorelasi:
+
+```math
+G(\omega_i,\omega_o)=
+\frac{1}{1+\Lambda(\omega_i)+\Lambda(\omega_o)}.
+```
+
+Ini asumsi statistik tertentu. Model separable yang mengalikan dua G1 berbeda dan dapat memberikan nilai konservatif yang lebih kecil. Perhatikan batas grazing dan jangan menghitung tan pada $\theta=\pi/2$ tanpa menangani limit.
+
+BRDF specular single-scattering yang umum:
+
+```math
+f_s=\frac{D(h)F(\omega_i\cdot h)G(\omega_i,\omega_o)}
+{4(n\cdot\omega_i)(n\cdot\omega_o)}.
+```
+
+F berasal dari Fresnel. D menggambarkan orientasi microfacet. G mewakili occlusion statistik mikro. Denominator berasal dari transformasi distribusi normal ke arah refleksi serta faktor geometri masuk/keluar. Kita belum menurunkan Jacobian sampling separuh vektor secara lengkap.
+
+Gunakan formula hanya ketika kedua dot normal positif, h valid dan alpha positif. Smooth ideal $\alpha=0$ merupakan kasus delta tersendiri. Model single-scattering mengabaikan interreflection mikro, sehingga dapat terlihat kekurangan energi pada roughness tinggi. Kompensasi multiple scattering memerlukan model tambahan, bukan menaikkan brightness tanpa batas.
+
+#### GEV05.08 — PBR metallic–roughness
+
+PBR (*physically based rendering*) berupaya mengaitkan parameter material dengan model fisik dan konservasi energi. Label PBR sendiri tidak membuktikan visual realistis.
+
+Dalam workflow metallic–roughness, base color C adalah warna linear, m adalah metalness antara 0 dan 1, r adalah roughness antara 0 dan 1.
+
+Pada konvensi glTF core, dielectric menggunakan F0 tetap 0.04, sedangkan base color metal mewakili F0. Salah satu pemetaan praktis:
+
+```math
+F_0=(1-m)0.04+mC.
+```
+
+Perkalian ini berlaku per channel. Sebagai ilustrasi, jika satu komponen C=0.7 dan m=1, F0=0.7; jika m=0, F0=0.04.
+
+Roughness yang mudah diatur artis sering dipetakan ke parameter distribusi GGX $\alpha=r^2$ pada workflow tertentu. Ini konvensi pemetaan, bukan kesetaraan roughness universal semua library.
+
+Gagasan alokasi energi diffuse/specular:
+
+```math
+k_d=(1-m)(1-F),\qquad f_d=\frac{k_dC}{\pi}.
+```
+
+Ini pendekatan PBR untuk mengurangi diffuse ketika permukaan memantulkan lebih specular dan meniadakannya saat m=1. Ia bukan bukti semua gabungan diffuse+microfacet yang diinterpolasi selalu mempertahankan integral energi dengan tepat untuk semua konfigurasi. glTF mendefinisikan interpolasi material dielectric dan metal lebih rinci; implementasi renderer harus mengikuti kontrak model yang dipilih.
+
+Base color harus berupa reflektansi material, bukan tekstur yang telah memanggang pencahayaan scene jika hendak dilakukan lighting fisik kedua kali. Normal map mengubah shading normal, bukan otomatis mengubah siluet atau membuat occlusion geometri baru.
+
+Material map metallic–roughness glTF menyimpan roughness di channel G dan metallic di B dalam data linear; baseColor RGB disimpan sRGB dan alpha linear. Texture factor mengalikan nilai yang telah diinterpretasi sesuai encoding.
+
+Cat di atas logam dapat bersifat dielectric pada lapisan luar, sedangkan logam terbuka conductor. Nilai metalness antara 0 dan 1 dapat menjadi pendekatan campuran di batas texel. Ia bukan deskripsi lengkap fisika oksida, lapisan clearcoat, rambut anisotropik, atau subsurface kulit.
+
+#### GEV05.09 — Direct illumination dan visibility
+
+Direct illumination adalah kontribusi cahaya yang tiba langsung dari sumber pada permukaan, tanpa pantulan tambahan di antara sumber dan permukaan. Visibility V menyatakan apakah lintasan langsung terbuka dalam model opaque biner.
+
+Untuk point light dengan intensitas I dalam arah yang tepat, jarak r positif, dan normal serta arah satuan:
+
+```math
+L_{o,\mathrm{direct}}=
+V\,f_r(\omega_i,\omega_o)\frac{I}{r^2}
+\max(0,n\cdot\omega_i).
+```
+
+I/r² adalah irradiance terhadap permukaan tegak lurus sinar, bukan radiance biasa finite dari sumber delta. Jangan memasukkan satuan yang salah hanya karena antarmuka renderer menyebut hasil sample light "Li".
+
+Untuk Lambert rho=0.5, I=20 W/sr, r=2 m, cosinus datang 0.6 dan V=1, hasil radiance $0.5(20/4)(0.6)/\pi=1.5/\pi$ W/(m² sr).
+
+Jika V=0, direct contribution sumber itu nol. Indirect illumination, emission material atau sumber lain masih mungkin ada. Bayangan bukan jaminan warna pixel hitam.
+
+##### Sumber area
+
+Untuk titik y pada permukaan emitter, tulis arah menuju y dari x sebagai $\omega_i$ dan jarak r. Elemen dA_y dengan normal emitter n_y menempati:
+
+```math
+d\omega_i=\frac{\max(0,n_y\cdot(-\omega_i))}{r^2}\,dA_y.
+```
+
+Ini berasal dari projected area emitter dibagi jarak kuadrat. Untuk emitter satu sisi dan receiver opaque, integrasikan $L_e(y,-\omega_i)f_r$ dikalikan kosinus receiver, faktor konversi dω, dan visibility. Anggap medium di antaranya tidak mengattenuasi.
+
+Setiap titik area light menghasilkan jalur berbeda. Ketika hanya sebagian wilayah emitter dapat terlihat, muncul penumbra. Menggunakan satu sampel di pusat emitter bukan evaluasi integral lengkap dan dapat memberi bayangan yang salah.
+
+Untuk estimator satu sampel area y dengan PDF $p_A(y)>0$ pada wilayah kontribusi:
+
+```math
+\widehat L_o =
+\frac{V\,L_e\,f_r\,
+\max(0,n_x\cdot\omega_i)\max(0,n_y\cdot(-\omega_i))}
+{r^2p_A(y)}.
+```
+
+Ekspektasinya sesuai integral area apabila sampling dan domain valid. Pembagian PDF area penting karena mengoreksi kepadatan sampling. Tidak boleh sekaligus membagi PDF solid-angle dan memasukkan konversi area yang sama dua kali.
+
+Visibility dapat dihitung melalui uji intersection di sepanjang segmen x-y atau pendekatan raster shadow map. Shadow bias perlu menangani presisi tanpa melepas bayangan terlalu jauh dari kontak. Tidak ada satu nilai bias universal, dan bab ini belum mengimplementasikan shadow map GPU.
+
+##### Fixture CPU numerik
+
+<!-- python-test: gev05-radiometry-brdf -->
+```python
+import math
+
+def close(a, b, tol=1e-9):
+    return math.isclose(a, b, rel_tol=tol, abs_tol=tol)
+
+def normal_fresnel(ni, nt):
+    assert ni > 0 and nt > 0
+    return ((nt-ni)/(nt+ni))**2
+
+def fresnel(ni, nt, cosi):
+    assert ni > 0 and nt > 0 and 0 <= cosi <= 1
+    if ni == nt:
+        return 0.0
+    sint2 = (ni/nt)**2 * (1-cosi*cosi)
+    if sint2 >= 1:
+        return 1.0
+    cost = math.sqrt(1-sint2)
+    rs = (ni*cosi-nt*cost)/(ni*cosi+nt*cost)
+    rp = (nt*cosi-ni*cost)/(nt*cosi+ni*cost)
+    return (rs*rs+rp*rp)/2
+
+def ggx(alpha, c):
+    assert alpha > 0 and 0 <= c <= 1
+    return alpha*alpha/(math.pi*(1+(alpha*alpha-1)*c*c)**2)
+
+def direct(rho, intensity, distance, cosi, visible):
+    assert 0 <= rho <= 1 and distance > 0
+    return (rho/math.pi)*intensity/(distance*distance)*max(0,cosi)*visible
+
+assert close(normal_fresnel(1,1.5), .04)
+assert close(fresnel(1,1.5,1), .04)
+assert close(fresnel(1.5,1,.5), 1)
+assert close(fresnel(1,1,0), 0)
+assert close((1+9)/(9+9), 5/9) # conductor eta=2, k=3
+N = 20000
+# Hemisphere integral via mu = cos(theta), dOmega = 2*pi*dmu
+lambert = sum((.6/math.pi)*(i+.5)/N*2*math.pi/N for i in range(N))
+assert close(lambert, .6)
+for alpha in [.25, .5, 1, 2]:
+    integral = sum(ggx(alpha,(i+.5)/N)*(i+.5)/N*2*math.pi/N
+                   for i in range(N))
+    assert close(integral, 1, 1e-6)
+assert close(direct(.5,20,2,.6,1), 1.5/math.pi)
+assert direct(.5,20,2,.6,0) == 0
+assert direct(.5,20,2,-.6,1) == 0
+assert close(direct(.5,20,4,.6,1), .25*direct(.5,20,2,.6,1))
+```
+
+Integrasi numerik GGX hanya menguji parameter alpha yang dinyatakan. Rumus analitik membuktikan normalisasi untuk alpha positif; uji numerik adalah pemeriksaan tambahan, bukan pengganti pembuktian. Fixture tidak mengklaim keseluruhan BRDF gabungan telah lulus audit konservasi energi.
+
+#### Latihan bertahap
+
+1. Apa satuan energi?
+2. Flux 12 J dalam 3 detik rata-rata berapa?
+3. Apa satuan intensity?
+4. Apa satuan irradiance?
+5. Apa satuan radiance?
+6. Flux 8 W mengenai area 2 m² seragam; irradiance?
+7. Apa beda luminance dan radiance?
+8. Berapa sudut ruang seluruh sphere?
+9. Berapa sudut ruang hemisphere?
+10. Sphere berjari-jari 3, patch sphere luas 9; sudut ruang?
+11. Normal dan arah unit memiliki dot 0.5. Berapa faktor luas proyeksi sisi depan?
+12. Jika dot=-0.2, berapa faktor sisi depan?
+13. Point light jarak bertambah dari 2 menjadi 4; irradiance tegak lurus menjadi fraksi berapa?
+14. L_i=2 konstan pada hemisphere; irradiance?
+15. Apa arti spectral radiance per nm?
+16. Apakah dua spektrum berbeda bisa terlihat sama?
+17. Apakah produk dua spektrum dapat digantikan selalu dengan produk tiga channel tristimulus?
+18. Apa satuan BRDF?
+19. Apa perbedaan BRDF dan BTDF?
+20. Apakah BRDF bernilai 2 pada arah tertentu langsung melanggar konservasi energi?
+21. BRDF Lambert rho=0.8; nilai konstanta?
+22. Jika E=4 dan rho=0.5, diffuse outgoing?
+23. Mengapa Lambert membagi rho dengan pi?
+24. Dielectric eta_i=1, eta_t=2, F0 berapa?
+25. Mengapa F0 0.04 bukan konstanta semua material?
+26. Jika cahaya dari eta_i=1.5 ke eta_t=1 dengan sudut 60°, terjadi TIR atau tidak?
+27. Conductor eta=1,k=2 dari udara; F0?
+28. Fresnel Schlick c=1, F0=0.2, nilai pendekatan?
+29. Schlick c=0, F0=0.2, nilai pendekatan?
+30. Apa makna microfacet?
+31. Apa perbedaan masking dan shadowing mikro?
+32. Pada GGX alpha=1, berapa nilai D?
+33. Apakah D sendiri harus berintegral biasa 1 tanpa faktor projected area?
+34. Apa masalah menerapkan rumus GGX kasar tepat alpha=0?
+35. Pada metallic m=1, apa kontribusi diffuse model sederhana?
+36. Pada metallic m=0, berapa F0 default glTF core?
+37. Jika r=0.5 dan workflow menggunakan alpha=r², berapa alpha?
+38. Point light pada r=2, I=8, cosinus=0.5, V=1; irradiance receiver?
+39. Jika V=0, apakah seluruh pixel pasti hitam?
+40. Mengapa area light dapat menghasilkan bayangan lembut?
+
+#### Pembahasan latihan
+
+1. Joule.
+2. 4 W.
+3. W/sr.
+4. W/m².
+5. W/(m² sr).
+6. 4 W/m².
+7. Luminance adalah besaran photometric yang dibobot sensitivitas visual manusia; radiance radiometrik.
+8. $4\pi$ sr.
+9. $2\pi$ sr.
+10. $9/3^2=1$ sr.
+11. 0.5.
+12. 0.
+13. 1/4.
+14. $2\pi$.
+15. Besaran per unit panjang gelombang dalam nm; integrasikan terhadap nm yang konsisten.
+16. Ya, metamer bagi pengamat tertentu.
+17. Tidak, proyeksi spektral menghilangkan informasi.
+18. sr⁻¹.
+19. BRDF memodelkan refleksi; BTDF transmisi.
+20. Belum tentu; batas energi berlaku pada integral dengan bobot kosinus.
+21. $0.8/\pi$.
+22. $2/\pi$.
+23. Karena integral kosinus pada hemisphere adalah pi, sehingga reflektansi total tepat rho.
+24. $((2-1)/(2+1))^2=1/9$.
+25. Bergantung pada rasio indeks bias.
+26. Ya; $\sin60^\circ\approx0.866>1/1.5$.
+27. $((1-1)^2+4)/((1+1)^2+4)=1/2$.
+28. 0.2.
+29. 1.
+30. Patch permukaan mikroskopik yang dimodelkan secara statistik.
+31. Masking menutup jalur menuju pengamat; shadowing menutup penerimaan cahaya.
+32. $1/\pi$.
+33. Tidak; normalisasi yang diturunkan memakai faktor cosinus.
+34. Limit menjadi permukaan smooth dengan distribusi delta; formula biasa dapat singular.
+35. Nol.
+36. 0.04.
+37. 0.25.
+38. $(8/4)(0.5)=1$ W/m².
+39. Tidak. Sumber lain, emission, dan indirect masih dapat berkontribusi.
+40. Sebagian titik emitter mungkin terlihat sementara bagian lain terhalang.
+
+#### Evaluasi mandiri
+
+1. Sumber titik isotropik memancarkan 48π W. Penerima kecil berjarak 3 m dengan cosinus datang 0.5. Hitung intensity dan irradiance.
+2. Turunkan integral cosinus pada hemisphere satuan dan jelaskan mengapa radiance konstan L0 menghasilkan irradiance πL0, bukan 2πL0.
+3. Dengan dua pita gelombang A=(2,1), B=(1,2), sensor yang menjumlahkan keduanya dan reflektansi R=(0.25,0.75), tunjukkan respons sebelum dan sesudah refleksi. Apa keterbatasan operasi channel?
+4. Sebuah BRDF diffuse konstan 0.5 sr⁻¹. Hitung reflektansi hemisferis, tentukan apakah pasif, dan tentukan konstanta yang benar untuk rho=0.5.
+5. Udara ke dielectric eta=1.6 pada normal. Hitung F0 serta fraksi daya transmisi lossless. Jika arah dibalik dan sudut 60°, analisis TIR.
+6. Conductor dengan eta=3,k=4 dari udara. Hitung F0. Jelaskan mengapa satu angka ini tidak mencukupi untuk merepresentasikan logam berwarna pada semua arah.
+7. Hitung D GGX alpha=0.5 pada n·h=1 dan pada n·h=0. Bandingkan dan jelaskan mengapa nilai lebih besar dari 1 pada arah puncak tidak otomatis salah.
+8. Pada workflow sederhana, C komponen linear 0.8, m=0.25, r=0.6, alpha=r². Hitung F0, alpha, dan kd jika F pada arah yang digunakan adalah 0.4. Nyatakan batas model.
+9. Lambert rho=0.8 disinari point light I=50 W/sr pada r=5 dan cosinus receiver 0.75. Hitung irradiance dan radiance direct jika terlihat, lalu jika terhalang.
+10. Emitter area memiliki L_e=4 W/(m² sr), BRDF Lambert rho=0.5, cosinus receiver 0.5 dan emitter 1, jarak 2 m, PDF uniform area 0.5 m⁻²; V=1. Hitung estimator satu sampel dan jelaskan mengapa nilai tersebut bukan jaminan hasil integral tepat.
+
+#### Pembahasan evaluasi
+
+**1.** Intensity isotropik $48\pi/(4\pi)=12$ W/sr. Irradiance adalah
+
+```math
+E=\frac{12}{3^2}\cdot0.5=\frac23\ \mathrm{W/m^2}.
+```
+
+**2.** Elemen sudut ruang adalah $\sin\theta\,d\theta\,d\phi$. Jadi:
+
+```math
+\int_{\Omega^+}\cos\theta\,d\omega
+=2\pi\left[\tfrac12\sin^2\theta\right]_0^{\pi/2}=\pi.
+```
+
+Tanpa cosinus, integral menjadi $2\pi$, tetapi itu mengukur sudut ruang hemisphere, bukan irradiance yang memperhitungkan projected area.
+
+**3.** Kedua respons awal sama, 3. A setelah refleksi menjadi (0.5,0.75) dengan respons 1.25; B setelah refleksi menjadi (0.25,1.5), respons 1.75. Sensor awal kehilangan informasi distribusi, sehingga operasi berbasis satu respons awal saja tidak dapat membedakan hasil. Analogi ini berlaku pada proyeksi spektral lebih umum.
+
+**4.** Reflektansi = $0.5\pi\approx1.571$, yang melanggar sifat pasif. Agar rho=0.5, BRDF yang benar $0.5/\pi\approx0.159$ sr⁻¹.
+
+**5.** F0 = $(0.6/2.6)^2=9/169\approx0.05325$. Pada antarmuka lossless normal, fraksi daya transmisi = $160/169\approx0.94675$. Balik arah dari 1.6 menuju 1: $\sin60^\circ\approx0.866>1/1.6=0.625$, sehingga TIR dan F=1.
+
+**6.** $F_0=((3-1)^2+16)/((3+1)^2+16)=20/32=0.625$. Nilai ini hanya pada sudut normal dan satu pasangan parameter. Logam berwarna membutuhkan respons yang bervariasi terhadap panjang gelombang dan sudut.
+
+**7.** $\alpha^2=0.25$. Pada c=1, penyebut $\pi(0.25)^2$, sehingga D=4/π. Pada c=0, D=0.25/π. Puncaknya 16 kali nilai pada c=0. D adalah densitas area normal, bukan probabilitas per arah; integrasi dengan faktor projected area menghasilkan satu.
+
+**8.** $F_0=0.75(0.04)+0.25(0.8)=0.23$. Alpha=0.36, kd=$0.75(1-0.4)=0.45$. Angka ini berasal dari konvensi art workflow dan alokasi energi sederhana; bukan jaminan BRDF campuran lengkap konservatif tanpa audit integral dan model yang sesuai.
+
+**9.** E=$50(0.75)/25=1.5$ W/m². Dengan V=1, radiance $0.8(1.5)/\pi=1.2/\pi$ W/(m² sr). Dengan V=0, kontribusi direct point light adalah nol pada kedua besaran receiver; indirect dan sumber lain tidak dihitung.
+
+**10.** BRDF $0.5/\pi$. Estimator:
+
+```math
+\frac{4(0.5/\pi)(0.5)(1)}{2^2(0.5)}
+=\frac{0.5}{\pi}\ \mathrm{W/(m^2\,sr)}.
+```
+
+Nilai itu satu sampel pada y tertentu. Geometri, visibility dan BRDF dapat berubah terhadap y, sehingga estimator memiliki varians. Dengan PDF area yang sah, ekspektasi estimator sama dengan integral model.
+
+#### Jejak sumber dan batas
+
+- **K53** Pharr, Jakob, Humphreys, *Physically Based Rendering*, edisi 4. [§4.1 Radiometry](https://pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Radiometry), §4.1.1–4.1.4 tentang besaran, proyeksi, arah, distribusi spektral dan photometry; [§4.3 Surface Reflection](https://pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Surface_Reflection), §4.3.1 BRDF/BTDF dan batas konservasi/reciprocity; [§4.6 Color](https://pbr-book.org/4ed/Radiometry,_Spectra,_and_Color/Color) pengantar dan XYZ tentang projection dan metamer; [§9.1 BSDF Representation](https://pbr-book.org/4ed/Reflection_Models/BSDF_Representation), §9.1.1 konvensi orientasi; [§9.2 Diffuse Reflection](https://pbr-book.org/4ed/Reflection_Models/Diffuse_Reflection) normalisasi Lambert; [§9.3 Specular Reflection and Transmission](https://pbr-book.org/4ed/Reflection_Models/Specular_Reflection_and_Transmission), §9.3.1–2, §9.3.4–6 tentang dielectric/conductor, Snell dan Fresnel; [§9.6 Roughness Using Microfacet Theory](https://pbr-book.org/4ed/Reflection_Models/Roughness_Using_Microfacet_Theory), §9.6.1–3 distribusi dan masking-shadowing, bagian awal §9.6.4 visible normals; [§9.4 Conductor BRDF](https://pbr-book.org/4ed/Reflection_Models/Conductor_BRDF), evaluasi rough conductor dan PDF refleksi; [§9.7 Rough Dielectric BSDF](https://pbr-book.org/4ed/Reflection_Models/Rough_Dielectric_BSDF), bagian rough dielectric PDF dan evaluasi komponen refleksi/transmisi (sebagai pembatas ruang lingkup); [§12.2 Point Lights](https://pbr-book.org/4ed/Light_Sources/Point_Lights) unit intensity dan inverse-square/delta, [§12.4 Area Lights](https://pbr-book.org/4ed/Light_Sources/Area_Lights) emission/area visibility. Bagian-bagian ini diperiksa dari isi aktual referensi.
+- Sumber resmi tambahan: [Khronos glTF 2.0 §3.9.2 Metallic-Roughness Material dan §5.22](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#metallic-roughness-material), kontrak base color dan metalness, roughness, texture factors. Pemetaan parameter dan alokasi energi dalam bab ini adalah model pedagogis, bukan klaim reproduksi persis seluruh appendix model atau renderer tertentu.
+- **K54** Vulkan v1.4.372 snapshot 52a587d618bb7be59f3ed023843ac813c65c2247, [formats.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/formats.adoc) blob 4bebbb231459256b13801bb7f86c5fc376167464 dan [images.adoc](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/images.adoc) blob 5a31724b3c8bb1d56d9953fd85c525c3ed4a213d untuk representasi data texture yang dirujuk melalui bab sebelumnya. Vulkan menyediakan mekanisme eksekusi graphics; ia tidak menentukan model material PBR tertentu.
+
+Naskah berisi formulasi, derivasi dan latihan orisinal untuk kondisi yang dinyatakan. Belum mencakup implementasi full light transport, semua bentuk BTDF, multiple scattering microfacet, pengukuran optical constants, normal-map energy correction, maupun validasi shader/device. Tidak menggunakan angka material fiktif sebagai klaim sifat material terukur.
+
+### Bab 6.1 A — Ray dan perpotongan geometri
+
+Bayangkan kamera ingin mengetahui permukaan pertama yang terlihat pada satu arah. Kita tidak perlu menggerakkan foton satu per satu. Kita dapat menyatakan garis terarah sebagai fungsi matematis lalu menghitung perpotongannya dengan bentuk geometris.
+
+#### GEV06.01 — Parameter ray dan transformasi
+
+Ray berarti sinar atau garis setengah tak terbatas dengan asal dan arah. Titik pada ray dinyatakan:
+
+```math
+\mathbf{r}(t)=\mathbf{o}+t\mathbf{d},\qquad t\geq0
+```
+
+O adalah titik asal, d vektor arah tidak nol, dan t parameter. Jika norma d sama dengan 1, t menyatakan jarak dari asal dalam satuan koordinat. Jika d=(0,0,2), t=3 berarti perpindahan 6 satuan, bukan 3.
+
+Bentuk affine $T(\mathbf{x})=M\mathbf{x}+\mathbf{a}$ mentransformasikan titik dan vektor berbeda. Dengan menyisipkan persamaan ray:
+
+```math
+T(\mathbf{r}(t))=(M\mathbf{o}+\mathbf{a})+t(M\mathbf{d})
+```
+
+Vektor arah tidak menerima translasi. Jika M invertible, transformasi ray dari world ke object space menggunakan invers affine. Parameter t tetap sama jika arah hasil transformasi tidak dinormalisasi.
+
+Contoh skala object-to-world diagonal (2,3,1). Ray world asal (0,0,0) arah (1,0,0). Di object space arah menjadi (1/2,0,0). Jika perpotongan object ditemukan pada t=2, world hit berada di (2,0,0). Jika arah object dinormalisasi ke (1,0,0), parameter baru t'=1 pada titik object yang sama. Konversi kembali diperlukan: $t=t'/\lVert M^{-1}\mathbf d\rVert=2$.
+
+Transformasi normal memakai inverse transpose dari bagian linear agar tetap tegak lurus tangent. Ini bukan transformasi ray. Skala nol membuat invers tidak tersedia. Untuk proyeksi perspektif umum, transformasi bukan affine pada koordinat Kartesius setelah pembagian w; rumus invariansi parameter di atas tidak berlaku begitu saja.
+
+Dasar epistemologis: persamaan dibuktikan dengan substitusi aljabar. Ray dalam renderer adalah model optika geometris, bukan bukti bahwa seluruh efek gelombang cahaya dicakup.
+
+#### GEV06.02 — Interseksi sphere dan akar kuadrat stabil
+
+Sphere adalah permukaan bola, bukan seluruh volume padat. Titik $\mathbf{x}$ berada di permukaan berpusat c berjari-jari R jika:
+
+```math
+\lVert\mathbf{x}-\mathbf c\rVert^2=R^2
+```
+
+Masukkan ray, definisikan m=o-c, lalu gunakan distributivitas dot product.
+
+```math
+(\mathbf m+t\mathbf d)\cdot(\mathbf m+t\mathbf d)=R^2
+```
+
+```math
+at^2+bt+c_0=0
+```
+
+```math
+a=\mathbf d\cdot\mathbf d,\quad
+b=2\mathbf m\cdot\mathbf d,\quad
+c_0=\mathbf m\cdot\mathbf m-R^2
+```
+
+Karena arah tidak nol, a>0 dalam aritmetika real. Diskriminan $\Delta=b^2-4ac_0$ menentukan jumlah akar real. Jika negatif, miss. Jika nol, satu akar ganda (tangent). Jika positif, dua kandidat. Akar negatif atau di luar interval ray ditolak.
+
+Ambil sphere pusat (0,0,0), R=2, ray o=(-5,0,0), d=(2,0,0). Nilai a=4, b=-20, c0=21. Diskriminan 400-336=64. Akar (20±8)/8, jadi t=1.5 dan 3.5. Jarak fisik dari asal masing-masing 3 dan 7 satuan.
+
+Akar standar dapat kehilangan digit signifikan ketika b dan akar diskriminan hampir sama. Pembatalan numerik tidak berarti rumus matematis salah; representasi floating-point menyusutkan presisi pada selisih dua angka besar.
+
+Gunakan:
+
+```math
+q=-\frac12\bigl(b+\operatorname{copysign}(\sqrt{\Delta},b)\bigr)
+```
+
+```math
+t_1=\frac qa,\qquad t_2=\frac{c_0}{q}
+```
+
+Akar kedua berasal dari hubungan Vieta $t_1t_2=c_0/a$. Saat q=0, gunakan akar ganda -b/(2a). Setelah itu urutkan akar.
+
+Contoh polinom $t^2+10^8t+1=0$. Akar kecil sekitar -10^-8. Bentuk pengurangan langsung dapat kehilangan presisi; pembagian 1/q memperoleh akar kecil dari akar besar. Teknik q tidak memperbaiki overflow pada b², underflow, atau diskriminan yang sudah tidak akurat. Renderer robust seperti PBRT menggunakan interval error dan perumusan diskriminan yang berbeda; fixture kita bukan pengganti implementasi tersebut.
+
+#### GEV06.03 — Interseksi triangle dan barycentric coordinates
+
+Barycentric berasal dari Yunani barys (berat) dan kentron (pusat). Koordinat barycentric menggambarkan kombinasi berbobot dari tiga titik triangle.
+
+```math
+\mathbf p=(1-u-v)\mathbf A+u\mathbf B+v\mathbf C
+```
+
+Untuk triangle tertutup dengan tiga titik nonkolinear, p berada di dalam jika u≥0, v≥0 dan u+v≤1.
+
+Kita dapat mencari perpotongan dua langkah. Pertama, gunakan normal tak ternormalisasi:
+
+```math
+\mathbf n=(\mathbf B-\mathbf A)\times(\mathbf C-\mathbf A)
+```
+
+Jika n=0, triangle degenerat. Jika n·d=0, ray sejajar bidang (termasuk coplanar); model hit titik tunggal kita menolak keduanya. Apabila bukan nol:
+
+```math
+t=\frac{\mathbf n\cdot(\mathbf A-\mathbf o)}
+{\mathbf n\cdot\mathbf d}
+```
+
+Kedua, untuk titik kandidat p, definisikan e=B-A, f=C-A, w=p-A. Kita mencari w=ue+vf. Ambil dot product terhadap e dan f:
+
+```math
+\begin{pmatrix}
+e\cdot e&e\cdot f\\
+e\cdot f&f\cdot f
+\end{pmatrix}
+\begin{pmatrix}u\\v\end{pmatrix}
+=
+\begin{pmatrix}w\cdot e\\w\cdot f\end{pmatrix}
+```
+
+Determinan Gram positif untuk triangle nondegenerat dalam aritmetika real. Selesaikan dengan Cramer; tolak koordinat di luar triangle.
+
+Contoh A=(0,0,0), B=(4,0,0), C=(0,2,0), o=(1,0.5,3) dan d=(0,0,-1). t=3, w=(1,0.5,0), u=1/4, v=1/4. Barycentric (1/2,1/4,1/4).
+
+Alternatif efisien menyelesaikan o+td=A+ue+vf sekaligus dengan determinan dan cross product. PBRT4 §6.5.3 memakai transformasi ray-aligned dan edge function untuk ketahanan shared edges, bukan algoritme plane-and-Gram sederhana yang kita demonstrasikan. Metode sederhana dapat salah klasifikasi titik yang sangat dekat edge bila pembulatan mengubah tanda. Uji winding, triangle tipis, dan edge bersama sebelum menyebut implementasi watertight.
+
+#### GEV06.04 — AABB dan metode slab
+
+Axis-aligned bounding box (AABB) adalah kotak dengan sisi sejajar sumbu koordinat. Slab adalah daerah di antara sepasang bidang sejajar. AABB merupakan irisan tiga slab.
+
+Untuk sumbu i dengan batas l_i dan h_i:
+
+```math
+l_i\leq o_i+t d_i\leq h_i
+```
+
+Jika d_i tidak nol, hitung t di kedua batas dan urutkan:
+
+```math
+a_i=\min\left(\frac{l_i-o_i}{d_i},\frac{h_i-o_i}{d_i}\right)
+```
+
+```math
+b_i=\max\left(\frac{l_i-o_i}{d_i},\frac{h_i-o_i}{d_i}\right)
+```
+
+Gunakan irisan semua rentang dengan interval ray. Jika batas bawah melebihi batas atas, tidak ada hit. Kita mempertahankan interval tertutup untuk broad phase agar sentuhan tidak hilang.
+
+Jika d_i=0, ray sejajar bidang slab. Bila o_i di luar slab, langsung miss. Bila o_i di dalam atau tepat pada batas, sumbu tersebut tidak menambah kendala t. Penanganan eksplisit ini menghindari 0/0 dan 0×infinity di bahasa host.
+
+Contoh box [0,3]×[0,2]×[0,1]; o=(-2,1,0.5), d=(2,0,0). Slab x memberi [1,2.5], y/z paralel dan memenuhi batas. Interval total [1,2.5]. Bila asal y=3, miss.
+
+Koreksi presisi: NaN tidak membuat semua perbandingan Boolean false; misalnya != terhadap NaN bernilai true dalam IEEE floating biasa. PBRT §6.1.2 memanfaatkan perilaku perbandingan urutan tertentu, bukan aturan semua perbandingan. Model di sini memeriksa parallel secara eksplisit.
+
+#### GEV06.05 — Closest hit, interval t dan self-intersection
+
+Intersect bukan sekadar apakah ray menyentuh. Untuk shading, cari t terkecil pada interval yang ditentukan. Untuk shadow ray ke satu lampu, kita hanya perlu mengetahui apakah ada occluder dalam segmen sebelum lampu.
+
+Gunakan kontrak jelas, misalnya primitive hit diterima jika $t_{\min}<t\leq t_{\max}$. Box broad phase boleh menerima interval tertutup lebih longgar sehingga tidak membuang calon hit. Jika dua primitive bertemu pada t yang sama, tie-break dengan ID stabil atau kebijakan eksplisit.
+
+Self-intersection muncul ketika hit point yang dihitung dalam floating-point sedikit berada di bawah permukaan. Ray pantulan baru dimulai dari titik tersebut dan segera mengenai permukaan yang sama, menghasilkan acne. Menambah epsilon tetap dapat menyembunyikan masalah tetapi juga menghilangkan hit dekat, bayangan tipis atau geometri kecil.
+
+Pendekatan robust menggunakan bound error posisi dan orientasi normal geometris untuk menggeser asal ke sisi yang tepat; langkah representable berikutnya dapat diperlukan. PBRT §6.8 mengembangkan strategi error yang konservatif. Fixture pembelajaran memakai t_min=0 dan batas finite sederhana, bukan klaim penghapusan acne.
+
+##### Praktikum CPU: hit dasar
+
+Kode Python orisinal berikut mengimplementasikan q roots, plane-and-Gram triangle dan slab. Semua input fixture berhingga dengan skala sederhana; pemeriksaan degenerasi exact-zero tidak cukup untuk semua floating scene.
+
+<!-- python-test: gev06-ray-shapes -->
+```python
+import math
+def dot(a,b): return sum(x*y for x,y in zip(a,b))
+def sub(a,b): return tuple(x-y for x,y in zip(a,b))
+def cross(a,b):
+    return (a[1]*b[2]-a[2]*b[1],
+            a[2]*b[0]-a[0]*b[2],
+            a[0]*b[1]-a[1]*b[0])
+def point(o,d,t): return tuple(x+t*y for x,y in zip(o,d))
+def roots(a,b,c):
+    disc=b*b-4*a*c
+    if disc<0: return ()
+    q=-0.5*(b+math.copysign(math.sqrt(disc),b))
+    if q==0: return (-b/(2*a),)
+    return tuple(sorted((q/a,c/q)))
+def sphere(o,d,center,r,lo=0,hi=math.inf):
+    m=sub(o,center); a=dot(d,d)
+    if a==0 or r<=0: raise ValueError("invalid ray or sphere")
+    return next((t for t in roots(a,2*dot(m,d),dot(m,m)-r*r)
+                 if lo<t<=hi),None)
+def triangle(o,d,A,B,C,lo=0,hi=math.inf):
+    e,f=sub(B,A),sub(C,A)
+    n=cross(e,f); denom=dot(n,d)
+    if denom==0: return None
+    t=dot(n,sub(A,o))/denom
+    if not lo<t<=hi: return None
+    w=sub(point(o,d,t),A)
+    ee,ef,ff=dot(e,e),dot(e,f),dot(f,f)
+    we,wf=dot(w,e),dot(w,f)
+    determinant=ee*ff-ef*ef
+    if determinant<=0: return None
+    u=(we*ff-wf*ef)/determinant
+    v=(wf*ee-we*ef)/determinant
+    if u<0 or v<0 or u+v>1: return None
+    return t,(1-u-v,u,v)
+def box(o,d,low,high,lo=0,hi=math.inf):
+    for x,v,l,h in zip(o,d,low,high):
+        if v==0:
+            if not l<=x<=h: return None
+            continue
+        a,b=sorted(((l-x)/v,(h-x)/v))
+        lo,hi=max(lo,a),min(hi,b)
+        if lo>hi: return None
+    return lo,hi
+
+assert sphere((-5,0,0),(2,0,0),(0,0,0),2)==1.5
+assert sphere((-5,0,0),(2,0,0),(0,0,0),2,lo=1.5)==3.5
+assert sphere((0,0,0),(1,0,0),(0,0,0),2)==2
+assert sphere((-4,2,0),(1,0,0),(0,0,0),2)==4
+assert sphere((-4,3,0),(1,0,0),(0,0,0),2) is None
+a,b=roots(1,1e8,1)
+assert abs(b+1e-8)<1e-22 and abs(a*b-1)<1e-14
+A,B,C=(0,0,0),(4,0,0),(0,2,0)
+assert triangle((1,.5,3),(0,0,-1),A,B,C)==(3,(.5,.25,.25))
+assert triangle((2,1,3),(0,0,-1),A,B,C)==(3,(0,.5,.5))
+assert triangle((4,2,3),(0,0,-1),A,B,C) is None
+assert triangle((1,.5,3),(0,0,-1),A,B,B) is None
+assert triangle((1,.5,0),(1,0,0),A,B,C) is None
+assert box((-2,1,.5),(2,0,0),(0,0,0),(3,2,1))==(1,2.5)
+assert box((-2,3,.5),(2,0,0),(0,0,0),(3,2,1)) is None
+assert box((0,0,0),(0,1,0),(0,0,0),(3,2,1))==(0,2)
+assert box((4,1,.5),(-2,0,0),(0,0,0),(3,2,1))==(.5,2)
+```
+
+Sumber K53 Pharr, Jakob, Humphreys, *Physically Based Rendering*, edisi keempat: §3.10 Applying Transformations (points/vectors/normals/rays), §6.1 Basic Shape Interface khususnya 6.1.2, §6.2 Spheres, §6.5.3 Ray–Triangle Intersection dan §6.8 Managing Rounding Error, https://pbr-book.org/4ed/ . Semua derive/formulasi sederhana dan implementasi Python merupakan materi pengajaran orisinal.
+
+
+#### Latihan bertahap
+
+**L1.** Apa formula ray?
+
+**L2.** d=(0,0,3), t=2 berarti perpindahan berapa?
+
+**L3.** Kapan t adalah jarak?
+
+**L4.** Translasi diterapkan ke arah?
+
+**L5.** Skala affine invertible mengubah t jika arah tidak dinormalisasi?
+
+**L6.** Jika arah object bernorma 0,5 lalu dinormalisasi, t'=2 berarti t awal?
+
+**L7.** Transformasi normal dengan linear M?
+
+**L8.** Skala nol dapat diinvers?
+
+**L9.** Sphere radius 3, pusat origin. (3,0,0) di mana?
+
+**L10.** (0,0,0) ada pada permukaan sphere radius 3?
+
+**L11.** Koefisien a dari ray sphere?
+
+**L12.** Diskriminan negatif?
+
+**L13.** Diskriminan nol?
+
+**L14.** Ray dari (-5,0,0) arah (1,0,0), radius 2?
+
+**L15.** Ray dari (-5,0,0) arah (2,0,0), radius 2?
+
+**L16.** Ray dari pusat arah unit, R=2, hit depan?
+
+**L17.** Tangent dari (-4,2,0), arah x+, R=2?
+
+**L18.** Jika ray berasal (-4,3,0), arah x+, R=2?
+
+**L19.** Apa alasan q roots?
+
+**L20.** q roots selalu mencegah overflow?
+
+**L21.** Syarat barycentric di triangle?
+
+**L22.** A=(0,0,0), B=(4,0,0), C=(0,2,0), p=(2,1,0)?
+
+**L23.** p=(1,0.5,0)?
+
+**L24.** p=(4,2,0)?
+
+**L25.** Normal triangle tiga titik kolinear?
+
+**L26.** Ray coplanar pada model titik tunggal?
+
+**L27.** Ray o=(1,0.5,3), d=(0,0,-3), bidang z=0?
+
+**L28.** Apa alasan test edge bersama?
+
+**L29.** AABB adalah irisan berapa slab?
+
+**L30.** Slab x=[0,3], o_x=-2, d_x=2?
+
+**L31.** Slab x=[0,3], o_x=4, d_x=-2?
+
+**L32.** Slab d_i=0, o_i di luar?
+
+**L33.** Slab d_i=0, o_i di batas?
+
+**L34.** Jika irisan [1,2] dan [3,4]?
+
+**L35.** Jika irisan [1,2] dan [2,3]?
+
+**L36.** Interval primitif lo=1.5, akar 1.5 dan 3.5?
+
+**L37.** Shadow ray membutuhkan closest hit semua?
+
+**L38.** Apa self-intersection?
+
+**L39.** Epsilon terlalu besar merusak apa?
+
+**L40.** Apakah fixture watertight?
+
+#### Evaluasi mandiri
+
+**E1.** Affine object-to-world x=4x_o+5, world ray o=1,d=2. Nyatakan ray object.
+
+**E2.** Sphere pusat (2,0,0), radius1, ray o=(-2,0,0), d=(2,0,0). Hit?
+
+**E3.** Jelaskan q formula dari Vieta dan boundary q=0.
+
+**E4.** Ray sphere dari dalam pusat R=2, d=(0,0,3), lo>0?
+
+**E5.** p=(1,1,0) dalam triangle A0 B=(3,0,0) C=(0,3,0)?
+
+**E6.** Apa yang salah jika determinant Gram nol tetapi tetap membagi?
+
+**E7.** Box [0,2]^3, o=(-1,1,3), d=(1,0,-1). Interval?
+
+**E8.** Box [0,2]^3, o=(-1,1,3), d=(1,0,0). Hit?
+
+**E9.** Ray dengan hit t=2,3,7 dan interval (2,5]. Mana closest?
+
+**E10.** Mengapa normal offset yang memperhitungkan error lebih berguna dari epsilon universal?
+
+#### Solusi latihan
+
+**L1.** o+t d.
+
+**L2.** 6 satuan pada z.
+
+**L3.** Saat norma d=1 dan t nonnegatif.
+
+**L4.** Tidak.
+
+**L5.** Tidak.
+
+**L6.** 4.
+
+**L7.** M inverse transpose lalu normalisasi jika perlu.
+
+**L8.** Tidak.
+
+**L9.** Pada permukaan.
+
+**L10.** Tidak, di interior.
+
+**L11.** d dot d.
+
+**L12.** Tidak ada akar real.
+
+**L13.** Satu akar ganda.
+
+**L14.** t=3,7.
+
+**L15.** t=1,5 dan 3,5.
+
+**L16.** t=2.
+
+**L17.** t=4.
+
+**L18.** Miss.
+
+**L19.** Mengurangi pembatalan numerik.
+
+**L20.** Tidak.
+
+**L21.** u,v nonnegatif dan u+v≤1.
+
+**L22.** (0,1/2,1/2), tepat edge BC.
+
+**L23.** (1/2,1/4,1/4).
+
+**L24.** u=v=1, di luar.
+
+**L25.** Nol.
+
+**L26.** Ditolak.
+
+**L27.** t=1.
+
+**L28.** Roundoff dapat menyebabkan miss di kedua triangle.
+
+**L29.** Tiga.
+
+**L30.** t∈[1,2.5].
+
+**L31.** t∈[0.5,2].
+
+**L32.** Miss.
+
+**L33.** Tidak mempersempit interval.
+
+**L34.** Kosong.
+
+**L35.** [2,2], sentuhan diterima broad phase.
+
+**L36.** 3.5; lower eksklusif.
+
+**L37.** Tidak, occluder mana pun sebelum lampu cukup.
+
+**L38.** Ray baru salah mengenai permukaan tempat asalnya akibat presisi/hit origin.
+
+**L39.** Hit dekat atau geometri tipis.
+
+**L40.** Tidak; model edukatif skala sederhana.
+
+#### Solusi evaluasi
+
+**E1.** o_obj=(1-5)/4=-1, d_obj=2/4=0.5; r_obj=-1+0.5t.
+
+**E2.** m=(-4,0,0), a=4,b=-16,c=15, akar (16±4)/8=1.5,2.5.
+
+**E3.** Hitung akar besar tanpa pengurangan dekat, akar kedua c/q dari produknya; jika q=0 gunakan akar ganda.
+
+**E4.** Akar ±2/3; hit depan 2/3.
+
+**E5.** u=v=1/3, barycentric (1/3,1/3,1/3).
+
+**E6.** Triangle degenerat; koordinat tidak unik dan pembagian nol invalid.
+
+**E7.** x [1,3], z [1,3], y bebas; [1,3].
+
+**E8.** Miss karena z paralel dan asal 3 di luar [0,2].
+
+**E9.** 3.
+
+**E10.** Kesalahan bergantung skala dan operasi, dan offset tetap dapat terlalu kecil/besar; bound konservatif menargetkan ketidakpastian posisi.
+
+### Bab 6.1 B — BVH dan tracer CPU
+
+Saat adegan memuat sejuta triangle, memeriksa semua triangle untuk setiap ray mahal. Kita akan mengurangi jumlah pemeriksaan dengan membangun struktur batas. Struktur ini tidak mengubah definisi hit; ia hanya membuktikan bagian mana tidak perlu diperiksa.
+
+#### GEV06.06 — Konstruksi BVH
+
+Bounding Volume Hierarchy (BVH) merupakan pohon yang setiap node menyimpan volume yang melingkupi seluruh primitive di bawahnya. Primitive berarti elemen geometri dasar yang dapat diuji perpotongan. Hierarchy dari gagasan pengelompokan bertingkat.
+
+Di BVH primitive subdivision, setiap primitive ditempatkan tepat sekali pada leaf. Kotak dua anak dapat saling overlap; berbeda dari spatial partition yang membagi ruang. Parent box harus mencakup semua child bounds.
+
+Algoritme median sederhana:
+
+1. Hitung AABB tiap primitive.
+2. Gabungkan bounds menjadi batas node.
+3. Jika jumlah primitive sedikit, jadikan leaf.
+4. Pilih sumbu dengan rentang centroid terbesar.
+5. Urutkan atau partition primitive menurut centroid di sumbu itu, pisahkan di tengah.
+6. Rekursi ke dua bagian; pastikan setiap split menghasilkan dua bagian tidak kosong.
+
+Jika centroid semua sama, masih mungkin membagi menurut jumlah primitive atau membuat leaf. Jangan membuat rekursi tanpa kemajuan. Algoritme median menyeimbangkan jumlah primitive, bukan jaminan ray traversal seimbang atau volume overlap minim.
+
+Untuk pohon biner penuh dengan satu primitive tiap leaf dan N>0, terdapat N-1 node internal, total 2N-1. Buktinya dengan menghitung edge: jika I internal dan N leaf, jumlah edge 2I, juga I+N-1, maka I=N-1. Pohon dengan beberapa primitive per leaf memiliki lebih sedikit node.
+
+#### GEV06.07 — Traversal BVH
+
+Traversal berasal dari gagasan melintasi struktur. Dari root, uji apakah ray mengenai box node. Bila tidak, semua primitive di dalam box tidak mungkin mengenai ray; skip subtree. Bila leaf, uji primitive. Bila internal, lanjut ke anak yang mungkin terkena.
+
+Untuk closest hit, pertahankan batas t_best. Saat kandidat yang lebih dekat ditemukan, perbarui batas. Anak yang interval box-nya dimulai setelah t_best tidak perlu dikunjungi. Prioritas anak dengan t_enter lebih kecil sering membantu mempersempit t_best lebih cepat. Jika tie pada jarak, traversal tetap harus memeriksa kandidat yang dapat memenuhi kebijakan ID.
+
+**Bukti kebenaran dalam aritmetika real:** karena tiap primitive subset batas node, hit primitive mengimplikasikan adanya titik ray dalam box. Jadi jika box miss, primitive miss. Jika hit lebih jauh daripada t_best, ia tidak dapat mengubah hasil closest; pruning sah. Ini bergantung pada bounds konservatif dan test tidak false-negative.
+
+Any-hit untuk ray visibilitas boleh kembali segera setelah blocker valid ditemukan. Closest hit tidak boleh mengakhiri traversal hanya karena mengunjungi leaf pertama, sebab box dekat tidak menjamin primitive dekat.
+
+Traversal stack perlu kapasitas sesuai depth pohon. Root kosong harus ditangani. Bentuk flattened array dapat meningkatkan locality, tetapi cache, layout dan ray coherence adalah faktor empiris. Kompleksitas worst-case dapat tetap O(N), misalnya bounds overlap semua pada arah yang sama. Median seimbang bukan bukti O(log N) ray.
+
+#### GEV06.08 — Surface area heuristic dan biaya
+
+Heuristic adalah aturan pendekatan untuk membuat pilihan, tidak menjamin optimum global. SAH (surface area heuristic) memperkirakan biaya traversal dan intersection berdasarkan area batas node. Pada asumsi distribusi ray ideal tertentu yang melewati parent, peluang relatif anak ditembus diperkirakan rasio luas permukaan.
+
+Untuk box berdimensi a,b,c:
+
+```math
+A=2(ab+bc+ca)
+```
+
+Misalkan parent mempunyai luas A_P, child kiri/kanan luas A_L, A_R, jumlah primitive N_L,N_R. Dengan biaya traversal C_T dan biaya primitive C_I:
+
+```math
+C_{\mathrm{split}}=C_T+C_I\left(
+\frac{A_L}{A_P}N_L+\frac{A_R}{A_P}N_R\right)
+```
+
+Biaya leaf adalah $C_I(N_L+N_R)$. Hitung kandidat split, pilih biaya lebih kecil jika memenuhi batas konstruksi. Rasio luas tidak perlu berjumlah 1 karena satu ray dapat menyentuh kedua anak.
+
+Contoh parent area 100; kiri area 30 dan 3 primitive; kanan area 60 dan 5 primitive; C_T=1, C_I=1. Biaya split:
+
+```math
+1+0.3(3)+0.6(5)=4.9
+```
+
+Leaf biaya 8; model lebih menyukai split. Kandidat lain area 60 dan 70 dengan 4 primitive tiap anak memberi biaya 1+2.4+2.8=6.2, kurang baik daripada 4.9.
+
+Area parent nol (misalnya bounds runtuh menjadi garis) membuat pembagian tidak sah. Pilih fallback leaf atau split jumlah yang tetap maju. SAH tidak memprediksi waktu dalam mikrodetik: konstanta, ray distribution, memory traffic, SIMD dan ukuran leaf perlu diukur. Build quality juga tradeoff dengan waktu konstruksi; scene dinamis dapat refit bounds bila topologi tetap, tetapi kualitas dapat menurun.
+
+#### GEV06.09 — Batas robust dan CPU tracer
+
+Tracer CPU minimal menghasilkan hit atau miss, bukan render global illumination. Python di bawah membentuk BVH median untuk sphere, menguji slab dengan kasus paralel, dan menelusuri near-first. Oracle brute force serta oracle analitik terpisah digunakan untuk memverifikasi hasil. Algoritme bukan PBRT dan sengaja kecil.
+
+Model input: sphere positif, pusat integer grid kecil, arah bukan nol, koordinat dan operasi berhingga, interval t positif. Jika hit tepat sama, ID terkecil menang. Intersection t_max inklusif sehingga leaf lain dengan t sama tetap dapat dipertimbangkan.
+
+<!-- python-test: gev06-bvh-oracle -->
+```python
+from dataclasses import dataclass
+from random import Random
+from math import sqrt, inf, copysign, isclose
+@dataclass(frozen=True)
+class Sphere:
+    id: int
+    c: tuple
+    r: float
+    def bounds(self):
+        return (tuple(x-self.r for x in self.c),
+                tuple(x+self.r for x in self.c))
+def combine(bounds):
+    return (tuple(min(b[0][i] for b in bounds) for i in range(3)),
+            tuple(max(b[1][i] for b in bounds) for i in range(3)))
+def slab(o,d,b,hi):
+    lo=0.
+    for i in range(3):
+        x,v,l,h=o[i],d[i],b[0][i],b[1][i]
+        if v==0:
+            if not l<=x<=h:return None
+        else:
+            s,t=sorted(((l-x)/v,(h-x)/v))
+            lo,hi=max(lo,s),min(hi,t)
+            if lo>hi:return None
+    return lo
+def intersect(o,d,s,hi):
+    m=[x-y for x,y in zip(o,s.c)]
+    a=sum(v*v for v in d)
+    b=2*sum(x*v for x,v in zip(m,d))
+    c=sum(x*x for x in m)-s.r*s.r
+    D=b*b-4*a*c
+    if D<0:return None
+    q=-.5*(b+copysign(sqrt(D),b))
+    rr=[-b/(2*a)] if q==0 else sorted([q/a,c/q])
+    t=next((x for x in rr if 0<x<=hi),None)
+    return (t,s.id) if t is not None else None
+@dataclass
+class Node:
+    bounds: tuple
+    items: tuple=()
+    children: tuple=()
+def build(items):
+    if not items:return None
+    b=combine([s.bounds() for s in items])
+    if len(items)<=2:return Node(b,tuple(items))
+    spans=[max(s.c[i] for s in items)-min(s.c[i] for s in items)
+           for i in range(3)]
+    axis=max(range(3),key=lambda i:spans[i])
+    seq=sorted(items,key=lambda s:(s.c[axis],s.id))
+    n=len(seq)//2
+    return Node(b,children=(build(seq[:n]),build(seq[n:])))
+def trace(node,o,d,stats):
+    if node is None:return None
+    best=None
+    stack=[node]
+    while stack:
+        n=stack.pop()
+        hi=best[0] if best else inf
+        stats["boxes"]+=1
+        if slab(o,d,n.bounds,hi) is None:continue
+        for s in n.items:
+            stats["primitives"]+=1
+            hit=intersect(o,d,s,hi)
+            if hit is not None and (best is None or hit<best):
+                best=hit
+                hi=hit[0]
+        # Count ordering tests in box instrumentation too.
+        order=[]
+        for child in n.children:
+            stats["boxes"]+=1
+            enter=slab(o,d,child.bounds,hi)
+            if enter is not None:order.append((enter,child))
+        order.sort(key=lambda pair:pair[0],reverse=True)
+        stack.extend(child for _,child in order)
+    return best
+def brute(ss,o,d):
+    hits=[h for s in ss if (h:=intersect(o,d,s,inf)) is not None]
+    return min(hits) if hits else None
+def oracle_x(ss,o):
+    # For d=(1,0,0), solve circle cross-section independently.
+    hits=[]
+    for s in ss:
+        k=s.r*s.r-(o[1]-s.c[1])**2-(o[2]-s.c[2])**2
+        if k<0:continue
+        dx=sqrt(k)
+        for x in (s.c[0]-dx,s.c[0]+dx):
+            t=x-o[0]
+            if t>0:hits.append((t,s.id))
+    return min(hits) if hits else None
+def match(a,b):
+    if a is None or b is None:return a is None and b is None
+    return a[1]==b[1] and isclose(a[0],b[0],rel_tol=1e-11,abs_tol=1e-11)
+scene=[Sphere(i,(5*i,0,0),1.) for i in range(24)]
+tree=build(scene)
+stats={"boxes":0,"primitives":0}
+assert trace(tree,(-3,0,0),(1,0,0),stats)==(2.,0)
+assert stats["primitives"]<len(scene)
+assert trace(None,(0,0,0),(1,0,0),stats) is None
+same=build([Sphere(8,(0,0,0),1),Sphere(2,(0,0,0),1),
+            Sphere(4,(0,0,0),1)])
+assert trace(same,(-2,0,0),(1,0,0),stats)==(1,2)
+rng=Random(103)
+for i in range(250):
+    o=(rng.randint(-5,125),rng.choice([0,.5,2]),0)
+    d=(1,0,0)
+    a=trace(tree,o,d,stats)
+    assert match(a,brute(scene,o,d))
+    assert match(a,oracle_x(scene,o))
+for _ in range(150):
+    o=(rng.uniform(-5,125),rng.uniform(-3,3),rng.uniform(-2,2))
+    d=(rng.uniform(.1,1),rng.uniform(-.2,.2),rng.uniform(-.2,.2))
+    assert match(trace(tree,o,d,stats),brute(scene,o,d))
+```
+
+Tes pertama hanya menunjukkan pruning pada scene terpisah sederhana. 250 ray axial diperiksa juga dengan rumus cross-section terpisah; 150 ray nonaxial dibandingkan brute force menggunakan intersector yang sama untuk menguji traversal. Tidak ada klaim bahwa 400 ray membuktikan error bounds semua scene atau performa GPU. Oracle analitik juga floating-point, bukan aritmetika exact rasional.
+
+**Audit lanjutan:** uji scale ekstrem, NaN/Inf rejection, direction nol, degenerate triangles, ray parallel pada tepi box, origin di dalam, tangent, shared edges dan interval yang sangat pendek. Toleransi hit harus mempertimbangkan skala. Untuk produksi, bandingkan hasil BVH dengan baseline independent atau precision lebih tinggi, dan kumpulkan jumlah box/primitive serta waktu per workload secara terpisah.
+
+Sumber K53 PBRT4 §7.3 Bounding Volume Hierarchies, khususnya §7.3.1–7.3.4 (construction, SAH, HLBVH, compact traversal), §6.1.2 Ray–Bounds Intersections, §6.8 Managing Rounding Error. https://pbr-book.org/4ed/Primitives_and_Intersection_Acceleration/Bounding_Volume_Hierarchies . Fixture memakai model median/stack orisinal, bukan kode PBRT atau SAH builder.
+
+
+#### Latihan bertahap
+
+**L1.** Apa BVH?
+
+**L2.** Apakah child box boleh overlap?
+
+**L3.** Pada primitive subdivision sederhana primitive disimpan berapa kali?
+
+**L4.** Parent bounds harus bagaimana?
+
+**L5.** Cara median split?
+
+**L6.** Centroid identik seluruhnya; fallback?
+
+**L7.** BVH 1 primitive per leaf, N=5, node?
+
+**L8.** N=1, node?
+
+**L9.** N=10, internal?
+
+**L10.** Root kosong?
+
+**L11.** Box node miss, perlu test primitive subtree?
+
+**L12.** Jika box hit, primitive pasti hit?
+
+**L13.** Closest hit t_best=3, child entry=4?
+
+**L14.** Child entry=3, tie ID?
+
+**L15.** Any hit visibilitas perlu closest?
+
+**L16.** Mengapa near-first?
+
+**L17.** Apakah leaf pertama yang ditemui pasti closest?
+
+**L18.** Worst-case traversal?
+
+**L19.** Pohon median seimbang menjamin O(log N) ray?
+
+**L20.** Flattened array mengubah geometri hit?
+
+**L21.** SAH kepanjangan?
+
+**L22.** Luas box 1×2×3?
+
+**L23.** Luas box 2×2×2?
+
+**L24.** Parent 100, child30: rasio?
+
+**L25.** Parent 100, child 60 dan 70: rasio jumlah?
+
+**L26.** Biaya leaf 8, CI=2?
+
+**L27.** CT=1, CI=1, AL/AP=.3, NL3, AR/AP=.6, NR5?
+
+**L28.** CT=1, CI=1, rasio .6/.7, NL=NR=4?
+
+**L29.** Manakah split 4.9 atau 6.2?
+
+**L30.** Area parent nol?
+
+**L31.** Apakah SAH cost waktu mikrodetik?
+
+**L32.** Refit mengubah apa?
+
+**L33.** Apakah refit selalu menjaga kualitas?
+
+**L34.** Mengapa compare brute force?
+
+**L35.** Jika brute force dan tracer memakai intersector sama, kesalahan shared dapat terdeteksi?
+
+**L36.** Oracle axial sphere memakai apa?
+
+**L37.** Tie t sama, siapa menang di fixture?
+
+**L38.** Stats boxes menghitung apa?
+
+**L39.** Apakah fixture mengukur GPU?
+
+**L40.** Apa yang perlu diuji sebelum production?
+
+#### Evaluasi mandiri
+
+**E1.** Buktikan total node biner penuh untuk N leaf.
+
+**E2.** Tunjukkan invariant parent bounding box.
+
+**E3.** Mengapa pruning box tidak boleh false-negative?
+
+**E4.** Jika t_best=4 dan child entry=4 tetapi ID leaf lebih kecil, bagaimana?
+
+**E5.** Parent area 200, child area 60/90 dan count 4/5, CT=2 CI=3. Hitung biaya split dan leaf.
+
+**E6.** Parent area 60, kandidat A area 20/30 count 3/3, kandidat B 35/40 count 2/4, CT=1 CI=1. Pilih.
+
+**E7.** Mengapa split dengan sedikit primitive tiap child masih bisa buruk?
+
+**E8.** Apa dampak scene semua sphere pusat sama?
+
+**E9.** Rancang oracle independen untuk ray x-axis dan sphere.
+
+**E10.** Apa perbedaan klaim outcome fixture dengan benchmark?
+
+#### Solusi latihan
+
+**L1.** Pohon bounds untuk mengelompokkan primitive.
+
+**L2.** Ya.
+
+**L3.** Sekali pada leaf.
+
+**L4.** Melingkupi bounds semua anak.
+
+**L5.** Pilih sumbu centroid, urutkan lalu bagi jumlah tengah.
+
+**L6.** Leaf atau split jumlah yang tetap maju.
+
+**L7.** 9.
+
+**L8.** 1.
+
+**L9.** 9.
+
+**L10.** Immediate miss.
+
+**L11.** Tidak jika bounds dan test konservatif.
+
+**L12.** Tidak.
+
+**L13.** Boleh skip.
+
+**L14.** Tetap periksa jika t sama diterima.
+
+**L15.** Tidak; blocker sah apa pun cukup.
+
+**L16.** Memperoleh batas t_best kecil lebih cepat.
+
+**L17.** Tidak.
+
+**L18.** O(N) pada overlap buruk.
+
+**L19.** Tidak.
+
+**L20.** Tidak bila traversal ekuivalen.
+
+**L21.** Surface area heuristic.
+
+**L22.** 2(2+6+3)=22.
+
+**L23.** 24.
+
+**L24.** 0.3.
+
+**L25.** 1.3, mungkin karena overlap/dua hit.
+
+**L26.** 16.
+
+**L27.** 4.9.
+
+**L28.** 6.2.
+
+**L29.** 4.9 menurut SAH.
+
+**L30.** Fallback karena rasio tidak terdefinisi.
+
+**L31.** Tidak; model biaya.
+
+**L32.** Bounds dari geometri terkini, topologi tetap.
+
+**L33.** Tidak.
+
+**L34.** Menguji kesetaraan closest hit, terutama pruning.
+
+**L35.** Tidak seluruhnya; perlu oracle independen.
+
+**L36.** Cross-section y,z dan solusi x.
+
+**L37.** ID terkecil.
+
+**L38.** Uji box saat pop dan uji tambahan untuk ordering.
+
+**L39.** Tidak.
+
+**L40.** Batas numerik, degenerasi, hit tepi, ray interval, scene beragam dan profil runtime.
+
+#### Solusi evaluasi
+
+**E1.** I internal punya dua edge keluar, jadi 2I=I+N-1; I=N-1; total 2N-1.
+
+**E2.** Union bounds komponenwise min seluruh low dan max seluruh high mencakup setiap child.
+
+**E3.** Hit primitive adalah titik ray di dalam bounds; jika box melaporkan miss palsu maka seluruh subtree termasuk hit valid dibuang.
+
+**E4.** Jangan prune kesetaraan jika tie-break mengizinkan ID lebih kecil.
+
+**E5.** 2+3(0.3×4+0.45×5)=12.35; leaf=27.
+
+**E6.** A:1+1+1.5=3.5. B:1+70/60+160/60≈4.833; A.
+
+**E7.** Bounds overlap besar atau menempati area besar, jadi banyak ray memeriksa keduanya.
+
+**E8.** Median masih berakhir karena count, tapi overlap besar dan pruning lemah.
+
+**E9.** Hitung k=R²-(oy-cy)²-(oz-cz)²; jika k≥0, x=cx±sqrt(k), t=x-ox; pilih positif terkecil.
+
+**E10.** Fixture memastikan hit sesuai oracle domain sampel serta pruning satu kasus; benchmark harus mengukur waktu dan workload, bukan menganggap jumlah box selalu mencerminkan waktu.
+
+### Bab 7.1 A — Rendering equation dan sampling
+
+Ray intersection memberitahu kita permukaan mana terlihat. Tetapi warna permukaan tidak hanya ditentukan oleh jarak, normal atau warna material. Kita harus mengetahui cahaya masuk dari berbagai arah dan bagaimana permukaan memantulkannya menuju kamera.
+
+#### GEV07.01 — Rendering equation, BRDF dan faktor cosine
+
+Radiance (radiansi) menyatakan aliran energi cahaya per waktu, luas proyeksi dan solid angle, dalam model radiometrik. Untuk perhitungan scalar satu kanal tanpa media, kita gunakan satuan W m⁻² sr⁻¹. Arah masuk dan keluar ditulis sebagai unit vector yang menunjuk menjauh dari titik permukaan. BRDF (bidirectional reflectance distribution function) menjelaskan distribusi pantulan dari arah masuk menuju arah keluar.
+
+Untuk permukaan opaque, refleksi hemisfer di sekitar normal n:
+
+```math
+L_o(x,\omega_o)=L_e(x,\omega_o)
++\int_{\Omega^+} f_r(x,\omega_i,\omega_o)
+L_i(x,\omega_i)(\mathbf n\cdot\omega_i)\,d\omega_i
+```
+
+Definisi komponen:
+
+- L_o: radiansi keluar yang ingin dihitung.
+- L_e: radiansi emisi permukaan itu sendiri.
+- L_i: radiansi masuk dari arah tertentu.
+- f_r: BRDF, satuan sr⁻¹, bukan sekadar warna RGB.
+- n·ω_i: cosine proyeksi luas yang mengurangi kontribusi arah grazing.
+- dω: elemen solid angle.
+
+Dalam hemisfer depan, dot product nonnegatif. Untuk permukaan transmitansi, BSDF dan integral arah yang relevan menggantikan model refleksi ini; jangan memakai persamaan opaque untuk transmisi tanpa perubahan.
+
+Radiansi sepanjang ray dalam ruang hampa tanpa media tidak berkurang hanya karena jarak. Inverse-square law muncul ketika sumber terbatas dilihat di bawah solid angle lebih kecil, atau untuk model radiant intensity titik. Menerapkan lagi 1/r² pada L_i yang sudah tepat dalam integral arah dapat menghitung faktor geometri dua kali.
+
+##### Lambertian
+
+Model Lambertian bernilai tetap terhadap arah dalam hemisfer; reflectance $\rho$ adalah fraksi energi terpantul pada model ideal. Untuk menjaga energi:
+
+```math
+f_r=\frac{\rho}{\pi}
+```
+
+Buktikan faktor pi dari koordinat spherical. Dengan sudut polar θ terhadap n, azimuth φ:
+
+```math
+\int_{\Omega^+}\cos\theta\,d\omega
+=\int_0^{2\pi}\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta\,d\phi
+=\pi
+```
+
+Maka jika L_i=L konstan, tidak ada emisi, L_o=ρL. Contoh ρ=0.6, L=4, hasil 2.4 (satuan radiansi).
+
+Dasar epistemologis: persamaan transport didasarkan pada keseimbangan energi dalam geometric optics steady state, bukan solusi Maxwell lengkap. Model Lambertian hanya perkiraan bahan diffuse. Conserving energy membatasi integral BRDF terproyeksi, bukan menyatakan nilai BRDF di setiap arah harus ≤1.
+
+Sumber K53 PBRT4 §4.1 Radiometry (asumsi, satuan dan solid angle), §9.2 Diffuse Reflection, §13.1 Light Transport Equation, khususnya 13.1.1–13.1.3.
+
+#### GEV07.02 — Estimator Monte Carlo dan support PDF
+
+Monte Carlo adalah metode estimasi menggunakan pengambilan sampel probabilistik, dinamai dari lokasi yang diasosiasikan dengan permainan kesempatan. Probabilitas berasal dari Latin probabilitas, keterdugaan; dalam model ini distribusi menentukan ukuran peluang secara matematis.
+
+Untuk variabel acak kontinu X dengan probability density function p(x), berlaku p≥0 dan integral p=1. Nilai density pada titik bukan peluang titik; density dapat melebihi 1. Probabilitas suatu interval adalah integral density pada interval.
+
+Kita ingin menghitung integral I pada domain D:
+
+```math
+I=\int_D f(x)\,dx
+```
+
+Ambil sampel X_j berdistribusi p. Estimator:
+
+```math
+\widehat I_N=\frac1N\sum_{j=1}^N\frac{f(X_j)}{p(X_j)}
+```
+
+Diperoleh karena linearitas ekspektasi:
+
+```math
+\mathbb E\left[\frac{f(X)}{p(X)}\right]
+=\int_{\{p>0\}}\frac{f(x)}{p(x)}p(x)\,dx
+=\int_D f(x)\,dx
+```
+
+Kesetaraan terakhir membutuhkan p positif hampir di semua titik dengan kontribusi f bukan nol, serta integrabilitas. Inilah syarat support. Bila bagian kontribusi positif memiliki PDF nol, metode tunggal tidak dapat mempelajarinya dengan menambah sampel.
+
+Contoh integral f(x)=x² pada [0,1]. Dengan uniform p=1, I=1/3; jika sampel 0.2 dan 0.8, estimasi (0.04+0.64)/2=0.34. Ini estimasi satu realisasi, bukan nilai eksak. Unbiased berarti ekspektasi tepat, tidak menjamin hasil satu sampel tepat.
+
+Sumber §2.1.1–2.1.3 PBRT4, Monte Carlo: Basics.
+
+#### GEV07.03 — PDF solid angle dan area
+
+Solid angle (sudut ruang) mengukur area pada bola unit yang ditutupi arah dari titik. Satu bola memiliki 4π steradian. Sebuah area kecil dA di titik y dilihat dari x pada jarak r dengan sudut θ_y antara normal y dan arah menuju x. Area proyeksi pada bidang tegak lurus ray adalah abs(cos θ_y) dA.
+
+```math
+d\omega=\frac{\lvert\cos\theta_y\rvert}{r^2}\,dA
+```
+
+Karena probability mass harus tetap sama saat mengganti koordinat:
+
+```math
+p_\omega(\omega)\,d\omega=p_A(y)\,dA
+```
+
+```math
+p_\omega(\omega)=p_A(y)
+\frac{r^2}{\lvert\cos\theta_y\rvert}
+```
+
+Contoh area PDF 0.25 m⁻², jarak 2 m, cosine 0.5: directional PDF=0.25×4/0.5=2 sr⁻¹. Angka 2 bukan probabilitas 200 persen.
+
+Syarat: konversi lokal untuk pemetaan regular nondegenerat; cos=0 atau r=0 tidak boleh dibagi. Bila beberapa titik area memetakan ke arah sama, marginal directional PDF dapat memerlukan penjumlahan kontribusi preimage. Di light sampling dengan point y tertentu, visibilitas dan definisi strategi menentukan titik yang relevan; jangan menjumlahkan atau menghapus tanpa memeriksa densitas strategi. Untuk point light atau perfect mirror, distribusi delta memerlukan perlakuan yang konsisten, bukan density Lebesgue ordinary.
+
+Sumber §4.1.1 Radiometry, §13.1.3 Surface Form of the LTE; §6.1 Shape Sample berkaitan dengan area/directional interface.
+
+#### GEV07.04 — Importance sampling
+
+Importance sampling memilih distribusi p agar sampel sering muncul ketika kontribusi integrand besar. Bobot f/p mengoreksi ketidakseragaman tersebut.
+
+Jika f≥0 dan I>0 diketahui, distribusi ideal $p=f/I$ membuat setiap sampel berbobot I sehingga variance nol. Justru I biasanya belum diketahui. Kita mencari distribusi yang mendekati bentuk f dan bisa dievaluasi serta disampling dengan benar.
+
+Contoh f=x² pada [0,1], pilih p=2x. CDF F(x)=x², jadi sampel dari U uniform [0,1] adalah X=sqrt(U). Bobot:
+
+```math
+\frac{f(X)}{p(X)}=\frac X2
+```
+
+Ekspektasi =1/3. Varians per sampel:
+
+```math
+\mathbb E[(X/2)^2]-\frac19
+=\int_0^1\frac{x^2}{4}(2x)\,dx-\frac19
+=\frac18-\frac19=\frac1{72}
+```
+
+Uniform p=1 memberi variance 1/5-1/9=4/45, lebih tinggi. Jika memilih p yang sangat kecil pada bagian f besar, variance bisa meningkat. Tidak ada jaminan importance sampling selalu lebih baik; strategi harus memiliki support dan integrabilitas momen kedua yang dibutuhkan.
+
+#### GEV07.05 — Sampling cosine hemisphere
+
+Normal lokal n=(0,0,1). Unit vector arah adalah (sin θ cos φ, sin θ sin φ, cos θ).
+
+Pilih density terhadap solid angle:
+
+```math
+p_\omega(\omega)=\frac{\cos\theta}{\pi},
+\quad 0\leq\theta\leq\frac\pi2
+```
+
+Telah dibuktikan integral cos=π, sehingga PDF ternormalisasi. Variabel z=cos θ mempunyai PDF 2z pada [0,1] karena dω=dφ dz (memperhatikan orientasi integral). CDF z², jadi z=sqrt(U). Azimuth φ=2πV dengan U,V uniform independen.
+
+```math
+\mathbf w=(\sqrt{1-z^2}\cos\phi,
+\sqrt{1-z^2}\sin\phi,z)
+```
+
+Untuk Lambertian, f_r cosθ / pω = ρ. Jika L_i konstan, bobot seluruh estimator sama dengan ρL. Jika radiansi masuk bervariasi, masih terdapat variance dari variasi tersebut.
+
+Untuk normal world sembarang, gunakan basis ortonormal tangent t, bitangent b, normal n dan bentuk $\omega=w_x\mathbf t+w_y\mathbf b+w_z\mathbf n$. Basis degenerat harus dihindari, misalnya dengan pemilihan helper axis yang tidak sejajar. Perputaran ortonormal menjaga solid angle; nonuniform scaling tidak.
+
+Endpoint p=0 pada horizon punya measure nol dalam distribusi kontinu, tetapi runtime floating dapat membentuk sampel tersebut. Tangani dengan menjaga estimator tidak membagi nol. Sampler dan PDF harus merepresentasikan distribusi yang sama.
+
+##### Praktikum: estimator dengan oracle analitik
+
+Python berikut memakai RNG seed tetap. Toleransi statistik ditetapkan terhadap nilai analitik; ini bukan klaim pembuktian RNG atau akurasi universal. Variance sampel diperiksa pada distribusi tertentu.
+
+<!-- python-test: gev07-mc-hemisphere -->
+```python
+import math
+from random import Random
+from statistics import mean, pvariance
+rng=Random(7721)
+N=20000
+u=[rng.random() for _ in range(N)]
+plain=[x*x for x in u]
+improved=[math.sqrt(x)/2 for x in u]
+assert abs(mean(plain)-1/3)<0.012
+assert abs(mean(improved)-1/3)<0.012
+assert abs(pvariance(plain)-4/45)<0.01
+assert abs(pvariance(improved)-1/72)<0.004
+assert pvariance(improved)<pvariance(plain)
+def cosine_sample(u,v):
+    z=math.sqrt(u); r=math.sqrt(max(0.,1-z*z))
+    return r*math.cos(2*math.pi*v),r*math.sin(2*math.pi*v),z
+rho,L=.6,4.
+constant=[]
+zs=[]
+for _ in range(N):
+    w=cosine_sample(rng.random(),rng.random())
+    assert abs(sum(x*x for x in w)-1)<1e-12
+    z=w[2]; assert 0<=z<=1
+    zs.append(z)
+    p=z/math.pi
+    if p>0:
+        constant.append((rho/math.pi)*L*z/p)
+assert constant
+assert max(abs(x-rho*L) for x in constant)<1e-12
+assert abs(mean(zs)-2/3)<.012
+assert abs(mean([z*z for z in zs])-1/2)<.012
+# Independent deterministic integration of the normalized z density.
+m=1000
+assert abs(sum(2*(i+.5)/m/m for i in range(m))-1)<1e-12
+p_area,r,cos_y=.25,2.,.5
+p_solid=p_area*r*r/cos_y
+assert p_solid==2.
+assert p_solid*cos_y/(r*r)==p_area
+```
+
+K53 PBRT4 §2.2.2 Importance Sampling, §2.3 Sampling Using the Inversion Method, Appendix A §A.5.1–A.5.3 sampling disk dan hemisphere, §9.2 Diffuse Reflection. Derivasi memakai inverse CDF z, bukan menyalin concentric disk mapping library PBRT.
+
+
+#### Latihan bertahap
+
+**L1.** Apa radiance?
+
+**L2.** Satuan radiance non-spektral?
+
+**L3.** Apa BRDF?
+
+**L4.** Apa L_e?
+
+**L5.** Mengapa faktor cosine?
+
+**L6.** Cos θ untuk θ=60°?
+
+**L7.** BRDF Lambertian ρ=0.5?
+
+**L8.** Integral cos pada hemisfer?
+
+**L9.** ρ=.4, L_i=5 konstan, tanpa emisi?
+
+**L10.** ρ=.4, L_i=5, emisi 1?
+
+**L11.** Apakah radiance bebas-media mengikuti 1/r² sepanjang ray?
+
+**L12.** Apakah BRDF value selalu ≤1?
+
+**L13.** Apa PDF?
+
+**L14.** PDF boleh >1?
+
+**L15.** Peluang interval dihitung bagaimana?
+
+**L16.** Estimator MC untuk uniform [0,1]?
+
+**L17.** Estimator umum?
+
+**L18.** Syarat support?
+
+**L19.** Apa unbiased?
+
+**L20.** Unbiased menjamin setiap estimasi tepat?
+
+**L21.** Integral x² dari 0 ke1?
+
+**L22.** Sampel .2,.8 untuk x² uniform?
+
+**L23.** Solid angle bola penuh?
+
+**L24.** Solid angle hemisfer?
+
+**L25.** dω bagi area dA pada jarak r?
+
+**L26.** pA=.25, r=2, cos=.5; pω?
+
+**L27.** pA=1, r=3, cos=1?
+
+**L28.** Jika cos pada light=0, boleh bagi dengan nol?
+
+**L29.** Jika banyak titik memetakan satu arah?
+
+**L30.** Apa importance sampling?
+
+**L31.** p=2x di [0,1], integral?
+
+**L32.** CDF p=2x?
+
+**L33.** Untuk U=.25, X=sqrt(U)?
+
+**L34.** f=x², p=2x, X=.5; estimator?
+
+**L35.** Variance estimator p=2x?
+
+**L36.** Variance estimator uniform x²?
+
+**L37.** PDF directional cosine?
+
+**L38.** Marginal density z?
+
+**L39.** E[z] cosine sampling?
+
+**L40.** E[z²]?
+
+#### Evaluasi mandiri
+
+**E1.** Turunkan integral cos pada hemisphere.
+
+**E2.** Lambertian ρ=.75, L_i=8 konstan, L_e=2. L_o?
+
+**E3.** Buktikan estimator MC umum unbiased.
+
+**E4.** f=1 pada [0,1], p=2 pada [0,.5] dan nol sisanya. Estimator biasa?
+
+**E5.** p_A=.1 m⁻², r=4, cosine=.8. pω?
+
+**E6.** Kenapa PDF dari area tidak dapat langsung dipakai pada estimator integral arah?
+
+**E7.** Hitung variance x² under uniform.
+
+**E8.** Turunkan variance dengan p=2x.
+
+**E9.** Untuk U=.36, V=0, cosine direction?
+
+**E10.** Mengapa Lambertian cosine sample bobot ρ pada radiance angular?
+
+#### Solusi latihan
+
+**L1.** Densitas daya per luas proyeksi dan solid angle.
+
+**L2.** W m⁻² sr⁻¹.
+
+**L3.** Distribusi refleksi dua arah.
+
+**L4.** Radiansi yang dipancarkan permukaan.
+
+**L5.** Luas proyeksi efektif berkurang saat sudut grazing.
+
+**L6.** 0,5.
+
+**L7.** 0.5/π.
+
+**L8.** π.
+
+**L9.** 2.
+
+**L10.** 3.
+
+**L11.** Tidak, tetap; faktor geometri sumber muncul lewat solid angle.
+
+**L12.** Tidak, syarat konservasi terkait integral terproyeksi.
+
+**L13.** Density yang integralnya 1; bukan peluang titik.
+
+**L14.** Ya.
+
+**L15.** Integral PDF di interval.
+
+**L16.** Rerata f(X).
+
+**L17.** Rerata f(X)/p(X).
+
+**L18.** PDF positif hampir di seluruh lokasi dengan kontribusi bukan nol.
+
+**L19.** Ekspektasi estimator sama dengan target.
+
+**L20.** Tidak.
+
+**L21.** 1/3.
+
+**L22.** 0.34.
+
+**L23.** 4π sr.
+
+**L24.** 2π sr.
+
+**L25.** abs(cosθ_y) dA/r².
+
+**L26.** 2 sr⁻¹.
+
+**L27.** 9 sr⁻¹.
+
+**L28.** Tidak; pemetaan degenerat.
+
+**L29.** Periksa density strategi dan penjumlahan preimage yang relevan.
+
+**L30.** Pilih density yang lebih serasi dengan kontribusi, koreksi f/p.
+
+**L31.** 1.
+
+**L32.** x².
+
+**L33.** 0.5.
+
+**L34.** 0.25.
+
+**L35.** 1/72.
+
+**L36.** 4/45.
+
+**L37.** cosθ/π.
+
+**L38.** 2z.
+
+**L39.** 2/3.
+
+**L40.** 1/2.
+
+#### Solusi evaluasi
+
+**E1.** Integrasi φ memberi 2π; ∫₀^{π/2}cosθ sinθ dθ=1/2; hasil π.
+
+**E2.** 2+.75×8=8.
+
+**E3.** Ekspektasi f(X)/p(X)=∫_{p>0}f, sama I bila support mencakup kontribusi hampir di mana-mana; linearitas untuk rata-rata.
+
+**E4.** Semua sampel memberi 1/2, bias terhadap I=1 karena support gagal.
+
+**E5.** 0.1×16/.8=2 sr⁻¹.
+
+**E6.** Measure dan Jacobian berbeda; pembagian salah densitas memberi estimasi berbobot keliru.
+
+**E7.** E[x^4]−E[x²]^2=1/5−1/9=4/45.
+
+**E8.** Bobot X/2; E[(X/2)^2]=1/8, mean 1/3; variance 1/72.
+
+**E9.** z=.6, radius=.8, φ=0; (0.8,0,0.6), PDF=.6/π.
+
+**E10.** (ρ/π)cosθ dibagi cosθ/π =ρ untuk z>0; radiance masuk masih bervariasi.
+
+### Bab 7.1 B — Cahaya langsung, lintasan dan konvergensi
+
+#### GEV07.06 — Direct lighting dan visibilitas
+
+Direct lighting adalah kontribusi radiansi yang datang langsung dari sumber cahaya ke permukaan yang sedang dievaluasi. Indirect lighting melibatkan refleksi atau transmisi melalui permukaan lain sebelum mencapai titik tersebut.
+
+Untuk light area yang dipilih dengan probabilitas diskrit q_j, kita sampel y menurut density area p_A(y|j). Definisikan r sebagai jarak x ke y, $\omega_i=(y-x)/r$, cos_x=max(0,n_x·ω_i), dan cos_y sebagai cosine positif sisi emisi yang menghadap x. V(x,y) bernilai 1 jika segmen bebas blocker, 0 jika terhalang.
+
+```math
+\widehat L_d=
+\frac{f_r L_e(y,-\omega_i)\cos_x\cos_y V(x,y)}
+{r^2 q_j p_A(y\mid j)}
+```
+
+Formula menggabungkan Jacobian solid angle-area dari bab sebelumnya. Ini estimator untuk light area satu sisi dalam model opaque; untuk dua sisi gunakan ukuran yang sesuai dengan emisi. Jika memakai pω, bentuk equivalent adalah membagi $q_j p_\omega$ dan tidak memasukkan cos_y/r² lagi.
+
+Contoh f_r=0.2 sr⁻¹, L_e=10, cos_x=0.5, cos_y=1, r=2, q=0.5, p_A=0.25, V=1. Pembilang 1, penyebut 4×0.5×0.25=0.5; estimator=2. Jika blocker menutup segmen, estimator=0.
+
+Untuk ideal point light dengan radiant intensity I ke titik x, kontribusi direct adalah f_r I cos_x/r² dikalikan visibilitas (dan dibagi q jika hanya satu light dipilih). Point light memakai distribusi delta, bukan kasus area kecil dengan p_A=1. PDF strategi harus didefinisikan sesuai measure.
+
+Next event estimation (NEE) secara eksplisit mencoba koneksi light dari suatu vertex lintasan. Shadow ray menguji blocker di antara x dan y, tidak seluruh garis tak terbatas; benda di belakang lampu tidak boleh menghalangi light itu. Origin dan endpoint offset harus konsisten dengan presisi hit. Emisi pada sisi belakang dari lampu satu sisi juga harus nol meski ray bebas penghalang.
+
+#### GEV07.07 — Multiple importance sampling dan bobot
+
+Light sampling baik jika sumber kecil dan BRDF lebar. BSDF sampling baik jika lobe narrow dan sumber luas. Mengandalkan satu strategi saja dapat menghasilkan estimator yang sangat bervariasi pada kondisi tertentu.
+
+MIS menggabungkan beberapa strategi dengan bobot. Untuk strategi i mengambil n_i sampel independen dari p_i, estimator (dengan density dalam measure yang sama):
+
+```math
+\widehat I=
+\sum_i\frac1{n_i}\sum_{k=1}^{n_i}
+\frac{w_i(X_{ik})f(X_{ik})}{p_i(X_{ik})}
+```
+
+Syarat: n_i>0 untuk strategi yang digunakan; gabungan support menutupi kontribusi integrand; setiap w_i=0 bila p_i=0; jumlah seluruh bobot satu di lokasi yang berkontribusi.
+
+Ekspektasi strategi i adalah integral $w_i f$. Setelah jumlah terhadap i, nilai I diperoleh. Satu strategi boleh tidak mencakup seluruh support asal strategi lain mengisi kekurangan.
+
+Balance heuristic:
+
+```math
+w_i(x)=\frac{n_i p_i(x)}{\sum_j n_j p_j(x)}
+```
+
+Power heuristic dengan eksponen positif b (sering 2):
+
+```math
+w_i(x)=\frac{(n_i p_i(x))^b}{\sum_j(n_j p_j(x))^b}
+```
+
+Contoh satu sampel tiap strategi, density p_L=.2, p_B=.8 pada arah yang sama. Balance w_L=.2, w_B=.8. Power b=2 memberi .04/(.04+.64)=1/17 dan 16/17. Bobot dari density strategi lain harus dievaluasi pada sampel yang sama, bukan membandingkan PDF dua arah yang berbeda.
+
+Jika satu strategi benar-benar delta dan strategi lain continuous tidak dapat menghasilkan kejadian sama, jangan memaksa density terhadap solid angle continuous dimasukkan ke rumus delta. Dalam direct lighting PBRT, delta light diperlakukan khusus. Jika kedua strategi bisa menemukan kejadian emisi yang sama, berikan bobot MIS yang konsisten agar kontribusi tidak dihitung dua kali.
+
+Strategi satu-sampel berbeda: pilih i dengan probabilitas c_i lalu draw dari p_i, estimator $f(X)/\sum_j c_jp_j(X)$ adalah bentuk balance untuk mixture. Jangan memakai rumus n_i tanpa memperhitungkan probabilitas pemilihan teknik.
+
+#### GEV07.08 — Path throughput dan bounce
+
+Path tracing membentuk lintasan dengan ray kamera, perpotongan permukaan, sampling arah pantulan, kemudian perpotongan berikutnya. Bounce berarti kejadian scattering pada satu vertex. Throughput $\beta$ adalah bobot akumulatif dari faktor scattering dan sampling sepanjang lintasan, bukan radiansi sendiri.
+
+Mulai $\beta_0=1$, $L=0$. Setelah menemukan vertex x_j:
+
+1. Tambahkan emisi yang sah dari vertex atau lingkungan, dengan bobot lintasan dan MIS bila diperlukan.
+2. Jika menggunakan NEE, tambahkan estimasi direct dari vertex tersebut dengan bobot lintasan.
+3. Sampel arah berikutnya dari BRDF/BSDF dan PDF yang cocok.
+4. Update bobot:
+
+```math
+\beta_{j+1}=\beta_j
+\frac{f_r(x_j,\omega_i,\omega_o)
+\lvert\mathbf n\cdot\omega_i\rvert}{p(\omega_i)}
+```
+
+5. Bangun ray berikutnya dengan penanganan self-intersection.
+
+Untuk Lambertian dan cosine sampling, rasio di atas menjadi ρ. Jika ρ pertama .5, kedua .8, ketiga .6, throughput setelah tiga bounce =.24. Emisi 5 yang ditemukan endpoint memberi kontribusi 1.2 (jika tanpa faktor MIS/roulette lainnya).
+
+Persamaan ini scalar untuk refleksi. Renderer spektral memakai bobot per wavelength; transmisi dapat menuntut faktor refractive index berdasarkan transport mode. Jangan menganggap throughput selalu ≤1 karena importance weights dapat melebihi 1, meskipun material conserving energy secara integral.
+
+##### Solusi analitik lintasan sederhana
+
+Bayangkan ruang tertutup ideal dengan setiap permukaan interior emit L_e=1 dalam arah masuk ruang, Lambertian ρ=.5, semua ray mengenai permukaan lagi, tidak ada media. Simetri dan konstanta memberi $L=1+.5 L$ sehingga $L=2$.
+
+Ekspansi bounces:
+
+```math
+L=1+\frac12+\frac14+\frac18+\cdots=2
+```
+
+Dengan hanya 0,1,2 bounce (tiga suku), hasil 1.75, bias -0.25 terhadap target tak terbatas. Ini pilihan truncation, bukan bug sampling acak.
+
+#### GEV07.09 — Russian roulette dan unbiasedness
+
+Dalam rendering, Russian roulette adalah nama teknik probabilistik penghentian lintasan, bukan quantum process. Ia mengurangi kerja untuk lintasan yang diperkirakan kontribusinya kecil, sambil mengompensasi lintasan yang diteruskan.
+
+Misalkan kontribusi masa depan Y yang hendak dihitung, peluang lanjut s dengan 0<s≤1, dipilih berdasarkan riwayat yang sudah diketahui. Ambil indikator B bernilai 1 jika lanjut, 0 jika berhenti. Jika B independen dari sampel masa depan bersyarat pada riwayat, estimator komponen:
+
+```math
+Y'=\frac{BY}{s}
+```
+
+```math
+\mathbb E[Y'\mid H]=
+\frac{s}{s}\mathbb E[Y\mid H]=\mathbb E[Y\mid H]
+```
+
+Pada implementasi, penghentian mengembalikan tidak ada kontribusi masa depan; kelanjutan membagi throughput dengan s. Kontribusi yang sudah diakumulasi tidak dibagi lagi. Bila s=0 untuk kontribusi yang mungkin bukan nol, bias terjadi. Jika kontribusi masa depan pasti nol, penghentian deterministik aman.
+
+Contoh Y=4, s=.25. Dengan probabilitas .25 kontribusi menjadi 16; dengan .75 menjadi 0. Mean=4. Variance=0.25×256−16=48. Variance tumbuh dibanding estimator deterministik Y. Roulette dapat meningkatkan efisiensi karena waktu yang dihemat, bukan mengurangi variance per sampel.
+
+Untuk lintasan tak terbatas, kondisi tambahan diperlukan: series target terintegrasi/konvergen dan probabilitas mencapai tiap suku yang relevan positif. Peluang penghentian harus membuat lintasan berhenti hampir pasti atau setidaknya biaya dapat dikontrol. Hard maximum depth menimbulkan bias truncation jika suku setelah batas bukan nol; roulette tidak menghapus bias tambahan tersebut.
+
+#### GEV07.10 — Varians, konvergensi dan bias denoise
+
+Variance mengukur dispersi kuadrat di sekitar mean. Untuk estimator rerata N sampel IID dengan variance berhingga σ²:
+
+```math
+\operatorname{Var}(\widehat I_N)=\frac{\sigma^2}{N}
+```
+
+```math
+\operatorname{RMSE}(\widehat I_N)=\frac{\sigma}{\sqrt N}
+```
+
+RMSE ini mengasumsikan estimator unbiased terhadap target. Untuk mengurangi noise RMS menjadi setengah, butuh sekitar empat kali sampel jika kondisi sama. Sampel semakin banyak tidak otomatis memperbaiki kesalahan model atau estimator bias. Korelasi sampel, quasi-Monte Carlo dan heavy tails juga dapat mengubah karakteristik rate.
+
+MSE untuk estimator dengan bias:
+
+```math
+\operatorname{MSE}(\widehat I)=
+\operatorname{Var}(\widehat I)+
+(\mathbb E[\widehat I]-I)^2
+```
+
+Denoising adalah proses perkiraan mengurangi noise dari hasil estimasi, sering menggunakan auxiliary buffer seperti albedo dan normal. Dokumen resmi Intel Open Image Denoise menunjukkan filter RT yang menerima beauty dan auxiliary data. Ini proses terpisah dari membuktikan estimator transport unbiased; data auxiliary harus sesuai koordinat, normal, filtering, pencahayaan dan kontrak API. Tidak semua denoiser mengurangi error untuk setiap scene.
+
+Sebagai kontra contoh, X=0 atau 2 dengan peluang sama sehingga mean=1. Clamping ke rentang [0,1] memberi nilai 0 atau 1; mean=.5. Walau output tampak kurang ekstrem, bias menjadi -.5. Filter spasial juga dapat memburamkan edge atau memindahkan energi dari pixel terang ke gelap. Denoise tidak otomatis berarti bias selalu negatif; contoh clamp merupakan model sederhana, bukan formula OIDN.
+
+Bandingkan raw dan denoised, gunakan reference ber-Spp tinggi atau solusi analitik (Spp = samples per pixel). Uji beberapa seed, laporkan mean/error dan kualitas gambar, waktu dan batas hardware, bukan mengklaim photorealistic hanya dari resolusi atau satu render. Tone mapping setelah estimasi juga transformasi nonlinier; evaluasi MSE radiansi linear berbeda dari tampilan display.
+
+##### Praktikum CPU: MIS, direct visibility dan roulette
+
+Fixture orisinal ini memisahkan oracle deterministik dan statistik. Tidak merender image; hanya menguji estimator scalar dan sebuah shadow segment sederhana.
+
+<!-- python-test: gev07-mis-roulette -->
+```python
+from random import Random
+from statistics import mean, pvariance
+from math import sqrt, pi, isclose
+rng=Random(284)
+def weight(p,q,exponent=1):
+    a,b=p**exponent,q**exponent
+    if a+b==0:raise ValueError("unsupported sample")
+    return a/(a+b)
+# f(x)=x^2, p=1, q=2*x.
+def mis_pair(u,v,exp):
+    x=u; y=sqrt(v)
+    p1,q1=1.,2*x
+    p2,q2=1.,2*y
+    first=weight(p1,q1,exp)*x*x/p1
+    second=weight(q2,p2,exp)*y*y/q2 if q2>0 else 0.
+    return first+second
+assert isclose(weight(.2,.8),.2)
+assert isclose(weight(.2,.8,2),1/17)
+for i in range(1001):
+    x=i/1000
+    for exponent in (1,2):
+        assert abs(weight(1,2*x,exponent)+weight(2*x,1,exponent)-1)<1e-14
+for e in (1,2):
+    estimates=[mis_pair(rng.random(),rng.random(),e) for _ in range(20000)]
+    assert abs(mean(estimates)-1/3)<.012
+
+def visible_z(light_z,blocker_z,r):
+    # Segment x=y=0 from z=0 to light_z>0.
+    return all(not (0<t<light_z) for t in (blocker_z-r,blocker_z+r)) \
+        and not (blocker_z-r<=0 and blocker_z+r>=light_z)
+assert not visible_z(3.,1.,.25)
+assert visible_z(3.,4.,.25)
+# Point-light direct: rho=.5, I=8, r=2, cos=1.
+direct=.5/pi*8/4
+assert isclose(direct,1/pi)
+# Discrete selection of two light contributions, g1=2, g2=6.
+assert 2/.25==6/.75==8
+
+def room(rho=0.5, survive=0.75):
+    total,beta=1.,1.
+    while rng.random()<survive:
+        beta*=rho/survive
+        total+=beta
+    return total
+samples=[room() for _ in range(20000)]
+assert abs(mean(samples)-2)<.025
+# Exact truncated radiance, independent geometric series.
+assert sum(.5**k for k in range(3))==1.75
+assert isclose(sum(.5**k for k in range(40)),2,abs_tol=1e-10)
+# One-step roulette satisfies expectation, increases variance.
+a=[16 if rng.random()<.25 else 0 for _ in range(20000)]
+assert abs(mean(a)-4)<.15
+assert abs(pvariance(a)-48)<1.5
+assert mean([0,2])==1
+assert mean([min(1,x) for x in (0,2)])==.5
+```
+
+Shadow segment model only handles one axis and interval sphere; compare known examples with blocker inside or behind the light. Roulette room uses geometric continuation s=.75; it stops almost surely, and each sample ≤1/(1−ρ/s)=3. Statistics require finite sampling tolerances. These are reproducible CI checks, not performance results or independent proof of renderer output.
+
+Sumber K53 PBRT4 §13.3 A Simple Path Tracer, §13.4 A Better Path Tracer (sampling direct, delta, MIS, throughput, etaScale, roulette), §13.2 Path Tracing, §2.2.3 Multiple Importance Sampling, §2.2.4 Russian Roulette, §2.1.4 Error in Monte Carlo Estimators. Denoising: dokumentasi resmi Intel Open Image Denoise, bagian Basic Denoising / RT filter, https://www.openimagedenoise.org/documentation.html ; bukan bukti hasil denoise di mesin tertentu. Semua contoh dan kode adalah orisinal.
+
+
+#### Latihan bertahap
+
+**L1.** Direct light berasal dari mana?
+
+**L2.** Indirect light?
+
+**L3.** Apa q_j?
+
+**L4.** Apa p_A?
+
+**L5.** V=0 berarti kontribusi direct?
+
+**L6.** Shadow ray harus menguji benda di belakang lampu?
+
+**L7.** Contoh f=.2, Le=10, cx=.5, cy=1, r=2, q=.5, pA=.25?
+
+**L8.** Jika contoh sama V=0?
+
+**L9.** Point light memakai area PDF biasa?
+
+**L10.** NEE melakukan apa?
+
+**L11.** Mengapa MIS?
+
+**L12.** Syarat jumlah bobot di lokasi f bukan nol?
+
+**L13.** Jika p_i=0, w_i harus bagaimana?
+
+**L14.** Apakah semua strategi individu harus punya support lengkap?
+
+**L15.** Balance p=.2,q=.8, n sama: w_p?
+
+**L16.** Power b=2 untuk .2/.8: w_p?
+
+**L17.** Power w_q?
+
+**L18.** PDF strategi lain dievaluasi pada arah lain?
+
+**L19.** Mixed area dan solid angle PDF boleh dibandingkan langsung?
+
+**L20.** Satu-sampel mixture memilih strategi dengan apa?
+
+**L21.** Apa bounce?
+
+**L22.** Apa beta awal?
+
+**L23.** Update beta refleksi?
+
+**L24.** Lambertian cosine sampling: faktor?
+
+**L25.** ρ=.5,.8,.6: beta akhir?
+
+**L26.** Beta .24, Le=5, tanpa tambahan?
+
+**L27.** Apakah beta pasti ≤1?
+
+**L28.** Room Le1 ρ.5, L tak terbatas?
+
+**L29.** Room hanya 3 suku?
+
+**L30.** Bias terhadap 2?
+
+**L31.** Roulette s=.25, Y=4 jika lanjut?
+
+**L32.** Nilai bila berhenti?
+
+**L33.** Mean roulette?
+
+**L34.** Variance contoh roulette?
+
+**L35.** Bolehkah s=0 pada kontribusi mungkin positif?
+
+**L36.** Apakah roulette menghapus hard max depth bias?
+
+**L37.** IID variance sample mean?
+
+**L38.** Untuk separuh RMSE, N menjadi?
+
+**L39.** Apa MSE dengan bias?
+
+**L40.** Denoiser menghasilkan estimator transport unbiased pasti?
+
+#### Evaluasi mandiri
+
+**E1.** Light area f=.25, Le=8, cos_x=.8, cos_y=.5, r=2,q=.5,pA=.25,V=1. Hitung.
+
+**E2.** Dengan data sama gunakan pω. Hitung dan bandingkan.
+
+**E3.** MIS balance n1=2,p1=.3,n2=1,p2=.4. Bobot?
+
+**E4.** MIS power b2 untuk skor .6 dan .4?
+
+**E5.** Mengapa MIS tidak bias bila satu PDF nol pada salah satu daerah?
+
+**E6.** Room Le=3 dan ρ=.25. Target dan truncation 2 suku?
+
+**E7.** Roulette Y=6, s=.5. Hitung mean dan variance.
+
+**E8.** Jika RMSE pada 64 Spp adalah .12 dengan IID dan unbiased, prediksi 1024 Spp?
+
+**E9.** Estimator bias .1, variance .04. MSE dan RMSE?
+
+**E10.** Jelaskan mengapa clamp sample 0,2 dengan peluang .5 pada cap1 menurunkan variance tapi bias.
+
+#### Solusi latihan
+
+**L1.** Sumber yang terhubung langsung ke vertex.
+
+**L2.** Melalui scattering sebelumnya.
+
+**L3.** Probabilitas diskrit memilih light j.
+
+**L4.** Density titik area bersyarat light terpilih.
+
+**L5.** 0.
+
+**L6.** Tidak.
+
+**L7.** 2.
+
+**L8.** 0.
+
+**L9.** Tidak, delta.
+
+**L10.** Mencoba koneksi eksplisit ke light dari vertex.
+
+**L11.** Menggabungkan strategi dengan sifat variance berbeda.
+
+**L12.** 1.
+
+**L13.** 0.
+
+**L14.** Tidak dalam MIS bila gabungan support cukup.
+
+**L15.** 0.2.
+
+**L16.** 1/17.
+
+**L17.** 16/17.
+
+**L18.** Tidak, arah sampel yang sama.
+
+**L19.** Tidak; konversi measure.
+
+**L20.** Probabilitas c_i.
+
+**L21.** Satu kejadian scattering pada vertex.
+
+**L22.** 1.
+
+**L23.** Kalikan f_r cosθ / p.
+
+**L24.** ρ.
+
+**L25.** 0.24.
+
+**L26.** 1.2.
+
+**L27.** Tidak.
+
+**L28.** 2.
+
+**L29.** 1.75.
+
+**L30.** -0.25.
+
+**L31.** 16.
+
+**L32.** 0 untuk masa depan.
+
+**L33.** 4.
+
+**L34.** 48.
+
+**L35.** Tidak jika menginginkan unbiased.
+
+**L36.** Tidak.
+
+**L37.** σ²/N.
+
+**L38.** 4 kali.
+
+**L39.** Variance + bias².
+
+**L40.** Tidak.
+
+#### Solusi evaluasi
+
+**E1.** Pembilang .25×8×.8×.5=.8; penyebut .5; hasil 1.6.
+
+**E2.** pω=.25×4/.5=2. Numerator .25×8×.8=1.6; denominator .5×2=1; hasil 1.6.
+
+**E3.** Skor .6 dan .4; bobot .6 dan .4.
+
+**E4.** w1=.36/.52=9/13, w2=4/13.
+
+**E5.** Bobot strategi itu nol, strategi lain menutupi kontribusi dengan jumlah bobot 1; ekspektasi total tetap ∫f.
+
+**E6.** Target 3/(1-.25)=4; 3+.75=3.75; bias -.25.
+
+**E7.** Lanjut 12, berhenti0, mean6, E[Y'^2]=72, variance36.
+
+**E8.** N menjadi 16 kali, RMSE dibagi4=.03.
+
+**E9.** MSE=.04+.01=.05; RMSE=sqrt(.05)≈.2236.
+
+**E10.** Mean asli1 variance1, clamp mean.5 variance.25, bias-.5; MSE terhadap target1=.5. Noise turun tidak berarti target tetap eksak.
+
+### Bab 8.1 A — GPU, shader dan model kerja paralel
+
+#### GEV08.01 — Perangkat GPU dan pengajuan pekerjaan
+
+GPU (*graphics processing unit*) menjalankan banyak operasi grafis dan komputasi data-paralel. CPU mengatur resource, merekam perintah dan mengajukan pekerjaan ke queue. GPU mengeksekusi pekerjaan sesuai kontrak API; rekaman command bukan berarti pekerjaan sudah selesai.
+
+Draw memproses geometri; dispatch meminta komputasi sejumlah workgroup. Keduanya dapat menggunakan shader, program yang dijalankan untuk invocation tertentu. Invocation berarti satu pelaksanaan logis shader.
+
+Jumlah invocation tidak sama dengan jumlah inti fisik. Hardware menjadwalkan banyak invocation dengan sumber daya terbatas. Tidak setiap invocation harus berlangsung bersamaan.
+
+#### GEV08.02 — SIMT, subgroup dan warp
+
+SIMT berarti *single instruction, multiple threads*. Banyak lane mengerjakan operasi yang sama pada data berbeda, dengan jalur kondisi yang dapat berbeda. Vulkan menggunakan abstraksi subgroup untuk sekumpulan invocation yang dapat berkomunikasi dengan operasi subgroup yang didukung.
+
+Warp merupakan istilah NVIDIA, bukan nama universal subgroup Vulkan. Ukuran subgroup harus diperoleh dari properti perangkat dan fitur yang diaktifkan. Subgroup tidak selalu penuh; active lane dapat berbeda karena batas kerja dan alur kendali.
+
+Jika ukuran subgroup model 8 tetapi hanya 5 invocation aktif, jumlah lane aktif ialah 5, bukan 8. Jangan memakai ukuran tetap 32 sebagai kontrak Vulkan.
+
+#### GEV08.03 — Antarmuka vertex dan fragment shader
+
+Vertex shader membaca atribut vertex, menghitung posisi clip-space dan dapat mengirim atribut lain. Fragment shader menerima data yang telah diproses rasterizer, termasuk interpolasi bila sesuai.
+
+Antarmuka user-defined memakai location dan component; variabel builtin seperti Position mempunyai aturan tersendiri. Nama variabel sumber boleh berbeda selama interface matching memenuhi Vulkan. Tipe, lokasi dan dekorasi harus kompatibel.
+
+Contoh: vertex shader output location 2 berupa vec3 warna; fragment shader menerima location 2 dengan tipe kompatibel. Ini bukan descriptor binding 2. Location adalah ruang antarmuka tahapan, binding adalah pemetaan resource.
+
+#### GEV08.04 — Workgroup compute dan indeks
+
+Workgroup adalah kelompok invocation yang dapat berbagi storage kelas Workgroup dan memakai barrier sesuai aturan. Untuk ukuran lokal L dan indeks grup g serta lokal l pada satu dimensi:
+
+```math
+i=gL+l,\qquad 0\le l<L.
+```
+
+Jika N data dan L positif, grup yang cukup adalah:
+
+```math
+G=\left\lceil\frac NL\right\rceil.
+```
+
+Untuk N=19,L=8, G=3, total 24 invocation. Lima invocation di luar domain $0\le i<19$ harus tidak mengakses data. Jika shader menggunakan barrier grup, jangan membuat invocation tail return sebelum barrier yang wajib diikuti semua invocation relevan; gunakan predicate pada akses dan jalankan barrier secara konvergen.
+
+Untuk gambar lebar W dan tinggi H, indeks linear row-major dari (x,y) ialah $yW+x$ dalam model array rapat; image Vulkan optimal tiling bukan array CPU biasa.
+
+#### GEV08.05 — Registers, shared memory dan coalescing
+
+Register adalah storage cepat yang umumnya dialokasikan compiler/hardware per invocation. Storage workgroup dapat menjadi memori bersama. Resource fisik terbatas; pressure register dan shared memory dapat membatasi jumlah pekerjaan resident.
+
+Coalescing adalah penggabungan permintaan memori berdekatan menjadi transaksi yang lebih sedikit pada arsitektur tertentu. Ambil model transaksi aligned 16 byte, 4 invocation membaca masing-masing 4 byte.
+
+Alamat [0,4,8,12] menyentuh satu segmen. Alamat [0,16,32,48] menyentuh empat. Ini perhitungan model, bukan transaksi terukur Vulkan. Cache, alignment, lebar akses, GPU dan compiler memengaruhi hasil nyata. NVIDIA CUDA menjelaskan coalescing warp pada perangkatnya; Vulkan tidak menjamin ukuran transaksi itu.
+
+#### GEV08.06 — Tahapan shader dan batas perangkat
+
+Pipeline grafis klasik mencakup vertex, tahap tessellation/geometry bila digunakan dan didukung, rasterization dan fragment. Compute bekerja melalui pipeline compute; tahap mesh/ray tracing merupakan fitur/extension dengan kontrak tersendiri.
+
+Batas maxComputeWorkGroupSize berlaku per dimensi, maxComputeWorkGroupInvocations pada hasil kali, maxComputeWorkGroupCount pada jumlah grup dispatch. Periksa juga shared memory dan resource descriptor. Contoh perangkat model membatasi per dimensi 16 dan total 64: (8,8,1) valid terkait batas itu, (16,16,1) tidak.
+
+Batas spesifikasi merupakan syarat minimum atau properti konkret sesuai parameter, bukan alasan memilih ukuran yang sama untuk semua GPU.
+
+#### GEV08.07 — SPIR-V, environment dan entry point
+
+SPIR-V adalah format intermediate biner terstandar Khronos. Module berisi instruction, type, decoration, capability dan entry point. Entry point memilih fungsi dan execution model, misalnya GLCompute atau Vertex.
+
+Environment Vulkan membatasi modul yang sah dibanding SPIR-V umum. Versi Vulkan target menentukan versi SPIR-V yang didukung; capability tertentu membutuhkan feature, extension atau property. Modul dapat lulus validator standalone namun gagal aturan runtime jika fitur belum diaktifkan.
+
+Pada pembuatan pipeline, nama entry point, tahap, interface dan layout resource harus cocok. Jangan menganggap setiap file .spv valid untuk setiap perangkat.
+
+#### GEV08.08 — GLSL layout, binding dan validasi
+
+GLSL adalah bahasa shading. Dalam format Vulkan GLSL, layout(set=0,binding=1) menentukan resource descriptor. local_size_x menentukan ukuran workgroup pada compute shader. std140 dan std430 menentukan tata letak byte pada block; scalar block dan uniform buffer standard layout membutuhkan aturan fitur terkait.
+
+Misalkan array float dua elemen. Dalam layout std140 klasik stride array scalar 16 byte; std430 array float dapat memakai stride 4 pada storage buffer yang sesuai. Offset/stride host harus cocok dengan deklarasi dan dekorasi SPIR-V, bukan sekadar sizeof struct C++.
+
+Contoh tahap build, bukan klaim telah menjalankan tool:
+
+```text
+glslangValidator -V --target-env vulkan1.3 -S comp stage.comp -o stage.spv
+spirv-val --target-env vulkan1.3 stage.spv
+```
+
+Versi tool dan target harus tersedia. Verifikasi kompilasi tidak menggantikan runtime validation dan pengujian shader.
+
+#### GEV08.09 — Divergence, derivative dan constraint race
+
+Divergence terjadi ketika lane mengikuti cabang berbeda. Hardware dapat menjalankan jalur dengan subset aktif; biaya bergantung implementasi. Jangan memakai lockstep implisit untuk komunikasi data.
+
+Derivative fragment (misalnya dFdx) memakai hubungan antarfragment dalam quad dan aturan konvergensi. Derivative implisit dalam control flow nonuniform dapat tidak terdefinisi; gunakan perhitungan sebelum divergensi atau gradien eksplisit bila semantiknya sesuai. Tidak setiap fragment memiliki tetangga biasa yang ditulis ke framebuffer; helper invocation dapat terlibat.
+
+Dua invocation yang menulis alamat sama tanpa sinkronisasi/atomic yang sah menimbulkan hazard. Atomic pada satu lokasi tidak otomatis menjamin pengurutan semua storage. Barrier workgroup bukan barrier global seluruh dispatch. Untuk dependensi antar dispatch, API Vulkan harus menyatakan sinkronisasi yang sesuai.
+
+##### Laboratorium CPU: pembagian kerja dan model transaksi
+
+<!-- python-test: gev08-workgroup-model -->
+```python
+def groups(n,l):
+    assert n >= 0 and l > 0
+    return (n+l-1)//l
+def covered(n,l):
+    return [g*l+i for g in range(groups(n,l))
+            for i in range(l) if g*l+i<n]
+for n in range(100):
+    for l in range(1,18):
+        assert covered(n,l)==list(range(n))
+        assert groups(n,l)*l>=n
+        if n:
+            assert (groups(n,l)-1)*l<n
+def segments(addrs,width,segment):
+    return {byte//segment for a in addrs for byte in range(a,a+width)}
+assert len(segments([0,4,8,12],4,16))==1
+assert len(segments([0,16,32,48],4,16))==4
+assert len(segments([14,18],4,16))==2
+def valid_local(size,per_dim,max_inv):
+    x,y,z=size
+    return all(0<a<=b for a,b in zip(size,per_dim)) and x*y*z<=max_inv
+assert valid_local((8,8,1),(16,16,16),64)
+assert not valid_local((16,16,1),(16,16,16),64)
+```
+
+##### Rujukan
+
+K54 Vulkan-Docs v1.4.372 commit 52a587d618bb7be59f3ed023843ac813c65c2247: [Shaders](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/shaders.adoc), Shader Execution, Compute, Vertex, Fragment, Shader Memory Access Ordering; [Interfaces](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/interfaces.adoc), Location and Component, DescriptorSet and Binding; [SPIR-V environment](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/appendices/spirvenv.adoc), versions, capabilities, standalone/runtime validation; [Limits](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/limits.adoc). K55 Vulkan Guide [Subgroups](https://docs.vulkan.org/guide/latest/subgroups.html), [Shader memory layout](https://docs.vulkan.org/guide/latest/shader_memory_layout.html) dan [What is SPIR-V](https://docs.vulkan.org/guide/latest/what_is_spirv.html). Tambahan vendor aktual [CUDA Programming Guide: Writing SIMT Kernels](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html), coalescing dan SIMT khusus GPU NVIDIA. Model Python bukan eksekusi GPU.
+
+#### Latihan
+
+1. Apakah merekam command membuat GPU selesai?
+2. Invocation sama dengan inti fisik?
+3. Draw dan dispatch bedanya?
+4. Apa SIMT?
+5. Warp Vulkan universal 32?
+6. Subgroup 8 lane aktif 5, lane aktif berapa?
+7. Apa location shader?
+8. Location sama descriptor binding?
+9. Output vec3 lokasi 1 dan input lokasi 2. Cocok?
+10. N=20,L=8, grup?
+11. N=32,L=8, grup?
+12. N=0,L=4 model grup?
+13. g=3,L=8,l=2. i?
+14. N=25,L=8, tail berapa?
+15. W=10,x=3,y=4. Indeks row major?
+16. Boleh tail early return sebelum barrier grup wajib?
+17. Apakah shared memory seluruh dispatch?
+18. Alamat 0,4,8,12, lebar 4 dan segmen 16: segmen?
+19. Alamat 0,16,32,48 pada model sama?
+20. Akses alamat 14 lebar 4 segmen 16?
+21. Apakah model transaksi merupakan benchmark?
+22. Pressure register dapat memengaruhi apa?
+23. Local size 8×4×2. Invocation?
+24. Batas max 64, 8×8×2 valid?
+25. Apa maxComputeWorkGroupCount mengukur?
+26. Tessellation selalu aktif?
+27. SPIR-V berupa apa?
+28. Entry point menyatakan apa?
+29. Validator standalone pass berarti semua fitur runtime tersedia?
+30. Capability tertentu memerlukan apa?
+31. std140 array float stride klasik?
+32. std430 array float stride pada storage buffer?
+33. Apa kegunaan binding/set?
+34. Apa glslangValidator lakukan?
+35. Apa spirv-val lakukan?
+36. Apakah compile pass membuktikan race-free?
+37. Apa divergence?
+38. Derivative implisit pada nonuniform control flow selalu aman?
+39. Barrier workgroup menyinkronisasi grup lain?
+40. Atomic satu alamat otomatis sinkron semua memori?
+
+#### Evaluasi
+
+1. N=103,L=16. Grup, total invocation, tail?
+2. Local size (8,4,4), batas tiap dimensi 16 dan total 64. Valid?
+3. Derive indeks i dari grup g dan lokal l.
+4. Mengapa target tail guard tidak boleh menghilangkan barrier?
+5. Bandingkan alamat [0,4,8,12] dan [0,32,64,96], segmen 16 byte.
+6. Apa beda subgroup dan warp?
+7. Buat diagnosis interface location salah.
+8. Apa langkah shader sah secara runtime?
+9. Mengapa std140 dan std430 memerlukan layout host eksplisit?
+10. Buat solusi komunikasi antar dispatch.
+
+#### Kunci latihan
+
+1. Tidak.
+2. Tidak.
+3. Draw grafis, dispatch compute.
+4. Single instruction multiple threads.
+5. Tidak.
+6. 5.
+7. Ruang interface antartahapan/vertex.
+8. Tidak.
+9. Tidak dari location.
+10. 3.
+11. 4.
+12. 0.
+13. 26.
+14. 7.
+15. 43.
+16. Tidak.
+17. Tidak, kelas Workgroup dalam grup.
+18. 1.
+19. 4.
+20. 2.
+21. Tidak.
+22. Jumlah pekerjaan resident.
+23. 64.
+24. Tidak, 128.
+25. Jumlah workgroup dispatch per dimensi.
+26. Tidak.
+27. Format intermediate biner.
+28. Fungsi dan execution model.
+29. Tidak.
+30. Feature/extension/property sesuai Vulkan.
+31. 16 byte.
+32. 4 byte.
+33. Pemetaan resource descriptor.
+34. Kompilasi shader ke SPIR-V sesuai target.
+35. Memvalidasi aturan SPIR-V target yang diketahui tool.
+36. Tidak.
+37. Lane mengikuti cabang berbeda.
+38. Tidak.
+39. Tidak.
+40. Tidak.
+
+#### Kunci evaluasi
+
+1. 7,112,9.
+2. Tidak, 128.
+3. Setiap grup dimulai gL, ditambah l.
+4. Barrier konvergen memerlukan partisipasi invocation terkait; guard akses, bukan keluar sebelum barrier.
+5. 1 vs 4 segmen, bukan prediksi GPU.
+6. Subgroup API Vulkan abstrak, warp konsep CUDA/NVIDIA.
+7. Cocokkan lokasi/komponen, tipe serta dekorasi dan builtin antara tahapan.
+8. Kompilasi/validasi target, cocokkan entry/interface, cek feature, extension, limits dan pipeline.
+9. Stride/padding berbeda dari representasi host biasa.
+10. Nyatakan memory/execution dependency API, bukan barrier dalam satu workgroup.
+
+### Bab 9.1 A — Memasuki Vulkan melalui instance, device dan capability
+
+Kita telah belajar apa yang dilakukan GPU dan shader. Sekarang kita mempelajari API yang dipakai aplikasi untuk menyampaikan pekerjaan.
+
+Vulkan sengaja eksplisit. Ia tidak otomatis menjaga semua state yang salah digunakan. Programmer bertanggung jawab terhadap resource, dependency, dan valid usage.
+
+#### GEV09.01 — API, loader, layer dan implementasi
+
+*API*, application programming interface, adalah antarmuka pemrograman aplikasi. Antarmuka memberi kontrak nama fungsi, parameter, hasil dan kondisi yang diwajibkan.
+
+Vulkan adalah API, bukan GPU, bahasa shading, atau driver tunggal. Khronos menerbitkan spesifikasi; implementasi menyediakan perilaku yang memenuhi kontrak sesuai fitur yang didukung.
+
+Secara konseptual, aplikasi membuat call menuju loader, dapat melewati layer yang aktif, lalu driver yang dipilih. Loader adalah penghubung discovery dan dispatch. Layer adalah komponen yang dapat mengamati atau meneruskan call, misalnya validation layer. Detail implementasi loader/ICD akan dipelajari pada Mesa.
+
+Shader diproses menjadi SPIR-V, bukan diinterpretasikan langsung oleh API sebagai teks GLSL.
+
+#### GEV09.02 — Core version dan extension
+
+*Version* berasal dari Latin *vertere*, mengubah. Core version menyatakan level kontrak API. Extension memberikan fungsi, struktur atau fitur tambahan dengan nama unik, dan mungkin dipromosikan ke core pada versi berikutnya.
+
+Snapshot acuan kita Vulkan **1.4.372** dari situs resmi yang dibuat pada 18 Desember 2026, commit 52a587d618bb7be59f3ed023843ac813c65c2247. Tag v1.4.372 mengarah commit tersebut. Ini spesifikasi acuan, bukan versi yang pasti didukung perangkat pengguna.
+
+Header terbaru dapat mendeklarasikan fungsi untuk versi yang perangkat tidak dukung. Jangan menggunakan keberadaan macro atau simbol linker sebagai bukti suatu fitur runtime tersedia.
+
+Tiga pertanyaan harus dijawab: fitur apakah didefinisikan, didukung oleh runtime, dan diaktifkan untuk logical device?
+
+Fixture akhir kita memakai subset core Vulkan 1.0 agar jalur sederhana dan dapat dijalankan pada ICD software. Bab berikut membedakan synchronization2 dan dynamic rendering modern dari jalur core 1.0. Jangan menyalin fungsi modern tanpa memeriksa versi serta fitur.
+
+#### GEV09.03 — VkInstance dan daftar instance extension
+
+Instance adalah objek konteks tingkat aplikasi. *Instance* dari Latin *instantia*, keberadaan suatu kasus. Ia memungkinkan discovery properti implementasi dan memasok informasi aplikasi.
+
+Untuk membuat instance, isi struktur aplikasi dan instance create info. `sType` mengidentifikasi jenis struktur. `pNext` adalah rantai struktur tambahan, bukan pointer ke sembarang data.
+
+Contoh ilustrasi:
+
+```cpp
+VkApplicationInfo info{};
+info.sType = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+info.apiVersion = VK_API_VERSION_1_0;
+VkInstanceCreateInfo ci{};
+ci.sType = VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO;
+ci.pApplicationInfo = &info;
+// Enumerate required extensions/layers first, then call vkCreateInstance.
+```
+
+Potongan itu tidak lengkap dan tidak ditandai executable. Check hasil `vkCreateInstance`; jangan memakai handle yang gagal dibuat.
+
+Enumerate extension/layer untuk menguji dukungan. Aktifkan hanya yang dibutuhkan. Sebuah layer dapat menawarkan extension tertentu, sehingga syarat dukungan harus diperiksa pada konteks yang tepat.
+
+#### GEV09.04 — VkPhysicalDevice, properties, features dan limits
+
+Physical device adalah representasi perangkat yang ditemukan lewat instance. Device yang dikategorikan CPU oleh Vulkan mungkin software implementation, tidak harus GPU fisik.
+
+Properties memberi identitas dan limits. Features memberi capability yang dapat diaktifkan. Limits adalah batas seperti ukuran workgroup, range storage buffer atau banyaknya descriptor set.
+
+Contoh jika compute shader membutuhkan local size 64 di dimensi x: periksa `maxComputeWorkGroupSize[0]` dan `maxComputeWorkGroupInvocations`. Batas per dimensi dan total invocation berbeda.
+
+Untuk multi-dimensi $(x,y,z)$, produk $xyz$ harus memenuhi maksimum invocation, selain setiap dimensi sah. Jangan mengalikan nilai besar tanpa memeriksa overflow dalam implementasi.
+
+Feature query bukan enable. Dalam device creation, aktifkan fitur yang diperlukan dan didukung; fitur opsional yang tidak didukung memerlukan alternatif atau penolakan.
+
+#### GEV09.05 — Queue family dan pemilihan pekerjaan
+
+Queue adalah objek tempat kita menyampaikan pekerjaan. Queue family mengelompokkan queue menurut capabilities. *Queue* dari bahasa Prancis yang berarti ekor atau antrean.
+
+Queue family dapat mendukung GRAPHICS, COMPUTE, TRANSFER, atau capability spesifik lain. Kemampuan present ke surface harus diperiksa terhadap surface, bukan diduga dari GRAPHICS.
+
+Misalnya family 0 mempunyai GRAPHICS+COMPUTE, 1 COMPUTE, dan 2 TRANSFER. Bila aplikasi hanya compute, family 0 atau 1 mungkin memenuhi syarat. Dedicated compute tidak otomatis lebih cepat.
+
+Jumlah queue yang diminta pada family tidak boleh melebihi queueCount. Jika family grafis dan present berbeda, nanti kita memerlukan kebijakan resource ownership atau sharing.
+
+#### GEV09.06 — Logical device, enable feature dan queue handle
+
+Logical device adalah koneksi aplikasi ke physical device dengan set fitur, extension dan queue yang dipilih. Tidak sama dengan memilih slot GPU.
+
+`vkCreateDevice` menerima daftar queue create info dan feature/extension request. Set `queueFamilyIndex` dan queue priority dalam rentang yang ditentukan. Masukkan extension dependencies jika dibutuhkan.
+
+Queue handle diperoleh setelah logical device dibuat. Queue tidak mempunyai destroy terpisah; lifecycle terkait device.
+
+Pada Vulkan modern, query/enable feature melalui struktur features2 dan pNext yang sesuai. Periksa apakah extension atau versi core menyediakan struktur itu sebelum menggunakan. Core 1.0 fixture tidak memakai feature modern.
+
+Logical device dapat gagal dibuat walau physical device ditemukan, misalnya resource terbatas atau feature tidak tersedia. Error code adalah bagian kontrak yang ditangani, bukan pelanggaran valid usage otomatis.
+
+#### GEV09.07 — Handle, lifetime dan aturan valid usage
+
+Vulkan handle adalah representasi opaque. *Opaque* dari Latin *opacus*, tidak tembus pandang. Aplikasi tidak mengetahui layout internal objeknya; jangan membongkar nilai handle dan menganggapnya alamat memori GPU.
+
+Ada dispatchable dan non-dispatchable handles. Handle yang tidak dispatchable tidak secara umum harus unik lintas objek atau lintas waktu. Jangan memakainya sebagai identitas global aset.
+
+Objek harus dimusnahkan saat tidak lagi diakses, termasuk saat command buffer pending. Parent hanya dapat dimusnahkan setelah children yang perlu dimusnahkan tidak ada lagi. Destructor C++ saja tidak memastikan queue selesai.
+
+Valid Usage statements (VUID) menjelaskan kondisi tertentu pada call. Pelanggaran valid usage dapat menimbulkan perilaku tidak terdefinisi Vulkan; tidak selalu mengembalikan error code yang membantu.
+
+Layer validasi membantu menemukan pelanggaran, tetapi absence laporan bukan pembuktian seluruh program benar.
+
+#### GEV09.08 — Result codes, device loss dan strategi diagnostik
+
+`VkResult` mengomunikasikan keberhasilan, keadaan sementara, atau kegagalan tertentu. Tidak semua hasil nonzero merupakan error; beberapa fungsi mengembalikan status yang perlu diproses sesuai kontraknya.
+
+Enumerasi dapat menghasilkan `VK_INCOMPLETE` bila array tidak cukup; implementasi robust memperbarui jumlah dan mengulang. Jangan menganggap dua call query count dan fill selalu stabil untuk semua enumerasi.
+
+`VK_ERROR_DEVICE_LOST` berarti logical device lost tidak dapat dipulihkan menjadi sehat dengan reset sederhana. Child objects tetap mengikuti cleanup yang disyaratkan; data yang terdampak tidak boleh dianggap sah. Recreate device mungkin berhasil atau tidak tergantung physical device/platform.
+
+Untuk debug, catat core version, driver/device name, fitur, extension, queue family, Result dan VUID. Hindari melaporkan penyebab fisik pasti dari satu error code.
+
+#### GEV09.09 — Model pemilihan device yang dapat diuji
+
+Kita buat oracle CPU untuk pemilihan family. Ia tidak menjalankan loader. Tujuannya memastikan aturan aplikasi tepat sebelum menghubungkannya ke API nyata pada proyek akhir.
+
+<!-- python-test: gev-device-selection -->
+```python
+def choose(devices, required, groupsize):
+    for d in devices:
+        if d["version"] < (1,0):
+            continue
+        if not required <= d["features"]:
+            continue
+        if groupsize > d["max_invoke"] or groupsize > d["max_x"]:
+            continue
+        for i, q in enumerate(d["families"]):
+            if q["count"] >= 1 and "compute" in q["flags"]:
+                return d["name"],i
+    return None
+
+a={"name":"A","version":(1,2),"features":{"f1"},
+   "max_invoke":128,"max_x":32,
+   "families":[{"count":1,"flags":{"compute"}}]}
+b={"name":"B","version":(1,0),"features":{"f1","f2"},
+   "max_invoke":128,"max_x":128,
+   "families":[{"count":1,"flags":{"graphics"}},
+               {"count":1,"flags":{"compute","transfer"}}]}
+c={"name":"C","version":(1,3),"features":{"f1","f2"},
+   "max_invoke":256,"max_x":128,
+   "families":[{"count":0,"flags":{"compute"}}]}
+assert choose([a,b],{"f1"},64)==("B",1)
+assert choose([a,b],{"f1"},16)==("A",0)
+assert choose([a,b],{"f2"},16)==("B",1)
+assert choose([a,c],{"f1"},64) is None
+assert choose([b],{"missing"},16) is None
+assert choose([],set(),1) is None
+print("device-selection: support/limits/queue guards")
+```
+
+Nama device dalam fixture bukan nama hardware. Kita memisahkan capability query, pemilihan, dan device creation karena masing-masing dapat gagal. Proyek akhir membuat real instance/device, memilih software CPU dan menguji compute/readback.
+
+##### Latihan
+
+1. Apa beda Vulkan API dan driver?
+2. Apa tugas loader dan layer?
+3. Apa tujuan core version?
+4. Apakah header terbaru cukup untuk memastikan dukungan runtime?
+5. Apa itu instance?
+6. Apa arti sType dan pNext?
+7. Bedakan properties, limits dan features.
+8. Apa beda supported dan enabled feature?
+9. Device A max x=32 dan max invocation=128, local x=64. Valid?
+10. Device B max x=128,y=128,invocation=128, local=16×16. Valid?
+11. Apa beda compute dan present capability?
+12. QueueCount=1, boleh meminta 2?
+13. Apakah dedicated transfer selalu cepat?
+14. Apa beda logical dan physical device?
+15. Hancurkan queue sendiri?
+16. Mengapa handle opaque tidak boleh dianggap pointer data?
+17. Kapan resource yang dipakai command buffer pending boleh dihancurkan?
+18. Apa peran VUID?
+19. Apakah validation clean membuktikan benar universal?
+20. Apa arti VK_INCOMPLETE pada enumerasi?
+21. Apakah semua VkResult nonzero error?
+22. Apa yang terjadi ketika device lost?
+23. Pada fixture choose([c],set(),1), apa hasil?
+24. Pada choose([b],{"f2"},64), apa hasil?
+25. Sebutkan metadata yang perlu dicatat untuk bug Vulkan.
+
+##### Jawaban
+
+1. API kontrak; driver implementasi.
+2. Loader discovery/dispatch, layer intersepsi validasi atau fungsi lain.
+3. Level core API.
+4. Tidak.
+5. Konteks aplikasi Vulkan.
+6. Jenis struktur dan rantai struktur tambahan yang sah.
+7. Identitas/batas/kemampuan opsional.
+8. Didukung tersedia, enabled dinyatakan saat konfigurasi sesuai aturan.
+9. Tidak karena batas x.
+10. Tidak karena 256>128 invocation.
+11. Compute menjalankan dispatch; present dinilai terhadap surface.
+12. Tidak.
+13. Tidak.
+14. Logical adalah koneksi, feature dan antrean dipilih dari physical.
+15. Tidak, lifecycle terkait device.
+16. Representasi internal tidak ditentukan.
+17. Setelah tidak lagi diakses, synchronization menjamin selesai.
+18. Mengidentifikasi kondisi valid usage.
+19. Tidak.
+20. Hasil parsial karena kapasitas atau jumlah berubah sesuai kontrak fungsi.
+21. Tidak, ada status non-error.
+22. Pending/future execution bisa gagal; logical device lost tidak bisa di-reset sehat; tangani cleanup/recreate bila memungkinkan.
+23. None karena queueCount 0.
+24. B,1.
+25. Device/driver/version, feature/extension, family, error/VUID, input dan langkah reproduksi.
+
+##### Evaluasi mandiri
+
+E1. Buat matriks kebutuhan API dan fitur. E2. Pilih family untuk graphics, compute, present dengan pemeriksaan surface. E3. Rancang lifecycle instance→device→queue→resource. E4. Bedakan error code dan invalid usage. E5. Uji model capability dengan batas per-dimensi dan jumlah.
+
+##### Solusi
+
+E1. Contoh compute core1.0, tanpa extension optional, local64, storage buffer dan host visible coherent memory; modern synchronization2 bukan kebutuhan fixture core. E2. Periksa flags dan query present; keluarga berbeda memungkinkan sharing/ownership protocol. E3. Buat parent lalu child, wait/sync, bersihkan resources lalu device lalu instance. E4. Feature tidak didukung dapat memberi error tertentu; VUID dilanggar dapat UB Vulkan dan validation laporan. E5. 64 > limit32 ditolak meski total128; family count0 ditolak.
+
+**Kredit:** K54 Khronos Vulkan Docs v1.4.372 exact snapshot 52a587d618bb7be59f3ed023843ac813c65c2247, actual chapters fundamentals.adoc (host/device, execution, object lifetime, valid usage), initialization.adoc (instances, version, extensions), devsandqueues.adoc (physical device, device creation, queue family, loss). Sumber official [Vulkan specification](https://docs.vulkan.org/spec/latest/). Model pemilihan, contoh dan latihan asli.
+
+### Bab 10.1 A — Resource, memori dan descriptor Vulkan
+
+#### GEV10.01 — Buffer, image, extent dan format
+
+Buffer adalah wilayah byte logis. Image adalah resource dengan dimensi, format, mip level, array layer dan aspek yang tertentu. Usage flags menyatakan penggunaan yang akan didukung; fitur format dan properti perangkat perlu diperiksa.
+
+Extent menyatakan dimensi image. Format menentukan representasi texel, termasuk ukuran blok pada format terkompresi. Contoh image 5×3 RGBA8 satu mip, satu layer, satu sample mempunyai payload texel nominal 60 byte. Itu bukan ukuran alokasi Vulkan: tiling, alignment dan implementasi dapat menambah ukuran.
+
+Mip level pada image dua dimensi konvensional mengurangi tiap dimensi dengan pembagian bulat dan batas minimal satu. Untuk 9×5, level berikutnya 4×2, 2×1, 1×1.
+
+#### GEV10.02 — Memory type dan heap
+
+Heap adalah kumpulan kapasitas memori perangkat yang dilaporkan. Memory type menjelaskan properti akses dan index heap yang terkait. Beberapa type dapat merujuk heap sama.
+
+DEVICE_LOCAL tidak sama dengan HOST_VISIBLE. Suatu perangkat bisa menyediakan keduanya pada satu type, atau memisahkan type. Pilih type berdasarkan bit mask kompatibilitas resource serta property flags yang diperlukan.
+
+Jika mask 0b1010 dan type 1 HOST_VISIBLE, type 3 DEVICE_LOCAL saja, type 1 kandidat upload mapping; type 0 tidak sah walau properti yang diinginkan tersedia.
+
+#### GEV10.03 — Memory requirements dan alignment
+
+Setelah membuat resource, kueri memory requirements. Struktur memuat size, alignment dan memoryTypeBits. Alignment mengharuskan offset binding memenuhi kelipatan yang sesuai. Kebutuhan alokasi tidak selalu sama dengan logical size.
+
+Untuk align A positif dan offset cursor x:
+
+```math
+\operatorname{alignUp}(x,A)=A\left\lceil x/A\right\rceil.
+```
+
+Contoh blok mulai 0; resource pertama membutuhkan 100 byte alignment 32, resource kedua 70 byte alignment 64. Offset pertama 0; offset kedua 128; total setidaknya 198 byte dari model dua alokasi, belum memperhitungkan syarat granularity dan dedicated allocation.
+
+Pada ukuran integer mesin nyata, hindari overflow saat pembulatan.
+
+#### GEV10.04 — Allocation dan bind
+
+Membuat VkBuffer/VkImage biasa belum mengasosiasikan memori. Layout umum non-sparse:
+
+1. Buat resource dengan usage yang diperlukan.
+2. Kueri requirements serta dedicated allocation requirements jika relevan.
+3. Pilih type kompatibel, alokasikan VkDeviceMemory atau subalokasikan dari blok.
+4. Bind resource ke offset yang sah sebelum penggunaan yang memerlukan binding.
+
+Binding non-sparse biasa tidak dapat diubah selama umur resource. Disjoint multiplanar, sparse dan external memory mempunyai aturan khusus.
+
+Buffer-image granularity dapat mengharuskan pemisahan resource tertentu dalam satu alokasi. Aliasing disengaja membutuhkan kontrak penggunaan dan sinkronisasi yang khusus; jangan hanya tumpang tindih offset karena dua resource jarang dipakai bersama.
+
+#### GEV10.05 — Host-visible, coherent dan noncoherent
+
+HOST_VISIBLE berarti memori bisa di-map ke address space host. HOST_COHERENT menghapus kebutuhan operasi flush/invalidate eksplisit tertentu untuk visibilitas host/device domain, bukan kebutuhan sinkronisasi.
+
+Untuk data noncoherent yang ditulis host, flush rentang yang sesuai sebelum operasi device yang membaca. Untuk device→host, tunggu sinkronisasi yang tepat dan invalidate range sebelum membaca.
+
+nonCoherentAtomSize menetapkan granularitas range. Offset flush/invalidate harus merupakan kelipatan atom; size harus kelipatan atom atau berakhir pada ujung alokasi (atau aturan VK_WHOLE_SIZE yang berlaku). Range juga perlu berada dalam bagian mapped yang sah.
+
+Contoh allocation 200, atom 64, perubahan byte [70,90): range [64,128). Perubahan [190,200): range [128,200), sah sebagai ujung allocation bila mapping mencakupnya. Perlu menghindari akses berkonflik pada atom yang sama meski logical byte yang disentuh terpisah.
+
+#### GEV10.06 — Staging upload dan readback
+
+Staging buffer perantara memakai memory type yang dapat di-map. Alur upload ke buffer device-local:
+
+1. Tulis staging, flush bila noncoherent.
+2. Rekam copy dengan usage yang benar.
+3. Pastikan submission dan dependency membuat hasil copy tersedia/visible untuk pembaca.
+4. Tunggu completion yang tepat sebelum reuse atau destroy staging.
+
+Readback berkebalikan: buat tujuan host-visible, copy hasil GPU, sinkronisasikan akses perangkat ke host, tunggu completion, invalidate bila diperlukan, baru baca. Mapping saja tidak menunggu GPU.
+
+Pada unified memory mungkin tidak perlu staging dalam kasus tertentu, tetapi property, usage, dan dependency tetap harus sah. Jangan menggeneralisasi arsitektur.
+
+#### GEV10.07 — Subresource dan image layout
+
+Subresource teridentifikasi oleh bagian aspek, mip level dan layer. Layout adalah keadaan penggunaan image subresource menurut kontrak, bukan format texel atau alamat CPU yang dijamin.
+
+Satu image color dua mip dapat memiliki mip 0 dalam layout shader-read-only dan mip 1 sebagai transfer-destination jika penggunaan dan transisi sah. Depth/stencil memiliki pembatasan tambahan ketika separate layouts tidak didukung.
+
+UNDEFINED sebagai oldLayout memberi izin membuang isi sebelumnya; bukan cara mempertahankan data. Transition yang mempertahankan isi harus sesuai layout aktual, range dan dependency.
+
+#### GEV10.08 — Image view dan sampler
+
+Image view menentukan subset subresource serta interpretasi format/type yang kompatibel. View tidak menyalin texel. Shader dapat mengakses image melalui view yang sesuai dan descriptor.
+
+Sampler menentukan kebijakan sampling, termasuk filter, address mode dan parameter mip LOD. Sampler bukan texture data. Fitur dan batas seperti anisotropy harus diperiksa sebelum mengaktifkan.
+
+Contoh view mip 1–2 pada image 4 mip hanya mencakup dua level. Menghancurkan view tidak otomatis membebaskan image/memory. Semua objek tetap harus hidup selama penggunaan yang relevan.
+
+#### GEV10.09 — Descriptor layout, pool, set dan update
+
+Descriptor menyediakan referensi shader ke buffer, image/view, sampler atau resource lain sesuai jenis descriptor. Descriptor set layout menentukan binding, type, count dan stage visibility. Pipeline layout memuat layout set dan push constant range.
+
+Descriptor pool menyediakan kapasitas alokasi set dan descriptor per jenis. Descriptor set aktual dialokasikan dari pool dan di-update dengan resource yang sesuai. set=1,binding=2 pada SPIR-V harus cocok dengan layout slot 1 binding 2.
+
+Misal dua set masing-masing membutuhkan satu uniform buffer dan tiga combined image sampler. Pool perlu maxSets minimal 2, jumlah uniform buffer minimal 2 dan sampler gabungan minimal 6 untuk kebutuhan itu, selain syarat/overhead yang berlaku.
+
+Update descriptor biasa ketika sedang dipakai pending tidak bebas dilakukan; update-after-bind, partially bound, variable descriptor count mempunyai flag/fitur dan aturan spesifik. Jangan memperlakukan semuanya default.
+
+#### GEV10.10 — Masa hidup resource dan batas
+
+Lifetime Vulkan dikelola eksplisit. Objek host handle yang dilepas tidak otomatis memberi waktu kepada GPU untuk menyelesaikan pekerjaan. Jaga memori, view, sampler, descriptor set dan resource tetap hidup selama perintah pending membutuhkannya.
+
+Urutan contoh: tunggu completion yang sesuai, lepaskan descriptor/pool sesuai aturan, hancurkan view dan resource, lalu bebas memory allocation bila tak dipakai resource lain. Jangan melakukan free satu alokasi yang masih di-bind resource hidup yang dipakai.
+
+Periksa maxMemoryAllocationCount, memory requirements, descriptor set limits, range/alignment buffer offset yang sesuai dan property device lain. Heap size bukan jaminan semua kapasitas tersedia untuk aplikasi.
+
+##### Laboratorium CPU: type bits, alokasi dan range cache
+
+<!-- python-test: gev10-resource-model -->
+```python
+def align_up(x,a):
+    assert x>=0 and a>0
+    return ((x+a-1)//a)*a
+def alloc(reqs):
+    offsets=[]
+    end=0
+    for size,alignment in reqs:
+        offset=align_up(end,alignment)
+        offsets.append(offset)
+        end=offset+size
+    return offsets,end
+assert alloc([(100,32),(70,64)])==([0,128],198)
+for x in range(200):
+    for a in (1,2,4,8,16,64):
+        y=align_up(x,a)
+        assert y>=x and y%a==0 and y-x<a
+def candidate(mask,types,required):
+    return [i for i,t in enumerate(types)
+            if mask&(1<<i) and required<=t]
+types=[{"host"},{"host"},{"local"},{"local"}]
+assert candidate(0b1010,types,{"host"})==[1]
+def atom_range(start,end,total,a):
+    assert 0<=start<end<=total and a>0
+    lo=(start//a)*a
+    hi=min(total,align_up(end,a))
+    assert lo%a==0 and ((hi-lo)%a==0 or hi==total)
+    return lo,hi
+assert atom_range(70,90,200,64)==(64,128)
+assert atom_range(190,200,200,64)==(128,200)
+def mips(w,h):
+    assert w>0 and h>0
+    out=[(w,h)]
+    while w>1 or h>1:
+        w,h=max(1,w//2),max(1,h//2)
+        out.append((w,h))
+    return out
+assert mips(9,5)==[(9,5),(4,2),(2,1),(1,1)]
+```
+
+Model tidak mengalokasikan Vulkan memory atau mem-flush cache GPU. Ia menguji perhitungan interval pada asumsi mapping mencakup rentang tersebut; parameter aktual harus berasal dari perangkat.
+
+##### Rujukan
+
+K54 Vulkan-Docs v1.4.372 commit 52a587d618bb7be59f3ed023843ac813c65c2247: [Resources](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/resources.adoc), Buffers, Images, Mip Level Sizing, Image Layouts/Views, Resource Memory Association, Buffer-Image Granularity; [Memory](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/memory.adoc), Device Memory Properties/Allocation, Host Access; [Descriptor Sets](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/descriptorsets.adoc), Layout, Allocation, Update, Binding; [Samplers](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/samplers.adoc). K55 actual Vulkan Guide [Memory Allocation](https://docs.vulkan.org/guide/latest/memory_allocation.html) dan [Synchronization Examples](https://docs.vulkan.org/guide/latest/synchronization_examples.html), bagian Transfer Dependencies (upload dan readback).
+
+#### Latihan
+
+1. Buffer adalah resource apa?
+2. Image 4×3 RGBA8 payload nominal?
+3. Apakah payload nominal ukuran allocation?
+4. Mip setelah 7×3?
+5. Mip setelah 3×1?
+6. Heap dan type identik?
+7. Type host-visible pasti device-local?
+8. Mask 0101 type kandidat?
+9. Mask 0010 memilih type 0 dengan flags bagus?
+10. AlignUp(65,64)?
+11. AlignUp(64,64)?
+12. Resource size 100 dan offset 0, selanjutnya align 32. Offset?
+13. Mengapa requirements size dapat melebihi logical size?
+14. Binding biasa boleh diubah kapan saja?
+15. Dedicated allocation requirement wajib diabaikan jika suballocation?
+16. Apa buffer-image granularity?
+17. Aliasing offset otomatis legal jika jarang dipakai?
+18. HOST_VISIBLE berarti apa?
+19. HOST_COHERENT mengganti fence?
+20. Flush dibutuhkan untuk arah mana?
+21. Invalidate dibutuhkan untuk arah mana?
+22. Atom 64, range [65,75). Flush?
+23. Atom 64, total 180, [170,180). Range?
+24. Apakah dua akses pada byte berbeda tetapi atom sama selalu aman?
+25. Staging source perlu usage apa?
+26. Readback selesai hanya dengan map?
+27. Unified memory selalu perlu staging?
+28. Layout ditentukan per seluruh image saja?
+29. UNDEFINED mempertahankan isi?
+30. View menyalin image data?
+31. Sampler menyimpan texel?
+32. View mip 2 dan count 2 mencakup?
+33. Descriptor layout menentukan apa?
+34. Set aktual dialokasikan dari?
+35. 3 set masing-masing 2 UBO. Kapasitas UBO?
+36. Update descriptor pending bebas?
+37. Destroy image otomatis free memory?
+38. Free memory saat GPU masih menggunakan resource?
+39. Heap size menjamin budget aplikasi?
+40. Apakah CPU test resource model mem-flush GPU?
+
+#### Evaluasi
+
+1. Image 9×5 RGBA8, nominal mip chain seluruh level?
+2. Mask 0b1100, type 2 host, type 3 local. Pilih mapped.
+3. Resource 73 alignment 8, berikut 59 alignment 32, offset awal 0. Total?
+4. Mengapa allocation/bind terpisah?
+5. Atom 32,total 105, write [78,102). Range?
+6. Tuliskan protokol upload.
+7. Apa beda layout dan format?
+8. 4 set masing-masing 2 UBO dan 5 image sampler. Pool minimum model?
+9. Rancang lifetime aman setelah copy.
+10. Mengapa passing model interval tidak berarti driver valid?
+
+#### Kunci latihan
+
+1. Wilayah byte logis.
+2. 48 byte.
+3. Tidak.
+4. 3×1.
+5. 1×1.
+6. Tidak; type properti dan heap index.
+7. Tidak.
+8. 0 dan 2.
+9. Tidak.
+10. 128.
+11. 64.
+12. 128.
+13. Layout/alignment implementasi.
+14. Tidak.
+15. Tidak.
+16. Aturan pemisahan resource terkait dalam allocation.
+17. Tidak.
+18. Bisa di-map ke host address space.
+19. Tidak.
+20. Host write ke device untuk noncoherent.
+21. Device write ke host read noncoherent.
+22. [64,128) jika mapped dan allocation cukup.
+23. [128,180).
+24. Tidak.
+25. Transfer source pada copy yang sesuai.
+26. Tidak, dependency/completion dan invalidate bila perlu.
+27. Tidak.
+28. Tidak, per subresource dengan pengecualian.
+29. Tidak dijamin.
+30. Tidak.
+31. Tidak.
+32. Mip 2 dan 3.
+33. Binding,type,count,stage dan flags sesuai kontrak.
+34. Descriptor pool.
+35. Minimal 6 untuk kebutuhan itu.
+36. Tidak, aturan fitur khusus.
+37. Tidak.
+38. Tidak sah.
+39. Tidak.
+40. Tidak.
+
+#### Kunci evaluasi
+
+1. (45+8+2+1)×4=224 byte nominal, bukan allocation.
+2. Type 2.
+3. 0,96; total 155.
+4. Resource virtual dibuat, memory dipilih berdasarkan requirements lalu diasosiasikan.
+5. [64,105) dengan pengecualian akhir allocation.
+6. Map/tulis/flush, submit copy, dependency ke pemakai, completion sebelum reuse staging.
+7. Layout keadaan penggunaan subresource, format representasi texel.
+8. 4 set,8 UBO,20 combined image sampler.
+9. Tunggu completion, pertahankan resource/descriptor selama pemakaian, baru destroy/free.
+10. Tidak menguji feature, limits, actual requirements, synchronization, API validity atau hardware.
+
+### Bab 11.1 A — Command Vulkan dan sinkronisasi yang dapat diaudit
+
+#### GEV11.01 — Command pool, buffer dan lifecycle
+
+Command pool mengelola penyimpanan command buffer dan terkait queue family tertentu. Command buffer merekam rangkaian perintah. State mencakup initial, recording, executable, pending dan invalid. Perintah vkCmd* direkam pada state recording.
+
+Alur biasa: allocate → begin → record → end → submit → completion. Pending tidak boleh di-reset atau dibebaskan. Reset pool memengaruhi seluruh buffer terkait; pastikan semua penggunaan pending selesai. Individual reset perlu flag pool dan prasyarat yang tepat.
+
+ONE_TIME_SUBMIT menyebabkan command buffer keluar dari pending ke invalid ketika eksekusi selesai; SIMULTANEOUS_USE mengizinkan penggunaan pending tertentu sesuai aturan, bukan izin reset. Pool juga membutuhkan external synchronization saat akses host yang terkait.
+
+#### GEV11.02 — Queue submit dan fence
+
+Queue adalah antarmuka pengajuan kerja. vkQueueSubmit2 memakai informasi wait semaphore, command buffer dan signal semaphore. Fence submission memberi host sarana menunggu completion yang dicakup.
+
+Fence signaled berarti kondisi completion yang dijanjikan fence terpenuhi; bukan otomatis seluruh perangkat idle. Tunggu fence sebelum me-reuse payload host atau command buffer yang masih dipakai submission itu.
+
+Fence perlu berada pada keadaan yang sah sebelum submission. Reset setelah wait dan sebelum submit baru hanya jika memang ada submission yang akan memberi signal. Bila jalur keluar dini setelah reset tanpa submission, frame berikutnya dapat menunggu fence yang tidak pernah disignal.
+
+#### GEV11.03 — Execution dependency dan memory dependency
+
+Execution dependency mengatur hubungan eksekusi dua scope operasi. Memory dependency juga mengatur availability dan visibility akses memori pada scope relevan.
+
+RAW (*read after write*): pembaca membutuhkan hasil writer. Perlu pengurutan eksekusi serta ketersediaan/visibilitas penulisan. WAR (*write after read*): penulis harus menunggu pembaca; execution dependency dapat cukup pada hazard murni ini. WAW (*write after write*): urutan penulisan yang berkonflik, umumnya memerlukan memory dependency yang tepat.
+
+Jangan menyamakan submission order dengan bukti bahwa semua akses selesai dan visible. Queue yang sama pun membutuhkan dependency antara akses berkonflik bila tidak ada jaminan implisit yang relevan.
+
+#### GEV11.04 — Pipeline stages dan access masks
+
+Stage mask memilih scope operasi pipeline. Access mask memilih jenis akses memori yang dicakup. Keduanya harus sepadan dengan operasi sumber dan tujuan serta queue yang mendukung tahap tersebut.
+
+Contoh compute shader menulis storage buffer lalu compute berikutnya membaca:
+
+```text
+srcStageMask = COMPUTE_SHADER
+srcAccessMask = SHADER_WRITE
+dstStageMask = COMPUTE_SHADER
+dstAccessMask = SHADER_READ
+```
+
+Contoh compute menulis buffer indeks, lalu draw membaca sebagai index buffer: destination stage INDEX_INPUT dan access INDEX_READ dalam model synchronization2. Jangan memilih FRAGMENT_SHADER hanya karena operasi draw akhirnya merender fragmen.
+
+Scope yang terlalu lebar dapat menghilangkan overlap yang sah; terlalu sempit dapat gagal mencakup hazard. Pilih berdasarkan operasi konkret.
+
+#### GEV11.05 — Image layout transition
+
+Layout transition mengubah layout image pada subresource range tertentu melalui dependency yang sah. Transition dapat mengakses memori image; write yang perlu dipertahankan harus available sebelum transition.
+
+Contoh upload image: setelah transfer writes, ubah TRANSFER_DST_OPTIMAL ke SHADER_READ_ONLY_OPTIMAL untuk sampling fragment. Barrier yang sesuai mencakup transfer write sebagai sumber, fragment shader sampled read sebagai tujuan, old/new layout dan range aspek/mip/layer yang benar.
+
+UNDEFINED sebagai old layout dapat membuang isi. Ini cocok saat tidak membutuhkan data lama; bukan jalan pintas untuk membuat data lama visible. Layout bukan pengganti dependency.
+
+#### GEV11.06 — Semaphore binary dan timeline
+
+Semaphore menghubungkan pekerjaan antar submission atau queue. Binary semaphore memiliki protokol signal dan wait konsumtif; jangan signal lagi sebelum state penggunaan mengizinkan. Ia tidak membawa hitungan bebas.
+
+Timeline semaphore mempunyai counter uint64 dan operasi wait/signal dengan nilai. Signal harus mengikuti kontrak peningkatan nilai; wait dapat terpenuhi jika counter telah mencapai nilai target atau lebih besar. Satu counter bisa mengungkap milestone pekerjaan, tetapi nilai counter tidak otomatis membuat setiap resource aman kecuali dependency scope mendukungnya.
+
+Fence terutama digunakan host untuk completion submission. Semaphore terutama koordinasi antar operasi device, meskipun timeline punya operasi host juga. Binary semaphore masih dipakai pada banyak kontrak swapchain acquire/present.
+
+#### GEV11.07 — Barrier2 dan synchronization2
+
+Synchronization2 menjadi core Vulkan 1.3; pada versi sebelumnya extension dan feature yang relevan perlu tersedia/diaktifkan. Periksa feature synchronization2 dan API version.
+
+vkCmdPipelineBarrier2 menerima VkDependencyInfo dengan beberapa barrier. MemoryBarrier2 mendeskripsikan scope global; BufferMemoryBarrier2 range buffer/ownership; ImageMemoryBarrier2 subresource, layout dan ownership.
+
+Illustrasi field synchronization2 untuk compute→compute RAW (potongan deskriptif, bukan program Vulkan lengkap):
+
+```text
+VkMemoryBarrier2:
+  srcStageMask = VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT
+  srcAccessMask = VK_ACCESS_2_SHADER_WRITE_BIT
+  dstStageMask = VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT
+  dstAccessMask = VK_ACCESS_2_SHADER_READ_BIT
+VkDependencyInfo:
+  memoryBarrierCount = 1
+  pMemoryBarriers = &barrier
+vkCmdPipelineBarrier2(commandBuffer, &dependency)
+```
+
+Inisialisasi sType dan field lain serta prasyarat recording tidak ditampilkan. Barrier ini tepat hanya untuk operasi yang terlingkup dan tidak menjamin sinkronisasi queue lain secara otomatis.
+
+#### GEV11.08 — Queue family ownership
+
+Resource EXCLUSIVE umumnya dimiliki satu queue family pada satu waktu. Transfer penggunaan ke family berbeda memerlukan release/acquire ownership transfer dengan parameter yang cocok, plus mekanisme synchronization yang mengatur dependency antar queue.
+
+Contoh transfer family 1 mengisi buffer, graphics family 3 mengonsumsinya. Lakukan release pada queue family 1, koordinasikan semaphore, acquire pada queue family 3 dengan index family/range resource yang sesuai. Scope release/acquire mempunyai aturan khusus; jangan hanya menyalin barrier biasa tanpa menilai semantics ownership.
+
+Jika queue berbeda tetapi family sama, tidak perlu ownership transfer antarfamily; sinkronisasi antar queue tetap diperlukan. CONCURRENT untuk family yang ditentukan dapat menghindari transfer kepemilikan internal tersebut, bukan menghilangkan hazard.
+
+#### GEV11.09 — Frame in flight dan aturan reuse
+
+Frame in flight berarti lebih dari satu rangkaian pekerjaan frame belum selesai. Resource per-slot, misalnya command buffer, upload slice dan descriptor yang dapat berubah, harus memiliki bukti bahwa penggunaan sebelumnya selesai.
+
+Untuk dua slot, frame k memakai slot k mod 2. Sebelum memulai slot itu, tunggu completion terakhir slot. Namun image swapchain yang diperoleh tidak harus sama index slot. Semaphore yang dipakai present perlu lifecycle yang benar; fence submit render tidak otomatis membuktikan present engine sudah selesai memakai wait semaphore. Jadikan reuse terkait present image/kontrak completion yang tepat.
+
+Lebih banyak slot dapat memberi overlap, dengan biaya alokasi dan kemungkinan latency tambahan. Jangan menebak bahwa dua atau tiga slot selalu optimal.
+
+#### GEV11.10 — Hazard, validator dan pembuktian
+
+Audit resource dengan daftar akses. Untuk setiap pasangan berkonflik pada rentang/subresource yang beririsan, periksa ordering, availability/visibility, layout, ownership dan lifetime. Barrier satu lokasi tidak otomatis mencakup semua resource lain.
+
+Validation layers dapat menemukan banyak kesalahan, synchronization validation memperluas deteksi hazard yang dimodelkan. Ia tidak membuktikan seluruh penggunaan shader bebas race, seluruh algoritme benar, atau semua kondisi driver/perangkat akan identik.
+
+Laboratorium CPU berikut memodelkan range hazard dan state sederhana. Ia tidak mengimplementasikan Vulkan memory model lengkap, scopes transitif, semaphore aktual, atau layout ownership transfer. Dependency diberikan sebagai bukti model untuk satu pasangan operasi.
+
+<!-- python-test: gev11-sync-model -->
+```python
+def overlap(a,b):
+    return max(a[0],b[0])<min(a[1],b[1])
+def hazard(first,second):
+    r1,mode1=first
+    r2,mode2=second
+    if not overlap(r1,r2) or mode1==mode2=="R":
+        return None
+    return mode2+"A"+mode1
+assert hazard(((0,8),"W"),((4,12),"R"))=="RAW"
+assert hazard(((0,8),"R"),((4,12),"W"))=="WAR"
+assert hazard(((0,8),"W"),((4,12),"W"))=="WAW"
+assert hazard(((0,8),"W"),((8,12),"W")) is None
+def safe(first,second,execution,memory):
+    kind=hazard(first,second)
+    if kind is None:
+        return True
+    return execution and (memory or kind=="WAR")
+assert not safe(((0,8),"W"),((4,12),"R"),True,False)
+assert safe(((0,8),"R"),((4,12),"W"),True,False)
+assert safe(((0,8),"W"),((4,12),"R"),True,True)
+class Command:
+    def __init__(self):
+        self.state="initial"
+    def step(self,op):
+        routes={("initial","begin"):"recording",
+                ("recording","end"):"executable",
+                ("executable","submit"):"pending",
+                ("pending","complete"):"executable",
+                ("executable","reset"):"initial"}
+        if (self.state,op) not in routes:
+            raise ValueError("invalid lifecycle in model")
+        self.state=routes[self.state,op]
+c=Command()
+for op in ("begin","end","submit"):
+    c.step(op)
+try:
+    c.step("reset")
+except ValueError:
+    pass
+else:
+    raise AssertionError("pending reset")
+c.step("complete")
+c.step("reset")
+assert c.state=="initial"
+# Two-slot reuse: completion flags are independent of index.
+slots=[False,False]
+def start(k):
+    i=k%2
+    if slots[i]:
+        raise ValueError("pending slot")
+    slots[i]=True
+    return i
+assert start(0)==0 and start(1)==1
+try:
+    start(2)
+except ValueError:
+    pass
+else:
+    raise AssertionError("slot reused early")
+slots[0]=False
+assert start(2)==0
+```
+
+##### Rujukan
+
+K54 Vulkan-Docs v1.4.372 commit 52a587d618bb7be59f3ed023843ac813c65c2247: [Command Buffers](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/cmdbuffers.adoc), Lifecycle, Command Pools, Recording/Submission; [Devices and Queues](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/devsandqueues.adoc), Queue Family and Queue Submission; [Synchronization](https://github.com/KhronosGroup/Vulkan-Docs/blob/52a587d618bb7be59f3ed023843ac813c65c2247/chapters/synchronization.adoc), Execution and Memory Dependencies, Image Layout Transitions, Pipeline Stages/Access Types, Fences, Semaphores, Pipeline/Memory Barriers dan Queue Family Ownership Transfer. K55 actual Vulkan Guide [Synchronization Examples](https://docs.vulkan.org/guide/latest/synchronization_examples.html), Compute to Compute/Graphics, Transfer dan interactions with semaphores; [Queues](https://docs.vulkan.org/guide/latest/queues.html). Model CPU bukan bukti runtime Vulkan.
+
+#### Latihan
+
+1. Command pool terkait apa?
+2. State awal buffer setelah allocate?
+3. Perintah vkCmd* saat state apa?
+4. Setelah end sukses?
+5. Reset pending boleh?
+6. ONE_TIME_SUBMIT selesai menjadi?
+7. Fence submission berarti seluruh device idle?
+8. Reset fence sebelum submit yang ternyata tidak dilakukan. Risiko?
+9. Apa execution dependency?
+10. Apa memory dependency tambahkan?
+11. W lalu R pada range sama?
+12. R lalu W?
+13. W lalu W?
+14. R/R pada range sama hazard mutasi?
+15. RAW hanya execution cukup?
+16. WAR murni execution dependency dapat cukup?
+17. Stage mask memilih apa?
+18. Access mask memilih apa?
+19. Compute menulis storage, compute baca. Sumber access?
+20. Buffer indeks dibaca draw. Stage tujuan synchronization2?
+21. Layout transition sekadar metadata host?
+22. UNDEFINED mempertahankan isi lama?
+23. Transition harus tentukan range?
+24. Binary semaphore counter bebas?
+25. Timeline wait nilai 10, counter 12. Terpenuhi?
+26. Timeline mencapai 12 otomatis resource lain semua visible?
+27. Fence digunakan terutama untuk siapa?
+28. Present selalu menerima timeline semaphore?
+29. Barrier2 tersedia core mulai?
+30. MemoryBarrier2 scope resource apa?
+31. ImageMemoryBarrier2 memuat apa selain scope?
+32. Queue family 2→3 exclusive perlu?
+33. Dua queue family sama perlu transfer family?
+34. CONCURRENT menghapus hazard?
+35. 2 slot frame k=7 memakai slot?
+36. Slot 0 masih pending, frame 2 boleh reset?
+37. Swapchain image index selalu sama frame slot?
+38. Fence render membuktikan present selesai menggunakan semaphore?
+39. Apakah validation clean membuktikan shader bebas race?
+40. Apa batas CPU fixture?
+
+#### Evaluasi
+
+1. Urutan state command buffer normal hingga dapat reset.
+2. Range [0,16) write lalu [12,20) read. Hazard?
+3. Range [0,16) read lalu [16,20) write. Hazard overlap?
+4. Jelaskan staging hasil transfer→fragment sampled image.
+5. Beda timeline wait dengan binary wait.
+6. Mengapa barrier salah stage gagal?
+7. Rancang transfer family 5→2.
+8. Frame slot dan image index beda. Apa yang harus dilacak?
+9. Sebutkan lima audit resource.
+10. Mengapa validation dan uji visual belum cukup?
+
+#### Kunci latihan
+
+1. Queue family.
+2. Initial.
+3. Recording.
+4. Executable.
+5. Tidak.
+6. Invalid dalam lifecycle itu.
+7. Tidak.
+8. Wait berikutnya bisa menunggu signal yang tak terjadi.
+9. Hubungan happens-before antar scope operasi.
+10. Availability dan visibility yang relevan.
+11. RAW.
+12. WAR.
+13. WAW.
+14. Tidak.
+15. Tidak pada model data producer/consumer.
+16. Ya.
+17. Scope tahapan pipeline.
+18. Jenis akses memori.
+19. SHADER_WRITE.
+20. INDEX_INPUT.
+21. Tidak, dapat mengakses memory.
+22. Tidak dijamin.
+23. Ya.
+24. Tidak.
+25. Ya menurut syarat nilai.
+26. Tidak.
+27. Host.
+28. Tidak; banyak kontrak acquire/present binary.
+29. Vulkan 1.3, perlu feature sesuai.
+30. Global pada scope operasi/memory yang dipilih.
+31. Subresource range, old/new layout, ownership terkait.
+32. Ownership transfer release/acquire + dependency.
+33. Tidak, tetap bisa perlu sinkronisasi.
+34. Tidak.
+35. 1.
+36. Tidak.
+37. Tidak.
+38. Tidak secara umum.
+39. Tidak.
+40. Range hazard dan lifecycle model, bukan API/hardware.
+
+#### Kunci evaluasi
+
+1. Initial→recording→executable→pending→completion (executable biasa)→reset initial, sesuai prasyarat.
+2. RAW overlap [12,16); execution dan memory dependency sesuai.
+3. Tidak karena interval setengah terbuka tidak beririsan.
+4. Transfer write scope sumber, fragment shader sampled read tujuan, range dan transition layout yang sesuai.
+5. Timeline menunggu nilai counter, binary memakai protokol state signal/wait.
+6. Operasi aktual di luar scope tidak diliputi dependency.
+7. Release sumber dengan parameter resource/range/family, semaphore dependency, acquire tujuan yang cocok.
+8. Completion penggunaan resource per slot dan lifecycle per image/present semaphore secara terpisah.
+9. Ordering, memory availability/visibility, layout, ownership, lifetime ditambah scope/range.
+10. Coverage terbatas, race timing/driver berbeda dan shader correctness memerlukan bukti/tes tambahan.
+
+### Bab 12.1 A — Graphics pipeline Vulkan
+
+Pipeline adalah rangkaian tahap pengolahan. Dalam Vulkan, graphics pipeline menyatukan program shader, konfigurasi tahap fixed-function, dan kontrak resource. Di bab ini kita memakai jalur primitive shading konvensional. Mesh shading dan ray tracing mempunyai kontrak lain.
+
+#### GEV12.01 — Vertex input dan primitive assembly
+
+*Vertex* berasal dari Latin yang berarti puncak. Pada graphics, vertex merupakan data yang menyatakan posisi dan atribut. Vertex input mengambil data dari buffer sesuai deskripsi binding dan attribute, bukan berdasarkan tebakan terhadap struct C++.
+
+Binding menyatakan stride dan input rate. Attribute menyatakan location, binding sumber, format, dan offset byte. Misalnya satu binding berisi posisi vec2 pada offset 0 dan warna vec3 pada offset 8, stride 20 byte jika semua komponen float 32-bit tanpa padding tambahan.
+
+Model alamat untuk vertex index i dengan base 100 dan offset 8:
+
+```math
+a_i=100+20i+8.
+```
+
+Untuk i=3, alamat model ialah 168. Format menentukan interpretasi byte. Vertex input rate per-instance menggunakan perhitungan index yang berbeda; jangan memakai model per-vertex untuk semua kasus.
+
+Input assembly mengubah urutan vertex/index menjadi primitive sesuai topology. Triangle list mengambil kelompok tiga. Triangle strip menghasilkan triangle yang saling berbagi vertex, dengan aturan orientasi tertentu. Primitive restart hanya tersedia sesuai topology dan konfigurasi.
+
+<!-- python-test: gev12-vertex-assembly -->
+```python
+def address(base, stride, offset, index):
+    return base + stride * index + offset
+assert address(100, 20, 8, 3) == 168
+def triangle_list(indices):
+    return [tuple(indices[i:i+3]) for i in range(0,len(indices)-2,3)]
+assert triangle_list([0,1,2,2,3,0,4]) == [(0,1,2),(2,3,0)]
+```
+
+Fixture ini model CPU terbatas. Ia tidak membaca VkBuffer atau menguji fetch hardware.
+
+#### GEV12.02 — Vertex shader dan fragment interface
+
+Vertex shader mengolah atribut vertex dan menghasilkan posisi clip-space, biasanya disimpan di gl_Position. Atribut keluaran dapat diteruskan menuju fragment shader melalui interpolasi. Interface berarti batas pertukaran data yang terdefinisi.
+
+Contoh dua shader asli berikut memberi setiap vertex warna dan meneruskan warna tersebut ke fragment. Host harus memasok location/format sesuai deklarasi, viewport, topology, dan attachment yang cocok.
+
+<!-- glsl-vert-test: gev12-colored-vertex -->
+```glsl
+#version 450
+layout(location=0) in vec2 xy;
+layout(location=1) in vec3 rgb;
+layout(location=0) out vec3 tint;
+void main() {
+    gl_Position = vec4(xy, 0.5, 1.0);
+    tint = rgb;
+}
+```
+
+<!-- glsl-frag-test: gev12-colored-fragment -->
+```glsl
+#version 450
+layout(location=0) in vec3 tint;
+layout(location=0) out vec4 color;
+void main() {
+    color = vec4(tint, 1.0);
+}
+```
+
+Location vertex input 0 tidak sama dengan location keluaran vertex 0 secara semantik; keduanya berada pada interface berbeda. Output vertex vec3 location 0 cocok dengan input fragment vec3 location 0 pada contoh ini. Perbedaan tipe atau dekorasi dapat membuat interface tidak valid; lihat persyaratan matching aktual termasuk pengecualian yang bergantung fitur.
+
+Shader compilation dan SPIR-V validation menguji representasi program, bukan membuktikan lighting atau rendering nyata. Pasangan di atas belum dijalankan pada GPU.
+
+#### GEV12.03 — Pipeline layout, descriptor dan push constant
+
+Layout berarti susunan. Pipeline layout menyatakan descriptor set layouts yang dapat dipakai pipeline dan rentang push constant. Descriptor merupakan identifikasi resource beserta metadata yang dibutuhkan untuk akses, bukan buffer data itu sendiri.
+
+Misalnya set 0 binding 0 adalah uniform buffer kamera, set 1 binding 2 adalah combined image sampler material. Descriptor set layout mengungkap tipe descriptor, jumlah dan stage visibility pada binding. Descriptor set aktual mengikat resource yang memenuhi kontrak itu.
+
+Push constant adalah data kecil yang dipakai shader melalui range byte dan stage flags. Batas ukuran berasal dari maxPushConstantsSize. Contoh range offset 0 size 16 untuk empat float fragment, tidak otomatis memberi akses vertex bila stage flags tidak mencakup vertex.
+
+Urutan konseptual, bukan program Vulkan utuh:
+
+1. Buat descriptor set layout dan pipeline layout.
+2. Buat pipeline dengan shader yang interface resource-nya cocok.
+3. Allocate/update descriptor set sesuai penggunaan resource.
+4. Record bind pipeline, bind sets kompatibel, push data sesuai range, draw.
+
+Compatibility bukan sekadar pointer layout sama. Ikuti aturan kesetaraan layout dan push range pada set terkait; mengganti pipeline bisa membuat descriptor binding yang sebelumnya dipakai tidak valid untuk akses baru. Dynamic descriptor offsets juga memiliki alignment/limit.
+
+#### GEV12.04 — Fixed-function raster state
+
+*Raster* berakar pada gagasan kisi. Rasterizer mengubah primitive menjadi fragment dan coverage pada sampel. Fixed-function berarti tahap dengan perilaku yang dikonfigurasi melalui state, bukan shader arbitrer.
+
+Viewport memetakan koordinat normalized menjadi area framebuffer. Scissor membatasi area pixel yang boleh ditulis. Culling membuang sisi primitive berdasarkan front-face dan cull mode. Polygon mode menentukan fill/line/point sesuai fitur, bukan kebebasan tanpa batas.
+
+Contoh viewport origin (10,20), width 200, height 100 positif; titik NDC (0,0) menjadi (110,70). Untuk x=1, hasil x=210. Untuk y=-1, hasil y=20. Ini model transform viewport sederhana; negative height mengubah orientasi sesuai aturan dan fitur.
+
+Jika gambar hilang setelah mengubah y, jangan otomatis menonaktifkan culling permanen. Periksa winding, viewport, projection, scissor, depth, attachment dan state dinamis. Diagnosis tiap tahap dengan primitive sederhana.
+
+#### GEV12.05 — Depth dan stencil
+
+Depth menyatakan nilai kedalaman yang dipakai perbandingan dengan depth attachment. Stencil adalah nilai diskret yang dipakai untuk kontrol masking melalui compare operation dan mask. Keduanya opsional; format dan attachment mendukung aspek yang tepat.
+
+Misalnya depth attachment clear 1, depth compare LESS, depth write on. Fragment 0,6 lolos dan menyimpan 0,6; fragment berikut 0,7 gagal; fragment 0,2 lolos. Reversed depth memakai konvensi terbalik dan compare yang sesuai, bukan solusi otomatis semua near/far.
+
+Stencil compare menggunakan reference dan value yang dimask. Dengan compare EQUAL, stored 0b1011, reference 0b0011, mask 0b0011, keduanya bernilai 3 sehingga lolos. Stencil operation dapat berbeda untuk gagal stencil, gagal depth, atau berhasil keduanya. Write mask dan compare mask memiliki peran berbeda.
+
+<!-- python-test: gev12-depth-stencil-model -->
+```python
+depth=1.0
+hits=[]
+for z in (0.6,0.7,0.2):
+    passed=z<depth
+    hits.append(passed)
+    if passed:
+        depth=z
+assert hits==[True,False,True] and depth==0.2
+assert (0b1011 & 0b0011)==(0b0011 & 0b0011)
+```
+
+Model tidak menyimulasikan multisampling, early/late fragment tests, atau seluruh stencil operation.
+
+#### GEV12.06 — Blending dan attachment format
+
+Blending mencampur warna sumber dengan destination attachment melalui faktor dan operasi. Untuk RGB straight-alpha source-over sederhana, dengan keduanya linear dan destination dianggap opaque:
+
+```math
+C_o=\alpha C_s+(1-\alpha)C_d.
+```
+
+Sumber merah (1,0,0), destination biru (0,0,1), alpha 0,25 memberikan (0,25,0,0,75). Premultiplied alpha menyimpan warna sumber yang sudah dikalikan alpha dan menggunakan faktor berbeda. Mengalikan dua kali membuat hasil terlalu gelap.
+
+Blending dipilih per color attachment. Format integer tidak selalu mendukung blending; cek format features. Format sRGB memiliki aturan konversi komponen warna untuk operasi yang relevan, sementara alpha bukan komponen sRGB. Jangan menghitung blend pada encoded values begitu saja. Format, sample count, color write mask dan output komponen shader harus konsisten.
+
+<!-- python-test: gev12-alpha-model -->
+```python
+from fractions import Fraction as F
+def over(src,dst,a):
+    return tuple(a*s+(1-a)*d for s,d in zip(src,dst))
+assert over((1,0,0),(0,0,1),F(1,4))==(F(1,4),0,F(3,4))
+assert over((1,0,0),(0,0,1),F(0))==(0,0,1)
+```
+
+#### GEV12.07 — Dynamic versus static pipeline state
+
+Static state dibekukan dalam pipeline sesuai konfigurasi. Dynamic state diatur lewat command pada command buffer, jika pipeline menyatakan state tersebut dynamic dan fitur/versi mendukungnya. Contoh viewport dan scissor adalah state yang lazim dibuat dinamis.
+
+Jika viewport dynamic, command draw tidak boleh mengandalkan nilai static dari creation untuk state itu. Record nilai yang diperlukan dengan command yang tepat, dan perhatikan perubahan pipeline atau command yang membuat state tidak berlaku. Dynamic state tidak berarti setiap field pipeline bisa diubah kapan pun.
+
+Keputusan praktis: buat state yang berubah sering dinamis bila didukung dan bermanfaat; kurangi kombinasi pipeline yang tidak perlu. Ukur biaya creation, cache hit dan bind secara terpisah. Jangan menjamin dynamic state selalu lebih cepat.
+
+Contoh matriks konfigurasi: 3 shader variant, 2 cull variant, 4 viewport size menghasilkan 24 kombinasi jika semuanya static; bila viewport sah dynamic, model combinations menjadi 6. Ini hitungan kombinatorial, bukan klaim driver akan mengompilasi 24 binary berbeda.
+
+#### GEV12.08 — Render pass, subpass dan dynamic rendering
+
+Render pass traditional mendeskripsikan attachments, subpasses dan dependencies. Attachment description memiliki format, samples dan perlakuan isi awal/akhir. Subpass adalah fase yang menggunakan subset attachment, termasuk input attachment atau color/depth output.
+
+LOAD mempertahankan isi sebelumnya bila kontrak terpenuhi. CLEAR mengisi nilai awal. DONT_CARE tidak menuntut preservasi. STORE diperlukan jika nilai hasil dipakai kemudian; jangan mengasumsikan hasil tetap tersedia bila store operation membuangnya.
+
+Dynamic rendering sejak Vulkan 1.3 atau extension yang relevan memungkinkan record rendering dengan attachment info langsung, tanpa VkRenderPass/VkFramebuffer tradisional. Device feature dynamicRendering tetap harus diaktifkan sesuai konfigurasi. Pipeline perlu format rendering yang sesuai melalui creation information. Dynamic rendering tidak menghapus kewajiban layout/synchronization. Subpass tradisional dan dynamic rendering local read mempunyai mekanisme berbeda; tidak otomatis dapat saling ditukar.
+
+Urutan contoh bukan executable: transition color/depth, begin rendering dengan attachment info, bind pipeline, record draw, end rendering, transition untuk penggunaan berikutnya. Load/store dan resolve dipilih sesuai kebutuhan.
+
+#### GEV12.09 — Depth/color image transitions
+
+Image layout menyatakan cara image subresource dipakai oleh implementation. Image memory barrier dapat menyatakan old/new layout, source/destination stage dan access scope, serta subresource range dan ownership yang relevan.
+
+Untuk render-to-texture pada queue sama:
+
+1. Image color attachment ditulis melalui color attachment output.
+2. Barrier setelah rendering membuat color writes tersedia dan visible bagi pembacaan shader berikutnya.
+3. Layout berubah dari COLOR_ATTACHMENT_OPTIMAL ke SHADER_READ_ONLY_OPTIMAL jika sesuai penggunaan.
+4. Fragment shader berikut dapat sampling melalui descriptor dengan layout yang cocok.
+
+Contoh scope Synchronization2 ialah source COLOR_ATTACHMENT_OUTPUT / COLOR_ATTACHMENT_WRITE, destination FRAGMENT_SHADER / SHADER_SAMPLED_READ. Untuk depth write, sumber early/late fragment tests sesuai operasi dan DEPTH_STENCIL_ATTACHMENT_WRITE. Pilih aspek depth/stencil serta range mip/layer. Jika membaca depth, gunakan layout read-only yang mendukung aspek/fitur terkait.
+
+UNDEFINED sebagai old layout mengizinkan isi dibuang; bukan cara memulihkan isi lama atau menghindari hazard. Transition sendiri bisa mengakses memori. Jika queue family berbeda dan resource exclusive, ownership transfer memerlukan release/acquire yang benar dan synchronization antarqueue.
+
+#### GEV12.10 — Shader/pipeline cache dan resource lifetime
+
+Cache menyimpan informasi untuk digunakan lagi. VkPipelineCache dapat dipakai saat creation dan diserialisasi sesuai aturan kompatibilitas. Cache dikelola implementation; binary data bukan format universal antar-device. Header memiliki version dan identity termasuk vendorID, deviceID, pipelineCacheUUID pada format bersangkutan.
+
+Pisahkan tiga hal: shader source, SPIR-V module, pipeline object aktual. Shader module yang dipakai pada creation biasa dapat dilepas menurut kontrak setelah tidak lagi diperlukan oleh operasi creation; pipeline object yang sudah direferensikan submitted commands tidak boleh dihancurkan sampai eksekusi itu selesai. Descriptor-backed resource dan memory juga harus hidup sampai akses terkait selesai.
+
+Definisi kebijakan retirement:
+
+- Saat mengganti pipeline aktif, alihkan draw baru ke pipeline baru.
+- Catat completion token bagi submit terakhir yang menggunakan pipeline lama.
+- Hancurkan pipeline lama hanya setelah semua penggunaan pending selesai.
+
+<!-- python-test: gev12-retirement-model -->
+```python
+retired={"old-A":5,"old-B":9}
+def ready(completed):
+    return sorted(k for k,v in retired.items() if v<=completed)
+assert ready(4)==[]
+assert ready(5)==["old-A"]
+assert ready(9)==["old-A","old-B"]
+```
+
+Model memakai completion monotonik dari satu domain. Multi-queue perlu bukti semua queue yang memakai objek selesai, bukan satu counter tanpa semantik yang jelas.
+
+**Landasan pengetahuan bab.** Pipeline dan resource binding dinilai melalui spesifikasi, validation, oracle shader dan hasil runtime. Tidak satu pun fixture CPU di sini membuktikan output piksel aktual; shader fixture hanya menguji compile/validation bila gate benar-benar dijalankan.
+
+
+#### Latihan (50 soal)
+
+1. Vertex binding memuat apa?
+2. Attribute memuat apa?
+3. Base 20 stride 16 index 4 offset 8, alamat?
+4. Triangle list 8 index membentuk berapa triangle?
+5. Vertex per instance sama dengan per vertex?
+6. Apa gl_Position?
+7. Output vec3 location 0 cocok dengan input vec3 location 0?
+8. Apakah location vertex input dan vertex output satu namespace?
+9. Apakah shader valid membuktikan pixel benar?
+10. Apa fungsi interpolasi?
+11. Apa pipeline layout?
+12. Descriptor adalah data buffer itu sendiri?
+13. Apa maksud set 1 binding 2?
+14. Push range fragment saja boleh dibaca vertex?
+15. Apa pembatas ukuran push constant?
+16. Viewport origin (0,0) width 80, height 40, NDC center?
+17. Scissor berfungsi apa?
+18. Apa culling?
+19. Kenapa winding penting?
+20. Polygon line mode selalu didukung?
+21. Depth clear 1 LESS: 0,4 lalu 0,6?
+22. LESS pada depth yang sama?
+23. Stencil mask 3, reference 7, stored 11: equal?
+24. Apa write mask stencil?
+25. Depth write off, apakah attachment pasti berubah?
+26. Alpha 0,5 merah atas biru linear?
+27. Alpha 1 hasil?
+28. Premultiplied alpha sudah mengandung apa?
+29. Apakah sRGB encoded values langsung blend?
+30. Semua attachment integer blend?
+31. Apa static state?
+32. Apa dynamic state?
+33. 3 variant × 5 viewport jika static?
+34. Viewport dynamic, berapa kombinasi tadi?
+35. Dynamic state selalu lebih cepat?
+36. Apa attachment traditional render pass?
+37. Apa subpass?
+38. STORE vs DONT_CARE?
+39. Dynamic rendering perlu VkFramebuffer tradisional?
+40. Dynamic rendering membuang kebutuhan synchronization?
+41. UNDEFINED old layout mempertahankan isi?
+42. Source stage color write?
+43. Destination sample read fragment?
+44. Depth write source stage?
+45. Exclusive resource pindah queue family perlu apa?
+46. Apa pipeline cache?
+47. Cache blob portabel semua GPU?
+48. Pipeline lama direferensikan pending command boleh destroy?
+49. Completion 6, old tokens 5,9: mana ready?
+50. Multi-queue lifetime butuh apa?
+
+#### Evaluasi (10 soal)
+
+1. Base 256, stride 24, offset 12, index 7?
+2. Vertex output float2 vs fragment float3 location sama. Kesimpulan?
+3. Push data 20 B tetapi range 16 B. Solusi?
+4. Gambar hilang setelah viewport flip. Diagnosis?
+5. Depth LESS clear 1; 0,4;0,3;0,8;0,3 dengan write on?
+6. Sumber putih alpha 1/4 atas hitam linear?
+7. 4 shader × 2 state × 6 viewport, viewport dynamic: kombinasi sebelum/sesudah?
+8. Render-to-texture kemudian sample fragment, nyatakan dependency.
+9. Token queue A=4 selesai, B=7 masih pending. Objek dipakai keduanya. Boleh destroy?
+10. Apa batas bukti semua fixture ini?
+
+#### Kunci latihan
+
+1. Stride dan input rate.
+2. Location, binding, format, offset.
+3. 92.
+4. 2 lengkap dan 2 sisa.
+5. Tidak, index fetch berbeda.
+6. Output posisi clip-space.
+7. Ya jika dekorasi lain relevan cocok.
+8. Tidak.
+9. Tidak.
+10. Menghasilkan nilai atribut untuk fragment dari primitive.
+11. Kontrak set layout dan push constant ranges.
+12. Tidak.
+13. Binding bernomor 2 pada set 1.
+14. Tidak tanpa konfigurasi stage yang cocok.
+15. Limit device maxPushConstantsSize.
+16. (40,20).
+17. Membatasi area sampel yang ditulis.
+18. Membuang primitive berdasarkan sisi dan aturan.
+19. Menentukan front-face bersama konvensi transform.
+20. Tidak, periksa fitur.
+21. Pertama lolos, kedua gagal jika depth write aktif.
+22. Gagal.
+23. Ya, masing-masing 3.
+24. Mengatur bit yang boleh diubah.
+25. Tidak.
+26. (0,5,0,0,5).
+27. Sumber RGB.
+28. RGB dikalikan alpha.
+29. Tidak; ikuti konversi format.
+30. Tidak, cek format feature.
+31. State yang dipatok creation pipeline.
+32. State diatur lewat command jika didukung/ditetapkan.
+33. 15 kombinasi model.
+34. 3.
+35. Tidak.
+36. Resource render dengan perlakuan serta format yang ditentukan.
+37. Fase yang menggunakan subset attachment.
+38. STORE menuntut penyimpanan, DONT_CARE tidak.
+39. Tidak.
+40. Tidak.
+41. Tidak, isi boleh dibuang.
+42. COLOR_ATTACHMENT_OUTPUT.
+43. FRAGMENT_SHADER / SHADER_SAMPLED_READ.
+44. Early/late fragment tests yang relevan.
+45. Ownership release/acquire dan sync.
+46. Informasi construction yang dapat dipakai ulang menurut implementasi.
+47. Tidak.
+48. Tidak.
+49. Token 5 saja.
+50. Bukti completion semua penggunaan relevan.
+
+#### Kunci evaluasi
+
+1. 436.
+2. Tidak otomatis match; validasi tipe/dekorasi dan fitur sesuai spesifikasi.
+3. Perbaiki range/layout/shader, cek maxPushConstantsSize; jangan menulis di luar range.
+4. Periksa winding, culling, viewport/scissor, depth dan shader output.
+5. Lolos,lolos,gagal,gagal.
+6. RGB tiap komponen 1/4.
+7. 48 dan 8.
+8. Color output/write → fragment sampled read, image layout transition dan range yang tepat.
+9. Tidak.
+10. Model CPU dan validasi shader, bukan eksekusi host Vulkan atau render GPU.
+
+#### Kredit dan batas sumber
+
+- K54: [Vulkan Docs v1.4.372 pinned](https://github.com/KhronosGroup/Vulkan-Docs/tree/52a587d618bb7be59f3ed023843ac813c65c2247/chapters): pipelines.adoc (Graphics Pipelines, Dynamic State, Pipeline Destruction, Pipeline Cache), fxvertex.adoc (Vertex Input Description/Address Calculation), interfaces.adoc (Interface Matching, Push Constant Interface), descriptorsets.adoc (Pipeline Layouts), vertexpostproc.adoc, fragops.adoc (Depth Comparison, Depth Attachment Writes), framebuffer.adoc (Blending), renderpass.adoc (Render Pass Objects, Dynamic Rendering, load/store), synchronization.adoc (Image Layout Transitions), resources.adoc.
+- K55: SPIR-V interface decorations dan GLSL shader declarations sebagaimana direferensikan oleh Vulkan Docs. Shader serta soal merupakan karya baru. Fixture CPU/GLSL menunggu gate aktual, bukan klaim device execution.
+
+### Bab 13.1 A — Window system dan frame lifecycle
+
+Vulkan dapat menghitung tanpa window. Untuk menampilkan gambar ke layar, kita memakai Window System Integration (WSI), suatu keluarga extension yang menghubungkan API dengan sistem window.
+
+#### GEV13.01 — Platform surface dan capabilities
+
+*Surface* berarti permukaan. VkSurfaceKHR adalah handle abstrak bagi target presentasi yang berasal dari objek platform. Pada Win32, Wayland, atau Android, proses pembuatan berbeda. Buat instance dengan extension instance yang diperlukan, gunakan library window atau API native yang sesuai, kemudian buat surface.
+
+Surface bukan image yang dapat langsung di-render. Surface menentukan target presentasi dan menjadi input query pada physical device. VK_KHR_swapchain adalah extension device yang perlu diaktifkan untuk jalur presentasi standar.
+
+Langkah query:
+
+1. Periksa platform extension dan VK_KHR_surface pada instance.
+2. Buat surface dari window yang hidup.
+3. Periksa vkGetPhysicalDeviceSurfaceSupportKHR pada setiap queue family yang dipertimbangkan.
+4. Query capabilities, format pairs, dan present modes.
+5. Pilih physical device dan buat logical device dengan extension serta queue yang dibutuhkan.
+
+Capabilities mencakup jumlah image minimum/maksimum, extent, image usage, transform dan composite alpha. Nilai query dapat berubah ketika window berubah. Jangan menyimpan asumsi dari GPU lain.
+
+**Epistemologi.** Daftar extension menunjukkan dukungan yang dilaporkan, bukan bukti bahwa swapchain tertentu berhasil dibuat; parameter dan hasil call masih harus dicek.
+
+#### GEV13.02 — Swapchain formats, color space dan present modes
+
+*Swap chain* adalah koleksi image presentable yang dikelola melalui pertukaran akses aplikasi dengan presentation engine. Format menyatakan representasi data image, sementara colorSpace menyatakan interpretasi warna untuk presentasi. Pilih pasangan format/colorSpace yang dilaporkan surface, bukan dua nilai independen.
+
+Contoh umum, bukan jaminan: B8G8R8A8_SRGB bersama SRGB_NONLINEAR_KHR. sRGB format mengatur interpretasi dan konversi komponen RGB melalui operasi yang sesuai; color space presentasi mengatur target interpretasi tampilan. Salah satu bukan pengganti yang lain. HDR membutuhkan pasangan format/color space, platform dan output serta pipeline tone-mapping yang benar.
+
+Present mode mengatur perilaku pengajuan image kepada presentation engine:
+
+- FIFO: antrian presentasi mengikuti refresh vertikal; mode ini didukung untuk jalur swapchain standard.
+- MAILBOX: pending presentation dapat diganti oleh image baru, sehingga image yang lama mungkin tidak ditampilkan.
+- IMMEDIATE: presentasi tidak menunggu vertical blank dengan cara yang sama; tearing dapat terjadi.
+- FIFO_RELAXED: dapat mengizinkan tearing pada keadaan refresh tertentu.
+
+Pilih mode berdasarkan daftar aktual dan tujuan aplikasi. FIFO merupakan fallback yang wajar untuk presentasi konvensional, bukan janji latency rendah. Jumlah image, compositor dan timing input berpengaruh. Jangan menyimpulkan satu mode pasti menghasilkan FPS tertentu.
+
+#### GEV13.03 — Image count dan extent
+
+Jumlah minimum image ditentukan minImageCount. maxImageCount = 0 berarti tidak memiliki batas maksimum eksplisit dari field itu, bukan berarti tidak boleh membuat image. Memori dan resource lain masih membatasi.
+
+Kebijakan contoh: pilih minImageCount+1, batasi bila maxImageCount bukan nol. Setelah vkCreateSwapchainKHR, panggil vkGetSwapchainImagesKHR untuk jumlah aktual dan handles; hasil aktual dapat lebih banyak dari jumlah minimum yang diminta. Jangan menghancurkan VkImage swapchain dengan vkDestroyImage; image dimiliki swapchain. Hancurkan image view buatan aplikasi pada waktu yang benar.
+
+Extent adalah lebar dan tinggi. Bila currentExtent tidak memakai sentinel, gunakan extent yang disediakan. Bila sentinel, pilih ukuran framebuffer dalam pixel dan clamp pada min/max extent. Ukuran window logical bukan selalu ukuran framebuffer. Jika minimization menghasilkan nol, tunda creation sampai ukuran valid; jangan clamp nol menjadi image kecil lalu menganggap window pulih.
+
+<!-- python-test: gev13-swapchain-policy-model -->
+```python
+def count(lo, hi):
+    want = lo + 1
+    return min(want,hi) if hi else want
+assert count(2,0)==3
+assert count(2,2)==2
+assert count(3,4)==4
+def extent(w,h,lo,hi):
+    if w==0 or h==0:
+        return None
+    return (min(max(w,lo[0]),hi[0]),min(max(h,lo[1]),hi[1]))
+assert extent(0,720,(16,16),(1600,900)) is None
+assert extent(1920,30,(64,64),(1600,900))==(1600,64)
+```
+
+Model ini hanya kebijakan sentinel extent dan input capability sah; bukan query WSI nyata.
+
+#### GEV13.04 — Acquire synchronization
+
+*Acquire* berarti memperoleh akses. vkAcquireNextImageKHR memberikan index image yang dapat diperoleh. Success atau SUBOPTIMAL berarti image diperoleh, dengan synchronization yang harus dihormati. Timeout dan NOT_READY bukan keberhasilan. OUT_OF_DATE tidak menghasilkan image baru yang dapat digunakan jalur draw normal.
+
+Acquisition dapat signal binary semaphore atau fence yang ditentukan. Index yang dikembalikan bukan izin bagi GPU untuk langsung menulis tanpa menunggu signal yang sesuai. Gunakan acquire semaphore sebagai wait pada submit pertama yang mengakses image menurut stage scope yang tepat. Jika penggunaan pertama ialah transfer, jangan secara buta memilih COLOR_ATTACHMENT_OUTPUT.
+
+Semaphores dan fences berbeda: fence memungkinkan host menunggu penyelesaian yang disinyalkan, binary semaphore dipakai untuk sinkronisasi operasi device/WSI. Acquire semaphore harus memenuhi syarat unsignaled dan tidak memiliki operasi pending yang dilarang. Jangan reset atau recycle sambil masih digunakan.
+
+#### GEV13.05 — Submit dan present sequence
+
+Frame index adalah index resource aplikasi yang dipakai bergantian. Image index berasal dari acquire. Kedua index tidak harus sama.
+
+Alur ilustratif steady-state untuk satu graphics/present family:
+
+1. Wait fence slot frame sebelum reuse command buffer dan resource frame itu.
+2. Acquire image dengan semaphore milik slot frame.
+3. Tangani result sebelum reset fence.
+4. Record command yang menggunakan image yang diperoleh, dengan transition yang legal.
+5. Reset fence hanya bila submit yang akan signal benar-benar disiapkan.
+6. Submit dengan wait acquire, signal render-finished binary semaphore milik image, signal fence slot.
+7. Present image index dengan wait render-finished semaphore.
+8. Tangani present result; lanjutkan slot frame jika lifecycle valid.
+
+Jika command recording/submit gagal setelah reset, jangan lanjut menunggu fence yang tidak akan disignal. Tangani kegagalan melalui state machine yang jelas; device loss bukan status frame biasa.
+
+Untuk present, image harus berada di layout yang diterima, lazimnya PRESENT_SRC_KHR. Present wait semaphore mengurutkan present terhadap work sebelum signal, tetapi bukan sinyal balik bahwa present selesai pada host.
+
+#### GEV13.06 — Per-frame versus per-image semaphore reuse hazards
+
+Per-frame fence menunjukkan submit frame tersebut selesai; ia tidak membuktikan vkQueuePresentKHR selesai menggunakan wait semaphore. Present queue dapat berjalan dengan lifecycle yang berbeda dari graphics submit.
+
+Solusi sederhana dari Vulkan Guide: satu render-finished semaphore per swapchain image, bukan per slot frame. Ketika image index itu diperoleh lagi dan acquire signal ditunggu, prior presentation yang terkait telah menyelesaikan penggunaan semaphore sebelumnya. Baru gunakan semaphore per-image untuk signal submit baru. Acquired image index saja, sebelum menunggu signal, belum cukup.
+
+Misal 2 frame slots dan 3 swapchain images:
+
+- Frame 0 memperoleh image 2; signal R2 dan present menunggu R2.
+- Frame 1 memperoleh image 0; signal R0.
+- Slot frame 0 selesai; dapat reuse resource frame slot 0, tetapi jangan otomatis reuse R2.
+- Slot frame 0 memperoleh image 1; gunakan R1.
+- Setelah image 2 diperoleh lagi serta acquire synchronization selesai, R2 dapat digunakan sesuai aturan.
+
+<!-- python-test: gev13-semaphore-index-model -->
+```python
+schedule=[(0,2),(1,0),(0,1),(1,2)]
+assert [slot for slot,image in schedule]==[0,1,0,1]
+assert [image for slot,image in schedule]==[2,0,1,2]
+# Model: image 2 remains pending after first graphics fence.
+pending={2}
+frame_fence_done=True
+assert frame_fence_done and 2 in pending
+assert 1 not in pending
+# Complete reacquire wait for image 2 (abstract event, not actual Vulkan).
+pending.remove(2)
+assert 2 not in pending
+```
+
+Extension swapchain maintenance menyediakan mekanisme present fence jika tersedia/diaktifkan dengan kontrak yang tepat; pendekatan lifecycle dapat memakai itu. Tidak semua platform memilikinya.
+
+#### GEV13.07 — OUT_OF_DATE, SUBOPTIMAL, recreate dan minimized
+
+SUBOPTIMAL menandakan swapchain masih dapat digunakan untuk presentasi tetapi tidak lagi cocok optimal dengan surface. OUT_OF_DATE menandakan swapchain tidak lagi cocok dan harus diganti sebelum jalur normal berjalan. Bedakan acquire result dari present result. Pada SUBOPTIMAL dari acquire, image sudah diperoleh; selesaikan lifecycle synchronization sesuai aturan sebelum recreate.
+
+Recreation bukan hanya mengganti width/height. Query ulang capabilities dan pilih format/mode/extent. Buat swapchain baru, views, depth attachments, framebuffer bila diperlukan, per-image synchronization resources, dan ubah pipeline bila interface attachment format berubah. Dynamic viewport menghindari sebagian recreation pipeline saja.
+
+oldSwapchain dapat dipakai untuk creation replacement sesuai kontrak retirement; jangan menganggap oldSwapchain otomatis membuat resource lama aman dihancurkan. Bahkan creation baru yang gagal dapat memiliki implikasi retirement terhadap swapchain lama; selalu periksa aturan serta result.
+
+Minimized: bila framebuffer nol, tunggu event resize atau kembali ke event loop. Jangan spin tanpa kebutuhan atau memanggil create dengan 0 width/height. Surface lost dan device lost perlu jalur recovery lebih luas.
+
+<!-- python-test: gev13-acquire-result-model -->
+```python
+def acquire_action(status, extent_valid):
+    if not extent_valid:
+        return "wait-window"
+    if status=="OUT_OF_DATE":
+        return "recreate"
+    if status=="SUBOPTIMAL":
+        return "render-then-reconsider"
+    if status=="SUCCESS":
+        return "render"
+    if status in ("TIMEOUT","NOT_READY"):
+        return "retry-later"
+    return "error-recovery"
+assert acquire_action("OUT_OF_DATE",True)=="recreate"
+assert acquire_action("SUBOPTIMAL",True)=="render-then-reconsider"
+assert acquire_action("SUCCESS",False)=="wait-window"
+assert acquire_action("DEVICE_LOST",True)=="error-recovery"
+```
+
+#### GEV13.08 — Queue ownership dan surface present support
+
+Queue family adalah kelompok queue dengan kemampuan tertentu. Graphics flag tidak otomatis menyatakan support present ke surface tertentu. Gunakan vkGetPhysicalDeviceSurfaceSupportKHR. Device dapat mempunyai graphics queue family G dan presentation family P yang berbeda.
+
+Jika resource menggunakan concurrent sharing untuk G/P sesuai creation info, ownership family transfer tidak diperlukan antara family yang termasuk; synchronization akses/visibility tetap perlu. Pada exclusive sharing, ikuti aturan ownership transfer, termasuk release/acquire dan WSI-specific behavior untuk presentation. Jangan mengambil contoh satu family dan langsung menyalinnya pada konfigurasi terpisah. Queue ownership tidak sama dengan possession image hasil acquire.
+
+Host synchronization untuk pemanggilan queue juga wajib: jangan submit/present bersamaan dari thread tanpa memenuhi externally synchronized object contract. Satu queue dapat memiliki fungsi yang berbeda, tetapi family dan support harus dipilih berdasarkan data aktual.
+
+#### GEV13.09 — Frame pacing dan teardown
+
+Frame pacing berarti pengaturan jarak waktu antara frame yang ditampilkan atau diproses. FPS rata-rata 60 tidak menjamin setiap frame berjarak 16,67 ms. Untuk refresh 60 Hz ideal, interval periodik satu refresh adalah:
+
+```math
+T=1000/60\approx16.667\ \text{ms}.
+```
+
+Aplikasi dapat mempunyai CPU frame production, GPU render completion, submit, present request dan actual display yang berbeda. Timestamp GPU memberi informasi kerja device, tidak otomatis mengukur waktu pixel tampil. Present timing extension hanya bila didukung dan dipakai sesuai kontrak.
+
+Teardown yang disiplin:
+
+1. Berhenti menerima frame baru.
+2. Pastikan pekerjaan yang menggunakan swapchain, views, framebuffer, depth resources, semaphore dan command buffers telah selesai menurut aturan.
+3. Gunakan mekanisme completion yang sesuai termasuk present completion/retirement; core present tidak menyediakan fence completion langsung. Jangan menganggap fence submit cukup.
+4. Hancurkan dependents sebelum parent resource, termasuk image view yang dibuat aplikasi.
+5. Hancurkan swapchain dengan aturan pending presentation dan image usage yang terpenuhi.
+6. Hancurkan device resources/device, surface setelah swapchain tidak diperlukan, kemudian instance dan window sesuai lifecycle platform.
+
+Untuk contoh pendidikan, device idle dapat membantu mengosongkan submitted device work, tetapi lifecycle present wait semaphore dan retire swapchain membutuhkan perhatian WSI khusus. Gunakan extension present fence bila tersedia atau pendekatan retirement yang dibuktikan oleh Guide resmi, dan jangan use-after-destroy.
+
+**Landasan pengetahuan.** Semua state machine di bab ini adalah model. WSI yang benar perlu validasi pada window, surface, physical device, driver dan platform aktual. Tidak ada eksekusi WSI dalam naskah ini.
+
+
+#### Latihan (45 soal)
+
+1. Apa WSI?
+2. Surface dapat langsung di-render?
+3. Apakah semua graphics family mendukung present?
+4. API query support surface?
+5. Capabilities dapat berubah?
+6. Format vs colorSpace?
+7. FIFO atau MAILBOX tanpa query?
+8. Apa potensi MAILBOX?
+9. Apa risiko IMMEDIATE?
+10. HDR hanya memilih format 10 bit?
+11. min 2 max 0, kebijakan min+1?
+12. min 2 max 2?
+13. Jumlah actual selalu sama dengan request?
+14. Window 0×0?
+15. Sentinel extent: request 2000×800 max1600×900?
+16. Siapa punya swapchain image?
+17. Acquire index berarti langsung boleh GPU menulis?
+18. TIMEOUT punya image siap?
+19. SUBOPTIMAL dari acquire punya image?
+20. Acquire semaphore biasanya binary atau timeline?
+21. Frame index harus sama image index?
+22. Kapan reset fence frame?
+23. OUT_OF_DATE sebelum reset: mengapa penting?
+24. Layout umum untuk present?
+25. Present wait semaphore menunggu apa?
+26. Frame fence membuktikan present selesai?
+27. 3 image 2 slot: berapa semafor render-finished per-image?
+28. Kapan boleh reuse per-image semafor?
+29. Acquire index saja cukup?
+30. Present maintenance extension selalu ada?
+31. Apa OUT_OF_DATE?
+32. Apa SUBOPTIMAL?
+33. Apakah recreate hanya width/height?
+34. oldSwapchain otomatis destroy aman?
+35. Minimized spin-loop bagus?
+36. Concurrent sharing menghapus synchronization?
+37. Exclusive family berbeda perlu apa?
+38. Present support sama dengan queue graphics flag?
+39. Thread submit satu VkQueue perlu apa?
+40. 60 Hz ideal interval?
+41. FPS rata-rata memberi semua frame duration sama?
+42. GPU timestamp mengukur photon?
+43. Apakah actual present timing tersedia universal?
+44. Teardown langkah awal?
+45. Surface dihancurkan sebelum swapchain?
+
+#### Evaluasi (10 soal)
+
+1. Surface min3 max0, viewport 1920×1080, max extent1600×900 sentinel: pilih count dan extent.
+2. FIFO tersedia, MAILBOX tidak. Pilihan?
+3. 2 slot, 4 images, acquire urutan 3,1,0,3. Tulis indeks render-finished.
+4. Acquire OUT_OF_DATE setelah wait fence dan sebelum reset: tindakan?
+5. Acquire SUBOPTIMAL: boleh abaikan image dan semaphore begitu saja?
+6. Submit fence selesai tetapi present pending; reuse semaphore frame?
+7. Graphics family A, present family B. Dua pilihan sharing?
+8. Extent nol dan format lama mungkin berubah. Langkah?
+9. Frame time 10,10,30 ms: rata-rata FPS dari total?
+10. Apa hasil yang dibuktikan CPU fixture?
+
+#### Kunci latihan
+
+1. Window System Integration.
+2. Tidak.
+3. Tidak.
+4. vkGetPhysicalDeviceSurfaceSupportKHR.
+5. Ya.
+6. Representasi image dan interpretasi presentasi.
+7. FIFO fallback standar; mode lain perlu query.
+8. Pending image dapat diganti.
+9. Tearing.
+10. Tidak, pasangan color space dan pipeline/display harus cocok.
+11. 3.
+12. 2.
+13. Tidak.
+14. Tunda recreation.
+15. 1600×800 bila min tidak mengubah.
+16. Swapchain.
+17. Tidak, tunggu acquire synchronization.
+18. Tidak.
+19. Ya.
+20. Binary.
+21. Tidak.
+22. Setelah acquire/result valid dan submit disiapkan.
+23. Mencegah fence reset tanpa submit signal.
+24. PRESENT_SRC_KHR.
+25. Signal work yang mendahului present.
+26. Tidak.
+27. 3.
+28. Setelah acquire image sama dan menunggu acquire signal sesuai kontrak.
+29. Tidak.
+30. Tidak.
+31. Swapchain tak lagi kompatibel.
+32. Masih dapat dipakai, kondisi tidak optimal.
+33. Tidak.
+34. Tidak.
+35. Tidak; tunggu event atau proses event loop.
+36. Tidak.
+37. Ownership transfer sesuai aturan dan synchronization.
+38. Tidak.
+39. Penuhi external host synchronization.
+40. Sekitar 16,667 ms.
+41. Tidak.
+42. Tidak.
+43. Tidak.
+44. Hentikan submission/frame baru.
+45. Tidak, penuhi dependency/lifetime.
+
+#### Kunci evaluasi
+
+1. 4 image minimum request, 1600×900.
+2. FIFO; tidak memaksa unsupported mode.
+3. 3,1,0,3; slot frame 0,1,0,1 bukan resource present index.
+4. Jangan reset; recreate setelah memenuhi retirement/lifetime.
+5. Tidak; tangani lifecycle image yang sudah diperoleh, rend atau release sesuai kontrak, lalu recreate.
+6. Tidak untuk semaphore render-finished yang masih mungkin dipakai present.
+7. Concurrent sesuai family list + sync; exclusive dengan ownership transfer + sync.
+8. Tunggu extent valid, query ulang capabilities/format, recreate resource sesuai perubahan.
+9. 3 frame/0,05 s=60 FPS, tetapi pacing tidak rata.
+10. Kebijakan dan contoh state transition saja; bukan Vulkan WSI runtime atau latency.
+
+#### Kredit dan batas sumber
+
+- K54: [Vulkan Docs v1.4.372 pinned](https://github.com/KhronosGroup/Vulkan-Docs/tree/52a587d618bb7be59f3ed023843ac813c65c2247/chapters), VK_KHR_surface/wsi.adoc (WSI Platform, WSI Surface, Querying for WSI Support, capabilities, vkCreateSwapchainKHR, vkAcquireNextImageKHR, vkQueuePresentKHR), synchronization.adoc (Fences, Semaphores, Queue Family Ownership Transfer), resources.adoc dan devsandqueues.adoc.
+- K55 Guide: [Swapchain Semaphore Reuse](https://docs.vulkan.org/guide/latest/swapchain_semaphore_reuse.html), problem dan solution, khususnya per-image reuse setelah acquire wait. Panduan bergerak dan extension harus diverifikasi pada device target.
+- Semua model dan pertanyaan asli; tidak ada window, device, present, GPU timestamp atau frame-pacing nyata dalam naskah.
+
+### Bab 14.1 A — Compute, pengukuran GPU dan diagnosis engineering
+
+Compute shader memungkinkan program paralel tanpa harus menghasilkan triangle atau fragment. Vulkan tetap memakai kontrak resource, execution dan memory synchronization. Jangan menganggap GPU sebagai CPU yang sekadar memiliki lebih banyak thread.
+
+#### GEV14.01 — Compute pipeline dan workgroup sizes
+
+*Compute* berasal dari Latin computare, menghitung. Compute pipeline terdiri dari compute stage dan pipeline layout yang mendefinisikan interface resource.
+
+Workgroup adalah kelompok invocation yang dapat menggunakan shared workgroup storage dan synchronization yang sesuai. Jumlah local invocations ditentukan shader atau specialization, sementara dispatch menentukan jumlah grup. Ukuran lokal perlu memenuhi maxComputeWorkGroupSize pada tiap dimensi dan maxComputeWorkGroupInvocations. Banyaknya grup memenuhi maxComputeWorkGroupCount.
+
+Contoh satu dimensi: N=130, workgroup lokal 64, jumlah grup adalah ceiling 130/64 = 3. Total 192 invocation; 62 harus melewati kerja di luar domain. Untuk N=0, kebijakan sederhana tidak dispatch. Untuk bilangan mesin besar, hindari rumus N+group-1 jika bisa overflow; gunakan quotient dan remainder.
+
+```math
+G=\left\lfloor\frac{N}{L}\right\rfloor+
+\begin{cases}1,&N\bmod L\ne 0,\\0,&N\bmod L=0.\end{cases}
+```
+
+<!-- python-test: gev14-dispatch-count -->
+```python
+def groups(n,l):
+    assert n>=0 and l>0
+    return n//l + int(n%l!=0)
+assert groups(130,64)==3
+assert groups(128,64)==2
+assert groups(0,64)==0
+for n in range(513):
+    g=groups(n,64)
+    assert g*64>=n and (g==0 or (g-1)*64<n)
+```
+
+Ukuran workgroup faktor performance yang tergantung target. Occupancy, register pressure, shared memory dan divergensi berpengaruh; tidak ada ukuran universal terbaik. Query limit, verifikasi hasil, ukur variasi.
+
+#### GEV14.02 — Storage buffer, SSBO dan layout
+
+SSBO adalah shader storage buffer object dalam bahasa GLSL. Vulkan menggunakan storage buffer descriptor untuk akses data shader; data dan descriptor berbeda. Buffer perlu usage flag STORAGE_BUFFER dan allocation/binding yang sah. Descriptor offset/range serta alignment harus memenuhi limits.
+
+Contoh shader GLSL berikut menambah 3 ke setiap uint 32-bit. Kontrak data: descriptor set 0 binding 0 menunjuk N uint yang hidup dan writable, push constant n sesuai jumlah elemen. Aritmetika unsigned modular adalah perilaku yang disengaja.
+
+<!-- glsl-comp-test: gev14-bounded-buffer-add -->
+```glsl
+#version 450
+layout(local_size_x=64) in;
+layout(set=0,binding=0,std430) buffer Data {
+    uint values[];
+} data_block;
+layout(push_constant) uniform Count {
+    uint n;
+} params;
+void main() {
+    uint i=gl_GlobalInvocationID.x;
+    if (i >= params.n) return;
+    data_block.values[i] += 3u;
+}
+```
+
+Shader ini dapat dikompilasi tanpa host Vulkan, tetapi hasil device belum diuji. Descriptor bound range harus mencakup setiap elemen yang sah. n tidak boleh lebih besar dari kapasitas yang sebenarnya.
+
+Layout menentukan offset dan stride byte. Vulkan mendefinisikan alignment constraints, dipengaruhi resource interface dan feature aktif. std430 lazim untuk storage buffer. Array uint 32-bit memiliki stride 4 byte pada contoh. Array vec3 float pada std430 memakai alignment 16 byte dan stride 16, meskipun tiga float memuat 12 byte konten. Jangan menyimpulkan semua vec3 selalu diikuti padding 4 di semua jenis struct/fitur.
+
+Host harus menyesuaikan layout eksplisit, bukan hanya mengandalkan sizeof dari C++. Refleksi SPIR-V dapat menunjukkan Offset, ArrayStride, MatrixStride dan dekorasi lain yang diperlukan.
+
+<!-- python-test: gev14-storage-layout-model -->
+```python
+def round_up(v,a):
+    assert a>0
+    return ((v+a-1)//a)*a
+assert round_up(12,16)==16
+assert [i*16 for i in range(3)]==[0,16,32]
+assert [i*4 for i in range(3)]==[0,4,8]
+```
+
+Model layout untuk dua array sederhana, bukan implementasi seluruh aturan GLSL/Vulkan.
+
+#### GEV14.03 — Dispatch bounds dan barriers
+
+Batas domain adalah kontrak: invocation global id harus berada di range data yang valid. Dalam dispatch 130 data dengan 3×64 invocation, shader tadi memeriksa i>=n dan return. Tidak ada akses untuk 62 invocation tambahan.
+
+Workgroup barrier hanya menyinkronkan invocation dalam grup menurut scope dan memory semantics yang sesuai. Bila shader memakai barrier, seluruh invocation yang disyaratkan harus mencapai barrier secara seragam sesuai aturan; early return sebelum barrier dalam sebagian invocation dapat menjadi salah. Untuk algoritme dengan shared memory, invocation di luar N dapat tetap berpartisipasi dengan kontribusi netral lalu hanya menyimpan hasil untuk index yang sah.
+
+Tidak ada global barrier lintas workgroup arbitrer di tengah satu dispatch yang dapat menggantikan dependency Vulkan. Untuk dua pass compute, buat dua dispatch dan sisipkan dependency yang sesuai.
+
+Contoh source COMPUTE_SHADER / SHADER_STORAGE_WRITE dan destination COMPUTE_SHADER / SHADER_STORAGE_READ untuk pass kedua membaca buffer hasil pass pertama. Jika pass kedua menulis pula, destination scope juga mencakup write yang relevan. Jika output menjadi vertex buffer, destination stage/access harus menyatakan jenis penggunaan vertex input yang sebenarnya.
+
+<!-- python-test: gev14-compute-oracle -->
+```python
+def dispatch_model(data,g,l):
+    n=len(data)
+    out=list(data)
+    for i in range(g*l):
+        if i<n:
+            out[i]=(out[i]+3)%(2**32)
+    return out
+assert dispatch_model([1,5,2**32-1],1,64)==[4,8,2]
+data=list(range(130))
+assert dispatch_model(data,3,64)==[v+3 for v in data]
+assert dispatch_model([],0,64)==[]
+```
+
+Oracle menjalankan model sequential. Ia tidak memeriksa memory visibility atau concurrency GPU.
+
+#### GEV14.04 — Transfer dan readback
+
+GPU memory mungkin device-local dan tidak host-visible. Untuk upload ke device-local buffer kita dapat menulis staging buffer host-visible, flush mapped noncoherent range bila perlu, copy ke device resource, kemudian dependency transfer write ke shader/vertex read. Jika memory host-coherent, cache management flush/invalidate eksplisit tidak diperlukan untuk coherency, tetapi synchronization tetap wajib.
+
+Readback sebaliknya:
+
+1. Dispatch menghasilkan storage write.
+2. Dependency source compute shader/storage write ke transfer read.
+3. Copy buffer ke readback buffer dengan usage TRANSFER_DST dan host-visible memory.
+4. Pastikan transfer write tersedia untuk host read melalui memory dependency yang tepat dan tunggu completion pada host.
+5. Jika memory noncoherent, invalidate range yang benar sebelum membaca.
+6. Bandingkan hasil dengan oracle CPU, kemudian reuse resource hanya setelah lifecycle selesai.
+
+Range flush/invalidate harus mengikuti aturan nonCoherentAtomSize serta boundaries allocation. Contoh atom 64: wilayah [70,100) dalam allocation yang cukup panjang diperluas menjadi [64,128) untuk model cache management. Pastikan range mapping dan bytes yang berbagi atom aman terhadap akses lain. VK_WHOLE_SIZE dan akhir allocation mempunyai aturan khusus.
+
+Readback dapat mengganggu benchmark asynchronous; jangan memasukkan wait/transfer ke "kernel only" tanpa menyatakannya. Unified memory atau integrated GPU pun tidak membebaskan aplikasi dari kontrak synchronization.
+
+#### GEV14.05 — GPU versus CPU timing dan timestamp query
+
+Timestamp adalah nilai counter perangkat yang menandai kejadian eksekusi. Vulkan timestamp query disimpan pada query pool, bukan angka langsung saat command direkam. Query family timestampValidBits harus bukan nol, timestampPeriod menyatakan nanosecond per tick. Gunakan stage yang sesuai dan baca result ketika tersedia; query harus direset sesuai lifecycle sebelum reuse.
+
+Misal ticks awal 1000 dan akhir 1600, periode 2,5 ns. Selisih 600 tick memberi 1500 ns = 1,5 µs. Jika valid bits 8, awal 250 dan akhir 6, model satu wrap menghasilkan delta 12:
+
+```math
+d=(6-250)\bmod 2^8=12.
+```
+
+Asumsi penting: interval lebih pendek daripada satu periode wrap, timestamp berasal dari domain yang cocok, dan stage/location measurement sesuai kontrak. Jangan menganggap timestamp dari dua queue atau clock CPU langsung sebanding tanpa mekanisme dan data korelasi.
+
+<!-- python-test: gev14-timestamp-model -->
+```python
+from fractions import Fraction
+def delta(start,end,bits):
+    assert bits>0
+    return (end-start)%(1<<bits)
+assert delta(250,6,8)==12
+assert delta(1000,1600,32)*Fraction(5,2)==1500
+assert delta(0,0,8)==0
+```
+
+CPU wall clock dapat mengukur record/submit/wait tetapi bukan identik dengan GPU execution. GPU timestamp dapat mengukur interval stage yang dipilih, bukan keseluruhan display latency. Availability flag atau hasil vkGetQueryPoolResults diperlukan agar angka yang belum tersedia tidak dianggap durasi nol. Timestamp query tidak memakai begin/end query seperti tipe query lain.
+
+#### GEV14.06 — Validation layer dan debug labels
+
+*Validation* adalah pemeriksaan terhadap aturan. Jika tersedia, VK_LAYER_KHRONOS_validation dapat diaktifkan dalam instance. Extension VK_EXT_debug_utils memberi debug messenger, labels dan object names. Gunakan objek bernama, misalnya Compute.Sum.StorageA dan Frame3.CopyReadback, sehingga diagnostic dapat dihubungkan dengan lifecycle tertentu.
+
+Khronos Vulkan Spec menyatakan Valid Usage dan identitas VUID. Saat menerima laporan, simpan VUID, object handles/names, command order dan detail kondisi. Cari VUID pada versi spec yang tepat. Jangan mematikan warning agar aplikasi tampak bersih.
+
+Synchronization validation dapat membantu menemukan hazard; GPU-assisted validation dapat menemukan subset akses shader dan descriptor yang tidak terlihat dari host saja. Masing-masing membutuhkan konfigurasi dan dukungan yang sesuai. Layer overhead dan instrumentation dapat memengaruhi performa, jadi pisahkan correctness run dari benchmark run.
+
+Tidak ada VkInstance layer execution di sini. Source validation dan fixture compile bukan pengganti runtime validation.
+
+#### GEV14.07 — Shader reflection dan SPIR-V validation
+
+*Reflection* berarti memperoleh informasi struktur dari suatu artefak. Pada SPIR-V, informasi seperti entry point, execution mode, descriptor set/binding, storage class, location, offsets dan stride membantu menyesuaikan host interface.
+
+Alur tool ilustratif:
+
+```text
+glslangValidator -V --target-env vulkan1.3 -S comp add.comp -o add.spv
+spirv-val --target-env vulkan1.3 add.spv
+spirv-dis add.spv -o add.spvasm
+```
+
+Versi tool dan target environment harus cocok dengan Vulkan/SPIR-V feature target. Perintah manual ini tidak diklaim dijalankan di luar fixture CI yang sebenarnya. Validation SPIR-V dapat memeriksa struktur/instruksi dan aturan environment yang diterapkan validator. Ia tidak membuktikan host descriptor binding benar atau shader menghasilkan output yang benar.
+
+Reflection membantu membangun/check interface, bukan menebak intent. Dekorasi DescriptorSet 0 Binding 0 harus dipetakan ke descriptor set layout binding 0; shader storage class dan type menentukan descriptor interface yang diperlukan. Push constant range juga harus mencakup member yang digunakan pada stage terkait. Untuk specialization constants, periksa nilai yang dipilih saat pipeline dibuat.
+
+Gunakan build deterministik: simpan source shader, tool version, flags, SPIR-V hash dan reflection output. Jika hot reload mengubah interface, buat pipeline/layout yang cocok dan retire resource lama secara aman.
+
+#### GEV14.08 — Device loss, recovery dan capability query
+
+VK_ERROR_DEVICE_LOST menunjukkan logical device telah menjadi lost. Pending/future work dapat gagal dan data resource mungkin tidak dapat dipercaya. Jangan hanya mengulang vkQueueSubmit pada device yang sama dan menganggapnya pulih.
+
+Tindakan engineering:
+
+1. Hentikan submission baru dan tandai state device lost.
+2. Simpan diagnosis yang tersedia; device fault extension hanya bila didukung.
+3. Kelola cleanup handle sesuai aturan lost-device dan hentikan thread yang mengaksesnya.
+4. Bila memungkinkan, buat logical device baru setelah query physical device dan capability diperlukan.
+5. Recreate resource dari source CPU atau aset persisten yang dapat dipercaya.
+6. Jika physical device juga tidak tersedia, fallback atau laporkan kegagalan secara jujur.
+
+Recovery bukan jaminan. Pisahkan device error, host/device out-of-memory, surface loss, dan swapchain out-of-date. Masing-masing mempunyai kebijakan yang berbeda.
+
+Capability query adalah bagian desain, bukan hanya logging. Query physical device features, properties/limits, extension availability, queue families, format properties, memory types dan surface capabilities bila diperlukan. API version saja tidak memastikan semua optional features aktif. Saat create logical device, enable hanya feature yang didukung dan dibutuhkan. Jika shader menggunakan fitur yang tidak didukung, pilih shader fallback atau tolak workload dengan pesan tepat.
+
+<!-- python-test: gev14-capability-policy -->
+```python
+def select_compute(features,limits,local):
+    if not features.get("compute_queue"):
+        return "unsupported"
+    if local>limits["size_x"] or local>limits["invocations"]:
+        return "smaller-workgroup"
+    return "candidate"
+assert select_compute({"compute_queue":True},
+                      {"size_x":128,"invocations":64},128)=="smaller-workgroup"
+assert select_compute({"compute_queue":False},
+                      {"size_x":64,"invocations":64},32)=="unsupported"
+assert select_compute({"compute_queue":True},
+                      {"size_x":64,"invocations":64},64)=="candidate"
+```
+
+Policy model tidak memanggil Vulkan dan tidak menentukan optimal occupancy.
+
+#### GEV14.09 — Reproducible captures, benchmark dan diagnostics
+
+*Capture* adalah rekaman pekerjaan graphics/compute yang dapat diinspeksi. Capture tool dapat membantu melihat command, state, resource dan hasil intermediate, tetapi replay mungkin dibatasi driver, extension dan alat. Capture juga berpotensi memuat aset atau data privat aplikasi; simpan scope minimal dan bagikan hanya bila berwenang.
+
+Prosedur reproduksi:
+
+- Catat commit aplikasi, shader hash, asset set, build flags dan driver/device/OS.
+- Catat Vulkan API version dan enabled features/extensions, resolution, workload dan seed.
+- Pisahkan run validation, capture dan benchmark.
+- Rekam command order yang relevan, timing scope, expected outcome, shader/CPU oracle dan actual outcome.
+- Untuk bug, kurangi reproducer sambil mempertahankan gejala. Simpan VUID atau hasil mismatch yang konkret.
+- Untuk performance, rekam sampel mentah, warmup, repetitions, percentile definition dan kondisi daya/clock jika tersedia. Jangan memilih subset terbaik secara diam-diam.
+
+Contoh angka sintetis: CPU submit call 12 µs, interval timestamp GPU 80 µs, wait readback end-to-end 140 µs. Ketiga angka menjawab pertanyaan berbeda dan tidak bisa dijumlahkan tanpa mengetahui overlap. Workload shader N=130, data uint, expected output CPU adalah x+3 modulo 2^32. Bandingkan semua nilai, bukan hanya satu checksum yang rawan collision.
+
+Jika capture menunjukkan resource state tidak cocok, kembali ke kontrak buffer usage/layout, descriptor interface, stage/access masks dan ownership. Jika shader output salah meskipun validation bersih, periksa domain, arithmetic, dispatch, layout dan oracle. Performance diagnosis dilakukan setelah correctness.
+
+**Landasan pengetahuan.** GPU debugging memerlukan kombinasi spesifikasi, reproducible execution, instrumentation dan oracle. Model Python dan SPIR-V compilation dalam naskah ini hanyalah titik awal. Tidak ada pengukuran GPU atau driver, capture, readback, device loss injection, atau validation layer run yang diklaim selesai.
+
+
+#### Latihan (45 soal)
+
+1. Compute pipeline memiliki stage apa?
+2. N130 L64 berapa grup?
+3. Total invocation?
+4. Berapa invocation luar domain?
+5. N0 kebijakan model?
+6. SSBO berarti apa?
+7. Storage descriptor menunjuk apa?
+8. std430 uint array stride?
+9. std430 vec3 float array stride?
+10. Apakah semua vec3 dalam struct memiliki padding identik?
+11. Kenapa guard i<n?
+12. Apakah barrier grup menjangkau semua grup?
+13. Return sebelum barrier divergent aman?
+14. Compute write → compute read: access?
+15. Apa stage tersebut?
+16. Apa staging buffer?
+17. Host-visible noncoherent sebelum GPU membaca data host?
+18. Setelah GPU write ke readback noncoherent?
+19. Atom64 range [70,100) model?
+20. Coherent memory menghapus wait?
+21. timestampValidBits=0 artinya?
+22. Period 2 ns, delta 200 tick?
+23. 8 bit start 254 end2 delta?
+24. Query result belum tersedia berarti zero time?
+25. Apakah GPU timestamp merupakan waktu layar tampil?
+26. Apa VUID?
+27. Apa manfaat object names?
+28. Validation layer bebas semua bug?
+29. Apa synchronization validation?
+30. Benchmark layer enabled selalu setara release?
+31. Apa reflection?
+32. Apa spirv-val?
+33. Apa spirv-dis?
+34. SPIR-V sah menjamin descriptor host cocok?
+35. Apa dekorasi binding?
+36. Device lost: dapat reset logical device sama?
+37. Apakah physical device selalu masih hidup?
+38. Recovery perlu source resource dari mana?
+39. Version terbaru menjamin feature optional?
+40. Workgroup limit 64, request128?
+41. Apa capture?
+42. Kenapa capture bisa sensitif?
+43. Mengapa catat shader hash?
+44. Kernel 80 µs, wait end-to-end 140 µs boleh otomatis dijumlah?
+45. Validation bersih tetapi hasil salah. Langkah?
+
+#### Evaluasi (10 soal)
+
+1. N1000 L128, grup, total dan ekstra?
+2. Shader n=130 tetapi range storage hanya 128 uint. Guard cukup?
+3. Shared reduction dengan N70 L64, invocation ekstra return sebelum barrier. Perbaiki.
+4. Pass compute menghasilkan data vertex, scope contoh?
+5. Readback noncoherent tanpa invalidate. Mengapa salah?
+6. 12-bit timestamp start 4090 end 14, period 4 ns. Delta?
+7. VUID melapor lifetime; reproduksi?
+8. Shader reflection mengubah vec3 array stride12 ke16. Apa risiko host?
+9. Device lost dan queue submit menampilkan error terus. Strategi?
+10. Bukti CPU oracle dan compilation shader lulus. Boleh mengiklankan GPU kernel performance?
+
+#### Kunci latihan
+
+1. Compute shader stage dan pipeline layout.
+2. 3.
+3. 192.
+4. 62.
+5. Tidak dispatch.
+6. Shader storage buffer object.
+7. Buffer dan range sesuai kontrak.
+8. 4 byte untuk uint32 contoh.
+9. 16 byte.
+10. Tidak.
+11. Mencegah akses invocation ekstra.
+12. Tidak.
+13. Tidak otomatis; penuhi uniform participation.
+14. SHADER_STORAGE_WRITE → SHADER_STORAGE_READ.
+15. COMPUTE_SHADER pada keduanya.
+16. Buffer perantara transfer.
+17. Flush range sesuai aturan dan synchronization.
+18. Dependency host read, wait, invalidate.
+19. [64,128).
+20. Tidak.
+21. Queue family tidak mendukung timestamp.
+22. 400 ns.
+23. 4 tick, jika kurang dari satu wrap.
+24. Tidak.
+25. Tidak.
+26. Identitas aturan Valid Usage.
+27. Mengaitkan pesan diagnostic ke resource/lifecycle.
+28. Tidak.
+29. Pemeriksaan hazard yang didukung layer.
+30. Tidak.
+31. Inspeksi struktur/interface artefak shader.
+32. Validator SPIR-V dengan target environment.
+33. Mendisassembly SPIR-V.
+34. Tidak.
+35. Identifikasi binding resource dalam set.
+36. Tidak.
+37. Tidak.
+38. Aset/state CPU atau persisten yang tepercaya.
+39. Tidak.
+40. Pilih ukuran yang memenuhi limit atau tolak.
+41. Rekaman kerja untuk analisis.
+42. Dapat memuat aset dan state/resource privat.
+43. Menghubungkan bukti ke artefak tepat.
+44. Tidak, scope dan overlap dapat berbeda.
+45. Periksa oracle, data, layout, dispatch, arithmetic dan synchronization.
+
+#### Kunci evaluasi
+
+1. 8 grup, 1024 invocation, ekstra24.
+2. Tidak. Kontrak host harus menyediakan minimal130 elemen valid atau n dibatasi.
+3. Semua invocation yang diwajibkan mencapai barrier, kontribusi neutral untuk i>=N, store hasil sesuai guard.
+4. COMPUTE_SHADER/SHADER_STORAGE_WRITE ke vertex attribute input/vertex attribute read sesuai stage/access penggunaan nyata.
+5. Host belum dijamin melihat data terbaru walau completion ada; penuhi dependency dan cache management.
+6. 20 tick, 80 ns, dengan asumsi satu wrap maksimum.
+7. Simpan command order, names/handles, spec version, result dan completion evidence; kurangi kasus.
+8. Data misaligned/offset salah; ubah packing dan verifikasi metadata plus output.
+9. Hentikan submit, simpan diagnostics, cleanup sesuai kontrak, recreate device/resource jika physical device masih tersedia.
+10. Tidak; perlu actual device execution, readback oracle, timestamp/measurement scope dan kondisi.
+
+#### Kredit dan batas sumber
+
+- K54: [Vulkan Docs v1.4.372 pinned](https://github.com/KhronosGroup/Vulkan-Docs/tree/52a587d618bb7be59f3ed023843ac813c65c2247/chapters), pipelines.adoc (Compute Pipelines), dispatch.adoc (vkCmdDispatch), interfaces.adoc (Offset and Stride Assignment), synchronization.adoc (Memory Dependencies, Global Memory Barriers), memory.adoc (Host Access to Device Memory Objects), queries.adoc (Query Operation, Timestamp Queries), devsandqueues.adoc (Lost Device, Queue Family Properties), resources.adoc.
+- K55: [Shader Memory Layout](https://docs.vulkan.org/guide/latest/shader_memory_layout.html), [Vulkan Validation Overview](https://docs.vulkan.org/guide/latest/validation_overview.html), [SPIRV-Tools](https://github.com/KhronosGroup/SPIRV-Tools) official tools and validation. Source tools evolve; pin actual version in run record.
+- Latihan, shader dan model original; tidak ada klaim GPU execution atau capture. CI compile/validation hanya jika gate dilaporkan lulus.
+
+### Bab 15.1 A — Proyek akhir: Vulkan compute ke buffer dan kembali ke CPU
+
+Pada proyek ini kita menguji rantai nyata Vulkan yang lengkap tetapi kecil: discovery, logical device, buffer, memory, descriptor, shader SPIR-V, pipeline, command buffer, submit, synchronization, readback dan cleanup.
+
+Harness CI menargetkan implementasi **software Vulkan** yang melaporkan perangkat CPU (Lavapipe dari Mesa), jika paket tersedia. Ini bukan uji GPU fisik, WSI, renderer fotorealistik, Ray Tracing extension, atau Vulkan CTS. Kita menjaga klaim sesuai hasil aktual.
+
+#### GEV15.01 — Kontrak workload dan oracle
+
+Gunakan array 257 integer unsigned 32-bit. Input index $i$ ialah nilai $i$, hasil perangkat harus
+
+```math
+y_i=3i+7,\qquad 0\le i<257.
+```
+
+Karena $i\le256$, hasil maksimum 775, tidak melampaui representasi uint 32 bit.
+
+Dengan workgroup size 64, jumlah group adalah
+
+```math
+\left\lceil\frac{257}{64}\right\rceil=5.
+```
+
+Ada 320 invocation sehingga 63 di luar domain. Shader memeriksa index terhadap length buffer. Tidak ada pembacaan/penulisan pada invocation di luar domain.
+
+Sumber oracle terpisah adalah perhitungan host $3i+7$; kita memeriksa semua 257 hasil, bukan hanya pixel atau nilai pertama.
+
+#### GEV15.02 — Shader dan interface storage buffer
+
+Shader GLSL berikut menggunakan binding 0, set 0 dan std430 storage. Runtime array `value[]` mempunyai jumlah elemen yang berasal dari descriptor range.
+
+Marker shader menjalankan glslangValidator ke SPIR-V dan spirv-val pada target Vulkan 1.0. Satu modul dipakai juga oleh host C++ proyek.
+
+<!-- glsl-comp-test: gev-capstone-storage -->
+```glsl
+#version 450
+layout(local_size_x=64, local_size_y=1, local_size_z=1) in;
+layout(set=0, binding=0, std430) buffer Data {
+    uint value[];
+} data_buf;
+void main() {
+    uint i=gl_GlobalInvocationID.x;
+    if (i < uint(data_buf.value.length()))
+        data_buf.value[i]=data_buf.value[i]*3u+7u;
+}
+```
+
+Setiap invocation menulis slot sendiri, dan tidak membaca slot lain. Tidak diperlukan workgroup barrier untuk operasi ini. Interaksi perangkat ke host tetap membutuhkan dependency dan penyelesaian queue.
+
+Shader source bukan executable CPU. Biner SPIR-V yang divalidasi masih memerlukan shader/device capability, pipeline, dan valid usage saat dijalankan.
+
+#### GEV15.03 — Host program, memory dan sinkronisasi
+
+Program berikut meminta core Vulkan 1.0 dan memilih perangkat CPU dengan compute queue. Ia menuntut validation layer dan debug utils agar diagnostic error dapat dihitung. Memory dipilih dengan flag HOST_VISIBLE|HOST_COHERENT; jika tidak tersedia, fixture gagal dan tidak menebak jalur noncoherent.
+
+Kita mengisi buffer melalui mapping, kemudian submit command. Tulis host yang selesai sebelum submit memperoleh dependency host→device yang dijamin submission. Shader kemudian menulis buffer. Barrier dari COMPUTE_SHADER/SHADER_WRITE menuju HOST/HOST_READ membuat hasil tersedia/visible sesuai aturan. Fence membuktikan penyelesaian submit sebelum host membaca. Coherent memory tidak memerlukan invalidate untuk cache host, tetapi bukan pengganti penyelesaian atau dependency.
+
+Program menjaga resource hidup sepanjang seluruh command dan menghancurkannya dalam urutan aman. Jika device creation atau call gagal, fixture melaporkan failure.
+
+<!-- vulkan-compute-test: gev-capstone-storage -->
+```cpp
+#include <vulkan/vulkan.h>
+#include <atomic>
+#include <cassert>
+#include <cstdint>
+#include <cstring>
+#include <fstream>
+#include <iostream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+namespace {
+std::atomic<int> validation_errors{0};
+VKAPI_ATTR VkBool32 VKAPI_CALL debug_report(
+    VkDebugUtilsMessageSeverityFlagBitsEXT severity,
+    VkDebugUtilsMessageTypeFlagsEXT,
+    const VkDebugUtilsMessengerCallbackDataEXT* data,
+    void*) {
+    if (severity & VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT) {
+        ++validation_errors;
+        std::cerr << "Validation error: " << data->pMessage << '\n';
+    }
+    return VK_FALSE;
+}
+void check(VkResult result, const char* what) {
+    if (result != VK_SUCCESS)
+        throw std::runtime_error(std::string(what)+" VkResult="+
+                                 std::to_string(static_cast<int>(result)));
+}
+void require(bool condition,const char* msg) {
+    if (!condition) throw std::runtime_error(msg);
+}
+template<class T>
+T init(VkStructureType type) {
+    T x{};
+    x.sType=type;
+    return x;
+}
+struct State {
+    VkInstance instance{};
+    VkDebugUtilsMessengerEXT messenger{};
+    PFN_vkDestroyDebugUtilsMessengerEXT destroy_debug{};
+    VkDevice device{};
+    VkBuffer buffer{};
+    VkDeviceMemory memory{};
+    VkDescriptorSetLayout set_layout{};
+    VkDescriptorPool pool{};
+    VkPipelineLayout layout{};
+    VkShaderModule shader{};
+    VkPipeline pipeline{};
+    VkCommandPool commands{};
+    VkFence fence{};
+    void* mapped{};
+    ~State() {
+        if (device) {
+            (void)vkDeviceWaitIdle(device);
+            if (mapped) vkUnmapMemory(device,memory);
+            if (fence) vkDestroyFence(device,fence,nullptr);
+            if (commands) vkDestroyCommandPool(device,commands,nullptr);
+            if (pipeline) vkDestroyPipeline(device,pipeline,nullptr);
+            if (shader) vkDestroyShaderModule(device,shader,nullptr);
+            if (pool) vkDestroyDescriptorPool(device,pool,nullptr);
+            if (layout) vkDestroyPipelineLayout(device,layout,nullptr);
+            if (set_layout) vkDestroyDescriptorSetLayout(device,set_layout,nullptr);
+            if (buffer) vkDestroyBuffer(device,buffer,nullptr);
+            if (memory) vkFreeMemory(device,memory,nullptr);
+            vkDestroyDevice(device,nullptr);
+        }
+        if (messenger && destroy_debug) destroy_debug(instance,messenger,nullptr);
+        if (instance) vkDestroyInstance(instance,nullptr);
+    }
+};
+std::vector<std::uint32_t> read_spv(const char* path) {
+    std::ifstream in(path,std::ios::binary|std::ios::ate);
+    require(static_cast<bool>(in),"open SPIR-V");
+    const std::streamoff size=in.tellg();
+    require(size>0 && size%4==0 && size<10000000,"SPIR-V size");
+    std::vector<std::uint32_t> x(static_cast<std::size_t>(size)/4);
+    in.seekg(0);
+    in.read(reinterpret_cast<char*>(x.data()),static_cast<std::streamsize>(size));
+    require(static_cast<bool>(in) && x[0]==0x07230203u,"SPIR-V header/read");
+    return x;
+}
+void run(const char* path) {
+    State s;
+    constexpr const char* layer="VK_LAYER_KHRONOS_validation";
+    constexpr const char* extension=VK_EXT_DEBUG_UTILS_EXTENSION_NAME;
+    std::uint32_t count=0;
+    check(vkEnumerateInstanceLayerProperties(&count,nullptr),"layer count");
+    std::vector<VkLayerProperties> layers(count);
+    check(vkEnumerateInstanceLayerProperties(&count,layers.data()),"layers");
+    bool has_layer=false;
+    for (const auto& x:layers) has_layer|=std::strcmp(x.layerName,layer)==0;
+    require(has_layer,"validation layer unavailable");
+    check(vkEnumerateInstanceExtensionProperties(nullptr,&count,nullptr),"extension count");
+    std::vector<VkExtensionProperties> extensions(count);
+    check(vkEnumerateInstanceExtensionProperties(nullptr,&count,extensions.data()),"extensions");
+    bool has_extension=false;
+    for (const auto& x:extensions) has_extension|=std::strcmp(x.extensionName,extension)==0;
+    require(has_extension,"debug utils unavailable");
+    auto debug=init<VkDebugUtilsMessengerCreateInfoEXT>(VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT);
+    debug.messageSeverity=VK_DEBUG_UTILS_MESSAGE_SEVERITY_ERROR_BIT_EXT;
+    debug.messageType=VK_DEBUG_UTILS_MESSAGE_TYPE_GENERAL_BIT_EXT |
+                      VK_DEBUG_UTILS_MESSAGE_TYPE_VALIDATION_BIT_EXT |
+                      VK_DEBUG_UTILS_MESSAGE_TYPE_PERFORMANCE_BIT_EXT;
+    debug.pfnUserCallback=debug_report;
+
+    auto app=init<VkApplicationInfo>(VK_STRUCTURE_TYPE_APPLICATION_INFO);
+    app.pApplicationName="Math-Machine GEV";
+    app.apiVersion=VK_API_VERSION_1_0;
+    auto ic=init<VkInstanceCreateInfo>(VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO);
+    ic.pApplicationInfo=&app;
+    ic.enabledLayerCount=1; ic.ppEnabledLayerNames=&layer;
+    ic.enabledExtensionCount=1; ic.ppEnabledExtensionNames=&extension;
+    ic.pNext=&debug;
+    check(vkCreateInstance(&ic,nullptr,&s.instance),"instance");
+    auto create_debug=reinterpret_cast<PFN_vkCreateDebugUtilsMessengerEXT>(
+        vkGetInstanceProcAddr(s.instance,"vkCreateDebugUtilsMessengerEXT"));
+    s.destroy_debug=reinterpret_cast<PFN_vkDestroyDebugUtilsMessengerEXT>(
+        vkGetInstanceProcAddr(s.instance,"vkDestroyDebugUtilsMessengerEXT"));
+    require(create_debug && s.destroy_debug,"debug funcs");
+    check(create_debug(s.instance,&debug,nullptr,&s.messenger),"messenger");
+    check(vkEnumeratePhysicalDevices(s.instance,&count,nullptr),"devices count");
+    require(count>0,"no Vulkan device");
+    std::vector<VkPhysicalDevice> physicals(count);
+    check(vkEnumeratePhysicalDevices(s.instance,&count,physicals.data()),"devices");
+    VkPhysicalDevice physical{};
+    VkPhysicalDeviceProperties properties{};
+    std::uint32_t family=0;
+    constexpr std::uint32_t n=257;
+    constexpr VkDeviceSize bytes=n*sizeof(std::uint32_t);
+    for (auto candidate:physicals) {
+        VkPhysicalDeviceProperties props{};
+        vkGetPhysicalDeviceProperties(candidate,&props);
+        if (props.deviceType!=VK_PHYSICAL_DEVICE_TYPE_CPU ||
+            props.limits.maxComputeWorkGroupSize[0]<64 ||
+            props.limits.maxComputeWorkGroupInvocations<64 ||
+            props.limits.maxComputeWorkGroupCount[0]<5 ||
+            props.limits.maxStorageBufferRange<bytes) continue;
+        std::uint32_t qn=0;
+        vkGetPhysicalDeviceQueueFamilyProperties(candidate,&qn,nullptr);
+        std::vector<VkQueueFamilyProperties> families(qn);
+        vkGetPhysicalDeviceQueueFamilyProperties(candidate,&qn,families.data());
+        for(std::uint32_t i=0;i<qn;++i) {
+            if (families[i].queueCount && (families[i].queueFlags&VK_QUEUE_COMPUTE_BIT)) {
+                physical=candidate; properties=props; family=i; break;
+            }
+        }
+        if (physical) break;
+    }
+    require(physical!=VK_NULL_HANDLE,"no CPU Vulkan compute device");
+    std::cout << "CPU device: " << properties.deviceName
+              << "; apiVersion=" << VK_VERSION_MAJOR(properties.apiVersion)
+              << '.' << VK_VERSION_MINOR(properties.apiVersion)
+              << '.' << VK_VERSION_PATCH(properties.apiVersion)
+              << "; driverVersion=" << properties.driverVersion
+              << "; family=" << family << '\n';
+
+    float priority=1.0f;
+    auto qci=init<VkDeviceQueueCreateInfo>(VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO);
+    qci.queueFamilyIndex=family; qci.queueCount=1; qci.pQueuePriorities=&priority;
+    auto dc=init<VkDeviceCreateInfo>(VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO);
+    dc.queueCreateInfoCount=1; dc.pQueueCreateInfos=&qci;
+    check(vkCreateDevice(physical,&dc,nullptr,&s.device),"device");
+    VkQueue queue{}; vkGetDeviceQueue(s.device,family,0,&queue);
+    require(queue!=VK_NULL_HANDLE,"queue");
+    auto bc=init<VkBufferCreateInfo>(VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO);
+    bc.size=bytes; bc.usage=VK_BUFFER_USAGE_STORAGE_BUFFER_BIT;
+    bc.sharingMode=VK_SHARING_MODE_EXCLUSIVE;
+    check(vkCreateBuffer(s.device,&bc,nullptr,&s.buffer),"buffer");
+    VkMemoryRequirements req{}; vkGetBufferMemoryRequirements(s.device,s.buffer,&req);
+    VkPhysicalDeviceMemoryProperties mp{}; vkGetPhysicalDeviceMemoryProperties(physical,&mp);
+    constexpr VkMemoryPropertyFlags needed=VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT |
+                                           VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
+    std::uint32_t mt=mp.memoryTypeCount;
+    for (std::uint32_t i=0;i<mp.memoryTypeCount;++i)
+        if ((req.memoryTypeBits&(1u<<i)) &&
+            (mp.memoryTypes[i].propertyFlags&needed)==needed) {mt=i;break;}
+    require(mt<mp.memoryTypeCount,"coherent host memory");
+    auto ma=init<VkMemoryAllocateInfo>(VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO);
+    ma.allocationSize=req.size; ma.memoryTypeIndex=mt;
+    check(vkAllocateMemory(s.device,&ma,nullptr,&s.memory),"allocate");
+    check(vkBindBufferMemory(s.device,s.buffer,s.memory,0),"bind");
+    check(vkMapMemory(s.device,s.memory,0,bytes,0,&s.mapped),"map");
+    std::vector<std::uint32_t> data(n);
+    for(std::uint32_t i=0;i<n;++i) data[i]=i;
+    std::memcpy(s.mapped,data.data(),static_cast<std::size_t>(bytes));
+
+    VkDescriptorSetLayoutBinding bind{};
+    bind.binding=0; bind.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER;
+    bind.descriptorCount=1; bind.stageFlags=VK_SHADER_STAGE_COMPUTE_BIT;
+    auto sl=init<VkDescriptorSetLayoutCreateInfo>(VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO);
+    sl.bindingCount=1; sl.pBindings=&bind;
+    check(vkCreateDescriptorSetLayout(s.device,&sl,nullptr,&s.set_layout),"set layout");
+    VkDescriptorPoolSize ps{}; ps.type=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER; ps.descriptorCount=1;
+    auto pc=init<VkDescriptorPoolCreateInfo>(VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO);
+    pc.maxSets=1; pc.poolSizeCount=1; pc.pPoolSizes=&ps;
+    check(vkCreateDescriptorPool(s.device,&pc,nullptr,&s.pool),"pool");
+    auto sa=init<VkDescriptorSetAllocateInfo>(VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO);
+    sa.descriptorPool=s.pool; sa.descriptorSetCount=1; sa.pSetLayouts=&s.set_layout;
+    VkDescriptorSet ds{};
+    check(vkAllocateDescriptorSets(s.device,&sa,&ds),"set");
+    VkDescriptorBufferInfo bi{}; bi.buffer=s.buffer; bi.offset=0; bi.range=bytes;
+    auto write=init<VkWriteDescriptorSet>(VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET);
+    write.dstSet=ds; write.dstBinding=0; write.descriptorCount=1;
+    write.descriptorType=VK_DESCRIPTOR_TYPE_STORAGE_BUFFER; write.pBufferInfo=&bi;
+    vkUpdateDescriptorSets(s.device,1,&write,0,nullptr);
+
+    auto pl=init<VkPipelineLayoutCreateInfo>(VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO);
+    pl.setLayoutCount=1; pl.pSetLayouts=&s.set_layout;
+    check(vkCreatePipelineLayout(s.device,&pl,nullptr,&s.layout),"pipeline layout");
+    auto words=read_spv(path);
+    auto sm=init<VkShaderModuleCreateInfo>(VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO);
+    sm.codeSize=words.size()*sizeof(std::uint32_t); sm.pCode=words.data();
+    check(vkCreateShaderModule(s.device,&sm,nullptr,&s.shader),"shader module");
+    auto stage=init<VkPipelineShaderStageCreateInfo>(VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO);
+    stage.stage=VK_SHADER_STAGE_COMPUTE_BIT; stage.module=s.shader; stage.pName="main";
+    auto cp=init<VkComputePipelineCreateInfo>(VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO);
+    cp.stage=stage; cp.layout=s.layout;
+    check(vkCreateComputePipelines(s.device,VK_NULL_HANDLE,1,&cp,nullptr,&s.pipeline),"pipeline");
+
+    auto pool=init<VkCommandPoolCreateInfo>(VK_STRUCTURE_TYPE_COMMAND_POOL_CREATE_INFO);
+    pool.queueFamilyIndex=family;
+    check(vkCreateCommandPool(s.device,&pool,nullptr,&s.commands),"command pool");
+    auto ca=init<VkCommandBufferAllocateInfo>(VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO);
+    ca.commandPool=s.commands; ca.level=VK_COMMAND_BUFFER_LEVEL_PRIMARY; ca.commandBufferCount=1;
+    VkCommandBuffer cmd{};
+    check(vkAllocateCommandBuffers(s.device,&ca,&cmd),"command buffer");
+    auto cb=init<VkCommandBufferBeginInfo>(VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO);
+    cb.flags=VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+    check(vkBeginCommandBuffer(cmd,&cb),"begin");
+    vkCmdBindPipeline(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,s.pipeline);
+    vkCmdBindDescriptorSets(cmd,VK_PIPELINE_BIND_POINT_COMPUTE,s.layout,0,1,&ds,0,nullptr);
+    vkCmdDispatch(cmd,(n+63)/64,1,1);
+    auto barrier=init<VkBufferMemoryBarrier>(VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER);
+    barrier.srcAccessMask=VK_ACCESS_SHADER_WRITE_BIT;
+    barrier.dstAccessMask=VK_ACCESS_HOST_READ_BIT;
+    barrier.srcQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED;
+    barrier.dstQueueFamilyIndex=VK_QUEUE_FAMILY_IGNORED;
+    barrier.buffer=s.buffer; barrier.offset=0; barrier.size=bytes;
+    vkCmdPipelineBarrier(cmd,VK_PIPELINE_STAGE_COMPUTE_SHADER_BIT,VK_PIPELINE_STAGE_HOST_BIT,
+                         0,0,nullptr,1,&barrier,0,nullptr);
+    check(vkEndCommandBuffer(cmd),"end");
+    auto fc=init<VkFenceCreateInfo>(VK_STRUCTURE_TYPE_FENCE_CREATE_INFO);
+    check(vkCreateFence(s.device,&fc,nullptr,&s.fence),"fence");
+    auto submit=init<VkSubmitInfo>(VK_STRUCTURE_TYPE_SUBMIT_INFO);
+    submit.commandBufferCount=1; submit.pCommandBuffers=&cmd;
+    check(vkQueueSubmit(queue,1,&submit,s.fence),"submit");
+    check(vkWaitForFences(s.device,1,&s.fence,VK_TRUE,10000000000ULL),"wait");
+    std::memcpy(data.data(),s.mapped,static_cast<std::size_t>(bytes));
+    for(std::uint32_t i=0;i<n;++i) require(data[i]==3*i+7,"oracle mismatch");
+    std::cout << "257 storage-buffer results correct; memoryType=" << mt << '\n';
+}
+}
+int main(int argc,char** argv) {
+    try {
+        require(argc==2,"pass validated SPIR-V path");
+        run(argv[1]);
+        require(validation_errors.load()==0,"validation errors");
+        std::cout << "validation error count=0; software compute PASS\n";
+        return 0;
+    } catch(const std::exception& e) {
+        std::cerr << e.what() << '\n';
+        return 1;
+    }
+}
+```
+
+Model ini membaca SPIR-V milik fixture yang dibuat oleh runner. File input harus trusted program sendiri, bukan format bebas yang diterima dari jaringan.
+
+#### GEV15.04 — Reproduksi dan interpretasi bukti
+
+Runner memasang SDK/headers, GLSL compiler, SPIR-V tools, validation layers dan Mesa software ICD pada CI. Ia memilih manifest Lavapipe eksplisit, bukan hardware default. Untuk setiap shader, compiler menghasilkan biner yang kemudian divalidasi. Host program dikompilasi dan dijalankan dengan file SPIR-V itu.
+
+Bukti menyertakan versi paket/compiler, ID ICD/driver, SHA256 kode, shader dan SPIR-V, command, output dan exit. Bila paket atau layer tidak tersedia, gate gagal: tidak diam-diam menganggap software run lulus.
+
+Model device CPU memberi bukti bahwa jalur Vulkan tertentu bekerja pada implementasi yang disebut. Bukan bukti conformance semua Vulkan driver, WSI, performa hardware, semua kondisi alokasi, atau synchronization kompleks.
+
+Validation error count=0 berarti callback error tidak menerima diagnostic selama jalur ini. Itu melengkapi pemeriksaan hasil 257 angka, tetapi tidak membuktikan tidak adanya segala salah penggunaan.
+
+#### GEV15.05 — Dari compute menuju renderer dan driver
+
+Untuk mengubah proyek ini menjadi renderer, kita perlu image resource, color/depth format yang didukung, graphics pipeline vertex/fragment, render target atau dynamic rendering, image layout transitions, dan eventual readback/PRESENT.
+
+Jalur offscreen dapat diuji tanpa swapchain, tetapi memerlukan shader dan pipeline yang benar serta oracle image. Jalur WSI membutuhkan surface/platform, present queue, penanganan resize dan semaphore reuse. Tidak otomatis terbukti oleh compute path.
+
+Untuk Mesa, kita akan meneliti bagaimana loader menemukan ICD, bagaimana SPIR-V menjadi NIR dan backend shader, bagaimana resource, command submission, scheduler dan synchronization berhubungan dengan perangkat. Ini domain berikut, bukan fitur tersembunyi dari contoh ini.
+
+##### Latihan
+
+1. Hitung hasil elemen i=127.
+2. Hitung jumlah group untuk n=257, local64.
+3. Berapa invocation di luar domain?
+4. Mengapa shader perlu guard?
+5. Apa peran binding layout dan descriptor range?
+6. Apakah GLSL yang compile otomatis pipeline valid?
+7. Mengapa memory type perlu menggabungkan mask dan flags?
+8. Apa alasan memilih HOST_COHERENT?
+9. Apakah coherent berarti tak perlu fence?
+10. Jelaskan stage/access barrier compute→host.
+11. Mengapa callback Validation dan oracle angka berbeda?
+12. Apa akibat data race dari invocation menulis slot sama?
+13. Mengapa memerlukan Vulkan device CPU?
+14. Apa keterbatasan uji software?
+15. Apa yang diperlukan untuk offscreen draw?
+16. Apa yang dibutuhkan untuk present?
+17. Mengapa tidak boleh mengklaim hardware µs dari fixture?
+18. Apa yang harus dilakukan saat shader compilation gagal?
+19. Apa yang dicatat mengenai versi driver dan SPIR-V?
+20. Mengapa memory tidak boleh dibebaskan saat GPU masih mengakses?
+
+##### Jawaban
+
+1. 388.
+2. 5.
+3. 63.
+4. Dispatch dibulatkan ke group sehingga harus melindungi indeks ke buffer.
+5. Menetapkan interface dan byte range yang diakses shader.
+6. Tidak; interface, features, pipeline dan synchronization tetap perlu valid.
+7. mask dari resource menentukan tipe kompatibel, flags menentukan sifat yang dibutuhkan.
+8. Memudahkan model host mapping tanpa flush/invalidate.
+9. Tidak, visibility/completion berbeda.
+10. Sumber compute shader write, tujuan host read; wait fence sebelum baca.
+11. Validation memeriksa valid usage yang tertangkap, oracle memastikan data benar.
+12. Konflik write tanpa aturan synchronization/atomic sesuai kebutuhan.
+13. Fixture memilih software ICD agar tidak bergantung GPU fisik.
+14. Driver dan workload spesifik, bukan hardware/CTS/WSI.
+15. Image, format, attachment, pipeline, shader dan readback/oracle.
+16. Surface, swapchain, present support, acquire/submit/present synchronization.
+17. Tidak mengukur latency hardware.
+18. Gate gagal; simpan tool output dan perbaiki source/target.
+19. Versi driver, API, compiler/validator, hash source/binary, command/output.
+20. Resource pending harus hidup sampai akses selesai.
+
+##### Evaluasi
+
+E1. Tulis oracle untuk n=10 dengan local4. E2. Gambarkan buffer lifecycle dari allocation sampai cleanup. E3. Jelaskan peran shader guard, memory flags, barrier dan fence. E4. Bedakan valid shader, validation pass, hasil oracle dan conformance. E5. Buat peta bukti tambahan untuk offscreen graphics dan WSI.
+
+##### Solusi
+
+E1. 3 grup, 12 invocation, 2 invalid; hasil 7,10,13,...,34. E2. Create buffer, query requirement, allocate memory cocok, bind, map/fill, submit, wait barrier/fence, read, unmap, destroy buffer, free memory. E3. Guard menahan indeks, flags memberi host visibility/coherence, barrier memberi dependency compute→host, fence memberi penyelesaian. E4. Shader valid environment, validation checks API yang tertangkap, oracle outcome konkret, conformance membutuhkan test suite dan cakupan lebih luas. E5. Uji offscreen target+pipeline+readback warna yang diharapkan; WSI perlu surface/swapchain/acquire/present/resize dan semaphore lifecycle aktual.
+
+**Kredit:** K54 Vulkan Docs v1.4.372 source actual fundamentals, initialization, devsandqueues, resources, memory, descriptorsets, shaders, pipelines, cmdbuffers, dispatch, synchronization; K55 SPIR-V environment/GLSL compiler. Program, shader, oracle dan latihan orisinal. Pemeriksaan software Vulkan tidak menyatakan kesesuaian perangkat GPU fisik atau rendering production.
+
+### Bab 15.2 A — Evaluasi akhir Graphics Engineering & Vulkan
+
+#### GEV15.06 — Evaluasi lintas rendering dan API
+
+65 soal ×3 =195 dan empat kasus ×15 =60. Total 255; target 204/255 dan 10/15 tiap kasus. Gunakan konvensi eksplisit; jangan mengklaim actual device/performance tanpa bukti.
+
+##### Soal
+
+1. Apa beda rendering dan rekonstruksi invers?
+2. Apa beda pixel fisik dan nilai sample?
+3. Hitung offset pixel (2,3) pitch64, 4 byte/pixel.
+4. Apa alasan tidak rata-rata sRGB encoded untuk energi?
+5. Bedakan rasterization dan ray tracing.
+6. Apa arti homogeneous coordinate w?
+7. Bagaimana komposisi matriks column vector untuk local→world→view?
+8. Apa kegunaan inverse transpose normal?
+9. Apa beda perspective dan orthographic?
+10. Apa rentang clip z Vulkan default?
+11. Mengapa clipping sebelum divide?
+12. Apa arti NDC?
+13. Mengapa winding perlu konvensi koordinat?
+14. Apa tanda degenerasi triangle?
+15. Apa tujuan aturan shared edge?
+16. Bagaimana perspective correct attribute?
+17. Apa beda depth test dan visibility ray trace?
+18. Apa yang diukur MSAA coverage?
+19. Apa fungsi texture coordinate UV?
+20. Apa beda nearest dan bilinear?
+21. Mengapa mipmap mengurangi aliasing?
+22. Apa beda trilinear dan anisotropic?
+23. Apa beda straight dan premultiplied alpha?
+24. Apa tujuan tone mapping?
+25. Apa satuan flux, irradiance dan radiance?
+26. Apa arti solid angle?
+27. Mengapa BRDF Lambert albedo/π?
+28. Apa beda dielectric dan conductor pada Fresnel?
+29. Apa peran masking dan shadowing microfacet?
+30. Apa batas metallic-roughness model?
+31. Ray o+td, apa arti t?
+32. Mengapa akar sphere perlu interval t?
+33. Apa tujuan AABB slabs?
+34. Bagaimana menolak arah ray nol yang di luar slab?
+35. Apa fungsi BVH?
+36. Apa arti SAH?
+37. Mengapa self-intersection epsilon tidak universal?
+38. Apa yang diintegrasikan rendering equation permukaan?
+39. Apa syarat PDF pada estimator f/p?
+40. Apa keuntungan importance sampling?
+41. Apa tujuan MIS?
+42. Mengapa Russian roulette membagi bobot dengan survival probability?
+43. Apa beda noise berkurang dan estimator unbiased?
+44. Apa beda workgroup dan subgroup?
+45. Apa fungsi GLSL→SPIR-V?
+46. Apa beda API dan driver?
+47. Apa beda instance/physical/logical device?
+48. Apakah header terbaru memastikan extension?
+49. Apa beda feature dan limit?
+50. Apa beda memory type dan heap?
+51. Apa beda flush dan invalidate?
+52. Apa peran descriptor?
+53. Apa beda execution dan memory dependency?
+54. Fence dan semaphore beda apa?
+55. Apakah layout transition selalu discard isi?
+56. Mengapa command pending tidak boleh reset?
+57. Apa beda pipeline layout dan graphics pipeline?
+58. Apa beda render pass dan dynamic rendering?
+59. Apa fungsi depth/stencil dan blending?
+60. Apa beda frame slot dan swapchain image index?
+61. Apa yang dilakukan jika swapchain out of date?
+62. Mengapa semaphore present reuse perlu bukti?
+63. Apa beda GPU timestamp dan CPU wall clock?
+64. Apa bukti nyata compute fixture dan apa tidak?
+65. Apa tahap berikut setelah aplikasi Vulkan?
+
+##### Studi kasus
+
+**Kasus 1 — Raster triangle.** Tetapkan convention y, edge inclusion, barycentric, projection perspective, depth. Uji dua diagonal rectangle dan degenerate.
+
+**Kasus 2 — Transport cahaya.** Turunkan reflected Lambert, tulis MC estimator, pilih PDF cosine. Uji constant environment, nyatakan bias/variance.
+
+**Kasus 3 — Vulkan resource/sinkronisasi.** Buat data host→compute→host. Pilih memory mask/type, descriptor, shader bounds, barrier dan fence; sertakan noncoherent route.
+
+**Kasus 4 — Frame lifecycle.** Rancang swapchain 3 image dan 2 frames in flight. Uraikan acquire, submit, present, resize, semaphore reuse dan device lost.
+
+##### Jawaban soal
+
+1. Rendering menghitung citra dari scene; inverse mencoba scene dari citra yang mungkin tidak unik.
+2. Pixel monitor pemancar, sample nilai fungsi/discrete representation.
+3. 3×64+2×4=200 byte.
+4. Transfer nonlinear, rata-rata harus dihitung linear sesuai basis.
+5. Raster primitive→coverage; ray tracing mencari interaksi sepanjang ray.
+6. Komponen projective; pembagian w mengubah clip coords ke NDC ketika sah.
+7. M_view M_world p, operasi paling kanan dahulu.
+8. Menjaga normal tegak lurus terhadap tangent transform linear invertible.
+9. Perspektif ukuran berubah dengan depth, orthographic tidak untuk objek searah view.
+10. 0≤z_c≤w_c, sebelum perspective divide, bersama batas x/y.
+11. Menghindari pembagian di luar domain dan menginterpolasi vertex baru secara sah.
+12. Normalized device coordinate hasil pembagian homogeneous clip w.
+13. Flip y/reflection dapat mengubah orientation dan front-face.
+14. Signed area nol; barycentric division tak sah.
+15. Menghindari gap/double coverage pada tepi bersama yang sesuai.
+16. Rasio jumlah barycentric a_i/w_i terhadap jumlah barycentric 1/w_i.
+17. Depth test memilih sample berdasarkan depth buffer; ray mencari intersection parameter sesuai adegan.
+18. Coverage per sample, bukan jaminan shading tiap sample.
+19. Memetakan posisi pada permukaan ke domain tekstur.
+20. Nearest satu texel; bilinear weighted interpolation empat texel dalam grid 2D.
+21. Mengandung representasi prefiltered footprint yang lebih besar.
+22. Trilinear menginterpolasi dua mip dengan bilinear; anisotropic mempertimbangkan bentuk footprint anisotropik.
+23. Premult menyimpan αC, straight menyimpan C sehingga blend equation berbeda.
+24. Mengubah range luminance scene/HDR ke range display dengan kebijakan tampilan.
+25. W, W/m², W/(m² sr), secara radiometric.
+26. Ukuran arah pada unit sphere, steradian.
+27. Integral cosθ pada hemisphere π sehingga reflected hemispherical fraction sama albedo.
+28. Dielektrik dan konduktor memiliki model indeks/absorpsi berbeda; pantulan bergantung sudut dan parameter material.
+29. Memodelkan facet yang terhalang oleh facet lain.
+30. Pendekatan parameter material; bukan semua spektrum, geometri mikro atau transport.
+31. Parameter sepanjang d; jarak fisik jika d unit.
+32. Intersection di belakang asal atau di luar range tak boleh dipilih.
+33. Uji interval intersection di tiap sumbu lalu irisan.
+34. Tidak ada intersection; axis parallel dan origin di luar rentang.
+35. Mempercepat pencarian dengan bounding hierarchy dan pruning.
+36. Heuristik biaya traversal/intersection berdasar luas dan asumsi distribusi.
+37. Scale scene, floating point dan error bound berbeda.
+38. Incident radiance × BRDF × cosine atas arah hemisphere plus emission.
+39. Positive support di mana integrand nonzero, normalisasi dan integrabilitas sesuai domain.
+40. Memilih distribusi sesuai integrand untuk mengurangi variance tanpa mengubah expectation.
+41. Menggabungkan strategi sampling dengan bobot yang konsisten dan PDF pada domain yang sama.
+42. Menjaga expectation kontribusi yang bertahan, dalam batas model.
+43. Variance/convergence dan bias berbeda, denoise dapat bias.
+44. Workgroup unit dispatch/barrier shared; subgroup grouping execution yang ukuran/fiturnya bergantung implementasi.
+45. Menerjemahkan shader ke representasi yang diterima environment Vulkan.
+46. API kontrak; driver implementasi.
+47. Konteks aplikasi, perangkat ditemukan, koneksi dengan enable feature dan queue.
+48. Tidak, runtime support dan enablement.
+49. Feature capability yang didukung/diaktifkan; limit batas kapasitas/range.
+50. Type memberikan properties dan mengacu heap; heap kapasitas sumber daya.
+51. Flush host writes menuju device domain; invalidate device writes untuk host cache setelah dependency/completion sesuai aturan.
+52. Mendefinisikan resource binding/interface accessible shader.
+53. Execution mengurutkan stages; memory memastikan availability/visibility untuk access tertentu.
+54. Fence terutama host menerima completion; semaphore menyinkronkan operasi submission/queues menurut kontrak.
+55. Tidak; UNDEFINED memungkinkan discard, transisi lain mengikuti aturan preservasi.
+56. Queue masih menggunakan command/resource; perlu completion.
+57. Layout descriptor/push constants interface; pipeline memuat program dan state rendering.
+58. Keduanya scope attachment rendering dengan model eksplisit berbeda; feature/version check.
+59. Uji visibility/area masked; gabung hasil warna sesuai aturan.
+60. Identitas reuse resource per frame vs image yang diperoleh acquire.
+61. Tangani status/recreate bila surface siap; resource lama tidak dibuang saat masih digunakan.
+62. Submit fence tidak selalu menjamin wait present telah selesai.
+63. Mengukur domain dan boundary berbeda; periksa availability, valid bits dan timestampPeriod.
+64. 257 readback sesuai oracle pada software CPU ICD dengan validation callback; tidak real GPU/WSI/CTS/perf.
+65. Driver architecture: loader/ICD, SPIR-V→NIR/backend, resource dan command submission, DRM dan CTS.
+
+##### Rubrik
+
+**Kasus 1.** Gunakan convention konsisten, shared-edge rule, barycentric ratio, depth in NDC, reject area zero; independent oracle coverage and nearest-depth. Beri 5 poin definisi/kontrak, 5 penalaran, 5 uji dan batas.
+
+**Kasus 2.** Integral cosθ=π, BRDF=a/π, outgoing radiance=aL untuk constant env. Cosine PDF cosθ/π membuat estimator konstan pada model; batas geometric optics dan sampling. Beri 5 poin definisi/kontrak, 5 penalaran, 5 uji dan batas.
+
+**Kasus 3.** Mask + properties; valid range; flush host/invalidate device bagi noncoherent setelah sinkronisasi sesuai atom; compute SHADER_WRITE→HOST_READ, fence dan oracle. Beri 5 poin definisi/kontrak, 5 penalaran, 5 uji dan batas.
+
+**Kasus 4.** Frame slot command/fence, acquired image index attachment dan present-completion proof, semaphores sesuai reuse boundary, handle OUT_OF_DATE/SUBOPTIMAL, jangan destroy pending; device loss cleanup/recovery sesuai kondisi. Beri 5 poin definisi/kontrak, 5 penalaran, 5 uji dan batas.
+
+**Kredit dan batas:** K53–K56 actual sources selected; soal dan oracle original. Tidak mengklaim implementasi pbrt lengkap, GPU hardware, WSI, driver conformance, maupun produk siap pakai. Domain berikutnya Mesa/Vulkan Driver Engineering.
 
 ## Referensi
 
