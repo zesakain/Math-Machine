@@ -574,3 +574,7 @@ Sumber komputasi tambahan dipetakan berdasarkan bagian aktual, bukan daftar isi 
 - **K18** Charles Petzold, [*Code*, 1st ed.](https://www.charlespetzold.com/code/), Microsoft Press 2000. [Sampel resmi](https://www.microsoftpressstore.com/content/images/9780735611313/samplepages/9780735611313.pdf) Preface iv–v dan Ch3 pp15–21 actual; scan unggahan Library 150 halaman tidak menghasilkan teks; sumber bagian lain pending. Errata penulis memberi koreksi spesifik, tidak membuktikan halaman asli dibaca. Alokasi bab lengkap pada COVERAGE.md.
 
 PCO-v1 mempunyai 129 unit (peta awal 88 ditambah 41 berdasarkan sumber baru; belum ada denominator sebelumnya). PCO05.01–08, PCO08.01–09, PCO09.01–06 dan PCO11.01–04 ditambahkan sebagai naskah dengan 53 unit total terbit. Semua 942 entri matematika tetap tidak berubah.
+
+### PCO-v1 — tambahan sumber dan naskah
+
+PCO01.05–09 (K17 Ch10–11 pp176–197, K18 Preface), PCO02.07 (K18 Ch3 pp15–21), PCO06.01–10 (K1 §§1–3, K7 L5/L6, K8 Ch2/6/9/10, K17 Appendix), PCO09.07–24 (K17 Ch1–9 pp4–175), PCO11.05–12 (K13, K14, K15, K16 dan K17 Ch13/15). MIT 6.854 scheduling notes (Brent) digunakan untuk batas work/span yang dibuktikan ulang. PCO02.07 original decoder: 29 jejak sah, 3 tidak sah, 7381 kasus pesan pendek roundtrip diperiksa independen. Tesis, teorema formal, model material dan batas empiris dinyatakan terpisah; pastikan locator unit di ledger. **95/129** unit telah memiliki naskah dan bukti; semua latihan dan evaluasi orisinal.

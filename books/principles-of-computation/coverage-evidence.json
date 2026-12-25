@@ -640,5 +640,509 @@
       }
     ],
     "audit": "Schwartz–Zippel induction, unbiased sampling, ROBP, finite field/PIT. Latihan dan evaluasi orisinal dengan solusi terpisah; konstruksi dan jawaban diperiksa."
+  },
+  "PCO09.07": {
+    "source_pages": [
+      "K17 Ch1 pp4–15"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02a-computation-accounts.md",
+        "heading": "PCO09.07 — Enam tolok ukur teori komputasi"
+      }
+    ],
+    "audit": "Enam desiderata dan evaluasi klasifikasi kasus dengan batas data. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.08": {
+    "source_pages": [
+      "K17 Ch2 pp16–25"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02a-computation-accounts.md",
+        "heading": "PCO09.08 — Pemetaan kausal, disposisi dan kontrafaktual"
+      }
+    ],
+    "audit": "Simple/causal/dispositional mapping, counterfactual, quotient, batas mapping semu. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.09": {
+    "source_pages": [
+      "K17 Ch3 pp26–36"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02a-computation-accounts.md",
+        "heading": "PCO09.09 — Makna semantik dan individuasi komputasi"
+      }
+    ],
+    "audit": "Semantik kuat/lemah, individuation, eksternal/narrow content, keberatan sirkularitas dan objektivitas. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.10": {
+    "source_pages": [
+      "K17 Ch3 pp36–50"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02a-computation-accounts.md",
+        "heading": "PCO09.10 — Sintaks, fungsi dan keberatan terhadap semantisisme"
+      }
+    ],
+    "audit": "Sintaks, algoritma vs fungsi, pengelompokan nilai gate dan internal/external meaning. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.11": {
+    "source_pages": [
+      "K17 Ch4 pp51–60"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02a-computation-accounts.md",
+        "heading": "PCO09.11 — Ragam pankomputasionalisme dan klaim ontologis"
+      }
+    ],
+    "audit": "Pancomputational varieties, ontological vs epistemic, quantifier counterexample. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.12": {
+    "source_pages": [
+      "K17 Ch4 pp60–73; Ch5 pp74–84"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02a-computation-accounts.md",
+        "heading": "PCO09.12 — Model matematika, simulasi dan penjelasan mekanistik"
+      }
+    ],
+    "audit": "Simulasi/model vs mekanisme, ODE, mixed error, kondisi dan pembuktian. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.19": {
+    "source_pages": [
+      "K17 Ch8 pp152–157"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-03a-components.md",
+        "heading": "PCO09.19 — Komponen primitif, kompatibilitas dan jenis digit"
+      }
+    ],
+    "audit": "Primitif relatif, compatible input/output, commuting map and multiple realizability. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.20": {
+    "source_pages": [
+      "K17 Ch8 pp157–159"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-03a-components.md",
+        "heading": "PCO09.20 — Komputasi komponen, fungsi dan kegagalan"
+      }
+    ],
+    "audit": "Fungsi mekanistis ceteris paribus, failure taxonomy, component vs program step. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.21": {
+    "source_pages": [
+      "K17 Ch8 pp159–161"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-03a-components.md",
+        "heading": "PCO09.21 — Komponen pendukung, sinkronisasi dan isolasi"
+      }
+    ],
+    "audit": "Noncomputing support, clock, isolation, stabilisasi, waktu dan validasi. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.22": {
+    "source_pages": [
+      "K17 Ch9 pp162–166"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-03a-components.md",
+        "heading": "PCO09.22 — Komposisi kombinasional dan universalitas Boolean"
+      }
+    ],
+    "audit": "Combinational DNF universal set, full-adder identity dan perbedaan universality Turing. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.23": {
+    "source_pages": [
+      "K17 Ch9 pp166–169"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-03a-components.md",
+        "heading": "PCO09.23 — Mesin sekuensial dan batas domain"
+      }
+    ],
+    "audit": "Mealy/Moore, sequential maps, invariant bounded mul/div dan hardwired control. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.24": {
+    "source_pages": [
+      "K17 Ch9 pp169–175"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-03a-components.md",
+        "heading": "PCO09.24 — Memori, alamat, kontrol dan semantik instruksi"
+      }
+    ],
+    "audit": "Memory addressing, decoder, PC/control/datapath, internal instruction meaning; caveat variable ISA. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.05": {
+    "source_pages": [
+      "K13 CMU15-210 Scheduling §§1–4 pp1–7; MIT 6.854 pp3–5 (Brent); K17 Ch13 §5 pp215–217"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01b-parallel-computation.md",
+        "heading": "PCO11.05 — Graf dependensi, work dan span paralel"
+      }
+    ],
+    "audit": "Work/span, DAG levels, scheduling bounds, Brent proof, scan dan counterexample. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.06": {
+    "source_pages": [
+      "K14 Arora–Barak author draft §6.5 pp109–111"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01b-parallel-computation.md",
+        "heading": "PCO11.06 — Kelas NC dan batas paralelisasi"
+      }
+    ],
+    "audit": "NC/AC, uniformity, fan-in lower bound, P-complete dan repeated Boolean squaring. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.07": {
+    "source_pages": [
+      "K15 IBM John Watrous Single/Multiple Systems, sections quantum information"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01c-quantum-computation.md",
+        "heading": "PCO11.07 — Keadaan kuantum, pengukuran dan gerbang"
+      }
+    ],
+    "audit": "State complex, adjoint, Born, phase/interference, tensor Bell dan marginal no-signaling. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.08": {
+    "source_pages": [
+      "K16 MIT6.845 L4 pp1–5; K15 IBM measuring computational cost"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01c-quantum-computation.md",
+        "heading": "PCO11.08 — Sirkuit kuantum, BQP dan simulasi klasik"
+      }
+    ],
+    "audit": "Uniform gates/cost, BPP⊆BQP reversible, classical statevector dan PSPACE approximation. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.09": {
+    "source_pages": [
+      "K16 MIT6.845 L1 pp1–3; K17 Ch15 pp244–249; Ch16 pp263–265"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01c-quantum-computation.md",
+        "heading": "PCO11.09 — Tesis Church–Turing biasa dan versi diperluas"
+      }
+    ],
+    "audit": "Mathematical CT vs efficiency thesis dan quantum model, open boundaries. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.01": {
+    "source_pages": [
+      "K1 §§1–3 hlm.231–234; K7 L5 pp8–11; K17 Appendix §2.3 pp281–283"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-01a-turing-machines.md",
+        "heading": "PCO06.01 — Mesin Turing dan konfigurasi"
+      }
+    ],
+    "audit": "Konfigurasi, finite support, tabel transisi; modern halt vs circle-free Turing. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.02": {
+    "source_pages": [
+      "K7 L5 pp8–11; K1 §§1–3 hlm.231–234; pengayaan mesin orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-01a-turing-machines.md",
+        "heading": "PCO06.02 — Perancangan algoritma pada pita"
+      }
+    ],
+    "audit": "Mesin pita untuk unary, copy dan 3-blok; sentinel, invariant dan terminasi. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.03": {
+    "source_pages": [
+      "K7 L5 pp8–11; K17 Appendix §2.3 pp281–283"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-01a-turing-machines.md",
+        "heading": "PCO06.03 — Pengenal, pemutus dan fungsi parsial"
+      }
+    ],
+    "audit": "Pengenal/decider, fungsi parsial, semikarakteristik dan domain. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.04": {
+    "source_pages": [
+      "K7 L6 pp2–3,8–9; pengayaan simulasi dua stack"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-01a-turing-machines.md",
+        "heading": "PCO06.04 — Variasi pita dan simulasi model"
+      }
+    ],
+    "audit": "Simulasi multi-tape, block alphabet, fold dan dua stack, batas biaya. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO02.07": {
+    "source_pages": [
+      "K18 Ch3 pp15–21, errata/clarifications p6 dan Ch3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch02-02-context-codes.md",
+        "heading": "PCO02.07 — Kode berkonteks, shift dan escape"
+      }
+    ],
+    "audit": "Kapasitas biner, shift/escape, decoder total dengan state gagal, bukti induksi dan kanonik; 29 trace, 3 invalid, 7381 pesan uji roundtrip. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.13": {
+    "source_pages": [
+      "K17 Ch5 pp74–91"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02b-functional-mechanisms.md",
+        "heading": "PCO09.13 — Analisis fungsional dan dekomposisi mekanistik"
+      }
+    ],
+    "audit": "Functional analysis, decomposition, subtask dan peran struktur; bukan autonomia universal. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.14": {
+    "source_pages": [
+      "K17 Ch5 pp91–99"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02b-functional-mechanisms.md",
+        "heading": "PCO09.14 — Keadaan internal, boxology dan tingkat penjelasan"
+      }
+    ],
+    "audit": "Keadaan internal, flowchart, boxology sebagai hipotesis, Marr levels dan pengujian. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.15": {
+    "source_pages": [
+      "K17 Ch6 pp100–105"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02b-functional-mechanisms.md",
+        "heading": "PCO09.15 — Fungsi teleologis dan teori fungsi pembanding"
+      }
+    ],
+    "audit": "Teleology, teori fungsi etiologis/intensi/propensity/causal role, counterexamples. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.16": {
+    "source_pages": [
+      "K17 Ch6 pp105–117"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02b-functional-mechanisms.md",
+        "heading": "PCO09.16 — Daya kausal, kondisi normal dan fungsi token"
+      }
+    ],
+    "audit": "Causal powers dan organisasi, normal context, type/token, fungsi dan repurposing. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.17": {
+    "source_pages": [
+      "K17 Ch7 pp118–134"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02b-functional-mechanisms.md",
+        "heading": "PCO09.17 — Kendaraan komputasi, digit, string dan organisasi"
+      }
+    ],
+    "audit": "Kendaraan generic, digit classes, string spatial/temporal, medium independence. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO09.18": {
+    "source_pages": [
+      "K17 Ch7 pp134–151"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-02b-functional-mechanisms.md",
+        "heading": "PCO09.18 — Instruksi, konteks dan miskomputasi objektif"
+      }
+    ],
+    "audit": "Instruksi dan konteks, semantik internal, enam desiderata, lima perspektif miskomputasi. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO01.05": {
+    "source_pages": [
+      "K17 Ch10 pp176–180"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-02-digital-devices.md",
+        "heading": "PCO01.05 — Alat bantu hitung, kalkulator dan komputer"
+      }
+    ],
+    "audit": "Kategori alat hitung, pembantu manusia, kalkulator otomatis, domain terbatas dan kontrol. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO01.06": {
+    "source_pages": [
+      "K17 Ch11 pp181–186"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-02-digital-devices.md",
+        "heading": "PCO01.06 — Program keras dan lunak, program eksternal dan internal"
+      }
+    ],
+    "audit": "Program keras/lunak, eksternal/internal, pengaturan masukan dan modifikasi konteks. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO01.07": {
+    "source_pages": [
+      "K17 Ch11 pp186–189,191–193"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-02-digital-devices.md",
+        "heading": "PCO01.07 — Program tersimpan, kemampuan diprogram dan universalitas"
+      }
+    ],
+    "audit": "ROM dan stored program bukan universalitas; UTM abstrak vs perangkat dan batas fisik. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO01.08": {
+    "source_pages": [
+      "K17 Ch11 pp189–193; K18 Preface ppiv–v"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-02-digital-devices.md",
+        "heading": "PCO01.08 — Hierarki fungsi dan tingkat abstraksi"
+      }
+    ],
+    "audit": "Hierarki fungsi, bahasa/representasi, pemetaan level, batas compiler vs MMU. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO01.09": {
+    "source_pages": [
+      "K17 Ch11 pp193–197"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch01-02-digital-devices.md",
+        "heading": "PCO01.09 — Hipotesis komputasional tentang kognisi dan pengujiannya"
+      }
+    ],
+    "audit": "Enam pertanyaan empiris, klasifikasi hipotesis komputasional dan bukti yang membedakan model. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.10": {
+    "source_pages": [
+      "K17 Ch13 pp215–217"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01d-physical-computation-theses.md",
+        "heading": "PCO11.10 — Empat pengertian paralelisme dan arsitektur"
+      }
+    ],
+    "audit": "Empat ragam paralelisme, ideal pipeline versus dependency dan arsitektur. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.11": {
+    "source_pages": [
+      "K17 Ch15 pp244–249,256–262; Ch16 pp263–273"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01d-physical-computation-theses.md",
+        "heading": "PCO11.11 — Tesis matematis, fisik berani dan fisik sederhana"
+      }
+    ],
+    "audit": "Mathematical/bold/modest physical CT, confluence and evidence, no empirical theorem. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO11.12": {
+    "source_pages": [
+      "K17 Ch15 pp249–256"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01d-physical-computation-theses.md",
+        "heading": "PCO11.12 — Kriteria kegunaan epistemik komputasi fisik"
+      }
+    ],
+    "audit": "Enam syarat usability, repeatability vs randomness, settability, readable input/output/halting, constructibility and reliability. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.08": {
+    "source_pages": [
+      "K8 Ch2 hlm.17–22 dan Ch6 hlm.40–42"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-02a-register-lambda.md",
+        "heading": "PCO06.08 — Mesin register dan mesin penghitung abstrak"
+      }
+    ],
+    "audit": "INC/DECJZ, jejak register, invariant, copy/multiply/divide/log, simulasi TM dua arah. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.09": {
+    "source_pages": [
+      "K8 Ch9 hlm.55–66"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-02a-register-lambda.md",
+        "heading": "PCO06.09 — Kalkulus lambda, substitusi dan reduksi beta"
+      }
+    ],
+    "audit": "Syntax, binder, FV, alfa dan capture-avoiding substitution, beta/normal order, counterexample dan batas Church–Rosser. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.10": {
+    "source_pages": [
+      "K8 Ch10 hlm.67–74; teorema kesetaraan dinyatakan, batas pembuktian eksplisit"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-02a-register-lambda.md",
+        "heading": "PCO06.10 — Representasi lambda dan kesetaraan model komputasi"
+      }
+    ],
+    "audit": "Church numerals, boolean Pair, Pred, Curry Y, komposisi parsial ketat, teorema equivalence vs tesis. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+  },
+  "PCO06.05": {
+    "source_pages": [
+      "K7 L6 pp4–7; pengayaan König lemma"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-01b-variants-universality.md",
+        "heading": "PCO06.05 — Mesin Turing nondeterministik dan pencarian bercabang"
+      }
+    ],
+    "audit": "NTM BFS equivalence and decider via finitely branching König; acceptance and all-branch termination. Latihan dan evaluasi orisinal, solusi diperiksa."
+  },
+  "PCO06.06": {
+    "source_pages": [
+      "K7 L6 pp8–10; K7 L7 p2,10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-01b-variants-universality.md",
+        "heading": "PCO06.06 — Enumerator, dovetail dan saksi yang dapat diputuskan"
+      }
+    ],
+    "audit": "Fair dovetail, enumerator two directions, decidable verifier, ordered enumeration limits. Latihan dan evaluasi orisinal, solusi diperiksa."
+  },
+  "PCO06.07": {
+    "source_pages": [
+      "K1 §§5–6 pp239–242 dan §9 pp249–252; K17 Appendix §2.3–2.4 pp281–284; K7 L7 p10"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-01b-variants-universality.md",
+        "heading": "PCO06.07 — Pengodean mesin, mesin universal dan tesis Church–Turing"
+      }
+    ],
+    "audit": "Reversible machine code, invalid input, universal simulation, A_TM recognizability and CT distinctions. Latihan dan evaluasi orisinal, solusi diperiksa."
   }
 }

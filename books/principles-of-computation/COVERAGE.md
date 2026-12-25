@@ -1,24 +1,24 @@
 # Cakupan Principles of Computation
 
-**PCO-v1 — 129 unit pedagogis dalam 12 bab; 53/129 unit memiliki naskah dan bukti.** Penyebut ini adalah peta kompetensi domain yang ditentukan, bukan klaim seluruh isi setiap buku tersedia. Peta awal 88 diperluas sebelum pembekuan setelah pemilik mengunggah Piccinini 2015 dan Petzold 2000: tambahan 41 unit bersumber pada bagian aktual Piccinini dan Petzold Ch3. Unit yang belum ditulis tidak dianggap selesai. Naskah baru harus dibaca ulang sesuai locator sebelum penutupan. Tidak ada penambahan hitungan 942 unit matematika.
+**PCO-v1 — 129 unit pedagogis dalam 12 bab; 95/129 unit memiliki naskah dan bukti.** Penyebut ini adalah peta kompetensi domain yang ditentukan, bukan klaim seluruh isi setiap buku tersedia. Peta awal 88 diperluas sebelum pembekuan setelah pemilik mengunggah Piccinini 2015 dan Petzold 2000: tambahan 41 unit bersumber pada bagian aktual Piccinini dan Petzold Ch3. Unit yang belum ditulis tidak dianggap selesai. Naskah baru harus dibaca ulang sesuai locator sebelum penutupan. Tidak ada penambahan hitungan 942 unit matematika.
 
 ## Ringkasan
 
 | Bab | Unit | Terbit | Tersisa |
 |---|---:|---:|---:|
-| PCO01 — Hakikat komputasi | 9 | 4 | 5 |
-| PCO02 — Abstraksi, representasi dan informasi | 7 | 6 | 1 |
+| PCO01 — Hakikat komputasi | 9 | 9 | 0 |
+| PCO02 — Abstraksi, representasi dan informasi | 7 | 7 | 0 |
 | PCO03 — Logika diskret, graf dan bukti | 6 | 6 | 0 |
 | PCO04 — Mesin keadaan berhingga dan bahasa reguler | 10 | 10 | 0 |
 | PCO05 — Tata bahasa dan PDA | 8 | 8 | 0 |
-| PCO06 — Mesin Turing dan model ekuivalen | 12 | 0 | 12 |
+| PCO06 — Mesin Turing dan model ekuivalen | 12 | 10 | 2 |
 | PCO07 — Komputabilitas, universalitas dan ketakterputusan | 12 | 0 | 12 |
 | PCO08 — Kompleksitas sumber daya | 9 | 9 | 0 |
-| PCO09 — Medium, mekanisme dan komponen komputasi | 25 | 6 | 19 |
+| PCO09 — Medium, mekanisme dan komponen komputasi | 25 | 24 | 1 |
 | PCO10 — Informasi, fisika dan jaringan | 10 | 0 | 10 |
-| PCO11 — Paralel, probabilistik, kuantum dan tesis fisik | 15 | 4 | 11 |
+| PCO11 — Paralel, probabilistik, kuantum dan tesis fisik | 15 | 12 | 3 |
 | PCO12 — Sintesis dan gerbang akhir | 6 | 0 | 6 |
-| **Total** | **129** | **53** | **76** |
+| **Total** | **129** | **95** | **34** |
 
 ## Peta unit dan sumber
 
@@ -30,11 +30,11 @@
 | PCO01.02 | Algoritma, jejak eksekusi, dan keadaan | K1 §§1–2, hlm. 231–233; K2 §2, hlm. 392–393 | Terbit: [Naskah](ch01-01-computation.md) |
 | PCO01.03 | Representasi dan implementasi fisik | K2 §2, hlm. 392–393 dan hlm. 398–399; K3 §1, hlm. 34–35 | Terbit: [Naskah](ch01-01-computation.md) |
 | PCO01.04 | Apakah semua mekanisme komputasi disebut komputer? | K3 hlm. 32–40; K2 hlm. 400; K1 §6 pembuka hlm. 241–242 | Terbit: [Naskah](ch01-01-computation.md) |
-| PCO01.05 | Alat bantu hitung, kalkulator dan komputer | K17 Ch10 pp176–180 | Rencana; perlu bukti |
-| PCO01.06 | Program keras dan lunak, program eksternal dan internal | K17 Ch11 pp181–186 | Rencana; perlu bukti |
-| PCO01.07 | Program tersimpan, kemampuan diprogram dan universalitas | K17 Ch11 pp186–189,191–193 | Rencana; perlu bukti |
-| PCO01.08 | Hierarki fungsi dan tingkat abstraksi | K17 Ch11 pp189–193; K18 Preface ppiv–v | Rencana; perlu bukti |
-| PCO01.09 | Hipotesis komputasional tentang kognisi dan pengujiannya | K17 Ch11 pp193–197 | Rencana; perlu bukti |
+| PCO01.05 | Alat bantu hitung, kalkulator dan komputer | K17 Ch10 pp176–180 | Terbit: [Naskah](ch01-02-digital-devices.md) |
+| PCO01.06 | Program keras dan lunak, program eksternal dan internal | K17 Ch11 pp181–186 | Terbit: [Naskah](ch01-02-digital-devices.md) |
+| PCO01.07 | Program tersimpan, kemampuan diprogram dan universalitas | K17 Ch11 pp186–189,191–193 | Terbit: [Naskah](ch01-02-digital-devices.md) |
+| PCO01.08 | Hierarki fungsi dan tingkat abstraksi | K17 Ch11 pp189–193; K18 Preface ppiv–v | Terbit: [Naskah](ch01-02-digital-devices.md) |
+| PCO01.09 | Hipotesis komputasional tentang kognisi dan pengujiannya | K17 Ch11 pp193–197 | Terbit: [Naskah](ch01-02-digital-devices.md) |
 
 ### PCO02 — Abstraksi, representasi dan informasi
 
@@ -46,7 +46,7 @@
 | PCO02.04 | Kesetaraan representasi dan operasi yang dilestarikan | K2a §2 (teks penulis, implementasi fisik) | Terbit: [Naskah](ch02-01-representation.md) |
 | PCO02.05 | Informasi sebagai jumlah kemungkinan dan ketidakpastian | K4 Pendahuluan dan §6, reprint hlm. 1–2, 10–12 | Terbit: [Naskah](ch02-01-representation.md) |
 | PCO02.06 | Mesin beda hingga sebagai jembatan matematika dan komputasi | K5 Principle of the Difference Engines (bagian web museum) | Terbit: [Naskah](ch02-01-representation.md) |
-| PCO02.07 | Kode berkonteks, shift dan escape | K18 Ch3 pp15–21, errata/clarifications p6 dan Ch3 | Rencana; perlu bukti |
+| PCO02.07 | Kode berkonteks, shift dan escape | K18 Ch3 pp15–21, errata/clarifications p6 dan Ch3 | Terbit: [Naskah](ch02-02-context-codes.md) |
 
 ### PCO03 — Logika diskret, graf dan bukti
 
@@ -91,16 +91,16 @@
 
 | ID | Kompetensi | Sumber dan locator | Status |
 |---|---|---|---|
-| PCO06.01 | Mesin Turing dan konfigurasi | K1 §§1–3 hlm.231–237; K7 L5 pp8–11 | Rencana; perlu bukti |
-| PCO06.02 | Perancangan algoritma pada pita | K1 §§3–4 hlm.233–239; K7 L5 pp8–11 | Rencana; perlu bukti |
-| PCO06.03 | Pengenal, pemutus dan fungsi parsial | K7 L5 pp8–11; K8 §2.3 hlm.20–22 | Rencana; perlu bukti |
-| PCO06.04 | Variasi pita dan simulasi model | K7 L6 pp2–5 | Rencana; perlu bukti |
-| PCO06.05 | Mesin Turing nondeterministik dan pencarian bercabang | K7 L6 pp5–7 | Rencana; perlu bukti |
-| PCO06.06 | Enumerator, dovetail dan saksi yang dapat diputuskan | K7 L6 pp7–10 | Rencana; perlu bukti |
-| PCO06.07 | Pengodean mesin, mesin universal dan tesis Church–Turing | K1 §§5–7 hlm.239–247; K7 L6 pp8–10; L7 p10 | Rencana; perlu bukti |
-| PCO06.08 | Mesin register dan mesin penghitung abstrak | K8 Ch2 hlm.17–22 dan Ch6 hlm.35–42 | Rencana; perlu bukti |
-| PCO06.09 | Kalkulus lambda, substitusi dan reduksi beta | K8 Ch9 hlm.55–65 | Rencana; perlu bukti |
-| PCO06.10 | Representasi lambda dan kesetaraan model komputasi | K8 Ch10 hlm.67–74; K1 Appendix; batas bukti kesetaraan naskah | Rencana; perlu bukti |
+| PCO06.01 | Mesin Turing dan konfigurasi | K1 §§1–3 hlm.231–234; K7 L5 pp8–11; K17 Appendix §2.3 pp281–283 | Terbit: [Naskah](ch06-01a-turing-machines.md) |
+| PCO06.02 | Perancangan algoritma pada pita | K7 L5 pp8–11; K1 §§1–3 hlm.231–234; pengayaan mesin orisinal | Terbit: [Naskah](ch06-01a-turing-machines.md) |
+| PCO06.03 | Pengenal, pemutus dan fungsi parsial | K7 L5 pp8–11; K17 Appendix §2.3 pp281–283 | Terbit: [Naskah](ch06-01a-turing-machines.md) |
+| PCO06.04 | Variasi pita dan simulasi model | K7 L6 pp2–3,8–9; pengayaan simulasi dua stack | Terbit: [Naskah](ch06-01a-turing-machines.md) |
+| PCO06.05 | Mesin Turing nondeterministik dan pencarian bercabang | K7 L6 pp4–7; pengayaan König lemma | Terbit: [Naskah](ch06-01b-variants-universality.md) |
+| PCO06.06 | Enumerator, dovetail dan saksi yang dapat diputuskan | K7 L6 pp8–10; K7 L7 p2,10 | Terbit: [Naskah](ch06-01b-variants-universality.md) |
+| PCO06.07 | Pengodean mesin, mesin universal dan tesis Church–Turing | K1 §§5–6 pp239–242 dan §9 pp249–252; K17 Appendix §2.3–2.4 pp281–284; K7 L7 p10 | Terbit: [Naskah](ch06-01b-variants-universality.md) |
+| PCO06.08 | Mesin register dan mesin penghitung abstrak | K8 Ch2 hlm.17–22 dan Ch6 hlm.40–42 | Terbit: [Naskah](ch06-02a-register-lambda.md) |
+| PCO06.09 | Kalkulus lambda, substitusi dan reduksi beta | K8 Ch9 hlm.55–66 | Terbit: [Naskah](ch06-02a-register-lambda.md) |
+| PCO06.10 | Representasi lambda dan kesetaraan model komputasi | K8 Ch10 hlm.67–74; teorema kesetaraan dinyatakan, batas pembuktian eksplisit | Terbit: [Naskah](ch06-02a-register-lambda.md) |
 | PCO06.11 | Rekursi primitif dan totalitas | K17 Appendix §2 pp279–280 | Rencana; perlu bukti |
 | PCO06.12 | Minimalisasi tak berbatas dan fungsi parsial | K17 Appendix §2 pp280–281 | Rencana; perlu bukti |
 
@@ -145,24 +145,24 @@
 | PCO09.04 | Fungsi mekanistis, komputer dan batas penafsiran | K2 hlm.396–402; K3 §§1–2 hlm.34–36 | Terbit: [Naskah](ch09-01b-analog-mechanisms.md) |
 | PCO09.05 | Komputasi analog dan keterbatasan pengukuran | K3 §3.5 hlm.46–52 | Terbit: [Naskah](ch09-01b-analog-mechanisms.md) |
 | PCO09.06 | Sistem hibrida, kuantisasi dan batas klaim | K3 §3.5 hlm.46–52; K3 §3.6 hlm.52–53 | Terbit: [Naskah](ch09-01b-analog-mechanisms.md) |
-| PCO09.07 | Enam tolok ukur teori komputasi | K17 Ch1 pp4–15 | Rencana; perlu bukti |
-| PCO09.08 | Pemetaan kausal, disposisi dan kontrafaktual | K17 Ch2 pp16–25 | Rencana; perlu bukti |
-| PCO09.09 | Makna semantik dan individuasi komputasi | K17 Ch3 pp26–36 | Rencana; perlu bukti |
-| PCO09.10 | Sintaks, fungsi dan keberatan terhadap semantisisme | K17 Ch3 pp36–50 | Rencana; perlu bukti |
-| PCO09.11 | Ragam pankomputasionalisme dan klaim ontologis | K17 Ch4 pp51–60 | Rencana; perlu bukti |
-| PCO09.12 | Model matematika, simulasi dan penjelasan mekanistik | K17 Ch4 pp60–73; Ch5 pp74–84 | Rencana; perlu bukti |
-| PCO09.13 | Analisis fungsional dan dekomposisi mekanistik | K17 Ch5 pp74–91 | Rencana; perlu bukti |
-| PCO09.14 | Keadaan internal, boxology dan tingkat penjelasan | K17 Ch5 pp91–99 | Rencana; perlu bukti |
-| PCO09.15 | Fungsi teleologis dan teori fungsi pembanding | K17 Ch6 pp100–105 | Rencana; perlu bukti |
-| PCO09.16 | Daya kausal, kondisi normal dan fungsi token | K17 Ch6 pp105–117 | Rencana; perlu bukti |
-| PCO09.17 | Kendaraan komputasi, digit, string dan organisasi | K17 Ch7 pp118–134 | Rencana; perlu bukti |
-| PCO09.18 | Instruksi, konteks dan miskomputasi objektif | K17 Ch7 pp134–151 | Rencana; perlu bukti |
-| PCO09.19 | Komponen primitif, kompatibilitas dan jenis digit | K17 Ch8 pp152–157 | Rencana; perlu bukti |
-| PCO09.20 | Komputasi komponen, fungsi dan kegagalan | K17 Ch8 pp157–159 | Rencana; perlu bukti |
-| PCO09.21 | Komponen pendukung, sinkronisasi dan isolasi | K17 Ch8 pp159–161 | Rencana; perlu bukti |
-| PCO09.22 | Komposisi kombinasional dan universalitas Boolean | K17 Ch9 pp162–166 | Rencana; perlu bukti |
-| PCO09.23 | Mesin sekuensial dan batas domain | K17 Ch9 pp166–169 | Rencana; perlu bukti |
-| PCO09.24 | Memori, alamat, kontrol dan semantik instruksi | K17 Ch9 pp169–175 | Rencana; perlu bukti |
+| PCO09.07 | Enam tolok ukur teori komputasi | K17 Ch1 pp4–15 | Terbit: [Naskah](ch09-02a-computation-accounts.md) |
+| PCO09.08 | Pemetaan kausal, disposisi dan kontrafaktual | K17 Ch2 pp16–25 | Terbit: [Naskah](ch09-02a-computation-accounts.md) |
+| PCO09.09 | Makna semantik dan individuasi komputasi | K17 Ch3 pp26–36 | Terbit: [Naskah](ch09-02a-computation-accounts.md) |
+| PCO09.10 | Sintaks, fungsi dan keberatan terhadap semantisisme | K17 Ch3 pp36–50 | Terbit: [Naskah](ch09-02a-computation-accounts.md) |
+| PCO09.11 | Ragam pankomputasionalisme dan klaim ontologis | K17 Ch4 pp51–60 | Terbit: [Naskah](ch09-02a-computation-accounts.md) |
+| PCO09.12 | Model matematika, simulasi dan penjelasan mekanistik | K17 Ch4 pp60–73; Ch5 pp74–84 | Terbit: [Naskah](ch09-02a-computation-accounts.md) |
+| PCO09.13 | Analisis fungsional dan dekomposisi mekanistik | K17 Ch5 pp74–91 | Terbit: [Naskah](ch09-02b-functional-mechanisms.md) |
+| PCO09.14 | Keadaan internal, boxology dan tingkat penjelasan | K17 Ch5 pp91–99 | Terbit: [Naskah](ch09-02b-functional-mechanisms.md) |
+| PCO09.15 | Fungsi teleologis dan teori fungsi pembanding | K17 Ch6 pp100–105 | Terbit: [Naskah](ch09-02b-functional-mechanisms.md) |
+| PCO09.16 | Daya kausal, kondisi normal dan fungsi token | K17 Ch6 pp105–117 | Terbit: [Naskah](ch09-02b-functional-mechanisms.md) |
+| PCO09.17 | Kendaraan komputasi, digit, string dan organisasi | K17 Ch7 pp118–134 | Terbit: [Naskah](ch09-02b-functional-mechanisms.md) |
+| PCO09.18 | Instruksi, konteks dan miskomputasi objektif | K17 Ch7 pp134–151 | Terbit: [Naskah](ch09-02b-functional-mechanisms.md) |
+| PCO09.19 | Komponen primitif, kompatibilitas dan jenis digit | K17 Ch8 pp152–157 | Terbit: [Naskah](ch09-03a-components.md) |
+| PCO09.20 | Komputasi komponen, fungsi dan kegagalan | K17 Ch8 pp157–159 | Terbit: [Naskah](ch09-03a-components.md) |
+| PCO09.21 | Komponen pendukung, sinkronisasi dan isolasi | K17 Ch8 pp159–161 | Terbit: [Naskah](ch09-03a-components.md) |
+| PCO09.22 | Komposisi kombinasional dan universalitas Boolean | K17 Ch9 pp162–166 | Terbit: [Naskah](ch09-03a-components.md) |
+| PCO09.23 | Mesin sekuensial dan batas domain | K17 Ch9 pp166–169 | Terbit: [Naskah](ch09-03a-components.md) |
+| PCO09.24 | Memori, alamat, kontrol dan semantik instruksi | K17 Ch9 pp169–175 | Terbit: [Naskah](ch09-03a-components.md) |
 | PCO09.25 | Program analog, GPAC dan batas aproksimasi | K17 Ch12 pp198–205 | Rencana; perlu bukti |
 
 ### PCO10 — Informasi, fisika dan jaringan
@@ -188,14 +188,14 @@
 | PCO11.02 | Mesin probabilistik dan kelas galat | K7 L23 pp2–4 | Terbit: [Naskah](ch11-01a-probabilistic-computation.md) |
 | PCO11.03 | Amplifikasi probabilitas dan batas sumber daya | K7 L23 pp2–4; pengayaan amplifikasi | Terbit: [Naskah](ch11-01a-probabilistic-computation.md) |
 | PCO11.04 | Fingerprint polinomial dan pengujian identitas | K7 L23 pp5–10; L24 pp3–10 | Terbit: [Naskah](ch11-01a-probabilistic-computation.md) |
-| PCO11.05 | Graf dependensi, work dan span paralel | K13 CMU15-210 Scheduling §§1–4 pp1–7 | Rencana; perlu bukti |
-| PCO11.06 | Kelas NC dan batas paralelisasi | K14 Arora–Barak author draft §6.5 pp109–111 | Rencana; perlu bukti |
-| PCO11.07 | Keadaan kuantum, pengukuran dan gerbang | K15 IBM John Watrous Single/Multiple Systems, sections quantum information | Rencana; perlu bukti |
-| PCO11.08 | Sirkuit kuantum, BQP dan simulasi klasik | K16 MIT6.845 L4 pp1–5; K15 IBM measuring computational cost | Rencana; perlu bukti |
-| PCO11.09 | Tesis Church–Turing biasa dan versi diperluas | K16 MIT6.845 L1 pp1–3; K1 §9; K7 L6 | Rencana; perlu bukti |
-| PCO11.10 | Empat pengertian paralelisme dan arsitektur | K17 Ch13 pp215–217 | Rencana; perlu bukti |
-| PCO11.11 | Tesis matematis, fisik berani dan fisik sederhana | K17 Ch15 pp244–249,256–262; Ch16 pp263–273 | Rencana; perlu bukti |
-| PCO11.12 | Kriteria kegunaan epistemik komputasi fisik | K17 Ch15 pp249–256 | Rencana; perlu bukti |
+| PCO11.05 | Graf dependensi, work dan span paralel | K13 CMU15-210 Scheduling §§1–4 pp1–7; MIT 6.854 pp3–5 (Brent); K17 Ch13 §5 pp215–217 | Terbit: [Naskah](ch11-01b-parallel-computation.md) |
+| PCO11.06 | Kelas NC dan batas paralelisasi | K14 Arora–Barak author draft §6.5 pp109–111 | Terbit: [Naskah](ch11-01b-parallel-computation.md) |
+| PCO11.07 | Keadaan kuantum, pengukuran dan gerbang | K15 IBM John Watrous Single/Multiple Systems, sections quantum information | Terbit: [Naskah](ch11-01c-quantum-computation.md) |
+| PCO11.08 | Sirkuit kuantum, BQP dan simulasi klasik | K16 MIT6.845 L4 pp1–5; K15 IBM measuring computational cost | Terbit: [Naskah](ch11-01c-quantum-computation.md) |
+| PCO11.09 | Tesis Church–Turing biasa dan versi diperluas | K16 MIT6.845 L1 pp1–3; K17 Ch15 pp244–249; Ch16 pp263–265 | Terbit: [Naskah](ch11-01c-quantum-computation.md) |
+| PCO11.10 | Empat pengertian paralelisme dan arsitektur | K17 Ch13 pp215–217 | Terbit: [Naskah](ch11-01d-physical-computation-theses.md) |
+| PCO11.11 | Tesis matematis, fisik berani dan fisik sederhana | K17 Ch15 pp244–249,256–262; Ch16 pp263–273 | Terbit: [Naskah](ch11-01d-physical-computation-theses.md) |
+| PCO11.12 | Kriteria kegunaan epistemik komputasi fisik | K17 Ch15 pp249–256 | Terbit: [Naskah](ch11-01d-physical-computation-theses.md) |
 | PCO11.13 | Bilangan real, ketaktentuan dan hiperkalkulasi semu | K17 Ch15 pp256–262 | Rencana; perlu bukti |
 | PCO11.14 | Supertask, relativitas dan kendala hiperkalkulasi | K17 Ch16 pp263–270 | Rencana; perlu bukti |
 | PCO11.15 | Jaringan analog dan kuantum dalam tesis fisik sederhana | K17 Ch16 pp270–273 | Rencana; perlu bukti |
