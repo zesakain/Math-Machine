@@ -1,286 +1,1097 @@
 {
-  "version": "RDI-draft1",
-  "status": "provisional",
+  "version": "RDI-v1",
+  "status": "frozen",
+  "unit_count": 129,
+  "chapters": {
+    "RDI01": {
+      "title": "Bit, basis dan representasi",
+      "count": 6
+    },
+    "RDI02": {
+      "title": "Integer mesin dan modulo",
+      "count": 10
+    },
+    "RDI03": {
+      "title": "Fixed-point dan floating-point",
+      "count": 11
+    },
+    "RDI04": {
+      "title": "Teks, Unicode dan byte encoding",
+      "count": 10
+    },
+    "RDI05": {
+      "title": "Boolean, kode galat dan representasi keadaan",
+      "count": 8
+    },
+    "RDI06": {
+      "title": "Pencacahan kombinatorial",
+      "count": 9
+    },
+    "RDI07": {
+      "title": "Deret pembangkit dan rekurensi",
+      "count": 8
+    },
+    "RDI08": {
+      "title": "Graf, poset, jaringan dan struktur",
+      "count": 28
+    },
+    "RDI09": {
+      "title": "Peluang diskret dasar",
+      "count": 6
+    },
+    "RDI10": {
+      "title": "Peluang bersyarat dan independensi",
+      "count": 7
+    },
+    "RDI11": {
+      "title": "Variabel acak dan ekspektasi",
+      "count": 10
+    },
+    "RDI12": {
+      "title": "Variansi, sampling dan batas ekor",
+      "count": 8
+    },
+    "RDI13": {
+      "title": "Random walk",
+      "count": 4
+    },
+    "RDI14": {
+      "title": "Sintesis dan evaluasi akhir",
+      "count": 4
+    }
+  },
   "units": [
     {
       "id": "RDI01.01",
       "heading": "RDI01.01 — Bit, pola, nilai dan kapasitas representasi",
       "source_pages": [
         "K4 Pendahuluan; K19 RV32I §1.1; K6 Problem3.5 pp63–64; pengayaan capacity"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI01.02",
       "heading": "RDI01.02 — Sistem posisional dan nilai suatu digit",
       "source_pages": [
         "K6 §8.1.2 pp245–246; K20 RFC4648 §8; derivasi positional orisinal"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI01.03",
       "heading": "RDI01.03 — Konversi basis dengan pembagian Euclid dan Horner",
       "source_pages": [
         "K6 §8.1.2 pp245–246; pembuktian konversi/Horner orisinal"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI01.04",
       "heading": "RDI01.04 — Panjang numeral dan pengelompokan basis pangkat",
       "source_pages": [
         "K20 RFC4648 §§4,6,8; K6 §8.1.2 pp245–246"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI01.05",
+      "heading": "RDI01.05 — Pecahan radix, terminasi dan ekspansi berulang",
+      "source_pages": [
+        "K6 §8.1.2 pp245–246, §§8.6–8.7 pp263–268; derivasi pecahan radix"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI01.06",
+      "heading": "RDI01.06 — Urutan byte, serialisasi dan batas format",
+      "source_pages": [
+        "K19 RV32I §1.6; K20 RFC4648 §6; serialisasi orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.01",
+      "heading": "RDI02.01 — Integer unsigned dan aritmetika modulo",
+      "source_pages": [
+        "K6 §§8.1.2,8.6–8.7 pp245–246,263–268; K23 N3096 §6.2.5"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.02",
+      "heading": "RDI02.02 — Sign-magnitude, one's complement dan two's complement",
+      "source_pages": [
+        "K23 N3096 §6.2.6.2 pp41–42; perbandingan kode matematis orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.03",
+      "heading": "RDI02.03 — Bobot tanda, rentang dan invers two's complement",
+      "source_pages": [
+        "K23 N3096 §6.2.6.2 pp41–42; K6 §§8.6–8.7"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.04",
+      "heading": "RDI02.04 — Penjumlahan, pengurangan dan negasi berlebar tetap",
+      "source_pages": [
+        "K19 RV32I §§1.4.1–2; K6 §§8.6–8.7"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.05",
+      "heading": "RDI02.05 — Carry, borrow dan signed overflow",
+      "source_pages": [
+        "K19 RV32I §1.4.2; K23 N3096 §§6.2.5,6.5; bukti batas orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.06",
+      "heading": "RDI02.06 — Perluasan tanda, zero extension dan penyempitan",
+      "source_pages": [
+        "K19 RV32I §§1.4.1–2; K23 N3096 §§6.2.6.2,6.3.1.1,6.3.1.3"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.07",
+      "heading": "RDI02.07 — Perbandingan signed/unsigned dan pergeseran",
+      "source_pages": [
+        "K19 RV32I §§1.4.1–2,1.5.2; K23 N3096 §§6.3.1.8,6.5.7"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.08",
+      "heading": "RDI02.08 — Perkalian, lebar hasil dan pembagian integer",
+      "source_pages": [
+        "K19 M §§12.1–2; K23 N3096 §6.5.5"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.09",
+      "heading": "RDI02.09 — Kongruensi, invers modular dan batas pembatalan",
+      "source_pages": [
+        "K6 §8.9 pp271–272; pembuktian Euclid dan invers orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI02.10",
+      "heading": "RDI02.10 — Kontrak aritmetika, cek overflow dan batas bahasa/ISA",
+      "source_pages": [
+        "K19 RV32I §1.4.2 dan M §§12.1–2; K23 N3096 §§6.2.5,6.5,6.5.5,6.5.7"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI03.01",
       "heading": "RDI03.01 — Fixed-point sebagai bilangan bulat berskala",
       "source_pages": [
         "K23 WG14 N1275 draft TR §4.1.1,§4.2; K24 ARM CMSIS-DSP fixed-point aliases"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI03.02",
       "heading": "RDI03.02 — Penyelarasan skala, pembulatan dan saturasi fixed-point",
       "source_pages": [
         "K23 N1275 draft §4 pp6,14–15; K24 ARM CMSIS-DSP fixed point/BasicShift"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.03",
+      "heading": "RDI03.03 — Floating-point ternormalisasi dan rentang",
+      "source_pages": [
+        "K22 Oracle NCG Ch2 dan Goldberg §Floating Point Formats; K23 N3096 Annex F"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.04",
+      "heading": "RDI03.04 — Format binary32 dan batas eksponen",
+      "source_pages": [
+        "K22 Oracle NCG Ch2 Single Format; K21 IEEE754 metadata dan background"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.05",
+      "heading": "RDI03.05 — Format binary64, presisi dan tata letak",
+      "source_pages": [
+        "K22 Oracle NCG Ch2 Double Format; K21 IEEE754 metadata dan background"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.06",
+      "heading": "RDI03.06 — Subnormal dan gradual underflow",
+      "source_pages": [
+        "K22 Oracle NCG Ch2, Underflow; Goldberg §Denormalized Numbers"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.07",
+      "heading": "RDI03.07 — Nol bertanda, tak hingga dan NaN",
+      "source_pages": [
+        "K22 Oracle NCG Ch2; Goldberg §Special Quantities; K21 background"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.08",
+      "heading": "RDI03.08 — Mode pembulatan dan ties-to-even",
+      "source_pages": [
+        "K22 Goldberg rounding dan Oracle Ch4; K23 N3096 Annex F.3–F.10 pp506–518"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.09",
+      "heading": "RDI03.09 — ULP, galat absolut dan relatif",
+      "source_pages": [
+        "K22 Goldberg §§Relative Error and Ulps, Guard Digits; Oracle Ch2"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.10",
+      "heading": "RDI03.10 — Flag pengecualian, overflow dan underflow",
+      "source_pages": [
+        "K21 WG background exceptions; K22 Oracle Ch4; K23 N3096 Annex F.3–F.10 pp506–518"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI03.11",
+      "heading": "RDI03.11 — Nonasosiativitas, cancellation, FMA dan reproduktibilitas",
+      "source_pages": [
+        "K22 Goldberg & Oracle Ch2/4; K23 N3096 Annex F.3–F.10; derivasi FMA orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.01",
+      "heading": "RDI04.01 — Karakter abstrak, glyph, code point dan scalar value",
+      "source_pages": [
+        "K25 Unicode17 Ch2 §§2.1–2.7, Ch3 §3.4"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.02",
+      "heading": "RDI04.02 — ASCII, kodifikasi dan kompatibilitas",
+      "source_pages": [
+        "K26 RFC20 §§2–3; K25 Unicode17 Ch2 §§2.1–2.7"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.03",
+      "heading": "RDI04.03 — UTF-8 validasi, encode dan decode",
+      "source_pages": [
+        "K25 Unicode17 Ch3 §3.9; K26 RFC3629 §§1,3–4,6"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.04",
+      "heading": "RDI04.04 — UTF-16 surrogate dan UTF-32",
+      "source_pages": [
+        "K25 Unicode17 Ch3 §3.9"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.05",
+      "heading": "RDI04.05 — Encoding schemes, BOM dan urutan byte",
+      "source_pages": [
+        "K25 Unicode17 Ch3 §§3.8–3.10; K26 RFC3629 §6"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.06",
+      "heading": "RDI04.06 — Normalisasi kanonis dan kompatibilitas",
+      "source_pages": [
+        "K25 Unicode17 Ch3 §3.11; UAX15 rev57 §§1.1–1.4"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.07",
+      "heading": "RDI04.07 — Grapheme cluster dan batas panjang teks",
+      "source_pages": [
+        "K25 UAX29 rev47 §§1,3,3.1.1"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.08",
+      "heading": "RDI04.08 — Base16, Base32 dan Base64 encoding data",
+      "source_pages": [
+        "K20 RFC4648 §§4,6,8"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.09",
+      "heading": "RDI04.09 — Padding, validasi, canonical dan base64url",
+      "source_pages": [
+        "K20 RFC4648 §§3–8"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI04.10",
+      "heading": "RDI04.10 — Roundtrip, kegagalan decoding dan desain kontrak teks",
+      "source_pages": [
+        "K25 Unicode17 Ch3 §§3.9–3.11; K26 RFC3629 §§3–4,6; K20 RFC4648 §§3–8"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.01",
+      "heading": "RDI05.01 — Operasi bitwise, mask dan ekstraksi field",
+      "source_pages": [
+        "K19 RV32I §§1.4.1–2; K6 §§3.3–4 pp48–55"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.02",
+      "heading": "RDI05.02 — Aljabar Boolean sebagai aljabar himpunan bit",
+      "source_pages": [
+        "K6 §§3.3–4 pp48–55; K9 §II reprint pp472–476"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.03",
+      "heading": "RDI05.03 — Tabel kebenaran, sintesis dan batas penyederhanaan",
+      "source_pages": [
+        "K6 §§3.3–4 dan Problems 3.5–6,3.13–16; K9 §II reprint pp472–476"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.04",
+      "heading": "RDI05.04 — Kode Gray dan jarak transisi",
+      "source_pages": [
+        "K27 Princeton COS226 Fall 2010 slides30–32; proof reflected Gray orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.05",
+      "heading": "RDI05.05 — Jarak Hamming dan batas deteksi galat",
+      "source_pages": [
+        "K28 MIT18.200 S24 L21–22 pp1–5"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.06",
+      "heading": "RDI05.06 — Paritas, pengulangan dan kode koreksi Hamming",
+      "source_pages": [
+        "K28 MIT18.200 S24 L21–22 pp1–5; penurunan SECDED orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.07",
+      "heading": "RDI05.07 — Pengodean keadaan binary, one-hot dan keadaan tidak sah",
+      "source_pages": [
+        "K28b MIT6.004 S17 Ch6; K6 §§5.4,9.2–9.4"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI05.08",
+      "heading": "RDI05.08 — Invarian representasi dan batas jumlah keadaan",
+      "source_pages": [
+        "K28b MIT6.004 S17 Ch6; K6 §§5.4,9.2–9.4"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.01",
       "heading": "RDI06.01 — Bijection, aturan jumlah dan hasil kali",
       "source_pages": [
         "K6 §14.1–2 pp551–555, problems591–599"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.02",
       "heading": "RDI06.02 — Aturan hasil kali umum, percabangan dan permutasi parsial",
       "source_pages": [
         "K6 §14.3 pp555–559, problems591–599"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.03",
       "heading": "RDI06.03 — Pencacahan k-ke-satu, penempatan tak berlabel dan siklus",
       "source_pages": [
         "K6 §14.4 pp559–562, problems591–599"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.04",
       "heading": "RDI06.04 — Subset, kombinasi dan stars-and-bars",
       "source_pages": [
         "K6 §14.5 pp562–564, problems591–599"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.05",
       "heading": "RDI06.05 — Pemisahan berurutan, multiset dan teorema multinomial",
       "source_pages": [
         "K6 §14.6 pp564–567; problem families602–624"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.06",
       "heading": "RDI06.06 — Pencacahan campuran dan penanganan duplikasi",
       "source_pages": [
         "K6 §14.7 pp567–572; problem families602–624"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.07",
       "heading": "RDI06.07 — Prinsip pigeonhole, tabrakan dan keberadaan konstruktif",
       "source_pages": [
         "K6 §14.8 pp572–581; problem families602–624"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.08",
       "heading": "RDI06.08 — Inklusi–eksklusi, derangement, surjeksi dan totien",
       "source_pages": [
         "K6 §14.9 pp581–587; problem families602–624"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI06.09",
       "heading": "RDI06.09 — Identitas kombinatorial dan pembuktian dua cara",
       "source_pages": [
         "K6 §14.10 pp587–591; problem families602–624"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.01",
+      "heading": "RDI07.01 — Deret pembangkit formal dan aljabar koefisien",
+      "source_pages": [
+        "K6 Ch15 pp627–646; deret formal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.02",
+      "heading": "RDI07.02 — Produk, konvolusi dan pencacahan komposisi",
+      "source_pages": [
+        "K6 Ch15 pp627–646; produk dan konvolusi"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.03",
+      "heading": "RDI07.03 — Pembatasan pilihan dan ekstraksi koefisien",
+      "source_pages": [
+        "K6 Ch15 pp627–646; pencacahan dengan batas"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.04",
+      "heading": "RDI07.04 — Fungsi rasional, pecahan parsial dan pole berulang",
+      "source_pages": [
+        "K6 Ch15 pp627–646; pecahan parsial formal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.05",
+      "heading": "RDI07.05 — Rekurensi diskret, ekspansi dan pembuktian induktif",
+      "source_pages": [
+        "K6 Ch21 pp867–889; induksi rekurensi"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.06",
+      "heading": "RDI07.06 — Rekurensi linear homogen dan akar karakteristik",
+      "source_pages": [
+        "K6 Ch21 pp867–889; akar karakteristik"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.07",
+      "heading": "RDI07.07 — Rekurensi nonhomogen dan deret pembangkit",
+      "source_pages": [
+        "K6 Ch15 pp627–646 dan Ch21 pp867–889"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI07.08",
+      "heading": "RDI07.08 — Rekurensi divide-and-conquer dan batas pertumbuhan",
+      "source_pages": [
+        "K6 Ch21 pp867–889; analisis divide-and-conquer"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI08.01",
       "heading": "RDI08.01 — Pengurutan topologis dan DAG",
       "source_pages": [
         "K6 §9.5 pp327–331"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI08.02",
       "heading": "RDI08.02 — Rantai, kedalaman dan penjadwalan unit",
       "source_pages": [
         "K6 §9.5 pp331–334"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI08.03",
       "heading": "RDI08.03 — Partisi antirantai dan batas tinggi-lebar",
       "source_pages": [
         "K6 §9.5 pp333–337"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI08.04",
       "heading": "RDI08.04 — Poset, penutupan dan diagram Hasse",
       "source_pages": [
         "K6 §9.6 pp337–338"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI08.05",
       "heading": "RDI08.05 — Downset, containment dan isomorfisme poset",
       "source_pages": [
         "K6 §§9.6–9.8 pp337–340"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI08.06",
       "heading": "RDI08.06 — Urutan total, produk dan keterbandingan",
       "source_pages": [
         "K6 §§9.8–9.9 pp340–341"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI08.07",
       "heading": "RDI08.07 — Relasi ekuivalen, quotient dan SCC",
       "source_pages": [
         "K6 §§9.10–9.11 pp341–343; SCC enrichment"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.08",
+      "heading": "RDI08.08 — Routing permutasi dan metrik jaringan",
+      "source_pages": [
+        "K6 Ch10 pp373–386, problems387–392; routing"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.09",
+      "heading": "RDI08.09 — Jaringan pohon biner dan array",
+      "source_pages": [
+        "K6 Ch10 pp373–386, problems387–392; jaringan pohon dan array"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.10",
+      "heading": "RDI08.10 — Jaringan butterfly dan batas kongesti",
+      "source_pages": [
+        "K6 Ch10 pp373–386, problems387–392; butterfly"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.11",
+      "heading": "RDI08.11 — Jaringan Beneš dan routing bebas kongesti",
+      "source_pages": [
+        "K6 Ch10 pp373–386, problems387–392; Beneš"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.12",
+      "heading": "RDI08.12 — Graf sederhana, derajat dan paritas",
+      "source_pages": [
+        "K6 Ch11 pp393–401; graf dan degree"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.13",
+      "heading": "RDI08.13 — Isomorfisme dan batas invarian graf",
+      "source_pages": [
+        "K6 Ch11 pp393–401; isomorfisme"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.14",
+      "heading": "RDI08.14 — Walk, path, siklus dan subgraf",
+      "source_pages": [
+        "K6 Ch11 pp393–401; path dan walk"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.15",
+      "heading": "RDI08.15 — Komponen dan batas konektivitas",
+      "source_pages": [
+        "K6 Ch11 pp393–401; konektivitas"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.16",
+      "heading": "RDI08.16 — Siklus ganjil dan pewarnaan dua warna",
+      "source_pages": [
+        "K6 Ch11 pp393–401; bipartit dan odd cycle"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.17",
+      "heading": "RDI08.17 — Bridge, edge-connectivity dan lintasan saling bebas",
+      "source_pages": [
+        "K6 Ch11 pp393–401; bridge dan connectivity"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.18",
+      "heading": "RDI08.18 — Matching bipartit dan teorema Hall",
+      "source_pages": [
+        "K6 §§11.5–7 pp401–417; Hall"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.19",
+      "heading": "RDI08.19 — Stabilitas matching dan contoh kegagalan",
+      "source_pages": [
+        "K6 §§11.5–7 pp401–417; stable matching"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.20",
+      "heading": "RDI08.20 — Deferred acceptance, invariant dan terminasi",
+      "source_pages": [
+        "K6 §§11.5–7 pp401–417; deferred acceptance"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.21",
+      "heading": "RDI08.21 — Optimalitas proposer dan batas utilitas",
+      "source_pages": [
+        "K6 §§11.5–7 pp401–417; optimalitas proposer"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.22",
+      "heading": "RDI08.22 — Pewarnaan graf dan batas greedy",
+      "source_pages": [
+        "K6 §§11.5–7 pp401–417; coloring"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.23",
+      "heading": "RDI08.23 — Pohon, hutan dan spanning tree",
+      "source_pages": [
+        "K6 §11.10 pp424–432; trees"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.24",
+      "heading": "RDI08.24 — Minimum spanning tree dan cut exchange",
+      "source_pages": [
+        "K6 §11.10 pp424–432; minimum spanning tree"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.25",
+      "heading": "RDI08.25 — Embedding planar dan rumus Euler",
+      "source_pages": [
+        "K6 Ch12 pp473–492; Euler"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.26",
+      "heading": "RDI08.26 — Derajat muka dan batas planar",
+      "source_pages": [
+        "K6 Ch12 pp473–492; planar bounds"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.27",
+      "heading": "RDI08.27 — Teorema lima warna dan batas",
+      "source_pages": [
+        "K6 Ch12 pp473–492; five-color"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI08.28",
+      "heading": "RDI08.28 — Polihedron regular, minor dan subdivision",
+      "source_pages": [
+        "K6 Ch12 pp473–492; regular polyhedra/minor/subdivision"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI09.01",
       "heading": "RDI09.01 — Ruang sampel, kejadian dan ukuran peluang",
       "source_pages": [
         "K6 §16.1–2 pp667–674"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI09.02",
       "heading": "RDI09.02 — Hasil tidak ekuiprobabel dan pohon kejadian",
       "source_pages": [
         "K6 §16.2 pp670–674"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI09.03",
       "heading": "RDI09.03 — Model kebijakan observasi dan peristiwa tersembunyi",
       "source_pages": [
         "K6 §16.1,16.2 pp667–674"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI09.04",
       "heading": "RDI09.04 — Komplemen, tabrakan dan batas union",
       "source_pages": [
         "K6 §§16.3–16.4 pp675–684"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI09.05",
       "heading": "RDI09.05 — Kejadian tak hingga terhitung dan pengulangan",
       "source_pages": [
         "K6 §16.5 pp684–690"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI09.06",
       "heading": "RDI09.06 — Perbandingan distribusi dan batas model",
       "source_pages": [
         "K6 §§16.2–16.5 pp670–690; problem family pp691–696"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI10.01",
       "heading": "RDI10.01 — Peluang bersyarat dan informasi pengamatan",
       "source_pages": [
         "K6 §§17.1–17.2 pp697–701"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI10.02",
       "heading": "RDI10.02 — Aturan rantai dan pohon bersyarat",
       "source_pages": [
         "K6 §§17.3–17.4 pp701–704"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI10.03",
       "heading": "RDI10.03 — Sampling tanpa pengembalian dan campuran",
       "source_pages": [
         "K6 §17.4 pp704–712; source order-stat counterexample p704"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI10.04",
       "heading": "RDI10.04 — Bayes, base rate dan invers likelihood",
       "source_pages": [
         "K6 §§17.4–17.5 pp704–711"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI10.05",
       "heading": "RDI10.05 — Paradoks Simpson dan interpretasi peluang",
       "source_pages": [
         "K6 §§17.6–17.7 pp712–714"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI10.06",
       "heading": "RDI10.06 — Independensi pasangan dan peristiwa",
       "source_pages": [
         "K6 §17.8 pp714–717"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI10.07",
       "heading": "RDI10.07 — Independensi k-arah dan batas asumsi",
       "source_pages": [
         "K6 §17.8 pp717–720; problem family pp721–738"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI11.01",
       "heading": "RDI11.01 — Variabel acak, kejadian dan indikator",
       "source_pages": [
         "K6 §18.1 pp739–742"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI11.02",
       "heading": "RDI11.02 — Distribusi gabungan, independensi dan transformasi",
       "source_pages": [
         "K6 §18.1 pp740–743"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI11.03",
       "heading": "RDI11.03 — PMF, CDF dan dukungan",
       "source_pages": [
         "K6 §§18.2–18.3 pp743–746"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI11.04",
       "heading": "RDI11.04 — Bernoulli, uniform diskret dan binomial",
       "source_pages": [
         "K6 §18.3 pp745–750"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     },
     {
       "id": "RDI11.05",
       "heading": "RDI11.05 — Ambang acak dan perbandingan distribusi",
       "source_pages": [
         "K6 §18.3.3 pp746–749; problem families772–788"
-      ]
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI11.06",
+      "heading": "RDI11.06 — Ekspektasi dan transformasi nonlinear",
+      "source_pages": [
+        "K6 Ch18 pp751–771; nonlinear transforms"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI11.07",
+      "heading": "RDI11.07 — Ekspektasi bersyarat dan hukum total",
+      "source_pages": [
+        "K6 Ch18 pp751–771; conditional expectation"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI11.08",
+      "heading": "RDI11.08 — Waktu tunggu geometrik dan kegagalan",
+      "source_pages": [
+        "K6 Ch18 pp751–771; geometric response"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI11.09",
+      "heading": "RDI11.09 — Linearitas, produk independen dan pencacahan indikator",
+      "source_pages": [
+        "K6 Ch18 pp751–771; linearity/product/indicators"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI11.10",
+      "heading": "RDI11.10 — Coupon collector dan ekspektasi tak hingga",
+      "source_pages": [
+        "K6 Ch18 pp751–771; coupon collector"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.01",
+      "heading": "RDI12.01 — Ketaksamaan Markov, shift dan ketajaman",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; Markov"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.02",
+      "heading": "RDI12.02 — Simpangan baku, Chebyshev dan Cantelli",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; Chebyshev dan Cantelli orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.03",
+      "heading": "RDI12.03 — Variansi, kovariansi dan korelasi",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; variance/covariance"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.04",
+      "heading": "RDI12.04 — Variansi Bernoulli, binomial dan geometrik",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; Bernoulli/binomial/geometric"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.05",
+      "heading": "RDI12.05 — Estimator sampling dan ukuran sampel",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; sampling"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.06",
+      "heading": "RDI12.06 — Confidence dan posterior: batas interpretasi",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; interpretasi confidence"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.07",
+      "heading": "RDI12.07 — Chernoff dan kejadian independen nol",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; Chernoff"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI12.08",
+      "heading": "RDI12.08 — Ekor berat, ekspektasi tak hingga dan pengulangan",
+      "source_pages": [
+        "K6 Ch19 pp789–817, exercises818–837; heavy tail"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI13.01",
+      "heading": "RDI13.01 — Random walk berhingga dan hitting probability",
+      "source_pages": [
+        "K6 Ch20 pp839–853, exercises854–864; finite walk"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI13.02",
+      "heading": "RDI13.02 — Waktu serap rata-rata, drift dan batas",
+      "source_pages": [
+        "K6 Ch20 pp839–853, exercises854–864; absorption"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI13.03",
+      "heading": "RDI13.03 — Random walk tak berbatas dan mean tak hingga",
+      "source_pages": [
+        "K6 Ch20 pp839–853, exercises854–864; unbounded walk"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI13.04",
+      "heading": "RDI13.04 — Transisi graf, distribusi stasioner dan damping",
+      "source_pages": [
+        "K6 Ch20 pp839–853, exercises854–864; graph transition/stationary"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI14.01",
+      "heading": "RDI14.01 — Spesifikasi format data dan bukti roundtrip",
+      "source_pages": [
+        "K19 RV32I §1.1; K20 RFC4648; K25 Unicode Ch3; K26 RFC3629 §§3–4; kontrak orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI14.02",
+      "heading": "RDI14.02 — Pemodelan diskret, batas keadaan dan ketepatan numerik",
+      "source_pages": [
+        "K6 §§14.1–14.5,14.8–14.9 pp551–564,572–587; K23 N1275 §4, K24"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI14.03",
+      "heading": "RDI14.03 — Audit klaim probabilitas dan representasi",
+      "source_pages": [
+        "K6 Ch16–19 pp667–817; audit probabilitas dan checksum orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
+    },
+    {
+      "id": "RDI14.04",
+      "heading": "RDI14.04 — Evaluasi akhir Representation of Information & Discrete Mathematics",
+      "source_pages": [
+        "Sintesis naskah RDI01–14 dan locator K6,K19–K28b; soal orisinal"
+      ],
+      "source_status": "Sumber terpilih telah ditinjau; bukti naskah orisinal, tidak mengklaim pembacaan semua buku/standar."
     }
   ]
 }

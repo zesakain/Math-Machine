@@ -1,4 +1,544 @@
 {
+  "RDI01.01": {
+    "source_pages": [
+      "K4 Pendahuluan; K19 RV32I §1.1; K6 Problem3.5 pp63–64; pengayaan capacity"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
+        "heading": "RDI01.01 — Bit, pola, nilai dan kapasitas representasi"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI01.02": {
+    "source_pages": [
+      "K6 §8.1.2 pp245–246; K20 RFC4648 §8; derivasi positional orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
+        "heading": "RDI01.02 — Sistem posisional dan nilai suatu digit"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI01.03": {
+    "source_pages": [
+      "K6 §8.1.2 pp245–246; pembuktian konversi/Horner orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
+        "heading": "RDI01.03 — Konversi basis dengan pembagian Euclid dan Horner"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. 26 numeral conversions and 3840 BigInt roundtrips verified independently."
+  },
+  "RDI01.04": {
+    "source_pages": [
+      "K20 RFC4648 §§4,6,8; K6 §8.1.2 pp245–246"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
+        "heading": "RDI01.04 — Panjang numeral dan pengelompokan basis pangkat"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. 26 numeral conversions and 3840 BigInt roundtrips verified independently."
+  },
+  "RDI01.05": {
+    "source_pages": [
+      "K6 §8.1.2 pp245–246, §§8.6–8.7 pp263–268; derivasi pecahan radix"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch01-01b-fractions-byte-order.md",
+        "heading": "RDI01.05 — Pecahan radix, terminasi dan ekspansi berulang"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI01.06": {
+    "source_pages": [
+      "K19 RV32I §1.6; K20 RFC4648 §6; serialisasi orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch01-01b-fractions-byte-order.md",
+        "heading": "RDI01.06 — Urutan byte, serialisasi dan batas format"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.01": {
+    "source_pages": [
+      "K6 §§8.1.2,8.6–8.7 pp245–246,263–268; K23 N3096 §6.2.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01a-integer-representation.md",
+        "heading": "RDI02.01 — Integer unsigned dan aritmetika modulo"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.02": {
+    "source_pages": [
+      "K23 N3096 §6.2.6.2 pp41–42; perbandingan kode matematis orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01a-integer-representation.md",
+        "heading": "RDI02.02 — Sign-magnitude, one's complement dan two's complement"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.03": {
+    "source_pages": [
+      "K23 N3096 §6.2.6.2 pp41–42; K6 §§8.6–8.7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01a-integer-representation.md",
+        "heading": "RDI02.03 — Bobot tanda, rentang dan invers two's complement"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.04": {
+    "source_pages": [
+      "K19 RV32I §§1.4.1–2; K6 §§8.6–8.7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01a-integer-representation.md",
+        "heading": "RDI02.04 — Penjumlahan, pengurangan dan negasi berlebar tetap"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.05": {
+    "source_pages": [
+      "K19 RV32I §1.4.2; K23 N3096 §§6.2.5,6.5; bukti batas orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01a-integer-representation.md",
+        "heading": "RDI02.05 — Carry, borrow dan signed overflow"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.06": {
+    "source_pages": [
+      "K19 RV32I §§1.4.1–2; K23 N3096 §§6.2.6.2,6.3.1.1,6.3.1.3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01b-integer-operations.md",
+        "heading": "RDI02.06 — Perluasan tanda, zero extension dan penyempitan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.07": {
+    "source_pages": [
+      "K19 RV32I §§1.4.1–2,1.5.2; K23 N3096 §§6.3.1.8,6.5.7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01b-integer-operations.md",
+        "heading": "RDI02.07 — Perbandingan signed/unsigned dan pergeseran"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.08": {
+    "source_pages": [
+      "K19 M §§12.1–2; K23 N3096 §6.5.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01b-integer-operations.md",
+        "heading": "RDI02.08 — Perkalian, lebar hasil dan pembagian integer"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.09": {
+    "source_pages": [
+      "K6 §8.9 pp271–272; pembuktian Euclid dan invers orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01b-integer-operations.md",
+        "heading": "RDI02.09 — Kongruensi, invers modular dan batas pembatalan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI02.10": {
+    "source_pages": [
+      "K19 RV32I §1.4.2 dan M §§12.1–2; K23 N3096 §§6.2.5,6.5,6.5.5,6.5.7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch02-01b-integer-operations.md",
+        "heading": "RDI02.10 — Kontrak aritmetika, cek overflow dan batas bahasa/ISA"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.01": {
+    "source_pages": [
+      "K23 WG14 N1275 draft TR §4.1.1,§4.2; K24 ARM CMSIS-DSP fixed-point aliases"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01a-fixed-point.md",
+        "heading": "RDI03.01 — Fixed-point sebagai bilangan bulat berskala"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI03.02": {
+    "source_pages": [
+      "K23 N1275 draft §4 pp6,14–15; K24 ARM CMSIS-DSP fixed point/BasicShift"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01a-fixed-point.md",
+        "heading": "RDI03.02 — Penyelarasan skala, pembulatan dan saturasi fixed-point"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI03.03": {
+    "source_pages": [
+      "K22 Oracle NCG Ch2 dan Goldberg §Floating Point Formats; K23 N3096 Annex F"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01b-float-formats.md",
+        "heading": "RDI03.03 — Floating-point ternormalisasi dan rentang"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.04": {
+    "source_pages": [
+      "K22 Oracle NCG Ch2 Single Format; K21 IEEE754 metadata dan background"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01b-float-formats.md",
+        "heading": "RDI03.04 — Format binary32 dan batas eksponen"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.05": {
+    "source_pages": [
+      "K22 Oracle NCG Ch2 Double Format; K21 IEEE754 metadata dan background"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01b-float-formats.md",
+        "heading": "RDI03.05 — Format binary64, presisi dan tata letak"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.06": {
+    "source_pages": [
+      "K22 Oracle NCG Ch2, Underflow; Goldberg §Denormalized Numbers"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01b-float-formats.md",
+        "heading": "RDI03.06 — Subnormal dan gradual underflow"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.07": {
+    "source_pages": [
+      "K22 Oracle NCG Ch2; Goldberg §Special Quantities; K21 background"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01b-float-formats.md",
+        "heading": "RDI03.07 — Nol bertanda, tak hingga dan NaN"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.08": {
+    "source_pages": [
+      "K22 Goldberg rounding dan Oracle Ch4; K23 N3096 Annex F.3–F.10 pp506–518"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01c-float-rounding.md",
+        "heading": "RDI03.08 — Mode pembulatan dan ties-to-even"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.09": {
+    "source_pages": [
+      "K22 Goldberg §§Relative Error and Ulps, Guard Digits; Oracle Ch2"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01c-float-rounding.md",
+        "heading": "RDI03.09 — ULP, galat absolut dan relatif"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.10": {
+    "source_pages": [
+      "K21 WG background exceptions; K22 Oracle Ch4; K23 N3096 Annex F.3–F.10 pp506–518"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01c-float-rounding.md",
+        "heading": "RDI03.10 — Flag pengecualian, overflow dan underflow"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI03.11": {
+    "source_pages": [
+      "K22 Goldberg & Oracle Ch2/4; K23 N3096 Annex F.3–F.10; derivasi FMA orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch03-01c-float-rounding.md",
+        "heading": "RDI03.11 — Nonasosiativitas, cancellation, FMA dan reproduktibilitas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.01": {
+    "source_pages": [
+      "K25 Unicode17 Ch2 §§2.1–2.7, Ch3 §3.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01a-unicode-foundations.md",
+        "heading": "RDI04.01 — Karakter abstrak, glyph, code point dan scalar value"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.02": {
+    "source_pages": [
+      "K26 RFC20 §§2–3; K25 Unicode17 Ch2 §§2.1–2.7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01a-unicode-foundations.md",
+        "heading": "RDI04.02 — ASCII, kodifikasi dan kompatibilitas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.03": {
+    "source_pages": [
+      "K25 Unicode17 Ch3 §3.9; K26 RFC3629 §§1,3–4,6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01a-unicode-foundations.md",
+        "heading": "RDI04.03 — UTF-8 validasi, encode dan decode"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.04": {
+    "source_pages": [
+      "K25 Unicode17 Ch3 §3.9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01a-unicode-foundations.md",
+        "heading": "RDI04.04 — UTF-16 surrogate dan UTF-32"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.05": {
+    "source_pages": [
+      "K25 Unicode17 Ch3 §§3.8–3.10; K26 RFC3629 §6"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01a-unicode-foundations.md",
+        "heading": "RDI04.05 — Encoding schemes, BOM dan urutan byte"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.06": {
+    "source_pages": [
+      "K25 Unicode17 Ch3 §3.11; UAX15 rev57 §§1.1–1.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01b-normalization-data-encoding.md",
+        "heading": "RDI04.06 — Normalisasi kanonis dan kompatibilitas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.07": {
+    "source_pages": [
+      "K25 UAX29 rev47 §§1,3,3.1.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01b-normalization-data-encoding.md",
+        "heading": "RDI04.07 — Grapheme cluster dan batas panjang teks"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.08": {
+    "source_pages": [
+      "K20 RFC4648 §§4,6,8"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01b-normalization-data-encoding.md",
+        "heading": "RDI04.08 — Base16, Base32 dan Base64 encoding data"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.09": {
+    "source_pages": [
+      "K20 RFC4648 §§3–8"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01b-normalization-data-encoding.md",
+        "heading": "RDI04.09 — Padding, validasi, canonical dan base64url"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI04.10": {
+    "source_pages": [
+      "K25 Unicode17 Ch3 §§3.9–3.11; K26 RFC3629 §§3–4,6; K20 RFC4648 §§3–8"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch04-01b-normalization-data-encoding.md",
+        "heading": "RDI04.10 — Roundtrip, kegagalan decoding dan desain kontrak teks"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.01": {
+    "source_pages": [
+      "K19 RV32I §§1.4.1–2; K6 §§3.3–4 pp48–55"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01a-bitwise-boolean.md",
+        "heading": "RDI05.01 — Operasi bitwise, mask dan ekstraksi field"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.02": {
+    "source_pages": [
+      "K6 §§3.3–4 pp48–55; K9 §II reprint pp472–476"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01a-bitwise-boolean.md",
+        "heading": "RDI05.02 — Aljabar Boolean sebagai aljabar himpunan bit"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.03": {
+    "source_pages": [
+      "K6 §§3.3–4 dan Problems 3.5–6,3.13–16; K9 §II reprint pp472–476"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01a-bitwise-boolean.md",
+        "heading": "RDI05.03 — Tabel kebenaran, sintesis dan batas penyederhanaan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.04": {
+    "source_pages": [
+      "K27 Princeton COS226 Fall 2010 slides30–32; proof reflected Gray orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01a-bitwise-boolean.md",
+        "heading": "RDI05.04 — Kode Gray dan jarak transisi"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.05": {
+    "source_pages": [
+      "K28 MIT18.200 S24 L21–22 pp1–5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01b-error-state-coding.md",
+        "heading": "RDI05.05 — Jarak Hamming dan batas deteksi galat"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.06": {
+    "source_pages": [
+      "K28 MIT18.200 S24 L21–22 pp1–5; penurunan SECDED orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01b-error-state-coding.md",
+        "heading": "RDI05.06 — Paritas, pengulangan dan kode koreksi Hamming"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.07": {
+    "source_pages": [
+      "K28b MIT6.004 S17 Ch6; K6 §§5.4,9.2–9.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01b-error-state-coding.md",
+        "heading": "RDI05.07 — Pengodean keadaan binary, one-hot dan keadaan tidak sah"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI05.08": {
+    "source_pages": [
+      "K28b MIT6.004 S17 Ch6; K6 §§5.4,9.2–9.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch05-01b-error-state-coding.md",
+        "heading": "RDI05.08 — Invarian representasi dan batas jumlah keadaan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
   "RDI06.01": {
     "source_pages": [
       "K6 §14.1–2 pp551–555, problems591–599"
@@ -46,6 +586,498 @@
       }
     ],
     "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI06.05": {
+    "source_pages": [
+      "K6 §14.6 pp564–567; problem families602–624"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
+        "heading": "RDI06.05 — Pemisahan berurutan, multiset dan teorema multinomial"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI06.06": {
+    "source_pages": [
+      "K6 §14.7 pp567–572; problem families602–624"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
+        "heading": "RDI06.06 — Pencacahan campuran dan penanganan duplikasi"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI06.07": {
+    "source_pages": [
+      "K6 §14.8 pp572–581; problem families602–624"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
+        "heading": "RDI06.07 — Prinsip pigeonhole, tabrakan dan keberadaan konstruktif"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI06.08": {
+    "source_pages": [
+      "K6 §14.9 pp581–587; problem families602–624"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
+        "heading": "RDI06.08 — Inklusi–eksklusi, derangement, surjeksi dan totien"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI06.09": {
+    "source_pages": [
+      "K6 §14.10 pp587–591; problem families602–624"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
+        "heading": "RDI06.09 — Identitas kombinatorial dan pembuktian dua cara"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI07.01": {
+    "source_pages": [
+      "K6 Ch15 pp627–646; deret formal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01a-generating-functions.md",
+        "heading": "RDI07.01 — Deret pembangkit formal dan aljabar koefisien"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI07.02": {
+    "source_pages": [
+      "K6 Ch15 pp627–646; produk dan konvolusi"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01a-generating-functions.md",
+        "heading": "RDI07.02 — Produk, konvolusi dan pencacahan komposisi"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI07.03": {
+    "source_pages": [
+      "K6 Ch15 pp627–646; pencacahan dengan batas"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01a-generating-functions.md",
+        "heading": "RDI07.03 — Pembatasan pilihan dan ekstraksi koefisien"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI07.04": {
+    "source_pages": [
+      "K6 Ch15 pp627–646; pecahan parsial formal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01a-generating-functions.md",
+        "heading": "RDI07.04 — Fungsi rasional, pecahan parsial dan pole berulang"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI07.05": {
+    "source_pages": [
+      "K6 Ch21 pp867–889; induksi rekurensi"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01b-recurrences.md",
+        "heading": "RDI07.05 — Rekurensi diskret, ekspansi dan pembuktian induktif"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI07.06": {
+    "source_pages": [
+      "K6 Ch21 pp867–889; akar karakteristik"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01b-recurrences.md",
+        "heading": "RDI07.06 — Rekurensi linear homogen dan akar karakteristik"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI07.07": {
+    "source_pages": [
+      "K6 Ch15 pp627–646 dan Ch21 pp867–889"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01b-recurrences.md",
+        "heading": "RDI07.07 — Rekurensi nonhomogen dan deret pembangkit"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI07.08": {
+    "source_pages": [
+      "K6 Ch21 pp867–889; analisis divide-and-conquer"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch07-01b-recurrences.md",
+        "heading": "RDI07.08 — Rekurensi divide-and-conquer dan batas pertumbuhan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.01": {
+    "source_pages": [
+      "K6 §9.5 pp327–331"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
+        "heading": "RDI08.01 — Pengurutan topologis dan DAG"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI08.02": {
+    "source_pages": [
+      "K6 §9.5 pp331–334"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
+        "heading": "RDI08.02 — Rantai, kedalaman dan penjadwalan unit"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI08.03": {
+    "source_pages": [
+      "K6 §9.5 pp333–337"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
+        "heading": "RDI08.03 — Partisi antirantai dan batas tinggi-lebar"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI08.04": {
+    "source_pages": [
+      "K6 §9.6 pp337–338"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
+        "heading": "RDI08.04 — Poset, penutupan dan diagram Hasse"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI08.05": {
+    "source_pages": [
+      "K6 §§9.6–9.8 pp337–340"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
+        "heading": "RDI08.05 — Downset, containment dan isomorfisme poset"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI08.06": {
+    "source_pages": [
+      "K6 §§9.8–9.9 pp340–341"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
+        "heading": "RDI08.06 — Urutan total, produk dan keterbandingan"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI08.07": {
+    "source_pages": [
+      "K6 §§9.10–9.11 pp341–343; SCC enrichment"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
+        "heading": "RDI08.07 — Relasi ekuivalen, quotient dan SCC"
+      }
+    ],
+    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI08.08": {
+    "source_pages": [
+      "K6 Ch10 pp373–386, problems387–392; routing"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01b-networks.md",
+        "heading": "RDI08.08 — Routing permutasi dan metrik jaringan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.09": {
+    "source_pages": [
+      "K6 Ch10 pp373–386, problems387–392; jaringan pohon dan array"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01b-networks.md",
+        "heading": "RDI08.09 — Jaringan pohon biner dan array"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.10": {
+    "source_pages": [
+      "K6 Ch10 pp373–386, problems387–392; butterfly"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01b-networks.md",
+        "heading": "RDI08.10 — Jaringan butterfly dan batas kongesti"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.11": {
+    "source_pages": [
+      "K6 Ch10 pp373–386, problems387–392; Beneš"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-01b-networks.md",
+        "heading": "RDI08.11 — Jaringan Beneš dan routing bebas kongesti"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.12": {
+    "source_pages": [
+      "K6 Ch11 pp393–401; graf dan degree"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02a-undirected-graphs.md",
+        "heading": "RDI08.12 — Graf sederhana, derajat dan paritas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.13": {
+    "source_pages": [
+      "K6 Ch11 pp393–401; isomorfisme"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02a-undirected-graphs.md",
+        "heading": "RDI08.13 — Isomorfisme dan batas invarian graf"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.14": {
+    "source_pages": [
+      "K6 Ch11 pp393–401; path dan walk"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02a-undirected-graphs.md",
+        "heading": "RDI08.14 — Walk, path, siklus dan subgraf"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.15": {
+    "source_pages": [
+      "K6 Ch11 pp393–401; konektivitas"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02a-undirected-graphs.md",
+        "heading": "RDI08.15 — Komponen dan batas konektivitas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.16": {
+    "source_pages": [
+      "K6 Ch11 pp393–401; bipartit dan odd cycle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02a-undirected-graphs.md",
+        "heading": "RDI08.16 — Siklus ganjil dan pewarnaan dua warna"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.17": {
+    "source_pages": [
+      "K6 Ch11 pp393–401; bridge dan connectivity"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02a-undirected-graphs.md",
+        "heading": "RDI08.17 — Bridge, edge-connectivity dan lintasan saling bebas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.18": {
+    "source_pages": [
+      "K6 §§11.5–7 pp401–417; Hall"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02b-matching-coloring.md",
+        "heading": "RDI08.18 — Matching bipartit dan teorema Hall"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.19": {
+    "source_pages": [
+      "K6 §§11.5–7 pp401–417; stable matching"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02b-matching-coloring.md",
+        "heading": "RDI08.19 — Stabilitas matching dan contoh kegagalan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.20": {
+    "source_pages": [
+      "K6 §§11.5–7 pp401–417; deferred acceptance"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02b-matching-coloring.md",
+        "heading": "RDI08.20 — Deferred acceptance, invariant dan terminasi"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.21": {
+    "source_pages": [
+      "K6 §§11.5–7 pp401–417; optimalitas proposer"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02b-matching-coloring.md",
+        "heading": "RDI08.21 — Optimalitas proposer dan batas utilitas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.22": {
+    "source_pages": [
+      "K6 §§11.5–7 pp401–417; coloring"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-02b-matching-coloring.md",
+        "heading": "RDI08.22 — Pewarnaan graf dan batas greedy"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.23": {
+    "source_pages": [
+      "K6 §11.10 pp424–432; trees"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-03a-trees-planarity.md",
+        "heading": "RDI08.23 — Pohon, hutan dan spanning tree"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.24": {
+    "source_pages": [
+      "K6 §11.10 pp424–432; minimum spanning tree"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-03a-trees-planarity.md",
+        "heading": "RDI08.24 — Minimum spanning tree dan cut exchange"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.25": {
+    "source_pages": [
+      "K6 Ch12 pp473–492; Euler"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-03a-trees-planarity.md",
+        "heading": "RDI08.25 — Embedding planar dan rumus Euler"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.26": {
+    "source_pages": [
+      "K6 Ch12 pp473–492; planar bounds"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-03a-trees-planarity.md",
+        "heading": "RDI08.26 — Derajat muka dan batas planar"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.27": {
+    "source_pages": [
+      "K6 Ch12 pp473–492; five-color"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-03a-trees-planarity.md",
+        "heading": "RDI08.27 — Teorema lima warna dan batas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI08.28": {
+    "source_pages": [
+      "K6 Ch12 pp473–492; regular polyhedra/minor/subdivision"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch08-03a-trees-planarity.md",
+        "heading": "RDI08.28 — Polihedron regular, minor dan subdivision"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
   },
   "RDI09.01": {
     "source_pages": [
@@ -115,114 +1147,6 @@
       {
         "path": "books/representation-and-discrete-math/ch09-01a-probability-foundations.md",
         "heading": "RDI09.06 — Perbandingan distribusi dan batas model"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI01.01": {
-    "source_pages": [
-      "K4 Pendahuluan; K19 RV32I §1.1; K6 Problem3.5 pp63–64; pengayaan capacity"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
-        "heading": "RDI01.01 — Bit, pola, nilai dan kapasitas representasi"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI01.02": {
-    "source_pages": [
-      "K6 §8.1.2 pp245–246; K20 RFC4648 §8; derivasi positional orisinal"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
-        "heading": "RDI01.02 — Sistem posisional dan nilai suatu digit"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI01.03": {
-    "source_pages": [
-      "K6 §8.1.2 pp245–246; pembuktian konversi/Horner orisinal"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
-        "heading": "RDI01.03 — Konversi basis dengan pembagian Euclid dan Horner"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. 26 numeral conversions and 3840 BigInt roundtrips verified independently."
-  },
-  "RDI01.04": {
-    "source_pages": [
-      "K20 RFC4648 §§4,6,8; K6 §8.1.2 pp245–246"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch01-01a-radix-foundations.md",
-        "heading": "RDI01.04 — Panjang numeral dan pengelompokan basis pangkat"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. 26 numeral conversions and 3840 BigInt roundtrips verified independently."
-  },
-  "RDI06.05": {
-    "source_pages": [
-      "K6 §14.6 pp564–567; problem families602–624"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
-        "heading": "RDI06.05 — Pemisahan berurutan, multiset dan teorema multinomial"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI06.06": {
-    "source_pages": [
-      "K6 §14.7 pp567–572; problem families602–624"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
-        "heading": "RDI06.06 — Pencacahan campuran dan penanganan duplikasi"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI06.07": {
-    "source_pages": [
-      "K6 §14.8 pp572–581; problem families602–624"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
-        "heading": "RDI06.07 — Prinsip pigeonhole, tabrakan dan keberadaan konstruktif"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI06.08": {
-    "source_pages": [
-      "K6 §14.9 pp581–587; problem families602–624"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
-        "heading": "RDI06.08 — Inklusi–eksklusi, derangement, surjeksi dan totien"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI06.09": {
-    "source_pages": [
-      "K6 §14.10 pp587–591; problem families602–624"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch06-01b-counting-arguments.md",
-        "heading": "RDI06.09 — Identitas kombinatorial dan pembuktian dua cara"
       }
     ],
     "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
@@ -311,114 +1235,6 @@
     ],
     "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
   },
-  "RDI03.01": {
-    "source_pages": [
-      "K23 WG14 N1275 draft TR §4.1.1,§4.2; K24 ARM CMSIS-DSP fixed-point aliases"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch03-01a-fixed-point.md",
-        "heading": "RDI03.01 — Fixed-point sebagai bilangan bulat berskala"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI03.02": {
-    "source_pages": [
-      "K23 N1275 draft §4 pp6,14–15; K24 ARM CMSIS-DSP fixed point/BasicShift"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch03-01a-fixed-point.md",
-        "heading": "RDI03.02 — Penyelarasan skala, pembulatan dan saturasi fixed-point"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI08.01": {
-    "source_pages": [
-      "K6 §9.5 pp327–331"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
-        "heading": "RDI08.01 — Pengurutan topologis dan DAG"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI08.02": {
-    "source_pages": [
-      "K6 §9.5 pp331–334"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
-        "heading": "RDI08.02 — Rantai, kedalaman dan penjadwalan unit"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI08.03": {
-    "source_pages": [
-      "K6 §9.5 pp333–337"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
-        "heading": "RDI08.03 — Partisi antirantai dan batas tinggi-lebar"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI08.04": {
-    "source_pages": [
-      "K6 §9.6 pp337–338"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
-        "heading": "RDI08.04 — Poset, penutupan dan diagram Hasse"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI08.05": {
-    "source_pages": [
-      "K6 §§9.6–9.8 pp337–340"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
-        "heading": "RDI08.05 — Downset, containment dan isomorfisme poset"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI08.06": {
-    "source_pages": [
-      "K6 §§9.8–9.9 pp340–341"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
-        "heading": "RDI08.06 — Urutan total, produk dan keterbandingan"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
-  "RDI08.07": {
-    "source_pages": [
-      "K6 §§9.10–9.11 pp341–343; SCC enrichment"
-    ],
-    "manuscript": [
-      {
-        "path": "books/representation-and-discrete-math/ch08-01a-posets.md",
-        "heading": "RDI08.07 — Relasi ekuivalen, quotient dan SCC"
-      }
-    ],
-    "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
-  },
   "RDI11.01": {
     "source_pages": [
       "K6 §18.1 pp739–742"
@@ -478,5 +1294,257 @@
       }
     ],
     "audit": "Materi berdasarkan bagian sumber aktual tersebut, definisi/derivasi dan latihan orisinal dengan solusi terpisah diperiksa. "
+  },
+  "RDI11.06": {
+    "source_pages": [
+      "K6 Ch18 pp751–771; nonlinear transforms"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch11-01b-expectation.md",
+        "heading": "RDI11.06 — Ekspektasi dan transformasi nonlinear"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI11.07": {
+    "source_pages": [
+      "K6 Ch18 pp751–771; conditional expectation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch11-01b-expectation.md",
+        "heading": "RDI11.07 — Ekspektasi bersyarat dan hukum total"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI11.08": {
+    "source_pages": [
+      "K6 Ch18 pp751–771; geometric response"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch11-01b-expectation.md",
+        "heading": "RDI11.08 — Waktu tunggu geometrik dan kegagalan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI11.09": {
+    "source_pages": [
+      "K6 Ch18 pp751–771; linearity/product/indicators"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch11-01b-expectation.md",
+        "heading": "RDI11.09 — Linearitas, produk independen dan pencacahan indikator"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI11.10": {
+    "source_pages": [
+      "K6 Ch18 pp751–771; coupon collector"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch11-01b-expectation.md",
+        "heading": "RDI11.10 — Coupon collector dan ekspektasi tak hingga"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.01": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; Markov"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01a-variance-tail-bounds.md",
+        "heading": "RDI12.01 — Ketaksamaan Markov, shift dan ketajaman"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.02": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; Chebyshev dan Cantelli orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01a-variance-tail-bounds.md",
+        "heading": "RDI12.02 — Simpangan baku, Chebyshev dan Cantelli"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.03": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; variance/covariance"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01a-variance-tail-bounds.md",
+        "heading": "RDI12.03 — Variansi, kovariansi dan korelasi"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.04": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; Bernoulli/binomial/geometric"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01a-variance-tail-bounds.md",
+        "heading": "RDI12.04 — Variansi Bernoulli, binomial dan geometrik"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.05": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; sampling"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01b-sampling-concentration.md",
+        "heading": "RDI12.05 — Estimator sampling dan ukuran sampel"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.06": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; interpretasi confidence"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01b-sampling-concentration.md",
+        "heading": "RDI12.06 — Confidence dan posterior: batas interpretasi"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.07": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; Chernoff"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01b-sampling-concentration.md",
+        "heading": "RDI12.07 — Chernoff dan kejadian independen nol"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI12.08": {
+    "source_pages": [
+      "K6 Ch19 pp789–817, exercises818–837; heavy tail"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch12-01b-sampling-concentration.md",
+        "heading": "RDI12.08 — Ekor berat, ekspektasi tak hingga dan pengulangan"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI13.01": {
+    "source_pages": [
+      "K6 Ch20 pp839–853, exercises854–864; finite walk"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch13-01a-random-walk.md",
+        "heading": "RDI13.01 — Random walk berhingga dan hitting probability"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI13.02": {
+    "source_pages": [
+      "K6 Ch20 pp839–853, exercises854–864; absorption"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch13-01a-random-walk.md",
+        "heading": "RDI13.02 — Waktu serap rata-rata, drift dan batas"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI13.03": {
+    "source_pages": [
+      "K6 Ch20 pp839–853, exercises854–864; unbounded walk"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch13-01a-random-walk.md",
+        "heading": "RDI13.03 — Random walk tak berbatas dan mean tak hingga"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI13.04": {
+    "source_pages": [
+      "K6 Ch20 pp839–853, exercises854–864; graph transition/stationary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch13-01a-random-walk.md",
+        "heading": "RDI13.04 — Transisi graf, distribusi stasioner dan damping"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI14.01": {
+    "source_pages": [
+      "K19 RV32I §1.1; K20 RFC4648; K25 Unicode Ch3; K26 RFC3629 §§3–4; kontrak orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch14-01a-representation-audit.md",
+        "heading": "RDI14.01 — Spesifikasi format data dan bukti roundtrip"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI14.02": {
+    "source_pages": [
+      "K6 §§14.1–14.5,14.8–14.9 pp551–564,572–587; K23 N1275 §4, K24"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch14-01a-representation-audit.md",
+        "heading": "RDI14.02 — Pemodelan diskret, batas keadaan dan ketepatan numerik"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI14.03": {
+    "source_pages": [
+      "K6 Ch16–19 pp667–817; audit probabilitas dan checksum orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch14-01a-representation-audit.md",
+        "heading": "RDI14.03 — Audit klaim probabilitas dan representasi"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
+  },
+  "RDI14.04": {
+    "source_pages": [
+      "Sintesis naskah RDI01–14 dan locator K6,K19–K28b; soal orisinal"
+    ],
+    "manuscript": [
+      {
+        "path": "books/representation-and-discrete-math/ch14-01b-final-assessment.md",
+        "heading": "RDI14.04 — Evaluasi akhir Representation of Information & Discrete Mathematics"
+      }
+    ],
+    "audit": "Locator sumber primer yang terpilih benar-benar ditinjau; representasi, pembuktian, contoh dan pembahasan orisinal diperiksa, batas akses dan model dinyatakan di naskah. "
   }
 }

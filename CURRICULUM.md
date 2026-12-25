@@ -2,7 +2,7 @@
 
 ## Tujuan fase aktif
 
-Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Domain aktif: Representation of Information & Discrete Mathematics, peta sumber sedang disusun. Berikutnya menunggu penyelesaian domain aktif.
+Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Representation of Information & Discrete Mathematics RDI-v1 129/129 unit dalam 14 bab berdasarkan peta cakupan terpilih; tahap berikutnya From Transistor to Computer Architecture sesudah strict CI dan Pages sukses.
 
 | Urutan | Domain | Batas materi |
 |---|---|---|
@@ -51,7 +51,7 @@ Kelengkapan naskah tidak berarti pembaca sudah lulus, dan pemeriksaan otomatis t
 | Urutan | Domain | Status |
 |---|---|---|
 | 6 | [Principles of Computation](books/principles-of-computation/README.md) | Selesai PCO-v1 129/129 unit dalam 12 bab; konsep komputasi, implementasi fisik, model formal dan batas |
-| 7 | [Representation of Information & Discrete Mathematics](books/representation-and-discrete-math/README.md) | Aktif: encoding bilangan/simbol/data, logika dan struktur diskret lanjutan |
+| 7 | [Representation of Information & Discrete Mathematics](books/representation-and-discrete-math/README.md) | 129/129: encoding bilangan/simbol/data, logika dan struktur diskret lanjutan |
 | 8 | From Transistor to Computer Architecture | Rencana: CMOS, gate, rangkaian, memori, CPU, ISA dan abstraksi perangkat keras |
 | 9 | C Basic → Systems Programming | Rencana: object representation, pointer, algoritma, memory, OS/ABI |
 | 10 | Compiler Theory & Engineering | Rencana: parsing, semantik, IR/SSA, analisis, code generation, LLVM |

@@ -217940,6 +217940,1748 @@ E10. $2^n$ merupakan kapasitas pola ideal. RV32I menetapkan lebar 32 bit dan int
 - K18 Petzold edisi pertama (2000): scan unggahan tidak dapat ditransfer atau dibaca lengkap, hanya sampel resmi Bab 3 yang telah diaudit pada PCO. Ch7–9 dan Ch15 tetap alokasi rencana, tidak dianggap sumber aktual untuk bab ini.
 - Pseudocode menjelaskan algoritma matematis. Perhitungan contoh dan konversi diuji independen dengan JavaScript BigInt, bukan eksekusi program pada perangkat keras.
 
+### Bab 1.1 B — Pecahan, byte order dan format data
+
+Kita telah menentukan nilai bilangan dari susunan digit berbobot pangkat basis. Sekarang kita menerapkan prinsip itu untuk bagian pecahan dan urutan data.
+
+Pecahan matematika tidak selalu mempunyai representasi berhingga dalam setiap basis. Dan ketika numeral dikirim sebagai byte, urutan byte tidak ditentukan oleh nilainya sendiri.
+
+#### RDI01.05 — Pecahan radix, terminasi dan ekspansi berulang
+
+##### Bobot negatif
+
+Untuk numeral dengan bagian bulat dan pecahan, posisi ke kanan dari tanda radix mempunyai pangkat negatif.
+
+```math
+V_b(d_k\cdots d_0.d_{-1}\cdots d_{-m})
+=\sum_{i=-m}^{k}d_i b^i.
+```
+
+Contoh:
+
+```math
+10.101_2=2+2^{-1}+2^{-3}
+=2+\frac12+\frac18=\frac{21}{8}.
+```
+
+Numeral 0.1 pada basis sepuluh berarti 1/10. Pada basis dua berarti 1/2. Bentuk cetak sama tidak berarti nilai sama.
+
+Kata *fraction* berarti bagian yang dibagi. Untuk model ini, nilai bagian pecahan dihitung secara eksak sebagai bilangan rasional.
+
+##### Mengalikan pecahan dengan basis
+
+Untuk mengonversi r dalam interval $[0,1)$ ke basis b, hitung:
+
+```math
+t=br,\qquad d=\lfloor t\rfloor,\qquad r'=t-d.
+```
+
+Digit d merupakan digit pecahan berikutnya. Nilai r' tetap dalam [0,1), siap diproses lagi.
+
+Contoh r=5/8, b=2:
+
+| Sisa awal | ×2 | Digit | Sisa baru |
+|---|---|---:|---|
+| 5/8 | 10/8 | 1 | 1/4 |
+| 1/4 | 1/2 | 0 | 1/2 |
+| 1/2 | 1 | 1 | 0 |
+
+Hasil 0.101 biner.
+
+Bukti invariant: jika r_0=r dan $br_i=d_{i+1}+r_{i+1}$, setelah m langkah:
+
+```math
+r=\sum_{j=1}^{m}d_jb^{-j}+r_m b^{-m}.
+```
+
+Basis m=0 jelas. Substitusi $r_m=(d_{m+1}+r_{m+1})/b$ memberi langkah berikutnya.
+
+Karena $0\le r_m<1$, selisih antara nilai asli dan pemotongan m digit memenuhi:
+
+```math
+0\le r-\sum_{j=1}^m d_jb^{-j}<b^{-m}.
+```
+
+Ini batas galat absolut pemotongan bagian pecahan positif. Batas tersebut tidak mengatakan galat relatif kecil dekat nol.
+
+##### Kapan representasi berakhir?
+
+Ambil rasional nonnegatif dalam bentuk tereduksi $p/q$, q>0 dan gcd(p,q)=1.
+
+Jika representasi bagian pecahan berakhir setelah m digit, maka nilai tersebut bisa ditulis sebagai A/$b^m$, A bilangan bulat. Jadi:
+
+```math
+pb^m=Aq.
+```
+
+Karena p dan q relatif prima, q membagi $b^m$.
+
+Sebaliknya, jika q membagi $b^m$, maka $p(b^m/q)$ adalah bilangan bulat A. Kita dapat menulis A dalam basis b, lalu menempatkan titik radix m posisi dari kanan. Hasil berhingga.
+
+Dengan demikian:
+
+```math
+\frac pq \text{ memiliki representasi berhingga dalam basis }b
+\iff q\mid b^m\text{ untuk suatu }m\ge0.
+```
+
+Dengan faktorisasi prima, semua faktor prima penyebut harus terdapat pada basis b. Jika suatu faktor prima q tidak membagi b, ia tidak membagi pangkat b mana pun.
+
+Untuk basis 2, q harus berbentuk $2^k$. Rasional dengan penyebut pangkat dua disebut *dyadic rational*; dyadic berkaitan dengan pasangan atau dua.
+
+Contoh 3/8 berakhir dalam biner. 1/10 tidak: penyebut tereduksi 10=2×5 memiliki faktor prima 5. Desimal 0.1 adalah nilai rasional yang tepat, namun representasi biner berhingga tidak dapat memuat nilai yang persis sama.
+
+##### Ekspansi akhirnya periodik
+
+Ambil bagian pecahan p/q. Setelah mengalikan dengan basis dan mengambil digit, sisa dapat disimpan sebagai integer $s_i$ dibagi q.
+
+```math
+bs_i=qd_{i+1}+s_{i+1},
+\qquad 0\le s_{i+1}<q.
+```
+
+Hanya ada q kemungkinan sisa. Jika muncul nol, seluruh digit berikutnya nol. Jika suatu sisa nonnol berulang, semua digit setelahnya akan berulang dengan pola sama karena aturan transisi deterministik.
+
+Ini menjelaskan mengapa setiap bilangan rasional mempunyai ekspansi radix yang berhenti atau akhirnya periodik.
+
+Contoh 1/3 dalam basis 2:
+
+| Sisa | Hasil kali 2 | Digit | Sisa berikutnya |
+|---:|---:|---:|---:|
+| 1 | 2 | 0 | 2 |
+| 2 | 4 | 1 | 1 |
+
+Sisa awal kembali. Ekspansi biner menghasilkan 0.010101… dengan periode 01.
+
+Nilai eksaknya dapat diperoleh dari jumlah deret geometri:
+
+```math
+\sum_{j=1}^{\infty}2^{-2j}
+=\frac{1/4}{1-1/4}=\frac13.
+```
+
+Contoh 1/10 dalam basis dua juga periodik setelah bagian awal; bukan angka acak.
+
+##### Dua ekspansi yang serupa
+
+Dalam representasi tak hingga terdapat ambiguitas batas. Contohnya dalam basis 2:
+
+```math
+0.1000\ldots_2=0.0111\ldots_2.
+```
+
+Ruas kanan bernilai $\sum_{j=2}^{\infty}2^{-j}=1/2$.
+
+Umum: sebuah representasi yang berakhir dapat memiliki bentuk alternatif yang akhirnya berisi digit b−1 terus-menerus. Untuk bentuk kanonis, kita memilih representasi berakhir atau yang tidak memakai ekor tak hingga semua digit b−1.
+
+Dalam storage mesin, pola berhingga mengikuti konvensi format. Dua pola berbeda dapat menghasilkan nilai sama jika format mengizinkan, misalnya nol bertanda kelak. Kanonisasi merupakan bagian kontrak, bukan hukum bahwa setiap pola fisik harus berbeda nilai.
+
+#### RDI01.06 — Urutan byte, serialisasi dan batas format
+
+##### Bobot byte bukan alamat
+
+Suatu nilai unsigned 32 bit dapat dinyatakan sebagai empat octet.
+
+Misalkan nilai heksadesimal 1234ABCD. Byte paling signifikan 12 dan paling rendah CD.
+
+Ada dua aturan umum menempatkan byte pada alamat berurutan mulai a.
+
+| Alamat | Big-endian | Little-endian |
+|---|---|---|
+| a | 12 | CD |
+| a+1 | 34 | AB |
+| a+2 | AB | 34 |
+| a+3 | CD | 12 |
+
+Nama endian mengacu pada ujung (end) mana dari kata multi-byte yang ditempatkan dahulu. Big-endian menempatkan byte berbobot tinggi di alamat rendah; little-endian menempatkan byte berbobot rendah di alamat rendah.
+
+Nilai abstrak tidak berubah. Fungsi pembacaan harus sesuai aturan penyimpanan.
+
+##### Definisi matematis
+
+Untuk array byte $c_0,\ldots,c_{n-1}$ dengan $0\le c_i\le255$, indeksnya mengikuti urutan alamat atau file.
+
+Big-endian memberi nilai:
+
+```math
+V_{\mathrm{BE}}=\sum_{i=0}^{n-1}c_i256^{n-1-i}.
+```
+
+Little-endian memberi nilai:
+
+```math
+V_{\mathrm{LE}}=\sum_{i=0}^{n-1}c_i256^i.
+```
+
+Jika byte 12,34 dalam basis hex, nilainya masing-masing 18 dan 52 desimal.
+
+Big-endian:
+
+```math
+18\cdot256+52=4660.
+```
+
+Little-endian:
+
+```math
+18+52\cdot256=13330.
+```
+
+Karena itu pembaca yang salah memilih aturan dapat memulihkan bilangan lain secara diam-diam.
+
+##### Menyusun byte
+
+Untuk N dalam interval 0 sampai $256^n-1$, pembagian berulang dengan 256 menghasilkan byte dari yang paling rendah.
+
+Pada little-endian, simpan sesuai urutan perolehan. Pada big-endian, balik urutannya. Tambahkan nol di ujung tinggi yang tepat untuk memperoleh panjang n.
+
+Contoh N=0x010203, lebar empat byte:
+
+- Little-endian: 03 02 01 00.
+- Big-endian: 00 01 02 03.
+
+Keduanya mengodekan nilai sama. Pembuangan byte nol dalam format yang menetapkan empat byte merusak kontrak panjang, walaupun nilai matematis dapat tetap sama.
+
+##### Batas pemahaman bit order
+
+Endianness multi-byte tidak berkata bahwa bit dalam satu octet harus dibalik. Satu byte bernilai hex 83 mempunyai bit menurut bobot 10000011.
+
+Jika protokol mentransmisikan bit-by-bit, ia dapat menentukan bit paling signifikan atau paling rendah dahulu. Itu konvensi berbeda dari penempatan octet pada alamat.
+
+RFC 4648 Base32 menentukan urutan bit masukan paling signifikan dahulu. Ini aturan encoding data, bukan bukti bahwa host yang menjalankan encoder harus menggunakan endian tertentu.
+
+##### Spesifikasi nyata: RV32I
+
+RISC-V 20240411, RV32I §1.6, menyatakan bahwa environment eksekusi menentukan memory little-endian atau big-endian. Byte addressing invariant berarti satu byte yang disimpan di alamat tertentu dapat dibaca kembali dari alamat tersebut sebagai byte tak tergantung cara menafsirkan multi-byte.
+
+Operasi load dapat mengambil satu byte, halfword atau word. Beberapa bentuk memperluas nilai dengan nol, bentuk lain memperluas tanda. Detail signed nanti di RDI02.
+
+Spesifikasi membedakan pula misalignment: alamat word empat byte yang tidak habis dibagi empat bisa diperlakukan berbeda oleh lingkungan eksekusi. Kita tidak boleh menyimpulkan setiap akses tak selaras selalu sah, lambat, cepat atau atomik.
+
+Domain arsitektur akan mempelajari instruksi load/store dan memori secara rinci. Di sini kita hanya membaca kontrak representasi.
+
+##### Format data dan panjang buffer
+
+Bayangkan record sederhana terdiri dari header dua byte big-endian menyatakan banyak byte payload, diikuti payload.
+
+Jika header adalah 00 03, format membutuhkan tiga byte payload. Seorang pembaca harus memeriksa bahwa file memang memiliki setidaknya tiga byte tersisa sebelum membaca.
+
+Jika file berisi 00 03 41 42, record tidak lengkap. Decoder seharusnya menghasilkan kegagalan, bukan menerka byte ketiga atau membaca melewati batas.
+
+Contoh record sah 00 03 41 42 43. Nilai header 3 dan payload tiga byte. Kita tidak menyimpulkan bahwa payload teks tertentu sebelum format menyatakan encoding teks.
+
+Verifikasi desain ini dapat dilakukan dengan memeriksa panjang, bukan hanya hasil konversi nilai.
+
+**Epistemologi.** Suatu integer, susunan byte pada file, susunan byte dalam memori, dan urutan bit pada kabel adalah tingkat yang berbeda. Kontrak representasi harus menyebutkan masing-masing tingkat yang relevan.
+
+#### Latihan berjenjang
+
+1. Hitung $0.011_2$.
+2. Hitung $11.01_2$.
+3. Hitung $0.24_5$.
+4. Konversi 3/4 ke biner.
+5. Konversi 7/16 ke biner.
+6. Apakah 5/12 mempunyai representasi biner berhingga?
+7. Apakah 7/25 berakhir pada basis 10?
+8. Apakah 7/25 berakhir pada basis 2?
+9. Apakah 13/18 berakhir pada basis 6?
+10. Untuk 2/3 dalam biner, tulis empat digit pecahan awal.
+11. Untuk 1/3 dalam biner, tulis enam digit awal.
+12. Batas galat absolut pemotongan sepuluh digit biner?
+13. Jelaskan mengapa dua ekspansi 0.1000… dan 0.0111… sama.
+14. Mengapa penyebut harus direduksi sebelum menguji pembagian pangkat basis?
+15. Untuk byte 01 02, hitung nilai big-endian.
+16. Untuk byte 01 02, hitung nilai little-endian.
+17. Untuk byte FF 00, hitung BE dan LE.
+18. Tulis 0x1234 sebagai dua byte Little-endian dan Big-endian.
+19. Tulis 0x5A tinggi empat-byte untuk kedua endian.
+20. Tulis 0xABCDEF dengan panjang empat byte untuk kedua endian.
+21. Apakah pembalikan urutan byte mengharuskan membalik bit di setiap byte?
+22. Mengapa 0x0007 dan 0x07 mungkin berbeda sebagai data?
+23. Record header BE 00 02 lalu payload 6A 6B. Apakah sah?
+24. Header BE 00 04 lalu payload 31 32. Apakah sah?
+25. Header LE 01 00 menunjukkan berapa byte?
+26. Bila header 00 01 terbaca LE, berapa panjang yang salah ditafsirkan?
+27. Bedakan urutan bit di Base32 dan endian host.
+28. Hitung 4-byte natural alignment untuk alamat 12 dan 14.
+29. Apakah RV32I mewajibkan semua load misaligned berhasil?
+30. Apakah byte-order menentukan encoding teks UTF-8?
+
+#### Evaluasi
+
+E1. Buktikan syarat berhingga bagi p/q tereduksi dalam basis b.
+
+E2. Konversi 13/16 ke biner, lalu cek dengan bobot pecahan. Apakah 13/24 berhingga dalam biner?
+
+E3. Dengan invariant sisa, buktikan galat pemotongan setelah m digit berada pada $[0,b^{-m})$.
+
+E4. Buktikan ekspansi rasional akhirnya periodik melalui jumlah keadaan sisa berhingga. Berikan contoh 1/3.
+
+E5. Encode nilai 0xC0FFEE sebagai empat byte BE dan LE, lalu pulihkan menggunakan rumus.
+
+E6. Record header dua-byte BE menentukan panjang payload. Rancang validasi yang menolak input terpotong dan kelebihan karakter/binary trailing data jika format meminta persis satu record.
+
+E7. Jelaskan beda MSB, LSB, endian, bit order, alignment.
+
+E8. Bedakan definisi data format dan klaim implementasi fisik yang memerlukan pengujian nyata, gunakan contoh misaligned load.
+
+#### Pembahasan latihan
+
+1. 1/4+1/8=3/8.
+2. 3+1/4=13/4.
+3. 2/5+4/25=14/25.
+4. 0.11.
+5. 0.0111.
+6. Tidak, q=12 mengandung faktor 3.
+7. Ya, 25 membagi 100.
+8. Tidak, faktor 5 tidak membagi pangkat 2.
+9. Ya, 18 membagi $6^2=36$.
+10. 1010.
+11. 010101.
+12. Galat kurang dari $2^{-10}=1/1024$.
+13. Deret ekor semua 1 dari posisi −2 berjumlah 1/2.
+14. Karena faktor yang sama dapat dibatalkan. Contoh 3/6=1/2 berakhir meski 6 mengandung faktor 3.
+15. $1\cdot256+2=258$.
+16. $1+2\cdot256=513$.
+17. BE 65280; LE 255.
+18. LE 34 12; BE 12 34.
+19. LE 5A 00 00 00; BE 00 00 00 5A.
+20. LE EF CD AB 00; BE 00 AB CD EF.
+21. Tidak; byte tetap sama, hanya posisi byte yang berbeda.
+22. Panjang byte berbeda walaupun nilai numerik sama jika interpretasinya konsisten.
+23. Ya, header 2 dan dua byte tersedia.
+24. Tidak, dua byte hilang.
+25. Satu byte.
+26. 256.
+27. Base32 memerlukan urutan bit tertentu dari stream; endian host adalah aturan menyimpan kata multi-byte pada alamat.
+28. 12 habis dibagi empat; 14 tidak.
+29. Tidak, bergantung environment eksekusi.
+30. UTF-8 menggunakan unit delapan bit; pengodean teks bukan ditentukan endian host, meskipun format multi-byte lain dapat memerlukan endian.
+
+#### Pembahasan evaluasi
+
+E1. Jika p/q berakhir setelah m digit, $p/q=A/b^m$, jadi $pb^m=Aq$. Karena gcd(p,q)=1, q membagi $b^m$. Jika q membagi $b^m$, maka A=$p b^m/q$ integer. Numeral A dalam basis b dengan titik m posisi dari kanan memberi ekspansi berhingga.
+
+E2. 13/16=8/16+4/16+1/16, sehingga 0.1101 biner. 13/24 tereduksi dengan penyebut 24=8×3, memiliki faktor 3, tidak berakhir.
+
+E3. Tulis $br_i=d_{i+1}+r_{i+1}$ dengan sisa selalu antara 0 dan 1. Induksi memberi $r=\sum_{j=1}^{m}d_j b^{-j}+r_m b^{-m}$. Selisih tepat suku terakhir; karena $0\le r_m<1$, batas berlaku.
+
+E4. Integer sisa s_i berada pada 0 sampai q−1. Jika nol, ekspansi berhenti. Jika nonnol, kondisi deterministik dan berhingga memaksa pengulangan; digit setelah sisa yang sama berulang identik. Untuk 1/3 basis 2, sisa 1→2→1, digit 0→1; periode 01.
+
+E5. BE 00 C0 FF EE; LE EE FF C0 00. Nilai BE $192\cdot256^2+255\cdot256+238$. LE mengalikan byte rendah EE dengan $256^0$, FF dengan $256^1$, C0 dengan $256^2$ dan 00 dengan $256^3$, memberi nilai identik 12648430.
+
+E6. Sebelum membaca header, pastikan panjang file minimal dua. Baca dua byte BE menjadi n; periksa bahwa jumlah byte setelah header tepat n bila hanya satu record diperbolehkan. Jika lebih kecil, terpotong; lebih besar, trailing data tidak sah menurut kontrak itu. Jangan membaca payload sebelum pemeriksaan panjang.
+
+E7. MSB/LSB adalah bobot digit tertinggi/terendah dalam kata. Endian adalah urutan byte multi-byte pada data. Bit order adalah urutan bit dalam stream. Alignment menyangkut posisi alamat relatif ukuran atau syarat akses.
+
+E8. Definisi BE dan LE menentukan pemulihan nilai. RV32I menyatakan lingkungan menentukan perilaku misaligned. Tanpa mengetahui lingkungan konkret dan mencoba dengan syarat yang sah, tidak boleh mengklaim akses tertentu berhasil, berlatensi tertentu, atau atomik. Bukti spesifikasi bukan pengukuran hardware.
+
+#### Rujukan
+
+- K6 *Mathematics for Computer Science* 2015 §8.1.2 pp245–246, teorema pembagian, §8.6–8.7 pp263–268 aritmetika sisa actual; bukti representasi rasional, invariant dan contoh diderivasi orisinal menggunakan faktorisasi yang sudah diajarkan dalam matematika.
+- K19 [RISC-V Unprivileged ISA 20240411, RV32I §1.6](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html) actual: byte-address invariant, little/big endian dan alignment. Tidak ada klaim eksekusi instruksi.
+- K20 [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html) §6 actual tentang bit order. Format record adalah konstruksi orisinal.
+- Operasi rasional, pembacaan byte dan kasus format diuji menggunakan aritmetika BigInt. Tidak menyimpulkan perilaku platform dari simulasi.
+
+### Bab 2.1 A — Bilangan bulat mesin, tanda dan aritmetika berlebar tetap
+
+Sebuah penghitung paket memiliki delapan bit. Ketika bernilai 255 lalu menerima satu paket lagi, apakah isinya 256, nol, atau kesalahan?
+
+Pertanyaan ini tidak dapat dijawab dari aturan aritmetika biasa saja. Kita harus menentukan lebar pola, cara membacanya, dan aturan ketika hasil matematika tidak muat dalam lebar tersebut. Bab ini membangun aturan itu sebelum mempelajari bahasa pemrograman.
+
+#### RDI02.01 — Integer unsigned dan aritmetika modulo
+
+*Integer* berasal dari Latin yang bermakna utuh. Bilangan bulat tidak mempunyai bagian pecahan. *Unsigned* berarti tanpa tanda; dalam model ini semua pola mewakili bilangan nonnegatif. *Modulo*, dari Latin *modulus* (ukuran), mengelompokkan bilangan berdasarkan sisa pembagiannya.
+
+Ambil sebuah kata (*word*, sekelompok bit dengan lebar yang disepakati) berisi $n$ bit, dengan $n\ge1$. Pola ditulis dari bit paling signifikan di kiri.
+
+```math
+U(b)=\sum_{i=0}^{n-1}b_i2^i,\qquad b_i\in\{0,1\}.
+```
+
+Ada $2^n$ pola berbeda. Nilai terkecilnya nol, sedangkan nilai terbesar didapat ketika semua bit bernilai satu:
+
+```math
+\sum_{i=0}^{n-1}2^i=2^n-1.
+```
+
+Ini bukan sekadar pengamatan beberapa pola. Identitas deret geometri membuktikan batas untuk setiap lebar. Keunikan numeral biner memastikan tidak ada dua pola yang mengodekan nilai unsigned yang sama.
+
+Untuk aritmetika yang menyimpan hanya $n$ bit terendah, tetapkan $M=2^n$. Pembagian Euclid memberi bilangan bulat $q$ dan sisa unik $r$:
+
+```math
+x=qM+r,\qquad 0\le r<M.
+```
+
+Definisikan $[x]_M=r$. Notasi ini selalu menghasilkan sisa nonnegatif, termasuk untuk $x$ negatif. Misalnya, untuk lima bit:
+
+```math
+[39]_{32}=7,\qquad[-5]_{32}=27.
+```
+
+**Contoh bertahap.** Penjumlahan $27+12$ pada lima bit.
+
+1. Hitung hasil matematika: 39.
+2. Lebar lima bit hanya menyimpan nilai 0 sampai 31.
+3. Kurangi satu kelipatan 32: $39-32=7$.
+4. Simpan pola `00111`.
+
+Apabila penghitung menggunakan kontrak kembali ke nol (*wraparound*), inilah hasil sahnya. Jika penghitung digunakan untuk menolak pengukuran berlebihan, kontraknya dapat berbeda; nol atau tujuh tidak boleh dianggap selalu benar secara semantik.
+
+**Epistemologi.** Kita dapat membuktikan hasil ini dari definisi representasi dan pembagian Euclid. Untuk mengetahui apakah suatu tipe bahasa atau instruksi mesin menjalankan aturan ini, kita juga harus membaca spesifikasinya. Dua tingkat pengetahuan itu tidak saling menggantikan.
+
+#### RDI02.02 — Sign-magnitude, one's complement dan two's complement
+
+Kata *sign* merujuk pada tanda positif atau negatif, sedangkan *magnitude* berarti besar nilai tanpa memperhatikan tanda. *Complement* berarti pelengkap terhadap suatu keseluruhan. Kita akan membandingkan tiga konvensi, bukan beranggapan pola negatif selalu sama sepanjang sejarah komputer.
+
+Ambil empat bit. Pola terdiri atas bit paling kiri $s$ dan tiga bit rendah bernilai $m$.
+
+##### Tanda dan besar nilai
+
+Dalam *sign-magnitude* (tanda dan besar nilai), definisikan:
+
+```math
+D_{\mathrm{SM}}(s,m)=(-1)^s m.
+```
+
+Tiga bit rendah menyimpan besar nilai antara 0 dan 7. Pola `0011` berarti 3; `1011` berarti -3. Pola `0000` dan `1000` keduanya berarti nol. Karena dua pola dipakai untuk nol, rentang nilai berbeda hanya -7 sampai 7.
+
+##### Komplemen satu
+
+Dalam *one's complement* (komplemen satu), bit pola positif dibalik untuk mendapatkan pola negatif. Jika empat bit menyimpan 3 sebagai `0011`, pola -3 adalah `1100`.
+
+Bila bit tanda satu, nilai dapat dihitung dari unsigned $U$:
+
+```math
+D_{\mathrm{OC}}(U)=U-(2^n-1).
+```
+
+Untuk `1100`, unsigned-nya 12, sehingga $12-15=-3$. Pola semua satu adalah nol negatif. Rentang tetap simetris.
+
+##### Komplemen dua
+
+Dalam *two's complement* (komplemen dua), pola setiap bilangan adalah sisa pembagian dengan $2^n$.
+
+```math
+E_n(x)=[x]_{2^n}.
+```
+
+Untuk -3 pada empat bit:
+
+```math
+[-3]_{16}=13.
+```
+
+Pola 13 ialah `1101`, berbeda satu dari komplemen satu. Tidak ada dua pola nol. Rentangnya -8 sampai 7.
+
+| Pola empat bit | Unsigned | Tanda-besar | Komplemen satu | Komplemen dua |
+|---|---:|---:|---:|---:|
+| 0000 | 0 | 0 | 0 | 0 |
+| 0111 | 7 | 7 | 7 | 7 |
+| 1000 | 8 | 0 | -7 | -8 |
+| 1011 | 11 | -3 | -4 | -5 |
+| 1101 | 13 | -5 | -2 | -3 |
+| 1111 | 15 | -7 | 0 | -1 |
+
+Tabel ini membedakan pola dari interpretasi. Pada protokol yang menerima empat bit, nama format adalah bagian penting dari kontrak.
+
+**Epistemologi.** Ketiga konvensi merupakan definisi kode, bukan hukum seluruh bilangan. Kebenaran pengodean dapat diuji dengan substitusi pada definisi. WG14 N3096 (draf C tanggal 1 April 2023) §6.2.6.2 mendefinisikan representasi nilai bertanda berdasarkan komplemen dua dan mencatat perubahan dibanding revisi lama. Jangan menyimpulkan bahwa semua format bersejarah, ukuran objek C atau nilai padding identik.
+
+#### RDI02.03 — Bobot tanda, rentang dan invers two's complement
+
+Mengapa bit tertinggi memiliki bobot negatif? Mulai dari sisa unsigned $u$, bukan menghafal tabel.
+
+Pilih interval representasi bertanda:
+
+```math
+I_n=[-2^{n-1},2^{n-1}-1]\cap\mathbb Z.
+```
+
+Interval ini memuat tepat $2^n$ bilangan. Dua bilangan berbeda di dalamnya mempunyai selisih mutlak kurang daripada $2^n$, sehingga tidak mungkin memiliki sisa yang sama modulo $2^n$.
+
+Karena banyaknya nilai dan pola sama, pengodean $E_n$ dari interval ini ke pola adalah bijektif (satu-satu dan mengenai seluruh pola). Inversnya:
+
+```math
+D_n(u)=
+\begin{cases}
+u,&0\le u<2^{n-1},\\
+u-2^n,&2^{n-1}\le u<2^n.
+\end{cases}
+```
+
+**Langkah membaca pola.** Pisahkan bit teratas dari sisa bit.
+
+```math
+u=s2^{n-1}+m.
+```
+
+Jika $s=0$, hasilnya $m$. Jika $s=1$, hasilnya:
+
+```math
+2^{n-1}+m-2^n=-2^{n-1}+m.
+```
+
+Jadi bentuk bobot bit bertanda ialah:
+
+```math
+D_n(b)=-b_{n-1}2^{n-1}+\sum_{i=0}^{n-2}b_i2^i.
+```
+
+Contoh enam bit `101011`:
+
+```math
+D_6=-32+8+2+1=-21.
+```
+
+Bentuk unsigned-nya 43. Memeriksa dengan rumus invers memberi $43-64=-21$ juga.
+
+Rentang ini asimetris: ada satu nilai negatif lebih banyak dibanding nilai positif. Nol mengambil satu tempat pada bagian nonnegatif. Untuk satu bit saja, pilihan komplemen dua menghasilkan -1 dan 0; ini bukan tipe C tertentu, hanya model matematis.
+
+**Invers aditif.** Dalam aritmetika modulo, pola untuk lawan bilangan $u$ adalah $[-u]_M$. Balik setiap bit, lalu tambahkan satu:
+
+```math
+\operatorname{NOT}_n(u)=M-1-u.
+```
+
+```math
+[\operatorname{NOT}_n(u)+1]_M=[M-u]_M=[-u]_M.
+```
+
+Pembuktian ini hanya menggunakan bobot biner dan kongruensi. Untuk lima bit, 9 adalah `01001`; membalik menjadi `10110` (22), lalu menambah satu menjadi `10111` (23). Membaca bertanda menghasilkan $23-32=-9$.
+
+Nilai paling kecil berbeda: untuk $x=-2^{n-1}$, lawan matematikanya $2^{n-1}$ tidak muat. Polanya tetap, sebab $[-2^{n-1}]_M=[2^{n-1}]_M$. Ini bukan bukti bahwa $x=-x$ sebagai bilangan bulat biasa.
+
+#### RDI02.04 — Penjumlahan, pengurangan dan negasi berlebar tetap
+
+*Aritmetika* berakar dari Yunani mengenai bilangan. Aritmetika berlebar tetap adalah model yang memilih sisa hasil sesuai jumlah bit, bukan sistem yang menambahkan bit otomatis.
+
+Bukti mengapa pengolahan pola komplemen dua dapat memanfaatkan penjumlahan unsigned:
+
+```math
+E_n(a)=a+kM,\qquad E_n(b)=b+lM
+```
+
+untuk beberapa bilangan bulat $k,l$. Oleh karena itu,
+
+```math
+[E_n(a)+E_n(b)]_M=[a+b]_M.
+```
+
+Pengurangan berlaku dengan argumen sejenis:
+
+```math
+[E_n(a)-E_n(b)]_M=[a-b]_M.
+```
+
+Jika hasil asli masih di interval $I_n$, pembacaan signed terhadap pola keluaran memulihkan hasil asli. Jika hasil berada di luar interval, pola modulo tidak menjamin nilai matematika asli.
+
+**Contoh 1: hasil masih muat.** Lima bit, $-9+12$.
+
+1. Kodekan -9 sebagai 23, dan 12 sebagai 12.
+2. Jumlah pola unsigned adalah 35.
+3. Simpan $[35]_{32}=3$.
+4. Baca 3 sebagai signed. Hasil 3 sama dengan aritmetika biasa.
+
+**Contoh 2: hasil tidak muat.** Lima bit, $13+8$.
+
+```math
+[13+8]_{32}=21.
+```
+
+Pola 21 dibaca bertanda sebagai $21-32=-11$, bukan 21. Bilangan 21 tidak berada di interval -16 sampai 15.
+
+**Contoh 3: pengurangan.** Lima bit, $7-12$.
+
+```math
+[7-12]_{32}=27.
+```
+
+Pola 27 dibaca signed sebagai -5. Ini sah karena -5 masih muat.
+
+Negasi dapat dipandang sebagai pengurangan dari nol. Pada 8 bit, lawan pola `10000000` tetap `10000000`. Dalam aritmetika signed biasa, negasi -128 tidak menghasilkan -128; hasil 128 tidak dapat disimpan pada signed delapan bit.
+
+**Catatan implementasi.** RISC-V RV32I versi 2.1 dalam kumpulan spesifikasi 20240411 §1.4.2 menyimpan bagian rendah XLEN bit untuk ADD/SUB. Hal itu menentukan perilaku instruksi, bukan perilaku setiap ekspresi bahasa C. Bab berikutnya memisahkan dua kontrak tersebut.
+
+#### RDI02.05 — Carry, borrow dan signed overflow
+
+*Carry* berarti membawa angka ke posisi berikutnya. *Borrow* berarti meminjam satu dari posisi yang lebih tinggi saat mengurang. *Overflow* mempunyai arti hasil melampaui rentang; selalu sebutkan rentang yang dimaksud.
+
+Untuk penjumlahan unsigned dua kata $u,v$ dengan lebar $n$, hitung hasil penuh $t=u+v$. Ada dua bagian:
+
+```math
+r=[t]_M,\qquad c=\left\lfloor\frac{t}{M}\right\rfloor.
+```
+
+Karena $0\le t\le2M-2$, carry keluar $c$ hanya 0 atau 1. Carry satu persis ketika hasil tidak muat sebagai unsigned.
+
+Untuk pengurangan, tetapkan indikator borrow $b=1$ jika $u<v$ dan 0 jika tidak. Maka:
+
+```math
+u-v=r-bM,\qquad r=[u-v]_M.
+```
+
+Sebagian arsitektur mendefinisikan flag pengurangan dengan arti kebalikan borrow; simbol matematika $b$ di sini bukan nama flag suatu CPU.
+
+##### Overflow bertanda pada penjumlahan
+
+Misalkan $x,y$ adalah hasil decode signed operand, dan $z$ hasil decode signed pola jumlah. Bila tanda $x,y$ berlawanan, jumlah matematikanya selalu berada di dalam interval signed. Bila keduanya nonnegatif, overflow mungkin melampaui batas atas. Bila keduanya negatif, overflow mungkin melewati batas bawah.
+
+Dengan bit tanda $s_x,s_y,s_z$, kriteria overflow penjumlahan adalah:
+
+```math
+(s_x=s_y)\land(s_z\ne s_x).
+```
+
+**Bukti.** Jumlah dua nilai nonnegatif tidak dapat negatif. Jika jumlah tidak muat di sisi positif, hasil sisa memasuki bagian pola bertanda negatif. Untuk dua nilai negatif, jumlah yang masih muat tetap negatif. Jumlah di bawah batas bawah kembali ke bagian nonnegatif setelah menambahkan $M$. Untuk tanda berlawanan, jumlah berada di antara kedua operand, sehingga muat. Ini mencakup semua kasus.
+
+Dalam pengurangan $x-y$, aturan overflow berbeda:
+
+```math
+(s_x\ne s_y)\land(s_z\ne s_x).
+```
+
+Bila tanda sama, selisih tidak melampaui interval. Bila tanda berbeda, selisih mungkin terlalu positif atau terlalu negatif. Argumen batas interval seperti di atas membuktikan arah sebaliknya. Aturan ini tidak mengandalkan negasi operand yang mungkin sudah overflow.
+
+##### Empat contoh carry dan overflow
+
+Gunakan empat bit.
+
+| Operasi pola unsigned | Sisa | Carry | Interpretasi signed | Overflow signed |
+|---|---:|---:|---|---|
+| 3+4 | 7 | 0 | 3+4=7 | tidak |
+| 7+3 | 10 | 0 | 7+3 tidak muat | ya |
+| 15+1 | 0 | 1 | -1+1=0 | tidak |
+| 8+8 | 0 | 1 | -8-8 tidak muat | ya |
+
+Carry tidak sama dengan overflow signed: tabel menyediakan kedua arah contoh pembeda. Tidak adanya carry tidak membuktikan penjumlahan signed aman.
+
+**Epistemologi.** Kita mengetahui kondisi overflow dari rentang yang dapat direpresentasikan dan pembuktian kasus, bukan dari tebakan atas bit keluaran. N3096 §6.2.5 dan §6.5 paragraf 5 membedakan kontrak unsigned dari hasil signed yang di luar rentang. Kita belum mengeksekusi kode C atau instruksi RISC-V; kasus di bab ini adalah model matematika eksak.
+
+#### Ringkasan istilah
+
+- *Word*: kelompok bit dengan lebar yang ditetapkan dalam model atau arsitektur.
+- *Residue* (sisa): wakil nonnegatif satu kelas kongruensi.
+- *Wraparound*: hasil kembali mengikuti lingkaran modulo karena hanya bagian rendah disimpan.
+- *Decode*: membaca sebuah pola menjadi nilai menurut kontrak.
+- *Carry*: keluaran dari posisi tertinggi saat menjumlah.
+- *Borrow*: indikator peminjaman pada pengurangan unsigned.
+- *Overflow*: hasil matematika berada di luar rentang yang dipilih.
+
+#### Latihan bertingkat
+
+Kerjakan sebelum membuka pembahasan. Nyatakan lebar dan interpretasi pada setiap jawaban.
+
+1. Baca pola `110` sebagai unsigned; tentukan batas atas.
+2. Baca pola `10001` sebagai unsigned; tentukan batas atas.
+3. Baca pola `1101010` sebagai unsigned; tentukan batas atas.
+4. Baca pola `110000101` sebagai unsigned; tentukan batas atas.
+5. Baca pola `110000100001` sebagai unsigned; tentukan batas atas.
+6. Hitung sisa dan pola 4 bit untuk 37.
+7. Hitung sisa dan pola 5 bit untuk -41.
+8. Hitung sisa dan pola 6 bit untuk 126.
+9. Hitung sisa dan pola 7 bit untuk -133.
+10. Hitung sisa dan pola 8 bit untuk 769.
+11. Baca `1001` menggunakan tanda-besar, komplemen satu dan komplemen dua.
+12. Baca `10000` menggunakan tanda-besar, komplemen satu dan komplemen dua.
+13. Baca `110111` menggunakan tanda-besar, komplemen satu dan komplemen dua.
+14. Baca `1111000` menggunakan tanda-besar, komplemen satu dan komplemen dua.
+15. Baca `11111111` menggunakan tanda-besar, komplemen satu dan komplemen dua.
+16. Kodekan -6 menjadi komplemen dua 4 bit, kemudian decode balik.
+17. Kodekan -13 menjadi komplemen dua 5 bit, kemudian decode balik.
+18. Kodekan -30 menjadi komplemen dua 6 bit, kemudian decode balik.
+19. Kodekan -42 menjadi komplemen dua 7 bit, kemudian decode balik.
+20. Kodekan -111 menjadi komplemen dua 8 bit, kemudian decode balik.
+21. Negasikan pola signed dari 5 pada 4 bit. Apakah lawan matematika muat?
+22. Negasikan pola signed dari -16 pada 5 bit. Apakah lawan matematika muat?
+23. Negasikan pola signed dari 0 pada 6 bit. Apakah lawan matematika muat?
+24. Negasikan pola signed dari -35 pada 7 bit. Apakah lawan matematika muat?
+25. Negasikan pola signed dari 127 pada 8 bit. Apakah lawan matematika muat?
+26. Pada signed 4 bit, hitung $6+(4)$. Beri pola keluaran dan status overflow.
+27. Pada signed 4 bit, hitung $-7+(-3)$. Beri pola keluaran dan status overflow.
+28. Pada signed 5 bit, hitung $-14+(7)$. Beri pola keluaran dan status overflow.
+29. Pada signed 5 bit, hitung $11-(-7)$. Beri pola keluaran dan status overflow.
+30. Pada signed 5 bit, hitung $-16-(2)$. Beri pola keluaran dan status overflow.
+31. Pada signed 6 bit, hitung $28+(17)$. Beri pola keluaran dan status overflow.
+32. Pada signed 6 bit, hitung $-31+(-2)$. Beri pola keluaran dan status overflow.
+33. Pada signed 7 bit, hitung $32-(-40)$. Beri pola keluaran dan status overflow.
+34. Pada signed 7 bit, hitung $-48+(-19)$. Beri pola keluaran dan status overflow.
+35. Pada signed 8 bit, hitung $99-(23)$. Beri pola keluaran dan status overflow.
+36. Dua pola 4 bit memiliki nilai unsigned 12, 9. Untuk operasi +, beri sisa, carry, dan overflow signed.
+37. Dua pola 4 bit memiliki nilai unsigned 7, 2. Untuk operasi +, beri sisa, carry, dan overflow signed.
+38. Dua pola 5 bit memiliki nilai unsigned 19, 13. Untuk operasi +, beri sisa, carry, dan overflow signed.
+39. Dua pola 5 bit memiliki nilai unsigned 3, 25. Untuk operasi -, beri sisa, borrow, dan overflow signed.
+40. Dua pola 6 bit memiliki nilai unsigned 47, 16. Untuk operasi -, beri sisa, borrow, dan overflow signed.
+41. Dua pola 7 bit memiliki nilai unsigned 63, 1. Untuk operasi +, beri sisa, carry, dan overflow signed.
+42. Dua pola 7 bit memiliki nilai unsigned 110, 76. Untuk operasi +, beri sisa, carry, dan overflow signed.
+43. Dua pola 8 bit memiliki nilai unsigned 2, 255. Untuk operasi -, beri sisa, borrow, dan overflow signed.
+44. Dua pola 8 bit memiliki nilai unsigned 128, 128. Untuk operasi +, beri sisa, carry, dan overflow signed.
+45. Dua pola 8 bit memiliki nilai unsigned 254, 1. Untuk operasi +, beri sisa, carry, dan overflow signed.
+46. Mengapa pola komplemen dua tidak mempunyai nol negatif?
+47. Apakah bit paling kiri selalu berarti negatif?
+48. Buktikan penjumlahan representasi modulo tidak bergantung pada wakil kelas.
+49. Pada signed satu bit, adakah nilai positif?
+50. Mengapa flag carry berbeda dari overflow signed?
+51. Beri contoh borrow tanpa overflow signed pada empat bit.
+52. Beri contoh overflow signed pada pengurangan tanpa borrow.
+53. Mengapa membalik bit saja tidak menghasilkan negasi komplemen dua?
+54. Apakah ADD/SUB RV32I membuktikan ekspresi signed C selalu wrap?
+55. Bagaimana membedakan pola yang salah dari pola yang benar tetapi secara semantik tidak berguna?
+
+#### Pembahasan latihan
+
+1. Nilai 6, batas $2^{3}-1=7$. Jumlah bobot bit satu memulihkan 6.
+2. Nilai 17, batas $2^{5}-1=31$. Jumlah bobot bit satu memulihkan 17.
+3. Nilai 106, batas $2^{7}-1=127$. Jumlah bobot bit satu memulihkan 106.
+4. Nilai 389, batas $2^{9}-1=511$. Jumlah bobot bit satu memulihkan 389.
+5. Nilai 3105, batas $2^{12}-1=4095$. Jumlah bobot bit satu memulihkan 3105.
+6. Bagi dengan 16: $37=(2)\cdot16+5$. Pola `0101`.
+7. Bagi dengan 32: $-41=(-2)\cdot32+23$. Pola `10111`.
+8. Bagi dengan 64: $126=(1)\cdot64+62$. Pola `111110`.
+9. Bagi dengan 128: $-133=(-2)\cdot128+123$. Pola `1111011`.
+10. Bagi dengan 256: $769=(3)\cdot256+1$. Pola `00000001`.
+11. Tanda-besar -1, komplemen satu -6, komplemen dua -7. Periksa bit teratas: 1. Untuk komplemen dua, kurangi 16 jika tanda satu.
+12. Tanda-besar 0, komplemen satu -15, komplemen dua -16. Periksa bit teratas: 1. Untuk komplemen dua, kurangi 32 jika tanda satu.
+13. Tanda-besar -23, komplemen satu -8, komplemen dua -9. Periksa bit teratas: 1. Untuk komplemen dua, kurangi 64 jika tanda satu.
+14. Tanda-besar -56, komplemen satu -7, komplemen dua -8. Periksa bit teratas: 1. Untuk komplemen dua, kurangi 128 jika tanda satu.
+15. Tanda-besar -127, komplemen satu 0, komplemen dua -1. Periksa bit teratas: 1. Untuk komplemen dua, kurangi 256 jika tanda satu.
+16. Sisa 10, pola `1010`; $10-16=-6$.
+17. Sisa 19, pola `10011`; $19-32=-13$.
+18. Sisa 34, pola `100010`; $34-64=-30$.
+19. Sisa 86, pola `1010110`; $86-128=-42$.
+20. Sisa 145, pola `10010001`; $145-256=-111$.
+21. Pola awal `0101`, balik `1010`, tambah satu `1011`. Decode -5. Lawan matematika muat.
+22. Pola awal `10000`, balik `01111`, tambah satu `10000`. Decode -16. Lawan matematika tidak muat.
+23. Pola awal `000000`, balik `111111`, tambah satu `000000`. Decode 0. Lawan matematika muat.
+24. Pola awal `1011101`, balik `0100010`, tambah satu `0100011`. Decode 35. Lawan matematika muat.
+25. Pola awal `01111111`, balik `10000000`, tambah satu `10000001`. Decode -127. Lawan matematika muat.
+26. Hasil matematika 10; pola dari sisa 10 adalah `1010`; decode -6. Overflow karena di luar rentang.
+27. Hasil matematika -10; pola dari sisa 6 adalah `0110`; decode 6. Overflow karena di luar rentang.
+28. Hasil matematika -7; pola dari sisa 25 adalah `11001`; decode -7. Tidak overflow.
+29. Hasil matematika 18; pola dari sisa 18 adalah `10010`; decode -14. Overflow karena di luar rentang.
+30. Hasil matematika -18; pola dari sisa 14 adalah `01110`; decode 14. Overflow karena di luar rentang.
+31. Hasil matematika 45; pola dari sisa 45 adalah `101101`; decode -19. Overflow karena di luar rentang.
+32. Hasil matematika -33; pola dari sisa 31 adalah `011111`; decode 31. Overflow karena di luar rentang.
+33. Hasil matematika 72; pola dari sisa 72 adalah `1001000`; decode -56. Overflow karena di luar rentang.
+34. Hasil matematika -67; pola dari sisa 61 adalah `0111101`; decode 61. Overflow karena di luar rentang.
+35. Hasil matematika 76; pola dari sisa 76 adalah `01001100`; decode 76. Tidak overflow.
+36. Sisa 5; carry 1. Pembacaan signed memberi $-4+(-7)=-11$; overflow ya. Decode keluaran 5.
+37. Sisa 9; carry 0. Pembacaan signed memberi $7+(2)=9$; overflow ya. Decode keluaran -7.
+38. Sisa 0; carry 1. Pembacaan signed memberi $-13+(13)=0$; overflow tidak. Decode keluaran 0.
+39. Sisa 10; borrow 1. Pembacaan signed memberi $3-(-7)=10$; overflow tidak. Decode keluaran 10.
+40. Sisa 31; borrow 0. Pembacaan signed memberi $-17-(16)=-33$; overflow ya. Decode keluaran 31.
+41. Sisa 64; carry 0. Pembacaan signed memberi $63+(1)=64$; overflow ya. Decode keluaran -64.
+42. Sisa 58; carry 1. Pembacaan signed memberi $-18+(-52)=-70$; overflow ya. Decode keluaran 58.
+43. Sisa 3; borrow 1. Pembacaan signed memberi $2-(-1)=3$; overflow tidak. Decode keluaran 3.
+44. Sisa 0; carry 1. Pembacaan signed memberi $-128+(-128)=-256$; overflow ya. Decode keluaran 0.
+45. Sisa 255; carry 0. Pembacaan signed memberi $-2+(1)=-1$; overflow tidak. Decode keluaran -1.
+46. Pengodean injectif pada interval n-bit: dua nilai berbeda tidak memiliki sisa sama. Nol punya hanya sisa 0.
+47. Tidak. Unsigned memberi bobot positif. Komplemen dua memberi bobot negatif. Kontrak kode menentukan arti.
+48. Jika $a'=a+kM$ dan $b'=b+lM$, maka $a'+b'=a+b+(k+l)M$ sehingga sisanya sama.
+49. Tidak. Rentang $[-1,0]$. Pola 0 berarti nol dan pola 1 berarti -1.
+50. Carry membandingkan jumlah unsigned dengan $M$. Overflow signed membandingkan jumlah decode dengan interval signed. Contoh 7+3 empat bit memiliki carry 0 dan overflow signed.
+51. Pola unsigned 3 dikurangi 15 menghasilkan -12 dan sisa 4; decode operand 3 dan -1, hasil matematika signed 4 muat.
+52. Pola unsigned 8 dikurangi 1 adalah 7 dan tidak borrow; decode -8-1=-9 tidak muat empat bit.
+53. Balik bit menghasilkan $M-1-u$, satu kurang daripada wakil $M-u$. Harus tambah satu modulo.
+54. Tidak. ISA dan bahasa punya kontrak berbeda. N3096 §6.5 paragraf 5 menyatakan hasil operasi yang tidak dapat direpresentasikan menimbulkan perilaku tak terdefinisi; aturan unsigned didefinisikan tersendiri.
+55. Tentukan kontrak representasi dan operasi. Pola wrap yang valid bisa gagal memenuhi tujuan aplikasi, misalnya penghitung paket harus menolak apabila batas kapasitas terlampaui.
+
+#### Evaluasi mandiri
+
+1. Empat bit memiliki pola 1000. Berikan empat interpretasi dan jelaskan mengapa tidak ada kontradiksi.
+2. Buktikan dengan cacah dan selisih bahwa $E_n$ bijeksi pada interval signed.
+3. Sebuah penghitung lima bit berisi 30. Dua batch masing-masing 5 dan 10 masuk. Beri hasil bertahap dan total sisa.
+4. Bandingkan 63+1 sebagai unsigned dan signed enam bit.
+5. Hitung 31-(-3) pada signed enam bit, termasuk borrow pola.
+6. Hitung negasi nilai minimum signed 10 bit.
+7. Buktikan carry keluar paling banyak satu pada penjumlahan dua kata, tanpa carry masuk.
+8. Dua operand bertanda berbeda dijumlah. Buktikan overflow signed mustahil.
+9. Buat contoh kedua operand negatif, carry satu, tetapi tanpa overflow signed.
+10. Pilih format untuk sensor signed delapan bit dan kebijakan jika hasil penjumlahan melebihi rentang. Jelaskan pilihan.
+
+#### Pembahasan evaluasi
+
+1. Unsigned 8, tanda-besar 0, komplemen satu -7, komplemen dua -8. Fungsi decode berbeda.
+2. Ada $2^n$ nilai. Selisih dua nilai berbeda berada antara 1 dan $2^n-1$ secara mutlak, sehingga tidak kongruen modulo $2^n$. Injeksi antar himpunan sama besar adalah bijeksi.
+3. Pertama $[30+5]_{32}=3$, kemudian $[3+10]_{32}=13$. Total $[45]_{32}=13$. Informasi berapa kali wrap tidak tersimpan dalam nilai akhir.
+4. Unsigned carry satu, sisa 0. Signed operand -1 dan 1, hasil nol dan tidak overflow.
+5. Pola unsigned 31 dan 61. Sisa $[31-61]_{64}=34$, borrow 1. Decode -30; hasil asli 34 di luar batas atas 31, overflow.
+6. Minimum -512, pola 512. Balik menjadi 511, tambah satu 512. Decode -512, tetapi lawan matematika 512 tidak muat.
+7. Jumlah maksimum $2(M-1)<2M$. Pembagian Euclid memberi hasil bagi nol atau satu.
+8. Jika $x<0\le y$, maka $x\le x+y\le y$. Kedua ujung di interval representasi, sehingga jumlah juga di dalamnya. Pertukaran operand memberi kasus kedua.
+9. Empat bit -2 dan -3 memiliki kode 14 dan 13. Jumlah unsigned 27, carry 1, sisa 11. Decode -5 muat.
+10. Contoh: komplemen dua untuk -128..127, reject apabila hasil di luar rentang agar tidak membungkus besaran fisik menjadi tanda berlawanan. Saturasi juga dapat dipilih dengan kontrak jelas. Tidak ada kebijakan universal.
+
+Nilai tiap evaluasi 0–3: satu poin untuk kontrak/rentang, satu untuk perhitungan atau pembuktian, satu untuk interpretasi yang benar. Target 24/30; ulangi soal representasi atau overflow yang belum benar.
+
+#### Kredit dan batas sumber
+
+- K6, Lehman, Leighton dan Meyer, *Mathematics for Computer Science* (2015), Bab 8 §§8.1.2 dan 8.6–8.7, pp245–246 dan 263–268, dasar pembagian dan kongruensi. [PDF MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+- K19, RISC-V Unprivileged ISA, rilis 20240411, RV32I §§1.4.1–2, semantik instruksi ADD/SUB. [Dokumen resmi](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html).
+- K23, WG14 N3096, draf 1 April 2023, §§6.2.5, 6.2.6.2, 6.5, representasi dan batas hasil; bukan teks berlisensi standar final. [Draf resmi](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf).
+
+Derivasi, tabel dan soal dibuat baru dari prinsip representasi. Pemeriksaan aritmetika memakai enumerasi eksak model lebar kecil, bukan pengujian compiler, perangkat keras atau konformansi C/RISC-V. Buku Petzold 2000 tidak diklaim terbaca penuh.
+
+### Bab 2.1 B — Operasi integer, perubahan lebar dan batas aritmetika mesin
+
+Sebuah kata delapan bit bisa menyatakan -1 atau 255. Jika kita memperluasnya menjadi enam belas bit, pola apa yang harus ditambahkan? Jika dua bilangan bertanda dikalikan, bagaimana menentukan apakah hasil masih muat? Dan mengapa pembagian integer di perangkat RISC-V bisa mempunyai hasil kasus khusus yang tidak boleh diasumsikan berlaku bagi program C?
+
+Bab ini menghubungkan aritmetika modulo dengan pola bit, lebar komputasi, konversi dan kontrak operasi. Contoh lebar kecil dipakai agar seluruh langkah dapat diperiksa dengan tangan.
+
+**Prasyarat.** Bab 1 sistem radix serta RDI02.01–05, yaitu interpretasi unsigned dan komplemen dua, kalkulasi modulo, dan dasar limpahan.
+
+**Sumber.** K19 [RISC-V Unprivileged ISA, edisi 20240411](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), RV32I §§1.4.1–1.4.2, 1.5.2 termasuk perbandingan, pergeseran, operasi register dan contoh pemeriksaan overflow; [M Extension v2.0](https://docs.riscv.org/reference/isa/v20240411/unpriv/m-st-ext.html), §§12.1–12.2, perkalian lebar penuh/separuh, pembagian menuju nol dan hasil khusus. K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), draf 1 April 2023, §§6.2.5, 6.2.6.2, 6.3.1.1, 6.3.1.3, 6.5, 6.5.5, 6.5.7; ini bukan teks standar final semua edisi C. K6 [Mathematics for Computer Science, MIT 2015](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), Ch8 khususnya §§8.7, 8.9 pp271–272, dan algoritma Euclid §8.2.2. Semua contoh, model bit kecil, dan latihan disusun baru; tidak ada klaim pengujian perangkat RISC-V atau eksekusi kompilator C.
+
+#### RDI02.06 — Perluasan tanda, zero extension dan penyempitan
+
+##### Dua tafsir kata bit
+
+Untuk kata n-bit, tafsir unsigned adalah U dalam rentang 0 sampai $2^n-1$.
+
+Tafsir komplemen dua dapat dihitung:
+
+```math
+S_n(U)=
+\begin{cases}
+U,&U<2^{n-1},\\
+U-2^n,&U\ge2^{n-1}.
+\end{cases}
+```
+
+Kedua tafsir memakai bit yang sama, tetapi makna berbeda jika bit tertinggi 1.
+
+Contoh kata 11010101 mempunyai U=213 karena:
+
+```math
+U=128+64+16+4+1=213.
+```
+
+Sementara tafsir signed:
+
+```math
+S_8(U)=213-256=-43.
+```
+
+Jika memperbesar lebar dari delapan ke enam belas bit, kita harus memilih tafsir mana yang hendak dipertahankan.
+
+##### Zero extension
+
+Zero extension berarti menyisipkan bit 0 pada posisi tinggi untuk memperluas kata tanpa mengubah nilai unsigned.
+
+Contoh:
+
+```math
+11010101_2\longrightarrow0000000011010101_2.
+```
+
+Nilai unsigned tetap 213. Jika hasil 16-bit ditafsirkan signed, ia juga +213, bukan -43.
+
+##### Sign extension
+
+Sign extension berarti memperluas kata komplemen dua dengan menyalin bit tanda ke posisi tinggi tambahan. Untuk 11010101, hasil 16-bit:
+
+```math
+1111111111010101_2.
+```
+
+Word heksadesimal 0xFFD5. Nilai unsigned $65536-43=65493$, tetapi nilai signed tetap -43.
+
+**Bukti.** Misalkan n-bit unsigned U dengan bit tanda t. Jika diperluas menjadi m bit, m>n, nilai unsigned setelah penyalinan tanda adalah:
+
+```math
+U'=U+t(2^m-2^n).
+```
+
+Karena t juga menjadi bit tanda m-bit:
+
+```math
+S_m(U')=U'-t2^m
+=U-t2^n=S_n(U).
+```
+
+Bukti ini berlaku baik untuk t=0 maupun t=1.
+
+Perluasan tanda bukan berarti mengubah tanda matematis. Ia mempertahankan nilai bertanda dengan menyesuaikan representasi untuk lebar baru.
+
+##### Penyempitan
+
+Narrowing atau penyempitan mengurangi lebar kata. Jika kita memilih model yang mempertahankan m bit paling rendah dari n bit, m<n, pola hasil adalah:
+
+```math
+U'=U\bmod2^m.
+```
+
+Sebagai contoh, 0x01D3 (467) dipersempit menjadi delapan bit:
+
+```math
+467\bmod256=211.
+```
+
+Pola 0xD3. Tafsir signed menjadi -45.
+
+Dalam model ini, nilai dipertahankan tepat jika nilai asal dapat direpresentasikan pada format tujuan dengan interpretasi relevan. Jika kata yang diperluas tanda dari delapan bit kemudian dipersempit ke delapan bit, pola mentah asal dikembalikan.
+
+Jangan menganggap penyempitan nilai signed di luar rentang adalah wrap universal. Pada K23 N3096 §6.3.1.3, konversi integer ke unsigned di luar rentang dilakukan modulo lebar tipe tujuan. Jika tujuan signed tidak mampu mewakili nilai, hasil atau sinyal ditentukan implementasi. Ini berbeda dari operasi memotong field bit dalam model kita.
+
+##### Immediate RISC-V dan lebar
+
+Register integer RV32I menyimpan 32 bit. Bilangan konstan yang ditempatkan dalam instruction field disebut immediate. Ukuran field lebih kecil dari register untuk banyak bentuk instruksi.
+
+K19 §1.4.1 menjelaskan ADDI memakai immediate biasa 12-bit yang diperluas tanda sebelum penjumlahan 32-bit. Pola immediate 0xFFF dengan interpretasi 12-bit memiliki nilai -1, bukan 4095.
+
+SLTIU melakukan perluasan tanda immediate terlebih dahulu, baru membandingkan hasil sebagai unsigned. Jadi immediate dengan bit tanda 1 dapat menghasilkan nilai unsigned besar setelah perluasan. Instruksi pergeseran konstan mempunyai field shift khusus; jangan memakai aturan immediate penjumlahan untuk menafsirkan semua bagian pengkodean instruksi.
+
+**Epistemologi.** Bukti sign extension di atas benar untuk komplemen dua. Penerapannya pada instruksi tertentu bergantung spesifikasi arsitektur yang telah dibaca, bukan nama operator yang mirip pada bahasa lain.
+
+**Sumber.** K19 RV32I §1.4.1; K23 N3096 §§6.2.6.2, 6.3.1.1, 6.3.1.3. Model pemotongan bit dibuat baru.
+
+#### RDI02.07 — Perbandingan signed/unsigned dan pergeseran
+
+##### Perbandingan tergantung tafsir
+
+Anggap dua kata delapan bit:
+
+```math
+a=11111100_2,\qquad b=00000010_2.
+```
+
+Unsigned a=252 dan b=2, sehingga a>b. Signed a=-4 dan b=2, sehingga a<b.
+
+Perbandingan kesamaan bit a=b tidak berubah antara kedua tafsir bila kedua operand lebar sama. Tetapi relasi kurang-dari perlu mengetahui interpretasi.
+
+Pada RV32I, SLT membandingkan register sebagai signed, SLTU sebagai unsigned, dan keduanya menulis 1 atau 0. Pada perintah cabang, BLT dan BLTU berbeda tafsir, BGE dan BGEU juga demikian. BEQ dan BNE menentukan sama atau berbeda.
+
+##### Perbandingan campuran pada bahasa C
+
+Model register fixed-width tidak memberikan aturan konversi tipe bahasa C.
+
+Dalam draf WG14 N3096, integer promotion untuk tipe standar dengan rank yang sesuai mengusahakan nilai tetap: ke int jika dapat memuat seluruh nilai tipe asal, jika tidak ke unsigned int. Setelah promosi, konversi aritmetika biasa dapat memilih tipe bersama sesuai rank dan rentang.
+
+Contoh asumsi: int dan unsigned int sama-sama 32-bit. Bandingkan int -1 dengan unsigned int 1. Karena rank sama dan salah satunya unsigned, -1 dikonversi ke unsigned int, yaitu $2^{32}-1$. Maka perbandingan kurang-dari memberikan false dalam kasus ini.
+
+Namun jika operand memiliki tipe lebih lebar yang dapat mewakili seluruh nilai unsigned yang dipasangkan, aturan konversinya bisa berbeda. Jangan menganggap semua pencampuran signed dan unsigned otomatis memilih satu tipe dengan nama sama.
+
+##### Pergeseran kiri
+
+Pergeseran kiri logis sebanyak k, pada kata n-bit, mengisi posisi rendah yang kosong dengan nol dan membuang bit yang melampaui posisi n-1.
+
+Untuk unsigned, model matematisnya:
+
+```math
+U'=(U2^k)\bmod2^n.
+```
+
+Misalkan n=8, U=0b00110110=54, k=2.
+
+```math
+54\cdot4=216.
+```
+
+216 terwakili sebagai unsigned 8-bit (0xD8). Bila ditafsir signed hasilnya -40, walau nilai asal +54.
+
+Jika perkalian oleh pangkat dua tidak muat dalam rentang bertanda yang dimaksud, pergeseran bit tidak bisa diperlakukan sebagai perkalian signed eksak.
+
+##### Pergeseran kanan logis
+
+Pergeseran kanan logis mengisi posisi tinggi kosong dengan nol.
+
+Untuk unsigned:
+
+```math
+U'=\left\lfloor\frac{U}{2^k}\right\rfloor.
+```
+
+Ambil kata 11110011 (243), k=2:
+
+```math
+\lfloor243/4\rfloor=60.
+```
+
+Pola hasil 00111100.
+
+##### Pergeseran kanan aritmetis
+
+Pergeseran kanan aritmetis menyalin bit tanda ke posisi tinggi yang kosong. Untuk komplemen dua, nilai signed hasil sama dengan floor dari pembagian oleh pangkat dua jika k berada antara 0 dan n-1.
+
+```math
+S'=\left\lfloor\frac S{2^k}\right\rfloor.
+```
+
+Contoh kata 11110011 merepresentasikan -13 dalam signed 8-bit. Pergeseran aritmetis k=2:
+
+```math
+11110011_2\longrightarrow11111100_2.
+```
+
+Hasil signed -4.
+
+Mengapa bukan -3? Karena floor dari -13/4 adalah -4. Pembagian integer yang membulatkan menuju nol akan menghasilkan -3. Perbedaan terjadi ketika operand negatif tidak habis dibagi oleh pangkat dua.
+
+**Bukti floor.** Untuk nilai negatif $S=U-2^n$, pergeseran logis memberi $\lfloor U/2^k\rfloor$. Penyisipan bit tanda pada k posisi tinggi menambahkan $2^n-2^{n-k}$ ke pola itu. Setelah dekode signed kita mengurangi $2^n$:
+
+```math
+S'=\lfloor U/2^k\rfloor-2^{n-k}.
+```
+
+Karena $U=S+2^n$, bagian bulat menjadi:
+
+```math
+S'=\lfloor S/2^k+2^{n-k}\rfloor-2^{n-k}
+=\lfloor S/2^k\rfloor.
+```
+
+##### Batas shift count
+
+Dalam RV32I, SLL, SRL dan SRA register-register menggunakan lima bit paling rendah dari register yang memuat jumlah pergeseran. Jadi register memuat 32 akan menjadi shift count nol pada instruksi tersebut. Ini perilaku ISA lebar 32, bukan aturan umum matematika atau bahasa C.
+
+Pada draf WG14 N3096 §6.5.7, integer promotions diterapkan lebih dahulu. Jumlah pergeseran negatif atau mencapai/melebihi lebar operand kiri yang telah dipromosikan memberi perilaku tak terdefinisi. Left shift terhadap signed negatif, atau hasil signed di luar rentang, juga tidak didefinisikan oleh draft itu. Right shift signed negatif merupakan implementation-defined dalam draft ini, sedangkan arithmetic shift tertentu pada RV32I mempunyai aturan jelas.
+
+Contoh: pada C dengan int 32-bit, ekspresi shift suatu int sebesar 32 tidak setara dengan instruksi RV32I yang memakai bit rendah shift count. Kompiler tidak wajib menghasilkan perilaku sama bagi ekspresi C yang undefined.
+
+**Sumber.** K19 RV32I §§1.4.1–2 dan 1.5.2; K23 N3096 §§6.3.1.1, 6.3.1.8 dan 6.5.7. Model floor dibuktikan sendiri.
+
+#### RDI02.08 — Perkalian, lebar hasil dan pembagian integer
+
+##### Produk lebar penuh
+
+Perkalian dua word n-bit menghasilkan bilangan yang dapat membutuhkan sampai 2n bit.
+
+Untuk unsigned:
+
+```math
+0\le a,b\le 2^n-1.
+```
+
+Produk terbesar:
+
+```math
+(2^n-1)^2<2^{2n}.
+```
+
+Maka word unsigned 2n-bit cukup.
+
+Untuk signed komplemen dua, nilai minimum $-2^{n-1}$ dan maksimum $2^{n-1}-1$. Perkalian dua nilai negatif minimum menghasilkan:
+
+```math
+(-2^{n-1})^2=2^{2n-2}.
+```
+
+Nilai ini muat pada signed 2n-bit, tetapi umumnya tidak muat pada n-bit. Untuk n≥2, semua kemungkinan produk memenuhi rentang signed 2n-bit karena magnitudo hasil tidak lebih dari $2^{2n-2}$.
+
+##### Separuh tinggi dan separuh rendah
+
+Ambil dua unsigned delapan bit 230 dan 17.
+
+```math
+P=230\cdot17=3910.
+```
+
+Pisahkan hasil menjadi word rendah dan word tinggi:
+
+```math
+P=15\cdot256+70.
+```
+
+Jadi low=70 (0x46), high=15 (0x0F). Word 16-bit 0x0F46.
+
+Jika operand a=230 ditafsir signed, ia menjadi -26. Produk dengan +17:
+
+```math
+P_s=-26\cdot17=-442.
+```
+
+Pola komplemen dua 16-bit adalah $65536-442=65094$, yaitu 0xFE46. Separuh tinggi 0xFE, separuh rendah 0x46.
+
+Mengapa separuh rendah sama? Mengubah tafsir satu operand menambahkan atau mengurangi $2^n$. Selisih produk merupakan kelipatan $2^n$.
+
+```math
+(U-2^n)V=UV-2^n V.
+```
+
+Kedua produk kongruen modulo $2^n$. Namun separuh tinggi tidak sama.
+
+K19 M extension mendefinisikan MUL untuk separuh rendah; MULH untuk separuh tinggi signed×signed, MULHU untuk unsigned×unsigned dan MULHSU untuk signed×unsigned. Nama instruksi berlaku pada extension tersebut. Keberadaan base RV32I sendiri tidak menjamin M terpasang.
+
+##### Pembagian bilangan bulat
+
+Untuk pembagi b bukan nol, pembagian bulat menuju nol memberi quotient q dan remainder r:
+
+```math
+q=\operatorname{trunc}(a/b),\qquad r=a-bq.
+```
+
+Dengan pembagian signed yang sesuai, jika r bukan nol, tandanya mengikuti a (dividen). Magnitudo remainder memenuhi:
+
+```math
+\lvert r\rvert<\lvert b\rvert.
+```
+
+Contoh:
+
+```math
+-19=(-5)\cdot3+(-4)
+```
+
+memenuhi identitas, tetapi bukan pembagian menuju nol yang benar karena sisa -4 melanggar batas magnitudo dan hasil bagi untuk -19/3 adalah -6. Identitas benar:
+
+```math
+-19=(-6)\cdot3+(-1).
+```
+
+Di sisi lain, untuk algoritma Euclidean dengan modulus positif 3, remainder kanonik berada dalam 0 sampai 2:
+
+```math
+-19=(-7)\cdot3+2.
+```
+
+Keduanya memenuhi identitas bilangan bulat, tetapi konvensi quotient/remainder berbeda. Jangan memakai remainder negatif dari pembagian truncating sebagai nilai kanonik tanpa normalisasi bila algoritma memerlukan remainder tidak negatif.
+
+##### Kasus khusus RV32I+M
+
+Untuk DIV dan DIVU, K19 extension M menetapkan pembagian menuju nol. REM dan REMU memberi sisanya.
+
+Pada lebar 32 bit, kondisi khusus:
+
+| Kondisi | Quotient yang didefinisikan M | Remainder |
+| --- | --- | --- |
+| Pembagi nol | Seluruh bit 1 | Pola dividend |
+| Signed minimum dibagi -1 | Pola signed minimum | 0 |
+
+Untuk pembagian unsigned oleh nol, word seluruh bit 1 adalah $2^{32}-1$. Untuk DIV signed, pola tersebut adalah -1.
+
+Ini semantik hasil ISA, bukan teorema pembagian dengan nol. Operasi C integer dengan pembagi nol adalah undefined. Jika quotient signed minimum dibagi -1 tidak representabel, division dan remainder juga tidak didefinisikan oleh C draft yang dibahas.
+
+Pada RV32 min=-$2^{31}$. Hasil matematis min/-1 adalah +$2^{31}$, yang melampaui maksimum signed $2^{31}-1$. ISA M menentukan hasil pola khusus, sehingga identitas pembagian matematis dengan quotient signed terdekode tidak berlaku pada overflow tersebut.
+
+**Sumber.** K19 M extension §§12.1–12.2 dan K23 N3096 §6.5.5 (pembagian, remainder, kasus tak terwakili). Contoh perkalian delapan bit adalah model analogi, bukan instruksi perangkat 8-bit nyata.
+
+
+#### RDI02.09 — Kongruensi, invers modular dan batas pembatalan
+
+##### Bilangan sama modulo lebar
+
+Kongruensi berasal dari Latin *congruere*, bersesuaian. Untuk modulus positif M:
+
+```math
+a\equiv b\pmod M
+\iff M\mid(a-b).
+```
+
+Tanda pembagian tegak berarti “membagi tepat”.
+
+Jika model word 8-bit memakai modulus 256, maka -9 dan 247 kongruen:
+
+```math
+247-(-9)=256.
+```
+
+Mereka merepresentasikan pola bit sama meskipun nilai signed dan unsigned yang biasa kita gunakan berbeda.
+
+Kongruensi dipertahankan oleh tambah, kurang dan kali. Jika a-a' dan b-b' kelipatan M, maka:
+
+```math
+ab-a'b'=a(b-b')+b'(a-a')
+```
+
+juga kelipatan M.
+
+Inilah alasan separuh rendah hasil perkalian tidak bergantung pada interpretasi signed atau unsigned, selama pola operand dan lebar sama.
+
+##### Invers aditif dan invers multiplikatif
+
+Invers aditif x adalah unsur yang jika ditambahkan menghasilkan nol modulo M: -x modulo M.
+
+Invers multiplikatif berbeda. Ia adalah y yang memenuhi:
+
+```math
+xy\equiv1\pmod M.
+```
+
+Tidak setiap x mempunyai invers multiplikatif. Misalnya di modulo 16:
+
+```math
+3\cdot11=33\equiv1\pmod{16}.
+```
+
+Maka invers 3 adalah 11.
+
+Tetapi 6 tidak mempunyai invers modulo 16: produk $6y$ selalu genap, sedangkan bilangan kongruen 1 modulo 16 selalu ganjil.
+
+##### Kriteria FPB dan bukti
+
+FPB adalah faktor persekutuan terbesar, *greatest common divisor* (gcd). Dua bilangan disebut koprima jika gcd-nya 1.
+
+**Teorema.** Untuk M≥2, a memiliki invers multiplikatif modulo M jika dan hanya jika gcd(a,M)=1.
+
+**Arah perlu.** Andaikan a memiliki invers v, berarti ada k bilangan bulat dengan
+
+```math
+av=1+kM.
+```
+
+Jika d membagi a dan M, ia membagi av-kM=1. Maka d=1 untuk d positif terbesar.
+
+**Arah cukup.** Jika gcd(a,M)=1, identitas Bézout menyatakan ada u,v bilangan bulat dengan:
+
+```math
+au+Mv=1.
+```
+
+Reduksi modulo M menghapus Mv:
+
+```math
+au\equiv1\pmod M.
+```
+
+Jadi u merupakan invers a.
+
+Untuk modulus $M=2^n$ dengan n≥1, satu-satunya faktor prima M adalah 2. Maka gcd(a,M)=1 tepat jika a ganjil. Dengan demikian, word mentah ganjil selalu memiliki invers modular, dan word mentah genap tidak.
+
+##### Menghitung invers dengan algoritma Euclid diperluas
+
+Temukan invers 13 modulo 32.
+
+Jalankan pembagian Euclid:
+
+```math
+32=2\cdot13+6.
+```
+
+```math
+13=2\cdot6+1.
+```
+
+Substitusi balik:
+
+```math
+1=13-2(32-2\cdot13)=5\cdot13-2\cdot32.
+```
+
+Maka invers 13 adalah 5 modulo 32. Pemeriksaan:
+
+```math
+13\cdot5=65=2\cdot32+1.
+```
+
+##### Pembatalan yang tidak sah dan modulus yang dapat diperkecil
+
+Dalam bilangan real, jika $ax=ay$ dan $a\ne0$, maka x=y.
+
+Dalam modulo 16, contoh:
+
+```math
+4\cdot1=4,\qquad4\cdot5=20\equiv4\pmod{16}.
+```
+
+Kita memiliki $4\cdot1\equiv4\cdot5\pmod{16}$ tetapi $1\not\equiv5\pmod{16}$.
+
+Jika a memiliki invers, kita dapat mengalikan kedua ruas dengan invers sehingga pembatalan sah dalam modulus yang sama.
+
+Jika a tidak dapat dibalik, ada hasil yang lebih terbatas. Untuk $d=\gcd(a,M)$, berlaku:
+
+```math
+ax\equiv ay\pmod M
+\iff x\equiv y\pmod{M/d}.
+```
+
+**Bukti.** Tuliskan $a=da_1$ dan $M=dM_1$ dengan gcd(a_1,M_1)=1. Kongruensi awal berarti $dM_1$ membagi $da_1(x-y)$. Bagi faktor d dari persamaan divisibilitas:
+
+```math
+M_1\mid a_1(x-y).
+```
+
+Karena a_1 relatif prima terhadap M_1, inversnya ada. Maka $M_1\mid(x-y)$. Arah balik langsung: jika $M_1$ membagi x-y, maka M=dM_1 membagi a(x-y).
+
+Kasus M_1=1 berarti semua bilangan kongruen modulo satu; bahan bukti tidak memerlukan invers modulo satu.
+
+Contoh 4x ≡ 4y modulo 16. d=4, sehingga kesimpulan yang sah ialah $x\equiv y\pmod4$, bukan modulo 16.
+
+Pembagian integer truncating, invers modular, dan pemeriksaan overflow adalah tiga operasi berbeda. Meskipun sebuah word 13 memiliki invers 5 dalam modulo 32, pembagian integer 13/5 tidak berarti perkalian invers modulo itu.
+
+**Sumber.** K6 *Mathematics for Computer Science* Ch8 §§8.7, 8.9 (Lemma 8.9.1, 8.9.2, 8.9.4 dan Theorem 8.9.5 pp271–272), §8.2.2 algoritma Euclid. Bukti spesialisasi modulus pangkat dua, contoh dan modulus yang mengecil dibuat tersendiri.
+
+#### RDI02.10 — Kontrak aritmetika, cek overflow dan batas bahasa/ISA
+
+##### Pilih kontrak, bukan hanya hasil bit
+
+Kontrak sebuah operasi menetapkan input sah, hasil yang diinginkan, dan apa yang dilakukan jika batas dilanggar.
+
+Ambil n=8 dan operasi penjumlahan 120+20. Matematis 140.
+
+- Model modulo 256 (unsigned) dapat merepresentasikan 140.
+- Model signed delapan bit tidak dapat merepresentasikan 140, tetapi pola mentah low 8 bit didekode -116.
+- Operasi signed yang memerlukan saturasi memberi 127.
+- Operasi checked (diperiksa) melaporkan overflow dan tidak mengembalikan hasil seolah-olah sah.
+
+Dalam model ISA, ADD dan SUB RV32I mengembalikan low XLEN bits, tanpa exception aritmetika integer akibat overflow. C signed biasa tidak mengambil perilaku itu sebagai kontrak universal. K23 N3096 §6.5 menyatakan perilaku tak didefinisikan jika hasil ekspresi tidak terwakili menurut tipenya pada situasi normal; aritmetika unsigned memakai modulo menurut §6.2.5.
+
+**Penting.** Undefined behavior berarti aturan bahasa tidak menetapkan keluaran tertentu. Bukan berarti harus menghasilkan nilai acak, crash atau wrap. Kebetulan satu kompilasi memberi pola tertentu bukan jaminan.
+
+##### Cek overflow unsigned
+
+Misalkan a,b berada dalam 0 sampai M-1, M=$2^n$. Hasil mentah wrap:
+
+```math
+s=(a+b)\bmod M.
+```
+
+Karena a+b paling besar 2M-2, hanya ada dua keadaan.
+
+Jika a+b<M, maka s=a+b≥a.
+
+Jika a+b≥M, maka:
+
+```math
+s=a+b-M=a-(M-b)<a
+```
+
+karena M-b≥1.
+
+Jadi:
+
+```math
+s<a\iff a+b\ge M.
+```
+
+Ini menjelaskan tes setelah ADD pada RV32I dengan perbandingan unsigned (K19 contoh BLTU), bukan pemeriksaan signed.
+
+Untuk mengecek tanpa melakukan penjumlahan terlebih dahulu:
+
+```math
+a+b>M-1\iff a>M-1-b.
+```
+
+Sisi kanan aman dihitung pada bilangan unsigned yang berada pada rentang legal.
+
+##### Cek overflow signed melalui tanda
+
+Ambil dua operand n-bit signed. Rentang -H sampai H-1, H=$2^{n-1}$.
+
+Jika kedua operand berbeda tanda, hasil penjumlahan berada dalam rentang: menambahkan nilai negatif ke nonnegatif memberi hasil antara keduanya.
+
+Jika kedua operand nonnegatif dan jumlah eksak melewati H-1, low n-bit memiliki tanda negatif.
+
+Jika kedua operand negatif dan jumlah eksak turun di bawah -H, wrap modulo 2H menghasilkan nilai nonnegatif.
+
+Maka overflow signed penjumlahan terdeteksi dalam model bit dengan kondisi:
+
+- tanda kedua operand sama;
+- tanda hasil bit berbeda dari tanda operand.
+
+Contoh 100+40 pada signed delapan bit: operand positif, hasil word 0x8C memiliki tanda 1, sehingga overflow.
+
+Sebaliknya -50+80 menghasilkan 30 tanpa overflow. Tanda operand berbeda, sehingga tidak memenuhi kondisi.
+
+##### Cek sebelum melakukan signed addition
+
+Untuk format signed, tetapkan L minimum dan H maksimum (H pada rumus berikut merupakan maksimum, bukan setengah modulus).
+
+Jika b>0, syarat sebelum menambah:
+
+```math
+a\le H-b.
+```
+
+Jika b<0:
+
+```math
+a\ge L-b.
+```
+
+Jika b=0, penjumlahan aman selama a berada dalam rentang.
+
+Mengapa kedua ambang aman? Jika b>0 dan b≤H, H-b berada antara 0 dan H. Jika b<0 dan b≥L, L-b berada antara L dan 0. Tidak perlu menghitung -b langsung yang mungkin melimpah ketika b=L.
+
+Model pseudocode:
+
+```text
+jika b > 0 dan a > H - b: laporkan overflow
+jika b < 0 dan a < L - b: laporkan overflow
+selain itu: hasil = a + b
+```
+
+Ini pseudocode matematis dengan semua operand asli berada dalam rentang signed yang sama. Translasi ke C harus memperhatikan tipe evaluasi serta representasi konstanta.
+
+Jangan cek signed overflow C dengan lebih dulu menghitung a+b dalam tipe signed yang mungkin tidak mampu menampung hasil. Bila terjadi overflow, operasi yang ingin diperiksa sudah keluar dari kontrak bahasa.
+
+##### Pengurangan dan perkalian
+
+Pengurangan unsigned a-b dapat underflow bila a<b, dan operasi modulo wrap memberi nilai sisa nonnegatif dalam rentang.
+
+Pengurangan signed dapat gagal pada contoh minimum dikurangi 1. Pemeriksaan konsep serupa perlu dilakukan sebelum menghitung atau memakai operasi checked.
+
+Untuk perkalian signed, salah satu cara paling sederhana adalah menghitung produk eksak pada tipe lebih lebar yang terbukti cukup, lalu periksa apakah produk berada dalam rentang tipe tujuan. Ini memerlukan bahwa lebar yang lebih besar benar-benar tersedia dan konversi terjadi sebelum operasi.
+
+K19 M extension memberikan low dan high product. Untuk produk unsigned n×n, jika high bukan nol, hasil tidak muat pada n bit unsigned. Untuk signed full product, hasil muat pada n bit signed bila seluruh high word sama dengan pengulangan bit tanda low word.
+
+Contoh n=8, 120×2=240. Produk signed 16-bit memiliki pola 0x00F0. Low bit tanda 1, tetapi high 0x00, tidak sama dengan semua bit 1. Maka hasil tidak muat signed 8-bit.
+
+Contoh -20×5=-100. Pola produk 16-bit 0xFF9C. Low bit tanda 1, high 0xFF, sehingga -100 muat.
+
+##### Integer promotions dan pemeriksaan kontrak
+
+Anggap model C memiliki int 32-bit dan tipe uint8_t yang tersedia. Dua operand uint8_t bernilai 200 dan 100 dapat dipromosikan ke int, karena seluruh nilai 0–255 muat pada int.
+
+Penjumlahan di int menghasilkan 300 dengan benar. Saat hasil dikonversi kembali ke uint8_t, ia direduksi modulo 256 sehingga menjadi 44.
+
+Jadi ada dua tahap: tipe evaluasi aritmetika dan tipe penyimpanan hasil. Jangan menyatakan penjumlahan dua uint8_t selalu langsung beroperasi modulo 256 sebelum memeriksa promosi.
+
+Contoh berbeda: pada int yang cukup lebar, 50.000 dikalikan 50.000 dapat melampaui rentang int signed walaupun tujuan akhir penyimpanan merupakan tipe 64-bit; jika perkalian tidak diperluas dahulu, tipe tujuan belakangan tidak mencegah overflow ekspresi.
+
+Draf C2023 N3096 sudah memakai representasi komplemen dua dalam §6.2.6.2. Akan tetapi, perubahan representasi itu tidak menjadikan semua signed overflow, signed shift, dan narrowing signed di luar rentang perilaku wrap terdefinisi.
+
+Ketika memecahkan soal pemrograman tingkat rendah, tulis terlebih dahulu:
+
+1. Lebar bit dan jenis interpretasi operand.
+2. Aturan promosi/konversi sebelum operasi.
+3. Kontrak operasi matematis atau modulo.
+4. Apa yang dilakukan pada overflow, pembagi nol dan shift count tidak sah.
+5. Bagaimana nilai hasil disimpan/diperluas/dipersempit.
+
+Dengan lima langkah ini, kita dapat membuktikan properti pada tingkat yang benar. Instruksi mesin, tipe C dan model matematika adalah lapisan berbeda.
+
+**Sumber.** K19 RV32I §1.4–1.4.2, contoh cek overflow dan §1.5.2; M §§12.1–2; K23 N3096 §§6.2.5, 6.2.6.2, 6.3.1.1, 6.3.1.3, 6.3.1.8, 6.5–6.5.7. Seluruh pemeriksaan adalah model matematika, bukan hasil menjalankan kompilator atau CPU.
+
+
+#### Latihan bertahap
+
+##### A. Lebar dan interpretasi
+**1.** Dekode 0xB7 sebagai unsigned dan signed delapan bit.
+
+**2.** Zero-extend 0xB7 ke 16 bit dan tafsirkan unsigned.
+
+**3.** Sign-extend 0xB7 ke 16 bit dan tafsirkan signed.
+
+**4.** Sign-extend 0x7F ke 16 bit.
+
+**5.** Sign-extend kata n=4, 1000, ke 8 bit dan dekode signed.
+
+**6.** Zero-extend kata pada latihan 5 dan dekode unsigned.
+
+**7.** Potong 0x1234 menjadi low 8 bit. Dekode unsigned.
+
+**8.** Potong 0x0181 menjadi low 8 bit. Dekode signed.
+
+**9.** Elemen signed asli -9 pada delapan bit diperluas tanda menjadi enam belas bit, lalu dipotong kembali. Word asal dan hasil?
+
+**10.** Immediate signed 12-bit 0xFFE pada contoh ADDI RV32I bernilai berapa?
+
+##### B. Perbandingan dan pergeseran
+
+**11.** Bandingkan a=0xFA dan b=0x0A dalam unsigned 8-bit.
+
+**12.** Bandingkan kedua pola latihan 11 dalam signed.
+
+**13.** Apakah 0x80 sama dengan 0x80 pada perbandingan kesamaan kata yang sama lebar, terlepas dari tafsir?
+
+**14.** Pada asumsi int dan unsigned int 32-bit, bandingkan int -2 dengan unsigned int 3 setelah konversi bersama ke unsigned.
+
+**15.** Geser kiri logis pola 00101101 sebanyak 2 pada word delapan bit.
+
+**16.** Geser kiri logis pola 11100011 sebanyak 3 pada word delapan bit.
+
+**17.** Geser kanan logis 0xE5 sebanyak 2 pada word delapan bit.
+
+**18.** Geser kanan aritmetis 0xE5 sebanyak 2; dekode signed.
+
+**19.** Untuk signed -27, bandingkan pergeseran aritmetis 2 dengan pembagian menuju nol oleh 4.
+
+**20.** Pada RV32I register shift count 35. Berapa jumlah pergeseran efektif? Apakah shift C pada operand int 32-bit dengan jumlah 35 memiliki aturan yang sama?
+
+##### C. Perkalian dan pembagian
+
+**21.** Kalikan unsigned 8-bit 200 dengan 13. Berikan high dan low word dalam desimal.
+
+**22.** Tafsir 200 sebagai signed delapan bit, kalikan dengan +13. Berikan pola hasil signed 16-bit serta high/low word.
+
+**23.** Mengapa low word soal 21 dan 22 harus sama?
+
+**24.** Tentukan maksimum produk dua operand unsigned 8-bit; apakah hasil penuh memuat dalam 16 bit?
+
+**25.** Produk minimum signed 8-bit dengan dirinya sendiri membutuhkan hasil berapa? Apakah signed 8-bit cukup?
+
+**26.** Pembagian signed menuju nol: 27 oleh -5. Tentukan q,r dan verifikasi identitas.
+
+**27.** Pembagian signed menuju nol: -27 oleh 5. Tentukan q,r.
+
+**28.** Tentukan remainder kanonik -27 modulo 5.
+
+**29.** Pada RV32I+M, DIV dan REM dividend 123, pembagi 0. Tentukan hasil pola atau nilai signed.
+
+**30.** Pada RV32I+M signed, minimum 32-bit dibagi -1. Apa hasil DIV dan REM? Apakah hasil C integer signed boleh diasumsikan sama?
+
+##### D. Invers dan kongruensi
+
+**31.** Tentukan apakah 37 dan 5 kongruen modulo 16.
+
+**32.** Tentukan residue kanonik -45 modulo 16.
+
+**33.** Temukan invers multiplikatif 7 modulo 16.
+
+**34.** Temukan invers multiplikatif 11 modulo 32.
+
+**35.** Apakah 12 memiliki invers modulo 256? Jelaskan dengan FPB.
+
+**36.** Apakah setiap bilangan ganjil memiliki invers modulo 32? Berikan alasan.
+
+**37.** Berikan pasangan x,y berbeda modulo 16 yang memenuhi $8x\equiv8y\pmod{16}$.
+
+**38.** Dari $6x\equiv6y\pmod{24}$, modulus lebih kecil apa yang sah untuk x≡y?
+
+**39.** Selesaikan $3x\equiv5\pmod8$ menggunakan invers.
+
+**40.** Selesaikan $4x\equiv8\pmod{16}$ sebagai kelas modulo 16. Mengapa tidak boleh langsung membatalkan 4 dengan mempertahankan modulus 16?
+
+##### E. Kontrak dan overflow
+
+**41.** Unsigned 8-bit a=220,b=55. Tentukan nilai wrap s dan hasil tes s<a.
+
+**42.** Unsigned 8-bit a=70,b=90. Lakukan tes sebelum operasi dan tes s<a.
+
+**43.** Signed 8-bit a=110,b=30. Tentukan hasil matematis, pola low 8 bit dan tafsir signed. Apakah overflow?
+
+**44.** Signed 8-bit a=-110,b=-30. Lakukan hal yang sama.
+
+**45.** Signed 8-bit a=-100,b=80. Apakah overflow menurut tanda? Periksa hasil.
+
+**46.** Gunakan cek sebelum operasi untuk signed 8-bit a=110,b=18. Apakah aman?
+
+**47.** Gunakan cek sebelum operasi untuk signed 8-bit a=-100,b=-29. Apakah aman?
+
+**48.** Apa yang menunjukkan hasil produk signed 8-bit dengan pola full product 0xFF80 dapat dimuat pada 8 bit?
+
+**49.** Dua uint8_t bernilai 150 dan 150 pada C dengan int 32-bit. Tentukan hasil setelah promotion dan setelah konversi ke uint8_t.
+
+**50.** Jelaskan mengapa pemeriksaan signed overflow C yang menghitung a+b dahulu, lalu memeriksa tanda, tidak aman secara umum.
+
+#### Pembahasan latihan
+
+##### A. Lebar dan interpretasi
+
+**1.** 0xB7=183. Signed $183-256=-73$.
+
+**2.** 0x00B7, unsigned 183.
+
+**3.** 0xFFB7. Signed -73 karena $65463-65536=-73$.
+
+**4.** 0x007F, signed 127.
+
+**5.** Bit tanda 1 disalin: 11111000. Signed delapan bit -8.
+
+**6.** 00001000. Unsigned 8.
+
+**7.** Low byte 0x34, unsigned 52.
+
+**8.** Low byte 0x81=129, signed $129-256=-127$.
+
+**9.** Word asal 0xF7 (256-9=247). Perluasan 0xFFF7, potong kembali 0xF7. Nilai -9 dipertahankan.
+
+**10.** 0xFFE=4094 sebagai unsigned 12-bit. Nilai signed $4094-4096=-2$.
+
+##### B. Perbandingan dan pergeseran
+
+**11.** a=250,b=10, sehingga a>b.
+
+**12.** a=-6,b=10, sehingga a<b.
+
+**13.** Ya. Kesamaan pola word yang identik tidak berubah menurut tafsir yang sama pada kedua operand.
+
+**14.** Diubah ke unsigned, -2 menjadi $2^{32}-2$, lebih besar dari 3. Hasil perbandingan -2<3 pada contoh tipe itu false setelah konversi.
+
+**15.** Nilai 45 dikalikan 4 menjadi 180. Pola 10110100.
+
+**16.** Nilai 227 dikalikan 8 menjadi 1816. Modulo 256:
+
+```math
+1816-7\cdot256=24.
+```
+
+Pola 00011000.
+
+**17.** 0xE5=229. Floor 229/4=57, pola 0x39.
+
+**18.** Signed input -27. Floor -27/4=-7, pola 0xF9.
+
+**19.** Pergeseran aritmetis memberi -7; pembagian menuju nol memberi -6. Keduanya memakai aturan pembulatan berbeda.
+
+**20.** Lima bit rendah 35 adalah 3, maka instruksi RV32I register shift memakai 3. C dengan operand int 32-bit yang tidak berubah lebar oleh promosi memberi undefined bila shift count 35; aturan itu berbeda.
+
+##### C. Perkalian dan pembagian
+
+**21.**
+
+```math
+200\cdot13=2600=10\cdot256+40.
+```
+
+High 10, low 40.
+
+**22.** Signed 200 berarti -56. Produk -728. Pola unsigned 16-bit $65536-728=64808=$ 0xFD28. High 253, low 40.
+
+**23.** Kedua interpretasi berbeda 256. Setelah dikali 13, selisih produk kelipatan 256 sehingga residu low word sama.
+
+**24.** $255^2=65025$ yang kurang dari 65536, sehingga muat pada unsigned 16-bit.
+
+**25.** $(-128)^2=16384$. Tidak cukup pada signed delapan bit (maksimum 127); signed 16-bit cukup.
+
+**26.** q=-5,r=2. Verifikasi $(-5)(-5)+2=27$ dan $2<5$.
+
+**27.** q=-5,r=-2. Verifikasi $5(-5)+(-2)=-27$.
+
+**28.** Remainder kanonik 3 karena $-27=(-6)5+3$.
+
+**29.** DIV mengembalikan pola 0xFFFFFFFF, yaitu -1 jika ditafsir signed. REM mengembalikan 123.
+
+**30.** DIV menghasilkan pola signed minimum (0x80000000), REM=0. Pada C integer dengan quotient signed tak terwakili, tidak boleh diasumsikan hasil tertentu; operasi berada di luar kontrak terdefinisi.
+
+##### D. Invers dan kongruensi
+
+**31.** Ya, selisih 32 kelipatan 16.
+
+**32.** $-45+3\cdot16=3$, residue 3.
+
+**33.** Invers 7 adalah 7 karena $7\cdot7=49=3\cdot16+1$.
+
+**34.** Invers 11 adalah 3 karena $11\cdot3=33=32+1$.
+
+**35.** gcd(12,256)=4, bukan 1. Tidak ada invers.
+
+**36.** Ya. Modulus 32=$2^5$ hanya punya faktor prima 2. Bilangan ganjil tidak berbagi faktor 2 sehingga FPB=1.
+
+**37.** Contoh x=1,y=3. Produk 8 dan 24 kongruen modulo 16, meski 1 dan 3 tidak kongruen modulo 16.
+
+**38.** d=gcd(6,24)=6. Modulus yang sah $24/6=4$.
+
+**39.** Invers 3 modulo 8 adalah 3, karena 9≡1. Maka:
+
+```math
+x\equiv3\cdot5\equiv7\pmod8.
+```
+
+**40.** Artinya 16 membagi $4(x-2)$, setara 4 membagi x-2. Maka $x\equiv2\pmod4$. Wakil modulo 16 adalah 2,6,10,14. Pembatalan dengan modulus tetap 16 akan kehilangan solusi karena gcd(4,16)=4.
+
+##### E. Kontrak dan overflow
+
+**41.** Jumlah 275, wrap 19. Tes 19<220 benar, menandai carry/overflow unsigned pada model lebar 8.
+
+**42.** Maksimum 255; ambang $255-90=165$. a=70 tidak melampaui. s=160, tes 160<70 salah, tidak ada overflow.
+
+**43.** Matematis 140. Pola 0x8C, signed $140-256=-116$. Kedua operand positif dan hasil bit bertanda negatif: overflow.
+
+**44.** Matematis -140. Modulo 256 memberi 116 (0x74), signed +116. Kedua operand negatif tetapi hasil bit positif: overflow.
+
+**45.** Tanda berbeda dan hasil -20 muat. Tidak overflow.
+
+**46.** b positif, cek $127-18=109$. a=110 melampaui 109. Tidak aman.
+
+**47.** b negatif, ambang $-128-(-29)=-99$. a=-100 di bawah ambang. Tidak aman.
+
+**48.** Low 0x80 mempunyai bit tanda 1 dan high 0xFF seluruhnya 1, yaitu perluasan tanda yang cocok. Produk -128 tepat muat.
+
+**49.** Setelah promotion kedua operand int, jumlah int 300. Konversi unsigned 8-bit memberi $300\bmod256=44$.
+
+**50.** Jika jumlah signed keluar dari rentang bahasa C, evaluasi a+b itu sendiri dapat undefined. Pemeriksaan berikutnya tidak mengembalikan perilaku terdefinisi. Gunakan cek sebelum operasi atau tipe/operasi checked yang memang sesuai.
+
+#### Evaluasi mandiri
+
+**E1.** Word 10-bit mempunyai pola 1100010110. Dekode signed dan unsigned, perluas tanda ke 12 bit, perluas nol ke 12 bit, lalu verifikasi masing-masing nilai yang dipertahankan.
+
+**E2.** Word 8-bit 0xD9. Hitung pergeseran kiri logis 3, kanan logis 3 dan kanan aritmetis 3. Bandingkan aritmetis dengan pembagian signed menuju nol oleh 8.
+
+**E3.** Buktikan bahwa perkalian dua interpretasi word n-bit yang hanya berbeda pada tafsir signed satu operand memberi low n-bit sama. Gunakan contoh 216×9 pada lebar 8 bit.
+
+**E4.** Tentukan hasil bagi menuju nol dan remainder untuk -38 dibagi -7. Bandingkan remainder kanonik -38 modulo 7. Beri identitas pembagian keduanya.
+
+**E5.** Dengan algoritma Euclid diperluas, temukan invers 19 modulo 64. Verifikasi hasil melalui perkalian.
+
+**E6.** Buktikan bahwa untuk modul $2^n$, n≥1, unsur yang dapat dibatalkan secara multiplikatif pada modulus tetap adalah tepat unsur ganjil. Beri contoh kegagalan pembatalan untuk unsur 6 modulo 32.
+
+**E7.** Tulis bukti tes overflow unsigned s<a, dengan s hasil wrap (a+b) modulo M. Uji a=235,b=21 dan a=235,b=20 pada word unsigned 8-bit.
+
+**E8.** Pada signed 8-bit, cek sebelum operasi a=100,b=27 dan a=-120,b=-9. Tulis kondisi, hasil atau laporan overflow. Jelaskan mengapa kondisi tidak perlu mengevaluasi jumlah keluar rentang.
+
+**E9.** Produk penuh signed 16-bit 0xFEFF hendak dipersempit menjadi signed 8-bit. Periksa kecocokan sign extension low word dan tentukan apakah hasil penuh representabel.
+
+**E10.** Sebuah program C menyimpan dua uint8_t lalu menambah, melakukan shift signed negatif, dan membagi integer nol. Pengembang menyatakan perilaku pasti sama dengan ADD, SRA, DIV RISC-V. Sebutkan tiga alasan kontrak itu tidak boleh diasumsikan.
+
+#### Pembahasan evaluasi
+
+**E1.** Unsigned:
+
+```math
+512+256+16+4+2=790.
+```
+
+Signed 10-bit $790-1024=-234$. Zero extension ke 12 bit: 001100010110, unsigned 790. Sign extension: 111100010110, unsigned $4096-234=3862$, signed tetap -234.
+
+**E2.** 0xD9=217 unsigned, signed -39. Left shift 3 modulo 256: $217\cdot8=1736$, sisa 200 atau 0xC8. Logical right floor 217/8=27 (0x1B). Arithmetic right floor -39/8=-5 (0xFB); truncation integer memberi -4. Aturan floor berbeda dengan menuju nol.
+
+**E3.** Tafsir signed satu operand berbeda dari unsigned oleh 0 atau $2^n$. Produk berubah sebanyak 0 atau kelipatan $2^n$, sehingga residu low word sama. Contoh 216×9=1944, residu modulo 256=152. Signed 216=-40, produk -360; residu $-360+2\cdot256=152$.
+
+**E4.** Menuju nol dari -38/-7 adalah 5. Remainder $-38-5(-7)=-3$:
+
+```math
+-38=5(-7)-3.
+```
+
+Dengan modulus positif 7, remainder kanonik 4:
+
+```math
+-38=(-6)7+4.
+```
+
+Perbedaan terjadi pada konvensi quotient serta tanda pembagi.
+
+**E5.** Algoritma Euclid:
+
+```math
+64=3\cdot19+7,\quad19=2\cdot7+5,
+\quad7=1\cdot5+2,\quad5=2\cdot2+1.
+```
+
+Substitusi balik:
+
+```math
+1=5-2(7-5)=3\cdot5-2\cdot7.
+```
+
+```math
+1=3(19-2\cdot7)-2\cdot7
+=3\cdot19-8\cdot7.
+```
+
+```math
+1=3\cdot19-8(64-3\cdot19)
+=27\cdot19-8\cdot64.
+```
+
+Invers 27; $19\cdot27=513=8\cdot64+1$.
+
+**E6.** a ganjil ⇒ gcd(a,$2^n$)=1 ⇒ invers ada ⇒ kalikan kedua ruas kongruensi dengan invers untuk pembatalan. Untuk a genap, ambil x=0,y=$2^{n-1}$, yang berbeda modulo $2^n$. Karena a genap, $ay$ kelipatan $2^n$, sehingga $ax\equiv ay$. Tidak dapat dibatalkan.
+
+Untuk 6 modulo 32, 6×0=0 dan 6×16=96 ≡0, meskipun 0 dan 16 berbeda modulo 32.
+
+**E7.** Karena 0≤a,b<M, jika a+b<M maka s=a+b≥a. Jika a+b≥M, s=a+b-M<a karena b<M. Kedua kondisi saling lepas dan mencakup semua kemungkinan.
+
+235+21=256, s=0, s<a benar. 235+20=255, s=255, s<a salah.
+
+**E8.** a=100,b=27, b>0. Ambang 127-27=100, a sama dengan ambang, aman; hasil 127. a=-120,b=-9, b<0. Ambang -128+9=-119; a=-120 di bawah ambang, overflow. Tes hanya menghitung ambang yang terwakili dan perbandingan, bukan jumlah yang berpotensi tidak terdefinisi.
+
+**E9.** 0xFEFF mempunyai signed full value $65279-65536=-257$. Low word 0xFF mempunyai tanda 1, sehingga high harus 0xFF jika muat; high aktual 0xFE. Tidak muat. Memotong memberi -1, bukan -257.
+
+**E10.** Pertama, uint8_t dapat dipromosikan ke int sebelum penjumlahan, sehingga lebar hasil ekspresi berbeda dari lebar penyimpanan. Kedua, right shift signed negatif pada draf C yang dibaca merupakan implementation-defined, tidak wajib sama dengan SRA, dan shift count juga memiliki syarat. Ketiga, pembagian integer nol pada C undefined, sedangkan DIV extension M mempunyai hasil pola tertentu. Semantik bahasa harus dipertahankan walaupun kompilator menargetkan ISA dengan operasi yang namanya mirip.
+
+#### Rangkuman
+
+- Perluasan nol mempertahankan unsigned; perluasan tanda mempertahankan nilai komplemen dua. Pemotongan bit adalah reduksi modulo, tidak sama dengan setiap konversi signed dalam C.
+- Perbandingan dan pergeseran membutuhkan interpretasi signed/unsigned. Arithmetic shift menuju floor pada model komplemen dua, berbeda dari pembagian menuju nol.
+- Produk penuh membutuhkan lebar cukup; low word modulo sama untuk tafsir operand yang berbeda satu modulus, tetapi high word dapat berubah.
+- Invers modular ada tepat bagi unsur relatif prima terhadap modulus. Pada pangkat dua, unsur ganjil mempunyai invers; pembatalan faktor genap tidak boleh mempertahankan modulus semula secara sembarang.
+- Kontrak mesin, tipe bahasa, promosi, dan aturan undefined behavior menentukan operasi mana yang sah. Cek overflow harus mencegah operasi yang tidak sah, bukan hanya memeriksa hasil setelahnya.
+
+##### Kredit sumber
+
+K19 RISC-V Unprivileged ISA 20240411, RV32I §§1.4.1–1.4.2, 1.5.2 dan M §§12.1–12.2. K23 WG14 N3096 draf April 2023, §§6.2.5, 6.2.6.2, 6.3.1.1–3, 6.3.1.8, 6.5, 6.5.5 dan 6.5.7. K6 MIT *Mathematics for Computer Science* 2015, Ch8 khususnya §§8.2.2, 8.7 dan 8.9. Semua hitungan, contoh dan pembahasan orisinal, tidak mengklaim pengujian runtime C atau perangkat fisik.
+
 ### Bab 3.1 A — Fixed-point: bilangan dengan skala tetap
 
 Kita telah mempelajari radix dan representasi pecahan dalam sistem biner. Sekarang bayangkan kita hanya memiliki delapan bit, tetapi harus menyimpan nilai seperti 2,75 dan -1,125.
@@ -218573,6 +220315,4235 @@ Fixed-point merepresentasikan bilangan sebagai k dengan skala $2^{-F}$. Bit ment
 ##### Kredit sumber
 
 K23 WG14 N1275 (2007), draf ekstensi embedded C, §4.1.1 dan §4.2 representasi. K24 ARM CMSIS-DSP dokumentasi fixed-point dan kebijakan fungsi terkait, diperiksa pada bagian yang disebut. Latihan, bukti, tabel dan solusi adalah bahan ajar baru, bukan kutipan atau klaim kesesuaian kompilator/perangkat yang belum diuji.
+
+### Bab 3.1 B — Floating-point: significand, eksponen dan kasus khusus
+
+Format fixed-point mempunyai resolusi tetap. Bila kita ingin menyimpan nilai mulai dari sangat kecil hingga sangat besar menggunakan lebar bit sama, resolusi tetap bisa menyulitkan.
+
+Floating-point memungkinkan suatu nilai menggunakan eksponen yang berbeda dari nilai lainnya. Dalam bab ini kita membangun pemahaman format biner ternormalisasi dan binary32/binary64, lalu memeriksa mengapa bilangan subnormal, nol bertanda, tak hingga dan NaN diperlukan.
+
+**Prasyarat.** RDI Bab 1 tentang biner dan pecahan, Bab 2 tentang bilangan bulat dan penyimpanan bit, serta Bab 3.1 A.
+
+**Sumber aktual.** K21 [IEEE 754-2019](https://standards.ieee.org/ieee/754/6210/) adalah metadata resmi standar aktif yang dipublikasikan 22 Juli 2019, beserta [penjelasan kelompok kerja](https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/) tentang perubahan dari 2008. Dokumen penjelasan bukan bagian normatif; teks standar penuh tidak diakses. K22 [Oracle Numerical Computation Guide, Ch2 IEEE Arithmetic](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html), bagian Single Format, Double Format, tabel 2-2 sampai 2-5, bagian Error Properties of Gradual Underflow, tabel 2-12 dan 2-13, serta [Goldberg, Appendix D](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html) bagian Floating-point Formats, Signed Zero, Infinity, NaNs dan Denormalized Numbers; sumber historis berbasis model 754-1985, bukan teks 2019. K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), draf C April 2023, Annex F.2–F.3, hlm. cetak 506–508, pemetaan IEC 60559 dan batas dukungan NaN. Contoh, hitungan dan pembuktian dibuat baru.
+
+#### RDI03.03 — Floating-point ternormalisasi dan rentang
+
+##### Dari skala tetap ke notasi ilmiah
+
+Eksponen berasal dari Latin *exponere*, menjabarkan atau menempatkan ke depan. Eksponen menunjukkan pangkat basis yang mengatur skala.
+
+Notasi ilmiah desimal dapat menyatakan:
+
+```math
+35000=3.5\cdot10^4.
+```
+
+Dalam biner, contoh:
+
+```math
+13_{10}=1101_2=1.101_2\cdot2^3.
+```
+
+Ada dua bagian penting: significand $1.101_2$ dan eksponen 3. Istilah significand berhubungan dengan Latin *significare*, menandakan; menunjuk digit bernilai signifikan. Pada notasi historis, bagian ini juga sering disebut mantissa, tetapi kita memakai *significand* agar jelas.
+
+Normalisasi berarti memilih representasi dalam bentuk baku. Untuk bilangan biner positif bukan nol, kita memilih significand dengan:
+
+```math
+1\le m<2.
+```
+
+Maka nilai bertanda normal dapat ditulis:
+
+```math
+x=(-1)^s m2^e,\qquad s\in\{0,1\}.
+```
+
+Bit tanda s adalah 0 untuk positif dan 1 untuk negatif. Jangan menyamakan tanda significand dengan eksponen: nilai -6 dapat mempunyai eksponen positif karena magnitudonya lebih besar dari satu.
+
+##### Keunikan bentuk ternormalisasi
+
+Untuk $x>0$, pilih e sehingga:
+
+```math
+2^e\le x<2^{e+1}.
+```
+
+Bagi dengan $2^e$:
+
+```math
+1\le x/2^e<2.
+```
+
+Jadi $m=x2^{-e}$ memenuhi bentuk normal.
+
+Mengapa tidak terdapat dua e yang berbeda? Interval $[2^e,2^{e+1})$ untuk e bilangan bulat saling terpisah. Nilai x hanya berada dalam satu interval tersebut. Untuk bilangan negatif, normalisasi magnitudonya.
+
+Keunikan ini berlaku pada representasi ideal bilangan bukan nol. Format mesin yang punya batas eksponen dan presisi belum tentu bisa mewakili x tepat.
+
+##### Presisi hingga
+
+Presisi p adalah jumlah digit signifikan biner yang disediakan untuk bilangan normal, termasuk digit terdepan 1.
+
+Untuk p=4, significand berbentuk:
+
+```math
+1.b_1b_2b_3{}_2
+=1+\frac{b_1}{2}+\frac{b_2}{4}+\frac{b_3}{8}.
+```
+
+Ada delapan significand berbeda karena tiga digit pecahan bebas.
+
+Pada eksponen e=2, daftar nilai positif normal dengan p=4:
+
+```math
+4,\ 4.5,\ 5,\ 5.5,\ 6,\ 6.5,\ 7,\ 7.5.
+```
+
+Pada eksponen 3, nilai-nilai itu menjadi dua kali lipat:
+
+```math
+8,\ 9,\ 10,\ 11,\ 12,\ 13,\ 14,\ 15.
+```
+
+Batas eksponen e=2 hingga 3 tidak memungkinkan menyatakan semua bilangan asli di luar daftar itu.
+
+Jarak nilai dalam interval $[2^e,2^{e+1})$ adalah:
+
+```math
+\Delta_e=2^{e-(p-1)}.
+```
+
+Interval ini sering disebut *binade*, wilayah di antara dua pangkat biner berturut-turut. Satu binade setengah-terbuka mempunyai $2^{p-1}$ bilangan normal positif dengan eksponen yang sama.
+
+K22 Oracle Ch2 pada ilustrasi garis bilangan menyebut delapan bilangan di antara dua pangkat 2 untuk presisi tiga bit. Dengan konvensi p menghitung bit terdepan 1, hitungan yang konsisten adalah $2^{3-1}=4$ dalam binade setengah-terbuka. Jangan menghitung bit pecahan sebagai p tanpa mendefinisikan konvensinya.
+
+##### Minimum, maksimum dan jumlah nilai normal
+
+Jika eksponen antara $e_{\min}$ dan $e_{\max}$, minimum positif normal:
+
+```math
+x_{\min}=2^{e_{\min}}.
+```
+
+Significand terbesar pada p bit adalah:
+
+```math
+m_{\max}=1+\sum_{i=1}^{p-1}2^{-i}
+=2-2^{1-p}.
+```
+
+Maka maksimum positif normal:
+
+```math
+x_{\max}=(2-2^{1-p})2^{e_{\max}}.
+```
+
+Contoh p=4, eksponen -2 sampai 3. Minimum normal positif 1/4; maksimum $(2-1/8)\cdot8=15$.
+
+Jumlah bilangan normal positif:
+
+```math
+(e_{\max}-e_{\min}+1)2^{p-1}
+=(3+2+1)8=48.
+```
+
+Nilai negatif normal ada 48 pula jika tanda positif dan negatif tersedia. Nol dan subnormal belum dihitung.
+
+##### Floating-point tidak berarti lebih tepat dari semua fixed-point
+
+Dengan p=4, sekitar 8 jarak antar nilai adalah 1, sedangkan pada F=4 fixed-point jaraknya 1/16. Jika kedua format benar-benar mencakup nilai tersebut, fixed-point dapat memberi resolusi absolut lebih halus pada daerah itu.
+
+Floating-point memperluas cakupan rentang melalui perubahan skala, bukan secara ajaib menambah jumlah bit. Pilih format berdasarkan rentang, presisi yang dibutuhkan, operasi, toleransi kesalahan, dan kebijakan khusus.
+
+**Sumber.** K22 Goldberg, *Floating-point Formats*, serta Oracle Ch2, *IEEE Formats*, *Error Properties of Gradual Underflow*. Rumus binade dan contoh model dibuktikan sendiri.
+
+#### RDI03.04 — Format binary32 dan batas eksponen
+
+##### Tiga field
+
+Field berarti kelompok bit yang ditugaskan untuk membawa bagian tertentu dari informasi pada satu representasi.
+
+Binary32 merupakan format pertukaran biner 32 bit yang memiliki:
+
+| Field | Lebar bit |
+| --- | ---: |
+| Tanda s | 1 |
+| Eksponen tersimpan E | 8 |
+| Pecahan F | 23 |
+
+Bit tanda berada pada posisi 31 dari indeks 0 untuk bit paling rendah. Eksponen pada posisi 30–23. Pecahan pada posisi 22–0.
+
+Kita pakai F sebagai bilangan bulat tak bertanda yang dibentuk oleh 23 bit pecahan. Nilai bagian pecahan:
+
+```math
+f=\frac{F}{2^{23}}.
+```
+
+Untuk bilangan normal, bit terdepan 1 tidak disimpan secara eksplisit.
+
+Eksponen tersimpan memakai bias 127:
+
+```math
+e=E-127,\qquad 1\le E\le254.
+```
+
+Maka formula normal:
+
+```math
+x=(-1)^s\left(1+\frac{F}{2^{23}}\right)
+2^{E-127}.
+```
+
+Nilai E=0 dan E=255 dicadangkan untuk kelas lain.
+
+Kita menyebut 24 bit sebagai presisi normal, karena satu bit terdepan implisit ditambah 23 bit pecahan. Ini bukan mengatakan format mempunyai 24 bit pecahan tersimpan.
+
+##### Contoh encode 6.5
+
+**Langkah 1.** Tanda positif, s=0.
+
+**Langkah 2.** Bentuk biner ternormalisasi:
+
+```math
+6.5=110.1_2=1.101_2\cdot2^2.
+```
+
+**Langkah 3.** Eksponen e=2, sehingga E=129 (biner 10000001).
+
+**Langkah 4.** Pecahan tersimpan adalah digit sesudah titik. Tiga bit pertama 101; sisanya nol.
+
+```math
+F=2^{22}+2^{20}=5242880.
+```
+
+Bidang bit:
+
+```math
+0\ \underbrace{10000001}_{E}\
+\underbrace{10100000000000000000000}_{F}.
+```
+
+Word heksadesimal adalah 0x40D00000. Pemeriksaan:
+
+```math
+\left(1+\frac{5242880}{2^{23}}\right)2^2
+=1.625\cdot4=6.5.
+```
+
+##### Contoh decode word 0xC1200000
+
+Tanda bit tinggi 1. Eksponen tersimpan E=130, pecahan F=$2^{21}$.
+
+```math
+e=130-127=3.
+```
+
+```math
+m=1+\frac{2^{21}}{2^{23}}=1.25.
+```
+
+```math
+x=-1.25\cdot2^3=-10.
+```
+
+Seluruh kelompok bit harus didekode sesuai peran. Word heksadesimal bukan bilangan bertanda integer yang kemudian dibagi oleh satu faktor skala tetap.
+
+##### Rentang normal
+
+Eksponen normal minimum dari E=1:
+
+```math
+e_{\min}=1-127=-126.
+```
+
+Eksponen normal maksimum dari E=254:
+
+```math
+e_{\max}=254-127=127.
+```
+
+Bilangan positif normal terkecil:
+
+```math
+2^{-126}.
+```
+
+Bilangan positif hingga terbesar:
+
+```math
+(2-2^{-23})2^{127}.
+```
+
+Nilainya mendekati $3.4028235\cdot10^{38}$. Ini perkiraan dari formula eksak, bukan nilai desimal yang harus disalin ke representasi.
+
+##### Bilangan bulat dan berhentinya ketelitian satuan
+
+Untuk binary32, p=24. Bilangan asli dari 0 sampai $2^{24}$ terwakili tanpa galat, karena setiap bilangan dalam rentang itu dapat dimuat dalam paling banyak 24 bit signifikan, atau merupakan tepat pangkat dua di batas.
+
+Pada interval $[2^{24},2^{25})$, jarak normal:
+
+```math
+2^{24-23}=2.
+```
+
+Jadi $2^{24}+1$ tidak representabel tepat pada format ini, sedangkan $2^{24}+2$ representabel.
+
+Ini tidak berarti semua angka bulat di atas batas itu tidak representabel. Banyak bilangan kelipatan dua atau pangkat dua yang lebih tinggi masih tepat.
+
+**Sumber.** K22 Oracle Ch2 Single Format, tabel 2-2 dan 2-3. Label binary32 sesuai terminologi modern yang juga dipakai K23 N3096 F.2. Penjelasan IEEE K21 adalah scope/status dan catatan revisi, bukan klaim membaca klausul format normatif penuh.
+
+#### RDI03.05 — Format binary64, presisi dan tata letak
+
+##### Lebih banyak bit, prinsip sama
+
+Binary64 mempunyai 64 bit:
+
+| Field | Lebar bit | Posisi |
+| --- | ---: | --- |
+| Tanda | 1 | 63 |
+| Eksponen E | 11 | 62–52 |
+| Pecahan F | 52 | 51–0 |
+
+Bias eksponen adalah 1023. Untuk normal $1\le E\le2046$:
+
+```math
+x=(-1)^s\left(1+\frac{F}{2^{52}}\right)2^{E-1023}.
+```
+
+Presisi normal p=53. Eksponen normal minimum -1022, maksimum 1023.
+
+Maka:
+
+```math
+x_{\min}=2^{-1022}.
+```
+
+```math
+x_{\max}=(2-2^{-52})2^{1023}.
+```
+
+Rentang dan presisi jauh lebih besar daripada binary32, tetapi format tetap hanya memiliki himpunan nilai berhingga.
+
+##### Encode -0.15625
+
+Magnitudo:
+
+```math
+0.15625=\frac5{32}=0.00101_2
+=1.01_2\cdot2^{-3}.
+```
+
+Tanda 1, E=$1023-3=1020$. Pecahan hanya mempunyai digit 1 pada posisi pecahan kedua, jadi F=$2^{50}$.
+
+Word binary64 adalah 0xBFC4000000000000.
+
+Verifikasi:
+
+```math
+-\left(1+\frac{2^{50}}{2^{52}}\right)2^{-3}
+=-\frac54\cdot\frac18=-\frac5{32}.
+```
+
+##### Decode 0x403A000000000000
+
+Tanda nol, E=1027, pecahan F dengan pola tinggi 101000... sehingga:
+
+```math
+m=1+\frac12+\frac18=1.625.
+```
+
+```math
+e=1027-1023=4.
+```
+
+```math
+x=1.625\cdot16=26.
+```
+
+##### Batas representasi bulat binary64
+
+Presisi 53 bit mengizinkan semua bilangan bulat antara 0 dan $2^{53}$ untuk direpresentasikan tepat.
+
+Pada interval $[2^{53},2^{54})$, jarak antara nilai yang terwakili adalah 2. Maka:
+
+```math
+2^{53}+1
+```
+
+berada tepat antara dua tetangga binary64, tidak dapat dinyatakan sendiri. Pembulatan pada midpoint dipelajari dalam pelajaran berikutnya.
+
+##### Word bit dan urutan byte
+
+*Endianness* adalah aturan urutan byte atau unit penyimpanan dalam representasi. Ia tidak sama dengan urutan kekuatan digit dalam definisi nilai floating-point.
+
+Ambil word logis 0x3FF0000000000000 yang mewakili 1.
+
+Urutan byte big-endian dari alamat kecil ke besar:
+
+```math
+\texttt{3F F0 00 00 00 00 00 00}.
+```
+
+Urutan byte little-endian:
+
+```math
+\texttt{00 00 00 00 00 00 F0 3F}.
+```
+
+Keduanya dapat merepresentasikan nilai sama apabila aturan penyimpanan dan pembacaan selaras.
+
+Untuk protokol pertukaran data, jangan mengirim byte mentah tanpa menyatakan urutan yang diharapkan penerima. Detail tata letak memori mesin dan tipe bahasa tidak selalu dijamin oleh spesifikasi nama angka saja.
+
+Oracle Ch2 memberikan contoh penyimpanan dalam dua word 32-bit pada SPARC dan x86. Kita menggunakan bitfield logis yang tetap, tanpa mengklaim semua sistem memiliki tata letak identik.
+
+##### Nama tipe bahasa
+
+Pada implementasi C yang mendeklarasikan dukungan IEC 60559 sesuai Annex F, draf WG14 N3096 F.2 menyatakan kecocokan float dengan binary32 dan double dengan binary64.
+
+Namun, tidak semua implementasi harus mendukung Annex F. Long double juga tidak dapat diasumsikan selalu binary128. K23 menyebut kemungkinan beberapa format lain.
+
+K21 kelompok kerja menjelaskan bahwa 2008 dan 2019 tidak lagi mensyaratkan setiap implementasi menyediakan binary32; satu format dasar dapat menjadi dasar kesesuaian. Jadi pernyataan “semua mesin IEEE harus memakai binary32 dan binary64 untuk seluruh tipe” terlalu luas.
+
+**Sumber.** K22 Oracle Ch2 Double Format, tabel 2-4 dan 2-5; K23 WG14 N3096 F.2 hlm.506, dan K21 background conformance 2019. Contoh bitfield dan konversi dibuat baru.
+
+#### RDI03.06 — Subnormal dan gradual underflow
+
+##### Mengapa memerlukan bentuk tanpa bit 1 implisit?
+
+Format normal hanya mencakup nilai dengan significand terdepan 1 dan eksponen normal minimum.
+
+Untuk binary32, nilai positif normal terkecil:
+
+```math
+N=2^{-126}.
+```
+
+Jika tidak ada nilai positif lebih kecil, hasil yang berada sangat dekat nol akan harus dipetakan langsung ke nol atau N.
+
+Subnormal adalah kelas bilangan nonnol yang memiliki skema significand tanpa bit 1 implisit pada eksponen tetap yang berkaitan dengan batas bawah normal. Awalan *sub-* berasal dari Latin, berarti di bawah. Nama historisnya *denormal*.
+
+Untuk binary32, E=0 dan F>0:
+
+```math
+x=(-1)^s\left(\frac F{2^{23}}\right)2^{-126}
+=(-1)^s F2^{-149}.
+```
+
+Maka minimum subnormal positif:
+
+```math
+d=2^{-149}.
+```
+
+Maksimum subnormal positif:
+
+```math
+(2^{23}-1)2^{-149}=2^{-126}-2^{-149}.
+```
+
+Jarak antara maksimum subnormal dan minimum normal adalah d:
+
+```math
+2^{-126}-(2^{-126}-2^{-149})=2^{-149}.
+```
+
+Artinya, kisi nilai subnormal menyambung rentang normal secara mulus pada batas bawah dalam hal jarak tetangga.
+
+##### Binary64
+
+Untuk E=0 dan F>0:
+
+```math
+x=(-1)^sF\,2^{-1074}.
+```
+
+Sebab $-1022-52=-1074$.
+
+Minimum subnormal positif $2^{-1074}$; maksimum
+
+```math
+(2^{52}-1)2^{-1074}
+=2^{-1022}-2^{-1074}.
+```
+
+Tabel batas:
+
+| Format | Minimum normal positif | Minimum subnormal positif |
+| --- | --- | --- |
+| binary32 | $2^{-126}$ | $2^{-149}$ |
+| binary64 | $2^{-1022}$ | $2^{-1074}$ |
+
+Jumlah subnormal positif binary32 adalah $2^{23}-1$, karena semua F nonnol di field 23 bit dipakai pada E=0. Binary64 mempunyai $2^{52}-1$ subnormal positif.
+
+##### Contoh pola
+
+Binary32 0x00000003 mempunyai s=0, E=0 dan F=3.
+
+```math
+x=3\,2^{-149}.
+```
+
+Jika bit tanda diubah saja menjadi 0x80000003, nilai menjadi negatif:
+
+```math
+x=-3\,2^{-149}.
+```
+
+Binary64 0x000FFFFFFFFFFFFF mempunyai seluruh F=1 dan E=0. Ini maksimum subnormal positif, bukan tak hingga.
+
+##### Gradual underflow
+
+*Underflow* membicarakan hasil sangat kecil relatif terhadap kemampuan suatu format. Gradual underflow menyediakan nilai subnormal, sehingga representasi mengecil bertahap menuju nol, bukan melompat dari minimum normal langsung ke nol.
+
+Pertimbangkan binary32, $N=2^{-126}$.
+
+```math
+N/2=2^{-127}=2^{22}\,2^{-149}.
+```
+
+Nilai itu merupakan subnormal yang dapat direpresentasikan tepat.
+
+Sekarang ambil operasi $d/2$ dengan $d=2^{-149}$. Hasil eksak $2^{-150}$ merupakan titik tengah 0 dan d. Ia tidak terwakili dalam binary32. Pilihan keluaran bergantung mode pembulatan; terdekat-seri-genap memilih nol positif pada kasus ini.
+
+Perhatikan perbedaan penting: hasil subnormal yang tepat tidak otomatis memunculkan flag underflow pada penanganan default. Flag dan aturan pengecualian akan dibahas pada bagian berikutnya.
+
+##### Galat absolut dan relatif
+
+Pada wilayah antara nol dan minimum normal, kisi memiliki jarak tetap d. Untuk pembulatan terdekat pada wilayah tersebut, besar galat absolut paling tinggi d/2.
+
+Tetapi galat relatif dapat besar apabila nilai eksak mendekati nol.
+
+Contoh hasil eksak $r=d/4$, yang dibulatkan menjadi 0:
+
+```math
+\lvert \hat r-r\rvert=d/4.
+```
+
+```math
+\frac{\lvert \hat r-r\rvert}{\lvert r\rvert}=1.
+```
+
+Galat relatif 100 persen meskipun galat absolut sangat kecil dalam satuan matematis tertentu. Jangan memakai batas galat relatif normal untuk setiap hasil subnormal.
+
+##### Flush-to-zero
+
+Suatu lingkungan komputasi dapat menyediakan mode yang mengganti hasil subnormal tertentu dengan nol, dikenal sebagai *flush-to-zero* (FTZ). Ini merupakan kebijakan berbeda dari gradual underflow biasa, dengan efek yang bergantung platform.
+
+Ambil dua nilai binary32 positif yang sama-sama normal:
+
+```math
+x=N+d,\qquad y=N.
+```
+
+Keduanya terwakili. Selisih tepat:
+
+```math
+x-y=d.
+```
+
+Gradual underflow mempertahankan nilai d. Jika suatu model FTZ mengganti hasil subnormal menjadi nol, selisih teramati 0 walaupun x≠y.
+
+Ini ilustrasi model; bukan klaim semua perangkat mengaktifkan FTZ secara default. Pengecekan mode dan efeknya harus dilakukan pada lingkungan yang sebenarnya.
+
+**Sumber.** K22 Oracle Ch2 Underflow dan Error Properties of Gradual Underflow, tabel 2-12 dan 2-13; K21 [background exceptions](https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/exceptions.txt) mengenai perbedaan exact underflow/default flag. Contoh perhitungan batas dan FTZ dibuat baru.
+
+#### RDI03.07 — Nol bertanda, tak hingga dan NaN
+
+##### Klasifikasikan dulu
+
+Untuk format dengan field eksponen E, nilai E maksimum field adalah pola seluruh bit eksponen 1: 255 pada binary32 dan 2047 pada binary64.
+
+| E | F | Kelas |
+| --- | --- | --- |
+| 0 | 0 | Nol bertanda |
+| 0 | bukan 0 | Subnormal |
+| dari 1 sampai E maksimum field-1 | apapun | Normal |
+| E maksimum field | 0 | Tak hingga bertanda |
+| E maksimum field | bukan 0 | NaN |
+
+Jangan masukkan pola E=0 atau E maksimum field ke rumus normal. Pola cadangan memiliki interpretasi tersendiri.
+
+##### Dua nol
+
+Bit tanda bisa 0 atau 1 ketika E=0,F=0. Contoh binary32: 0x00000000 untuk +0 dan 0x80000000 untuk -0. Binary64: 0x0000000000000000 dan 0x8000000000000000.
+
+Dalam perbandingan numerik biasa IEEE, +0 dan -0 dibandingkan sama. Tetapi pola bit berbeda dan beberapa operasi, seperti pembagian 1 oleh nol bertanda, membedakan tanda hasil:
+
+```math
+1/(+0)=+\infty,\qquad 1/(-0)=-\infty.
+```
+
+Ini semantik floating-point dengan penanganan default, bukan identitas pembagian bilangan real biasa.
+
+Nol bertanda juga dapat mempertahankan tanda ketika hasil negatif atau positif yang sangat kecil dibulatkan menuju nol. Kita tidak dapat menyimpulkan tanda nol hanya dengan membandingkan nilai numeriknya terhadap nol.
+
+##### Tak hingga
+
+Infinity atau tak hingga bukan bilangan real hingga. Format memasukkan representasi +∞ dan -∞ untuk hasil tertentu.
+
+Contoh pola binary32: +∞ 0x7F800000, -∞ 0xFF800000.
+
+Dalam penanganan default IEEE, satu contoh operasi dengan hasil tak hingga adalah bilangan hingga bukan nol dibagi nol bertanda. Overflow juga dapat memberi tak hingga, tetapi hasil overflow bergantung mode pembulatan.
+
+Bukan setiap operasi yang melibatkan tak hingga menghasilkan tak hingga.
+
+```math
+(+\infty)+(-\infty)
+```
+
+merupakan kasus operasi tak sah yang biasanya menghasilkan NaN quiet dalam format floating-point. Demikian pula $0\cdot\infty$.
+
+##### NaN: Not a Number
+
+NaN adalah singkatan Inggris dari *Not a Number*. Ia menandai kelas nilai yang tidak mempunyai urutan numerik biasa seperti bilangan real atau tak hingga.
+
+Format biner menyandikan NaN dengan field eksponen seluruhnya 1 dan pecahan nonnol.
+
+NaN dapat dibedakan menjadi quiet NaN (qNaN) dan signaling NaN (sNaN). Quiet berarti nilai dapat dibawa melalui banyak operasi tanpa memicu invalid hanya karena operandnya qNaN. Signaling dirancang untuk memicu pengecualian invalid pada berbagai operasi yang didukung.
+
+Dalam pengkodean lazim binary32/binary64, bit teratas pecahan dipakai untuk membedakan quiet (1) dari signaling (0 dengan bagian payload lain nonnol), dengan rujukan pada keluarga format IEEE modern. Jangan menganggap semua lingkungan sejarah atau bahasa mempertahankan pola payload atau menyediakan akses ke signaling secara identik.
+
+Sebagai contoh, 0x7FC00000 adalah salah satu representasi quiet NaN binary32. Word 0x7F800001 termasuk kelas NaN (eksponen semua 1, pecahan tidak nol) dan, menurut konvensi bit quiet modern, merupakan pola signaling NaN. Membaca field mentah saja bukan pengujian respons pengecualian hardware.
+
+Payload adalah bit yang dapat membawa informasi tambahan dalam representasi NaN. Kelompok kerja IEEE K21 pada dokumen [NaN Propagation](https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/nan-propagation.pdf), pengantar dan pembahasan dukungan serta hambatan, menjelaskan bahwa propagasi payload tidak sepenuhnya distandardisasi. Jangan memakai byte NaN yang dihasilkan aritmetika sebagai bukti bahwa payload awal selalu dipertahankan.
+
+##### Perbandingan
+
+Perbandingan numerik biasa memiliki empat kemungkinan hubungan: lebih kecil, sama, lebih besar atau unordered (tidak terurut) bila operand melibatkan NaN.
+
+```math
+\operatorname{NaN}\ne\operatorname{NaN}
+```
+
+merupakan cara singkat menyatakan bahwa predikat kesamaan numerik biasa tidak bernilai benar untuk NaN yang dibandingkan dengan dirinya sendiri. Pada predikat IEEE quiet yang sesuai, NaN berbeda dengan setiap nilai termasuk dirinya.
+
+Namun, predikat perbandingan dan flag yang ditimbulkan dapat berbeda menurut jenis predikat, quiet/signaling operand, dan pengikatan bahasa.
+
+Jangan mengurutkan semua pola bit dengan perbandingan numerik biasa jika ingin urutan total. IEEE menyediakan konsep totalOrder yang memperhitungkan kelas khusus dan nol bertanda. Urutan antar NaN telah mengalami perubahan/relaksasi dari 2008 ke 2019 (K21 background §5.10).
+
+Juga jangan menganggap sifat ini berlaku untuk seluruh tipe bahasa yang mungkin menimpa operator atau menerapkan kelas bilangan dengan semantik lain.
+
+K23 WG14 N3096 F.2.1 mengatakan Annex F tidak mengharuskan seluruh aspek sNaN yang ditentukan IEC; dukungan signaling yang tidak dispesifikasikan dapat bergantung implementasi. Pembedaan antara format, operasi standar dan binding bahasa harus dipertahankan.
+
+**Sumber.** K22 Oracle Ch2 tabel 2-2–2-5 dan Ch4 tabel 4-1–4-2; K21 actual Background §5.10, §5.11 dan NaN Propagation; K23 WG14 draft F.2.1–F.3. Contoh pola dan perbandingan disusun sendiri dengan batas atribusi yang eksplisit.
+
+
+#### Latihan bertahap
+
+##### A. Bentuk normal
+
+**1.** Normalisasi $25_{10}$ dalam biner.
+
+**2.** Normalisasi 0.375 dalam biner.
+
+**3.** Normalisasi -11.5 dengan tanda terpisah.
+
+**4.** Jika p=3, tentukan daftar significand normal positif.
+
+**5.** Untuk p=3 dan e=1, tulis semua nilai normal pada binade tersebut.
+
+**6.** Untuk p=5 dan e=-2, hitung jarak antara tetangga normal satu binade.
+
+**7.** Berapa banyak nilai normal positif pada p=4 dan eksponen dari -3 sampai +2?
+
+**8.** Pada p=4, $e_{\min}=-3$ dan $e_{\max}=2$, tentukan minimum dan maksimum positif normal.
+
+**9.** Tunjukkan bahwa nilai 9 tidak terwakili pada p=3, e=3, tetapi 10 dapat terwakili.
+
+**10.** Mengapa format dengan eksponen yang besar tidak otomatis mempunyai resolusi absolut kecil?
+
+##### B. Binary32
+
+**11.** Sebutkan lebar tanda, eksponen dan pecahan binary32 serta presisi normal.
+
+**12.** Jika E=100 pada bilangan normal binary32, berapa eksponen aktual?
+
+**13.** Encode +3.0 sebagai s, E, F (bilangan bulat).
+
+**14.** Encode -0.75 sebagai s, E, F.
+
+**15.** Dekode s=0,E=132,F=0.
+
+**16.** Dekode s=1,E=125,F=$2^{22}$.
+
+**17.** Klasifikasikan dan dekode word 0x3F000000.
+
+**18.** Klasifikasikan dan dekode word 0xC0400000.
+
+**19.** Turunkan eksponen normal minimum/maksimum binary32 dari batas E.
+
+**20.** Apa jarak representabel normal pada binade $[2^{24},2^{25})$? Apakah $2^{24}+3$ terwakili?
+
+##### C. Binary64
+
+**21.** Sebutkan tiga field binary64 dan presisi normal.
+
+**22.** Jika E=1027 pada nilai normal, berapa eksponen aktual?
+
+**23.** Untuk s=0,E=1023,F=$2^{51}$, dekode nilainya.
+
+**24.** Encode -2.25 sebagai s,E,F.
+
+**25.** Normalisasi 0.625, tentukan E dan F binary64.
+
+**26.** Dekode word 0x4008000000000000.
+
+**27.** Dekode word 0xBFF8000000000000.
+
+**28.** Tentukan jarak tetangga pada binade $[2^{53},2^{54})$. Apakah $2^{53}+2$ dan $2^{53}+3$ representabel?
+
+**29.** Tulis byte big-endian dan little-endian word 0x4008000000000000.
+
+**30.** Mengapa nama long double tidak menetapkan satu pola bit universal pada seluruh implementasi C?
+
+##### D. Subnormal
+
+**31.** Tentukan formula binary32 untuk E=0 dan F>0.
+
+**32.** Dekode word 0x00000005.
+
+**33.** Dekode word 0x80000002.
+
+**34.** Tentukan jumlah subnormal positif binary32.
+
+**35.** Tentukan jarak antara maksimum subnormal positif dan minimum normal positif binary64.
+
+**36.** Jika N adalah minimum normal binary64, apakah N/4 dapat direpresentasikan? Berikan F.
+
+**37.** Untuk binary32, hitung F subnormal yang mewakili $2^{-128}$.
+
+**38.** Mengapa E=0 pada subnormal tidak boleh menggunakan eksponen -127 untuk binary32?
+
+**39.** Jika r=3d/8 dengan d minimum subnormal positif, apa hasil nearest pada kisi subnormal? Berapa galat relatif jika r>0?
+
+**40.** Beri alasan bahwa perbedaan N+d dengan N pada binary32 bisa hilang pada model FTZ.
+
+##### E. Nol, tak hingga, NaN
+
+**41.** Klasifikasikan 0x00000000 dan 0x80000000 pada binary32.
+
+**42.** Apakah +0 dan -0 sama dalam perbandingan numerik biasa? Apakah pola bit sama?
+
+**43.** Tentukan hasil nominal IEEE default pembagian $-1/(+0)$ dan $1/(-0)$.
+
+**44.** Klasifikasikan binary32 0x7F800000 dan 0xFF800000.
+
+**45.** Klasifikasikan 0x7FC01234. Mengapa word ini bukan tak hingga?
+
+**46.** Pada konvensi bit quiet modern, klasifikasikan pola 0x7F800003 sebagai quiet atau signaling. Apakah pengamatan pola mentah saja membuktikan flag invalid akan timbul pada semua API?
+
+**47.** Apa kelas hasil nominal dari $0/0$ dan $+\infty+(-\infty)$ pada operasi IEEE default?
+
+**48.** Apakah predikat kesamaan numerik biasa untuk NaN dengan dirinya benar? Mengapa perbandingan biasa tidak mencukupi untuk mengurutkan semua pola?
+
+**49.** Mengapa propagasi payload NaN tidak boleh diasumsikan sebagai salinan bit sempurna pada seluruh operasi dan sistem?
+
+**50.** Sebutkan perbedaan antara format arithmetic, bitfield representasi, binding bahasa dan byte order memori.
+
+#### Pembahasan latihan
+
+##### A. Bentuk normal
+
+**1.** 25 biner adalah 11001, sehingga $1.1001_2\cdot2^4$.
+
+**2.** $0.375=3/8=0.011_2=1.1_2\cdot2^{-2}$.
+
+**3.** Magnitudo 11.5 adalah $1011.1_2$. Bentuk normal $-1.0111_2\cdot2^3$.
+
+**4.** Karena p=3 termasuk bit 1, dua bit pecahan bebas. Significand: 1, 1.25, 1.5 dan 1.75.
+
+**5.** Kalikan nilai pada latihan 4 dengan 2. Daftar: 2, 2.5, 3, 3.5.
+
+**6.** $\Delta_e=2^{e-(p-1)}=2^{-2-4}=1/64$.
+
+**7.** Ada 6 eksponen dan $2^3=8$ significand pada tiap binade. Total 48.
+
+**8.** Minimum $2^{-3}=1/8$. Maksimum $(2-2^{-3})2^2=(15/8)4=15/2=7.5$.
+
+**9.** Untuk e=3 dan p=3, jarak $2^{3-2}=2$, nilai yang terwakili 8, 10, 12, 14. Nilai 9 berada antara 8 dan 10.
+
+**10.** Jarak normal bertambah menurut $2^{e-(p-1)}$ untuk p tetap. Eksponen lebih besar berarti rentang magnitudo lebih besar, sering dengan jarak absolut lebih besar.
+
+##### B. Binary32
+
+**11.** 1 bit tanda, 8 eksponen, 23 pecahan, presisi normal 24.
+
+**12.** $100-127=-27$.
+
+**13.** $3=1.1_2\cdot2^1$. s=0, E=128, F=$2^{22}$.
+
+**14.** $-0.75=-1.1_2\cdot2^{-1}$. s=1, E=126, F=$2^{22}$.
+
+**15.** m=1, e=132-127=5. Nilai 32.
+
+**16.** $m=1+1/2=1.5$, e=-2. Nilai $-1.5/4=-0.375$.
+
+**17.** Word 0x3F000000 memiliki s=0,E=126,F=0. Normal, nilai $2^{-1}=0.5$.
+
+**18.** Word 0xC0400000 memiliki s=1,E=128,F=$2^{22}$. Normal, nilai -3.
+
+**19.** E=1 memberi -126; E=254 memberi 127.
+
+**20.** Jarak $2^{24-23}=2$. Nilai $2^{24}+3$ berada pada posisi ganjil dalam interval ini dan tidak terwakili.
+
+##### C. Binary64
+
+**21.** Tanda satu bit, eksponen 11, pecahan 52; presisi normal 53.
+
+**22.** $1027-1023=4$.
+
+**23.** $m=1+2^{-1}=1.5$, e=0, nilai 1.5.
+
+**24.** $-2.25=-1.001_2\cdot2^1$. s=1,E=1024,F=$2^{49}$.
+
+**25.** $0.625=0.101_2=1.01_2\cdot2^{-1}$. s=0,E=1022,F=$2^{50}$.
+
+**26.** s=0,E=1024,F=$2^{51}$. Nilai $1.5\cdot2=3$.
+
+**27.** s=1,E=1023,F=$2^{51}$. Nilai -1.5.
+
+**28.** Jarak $2^{53-52}=2$. $2^{53}+2$ terwakili; $2^{53}+3$ tidak.
+
+**29.** Big-endian: 40 08 00 00 00 00 00 00. Little-endian: 00 00 00 00 00 00 08 40.
+
+**30.** Implementasi dapat memakai format extended, binary128, atau pilihan yang diizinkan binding yang berlaku. Bahkan pemetaan Annex F bersyarat; bitfield tidak dapat disimpulkan hanya dari nama tipe.
+
+##### D. Subnormal
+
+**31.** $x=(-1)^s F2^{-149}$. Tidak ada bit 1 implisit.
+
+**32.** s=0,E=0,F=5, jadi $5\,2^{-149}$.
+
+**33.** s=1,E=0,F=2, jadi $-2\,2^{-149}=-2^{-148}$.
+
+**34.** Semua pecahan nonnol dari 1 sampai $2^{23}-1$, jumlah $2^{23}-1$.
+
+**35.** Selisih tepat $2^{-1074}$, karena maksimum subnormal adalah $2^{-1022}-2^{-1074}$.
+
+**36.** Ya. $N/4=2^{-1024}=2^{50}\cdot2^{-1074}$, sehingga F=$2^{50}$.
+
+**37.** $2^{-128}/2^{-149}=2^{21}$, jadi F=$2^{21}$ dalam field pecahan.
+
+**38.** Pada kode E=0, rumus kelas subnormal memakai eksponen efektif minimum normal -126 dan leading bit 0. Jika memakai -127, transisi dari subnormal maksimum ke normal minimum tidak memenuhi kisi yang ditentukan format.
+
+**39.** Nilai 3d/8 lebih dekat ke nol daripada d, sehingga hasil nol. Galat absolut r, relatif $r/r=1$ atau 100 persen.
+
+**40.** Selisih eksak d merupakan subnormal. Jika model FTZ menggantikan keluaran subnormal menjadi nol, informasi selisih hilang. Gradual underflow mempertahankan d tepat.
+
+##### E. Nol, tak hingga, NaN
+
+**41.** Keduanya nol. Pola pertama +0, kedua -0.
+
+**42.** Sama secara perbandingan numerik biasa, tetapi pola tanda berbeda.
+
+**43.** Kedua pembagian menghasilkan tak hingga negatif menurut aturan tanda default IEEE; ini bukan operasi bilangan real biasa.
+
+**44.** +∞ dan -∞, sebab eksponen seluruh bit 1 dan pecahan 0.
+
+**45.** NaN quiet pada konvensi binary32 modern. Eksponen seluruh bit 1, pecahan nonnol (dan bit quiet paling tinggi 1); tak hingga memerlukan pecahan nol.
+
+**46.** Pola NaN signaling dalam konvensi bit quiet modern karena F nonnol dan bit tertinggi pecahan nol. Ini tidak membuktikan respons invalid flag pada seluruh API, karena binding bahasa, dukungan sNaN, operasi tertentu dan lingkungan penting.
+
+**47.** Kedua operasi invalid tersebut menghasilkan quiet NaN dalam penanganan default dengan tujuan floating-point.
+
+**48.** Kesamaan numerik biasa tidak benar untuk NaN. Relasinya unordered; perbandingan numerik bukan urutan total seluruh representasi. Diperlukan aturan total-order tersendiri bila diinginkan.
+
+**49.** Dukungan dan pilihan payload dapat berbeda, terutama bila dua NaN menjadi operand, perubahan presisi, atau suatu operasi tidak mempropagasi NaN biasa. K21 background menyatakan batas propagasi payload.
+
+**50.** Format aritmetika menetapkan kelas nilai, presisi dan rentang; field menyatakan pengkodean logis; binding bahasa menentukan tipe/operasi yang tersedia; byte order menentukan urutan byte pada penyimpanan atau protokol.
+
+#### Evaluasi mandiri
+
+**E1.** Buat model normal biner dengan p=5, eksponen dari -4 sampai 2. Turunkan jumlah bilangan positif normal, minimum, maksimum dan jarak pada e=1.
+
+**E2.** Encode 18.75 dalam binary32: beri bentuk normal, s,E,F dan word heksadesimal. Dekode kembali.
+
+**E3.** Decode binary32 word 0xBE200000. Tunjukkan nilai eksponen, pecahan dan nilai eksak.
+
+**E4.** Encode binary64 nilai -12.5, lalu berikan byte big-endian dan little-endian.
+
+**E5.** Bandingkan ketelitian bilangan bulat binary32 dan binary64 pada $2^{25}+1$. Apakah tepat pada keduanya? Berikan alasan.
+
+**E6.** Turunkan secara simbolis selisih maksimum subnormal positif dan minimum normal positif untuk format biner dengan p bit presisi dan eksponen minimum e_min.
+
+**E7.** Jika binary64 d=$2^{-1074}$, tentukan kelas dan representabilitas hasil $2d$, $d/2$, dan $N-2d$ dengan N minimum normal positif.
+
+**E8.** Sebuah prosedur memeriksa x=+0 dan y=-0 lalu menganggap $1/x$ dan $1/y$ harus sama. Nilai apa hasilnya pada IEEE default, dan mengapa inferensi itu gagal?
+
+**E9.** Klasifikasikan binary64 0x7FF0000000000000, 0xFFF0000000000000, 0x7FF8000000000001 dan 0x0000000000000010. Beri alasan dengan field.
+
+**E10.** Sebuah klaim berbunyi “Karena perangkat menyebut float dan double, keduanya selalu binary32/64; semua operasi yang melihat NaN memicu invalid dan mempropagasi payload sama; FTZ adalah cara IEEE standar memberikan semua hasil kecil.” Koreksi ketiga bagian itu berdasarkan bab.
+
+#### Pembahasan evaluasi
+
+**E1.** Ada 7 eksponen, 16 significand pada setiap binade, sehingga 112 bilangan positif normal. Minimum $2^{-4}=1/16$. Maksimum $(2-2^{-4})2^2=31/4=7.75$. Jarak pada e=1 adalah $2^{1-4}=1/8$.
+
+**E2.** $18.75=10010.11_2=1.001011_2\cdot2^4$. s=0,E=131. Pecahan bit 001011 disusul nol, sehingga:
+
+```math
+F=2^{20}+2^{18}+2^{17}=1441792.
+```
+
+Word 0x41960000. Dekode $1+F/2^{23}=1.171875$, kalikan 16 menghasilkan 18.75.
+
+**E3.** Word 0xBE200000 memiliki s=1,E=124,F=$2^{21}$. Eksponen -3, significand 1.25, nilai $-1.25/8=-5/32=-0.15625$.
+
+**E4.** $-12.5=-1100.1_2=-1.1001_2\cdot2^3$. s=1,E=1026,F=$2^{51}+2^{48}$. Word 0xC029000000000000. Big-endian: C0 29 00 00 00 00 00 00; little-endian: 00 00 00 00 00 00 29 C0.
+
+**E5.** Pada e=25, jarak binary32 $2^{25-23}=4$, sehingga bilangan $2^{25}+1$ tidak berada pada kisi. Pada binary64, seluruh bilangan bulat hingga $2^{53}$ tepat, termasuk $2^{25}+1$.
+
+**E6.** Subnormal positif mempunyai significand pecahan antara $2^{-(p-1)}$ dan $1-2^{-(p-1)}$ pada eksponen minimum. Maksimum subnormal $(1-2^{-(p-1)})2^{e_{\min}}$. Minimum normal $2^{e_{\min}}$. Selisihnya:
+
+```math
+2^{e_{\min}}-
+(1-2^{-(p-1)})2^{e_{\min}}
+=2^{e_{\min}-(p-1)}.
+```
+
+Ini sama dengan minimum positif subnormal.
+
+**E7.** $2d$ subnormal positif, tepat dengan F=2. $d/2$ tidak terwakili; merupakan titik tengah dari 0 dan d. $N-2d$ subnormal positif yang tepat dengan F=$2^{52}-2$.
+
+**E8.** $1/(+0)=+\infty$ dan $1/(-0)=-\infty$ dalam operasi IEEE default. Kesamaan numerik nol tidak memaksa semua operasi mempunyai hasil sama karena tanda nol turut dipakai pada pembagian.
+
+**E9.** Kedua word pertama mempunyai E=2047, F=0, tanda 0 dan 1: +∞ dan -∞. Word ketiga E=2047, F nonnol dengan bit quiet teratas 1: quiet NaN dalam konvensi modern. Word keempat E=0, F=16: subnormal positif $16\cdot2^{-1074}=2^{-1070}$.
+
+**E10.** Nama tipe saja bukan bukti format pada semua implementasi; Annex F C yang bersyarat menetapkan pemetaan tertentu. Quiet NaN tidak selalu memicu invalid hanya karena merupakan operand, dan signaling, payload, perbandingan dan operasi khusus mempunyai ketentuan serta batas dukungan masing-masing. FTZ adalah kebijakan yang membuang sebagian hasil kecil; gradual underflow menyediakan subnormal dan berbeda secara numerik. Perangkat yang mengklaim semantik IEEE untuk suatu operasi perlu diuji pada konfigurasi yang relevan.
+
+#### Rangkuman
+
+Floating-point normal menyandikan significand dan eksponen. Binary32 memiliki presisi normal 24 dan binary64 53. Pola eksponen khusus memisahkan kelas normal dari subnormal, dua nol, tak hingga dan NaN. Jarak antar nilai normal mengikuti binade, sedangkan subnormal menyediakan kisi halus tetap mendekati nol. Mode dan binding nyata harus diperiksa; bitfield logis berbeda dari byte order dan aturan bahasa.
+
+##### Kredit sumber
+
+K21 IEEE 754-2019 metadata resmi dan nonnormative WG background beserta NaN Propagation dan exceptions; K22 Oracle Ch2/Ch4 serta Goldberg reprint 1991 sebagaimana disebut pada bagian terkait; K23 WG14 N3096 draf C2023 Annex F.2–F.3. Tidak ada klaim audit teks normatif penuh IEEE 754-2019, atau kesesuaian suatu prosesor/kompilator yang belum diuji. Semua derivasi, contoh bit dan latihan adalah bahan ajar orisinal.
+
+### Bab 3.1 C — Pembulatan, galat dan pengecualian floating-point
+
+Setelah mengetahui himpunan nilai binary32 dan binary64, kita dapat bertanya: bila hasil perkalian berada di antara dua nilai yang dapat direpresentasikan, mana yang harus dipilih? Bagaimana kita mengukur kesalahan itu? Dan mengapa hasil operasi matematika yang ekuivalen dapat berbeda dalam komputer?
+
+Bab ini membahas aturan pembulatan, ULP, galat, pengecualian, nonasosiativitas, dan fused multiply-add (FMA). Kontrak setiap contoh dinyatakan sebelum menghitung.
+
+**Sumber.** K21 IEEE 754-2019 [metadata resmi](https://standards.ieee.org/ieee/754/6210/), [background revisi](https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/) dan [exception issues](https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/exceptions.txt), bukan pembacaan teks normatif 2019 lengkap. K22 [Oracle Numerical Computation Guide Bab 2](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html), *IEEE Arithmetic Model*, *Error Properties of Gradual Underflow*; [Bab 4](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_handle.html), tabel 4-1/4-2 dan flags, serta [Goldberg Appendix D](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html) *Relative Error and Ulps*, *Guard Digits*, *Cancellation*, *Exactly Rounded Operations*, *Exceptions*, dan bagian optimisasi yang menjelaskan nonasosiativitas. Sumber historis 754-1985. K23 [WG14 N3096, draf C 2023](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), Annex F.3, F.5–F.9 (hlm. 507–517), F.10 (hlm. 518), conditional IEC binding dan kontraksi; bukan teks final IEEE atau C23.
+
+Kita tidak mengklaim flag floating-point perangkat nyata diuji dalam naskah ini. Contoh adalah pembuktian matematis dan model format dengan asumsi yang dinyatakan.
+
+#### RDI03.08 — Mode pembulatan dan ties-to-even
+
+##### Nilai eksak dan nilai tersimpan
+
+Pembulatan adalah pemilihan representasi dari sebuah hasil yang mungkin tidak berada dalam himpunan nilai format.
+
+Tulis fungsi pembulatan menuju format F sebagai $R_F$. Jika hasil eksak operasi adalah r, nilai terwakili $\hat r$ adalah:
+
+```math
+\hat r=R_F(r).
+```
+
+Jika r tepat terwakili dan tidak ada kondisi khusus, pembulatan tidak mengubah nilainya.
+
+IEEE menetapkan hasil operasi dasar tertentu melalui pembulatan nilai matematika eksak ke tujuan yang ditetapkan. Ini kontrak perilaku, bukan keharusan perangkat benar-benar menyimpan bilangan eksak dengan digit tak berhingga.
+
+##### Empat arah pembulatan biner yang umum
+
+Untuk nilai r yang diapit tetangga berhingga a<b:
+
+- Ke terdekat memilih tetangga dengan jarak lebih kecil.
+- Ke arah positif tak hingga memilih b bila r bukan a.
+- Ke arah negatif tak hingga memilih a bila r bukan b.
+- Menuju nol memilih tetangga dengan magnitudo lebih kecil.
+
+Pada r positif, menuju nol sama dengan ke bawah. Pada r negatif, menuju nol sama dengan ke atas.
+
+Jika r tepat di titik tengah, metode terdekat memerlukan aturan pemutus seri. *Ties-to-even* berarti memilih kandidat yang digit terakhir significand-nya genap pada kisi relevan.
+
+Dalam biner, genap berarti digit terakhir 0. Jangan memakai angka desimal yang ditampilkan sebagai penentunya.
+
+IEEE juga mengenal ties-to-away, memilih magnitudo lebih besar ketika seri. Aturan dan kewajiban dukungan mode bergantung format/standar yang berlaku. Di sini latihan mengutamakan mode biner biasa; pembahasan tidak menetapkan bahwa seluruh implementasi atau bahasa menyediakan setiap mode. Draf WG14 N3096 F.3 membedakan operasi pembulatan ke integral ties-even, ties-away, menuju nol, atas dan bawah. Operasi pembulatan integral tersebut bukan dengan sendirinya aturan global untuk setiap penjumlahan floating-point.
+
+##### Contoh format kecil
+
+Buat format biner normal dengan p=3, e=1. Nilai pada binade: 2, 2.5, 3, 3.5.
+
+Pertimbangkan r=2.25. Tetangganya 2.0 dan 2.5.
+
+```math
+2.25-2.0=0.25,\qquad 2.5-2.25=0.25.
+```
+
+Kedua kandidat seri. Bentuk normal 2.0 adalah $1.00_2\cdot2^1$; 2.5 adalah $1.01_2\cdot2^1$.
+
+Bit terakhir kandidat 2.0 bernilai 0. Maka hasil nearest ties-even adalah 2.0.
+
+Untuk r=2.75, tetangganya 2.5 dan 3.0. Significand kedua $1.10_2$ berakhir 0. Maka hasil nearest ties-even adalah 3.0.
+
+| Nilai eksak r | Terdekat-seri-genap | Ke atas | Ke bawah | Menuju nol |
+| --- | ---: | ---: | ---: | ---: |
+| 2.25 | 2 | 2.5 | 2 | 2 |
+| 2.75 | 3 | 3 | 2.5 | 2.5 |
+| -2.25 | -2 | -2 | -2.5 | -2 |
+| -2.75 | -3 | -2.5 | -3 | -2.5 |
+
+Kandidat negatif tetap memakai genap pada significand magnitudo. Arah atas dan bawah mengikuti urutan bilangan, bukan magnitudo.
+
+Catatan modern K21 background §4.3.1 juga memperluas penjelasan ties-to-even untuk suatu kasus pemformatan tertentu dengan kedua tetangga ganjil. K23 N3096 F.5 catatan 6 memberi contoh konversi string desimal satu digit, yang dapat memilih magnitudo lebih besar. Jangan memindahkan kasus itu ke titik tengah dua nilai pada kisi biner biasa yang sedang kita gunakan.
+
+##### Midpoint binary32 di sekitar satu
+
+Binary32 mempunyai p=24; jarak pada binade $[1,2)$:
+
+```math
+d=2^{-23}.
+```
+
+Dua tetangga pertama adalah 1 dan $1+d$. Midpoint:
+
+```math
+r=1+\frac d2=1+2^{-24}.
+```
+
+Word nilai 1 ialah 0x3F800000, dengan bit pecahan terakhir 0. Word tetangga di atas 0x3F800001 berakhir 1.
+
+Nearest ties-even memilih 1.
+
+Midpoint berikutnya berada antara $1+d$ dan $1+2d$:
+
+```math
+r'=1+3\cdot2^{-24}.
+```
+
+Tetangga bawah mempunyai pecahan terakhir 1, atas 0, maka hasil $1+2d$.
+
+Kesalahan pembulatan pada kedua kasus sama besar, yaitu $d/2$, tetapi tandanya berlawanan.
+
+##### Perubahan binade
+
+Di sekitar tepat bilangan 2 pada format p=3, tetangga bawah adalah 1.75 dan tetangga atas 2.5.
+
+Jarak ke bawah 0.25, ke atas 0.5. Di batas eksponen, tetangga tidak selalu mempunyai jarak yang sama.
+
+Untuk $r=1.875$, midpoint 1.75 dan 2.0, kandidat significand pada kisi bawah masing-masing mempunyai indeks 7 (ganjil) dan 8 (genap). Ties-even memilih 2.0.
+
+Jangan menggunakan lebar kisi atas untuk menghitung midpoint dari tetangga bawah. Selalu temukan tetangga yang benar pada sisi r.
+
+##### Pembulatan ganda
+
+Dua pembulatan berturut-turut tidak otomatis sama dengan satu pembulatan langsung.
+
+Contoh model: format antara p=4, format tujuan p=3, binade $[1,2)$. Ambil:
+
+```math
+r=1+\frac5{32}=1.15625.
+```
+
+Pada format p=4, jarak 1/8. Tetangga dekat r adalah 1.125 dan 1.25. Lebih dekat ke 1.125, sehingga:
+
+```math
+R_{p=4}(r)=1.125.
+```
+
+Pada format p=3, 1.125 tepat midpoint antara 1 dan 1.25. Ties-even memilih 1, karena indeks significand representasi 1 genap.
+
+Namun, r asli lebih dari 1.125, sehingga pembulatan langsung p=3 memberi 1.25. Maka:
+
+```math
+R_{p=3}(R_{p=4}(r))=1
+\ne R_{p=3}(r)=1.25.
+```
+
+Itu sebabnya kita harus menyebut format perantara dan tujuan serta titik tempat pembulatan terjadi.
+
+**Sumber.** K21 Background 2019 §4.3.1, K22 Oracle Ch2 model IEEE dan Goldberg *Exactly Rounded Operations*, K23 N3096 F.3–F.5. Semua contoh midpoint dan pembulatan ganda adalah ilustrasi orisinal.
+
+#### RDI03.09 — ULP, galat absolut dan relatif
+
+##### Jarak representasi
+
+ULP adalah *unit in the last place*, satu unit posisi terakhir significand. Dalam binade normal dengan p bit dan eksponen e:
+
+```math
+\operatorname{ulp}=2^{e-(p-1)}.
+```
+
+Untuk binary32 di sekitar satu, $\operatorname{ulp}(1)=2^{-23}$. Untuk binary64, $\operatorname{ulp}(1)=2^{-52}$.
+
+Istilah ULP dapat menggunakan beberapa konvensi di batas binade. Tetapkan definisi sebelum menghitung. Di bab ini, untuk r di antara dua tetangga, kita pakai jarak g antara pasangan yang mengapit r. Jika r tepat representabel, jarak berikutnya atau sebelumnya perlu disebut jika berbeda.
+
+Untuk model subnormal biner ideal, jarak di bagian subnormal tetap $d=2^{e_{\min}-(p-1)}$.
+
+##### Galat absolut
+
+Definisikan galat bertanda:
+
+```math
+e_{\mathrm{abs,signed}}=\hat r-r.
+```
+
+Galat absolut adalah besarnya:
+
+```math
+E_{\mathrm{abs}}=\lvert\hat r-r\rvert.
+```
+
+Dalam contoh p=3, e=1 sebelumnya, bila r=2.25 dibulatkan menjadi 2, galat bertanda -0.25 dan absolut 0.25.
+
+Jika dua tetangga berjarak g dan r berada di antaranya, pembulatan terdekat menjamin:
+
+```math
+E_{\mathrm{abs}}\le g/2.
+```
+
+Alasannya sama seperti pada kisi fixed-point lokal: jumlah jarak r terhadap kedua tetangga tepat g. Jarak yang lebih kecil tidak melebihi g/2.
+
+##### Galat relatif
+
+Untuk $r\ne0$:
+
+```math
+E_{\mathrm{rel}}=\frac{\lvert\hat r-r\rvert}{\lvert r\rvert}.
+```
+
+Contoh r=2.25 dan $\hat r=2$:
+
+```math
+E_{\mathrm{rel}}=\frac{0.25}{2.25}=\frac19.
+```
+
+Galat ini sekitar 11.11 persen.
+
+Bila galat absolut 0.25 terjadi pada nilai r=200, galat relatif hanya 0.125 persen. Ukuran relatif membantu membandingkan galat di sekitar magnitudo berbeda.
+
+Galat relatif tidak didefinisikan dengan rumus itu untuk nilai target nol. Gunakan kontrak lain, misalnya galat absolut.
+
+##### Unit roundoff dan epsilon mesin
+
+Unit roundoff adalah batas teoritis tertentu pada galat pembulatan relatif (dengan syarat model). Untuk pembulatan terdekat dengan presisi p pada biner, biasanya dipakai:
+
+```math
+u=2^{-p}.
+```
+
+Sementara jarak dari 1 ke bilangan terwakili berikutnya:
+
+```math
+\varepsilon=2^{1-p}.
+```
+
+Istilah machine epsilon kadang dipakai dengan definisi berbeda. Nyatakan definisinya. Jika mengikuti jarak antarnilai di atas 1, epsilon = 2u.
+
+Binary32:
+
+```math
+u=2^{-24},\qquad \varepsilon=2^{-23}.
+```
+
+Binary64:
+
+```math
+u=2^{-53},\qquad \varepsilon=2^{-52}.
+```
+
+Mengapa muncul $u=2^{-p}$? Untuk nilai positif normal r pada binade e, jarak g=$2^{e-(p-1)}$.
+
+```math
+E_{\mathrm{rel}}\le
+\frac{g/2}{r}\le
+\frac{2^{e-p}}{2^e}=2^{-p}.
+```
+
+Kita menggunakan r≥$2^e$ dan keberadaan dua tetangga yang tepat. Rumus ini sesuai model pembulatan terdekat normal, tanpa overflow dan tanpa hasil kecil yang mengganggu syarat. Untuk nilai negatif gunakan magnitudo dan simetri pembulatan terdekat.
+
+Di sekitar subnormal, galat absolut lokal masih dapat dibatasi d/2, tetapi galat relatif terhadap r dapat mendekati satu, sebagaimana pelajaran sebelumnya.
+
+##### Akumulasi galat
+
+Jika satu operasi normal mempunyai hasil eksak r dan hasil bulat $\hat r$, dapat ditulis:
+
+```math
+\hat r=r(1+\delta),\qquad
+\lvert\delta\rvert\le u.
+```
+
+Hati-hati, ini model satu operasi dengan kondisi yang sesuai. Untuk dua perkalian pada nilai nonnol, tanpa overflow/underflow serta pembulatan setiap tahap, faktor galat menjadi:
+
+```math
+(1+\delta_1)(1+\delta_2)
+=1+\delta_1+\delta_2+\delta_1\delta_2.
+```
+
+Maka perbedaan relatif hasil dua perkalian terhadap hasil eksak tiga faktor dapat dibatasi:
+
+```math
+\lvert\delta_1+\delta_2+\delta_1\delta_2\rvert
+\le 2u+u^2.
+```
+
+Ini bukan batas yang otomatis berlaku untuk penjumlahan atau pengurangan dengan pembatalan signifikan; struktur operasi turut menentukan bagaimana galat menyebar.
+
+**Sumber.** K22 Oracle Ch2 Error Properties of Gradual Underflow, tabel 2-12–2-13, Goldberg Relative Error and Ulps. Derivasi unit roundoff dan model dua perkalian merupakan bahan ajar tersendiri dengan syarat eksplisit.
+
+#### RDI03.10 — Flag pengecualian, overflow dan underflow
+
+##### Pengecualian aritmetika berbeda dari kerusakan program
+
+Exception berasal dari Latin *excipere*, mengambil keluar, menunjuk kondisi yang memerlukan aturan khusus. Flag adalah penanda keadaan.
+
+IEEE menetapkan lima jenis pengecualian aritmetika dasar:
+
+- Invalid operation (operasi tak sah).
+- Divide by zero (pembagian nol).
+- Overflow (limpahan).
+- Underflow (hasil terlalu kecil menurut kriteria format).
+- Inexact (hasil tidak tepat).
+
+Penanganan default biasanya menghasilkan nilai khusus atau nilai bulat yang ditetapkan dan mencatat flag, lalu komputasi dapat berlanjut. Flag bukan sinonim exception bahasa pemrograman atau sinyal sistem operasi.
+
+K22 Oracle Ch4 memakai contoh platform lama tentang trapping dan SIGFPE. K21 penjelasan IEEE WG memperjelas bahwa sejak 2008 kerangka alternate exception handling berbeda dari detil trapping 1985. Jangan menyatakan semua platform menggunakan penanganan trap yang sama.
+
+##### Invalid dan divide by zero
+
+Ambil operasi default dengan tujuan floating-point biner yang menyediakan kelas khusus.
+
+```math
+0/0\longrightarrow\mathrm{qNaN}.
+```
+
+Kondisinya invalid. Kita tidak mempunyai satu hasil pembagian numerik yang sesuai.
+
+Sebaliknya:
+
+```math
+7/(+0)\longrightarrow+\infty.
+```
+
+Untuk operand hingga bukan nol dan pembagi nol, kondisi ini divide by zero, hasil bertanda sesuai aturan tanda. Hasil +∞ saja tidak mengidentifikasi penyebab; operasi lain dapat menghasilkan tak hingga.
+
+Contoh invalid lain: akar kuadrat bilangan negatif dalam aritmetika real floating-point, dan produk 0 dengan tak hingga. Perbandingan NaN juga mempunyai predikat quiet atau signaling yang berbeda.
+
+##### Inexact
+
+Inexact dicatat bila operasi yang dicakup aturan ini membulatkan hasil matematis ke nilai berbeda.
+
+Contoh $1+1/2$ dalam binary32 terwakili tepat. Penjumlahan dua operand representabel ini tidak memerlukan pembulatan inexact.
+
+Namun, bila membagi operand binary32 1 dengan 3, hasilnya bukan pecahan dyadik, sehingga tidak dapat direpresentasikan tepat. Operasi pembagian menghasilkan aproksimasi dan kondisi inexact.
+
+Untuk fungsi pustaka di luar operasi yang mengikat IEEE secara langsung, aturan flag dan ketepatan mungkin memiliki syarat lain. Draf WG14 N3096 F.10 membedakan fungsi yang bound oleh IEC dari fungsi lain.
+
+##### Overflow: ambang tidak selalu sama dengan nilai maksimum
+
+Definisikan M sebagai nilai positif normal maksimum format. Untuk binary32:
+
+```math
+M=(2-2^{-23})2^{127}=2^{128}-2^{104}.
+```
+
+Jika kita membayangkan p tetap, tetapi rentang eksponen sementara diperluas, penerus M dalam kisi ekstensi itu adalah $2^{128}$.
+
+Jaraknya $2^{104}$, midpoint:
+
+```math
+T=M+2^{103}=2^{128}-2^{103}.
+```
+
+Dalam nearest ties-even, pada nilai eksak tepat T terjadi seri antara M dengan significand berakhir 1 dan penerus $2^{128}$ dengan significand berakhir 0. Kandidat genap dalam model eksponen diperluas tidak dapat direpresentasikan pada format tujuan. Dengan aturan overflow default, hasil positif menjadi +∞.
+
+Untuk nilai di atas M tetapi di bawah T, pembulatan nearest dapat tetap menghasilkan M. Karena itu, “lebih besar dari M” saja tidak menentukan bahwa pembulatan nearest akan menghasilkan tak hingga atau overflow flag. Analisis perlu mengikuti pembulatan dengan eksponen yang diperluas dan rentang tujuan.
+
+Jika kondisi overflow sudah terjadi, tabel hasil default bergantung mode:
+
+| Arah pembulatan | Hasil untuk overflow positif | Hasil untuk overflow negatif |
+| --- | --- | --- |
+| Terdekat | +∞ | -∞ |
+| Menuju nol | M | -M |
+| Ke atas | +∞ | -M |
+| Ke bawah | M | -∞ |
+
+Hasil overflow finite yang dijepit ke M bukan berarti hitungan tepat. Overflow default pada operasi dasar juga berkaitan dengan flag inexact.
+
+##### Underflow: kecil dan tidak tepat
+
+Untuk format yang mendukung gradual underflow, nilai di bawah minimum positif normal belum tentu tidak dapat direpresentasikan.
+
+Ambil binary32, N=$2^{-126}$, d=$2^{-149}$.
+
+```math
+N/2=2^{-127}=2^{22}d.
+```
+
+Ini subnormal tepat. Dalam default handling IEEE, flag underflow tidak otomatis ditandai untuk hasil subnormal yang tepat. K21 Background Issues with Exceptions menjelaskan perbedaan antara kondisi exception yang dikenali secara konseptual dan flag yang dinaikkan oleh default handler.
+
+Sebaliknya:
+
+```math
+d/2=2^{-150}.
+```
+
+Hasil ini tiny dan tidak terwakili tepat. Nearest ties-even memberikan nol positif, sehingga kondisi underflow+inexact terjadi menurut model default yang dipakai.
+
+Di sekitar batas minimum normal, definisi tininess dan urutan pendeteksian sebelum/sesudah pembulatan dapat memengaruhi penanganan tertentu. Contoh yang jauh mengarah ke subnormal atau nol seperti d/2 tidak membutuhkan penentuan kasus batas itu. K23 N3096 F.10 catatan 455 merujuk rincian tininess ke IEC 60559. Karena teks normatif 2019 penuh tidak diperiksa, kita tidak membuat klaim lengkap mengenai persyaratan implementasi dari sketsa ini.
+
+##### Flag lengket dan lingkungan pembulatan
+
+*Sticky flag* berarti penanda dapat tetap aktif setelah pengecualian yang memicunya selesai, sampai dihapus melalui mekanisme yang ditentukan.
+
+Misalkan urutan operasi dalam model default:
+
+| Langkah | Operasi | Flag baru |
+| --- | --- | --- |
+| 1 | 1+1 | tidak ada |
+| 2 | 1/3 | inexact |
+| 3 | 0/0 | invalid |
+| 4 | 2+2 | tidak ada |
+
+Jika flag awal bersih dan tidak ada perintah menghapusnya, setelah langkah empat flag akumulatif mencatat inexact dan invalid. Bukan berarti langkah keempat sendiri salah.
+
+Draf WG14 N3096 F.8 mencantumkan lingkungan floating-point yang memuat mode pembulatan dan penanda pengecualian, beserta kondisi akses ke keadaan itu. Pengikatan C sesuai Annex F memberi syarat bagi pemrograman fasilitas tersebut. Tidak setiap bahasa memberi akses langsung ke flag dan mode.
+
+Untuk diagnosa operasi, kita perlu mengetahui:
+- format operand dan format tujuan;
+- mode pembulatan;
+- apakah status sebelumnya dibersihkan;
+- apakah operasi benar-benar dilakukan saat runtime atau dilipat oleh penerjemah;
+- apakah penanganan default atau alternatif digunakan.
+
+Dalam naskah ini tidak ada uji fenv perangkat C. Hasil yang disajikan adalah derivasi berdasarkan model default.
+
+**Sumber.** K21 IEEE WG background exceptions (garis besar perubahan default/alternate dan exact underflow), K22 Oracle Ch4 tabel 4-1/4-2 dan flags, K23 N3096 F.8 serta F.10 §§8–9. Contoh overflow midpoint dan jejak flag adalah analisis model orisinal.
+
+#### RDI03.11 — Nonasosiativitas, cancellation, FMA dan reproduktibilitas
+
+##### Aljabar eksak dan operasi yang dibulatkan
+
+Asosiativitas berasal dari Latin *associare*, menggabungkan. Dalam aritmetika real:
+
+```math
+(a+b)+c=a+(b+c).
+```
+
+Pada floating-point, operasi tambahan masing-masing dapat dibulatkan.
+
+Gunakan binary32 dengan nearest ties-even. Ambil:
+
+```math
+A=2^{24},\quad B=-2^{24},\quad C=1.
+```
+
+Semua operand ini tepat terwakili.
+
+Urutan pertama:
+
+```math
+R(R(A+B)+C)=R(0+1)=1.
+```
+
+Urutan kedua:
+
+```math
+B+C=-2^{24}+1.
+```
+
+Nilai ini terwakili karena berada sedikit di bawah magnitudo $2^{24}$, pada binade yang mempunyai jarak 1. Jadi contoh yang dipilih belum memberikan perbedaan! Ini penting: kita harus memeriksa kisi nyata, bukan hanya memakai bilangan besar tanpa alasan.
+
+Sekarang pilih $A=2^{25}$, $B=-2^{25}$ dan $C=1$.
+
+Urutan pertama tetap memberi 1. Di sekitar magnitudo $2^{25}$ ke arah bawah, jarak 2 dan midpoint $2^{25}-1$ berada antara $2^{25}-2$ dan $2^{25}$. Ties-even memilih $2^{25}$.
+
+Maka:
+
+```math
+R(B+C)=-2^{25}.
+```
+
+```math
+R(A+R(B+C))=0.
+```
+
+Dua urutan memberi 1 dan 0. Tidak ada pelanggaran aturan pembulatan; ketidaksetaraan muncul karena terdapat pembulatan di titik yang berbeda.
+
+##### Cancellation dan data yang sudah tidak tepat
+
+Cancellation berarti pembatalan digit utama ketika dua nilai yang dekat dikurangkan.
+
+Pengurangan dua bilangan yang sudah tepat terwakili bisa terjadi tepat dalam kondisi tertentu. Tetapi jika kedua operand sudah mengandung galat sebelumnya, digit utama dapat saling hapus sementara galat awal tersisa dan menjadi besar relatif terhadap selisih yang kecil.
+
+Model presisi p=4 pada binade $[1,2)$, jarak 1/8.
+
+Nilai eksak:
+
+```math
+x=1+\frac1{32},\qquad y=1.
+```
+
+Jika x dibulatkan ke representasi p=4, hasilnya 1. Sedangkan y tepat. Maka pengurangan setelah menyimpan keduanya menghasilkan 0, walau:
+
+```math
+x-y=\frac1{32}.
+```
+
+Galat relatif selisih terhadap target bukan nol adalah 1. Pengurangannya sendiri tepat untuk operand tersimpan; masalahnya berasal dari informasi x yang hilang sebelumnya.
+
+Jangan mengira cancellation selalu berarti unit pengurangan rusak atau tidak dibulatkan benar.
+
+##### FMA: gabungan multiply-add
+
+FMA singkatan *fused multiply-add*, operasi perkalian dan penjumlahan yang digabungkan dengan satu pembulatan.
+
+Jika format tujuan dan mode pembulatan tetap, untuk a,b,c hingga yang tidak menimbulkan kondisi khusus:
+
+```math
+\operatorname{fma}(a,b,c)=R(ab+c).
+```
+
+Bandingkan dengan dua operasi terpisah:
+
+```math
+R(R(ab)+c).
+```
+
+Kedua ekspresi tidak harus sama.
+
+Buat contoh binary32:
+
+```math
+a=1+2^{-23},\qquad b=1-2^{-23},\qquad c=-1.
+```
+
+Ketiga operand tepat terwakili.
+
+Produk eksak:
+
+```math
+ab=(1+2^{-23})(1-2^{-23})=1-2^{-46}.
+```
+
+Jarak menuju representasi 1 jauh lebih kecil daripada setengah jarak ke tetangga bawah binary32, sehingga produk diperoleh dengan pembulatan ke 1.
+
+Dua operasi terpisah:
+
+```math
+R(R(ab)-1)=R(1-1)=0.
+```
+
+FMA membulatkan hasil setelah penjumlahan eksak:
+
+```math
+R(ab-1)=R(-2^{-46})=-2^{-46}.
+```
+
+Nilai ini terwakili tepat pada binary32. Perbedaan bukan akibat pembulatan tidak sesuai, tetapi karena kontrak satu pembulatan berbeda dari dua pembulatan.
+
+IEEE 754-2019 mencakup operasi yang normatif dan rekomendasi yang berbeda. K23 WG14 N3096 F.3 memetakan fusedMultiplyAdd ke fungsi fma dan F.7 membahas kontraksi ekspresi yang dibulatkan sekali dalam binding yang sesuai. Kita tidak berasumsi seluruh ekspresi a*b+c secara bahasa atau kompilator selalu dikontraksikan menjadi FMA.
+
+##### Reproduksibilitas
+
+Reproduksibilitas berasal dari Latin *reproducere*, menghasilkan kembali. Untuk perhitungan floating-point, hasil yang identik bit per bit membutuhkan kesamaan kondisi yang relevan.
+
+Periksa:
+
+- format masukan dan cara konversi;
+- format hasil antara dan tujuan;
+- urutan operasi, termasuk susunan reduksi penjumlahan;
+- mode pembulatan dan penanganan subnormal;
+- kontraksi FMA dan evaluasi presisi tambahan;
+- kebijakan terhadap kasus khusus dan NaN;
+- definisi fungsi pustaka yang digunakan.
+
+Implementasi conforming untuk operasi normatif, dengan operand, urutan, format dan kendali sesuai, mempunyai kontrak yang kuat. Tetapi dua program yang secara aljabar tampak setara dapat mempunyai urutan operasi atau format perantara berbeda.
+
+Rounding string desimal juga membutuhkan aturan. Untuk roundtrip binary32 menuju desimal lalu kembali dengan cukup digit signifikan dan nearest yang tepat, jaminan umum memakai 9 digit; binary64 memakai 17 digit. Jumlah digit signifikan yang diperlukan dapat dijelaskan melalui parameter p, dan binding bahasa menyediakan makro terkait.
+
+Dalam K23 N3096 F.5, konversi ke string dengan paling sedikit T_DECIMAL_DIG lalu kembali menggunakan pembulatan terdekat memenuhi roundtrip pada tipe IEC yang sesuai, dengan syarat spesifikasi. Ini tidak berarti saat mencetak setiap nilai kita wajib selalu memakai 9 atau 17 digit: algoritma string terpendek yang benar dapat memberikan lebih sedikit digit untuk nilai tertentu. Tidak juga berarti bahwa setiap jumlah 17 digit desimal memiliki representasi binary64 yang sama persis.
+
+##### Contoh format yang tampak akurat
+
+Anggap nilai desimal 0.1 dibaca ke binary64. Angka 0.1 tidak memiliki bentuk biner berhingga karena penyebut 10 masih memuat faktor 5.
+
+Kode yang menampilkan 0.1 mungkin menggunakan pembulatan format teks yang singkat. Tampilan itu bukan bukti bahwa nilai tersimpan tepat sama dengan 1/10.
+
+Untuk evaluasi matematis, kita harus membandingkan target eksak dengan nilai yang benar-benar direpresentasikan. Untuk program ilmiah, kadang toleransi absolut/relatif dipakai sebagai kontrak; untuk operasi yang memerlukan batas exact, gunakan representasi integer/rational atau decimal yang sesuai spesifikasi.
+
+**Sumber.** K22 Goldberg bagian Cancellation, pembulatan operasi dan diskusi compiler (nonasosiativitas, parentheses); K23 N3096 Annex F.3, F.5, F.7 dan F.9 terkait ekspresi, konversi dan optimisasi. FMA dan counterexample model di atas adalah derivasi orisinal, bukan laporan hasil instruksi hardware.
+
+
+#### Latihan bertahap
+
+##### A. Midpoint dan mode
+
+Gunakan format model p=3 pada binade 2 sampai 4, kecuali bila disebut berbeda.
+
+**1.** Tentukan tetangga yang mengapit 2.2. Pilih pembulatan terdekat.
+
+**2.** Bulatkan 3.2 terdekat pada format tersebut.
+
+**3.** Bulatkan 2.25 dengan ties-to-even.
+
+**4.** Bulatkan 3.25 dengan ties-to-even.
+
+**5.** Tentukan hasil ke atas, ke bawah dan menuju nol untuk -2.2.
+
+**6.** Tentukan ke atas, ke bawah, menuju nol, dan nearest ties-even untuk 3.25.
+
+**7.** Dalam binary32, midpoint 1 dan tetangga di atasnya bernilai berapa? Nearest ties-even memberi apa?
+
+**8.** Dalam binary64, midpoint 1 dan tetangga di atasnya bernilai berapa? Bedakan nilai eksak dan nilai setelah pembulatan.
+
+**9.** Untuk p=3, sebutkan jarak tetangga pada sisi bawah 2 dan sisi atas 2.
+
+**10.** Ambil $r=1+11/32$, lalu bulatkan nearest ties-even mula-mula ke p=4 kemudian p=3. Bandingkan dengan pembulatan langsung ke p=3.
+
+##### B. Galat dan ULP
+
+**11.** Hitung ULP pada binade e=4 untuk presisi p=6.
+
+**12.** Hitung ULP binary32 pada binade e=-3.
+
+**13.** Hitung ULP binary64 pada binade e=8.
+
+**14.** Nilai eksak 1.3 dibulatkan menjadi 1.25. Hitung galat bertanda, absolut, dan relatif.
+
+**15.** Nilai eksak -0.6 dibulatkan menjadi -0.625. Tentukan tiga ukuran galat tersebut.
+
+**16.** ULP lokal 1/8. Berapa batas galat absolut nearest yang tidak overflow?
+
+**17.** Pada binary32, tentukan unit roundoff u dan epsilon sebagai jarak di atas 1.
+
+**18.** Pada binary64, tentukan unit roundoff dan epsilon menurut konvensi yang sama.
+
+**19.** Jika r=0 dan $\hat r=0.1$, berapa galat absolut? Apakah rumus galat relatif dengan pembagi r dapat digunakan?
+
+**20.** Untuk dua perkalian normal dengan batas galat relatif satu operasi u=1/16, hitung batas $2u+u^2$.
+
+##### C. Flag dan kondisi khusus
+
+**21.** Tentukan kelas hasil dan jenis kondisi utama untuk 0/0 pada default IEEE floating-point.
+
+**22.** Tentukan kelas hasil dan jenis kondisi utama untuk 3/(-0).
+
+**23.** Apakah hasil +∞ saja membuktikan bahwa terjadi pembagian nol?
+
+**24.** Apakah pembagian operand eksak 1/8 memerlukan inexact pada binary32? Bandingkan 1/7.
+
+**25.** Untuk binary32, tulis rumus M dan gap dari M ke penerus hypothetical $2^{128}$.
+
+**26.** Tentukan midpoint antara dua nilai pada latihan 25. Pada nearest ties-even, bagaimana hasil model overflow tepat di midpoint?
+
+**27.** Bila overflow positif telah terjadi, tentukan hasil penanganan default untuk ke atas dan ke bawah.
+
+**28.** Bila overflow negatif telah terjadi, tentukan hasil default untuk menuju nol dan ke bawah.
+
+**29.** Minimum normal binary64 N. Apakah $N/2$ merupakan subnormal tepat? Apakah otomatis flag underflow default?
+
+**30.** Minimum subnormal binary64 d. Hasil eksak d/2 dibulatkan nearest ties-even. Apa hasil dan pasangan flag yang diharapkan dalam default?
+
+##### D. Nonasosiativitas dan reproduktibilitas
+
+**31.** Binary32, nearest-even. Ambil a=$2^{26}$, b=$-2^{26}$, c=1. Hitung dua urutan penjumlahan yang dibahas.
+
+**32.** Binary32, nearest-even. Ambil a=$2^{24}$, b=$-2^{24}$, c=1. Mengapa contoh ini tidak menghasilkan ketidaksetaraan urutan pada kasus tersebut?
+
+**33.** Format p=4 sekitar 1, simpan x=1+1/64 kemudian kurangkan y=1. Tentukan hasil operasi tersimpan dan galat relatif terhadap selisih eksak.
+
+**34.** Jika kedua operand pengurangan yang berdekatan tepat terwakili dan hasil pengurangannya juga tepat terwakili, apakah pembatalan digit otomatis memberi galat pada operasi itu?
+
+**35.** Dalam binary32, ambil a=$1+2^{-23}$, b=$1-2^{-23}$, c=-1. Tentukan produk tepat dan keluaran setelah dua pembulatan.
+
+**36.** Dengan operand latihan 35, tentukan hasil eksak pada FMA dan periksa apakah hasil tersebut dapat terwakili.
+
+**37.** Jika perkalian dan penjumlahan terpisah kebetulan memberi hasil sama dengan FMA untuk suatu masukan, apakah kita dapat menyimpulkan bentuk operasi selalu ekuivalen?
+
+**38.** Flag awal bersih. Operasi 1/3 mengaktifkan inexact, kemudian 1/0 mengaktifkan divide by zero. Setelah operasi 2+2 tanpa menghapus flag, apa status akumulatif model?
+
+**39.** Mengapa pencetakan “0.1” tidak membuktikan nilai binary64 tersimpan tepat 1/10?
+
+**40.** Sebutkan lima hal yang harus dipastikan jika membandingkan hasil bit-demi-bit dari dua implementasi numerik.
+
+#### Pembahasan latihan
+
+##### A. Midpoint dan mode
+
+**1.** Antara 2 dan 2.5; jarak 0.2 dan 0.3. Nearest 2.
+
+**2.** Antara 3 dan 3.5; jarak 0.2 dan 0.3. Nearest 3.
+
+**3.** Midpoint antara 2 dan 2.5. Significand 2 adalah $1.00_2$ (bit akhir 0), sehingga hasil 2.
+
+**4.** Midpoint 3 dan 3.5. Significand 3 adalah $1.10_2$ (bit akhir 0), sehingga hasil 3.
+
+**5.** Tetangga -2.5 dan -2. Ke atas -2, ke bawah -2.5, menuju nol -2.
+
+**6.** Atas 3.5, bawah 3, menuju nol 3, nearest-even 3.
+
+**7.** Jarak di atas 1 adalah $2^{-23}$. Midpoint $1+2^{-24}$; 1 memiliki bit pecahan akhir 0 dan dipilih.
+
+**8.** Jarak di atas 1 adalah $2^{-52}$. Midpoint eksak $1+2^{-53}$ tidak terwakili pada binary64. Nearest-even memilih 1.
+
+**9.** Tetangga bawah 1.75, jarak 0.25. Tetangga atas 2.5, jarak 0.5.
+
+**10.** r=1.34375. Pada p=4, jarak 0.125. Tetangga 1.25 dan 1.375; r lebih dekat ke 1.375. Pada p=3, 1.375 berada tepat antara 1.25 dan 1.5. Significand $1.10_2$ untuk 1.5 genap, sehingga pembulatan dua tahap memberi 1.5. Langsung p=3, r lebih dekat ke 1.25. Hasil berbeda.
+
+##### B. Galat dan ULP
+
+**11.** $2^{4-(6-1)}=2^{-1}=0.5$.
+
+**12.** $2^{-3-23}=2^{-26}$.
+
+**13.** $2^{8-52}=2^{-44}$.
+
+**14.** Galat bertanda $1.25-1.3=-0.05$. Absolut 0.05. Relatif $0.05/1.3=1/26$, sekitar 3.846 persen.
+
+**15.** Galat bertanda $-0.625-(-0.6)=-0.025$. Absolut 0.025. Relatif $0.025/0.6=1/24$, sekitar 4.167 persen.
+
+**16.** Setengah jarak yaitu 1/16.
+
+**17.** u=$2^{-24}$, epsilon=$2^{-23}$.
+
+**18.** u=$2^{-53}$, epsilon=$2^{-52}$.
+
+**19.** Galat absolut 0.1. Rumus relatif dengan pembagi nilai eksak nol tidak didefinisikan.
+
+**20.**
+
+```math
+2u+u^2=\frac18+\frac1{256}=\frac{33}{256}.
+```
+
+Ini batas, bukan klaim galat setiap operasi mencapai nilai itu.
+
+##### C. Flag dan kondisi khusus
+
+**21.** Quiet NaN, invalid operation (tujuan floating-point dan default).
+
+**22.** Tak hingga negatif, divide by zero karena pembilang hingga bukan nol dan penyebut nol.
+
+**23.** Tidak. Overflow atau operasi dengan operand tak hingga juga dapat menghasilkan +∞.
+
+**24.** 1/8=$2^{-3}$ tepat terwakili, sehingga pembagian itu exact. 1/7 tidak dyadik dan pembulatan format berhingga menghasilkan inexact.
+
+**25.** $M=2^{128}-2^{104}$; selisih dari penerus model $2^{128}$ adalah $2^{104}$.
+
+**26.** Midpoint $M+2^{103}=2^{128}-2^{103}$. Kandidat atas genap pada kisi yang diperluas, tetapi eksponennya di luar rentang tujuan. Nearest ties-even pada model overflow memberi +∞.
+
+**27.** Ke atas +∞; ke bawah +M, pada penanganan default setelah kondisi overflow positif.
+
+**28.** Menuju nol -M; ke bawah -∞.
+
+**29.** $N/2=2^{-1023}=2^{51}2^{-1074}$, tepat sebagai subnormal. Penanganan default tidak otomatis menaikkan flag underflow untuk subnormal yang tepat.
+
+**30.** Midpoint antara +0 dan d. Ties-even memberi +0. Tiny dan inexact dalam contoh ini, sehingga underflow dan inexact pada default.
+
+##### D. Nonasosiativitas dan reproduktibilitas
+
+**31.** Urutan kiri $(a+b)+c$ memberi 1. Pada urutan kanan, b+c berada sejauh 1 dari b, sedangkan tetangga berikutnya ke arah nol berjarak 4; pembulatan kembali ke b. Maka a+b memberi 0.
+
+**32.** Di bawah magnitudo $2^{24}$, jarak binary32 adalah 1. Jadi b+c=-$2^{24}$+1 tepat terwakili. Kedua urutan memberi 1.
+
+**33.** x terletak dekat 1 daripada 1.125 sehingga tersimpan 1. Hasil pengurangan 0, sedangkan selisih eksak 1/64. Galat relatif 1.
+
+**34.** Tidak. Jika hasil pengurangan tepat terwakili dan operasi correctly rounded, pembatalan digit tidak menimbulkan galat pembulatan baru. Galat operand yang sudah ada dapat menjadi penting dalam perhitungan lain.
+
+**35.** Produk eksak $(1+2^{-23})(1-2^{-23})=1-2^{-46}$. Dibulatkan ke 1, kemudian 1-1 memberi 0.
+
+**36.** Hasil eksak $-2^{-46}$. Ini tepat terwakili (pangkat dua normal dalam rentang binary32). FMA memberi nilai tersebut.
+
+**37.** Tidak. Kesamaan pada masukan tertentu tidak menetapkan identitas universal; latihan 35–36 merupakan contoh lawan.
+
+**38.** Status akumulatif memuat inexact dan divide by zero. Operasi terakhir tidak menaikkan flag baru, tetapi juga tidak otomatis menghapus penanda sebelumnya.
+
+**39.** Penampil dapat memilih string pendek yang membulatkan kembali ke representasi binary64 yang sama. Nilai eksak desimal 0.1 tidak dyadik, sehingga tidak terwakili tepat.
+
+**40.** Misalnya format operand/tujuan, format perantara, mode pembulatan, urutan operasi, keputusan FMA, kebijakan subnormal, cara konversi, dan definisi penanganan kasus khusus. Sebutkan setidaknya lima dan nyatakan bahwa eksekusi perangkat perlu diperiksa.
+
+#### Evaluasi mandiri
+
+**E1.** Pada format p=4 dalam binade $[2,4)$, gunakan r=2.625. Tentukan tetangga, hasil nearest-even, up, down dan toward-zero. Ulangi untuk -2.625.
+
+**E2.** Buktikan bahwa kuantisasi terdekat di antara dua tetangga berjarak g memiliki galat absolut tidak lebih dari g/2. Tunjukkan batas galat relatif $2^{-p}$ pada binade normal dengan syarat yang relevan.
+
+**E3.** Untuk binary64, tentukan jarak di bawah 1 dan di atas 1. Jelaskan mengapa penggunaan satu nilai ULP tanpa menentukan sisi dapat menyesatkan analisis midpoint.
+
+**E4.** Beri contoh dari pelajaran yang menunjukkan pembulatan ganda dapat berbeda dari langsung. Tuliskan kedua jejaknya.
+
+**E5.** Dalam arithmetic binary32 default, klasifikasikan operasi 1/0, 0/0, 1/5, dan $(2^{-126})/2$. Sebutkan flag yang relevan dengan memperhatikan eksak atau tidak.
+
+**E6.** Derivasi ambang overflow nearest binary32 dari maksimum hingga dan penerus dalam model eksponen tidak dibatasi. Apa yang terjadi pada hasil tepat midpoint, dan apakah nilai sedikit di atas M tetapi di bawah midpoint otomatis menghasilkan tak hingga?
+
+**E7.** Minimum subnormal d. Bandingkan hasil eksak $3d$, $d/4$, dan $d/2$ pada nearest-even, apakah terwakili, nilai hasil bulat, dan flag default untuk tiny inexact.
+
+**E8.** Gunakan binary64 dan a=$2^{55}$, b=$-2^{55}$, c=1. Analisis dua urutan. Tunjukkan jarak dari b ke tetangga menuju nol untuk membuktikan langkah pembulatan.
+
+**E9.** Ambil binary64 a=$1+2^{-52}$, b=$1-2^{-52}$, c=-1. Bandingkan hasil FMA dengan dua operasi terpisah dalam nearest.
+
+**E10.** Dua implementasi numerik memberi hasil berbeda. Salah satunya memakai FMA, yang lain operasi terpisah. Salah satunya juga mengubah urutan reduksi. Apakah perbedaan otomatis membuktikan salah satu melanggar IEEE? Bagaimana menetapkan pengujian yang adil?
+
+#### Pembahasan evaluasi
+
+**E1.** p=4, e=1, jarak $2^{1-3}=1/4$. Tetangga 2.5 dan 2.75, r tepat di tengah. Significand 2.5 adalah $1.010_2$ dengan bit akhir genap, sedangkan 2.75 $1.011_2$ ganjil. Jadi nearest 2.5, up 2.75, down 2.5, toward-zero 2.5.
+
+Pada -2.625, nearest -2.5, up -2.5, down -2.75, toward-zero -2.5.
+
+**E2.** Dua jarak nonnegatif dari r ke tetangga mengapit berjumlah g, sehingga jarak minimum ≤ g/2.
+
+Pada binade positif normal e, g=$2^{e-(p-1)}$ dan r≥$2^e$. Maka:
+
+```math
+\frac{E_{\mathrm{abs}}}{r}\le
+\frac{g/2}{2^e}=2^{-p}.
+```
+
+Gunakan magnitudo untuk bilangan negatif. Syarat nilai tidak nol, nearest, kondisi dalam kisi normal yang sesuai dan tidak terjadi overflow atau underflow yang membatalkan model normal.
+
+**E3.** Di atas 1, jarak $2^{-52}$. Di bawah 1, binade e=-1 memiliki jarak $2^{-53}$. Midpoint di bawah 1 berjarak $2^{-54}$ dari 1, sedangkan di atas $2^{-53}$. Maka lebar interval perlu sesuai pasangan tetangga yang sebenarnya.
+
+**E4.** r=1+5/32=1.15625. Pembulatan p=4 terdekat memberi 1.125. Pembulatan p=3 dari 1.125 bertemu seri antara 1 dan 1.25, memilih 1. Langsung p=3, r lebih dekat ke 1.25, sehingga memberi 1.25.
+
+**E5.** 1/0: +∞, divide by zero. 0/0: quiet NaN, invalid. 1/5: hasil tidak dyadik, inexact. N/2 dengan N minimum normal: subnormal tepat; penanganan default tidak secara otomatis menandai underflow atau inexact.
+
+**E6.**
+
+```math
+M=(2-2^{-23})2^{127}=2^{128}-2^{104}.
+```
+
+Penerus hypothetical $2^{128}$, gap $2^{104}$. Titik tengah $T=2^{128}-2^{103}$. Ties-even pada T memilih penerus genap, yang melampaui rentang tujuan; hasil overflow default nearest +∞. Nilai M<r<T dapat dibulatkan menjadi M hingga.
+
+**E7.** 3d adalah subnormal tepat, hasil 3d dan tidak ada underflow flag default karena tepat. d/4 tidak representabel, lebih dekat ke nol; d/2 tidak representabel, midpoint dan ties-even memilih nol. Kedua kasus terakhir tiny dan inexact, sehingga default underflow dan inexact.
+
+**E8.** Binade di bawah magnitudo $2^{55}$ mempunyai eksponen 54, jarak $2^{54-52}=4$. Maka b+1 berjarak satu dari b dan tiga dari tetangga menuju nol. Nearest memilih b. Jadi urutan kanan memberi 0; urutan kiri terlebih dahulu membatalkan a dan b, lalu memberi 1.
+
+**E9.** Produk eksak $1-2^{-104}$. Dibulatkan ke 1 pada binary64, lalu dikurangkan 1 menjadi 0. FMA membulatkan hasil eksak $-2^{-104}$, yang terwakili sebagai pangkat dua normal. Hasil berbeda.
+
+**E10.** Tidak otomatis. Satu operasi fused dan dua operasi terpisah memiliki titik pembulatan berbeda. Urutan reduksi juga dapat mengubah galat. Uji yang adil perlu menetapkan operand identik, format operand/tujuan/perantara, mode, urutan, kontraksi, penanganan kasus khusus dan fungsi yang digunakan. Jika seluruh kondisi untuk operasi normatif sama, barulah perbedaan menjadi dasar penyelidikan konformansi. Alternatif terapan ialah membandingkan kedua hasil terhadap referensi eksak atau presisi tinggi bersama batas galat yang disepakati.
+
+#### Rangkuman
+
+Aturan pembulatan menentukan cara nilai eksak dipetakan ke format tujuan. ULP lokal, galat absolut, galat relatif dan unit roundoff mengukur aspek berbeda. Overflow dan underflow bukan sekadar nilai tak hingga atau subnormal; flag default dan kondisi khusus perlu dipahami. Pengolahan float dapat nonasosiatif. FMA membulatkan satu kali, bukan dua; reproduktibilitas menuntut kendali urutan, format, mode dan perilaku implementasi.
+
+##### Kredit sumber
+
+K21 metadata resmi IEEE 754-2019 dan background kelompok kerja yang disebut; K22 Oracle Numerical Computation Guide Bab 2, Bab 4, serta reprint tutorial David Goldberg 1991; K23 WG14 N3096 draf C 2023, Annex F.3, F.5–F.10. Semua model, pembuktian, latihan dan solusi ditulis untuk buku ini. Tidak ada klaim membaca standar penuh yang tidak tersedia atau menguji flags dari perangkat nyata.
+
+### Bab 4.1 A — Dari karakter abstrak menuju unit kode Unicode
+
+Pernahkah kamu membuka berkas dan melihat huruf yang salah, padahal data aslinya tidak hilang? Komputer tidak menyimpan gambar huruf di setiap byte. Ia menyimpan nilai yang harus ditafsirkan menurut kesepakatan.
+
+Kita akan memisahkan tiga lapisan: identitas simbol, representasi numerik, dan urutan byte. Ketiganya memiliki aturan yang berbeda. Setelah materi ini, kamu mampu menjelaskan bagaimana satu simbol berubah menjadi byte, mengembalikan byte menjadi simbol, dan mengenali input yang tidak sah.
+
+**Prasyarat:** bilangan biner, heksadesimal, pembagian bulat dan sisa. Semua angka pada contoh byte di bab ini ditulis heksadesimal kecuali disebut lain. Awalan U+ digunakan khusus untuk nomor titik kode Unicode, bukan untuk alamat memori.
+
+#### RDI04.01 — Karakter abstrak, glyph, code point dan scalar value
+
+Bayangkan huruf A pada papan tulis, pada buku, dan pada layar. Bentuknya berbeda karena alat tulis atau jenis huruf (font), tetapi kita mengenali huruf yang sama.
+
+**Karakter abstrak** adalah unsur teks yang diberi identitas tanpa menentukan bagaimana ia digambar. Kata *character* berakar pada istilah Yunani yang berkaitan dengan tanda yang diukir. Istilah *glyph* (glif) juga berasal dari gagasan ukiran; dalam tipografi, ia merujuk pada bentuk visual yang dipakai untuk menampilkan teks.
+
+Satu karakter dapat memiliki banyak glif. Sebaliknya, penyaji teks dapat menampilkan beberapa karakter sebagai satu glif, misalnya ligatur fi. Tidak ada pemetaan satu-ke-satu yang wajib berlaku antara karakter dan glif.
+
+Titik kode (*code point*) adalah nomor dalam ruang kode. Unicode menggunakan rentang U+0000 sampai U+10FFFF. Nomor ini bukan gambar, bukan byte, dan belum tentu telah diberi karakter.
+
+Ruang tersebut memiliki:
+
+```math
+17\cdot 65536=1114112
+```
+
+titik kode. Bidang (*plane*) 0 dinamakan Basic Multilingual Plane atau BMP. Bidang 1–16 merupakan bidang tambahan. Ukuran setiap bidang adalah 65.536 titik kode.
+
+Sebagian titik kode telah ditetapkan untuk karakter, sebagian dicadangkan, sebagian untuk penggunaan privat, dan sebagian merupakan noncharacter (tidak ditetapkan sebagai karakter abstrak untuk pertukaran umum). Keanggotaan dalam ruang angka tidak menjamin adanya huruf atau glif.
+
+Nilai skalar Unicode (*Unicode scalar value*) adalah titik kode yang bukan surrogate. Surrogate ialah rentang U+D800 sampai U+DFFF, disediakan untuk mekanisme UTF-16. Kata *scalar* menunjuk pada satu nilai, bukan daftar atau pasangan.
+
+Kita hitung jumlah nilai skalar. Rentang surrogate mengandung:
+
+```math
+\mathrm{E000}_{16}-\mathrm{D800}_{16}=2048
+```
+
+Maka jumlah skalar adalah:
+
+```math
+1114112-2048=1112064
+```
+
+Nilai U+0378 adalah contoh titik kode yang belum dialokasikan dalam Unicode 17.0, tetapi masih skalar. U+FDD0 merupakan noncharacter sekaligus skalar. U+D800 adalah titik kode, tetapi bukan skalar. U+110000 bahkan di luar ruang kode.
+
+**Landasan pengetahuan.** Perbedaan ini merupakan definisi standar, bukan hasil tebak bentuk gambar. Jika sebuah data memenuhi format skalar, kita baru tahu bahwa datanya dapat dipetakan menurut bentuk pengodean Unicode. Kita belum tahu apakah karakter tersebut sesuai untuk nama pengguna, dapat ditampilkan oleh font tertentu, atau diterima oleh aplikasi.
+
+Batasan ini penting karena sanitasi kebijakan aplikasi dan validasi bentuk pengodean merupakan dua tugas berbeda. Menolak input noncharacter berdasarkan kebijakan protokol dapat sah, tetapi jangan menyebutnya sebagai UTF yang secara struktural rusak.
+
+#### RDI04.02 — ASCII, kodifikasi dan kompatibilitas
+
+ASCII singkatan dari *American Standard Code for Information Interchange*. Ia menentukan kode 7-bit untuk simbol dan karakter kontrol. Kodifikasi adalah penetapan tanda atau nomor berdasarkan aturan yang disepakati.
+
+Tujuh bit menyediakan:
+
+```math
+2^7=128
+```
+
+kombinasi. Dalam octet (kelompok persis delapan bit), ASCII disimpan dengan bit paling tinggi bernilai nol.
+
+| Nilai hex | Arti dalam ASCII |
+| --- | --- |
+| 00 | NUL, kontrol null |
+| 09 | tab horizontal |
+| 0A | line feed |
+| 0D | carriage return |
+| 20 | spasi |
+| 30 | digit 0 |
+| 41 | huruf A |
+| 61 | huruf a |
+| 7F | DEL, kontrol delete |
+
+Karakter kontrol mengatur fungsi teks atau terminal menurut protokol; tidak semuanya berupa gambar huruf. Kita tidak menganggap NUL sebagai penanda akhir universal: pada beberapa antarmuka string C demikian, tetapi berkas data berbasis panjang dapat menyimpannya sebagai data.
+
+Perhatikan bilangan ASCII untuk huruf kapital A sampai Z berurutan. Untuk menghitung huruf C tanpa tabel lengkap, mulai dari A dan tambah dua:
+
+```math
+\mathrm{41}_{16}+2=\mathrm{43}_{16}
+```
+
+Untuk karakter digit 7, mulai dari kode digit nol:
+
+```math
+\mathrm{30}_{16}+7=\mathrm{37}_{16}
+```
+
+Angka desimal 7 berbeda dari kode karakter 7 yang bernilai 55 desimal.
+
+ASCII dan Unicode kompatibel pada 128 titik kode pertama. Dalam UTF-8, setiap nilai ini memakai satu byte dengan nilai sama. Akibatnya, byte 41 42 43 dapat dibaca sebagai ABC baik menurut ASCII maupun UTF-8.
+
+Arah kebalikannya tidak berlaku. Teks UTF-8 dapat berisi byte bernilai lebih dari 7F; ASCII tidak mengenal kode tujuh bit sebesar itu. Istilah informal ASCII diperluas tidak menentukan satu tabel tunggal; beberapa pengodean lama menggunakan bagian atas octet secara berbeda.
+
+**Landasan pengetahuan.** Kompatibilitas adalah hubungan yang dapat diperiksa pada tabel dan aturan pemetaan, bukan persamaan semua teks dari kedua sistem. Jika seluruh byte kurang dari 80 hex, urutan tersebut memang dapat ditafsirkan sebagai ASCII dan UTF-8. Jika tidak, informasi label pengodean menjadi penting.
+
+#### RDI04.03 — UTF-8 validasi, encode dan decode
+
+UTF berarti Unicode Transformation Format. *Encode* (mengodekan) adalah mengubah data ke suatu representasi. *Decode* adalah mengembalikan data dari representasi itu.
+
+UTF-8 memakai unit kode 8-bit. Satu skalar memerlukan satu sampai empat unit kode. Pada format ini, setiap unit kode sama besar dengan satu byte.
+
+Kita gunakan tabel berikut sebagai model matematis. Huruf x adalah bit yang diisi dari nilai skalar.
+
+| Rentang skalar hex | Pola bit per byte |
+| --- | --- |
+| 0000–007F | 0xxxxxxx |
+| 0080–07FF | 110xxxxx 10xxxxxx |
+| 0800–FFFF, kecuali surrogate | 1110xxxx 10xxxxxx 10xxxxxx |
+| 10000–10FFFF | 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx |
+
+Untuk mengodekan U+00F1, yang nilainya 241 desimal, kita memerlukan dua byte.
+
+1. Bagi nilai dengan 64. Hasil bagi bulat adalah 3, sisa 49.
+2. Byte awal memiliki awalan 110; secara numerik nilai dasar awalan itu C0 hex atau 192 desimal.
+3. Byte lanjutan memiliki awalan 10; nilai dasarnya 80 hex atau 128 desimal.
+
+```math
+b_1=192+3=195=\mathrm{C3}_{16}
+```
+
+```math
+b_2=128+49=177=\mathrm{B1}_{16}
+```
+
+Hasil adalah C3 B1. Untuk membalik, buang kontribusi awalan masing-masing byte, lalu gabungkan payload menurut basis 64:
+
+```math
+(195-192)\cdot64+(177-128)=241
+```
+
+Pola ini dapat diperluas. Untuk format tiga byte, nilai dasarnya E0, 80, 80. Setelah memisahkan kontribusi awalan, kita memperoleh tiga digit basis 64:
+
+```math
+u=p_1\cdot64^2+p_2\cdot64+p_3
+```
+
+Contoh U+20B9 (rupee India). Dengan pembagian berulang, digit payload adalah 2, 2, dan 57. Byte akhir E2 82 B9. Jika kita kembalikan:
+
+```math
+2\cdot4096+2\cdot64+57=8377=\mathrm{20B9}_{16}
+```
+
+**Keunikan.** Pembagian bulat dan sisa oleh 64 bersifat unik. Pemilihan jumlah byte juga unik karena interval skalar tidak bertumpang tindih. Oleh karena itu satu skalar yang sah memiliki tepat satu representasi UTF-8 yang sah.
+
+Namun pembacaan bit saja belum cukup untuk memvalidasi. Kita harus menolak bentuk terlalu panjang (*overlong*), surrogate, truncation (data terpotong), byte lanjutan tanpa pembuka, dan nilai di atas batas.
+
+| Byte pembuka | Syarat byte kedua | Syarat lanjutan lainnya |
+| --- | --- | --- |
+| 00–7F | tidak ada | tidak ada |
+| C2–DF | 80–BF | tidak ada |
+| E0 | A0–BF | satu byte 80–BF |
+| E1–EC, EE–EF | 80–BF | satu byte 80–BF |
+| ED | 80–9F | satu byte 80–BF |
+| F0 | 90–BF | dua byte 80–BF |
+| F1–F3 | 80–BF | dua byte 80–BF |
+| F4 | 80–8F | dua byte 80–BF |
+
+Byte awal lain tidak boleh membuka skalar.
+
+Mengapa E0 80 80 ditolak? Hitungan payload menghasilkan nol, padahal nol wajib menggunakan satu byte 00. Mengapa ED A0 80 ditolak? Hasil payload adalah D800, yaitu surrogate. Mengapa F4 90 80 80 ditolak? Payload menghasilkan 110000 hex, lebih besar dari batas Unicode.
+
+UTF-8 mempertahankan ASCII dan dapat mencari batas pembuka karena byte lanjutan selalu berawalan 10. Itu tidak memberi izin memulai pengodean dari sembarang posisi byte: posisi tersebut mungkin berada di tengah skalar.
+
+**Metode pemeriksaan.** Baca pembuka, tentukan panjang, periksa ketersediaan byte, lalu periksa rentang yang diizinkan. Sesudah satu skalar sah, lanjutkan dari byte berikutnya. Satu pelanggaran saja membatalkan klaim bahwa keseluruhan urutan adalah UTF-8 sah.
+
+#### RDI04.04 — UTF-16 surrogate dan UTF-32
+
+UTF-16 menggunakan unit kode 16-bit. Skalar BMP selain surrogate menggunakan satu unit, dengan angka yang sama. Skalar tambahan memakai dua unit, dinamakan pasangan surrogate.
+
+*Surrogate* berasal dari gagasan pengganti atau wakil. Sepasang nilai khusus ini mewakili satu skalar tambahan; masing-masing bukan skalar mandiri.
+
+Rentang tambahan dimulai pada 10000 hex dan berakhir pada 10FFFF hex. Jumlahnya adalah:
+
+```math
+\mathrm{110000}_{16}-\mathrm{10000}_{16}=2^{20}
+```
+
+Kita pecah nomor tambahan menjadi dua bagian 10-bit. Jika u adalah skalar tambahan, hitung:
+
+```math
+v=u-\mathrm{10000}_{16}
+```
+
+```math
+q=\left\lfloor\frac{v}{1024}\right\rfloor,\qquad r=v\bmod1024
+```
+
+Unit tinggi H dan unit rendah L:
+
+```math
+H=\mathrm{D800}_{16}+q
+```
+
+```math
+L=\mathrm{DC00}_{16}+r
+```
+
+Keduanya berada pada rentang D800–DBFF dan DC00–DFFF. Karena q dan r masing-masing berada antara 0 dan 1023, terdapat tepat 1024 kali 1024 pasangan. Ini sama dengan jumlah skalar tambahan.
+
+**Contoh U+1F680 (roket).**
+
+```math
+v=\mathrm{F680}_{16}=63104
+```
+
+```math
+q=61,\qquad r=640
+```
+
+Sehingga:
+
+```math
+H=\mathrm{D800}_{16}+\mathrm{3D}_{16}=\mathrm{D83D}_{16}
+```
+
+```math
+L=\mathrm{DC00}_{16}+\mathrm{280}_{16}=\mathrm{DE80}_{16}
+```
+
+Dekode kedua unit memakai rumus balik:
+
+```math
+u=\mathrm{10000}_{16}+1024(H-\mathrm{D800}_{16})+(L-\mathrm{DC00}_{16})
+```
+
+D83D DE80 menghasilkan kembali U+1F680.
+
+Jika sebuah unit C0FF berada di dalam BMP, ia direpresentasikan sendiri. Jika unit D83D berdiri sendiri, input UTF-16 tidak sah. Jika DE80 muncul sebelum D83D, pasangan itu juga tidak sah. Kita tidak boleh menganggap kedua unit sebagai dua karakter Unicode skalar.
+
+UTF-32 menggunakan satu unit 32-bit per skalar dengan nilai numerik langsung. U+1F680 menjadi 0001F680. U+D800 atau nilai 00110000 hex tetap tidak sah walaupun masih muat dalam 32 bit.
+
+**Batas kesimpulan.** UTF-32 memiliki panjang tetap per skalar, bukan panjang tetap per simbol yang dipersepsi pembaca. Beberapa skalar dapat membentuk satu unit teks tampak. UTF-16 dan UTF-8 juga memberi ukuran yang berbeda untuk data yang sama. Pilihan representasi sebaiknya bergantung pada kebutuhan antarmuka, memori, dan protokol, bukan klaim mutlak mana yang terbaik.
+
+#### RDI04.05 — Encoding schemes, BOM dan urutan byte
+
+Sampai sekarang kita berbicara tentang unit kode. Berkas dan jaringan biasanya menyimpan rangkaian byte. Unit kode 16-bit dan 32-bit harus diserialisasi menjadi byte.
+
+*Serialization* berarti menulis representasi data sebagai urutan. *Big-endian* (BE) berarti bagian byte paling signifikan dahulu. *Little-endian* (LE) berarti paling tidak signifikan dahulu.
+
+Contoh U+6C34. Unit UTF-16 adalah 6C34 hex. Dengan BE, byte menjadi 6C 34; dengan LE, byte menjadi 34 6C.
+
+Untuk UTF-32, unit yang sama adalah 00006C34.
+
+| Skema | Byte |
+| --- | --- |
+| UTF-16BE | 6C 34 |
+| UTF-16LE | 34 6C |
+| UTF-32BE | 00 00 6C 34 |
+| UTF-32LE | 34 6C 00 00 |
+
+Perhatikan bahwa pergantian endian berlaku pada setiap unit kode, bukan membalik semua byte sepanjang berkas. Untuk pasangan D83D DE80, UTF-16LE menghasilkan 3D D8 80 DE, bukan 80 DE 3D D8.
+
+UTF-8 memiliki unit 8-bit. Maka tidak ada pilihan endian bagi UTF-8. Urutan C3 B1 tidak boleh dibalik menjadi B1 C3.
+
+BOM adalah singkatan dari *byte order mark*, tanda urutan byte. Karakter U+FEFF dapat dipakai sebagai petunjuk di awal stream tergantung skema dan kontrak protokol.
+
+| Skema yang mungkin memakai penanda | Bentuk byte awal |
+| --- | --- |
+| UTF-8 | EF BB BF |
+| UTF-16 BE | FE FF |
+| UTF-16 LE | FF FE |
+| UTF-32 BE | 00 00 FE FF |
+| UTF-32 LE | FF FE 00 00 |
+
+BOM pada UTF-8 tidak menentukan endian. Sebagian protokol melarang penanda tersebut, sebagian menerimanya. Ketika U+FEFF muncul di tengah teks, jangan menganggapnya sebuah penanda pengodean baru. Unicode menggunakan U+2060 untuk fungsi penggabung kata pada teks baru, tetapi data lama mungkin tetap memiliki U+FEFF sebagai isi.
+
+Bedakan tiga keadaan:
+
+1. Skema UTF-16 generik atau UTF-32 generik. Jika menggunakan BOM, ia menentukan urutan. Unicode menetapkan BE sebagai default jika tidak ada BOM dan protokol tingkat atas tidak memberi urutan lain.
+2. Skema eksplisit UTF-16BE, UTF-16LE, UTF-32BE, atau UTF-32LE. Endian sudah ditetapkan oleh nama skema. U+FEFF pada awal data tidak otomatis menjadi BOM menurut definisi skema eksplisit Unicode.
+3. Kontrak aplikasi khusus. Aturannya mungkin menetapkan penanda tidak diizinkan, diperlukan, atau diabaikan sebagai metadata. Baca aturan tersebut.
+
+Deteksi dengan pola byte saja ambigu. FF FE 00 00 dapat dibaca sebagai BOM UTF-32LE atau sebagai BOM UTF-16LE dan unit 0000 berikutnya. Sebuah heuristik bukan bukti tanpa informasi tambahan.
+
+**Epistemologi.** Nilai skalar, bentuk pengodean, dan skema byte memiliki definisi resmi yang berbeda. Untuk membuktikan interpretasi yang benar, kita memerlukan kontrak pengodean dan pemeriksaan struktural. Melihat tampilan layar semata tidak cukup.
+
+#### Latihan bertahap (50 soal)
+
+Coba kerjakan 1–10 untuk klasifikasi, 11–20 untuk ASCII, 21–30 untuk UTF-8, 31–40 untuk UTF-16/32, dan 41–50 untuk skema byte. Tuliskan alasan sebelum memeriksa solusi.
+
+1. Sebutkan beda karakter abstrak dan glif.
+2. Apakah satu glif pasti satu karakter? Beri contoh.
+3. Hitung jumlah titik kode pada dua bidang penuh.
+4. U+D7FF skalar atau bukan?
+5. U+DFFF skalar atau bukan?
+6. Apakah U+E000 skalar?
+7. U+110000 merupakan titik kode Unicode?
+8. Hitung banyaknya titik kode surrogate.
+9. Apakah U+FDD0 dapat dikodekan secara struktural?
+10. Apakah font tanpa glif untuk U+0041 membuktikan UTF rusak?
+11. Berapa kombinasi kode ASCII?
+12. Ubah digit 5 menjadi nilai ASCII hex.
+13. Ubah huruf G menjadi nilai ASCII hex.
+14. Ubah huruf z menjadi nilai ASCII hex.
+15. Tafsirkan byte 48 69 dalam ASCII.
+16. Apakah 80 adalah byte ASCII sah?
+17. Apa perbedaan kontrol LF dan CR?
+18. Apakah 00 berarti selalu akhir semua berkas?
+19. Encode angka bulat 23 sebagai dua digit teks ASCII.
+20. Apakah semua UTF-8 sah merupakan ASCII?
+21. Kodekan U+007F ke UTF-8.
+22. Kodekan U+0080 ke UTF-8.
+23. Kodekan U+07FF ke UTF-8.
+24. Kodekan U+0800 ke UTF-8.
+25. Kodekan U+10000 ke UTF-8.
+26. Kodekan U+10FFFF ke UTF-8.
+27. Decode E2 98 83.
+28. Validasi C0 AF.
+29. Validasi ED BF BF.
+30. Validasi F0 9F 9A.
+31. Kodekan U+0061 sebagai unit UTF-16.
+32. Kodekan U+D7FF sebagai unit UTF-16.
+33. Kodekan U+E000 sebagai unit UTF-16.
+34. Kodekan U+10000 sebagai unit UTF-16.
+35. Kodekan U+10100 sebagai unit UTF-16.
+36. Kodekan U+1F4A1 sebagai unit UTF-16.
+37. Kodekan U+10FFFF sebagai unit UTF-16.
+38. Decode DBFE DC00 sebagai UTF-16.
+39. Validasi DC00 D800.
+40. Apakah 0010FFFF dan 0000D800 sama-sama UTF-32 sah?
+41. Tulis byte UTF-16BE dan UTF-16LE untuk U+0041.
+42. Tulis byte UTF-32BE dan UTF-32LE untuk U+0041.
+43. Tulis byte UTF-16BE dan UTF-16LE untuk U+6C34.
+44. Tulis byte UTF-32BE dan UTF-32LE untuk U+6C34.
+45. Tulis byte UTF-16BE dan UTF-16LE untuk U+1F4A1.
+46. Tulis byte UTF-32BE dan UTF-32LE untuk U+1F4A1.
+47. Tulis byte UTF-16BE dan UTF-16LE untuk U+10000.
+48. Tulis byte UTF-32BE dan UTF-32LE untuk U+10000.
+49. Apa arti BOM EF BB BF untuk urutan byte UTF-8?
+50. Apakah FF FE 00 00 secara tunggal menentukan skema?
+
+#### Evaluasi mandiri (10 soal)
+
+Setiap soal bernilai 4: metode/definisi 2, hasil 1, alasan batas 1. Target 32/40.
+
+1. Jelaskan mengapa 1.114.112 bukan jumlah karakter abstrak Unicode.
+2. Buktikan jumlah skalar Unicode 1.112.064.
+3. Petakan teks K9 ke ASCII dan nyatakan kompatibilitasnya.
+4. Kodekan U+07FE lalu decode kembali.
+5. Identifikasi masalah F4 A0 80 80.
+6. Validasi urutan 61 E0 A0 80 80.
+7. Encode U+10437 ke UTF-16 dan dekode balik.
+8. Buktikan pasangan surrogate tinggi/rendah tidak dapat mewakili dua skalar berbeda.
+9. Dalam UTF-16LE, 3D D8 80 DE adalah apa?
+10. Kontrak menetapkan UTF-32BE tanpa BOM. Apa arti 00 00 FE FF 00 00 00 41?
+
+#### Solusi latihan
+
+1. Karakter adalah identitas teks; glif adalah bentuk visual.
+2. Tidak; ligatur fi dapat menggambar dua karakter sebagai satu glif.
+3. 2 × 65.536 = 131.072.
+4. Skalar; berada tepat sebelum rentang surrogate.
+5. Bukan; nilai terakhir rentang surrogate.
+6. Ya; tepat setelah surrogate, untuk penggunaan privat.
+7. Tidak; maksimum U+10FFFF.
+8. E000 hex − D800 hex = 2.048.
+9. Ya, noncharacter tetapi skalar; kebijakan aplikasi dapat menolaknya.
+10. Tidak; representasi dan rendering berbeda.
+11. 2 pangkat 7 = 128.
+12. 30 + 5 = 35.
+13. 41 + 6 = 47.
+14. 61 + 25 desimal = 7A.
+15. H dan i, membentuk Hi.
+16. Tidak, bit tertingginya satu.
+17. LF adalah line feed (0A); CR carriage return (0D). Keduanya tidak sama.
+18. Tidak; itu karakter kontrol, cara menangani ditetapkan oleh antarmuka.
+19. 32 33, berbeda dari bilangan biner 23.
+20. Tidak; misalnya C2 A2 sah UTF-8, tidak ASCII.
+21. 7F; panjang 1 byte sesuai interval skalar.
+22. C2 80; panjang 2 byte sesuai interval skalar.
+23. DF BF; panjang 2 byte sesuai interval skalar.
+24. E0 A0 80; panjang 3 byte sesuai interval skalar.
+25. F0 90 80 80; panjang 4 byte sesuai interval skalar.
+26. F4 8F BF BF; panjang 4 byte sesuai interval skalar.
+27. Payload 2, 24, 3; 2×4096 + 24×64 + 3 = 9731 = U+2603.
+28. Tolak; C0 bukan pembuka yang sah, bentuk terlalu panjang.
+29. Tolak; ED harus diikuti 80–9F, bukan BF.
+30. Tolak; pembuka empat byte tetapi byte keempat hilang.
+31. 0061. Satu unit BMP.
+32. D7FF. Satu unit BMP.
+33. E000. Satu unit BMP.
+34. D800 DC00. v=0, q=0, r=0.
+35. D800 DD00. v=256, q=0, r=256.
+36. D83D DCA1. v=62625, q=61, r=161.
+37. DBFF DFFF. v=1048575, q=1023, r=1023.
+38. q=1022, r=0; u=65536+1022×1024=1112064=U+10F800.
+39. Tolak; surrogate rendah tidak dapat mendahului surrogate tinggi.
+40. Yang pertama sah; yang kedua surrogate sehingga tidak sah.
+41. BE 00 41; LE 41 00.
+42. BE 00 00 00 41; LE 41 00 00 00.
+43. BE 6C 34; LE 34 6C.
+44. BE 00 00 6C 34; LE 34 6C 00 00.
+45. BE D8 3D DC A1; LE 3D D8 A1 DC.
+46. BE 00 01 F4 A1; LE A1 F4 01 00.
+47. BE D8 00 DC 00; LE 00 D8 00 DC.
+48. BE 00 01 00 00; LE 00 00 01 00.
+49. Tidak ada; UTF-8 tidak memiliki endian. BOM dapat berfungsi sebagai tanda awal sesuai protokol.
+50. Tidak; cocok dengan BOM UTF-32LE maupun BOM UTF-16LE diikuti 0000.
+
+#### Solusi evaluasi
+
+1. Itu jumlah titik kode; termasuk surrogate, noncharacter, wilayah privat dan posisi yang belum ditetapkan.
+2. 17×65536 − 2048 = 1.112.064, karena hanya surrogate yang dikeluarkan dari ruang kode.
+3. 4B 39; karena setiap byte di bawah 80, hasil identik UTF-8.
+4. DF BE: payload 31 dan 62; 31×64+62=2046 = 07FE.
+5. Byte kedua F4 hanya boleh 80–8F; nilai yang dituju melampaui batas.
+6. 61 sah, E0 A0 80 sah, byte 80 terakhir bukan pembuka; seluruh urutan ditolak.
+7. v=0x437=1079, q=1 r=55; D801 DC37. Rumus balik 65536+1024+55=66615=0x10437.
+8. q dan r ditentukan dari kedua unit; v=1024q+r tunggal, maka u juga tunggal.
+9. Unit D83D DE80, pasangan yang menghasilkan U+1F680. Jangan membalik seluruh stream.
+10. Unit FEFF dan 0041; awal FEFF adalah isi menurut skema eksplisit. Kebijakan kontrak tambahan dapat menolak atau menanganinya, bukan mendeteksi endian.
+
+#### Kredit dan batas sumber
+
+- K25, [The Unicode Standard 17.0.0, Bab 2](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-2/), §§2.1–2.7, serta [Bab 3](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/), §§3.4, 3.8–3.10 (terutama D90–D101): model karakter, nilai skalar, representasi dan urutan byte.
+- K26, [RFC 20 (1969), §§2–3](https://www.rfc-editor.org/rfc/rfc20.html): model ASCII 7-bit dan tabel kode.
+- K26, [RFC 3629 (2003), §§1, 3–4, 6](https://www.rfc-editor.org/rfc/rfc3629.html): UTF-8, validasi rentang dan BOM.
+
+Contoh, hitungan, dan soal dikembangkan secara mandiri. Bab ini tidak menguji mesin font, rendering, locale, atau API Unicode tertentu. Normalisasi dan segmentasi dipelajari pada bagian B.
+
+### Bab 4.1 B — Kesetaraan teks, batas grapheme dan representasi data
+
+Dua pesan dapat terlihat sama padahal byte penyusunnya tidak sama. Sebaliknya, dua pesan dengan jumlah byte yang sama dapat berisi jumlah karakter yang berbeda. Bab ini menjelaskan tiga masalah: menyamakan representasi dengan aturan yang jelas, menghitung satuan teks yang sesuai dengan kebutuhan pembaca, dan mengirim data biner melalui saluran bertulisan.
+
+Kita memakai Unicode 17.0 dan RFC 4648 sebagai definisi. Semua contoh titik kode ditulis dengan awalan U+; semua daftar byte ditulis heksadesimal. Huruf pada keluaran Base-N bersifat literal, bukan angka heksadesimal kecuali skema Base16.
+
+#### RDI04.06 — Normalisasi kanonis dan kompatibilitas
+
+*Normalisasi* berasal dari kata norma, yaitu aturan atau bentuk acuan. Dalam Unicode, normalisasi tidak berarti memperbaiki ejaan. Ia mengubah urutan skalar menjadi suatu bentuk standar untuk hubungan kesetaraan tertentu.
+
+Pertimbangkan dua cara merepresentasikan huruf é:
+
+- U+00E9, satu skalar yang sudah memuat aksen.
+- U+0065 U+0301, huruf e diikuti aksen akut penggabung.
+
+Urutan pertama, apabila ditulis sebagai UTF-8, menjadi C3 A9. Urutan kedua menjadi 65 CC 81. Keduanya berbeda secara numerik tetapi setara secara kanonis menurut Unicode.
+
+*Kanonis* berarti mengikuti aturan resmi sebagai acuan. Kesetaraan kanonis menyamakan representasi alternatif dari karakter abstrak yang sama. Kesetaraan kompatibilitas lebih luas: beberapa variasi seperti bentuk ligatur, lebar aksara, atau format angka dapat disamakan walaupun perbedaannya mungkin bermakna pada konteks tertentu.
+
+| Bentuk | Langkah |
+| --- | --- |
+| NFD | Dekomposisi kanonis dan pengurutan kanonis |
+| NFC | NFD, lalu komposisi kanonis |
+| NFKD | Dekomposisi kanonis dan kompatibilitas, lalu pengurutan kanonis |
+| NFKC | NFKD, lalu komposisi kanonis |
+
+N berarti normalization; F berarti form; D adalah decomposition; C adalah composition. K membedakan compatibility dari composition yang sudah memakai C.
+
+Mari kita urai prosesnya. Dekomposisi adalah pemecahan; komposisi adalah penyusunan kembali. Tidak semua huruf beraksen memiliki satu titik kode gabungan. Standar menyediakan pemetaan dekomposisi, termasuk aturan algoritmis untuk suku kata Hangul. Pemecahan dapat berulang sampai tidak ada lagi pemetaan yang relevan.
+
+Setelah pemecahan, tanda aksen yang mempunyai nilai *Canonical Combining Class* (CCC) bukan nol diurutkan. Urutan bersifat stabil, artinya dua aksen dengan nilai kelas sama tidak dipertukarkan tanpa alasan.
+
+Misalnya urutan U+0071 U+0301 U+0323 adalah q, tanda akut, dan titik bawah. CCC dari tanda akut adalah 230; dari titik bawah adalah 220. Dalam urutan kanonis:
+
+```math
+220<230
+```
+
+Maka urutan yang berdekatan ini menjadi U+0071 U+0323 U+0301. Kita tidak memindahkan tanda ke seberang starter (nilai CCC nol). Nilai CCC bukan ukuran tinggi visual aksen dan bukan urutan numerik titik kode.
+
+Pada NFC dan NFKC, beberapa pasangan yang sah disatukan kembali. Komposisi memperhatikan aturan blocking (penghalang komposisi) dan daftar pengecualian. Dua tanda yang telah terurut tidak otomatis mempunyai karakter gabungan. NFKC juga tidak melakukan komposisi menjadi ligatur kompatibilitas.
+
+| Input | NFC / NFD | NFKC / NFKD |
+| --- | --- | --- |
+| U+FB01 (ligatur fi) | U+FB01 untuk keduanya | U+0066 U+0069 untuk keduanya |
+| U+2460 (angka satu dalam lingkaran) | U+2460 untuk keduanya | U+0031 untuk keduanya |
+| U+00E9 | 00E9 / 0065 0301 | 00E9 / 0065 0301 |
+| U+00A0 (spasi tanpa putus) | U+00A0 untuk keduanya | U+0020 untuk keduanya |
+| U+AC00 (suku kata Hangul) | AC00 / 1100 1161 | AC00 / 1100 1161 |
+
+Karena bentuk normal ditentukan oleh aturan, melakukan normalisasi yang sama dua kali tidak mengubah hasil kedua. Untuk fungsi normalisasi N:
+
+```math
+N(N(s))=N(s)
+```
+
+Sifat ini disebut idempotensi. Ia tidak membuktikan bahwa normalisasi dapat dibalik. Bahkan untuk NFC, dua urutan é berbeda tadi akan menjadi satu hasil. Jika kita membutuhkan byte awal untuk audit atau tanda tangan, simpan byte awal secara terpisah.
+
+**Kontra contoh penting.** NFC bukan penghapus aksen: é tetap memiliki aksen. NFKC bukan konversi semua teks ke ASCII: banyak karakter di luar ASCII tetap. NFKC tidak menjamin dua nama yang tampak mirip akan sama. Huruf Latin A dan huruf Kiril А merupakan karakter berlainan; kemiripan tampilan saja bukan kesetaraan yang didefinisikan normalisasi.
+
+**Penggabungan.** Misalkan string pertama adalah U+0065 dan string kedua adalah U+0301. Masing-masing sudah NFC. Jika digabung, urutannya dapat digabung lagi menjadi U+00E9. Maka penggabungan dua teks NFC belum tentu NFC; jika kontrak mensyaratkan NFC, periksa atau normalkan hasil gabungan.
+
+**Landasan pengetahuan.** Kita dapat memutuskan kesetaraan kanonis dengan menormalisasi kedua urutan pada bentuk kanonis yang sama, lalu membandingkannya. Tetapi pilihan kesetaraan adalah keputusan desain aplikasi. Jangan membuang perbedaan yang belum diketahui dampaknya.
+
+#### RDI04.07 — Grapheme cluster dan batas panjang teks
+
+*Grapheme* berasal dari akar kata Yunani yang berhubungan dengan tulisan. *Cluster* adalah kelompok. Dalam segmentasi Unicode, extended grapheme cluster adalah unit yang memperkirakan satu karakter sebagaimana dipersepsi pembaca. Ia bukan glif font, bukan kata, dan bukan selalu satu skalar.
+
+Sebuah editor yang menghapus satu byte setiap kali tombol Backspace ditekan dapat memotong UTF-8. Editor yang menghapus satu skalar setiap kali juga masih dapat memisahkan aksen dari huruf atau bagian dari emoji gabungan.
+
+Mari hitung teks secara berlapis.
+
+| Urutan skalar | UTF-8 (byte) | UTF-16 (unit) | Skalar | Extended grapheme cluster default |
+| --- | --- | --- | --- | --- |
+| U+0042 | 1 | 1 | 1 | 1 |
+| U+0065 U+0301 | 3 | 2 | 2 | 1 |
+| U+00E9 | 2 | 1 | 1 | 1 |
+| U+1F469 U+200D U+1F4BB | 11 | 5 | 3 | 1 |
+| U+1F1EE U+1F1E9 | 8 | 4 | 2 | 1 |
+| U+000D U+000A | 2 | 2 | 2 | 1 |
+
+Contoh baris keempat melibatkan perempuan, zero width joiner (ZWJ, penggabung tanpa lebar), dan laptop. Ukuran UTF-8 diperoleh dari 4 + 3 + 4 byte. Ukuran UTF-16 diperoleh dari 2 + 1 + 2 unit. UAX #29 mendefinisikan satu cluster untuk urutan ini dengan aturan emoji ZWJ, tetapi tidak menjanjikan bagaimana semua font menggambarnya.
+
+Cara mencari batas default menggunakan properti setiap skalar dan prioritas aturan. Berikut penjelasan kelompok aturan pada Unicode 17.0 UAX #29 §3.1.1:
+
+- GB1 dan GB2: batas di awal dan akhir teks nonkosong.
+- GB3: CR diikuti LF tidak terpisah. GB4–5: selain pasangan itu, kontrol memiliki batas sebelum dan sesudah.
+- GB6–8: kombinasi kelas Hangul L, V, T, LV dan LVT tertentu tetap dalam cluster.
+- GB9: tidak membelah sebelum Extend atau ZWJ. GB9a–b: pada extended cluster, tidak membelah sebelum SpacingMark atau setelah Prepend, selama aturan prioritas lebih awal tidak menetapkan batas.
+- GB9c: beberapa pola konsonan dan linker dalam tulisan Indic tetap satu kelompok jika properti dan konteks memenuhi aturan.
+- GB11: pola pictographic yang diikuti nol atau lebih Extend, ZWJ dan pictographic berikutnya tidak dibelah tepat setelah ZWJ.
+- GB12–13: regional indicator (RI) dipasangkan dari awal rangkaian; batas dicegah apabila jumlah RI berurutan tepat sebelumnya ganjil.
+- GB999: jika semua aturan sebelumnya tidak berlaku, buat batas.
+
+Untuk tiga RI berurutan, aturan pasangan memberi satu cluster dari dua RI pertama dan satu cluster dari RI terakhir. Untuk empat, terbentuk dua pasangan. Ini adalah keputusan berdasarkan konteks, bukan pemeriksaan dua skalar secara independen.
+
+**Contoh batas panjang.** U+0065 U+0301 U+0042 U+1F680 menghasilkan tiga cluster: e dengan aksen, B, dan roket. UTF-8 memerlukan 3 + 1 + 4 = 8 byte. Jika buffer hanya dapat memuat 7 byte, memotong pada byte ketujuh menghancurkan skalar terakhir. Jika batas pengguna adalah dua cluster, simpan bagian e beraksen serta B, sebanyak empat byte.
+
+Tidak ada satu definisi panjang universal. Jika memesan memori, hitung byte. Jika memilih skalar, hitung nilai skalar. Jika mendesain batas masukan yang dimaksudkan mendekati karakter pengguna, gunakan segmentasi cluster dan dokumentasikan versi/aturan. Ukuran visual dalam piksel memerlukan mesin penata teks dan font.
+
+**Epistemologi.** Segmen default bukan definisi mutlak semua bahasa; UAX #29 memberi cara menyesuaikan aturan dengan kebutuhan bahasa atau aplikasi. Untuk mengklaim segmentasi benar, perlu menyatakan versi Unicode, varian extended atau legacy, dan penyesuaian yang digunakan. Bab ini hanya memeriksa contoh berdasarkan aturan default extended.
+
+#### RDI04.08 — Base16, Base32 dan Base64 encoding data
+
+Sering kali kita perlu mengirim data biner tanpa bergantung pada apakah byte itu adalah teks UTF-8. Misalnya byte FF tidak dapat berdiri sendiri dalam UTF-8, tetapi kita bisa menulis dua karakter ASCII F F untuk merepresentasikan data tersebut.
+
+Base-N berarti skema representasi dengan N pilihan simbol data. Di sini simbol dihasilkan dari bit masukan, bukan dari tafsir angka bulat tunggal. Nol di awal suatu stream tetap dihitung.
+
+Base16 menggunakan 4 bit per simbol. Kita pecah byte D3:
+
+```math
+\mathrm{D3}_{16}=13\cdot16+3=211
+```
+
+Simbol pertama D mewakili 13, simbol kedua 3 mewakili 3. Base16 memerlukan tepat dua karakter per byte, termasuk nol awal. Base16 menurut RFC 4648 tidak membedakan kapital dan nonkapital dalam penafsiran hex; bentuk acuan yang digunakan tabel RFC adalah kapital.
+
+Base32 memakai 5 bit per simbol. Alfabet standar berisi A sampai Z (indeks 0–25) dan 2 sampai 7 (indeks 26–31). Untuk satu byte A6, bitnya 10100110. Kelompok lima bit pertama 10100 (20, U); kelompok sisa 110 ditambah dua nol menjadi 11000 (24, Y). Karena Base32 mengisi keluaran menjadi blok delapan karakter, enam tanda sama dengan ditambahkan: UY======.
+
+Base64 memakai enam bit per simbol. Alfabetnya A sampai Z pada indeks 0–25, a sampai z pada 26–51, digit 0 sampai 9 pada 52–61, ditambah + dan / pada indeks 62–63.
+
+Contoh data byte 12 34 56. Ubah ke bilangan 24-bit:
+
+```math
+00010010\quad00110100\quad01010110
+```
+
+Pisahkan kembali per enam bit:
+
+```math
+000100\quad100011\quad010001\quad010110
+```
+
+Nilai setiap kelompok adalah 4, 35, 17, 22; keluaran EjRW. Dekode dengan mengganti simbol menjadi indeks, menggabungkan bit, dan memisah kembali per delapan bit.
+
+Bagaimana menentukan ukuran?
+
+Jika jumlah input n byte, Base16 menghasilkan:
+
+```math
+L_{16}=2n
+```
+
+Karena satu blok Base64 memuat tiga byte dan menghasilkan empat simbol termasuk padding, panjang keluaran Base64 berpadded:
+
+```math
+L_{64}=4\left\lceil\frac{n}{3}\right\rceil
+```
+
+Base32 memuat lima byte per delapan simbol:
+
+```math
+L_{32}=8\left\lceil\frac{n}{5}\right\rceil
+```
+
+Contoh n = 17, panjang masing-masing 34, 24 dan 32 karakter. Base64 tidak mengompresi: untuk data panjang, pembesaran mendekati 4/3. Jika data perlu dikompresi, gunakan skema yang terpisah sebelum representasi Base-N sesuai kebutuhan.
+
+Base32hex adalah varian berbeda yang memakai indeks 0–9 sebagai digit 0–9 dan indeks 10–31 sebagai A–V. Contoh 00 dalam basis standar Base32 menghasilkan AA======; varian Base32hex menghasilkan 00======. Jangan menebak varian dari panjang.
+
+#### RDI04.09 — Padding, validasi, canonical dan base64url
+
+*Padding* berarti isian untuk memenuhi bentuk suatu blok. Bedakan bit tambahan bernilai nol pada kelompok terakhir dan simbol padding = dalam teks. Tanda = bukan simbol bernilai numerik 64 dalam Base64.
+
+Untuk dua byte 12 34, bit awal adalah 16 bit. Pisah menjadi 6, 6, dan 4 bit, lalu tambahkan dua nol pada kelompok terakhir. Hasilnya indeks 4, 35, 16, atau EjQ=. Blok keempat adalah tanda padding.
+
+| Sisa byte setelah blok Base64 penuh | Simbol data di blok akhir | Padding |
+| --- | --- | --- |
+| 0 | Tidak ada blok parsial | 0 |
+| 1 | 2 | 2 |
+| 2 | 3 | 1 |
+
+| Sisa byte setelah blok Base32 penuh | Simbol data di blok akhir | Padding |
+| --- | --- | --- |
+| 0 | Tidak ada blok parsial | 0 |
+| 1 | 2 | 6 |
+| 2 | 4 | 4 |
+| 3 | 5 | 3 |
+| 4 | 7 | 1 |
+
+Panjang dasar keluaran tanpa padding untuk k bit per simbol adalah pembulatan ke atas jumlah bit data dibagi k:
+
+```math
+m=\left\lceil\frac{8n}{k}\right\rceil
+```
+
+Untuk Base64 dengan satu byte FF, hasilnya /w==. Huruf w memiliki indeks 48 (110000). Empat bit bawah tidak membawa data, sehingga harus nol pada pengode yang sesuai RFC. Teks /x== membawa bit padding tidak nol. Dekoder longgar yang membuangnya dapat memperoleh byte FF yang sama; hasil itu bukan pengodean kanonis.
+
+*Canonical encoding* berarti representasi acuan unik untuk data tertentu pada profil yang ditetapkan. Jika beberapa teks berbeda diterima sebagai byte identik, sistem yang membandingkan teks mentah dapat memberi hasil berbeda dari sistem yang membandingkan byte.
+
+RFC 4648 pada umumnya mewajibkan pad, melarang penambahan baris, dan mengharuskan dekoder menolak karakter di luar alfabet, kecuali spesifikasi yang menggunakan RFC menentukan lain. Dekoder dapat menolak bit pad bukan nol; profil yang memerlukan bentuk kanonis dapat mewajibkan penolakan tersebut.
+
+Algoritma audit dekoder ketat:
+
+1. Pilih alfabet dan aturan pad secara eksplisit.
+2. Tolak simbol di luar alfabet yang diizinkan.
+3. Dalam profil padded, periksa panjang blok penuh dan posisi tanda sama dengan.
+4. Periksa bahwa kelompok terakhir berisi jumlah bit data yang mungkin berasal dari byte utuh.
+5. Bila profil menuntut kanonis, pastikan bit sisa semua nol.
+6. Setelah berhasil, kembalikan hanya byte data. Jangan menganggapnya otomatis teks.
+
+Base64url mengganti + dengan - dan / dengan _. Semua indeks lainnya sama. Data FB FF dalam Base64 biasa menjadi +/8=; dalam Base64url menjadi -_8=. Apabila protokol khusus mengizinkan tanpa padding, bentuknya -_8. Base64url tidak secara universal berarti tanpa padding.
+
+**Kontra contoh.** Teks A (satu simbol data Base64) tidak dapat menjadi satu atau lebih byte utuh; 6 bit tidak cukup bahkan untuk satu byte. Teks AA== adalah pengodean byte nol, bukan string kosong. Tanda pad di tengah seperti A=A= bukan keluaran kanonis dari data byte.
+
+Tidak ada kerahasiaan hanya dengan Base64. Penerima yang tahu algoritma dapat membaliknya. Pengodean bukan enkripsi dan bukan autentikasi.
+
+#### RDI04.10 — Roundtrip, kegagalan decoding dan desain kontrak teks
+
+Kata *roundtrip* mengacu pada perjalanan pergi-pulang. Jika suatu encoding E memetakan data sah ke suatu representasi dan D merupakan dekoder balik, kita mengharapkan:
+
+```math
+D(E(x))=x
+```
+
+Dalam UTF yang sah, x adalah urutan skalar; dalam Base-N, x adalah daftar byte. Perhatikan bahwa kedua domain berbeda. Jika kita memulai dengan x berupa teks, lakukan UTF-8 terlebih dahulu sebelum Base64.
+
+Misalkan x = U+0041 U+00E9. Langkah pergi:
+
+1. UTF-8 memberi byte 41 C3 A9.
+2. Base64 memberi QcOp.
+
+Langkah pulang:
+
+1. Dekode QcOp menjadi 41 C3 A9.
+2. Dekode UTF-8 ketat menjadi U+0041 U+00E9.
+
+Untuk Unicode, hasil mungkin tidak identik dengan bentuk teks awal apabila di tengah perjalanan dilakukan normalisasi. Jika x awalnya U+0041 U+0065 U+0301, menerapkan NFC di antara langkah-langkah akan mengubah urutan skalar.
+
+Membedakan persamaan byte dan persamaan kanonis adalah bagian dari rancangan kontrak.
+
+Input byte dapat gagal didekode walaupun Base64 sah. Pengodean Base64 /w== mengembalikan FF; tidak boleh diterima sebagai teks UTF-8 sah. Sebaliknya, UTF-8 C3 A9 sah tetapi tidak berarti byte C3 dan A9 secara terpisah adalah karakter Latin.
+
+Saat dekoder menjumpai data tidak sah, pilihan kebijakan umum adalah gagal secara eksplisit atau memulihkan dengan karakter pengganti U+FFFD (replacement character). Pemulihan tidak boleh mengartikan urutan tidak sah sebagai skalar yang seolah-olah ditujunya. Implementasi harus mempertahankan tetangga yang sah sesuai aturan pengodean. U+FFFD juga dapat merupakan isi sah semula, sehingga teks hasil pemulihan tidak cukup untuk mengetahui byte awal.
+
+Contoh: byte C2 41 memulai urutan dua byte tetapi diikuti pembuka ASCII, bukan byte lanjutan. Kebijakan gagal melaporkan data rusak. Kebijakan penggantian sesuai batas minimal dapat mengganti byte C2, kemudian membaca 41 sebagai A. Jangan menghapus A karena juga merupakan byte sah setelah kesalahan.
+
+Perhatikan juga streaming. Jika pembacaan jaringan pertama hanya memberi C3, pembacaan kedua memberi A9, data akhir sah. Jangan menandai urutan terpotong sebelum benar-benar diketahui stream berakhir. Dekoder streaming harus menyimpan state parsial, lalu menuntaskan atau melaporkan kesalahan.
+
+**Contoh kontrak aplikasi.** Untuk sebuah pesan nama yang dikirim sebagai Base64url:
+
+- Data dasar: _teks_ UTF-8, tanpa BOM; kebijakan eksplisit ini menolak BOM awal.
+- Pengiriman: Base64url tanpa pad, alfabet hanya standar, bit pad sisa harus nol.
+- Dekode Base64url terlebih dahulu; kemudian validasi UTF-8 tanpa penggantian.
+- Normalisasi NFC untuk kunci pencarian, setelah itu tentukan batas panjang kunci. Simpan bentuk asli jika harus menampilkan atau mengaudit.
+- Untuk batas penyimpanan, hitung byte; untuk batas antarmuka, hitung extended grapheme clusters Unicode 17.0. Jika persyaratan bisnis perlu keduanya, periksa keduanya.
+- Jika salah satu tahap gagal, jangan menjadikan pesan sebagai objek valid dan jangan menerima sebagian sebagai satu pesan seolah utuh.
+
+Kontrak ini merupakan contoh pilihan, bukan persyaratan universal. Bila data berupa gambar atau arsip, langkah validasi UTF-8 tidak relevan. Bila yang dibandingkan adalah tanda tangan atas byte asli, jangan normalkan dahulu kecuali algoritma tanda tangan dan kontrak mengatur transformasi tersebut.
+
+**Landasan pengetahuan.** Klaim lossless hanya berarti terhadap domain dan fungsi yang ditentukan. Sebuah transformasi yang menyatukan dua input berbeda tidak mempunyai invers tunggal untuk seluruh domain tersebut. Tes roundtrip perlu mencakup nilai normal, data kosong, batas ukuran, input tidak sah, dan pengodean alternatif yang tidak kanonis.
+
+#### Latihan bertahap (50 soal)
+
+Soal 1–10 membahas normalisasi, 11–20 segmentasi, 21–30 Base-N, 31–40 validasi, dan 41–50 kontrak. Kerjakan tanpa melihat kunci terlebih dahulu.
+
+1. NFC atas U+0065 U+0301 menghasilkan apa?
+2. NFD atas U+00E9 menghasilkan apa?
+3. NFC atas U+2460 menjadi apa?
+4. NFKC atas U+2460 menjadi apa?
+5. NFKD atas U+FB01 menjadi apa?
+6. Apakah NFC menghilangkan aksen pada é?
+7. Urutkan U+0071 U+0301 U+0323 secara kanonis.
+8. Apa hasil NFD U+AC00?
+9. Apakah dua string yang masing-masing NFC selalu menghasilkan string NFC jika digabung?
+10. Buktikan normalisasi tidak punya invers tunggal.
+11. Hitung skalar dan cluster untuk U+0065 U+0301.
+12. Hitung ukuran UTF-8 U+0065 U+0301 U+0043.
+13. Hitung unit UTF-16 U+1F469 U+200D U+1F4BB.
+14. Hitung skalar dan cluster U+1F1EE U+1F1E9.
+15. Hitung cluster untuk lima regional indicators berurutan.
+16. Hitung cluster CR LF CR LF.
+17. Hitung cluster U+0065 U+0301 U+0043 U+0044.
+18. Mengapa buffer 2 byte tidak dapat menyimpan U+0065 U+0301 utuh dalam UTF-8?
+19. U+1100 U+1161 bersifat terpisah atau satu cluster default?
+20. Apakah jumlah cluster menyatakan lebar layar dalam piksel?
+21. Kodekan byte 00 E9 sebagai Base16.
+22. Kodekan byte 9A FF sebagai Base16.
+23. Kodekan byte 33 sebagai Base32.
+24. Kodekan byte 12 34 sebagai Base32.
+25. Kodekan byte DE AD BE EF 01 sebagai Base32.
+26. Kodekan byte 87 sebagai Base64.
+27. Kodekan byte 12 34 sebagai Base64.
+28. Kodekan byte 12 34 56 sebagai Base64.
+29. Berapa panjang Base16/Base32/Base64 berpadded untuk 11 byte?
+30. Dekode Base64 QkM=.
+31. Berapa padding Base64 untuk n=10?
+32. Berapa padding Base64 untuk n=11?
+33. Berapa padding Base64 untuk n=12?
+34. Berapa padding Base32 untuk n=12?
+35. Berapa padding Base32 untuk n=13?
+36. Validasi Base64 ketat: AA==.
+37. Validasi Base64 kanonis: AB==.
+38. Validasi Base64 padded A===
+39. Konversi +/8= ke Base64url padded.
+40. Apakah Base64url selalu tanpa pad?
+41. Apa hasil decode UTF-8 ketat pada byte C3 A9?
+42. Apa hasil decode Base64 /w== kemudian validasi UTF-8?
+43. Mengapa C3 pada chunk pertama tidak langsung ditolak?
+44. Decode C3 A9 menjadi skalar lalu NFD; apakah byte hasil encode ulang identik?
+45. Apa kebijakan penggantian pada C2 42 yang mempertahankan byte B?
+46. Apakah U+FFFD pasti menandakan data rusak?
+47. Tulis dua syarat kontrak teks yang memakai Base64url.
+48. Apakah NFC wajib untuk menandatangani byte asli?
+49. Jika batas 5 byte dan teks terdiri dari satu ASCII lalu emoji 4 byte, apakah cukup?
+50. Apa hasil Base64 dari data kosong, dan bedanya dari AA==?
+
+#### Evaluasi mandiri (10 soal)
+
+Masing-masing 4 poin: penetapan aturan 1, langkah 2, hasil 1. Target lulus 32/40.
+
+1. Bandingkan NFC dan NFKC dari urutan U+2460 U+00E9.
+2. Jelaskan kapan canonical equivalence tidak cukup untuk menyamakan gaya tipografi.
+3. Hitung jumlah byte UTF-8, unit UTF-16, skalar dan cluster dari U+0065 U+0301 U+1F680 U+0041.
+4. Tiga RI dan CRLF berada berurutan; hitung cluster menurut aturan default.
+5. Kodekan 00 01 02 sebagai Base64.
+6. Kodekan byte F0 sebagai Base32 dan Base16.
+7. Buktikan mengapa Base64 tanpa padding untuk 2 byte memiliki tepat tiga simbol data.
+8. Tolak atau terima sebagai Base64 kanonis: /w==, /x==, //8=.
+9. Bangun pipeline pulang-pergi Base64 dan UTF-8 untuk U+0042 dengan aksen akut U+0301.
+10. Kontrak menerima teks UTF-8 valid tanpa BOM, Base64 berpadded kanonis, batas 2 byte. Tentukan hasil untuk /w== dan w6k=.
+
+#### Solusi latihan
+
+1. U+00E9, komposisi kanonis.
+2. U+0065 U+0301.
+3. U+2460; bukan dekomposisi kanonis.
+4. U+0031, karena dekomposisi kompatibilitas.
+5. U+0066 U+0069 (fi).
+6. Tidak, komposisi kanonis mempertahankan aksen.
+7. U+0071 U+0323 U+0301, CCC 220 lebih dahulu dari 230.
+8. U+1100 U+1161, dekomposisi algoritmis Hangul.
+9. Tidak; e dan aksen akut terpisah dapat berkomposisi setelah penggabungan.
+10. NFC menyamakan U+00E9 dan U+0065 U+0301. Kedua input berbeda menghasilkan keluaran sama.
+11. Dua skalar, satu cluster default.
+12. 1+2+1=4 byte.
+13. 2+1+2=5 unit.
+14. Dua skalar, satu cluster regional indicator.
+15. Tiga cluster: dua pasangan dan satu sisa.
+16. Dua cluster, satu per pasangan CRLF.
+17. Tiga cluster: e beraksen, C, D.
+18. Gabungan memerlukan 3 byte.
+19. Satu; kombinasi kelas Hangul L diikuti V.
+20. Tidak; lebar memerlukan font dan penata teks.
+21. 00E9; kelompok bit berukuran 4, dengan nol di akhir jika diperlukan.
+22. 9AFF; kelompok bit berukuran 4, dengan nol di akhir jika diperlukan.
+23. GM======; kelompok bit berukuran 5, dengan nol di akhir jika diperlukan.
+24. CI2A====; kelompok bit berukuran 5, dengan nol di akhir jika diperlukan.
+25. 32W353YB; kelompok bit berukuran 5, dengan nol di akhir jika diperlukan.
+26. hw==; kelompok bit berukuran 6, dengan nol di akhir jika diperlukan.
+27. EjQ=; kelompok bit berukuran 6, dengan nol di akhir jika diperlukan.
+28. EjRW; kelompok bit berukuran 6, dengan nol di akhir jika diperlukan.
+29. 22/24/16 karakter, karena 2×11, 8×ceil(11/5), 4×ceil(11/3).
+30. 42 43; indeks Q=16, k=36, M=12, gabungkan payload 16 bit.
+31. 2, karena sisa 1 byte.
+32. 1, karena sisa 2 byte.
+33. 0, karena blok utuh.
+34. 4, sisa 2 byte.
+35. 3, sisa 3 byte.
+36. Sah dan kanonis; satu byte 00.
+37. Tolak; B=1, empat bit sisa terakhir seharusnya nol.
+38. Tolak; satu simbol data tidak bisa menghasilkan satu byte.
+39. -_8=.
+40. Tidak, aturan protokol menentukan pad.
+41. U+00E9.
+42. FF; gagal UTF-8.
+43. Mungkin byte lanjutan datang pada chunk berikutnya; tunggu akhir stream atau karakter lanjutan.
+44. Tidak; NFD menjadi 65 CC 81.
+45. Ganti C2 dengan U+FFFD, lalu baca 42 sebagai B.
+46. Tidak; dapat merupakan skalar asli yang sah.
+47. Nyatakan apakah padding diizinkan dan bentuk UTF-8 harus divalidasi; nyatakan syarat normalisasi bila relevan.
+48. Tidak; jika diubah, tanda tangan dapat berbeda. Ikuti kontrak.
+49. Ya tepat 5 byte; tetap periksa unit sesuai kontrak.
+50. Data kosong menghasilkan teks kosong; AA== satu byte nol.
+
+#### Solusi evaluasi
+
+1. NFC mempertahankan 2460 00E9; NFKC memberikan 0031 00E9. Kompatibilitas menghapus bentuk lingkaran, tidak menghilangkan aksen.
+2. Misal U+FB01 dan fi berbeda secara kanonis tetapi setara kompatibilitas; NFC tidak menyamakan keduanya.
+3. UTF-8 3+4+1=8 byte; UTF-16 2+2+1=5 unit; empat skalar; tiga cluster.
+4. RI menghasilkan dua cluster; CRLF satu, total tiga.
+5. AAEC; indeks 0,0,4,2.
+6. 6A====== dan F0. Bit 11110 (30='6') lalu 00000 (A).
+7. ceil(16/6)=3. Dua bit terakhir pada simbol ketiga tidak membawa data dan harus nol pada encoder.
+8. /w== sah FF; /x== tidak kanonis; //8= sah FF FF.
+9. UTF-8 42 CC 81; Base64 QsyB; decode kembali 42 CC 81 dan U+0042 U+0301. Tidak perlu perubahan normalisasi.
+10. /w== gagal karena FF bukan UTF-8; w6k= sah C3 A9 (U+00E9), tepat dua byte; tanpa BOM.
+
+#### Kredit dan batas sumber
+
+- K25, [Unicode 17.0 Bab 3, §3.11](https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-3/) dan [UAX #15 rev. 57](https://www.unicode.org/reports/tr15/tr15-57.html), §§1.1–1.4: kesetaraan, dekomposisi, komposisi, pengurutan, dan penggabungan.
+- K25, [UAX #29 rev. 47](https://www.unicode.org/reports/tr29/tr29-47.html), §§1, 3 dan 3.1.1: batas default extended grapheme, aturan dan batas penggunaan.
+- K20, [RFC 4648 (2006), §§3–8](https://www.rfc-editor.org/rfc/rfc4648.html): representasi Base-N, alfabet, padding, kanonis, Base64url dan Base32hex.
+- K26, [RFC 3629 §§3–4, 6](https://www.rfc-editor.org/rfc/rfc3629.html): batas UTF-8; K25 Unicode 17.0 Bab 3 §§3.9–3.11 untuk syarat interpretasi urutan yang tidak sah.
+
+Contoh, rancangan soal, kontrak dan perhitungan dibuat secara mandiri. Pemeriksaan contoh berdasarkan skalar, ukuran unit, algoritma bit dan aturan segmentasi; tidak mengklaim conformance penuh mesin Unicode/locale/font. Implementasi pustaka lengkap, pengujian resmi Unicode dan penyesuaian bahasa berada di luar bab ini.
+
+### Bab 5.1 A — Operasi bit, aljabar Boolean, dan kode Gray
+
+Di Principles of Computation kita memakai bit untuk mewakili kebenaran logis dan simbol. Di domain ini kita akan memberikan makna yang lebih operasional: bit-bit dalam satu kata berlebar tetap dapat dipilih, diperiksa, diubah, dan dijadikan representasi objek.
+
+Fokusnya adalah matematika representasi dan pembuktian. Kita belum mendesain transistor, mengukur latensi instruksi, atau menulis implementasi bahasa C. Ketiga tujuan tersebut memerlukan konsep dan aturan tambahan.
+
+**Prasyarat:** bilangan biner, komplemen dua, himpunan, logika proposisi, fungsi, dan kombinatorika. Dasar tabel kebenaran dari PCO tidak dihitung ulang sebagai kompetensi; di sini tabel dipakai untuk sintesis representasi dan operasi yang baru.
+
+#### RDI05.01 — Operasi bitwise, mask dan ekstraksi field
+
+##### Kata bit dan lebar tetap
+
+Kata bit (*bit word*) adalah tuple bit yang memiliki panjang tertentu. Dalam bab ini kita gunakan indeks 0 untuk bit paling kanan, yaitu bit dengan bobot $2^0$. Untuk lebar w≥1,
+
+```math
+x=(x_{w-1}\ldots x_1x_0),\qquad x_i\in\{0,1\}.
+```
+
+Jika diinterpretasikan sebagai bilangan unsigned, nilainya
+
+```math
+\operatorname{val}_u(x)=\sum_{i=0}^{w-1}x_i2^i.
+```
+
+Kata 1010 pada lebar empat memiliki nilai unsigned 10. Jika diinterpretasikan sebagai komplemen dua, nilainya −6. Pola bit sama, tetapi interpretasi berbeda.
+
+Lebar adalah bagian dari tipe representasi. Kata empat bit 0011 dan kata delapan bit 00000011 mempunyai nilai unsigned sama, tetapi operasi komplemen bitnya berbeda karena jumlah posisi yang dibalik berlainan.
+
+Kita gunakan notasi matematika $\operatorname{AND},\operatorname{OR},\operatorname{XOR},\operatorname{NOT}$ atau simbol $\land,\lor,\oplus,\neg$. Untuk kata, operator bekerja pada posisi sejajar.
+
+##### Empat operasi dasar
+
+Bitwise berarti operasi *bit per bit*. Jika dua kata x,y memiliki lebar sama w:
+
+| Operator | Definisi pada indeks i |
+|---|---|
+| AND | 1 jika $x_i=y_i=1$ |
+| OR (inklusif) | 1 jika minimal salah satu bernilai 1 |
+| XOR (eksklusif) | 1 jika tepat satu bernilai 1 |
+| NOT | mengganti setiap bit x dengan kebalikannya |
+
+Pada bilangan Boolean tunggal XOR sama dengan penjumlahan modulo 2. Tetapi XOR kata tidak sama dengan penjumlahan bilangan kata modulo $2^w$, karena penjumlahan bilangan mempunyai mekanisme carry.
+
+Contoh kata empat bit:
+
+| Operasi | Hasil |
+|---|---|
+| 1010 AND 1100 | 1000 |
+| 1010 OR 1100 | 1110 |
+| 1010 XOR 1100 | 0110 |
+| NOT 1010 | 0101 |
+
+Cek dengan interpretasi unsigned: $10+12=22$, bila disimpan dalam empat bit menjadi 6. Kebetulan XOR juga 6 pada pasangan ini. Itu bukan identitas umum. Misalnya $3+1=4$, tetapi $0011\oplus0001=0010$ (nilai 2).
+
+Komplemen lebar tetap dapat dituliskan sebagai $M_w-x$, dengan $M_w=2^w-1$, karena
+
+```math
+\sum_i(1-x_i)2^i
+=\sum_i2^i-\sum_i x_i2^i
+=(2^w-1)-x
+```
+
+untuk interpretasi unsigned. Dengan lebar delapan, NOT 00000011 adalah 11111100, nilai 252. Pada lebar empat, NOT 0011 adalah 1100, nilai 12.
+
+Membandingkan dua kata (menghasilkan satu nilai kebenaran) tidak identik dengan membandingkan setiap bit sebagai mask. Contoh, $x=y$ secara keseluruhan benar atau salah, sedangkan NOT(x XOR y) mengembalikan pola 1 tepat pada posisi bit yang sama.
+
+##### Pergeseran (shift)
+
+Pergeseran logis ke kiri sebanyak s posisi, untuk 0≤s<w, memindahkan bit ke indeks lebih tinggi, membuang bit yang keluar dari lebar, mengisi sisi kanan dengan 0. Nilai unsigned hasil
+
+```math
+\operatorname{shl}_w(x,s)=(2^s x)\bmod2^w.
+```
+
+Pergeseran logis ke kanan membuang s bit rendah dan mengisi bagian tinggi dengan 0:
+
+```math
+\operatorname{shr}_w(x,s)=\left\lfloor\frac{x}{2^s}\right\rfloor.
+```
+
+Pada model matematika, kita dapat memperluas definisi pergeseran logis bagi s≥w dengan hasil semua nol. Implementasi ISA dan bahasa pemrograman dapat memilih aturan berbeda. Kita sengaja membedakan model dan implementasi.
+
+Contoh x=10110110 (lebar 8, nilai unsigned 182):
+
+- Bergeser kiri 2: 11011000, nilai 216, karena 728 modulo 256 adalah 216.
+- Bergeser kanan logis 2: 00101101, nilai 45.
+- Bergeser kanan aritmetis 2: 11101101, nilai komplemen dua −19.
+
+Pergeseran aritmetis ke kanan menyalin bit tanda ke posisi tinggi yang baru. Untuk komplemen dua dan pergeseran 0≤s<w, nilai hasilnya $\lfloor x_s/2^s\rfloor$, dengan $x_s$ nilai bertanda semula. Contoh 182 sebagai signed 8-bit adalah −74. Pembagian −74/4=−18,5; floor adalah −19. Ini tidak sama dengan pembulatan ke nol −18.
+
+Pergeseran bukan rotasi. Rotasi melingkar memindahkan bit yang keluar kembali ke sisi lain. Rotasi kiri s pada w bit (ambil s modulo w) untuk 0<s<w bisa dibangun dari pergeseran kiri dan kanan:
+
+```math
+\operatorname{rol}_w(x,s)=
+\operatorname{shl}_w(x,s)\lor
+\operatorname{shr}_w(x,w-s).
+```
+
+Dua bagian menempati posisi terpisah. Untuk s=0 hasil langsung x agar tidak perlu menggeser sebanyak w pada implementasi yang melarangnya.
+
+##### Contoh aturan ISA, bukan asumsi universal
+
+Spesifikasi resmi RISC-V RV32I (K19, versi 20240411 §§1.4.1–2) mendefinisikan operasi AND/OR/XOR per bit dan pergeseran SLL/SRL/SRA. Pada RV32I, jumlah pergeseran register diambil dari lima bit rendah register pemberi jumlah geser. Jadi nilai 32 sebagai jumlah geser register pada RV32I menghasilkan jumlah aktual 0 (bukan hasil semua nol).
+
+Instruksi immediate pergeseran menggunakan field lima bit sesuai formatnya. Logical immediate ANDI, ORI, XORI menggunakan immediate 12 bit yang mengalami sign extension sebelum operasi. Misalnya immediate −1 menjadi seluruh bit 1 dan XORI dengannya membalik semua bit register.
+
+Ini contoh mengapa kita tidak boleh menyamakan model pergeseran total dengan aturan suatu ISA, apalagi aturan bahasa C. Jika bahasa memiliki promosi tipe atau aturan shift di luar rentang, itu merupakan materi domain sistem pemrograman berikutnya.
+
+Kita juga tidak menyimpulkan bahwa AND, XOR, atau shift selalu mempunyai latensi tetap pada semua prosesor hanya dari definisi ISA.
+
+##### Mask: memilih posisi, bukan nilai keseluruhan
+
+*Mask* berarti penutup atau pola pemilih. Mask m adalah kata bit dengan bit 1 pada posisi yang ingin dipilih.
+
+Pada lebar delapan, ambil
+
+```text
+x = 10110110
+m = 00001111
+```
+
+Operasi x AND m menghasilkan 00000110, karena mask mempertahankan empat bit rendah dan mengosongkan sisanya.
+
+Untuk suatu posisi i, mask satu bit adalah $2^i$.
+
+- Menguji bit i: $(x\land2^i)\ne0$.
+- Menetapkan bit i menjadi 1: $x\lor2^i$.
+- Menghapus bit i menjadi 0: $x\land\neg 2^i$.
+- Membalik bit i: $x\oplus2^i$.
+
+Komplemen mask selalu relatif pada lebar w. Sebagai contoh mask 00000100 mempunyai komplemen 11111011 pada lebar delapan.
+
+Jika x=10110110, menghapus bit 2 memberi 10110010; menetapkan bit 0 menghasilkan 10110111; membalik bit 4 menghasilkan 10100110.
+
+Untuk mask umum m, operasi tersebut berlaku serempak pada semua bit 1 mask. Posisi lain tetap.
+
+Uji bahwa setidaknya satu bit terpilih m aktif adalah $(x\land m)\ne0$. Uji bahwa **semua** bit terpilih aktif adalah $(x\land m)=m$. Untuk mask kosong m=0, uji 'semua' benar secara hampa, dan uji 'ada' salah. Jangan menggabungkan dua uji ini.
+
+##### Field, ekstraksi dan penggantian
+
+*Field* adalah daerah posisi bit dengan makna tertentu di dalam kata. Untuk field panjang k≥1 mulai dari offset s (indeks rendah), syarat $0\le s$ dan $s+k\le w$.
+
+Mask k bit rendah adalah $2^k-1$; mask field di posisi asli:
+
+```math
+m_{s,k}=(2^k-1)2^s.
+```
+
+Untuk mengekstrak nilai field,
+
+```math
+\operatorname{extract}(x,s,k)
+=\operatorname{shr}_w(x,s)\land(2^k-1).
+```
+
+Pergeseran membawa field ke posisi rendah, mask menghapus bit lain.
+
+Contoh x=10110110, s=2,k=3. Bit 4,3,2 adalah 101 (nilai 5). Geser kanan 2 menjadi 00101101 lalu AND dengan 00000111 menjadi 00000101.
+
+Untuk mengganti field dengan nilai v yang memenuhi $0\le v<2^k$, kita perlu mengosongkan field lama sebelum menggabungkan field baru:
+
+```math
+x'=(x\land\neg m_{s,k})\lor(v2^s).
+```
+
+Jika v terlalu besar, formula dapat mengubah bit di luar field. Tetapkan kebijakan eksplisit: tolak nilai tersebut, atau potong dengan mask k bit rendah sebelum menggeser (jika format memang mendefinisikan truncation). Dua kebijakan itu berbeda secara semantik.
+
+Contoh x=10110110, s=2,k=3, ingin isi 010 (nilai 2). Mask field 00011100, komplemen 11100011. X yang dikosongkan menjadi 10100010. Gabungkan $2\ll2=00001000$, hasil 10101010.
+
+Verifikasi dua properti:
+
+- Ekstraksi field x' memberi v.
+- Untuk setiap bit di luar field, x' sama dengan x.
+
+Bukti posisi demi posisi: di dalam field, mask komplemen nol sehingga bagian lama dihapus; v yang memenuhi batas hanya menulis bit field. Di luar field, komplemen mask satu dan bagian v nol, sehingga bit asli dipertahankan. Kedua properti membuktikan perubahan hanya pada posisi yang dimaksud.
+
+Untuk k=w, mask $2^w-1$ adalah semua satu dan s=0. Rumus matematika ini valid, tetapi jangan membuat mask dengan shift sebanyak w pada tipe w-bit tanpa membaca aturan bahasa/ISA. Untuk k=0, jika format mengizinkan field kosong, mask nol dan ekstraksi 0 bisa didefinisikan secara terpisah.
+
+##### Field tidak kontigu dan urutan byte
+
+Field bisa terdiri dari beberapa rentang bit terpisah. Untuk mengambilnya, ekstrak setiap rentang menurut offset masing-masing, lalu posisikan ke indeks hasil yang tepat. Penggabungan OR sah hanya jika rentang hasil tidak tumpang tindih.
+
+Contoh: format kata delapan bit menyimpan field tiga bit dengan dua bit rendah field pada posisi 0–1 dan bit tinggi field pada posisi 7. Ambil x=10010110. Dua bit rendah x adalah 10, bit 7 adalah 1, sehingga nilai field 110 (6). Kita tidak bisa mengambil mask sederhana 111 dari salah satu rentang.
+
+Urutan bit dalam notasi kata tidak sama dengan urutan byte di memori. Mask dipakai terhadap nilai kata setelah dibaca; endianness menentukan bagaimana byte membentuk kata tersebut. Jika kita menafsirkan urutan byte salah sebelum ekstraksi, hasil field juga salah.
+
+#### RDI05.02 — Aljabar Boolean sebagai aljabar himpunan bit
+
+##### Mengubah himpunan menjadi mask secara tepat
+
+Misalkan semesta berhingga $U=\{0,\ldots,w-1\}$. Setiap subset $A\subseteq U$ mempunyai mask $\chi_A$ dengan bit i bernilai 1 bila i anggota A.
+
+Pemetaan A→χ_A adalah bijeksi. Inversnya: ambil seluruh indeks dengan bit 1.
+
+Operasi himpunan berhubungan tepat dengan operasi bitwise:
+
+```math
+\begin{aligned}
+\chi_{A\cap B}&=\chi_A\land\chi_B,\\
+\chi_{A\cup B}&=\chi_A\lor\chi_B,\\
+\chi_{U\setminus A}&=\neg\chi_A,\\
+\chi_{A\triangle B}&=\chi_A\oplus\chi_B.
+\end{aligned}
+```
+
+Segitiga Δ menandai symmetric difference (beda simetris), yakni unsur yang berada pada tepat salah satu himpunan.
+
+Bukti kesetaraan pertama: untuk setiap indeks i, i berada dalam irisan iff berada dalam A dan B. Ini tepat definisi AND. Karena berlaku semua indeks, kedua mask sama. Tiga operasi lain dibuktikan dengan argumen keanggotaan masing-masing.
+
+Kita memperoleh isomorfisme aljabar: bukan hanya banyak elemen sama, tetapi juga setiap operasi yang disebutkan dipertahankan ketika berpindah representasi.
+
+Contoh w=6, A={0,2,5}, B={1,2,4}.
+
+```text
+A = 100101
+B = 010110
+```
+
+Irisan {2} menjadi 000100. Gabungan {0,1,2,4,5} menjadi 110111. Beda simetris {0,1,4,5} menjadi 110011.
+
+Kemunculan bit 0 pada x tidak berarti indeksnya tidak ada di semesta. Ia hanya berarti indeks tidak berada pada subset A. Komplemen selalu bergantung pada semesta dan lebar.
+
+##### Hukum Boolean dan pembuktian dengan bit
+
+Nama Boolean berasal dari George Boole, pengembang aljabar logika. Hukum yang sudah dikenal dalam logika proposisi berlaku juga posisi demi posisi pada mask.
+
+| Hukum | Bentuk pada kata |
+|---|---|
+| Komutatif | $A\land B=B\land A$ |
+| Asosiatif | $(A\lor B)\lor C=A\lor(B\lor C)$ |
+| Idempoten | $A\land A=A$, $A\lor A=A$ |
+| Identitas (AND) | $A\land\mathbf{1}=A$ |
+| Identitas (OR) | $A\lor\mathbf{0}=A$ |
+| Komplemen | $A\land\neg A=\mathbf{0}$, $A\lor\neg A=\mathbf{1}$ |
+| Absorpsi | $A\lor(A\land B)=A$ |
+| Distribusi | $A\land(B\lor C)=(A\land B)\lor(A\land C)$ |
+
+$\mathbf{1}$ berarti kata berisi semua bit 1, bukan nilai angka 1 kecuali pada lebar satu. $\mathbf{0}$ berarti kata seluruh nol.
+
+Hukum dual diperoleh dengan menukar AND/OR dan seluruh satu/seluruh nol (serta menjaga aturan komplemen sesuai identitas). Misalnya dual absorpsi di atas adalah $A\land(A\lor B)=A$.
+
+Hukum De Morgan:
+
+```math
+\neg(A\land B)=\neg A\lor\neg B,\qquad
+\neg(A\lor B)=\neg A\land\neg B.
+```
+
+Bukti posisi: bila bit A dan B dua-duanya 1, negasi AND bernilai 0; jika tidak, salah satu negasi bernilai 1. Maka ruas kiri pertama sama dengan ruas kanan. Hukum kedua dapat dibuktikan dengan cara serupa atau melalui dual.
+
+Konsep dualitas bukan sama dengan operasi membalik seluruh bit di dalam nilai tanpa menyesuaikan operator. Perubahan bentuk ekspresi harus mempertahankan hubungan aljabarnya.
+
+##### XOR, aljabar modulo dua dan keterbatasan analogi
+
+Untuk bit, operasi XOR sama dengan jumlah dalam lapangan $\mathbb F_2$, sedangkan AND sama dengan perkalian dalam lapangan tersebut. Maka pada kata lebar w, bila kita menafsirkan setiap bit secara terpisah, XOR dan AND juga membentuk operasi koordinat.
+
+Identitas:
+
+```math
+A\oplus A=\mathbf0,\quad
+A\oplus\mathbf0=A,\quad
+(A\oplus B)\oplus B=A.
+```
+
+Selain itu AND berdistribusi atas XOR karena pada setiap koordinat perkalian modulo 2 mendistribusikan penjumlahan.
+
+Tetapi penjumlahan biasa modulo $2^w$ tidak bekerja terpisah pada koordinat. Jadi dari fakta XOR adalah tambah modulo dua per bit, kita tidak boleh menyimpulkan bahwa XOR kata sama dengan tambah modulo $2^w$.
+
+Perbedaan ini akan digunakan dalam kode koreksi galat: penjumlahan antarvektor kode biner memakai XOR, bukan aritmetika bilangan bulat dengan carry.
+
+##### Predikat himpunan menggunakan mask
+
+Subset $A\subseteq B$ jika dan hanya jika $A\cap B=A$, sehingga representasinya memenuhi $a\land b=a$.
+
+Himpunan A,B lepas jika dan hanya jika $a\land b=0$.
+
+Beda $A\setminus B$ direpresentasikan $a\land\neg b$.
+
+Contoh: mask izin diperlukan m=00101101, mask izin tersedia x=10111101. Apakah seluruh izin yang diminta tersedia? Hitung x AND m =00101101, tepat m; semua izin tersedia. Jika x=10111001, hasil 00101001 berbeda, bit posisi 2 tidak terpenuhi.
+
+Mask ini hanya contoh himpunan abstrak. Sistem izin produksi memiliki aturan komposisi akses, konteks, dan identitas yang lebih luas daripada sekadar pengujian mask.
+
+##### Identitas menghapus bit satu paling rendah
+
+Untuk $x>0$ unsigned, bit 1 terendah terletak pada posisi j. Pola bit rendahnya adalah 1 di posisi j diikuti j nol. Pada x−1, posisi j menjadi 0 dan semua posisi di bawahnya menjadi 1, posisi lebih tinggi tidak berubah.
+
+Maka
+
+```math
+x\land(x-1)
+```
+
+menghapus tepat bit 1 paling rendah dan mempertahankan seluruh bit 1 yang lebih tinggi.
+
+Contoh x=10110000 (176); x−1=10101111 (175); AND=10100000. Ulangi identitas sampai x nol: jumlah iterasi tepat bobot bit 1 awal.
+
+Untuk x>0, x adalah pangkat dua jika dan hanya jika $x\land(x-1)=0$. Karena x mempunyai tepat satu bit 1 bila dan hanya bila menghapus bit 1 terendah membuatnya nol. Kondisi x>0 penting: nol tidak mewakili pangkat dua, meskipun formula pada matematika dengan interpretasi modulo tertentu dapat memberi nol juga.
+
+Dalam model komputasi word-RAM (kata lebar tetap, operasi dasar dihitung sebagai satu langkah abstrak), prosedur penghapusan iteratif membutuhkan sejumlah operasi yang sebanding dengan banyak bit 1. Ini bukan pengukuran waktu nyata; instruksi khusus popcount, biaya loop, lebar kata, dan mikroarsitektur dapat mengubah analisis implementasi.
+
+##### Jembatan historis ke rangkaian relai
+
+Pada K9, Shannon 1938 §II reprint pp472–476, aljabar Boolean dipakai untuk menganalisis rangkaian sakelar dua-terminal. Ia memilih konvensi *hindrance* (hambatan abstrak): 1 berarti jalur terbuka dan 0 berarti jalur tertutup.
+
+Dalam konvensi itu, rangkaian seri terbuka bila minimal salah satu sakelar terbuka, sehingga operasi seri berkorespondensi OR; rangkaian paralel terbuka bila kedua cabang terbuka, sehingga operasi paralel berkorespondensi AND.
+
+Jika yang dikodekan justru 'terhubung' dengan 1, interpretasi menjadi seri = AND, paralel = OR.
+
+Kedua sistem konsisten dengan hukum De Morgan melalui perubahan konvensi. Jangan menyimpulkan seri secara universal berarti AND tanpa menyatakan apa yang dikodekan dengan 1.
+
+Sumber p476 memiliki notasi absorpsi dual (15b) yang tercetak dengan tanda plus alih-alih kesetaraan, sedangkan bentuk benar $X(X+Y)=X$. Kita gunakan bentuk yang diperiksa langsung pada setiap bit. Ini contoh alasan membaca dan memverifikasi formula, bukan menyalinnya otomatis.
+
+#### RDI05.03 — Tabel kebenaran, sintesis dan batas penyederhanaan
+
+##### Dari spesifikasi ke fungsi bit
+
+Sintesis berasal dari Yunani *synthesis*, menyatukan. Di sini artinya membangun ekspresi operasi Boolean yang memenuhi spesifikasi input-output.
+
+Sebuah fungsi $f:\{0,1\}^n\to\{0,1\}$ memberikan tepat satu output pada setiap tuple input. Tabel lengkapnya mempunyai $2^n$ baris. Jika fungsi memiliki k bit output, ada k kolom keluaran; kita dapat mensintesis tiap kolom atau mencari subekspresi yang dapat dipakai bersama.
+
+Kita tidak belajar ulang sekadar bagaimana mengisi tabel kebenaran PCO. Pertanyaannya sekarang: bagaimana menghasilkan ekspresi *dari* tabel, membuktikan ekspresi itu sama fungsi, dan menilai biaya bentuk yang berbeda.
+
+##### Bentuk jumlah hasil kali (DNF/SOP)
+
+Untuk setiap baris input yang membuat f=1, buat sebuah minterm, yaitu AND dari seluruh literal (variabel atau negasinya) yang tepat benar pada baris tersebut.
+
+Contoh: tiga input a,b,c. Output 1 tepat pada 001,011,111.
+
+- Baris 001: $(\neg a)\land(\neg b)\land c$.
+- Baris 011: $(\neg a)\land b\land c$.
+- Baris 111: $a\land b\land c$.
+
+Minterm benar tepat di baris asalnya karena setiap literal memaksa satu komponen. Gabungkan ketiganya dengan OR.
+
+```math
+f=(\neg a\land\neg b\land c)
+\lor(\neg a\land b\land c)
+\lor(a\land b\land c).
+```
+
+Ini disjunctive normal form (DNF), atau *sum of products* (SOP). Kata sum dan product merujuk OR dan AND Boolean, bukan penjumlahan dan perkalian numerik biasa.
+
+Sederhanakan dua suku pertama:
+
+```math
+(\neg a\land c)\land(\neg b\lor b)
+=\neg a\land c.
+```
+
+Maka $f=(\neg a\land c)\lor(a\land b\land c)$, lalu faktorisasi $c\land(\neg a\lor(a\land b))$. Menggunakan distribusi OR atas AND, $\neg a\lor(a\land b)=(\neg a\lor a)\land(\neg a\lor b)=\neg a\lor b$. Akhirnya
+
+```math
+f=c\land(\neg a\lor b).
+```
+
+Fungsi tetap benar hanya pada tiga baris yang ditentukan.
+
+##### Bentuk hasil kali jumlah (CNF/POS)
+
+Untuk setiap baris f=0, buat maxterm, yaitu OR literal yang salah tepat pada baris tersebut. Bila nilai a pada baris nol adalah 1, literal yang membuat OR tetap salah adalah negasi a. Bila nilai a adalah 0, gunakan a.
+
+Contoh f salah pada 10 dan 11, benar pada 00 dan 01. Dua maxterm untuk baris salah:
+
+- Untuk 10: $\neg a\lor b$.
+- Untuk 11: $\neg a\lor\neg b$.
+
+AND keduanya, lalu distribusi memberi $\neg a\lor(b\land\neg b)=\neg a$.
+
+DNF dan CNF kanonik selalu dapat dibangun dari tabel. Jika semua output nol, OR kosong ditafsirkan 0; semua output satu, AND kosong ditafsirkan 1. Ini menghindari kasus khusus yang membingungkan.
+
+Dalam banyak bidang, CNF juga berarti bentuk klausa pada teori logika. Di sini kita menggunakannya untuk implementasi fungsi bit, bukan membahas ulang reduksi SAT.
+
+##### Dekomposisi Shannon
+
+Untuk memisahkan fungsi menurut nilai satu bit a, definisikan fungsi sisa $f_0(\mathbf{x})=f(0,\mathbf{x})$ dan $f_1(\mathbf{x})=f(1,\mathbf{x})$.
+
+Maka
+
+```math
+f(a,\mathbf{x})
+=(\neg a\land f_0(\mathbf{x}))
+\lor(a\land f_1(\mathbf{x})).
+```
+
+Cek a=0: suku pertama aktif, suku kedua nol. Cek a=1: sebaliknya. Bentuk dual yang benar adalah
+
+```math
+f=(a\lor f_0)\land(\neg a\lor f_1).
+```
+
+Ini dekomposisi Shannon (K9 §II p475). Dengan memilih bit selanjutnya, operasi dapat diulang hingga semua fungsi sisa konstanta 0 atau 1. Ini memberikan metode sintesis alternatif untuk DNF dan CNF.
+
+Perhatikan analogi Taylor yang disebut sumber p475 tidak memerlukan pembuktian analitik di sini; Boolean hanya mempunyai dua nilai. Sumber menyatakan semua fungsi dengan turunan kontinu dapat diekspansi Taylor, yang terlalu luas (seperti contoh fungsi datar di Kalkulus II). Dekomposisi Shannon tetap sah berdasarkan dua kasus bit, terlepas dari analogi tersebut.
+
+##### Basis gerbang lengkap dan bentuk ekuivalen
+
+Sebuah operasi NAND berarti NOT(AND), dan NOR berarti NOT(OR).
+
+Dengan hanya NAND, kita dapat membentuk:
+
+```math
+\begin{aligned}
+\neg a&=\operatorname{NAND}(a,a),\\
+a\land b&=\operatorname{NAND}(t,t),\quad
+t=\operatorname{NAND}(a,b),\\
+a\lor b&=\operatorname{NAND}(\neg a,\neg b).
+\end{aligned}
+```
+
+Karena AND, OR, NOT dapat membentuk DNF untuk fungsi sebarang, NAND saja cukup secara ekspresivitas. Untuk NOR, konstruksi dual berlaku.
+
+Kelengkapan ekspresif tidak berarti setiap rangkaian NAND memiliki jumlah gerbang, kedalaman, atau energi yang paling kecil. Bentuk ekspresi dapat diubah tanpa mengubah fungsi, namun biaya implementasi bisa berubah.
+
+##### Penyederhanaan dan model biaya
+
+Misalkan sebuah fungsi dua keluaran memerlukan
+
+```math
+f_1=(a\land b)\lor c,\qquad
+f_2=(a\land b)\lor d.
+```
+
+Jika dihitung terpisah, subekspresi a AND b dibuat dua kali. Jika tersedia model rangkaian dengan fan-out yang mengizinkan satu hasil dipakai lebih dari sekali, buat t=a AND b, lalu dua OR. Jumlah operasi gerbang berbeda dapat berkurang.
+
+Kita dapat mengukur:
+
+- Jumlah literal dalam formula.
+- Jumlah gerbang dengan basis yang ditentukan.
+- Kedalaman jalur ketergantungan terpanjang.
+- Jumlah keluaran yang dihasilkan.
+
+Ukuran tersebut tidak identik. Sebuah pohon formula berbeda dari DAG (graf berarah asiklik) yang berbagi subekspresi. Misalnya sebuah formula dengan sembilan kemunculan variabel dapat mempunyai rangkaian bersama yang lebih kecil.
+
+Untuk n masukan, tabel lengkap 2^n baris. Menulis DNF kanonik dari semua baris positif dapat membutuhkan hingga $n2^n$ literal. Bentuk itu menjamin kebenaran, bukan minimalitas.
+
+Argumen keterbatasan: fungsi parity n-bit benar pada setiap input yang mempunyai jumlah 1 ganjil. Mengubah satu input selalu mengubah parity. Jika sebuah suku AND dalam DNF benar pada suatu input parity 1 tetapi tidak menyebut satu variabel, kita dapat membalik variabel tersebut dan suku tetap benar, walaupun parity menjadi 0. Maka setiap suku sah DNF harus memaksa seluruh n variabel, dan hanya dapat menutupi satu baris.
+
+Ada $2^{n-1}$ baris dengan parity 1 (toggle bit terakhir memberi bijeksi genap/ganjil), sehingga DNF untuk parity memerlukan minimal $2^{n-1}$ minterm. Sebaliknya rantai XOR n input membutuhkan n−1 operasi XOR; pohon XOR seimbang mempunyai kedalaman sekitar $\lceil\log_2 n\rceil$. Ini contoh nyata bahwa bentuk normal dapat jauh lebih besar daripada basis operasi lain.
+
+##### Half adder dan full adder
+
+Adder berarti penjumlah. Half adder menerima dua bit a,b dan menghasilkan bit sum s serta carry c, dengan makna bilangan $a+b=s+2c$. Karena a,b hanya 0 atau 1, kita dapat memeriksa empat baris:
+
+| a | b | s | c |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
+
+Maka $s=a\oplus b$, $c=a\land b$.
+
+Full adder juga menerima carry masuk k. Ia menghasilkan
+
+```math
+s=a\oplus b\oplus k,\qquad
+c=(a\land b)\lor(k\land(a\oplus b)).
+```
+
+Bukti: half adder pertama memberi $a+b=p+2u$, dengan p=a XOR b, u=a AND b. Half adder kedua memberi $p+k=s+2v$, dengan v=p AND k. Maka $a+b+k=s+2(u+v)$. U dan v tidak mungkin keduanya satu karena u=1 mengimplikasikan p=0. Karena itu $u+v=u\lor v=c$. Identitas bilangan terbukti.
+
+Bentuk carry ekuivalen adalah majority $(a\land b)\lor(a\land k)\lor(b\land k)$, karena carry harus 1 iff sekurang-kurangnya dua dari tiga masukan satu. Ini fungsi logis, bukan mayoritas probabilistik.
+
+##### Menyusun penjumlahan banyak bit
+
+Untuk dua kata w-bit, tetapkan carry awal $c_0=0$. Pada posisi i,
+
+```math
+s_i=a_i\oplus b_i\oplus c_i,\qquad
+c_{i+1}=(a_i\land b_i)\lor((a_i\oplus b_i)\land c_i).
+```
+
+Final carry $c_w$ menjadi bit w hasil penuh. Jika hasil tetap w-bit unsigned, $c_w$ dibuang (hasil modulo $2^w$).
+
+Bukti penjumlahan penuh: dari identitas full adder di tiap posisi,
+
+```math
+2^i(a_i+b_i+c_i)=2^is_i+2^{i+1}c_{i+1}.
+```
+
+Jumlahkan untuk i=0,...,w−1. Suku carry interior saling batal. Karena c0=0, hasil
+
+```math
+\operatorname{val}_u(a)+\operatorname{val}_u(b)
+=\operatorname{val}_u(s)+2^wc_w.
+```
+
+Dengan carry awal 1, persamaan penuh menambahkan 1 pada ruas kiri.
+
+Contoh 1011 (11) + 0110 (6) menghasilkan 10001 (17). Pada lebar empat hanya bagian rendah 0001 (1), final carry 1. XOR kedua kata 1101 (13), bukan jumlah penuh maupun bagian rendah.
+
+Model ripple-carry mengalirkan carry dari satu posisi ke berikutnya. Jika setiap operasi bit biner bernilai satu gerbang abstrak, full adder dengan subekspresi p dipakai bersama mempunyai dua XOR, dua AND, satu OR. Untuk w tahap, jumlah gerbang $O(w)$ dan rantai carry terdalam $O(w)$. Itu belum berarti hardware nyata mempunyai biaya detik yang sama.
+
+K6 Problems 3.5–3.6 pp63–65 membahas generalisasi adder dan penyusunan dengan prekomputasi. Sebagai alternatif matematik, definisikan $g_i=a_i\land b_i$, $p_i=a_i\oplus b_i$, lalu carry berikut $g_i\lor(p_i\land c_i)$.
+
+Gabungan dua rentang carry dapat diringkas sebagai pasangan $(G,P)$ yang memetakan carry masuk c ke $G\lor(P\land c)$. Jika rentang bawah memiliki pasangan $(G_1,P_1)$ dan rentang atas $(G_2,P_2)$, komposisinya
+
+```math
+(G_2\lor(P_2\land G_1),\ P_2\land P_1).
+```
+
+Buktikan dengan substitusi c ke fungsi bawah, lalu hasil ke fungsi atas dan distribusikan. Karena berasal dari komposisi fungsi, operasi ini asosiatif. Pohon penggabungan seimbang bisa menghitung carry akhir dengan kedalaman $O(\log w)$ dalam model gerbang berbatas fan-in; jaringan prefix menghitung semua carry memakai hasil antar-rentang. Biaya jumlah gerbang dan pengkabelan bergantung pada desain. Perbedaan work dan kedalaman tidak boleh dipadatkan menjadi pernyataan mutlak bahwa semua mesin dua kali/eksponensial lebih cepat.
+
+Detail arsitektur adder dan pengukuran fisik disimpan untuk domain arsitektur komputer.
+
+#### RDI05.04 — Kode Gray dan jarak transisi
+
+##### Mengapa urutan biner tidak selalu cocok?
+
+Dalam kode biner biasa dengan empat bit, dari angka 7 ke 8 terjadi
+
+```text
+0111 -> 1000
+```
+
+Empat bit berubah. Jika kita hanya ingin representasi urutan nilai yang sedikit berbeda pada posisi bit, ini bukan urutan terbaik.
+
+Kode Gray adalah pengodean yang mengurutkan pattern bit sehingga dua nilai berurutan berbeda pada satu posisi. Nama berasal dari Frank Gray. Kita fokus pada binary-reflected Gray code (BRGC). Sumber K27 adalah slide kuliah Princeton COS226 yang benar-benar menyediakan konstruksi tersebut; makalah atau paten asli Gray tidak diklaim dibaca penuh.
+
+Untuk BRGC tiga bit, urutan adalah
+
+| Nilai | Biner biasa | Gray |
+|---:|---|---|
+| 0 | 000 | 000 |
+| 1 | 001 | 001 |
+| 2 | 010 | 011 |
+| 3 | 011 | 010 |
+| 4 | 100 | 110 |
+| 5 | 101 | 111 |
+| 6 | 110 | 101 |
+| 7 | 111 | 100 |
+
+Pindah dari 3 ke 4 dalam Gray mengubah 010→110, satu bit. Angka yang diwakili tetap berurutan, tetapi interpreting pola Gray sebagai bilangan unsigned biasa tidak memberi nilai semula. Diperlukan decoder Gray.
+
+##### Konstruksi refleksi dan sifat siklik
+
+Mulai urutan satu bit $G_1=(0,1)$. Untuk membangun $G_w$:
+
+- Ambil $G_{w-1}$ dan tambahkan prefiks 0 pada setiap kode.
+- Ambil $G_{w-1}$ dengan urutan dibalik dan tambahkan prefiks 1.
+- Sambung keduanya.
+
+Semua $2^w$ kode berbeda: dua bagian memiliki prefiks berbeda; dalam setiap bagian tidak ada duplikasi menurut langkah induktif.
+
+Di dalam setiap bagian, kode bertetangga berbeda satu bit dari sifat induktif. Di sambungan, pola bawah pada kode terakhir bagian 0 sama dengan pola bawah kode pertama bagian 1 (karena urutan dibalik), sehingga hanya prefiks berubah. Pada sambungan melingkar dari kode terakhir bagian 1 ke kode pertama bagian 0, pola bawah juga sama (kode pertama dari urutan lama). Maka jarak satu juga berlaku secara siklik.
+
+Bukti ini berlaku setiap w≥1. Untuk w=0, hanya ada satu kata kosong; tidak ada dua kode berbeda yang harus bertetangga.
+
+Princeton K27 slides 30–32 menggunakan refleksi untuk menghasilkan seluruh subset sehingga hanya satu elemen yang berubah per langkah. Ini mengilustrasikan bahwa Gray bukan bilangan acak, melainkan urutan terstruktur yang dapat dibuktikan.
+
+##### Pengodean langsung dengan XOR dan shift
+
+Untuk bilangan x dalam rentang $0\le x<2^w$, Gray dapat dihitung melalui
+
+```math
+g=x\oplus\operatorname{shr}_w(x,1).
+```
+
+Pandang bit-bit:
+
+```math
+g_{w-1}=x_{w-1},\qquad
+g_i=x_{i+1}\oplus x_i\quad (0\le i<w-1).
+```
+
+Contoh x=13, biner 1101 pada lebar empat. Geser kanan menjadi 0110. XOR 1011, yaitu kode Gray dari 13.
+
+Mengapa ini sama dengan konstruksi refleksi?
+
+Separuh awal x memiliki bit paling tinggi 0; bit Gray tertinggi 0 dan pola sisanya persis Gray dari w−1 bit bawah. Separuh kedua x memiliki bit atas 1. Pada bit Gray tepat di bawah prefiks, 1 di-XOR dengan bit tertinggi dari bagian bawah; bit Gray lainnya mengikuti hubungan yang sama dengan bagian bawah. Ini sama dengan mengodekan komplemen bit bagian bawah, karena untuk dua bit bertetangga, membalik keduanya tidak mengubah XOR, sedangkan bit paling tinggi bagian bawah berubah. Komplemen bagian bawah bernilai $2^{w-1}-1-u$ ketika u bertambah; urutan tersebut persis refleksi. Dengan induksi dari w=1, rumus XOR sama dengan BRGC.
+
+Bukti tetangga langsung: bila x kurang dari $2^w-1$, penambahan satu mengubah semua bit 1 rendah berturutan menjadi nol dan bit nol pertama berikutnya menjadi satu. Jadi $d=x\oplus(x+1)$ berisi blok 1 dari indeks 0 sampai j, dengan j jumlah bit 1 berturutan di ujung rendah. Selisih Gray
+
+```math
+g(x)\oplus g(x+1)=d\oplus(d\gg1)
+```
+
+hanya satu bit 1 pada indeks j karena semua bit 1 rendah lain saling membatalkan. Pada wrap-around x dari seluruh 1 ke 0, g(x) hanya memiliki bit tertinggi satu dan g(0) nol, jadi juga satu perubahan.
+
+##### Decoder Gray
+
+Karena $g_{w-1}=x_{w-1}$, kita dapat memulihkan bit asli dari yang paling tinggi ke rendah:
+
+```math
+x_{w-1}=g_{w-1},\qquad
+x_i=g_i\oplus x_{i+1}.
+```
+
+Secara eksplisit, setiap bit biner adalah XOR prefix dari semua bit Gray pada indeks i sampai w−1.
+
+Kita dapat menuliskannya pada kata:
+
+```math
+x=g\oplus(g\gg1)\oplus\cdots\oplus(g\gg(w-1)).
+```
+
+Bukti: di posisi i, semua suku shift mengambil g_i,g_{i+1},...,g_{w-1}. Substitusi relasi g dengan x membuat bit-bit tengah muncul dua kali dan saling membatalkan, menyisakan x_i.
+
+Contoh g=1011. Bit biner dari kiri: 1, $1\oplus0=1$, $1\oplus1=0$, $0\oplus1=1$; hasil 1101, yakni 13.
+
+Ada bentuk yang lebih cepat dalam model operasi kata: mulai x=g, lakukan $x\leftarrow x\oplus(x\gg1)$ kemudian shift 2, 4, 8, ... selama kurang dari w. Setelah shift 1, tiap posisi telah menyimpan XOR dua bit asal. Setelah shift 2, dua blok ukuran dua digabungkan, sehingga empat bit asal. Induksi menunjukkan setelah tahap shift $2^j$ akumulasi mencakup sampai $2^{j+1}$ bit. Ketika rentang mencakup w, seluruh prefix tersedia. Jumlah tahap $O(\log w)$ dalam model perkataan; tidak berarti konstanta waktu fisik.
+
+##### Menggunakan Gray untuk subset berubah satu demi satu
+
+Misalkan subset posisi 0..w−1 dikodekan sebagai mask. Dalam urutan Gray, transisi antara dua subset bertetangga mengubah satu keanggotaan. Jika setiap elemen mempunyai bobot, jumlah bobot subset dapat diperbarui dengan menambah atau mengurangi satu bobot alih-alih menghitung ulang seluruh subset.
+
+Namun jumlah subset yang harus diperiksa masih $2^w$. Gray mengurangi jumlah perubahan tiap langkah, bukan jumlah objek yang dienumerasi. Jika sebuah algoritma membutuhkan semua subset, kompleksitas eksponensial dalam jumlah subset tidak hilang.
+
+Jangan juga menyimpulkan bahwa BRGC meningkatkan semua bentuk deteksi galat. Setiap kata w-bit muncul sebagai suatu kode Gray. Jika satu bit di balik, hasil masih kode Gray valid bagi angka lain. Jarak minimum dari seluruh codebook Gray adalah satu, sehingga ia tidak menangkap kesalahan satu bit secara umum.
+
+Gray memperkecil jarak Hamming **antara nilai bertetangga dalam urutan**, bukan memperbesar jarak minimum antara kode yang mungkin.
+
+Sebagai contoh g(0)=0000 dan g(15)=1000 hanya berbeda satu bit karena adjacency siklik, tetapi bilangan biasa 0 dan 15 berbeda jauh. Jadi satu kesalahan bit bisa menyebabkan perubahan nilai yang besar.
+
+Penggunaan Gray pada sensor posisi dijelaskan di K27 sebagai alasan struktur transisi satu bit menarik. Ini bukan jaminan bahwa sensor fisik selalu bebas galat atau perpindahan beruntun tidak pernah tumpang tindih; klaim tersebut memerlukan model waktu, sinkronisasi, dan pengukuran tersendiri.
+
+#### Latihan bertingkat
+
+Untuk seluruh operasi kata, nyatakan lebar. Pada pergeseran yang tidak diberi spesifikasi ISA, gunakan model matematika.
+
+##### Tingkat A — Operasi kata dan mask
+
+**1.** Hitung AND, OR dan XOR antara 0110 dan 1011, lebar 4.
+
+**2.** Hitung NOT 001101 pada lebar 6. Hitung nilai unsigned hasilnya.
+
+**3.** Bandingkan NOT dari nilai unsigned 3 jika lebar 4 dan lebar 8.
+
+**4.** Hitung XOR dan jumlah modulo 16 dari 0111 dan 0011. Apakah sama?
+
+**5.** Pada lebar 8, hitung 11010011 geser kiri logis 3 dan kanan logis 3.
+
+**6.** Tafsirkan kata soal 5 sebagai komplemen dua dan geser aritmetis kanan 3. Hitung nilai signed.
+
+**7.** Rotasi kiri dua posisi pada kata empat bit 1101. Bandingkan shift kiri logis.
+
+**8.** Dalam RV32I, jumlah shift diperoleh dari lima bit rendah register jumlah geser. Berapa jumlah aktual jika register memuat nilai 35? Bandingkan model pergeseran total pada kata 32 bit.
+
+**9.** Uji apakah bit 3 aktif pada 10110010, lebar 8. Beri mask dan hasil AND.
+
+**10.** Pada kata soal 9, tetapkan bit 0, hapus bit 5, dan balik bit 7 (ketiga operasi independen pada kata asal).
+
+**11.** Untuk mask m=01000101 dan x=11001001, apakah ada bit mask aktif? Apakah semua bit mask aktif?
+
+**12.** Ekstrak field panjang 3 mulai offset 3 dari 11010110.
+
+**13.** Ganti field s=2,k=4 pada 11010110 dengan nilai 3. Tunjukkan mask dan hasil.
+
+**14.** Pada soal 13, bagaimana bila nilai baru 16? Jelaskan kebijakan yang berbeda.
+
+**15.** Empat bit hasil berasal dari dua bit rendah suatu kata 8-bit dan dua bit tinggi. Dua bit tinggi ditempatkan sebagai bit 3 dan 2 hasil. Ambil field dari x=10111001.
+
+**16.** Pada lebar 8, tentukan mask field untuk s=0,k=8. Mengapa rumus matematis sah tetapi ekspresi shift dalam implementasi harus diperiksa?
+
+##### Tingkat B — Representasi himpunan
+
+Gunakan semesta indeks 0..5 dan mask dibaca paling kanan indeks 0.
+
+**17.** Untuk A={1,2,4}, B={0,2,5}, tulis mask, irisan, gabungan, dan beda simetris.
+
+**18.** Hitung mask komplemen A dari soal 17; jelaskan arti bit 1.
+
+**19.** Bagaimana membuktikan representasi mask dan himpunan berhingga saling membalik?
+
+**20.** Buktikan absorpsi $A\land(A\lor B)=A$ dengan operasi himpunan.
+
+**21.** Hitung dua ruas De Morgan untuk kata A=001101, B=101011 pada lebar enam.
+
+**22.** Periksa apakah subset mask 000101 dimuat dalam mask 011011.
+
+**23.** Periksa apakah A=100010 dan B=010101 saling lepas.
+
+**24.** Jelaskan perbedaan $\mathbf1$ sebagai identitas AND dan angka unsigned 1 pada lebar 8.
+
+**25.** Hitung 11010000 AND (11010000−1). Ulangi sampai nol; berapa bobot Hamming awal?
+
+**26.** Tentukan apakah unsigned 64 dan 72 pada lebar 8 merupakan pangkat dua melalui uji bit.
+
+**27.** Buktikan identitas $(A\oplus B)\oplus B=A$ pada setiap posisi.
+
+**28.** Dalam konvensi Shannon '1 = jalur terbuka', apakah dua kontak seri dengan hambatan x=0,y=1 memberi hasil 0 atau 1? Bagaimana dua kontak paralel?
+
+##### Tingkat C — Sintesis
+
+**29.** Fungsi dua input a,b bernilai 1 tepat pada 01 dan 10. Tulis DNF kanonik dan kenali operator ringkas.
+
+**30.** Fungsi dua input bernilai 0 tepat pada 00 dan 11. Tulis CNF kanonik.
+
+**31.** Fungsi tiga input a,b,c benar pada 100,101,110,111. Tulis ekspresi sederhana dan jelaskan melalui minterm.
+
+**32.** Tulis DNF untuk fungsi benar pada 000,011,110. Apakah jumlah tiga minterm tersebut dapat langsung disatukan menjadi satu minterm yang menghapus variabel? Beri alasan.
+
+**33.** Buktikan dekomposisi Shannon dengan kasus a=0 dan a=1.
+
+**34.** Gunakan dekomposisi Shannon terhadap a pada $f=(a\land b)\lor(\neg a\land c)$. Tentukan f0,f1.
+
+**35.** Bentuk operator NOT dan OR menggunakan hanya NAND, dan jelaskan verifikasi.
+
+**36.** Bentuk operator AND dengan hanya NOR.
+
+**37.** Mengapa DNF parity 4 input memerlukan delapan minterm? Bandingkan dengan rantai XOR.
+
+**38.** Yang dioptimalkan adalah banyak gerbang dengan subekspresi bersama. Dua keluaran $f_1=(a\land b)\lor c$ dan $f_2=(a\land b)\lor d$. Hitung jumlah gerbang abstrak jika dihitung terpisah dan jika berbagi subekspresi.
+
+**39.** Tentukan keluaran half adder untuk a=1,b=1. Berikan relasi numerik.
+
+**40.** Full adder a=1,b=0,c_in=1 memberikan sum dan carry apa?
+
+**41.** Jumlahkan 1101 dan 0101 menggunakan carry per kolom. Tunjukkan hasil penuh serta bagian rendah.
+
+**42.** Dalam model pasangan ringkasan carry, komposisikan rentang bawah (G1,P1)=(0,1) dan atas (G2,P2)=(1,0). Beri carry keluaran untuk kedua carry masuk.
+
+##### Tingkat D — Gray
+
+**43.** Buat seluruh urutan Gray dua bit dengan konstruksi refleksi, dan periksa sifat siklik.
+
+**44.** Enkode 10 menjadi Gray lebar 4 dengan rumus XOR-shift.
+
+**45.** Dekode Gray 1110 menjadi biner lebar 4 dan nilai unsigned.
+
+**46.** Enkode dua nilai 7 dan 8 ke Gray lebar 4, hitung posisi yang berubah.
+
+**47.** Buktikan bahwa pada urutan BRGC w-bit, nilai terakhir dan awal berbeda tepat satu bit untuk w≥1.
+
+**48.** Bandingkan Hamming distance antara biner 0111→1000 dan Gray dari angka yang sama.
+
+**49.** Jelaskan mengapa perubahan satu bit pada kode Gray tidak selalu terdeteksi sebagai kesalahan, dengan contoh konkret.
+
+**50.** Jika memakai urutan Gray untuk mengunjungi seluruh subset 12 elemen dan menyimpan suatu jumlah bobot, berapa banyak subset dikunjungi dan berapa perubahan elemen pada setiap transisi? Apakah kompleksitas enumerasi jumlah objek turun dari eksponensial?
+
+#### Evaluasi bab
+
+Setiap butir 4 poin: 1 definisi/model, 2 langkah dan bukti, 1 hasil. Target 32/40 dan minimal 3 poin pada E2, E3, E6, E9.
+
+**E1.** Ambil x=10101101 lebar 8. Hitung shift kanan logis dua, shift kanan aritmetis dua, dan rotasi kiri dua. Jelaskan nilai signed hasil aritmetis.
+
+**E2.** Buktikan formula penggantian field dengan mask, kemudian ganti field k=3,s=1 pada 11100101 dengan 010 dan verifikasi bit lain tidak berubah. Bahas nilai baru 8.
+
+**E3.** Buktikan bijeksi mask subset dan pelestarian irisan, gabungan, komplemen dan XOR. Jelaskan peran lebar kata.
+
+**E4.** Untuk x=10101000, lakukan penghapusan bit 1 terendah berulang, lalu buktikan mengapa hasil nol setelah sejumlah langkah sama dengan bobot awal.
+
+**E5.** Fungsi tiga input bernilai 1 pada 010,011,110,111. Bentuk DNF kanonik dan sederhanakan. Berikan dekomposisi Shannon terhadap a.
+
+**E6.** Buktikan batas DNF parity n-input dan bandingkan dengan jaringan XOR seimbang berdasarkan jumlah gerbang dan kedalaman, bukan latency hardware.
+
+**E7.** Tunjukkan formula full adder melalui dua half adder dan buktikan identitas jumlah w-bit lewat pembatalan carry.
+
+**E8.** Jumlahkan dua kata 8-bit 01011111 dan 10100101, tuliskan carry akhir, bagian rendah, dan perbedaan terhadap XOR.
+
+**E9.** Buktikan konstruksi refleksi BRGC serta hubungan rumus XOR-shift (dengan decoder pembalikan prefix). Enkode angka 11 dan dekode ulang.
+
+**E10.** Jelaskan perbedaan Gray sebagai kode transisi dan kode koreksi/deteksi galat. Berikan contoh satu perubahan bit Gray yang menyebabkan nilai angka jauh berubah.
+
+#### Pembahasan latihan
+
+##### Tingkat A
+
+**1.** AND 0010, OR 1111, XOR 1101. Periksa posisi sejajar pada pasangan.
+
+**2.** NOT memberi 110010, nilainya $32+16+2=50$. Atau $2^6-1-13=50$.
+
+**3.** Pada lebar 4, 0011→1100, nilai 12; pada lebar 8, 00000011→11111100, nilai 252. Lebar menentukan jumlah bit yang dibalik.
+
+**4.** XOR 0111 dengan 0011 =0100 (4). Jumlah 7+3 modulo 16 =10 =1010. Tidak sama karena carry.
+
+**5.** Geser kiri tiga: 10011000; geser kanan logis tiga: 00011010. Pada geser kiri bit atas yang keluar dibuang; pada geser kanan logis tiga posisi atas diisi nol.
+
+**6.** 11010011 adalah $211-256=-45$. Geser kanan aritmetis tiga memberi 11111010, nilai −6, yaitu $\lfloor-45/8\rfloor$. Bukan pembulatan ke nol.
+
+**7.** Rotasi 1101 ke kiri 2 menghasilkan 0111, karena dua bit yang keluar (11) kembali ke kanan. Shift logis kiri 2 menghasilkan 0100. Operasinya berbeda.
+
+**8.** 35 mempunyai lima bit rendah bernilai 3, sehingga jumlah aktual RV32I=3. Model pergeseran logis total pada kata 32 bit yang didefinisikan s≥w sebagai nol akan menghasilkan nol ketika s=35. Karena itu aturan ISA tidak boleh disimpulkan dari model total tersebut.
+
+**9.** Bit 3 mask 00001000. AND dengan 10110010 memberi 00000000, maka bit tidak aktif.
+
+**10.** Tetapkan bit 0 memberi 10110011. Hapus bit 5 (mask komplemen 11011111) memberi 10010010. Balik bit 7 dengan XOR 10000000 memberi 00110010.
+
+**11.** AND =01000001. Non-nol berarti ada bit yang diminta aktif. Tetapi hasil berbeda dari m=01000101 karena bit 2 tidak aktif; tidak semua aktif.
+
+**12.** Shift kanan tiga memberi 00011010. AND 00000111 memberi 00000010. Isi field nilai 2 (010).
+
+**13.** s=2,k=4 memberi mask 00111100, komplemen 11000011. Kosongkan x menjadi 11000010; v=3 bergeser dua menjadi 00001100. OR memberi 11001110. Pemeriksaan: shift dua, mask 1111, hasil 0011 (3).
+
+**14.** Field empat bit hanya memuat nilai 0..15. Nilai 16 tidak pas. Jika format menolak nilai terlalu besar, lakukan penolakan tanpa mengubah kata. Jika format eksplisit memakai truncation, ambil 16 AND 15=0 dan tulis nol pada field. Tidak boleh bergeser nilai 16 langsung karena dapat merusak bit di luar mask.
+
+**15.** Bit tinggi x=10, bit rendah x=01. Field hasil 1001 (9). Ini penggabungan dua rentang, bukan satu field berturut.
+
+**16.** Secara matematika $2^8-1=255$, mask 11111111. Menghitung $(1\ll8)-1$ pada tipe/ISA tertentu yang hanya memuat delapan bit atau tidak mengizinkan s≥w bisa menghasilkan perilaku berbeda; gunakan konstanta semua satu, tipe yang lebih lebar, atau formula yang telah disesuaikan aturan implementasi.
+
+##### Tingkat B
+
+**17.** A=010110, B=100101. Irisan=000100, yakni {2}; gabungan=110111, yakni {0,1,2,4,5}; beda simetris=110011, yakni {0,1,4,5}.
+
+**18.** NOT A=101001. Indeks bit 1 adalah {0,3,5}, unsur semesta yang tidak termasuk A.
+
+**19.** Kirim setiap subset A ke $w$ bit indikator keanggotaan. Untuk setiap mask, ambil subset indeks bit bernilai 1. Operasi maju dan mundur saling membalik karena tiap indeks mempunyai tepat satu nilai indikator.
+
+**20.** Irisan A dengan A∪B sama A: setiap anggota A pasti berada pada gabungan; setiap anggota irisan pasti berada pada A. Maka keduanya mempunyai elemen sama. Pemetaan mask mempertahankan irisan dan gabungan, memberikan identitas bitwise.
+
+**21.** AND A,B=001001; NOT=110110. NOT A=110010 dan NOT B=010100; OR=110110. OR A,B=101111; NOT=010000. NOT A AND NOT B=010000. Kedua hukum terverifikasi.
+
+**22.** AND 000101 dengan 011011 memberi 000001, bukan 000101. Bit posisi 2 pada subset yang diminta absen dari mask kedua.
+
+**23.** AND=000000, jadi saling lepas.
+
+**24.** Identitas AND adalah 11111111: tidak menghapus bit mana pun. Angka 1 ditulis 00000001 dan jika dipakai sebagai mask AND, ia hanya mempertahankan bit 0.
+
+**25.** Nilai awal 208, kurangi satu 207=11001111. AND=11000000 (192). Berikut: 192 AND 191 (10111111)=10000000; 128 AND 127=00000000. Tiga iterasi, bobot awal 3.
+
+**26.** 64=01000000; 63=00111111; AND=0, jadi 64 pangkat dua. 72=01001000; 71=01000111; AND=01000000 nonnol, jadi bukan pangkat dua.
+
+**27.** Pada setiap posisi, jika B_i=0 maka XOR dua kali dengan nol tidak berubah; jika B_i=1 maka XOR membalik bit dua kali dan kembali ke awal. Berlaku di seluruh indeks, jadi kata sama. Alternatif: asosiativitas, A XOR (B XOR B)=A XOR 0=A.
+
+**28.** Pada konvensi 1=open, seri adalah OR, hasil 1 karena satu kontak terbuka. Paralel adalah AND, hasil 0 karena satu jalur tetap tertutup (terhubung). Bila konvensi diganti 1=terhubung, interpretasi operasi tertukar.
+
+##### Tingkat C
+
+**29.** DNF $(\neg a\land b)\lor(a\land\neg b)$, yaitu XOR.
+
+**30.** Maxterm untuk 00: $(a\lor b)$; untuk 11: $(\neg a\lor\neg b)$. CNF berupa AND dua maxterm, juga XOR.
+
+**31.** Semua baris positif memiliki a=1, sedangkan b,c bebas. DNF $a\land(\neg b\land\neg c\lor\neg b\land c\lor b\land\neg c\lor b\land c)$. Di dalam kurung mencakup semua kombinasi b,c sehingga 1. Hasil a.
+
+**32.** DNF $(\neg a\land\neg b\land\neg c)\lor(\neg a\land b\land c)\lor(a\land b\land\neg c)$. Setiap dua baris positif berjarak Hamming dua, sehingga tidak ada pasangan yang hanya berbeda satu variabel dan dapat digabung melalui satu literal bebas. Satu minterm dengan variabel terhapus akan merangkum sebuah kubus masukan, tidak dapat tepat mencakup tiga baris saja. Ini bukan klaim bahwa seluruh bentuk aljabar lain tidak bisa disederhanakan.
+
+**33.** Untuk a=0, $(\neg a\land f_0)\lor(a\land f_1)$ menjadi $f_0$, sama f(0,...). Untuk a=1, menjadi $f_1$, sama f(1,...). Semua kemungkinan a tertangani, jadi identitas.
+
+**34.** Dengan a=0, f0=c. Dengan a=1, f1=b. Maka ekspresi asal hanyalah bentuk Shannon untuk kedua fungsi sisa.
+
+**35.** NOT a=NAND(a,a). Untuk OR, gunakan NAND(NAND(a,a),NAND(b,b)). Menurut De Morgan, negasi dari $\neg a\land\neg b$ adalah $a\lor b$.
+
+**36.** NOT a=NOR(a,a). AND a,b=NOR(NOR(a,a),NOR(b,b)), dari negasi $(\neg a\lor\neg b)$.
+
+**37.** Parity 1 pada tepat delapan dari enam belas baris. Jika suatu suku DNF mengabaikan satu input, mengubah bit itu tidak memengaruhi suku tetapi membalik parity. Maka semua suku harus memuat empat literal dan menutupi satu baris saja. Minimal delapan minterm. Rantai XOR 4 input membutuhkan 3 operasi XOR dan pohon dua tingkat juga 3 XOR, dengan kedalaman 2.
+
+**38.** Terpisah, tiap keluaran satu AND dan satu OR: total 4 gerbang. Bersama, satu AND untuk t dan dua OR: total 3. Asumsi fan-out yang memungkinkan t dibaca kedua keluaran.
+
+**39.** s=0,c=1. Relasi a+b=2, dan s+2c=2.
+
+**40.** a+b+c_in=2. Sum XOR tiga bit =0; carry=1, karena dua input bernilai 1.
+
+**41.** Dari bit 0: 1+1+0 memberi s0=0,c1=1. Bit 1: 0+0+1 memberi s1=1,c2=0. Bit 2: 1+1+0 memberi s2=0,c3=1. Bit 3: 1+0+1 memberi s3=0,c4=1. Bagian rendah 0010, hasil penuh 10010 (18).
+
+**42.** G=$1\lor(0\land0)=1$, P=$0\land1=0$. Ringkasan memberi carry keluaran 1 untuk masukan 0 maupun 1.
+
+##### Tingkat D
+
+**43.** Dasar 0,1. Prefiks 0 pada urutan maju memberi 00,01. Prefiks 1 pada urutan balik memberi 11,10. Semua tetangga 00→01→11→10 berbeda satu bit, dan 10→00 juga satu bit.
+
+**44.** Biner 1010, geser kanan 0101. XOR=1111. Gray dari 10 adalah 1111.
+
+**45.** Decode dari kiri: bit tinggi 1, kedua $1\oplus1=0$, ketiga $0\oplus1=1$, terakhir $1\oplus0=1$. Biner 1011, nilai 11.
+
+**46.** 7=0111, geser 0011, Gray 0100. 8=1000, geser 0100, Gray 1100. Perubahan pada posisi 3 saja.
+
+**47.** Dari konstruksi refleksi, kode pertama seluruh nol. Kode terakhir mempunyai prefiks 1 dan bagian bawah sama dengan kode pertama dari urutan panjang w−1 (seluruh nol). Jadi kode terakhir hanya bit tertinggi satu. Keduanya berbeda tepat satu posisi.
+
+**48.** Biner 0111→1000, empat posisi berbeda. Gray 0100→1100 berbeda satu posisi. Ini jarak untuk transisi nilai yang berurutan, bukan jaminan jarak untuk semua pasangan kode.
+
+**49.** Semua 16 pattern empat bit adalah Gray sah. Jika Gray 1100 (angka 8) mengalami pembalikan bit tertinggi, hasil 0100 (angka 7), masih sah, sehingga format Gray sendiri tidak mendeteksi. Bahkan perubahan satu bit dapat mengubah dari 0 ke 15, karena Gray 0000→1000.
+
+**50.** Ada $2^{12}=4096$ subset. Setiap pasangan bertetangga pada urutan Gray mengubah tepat satu keanggotaan. Pembaruan jumlah bobot bisa menjadi satu penjumlahan atau pengurangan, tetapi masih ada 4096 objek (umum $2^n$). Waktu enumerasi semua objek tidak menjadi subeksponensial hanya dari pemilihan urutan.
+
+#### Pembahasan evaluasi
+
+**E1.** x=10101101 memiliki nilai unsigned 173 dan signed −83. Shift kanan logis dua memberi 00101011 (43). Shift kanan aritmetis dua memberi 11101011, signed −21 (floor −83/4). Rotasi kiri dua: shift kiri 10110100, dua bit tinggi yang keluar kembali jadi dua bit rendah 10, sehingga hasil 10110110.
+
+**E2.** Mask m=(2^3−1)2¹=00001110. Formula $x'=(x\land\neg m)\lor(v2^s)$: di dalam field bit lama nol akibat AND dengan komplemen mask, OR memberi bit v; di luar field bagian v nol karena v<2^k dan mask komplemen 1, jadi bit asal dipertahankan. Pada x=11100101, kosongkan field dengan 11110001 memberi 11100001. v=2 bergeser satu menjadi 00000100. Hasil 11100101. Pada soal ini field lama memang 010, sehingga hasil tidak berubah; ekstraksi shift kanan satu dan mask 111 memverifikasi v=2. Nilai 8 tidak muat dalam tiga bit. Tolak atau potong menjadi nol hanya jika format mengizinkan.
+
+**E3.** Pemetaan χ_A mencatat 1 pada indeks anggota A dan nol lainnya. Setiap mask memberikan subset dengan indeks bit 1, sehingga kedua arah saling membalik. Keanggotaan irisan adalah kondisi 'kedua', gabungan 'minimal satu', komplemen 'bukan anggota dalam semesta', beda simetris 'tepat satu'; ini sama dengan definisi AND, OR, NOT, XOR. Kesetaraan berlaku tiap koordinat. Lebar w menentukan semesta; mengubah w mengubah arti komplemen dan identitas semua 1.
+
+**E4.** x=10101000. AND x−1 memberi 10100000; berikutnya 10000000; terakhir 00000000. Tiga langkah. Dalam representasi unsigned nonnol, x mempunyai bit 1 paling rendah pada posisi j, semua bawah nol. Pengurangan satu mengganti bit j menjadi nol dan semua bawah menjadi satu, bit atas tetap. AND mengosongkan j dan mempertahankan bit satu di atas, sehingga bobot berkurang tepat satu. Ulang hingga bobot 0; jumlah langkah sama dengan bobot awal.
+
+**E5.** Minterm:
+$(\neg a\land b\land\neg c)\lor(\neg a\land b\land c)\lor(a\land b\land\neg c)\lor(a\land b\land c)$.
+Faktorkan b, lalu semua kombinasi a,c memberi 1, hasil b. Dekomposisi Shannon a: f0=b dan f1=b. Bentuk $(\neg a\land b)\lor(a\land b)=b$.
+
+**E6.** Parity membalik output bila satu masukan dibalik. Suatu suku AND dari DNF yang benar pada baris positif tetapi menghilangkan variabel x akan tetap benar ketika x dibalik, kontradiksi dengan perubahan parity. Maka setiap suku yang benar memuat semua variabel dan hanya mencakup satu baris. Parity mempunyai $2^{n-1}$ baris benar bagi n≥1, dibuktikan dengan membalik satu bit; DNF perlu minimal sejumlah itu. XOR tree n masukan menggunakan n−1 operasi XOR dan kedalaman $\lceil\log_2n\rceil$ jika dibuat seimbang. Perbandingan tergantung basis gerbang, model kedalaman, dan asumsi fan-out; tidak membuktikan waktu fisik tertentu.
+
+**E7.** Half adder pertama $a+b=p+2u$ dengan p=a XOR b, u=a AND b. Half kedua $p+c=s+2v$ dengan s=p XOR c dan v=p AND c. u dan v tidak dapat keduanya satu, maka carry baru $u\lor v$ dan $a+b+c=s+2c'$. Kalikan relasi kolom i dengan $2^i$, jumlahkan dari 0 sampai w−1. Seluruh carry interior muncul di kedua sisi dan saling batal, menghasilkan $A+B+c_0=S+2^wc_w$. Untuk carry awal nol, ini tepat penjumlahan unsigned penuh.
+
+**E8.** Nilai 01011111=95 dan 10100101=165. Jumlah penuh 260=100000100₂; carry akhir 1, bagian rendah 00000100. XOR=11111010 (250). XOR tidak memasukkan carry sehingga hasilnya berbeda.
+
+**E9.** Rekursi refleksi memberi prefiks berbeda pada dua paruh dan tidak ada duplikasi oleh induksi. Dalam paruh, jarak satu diwarisi; antarparuh memakai suffix sama karena refleksi; penutup siklik memakai suffix awal sama juga. Formula langsung g=x XOR (x>>1) memberi bit atas x atas, setiap bit lain XOR dua bit biner bersebelahan. Pada paruh bit atas 0, ini sama dengan Gray bagian bawah. Pada paruh bit atas 1, XOR bit tertinggi bagian bawah terbalik dan dua bit lain XOR tetap; itu identik dengan encoding komplemen bagian bawah, yakni urutan balik. Karena dasar sama, kedua konstruksi identik. Decoder memulihkan bit atas x=g dan rekursi $x_i=g_i\oplus x_{i+1}$; karena XOR terhadap bit yang sama mengembalikan semula, decoder unik. Angka 11=1011, shift kanan 0101, Gray 1110. Dekode bit biner dari kiri: 1,0,1,1. Hasil 11.
+
+**E10.** Gray bertujuan mengecilkan perubahan antara indeks bertetangga. Karena semua pattern w-bit sah, jarak minimum keseluruhan codebook hanya satu, sehingga kesalahan satu bit bisa menghasilkan codeword sah lain. Contoh 0000 pada Gray empat bit menandai 0; balik bit tertinggi ke 1000, Gray itu menandai 15. Tidak ada indikator kesalahan dalam format. Kode deteksi/koreksi menambah pembatas atau redundansi agar sejumlah kata tidak sah dan codeword berjauhan. Unit berikut mengukur jarak tersebut secara formal.
+
+#### Sumber dan batas
+
+- [K6] Lehman, Leighton, Meyer, [*Mathematics for Computer Science*, 18 Mei 2015](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), §§3.3–3.4 pp48–55, Problems 3.5–3.6 pp63–65 serta 3.13–3.16 pp69–70, aktual. DNF/CNF, identitas Boolean, basis gerbang, half/full adder dan gagasan penggabungan paralel digunakan sebagai dasar teknik sintesis.
+- [K9] Claude E. Shannon, [*A Symbolic Analysis of Relay and Switching Circuits* (1938)](https://www.cs.virginia.edu/~evans/greatworks/shannon38.pdf), §II reprint pp472–476, dibaca secara visual (PDF halaman 2–6). Konvensi 1=open, dualitas, ekspansi Shannon (10a/b), koreksi analogi Taylor p475 dan absorpsi (15b) p476 dinyatakan jelas.
+- [K19] [RISC-V Unprivileged ISA 20240411, RV32I v2.1](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), §§1.4.1–1.4.2, aktual: aturan logical immediate, shift dan operasi bitwise register; bukan klaim aturan bahasa C atau latency.
+- [K27] [Princeton COS 226, Fall 2010, Combinatorial Search](https://www.cs.princeton.edu/courses/archive/fall10/cos226/lectures/99CombinatorialSearch.pdf), slide 30–32 aktual, refleksi Gray, enumerasi subset dan konteks sensor. Tidak mengklaim paten asli Gray dibaca penuh. Rumus encode/decode XOR dan pembuktian jarak adalah derivasi pedagogis.
+- PCO membahas logika dasar dan mesin abstrak; unit ini menerapkan representasi kata berlebar, operasi field, isomorfisme mask, sintesis biaya, dan kode transisi, tanpa mengklaim ulang unit PCO. Materi fisika sakelar dan implementasi perangkat keras nanti dipelajari pada domain arsitektur komputer.
+
+**Checklist:** Saya bisa membedakan nilai kata dan pattern bit, memodifikasi field tanpa merusak posisi lain, memetakan himpunan ke mask, menyintesis fungsi Boolean dari spesifikasi, membuktikan carry, dan mengode/dekode Gray serta memahami batasnya.
+
+### Bab 5.1 B — Jarak kode, koreksi galat, dan representasi keadaan
+
+Kode bukan hanya cara memadatkan informasi. Ia juga dapat memasukkan redundansi (kelebihan struktur terencana) untuk mendeteksi bahwa informasi berubah, memulihkan data di bawah asumsi galat tertentu, atau memastikan sebuah kata bit merepresentasikan keadaan yang benar.
+
+Dalam bab ini kita mempelajari model matematis galat substitusi bit: sejumlah posisi bit dibalik, tetapi panjang kata tidak berubah. Kehilangan bit, penyisipan, galat analog, serangan aktif, dan waktu peralihan fisik membutuhkan model lain.
+
+#### RDI05.05 — Jarak Hamming dan batas deteksi galat
+
+##### Kumpulan kata kode
+
+Sebuah pesan adalah elemen dalam suatu himpunan M. Pengodean panjang tetap e memetakan setiap pesan ke kata panjang n:
+
+```math
+e:M\to\{0,1\}^n.
+```
+
+Agar pesan dapat dipulihkan tanpa galat, e harus injektif. Himpunan citranya $C=e(M)$ disebut codebook atau himpunan kata kode sah.
+
+Jika M berukuran $2^k$, maka $|C|=2^k$ dan k≤n. Dalam bahasa kode blok biner, parameter $(n,k)$ menandai panjang kata kode dan jumlah bit informasi, jika pesan memang berupa seluruh string k-bit. Parameter itu tidak sendirinya menjamin bahwa kode linier atau mampu mengoreksi galat.
+
+Sebagai contoh, encode satu bit menjadi 000 bila pesan 0, dan 111 bila pesan 1. Hanya dua dari delapan kata panjang tiga sah. Kata lainnya menjadi redundansi yang memungkinkan pendeteksian dan koreksi.
+
+##### Jarak Hamming
+
+Jarak Hamming dinamai dari Richard Hamming. Untuk dua kata dengan panjang sama, jaraknya adalah banyak posisi yang berbeda.
+
+```math
+d_H(x,y)=|\{i:x_i\ne y_i\}|.
+```
+
+Setara dengan bobot bit dari XOR:
+
+```math
+d_H(x,y)=\mathrm{wt}(x\oplus y).
+```
+
+Bobot Hamming $\mathrm{wt}(z)$ adalah jumlah bit 1 pada z. Pada contoh x=101100 dan y=111010, XOR=010110, memiliki tiga bit 1. Jadi d_H=3.
+
+Jarak Hamming merupakan metrik pada kata-kata dengan panjang tetap:
+
+- Tidak negatif, dan nol tepat ketika kedua kata sama.
+- Simetris karena perbedaan posisi tidak bergantung arah.
+- Memenuhi ketaksamaan segitiga $d_H(x,z)\le d_H(x,y)+d_H(y,z)$.
+
+Bukti segitiga: setiap posisi yang berbeda antara x dan z harus berbeda antara x dan y atau antara y dan z (atau keduanya). Maka indikator perbedaan x,z pada setiap posisi tidak melebihi jumlah dua indikator lain. Jumlahkan semua indikator; hasilnya ketaksamaan di atas.
+
+Untuk panjang berbeda, metrik ini tidak didefinisikan tanpa suatu aturan ekstensi. Mengganti simbol, menyisipkan simbol dan menghapus simbol adalah model galat yang berbeda.
+
+##### Jarak minimum codebook
+
+Misalkan C mempunyai setidaknya dua kata kode. Jarak minimumnya
+
+```math
+d_{\min}(C)=\min_{\substack{u,v\in C\\u\ne v}}d_H(u,v).
+```
+
+Untuk codebook $\{000,111\}$, jarak minimum 3. Untuk codebook seluruh kata tiga bit, jarak minimum 1.
+
+Jika C hanya punya satu kata, komunikasi tidak mempunyai ambiguitas pesan di dalam codebook, dan rumus minimum atas pasangan kosong tidak terdefinisi secara biasa. Kita tidak menggunakan rumus d_min pada kasus ini tanpa konvensi terpisah.
+
+Dalam kode biner linier, codebook adalah subruang dari $\mathbb F_2^n$; XOR dari dua kata sah kembali sah. Maka
+
+```math
+d_{\min}(C)=\min_{\substack{c\in C\\c\ne0}}\mathrm{wt}(c).
+```
+
+Bukti: untuk setiap pasangan berbeda, x XOR y ialah kata kode nonnol dan bobotnya sama jarak keduanya. Sebaliknya setiap kata kode nonnol berjarak bobotnya dari kata nol, yang juga sah. Kedua himpunan nilai jarak minimum sama. Ini hanya berlaku untuk kode linier (atau setiap codebook yang tertutup terhadap XOR dan mengandung nol).
+
+##### Galat dan deteksi
+
+Model galat: pengirim mengirim c∈C. Kanal membalik posisi yang ditandai 1 pada vektor galat e, sehingga penerima melihat
+
+```math
+r=c\oplus e.
+```
+
+Jumlah galat adalah $\mathrm{wt}(e)=d_H(c,r)$. Decoder deteksi memeriksa apakah r∈C.
+
+Jika jumlah galat berada dari 1 sampai d_min−1, r tidak mungkin kata kode sah lain: bila sah, jaraknya dari c kurang dari jarak minimum. Maka sekurang-kurangnya satu status 'kode tidak sah' dapat memicu deteksi.
+
+Conversely, ada dua kata sah pada jarak d_min. Membalik posisi yang membedakan keduanya mengubah c menjadi kata sah lain tepat setelah d_min galat. Penerima yang hanya melihat r tidak bisa mengetahui apakah r dikirim langsung atau hasil kerusakan c. Jadi batas jaminan deteksi melalui keanggotaan adalah d_min−1.
+
+Perhatikan perbedaan antara 'dapat mendeteksi **hingga** t perubahan arbitrer' dan 'terkadang mendeteksi lebih dari t'. Jarak minimum memberi jaminan terburuk; beberapa pola galat di luar batas tetap terdeteksi, sementara beberapa lainnya tidak.
+
+##### Koreksi dan bola Hamming
+
+Bola Hamming radius t di sekitar kata c adalah kumpulan semua kata yang berjarak paling banyak t dari c.
+
+Decoder koreksi t galat harus dapat membedakan bola dari tiap codeword: jika sebuah r berada dalam dua bola, ia bisa berasal dari dua pesan berbeda dengan jumlah galat yang masih dibolehkan.
+
+Jika $d_{\min}\ge2t+1$, bola-bola tersebut lepas. Andaikan r berjarak ≤t dari c1 dan c2 berbeda. Ketaksamaan segitiga memberi $d_H(c_1,c_2)\le2t$, kontradiksi.
+
+Jika $d_{\min}\le2t$, ambil dua codeword yang mencapai jarak minimum d. Pada posisi yang sama, biarkan r sama. Pada d posisi yang berbeda, pilih sebagian untuk mengikuti c1 dan sisanya c2, sehingga jarak ke masing-masing paling besar t (misalnya bagi posisi itu sedekat mungkin separuh). Maka terdapat r di kedua bola. Koreksi t arbitrary flips tidak mungkin dijamin.
+
+Jadi syarat perlu dan cukup adalah
+
+```math
+d_{\min}\ge2t+1,\qquad
+t_{\max}=\left\lfloor\frac{d_{\min}-1}{2}\right\rfloor.
+```
+
+K28 p2 menyatakan formula koreksi dengan pecahan $(d_{\min}-1)/2$; jumlah galat harus bilangan bulat, sehingga perlu floor. Pada p5, syarat kode t-error-correcting yang dicantumkan sebagai jarak 2t+1 perlu dibaca sebagai minimal 2t+1, tidak harus tepat sama.
+
+##### Batas jumlah codeword
+
+Bola radius t pada kata biner panjang n berisi
+
+```math
+B(n,t)=\sum_{i=0}^{t}\binom ni,\qquad 0\le t\le n.
+```
+
+Alasannya: kata pada jarak i diperoleh dengan memilih tepat i posisi untuk dibalik, masing-masing pilihan menghasilkan kata berbeda.
+
+Jika C mengoreksi t galat, bola lepas dan seluruhnya berada dalam ruang $2^n$ kata. Maka
+
+```math
+|C|\sum_{i=0}^{t}\binom ni\le2^n.
+```
+
+Untuk |C|=$2^k$ dan t=1,
+
+```math
+2^k(1+n)\le2^n
+\quad\Longleftrightarrow\quad
+2^{n-k}\ge n+1.
+```
+
+Ini batas bola Hamming. Jika semua bola tepat mengisi seluruh ruang, kode disebut perfect untuk radius tersebut. Kesetaraan pada batas jumlah tidak otomatis membuktikan eksistensi kode; kita harus memberikan konstruksi dengan jarak yang benar.
+
+Contoh untuk k=4, candidate n=6 tidak cukup untuk koreksi satu galat karena $2^{6-4}=4<7$. n=7 memungkinkan secara batas karena $2^{7-4}=8=7+1$. Hamming (7,4) akan membuktikan bahwa batas bisa dicapai.
+
+##### Deteksi dan koreksi bukan fungsi yang sama
+
+Misalkan codebook {000,111}, r=011. Kata sah terdekat adalah 111 pada jarak satu, sedangkan 000 pada jarak dua.
+
+Jika kita diberi janji maksimal satu galat, decoder benar mengembalikan 111. Jika sebenarnya dua galat terjadi dari pesan 000, hasil r yang sama muncul dan decoder terdekat akan salah mengembalikan 111.
+
+Jadi kemampuan koreksi satu tidak berarti penerima selalu mengenali ketika telah terjadi dua galat. Pilih model:
+
+- Hanya deteksi: r yang bukan kata kode ditolak, tidak mengklaim memperbaiki.
+- Koreksi berbatas: ubah ke kata kode yang unik dalam radius yang dijamin.
+- Koreksi-dan-deteksi tambahan: perlu redundansi/aturan tambahan yang memungkinkan membedakan pola di luar radius.
+
+Secara umum, untuk koreksi hingga t dan deteksi (menolak) pola galat dengan jumlah antara t+1 dan u, decoder dapat memakai bola radius t jika $d_{\min}\ge t+u+1$. Alasannya: suatu kata diterima yang berjarak ≤u dari codeword asal dan ≤t dari codeword berbeda akan menyebabkan kedua codeword berjarak ≤u+t, dilarang syarat. Jika jarak lebih kecil dari batas, dapat dipilih pola di jalur terpendek yang membuat ambiguitas antara 'perlu memperbaiki' dan 'perlu menolak', selama u≥t. Untuk u=2,t=1, jarak minimum 4 cukup.
+
+Ini menjelaskan mengapa kode berjarak 3 dapat mengoreksi satu **atau** mendeteksi dua jika hanya memeriksa keanggotaan, tetapi tidak sekaligus menjamin pembedaan dua galat ketika menjalankan koreksi satu.
+
+#### RDI05.06 — Paritas, pengulangan dan kode koreksi Hamming
+
+##### Bit paritas
+
+Paritas (*parity*) berarti ganjil atau genap. Tambahkan satu bit p pada data $m_1,\ldots,m_k$ agar bobot seluruh kata menjadi genap:
+
+```math
+p=m_1\oplus\cdots\oplus m_k.
+```
+
+Misalnya data 1011 memiliki tiga bit 1, sehingga p=1. Kata lengkap (data lalu p) adalah 10111, bobot 4 genap.
+
+Penerima menghitung XOR seluruh bit. Jika hasil 1, terjadi galat dengan bobot ganjil karena membalik satu bit mengubah paritas.
+
+Jika jumlah bit dibalik genap, paritas tidak berubah. Maka kode paritas genap mempunyai jarak minimum 2 untuk k≥1: tidak ada dua kata sah berjarak 1, tetapi kata nol dan kata dengan tepat satu bit data satu (beserta bit paritas satu) berjarak 2.
+
+Akibatnya kode mendeteksi segala pola satu galat dan sebenarnya setiap pola bobot ganjil. Tetapi dua galat tidak terdeteksi. Paritas tidak memberi informasi posisi galat: dua kesalahan satu bit berbeda menghasilkan indikator yang sama, yaitu 1.
+
+##### Kode pengulangan dan mayoritas
+
+Kode pengulangan panjang r untuk satu bit mengirim $0^r$ atau $1^r$. Jarak minumnya r.
+
+Jika r=3, kode mengoreksi satu galat dengan mayoritas: kata diterima memiliki sedikitnya dua bit yang masih benar. Jika r=5, mengoreksi dua galat.
+
+Untuk panjang genap r=4, pada dua galat bisa terjadi ikatan dua nol dan dua satu, sehingga koreksi dua arbitrer tidak mungkin. Batasnya floor((4−1)/2)=1.
+
+Jika kita mengodekan setiap dari k bit informasi secara independen dengan pengulangan tiga kali, panjang total 3k dan jumlah codeword $2^k$. Jarak minimum 3. Kode keseluruhan menjamin koreksi satu galat total; dapat saja mengoreksi banyak galat yang tersebar paling banyak satu per blok. Tidak otomatis mengoreksi dua galat yang terkumpul dalam satu blok.
+
+Laju kode $R=k/n$ mengukur proporsi bit informasi per bit kode. Untuk pengulangan tiga, R=1/3. Kita akan membuat kode yang memiliki laju lebih tinggi untuk koreksi satu galat sambil tetap memakai struktur linier.
+
+##### Matriks pengecekan paritas
+
+Gunakan lapangan biner $\mathbb F_2$: jumlah adalah XOR dan perkalian bit adalah AND. Sebuah matriks $H$ dengan r baris dan n kolom menentukan himpunan
+
+```math
+C=\{c\in\mathbb F_2^n:Hc=0\}.
+```
+
+Kita menggunakan c sebagai vektor kolom dan H berukuran r×n. K28 MIT memakai konvensi vektor baris dan matriks pengecekan n×r (perkalian $cH$). Keduanya setara dengan transposisi, tetapi tidak boleh mencampur dimensi.
+
+Himpunan C adalah kernel H dan merupakan subruang. Jika rank H=r, dimensinya $n-r$, jumlah kata kode $2^{n-r}$. Kita bisa memilih $k=n-r$ bit informasi asal setelah menentukan cara encoding yang injektif.
+
+Jika kanal mengirim c dan menerima $y=c+e$ (penjumlahan dalam lapangan biner), definisikan syndrome
+
+```math
+s=Hy=H(c+e)=He.
+```
+
+Istilah syndrome dari Yunani *syndromē*, kejadian yang datang bersama. Pada kode ini syndrome adalah vektor indikator pola pelanggaran persamaan paritas.
+
+Jika e hanya membalik satu bit i, e=e_i (vektor basis dengan 1 pada i), sehingga $s=He_i$ persis kolom ke-i matriks H.
+
+Untuk koreksi satu galat, kolom-kolom H harus nonnol dan saling berbeda; jika ada kolom nol, pembalikan posisi itu tidak terdeteksi. Jika dua kolom identik, dua galat satu bit di posisi masing-masing tidak dapat dibedakan.
+
+Jika r bit syndrome tersedia, ada $2^r-1$ syndrome nonnol, jadi jumlah posisi maksimum untuk koreksi satu galat adalah $2^r-1$.
+
+##### Konstruksi Hamming (7,4)
+
+Pilih r=3 sehingga tersedia tujuh vektor nonnol tiga bit. Bentuk H dengan kolom ke-i merupakan biner dari i untuk i=1,...,7, ditulis dari nilai bit rendah ke tinggi sebagai baris:
+
+```math
+H=\begin{pmatrix}
+1&0&1&0&1&0&1\\
+0&1&1&0&0&1&1\\
+0&0&0&1&1&1&1
+\end{pmatrix}.
+```
+
+Baris pertama memeriksa posisi 1,3,5,7 (angka dengan bit bernilai 1 pada posisi terendah); kedua posisi 2,3,6,7; ketiga posisi 4,5,6,7.
+
+Konvensi posisi kode dari kiri ke kanan bernomor 1 sampai 7 pada bab ini. Bit syndrome kita tulis sebagai $(s_1,s_2,s_4)$ sesuai baris H. Nilai indeks galat adalah $s_1+2s_2+4s_4$. Jangan membaca tuple tersebut sebagai digit biner berurutan MSB ke LSB tanpa membalik urutan.
+
+Kita gunakan posisi 1,2,4 untuk paritas, posisi 3,5,6,7 untuk data. Misal empat data d1,d2,d3,d4. Kata kode berbentuk
+
+```math
+c=(p_1,p_2,d_1,p_4,d_2,d_3,d_4)^{\mathsf T}.
+```
+
+Supaya Hc=0, harus
+
+```math
+\begin{aligned}
+p_1&=d_1\oplus d_2\oplus d_4,\\
+p_2&=d_1\oplus d_3\oplus d_4,\\
+p_4&=d_2\oplus d_3\oplus d_4.
+\end{aligned}
+```
+
+Setiap data empat bit bebas menentukan paritas secara unik. Maka tabel kode memiliki 16 kata berbeda. Tiga kolom posisi 1,2,4 membentuk matriks identitas tiga, sehingga rank(H)=3 dan dimensi kernel 7−3=4, sesuai.
+
+Kita dapat menulis matriks generator G berukuran 7×4 untuk konvensi kolom:
+
+```math
+G=\begin{pmatrix}
+1&1&0&1\\
+1&0&1&1\\
+1&0&0&0\\
+0&1&1&1\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix}.
+```
+
+Dari definisi paritas, HG=0; baris data 3,5,6,7 membentuk identitas, sehingga G injektif. Semua pesan menghasilkan kata sah, dan jumlahnya sama dengan kardinalitas kernel, jadi citra G tepat C.
+
+##### Contoh encoding dan decoding
+
+Pesan data $(d_1,d_2,d_3,d_4)=(1,0,1,1)$.
+
+```math
+\begin{aligned}
+p_1&=1\oplus0\oplus1=0,\\
+p_2&=1\oplus1\oplus1=1,\\
+p_4&=0\oplus1\oplus1=0.
+\end{aligned}
+```
+
+Maka kata kode c dalam urutan posisi 1..7 adalah 0110011.
+
+Pemeriksaan:
+
+- Posisi 1,3,5,7: 0 XOR 1 XOR 0 XOR 1 =0.
+- Posisi 2,3,6,7: 1 XOR 1 XOR 1 XOR 1 =0.
+- Posisi 4,5,6,7: 0 XOR 0 XOR 1 XOR 1 =0.
+
+Andaikan posisi 5 dibalik (0 menjadi 1), kata diterima 0110111.
+
+Syndrome dihitung dari baris H:
+
+```math
+s_1=1,\qquad s_2=0,\qquad s_4=1.
+```
+
+Indeks $1+2\cdot0+4\cdot1=5$. Balik kembali bit 5. Kata kode diperoleh dan posisi 3,5,6,7 menghasilkan data 1011.
+
+Jika syndrome nol dan model menjamin paling banyak satu galat, kata tidak rusak. Tanpa jaminan itu, syndrome nol hanya berarti kata yang diterima berada di kernel H; beberapa pola galat banyak bit juga punya syndrome nol.
+
+Catatan K28, pp4–5: langkah 'syndrome nol berarti tidak ada galat' memerlukan asumsi satu-galat yang sedang dibahas pada sumber. Kita nyatakan asumsi tersebut setiap kali menggunakannya.
+
+##### Bukti jarak minimum Hamming (7,4)
+
+Setiap error vector berbobot satu mempunyai syndrome kolom H nonnol, sehingga bukan codeword nonnol dalam kernel. Setiap vektor berbobot dua menghasilkan XOR dua kolom berbeda; hasil tidak nol, sehingga juga bukan codeword.
+
+Maka jarak minimum sekurang-kurangnya 3, menggunakan karakterisasi jarak minimum kode linier.
+
+Ada vektor berbobot tiga yang sah, yaitu bit satu pada posisi 1,2,3. Kolom 1 XOR kolom 2 = kolom 3; XOR ketiganya nol. Maka jarak minimum tepat 3.
+
+Bola radius satu di sekitar 16 codeword masing-masing mempunyai 8 kata. Karena jarak minimum 3, bola-bola lepas. Total $16\cdot8=128=2^7$. Jadi kode Hamming (7,4) sempurna untuk radius satu. Setiap kata diterima mempunyai tepat satu codeword pada jarak nol atau satu.
+
+Ini juga menerangkan keterbatasan decoder: tidak ada kata di luar semua bola yang dapat langsung ditolak sebagai 'terlalu jauh', sebab seluruh ruang habis terbagi.
+
+##### Bentuk umum keluarga Hamming
+
+Untuk r≥2, ambil semua $2^r-1$ kolom biner r-bit nonnol yang berbeda. Setiap vektor satu galat memiliki syndrome unik, sehingga t=1 dapat dikoreksi. Matriks H memiliki kolom basis untuk setiap posisi $2^j$ (j=0,...,r−1), maka rank r.
+
+Parameter:
+
+```math
+n=2^r-1,\qquad k=n-r,\qquad
+R=\frac{k}{n}=1-\frac{r}{2^r-1}.
+```
+
+Kode ini mempunyai d_min=3, karena untuk r≥2 terdapat kolom berbeda u,v dan u XOR v nonnol yang juga menjadi kolom, menghasilkan kata nonnol berbobot 3.
+
+Bola satu galat berukuran n+1=2^r. Banyak codeword $2^{n-r}$, sehingga total volume $2^n$. Kode perfect untuk satu galat. Contoh r=4 memberi $(15,11)$.
+
+Laju mendekati 1 ketika r bertambah, tetapi jaminan galat tetap satu per blok. Kita tidak boleh menyatakan bahwa laju tinggi berarti persentase galat yang dapat dikoreksi tinggi. Koreksi satu dari n menjadi proporsi yang makin kecil, walaupun toleransi satu posisi berapa pun tetap sah.
+
+##### Dua galat yang menipu decoder Hamming
+
+Gunakan kata c=0000000 (sah). Balik bit posisi 1 dan 2. Hasil r=1100000, syndrome kolom 1 XOR kolom 2=kolom 3. Decoder satu galat akan membalik posisi 3, memperoleh 1110000 yang sah namun salah.
+
+Bila tujuannya hanya deteksi, syndrome r nonnol dan dua galat terdeteksi. Bila decoder langsung memperbaiki, ia tidak mengetahui bahwa syndrome berasal dari XOR dua kolom alih-alih satu kolom.
+
+Inilah miscorrection (koreksi salah). Perfect radius satu berarti semua kata bertetangga dengan satu codeword, bukan berarti decoder bisa membedakan setiap pola galat arbitrer.
+
+##### Extended Hamming: SECDED
+
+Tambahkan satu bit overall parity pada codeword Hamming (7,4) agar seluruh delapan bit berbobot genap. Ini disebut extended Hamming (8,4).
+
+Jarak minimum menjadi 4: kata nonnol dari kode asal minimal berbobot 3. Jika bobot asal ganjil, bit tambahan menambah satu; jika bobot asal genap, bobotnya sudah setidaknya 4. Terdapat kata asal berbobot 3 yang menjadi kata baru berbobot 4. Karena extended code linier, jarak minimum tepat 4.
+
+Singkatan SECDED berarti *single-error correction, double-error detection*, koreksi satu galat, deteksi dua galat tanpa mengoreksi salah, jika model menjamin maksimal dua galat. Gunakan syndrome s dari tujuh posisi asal, dan E yaitu paritas keseluruhan delapan bit:
+
+| Syndrome s | E | Interpretasi dengan asumsi ≤2 flip | Tindakan |
+|---|---:|---|---|
+| nol | 0 | tidak ada galat | terima |
+| nonnol | 1 | satu galat di posisi asal | balik posisi syndrome |
+| nol | 1 | satu galat di bit ekstra | balik bit ekstra |
+| nonnol | 0 | dua galat | tandai gagal, jangan koreksi |
+
+Mengapa baris terakhir? Dua flip memberi E=0. Jika keduanya pada tujuh posisi asal, XOR dua kolom berbeda nonnol. Jika satu pada posisi asal dan satu pada bit ekstra, syndrome kolom posisi asal nonnol. Maka dua galat selalu menghasilkan syndrome nonnol E=0.
+
+Tiga atau lebih flip berada di luar janji. Contoh tiga flip dapat menghasilkan E=1 dan syndrome yang mengundang koreksi salah. Empat flip yang merupakan beda codeword bisa lolos dengan kedua pemeriksaan nol. Jangan menggunakan tabel untuk klaim koreksi/deteksi tak berbatas.
+
+Konstruksi extended ini merupakan pengayaan yang diturunkan dari hasil d_min dan paritas. K28 menyajikan Hamming satu galat, bukan klaim bahwa semua teknologi ECC memakai tepat format contoh.
+
+#### RDI05.07 — Pengodean keadaan binary, one-hot dan keadaan tidak sah
+
+##### Keadaan abstrak vs representasinya
+
+Mesin keadaan yang telah dipelajari pada PCO memiliki himpunan keadaan Q serta aturan transisi. Pada tahap representasi, kita memilih fungsi injektif
+
+```math
+e:Q\to\{0,1\}^w.
+```
+
+Tidak semua pola bit harus memiliki arti keadaan sah. Kata $z$ valid jika $z\in e(Q)$.
+
+Sebuah decoder pada domain valid $\mathrm{dec}:e(Q)\to Q$ memenuhi $\mathrm{dec}(e(q))=q$. Untuk pola di luar e(Q), kita perlu menentukan kebijakan: gagal, keadaan galat, pemulihan ke reset, atau tindakan lain yang benar menurut spesifikasi.
+
+Ini bukan materi baru tentang bagaimana DFA mengenali bahasa; yang baru adalah memilih representasi konkret, menghitung jumlah kode tidak sah, dan membuktikan bahwa operasi bit mewakili transisi abstrak.
+
+##### Binary encoding
+
+Jika jumlah keadaan $N\ge1$, kode minimal panjang tetap membutuhkan $w=\lceil\log_2N\rceil$ bit. Bukti batas bawah: terdapat hanya $2^w$ pola bit; injeksi tidak mungkin bila $2^w<N$. Batas tercapai dengan memberi ID 0,...,N−1 dan mengodekannya secara biner.
+
+Untuk N=1, secara matematis w=0 (satu kata kosong); implementasi fisik atau format mungkin memilih setidaknya satu bit. N=0 tidak digunakan sebagai mesin yang memiliki keadaan awal.
+
+Contoh lima keadaan Q={Idle,Load,Process,Wait,Done}, kode 000,001,010,011,100. Tiga pattern 101,110,111 tidak sah.
+
+Dengan kode berurutan ini, predikat valid adalah nilai unsigned kurang dari 5. Tetapi jika pemetaan memakai pattern yang dipilih tidak berurutan (misalnya Gray tertentu), predikat valid harus memeriksa himpunan kode yang sebenarnya. Tidak dapat selalu memakai batas angka N.
+
+##### One-hot encoding
+
+One-hot berarti tepat satu bit menyala. Untuk N keadaan, gunakan N bit. Kode keadaan q_i adalah vektor basis: 1 pada posisi i, 0 pada seluruh posisi lain.
+
+Untuk contoh empat keadaan A,B,C,D, satu konvensi ialah A=0001, B=0010, C=0100, D=1000.
+
+Jumlah pola valid N, jumlah pola tidak valid $2^N-N$. Predikat valid ialah $\mathrm{wt}(z)=1$. Dengan identitas penghapusan bit rendah, untuk kata unsigned, valid juga jika $z\ne0$ dan $z\land(z-1)=0$.
+
+Dua kode one-hot berbeda memiliki jarak Hamming tepat 2: bit aktif lama menjadi nol, bit aktif baru menjadi satu. Karena itu setiap flip satu bit menyebabkan zero-hot (semua mati) atau multi-hot (lebih dari satu aktif) sehingga dapat terdeteksi melalui predikat valid.
+
+One-hot tidak dengan sendirinya mengoreksi satu galat. Contoh r=0000 dapat berasal dari semua kode one-hot melalui satu flip, sehingga decoder tidak bisa mengetahui keadaan sebelumnya.
+
+Dua flip bisa mengubah satu kode one-hot sah menjadi kode lain, dengan menghapus satu posisi dan mengaktifkan satu lainnya.
+
+Binary minimal cenderung memakai lebih sedikit bit; one-hot dapat menyederhanakan pembacaan kondisi 'berada pada keadaan tertentu' menjadi membaca satu bit. Kita tidak menyatakan satu lebih cepat dalam seluruh hardware. Sekalipun ukuran tabel, jumlah bit, dan logika abstrak dapat dihitung, biaya implementasi bergantung arsitektur dan teknologi.
+
+##### Menentukan transisi sebagai fungsi pada kode
+
+Ambil mesin abstrak empat keadaan dengan input u∈{0,1}. Jika u=0, keadaan tetap. Jika u=1, pindah A→B→C→D→A.
+
+Dengan binary encoding A=00, B=01, C=10, D=11, transisi pada u=1 adalah inkremen modulo 4; pada u=0 tetap. Misalkan bit kode $z_1,z_0$. Formula
+
+```math
+z'_0=z_0\oplus u,\qquad
+z'_1=z_1\oplus(z_0\land u).
+```
+
+Ini half-adder dua posisi dengan carry yang sama. Cek untuk D=11,u=1: bit rendah 1 XOR 1=0, carry z0 AND u=1, bit tinggi 1 XOR 1=0, hasil A.
+
+Untuk one-hot A=0001,B=0010,C=0100,D=1000, transisi u=1 adalah rotasi melingkar kiri satu; u=0 tetap. Untuk semua kode valid, kedua representasi menjalankan transisi abstrak yang sama.
+
+Untuk input yang sah, rotasi mempertahankan bobot satu. Namun pola zero-hot tetap nol, pola multi-hot tetap mempunyai bobot semula. Rotasi saja tidak memperbaiki keadaan tidak sah; perlu pemeriksaan dan kebijakan penanganan.
+
+##### Contoh tiga keadaan dan root recovery
+
+Gunakan keadaan A,B,C dengan aturan u=0 tetap, u=1 A→B→C→A. Pilihan binary A=00,B=01,C=10, pola 11 tidak sah. Kita mendefinisikan jika kode 11 muncul, transisi berikutnya menuju A dan memberi indikator fault=1, untuk setiap u.
+
+Berikut tabel spesifikasi representasi lengkap:
+
+| Kode kini | u | Kode berikut | fault saat ini |
+|---|---:|---|---:|
+| 00 | 0 | 00 | 0 |
+| 00 | 1 | 01 | 0 |
+| 01 | 0 | 01 | 0 |
+| 01 | 1 | 10 | 0 |
+| 10 | 0 | 10 | 0 |
+| 10 | 1 | 00 | 0 |
+| 11 | 0 | 00 | 1 |
+| 11 | 1 | 00 | 1 |
+
+Tabel mencakup semua 8 kombinasi kode/input. Indikator fault=$z_1\land z_0$.
+
+Kebijakan recovery ke A berarti mengembalikan **representasi valid**, bukan berarti memulihkan keadaan abstrak yang ada sebelum galat. Bila perangkat sebelumnya di C atau B lalu rusak ke 11, kita tidak dapat menyimpulkan keadaan sebelumnya dari kode 11. Reset mungkin membuang informasi penting. Kebijakan harus disepakati menurut kebutuhan sistem.
+
+Dalam desain yang harus menahan output aman sepanjang keadaan rusak, aturan output perlu mencakup keadaan tidak sah, bukan hanya transisi berikutnya.
+
+K28b (MIT 6.004 S17 Ch6 annotated slides) menunjukkan desain yang memasukkan pemetaan kondisi unused state ke keadaan awal. Kita menjadikan hal itu kebijakan eksplisit dan memberi indikator fault, bukan menyatakan bahwa mengatur reset selalu benar untuk setiap kebutuhan.
+
+##### Jangan menganggap semua don’t-care aman
+
+Don’t-care dalam tabel sintesis berarti spesifikasi tidak peduli output untuk baris tertentu. Alat penyederhanaan dapat memilih 0 atau 1 sesuai biaya. Ini berbeda dari baris yang harus menghasilkan fault=1 dan next state A.
+
+Misalkan pola 11 dinyatakan tak peduli sebab tidak reachable dalam model ideal. Ekspresi hasil sintesis bisa memetakan 11 ke 11, atau kode sah yang lain, atau output tak diinginkan; semuanya memenuhi spesifikasi yang memang tidak memberikan syarat pada 11.
+
+Jika kita menuntut pemulihan, baris itu bukan don’t-care. Kita harus menguji hasil yang sesuai kebijakan.
+
+Lebih jauh, 'keadaan tidak sah' berbeda dari 'keadaan sah tetapi tidak terjangkau dari initial state'. Pola yang merepresentasikan q memang sah, meski jalur input dari q0 tidak pernah mencapai q. Pertanyaan legalitas representasi dan pertanyaan reachability adalah dua predikat terpisah.
+
+#### RDI05.08 — Invarian representasi dan batas jumlah keadaan
+
+##### Properti yang harus dipertahankan
+
+Invarian berasal dari Latin *invarians*, tidak berubah. Dalam model program atau mesin, ini adalah properti yang benar pada keadaan awal dan tetap benar setelah setiap transisi yang diizinkan.
+
+Definisikan V(z) sebagai 'z kode valid'. Misalkan s adalah transisi representasi $F(z,u)$, sedangkan $\delta(q,u)$ transisi abstrak. Untuk implementasi sah, kita menginginkan:
+
+- **Basis:** kode reset $z_0=e(q_0)$ valid.
+- **Penutupan:** untuk setiap z valid dan input u sah, $F(z,u)$ valid.
+- **Kebenaran representasi:** $F(e(q),u)=e(\delta(q,u))$.
+
+Syarat ketiga lebih kuat dari penutupan; sebuah implementasi yang selalu kembali ke A valid, tetapi mungkin tidak menjalankan mesin abstrak yang dimaksud.
+
+Kita dapat menambahkan output abstraction: jika O(z,u) merupakan fungsi keluaran representasi dan out(q,u) keluaran abstrak, tuntut $O(e(q),u)=\operatorname{out}(q,u)$ selama z valid.
+
+Bukti keseluruhan melalui induksi panjang jejak input: awal cocok; bila kode pada langkah t sama e(q_t), maka kode berikut $F(e(q_t),u_t)=e(\delta(q_t,u_t))=e(q_{t+1})$. Output sama karena kondisi output. Maka semua jejak yang diizinkan cocok dengan model abstrak.
+
+Jika model memperbolehkan galat di dalam representasi antara langkah-langkah, basis/step ideal tidak cukup. Kita harus memperluas relasi transisi untuk memasukkan galat serta membuktikan properti penanganan yang benar. Invarian dalam model ideal tidak otomatis menjamin keadaan fisik tidak rusak.
+
+##### Contoh invarian field yang saling terikat
+
+Sebuah kata 4-bit mengodekan dua keadaan sistem: p=bit 0 menunjukkan 'proses aktif', r=bit 1 menunjukkan 'hasil siap'. Bit 2 dan 3 harus nol. Aturan logis $r=1$ hanya jika p=0 (contoh proses selesai sebelum hasil tersedia).
+
+Tentukan valid bila:
+
+- Bit cadangan 2,3 nol.
+- $(p\land r)=0$.
+
+Maka kode valid dalam urutan bit 3..0 adalah 0000,0001,0010. Pola 0011 dilarang walaupun setiap field secara terpisah mempunyai nilai biner yang sah.
+
+Operasi mulai proses harus menetapkan p=1 dan r=0 dalam satu transisi abstrak. Operasi selesai proses menetapkan p=0 dan r=1. Operasi membaca hasil berlaku sesuai spesifikasi dan dapat menghapus r. Jika masing-masing perubahan dilakukan tanpa mempertimbangkan invarian pasangan, pattern perantara 0011 atau keadaan yang salah mungkin muncul pada model langkah yang lebih halus.
+
+Kita perlu menyatakan pada tingkat mana keadaan diamati: jika suatu perubahan merupakan satu transisi abstrak atomik, tahap internal tidak menjadi keadaan yang diamati. Implementasi nyata yang dapat diamati antaroperasi memerlukan mekanisme sinkronisasi/tata cara update yang sesuai. Bab ini membuktikan relasi state abstrak saja; tidak memberikan jaminan concurrency produksi tanpa model tambahan.
+
+##### Batas jumlah keadaan pada gabungan field
+
+Representasi w bit hanya memiliki $2^w$ pattern. Jika V adalah predikat valid, jumlah keadaan yang benar-benar dapat direpresentasikan $|\{z:V(z)\}|$, tidak lebih dari $2^w$.
+
+Contoh sebelumnya memiliki tiga keadaan valid dari 16 pattern (dua bit cadangan nol, dan satu dari empat kombinasi dua bit lain tidak sah).
+
+Jika dua subsistem punya $N_1$ dan $N_2$ keadaan sah, product state abstrak paling banyak $N_1N_2$, jika semua pasangan boleh dianggap kondisi sistem. Jika ada syarat keterkaitan, sebagian pasangan dapat mustahil atau tidak terjangkau.
+
+Contoh dua field memakai kode minimal bagi mesin 5 dan 3 keadaan (lebar 3 dan 2), gabungan lebar 5. Ada 32 pattern kata tetapi hanya 15 kombinasi valid bila kedua keadaan bebas. Jika gabungan direpresentasikan secara indeks tunggal, 15 kondisi itu dapat disimpan dalam 4 bit, walaupun ekstraksi/transisi bisa lebih rumit.
+
+Ini batas cardinality, bukan teorema bahwa selalu lebih bijak melakukan packing minimal. Pemisahan field memudahkan akses independen dan bisa mempertahankan struktur tertentu; representasi padat mengurangi ruang. Pilih sesuai kebutuhan, kemudian validasi operasi.
+
+##### Lebar input tidak menentukan jumlah keadaan
+
+Sebuah mesin dengan w bit state yang membaca m bit input per langkah memiliki paling banyak $2^w$ state pattern. Lebar input menentukan banyak label input yang dapat dipilih, sampai $2^m$, bukan jumlah state.
+
+Untuk tabel transisi naif yang mencakup seluruh pattern state dan input, jumlah baris adalah $2^{w+m}$. Jika keluaran memiliki k bit plus w next-state bit, tabel penuh memakai $2^{w+m}(w+k)$ bit dalam model tabel literal.
+
+Contoh N=5 keadaan, w=3, m=2, k=1. Ada 32 baris kemungkinan, masing-masing empat bit output; tabel 128 bit. Dari 32 baris, 5×4=20 baris berawal dari state sah; sisanya 12 memerlukan kebijakan untuk pattern invalid. One-hot untuk lima keadaan memakai w=5, tabel literal menjadi jauh lebih besar, tetapi one-hot bisa menghasilkan logika langsung yang lebih sederhana daripada tabel literal. Ukuran tabel bukan satu-satunya biaya.
+
+##### Reachability, pengujian berhingga dan batas bukti
+
+Jika mesin deterministik diketahui paling banyak N state dan kita tahu seluruh transisi, setiap keadaan yang reachable memiliki lintasan terpendek dari q0 dengan paling banyak N−1 langkah. Bukti: bila lintasan terpendek mengandung keadaan berulang, segmen siklus dapat dihapus sehingga lintasan lebih pendek. Karena itu lintasan terpendek mengunjungi paling banyak N keadaan berbeda.
+
+Kita dapat memeriksa penutupan invarian pada seluruh state reachable menggunakan penelusuran graf sampai tidak ada state baru, atau secara simbolis dengan bukti induksi.
+
+Namun pengujian kotak hitam dengan hanya input/output tidak otomatis mengungkap identitas state internal. K28b Ch6 menyebut bahwa dengan batas K dan reset, mencoba seluruh input K-langkah akan melewati semua state reachable. Fakta tentang kunjungan itu benar, tetapi jika kata 'menemukan perilaku' diartikan bahwa seluruh perilaku masa depan sudah dapat diidentifikasi dari output uji panjang K saja, klaim tersebut terlalu kuat. Kita bedakan cakupan state dari pembuktian kesetaraan perilaku.
+
+Contoh dua mesin unary Moore masing-masing tiga keadaan:
+
+- Mesin A mempunyai siklus tiga keadaan dengan keluaran 0,0,1, lalu berulang.
+- Mesin B mulai pada state keluaran 0, lalu menuju siklus dua keadaan berkeluaran 0,1 bergantian.
+
+Dari waktu 0 hingga 3, keduanya memberi 0,0,1,0. Pada waktu 4, A memberi 0 tetapi B memberi 1. Maka pengamatan sampai tiga langkah tidak cukup membuktikan kedua mesin setara, walaupun masing-masing memiliki hanya tiga state.
+
+Untuk **membandingkan dua mesin deterministik lengkap yang diketahui** dengan m dan n keadaan, kita dapat menggunakan graf produk pasangan state. Perbedaan output, jika ada, ditemukan pada suatu pasangan reachable. Setiap pasangan reachable dapat dicapai dengan kata panjang ≤mn−1. Jadi bagi Moore, membandingkan output setelah seluruh kata sepanjang maksimal mn−1 cukup; bagi Mealy, cek juga keluaran transisi berikut untuk setiap input, sehingga panjang maksimal mn cukup. Ini batas cukup, bukan selalu minimal.
+
+Jika dua mesin memiliki keadaan hidden, antarmuka berbeda, atau input selain alfabet yang ditetapkan, hasil di atas tidak dapat langsung diterapkan. Dan bila tidak ada batas state sama sekali, setiap kumpulan tes berhingga mungkin gagal menjangkau perilaku yang baru muncul setelah lebih banyak langkah.
+
+##### Menyimpulkan desain representasi
+
+Pemilihan binary minimal mengurangi jumlah bit dan dapat mengurangi ukuran tabel. One-hot menambah jumlah bit tetapi memberi kondisi per-state sederhana serta deteksi semua satu-flip pada pattern ideal yang benar. Gray mengurangi perubahan bit bagi transisi yang urutannya cocok, tetapi tidak otomatis melakukan deteksi. Hamming menyediakan redundansi dengan batas koreksi tertentu, sehingga dapat dipakai untuk melindungi suatu kata data jika model galat sesuai.
+
+Kita membedakan empat tujuan:
+
+1. Kapasitas representasi cukup untuk membedakan keadaan.
+2. Predikat legalitas jelas untuk seluruh pattern.
+3. Transisi dan output sesuai semantik serta mempertahankan invarian.
+4. Bila ada model galat, deteksi/pemulihan memiliki jaminan yang didefinisikan dan diuji terhadap model tersebut.
+
+Tidak ada satu kode yang otomatis memenuhi keempatnya hanya dengan nama 'binary', 'Gray', 'one-hot', atau 'Hamming'.
+
+#### Latihan bertingkat
+
+Pada setiap kata bit, gunakan urutan posisi sebagaimana dinyatakan. Untuk Hamming (7,4), posisi 1..7 ditulis dari kiri ke kanan, paritas pada 1,2,4. Syndrome $(s_1,s_2,s_4)$ dipetakan ke indeks $s_1+2s_2+4s_4$.
+
+##### Tingkat A — Metrik dan batas
+
+**1.** Hitung jarak Hamming 110010 dan 100111.
+
+**2.** Hitung bobot Hamming 00101101. Apa jaraknya dari 00000000?
+
+**3.** Hitung jarak minimum codebook $\{0000,0011,1100,1111\}$.
+
+**4.** Untuk kode dengan jarak minimum 5, berapa maksimum flip yang dijamin terdeteksi jika hanya menguji keanggotaan? Berapa maksimum flip yang dijamin dikoreksi?
+
+**5.** Untuk jarak minimum 4, apakah koreksi dua galat selalu mungkin? Jelaskan melalui ketaksamaan bola.
+
+**6.** Buktikan ketaksamaan segitiga jarak Hamming dengan memeriksa posisi berbeda.
+
+**7.** Untuk n=5 dan t=1, hitung ukuran bola Hamming. Untuk t=2?
+
+**8.** Apakah kode dengan 16 kata panjang 6 dapat mengoreksi satu galat? Gunakan batas volume.
+
+**9.** Untuk jumlah data k=5, apakah n=8 cukup menurut batas Hamming koreksi satu? Bagaimana n=9? Apakah jawaban 'cukup menurut batas' otomatis membuktikan eksistensi?
+
+**10.** Pada kode linier, mengapa jarak minimum cukup dihitung dari kata kode nonnol terhadap nol? Berikan alasan ketertutupan.
+
+**11.** Codebook {000,111}, penerima 101. Kata mana yang dipilih decoder terdekat? Jika asalnya 000 dan galat dua, apa masalahnya?
+
+##### Tingkat B — Paritas, Hamming, dan SECDED
+
+**12.** Tambahkan paritas genap di akhir data 11010. Hitung paritasnya.
+
+**13.** Jika satu bit data pada kata soal 12 berubah, bagaimana hasil XOR keseluruhan? Bagaimana jika tepat dua bit berubah?
+
+**14.** Kode pengulangan lima bit untuk satu data. Berapa t yang dijamin dikoreksi? Berapa laju?
+
+**15.** Pesan 10 diulang tiga kali per bit. Tulis kata kode. Terima 100001, lakukan majority per blok. Apakah hasil pasti benar terhadap pesan asal? Hitung galat aktual.
+
+**16.** Dalam Hamming (7,4), enkode data 1100.
+
+**17.** Pada kata kode soal 16, balik bit posisi 6. Hitung syndrome dan dekode.
+
+**18.** Apakah 1010101 merupakan kata kode Hamming sah? Gunakan persamaan paritas. Bila bukan, dan model maksimal satu galat, posisi mana yang dibalik?
+
+**19.** Tunjukkan vektor dengan bit 1 pada posisi 1,2,3 adalah kata kode sah.
+
+**20.** Tunjukkan matriks H mempunyai rank 3 dan kode berisi 16 kata.
+
+**21.** Untuk r=4, hitung parameter Hamming n,k dan laju.
+
+**22.** Untuk kode Hamming dengan 31 bit, berapa jumlah bit pengecekan r, dan berapa bit informasi?
+
+**23.** Jelaskan mengapa kolom nol dalam H membuat satu galat tidak terdeteksi.
+
+**24.** Jelaskan mengapa dua kolom sama dalam H membuat lokasi satu galat ambigu.
+
+**25.** Dari kata nol, terjadi flip lokasi 2 dan 5 pada Hamming (7,4). Berapa syndrome indeks dan tindakan decoder satu galat? Apakah outputnya benar?
+
+**26.** Dari kode Hamming extended (8,4) nol, balik posisi ekstra saja. Tentukan syndrome asal dan overall parity serta tindakan.
+
+**27.** Pada extended (8,4) nol, balik posisi 3 dan 4. Hitung syndrome dan overall parity, lalu tindakan yang benar.
+
+**28.** Pada extended (8,4) nol, balik tiga posisi 1,2,3. Apa hasil syndrome dan overall parity? Jika memakai aturan SECDED walaupun janji ≤2 dilanggar, apa yang terjadi?
+
+**29.** Buktikan jarak minimum extended Hamming (8,4) tepat 4 tanpa menghafal parameter.
+
+**30.** Berapa total volume bola Hamming radius satu untuk Hamming (15,11)? Apakah perfect?
+
+##### Tingkat C — Pengodean state
+
+**31.** Mesin memiliki 9 keadaan abstrak. Berapa minimum bit kode biner tetap dan berapa pattern tidak sah jika semua keadaan dipakai?
+
+**32.** Untuk 9 keadaan one-hot, berapa bit dan pattern tidak sah?
+
+**33.** Kode one-hot lebar 5: klasifikasikan 00100,00000,00011 sebagai valid atau tidak, dan alasan.
+
+**34.** Buktikan bahwa satu flip selalu mengubah kode one-hot sah menjadi kode tidak sah, tetapi tidak memberi koreksi unik.
+
+**35.** Berikan contoh satu flip pada binary encoding empat keadaan yang tidak dapat dideteksi lewat legalitas representasi.
+
+**36.** Misal mesin lima keadaan dikodekan dengan 000,010,011,101,111. Apakah predikat integer <5 benar untuk memvalidasi pattern? Beri kontra-contoh.
+
+**37.** Dalam mesin tiga keadaan A=00,B=01,C=10, u=1 memajukan A→B→C→A, u=0 menahan state. Dari A, jalankan urutan input 1,0,1,1. Tulis jejak kode.
+
+**38.** Gunakan kebijakan kode 11 memulihkan ke A dengan fault=1. Bila mesin membaca input 0 saat code 11, apa kode berikut dan indikator fault? Apakah itu mengoreksi keadaan asal?
+
+**39.** Mesin empat keadaan A=0001,B=0010,C=0100,D=1000 one-hot, u=1 rotasi kiri. Mulai C dan input 1,1,0,1. Tulis jejak.
+
+**40.** Jika format yang sama mendapat pattern 0011 dan terus melakukan rotasi, apakah menjadi valid? Jelaskan secara aljabar.
+
+##### Tingkat D — Invarian dan batas state
+
+**41.** Pada model dua field p dan r dari bab, klasifikasikan 0000,0001,0010,0011,0100.
+
+**42.** Sebuah operasi selalu memetakan seluruh state valid menjadi 0000. Apakah itu cukup membuktikan operasi menjalankan mesin abstrak yang dimaksud? Berikan alasan.
+
+**43.** Nyatakan tiga syarat basis, penutupan, dan kecocokan semantik representasi. Buktikan bahwa kecocokan jejak mengikuti induksi.
+
+**44.** Dua subsistem memiliki 6 dan 5 keadaan valid. Berapa batas maksimum kombinasi? Berapa bit jika masing-masing disimpan dalam field minimal, dan berapa bit jika gabungan memakai indeks minimal?
+
+**45.** Mesin dengan 6 keadaan mempunyai 3 bit state dan 2 bit input. Jika output 3 bit dan next state 3 bit, berapa baris tabel naif dan berapa total bit tabel? Berapa baris state/input yang valid?
+
+**46.** Untuk mesin lengkap berhingga maksimal 12 keadaan, berapa panjang lintasan terpendek maksimum yang diperlukan untuk mencapai satu keadaan reachable? Buktikan.
+
+**47.** Bedakan kode state tidak sah dan kode sah yang tidak terjangkau dari initial. Buat contoh mesin dengan satu keadaan sah tetapi tidak reachable.
+
+**48.** Dua Moore machine diketahui mempunyai 3 dan 4 keadaan. Berapa batas cukup panjang kata untuk menemukan perbedaan output jika ada? Jelaskan graf produk.
+
+**49.** Mengapa menguji semua kata input hingga panjang K, bagi suatu mesin tersembunyi dengan maksimal K keadaan, tidak selalu membuktikan kesetaraan perilakunya dengan mesin usulan? Berikan kontra-contoh tiga keadaan.
+
+**50.** Bandingkan binary minimal, one-hot, Gray dan Hamming berdasarkan kapasitas, legalitas dan model galat. Jangan mengasumsikan satu paling cepat.
+
+#### Evaluasi bab
+
+Setiap butir 4 poin: 1 konsep/model, 2 langkah/bukti, 1 hasil. Target 32/40 dan minimal 3 poin pada E1, E3, E5, E6, E9.
+
+**E1.** Buktikan syarat koreksi t galat arbitrer $d_{\min}\ge2t+1$ dengan dua arah melalui bola Hamming. Turunkan batas jumlah codeword.
+
+**E2.** Untuk 8 pesan berbeda yang diwakili seluruh string data 3-bit, uji apakah panjang kode 5 memungkinkan koreksi satu galat menurut batas volume. Uji juga panjang 6, dan jelaskan perbedaan syarat perlu vs konstruksi yang benar.
+
+**E3.** Bangun matriks Hamming (7,4) dengan kolom biner 1..7, bukti rank dan jarak minimum tepat 3, lalu jelaskan syndrome satu galat.
+
+**E4.** Enkode data 0110. Balik bit posisi 7, hitung syndrome, koreksi, dan ekstrak pesan. Semua indeks harus sesuai konvensi.
+
+**E5.** Perlihatkan contoh dua galat yang menipu decoder Hamming (7,4). Kemudian perluas ke extended Hamming (8,4), hitung syndrome dan overall parity untuk pola yang sama dan jelaskan tindakan.
+
+**E6.** Buktikan jarak minimum extended Hamming (8,4) adalah 4 dan jelaskan empat baris aturan SECDED di bawah asumsi maksimal dua flip. Berikan satu contoh tiga galat yang tidak boleh dianggap terjamin dikoreksi.
+
+**E7.** Mesin enam keadaan abstrak memakai encoding biner berurutan dan memiliki satu bit input, dua bit output. Hitung lebar minimal, pola invalid, dan ukuran tabel penuh. Ulang untuk one-hot (jumlah baris saja) dan bahas trade-off.
+
+**E8.** Untuk mesin tiga keadaan yang ditetapkan dalam bab, turunkan rumus Boolean next-state dua bit dari tabel dengan pemulihan 11→00. Tentukan output fault. Periksa seluruh jenis input ketika state 11.
+
+**E9.** Buktikan kecocokan representasi dan trace melalui induksi, dan berikan satu kontra-contoh implementasi yang mempertahankan invarian legalitas tetapi gagal semantik.
+
+**E10.** Dua mesin Mealy diketahui lengkap dan deterministik, masing-masing memiliki 5 dan 6 keadaan. Buktikan bahwa kata pembeda bila ada mempunyai panjang paling banyak 30. Bedakan hasil ini dari cakupan state tunggal dengan batas 5 atau 6.
+
+#### Pembahasan latihan
+
+##### Tingkat A
+
+**1.** XOR 110010 dengan 100111 memberi 010101, bobot 3. Jadi jarak 3.
+
+**2.** Kata memiliki empat bit 1. XOR dengan nol menghasilkan kata itu sendiri, jadi jarak 4.
+
+**3.** Jarak 0000 ke 0011 adalah 2. Codebook linier (tertutup XOR), dan setiap kata nonnol berbobot 2 atau 4, maka jarak minimum 2.
+
+**4.** Deteksi hingga $5-1=4$ flip arbitrer melalui keanggotaan. Koreksi hingga $\lfloor(5-1)/2\rfloor=2$.
+
+**5.** Tidak. Jika ada dua codeword berjarak 4, ambil kata yang mengikuti dua posisi dari codeword pertama dan dua posisi dari kedua pada bagian yang berbeda. Ia berjarak dua dari keduanya; decoder tidak dapat menjamin koreksi dua galat.
+
+**6.** Jika x_i≠z_i, paling tidak salah satu kondisi x_i≠y_i atau y_i≠z_i harus benar; jika keduanya salah, x_i=y_i=z_i, kontradiksi. Jadi indikator kiri paling besar jumlah indikator kanan. Jumlahkan semua indeks untuk memperoleh $d_H(x,z)\le d_H(x,y)+d_H(y,z)$.
+
+**7.** Radius satu: $\binom50+\binom51=1+5=6$. Radius dua menambahkan $\binom52=10$, hasil 16.
+
+**8.** Volume yang dibutuhkan $16(1+6)=112$, lebih dari $2^6=64$. Mustahil.
+
+**9.** Untuk n=8,k=5, perlu $2^{3}=8\ge9$, salah. Untuk n=9,k=5, $2^{4}=16\ge10$, benar. Ini hanya syarat perlu; harus dibuat codebook dengan jarak minimum setidaknya tiga untuk membuktikan keberadaan.
+
+**10.** Kode linier mengandung nol dan tertutup XOR. Untuk dua kata berbeda c1,c2, XOR nonnol berada di C dan bobotnya sama jarak. Sebaliknya setiap kata nonnol memiliki jarak dari nol yang sama dengan bobotnya. Maka menghitung minimum bobot nonnol sudah cukup.
+
+**11.** 101 berjarak 1 dari 111 dan 2 dari 000. Decoder memilih 111. Jika asal 000 dengan flip posisi 1 dan 3, decoder salah. Janji maksimum satu galat telah dilanggar.
+
+##### Tingkat B
+
+**12.** Data 11010 mempunyai tiga bit 1; p=1, hasil 110101 dengan empat bit 1.
+
+**13.** XOR seluruh kata awal 0. Satu flip menukar XOR ke 1; dua flip mengembalikannya menjadi 0. Paritas menangkap semua flip berjumlah ganjil, bukan genap.
+
+**14.** Jarak antara 00000 dan 11111 adalah 5, sehingga t_max=2. Laju informasi satu bit per lima bit kode, R=1/5.
+
+**15.** Kode untuk data 10 adalah 111000. Kata diterima 100001: blok 100 mayoritas 0, blok 001 mayoritas 0; decoder menghasilkan 00. Asal 111000 berubah pada posisi 2,3,6, yaitu tiga galat, termasuk dua dalam blok pertama. Batas satu per blok dilanggar; tidak ada jaminan benar.
+
+**16.** Data 1100: $p_1=1\oplus1\oplus0=0$, $p_2=1\oplus0\oplus0=1$, $p_4=1\oplus0\oplus0=1$. Urutan 1..7: 0111100.
+
+**17.** Posisi 6 semula 0, menjadi 1; kata diterima 0111110. Syndrome dari satu flip adalah kolom 6 yaitu $(0,1,1)$ (urutan s1,s2,s4), indeks 0+2+4=6. Balik posisi 6, peroleh 0111100; data posisi 3,5,6,7 =1100.
+
+**18.** 1010101 memiliki bit 1 pada posisi 1,3,5,7. XOR indeks $1\oplus3\oplus5\oplus7=0$ (direpresentasikan sebagai tiga bit). Semua persamaan H terpenuhi, sehingga sah. Dengan asumsi maksimal satu flip, tidak ada bit yang perlu dibalik. Data posisi 3,5,6,7 adalah 1101.
+
+**19.** Kolom 1=(1,0,0), kolom 2=(0,1,0), kolom 3=(1,1,0). XOR ketiga memberi nol, sehingga vektor 1110000 berada di kernel H.
+
+**20.** Kolom 1,2,4 adalah tiga vektor basis, jadi rank≥3 dan hanya ada tiga baris, sehingga rank=3. Teorema rank-nullity memberi dimensi kernel 7−3=4; ruang biner berdimensi empat mempunyai $2^4=16$ vektor.
+
+**21.** r=4 memberi n=$2^4-1=15$, k=15−4=11. R=11/15.
+
+**22.** n=31=$2^5-1$, maka r=5, k=31−5=26.
+
+**23.** Jika kolom i nol, error e_i mempunyai syndrome $He_i=0$, sehingga hasil r juga berada dalam kernel H. Uji legalitas tidak menangkap perubahan itu.
+
+**24.** Bila kolom i dan j sama, syndrome error tunggal e_i identik dengan e_j. Penerima tidak bisa menentukan lokasi mana yang salah dari syndrome. Selain itu $e_i+e_j$ berada dalam kernel dan berbobot dua, menurunkan jarak minimum.
+
+**25.** Syndrome indeks $2\oplus5=7$. Decoder satu galat akan membalik posisi 7, sehingga menghasilkan kata sah dengan bit 1 pada 2,5,7. Karena asal nol, koreksi salah; dua galat bukan bagian janji decoder.
+
+**26.** Tujuh bit asli tetap semua nol, syndrome nol. Paritas keseluruhan E=1 karena bit tambahan menjadi satu. Tabel SECDED dengan asumsi ≤2 mengoreksi bit tambahan, pulih ke nol.
+
+**27.** Syndrome indeks $3\oplus4=7$ nonnol; dua flip memberi overall parity E=0. Tindakan tandai galat dua bit dan jangan mengoreksi.
+
+**28.** Syndrome $1\oplus2\oplus3=0$; overall parity E=1 karena tiga flip. Aturan untuk asumsi ≤2 akan salah menafsirkan sebagai satu galat pada bit tambahan dan membaliknya. Hasil memiliki bit 1 pada 1,2,3,8 dan sah secara extended tetapi salah. Ini contoh kegagalan bila janji dilanggar.
+
+**29.** Setiap kata kode asal nonnol berbobot minimal 3, dan ada satu berbobot 3. Tambahan paritas membuat seluruh bobot genap: bobot 3 menjadi 4, bobot 4 tetap 4, bobot lebih besar tetap ≥4. Maka bobot minimum extended tepat 4. Extended linier karena paritas adalah XOR, sehingga jarak minimum sama bobot nonnol minimum.
+
+**30.** Ada $2^{11}$ codeword dan bola radius satu berukuran 16. Volume $2^{11}\cdot16=2^{15}$. Karena jarak minimum 3, bola lepas; volume sama seluruh ruang, jadi perfect.
+
+##### Tingkat C
+
+**31.** $2^3=8<9\le16=2^4$. Minimum 4 bit, pattern tidak sah 16−9=7.
+
+**32.** One-hot memakai 9 bit, total 512 pattern, valid 9, tidak sah 503.
+
+**33.** 00100 valid karena tepat satu bit 1; 00000 tidak sah karena tidak ada bit aktif; 00011 tidak sah karena dua bit aktif.
+
+**34.** Kode sah tepat satu bit aktif. Membalik bit aktif menghasilkan semua nol; membalik bit mati menghasilkan dua bit aktif. Keduanya tidak sah. Tetapi semua nol dapat berasal dari pembalikan bit aktif berbagai kode yang berbeda; koreksi tidak unik secara umum untuk N≥2.
+
+**35.** Empat keadaan memakai seluruh 00,01,10,11. Flip bit dari 00 menjadi 01 menghasilkan kode sah lain; uji legalitas tidak mendeteksi.
+
+**36.** Predikat <5 menerima 100 (4) yang bukan anggota daftar sah; ia menolak 101 (5) dan 111 (7) yang justru sah. Gunakan predikat keanggotaan set kode yang benar.
+
+**37.** Mulai 00(A); u=1 ke 01(B); u=0 tetap 01; u=1 ke 10(C); u=1 ke 00(A). Jejak 00,01,01,10,00.
+
+**38.** Berikutnya 00(A), fault=1. Tindakan ini memulihkan kode sah menurut kebijakan, bukan memperoleh keadaan asal yang hilang. Beberapa kemungkinan asal dapat menghasilkan pattern 11 akibat galat.
+
+**39.** Mulai 0100(C); u=1 →1000(D); u=1 →0001(A); u=0 tetap 0001; u=1 →0010(B). Jejak 0100,1000,0001,0001,0010.
+
+**40.** Tidak. Rotasi permutasi indeks, sehingga bobot Hamming tetap 2. Semua kode one-hot sah berbobot satu. Pattern 0011 dan seluruh rotasinya tetap invalid, kecuali ditangani oleh aturan yang bukan sekadar rotasi.
+
+##### Tingkat D
+
+**41.** 0000 valid; 0001 valid dengan p=1,r=0; 0010 valid dengan p=0,r=1; 0011 tidak sah karena p dan r sama-sama 1; 0100 tidak sah karena bit cadangan indeks 2 bernilai 1.
+
+**42.** Tidak. Operasi memelihara legalitas tetapi mungkin merusak semantik. Misalnya keadaan abstrak punya aturan tetap saat u=0. Jika berada pada B yang sah tetapi operasi selalu menuju A, penutupan berlaku namun kecocokan transisi gagal.
+
+**43.** Basis $z_0=e(q_0)$; penutupan $V(z)\implies V(F(z,u))$ untuk input u sah; kecocokan $F(e(q),u)=e(\delta(q,u))$. Basis induksi memberi keadaan awal cocok. Jika pada langkah t, $z_t=e(q_t)$, maka $z_{t+1}=F(e(q_t),u_t)=e(q_{t+1})$. Maka setiap langkah cocok. Tambahkan kondisi kesamaan output untuk menyimpulkan jejak observasi cocok. Kecocokan dengan delta sah juga mengimplikasikan penutupan.
+
+**44.** Kombinasi maksimum 6×5=30. Field minimal butuh 3+3=6 bit. Indeks gabungan perlu $\lceil\log_2 30\rceil=5$ bit. Perbedaan satu bit berasal dari menghilangkan ruang tak terpakai pada setiap field; tidak menjamin decoding lebih sederhana.
+
+**45.** Tabel mencakup $2^{3+2}=32$ baris. Tiap baris enam output bit, total 192 bit. Baris dengan state sah ada $6\cdot2^2=24$; sisanya 8 berasal dari pattern invalid dan memerlukan keputusan spesifikasi.
+
+**46.** Paling banyak 11 langkah, karena lintasan terpendek ke keadaan reachable tidak mempunyai state berulang. Jika berulang, hapus segmen yang mulai dan berakhir pada state sama; determinisme menjamin eksekusi lanjutan mencapai state tujuan yang sama. Maka lintasan lebih pendek, kontradiksi. Maksimal 12 state berbeda berarti maksimal 11 sisi.
+
+**47.** Kode sah e(q) berarti q anggota himpunan state abstrak, tidak harus dapat dicapai. Contoh mesin A,B,C dengan start A dan semua input mempertahankan A; B dan C tetap merupakan state sah dengan transisi diri, tetapi unreachable. Jika encoding 00,01,10, pattern 11 invalid karena tidak mewakili state mana pun.
+
+**48.** Graf produk memiliki paling banyak $3\cdot4=12$ pasangan state. Jika suatu pasangan berbeda output reachable, lintasan terpendek kepadanya memiliki paling banyak 11 transisi. Untuk Moore, output dapat dibaca langsung dari pasangan itu; cukup kata panjang maksimal 11, termasuk kata kosong. Ini batas cukup bukan minimal.
+
+**49.** Mesin A dengan siklus tiga state keluaran 0,0,1 memiliki jejak 0,0,1,0,0,...; mesin B dengan awal 0 lalu siklus dua state 0,1 memberi 0,0,1,0,1,.... Keduanya identik sampai tiga transisi, tetapi berbeda di waktu empat. Cakupan seluruh state tidak sama dengan mengetahui bagaimana tiap jalur lanjutan berperilaku atau mengidentifikasi state dari output. Tes berhingga dengan batas harus dirancang sesuai pertanyaan equivalence.
+
+**50.** Binary minimal memakai $\lceil\log_2N\rceil$ bit; pattern tak sah mungkin tersedia atau tidak, tanpa jaminan deteksi flip. One-hot memakai N bit, legal iff bobot satu, mendeteksi satu flip tapi tidak memperbaikinya unik. Gray mengurutkan kode supaya nilai berurutan berbeda satu bit, tidak menyediakan deteksi bila semua pattern sah. Hamming menambah redundansi dan memberi koreksi satu flip arbitrer per blok (extended dapat mendeteksi dua dengan asumsi), tetapi memerlukan encoding/pemeriksa syndrome. Waktu dan biaya tergantung desain, bukan nama format.
+
+#### Pembahasan evaluasi
+
+**E1.** Bila d_min≥2t+1, bola radius t untuk dua codeword berbeda tidak beririsan: jika r berada dalam keduanya, segitiga memberi jarak codeword ≤2t, kontradiksi. Jadi decoder dapat menemukan codeword yang unik untuk semua galat yang diizinkan. Sebaliknya bila jarak minimum d≤2t, pilih pasangan codeword berjarak d, dan buat r yang pada d posisi berbeda memilih sebagian dari masing-masing, sehingga kedua jarak ≤t. Decoder menerima kata sama untuk dua pesan yang mungkin, koreksi terjamin mustahil. Bola berisi $\sum_{i=0}^t\binom ni$ kata. Karena semua bola lepas dan terdapat $2^n$ pattern, $|C|\sum_{i=0}^{t}\binom ni\le2^n$.
+
+**E2.** Untuk k=3,n=5, volume $8(1+5)=48>2^5=32$, mustahil. Untuk n=6, volume $8(1+6)=56\le64$, tidak melanggar batas. Akan tetapi ketaksamaan perlu saja tidak membuktikan codebook d_min≥3 ada. Untuk membuktikan eksistensi, misalnya kita bisa memakai Hamming (7,4) yang dipendekkan satu posisi informasi: pilih subcode dengan satu bit informasi selalu nol dan hapus posisi itu. Delapan kata tersisa panjang enam, dan jarak antar codeword tidak berubah karena posisi yang dihapus sama nol pada semua kata. Dengan demikian contoh konstruksi n=6 memang ada.
+
+**E3.** Kolom-kolom H dalam urutan 1..7 adalah $(1,0,0),(0,1,0),(1,1,0),(0,0,1),(1,0,1),(0,1,1),(1,1,1)$, dengan urutan rendah ke tinggi. Kolom 1,2,4 basis sehingga rank=3. Kernel dimensi empat. Tidak ada vektor bobot 1 dalam kernel karena kolom nonnol; tidak ada bobot 2 karena kolom berbeda. Vector 1110000 sah karena kolom 1+2+3=0 (XOR). Jadi d_min=3. Jika y=c+e_i, syndrome Hy=Hc+He_i=kolom i, sehingga indeks i diperoleh dan bit dapat dikoreksi di bawah model ≤1 galat.
+
+**E4.** Pesan $(0,1,1,0)$. Paritas $p_1=0\oplus1\oplus0=1$, $p_2=0\oplus1\oplus0=1$, $p_4=1\oplus1\oplus0=0$. Urutan kode $(p_1,p_2,d_1,p_4,d_2,d_3,d_4)=1100110$. Flip posisi 7 memberi 1100111. Syndrome kolom 7=(1,1,1), indeks 7. Balik lagi posisi 7 mendapatkan kode awal; baca posisi 3,5,6,7, menghasilkan 0110.
+
+**E5.** Dari nol, balik posisi 1 dan 2 sehingga kata diterima 1100000. Syndrome 1 XOR 2 =3. Decoder satu galat membalik posisi 3 menjadi 1110000, codeword sah lain. Salah karena dua galat. Dalam extended, jika bit tambahan semula nol dan tetap nol, syndrome asli masih indeks 3 tetapi overall parity E=0 akibat dua flip. Tabel SECDED menandai error dua bit dan tidak memperbaiki. Redundansi ekstra memberi informasi yang membedakan dua flip dari satu flip di posisi 3.
+
+**E6.** Kode asal linier punya jarak minimum 3 dan codeword berbobot 3. Bit paritas keseluruhan adalah XOR semua bit asal, sehingga bobot extended genap; semua kata nonnol berbobot minimal 4, dan kata asal bobot 3 memperoleh tambahan satu, tepat 4. Jadi jarak min 4. Di bawah ≤2 flip, s=0,E=0 berarti tanpa galat. s≠0,E=1 berarti satu flip di 7 bit asli, indeks s dikoreksi. s=0,E=1 berarti hanya bit tambahan terbalik. s≠0,E=0 berarti dua flip, tandai tidak dapat dikoreksi. Tiga flip posisi 1,2,3 dari nol menghasilkan s=0,E=1; decoder yang menerapkan aturan di luar model akan membalik bit tambahan dan salah. Karena janji ≤2 dilanggar, tidak ada jaminan pemulihan.
+
+**E7.** Enam state membutuhkan 3 bit, pola invalid 8−6=2. Dengan satu input, tabel memiliki $2^{3+1}=16$ baris. Kolom output 2 dan next state 3, jadi 5 bit per baris, tabel 80 bit. One-hot 6 bit state: $2^{6+1}=128$ baris bila memakai tabel literal seluruh pattern. One-hot dapat menyediakan satu bit indikator per state sehingga bentuk gerbang dapat lebih sederhana; biaya tabel naif tidak menentukan kinerja fisik.
+
+**E8.** Baca tabel A=00, B=01, C=10, 11→00. Next bit rendah 1 tepat pada input (z1,z0,u)=(0,0,1) dan (0,1,0). Jadi $z'_0=\neg z_1\land(z_0\oplus u)$. Next bit tinggi 1 tepat pada (0,1,1) dan (1,0,0), sehingga
+
+```math
+z'_1=(\neg z_1\land z_0\land u)
+\lor(z_1\land\neg z_0\land\neg u).
+```
+
+Fault=$z_1\land z_0$. Untuk 11, faktor $\neg z_1$ dan $\neg z_0$ mematikan seluruh suku pada kedua output next-state, sehingga 00 bagi u=0 dan u=1; fault=1. Ini cocok dengan kedua baris invalid.
+
+**E9.** Basis $z_0=e(q_0)$. Untuk semua q dan input u, tuntut $F(e(q),u)=e(\delta(q,u))$. Induksi pada panjang input: jika $z_t=e(q_t)$, definisi transisi memberi $z_{t+1}=F(e(q_t),u_t)=e(\delta(q_t,u_t))=e(q_{t+1})$. Jadi setiap state representasi cocok dan valid. Bila output juga cocok pada tiap pasangan state/input, seluruh trace output cocok. Kontra-contoh implementasi selalu memetakan semua state ke A yang sah; invarian legalitas benar tetapi transisi mesin abstrak B→C tidak dilakukan.
+
+**E10.** Graf produk pasangan state memiliki paling banyak $5\cdot6=30$ pasangan. Jika dua Mealy machine berbeda, ada suatu keadaan pasangan reachable dan input yang membuat output transisi berbeda. Ambil lintasan terpendek menuju pasangan tersebut; lintasan tidak perlu mengulangi pasangan sehingga panjang maksimal 29. Tambahkan input pembeda, memberi kata panjang paling banyak 30. Batas 5−1 atau 6−1 hanya menjamin jangkauan state pada satu mesin, bukan pasangan state dari dua mesin yang membaca input sama. Pemeriksaan graf produk adalah masalah berbeda dari mengunjungi semua state satu mesin.
+
+#### Sumber, koreksi dan batas pembuktian
+
+- [K28] MIT 18.200, Spring 2024, [Lecture 21–22, Linear Error-Correcting Codes](https://ocw.mit.edu/courses/18-200-principles-of-discrete-applied-mathematics-spring-2024/mit18_200_s24_lec21-22.pdf), bagian aktual LinCodes pp1–5: kode linier, jarak/weight, Hamming biner, generator, parity check, syndrome dan perfect codes. Kita memakai konvensi vektor kolom (sumber vektor baris), sehingga matriks ditransposisikan secara konsisten. Koreksi formula pp2,5: jumlah galat yang dapat dikoreksi harus floor((d−1)/2), syarat t-error correction adalah d≥2t+1, dan syndrome nol hanya mengimplikasikan tidak ada error jika asumsi error yang sesuai dipenuhi. Konstruksi kode linier memerlukan pemetaan pesan injektif, bukan sekadar linear.
+- [K28b] MIT 6.004 Spring 2017, [Annotated Slides Ch6, Finite State Machines](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c6/c6s1/), bagian aktual pengodean state, unused state, reset, ukuran tabel state, product state dan reachability. Klaim pengamatan K-step dibatasi: mengunjungi state bukan berarti mengetahui kesetaraan perilaku dari output eksternal selama K langkah saja. Kontra-contoh dan batas product diberikan eksplisit. One-hot serta invarian adalah pengembangan pedagogis berdasarkan aljabar boolean dan cardinality di bab ini; bukan klaim semua implementasi sama. 
+- [K6] Lehman–Leighton–Meyer, *Mathematics for Computer Science* 2015, §§5.4,9.2–9.4 sebagai prasyarat state/invarian dan jalur; logika formal dan DFA telah dibahas di PCO. 
+- Konstruksi paritas, extended Hamming SECDED, contoh decoder, invarian dan evaluasi orisinal. Tidak mengklaim membaca makalah Hamming asli yang lengkap. Tidak ada klaim keamanan kriptografis atau galat hardware aktual; model terikat pada flip simbol biner dan asumsi state diskret.
+
+**Checklist:** Saya dapat mengukur Hamming distance, membuktikan batas deteksi/koreksi, menghitung paritas dan syndrome, menjelaskan batas SECDED, memilih pengodean state dan aturan invalid, serta membuktikan invarian representasi dan batas kombinasi keadaan.
 
 ### Bab 6.1 A — Fondasi pencacahan diskret
 
@@ -220344,6 +226315,1842 @@ Keduanya menggunakan pola tanda yang sama tetapi ukuran irisan berbeda karena ob
 
 **Checklist:** Saya bisa menghitung pola frekuensi dan koefisien, menemukan pemetaan yang menunjukkan tabrakan, membedakan bukti keberadaan dari konstruksi, menggunakan Hall dengan syarat derajat yang tepat, membangun inklusi–eksklusi dari indikator, dan membuktikan identitas melalui dua cara menghitung objek yang sama.
 
+### Bab 7.1 A — Fungsi pembangkit dan aljabar deret formal
+
+Pencacahan Bab 6 menghasilkan angka untuk ukuran tertentu. Sekarang kita ingin menyimpan seluruh urutan jawaban dalam satu objek aljabar. Misalnya jika $a_n$ adalah jumlah konfigurasi dengan ukuran $n$, kita tempatkan $a_n$ sebagai koefisien dari $x^n$.
+
+Ini memungkinkan penjumlahan, pergeseran, perkalian, dan pembagian formal memecahkan masalah pencacahan yang tampak tidak berhubungan. Objek tersebut bisa digunakan bahkan jika deretnya tidak konvergen sebagai fungsi numerik.
+
+**Prasyarat:** pencacahan, deret geometri, polinom, pecahan parsial dan rekurensi dasar. Deret pangkat analitik telah dibahas di Kalkulus II. Bab ini tidak mengulang teori kalkulus tersebut, melainkan membangun makna **formal**, yaitu operasi yang dikerjakan pada barisan koefisien.
+
+#### RDI07.01 — Deret pembangkit formal dan aljabar koefisien
+
+##### Membawa seluruh urutan angka ke satu simbol
+
+Istilah *generating function* berarti fungsi pembangkit. Kata *generate* berasal dari Latin *generare*, menghasilkan. Ia dipakai karena koefisiennya menghasilkan daftar angka yang kita inginkan.
+
+Diberi barisan $a_0,a_1,a_2,\ldots$, fungsi pembangkit biasa (ordinary generating function, OGF) adalah
+
+```math
+A(x)=\sum_{n\ge0}a_nx^n.
+```
+
+Contoh barisan $2,5,0,3,0,\ldots$ dengan semua koefisien setelah indeks 3 nol mempunyai OGF
+
+```math
+A(x)=2+5x+3x^3.
+```
+
+Kita gunakan simbol $[x^n]A(x)$ untuk mengambil koefisien pangkat n. Untuk contoh tadi:
+
+```math
+[x^0]A=2,\quad [x^1]A=5,\quad
+[x^2]A=0,\quad [x^3]A=3.
+```
+
+Jika pangkat indeks negatif, kita tetapkan koefisien nol. Ini konvensi deret formal berpangkat nonnegatif, bukan definisi bagi deret Laurent yang dapat mempunyai pangkat negatif.
+
+Perhatikan: $[x^n]A$ menghasilkan sebuah angka, bukan suku $a_nx^n$. Kita tidak boleh meninggalkan faktor $x^n$ sesudah mengambil koefisien.
+
+OGF berbeda dengan fungsi pembangkit eksponensial $\sum a_nx^n/n!$. Di sini seluruh materi memakai OGF; pembangkit eksponensial tidak otomatis mengikuti rumus pencacahan yang sama.
+
+##### Makna formal tidak membutuhkan nilai numerik x
+
+Sebuah deret formal $A(x)$ dapat dipandang sebagai barisan tak hingga $(a_0,a_1,\ldots)$. Huruf x menyimpan informasi posisi koefisien. Dua deret sama jika dan hanya jika seluruh koefisien bersesuaian sama.
+
+Ambil
+
+```math
+F(x)=\sum_{n\ge0}n!x^n.
+```
+
+Jika $x\ne0$ bilangan nyata atau kompleks, rasio nilai mutlak dua suku berturut-turut adalah $(n+1)|x|$, yang akhirnya melebihi 2. Suku-sukunya tidak menuju nol, sehingga deret tidak konvergen secara numerik kecuali $x=0$.
+
+Meskipun demikian, kita dapat membaca $[x^5]F=120$, atau menghitung koefisien produk F dengan polinom, tanpa mengevaluasi $x$.
+
+Untuk membedakan objek formal dan fungsi angka, bandingkan F dengan
+
+```math
+G(x)=1+\sum_{n\ge1}2n!\,x^n.
+```
+
+Keduanya hanya konvergen di $x=0$ dan nilai numerik di sana sama, yaitu 1. Akan tetapi deret formal berbeda karena koefisien $x^1$ pada F dan G adalah 1 dan 2.
+
+Catatan sumber K6 p643: contoh F pembangkit $n!$ dan H pembangkit $n\cdot n!$ dinyatakan mempunyai fungsi numerik parsial yang sama. Sebenarnya $F(0)=1$, sedangkan $H(0)=0$. Keduanya mempunyai domain konvergensi yang sama, tetapi nilainya berbeda; contoh baru F,G di atas memang mempunyai domain dan nilai numerik sama serta koefisien formal berbeda.
+
+Dengan demikian, aljabar formal tidak bergantung pada satu fungsi numerik yang didefinisikan oleh nilai x. Ia bekerja langsung dengan data koefisien.
+
+##### Operasi tambah, kali skalar dan pergeseran
+
+Jika $A=\sum a_nx^n$ dan $B=\sum b_nx^n$,
+
+```math
+[x^n](A+B)=a_n+b_n,\qquad
+[x^n](cA)=ca_n.
+```
+
+Penjumlahan maupun kali skalar bekerja per posisi. Tidak ada penjumlahan tak hingga untuk menentukan satu koefisien.
+
+Pergeseran dengan $x^k$ untuk $k\ge0$ memberi
+
+```math
+[x^n](x^kA)=
+\begin{cases}
+a_{n-k},& n\ge k,\\
+0,& n<k.
+\end{cases}
+```
+
+Contoh $A=3+4x+5x^2$; $x^2A=3x^2+4x^3+5x^4$. Dua koefisien nol dimasukkan di awal.
+
+Sebaliknya menghapus koefisien awal dan menggeser kiri:
+
+```math
+\frac{A-a_0}{x}=\sum_{n\ge0}a_{n+1}x^n.
+```
+
+Pembagian ini didefinisikan karena pembilang memiliki koefisien konstanta nol. Huruf x sendiri tidak mempunyai invers dalam deret formal berpangkat nonnegatif. Jangan menulis $A/x$ sebagai deret formal biasa bila $a_0\ne0$.
+
+Lebih umum, untuk menghapus k koefisien pertama, kurangi polinom $\sum_{j=0}^{k-1}a_jx^j$, lalu geser dengan $x^{-k}$ sebagai notasi pemindahan indeks yang sah. Hasilnya tetap memiliki pangkat nonnegatif.
+
+##### Seri geometri sebagai identitas formal
+
+Definisikan $J=1+x+x^2+\cdots$. Pada setiap indeks positif k, kontribusi dari J dan xJ saling membatalkan; hanya konstanta 1 tersisa.
+
+```math
+(1-x)J=1,\qquad J=\frac{1}{1-x}.
+```
+
+Di sini pembagian berarti invers perkalian formal. Ia tidak membutuhkan $|x|<1$. Jika kita mengubah pernyataan menjadi evaluasi fungsi numerik, barulah batas konvergensi diperlukan.
+
+Menggunakan $r$ sebagai konstanta, identitas umum
+
+```math
+\frac1{1-rx}=\sum_{n\ge0}r^nx^n
+```
+
+dibuktikan koefisien demi koefisien. Sebagai contoh $[x^4](1-3x)^{-1}=3^4=81$.
+
+Fungsi pembangkit yang sering dipakai:
+
+| Barisan koefisien | OGF |
+|---|---|
+| Semua 1 mulai indeks 0 | $(1-x)^{-1}$ |
+| Semua 1 mulai indeks k | $x^k(1-x)^{-1}$ |
+| $1,0,1,0,\ldots$ | $(1-x^2)^{-1}$ |
+| $0,1,0,1,\ldots$ | $x(1-x^2)^{-1}$ |
+| $0,0,1,1,1,\ldots$ | $x^2(1-x)^{-1}$ |
+| $1,2,3,4,\ldots$ | $(1-x)^{-2}$ |
+| $1,4,9,16,\ldots$ | $(1+x)(1-x)^{-3}$ |
+| $1,1,\frac12,\frac16,\ldots$ | $\sum x^n/n!$ (formal exponential) |
+
+Dua rumus pembangkit untuk barisan linear dan kuadrat akan diturunkan dengan operasi koefisien pada unit berikutnya. Yang terakhir merupakan definisi formal eksponensial, bukan keharusan mengevaluasi nilai numeriknya.
+
+##### Mengapa disebut gelanggang formal?
+
+Gelanggang (*ring*) adalah struktur aljabar dengan operasi jumlah dan kali yang mematuhi sifat tertentu. Jika koefisien diambil dari gelanggang komutatif $R$ dengan satuan 1, kumpulan deret formal ditulis $R[[x]]$.
+
+Kita definisikan perkalian dari koefisiennya:
+
+```math
+[x^n](AB)=\sum_{i=0}^n a_ib_{n-i}.
+```
+
+Jumlah penentu koefisien ini selalu berhingga. Sifat asosiatif dapat diperiksa:
+
+```math
+[x^n]((AB)C)=
+\sum_{\substack{i,j,k\ge0\\i+j+k=n}}a_ib_jc_k
+=[x^n](A(BC)).
+```
+
+Ada jumlah berhingga triple pada indeks n, sehingga pergantian urutan penjumlahan aman. Komutativitas mengikuti sifat $a_i b_j=b_j a_i$ dalam R. Distributivitas mengikuti distributivitas koefisien. Satuan adalah deret $(1,0,0,\ldots)$; nol adalah deret semua 0.
+
+Catatan sumber K6 p644: penjumlahan posisi pertama dicetak $g_0+h+0$, yang semestinya $g_0+h_0$. Pada perkalian, konstanta tercetak $g_0+h_0$, yang semestinya $g_0h_0$. Rumus konvolusi umum pada sumber dan definisi koefisien membenarkan perbaikan ini.
+
+##### Kapan sebuah deret memiliki invers?
+
+Misalkan $A=\sum a_nx^n$ dan kita mencari $B=\sum b_nx^n$ sehingga $AB=1$. Pada indeks nol,
+
+```math
+a_0b_0=1.
+```
+
+Jadi perlu $a_0$ mempunyai invers dalam R; unsur yang memiliki invers perkalian disebut **unit**.
+
+Andaikan $a_0$ unit. Pilih $b_0=a_0^{-1}$. Untuk indeks $n\ge1$, koefisien produk harus nol. Karena
+
+```math
+a_0b_n+\sum_{i=1}^n a_i b_{n-i}=0,
+```
+
+kita dapat mendefinisikan secara rekursif
+
+```math
+b_n=-a_0^{-1}\sum_{i=1}^n a_i b_{n-i}.
+```
+
+Semua ruas kanan hanya bergantung pada koefisien B dengan indeks lebih kecil. Jadi semua $b_n$ ada dan ditentukan unik; definisi memastikan $AB=1$ pada setiap koefisien.
+
+Teorema: dalam $R[[x]]$, deret A invertibel jika dan hanya jika $a_0$ unit dalam R. Di lapangan (field) seperti bilangan rasional, nyata, atau kompleks, semua unsur nonnol memiliki invers, sehingga syarat menjadi $a_0\ne0$.
+
+Perbaikan generalitas K6 p646: 'konstanta nonnol' cukup di lapangan, bukan di setiap gelanggang komutatif yang dibolehkan pada catatan kaki p645. Misalnya $2+x$ tidak punya invers di $\mathbb{Z}[[x]]$, karena $2b_0=1$ mustahil dalam bilangan bulat. Tetapi ia memiliki invers di $\mathbb{Q}[[x]]$.
+
+Contoh A=1−2x+x². Koefisien invers dimulai $b_0=1$, $b_1=2$, $b_2=2b_1-b_0=3$, $b_3=2b_2-b_1=4$. Rumusnya $b_n=n+1$ (induksi). Maka $(1-2x+x^2)^{-1}=(1-x)^{-2}$.
+
+##### Identitas formal pada deret divergen
+
+Untuk F yang berkoefisien $n!$, kita memperoleh
+
+```math
+\frac{F-1}{x}=\sum_{n\ge0}(n+1)!x^n.
+```
+
+Definisikan $H=\sum_{n\ge0}n\,n!x^n$. Karena $(n+1)!-n!=n\,n!$, berlaku
+
+```math
+H=\frac{F-1}{x}-F.
+```
+
+Aljabar formal memberi $(1-x)F=1+xH$, atau $F=(1+xH)/(1-x)$.
+
+Karena perkalian dengan $(1-x)^{-1}$ menjumlahkan koefisien hingga indeks yang dipilih (pembuktian pada 07.02), maka
+
+```math
+n!=1+\sum_{i=1}^n(i-1)(i-1)!.
+```
+
+Identitas yang telah kita buktikan secara kombinatorial pada Bab 6 muncul lagi melalui operasi formal. Tidak ada evaluasi F untuk $x\ne0$.
+
+#### RDI07.02 — Produk, konvolusi dan pencacahan komposisi
+
+##### Konvolusi koefisien
+
+Kata konvolusi (*convolution*) berasal dari Latin *convolvere*, menggulung bersama. Dalam konteks barisan, ia menggabungkan kontribusi dari dua indeks yang jumlahnya ditetapkan.
+
+Jika
+
+```math
+A=\sum_{i\ge0}a_ix^i,\quad
+B=\sum_{j\ge0}b_jx^j,
+```
+
+maka
+
+```math
+c_n=[x^n](AB)=\sum_{i=0}^n a_ib_{n-i}.
+```
+
+Bukti langsung: hasil kali monomial $a_ix^i$ dan $b_jx^j$ memiliki pangkat $i+j$. Hanya pasangan dengan $i+j=n$ menyumbang ke koefisien n. Karena i,j nonnegatif, pasangan tersebut berhingga.
+
+Misal A=1+2x+x² dan B=3+x². Maka koefisien sampai pangkat 4:
+
+| Pangkat n | Kontribusi | Hasil |
+|---:|---|---:|
+| 0 | $1\cdot3$ | 3 |
+| 1 | $2\cdot3+1\cdot0$ | 6 |
+| 2 | $1\cdot3+2\cdot0+1\cdot1$ | 4 |
+| 3 | $2\cdot1$ | 2 |
+| 4 | $1\cdot1$ | 1 |
+
+Produk $3+6x+4x^2+2x^3+x^4$.
+
+Konvolusi bukan perkalian tiap posisi $a_nb_n$. Sebagai contoh x dan x sama-sama mempunyai koefisien indeks 1 sama dengan 1; perkalian formal keduanya memberi $x^2$, bukan x.
+
+##### Prinsip konvolusi pencacahan
+
+Misalkan $a_i$ jumlah objek tipe A berukuran i, dan $b_j$ jumlah objek tipe B berukuran j. Satu objek gabungan adalah pasangan $(u,v)$ dengan $u$ dari A dan v dari B, berukuran total $i+j$.
+
+Pada ukuran total n, partisi pasangan menurut ukuran i pada komponen pertama. Tiap grup berisi $a_i b_{n-i}$ pasangan. Jumlah seluruh pasangan memberi konvolusi.
+
+Cara ini memerlukan bijeksi antara objek gabungan dan pasangan komponen yang sah. Jika dua representasi pasangan menghasilkan objek sama, atau ada pembatas silang yang membuat pasangan komponen tidak boleh dipilih bebas, konvolusi mentah tidak berlaku.
+
+Contoh: pilih jumlah kelereng merah dan biru, masing-masing jumlah bebas dan kelereng sewarna tidak dibedakan. Untuk setiap jumlah t merah, satu pilihan; OGF merah $1/(1-x)$; biru sama. Produk $(1-x)^{-2}$. Koefisien n adalah $n+1$, sesuai semua solusi $r+b=n$.
+
+Jika kita menaruh $c$ jenis identik per jenis, jumlah komposisi dengan n objek adalah
+
+```math
+[x^n](1-x)^{-c}=\binom{n+c-1}{c-1},
+\qquad c\ge1.
+```
+
+Ini bukti fungsi pembangkit terhadap stars-and-bars, bukan definisi baru yang mengganti bukti lama.
+
+##### Urutan tambahan dan batas total
+
+Jika $S_n=\sum_{i=0}^n a_i$, OGF jumlah kumulatif
+
+```math
+S(x)=\frac{A(x)}{1-x},
+```
+
+karena konvolusi dengan barisan semua 1 memberi $[x^n]S=\sum_{i=0}^n a_i$.
+
+Untuk barisan selisih $d_n=a_n-a_{n-1}$, dengan $a_{-1}=0$, OGF adalah $(1-x)A(x)$. Perkalian dan pembagian dengan 1−x memberikan hubungan antara selisih dan kumulasi.
+
+Contoh: barisan $a_n=n+1$ memiliki OGF $(1-x)^{-2}$ karena $a_n$ adalah kumulasi 1. Kumulasi $a_n$ menghasilkan $(1-x)^{-3}$ dengan koefisien $\binom{n+2}{2}$.
+
+Ini menerangkan dari mana rumus jumlah segitiga muncul tanpa perlu menghitung setiap suku.
+
+##### Diferensiasi formal dan pangkat kuadrat
+
+Kita definisikan
+
+```math
+A'(x)=\sum_{n\ge1}na_nx^{n-1}.
+```
+
+Ini operasi koefisien, bukan limit numerik. Aturan linear dan produk dapat dibuktikan langsung melalui konvolusi. Untuk produk, pangkat n berasal dari i+j=n sehingga faktor turunan $n=i+j$ dapat dipisahkan menjadi kontribusi dua turunan.
+
+Operator $x\,d/dx$ mengalikan koefisien indeks n dengan n. Dari geometri J, diperoleh
+
+```math
+xJ'=\sum_{n\ge0}nx^n=\frac{x}{(1-x)^2}.
+```
+
+Terapkan kembali:
+
+```math
+x\frac{d}{dx}\left(\frac{x}{(1-x)^2}\right)
+=\frac{x(1+x)}{(1-x)^3}
+=\sum_{n\ge0}n^2x^n.
+```
+
+Pembuktian turunan invers secara formal: jika $J(1-x)=1$, gunakan aturan produk $J'(1-x)-J=0$ sehingga $J'=J/(1-x)=(1-x)^{-2}$. Jadi tidak ada ketergantungan pada konvergensi.
+
+Dengan membagi $\sum n^2x^n$ oleh $1-x$, koefisiennya menjadi jumlah kuadrat hingga n:
+
+```math
+[x^n]\frac{x(1+x)}{(1-x)^4}
+=\binom{n+2}{3}+\binom{n+1}{3}
+=\frac{n(n+1)(2n+1)}6.
+```
+
+Gunakan konvensi kombinasi nol saat indeks bawah melampaui indeks atas, termasuk n=0.
+
+Ini bukan pengulangan pembuktian kalkulus. Yang baru adalah menerjemahkan operasi jumlah kumulatif dan pengali indeks ke operasi series formal.
+
+##### Derivatif analitik sebagai metode tambahan
+
+Jika suatu fungsi rasional memiliki penyebut tidak nol di sekitar 0, ia analitik di suatu lingkungan 0. Koefisien pada ekspansi Taylor di 0 sama dengan $f^{(n)}(0)/n!$; hubungan tersebut sudah dibuktikan di Kalkulus II.
+
+Contoh untuk bilangan bulat $c\ge1$,
+
+```math
+\frac{d^n}{dx^n}(1-x)^{-c}
+=c(c+1)\cdots(c+n-1)(1-x)^{-c-n}.
+```
+
+Mengevaluasi di 0 dan membagi $n!$ memberi $\binom{n+c-1}{n}$.
+
+K6 p632, Theorem 15.2.1, menulis persamaan Maclaurin tanpa menyertakan syarat analitik atau kondisi remainder. Kita membatasi penerapannya ke fungsi analitik yang memang direpresentasikan oleh deret Taylor. Kelancaran $C^\infty$ saja tidak cukup (contoh fungsi datar pada Kalkulus II).
+
+Operasi derivatif formal masih sah untuk deret divergen. Tetapi mengevaluasi turunan sebuah fungsi numerik hasil penjumlahan deret memerlukan analitik dan konvergensi yang sesuai. Jangan campur dua makna ini.
+
+#### RDI07.03 — Pembatasan pilihan dan ekstraksi koefisien
+
+##### Menyusun faktor dari syarat masing-masing kategori
+
+Salah satu kekuatan fungsi pembangkit adalah dapat dibangun dari pembatas yang berbeda.
+
+Untuk kategori objek identik yang jumlahnya diizinkan:
+
+| Syarat jumlah | OGF |
+|---|---|
+| Bebas nonnegatif | $(1-x)^{-1}$ |
+| Minimal l | $x^l(1-x)^{-1}$ |
+| Antara l dan u | $x^l+\cdots+x^u$ |
+| Kelipatan d, d positif | $(1-x^d)^{-1}$ |
+| Residunya r modulo d, $0\le r<d$ | $x^r(1-x^d)^{-1}$ |
+| Tepat salah satu dari p atau q, $p\ne q$ | $x^p+x^q$ |
+
+Semua koefisien di tabel itu 0 atau 1 karena untuk setiap jumlah sah ada satu cara (objek identik dalam kategori tersebut).
+
+Jika tiap pilihan berdimensi dua, misalnya jumlah unit dan biaya, satu peubah saja mungkin tidak cukup. Kita dapat memakai dua peubah, $x$ menandai jumlah dan $y$ menandai biaya, lalu mengambil koefisien $x^ny^m$. Setiap koefisien tetap memiliki jumlah kontribusi berhingga untuk model dengan pilihan berhingga per ukuran.
+
+##### Contoh faktor dengan pembatas gabungan
+
+Gudang mempunyai tiga jenis benda identik per jenis:
+
+- A harus berjumlah ganjil, minimum 1.
+- B paling banyak 2.
+- C paling sedikit 2.
+
+OGF untuk jumlah semua benda
+
+```math
+G(x)=\frac{x}{1-x^2}(1+x+x^2)\frac{x^2}{1-x}.
+```
+
+Kita ingin koefisien pangkat 6. Keluarkan faktor $x^3$, lalu cari $[x^3]$ dari $(1+x+x^2)/((1-x^2)(1-x))$.
+
+Komponen A setelah satu benda wajib dapat bertambah sebanyak 0 atau 2 (tidak lebih dari sisa tiga). Komponen B 0,1,2; komponen C mengambil sisa. Jika tambahan A nol, B mempunyai tiga pilihan yang sah. Jika tambahan A dua, B 0 atau 1. Total 5.
+
+Daftar jumlah asli adalah $(1,0,5),(1,1,4),(1,2,3),(3,0,3),(3,1,2)$. Ini memverifikasi koefisien.
+
+##### Ukuran berupa nilai, bukan jumlah objek
+
+Misalkan terdapat keping bernilai 1, 3, 4; setiap jenis bisa dipilih sebanyak mungkin. Kita ingin menghitung banyak cara membentuk nilai total n tanpa memperhatikan urutan keping.
+
+Untuk jenis nilai d, mengambil k keping menyumbang bobot $x^{dk}$. Maka
+
+```math
+F(x)=\frac{1}{(1-x)(1-x^3)(1-x^4)}.
+```
+
+Untuk total 6, pilih jumlah keping 4 bernilai 0 atau 1. Bila 0, banyak keping 3 bisa 0,1,2, yang menentukan keping 1. Bila 1, hanya nol keping 3 mungkin, dan dua keping 1. Total 4.
+
+Jika urutan keping bermakna berbeda, fungsi pembangkit di atas tidak menghitung masalah yang sama. Satu rincian tentang definisi hasil dapat mengubah seluruh perhitungan.
+
+##### Gabungan komponen yang masing-masing memiliki beberapa cara
+
+Satu komponen merupakan string terurut atas 3 simbol, panjang minimal 2. Koefisien ukuran n adalah $3^n$ untuk $n\ge2$ (dan 0 jika kurang). OGF
+
+```math
+\sum_{n\ge2}3^nx^n=\frac{9x^2}{1-3x}.
+```
+
+Gabungkan dengan satu komponen independen berupa tag opsional yang berukuran satu jika hadir dan nol jika tidak. OGF tag $1+x$.
+
+Produk $9x^2(1+x)/(1-3x)$. Untuk ukuran total 4: string panjang 4 tanpa tag (81 cara) atau panjang 3 dengan tag (27 cara). Jumlah 108.
+
+Kita tidak bisa memakai $x^2/(1-x)$ untuk string hanya karena panjangnya minimal 2. Tiap panjang memiliki lebih dari satu string yang berbeda.
+
+##### Campuran batas yang ternyata menyederhana
+
+Misalkan jenis A boleh berjumlah kelipatan 3; jenis B boleh 0,1,2; jenis C tidak dibatasi. Ketiganya identik per jenis dan tidak ada syarat silang.
+
+```math
+F(x)=\frac{1}{1-x^3}(1+x+x^2)\frac1{1-x}.
+```
+
+Karena $(1-x)(1+x+x^2)=1-x^3$, kita memperoleh
+
+```math
+F(x)=\frac1{(1-x)^2}.
+```
+
+Pembatalan sah secara formal karena semua penyebut memiliki konstanta 1, yaitu unit. Koefisien n adalah $n+1$.
+
+Kita bahkan dapat menemukan bijeksi sederhana: jumlah A kelipatan 3 dan jumlah B residu 0–2 bersama-sama mewakili satu bilangan bulat nonnegatif q secara unik melalui pembagian q=3a+b. Jumlah C memberi komponen kedua. Jadi hasil ternyata sama dengan banyak pasangan nonnegatif yang jumlahnya n. Aljabar pembangkit dapat mengungkap struktur bijeksi yang tidak terlihat pada awalnya.
+
+##### Pilihan subset dan koefisien multipeubah
+
+Jika setiap objek berlabel $i$ boleh dipilih sekali atau tidak, faktor $1+x^{w_i}$ mencatat dua pilihan dengan bobot $w_i$. Produk atas semua objek memberi distribusi jumlah bobot subset.
+
+Contoh tiga objek berbeda dengan bobot 1,2,2. OGF
+
+```math
+(1+x)(1+x^2)^2
+=1+x+2x^2+2x^3+x^4+x^5.
+```
+
+Koefisien 2 pada pangkat 2 menunjukkan ada dua subset berbeda yang totalnya 2 (masing-masing objek bobot dua sendiri). Objek berbobot sama masih berbeda identitas.
+
+Jika kita ingin jumlah subset tepat k objek sekaligus total bobot m, gunakan $y$ untuk kardinalitas:
+
+```math
+\prod_i(1+yx^{w_i}).
+```
+
+Koefisien $[x^my^k]$ memberi jumlah yang diinginkan. Ini digunakan untuk memisahkan dua ukuran yang sebelumnya tercampur.
+
+##### Ekstraksi koefisien praktis secara analitik atau formal
+
+Ada beberapa cara menghitung satu koefisien:
+
+- Ekspansi hingga pangkat yang diperlukan, karena semua pangkat nonnegatif; suku lebih tinggi tidak berkontribusi.
+- Konvolusi berbatas jika faktor memiliki bentuk sederhana.
+- Identitas rasional yang menyederhanakan produk.
+- Pecahan parsial untuk fungsi rasional yang lebih umum (unit berikut).
+
+Misalnya $G=x^2(1+x)/(1-x)^3$. Untuk $n\ge2$,
+
+```math
+[x^n]G=\binom n2+\binom{n-1}2,
+```
+
+dengan konvensi nol untuk suku yang belum ada. Untuk $n<2$ jawabannya nol, karena ada faktor $x^2$.
+
+Kita dapat menggunakan ekspansi terpotong sampai n tanpa mengevaluasi deret. Dalam masalah pencacahan, semua koefisien yang lebih tinggi tidak relevan untuk target pangkat n.
+
+#### RDI07.04 — Fungsi rasional, pecahan parsial dan pole berulang
+
+##### Fungsi rasional sebagai deret formal
+
+Fungsi rasional adalah hasil bagi polinom $P(x)/Q(x)$. Jika koefisien berada di suatu lapangan dan $Q(0)\ne0$, penyebut mempunyai invers formal dan pecahan itu menentukan OGF unik.
+
+Kita telah belajar aljabar pecahan parsial di Precalculus dan integralnya di Kalkulus II. Di sini kegunaannya berbeda: pecahkan fungsi pembangkit rasional agar setiap bagian memiliki koefisien yang mampu dihitung langsung dari indeks n.
+
+Jika derajat P setidaknya derajat Q, gunakan pembagian polinom:
+
+```math
+\frac{P}{Q}=S+\frac{R}{Q},\qquad \deg R<\deg Q.
+```
+
+Bagian polinom S menyumbang hanya sejumlah koefisien awal yang berhingga, tidak boleh diabaikan untuk indeks kecil.
+
+Jika $Q(0)=0$ tetapi P mempunyai faktor x yang sama, pertama sederhanakan. Contoh $x/(x(1-x))$ dapat direduksi menjadi $(1-x)^{-1}$ pada interpretasi formal pecahan yang telah disederhanakan; x tidak invertibel di gelanggang deret formal biasa. Jika setelah penyederhanaan penyebut masih memiliki faktor x, ekspansi dapat mengandung pangkat negatif dan tidak merupakan OGF biasa.
+
+##### Faktor linier berbeda
+
+Misalkan penyebut mempunyai akar nonnol yang berbeda, dan setelah normalisasi konstanta dapat ditulis
+
+```math
+Q(x)=q_0\prod_{j=1}^d(1-\alpha_j x),
+\qquad \alpha_j\ne0,\quad q_0\ne0.
+```
+
+Setelah memasukkan konstanta ke pembilang, pecahan proper mempunyai dekomposisi
+
+```math
+\frac{P(x)}{\prod_{j=1}^d(1-\alpha_jx)}
+=\sum_{j=1}^d\frac{c_j}{1-\alpha_jx}.
+```
+
+Mengapa koefisien $c_j$ ada dan unik? Kalikan kedua ruas dengan penyebut. Kita membutuhkan identitas polinom derajat paling besar d−1:
+
+```math
+P(x)=\sum_jc_j\prod_{i\ne j}(1-\alpha_i x).
+```
+
+Masukkan $x=1/\alpha_j$; semua suku selain j menghilang, sehingga
+
+```math
+c_j=\frac{P(1/\alpha_j)}
+{\prod_{i\ne j}(1-\alpha_i/\alpha_j)}.
+```
+
+Penyebut tidak nol karena faktor berbeda. Setelah memilih c_j menurut formula, selisih kedua ruas polinom berderajat paling besar d−1 mempunyai d akar berbeda dan karenanya identik nol. Bukti ini sekaligus menunjukkan keunikan.
+
+Koefisien pembangkit langsung:
+
+```math
+[x^n]\frac{c_j}{1-\alpha_jx}=c_j\alpha_j^n.
+```
+
+Contoh
+
+```math
+F(x)=\frac{1+x}{(1-2x)(1+x)}=\frac1{1-2x},
+```
+
+setelah membatalkan faktor umum. Koefisien $2^n$. Jika tetap mendekomposisi pecahan sebelum pembatalan, koefisien untuk faktor $1+x$ menjadi nol. Pole yang hilang oleh pembilang tidak menyumbang pada pertumbuhan.
+
+Contoh dengan dua faktor sungguh berbeda:
+
+```math
+\frac{1}{(1-2x)(1-3x)}
+=\frac{-2}{1-2x}+\frac{3}{1-3x}.
+```
+
+Verifikasi setelah menyamakan penyebut: pembilang $-2(1-3x)+3(1-2x)=1$. Maka koefisien n adalah $3^{n+1}-2^{n+1}$.
+
+Untuk n=2, hasil 27−8=19. Konvolusi asli memberi $1\cdot9+2\cdot3+4\cdot1=19$. Dua pendekatan sejalan.
+
+Catatan sumber K6 p636: ketika memfaktorkan $1-x-x^2$ memakai akar $r_1,r_2$, tanda awal harus minus, yakni $1-x-x^2=-(x-r_1)(x-r_2)$ (koefisien $x^2$ negatif). Dekomposisi normalisasi menjadi $(1-\alpha_1x)(1-\alpha_2x)$ dengan $\alpha_1\alpha_2=-1$ benar. Kita pertahankan tanda yang sesuai dengan polinom asli.
+
+##### Faktor berulang dan pole
+
+Istilah *pole* (kutub) pada fungsi rasional berarti titik penyebut nol yang tidak dihilangkan oleh faktor pembilang. Dalam pembacaan OGF formal di sekitar nol, pole memberi faktor penyebut dan bentuk eksplisit koefisien; kita tidak melakukan evaluasi di pole.
+
+Misalkan faktor $(1-\alpha x)$ muncul m kali pada penyebut yang telah direduksi. Pecahan parsial untuk faktor tersebut mempunyai bentuk
+
+```math
+\frac{c_1}{1-\alpha x}
++\frac{c_2}{(1-\alpha x)^2}
++\cdots+\frac{c_m}{(1-\alpha x)^m}.
+```
+
+Kita tidak cukup hanya satu pecahan dengan penyebut berpangkat m. Secara umum perlu semua tingkat. Keberadaan dan keunikan mengikuti teorema dekomposisi pecahan parsial (prasyarat aljabar). Pembuktian dapat dipahami melalui pembagian polinom dan konflik faktor koprima: setiap blok penyebut $(1-\alpha x)^m$ koprima dengan blok lain, dan pembilang derajat kurang dari m dapat diekspansi dalam basis pangkat $(1-\alpha x)$.
+
+Dari identitas stars-and-bars,
+
+```math
+[x^n](1-\alpha x)^{-m}
+=\binom{n+m-1}{m-1}\alpha^n.
+```
+
+Sisipkan y=$\alpha x$ ke deret $(1-y)^{-m}$; setiap monomial $y^n$ berubah menjadi $\alpha^nx^n$. Jadi kontribusi pole berulang adalah eksponensial $\alpha^n$ dikali polinom n berderajat paling tinggi $m-1$.
+
+Contoh
+
+```math
+F(x)=\frac{3}{1-2x}+\frac{1}{(1-2x)^2}.
+```
+
+Koefisien n adalah $3\cdot2^n+(n+1)2^n=(n+4)2^n$. Untuk n=0, hasil 4. Untuk n=1, hasil 10. Cocok dengan ekspansi masing-masing pecahan.
+
+##### Dekomposisi faktor berbeda dan berulang sekaligus
+
+Hitung koefisien $1/((1-x)^2(1-2x))$.
+
+Buat bentuk
+
+```math
+\frac{1}{(1-x)^2(1-2x)}
+=\frac{A}{1-2x}+\frac{B}{1-x}+\frac{C}{(1-x)^2}.
+```
+
+Kalikan dengan penyebut sehingga
+
+```math
+1=A(1-x)^2+B(1-x)(1-2x)+C(1-2x).
+```
+
+Masukkan $x=1/2$, memperoleh $A=4$. Masukkan x=1, memperoleh C=−1. Masukkan x=0, diperoleh $1=4+B-1$ sehingga B=−2.
+
+Maka
+
+```math
+[x^n]F=4\cdot2^n-2-(n+1)=2^{n+2}-n-3.
+```
+
+Pada indeks 0, hasil 1; indeks 1 hasil 4; indeks 2 hasil 11. Verifikasi konvolusi: $(1-x)^{-2}$ koefisien 1,2,3,...; $(1-2x)^{-1}$ koefisien 1,2,4,...; koefisien 2 adalah $1\cdot4+2\cdot2+3\cdot1=11$.
+
+Metode substitusi akar hanya menentukan koefisien pecahan dengan pangkat tertinggi dari suatu faktor berulang. Koefisien lain dapat ditemukan dengan membandingkan koefisien atau substitusi nilai aman tambahan.
+
+##### Faktor kompleks dan pengurangan pole
+
+Penyebut nyata mungkin berfaktor linier kompleks. Contoh $Q(x)=1+x^2=(1-ix)(1+ix)$. Pecahan $1/(1+x^2)$ memiliki ekspansi formal $\sum_{n\ge0}(-1)^nx^{2n}$. Bila dihitung melalui pecahan linier kompleks, pasangan konjugat menghasilkan koefisien nyata yang sama.
+
+Jangan keliru menafsirkan akar penyebut sebagai basis eksponensial secara langsung: faktor $(1-\alpha x)$ mempunyai akar $1/\alpha$, dan koefisien berperilaku seperti $\alpha^n$. Hubungannya kebalikan.
+
+Jika semua faktor yang tersisa adalah $\alpha_j$, dengan multiplicity m_j, setelah dekomposisi koefisien untuk n cukup besar merupakan jumlah polinom-n kali $\alpha_j^n$, polinom masing-masing berderajat paling besar $m_j-1$. Polinom bagian awal hanya memengaruhi berhingga indeks.
+
+Pernyataan ini akan dipakai pada rekurensi. Sumber K6 p643 menyebut batas pangkat n yang terkait derajat rekurensi d. Untuk rekurensi nonhomogen, penyebut dari gaya pemaksa bisa menambah pole atau multiplicity, sehingga batas yang tepat berasal dari penyebut rasional **setelah** pemaksa dan pembatalan, bukan dari d saja. Bab berikut memberi kontra-contoh eksplisit.
+
+#### Latihan bertingkat
+
+Gunakan notasi $[x^n]$ untuk hasil berupa angka koefisien. Baca setiap pecahan sebagai deret formal bila penyebutnya mempunyai konstanta unit.
+
+##### Tingkat A — Aljabar formal
+
+**1.** Tentukan empat koefisien awal dari $4-2x+7x^3$.
+
+**2.** Tulis OGF bagi barisan $0,0,0,1,1,1,\ldots$.
+
+**3.** Tulis OGF bagi barisan $2,0,2,0,2,\ldots$.
+
+**4.** Berapa koefisien $x^4$ dalam $(1-4x)^{-1}$?
+
+**5.** Hitung $[x^5](x^3(1-2x)^{-1})$ dan $[x^2](x^3(1-2x)^{-1})$.
+
+**6.** Jika $A(x)=5+3x+2x^2+9x^3$, tulis $(A-5-3x)/x^2$.
+
+**7.** Jelaskan mengapa x tidak mempunyai invers di $\mathbb Q[[x]]$.
+
+**8.** Tunjukkan bahwa $3+x$ tidak invertibel di $\mathbb Z[[x]]$ tetapi invertibel di $\mathbb Q[[x]]$. Hitung tiga koefisien pertama invers rasionalnya.
+
+**9.** Cari empat koefisien pertama invers $1+2x$.
+
+**10.** Cari empat koefisien pertama invers $1-x-x^2$ menggunakan rekursi koefisien.
+
+**11.** Tunjukkan bahwa $\sum_{n\ge0}(2n)!x^n$ divergen pada setiap $x\ne0$ secara numerik, tetapi merupakan deret formal yang sah.
+
+**12.** Jika F berkoefisien n!, berapakah $[x^5]((F-1)/x)$?
+
+**13.** Beri contoh dua deret formal berbeda yang konvergen secara numerik hanya pada 0 dan mempunyai nilai sama di 0.
+
+##### Tingkat B — Konvolusi dan operasi koefisien
+
+**14.** Kalikan $A=2+x^2$ dan $B=1+3x$. Tulis hasil.
+
+**15.** Hitung $[x^3](1-2x)^{-1}(1-x)^{-1}$ menggunakan konvolusi.
+
+**16.** Hitung $[x^4](1-x)^{-3}$ menggunakan kombinasi.
+
+**17.** Untuk $A=1+2x+0x^2+4x^3$, berapa $[x^3](A/(1-x))$?
+
+**18.** Jika $A=(1-3x)^{-1}$, hitung koefisien indeks 4 dari $(1-x)A$.
+
+**19.** Turunkan formal $A(x)=3+x^2+4x^3+7x^4$.
+
+**20.** Jika A berkoefisien $a_n=n+1$, tuliskan OGF bagi $n a_n$ dengan operator $x\,d/dx$.
+
+**21.** Hitung $[x^4]x(1+x)/(1-x)^3$ dan jelaskan kaitannya dengan kuadrat.
+
+**22.** Gunakan OGF jumlah kuadrat untuk menghitung $1^2+2^2+\cdots+6^2$.
+
+**23.** Buktikan dengan konvolusi bahwa $[x^n](1+x)^m=\binom mn$ untuk bilangan bulat $m\ge0$.
+
+**24.** Jelaskan kondisi yang diperlukan agar penghitungan fungsi pembangkit untuk kategori A dan B boleh dikalikan, bukan hanya karena label kategori berbeda.
+
+**25.** Untuk $A=1+2x$, apakah $[x^2](A^2)$ sama dengan $([x^2]A)^2$? Jelaskan.
+
+##### Tingkat C — Memodelkan pembatas
+
+**26.** Buat fungsi pembangkit bagi jumlah komponen A kelipatan 4, B tepat 0 atau 2, C minimal 1.
+
+**27.** Untuk fungsi pembangkit soal 26, hitung koefisien pangkat 5 dengan mencatat kemungkinan jumlah A dan B.
+
+**28.** Buat OGF bagi pilihan jumlah benda dari kategori A antara 2 dan 5 dan kategori B ganjil positif.
+
+**29.** Hitung jumlah solusi $a+b+c=6$ dengan a genap nonnegatif, b antara 0 dan 2, c nonnegatif. Gunakan OGF dan cek langsung.
+
+**30.** Keping bernilai 2 dan 5, tiap jenis bebas dipakai. Buat OGF dan hitung banyak cara membentuk nilai 12 tanpa urutan.
+
+**31.** String atas 4 simbol, panjang minimal 3, digabungkan dengan label opsional berukuran 1. Buat OGF dan hitung jumlah objek gabungan ukuran 4.
+
+**32.** Hitung koefisien $x^9$ pada $\frac{x^2}{1-x^3}$.
+
+**33.** Hitung koefisien $x^8$ pada fungsi pembangkit di soal 32.
+
+**34.** Bentuk $F=(1+x+x^2+x^3)/(1-x^4)(1-x)^{-1}$. Sederhanakan dan hitung koefisien pangkat 7. Tunjukkan makna pembatalan.
+
+**35.** Tiga objek berbeda memiliki bobot 1,3,3. Buat OGF subset dan hitung banyak subset total bobot 4.
+
+**36.** Tambahkan penanda banyak benda y pada soal 35, lalu hitung koefisien $x^6y^2$.
+
+**37.** Hitung $[x^5]x^2(1+x)/(1-x)^3$.
+
+**38.** Untuk fungsi yang hanya diketahui $C^\infty$ di sekitar nol, bolehkah kita selalu menulis fungsi sama dengan deret Maclaurin? Beri alasan dan kontra-contoh yang telah dipelajari.
+
+##### Tingkat D — Pecahan parsial dan pole
+
+**39.** Tentukan $[x^n]1/((1-x)(1-3x))$ melalui pecahan parsial.
+
+**40.** Hitung $[x^4]$ dari pecahan pada soal 39 melalui rumus tertutup dan konvolusi.
+
+**41.** Cari OGF dari $a_n=4\cdot2^n-3(-1)^n$.
+
+**42.** Tentukan $[x^n](1-5x)^{-3}$.
+
+**43.** Hitung koefisien pangkat 3 pada $(1-2x)^{-2}$.
+
+**44.** Dekomposisikan $\frac{x}{(1-x)(1-2x)}$ dan tulis koefisien n.
+
+**45.** Berikan koefisien umum dari $2/(1-x)^2+3/(1-x)$.
+
+**46.** Cari dekomposisi $1/((1-x)^2(1-3x))$ dalam faktor sederhana dan berulang.
+
+**47.** Untuk $F(x)=\frac{(1-2x)(1+x)}{(1-2x)(1-3x)}$, tentukan bentuk setelah reduksi dan koefisien umumnya. Apa yang terjadi dengan pole x=1/2?
+
+**48.** Cari bagian polinom dan proper dari $x^2/(1-x)$; mengapa bagian polinom tidak boleh dibuang?
+
+**49.** Tentukan koefisien $[x^n](1+4x^2)^{-1}$ (kasus n genap dan ganjil).
+
+**50.** Jelaskan perbedaan akar penyebut, nilai $\alpha$ pada faktor $(1-\alpha x)$, dan bentuk koefisien yang dihasilkan jika faktor itu muncul m kali.
+
+#### Evaluasi bab
+
+Setiap butir 4 poin: 1 pemodelan, 2 langkah/bukti, 1 hasil. Target 32/40 dan minimal 3 poin pada E1, E2, E6, E9.
+
+**E1.** Buktikan syarat invers deret formal atas gelanggang komutatif dengan satuan: $A$ dapat diinvers tepat bila koefisien konstan unit. Beri contoh konstanta nonnol yang gagal pada gelanggang $\mathbb{Z}$.
+
+**E2.** Buktikan konvolusi menghasilkan operasi asosiatif pada deret formal. Apa yang membedakan operasi ini dari produk koordinat? Jelaskan mengapa deret divergen tetap dapat dikalikan secara formal.
+
+**E3.** Tuliskan OGF dari barisan $a_n=(n+1)^2$, lalu hitung OGF bagi barisan jumlah kumulatifnya.
+
+**E4.** Hitung koefisien $x^6$ dalam $x^2(1+x^2)/(1-x)^2$ melalui pergeseran dan verifikasi dengan enumerasi pasangan.
+
+**E5.** Buat OGF untuk: A berjumlah 0,2,4,...; B maksimal 1; C minimal 3; gabungkan dan cari koefisien pangkat 8. Buktikan penyederhanaan formal dan hasil.
+
+**E6.** Sebuah objek gabungan memiliki satu komponen string terurut atas 2 simbol, panjang minimal 1, dan satu multiset dua jenis benda identik per jenis, jumlah bebas. Tuliskan OGF bersama dan hitung koefisien pangkat 4. Jelaskan syarat bijeksi komponen dan mengapa string tidak menggunakan faktor yang sama dengan multiset.
+
+**E7.** Dekomposisikan $F(x)=\frac{2x+1}{(1-2x)(1+2x)}$; hitung ekspansi koefisien dan tangani n genap/ganjil.
+
+**E8.** Dekomposisikan $F(x)=1/((1-x)^2(1-3x))$ dan hitung formula umum koefisien. Periksa tiga koefisien awal.
+
+**E9.** Buktikan kontribusi faktor berulang $(1-\alpha x)^{-m}$ pada koefisien n. Jelaskan mengapa derajat polinom n harus ditentukan dari multiplicity sebenarnya setelah reduksi, bukan hanya jumlah faktor berbeda.
+
+**E10.** Untuk deret F berkoefisien n! dan H berkoefisien $n\,n!$, buktikan identitas $n!=1+\sum_{i=1}^n(i-1)(i-1)!$ secara formal, dan jelaskan mengapa evaluasi F,H pada $x\ne0$ tidak digunakan.
+
+#### Pembahasan latihan
+
+##### Tingkat A
+
+**1.** Empat koefisien awal (indeks 0–3) adalah $(4,-2,0,7)$.
+
+**2.** $x^3/(1-x)$; faktor x³ menggeser barisan 1 ke indeks awal 3.
+
+**3.** $2/(1-x^2)$, karena koefisien indeks genap 2, indeks ganjil nol.
+
+**4.** $4^4=256$.
+
+**5.** Untuk indeks 5, geser ke indeks 2 pada deret geometri: $2^2=4$. Indeks 2 lebih kecil daripada pangkat penggeser 3, jadi 0.
+
+**6.** Pembilang $2x^2+9x^3$ dapat dibagi secara formal oleh x². Hasil $2+9x$.
+
+**7.** Jika $xB=1$, konstanta ruas kiri selalu 0 karena x berkonstanta nol, sedangkan konstanta kanan 1. Kontradiksi. Jadi x sendiri bukan unit deret formal.
+
+**8.** Di bilangan bulat, konstanta invers harus memenuhi $3b_0=1$, mustahil. Di rasional, $b_0=1/3$, $b_1=-b_0/3=-1/9$, $b_2=-b_1/3=1/27$.
+
+**9.** $(1+2x)^{-1}=\sum(-2)^nx^n$. Empat koefisien $(1,-2,4,-8)$.
+
+**10.** Dari $AB=1$, konstanta memberi $b_0=1$, indeks 1 memberi $b_1=b_0=1$. Indeks n≥2 memberi $b_n=b_{n-1}+b_{n-2}$. Maka empat awal $(1,1,2,3)$.
+
+**11.** Rasio nilai mutlak suku berurutan adalah $(2n+2)(2n+1)|x|$, cenderung tak berbatas untuk $x\ne0$. Suku akhirnya tidak menuju nol, sehingga deret divergen. Namun tiap indeks mempunyai koefisien yang ditentukan $(2n)!$ dan operasi formal hanya membaca atau menggabungkan sejumlah koefisien hingga suatu indeks; jadi deret sah sebagai elemen deret formal.
+
+**12.** Pergeseran kiri setelah konstanta dihapus memberi koefisien n sama dengan $(n+1)!$. Indeks 5 memberi $6!=720$.
+
+**13.** Contoh $\sum n!x^n$ dan $1+\sum_{n\ge1}2n!x^n$. Keduanya divergen untuk x nonnol oleh uji suku/rasio dan bernilai 1 pada x=0. Koefisien x berbeda.
+
+##### Tingkat B
+
+**14.** $(2+x^2)(1+3x)=2+6x+x^2+3x^3$.
+
+**15.** Konvolusi indeks 3 menjumlahkan $2^i$ untuk i=0..3, hasil $1+2+4+8=15$.
+
+**16.** $\binom{4+3-1}{3-1}=\binom62=15$.
+
+**17.** Perkalian dengan deret semua 1 menjumlahkan koefisien dari 0 hingga 3. Hasil $1+2+0+4=7$.
+
+**18.** Koefisien indeks 4 pada $(1-x)A$ adalah $3^4-3^3=81-27=54$.
+
+**19.** $A'=2x+12x^2+28x^3$. Konstanta hilang, pangkat berkurang satu dan koefisien dikali pangkat semula.
+
+**20.** A=$(1-x)^{-2}$. Operator menghasilkan $xA'=2x/(1-x)^3$.
+
+**21.** Fungsi pembangkit tersebut berkoefisien $n^2$; indeks 4 menghasilkan 16. Verifikasi via pergeseran: $[x^3](1-x)^{-3}+[x^2](1-x)^{-3}=\binom52+\binom42=10+6=16$.
+
+**22.** Koefisien pangkat 6 pada $x(1+x)/(1-x)^4$ adalah $\binom83+\binom73=56+35=91$.
+
+**23.** Setiap faktor $1+x$ mewakili pilih atau tidak pilih satu dari m objek berbeda. Konvolusi memilih kontribusi indeks 0 atau 1 dari tiap faktor. Untuk total n, tepat n faktor menyumbang 1. Ada $\binom mn$ cara, dengan nol untuk n>m.
+
+**24.** Setiap objek gabungan harus mempunyai representasi unik sebagai pasangan komponen A dan B yang sah; seluruh pasangan yang memenuhi ukuran total harus diizinkan. Jika terdapat syarat silang atau pilihan komponen tidak menyimpan informasi yang berbeda (dua pasangan sama objek), perkalian belum tentu benar.
+
+**25.** Tidak. $A^2=1+4x+4x^2$, sehingga koefisien indeks 2 adalah 4; sementara A sendiri berkoefisien 0 pada indeks 2. Koefisien produk menggabungkan indeks yang jumlahnya 2, termasuk pasangan (1,1).
+
+##### Tingkat C
+
+**26.** $G=\frac1{1-x^4}(1+x^2)\frac{x}{1-x}$.
+
+**27.** Total 5. Jika A=0, B=0 atau 2, C masing-masing 5 atau 3. Jika A=4, B hanya 0, C=1. Total 3.
+
+**28.** $(x^2+x^3+x^4+x^5)\frac{x}{1-x^2}$.
+
+**29.** $G=(1-x^2)^{-1}(1+x+x^2)(1-x)^{-1}$. Untuk a=0,2,4, masing-masing tiga pilihan b (0,1,2), dan c ditentukan. Untuk a=6, b hanya 0. Hasil 10.
+
+**30.** $G=1/((1-x^2)(1-x^5))$. Jika jumlah keping 5 adalah 0, keping 2 sebanyak 6. Jika 1, sisa 7 tidak genap, mustahil. Jika 2, sisa 2, maka satu keping 2. Dua solusi.
+
+**31.** OGF string $\sum_{n\ge3}4^nx^n=64x^3/(1-4x)$; tag $1+x$. Pada ukuran 4: string panjang 4 tanpa tag 256, atau panjang 3 dengan tag 64. Total 320.
+
+**32.** Deret pangkat yang hadir 2,5,8,11,...; pangkat 9 tidak hadir, koefisien 0.
+
+**33.** Pangkat 8 hadir karena $8-2=6$ kelipatan 3. Koefisien 1.
+
+**34.** $1+x+x^2+x^3=(1-x^4)/(1-x)$. Karena $1-x^4$ unit, pembatalan sah dan produk menjadi $(1-x)^{-2}$. Koefisien pangkat 7 adalah 8. Pilihan jumlah kelipatan 4 dan residu 0..3 menentukan satu bilangan nonnegatif secara unik, sehingga gabungan menyederhana.
+
+**35.** $F=(1+x)(1+x^3)^2$. Bobot 4 memerlukan objek bobot 1 dan tepat satu dari dua objek bobot 3. Dua subset.
+
+**36.** $F=(1+yx)(1+yx^3)^2$. Pilih dua objek bobot 3 untuk bobot 6; koefisien 1.
+
+**37.** Pergeseran: $[x^3](1-x)^{-3}+[x^2](1-x)^{-3}=\binom52+\binom42=16$.
+
+**38.** Tidak. Fungsi dapat mulus semua orde tetapi tidak analitik. Contoh dari Kalkulus II adalah $f(0)=0$ dan $f(x)=e^{-1/x^2}$ untuk $x\ne0$. Semua turunan di nol bernilai nol, deret Taylornya nol, tetapi fungsi positif untuk x nonnol. Kecocokan dengan deret Maclaurin membutuhkan syarat analitik atau pembuktian remainder menuju nol.
+
+##### Tingkat D
+
+**39.** Bentuk $A/(1-x)+B/(1-3x)$. Samakan pembilang: $A+B=1$, $-3A-B=0$. Diperoleh $A=-1/2$, $B=3/2$. Koefisien $(-1+3\cdot3^n)/2=(3^{n+1}-1)/2$.
+
+**40.** Rumus tertutup $(3^5-1)/2=(243-1)/2=121$. Konvolusi $1+3+9+27+81=121$.
+
+**41.** $A=4/(1-2x)-3/(1+x)$ karena $(-1)^n$ koefisien geometri dengan rasio −1.
+
+**42.** $\binom{n+2}{2}5^n$.
+
+**43.** $(3+1)2^3=32$.
+
+**44.** Pecahan $-1/(1-x)+1/(1-2x)$ karena pembilang $-(1-2x)+(1-x)=x$. Koefisien $2^n-1$.
+
+**45.** Koefisien $2(n+1)+3=2n+5$.
+
+**46.** Bentuk $A/(1-3x)+B/(1-x)+C/(1-x)^2$. Samakan pembilang:
+
+```math
+1=A(1-x)^2+B(1-x)(1-3x)+C(1-3x).
+```
+
+Pada x=1/3, $A=9/4$. Pada x=1, $C=-1/2$. Pada x=0, $B=1-9/4+1/2=-3/4$. Jadi koefisien $9\cdot3^n/4-3/4-(n+1)/2$.
+
+**47.** Bentuk akhir $(1+x)/(1-3x)$. Koefisien indeks nol 1; untuk n≥1, $3^n+3^{n-1}=4\cdot3^{n-1}$. Faktor $1-2x$ dibatalkan; titik x=1/2 tidak merupakan pole pada fungsi tereduksi.
+
+**48.** Pembagian memberi $x^2/(1-x)=-x-1+1/(1-x)$. Bagian polinom mengurangi koefisien indeks nol dan satu, sehingga keduanya benar-benar nol. Untuk n≥2, koefisien 1. Mengabaikan polinom akan memberi jawaban salah bagi n kecil.
+
+**49.** $1/(1+4x^2)=\sum_{j\ge0}(-4)^jx^{2j}$. Jika n genap, koefisien $(-4)^{n/2}$; jika ganjil, 0.
+
+**50.** Faktor $1-\alpha x$ berakar $r=1/\alpha$ bagi $\alpha\ne0$. Jadi akar penyebut r dan basis koefisien α bersifat resiprokal. Pangkat m memberi $\binom{n+m-1}{m-1}\alpha^n$, yaitu polinom n berderajat m−1 dikalikan $\alpha^n$. Dekomposisi lengkap juga dapat memuat pangkat lebih rendah dan koefisien skalar. Jika faktor dibatalkan, pole dan kontribusinya hilang.
+
+#### Pembahasan evaluasi
+
+**E1.** Jika $AB=1$, koefisien konstanta memberi $a_0b_0=1$, sehingga $a_0$ unit. Sebaliknya, bila $a_0$ unit, ambil $b_0=a_0^{-1}$ dan secara rekursif
+
+```math
+b_n=-a_0^{-1}\sum_{i=1}^n a_i b_{n-i},\quad n\ge1.
+```
+
+Semua b pada ruas kanan memiliki indeks lebih kecil. Definisi menghasilkan koefisien produk 1 pada indeks nol dan nol lainnya, sehingga invers ada dan unik. Di $\mathbb Z$, 2 nonnol tetapi bukan unit; deret $2+x$ tidak invertibel karena $2b_0=1$ tidak memiliki solusi bulat.
+
+**E2.** Koefisien indeks n dari $(AB)C$ adalah $\sum_{\ell=0}^n(\sum_{i=0}^{\ell}a_ib_{\ell-i})c_{n-\ell}$. Ganti j=$\ell-i$, k=$n-\ell$; ketiga indeks nonnegatif dan jumlah n. Hasil $\sum_{i+j+k=n}a_ib_jc_k$. Koefisien A(BC) juga jumlah ini. Jadi perkalian asosiatif. Produk koordinat hanya menggunakan $a_nb_n$, sementara konvolusi semua pasangan indeks yang jumlahnya n. Setiap koefisien terdiri dari jumlah berhingga, sehingga tidak memerlukan evaluasi atau konvergensi numerik.
+
+**E3.** Karena $(n+1)^2=n^2+2n+1$, gunakan rumus formal n², n, dan semua 1:
+
+```math
+A=\frac{x(1+x)}{(1-x)^3}
++\frac{2x}{(1-x)^2}+\frac1{1-x}
+=\frac{1+x}{(1-x)^3}.
+```
+
+Jumlah kumulatif mempunyai OGF $A/(1-x)=(1+x)/(1-x)^4$.
+
+**E4.** Dua pergeseran 2 dan 4: koefisien pada indeks 4 dan 2 dari $(1-x)^{-2}$, yaitu 5 dan 3. Total 8. Interpretasi: pasangan nonnegatif $(u,v)$ berjumlah 4 bila komponen tambahan berukuran 2, ada 5; jumlah 2 bila tambahan berukuran 4, ada 3. Kasus tidak bertumpang tindih.
+
+**E5.** $G=(1-x^2)^{-1}(1+x)x^3/(1-x)$. Karena $(1-x^2)=(1-x)(1+x)$ dan kedua faktor berkonstanta 1, invers formal ada. Jadi $G=x^3/(1-x)^2$. Indeks 8 menjadi indeks 5 dari $(1-x)^{-2}$, yaitu 6. Cocok dengan bijeksi: jumlah A genap dan B 0 atau 1 memberi satu jumlah gabungan nonnegatif unik, C setelah mengurangi minimum 3 juga nonnegatif; kedua jumlah baru berjumlah 5.
+
+**E6.** String panjang k≥1 mempunyai $2^k$ cara, OGF $2x/(1-2x)$. Dua jenis benda identik, masing-masing jumlah bebas, OGF $(1-x)^{-2}$. Pasangan komponen unik, ukuran dijumlahkan, sehingga $G=2x/((1-2x)(1-x)^2)$. Indeks 4: string panjang 1,2,3,4 memberi kontribusi $2\cdot4+4\cdot3+8\cdot2+16\cdot1=52$. Multiset dua jenis dengan jumlah s memiliki s+1 frekuensi, bukan $2^s$ urutan simbol. Jika hasil gabungan tidak memungkinkan memulihkan komponen secara unik, perkalian perlu dikaji ulang.
+
+**E7.** Pembilang tepat sama dengan faktor $1+2x$, sehingga F direduksi menjadi $1/(1-2x)$. Dekomposisi dengan kedua faktor memiliki koefisien 1 bagi $1/(1-2x)$ dan 0 bagi $1/(1+2x)$. Koefisien $2^n$, baik n genap maupun ganjil. Alternatif: tulis $F=(1+2x)/(1-4x^2)$; koefisien genap $4^{n/2}=2^n$, ganjil $2\cdot4^{(n-1)/2}=2^n$. Dua metode setara.
+
+**E8.** Hasil dekomposisi soal 46: $9/(4(1-3x))-3/(4(1-x))-1/(2(1-x)^2)$. Koefisien $(9\cdot3^n-3-2(n+1))/4=(9\cdot3^n-2n-5)/4$. Untuk n=0,1,2, diperoleh 1,5,18. Verifikasi produk: $(1-x)^{-2}$ berkoefisien (1,2,3,...), $(1-3x)^{-1}$ berkoefisien (1,3,9,...). Konvolusi indeks 0 =1; indeks 1=3+2=5; indeks 2=9+6+3=18.
+
+**E9.** Dari konvolusi m kali $(1-\alpha x)^{-1}$, satu kontribusi indeks n berasal dari komposisi $i_1+\cdots+i_m=n$, dengan bobot $\alpha^{i_1+\cdots+i_m}=\alpha^n$. Banyak komposisi $\binom{n+m-1}{m-1}$, sehingga formula. Untuk $\alpha\ne0$, koefisien adalah polinom n derajat m−1 kali $\alpha^n$. Jika pecahan punya pole dengan multiplicity m, dekomposisi menyertakan pangkat hingga m; bila faktor dibatalkan m mengecil, bahkan menjadi nol. Jumlah faktor berbeda tidak menentukan multiplicity masing-masing.
+
+**E10.** $[(F-1)/x]_n=(n+1)!$; kurangi $n!$ memberi $n\,n!$, koefisien H. Maka $H=(F-1)/x-F$, atau $(1-x)F=1+xH$. Invers $1/(1-x)$ mempunyai koefisien semua 1; perkalian formal merangkum koefisien $1+xH$, sehingga $[x^n]F=1+\sum_{i=1}^n(i-1)(i-1)!$. Ini identitas koefisien, setiap jumlah berhingga. Untuk x nonnol, deret F dan H divergen karena suku tidak menuju nol; tidak ada evaluasi numerik yang diperlukan.
+
+#### Sumber, koreksi, dan batas
+
+- [K6] Eric Lehman, F. Thomson Leighton dan Albert R. Meyer, [*Mathematics for Computer Science*](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), revisi 18 Mei 2015, Ch15 §§15.1–15.3 pp627–638 serta §15.5 pp643–646; keluarga latihan §§15.1–15.3 pp646–653 dan §15.5 pp660–662. Halaman aktual dibaca. Materi sumber mencakup pergeseran koefisien, produk konvolusi, pembangkit pilihan dengan batas dan bobot, turunan koefisien, jumlah kuadrat, pecahan parsial berbeda/berulang, serta gelanggang formal dan deret divergen.
+- Koreksi yang diperiksa secara visual: p632 teorema Maclaurin membutuhkan syarat analitik atau bukti remainder; p636 faktorisasi akar $1-x-x^2$ perlu tanda minus; p643 F dan H mempunyai nilai berbeda pada 0, dan pangkat polinom n untuk rekurensi nonhomogen perlu mengikuti multiplicity pole setelah reduksi; p644 suku pertama penjumlahan $g_0+h_0$ dan perkalian $g_0h_0$; p646 pada gelanggang umum syarat invers adalah konstanta unit, bukan hanya nonnol.
+- Materi ini telah memakai dasar pecahan parsial dan deret analitik dari domain matematika sebelumnya, tanpa mengklaim cakupan ulang. Bukti dan latihan memakai struktur serta angka baru, termasuk kasus koefisien negatif, kode dua ukuran dan deret divergen.
+
+**Checklist:** Saya dapat membaca dan menggeser koefisien, menjelaskan makna formal tanpa konvergensi, membuktikan invers dan konvolusi, memodelkan kondisi jumlah serta bobot, mengekstrak koefisien rasional, dan menafsirkan pole berulang.
+
+### Bab 7.1 B — Rekurensi diskret dan pertumbuhan
+
+Fungsi pembangkit memungkinkan kita mengubah hubungan antara suku-suku barisan menjadi persamaan aljabar. Pada bagian ini kita juga mempelajari teknik penyelesaian langsung, akar karakteristik, pemaksa nonhomogen, dan rekurensi yang membagi ukuran masalah.
+
+Batas pertumbuhan akan digunakan sebagai dasar analisis algoritma di domain DSA, namun bab ini membahas struktur matematis, bukan implementasi program.
+
+#### RDI07.05 — Rekurensi diskret, ekspansi dan pembuktian induktif
+
+##### Definisi rekurensi dan syarat awal
+
+Kata *recurrence* berasal dari Latin *recurrere*, berulang atau kembali. Dalam matematika, rekurensi menyatakan nilai suatu barisan melalui nilai sebelumnya (atau nilai submasalah yang lebih kecil).
+
+Contoh:
+
+```math
+a_0=2,\qquad a_n=3a_{n-1}+1\quad(n\ge1).
+```
+
+Syarat awal $a_0=2$ diperlukan. Jika kita hanya menulis hubungan $a_n=3a_{n-1}+1$, ada banyak barisan yang memenuhinya.
+
+Dengan syarat awal dan setiap langkah mendefinisikan suku dari nilai yang telah diketahui, barisan terdefinisi unik untuk seluruh indeks nonnegatif. Bukti: basis menentukan satu nilai awal; jika semua nilai terdahulu telah unik, hubungan rekurensi menentukan nilai berikut secara tunggal.
+
+Sebagai contoh nilai awal di atas:
+
+| n | $a_n$ |
+|---:|---:|
+| 0 | 2 |
+| 1 | 7 |
+| 2 | 22 |
+| 3 | 67 |
+| 4 | 202 |
+
+Daftar kecil berguna untuk memahami pola dan memeriksa kesalahan. Namun tidak membuktikan formula bagi semua n.
+
+##### Ekspansi berulang
+
+Mulai dari
+
+```math
+a_n=3a_{n-1}+1.
+```
+
+Gantikan ruas kanan:
+
+```math
+\begin{aligned}
+a_n&=3(3a_{n-2}+1)+1\\
+&=3^2a_{n-2}+3+1\\
+&=3^3a_{n-3}+3^2+3+1.
+\end{aligned}
+```
+
+Setelah k langkah, diduga bentuk
+
+```math
+a_n=3^k a_{n-k}+\sum_{i=0}^{k-1}3^i,
+\qquad 0\le k\le n.
+```
+
+Buktikan bentuk pola dengan induksi pada k: basis k=0 memberi identitas $a_n=a_n+0$. Untuk k<n, ganti $a_{n-k}$ dengan $3a_{n-k-1}+1$, sehingga koefisien suku berikut menjadi $3^{k+1}$ dan jumlah memperoleh tambahan $3^k$. Pola terbukti.
+
+Ambil k=n:
+
+```math
+\begin{aligned}
+a_n&=3^na_0+\frac{3^n-1}{3-1}\\
+&=2\cdot3^n+\frac{3^n-1}{2}
+=\frac{5\cdot3^n-1}{2}.
+\end{aligned}
+```
+
+Pada n=3, hasil $(135-1)/2=67$, sesuai tabel.
+
+Prosedur ini disebut metode ekspansi (*unrolling*), karena kita membuka definisi rekurensi secara bertahap. K6 §21.1 menyebut teknik serupa *plug and chug*. Penting untuk membuktikan ekspresi antara, bukan langsung mengasumsikan bahwa pola yang terlihat berlanjut.
+
+##### Rumus orde satu dengan pemaksa variabel
+
+Secara umum,
+
+```math
+a_n=r a_{n-1}+g_n,\quad n\ge1,
+```
+
+dengan konstanta r dan nilai $a_0$ diberikan. Ekspansi memberi
+
+```math
+a_n=r^na_0+\sum_{j=1}^n r^{n-j}g_j.
+```
+
+Bukti induksi pada n: basis benar karena jumlah kosong. Untuk n+1, gunakan definisi, kalikan ekspresi untuk $a_n$ dengan r dan tambahkan $g_{n+1}$. Suku terbaru memiliki faktor $r^0=1$ dan seluruh bobot suku terdahulu naik satu pangkat. Hasil formula pada n+1.
+
+Ketika $g_j=c$ tetap dan $r\ne1$,
+
+```math
+a_n=r^na_0+c\frac{r^n-1}{r-1}.
+```
+
+Ketika r=1, jangan membagi dengan nol; formula menjadi $a_n=a_0+nc$. Jika r=0, rekurensi memberi $a_n=g_n$ untuk n≥1. Formula jumlah tetap sesuai dengan konvensi $r^0=1$ sebagai faktor kosong.
+
+Contoh $a_0=1$, $a_n=2a_{n-1}+n$. Ekspansi memberi $a_n=2^n+\sum_{j=1}^n2^{n-j}j$. Kita akan mendapatkan bentuk sederhana $a_n=3\cdot2^n-n-2$ melalui metode particular solution di 07.07, dan dapat memverifikasi langsung.
+
+##### Menentukan rumus melalui induksi
+
+Cara lain adalah menebak formula, lalu menunjukkan formula memenuhi syarat awal dan rekurensi. Karena keunikan, bukti tersebut cukup.
+
+Misalkan $a_0=0$, $a_n=a_{n-1}+2n-1$. Dari jumlah bilangan ganjil, kita menduga $a_n=n^2$.
+
+Basis $a_0=0^2$ benar. Induksi:
+
+```math
+a_n=a_{n-1}+2n-1=(n-1)^2+2n-1=n^2.
+```
+
+Ini bukti lengkap. Tebakan awal bisa berasal dari tabel, tetapi kebenaran bergantung pada pembuktian untuk semua indeks.
+
+##### Kegagalan induksi batas atas yang terlalu lemah
+
+Ambil $T_0=0$ dan $T_n=2T_{n-1}+1$. Kita ingin membuktikan $T_n\le2^n$.
+
+Jika hanya menggunakan hipotesis $T_{n-1}\le2^{n-1}$, diperoleh
+
+```math
+T_n\le2^n+1,
+```
+
+yang tidak cukup untuk menyimpulkan $T_n\le2^n$. Bukti ini gagal, walaupun klaim benar.
+
+Perkuat hipotesis menjadi $T_n\le2^n-1$. Basis benar. Langkah:
+
+```math
+T_n=2T_{n-1}+1
+\le2(2^{n-1}-1)+1
+=2^n-1.
+```
+
+Inilah pentingnya menguji apakah hipotesis induktif menyediakan cadangan yang dibutuhkan. Kita tidak boleh menyimpulkan pertidaksamaan yang lebih kuat dari yang diperoleh.
+
+##### Rekurensi dari masalah penghitungan berbeda
+
+Contoh klasik yang dibahas K6 adalah menara Hanoi. Dalam teka-teki dengan n cakram berbeda dan tiga tiang, untuk memindahkan tumpukan tanpa menaruh cakram besar di atas yang lebih kecil, terlebih dahulu pindahkan n−1 cakram kecil, kemudian cakram terbesar, lalu n−1 cakram kecil ke atasnya.
+
+Strategi tersebut mencapai $2T_{n-1}+1$ langkah. Mengapa menjadi minimum? Pada setiap pemindahan pertama cakram terbesar menuju target atau tiang lain, semua cakram kecil harus berada pada tiang ketiga; setelah langkah terakhir cakram terbesar yang mengantar ke target, semua cakram kecil harus dipindahkan ke atasnya. Setiap bagian memerlukan setidaknya $T_{n-1}$ langkah, dan sedikitnya satu langkah terbesar. Maka optimum memenuhi $T_n=2T_{n-1}+1$ dengan $T_0=0$; hasil $2^n-1$.
+
+Ini contoh rekurensi yang menghitung biaya optimum, bukan hanya satu strategi. Sebuah rekurensi yang ditulis dari algoritma tertentu tidak otomatis memberi optimum semua algoritma. Perlu bukti batas bawah juga, seperti di atas.
+
+Contoh lain, jumlah string panjang n tanpa dua digit 1 bertetangga. String yang dimulai dengan 0 menyisakan string bebas syarat yang sama panjang n−1; string yang dimulai dengan 1 harus diikuti 0 (untuk n≥2) dan menyisakan panjang n−2. Kasus terpisah memberi
+
+```math
+s_n=s_{n-1}+s_{n-2},\quad s_0=1,\ s_1=2.
+```
+
+Syarat awal berasal dari objek sebenarnya (string kosong, satu digit), bukan tebakan. Inilah rekurensi orde dua yang kita pelajari berikutnya.
+
+#### RDI07.06 — Rekurensi linear homogen dan akar karakteristik
+
+##### Bentuk linear homogen
+
+Rekurensi linear koefisien konstan orde d adalah hubungan
+
+```math
+a_n=c_1a_{n-1}+\cdots+c_da_{n-d},
+\quad n\ge d.
+```
+
+Istilah linear berarti setiap suku terdahulu dikalikan suatu skalar dan dijumlahkan, tanpa perkalian antarsuku atau pangkat nonlinier. Homogen berarti tidak ada pemaksa tambahan yang berdiri sendiri pada ruas kanan.
+
+Kita mulai dari koefisien dalam bilangan kompleks, dengan $c_d\ne0$. Asumsi terakhir memastikan orde d memang diperlukan untuk bentuk ini dan tidak menghasilkan akar karakteristik nol. Untuk koefisien nyata, solusi nyata diperoleh dengan syarat awal nyata.
+
+Diperlukan d nilai awal $a_0,\ldots,a_{d-1}$. Masing-masing dapat dipilih bebas. Setiap pilihan menentukan solusi unik melalui rekurensi.
+
+Ruang solusi homogen berdimensi d: peta solusi ke tuple d nilai awal adalah linear dan bijektif. Linear karena operasi penjumlahan solusi dan pengalian skalar mempertahankan rekurensi. Bijektif karena ada tepat satu solusi untuk setiap tuple awal.
+
+Ini memberikan target: jika kita menemukan d solusi bebas linear, kombinasi linearnya harus memberi semua solusi.
+
+##### Akar karakteristik
+
+Coba barisan $a_n=r^n$ dengan r nonnol. Substitusi:
+
+```math
+r^n=c_1r^{n-1}+\cdots+c_dr^{n-d}.
+```
+
+Bagi dengan $r^{n-d}$, sah karena r≠0. Kita memperoleh polinom karakteristik
+
+```math
+P(r)=r^d-c_1r^{d-1}-\cdots-c_d=0.
+```
+
+Ini persamaan pada basis eksponensial r, bukan persamaan tentang indeks n. K6 ringkasan p882 menampilkan pangkat n dalam karakteristik; pangkat puncak seharusnya d, orde rekurensi.
+
+Contoh
+
+```math
+a_n=5a_{n-1}-6a_{n-2},
+\quad a_0=3,\ a_1=8.
+```
+
+Karakteristik $r^2-5r+6=(r-2)(r-3)$. Solusi homogen yang langsung diperoleh adalah $2^n$ dan $3^n$.
+
+Jika $a_n=A2^n+B3^n$, syarat awal memberi
+
+```math
+A+B=3,\quad 2A+3B=8.
+```
+
+Maka B=2, A=1. Jadi $a_n=2^n+2\cdot3^n$. Cek n=2: $4+18=22$, dan rekurensi $5\cdot8-6\cdot3=22$.
+
+Untuk d akar berbeda, matriks nilai awal dari barisan $r_j^n$ adalah matriks Vandermonde. Karena determinannya produk selisih akar yang berbeda, tidak nol. Jadi barisan akar berbeda bebas linear dan membentuk basis solusi. Ini menghubungkan hasil Aljabar Linear ke rekurensi.
+
+##### Akar berulang: mengapa muncul faktor n?
+
+Misalnya
+
+```math
+a_n=4a_{n-1}-4a_{n-2}.
+```
+
+Karakteristik $(r-2)^2$, sehingga akar 2 berulang dua. Satu barisan $2^n$ tidak cukup untuk dua syarat awal. Kita memperoleh solusi tambahan $n2^n$.
+
+Bukti langsung:
+
+```math
+4(n-1)2^{n-1}-4(n-2)2^{n-2}
+=\bigl(2(n-1)-(n-2)\bigr)2^n=n2^n.
+```
+
+Mengapa formula ini umum? Gunakan OGF $A(x)=\sum a_nx^n$. Dengan mengalikan rekurensi oleh $x^n$ dan menjumlahkan koefisien n≥d, kita memperoleh
+
+```math
+Q(x)A(x)=P_0(x),\qquad
+Q(x)=1-c_1x-\cdots-c_dx^d,\quad \deg P_0<d.
+```
+
+Ruas $P_0$ adalah kumpulan koefisien awal saat indeks-rujukan belum lengkap, dihitung dengan $p_j=a_j-\sum_{i=1}^j c_i a_{j-i}$ bagi $0\le j<d$. Pemetaan nilai awal ke $p_j$ segitiga dengan diagonal 1; ia invertibel.
+
+Karena $Q(x)=x^dP(1/x)$, akar karakteristik r memberi faktor $(1-rx)$ dalam Q dengan multiplicity yang sama. Karena $c_d\ne0$, semua r nonnol dan Q berderajat d.
+
+Di atas bilangan kompleks Q dapat difaktorkan sempurna. Hasil pecahan parsial untuk pembilang proper membagi A menjadi kombinasi $(1-rx)^{-j}$ dengan j=1 sampai k, untuk setiap akar r yang multiplicity-nya k.
+
+Koefisiennya
+
+```math
+[x^n](1-rx)^{-j}
+=\binom{n+j-1}{j-1}r^n.
+```
+
+Polinom $\binom{n+j-1}{j-1}$ untuk j=1,..,k masing-masing memiliki derajat j−1 dan koefisien utama tidak nol. Mereka membentuk basis ruang polinom berderajat kurang dari k. Jadi kontribusi akar itu dapat ditulis $(C_0+C_1n+\cdots+C_{k-1}n^{k-1})r^n$.
+
+Keunikan dekomposisi pecahan parsial serta bijeksi nilai awal ke pembilang P_0 membuktikan keluarga ini mencakup semua solusi, bukan sekadar beberapa tebakan. Jumlah multiplicity semua akar d; jumlah parameter bebas juga d.
+
+Jika pada rekurensi contoh berulang di atas $a_0=1,a_1=5$, tulis $(A+Bn)2^n$. Dari n=0, A=1; n=1, $2(1+B)=5$, sehingga B=3/2.
+
+##### Akar nol dan orde nominal yang berlebihan
+
+Asumsi $c_d\ne0$ penting. Misalnya seseorang menulis
+
+```math
+a_n=2a_{n-1}+0a_{n-2},\qquad n\ge2.
+```
+
+Polinom orde dua nominal $r(r-2)$ mempunyai akar nol. Namun rekurensi yang benar-benar berlaku untuk n≥2 hanya memaksa pertumbuhan mulai a1; a0 tidak memengaruhi suku selanjutnya. Solusi berbentuk $a_0$ bebas dan $a_n=2^{n-1}a_1$ untuk n≥1.
+
+Kita tidak boleh membagi oleh pangkat r ketika r nol, atau berharap rangkaian $n^j0^n$ memberikan basis bebas untuk akar nol berulang. Jika $Q$ derajat lebih rendah daripada orde nominal d, pembilang awal mungkin berderajat lebih besar atau sama dengan Q; pembagian polinom memberi bagian awal berhingga yang ditentukan oleh kondisi awal serta bagian rasional proper untuk sisa barisan.
+
+Contoh $a_n=a_{n-2}$ untuk n≥3 dengan tiga nilai awal $a_0,a_1,a_2$ tidak sama dengan menerapkan hubungan dari n=2. Suku $a_2$ pada model pertama boleh bebas. Indeks mulai rekurensi adalah syarat penting.
+
+##### Akar kompleks dan solusi berosilasi
+
+Untuk
+
+```math
+a_n=2a_{n-1}-2a_{n-2},\quad n\ge2,
+```
+
+akar karakteristik $1+i,1-i$. Keduanya dapat ditulis $\sqrt2 e^{\pm i\pi/4}$.
+
+Dengan syarat awal nyata, pasangan koefisien kompleks merupakan konjugat. Solusi nyata dapat ditulis
+
+```math
+a_n=(\sqrt2)^n\left(
+A\cos(n\pi/4)+B\sin(n\pi/4)\right).
+```
+
+Ini berasal dari rumus Euler yang sudah dipelajari. Bila $a_0=1,a_1=1$, maka A=1 dan $1=A+B$, sehingga B=0. Barisan dimulai 1,1,0,−2,−4,−4,0,8. Bentuk osilasi penting saat menginterpretasi batas pertumbuhan; ia tidak positif di setiap indeks.
+
+##### Pertumbuhan dan pembatalan suku dominan
+
+Fibonacci klasik dapat didefinisikan $F_0=0,F_1=1$, $F_n=F_{n-1}+F_{n-2}$. Akar $\phi=(1+\sqrt5)/2$, $\psi=(1-\sqrt5)/2$ dengan $|\psi|<1$. Syarat awal memberi
+
+```math
+F_n=\frac{\phi^n-\psi^n}{\sqrt5}.
+```
+
+K6 p875 berpindah antara $f(0)=1,f(1)=1$ dan $f(0)=0,f(1)=1$ dalam pembahasan yang sama. Kita membedakan keduanya: versi awal 1,1 adalah $F_{n+1}$; gunakan syarat awal yang konsisten pada seluruh perhitungan.
+
+Pada versi F, suku $-\psi^n/\sqrt5$ menuju nol. Jadi untuk n besar $F_n$ mendekati $\phi^n/\sqrt5$ dengan galat absolut semakin kecil. Selain itu rasio $F_{n+1}/F_n$ menuju φ untuk n≥1.
+
+Namun akar terbesar tidak selalu menentukan pertumbuhan akhir. Contoh rekurensi $a_n=5a_{n-1}-6a_{n-2}$, dengan akar 2 dan 3. Jika $a_0=1,a_1=2$, kondisi awal memberi a_n=$2^n$, sehingga kontribusi $3^n$ batal.
+
+Lebih jauh, jika akar dominan bernilai negatif atau kompleks, tanda/oscillation dapat membuat nilai berulang kali nol. Tidak selalu tepat menyatakan $a_n=\Theta(R^n)$ sebagai fungsi positif. Misalnya $(1+(-1)^n)2^n$ bernilai nol pada n ganjil. Kita boleh memberi batas atas nilai mutlak $O(2^n)$, tetapi batas bawah positif untuk setiap n besar gagal.
+
+#### RDI07.07 — Rekurensi nonhomogen dan deret pembangkit
+
+##### Pemaksa dan solusi khusus
+
+Rekurensi nonhomogen menambah pemaksa $g_n$ yang tidak bergantung pada nilai terlarang (suku masa depan).
+
+```math
+a_n=c_1a_{n-1}+\cdots+c_da_{n-d}+g_n.
+```
+
+Definisikan operator linear
+
+```math
+L(a)_n=a_n-\sum_{j=1}^d c_j a_{n-j}.
+```
+
+Rekurensi homogen adalah $L(h)=0$; nonhomogen adalah $L(a)=g$.
+
+Jika p merupakan satu solusi khusus dari $L(p)=g$, maka semua solusi berbentuk $p+h$ dengan h homogen. Bukti: $L(p+h)=g+0=g$. Sebaliknya untuk setiap solusi a, $L(a-p)=g-g=0$. Jadi selisihnya homogen.
+
+Solusi khusus tidak perlu memenuhi nilai awal. Sesudah menambahkan solusi homogen umum, kita sesuaikan semua nilai awal.
+
+Contoh $a_n=2a_{n-1}+n$, $a_0=1$. Bagian homogen $C2^n$. Tebak p_n=an+b (di sini a,b konstanta; pilih notasi p supaya tidak membingungkan dengan barisan asli). Substitusi:
+
+```math
+an+b=2(a(n-1)+b)+n.
+```
+
+Bandingkan koefisien n dan konstanta:
+
+```math
+a=2a+1,\qquad b=-2a+2b.
+```
+
+Maka a=−1, b=−2. Solusi umum $C2^n-n-2$. Dari kondisi awal 1=C−2, C=3. Jadi
+
+```math
+a_n=3\cdot2^n-n-2.
+```
+
+Cek n=1: 6−1−2=3, cocok dengan 2(1)+1.
+
+##### Pemaksa resonan
+
+Resonansi berarti bentuk tebakan pemaksa sudah menjadi bagian solusi homogen. Misalkan $a_n=2a_{n-1}+2^n$.
+
+Jika mencoba p_n=A2^n, operator $L(p)_n=p_n-2p_{n-1}$ selalu nol untuk semua A. Tidak bisa sama dengan $2^n$.
+
+Kita coba p_n=B n2^n. Maka
+
+```math
+Bn2^n-2B(n-1)2^{n-1}=B2^n.
+```
+
+B=1. Solusi umum $(C+n)2^n$. Dengan $a_0=3$, hasil $(3+n)2^n$.
+
+Jika akar pemaksa muncul dengan multiplicity lebih dari satu dalam karakteristik, perlu faktor n dengan pangkat sesuai multiplicity. Secara umum, untuk pemaksa berbentuk polinom derajat m dikali $\lambda^n$ dengan $\lambda\ne0$, jika λ adalah akar karakteristik multiplicity s (s=0 bila bukan akar), suatu particular solution dapat diambil berbentuk
+
+```math
+p_n=n^s\lambda^n Q(n),\qquad \deg Q\le m.
+```
+
+Mari buktikan alasan s. Gunakan operator maju E dengan $(Ea)_n=a_{n+1}$, dan tulis rekurensi untuk indeks n+d sehingga operatornya polinom karakteristik P(E). Pada barisan $\lambda^n q(n)$,
+
+```math
+(E-\lambda)(\lambda^nq(n))
+=\lambda^{n+1}(q(n+1)-q(n)).
+```
+
+Selisih maju polinom berderajat k≥1 menurunkan derajat satu, dengan koefisien utama dikali k; polinom konstan diset nol. Faktor $(E-\lambda)^s$ mengurangi derajat s. Untuk faktor lain $(E-\mu)$ dengan $\mu\ne\lambda$,
+
+```math
+(E-\mu)(\lambda^nq(n))
+=\lambda^n\left(\lambda q(n+1)-\mu q(n)\right).
+```
+
+Derajat q dipertahankan karena koefisien utama dikali λ−μ, nonnol. Di lapangan karakteristik nol (nyata atau kompleks), pada ruang polinom dengan basis $n^s,\ldots,n^{s+m}$, operator P(E) (setelah mengeluarkan faktor $\lambda^n$) memetakan ke polinom derajat ≤m. Citra basis berturut-turut mempunyai derajat 0 sampai m dengan koefisien utama nonnol, sehingga membentuk basis ruang target. Pemaksa $g_{n+d}=\lambda^{n+d}P_g(n+d)$ berada pada ruang target tersebut (dengan $P_g$ polinom pemaksa). Maka ada Q yang cocok. Ini membuktikan aturan tebakan sistematis, bukan sekadar anjuran menaikkan derajat sampai berhasil.
+
+Contoh: $a_n=2a_{n-1}-a_{n-2}+6$ dengan $a_0=0,a_1=1$. Karakteristik $(r-1)^2$, pemaksa λ=1 dengan m=0,s=2. Tebak p_n=B n². Selisih kedua $p_n-2p_{n-1}+p_{n-2}=2B$, sehingga B=3. Solusi $A+Cn+3n^2$. Nilai awal A=0, C+3=1, C=−2. Maka $a_n=3n^2-2n$.
+
+Untuk pemaksa sebarang yang bukan jumlah polinom-eksponensial, formula tebakan ini tidak otomatis berlaku. Deret pembangkit atau ekspansi tertentu dapat lebih cocok.
+
+##### Menurunkan persamaan fungsi pembangkit lengkap
+
+Diberikan rekurensi orde d untuk $n\ge d$,
+
+```math
+a_n-\sum_{j=1}^d c_j a_{n-j}=g_n.
+```
+
+Definisikan $A(x)=\sum_{n\ge0}a_nx^n$ dan pemaksa yang sudah dipotong $G(x)=\sum_{n\ge d}g_nx^n$.
+
+Jika $Q(x)=1-\sum_{j=1}^dc_jx^j$, maka bagi n≥d, koefisien $x^n$ pada QA tepat g_n. Untuk indeks awal $0\le n<d$, koefisiennya
+
+```math
+p_n=a_n-\sum_{j=1}^{n}c_j a_{n-j}.
+```
+
+Jadi dengan polinom awal $P_0(x)=\sum_{n=0}^{d-1}p_nx^n$,
+
+```math
+Q(x)A(x)=P_0(x)+G(x),
+\qquad
+A(x)=\frac{P_0(x)+G(x)}{Q(x)}.
+```
+
+Pembagian sah karena $Q(0)=1$, unit di deret formal.
+
+Jika pemaksa memiliki OGF lengkap yang mulai pada n=0, jangan langsung memasukkannya sebagai G; terlebih dahulu buang koefisien yang tidak termasuk bagian rekurensi n≥d. Subtraksi awalan penting.
+
+Contoh $a_n=3a_{n-1}+2^n$, $a_0=2$.
+
+```math
+G=\sum_{n\ge1}2^nx^n=\frac{2x}{1-2x},\qquad
+(1-3x)A=2+\frac{2x}{1-2x}.
+```
+
+Maka
+
+```math
+A=\frac{2-2x}{(1-3x)(1-2x)}
+=\frac4{1-3x}-\frac2{1-2x}.
+```
+
+Koefisien $4\cdot3^n-2\cdot2^n$ memenuhi kondisi awal 2. Cek n=1: 12−4=8, cocok dengan 3·2+2.
+
+##### Sumber multiplicity yang bertambah
+
+Jika pemaksa rasional $G=R/S$, maka
+
+```math
+A=\frac{P_0S+R}{QS}.
+```
+
+Penyebut dapat mempunyai faktor dari Q maupun S, dan keduanya bisa memiliki akar yang sama. Sesudah pembatalan faktor persekutuan, multiplicity pole menentukan derajat polinom n dalam solusi.
+
+Contoh rekurensi orde satu $a_n=a_{n-1}+n^2$, $a_0=0$. Kita tahu $G=x(1+x)/(1-x)^3$. Karena $Q=1-x$,
+
+```math
+A=\frac{x(1+x)}{(1-x)^4}.
+```
+
+Jadi koefisiennya adalah $n(n+1)(2n+1)/6$, polinom derajat 3, walaupun orde rekurensi d=1.
+
+Ini kontra-contoh terhadap klaim umum K6 p643 bahwa bentuk $n^k\alpha^n$ untuk pemaksa rasional mempunyai $k\le d$. Multiplicity aktual pole di sini 4, sehingga derajat maksimum 3. Pada rekurensi homogen dengan $c_d\ne0$, batas d−1 benar untuk faktor pangkat polinom; pada nonhomogen perlu memasukkan pemaksa.
+
+Jika G bukan pecahan rasional, A masih ada sebagai deret formal, tetapi tidak menjamin bentuk tertutup polinom-eksponensial melalui pecahan parsial.
+
+##### Pertumbuhan eksak vs batas
+
+Solusi eksak menentukan setiap suku. Batas asimtotik hanya menjelaskan pertumbuhan jangka panjang dan tidak memberi nilai tepat.
+
+Untuk membedakan, definisikan bagi fungsi positif g pada n cukup besar:
+
+- $f=O(g)$ jika ada C>0 dengan $|f(n)|\le Cg(n)$ untuk semua n cukup besar.
+- $f=\Omega(g)$ untuk f nonnegatif akhirnya, jika ada c>0 dengan $f(n)\ge cg(n)$ untuk semua n cukup besar.
+- $f=\Theta(g)$ jika kedua batas berlaku.
+- $f=o(g)$ bila $f(n)/g(n)\to0$; dan $f\sim g$ bila rasio menuju 1.
+
+Ini bukan ukuran detik aktual pada suatu komputer. Sebuah rekurensi matematis memodelkan biaya yang sudah didefinisikan, misalnya banyak perbandingan atau panggilan. Pemodelan menentukan arti f; batas asimtotik tidak dengan sendirinya menggambarkan realisasi fisik.
+
+#### RDI07.08 — Rekurensi divide-and-conquer dan batas pertumbuhan
+
+##### Masalah menyusut berdasarkan rasio
+
+*Divide and conquer* berarti membagi masalah ke bagian lebih kecil kemudian menggabungkan hasilnya. Berbeda dari hubungan $a_n$ dengan $a_{n-1}$, rekurensi ini bisa bergantung pada $T(n/2)$.
+
+Contoh matematis: sebuah proses membagi ukuran n menjadi dua bagian sama besar, memproses keduanya, lalu menggabungkan dengan biaya n−1. Untuk $n=2^h$ dan basis T(1)=0,
+
+```math
+T(n)=2T(n/2)+n-1.
+```
+
+Dalam analisis Merge Sort, penggabungan dua daftar terurut panjang total n memerlukan paling banyak n−1 perbandingan. Jika input berbeda dapat diatur agar dua daftar hasil subproses saling berselang sampai akhir, batas itu tercapai. Untuk mencapai kasus terburuk pada submasalah juga, kita dapat memilih pola peringkat relatif di setiap setengah secara rekursif sambil mengalokasikan peringkat global berselang. Jadi rekurensi ini benar untuk maksimum dalam model perbandingan yang dinyatakan (implementasi detail lain tidak dihitung).
+
+Kita tidak harus mempelajari kode Merge Sort sekarang untuk menganalisis rumus tersebut.
+
+##### Ekspansi untuk ukuran pangkat
+
+Susun beberapa tingkat:
+
+```math
+\begin{aligned}
+T(n)&=2T(n/2)+n-1,\\
+&=4T(n/4)+2(n/2-1)+n-1\\
+&=4T(n/4)+2n-3.
+\end{aligned}
+```
+
+Setelah k tingkat:
+
+```math
+T(n)=2^kT(n/2^k)+kn-(2^k-1).
+```
+
+Bukti dengan induksi pada k: basis k=0 memberi T(n). Pada langkah berikut, ganti T(n/2^k) dengan 2 T(n/2^{k+1})+n/2^k−1. Setelah dikali 2^k, suku baru menambah n−2^k, sehingga bentuk menjadi k+1.
+
+Ambil $k=\log_2 n$ karena n pangkat dua. Maka $2^k=n$, $n/2^k=1$, dan
+
+```math
+T(n)=n\log_2 n-n+1.
+```
+
+Pada n=8 hasil 24−8+1=17. Ini jumlah eksak dalam model. Asimtotik $\Theta(n\log n)$.
+
+##### Pohon rekurensi umum untuk ukuran berpangkat seragam
+
+Misalkan $n=b^h$ untuk bilangan bulat b>1, $a\ge1$ bilangan bulat, T(1)=t_0>0, dan
+
+```math
+T(n)=aT(n/b)+g(n).
+```
+
+Pada tingkat i ada $a^i$ submasalah, masing-masing ukuran $n/b^i$. Biaya total tanpa rekursi pada tingkat i adalah $a^i g(n/b^i)$. Pada daun (tingkat h), total basis $a^h t_0$.
+
+Maka
+
+```math
+T(n)=a^h t_0+\sum_{i=0}^{h-1}a^ig(n/b^i).
+```
+
+Misalkan g(n)=$\Theta(n^d)$ untuk d≥0 (nilai tetap $n>1$ kecil dapat dimasukkan dengan memperbesar konstanta, dengan syarat bawah positif untuk biaya yang diperlukan, atau abaikan berhingga tingkat terakhir jika biaya tersebut nol). Definisikan p=$\log_b a$ sehingga $a^h=n^p$. Tiap tingkat kira-kira $n^d(a/b^d)^i$.
+
+- Jika $a/b^d<1$ atau p<d, jumlah geometri didominasi tingkat atas, sehingga $\Theta(n^d)$.
+- Jika $a/b^d=1$ atau p=d, setiap tingkat setara dan ada h tingkat, sehingga $\Theta(n^d\log n)$.
+- Jika $a/b^d>1$ atau p>d, jumlah geometri didominasi tingkat bawah, sehingga $\Theta(n^p)$.
+
+Bukti untuk kasus terakhir: jumlah sampai h−1 berorde $(a/b^d)^h$, setelah dikali $n^d$ memberi $n^p$. Basis $t_0>0$ sudah menghasilkan batas bawah $n^p$.
+
+Contoh:
+
+| Rekurensi | p | d | Pertumbuhan |
+|---|---:|---:|---|
+| $T(n)=2T(n/2)+n^2$ | 1 | 2 | $\Theta(n^2)$ |
+| $T(n)=4T(n/2)+n^2$ | 2 | 2 | $\Theta(n^2\log n)$ |
+| $T(n)=8T(n/2)+n^2$ | 3 | 2 | $\Theta(n^3)$ |
+
+Kesamaan p dan d menghasilkan faktor log tambahan, bukan karena log muncul di rumus asli, melainkan karena jumlah lapisan biaya setara.
+
+##### Master theorem dan pembuktian kasus umum terbatas
+
+Pernyataan yang lazim digunakan (K6 Theorem 21.4.2 p887) untuk $T(n)=aT(n/b)+g(n)$, a≥1, b>1, biaya g nonnegatif, dan basis $\Theta(1)$ positif, adalah:
+
+1. Jika $g(n)=O(n^{p-\epsilon})$ untuk $\epsilon>0$, maka $T(n)=\Theta(n^p)$.
+2. Jika $g(n)=\Theta(n^p(\log n)^k)$ dengan k≥0 konstan, maka $T(n)=\Theta(n^p(\log n)^{k+1})$.
+3. Jika $g(n)=\Omega(n^{p+\epsilon})$ dan terdapat konstanta $0<c<1$ dengan $ag(n/b)\le c g(n)$ untuk n cukup besar, maka $T(n)=\Theta(g(n))$.
+
+Pada n=b^h, kasus 1 dibuktikan menggunakan jumlah tingkat dengan rasio $b^\epsilon>1$ (batas atas berorde $n^p$ dan daun memberi batas bawah). Pada kasus 2, tingkat i mempunyai biaya sebanding dengan $n^p(h-i)^k$ karena $\log(n/b^i)$ sebanding dengan h−i. Jumlah $1^k+\cdots+h^k=\Theta(h^{k+1})$ melalui pembatas integral polinom atau membagi h/2 suku besar; maka faktor log tambahan benar.
+
+Kasus 3: dari regularity, biaya tingkat i selama n/b^i masih besar paling banyak $c^i g(n)$. Jumlahnya $O(g(n))$; sejumlah tingkat dasar terakhir dan daun berorde $O(n^p)$, yang ditelan oleh $g(n)=\Omega(n^{p+\epsilon})$. Batas bawah diberikan langsung oleh g(n). Jadi teorema terbukti untuk ukuran pangkat dengan asumsi tersebut.
+
+Untuk n bukan pangkat, penanganan pembulatan dan basis harus dibenarkan oleh argumen atau teorema yang sesuai. Kita tidak menyatakan semua pembulatan selalu tidak berpengaruh pada rekurensi sebarang.
+
+##### Akra–Bazzi untuk rasio berbeda
+
+Teorema Akra–Bazzi memungkinkan rasio kecil yang berbeda pada suku rekursif. Kita nyatakan teorema dalam bentuk dengan asumsi cukup yang eksplisit, bukan membuktikan pembuktian analisis lengkapnya.
+
+Misalkan untuk x>x_0,
+
+```math
+T(x)=\sum_{i=1}^k a_iT(b_ix+h_i(x))+g(x),
+```
+
+dengan $a_i>0$, $0<b_i<1$, semua subargumen sah, nonnegatif dan akhirnya lebih kecil dari x, T pada wilayah dasar dibatasi atas dan bawah oleh konstanta positif, g nonnegatif dengan pertumbuhan/regularitas yang sesuai (misalnya dapat diturunkan dan $|g'(x)|$ dibatasi oleh suatu polinom pada x cukup besar), serta
+
+```math
+|h_i(x)|=O\left(\frac{x}{(\log x)^2}\right).
+```
+
+Dalam kondisi tersebut teorema memberi
+
+```math
+T(x)=\Theta\left(
+x^p\left(1+\int_1^x\frac{g(u)}{u^{p+1}}\,du\right)
+\right),
+\qquad
+\sum_{i=1}^k a_ib_i^p=1.
+```
+
+Kita juga memerlukan g terintegrasi pada rentang integral awal; mengganti batas bawah 1 dengan konstanta dasar positif yang sesuai tidak mengubah kesimpulan jika tambahan integral awal berhingga dan kondisi positif tetap terpenuhi.
+
+Nilai p unik: fungsi $f(p)=\sum a_ib_i^p$ kontinu, turun ketat karena $0<b_i<1$, menuju tak hingga saat p→−∞, dan menuju nol saat p→∞. Teorema nilai antara dan sifat monoton menjamin tepat satu akar f(p)=1.
+
+K6 p885–886 menyatakan teorema dengan 'T nonnegatif dan bounded' pada wilayah dasar. Itu tidak cukup untuk kesimpulan $\Theta$ bila seluruh basis serta pemaksa nol: $T(x)=2T(x/2)$ dengan T dasar nol mempunyai solusi identik 0, bukan $\Theta(x)$. Kita sengaja menambahkan batas bawah basis positif sebagai syarat aman pada bentuk teorema yang digunakan. Ini juga konsisten dengan contoh pengecualian yang disebut K6 pada p885.
+
+Bukti lengkap teorema Akra–Bazzi melibatkan analisis perturbasi dan induksi yang lebih panjang; K6 sendiri tidak memberikannya. Kita gunakan sebagai teorema yang dinyatakan dengan syarat, sementara kasus pohon seragam tadi sudah kita buktikan langsung.
+
+##### Contoh hitung integral dengan rasio berbeda
+
+Ambil
+
+```math
+T(x)=T(x/3)+T(2x/3)+x,
+```
+
+dengan basis positif konstan di wilayah dasar. Akar p=1 karena $1/3+2/3=1$. Pemaksa x memenuhi regularitas polinomial. Maka integralnya $\int_1^x u/u^2\,du=\ln x$, sehingga $T(x)=\Theta(x\log x)$.
+
+Jika pemaksa diganti $x^2$, p tetap 1. Integral $\int_1^x u^2/u^2\,du=x-1$, sehingga $\Theta(x(1+x-1))=\Theta(x^2)$.
+
+Jika pemaksa 1, integral $\int_1^xu^{-2}\,du=1-1/x$ dibatasi, sehingga $\Theta(x)$.
+
+Tiga hasil berbeda dengan struktur submasalah yang sama. Jadi pemaksa masih dapat menentukan pertumbuhan; tidak selalu terkalahkan oleh struktur pembagian.
+
+Contoh lain $T(x)=2T(x/4)+T(x/2)+x$. Persamaan p: $2\cdot4^{-p}+2^{-p}=1$. P=1 memberi $2/4+1/2=1$; unik. Biaya x menghasilkan $\Theta(x\log x)$. Jika g(x)=x log x, integral $\int_1^x (\log u)/u\,du$ memberi $\frac12(\ln x)^2$ (bila log natural; basis lain skalar tetap), sehingga $\Theta(x(\log x)^2)$.
+
+##### Pembulatan ukuran dan basis
+
+Untuk n bulat, dua bagian n/2 umumnya tidak bulat. Model yang benar bisa berupa
+
+```math
+T(n)=T(\lfloor n/2\rfloor)+T(\lceil n/2\rceil)+n
+,\quad n\ge2,
+```
+
+dengan T(1)=1. Hasilnya $\Theta(n\log n)$.
+
+Dengan Akra–Bazzi, ambil b_i=1/2 dan perturbasi pembulatan $h_i$ yang nilai mutlaknya paling besar 1. Batas ini memenuhi $O(x/\log^2x)$ untuk x besar. Basis positif serta pemaksa linear memenuhi syarat.
+
+Kita juga dapat membuktikannya langsung melalui pohon: setiap tingkat selama seluruh cabang belum mencapai 1 membagi n objek menjadi bagian-bagian yang jumlahnya n. Ketinggian pohon berada antara $\lfloor\log_2 n\rfloor$ dan $\lceil\log_2 n\rceil$, karena pembagian mendekati setengah. Maka total biaya tingkat penuh memberi batas bawah $\Omega(n\log n)$, dan pada setiap tingkat total ukuran masalah aktif paling banyak n, memberi batas atas $O(n\log n)$; daun menambah n biaya basis. Ini membuktikan kasus pembulatan tersebut tanpa mengeneralisasi secara salah ke semua rekurensi.
+
+Untuk konteks Merge Sort dengan basis nol dan pemaksa n−1, syarat positif basis teorema versi aman dapat dipenuhi melalui transformasi. Definisikan S(n)=T(n)+1. Maka
+
+```math
+S(n)=S(\lfloor n/2\rfloor)+S(\lceil n/2\rceil)+n-2,
+\qquad S(1)=1.
+```
+
+Untuk n≥2 pemaksa nonnegatif, asimtotik tetap $\Theta(n)$; oleh teorema atau analisis pohon, S dan T mempunyai batas yang sama $\Theta(n\log n)$. Transformasi membuat syarat basis jelas tanpa mengubah jumlah perbandingan yang sebenarnya.
+
+##### Kapan tidak menggunakan Master atau Akra–Bazzi?
+
+Perhatikan:
+
+- $T(n)=2T(n-1)+n$ bukan penyusutan rasio tetap; ia rekurensi orde satu.
+- $T(n)=T(n-1)+1$ pertumbuhannya linear, bukan eksponensial. Perkataan 'linear recurrences biasanya eksponensial' adalah heuristik, bukan teorema semua kasus.
+- $T(n)=T(n/2)+2^n$ mempunyai pemaksa yang tumbuh eksponensial, tidak memenuhi regularitas polinomial Akra–Bazzi yang dipakai. Untuk pangkat dua, ekspansi menghasilkan
+$T(n)=T(1)+2^n+2^{n/2}+\cdots+2^2$. Batas bawah $2^n$, dan jumlah suku setelah yang pertama paling besar $(\log_2 n)2^{n/2}=o(2^n)$. Jadi $\Theta(2^n)$ melalui argumen langsung.
+- $T(n)=2T(\lceil n/2\rceil)$ tanpa syarat basis yang menentukan T(1) dapat gagal mendefinisikan barisan. Jika basis T(1)=0, hasil nol; jika T(1)>0, pertumbuhan orde n. Batas basis positif perlu diperiksa.
+
+Rumus asimtotik bukan mesin yang menerima semua rekurensi tanpa syarat. Pembuktian solusi tertutup dan analisis pertumbuhan perlu mengamati jenis hubungan, domain, indeks awal, pertumbuhan pemaksa, dan kemungkinan pembatalan.
+
+#### Latihan bertingkat
+
+Tuliskan domain indeks dan kondisi awal sebelum mencari formula. Pada analisis asimtotik, bedakan bentuk eksak dan batas.
+
+##### Tingkat A — Ekspansi dan induksi
+
+**1.** Hitung lima suku awal $a_0=1$, $a_n=2a_{n-1}+3$.
+
+**2.** Turunkan bentuk tertutup untuk soal 1 melalui ekspansi.
+
+**3.** Jika $a_0=4$, $a_n=a_{n-1}+5$, cari formula.
+
+**4.** Untuk $a_0=2$, $a_n=0a_{n-1}+n^2$, hitung a0,a1,a3 dan jelaskan kasus r=0.
+
+**5.** Jika $a_0=0$, $a_n=a_{n-1}+n$, buktikan formula $a_n=n(n+1)/2$ dengan induksi.
+
+**6.** Di dalam rekurensi $a_n=4a_{n-1}+2$, buktikan ekspansi k langkah untuk $0\le k\le n$.
+
+**7.** Hitung jumlah minimum langkah Hanoi untuk 6 cakram.
+
+**8.** Dengan $T_0=0$, $T_n=3T_{n-1}+2$, buktikan $T_n\le3^n-1$. Mengapa hipotesis $T_{n-1}\le3^{n-1}$ tidak cukup dalam langkah biasa?
+
+**9.** Untuk string biner tanpa dua 1 bersebelahan, hitung jumlah untuk n=0,1,2,3,4,5. Nyatakan rekurensinya.
+
+**10.** Buktikan keunikan barisan orde satu jika kondisi awal diberikan.
+
+**11.** Cek bahwa $(2^n-1)$ memenuhi $T_n=2T_{n-1}+1,T_0=0$ dan jelaskan mengapa cek tersebut merupakan bukti semua n, bukan hanya data kecil.
+
+##### Tingkat B — Linear homogen
+
+**12.** Cari karakteristik dan solusi $a_n=3a_{n-1}-2a_{n-2}$ dengan $a_0=1,a_1=3$.
+
+**13.** Cari solusi $a_n=6a_{n-1}-9a_{n-2}$ dengan $a_0=2,a_1=9$.
+
+**14.** Buktikan $n3^n$ memenuhi rekurensi homogen soal 13.
+
+**15.** Tuliskan basis solusi untuk rekurensi dengan polinom karakteristik $(r-1)^3(r+2)$.
+
+**16.** Pada $a_n=4a_{n-1}-3a_{n-2}$, $a_0=1,a_1=1$, akar mana yang memiliki koefisien nol? Berapa pertumbuhan?
+
+**17.** Selesaikan $a_n=-a_{n-2}$ dengan $a_0=2,a_1=3$. Tuliskan empat nilai pertama dan periodenya.
+
+**18.** Untuk $a_n=2a_{n-1}-2a_{n-2}$, $a_0=0,a_1=1$, nyatakan solusi dalam sin dan cos.
+
+**19.** Nyatakan bentuk solusi homogen untuk orde d dengan akar nonnol berbeda dan berulang. Mengapa jumlah parameter d?
+
+**20.** Berikan kontra-contoh bagi klaim bahwa akar karakteristik terbesar selalu menentukan nilai $\Theta$ positif barisan.
+
+**21.** Rekurensi $a_n=3a_{n-1}$ hanya berlaku untuk n≥3, dan nilai awal berturut 7,8,9. Tuliskan formula bagi n≥2. Mengapa a0,a1 tidak menentukan a2 pada model ini?
+
+**22.** Deduksikan Q dan pembilang awal bagi rekurensi $a_n=3a_{n-1}-a_{n-2}$, $a_0=2,a_1=5$.
+
+##### Tingkat C — Nonhomogen dan OGF
+
+**23.** Selesaikan $a_n=4a_{n-1}+6$ dengan $a_0=0$ melalui solusi khusus konstan.
+
+**24.** Selesaikan $a_n=a_{n-1}+4$ dengan $a_0=2$. Mengapa tebakan konstan tidak berhasil?
+
+**25.** Selesaikan $a_n=3a_{n-1}+3^n$ dengan $a_0=1$ melalui resonansi.
+
+**26.** Selesaikan $a_n=2a_{n-1}+3^n$ dengan $a_0=0$.
+
+**27.** Tentukan particular solution bagi $a_n=2a_{n-1}-a_{n-2}+4$, n≥2.
+
+**28.** Untuk soal 27, tambahkan kondisi $a_0=1,a_1=3$ dan cari solusi umum yang sesuai.
+
+**29.** Untuk pemaksa $g_n=n^2 4^n$ dan akar 4 ber-multiplicity 2, tulis bentuk tebakan particular solution yang dijamin metode operator.
+
+**30.** Tunjukkan bahwa selisih dua solusi nonhomogen yang mempunyai pemaksa sama memenuhi rekurensi homogen.
+
+**31.** Dari $a_0=3$, $a_n=2a_{n-1}+1$, tulis persamaan OGF dan selesaikan.
+
+**32.** Dari $f_0=0,f_1=1$, $f_n=f_{n-1}+f_{n-2}$, turunkan OGF Fibonacci.
+
+**33.** Untuk rekurensi $a_n=a_{n-1}+n$, $a_0=0$, tuliskan OGF dan koefisien n.
+
+**34.** Untuk rekurensi orde 2 dengan pemaksa $g_n=3^n$ yang hanya berlaku n≥2, tulis OGF pemaksa G. Mengapa tidak memakai seluruh $(1-3x)^{-1}$?
+
+**35.** Dari $a_n=a_{n-1}+n^2$, $a_0=0$, jelaskan mengapa solusi berderajat tiga tidak bertentangan dengan teori multiplicity.
+
+**36.** Untuk $a_0=0$, $a_n=2a_{n-1}+2^n$, tulis OGF dan lakukan ekstraksi koefisien untuk memeriksa resonansi.
+
+##### Tingkat D — Pertumbuhan dan rekurensi pembagian
+
+Untuk soal yang memakai Master theorem pada pangkat, basis positif kecuali disebutkan lain, pemaksa nonnegatif, dan n berlari pada pangkat b.
+
+**37.** Pada $T(n)=2T(n/2)+n-1$, T(1)=0, hitung T(16).
+
+**38.** Selesaikan eksak $T(n)=3T(n/3)+n$, T(1)=1 pada pangkat tiga.
+
+**39.** Cari $\Theta$ dari $T(n)=2T(n/2)+n^3$.
+
+**40.** Cari $\Theta$ dari $T(n)=9T(n/3)+n^2$.
+
+**41.** Cari $\Theta$ dari $T(n)=4T(n/2)+n$.
+
+**42.** Cari $\Theta$ dari $T(n)=4T(n/2)+n^2\log n$.
+
+**43.** Cari $\Theta$ dari $T(n)=3T(n/2)+n^2$; periksa kondisi regularity.
+
+**44.** Terapkan Akra–Bazzi pada $T(x)=T(x/4)+T(3x/4)+x^2$, dengan basis positif konstan. Tunjukkan p dan integral.
+
+**45.** Terapkan Akra–Bazzi pada $T(x)=T(x/4)+T(x/4)+T(x/2)+1$ dengan basis positif; cari p dan batas.
+
+**46.** Untuk $T(x)=2T(x/4)+T(x/2)+x\ln x$, cari batas.
+
+**47.** Jelaskan mengapa $T(n)=2T(n/2)$ dapat menghasilkan nol atau orde n bergantung pada basis. Hitung dua solusi dengan $T(1)=0$ dan T(1)=2 untuk n pangkat dua.
+
+**48.** Pada $T(n)=T(n/2)+2^n$, bukankah kedua metode umum langsung berlaku? Jelaskan syarat yang gagal dan buktikan batas langsung.
+
+**49.** Untuk $T(n)=T(\lfloor n/2\rfloor)+T(\lceil n/2\rceil)+n$, T(1)=1, mengapa pembulatan tidak mengubah orde pertumbuhan? Nyatakan analisis pohon atau syarat perturbasi teorema dengan jelas.
+
+**50.** Bandingkan $A_n=2A_{n-1}+1,A_0=0$ dan $B(n)=2B(n/2)+1,B(1)=0$ pada domain masing-masing. Temukan bentuk eksak dan jelaskan perbedaan.
+
+#### Evaluasi bab
+
+Setiap butir 4 poin: 1 model dan syarat, 2 metode/bukti, 1 kesimpulan. Target 32/40 dan minimal 3 poin pada E3, E5, E7, E9, E10.
+
+**E1.** Selesaikan $a_0=5$, $a_n=3a_{n-1}-2$ melalui ekspansi. Lakukan pembuktian induktif.
+
+**E2.** Untuk $a_n=7a_{n-1}-10a_{n-2}$, dengan $a_0=2,a_1=7$, cari karakteristik, syarat awal, solusi dan cek n=2.
+
+**E3.** Buktikan bentuk solusi bagi akar karakteristik berulang r nonnol dengan multiplicity k, menggunakan OGF dan pecahan parsial. Jelaskan bagaimana bukti berubah jika orde nominal mempunyai koefisien terakhir nol.
+
+**E4.** Selesaikan $a_n=6a_{n-1}-9a_{n-2}$, $a_0=1,a_1=6$. Jelaskan asal faktor n dan cek n=2.
+
+**E5.** Selesaikan $a_n=2a_{n-1}+n2^n$, $a_0=0$, dengan metode pemaksa resonan. Buktikan kesesuaian formula.
+
+**E6.** Untuk $a_n=a_{n-1}+2^n$, $a_0=0$, turunkan fungsi pembangkit dari indeks awal yang benar. Dekomposisikan dan dapatkan koefisien.
+
+**E7.** Turunkan formula umum $Q(x)A(x)=P_0(x)+G(x)$ untuk rekurensi nonhomogen orde d. Buat contoh yang menunjukkan bahwa pole pemaksa dapat menambah multiplicity melampaui orde d.
+
+**E8.** Selesaikan eksak $T(n)=4T(n/2)+n^2$, T(1)=2, untuk pangkat dua. Buktikan bentuk tingkat dan simpulkan batas.
+
+**E9.** Nyatakan tiga kasus Master theorem dengan syarat. Buktikan kasus tengah untuk $g(n)=\Theta(n^p\log^2 n)$ pada n=b^h. Terapkan ke $T(n)=4T(n/2)+n^2\log^2 n$.
+
+**E10.** Terapkan Akra–Bazzi pada $T(x)=T(x/2)+2T(x/4)+x^2$, dengan basis positif dan perturbasi pembulatan masing-masing tidak lebih dari 1. Jelaskan keberadaan p unik, regularity, indeks integral, dan mengapa basis nol serta pemaksa nol tidak memenuhi bentuk teorema aman.
+
+#### Pembahasan latihan
+
+##### Tingkat A
+
+**1.** Berturut-turut 1,5,13,29,61. Setiap suku dua kali sebelumnya ditambah tiga.
+
+**2.** Ekspansi memberi $2^na_0+3(2^n-1)$. Dengan $a_0=1$, hasil $4\cdot2^n-3$.
+
+**3.** Faktor r=1: penjumlahan lima setiap langkah memberi $a_n=4+5n$.
+
+**4.** a0=2, a1=1, a3=9. Karena r=0, suku sebelumnya tidak berpengaruh untuk n≥1.
+
+**5.** Basis n=0 benar. Jika $a_{n-1}=(n-1)n/2$, maka
+
+```math
+a_n=\frac{(n-1)n}{2}+n=\frac{n(n+1)}2.
+```
+
+Semua indeks nonnegatif terbukti.
+
+**6.** Pola $a_n=4^ka_{n-k}+2\sum_{i=0}^{k-1}4^i$. Basis k=0 identitas. Bila benar untuk k<n, ganti $a_{n-k}=4a_{n-k-1}+2$. Ini menambah suku $2\cdot4^k$ pada jumlah dan mengganti faktor menjadi $4^{k+1}$. Jadi benar untuk k+1.
+
+**7.** $2^6-1=63$.
+
+**8.** Basis 0 memenuhi $0\le1-1=0$. Jika $T_{n-1}\le3^{n-1}-1$, maka $T_n\le3(3^{n-1}-1)+2=3^n-1$. Hipotesis lemah hanya memberi $T_n\le3^n+2$, tidak menyiratkan klaim yang lebih ketat.
+
+**9.** $s_0=1,s_1=2$, untuk n≥2 gunakan $s_n=s_{n-1}+s_{n-2}$. Nilai 1,2,3,5,8,13.
+
+**10.** Andaikan dua solusi memenuhi syarat awal sama. Dengan induksi, dasar a0=b0. Jika $a_{n-1}=b_{n-1}$, kedua ruas kanan rekurensi sama, jadi $a_n=b_n$. Semua nilai sama, sehingga solusi unik.
+
+**11.** Pada n=0, $2^0-1=0$. Untuk setiap n≥1, $2(2^{n-1}-1)+1=2^n-1$. Formula memenuhi syarat awal dan hubungan untuk setiap indeks, sehingga keunikan memastikan formula merupakan solusi. Ini bukti aljabar untuk n arbitrer, bukan pemeriksaan beberapa titik saja.
+
+##### Tingkat B
+
+**12.** Karakteristik $r^2-3r+2=(r-1)(r-2)$. Solusi $A+B2^n$. Dari $A+B=1$, $A+2B=3$, diperoleh B=2, A=−1. Hasil $2^{n+1}-1$.
+
+**13.** Karakteristik $(r-3)^2$. Solusi $(A+Bn)3^n$. A=2, $3(2+B)=9$ sehingga B=1. Hasil $(2+n)3^n$.
+
+**14.** Ruas kanan $6(n-1)3^{n-1}-9(n-2)3^{n-2}=[2(n-1)-(n-2)]3^n=n3^n$. Jadi benar.
+
+**15.** Basis $1,n,n^2,(-2)^n$. Akar 1 multiplicity tiga dan −2 multiplicity satu; terdapat empat parameter.
+
+**16.** Akar 1 dan 3. Solusi $A+B3^n$, dari $A+B=1$ dan $A+3B=1$ diperoleh B=0, A=1. Barisan konstan 1; pertumbuhan $\Theta(1)$, bukan $\Theta(3^n)$.
+
+**17.** Akar $i,-i$. Dalam bentuk nyata $a_n=2\cos(n\pi/2)+3\sin(n\pi/2)$. Empat suku awal 2,3,−2,−3. Karena $a_{n+2}=-a_n$, periode empat.
+
+**18.** Akar $1\pm i$; bentuk $(\sqrt2)^n(A\cos(n\pi/4)+B\sin(n\pi/4))$. Kondisi awal a0=0 memberi A=0; a1=B=1. Hasil $(\sqrt2)^n\sin(n\pi/4)$.
+
+**19.** Untuk setiap akar r nonnol dengan multiplicity k, kontribusinya $r^n\sum_{j=0}^{k-1}C_j n^j$. Pemetaan nilai awal ke pembilang OGF bijektif dan pecahan parsial unik. Jumlah k dari semua akar sama dengan d, sehingga tepat d parameter bebas.
+
+**20.** Contoh soal 16, akar terbesar 3 tetapi koefisiennya nol. Contoh lain $a_n=(1+(-1)^n)2^n$ memiliki nilai 0 di indeks ganjil; tidak ada batas bawah positif terhadap $2^n$ untuk seluruh n cukup besar. Koefisien awal dan osilasi harus diperiksa.
+
+**21.** a2=9 bebas, karena hubungan hanya berlaku mulai n=3. Maka $a_n=9\cdot3^{n-2}$ untuk n≥2. a0=7 dan a1=8 adalah bagian awal yang tidak memengaruhi suku dari a2. Jika rekurensi mulai n=1, artinya berbeda.
+
+**22.** $Q=1-3x+x^2$. Konstanta pembilang p0=a0=2, p1=a1−3a0=5−6=−1. Maka $(1-3x+x^2)A=2-x$.
+
+##### Tingkat C
+
+**23.** Homogen $C4^n$. Particular konstan p memenuhi p=4p+6 sehingga p=−2. Solusi $C4^n-2$; dari a0=0, C=2. Hasil $2\cdot4^n-2$.
+
+**24.** Particular konstan memberi p=p+4, mustahil. Karena akar homogen 1 dan pemaksa 4 konstanta, gunakan p_n=4n. Tambahkan konstanta dari kondisi awal, hasil $2+4n$.
+
+**25.** Karena 3 akar homogen, gunakan p_n=$Bn3^n$. Selisih p_n−3p_{n-1}=$B3^n$, sehingga B=1. Solusi $(C+n)3^n$, dari a0=1, C=1. Hasil $(n+1)3^n$.
+
+**26.** Tebak p_n=$C3^n$ (akar homogen 2, tidak resonan). Selisih $C3^n-2C3^{n-1}=(C/3)3^n$. C=3. Solusi $D2^n+3\cdot3^n$; a0=0 memberi D=−3. Hasil $3(3^n-2^n)$.
+
+**27.** Akar 1 berulang dua kali dan pemaksa konstan, jadi p_n=$Bn^2$. Selisih kedua $2B=4$, B=2. Particular $2n^2$.
+
+**28.** Solusi umum $A+Bn+2n^2$. a0=1 memberi A=1; a1=3 memberi $1+B+2=3$, B=0. Hasil $1+2n^2$.
+
+**29.** Pemaksa memiliki basis λ=4 dan derajat polinom 2; multiplicity s=2. Tebak $n^2 4^n(C_0+C_1n+C_2n^2)$, sehingga derajat keseluruhan polinom 4. Aturan operator menjamin adanya koefisien yang cocok untuk bentuk pemaksa ini.
+
+**30.** Jika L(a)=g dan L(b)=g, linearitas memberi L(a−b)=L(a)−L(b)=g−g=0. Selisih homogen.
+
+**31.** $G=x/(1-x)$, maka $(1-2x)A=3+x/(1-x)$. Hasil $A=(3-2x)/((1-x)(1-2x))=4/(1-2x)-1/(1-x)$. Koefisien $a_n=4\cdot2^n-1$.
+
+**32.** $Q=1-x-x^2$, pembilang awal $f_0+(f_1-f_0)x=x$. Maka $F=x/(1-x-x^2)$.
+
+**33.** $G=x/(1-x)^2$, Q=1−x, pembilang awal nol. Jadi $A=x/(1-x)^3$. Koefisien n≥1 $\binom{n+1}2=n(n+1)/2$, dan n=0 nol.
+
+**34.** Karena hanya n≥2 yang berlaku, $G=\sum_{n\ge2}3^nx^n=9x^2/(1-3x)$. Menggunakan geometri lengkap akan memasukkan koefisien tambahan n=0 dan n=1 yang bukan pemaksa rekurensi, sehingga mengubah persamaan awal.
+
+**35.** $Q=1-x$, $G=x(1+x)/(1-x)^3$. Maka A=$x(1+x)/(1-x)^4$, pole pada x=1 multiplicity empat (pembilang tidak nol di x=1). Derajat polinom koefisien tiga, meski orde rekurensi satu, karena pemaksa menambahkan tiga faktor penyebut.
+
+**36.** $G=2x/(1-2x)$ dan Q=1−2x. A=$2x/(1-2x)^2$. Untuk n≥1, koefisien $2 n\,2^{n-1}=n2^n$; n=0 nol. Ini sesuai particular resonan.
+
+##### Tingkat D
+
+**37.** $T(16)=16\log_2 16-16+1=64-16+1=49$.
+
+**38.** Untuk n=$3^h$, pada setiap tingkat ada $3^i$ submasalah ukuran n/$3^i$, sehingga biaya tingkat n. Ada h tingkat dan n daun dengan basis satu. Jadi $T(n)=n(h+1)=n(1+\log_3 n)$.
+
+**39.** p=$\log_2 2=1$, d=3>p. Rasio tingkat $2/2^3=1/4<1$, jumlah tingkat didominasi akar. $\Theta(n^3)$.
+
+**40.** p=$\log_3 9=2=d$. Ada $\log_3 n$ tingkat biaya sebanding n². $\Theta(n^2\log n)$.
+
+**41.** p=$\log_2 4=2>d=1$. Kasus daun dominan. $\Theta(n^2)$.
+
+**42.** p=2, biaya $n^p\log n$. Kasus 2 Master memberi $\Theta(n^2(\log n)^2)$.
+
+**43.** p=$\log_2 3<2$, jadi pemaksa tumbuh polinomial lebih cepat. Periksa $3g(n/2)=3(n/2)^2=(3/4)g(n)$; c=3/4<1. Master kasus 3, $\Theta(n^2)$.
+
+**44.** p=1 memenuhi $(1/4)^1+(3/4)^1=1$. Integral $\int_1^x u^2/u^2\,du=x-1$. Maka $T=\Theta(x(1+x-1))=\Theta(x^2)$.
+
+**45.** Persamaan $2(1/4)^p+(1/2)^p=1$. p=1 memenuhi 2/4+1/2=1. Integral $\int_1^xu^{-2}\,du=1-1/x$, sehingga $\Theta(x)$.
+
+**46.** p=1 dari persamaan yang sama. Integral $\int_1^x(\ln u)/u\,du=(\ln x)^2/2$. Hasil $\Theta(x(\ln x)^2)$.
+
+**47.** Pada n=$2^h$, ekspansi memberi $T(n)=2^h T(1)=nT(1)$. Basis nol menghasilkan nol; basis 2 menghasilkan 2n. Basis memengaruhi apakah kontribusi dominan ada.
+
+**48.** Kasus pohon seragam dengan asumsi $g(n)=\Theta(n^d)$ tidak mencakup eksponensial. Akra–Bazzi versi di bab ini tidak langsung berlaku karena turunan $g'(x)=(\ln2)2^x$ tidak dibatasi polinom. Namun Master kasus 3 dengan hipotesis yang dinyatakan dapat berlaku; kita periksa di akhir. Analisis langsung: $T(n)=T(1)+2^n+2^{n/2}+\cdots+2^2$. Suku pertama memberi batas bawah $2^n$. Sisa suku paling banyak $\log_2 n$ buah, masing-masing ≤$2^{n/2}$; rasio sisa terhadap $2^n$ menuju nol. Jadi $\Theta(2^n)$. Dengan Master yang menyertakan kondisi regularity, a=1 dan $g(n/2)/g(n)=2^{-n/2}$ memang memenuhi c<1 akhirnya dan memberi hasil yang sama; tidak perlu melarang penerapan teorema yang hipotesisnya terpenuhi.
+
+**49.** Pada n≥2, pembagian floor/ceil menjaga jumlah anak n, dan bagian terbesar menyusut mendekati separuh. Tinggi antara floor dan ceil log₂ n. Biaya tingkat penuh n memberi batas bawah $n\lfloor\log_2 n\rfloor$; total ukuran anak aktif tiap tingkat paling banyak n, memberi batas atas $n\lceil\log_2n\rceil$ plus n daun. Jadi $\Theta(n\log n)$. Alternatif: perturbasi floor/ceil berjarak paling besar satu dari n/2, memenuhi syarat $O(n/\log^2n)$ Akra–Bazzi dan basis positif.
+
+**50.** A_n=$2^n-1$. B untuk n=$2^h$: pohon biner penuh n daun, basis nol, setiap simpul internal biaya 1. Ada n−1 simpul internal, sehingga B(n)=n−1. Rekurensi A menurunkan argumen secara aditif dan bercabang dua, tinggi n; B membagi ukuran, tinggi $\log_2 n$. Bentuk eksponensial vs linear timbul dari struktur ini.
+
+#### Pembahasan evaluasi
+
+**E1.** Ekspansi $a_n=3^na_0-2\sum_{j=0}^{n-1}3^j=5\cdot3^n-(3^n-1)=4\cdot3^n+1$. Basis n=0 memberi 5. Jika benar n−1, ruas kanan $3(4\cdot3^{n-1}+1)-2=4\cdot3^n+1$. Terbukti.
+
+**E2.** Polinom $r^2-7r+10=(r-2)(r-5)$. Bentuk $A2^n+B5^n$. Kondisi awal $A+B=2$, $2A+5B=7$ memberi B=1 dan A=1. Hasil $2^n+5^n$. Pada n=2, 4+25=29; rekurensi $7\cdot7-10\cdot2=29$.
+
+**E3.** Untuk rekurensi orde d dengan $c_d\ne0$, Q=$1-\sum c_jx^j=x^dP(1/x)$. OGF $A=P_0/Q$, dengan pembilang awal berderajat kurang dari d. Faktor karakteristik $(r-\rho)^k$ memberi $(1-\rho x)^k$ pada Q, $\rho\ne0$. Pecahan parsial blok itu terdiri dari $(1-\rho x)^{-j}$, j=1..k, dengan koefisien $\binom{n+j-1}{j-1}\rho^n$. Polinom binomial tersebut mempunyai derajat 0..k−1, jadi membentuk basis ruang polinom derajat kurang k. Keunikan pembilang dan dekomposisi menunjukkan seluruh solusi tercakup. Jika koefisien terakhir nol, Q derajat lebih rendah, pembilang awal mungkin improper, sehingga perlu bagian polinom yang mewakili awal berhingga. Tidak sah membagi dengan r pangkat tertentu jika akar nol; urutan kondisi awal harus dinyatakan ulang.
+
+**E4.** Karakteristik berulang $(r-3)^2$. Karena pole $(1-3x)^2$ berkoefisien $(n+1)3^n$, bersama geometri $3^n$ kita memperoleh $(A+Bn)3^n$. Dari a0=1, A=1; a1=6 memberi $3(1+B)=6$, B=1. Hasil $(n+1)3^n$. Cek n=2: 27, rekurensi $6\cdot6-9\cdot1=27$.
+
+**E5.** Pemaksa $n2^n$ berderajat m=1 dan basis 2 akar karakteristik sederhana (s=1). Tebak $p_n=n2^n(An+B)$. Hitung
+
+```math
+p_n-2p_{n-1}
+=2^n\bigl(A(n^2-(n-1)^2)+B(n-(n-1))\bigr)
+=2^n(2An-A+B).
+```
+
+Koefisien n harus 1, sehingga $A=1/2$; konstanta harus nol sehingga B=A=1/2. Maka p_n=$n(n+1)2^n/2$. Solusi umum ditambah $C2^n$; a0=0 memberi C=0. Persamaan selisih yang dihitung membuktikan rekurensi, termasuk semua n≥1.
+
+**E6.** $G=2x/(1-2x)$ karena pemaksa mulai indeks 1. $Q=1-x$, kondisi awal nol. A=$2x/((1-x)(1-2x))=2/(1-2x)-2/(1-x)$. Koefisien $2^{n+1}-2$, termasuk n=0 nol.
+
+**E7.** Ambil $A=\sum a_nx^n$. Koefisien QA pada n≥d adalah $a_n-\sum_{j=1}^d c_j a_{n-j}=g_n$. Koefisien untuk 0≤n<d adalah $a_n-\sum_{j=1}^{n}c_ja_{n-j}$; rangkum ke P0. Potong pembangkit pemaksa agar mulai indeks d, yaitu G. Kesamaan koefisien semua indeks memberi QA=P0+G. Q berkonstanta satu, sehingga invertibel. Contoh $a_n=a_{n-1}+n^2,a_0=0$ memberi A=$x(1+x)/(1-x)^4$, pole empat dan koefisien polinom derajat tiga, walaupun d=1.
+
+**E8.** Pada tingkat i ada $4^i$ submasalah ukuran n/$2^i$. Biaya tingkat $4^i(n/2^i)^2=n^2$. Ada h=$\log_2n$ tingkat internal, dan $4^h=n^2$ daun berbiaya 2. Maka $T(n)=n^2h+2n^2=n^2(\log_2n+2)$. Tingkat-tingkat dapat dibuktikan dengan induksi dari satu akar. Pertumbuhan $\Theta(n^2\log n)$.
+
+**E9.** Untuk $T=aT(n/b)+g(n)$ pada ukuran pangkat dan basis positif $\Theta(1)$, definisikan p=$\log_ba$. Kasus 1: g=$O(n^{p-\epsilon})$ memberi $\Theta(n^p)$, ε>0. Kasus 2: g=$\Theta(n^p\log^k n)$ dengan k≥0 memberi $\Theta(n^p\log^{k+1}n)$. Kasus 3: g=$\Omega(n^{p+\epsilon})$ dan $a g(n/b)\le c g(n)$ untuk c<1 akhirnya memberi $\Theta(g(n))$. Pada kasus tengah k=2, tingkat i memberi $\Theta(n^p(h-i)^2)$ untuk i<h, sehingga jumlah sebanding dengan $n^p\sum_{j=1}^h j^2=\Theta(n^ph^3)$. Basis $\Theta(n^p)$ lebih kecil atau sama dibanding kontribusi tersebut. Pada contoh a=4,b=2, p=2, maka hasil $\Theta(n^2(\log n)^3)$.
+
+**E10.** Akar p unik dari $f(p)=(1/2)^p+2(1/4)^p=1$: f kontinu turun ketat dari tak hingga ke nol. p=1 memenuhi $1/2+2/4=1$. Pemaksa $g(x)=x^2$ nonnegatif dengan turunan 2x dibatasi polinom. Perturbasi dibatasi 1 sehingga $O(x/\log^2x)$; untuk x cukup besar semua argumen lebih kecil dari x. Basis dibatasi positif. Integral $\int_1^x g(u)u^{-p-1}du=\int_1^x1\,du=x-1$, sehingga $T(x)=\Theta(x^2)$. Jika basis dan pemaksa sama-sama nol, barisan T identik 0 memenuhi bentuk rekurensi tetapi bukan $\Theta(x^p)$. Itulah sebabnya teorema versi aman memerlukan kondisi dasar positif.
+
+#### Sumber, koreksi, dan batas pembuktian
+
+- [K6] Eric Lehman, F. Thomson Leighton dan Albert R. Meyer, [*Mathematics for Computer Science*](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), revisi 18 Mei 2015, Ch15 §15.4 pp638–643 (rumus pembangkit rekurensi Fibonacci, Hanoi dan rekurensi umum), keluarga latihan §15.4 pp653–660; Ch21 §§21.1–21.5 pp867–889 dan latihan pp889–893 (ekspansi, jebakan batas atas induksi, rekurensi homogen/nonhomogen, pemaksa polinomial/eksponensial, akar berbeda/berulang, penyusutan ukuran, pembulatan, Master, Akra–Bazzi). Halaman aktual dibaca dan contoh/soal orisinal disusun.
+- K6 p875 mencampur nilai awal Fibonacci 1,1 dengan 0,1; naskah memisahkan kedua urutan. K6 p882 memberi pangkat n pada persamaan karakteristik, semestinya orde d. Bentuk akar berulang pada p878 memerlukan akar nonnol atau penanganan bagian awal bagi akar nol. K6 p643 memberikan batas umum pangkat k≤d yang perlu diperbaiki pada rekurensi nonhomogen; faktor pemaksa dapat menambah multiplicity. K6 p885–886 syarat basis sekadar nonnegatif perlu kondisi positif yang cukup untuk kesimpulan $\Theta$ yang dinyatakan (kontra-contoh basis nol dan pemaksa nol).
+- Master theorem untuk ukuran pangkat dengan kondisi yang dinyatakan dibuktikan melalui pohon tingkat. Akra–Bazzi dinyatakan sebagai teorema bersyarat sebagaimana sumber, tidak diklaim dibuktikan lengkap. Pembulatan dan kasus yang menyimpang dilengkapi analisis langsung atau contoh kontra.
+- Bagian ini memberi fondasi matematika rekurensi, bukan audit algoritma implementasi atau jaminan latency. Materi analisis struktur data dan algoritma nanti memperluas model biaya, teknik algoritmik, serta implementasi dan pengujian.
+
+**Checklist:** Saya bisa membangun rekurensi dengan indeks dasar, memecahkan dan membuktikan solusi, menganalisis akar karakteristik dan multiplicity, menemukan pemaksa resonan, memakai OGF dengan koreksi awalan, dan membedakan penyusutan aditif dari proporsional beserta syarat analisis pertumbuhan.
+
 ### Bab 8.1 A — Poset, DAG dan struktur ketergantungan
 
 Pernahkah kita menyusun daftar pekerjaan yang harus selesai dalam urutan tertentu? Membeli cat harus mendahului mengecat meja. Namun memilih warna tirai dapat berjalan bersamaan dengan membeli cat. Daftar itu bukan sekadar urutan biasa: hanya sebagian pasangan pekerjaan yang mempunyai aturan pendahuluan.
@@ -220798,6 +228605,1584 @@ Rujukan substantif: pengurutan dan DAG; rantai, antirantai dan penjadwalan; urut
 Penjelasan syarat slot mempertegas Definisi 9.5.7 halaman 333: dua tugas yang dapat dibandingkan tidak boleh memiliki slot yang sama. Batas tinggi-lebar mengikuti pelapisan; identitas partisi antirantai dibedakan dari teorema dual Dilworth. Reduksi transitif dan keterbatasan pada poset tak berhingga serta quotient SCC diperinci sebagai pengayaan konseptual.
 
 Cakupan tidak mengklaim algoritme jadwal dengan sumber daya terbatas ataupun pembuktian semua teorema graf lanjutan.
+
+### Bab 8.1 B — Jaringan routing dan kongesti
+
+Bayangkan delapan pesan yang masing-masing memiliki alamat tujuan berbeda. Kita ingin menyusun jalur agar pesan-pesan itu dapat melewati jaringan.
+
+Kita tidak sedang membangun perangkat jaringan nyata. Kita mempelajari model diskret ideal: sebuah graf yang memiliki simpul sakelar, terminal masukan, terminal keluaran, serta jalur yang boleh digunakan. Model ini memungkinkan kita membuktikan batas kapasitas tanpa bergantung pada suatu produk.
+
+#### RDI08.08 — Routing permutasi dan metrik jaringan
+
+*Routing* berarti pemilihan rute. *Permutation routing* menyatakan bahwa ada $N$ terminal masukan dan $N$ terminal keluaran. Setiap masukan memerlukan tepat satu keluaran, dan semua keluaran muncul tepat sekali.
+
+Kebutuhan rute diwakili permutasi $\pi$ atas $\{0,\ldots,N-1\}$. Masukan $i$ harus menuju keluaran $\pi(i)$.
+
+Contoh $N=4$, dengan permutasi $\pi=(2,0,3,1)$ berarti:
+
+```math
+0\mapsto2,\quad1\mapsto0,\quad 2\mapsto3,\quad3\mapsto1.
+```
+
+Pernyataan ini menentukan permintaan, belum menentukan lintasan.
+
+Kita memakai tiga ukuran jaringan.
+
+**Ukuran sakelar.** Jumlah simpul sakelar internal; terminal eksternal tidak dihitung sebagai sakelar.
+
+**Diameter masukan-keluaran.** Maksimum jarak minimum antara satu terminal masukan dan satu terminal keluaran, dihitung dalam sisi. Dua sisi sambungan terminal ke jaringan ikut dihitung. Pada jaringan berlapis yang semua rutenya memiliki panjang tetap, ukuran ini langsung sama dengan panjang rute itu.
+
+**Kongesti.** Dari kata Latin *congerere*, menumpuk bersama. Untuk sebuah permutasi dan pilihan satu jalur per permintaan, hitung jumlah jalur yang melewati setiap sakelar. Kongesti routing adalah maksimum hitungan tersebut.
+
+Sebuah permutasi dapat mempunyai banyak pilihan routing. Definisikan $c(\pi)$ sebagai kongesti minimum atas semua routing yang sah. Kongesti jaringan dalam kasus terburuk:
+
+```math
+C=\max_{\pi} c(\pi).
+```
+
+Urutan maksimum dan minimum penting. Kita mencari permintaan yang paling sulit, tetapi tetap mengizinkan pemilihan routing terbaik untuk permintaan itu.
+
+Jika sebuah jaringan memiliki beberapa jalur opsional, routing buruk yang menumpuk di satu sakelar belum membuktikan $C$ besar. Untuk membuktikan batas bawah $C\ge k$, tunjukkan suatu permutasi yang setiap routingnya memerlukan sekurang-kurangnya $k$. Untuk membuktikan batas atas $C\le k$, berikan konstruksi routing bagi setiap permutasi dengan maksimum $k$.
+
+Dalam bab ini terminal hanya menghubungkan satu masukan dan satu keluaran ke jaringan. Kita menghitung kongesti per sakelar, bukan per sisi. Rute sederhana dipilih tanpa mengulang sakelar; pengulangan tidak membantu menurunkan beban dalam model ini.
+
+**Epistemologi.** Kongesti satu berarti rute-rute dapat disusun saling bebas pada sakelar. Ia tidak sendiri membuktikan perangkat sungguhan menyelesaikan transfer dalam satu siklus, satu mikrodetik, atau suatu waktu tertentu. Penjadwalan fisik, protokol, kapasitas tautan, buffering dan ukuran pesan bukan bagian model.
+
+#### RDI08.09 — Jaringan pohon biner dan array
+
+Pertama, jaringan pohon biner lengkap dengan $N=2^n$, $n\ge1$. Ada akar, dua anak setiap sakelar internal, dan $N$ daun. Setiap daun memiliki satu terminal masukan dan satu terminal keluaran eksternal.
+
+Jumlah sakelar per tingkat berturut-turut $1,2,4,\ldots,N$. Jumlahnya:
+
+```math
+1+2+\cdots+2^n=2^{n+1}-1=2N-1.
+```
+
+Dua daun dari subpohon akar yang berbeda memiliki jarak $2n$ sisi di dalam pohon. Tambah dua sisi terminal. Diameter:
+
+```math
+D=2n+2=2\log_2N+2.
+```
+
+Untuk setiap permintaan, routing unik karena di pohon terdapat satu lintasan sederhana antar simpul. Ambil permutasi yang menukar seluruh daun pada subpohon kiri dengan seluruh daun pada subpohon kanan, misalnya, tukar indeks $i$ dengan $i+N/2$ modulo $N$. Semua $N$ rute harus melalui akar. Maksimum tidak pernah melebihi $N$ karena jumlah rute memang $N$. Jadi kongesti kasus terburuk ialah $N$.
+
+Contoh $N=8$: 15 sakelar, diameter 8 sisi, kongesti terburuk 8.
+
+Kedua, jaringan array (*susunan*) persegi $N$ baris dan $N$ kolom. Kita memakai model berarah dari kiri ke kanan dan dari atas ke bawah: masukan $i$ terhubung ke sakelar $(i,1)$, keluaran $j$ terhubung dari sakelar $(N,j)$.
+
+Ada $N^2$ sakelar. Routing suatu masukan $i$ menuju keluaran $j$ dapat bergerak horizontal pada baris $i$ sampai kolom $j$, kemudian turun pada kolom $j$.
+
+Jumlah sisi:
+
+```math
+1+(j-1)+(N-i)+1=N+j-i+1.
+```
+
+Maksimumnya terjadi pada masukan baris 1, keluaran kolom $N$, sehingga diameter $2N$. Jalur terpendek tidak dapat mengurangi jumlah langkah horizontal dan vertikal yang diperlukan.
+
+Untuk permutasi, setiap baris memiliki paling banyak satu segmen horizontal karena hanya ada satu masukan pada baris tersebut. Setiap kolom memiliki paling banyak satu segmen vertikal karena tujuan berbeda. Karena itu sebuah sakelar dilalui oleh paling banyak dua rute (segmen yang sama hanya dihitung sebagai satu rute). Ini membuktikan batas atas $C\le2$.
+
+Untuk $N\ge2$, pilih permutasi yang mengirim baris 1 ke kolom $N$ dan baris 2 ke kolom 1. Rute kedua wajib bergerak di kolom 1 dari baris 2 sampai akhir karena tidak dapat kembali ke kiri. Rute pertama dapat menghindari kolom 1 pada baris 2 bila bergerak ke kanan dahulu; jadi pasangan ini *tidak* langsung memberikan batas bawah.
+
+Pilih sebaliknya baris 1 menuju kolom 1, dan baris 2 menuju kolom 2. Rute pertama wajib melewati $(2,1)$, yang juga merupakan sakelar pertama rute kedua. Perluas dengan identitas untuk baris lain. Maka ada permutasi yang memerlukan kongesti minimal dua. Jadi $C=2$ untuk $N\ge2$. Untuk $N=1$, $C=1$.
+
+Perbandingan: jaringan pohon menggunakan sakelar lebih sedikit dan diameter logaritmik, tetapi kongesti terburuk besar. Array menggunakan banyak sakelar dan diameter linear, tetapi kongesti terburuk tetap dua. Tidak ada satu metrik yang mewakili seluruh trade-off.
+
+#### RDI08.10 — Jaringan butterfly dan batas kongesti
+
+Nama *butterfly* (kupu-kupu) berasal dari bentuk persilangan sisi antara dua tingkat. Kita mendefinisikannya tanpa gambar.
+
+Ambil $N=2^n$. Setiap tingkat $k=0,1,\ldots,n$ mempunyai satu sakelar untuk setiap string biner sepanjang $n$ bit. Dari tingkat $k$ ke $k+1$, rute boleh mengganti bit posisi $k+1$, atau mempertahankannya. Bit lain tidak berubah.
+
+Terminal masukan $s$ terhubung ke sakelar tingkat 0 berlabel $s$. Terminal keluaran $t$ terhubung dari sakelar tingkat $n$ berlabel $t$.
+
+Untuk mencapai label $t$ dari label $s$, setiap bit harus dibuat benar saat melewati tingkat yang dapat mengubahnya. Tidak ada kesempatan mengubah bit yang sama kemudian. Karena itu rute antara $s,t$ unik.
+
+Label pada tingkat $k$ terdiri dari prefiks (bagian awal) keluaran $t$ sepanjang $k$ bit, disusul sufiks (bagian akhir) masukan $s$ sepanjang $n-k$ bit.
+
+Contoh $n=3$, masukan 101 menuju keluaran 010. Jejak sakelar:
+
+```math
+101\to001\to011\to010.
+```
+
+Setiap rute melalui $n+1$ sakelar internal. Ada $n$ sisi antartingkat dan dua sisi terminal. Maka:
+
+```math
+S=N(n+1),\qquad D=n+2.
+```
+
+Untuk batas kongesti, pilih sakelar tertentu pada tingkat $k$ berlabel $z$. Rute bisa melewatinya hanya jika:
+
+- sufiks masukan cocok dengan $n-k$ bit terakhir $z$: ada $2^k$ masukan yang mungkin;
+- prefiks keluaran cocok dengan $k$ bit awal $z$: ada $2^{n-k}$ keluaran yang mungkin.
+
+Karena permutasi tidak mengulangi masukan ataupun keluaran, jumlah rute yang melewati sakelar tersebut paling banyak
+
+```math
+\min(2^k,2^{n-k}).
+```
+
+Batas itu juga dapat dicapai: pilih $m=\min(2^k,2^{n-k})$ masukan yang cocok dan $m$ keluaran yang cocok, pasangkan secara bijektif, lalu perluas pasangan parsial ke permutasi semua terminal. Setiap pasangan terpilih memiliki lintasan unik melalui sakelar tersebut.
+
+Maksimum atas tingkat terjadi ketika $k$ sedekat mungkin dengan $n/2$:
+
+```math
+C=2^{\lfloor n/2\rfloor}.
+```
+
+Untuk $n$ genap, $C=\sqrt N$. Untuk $n$ ganjil, $C=\sqrt{N/2}$. Ini bilangan bulat karena pangkat dua; jangan keliru membaca faktor akar.
+
+Contoh $N=8,n=3$. Pada tingkat 1, sakelar 001 menerima masukan 001 atau 101 (sufiks 01). Keluaran yang mungkin memiliki prefiks 0. Pasangkan 001 ke 010 dan 101 ke 011. Kedua lintasan wajib melewati 001 di tingkat 1. Perluas dengan sembarang bijeksi enam masukan tersisa ke enam keluaran tersisa. Kongesti terburuk dua.
+
+Butterfly menggunakan lebih banyak sakelar daripada pohon, tetapi lebih sedikit daripada array untuk $N$ yang cukup besar. Kongesti turun dari $N$ ke kira-kira akar $N$. Apakah kita bisa memperoleh kongesti satu dengan tetap menggunakan jumlah sakelar sekelas $N\log N$?
+
+#### RDI08.11 — Jaringan Beneš dan routing bebas kongesti
+
+Jaringan Beneš menjawab pertanyaan sebelumnya dengan susunan dua butterfly yang tersambung secara balik. Kita gunakan konstruksi rekursif setara.
+
+Untuk $N=2$, buat tingkat masukan dua sakelar dan tingkat keluaran dua sakelar. Hubungkan masing-masing sakelar masukan ke kedua sakelar keluaran. Setiap permutasi dua terminal dapat dirutekan tanpa berbagi sakelar.
+
+Untuk $N>2$, buat sepasang subnet Beneš ukuran $N/2$, sebut atas dan bawah. Pasangkan masukan $(0,1),(2,3),\ldots$. Masing-masing sakelar masukan dalam pasangan mempunyai pilihan menuju terminal subnet atas atau bawah dengan indeks pasangan yang sama (sambungan terminal subnet internal diperlakukan sebagai sisi antarsakelar, bukan sakelar tambahan).
+
+Pasangkan keluaran dengan cara serupa. Dari keluaran setiap subnet ada pilihan ke salah satu dari dua keluaran pada pasangan indeks yang sama.
+
+Tujuannya adalah membuktikan setiap permutasi dapat dibagi sehingga dalam setiap pasangan masukan terdapat tepat satu rute atas dan satu bawah; sama untuk setiap pasangan keluaran.
+
+Buat graf konflik yang simpulnya adalah $N$ permintaan (ditandai indeks masukan). Hubungkan dua permintaan jika masukannya berpasangan. Hubungkan dua permintaan jika keluarannya berpasangan. Setiap jenis hubungan sendiri merupakan matching sempurna: setiap permintaan berpasangan tepat sekali pada tiap jenis.
+
+Bila dua matching memilih pasangan yang sama, komponen itu mempunyai dua sisi paralel secara konseptual, tetapi dapat diperlakukan sebagai satu sisi sederhana. Komponen lain adalah siklus genap: berjalan bergantian antara pasangan masukan dan keluaran. Karena setiap simpul mempunyai satu sisi dari masing-masing jenis, berjalan bergantian kembali ke awal setelah jumlah langkah genap. Tidak ada cabang selain dua pilihan tersebut. Dengan demikian setiap komponen bisa diwarna dua warna, misalnya atas dan bawah.
+
+Tetapkan setiap permintaan berwarna atas melewati subnet atas. Karena pasangan masukan berwarna berbeda, setiap masukan subnet atas digunakan tepat sekali. Karena pasangan keluaran juga berbeda, setiap keluaran subnet atas digunakan tepat sekali. Rute-rute atas membentuk permutasi ukuran $N/2$. Argumen yang sama berlaku bagi subnet bawah.
+
+Dengan induksi, setiap subnet dapat merutekan permutasi internal tanpa berbagi sakelar. Kedua subnet tidak berbagi sakelar satu sama lain. Sakelar luar juga hanya digunakan oleh satu permintaan (masukan dan keluaran unik). Maka kongesti seluruh jaringan satu.
+
+Contoh $N=4$, permintaan $\pi=(3,2,0,1)$. Pasangan masukan: $\{0,1\}$, $\{2,3\}$. Pasangan keluaran: permintaan $\{0,1\}$ (tujuan 3,2), $\{2,3\}$ (tujuan 0,1). Warnai permintaan 0,2 atas; 1,3 bawah. Pada masing-masing subnet, indeks pasangan 0 menuju 1, dan 1 menuju 0; itu permutasi dua terminal yang dapat dirutekan bebas kongesti.
+
+Contoh konflik berbeda: $\pi=(0,2,3,1)$. Pasangan masukan $\{0,1\}$, $\{2,3\}$. Pasangan keluaran $\{0,3\}$, $\{1,2\}$. Siklus konflik $0-1-2-3-0$ genap. Warnai $0,2$ atas, $1,3$ bawah. Sekali lagi setiap pasangan berisi satu warna masing-masing.
+
+Jumlah sakelar memenuhi:
+
+```math
+S(2)=4,\quad S(N)=2N+2S(N/2).
+```
+
+Substitusi $N=2^n$ dan induksi memberikan
+
+```math
+S(N)=2Nn=2N\log_2N.
+```
+
+Ada $2n$ tingkat sakelar. Rute melewati $2n-1$ sisi antartingkat serta dua sisi terminal. Diameter $2n+1$. Karena setiap permutasi nonkosong memakai paling sedikit satu sakelar, batas bawah kongesti satu otomatis; konstruksi pembagian memberi batas atas satu.
+
+Berikut perbandingan model untuk $N=16$: pohon (31 sakelar, diameter 10, kongesti 16), array (256, 32, 2), butterfly (80, 6, 4), Beneš (128, 9, 1). Pilihan jaringan bergantung pada tujuan, bukan sekadar satu angka.
+
+Beneš tidak mengatakan bahwa setiap rute sembarang bebas kongesti. Pembuktian memberikan keberadaan konfigurasi untuk setiap permutasi dan konstruksi pembagian rekursif. Perubahan permutasi dapat memerlukan rekonfigurasi.
+
+#### Latihan bertahap
+
+1. Apakah daftar tujuan $(1,3,1,0)$ merupakan permutasi empat terminal?
+2. Beri invers permutasi $(2,0,3,1)$.
+3. Berapa jumlah permutasi tiga terminal?
+4. Jika 6 rute memakai suatu sakelar, dapatkah kongesti routing tersebut 4?
+5. Dua routing satu permutasi memiliki kongesti 3 dan 5; apakah kita tahu $c(\pi)=3$?
+6. Jika suatu routing untuk setiap permutasi memiliki kongesti paling banyak 4, simpulkan batas atas jaringan.
+7. Jika satu permutasi mewajibkan kongesti sekurang-kurangnya 7, simpulkan batas bawah jaringan.
+8. Mengapa jumlah terminal tidak dihitung sebagai jumlah sakelar?
+9. Pohon biner lengkap $N=4$: hitung banyak sakelar.
+10. Tentukan diameter pohon soal 9.
+11. Tentukan kongesti terburuk pohon soal 9.
+12. Beri permutasi pohon $N=4$ yang menukar subpohon kiri dan kanan.
+13. Pohon $N=32$: hitung ukuran, diameter, kongesti.
+14. Jika pohon biner memiliki kedalaman daun 6 sisi, berapa $N$?
+15. Pada pohon $N=8$, rute antar terminal pada daun yang sama berapa sisi?
+16. Mengapa rute antar daun dalam pohon tidak dapat menghindari akar jika daun berada pada subpohon akar berbeda?
+17. Untuk array $N=5$, hitung jumlah sakelar dan diameter.
+18. Array $N=4$: panjang rute baris 2 ke kolom 3?
+19. Array $N=4$: panjang shortest route dari baris 4 ke kolom 1?
+20. Array $N=4$, permutasi identitas: apakah sakelar $(2,1)$ dipakai dua rute?
+21. Pada array $N=3$, berikan semua sakelar rute baris 1 ke kolom 2 dengan strategi horizontal dahulu.
+22. Mengapa dua segmen horizontal rute berbeda tidak memakai baris yang sama pada strategi tersebut?
+23. Mengapa dua segmen vertikal rute berbeda tidak memakai kolom yang sama?
+24. Untuk $N=1$, berapa kongesti array?
+25. Bandingkan jumlah sakelar pohon dan array untuk $N=16$.
+26. Butterfly $n=2$: hitung $N$, ukuran dan diameter.
+27. Butterfly $n=4$: hitung ukuran dan kongesti.
+28. Butterfly $n=5$: hitung kongesti maksimum.
+29. Butterfly $n=3$, dari 110 ke 001: tulis jejak.
+30. Butterfly $n=4$, dari 1010 ke 0111: tulis label tingkat 2.
+31. Pada tingkat 2 butterfly $n=5$, berapa masukan dan keluaran yang mungkin melewati satu sakelar?
+32. Berapa batas kongesti tingkat 2 pada soal 31?
+33. Pada butterfly $n=6$, tingkat mana mencapai kongesti maksimum?
+34. Jelaskan mengapa suatu rute butterfly tidak dapat memperbaiki bit pertama pada tingkat terakhir jika $n>1$.
+35. Butterfly $n=4$, sakelar tingkat 2 berlabel 1001. Beri dua masukan dan dua keluaran yang cocok.
+36. Bagaimana mengubah pasangan injektif parsial menjadi permutasi lengkap?
+37. Pada Beneš ukuran $N=2$, beri dua permutasi berbeda.
+38. Beneš $N=4$: hitung jumlah sakelar melalui rekursi.
+39. Beneš $N=8$: hitung diameter.
+40. Beneš $N=32$: hitung ukuran.
+41. Untuk permutasi $(1,0,2,3)$ pada Beneš $N=4$, tulis pasangan konflik kedua jenis.
+42. Untuk permutasi $(2,0,1,3)$, tulis pasangan keluaran berdasarkan indeks permintaan.
+43. Warnai graf konflik soal 42 menjadi atas dan bawah.
+44. Mengapa pasangan konflik yang muncul dua kali tidak menyebabkan warna ketiga diperlukan?
+45. Jika setiap pasangan keluaran memiliki satu rute atas dan satu bawah, apa akibatnya bagi keluaran subnet atas?
+46. Buktikan jumlah tingkat Beneš $2n$ menggunakan rekursi.
+47. Bandingkan ukuran butterfly dan Beneš pada $N=8$.
+48. Bandingkan kongesti terburuk empat jaringan pada $N=64$.
+49. Apakah kongesti bebas bentrok dalam model berarti tidak pernah ada antrian pada perangkat nyata? Jelaskan.
+50. Untuk $N=16$, jaringan mana paling sedikit sakelar, mana paling rendah diameter, dan mana paling rendah kongesti?
+
+#### Pembahasan latihan
+
+**1.** Tidak. Tujuan 1 terulang dan 2 tidak muncul.
+
+**2.** Inversnya $(1,3,0,2)$. Misalnya tujuan 0 dicapai masukan 1.
+
+**3.** $3!=6$.
+
+**4.** Tidak, kongesti setidaknya enam.
+
+**5.** Belum. Kita hanya mengetahui $c(\pi)\le3$. Mungkin ada routing ketiga dengan kongesti lebih kecil.
+
+**6.** $C\le4$, sebab minimum tiap permutasi tidak melebihi konstruksi tersebut.
+
+**7.** $C\ge7$, karena maksimum mencakup permutasi itu.
+
+**8.** Terminal adalah titik sambungan luar, sedangkan metrik ukuran mengukur sakelar internal. Ini konvensi model.
+
+**9.** $2N-1=7$.
+
+**10.** $2\log_2 4+2=6$ sisi.
+
+**11.** $C=4$.
+
+**12.** $(2,3,0,1)$.
+
+**13.** $S=63$, $D=12$, $C=32$.
+
+**14.** $2^6=64$.
+
+**15.** Dua sisi: terminal masukan ke daun, lalu daun ke terminal keluaran.
+
+**16.** Akar memisahkan dua subpohon; tidak ada sisi lain antar keduanya.
+
+**17.** $S=25$, $D=10$.
+
+**18.** $4+3-2+1=6$ sisi.
+
+**19.** $4+1-4+1=2$ sisi.
+
+**20.** Ya: rute masukan 1 wajib turun pada kolom 1 dan rute masukan 2 mulai pada $(2,1)$ (indeks baris dan kolom 1–4).
+
+**21.** $(1,1),(1,2),(2,2),(3,2)$.
+
+**22.** Setiap baris adalah baris milik suatu terminal masukan unik.
+
+**23.** Setiap kolom adalah kolom terminal keluaran unik dalam permutasi.
+
+**24.** Satu.
+
+**25.** Pohon 31, array 256.
+
+**26.** $N=4$, $S=12$, $D=4$.
+
+**27.** $N=16$, $S=80$, $C=4$.
+
+**28.** $C=2^{\lfloor5/2\rfloor}=4$.
+
+**29.** $110\to010\to000\to001$.
+
+**30.** Prefiks tujuan 01 dan sufiks masukan 10, jadi 0110.
+
+**31.** $2^2=4$ masukan dan $2^3=8$ keluaran.
+
+**32.** $\min(4,8)=4$.
+
+**33.** Tingkat 3 saja, karena kedua pangkat seimbang di sana.
+
+**34.** Hanya peralihan tingkat 0 ke tingkat 1 yang mengubah bit pertama.
+
+**35.** Masukan 0001, 0101; keluaran 1000, 1010. Semuanya memiliki sufiks masukan 01 dan prefiks keluaran 10 yang sesuai.
+
+**36.** Hapus masukan dan keluaran yang sudah dipasangkan. Kedua himpunan sisa memiliki ukuran sama, sehingga dapat dipasangkan bijektif.
+
+**37.** Identitas $(0,1)$ dan pertukaran $(1,0)$.
+
+**38.** $2(4)+2(4)=16$.
+
+**39.** $2(3)+1=7$ sisi.
+
+**40.** $2(32)(5)=320$.
+
+**41.** Kedua jenis menghasilkan $\{0,1\}$ dan $\{2,3\}$. Setiap komponen cukup memiliki satu hubungan warna berbeda.
+
+**42.** Keluaran 0 dan 1 dicapai permintaan 1 dan 2. Keluaran 2 dan 3 dicapai 0 dan 3. Jadi $\{1,2\}$, $\{0,3\}$.
+
+**43.** Pasangan masukan $\{0,1\},\{2,3\}$. Siklus $0-1-2-3-0$: atas $\{0,2\}$, bawah $\{1,3\}$.
+
+**44.** Kedua sisi paralel meminta kondisi sama, yaitu dua permintaan memiliki warna berbeda. Dua warna sudah memenuhi keduanya.
+
+**45.** Setiap indeks pasangan keluaran subnet atas dipakai tepat sekali. Begitu pula subnet bawah.
+
+**46.** Basis $n=1$ mempunyai dua tingkat. Setiap rekursi menambah satu tingkat luar di awal dan satu di akhir, sehingga $2(n-1)+2=2n$.
+
+**47.** Butterfly $8(4)=32$, Beneš $2(8)(3)=48$.
+
+**48.** Pohon 64, array 2, butterfly $2^3=8$, Beneš 1.
+
+**49.** Tidak. Model tidak memasukkan waktu tiba, panjang pesan, buffer, protokol atau konflik fisik lain. Ia hanya membuktikan rute tidak berbagi sakelar dalam konfigurasi yang ditemukan.
+
+**50.** Pohon paling sedikit sakelar (31), butterfly paling kecil diameter (6), Beneš paling rendah kongesti (1).
+
+#### Evaluasi mandiri
+
+Kerjakan dengan penalaran, bukan hanya menghafal rumus. Empat poin per soal, target 32 dari 40.
+
+1. Untuk $N=32$ hitung semua tiga ukuran dari empat konstruksi. Jelaskan trade-off.
+2. Buktikan kongesti pohon $N=2^n$ adalah $N$ menggunakan permutasi eksplisit.
+3. Buktikan array $N\ge2$ memiliki kongesti tepat 2, bukan hanya paling banyak 2.
+4. Buktikan rute butterfly dari sembarang masukan ke keluaran unik.
+5. Pada butterfly $N=32$, level 2, label 11001: beri empat masukan, empat keluaran, dan pemasangan parsial yang memaksa empat rute melewati sakelar itu.
+6. Maksimalkan batas kongesti butterfly $\min(2^k,2^{n-k})$ untuk $n$ ganjil.
+7. Untuk Beneš $N=8$, permutasi $(2,5,0,7,6,1,4,3)$, tentukan pasangan masukan dan keluaran, lalu dua warna sah.
+8. Dari soal 7, tentukan permutasi indeks subnet atas dan bawah.
+9. Buktikan rumus sakelar Beneš dengan induksi dan jelaskan diameter berdasarkan tingkat.
+10. Bedakan klaim “terdapat routing kongesti satu bagi setiap permutasi” dengan “semua routing selalu kongesti satu”. Jelaskan mengapa hanya klaim pertama terbukti.
+
+#### Pembahasan evaluasi
+
+**1.** $N=32,n=5$. Pohon $(S,D,C)=(63,12,32)$; array $(1024,64,2)$; butterfly $(192,7,4)$; Beneš $(320,11,1)$. Pohon paling hemat sakelar, butterfly memiliki diameter terpendek, Beneš kongesti terbaik. Tidak ada metrik tunggal yang menentukan pilihan.
+
+**2.** Permutasi $i\mapsto(i+N/2)\bmod N$ menukar kedua subpohon akar. Semua rute wajib melewati akar. Jadi maksimum minimal sekurang-kurangnya $N$. Jumlah rute seluruhnya $N$, sehingga tidak mungkin melebihi itu.
+
+**3.** Strategi horizontal lalu vertikal memiliki maksimal satu segmen per baris dan satu per kolom; setiap sakelar dilalui paling banyak dua rute. Untuk batas bawah, ambil identitas. Rute masukan baris 1 ke kolom 1 tidak boleh bergerak kanan, sehingga melewati sakelar $(2,1)$. Rute masukan 2 bermula pada sakelar itu juga. Kongesti minimal dua. Maka tepat dua.
+
+**4.** Untuk setiap bit posisi $j$, hanya langkah dari tingkat $j-1$ ke $j$ dapat mengubahnya. Pilihan pada langkah itu dipaksa oleh bit tujuan. Semua langkah ditentukan; seluruh lintasan unik dan mencapai tujuan.
+
+**5.** Sufiks masukan harus 001. Empat masukan: 00001, 01001, 10001, 11001. Prefiks keluaran harus 11. Pilih 11000, 11001, 11010, 11011. Pasangkan sesuai urutan penulisan. Dengan aturan prefiks/sufiks, masing-masing rute melalui label 11001 pada tingkat 2. Sisa 28 masukan dan 28 keluaran dapat dipasangkan sembarang bijektif.
+
+**6.** Tulis $n=2r+1$. Jika $k\le r$, minimum adalah $2^k\le2^r$. Jika $k\ge r+1$, minimum adalah $2^{n-k}\le2^r$. Pada $k=r$ dan $k=r+1$ batas dicapai. Jadi $2^r=\sqrt{N/2}$.
+
+**7.** Pasangan masukan: 01, 23, 45, 67 (setiap dua digit mewakili dua indeks).
+
+Keluaran 0 dan 1 berasal dari permintaan 2 dan 5, keluaran 2 dan 3 dari 0 dan 7, keluaran 4 dan 5 dari 6 dan 1, keluaran 6 dan 7 dari 4 dan 3. Pasangan konflik keluaran $\{2,5\},\{0,7\},\{6,1\},\{4,3\}$.
+
+Ada dua siklus genap: $0-1-6-7-0$ dan $2-3-4-5-2$. Warnai atas $\{0,6,2,4\}$, bawah $\{1,7,3,5\}$.
+
+**8.** Indeks pasangan masukan 0,1,2,3. Atas memilih masukan 0,2,4,6 dengan tujuan 2,0,6,4, sehingga permutasi subnet atas $(1,0,3,2)$. Bawah memilih 1,3,5,7 dengan tujuan 5,7,1,3, sehingga $(2,3,0,1)$. Keduanya permutasi sah.
+
+**9.** Basis $N=2$ memberi $4=2(2)\log_2 2$. Asumsikan $S(N/2)=2(N/2)\log_2(N/2)=N(n-1)$. Maka
+
+```math
+S(N)=2N+2N(n-1)=2Nn.
+```
+
+Setiap rekursi menambah dua tingkat dari dua subnet paralel, jadi total $2n$ tingkat. Jumlah sisi antartingkat $2n-1$, ditambah dua sisi terminal, memberi diameter $2n+1$.
+
+**10.** Klaim pertama berbentuk “untuk setiap permutasi, terdapat pemilihan jalur yang bebas berbagi sakelar”. Ini konstruksi yang sudah dibuktikan melalui pewarnaan konflik. Klaim kedua menghapus syarat pemilihan: suatu konfigurasi sembarang bisa menempatkan dua anggota pasangan masukan pada subnet yang sama, sehingga berbagi sakelar masuk subnet. Jadi tidak semua konfigurasi sah bagi tujuan bebas kongesti, sekalipun konfigurasi yang baik selalu ada.
+
+#### Kredit dan batas cakupan sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, edisi 18 Mei 2015, MIT, Bab 10 §§10.1–10.5, halaman cetak 373–386. [PDF resmi MIT OpenCourseWare](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+
+Cakupan sumber: model jaringan routing permutasi, metrik, pohon, array, butterfly, Beneš, konstruksi pewarnaan konflik. Kami menggunakan orientasi array eksplisit, indeks tingkat butterfly konsisten $0$ sampai $n$, dan memperjelas kongesti kasus ganjil. Pasangan konflik ganda tidak disebut siklus sederhana. Penjelasan dan kasus latihan adalah karya orisinal; soal sumber tidak disalin. Model graf bukan pengujian kinerja perangkat keras nyata.
+
+### Bab 8.2 A — Struktur graf tak berarah
+
+Ketika hubungan antara dua benda tidak memiliki arah khusus, kita dapat memakai graf tak berarah. Misalnya dua ruangan terhubung oleh pintu dua arah, atau dua jadwal tidak boleh dipilih bersamaan.
+
+Di bab sebelumnya kita sudah mengetahui representasi graf. Sekarang kita membuktikan sifat struktural: bagaimana menghitung sisi tanpa mendaftar semuanya, mengenali keterhubungan, dan memahami gangguan yang memutus jaringan.
+
+#### RDI08.12 — Graf sederhana, derajat dan paritas
+
+Graf sederhana tak berarah $G=(V,E)$ memiliki himpunan simpul berhingga $V$ dan himpunan sisi $E$ yang merupakan pasangan tak terurut dua simpul berbeda.
+
+Sifat sederhana berarti tidak ada loop (sisi dari simpul ke dirinya sendiri) dan tidak ada sisi paralel. Satu pasangan simpul boleh mempunyai satu sisi atau tidak punya sisi. Ini berbeda dari multigraf yang mengizinkan beberapa sisi antara pasangan yang sama.
+
+Derajat (*degree*) $d(v)$ menghitung sisi incident (menempel) pada simpul $v$. Pada graf sederhana derajat juga sama dengan jumlah tetangga. Simpul tanpa sisi disebut terisolasi.
+
+Jika $|V|=n$, maka setiap derajat antara 0 dan $n-1$.
+
+**Lemma jabat tangan.** Jumlah derajat semua simpul sama dengan dua kali jumlah sisi.
+
+```math
+\sum_{v\in V}d(v)=2|E|.
+```
+
+Bukti dengan penghitungan ganda: hitung pasangan $(v,e)$ di mana $v$ merupakan ujung dari sisi $e$. Mengelompokkan menurut simpul memberi jumlah derajat. Mengelompokkan menurut sisi memberi dua untuk setiap sisi.
+
+Karena jumlah derajat genap, jumlah simpul berderajat ganjil selalu genap. Sebab jumlah bilangan genap tidak memengaruhi paritas (ganjil atau genap); jumlah $k$ bilangan ganjil berparitas sama dengan $k$.
+
+Contoh: pada graf lima simpul dengan derajat 3,3,2,2,2, jumlah derajat 12 mengimplikasikan 6 sisi apabila derajat tersebut benar-benar berasal dari graf. Namun urutan derajat yang memenuhi paritas belum tentu dapat direalisasikan: derajat 3,3,0,0 pada empat simpul mustahil, karena dua simpul berderajat 3 harus bertetangga dengan dua simpul berderajat 0.
+
+Graf lengkap $K_n$ memiliki sisi antara setiap dua simpul berbeda. Setiap simpul berderajat $n-1$:
+
+```math
+|E(K_n)|=\frac{n(n-1)}2.
+```
+
+Suatu graf bipartit memiliki partisi $V=L\cup R$, $L\cap R=\varnothing$, sedemikian sehingga setiap sisi menghubungkan satu anggota $L$ dengan satu anggota $R$. Kedua bagian boleh kosong. Tidak ada sisi di dalam bagian.
+
+Maka berlaku penghitungan ganda khusus:
+
+```math
+\sum_{u\in L}d(u)=|E|=\sum_{v\in R}d(v).
+```
+
+Graf bipartit lengkap $K_{p,q}$ mempunyai setiap sisi antara bagian berukuran $p,q$. Banyak sisi $pq$. Sisi di setiap bagian sendiri tetap tidak ada.
+
+**Epistemologi.** Persamaan derajat memberi syarat perlu, bukan selalu syarat cukup untuk spesifikasi graf. Gunakan konstruksi sisi atau teorema tambahan untuk memastikan keberadaan.
+
+#### RDI08.13 — Isomorfisme dan batas invarian graf
+
+Dua graf isomorfik apabila terdapat bijeksi $f:V(G)\to V(H)$ sehingga
+
+```math
+\{u,v\}\in E(G)\iff\{f(u),f(v)\}\in E(H).
+```
+
+Nama simpul dan gambar boleh berbeda; struktur ketetanggaan sama. Arah balik wajib: bijeksi yang hanya memetakan sisi ke sisi tidak cukup jika graf sasaran memiliki sisi tambahan.
+
+Contoh graf pertama memiliki simpul $a,b,c,d$ dan sisi $ab,bc,cd,da$. Graf kedua simpul $1,2,3,4$ dan sisi $13,32,24,41$. Pemetaan $a\mapsto1,b\mapsto3,c\mapsto2,d\mapsto4$ adalah bijeksi yang membawa keempat sisi tepat ke empat sisi graf kedua. Keduanya siklus panjang empat.
+
+Suatu *invarian* adalah besaran atau sifat yang tidak berubah di bawah isomorfisme (Latin *in-* tidak dan *variare* berubah). Jumlah simpul, jumlah sisi, multiset derajat, jumlah komponen, dan keberadaan siklus panjang tertentu merupakan invarian.
+
+Contoh multiset derajat harus mempertahankan jumlah kemunculan. Derajat $(3,2,2,1)$ berbeda dari $(3,3,2,1)$, walau keduanya memiliki himpunan nilai $\{1,2,3\}$.
+
+Jika dua graf berbeda pada satu invarian, keduanya tidak isomorfik. Sebaliknya, kesamaan beberapa invarian saja tidak selalu cukup.
+
+Contoh graf $C_6$ dan gabungan dua segitiga terpisah memiliki enam simpul, enam sisi, dan semua simpul berderajat dua. Tetapi $C_6$ terhubung, sedangkan dua segitiga tidak; tidak isomorfik.
+
+Bahkan jumlah komponen dan derajat yang sama tidak selalu cukup. Graf prisma segitiga (dua segitiga dengan sisi penghubung pasangan titik) dan $K_{3,3}$ sama-sama terhubung, memiliki enam simpul, sembilan sisi dan derajat tiga pada semua simpul. Prisma memiliki segitiga; $K_{3,3}$ tidak memiliki siklus ganjil. Jadi tidak isomorfik.
+
+Untuk membuktikan isomorfisme, berikan bijeksi dan periksa ketetanggaan dua arah, atau gunakan teorema yang memang cukup. Untuk membuktikan nonisomorfisme, satu invarian yang berbeda sudah cukup.
+
+#### RDI08.14 — Walk, path, siklus dan subgraf
+
+Istilah *walk* berarti perjalanan mengikuti sisi, boleh mengulang simpul dan sisi. Sebuah walk panjang $k$ ditulis
+
+```math
+v_0,v_1,\ldots,v_k,
+```
+
+dengan $\{v_i,v_{i+1}\}\in E$ pada setiap langkah. Panjangnya menghitung sisi; walk satu simpul panjang nol.
+
+*Path* (lintasan sederhana) adalah walk tanpa simpul terulang. *Closed walk* (walk tertutup) mempunyai $v_0=v_k$. Siklus sederhana adalah closed walk panjang setidaknya tiga, dengan semua simpul selain pengulangan awal-akhir berbeda.
+
+Perjalanan $a,b,a$ pada satu sisi adalah closed walk panjang dua, bukan siklus sederhana. Dalam graf tak berarah, sisi yang sama dilewati dua kali.
+
+Setiap walk dari $u$ ke $v$ dapat diubah menjadi path dari $u$ ke $v$ dengan panjang tidak lebih besar. Bila ada pengulangan $v_i=v_j$ dengan $i<j$, hapus segmen dari langkah setelah $i$ sampai posisi $j$. Sambungan setelah $j$ tetap sah karena simpul di posisi $i,j$ sama. Panjang turun positif. Ulangi sampai tidak ada pengulangan.
+
+Bila $u=v$, path panjang nol cukup; argumen ini tidak menjamin closed walk mengandung siklus sederhana (contoh bolak-balik satu sisi).
+
+Subgraf $H$ dari $G$ memiliki subset simpul dan subset sisi dari $G$ dengan kedua ujung setiap sisi dalam subset simpulnya. Subgraf terinduksi (*induced subgraph*) pada $W\subseteq V$ memasukkan semua sisi $G$ yang kedua ujungnya ada di $W$.
+
+Pada segitiga $a,b,c$, graf dengan simpul sama dan hanya sisi $ab,bc$ merupakan subgraf, bukan subgraf terinduksi. Subgraf terinduksi pada semua tiga simpul harus memuat $ca$ juga.
+
+Siklus dapat dianggap sebagai subgraf yang terdiri dari sisi-sisi siklus tersebut, tanpa memilih awal maupun orientasi berjalan. Misalnya perjalanan $a,b,c,a$ dan $c,b,a,c$ menggambarkan siklus tak berarah yang sama.
+
+Graf path $P_n$ memiliki $n$ simpul berurutan dengan tepat satu sisi antara setiap pasangan berturut-turut. Untuk $n\ge1$, sisinya $n-1$. Graf siklus $C_n$ ($n\ge3$) memiliki tambahan sisi yang menutup urutan. Sisinya $n$ dan semua derajat dua.
+
+#### RDI08.15 — Komponen dan batas konektivitas
+
+Dua simpul terhubung jika ada walk antara keduanya, termasuk panjang nol. Relasi ini refleksif, simetris (balikkan walk), transitif (gabungkan walk). Oleh karena itu keterhubungan membagi simpul menjadi kelas ekuivalen yang disebut komponen terhubung.
+
+Graf tidak kosong disebut terhubung jika hanya mempunyai satu komponen. Untuk graf kosong kita ambil jumlah komponen nol dan tidak menyebutnya terhubung. Konvensi ini memudahkan pembahasan pohon.
+
+Jika suatu sisi baru ditambahkan, kedua ujungnya berada pada komponen sama atau berbeda. Jika sama, jumlah komponen tidak berubah. Jika berbeda, tepat dua komponen bergabung menjadi satu. Mengapa hanya dua? Setiap lintasan baru yang sebelumnya tidak ada harus menggunakan sisi baru, sehingga hanya menyambungkan dua komponen asal.
+
+Mulai dari $n$ simpul tanpa sisi, ada $n$ komponen. Tambahkan $m$ sisi graf, satu per langkah. Jumlah komponen berkurang maksimal satu per langkah, sehingga
+
+```math
+c\ge n-m.
+```
+
+Akibat: setiap graf terhubung dengan $n\ge1$ memenuhi $m\ge n-1$.
+
+Tidak berlaku kebalikannya. Enam simpul dapat terdiri dari dua segitiga (enam sisi), tetap tidak terhubung walau $m\ge n-1$.
+
+Jarak $d(u,v)$ dalam graf terhubung adalah panjang path terpendek. Kita ambil $d(u,u)=0$. Jika simpul berbeda komponen, jarak tak berhingga atau tidak didefinisikan; pilih satu konvensi dan gunakan konsisten. Untuk simpul dalam satu komponen, ketidaksamaan segitiga berlaku karena penggabungan dua path menghasilkan walk, yang dapat dipendekkan.
+
+Diameter komponen adalah maksimum jarak antar anggota komponen. Jangan mencampur diameter graf tak berarah ini dengan diameter terminal jaringan khusus pada bab sebelumnya.
+
+Contoh: graf $a-b-c-d$ memiliki diameter tiga dan satu komponen. Bila tambah $a-d$, menjadi siklus empat; diameter menjadi dua. Menambahkan sisi tidak dapat memperbesar jarak minimum antar pasangan yang sudah terhubung, karena semua path lama tetap tersedia.
+
+#### RDI08.16 — Siklus ganjil dan pewarnaan dua warna
+
+Pewarnaan simpul dengan dua warna sah apabila setiap sisi memiliki dua ujung berwarna berbeda. Pembagian menurut warna memberi tepat definisi bipartit. Jadi graf bipartit jika dan hanya jika dapat diwarnai dua warna.
+
+**Teorema.** Graf sederhana tak berarah bipartit jika dan hanya jika tidak memiliki siklus ganjil.
+
+Arah pertama: sepanjang setiap sisi, warna harus berganti. Setelah langkah ganjil warna berubah menjadi lawan warna awal; setelah langkah genap warna kembali. Siklus berakhir pada simpul awal sehingga panjangnya genap.
+
+Untuk arah balik, kita terlebih dahulu buktikan setiap closed walk ganjil mengandung siklus ganjil.
+
+Pilih closed walk ganjil terpendek dari semua closed walk ganjil dalam graf. Jika ia mengulang simpul selain pengulangan awal-akhir, pecah pada dua kemunculan simpul sama. Terbentuk dua closed walk lebih pendek dengan jumlah panjang sama dengan panjang semula. Karena jumlah ganjil, paling sedikit satu bagian ganjil. Ini bertentangan dengan kependekan. Maka tidak ada pengulangan internal. Panjangnya minimal tiga (loop dilarang, 2 genap) dan ia adalah siklus ganjil.
+
+Sekarang jika graf tidak memiliki siklus ganjil, ia tidak memiliki closed walk ganjil.
+
+Untuk setiap komponen, pilih akar $r$. Warnai simpul $v$ dengan warna berdasarkan paritas jarak dari akar: genap warna A, ganjil B.
+
+Andaikan suatu sisi $u-v$ menghubungkan warna sama. Gabungkan path terpendek $r$ ke $u$, sisi $u-v$, dan balik path terpendek $r$ ke $v$. Walk ini tertutup dan memiliki panjang
+
+```math
+d(r,u)+1+d(r,v).
+```
+
+Karena kedua jarak berparitas sama, jumlah tersebut ganjil. Kontradiksi. Jadi tiap sisi menghubungkan warna berbeda.
+
+Kita telah membangun pewarnaan dua warna tanpa harus mencari semua siklus. Jika graf memiliki beberapa komponen, pilih akar terpisah di masing-masing.
+
+Contoh graf siklus enam: warnai simpul berselang-seling A,B,A,B,A,B. Tambahkan sisi antara simpul posisi 1 dan 3; keduanya A dan kini terbentuk segitiga melalui posisi 2. Graf tidak lagi bipartit.
+
+Pewarnaan dalam bab ini berkaitan dengan ketetanggaan, bukan menghitung warna visual gambar.
+
+#### RDI08.17 — Bridge, edge-connectivity dan lintasan saling bebas
+
+Sebuah *bridge* (jembatan) adalah sisi yang penghapusannya memperbesar jumlah komponen.
+
+**Teorema.** Sisi merupakan bridge jika dan hanya jika tidak terletak pada siklus.
+
+Jika sisi $uv$ berada pada siklus, sisa siklus memberi path lain dari $u$ ke $v$. Setiap walk yang sebelumnya memakai sisi itu dapat menggantinya dengan path tersebut. Maka hubungan ketercapaian tidak berubah setelah penghapusan.
+
+Sebaliknya, jika penghapusan sisi tidak memutus hubungan ujungnya, ada path dari $u$ ke $v$ tanpa sisi itu. Tambahkan sisi $vu$, terbentuk siklus sederhana. Panjang path minimal dua karena tidak ada sisi paralel. Jadi bila sisi tidak ada pada siklus, penghapusannya memutus kedua ujung.
+
+Teorema ini berlaku juga pada graf awal yang tidak terhubung: yang relevan adalah komponen tempat sisi berada.
+
+Untuk graf terhubung dengan paling sedikit dua simpul, *edge-connectivity* atau konektivitas sisi $\lambda(G)$ adalah jumlah sisi minimum yang harus dihapus agar graf tidak terhubung. Graf disebut $k$-edge-connected jika penghapusan kurang dari $k$ sisi tidak memutuskannya (k bilangan bulat positif).
+
+Tidak sama dengan konektivitas simpul. Penghapusan satu simpul dapat menghapus banyak sisi sekaligus. Dua segitiga yang berbagi satu simpul memiliki tidak satu pun bridge, tetapi penghapusan simpul bersama memisahkannya.
+
+Batas atas sederhana:
+
+```math
+\lambda(G)\le\min_{v\in V}d(v).
+```
+
+Bukti: pilih simpul berderajat minimum lalu hapus seluruh sisinya. Simpul terisolasi, masih ada simpul lain.
+
+Dua path dari $u$ ke $v$ disebut saling bebas sisi (*edge-disjoint*) jika tidak berbagi sisi, walaupun boleh berbagi simpul internal. Jika terdapat $k$ path bebas sisi bagi setiap pasangan simpul berbeda, graf $k$-edge-connected: penghapusan kurang dari $k$ sisi tidak dapat memutus semua path antara pasangan yang dipilih.
+
+Konversnya merupakan bentuk teorema Menger untuk sisi: jika minimum jumlah sisi yang memisahkan pasangan $u,v$ adalah $k$, maka ada $k$ path bebas sisi antara $u,v$. Kita menyatakan hasil tersebut, tetapi pembuktian umum memerlukan argumen tambahan (misalnya metode aliran maksimum dan potongan minimum). Jangan menyimpulkan arah balik hanya dari argumen hitung di atas.
+
+Contoh $C_5$ memiliki dua path bebas sisi antara setiap pasangan berbeda: mengikuti siklus dalam dua arah. Maka $\lambda\ge2$; derajat minimum dua memberi $\lambda\le2$; jadi $\lambda=2$.
+
+Untuk pohon terhubung dengan lebih dari satu simpul, setiap sisi adalah bridge, sehingga $\lambda=1$. Pembuktian struktur pohon akan dikembangkan di bab berikut.
+
+#### Latihan bertahap
+
+1. Pada graf sederhana 9 simpul, berapa derajat maksimum?
+2. Graf memiliki derajat $2,2,3,3,4$. Berapa sisi menurut lemma jabat tangan?
+3. Apakah daftar derajat $1,1,1$ dapat berasal dari graf?
+4. Buktikan graf yang seluruh simpulnya berderajat ganjil mempunyai jumlah simpul genap.
+5. Hitung jumlah sisi $K_7$.
+6. Hitung sisi $K_{4,6}$ serta derajat masing-masing bagian.
+7. Graf bipartit memiliki sisi 18 dan enam simpul kiri berderajat sama. Berapa derajatnya?
+8. Apakah graf sederhana dengan empat simpul berderajat $3,0,0,0$ ada?
+9. Berikan dua graf dua simpul yang tidak isomorfik.
+10. Buktikan isomorfisme mempertahankan derajat simpul.
+11. Apakah $K_4$ isomorfik dengan $C_4$?
+12. Apakah $P_4$ dan $C_4$ memiliki multiset derajat sama?
+13. Berikan dua graf dengan lima simpul dan jumlah sisi sama tetapi derajat berbeda.
+14. Jika dua graf terhubung dan derajat sama, apakah pasti isomorfik? Berikan contoh.
+15. Mengapa gambar dengan sisi berpotongan belum tentu mengubah graf?
+16. Tentukan panjang walk $a,b,c,b,d$.
+17. Apakah walk soal 16 adalah path?
+18. Pendekkan walk soal 16 menjadi path menggunakan penghapusan pengulangan.
+19. Apakah $a,b,a$ merupakan siklus dalam graf sederhana?
+20. Apakah $a,b,c,d,a$ dengan empat simpul berbeda merupakan siklus jika semua sisi sesuai ada?
+21. Berapa simpul dan sisi $P_8$?
+22. Berapa simpul dan sisi $C_8$?
+23. Pada $K_4$, tuliskan subgraf terinduksi pada tiga simpul tertentu.
+24. Sebuah subgraf $K_4$ memiliki dua simpul dan tanpa sisi. Apakah terinduksi?
+25. Beri dua penulisan berbeda yang menunjuk siklus tak berarah sama.
+26. Graf memiliki 12 simpul dan 7 sisi. Berapa batas bawah jumlah komponen?
+27. Dapatkah graf 10 simpul, 8 sisi terhubung?
+28. Beri contoh graf 6 simpul, 5 sisi tak terhubung.
+29. Graf terhubung pada 9 simpul setidaknya punya berapa sisi?
+30. Pada graf $P_6$, hitung jarak dari simpul pertama ke keenam.
+31. Hitung diameter $C_8$.
+32. Jika sisi ditambahkan antara dua komponen, bagaimana jumlah komponen berubah?
+33. Jika sisi ditambahkan dalam satu komponen, bagaimana jumlah komponen berubah?
+34. Dapatkah dua simpul pada komponen berbeda memiliki walk penghubung?
+35. Apakah $C_7$ bipartit?
+36. Apakah $P_7$ bipartit? Beri pewarnaan.
+37. Apakah $K_{3,5}$ bipartit?
+38. Apakah $K_3$ bipartit?
+39. Beri closed walk panjang 4 pada graf satu sisi.
+40. Jika suatu sisi menghubungkan simpul dengan jarak akar sama paritas, apa yang dapat disimpulkan?
+41. Mengapa pembuktian closed walk ganjil membutuhkan minimalitas panjang?
+42. Apakah penambahan simpul terisolasi merusak bipartit?
+43. Pada $C_4$, apakah ada bridge?
+44. Pada $P_4$, berapa bridge?
+45. Graf terdiri dua segitiga yang dihubungkan satu sisi. Berapa bridge?
+46. Hitung $\lambda(C_6)$.
+47. Graf terhubung mempunyai simpul derajat satu. Tentukan $\lambda$.
+48. Pada $K_{2,3}$, beri batas atas $\lambda$ dari derajat minimum.
+49. Berikan dua path yang bebas sisi tetapi berbagi simpul internal.
+50. Apa bedanya menghapus satu sisi dengan satu simpul pada graf dua segitiga berbagi satu simpul?
+
+#### Pembahasan latihan
+
+**1.** $9-1=8$.
+
+**2.** Jumlah 14, jadi 7 sisi.
+
+**3.** Tidak, jumlah derajat tiga ganjil.
+
+**4.** Jumlah semua derajat genap, sedangkan paritas jumlah bilangan ganjil sama dengan jumlah sukunya.
+
+**5.** $7(6)/2=21$.
+
+**6.** 24 sisi. Keempat simpul kiri masing-masing berderajat 6, keenam simpul kanan masing-masing berderajat 4.
+
+**7.** $18/6=3$.
+
+**8.** Tidak. Simpul derajat tiga harus bertetangga dengan ketiga yang lain, sehingga ketiganya tidak dapat berderajat nol.
+
+**9.** Graf dengan satu sisi dan graf tanpa sisi. Jumlah sisi berbeda.
+
+**10.** Bijeksi isomorfisme membatasi bijeksi dari himpunan tetangga $v$ ke himpunan tetangga $f(v)$ karena ketetanggaan berlaku kedua arah. Jumlah sama.
+
+**11.** Tidak. $K_4$ punya enam sisi, $C_4$ empat.
+
+**12.** Tidak. $P_4$ berderajat $1,2,2,1$, $C_4$ semuanya dua.
+
+**13.** Path $P_5$ dan bintang empat daun. Keduanya empat sisi; derajat maksimum pertama 2, kedua 4.
+
+**14.** Tidak. Prisma segitiga dan $K_{3,3}$ memiliki enam simpul, derajat tiga seluruhnya, dan terhubung; yang pertama memiliki segitiga, kedua tidak.
+
+**15.** Isomorfisme menguji ujung sisi, bukan lokasi gambar. Perpotongan di tengah gambar bukan simpul baru kecuali didefinisikan demikian.
+
+**16.** Empat sisi.
+
+**17.** Tidak, $b$ terulang.
+
+**18.** $a,b,d$; hapus bagian $b,c,b$ yang kembali ke simpul sama.
+
+**19.** Tidak, panjang dua dan mengulang sisi tak berarah.
+
+**20.** Ya. Panjang empat, hanya awal-akhir berulang.
+
+**21.** Delapan simpul, tujuh sisi.
+
+**22.** Delapan simpul dan delapan sisi.
+
+**23.** Jika subset $a,b,c$, sisi $ab,bc,ca$: segitiga.
+
+**24.** Tidak, pasangan dua simpul pada $K_4$ saling berhubungan dan sisi itu wajib dimuat dalam subgraf terinduksi.
+
+**25.** $a,b,c,a$ dan $b,a,c,b$.
+
+**26.** $c\ge12-7=5$.
+
+**27.** Tidak, graf terhubung membutuhkan minimal sembilan sisi.
+
+**28.** $K_4$ hapus satu sisi (5 sisi), tambah dua simpul terisolasi.
+
+**29.** Delapan.
+
+**30.** Lima sisi.
+
+**31.** Empat: dari setiap simpul, titik diametral dicapai dalam empat langkah.
+
+**32.** Turun tepat satu.
+
+**33.** Tidak berubah.
+
+**34.** Tidak. Adanya walk akan menempatkannya pada kelas keterhubungan sama.
+
+**35.** Tidak: terdapat siklus ganjil.
+
+**36.** Ya, warna A,B,A,B,A,B,A pada urutan path.
+
+**37.** Ya, kedua bagian graf bipartit lengkap memberi pembagian warna.
+
+**38.** Tidak, segitiga.
+
+**39.** $a,b,a,b,a$.
+
+**40.** Gabungkan dua path akar dan sisi itu menjadi closed walk ganjil. Maka ada siklus ganjil dan graf tidak bipartit.
+
+**41.** Jika walk ganjil terpendek mengulang simpul internal, pemecahan menghasilkan walk tertutup ganjil lebih pendek, suatu kontradiksi. Walk awal sembarang dapat mengulang simpul.
+
+**42.** Tidak. Simpul terisolasi dapat memakai salah satu warna.
+
+**43.** Tidak, seluruh sisi terdapat pada siklus tersebut.
+
+**44.** Tiga; tidak satu pun terletak pada siklus.
+
+**45.** Tepat satu, sisi penghubung dua segitiga.
+
+**46.** Dua: dua path keliling bebas sisi, dan derajat minimum dua.
+
+**47.** Satu. Sisi pada simpul derajat satu memutusnya; graf awal terhubung.
+
+**48.** $\lambda\le2$, karena tiga simpul pada bagian berukuran tiga memiliki derajat dua.
+
+**49.** $a,b,c,d$ dan $a,e,c,f,d$ merupakan contoh. Periksa sisi: path pertama memakai $ab,bc,cd$; kedua memakai $ae,ec,cf,fd$. Tidak ada sisi bersama, tetapi keduanya melalui $c$. Graf dengan tepat sisi-sisi tersebut memenuhi contoh.
+
+**50.** Setiap sisi terdapat pada segitiga sehingga tidak merupakan bridge. Akan tetapi penghapusan simpul bersama menghapus empat sisi sekaligus dan memisah menjadi dua komponen.
+
+#### Evaluasi mandiri
+
+Empat poin tiap soal. Tunjukkan definisi, alasan dan hasil; target 32 dari 40.
+
+1. Graf sederhana berderajat $(4,4,1,1,0)$ pada lima simpul. Apakah ada? Jelaskan dengan paritas dan kondisi tetangga.
+2. Buktikan graf reguler derajat ganjil tidak dapat mempunyai jumlah simpul ganjil.
+3. Buat dua graf terhubung berderajat tiga dengan enam simpul, buktikan tidak isomorfik melalui invarian.
+4. Buktikan keberadaan path dari setiap walk antara dua simpul berbeda dengan menggunakan ukuran panjang sebagai induksi.
+5. Pada graf 15 simpul dan 9 sisi, tentukan batas bawah jumlah komponen. Buat graf yang mencapai batas.
+6. Untuk graf yang mempunyai sisi $ab,bc,cd,de,ea,ac$, apakah bipartit? Berikan alasan melalui siklus.
+7. Buktikan bahwa closed walk ganjil dalam graf sederhana selalu mengandung siklus ganjil; jelaskan mengapa closed walk genap tidak menjamin siklus.
+8. Graf terdiri $C_4$ dan segitiga yang dihubungkan oleh path panjang dua dengan satu simpul baru sebagai penghubung. Sebut seluruh jenis sisi yang menjadi bridge dan jelaskan.
+9. Buktikan $\lambda(K_n)=n-1$ untuk $n\ge2$ menggunakan path bebas sisi.
+10. Jelaskan mengapa dua lintasan bebas sisi belum tentu bebas simpul internal; konstruksi contoh antar $u,v$.
+
+#### Pembahasan evaluasi
+
+**1.** Jumlah derajat 10 memang genap, tetapi simpul derajat 4 harus bertetangga dengan empat simpul lain, termasuk simpul derajat 0. Kontradiksi. Jadi tidak ada.
+
+**2.** Jika derajat reguler $d$ ganjil dan jumlah simpul $n$ ganjil, jumlah derajat $nd$ ganjil. Lemma jabat tangan mengharuskan genap. Maka $n$ genap.
+
+**3.** Graf pertama dua segitiga $abc$ dan $def$, tambah $ad,be,cf$. Graf kedua $K_{3,3}$. Keduanya terhubung dan setiap simpul memiliki tiga tetangga. Graf pertama mengandung siklus tiga; graf kedua tidak (semua sisi melintasi bagian). Siklus tiga dipertahankan isomorfisme, jadi tidak isomorfik.
+
+**4.** Basis walk panjang satu antara dua simpul berbeda sudah path. Jika tidak ada pengulangan, selesai. Jika ada $v_i=v_j$, $i<j$, hapus segmen tertutup. Hasil walk ujung sama dengan panjang lebih pendek. Karena ujung berbeda, panjang tidak nol. Hipotesis induksi mengubah hasil ke path. Jadi berlaku pada semua panjang positif.
+
+**5.** $c\ge15-9=6$. Ambil $P_{10}$ (sepuluh simpul, sembilan sisi), tambah lima simpul terisolasi. Jumlah komponen enam, mencapai batas.
+
+**6.** Tidak. Sisi $ab,bc,ca$ membentuk siklus tiga, sehingga tidak dapat diwarnai dua warna.
+
+**7.** Pilih closed walk ganjil terpendek. Jika ada pengulangan internal, pecah menjadi dua walk tertutup lebih pendek, salah satunya ganjil karena jumlah panjang ganjil. Kontradiksi. Jadi hanya pengulangan awal-akhir; panjang setidaknya tiga, memberi siklus ganjil. Sebaliknya, graf satu sisi memiliki closed walk panjang dua, tetapi tanpa siklus.
+
+**8.** Kedua sisi path penghubung merupakan bridge karena tidak memiliki lintasan alternatif setelah dilepas. Semua sisi siklus empat dan segitiga bukan bridge karena setiap sisi terletak pada siklus masing-masing. Simpul baru berada di antara kedua siklus.
+
+**9.** Untuk setiap pasangan $u,v$, gunakan path langsung $u,v$ dan untuk setiap simpul $w$ selain keduanya, path $u,w,v$. Ada $1+(n-2)=n-1$ path yang saling bebas sisi. Penghapusan kurang dari $n-1$ sisi tidak bisa memutus pasangan mana pun, jadi $\lambda\ge n-1$. Menghapus seluruh $n-1$ sisi sebuah simpul membuatnya terisolasi, jadi $\lambda\le n-1$. Kesamaan terbukti.
+
+**10.** Ambil path $u,a,x,b,v$ dan $u,c,x,d,v$, dengan semua simpul dalam contoh berbeda kecuali $u,x,v$. Kedua daftar sisi tidak beririsan, tetapi berbagi simpul internal $x$. Maka bebas sisi tidak menyiratkan bebas simpul internal. Jika $x$ dihapus, kedua path gagal sekaligus.
+
+#### Kredit dan batas cakupan sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, MIT, edisi 18 Mei 2015, Bab 11 §§11.1–11.4 (halaman cetak 393–401), §§11.8–11.9 (417–424). [PDF resmi MIT OpenCourseWare](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+
+Cakupan substantif: penghitungan ganda sisi dan derajat, isomorfisme, walk/path/siklus/subgraf, komponen, batas sisi, pewarnaan bipartit dan siklus ganjil, bridge dan konektivitas sisi. Contoh, latihan dan pembuktian disusun secara orisinal. Konektivitas simpul dan bentuk umum teorema Menger dibedakan; bukti lengkap teorema Menger tidak diklaim. Bagian matching, pewarnaan umum dan pohon dilanjutkan dalam bab berikut.
+
+### Bab 8.2 B — Matching dan konflik pilihan
+
+Ketika beberapa peserta perlu mendapatkan satu tempat masing-masing, kita tidak hanya menghitung jumlah tempat. Kita perlu memeriksa hubungan kelayakan: peserta mana boleh atau mampu mengerjakan tugas mana.
+
+Pada bab ini, kita juga membedakan kelayakan alokasi dari preferensi. Alokasi yang sah belum tentu stabil terhadap preferensi kedua pihak.
+
+#### RDI08.18 — Matching bipartit dan teorema Hall
+
+*Matching* adalah himpunan sisi yang tidak berbagi simpul. Pada graf bipartit $G=(L\cup R,E)$, matching memasangkan unsur kiri dengan unsur kanan tanpa pengulangan.
+
+Matching maksimal (*maximal matching*) berarti tidak dapat ditambah sisi baru tanpa konflik. Matching maksimum (*maximum matching*) berarti mempunyai ukuran terbesar di antara semua matching. Maksimal belum tentu maksimum.
+
+Contoh $L=\{a,b\},R=\{x,y\}$ dengan sisi $ax,ay,bx$. Matching $\{ax\}$ maksimal (sisi tersisa berbagi ujung dengannya), tetapi bukan maksimum karena $\{ay,bx\}$ berukuran dua.
+
+Matching sempurna menutupi semua simpul di kedua bagian. Matching yang menutupi seluruh $L$ disebut matching pemenuh kiri; ia tidak harus sempurna jika bagian kanan lebih besar.
+
+Untuk $S\subseteq L$, definisikan himpunan tetangganya:
+
+```math
+N(S)=\{r\in R:\exists s\in S,\ \{s,r\}\in E\}.
+```
+
+**Teorema Hall.** Ada matching yang menutupi seluruh $L$ jika dan hanya jika untuk setiap $S\subseteq L$ berlaku $|N(S)|\ge |S|$.
+
+Arah perlu mudah: jika semua anggota $S$ mendapat pasangan berbeda, paling sedikit $|S|$ tetangga harus tersedia.
+
+Arah cukup kita buktikan dengan induksi terhadap $n=|L|$. Untuk $n=0$, matching kosong menutupi kiri. Untuk $n=1$, syarat Hall memastikan satu tetangga.
+
+Asumsikan teorema untuk jumlah kiri lebih kecil. Ada dua kasus.
+
+**Kasus 1: ada subset tak kosong proper $S$ yang ketat**, yakni $|N(S)|=|S|$. Graf bipartit terinduksi pada $S$ dan $N(S)$ mewarisi syarat Hall, sebab semua tetangga subset $S$ memang ada di $N(S)$. Induksi memberi matching pemenuh $S$.
+
+Hapus $S$ dan $N(S)$. Kita tunjukkan syarat Hall pada sisa. Untuk setiap $T\subseteq L\setminus S$,
+
+```math
+|N(T)\setminus N(S)|
+=|N(S\cup T)|-|N(S)|
+\ge |S|+|T|-|S|=|T|.
+```
+
+Maka induksi memberi matching pemenuh kiri yang tersisa. Kedua matching tidak berbagi simpul, sehingga gabungannya memenuhi semua $L$.
+
+**Kasus 2: semua subset tak kosong proper memiliki tetangga lebih banyak daripada anggotanya.** Pilih sembarang $a\in L$ dan tetangga $b\in R$ (ada karena Hall). Pasangkan keduanya dan hapus mereka. Setiap subset tak kosong $T$ dari kiri tersisa adalah proper di $L$, sehingga sebelumnya $|N(T)|\ge |T|+1$. Penghapusan satu simpul kanan menghilangkan maksimal satu tetangga. Jadi masih $|N'(T)|\ge|T|$. Induksi memberi matching pemenuh kiri tersisa. Tambahkan sisi $ab$.
+
+Dua kasus meliputi semuanya. Bukti selesai.
+
+Contoh $L=\{a,b,c\}$, $R=\{x,y,z,w\}$ dengan tetangga $a:\{x,y\}$, $b:\{x\}$, $c:\{y,z\}$. Untuk subset $\{b\}$ berlaku kesamaan. Pasangkan $b$ dengan $x$, hapus keduanya; $a$ kini hanya memiliki $y$, dan $c$ bisa memperoleh $z$. Matching $\{bx,ay,cz\}$ menutupi kiri, bukan seluruh kanan.
+
+**Akibat derajat.** Andaikan setiap simpul kiri berderajat paling sedikit $d>0$, setiap simpul kanan berderajat paling banyak $d$. Untuk $S\subseteq L$, hitung sisi yang keluar dari $S$. Paling sedikit $d|S|$, dan paling banyak $d|N(S)|$ karena semua ujung kanan berada pada $N(S)$. Membagi dengan $d>0$ memberi syarat Hall.
+
+Khusus graf bipartit reguler derajat $d>0$, penghitungan sisi memberi $d|L|=d|R|$, jadi ukuran kedua bagian sama. Hall memberi matching sempurna.
+
+Syarat $d>0$ penting. Jika $L$ berisi satu simpul terisolasi dan $R$ kosong, semua derajat nol tetapi tidak ada matching pemenuh kiri.
+
+Algoritme dan pembuktian kebenaran berbeda. Teorema Hall menjawab keberadaan. Kita tidak mengklaim bahwa memeriksa semua subset adalah cara efisien untuk graf besar. Pada algoritme matching maksimum, lintasan augmentasi mengganti sisi terpilih dan tak terpilih; pembuktian formal optimalitas algoritme menjadi topik tersendiri.
+
+#### RDI08.19 — Stabilitas matching dan contoh kegagalan
+
+Sekarang diasumsikan ada $n$ peserta dan $n$ proyek, masing-masing memiliki peringkat ketat dan lengkap terhadap pihak lain. Setiap peserta maupun proyek hanya mendapat satu pasangan. Peringkat ketat berarti tidak ada seri; lengkap berarti setiap pihak diurutkan.
+
+Matching sempurna belum tentu stabil.
+
+Sebuah pasangan $(p,q)$ yang tidak dipasangkan disebut *blocking pair* (pasangan pemblokir) jika peserta $p$ lebih menyukai proyek $q$ daripada pasangan sekarang, dan proyek $q$ juga lebih menyukai $p$ daripada peserta pasangannya sekarang. Matching stabil berarti tidak memiliki pasangan pemblokir.
+
+Contoh dua peserta A,B dan dua proyek X,Y:
+
+- A: X lebih disukai daripada Y.
+- B: Y lebih disukai daripada X.
+- X: A lebih disukai daripada B.
+- Y: B lebih disukai daripada A.
+
+Matching A–Y, B–X sempurna tetapi tidak stabil: A dan X saling menginginkan satu sama lain dibandingkan pasangan sekarang. Matching A–X, B–Y stabil.
+
+Stabil bukan sama dengan memaksimalkan jumlah skor. Stabilitas menguji preferensi relatif dua pihak; skor numerik tidak ditentukan oleh daftar peringkat saja.
+
+Penting pula bahwa teorema stabilitas yang akan dibuktikan berlaku pada model bipartit. Pada *stable roommates* (satu kelompok orang yang saling memilih partner), matching stabil mungkin tidak ada.
+
+Contoh empat orang A,B,C,D, peringkat:
+
+- A: B, C, D.
+- B: C, A, D.
+- C: A, B, D.
+- D: A, B, C.
+
+Ada tiga cara memasangkan seluruh kelompok. Uji masing-masing:
+
+- AB dan CD diblokir BC: B memilih C di atas A, C memilih B di atas D.
+- AC dan BD diblokir AB: A memilih B di atas C, B memilih A di atas D.
+- AD dan BC diblokir AC: A memilih C di atas D, C memilih A di atas B.
+
+Tidak ada matching stabil. Jadi jumlah peserta genap dan preferensi lengkap saja tidak menjamin stabilitas ketika struktur dua pihak tidak ada.
+
+#### RDI08.20 — Deferred acceptance, invariant dan terminasi
+
+Metode Gale–Shapley sering disebut *deferred acceptance*, penerimaan yang ditunda. Proyek boleh memegang pengajuan sementara, tetapi pasangan belum final sampai proses berhenti.
+
+Prosedur pada dua pihak berukuran sama dengan peringkat lengkap dan ketat:
+
+1. Pilih peserta bebas yang masih memiliki proyek yang belum diajukan.
+2. Ia mengajukan ke pilihan tertinggi yang belum dicoba.
+3. Jika proyek belum memegang peserta, ia menerima sementara.
+4. Jika proyek memegang peserta lain, ia mempertahankan peserta yang lebih disukainya dan menolak yang lain.
+5. Ulangi selama ada peserta bebas.
+
+Setiap peserta mengajukan pada proyek yang sama paling banyak sekali. Jadi maksimal $n^2$ pengajuan. Proses pasti berhenti.
+
+Invarian pertama: setiap peserta memegang paling banyak satu hubungan sementara dan setiap proyek juga paling banyak satu.
+
+Invarian kedua: begitu menerima sementara, proyek tidak menjadi kosong lagi. Ia hanya mempertahankan atau menukar dengan peserta yang lebih disukai.
+
+Invarian ketiga: peserta mengajukan mengikuti urutan preferensinya, dari terbaik ke terburuk; daftar proyek yang telah dicoba menjadi semakin panjang.
+
+Mengapa tidak ada peserta bebas setelah semua kemungkinan habis? Andaikan peserta $p$ bebas dan telah ditolak semua $n$ proyek. Setiap proyek pernah menerima pengaju dan menurut invarian kedua sekarang masih memegang seseorang. Maka $n$ proyek memegang $n$ peserta berbeda. Padahal $p$ bebas, berarti paling banyak $n-1$ peserta dipegang. Kontradiksi.
+
+Jadi proses menghasilkan matching sempurna.
+
+**Bukti stabilitas.** Andaikan $(p,q)$ adalah pasangan pemblokir pada hasil akhir. Karena $p$ lebih menyukai $q$ daripada proyek akhirnya, ia pasti telah mengajukan ke $q$ lebih awal dan ditolak, atau kemudian diganti. Ketika ditolak, $q$ mempertahankan peserta yang lebih baik menurut peringkatnya. Sesudah itu kualitas peserta yang dipegang $q$ hanya meningkat. Maka $q$ pada akhir lebih menyukai pasangannya daripada $p$. Ini bertentangan dengan definisi blocking pair. Jadi hasil stabil.
+
+Contoh tiga peserta:
+- A: X,Y,Z.
+- B: X,Z,Y.
+- C: Y,X,Z.
+
+Proyek:
+- X: B,A,C.
+- Y: A,C,B.
+- Z: C,B,A.
+
+Jalankan dalam urutan bebas A,B,C. A mengajukan X, dipegang. B mengajukan X, X memilih B dan A bebas. C mengajukan Y, dipegang. A mengajukan Y, Y memilih A sehingga C bebas. C mengajukan X, X tetap memilih B. C mengajukan Z dan dipegang. Hasil A–Y, B–X, C–Z. Enam pengajuan. Uji stabilitas: A lebih suka X tetapi X memilih B. C lebih suka Y dan X tetapi keduanya memilih pasangan sekarang. B mendapat pilihan pertama. Tidak ada pengajuan yang dapat menjadi blocking pair.
+
+**Batas.** Dengan daftar tidak lengkap, ketidakseimbangan ukuran, atau seri preferensi, definisi penolakan, stabilitas, dan jaminan hasil sempurna perlu disesuaikan. Teorema di sini tidak otomatis memberikan semua pihak pasangan dalam model tersebut.
+
+#### RDI08.21 — Optimalitas proposer dan batas utilitas
+
+Proposer adalah pihak yang mengajukan (peserta). Receiver adalah pihak yang memegang/menolak pengajuan (proyek). Deferred acceptance memihak struktur pengajuan dalam arti matematis yang sangat tertentu.
+
+**Lemma penolakan.** Jika proyek $q$ menolak peserta $p$ pada proses, tidak ada matching stabil yang memasangkan $p$ dengan $q$.
+
+Buktikan melalui penolakan pertama yang melanggar klaim. Andaikan $q$ menolak $p$ tetapi ada matching stabil $M$ dengan $M(p)=q$. Saat menolak, $q$ memegang peserta $p'$ yang lebih disukai daripada $p$.
+
+Ketika $p'$ mengajukan pada $q$, ia sudah ditolak semua proyek yang lebih disukainya daripada $q$. Penolakan tersebut terjadi lebih awal daripada penolakan yang kita pilih. Berdasarkan pilihan penolakan salah pertama, tidak satu pun pasangan yang ditolak sebelumnya dapat muncul pada matching stabil manapun.
+
+Dalam $M$, $p'$ tidak dapat dipasangkan dengan $q$ karena $q$ sudah bersama $p$. Ia juga tidak dapat memperoleh proyek yang lebih disukainya daripada $q$, sebab telah ditolak oleh semua itu. Jadi $p'$ lebih menyukai $q$ daripada pasangannya di $M$. Tetapi $q$ lebih menyukai $p'$ daripada $p$. Pasangan $(p',q)$ memblokir $M$. Kontradiksi.
+
+Akibat: setiap proposer menerima pasangan terbaik di antara semua pasangan yang mungkin baginya dalam suatu matching stabil. Alasannya, semua proyek yang ia sukai lebih tinggi daripada hasil akhir telah menolaknya, sehingga menurut lemma tidak bisa menjadi pasangan stabil.
+
+Ini juga menunjukkan hasil peserta tidak bergantung pada urutan pemilihan peserta bebas: setiap eksekusi memberi matching stabil yang masing-masing proposer-optimal. Karena preferensi ketat, pilihan stabil terbaik unik bagi tiap peserta. Maka matching akhir sama.
+
+**Receiver-pessimal.** Setiap receiver mendapat pasangan terburuk di antara pasangan yang mungkin baginya pada matching stabil. Andaikan ada matching stabil $M$ yang memberi proyek $q$ peserta $p$ yang lebih buruk daripada peserta hasil deferred acceptance $p'$. Peserta $p'$ pada hasil proposer-optimal memperoleh $q$. Jika $M$ tidak memasangkannya pada $q$, ia lebih suka $q$ daripada pasangan $M$. Dan $q$ lebih suka $p'$ daripada $p$, sehingga memblokir $M$. Kontradiksi.
+
+Contoh dua peserta A,B:
+- A: X,Y; B: Y,X.
+- X: B,A; Y: A,B.
+
+Ada dua matching stabil. Jika peserta mengajukan, A–X, B–Y memberi pilihan pertama peserta. Jika proyek mengajukan (peran dibalik), A–Y, B–X memberi pilihan pertama proyek. Keduanya stabil karena setiap potensi blocking pair tidak diinginkan oleh paling sedikit satu pihak.
+
+Optimalitas proposer hanya dibandingkan dengan matching stabil lain, bukan semua matching, bukan distribusi utilitas sosial, bukan keadilan menurut suatu ukuran eksternal. Bila dua proyek berbeda peringkat hanya satu posisi, daftar ordinal tidak memberi tahu jarak nilai antara preferensi tersebut.
+
+#### RDI08.22 — Pewarnaan graf dan batas greedy
+
+Pewarnaan simpul dengan $k$ warna adalah fungsi $c:V\to\{1,\ldots,k\}$ sedemikian sehingga setiap sisi menghubungkan warna berbeda. Bilangan kromatik $\chi(G)$ adalah minimum jumlah warna yang diperlukan. Untuk graf kosong, konvensi $\chi=0$.
+
+Salah satu aplikasi abstrak ialah penjadwalan kegiatan yang tidak kompatibel. Simpul berarti kegiatan; sisi berarti dua kegiatan tidak boleh memakai slot yang sama. Warna berarti slot. Model ini bukan graf ketergantungan DAG: tidak ada relasi mendahului, hanya konflik simultan.
+
+Clique adalah subset simpul yang setiap pasangnya bertetangga. Jika clique berukuran $r$, seluruh anggota perlu warna berbeda. Maka
+
+```math
+\chi(G)\ge\omega(G),
+```
+
+dengan $\omega(G)$ ukuran clique terbesar.
+
+Batas ini tidak selalu tepat. Siklus lima memiliki clique maksimum dua karena tidak ada segitiga, tetapi tidak bipartit, jadi $\chi\ge3$. Tiga warna cukup, sehingga $\chi=3$.
+
+Batas atas: jika graf tidak kosong memiliki derajat maksimum $\Delta$, maka $\chi\le\Delta+1$.
+
+Bukti konstruktif *greedy* (pilihan lokal). Susun simpul dalam urutan sembarang. Warnai tiap simpul dengan salah satu dari $\Delta+1$ warna yang belum dipakai tetangga yang sudah diwarnai. Karena simpul memiliki maksimal $\Delta$ tetangga, paling banyak $\Delta$ warna terlarang. Selalu ada warna tersisa. Setelah semua simpul diwarnai, setiap sisi sah karena ujung yang diwarnai belakangan menghindari warna ujung sebelumnya.
+
+Greedy tidak selalu optimum. Ambil path empat simpul $a-b-c-d$. Urutan $a,d,b,c$ dengan pilihan warna terkecil: $a=1,d=1,b=2,c=3$ karena $c$ bertetangga dengan $b$ dan $d$. Padahal warna bergantian $1,2,1,2$ cukup.
+
+Contoh konflik lima sesi: sisi AB, BC, CD, DE, EA (siklus lima). Dua slot tidak cukup; tiga slot cukup. Warnai A=1, B=2, C=1, D=2, E=3. Maka kebutuhan optimum tiga slot menurut model.
+
+Dalam alokasi register abstrak, simpul dapat berarti nilai yang perlu disimpan dan sisi berarti dua nilai hidup bersamaan sehingga tidak boleh berbagi lokasi. Pewarnaan memberi alokasi jika tersedia sejumlah warna. Namun waktu hidup, arsitektur, register kelas khusus dan kondisi aktual memerlukan model yang lebih kaya.
+
+##### Ringkasan
+
+Matching mengatur alokasi satu-ke-satu. Stabilitas memperhitungkan preferensi dua pihak. Pewarnaan mengatur kelompok yang bebas konflik. Ketiga struktur dapat menggunakan graf, tetapi syarat kebenarannya tidak sama.
+
+#### Latihan bertahap
+
+1. Apakah dua sisi $ax,ay$ dapat berada dalam matching yang sama?
+2. Untuk sisi $ax,ay,bx$, beri matching maksimal yang bukan maksimum.
+3. Pada $K_{2,4}$, berapa ukuran matching maksimum?
+4. Apakah matching yang menutupi seluruh kiri $K_{2,4}$ sempurna?
+5. Jika $L=\{a,b\}$ keduanya hanya bertetangga $x$, apakah Hall berlaku?
+6. Pada graf $a:\{x,y\},b:\{x\}$, beri matching pemenuh kiri.
+7. Jika subset tiga simpul memiliki hanya dua tetangga, apa simpulannya?
+8. Jelaskan mengapa syarat Hall bagi subset kosong selalu benar.
+9. Jika setiap kiri mempunyai derajat minimal 3 dan kanan maksimal 3, apakah ada matching pemenuh kiri?
+10. Jika semua simpul memiliki derajat 0, dapatkah akibat derajat positif diterapkan?
+11. Graf bipartit reguler derajat 2 memiliki tujuh simpul kiri. Berapa simpul kanan?
+12. Pada $K_{3,3}$, apakah ada matching sempurna?
+13. Pada $K_{3,2}$, apakah ada matching pemenuh kiri?
+14. Untuk $a:\{x\},b:\{x,y\},c:\{y,z\}$ temukan subset proper ketat.
+15. Dalam kasus Hall dengan subset ketat, mengapa kita menghapus semua tetangganya?
+16. Pada dua peserta yang keduanya memilih X, dapatkah keduanya dipasangkan ke X?
+17. Apakah matching sempurna selalu stabil?
+18. Definisikan blocking pair dengan dua kondisi preferensi.
+19. Jika A lebih suka X daripada pasangannya, tetapi X lebih suka pasangannya sekarang, apakah mereka blocking pair?
+20. Jika setiap peserta mendapat pilihan pertama dan proyek satu-ke-satu, apakah hasil stabil?
+21. Uji matching A–X, B–Y untuk preferensi A:Y,X; B:X,Y; X:B,A; Y:A,B.
+22. Berapa jumlah matching sempurna yang mungkin pada dua pihak masing-masing tiga anggota?
+23. Pada model roommates empat orang, berapa cara memasangkan seluruhnya?
+24. Apakah keberhasilan matching stabil pada graf bipartit menjamin hasil roommates?
+25. Pada deferred acceptance, apakah proyek boleh menjadi kosong setelah menerima peserta sementara?
+26. Apakah satu peserta boleh mengajukan ke proyek yang sama dua kali?
+27. Berapa batas pengajuan untuk lima peserta dan lima proyek?
+28. Jika proyek memegang A tetapi lebih suka B yang baru mengajukan, apa tindakan?
+29. Jika proyek memegang A dan lebih suka A daripada B, apa tindakan?
+30. Mengapa kualitas pasangan sementara proyek monotone menurut peringkatnya?
+31. Apakah peserta yang ditolak langsung berhenti permanen?
+32. Jika setiap peserta memiliki pilihan pertama berbeda, berapa pengajuan sampai stabil?
+33. Tiga peserta A,B,C semua memilih X,Y,Z; semua proyek memilih C,B,A. Tentukan hasil jika peserta mengajukan.
+34. Berapa pengajuan pada soal 33 jika urutan peserta bebas A,B,C dan masing-masing melanjutkan ketika bebas?
+35. Untuk soal 33, apakah A–X, B–Y, C–Z stabil?
+36. Jika peserta ditolak proyek X, apakah lemma penolakan melarang mereka muncul pada matching tidak stabil?
+37. Jika peserta mendapat pilihan kedua setelah ditolak pilihan pertama, apakah pilihan pertama mungkin baginya pada matching stabil lain?
+38. Apakah proposer-optimal berarti semua peserta mendapat pilihan pertama?
+39. Jika dua eksekusi menghasilkan hasil proposer-optimal pada preferensi ketat sama, apakah hasilnya dapat berbeda?
+40. Apakah receiver-pessimal mengatakan receiver mendapat pasangan terburuk dari semua peserta?
+41. Hitung $\chi(K_5)$.
+42. Hitung $\chi(P_5)$.
+43. Hitung $\chi(C_4)$.
+44. Hitung $\chi(C_5)$.
+45. Pada graf terisolasi empat simpul, hitung $\chi$ dan $\Delta$.
+46. Jika graf memiliki clique enam simpul, beri batas bawah $\chi$.
+47. Jika derajat maksimum lima, beri batas atas $\chi$.
+48. Mengapa greedy selalu berhasil dengan $\Delta+1$ warna?
+49. Beri contoh greedy menggunakan lebih dari optimum.
+50. Pada $K_{5,6}$, hitung bilangan kromatik dan bandingkan dengan batas $\Delta+1$.
+
+#### Pembahasan latihan
+
+**1.** Tidak, keduanya berbagi $a$.
+
+**2.** $\{ax\}$ maksimal; $\{ay,bx\}$ maksimum.
+
+**3.** Dua. Setiap matching memakai simpul kiri berbeda dan dua sisi dengan ujung berbeda tersedia.
+
+**4.** Tidak; dua simpul kanan tidak terpasangkan.
+
+**5.** Tidak. Untuk $S=\{a,b\}$, $|N(S)|=1<2$.
+
+**6.** $\{ay,bx\}$.
+
+**7.** Tidak ada matching yang menutupi seluruh kiri, karena syarat perlu Hall gagal.
+
+**8.** Tetangga subset kosong juga kosong; $0\ge0$.
+
+**9.** Ya, akibat penghitungan ganda dengan $d=3>0$ memenuhi Hall.
+
+**10.** Tidak. Membagi dengan nol tidak sah; simpul kiri terisolasi tidak dapat terpasangkan.
+
+**11.** Tujuh. Jumlah sisi dihitung dari kedua bagian, $2\cdot7=2|R|$.
+
+**12.** Ya, pasangkan setiap unsur kiri dengan satu unsur kanan unik secara sembarang.
+
+**13.** Tidak. Seluruh kiri berukuran tiga tetapi hanya dua tetangga.
+
+**14.** $\{a\}$ memiliki hanya $x$; juga $\{a,b\}$ bertetangga $\{x,y\}$.
+
+**15.** Matching pemenuh $S$ memakai tepat semua $|S|$ tetangganya karena kesamaan ukuran. Matching kedua harus bebas simpul dari matching pertama.
+
+**16.** Tidak, satu proyek hanya boleh memiliki satu pasangan.
+
+**17.** Tidak. Permutasi dapat memiliki blocking pair.
+
+**18.** Pasangan tidak terpasangkan yang kedua pihaknya masing-masing lebih menyukai satu sama lain daripada pasangan sekarang.
+
+**19.** Tidak. Kedua kondisi harus terpenuhi.
+
+**20.** Ya, tidak ada peserta yang dapat menemukan proyek lebih disukai daripada hasil.
+
+**21.** Tidak stabil: A dan Y lebih menyukai satu sama lain daripada pasangan sekarang. B dan X juga demikian.
+
+**22.** $3!=6$.
+
+**23.** Tiga, pilih pasangan orang pertama dari tiga pilihan, sisa dua dipasangkan.
+
+**24.** Tidak. Roommates tidak memiliki pembagian dua pihak; contoh empat orang pada bab ini tidak memiliki matching stabil.
+
+**25.** Tidak, proyek hanya menukar dengan pengaju lebih disukai.
+
+**26.** Tidak. Daftar proyek dicoba berurutan tanpa pengulangan.
+
+**27.** Paling banyak $5^2=25$.
+
+**28.** Proyek menahan B sementara, menolak A; A kembali bebas.
+
+**29.** Pertahankan A dan tolak B.
+
+**30.** Proyek tidak mengganti pasangan dengan peserta lebih rendah peringkat.
+
+**31.** Tidak, ia mengajukan ke pilihan tertinggi yang belum dicoba bila masih bebas.
+
+**32.** $n$ pengajuan. Tidak ada konflik pilihan pertama.
+
+**33.** C–X, B–Y, A–Z. X selalu memilih C, Y memilih B dibandingkan A, dan A memperoleh Z.
+
+**34.** Enam. A mengajukan X; B mengajukan X dan menggantikan A; C mengajukan X dan menggantikan B; A mengajukan Y; B mengajukan Y dan menggantikan A; A mengajukan Z.
+
+**35.** Tidak. C lebih suka X daripada Z dan X lebih suka C daripada A; blocking pair C–X.
+
+**36.** Tidak. Lemma hanya melarang pasangan itu pada matching stabil.
+
+**37.** Tidak. Penolakan pilihan pertama memicu lemma penolakan.
+
+**38.** Tidak. Terbaik di antara pasangan yang mungkin pada semua matching stabil, bukan semua proyek.
+
+**39.** Tidak. Setiap peserta mempunyai pasangan stabil terbaik unik karena peringkat ketat.
+
+**40.** Tidak. Terburuk di antara peserta yang dapat menjadi pasangannya dalam matching stabil.
+
+**41.** Lima. Semua pasangan simpul bertetangga.
+
+**42.** Dua. Ada sisi, dan pola warna bergantian cukup.
+
+**43.** Dua.
+
+**44.** Tiga. Tidak bipartit; tiga warna dapat diberikan seperti contoh bab.
+
+**45.** $\chi=1,\Delta=0$.
+
+**46.** $\chi\ge6$.
+
+**47.** $\chi\le6$.
+
+**48.** Setiap langkah menghadapi paling banyak $\Delta$ warna tetangga yang melarangnya, sehingga tersedia satu warna.
+
+**49.** Path empat simpul $a-b-c-d$ dengan urutan greedy warna terkecil $a,d,b,c$ menghasilkan $1,1,2,3$ (sesuai urutan), sedangkan dua warna cukup.
+
+**50.** Dua, karena bipartit dan memiliki sisi. $\Delta=6$, jadi batas umum $\chi\le7$ tidak ketat.
+
+#### Evaluasi mandiri
+
+Empat poin setiap soal, target 32 dari 40. Untuk soal konstruksi, beri alasan bahwa semua syarat dipenuhi.
+
+1. Graf bipartit $a:\{w,x\},b:\{w,x\},c:\{x,y\},d:\{y,z\}$. Temukan subset Hall ketat dan matching sempurna.
+2. Graf bipartit reguler derajat $r>0$ mempunyai bagian kiri dan kanan berhingga. Buktikan jumlah anggota kedua bagian sama dan ada matching sempurna.
+3. Buktikan matching maksimum selalu maksimal; beri contoh konvers gagal.
+4. Dalam bukti Hall, andaikan tidak ada subset proper tak kosong dengan kesamaan. Jelaskan mengapa menghapus satu pasangan masih memenuhi Hall.
+5. Preferensi peserta D,E,F: D:P,Q,R; E:P,R,Q; F:Q,R,P. Proyek P:E,F,D; Q:D,F,E; R:F,E,D. Jalankan deferred acceptance dan cek stabilitas.
+6. Buktikan proses deferred acceptance tidak dapat berhenti dengan peserta bebas yang telah ditolak semua proyek, pada model seimbang lengkap.
+7. Buktikan bahwa proyek yang menolak seorang proposer tidak mungkin dipasangkan dengannya dalam matching stabil; gunakan penolakan salah pertama.
+8. Tentukan dua matching stabil pada preferensi A:X,Y; B:Y,X; X:B,A; Y:A,B. Mana hasil proposer A,B dan mana hasil bila proyek mengajukan?
+9. Sebuah graf memiliki clique berukuran empat, derajat maksimum lima. Apa batas yang dapat dibuktikan untuk $\chi$ dari kedua teorema? Terpisah dari graf itu, beri contoh umum di mana batas clique tidak tepat.
+10. Untuk siklus tujuh simpul, buktikan bilangan kromatik tepat tiga dan tulis pewarnaan sah.
+
+#### Pembahasan evaluasi
+
+**1.** $S=\{a,b\}$ memiliki tetangga $\{w,x\}$, sehingga ketat. Pasangkan $a-w,b-x$. Hapus kedua sisi bagian ini; $c$ memperoleh $y$, $d$ memperoleh $z$. Matching sempurna $\{aw,bx,cy,dz\}$.
+
+**2.** Hitung sisi dari kiri maupun kanan: $r|L|=|E|=r|R|$. Karena $r>0$, ukuran sama. Untuk setiap subset $S\subseteq L$, terdapat $r|S|$ sisi yang keluar; setiap tetangga kanan menerima maksimal $r$ sisi, sehingga $r|S|\le r|N(S)|$. Bagi dengan $r$, Hall berlaku. Matching menutupi kiri; ukuran kanan sama, jadi juga menutupi kanan.
+
+**3.** Jika matching maksimum dapat ditambah sisi tanpa konflik, matching baru berukuran lebih besar, kontradiksi. Jadi maksimal. Konvers gagal dengan sisi $ax,ay,bx$: matching $\{ax\}$ tidak dapat ditambah, tetapi matching $\{ay,bx\}$ lebih besar.
+
+**4.** Pilih satu simpul kiri dan salah satu tetangganya. Hapus keduanya. Untuk subset tak kosong $T$ kiri tersisa, $T$ merupakan proper di kiri awal, sehingga $|N(T)|\ge |T|+1$. Penghapusan satu simpul kanan mengurangi tetangga maksimal satu. Karena itu $|N'(T)|\ge|T|$. Subset kosong otomatis memenuhi. Induksi berlaku pada sisa.
+
+**5.** D mengajukan P, dipegang sementara. E mengajukan P dan mengganti D. F mengajukan Q. D mengajukan Q dan mengganti F. F kemudian mengajukan R. Hasil D–Q,E–P,F–R. Total lima pengajuan. D lebih suka P, tetapi P memilih E. F lebih suka Q, tetapi Q memilih D. E mendapat pilihan pertama. Jadi tidak ada blocking pair.
+
+**6.** Jika $p$ ditolak semua proyek, masing-masing pernah memegang suatu pengaju. Proyek tidak pernah kembali kosong setelah menerima. Maka semua $n$ proyek memegang $n$ peserta berbeda. Tetapi $p$ bebas, sehingga hanya $n-1$ peserta dapat dipegang. Kontradiksi.
+
+**7.** Andaikan ada penolakan pertama $q$ menolak $p$ padahal matching stabil $M$ memasangkannya. Saat menolak, $q$ memegang $p'$ yang lebih disukai. Semua proyek yang disukai $p'$ lebih daripada $q$ telah menolaknya sebelumnya; oleh pilihan penolakan salah pertama, proyek-proyek tersebut tidak menjadi pasangan $p'$ dalam $M$. Karena $M(p)=q$, maka pasangan $p'$ di $M$ lebih buruk daripada $q$. Jadi $p',q$ memblokir $M$, kontradiksi.
+
+**8.** Peserta mengajukan pilihan pertama berbeda: A–X, B–Y. Proyek mengajukan pilihan pertama berbeda: X–B,Y–A. Dalam hasil pertama setiap peserta memperoleh pilihan pertama, jadi stabil. Dalam hasil kedua setiap proyek memperoleh pilihan pertama, jadi stabil. Kedua hasil sesuai optimalitas pihak pengaju.
+
+**9.** $4\le\chi\le6$. Kedua teorema memberikan interval, bukan nilai eksak. Contoh umum batas clique yang tidak tepat adalah $C_5$: clique maksimum berukuran dua, tetapi karena siklus ganjil ia memerlukan tiga warna. Untuk mengetahui nilai eksak graf pertama, diperlukan informasi tambahan tentang struktur sisi.
+
+**10.** Siklus panjang tujuh tidak bipartit, sehingga $\chi\ge3$. Urutkan simpul 1 sampai 7 mengelilingi siklus dan beri warna $1,2,1,2,1,2,3$. Setiap sisi, termasuk 7 ke 1, memiliki warna berbeda. Jadi $\chi\le3$, kesamaan terbukti.
+
+#### Kredit dan batas cakupan sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, MIT, edisi 18 Mei 2015, Bab 11 §§11.5–11.7 halaman cetak 401–417. [PDF resmi MIT OpenCourseWare](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+
+Cakupan substantif: Hall, dua kasus induksi, penghitungan derajat untuk matching, kegagalan stabilitas dalam model satu pihak, deferred acceptance, terminasi, stabilitas, optimalitas proposer, batas kromatik. Syarat positif pada akibat derajat dinyatakan eksplisit (lihat Teorema 11.5.6 dan Corollary 11.5.8 sumber; kasus derajat nol tidak memenuhi kesimpulan umum). Contoh dan latihan baru disusun dari konsep, bukan menyalin alokasi atau soal sumber.
+
+### Bab 8.3 A — Pohon, spanning tree dan struktur planar
+
+Menghubungkan banyak simpul memerlukan sisi, tetapi tidak semua sisi dibutuhkan untuk mempertahankan keterhubungan. Pohon memberikan bentuk keterhubungan tanpa siklus.
+
+Bagian kedua bab membatasi bagaimana graf dapat digambar di bidang. Walaupun sebuah graf dapat digambar dengan banyak garis berpotongan, kita akan mencari tahu apakah ia memiliki *suatu* gambar tanpa perpotongan sisi.
+
+#### RDI08.23 — Pohon, hutan dan spanning tree
+
+Pohon (*tree*) adalah graf sederhana tak berarah tidak kosong yang terhubung dan tidak memiliki siklus. Hutan (*forest*) ialah graf tak berarah tanpa siklus; setiap komponen tidak kosong adalah pohon. Hutan boleh kosong.
+
+Pohon satu simpul mempunyai nol sisi. Definisi ini sengaja membedakan pohon dari graf tanpa simpul.
+
+**Karakterisasi melalui path.** Dalam pohon, setiap pasangan simpul berbeda mempunyai tepat satu path. Keterhubungan menjamin setidaknya satu. Jika terdapat dua path berbeda, ikuti dari ujung awal sampai pertama kali keduanya berpisah, kemudian sampai keduanya bertemu kembali (pilih bagian terpendek yang kembali ke path lain). Dua bagian yang tidak mempunyai simpul internal bersama membentuk siklus. Kontradiksi.
+
+Sebaliknya, graf tidak kosong dengan tepat satu path antara setiap pasangan berbeda terhubung. Bila ada siklus, di antara dua simpul pada siklus ada dua path mengikuti dua arah, kontradiksi. Maka graf itu pohon.
+
+**Daun pohon.** Simpul derajat satu disebut leaf (daun). Pohon dengan minimal dua simpul mempunyai minimal dua daun.
+
+Pilih path terpanjang (ada karena graf berhingga). Kedua ujungnya tidak dapat memiliki tetangga di luar path, karena path dapat diperpanjang. Mereka juga tidak memiliki tetangga lain pada path selain simpul langsung di sampingnya, karena sisi tambahan akan membentuk siklus. Jadi derajat kedua ujung tepat satu.
+
+**Jumlah sisi.** Pohon dengan $n$ simpul mempunyai $n-1$ sisi. Induksi: untuk $n=1$, nol sisi. Untuk $n\ge2$, hapus satu daun beserta satu sisinya. Graf tersisa tetap terhubung: path antara dua simpul tersisa tidak dapat melewati daun sebagai simpul internal karena daun hanya punya satu sisi. Tidak ada siklus baru. Jadi pohon dengan $n-1$ simpul dan $n-2$ sisi menurut induksi. Tambahkan sisi daun kembali; total $n-1$.
+
+Untuk hutan dengan $n$ simpul dan $c$ komponen, jumlahkan rumus pada komponen:
+
+```math
+m=\sum_{i=1}^{c}(n_i-1)=n-c.
+```
+
+Jika graf terhubung dengan $n\ge1$ dan $n-1$ sisi mempunyai siklus, hapus satu sisi siklus. Graf tetap terhubung tetapi hanya mempunyai $n-2$ sisi, melanggar batas keterhubungan. Maka graf terhubung dengan $n-1$ sisi adalah pohon. Sebaliknya, jika graf asiklik memiliki $n-1$ sisi dan $n\ge1$, rumus hutan memberi $c=1$, jadi pohon.
+
+**Spanning tree** berarti pohon perentang: subgraf yang memuat seluruh simpul awal dan merupakan pohon.
+
+Setiap graf berhingga terhubung tidak kosong memiliki spanning tree. Hapus sisi pada siklus satu demi satu. Keterhubungan dipertahankan dan jumlah sisi berkurang, sehingga pada akhirnya tidak ada siklus. Simpul tetap sama; hasil adalah pohon perentang.
+
+Konstruksi alternatif: mulai dari satu simpul, tambahkan sisi yang menghubungkan simpul yang sudah dicapai dengan simpul baru. Selama belum mencakup semua simpul, keterhubungan menjamin sisi semacam ini. Setiap penambahan membawa satu simpul baru sehingga tidak menciptakan siklus. Setelah semua tercapai, hasil pohon.
+
+Contoh persegi $a-b-c-d-a$ dengan diagonal $a-c$. Hapus diagonal, kemudian hapus $d-a$. Sisa $a-b-c-d$ merupakan spanning tree. Pilihan lain $\{ab,ac,ad\}$ juga spanning tree. Spanning tree bukan struktur unik secara umum.
+
+Menambahkan satu sisi yang bukan bagian pohon menciptakan tepat satu siklus: sisi itu bersama path unik antara ujungnya. Jika terdapat siklus lain, harus memuat sisi baru (pohon awal asiklik), yang menyiratkan path alternatif dalam pohon. Ini tidak mungkin.
+
+#### RDI08.24 — Minimum spanning tree dan cut exchange
+
+Pada graf terhubung, berikan bobot real pada setiap sisi. Bobot dapat menyatakan biaya atau nilai lain yang ingin diminimalkan. Bobot negatif juga boleh secara matematis; jumlah sisi setiap spanning tree sama.
+
+*Minimum spanning tree* (MST) adalah spanning tree yang meminimalkan jumlah bobot sisi. Karena hanya terdapat berhingga subset sisi dan sedikitnya satu spanning tree, minimum dicapai. Tidak harus unik jika ada bobot seri.
+
+Cut (potongan) adalah partisi simpul menjadi bagian tak kosong $S$ dan $V\setminus S$. Sebuah sisi melintasi cut jika ujungnya berada di bagian berbeda.
+
+**Lemma pertukaran cut.** Biarkan $A$ menjadi kumpulan sisi yang termuat dalam suatu MST, dan cut yang tidak dilintasi sisi manapun dari $A$. Jika $e$ adalah sisi berbobot minimum di antara semua sisi yang melintasi cut, maka $A\cup\{e\}$ juga termuat dalam suatu MST.
+
+Bukti: pilih MST $T$ dengan $A\subseteq T$. Jika $e\in T$, selesai. Jika tidak, tambahkan $e$. Siklus unik terbentuk. Karena $e$ melintasi cut, path lama dalam $T$ antara ujung $e$ harus melintasi cut sedikitnya sekali; pilih sisi $f$ pada path yang melintasi. Karena cut tidak dilintasi sisi $A$, $f\notin A$.
+
+Hapus $f$. Siklus tunggal hilang, graf tetap terhubung. Jadi $T'=T+e-f$ spanning tree dan tetap memuat $A$ serta $e$. Karena $e$ berbobot minimum melintasi cut, $w(e)\le w(f)$.
+
+```math
+w(T')=w(T)+w(e)-w(f)\le w(T).
+```
+
+Tetapi $T$ minimum, jadi $T'$ juga MST. Sisi $e$ disebut pilihan aman (*safe edge*) bagi himpunan $A$.
+
+**Algoritme Prim.** Mulai satu simpul, pilih sisi teringan yang menghubungkan simpul yang sudah berada dalam pohon ke simpul luar. Cut ini tidak dilintasi sisi pohon lama. Lemma menjamin pilihan aman. Ulangi sampai semua simpul tercakup. Induksi dari $A=\varnothing$ memastikan setiap langkah dapat diperluas menjadi MST. Hasil akhir sudah spanning tree, jadi MST.
+
+**Algoritme Kruskal.** Urutkan sisi dari bobot kecil ke besar, termasuk bobot negatif. Ambil sisi jika ujungnya berada pada komponen hutan terpilih berbeda, abaikan jika akan menutup siklus. Ketika memilih sisi $e$, ambil cut berupa komponen hutan yang mengandung salah satu ujung. Tidak ada sisi terpilih melintasi cut. Setiap sisi melintasi cut yang lebih ringan daripada $e$ seharusnya sudah diproses. Bila pernah diabaikan karena kedua ujung sudah satu komponen, mereka tidak mungkin berada pada komponen berbeda sekarang (komponen hanya bergabung). Maka tidak ada sisi lebih ringan melintasi cut; $e$ aman. Ketika semua sisi diproses, hutan terhubung karena graf awal terhubung, sehingga hasil MST.
+
+Contoh lima simpul $a,b,c,d,e$ dengan bobot:
+
+- $ab=2$, $ac=4$, $bc=1$,
+- $bd=6$, $cd=3$,
+- $ce=7$, $de=2$, $be=5$.
+
+Kruskal memilih $bc$ (1), $ab$ (2), $de$ (2), $cd$ (3). Empat sisi menghubungkan semua simpul, berat total 8. Sisi $ac$ akan membentuk siklus dalam komponen $\{a,b,c\}$ jika dipilih sebelum komponen lain digabung. Prim dari $e$ memilih $ed$ (2), $dc$ (3), $cb$ (1), $ba$ (2). Hasil sama, urutan berbeda.
+
+**Batas.** MST meminimalkan jumlah bobot semua sisi pohon. Ia bukan jaminan path terpendek antara setiap pasangan simpul. Misalnya segitiga $ab=2,bc=2,ac=3$. MST memakai $ab,bc$ dengan total 4. Namun jarak bobot dari $a$ ke $c$ dalam MST adalah 4, lebih besar daripada sisi langsung berbobot 3 pada graf asal.
+
+#### RDI08.25 — Embedding planar dan rumus Euler
+
+Graf planar adalah graf yang memiliki gambar pada bidang sehingga sisi hanya bertemu di ujung bersama. Suatu gambar tertentu tanpa perpotongan selain ujung adalah *plane embedding* (penanaman bidang).
+
+Planar adalah sifat keberadaan. Gambar dengan garis silang tidak membuktikan graf nonplanar; mungkin ada gambar lain yang tidak silang.
+
+Sisi pada embedding dapat berupa kurva sederhana, bukan harus garis lurus. Simpul ditempatkan pada titik berbeda. Muka (*face*) ialah daerah terhubung dalam bidang setelah titik dan kurva embedding dikeluarkan. Daerah tak terbatas di luar juga dihitung sebagai satu muka.
+
+Contoh segitiga: $v=3,e=3,f=2$ (dalam dan luar). Path empat simpul: $v=4,e=3,f=1$; pohon tidak melingkupi daerah tertutup.
+
+Satu sisi yang terletak pada siklus membatasi dua muka berbeda, sedangkan bridge dapat memiliki muka sama pada kedua sisinya. Walk perbatasan muka dapat mengulang simpul dan bridge; tidak semua muka dibatasi siklus sederhana. Misalnya satu sisi menonjol dari segitiga ke luar: perbatasan muka luar mengikuti sisi itu pergi dan kembali.
+
+**Rumus Euler**, untuk embedding planar graf terhubung tidak kosong:
+
+```math
+v-e+f=2.
+```
+
+Bukti: hapus sisi yang terletak pada siklus. Keterhubungan dipertahankan. Pada embedding bidang, sisi dalam suatu siklus memiliki dua sisi yang berada pada daerah berbeda: kurva siklus sederhana memisahkan bidang menjadi bagian dalam dan luar (fakta pemisahan kurva Jordan). Penghapusan sisi tersebut menggabungkan tepat dua muka, sehingga $e$ dan $f$ masing-masing turun satu. Nilai $v-e+f$ tetap.
+
+Ulangi sampai tersisa spanning tree. Pohon mempunyai $e=v-1$ dan satu muka. Fakta satu muka dapat dilihat dengan membangun pohon dari satu titik melalui penambahan daun: kurva menempel pada struktur lama hanya di satu ujung dan tidak menutup daerah baru. Jadi untuk pohon, $v-(v-1)+1=2$. Nilai konstan, sehingga juga dua pada graf awal.
+
+Bila embedding geometris graf tidak terhubung memiliki $c$ komponen, gunakan rumus
+
+```math
+v-e+f=1+c.
+```
+
+Satu cara melihatnya: tambahkan $c-1$ kurva sisi tanpa persilangan yang menghubungkan komponen, masing-masing melalui suatu muka yang berdekatan dengan dua komponen. Setiap sisi baru berupa bridge, tidak membelah muka. Kita dapat mengulang karena setiap komponen terletak di bidang dan graf yang belum terhubung memiliki muka yang berbatasan dengan dua komponen (termasuk muka luar atau muka yang mengandung komponen bersarang). Hasil terhubung memenuhi Euler dengan $e+c-1$ sisi dan jumlah muka sama.
+
+Jika menghitung muka setiap komponen sebagai embedding tersendiri, termasuk luar tersendiri, jumlahnya $F_{\text{komp}}$, maka berdasarkan Euler tiap komponen:
+
+```math
+v-e+F_{\text{komp}}=2c.
+```
+
+Dua konvensi berbeda, karena muka luar atau daerah bersarang saat digabung dihitung berbeda. Contoh dua segitiga terpisah: $v=6,e=6$, muka geometris $f=3$, jumlah muka per komponen $F_{\text{komp}}=4$. Kedua rumus menghasilkan nilai benar sesuai konvensi.
+
+#### RDI08.26 — Derajat muka dan batas planar
+
+Derajat muka menghitung banyak kemunculan sisi pada perbatasannya. Setiap sisi mempunyai dua sisi geometris; jika keduanya berbatasan dengan muka sama, keduanya tetap dihitung. Maka untuk embedding planar graf terhubung:
+
+```math
+\sum_{\text{muka }F}\deg(F)=2e.
+```
+
+Seperti lemma jabat tangan, ini penghitungan ganda. Objek yang dihitung adalah sisi-sisi muka, bukan simpul.
+
+Untuk graf terhubung sederhana dengan $v\ge3$, setiap muka mempunyai derajat minimal tiga. Mengapa? Derajat satu membutuhkan loop. Derajat dua membutuhkan dua sisi paralel atau satu sisi dilintasi pergi-pulang tanpa bagian perbatasan lain; kasus terakhir hanya dapat menjadi seluruh walk batas muka jika kedua ujung sisi tidak memiliki sisi lain, sehingga graf terhubung hanya dua simpul. Pengecualian itu telah dikeluarkan oleh $v\ge3$.
+
+Jadi $2e\ge3f$. Euler memberi $f=2-v+e$. Substitusi:
+
+```math
+2e\ge3(2-v+e)\quad\Longrightarrow\quad e\le3v-6.
+```
+
+Untuk $K_5$, $v=5,e=10$; batas planar memberi $e\le9$. Kontradiksi, jadi tidak planar.
+
+Jika graf sederhana terhubung juga tidak mempunyai segitiga, dengan $v\ge3$, setiap muka memiliki derajat minimal empat. Muka derajat tiga mesti berupa segitiga: tanpa loop, walk tertutup tiga tidak dapat mengulang simpul internal. Maka $2e\ge4f$, dan Euler memberi
+
+```math
+2e\ge4(2-v+e)\quad\Longrightarrow\quad e\le2v-4.
+```
+
+Pada graf bipartit, khususnya, semua siklus genap sehingga tidak ada segitiga. $K_{3,3}$ memiliki $v=6,e=9$, melampaui batas 8, jadi nonplanar. Batas umum $3v-6=12$ tidak mendeteksi kasus ini; struktur tambahan diperlukan.
+
+Kedua ketidaksamaan hanya syarat perlu. Contoh graf nonplanar $K_{3,3}$ dengan satu daun tambahan memiliki $v=7,e=10$, memenuhi $e\le2v-4=10$, tetapi tetap nonplanar karena subgraf $K_{3,3}$ ada. Maka memenuhi batas jumlah sisi tidak membuktikan graf planar.
+
+Pada graf planar terhubung dengan $v\ge3$, rata-rata derajat simpul $2e/v\le6-12/v<6$. Ada simpul berderajat paling banyak lima, sebab jika semua minimal enam, rata-rata minimal enam. Untuk komponen dengan satu atau dua simpul, sifat itu juga langsung benar. Akibatnya setiap graf planar tak kosong memiliki simpul derajat paling banyak lima.
+
+Pada graf planar bebas segitiga, argumen serupa memberi rata-rata kurang dari empat (untuk komponen dengan minimal tiga simpul), sehingga ada simpul derajat maksimal tiga.
+
+#### RDI08.27 — Teorema lima warna dan batas
+
+Kita buktikan setiap graf planar sederhana dapat diwarnai dengan paling banyak lima warna. Teorema empat warna yang lebih kuat juga benar, tetapi pembuktiannya berbeda dan bukan bagian bab ini.
+
+Induksi terhadap jumlah simpul. Graf kosong mudah. Untuk graf planar tidak kosong, pilih simpul $v$ berderajat paling banyak lima dari batas sebelumnya. Hapus $v$; graf tersisa planar.
+
+Jika derajat $v\le4$, induksi mewarnai graf tersisa dengan lima warna. Paling banyak empat warna digunakan oleh tetangga $v$, sehingga satu warna tersedia.
+
+Jika derajat $v=5$, ada lima tetangga. Mereka tidak dapat semuanya saling bertetangga, sebab itu membentuk $K_5$, subgraf nonplanar. Pilih dua tetangga $x,y$ yang tidak bertetangga.
+
+Kontraksikan sisi $vx$ dan $vy$ untuk menggabungkan tiga simpul menjadi satu simpul $z$. Kontraksi sisi pada embedding planar dapat dilakukan dengan menyusutkan kurva sisi dan merapatkan ujungnya tanpa persilangan baru; bila terbentuk loop atau sisi ganda, hapus loop dan gabungkan sisi paralel, menghasilkan graf sederhana planar. Jumlah simpul turun dua.
+
+Menurut induksi, graf terkontraksi dapat diwarnai lima warna. Pulihkan $x,y$ (tetapi belum $v$) dengan warna sama yaitu warna $z$. Ini sah karena $x,y$ tidak bertetangga; setiap tetangga mereka sebelumnya merupakan tetangga $z$ atau salah satu simpul yang dipulihkan, dan semua sisi luar tetap terwakili dalam graf kontraksi. Tiga tetangga $v$ lainnya dapat memakai maksimal tiga warna lain. Jadi lima tetangga $v$ memakai paling banyak empat warna, sehingga ada warna tersisa untuk $v$.
+
+Bukti selesai.
+
+Kontraksi di sini digunakan untuk menghasilkan konfigurasi warna yang kita inginkan. Pewarnaan sembarang hasil induksi awal pada graf tanpa $v$ mungkin menggunakan kelima warna pada lima tetangga; kita tidak langsung dapat memilih warna keenam. Trik penggabungan tetangga memaksa dua warna sama.
+
+Untuk graf planar tanpa segitiga, sifat derajat minimum paling banyak tiga berlaku pada setiap subgraf karena penghapusan simpul tidak menciptakan segitiga dan mempertahankan planarity. Induksi hapus simpul berderajat maksimal tiga, warnai sisa empat warna, kembalikan simpul dengan warna bebas. Ini memberi batas empat warna dengan bukti mudah; hasil tiga warna yang lebih kuat untuk graf planar bebas segitiga memerlukan teorema lain dan tidak dibuktikan di sini.
+
+#### RDI08.28 — Polihedron regular, minor dan subdivision
+
+Pada polihedron cembung, simpul dan rusuk membentuk graf planar; bayangkan memproyeksikan permukaan ke bidang setelah memilih satu muka sebagai luar. Muka polihedron, termasuk yang menjadi luar, sesuai dengan muka embedding. Euler berlaku.
+
+Untuk polihedron regular cembung, setiap muka poligon regular yang sama, dengan $p$ sisi; setiap simpul memiliki tepat $q$ rusuk. Maka $p,q\ge3$, dan penghitungan ganda memberi
+
+```math
+pf=2e,\qquad qv=2e.
+```
+
+Masukkan ke Euler:
+
+```math
+\frac{2e}{q}-e+\frac{2e}{p}=2,
+```
+
+sehingga
+
+```math
+\frac1p+\frac1q=\frac12+\frac1e>\frac12.
+```
+
+Jika $p\ge6$, $1/p\le1/6$ dan $1/q\le1/3$, jumlah maksimal $1/2$, mustahil. Jadi $p=3,4,5$.
+
+- Jika $p=3$, perlu $1/q>1/6$, sehingga $q=3,4,5$.
+- Jika $p=4$, perlu $1/q>1/4$, sehingga $q=3$.
+- Jika $p=5$, perlu $1/q>3/10$, sehingga $q=3$.
+
+Terdapat lima kemungkinan. Hitung $e=1/(1/p+1/q-1/2)$, lalu $v=2e/q$, $f=2e/p$:
+
+| Bentuk | p | q | v | e | f |
+| --- | --- | --- | --- | --- | --- |
+| Tetrahedron | 3 | 3 | 4 | 6 | 4 |
+| Oktahedron | 3 | 4 | 6 | 12 | 8 |
+| Ikosahedron | 3 | 5 | 12 | 30 | 20 |
+| Kubus | 4 | 3 | 8 | 12 | 6 |
+| Dodekahedron | 5 | 3 | 20 | 30 | 12 |
+
+Perhitungan membuktikan hanya lima kemungkinan parameter kombinatorial. Keberadaan bentuk regular geometris juga perlu konstruksi masing-masing (kelima bentuk klasik memang ada; bab ini tidak membuktikan konstruksi lengkap atau keunikan geometrisnya).
+
+Sekarang dua cara mengenali hambatan planarity.
+
+*Subdivision* (subdivisi sisi) mengganti suatu sisi dengan path yang mungkin memiliki simpul baru internal. Mengganti rusuk dalam embedding planar oleh potongan-potongan tetap planar. Sebaliknya jika subdivisi planar, simpul internal derajat dua yang ditambahkan dapat dihapus dan kurva disambung kembali, sehingga graf awal planar.
+
+*Minor* graf diperoleh melalui penghapusan simpul atau sisi dan kontraksi sisi, dengan loop dan sisi paralel disederhanakan bila menggunakan graf sederhana. Semua operasi itu mempertahankan planarity. Jadi jika graf mempunyai minor nonplanar, ia sendiri nonplanar.
+
+Dua teorema karakterisasi terkenal:
+- Teorema Kuratowski: graf berhingga sederhana planar jika dan hanya jika tidak mengandung subgraf yang merupakan subdivisi $K_5$ atau $K_{3,3}$.
+- Teorema Wagner: graf berhingga sederhana planar jika dan hanya jika tidak memiliki minor isomorfik dengan $K_5$ atau $K_{3,3}$.
+
+Arah bahwa hambatan tersebut membuat nonplanar mengikuti operasi yang mempertahankan planarity dan nonplanarity $K_5,K_{3,3}$ yang sudah kita buktikan. Arah bahwa setiap graf nonplanar pasti memiliki hambatan semacam itu adalah hasil yang lebih dalam dan tidak dibuktikan di sini.
+
+Contoh: ganti setiap sisi $K_{3,3}$ dengan path panjang dua yang memiliki simpul tengah berbeda. Graf baru memiliki $v=6+9=15$, $e=18$, memenuhi kedua batas jumlah sisi planar (bahkan batas bipartit karena graf subdivisi masih bipartit dengan simpul lama di satu bagian, simpul baru di lain). Namun menghapus titik subdivisi dengan menyambung kurva akan menghasilkan embedding $K_{3,3}$ jika embedding baru ada. Kontradiksi. Hambatan struktural lebih kuat daripada penghitungan derajat saja.
+
+#### Latihan bertahap
+
+1. Pohon 15 simpul memiliki berapa sisi?
+2. Hutan 20 simpul, 6 komponen memiliki berapa sisi?
+3. Hutan 11 simpul, 7 sisi memiliki berapa komponen?
+4. Apakah graf terhubung 7 simpul, 6 sisi pasti pohon?
+5. Apakah graf tak terhubung 7 simpul, 6 sisi pasti hutan?
+6. Berapa paling sedikit daun pohon berukuran minimal dua?
+7. Berapa daun bintang dengan enam simpul?
+8. Mengapa pohon tidak memiliki dua path berbeda antara simpul yang sama?
+9. Menambah satu sisi nonpohon ke pohon menghasilkan berapa siklus sederhana?
+10. Pada $C_6$, hapus berapa sisi agar memperoleh spanning tree?
+11. Apakah graf tidak terhubung dapat memiliki spanning tree?
+12. Jika graf terhubung memiliki 17 simpul, 23 sisi, berapa sisi harus dibuang untuk mendapat spanning tree?
+13. Segitiga dengan bobot $ab=3,bc=1,ca=2$: tentukan MST.
+14. Segitiga semua bobot 2: berapa MST berbeda?
+15. Segitiga bobot $-4,-2,5$: berapa bobot MST?
+16. Pada graf latihan 13, Prim mulai dari $a$. Apa urutan sisi terpilih?
+17. Mengapa sebuah cut tidak boleh dilintasi sisi lama $A$ dalam lemma pertukaran?
+18. Apa yang terjadi jika Kruskal memilih sisi yang ujungnya berada dalam satu komponen hutan?
+19. Apakah MST selalu memberi shortest path bagi semua pasangan?
+20. Mengapa setiap graf terhubung berbobot real berhingga memiliki MST?
+21. Pada embedding segitiga, tentukan $v,e,f$ dan nilai Euler.
+22. Pada embedding $P_7$, berapa muka?
+23. Pada embedding terhubung dengan $v=8,e=12$, berapa muka?
+24. Pada embedding terhubung dengan $v=10,f=7$, berapa sisi?
+25. Dua segitiga terpisah dalam bidang memiliki berapa muka geometris?
+26. Tiga pohon terpisah dalam bidang memiliki berapa muka geometris?
+27. Graf planar dengan $v=12,e=14$ dan $c=2$ memiliki berapa muka geometris?
+28. Mengapa bridge dihitung dua kali jika muka yang sama ada di kedua sisinya?
+29. Untuk $v=8$ planar terhubung sederhana, berapa batas atas $e$?
+30. Untuk $v=8$ planar bipartit terhubung sederhana, berapa batas atas $e$?
+31. Gunakan batas planar untuk menunjukkan $K_6$ nonplanar.
+32. Gunakan batas bipartit planar untuk menunjukkan $K_{4,4}$ nonplanar.
+33. Apakah graf yang mempunyai 10 simpul, 15 sisi otomatis planar?
+34. Apakah graf planar sederhana tidak kosong dapat memiliki semua derajat minimal enam?
+35. Buktikan setiap graf planar sederhana terhubung dengan $v\ge3$ memiliki rata-rata derajat kurang dari enam.
+36. Jika graf planar bebas segitiga memiliki $v=10,e=16$, berapa rata-rata derajat?
+37. Jelaskan mengapa tetangga simpul berderajat lima pada graf planar tidak membentuk clique lima.
+38. Dalam induksi lima warna, jika simpul berderajat tiga dihapus, berapa maksimal warna terlarang ketika dikembalikan?
+39. Mengapa dua tetangga yang digabung untuk bukti lima warna harus tidak bertetangga?
+40. Apakah teorema lima warna membuktikan teorema empat warna?
+41. Untuk polihedron regular dengan $p=q=3$, hitung $v,e,f$.
+42. Untuk $p=4,q=3$, hitung $v,e,f$.
+43. Dapatkah polihedron regular cembung memiliki $p=q=4$?
+44. Dapatkah $p=6,q=3$?
+45. Untuk $p=3,q=5$, hitung $v,e,f$.
+46. Mengapa menambahkan simpul subdivisi pada sisi tidak membuat graf nonplanar menjadi planar?
+47. Apakah penghapusan sisi pada graf planar dapat membuat nonplanar?
+48. Apakah kontraksi sisi pada graf planar dapat membuat nonplanar?
+49. Sebut teorema karakterisasi minor dan teorema subdivisi.
+50. Berikan graf nonplanar yang memenuhi batas $e\le3v-6$.
+
+#### Pembahasan latihan
+
+**1.** $15-1=14$.
+
+**2.** $20-6=14$.
+
+**3.** $c=11-7=4$.
+
+**4.** Ya, keterhubungan dengan $n-1$ sisi merupakan karakterisasi pohon.
+
+**5.** Tidak. Bila hutan dengan 7 simpul dan 6 sisi, rumus $m=n-c$ memberi $c=1$, bertentangan dengan tidak terhubung.
+
+**6.** Dua, ujung path terpanjang.
+
+**7.** Lima daun; simpul tengah berderajat lima.
+
+**8.** Dua path berbeda memiliki bagian terpisah yang bertemu lagi, membentuk siklus. Pohon asiklik.
+
+**9.** Tepat satu, sisi baru bersama path unik antara ujungnya.
+
+**10.** Satu. Sisa path enam simpul.
+
+**11.** Tidak, subgraf tidak dapat menyambungkan dua komponen yang semula terpisah.
+
+**12.** Spanning tree memerlukan 16 sisi, jadi hapus $23-16=7$.
+
+**13.** Sisi $bc,ca$; bobot $1+2=3$.
+
+**14.** Tiga. Setiap pilihan dua sisi menghubungkan tiga simpul dan berbiaya empat.
+
+**15.** $-4+(-2)=-6$.
+
+**16.** Pilih $ac$ (2), kemudian $cb$ (1).
+
+**17.** Agar sisi siklus yang dipertukarkan di cut bukan anggota $A$. Jika anggota $A$ terhapus, jaminan bahwa MST baru memuat $A$ tidak terpelihara.
+
+**18.** Sisi itu bersama path dalam komponen membentuk siklus; Kruskal harus mengabaikannya.
+
+**19.** Tidak. Segitiga bobot 2,2,3 memiliki MST dua sisi 2, tetapi jarak ujung yang tidak terhubung langsung menjadi 4, padahal ada sisi bobot 3 pada graf asal.
+
+**20.** Ada sedikitnya satu spanning tree, dan hanya berhingga banyak kandidat sehingga himpunan bobotnya memiliki minimum.
+
+**21.** $v=3,e=3,f=2$, sehingga $v-e+f=2$.
+
+**22.** Satu. Pohon tidak membentuk muka tertutup.
+
+**23.** $f=2-v+e=6$.
+
+**24.** $e=v+f-2=15$.
+
+**25.** Tiga: dua interior dan satu luar bersama.
+
+**26.** Satu. Tidak ada siklus membatasi muka baru, atau rumus $v-e+f=1+3$ bersama $v-e=3$ memberi $f=1$.
+
+**27.** $f=1+c-v+e=3-12+14=5$.
+
+**28.** Derajat muka menghitung setiap sisi geometris dari rusuk; bridge mempunyai dua sisi geometris walau muka yang berbatasan sama.
+
+**29.** $3(8)-6=18$.
+
+**30.** $2(8)-4=12$.
+
+**31.** $K_6$ memiliki 15 sisi, melampaui $3(6)-6=12$.
+
+**32.** $K_{4,4}$ memiliki 16 sisi, melampaui $2(8)-4=12$.
+
+**33.** Tidak. Batas sisi perlu, bukan cukup. Contoh tambahkan empat daun ke $K_{3,3}$ dan dua sisi baru antara daun (tetap graf sederhana). Hasil berisi 10 simpul, $9+4+2=15$ sisi, dan subgraf nonplanar.
+
+**34.** Tidak, terdapat simpul derajat maksimal lima.
+
+**35.** $\overline d=2e/v\le2(3v-6)/v=6-12/v<6$.
+
+**36.** $32/10=3{,}2$.
+
+**37.** Jika ya, lima tetangga membentuk subgraf $K_5$, nonplanar. Subgraf graf planar wajib planar.
+
+**38.** Tiga, satu untuk setiap tetangga paling banyak.
+
+**39.** Setelah pemulihan, kedua tetangga diberi warna sama. Ini hanya sah bila tidak ada sisi antara mereka.
+
+**40.** Tidak. Ia membuktikan batas lima, tetapi belum menyingkirkan kemungkinan perlu lima. Teorema empat lebih kuat.
+
+**41.** $e=1/(1/3+1/3-1/2)=6$, $v=4,f=4$.
+
+**42.** $e=1/(1/4+1/3-1/2)=12$, $v=8,f=6$.
+
+**43.** Tidak, jumlah kebalikan $1/4+1/4=1/2$, harus lebih besar.
+
+**44.** Tidak, $1/6+1/3=1/2$.
+
+**45.** $e=1/(1/3+1/5-1/2)=30$, $v=12,f=20$.
+
+**46.** Jika subdivisi dapat digambar planar, simpul internal baru dapat disingkirkan dan kurva disambungkan, memberikan embedding graf awal. Ini kontradiksi.
+
+**47.** Tidak. Hapus kurvanya dari embedding lama.
+
+**48.** Tidak. Susutkan sisi dalam embedding tanpa persilangan baru, lalu sederhanakan loop dan sisi paralel.
+
+**49.** Wagner untuk minor; Kuratowski untuk subgraf yang berupa subdivisi.
+
+**50.** $K_{3,3}$ sendiri memiliki $v=6,e=9$, memenuhi $9\le12$ tetapi tidak planar menurut batas bebas segitiga.
+
+#### Evaluasi mandiri
+
+Kerjakan semua pembuktian dengan asumsi yang disebutkan. Empat poin per soal; target 32 dari 40.
+
+1. Buktikan bahwa pohon dengan minimal dua simpul mempunyai setidaknya dua daun.
+2. Buktikan hutan dengan $n$ simpul dan $c$ komponen memiliki $n-c$ sisi, lalu gunakan untuk karakterisasi pohon.
+3. Graf terhubung berbobot memiliki sisi $ab=4,ac=2,bc=3,bd=1,cd=5,ce=7,de=2,be=8$. Temukan MST melalui Kruskal dan Prim dari $a$, serta total bobotnya.
+4. Buktikan lemma cut exchange untuk $A\subseteq T$ dan cut yang tidak dilintasi $A$.
+5. Embedding graf terhubung memiliki 14 simpul dan 22 sisi. Berapa muka? Jika dua sisi pada siklus dihapus berturut-turut ketika masing-masing masih terletak pada siklus, apa nilai baru $v,e,f$?
+6. Buktikan batas $e\le2v-4$ pada graf planar sederhana terhubung tanpa segitiga untuk $v\ge3$.
+7. Contoh dua persegi terpisah, satu berada di dalam persegi lain. Tentukan muka geometris dan jumlah muka setiap komponen dihitung sendiri. Verifikasi dua rumus Euler.
+8. Jelaskan langkah induksi khusus derajat lima pada teorema lima warna, termasuk alasan dua tetangga tidak bertetangga.
+9. Dari $pf=qv=2e$ dan rumus Euler, turunkan daftar semua pasangan $(p,q)$ yang mungkin untuk polihedron regular cembung.
+10. Subdivisikan semua sisi $K_5$ sekali. Hitung simpul dan sisi graf baru, cek batas planar, lalu buktikan nonplanarity meski batas jumlah sisi dipenuhi.
+
+#### Pembahasan evaluasi
+
+**1.** Pilih path terpanjang; ada karena graf berhingga. Ujung tidak memiliki tetangga di luar path (akan memperpanjangnya), juga tidak dapat memiliki tetangga lain pada path selain simpul bersebelahan (akan menutup siklus). Jadi kedua ujung derajat satu. Karena pohon memiliki minimal dua simpul, path terpanjang panjang positif dan dua ujung berbeda.
+
+**2.** Pada setiap komponen pohon dengan $n_i$ simpul, induksi penghapusan daun memberi $n_i-1$ sisi. Jumlahkan seluruh $c$ komponen, sehingga $m=\sum n_i-c=n-c$. Jika hutan tidak kosong punya $n-1$ sisi, maka $c=1$, terhubung, jadi pohon. Graf terhubung dengan $n-1$ sisi juga pohon: jika memiliki siklus, hapus satu sisi siklus tetapi tetap terhubung dengan $n-2$ sisi, mustahil.
+
+**3.** Urut Kruskal: $bd=1$, $ac=2$, $de=2$, $bc=3$, $ab=4$, $cd=5$, $ce=7$, $be=8$. Pilih empat sisi pertama; komponen $\{b,d,e\}$ dan $\{a,c\}$ digabung oleh $bc$. Bobot $1+2+2+3=8$. Prim dari $a$: $ac=2$; cut $\{a,c\}$ memilih $cb=3$; cut $\{a,b,c\}$ memilih $bd=1$; cut $\{a,b,c,d\}$ memilih $de=2$. Total 8. Kebenaran mengikuti safe-edge lemma.
+
+**4.** Bila $e\in T$, tidak perlu perubahan. Jika tidak, tambah $e$ membentuk siklus unik. Path dalam $T$ dari ujung $e$ yang satu ke lainnya harus menyeberangi cut; pilih sisi $f$ yang melintasi. Karena cut tidak dilintasi $A$, $f\notin A$. Hapus $f$ untuk mempertahankan pohon dan memuat $A\cup\{e\}$. Bobot baru $w(T)+w(e)-w(f)\le w(T)$, sehingga tetap MST.
+
+**5.** $f=2-14+22=10$. Dua penghapusan sisi siklus mempertahankan jumlah simpul dan keterhubungan, masing-masing mengurangi sisi dan muka satu; hasil $v=14,e=20,f=8$, Euler masih dua.
+
+**6.** Setiap muka berderajat minimal empat: tidak ada loop, sisi paralel, segitiga, dan graf terhubung dengan minimal tiga simpul mencegah muka derajat dua yang hanya satu sisi terisolasi. Hitung sisi muka:
+
+```math
+2e=\sum_F\deg(F)\ge4f=4(2-v+e).
+```
+
+Susun ulang $2e\le4v-8$, maka $e\le2v-4$.
+
+**7.** Ada delapan simpul dan delapan sisi, dua komponen. Muka geometris: luar persegi luar, daerah di antara dua persegi, interior persegi dalam, total tiga. $v-e+f=3=1+c$. Setiap persegi sendiri memiliki dua muka, sehingga jumlah empat; $v-e+F_{\text{komp}}=4=2c$.
+
+**8.** Tetangga lima tidak membentuk $K_5$ karena planar. Pilih $x,y$ tidak bertetangga, gabungkan $v,x,y$ dengan kontraksi dua sisi. Graf planar lebih kecil dapat diwarnai lima warna menurut induksi. Pulihkan $x,y$ dengan warna simpul gabungan; tidak ada konflik karena keduanya tidak bertetangga. Tetangga lain paling banyak tiga warna, sehingga keseluruhan tetangga $v$ memakai paling banyak empat warna. Satu warna tersisa untuk $v$.
+
+**9.** $v=2e/q$, $f=2e/p$, sehingga
+
+```math
+2e/q-e+2e/p=2\quad\Longrightarrow\quad
+1/p+1/q=1/2+1/e>1/2.
+```
+
+Karena $p,q\ge3$, $p$ tidak dapat melebihi lima. Untuk $p=3$, $q<6$, jadi 3,4,5. Untuk $p=4$, $q<4$, jadi 3. Untuk $p=5$, $q<10/3$, jadi 3. Pasangan $(3,3),(3,4),(3,5),(4,3),(5,3)$ adalah satu-satunya kemungkinan bilangan bulat. Konstruksi geometris kelimanya bukan kesimpulan langsung dari ketidaksamaan ini.
+
+**10.** $K_5$ memiliki lima simpul, sepuluh sisi; subdivisi sekali tiap sisi menambah sepuluh simpul, mengganti setiap sisi oleh dua, jadi $v=15,e=20$. Batas $3(15)-6=39$ tidak dilanggar. Bahkan graf subdivisi bipartit dan memenuhi batas $2(15)-4=26$. Namun jika planar, hapus setiap simpul internal subdivisi dengan menyambung kurva kembali, lalu diperoleh embedding $K_5$, yang mustahil karena 10 melebihi batas planar 9 pada lima simpul. Jadi nonplanar.
+
+#### Kredit dan batas cakupan sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, MIT, edisi 18 Mei 2015, Bab 11 §11.10 halaman cetak 424–432 (pohon, spanning tree, MST), Bab 12 halaman cetak 473–492 (embedding planar, Euler, batas, pewarnaan, polihedron, karakterisasi). [PDF resmi MIT OpenCourseWare](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+
+Cakupan: karakterisasi pohon, induksi daun, hitungan hutan, MST melalui pertukaran cut, Prim dan Kruskal, muka dan derajat muka, Euler, lima warna, polihedron regular dan hambatan planar. Rumus geometris untuk embedding tak terhubung dibedakan dari pembukuan muka per komponen. Karakterisasi minor yang dikaitkan dengan Kuratowski pada sumber halaman 492 diperjelas: teorema minor dikenal sebagai Wagner, sedangkan karakterisasi subgraf subdivisi adalah Kuratowski. Bukti arah karakterisasi yang sulit, teorema empat warna, dan konstruksi geometris semua polihedron dinyatakan sebagai batas, bukan diklaim telah diselesaikan. Contoh dan latihan merupakan susunan orisinal.
 
 ### Bab 9.1 A — Fondasi peluang diskret
 
@@ -222224,6 +231609,2871 @@ Epistemologi: distribusi massa adalah objek matematis, ditentukan oleh model. Ke
 #### Sumber
 
 Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 18 §§18.1–18.3, hlm. 739–750, keluarga soal terkait pada hlm. 772–788. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf). Massa diskret diistilahkan PMF untuk membedakannya dari densitas kontinu; parameter Bernoulli dinyatakan eksplisit karena konvensi penamaan nilai sukses pada sumber bisa berbeda. Semua contoh, tabel dan soal disusun asli.
+
+### Bab 11.1 B — Ekspektasi dan pencacahan probabilistik
+
+#### RDI11.06 — Ekspektasi dan transformasi nonlinear
+
+Kita sering ingin merangkum distribusi angka dengan satu besaran. **Ekspektasi** (nilai harapan, *expectation*) adalah rata-rata berbobot dari nilai variabel acak.
+
+Kata ekspektasi berasal dari Latin *exspectare*, menantikan. Dalam matematika, nilai harapan bukan jaminan bahwa nilai tersebut akan muncul dalam satu percobaan.
+
+Untuk X diskret dengan massa $p_X(x)$, definisi:
+
+```math
+E[X]=\sum_x x p_X(x).
+```
+
+Jika ruang sampel hingga, penjumlahan selalu terdefinisi untuk X bernilai real. Untuk ruang terhitung, kita memerlukan kehati-hatian tentang konvergensi.
+
+Contoh: alat menghasilkan nilai 2,5,10 dengan massa 1/2,1/4,1/4. Ekspektasinya
+
+```math
+E[X]=2(1/2)+5(1/4)+10(1/4)=19/4.
+```
+
+Nilai 19/4 bukan salah satu hasil yang mungkin. Ia adalah rata-rata teoretis.
+
+Kita juga dapat menghitung dari ruang sampel:
+
+```math
+E[X]=\sum_{\omega\in\Omega}X(\omega)p(\omega).
+```
+
+Mengelompokkan hasil dengan nilai X sama menghasilkan rumus PMF, selama penjumlahan hingga atau syarat konvergensi yang sesuai terpenuhi.
+
+Ekspektasi fungsi $g(X)$ adalah $\sum_xg(x)p_X(x)$. Tidak berlaku secara umum $E[g(X)]=g(E[X])$.
+
+Misalnya X bernilai 1 dan 3 secara seragam. Maka $E[X]=2$, $E[1/X]=2/3$, tetapi $1/E[X]=1/2$.
+
+Ketika fungsi g linear atau affine, ada hubungan tepat yang kita buktikan di bagian 11.09. Untuk fungsi nonlinear seperti kuadrat, invers, pangkat atau logaritma, jangan memindahkan ekspektasi masuk ke fungsi tanpa syarat khusus.
+
+Untuk variabel nonnegatif diskret, ekspektasi dapat bernilai $+\infty$. Jika X memiliki kedua tanda, definisikan bagian positif $X^+=\max(X,0)$ dan negatif $X^-=\max(-X,0)$. Ekspektasi berhingga terdefinisi jika $E[|X|]\lt\infty$, sehingga $E[X]=E[X^+]-E[X^-]$. Jika keduanya tak hingga, ekspresi ini tidak terdefinisi.
+
+#### RDI11.07 — Ekspektasi bersyarat dan hukum total
+
+Jika B adalah kejadian bermassa positif, gunakan distribusi bersyarat untuk menghitung rata-rata X:
+
+```math
+E[X\mid B]=\sum_x xP(X=x\mid B).
+```
+
+Definisi membutuhkan syarat konvergensi serupa dengan ekspektasi biasa.
+
+Misalkan sistem memilih mode A dengan peluang 0.3. Pada mode A, waktu respons 2 atau 4 satuan, masing-masing sama peluang. Pada mode B, waktu respons 10 satuan pasti.
+
+```math
+E[X\mid A]=3,\qquad E[X\mid B]=10.
+```
+
+Karena mode membentuk partisi, ekspektasi keseluruhan adalah
+
+```math
+E[X]=0.3(3)+0.7(10)=7.9.
+```
+
+Hukum ekspektasi total mengikuti hukum peluang total. Untuk partisi hingga $B_1,\ldots,B_k$ bermassa positif,
+
+```math
+\begin{aligned}
+E[X]&=\sum_xxP(X=x)\\
+&=\sum_xx\sum_iP(B_i)P(X=x\mid B_i)\\
+&=\sum_iP(B_i)E[X\mid B_i].
+\end{aligned}
+```
+
+Pertukaran penjumlahan sah untuk jumlah hingga; untuk ruang terhitung, gunakan nonnegativitas atau integrabilitas absolut. Komponen bermassa nol dikeluarkan.
+
+Jika kondisi berasal dari nilai variabel Y, maka $E[X\mid Y=y]$ merupakan angka untuk y tertentu dengan massa positif. Sebagai fungsi dari Y, $E[X\mid Y]$ sendiri adalah variabel acak.
+
+```math
+E[E[X\mid Y]]=E[X].
+```
+
+Contoh: Y adalah mode; variabel $E[X\mid Y]$ bernilai 3 atau 10, dengan bobot 0.3 dan 0.7. Rata-ratanya 7.9.
+
+Rata-rata bersyarat dapat menunjukkan pola prediksi, bukan membuktikan efek kausal. Menyesuaikan bobot populasi dengan hukum total juga tidak membuat suatu model eksperimen otomatis benar.
+
+#### RDI11.08 — Waktu tunggu geometrik dan kegagalan
+
+Variabel geometrik menghitung berapa kali percobaan Bernoulli independen diperlukan sampai sukses pertama. Nama geometrik merujuk pada bobot yang membentuk deret geometri.
+
+Kita memakai konvensi T menghitung seluruh percobaan, termasuk percobaan sukses. Untuk $0\lt p\leq1$,
+
+```math
+P(T=k)=(1-p)^{k-1}p,\quad k=1,2,\ldots.
+```
+
+Variabel F yang hanya menghitung kegagalan sebelum sukses memenuhi F=T−1. Jangan mencampur kedua konvensi.
+
+Untuk T integer positif, tuliskan $T=\sum_{j\geq0}I_{\{T\gt j\}}$. Pada setiap hasil dengan T=n, tepat n indikator bernilai 1. Karena semuanya nonnegatif, penjumlahan dapat dipertukarkan dengan ekspektasi:
+
+```math
+E[T]=\sum_{j=0}^\infty P(T\gt j)
+=\sum_{j=0}^\infty(1-p)^j=\frac1p.
+```
+
+Pada p=1, T=1; jika p=0, T tak hingga dengan peluang satu. Dalam kasus p=0 kita tidak dapat menyebut distribusi pada bilangan asli sebagai ternormalisasi.
+
+Bukti alternatif melalui pembaruan (*renewal*): sudah tentu satu uji dilakukan. Jika gagal, situasi kembali sama secara independen. Oleh karena itu, setelah membuktikan ekspektasi berhingga,
+
+```math
+E[T]=1+(1-p)E[T].
+```
+
+Persamaan ini menghasilkan $E[T]=1/p$. Jangan memakai persamaan formal ini untuk menyimpulkan ekspektasi berhingga tanpa alasan; $\infty=1+\infty$ tidak dapat diselesaikan dengan pengurangan biasa.
+
+Sifat tanpa ingatan (*memorylessness*) adalah
+
+```math
+P(T\gt m+n\mid T\gt m)=(1-p)^n=P(T\gt n),
+```
+
+untuk m,n integer nonnegatif dan kondisi bermassa positif. Sifat ini berasal dari independensi percobaan berikutnya, bukan dari asumsi bahwa alat fisik tidak pernah berubah.
+
+#### RDI11.09 — Linearitas, produk independen dan pencacahan indikator
+
+**Linearitas** berarti operasi ekspektasi mempertahankan penjumlahan dan perkalian skalar. Untuk variabel dengan ekspektasi berhingga,
+
+```math
+E[aX+bY]=aE[X]+bE[Y].
+```
+
+Bukti langsung:
+
+```math
+\begin{aligned}
+E[aX+bY]&=\sum_\omega(aX(\omega)+bY(\omega))p(\omega)\\
+&=a\sum_\omega X(\omega)p(\omega)+b\sum_\omega Y(\omega)p(\omega).
+\end{aligned}
+```
+
+Tidak diperlukan independensi. Pada jumlah terhitung, perlu kehati-hatian: jika semua variabel nonnegatif, hukum berlaku juga dengan nilai tak hingga. Jika bertanda campuran, syarat cukup untuk pertukaran jumlah adalah $\sum_iE[|X_i|]\lt\infty$. Hal ini mencegah penjumlahan positif dan negatif tak hingga yang tidak terdefinisi.
+
+Indikator memiliki ekspektasi $E[I_A]=P(A)$. Jika S menghitung banyak kejadian $A_i$ yang terjadi,
+
+```math
+S=\sum_{i=1}^nI_{A_i},\quad E[S]=\sum_{i=1}^nP(A_i).
+```
+
+Misalkan n label ditata sebagai permutasi seragam. Label i disebut titik tetap jika berada tepat di posisi i. Masing-masing memiliki peluang 1/n, sehingga ekspektasi banyak titik tetap adalah 1 untuk n positif, walaupun kejadian titik tetap tidak independen.
+
+Contoh lain: S adalah jumlah bit sukses dari n percobaan, masing-masing marginal p. Maka $E[S]=np$, sekalipun bit saling bergantung. Untuk menyimpulkan distribusi binomial, kita memerlukan independensi bersama.
+
+Perkalian berbeda dari penjumlahan. Jika X,Y independen dan integrabel:
+
+```math
+\begin{aligned}
+E[XY]&=\sum_x\sum_yxyP(X=x,Y=y)\\
+&=\left(\sum_xxP(X=x)\right)
+\left(\sum_yyP(Y=y)\right)\\
+&=E[X]E[Y].
+\end{aligned}
+```
+
+Untuk variabel diskret independen integrabel, jumlah absolut produk juga berhingga karena $E[|XY|]=E[|X|]E[|Y|]$.
+
+Kesamaan $E[XY]=E[X]E[Y]$ tidak membuktikan independensi. Ambil X uniform pada −1,0,1 dan Y=$X^2$. Ekspektasi X nol, ekspektasi XY=$E[X^3]=0$. Persamaan produk benar, tetapi Y ditentukan oleh X.
+
+Untuk lebih dari dua variabel, independensi pasangan tidak cukup untuk faktorisasi produk seluruh keluarga. Contoh XOR pada bab sebelumnya membuktikannya melalui indikator ketiga bit bernilai satu.
+
+#### RDI11.10 — Coupon collector dan ekspektasi tak hingga
+
+**Coupon collector** adalah masalah waktu pengumpulan seluruh jenis. Nama historisnya berasal dari pengumpulan kupon; di sini konteksnya netral, yaitu penguji yang ingin melihat semua label dari generator acak.
+
+Ada n label. Setiap pembacaan independen dan seragam pada seluruh label. Berapa rata-rata jumlah pembacaan untuk melihat semuanya sedikitnya sekali?
+
+Bagi proses menjadi n tahap. Setelah melihat i label berbeda, peluang satu pembacaan berikutnya menghasilkan label baru adalah
+
+```math
+p_i=\frac{n-i}{n}.
+```
+
+Waktu sampai mendapatkan label baru pada tahap i mengikuti distribusi geometrik dengan parameter $p_i$. Ekspektasinya $n/(n-i)$, terlepas dari identitas label yang sudah terlihat.
+
+Jumlah waktu total merupakan penjumlahan semua tahap:
+
+```math
+E[T]=\sum_{i=0}^{n-1}\frac{n}{n-i}=nH_n,
+\qquad H_n=\sum_{j=1}^n\frac1j.
+```
+
+Deret harmonik hingga H_n bukan konstanta. Dari perbandingan integral fungsi $1/x$ yang menurun, kita dapat memperoleh $\ln(n+1)\leq H_n\leq1+\ln n$ untuk n positif. Maka rata-rata pengumpulan tumbuh sebanding dengan $n\ln n$ ketika n membesar. Ini berbeda dari n pembacaan tanpa pengembalian, yang selalu mencakup seluruh label.
+
+Jika peluang label tidak seragam tetapi semua positif, masa label yang belum ditemukan bergantung pada identitasnya. Rumus nH_n tidak berlaku langsung. Untuk label dua jenis dengan bobot p,1−p (keduanya positif), pengambilan pertama menentukan jenis yang masih dibutuhkan. Hukum total memberi
+
+```math
+E[T]=1+\frac{p}{1-p}+\frac{1-p}{p}.
+```
+
+Jika satu label memiliki peluang nol, pengumpulan lengkap tidak akan selesai.
+
+##### Hampir pasti selesai dengan ekspektasi tak hingga
+
+Ambil variabel waktu integer T dengan
+
+```math
+P(T=n)=\frac1{n(n+1)},\qquad n=1,2,\ldots.
+```
+
+Jumlah massanya satu karena deret menelescop:
+
+```math
+\sum_{n=1}^N\left(\frac1n-\frac1{n+1}\right)=1-\frac1{N+1}.
+```
+
+Setiap hasil adalah integer berhingga. Namun
+
+```math
+E[T]=\sum_{n=1}^\infty\frac1{n+1}=+\infty.
+```
+
+Tidak ada kontradiksi. Peristiwa $T=\infty$ bermassa nol; kejadian waktu sangat besar tetap cukup berat untuk membuat rata-rata divergen.
+
+Jika tanda positif dan negatif dicampur tanpa integrabilitas, hasil dapat tidak terdefinisi. Sebagai contoh, beri massa $1/(2n(n+1))$ masing-masing pada n dan −n. Jumlah seluruh massa satu. Ekspektasi bagian positif dan negatif keduanya tak hingga. Mengelompokkan pasangan menjadi nol tidak mendefinisikan ekspektasi.
+
+Kita akan menggunakan batas ekor dan varians di Bab 12 untuk membedakan distribusi dengan rata-rata serupa tetapi perilaku kejadian ekstrem berbeda.
+
+#### Latihan berjenjang
+
+**1.** X bernilai 0,2,6 dengan massa 0.2,0.3,0.5. Cari E[X].
+
+**2.** X uniform pada 1,2,3,4. Cari E[X].
+
+**3.** X bernilai 1 atau 5 seragam. Apakah E[X] merupakan nilai yang mungkin?
+
+**4.** Pada 3, hitung E[X²] dan (E[X])².
+
+**5.** X bernilai 2 atau 4 seragam. Bandingkan E[1/X] dan 1/E[X].
+
+**6.** E[X]=3. Cari E[5X−2].
+
+**7.** X Bernoulli p=0.7. Cari E[X].
+
+**8.** X konstan −8. Cari ekspektasi dan E[|X|].
+
+**9.** Distribusi $P(X=n)=2^{-n}$, n≥1. Tulis rumus ekspektasi.
+
+**10.** Jika $E[X^+]=\infty,E[X^-]=2$, apa nilai ekspektasi diperluas?
+
+**11.** Jika keduanya tak hingga, apakah ekspektasi nol?
+
+**12.** Mode A,B berbobot 0.25,0.75 dengan rata-rata respons 2,6. Cari rata-rata campuran.
+
+**13.** Mode A berbobot a dan rata-rata 4, B berbobot 1−a dan rata-rata 10. Jika total 7, cari a.
+
+**14.** Tiga mode setara dengan rata-rata 1,3,8. Cari E[X].
+
+**15.** Sebuah variabel indikator dengan peluang sukses 0.4. Cari ekspektasi setelah kondisi yang menjamin sukses.
+
+**16.** Geometrik dengan p=1/5. Cari E[T].
+
+**17.** Pada 16, cari rata-rata kegagalan F.
+
+**18.** Pada 16, cari peluang T=3.
+
+**19.** Pada 16, cari peluang T>4.
+
+**20.** Pada 16, cari peluang T>7 dengan syarat T>4.
+
+**21.** Jika p=1, cari rata-rata T dan F.
+
+**22.** Jika p=0, mengapa formula waktu tunggu tidak dapat digunakan sebagai distribusi integer positif?
+
+**23.** Geometrik dengan p=1/3. Cari peluang sukses dalam dua upaya pertama.
+
+**24.** Buktikan formula tail-sum untuk variabel integer nonnegatif berhingga.
+
+**25.** E[X]=5,E[Y]=−2. Cari E[3X−Y+4].
+
+**26.** Jika Y=X dan E[X]=3, cari E[X+Y]. Apakah independensi diperlukan?
+
+**27.** Lima indikator memiliki peluang sukses 0.2 masing-masing. Cari ekspektasi jumlah, tanpa asumsi independensi.
+
+**28.** Pada 27, jika indikator selalu identik, apakah distribusi jumlah binomial?
+
+**29.** Permutasi seragam 8 label. Cari ekspektasi titik tetap.
+
+**30.** Dalam permutasi seragam n label, berapa peluang posisi i memuat label j tertentu?
+
+**31.** Jika ada 10 pilihan dengan peluang masing-masing 0.6 memiliki atribut tertentu, berapa ekspektasi jumlah beratribut?
+
+**32.** X,Y independen, ekspektasi 2,−3. Cari E[XY].
+
+**33.** X bit adil, Y=X. Hitung E[XY] dan E[X]E[Y].
+
+**34.** X uniform pada −2,0,2; Y=X². Hitung E[X],E[XY], dan jelaskan ketergantungan.
+
+**35.** Dua bit adil independen X,Y, Z adalah XOR. Hitung E[XYZ].
+
+**36.** Pada 35, bandingkan hasil kali tiga marginal.
+
+**37.** Tiga label seragam independen. Cari ekspektasi pembacaan untuk mengumpulkan semua.
+
+**38.** Empat label seragam. Cari ekspektasi waktu tahap setelah tiga label ditemukan.
+
+**39.** Empat label seragam. Cari total ekspektasi pengumpulan.
+
+**40.** Jika pembacaan tanpa pengembalian dari n label berbeda, berapa waktu kumpul?
+
+**41.** Dua label bobot 0.2 dan 0.8. Cari ekspektasi waktu kumpul.
+
+**42.** Dua label bobot 1 dan 0. Apakah pengumpulan selesai hampir pasti?
+
+**43.** Untuk $P(T=n)=1/[n(n+1)]$, hitung peluang T=2.
+
+**44.** Pada 43, hitung P(T≤5).
+
+**45.** Pada 43, hitung P(T>5).
+
+**46.** Pada 43, apakah ekspektasi berhingga? Jelaskan.
+
+**47.** X mengambil ±n masing-masing bermassa $1/[2n(n+1)]$. Apa masalah menghitung ekspektasi dengan meniadakan pasangan?
+
+**48.** Jika $X_i$ adalah indikator kejadian yang saling lepas, masing-masing bermassa $2^{-i}$ untuk i≥1, cari ekspektasi jumlah.
+
+**49.** Jika variabel $X_i$ nonnegatif dengan E[$X_i$]=$1/i$, apakah ekspektasi jumlah berhingga?
+
+**50.** Jelaskan syarat yang cukup untuk pertukaran penjumlahan terhitung dan ekspektasi variabel bertanda.
+
+#### Kunci latihan
+
+**1.** $0+0.6+3=3.6$.
+
+**2.** 2.5.
+
+**3.** 3, bukan nilai yang mungkin.
+
+**4.** $(1+25)/2=13$ dan 9.
+
+**5.** $(1/2+1/4)/2=3/8$, sedangkan 1/3.
+
+**6.** 13.
+
+**7.** 0.7.
+
+**8.** −8 dan 8.
+
+**9.** $\sum_{n\geq1}n2^{-n}=2$ (tail-sum memberi $\sum_{j\geq0}2^{-j}$).
+
+**10.** $+\infty$.
+
+**11.** Tidak; bentuk $\infty-\infty$ tak terdefinisi.
+
+**12.** $0.25(2)+0.75(6)=5$.
+
+**13.** $4a+10(1-a)=7$, jadi $a=1/2$.
+
+**14.** $(1+3+8)/3=4$.
+
+**15.** 1, asalkan kondisi bermassa positif.
+
+**16.** 5.
+
+**17.** 4.
+
+**18.** $(4/5)^2(1/5)=16/125$.
+
+**19.** $(4/5)^4=256/625$.
+
+**20.** $(4/5)^3=64/125$.
+
+**21.** 1 dan 0.
+
+**22.** Massa untuk setiap k berhingga nol. Tambahkan keadaan waktu tak hingga; T tidak berhenti.
+
+**23.** $1-(2/3)^2=5/9$.
+
+**24.** Untuk setiap hasil T=n, $\sum_{j=0}^{\infty}I_{\{T\gt j\}}=n$. Jumlah suku nonnegatif dapat ditukar dengan ekspektasi, memberi formula.
+
+**25.** $15+2+4=21$.
+
+**26.** 6; linearitas tidak memerlukan independensi.
+
+**27.** 1.
+
+**28.** Tidak, hanya nilai 0 atau 5.
+
+**29.** $8(1/8)=1$.
+
+**30.** 1/n, sebab setiap label memiliki jumlah permutasi sama untuk posisi i.
+
+**31.** 6.
+
+**32.** −6.
+
+**33.** X²=X, maka E[XY]=1/2 tetapi hasil kali ekspektasi 1/4.
+
+**34.** E[X]=0,E[XY]=0, namun Y secara deterministik ditentukan X.
+
+**35.** 0, tidak ada hasil 111.
+
+**36.** 1/8, menunjukkan bahwa independensi pasangan tidak cukup.
+
+**37.** $3(1+1/2+1/3)=11/2$.
+
+**38.** 4 pembacaan.
+
+**39.** $4(1+1/2+1/3+1/4)=25/3$.
+
+**40.** Tepat n.
+
+**41.** $1+0.2/0.8+0.8/0.2=21/4$.
+
+**42.** Tidak, label kedua tidak mungkin terlihat.
+
+**43.** 1/6.
+
+**44.** $1-1/6=5/6$.
+
+**45.** 1/6.
+
+**46.** Tidak; $\sum_{n\geq1}1/(n+1)$ divergen.
+
+**47.** Ekspektasi bagian positif dan bagian negatif masing-masing divergen. Mengelompokkan pasangan melakukan pengaturan deret yang tidak sah.
+
+**48.** $\sum_i2^{-i}=1$.
+
+**49.** Tak hingga; hukum penjumlahan nonnegatif mengubahnya menjadi deret harmonik.
+
+**50.** Cukup jika $\sum_iE[|X_i|]\lt\infty$, sehingga pertukaran terjamin oleh konvergensi absolut dalam jumlah gabungan.
+
+#### Evaluasi mandiri
+
+**E1.** X bernilai −2 dengan massa 1/4, 1 dengan massa 1/2, dan 5 dengan massa 1/4. Cari E[X] dan E[X²].
+
+**E2.** X positif mengambil 1 atau 9 seragam. Uji apakah $E[1/X]=1/E[X]$.
+
+**E3.** Mode A,B,C memiliki bobot 0.2,0.5,0.3 dan rata-rata waktu 2,5,9. Cari E[T].
+
+**E4.** Geometrik p=1/6. Cari peluang sukses pertama pada upaya ketiga, E[T], serta E[F].
+
+**E5.** Buktikan ekspektasi geometrik melalui tail-sum dan jelaskan kasus p=0.
+
+**E6.** Suatu permutasi seragam memiliki 12 label. Hitung ekspektasi banyak label di posisi asal dan jelaskan mengapa tidak memerlukan independensi.
+
+**E7.** X,Y,Z bit adil dengan $Z=X\oplus Y$ dan X,Y independen. Cari E[X+Y+Z] dan E[XYZ].
+
+**E8.** Lima label seragam independen. Cari ekspektasi jumlah pembacaan untuk semua label.
+
+**E9.** Dua label dengan peluang 1/3 dan 2/3. Cari ekspektasi jumlah pembacaan sampai keduanya terlihat.
+
+**E10.** T mempunyai massa $1/[n(n+1)]$ di n≥1. Buktikan normalisasi, selesai hampir pasti dan ekspektasi tak hingga.
+
+#### Pembahasan evaluasi
+
+**E1.** E[X]=−1/2+1/2+5/4=5/4. E[X²]=1+1/2+25/4=31/4.
+
+**E2.** $E[1/X]=(1+1/9)/2=5/9$ sedangkan $E[X]=5$, inversnya 1/5.
+
+**E3.** $0.4+2.5+2.7=5.6$.
+
+**E4.** Massa $P(T=3)=(5/6)^2(1/6)=25/216$. E[T]=6 dan E[F]=5.
+
+**E5.** T adalah jumlah indikator T lebih besar dari j, untuk j≥0. Ekspektasi menjadi $\sum_{j\geq0}(1-p)^j=1/p$ jika p positif. Jika p=0, seluruh tail bernilai 1, T tak hingga dan ekspektasi tak hingga.
+
+**E6.** Indikator label i berada di posisi semula memiliki ekspektasi 1/12. Jumlah 12 indikator berekspektasi 1 melalui linearitas, walaupun indikator dapat berkorelasi.
+
+**E7.** E[X+Y+Z]=3/2. Seluruh bit 1 serentak tidak mungkin, jadi E[XYZ]=0.
+
+**E8.** $5(1+1/2+1/3+1/4+1/5)=137/12$.
+
+**E9.** $1+(1/3)/(2/3)+(2/3)/(1/3)=7/2$.
+
+**E10.** Jumlah massa parsial $1-1/(N+1)$ menuju 1. Tidak ada massa yang tersisa pada waktu tak hingga. Namun E[T] sama dengan deret harmonik mulai dari 1/2, sehingga divergen. Hampir pasti berhenti berbeda dari waktu rata-rata berhingga.
+
+#### Sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 18 §§18.4–18.5, hlm. 751–771, keluarga soal hlm. 772–788. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf). Distribusi waktu tunggu, indikator permutasi, ekspektasi nonlinear dan bersyarat, linearitas tanpa independensi, produk independen dan pengumpulan jenis diderivasi ulang. Syarat integrabilitas dan kasus degenerat dinyatakan eksplisit. Contoh, latihan dan pembahasan adalah asli.
+
+### Bab 12.1 A — Variansi dan batas ekor
+
+#### RDI12.01 — Ketaksamaan Markov, shift dan ketajaman
+
+Pada Bab 11, kita mempelajari nilai harapan. Kini kita ingin mengetahui apa yang bisa disimpulkan dari rata-rata saja.
+
+Misalkan waktu respons X tidak negatif dan memiliki rata-rata 4 satuan. Tanpa mengetahui seluruh distribusinya, dapatkah kita membatasi peluang waktu mencapai 20 satuan?
+
+Ketaksamaan Markov, dinamai dari Andrey Markov, menjawab pertanyaan ini. Untuk X nonnegatif, E[X] berhingga, dan a positif,
+
+```math
+P(X\geq a)\leq \frac{E[X]}a.
+```
+
+**Ekor** distribusi adalah peluang di luar ambang tertentu. Markov memberi batas atas ekor, bukan nilai peluang eksak.
+
+Untuk pembuktian, gunakan indikator. Pada setiap hasil,
+
+```math
+X\geq aI_{\{X\geq a\}}.
+```
+
+Jika X mencapai a, ruas kanan a; jika tidak, ruas kanan nol dan X nonnegatif. Ambil ekspektasi kedua ruas. Maka $E[X]\geq aP(X\geq a)$, lalu bagi dengan a.
+
+Pada contoh, peluang mencapai 20 paling banyak 4/20=0.2. Mungkin jauh lebih kecil. Misalnya X selalu bernilai 4: peluangnya nol.
+
+Batas ini **tajam** apabila dapat dicapai oleh suatu distribusi dengan syarat sama. Untuk $0\leq\mu\leq a$, ambil X=a dengan peluang $\mu/a$ dan X=0 dengan peluang $1-\mu/a$. Ekspektasi $\mu$ dan peluang ekor tepat $\mu/a$.
+
+Jika $\mu\gt a$, batas alami 1 lebih baik daripada rasio yang melampaui 1. Untuk $c\gt0$ dan $E[X]>0$, mengambil ambang $a=cE[X]$ menghasilkan $P(X\geq cE[X])\leq1/c$. Jika E[X]=0, X=0 hampir pasti dan kejadian $X\geq cE[X]$ mempunyai peluang 1. Jadi bentuk ambang kelipatan mean tidak boleh digunakan untuk mean nol.
+
+Jika X tidak nonnegatif tetapi $X\geq L$ untuk konstanta L, gunakan **shift** (pergeseran) $Y=X-L\geq0$:
+
+```math
+P(X\geq a)\leq\frac{E[X]-L}{a-L},
+\quad a\gt L.
+```
+
+Untuk batas bawah, jika $X\leq U$, gunakan U−X yang nonnegatif. Maka bagi $b\lt U$, $P(X\leq b)\leq(U-E[X])/(U-b)$. Kedua rumus hanya memberi batas; gunakan juga batas 1 jika rasio lebih besar.
+
+#### RDI12.02 — Simpangan baku, Chebyshev dan Cantelli
+
+Rata-rata tidak menggambarkan seberapa jauh nilai hasil menyebar. Ambil dua sistem: X selalu 5, Y bernilai 0 atau 10 dengan massa sama. Keduanya memiliki mean 5, tetapi penyebaran berbeda.
+
+Definisikan mean $\mu=E[X]$, **variansi** (*variance*) sebagai
+
+```math
+\operatorname{Var}(X)=E[(X-\mu)^2],
+```
+
+dengan asumsi momen kedua berhingga. Variansi merupakan rata-rata kuadrat selisih dari mean. Istilah variansi berasal dari Latin *varius*, beragam.
+
+**Simpangan baku**, disingkat $\sigma$, adalah akar kuadrat variansi. Satuannya sama dengan satuan X; variansi memiliki satuan kuadrat.
+
+Pada X konstan, variansi nol. Pada Y di atas, kedua simpangan adalah −5 dan 5; kuadratnya masing-masing 25. Maka variansi Y adalah 25 dan simpangan bakunya 5.
+
+Ketaksamaan Chebyshev (Pafnuty Chebyshev) mengikuti Markov yang diterapkan pada $(X-\mu)^2$. Untuk t positif,
+
+```math
+P(\lvert X-\mu\rvert\geq t)\leq
+\frac{\sigma^2}{t^2}.
+```
+
+Alasannya, kejadian nilai absolut mencapai t sama dengan kejadian kuadrat mencapai $t^2$; kuadrat nonnegatif.
+
+Jika $\sigma\gt0$, maka peluang berada setidaknya k simpangan baku dari mean paling banyak $1/k^2$. Khusus k=3, peluang di luar jarak ketat kurang dari tiga simpangan baku paling banyak 1/9. Jangan menyatakan hasil ini sebagai aturan pasti 95 persen atau 99 persen; distribusi tidak harus normal.
+
+Untuk $\sigma=0$, X=μ hampir pasti. Pada ambang t positif, peluang ekor nol. Bentuk ambang kσ menjadi nol sehingga harus diperiksa terpisah.
+
+**Cantelli** (Francesco Cantelli) adalah batas satu sisi. Misalkan W=X−μ dengan mean nol dan variansi $\sigma^2$. Untuk t positif dan s nonnegatif, pada kejadian $W\geq t$ berlaku $(W+s)^2\geq(t+s)^2$.
+
+```math
+P(W\geq t)\leq \frac{\sigma^2+s^2}{(t+s)^2}.
+```
+
+Pilih $s=\sigma^2/t$. Substitusi memberi
+
+```math
+P(W\geq t)\leq\frac{\sigma^2}{\sigma^2+t^2}.
+```
+
+Rumus juga sah saat $\sigma=0$. Untuk sisi bawah, terapkan pada −W. Batas satu sisi ini lebih tajam dari Chebyshev pada satu ekor bila variansi positif.
+
+Contoh mean 10, simpangan baku 2, ambang atas 14. Chebyshev memberi 4/16=1/4, Cantelli 4/20=1/5.
+
+Ketajaman Cantelli untuk $\sigma\gt0$ dapat dilihat dari W bernilai t dengan peluang $\sigma^2/(\sigma^2+t^2)$ dan bernilai $-\sigma^2/t$ pada sisa peluang. Periksa mean nol dan momen kedua $\sigma^2$ menggunakan dua massa. Batas Chebyshev dua sisi mencapai kesetaraan jika $t\geq\sigma$ melalui massa $\sigma^2/(2t^2)$ masing-masing pada ±t dan sisa massa pada 0.
+
+#### RDI12.03 — Variansi, kovariansi dan korelasi
+
+Perluas kuadrat definisi. Karena E[X]=μ,
+
+```math
+\begin{aligned}
+\operatorname{Var}(X)
+&=E[X^2-2\mu X+\mu^2]\\
+&=E[X^2]-2\mu^2+\mu^2\\
+&=E[X^2]-\mu^2.
+\end{aligned}
+```
+
+Rumus memerlukan momen kedua berhingga. Jangan mengurangkan dua nilai tak hingga.
+
+Jika Y=aX+b, mean berubah menjadi aμ+b. Maka simpangan dari mean barunya adalah a(X−μ), sehingga $\operatorname{Var}(Y)=a^2\operatorname{Var}(X)$. Penambahan konstanta tidak mengubah variansi.
+
+Rata-rata simpangan absolut juga tidak melampaui simpangan baku. Dari Cauchy–Schwarz dengan variabel bernilai tetap 1,
+
+```math
+E[\lvert X-\mu\rvert]\leq \sqrt{E[(X-\mu)^2]}=\sigma.
+```
+
+Kita ingin mengukur apakah dua variabel cenderung menyimpang ke arah yang sama. **Kovariansi** menggabungkan awalan *co-* (bersama) dan variansi.
+
+```math
+\operatorname{Cov}(X,Y)=E[(X-E[X])(Y-E[Y])].
+```
+
+Bila kedua momen kedua berhingga, Cauchy–Schwarz menjamin ekspektasi produk absolut berhingga. Perluasan memberi $\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]$.
+
+Dari kuadrat jumlah simpangan:
+
+```math
+\operatorname{Var}(X+Y)=\operatorname{Var}(X)+
+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y).
+```
+
+Secara umum, untuk jumlah hingga:
+
+```math
+\operatorname{Var}\left(\sum_i a_iX_i\right)
+=\sum_i a_i^2\operatorname{Var}(X_i)
++2\sum_{i\lt j}a_ia_j\operatorname{Cov}(X_i,X_j).
+```
+
+Independensi pasangan menyiratkan kovariansi nol tiap pasangan. Ini cukup agar variansi jumlah adalah jumlah variansi; independensi bersama tidak diperlukan untuk formula tersebut.
+
+Kovariansi nol tidak membuktikan independensi. X uniform pada −1,0,1 dan Y=X² adalah contoh. E[X]=E[XY]=0, sehingga kovariansi nol. Namun dari X kita mengetahui Y dengan pasti.
+
+**Korelasi** Pearson, dinamai dari Karl Pearson, menormalisasi kovariansi:
+
+```math
+\rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y},
+```
+
+bila kedua simpangan baku positif. Cauchy–Schwarz memberi $\lvert\rho_{X,Y}\rvert\leq1$. Kesetaraan absolut terjadi ketika dua variabel yang sudah dipusatkan merupakan kelipatan nonnol satu sama lain hampir pasti. Jika satu variabel konstan, korelasi tidak terdefinisi, bukan wajib nol.
+
+Korelasi statistik tidak membuktikan sebab. Dua besaran dapat berkorelasi karena faktor bersama, seleksi atau hubungan struktural.
+
+#### RDI12.04 — Variansi Bernoulli, binomial dan geometrik
+
+Untuk Bernoulli p, X hanya 0 atau 1. Karena $X^2=X$, kita memperoleh
+
+```math
+E[X^2]=p,\qquad\operatorname{Var}(X)=p-p^2=p(1-p).
+```
+
+Nilai ini maksimal 1/4 pada p=1/2; lihat identitas $p(1-p)=1/4-(p-1/2)^2$. Nilai nol pada kedua ujung parameter.
+
+Jika S adalah jumlah n Bernoulli independen dengan p sama, variansi jumlah adalah
+
+```math
+\operatorname{Var}(S)=np(1-p).
+```
+
+Ini juga benar bila bit hanya independen pasangan dengan p sama, meskipun distribusinya belum tentu binomial.
+
+Untuk geometrik T yang menghitung percobaan sampai sukses, tuliskan q=1−p. Kita sudah membuktikan $E[T]=1/p$. Untuk kuadrat, gunakan identitas jumlah bilangan ganjil:
+
+```math
+n^2=\sum_{j=0}^{n-1}(2j+1).
+```
+
+Maka
+
+```math
+E[T^2]=\sum_{j=0}^{\infty}(2j+1)P(T\gt j)
+=\sum_{j=0}^{\infty}(2j+1)q^j.
+```
+
+Untuk $0\leq q\lt1$, deret geometri dan turunannya memberikan $\sum_jjq^j=q/(1-q)^2$. Karena itu
+
+```math
+E[T^2]=\frac{2q}{p^2}+\frac1p=\frac{2-p}{p^2}.
+```
+
+Kurangi kuadrat mean:
+
+```math
+\operatorname{Var}(T)=\frac{1-p}{p^2}.
+```
+
+Jika p=1, T konstan dan variansi nol. Jika p=0, waktu tunggu tidak bernilai real berhingga hampir pasti; rumus variansi berhingga tidak berlaku.
+
+Variabel kegagalan F=T−1 mempunyai variansi yang sama karena pergeseran konstanta tidak mengubah variansi.
+
+##### Contoh aplikasi
+
+Sepuluh sensor independen masing-masing aktif dengan peluang 0.2. Jumlah yang aktif S memiliki mean 2 dan variansi 1.6. Chebyshev memberi $P(\lvert S-2\rvert\geq2)\leq1.6/4=0.4$.
+
+Ini batas distribusi, tidak perlu menghitung semua massa binomial. Jika sensor saling bergantung, variansi 1.6 harus ditinjau ulang menggunakan kovariansi.
+
+#### Latihan berjenjang
+
+**1.** X nonnegatif dengan E[X]=3. Batas Markov untuk X≥12?
+
+**2.** Pada 1, cari batas X≥1 setelah memotong di 1.
+
+**3.** X≥−4 dengan mean 2. Batas X≥8?
+
+**4.** X≤10 dengan mean 7. Batas X≤1?
+
+**5.** X nonnegatif dengan mean nol. Cari P(X≥0) dan P(X≥1).
+
+**6.** Buat distribusi dengan mean 2 dan P(X≥10)=1/5.
+
+**7.** Apakah Markov menjamin bahwa P(X≥10) sama dengan mean dibagi 10?
+
+**8.** X bernilai −1 dan 3 secara seragam. Cari mean.
+
+**9.** Pada 8, cari variansi dan simpangan baku.
+
+**10.** Jika variansi X=9, cari simpangan baku.
+
+**11.** Mean 20, variansi 16. Batas Chebyshev untuk penyimpangan setidaknya 8.
+
+**12.** Pada 11, batas satu sisi Cantelli untuk X≥28.
+
+**13.** Pada 11, batas Cantelli untuk X≤12.
+
+**14.** Mean 0, variansi 4. Batas Chebyshev untuk $\lvert X\rvert\geq6$.
+
+**15.** Pada 14, batas Cantelli ekor atas.
+
+**16.** Variansi nol. Peluang penyimpangan setidaknya 0.1?
+
+**17.** Buat distribusi mean nol yang mencapai Chebyshev t=2, variansi 1.
+
+**18.** Buat distribusi mean nol yang mencapai Cantelli t=2, variansi 1.
+
+**19.** X uniform pada 1,2,3. Cari mean dan E[X²].
+
+**20.** Pada 19, cari variansi.
+
+**21.** Variansi X=4. Cari variansi 3X+8.
+
+**22.** Variansi X=4. Cari simpangan baku −2X.
+
+**23.** E[X²]=17,E[X]=3. Cari variansi.
+
+**24.** Variansi X=1,Y=4, kovariansi 1. Cari variansi X+Y.
+
+**25.** Pada 24, cari variansi X−Y.
+
+**26.** Pada 24, cari korelasi.
+
+**27.** X,Y independen, variansi 3 dan 7. Cari variansi X+Y.
+
+**28.** Jika Y=−X dan variansi X=5, cari kovariansi.
+
+**29.** Pada 28, cari variansi X+Y.
+
+**30.** Jika Y konstan, apakah korelasi Pearson X,Y terdefinisi?
+
+**31.** X uniform pada −1,0,1 dan Y=X². Hitung kovariansi.
+
+**32.** Pada 31, apakah kovariansi nol membuktikan independensi?
+
+**33.** Dua variabel memiliki simpangan baku 3 dan 4. Apakah kovariansi 15 mungkin?
+
+**34.** Jika korelasi dua variabel sama −1, apa hubungan pusatnya?
+
+**35.** Variansi X=9. Batas atas mean simpangan absolut?
+
+**36.** Bernoulli p=0.2. Cari variansi.
+
+**37.** Bernoulli p=0.5. Cari variansi.
+
+**38.** Binomial n=20,p=0.1. Cari mean dan variansi.
+
+**39.** Binomial n=6,p=1/2. Cari variansi.
+
+**40.** Tiga bit adil selalu sama. Cari variansi jumlah.
+
+**41.** Bandingkan 40 dengan jumlah tiga bit adil independen.
+
+**42.** Tiga bit adil independen pasangan (X,Y,XOR). Cari variansi jumlah.
+
+**43.** Apakah jumlah pada 42 binomial?
+
+**44.** Geometrik p=1/4. Cari mean dan variansi T.
+
+**45.** Pada 44, cari variansi kegagalan F.
+
+**46.** Geometrik p=1/2. Cari E[T²].
+
+**47.** Geometrik p=1. Cari variansi.
+
+**48.** Jika p=0, mengapa rumus variansi geometrik tidak berlaku?
+
+**49.** Binomial n=10,p=0.5. Batas Chebyshev penyimpangan setidaknya 5.
+
+**50.** Pada 49, bandingkan dengan peluang eksak dua ujung.
+
+#### Kunci latihan
+
+**1.** 1/4.
+
+**2.** Minimum 1 dan 3 adalah 1.
+
+**3.** Gunakan X+4; batas 6/12=1/2.
+
+**4.** Gunakan 10−X; batas 3/9=1/3.
+
+**5.** 1 dan 0.
+
+**6.** Massa 1/5 pada 10, 4/5 pada 0.
+
+**7.** Tidak, ia batas atas; X konstan 2 memberi peluang nol.
+
+**8.** 1.
+
+**9.** Variansi 4; simpangan baku 2.
+
+**10.** 3.
+
+**11.** 16/64=1/4.
+
+**12.** 16/(16+64)=1/5.
+
+**13.** 1/5.
+
+**14.** 4/36=1/9.
+
+**15.** 4/(4+36)=1/10.
+
+**16.** Nol, karena X konstan hampir pasti.
+
+**17.** Massa 1/8 tiap ±2, 3/4 pada 0; mean nol, momen kedua 1, ekor 1/4.
+
+**18.** Massa 1/5 pada 2 dan 4/5 pada −1/2. Mean $2/5-2/5=0$, momen kedua $4/5+1/5=1$.
+
+**19.** Mean 2; momen kedua 14/3.
+
+**20.** $14/3-4=2/3$.
+
+**21.** 36.
+
+**22.** 4.
+
+**23.** 8.
+
+**24.** $1+4+2=7$.
+
+**25.** $1+4-2=3$.
+
+**26.** $1/(1\cdot2)=1/2$.
+
+**27.** 10.
+
+**28.** −5.
+
+**29.** Nol.
+
+**30.** Tidak, penyebut simpangan baku nol.
+
+**31.** E[X]=0,E[XY]=E[X³]=0; kovariansi nol.
+
+**32.** Tidak; Y=X² adalah fungsi X.
+
+**33.** Tidak; nilai absolut paling banyak 12.
+
+**34.** Y−E[Y] adalah kelipatan negatif dari X−E[X] hampir pasti.
+
+**35.** 3.
+
+**36.** 0.16.
+
+**37.** 1/4.
+
+**38.** Mean 2; variansi 1.8.
+
+**39.** 1.5.
+
+**40.** Jumlah 3X, variansi 9/4.
+
+**41.** Variansi 3/4 untuk independen.
+
+**42.** 3/4 karena kovariansi pasangan nol.
+
+**43.** Tidak. Jumlah hanya 0 atau 2, bukan dukungan lengkap binomial.
+
+**44.** Mean 4; variansi $(3/4)/(1/16)=12$.
+
+**45.** 12.
+
+**46.** $(2-1/2)/(1/4)=6$.
+
+**47.** Nol.
+
+**48.** Waktu tunggu tidak berhingga dengan peluang satu; momen kedua berhingga tidak tersedia.
+
+**49.** Mean 5, variansi 2.5; batas 2.5/25=0.1.
+
+**50.** Hanya 0 dan 10, massa $2/1024=1/512$, jauh di bawah batas.
+
+#### Evaluasi mandiri
+
+**E1.** Waktu respons X≥2 dengan mean 8. Batas X≥20?
+
+**E2.** Buktikan ketaksamaan Markov dan berikan contoh kesetaraan untuk mean 3, ambang 9.
+
+**E3.** X uniform pada −3,0,3. Cari mean, variansi, simpangan baku.
+
+**E4.** Variansi X=25, mean 10. Berikan batas Chebyshev untuk jarak setidaknya 10, dan Cantelli untuk ekor X≥20.
+
+**E5.** Variansi X=4,Y=9, kovariansi −2. Cari variansi 2X−Y dan korelasi.
+
+**E6.** Tunjukkan bahwa kovariansi nol dari dua variabel tidak menyiratkan independensi dengan contoh konkret.
+
+**E7.** Sepuluh Bernoulli independen p=0.3. Cari mean dan variansi jumlah.
+
+**E8.** Geometrik p=1/5. Hitung E[T²], E[T], variansi T dan variansi T−1.
+
+**E9.** Buktikan $\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X)$.
+
+**E10.** Tiga bit adil independen pasangan tetapi XOR terkait. Jelaskan mengapa mean dan variansi jumlah sama dengan binomial walaupun distribusinya berbeda.
+
+#### Pembahasan evaluasi
+
+**E1.** Terapkan Markov pada X−2; batas $(8-2)/(20-2)=1/3$.
+
+**E2.** Untuk X nonnegatif, $X\geq aI_{\{X\geq a\}}$; ambil ekspektasi dan bagi a. Massa 1/3 pada 9 dan 2/3 pada 0 memberi mean 3 dan ekor tepat 1/3.
+
+**E3.** Mean nol, variansi $(9+0+9)/3=6$, simpangan baku $\sqrt6$.
+
+**E4.** Chebyshev $25/100=1/4$; Cantelli $25/125=1/5$.
+
+**E5.** Variansi $4(4)+9-4(-2)=33$; korelasi $-2/(2\cdot3)=-1/3$.
+
+**E6.** X seragam pada −1,0,1; Y=X². E[X]=0,E[XY]=0, jadi kovariansi nol. Namun $P(Y=0\mid X=0)$=1 sedangkan marginal 1/3.
+
+**E7.** Mean 3; variansi 2.1.
+
+**E8.** E[T²]=$(2-1/5)/(1/25)=45$, mean 5, variansi 20; pergeseran tidak mengubahnya.
+
+**E9.** Mean aX+b adalah aμ+b. Simpangannya a(X−μ), dan kuadratnya $a^2(X-\mu)^2$. Ekspektasi memberi hasil.
+
+**E10.** Linearitas memberi mean 3/2. Kovariansi pasangan nol memberi variansi 3/4, seperti binomial n=3,p=1/2. Akan tetapi XOR memaksa jumlah genap, sehingga distribusi tidak sama.
+
+#### Sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 19 §§19.1–19.4, hlm. 789–803, soal terkait hlm. 818–837, khususnya batas satu sisi pada soal sekitar hlm. 824. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf). Koreksi syarat mean positif pada bentuk Markov dengan ambang kelipatan mean (hlm. 790) dicatat. Variansi geometrik, ketajaman batas, dan hubungan covariance/independensi dibuktikan dengan contoh asli.
+
+### Bab 12.1 B — Sampling, keyakinan dan konsentrasi
+
+#### RDI12.05 — Estimator sampling dan ukuran sampel
+
+Sebagai contoh, suatu proses menghasilkan komponen dengan atribut biner yang tidak diketahui peluangnya. Kita menarik n hasil independen dan mengamati $X_1,\ldots,X_n$, dengan masing-masing $X_i=1$ jika atribut ada.
+
+**Estimator** adalah fungsi data yang digunakan untuk menaksir parameter. Istilah ini terkait Latin *aestimare*, menilai. Nilai estimator sendiri bergantung pada sampel, sehingga merupakan variabel acak.
+
+Untuk parameter tetap p, estimator **rerata sampel** adalah
+
+```math
+\widehat p=\frac1n\sum_{i=1}^nX_i.
+```
+
+Dengan linearitas, $E[\widehat p]=p$. Estimator disebut **tak bias** jika ekspektasinya sama dengan parameter yang hendak ditaksir. Tak bias tidak berarti hasilnya selalu dekat.
+
+Karena independensi pasangan cukup untuk penjumlahan variansi,
+
+```math
+\operatorname{Var}(\widehat p)=\frac{p(1-p)}n
+\leq\frac1{4n}.
+```
+
+Untuk variabel real identik mean dan variansi $\sigma^2$ serta independen pasangan, estimator mean sampel analog memiliki variansi $\sigma^2/n$. Kita tidak memerlukan distribusi normal.
+
+Chebyshev memberikan
+
+```math
+P(\lvert\widehat p-p\rvert\geq\varepsilon)
+\leq\frac1{4n\varepsilon^2}.
+```
+
+Jika kita ingin batas peluang gagal paling banyak δ, pilih integer
+
+```math
+n\geq\left\lceil\frac1{4\delta\varepsilon^2}\right\rceil.
+```
+
+Syarat $0\lt\varepsilon$ dan $0\lt\delta\lt1$ diperlukan. Contoh, galat 0.05 dan peluang gagal paling banyak 0.1:
+
+```math
+n\geq\frac1{4(0.1)(0.05)^2}=1000.
+```
+
+Angka ini cukup berdasarkan Chebyshev konservatif, bukan ukuran sampel minimum praktis. Jika distribusi atau parameter diketahui lebih rinci, batas lain dapat lebih tajam.
+
+Pada populasi hingga N dengan M tanda 1, sampling tanpa pengembalian menyebabkan ketergantungan. Rerata tetap tak bias dengan p=M/N. Untuk dua posisi sampel berbeda, peluang keduanya 1 adalah $M(M-1)/(N(N-1))$ jika N>1. Kurangi $p^2$ sehingga
+
+```math
+\operatorname{Cov}(X_i,X_j)=-\frac{p(1-p)}{N-1}.
+```
+
+Jadi untuk $1\leq n\leq N$, N>1,
+
+```math
+\operatorname{Var}(\widehat p)=
+\frac{p(1-p)}n\frac{N-n}{N-1}.
+```
+
+Faktor $\frac{N-n}{N-1}$ adalah koreksi populasi hingga. Ketika seluruh populasi diambil, variansi nol. Ketika n=1, faktor satu. N=1 ditangani langsung sebagai populasi konstan.
+
+#### RDI12.06 — Confidence dan posterior: batas interpretasi
+
+**Confidence** (tingkat keyakinan dalam prosedur statistik frekuentis) berkaitan dengan cakupan jika metode diulang. Kata confidence berakar dari Latin *confidere*, mempercayai.
+
+Misalkan dari n sampel independen Bernoulli, kita melaporkan interval
+
+```math
+C(\widehat p)=[\widehat p-\varepsilon,\widehat p+\varepsilon]
+\cap[0,1].
+```
+
+Parameter p tetap tetapi intervalnya acak. Jika n memenuhi batas sebelumnya, dengan peluang sekurang-kurangnya $1-\delta$ interval tersebut mencakup p:
+
+```math
+P_p(p\in C(\widehat p))\geq1-\delta.
+```
+
+Subskrip p menunjukkan distribusi data ketika parameter p tetap. Kita tidak boleh mengubah "sekurang-kurangnya 95 persen cakupan" menjadi "tepat 95 persen".
+
+Contoh, pilih n=2000, ε=0.05. Chebyshev memberi peluang gagal paling banyak 0.05, sehingga cakupan sekurang-kurangnya 95 persen. Jika pengamatan memberikan $\widehat p=0.4$, interval teramati adalah [0.35,0.45].
+
+Setelah interval teramati, pernyataan frekuentis tidak memberikan probabilitas 95 persen kepada p yang tetap. Interval tertentu memang mencakup p atau tidak. Yang memiliki jaminan probabilitas adalah prosedur sebelum data diamati.
+
+Dalam pendekatan Bayesian, p sendiri dapat dimodelkan sebagai variabel acak dengan prior. Sebagai contoh sederhana, p hanya mungkin 1/4 atau 3/4, prior masing-masing 1/2. Setelah satu sukses, likelihood adalah 1/4 dan 3/4, sehingga posterior untuk p=3/4 adalah 3/4.
+
+Posterior tersebut adalah pernyataan bersyarat pada model prior dan likelihood. Mengganti prior dapat mengganti jawabannya. Sebuah interval kredibel Bayesian dan interval confidence frekuentis menjawab pertanyaan berbeda walaupun terkadang ujung intervalnya sama.
+
+Batas yang terbukti hanya mencakup variasi sampling yang dimodelkan. Jika pengambilan data tidak representatif, pengukuran bias, atau hasil berkorelasi, menambah n saja tidak memperbaiki semua kesalahan.
+
+#### RDI12.07 — Chernoff dan kejadian independen nol
+
+Batas Chebyshev menurun secara kuadrat terhadap ambang simpangan. Jika kita mengetahui independensi lebih kuat dan batas nilai tiap variabel, kita dapat memperoleh batas eksponensial.
+
+Ketaksamaan **Chernoff**, dinamai dari Herman Chernoff, berikut berlaku untuk variabel independen bersama $X_1,\ldots,X_n$ dengan $0\leq X_i\leq1$. Tetapkan $S=\sum_iX_i$ dan $\mu=E[S]$.
+
+Untuk $c\gt1$,
+
+```math
+P(S\geq c\mu)\leq
+\exp[-\mu(c\ln c-c+1)].
+```
+
+Buktikan dengan transformasi eksponensial. Fungsi $c^x$ konveks untuk c positif; pada interval [0,1], grafiknya berada di bawah tali busur yang menghubungkan nilai pada 0 dan 1. Maka
+
+```math
+c^x\leq1+(c-1)x,\qquad 0\leq x\leq1.
+```
+
+Ambil ekspektasi dan gunakan $1+u\leq e^u$:
+
+```math
+E[c^{X_i}]\leq 1+(c-1)E[X_i]\leq
+\exp((c-1)E[X_i]).
+```
+
+Karena variabel independen bersama, ekspektasi produk terfaktorisasi:
+
+```math
+E[c^S]=\prod_i E[c^{X_i}]\leq e^{(c-1)\mu}.
+```
+
+Untuk c>1, kejadian $S\geq c\mu$ menyiratkan $c^S\geq c^{c\mu}$. Markov memberikan
+
+```math
+P(S\geq c\mu)\leq
+\frac{e^{(c-1)\mu}}{c^{c\mu}}
+=e^{-\mu(c\ln c-c+1)}.
+```
+
+Untuk $0\lt c\lt1$, fungsi $c^x$ menurun. Kejadian $S\leq c\mu$ menyiratkan $c^S\geq c^{c\mu}$. Pembuktian lain sama; kita mendapat bentuk batas yang sama untuk ekor bawah.
+
+Fungsi $g(c)=c\ln c-c+1$ bernilai nol di c=1, positif untuk c positif lain karena turun sampai 1 lalu naik. Jika μ=0, S=0 hampir pasti; bentuk batas eksponensial hanya menyatakan peluang paling banyak satu. Kasus ambang nol c=0 ditangani dengan limit atau argumen langsung.
+
+##### Kejadian tidak muncul sama sekali
+
+Misalkan $X_i$ indikator independen bersama, peluang masing-masing p_i. Peluang tidak ada satu pun muncul adalah
+
+```math
+P(S=0)=\prod_i(1-p_i)\leq
+\exp\left(-\sum_i p_i\right)=e^{-\mu}.
+```
+
+Ini sering disebut intuisi "semakin banyak kesempatan, semakin mungkin setidaknya satu kejadian muncul"; tetapi independensi penting. Jika semua indikator identik dengan peluang 0.01, peluang nol tetap 0.99 betapapun banyak indikator, meskipun μ tumbuh.
+
+Contoh S adalah jumlah 100 indikator independen masing-masing bermassa sukses 0.1. μ=10, variansi 9. Pertanyaan: peluang S≥20.
+
+- Markov memberi 1/2.
+- Chebyshev memberi 9/100=0.09.
+- Chernoff memberi $e^{-10(2\ln 2-1)}$, sekitar 0.0210.
+- Nilai eksak jika S binomial dapat diperoleh dari penjumlahan massa untuk k≥20.
+
+Mereka adalah batas atas, bukan tiga perkiraan peluang eksak yang harus sama. Chernoff di sini paling kuat karena memakai independensi bersama serta batas [0,1]. Pada model lain, salah satu asumsi tersebut mungkin tidak berlaku.
+
+#### RDI12.08 — Ekor berat, ekspektasi tak hingga dan pengulangan
+
+Distribusi dengan peluang yang menurun lambat terhadap nilai besar disebut memiliki **ekor berat** dalam pengertian umum. Ada berbagai definisi formal istilah ini; pada bab ini kita fokus pada akibat terhadap momen.
+
+Ambil variabel integer N≥1 dengan massa $p_n=C/n^3$ dengan $C=(\sum_{n\geq1}1/n^3)^{-1}$. Deret penyebut konvergen, sehingga C positif dan normalisasi benar.
+
+Ekspektasi N adalah $C\sum_n1/n^2$, berhingga. Tetapi momen kedua $C\sum_n1/n$ tak hingga. Variansi juga tak hingga: untuk n≥2μ, $(n-\mu)^2\geq n^2/4$, sehingga deret ekor kuadrat tetap divergen.
+
+Konsekuensinya Chebyshev dengan simpangan baku berhingga tidak dapat dipakai. Markov masih dapat digunakan pada N karena mean berhingga. Klaim "semua proses acak dengan rata-rata berhingga memiliki simpangan baku berhingga" salah.
+
+##### Menunggu rekor baru
+
+Bayangkan kita mengambil nilai integer positif independen dengan distribusi
+
+```math
+P(X=n)=\frac1{n(n+1)}.
+```
+
+Setelah membaca nilai awal X, kita terus mengambil pembacaan baru sampai mendapatkan nilai yang lebih besar dari X. Definisikan T sebagai jumlah percobaan tambahan termasuk percobaan sukses.
+
+Bila X=n, setiap percobaan tambahan mempunyai peluang sukses $P(X'>n)=1/(n+1)$, dari deret teleskop. Maka $E[T\mid X=n]=n+1$ dan T berhingga hampir pasti bersyarat pada setiap n.
+
+Namun ekspektasi tanpa syarat:
+
+```math
+E[T]=\sum_{n\geq1}\frac{n+1}{n(n+1)}
+=\sum_{n\geq1}\frac1n=+\infty.
+```
+
+Proses berhenti hampir pasti: kumpulan keadaan awal n masing-masing mempunyai peluang berhenti 1; jumlah tertimbang peluang tersebut satu. Akan tetapi, rata-rata tidak berhingga.
+
+Jika distribusi awal mempunyai nilai maksimum yang dapat muncul dengan massa positif, lalu kita menuntut ketat lebih besar, proses dapat gagal berhenti dengan peluang positif. Jadi klaim tentang rekor baru tidak berlaku untuk setiap distribusi tanpa syarat.
+
+##### Pengulangan kejadian
+
+Jika kejadian independen $A_i$ memiliki peluang masing-masing $p_i$, peluang tidak ada kejadian pada blok i=m sampai n paling banyak $e^{-\sum_{i=m}^np_i}$. Apabila $\sum_i p_i$ divergen, untuk setiap m peluang tidak ada kejadian lagi setelah m adalah nol. Gabungan terhitung dari kejadian nol tetap nol; akibatnya kejadian muncul tak hingga sering hampir pasti.
+
+Sebaliknya, jika $\sum_iP(A_i)$ konvergen, union bound memberi peluang setidaknya satu kejadian setelah m paling banyak ekor deret yang menuju nol. Maka kejadian muncul hanya hingga banyak kali hampir pasti, tanpa perlu independensi.
+
+Inilah bentuk diskret lemma Borel–Cantelli pertama dan kedua (Émile Borel dan Francesco Paolo Cantelli), dengan independensi sebagai kondisi cukup untuk bagian kedua. Ia membedakan "banyak kesempatan" dari "kejadian pasti pada waktu berhingga tertentu".
+
+#### Latihan berjenjang
+
+**1.** n=100 Bernoulli independen dengan p=0.3. Cari ekspektasi dan variansi rerata sampel.
+
+**2.** Pada 1, batas Chebyshev untuk galat ≥0.1.
+
+**3.** Jika p tidak diketahui, n=100, batas galat ≥0.1 dengan p(1−p)≤1/4?
+
+**4.** Pilih n cukup untuk ε=0.1 dan δ=0.05.
+
+**5.** Pilih n cukup untuk ε=0.02, δ=0.1.
+
+**6.** Jika ε dibagi dua, dengan δ tetap, berapa faktor perubahan ukuran sampel sebelum pembulatan?
+
+**7.** Sampel 50 bacaan independen, variansi individual 4. Cari variansi rerata.
+
+**8.** Pada 7, simpangan baku rerata?
+
+**9.** Apakah estimator tak bias selalu menghasilkan parameter tepat?
+
+**10.** Sepuluh pengamatan semuanya merupakan salinan bit yang sama, marginal p=0.5. Cari variansi rerata.
+
+**11.** Populasi 10, p=0.4, sampel tanpa pengembalian n=5. Cari variansi rerata.
+
+**12.** Pada 11, cari kovariansi dua hasil berbeda.
+
+**13.** Jika sampel mengambil seluruh populasi, cari variansi.
+
+**14.** Satu objek diambil dari populasi, p=0.7. Berapa variansi estimator?
+
+**15.** Jelaskan mengapa memperbesar sampel dari satu sumber yang bias tidak menghilangkan bias.
+
+**16.** n=2500, ε=0.1. Cari batas peluang gagal Chebyshev konservatif.
+
+**17.** Pada 16, beri tingkat cakupan minimum.
+
+**18.** Jika sampel memberi $\widehat p=0.04$ dan ε=0.1, tulis interval terpotong.
+
+**19.** Apakah cakupan minimum 95 persen membuktikan cakupan tepat 95 persen?
+
+**20.** Mengapa parameter tetap tidak menerima probabilitas posterior tanpa model tambahan?
+
+**21.** Dua hipotesis p=0.2 atau 0.8 prior sama. Satu sukses. Cari posterior p=0.8.
+
+**22.** Pada 21, jika prior p=0.8 adalah 1/3, cari posterior setelah satu sukses.
+
+**23.** Bedakan interval confidence dengan posterior.
+
+**24.** Jika μ=10, c=2, tulis batas Chernoff eksak.
+
+**25.** Pada 24, tulis batas Markov untuk S≥20.
+
+**26.** Jika variansi S=6 pada 24, cari Chebyshev.
+
+**27.** Jika μ=8,c=1.5, tulis batas Chernoff.
+
+**28.** Jika μ=8,c=0.5, ambang bawah berapa?
+
+**29.** Pada 28, tulis batas Chernoff ekor bawah.
+
+**30.** Apakah independensi pasangan cukup untuk bukti Chernoff yang memakai produk seluruh n faktor?
+
+**31.** Lima indikator independen p=0.2. Cari peluang semua nol eksak.
+
+**32.** Pada 31, beri batas eksponensial.
+
+**33.** Dua indikator independen p=0.3 dan 0.4. Peluang keduanya nol?
+
+**34.** Pada 33, batas eksponensial?
+
+**35.** Seratus indikator sepenuhnya identik dengan p=0.02. Cari P(S=0).
+
+**36.** Pada 35, jelaskan mengapa batas $e^{-E[S]}$ tidak boleh diterapkan.
+
+**37.** Buktikan $c^x\leq1+(c-1)x$ pada [0,1] untuk c positif.
+
+**38.** Jika S=0 hampir pasti, apakah Chernoff memberikan ekor eksak untuk ambang cμ=0?
+
+**39.** Distribusi $p_n=C/n^4$ pada n≥1. Apakah mean dan momen kedua berhingga?
+
+**40.** Pada 39, apakah momen ketiga berhingga?
+
+**41.** Distribusi $p_n=C/n^3$. Apakah mean berhingga?
+
+**42.** Pada 41, apakah variansi berhingga?
+
+**43.** Untuk distribusi $1/[n(n+1)]$, hitung peluang pembacaan lebih dari 7.
+
+**44.** Pada 43, setelah pembacaan awal 7, rata-rata waktu menunggu nilai yang lebih tinggi.
+
+**45.** Jika nilai maksimum distribusi bermassa 0.2, beri batas bawah peluang tidak pernah memperoleh nilai lebih besar dari hasil awal.
+
+**46.** Jika T berhenti hampir pasti, apakah E[T] pasti berhingga?
+
+**47.** Kejadian independen dengan $P(A_i)=1/(i+1)$. Apakah terjadi tak hingga kali hampir pasti?
+
+**48.** Kejadian dengan $P(A_i)=1/(i+1)^2$, tanpa asumsi independensi. Apakah terjadi tak hingga kali hampir pasti?
+
+**49.** Jelaskan kesalahan mengalikan peluang gagal seluruh pengulangan tanpa independensi.
+
+**50.** Apakah peluang muncul tak hingga kali berarti muncul pada setiap waktu?
+
+#### Kunci latihan
+
+**1.** Mean 0.3, variansi $0.21/100=0.0021$.
+
+**2.** 0.0021/0.01=0.21.
+
+**3.** $1/(4\cdot100\cdot0.01)=1/4$.
+
+**4.** $1/(4\cdot0.05\cdot0.01)=500$.
+
+**5.** $1/(4\cdot0.1\cdot0.0004)=6250$.
+
+**6.** Empat kali.
+
+**7.** 4/50=0.08.
+
+**8.** $\sqrt{0.08}=\sqrt2/5$.
+
+**9.** Tidak; hanya rata-rata distribusi estimator sama dengan parameter.
+
+**10.** Rerata identik dengan satu bit, variansi 1/4.
+
+**11.** $(0.24/5)(5/9)=2/75$.
+
+**12.** $-0.24/9=-2/75$.
+
+**13.** Nol.
+
+**14.** $0.7(0.3)=0.21$.
+
+**15.** Bila distribusi hasil tidak sesuai populasi target, rerata mendekati mean sumber bias itu, bukan otomatis target.
+
+**16.** $1/(4\cdot2500\cdot0.01)=0.01$.
+
+**17.** 99 persen.
+
+**18.** [0,0.14].
+
+**19.** Tidak; itu batas bawah, bisa lebih tinggi.
+
+**20.** Frekuentis menetapkan parameter tetap dan data acak; posterior membutuhkan distribusi prior/likelihood yang menempatkan peluang pada hipotesis parameter.
+
+**21.** 0.8.
+
+**22.** $(0.8/3)/(0.8/3+0.2(2/3))=2/3$.
+
+**23.** Confidence menyatakan cakupan prosedur pada data berulang; posterior menyatakan bobot bersyarat parameter di bawah model.
+
+**24.** $e^{-10(2\ln2-1)}$.
+
+**25.** 1/2.
+
+**26.** $6/100=0.06$.
+
+**27.** $e^{-8(1.5\ln1.5-0.5)}$.
+
+**28.** S≤4.
+
+**29.** $e^{-8(0.5\ln0.5+0.5)}$.
+
+**30.** Tidak, faktorisasi seluruh produk menggunakan independensi bersama.
+
+**31.** $0.8^5=0.32768$.
+
+**32.** $e^{-1}$.
+
+**33.** $0.7(0.6)=0.42$.
+
+**34.** $e^{-0.7}$.
+
+**35.** 0.98.
+
+**36.** Indikator identik tidak independen; $e^{-2}$ lebih kecil dari massa nol yang benar.
+
+**37.** Fungsi eksponensial c^x konveks karena turunan keduanya $(\ln c)^2c^x\geq0$. Tali busur 0 ke 1 adalah $1+(c-1)x$.
+
+**38.** Batas bernilai 1 dan kejadian mencapai nol juga pasti. Ia tidak memberi batas bermakna untuk ambang positif yang berbeda.
+
+**39.** Keduanya berhingga berdasarkan konvergensi deret pangkat 3 dan 2.
+
+**40.** Tidak, deret pangkat 1 divergen.
+
+**41.** Ya, deret pangkat 2.
+
+**42.** Tidak; momen kedua deret harmonik.
+
+**43.** 1/8.
+
+**44.** 8 percobaan tambahan termasuk sukses.
+
+**45.** Setidaknya 0.2, sebab hasil awal maksimum tidak mungkin dilampaui.
+
+**46.** Tidak; distribusi waktu $1/[n(n+1)]$ adalah contoh.
+
+**47.** Ya, deret divergen dan independensi bersama.
+
+**48.** Tidak; deret peluang konvergen, bagian pertama Borel–Cantelli.
+
+**49.** Kejadian gagal dapat terkait. Peluang irisan tidak selalu hasil kali marginal.
+
+**50.** Tidak. Artinya ada tak hingga indeks tempat kejadian muncul; indeks bisa berselang atau jarang.
+
+#### Evaluasi mandiri
+
+**E1.** Sampel n=400 indikator independen, p tidak diketahui. Beri batas peluang galat setidaknya 0.05.
+
+**E2.** Tentukan n cukup untuk galat 0.03 dengan peluang gagal ≤0.05.
+
+**E3.** Populasi N=20 dengan M=8 tanda, sampel n=10 tanpa pengembalian. Cari mean dan variansi rerata.
+
+**E4.** Jelaskan makna tepat jaminan cakupan minimal 90 persen. Apakah ini menjadikan posterior p dari interval teramati minimal 90 persen?
+
+**E5.** Dua hipotesis parameter p=1/4 dan 3/4 dengan prior 0.8 dan 0.2. Dua sukses independen bersyarat pada p. Cari posterior p=3/4.
+
+**E6.** S jumlah 200 indikator independen dengan p=0.05. Berikan batas Markov, Chebyshev dan Chernoff untuk S≥20.
+
+**E7.** Buktikan batas Chernoff ekor bawah untuk 0<c<1 dengan menunjukkan arah ketaksamaan yang tepat.
+
+**E8.** Dua puluh indikator independen p=0.1. Cari peluang nol dan batas eksponensial.
+
+**E9.** Untuk $p_n=C/n^3$, jelaskan secara rigor mengapa mean berhingga tetapi variansi tak hingga.
+
+**E10.** Tunggu pembacaan yang melampaui pembacaan awal dari distribusi $1/[n(n+1)]$. Buktikan berhenti hampir pasti namun E[T] tak hingga.
+
+#### Pembahasan evaluasi
+
+**E1.** $1/(4\cdot400\cdot0.0025)=1/4$.
+
+**E2.** $\lceil1/(4\cdot0.05\cdot0.0009)\rceil=\lceil5555.555\ldots\rceil=5556$.
+
+**E3.** Mean p=0.4. Variansi $(0.24/10)(10/19)=6/475$.
+
+**E4.** Untuk setiap p dalam model, peluang bahwa interval acak yang dibuat dari data mencakup p setidaknya 0.9. Ini tidak memberi posterior interval teramati tanpa model prior.
+
+**E5.** Massa hipotesis tinggi dan sukses dua kali adalah $0.2(3/4)^2=9/80$. Massa hipotesis rendah dan dua sukses $0.8(1/4)^2=1/20$. Rasio posterior $(9/80)/(13/80)=9/13$.
+
+**E6.** μ=10, variansi 9.5. Markov 1/2; Chebyshev 9.5/100=0.095; Chernoff $e^{-10(2\ln2-1)}$.
+
+**E7.** Untuk c antara 0 dan 1, eksponensial c^x menurun. S≤cμ menyiratkan $c^S\geq c^{c\mu}$. Markov dan batas ekspektasi dari konveksitas berlaku seperti ekor atas, sehingga batas $e^{-\mu(c\ln c-c+1)}$.
+
+**E8.** Peluang eksak $0.9^{20}$; batas $e^{-2}$.
+
+**E9.** E[N] adalah konstanta positif kali deret $1/n^2$, konvergen. Variansi mempunyai ekor $C(n-\mu)^2/n^3$. Untuk n≥2μ, ini paling sedikit $C/(4n)$, yang divergen.
+
+**E10.** Dengan syarat awal n, peluang sukses percobaan tambahan $1/(n+1)>0$, sehingga proses geometrik berhenti hampir pasti dan rata-ratanya n+1. Campurkan atas n: peluang berhenti bernilai satu tetapi ekspektasi $\sum_n(n+1)/(n(n+1))=\sum_n1/n=+\infty$.
+
+#### Sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 19 §§19.5–19.7, hlm. 803–817, keluarga masalah hlm. 818–837, termasuk ekor berat sekitar hlm. 835–836. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf). Pernyataan cakupan pada hlm. 806 ditafsirkan sebagai batas bawah, bukan kesetaraan. Bukti konsentrasi menggunakan konveksitas, Markov, independensi bersama; ekor bawah, koreksi populasi hingga, contoh rekor dan latihan ditulis asli dengan syarat eksplisit.
+
+### Bab 13.1 — Random walk dan transisi graf
+
+#### RDI13.01 — Random walk berhingga dan hitting probability
+
+Sebuah partikel bergerak di jalur titik integer. Dari posisi i, ia bergerak ke i+1 dengan peluang p dan ke i−1 dengan peluang q=1−p. Setiap langkah dipilih secara independen. Posisi berikutnya bergantung pada posisi saat ini dan langkah baru.
+
+Proses ini disebut **random walk**, atau perjalanan acak. Kita memakai istilah teknis ini untuk urutan posisi yang dihasilkan oleh kenaikan acak, bukan untuk perjalanan fisik yang benar-benar tidak punya aturan.
+
+Ambil jalur berhingga $\{0,1,\ldots,T\}$ dengan T integer positif. Jika partikel mencapai 0 atau T, ia berhenti. Titik ujung disebut keadaan **menyerap** (*absorbing*), karena setelah masuk proses tidak keluar lagi.
+
+Untuk titik awal i, definisikan h_i sebagai peluang mencapai T sebelum 0. Kata *hitting probability* berarti peluang mencapai keadaan tertentu; ia bukan peluang posisi tertentu pada langkah tertentu.
+
+Kondisi batas adalah
+
+```math
+h_0=0,\qquad h_T=1.
+```
+
+Untuk titik interior, analisis langkah pertama memberi rekursi:
+
+```math
+h_i=ph_{i+1}+qh_{i-1},\quad 1\leq i\lt T.
+```
+
+Buktinya dari hukum total: langkah pertama ke kanan atau kiri, lalu hukum gerakan berikutnya sama seperti berjalan dari posisi baru.
+
+Jika $0\lt p\lt1$, partikel akan mencapai salah satu batas hampir pasti. Dari posisi interior mana pun, T langkah berurutan ke kanan pasti mencapai T, jika sebelumnya belum berhenti. Peluang blok itu adalah $p^T>0$. Maka peluang belum berhenti setelah k blok panjang T paling banyak $(1-p^T)^k$, menuju nol. Argumen ini juga membuktikan ekspektasi waktu berhenti berhingga melalui batas deret geometri.
+
+##### Kasus adil
+
+Jika p=q=1/2, rekursi menjadi $h_{i+1}-h_i=h_i-h_{i-1}$. Selisihnya konstan; jadi $h_i=A+Bi$. Dari kondisi batas, A=0 dan B=1/T, sehingga
+
+```math
+h_i=\frac iT.
+```
+
+##### Kasus bias
+
+Jika $p,q\gt0$ dan $p\ne q$, tulis $r=q/p$. Dari rekursi,
+
+```math
+h_{i+1}-h_i=r(h_i-h_{i-1}).
+```
+
+Selisih membentuk deret geometri. Maka $h_i=A+Br^i$ setelah menjumlahkan selisih. Kedua kondisi batas menentukan solusi unik:
+
+```math
+h_i=\frac{1-r^i}{1-r^T}.
+```
+
+Bentuk ekuivalen $(r^i-1)/(r^T-1)$. Jika p=0, interior pasti mencapai 0; jika p=1, interior pasti mencapai T. Rumus rasio r tidak digunakan pada p=0.
+
+Contoh T=4, p=2/3, i=2. r=1/2. Maka
+
+```math
+h_2=\frac{1-1/4}{1-1/16}=\frac45.
+```
+
+Untuk p=1/2 dengan i,T sama, peluangnya 1/2.
+
+Kedua formula merupakan solusi untuk model langkah independen stasioner dan batas menyerap. Jika langkah bergantung pada riwayat melalui aturan lain, rekursi mungkin perlu diperluas.
+
+#### RDI13.02 — Waktu serap rata-rata, drift dan batas
+
+Sekarang definisikan $\tau$ sebagai jumlah langkah sampai batas pertama. Ekspektasi $e_i=E_i[\tau]$ dimulai dari posisi i. Subskrip i menunjukkan kondisi awal, bukan variabel baru.
+
+Kita sudah membuktikan ekspektasi ini berhingga bila p positif melalui peluang blok T langkah ke kanan; p=0 dan 1 juga selesai deterministik.
+
+Jika titik awal di batas, waktu nol. Di interior, satu langkah dilakukan kemudian sisa waktu bergantung pada posisi baru:
+
+```math
+e_0=e_T=0,\qquad
+e_i=1+pe_{i+1}+qe_{i-1}.
+```
+
+Pada p=q=1/2, formula
+
+```math
+e_i=i(T-i)
+```
+
+memenuhi kedua kondisi batas. Periksa dengan mengganti i+1 dan i−1 dalam ruas kanan; rata-rata dua nilai menjadi $e_i-1$, sehingga rekursi benar.
+
+Keunikan: selisih dua solusi memenuhi rekursi homogen yang sama dengan h tetapi kondisi batas nol. Pada kasus adil selisih affine, dengan dua ujung nol sehingga identik nol. Pada kasus bias, solusi homogen berbentuk A+B r^i dan kondisi nol memaksa A=B=0.
+
+**Drift** adalah pergeseran rata-rata per langkah. Untuk langkah D∈{−1,+1},
+
+```math
+E[D]=p-q.
+```
+
+Jika p≠q, cari solusi partikular untuk e_i berupa $-i/(p-q)$; bagian homogen dapat ditulis sebagai kelipatan peluang h_i.
+
+```math
+e_i=\frac{T h_i-i}{p-q}.
+```
+
+Substitusi memberi rekursi: h memenuhi rekursi homogen dan
+
+```math
+p(i+1)+q(i-1)=i+p-q.
+```
+
+Oleh karena itu bagian linear menghasilkan suku −1 yang diperlukan, dan kedua batas terpenuhi karena $h_0=0,h_T=1$.
+
+Contoh T=4,p=2/3,i=2. Dari bagian sebelumnya h=4/5 dan p−q=1/3:
+
+```math
+e_2=\frac{4(4/5)-2}{1/3}=\frac{18}5.
+```
+
+Jika jalan adil dengan T=4,i=2, mean adalah 4.
+
+##### Identitas posisi berhenti
+
+Mulai dari i, posisi akhir hanya bisa 0 atau T. Maka ekspektasi posisi akhir adalah $T h_i$. Pada kasus bias, kita memperoleh
+
+```math
+E[X_{\tau}]=i+(p-q)E[\tau].
+```
+
+Kita dapat membuktikannya tanpa sekadar menukar jumlah tak hingga. Misalkan D_j merupakan langkah independen ke-j (didefinisikan bahkan setelah proses berhenti). Posisi berhenti adalah $i+\sum_{j\geq1}D_j I_{\{\tau\geq j\}}$. Kejadian $\tau\geq j$ hanya bergantung pada langkah sebelumnya, sehingga independen dari D_j. Jumlah ekspektasi absolut suku adalah $E[\tau]<\infty$ karena $|D_j|=1$. Jadi pertukaran ekspektasi sah.
+
+Pada kasus adil, identitas posisi berhenti hanya memberi $Th_i=i$; ia tidak menentukan e_i. Untuk waktu rata-rata, gunakan rekursi kuadratik tadi.
+
+Variansi langkah adalah
+
+```math
+\operatorname{Var}(D)=1-(p-q)^2=4pq.
+```
+
+Drift nol tidak berarti tidak bergerak. Pada p=q, mean per langkah nol tetapi variansi satu. Kedua besaran menjawab pertanyaan berbeda.
+
+#### RDI13.03 — Random walk tak berbatas dan mean tak hingga
+
+Hilangkan batas atas T. Partikel dimulai pada i positif dan berhenti jika mencapai 0. Gerakan boleh menjauh seberapa tinggi pun.
+
+Untuk jalan adil, peluang mencapai 0 sebelum T adalah $1-i/T$. Kejadian tersebut terkandung dalam kejadian akhirnya mencapai 0 pada jalan tak berbatas. Untuk setiap T>i,
+
+```math
+P(\text{akhirnya mencapai 0})\geq 1-\frac iT.
+```
+
+Ambil T menuju tak hingga. Ruas kanan menuju satu, sehingga partikel mencapai 0 hampir pasti.
+
+Namun ekspektasi waktu menuju 0 tidak berhingga. Dalam model berbatas, waktu serap $\tau_T$ adalah minimum waktu mencapai 0 dan waktu mencapai T, sehingga $\tau_T\leq\tau_0$ pada setiap lintasan.
+
+```math
+E[\tau_0]\geq E[\tau_T]=i(T-i).
+```
+
+Karena batas bawah tumbuh tanpa batas saat T membesar, $E[\tau_0]=+\infty$.
+
+Ini merupakan contoh konkret bahwa terminasi hampir pasti bukan jaminan waktu rata-rata berhingga. Tidak sah menggunakan identitas posisi berhenti dari subbab sebelumnya tanpa mengulangi pembuktian bahwa jumlah ekspektasi absolut berhingga.
+
+##### Bias menuju atau menjauhi 0
+
+Jika p<q, gerakan memiliki drift negatif. Peluang mencapai 0 sebelum T adalah $1-h_i$. Di sini r=q/p\gt1, dan h_i→0 saat T menuju tak hingga. Maka peluang akhirnya mencapai 0 adalah 1.
+
+Ekspektasi waktu juga berhingga. Untuk $\tau_T$, rumus sebelumnya memberi
+
+```math
+E[\tau_T]=\frac{i-Th_i}{q-p}.
+```
+
+Karena h_i menurun secara eksponensial terhadap T, $Th_i\to0$. Waktu $\tau_T$ meningkat menuju $\tau_0$ lintasan demi lintasan: pada lintasan yang mencapai 0 dalam waktu berhingga, ada maksimum posisi sebelum itu, sehingga untuk T lebih tinggi waktu serap sama persis dengan $\tau_0$. Pada lintasan yang tidak pernah mencapai 0, waktu mencapai T meningkat setidaknya T−i.
+
+Gunakan konvergensi monoton pada waktu nonnegatif:
+
+```math
+E[\tau_0]=\frac i{q-p}.
+```
+
+Jika p>q dan p<1, r=q/p\lt1, sehingga h_i→$1-r^i$. Peluang mencapai 0 akhirnya sama dengan $r^i$. Untuk membuktikan kesetaraan, bukan sekadar batas bawah, perhatikan bahwa setiap lintasan yang mencapai 0 dalam waktu berhingga mempunyai maksimum berhingga sebelum saat itu, sehingga termasuk kejadian mencapai 0 sebelum T untuk T cukup besar. Gabungan kejadian tersebut persis kejadian akhirnya mencapai 0.
+
+Dalam kasus p>q, peluang tidak pernah mencapai 0 positif, sehingga waktu berhenti diperluas mempunyai ekspektasi tak hingga. Kasus p=0 adalah deterministik mencapai 0 setelah i langkah, sedangkan p=1 tidak pernah mencapai 0 dari posisi positif.
+
+#### RDI13.04 — Transisi graf, distribusi stasioner dan damping
+
+Random walk tidak harus berada pada garis. Ia dapat berjalan pada graf berarah dengan probabilitas untuk masing-masing sisi.
+
+Definisikan $p(y,x)$ sebagai peluang melangkah dari verteks y menuju x, sehingga $\sum_xp(y,x)=1$. Matriks transisi P kita tulis dengan entri $P_{yx}=p(y,x)$; baris menjumlah satu. Distribusi keadaan ditulis sebagai vektor baris u. Maka
+
+```math
+u_{t+1}=u_tP.
+```
+
+Konvensi ini berbeda dari vektor kolom pada beberapa bab aljabar linear. Keduanya ekuivalen dengan transpose yang konsisten; jangan mencampur konvensi.
+
+**Distribusi stasioner** adalah distribusi probabilitas π yang memenuhi
+
+```math
+\pi=\pi P.
+```
+
+Istilah stasioner berasal dari Latin *stationarius*, tetap di tempat. Distribusi tetap di setiap waktu, tetapi partikel individual masih bisa bergerak.
+
+Contoh dua verteks A,B, dengan transisi dari A ke B 1/3, A ke A 2/3, B ke A 1/2, B ke B 1/2. Tuliskan π=(a,1−a). Persamaan komponen A:
+
+```math
+a=\frac23a+\frac12(1-a).
+```
+
+Maka a=3/5, distribusi stasioner (3/5,2/5).
+
+Keberadaan distribusi stasioner pada graf hingga tidak menjamin bahwa distribusi dari setiap kondisi awal mendekati π secara biasa. Contoh dua verteks yang selalu bertukar: distribusi (1/2,1/2) stasioner, tetapi dari A distribusi bergerak bolak-balik antara (1,0) dan (0,1). Rantai ini periodik.
+
+Rantai **irreducible** berarti setiap keadaan dapat dicapai dari setiap keadaan lain melalui lintasan bermassa positif. Untuk rantai hingga irreducible ada distribusi stasioner unik. Ini dapat dibuktikan tanpa mengasumsikan konvergensi iterasi biasa.
+
+Ambil sembarang distribusi u dan rerata waktu $v_n=n^{-1}\sum_{t=0}^{n-1}uP^t$. Seluruh v_n berada di simpleks tertutup terbatas. Teorema Bolzano–Weierstrass menjamin suatu subsekuens konvergen, menuju π. Karena $v_nP-v_n=(uP^n-u)/n\to0$, limit π stasioner.
+
+Jika P irreducible, setiap distribusi stasioner π harus memiliki semua komponen positif. Sebab bila $\pi_y\gt0$ dan ada lintasan positif dari y ke x sepanjang m, dari $\pi=\pi P^m$ diperoleh $\pi_x\geq\pi_y(P^m)_{yx}\gt0$.
+
+Untuk keunikan, misalkan π dan ρ keduanya stasioner. Ambil $c=\min_x\pi_x/\rho_x$. Vektor $w=\pi-c\rho$ nonnegatif, stasioner dan memiliki setidaknya satu komponen nol. Jika satu komponen positif, lintasan irreducible membuat semua komponen positif, kontradiksi. Jadi w=0. Normalisasi kedua distribusi memberi c=1 dan π=ρ.
+
+Namun konvergensi iterasi biasa dari setiap kondisi awal membutuhkan penghilangan periodisitas. Salah satu cara menjaminnya adalah kontraksi melalui damping.
+
+##### Damping (peredaman) dan teleportasi
+
+Jika graf mempunyai simpul tanpa sisi keluar, kita belum memiliki matriks transisi lengkap. Tetapkan aturan khusus, misalnya menuju semua verteks secara seragam. Kemudian modifikasi transisi: dengan peluang α kita mengikuti aturan graf, dan dengan peluang $1-\alpha$ kita mulai dari verteks acak yang dipilih menurut distribusi v.
+
+```math
+P_\alpha=\alpha P+(1-\alpha)\mathbf1v,\qquad 0\leq\alpha\lt1.
+```
+
+$\mathbf1$ adalah vektor kolom semua satu, sehingga $\mathbf1v$ adalah matriks dengan baris-baris v. Damping berarti peredaman ketergantungan pada langkah sebelumnya. Prosedur ini terkait model PageRank klasik, bukan klaim mengenai sistem pencarian yang dipakai saat ini.
+
+Untuk dua distribusi u,w, selisihnya memiliki jumlah komponen nol. Karena itu
+
+```math
+(u-w)P_\alpha=\alpha(u-w)P.
+```
+
+Untuk norma $\ell_1$ (jumlah nilai absolut komponen), matriks stochastic baris tidak memperbesar selisih:
+
+```math
+\begin{aligned}
+\|(u-w)P\|_1
+&\leq\sum_y|u_y-w_y|\sum_xp(y,x)\\
+&=\|u-w\|_1.
+\end{aligned}
+```
+
+Maka jarak setelah t langkah paling banyak $\alpha^t\|u-w\|_1$. Selain keunikan, ini membuktikan konvergensi menuju distribusi stasioner. Salah satu cara membangun distribusi tersebut adalah melalui deret:
+
+```math
+\pi=(1-\alpha)\sum_{k=0}^\infty\alpha^kvP^k.
+```
+
+Setiap suku vP^k adalah distribusi; bobot geometri nonnegatif menjumlah satu. Hubungan $\pi=\alpha\pi P+(1-\alpha)v$ mengikuti dengan menggeser indeks deret.
+
+Rumus komponen stasioner yang benar selalu menggunakan probabilitas transisi yang telah ditetapkan:
+
+```math
+\pi_x=\sum_y \pi_y P_{\alpha,yx}.
+```
+
+Faktor 1/derajat keluar berlaku hanya untuk transisi graf seragam tanpa peredaman, tidak untuk bobot yang sudah diubah. Metode restart melalui simpul tambahan juga dapat memiliki dinamika berbeda dari teleportasi langsung; jangan menyamakannya tanpa memeriksa matriks.
+
+#### Latihan berjenjang
+
+**1.** Jalan adil pada 0 sampai 6, mulai 2. Cari peluang mencapai 6 sebelum 0.
+
+**2.** Pada 1, cari peluang mencapai 0 dahulu.
+
+**3.** Jalan adil pada 0 sampai 10, mulai 9. Cari hitting probability ke 10.
+
+**4.** Pada 3, mulai 0. Cari hitting probability ke 10.
+
+**5.** Pada 3, mulai 10. Cari hitting probability ke 10.
+
+**6.** p=0, mulai interior. Peluang mencapai batas atas?
+
+**7.** p=1, mulai interior. Peluang mencapai batas atas?
+
+**8.** p=2/3, T=3,i=1. Cari h_i.
+
+**9.** Pada 8, i=2. Cari h_i.
+
+**10.** p=1/3,T=3,i=1. Cari h_i.
+
+**11.** Pada 10, i=2. Cari h_i.
+
+**12.** Buktikan rekursi hitting probability melalui langkah pertama.
+
+**13.** Jelaskan mengapa peluang serap hampir pasti pada jalan berhingga dengan p>0.
+
+**14.** Jalan adil T=8,i=3. Cari ekspektasi waktu serap.
+
+**15.** Jalan adil T=9,i=4. Cari ekspektasi waktu serap.
+
+**16.** Pada 15, jika mulai di batas, cari mean waktu serap.
+
+**17.** p=2/3,T=3,i=1. Cari mean waktu serap.
+
+**18.** p=1/3,T=3,i=1. Cari mean waktu serap.
+
+**19.** p=0,T=8,i=3. Cari mean waktu serap.
+
+**20.** p=1,T=8,i=3. Cari mean waktu serap.
+
+**21.** Untuk p=0.75, cari drift dan variansi langkah.
+
+**22.** Untuk p=0.5, cari drift dan variansi langkah.
+
+**23.** T=4,p=2/3,i=2. Hitung ekspektasi posisi akhir.
+
+**24.** Pada 23, verifikasi identitas drift dan mean waktu serap.
+
+**25.** Mengapa identitas ekspektasi posisi berhenti membutuhkan pembenaran pertukaran jumlah tak hingga?
+
+**26.** Jalan adil tak berbatas dari i=2. Peluang akhirnya mencapai 0?
+
+**27.** Pada 26, apakah mean waktu mencapai 0 berhingga?
+
+**28.** Jalan tak berbatas p=1/4,q=3/4,i=3. Cari peluang akhirnya mencapai 0.
+
+**29.** Pada 28, cari ekspektasi waktu mencapai 0.
+
+**30.** Jalan tak berbatas p=3/4,q=1/4,i=3. Cari peluang akhirnya mencapai 0.
+
+**31.** Pada 30, apakah ekspektasi waktu berhenti diperluas berhingga?
+
+**32.** Pada jalan tak berbatas adil, gunakan batas atas buatan T=100,i=3. Beri batas bawah mean waktu mencapai 0.
+
+**33.** Mengapa menaikkan T membuat waktu serap tidak menurun?
+
+**34.** Jika p=0, i=4, cari waktu mencapai 0.
+
+**35.** Jika p=1, i=4, apakah mencapai 0?
+
+**36.** Dua simpul selalu bertukar. Tulis matriks transisi baris.
+
+**37.** Pada 36, cari distribusi stasioner.
+
+**38.** Dari simpul A pada 36, apa distribusi setelah tiga langkah?
+
+**39.** Pada 36, apakah distribusi menuju stasioner dari A?
+
+**40.** Matriks baris [[0.8,0.2],[0.4,0.6]]. Cari distribusi setelah satu langkah dari A.
+
+**41.** Pada 40, cari distribusi stasioner.
+
+**42.** Pada 40, dari distribusi (1/2,1/2) cari distribusi satu langkah.
+
+**43.** Dua simpul selalu tetap di tempat. Cari semua distribusi stasioner.
+
+**44.** Apa syarat baris untuk matriks transisi?
+
+**45.** Mengapa simpul tanpa sisi keluar perlu aturan tambahan?
+
+**46.** Pada 36, gunakan damping α=1/2 dengan v=(1/2,1/2). Tulis matriks baru.
+
+**47.** Pada 46, cari distribusi stasioner.
+
+**48.** Pada 46, mulai A. Cari distribusi setelah dua langkah.
+
+**49.** Jika α=0, apa distribusi setelah satu langkah dari kondisi awal sembarang?
+
+**50.** Jika dua distribusi awal berjarak norma 1 paling banyak 2 dan α=0.8, beri batas jarak setelah tiga langkah.
+
+#### Kunci latihan
+
+**1.** $2/6=1/3$.
+
+**2.** 2/3.
+
+**3.** 9/10.
+
+**4.** Nol.
+
+**5.** 1.
+
+**6.** Nol.
+
+**7.** 1.
+
+**8.** r=1/2; $(1-1/2)/(1-1/8)=4/7$.
+
+**9.** $(1-1/4)/(1-1/8)=6/7$.
+
+**10.** r=2; $(1-2)/(1-8)=1/7$.
+
+**11.** $(1-4)/(1-8)=3/7$.
+
+**12.** Kondisikan pada langkah pertama: dengan peluang p berangkat dari i+1, dengan q dari i−1. Hukum total memberi rekursi.
+
+**13.** Setiap blok panjang T memiliki peluang setidaknya $p^T$ untuk mencapai batas jika belum diserap. Peluang belum berhenti setelah k blok paling banyak $(1-p^T)^k\to0$.
+
+**14.** $3(8-3)=15$.
+
+**15.** $4(9-4)=20$.
+
+**16.** Nol.
+
+**17.** $(3(4/7)-1)/(1/3)=15/7$.
+
+**18.** $(3(1/7)-1)/(-1/3)=12/7$.
+
+**19.** 3.
+
+**20.** 5.
+
+**21.** Drift 0.5, variansi $4(0.75)(0.25)=0.75$.
+
+**22.** Drift nol, variansi 1.
+
+**23.** $4(4/5)=16/5$.
+
+**24.** $2+(1/3)(18/5)=16/5$.
+
+**25.** Pertukaran jumlah bertanda membutuhkan integrabilitas absolut atau pembenaran lain. Di jalan berhingga jumlah ekspektasi absolut dibatasi E[τ], yang sudah terbukti berhingga.
+
+**26.** 1.
+
+**27.** Tidak, $E[\tau_0]\geq2(T-2)$ untuk semua T\gt2.
+
+**28.** 1, drift menuju 0.
+
+**29.** $3/(3/4-1/4)=6$.
+
+**30.** $(1/3)^3=1/27$.
+
+**31.** Tidak; peluang tidak berhenti 26/27.
+
+**32.** $3(100-3)=291$.
+
+**33.** Mencapai batas yang lebih tinggi tidak mungkin sebelum melewati batas yang lebih rendah. Minimum waktu menuju 0 atau batas atas karenanya tidak menurun.
+
+**34.** 4.
+
+**35.** Tidak.
+
+**36.** Baris pertama (0,1), baris kedua (1,0).
+
+**37.** (1/2,1/2).
+
+**38.** (0,1).
+
+**39.** Tidak, distribusi bergantian.
+
+**40.** (0.8,0.2).
+
+**41.** a=0.8a+0.4(1-a), jadi a=2/3; π=(2/3,1/3).
+
+**42.** $(0.5(0.8)+0.5(0.4),0.5(0.2)+0.5(0.6))=(0.6,0.4)$.
+
+**43.** Semua (a,1−a) dengan a∈[0,1].
+
+**44.** Entri nonnegatif dan jumlah setiap baris 1.
+
+**45.** Tanpa transisi keluar, jumlah baris nol. Perlu aturan transisi yang menormalisasi baris.
+
+**46.** Baris pertama (1/4,3/4), baris kedua (3/4,1/4).
+
+**47.** (1/2,1/2).
+
+**48.** Setelah satu langkah (1/4,3/4). Setelah dua langkah $(1/16+9/16,3/16+3/16)=(5/8,3/8)$.
+
+**49.** v, tidak bergantung pada awal.
+
+**50.** $2(0.8)^3=1.024$.
+
+#### Evaluasi mandiri
+
+**E1.** Jalan adil pada 0 sampai 12, mulai 5. Cari peluang mencapai 12 sebelum 0 dan mean waktu serap.
+
+**E2.** Jalan bias p=3/4, T=3,i=1. Cari hitting probability dan mean waktu serap.
+
+**E3.** Buktikan solusi adil e_i=i(T−i) melalui substitusi dan keunikan.
+
+**E4.** Untuk jalan berhingga p=0.4,T=5, beri batas peluang belum diserap setelah 20 langkah melalui blok langkah ke kanan.
+
+**E5.** Buktikan jalan adil tak berbatas dari i>0 mencapai nol hampir pasti tetapi ekspektasi waktu tak hingga.
+
+**E6.** Jalan tak berbatas p=2/5, q=3/5 dari i=7. Cari peluang dan mean waktu mencapai 0.
+
+**E7.** Jalan tak berbatas p=2/3,q=1/3,i=4. Cari peluang mencapai 0, serta jelaskan ekspektasi waktu berhenti diperluas.
+
+**E8.** Transisi graf dua simpul A dan B, dari A ke B 1/4 dan dari B ke A 3/4; sisa probabilitas bertahan. Cari matriks dan distribusi stasioner.
+
+**E9.** Jelaskan contoh distribusi stasioner unik tetapi tidak ada konvergensi dari kondisi awal tertentu.
+
+**E10.** Dengan α=0.9, beri batas jarak norma 1 antara dua distribusi awal setelah k langkah dan jelaskan mengapa damping memastikan konvergensi.
+
+#### Pembahasan evaluasi
+
+**E1.** h=5/12, mean $5(12-5)=35$.
+
+**E2.** r=1/3. $h_1=(1-1/3)/(1-1/27)=9/13$. Mean $(3(9/13)-1)/(1/2)=28/13$.
+
+**E3.** Substitusi $(i+1)(T-i-1)$ dan $(i-1)(T-i+1)$ ke rata-rata memberi $i(T-i)-1$, sehingga rekursi benar. Selisih dua solusi mempunyai beda pertama konstan; kondisi batas nol membuat seluruh selisih nol.
+
+**E4.** Empat blok panjang lima; peluang belum serap paling banyak $(1-0.4^5)^4$.
+
+**E5.** Untuk setiap T>i, peluang mencapai 0 sebelum T adalah $1-i/T$, sehingga peluang akhirnya mencapai 0 paling sedikit angka yang menuju 1. Waktu menuju 0 paling sedikit waktu serap berbatas; mean berbatas $i(T-i)$ tumbuh tanpa batas. Maka terminasi hampir pasti namun E[τ]=∞.
+
+**E6.** Drift negatif, peluang satu, mean $7/(3/5-2/5)=35$.
+
+**E7.** Peluang $(1/2)^4=1/16$. Dengan peluang 15/16 proses tidak pernah mencapai nol, sehingga waktu diperluas berekspektasi tak hingga.
+
+**E8.** Baris matriks (3/4,1/4) dan (3/4,1/4). Setiap distribusi menjadi (3/4,1/4) setelah satu langkah; distribusi tersebut stasioner unik.
+
+**E9.** Matriks pertukaran [[0,1],[1,0]] hanya mempunyai distribusi stasioner (1/2,1/2), tetapi dari A distribusi bergantian antara dua massa titik. Penyebab kegagalan konvergensi adalah periodisitas.
+
+**E10.** Jarak awal maksimal 2. Setiap langkah teredam mengalikan batas jarak dengan α; maka jarak setelah k langkah paling banyak $2(0.9)^k$. Ini menuju nol. Distribusi stasioner dapat dibangun dari deret geometri vP^j, dan kontraksi membuktikan bahwa setiap kondisi awal mendekatinya serta tidak ada dua distribusi stasioner berbeda.
+
+#### Sumber
+
+Eric Lehman, F. Thomson Leighton, Albert R. Meyer, *Mathematics for Computer Science*, revisi 18 Mei 2015, Bab 20 §§20.1–20.2, hlm. 839–853 dan keluarga soal hlm. 854–864. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf). Contoh partikel dan graf baru menghindari konteks taruhan. Bukti pertukaran jumlah berhenti menggunakan E[τ] berhingga pada kasus batas hingga, bukan hanya posisi akhir terbatas (catatan kehati-hatian hlm. 842). Formula aliran stasioner menggunakan bobot transisi nyata setelah restart, bukan otomatis 1/derajat keluar seperti notasi yang perlu dikoreksi sekitar hlm. 853. Semua latihan disusun orisinal.
+
+### Bab 14.1 A — Sintesis representasi dan audit
+
+#### RDI14.01 — Spesifikasi format data dan bukti roundtrip
+
+Semua bab sebelumnya membangun alat matematika. Sekarang gunakan alat itu untuk merancang satu format data kecil yang dapat diperiksa tanpa mengetahui bahasa C.
+
+Kita ingin menyimpan satu pembacaan sensor: identitas sensor, satu status biner, nilai berskala tetap, dan label teks pendek. Kita akan menyebut format pembelajaran ini **R1**. Nama ini adalah penanda lokal untuk format orisinal, bukan standar industri atau klaim atas protokol yang sudah ada.
+
+**Spesifikasi** adalah kontrak tentang data yang sah, cara merepresentasikannya, dan bagaimana hasil ditafsirkan. Kata ini berasal dari Latin *specificare*, mengkhususkan. Menulis format berarti memilih representasi tunggal untuk setiap nilai dalam domain, bukan sekadar menetapkan jumlah byte.
+
+##### Domain abstrak
+
+Sebuah record terdiri dari empat komponen:
+
+- ID integer dalam rentang 0 sampai 65535.
+- Status s yang hanya boleh 0 atau 1.
+- Integer mentah q dari −32768 sampai 32767, yang merepresentasikan nilai fisik $v=q/256$ dalam satuan yang sudah disepakati.
+- Label berupa urutan Unicode scalar values (tidak termasuk surrogate), yang UTF-8 sahnya memiliki panjang L dari 0 sampai 4 **byte**.
+
+Scalar value adalah bilangan kode Unicode yang bukan surrogate, dengan batas tertinggi U+10FFFF. Label kosong sah. Kita tidak memaksakan normalisasi Unicode; dua urutan scalar yang tampak sama secara visual tetap merupakan dua nilai abstrak berbeda jika urutannya berbeda.
+
+Kita juga tidak mengukur panjang label dalam jumlah glyph, grapheme cluster, atau code point. Sebuah scalar dapat membutuhkan satu hingga empat byte UTF-8. Satu grapheme yang dilihat pengguna dapat tersusun dari beberapa scalar.
+
+##### Tata letak frame
+
+**Frame** adalah satu unit yang mengelompokkan field terkait. Offset dihitung dari nol. Semua angka heksadesimal menggunakan notasi prefiks 0x.
+
+| Offset byte | Isi | Lebar |
+|---|---|---|
+| 0 | Penanda format 0xA7 | 1 |
+| 1 | Versi 0x01 | 1 |
+| 2 | Status 0x00 atau 0x01 saja | 1 |
+| 3 | L, panjang label dalam byte | 1 |
+| 4–5 | ID unsigned, byte paling signifikan dahulu | 2 |
+| 6–7 | q signed two's complement, byte paling signifikan dahulu | 2 |
+| 8 sampai 7+L | Label UTF-8 sah; kosong bila L=0 | L |
+| 8+L | Checksum | 1 |
+
+Lebar header adalah 8 byte, trailer satu byte. Panjang frame tepat $9+L$, yaitu 9 hingga 13 byte.
+
+**Big-endian** berarti byte berbobot paling besar muncul lebih dahulu. Istilah sejarahnya berhubungan dengan dua kelompok dalam *Gulliver's Travels* yang berselisih dari ujung mana telur dibuka. Dalam format data, maknanya ditentukan secara matematis, bukan oleh cerita itu.
+
+Untuk bilangan unsigned u dalam 0 sampai 65535, definisikan
+
+```math
+H=\left\lfloor\frac u{256}\right\rfloor,\qquad
+B=u\bmod256.
+```
+
+Decoder merekonstruksi $u=256H+B$. Pembagian Euclid memberi hasil bagi dan sisa unik, sehingga kedua byte unik.
+
+Untuk q bertanda, internal word unsigned w adalah q jika q nonnegatif, atau q+65536 jika q negatif. Decoder mengembalikan w jika w\lt32768, atau w−65536 jika w≥32768. Ini persis invers dalam rentang signed 16-bit.
+
+Status memiliki satu bit informasi mengingat hanya dua pilihan, tetapi disimpan dalam satu byte agar tata letak mudah dibaca. Nilai byte lain dilarang. Ruang yang tidak digunakan ini adalah akibat desain, bukan informasi tambahan.
+
+##### Checksum
+
+**Checksum** adalah jumlah pemeriksaan yang digunakan untuk mendeteksi sebagian perubahan data. Di sini pilih c sebagai negatif jumlah semua byte sebelumnya, modulo 256:
+
+```math
+c=-\sum_{j=0}^{7+L}b_j\bmod256.
+```
+
+Ambil perwakilan c dalam 0 sampai 255. Decoder memeriksa bahwa jumlah seluruh byte termasuk checksum memenuhi
+
+```math
+\sum_{j=0}^{8+L}b_j\equiv0\pmod{256}.
+```
+
+Format ini sengaja memakai pemeriksaan sederhana agar pembuktian dapat dikerjakan tangan. Ia bukan kriptografi, bukan autentikasi, dan tidak melindungi terhadap perubahan terencana.
+
+##### Contoh lengkap
+
+Ambil ID 258, status 1, q=−384 sehingga nilai v=−1.5, label "é" dengan scalar U+00E9. UTF-8 label adalah dua byte C3 A9 (heksadesimal). ID 258 adalah word 0x0102. Word signed −384 adalah 65536−384=65152, yaitu 0xFE80.
+
+Delapan header dan dua byte label:
+
+```text
+A7 01 01 02 01 02 FE 80 C3 A9
+```
+
+Jumlah desimal: 167+1+1+2+1+2+254+128+195+169=920. Sisa 920 modulo 256 adalah 152. Checksum 256−152=104=0x68.
+
+```text
+A7 01 01 02 01 02 FE 80 C3 A9 68
+```
+
+Total 1024, kelipatan 256. Panjang 11 tepat sama dengan 9+2.
+
+##### Pemeriksaan dan bukti roundtrip
+
+**Roundtrip** berarti mengubah nilai menjadi representasi, kemudian membacanya kembali (atau sebaliknya). Kita menuntut dua arah dalam domain yang benar.
+
+Definisikan encoder E hanya untuk domain abstrak yang telah disebutkan. Decoder D mengambil satu kandidat frame lengkap sebagai urutan byte. Decoder boleh menolak input di luar domain.
+
+Urutan pemeriksaan D:
+
+1. Pastikan tersedia sedikitnya 9 byte; jangan membaca offset yang belum tersedia.
+2. Periksa penanda dan versi, status hanya 0/1, L≤4.
+3. Pastikan panjang kandidat tepat 9+L. Jika lebih pendek, frame terpotong; jika lebih panjang, bukan satu frame sah bagi fungsi ini.
+4. Periksa checksum.
+5. Periksa label UTF-8 sah secara ketat, termasuk penolakan urutan overlong, surrogate, scalar di atas U+10FFFF dan urutan terpotong.
+6. Baca ID dan q sesuai rumus byte serta signed decoding. Hasil label adalah urutan scalar tanpa normalisasi atau penggantian otomatis.
+
+Catatan: decoder ini membaca satu kandidat yang batasnya sudah diberikan. Ia tidak diklaim dapat menemukan kembali sinkronisasi secara sempurna dalam aliran byte rusak. Penanda A7 dapat muncul di field lain, sehingga pencarian byte A7 saja tidak membuktikan awal frame.
+
+Untuk record abstrak d yang sah, pembagian Euclid memulihkan ID, pemetaan signed word memulihkan q, status disalin utuh, dan UTF-8 well-formed merupakan pengodean yang unik bagi urutan scalar. Length dan checksum dihitung sesuai definisi. Jadi $D(E(d))=d$.
+
+Sebaliknya, ambil frame f yang diterima D. Penanda, versi, status, panjang, word dan label sudah memenuhi format. Ketika E mengodekan hasil D(f), setiap bagian tetap sama. Checksum unik modulo 256 pada byte terakhir juga sama. Jadi $E(D(f))=f$.
+
+Apabila decoder mengganti byte teks tidak sah dengan U+FFFD, atau menghapus BOM dengan diam-diam, identitas kedua dapat gagal. Itulah alasan spesifikasi kita menyatakan perilaku penolakan dan tidak memodifikasi label.
+
+#### RDI14.02 — Pemodelan diskret, batas keadaan dan ketepatan numerik
+
+Representasi berlebar tetap tidak bisa menyimpan semua bilangan real dengan tepat. Untuk q signed 16-bit berskala 1/256, nilai yang dapat direpresentasikan adalah
+
+```math
+\left\{\frac q{256}:q\in\mathbb Z,-32768\leq q\leq32767\right\}.
+```
+
+Jumlahnya 65536. Minimum −128, maksimum $127+255/256=127.99609375$, dan langkah antar nilai adalah 1/256.
+
+Jika input fisik x bukan kelipatan 1/256, kita perlu aturan konversi terpisah sebelum encoding. Pilih pembulatan ke integer terdekat untuk $256x$, dengan seri tepat di tengah dipecahkan ke integer genap. Setelah pembulatan, cek rentang q. Jika di luar, tolak; jangan wrap diam-diam.
+
+Jika konversi diterima, galat kuantisasi paling banyak 1/512 dalam satuan nilai x:
+
+```math
+\left\lvert x-\frac q{256}\right\rvert\leq\frac1{512}.
+```
+
+Kata **kuantisasi** terkait Latin *quantus*, seberapa banyak; artinya kita memetakan nilai dari himpunan yang lebih luas ke tingkat-tingkat diskret. Galat ini hanya galat representasi, bukan kalibrasi sensor, pembacaan fisik, atau efek akumulasi kalkulasi.
+
+Konversi x=0.1 menghasilkan q=26, nilai tersimpan 26/256=0.1015625. Galat absolut 0.0015625. Pada x=128, q=32768 di luar rentang. Menyimpan hasil wrap 0x8000 akan didekode sebagai −128, bertolak belakang dengan input.
+
+Penjumlahan q1 dan q2 harus diperiksa sebelum penyimpanan. Jika q1=30000 dan q2=4000, jumlah 34000 di luar rentang. Operasi aritmetika matematis tetap benar; hanya hasil tidak bisa direpresentasikan dalam word yang dipilih. Ini disebut overflow (hasil melampaui kapasitas), bukan bukti bahwa aljabar integer salah.
+
+**Saturasi** adalah kebijakan alternatif yang membatasi hasil di ujung rentang. Pada contoh, saturasi menghasilkan 32767, sedangkan wrap menghasilkan 34000−65536=−31536. Penolakan, saturasi, dan wrap adalah tiga kontrak berbeda. Format R1 menggunakan penolakan pada konversi, bukan dua alternatif lain.
+
+##### Banyak keadaan dan batas format
+
+Untuk L tetap, sebelum validasi terdapat $256^{9+L}$ pola byte mentah. Tetapi frame sah lebih sedikit karena penanda, versi, status, teks, panjang dan checksum membatasi himpunan.
+
+Jika kita batasi label latihan ke L karakter ASCII (masing-masing 0 sampai 127), jumlah frame sah untuk L tertentu adalah
+
+```math
+N_L=2^{16}\cdot2\cdot2^{16}\cdot128^L.
+```
+
+Faktornya adalah ID, status, q dan label. Checksum bukan faktor 256, karena ditentukan oleh data. Penanda dan versi juga tidak menyumbang pilihan pada versi ini.
+
+Dengan L=0, ada $2^{33}$ record abstrak sah. Dengan L=4 dan ASCII saja, ada $2^{61}$ record. Hasil ini tidak menghitung seluruh label UTF-8 yang sah. Untuk seluruh Unicode, pencacahan harus membedakan panjang byte dan banyak scalar.
+
+Agar decoder formal menjadi mesin berkeadaan hingga, ia cukup menyimpan prefix kandidat sampai panjang maksimum 13 byte, atau keadaan kompak hasil pemeriksaan sementara. Karena maksimum terbatas, banyak keadaan prefix juga berhingga. Batas atas kasar jika menyimpan setiap prefix byte:
+
+```math
+1+256+256^2+\cdots+256^{13},
+```
+
+ditambah keadaan menolak atau menerima bila diperlukan oleh model. Batas ini bukan jumlah keadaan minimal. Kita dapat mengurangi penyimpanan dengan memelihara counter L, jumlah checksum modular dan keadaan validasi UTF-8; pembuktian minimalitas merupakan tugas berbeda.
+
+Jika label tidak memiliki panjang maksimum, pembatasan lama tidak lagi berlaku untuk penyimpanan seluruh label. Mesin dapat memvalidasi sejumlah aspek format melalui keadaan terbatas, tetapi menghasilkan kembali record lengkap dapat membutuhkan penyimpanan keluaran yang tumbuh. Bedakan bahasa frame sah, penerimaan, dan fungsi dekode data.
+
+##### Bukti dan pengujian
+
+Bukti roundtrip berlaku untuk seluruh domain matematika. Uji implementasi masa depan perlu memeriksa apakah prosedur nyata mengikuti definisi itu. Contoh uji batas minimal:
+
+- ID 0 dan 65535; q minimum dan maksimum.
+- Status yang tidak sah, misalnya byte 2.
+- Label kosong, satu ASCII, batas empat byte.
+- Urutan UTF-8 terpotong dan overlong.
+- Panjang kandidat salah, penanda salah, versi tidak dikenal.
+- Satu byte berbeda sehingga checksum gagal.
+- Dua byte berbeda tetapi checksum tetap benar, untuk membuktikan keterbatasan deteksi.
+
+Belum ada klaim bahwa implementasi bahasa tertentu, compiler tertentu, atau perangkat fisik sudah diuji. Di sini kita membuktikan dan menghitung spesifikasi abstrak serta membuat kasus uji yang dapat direproduksi.
+
+#### RDI14.03 — Audit klaim probabilitas dan representasi
+
+Kita sering mendengar kalimat "checksum 8-bit memiliki peluang kesalahan tidak terdeteksi 1/256". Tanpa model kerusakan, kalimat itu terlalu luas.
+
+Kita tahu satu frame sah memiliki jumlah byte kongruen nol modulo 256. Jika tepat satu byte diganti dengan nilai byte lain, definisikan delta sebagai perbedaan nilai baru dan lama modulo 256. Delta tidak nol. Jumlah baru adalah delta modulo 256, sehingga checksum pasti gagal. Peluang lolos adalah nol dalam model satu perubahan byte nontrivial.
+
+Jika tepat dua byte berbeda diganti, dengan perubahan modular $\Delta_1,\Delta_2$, checksum lolos tepat ketika
+
+```math
+\Delta_1+\Delta_2\equiv0\pmod{256}.
+```
+
+Bila kedua delta independen dan masing-masing seragam pada 255 residu nonnol, untuk setiap delta pertama ada tepat satu dari 255 delta kedua yang meniadakannya. Potensi lolos pemeriksaan checksum adalah 1/255. Pemeriksaan panjang, versi atau UTF-8 dapat menolak sebagian kandidat itu, sehingga peluang decoder menerima frame rusak paling banyak 1/255 di bawah model ini.
+
+Jika pemeriksaan checksum saja diuji terhadap kandidat dengan final byte independen uniform pada 0 sampai 255 relatif terhadap byte lainnya, untuk setiap prefix tepat satu nilai final byte sah. Peluang lolos tepat 1/256. Ini model ketiga, bukan ukuran universal.
+
+Contoh deterministik menunjukkan kelemahan. Pada frame dengan byte ID 01 02, ubah menjadi 02 01. Jumlah dua byte tetap tiga. Checksum tidak berubah, tetapi ID berubah dari 258 menjadi 513. Seluruh aturan frame dapat tetap lolos. Artinya checksum bukan autentikasi dan tidak menjamin integritas adversarial.
+
+Jika penyerang atau proses terencana bebas menentukan data dan checksum, ia dapat memilih ulang checksum yang cocok. Tidak ada probabilitas kecil yang bisa diklaim tanpa distribusi pilihan penyerang; ini adalah fakta konstruksi.
+
+##### Risiko pengulangan
+
+Ambil model hipotetis pemeriksaan checksum final acak independen, sehingga peluang lolos per kandidat adalah $r=1/256$. Untuk m kandidat independen, peluang setidaknya satu lolos:
+
+```math
+1-(1-r)^m.
+```
+
+Batas gabungan paling banyak $\min(1,m/256)$ walaupun antar kejadian lolos tidak independen, selama masing-masing mempunyai peluang r. Jangan mencampur independensi antar kandidat dengan independensi byte dalam satu kandidat.
+
+Untuk m=10, nilai eksak model independen sekitar 0.03838. Ini adalah peluang lolos **pemeriksaan checksum**, bukan peluang diterima seluruh decoder dan bukan tingkat kerusakan perangkat nyata.
+
+Untuk memperkirakan tingkat kesalahan aktual, kita harus menentukan percobaan, distribusi atau prosedur sampling, ukuran sampel dan kondisi lingkungan. Bila suatu uji statistik menghasilkan m kesalahan dari n pengujian, estimator m/n mempunyai sifat yang bergantung pada model sampling. Tidak adanya kesalahan pada sedikit sampel tidak membuktikan peluang kesalahan nol.
+
+##### Tiga pertanyaan audit
+
+Sebelum menerbitkan klaim tentang representasi, tanyakan:
+
+1. **Definisi** — mana yang termasuk record abstrak, frame sah, dan hasil rusak? Apakah urutan byte dan kebijakan galat ditetapkan?
+2. **Teorema** — mana klaim yang dibuktikan dari spesifikasi, seperti roundtrip atau deteksi satu byte berubah? Apakah asumsi probabilitas dinyatakan sebelum rumus?
+3. **Empiris** — mana yang dinilai melalui implementasi, pengukuran dan pengujian nyata? Apakah versi, data dan batas pengujian dicatat?
+
+Representasi yang terdefinisi dilakukan melalui hubungan matematis. Kecepatan, penggunaan memori dan reliabilitas perangkat adalah pertanyaan berbeda yang membutuhkan bukti masing-masing. Curriculum ini tidak menyiratkan satu format yang tepat untuk seluruh kebutuhan.
+
+#### Latihan berjenjang
+
+##### A — Kontrak dan byte
+
+**1.** Berapa panjang frame jika label kosong?
+
+**2.** Berapa panjang frame maksimum?
+
+**3.** Untuk L=3, di offset berapa checksum berada?
+
+**4.** ID 1025: tulis dua byte big-endian desimal dan heksadesimal.
+
+**5.** Dekode ID dari byte AB CD.
+
+**6.** q=−1: tulis word heksadesimal.
+
+**7.** Dekode q dari word 0x8000, lalu cari v.
+
+**8.** Dekode q dari word 0x7FFF, lalu cari v.
+
+**9.** Apakah byte status 0x80 diterima?
+
+**10.** Apakah L=5 diterima?
+
+**11.** Label UTF-8 valid C3 A9. Berapa L?
+
+**12.** Label ASCII "ABCD". Berapa L?
+
+**13.** Label yang terdiri dari satu scalar dengan empat byte diikuti huruf ASCII A. Sah dalam R1?
+
+**14.** Jika frame L=2 tetapi panjang kandidat 10 byte, apa hasilnya?
+
+**15.** Jelaskan mengapa ID big-endian 01 00 tidak sama dengan 00 01.
+
+##### B — Checksum dan kanonikalitas
+
+**16.** Prefix A7 01 00 00 00 00 00 00. Hitung checksum.
+
+**17.** Prefix A7 01 01 00 00 01 FF FF. Hitung checksum.
+
+**18.** Prefix A7 01 00 01 00 01 00 00 41. Hitung checksum.
+
+**19.** Frame 16 dengan checksum yang benar, lalu byte status diubah dari 0 menjadi 1. Apakah checksum lolos?
+
+**20.** Frame 16 tetap seluruhnya sama, kecuali checksum diganti nilai lain. Apakah lolos?
+
+**21.** Sebuah frame mempunyai byte ID 00 01. Ubah menjadi 01 00 dengan checksum lama. Apakah checksum lolos? Apakah ID sama?
+
+**22.** Mengapa status selain 0/1 harus ditolak meskipun checksum benar?
+
+**23.** Kandidat memiliki label UTF-8 overlong dengan checksum benar. Apakah R1 menerimanya?
+
+**24.** Jika decoder menerima teks cacat dan menggantinya dengan U+FFFD, identitas roundtrip arah mana dapat gagal?
+
+**25.** Buktikan bahwa checksum untuk prefix tetap unik.
+
+**26.** Apakah penanda A7 menjamin bahwa setiap A7 dalam sebuah aliran adalah awal frame?
+
+**27.** Jika dua urutan scalar berbeda terlihat sama secara visual, apakah R1 menganggapnya satu record?
+
+##### C — Rentang, pencacahan dan kuantisasi
+
+**28.** Apa minimum dan maksimum q?
+
+**29.** Berapa banyak nilai v unik yang dapat disimpan?
+
+**30.** Apakah v=1/2 dapat disimpan tepat? Cari q.
+
+**31.** Apakah v=1/3 dapat disimpan tepat?
+
+**32.** Konversi x=0.5/256 dengan pembulatan nearest-even. Cari q.
+
+**33.** Konversi x=1.5/256 dengan aturan yang sama.
+
+**34.** q1=−30000,q2=−4000. Apakah hasil jumlah dapat disimpan?
+
+**35.** Untuk hasil 34, berikan hasil alternatif saturasi dan wrap.
+
+**36.** Berapa banyak frame sah dengan label kosong?
+
+**37.** Berapa banyak frame sah dengan label tepat satu ASCII?
+
+**38.** Dalam pencacahan 37, apakah checksum menambah faktor 256?
+
+**39.** Berapa jumlah pola byte mentah untuk kandidat frame berpanjang 10 byte?
+
+**40.** Apakah batas kasar jumlah prefix membuktikan bahwa decoder harus memiliki sebanyak itu keadaan minimal?
+
+##### D — Probabilitas dan bukti
+
+**41.** Jika tepat satu byte berubah nontrivial, berapa peluang lolos checksum 8-bit dalam R1?
+
+**42.** Jika dua perubahan modular independen uniform nonnol, berapa peluang checksum lolos?
+
+**43.** Jika checksum final dipilih uniform independen dari prefix, berapa peluang lolos checksum?
+
+**44.** Pada model 43 dengan dua kandidat independen, cari peluang setidaknya satu lolos.
+
+**45.** Apakah tidak ada kesalahan pada seratus uji membuktikan bahwa implementasi nyata pasti bebas kesalahan? Jelaskan.
+
+#### Kunci latihan
+
+**1.** 9 byte.
+
+**2.** 13 byte.
+
+**3.** 8+3=11.
+
+**4.** $1025=4(256)+1$. Byte desimal 4,1; heksadesimal 04 01.
+
+**5.** $171(256)+205=43981$.
+
+**6.** FFFF, karena 65536−1=65535.
+
+**7.** w=32768, q=−32768, v=−128.
+
+**8.** q=32767, v=127.99609375.
+
+**9.** Tidak, seluruh status byte harus tepat 00 atau 01.
+
+**10.** Tidak, maksimum empat byte.
+
+**11.** Dua byte.
+
+**12.** Empat byte.
+
+**13.** Tidak, lima byte.
+
+**14.** Tolak; panjang yang benar 11 byte.
+
+**15.** Big-endian 01 00 berarti 256, sedangkan 00 01 berarti 1.
+
+**16.** Jumlah 167+1=168, sehingga checksum 88=0x58.
+
+**17.** Jumlah 167+1+1+1+255+255=680. Sisa 168, sehingga checksum 88=0x58.
+
+**18.** Jumlah 167+1+1+1+65=235. Checksum 21=0x15.
+
+**19.** Tidak, delta total +1.
+
+**20.** Tidak, perubahan satu byte checksum menghasilkan delta nonnol.
+
+**21.** Checksum lolos karena jumlah ID byte tetap 1. ID berubah dari 1 menjadi 256.
+
+**22.** Checksum hanya menguji kongruensi. Domain status merupakan syarat terpisah.
+
+**23.** Tidak. UTF-8 tidak sah ditolak walaupun checksum benar.
+
+**24.** $E(D(f))=f$ dapat gagal jika f diterima setelah teks diubah. Decoder baru itu juga melanggar kebijakan R1 untuk menolak input cacat.
+
+**25.** Persamaan c≡−sum(prefix) modulo 256 memiliki tepat satu wakil integer pada 0..255.
+
+**26.** Tidak. Byte tersebut boleh muncul pada ID, q, label yang sah sebagai byte lanjutan pada konteks tertentu, atau checksum. Satu byte penanda tidak cukup memulihkan batas.
+
+**27.** Tidak, kesamaan record mengikuti urutan scalar, bukan tampilan visual.
+
+**28.** −32768 dan 32767.
+
+**29.** 65536.
+
+**30.** Ya, q=128.
+
+**31.** Tidak, 256/3 bukan integer.
+
+**32.** q=0, integer genap pada seri 0 dan 1.
+
+**33.** q=2, integer genap pada seri 1 dan 2.
+
+**34.** Tidak, jumlah −34000 di bawah −32768.
+
+**35.** Saturasi −32768; wrap $-34000+65536=31536$.
+
+**36.** $2^{16}\cdot2\cdot2^{16}=2^{33}$.
+
+**37.** $2^{33}2^7=2^{40}$.
+
+**38.** Tidak; checksum ditentukan secara unik.
+
+**39.** $256^{10}=2^{80}$.
+
+**40.** Tidak. Itu batas atas dari desain prefix penuh, bukan batas bawah atau bukti minimalitas.
+
+**41.** Nol.
+
+**42.** 1/255 untuk checksum saja; pemeriksaan field mungkin menolak sebagian frame yang lolos.
+
+**43.** 1/256 karena tepat satu nilai final byte memenuhi kongruensi.
+
+**44.** $1-(255/256)^2=511/65536$.
+
+**45.** Tidak. Uji hingga hanya memberikan bukti empiris terbatas pada kondisi dan data yang dipakai. Bukti seluruh domain membutuhkan pembuktian kesesuaian implementasi terhadap spesifikasi atau enumerasi lengkap dengan batas domain yang jelas.
+
+#### Evaluasi mandiri
+
+**E1.** Rancang frame R1 untuk ID 513, status 0, q=256, label ASCII "Z". Tulis semua byte dan checksum.
+
+**E2.** Dekode prefix A7 01 01 00 FF FF 80 01, lalu hitung checksum dan nilai v.
+
+**E3.** Berikan alasan formal mengapa decoding word signed 16-bit membalik encoding untuk semua q dalam domain.
+
+**E4.** Konversi x=0.3 ke skala R1, cari q, nilai tersimpan dan galat absolut.
+
+**E5.** Jika label hanya terdiri dari tepat empat byte ASCII, hitung jumlah record sah. Bandingkan terhadap jumlah pola byte mentah dari panjang frame yang sesuai.
+
+**E6.** Bangun dua frame sah dengan status, label, q dan checksum sama tetapi ID berbeda. Jelaskan alasan checksum tidak mendeteksi perubahan.
+
+**E7.** Kandidat memiliki label ED A0 80 yang menandai surrogate dalam bentuk tiga byte. Field lain sah dan checksum benar. Apakah decoder menerima? Mengapa?
+
+**E8.** Buktikan peluang lolos checksum di model dua delta uniform independen nonnol. Sebutkan keterbatasan kesimpulan tersebut.
+
+**E9.** Untuk 50 kandidat, tiap kandidat lolos checksum dengan peluang 1/256, tetapi independensi tidak diketahui. Beri batas atas peluang setidaknya satu lolos. Bandingkan dengan formula bila semuanya independen.
+
+**E10.** Seseorang mengklaim "format berhasil roundtrip pada tiga contoh, artinya semua frame aman dan cepat". Pisahkan bagian yang membutuhkan teorema, bagian yang membutuhkan pengujian perangkat, dan bagian yang salah karena keterbatasan checksum.
+
+#### Pembahasan evaluasi
+
+**E1.** ID 513=0x0201, q=256=0x0100. ASCII Z=0x5A dan L=1.
+
+```text
+A7 01 00 01 02 01 01 00 5A
+```
+
+Jumlah 167+1+1+2+1+1+90=263; sisa 7 modulo 256. Checksum 249=0xF9. Frame lengkap:
+
+```text
+A7 01 00 01 02 01 01 00 5A F9
+```
+
+**E2.** Status 1, L=0, ID=65535, word q=0x8001=32769; q=−32767. Nilai v=−127.99609375. Jumlah prefix $167+1+1+255+255+128+1=808$. Sisa 40, checksum 216=0xD8.
+
+**E3.** Jika q≥0, word w=q berada di 0..32767 sehingga decoder memilih w. Jika q negatif, w=q+65536 berada di 32768..65535 sehingga decoder memilih w−65536=q. Dua rentang tidak tumpang tindih dan mencakup seluruh word.
+
+**E4.** $256x=76.8$, pembulatan q=77. Nilai $77/256=0.30078125$, galat absolut 0.00078125, lebih kecil dari 1/512.
+
+**E5.** Record sah $2^{33}\cdot128^4=2^{61}$. Panjang frame 13 byte, pola mentah $2^{104}$. Rasio untuk subset ASCII tepat empat byte adalah $2^{-43}$ dari seluruh pola panjang 13; ini bukan fraksi seluruh frame sah UTF-8.
+
+**E6.** Gunakan record kosong, status 0, q=0, ID 1 atau 256. Prefix masing-masing A7 01 00 00 00 01 00 00 dan A7 01 00 00 01 00 00 00. Jumlah keduanya 169, checksum 87=0x57. Keduanya frame sah dengan ID berbeda. Perubahan menukar dua byte dan mempertahankan checksum.
+
+**E7.** Tolak. UTF-8 well-formed tidak boleh mengodekan surrogate U+D800..U+DFFF. Checksum adalah pengujian terpisah; checksum benar tidak memperbaiki teks yang tidak sah.
+
+**E8.** Ada 255 kemungkinan delta pertama. Untuk setiap delta pertama, tepat satu delta kedua nonnol yang meniadakannya modulo 256. Dari $255^2$ pasangan seragam independen, 255 lolos; peluang 1/255. Ini hanya model perubahan dua byte nontrivial dengan delta seragam independen dan pemeriksaan checksum saja; tidak menyatakan laju kerusakan nyata.
+
+**E9.** Union bound memberi paling banyak 50/256=25/128. Bila independen, peluang eksak setidaknya satu lolos $1-(255/256)^{50}$. Formula eksak independen tidak dibenarkan dari marginal saja.
+
+**E10.** Tiga contoh bukan bukti roundtrip untuk semua record; teorema invers harus menggunakan definisi domain dan byte. Kecepatan memerlukan implementasi aktual, perangkat, beban dan metode pengukuran. Keamanan universal justru salah karena perubahan dua byte dapat lolos checksum dan checksum bisa dihitung ulang.
+
+#### Sumber dan catatan pengujian
+
+- Lehman, Leighton, Meyer, *Mathematics for Computer Science*, revisi Mei 2015 (K6), Bab 14 §§14.1–14.5/14.8–14.9 hlm. 551–564, 572–587 (pencacahan dan pigeonhole), Bab 16–19 hlm. 667–817 (model peluang, independensi, estimator), dengan materi yang sudah diaudit dalam bab RDI sebelumnya. [PDF resmi MIT OCW](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf).
+- [RISC-V Unprivileged ISA](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), §1.1 (K19); [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html), §§4,6,8 (K20); dasar bit dan konversi dibahas pada Bab 1–2. Frame R1 bukan encoding standar dari dokumen tersebut.
+- [WG14 N1275 draft TR](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1275.pdf), §4 (K23); [ARM CMSIS-DSP Fixed Point](https://arm-software.github.io/CMSIS-DSP/latest/group__FIXED.html) (K24), sebagai dasar model skala, pembulatan dan pembatasan. Bukan klaim bahwa format R1 mengikuti ABI tertentu.
+- [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html), §§3–4 dan 10; [Unicode 16.0.0 Core Specification, Chapter 3](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/), §§3.8–3.11. Syarat format UTF-8, scalar dan normalisasi dibaca dari sumber resmi; R1 sendiri memilih untuk tidak menormalisasi atau mengganti urutan rusak.
+- Frame R1, contoh byte, model perubahan modular, pembuktian, latihan dan pembahasan adalah rancangan orisinal untuk sintesis. Tidak ada klaim benchmark runtime, kepatuhan kontrak implementasi tertentu, atau pengujian perangkat nyata. Perhitungan spesifikasi dapat diperiksa ulang dengan aritmetika yang ditulis. Pemeriksaan silang kalkulasi terpisah mencakup 65.536 word signed (nol ketidaksesuaian invers), 12.495 substitusi satu byte pada lima frame contoh (nol checksum lolos), dan seluruh 65.025 pasangan delta nonnol (255 lolos, tepat 1/255). Pemeriksaan ini bukan pengujian decoder UTF-8 lengkap atau implementasi produksi.
+
+### Bab 14.1 B — Evaluasi akhir domain
+
+#### RDI14.04 — Evaluasi akhir Representation of Information & Discrete Mathematics
+
+Evaluasi ini menguji apakah kamu dapat berpindah dari pola bit ke nilai, dari nilai ke struktur, lalu dari struktur ke penalaran peluang. Tujuannya bukan mengenali istilah tanpa bisa menggunakan definisinya.
+
+Kerjakan dalam dua tahap. Pertama, jawab soal 1–70 tanpa melihat pembahasan. Masing-masing kelompok berisi lima soal dari satu bab. Kedua, selesaikan empat kasus integrasi. Tuliskan asumsi, satuan, lebar representasi, dan alasan pemilihan metode apabila relevan.
+
+Tidak perlu compiler, kalkulator khusus, atau pengetahuan bahasa C. Jika nilai eksak berbentuk pecahan, akar, perpangkatan atau deret sederhana, jawaban eksak sudah memadai.
+
+#### Bagian I — Soal singkat
+
+##### Bab 1 — Bit, basis dan representasi
+
+**1.** Berapa banyak pola berbeda pada word 11 bit? Berapa bit minimum untuk memberi kode berbeda bagi 1300 objek?
+
+**2.** Konversikan bilangan biner 11010101 ke desimal dan heksadesimal.
+
+**3.** Konversikan 173 desimal ke basis 5 dengan pembagian Euclid berulang.
+
+**4.** Tentukan nilai numeral $243_5$ menggunakan skema Horner.
+
+**5.** Satu objek memiliki kode 19 bit. Jika kode disimpan utuh dalam byte 8-bit, berapa byte minimum dan berapa bit kapasitas tambahan? Apakah bit tambahan selalu menambah jumlah objek yang sah pada spesifikasi awal?
+
+##### Bab 2 — Integer mesin dan modulo
+
+**6.** Berikan rentang unsigned dan signed two's complement untuk word 10 bit.
+
+**7.** Enkode nilai −37 pada signed two's complement 8 bit. Tulis word unsigned desimal dan heksadesimal.
+
+**8.** Dekode pola 10011110 sebagai unsigned 8 bit dan signed two's complement 8 bit.
+
+**9.** Jika dua word signed 8 bit mewakili 100 dan 50, hitung hasil matematis penjumlahan, word hasil modulo 256, dan interpretasi signed. Identifikasi overflow.
+
+**10.** Tentukan sisa Euclid dari −23 modulo 7 dan buktikan bahwa 19+37 kongruen dengan 0 modulo 7. Jelaskan mengapa kongruensi tidak berarti kesamaan integer.
+
+##### Bab 3 — Fixed-point dan floating-point
+
+**11.** Skala fixed-point signed 12 bit adalah 1/16. Berikan rentang nilai representabel dan langkah antar nilai.
+
+**12.** Dengan skala soal 11 dan pembulatan nearest-even, konversi x=1.65625. Cari q dan nilai representabel.
+
+**13.** Pada signed 12 bit berskala 1/16, hitung hasil saturasi dari penjumlahan q=1700 dan q=600. Bandingkan hasil wrap dan hasil matematis.
+
+**14.** Nilai 13/8 ditulis dalam biner ternormalisasi berbentuk $1.f\times2^e$. Tulis bentuk tersebut. Apakah nilai ini bisa disimpan secara eksak pada format biner dengan presisi signifikan 4 bit?
+
+**15.** Sebuah floating-point biner mainan memiliki empat bit signifikan termasuk bit awal 1, rentang eksponen cukup, dan rounding nearest-even. Bulatkan $1.0011_2$ ke format. Jelaskan tie dan bit genap. Sebutkan mengapa model ini tidak menyatakan seluruh aturan IEEE 754.
+
+##### Bab 4 — Teks, Unicode dan byte encoding
+
+**16.** Jelaskan perbedaan byte, code point, Unicode scalar value dan grapheme cluster melalui satu contoh: huruf "é" bisa ditulis sebagai U+00E9 atau U+0065 diikuti U+0301.
+
+**17.** Hitung jumlah byte UTF-8 dari urutan scalar U+0042, U+00E9, U+1F600.
+
+**18.** Apakah byte C0 AF merupakan UTF-8 valid? Mengapa?
+
+**19.** Sebuah scalar suplementer U+1F600 dienkode sebagai pasangan surrogate UTF-16 D83D DE00. Berapa code unit dan byte pada UTF-16LE? Tulis urutan byte heksadesimal.
+
+**20.** Enkode byte desimal 77,97 dalam Base64 standar dengan padding (alfabet A–Z, a–z, 0–9, +, /). Apakah Base64 menyembunyikan data secara kriptografis?
+
+##### Bab 5 — Boolean, mesin keadaan dan batas
+
+**21.** Buat tabel kebenaran $(A\land B)\lor(\neg A\land C)$ untuk empat kombinasi A,B dengan C=1. Jelaskan fungsi pemilihnya.
+
+**22.** Buktikan dengan hukum De Morgan bahwa $\neg(A\lor B)\land C$ sama dengan $\neg A\land\neg B\land C$.
+
+**23.** Rancang automaton deterministik yang menerima tepat rangkaian bit dengan jumlah 1 genap (termasuk kosong). Nyatakan keadaan awal, keadaan menerima, dan transisi untuk 0 serta 1.
+
+**24.** Pada mesin soal 23, lacak input 10111. Apakah diterima? Jelaskan invariant state.
+
+**25.** Mesin deterministik mempunyai 3 bit keadaan internal dan tidak memiliki penyimpanan lain. Berapa banyak keadaan internal maksimum? Mengapa fakta ini membatasi kemampuannya menyimpan nilai integer yang terus tumbuh tanpa batas?
+
+##### Bab 6 — Pencacahan kombinatorial
+
+**26.** Enam label berbeda ditempatkan pada tiga posisi berurutan tanpa pengulangan. Berapa susunan?
+
+**27.** Dari sembilan objek, pilih empat tanpa urutan. Berapa pilihan?
+
+**28.** Berapa solusi integer nonnegatif $x_1+x_2+x_3=7$?
+
+**29.** Berapa banyak susunan huruf berbeda dari kata "MAMA"?
+
+**30.** Dalam himpunan 50 objek, 20 berada di A, 18 di B dan 8 di keduanya. Berapa banyak di luar A∪B? Jelaskan pengurangan duplikasi.
+
+##### Bab 7 — Deret pembangkit dan rekurensi
+
+**31.** Untuk deret formal $F(z)=1+2z+3z^2+\cdots$, tentukan koefisien $[z^2]F(z)$. Apakah kita harus mengevaluasi konvergensi numerik untuk membaca koefisien formal?
+
+**32.** Cari koefisien $[z^4](1+z+z^2)^3$. Tafsirkan sebagai banyak triple bilangan 0,1,2 dengan jumlah 4.
+
+**33.** Rekurensi $a_0=2,a_{n+1}=3a_n+1$. Hitung $a_1,a_2,a_3$.
+
+**34.** Jika $a_0=0,a_1=1$ dan $a_{n+2}=a_{n+1}+a_n$, cari $a_2,a_3,a_4,a_5$. Mengapa dua kondisi awal diperlukan?
+
+**35.** Untuk $a_n=2^n$, tulis deret pembangkit formal $A(z)$ sebagai pecahan rasional dan jelaskan dengan deret geometri.
+
+##### Bab 8 — Graf, poset dan ketergantungan
+
+**36.** DAG mempunyai sisi A→C, B→C, C→D. Berikan satu urutan topologis dan jelaskan mengapa D tidak boleh mendahului C.
+
+**37.** Pada 36, jika setiap tugas berdurasi satu dan tersedia prosesor tanpa batas, berapa waktu minimum untuk semua tugas? Berikan batas bawah dan jadwal yang mencapainya.
+
+**38.** Pada poset pembagian $\{1,2,3,6\}$ dengan $a\preceq b$ jika a membagi b, berikan rantai maksimum dan antirantai terbesar beserta ukurannya.
+
+**39.** Relasi pada integer didefinisikan oleh $a\sim b$ jika 4 membagi a−b. Tunjukkan tiga sifat relasi ekuivalen dan banyak kelas.
+
+**40.** Graf berarah memiliki sisi A→B, B→A, B→C, C→D, D→C. Tentukan strongly connected components, lalu graf kondensasi antar komponen.
+
+##### Bab 9 — Fondasi peluang
+
+**41.** Ruang sampel tiga hasil a,b,c bermassa 0.2,0.3,0.5. Hitung peluang $\{a,c\}$ dan komplemennya.
+
+**42.** Sebuah cabang dipilih dengan peluang 1/4 dan memiliki dua daun seragam. Cabang lain dengan peluang 3/4 memiliki tiga daun seragam. Beri bobot seluruh daun.
+
+**43.** Dua kartu diambil tanpa pengembalian dari empat label berbeda, tiga bertanda T. Cari peluang keduanya T.
+
+**44.** Empat kode seragam independen dari 10 kode. Cari peluang setidaknya satu tabrakan.
+
+**45.** Percobaan bit independen sukses dengan peluang 0.2 setiap kali. Buktikan bahwa peluang tidak pernah sukses nol, tanpa mengklaim batas deterministik waktu berhenti.
+
+##### Bab 10 — Peluang bersyarat dan independensi
+
+**46.** $P(A)=0.4,P(B)=0.5,P(A\cap B)=0.1$. Cari $P(A\mid B)$, $P(B\mid A)$, dan uji independensi.
+
+**47.** Tiga mode memiliki bobot 0.2,0.3,0.5 dan peluang alarm bersyarat 0.5,0.2,0.1. Cari total peluang alarm.
+
+**48.** Prior kelas cacat 0.1; peluang alarm jika cacat 0.8, jika baik 0.2. Cari posterior cacat setelah alarm.
+
+**49.** Dua kejadian bermassa 0.4 dan 0.6 saling lepas. Apakah independen? Jelaskan.
+
+**50.** X,Y adalah bit independen adil dan Z=XOR(X,Y). Hitung peluang X=1,Z=1 dan peluang ketiga bit 1. Jelaskan perbedaan independensi pasangan dan bersama.
+
+##### Bab 11 — Variabel acak dan ekspektasi
+
+**51.** X mempunyai nilai −1,2,3 dengan massa 0.2,0.5,0.3. Cari mean, CDF di 2, dan massa X²=9.
+
+**52.** Untuk X binomial n=5,p=0.4, cari peluang tepat dua sukses.
+
+**53.** Waktu tunggu geometrik dengan parameter 1/3. Cari ekspektasi jumlah percobaan termasuk sukses, dan peluang sukses pertama pada percobaan ketiga.
+
+**54.** Enam indikator mempunyai peluang masing-masing 1/4. Cari ekspektasi jumlah, walaupun tidak independen.
+
+**55.** Empat label seragam independen. Cari ekspektasi banyak pembacaan untuk mengumpulkan seluruh label.
+
+##### Bab 12 — Variansi dan konsentrasi
+
+**56.** X nonnegatif dengan rata-rata 5. Berikan batas Markov untuk X≥25.
+
+**57.** X bernilai 0,2,4 seragam. Cari mean dan variansi.
+
+**58.** Mean X=10 dan simpangan baku 3. Beri batas Chebyshev untuk jarak minimal 6 dan Cantelli untuk X≥16.
+
+**59.** Berapa ukuran sampel Bernoulli independen yang cukup menurut Chebyshev konservatif agar peluang galat ≥0.1 paling banyak 0.02?
+
+**60.** Jika $S$ jumlah 200 indikator independen dengan p=0.1, tulis batas Chernoff untuk S≥40. Apakah formula membuktikan tingkat kesalahan perangkat fisik aktual?
+
+##### Bab 13 — Random walk
+
+**61.** Jalan adil pada titik 0..7 mulai di 2. Cari peluang mencapai 7 sebelum 0.
+
+**62.** Pada 61, cari mean waktu serap.
+
+**63.** Jalan bias p=2/3, T=4, mulai 1. Cari peluang mencapai T sebelum 0.
+
+**64.** Jalan adil tak berbatas dari i=1 menuju batas 0. Apa peluang akhirnya mencapai 0 dan apakah mean waktu berhenti berhingga?
+
+**65.** Graf dua simpul dengan matriks transisi baris ((0.6,0.4),(0.2,0.8)). Cari distribusi stasioner.
+
+##### Bab 14 — Sintesis representasi
+
+**66.** Dalam frame R1 dari Bab 14.1 A, label memiliki tiga byte. Berapa panjang total dan offset checksum?
+
+**67.** Pada frame R1, q signed word 0xFE00. Cari q dan nilai berskala.
+
+**68.** Prefix frame A7 01 00 00 00 02 00 00. Hitung checksum.
+
+**69.** Dua delta byte independen uniform pada residu nonnol modulo 256. Berapa peluang checksum R1 gagal mendeteksi perubahan? Apa syarat yang membatasi klaim itu?
+
+**70.** Jelaskan beda bukti $D(E(d))=d$ pada spesifikasi dengan pengujian bahwa suatu implementasi aktual mengikuti spesifikasi.
+
+#### Bagian II — Empat kasus integrasi
+
+##### Kasus A — Integer tetap, skala dan floating-point
+
+Sebuah model nilai menggunakan word signed 12-bit dengan skala 1/32. Untuk input yang bukan kelipatan skala, konversi ke integer terdekat, ties-to-even, lalu tolak jika di luar rentang. Selain itu, kita bandingkan dengan floating-point biner mainan presisi 4 bit signifikan dan rentang eksponen cukup.
+
+**A1.** Tentukan rentang integer q dan rentang nilai fisik v.
+
+**A2.** Konversi x=−1.046875 ke fixed-point. Berikan kedua kandidat pada tie, pilih q sesuai aturan, dan cari nilai tersimpan.
+
+**A3.** Enkode q dari A2 sebagai word unsigned 12-bit dalam heksadesimal tiga digit.
+
+**A4.** Tambahkan q=1450 dan q=750. Tentukan hasil matematis, hasil wrap 12-bit signed, hasil saturasi dan hasil kontrak yang menolak overflow.
+
+**A5.** Bulatkan nilai $1.1011_2$ ke floating-point mainan. Jelaskan mengapa galat fixed-point yang konstan dalam domain tidak sama dengan jarak antara bilangan floating-point di semua eksponen.
+
+##### Kasus B — Unicode dan framing yang dapat dibalik
+
+Gunakan format R1 persis seperti Bab 14.1 A. Sebuah record memiliki ID 770, status 1, q=−640, dan label U+0041 diikuti U+00E9 (Aé).
+
+**B1.** Tulis UTF-8 label dan panjang L. Jelaskan mengapa L bukan jumlah scalar.
+
+**B2.** Tulis header 8 byte dan hitung nilai v.
+
+**B3.** Hitung checksum dan tulis frame lengkap.
+
+**B4.** Untuk label berikut, tentukan apakah diterima oleh domain R1 dan berikan alasan: C0 80; F0 9F 98 80; 41 F0 9F 98 80; ED A0 80.
+
+**B5.** Buktikan checksum tidak selalu mendeteksi pertukaran byte. Berikan perubahan ID B3 yang tidak mengubah checksum, lalu jelaskan efeknya pada roundtrip dan interpretasi data.
+
+##### Kasus C — Graf tugas dan pencacahan susunan
+
+Lima tugas A,B,C,D,E masing-masing berdurasi satu. Dependensi: A→C, B→C, B→D, C→E, D→E. Semua tugas berbeda. Eksekusi hanya boleh dimulai setelah seluruh pendahulu selesai.
+
+**C1.** Beri dua urutan topologis berbeda.
+
+**C2.** Hitung jumlah seluruh urutan topologis dengan pemisahan menurut tugas awal dan tugas kedua.
+
+**C3.** Dengan prosesor tak terbatas, cari makespan minimum (waktu total penyelesaian). Buktikan melalui rantai dan jadwal.
+
+**C4.** Dalam poset keterjangkauan tugas, beri antirantai terbesar dan buktikan lebar 2 dengan partisi menjadi dua rantai.
+
+**C5.** Buktikan bahwa menambahkan sisi E→A membuat graf bukan DAG, lalu jelaskan mengapa tidak ada urutan topologis.
+
+##### Kasus D — Audit probabilitas checksum dan sampling
+
+Dalam model tertentu, satu kandidat frame diuji dengan final byte uniform independen dari prefix. Jadi kandidat lolos checksum dengan peluang r. Akan tetapi, kita belum memastikan bahwa kandidat yang lolos checksum juga memenuhi semua field format.
+
+**D1.** Tentukan r. Jika 20 kandidat independen, hitung ekspektasi jumlah yang lolos serta variansinya.
+
+**D2.** Berikan formula eksak peluang setidaknya satu kandidat lolos dari 20 kandidat independen. Jika tidak diketahui independensi antar kandidat tetapi marginal tetap r, berikan batas gabungan.
+
+**D3.** Dalam model berbeda, tepat satu byte pada frame sah diganti oleh byte lain. Berapa peluang checksum lolos? Jelaskan mengapa ini tidak bertentangan dengan D1.
+
+**D4.** Untuk mengestimasi tingkat lolos aktual dengan indikator Bernoulli independen, berapa sampel cukup menurut Chebyshev konservatif untuk galat 0.025 dan peluang gagal paling banyak 0.05? Jelaskan arti cakupan prosedur.
+
+**D5.** Suatu alat mencatat nol kandidat lolos pada 100 pengujian. Apakah itu membuktikan r aktual nol? Bedakan bukti matematika pada D1–D3 dari hasil pengamatan serta klaim performa atau integritas keamanan.
+
+#### Pembahasan Bagian I
+
+##### Bab 1
+
+**1.** Ada $2^{11}=2048$ pola. Karena $2^{10}=1024\lt1300\leq2048$, minimum 11 bit.
+
+**2.** Bobot posisi bernilai $128+64+16+4+1=213$. Kelompok empat bit 1101 dan 0101 membentuk D5 heksadesimal.
+
+**3.** Pembagian: 173=5(34)+3, 34=5(6)+4, 6=5(1)+1, 1=5(0)+1. Baca sisa terbalik: $1143_5$.
+
+**4.** $(2\cdot5+4)\cdot5+3=73$.
+
+**5.** $\lceil19/8\rceil=3$ byte atau 24 bit. Ada lima bit penyimpanan tambahan. Jika spesifikasi menetapkannya nol, tidak ada nilai abstrak baru; representasi sah masih dibatasi kode 19-bit.
+
+##### Bab 2
+
+**6.** Unsigned 0..1023; signed −512..511. Kedua interpretasi memiliki 1024 pola yang sama.
+
+**7.** $256-37=219=0xDB$. Decoder signed memulihkan 219−256=−37.
+
+**8.** Unsigned $128+16+8+4+2=158$. Signed 158−256=−98.
+
+**9.** Jumlah matematis 150 di luar rentang signed −128..127. Word modulo 256 adalah 150 (0x96), dan interpretasi signed 150−256=−106. Terjadi overflow pada kontrak signed.
+
+**10.** $-23=7(-4)+5$, sisa 5. $19+37=56=7\cdot8$, sehingga kongruen nol modulo 7. Integer 56 dan 0 berbeda; selisihnya kelipatan 7.
+
+##### Bab 3
+
+**11.** q berada pada −2048..2047, jadi v dari −128 sampai $2047/16=127.9375$ dengan langkah 1/16.
+
+**12.** $16x=26.5$, tepat di antara 26 dan 27. Pilih 26 karena genap; nilai $26/16=1.625$.
+
+**13.** Jumlah mentah 2300 melampaui 2047. Saturasi 2047, nilai 127.9375. Wrap 2300−4096=−1796, nilai −112.25. Hasil matematis $2300/16=143.75$ tidak representabel.
+
+**14.** $13/8=1.101_2\times2^0$. Empat bit signifikan (1,1,0,1) cukup; eksak.
+
+**15.** Kandidat representabel terdekat adalah $1.001_2$ dan $1.010_2$. Input $1.0011_2$ tepat di tengah. Pilih $1.010_2$ karena bit signifikan terakhir 0 (genap). Model ini menyatakan presisi dan pembulatan saja, tidak seluruh format eksponen, subnormal, exception, NaN, infinity, dan aturan IEEE 754 lainnya.
+
+##### Bab 4
+
+**16.** Byte adalah delapan bit dalam kasus ini. Code point adalah posisi integer dalam himpunan kode Unicode, sedangkan scalar value mengecualikan surrogate. U+00E9 satu scalar; U+0065 U+0301 dua scalar. Keduanya dapat menampilkan satu grapheme cluster "é". Bentuk pertama dua byte UTF-8; bentuk kedua tiga byte. Kesamaan tampilan tidak menyatakan kesamaan urutan byte.
+
+**17.** U+0042 satu byte, U+00E9 dua byte, U+1F600 empat byte. Total tujuh byte.
+
+**18.** Tidak. Byte C0 tidak dapat memulai urutan UTF-8 well-formed; C0 AF merupakan bentuk nonterpendek yang mencoba mengodekan U+002F. UTF-8 mensyaratkan representasi valid terpendek untuk nilai scalar.
+
+**19.** Dua code unit 16-bit, empat byte. Little-endian menulis byte rendah dahulu pada tiap unit: 3D D8 00 DE.
+
+**20.** Bit dua byte adalah 01001101 01100001. Gabung menjadi kelompok 010011,010110,000100 setelah dua bit nol padding internal; indeks 19,22,4 memberi T,W,E. Hasil TWE= dengan satu tanda padding. Base64 adalah encoding yang dapat dibalik tanpa kunci, bukan enkripsi.
+
+##### Bab 5
+
+**21.** Dengan C=1, empat kombinasi A,B: 00→1,01→1,10→0,11→1. Ketika A=0, keluaran C; ketika A=1, keluaran B. Ini fungsi pemilih.
+
+**22.** Hukum De Morgan memberi $\neg(A\lor B)=\neg A\land\neg B$. Gabungkan dengan C dan gunakan asosiativitas $\land$.
+
+**23.** Dua keadaan G (genap) dan J (ganjil). Awal dan penerima G. Input 0 tidak mengubah keadaan. Input 1 menukar G dan J.
+
+**24.** Jejak G→J→J→G→J→G. Diterima karena terdapat empat 1. Invariant: keadaan G tepat ketika jumlah 1 pada prefix yang sudah dibaca genap. Transisi mempertahankan invariant.
+
+**25.** Paling banyak $2^3=8$ konfigurasi. Jika harus menyimpan setiap integer berbeda secara tepat, integer tak hingga banyak akan dipetakan ke keadaan yang sama menurut pigeonhole. Tidak semua nilai dapat dipertahankan tanpa penyimpanan lain atau perubahan model.
+
+##### Bab 6
+
+**26.** $6\cdot5\cdot4=120$.
+
+**27.** $\binom94=126$.
+
+**28.** Stars-and-bars memberi $\binom{7+3-1}{3-1}=\binom92=36$.
+
+**29.** $\frac{4!}{2!2!}=6$.
+
+**30.** $\lvert A\cup B\rvert=20+18-8=30$, karena 8 anggota irisan dihitung dua kali dalam penjumlahan awal. Di luar gabungan ada 50−30=20.
+
+##### Bab 7
+
+**31.** Koefisien $z^2$ adalah 3. Deret formal memperlakukan koefisien sebagai urutan aljabar; tidak perlu menetapkan nilai z numerik atau konvergensi untuk operasi koefisien hingga.
+
+**32.** Triple yang mungkin adalah permutasi (0,2,2) tiga buah, dan permutasi (1,1,2) tiga buah. Total enam.
+
+**33.** $a_1=3(2)+1=7$, $a_2=22$, $a_3=67$.
+
+**34.** $a_2=1,a_3=2,a_4=3,a_5=5$. Rekurensi menggunakan dua nilai sebelumnya, sehingga dua kondisi awal menentukan urutan secara unik melalui induksi.
+
+**35.** $A(z)=\sum_{n\geq0}2^nz^n=1/(1-2z)$ sebagai deret formal. Kalikan dengan 1−2z; seluruh koefisien derajat positif saling menghilangkan, konstanta tersisa 1. Jika ditafsirkan numerik, deret geometri konvergen untuk $\lvert2z\rvert\lt1$.
+
+##### Bab 8
+
+**36.** A,B,C,D adalah satu urutan topologis. Sisi C→D mewajibkan C lebih dahulu dari D.
+
+**37.** Rantai A→C→D panjang tiga tugas, sehingga butuh minimal tiga satuan waktu. Jalankan A,B bersamaan pada waktu 1, C pada waktu 2, D pada waktu 3. Batas tercapai.
+
+**38.** Rantai maksimum 1,2,6 (atau 1,3,6), panjang tiga. Antirantai terbesar $\{2,3\}$, ukuran dua, sebab 2 tidak membagi 3 dan sebaliknya; 1 dan 6 dapat dibandingkan dengan semua anggota.
+
+**39.** Refleksif karena 4 membagi 0. Simetris karena jika 4 membagi a−b maka membagi -(a−b). Transitif karena penjumlahan kelipatan 4 tetap kelipatan 4. Empat kelas unik ditentukan oleh sisa 0,1,2,3.
+
+**40.** Komponen SCC $\{A,B\}$ dan $\{C,D\}$, masing-masing saling terjangkau. Kondensasi mempunyai satu sisi dari komponen AB ke CD; tidak ada jalan balik.
+
+##### Bab 9
+
+**41.** Peluang $\{a,c\}$ adalah 0.7; komplemennya $\{b\}$ bermassa 0.3.
+
+**42.** Dua daun pertama masing-masing $(1/4)/2=1/8$. Tiga daun kedua masing-masing $(3/4)/3=1/4$. Jumlah massa satu.
+
+**43.** $(3/4)(2/3)=1/2$.
+
+**44.** Peluang tidak tabrakan adalah $1(9/10)(8/10)(7/10)=0.504$. Komplemennya 0.496.
+
+**45.** Peluang gagal dalam n uji pertama adalah $0.8^n$. Kejadian tidak pernah sukses terkandung di dalam masing-masing kejadian tersebut, sehingga massanya paling banyak $0.8^n$ untuk semua n dan karenanya nol. Ini bukan jaminan sukses sebelum suatu n tertentu.
+
+##### Bab 10
+
+**46.** $P(A\mid B)=0.1/0.5=0.2$. $P(B\mid A)=0.1/0.4=0.25$. Hasil kali marginal 0.2, berbeda dari massa irisan 0.1; tidak independen.
+
+**47.** $0.2(0.5)+0.3(0.2)+0.5(0.1)=0.21$.
+
+**48.** Massa cacat dan alarm 0.08. Massa baik dan alarm 0.18. Posterior $0.08/0.26=4/13$.
+
+**49.** Tidak independen; irisan nol, hasil kali marginal 0.24.
+
+**50.** Untuk X=1,Z=1, tepat pasangan X=1,Y=0, massa 1/4. Ketiga bit 1 mustahil, tetapi hasil kali marginal 1/8. Kesetaraan semua pasangan tidak memastikan independensi keluarga bersama.
+
+##### Bab 11
+
+**51.** Mean $-0.2+1+0.9=1.7$, CDF di 2 adalah 0.7. Massa X²=9 hanya berasal dari X=3, yaitu 0.3.
+
+**52.** $\binom52(0.4)^2(0.6)^3=0.3456$.
+
+**53.** E[T]=3, $P(T=3)=(2/3)^2(1/3)=4/27$.
+
+**54.** $6(1/4)=3/2$. Linearitas berlaku tanpa independensi.
+
+**55.** $4H_4=4(1+1/2+1/3+1/4)=25/3$.
+
+##### Bab 12
+
+**56.** Markov memberi $5/25=1/5$.
+
+**57.** Mean 2. Variansi $\bigl((0-2)^2+(2-2)^2+(4-2)^2\bigr)/3=8/3$.
+
+**58.** Variansi 9. Chebyshev $9/36=1/4$. Cantelli $9/(9+36)=1/5$.
+
+**59.** $n\geq\lceil1/(4(0.02)(0.1)^2)\rceil=1250$.
+
+**60.** Mean 20, faktor c=2. Batas $e^{-20(2\ln2-1)}$. Tidak membuktikan laju fisik; perangkat nyata harus memenuhi asumsi kecocokan model, batas nilai dan independensi serta perlu validasi empiris.
+
+##### Bab 13
+
+**61.** $2/7$.
+
+**62.** $2(7-2)=10$.
+
+**63.** Rasio q/p=1/2. Maka $(1-1/2)/(1-1/16)=8/15$.
+
+**64.** Peluang 1. Mean tak hingga, karena mean waktu serap dengan batas atas buatan T adalah $1(T-1)$ dan waktu menuju 0 tak berbatas tidak lebih kecil dari waktu serap itu.
+
+**65.** Tulis π=(a,1−a). Persamaan a=0.6a+0.2(1−a) memberi 0.6a=0.2, jadi π=(1/3,2/3).
+
+##### Bab 14
+
+**66.** Panjang 9+3=12 byte, offset checksum 8+3=11.
+
+**67.** 0xFE00=65024. q=65024−65536=−512, v=−2.
+
+**68.** Jumlah 167+1+2=170. Checksum 86=0x56.
+
+**69.** Tepat satu delta kedua meniadakan delta pertama dari 255 pilihan nonnol. Peluang checksum gagal mendeteksi 1/255. Ini mensyaratkan dua delta independen uniform nonnol, dan hanya menyatakan lolos checksum, bukan lolos semua validasi atau integritas adversarial.
+
+**70.** Identitas $D(E(d))=d$ adalah teorema untuk setiap d pada domain encoder dan decoder abstrak. Uji implementasi mengecek apakah program aktual mengikuti definisi itu, pada kasus dan lingkungan tertentu. Uji terbatas tidak sendiri membuktikan semua jalur program benar.
+
+#### Pembahasan Bagian II
+
+##### Kasus A — Numerik tetap dan floating-point
+
+**A1.** Signed 12-bit memiliki q dari −2048 hingga 2047. Nilai minimum −2048/32=−64, maksimum $2047/32=63.96875$, langkah 1/32.
+
+**A2.** $32x=-33.5$. Dua kandidat −33 dan −34. Pilih −34 (genap); nilai tersimpan $-34/32=-1.0625$. Galat absolut 0.015625, yaitu setengah langkah.
+
+**A3.** Word unsigned 12-bit untuk q negatif adalah $4096-34=4062$. Bagi ke basis 16, $4062=15(256)+13(16)+14$, sehingga 0xFDE.
+
+**A4.** Jumlah q matematis 2200, nilai $2200/32=68.75$. Wrap modulo 4096 memberikan word 2200 yang ditafsirkan signed sebagai 2200−4096=−1896 sehingga nilai −59.25. Saturasi q=2047, nilai 63.96875. Pada kontrak yang ditentukan, hasil ditolak karena di luar rentang, bukan wrap atau saturasi.
+
+**A5.** Input $1.1011_2$ berada di tengah antara $1.101_2$ dan $1.110_2$. Pilih $1.110_2$ karena bit terakhir signifikan genap. Fixed-point memberi grid dengan jarak tetap 1/32. Floating-point biner dengan presisi 4 memiliki jarak $2^{e-3}$ antara nilai ternormalisasi berurutan pada eksponen e yang sama, sehingga jaraknya tumbuh ketika eksponen naik.
+
+##### Kasus B — Unicode dan framing
+
+**B1.** U+0041 menjadi 41, U+00E9 menjadi C3 A9. Label 41 C3 A9, L=3 byte, tetapi hanya dua scalar.
+
+**B2.** ID 770=0x0302. q=−640, word $65536-640=64896=0xFD80$. Header:
+
+```text
+A7 01 01 03 03 02 FD 80
+```
+
+Nilai v=−640/256=−2.5.
+
+**B3.** Prefix termasuk label:
+
+```text
+A7 01 01 03 03 02 FD 80 41 C3 A9
+```
+
+Jumlah desimal $167+1+1+3+3+2+253+128+65+195+169=987$. Sisa modulo 256 adalah 219. Checksum 37=0x25. Frame lengkap:
+
+```text
+A7 01 01 03 03 02 FD 80 41 C3 A9 25
+```
+
+Panjang 12 byte, jumlah 1024.
+
+**B4.** C0 80 tidak sah karena overlong. F0 9F 98 80 adalah UTF-8 sah untuk U+1F600, empat byte, diterima sebagai label. 41 F0 9F 98 80 sah sebagai UTF-8 tetapi panjang lima byte di luar R1. ED A0 80 mengodekan surrogate, bukan scalar value; tidak sah UTF-8.
+
+**B5.** Ubah dua byte ID 03 02 menjadi 02 03. Jumlah byte tetap 5; checksum tidak berubah. ID berubah dari 770 menjadi $2(256)+3=515$. Frame baru sah dan jika didekode lalu dienkode lagi, frame baru tetap sama. Jadi roundtrip yang benar tidak membuktikan data transit tidak rusak.
+
+##### Kasus C — DAG dan susunan
+
+**C1.** A,B,C,D,E dan B,D,A,C,E keduanya sah.
+
+**C2.** Tugas awal hanya A atau B. Jika A pertama, B harus kedua; setelahnya C,D dapat bertukar, E terakhir. Ada dua urutan. Jika B pertama, tugas kedua A atau D. Bila A kedua, lagi dua urutan. Bila D kedua, A,C,E harus berturut-turut. Total $2+2+1=5$.
+
+**C3.** Rantai A→C→E sepanjang tiga tugas mewajibkan minimal tiga unit waktu. Jadwal A,B pada unit pertama; C,D pada unit kedua; E pada unit ketiga. Makespan 3, tercapai.
+
+**C4.** A dan B tidak sebanding, jadi lebar setidaknya dua. Partisikan menjadi rantai A,C,E dan B,D. Antirantai hanya dapat mengambil paling banyak satu dari tiap rantai, sehingga lebar paling banyak dua. Maka lebar tepat dua.
+
+**C5.** Sisi E→A menutup lintasan A→C→E menjadi siklus A→C→E→A. Urutan topologis mengharuskan A mendahului C, C mendahului E, E mendahului A, kontradiksi. Tidak ada urutan topologis.
+
+##### Kasus D — Probabilitas dan audit
+
+**D1.** Untuk setiap prefix tetap hanya satu final byte dari 256 yang memenuhi checksum. Maka r=1/256. Untuk 20 kandidat independen, jumlah sukses memiliki mean $20/256=5/64$, variansi $20(1/256)(255/256)=1275/16384$.
+
+**D2.** Peluang setidaknya satu lolos jika independen $1-(255/256)^{20}$. Tanpa independensi antar kandidat tetapi marginal tetap, union bound memberi paling banyak $20/256=5/64$.
+
+**D3.** Nol: perubahan nontrivial satu byte menghasilkan delta modular nonnol, sehingga jumlah total tidak kongruen nol. D1 memilih byte final uniform dari semua residu untuk prefix tertentu; D3 mensyaratkan frame awal sah dan penggantian berbeda dari byte asal. Modelnya berbeda.
+
+**D4.** Gunakan $n\geq\lceil1/(4\delta\varepsilon^2)\rceil$. Substitusi δ=0.05 dan ε=0.025 menghasilkan n≥8000. Jika asumsi indikator Bernoulli independen terpenuhi, prosedur interval berbasis rerata dengan radius 0.025 mencakup parameter tetap dengan probabilitas minimal 95 persen pada pengulangan sampling. Bukan posterior otomatis atas interval yang sudah teramati.
+
+**D5.** Tidak. Bahkan jika r positif dan percobaan independen, peluang nol lolos selama 100 uji adalah $(1-r)^{100}$, yang positif untuk $r\lt1$. D1–D3 teorema atas model yang dinyatakan; pengamatan perangkat memerlukan desain uji dan bukti kecocokan model. Checksum bukan autentikasi; kecepatan dan biaya memori memerlukan pengukuran implementasi, bukan kesimpulan dari rumus massa.
+
+#### Rubrik penguasaan
+
+Jumlah skor maksimum adalah **250 poin**.
+
+- Bagian I: 70 soal × 3 poin = 210. Untuk tiap soal, 1 poin untuk definisi atau pendekatan yang tepat, 1 poin bagi langkah penalaran atau perhitungan yang benar, dan 1 poin bagi hasil atau kesimpulan tepat, termasuk syarat bila ditanyakan.
+- Bagian II: empat kasus × 5 subsoal × 2 poin = 40. Pada setiap subsoal, 1 poin untuk model/pembuktian yang tepat dan 1 poin untuk hasil beserta interpretasinya. Pada pertanyaan tanpa angka, kedua poin diberikan untuk dua unsur penalaran yang relevan.
+
+Jawaban benar melalui metode alternatif sah memperoleh skor yang sama. Kesalahan aritmetika kecil sesudah prosedur yang benar tidak otomatis menghapus seluruh poin. Namun jawaban yang mengabaikan asumsi utama (misalnya menganggap semua marginal independen, atau menggunakan wrap sebagai nilai matematis tanpa menyatakan kontrak) kehilangan poin sesuai unsur yang salah.
+
+Gerbang penguasaan yang disarankan:
+
+- Total minimal 200/250 (80 persen).
+- Setiap kelompok lima soal per bab minimal 11/15, agar nilai tinggi di satu topik tidak menutupi kelemahan besar di topik lainnya.
+- Setiap kasus integrasi minimal 7/10.
+
+Jika gagal pada satu kelompok, baca kembali bab yang berkaitan dan kerjakan latihan dengan nilai berbeda sebelum mengulang evaluasi tanpa melihat kunci. Jika gagal pada kasus integrasi, pelajari setiap subsoal secara terpisah dahulu, lalu jelaskan hubungan antarbagiannya.
+
+Skor merupakan alat diagnosis pembelajaran, bukan sertifikasi formal. Naskah dan peta cakupan yang lengkap tidak membuktikan bahwa setiap pembaca telah menguasai semua unit atau setiap contoh sudah diuji dalam program produksi.
+
+#### Sumber dan batas cakupan
+
+Evaluasi ini disusun sebagai soal asli yang menggunakan definisi dan pembuktian dari seluruh 14 bab domain Representation of Information & Discrete Mathematics. Sumber konsep primer yang diterapkan dalam naskah domain meliputi:
+
+- Lehman, Leighton, Meyer, [*Mathematics for Computer Science* (revisi 18 Mei 2015)](https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf), bab tentang poset dan graf, pencacahan, rekurensi dan deret pembangkit, serta Bab 16–20 untuk peluang diskret dan random walk; locator per unit pada peta cakupan RDI.
+- [RISC-V Unprivileged ISA, versi 20240411](https://docs.riscv.org/reference/isa/v20240411/unpriv/rv32.html), dasar word dan interpretasi integer; [RFC 4648](https://www.rfc-editor.org/rfc/rfc4648.html) §4, Base64.
+- [WG14 N1275 draft TR](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1275.pdf), §4, dan [ARM CMSIS-DSP fixed point](https://arm-software.github.io/CMSIS-DSP/latest/group__FIXED.html), skala dan model fixed-point; [Oracle Numerical Computation Guide](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_math.html), bagian representasi floating-point, sebagai pengantar model pembulatan.
+- [RFC 3629](https://www.rfc-editor.org/rfc/rfc3629.html) §§3–4, dan [Unicode 16.0.0 Core Specification Ch.3](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-3/) §§3.6,3.8–3.11, encoding well-formed dan perbedaan scalar/grapheme.
+
+Soal floating-point memakai model mainan yang didefinisikan eksplisit; tidak mengklaim seluruh teks normatif IEEE 754 dibaca atau seluruh perilakunya dicakup. Format frame R1 merupakan rancangan pembelajaran Bab 14.1 A, bukan standar eksternal. Tidak ada klaim pengujian program komputer, pengukuran perangkat, atau cakupan sumber yang belum dibaca hanya karena evaluasi ini tersedia.
 
 ## Referensi
 
