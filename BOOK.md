@@ -200134,7 +200134,7 @@ Ketika U nol, $C=xy$. Semua loop dalam selesai karena nilai awal register mereka
 Pengurangan biasa pada bilangan asli bisa menghasilkan nilai di luar $\mathbb N$. Karena itu kita definisikan pengurangan terpotong:
 
 ```math
-x\ominusy=\max(x-y,0).
+x\ominus{}y=\max(x-y,0).
 ```
 
 Untuk menghitungnya, salin x dan y ke dua register sementara. Selama keduanya positif, kurangi keduanya satu. Jika salinan x nol terlebih dulu, hasil nol. Jika salinan y nol dulu, sisa salinan x adalah hasil.
@@ -200874,6 +200874,2332 @@ E10. Pertama adalah teorema simulasi formal dua arah dengan kode konfigurasi dan
 - K8 Andrew Pitts dan Tobias Kohn, [*Computation Theory*, 29 Desember 2020](https://www.cl.cam.ac.uk/teaching/2021/CompTheory/comt-notes.pdf), Ch2 pp17–22, Ch6 pp40–42, Ch9 pp55–66, Ch10 pp67–74 dibaca actual. Perintah register, fungsi parsial, simulasi dua arah, substitusi, konfluensi, normal-order, numerals Church, pasangan, Y, dan batas komposisi parsial. Formulasi informal konfluensi satu-langkah pada p62 dan label Theorem 17 untuk tesis disesuaikan; contoh naif komposisi parsial tidak digunakan sebagai bukti yang salah.
 - Nama operasi standar INC, DECJZ, Church numerals, Church–Rosser dan Curry Y merupakan istilah matematika konvensional. Jejak, program pengganda, bukti invariant, basis tumpukan dan soal dibuat orisinal. Blok transfer/salin, pasangan, dan kombinator adalah konstruksi standar yang diberi atribusi sumber.
 - Bukti lengkap Church–Rosser, standardisasi dan representasi fungsi parsial dinyatakan sebagai teorema, bukan diklaim dibuktikan penuh di sini. Konstruksi rekursi/minimisasi dipelajari lebih lanjut di Bab 6.2 B.
+
+### Bab 6.2 B — Rekursi primitif dan pencarian minimal
+
+Mesin register dan kalkulus lambda memberi cara menjalankan komputasi. Sekarang kita ingin mendefinisikan kelas fungsi komputabel tanpa memilih pita, register atau term sebagai titik awal.
+
+Apakah kita dapat menyusun fungsi yang rumit dari beberapa fungsi sangat sederhana saja?
+
+Kita akan memakai tiga fungsi dasar dan dua cara membentuk fungsi baru. Kemudian kita melihat mengapa diperlukan satu operasi tambahan.
+
+#### PCO06.11 — Rekursi primitif dan totalitas
+
+##### 1. Fungsi dasar sebagai bahan bangunan
+
+Istilah *rekursi* berakar pada Latin *recurrere*, yaitu berjalan kembali. Definisi rekursif menentukan suatu nilai berdasarkan nilai sebelumnya dengan aturan yang diketahui.
+
+Kita mulai dari bilangan asli:
+
+```math
+\mathbb N=\{0,1,2,\ldots\}.
+```
+
+Tiga fungsi dasar berikut didefinisikan untuk semua input yang diperbolehkan:
+
+- Fungsi nol $Z(x)=0$.
+- Fungsi penerus $S(x)=x+1$.
+- Proyeksi $P_i^k(x_1,\ldots,x_k)=x_i$ untuk $1\le i\le k$.
+
+Kita juga izinkan fungsi nol dengan aritas k, termasuk aritas nol, sebagai konvensi fungsi konstan. *Aritas* berarti banyak argumen fungsi.
+
+Misalnya, fungsi proyeksi kedua dari tiga argumen mengembalikan hanya argumen kedua:
+
+```math
+P_2^3(7,4,9)=4.
+```
+
+Kita dapat membangun konstan 3 dari nol dan tiga penerus:
+
+```math
+C_3(x)=S(S(S(Z(x)))).
+```
+
+Ini bukan daftar semua fungsi yang sudah diketahui, melainkan basis minimal bagi definisi kelas.
+
+##### 2. Komposisi
+
+Komposisi memasukkan keluaran beberapa fungsi ke fungsi berikutnya.
+
+Misalkan g dan h menerima dua argumen, sedangkan F menerima dua hasil g dan h.
+
+```math
+K(x,y)=F(g(x,y),h(x,y)).
+```
+
+Contoh tanpa menggunakan penjumlahan umum: ambil $g=P_1^2$, $h=S\circ P_2^2$, dan $F=P_2^2$. Hasilnya:
+
+```math
+K(x,y)=P_2^2(x,S(y))=S(y)=y+1.
+```
+
+Semua fungsi yang masuk sudah total, berarti hasil komposisi juga total.
+
+Kita bisa memperluas komposisi ke fungsi parsial. Dalam perluasan itu, tetapkan semantik ketat: seluruh g dan h harus terdefinisi dahulu, baru F diperiksa. Jika salah satu tidak memiliki nilai, hasil komposisi tidak terdefinisi.
+
+Mengabaikan argumen pada fungsi luar tidak otomatis membuat fungsi parsial bagian dalam aman diabaikan.
+
+##### 3. Rekursi primitif
+
+Misalkan:
+
+```math
+f:\mathbb N^k\to\mathbb N,\qquad
+g:\mathbb N^{k+2}\to\mathbb N.
+```
+
+Kita definisikan fungsi baru h dengan satu parameter tambahan n. Tuliskan $\mathbf x=(x_1,\ldots,x_k)$.
+
+```math
+\begin{aligned}
+h(\mathbf x,0)&=f(\mathbf x),\\
+h(\mathbf x,n+1)&=g(\mathbf x,n,h(\mathbf x,n)).
+\end{aligned}
+```
+
+Inilah rekursi primitif. Bagian pertama memberi nilai permulaan; bagian kedua memberi aturan membentuk nilai berikutnya.
+
+Kita selalu merekursi parameter n menuju nol. Parameter $\mathbf x$ tetap.
+
+Perhatikan urutan argumen g. Piccinini K17 p.280 memakai urutan $g(n,h,\mathbf x)$, sedangkan catatan K8 memakai $g(\mathbf x,n,h)$. Keduanya setara melalui proyeksi dan permutasi argumen. Bab ini memakai urutan kedua secara konsisten.
+
+##### 4. Mengapa h ada dan unik?
+
+Untuk setiap $\mathbf x$ yang tetap, mulai dari $a_0=f(\mathbf x)$. Kemudian tentukan:
+
+```math
+a_{i+1}=g(\mathbf x,i,a_i).
+```
+
+Karena f dan g total, setiap langkah menghasilkan satu bilangan asli.
+
+Untuk setiap n, definisikan $h(\mathbf x,n)=a_n$. Ini membangun nilai bersangkutan setelah berhingga banyak langkah.
+
+Bukti unik menggunakan induksi pada n:
+
+1. Basis. Setiap fungsi h yang memenuhi persamaan harus bernilai $f(\mathbf x)$ pada n=0.
+2. Andaikan dua fungsi h dan h' bernilai sama pada n.
+3. Kedua nilai pada n+1 menggunakan g dengan input identik, sehingga juga sama.
+
+Maka dua fungsi itu berimpit untuk setiap n.
+
+Bila f atau g parsial, persamaan dapat dibaca sebagai kesetaraan Kleene: kedua sisi sama-sama tidak terdefinisi atau sama-sama terdefinisi dan bernilai sama. Definisikan h melalui rangkaian nilai yang seluruh langkahnya terdefinisi; sekali suatu langkah tidak terdefinisi, setiap langkah selanjutnya pada parameter tetap itu juga tidak terdefinisi (komposisi ketat). Bukti keberadaan dan keunikan sama, dengan tambahan kasus tak terdefinisi.
+
+##### 5. Penjumlahan bukan bahan bawaan
+
+Kita belum menganggap penjumlahan umum sebagai fungsi dasar. Buat dari penerus:
+
+```math
+\begin{aligned}
+\operatorname{add}(x,0)&=x,\\
+\operatorname{add}(x,n+1)&=S(\operatorname{add}(x,n)).
+\end{aligned}
+```
+
+f adalah proyeksi pertama pada satu argumen. g mengambil nilai terakhir dari tiga argumen, lalu menerapkan penerus.
+
+Induksi memberi:
+
+```math
+\operatorname{add}(x,n)=x+n.
+```
+
+Basis jelas. Jika add(x,n)=x+n, maka langkah berikutnya adalah x+n+1. Dengan demikian penjumlahan umum dibangun dari fungsi dasar.
+
+##### 6. Perkalian dan pangkat
+
+Sekarang penjumlahan boleh dipakai karena telah dibangun.
+
+```math
+\begin{aligned}
+\operatorname{mul}(x,0)&=0,\\
+\operatorname{mul}(x,n+1)&=\operatorname{add}(\operatorname{mul}(x,n),x).
+\end{aligned}
+```
+
+Induksi:
+
+```math
+\operatorname{mul}(x,n)=xn.
+```
+
+Perkalian memberi pangkat:
+
+```math
+\begin{aligned}
+\operatorname{pow}(x,0)&=1,\\
+\operatorname{pow}(x,n+1)&=\operatorname{mul}(\operatorname{pow}(x,n),x).
+\end{aligned}
+```
+
+Dari definisi ini pow(x,n)=$x^n$, dengan konvensi pow(0,0)=1 karena hasil perkalian kosong.
+
+Ketiga konstruksi memakai sejumlah operasi pembentukan yang berhingga. Walaupun nilai n dapat sangat besar, definisi program tetap berhingga.
+
+##### 7. Pendahulu, pengurangan terpotong dan predikat
+
+Pendahulu yang total pada bilangan asli:
+
+```math
+\operatorname{pred}(0)=0,\qquad
+\operatorname{pred}(n+1)=n.
+```
+
+Aturan langkah tidak membutuhkan nilai hasil sebelumnya; proyeksi cukup.
+
+Pengurangan terpotong dibentuk melalui:
+
+```math
+\begin{aligned}
+d(x,0)&=x,\\
+d(x,n+1)&=\operatorname{pred}(d(x,n)).
+\end{aligned}
+```
+
+Induksi memberi $d(x,n)=\max(x-n,0)$. Perhatikan dua kasus pada langkah induksi: jika x lebih dari n, pendahulu mengurangi selisih satu; jika x tidak lebih dari n, hasil sudah nol dan tetap nol.
+
+Definisikan indikator nol:
+
+```math
+\operatorname{iszero}(0)=1,\qquad
+\operatorname{iszero}(n+1)=0.
+```
+
+Ini rekursi primitif karena aturan permulaan konstan satu dan aturan langkah konstan nol.
+
+Kita memperoleh predikat kesetaraan:
+
+```math
+\operatorname{eq}(x,y)=
+\operatorname{iszero}(\operatorname{add}(d(x,y),d(y,x))).
+```
+
+Jika x=y, kedua pengurangan terpotong nol. Jika x berbeda dari y, salah satu positif. Jadi eq menghasilkan satu tepat saat kedua bilangan sama.
+
+Dalam bab ini predikat karakteristik bernilai 1 untuk benar dan 0 untuk salah. Pada minimalisasi nanti kita akan menjelaskan konvensi pencarian nol yang berbeda.
+
+##### 8. Contoh nontrivial: jumlah berbatas dan faktorial
+
+Misalkan fungsi $p(i)=2i+3$ sudah dibangun dari komposisi penjumlahan dan perkalian. Kita ingin jumlah n suku pertama:
+
+```math
+H(0)=0,\qquad H(n+1)=H(n)+p(n).
+```
+
+Hitung bertahap:
+
+| n | H(n) |
+|---:|---:|
+| 0 | 0 |
+| 1 | 3 |
+| 2 | 8 |
+| 3 | 15 |
+| 4 | 24 |
+
+Buktikan $H(n)=n(n+2)$.
+
+Basis benar. Jika H(n)=n(n+2), maka:
+
+```math
+\begin{aligned}
+H(n+1)&=n(n+2)+2n+3\\
+&=n^2+4n+3\\
+&=(n+1)(n+3).
+\end{aligned}
+```
+
+Ini sesuai tepat dengan rumus pada n+1.
+
+Faktorial:
+
+```math
+F(0)=1,\qquad F(n+1)=(n+1)F(n).
+```
+
+Aturan langkah menggunakan perkalian, penerus dan proyeksi. Semua telah tersedia. Maka F primitif rekursif.
+
+Pemanggilan Fibonacci standar membutuhkan dua nilai sebelumnya. Itu bukan bentuk rekursi primitif satu hasil sebelumnya secara langsung. Namun pasangan keadaan berhingga bisa dikodekan sebagai bilangan dan diperbarui. Dengan proyeksi pasangan yang primitif rekursif, fungsi Fibonacci memasuki kelas yang sama. Peta pengodean yang eksplisit dibahas dalam Bab 7, bukan diasumsikan sembarang kode dapat didekode secara efektif.
+
+##### 9. Definisi kelas dan teorema totalitas
+
+Kelas fungsi primitif rekursif, ditulis $\mathrm{PRIM}$, adalah kelas terkecil yang:
+
+- berisi fungsi nol, penerus dan proyeksi;
+- tertutup terhadap komposisi;
+- tertutup terhadap rekursi primitif.
+
+"Kelas terkecil" berarti hanya fungsi yang bisa dibangun dari bahan tersebut melalui sejumlah langkah pembentukan berhingga yang masuk. Kita tidak mengizinkan fungsi baru tanpa pembuktian konstruksi.
+
+**Teorema.** Semua anggota PRIM total.
+
+Bukti menggunakan induksi struktural pada konstruksi:
+
+1. Fungsi dasar total.
+2. Komposisi dari fungsi total selalu total.
+3. Rekursi primitif dari f dan g total menyediakan nilai bagi setiap parameter n melalui induksi seperti di atas.
+
+Karena setiap deskripsi dibangun berhingga langkah, tiga fakta ini mencakup semua anggota PRIM.
+
+Perhatikan bahwa total tidak berarti efisien. Sebuah fungsi total mungkin membutuhkan lebih banyak operasi daripada yang dapat dilakukan komputer nyata.
+
+##### 10. Dari definisi ke program mesin
+
+Bukti bahwa setiap anggota PRIM komputabel dapat dilakukan secara konstruktif.
+
+Fungsi dasar dapat diimplementasikan mesin register. Untuk proyeksi, salin argumen yang tepat ke register hasil. Untuk penerus, tambah satu. Untuk nol, biarkan register hasil nol.
+
+Untuk komposisi, alokasikan register kerja baru bagi tiap nilai hasil sementara; pertahankan salinan input asli. Jalankan setiap subprogram pada input yang dibutuhkan, kemudian masukkan semua hasil ke program fungsi luar.
+
+Untuk rekursi primitif, simpan parameter tetap, n, indeks berjalan i dan nilai V. Jalankan program f sehingga V=f(parameter). Kemudian selama i<n, jalankan g pada parameter, i dan V; ganti V dengan hasil, lalu naikkan i.
+
+Invarian di awal pemeriksaan:
+
+```math
+V=h(\mathbf x,i),\qquad 0\le i\le n.
+```
+
+Basis dipasok f. Jika i<n, program g memberikan $h(\mathbf x,i+1)$, sehingga invarian dipertahankan. Setelah n putaran, V adalah hasil yang diminta.
+
+Semua subprogram total berdasarkan hipotesis induksi konstruksi. Maka setiap putaran selesai dan loop luar pun selesai.
+
+#### PCO06.12 — Minimalisasi tak berbatas dan fungsi parsial
+
+##### 1. Pencarian dengan batas dan tanpa batas
+
+Kita sudah melihat bahwa semua fungsi PRIM total. Akan tetapi, mesin Turing dan register dapat terus berjalan tanpa berhenti. Kelas PRIM tidak dapat merepresentasikan fungsi parsial yang kadang tidak menghasilkan nilai.
+
+Kita memerlukan operasi tambahan.
+
+Minimalisasi berarti mencari nilai terkecil yang memenuhi syarat. Huruf Yunani $\mu$ sering dipakai sebagai lambang operator minimisasi.
+
+Ambil predikat total $P(\mathbf x,t)$ yang bernilai 1 jika benar dan 0 jika salah.
+
+```math
+\mu t\,P(\mathbf x,t)
+=\min\{t\in\mathbb N:P(\mathbf x,t)=1\}.
+```
+
+Nilai itu didefinisikan jika himpunannya tidak kosong. Bila kosong, hasil tidak terdefinisi.
+
+Prosedur: mulai t=0, periksa P. Jika benar, kembalikan t. Jika salah, naikkan t dan ulangi.
+
+Tidak ada batas jumlah iterasi yang telah diberikan sebagai parameter. Ini yang membedakan minimalisasi tak berbatas dari rekursi primitif yang mengulang sebanyak n.
+
+##### 2. Contoh pengurangan yang benar-benar parsial
+
+Definisikan:
+
+```math
+s(x,y)=\min\{z\in\mathbb N:y+z=x\}.
+```
+
+Untuk x=7,y=4, kita memeriksa z=0,1,2,3.
+
+Nilai y+z menjadi 4,5,6,7. Pada z=3, syarat benar. Jadi hasil 3.
+
+Untuk x=4,y=7, setiap z bilangan asli membuat y+z minimal 7. Persamaan tidak pernah terpenuhi. Pencarian tidak berakhir.
+
+Fungsi ini berbeda dari pengurangan terpotong d. Fungsi d(4,7)=0, sedangkan s(4,7) tidak terdefinisi.
+
+Jika nilai tidak terdefinisi, itu bukan bilangan nol, bukan teks kosong, dan bukan sebuah nilai kesalahan kecuali kita membuat model yang secara khusus mengodekannya sebagai nilai.
+
+##### 3. Konvensi minimalisasi atas fungsi bernilai nol
+
+Dalam teori rekursi, kita juga menggunakan fungsi bernilai bilangan asli, dengan nol sebagai keberhasilan.
+
+Untuk fungsi parsial $q:\mathbb N^{k+1}\rightharpoonup\mathbb N$, definisikan:
+
+```math
+(\mu q)(\mathbf x)=t
+```
+
+jika dan hanya jika:
+
+```math
+q(\mathbf x,t)=0
+\quad\text{dan}\quad
+\forall i<t,\ q(\mathbf x,i)\downarrow\ \land\
+q(\mathbf x,i)>0.
+```
+
+Simbol $\downarrow$ berarti terdefinisi. Simbol $\uparrow$ berarti tidak terdefinisi.
+
+Syarat semua nilai sebelumnya terdefinisi penting. Kita tidak boleh melompati evaluasi yang tidak berhenti agar menemukan nol lebih besar.
+
+Misalnya q(0)=2, q(1) tidak terdefinisi, q(2)=0. Nilai $\mu q$ tidak terdefinisi, bukan 2. Program pemeriksaan berurutan terhenti pada usaha menentukan q(1).
+
+Jika P predikat total dengan benar=1, definisikan q=1−P. Sekarang q=0 tepat ketika P benar. Kedua konvensi setara untuk P total. Jangan mencampur tanda benar dan tanda nol.
+
+##### 4. Contoh akar integer dan pembagian
+
+Misalkan kita mencari bilangan asli terkecil t yang kuadratnya minimal x. Definisikan:
+
+```math
+c(x)=\min\{t:t^2\ge x\}.
+```
+
+Untuk x=10, t=0,1,2,3 gagal, t=4 berhasil. Jadi c(10)=4.
+
+Pencarian ini memang memakai minimalisasi tak berbatas sebagai operator. Tetapi sebenarnya ada batas yang dapat dihitung: t=x berhasil untuk setiap x asli (termasuk 0). Jadi c adalah total, dan dapat pula dibuat dengan pencarian berbatas yang primitif rekursif.
+
+Tidak setiap fungsi yang ditulis memakai minimalisasi berada di luar PRIM. Operator merupakan cara mendefinisikan; hasil bisa memiliki definisi lain yang lebih sederhana.
+
+Pembagian dengan penyebut y positif dapat ditulis:
+
+```math
+Q(x,y)=\min\{t:x<y(t+1)\}.
+```
+
+Untuk x=22, y=5, nilai $y(t+1)$ berturut-turut 5,10,15,20,25; pertama lebih dari 22 pada t=4.
+
+Karena t terkecil, jika t>0 kita juga memiliki $yt\le x$. Untuk t=0, $0\le x$ berlaku langsung. Jadi:
+
+```math
+yt\le x<y(t+1).
+```
+
+Dengan y>0, hasil t adalah hasil bagi integer.
+
+Jika y=0, syarat $x<0$ selalu salah untuk x asli. Fungsi parsial tidak terdefinisi. Untuk membuat versi total, kita dapat mendefinisikan secara eksplisit suatu nilai khusus pada y=0; bukan menganggap pembagian nol sah.
+
+##### 5. Mengapa pencarian berbatas tetap primitif rekursif?
+
+Misalkan P predikat primitif rekursif. Kita ingin mencari t terkecil yang benar hingga batas b dan mengembalikan b+1 bila tidak ada.
+
+Gunakan variabel hasil H dengan nilai awal sentinel b+1. Sentinel berarti belum menemukan hasil, dan berada di luar rentang kandidat 0 sampai b.
+
+Untuk i=0 sampai b, lakukan aturan:
+
+- Jika H masih sentinel dan P benar pada i, ubah H menjadi i.
+- Selain itu pertahankan H.
+
+Setiap aturan pemilihan bisa dibuat dengan aritmetika dari indikator r bernilai 0 atau 1:
+
+```math
+\operatorname{choose}(r,a,b)=ra+(1\ominus r)b.
+```
+
+Jika r=1 hasil a, jika r=0 hasil b.
+
+Pemeriksaan kesetaraan H dengan sentinel sudah tersedia sebagai predikat primitif rekursif. Konjungsi dua indikator adalah perkalian.
+
+Dengan demikian pembaruan H adalah fungsi PRIM; ulangi sebanyak b+1 menggunakan rekursi primitif. Hasil akhir dapat berupa t terkecil, atau sentinel jika tidak ada. Semua operasi total.
+
+Untuk memperoleh minimalisasi tak berbatas, kita tidak selalu memiliki batas b yang dapat diketahui sebelumnya.
+
+##### 6. Kelas fungsi parsial rekursif
+
+Definisikan kelas $\mathrm{REC}_{\mathrm{partial}}$ sebagai kelas yang dihasilkan dari fungsi dasar menggunakan komposisi, rekursi primitif dan minimalisasi tak berbatas.
+
+Sumber K17 memperkenalkan minimalisasi predikat total; K8 memperluasnya ke fungsi parsial dengan konvensi pencarian nol ketat. Model umum menghasilkan kelas yang sama, melalui teorema bentuk normal; kita mempertahankan perbedaan definisi operator pada contoh.
+
+Fungsi dalam kelas ini yang terdefinisi untuk setiap masukan disebut fungsi rekursif total.
+
+Setiap fungsi primitif rekursif adalah rekursif total. Tetapi tidak semua fungsi rekursif total adalah primitif rekursif.
+
+Kita dapat membuktikan pemisahan melalui argumen diagonal, tanpa membutuhkan pertumbuhan angka yang sangat besar.
+
+Setiap fungsi PRIM satu argumen mempunyai deskripsi berhingga menggunakan fungsi dasar dan aturan pembentukan. Kita dapat mengurutkan semua deskripsi sah secara efektif:
+
+```math
+p_0,p_1,p_2,\ldots.
+```
+
+Aritas dan struktur sintaks dapat diperiksa dengan prosedur berhingga. Setiap deskripsi dapat dievaluasi secara efektif, karena aturan pembentukannya jelas dan rekursi primitif berhenti pada setiap input numerik.
+
+Maka fungsi diagonal D didefinisikan dengan:
+
+```math
+D(n)=p_n(n)+1.
+```
+
+D total komputabel: temukan deskripsi ke-n, evaluasi pada n, tambah satu.
+
+Jika D primitif rekursif, D akan muncul pada daftar di suatu indeks k. Akibatnya:
+
+```math
+D(k)=p_k(k)+1=D(k)+1.
+```
+
+Kontradiksi.
+
+Maka D adalah fungsi total komputabel yang tidak PRIM. Ini menunjukkan batas PRIM tanpa mengatakan fungsi PRIM tidak berguna.
+
+Kunci argumen: daftar deskripsi PRIM dapat dievaluasi secara total. Daftar semua program mesin Turing juga dapat dibentuk secara efektif, tetapi evaluasi keseluruhan tidak total; diagonal yang mengasumsikan semua program berhenti tidak valid.
+
+##### 6a. Fungsi Ackermann sebagai contoh klasik
+
+K8 memberi contoh bernama Ackermann pada pp53–54. Definisi dua argumennya adalah:
+
+```math
+\begin{aligned}
+A(0,n)&=n+1,\\
+A(m+1,0)&=A(m,1),\\
+A(m+1,n+1)&=A(m,A(m+1,n)).
+\end{aligned}
+```
+
+Totalitas dapat dibuktikan melalui induksi ganda. Andaikan seluruh baris m terdefinisi untuk semua n. Basis baris m+1 adalah A(m,1), yang terdefinisi oleh asumsi. Jika A(m+1,n) terdefinisi, masukkan nilainya ke baris m; hasil berikutnya juga terdefinisi.
+
+Beberapa baris pertama dapat dihitung:
+
+```math
+A(1,n)=n+2,\qquad
+A(2,n)=2n+3,\qquad
+A(3,n)=2^{n+3}-3.
+```
+
+Contohnya A(2,0)=A(1,1)=3; untuk tiap n, langkah berikutnya menambahkan dua melalui baris 1. Pada baris 3, aturan langkah menggandakan hasil lama dan menambah tiga. Induksi membuktikan rumus di atas.
+
+Fungsi Ackermann dua argumen dikenal sebagai total komputabel yang tidak primitif rekursif. Pembuktian growth domination terhadap fungsi PRIM membutuhkan induksi atas kelas fungsi; kita tidak mengklaim membuktikan teorema itu hanya karena contoh angka terlihat sangat besar. Pemisahan kelas telah dibuktikan secara independen dengan diagonal D pada bagian sebelumnya.
+
+##### 7. Kesetaraan dengan komputabilitas mesin
+
+Arah dari fungsi parsial rekursif menuju mesin dapat dibuktikan dengan induksi konstruksi.
+
+Fungsi dasar, komposisi dan rekursi primitif sudah memiliki implementasi register. Operator minimalisasi dapat diterjemahkan menjadi loop: jalankan q pada kandidat t, periksa apakah hasil nol, ulangi jika positif.
+
+Jika q tidak berhenti pada suatu kandidat, program pencarian menunggu tanpa akhir. Jika semua kandidat menghasilkan nilai positif, program terus mencari. Jika kandidat nol pertama akhirnya ditemukan, program berhenti dengan hasil yang benar.
+
+Ini memelihara semantik fungsi parsial, termasuk kasus tidak terdefinisi.
+
+Arah sebaliknya berasal dari pengodean konfigurasi mesin dan predikat riwayat berhingga. Kita memerlukan bukti bahwa pemeriksaan riwayat komputasi dapat dibuat primitif rekursif, kemudian mencari riwayat pertama yang mencapai keadaan akhir melalui minimalisasi, dan mengekstrak keluaran.
+
+Strukturnya:
+
+```math
+f(\mathbf x)=
+\operatorname{out}
+\bigl(\mu t\,T(\mathbf x,t)\bigr).
+```
+
+Di sini T adalah predikat pemeriksa riwayat menurut kode yang ditentukan. Fungsi out adalah ekstraktor hasil yang efektif. Rumus ini belum merupakan bukti sampai pengodean, predikat dan out benar-benar didefinisikan. Itu tujuan Bab 7.2.
+
+**Batas.** Kesetaraan kelas formal tidak memastikan kita dapat memutuskan apakah suatu program parsial sebenarnya total. Masalah tersebut berkaitan dengan ketakterputusan yang akan dipelajari.
+
+#### Latihan berjenjang
+
+##### Rekursi primitif
+
+1. Hitung $P_3^4(8,2,9,1)$.
+2. Tulis konstan 4 dengan fungsi nol dan penerus.
+3. Apa aritas g pada rekursi primitif dengan dua parameter tetap?
+4. Tulis fungsi $x+2$ tanpa rekursi.
+5. Hitung add(5,3) melalui definisinya.
+6. Hitung mul(4,3) melalui pengulangan.
+7. Hitung pow(3,4).
+8. Berapa pow(0,0) menurut definisi?
+9. Hitung pred(0) dan pred(7).
+10. Hitung d(3,5) dan d(9,2).
+11. Hitung iszero(0) dan iszero(2).
+12. Hitung eq(4,4) dan eq(4,6).
+13. Tulis rekursi untuk $H(n)=5n$.
+14. Definisikan jumlah $0^2+1^2+\cdots+(n-1)^2$ secara primitif rekursif.
+15. Hitung jumlah pada soal 14 ketika n=5.
+16. Hitung H(5) pada contoh $p(i)=2i+3$.
+17. Hitung F(5) dengan definisi faktorial.
+18. Mengapa rekursi dengan parameter n berhingga selalu memakai berhingga banyak putaran bila fungsi dasar/step total?
+19. Apakah definisi $f(0)=2,\ f(n+1)=f(n+2)$ langsung berupa rekursi primitif?
+20. Jelaskan beda totalitas dan efisiensi.
+21. Mengapa komposisi tidak boleh menjalankan subprogram dengan register kerja yang masih berisi nilai sisa?
+22. Untuk fungsi h dengan basis 4 dan step $h(n+1)=2h(n)$, tentukan h(3).
+23. Jika f parsial gagal pada parameter x tertentu, apa hasil semua h(x,n) dari rekursi ketat?
+24. Jika g hanya gagal ketika indeks i=2, sedangkan basis dan langkah 0,1 sah, untuk indeks mana h definisinya masih sah?
+25. Jelaskan induksi konstruksi PRIM berbeda dari induksi pada input n.
+
+##### Minimalisasi
+
+26. Hitung s(10,7).
+27. Hitung s(3,6).
+28. Hitung d(3,6) dan bandingkan dengan s(3,6).
+29. Cari t terkecil dengan $3t\ge11$.
+30. Cari t terkecil dengan $t^2\ge25$.
+31. Cari t terkecil dengan $t^2\ge26$.
+32. Jika q(0)=3, q(1)=2, q(2)=0, berapa $\mu q$?
+33. Jika q(0)=3, q(1) tidak terdefinisi, q(2)=0, bagaimana $\mu q$?
+34. Jika q(t)=t+1 untuk semua t, bagaimana $\mu q$?
+35. Jika q(0)=0, apakah definisi memerlukan q(1) terdefinisi?
+36. Hitung Q(25,6) melalui syarat x<y(t+1).
+37. Hitung Q(2,5).
+38. Mengapa Q(0,0) tidak terdefinisi dalam definisi ini?
+39. Untuk P(t) benar jika t=8, pencarian berbatas b=5 memberi apa?
+40. Dengan P yang sama, b=8 memberi apa?
+41. Hitung choose(1,8,3) dan choose(0,8,3).
+42. Beri contoh fungsi total yang dapat ditulis melalui minimalisasi dan pencarian berbatas.
+43. Bila suatu fungsi total, apakah otomatis PRIM?
+44. Apakah semua fungsi parsial rekursif total?
+45. Bedakan $\mu P$ dengan benar=1 dan $\mu q$ dengan nol berhasil.
+46. Jika daftar p_n mencakup semua PRIM, tunjukkan kontradiksi bila D=p_k.
+47. Mengapa hal yang sama tidak otomatis mendefinisikan fungsi total melalui daftar semua mesin Turing?
+48. Jika pencarian menemukan kandidat yang benar pada t=7, apa yang harus diketahui tentang kandidat sebelumnya dalam semantik q parsial?
+49. Apa yang disimpan sebagai hasil dalam predikat riwayat komputasi?
+50. Mengapa ekstraktor out penting dalam rumus bentuk normal?
+
+#### Evaluasi penguasaan
+
+E1. Bentuk fungsi $r(x,y)=2x+y+1$ hanya melalui fungsi dasar yang sudah dibangun, komposisi dan fungsi add.
+
+E2. Buat rekursi primitif untuk fungsi $G(n)=3^n+1$. Buktikan dengan induksi bahwa nilai benar dan total.
+
+E3. Buktikan predikat eq dari fungsi d dan iszero bernilai benar tepat jika kedua argumen sama.
+
+E4. Buktikan keberadaan dan keunikan rekursi primitif bila f dan g total. Jelaskan perluasan parsial melalui kesetaraan Kleene.
+
+E5. Buktikan bahwa semua PRIM total menggunakan induksi pada konstruksi, serta berikan batas klaimnya.
+
+E6. Definisikan fungsi parsial yang mengembalikan bilangan asli t terkecil dengan $5t=x$. Hitung pada x=20 dan x=21. Mengapa contoh ini parsial?
+
+E7. Buat tabel fungsi q pada lima kandidat sehingga terdapat satu nol di kandidat 4 tetapi $\mu q$ tidak terdefinisi. Kemudian perbaiki satu nilai sehingga $\mu q$ menjadi 4.
+
+E8. Rancang pencarian berbatas untuk bilangan asli terkecil t≤b dengan $t^2=x$, mengembalikan b+1 bila tidak ditemukan. Buktikan invarian dan totalitas.
+
+E9. Buktikan diagonal total komputabel D tidak PRIM, dengan menjelaskan mengapa evaluasi daftar PRIM total tetapi daftar semua TM tidak.
+
+E10. Jelaskan kedua arah teorema komputabel=parsial rekursif. Apa yang belum dibuktikan jika hanya menuliskan $f=\operatorname{out}\circ\mu T$?
+
+#### Pembahasan latihan
+
+1. 9.
+2. $S(S(S(S(Z(x)))))$.
+3. Empat: dua parameter, indeks, nilai sebelumnya.
+4. $S(S(P_1^1(x)))$.
+5. 5,6,7,8; hasil 8.
+6. 0,4,8,12; hasil 12.
+7. $3^4=81$.
+8. 1, karena basis definisi menganggap hasil perkalian kosong.
+9. 0 dan 6.
+10. 0 dan 7.
+11. 1 dan 0.
+12. 1 dan 0.
+13. $H(0)=0$, $H(n+1)=H(n)+3$; penambahan 3 adalah tiga penerus.
+14. $J(0)=0$, $J(n+1)=J(n)+\operatorname{mul}(n,n)$.
+15. $0+1+4+9+16=30$.
+16. $5(5+2)=35$.
+17. 120, melalui 1,1,2,6,24,120.
+18. Indeks naik dari 0 ke n. Setiap sublangkah total, dan ada n pembaruan.
+19. Tidak; menggunakan indeks yang lebih besar, bukan nilai sebelumnya.
+20. Total berarti setiap masukan memiliki hasil; tidak membatasi waktu atau memori ke ukuran tertentu.
+21. Konvensi I/O mengharuskan register tertentu mulai nol atau berisi input yang tepat. Nilai sisa dapat merusak hasil; gunakan register segar atau bersihkan.
+22. $4,8,16,32$, hasil 32.
+23. Semua tak terdefinisi untuk parameter itu karena bahkan basis gagal.
+24. h(x,0), h(x,1), h(x,2) masih sah. h(x,3) dan semua setelahnya gagal.
+25. Induksi input membuktikan perilaku suatu rekursi; induksi konstruksi membuktikan semua deskripsi dari aturan pembentuk memiliki sifat yang sama.
+26. 3.
+27. Tak terdefinisi.
+28. d=0, sedangkan s tak terdefinisi.
+29. 4, karena 9<11≤12.
+30. 5.
+31. 6.
+32. 2.
+33. Tak terdefinisi; pencarian pada kandidat 1 tidak selesai.
+34. Tak terdefinisi; semua nilai positif.
+35. Tidak; t=0 telah memenuhi syarat, dan tidak ada kandidat sebelumnya.
+36. 4, karena $6\cdot4=24\le25<30$.
+37. 0, karena $2<5$.
+38. Syarat $0<0(t+1)$ salah untuk semua t.
+39. Sentinel 6, artinya tidak ada kandidat dalam 0–5.
+40. 8.
+41. 8 dan 3.
+42. $c(x)$ yang mencari t dengan $t^2\ge x$; cukup periksa 0 sampai x.
+43. Tidak. Diagonal D adalah kontra-contoh total komputabel non-PRIM.
+44. Tidak, minimalisasi dapat tak terdefinisi.
+45. Pada predikat karakteristik P, benar=1. Pada pencarian nol q, berhasil ketika q=0 dengan seluruh hasil sebelumnya positif dan terdefinisi. Untuk P total, q=1−P menghubungkan keduanya.
+46. Jika $D=p_k$, maka $D(k)=p_k(k)+1=D(k)+1$, kontradiksi.
+47. Evaluasi program ke-n pada n mungkin tidak pernah selesai; D tidak dijamin total.
+48. Semua q pada kandidat kurang dari 7 wajib terdefinisi positif.
+49. Predikat memeriksa apakah suatu kode menggambarkan sejarah yang sah, bukan mengembalikan hasil program langsung.
+50. Kode riwayat adalah objek berbeda dari nilai keluaran. Ekstraktor membaca keluaran dari konfigurasi akhir yang benar.
+
+#### Pembahasan evaluasi
+
+E1. Buat $a(x,y)=\operatorname{add}(P_1^2(x,y),P_1^2(x,y))$. Buat $b(x,y)=\operatorname{add}(a(x,y),P_2^2(x,y))$. Akhirnya $r=S\circ b$. Semua komponen fungsi dasar atau add yang telah dibangun dengan PR. Maka r adalah PRIM dan nilainya $2x+y+1$.
+
+E2. Definisikan pow(3,n) melalui rekursi, basis 1 dan langkah perkalian 3. Komposisikan dengan S untuk G. Alternatif langsung: $G(0)=2$, $G(n+1)=3(G(n)\ominus1)+1$. Oleh induksi G(n)≥2 dan $G(n)=3^n+1$, sehingga pengurangan terpotong sama dengan pengurangan biasa. Setiap langkah fungsi total; induksi memberi totalitas.
+
+E3. Jika x=y, d(x,y)=d(y,x)=0, sehingga iszero dari jumlahnya menghasilkan 1. Jika x>y, d(x,y)>0 dan d(y,x)=0; jumlah positif. Jika x<y, kebalikannya. Kedua kasus memberi 0. Seluruh operasi dalam PRIM, jadi eq adalah predikat PRIM.
+
+E4. Untuk tiap parameter tetap, $a_0=f(\mathbf x)$ dan $a_{i+1}=g(\mathbf x,i,a_i)$ membangun urutan dengan tepat satu nilai pada tiap indeks karena f dan g total. Definisikan h(x,n)=a_n. Jika h' juga memenuhi persamaan, basis sama, dan kesamaan pada n memaksa kesamaan pada n+1; induksi memberi unik. Untuk f/g parsial, gunakan definisi nilai yang terdefinisi iff seluruh rantai hingga n terdefinisi. Kesetaraan Kleene memasukkan kasus dua sisi tidak terdefinisi dan bukti induksi berlaku dengan kasus tambahan.
+
+E5. Fungsi dasar total. Komposisi dengan seluruh argumen total menghasilkan nilai yang terdefinisi. Rekursi primitif dengan f,g total menghasilkan hasil pada setiap parameter dan n berhingga dengan bukti E4. Semua fungsi PRIM adalah konstruksi berhingga dari tiga jenis itu. Induksi struktural menyelesaikan teorema. Totalitas tidak menjamin efisiensi atau bahwa semua fungsi total ada dalam PRIM.
+
+E6. Definisikan $m(x)=\min\{t:5t=x\}$. Untuk 20, t=4. Untuk 21 tidak ada t asli dengan hasil 21, sehingga pencarian berlangsung tanpa batas. Predikat $5t=x$ total dan primitif rekursif, tetapi minimalisasinya tidak total.
+
+E7. Ambil q(0)=2, q(1)=1, q(2) tak terdefinisi, q(3)=5, q(4)=0. Tidak ada nilai $\mu q$ karena kandidat 2 tidak berhasil diselesaikan. Jika ubah q(2)=3, semua kandidat lebih kecil dari 4 positif dan terdefinisi; $\mu q=4$.
+
+E8. Ambil P(x,i)=eq(mul(i,i),x), predikat PRIM. Awal H=b+1. Pada indeks i dari 0 sampai b, bila H masih sentinel dan P=1, simpan i, selain itu H tidak berubah. Invarian setelah memeriksa i kandidat: H adalah indeks terkecil yang ditemukan dalam kandidat yang sudah diperiksa, atau sentinel jika belum ada. Basis sebelum pemeriksaan benar. Pada langkah berikutnya, hasil lama yang ditemukan lebih awal selalu dipertahankan; jika belum ada dan predikat benar, kandidat baru menjadi minimum; jika salah, sentinel dipertahankan. b+1 langkah selesai dan menghasilkan hasil spesifikasi. Tiga operator pembaruan adalah PRIM, sehingga konstruksi PRIM.
+
+E9. Daftar deskripsi PRIM satu argumen dapat dienumerasi melalui panjang kata lalu urutan leksikografis, menyaring sintaks dan aritas sah. Untuk setiap deskripsi, evaluator menerapkan fungsi dasar dan operator pembentuk secara rekursif hingga berhingga; setiap rekursi numerik terbatas dan subfungsi total. Jadi algoritma menemukan deskripsi ke-n lalu menghitung p_n(n)+1 total. Jika D=p_k, pada k muncul kontradiksi $D(k)=D(k)+1$. Daftar mesin Turing dapat dienumerasi, tetapi eksekusi setiap program tidak dijamin selesai; evaluator gabungan parsial. Itu sebabnya diagonal PRIM tidak sama dengan klaim diagonal total atas semua program.
+
+E10. Arah ke mesin dibuktikan dengan implementasi fungsi dasar, komposisi, rekursi primitif dan loop minimalisasi yang berhenti tepat ketika kandidat nol pertama yang sah ditemukan. Arah dari mesin membutuhkan pengodean konfigurasi dan riwayat, predikat T yang memeriksa data input, setiap transisi serta kondisi akhir, dan fungsi out yang mengekstrak keluaran riwayat yang sah. Bila kedua fungsi PRIM dan pencarian menemukan kode iff mesin berhenti, komposisi memberi fungsi parsial rekursif. Tanpa mengonstruksi atau mengutip tepat teorema bahwa T dan out PRIM, rumus saja belum membuktikan arah tersebut.
+
+#### Rujukan dan batas cakupan
+
+- K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account* (2015), Appendix §2.1–2.2 hlm.279–281 (PDF unggahan hlm.290–292) actual. Fungsi dasar, komposisi, rekursi primitif, predikat karakteristik dan minimalisasi predikat.
+- K8 Andrew Pitts dan Tobias Kohn, [*Computation Theory*](https://www.cl.cam.ac.uk/teaching/2021/CompTheory/comt-notes.pdf), Ch7 pp43–45, Ch8 pp47–54 actual. Ketatnya komposisi, kesetaraan Kleene, bukti keunikan rekursi, minimisasi parsial dan konstruksi mesin. Diagonal evaluator PRIM disajikan sebagai pengayaan pembuktian tersendiri.
+- Soal, fungsi r, H, G, pencarian akar kuadrat, dan contoh parsial dibuat orisinal. Rumus standar add, mul, pow, pred, definisi μ dan fungsi rekursif memiliki atribusi sumber. Bukti pengodean riwayat dilanjutkan pada Bab 7.2; tidak diklaim selesai hanya dengan satu rumus.
+
+### Bab 7.1 A — Ketakterputusan, diagonal, dan reduksi
+
+**Cakupan:** PCO07.01–05. Prasyarat: DFA/NFA, CFG dan keputusan keanggotaan, mesin Turing, pengenal/pemutus, enumerator, mesin universal, logika dan kuantor.
+
+**Sumber:** Michael Sipser, MIT OpenCourseWare 18.404J Fall 2020, [Lecture 7: Decision Problems for Automata and Grammars](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/78c0346bd81b6abcb2b1dde899adfc88_MIT18_404f20_lec7.pdf), hlm. 3–10; [Lecture 8: Undecidability](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/3ab8452b4b29eb28a1416e4a1575323c_MIT18_404f20_lec8.pdf), hlm. 3–10; [Lecture 9: Reducibility](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/dae35894f6f5d5d09bb9fc225c664fff_MIT18_404f20_lec9.pdf), hlm. 2–9. Alan M. Turing, [*On Computable Numbers, with an Application to the Entscheidungsproblem*](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf), §8 hlm. 246–248. Gualtiero Piccinini, *Physical Computation: A Mechanistic Account* (2015), Appendix §§2.5–2.6 hlm. 285–286 (PDF pemilik hlm. 296–297). Turing asli menggunakan permasalahan mesin yang terus mencetak digit; formulasi pengenal dan pemutus modern serta reduksi bahasa dalam bab ini disusun baru. Seluruh contoh dan latihan merupakan pengembangan mandiri.
+
+#### PCO07.01 — Masalah keputusan untuk automata dan tata bahasa
+
+##### Dari pertanyaan satu kata menuju pertanyaan tentang mesin
+
+Sebelumnya, kita bertanya apakah suatu kata diterima oleh sebuah mesin tertentu. Sekarang mesin itu sendiri menjadi bagian dari masukan.
+
+Misalkan kita mempunyai kode DFA $D$ dan kata $w$. Pertanyaan "apakah $D$ menerima $w$?" dapat dijadikan bahasa yang anggota-anggotanya adalah pasangan berkode yang menghasilkan jawaban ya.
+
+Definisikan
+
+```math
+A_{\mathrm{DFA}}=
+\{\langle D,w\rangle:D\text{ adalah DFA dan menerima }w\}.
+```
+
+Huruf $A$ mengingatkan kita pada *acceptance*, penerimaan.
+
+Ini berbeda dari $L(D)$. Bahasa $L(D)$ berisi kata yang diterima oleh satu DFA tertentu; bahasa $A_{\mathrm{DFA}}$ mencakup berbagai deskripsi DFA dan berbagai kata.
+
+**Masalah keputusan** adalah pertanyaan yang membutuhkan jawaban ya/tidak untuk setiap masukan. Dalam teori komputasi, masalah dapat direpresentasikan sebagai bahasa semua masukan yang jawabannya ya.
+
+Konvensi di seluruh bab: setiap bahasa keputusan adalah subset dari semua kata atas alfabet kode tetap (misalnya biner). Kode tidak valid bukan anggota bahasa yang didefinisikan, kecuali jika kita sedang membahas komplemen. Pemutus harus menangani kode rusak, bukan berasumsi bahwa setiap input telah diparse dengan benar.
+
+Kode mesin sah dapat diputuskan: daftar keadaan/simbol dan tabel transisi berhingga, sehingga format dapat diperiksa. Hal yang sama berlaku bagi NFA/CFG yang diberikan melalui deskripsi berhingga. Validitas sintaks berbeda dari sifat semantik yang hendak diteliti.
+
+##### Penerimaan DFA, NFA dan regex
+
+**Teorema:** $A_{\mathrm{DFA}}$ decidable.
+
+Algoritma pemutus:
+
+1. Validasi dan parse kode pasangan $\langle D,w\rangle$. Tolak jika tidak sah atau jika $w$ bukan kata atas alfabet mesin.
+2. Simpan keadaan awal, baca setiap simbol $w$ dan perbarui keadaan menggunakan fungsi transisi.
+3. Setelah simbol terakhir, terima bila keadaan berada dalam $F$, selain itu tolak.
+
+Semua langkah berhenti karena masukan kata berhingga dan tabel transisi berhingga. Invariant setelah prefiks $u$: keadaan penyimpan adalah $\delta^*(q_0,u)$, sehingga keputusan tepat.
+
+Untuk $A_{\mathrm{NFA}}$, kita dapat menghitung penutupan epsilon awal, lalu memperbarui himpunan keadaan mungkin bagi setiap simbol. Penutupan epsilon berhingga karena jumlah keadaan berhingga. Setelah kata habis, terima bila himpunan akhir beririsan dengan penerima. Atau konversi NFA→DFA terlebih dahulu; konversi berhingga.
+
+Untuk $A_{\mathrm{RE}}$ (penerimaan ekspresi reguler), parse regex formal, bangun NFA dengan induksi struktur, lalu gunakan pemutus NFA. Setiap konstruksi mengembangkan ekspresi/mesin berhingga, jadi berhenti.
+
+**Makna keputusan:** kita tidak hanya membuktikan bahasa setiap DFA reguler, tetapi menyediakan satu algoritma yang dapat menjawab pasangan sembarang deskripsi mesin dan kata.
+
+##### Kekosongan bahasa DFA
+
+Definisikan
+
+```math
+E_{\mathrm{DFA}}=\{\langle D\rangle:L(D)=\varnothing\}.
+```
+
+Huruf $E$ dari *emptiness*, kekosongan.
+
+Pemutus:
+
+1. Validasi DFA.
+2. Tandai keadaan awal.
+3. Selama terdapat transisi dari keadaan bertanda menuju keadaan belum bertanda, tandai tujuan.
+4. Berhenti ketika tidak ada keadaan baru. Terima jika tidak ada keadaan penerima bertanda.
+
+Setiap keadaan ditandai paling banyak sekali, sehingga proses berhingga.
+
+**Bukti dua arah:** keadaan bertanda terjangkau dari awal. Ini benar pada basis awal dan terjaga setiap menambah tujuan suatu transisi. Sebaliknya bila ada jalur dari awal ke keadaan tertentu, induksi panjang jalur menunjukkan setiap simpul sepanjang jalur akan ditandai sebelum proses stabil. Maka himpunan tanda adalah seluruh keadaan terjangkau.
+
+Bahasa tidak kosong tepat ketika keadaan penerima terjangkau. Label jalur menuju penerima menjadi kata saksi. Karena keadaan awal termasuk himpunan tanda, bila awal menerima, epsilon adalah saksi nonkosong.
+
+Contoh tabel:
+
+| Keadaan | a | b | Penerima? |
+|---|---|---|---|
+| s (awal) | p | s | Tidak |
+| p | p | p | Tidak |
+| f | f | f | Ya |
+
+Tanda pertama $s$, lalu $p$. Keadaan $f$ tidak pernah tercapai, sehingga bahasa kosong meskipun himpunan penerima tidak kosong.
+
+Metode sama dapat digunakan untuk NFA dengan menandai seluruh transisi termasuk epsilon. Yang diperlukan adalah ada lintasan berhingga menuju penerima; label lintasan menentukan kata yang diterima.
+
+##### Ekuivalensi DFA dan universalitas DFA
+
+Definisikan
+
+```math
+EQ_{\mathrm{DFA}}=
+\{\langle D_1,D_2\rangle:L(D_1)=L(D_2)\}.
+```
+
+Pada alfabet bersama tetap, bangun mesin beda simetris dan periksa kekosongan.
+
+```math
+L(D_\triangle)=(L(D_1)\setminus L(D_2))
+\cup(L(D_2)\setminus L(D_1)).
+```
+
+Dua bahasa sama tepat ketika beda simetris kosong. Produk mesin serta uji kekosongan berhingga, sehingga $EQ_{\mathrm{DFA}}$ decidable.
+
+Jika alfabet deskripsi berbeda, terlebih dahulu tetapkan semantik (misalnya keduanya subset dari alfabet union), lalu lengkapi mesin dengan sink untuk simbol di luar alfabet lama. Jangan diam-diam membandingkan komplemen atas dua semesta kata berbeda.
+
+Universalitas DFA:
+
+```math
+ALL_{\mathrm{DFA}}=\{\langle D\rangle:L(D)=\Sigma^*\}.
+```
+
+Bangun komplemen DFA total dan periksa apakah bahasanya kosong. Alternatifnya, cari keadaan penolak yang terjangkau; jika ada maka label jalur merupakan kata yang tidak diterima. Jadi universalitas DFA decidable.
+
+##### Keanggotaan CFG
+
+Definisikan
+
+```math
+A_{\mathrm{CFG}}=\{\langle G,w\rangle:w\in L(G)\}.
+```
+
+Dari bab CFG, kita telah mempunyai konversi efektif menuju CNF dengan aturan epsilon awal khusus. Lalu:
+
+- Bila $w=\varepsilon$, cek aturan awal epsilon.
+- Bila panjang $n\ge1$, gunakan tabel CYK, atau enumerasi semua derivasi paling kiri tepat $2n-1$ langkah.
+
+Jumlah langkah derivasi terbatas karena pohon variabel CNF biner penuh. Maka keputusan selalu berhenti.
+
+**Konsekuensi:** setiap bahasa bebas konteks Turing-decidable. Untuk suatu bahasa $L$ CFL, pilih grammar $G$ yang membangkitkannya. Pemutus khusus $L$ menjalankan algoritma $A_{\mathrm{CFG}}$ pada pasangan $\langle G,w\rangle$ dengan $G$ tetap.
+
+Ini tidak berarti semua masalah tentang grammar decidable. Keanggotaan, kekosongan, kesetaraan, universalitas adalah masalah berbeda.
+
+##### Kekosongan CFG
+
+Definisikan $E_{\mathrm{CFG}}=\{\langle G\rangle:L(G)=\varnothing\}$.
+
+Gunakan penandaan variabel produktif:
+
+- Tandai variabel yang memiliki produksi ke kata hanya terminal (termasuk epsilon).
+- Jika seluruh variabel dalam suatu ruas kanan telah produktif, tandai variabel ruas kiri.
+- Berhenti bila tidak ada tanda baru.
+
+Jumlah variabel berhingga. Invariant: setiap variabel bertanda membangkitkan kata terminal berhingga. Sebaliknya setiap variabel yang mampu membangkitkan kata terminal memiliki pohon parse berhingga, sehingga induksi tinggi pohon menunjukkan ia akan ditandai.
+
+Grammar kosong tepat ketika simbol awal tidak produktif. Jadi $E_{\mathrm{CFG}}$ decidable.
+
+Contoh:
+
+```math
+S\to AB,\quad A\to a\mid A,\quad B\to C,
+\quad C\to B.
+```
+
+Hanya $A$ produktif. Siklus $B,C$ tanpa aturan yang menghasilkan terminal tidak dapat ditandai. Karena tidak semua anak produksi $S$ produktif, $S$ tidak produktif, sehingga bahasa kosong.
+
+##### Pertanyaan yang belum diselesaikan
+
+Kesetaraan CFG dan universalitas CFG tidak dapat dijawab dengan menyalin langsung algoritma DFA, karena kelas CFL tidak tertutup terhadap komplemen dan irisan dua CFL. Namun kegagalan metode tersebut saja **belum membuktikan** ketakterputusan.
+
+Pada bagian B, kita membuktikan universalitas CFG tidak decidable melalui reduksi riwayat komputasi. Baru setelah bukti itu kita dapat menyimpulkan kesetaraan CFG tidak decidable menggunakan grammar tetap bagi $\Sigma^*$.
+
+Demikian juga, pengenal universal untuk $A_{TM}$ tersedia, tetapi tidak otomatis pemutus. Sifat berhenti harus diperiksa secara terpisah.
+
+#### PCO07.02 — Diagonal, enumerabilitas dan ketakterputusan A_TM
+
+##### Himpunan bahasa jauh lebih besar daripada deskripsi mesin
+
+Ambil alfabet biner $\Sigma=\{0,1\}$. Himpunan semua kata berhingga $\Sigma^*$ terhitung tak hingga. Kita dapat mengurutkannya sebagai $w_0,w_1,w_2,\ldots$ menurut panjang lalu leksikografis.
+
+Seluruh deskripsi TM juga berupa kata berhingga atas alfabet tetap. Maka jumlah deskripsi sah paling banyak terhitung. Karena setiap mesin memiliki tepat satu bahasa $L(M)$, jumlah bahasa Turing-recognizable paling banyak terhitung.
+
+Bagaimana dengan himpunan semua bahasa atas $\Sigma$?
+
+Setiap bahasa $L$ adalah subset dari $\Sigma^*$. Jadi keluarga semua bahasa adalah himpunan kuasa $\mathcal P(\Sigma^*)$.
+
+**Teorema Cantor.** Tidak ada daftar $L_0,L_1,L_2,\ldots$ yang memuat seluruh subset dari himpunan kata terhitung tak hingga.
+
+Bukti diagonal: andaikan daftar demikian tersedia. Bentuk bahasa
+
+```math
+D=\{w_i:w_i\notin L_i\}.
+```
+
+Untuk setiap indeks $i$, bahasa $D$ berbeda dari $L_i$ pada kata $w_i$: jika $w_i$ di $L_i$, ia tidak di $D$; jika tidak di $L_i$, ia di $D$. Maka $D$ tidak muncul di daftar mana pun, kontradiksi.
+
+Karena seluruh TM terhitung dan seluruh bahasa tak terhitung, terdapat bahasa yang bukan Turing-recognizable. Dengan demikian terdapat pula bahasa yang bukan decidable.
+
+Ini bukti eksistensi; kita belum menetapkan satu bahasa spesifik yang tidak dapat diputuskan atau dikenali.
+
+##### Dapat didaftar sebagai himpunan versus dapat dienumerasi efektif
+
+Kita dapat mendata semua **kode** TM secara efektif: urutkan kata biner menurut panjang dan urutan leksikografis, periksa format kode sah. Tetapi mendata kode tidak sama dengan mendata seluruh mesin yang berhenti pada semua masukan atau menyediakan daftar nilai fungsi total yang dihitungnya.
+
+Makalah Turing §8 menekankan sebuah kesalahan diagonal awal: walaupun barisan computable sebagai koleksi dapat terhitung, daftar yang memiliki metode efektif untuk memperoleh digit ke-$n$ dari barisan ke-$n$ tidak otomatis tersedia. Jika daftar yang efektif dan seragam itu tersedia, pembalikan diagonal akan menghasilkan barisan computable yang tidak ada dalam daftar. Jadi kita perlu membedakan daftar matematika dari prosedur efektif atas daftar.
+
+Dalam bab modern ini, kita menggunakan diagonal langsung pada mesin pengenal dan pemutus.
+
+##### Bahasa penerimaan mesin Turing
+
+Definisi sebelumnya:
+
+```math
+A_{TM}=\{\langle M,w\rangle:M\text{ menerima }w\}.
+```
+
+Kita telah membangun pengenal: validasi pasangan, lalu mesin universal menyimulasikan $M$ dan menerima ketika $M$ masuk keadaan acc.
+
+Pertanyaannya apakah ada pemutus yang selalu berhenti dan memberikan jawaban tepat untuk setiap pasangan, termasuk ketika mesin virtual berjalan selamanya.
+
+##### Teorema bahwa A_TM tidak decidable
+
+Andaikan ada pemutus $H$ untuk $A_{TM}$.
+
+Maka untuk setiap kode mesin sah $\langle M\rangle$ dan kata $w$ yang sesuai, $H(\langle M,w\rangle)$ berhenti dan menjawab:
+
+- ya jika $M$ menerima $w$;
+- tidak jika $M$ tidak menerima $w$ (baik menolak maupun berjalan selamanya).
+
+Kita akan menggunakan $H$ sebagai subrutin untuk membuat mesin baru $D$.
+
+Normalisasi seluruh mesin yang kita pertimbangkan agar menerima input biner; kode mesin sendiri adalah kata biner. Ini memastikan masukan berupa kode mesin bisa diberikan kepada mesin tersebut tanpa masalah alfabet. Mesin dengan alfabet lain dapat ditangani lewat encoding seperti sudah dibahas; untuk kontradiksi cukup kelas input biner.
+
+**Definisi D:** Pada input $x$:
+
+1. Periksa apakah $x$ kode sah suatu TM biner. Jika tidak, tolak.
+2. Jalankan $H$ pada pasangan $\langle M,x\rangle$ dengan $M$ mesin berkode $x$.
+3. Jika $H$ menjawab ya, tolak.
+4. Jika $H$ menjawab tidak, terima.
+
+Karena $H$ diasumsikan pemutus total dan pemeriksaan kode berhenti, $D$ adalah pemutus.
+
+Sekarang beri $D$ kode dirinya sendiri, $x=\langle D\rangle$. Terdapat dua kemungkinan:
+
+- Bila $H(\langle D,\langle D\rangle\rangle)$ menjawab ya, berarti $D$ menerima kode dirinya. Tetapi aturan $D$ pada jawaban ya justru menolak. Kontradiksi.
+- Bila $H$ menjawab tidak, berarti $D$ tidak menerima kode dirinya. Tetapi aturan $D$ mendefinisikan menerima pada jawaban tidak. Kontradiksi.
+
+Secara singkat,
+
+```math
+D\text{ menerima }\langle D\rangle
+\iff D\text{ tidak menerima }\langle D\rangle.
+```
+
+Tidak ada nilai kebenaran yang memenuhi equivalence tersebut.
+
+Satu-satunya asumsi yang memungkinkan konstruksi ini adalah keberadaan $H$. Jadi asumsi salah: $A_{TM}$ tidak decidable.
+
+##### Apa arti "merujuk diri sendiri"?
+
+Kita tidak menyuruh mesin $D$ memperoleh kodenya secara ajaib di dalam prosedur. $D$ hanya menerima input $x$, memperlakukan $x$ sebagai deskripsi mesin, lalu membangun pasangan mesin itu dengan input $x$. Setelah deskripsi $D$ selesai ditentukan, kita sebagai pembukti memilih input $\langle D\rangle$.
+
+Ini cukup untuk self-application pada pembuktian diagonal. Teorema rekursi yang membuat mesin dapat bekerja dengan deskripsinya sendiri secara struktural adalah hasil berbeda (nanti).
+
+##### Tabel diagonal
+
+Jika ada pemutus universal $H$, kita dapat membayangkan tabel dengan baris seluruh TM dan kolom seluruh input kode mesin. Setiap entri berisi apakah mesin tersebut menerima kode mesin pada kolom.
+
+```text
+              kode M0   kode M1   kode M2   ...
+M0               ?        ?        ?
+M1               ?        ?        ?
+M2               ?        ?        ?
+...
+```
+
+$H$ diasumsikan mampu menentukan setiap entri. Mesin $D$ membalik entri diagonal pada kolom inputnya: pada kode $M_i$, ia menerima tepat ketika $M_i$ tidak menerima kodenya sendiri.
+
+Jika $D$ sendiri berada dalam daftar mesin, barisnya pada kolom diagonal harus sama dengan kebalikan dirinya. Kontradiksi.
+
+Perhatikan bahwa setiap mesin biasa memiliki deskripsi formal, tetapi tabel total "menerima atau tidak" tidak dapat dihitung oleh satu pemutus untuk semua mesin dan semua input.
+
+##### Bukan keterbatasan ukuran komputer tertentu
+
+Ketakterputusan $A_{TM}$ adalah teorema tentang seluruh mesin Turing, bukan klaim bahwa laptop tertentu terlalu lambat.
+
+Tidak ada DTM yang selalu memberi keputusan benar untuk semua pasangan, bahkan dengan pita potensial tak berbatas dan waktu berhingga yang boleh berbeda antar input.
+
+Ini tidak melarang algoritma khusus memutuskan penerimaan kelas mesin terbatas, seperti DFA. Di sana kita memiliki informasi struktur berhingga yang tidak berlaku pada TM umum.
+
+#### PCO07.03 — Pengenalan komplemen dan kelas bahasa
+
+##### Tiga kelas yang perlu dibedakan
+
+Untuk bahasa $L\subseteq\Sigma^*$, komplemen $\overline L=\Sigma^*\setminus L$ relatif terhadap alfabet kode yang sama.
+
+- $L$ **decidable** jika ada TM yang selalu berhenti dan memutuskan $L$.
+- $L$ **recognizable** jika ada TM yang menerima tepat anggota $L$, mungkin tidak berhenti pada bukan anggota.
+- $L$ **co-recognizable** jika komplemen $\overline L$ recognizable.
+
+Kata *co-* berarti mengambil kelas melalui komplemen. Tidak berarti mesin pengenal komplemen otomatis merupakan pemutus bahasa asli.
+
+Jika kita membalik keadaan acc dan rej pada pengenal umum, input yang sebelumnya berjalan selamanya masih berjalan selamanya. Maka mesin baru tidak otomatis menerima seluruh komplemen.
+
+Contoh: pengenal bahasa kosong yang loop pada semua input. Membalik nama terminal tidak mengubah perilaku, sehingga tetap tidak menerima apa pun, padahal komplemen bahasa kosong adalah seluruh kata.
+
+Untuk pemutus, pembalikan hasil terminal memang memutuskan komplemen karena setiap input berhenti dengan salah satu hasil.
+
+##### Teorema pengenal kedua sisi
+
+```math
+L\text{ decidable}
+\iff
+L\text{ recognizable dan }\overline L\text{ recognizable}.
+```
+
+**Arah perlu.** Jika $L$ decidable, pemutusnya juga pengenal. Balik keputusan terminal untuk memperoleh pemutus komplemen, yang juga pengenal.
+
+**Arah cukup.** Misalkan $M_1$ mengenali $L$ dan $M_2$ mengenali $\overline L$. Pada input $w$, simulasikan kedua mesin secara bergantian, satu langkah dari masing-masing yang belum terminal.
+
+- Jika $M_1$ menerima, terima.
+- Jika $M_2$ menerima, tolak.
+- Bila salah satu mesin menolak, jangan langsung menyimpulkan hasil lain dari penolakan itu saja; cukup lanjut mesin yang masih perlu diperiksa. Kita memilih keputusan saat salah satu **menerima**.
+
+Karena setiap kata tepat berada pada salah satu dari $L$ dan komplemennya, salah satu pengenal pasti menerima dalam waktu berhingga. Maka prosedur berhenti. Kedua pengenal tidak mungkin sama-sama menerima karena bahasa mereka saling lepas. Jadi jawaban benar.
+
+Ini penggunaan dovetail untuk dua proses; tidak menunggu proses pertama selesai sebelum memberi kesempatan proses kedua.
+
+##### Konsekuensi untuk A_TM
+
+$A_{TM}$ recognizable tetapi bukan decidable.
+
+Andaikan komplemennya juga recognizable. Teorema kedua sisi akan memberi pemutus $A_{TM}$, bertentangan dengan diagonal sebelumnya.
+
+Jadi $\overline{A_{TM}}$ tidak recognizable.
+
+Dengan definisi co-recognizable:
+
+- $A_{TM}$ berada dalam kelas recognizable, tetapi tidak dalam kelas co-recognizable.
+- $\overline{A_{TM}}$ berada dalam kelas co-recognizable, tetapi tidak dalam kelas recognizable.
+- Seluruh bahasa decidable berada dalam irisan kedua kelas tersebut, dan teorema mengatakan irisan tepat kelas decidable.
+
+Kita akan memperoleh contoh bahasa yang tidak recognizable maupun co-recognizable ketika membahas ekuivalensi mesin Turing umum.
+
+##### Ketertutupan yang berguna
+
+Jika $A,B$ recognizable, maka $A\cup B$ recognizable: jalankan kedua pengenal secara dovetail, terima bila salah satunya menerima.
+
+Irisan juga recognizable: jalankan keduanya secara dovetail dan ingat apakah masing-masing telah menerima; terima hanya ketika keduanya menerima. Jika $w\in A\cap B$, dua penerimaan terjadi berhingga, sehingga selesai. Jika tidak, paling sedikit satu tidak pernah menerima, sehingga gabungan tidak menerima.
+
+Decidable tertutup terhadap union, irisan dan komplemen: jalankan kedua pemutus sampai selesai, lalu gabungkan jawaban dengan logika Boolean; untuk komplemen balik jawab.
+
+Kelas recognizable tidak tertutup secara umum terhadap komplemen karena contoh $A_{TM}$.
+
+Kelas co-recognizable tertutup terhadap union dan irisan dengan De Morgan, karena komplemen dari hasil adalah irisan atau union bahasa recognizable, yang baru dibuktikan tertutup.
+
+Ini menunjukkan bahwa sifat ketertutupan adalah fakta tentang **kelas pembuktian/algoritma**, bukan sekadar identitas himpunan.
+
+#### PCO07.04 — Reduksi pemetaan dan arah pembuktian
+
+##### Menggunakan satu pemecah masalah untuk masalah lain
+
+Sebuah reduksi (Latin *reducere*, membawa kembali) mengubah persoalan A menjadi persoalan B sehingga pemecah B dapat digunakan untuk memecahkan A.
+
+Misalnya NFA dapat dikonversi menjadi DFA. Jika tersedia pemutus penerimaan DFA, kita dapat menentukan penerimaan NFA: ubah mesin, lalu jalankan pemutus DFA terhadap kata sama.
+
+Reduksi penting untuk **memindahkan batas ketakterputusan**. Bila masalah A telah terbukti tidak decidable, dan penyelesaian masalah B akan memungkinkan penyelesaian A, maka B juga tidak decidable.
+
+Arah ini sering membingungkan. Kita mereduksi masalah yang diketahui sulit **ke** masalah yang hendak dibuktikan sulit.
+
+##### Fungsi yang dapat dihitung secara total
+
+Fungsi $f:\Sigma^*\to\Delta^*$ total Turing-computable jika ada TM yang pada setiap input $w$ berhenti menghasilkan $f(w)$ sesuai konvensi kode.
+
+Sifat total penting: pengubah masukan tidak boleh macet untuk kasus tertentu, karena solver B harus berlaku dalam algoritma yang hendak dibuat untuk setiap input A.
+
+##### Definisi mapping reducibility
+
+Notasi
+
+```math
+A\le_m B
+```
+
+berarti terdapat fungsi total computable $f$ dengan
+
+```math
+w\in A\iff f(w)\in B
+\qquad\text{untuk setiap }w.
+```
+
+Ini disebut reduksi pemetaan (*many-one reduction*), karena banyak kata input bisa dipetakan ke satu kata output. Tidak disyaratkan fungsi injektif atau surjektif.
+
+Fungsi pemetaan bukan pemutus A itu sendiri. Ia hanya menerjemahkan tiap instance menjadi instance masalah B dengan status ya/tidak sama.
+
+Jika alfabet atau format data berbeda, fungsi harus ditentukan pada semua kata input, termasuk kode rusak. Dalam contoh bahasa berdasarkan kode mesin, kita biasanya:
+
+- validasi input;
+- untuk input sah, bangun kode hasil sesuai konstruksi;
+- untuk input rusak (yang bukan anggota A), petakan ke satu instance B yang diketahui **bukan** anggota B.
+
+Jika kita sedang mereduksi komplemen A, status kode rusak berbalik karena komplemen penuh memuat kode rusak. Maka kasus itu harus dipetakan sesuai status sebenarnya.
+
+##### Teorema transfer decidability
+
+Jika $A\le_m B$ dan $B$ decidable, maka $A$ decidable.
+
+Bukti: pada input $w$, hitung $f(w)$. Karena $f$ total, tahap ini selesai. Jalankan pemutus B pada hasil, lalu kembalikan keputusan yang sama. Karena kedua operasi berhenti, mesin baru selalu berhenti. Ekuivalensi keanggotaan membuktikan jawaban benar.
+
+Kontraposisi:
+
+```math
+A\le_m B,\quad A\text{ undecidable}
+\quad\Longrightarrow\quad B\text{ undecidable}.
+```
+
+Ini arah yang dipakai saat membuktikan ketakterputusan. Mereduksi B ke A yang sudah sulit tidak cukup untuk menyimpulkan B sulit: masalah mudah tentu dapat direduksi ke banyak masalah sulit.
+
+##### Transfer recognizability
+
+Jika $A\le_m B$ dan $B$ recognizable, maka $A$ recognizable.
+
+Jalankan fungsi total $f$ lebih dulu, lalu pengenal B. Jika $w\in A$, hasil $f(w)\in B$ dan pengenal menerima berhingga. Jika bukan anggota A, hasil bukan anggota B sehingga tidak pernah diterima. Maka bahasa yang dikenali tepat A.
+
+Kontraposisi:
+
+```math
+A\le_m B,\quad A\text{ tidak recognizable}
+\quad\Longrightarrow\quad B\text{ tidak recognizable}.
+```
+
+Reduksi pemetaan mempertahankan komplemen melalui fungsi sama:
+
+```math
+w\in\overline A\iff w\notin A
+\iff f(w)\notin B\iff f(w)\in\overline B.
+```
+
+Jadi $\overline A\le_m\overline B$. Dari sini transfer co-recognizability juga berlaku.
+
+##### Reduksi yang menukar status
+
+Kadang kita membangun fungsi $f$ dengan
+
+```math
+w\in A\iff f(w)\notin B.
+```
+
+Ini membuktikan $A\le_m\overline B$, bukan $A\le_m B$. Karena decidable tertutup atas komplemen, kita masih dapat menggunakan fungsi itu untuk menunjukkan B undecidable bila A undecidable.
+
+Namun untuk membuktikan **B tidak recognizable**, arah status penting. Jika A tidak recognizable dan $A\le_m\overline B$, yang langsung diperoleh adalah $\overline B$ tidak recognizable, bukan B. Jangan menukar hasil.
+
+##### Contoh reduksi mudah: acceptance NFA ke acceptance DFA
+
+Untuk input sah $\langle N,w\rangle$, konversi NFA $N$ menjadi DFA $D_N$ yang setara dengan konstruksi subset. Definisikan
+
+```math
+f(\langle N,w\rangle)=\langle D_N,w\rangle.
+```
+
+Konversi berhingga, jadi fungsi computable pada input sah. Pada kode rusak, petakan ke pasangan DFA tetap yang menolak epsilon, sehingga bukan anggota $A_{\mathrm{DFA}}$.
+
+Kesetaraan bahasa memberi $N$ menerima $w$ iff $D_N$ menerima $w$. Maka $A_{\mathrm{NFA}}\le_m A_{\mathrm{DFA}}$.
+
+Karena $A_{\mathrm{DFA}}$ decidable, transfer menunjukkan $A_{\mathrm{NFA}}$ decidable.
+
+##### Transitivitas
+
+Jika $A\le_m B$ lewat $f$ dan $B\le_m C$ lewat $g$, maka komposisi $g\circ f$ total computable (jalankan keduanya berurutan), dan
+
+```math
+w\in A\iff f(w)\in B\iff g(f(w))\in C.
+```
+
+Jadi $A\le_m C$. Ini memungkinkan membuat rantai pembuktian dari beberapa reduksi yang sudah diketahui.
+
+##### Reduksi umum dan reduksi pemetaan
+
+Reduksi umum dapat menggunakan solver B sebagai subrutin beberapa kali, lalu memproses jawaban termasuk membaliknya. Reduksi pemetaan adalah kasus khusus yang hanya menerjemahkan input menjadi satu query dengan status keanggotaan sama.
+
+Untuk transfer decidability, reduksi umum yang memakai pemutus B secara berhingga dan efektif cukup: gantikan jawaban subrutin dengan pemutus yang diasumsikan ada.
+
+Tetapi untuk transfer recognizability, pengenal B belum tentu berhenti pada jawaban tidak. Jadi prosedur yang perlu jawaban negatif untuk menentukan cabang berikutnya tidak dapat begitu saja dijalankan memakai pengenal. Itulah mengapa reduksi pemetaan menjadi alat yang bersih untuk bukti nonrecognizability.
+
+##### Catatan tentang Rice
+
+Banyak sifat bahasa mesin Turing umum (misalnya kosong, semua kata, reguler) memiliki hasil ketakterputusan yang lebih umum melalui teorema Rice. Namun kita tidak memerlukan teorema itu untuk reduksi dasar berikut; pembuktian eksplisit memungkinkan pembaca melihat tepat bagaimana informasi penerimaan disisipkan ke dalam kode mesin baru.
+
+Teorema umum tidak boleh diterapkan pada sifat sintaks, misalnya jumlah keadaan dalam kode, karena sifat tersebut dapat diperiksa langsung dan bukan sifat semantik bahasa yang dikenali.
+
+#### PCO07.05 — Masalah berhenti dan bahasa kosong mesin Turing
+
+##### Acceptance berbeda dari halting
+
+Definisikan
+
+```math
+HALT_{TM}=\{\langle M,w\rangle:M\text{ berhenti pada }w\}.
+```
+
+Berhenti mencakup menerima dan menolak. Maka $A_{TM}\subseteq HALT_{TM}$, tetapi umumnya tidak sama. Contoh mesin yang selalu menolak berada dalam HALT pada setiap input, bukan anggota A pada input itu.
+
+HALT recognizable: validasi kode, simulasikan mesin, dan terima pada saat virtual mencapai acc atau rej. Jika virtual tidak berhenti, pengenal berjalan selamanya. Hal ini hanya mengenali instance dengan berhenti, bukan langsung membuktikan keputusan instance tidak berhenti.
+
+##### HALT tidak decidable: reduksi umum
+
+Andaikan ada pemutus $H$ untuk $HALT_{TM}$.
+
+Untuk memutuskan $A_{TM}$ pada pasangan sah $\langle M,w\rangle$:
+
+1. Tanyakan H apakah M berhenti pada w.
+2. Bila tidak berhenti, tolak (pasti tidak menerima).
+3. Bila berhenti, simulasikan M sampai terminal. H menjamin simulasi selesai.
+4. Terima jika virtual acc, tolak jika virtual rej.
+
+Kode rusak ditolak di awal. Jika H total dan benar, prosedur ini total dan memutuskan A, kontradiksi.
+
+Maka HALT tidak decidable.
+
+Perhatikan kita tidak menyatakan $A_{TM}=HALT_{TM}$; kita memakai pemutus berhenti sebagai informasi tambahan agar simulasi yang biasanya mungkin tak berhingga kini dijamin selesai.
+
+##### Reduksi pemetaan A_TM → HALT_TM
+
+Kita juga dapat membuat reduksi many-one, sehingga status benar-benar sama.
+
+Dari pasangan sah $\langle M,w\rangle$, buat mesin baru $N_{M,w}$:
+
+- Pada input sembarang $v$, abaikan $v$.
+- Simulasikan $M$ pada input tetap $w$.
+- Jika M menerima, berhenti (misalnya acc).
+- Jika M menolak, masuk loop selamanya. Jika M berjalan selamanya, proses simulasi terus berjalan.
+
+Pemetaan menghasilkan
+
+```math
+f(\langle M,w\rangle)=\langle N_{M,w},\varepsilon\rangle.
+```
+
+Jika kode input awal rusak, petakan ke $\langle N_\infty,\varepsilon\rangle$ dengan $N_\infty$ mesin yang selalu loop (bukan anggota HALT).
+
+Mengapa $f$ total computable? Kita tidak menunggu simulasi M. Kita hanya menulis kode mesin baru yang menyimpan deskripsi M dan kata w sebagai konstanta, lalu menambahkan instruksi wrapper yang menjalankan interpreter ketika mesin baru nanti dieksekusi. Menulis program dari data berhingga dapat dilakukan efektif; panjangnya berhingga.
+
+Ekuivalensi:
+
+```math
+\langle M,w\rangle\in A_{TM}
+\iff N_{M,w}\text{ berhenti pada }\varepsilon
+\iff f(\langle M,w\rangle)\in HALT_{TM}.
+```
+
+Jadi $A_{TM}\le_m HALT_{TM}$. Karena A tidak decidable, HALT tidak decidable.
+
+**Arah kebalikan.** Dari $\langle M,w\rangle$ buat $P$ yang mengabaikan input, menyimulasikan M pada w, dan bila M mencapai terminal mana pun (acc atau rej), P menerima. Pemetaan $\langle P,\varepsilon\rangle$ memberi $HALT_{TM}\le_m A_{TM}$, dengan input kode rusak dipetakan ke pasangan yang tidak menerima. Maka keduanya ekuivalen di bawah reduksi pemetaan.
+
+##### Bukti halting diagonal langsung
+
+Piccinini Appendix §2.6 hlm. 285 memaparkan diagonal pada kode numerik program dan fungsi parsial. Kita dapat menyatakan gagasan sama dengan kode string dan keputusan bahasa modern.
+
+Andaikan $H$ pemutus HALT. Buat $D$ yang pada kode mesin $x$ sah menjalankan H pada $\langle M,x\rangle$ (M berkode x). Jika H menjawab mesin berhenti, D masuk loop selamanya. Jika H menjawab mesin tidak berhenti, D berhenti. Untuk kode rusak, tetapkan perilaku berhenti, misalnya rej.
+
+Pada input $x=\langle D\rangle$:
+
+- Jika H menjawab D berhenti, definisi D membuat loop.
+- Jika H menjawab D tidak berhenti, definisi D membuat berhenti.
+
+Kontradiksi. Jadi H tidak ada.
+
+Ini adalah varian diagonal dengan membalik halting versus nonhalting, bukan menerima versus tidak menerima.
+
+Konvensi kode numerik Piccinini perlu penanganan bilangan yang tidak mengodekan program sah; versi string di sini melengkapinya secara eksplisit. Turing asli §8 hlm. 246–248 membuktikan ketidakmungkinan tes umum tentang mesin yang terus mencetak digit dan apakah mesin pernah mencetak simbol tertentu. Jangan mengidentikkan masing-masing definisi historis dengan HALT modern tanpa translasi model.
+
+##### Komplemen HALT
+
+Karena HALT recognizable tetapi tidak decidable, teorema dua sisi memberi $\overline{HALT_{TM}}$ tidak recognizable.
+
+Maka tidak ada TM umum yang menerima tepat semua pasangan "M tidak akan berhenti pada w", termasuk kode rusak sesuai definisi komplemen, dan tidak menerima instance berhenti.
+
+Ini tidak berarti kita tidak pernah dapat membuktikan suatu program tertentu loop. Banyak program sederhana dapat dibuktikan tidak berhenti melalui invariant. Yang mustahil adalah satu pengenal umum yang berhasil pada semua instance nonhalting yang sebenarnya.
+
+##### Kekosongan bahasa TM
+
+Definisikan
+
+```math
+E_{TM}=\{\langle M\rangle:L(M)=\varnothing\}.
+```
+
+Untuk DFA, kita memutuskan kekosongan melalui keadaan terjangkau di graf berhingga. Untuk TM, keadaan internal berhingga tidak cukup: konfigurasi mencakup isi pita dan posisi kepala yang dapat berkembang tanpa batas. Sekali lagi, kegagalan algoritma DFA belum membuktikan undecidable. Kita gunakan reduksi.
+
+**Konstruksi wrapper:** dari pasangan sah $\langle M,w\rangle$, buat TM $N$ yang pada setiap input $v$ menyimulasikan $M$ pada kata tetap $w$. Jika M menerima, N menerima v. Jika M menolak, N menolak v. Jika M berjalan selamanya, N terus menyimulasikan.
+
+Maka tepat dua kemungkinan bahasa N:
+
+```math
+L(N)=
+\begin{cases}
+\Sigma^*,&M\text{ menerima }w,\\
+\varnothing,&M\text{ tidak menerima }w.
+\end{cases}
+```
+
+Dengan demikian
+
+```math
+\langle M,w\rangle\in A_{TM}
+\iff \langle N\rangle\notin E_{TM}.
+```
+
+Pemetaan $\langle M,w\rangle\mapsto\langle N\rangle$ total computable karena membangun kode wrapper, bukan menjalankan M(w). Untuk kode rusak (bukan anggota A), petakan ke kode mesin selalu menolak yang bahasanya kosong, sehingga hasil bukan anggota komplemen E.
+
+Jadi $A_{TM}\le_m\overline{E_{TM}}$.
+
+Jika E decidable, komplemennya decidable, sehingga A decidable, kontradiksi. Maka E tidak decidable.
+
+Lebih kuat, karena fungsi sama juga memberi $\overline{A_{TM}}\le_m E_{TM}$ dan komplemen A tidak recognizable, kita simpulkan E tidak recognizable.
+
+##### Apakah komplemen E recognizable?
+
+Ya. Untuk kode mesin M sah, komplemen E berarti ada setidaknya satu kata yang diterima M.
+
+Jalankan dovetail atas M pada seluruh kata $w_0,w_1,\ldots$. Jika ada satu simulasi menerima, terima kode M. Jika bahasa kosong, tidak ada penerimaan sehingga prosedur tidak pernah menerima.
+
+Karena komplemen penuh E juga memuat kode rusak (kode tersebut tidak berada di E), pengenal komplemen menerima langsung kode rusak.
+
+Maka $\overline{E_{TM}}$ recognizable, sehingga E co-recognizable. E bukan recognizable, konsisten dengan E undecidable.
+
+##### Ringkasan transfer
+
+| Bahasa | Recognizable? | co-recognizable? | Decidable? |
+|---|---|---|---|
+| A_DFA | Ya | Ya | Ya |
+| E_DFA | Ya | Ya | Ya |
+| A_CFG | Ya | Ya | Ya |
+| E_CFG | Ya | Ya | Ya |
+| A_TM | Ya | Tidak | Tidak |
+| HALT_TM | Ya | Tidak | Tidak |
+| E_TM | Tidak | Ya | Tidak |
+
+Setiap label telah diperoleh melalui algoritma konkret atau pembuktian ketakterputusan/nonrecognizability. Kita tidak menyimpulkan dari intuisi "lebih rumit".
+
+**Peta sumber.** Lecture 7 hlm. 3–8 membuktikan decision problems DFA/NFA/CFG, hlm. 10 pengenal universal A_TM. Lecture 8 hlm. 3–7 diagonal dan ketakterputusan, hlm. 9 pengenalan kedua sisi, hlm. 10 HALT. Lecture 9 hlm. 2–9 konsep reduksi, mapping, E_TM dan transfer. Turing §8 hlm. 246–248 menjelaskan jebakan enumerasi efektif dan diagonal masalah pencetakan; Piccinini Appendix §2.6 hlm. 285 membuktikan ketidakcomputable HALT melalui fungsi diagonal parsial. Seluruh bukti modern menggunakan konvensi kode valid/rusak yang dinyatakan untuk menghindari ambiguitas komplemen.
+
+#### Latihan bertahap
+
+##### A — Masalah keputusan automata dan grammar (1–12)
+
+1. Jelaskan perbedaan $L(D)$ dan $A_{\mathrm{DFA}}$.
+2. Sebutkan langkah pemutus acceptance DFA beserta alasan berhenti.
+3. Mengapa acceptance NFA decidable walaupun ada siklus epsilon?
+4. Pada tabel DFA dengan awal $s$, penerima $f$, transisi $s$ pada $0$ ke $p$, pada $1$ ke $s$, serta seluruh transisi $p$ ke $p$ dan $f$ ke $f$, tentukan apakah bahasanya kosong.
+5. Untuk DFA soal 4 tambahkan transisi $p$ pada $1$ menuju $f$. Beri kata saksi bahasa tidak kosong.
+6. Mengapa adanya keadaan penerima saja tidak menjamin bahasa DFA tidak kosong?
+7. Tuliskan bahasa beda simetris untuk dua DFA, dan jelaskan cara memutuskan ekuivalensi.
+8. Untuk memastikan DFA menerima seluruh kata, mengapa cukup memeriksa apakah keadaan penolak terjangkau?
+9. Jelaskan prosedur keputusan acceptance CFG memakai CNF untuk kata panjang tiga.
+10. Pada grammar $S\to AB$, $A\to a$, $B\to C$, $C\to b$, apakah $S$ produktif? Tulis urutan penandaan.
+11. Pada grammar $S\to AB\mid a$, $A\to A$, $B\to B$, apakah bahasa kosong?
+12. Mengapa kegagalan menerapkan algoritma irisan/komplemen DFA pada CFG tidak langsung membuktikan ekuivalensi CFG undecidable?
+
+##### B — Diagonal dan ketakterputusan (13–22)
+
+13. Mengapa seluruh deskripsi TM membentuk himpunan paling banyak terhitung?
+14. Berapa kardinalitas relatif keluarga bahasa atas alfabet biner terhadap daftar semua TM?
+15. Andaikan $L_0,L_1,\ldots$ daftar bahasa dengan kata $w_0,w_1,\ldots$ terurut. Definisikan bahasa diagonal dan buktikan berbeda dari $L_4$.
+16. Apakah daftar efektif semua kode TM berarti ada prosedur efektif yang mendaftar hanya semua pemutus total? Jelaskan batas kesimpulan.
+17. Nyatakan $A_{TM}$ dan cara mengenalinya.
+18. Apa asumsi kontradiksi dalam bukti ketakterputusan $A_{TM}$?
+19. Definisikan perilaku mesin diagonal D pada kode sah $x$ dengan memakai pemutus hipotetis H.
+20. Pada $x=\langle D\rangle$, jelaskan kontradiksi jika H menjawab ya.
+21. Pada input sama, jelaskan kontradiksi jika H menjawab tidak.
+22. Mengapa D tidak perlu memiliki fasilitas memperoleh deskripsinya sendiri dari dalam eksekusi untuk membangun kontradiksi diagonal?
+
+##### C — Pengakuan kedua sisi (23–31)
+
+23. Definisikan co-recognizable.
+24. Berikan contoh pengenal yang jika label terminal dibalik tetap tidak menjadi pengenal komplemen.
+25. Jika L decidable, apa yang bisa dikatakan mengenai komplemennya?
+26. Jika L dan komplemennya sama-sama recognizable, bagaimana menggabungkan kedua pengenal menjadi pemutus?
+27. Mengapa tidak boleh menunggu pengenal pertama selesai sebelum menjalankan pengenal komplemen?
+28. Mengapa $\overline{A_{TM}}$ tidak recognizable?
+29. Tentukan status recognizable/co-recognizable/decidable dari $A_{TM}$ dan komplemennya.
+30. Buktikan union dua bahasa recognizable juga recognizable.
+31. Buktikan irisan dua bahasa co-recognizable juga co-recognizable.
+
+##### D — Reduksi (32–41)
+
+32. Tuliskan definisi $A\le_m B$ termasuk syarat total fungsi.
+33. Jika $A\le_m B$ dan B decidable, apa yang dapat disimpulkan tentang A? Buktikan.
+34. Jika A undecidable dan $A\le_m B$, apa kesimpulan tentang B?
+35. Jika A decidable dan $A\le_m B$, apakah B pasti decidable? Jelaskan dengan contoh atau argumen.
+36. Jika A undecidable dan $B\le_m A$, apakah B pasti undecidable? Jelaskan.
+37. Buktikan jika $A\le_m B$ melalui f, maka $\overline A\le_m\overline B$ melalui fungsi sama.
+38. Jika A tidak recognizable dan $A\le_m B$, apa kesimpulan?
+39. Jika A tidak recognizable dan $w\in A\iff f(w)\notin B$, apa kesimpulan langsung tentang komplemen B?
+40. Buktikan transitivitas reduksi pemetaan.
+41. Mengapa fungsi yang membangun kode mesin baru tanpa menjalankannya dapat menjadi fungsi reduksi total walaupun mesin baru mungkin tidak berhenti?
+
+##### E — HALT dan kekosongan TM (42–50)
+
+42. Jelaskan perbedaan $A_{TM}$ dengan $HALT_{TM}$ melalui mesin yang selalu menolak.
+43. Beri algoritma pengenal $HALT_{TM}$.
+44. Andaikan ada pemutus HALT. Jelaskan cara menggunakan pemutus tersebut untuk memutuskan acceptance TM.
+45. Berikan wrapper pemetaan $\langle M,w\rangle$ yang membuat mesin baru berhenti tepat ketika M menerima w.
+46. Berikan wrapper kebalikan yang menerima tepat ketika M berhenti pada w.
+47. Mengapa $\overline{HALT_{TM}}$ tidak recognizable?
+48. Definisikan $E_{TM}$ dan bahasa komplemennya, termasuk kode tidak valid.
+49. Pada wrapper N untuk bukti undecidable E_TM, tentukan $L(N)$ jika M(w) menerima, menolak, atau loop.
+50. Mengapa $E_{TM}$ tidak recognizable namun komplemennya recognizable?
+
+#### Pembahasan latihan
+
+##### A
+
+1. $L(D)$ memuat kata yang diterima satu DFA tetap. $A_{\mathrm{DFA}}$ memuat kode pasangan $\langle D,w\rangle$ untuk berbagai mesin dan kata, jika mesin berkode D menerima kata w.
+2. Parse kode, tolak yang rusak, simpan keadaan awal, untuk setiap simbol perbarui lewat tabel transisi, setelah seluruh kata habis cek status penerima. Panjang kata berhingga dan tabel berhingga, sehingga berhenti.
+3. Himpunan keadaan berhingga. Epsilon closure dapat dihitung dengan penandaan setiap keadaan maksimal sekali per langkah konsumsi. Dengan kata panjang n ada n langkah konsumsi. Siklus tidak menambah keadaan baru setelah semua simpul terjangkau ditandai.
+4. Tanda awal $s$, lalu $p$; tidak ada transisi menuju $f$. Karena satu-satunya penerima tidak terjangkau, bahasa kosong.
+5. Kata $01$ membawa $s\xrightarrow0p\xrightarrow1 f$, diterima. Maka bahasa tidak kosong.
+6. Penerima mungkin tidak terjangkau dari keadaan awal. Hanya kata yang membawa lintasan dari awal ke penerima dapat diterima.
+7. $L(D_1)\triangle L(D_2)=(L_1\setminus L_2)\cup(L_2\setminus L_1)$. Bangun produk dengan penerimaan tepat satu komponen, lalu uji kekosongan melalui keterjangkauan. Kosong tepat ketika kedua bahasa sama.
+8. Jika keadaan penolak terjangkau, label lintasan menuju itu adalah kata yang ditolak. Jika tidak ada keadaan penolak terjangkau, setiap kata yang selalu diproses oleh DFA total berakhir pada penerima, sehingga universal.
+9. Validasi kode grammar dan kata, konversi ke CNF, lalu untuk panjang tiga periksa semua derivasi paling kiri tepat $2\cdot3-1=5$ produksi atau isi CYK. Pilihan produksi berhingga, batas berhingga, maka keputusan selesai.
+10. $A$ dan $C$ produktif karena memiliki aturan terminal. Berikutnya $B$ produktif karena $C$, lalu $S$ karena kedua anak $A,B$ produktif. Bahasa tidak kosong, contoh $ab$.
+11. Tidak kosong karena $S\to a$. Meskipun $A,B$ tidak produktif dan cabang $AB$ tidak menghasilkan kata, ada derivasi terminal langsung.
+12. Tidak adanya closure operasi yang dipakai metode DFA menunjukkan metode khusus itu tidak bisa dipindah langsung. Mungkin ada metode berbeda. Ketakterputusan membutuhkan bukti tidak ada pemutus, misalnya reduksi dari bahasa undecidable.
+
+##### B
+
+13. Setiap deskripsi TM berupa kata berhingga atas alfabet tetap. Himpunan seluruh kata dapat didaftar menurut panjang dan urutan leksikografis, sehingga terhitung. Subset kode sah juga paling banyak terhitung.
+14. Semua bahasa adalah himpunan kuasa dari $\Sigma^*$ yang terhitung tak hingga. Himpunan kuasa tak terhitung oleh diagonal Cantor. Jumlah TM hanya terhitung, maka terdapat lebih banyak bahasa daripada mesin pengenal.
+15. $D=\{w_i:w_i\notin L_i\}$. Pada $w_4$, jika $w_4\in L_4$, maka $w_4\notin D$; jika tidak, maka berada di D. Jadi kedua bahasa berbeda pada kata itu.
+16. Tidak. Validitas deskripsi merupakan sifat sintaks yang dapat diperiksa dari kode berhingga, tetapi apakah mesin berhenti pada setiap input merupakan sifat perilaku. Daftar kode semua mesin tidak memberikan daftar efektif kode yang berhenti selalu. Sebuah keputusan tentang subkoleksi total membutuhkan pembuktian tersendiri.
+17. $A_{TM}=\{\langle M,w\rangle:M\ \text{menerima}\ w\}$. Validasi kode, simulasikan M pada w, terima bila M menerima. Bila M rej, tolak; bila loop, terus simulasi. Ini pengenal.
+18. Andaikan ada H yang memutuskan $A_{TM}$, yaitu selalu berhenti dengan jawaban tepat apakah mesin berkode menerima input berkode.
+19. D pada input kode sah x mesin M, jalankan H pada $\langle M,x\rangle$. Jika H ya, D tolak; jika H tidak, D terima. Kode rusak ditolak. Karena H total, D total.
+20. Jawaban ya menyatakan D menerima input kode dirinya. Tetapi aturan D membalik ya menjadi penolakan, sehingga menyatakan tidak menerima. Kontradiksi.
+21. Jawaban tidak menyatakan D tidak menerima kode dirinya. Tetapi aturan D memilih menerima, kontradiksi.
+22. D memperlakukan input x sebagai kode mesin M, dan menjalankan H atas pasangan M dengan input x. Setelah D ditentukan, pembukti memilih x sebagai kode D. Tidak diperlukan fasilitas khusus untuk mengambil kode mesin sendiri dalam prosedur D.
+
+##### C
+
+23. Bahasa L co-recognizable jika komplemen relatif atas alfabet sama, $\overline L$, recognizable.
+24. Mesin yang terus bergerak kanan pada semua input mengenali bahasa kosong. Membalik dua keadaan terminal yang tidak pernah dicapai tidak mengubah perilaku, sehingga tidak mengenali seluruh kata sebagai komplemen.
+25. Komplemennya juga decidable: jalankan pemutus L dan balik keputusan terminal. Karena pemutus selalu berhenti, pembalikan menghasilkan keputusan benar pada setiap input.
+26. Jalankan pengenal L dan pengenal komplemen secara bergantian. Jika pengenal L menerima, terima; jika pengenal komplemen menerima, tolak. Setiap input termasuk tepat salah satu bahasa, sehingga salah satu proses pasti mencapai penerimaan dan keputusan berhenti.
+27. Pada input yang bukan anggota L, pengenal L dapat berjalan selamanya, sementara pengenal komplemen seharusnya menerima. Menunggu proses pertama selesai dapat memblokir proses kedua. Dovetail memberi kesempatan langkah adil pada keduanya.
+28. A_TM recognizable tetapi undecidable. Jika komplemennya recognizable, teorema kedua sisi membuat A_TM decidable, kontradiksi.
+29. $A_{TM}$ recognizable, bukan co-recognizable, bukan decidable. $\overline{A_{TM}}$ bukan recognizable, co-recognizable, bukan decidable.
+30. Jalankan pengenal A dan B secara dovetail, terima ketika salah satunya menerima. Jika kata anggota union, setidaknya salah satu proses menerima berhingga. Jika bukan anggota, kedua proses tidak pernah menerima, sehingga union tidak menerima.
+31. Jika A,B co-recognizable, maka $\overline A,\overline B$ recognizable. Union kedua komplemen recognizable. De Morgan $\overline{A\cap B}=\overline A\cup\overline B$ recognizable, sehingga irisan A,B co-recognizable.
+
+##### D
+
+32. Ada fungsi total Turing-computable $f$ yang untuk setiap kata w memenuhi $w\in A$ tepat jika $f(w)\in B$.
+33. A decidable. Hitung $f(w)$, tahap ini selesai karena f total computable. Jalankan pemutus B pada hasil, juga selalu selesai, lalu kembalikan keputusan yang sama. Ekuivalensi status memastikan benar.
+34. B undecidable. Jika B decidable, transfer pada soal 33 memberi A decidable, kontradiksi.
+35. Tidak. Contoh $A=\varnothing$, $B=A_{TM}$. Petakan setiap input ke satu pasangan mesin selalu menolak dan input epsilon (bukan anggota B). Maka $A\le_m B$ karena kedua status selalu false, tetapi B undecidable.
+36. Tidak. Contoh $B=\varnothing$, $A=A_{TM}$ dengan fungsi konstan ke satu pasangan yang tidak menerima; $B\le_m A$ namun B decidable. Reduksi menunjukkan cara menyelesaikan masalah sumber dengan oracle target, tidak memaksa sumber lebih sulit.
+37. Negasikan ekuivalensi: $w\notin A$ iff $f(w)\notin B$. Ini persis $w\in\overline A$ iff $f(w)\in\overline B$, dengan fungsi total sama.
+38. B tidak recognizable. Jika B recognizable, jalankan f lalu pengenal B; hasilnya pengenal A, kontradiksi.
+39. Ini adalah reduksi $A\le_m\overline B$, sehingga $\overline B$ tidak recognizable. Tidak langsung menyimpulkan B tidak recognizable.
+40. Jika $A\le_m B$ lewat f, $B\le_m C$ lewat g, komposisi $g\circ f$ total computable. $w\in A$ iff $f(w)\in B$ iff $g(f(w))\in C$. Jadi $A\le_m C$.
+41. Pembangun kode hanya memanipulasi data berhingga (deskripsi, konstanta masukan dan wrapper instruksi). Ia tidak menunggu mesin yang disusun dieksekusi. Maka penghentiannya tidak bergantung pada perilaku runtime mesin baru.
+
+##### E
+
+42. Mesin always-reject berhenti pada setiap input, sehingga setiap pasangan sah dengannya anggota HALT. Tetapi tidak menerima satu pun input, sehingga pasangan tersebut bukan anggota A_TM. Penerimaan lebih spesifik daripada berhenti.
+43. Validasi kode pasangan, simulasikan M pada w, terima ketika virtual mencapai acc atau rej. Bila virtual tidak berhenti, simulator tidak menerima. Tepat pasangan berhenti diterima.
+44. Jika H menyatakan virtual tidak berhenti, tolak karena tidak menerima. Jika H menyatakan berhenti, simulasikan M(w) sampai terminal (terjamin selesai) dan kembalikan acc/rej sesuai hasil. Hasil adalah pemutus A_TM, mustahil.
+45. Bangun N yang mengabaikan input, simulasikan M(w), berhenti jika virtual menerima, masuk loop bila virtual menolak, terus simulasi bila virtual loop. Pemetaan ke $\langle N,\varepsilon\rangle$ adalah ya HALT tepat jika pasangan asli ya A. Kode rusak dipetakan ke mesin yang selalu loop.
+46. Bangun P yang mengabaikan input dan simulasikan M(w). Jika virtual mencapai terminal mana pun, P menerima. Bila virtual terus berjalan, P tidak menerima. Pemetaan $\langle P,\varepsilon\rangle$ mempertahankan status HALT ke A. Kode rusak dipetakan ke pasangan yang tidak menerima.
+47. HALT recognizable dan undecidable. Jika komplemennya recognizable, teorema kedua sisi menghasilkan pemutus HALT, kontradiksi.
+48. $E_{TM}=\{\langle M\rangle:L(M)=\varnothing\}$. Komplemen memuat setiap kode sah mesin dengan bahasa nonkosong, serta kata kode yang tidak valid, karena komplemen diambil relatif seluruh alfabet kode.
+49. Jika M(w) menerima, N menerima semua input, bahasa $\Sigma^*$. Jika M(w) menolak atau loop, N tidak menerima input mana pun, bahasa kosong. Ini membuat status E terbalik terhadap acceptance.
+50. Wrapper pada soal 49 memberi $\overline{A_{TM}}\le_m E_{TM}$ (dengan kode rusak di sumber komplemen dipetakan ke mesin kosong), dan komplemen A tidak recognizable. Maka E tidak recognizable. Untuk komplemen E, pada kode rusak terima langsung; pada kode mesin sah, dovetail seluruh input dan terima kode saat satu simulasi M menerima. Bahasa N nonkosong iff ada penerimaan berhingga, sehingga komplemen E recognizable.
+
+#### Evaluasi penguasaan
+
+Masing-masing 4 poin, total 40. Sasaran 32.
+
+1. Buktikan ekuivalensi DFA decidable menggunakan konstruksi beda simetris dan keterjangkauan; sertakan kode rusak.
+2. Buktikan penandaan variabel produktif memutuskan kekosongan CFG melalui dua arah induksi, dan jelaskan mengapa berbeda dari enumerasi derivasi tak berbatas.
+3. Buktikan keluarga bahasa atas alfabet biner tak terhitung melalui diagonal dan simpulkan keberadaan bahasa bukan Turing-recognizable.
+4. Buktikan $A_{TM}$ undecidable dengan pemutus hipotetis H dan mesin D. Sertakan alasan kode D merupakan input sah dan D sendiri total dalam asumsi.
+5. Buktikan teorema $L$ decidable iff L dan komplemennya recognizable. Terapkan untuk menunjukkan $\overline{A_{TM}}$ tidak recognizable.
+6. Buktikan transfer decidability dan recognizability melalui reduksi pemetaan, beserta kedua kontraposisi. Jelaskan arah reduksi yang benar.
+7. Buat reduksi pemetaan eksplisit $A_{TM}\le_m HALT_{TM}$, dengan penanganan kode rusak dan alasan fungsi total.
+8. Buat reduksi pemetaan $HALT_{TM}\le_m A_{TM}$. Jelaskan mengapa kedua bahasa tidak sama walaupun ekuivalen many-one.
+9. Buktikan $E_{TM}$ tidak recognizable melalui wrapper mesin, sertakan secara eksplisit status komplemen sumber.
+10. Buktikan $\overline{E_{TM}}$ recognizable melalui dovetail, dan simpulkan status E_TM dalam tiga kelas.
+
+##### Kunci evaluasi
+
+1. Validasi dua DFA dan alfabet, serta perluas keduanya ke alfabet bersama bila konvensi menghendaki. Bangun produk dengan penerimaan tepat satu komponen penerima, sehingga bahasanya beda simetris. Tanda keterjangkauan dari keadaan awal; berhingga banyak keadaan, proses berhenti. Bila tidak ada penerima terjangkau, bahasa beda simetris kosong, berarti kedua bahasa sama. Bila ada, label jalur adalah kata pembeda, jadi tidak ekuivalen. Kode tidak valid ditolak karena bukan pasangan DFA sah. Seluruh prosedur berhingga, memutuskan $EQ_{\mathrm{DFA}}$.
+2. Awal tandai variabel yang langsung menghasilkan kata terminal atau epsilon. Ulangi menandai variabel yang memiliki produksi dengan seluruh variabel di ruas kanan bertanda; berhenti saat stabil. Induksi tahap: setiap tanda baru memberi derivasi terminal dengan menggabungkan derivasi anak yang sudah tersedia. Sebaliknya jika variabel menghasilkan kata terminal, terdapat pohon parse berhingga; induksi tinggi menunjukkan variabel daun-produksi terminal langsung bertanda, lalu setiap induk bertanda setelah semua anak. Maka variabel produktif tepat yang ditandai. Jumlah variabel berhingga sehingga algoritma selesai walaupun grammar memiliki siklus atau derivasi tanpa akhir. Awal produktif tepat jika bahasa tidak kosong.
+3. Daftar kata biner $w_0,w_1,\ldots$ terhitung. Andaikan seluruh bahasa dapat didaftar $L_0,L_1,\ldots$. Bentuk $D=\{w_i:w_i\notin L_i\}$. Untuk setiap i, keanggotaan $w_i$ di D berlawanan dengan di $L_i$, sehingga D berbeda dari setiap bahasa pada daftar. Kontradiksi; keluarga bahasa tak terhitung. Deskripsi TM paling banyak terhitung karena kata berhingga, dan setiap TM mengenali satu bahasa, sehingga kelas recognizable paling banyak terhitung. Karena semua bahasa lebih banyak, ada yang bukan recognizable.
+4. Asumsikan H total memutuskan A_TM. Bentuk D pada input kode sah x mesin M: jalankan H pada pasangan $\langle M,x\rangle$, jika ya tolak, jika tidak terima; bila x rusak tolak. D total karena H dan parsing total. Gunakan encoding mesin dengan input biner sehingga kode D adalah kata masukan sah dan deskripsi valid. Pada $x=\langle D\rangle$, H ya berarti D menerima kode dirinya, tetapi aturan D menolak; H tidak berarti D tidak menerima, tetapi aturan D menerima. Semua kemungkinan kontradiksi. Jadi H tidak ada.
+5. Pemutus L juga pengenal L; membalik hasil memberi pemutus dan pengenal komplemen. Sebaliknya jika dua pengenal tersedia, jalankan keduanya bergantian pada input. Bila pengenal L menerima, terima; bila pengenal komplemen menerima, tolak. Kata berada tepat satu sisi sehingga salah satu pasti menerima berhingga. Maka algoritma total dan benar. A_TM recognizable tetapi undecidable dari diagonal; jika komplemennya recognizable, teorema akan memberi pemutus, kontradiksi.
+6. $A\le_m B$ berarti f total computable dan status anggota dipertahankan dua arah. Bila B decidable, jalankan f lalu pemutus B; selalu berhenti dan jawab benar, maka A decidable. Bila B recognizable, jalankan f lalu pengenal B; semua anggota A diterima berhingga, bukan anggota tidak pernah diterima, maka A recognizable. Kontraposisi: A undecidable ⇒ B undecidable; A tidak recognizable ⇒ B tidak recognizable. Jadi untuk bukti kekerasan target B, mulai dari sumber A yang telah diketahui sulit dan reduksi A **ke** B, bukan arah sebaliknya.
+7. Pada input sah pasangan $\langle M,w\rangle$, tulis kode wrapper N: abaikan input, simulasi M(w); bila acc, N berhenti; bila rej, N masuk loop; bila M loop, lanjut simulasi tanpa berhenti. Keluarkan $\langle N,\varepsilon\rangle$. Jika input kode rusak, keluarkan pasangan mesin selalu-loop dengan epsilon (bukan anggota HALT). Menulis wrapper dari data M,w berhingga selesai tanpa menjalankan simulasi, jadi fungsi total computable. Untuk input sah, N berhenti tepat ketika M menerima w, sehingga ekuivalensi keanggotaan. Input rusak juga kedua status tidak.
+8. Buat P yang mengabaikan input, menyimulasikan M(w), lalu menerima jika M mencapai acc atau rej; jika M loop, terus simulasi. Output $\langle P,\varepsilon\rangle$, atau pasangan tetap mesin selalu menolak untuk kode rusak. Fungsi total karena hanya menghasilkan kode. P menerima epsilon iff M berhenti pada w, jadi reduksi. Kedua bahasa berbeda karena M yang menolak berhenti tetapi tidak menerima; ekuivalensi many-one berarti saling dapat diterjemahkan secara efektif, bukan kesamaan anggota.
+9. Pilih sumber $\overline{A_{TM}}$, yang tidak recognizable. Pada pasangan sah $\langle M,w\rangle$, bangun N yang pada setiap input v menyimulasikan M(w); N menerima v tepat jika M menerima w. Maka L(N) kosong tepat bila M tidak menerima w, yakni pasangan di komplemen A. Pada pasangan kode rusak, yang termasuk komplemen sumber, keluarkan mesin selalu-menolak (L kosong). Fungsi membangun kode total computable dan mempertahankan keanggotaan $\overline{A_{TM}}\le_m E_{TM}$. Jika E recognizable, transfer akan mengakibatkan komplemen A recognizable, kontradiksi.
+10. Pada input kode yang tidak valid, terima langsung, karena tidak berada di E. Bila kode M sah, daftar seluruh kata input dan jalankan simulasi M pada semua kata secara dovetail. Jika ada simulasi menerima, terima deskripsi M. Jika L(M) nonkosong, terdapat suatu kata yang diterima setelah berhingga langkah dan dovetail menemukannya. Jika L(M) kosong, tidak ada simulasi menerima. Maka komplemen E recognizable. Karena E sendiri tidak recognizable (soal 9), E co-recognizable tetapi bukan recognizable dan bukan decidable.
+
+#### Daftar periksa
+
+- Saya dapat membedakan pertanyaan keanggotaan satu mesin dari masalah keputusan tentang segala deskripsi mesin.
+- Saya mengetahui algoritma berhingga bagi acceptance, emptiness dan equivalence DFA serta acceptance dan emptiness CFG.
+- Saya dapat membuktikan diagonal tanpa mengasumsikan daftar computable yang belum terbukti.
+- Saya memahami pengenal dua sisi dan perbedaan komplemen pengenal dari membalik terminal.
+- Saya dapat membangun reduksi pemetaan total, menangani kode rusak, dan menjaga arah pembuktian.
+- Saya dapat membuktikan ketakterputusan A_TM dan HALT serta ketidakrecognizable E_TM dengan wrapper.
+
+### Bab 7.1 B — Kesetaraan mesin, riwayat komputasi, PCP, dan refleksi
+
+**Cakupan:** PCO07.06–10. Prasyarat: mesin Turing, recognizability, komplemen, diagonal, reduksi pemetaan, CFL dan PDA.
+
+**Sumber:** Michael Sipser, MIT OpenCourseWare 18.404J Fall 2020, [Lecture 9: Reducibility](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/dae35894f6f5d5d09bb9fc225c664fff_MIT18_404f20_lec9.pdf), hlm. 9–10; [Lecture 10: The Computation History Method](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/a48f01c5374e72ee4f68a70bc0e38583_MIT18_404f20_lec10.pdf), hlm. 4–14; [Lecture 11: The Recursion Theorem and Logic](https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/779043ea724131d008eae652d703938f_MIT18_404f20_lec11.pdf), hlm. 3–12. Alan M. Turing, [*On Computable Numbers, with an Application to the Entscheidungsproblem*](https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf), §§8–11 terutama hlm. 246–248, 259–263. Gualtiero Piccinini, *Physical Computation: A Mechanistic Account* (2015), Appendix §§2.4–2.6 hlm. 284–285. Konstruksi PCP berikut menggunakan varian konfigurasi lokal dan domino yang dibuktikan lengkap secara mandiri; bukan reproduksi tabel sumber. Pembedaan teorema logika dari klaim filosofis dipertahankan.
+
+#### PCO07.06 — Ekuivalensi mesin dan ketakterkenalan
+
+##### Menentukan apakah dua mesin mempunyai bahasa sama
+
+Kita telah melihat ekuivalensi DFA dapat diputuskan melalui beda simetris dan keterjangkauan. Sekarang ganti DFA dengan mesin Turing umum.
+
+```math
+EQ_{TM}=\{\langle M_1,M_2\rangle:L(M_1)=L(M_2)\}.
+```
+
+Alfabet input dianggap sama atau dinormalisasi ke alfabet kode bersama. Kode pasangan tidak sah bukan anggota.
+
+Dua mesin dapat memiliki tabel sangat berbeda tetapi menerima kata yang sama. Ekuivalensi di sini adalah sifat semantik, yakni bahasa yang dikenali, bukan identitas deskripsi.
+
+Bahkan dua mesin yang menerima bahasa sama dapat berbeda dalam perilaku menolak/loop. Mesin pertama mungkin langsung menolak bukan anggota, mesin kedua berjalan terus. Untuk bahasa pengenal saja, kedua perilaku itu sama-sama "tidak menerima".
+
+Pertanyaan kita: dapatkah ada TM umum yang menerima tepat pasangan ekuivalen? Apakah komplemennya dapat dikenali?
+
+##### Dua mesin tetap
+
+Definisikan mesin $Z$ yang selalu menolak, sehingga $L(Z)=\varnothing$. Definisikan mesin $U$ yang selalu menerima, sehingga $L(U)=\Sigma^*$.
+
+Dari pasangan sah $\langle M,w\rangle$ buat wrapper $N$:
+
+Pada sembarang input $v$, simulasikan $M$ pada input tetap $w$. Bila M menerima, N menerima $v$. Bila M menolak, N menolak; bila M tidak berhenti, N tidak berhenti.
+
+Maka
+
+```math
+L(N)=
+\begin{cases}
+\Sigma^*,&M\text{ menerima }w,\\
+\varnothing,&M\text{ tidak menerima }w.
+\end{cases}
+```
+
+Konstruksi kode N total computable karena deskripsi M dan input tetap w hanya disisipkan sebagai data; tidak diperlukan mengetahui hasil M(w) saat menyusun kode.
+
+##### EQ_TM tidak recognizable
+
+Kita reduksi $\overline{A_{TM}}\le_m EQ_{TM}$.
+
+Untuk pasangan sah $\langle M,w\rangle$, keluarkan $\langle N,Z\rangle$ dengan wrapper tadi.
+
+- Jika M tidak menerima w, $L(N)=\varnothing=L(Z)$, sehingga hasil ekuivalen.
+- Jika M menerima w, $L(N)=\Sigma^*\ne\varnothing=L(Z)$, sehingga hasil tidak ekuivalen.
+
+Kode rusak berada di komplemen A_TM. Petakan kode rusak ke $\langle Z,Z\rangle$, pasangan sah yang ekuivalen. Maka fungsi total mempertahankan status pada semua input.
+
+Karena $\overline{A_{TM}}$ tidak recognizable, transfer mapping membuktikan $EQ_{TM}$ tidak recognizable.
+
+##### Komplemen EQ_TM juga tidak recognizable
+
+Gunakan wrapper N yang sama, tetapi bandingkan dengan mesin U.
+
+- Jika M tidak menerima w, $L(N)=\varnothing\ne L(U)$, sehingga pasangan berada di komplemen EQ_TM.
+- Jika M menerima w, $L(N)=\Sigma^*=L(U)$, sehingga pasangan berada di EQ_TM.
+
+Petakan kode rusak (anggota komplemen A) ke $\langle Z,U\rangle$ yang tidak ekuivalen. Maka $\overline{A_{TM}}\le_m\overline{EQ_{TM}}$.
+
+Transfer membuktikan komplemen EQ_TM tidak recognizable juga.
+
+Jadi EQ_TM bukan recognizable maupun co-recognizable. Secara khusus, ia undecidable.
+
+##### Bagaimana dengan menemukan kata pembeda?
+
+Jika dua DFA berbeda bahasa, ada kata yang membedakan penerimaan. Kita dapat mencari kata itu dengan graf produk.
+
+Untuk dua TM berbeda bahasa, memang ada kata pembeda secara matematis. Tetapi memeriksa bahwa satu mesin menerima dan yang lain **tidak menerima** mungkin tidak dapat selesai, karena yang kedua dapat loop tanpa terminal. Jadi keberadaan kata pembeda tidak otomatis memberikan predikat saksi decidable atau pengenal ketidakekuivalenan.
+
+Bila kedua mesin dijanjikan **pemutus**, kita dapat mendata seluruh kata dan menjalankan keduanya pada setiap kata sampai selesai, kemudian menerima jika keputusan berbeda. Ini prosedur semidecision bagi ketidakekuivalenan pada input yang memenuhi janji totalitas. Namun jangan menyimpulkan bahwa kode semua mesin pemutus dapat dikenali atau diputuskan; janji tambahan berbeda dari masalah input sembarang.
+
+##### Tabel tiga kelas
+
+| Bahasa | Recognizable | Co-recognizable | Decidable |
+|---|---|---|---|
+| A_TM | Ya | Tidak | Tidak |
+| E_TM | Tidak | Ya | Tidak |
+| EQ_TM | Tidak | Tidak | Tidak |
+
+Contoh terakhir menunjukkan ketakterputusan dapat lebih kuat daripada sekadar tidak ada pemutus: bahkan kedua sisi tidak memiliki pengenal umum.
+
+#### PCO07.07 — Riwayat komputasi dan mesin pita terbatas
+
+##### Jejak sebagai objek berhingga yang diperiksa
+
+Mesin Turing mungkin berjalan tak hingga. Namun jika ia menerima, ada saksi berhingga: seluruh urutan konfigurasi sampai penerimaan.
+
+Untuk M pada input w, riwayat menerima (accepting computation history) adalah
+
+```math
+C_0,C_1,\ldots,C_t
+```
+
+dengan $C_0$ awal M(w), $C_{i+1}$ satu langkah setelah $C_i$, dan $C_t$ keadaan penerima.
+
+Kita dapat mengodekannya sebagai kata dengan separator:
+
+```math
+C_0\#C_1\#\cdots\#C_t.
+```
+
+Setiap konfigurasi ditulis dengan jumlah simbol berhingga, menandai posisi kepala dan keadaan. Separator tidak berada dalam alfabet konfigurasi. Riwayat merupakan **sertifikat** yang dapat diperiksa tanpa mengetahui sebelumnya apakah M akan menerima.
+
+Verifikasi terdiri dari format, awal yang tepat, setiap langkah sah, dan akhir penerima. Ini predikat decidable. Jika ada riwayat menerima, M menerima; jika M menerima, jejak berhingga tersebut memberikan riwayat.
+
+##### Konvensi konfigurasi yang seragam
+
+Untuk pembuktian berikutnya, kita normalisasi ke mesin deterministik pita satu arah dengan kepala tidak dapat melewati batas kiri. Jika aturan mencoba bergerak ke kiri di posisi pertama, kita definisikan sebagai tetap pada posisi tersebut. Transisi tetap dapat disimulasikan model kiri/kanan seperti sebelumnya. Alfabet pita $\Gamma$ memuat blank $B$.
+
+Untuk konfigurasi berhingga dengan sejumlah petak tersedia, gunakan kata
+
+```math
+L\,u\,q\,a\,v\,R,
+```
+
+dengan $L,R$ penanda batas segar (di sini huruf penanda, bukan arah gerak), $u,v\in\Gamma^*$, $a\in\Gamma$, dan $q\in Q$. Tepat satu simbol keadaan muncul, tepat sebelum simbol yang sedang dibaca $a$.
+
+Jadi panjang daerah pita yang ditampilkan adalah $|u|+1+|v|\ge1$. Penanda batas tidak sama dengan simbol pita dan simbol keadaan.
+
+Untuk riwayat **berpadding**, kita dapat memilih jumlah petak $n$ yang sama pada semua konfigurasi dalam satu riwayat. Pilih cukup besar untuk seluruh langkah yang benar-benar terjadi. Jika M menerima setelah berhingga langkah, daerah yang dikunjungi berhingga; pilih $n$ lebih besar daripada posisi kepala tertinggi dan panjang input sehingga seluruh riwayat muat.
+
+Jika riwayat valid pada pita terpadatkan lebar n dan tidak pernah mencoba meninggalkan batas R, ia juga riwayat sah pada pita asli yang lebih panjang, karena daerah tak ditampilkan blank dan tidak disentuh. Blank padding tidak mengubah langkah sepanjang kepala tidak melewati batas.
+
+Awal berpadding: simbol keadaan awal berada tepat sebelum simbol pertama input (atau blank bila input kosong), lalu simbol input dan nol atau lebih blank untuk memenuhi lebar yang dipilih. Kita mensyaratkan minimal satu blank akhir dalam konfigurasi awal untuk mempermudah bentuk reguler; ini tidak membatasi keberadaan riwayat menerima karena kita bebas menambah padding.
+
+##### LBA (Linearly Bounded Automaton)
+
+LBA adalah automaton pita terbatas linear, yakni TM yang hanya boleh menggunakan jumlah petak yang dibatasi konstanta kali panjang input (dengan konvensi konstanta minimal untuk kata kosong).
+
+Istilah *linear bound* menyatakan batas ruang yang bertumbuh sebanding panjang input, bukan batas waktu linear.
+
+Untuk kesederhanaan, gunakan model end-marker: input panjang $n$ disalin ke wilayah $n$ petak, dengan penanda batas kiri/kanan yang tak dapat diubah. Untuk $n=0$, satu petak kerja kosong diperbolehkan, agar keadaan kepala selalu terdefinisi. Model dengan $cn+c_0$ petak bagi konstanta tetap juga serupa untuk argumen keputusan.
+
+Misalkan banyak petak yang boleh digunakan adalah $m=\max(1,n)$, banyak keadaan $q$, alfabet pita kerja $g$. Jumlah konfigurasi lengkap paling banyak
+
+```math
+K=q\,m\,g^m,
+```
+
+dengan asumsi posisi kepala berada pada satu dari $m$ petak, tidak menghitung penanda luar sebagai petak baca kepala. Bila model mengizinkan kepala di penanda, gunakan $(m+2)$ posisi; argumen tetap sama.
+
+Mengapa? Ada $q$ pilihan keadaan, $m$ pilihan posisi kepala, dan $g^m$ pilihan isi petak. Seluruhnya berhingga untuk input tetap.
+
+**LBA deterministik.** Jika belum berhenti setelah menelusuri lebih banyak daripada $K$ konfigurasi, ada pengulangan konfigurasi. Dari konfigurasi identik, seluruh penerus ditentukan sama, sehingga pengulangan menyebabkan siklus dan penerimaan belum terjadi maupun tidak akan muncul kemudian pada lintasan itu. Kita dapat simulasikan paling banyak $K$ langkah, periksa penerimaan pada setiap konfigurasi termasuk awal. Jika tidak menerima, tolak.
+
+**LBA nondeterministik.** Pengulangan pada satu cabang tidak meniadakan cabang lain yang mungkin menerima, sehingga argumen satu lintasan tidak langsung berlaku. Namun graf konfigurasi seluruhnya berhingga dan dapat dihitung dari input. Jalankan BFS hingga tidak ada konfigurasi baru; terima iff suatu konfigurasi penerima terjangkau. Karena paling banyak K simpul, proses selesai.
+
+Maka $A_{LBA}=\{\langle B,w\rangle:B\text{ adalah LBA yang menerima }w\}$ decidable untuk kedua model terdefinisi ini, dengan parameter batas ruang yang dapat dibaca atau ditetapkan dalam definisi.
+
+Ini sesuai Lecture 10 hlm. 7, yang memberi bound konfigurasi dan simulasi untuk kasus deterministik. Untuk nondeterministik, argumen graf diperlukan.
+
+##### Mengapa kekosongan LBA tetap undecidable?
+
+Walaupun keanggotaan LBA decidable untuk suatu input, kekosongan bahasanya mempertanyakan seluruh input yang mungkin, dengan panjang tidak dibatasi.
+
+Definisikan $E_{LBA}=\{\langle B\rangle:L(B)=\varnothing\}$.
+
+Dari pasangan $\langle M,w\rangle$ kita konstruksi LBA $B_{M,w}$ yang menerima tepat kode riwayat komputasi menerima M pada input tetap w. Masukan LBA adalah string riwayat, bukan w asli.
+
+Pemeriksaan dapat dilakukan dalam ruang linear terhadap panjang kode riwayat $N$:
+
+- Format seluruh konfigurasi, posisi separator dan simbol keadaan diperiksa melalui scan dan penandaan berhingga.
+- Apakah konfigurasi pertama memiliki input w dan padding blank yang tepat dapat diperiksa dengan kontrol dan salinan konstanta w pada deskripsi mesin.
+- Setiap pasangan konfigurasi berurutan dibandingkan dengan memarkir dua indeks (atau penanda posisi pada pita input). Bandingkan isi simbol demi simbol, cari perubahan lokal yang tepat menurut satu instruksi tabel M. Tidak perlu menyediakan konfigurasi TM sebesar ruang yang mungkin dipakai saat berjalan selamanya; seluruh konfigurasi yang diklaim sudah tertulis dalam riwayat.
+- Cek konfigurasi akhir menerima.
+
+Untuk mewujudkan dalam batas petak input, gunakan alfabet pita yang lebih kaya: setiap petak menyimpan simbol input asli dan beberapa bit penanda (jalur tambahan). Jumlah jalur tetap berhingga bagi mesin yang dibangun. Penanda posisi pasangan, batas konfigurasi, scan dan perbandingan lokal dapat dilakukan berulang tanpa menambah wilayah pita. Jika memerlukan penghitung, panjang input N dapat dicatat dengan posisi penanda pada pita atau kode unary/biner di satu jalur sepanjang N. Setiap scan berhenti pada penanda batas, dan setiap pasangan serta posisi diperiksa secara berhingga.
+
+Jadi B adalah LBA deterministik, bahkan pemutus bagi bahasa riwayat. Konstruksi efektif karena hanya hardcode M,w dan prosedur validator tetap.
+
+Jika M menerima w, terdapat riwayat berhingga yang menjadi anggota $L(B_{M,w})$. Jika M tidak menerima w, tidak ada riwayat menerima sah. Maka
+
+```math
+\langle M,w\rangle\in A_{TM}
+\iff L(B_{M,w})\ne\varnothing.
+```
+
+Jika input pasangan rusak (bukan anggota A), petakan ke LBA selalu menolak. Jadi $A_{TM}\le_m\overline{E_{LBA}}$, dan dengan komplemen $\overline{A_{TM}}\le_m E_{LBA}$.
+
+Maka E_LBA bukan hanya undecidable, melainkan tidak recognizable. Komplemennya recognizable melalui enumerasi semua input dan uji acceptance LBA yang decidable (kode rusak diterima langsung).
+
+Pelajaran: keputusan untuk setiap instance individual tidak otomatis menyelesaikan pertanyaan eksistensial atas infinitas instance.
+
+#### PCO07.08 — Post Correspondence Problem
+
+##### Masalah kartu kata
+
+Post Correspondence Problem (PCP) dinamai dari Emil L. Post (1897–1954).
+
+Diberikan daftar berhingga kartu, tiap kartu mempunyai dua kata (atas dan bawah) dari alfabet tetap.
+
+```math
+P=((u_1,v_1),\ldots,(u_k,v_k)).
+```
+
+Pertanyaan: adakah urutan indeks berhingga **nonkosong** $i_1,\ldots,i_t$ (indeks boleh berulang) sehingga
+
+```math
+u_{i_1}\cdots u_{i_t}=v_{i_1}\cdots v_{i_t}?
+```
+
+Jika urutan kosong diizinkan sebagai solusi, masalah menjadi trivial karena epsilon selalu sama dengan epsilon. Karena itu $t\ge1$ merupakan syarat definisi.
+
+Contoh dua kartu $(a,ab)$ dan $(ba,a)$. Pilih urutan $1,2$: atas $a\,ba=aba$, bawah $ab\,a=aba$, sehingga ada kecocokan.
+
+Sebaliknya kartu $(a,b)$ sendiri tidak punya kecocokan, karena setiap urutan nonkosong menghasilkan kata atas seluruh $a$ dan bawah seluruh $b$.
+
+PCP recognizable: enumerasi semua urutan indeks panjang 1,2,3 dan seterusnya; bandingkan kedua hasil konkatenasi. Jika ditemukan persamaan, terima. Jika tidak ada, pencarian lanjut tanpa akhir. Kode instance tidak valid ditolak.
+
+Namun kita akan membuktikan PCP tidak decidable melalui konstruksi yang mengubah penerimaan mesin Turing menjadi persamaan kata.
+
+##### Modified PCP: kartu pertama wajib
+
+MPCP adalah versi PCP yang mengatakan kecocokan harus menggunakan kartu khusus pertama sebagai kartu awal. Setelah posisi pertama, setiap kartu boleh dipakai berulang (termasuk kartu pertama, kecuali disingkirkan oleh konstruksi).
+
+Kita buktikan $A_{TM}$ mereduksi ke MPCP terlebih dahulu. Lalu MPCP direduksi ke PCP biasa dengan teknik pergeseran penanda.
+
+##### Persiapan konfigurasi untuk konstruksi lokal
+
+Gunakan model konfigurasi
+
+```math
+L\,u\,q\,a\,v\,R
+```
+
+seperti unit sebelumnya. Kali ini lebar pita yang ditampilkan **boleh bertambah**, karena tidak ada batas ukuran input sertifikat yang kita ketahui sebelumnya.
+
+Awal $C_0=Lq_0wBR$ jika $w$ nonkosong; jika $w$ kosong, gunakan $Lq_0BR$. Pada setiap langkah, daerah kerja yang sudah ditampilkan dipertahankan; bila kepala bergerak ke kanan melewati petak terakhir yang ditampilkan, tambahkan satu blank B sebelum R.
+
+Untuk transisi mesin $(q,a)\mapsto(r,b,\text{kanan})$, gunakan aturan rewriting lokal
+
+```math
+qac\to brc\quad(c\in\Gamma),\qquad
+qaR\to brBR.
+```
+
+Pertama berlaku bila petak kanan sudah ada, kedua ketika perlu memperluas satu blank di batas kanan.
+
+Untuk transisi kiri,
+
+```math
+cqa\to rcb\quad(c\in\Gamma),\qquad
+Lqa\to Lrb.
+```
+
+Aturan kedua menerapkan konvensi kepala tetap pada petak pertama bila mencoba melewati batas kiri.
+
+Jika mesin mendukung stay,
+
+```math
+qa\to rb.
+```
+
+Setiap aturan mengandung tepat satu simbol keadaan di ruas kiri dan kanan, meniru aksi lokal yang sah. Tidak ada aturan dari keadaan penolak terminal.
+
+Keadaan penerima $q_{\mathrm{acc}}$ diberi aturan pembersihan khusus:
+
+```math
+c q_{\mathrm{acc}}\to q_{\mathrm{acc}},\qquad
+q_{\mathrm{acc}}c\to q_{\mathrm{acc}}
+\quad(c\in\Gamma\cup\{L,R\}).
+```
+
+Setelah menerima, aturan ini bisa menghapus simbol tetangga satu demi satu hingga kata menjadi simbol tunggal $q_{\mathrm{acc}}$.
+
+Pembersihan tidak merepresentasikan langkah komputasi asli, tetapi hanya bisa dimulai setelah keadaan acc telah benar-benar muncul. Selama belum menerima, setiap kata konfigurasi sah tetap memiliki tepat satu simbol keadaan dan penanda batas yang sah.
+
+Jika M menerima, urutan rewriting dari $C_0$ mencapai $q_{\mathrm{acc}}$ tunggal setelah langkah virtual dan pembersihan. Sebaliknya, jika urutan rewriting mencapai $q_{\mathrm{acc}}$ tunggal, keberadaan simbol acc berasal dari konfigurasi awal yang sudah menerima atau transisi mesin yang sah menuju acc. Jadi M menerima.
+
+##### Membuat domino
+
+Pilih tiga simbol segar: $\#,$ $s_*$ dan $t_*$. Simbol $s_*$ merupakan penanda awal dan $t_*$ penanda penutup; ketiganya tidak muncul di dalam konfigurasi atau aturan rewriting.
+
+Buat kartu dalam urutan ini:
+
+1. Kartu awal wajib $(s_*,\,s_*C_0\#)$.
+2. Untuk setiap simbol nonkeadaan $c\in\Gamma\cup\{L,R\}$, kartu salin $(c,c)$.
+3. Untuk setiap aturan rewriting lokal $\alpha\to\beta$ di atas, kartu transisi $(\alpha,\beta)$.
+4. Kartu separator $(\#,\#)$.
+5. Kartu penutup $(q_{\mathrm{acc}}\#t_*,\,t_*)$.
+
+Setiap kata atas/bawah nonkosong. Tidak ada kartu salin untuk simbol keadaan, sehingga di dalam satu blok konfigurasi, simbol keadaan harus diproses melalui kartu rewriting (atau kartu penutup khusus).
+
+Jumlah kartu berhingga karena tabel transisi, alfabet dan kode awal berhingga. Konstruksi hanya menulis daftar kartu dari deskripsi, tanpa harus menjalankan M, sehingga total computable.
+
+##### Mengapa urutan komputasi memberikan kecocokan?
+
+Setelah kartu awal, gabungan atas $s_*$, gabungan bawah $s_*C_0\#$. Bawah berada satu blok konfigurasi di depan atas.
+
+Andaikan ada deretan rewriting sah
+
+```math
+C_0\Longrightarrow C_1\Longrightarrow\cdots
+\Longrightarrow C_t=q_{\mathrm{acc}}.
+```
+
+Untuk setiap rewriting $C_i\to C_{i+1}$, susun kartu yang di atas membaca seluruh $C_i$: pakai kartu salin bagi setiap simbol tak berubah, satu kartu aturan bagi potongan yang berubah, lalu kartu separator. Gabungan bawah segmen kartu yang sama ialah $C_{i+1}\#$.
+
+Setelah menjalankan semua transisi, atas memuat $s_* C_0\#\cdots C_{t-1}\#$, bawah sama ditambah $q_{\mathrm{acc}}\#$.
+
+Kartu penutup menambahkan $q_{\mathrm{acc}}\#t_*$ di atas dan $t_*$ di bawah. Kedua kata akhir sama.
+
+Maka jika M menerima, instance MPCP memiliki kecocokan.
+
+##### Mengapa kecocokan tidak dapat memalsukan komputasi?
+
+Kita perlu arah sebaliknya; hanya menunjukkan cara membuat solusi belum membuktikan ketakterputusan.
+
+Jika suatu urutan kartu merupakan kecocokan, setelah setiap prefiks dari urutan itu, dua gabungan kata harus kompatibel sebagai prefiks: satu merupakan prefiks dari yang lain. Bila ada perbedaan karakter pada posisi yang sudah terbentuk oleh keduanya, menambah sufiks tidak dapat memperbaikinya.
+
+Setelah kartu awal, bawah mendahului atas dengan blok $C_0\#$. Sebelum mencapai kartu penutup pertama, kartu awal tidak dapat muncul kembali: simbol $s_*$ pada sisi atas kartu awal akan bertabrakan dengan simbol berikut pada blok yang sudah diletakkan sisi bawah, yang tidak mengandung $s_*$. Keadaan ini didukung invariant satu-blok berikut; setelah kartu separator, bawah tetap berada satu konfigurasi nonkosong di depan atas.
+
+Sekarang ambil segmen kartu yang membaca satu blok tertunda $C_i\#$ di atas, tanpa penutup. Sejak kartu awal, $C_i$ memiliki tepat satu simbol keadaan. Kartu biasa yang dapat membentuk sisi atas blok itu adalah salin, transisi, dan separator. Kartu salin tidak dapat membaca simbol keadaan, dan setiap kartu rewriting membaca tepat satu keadaan. Maka terdapat tepat satu kartu rewriting saat menutup blok. Kartu lain hanya menyalin simbol di luar potongan yang diubah.
+
+Tidak ada kartu rewriting atau salin yang mengandung separator $\#$, sehingga kartu separator hanya dapat diletakkan ketika seluruh blok telah dibaca. Di sisi bawah, gabungan kartu menuliskan persis $C_{i+1}\#$, hasil satu rewriting atas $C_i$. Konfigurasi berikut nonkosong dan mempunyai tepat satu keadaan (termasuk fase pembersihan). Jadi setelah segmen, invariant satu blok kembali berlaku.
+
+Kecocokan akhir tidak mungkin tercapai tanpa kartu penutup: pada akhir setiap blok biasa, bawah masih mendahului atas sedikitnya satu keadaan dan separator. Di tengah blok, bawah juga masih memiliki sisa blok asli yang belum dibaca atas, disertai keluaran kartu baru. Karena semua sisi bawah kartu transisi/salin nonkosong, panjang bawah relatif atas tidak dapat menjadi sama sebelum seluruh blok selesai (jika ada prefiks nonkosong telah diproses, keluaran bawah baru juga nonkosong). Jadi diperlukan kartu penutup.
+
+Kartu penutup pertama mengonsumsi $q_{\mathrm{acc}}\#t_*$ di atas. Agar simbol $t_*$ di atas dan bawah muncul pada posisi sama, tidak boleh ada keluaran bawah yang sudah dibentuk pada blok saat ini sebelum kartu penutup. Kalau ada, sesudah separator lama di sisi bawah terdapat simbol lain sebelum $t_*$, sedangkan atas langsung menulis $t_*$. Semua kartu biasa menghasilkan sisi bawah nonkosong, jadi penutup hanya dapat dipakai dari awal blok tertunda yang tepat $q_{\mathrm{acc}}\#$.
+
+Dengan demikian setiap kecocokan mengandung urutan rewriting sah dari $C_0$ sampai $q_{\mathrm{acc}}$ tunggal, lalu penutup. Jika ada kartu sesudah penutup pertama, kita dapat mengambil prefiks sampai penutup itu karena kedua gabungan sudah sama; perilaku setelahnya tidak memengaruhi kesimpulan.
+
+Fase pembersihan hanya tersedia ketika $q_{\mathrm{acc}}$ sudah muncul. Maka M menerima w.
+
+Kedua arah membuktikan $A_{TM}\le_m MPCP$ pada instance hasil konstruksi nonkosong. Untuk kode sumber rusak, petakan ke instance tetap tanpa kecocokan, misalnya kartu awal $(a,b)$ saja. Karena A_TM undecidable, MPCP undecidable.
+
+##### Menghilangkan syarat kartu pertama
+
+Sekarang ambil MPCP dengan kartu nonkosong $(u_i,v_i)$ dan kartu wajib pertama indeks 1. Kita hanya perlu menangani subclass nonkosong karena reduksi sebelumnya sudah menghasilkan subclass tersebut yang undecidable.
+
+Pilih simbol segar $*$ dan $\mathsf{T}$ yang tidak berada dalam alfabet kartu asli.
+
+Untuk kata $w=a_1\cdots a_n$, definisikan desinkronisasi kiri/kanan:
+
+```math
+\ell(w)=*a_1*a_2\cdots*a_n,\qquad
+r(w)=a_1*a_2*\cdots a_n*.
+```
+
+Kedua operasi menyisipkan penanda pada setiap batas simbol. Jika $w=\varepsilon$, hasil keduanya epsilon. Untuk kata nonkosong berlaku
+
+```math
+\ell(w)*=*r(w).
+```
+
+Keduanya juga mempertahankan konkatenasi: $\ell(uv)=\ell(u)\ell(v)$ dan $r(uv)=r(u)r(v)$.
+
+Buat instance PCP biasa:
+
+- Kartu start khusus $(\ell(u_1),*r(v_1))$.
+- Untuk setiap kartu lama i (termasuk 1), kartu biasa $(\ell(u_i),r(v_i))$.
+- Kartu end $(*\mathsf{T},\,\mathsf{T})$.
+
+Simbol $\mathsf{T}$ merupakan penanda akhir segar.
+
+**Arah maju.** Jika MPCP punya kecocokan dengan urutan $1,i_2,\ldots,i_t$ dan gabungan asli kedua sisi sama W, pilih start khusus, kartu biasa $i_2,\ldots,i_t$, kemudian end. Gabungan atas $\ell(W)*\mathsf{T}$, bawah $*r(W)\mathsf{T}$. Keduanya sama menurut identitas.
+
+**Arah balik.** Suatu kecocokan PCP harus mulai dengan start khusus. Karena seluruh kata asli nonkosong, setiap kartu biasa berawal star di atas tetapi simbol alfabet asli di bawah, sehingga jika dipilih pertama akan langsung mismatch. End juga berawal star di atas dan penanda akhir di bawah. Hanya start khusus yang cocok karakter pertamanya.
+
+Sebelum end pertama, start khusus tidak boleh muncul lagi. Sisi bawah dari setiap kartu biasa/start berakhir star. Memakai start khusus lagi menambahkan star awal ke bawah, menghasilkan dua star berurutan. Sisi atas sebelum end pertama selalu bergantian antara star dan simbol asli (setiap $\ell(u_i)$ berawal star dan berakhir simbol asli), sehingga tidak terdapat dua star berurutan. Maka kecocokan mustahil jika start diulang sebelum end.
+
+End harus muncul karena tanpa end, sisi atas berakhir simbol alfabet asli, sedangkan sisi bawah berakhir star. Pada kecocokan, kemunculan pertama penanda akhir di kedua gabungan berasal dari kartu end pertama dan berada pada posisi sama. Ambil prefiks urutan sampai end pertama. Gabungan atas/bawah adalah $\ell(U)*\mathsf{T}$ dan $*r(V)\mathsf{T}$ dengan $U,V$ gabungan kata asli dari urutan yang mulai indeks 1. Kesamaan kedua string (hapus simbol star/penanda akhir) memberi $U=V$, sehingga MPCP memiliki kecocokan.
+
+Konstruksi total berhingga. Maka MPCP pada subclass nonkosong mereduksi ke PCP, dan bersama A_TM→MPCP, PCP undecidable.
+
+Bahkan $\overline{PCP}$ tidak recognizable karena PCP recognizable dan undecidable. Keberadaan kecocokan berhingga dapat ditemukan melalui enumerasi, tetapi tidak ada prosedur pengenal umum bagi semua instance tanpa kecocokan.
+
+#### PCO07.09 — Universalitas tata bahasa dan transfer ketakterputusan
+
+##### Dari memeriksa riwayat benar ke menerima riwayat salah
+
+Kita ingin membuktikan
+
+```math
+ALL_{\mathrm{CFG}}=\{\langle G\rangle:L(G)=\Sigma^*\}
+```
+
+tidak decidable.
+
+Gagasan: dari M,w, buat CFG yang menghasilkan hampir semua kata, **kecuali** kode riwayat menerima yang benar dari M(w). Bila M tidak menerima, tidak ada riwayat yang dikecualikan, sehingga grammar universal. Bila M menerima, ada satu kode riwayat benar yang tidak masuk bahasa, sehingga grammar tidak universal.
+
+Namun kita perlu menunjukkan bahasa semua kode riwayat yang salah adalah CFL. Riwayat benar umum belum tentu CFL; kita justru membangun PDA yang dapat menemukan **satu kesalahan** dalam riwayat.
+
+##### Pengodean selang-seling arah
+
+Gunakan konfigurasi berpadding panjang sama dari unit 07.07. Setiap konfigurasi berbentuk $Luqa vR$, tepat satu simbol keadaan di depan simbol terbaca. Ruang padding dipilih bebas bagi setiap riwayat; langkah mesin harus mempertahankan lebar (jangan melewati batas kanan).
+
+Encode riwayat dengan membalik konfigurasi berindeks ganjil (mulai $C_0$ indeks nol):
+
+```math
+C_0\# C_1^R\# C_2\# C_3^R\#\cdots.
+```
+
+Reversal ($w^R$) adalah urutan simbol yang dibalik, bukan invers komputasi.
+
+Jika membandingkan dua konfigurasi searah dengan satu tumpukan, simbol awal konfigurasi pertama berada di dasar bagian tumpukan setelah seluruh blok dipush, sehingga tidak langsung cocok dengan simbol awal konfigurasi kedua. Membalik setiap konfigurasi kedua membuat urutan pop bertepatan dengan urutan baca blok berikutnya.
+
+Validitas seluruh riwayat membutuhkan:
+
+1. Format dan orientasi setiap blok benar, separator tepat, minimal satu konfigurasi.
+2. Konfigurasi pertama merupakan konfigurasi awal M(w) dengan blank padding sah.
+3. Konfigurasi terakhir memiliki keadaan penerima.
+4. Setiap pasangan konfigurasi bertetangga mempunyai lebar sama dan merupakan satu langkah transisi sah.
+
+Setiap kegagalan salah satu syarat membuat kata bukan kode riwayat menerima yang benar.
+
+##### Tiga pemeriksaan kesalahan reguler
+
+Format konfigurasi maju adalah pola $L\,\Gamma^*\,Q\,\Gamma^+\,R$ dengan tepat satu simbol keadaan; konfigurasi terbalik adalah pola reversal dari format ini. Simbol keadaan, pita, dan batas dibuat disjoint.
+
+Susunan blok orientasi selang-seling adalah bahasa reguler karena pola blok reguler dan alternasi dapat dipantau oleh kontrol berhingga.
+
+Konfigurasi awal w adalah kata tetap bagian input dan keadaan awal, diikuti sekumpulan blank padding yang boleh bervariasi. Ini pola reguler; pemeriksaan hingga separator pertama dapat dilakukan DFA.
+
+Konfigurasi akhir harus mengandung keadaan penerima pada posisi yang benar. Karena hanya blok terakhir yang diperiksa, DFA dapat menyimpan status apakah blok yang sedang dibaca memuat keadaan acc, lalu memperbarui status ketika memasuki blok berikut. Saat input habis, lihat status blok terakhir. Ini juga pemeriksaan reguler.
+
+Maka himpunan kata dengan format salah, awal salah, atau akhir bukan acc adalah union bahasa reguler. Sebuah PDA dapat mengenali masing-masing (CFL mencakup semua regular).
+
+##### Hubungan lokal dua konfigurasi
+
+Untuk konfigurasi maju dengan lebar sama, pasangkan simbol posisi demi posisi. Definisikan alfabet pasangan $\Lambda\times\Lambda$ dengan $\Lambda$ alfabet penulisan konfigurasi. Untuk dua kata sama panjang $C,D$, $\operatorname{zip}(C,D)$ adalah kata pasangan $(C_1,D_1),(C_2,D_2),\ldots$.
+
+Satu langkah yang sah pada pita berpadding diperoleh melalui satu penggantian lokal berpanjang sama:
+
+- Gerak kanan normal mengganti $qa c$ dengan $b r c$, keduanya panjang tiga.
+- Gerak kiri normal mengganti $cqa$ dengan $rcb$, keduanya panjang tiga.
+- Pada batas kiri dengan konvensi stay, $Lqa$ menjadi $Lrb$, panjang sama.
+- Gerak stay biasa mengganti $qa$ dengan $rb$, panjang dua.
+- Tidak ada aturan memperluas batas kanan dalam riwayat berpadding; riwayat dengan lebar terlalu kecil dianggap tidak sah, tetapi setiap penerimaan asli mempunyai padding cukup.
+
+Di luar potongan lokal, simbol tetap persis sama.
+
+Maka himpunan zip yang merepresentasikan satu langkah sah merupakan bahasa reguler: union berhingga dari pola pasangan simbol yang identik sebelum aturan, kemudian daftar pasangan tetap untuk salah satu aturan rewriting yang diizinkan, kemudian pasangan identik setelahnya. Pola pasangan identik dapat ditulis sebagai star dari himpunan berhingga $\{(a,a):a\in\Lambda\}$. Selain itu pemeriksaan kedua komponen masing-masing adalah konfigurasi maju sah dapat dilakukan dengan DFA produk. Karena setiap potongan aturan mengandung simbol keadaan dan konfigurasi sah hanya memiliki satu keadaan, tidak mungkin mencocokkan sebuah posisi aturan yang salah konteks.
+
+Tidak ada aturan dari keadaan terminal. Maka jika sebuah blok terminal diikuti blok lain, zip bukan langkah sah.
+
+Kita juga membutuhkan kebalikan urutan zip. Reversal dari bahasa reguler reguler: dari DFA buat NFA dengan semua panah dibalik, awal baru epsilon ke semua penerima lama, dan awal lama menjadi satu-satunya penerima. Lintasan berbalik membuktikan bahasa reversal. Maka untuk setiap orientasi pembacaan, tersedia DFA yang mengecek apakah zip merepresentasikan langkah sah.
+
+##### PDA pencari kesalahan pada pasangan
+
+Bangun PDA yang secara nondeterministik memilih salah satu pasangan blok bertetangga $i,i+1$ untuk diuji, menggunakan kontrol yang menghitung paritas indeks blok (dua keadaan).
+
+PDA melakukan:
+
+1. Lewati blok awal sampai memilih suatu blok $i$.
+2. Push seluruh simbol blok itu dalam urutan yang dibaca ke tumpukan.
+3. Setelah separator, baca blok $i+1$ sambil mem-pop satu simbol per simbol input dan mengirim pasangan terpop-terbaca ke DFA pemeriksa zip.
+4. Jika panjang kedua blok tidak sama, cabang menerima setelah mengonsumsi input tersisa. Jika panjang sama, cek apakah DFA zip menyatakan langkah **tidak sah** (gunakan komplemen dari DFA total pengecek sah). Jika tidak sah, cabang menerima setelah melewati sisa input; jika sah, cabang menolak.
+5. Bila tidak ada blok kedua, cabang pilihan tersebut menolak; masalah format akan ditangani cabang reguler.
+
+Mengapa zip sejajar? Jika $i$ genap, blok pertama dibaca maju, maka pop membaca $C_i$ mundur. Blok berikut dibaca terbalik $C_{i+1}^R$. Kedua aliran berada dalam urutan kanan-ke-kiri yang sama, jadi pakai DFA reversal zip. Jika $i$ ganjil, blok pertama dibaca terbalik, pop menghasilkan maju, blok kedua dibaca maju, jadi pakai DFA zip biasa.
+
+Kontrol PDA menyimpan keadaan DFA pemeriksa zip dan indeks paritas. Tumpukan hanya menyimpan satu blok, dan pengujian pasangan memakai satu pop per simbol berikutnya. Ini sah sebagai PDA.
+
+Jika panjang berbeda, deteksi separator/akhir blok kedua sebelum tumpukan habis, atau tumpukan habis sebelum blok kedua selesai. Ini membuktikan pasangan konfigurasi tidak dapat menjadi langkah berlebar tetap yang benar.
+
+**Arah bukti kebenaran:** untuk kata yang lolos pemeriksaan format, awal dan akhir, jika ada kesalahan transisi, terdapat pilihan nondeterministik yang memilih pasangan salah dan menerima. Sebaliknya jika seluruh pasangan sah, setiap cabang pemilih pasangan yang benar menolak, tidak ada perbedaan panjang dan tidak ada regex pemeriksaan yang salah; tidak ada cabang menerima. Maka cabang ini menerima tepat riwayat yang memiliki langkah tidak sah, pada domain format sah.
+
+Jika ingin menjamin cabang pemeriksa berjalan hanya pada kata berformat sah, jalankan DFA format paralel dalam produk PDA–DFA, seperti closure CFL ∩ regular.
+
+##### Menggabungkan semua kesalahan
+
+Gabungkan PDA pencari pasangan salah dengan tiga pengenal reguler kesalahan format/awal/akhir melalui pilihan epsilon (union). Bahasa gabungan:
+
+```math
+B_{M,w}=\Lambda_{\mathrm{code}}^*\setminus H_{M,w},
+```
+
+dengan $H_{M,w}$ himpunan **seluruh** kode riwayat menerima benar berpadding.
+
+Mengapa persis? Kata bukan riwayat benar pasti melanggar salah satu empat syarat. Setiap syarat yang gagal punya cabang pemeriksa menerima; kata riwayat benar tidak melanggar dan tak ada cabang menerima.
+
+Kita telah membangun PDA untuk $B_{M,w}$. Dengan konstruksi PDA→CFG bab sebelumnya, ubah PDA menjadi CFG $G_{M,w}$ efektif dan berhingga. Walaupun bahasa riwayat benar sendiri tidak otomatis CFL, komplemen riwayat tersebut dalam pengodean ini merupakan CFL karena ada pencarian nondeterministik satu kesalahan lokal.
+
+##### Reduksi universalitas
+
+Jika M menerima w, ada riwayat berhingga yang benar; pilih padding cukup sehingga semua langkah muat. Maka $H_{M,w}\ne\varnothing$, sehingga $L(G_{M,w})\ne\Lambda_{\mathrm{code}}^*$.
+
+Jika M tidak menerima w, tidak ada riwayat menerima benar. Maka $H_{M,w}=\varnothing$ dan grammar universal.
+
+Dengan kode input rusak diarahkan ke grammar tetap yang membangkitkan semua kata, fungsi pembangun grammar memberikan
+
+```math
+\overline{A_{TM}}\le_m ALL_{\mathrm{CFG}},
+\qquad
+A_{TM}\le_m\overline{ALL_{\mathrm{CFG}}}.
+```
+
+Karena komplemen A tidak recognizable, ALL_CFG tidak recognizable, sehingga undecidable.
+
+Komplemen ALL_CFG justru recognizable: untuk grammar sah, enumerasi seluruh kata dan jalankan pemutus membership CFG pada setiap kata; jika ada kata yang ditolak grammar, terima kode grammar. Kode rusak diterima langsung (karena tidak termasuk ALL). Jika grammar universal, tidak ada kata gagal dan pengenal tidak menerima.
+
+Maka ALL_CFG co-recognizable tetapi tidak recognizable.
+
+##### Transfer ke kesetaraan CFG
+
+Definisikan $EQ_{\mathrm{CFG}}=\{\langle G_1,G_2\rangle:L(G_1)=L(G_2)\}$.
+
+Untuk setiap grammar sah G dengan alfabet terminal $\Sigma$, bangun grammar $G_{\mathrm{all}}$ yang menghasilkan $\Sigma^*$, misalnya awal $T$, aturan $T\to aT$ untuk setiap terminal a dan $T\to\varepsilon$.
+
+Maka
+
+```math
+\langle G\rangle\in ALL_{\mathrm{CFG}}
+\iff \langle G,G_{\mathrm{all}}\rangle\in EQ_{\mathrm{CFG}}.
+```
+
+Untuk kode G rusak (bukan anggota ALL), petakan ke pasangan dua grammar tetap dengan bahasa berbeda. Fungsi total berhingga. Jadi $ALL_{\mathrm{CFG}}\le_m EQ_{\mathrm{CFG}}$, sehingga EQ_CFG tidak recognizable dan undecidable.
+
+Komplemen EQ_CFG recognizable: untuk grammar sah, daftar kata atas alfabet bersama dan uji membership pada masing-masing CFG (decidable). Jika hasil berbeda, kata itu saksi ketidakekuivalenan dan terima. Jika alfabet kode harus disamakan, interpretasikan bahasa pada union alfabet; uji kata yang mengandung simbol luar alfabet suatu grammar memberi tidak. Kode rusak juga terima bagi komplemen penuh. Maka EQ_CFG co-recognizable.
+
+Perhatikan kontras dengan $EQ_{TM}$: untuk CFG, kita punya pemutus membership sehingga kata pembeda dapat diverifikasi; untuk TM umum, satu mesin mungkin loop, sehingga ketidakekuivalenan tidak recognizable secara umum.
+
+#### PCO07.10 — Teorema rekursi dan batas logika formal
+
+##### Menulis program yang mengetahui deskripsinya sendiri
+
+Dalam bukti diagonal A_TM, mesin D tidak perlu mengetahui kode dirinya secara otomatis; pembukti memberikan kode itu sebagai input.
+
+Tetapi ada hasil lebih kuat yang disebut teorema rekursi Kleene (recursion theorem). Dengan pengodean dan mekanisme penyisipan konstanta yang sesuai, mesin dapat dirancang sehingga perilakunya bergantung pada **kode dirinya sendiri**.
+
+Ini bukan instruksi sihir. Konstruksi memanfaatkan kemampuan membuat program dari data berhingga serta interpreter universal.
+
+##### Lemma penyisipan parameter
+
+Ambil program berkode e yang bekerja pada pasangan $(x,y)$.
+
+Ada fungsi total computable $s(e,x)$ yang mengembalikan kode program satu-input, dengan perilaku ketika diberi y:
+
+```math
+M_{s(e,x)}(y)\simeq M_e(\langle x,y\rangle).
+```
+
+Notasi $\simeq$ berarti perilaku parsial sama: jika sisi kanan menghasilkan output terminal tertentu, sisi kiri menghasilkan output sama; jika sisi kanan berjalan tak hingga, sisi kiri juga demikian. Untuk pengenal, perilaku terminal menerima/menolak dipertahankan bila wrapper disusun menirunya.
+
+Konstruksi: keluarkan kode mesin wrapper yang menyimpan string konstanta x dan kode e; pada runtime diberi y, bentuk pasangan $(x,y)$ lalu gunakan interpreter universal menjalankan e. Membuat wrapper hanya operasi string berhingga, sehingga s total. Untuk e tidak valid, gunakan kode mesin tetap yang menolak atau loop sesuai konvensi interpreter, sehingga fungsi tetap total pada semua string.
+
+Ini versi penyisipan parameter dari prinsip s-m-n. Kita tidak membutuhkan detail notasi Gödel penuh untuk menggunakannya.
+
+##### Teorema rekursi: versi prosedur deskripsi sendiri
+
+Misalkan F adalah suatu program dua-input yang bekerja pada pasangan (deskripsi program, data). Maka ada program R yang pada setiap input y mempunyai perilaku sama dengan F saat diberi kode R dan y:
+
+```math
+M_R(y)\simeq F(\langle R\rangle,y).
+```
+
+Bukti konstruktif:
+
+1. Buat program dua-input P yang pada $(x,y)$ menghitung $s(x,x)$, lalu menjalankan F pada pasangan $(s(x,x),y)$.
+2. Ambil $p=\langle P\rangle$ (ini kode berhingga yang ditentukan setelah P dibangun).
+3. Definisikan $r=s(p,p)$, yaitu kode wrapper P dengan input pertama tetap p. Sebut program berkode r sebagai R.
+
+Untuk setiap y,
+
+```math
+M_R(y)\simeq M_P(p,y)
+\simeq F(s(p,p),y)=F(r,y).
+```
+
+Karena r adalah kode R, persis perilaku yang diinginkan.
+
+Tidak ada pengetahuan tentang deskripsi R yang dibutuhkan ketika kita mula-mula menulis P. P hanya mengetahui fungsi pembuat wrapper s dan memperlakukan input pertama sebagai data. Penyisipan kode P setelah konstruksi menutup referensi diri.
+
+##### Versi titik tetap perilaku
+
+Jika f adalah fungsi total computable yang mengubah setiap kode program menjadi kode program sah (atau memakai konvensi default bagi kode rusak), ada program R dengan
+
+```math
+M_R(y)\simeq M_{f(\langle R\rangle)}(y)
+\quad\text{untuk semua }y.
+```
+
+Pakai teorema sebelumnya pada prosedur F(x,y) yang menghitung f(x), lalu menjalankan program berkode f(x) pada y.
+
+Titik tetap di sini **kesetaraan perilaku**, bukan klaim bahwa string kode R identik dengan f(kode R). Sebuah transformasi dapat mengubah nama keadaan atau menambah instruksi tidak terjangkau tanpa mengubah perilaku. Teorema menjamin ada program yang tidak berubah perilakunya di bawah transformasi computable itu.
+
+##### Program perekam deskripsi (quine)
+
+Sebagai aplikasi, pilih F(x,y) yang mengabaikan y dan mencetak x lalu berhenti. Teorema menghasilkan R yang pada seluruh input mencetak kode dirinya sendiri.
+
+Program demikian kadang disebut *quine*, merujuk pada W. V. O. Quine. Ia tidak perlu membaca file sumbernya secara khusus; penyisipan parameter dapat menyusun kode self-reproducing melalui representasi data.
+
+Contoh ini murni teori konstruksi program, tidak berarti kita perlu menerapkan kode self-replikasi pada sistem nyata.
+
+##### Pembuktian lain ketakterputusan A_TM
+
+Andaikan H pemutus A_TM.
+
+Definisikan F(x,y): jalankan H pada pasangan kode x dan input y. Jika H menjawab menerima, tolak; jika H menjawab tidak menerima, terima.
+
+Teorema rekursi memberi R yang pada y menjalankan F dengan kode R sebagai x. Maka
+
+```math
+R\text{ menerima }y
+\iff H(\langle R,y\rangle)\text{ menjawab tidak}
+\iff R\text{ tidak menerima }y.
+```
+
+Kontradiksi. Ini versi pembuktian yang langsung menggunakan mesin dengan akses deskripsi dirinya melalui konstruksi, bukan self-input seperti diagonal dasar.
+
+##### Minimalitas deskripsi bahasa
+
+Sebut kode TM minimal bagi suatu bahasa jika tidak ada kode lebih pendek yang mengenali bahasa sama. Jika beberapa kode sama panjang dan paling pendek, semuanya boleh kita sebut minimal (judul MIN menggunakan minimal panjang, bukan urutan unik).
+
+Definisikan
+
+```math
+MIN_{TM}=\{\langle M\rangle:
+\text{tidak ada kode TM lebih pendek dengan bahasa }L(M)\}.
+```
+
+Ada tak hingga banyak bahasa TM yang berbeda, misalnya setiap bahasa singleton berisi string berbeda. Karena setiap bahasa dikenali oleh setidaknya satu kode, ada kode terpendek bagi masing-masing. Maka MIN_TM memiliki tak hingga anggota, dan panjang anggotanya tak berbatas (hanya berhingga kata sampai panjang tetap).
+
+**Teorema:** MIN_TM tidak recognizable.
+
+Andaikan MIN_TM recognizable. Maka ada enumerator E untuknya.
+
+Gunakan teorema rekursi guna membuat mesin R yang pada input y:
+
+1. Mendapat kode dirinya r melalui konstruksi parameter.
+2. Menjalankan E sampai menemukan kode minimal m dengan panjang $|m|>|r|$.
+3. Menyimulasikan mesin berkode m pada input y.
+
+Pencarian tahap 2 pasti selesai karena panjang kode MIN tak berbatas dan enumerator mencetak semua anggota. Pilihan m yang pertama ditemukan tetap untuk r tertentu, tidak bergantung pada y.
+
+Maka $L(R)=L(M_m)$ tetapi r lebih pendek daripada m. Ini bertentangan dengan minimalitas m. Jadi enumerator E tidak ada, dan MIN_TM tidak recognizable.
+
+Perhatikan definisi minimal ini menyangkut panjang deskripsi bagi **bahasa**, bukan program yang menggunakan paling sedikit waktu atau ruang. Bukti ini mengikuti struktur Lecture 11 hlm. 9.
+
+##### Dari mesin menuju logika formal
+
+Turing dalam §11 makalahnya menurunkan ketakterpecahan *Entscheidungsproblem*, masalah keputusan umum logika predikat tingkat pertama, melalui pengodean perilaku mesin ke formula. Ia menggunakan predikat tentang waktu konfigurasi, posisi kepala, simbol di petak, keadaan, serta relasi penerus, dan membangun formula yang dapat dibuktikan tepat ketika mesin mencetak simbol tertentu. Karena tes umum pencetakan telah dibuktikan mustahil dalam §8, pemutus umum provabilitas formula yang dimaksud tidak mungkin.
+
+Ini bukan klaim bahwa setiap jenis logika tidak dapat diputuskan. Fragments dengan batas tertentu bisa decidable, dan logika proposisional memang semantik validitasnya dapat diputuskan melalui tabel kebenaran karena jumlah variabel dalam formula berhingga.
+
+Di sini kita memberikan batas yang lebih umum secara pedagogis melalui enumerasi bukti dan representasi aritmetis komputasi, dengan hipotesis yang disebutkan eksplisit. Pembuktian lengkap pengodean logika orde pertama ala Turing atau teori aritmetisasi Gödel tidak boleh dianggap otomatis hanya dari pembahasan singkat ini.
+
+##### Kebenaran dan keterbuktian
+
+Bedakan dua hal:
+
+- **Keterbuktian** bersifat sintaktis: terdapat deret formula berhingga yang mengikuti aksioma dan aturan inferensi formal.
+- **Kebenaran** terhadap suatu interpretasi/model bersifat semantis: formula menyatakan sifat yang benar pada objek yang ditafsirkan, misalnya bilangan natural standar.
+
+Jika sistem bukti efektif (aksioma dapat dienumerasi efektif dan aturan pembuktiannya dapat diperiksa efektif), maka himpunan teorema dapat dienumerasi efektif. Kita dapat mendata semua kandidat bukti berhingga dengan bukti akses aksioma jika aksioma hanya enumerable, dan memeriksa langkah sesuai aturan. Dovetail memastikan semua bukti yang sah akhirnya ditemukan. Jadi teorema yang terbukti merupakan himpunan recognizable.
+
+Jika sistem *sound* terhadap model yang dimaksud, setiap formula terbukti benar pada model itu. Ini lebih kuat daripada sekadar konsistensi sintaktis (tidak membuktikan formula dan negasinya sekaligus); konsistensi sendiri tidak menjamin kebenaran seluruh teorema pada interpretasi standar.
+
+*Lengkap terhadap model yang dimaksud* berarti setiap kalimat yang benar pada model itu dapat dibuktikan. Berbeda dari teorema kelengkapan logika orde pertama Gödel, yang menyangkut validitas pada seluruh model dibanding provabilitas logis, bukan kelengkapan teori aritmetika standar.
+
+##### Batas sistem efektif yang mampu menyatakan halting
+
+Andaikan sistem formal T memenuhi:
+
+- teorema T dapat dienumerasi efektif;
+- T sound untuk pernyataan aritmetika tentang riwayat menerima;
+- terdapat pengodean efektif dari setiap pasangan mesin/input $x$ menjadi kalimat tertutup $H_x$ yang benar pada bilangan natural standar tepat ketika mesin terkait **menerima** input tersebut;
+- T lengkap bagi semua kalimat $H_x$ atau negasinya yang benar (asumsi yang akan kita bantah).
+
+Dalam teori aritmetika yang cukup ekspresif, $H_x$ dapat merepresentasikan "ada kode riwayat menerima berhingga yang valid". Untuk menggunakan argumen ini, memang harus ada representasi efektif predikat riwayat sebagai relasi aritmetis; ini syarat pengodean, bukan konsekuensi dari bahasa yang arbitrer.
+
+Sekarang untuk menentukan $x\in A_{TM}$, bentuk $H_x$ dan negasinya. Enumerasi seluruh teorema T. Bila $H_x$ ditemukan, jawab ya. Bila $\neg H_x$ ditemukan, jawab tidak.
+
+Soundness memastikan jawaban yang ditemukan benar. Kelengkapan pada kalimat-kalimat ini memastikan salah satunya akhirnya muncul. Maka algoritma akan memutuskan A_TM. Tetapi A_TM tidak decidable. Kontradiksi.
+
+Jadi tidak ada sistem efektif sound yang membuktikan seluruh kebenaran (beserta negasi yang benar) tentang keluarga komputasi tersebut. Di bawah hipotesis ini, ada kalimat benar yang tidak terbukti dalam T.
+
+Ini argumentasi ketidaklengkapan komputasional; bukan reproduksi seluruh teorema Gödel pertama dalam formulasi terkuat yang hanya mengasumsikan konsistensi serta kekuatan teori tertentu. Teorema Gödel–Rosser dan syarat aritmetisasinya lebih halus.
+
+##### Gagasan refleksi dari Lecture 11
+
+Dengan mesin self-description, dapat juga membentuk konstruksi untuk sistem formal efektif sound yang cukup mampu mengekspresikan pernyataan tentang mesin: mesin R mengetahui kode dirinya, lalu mencari bukti formal bahwa R tidak menerima input tetap, dan jika bukti ditemukan, justru menerima.
+
+Secara skema, bila teori T membuktikan pernyataan "R tidak menerima input tetap", R akan menemukan bukti itu dan menerima, bertentangan dengan soundness. Maka bukti tersebut tidak dapat muncul. Akibatnya R tidak menerima, sehingga pernyataan nonpenerimaan itu benar pada model yang dimaksud, tetapi tidak terbukti oleh T.
+
+Untuk membuat konstruksi ini benar-benar formal, fungsi yang menerjemahkan kode mesin dan input ke kalimat aritmetis harus computable dan maknanya benar, enumerasi bukti harus efektif, dan soundness harus berlaku pada kalimat yang digunakan. Teorema rekursi menyediakan referensi diri yang sah. Tanpa hipotesis itu, "kalimat tentang dirinya" hanya metafora.
+
+Tidak ada kontradiksi bahwa sebuah pernyataan dapat benar tetapi tak terbukti pada suatu sistem formal tertentu. Keterbuktian bergantung pada aksioma dan aturan sistem itu. Menambah aksioma dapat memperluas apa yang terbukti, tetapi setiap sistem baru efektif dengan kekuatan dan soundness serupa menghadapi batas yang sesuai.
+
+**Peta sumber.** Lecture 9 hlm. 9–10 memuat E_TM dan kedua sisi EQ_TM. Lecture 10 hlm. 4–8 riwayat dan LBA, hlm. 9–10 PCP, hlm. 11 universalitas CFG, hlm. 14 penghapusan syarat kartu awal; konstruksi domino lokal, invariant penutup dan zip dibuktikan mandiri. Lecture 11 hlm. 3–9 rekursi, titik tetap, MIN_TM; hlm. 11–12 sketsa ketidaklengkapan. Turing §11 hlm. 259–263 menghubungkan perilaku mesin dengan provabilitas formula logika. Piccinini Appendix hlm. 284–285 menggunakan pengodean dan komputabilitas aritmetis sebagai dasar hasil terkait. Detail aritmetisasi Gödel dan kode sejarah komputasi lebih luas dicadangkan untuk unit pemetaan berikut.
+
+#### Latihan bertahap
+
+##### A — Ekuivalensi dan ketakterkenalan (1–10)
+
+1. Jelaskan perbedaan ekuivalensi bahasa pengenal dengan kesamaan seluruh perilaku acc/rej/loop.
+2. Beri dua TM dengan bahasa sama tetapi perilaku pada bukan anggota berbeda.
+3. Apa bahasa mesin Z yang selalu menolak dan U yang selalu menerima?
+4. Pada wrapper N yang mensimulasikan M(w) dan menerima semua input jika virtual menerima, apa bahasanya bila virtual loop?
+5. Untuk membuktikan EQ_TM tidak recognizable, mengapa N dipasangkan dengan Z?
+6. Untuk membuktikan komplemen EQ_TM tidak recognizable, mengapa N dipasangkan dengan U?
+7. Dalam reduksi $\overline{A_{TM}}\le_m EQ_{TM}$, bagaimana masukan kode rusak dipetakan?
+8. Dalam reduksi $\overline{A_{TM}}\le_m\overline{EQ_{TM}}$, bagaimana masukan kode rusak dipetakan?
+9. Mengapa menemukan kata yang diterima oleh mesin pertama belum otomatis memberi saksi bahwa dua mesin berbeda bahasa?
+10. Bila dua mesin dijanjikan pemutus, berikan semidecision ketidakekuivalenan pada domain janji tersebut.
+
+##### B — Riwayat dan LBA (11–20)
+
+11. Sebutkan empat syarat suatu kode menjadi riwayat menerima sah.
+12. Dalam konfigurasi $LabqacR$, dengan $a,b,c$ simbol pita, simbol mana yang dibaca kepala?
+13. Jika LBA mempunyai tiga keadaan, lima simbol pita, dan empat petak yang dapat dikunjungi, hitung batas jumlah konfigurasi.
+14. Mengapa pengulangan konfigurasi pada LBA deterministik menandakan penerusan siklik?
+15. Mengapa pengulangan konfigurasi pada satu cabang LBA nondeterministik tidak cukup menolak seluruh input?
+16. Jelaskan cara memutuskan acceptance LBA nondeterministik lewat graf konfigurasi.
+17. Mengapa suatu riwayat menerima mesin pita tak terbatas dapat diencode dalam konfigurasi lebar sama dengan padding?
+18. Dalam konstruksi E_LBA, apakah LBA menerima input w asli atau kode riwayat M(w)? Jelaskan.
+19. Jika M(w) tidak menerima, apa bahasa LBA verifier riwayat M(w)?
+20. Mengapa decidability acceptance LBA tidak menyebabkan decidability kekosongan LBA?
+
+##### C — PCP (21–32)
+
+21. Definisikan kecocokan PCP termasuk syarat nonkosong dan pengulangan kartu.
+22. Periksa apakah pasangan kartu $(a,ab)$ dan $(ba,a)$ mempunyai kecocokan dengan urutan $1,2$.
+23. Jika instance hanya kartu $(ab,ba)$, apakah ada kecocokan? Jelaskan dari simbol pertama.
+24. Beri algoritma pengenal PCP.
+25. Apa perbedaan MPCP dan PCP?
+26. Dalam konstruksi MPCP dari TM, tulis aturan rewriting lokal untuk transisi $(q,a)\mapsto(r,b,R)$ bila simbol petak kanan c.
+27. Tulis aturan ketika transisi kanan pada soal 26 terjadi pada petak terakhir sebelum penanda batas kanan.
+28. Tulis aturan rewriting untuk transisi kiri normal dengan simbol c di petak kiri.
+29. Mengapa kartu salin untuk simbol keadaan tidak disediakan?
+30. Apa fungsi aturan pembersihan dekat $q_{\mathrm{acc}}$?
+31. Hitung $\ell(abc)$ dan $r(abc)$ untuk desinkronisasi penanda star, periksa identitas $\ell(w)*=*r(w)$.
+32. Mengapa kartu biasa pada transformasi MPCP→PCP tidak boleh menjadi kartu pertama untuk kecocokan nonkosong?
+
+##### D — Universalitas CFG (33–42)
+
+33. Mengapa encoding riwayat membalik konfigurasi berindeks ganjil untuk pengujian PDA?
+34. Beri tiga kesalahan riwayat yang dapat diperiksa oleh DFA.
+35. Definisikan zip dua kata sama panjang dan hitung zip $(abc,axc)$.
+36. Mengapa zip satu langkah TM berpadding sah dapat dikenali DFA?
+37. Dalam PDA pembanding pasangan blok, apa yang terjadi bila blok kedua lebih panjang dari blok pertama?
+38. Jika seluruh pasangan konfigurasi sah dan format/awal/akhir juga benar, apakah PDA pencari kesalahan menerima?
+39. Jika M menerima w, apakah grammar komplemen-riwayat universal? Jelaskan.
+40. Jika M tidak menerima w, apakah grammar tersebut universal?
+41. Mengapa ALL_CFG tidak recognizable, bukan hanya undecidable?
+42. Tunjukkan reduksi ALL_CFG ke EQ_CFG dan cara mengenali komplemen EQ_CFG.
+
+##### E — Rekursi dan batas logika (43–50)
+
+43. Nyatakan makna fungsi penyisipan parameter $s(e,x)$.
+44. Dalam pembuktian teorema rekursi, mengapa $r=s(p,p)$ memiliki kode berhingga yang dapat dihitung?
+45. Jelaskan perbedaan titik tetap perilaku program dengan titik tetap string kode.
+46. Bagaimana teorema rekursi menghasilkan program yang mencetak kode dirinya sendiri?
+47. Mengapa MIN_TM memiliki kode minimal dengan panjang arbitrer besar?
+48. Dalam bukti MIN_TM tidak recognizable, apa kontradiksi dari mesin R menyimulasikan kode minimal m yang lebih panjang daripada kode R?
+49. Bedakan soundness, konsistensi, dan kelengkapan relatif terhadap model natural standar dalam diskusi formal.
+50. Apa yang perlu dijamin agar prosedur menunggu bukti $H_x$ atau $\neg H_x$ menjadi pemutus?
+
+#### Pembahasan latihan
+
+##### A
+
+1. Ekuivalensi bahasa berarti menerima tepat himpunan input sama. Perilaku acc/rej/loop penuh juga membedakan penolakan eksplisit dan ketidakberhentian, yang pada bahasa pengenal sama-sama tidak menerima.
+2. Ambil mesin selalu menolak dan mesin selalu loop. Keduanya mengenali bahasa kosong tetapi perilaku setiap input berbeda.
+3. $L(Z)=\varnothing$ dan $L(U)=\Sigma^*$.
+4. $L(N)=\varnothing$, karena untuk setiap input N terus menyimulasikan M(w) tanpa mencapai penerimaan.
+5. Kita ingin sumber $\overline{A_{TM}}$ (tidak recognizable) dipetakan ke EQ_TM dengan status sama. Jika M tidak menerima w, bahasa N kosong, tepat sama dengan Z. Jika M menerima, N universal, berbeda dari Z.
+6. Jika M tidak menerima w, N kosong dan U universal, sehingga pasangan tidak ekuivalen. Jika M menerima, N universal sama dengan U. Jadi sumber komplemen A dipetakan ke komplemen EQ.
+7. Kode rusak bukan anggota A, jadi anggota komplemen sumber. Petakan ke pasangan $\langle Z,Z\rangle$ yang ekuivalen, anggota target EQ.
+8. Petakan ke pasangan $\langle Z,U\rangle$ yang tidak ekuivalen, anggota komplemen EQ, sesuai status kode rusak pada komplemen A.
+9. Agar menjadi kata pembeda, kata harus diterima tepat oleh satu mesin. Penerimaan pertama dapat diperiksa lewat jejak berhingga, tetapi mesin kedua mungkin belum menerima karena membutuhkan lebih banyak langkah atau karena loop selamanya. Tidak ada uji negatif umum yang langsung selesai.
+10. Daftar seluruh kata w, jalankan kedua mesin pada w sampai terminal (dijamin oleh janji pemutus), lalu bandingkan keputusan. Jika berbeda, terima pasangan. Jika bahasa berbeda, sebuah kata pembeda akhirnya diperiksa; jika sama, pencarian berlanjut. Ini semidecision ketidakekuivalenan hanya dalam domain janji, bukan validator apakah kedua mesin benar-benar pemutus.
+
+##### B
+
+11. (1) Format konfigurasi dan separator sah, (2) konfigurasi awal tepat untuk M,w, (3) setiap pasangan bertetangga merupakan satu langkah sah, (4) konfigurasi akhir menerima.
+12. Keadaan q berada tepat sebelum simbol terbaca. Pada $LabqacR$, kepala membaca huruf $a$ yang muncul langsung setelah q, bukan huruf $a$ pertama.
+13. $qmg^m=3\cdot4\cdot5^4=12\cdot625=7.500$ konfigurasi maksimum (dalam konvensi kepala hanya pada petak kerja).
+14. Jika konfigurasi lengkap sama pada dua waktu dan mesin deterministik, penerus masing-masing sama. Induksi menunjukkan seluruh urutan selanjutnya berulang dengan periode selisih dua waktu itu. Bila belum terminal dalam segmen itu, tidak akan tiba di terminal baru.
+15. Cabang yang mengulang hanya salah satu pilihan. Mungkin ada cabang lain dari konfigurasi sama menuju penerima. Penerimaan nondeterministik memakai keberadaan satu lintasan, jadi perlu memeriksa semua konfigurasi yang terjangkau, bukan menolak karena satu cabang berputar.
+16. Enumerasi konfigurasi sah dari ruang petak berhingga serta keadaan. Dari awal, BFS seluruh transisi sah dan tandai konfigurasi baru. Jika penerima ditandai, terima. Bila frontier habis tanpa penerima, tolak. Jumlah simpul dibatasi K, jadi berhenti.
+17. Riwayat menerima memiliki berhingga banyak langkah dan hanya berhingga banyak posisi yang dikunjungi. Pilih lebar pita lebih besar daripada posisi terbesar yang disentuh, juga cukup memuat input. Isikan blank di posisi lain yang tidak disentuh. Semua konfigurasi dapat dinyatakan dengan panjang sama, dan seluruh transisi tetap berlaku.
+18. Kode riwayat M(w) menjadi masukan LBA. Deskripsi M dan w merupakan konstanta pada validator. Batas ruang LBA bergantung pada panjang kode riwayat itu, sehingga tersedia ruang untuk memeriksa data yang diberikan.
+19. Kosong. Tidak ada riwayat menerima sah jika M(w) tidak menerima.
+20. Acceptance menjawab satu input berhingga, sedangkan kekosongan menanyakan keberadaan input yang diterima di antara tak hingga kata panjang berbeda. Reduksi riwayat menunjukkan ada input diterima LBA verifier iff M(w) menerima; pemutus emptiness akan memutuskan A_TM.
+
+##### C
+
+21. Ada urutan indeks kartu panjang $t\ge1$, indeks boleh digunakan berulang kali, sehingga konkatenasi bagian atas urutan sama persis dengan bagian bawah. Urutan kosong tidak diperbolehkan.
+22. Atas $a\,ba=aba$; bawah $ab\,a=aba$. Sama, jadi kecocokan.
+23. Tidak. Setiap urutan nonkosong dimulai kartu tunggal itu, sehingga kata atas dimulai a dan kata bawah dimulai b. Perbedaan pertama tidak dapat diperbaiki dengan menambah sufiks.
+24. Enumerasi seluruh urutan indeks nonkosong menurut panjang, kemudian urutan leksikografis indeks. Pada setiap urutan, hitung kata atas/bawah dan bandingkan. Jika sama terima. Jika tidak ada kecocokan, proses tidak pernah menerima; kode instance rusak ditolak.
+25. MPCP mewajibkan sebuah kartu khusus (biasanya indeks 1) menjadi posisi pertama urutan solusi. PCP biasa tidak menentukan kartu awal.
+26. $qac\to brc$: tulis b pada petak semula, pindah keadaan r tepat sebelum simbol c tetangga kanan.
+27. $qaR\to brBR$: tambahkan satu blank B di sebelah kanan simbol b, lalu posisikan r sebelum blank baru, pertahankan batas R setelahnya.
+28. $cqa\to rcb$: kepala berpindah ke simbol c di kiri, dan simbol lama a telah ditulis b.
+29. Setiap blok konfigurasi punya tepat satu simbol keadaan. Tanpa kartu salin keadaan, membentuk blok di sisi atas memaksa memakai satu kartu rewriting yang memproses keadaan, sehingga segmen kartu merepresentasikan langkah mesin atau pembersihan yang benar. Jika keadaan boleh disalin begitu saja, blok dapat melewati aturan tanpa langkah; konstruksi yang kita gunakan menghindari itu.
+30. Setelah M benar-benar mencapai acc, aturan pembersihan menghapus simbol-simbol bersebelahan hingga konfigurasi menjadi $q_{\mathrm{acc}}$ tunggal. Ini membuat satu pola penutup tetap yang dapat menyelesaikan kecocokan. Sebelum acc tidak ada aturan pembersihan, jadi kecocokan tidak dapat memicu akhir tanpa penerimaan.
+31. $\ell(abc)=*a*b*c$, $r(abc)=a*b*c*$. Maka $\ell(w)*=*a*b*c*=*r(w)$.
+32. Untuk setiap kartu biasa dengan kata asli nonkosong, sisi atas diawali star segar sedangkan sisi bawah diawali simbol alfabet lama. Jika menjadi kartu pertama, dua karakter awal berbeda sehingga tidak dapat diperbaiki. Kartu end juga mismatch sebagai awal. Hanya kartu start khusus mempunyai penanda awal yang cocok di kedua sisi.
+
+##### D
+
+33. Setelah blok pertama dipush, pop mengeluarkan simbol dalam urutan terbalik dari cara blok itu dibaca. Membalik orientasi blok kedua memastikan aliran simbol yang dibaca dari input searah dengan aliran simbol yang dipop, sehingga PDA dapat membandingkan pasangan posisi sejajar.
+34. Format atau orientasi blok salah; konfigurasi pertama bukan awal M(w) berpadding; konfigurasi akhir tidak memiliki keadaan acc. Masing-masing pola dapat diperiksa dengan kontrol berhingga.
+35. $\operatorname{zip}(C,D)$ adalah urutan pasangan simbol pada posisi yang sama jika panjangnya sama. Hasil zip $(abc,axc)$ ialah $(a,a)(b,x)(c,c)$.
+36. Langkah mesin hanya mengubah potongan lokal berpanjang sama, dari salah satu aturan berhingga. Di luar potongan, pasangan simbol identik. Maka bahasa zip merupakan union pola berhingga: pasangan identik* lalu satu potongan pasangan tetap lalu pasangan identik*. Periksa juga kedua konfigurasi sah via produk DFA. Ini bahasa reguler, sehingga punya DFA.
+37. Ketika semua simbol blok pertama telah dipop tetapi masih ada simbol pada blok kedua, PDA menemukan ketidaksamaan panjang. Cabang ini menandai kesalahan, lalu membaca sisa input agar dapat menerima seluruh kata.
+38. Tidak. Setiap pilihan pasangan memeriksa langkah sah dan menolak; pemeriksaan reguler format/awal/akhir juga tidak menemukan kesalahan. Karena tidak ada cabang menerima, kata benar tersebut tidak masuk bahasa komplemen-riwayat.
+39. Tidak universal. Terdapat kode riwayat menerima sah dengan padding cukup, yang sengaja tidak dihasilkan grammar. Jadi ada kata di semesta tetapi di luar bahasa.
+40. Ya, karena tidak ada riwayat menerima benar, seluruh kata berada dalam komplemen riwayat yang dibangkitkan grammar.
+41. Konstruksi memberi $\overline{A_{TM}}\le_m ALL_{\mathrm{CFG}}$. Karena komplemen A tidak recognizable dan reduksi pemetaan mentransfer nonrecognizability dari sumber ke target, target tidak recognizable. Ini lebih kuat daripada undecidable.
+42. Untuk grammar G sah, buat grammar tetap $G_{\mathrm{all}}$ atas alfabet yang sama dengan aturan menghasilkan semua kata. Output pasangan $\langle G,G_{\mathrm{all}}\rangle$; ekuivalen iff G universal. Kode rusak dipetakan ke pasangan grammar tidak ekuivalen. Jadi ALL_CFG reduksi ke EQ_CFG. Komplemen EQ_CFG dikenali dengan validasi lalu enumerasi kata, uji acceptance di kedua CFG (decidable), dan terima jika keputusan berbeda. Kode rusak terima langsung sebagai anggota komplemen.
+
+##### E
+
+43. $s(e,x)$ total computable menghasilkan kode mesin satu-input yang, saat menjalankan y, menginterpretasikan program berkode e pada pasangan $(x,y)$. Dengan demikian x ditanam sebagai parameter tetap ke dalam wrapper.
+44. p merupakan kode berhingga program P yang telah dibangun. Fungsi s hanya menyusun wrapper dari dua string berhingga, jadi $s(p,p)$ dapat dihitung dan selesai tanpa menjalankan perilaku program P pada input yang mungkin tak berhenti.
+45. Titik tetap perilaku berarti kedua program memiliki hasil yang sama untuk setiap input, termasuk kesamaan fungsi parsial pada konvensi yang dipilih. Titik tetap string kode berarti kode program identik karakter demi karakter, yang jauh lebih kuat dan tidak dijamin.
+46. Pilih prosedur F(x,y) yang mengabaikan y dan mencetak x. Teorema rekursi memberi program R yang pada y berperilaku F(kode R,y), sehingga mencetak kode dirinya dan berhenti.
+47. Ada tak hingga bahasa TM berbeda (misalnya bahasa singleton untuk tiap kata). Masing-masing memiliki minimal satu deskripsi terpendek. Untuk panjang batas K hanya berhingga kode, sehingga tak hingga kode minimal tidak semuanya berpanjang paling banyak K.
+48. Jika enumerator MIN ada, mesin R dapat memperoleh kode r, mencari kode minimal m pertama lebih panjang daripada r (pasti ditemukan), lalu menyimulasikannya. Untuk setiap input, R dan mesin m mengenali bahasa sama. Tetapi R mempunyai deskripsi r lebih pendek, bertentangan dengan klaim minimalitas m.
+49. Soundness berarti semua kalimat yang terbukti benar pada interpretasi/model yang dimaksud. Konsistensi sintaktis berarti tidak ada formula dan negasinya yang keduanya dapat dibuktikan (dalam sistem standar), namun tidak otomatis sound terhadap satu model tertentu. Kelengkapan terhadap model natural standar berarti setiap kalimat benar pada model itu dapat dibuktikan. Ini berbeda dari kelengkapan logika orde pertama terhadap validitas di seluruh model.
+50. Diperlukan terjemahan efektif x→$H_x$ dengan makna benar iff x anggota masalah penerimaan; teorema sistem dapat dienumerasi efektif; soundness menjamin jawaban yang ditemukan benar; dan pada setiap x, salah satu $H_x,\neg H_x$ yang benar pasti dapat dibuktikan agar pencarian berhenti. Jika semua syarat berlaku, algoritma memutuskan A_TM, menghasilkan kontradiksi.
+
+#### Evaluasi penguasaan
+
+Masing-masing 4 poin; total 40. Sasaran 32. Reduksi harus efektif, status ya/tidak harus dinyatakan, dan kode rusak ditangani.
+
+1. Buktikan $EQ_{TM}$ dan komplemennya keduanya tidak recognizable melalui dua reduksi dari satu bahasa sumber.
+2. Buktikan acceptance LBA decidable untuk nondeterministik dengan menghitung batas konfigurasi; bedakan bukti siklus deterministik.
+3. Buktikan $E_{LBA}$ tidak recognizable melalui riwayat menerima; jelaskan mengapa verifier dapat dibangun dengan ruang terbatas linear pada panjang kode riwayat.
+4. Rancang kartu rewriting untuk mesin satu-arah yang memiliki transisi $(q,a)\mapsto(r,b,R)$ dan $(r,b)\mapsto(s,a,L)$. Sertakan kasus batas. Jika s menerima, berikan kartu pembersihan dan penutup yang diperlukan dalam konstruksi MPCP.
+5. Buktikan arah balik bahwa kecocokan pada instance MPCP hasil konstruksi riwayat memaksa urutan rewriting sah dan akhirnya keadaan acc, tidak sekadar mengandung potongan simbol menyerupai riwayat.
+6. Buktikan reduksi MPCP nonkosong ke PCP biasa dengan desinkronisasi star, termasuk awal khusus yang wajib dipilih dan tidak boleh berulang sebelum end pertama.
+7. Buktikan bahasa kata yang bukan kode riwayat menerima sah suatu M(w) adalah CFL menggunakan format reguler, pemeriksaan pasangan lokal dan pengodean alternating reversal.
+8. Gunakan hasil pada soal 7 untuk membuktikan ALL_CFG tidak recognizable dan EQ_CFG tidak recognizable. Sertakan arah komplemen serta kasus invalid.
+9. Buktikan teorema rekursi dengan lemma penyisipan parameter, lalu gunakan untuk menunjukkan versi titik tetap perilaku.
+10. Buktikan batas sistem formal efektif sound yang mencakup representasi kalimat $H_x$ tentang acceptance. Sebutkan hipotesis dan perbedaan antara argumen ini dengan klaim kelengkapan Gödel orde pertama.
+
+##### Kunci evaluasi
+
+1. Ambil sumber $\overline{A_{TM}}$ bukan recognizable. Dari pasangan M,w sah, bangun N yang mengabaikan input, menyimulasikan M(w), dan menerima setiap input jika M menerima; selain itu tidak menerima input apa pun. Jadi bahasa N universal jika acceptance ya, kosong jika tidak. Bandingkan N dengan Z selalu menolak: pasangan ekuivalen iff M tidak menerima w, sehingga $\overline{A_{TM}}\le_m EQ_{TM}$. Pada kode rusak pilih $(Z,Z)$ karena kode rusak anggota komplemen sumber. Bandingkan N dengan U selalu menerima: pasangan tidak ekuivalen iff M tidak menerima w, sehingga $\overline{A_{TM}}\le_m\overline{EQ_{TM}}$. Pada kode rusak pilih $(Z,U)$. Fungsi total karena menulis wrapper, bukan menjalankan M. Transfer dari bahasa tidak recognizable membuktikan kedua target tidak recognizable.
+2. Untuk input dengan wilayah $m$ petak, $q$ keadaan dan $g$ simbol, jumlah konfigurasi $\le qmg^m$ (atau tambahkan posisi batas bila model kepala mengizinkan). Graf konfigurasi dapat dijangkau efektif dari input: simpul konfigurasi, sisi transisi sah. BFS menandai konfigurasi terjangkau dan berhenti setelah paling banyak jumlah simpul; terima iff menemukan penerima. Ini berlaku pada nondeterministik. Untuk deterministik, setiap konfigurasi punya satu penerus, sehingga bila sejumlah langkah melebihi batas tanpa terminal berarti suatu konfigurasi berulang dan siklus selanjutnya pasti sama. Pada nondeterministik, pengulangan satu cabang tidak menghapus kemungkinan cabang lain menerima; graf perlu diperiksa.
+3. Dari pasangan M,w, buat LBA B yang menerima input z iff z kode riwayat menerima M(w). Bukan simulasi tanpa batas atas M(w), melainkan validasi data yang sudah diberikan. Cek format, awal, setiap pasangan sah dan akhir acc dengan scan berhingga, menyimpan penanda pasangan dan posisi pada jalur tambahan alfabet pita input. Semua data berada dalam input N petak, jalur tambahan berhingga per petak memakai ruang linear; konstanta M,w disimpan di kontrol/deskripsi. Bila M menerima, ada riwayat berhingga sehingga L(B) nonkosong; bila M tidak menerima, L(B) kosong. Untuk kode rusak anggota komplemen A, pilih LBA selalu menolak. Pemetaan total $\overline{A_{TM}}\le_m E_{LBA}$, jadi E_LBA tidak recognizable. Ruang terikat bergantung pada panjang sertifikat, bukan panjang w saja.
+4. Untuk kanan $qa c\to brc$ bagi setiap $c\in\Gamma$, dan $qaR\to brBR$ ketika meluas ke blank kanan. Untuk kiri $(r,b)\mapsto(s,a,L)$, $crb\to sca$ bagi setiap $c\in\Gamma$, dan $Lrb\to Lsa$ pada batas kiri stay. Masing-masing aturan dijadikan kartu (ruas kiri, ruas kanan). Jika s adalah acc, tambahkan $(cs,s),(sc,s)$ untuk setiap simbol $c$ pita/batas kiri-kanan, yang menghapus tetangga s. Tambahkan penutup $(s\#t_*,t_*)$ dengan marker segar. Kartu awal wajib memasukkan konfigurasi awal di bawah, kartu salin $(c,c)$ untuk nonkeadaan, dan separator $(\#,\#)$ melengkapi konstruksi.
+5. Setelah kartu awal, bawah mendahului atas dengan $C_0\#$. Kecocokan mengharuskan prefiks kedua sisi kompatibel. Untuk setiap blok tertunda $C_i\#$ sebelum penutup, kartu biasa yang tidak mengandung separator harus mengonsumsi seluruh $C_i$ di atas; satu simbol keadaan tidak dapat disalin dan hanya dapat dipakai oleh tepat satu kartu rewriting (masing-masing memuat satu keadaan). Kartu lain menyalin bagian tak berubah. Kartu separator hanya dapat muncul setelah blok habis. Maka sisi bawah segmen itu persis $C_{i+1}\#$ dari satu langkah rewriting, dan invariant bawah masih satu blok di depan atas kembali berlaku. Kartu awal tak dapat diulang sebelum penutup karena marker awal unik tidak ada dalam blok yang tertunda. Tanpa penutup, sisa blok atau keluaran biasa nonkosong mencegah kecocokan akhir. Pada pemunculan penutup pertama, simbol akhir segar harus berada pada posisi sama kedua sisi. Jika ada kartu biasa dalam blok terakhir sebelum penutup, keluaran bawah nonkosongnya akan berada sebelum simbol akhir, sedangkan atas sesudah $q_{\mathrm{acc}}\#$ langsung simbol akhir. Jadi penutup hanya dapat dipakai untuk blok tertunda $q_{\mathrm{acc}}\#$ tunggal. Urutan rewriting sah dari awal sampai acc tunggal terpaksa terjadi. Pembersihan tersedia hanya setelah acc tercapai, maka M menerima.
+6. Definisikan $\ell(w)$ yang meletakkan star sebelum setiap simbol asli, dan $r(w)$ yang meletakkan star sesudah setiap simbol. Untuk seluruh kartu asli nonkosong buat kartu biasa $(\ell(u_i),r(v_i))$, start khusus $(\ell(u_1),*r(v_1))$, dan end dengan atas star diikuti marker akhir segar, bawah hanya marker akhir. Jika solusi MPCP memakai indeks 1 pertama dan gabungan W, pilih start lalu kartu biasa sisanya lalu end. Sisi atas dan bawah sama karena $\ell(W)*=*r(W)$. Sebaliknya kartu biasa tidak dapat pertama karena karakter awal atas star, bawah simbol asli; end juga mismatch. Jadi start khusus wajib pertama. Start ulang sebelum end pertama menyebabkan dua star berurutan di bawah (kartu sebelumnya berakhir star), sedangkan atas selalu bergantian star–simbol asli, mustahil. End harus ada karena tanpa end atas berakhir simbol asli dan bawah berakhir star. Pada marker akhir pertama, prefix kedua sisi telah cocok. Hapus star dan marker akhir untuk memperoleh gabungan kata asli sama dengan kartu pertama 1. Maka solusi MPCP.
+7. Gunakan kode $C_0\#C_1^R\#C_2\#C_3^R\#\cdots$, konfigurasi berpadding lebar tetap dalam satu riwayat. Format orientasi konfigurasi, awal input w dengan blank padding, dan akhir acc adalah kondisi regular; pelanggaran dapat dideteksi DFA. Untuk pasangan konfigurasi lebar sama, zip langkah sah memiliki bagian identik, salah satu perubahan lokal tetap dari tabel transisi berhingga (pada batas tidak boleh keluar), lalu bagian identik. Ini reguler, termasuk pemeriksaan format komponen; reversal-nya juga reguler. PDA secara nondeterministik memilih pasangan bertetangga. Push blok pertama, pop sambil membaca blok kedua; karena orientation berganti, pasangan terpop-terbaca sejajar maju atau mundur. Jalankan DFA zip atau reversal zip; jika panjang berbeda atau zip bukan langkah sah, cabang memilih menerima setelah konsumsi semua input. Union dengan cabang tiga pelanggaran reguler memberi tepat semua kode dengan setidaknya satu kesalahan. Riwayat benar tidak punya cabang menerima. Maka komplemen bahasa riwayat adalah CFL melalui kesetaraan PDA→CFG.
+8. Dari M,w bangun PDA kesalahan seperti soal 7, lalu konversi ke grammar G efektif. Jika M menerima, ada riwayat berpadding sah yang tidak dihasilkan G, jadi G tidak universal. Jika tidak menerima, semua kata merupakan riwayat salah dan L(G) seluruh alfabet kode. Dengan kode sumber rusak (anggota komplemen A) dipetakan ke grammar universal, diperoleh $\overline{A_{TM}}\le_m ALL_{\mathrm{CFG}}$. Sumber tidak recognizable, target juga. Untuk grammar G, bangun $G_{\mathrm{all}}$ atas alfabet sama dan pasangan $\langle G,G_{\mathrm{all}}\rangle$. Ekuivalen tepat bila G universal. Kode rusak G dipetakan ke pasangan grammar berbeda bahasa. Maka $ALL_{\mathrm{CFG}}\le_m EQ_{\mathrm{CFG}}$; transfer memberi EQ_CFG tidak recognizable.
+9. Ambil s(e,x) total pembuat kode wrapper program e dengan masukan pertama x. Untuk prosedur dua-input F yang ingin mendapat deskripsi mesin sendiri, buat P pada (x,y) menghitung s(x,x), lalu menjalankan F(s(x,x),y). Ambil p kode P, dan r=s(p,p) kode R. Maka $M_R(y)\simeq M_P(p,y)\simeq F(s(p,p),y)=F(r,y)$. Jadi R berperilaku seperti F yang diberi kode R. Untuk transformasi computable f pada kode program, pilih $F(x,y)$ menghitung f(x) lalu mensimulasikan program hasil pada y. Teorema memberi $M_R(y)\simeq M_{f(r)}(y)$ untuk semua y, titik tetap perilaku, tidak mensyaratkan r dan f(r) string identik.
+10. Hipotesis: T sistem formal dengan teorema enumerable efektif, sound pada pernyataan aritmetika yang dimaksud, dan ada terjemahan efektif $x\mapsto H_x$ yang benar pada model natural standar iff pasangan mesin/input x menerima; ini membutuhkan representasi aritmetis jejak valid. Andaikan T membuktikan salah satu dari $H_x,\neg H_x$ yang benar untuk setiap x. Jalankan enumerasi teorema, tunggu salah satu muncul. Jika $H_x$ muncul, ya; jika $\neg H_x$ muncul, tidak. Soundness menjamin keputusan benar dan kelengkapan asumsi menjamin berhenti pada semua input. Ini pemutus A_TM, kontradiksi. Maka asumsi kelengkapan kebenaran keluarga ini gagal. Argumen memerlukan soundness dan representasi efektif, bukan sekadar konsistensi sintaktis; ia tidak membatalkan teorema kelengkapan logika orde pertama Gödel (kaitan validitas seluruh model dengan provabilitas logis), dan bukan pembuktian penuh versi Gödel–Rosser. Kebenaran pada aritmetika standar berbeda dari validitas semua model.
+
+#### Daftar periksa
+
+- Saya dapat membuktikan kedua sisi EQ_TM tidak recognizable.
+- Saya membedakan keputusan acceptance LBA dengan kekosongan bahasa LBA.
+- Saya dapat membangun dan memeriksa riwayat komputasi dengan penanda konfigurasi yang jelas.
+- Saya memahami invariant kartu PCP satu blok tertunda dan alasan penutup tidak dapat dipalsukan.
+- Saya dapat menggunakan reversal selang-seling untuk menyusun PDA pencari kesalahan lokal.
+- Saya dapat menurunkan universalitas CFG dan ekuivalensi CFG undecidable dengan arah reduksi yang benar.
+- Saya memahami teorema rekursi sebagai konstruksi pengodean, bukan kemampuan magis.
+- Saya membedakan keterbuktian formal, kebenaran pada model dan syarat ketidaklengkapan.
 
 ### Bab 8.1 A — Mengukur biaya komputasi
 
@@ -203531,6 +205857,16 @@ Pertanyaan seperti ini muncul dalam ilmu komputer, filsafat ilmu, dan penelitian
 
 #### PCO09.07 — Enam tolok ukur teori komputasi
 
+##### Mengapa teori mekanistis memerlukan argumen?
+
+Dalam pengantar K17 hlm. 1–3, Piccinini memulai dari dua tanggapan yang berlawanan terhadap pendekatannya. Sebagian orang menilai bahwa komputer jelas memproses bentuk simbol sehingga penjelasan mekanistis seolah tidak menambahkan apa-apa. Sebagian lain menilai bahwa pengolahan informasi selalu harus melibatkan representasi bermakna, sehingga teori yang tidak memakai makna sebagai dasar dianggap salah.
+
+K17 menanggapi keberatan pertama dengan pertanyaan: apa yang membuat suatu keadaan fisik menjadi pembawa simbol? Kita tidak boleh memakai kata sintaks sebagai jawaban lengkap apabila sintaks fisiknya sendiri belum diterangkan. Ia mengusulkan bahwa identitas pembawa, perbedaan keadaannya dan aturan pengolahan dapat dijelaskan melalui organisasi mekanisme.
+
+Terhadap keberatan kedua, ia membedakan pengolahan suatu pembawa dari atribusi makna eksternal kepadanya. Penjelasan yang tidak melingkar tidak boleh mendefinisikan komputasi melalui sintaks atau makna jika pengertian sintaks atau makna yang digunakan sudah mengandaikan komputasi.
+
+Kita telah mempelajari fungsi dan algoritma pada Bab 1–2 serta model komputasi abstrak pada Bab 7. Kerangka di sini melengkapi pembahasan itu: spesifikasi formal perlu dihubungkan dengan realisasi konkret tanpa menganggap seluruh persoalan filsafat selesai oleh definisi formal.
+
 ##### Apa yang sedang kita nilai?
 
 Sebuah teori komputasi fisik berusaha menjelaskan kapan proses nyata merupakan proses komputasi dan komputasi apa yang dilakukan.
@@ -203550,6 +205886,14 @@ Tetapi jika seseorang menunjuk sebuah perangkat lalu berkata "perangkat ini meng
 Piccinini, dalam Bab 1 buku tahun 2015, mengusulkan enam kriteria untuk menilai teori tentang komputasi konkret.
 
 Istilah *desideratum* berasal dari Latin *desiderare*, menginginkan atau mengharapkan. Bentuk jamaknya *desiderata*. Kita akan menyebutnya tolok ukur yang diharapkan dari sebuah teori.
+
+##### Apakah model abstrak harus dianggap objek yang ada tersendiri?
+
+Ada dua cara filosofis untuk memahami model matematika. Platonisme matematis memperlakukan bilangan, fungsi, dan entitas matematis lain sebagai objek abstrak yang tidak mempunyai lokasi fisik. Fiksionalisme matematis mempertanyakan keberadaan objek abstrak tersebut, sambil tetap menggunakan deskripsi matematika.
+
+K17 hlm. 7–10 mengambil posisi netral terhadap persoalan itu untuk tujuan teori komputasi konkret. Kita dapat menanyakan apakah perangkat memenuhi deskripsi matematika tanpa harus menyelesaikan terlebih dahulu perdebatan ontologi matematika.
+
+Dengan kata lain, deskripsi abstrak mengabaikan detail fisik yang tidak diperlukan bagi pertanyaan tertentu. Itu tidak dengan sendirinya menetapkan bahwa objek matematika merupakan benda fisik, atau sebaliknya bahwa dunia fisik merupakan objek abstrak.
 
 ##### Tolok ukur pertama: objektivitas
 
@@ -203895,6 +206239,12 @@ Piccinini menilai beberapa pendekatan makna ketika dipakai sebagai landasan defi
 
 Keberatan tersebut tidak menyatakan bahwa semua teori makna salah. Ia menyatakan bahwa teori makna belum tentu dapat dijadikan definisi tunggal untuk semua komputasi.
 
+Satu pendekatan tambahan menganggap isi semantik sebagai sifat primitif, yakni tidak perlu terlebih dahulu didefinisikan melalui sifat lain.
+
+K17 mengajukan keberatan epistemologis: meskipun kita berkenan mengakui bahwa sebuah sistem menghasilkan representasi tertentu, penetapan representasi itu sendiri belum menjelaskan bagaimana bagian perangkat membentuk, menyimpan dan mengubah pembawa representasi. Sebuah model yang dapat diperiksa masih memerlukan deskripsi operasi.
+
+Keberatan ini tidak membuktikan bahwa semua sifat semantik pasti dapat direduksi ke sifat fisik tertentu. Ia menjelaskan mengapa penjelasan cara kerja komputasi tidak lengkap apabila hanya menunjuk isi semantik tanpa menunjukkan mekanisme yang relevan.
+
 ##### Fungsi atas kendaraan dan fungsi atas objek
 
 K17 menggunakan gagasan *vehicle*, pembawa tanda atau keadaan yang diproses.
@@ -203982,6 +206332,69 @@ Kita tidak boleh menganggap bahwa setiap pengelompokan menurunkan aturan abstrak
 Dalam contoh berbeda yang dibahas oleh Piccinini, suatu tabel tiga nilai dapat memenuhi pola AND atau OR melalui pengelompokan yang berbeda. Persoalannya adalah bagaimana menjelaskan pengelompokan yang benar-benar relevan dengan tugas mekanisme dalam konteks.
 
 Contoh kita menambahkan batas penting: pilihan pengelompokan harus memiliki kesesuaian terhadap perpindahan, bukan semata pilihan nama.
+
+##### Satu tabel yang benar-benar menurunkan dua operasi
+
+Kita sekarang membangun contoh orisinal kedua. Tujuannya adalah memperlihatkan kemungkinan dua pengelompokan yang keduanya sah, bukan sekadar memberi nama berbeda pada data yang sama.
+
+Definisikan fungsi g pada himpunan tiga nilai $\{0,1,2\}$:
+
+```math
+g(a,b)=
+\begin{cases}
+0,&a=b=0,\\
+2,&a=b=2,\\
+1,&\text{selain itu}.
+\end{cases}
+```
+
+Tabel lengkapnya:
+
+| a | b | g(a,b) |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 0 | 2 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 1 |
+| 1 | 2 | 1 |
+| 2 | 0 | 1 |
+| 2 | 1 | 1 |
+| 2 | 2 | 2 |
+
+Mula-mula pakai pengelompokan tinggi:
+
+```math
+\alpha(0)=\alpha(1)=0,\qquad \alpha(2)=1.
+```
+
+Keluaran $\alpha(g(a,b))$ bernilai 1 tepat ketika $g(a,b)=2$. Dari definisi, hal itu terjadi tepat ketika $a=b=2$.
+
+Jadi keluaran tersebut 1 jika dan hanya jika $\alpha(a)=\alpha(b)=1$.
+
+```math
+\alpha(g(a,b))=\alpha(a)\land\alpha(b).
+```
+
+Sekarang pakai pengelompokan rendah:
+
+```math
+\beta(0)=0,\qquad\beta(1)=\beta(2)=1.
+```
+
+Keluaran $\beta(g(a,b))$ bernilai 0 tepat ketika $g(a,b)=0$. Hal itu terjadi tepat ketika $a=b=0$.
+
+Dengan demikian, keluaran bernilai 0 tepat ketika kedua masukan terkelompok bernilai 0; pada seluruh kasus lain keluarannya 1.
+
+```math
+\beta(g(a,b))=\beta(a)\lor\beta(b).
+```
+
+Tabel tiga nilai yang sama menurunkan AND dan OR dalam dua pengelompokan berbeda. Kedua identitas terbukti untuk semua sembilan pasangan masukan, bukan hanya satu jejak.
+
+Jika suatu bagian nyata memiliki tabel tersebut, bagaimana menentukan operasi mana yang relevan bagi fungsi sistem keseluruhan? Kita perlu melihat bagian penerimanya. Apakah penerima membedakan nilai 2 dari 0 dan 1, atau justru membedakan nilai 0 dari 1 dan 2?
+
+Inilah inti persoalan yang K17 bahas pada hlm. 40–44 melalui contoh perangkat tiga nilai dan tugas maksimalnya. Fungsi g di atas adalah konstruksi pedagogis baru, berbeda dari tabel sumber.
 
 ##### Makna internal instruksi dan makna eksternal
 
@@ -204709,6 +207122,16 @@ Dalam teori Piccinini, komputasi konkret merupakan salah satu jenis aktivitas me
 
 Teori fungsi merupakan perdebatan filosofis tersendiri, tidak hanya persoalan matematika.
 
+##### Eksperimen pikiran tentang sejarah fungsi
+
+K17 hlm. 102–103 dan 114–115 memakai eksperimen pikiran yang membandingkan organisme dengan duplikat fisik hipotetis yang muncul tanpa sejarah evolusi yang sama.
+
+Andaikan sebuah organisme dan duplikatnya mempunyai bagian tubuh dengan daya kausal yang sama. Keduanya dapat, misalnya, mengalirkan zat yang diperlukan bagi kelangsungan hidup. Pertanyaannya ialah apakah kita harus memberikan fungsi yang berbeda hanya karena sejarah kemunculannya berbeda.
+
+Teori berbasis sejarah dapat memberi peranan penting pada sejarah tersebut. Piccinini ingin menjelaskan pengertian fungsi yang juga dapat mencakup kontribusi stabil dari daya kausal saat ini.
+
+Ini bukan klaim bahwa organisme tanpa sejarah evolusi benar-benar ditemukan di alam. Eksperimen pikiran hanya mempertajam perbedaan kondisi yang dianggap penting oleh teori fungsi.
+
 ##### Empat pendekatan yang dibandingkan
 
 Pertama, pendekatan historis atau etiologis.
@@ -204824,6 +207247,16 @@ Fungsi yang relevan dapat bergantung pada bagaimana komponen berhubungan dengan 
 Pertanyaan yang harus kita ajukan ialah: apa yang dilakukan bagian itu ketika bekerja bersama bagian lain dalam cara yang ditentukan?
 
 Ini tidak otomatis menjadikan fungsi sebagai opini bebas pengamat. Interaksi aktual dapat diteliti.
+
+##### Tujuan organisme dan fungsi yang berkonflik
+
+Dalam pembahasan K17 hlm. 106–117, tujuan objektif tidak sekadar keadaan yang kebetulan berlangsung lama. Organisme mempertahankan diri melalui kerja dan pengeluaran energi dalam kondisi lingkungannya. Kontribusi terhadap kelangsungan individu dan reproduksi atau kelangsungan kerabat dapat menjadi tujuan yang tidak selalu sejalan.
+
+Sebagai contoh ilustratif, organisme dapat memakai sumber daya untuk merawat keturunannya sehingga sumber daya untuk dirinya sendiri berkurang. Suatu ciri dapat berkontribusi pada satu tujuan meskipun menimbulkan biaya terhadap tujuan lain.
+
+Tujuan subjektif, misalnya mencari pengetahuan atau mencapai kenyamanan, juga dapat berbeda dari tujuan kelangsungan hidup. Karena itu K17 memperluas pengertian fungsi teleologisnya untuk mencakup kontribusi yang stabil pada tujuan yang dinyatakan, bukan menganggap semua tujuan selalu serasi.
+
+Pembedaan tujuan ini tidak menuntut kita menerima satu teori biologi untuk setiap perangkat. Ia mengajarkan mengapa fungsi harus dinilai menurut tujuan dan kondisi yang relevan, tidak berdasarkan semua akibat suatu bagian secara merata.
 
 ##### Artefak yang dipakai ulang
 
@@ -206518,6 +208951,3937 @@ Besaran $3-j$ tidak negatif sampai berhenti dan berkurang satu per langkah. Hasi
 ##### Kredit dan batas sumber
 
 K17: Gualtiero Piccinini (2015), *Physical Computation: A Mechanistic Account*, Oxford University Press, hlm. 152–161 dan 162–175, dibaca langsung edisi pengguna. Pandangan tentang peran komponen, fungsi, kegagalan, komposisi, dan semantik dijelaskan sebagai posisi mekanistik Piccinini; derivasi formal, pengujian tabel, model jejak, latihan, dan evaluasi merupakan bahan ajar orisinal. Satuan arsitektur yang digunakan merupakan model abstrak, bukan klaim tentang desain atau kinerja suatu perangkat nyata.
+
+### Bab 9.3 B — Komputasi analog sebagai pemecahan persamaan
+
+Pada Bab 9.1 kita mengenal integrator, pengali, model galat, dan sistem hibrida.
+
+Kali ini kita meninjau batas sebuah model analog matematis yang penting dalam sejarah komputasi. Kita akan melihat perbedaan antara menghasilkan fungsi secara langsung, mendekati fungsi dengan solusi yang dipilih, dan menghitung fungsi melalui proses yang konvergen.
+
+#### PCO09.25 — Program analog, GPAC dan batas aproksimasi
+
+##### Dari analogi menjadi operasi
+
+Bayangkan dua sistem yang mempunyai model matematika sama.
+
+Sistem pertama merupakan suatu fenomena yang sedang dipelajari. Sistem kedua dirancang untuk menyerupai fenomena itu.
+
+Bila kedua sistem memenuhi persamaan yang sama, sistem kedua dapat membantu kita memahami sistem pertama. Inilah salah satu bentuk pemodelan analog.
+
+Namun komputer analog dalam pengertian yang lebih khusus memiliki organisasi bagian yang melakukan operasi atas variabel kontinu. Misalnya suatu integrator mengubah variabel masukan menjadi integral dari variabel itu.
+
+Perbedaan tersebut merupakan penekanan penting K17 Bab 12. Tidak setiap model analog mengandung mekanisme integrasi yang dipakai untuk memecahkan persamaan. Demikian pula komputer analog dapat dipakai untuk persoalan matematika murni tanpa merepresentasikan fenomena luar.
+
+##### GPAC
+
+GPAC adalah singkatan dari *General Purpose Analog Computer*, komputer analog serbaguna. Dalam matematika komputasi, istilah ini merujuk pada keluarga model formal yang berawal dari penelitian Claude Shannon tentang penganalisis diferensial.
+
+Kata *serbaguna* di sini berarti dapat dikonfigurasi untuk berbagai kelas persamaan, bukan otomatis menjalankan setiap program mesin Turing dalam cara yang sama dengan komputer digital.
+
+Model dasarnya mempunyai sejumlah komponen yang dapat dihubungkan melalui hubungan fungsi.
+
+Sebagai gambaran:
+
+| Komponen ideal | Relasi |
+|---|---|
+| Konstanta | $y=c$ |
+| Penjumlah | $z=x+y$ |
+| Pengali | $z=xy$ |
+| Integrator waktu | $z(t)=z_0+\int_0^t x(s)\,ds$ |
+
+Pengali konstanta merupakan kasus khusus pengali.
+
+Pada formulasi GPAC formal tertentu, integrator dapat ditulis sebagai integral terhadap variabel lain, bukan hanya terhadap waktu:
+
+```math
+w(t)=w_0+\int_0^t u(s)\,dv(s).
+```
+
+Apabila $v$ terdiferensialkan kontinu, relasi tersebut menjadi:
+
+```math
+w'(t)=u(t)v'(t).
+```
+
+Untuk pelajaran dasar kita memakai integrator waktu, yakni $v(t)=t$.
+
+##### Mengonfigurasi aturan analog
+
+Perhatikan persamaan nilai awal:
+
+```math
+y'(t)=2y(t)+3,\qquad y(0)=1.
+```
+
+Rangkaian blok matematika ideal yang merealisasikan persamaan itu dapat diuraikan menjadi:
+
+1. Ambil nilai keluaran $y(t)$.
+2. Bentuk dua kali nilai tersebut.
+3. Tambahkan 3.
+4. Jadikan hasilnya sebagai masukan integrator dengan nilai awal 1.
+
+Dengan kata lain:
+
+```math
+y(t)=1+\int_0^t\bigl(2y(s)+3\bigr)\,ds.
+```
+
+Kita dapat menyelesaikan persamaan itu melalui kalkulus.
+
+Misalkan $w(t)=y(t)+3/2$. Maka:
+
+```math
+w'=2w,\qquad w(0)=\frac52.
+```
+
+Hasilnya:
+
+```math
+y(t)=\frac52 e^{2t}-\frac32.
+```
+
+Periksa nilai awal: $5/2-3/2=1$.
+
+Periksa turunan:
+
+```math
+y'(t)=5e^{2t}=2y(t)+3.
+```
+
+Jadi blok matematika dan solusi tersebut memenuhi relasi yang sama.
+
+Mengonfigurasi blok untuk persamaan berbeda merupakan salah satu arti pemrograman analog. Kita tidak perlu menyimpan sederet opcode digital pada model ini.
+
+K17 membedakan cara tersebut dari pemrograman lunak digital, yakni penggunaan deretan instruksi yang dikenali dan diproses oleh mekanisme.
+
+Sistem analog dapat mempunyai pengendali digital. Jika demikian, ia termasuk sistem hibrida yang memperoleh kemampuan tertentu dari komponen digitalnya. Tidak tepat menyimpulkan bahwa semua konfigurasi analog otomatis merupakan program digital tersimpan.
+
+##### Persamaan diferensial polinomial
+
+Salah satu hubungan penting GPAC formal ialah hubungannya dengan sistem persamaan diferensial polinomial.
+
+Ambil vektor keadaan:
+
+```math
+\mathbf y(t)=(y_1(t),y_2(t)).
+```
+
+Definisikan sistem:
+
+```math
+\begin{aligned}
+y_1'&=y_2,\\
+y_2'&=-2y_1+3y_1y_2.
+\end{aligned}
+```
+
+Ruas kanan masing-masing persamaan merupakan polinomial dari variabel keadaan.
+
+Secara lebih umum, kita tulis:
+
+```math
+\mathbf y'(t)=P(\mathbf y(t)),
+\qquad
+\mathbf y(0)=\mathbf c,
+```
+
+dengan $P$ vektor polinomial dan $\mathbf c$ keadaan awal.
+
+Karena penjumlahan dan perkalian memungkinkan pembentukan ruas kanan polinomial, dan integrator menghubungkan turunan dengan perubahan keadaan, kita dapat memahami bagaimana model GPAC ideal berkaitan dengan persamaan seperti ini.
+
+Namun contoh ini baru menunjukkan cara memformulasikan persamaan. Kita belum membuktikan setiap konstruksi mempunyai solusi global, ketunggalan pada setiap jenis persamaan implisit, atau dapat direalisasikan dalam batas fisik tertentu.
+
+Misalnya persamaan $y'=y^2$, $y(0)=1$ mempunyai solusi:
+
+```math
+y(t)=\frac1{1-t},
+```
+
+pada interval yang memuat 0 dan tidak melewati 1. Ketika $t\to1$ dari kiri, nilai membesar tanpa batas.
+
+Walaupun ruas kanannya polinomial, solusi tidak tersedia sebagai nilai real berhingga pada seluruh waktu positif.
+
+##### Diferensial-aljabar
+
+Istilah diferensial-aljabar menggabungkan hubungan polinomial dengan turunan fungsi.
+
+Sebuah fungsi disebut diferensial-aljabar jika, pada domain dan asumsi teori yang ditentukan, ia memenuhi relasi polinomial tidak nol yang melibatkan fungsi serta sejumlah turunannya.
+
+Dalam formulasi yang dipakai K17, bentuknya:
+
+```math
+P(y,y',\ldots,y^{(n)})=0.
+```
+
+K17 memakai koefisien bilangan bulat dalam pemaparan kelas tersebut. Ada formulasi lebih umum yang melibatkan variabel bebas atau medan koefisien lain; pilihan definisi harus ditentukan sebelum membandingkan teorema.
+
+**Contoh 1.** Fungsi $y=e^{3t}$ memenuhi:
+
+```math
+y'-3y=0.
+```
+
+Polinomial yang relevan adalah $P(Y,Z)=Z-3Y$.
+
+**Contoh 2.** Fungsi $y=\sin(2t)$ memenuhi:
+
+```math
+y''+4y=0.
+```
+
+Sistem polinomial orde pertama dapat dibentuk dengan menambahkan variabel $v=y'$.
+
+```math
+y'=v,\qquad v'=-4y.
+```
+
+Kondisi awal yang cocok ialah $y(0)=0,v(0)=2$.
+
+**Contoh 3.** Fungsi $y(t)=t^4$ memenuhi $y^{(5)}=0$.
+
+Contoh itu memperlihatkan bagaimana fungsi sederhana memenuhi relasi diferensial-aljabar.
+
+K17 hlm. 203–204 merujuk penelitian Shannon dan Pour-El yang mengaitkan fungsi yang dihasilkan GPAC tradisional dengan kelas fungsi diferensial-aljabar. Pernyataan ini memerlukan definisi GPAC, keteraturan, wilayah solusi, dan syarat determinasi yang tepat.
+
+Kita tidak memperlakukan relasi polinomial implisit yang sebarang sebagai program deterministik yang sudah lengkap. Sebagai contoh:
+
+```math
+(y')^2-1=0
+```
+
+dengan $y(0)=0$ memungkinkan dua solusi mulus berbeda, $y(t)=t$ dan $y(t)=-t$.
+
+Satu kondisi awal itu belum memilih solusi unik. Untuk menghasilkan fungsi yang ditentukan, diperlukan syarat atau realisasi yang memilih cabangnya.
+
+##### Menghasilkan, mendekati dan menghitung
+
+Ada tiga klaim yang penting untuk dibedakan.
+
+**Menghasilkan secara langsung:** keadaan keluaran pada waktu yang sesuai sama dengan nilai fungsi yang ditentukan model.
+
+**Mendekati dengan solusi:** suatu fungsi target dapat didekati dalam batas galat melalui solusi persamaan yang dipilih.
+
+**Menghitung melalui konvergensi:** mekanisme mempunyai prosedur yang memberikan pendekatan, disertai syarat bahwa ketelitian yang diminta akhirnya dicapai dan dapat ditentukan secara efektif.
+
+Perhatikan contoh pendekatan sederhana:
+
+```math
+a_n=\frac{1}{n+1}.
+```
+
+Barisan mendekati nol. Kita dapat menentukan jaminan ketelitian.
+
+Untuk memperoleh $\lvert a_n\rvert\le 0.001$, cukup mengambil $n\ge999$.
+
+Jaminan tersebut lebih informatif daripada menyatakan barisan "akhirnya dekat dengan nol" tanpa memberi cara mengetahui kapan.
+
+Dalam analisis komputabel, bilangan real disebut komputabel jika terdapat prosedur efektif yang menghasilkan pendekatan rasional dengan batas galat yang dapat diminta. Salah satu bentuk:
+
+```math
+\lvert r_n-x\rvert\le 2^{-n}.
+```
+
+Ini bukan kemampuan mencetak seluruh digit bilangan real dalam waktu berhingga. Untuk setiap ketelitian n yang diberikan, prosedur mengeluarkan pendekatan dengan jaminan ketelitian.
+
+##### Pendekatan universal bukan universalisme fisik
+
+K17 merujuk persamaan diferensial-aljabar universal: untuk fungsi kontinu yang diberikan, terdapat solusi yang mendekatinya menurut kriteria ketelitian tertentu. Bab tersebut juga menyebut hasil penelitian Duffin dan Boshernitzan terkait penghasil fungsi dengan sedikit integrator.
+
+Namun pernyataan keberadaan solusi berbeda dari kemampuan menemukan kondisi awal solusi secara efektif dari setiap deskripsi target yang mungkin, terutama bila deskripsinya dapat membawa informasi tidak komputabel.
+
+Ia juga berbeda dari kemampuan menyimpan kondisi awal dengan ketelitian tak berhingga dan membaca keluaran sembarang banyak digit.
+
+Sebagai contoh, untuk setiap real $a$ terdapat solusi konstan persamaan $y'=0$ dengan $y(0)=a$. Secara matematika, kita dapat memilih a dari semua bilangan real.
+
+Tetapi dari fakta tersebut kita tidak boleh menyimpulkan bahwa setiap a merupakan bilangan komputabel. Keberadaan solusi tidak memberi prosedur efektif untuk menghasilkan pendekatan a.
+
+##### Simulasi digital dengan syarat yang tepat
+
+K17 hlm. 204 membahas hasil Lee Rubel tahun 1989 tentang simulasi digital bagi GPAC.
+
+Penting untuk memperhatikan batas yang disebutkan oleh sumber primer. Rubel menyatakan hasil bagi keluaran analitik GPAC kelas $C^\infty$ di bawah hipotesis determinisme. Ia juga membahas kesulitan yang timbul pada sistem diferensial-aljabar singular.
+
+Istilah analitik berarti secara lokal fungsi dapat dinyatakan melalui deret pangkat konvergen yang sesuai dengan fungsi tersebut. Notasi $C^\infty$ berarti turunan tersedia dan kontinu untuk semua orde yang berhingga.
+
+Kita tidak menggeneralisasikan hasil Rubel menjadi teorema untuk semua persamaan diferensial, semua data awal real, atau semua sistem fisik.
+
+Penelitian Bournez, Campagnolo, Graça, dan Hainry tahun 2007 memberi pembedaan lain. Mereka menunjukkan keterkaitan yang lebih kuat antara GPAC dengan analisis komputabel ketika mode komputasi GPAC diperluas dari penghasilan fungsi secara waktu nyata menuju komputasi konvergen, dalam kerangka dan hipotesis tertentu pada interval kompak komputabel.
+
+Fungsi Gamma Euler merupakan contoh penting: fungsi ini tidak dapat dihasilkan oleh GPAC Shannon dalam pengertian klasik tertentu, tetapi dapat dihitung dalam model GPAC konvergen yang dimaksud penelitian tersebut.
+
+Jadi kemampuan dua model harus dibandingkan setelah arti "menghitung" dan "menghasilkan" disepakati.
+
+Bab ini tidak membuktikan teorema-teorema tingkat lanjut tersebut. Kita menggunakannya untuk menghindari kesimpulan yang terlalu kuat dari klasifikasi historis.
+
+##### Batas fisik tetap berlaku
+
+Untuk persamaan $y'=2y+3$ tadi, misalkan perangkat analog fiktif hanya dapat merepresentasikan nilai antara -20 dan 20.
+
+Solusi pada $t=1$:
+
+```math
+y(1)=\frac52e^2-\frac32\approx16.97.
+```
+
+Nilai itu masih berada dalam rentang yang ditentukan.
+
+Tetapi pada $t=2$:
+
+```math
+y(2)=\frac52e^4-\frac32\approx135.00,
+```
+
+yang melampaui rentang.
+
+Ini menunjukkan bahwa solusi formal dapat benar dan konfigurasi matematis dapat tepat, sementara perangkat dengan representasi fisik tertentu tidak dapat melanjutkan realisasi tanpa perubahan skala atau kondisi.
+
+Meningkatkan skala dapat memperluas rentang, tetapi mengubah pengaruh galat pengukuran terhadap nilai yang direkonstruksi.
+
+Ketelitian, keterjangkauan keadaan dan durasi operasi perlu dianalisis terpisah dari komputabilitas formal.
+
+#### Latihan bertahap
+
+1. Uraikan kepanjangan GPAC serta tujuan modelnya.
+2. Apa perbedaan model analog suatu fenomena dan komputer analog dalam arti khusus K17?
+3. Sebutkan empat komponen ideal GPAC yang dibahas.
+4. Jika masukan integrator adalah 4 dan keadaan awal 2, tentukan keluarannya sebagai fungsi waktu.
+5. Jika $v(t)=t$ dalam relasi $w'=uv'$, sederhanakan ruas kanan.
+6. Tuliskan relasi integral untuk $y'=3y-1$ dengan $y(0)=2$.
+7. Periksa apakah $y(t)=2e^{4t}$ memenuhi $y'=4y,y(0)=2$.
+8. Tuliskan sistem orde pertama dari $y''=-9y$.
+9. Pilih kondisi awal agar $y=\cos(3t)$ memenuhi sistem soal 8.
+10. Apakah $y_1'=y_1^2+y_2$, $y_2'=y_1y_2$ merupakan sistem polinomial?
+11. Jika $y(t)=1/(2-t)$, hitung turunannya dan identifikasi persamaan diferensial yang dipenuhi.
+12. Apakah solusi soal 11 tersedia sebagai nilai real berhingga pada $t=2$?
+13. Beri relasi diferensial-aljabar yang dipenuhi $y=e^{-2t}$.
+14. Beri relasi diferensial-aljabar yang dipenuhi $y=\cos(5t)$.
+15. Beri relasi diferensial-aljabar yang dipenuhi $y=t^3$.
+16. Untuk $(y')^2=1,y(0)=0$, beri dua solusi mulus berbeda.
+17. Mengapa adanya dua solusi pada soal 16 menunjukkan perlunya syarat tambahan untuk menghasilkan solusi tertentu?
+18. Untuk $a_n=1/(n+1)$, berapa nilai n terkecil yang menjamin $a_n\le0.01$?
+19. Jika batas galat yang dijamin adalah $2^{-10}$, berapa nilainya sebagai pecahan?
+20. Apakah eksistensi semua solusi konstan $y'=0,y(0)=a$ menunjukkan semua bilangan real komputabel?
+21. Mengapa prediksi bahwa suatu GPAC dapat menghasilkan fungsi langsung berbeda dengan klaim bahwa model GPAC konvergen dapat menghitung fungsi tersebut?
+22. Apakah hasil Rubel membuktikan setiap model fisik dapat disimulasikan digital dengan ketelitian bebas?
+23. Pada model rentang keluaran $[-10,10]$, periksa apakah nilai solusi $y(t)=2e^t$ berada dalam rentang di $t=0$ dan $t=2$.
+24. Jika ketelitian pengukuran tetap, mengapa memperbesar skala nilai masalah per satuan fisik dapat memperbesar galat rekonstruksi?
+25. Jelaskan perbedaan sifat matematika komputabel dan pelaksanaan nyata pada perangkat dengan waktu serta energi terbatas.
+
+#### Pembahasan latihan
+
+1. General Purpose Analog Computer, model formal komputer analog serbaguna yang menghubungkan operasi ideal atas variabel kontinu untuk merealisasikan hubungan matematis.
+2. Model analog dapat sekadar mempunyai dinamika yang menyerupai sistem target. Komputer analog khusus mengorganisasi operasi pemrosesan seperti integrasi untuk memecahkan hubungan yang ditentukan.
+3. konstanta, penjumlah, pengali, integrator.
+4. $y(t)=2+4t$.
+5. Karena $v'=1$, maka $w'=u$.
+6. $y(t)=2+\int_0^t(3y(s)-1)\,ds$.
+7. Ya. $y'=8e^{4t}=4y$ dan $y(0)=2$.
+8. Ambil $v=y'$, sehingga $y'=v,v'=-9y$.
+9. $y(0)=1,v(0)=0$.
+10. Ya. Kedua ruas kanan adalah polinomial atas $y_1,y_2$.
+11. $y'(t)=(2-t)^{-2}=y^2$.
+12. Tidak. Penyebut bernilai nol; fungsi tidak terdefinisi.
+13. $y'+2y=0$.
+14. $y''+25y=0$.
+15. $y^{(4)}=0$.
+16. $y(t)=t$ dan $y(t)=-t$. Turunannya masing-masing 1 dan -1; keduanya memenuhi persamaan serta kondisi awal.
+17. Relasi implisit dan kondisi awal yang tersedia belum menentukan pilihan unik. Realisasi atau syarat tambahan harus memilih satu perilaku.
+18. $n+1\ge100$ sehingga $n\ge99$. Nilai terkecil 99.
+19. $1/1024$.
+20. Tidak. Menetapkan konstanta real dalam persamaan bukan prosedur efektif yang menghitung semua pendekatan rasionalnya.
+21. Penghasilan langsung meminta keluaran memenuhi fungsi pada waktu yang sesuai. Komputasi konvergen memberi proses yang mencapai pendekatan di bawah syarat ketelitian, waktu, dan determinasi model.
+22. Tidak. Hasil primer mempunyai hipotesis determinisme dan jenis keluaran tertentu; tidak mencakup setiap sistem fisik.
+23. $y(0)=2$ ada dalam rentang, sedangkan $y(2)=2e^2\approx14.78$ berada di luar rentang.
+24. Galat fisik yang sama dikalikan dengan faktor skala lebih besar ketika dikembalikan ke satuan masalah.
+25. Komputabilitas formal berkaitan dengan adanya prosedur yang memenuhi definisinya. Realisasi aktual juga bergantung pada rentang, energi, ketelitian, durasi operasi dan ketersediaan komponen.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai 4 poin jika alasan dan langkah benar. Target awal 20 dari 24.
+
+1. Gunakan relasi integrator untuk menjelaskan bagaimana blok ideal mewujudkan $y'=-3y+6$ dengan $y(0)=4$. Tentukan solusi dan verifikasi.
+2. Susun sistem polinomial orde pertama bagi $y''=-16y$ dan beri kondisi awal yang menghasilkan $y=\sin(4t)$.
+3. Tunjukkan bahwa $y'=y^2,y(0)=2$ tidak mempunyai solusi real berhingga yang ditulis oleh cabang awalnya pada seluruh $t\ge0$. Tentukan titik singularnya.
+4. Jelaskan secara matematis mengapa relasi $(y')^2=4,y(0)=0$ belum menentukan solusi mulus unik.
+5. Andaikan prosedur menghasilkan $r_n$ dengan $\lvert r_n-x\rvert\le2^{-n}$. Berapa n bulat terkecil yang menjamin galat tidak melebihi $0.01$? Jelaskan mengapa bentuk jaminan ini berbeda dari sekadar keberadaan solusi konvergen.
+6. Jelaskan tiga perbedaan: GPAC menghasilkan langsung versus komputasi konvergen; aproksimasi matematis versus penemuan data awal efektif; dan komputabilitas formal versus ketelitian perangkat fisik.
+
+#### Pembahasan evaluasi
+
+**1.** Keluaran integrator $y$ kembali dipakai untuk membentuk masukan $-3y+6$.
+
+```math
+y(t)=4+\int_0^t(-3y(s)+6)\,ds.
+```
+
+Tetapkan $w=y-2$. Maka $w'=-3w$, $w(0)=2$, sehingga:
+
+```math
+y(t)=2+2e^{-3t}.
+```
+
+Nilai awal 4. Turunan $-6e^{-3t}$ sama dengan $-3y(t)+6$.
+
+**2.** Definisikan $v=y'$, sehingga:
+
+```math
+y'=v,\qquad v'=-16y.
+```
+
+Untuk $y=\sin(4t)$, kondisi awal $y(0)=0,v(0)=4$. Turunan kedua $-16\sin(4t)=-16y$ memenuhi sistem.
+
+**3.** Dengan pemisahan variabel pada solusi yang positif dekat kondisi awal:
+
+```math
+-\frac1y=t+C.
+```
+
+Dari $y(0)=2$, diperoleh $C=-1/2$.
+
+```math
+y(t)=\frac{2}{1-2t}.
+```
+
+Cabang yang memuat $t=0$ menuju tak berhingga ketika $t\to1/2$ dari kiri. Tidak ada perpanjangan real berhingga yang kontinu melewati titik singular ini.
+
+**4.** Dua solusi ialah $y(t)=2t$ dan $y(t)=-2t$. Turunan masing-masing 2 dan -2, kuadrat turunannya sama-sama 4, dan kondisi awal keduanya nol. Karena ada dua solusi berbeda yang memenuhi semua syarat yang ditulis, data tersebut tidak cukup untuk ketunggalan.
+
+**5.** Kita cari $2^{-n}\le0.01$.
+
+```math
+2^{-6}=\frac1{64}\approx0.015625,
+\qquad
+2^{-7}=\frac1{128}=0.0078125.
+```
+
+Maka n terkecil 7. Prosedur dengan batas efektif memberi cara memilih ketelitian. Keberadaan solusi yang konvergen saja tidak menjamin kita mengetahui tahap yang memenuhi ketelitian yang diminta.
+
+**6.** Penghasilan langsung menghubungkan keluaran mekanisme dengan fungsi pada waktu yang sesuai; komputasi konvergen memakai keluaran yang mendekati target dengan syarat jaminan tertentu. Keberadaan solusi aproksimasi tidak sama dengan kemampuan menemukan kondisi awalnya secara efektif dari data yang tersedia. Bahkan jika masalah formal dapat dihitung dengan model tertentu, perangkat fisik memiliki keterbatasan waktu, energi, pengukuran, rentang dan penyiapan data. Maka klaim persamaan formal tidak otomatis menjadi klaim keberhasilan perangkat nyata.
+
+#### Rujukan dan batas cakupan
+
+- K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press, 2015, hlm. 198–205, [penerbit](https://academic.oup.com/book/27745). Seluruh Bab 12 ditinjau dari PDF yang diberikan pengguna. Hlm. 198–200 membedakan pemodelan analog dan komputasi analog; hlm. 200–203 membahas variabel kontinu, komponen, ketelitian, penskalaan serta konfigurasi; hlm. 203–205 membahas GPAC, fungsi diferensial-aljabar, hasil aproksimasi dan hibrida.
+- Lee A. Rubel, *Digital Simulation of Analog Computation and Church's Thesis*, Journal of Symbolic Logic 54(3), 1989. [Ekstrak primer penerbit](https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/abs/digital-simulation-of-analog-computation-and-churchs-thesis/7B9EE689DE18AE753171F45E32ABA6D6) ditinjau untuk memastikan batas keluaran analitik dan hipotesis determinisme. Pembuktian penuh tidak diajarkan di sini.
+- Olivier Bournez, Manuel L. Campagnolo, Daniel S. Graça, Emmanuel Hainry, *Polynomial Differential Equations Compute All Real Computable Functions on Computable Compact Intervals*, Journal of Complexity 23(3), 317–335, 2007, DOI [10.1016/j.jco.2006.12.005](https://doi.org/10.1016/j.jco.2006.12.005). [Pracetak penulis](https://www.lix.polytechnique.fr/~bournez/load/Papier-Journal-Of-Complexity-2006.pdf#page=1), abstrak dan pengantar, ditinjau untuk membedakan penghasilan GPAC klasik dan komputasi melalui konvergensi.
+
+Klaim klasifikasi Shannon–Pour-El dan persamaan diferensial-aljabar universal disampaikan sesuai uraian K17 dengan batas tambahan definisi; makalah primer Pour-El, Duffin dan Boshernitzan belum dibedah sepenuhnya. Semua contoh sistem persamaan, kondisi awal, batas galat dan latihan merupakan pembahasan matematika yang baru. Tidak ada klaim bahwa suatu perangkat nyata memiliki ketelitian tidak terbatas, bahwa setiap persoalan fisik pasti dapat disimulasikan, atau bahwa konfigurasi analog sendiri membuktikan hiperkumputasi fisik.
+
+### Bab 10.1 A — Sakelar, informasi dan kanal bising
+
+Pada bab sebelumnya kita mempelajari bagaimana keadaan fisik dapat dipakai untuk merealisasikan simbol. Sekarang kita akan menghubungkan gagasan itu dengan aljabar logika dan ukuran informasi.
+
+Pertanyaan kita: ketika satu bagian perangkat mengirim simbol kepada bagian lain, bagaimana kita membedakan fungsi yang dimaksud, informasi yang dibawanya, dan risiko kesalahan?
+
+#### PCO10.01 — Relai dan aljabar sakelar dalam dua konvensi
+
+##### Sakelar sebagai contoh dua keadaan
+
+Kata relai, dari bahasa Prancis *relais*, berkaitan dengan penerusan. Secara konseptual relai elektromekanik merupakan mekanisme yang dapat mengendalikan perubahan kontak melalui masukan pengendali.
+
+Di sini kita tidak merancang perangkat elektrik nyata. Kita hanya memakai model sakelar ideal yang dapat terbuka atau tertutup.
+
+Apabila suatu jalur mempunyai satu sakelar, ada dua kemungkinan: kontak dapat menghentikan atau memungkinkan hubungan antara dua titik.
+
+Claude Shannon pada 1938 menunjukkan bahwa hubungan sakelar semacam ini dalam model ideal dapat dinyatakan melalui aljabar yang berhubungan dengan logika proposisional.
+
+##### Konvensi konduksi
+
+Definisikan $c=1$ bila sakelar tertutup, sehingga secara ideal jalur memungkinkan konduksi. Definisikan $c=0$ bila sakelar terbuka.
+
+Istilah konduksi berasal dari Latin *conducere*, membawa bersama. Dalam contoh ini ia berarti jalur dapat meneruskan hubungan yang dimaksud.
+
+Dua sakelar seri, artinya terletak berurutan pada satu jalur, memungkinkan konduksi hanya jika keduanya tertutup.
+
+```math
+C_{\rm seri}=c_1\land c_2.
+```
+
+Dua sakelar paralel, artinya keduanya membentuk jalur alternatif antara titik awal dan akhir, memungkinkan konduksi jika setidaknya satu jalur tertutup.
+
+```math
+C_{\rm paralel}=c_1\lor c_2.
+```
+
+| $c_1$ | $c_2$ | Seri | Paralel |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 |
+| 1 | 1 | 1 | 1 |
+
+AND dan OR adalah operasi logis; mereka bukan penjumlahan atau perkalian aritmetika biasa atas semua bilangan.
+
+##### Konvensi hambatan Shannon
+
+Pada makalah Shannon, kode yang dipilih justru bernilai 1 ketika jalur terbuka dan 0 ketika tertutup. Ia menyebut variabel ini *hindrance*, atau hambatan dalam pengertian logis dua nilai.
+
+Kita akan menamakannya $h$.
+
+```math
+h=1-c.
+```
+
+Dengan konvensi ini, rangkaian seri terhambat bila setidaknya salah satu kontak terbuka. Maka:
+
+```math
+H_{\rm seri}=h_1\lor h_2.
+```
+
+Rangkaian paralel terhambat hanya bila kedua jalur terbuka:
+
+```math
+H_{\rm paralel}=h_1\land h_2.
+```
+
+| $h_1$ | $h_2$ | Seri terhambat | Paralel terhambat |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 1 |
+
+Mengapa tabel yang satu tampak terbalik dari tabel yang lain?
+
+Kita tidak mengubah hubungan fisik jalurnya. Kita hanya mengubah apa yang dimaksud dengan bit 1.
+
+##### Hubungan kedua konvensi
+
+Untuk seri, gunakan hukum De Morgan:
+
+```math
+\begin{aligned}
+H_{\rm seri}
+&=\neg C_{\rm seri}\\
+&=\neg(c_1\land c_2)\\
+&=(\neg c_1)\lor(\neg c_2)\\
+&=h_1\lor h_2.
+\end{aligned}
+```
+
+Dengan cara sama untuk paralel:
+
+```math
+H_{\rm paralel}
+=\neg(c_1\lor c_2)
+=h_1\land h_2.
+```
+
+Jadi kita dapat berpindah konvensi secara konsisten.
+
+Kesalahan yang harus dihindari: mengambil arti 1 dari konvensi konduksi, tetapi menggunakan rumus seri dari konvensi hambatan.
+
+##### Analisis rancangan ideal
+
+Anggap dua jalur paralel mempunyai kondisi konduksi masing-masing $a\land b$ dan $a\land\neg b$.
+
+Kondisi konduksi keseluruhan adalah:
+
+```math
+F=(a\land b)\lor(a\land\neg b).
+```
+
+Dengan distributivitas Boolean:
+
+```math
+F=a\land(b\lor\neg b)=a.
+```
+
+Artinya, pada tingkat ideal, hubungan gabungan dapat diganti oleh sakelar yang dikendalikan a saja.
+
+Kita bisa memeriksa setiap kasus: jika a=0, kedua jalur tidak memungkinkan konduksi; jika a=1, setidaknya salah satu kondisi b atau negasi b terpenuhi.
+
+Dalam analisis semacam ini, kita telah membuktikan kesetaraan logis. Belum ada bukti bahwa rancangan fisik yang berbeda mempunyai laju perubahan, daya tahan, waktu tunggu, atau energi yang sama.
+
+##### Sintesis berdasarkan tabel
+
+Sintesis berasal dari Yunani *syntithenai*, menyatukan atau menyusun.
+
+Sintesis logis berawal dari perilaku yang diminta, lalu mencari operasi yang merealisasikannya.
+
+Misalkan kita ingin keluaran konduksi 1 ketika tepat satu dari dua masukan aktif.
+
+Dua keadaan yang memberi 1 adalah $(0,1)$ dan $(1,0)$.
+
+Gabungkan kedua syarat:
+
+```math
+F=(\neg a\land b)\lor(a\land\neg b).
+```
+
+Inilah XOR.
+
+Pada aljabar sakelar ideal, dua suku AND dapat dipandang sebagai dua jalur alternatif yang masing-masing memiliki dua kondisi seri.
+
+Sekali lagi kita hanya memberikan konstruksi simbolik. Kita tidak membahas hubungan kabel, parameter elektronika, atau desain relai nyata.
+
+##### Ekspansi Shannon dan bentuk dual
+
+Shannon pada Bagian II reprint hlm. 475–476 menunjukkan cara menyusun suatu fungsi Boolean dengan memisahkan dua kemungkinan satu variabel. Teknik ini dikenal sebagai ekspansi Shannon.
+
+Untuk fungsi $f(x,\mathbf z)$ dengan satu bit x dan gabungan variabel lain $\mathbf z$, definisikan dua fungsi:
+
+```math
+f_0(\mathbf z)=f(0,\mathbf z),\qquad
+f_1(\mathbf z)=f(1,\mathbf z).
+```
+
+Kita dapat menyusun f dalam bentuk jumlah hasil kali Boolean:
+
+```math
+f(x,\mathbf z)
+=(\neg x\land f_0(\mathbf z))\lor(x\land f_1(\mathbf z)).
+```
+
+Buktikan berdasarkan dua kemungkinan x.
+
+- Jika x=0, suku pertama menjadi $f_0$ dan suku kedua menjadi 0. Hasilnya $f_0$.
+- Jika x=1, suku pertama menjadi 0 dan suku kedua menjadi $f_1$. Hasilnya $f_1$.
+
+Jadi identitas berlaku untuk seluruh nilai x dan seluruh masukan lain yang sah.
+
+Bentuk dualnya adalah hasil kali jumlah Boolean:
+
+```math
+f(x,\mathbf z)
+=(x\lor f_0(\mathbf z))\land(\neg x\lor f_1(\mathbf z)).
+```
+
+Jika x=0, faktor pertama bernilai $f_0$ dan faktor kedua bernilai 1. Jika x=1, faktor pertama bernilai 1 dan faktor kedua bernilai $f_1$. Hasilnya sama dengan fungsi f di kedua kasus.
+
+Jumlah dan hasil kali di sini berarti OR dan AND, bukan operasi aritmetika biasa.
+
+Ekspansi dapat diulang terhadap variabel lain hingga tersisa nilai 0 atau 1. Bentuk pertama menghasilkan jumlah hasil kali (SOP, *sum of products*); bentuk dual menghasilkan hasil kali jumlah (POS, *product of sums*).
+
+Dalam konvensi konduksi yang kita gunakan di sini, kedua bentuk logis dapat dianalisis sebagai organisasi jalur ideal. Jika memakai kode hambatan Shannon, lakukan penukaran arti kode dan operasi seperti pada pembahasan sebelumnya.
+
+##### Contoh sintesis dua bentuk
+
+Kita menginginkan fungsi yang memilih c ketika a=0, dan memilih b ketika a=1.
+
+```math
+f(0,b,c)=c,\qquad f(1,b,c)=b.
+```
+
+Gunakan ekspansi Shannon untuk variabel a:
+
+```math
+f(a,b,c)=(\neg a\land c)\lor(a\land b).
+```
+
+Gunakan bentuk dual:
+
+```math
+f(a,b,c)=(a\lor c)\land(\neg a\lor b).
+```
+
+Misalnya a=0, b=0, c=1. Bentuk pertama memberi 1 dari suku $\neg a\land c$. Bentuk dual memberi $(0\lor1)\land(1\lor0)=1$.
+
+Untuk a=1, b=0, c=1, kedua bentuk memberi 0.
+
+Bukti berdasarkan dua kemungkinan a sudah mencakup seluruh delapan kombinasi. Kita tidak boleh menyimpulkan bentuk mana yang terbaik secara fisik hanya karena keduanya identik secara logis.
+
+##### Kesetaraan dan batas model
+
+Shannon menganalisis bagaimana hubungan seri-paralel dapat ditulis dan dimanipulasi melalui aljabar logika. Makna matematis temuan ini sangat penting: suatu kebutuhan fungsi yang dinyatakan dalam simbol dapat menjadi dasar analisis dan sintesis mekanisme.
+
+Akan tetapi, model sederhana mengasumsikan kontak ideal mempunyai dua keadaan yang dapat dibedakan.
+
+Kontak nyata dapat mempunyai waktu perubahan, keadaan sementara, gangguan, aus, atau batas material.
+
+Maka kesetaraan tabel Boolean merupakan bagian dari bukti rekayasa, bukan seluruh bukti kemampuan fisik.
+
+#### PCO10.02 — Entropi gabungan, bersyarat dan informasi fisik
+
+##### Ukuran informasi berbeda dari banyaknya simbol
+
+Di bab awal kita mengenal informasi dari jumlah pilihan. Jika terdapat dua pesan yang sama mungkin, satu pilihan membawa satu bit informasi.
+
+Sekarang anggap peluang tidak selalu sama.
+
+Untuk peristiwa dengan peluang $p>0$, kuantitas kejutan didefinisikan:
+
+```math
+I(p)=-\log_2 p.
+```
+
+Jika suatu pilihan memiliki peluang $1/8$, kejutan pilihannya 3 bit. Jika peluangnya 1, kejutannya nol.
+
+Istilah kejutan bukan ukuran rasa kaget manusia. Ia adalah ukuran matematis yang bergantung pada peluang dalam model.
+
+Entropi Shannon adalah rata-rata kuantitas kejutan.
+
+```math
+H(X)=-\sum_i p_i\log_2 p_i.
+```
+
+Untuk peluang nol, kontribusinya didefinisikan nol sesuai limit $-p\log_2 p\to0$ ketika $p\to0$ melalui nilai positif.
+
+Istilah *entropy* berasal dari Yunani yang berkaitan dengan perubahan atau transformasi; diperkenalkan dalam termodinamika dan kemudian digunakan Shannon untuk besaran probabilistik. Hubungan kedua pengertian ini akan dibahas dengan asumsi fisik yang tepat, bukan dianggap identik secara otomatis.
+
+Satuan bit berasal dari singkatan *binary digit*. Shannon mengatribusikan istilah bit kepada John W. Tukey dalam Pendahuluan makalah 1948.
+
+##### Mengapa memilih bentuk entropi tersebut?
+
+Pada §6 makalah 1948 Shannon mengusulkan tiga sifat dasar yang perlu dipenuhi ukuran ketidakpastian rata-rata.
+
+1. Ukuran berubah kontinu ketika peluang berubah.
+2. Jika semua n hasil sama mungkin, ukuran bertambah ketika n bertambah.
+3. Jika pilihan dipecah menjadi dua tahap, jumlah ketidakpastian harus dapat diuraikan menjadi ketidakpastian pilihan kelompok, ditambah rata-rata ketidakpastian pilihan di dalam kelompok.
+
+Sifat pertama cocok dengan fungsi $-p\log_2p$ karena kontribusinya memiliki limit nol pada p menuju nol dari kanan. Untuk sifat kedua, distribusi seragam menghasilkan:
+
+```math
+H(1/n,\ldots,1/n)
+=-n\frac1n\log_2\frac1n
+=\log_2n.
+```
+
+Logaritma tersebut meningkat ketika n bertambah.
+
+Sifat ketiga akan terlihat melalui aturan rantai pada bagian berikutnya. Shannon membuktikan bahwa syarat-syarat yang dirumuskannya menentukan bentuk entropi hingga pilihan konstanta/satuan yang positif. Kita belum membuktikan teorema karakterisasi lengkap itu di sini; kita akan memeriksa mengapa fungsi entropi memenuhi sifat pengelompokan.
+
+##### Dua bit tidak selalu membawa dua bit ketidakpastian
+
+Misalkan X dan Y adalah bit adil yang saling bebas.
+
+Masing-masing mempunyai dua hasil sama mungkin. Pasangan keduanya mempunyai empat hasil sama mungkin.
+
+```math
+H(X)=1,\quad H(Y)=1,\quad H(X,Y)=2.
+```
+
+Sekarang misalkan X merupakan bit adil dan Y=X.
+
+Pasangan kemungkinan hanya $(0,0)$ dan $(1,1)$, masing-masing berpeluang setengah.
+
+```math
+H(X,Y)=1.
+```
+
+Walaupun pembawa menggunakan dua posisi bit, jumlah ketidakpastian pasangan hanya satu bit.
+
+Jadi kapasitas penyimpanan berdasarkan jumlah keadaan maksimum harus dibedakan dari entropi distribusi keadaan yang benar-benar diberikan.
+
+##### Entropi gabungan
+
+Kata gabungan berarti kita mempertimbangkan pasangan nilai sebagai satu hasil eksperimen.
+
+Misalkan peluang pasangan adalah $p(x,y)$. Maka:
+
+```math
+H(X,Y)
+=-\sum_x\sum_y p(x,y)\log_2 p(x,y).
+```
+
+Contoh baru. Peluang hasil pasangan:
+
+| X | Y | Peluang |
+|---:|---:|---:|
+| 0 | 0 | 1/2 |
+| 0 | 1 | 0 |
+| 1 | 0 | 1/4 |
+| 1 | 1 | 1/4 |
+
+Hitung entropi gabungan:
+
+```math
+\begin{aligned}
+H(X,Y)
+&=-\frac12\log_2\frac12
+-\frac14\log_2\frac14
+-\frac14\log_2\frac14\\
+&=\frac12+\frac12+\frac12\\
+&=\frac32.
+\end{aligned}
+```
+
+Peluang marginal X adalah $P(X=0)=P(X=1)=1/2$, sehingga $H(X)=1$.
+
+Peluang marginal berarti peluang satu variabel setelah menjumlahkan semua kemungkinan variabel lainnya.
+
+##### Entropi bersyarat
+
+Misalkan kita mengetahui X.
+
+Jika X=0, Y pasti 0, sehingga entropi Y dalam kondisi itu nol.
+
+Jika X=1, terdapat peluang setengah bagi Y=0 dan setengah bagi Y=1. Entropinya satu bit.
+
+Maka entropi rata-rata Y dengan X diketahui adalah:
+
+```math
+H(Y\mid X)
+=\frac12\cdot0+\frac12\cdot1=\frac12.
+```
+
+Secara umum:
+
+```math
+H(Y\mid X)=\sum_x p(x)H(Y\mid X=x).
+```
+
+Ini mengukur ketidakpastian yang tersisa tentang Y setelah mengetahui X.
+
+##### Aturan rantai
+
+Untuk pasangan dengan peluang positif, kita mempunyai:
+
+```math
+p(x,y)=p(x)p(y\mid x).
+```
+
+Mengambil logaritma:
+
+```math
+\log_2p(x,y)=\log_2p(x)+\log_2p(y\mid x).
+```
+
+Masukkan relasi tersebut ke definisi entropi gabungan. Kelompokkan bagian yang hanya bergantung pada x:
+
+```math
+\begin{aligned}
+H(X,Y)
+&=-\sum_{x,y}p(x,y)\log_2p(x)\\
+&\quad-\sum_{x,y}p(x,y)\log_2p(y\mid x)\\
+&=H(X)+H(Y\mid X).
+\end{aligned}
+```
+
+Relasi ini disebut aturan rantai.
+
+Pada contoh sebelumnya:
+
+```math
+H(X,Y)=1+\frac12=\frac32.
+```
+
+Kita memperoleh nilai yang sama dengan menghitung peluang gabungan langsung.
+
+##### Ilustrasi pengelompokan Shannon
+
+Anggap empat hasil A, B, C, D sama mungkin. Sebelum memilih hasil tertentu, kita terlebih dahulu mengidentifikasi kelompoknya: kelompok pertama memuat A, B, C, sedangkan kelompok kedua memuat D saja.
+
+Peluang kelompok pertama $3/4$, kelompok kedua $1/4$. Jika kelompok pertama diketahui, tersisa tiga pilihan sama mungkin. Jika kelompok kedua diketahui, tidak ada lagi ketidakpastian.
+
+Misalkan X adalah hasil lengkap dan G adalah kelompoknya. Karena G ditentukan oleh X, $H(G\mid X)=0$. Terapkan aturan rantai yang baru saja dibuktikan.
+
+```math
+\begin{aligned}
+H(X)&=H(X,G)\\
+&=H(G)+H(X\mid G)\\
+&=h_2(1/4)+\frac34\log_2 3+\frac14\cdot0.
+\end{aligned}
+```
+
+Di sini $h_2(p)$ adalah entropi dua kemungkinan berpangkal peluang p dan $1-p$.
+
+Hitung komponen pertama:
+
+```math
+h_2(1/4)
+=2-\frac34\log_2 3.
+```
+
+Maka jumlah keduanya adalah 2 bit, tepat sama dengan $\log_2 4$ sebelum pengelompokan.
+
+Ini memperlihatkan bahwa pemecahan pilihan menjadi dua tahap tidak mengubah ukuran total apabila peluang yang benar dipertahankan. Ketidakpastian bersyarat harus dirata-ratakan menurut peluang kelompok, bukan sekadar dijumlahkan tanpa bobot.
+
+##### Informasi bersama
+
+Informasi bersama atau *mutual information* mengukur berkurangnya ketidakpastian rata-rata satu variabel ketika variabel lain diketahui.
+
+```math
+I(X;Y)=H(X)-H(X\mid Y).
+```
+
+Dari aturan rantai:
+
+```math
+\begin{aligned}
+I(X;Y)
+&=H(X)+H(Y)-H(X,Y)\\
+&=H(Y)-H(Y\mid X).
+\end{aligned}
+```
+
+Rumus pertama memperlihatkan bahwa informasi bersama simetris: $I(X;Y)=I(Y;X)$.
+
+Apabila X dan Y saling bebas, maka $p(x,y)=p(x)p(y)$, sehingga $H(X,Y)=H(X)+H(Y)$ dan informasi bersama nol.
+
+Jika Y=X, maka setelah Y diketahui, X sudah pasti. Entropi bersyarat nol, dan $I(X;Y)=H(X)$.
+
+##### Mengapa informasi bukan sinonim makna?
+
+Pada perangkat nyata, bit dapat membawa pembacaan suhu atau identitas produk. Ia juga dapat menjadi data tanpa referen eksternal yang digunakan untuk menguji algoritma.
+
+Ukuran Shannon sendiri tidak mengukur kebenaran pernyataan atau kekayaan makna pesan.
+
+K17 Bab 14 membahas informasi Shannon, informasi natural yang terkait korelasi, informasi non-natural yang terkait representasi, serta pengertian lainnya.
+
+Sebagai contoh, sinyal alat ukur dapat berkorelasi dengan suatu besaran luar dan karena itu membantu kita memahami keadaan luar. Namun korelasi itu perlu diperiksa tersendiri. Entropi tinggi tidak membuktikan bahwa pembacaan tersebut benar.
+
+Sebaliknya komputasi deterministik dengan masukan yang selalu sama dapat dilakukan walaupun entropi distribusi masukan dalam eksperimen tersebut nol.
+
+##### Transformasi deterministik dan kehilangan informasi
+
+Misalkan $Y=f(X)$ dengan fungsi deterministik. Bila X diketahui, Y pasti. Maka $H(Y\mid X)=0$.
+
+Aturan rantai memberi:
+
+```math
+\begin{aligned}
+H(X,Y)&=H(X),\\
+H(X,Y)&=H(Y)+H(X\mid Y).
+\end{aligned}
+```
+
+Dengan menggabungkan:
+
+```math
+H(X)-H(Y)=H(X\mid Y)\ge0.
+```
+
+Jadi dalam model ini, transformasi deterministik tidak menaikkan entropi distribusi keluaran dibandingkan masukan.
+
+Jika f injektif pada dukungan distribusi X, mengetahui Y menentukan X, sehingga:
+
+```math
+H(X\mid Y)=0,\qquad H(Y)=H(X).
+```
+
+Jika dua masukan berpeluang positif bergabung menjadi satu hasil, ketidakpastian tentang masukan dapat tersisa.
+
+Perhatikan batas penting: fungsi yang tidak injektif pada seluruh domain tidak harus mengurangi entropi untuk setiap distribusi. Jika distribusi hanya memakai satu keadaan atau suatu subset yang masih injektif, entropi dapat tetap sama.
+
+Ini akan menjadi dasar memahami perbedaan antara perubahan logis dan kehilangan informasi fisik pada bagian berikutnya.
+
+#### PCO10.03 — Kanal bising, redundansi dan batas pengodean
+
+##### Sumber, pengirim, kanal dan penerima
+
+Kanal adalah jalur atau medium yang dipakai untuk mengirim sinyal. Model komunikasi Shannon membedakan sumber pesan, pengubah pesan menjadi sinyal, kanal, penerima yang merekonstruksi pesan, dan tujuan.
+
+Gangguan dapat masuk ketika sinyal dikirim.
+
+Dalam contoh matematika, kita dapat mendefinisikan X sebagai bit yang dikirim dan Y sebagai bit yang diterima.
+
+Kanal dinyatakan melalui peluang bersyarat $P(Y=y\mid X=x)$.
+
+Definisi ini tidak harus menjelaskan terlebih dahulu mekanisme gangguan dalam perangkat. Ia merupakan model statistik yang dapat digunakan selama asumsi dan parameternya didukung oleh keadaan yang diteliti.
+
+##### Kanal biner simetris
+
+Bayangkan suatu kanal yang membalik bit dengan peluang p, tanpa memihak nilai 0 atau 1. Kanal dengan model itu sering disebut *binary symmetric channel*.
+
+```math
+P(Y=1-X\mid X)=p,\qquad
+P(Y=X\mid X)=1-p.
+```
+
+Ambil X berdistribusi adil. Peluang Y juga adil.
+
+Untuk X=0, penerima menerima 0 dengan peluang $1-p$ dan menerima 1 dengan peluang p. Untuk X=1, kedua kemungkinan bertukar posisi.
+
+Entropi kesalahan biner:
+
+```math
+h_2(p)=-p\log_2p-(1-p)\log_2(1-p).
+```
+
+Karena X adil dan kanal simetris:
+
+```math
+H(Y\mid X)=h_2(p),
+\quad
+H(Y)=1.
+```
+
+Informasi bersama:
+
+```math
+I(X;Y)=1-h_2(p).
+```
+
+**Contoh.** Jika $p=1/4$:
+
+```math
+h_2(1/4)
+=-\frac14\log_2\frac14
+-\frac34\log_2\frac34
+\approx0.8113.
+```
+
+Maka $I(X;Y)\approx0.1887$ bit per penggunaan kanal.
+
+Angka ini bukan peluang bahwa satu bit tertentu diterima dengan benar. Peluang benar ialah 0.75. Informasi bersama mengukur jumlah ketidakpastian rata-rata yang berkurang.
+
+##### Dua keadaan ekstrem
+
+Jika $p=0$, keluaran selalu sama dengan masukan.
+
+```math
+I(X;Y)=1-h_2(0)=1.
+```
+
+Jika $p=1/2$, keluaran sama tak terduga bagi setiap masukan.
+
+```math
+I(X;Y)=1-h_2(1/2)=0.
+```
+
+Jika $p=1$, semua bit dibalik secara pasti. Ini bukan ketidakpastian acak. Penerima yang mengetahui aturan dapat membaliknya lagi, dan informasi bersama kembali 1.
+
+Kasus terakhir menunjukkan bahwa peluang bit berbeda dari nilai asal bukan selalu ukuran hilangnya informasi. Yang penting adalah hubungan statistik dan apakah kondisi tersebut diketahui.
+
+##### Redundansi
+
+Kata redundansi berhubungan dengan Latin *redundare*, melimpah. Dalam pengodean, redundansi berarti menggunakan tambahan simbol yang memungkinkan pemeriksaan atau pemulihan pesan.
+
+Anggap kita mengirim sebuah bit x sebanyak tiga kali.
+
+```math
+0\longmapsto000,\qquad 1\longmapsto111.
+```
+
+Penerima memakai nilai mayoritas.
+
+Jika hanya satu bit berubah, misalnya 111 menjadi 101, nilai mayoritas tetap 1.
+
+Jika dua bit berubah, 111 dapat menjadi 001, sehingga keputusan mayoritas salah.
+
+##### Peluang kesalahan kode pengulangan
+
+Asumsikan tiga pemindahan mengalami kesalahan secara saling independen, dengan peluang p yang sama. Asumsikan juga keputusan mayoritas dilakukan sempurna.
+
+Penerima salah jika sedikitnya dua bit dari tiga berubah.
+
+Ada tiga cara tepat dua bit berubah, masing-masing berpeluang $p^2(1-p)$.
+
+Semua tiga bit berubah dengan peluang $p^3$.
+
+Maka:
+
+```math
+\begin{aligned}
+q&=3p^2(1-p)+p^3\\
+&=3p^2-2p^3.
+\end{aligned}
+```
+
+Untuk $p=0.1$:
+
+```math
+q=3(0.1)^2-2(0.1)^3=0.028.
+```
+
+Pada model ini peluang kesalahan menurun dari 10% menjadi 2.8%.
+
+Tetapi satu bit informasi sekarang menggunakan tiga transmisi. Laju kode pengulangan adalah satu bit pesan per tiga penggunaan kanal.
+
+##### Apa yang terjadi jika gangguan berkorelasi?
+
+Bayangkan ketiga bit selalu terkena satu gangguan bersama. Dengan peluang p, ketiganya dibalik sekaligus, dan dengan peluang $1-p$, ketiganya tidak berubah.
+
+Setiap jalur secara individual masih mempunyai peluang kesalahan p.
+
+Namun penerima mayoritas salah ketika gangguan bersama terjadi, sehingga peluang kesalahan tetap p, bukan $3p^2-2p^3$.
+
+Kita tidak dapat mengalikan peluang seperti pada kasus independen.
+
+Inilah mengapa hasil reliabilitas harus menyebut asumsi korelasi serta cara sistem menangani gangguan bersama.
+
+##### Jika pemilih mayoritas juga bisa gagal
+
+Von Neumann pada 1956 mempelajari bagaimana sistem dapat mempunyai reliabilitas yang lebih baik meskipun bagian-bagiannya dapat gagal.
+
+Ambil lagi keputusan mayoritas dengan peluang kesalahan q. Sekarang anggap sebuah komponen terakhir membalik keputusan tersebut dengan peluang $\varepsilon$, independen dari peristiwa kesalahan mayoritas.
+
+Hasil akhir salah dalam dua kasus:
+
+- mayoritas benar, kemudian dibalik;
+- mayoritas salah, lalu tidak dibalik.
+
+Jadi:
+
+```math
+\begin{aligned}
+q_{\rm akhir}
+&=(1-q)\varepsilon+q(1-\varepsilon)\\
+&=\varepsilon+(1-2\varepsilon)q.
+\end{aligned}
+```
+
+Jika $q=0.028$ dan $\varepsilon=0.02$:
+
+```math
+q_{\rm akhir}
+=0.02+0.96(0.028)=0.04688.
+```
+
+Redundansi masih memperbaiki peluang kesalahan dibandingkan 0.1 pada contoh ini, tetapi tidak memberi hasil sebaik pemilih mayoritas sempurna.
+
+Jika komponen terakhir mempunyai peluang pembalikan tetap $\varepsilon$, dengan model ini dan $\varepsilon\le1/2$, q akhir tidak bisa lebih kecil daripada $\varepsilon$.
+
+Bukti sederhana: $q\ge0$ sehingga $(1-2\varepsilon)q\ge0$.
+
+Batas tersebut berlaku untuk model satu keluaran yang melewati komponen terakhir tersebut. Kami tidak memperlakukannya sebagai batas universal setiap arsitektur redundan.
+
+##### Kapasitas suatu kanal
+
+Kapasitas kanal berbeda dari laju kode tertentu.
+
+Untuk kanal diskret tanpa memori dengan aturan peluang bersyarat tetap, kapasitas adalah maksimum informasi bersama terhadap distribusi masukan:
+
+```math
+C=\max_{p_X}I(X;Y).
+```
+
+Pada kanal biner simetris, $H(Y\mid X)=h_2(p)$ untuk setiap distribusi masukan. Entropi bit keluaran maksimal 1. Maka:
+
+```math
+I(X;Y)\le1-h_2(p).
+```
+
+Masukan adil membuat keluaran adil, sehingga batas tersebut tercapai.
+
+Oleh karena itu:
+
+```math
+C=1-h_2(p)
+```
+
+dalam satuan bit per penggunaan kanal.
+
+Jika kanal digunakan 1000 kali per detik, kapasitas berdasarkan model itu dikalikan 1000 untuk mendapatkan satuan bit per detik, dengan asumsi penggunaan tetap memenuhi model kanal yang dinyatakan.
+
+##### Teorema pengodean dan batas yang tidak boleh disalahpahami
+
+Shannon menunjukkan bahwa redundansi dapat disusun dengan jauh lebih baik daripada sekadar mengulang setiap simbol berkali-kali.
+
+Dalam versi modern teorema pengodean kanal diskret tanpa memori, untuk laju di bawah kapasitas, terdapat keluarga kode dengan panjang blok yang bertambah sehingga peluang galat dapat dibuat semakin kecil menurut syarat teorema.
+
+Untuk laju di atas kapasitas, tidak ada keluarga kode dengan galat yang menuju nol dalam model tersebut.
+
+Pernyataan ini bersifat asimtotik. Kata asimtotik berarti perilaku terhadap limit, misalnya ketika panjang blok bertambah.
+
+Ia tidak menjanjikan bahwa sebuah kode pendek tertentu tanpa galat. Ia juga tidak menunjukkan bahwa setiap rancangan pemilih mayoritas mencapai kapasitas, atau bahwa pemulihan bebas memerlukan nol waktu.
+
+Pembuktian lengkap teorema pengodean tidak diajarkan di bab ini. Kita membedakan definisi kapasitas, bukti sederhana kapasitas kanal biner simetris, dan hasil teorema eksistensi yang syaratnya lebih jauh.
+
+##### Membedakan tiga ukuran
+
+Untuk kanal ini, kita perlu membedakan:
+
+- peluang simbol salah;
+- informasi bersama per penggunaan kanal;
+- laju informasi yang diberikan oleh kode tertentu.
+
+Ketiganya tidak memiliki satuan dan peran yang sama.
+
+Dalam desain nyata, pemrosesan tambahan juga menggunakan waktu, penyimpanan, dan sumber daya.
+
+Karena itu memilih redundansi selalu memerlukan tujuan, model gangguan, serta kendala yang dinyatakan jelas.
+
+#### Latihan bertahap
+
+##### A. Dua konvensi sakelar
+
+1. Dalam konvensi konduksi, berapa nilai kontak tertutup?
+2. Dalam konvensi hambatan Shannon, berapa nilai kontak tertutup?
+3. Jika $c_1=1,c_2=0$, hitung konduksi seri.
+4. Hitung konduksi paralel dari soal 3.
+5. Jika $h_1=0,h_2=1$, hitung hambatan seri.
+6. Hitung hambatan paralel dari soal 5.
+7. Gunakan De Morgan untuk memperoleh hambatan paralel dari konduksi paralel.
+8. Sederhanakan $(a\land b)\lor(a\land\neg b)$.
+9. Tuliskan kondisi Boolean yang benar ketika kedua sakelar seri tertutup dalam konvensi konduksi.
+10. Tuliskan keadaan yang membuat XOR bernilai 1.
+11. Mengapa konvensi angka tidak boleh dicampur dalam satu tabel?
+12. Apakah kesetaraan logis dua jaringan ideal membuktikan semua biaya fisiknya sama?
+
+##### B. Informasi dan entropi
+
+13. Hitung kejutan pilihan berpeluang $1/16$.
+14. Hitung kejutan pilihan berpeluang 1.
+15. Hitung entropi empat hasil sama mungkin.
+16. Untuk bit X dan Y adil dan saling bebas, hitung $H(X,Y)$.
+17. Jika X adil dan Y=X, hitung $H(X,Y)$.
+18. Dalam keadaan soal 17, hitung $H(Y\mid X)$.
+19. Hitung $I(X;Y)$ untuk soal 17.
+20. Hitung $I(X;Y)$ untuk soal 16.
+21. Jika distribusi gabungan memiliki empat peluang $1/2,1/4,1/4,0$, hitung entropi gabungan.
+22. Jika $H(X,Y)=2.5$ dan $H(X)=1$, hitung $H(Y\mid X)$.
+23. Jika $H(X)=2,H(Y)=3,H(X,Y)=4$, hitung informasi bersama.
+24. Apakah dua posisi bit pasti mempunyai entropi 2?
+25. Jika $Y=f(X)$ deterministik, hitung $H(Y\mid X)$.
+26. Jika fungsi f injektif pada keadaan dengan peluang positif, bagaimana hubungan $H(X)$ dengan $H(Y)$?
+27. Berikan contoh fungsi yang tidak injektif namun tidak mengurangi entropi untuk salah satu distribusi masukan.
+28. Mengapa besarnya entropi suatu string tidak otomatis membuktikan kebenaran pesan?
+
+##### C. Kanal bising dan redundansi
+
+29. Pada kanal biner simetris dengan masukan adil dan p=0, hitung I.
+30. Untuk p=1/2, hitung I.
+31. Untuk p=1, hitung I.
+32. Tentukan rumus informasi bersama kanal biner simetris masukan adil.
+33. Bila $p=1/4$, gunakan hasil contoh untuk menentukan informasi bersama.
+34. Beri kode pengulangan tiga untuk bit 0 dan bit 1.
+35. Jika kode 111 diterima sebagai 110, berapa keputusan mayoritas?
+36. Jika kode 000 diterima sebagai 011, berapa keputusan mayoritas dan apakah benar?
+37. Dengan tiga pembalikan independen, berapa jumlah pola tepat dua galat?
+38. Turunkan peluang salah mayoritas untuk tiga transmisi dari peluang tepat dua atau tiga galat.
+39. Hitung peluang salah mayoritas ketika p=0.2.
+40. Hitung peluang salah mayoritas ketika p=0.05.
+41. Jika seluruh tiga pembalikan selalu terjadi bersama dengan peluang 0.05, apakah hasil soal 40 masih berlaku?
+42. Jika peluang salah mayoritas $q=0.104$ dan pemilih akhir membalik independen dengan peluang 0.01, hitung peluang salah akhir.
+43. Berapa laju kode pengulangan tiga dalam bit pesan per penggunaan kanal?
+44. Jelaskan mengapa laju kode tertentu berbeda dari kapasitas kanal.
+45. Pada kanal biner simetris dengan p=0, berapa kapasitas?
+46. Jika kapasitas kanal adalah 0.6 bit per penggunaan dan dapat digunakan 500 kali per detik, hitung kapasitas per detik dalam model.
+47. Dapatkah teorema pengodean menjamin setiap kode pendek memberi galat nol?
+48. Apakah peluang simbol salah 0.1 berarti informasi bersama pasti 0.9 bit?
+49. Mengapa kita perlu menilai reliabilitas pemilih mayoritas itu sendiri?
+50. Sebutkan tiga asumsi dalam rumus $3p^2-2p^3$.
+
+#### Pembahasan latihan
+
+1. 1.
+2. 0.
+3. $1\land0=0$.
+4. $1\lor0=1$.
+5. $0\lor1=1$.
+6. $0\land1=0$.
+7. $H_{\rm paralel}=\neg(c_1\lor c_2)=(\neg c_1)\land(\neg c_2)=h_1\land h_2$.
+8. $a$.
+9. $c_1\land c_2=1$; keduanya bernilai 1.
+10. $(0,1)$ dan $(1,0)$.
+11. Nilai logis 1 bermakna kondisi fisik berlawanan dalam kedua konvensi; operasi seri dan paralel harus sesuai dengan pilihan makna kode.
+12. Tidak. Kesamaan logika tidak menyatakan kesamaan waktu respons, energi, ketahanan atau kondisi operasi.
+13. 4 bit.
+14. 0 bit.
+15. $-\sum_{i=1}^4(1/4)\log_2(1/4)=2$ bit.
+16. 2 bit.
+17. 1 bit.
+18. 0 bit.
+19. 1 bit.
+20. 0 bit.
+21. $1.5$ bit.
+22. $2.5-1=1.5$ bit.
+23. $2+3-4=1$ bit.
+24. Tidak. Distribusi dapat hanya memakai sebagian kombinasi atau memberi peluang yang tidak sama pada kombinasi.
+25. 0.
+26. Entropinya sama, karena mengetahui hasil menentukan masukan pada dukungan distribusi.
+27. Misalkan f selalu menghasilkan 0, dan X juga selalu 0; kedua entropi sama-sama 0.
+28. Entropi berkaitan dengan distribusi kemungkinan pemilihan pesan, bukan makna atau kebenaran isi pesan.
+29. 1 bit per penggunaan.
+30. 0.
+31. 1 bit per penggunaan, karena transformasi pembalikan pasti dapat diinvers.
+32. $1-h_2(p)$.
+33. Sekitar 0.1887 bit per penggunaan.
+34. 000 dan 111.
+35. 1.
+36. Mayoritas 1, sehingga salah.
+37. Tiga.
+38. $3p^2(1-p)+p^3=3p^2-2p^3$.
+39. $3(0.04)-2(0.008)=0.104$.
+40. $3(0.0025)-2(0.000125)=0.00725$.
+41. Tidak. Peluang gagal menjadi 0.05, sebab keputusan salah tepat ketika semuanya dibalik.
+42. $0.01+0.98(0.104)=0.11192$.
+43. $1/3$.
+44. Laju menyatakan jumlah informasi pesan per penggunaan kanal pada metode tertentu; kapasitas adalah maksimum yang ditentukan oleh model kanal.
+45. 1 bit per penggunaan.
+46. $0.6\cdot500=300$ bit per detik.
+47. Tidak. Teorema membahas eksistensi keluarga kode dan perilaku galat pada limit dengan syarat tertentu.
+48. Tidak. Informasi bersama bergantung pada model distribusi masukan dan kanal, bukan sekadar satu nilai peluang salah.
+49. Kesalahan pemilih dapat membalik keputusan yang awalnya benar dan menjadi batas tambahan reliabilitas sistem.
+50. Tiga percobaan mempunyai peluang galat sama, ketiganya saling independen, dan keputusan mayoritas dilakukan tanpa galat tambahan.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai 4 poin dengan alasan dan perhitungan lengkap. Target 32/40.
+
+1. Satu jaringan mempunyai dua jalur paralel. Jalur pertama memerlukan konduksi A dan B, jalur kedua memerlukan A dan negasi B. Sederhanakan total konduksi, kemudian tuliskan total hambatan dalam variabel $h_A=\neg A$.
+2. Buktikan hubungan seri dan paralel dalam kedua konvensi melalui hukum De Morgan.
+3. Pasangan $(X,Y)$ memiliki peluang $(0,0):1/4$, $(0,1):1/4$, $(1,0):1/2$, $(1,1):0$. Hitung $H(X,Y)$, $H(X)$, dan $H(Y\mid X)$.
+4. Untuk distribusi soal 3, tentukan $H(Y)$ dan informasi bersama dalam bentuk eksak dan pendekatan.
+5. Buktikan $H(Y)\le H(X)$ untuk transformasi deterministik $Y=f(X)$ dengan aturan rantai. Sebutkan satu kondisi kesamaan.
+6. Hitung kapasitas kanal biner simetris dengan p=1/8.
+7. Turunkan peluang galat keputusan mayoritas untuk tiga transmisi independen dengan p=0.15. Hitung hasilnya.
+8. Untuk soal 7, jika komponen pemilih akhir membalik secara independen dengan peluang 0.02, hitung peluang akhir salah.
+9. Tunjukkan contoh gangguan berkorelasi di mana ketiga jalur masing-masing mempunyai peluang kesalahan 0.15 tetapi mayoritas tidak mengurangi galat.
+10. Jelaskan perbedaan peluang galat, kapasitas, dan laju kode pengulangan. Mengapa teorema pengodean tidak memberi jaminan galat nol bagi blok pendek?
+
+#### Pembahasan evaluasi
+
+**1.** Total konduksi:
+
+```math
+C=(A\land B)\lor(A\land\neg B)
+=A\land(B\lor\neg B)=A.
+```
+
+Total hambatan $\neg C=\neg A=h_A$.
+
+**2.** Karena $h_i=\neg c_i$, pada seri:
+
+```math
+H_{\rm seri}=\neg(c_1\land c_2)=h_1\lor h_2.
+```
+
+Pada paralel:
+
+```math
+H_{\rm paralel}=\neg(c_1\lor c_2)=h_1\land h_2.
+```
+
+Jadi perubahan konvensi menukar operasi AND dan OR melalui negasi yang konsisten.
+
+**3.** Entropi gabungan:
+
+```math
+H(X,Y)=\frac12+\frac12+\frac12=\frac32.
+```
+
+Peluang X=0 dan X=1 sama-sama $1/2$, sehingga $H(X)=1$. Aturan rantai memberi $H(Y\mid X)=1/2$.
+
+**4.** Peluang Y=0 ialah $1/4+1/2=3/4$; Y=1 ialah $1/4$.
+
+```math
+H(Y)=-\frac34\log_2\frac34-\frac14\log_2\frac14
+\approx0.81128.
+```
+
+Informasi bersama:
+
+```math
+I(X;Y)=H(Y)-H(Y\mid X)
+=h_2(1/4)-\frac12\approx0.31128.
+```
+
+**5.** Karena Y ditentukan oleh X, $H(Y\mid X)=0$. Aturan rantai memberi:
+
+```math
+H(X)=H(X,Y)=H(Y)+H(X\mid Y).
+```
+
+Entropi bersyarat tak negatif, sehingga $H(Y)\le H(X)$. Jika f injektif pada dukungan peluang X, maka $H(X\mid Y)=0$ dan kesamaan terjadi.
+
+**6.** Untuk kanal biner simetris, keluaran bit mempunyai entropi maksimal 1 dan entropi bersyarat $h_2(p)$. Masukan adil membuat keluaran adil, sehingga:
+
+```math
+C=1-h_2(1/8)
+=1+\frac18\log_2\frac18+\frac78\log_2\frac78
+\approx0.45644.
+```
+
+**7.** Peluang salah membutuhkan tepat dua atau tiga pembalikan independen.
+
+```math
+q=3p^2(1-p)+p^3=3p^2-2p^3.
+```
+
+Untuk p=0.15:
+
+```math
+q=3(0.0225)-2(0.003375)=0.06075.
+```
+
+**8.** Karena komponen akhir membalik keputusan dengan peluang 0.02, ada peluang memperkenalkan kesalahan maupun membetulkan kesalahan secara kebetulan.
+
+```math
+q_{\rm akhir}
+=0.02+0.96(0.06075)
+=0.07832.
+```
+
+**9.** Misalkan satu peristiwa bersama terjadi dengan peluang 0.15 dan membalik semua tiga transmisi. Jika peristiwa tidak terjadi, ketiganya benar. Mayoritas salah tepat pada peristiwa bersama itu, jadi peluang salah tetap 0.15. Asumsi independen tidak dipenuhi, sehingga rumus soal 7 tidak berlaku.
+
+**10.** Peluang galat adalah peluang keluaran salah menurut kriteria tertentu. Kapasitas adalah batas maksimum informasi bersama per penggunaan kanal setelah distribusi masukan dipilih. Laju kode pengulangan tiga ialah 1/3 bit pesan per penggunaan kanal. Teorema pengodean memberi hasil asimtotik untuk keluarga kode dengan asumsi model yang tepat; kode pendek tertentu masih dapat mengalami galat.
+
+#### Rujukan dan batas cakupan
+
+- K9 Claude E. Shannon, *A Symbolic Analysis of Relay and Switching Circuits*, 1938, Transactions of the AIEE 57, 713–723. [Naskah reprint](https://www.cs.virginia.edu/~evans/greatworks/shannon38.pdf), terutama Bagian II (reprint hlm. 472–476; definisi/postulat, dualitas, De Morgan, dan ekspansi sekitar satu variabel/ekspansi berulang). Konvensi hambatan dan konduksi dibedakan secara eksplisit. Tesis MIT lengkap belum dapat dibaca; tidak ada klaim cakupan seluruh tesis.
+- K4 Claude E. Shannon, *A Mathematical Theory of Communication*, Bell System Technical Journal 27 (1948). [Reprint terkoreksi](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=1), Pendahuluan, Part I §6, Part II §§11–13 terutama hlm. 19–22 reprint, ditinjau untuk entropi, hubungan bersyarat, informasi bersama, kanal simetris dan batas pengodean. Pembuktian penuh teorema pengodean tidak diajarkan di sini.
+- K12 John von Neumann, *Probabilistic Logics and the Synthesis of Reliable Organisms from Unreliable Components*, 1956. [Salinan teks primer](https://personalpages.manchester.ac.uk/staff/nikolaos.kyparissas/uploads/VonNeumann1956.pdf#page=1), terutama §§VII–VIII reprint hlm. 10–13, untuk model organ gagal independen dan pemilih mayoritas. Rumus di bab ini diturunkan kembali secara elementer; tidak mengklaim pembuktian seluruh konstruksi jaringan reliabel von Neumann.
+- K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press 2015, PDF diberikan pengguna, hlm. 225–229 dan 235–239, tentang pembedaan informasi Shannon, makna semantik dan komputasi. K17 Ch14 mengakui kontribusi dasar Andrea Scarantino melalui artikel bersama Piccinini–Scarantino (2011), *Information Processing, Computation, and Cognition*, Journal of Biological Physics 37(1), 1–38; artikel itu tidak ditinjau penuh secara terpisah di sini.
+
+Semua tabel sakelar, distribusi biner, contoh kesalahan berkorelasi dan latihan dikonstruksi baru. Kesetaraan Boolean tidak dijadikan bukti kesetaraan fisik. Transformasi tidak injektif tidak selalu mengurangi entropi untuk semua distribusi. Definisi kapasitas dan teorema pengodean dibatasi pada model yang dinyatakan.
+
+### Bab 10.1 B — Penghapusan, reversibilitas dan reliabilitas fisik
+
+Pada bagian sebelumnya kita belajar bahwa dua keadaan masukan bisa digabungkan menjadi satu hasil. Kita juga melihat bahwa entropi keluaran suatu fungsi deterministik tidak lebih besar daripada entropi masukannya dalam model distribusi yang sama.
+
+Sekarang kita akan menghubungkan kehilangan informasi logis dengan pertanyaan fisik: kapan penghapusan informasi berhubungan dengan batas pelepasan kalor, bagaimana prosedur yang reversibel dapat menghindari penghapusan yang tidak perlu, dan bagaimana gangguan memengaruhi keandalan.
+
+#### PCO10.04 — Penghapusan logis dan batas energi Landauer
+
+##### Penghapusan adalah pemetaan banyak-ke-satu
+
+Pertimbangkan operasi RESET yang menetapkan nilai bit menjadi nol.
+
+```math
+R(0)=0,\qquad R(1)=0.
+```
+
+Jika hanya melihat hasil, kita tidak dapat mengetahui apakah masukan awalnya 0 atau 1.
+
+Dalam aljabar fungsi, pemetaan ini tidak injektif. Ia tidak mempunyai invers tunggal yang dapat merekonstruksi semua masukan dari keluarannya.
+
+Operasi seperti ini disebut **irreversibel secara logis** pada batas keadaan yang kita analisis.
+
+Istilah reversibel berasal dari Latin *revertere*, kembali. Operasi reversibel memungkinkan keadaan sebelumnya ditentukan dari keadaan sesudahnya, dengan memperhatikan seluruh variabel yang relevan.
+
+Sebaliknya operasi negasi memenuhi:
+
+```math
+N(0)=1,\qquad N(1)=0.
+```
+
+Menerapkan N dua kali mengembalikan bit semula. Operasi itu reversibel pada model dua keadaan.
+
+##### Perbatasan sistem penting
+
+Misalkan kita tidak hanya melihat bit keluaran, tetapi juga catatan tambahan.
+
+Alih-alih mengerjakan RESET langsung, kita menyimpan nilai lama x pada lokasi catatan yang awalnya kosong.
+
+Secara model keadaan, keluaran dapat berbentuk:
+
+```math
+(x,0)\longmapsto(0,x).
+```
+
+Kedua masukan sah yang mungkin menghasilkan keadaan akhir berbeda, yaitu $(0,0)$ dan $(0,1)$.
+
+Oleh sebab itu, operasi pada pasangan tidak harus membuang nilai x, meskipun lokasi pertama direset.
+
+Pemetaan tersebut dapat diperluas sebagai SWAP yang reversibel pada seluruh pasangan bit.
+
+Kita tidak boleh menyamakan kehilangan informasi dalam satu bagian penyimpan dengan kehilangan informasi dalam sistem keseluruhan.
+
+##### Entropi sebelum dan sesudah reset
+
+Jika bit awal X adil:
+
+```math
+P(X=0)=P(X=1)=\frac12,
+```
+
+maka entropi Shannon awal adalah satu bit.
+
+Jika Y=R(X) selalu nol, entropinya nol.
+
+```math
+H(X)=1,\qquad H(Y)=0.
+```
+
+Dalam model keadaan logis, satu bit ketidakpastian hilang.
+
+Tetapi jika X pada awalnya pasti nol, maka $H(X)=0$ dan $H(Y)=0$. Reset kali ini tidak mengurangi entropi logis distribusi itu.
+
+Jadi kita tidak boleh menghitung banyaknya bit yang secara fisik dibawa sebuah lokasi penyimpan lalu selalu menyatakannya sebagai entropi yang dihapus.
+
+##### Hubungan entropi fisik dengan bit
+
+Pada model termodinamika statistik sederhana, jika W keadaan mikroskopik memiliki peluang sama, entropi Boltzmann ditulis:
+
+```math
+S=k_{\rm B}\ln W,
+```
+
+dengan konstanta Boltzmann:
+
+```math
+k_{\rm B}=1.380649\times10^{-23}\ {\rm J/K}.
+```
+
+Huruf J berarti joule, satuan energi. K berarti kelvin, satuan temperatur absolut. Maka satuan k_B adalah joule per kelvin.
+
+Pertimbangkan model memori ideal dengan dua keadaan logis, masing-masing didukung oleh jumlah keadaan mikro yang sama besar.
+
+Anggap mula-mula kedua keadaan logis sama mungkin. Ketika memori direset ke satu keadaan logis tertentu, jumlah kelas logis yang mungkin berkurang dari dua menjadi satu.
+
+Jika kondisi internal lain dipertahankan sesuai model, perubahan kontribusi entropi logis dalam satuan termodinamika adalah:
+
+```math
+\Delta S_{\rm memori}=-k_{\rm B}\ln2.
+```
+
+Ini adalah kasus ideal yang dipakai untuk menjelaskan batas Landauer: reset satu bit adil pada memori simetris.
+
+Istilah entropi Shannon dan entropi termodinamika saling terkait dalam model ini melalui konversi satuan dan asumsi fisik. Tetapi keduanya bukan sekadar nama berbeda yang boleh selalu dipertukarkan.
+
+##### Batas Landauer
+
+Rolf Landauer pada 1961 menghubungkan penghapusan informasi logis dengan pertimbangan entropi fisik. Salah satu konsekuensi yang terkenal ialah batas kalor minimum untuk reset bit adil.
+
+Tetapkan asumsi:
+
+1. Dua keadaan awal logis memiliki distribusi adil dan struktur memori simetris dalam model.
+2. Reset harus berakhir pada satu keadaan standar.
+3. Memori berinteraksi dengan lingkungan termal bertemperatur absolut T.
+4. Protokol dan bagian lingkungan yang relevan diperhitungkan dalam neraca keseluruhan.
+
+Hukum kedua termodinamika mensyaratkan entropi total tidak berkurang.
+
+```math
+\Delta S_{\rm total}
+=\Delta S_{\rm memori}+\Delta S_{\rm lingkungan}\ge0.
+```
+
+Jika lingkungan panas ideal pada temperatur tetap T menerima kalor Q, perubahan entropinya adalah $Q/T$ dalam model reservoir besar.
+
+Maka:
+
+```math
+-k_{\rm B}\ln 2+\frac{Q}{T}\ge0.
+```
+
+Karena T positif:
+
+```math
+Q\ge k_{\rm B}T\ln2.
+```
+
+Ini merupakan batas bagi model proses reset yang disebutkan. Kita tidak menyatakan bahwa semua operasi gerbang logis mengonsumsi tepat jumlah tersebut.
+
+##### Contoh perhitungan
+
+Untuk $T=300$ K:
+
+```math
+Q_{\min}
+=(1.380649\times10^{-23})(300)\ln2.
+```
+
+Nilainya sekitar:
+
+```math
+Q_{\min}\approx2.87\times10^{-21}\ {\rm J}.
+```
+
+Jika secara ideal satu juta bit adil yang independen dihapus pada kondisi sama, tanpa memanfaatkan korelasi tambahan:
+
+```math
+Q_{\min,\rm total}
+=10^6\cdot2.87\times10^{-21}
+\approx2.87\times10^{-15}\ {\rm J}.
+```
+
+Batas ini amat kecil dibanding banyak konsumsi energi perangkat praktis.
+
+Tetapi ukuran kecil bukan alasan mengabaikan syarat teorema. Banyak proses nyata mempunyai tambahan disipasi, hambatan, gangguan, atau keterbatasan waktu. Energi aktual tidak dapat dihitung dari jumlah operasi logis saja.
+
+##### Jika bit tidak adil
+
+Dalam model memori simetris, kontribusi entropi logis distribusi umum sebanding dengan entropi biner:
+
+```math
+S_{\rm logis}=k_{\rm B}\ln 2\,h_2(p).
+```
+
+Jika distribusi awal diketahui dan protokol ideal memanfaatkannya tanpa mengabaikan biaya informasi lain, pengurangan entropi ketika reset dapat lebih kecil daripada kasus satu bit adil.
+
+Contohnya p=0 atau p=1 memberi entropi logis nol.
+
+Namun dari fakta ini kita tidak memperoleh izin menyatakan sembarang protokol reset tidak menghasilkan kalor. Proses yang dirancang untuk masukan sudah diketahui berbeda dari proses yang harus menampung masukan tak diketahui.
+
+Landauer pada bagian entropi dalam makalah aslinya menekankan pentingnya distribusi awal serta prosedur penyetelan yang dipilih.
+
+##### Side information dan penghitungan lengkap
+
+Istilah *side information* berarti informasi tambahan yang tersedia tentang keadaan yang sedang diproses.
+
+Jika X adalah bit adil dan rekaman Z menyimpan salinan X, kita mempunyai:
+
+```math
+H(X\mid Z)=0.
+```
+
+Secara logis, nilai lama dapat diketahui dari rekaman lain. Pengembalian salah satu lokasi ke nol dapat dilakukan dengan operasi pasangan reversibel dalam contoh tertentu.
+
+Akan tetapi, informasi yang tersisa dalam Z tidak hilang begitu saja. Jika kita ingin menghapus seluruh catatan itu tanpa mempertahankan informasi lain, neraca berubah.
+
+Jadi selalu tentukan sistem mana yang dihitung sebagai bagian operasi, informasi mana yang dipertahankan, dan keadaan apa yang akhirnya dihapus.
+
+#### PCO10.05 — Reversibilitas, informasi tambahan dan uncomputation
+
+##### Reversibel bukan berarti hasilnya selalu sama
+
+Kita kembali ke fungsi negasi:
+
+```math
+x\longmapsto\neg x.
+```
+
+Keadaan berubah. Tetapi ia dapat dikembalikan secara pasti.
+
+Negasi adalah involusi, yakni transformasi yang jika diterapkan dua kali menghasilkan keadaan semula.
+
+```math
+N(N(x))=x.
+```
+
+SWAP juga merupakan involusi:
+
+```math
+(a,b)\longmapsto(b,a).
+```
+
+Pemetaan reversibel pada himpunan keadaan berhingga merupakan permutasi jika domain dan kodomain adalah himpunan keadaan yang sama dan transformasi didefinisikan di semua keadaan.
+
+Permutasi adalah penyusunan ulang anggota tanpa penghilangan atau penggandaan anggota.
+
+##### Membuat hasil AND tanpa menghapus masukan
+
+Fungsi AND sendiri tidak injektif.
+
+```math
+0\land0=0,\quad
+0\land1=0,\quad
+1\land0=0.
+```
+
+Tiga pasangan menghasilkan 0.
+
+Tetapi kita dapat menambah satu bit target c dan mempertahankan kedua masukan.
+
+Definisikan:
+
+```math
+T(a,b,c)=(a,b,c\oplus(a\land b)).
+```
+
+Jika c awalnya nol, hasil target adalah $a\land b$.
+
+Untuk c=1, hasilnya negasi AND. Keduanya dapat dibalik dengan transformasi yang sama.
+
+```math
+\begin{aligned}
+c''&=(c\oplus ab)\oplus ab\\
+&=c.
+\end{aligned}
+```
+
+Karena a dan b tidak berubah, $T^2$ adalah identitas.
+
+Landauer pada 1961 membahas transformasi reversibel tiga bit yang memiliki pola ini. Operasi tersebut sering disebut gerbang Toffoli dalam terminologi komputasi reversibel yang berkembang kemudian.
+
+Kita tidak membangun perangkat fisik untuk melakukan gerbang ini. Kita hanya membuktikan reversibilitas fungsi abstraknya.
+
+##### Ancilla dan hasil sementara
+
+Ancilla berasal dari Latin *ancilla*, pembantu perempuan. Dalam komputasi reversibel, istilah ini biasa dipakai untuk lokasi penyimpanan tambahan yang membantu suatu perhitungan.
+
+Sebuah komputasi dapat memakai lokasi tambahan untuk menyimpan hasil antara yang diperlukan untuk membalik proses.
+
+Misalnya kita ingin menghitung:
+
+```math
+f(a,b,c)=(a\land b)\oplus c.
+```
+
+Sediakan dua bit tambahan t dan r, keduanya bermula dari nol.
+
+Langkah pertama: hitung hasil sementara t.
+
+```math
+t\leftarrow t\oplus(a\land b).
+```
+
+Langkah kedua: isi r dengan menyalin hasil yang diinginkan secara reversibel.
+
+```math
+r\leftarrow r\oplus t\oplus c.
+```
+
+Langkah ketiga: hilangkan hasil sementara dengan menerapkan lagi operasi pertama.
+
+```math
+t\leftarrow t\oplus(a\land b).
+```
+
+Karena t awalnya nol, setelah ketiga langkah hasilnya:
+
+```math
+(a,b,c,0,0)\longmapsto(a,b,c,0,f(a,b,c)).
+```
+
+Perhatikan bahwa a, b, dan c tidak dihapus. Nilai t kembali nol melalui transformasi reversibel. Hasil disimpan pada r.
+
+##### Contoh langkah demi langkah
+
+Pilih $(a,b,c)=(1,1,0)$.
+
+```math
+(1,1,0,0,0)\to(1,1,0,1,0).
+```
+
+Salin hasil:
+
+```math
+(1,1,0,1,0)\to(1,1,0,1,1).
+```
+
+Balik komputasi t:
+
+```math
+(1,1,0,1,1)\to(1,1,0,0,1).
+```
+
+Hasil akhir r=1, sesuai $1\land1$ yang di-XOR dengan 0.
+
+Nilai t kembali ke keadaan awal tanpa membuang r.
+
+##### Uncomputation
+
+Istilah *uncomputation* memakai awalan *un-* untuk membalik atau membatalkan proses komputasi yang sudah dilakukan.
+
+Bennett pada 1973 menunjukkan teknik komputasi reversibel dengan tahap menghitung sambil menyimpan sejarah yang diperlukan, menyalin hasil, kemudian membalik proses perhitungan awal.
+
+Ini cara menghilangkan data antara melalui operasi kebalikan, bukan sekadar menghapusnya.
+
+Dalam bentuk abstrak, anggap $U$ merupakan transformasi reversibel yang menghitung fungsi dan data antara:
+
+```math
+U(x,0)=(x,g(x)).
+```
+
+Tambahkan lokasi hasil r yang semula nol. Gunakan operasi penyalinan yang reversibel, misalnya XOR untuk bit, sehingga r menjadi hasil yang ditentukan dari $g(x)$.
+
+Lalu jalankan invers $U^{-1}$ pada lokasi-lokasi komputasi awal tanpa menyentuh r.
+
+Hasilnya memuat x yang dipertahankan, hasil akhir r, dan penyimpanan tambahan yang telah dikembalikan ke keadaan awal.
+
+Ini menunjukkan bahwa tidak semua data antara harus dibuang secara logis.
+
+##### Mengapa menyalin ke lokasi kosong penting?
+
+Operasi yang mengganti target y menjadi x, tanpa menyimpan y, tidak injektif pada seluruh pasangan $(x,y)$.
+
+Untuk x=1, baik $(1,0)$ maupun $(1,1)$ dapat menjadi $(1,1)$.
+
+Namun operasi XOR target:
+
+```math
+(x,y)\longmapsto(x,y\oplus x)
+```
+
+adalah reversibel.
+
+Jika y awalnya nol, hasilnya $(x,x)$, sehingga merupakan penyalinan bit untuk keadaan awal yang ditentukan.
+
+Jika y bukan nol, hasilnya belum tentu sama dengan x. Oleh karena itu syarat ancilla semula nol penting dalam penggunaan operasi ini sebagai penyalinan.
+
+##### Batas hasil Bennett
+
+Bennett memberikan konstruksi tiga pita mesin Turing yang meniru komputasi deterministik tertentu dan mempertahankan input serta hasil setelah membalik sejarah komputasi.
+
+Jika prosedur awal menghalt, mekanisme reversibel dapat menyelesaikan urutan tiga tahapnya dengan syarat pemformatan yang dijelaskan sumber.
+
+Jika prosedur semula tidak berhenti, konstruksi itu tidak tiba pada tahap penyalinan hasil akhir yang memerlukan berhentinya komputasi.
+
+Konstruksi dapat menggunakan ruang tambahan dan operasi ekstra. Tidak ada satu faktor pengali waktu universal bagi semua realisasi fisik.
+
+Bennett membahas perbandingan biaya dalam model simulasi; itu tidak boleh langsung diterjemahkan menjadi konsumsi energi atau durasi suatu perangkat nyata.
+
+##### Logis reversibel dan termodinamika reversibel
+
+Keduanya perlu dibedakan.
+
+Reversibilitas logis berarti pemetaan keadaan mempunyai invers pada domain yang dimaksud.
+
+Reversibilitas termodinamika memerlukan proses fisik ideal yang tidak menghasilkan entropi total bersih dalam batas serta kondisi yang ditentukan.
+
+Suatu operasi dapat reversibel secara logis tetapi tetap membuang energi melalui gesekan, arus bocor, disipasi atau perubahan terlalu cepat.
+
+Oleh karena itu, bukti bahwa sebuah gerbang merupakan permutasi tidak membuktikan bahwa gerbang fisik yang merealisasikannya memakai energi nol.
+
+Batas Landauer bukan alasan untuk menyamakan biaya logis minimal dengan seluruh biaya komputer nyata.
+
+#### PCO10.06 — Galat fisik, pemulihan dan pertukaran waktu–energi
+
+##### Dua wilayah stabil dan gangguan
+
+Dalam model Landauer, satu bit dapat direpresentasikan melalui dua keadaan stabil yang terpisah oleh hambatan energi.
+
+Bayangkan dua lembah potensial. Sebuah partikel yang berada di lembah kiri mewakili 0; lembah kanan mewakili 1.
+
+Kedalaman lembah serta penghalang membantu mempertahankan keadaan. Tetapi kondisi termal dapat mengganggu keadaan tersebut.
+
+Model ini memberi intuisi mengapa penyimpanan bit mempunyai persyaratan fisik. Kita tidak memerlukan rancangan perangkat aktual untuk memahami hubungan model logis dengan stabilitas.
+
+##### Kesalahan perubahan dan kesalahan penyimpanan
+
+Landauer, pada bagian 5–6, membahas waktu perubahan, relaksasi dan gangguan termal dalam model tertentu.
+
+Istilah relaksasi adalah proses menuju keadaan stabil melalui dinamika fisik.
+
+Pertimbangkan model peluruhan peluang belum selesai beralih:
+
+```math
+p_{\rm belum}(t)=e^{-t/\tau}.
+```
+
+Parameter $\tau>0$ adalah konstanta waktu relaksasi dalam model.
+
+Pada $t=\tau$:
+
+```math
+p_{\rm belum}=e^{-1}\approx0.368.
+```
+
+Pada $t=5\tau$:
+
+```math
+p_{\rm belum}=e^{-5}\approx0.00674.
+```
+
+Dalam model itu, memberikan waktu lebih lama menurunkan peluang peralihan belum selesai.
+
+Tetapi menunggu juga dapat membuka peluang kesalahan penyimpanan. Jadi tidak tepat menganggap bahwa waktu operasi yang lebih lama selalu memberi hasil fisik lebih baik pada semua perangkat.
+
+##### Hitung waktu menurut batas model
+
+Jika kita menghendaki model peralihan memberi $p_{\rm belum}(t)\le\delta$ dengan $0<\delta<1$, kita dapat menyelesaikan:
+
+```math
+e^{-t/\tau}\le\delta.
+```
+
+Ambil logaritma natural:
+
+```math
+-\frac{t}{\tau}\le\ln\delta.
+```
+
+Kalikan dengan $-\tau$, sehingga arah pertidaksamaan berbalik:
+
+```math
+t\ge-\tau\ln\delta=\tau\ln\frac1\delta.
+```
+
+Jika $\delta=0.01$, maka $t\ge \tau\ln100\approx4.605\tau$.
+
+Persamaan ini berlaku pada model eksponensial yang telah dinyatakan. Ia tidak menjadi rumus penjadwalan semua mekanisme elektronik.
+
+##### Model retensi dan batas gabungan
+
+Misalkan pada model lain peluang memori mengalami setidaknya satu peristiwa kehilangan dalam durasi t adalah:
+
+```math
+p_{\rm hilang}(t)=1-e^{-t/T_r}.
+```
+
+Parameter $T_r$ memberikan skala waktu retensi dalam model.
+
+Untuk waktu jauh lebih kecil daripada $T_r$, pendekatan pertama:
+
+```math
+p_{\rm hilang}(t)\approx\frac{t}{T_r}.
+```
+
+Kita dapat menjumlahkan batas peluang dua kejadian kegagalan melalui pertidaksamaan gabungan:
+
+```math
+P(A\cup B)\le P(A)+P(B).
+```
+
+Di sini A adalah peralihan belum selesai, dan B adalah kejadian kehilangan data.
+
+Pertidaksamaan ini tidak mengandaikan A dan B independen.
+
+Contoh: jika $P(A)\le0.002$ dan $P(B)\le0.001$, maka peluang sedikitnya satu kejadian paling besar 0.003.
+
+Ini batas terhadap kejadian yang didefinisikan. Ia belum tentu sama dengan peluang kesalahan hasil akhir jika suatu mekanisme pemulihan dapat mengoreksi kegagalan tersebut.
+
+##### Waktu, energi, dan retensi bukan satu ukuran
+
+Model fisik Landauer menunjukkan bagaimana perubahan energi pada dua keadaan stabil dapat memengaruhi laju peralihan dan peluang kesalahan termal.
+
+Batas kalor Landauer bagi reset logis bukan satu-satunya batas desain. Mekanisme aktual perlu beroperasi dalam waktu yang diperlukan, mempertahankan keadaan selama dibutuhkan, dan menyediakan peluang kesalahan yang sesuai.
+
+Sebuah proses yang terlalu lambat mungkin tidak memenuhi kebutuhan tugas. Sebuah perubahan terlalu cepat mungkin gagal mencapai keadaan yang diinginkan.
+
+Namun kalimat "lebih cepat selalu lebih boros" atau "lebih lambat selalu lebih aman" terlalu umum. Hubungan sebenarnya bergantung pada model mekanisme dan asumsi operasi.
+
+##### Reliabilitas suatu rangkaian
+
+Anggap perangkat harus melewati n tahap, masing-masing mempunyai peluang kegagalan p. Kita ingin menghitung peluang semua tahap berfungsi tanpa kegagalan dalam model independen.
+
+```math
+P(\text{semua tahap tanpa kegagalan})=(1-p)^n.
+```
+
+Peluang terjadi setidaknya satu kegagalan adalah:
+
+```math
+1-(1-p)^n.
+```
+
+Misalnya, untuk $p=0.01,n=4$:
+
+```math
+1-(0.99)^4\approx0.039404.
+```
+
+Namun kejadian "setidaknya satu tahap gagal" tidak selalu membuat hasil akhir salah.
+
+Kesalahan tahap mungkin tidak berpengaruh pada hasil tertentu, atau dapat dibetulkan di tahap sesudahnya.
+
+Jika tugas kita menilai hasil akhir, kita harus menguji dampak kegagalan pada spesifikasi hasil, bukan hanya menghitung jumlah komponen yang pernah gagal.
+
+##### Pemulihan dan status
+
+Pemulihan adalah proses yang membawa sistem kembali ke keadaan yang sesuai setelah gangguan tertentu terdeteksi.
+
+Misalkan sistem menyimpan keadaan data dan salinan yang dibuat ketika data benar.
+
+Jika data utama rusak sementara salinan tetap benar, mekanisme dapat menggunakan salinan untuk memulihkan keadaan. Namun harus ada dasar untuk menentukan salinan masih benar, dan bagaimana kesalahan bersama dicegah atau ditangani.
+
+Redundansi dapat memperbaiki keandalan, seperti pemilih mayoritas pada bagian sebelumnya.
+
+Biayanya bisa berupa tambahan penyimpanan, waktu, proses pembanding, atau energi. Tanpa model gangguan yang sesuai, penambahan salinan tidak otomatis menjamin reliabilitas lebih tinggi.
+
+##### Batas optimasi
+
+Dalam penilaian mekanisme, tetapkan terlebih dahulu hasil yang diinginkan dan kondisi operasi.
+
+Selanjutnya bedakan ukuran:
+
+- ketepatan fungsi logis;
+- peluang galat atau kegagalan fisik;
+- waktu pemrosesan;
+- biaya energi dan sumber daya;
+- kemampuan mendeteksi dan memulihkan kondisi yang salah.
+
+Kita akhirnya kembali pada prinsip yang dipelajari dalam teori mekanisme: satu angka yang bagus tidak membuktikan seluruh sifat perangkat.
+
+Batas Landauer membatasi proses tertentu dalam model termodinamika ideal. Model eksponensial membantu membahas waktu relaksasi atau retensi. Rumus peluang membantu menganalisis redundansi dengan asumsi yang ditentukan.
+
+Ketiganya menjawab pertanyaan berbeda. Kita tidak boleh mempertukarkan maknanya.
+
+#### Latihan bertahap
+
+##### A. Reset dan termodinamika
+
+1. Tuliskan keluaran RESET pada dua masukan 0 dan 1.
+2. Apakah RESET injektif pada himpunan dua bit?
+3. Apakah NOT memiliki invers?
+4. Jika X adil dan Y=RESET(X), hitung $H(X)$ dan $H(Y)$.
+5. Jika X pasti nol, hitung perubahan entropi logis ketika direset.
+6. Apa perbedaan satu lokasi bit dan entropi distribusi lokasi tersebut?
+7. Jika bit adil direset dalam model memori simetris, tuliskan perubahan kontribusi entropi logis fisik.
+8. Tuliskan satuan konstanta Boltzmann.
+9. Tuliskan batas Landauer dengan temperatur absolut T untuk reset bit adil simetris.
+10. Jika temperatur menjadi dua kali lipat, bagaimana batas dalam model tersebut berubah?
+11. Hitung pendekatan batas Landauer pada temperatur 600 K.
+12. Pada temperatur 300 K, hitung batas total untuk 1000 bit adil independen.
+13. Apakah batas Landauer menyatakan setiap gerbang logis membutuhkan kalor tertentu yang sama?
+14. Jika Y menyimpan salinan sempurna dari bit X yang adil, hitung $H(X\mid Y)$.
+15. Mengapa mempertahankan salinan berbeda dengan menghapus semua informasi?
+16. Apa yang harus diperiksa sebelum menghubungkan entropi Shannon dengan entropi termodinamika?
+
+##### B. Reversibilitas
+
+17. Sebutkan definisi permutasi pada himpunan keadaan berhingga.
+18. Buktikan NOT diterapkan dua kali memberi bit semula.
+19. Terapkan SWAP pada pasangan $(1,0)$.
+20. Terapkan SWAP sekali lagi pada hasil soal 19.
+21. Beri dua masukan berbeda dengan AND sama-sama menghasilkan 0.
+22. Untuk $T(a,b,c)=(a,b,c\oplus ab)$, hitung $T(1,1,0)$.
+23. Hitung $T(1,1,1)$.
+24. Hitung $T(0,1,1)$.
+25. Buktikan bahwa target c kembali ke nilai awal jika T diterapkan dua kali.
+26. Definisikan ancilla dalam konteks komputasi reversibel.
+27. Untuk $f(a,b,c)=ab\oplus c$, hitung $f(0,1,1)$.
+28. Jalankan tiga langkah ancilla t,r semula 0 seperti dalam bab, dengan $(a,b,c)=(0,1,1)$.
+29. Jalankan tiga langkah yang sama untuk $(a,b,c)=(1,1,1)$.
+30. Apa perbedaan penghapusan hasil sementara dan uncomputation?
+31. Jika lokasi target y awalnya 1 dan x=1, berapa hasil $y\oplus x$?
+32. Mengapa operasi XOR penyalinan memerlukan target awal nol agar target benar-benar berisi salinan x?
+33. Sebutkan tiga tahap utama teknik Bennett.
+34. Apakah komputasi reversibel menjamin proses fisik tidak menghasilkan entropi?
+
+##### C. Waktu dan peluang galat
+
+35. Untuk $p_{\rm belum}=e^{-t/\tau}$, hitung nilai ketika t=0.
+36. Hitung nilai ketika $t=2\tau$.
+37. Berapa batas waktu dalam satuan $\tau$ agar $p_{\rm belum}\le0.1$?
+38. Berapa batas waktu agar $p_{\rm belum}\le0.001$?
+39. Dalam model retensi $p_{\rm hilang}(t)=1-e^{-t/T_r}$, hitung peluang ketika $t=T_r$.
+40. Untuk $t/T_r=0.001$, beri pendekatan orde pertama peluang kehilangan.
+41. Jika $P(A)\le0.04$ dan $P(B)\le0.02$, berapa batas peluang sedikitnya satu kejadian?
+42. Apakah pertidaksamaan gabungan dalam soal 41 membutuhkan independensi?
+43. Untuk empat tahap independen, masing-masing peluang gagal 0.01, hitung peluang tanpa kegagalan.
+44. Hitung peluang setidaknya satu kegagalan dari soal 43.
+45. Untuk dua tahap independen masing-masing peluang gagal 0.1, berapa peluang sedikitnya satu kegagalan?
+46. Jika dua kegagalan selalu terjadi bersama dengan peluang 0.1, apakah jawaban soal 45 tetap berlaku?
+47. Mengapa peluang sedikitnya satu tahap gagal tidak selalu sama dengan peluang hasil akhir salah?
+48. Apakah menunggu lebih lama selalu menurunkan seluruh jenis risiko?
+49. Berikan satu contoh redundansi yang berisiko gagal akibat gangguan bersama.
+50. Sebutkan lima ukuran atau kriteria yang harus dipisahkan ketika menilai suatu mekanisme.
+
+#### Pembahasan latihan
+
+1. $R(0)=R(1)=0$.
+2. Tidak, dua masukan berbeda memiliki keluaran sama.
+3. Ya, NOT adalah invers bagi dirinya sendiri.
+4. 1 bit dan 0 bit.
+5. 0; distribusi awal maupun akhir mempunyai satu pilihan pasti.
+6. Lokasi bit mempunyai dua kemungkinan keadaan dalam model; entropi distribusi bergantung pada peluang aktual keadaan yang digunakan.
+7. $\Delta S_{\rm memori}=-k_{\rm B}\ln2$.
+8. Joule per kelvin.
+9. $Q\ge k_{\rm B}T\ln2$ dengan asumsi model yang dinyatakan.
+10. Menjadi dua kali lipat karena ketergantungan linear pada temperatur.
+11. Sekitar $5.74\times10^{-21}$ J.
+12. $1000\cdot2.87\times10^{-21}\approx2.87\times10^{-18}$ J dengan asumsi yang diberikan.
+13. Tidak. Batas berlaku pada proses reset atau penghapusan informasi dengan asumsi fisik tertentu, bukan setiap operasi secara universal.
+14. 0 bit.
+15. Salinan masih menyimpan informasi awal dan dapat dipakai untuk rekonstruksi. Penghapusan seluruh catatan merupakan operasi tambahan dengan neraca yang berbeda.
+16. Distribusi keadaan, kesetaraan keadaan fisik yang diasumsikan, temperatur, kondisi reservoir, protokol reset dan informasi tambahan yang dipertahankan harus dinyatakan.
+17. Pemetaan bijektif dari himpunan berhingga kepada dirinya sendiri.
+18. $N(N(0))=N(1)=0$ dan $N(N(1))=N(0)=1$.
+19. $(0,1)$.
+20. $(1,0)$.
+21. $(0,0)$ dan $(0,1)$.
+22. $(1,1,1)$.
+23. $(1,1,0)$.
+24. $(0,1,1)$.
+25. Target menjadi $(c\oplus ab)\oplus ab=c$, dan a,b dipertahankan.
+26. Penyimpan tambahan yang membantu proses komputasi dan dapat digunakan sebagai target, hasil sementara atau sejarah.
+27. $0\oplus1=1$.
+28. t mula-mula 0 dan tetap 0 karena ab=0; r berubah menjadi 1; langkah pembalikan t tetap 0. Hasil $(0,1,1,0,1)$.
+29. t menjadi 1; r menerima $1\oplus1=0$; t kembali 0. Hasil $(1,1,1,0,0)$.
+30. Penghapusan menggabungkan keadaan tanpa menyimpan pembedaan yang diperlukan, sedangkan uncomputation menjalankan invers proses dengan informasi yang memungkinkan rekonstruksi.
+31. 0.
+32. Karena hasil XOR adalah y lama XOR x; jika y lama tidak nol, hasilnya tidak selalu sama dengan x.
+33. Hitung sambil menyimpan informasi sejarah, salin hasil ke penyimpan terpisah, kemudian balik proses awal agar data tambahan kembali kosong.
+34. Tidak. Reversibilitas logis menjelaskan pemetaan; proses fisik dapat tetap mengalami disipasi.
+35. 1.
+36. $e^{-2}\approx0.13534$.
+37. $t\ge\tau\ln10\approx2.303\tau$.
+38. $t\ge\tau\ln1000\approx6.908\tau$.
+39. $1-e^{-1}\approx0.63212$.
+40. Sekitar 0.001.
+41. $0.04+0.02=0.06$.
+42. Tidak.
+43. $0.99^4=0.96059601$.
+44. $1-0.96059601=0.03940399$.
+45. $1-(0.9)^2=0.19$.
+46. Tidak. Peluang setidaknya satu kegagalan adalah 0.1 karena kedua kegagalan selalu terjadi bersamaan.
+47. Kesalahan tahap dapat dikoreksi atau kebetulan tidak memengaruhi hasil akhir.
+48. Tidak. Menunggu dapat mengurangi kemungkinan peralihan belum selesai, tetapi meningkatkan waktu yang tersedia bagi gangguan penyimpanan.
+49. Dua salinan informasi menerima satu gangguan yang sama sehingga keduanya rusak. Adanya dua salinan tidak menyediakan informasi benar untuk pemulihan dalam kasus itu.
+50. Ketepatan logis, peluang galat, waktu, energi dan sumber daya, serta kemampuan deteksi dan pemulihan.
+
+#### Evaluasi mandiri
+
+Nilai setiap soal 4 poin apabila kondisi, perhitungan dan alasan lengkap. Target 32 dari 40.
+
+1. Buktikan RESET pada satu bit tidak mempunyai invers tunggal. Jelaskan bagaimana menambah lokasi penyimpan yang semula nol dapat mengembalikan lokasi pertama ke nol tanpa kehilangan bit dari sistem keseluruhan.
+2. Untuk reset bit adil dalam model memori simetris dan reservoir ideal temperatur T, turunkan $Q\ge k_{\rm B}T\ln2$ memakai hukum kedua termodinamika.
+3. Hitung batas kalor pada temperatur 400 K untuk satu bit adil simetris. Berapa batas ideal untuk dua juta bit adil independen pada temperatur tersebut? Apakah angka itu pasti sama dengan energi perangkat secara keseluruhan?
+4. Misalkan X pasti 1 ketika suatu eksperimen dimulai. Hitung H(X), dan jelaskan mengapa pengurangan entropi logis reset X tidak harus satu bit. Sebutkan alasan proses fisik masih bisa memerlukan energi tambahan.
+5. Buktikan $T(a,b,c)=(a,b,c\oplus(a\land b))$ adalah reversibel pada semua delapan kombinasi tiga bit.
+6. Buat langkah komputasi reversibel untuk menghasilkan $a\land b$ pada target keluaran r, memakai ancilla t yang dikembalikan nol. Jalankan untuk a=1,b=1.
+7. Mengapa penyalinan ke target kosong dengan XOR dan pembalikan sejarah menurut teknik Bennett tidak otomatis membuktikan proses fisik tanpa disipasi? Jelaskan pula apa yang terjadi jika komputasi awal tidak berhenti.
+8. Pada model $p_{\rm belum}=e^{-t/\tau}$, tentukan batas t untuk peluang belum selesai tidak lebih dari $0.005$. Jika $\tau=2$ satuan waktu, hitung batas numeriknya.
+9. Tiga tahap masing-masing mengalami peluang gagal independen sebesar 0.02. Hitung peluang tanpa kegagalan dan peluang setidaknya satu gagal. Mengapa hasil kedua belum membuktikan peluang miskomputasi akhir?
+10. Suatu strategi pemulihan menggandakan penyimpanan dan membandingkan kedua salinan. Jelaskan mengapa model gangguan bersama, reliabilitas bagian pembanding, penggunaan waktu, serta energi perlu dianalisis sebelum menyatakan perangkat lebih andal. Kaitkan dengan perbedaan batas Landauer dan biaya aktual.
+
+#### Pembahasan evaluasi
+
+**1.** RESET memetakan 0 dan 1 menjadi 0. Karena dua masukan berbeda mempunyai hasil sama, tidak ada fungsi invers tunggal yang merekonstruksi keduanya hanya dari hasil 0. Tambahkan lokasi awal nol dan pakai SWAP.
+
+```math
+(x,0)\longmapsto(0,x).
+```
+
+Informasi x tetap tersimpan pada lokasi kedua; keseluruhan pasangan dapat dikembalikan melalui SWAP lagi.
+
+**2.** Dalam model yang disebutkan, perubahan kontribusi entropi memori ialah $-k_{\rm B}\ln2$. Reservoir menerima kalor Q pada temperatur T, sehingga $\Delta S_{\rm reservoir}=Q/T$.
+
+```math
+\Delta S_{\rm total}
+=-k_{\rm B}\ln2+\frac QT\ge0.
+```
+
+Karena T positif:
+
+```math
+Q\ge k_{\rm B}T\ln2.
+```
+
+Kesimpulan bergantung pada neraca memori dan reservoir yang ditentukan. Ini bukan biaya tetap semua operasi logis.
+
+**3.** Perhitungannya:
+
+```math
+Q_{\min}=(1.380649\times10^{-23})(400)\ln2
+\approx3.83\times10^{-21}\ {\rm J}.
+```
+
+Untuk dua juta bit adil independen:
+
+```math
+2\times10^6Q_{\min}\approx7.66\times10^{-15}\ {\rm J}.
+```
+
+Angka tersebut adalah batas untuk proses reset ideal yang disebutkan, bukan prediksi energi keseluruhan perangkat.
+
+**4.** Karena X pasti 1, $H(X)=-1\log_2 1=0$. Sesudah reset X pasti 0, entropinya juga nol. Jadi penurunan entropi logis pada model distribusi ini nol. Proses fisik tetap dapat menghabiskan energi untuk mengubah keadaan, mengatasi gangguan, mengendalikan waktu atau mengoperasikan bagian tambahan.
+
+**5.** Setelah T sekali, a,b tetap dan target menjadi $c'=c\oplus ab$. Terapkan T lagi.
+
+```math
+c''=c'\oplus ab=(c\oplus ab)\oplus ab=c.
+```
+
+Maka $T(T(a,b,c))=(a,b,c)$ untuk setiap kombinasi. T merupakan invers dirinya sendiri, sehingga reversibel pada seluruh himpunan delapan keadaan.
+
+**6.** Definisikan t,r awal nol. Hitung t melalui XOR dengan ab. Salin t ke r melalui XOR target. Lalu gunakan XOR dengan ab lagi untuk membalik t.
+
+```math
+\begin{aligned}
+(1,1,0,0)&\to(1,1,1,0)\\
+&\to(1,1,1,1)\\
+&\to(1,1,0,1).
+\end{aligned}
+```
+
+Urutan komponen adalah $(a,b,t,r)$. Hasil r=1; t kembali ke nilai awal 0; input dipertahankan.
+
+**7.** Reversibilitas logis membuktikan bahwa invers keadaan tersedia. Perangkat fisik masih dapat mengeluarkan kalor karena disipasi atau operasi berhingga. Teknik Bennett memerlukan komputasi awal selesai sebelum menyalin hasil akhir dan membalik sejarah. Jika prosedur semula tidak berhenti, tahap penyalinan hasil akhir tersebut tidak tercapai dalam konstruksi yang dimaksud.
+
+**8.** Turunkan batas:
+
+```math
+e^{-t/\tau}\le0.005
+\quad\Longrightarrow\quad
+t\ge\tau\ln200.
+```
+
+Karena $\ln200\approx5.29832$, untuk $\tau=2$:
+
+```math
+t\ge10.59664.
+```
+
+Syarat ini berlaku dalam model peluang eksponensial yang diberikan.
+
+**9.** Dengan asumsi independen:
+
+```math
+P(\text{tanpa kegagalan})=(0.98)^3=0.941192,
+```
+
+sehingga:
+
+```math
+P(\text{ada kegagalan})=1-0.941192=0.058808.
+```
+
+Angka kedua merupakan peluang mengalami sedikitnya satu kegagalan tahap, bukan langsung peluang hasil akhir salah. Pemulihan, masking atau ketergantungan hasil pada tahap tersebut perlu diperiksa.
+
+**10.** Jika gangguan yang sama merusak kedua salinan, pembanding mungkin melihat nilai sama yang sama-sama salah. Jika pembanding sendiri gagal, ia dapat memilih atau melaporkan keadaan yang salah. Dua salinan juga membutuhkan sumber daya tambahan, dan perbandingan serta pemulihan memerlukan waktu. Batas Landauer hanya membahas penghapusan informasi pada protokol yang tepat, bukan seluruh biaya fisik sistem redundansi. Reliability sistem harus dinilai dengan model kegagalan, fungsi, dan biaya yang sesuai.
+
+#### Rujukan dan batas cakupan
+
+- K10 Rolf Landauer, *Irreversibility and Heat Generation in the Computing Process*, IBM Journal of Research and Development 5(3), 183–191, 1961. [Reprint tahun 2000](https://sites.pitt.edu/~jdnorton/lectures/Rotman_Summer_School_2013/thermo_computing_docs/Landauer_1961.pdf#page=1), hlm. 261–269, §§1,3–6 ditinjau. Bagian tentang reset, invers logis, distribusi awal dan entropi digunakan dengan syarat memori simetris dan reservoir ideal. Model relaksasi/retensi merupakan pembacaan pedagogis dari pembahasan §§5–6; generalisasi ke semua perangkat dihindari.
+- K11 Charles H. Bennett, *Logical Reversibility of Computation*, IBM Journal of Research and Development 17(6), 525–532, 1973, DOI [10.1147/RD.176.0525](https://doi.org/10.1147/RD.176.0525). [Naskah asli](https://www.dna.caltech.edu/courses/cs191/paperscs191/bennett1973.pdf#page=1), terutama hlm. 525–528 dibaca untuk teknik simpan sejarah, salin hasil, dan balik komputasi. Konstruksi formal tiga pita dan perbandingan rinci biaya tidak dibuktikan ulang.
+- K12 John von Neumann, *Probabilistic Logics and the Synthesis of Reliable Organisms from Unreliable Components*, 1956. [Salinan primer](https://personalpages.manchester.ac.uk/staff/nikolaos.kyparissas/uploads/VonNeumann1956.pdf#page=1), §§VII–VIII, reprint hlm. 10–13, untuk asumsi galat independen dan batas komponen keluaran. Lihat pula Bab 10.1 A.
+- K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press 2015, PDF unggahan pengguna, Ch14 hlm. 237–239, tentang keberbedaan komputasi dan pengolahan informasi Shannon serta transformasi deterministik. Dalam bab ini ditambahkan syarat dukungan distribusi untuk kesamaan entropi.
+
+Semua contoh gerbang abstrak, data sementara, kondisi reset, peluang galat dan latihan merupakan konstruksi pedagogis baru. Tidak ada perancangan perangkat elektrik atau klaim nol energi pada perangkat nyata. Kemungkinan komputasi reversibel menurut Bennett dipisahkan dari kekhawatiran historis Landauer tentang penumpukan sejarah komputasi. Neraca entropi seluruh sistem, bukan hanya satu lokasi penyimpan, diperlukan untuk menilai penghapusan.
+
+### Bab 10.2 A — Informasi, makna dan komputasi
+
+Jika sebuah sensor memberikan angka, apa yang angka itu katakan tentang lingkungannya? Jika angka yang sama ditulis ke sebuah program, apakah ia mempunyai peran sama? Jika angka dipilih acak, apakah ia masih membawa informasi?
+
+Untuk menjawabnya, kita perlu memisahkan makna dari ketidakpastian dan dari fungsi kendaraan. Ketiganya dapat berkaitan, tetapi tidak otomatis identik.
+
+Bab ini membangun pembedaan itu secara bertahap. Pada bagian akhir, kita membahas enam tesis Piccinini, yang menjelaskan mengapa hubungan antara komputasi digital dan pengolahan informasi berbeda dari hubungan antara komputasi generik dan pengolahan informasi.
+
+**Prasyarat.** Bab 2 tentang representasi dan peluang, Bab 9 tentang kendaraan medium-independen dan posisi mekanistik, serta Bab 10 sebelumnya tentang entropi, informasi timbal balik, dan saluran.
+
+**Sumber utama.** K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account* (2015), Oxford University Press, Bab 14 hlm. 229–243 (PDF 240–254), dibaca langsung beserta transisi halaman dan bagian kesimpulan. Pembahasan teori serta posisi Grice, Dretske, Fresco dan Wolf mengikuti uraian K17 di bagian tersebut; tidak ada klaim bahwa tulisan-tulisan asli para penulis lain telah diperiksa dalam pelajaran ini. Semua contoh, bukti dan latihan dibuat baru.
+
+#### PCO10.07 — Informasi natural, konvensional dan representasi
+
+##### Tiga pertanyaan mengenai satu sinyal
+
+Semantik berasal dari Yunani *sēmantikos*, berkaitan dengan tanda atau makna. Kita memakai istilah semantik untuk hubungan kendaraan dengan apa yang ditandainya.
+
+Informasi Shannon berkaitan dengan ketidakpastian pemilihan sinyal dan hubungan statistiknya. Informasi natural atau alamiah berkaitan dengan hubungan yang dapat diandalkan antara suatu sinyal dan keadaan sumbernya. Informasi nonnatural mencakup representasi yang maknanya tidak harus cocok dengan kejadian aktual.
+
+Pertimbangkan pesan hipotetis pada layar: LEMARI KOSONG.
+
+Ada tiga pertanyaan:
+
+1. Seberapa tidak terduga munculnya pesan tersebut dibanding kemungkinan pesan lain?
+2. Apakah pesan ini berkorelasi andal dengan isi lemari yang sebenarnya?
+3. Apa yang dimaksud pesan tersebut menurut sistem representasi yang berlaku?
+
+Ketidakpastian statistik dapat dihitung jika kita mempunyai distribusi peluang. Hubungan natural membutuhkan bukti tentang keadaan sumber dan pembentukan sinyal. Makna representasi memerlukan penjelasan mengenai kode, konteks, fungsi atau dasar hubungan lain.
+
+##### Informasi Shannon tidak mengukur kebenaran pesan
+
+Misalkan sistem hanya dapat menampilkan pesan P atau Q. Peluang masing-masing adalah:
+
+```math
+P(P)=\frac78,\qquad P(Q)=\frac18.
+```
+
+Informasi diri dari kejadian Q:
+
+```math
+I(Q)=-\log_2\frac18=3\text{ bit}.
+```
+
+Informasi diri P:
+
+```math
+I(P)=-\log_2\frac78=\log_2\frac87
+\approx0.193\text{ bit}.
+```
+
+Jika pesan Q menyatakan suatu kebohongan, angka 3 bit itu tidak membuktikan kebohongan tersebut benar. Ia mengatakan bahwa Q relatif jarang dipilih dalam model peluang yang diberikan.
+
+Demikian pula, suatu sinyal tanpa makna konvensional dapat mempunyai nilai informasi diri tinggi. Rumus tersebut tidak bertanya apakah manusia memahami maknanya.
+
+Entropi rata-rata distribusi ini:
+
+```math
+H(X)=\frac78\log_2\frac87+\frac18\cdot3.
+```
+
+```math
+H(X)\approx0.544\text{ bit}.
+```
+
+Perhatikan bahwa informasi diri satu hasil dan entropi rata-rata proses bukan nilai yang sama.
+
+**Epistemologi.** Perhitungan ini adalah hasil matematis yang mengikuti distribusi asumsi. Menyatakan bahwa angka itu mengukur suatu perangkat nyata memerlukan data atau dasar empiris untuk distribusinya.
+
+##### Pembedaan Grice
+
+Dalam uraian Piccinini, filsuf H. P. Grice membedakan dua penggunaan makna: natural dan nonnatural.
+
+Makna natural pada pengertian Grice yang dibahas mempunyai hubungan dengan keadaan yang ditandai. Makna nonnatural memungkinkan sebuah tanda mempunyai arti tertentu walaupun keadaan aktual tidak sesuai.
+
+Misalkan penanda mekanis rusak ketika tutup kotak terbuka, tetapi pada saat sehat posisinya berubah ketika tutup ditutup. Penanda dapat berkorelasi dengan keadaan tutup.
+
+Sekarang buat peraturan bahwa tanda T pada layar berarti tutup tertutup. Jika layar menampilkan T ketika tutup terbuka, representasi itu salah. Namun, T masih mempunyai arti yang sama menurut peraturan.
+
+Piccinini memperluas pembedaan ini. Ia tidak mensyaratkan korelasi natural selalu sempurna. Ia ingin mengakomodasi hubungan yang reliabel tetapi probabilistik, yang memungkinkan sinyal informatif tanpa memastikan kejadian yang ditandainya benar-benar terjadi.
+
+Ini adalah perbedaan filosofis penting. Jangan menganggap pendekatan Piccinini sama persis dengan Grice.
+
+##### Informasi natural melalui korelasi
+
+Korelasi berkaitan dengan kata Latin *correlatio*, hubungan bersama. Korelasi statistik adalah hubungan antara variabel dalam distribusi, tetapi hubungan statistik sesaat saja belum membuktikan bahwa sinyal dapat dipercaya pada keadaan baru.
+
+Ambil sensor kelembapan hipotetis. Definisikan $W$ sebagai keadaan ruang lembap dan $S$ sebagai lampu sensor menyala.
+
+Misalkan keadaan lembap memiliki peluang awal $1/5$. Ketika lembap, sensor menyala dengan peluang $9/10$. Ketika tidak lembap, sensor menyala dengan peluang $1/10$.
+
+```math
+P(W)=\frac15,\qquad P(S\mid W)=\frac9{10},
+\qquad P(S\mid\neg W)=\frac1{10}.
+```
+
+Kita ingin mengetahui seberapa banyak pengamatan lampu mengubah inferensi tentang ruang.
+
+**Langkah 1.** Hitung peluang ruang lembap dan lampu menyala.
+
+```math
+P(W\cap S)=\frac15\cdot\frac9{10}
+=\frac9{50}.
+```
+
+**Langkah 2.** Hitung peluang ruang tidak lembap dan lampu menyala.
+
+```math
+P(\neg W\cap S)=\frac45\cdot\frac1{10}
+=\frac4{50}.
+```
+
+**Langkah 3.** Gabungkan kedua cara lampu menyala.
+
+```math
+P(S)=\frac9{50}+\frac4{50}=\frac{13}{50}.
+```
+
+**Langkah 4.** Gunakan rumus Bayes.
+
+```math
+P(W\mid S)=\frac{P(W\cap S)}{P(S)}=\frac9{13}.
+```
+
+Lampu yang menyala mengangkat peluang lembap dari $1/5$ menjadi $9/13$, sekitar 69.2 persen.
+
+Peluang lembap jika lampu tidak menyala juga dapat dihitung:
+
+```math
+P(W\cap\neg S)=\frac15\cdot\frac1{10}
+=\frac1{50}.
+```
+
+```math
+P(\neg S)=\frac{37}{50}.
+```
+
+```math
+P(W\mid\neg S)=\frac1{37}.
+```
+
+Kita dapat membandingkan dua kondisi sinyal:
+
+```math
+P(W\mid S)-P(W\mid\neg S)
+=\frac9{13}-\frac1{37}
+=\frac{320}{481}.
+```
+
+Selisih ini menggambarkan seberapa berbeda peluang lembap dengan dan tanpa lampu menyala dalam model ini. Jika memakai peluang awal sebagai pembanding, selisihnya berbeda:
+
+```math
+P(W\mid S)-P(W)=\frac9{13}-\frac15
+=\frac{32}{65}.
+```
+
+Kedua ukuran menjawab pertanyaan berbeda. Yang pertama membandingkan hadir dan tidak hadirnya sinyal. Yang kedua membandingkan pengamatan sinyal dengan ketidakpastian sebelum observasi.
+
+Piccinini memakai gagasan perubahan peluang sebagai dasar kekuatan informasi natural yang bersifat probabilistik. Jangan menyamakan salah satu selisih di atas dengan jumlah bit Shannon.
+
+##### Informasi yang tidak memastikan keadaan aktual
+
+Meskipun lampu menyala, ada kemungkinan ruang tidak lembap:
+
+```math
+P(\neg W\mid S)=1-\frac9{13}=\frac4{13}.
+```
+
+Jadi hubungan sensor adalah informatif tetapi tidak sempurna.
+
+Dalam pendekatan Piccinini, sinyal dapat membawa informasi natural probabilistik yang valid: keadaan lembap lebih mungkin jika sinyal muncul. Ini tidak bermakna bahwa sinyal menjamin ruang sekarang lembap.
+
+Perhatikan dua proposisi:
+
+- Jika sensor menyala, peluang lembap menjadi lebih tinggi.
+- Jika sensor menyala, ruang pasti lembap.
+
+Proposisi pertama dapat benar dalam model sementara proposisi kedua salah. Kesalahan inferensi terjadi ketika kita mengubah klaim probabilistik menjadi klaim kepastian.
+
+Dalam literatur yang dibahas K17, Dretske berfokus pada hubungan informasi natural yang sempurna dalam arti yang lebih ketat, sedangkan Piccinini ingin mempertahankan nilai penjelasan hubungan yang tidak sempurna. Perbedaan ini bukan lisensi untuk mengatakan bahwa setiap korelasi yang kebetulan diamati sudah merupakan hubungan natural.
+
+Untuk mengaitkan korelasi dengan mekanisme, kita membutuhkan bukti bahwa hubungan tersebut dapat diterapkan pada kondisi yang relevan, bukan hanya pada sekumpulan data lama.
+
+##### Representasi yang dapat salah
+
+Representasi berasal dari Latin *repraesentare*, menghadirkan kembali atau membuat hadir. Representasi deskriptif adalah kendaraan yang dianggap mengatakan sesuatu tentang suatu keadaan, sehingga keberhasilan dan kegagalannya dapat dibedakan.
+
+Konvensi berasal dari Latin *convenire*, bertemu atau menyetujui. Konvensi penandaan menetapkan bagaimana suatu tanda digunakan.
+
+Tetapkan konvensi hipotetis:
+
+| Tanda | Makna |
+| --- | --- |
+| A | Ruang lembap |
+| B | Ruang tidak lembap |
+
+Tanda A bisa muncul pada ruang yang tidak lembap. Hal itu membuat representasinya salah, tetapi tidak membuat konvensi lenyap.
+
+Dalam pengertian Piccinini, informasi nonnatural dapat salah. Penulis lain memilih membatasi istilah informasi pada yang benar dan menggunakan istilah representasi atau misinformasi untuk isi yang salah. Kita perlu menyebut definisi yang dipakai agar tidak berdebat hanya karena kata yang sama digunakan berbeda.
+
+Tidak setiap hubungan representasional harus lahir dari kesepakatan eksplisit. K17 juga membahas kemungkinan pembentukan makna melalui pembelajaran atau evolusi. Pembahasan ini tidak menetapkan satu teori lengkap tentang asal representasi; itu merupakan pertanyaan tersendiri.
+
+##### Sinyal yang sama dapat memenuhi beberapa hubungan
+
+Dalam model sensor sebelumnya, misalkan lampu menyala juga dimaknai sebagai tanda A menurut peraturan.
+
+Jika lampu menyala:
+
+- Kejadian lampu dapat mempunyai informasi diri Shannon apabila kita mengetahui peluangnya.
+- Lampu membawa informasi natural probabilistik bila hubungan dengan kelembapan memang reliabel pada kondisi relevan.
+- Lampu dianggap representasi lembap bila konvensi menetapkan makna tersebut.
+
+Ketiga hubungan dapat berlaku sekaligus. Tetapi nilainya tidak identik.
+
+Jika seseorang secara manual menyalakan lampu terlepas dari kelembapan, tanda A dapat tetap bermakna lembap. Korelasi natural terhadap kelembapan mungkin hilang.
+
+Jika alat memilih A dan B dengan undian adil, entropi pemilihan satu tanda adalah satu bit. Tetapi apabila undian independen terhadap kelembapan, informasi timbal balik dengan kelembapan nol.
+
+##### Dari informasi timbal balik ke hubungan natural: batas inferensi
+
+Informasi timbal balik $I(X;Y)$ mengukur ketergantungan statistik antara dua variabel acak. Dalam kasus berhingga:
+
+```math
+I(X;Y)=H(X)-H(X\mid Y).
+```
+
+Jika $X$ dan $Y$ independen, mengetahui $Y$ tidak mengubah distribusi $X$. Maka:
+
+```math
+H(X\mid Y)=H(X),\qquad I(X;Y)=0.
+```
+
+Jika terdapat ketergantungan, informasi timbal balik positif dalam model peluang yang tepat. Ini menunjukkan ada relasi statistik, bukan dengan sendirinya menunjukkan arah sebab.
+
+Misalkan suatu pilihan acak $U$ menghasilkan dua tampilan:
+
+```math
+X=U,\qquad Y=U.
+```
+
+Untuk $U$ bit adil, $X$ dan $Y$ sama persis. Karena $X$ dapat diketahui dari $Y$:
+
+```math
+H(X\mid Y)=0,\qquad I(X;Y)=1\text{ bit}.
+```
+
+Namun tidak perlu ada mekanisme yang mengirim X menuju Y; keduanya bisa berasal dari penyebab bersama U.
+
+Pada hlm. 234–235, Piccinini mengaitkan informasi timbal balik dalam sistem komunikasi dengan informasi natural tentang sumber. Pembacaan yang hati-hati membedakan ketergantungan statistik yang diperoleh dari model dengan bukti reliabilitas dan hubungan fisik dalam sistem yang diteliti. Informasi timbal balik positif saja tidak membuktikan hubungan kausal, stabilitas pada konteks baru, atau makna tentang sumber eksternal tertentu.
+
+##### Pengetahuan berbeda dari data
+
+Pengetahuan bukan angka yang sama dengan entropi.
+
+Misalnya, pesan A merepresentasikan keadaan lembap. Bila pembacaan salah, data tersebut dapat meningkatkan kebingungan pengguna. Jika pesan acak jarang terjadi, nilai informasi dirinya dapat tinggi, meskipun isi representasionalnya salah.
+
+Sebaliknya, suatu pemberitahuan yang hampir selalu sama bisa mempunyai informasi diri kecil, tetapi tetap bermakna bagi seseorang.
+
+Kita tidak harus memberikan teori lengkap mengenai pengetahuan untuk melihat batas ini. Ukuran statistik tidak menetapkan sendiri kebenaran atau alasan yang membenarkan keyakinan.
+
+**Sumber.** K17 hlm. 229–235, Bagian 3 serta transisi dari Shannon: pembedaan natural/nonnatural, Grice dan modifikasi Piccinini, korelasi probabilistik, representasi dan kesalahan. Semua distribusi dan perhitungan sensor di atas dibuat baru.
+
+
+#### PCO10.08 — Informasi instruksional dan enam relasi implikasi
+
+##### Instruksi bukan hanya kalimat
+
+Instruksi berasal dari Latin *instruere*, menyusun atau melengkapi. Dalam organisasi komputasi, instruksi adalah kendaraan yang menentukan atau memicu aktivitas sesuai mekanisme yang relevan.
+
+Piccinini membahas konsep informasi instruksional dari Nir Fresco dan Marty Wolf serta mengusulkan cara menjelaskannya: sebuah sinyal kontrol membawa informasi instruksional di dalam sistem bila tindakan yang sesuai dengan sinyal tersebut merupakan aktivitas yang dipicu oleh sinyal itu.
+
+Contoh hipotetis: suatu pengolah menerima data $x$ dan bit kontrol $c$.
+
+```math
+F(c,x)=
+\begin{cases}
+x+1,&c=0,\\
+2x,&c=1.
+\end{cases}
+```
+
+Untuk data $x=4$:
+
+```math
+F(0,4)=5,\qquad F(1,4)=8.
+```
+
+Sinyal kontrol tidak perlu berupa kalimat panjang. Nilai satu bit dapat menentukan salah satu aktivitas pengolah, karena organisasi mekanisme mengaitkannya dengan fungsi tertentu.
+
+Sinyal ini dapat bekerja bahkan jika pengguna tidak memberikan representasi eksternal pada bit tersebut. Namun, jika mekanisme rusak dan hasil aktual keliru, norma fungsi dan pengamatan aktual harus dibedakan.
+
+Pada Bagian 4 hlm. 235–236, Piccinini memperluas pengertian instruksional itu dibanding instruksi komputer digital yang dibahas pada Bab 9. Ia mengaitkan gagasan Fresco–Wolf dengan pengolahan data diskret di bawah kontrol. Kita tidak menyimpulkan bahwa seluruh komputasi harus memiliki sinyal kontrol terpisah.
+
+##### Entropi keluaran deterministik
+
+Piccinini menyatakan pada hlm. 238 bahwa komputasi deterministik menjaga atau mengurangi informasi Shannon. Kita berikan bentuk tepat pada model variabel acak diskret berhingga.
+
+Misalkan $Y=f(X)$ dengan $f$ deterministik. Definisikan himpunan dukungan atau *support*:
+
+```math
+S_X=\{x:P(X=x)>0\}.
+```
+
+Kita akan membuktikan:
+
+```math
+H(Y)\le H(X).
+```
+
+Karena $Y$ ditentukan sepenuhnya oleh $X$, maka:
+
+```math
+H(Y\mid X)=0.
+```
+
+Aturan rantai entropi memberikan dua cara menghitung entropi pasangan:
+
+```math
+H(X,Y)=H(X)+H(Y\mid X)=H(X).
+```
+
+```math
+H(X,Y)=H(Y)+H(X\mid Y).
+```
+
+Dari keduanya:
+
+```math
+H(X)-H(Y)=H(X\mid Y)\ge0.
+```
+
+Jadi ketidaksamaan terbukti. Kesamaan berlaku jika dan hanya jika:
+
+```math
+H(X\mid Y)=0.
+```
+
+Pada variabel diskret berhingga, entropi bersyarat nol tepat ketika setiap keluaran yang memiliki peluang positif hanya dapat berasal dari satu masukan yang memiliki peluang positif.
+
+Ini berarti $f$ harus injektif pada $S_X$, yaitu tidak memetakan dua nilai berbeda dengan peluang positif ke keluaran yang sama.
+
+**Buktikan dua arah.** Jika $f$ injektif pada dukungan, mengetahui $Y$ menentukan satu-satunya $X$ dalam dukungan, sehingga entropi bersyarat nol.
+
+Sebaliknya, jika ada dua nilai berbeda pada dukungan yang menghasilkan $y$ sama, keduanya memiliki peluang bersyarat positif ketika $Y=y$. Distribusi bersyarat itu tidak terkonsentrasi pada satu nilai, sehingga $H(X\mid Y=y)>0$. Karena $P(Y=y)>0$, $H(X\mid Y)>0$.
+
+Maka:
+
+```math
+H(f(X))=H(X)
+\iff f\text{ injektif pada }S_X.
+```
+
+**Koreksi cakupan.** Fungsi yang tidak injektif pada seluruh domain masih dapat mempertahankan entropi jika pasangan yang bertabrakan tidak sama-sama ada dalam dukungan distribusi yang digunakan. Menyatakan bahwa setiap operasi tak dapat dibalik pasti mengurangi entropi terlalu kuat tanpa kualifikasi ini.
+
+##### Contoh kehilangan dan pemeliharaan entropi
+
+Ambil $X$ seragam pada $\{0,1,2,3\}$. Definisikan:
+
+```math
+Y=f(X)=X\bmod2.
+```
+
+Empat nilai X memiliki peluang sama, sehingga $H(X)=2$ bit. Dua keluaran Y juga memiliki peluang sama, sehingga $H(Y)=1$ bit.
+
+```math
+H(X)-H(Y)=2-1=1\text{ bit}.
+```
+
+Mengetahui hasil modulo 2 tidak cukup menentukan masukan awal. Untuk hasil 0, masukan mungkin 0 atau 2. Untuk hasil 1, masukan mungkin 1 atau 3.
+
+Ubah distribusi: X sekarang hanya memiliki dukungan $\{0,1\}$ dengan peluang sama. Fungsi modulo 2 tidak injektif pada domain empat nilai semula, tetapi injektif pada dukungan yang baru.
+
+```math
+H(X)=1\text{ bit},\qquad H(Y)=1\text{ bit}.
+```
+
+Tidak ada kehilangan entropi untuk distribusi ini.
+
+##### Sumber acak dan pengetahuan tentang input
+
+Misalkan $X=0$ pasti, dan $R$ merupakan bit adil yang independen. Definisikan:
+
+```math
+Y=X\oplus R.
+```
+
+Karena $X=0$, hasil sama dengan R. Maka:
+
+```math
+H(X)=0,\qquad H(Y)=1.
+```
+
+Apakah sistem menciptakan pengetahuan baru tentang X? Tidak. X sudah pasti. Lebih tepat mengakui R sebagai masukan tambahan yang acak.
+
+Jika kita membandingkan entropi total input $(X,R)$ dengan output Y:
+
+```math
+H(X,R)=1,\qquad H(Y)=1.
+```
+
+Hukum deterministik tetap berlaku pada seluruh masukan.
+
+Jika X dan R sama-sama bit adil independen, Y juga adil. Namun untuk setiap X, R membuat Y mempunyai peluang 1/2 pada masing-masing keluaran.
+
+```math
+H(Y)=1,\quad H(Y\mid X)=1.
+```
+
+```math
+I(X;Y)=H(Y)-H(Y\mid X)=0.
+```
+
+Jadi, keluaran dapat memiliki entropi tinggi tetapi tidak memberi informasi timbal balik tentang masukan target. Model kebisingan secara statistik berbeda dari ukuran pengetahuan atau kebenaran.
+
+##### Enam tesis tentang implikasi
+
+Implikasi berasal dari Latin *implicare*, melibatkan atau menjalin. Dalam suatu pernyataan kondisional $A\Rightarrow B$, A adalah kondisi yang mencukupi bagi B. Untuk menyangkal implikasi universal, cukup memberi contoh yang memenuhi A namun tidak B.
+
+Kita ringkas notasi:
+
+- $D$: komputasi digital.
+- $G$: komputasi generik, yaitu pengolahan fungsional kendaraan yang medium-independen dalam arti K17.
+- $S$: pengolahan informasi Shannon.
+- $N$: pengolahan informasi natural yang relevan tentang lingkungan luar sistem, bukan sekadar hubungan kausal internal yang sepele.
+- $R$: pengolahan informasi nonnatural atau representasional.
+- $D_r,G_r$: komputasi digital atau generik yang definisinya secara khusus memasukkan tafsir representasional.
+
+Tanda $\not\Rightarrow$ berarti hubungan implikasi tidak berlaku secara universal pada definisi yang diberikan.
+
+Keenam tesis berikut adalah posisi yang Piccinini rumuskan pada hlm. 243. Ini klaim konseptual bergantung definisi, bukan enam teorema matematika yang berlaku bagi semua penggunaan istilah informasi dan komputasi.
+
+##### Tesis 1: digital dan Shannon
+
+```math
+D\not\Rightarrow S,\qquad S\not\Rightarrow D.
+```
+
+**Arah pertama.** Pengolah digital menerima masukan 1 yang sudah ditetapkan lalu menghasilkan 0 sesuai fungsi NOT. Aturan berfungsi walaupun distribusi masukan terkonsentrasi pada satu nilai sehingga $H(X)=0$. Tidak ada keharusan mengolah informasi Shannon positif.
+
+**Arah kedua.** Saluran dan filter analog yang berfungsi mengolah variasi sinyal kontinu dapat dianalisis secara informasi Shannon dalam kerangka yang sesuai bagi sinyal kontinu. Aktivitas itu tidak perlu berupa pemrosesan string digit. Karena itu, pengolahan Shannon tidak secara umum menuntut komputasi digital.
+
+Contoh analog ini tidak menyamakan entropi diferensial dengan rumus entropi diskret tanpa penyesuaian.
+
+##### Tesis 2: digital dan natural
+
+```math
+D\not\Rightarrow N,\qquad N\not\Rightarrow D.
+```
+
+**Arah pertama.** Suatu mesin digital menerima kata bit buatan pengguna, tidak terkait dengan keadaan lingkungan jauh tertentu, lalu menjalankan transformasi bit. Komputasi tetap bisa dijelaskan tanpa mengatribusikan informasi natural tentang cuaca, kelembapan, atau keadaan luar lain.
+
+**Arah kedua.** Sensor beserta pengolah kontinu yang merata-ratakan sinyal kelembapan secara analog dapat memproses informasi natural tentang lingkungan tanpa mengkodekan sinyal tersebut menjadi string digit.
+
+K17 mengingatkan bahwa komputasi deterministik dapat memiliki korelasi kausal internal antara keadaan sebelum dan sesudah. Penyangkalan implikasi di atas membahas informasi natural mengenai lingkungan distal, bukan menyangkal semua hubungan internal.
+
+##### Tesis 3: digital dan representasional
+
+```math
+D\not\Rightarrow R,\qquad
+D_r\Rightarrow R,\qquad
+R\not\Rightarrow D.
+```
+
+Pertama, pengolah digital abstrak tidak perlu membawa arti eksternal pada jenis digitnya. Komponen boleh hanya memetakan pola melalui tabel fungsional.
+
+Kedua, bila kita sengaja mendefinisikan komputasi sebagai transformasi representasi, maka keberadaan pengolahan representasi merupakan bagian dari definisi $D_r$. Ini berbeda dari membuktikan bahwa semua komputasi digital memenuhi definisi semantik tersebut.
+
+Ketiga, pengolah analog dapat berfungsi memperbesar sinyal kontinu yang oleh sistem ditafsirkan sebagai besaran yang diwakili. Proses tersebut dapat mengolah kendaraan representasional tanpa menjadi komputasi digital.
+
+##### Tesis 4: komputasi generik dan Shannon
+
+```math
+G\not\Rightarrow S,\qquad S\Rightarrow G.
+```
+
+Komputasi generik dapat dilakukan untuk input dan hasil yang ditentukan, tanpa distribusi masukan nondegenerat. Contoh: integrator ideal dengan masukan tetap dan keadaan awal ditentukan. Tidak diperlukan informasi Shannon positif tentang pemilihan masukan sebagai syarat komputasinya.
+
+Dalam arah balik, Piccinini menganggap pengolahan informasi Shannon termasuk komputasi generik karena jenis kendaraan yang relevan dan peluang pemilihannya tidak ditentukan oleh material spesifik.
+
+Namun, ini berlaku pada kegiatan pengolahan fungsional dalam definisi generik yang dipilih. Menyatakan bahwa suatu sistem mempunyai entropi tidak dengan sendirinya membuktikan bahwa sistem tersebut memproses informasi sebagai fungsi mekanistik.
+
+##### Tesis 5: komputasi generik dan natural
+
+```math
+G\not\Rightarrow N,\qquad N\Rightarrow G.
+```
+
+Komponen analog yang menyelesaikan persamaan matematika dengan masukan buatan bisa merupakan komputasi tanpa informasi natural mengenai kondisi lingkungan jauh yang sedang dipantau.
+
+Untuk arah balik, Piccinini berargumen bahwa pengolahan natural memanfaatkan hubungan yang tidak membutuhkan satu material tertentu. Jika kendaraan relevan dibedakan dan diolah secara fungsional, pengolahan tersebut masuk dalam komputasi generik menurut definisinya.
+
+Perlu dibedakan informasi natural yang sekadar terjadi dengan pengolahannya. Sebuah bayangan bisa memberi petunjuk mengenai posisi suatu benda. Fakta bahwa hubungan tersebut ada tidak secara otomatis menunjukkan mekanisme mempunyai fungsi memproses kendaraan informasi itu.
+
+Poin ini sejalan dengan batas anti-pancomputasional yang dibahas sebelumnya: setiap korelasi fisik tidak boleh langsung dipromosikan sebagai proses komputasi fungsional.
+
+##### Tesis 6: komputasi generik dan representasional
+
+```math
+G\not\Rightarrow R,\qquad
+G_r\Rightarrow R,\qquad
+R\Rightarrow G.
+```
+
+Pertama, sebuah mekanisme pemroses kontinu bisa mengolah sinyal buatan tanpa isi representasional eksternal yang ditentukan.
+
+Kedua, definisi yang dari awal mengandaikan kendaraan representasional menjamin bahwa pengolahannya merupakan pengolahan representasi.
+
+Ketiga, dalam pengertian Piccinini, pengolahan fungsional atas kendaraan representasional bersifat cukup medium-independen sehingga menjadi komputasi generik. Ia tidak harus digital.
+
+Kesimpulan ini tidak menghapus perdebatan tentang asal dan hakikat representasi. K17 hlm. 242 membedakan beberapa pendekatan filosofis:
+
+- Penolakan bahwa representasi harus direduksi ke penjelasan naturalistik.
+- Pandangan bahwa atribusi representasi mungkin bermanfaat sebagai alat pemodelan tanpa menjadi keadaan kausal yang harus diasumsikan nyata.
+- Pandangan naturalistik yang mencari dasar non-intensional bagi representasi.
+
+Sebagian teori naturalistik mencoba menjelaskan representasi melalui informasi natural ditambah unsur lain seperti fungsi. Sebagian lain menawarkan dasar berbeda. Bab ini tidak memilih satu teori lengkap dari semuanya.
+
+##### Tabel rangkuman semua arah
+
+| Relasi | Komputasi mengharuskan pengolahan informasi? | Pengolahan informasi mengharuskan komputasi? |
+| --- | --- | --- |
+| Digital dan Shannon | Tidak | Tidak |
+| Digital dan natural distal | Tidak | Tidak |
+| Digital dan representasional | Tidak; ya jika tafsir representasional ditetapkan dalam definisi | Tidak |
+| Generik dan Shannon | Tidak | Ya dalam pengertian K17 |
+| Generik dan natural distal | Tidak | Ya dalam pengertian K17 |
+| Generik dan representasional | Tidak; ya jika tafsir representasional ditetapkan dalam definisi | Ya dalam pengertian K17 |
+
+Pernyataan pada kolom terakhir yang berisi “ya” menyangkut pengolahan fungsional dalam arti mekanistik dan bukan teorema bahwa segala peristiwa yang berkorelasi secara statistik adalah komputasi.
+
+##### Bagaimana memakai pembedaan ini?
+
+Ketika membaca makalah yang mengatakan sistem memproses informasi, berhenti dan tanyakan:
+
+1. Apakah informasi diartikan melalui peluang dan hubungan statistik?
+2. Apakah kendaraan dikatakan berkaitan dengan keadaan sumber yang nyata?
+3. Apakah kendaraan mempunyai arti representasional yang bisa salah?
+4. Apakah prosesnya melibatkan pemilihan instruksi atau fungsi kontrol?
+5. Apakah hubungan itu sekadar model, atau aktivitas fungsional yang didukung bukti mekanistik?
+
+K17 juga menyebut ukuran lain seperti informasi Fisher, informasi algoritmik dan pengertian informasi fisik. Semua itu konsep sah dalam konteks yang sesuai, namun tidak boleh disamakan tanpa definisi dan bukan lingkup inti enam tesis ini. Mendefinisikan semua keadaan fisik sebagai pembawa informasi tidak otomatis memberi bukti bahwa setiap keadaan merupakan bagian sistem komputasi.
+
+Pembedaan di atas membantu kita menghindari kekeliruan saat menganalisis mekanisme komputer, sensor, dan kognisi.
+
+**Sumber.** K17 hlm. 235–243, Bagian 4–6: informasi instruksional, pemisahan implikasi digital/generik, contoh sinyal distal dan nonnatural, serta batas teori representasi. Bukti entropi pada dukungan dan contoh kebisingan merupakan elaborasi matematis orisinal terhadap klaim hlm. 238.
+
+
+#### Latihan bertahap
+
+##### A. Entropi, informasi diri dan makna
+
+**1.** Pesan A muncul dengan peluang $1/4$. Hitung informasi dirinya dalam bit.
+
+**2.** Pesan B muncul dengan peluang $1/16$. Hitung informasi dirinya dan bandingkan dengan A pada latihan 1.
+
+**3.** Dua pesan memiliki peluang sama yaitu $1/2$. Salah satunya menyatakan hal benar dan yang lain salah. Berapa informasi diri masing-masing? Apa yang tidak dapat disimpulkan dari nilai itu?
+
+**4.** Sistem hanya mengeluarkan tanda T dengan peluang 1. Berapa informasi diri tanda tersebut dan entropi distribusinya?
+
+**5.** Empat tanda muncul dengan peluang masing-masing $1/4$. Hitung entropi.
+
+**6.** Tentukan apakah statistik munculnya simbol cukup untuk memahami arti konvensional simbol tersebut.
+
+**7.** Sistem memakai pola bit acak tanpa makna eksternal yang ditetapkan. Apakah pola tersebut dapat mempunyai entropi positif?
+
+**8.** Jelaskan perbedaan informasi diri sebuah tanda dan entropi pemilihan banyak tanda.
+
+**9.** Apa yang akan terjadi dengan kebenaran suatu pesan jika kita meningkatkan kelangkaan kemunculannya tanpa mengubah isi?
+
+**10.** Sebutkan tiga pertanyaan yang harus dipisahkan saat menilai sinyal tentang keadaan sumber.
+
+##### B. Korelasi dan representasi
+
+**11.** Suatu kondisi C mempunyai peluang awal $1/2$. Sensor S menyala dengan peluang $3/4$ jika C terjadi dan $1/4$ jika tidak terjadi. Hitung $P(S)$.
+
+**12.** Dari distribusi latihan 11, hitung $P(C\mid S)$.
+
+**13.** Dari distribusi latihan 11, hitung $P(C\mid\neg S)$ dan selisihnya dengan peluang ketika S menyala.
+
+**14.** Dengan distribusi latihan 11, apakah S menyala menjamin C? Periksa peluang yang sesuai.
+
+**15.** Kondisi D memiliki peluang $1/4$, dan sensor menyala dengan peluang $1/2$ baik ketika D terjadi maupun tidak terjadi. Hitung $P(D\mid S)$.
+
+**16.** Apa makna hasil latihan 15 bagi nilai pembuktian pengamatan S tentang D dalam model?
+
+**17.** Tanda B bermakna pintu terbuka menurut konvensi. Ia ditampilkan ketika pintu tertutup. Apakah representasi itu benar? Apakah konvensinya otomatis berubah?
+
+**18.** Variabel acak U adalah bit adil, X=U dan Y=U. Tentukan $I(X;Y)$; apakah ini membuktikan bahwa X menyebabkan Y?
+
+**19.** Sinyal korelasi sempurna pada kumpulan data kecil yang diamati. Apakah itu cukup untuk menetapkan sinyal reliabel pada lingkungan baru?
+
+**20.** Jelaskan satu perbedaan antara makna natural Grice yang dibahas dan informasi natural probabilistik Piccinini.
+
+##### C. Informasi instruksional dan entropi deterministik
+
+**21.** Pengolah menerima bit kontrol $c$ dan data $x$. Untuk $c=0$, hasil $x-1$; untuk $c=1$, hasil $3x$. Tentukan keluaran kedua pilihan saat $x=6$.
+
+**22.** Mengapa bit kontrol dapat membawa informasi instruksional walaupun bukan kalimat yang dapat dibaca manusia?
+
+**23.** X seragam pada $\{0,1,2,3\}$, Y=X+4. Hitung $H(X)$ dan $H(Y)$.
+
+**24.** X seragam pada $\{0,1,2,3\}$ dan Y adalah 0 untuk setiap X. Hitung $H(X)-H(Y)$.
+
+**25.** X seragam pada $\{0,1,2,3\}$, Y adalah 1 untuk X lebih dari 1 dan 0 untuk lainnya. Hitung $H(Y)$ dan $H(X\mid Y)$.
+
+**26.** X hanya mengambil nilai 2 atau 3 dengan peluang sama. Y=X modulo 2. Apakah entropi dipertahankan? Mengapa?
+
+**27.** X hanya mengambil nilai 0 atau 2 dengan peluang sama. Y=X modulo 2. Apakah entropi dipertahankan? Mengapa?
+
+**28.** Apakah fungsi deterministik yang tidak injektif di seluruh domain pasti menurunkan entropi pada semua distribusi? Gunakan salah satu latihan sebelumnya.
+
+**29.** Jika $H(X)=4$ bit dan $Y=f(X)$ dengan fungsi deterministik, apakah $H(Y)=5$ bit mungkin dalam model diskret berhingga dengan seluruh keadaan masukan diperhitungkan?
+
+**30.** X adalah bit pasti 1, R adalah bit adil, dan Y=X XOR R. Hitung $H(X),H(Y),H(X,R)$. Jelaskan apakah penambahan entropi keluaran relatif terhadap X merupakan bukti penciptaan informasi mengenai X.
+
+##### D. Arah implikasi dan penjelasan
+
+**31.** Beri model komputasi digital dengan entropi masukan nol. Implikasi universal mana dalam tesis 1 yang ditolaknya?
+
+**32.** Pengolah analog berfungsi mengubah sinyal kontinu yang dipilih menurut proses acak. Apakah pengolahan Shannon menuntut proses digital pada kasus ini?
+
+**33.** Sebuah pengolah menerima kata bit yang ditentukan pemrogram tanpa kaitan dengan lingkungan luar target. Ia mengubah bentuk kata menurut aturan. Apa yang dapat disimpulkan tentang kebutuhan informasi natural distal?
+
+**34.** Jelaskan contoh pengolahan informasi natural yang tidak memerlukan transformasi string digit.
+
+**35.** Pengolah pola bit tidak memberi arti eksternal pada pola. Apakah komputasinya otomatis harus dianggap representasional menurut K17?
+
+**36.** Bila definisi sebuah komputasi sejak awal menyatakan ia mengolah representasi yang ditetapkan, apa konsekuensinya terhadap R?
+
+**37.** Dalam taksonomi Piccinini, pengolahan fungsional kontinu atas sinyal yang merepresentasikan besaran dapat termasuk komputasi generik. Apakah ia harus pula berarti komputasi digital?
+
+**38.** Suatu hubungan statistik diamati di alam tetapi tidak ditemukan mekanisme dengan fungsi mengolah kendaraan terkait. Mengapa kesimpulan “ada komputasi generik” belum dibenarkan dari hubungan itu saja?
+
+**39.** Apa syarat penting agar pernyataan K17 bahwa pengolahan informasi Shannon termasuk komputasi generik tidak berubah menjadi pancomputasionalisme?
+
+**40.** Bedakan pernyataan “informasi timbal balik positif”, “representasi benar”, dan “sistem mempunyai mekanisme komputasi”.
+
+#### Kunci latihan
+
+##### A. Entropi, informasi diri dan makna
+
+**1.**
+
+```math
+I(A)=-\log_2\frac14=2\text{ bit}.
+```
+
+**2.**
+
+```math
+I(B)=-\log_2\frac1{16}=4\text{ bit}.
+```
+
+B membawa informasi diri dua bit lebih besar dalam model peluang yang diberikan.
+
+**3.** Masing-masing memiliki informasi diri $-\log_2(1/2)=1$ bit. Nilai sama tidak menetapkan bahwa kedua pesan benar atau memiliki makna sama.
+
+**4.** $-\log_2 1=0$ bit dan entropi juga nol, karena tidak ada ketidakpastian dalam pemilihan tanda.
+
+**5.**
+
+```math
+H(X)=4\cdot\frac14\log_2 4=2\text{ bit}.
+```
+
+**6.** Tidak. Distribusi memberikan keterangan probabilitas pemilihan. Makna membutuhkan dasar representasi, konvensi atau hubungan lain.
+
+**7.** Ya. Misalnya pemilihan bit adil memberi entropi satu bit walaupun tidak ada arti eksternal yang ditetapkan.
+
+**8.** Informasi diri mengukur kejutan statistik dari satu hasil dalam distribusi. Entropi mengukur rata-rata informasi diri seluruh distribusi.
+
+**9.** Kelangkaan mengubah informasi diri menurut distribusi, tetapi kebenaran ditentukan oleh isi pesan dan keadaan yang diwakilinya. Tidak ada keharusan bahwa kebenaran berubah.
+
+**10.** Tanyakan peluang pemilihan sinyal, reliabilitas hubungannya dengan keadaan sumber, dan makna representasionalnya.
+
+##### B. Korelasi dan representasi
+
+**11.** Peristiwa S dapat muncul dalam dua kondisi:
+
+```math
+P(S)=\frac12\frac34+\frac12\frac14
+=\frac38+\frac18=\frac12.
+```
+
+**12.**
+
+```math
+P(C\mid S)=\frac{(1/2)(3/4)}{1/2}
+=\frac34.
+```
+
+**13.** Peluang tidak menyala $1/2$. Peluang C dan tidak menyala $(1/2)(1/4)=1/8$.
+
+```math
+P(C\mid\neg S)=\frac{1/8}{1/2}=\frac14.
+```
+
+Selisihnya $3/4-1/4=1/2$.
+
+**14.** Tidak. Dari latihan 12:
+
+```math
+P(\neg C\mid S)=1-\frac34=\frac14.
+```
+
+**15.**
+
+```math
+P(S)=\frac14\frac12+\frac34\frac12=\frac12.
+```
+
+```math
+P(D\mid S)=\frac{(1/4)(1/2)}{1/2}=\frac14.
+```
+
+**16.** Peluang D setelah melihat S sama dengan peluang awalnya. Dalam model tersebut, pengamatan S tidak memberikan pembaruan peluang tentang D.
+
+**17.** Representasi salah karena keadaan aktual pintu berbeda. Konvensi bahwa B berarti terbuka dapat tetap berlaku; justru konvensi itu memberi dasar mengatakan representasi salah.
+
+**18.** Karena X dan Y identik dan adil, $H(X)=1$ bit, $H(X\mid Y)=0$, sehingga:
+
+```math
+I(X;Y)=1\text{ bit}.
+```
+
+Tidak ada inferensi kausal X menyebabkan Y; kedua variabel ditentukan oleh U.
+
+**19.** Belum cukup. Pengamatan awal mungkin kebetulan atau bergantung kondisi tertentu. Perlu dasar reliabilitas pada kondisi yang relevan, misalnya pengujian baru dan bukti hubungan sumber-sinyal.
+
+**20.** Grice yang diulas K17 membedakan makna natural melalui keterkaitan kebenaran yang ketat. Piccinini memasukkan informasi natural probabilistik berdasarkan hubungan yang reliabel tetapi dapat memiliki pengecualian. Kebenaran proposisi tentang peluang tidak sama dengan kepastian kejadian tertentu.
+
+##### C. Informasi instruksional dan entropi deterministik
+
+**21.** Untuk $c=0$, hasil $6-1=5$. Untuk $c=1$, hasil $3\cdot6=18$.
+
+**22.** Informasi instruksional menentukan aktivitas mekanisme melalui hubungan kontrol yang sudah diorganisasikan. Panjang dan kemiripan dengan kalimat manusia bukan syarat.
+
+**23.** Fungsi tambah 4 injektif. Empat keluaran 4, 5, 6, 7 sama mungkin. $H(X)=H(Y)=2$ bit.
+
+**24.** $H(X)=2$ bit. Y selalu nol sehingga $H(Y)=0$. Selisih 2 bit.
+
+**25.** Kedua keluaran memiliki peluang 1/2, sehingga $H(Y)=1$ bit. Aturan rantai memberi:
+
+```math
+H(X\mid Y)=H(X)-H(Y)=2-1=1\text{ bit}.
+```
+
+**26.** Ya. Pada dukungan $\{2,3\}$, fungsi memberi 0 dan 1 secara berbeda. Entropi X dan Y masing-masing satu bit.
+
+**27.** Tidak. Kedua masukan pada dukungan menghasilkan 0. Maka $H(X)=1$ bit, $H(Y)=0$ dan entropi berkurang satu bit.
+
+**28.** Tidak. Modulo 2 tidak injektif pada seluruh himpunan bilangan, tetapi latihan 26 menunjukkan injeksi pada dukungan tertentu. Kesamaan entropi bergantung pada injeksi pada dukungan.
+
+**29.** Tidak. Untuk fungsi deterministik, $H(Y)=H(X)-H(X\mid Y)\le4$ karena entropi bersyarat diskret tidak negatif.
+
+**30.** X pasti, sehingga $H(X)=0$. Y menjadi komplemen bit adil, jadi $H(Y)=1$. Pasangan $(X,R)$ mempunyai entropi satu bit, karena X tetap dan R adil. Keluaran tidak menciptakan pengetahuan baru tentang X; variasi berasal dari R.
+
+##### D. Arah implikasi dan penjelasan
+
+**31.** Gerbang NOT sehat menerima bit tetap 1 dan mengeluarkan 0. Distribusi masukan mempunyai entropi nol. Ini menunjukkan $D\not\Rightarrow S$ untuk pengolahan informasi Shannon positif yang dibahas.
+
+**32.** Tidak. Analisis informasi Shannon dapat digunakan untuk sinyal kontinu dengan definisi yang tepat. Pengolah kontinu tidak memerlukan komputasi atas string digit untuk berfungsi.
+
+**33.** Komputasi tetap berjalan walau kata tidak berkorelasi dengan keadaan lingkungan distal target. Jadi komputasi digital tidak mengharuskan informasi natural tersebut.
+
+**34.** Sensor analog yang menghasilkan sinyal kontinu sesuai kelembapan, diikuti mekanisme analog yang merata-ratakan sinyal. Bila hubungan reliabel, pengolahan itu dapat berkaitan dengan keadaan lingkungan tanpa string digit.
+
+**35.** Tidak. K17 mendefinisikan komputasi digital inti melalui manipulasi string, yang tidak harus memiliki makna eksternal.
+
+**36.** Dalam definisi representasional yang ditetapkan, pengolahan nonnatural adalah bagian dari syarat. Maka $D_r\Rightarrow R$ atau $G_r\Rightarrow R$, sesuai jenis komputasinya.
+
+**37.** Tidak harus. Komputasi generik mencakup pengolahan kendaraan medium-independen selain digit; pengolahan representasional bisa dilakukan secara analog.
+
+**38.** Korelasi adalah informasi tentang statistik atau relasi, bukan bukti langsung fungsi sistem. Komputasi generik dalam kerangka K17 menuntut mekanisme yang berfungsi mengolah kendaraan.
+
+**39.** Harus dimaksudkan pengolahan fungsional atas kendaraan pembawa informasi, bukan setiap keberadaan entropi atau hubungan probabilistik. Dengan demikian klaim tetap bergantung pada organisasi mekanisme.
+
+**40.** Informasi timbal balik positif menyatakan ketergantungan statistik nontrivial. Representasi benar berarti isi sesuai dengan keadaan yang dinyatakan. Mekanisme komputasi berarti organisasi mempunyai fungsi mengolah kendaraan menurut aturan. Ketiga bukti dan pengandaian berbeda.
+
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai empat poin. Target minimal 32/40, dengan soal E5, E7 dan E10 dijawab benar karena memeriksa syarat kesamaan entropi, arah implikasi, dan dasar bukti.
+
+**E1.** Satu sinyal memiliki peluang $1/8$, sinyal lain peluang $1/2$. Berapa informasi diri masing-masing? Bolehkah menyimpulkan sinyal yang lebih jarang lebih benar?
+
+**E2.** Keadaan D memiliki peluang awal $1/4$. Sensor menyala dengan peluang $4/5$ jika D dan $1/5$ jika tidak D. Hitung peluang lampu menyala dan peluang D sesudah melihat nyala.
+
+**E3.** Dengan model E2, hitung peluang D jika lampu tidak menyala serta selisih $P(D\mid S)-P(D\mid\neg S)$. Apakah lampu menyala menjamin D?
+
+**E4.** Buat contoh satu representasi yang tetap bermakna tetapi salah. Jelaskan bagaimana representasi itu dapat mempunyai informasi diri tinggi tanpa mendukung kepercayaan yang benar.
+
+**E5.** X diskret berhingga, Y=f(X) deterministik. Turunkan $H(X)-H(Y)=H(X\mid Y)$ dan buktikan kondisi kesamaan entropi pada dukungan X.
+
+**E6.** X seragam pada $\{1,3,5,7\}$ dan Y=X modulo 4. Hitung entropi X, entropi Y dan entropi X bersyarat Y. Apakah fungsi injektif pada dukungan?
+
+**E7.** Pasangkan setiap implikasi dengan status menurut K17 dan berikan alasan atau contoh:
+- $D\Rightarrow S$
+- $S\Rightarrow D$
+- $N\Rightarrow D$
+- $N\Rightarrow G$
+
+Gunakan informasi natural distal yang diolah secara fungsional, bukan sekadar hubungan korelasi internal.
+
+**E8.** X dan R adalah bit adil independen, Y=X XOR R. Hitung $H(Y)$, $H(Y\mid X)$, $I(X;Y)$ dan jelaskan mengapa entropi keluaran tidak menunjukkan pengetahuan yang berhasil mengenai input X.
+
+**E9.** Program yang menafsirkan kendaraan sebagai representasi berada dalam kelas $D_r$; pengolah pola bit yang tidak menggunakan semantik eksternal berada dalam kelas D. Jelaskan hubungan kedua kelas terhadap R. Bagaimana pengolahan analog representasional menunjukkan bahwa R tidak menuntut D?
+
+**E10.** Seorang peneliti menemukan informasi timbal balik positif di antara dua sinyal biologis, lalu menyatakan salah satu sinyal menyebabkan yang lain, keduanya bermakna representasional, dan sistem pasti melakukan komputasi digital. Jelaskan tiga lompatan inferensi dan bukti tambahan yang diperlukan.
+
+#### Pembahasan evaluasi
+
+**E1.** Informasi diri sinyal pertama:
+
+```math
+I_1=-\log_2\frac18=3\text{ bit}.
+```
+
+Sinyal kedua memberi satu bit. Perbedaan statistik 2 bit tidak mengukur kebenaran isi.
+
+**E2.** Peluang menyala dalam kondisi D:
+
+```math
+P(D\cap S)=\frac14\frac45=\frac15.
+```
+
+Ketika tidak D:
+
+```math
+P(\neg D\cap S)=\frac34\frac15=\frac3{20}.
+```
+
+Maka:
+
+```math
+P(S)=\frac15+\frac3{20}=\frac7{20}.
+```
+
+```math
+P(D\mid S)=\frac{1/5}{7/20}=\frac47.
+```
+
+Peluang naik dari 1/4 menjadi 4/7.
+
+**E3.** Dari E2, $P(\neg S)=13/20$. Peluang D dan sensor tidak menyala:
+
+```math
+P(D\cap\neg S)=\frac14\frac15=\frac1{20}.
+```
+
+Maka $P(D\mid\neg S)=1/13$ dan:
+
+```math
+P(D\mid S)-P(D\mid\neg S)
+=\frac47-\frac1{13}=\frac{45}{91}.
+```
+
+Tidak ada jaminan D, karena $P(\neg D\mid S)=3/7$.
+
+**E4.** Misalkan tulisan A bermakna lemari tertutup tetapi lemari sebenarnya terbuka. Representasi itu salah. Bila sistem menampilkan A dengan peluang $1/32$, informasi diri A adalah lima bit. Kelangkaan penampilan tidak membuat isi pernyataannya benar.
+
+**E5.** Karena $Y=f(X)$ deterministik, $H(Y\mid X)=0$. Aturan rantai memberi:
+
+```math
+H(X)=H(X,Y)=H(Y)+H(X\mid Y).
+```
+
+Selisihnya entropi bersyarat, yang tidak negatif pada distribusi diskret berhingga. Kesamaan tepat ketika setiap keluaran dengan probabilitas positif menentukan satu-satunya masukan pada dukungan. Kondisi ini setara dengan injektivitas pada dukungan. Jika dua masukan dengan peluang positif bertabrakan, distribusi bersyarat keluaran tersebut memiliki minimal dua kemungkinan dengan peluang positif, sehingga entropi bersyarat positif.
+
+**E6.** Empat masukan sama mungkin, sehingga $H(X)=2$ bit. Modulo 4 memetakan 1 dan 5 ke 1, 3 dan 7 ke 3. Kedua keluaran masing-masing berpeluang 1/2, sehingga $H(Y)=1$ bit. Dengan rumus E5, $H(X\mid Y)=1$ bit. Fungsi tidak injektif pada dukungan.
+
+**E7.** Dalam taksonomi Piccinini:
+- $D\Rightarrow S$ tidak berlaku universal. Transformasi digital dengan masukan pasti tidak harus mengolah informasi Shannon yang positif.
+- $S\Rightarrow D$ tidak berlaku universal. Kendaraan kontinu dapat diolah dengan cara analog dan dianalisis melalui teori informasi yang sesuai.
+- $N\Rightarrow D$ tidak berlaku universal. Sensor dan pengolah analog dapat mengolah informasi natural mengenai lingkungan.
+- $N\Rightarrow G$ berlaku dalam kerangka K17 jika yang dimaksud ialah aktivitas pengolahan fungsional dari kendaraan informasi yang medium-independen.
+
+Arah terakhir bukan klaim bahwa setiap korelasi sendiri merupakan kegiatan pemrosesan.
+
+**E8.** Untuk setiap X, terdapat dua kemungkinan R yang sama besar, sehingga Y tetap adil. Maka $H(Y)=H(Y\mid X)=1$ bit.
+
+```math
+I(X;Y)=H(Y)-H(Y\mid X)=0.
+```
+
+Mengetahui Y tidak memperbarui ketidakpastian tentang X dalam model ini. Entropi Y menggambarkan variasi keluarannya, bukan keberhasilan mengetahui X.
+
+**E9.** Komputasi $D_r$ dengan semantik representasional yang ditetapkan mengharuskan R karena definisinya. Kelas D yang lebih luas tidak mengharuskannya. Pengolahan kontinu atas kendaraan yang merepresentasikan besaran merupakan contoh R tanpa D, karena tidak harus mentransformasi string digit.
+
+**E10.** Informasi timbal balik positif adalah bukti ketergantungan dalam distribusi, belum bukti arah sebab. Dibutuhkan bukti hubungan mekanistik atau kausal yang sesuai, termasuk pemeriksaan penyebab bersama.
+
+Ketergantungan statistik belum menetapkan makna representasional. Diperlukan penjelasan dasar hubungan representasi, misalnya fungsi, pembelajaran, atau konvensi.
+
+Akhirnya, ketergantungan dan representasi belum menunjukkan pengolahan digital. Perlu bukti bahwa sistem mempunyai fungsi mengolah digit, membedakan tipe dan urutan, lalu mengorganisasikan operasi atas digit tersebut. Bentuk komputasi lain atau sekadar model informatif masih mungkin.
+
+#### Rangkuman
+
+- Informasi diri dan entropi Shannon mengukur aspek statistik. Keduanya tidak otomatis mengukur isi makna, kebenaran, atau pengetahuan.
+- Informasi natural dalam posisi Piccinini bertumpu pada korelasi reliabel, yang boleh bersifat probabilistik. Ia tidak menjamin keadaan aktual setiap token.
+- Representasi mempunyai isi yang dapat benar atau salah, dan dasarnya tidak terbatas pada konvensi eksplisit.
+- Informasi instruksional berkaitan dengan hubungan kontrol dan aktivitas mekanisme.
+- Untuk transformasi deterministik diskret berhingga, entropi keluaran tidak lebih besar daripada entropi masukan; kesamaan berlaku tepat ketika transformasi injektif pada dukungan.
+- Relasi antara komputasi dan pengolahan informasi bergantung definisi. Menurut taksonomi K17, pengolahan fungsional informasi merupakan komputasi generik tetapi tidak selalu digital; komputasi generik atau digital tidak harus mengolah semua jenis informasi.
+
+##### Kredit sumber
+
+Gualtiero Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press 2015, Bab 14 hlm. 229–243 (K17), dibaca langsung dari PDF pengguna. Diskusi filosofis dikaitkan pada posisi penulis dan tidak dinyatakan sebagai konsensus. Pembedaan Grice, Dretske serta Fresco–Wolf diambil melalui K17. Semua contoh distribusi, pembuktian, tabel implikasi pedagogis, latihan dan solusi ditulis ulang secara orisinal dan diperiksa. Tidak ada eksperimen fisik atau biologis yang dilakukan dalam pelajaran ini.
+
+### Bab 10.2 B — Jaringan saraf dan mekanisme komputasi
+
+Sebuah jaringan unit yang terhubung dapat menerima tanda, mengubah aktivitas internalnya, lalu memberi hasil. Tetapi apakah setiap jaringan menjalankan program? Apakah setiap jaringan itu digital? Dan apakah contoh jaringan yang kita rancang sudah menjelaskan cara sistem saraf biologis bekerja?
+
+Untuk menjawab, kita akan memisahkan bentuk jaringan dari jenis kendaraan, aturan transformasi, dinamika internal dan fungsi mekanistiknya. Kita akan membangun contoh sederhana dengan hitungan yang bisa diperiksa tanpa perangkat lunak.
+
+**Prasyarat.** Bab 1 tentang jenis mekanisme komputasi, Bab 9 tentang komponen dan keadaan, Bab 10 tentang informasi, aljabar linear dasar, dan gambaran persamaan diferensial pada Calculus II.
+
+**Cakupan sumber.** K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account* (2015), Oxford University Press, Bab 13 hlm. 206–215 dan 217–224 (PDF 217–226, 228–235), dibaca langsung. Pembahasan beberapa jenis paralelisme pada §5 (hlm. 215–217) dialokasikan ke pelajaran tersendiri. Bab ini tidak mengajarkan teori pelatihan jaringan modern secara lengkap atau klaim hiperkomputasi analog. Contoh, bukti dan latihan dibuat baru.
+
+#### PCO10.09 — Jaringan saraf, komputasi tanpa program dan dinamika digital
+
+##### Mulai dari jaringan
+
+Neuron berasal dari Yunani *neuron*, saraf. Jaringan saraf adalah organisasi unit yang saling terhubung dan memberi pengaruh terhadap aktivitas unit lain. Istilah ini dapat digunakan untuk sistem nyata maupun model matematis yang diidealkan.
+
+Unit yang menerima masukan dari luar disebut unit masukan. Unit yang menyediakan keluaran sistem disebut unit keluaran. Unit yang berkomunikasi terutama dengan unit lain di dalam jaringan disebut unit tersembunyi.
+
+Tersembunyi tidak berarti ajaib atau mustahil diamati. Ia bukan antarmuka masukan atau keluaran yang ditetapkan dalam model.
+
+Buat jaringan sederhana dengan dua masukan $x_1,x_2$, satu unit tersembunyi $h$ dan satu keluaran $y$:
+
+```math
+h=x_1+x_2,\qquad y=2h.
+```
+
+Untuk $x_1=2$ dan $x_2=3$, unit tersembunyi memberi 5 dan keluaran 10.
+
+Bentuk fungsi keseluruhan:
+
+```math
+y=2(x_1+x_2).
+```
+
+Penjelasan ini adalah alat formal. Apabila sebuah perangkat fisik dikatakan mewujudkannya, pengaruh antara bagian dan fungsi komponennya harus dibuktikan.
+
+Jaringan seperti ini juga tidak otomatis merupakan model yang tepat bagi sistem saraf biologis. Kesamaan bentuk diagram tidak menjamin kesamaan jenis kendaraan dan fungsi nyata.
+
+##### Koneksionisme bukan lawan definisional komputasi klasik
+
+Koneksi berkaitan dengan Latin *connectere*, mengikat bersama. Koneksionisme mengacu pada pendekatan yang menjelaskan kemampuan melalui jaringan unit dan hubungan di antaranya.
+
+Dalam Bab 13 K17, Piccinini menunjukkan bahwa konflik antara teori klasik dan koneksionisme memerlukan lebih banyak rincian. Sebuah komputer digital sendiri terdiri atas banyak bagian yang terhubung. Dengan pengertian jaringan unit yang sangat luas, banyak rangkaian komputer dapat dianggap jaringan.
+
+Karena itu, dua pembedaan harus dipisahkan:
+
+- Apakah jaringan merupakan komputasi fungsional atau bukan?
+- Apakah cara jaringan mengolah kendaraan sesuai dinamika klasik diskret atau cara lain?
+
+Menjawab bahwa jaringan terdiri atas banyak unit belum menetapkan jawaban kedua pertanyaan tersebut.
+
+##### Unit ambang dan gerbang logika
+
+Ambang adalah batas untuk memutuskan apakah suatu nilai memenuhi kondisi tertentu. Istilah *threshold* dalam bahasa Inggris merujuk pada batas atau ambang pintu.
+
+Kita definisikan fungsi ambang:
+
+```math
+T(z)=
+\begin{cases}
+1,&z\ge0,\\
+0,&z<0.
+\end{cases}
+```
+
+Unit hipotetis menerima dua bit dan mempunyai bobot $w_1,w_2$ serta bias $b$.
+
+```math
+z=w_1x_1+w_2x_2+b.
+```
+
+```math
+y=T(z).
+```
+
+Bobot merupakan koefisien yang menentukan besarnya pengaruh masing-masing masukan. Bias adalah nilai tambahan yang menggeser posisi batas keputusan; kata ini dipakai matematis, bukan penilaian moral.
+
+Kita dapat membentuk operasi Boolean AND:
+
+```math
+A(x_1,x_2)=T(x_1+x_2-1.5).
+```
+
+Periksa:
+
+| $x_1$ | $x_2$ | Nilai sebelum ambang | Hasil |
+| --- | --- | --- | --- |
+| 0 | 0 | -1.5 | 0 |
+| 0 | 1 | -0.5 | 0 |
+| 1 | 0 | -0.5 | 0 |
+| 1 | 1 | 0.5 | 1 |
+
+Jadi model unit ambang dapat mewujudkan tabel AND. Kita juga dapat membentuk OR:
+
+```math
+O(x_1,x_2)=T(x_1+x_2-0.5).
+```
+
+Hasil 0 hanya ketika kedua masukan 0.
+
+Untuk NOT pada satu masukan:
+
+```math
+N(x)=T(0.5-x).
+```
+
+Jika $x=0$, nilai sebelum ambang 0.5 dan hasil 1. Jika $x=1$, nilai -0.5 dan hasil 0.
+
+Contoh-contoh ini memperlihatkan hubungan fungsional antara unit ambang biner dan gerbang logika. Model tidak menyatakan bahwa tiap neuron biologis identik secara fisik dengan satu gerbang.
+
+K17 membahas jaringan McCulloch–Pitts historis sebagai model operasi logis biner dengan aturan waktu diskret. Bobot serta ambang yang kita gunakan adalah formulasi pedagogis sederhana, bukan reproduksi definisi asli model mereka.
+
+##### Mengapa satu unit ambang tidak cukup bagi XOR?
+
+XOR memberi hasil 1 tepat ketika dua bit berbeda.
+
+Andaikan satu unit ambang linear dapat menghitung XOR:
+
+```math
+y=T(w_1x_1+w_2x_2+b).
+```
+
+Karena hasil untuk $(0,0)$ adalah 0, harus berlaku:
+
+```math
+b<0.
+```
+
+Karena hasil untuk $(1,0)$ dan $(0,1)$ adalah 1:
+
+```math
+w_1+b\ge0,\qquad w_2+b\ge0.
+```
+
+Tambahkan kedua ketidaksamaan:
+
+```math
+w_1+w_2+2b\ge0.
+```
+
+Maka:
+
+```math
+w_1+w_2+b\ge-b>0.
+```
+
+Namun, untuk $(1,1)$, XOR harus menghasilkan 0, sehingga semestinya:
+
+```math
+w_1+w_2+b<0.
+```
+
+Kontradiksi. Tidak ada pilihan bobot dan bias yang memenuhi seluruh tabel pada satu unit ambang linear.
+
+Kesimpulan ini khusus pada bentuk unit dan masukan yang kita tetapkan. Ia bukan bukti bahwa semua jaringan gagal menghitung XOR.
+
+##### Dua unit tersembunyi menyelesaikan XOR
+
+Kita buat dua unit tersembunyi.
+
+```math
+h_1=T(x_1+x_2-0.5).
+```
+
+```math
+h_2=T(x_1+x_2-1.5).
+```
+
+Unit pertama adalah OR. Unit kedua AND.
+
+Unit keluaran menerima kedua hasil:
+
+```math
+y=T(h_1-h_2-0.5).
+```
+
+Periksa seluruh empat kemungkinan:
+
+| $x_1$ | $x_2$ | $h_1$ | $h_2$ | $y$ |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 0 |
+
+Penjelasan fungsional mengikuti organisasi unit. Pertama, dua nilai tersembunyi mengidentifikasi kondisi sedikitnya satu bit 1 dan kedua bit 1. Berikutnya, keluaran memilih kondisi pertama tanpa kedua.
+
+Model ini mewujudkan XOR dengan unit ambang sederhana. Kita belum memberi algoritma yang menemukan bobot secara otomatis. Bobot dipilih berdasarkan penalaran terhadap tabel.
+
+##### Pelatihan tidak sama dengan pengoperasian jaringan
+
+Perceptron berasal dari kata Inggris *perceive*, mengindra, dengan akhiran penamaan mesin. Dalam model pembelajaran yang sederhana, bobot dapat diubah agar jaringan memenuhi relasi masukan-keluaran yang diinginkan.
+
+K17 membahas McCulloch–Pitts, Perceptron Rosenblatt serta Adaline Widrow–Hoff dalam konteks sejarah trainabilitas dan dinamika. Ini model yang berbeda dalam formulasi dan metode belajar; jangan menyatakan setiap Perceptron atau Adaline identik dari sudut matematika dengan jaringan McCulloch–Pitts.
+
+Untuk memperlihatkan perbedaan belajar dan menggunakan model, buat unit dengan satu masukan:
+
+```math
+\hat y=T(wx+b).
+```
+
+Tanda topi menunjukkan keluaran model atau prediksi. Untuk satu contoh berlabel $x=1$ dengan target $y=1$, pilih $w=0$, $b=-1$. Maka:
+
+```math
+\hat y=T(0-1)=0.
+```
+
+Gunakan aturan koreksi ilustratif:
+
+```math
+e=y-\hat y.
+```
+
+```math
+w'=w+\eta ex,\qquad b'=b+\eta e.
+```
+
+dengan $\eta=1/2$ sebagai laju perubahan.
+
+Kesalahan $e=1$, sehingga bobot dan bias baru:
+
+```math
+w'=\frac12,\qquad b'=-\frac12.
+```
+
+Evaluasi ulang masukan:
+
+```math
+\hat y'=T\left(\frac12-\frac12\right)=T(0)=1.
+```
+
+Contoh ini menunjukkan satu langkah koreksi dapat memperbaiki satu contoh data di bawah aturan yang dipilih. Ia tidak membuktikan model telah benar untuk semua masukan atau bahwa metode belajar selalu konvergen. Pembelajaran mesin yang lengkap memerlukan pertanyaan dan bukti tambahan.
+
+Ketika bobot tetap dan kita hanya menghitung keluaran untuk masukan baru, kita berada pada tahap penggunaan model atau inferensi. Inferensi berasal dari Latin *inferre*, membawa masuk atau menyimpulkan.
+
+Pada jaringan buatan, dapat ada perangkat lunak digital yang menjalankan prosedur pelatihan dan perangkat lunak yang menghitung keluaran jaringan. Tetapi bila kita menilai jaringan sebagai organisasi abstrak atau membangun jaringan fisik khusus, fungsi jaringan dan proses pelatihan merupakan dua hal berbeda.
+
+##### Menjalankan aturan atau menjalankan program?
+
+Andaikan jaringan XOR tadi memiliki hubungan dan bobot yang tertanam tetap. Ia dapat mengolah input menurut fungsi XOR. Namun, tidak tampak daftar instruksi tersimpan yang diambil satu per satu dalam organisasi jaringan itu.
+
+Piccinini mengkritik pandangan bahwa setiap komputasi harus berupa pelaksanaan program.
+
+Beberapa filsuf yang dibahas K17 memaknai program secara longgar sebagai spesifikasi hubungan fungsional. Martin Roth mengusulkan bahwa sebagian jaringan dapat menerima bobot yang diturunkan dari suatu program tanpa mengikuti urutannya sebagai operasi perantara yang terpisah.
+
+Pembedaan utamanya:
+
+- Kesetaraan masukan-keluaran antara jaringan dan program tidak otomatis berarti jaringan mengeksekusi program itu.
+- Cara bobot diperoleh melalui suatu metode bukan bukti adanya kendaraan instruksi tersendiri dalam jaringan.
+- Jika bobot diturunkan dari salah satu prosedur matematis, mungkin banyak notasi program berbeda mendeskripsikan fungsi keseluruhan yang sama.
+
+Komputer modern secara nyata dapat menjalankan program yang menghitung jaringan tersebut. Ketika kita berkata bahwa model itu disimulasikan melalui perangkat lunak, program pelaksana memang ada pada tingkat komputer. Kita tidak boleh mengatribusikan organisasi mesin host kepada jaringan yang dimodelkan tanpa alasan.
+
+Dalam pandangan mekanistik, komputasi dapat berlangsung melalui organisasi bagian yang mengolah kendaraan sesuai aturan, termasuk bila tidak ada penyimpanan daftar instruksi yang dijalankan. Ini menampung gerbang, banyak perangkat hitung, dan jaringan khusus.
+
+##### Digit pada masukan dan keluaran, bukan selalu setiap bagian
+
+Digit adalah kendaraan diskret yang dibedakan menurut tipe fungsional. Dalam suatu jaringan, nilai internal bisa berupa bilangan real sedangkan masukan dan keluaran diperlakukan sebagai digit.
+
+Sebagai ilustrasi, nilai masukan fisik $v$ berada pada $[0,1]$. Kita menetapkan klasifikasi:
+
+```math
+d(v)=
+\begin{cases}
+0,&0\le v\le0.2,\\
+1,&0.8\le v\le1.
+\end{cases}
+```
+
+Nilai antara 0.2 dan 0.8 tidak termasuk tipe sah model ini.
+
+Jika sinyal 0.1 dan 0.15 diperlakukan sama oleh organisasi relevan, keduanya mewakili 0. Jika sinyal 0.95 dan 0.9 diperlakukan sama, keduanya mewakili 1.
+
+Penerima juga memerlukan urutan. Jika dua unit masukan memberi digit 1 dan 0, menentukan mana posisi pertama menentukan apakah string ditafsirkan sebagai 10 atau 01.
+
+Model digital membutuhkan tipe, pengurutan, dan relasi masukan-keluaran yang dapat diidentifikasi. Ia tidak mensyaratkan bahwa semua besaran fisik dan semua aktivitas tersembunyi diskret secara fundamental.
+
+**Sumber.** K17 Bab 13 §§1–4, 6, hlm. 206–215 dan 217–221. Model unit ambang, bukti XOR, koreksi satu contoh pelatihan, dan pengkodean interval adalah contoh baru. Pengertian klasik/nondigital diperdalam berikutnya.
+
+
+#### PCO10.10 — Jaringan nondigital, kontinu dan hipotesis biologis
+
+##### Dua sumbu yang tidak boleh disamakan
+
+Dinamika berasal dari Yunani *dynamis*, daya atau kemampuan. Dalam matematika, dinamika membahas perubahan keadaan menurut waktu dan aturan perubahan tertentu.
+
+Dinamika sebuah jaringan dapat diskret atau kontinu. Kemampuan jaringan untuk menyesuaikan bobotnya juga dapat ada atau tidak ada.
+
+Kedua hal itu berbeda. Sebuah jaringan dengan waktu diskret dapat dilatih. Sebuah sistem kontinu bisa memiliki bobot dan hubungan yang tidak pernah berubah.
+
+| Dinamika internal | Bobot tetap | Bobot dapat disesuaikan |
+| --- | --- | --- |
+| Diskret | Gerbang ambang biner terhubung | Model ambang yang dapat dilatih |
+| Kontinu | Model diferensial dengan parameter tetap | Model diferensial dengan periode perubahan parameter |
+
+Tabel memberi contoh sifat model, bukan klasifikasi absolut seluruh perangkat. Disertai tipe keluaran dan aturan fungsional, sifat-sifat ini membantu membedakan bentuk komputasi.
+
+K17 menjelaskan bahwa jaringan dengan I/O berupa string digit masih dapat mempunyai dinamika internal nonklasik yang kontinu. Jadi pertanyaan apakah antarmuka digital berbeda dari pertanyaan apakah aktivitas internal dapat dipecah menjadi langkah-langkah transformasi string diskret.
+
+##### Contoh dinamika diskret
+
+Ambil unit dengan keadaan $q_k$ dan input bit $x_k$. Aturannya:
+
+```math
+q_{k+1}=q_k\oplus x_k.
+```
+
+Ini model digital dengan langkah waktu yang diberi indeks bulat $k$.
+
+Mulai dari $q_0=1$ dan beri input $1,0,1$. Jejak:
+
+```math
+q_1=1\oplus1=0.
+```
+
+```math
+q_2=0\oplus0=0.
+```
+
+```math
+q_3=0\oplus1=1.
+```
+
+Dinamika ini dapat dijelaskan sebagai urutan transformasi keadaan. Untuk model yang sama, tidak perlu mengasumsikan nilai antara kontinu pada $k=1.5$.
+
+Hal ini tidak menyatakan perangkat fisiknya tidak mengalami perubahan kontinu sewaktu mentransmisikan sinyal. Bentuk dinamika yang dikaji adalah hubungan fungsional pada waktu evaluasi yang ditentukan.
+
+##### Contoh jaringan kontinu
+
+Sekarang buat dua unit dengan keadaan real $u(t),v(t)$ dan satu masukan konstan $a$.
+
+```math
+\frac{du}{dt}=a-u.
+```
+
+```math
+\frac{dv}{dt}=u-v.
+```
+
+Unit pertama berubah mendekati a. Unit kedua menerima pengaruh unit pertama dan berubah mendekati keadaan unit tersebut.
+
+Untuk keadaan awal nol:
+
+```math
+u(0)=0,\qquad v(0)=0.
+```
+
+Kita dapat menyelesaikan persamaan secara eksplisit.
+
+**Langkah 1.** Ubah persamaan pertama menjadi:
+
+```math
+u'+u=a.
+```
+
+Kalikan dengan faktor integrasi $e^t$:
+
+```math
+\frac{d}{dt}(e^tu)=ae^t.
+```
+
+Integrasikan dari 0 ke t:
+
+```math
+e^tu(t)-u(0)=a(e^t-1).
+```
+
+Karena $u(0)=0$:
+
+```math
+u(t)=a(1-e^{-t}).
+```
+
+**Langkah 2.** Gunakan hasil tersebut untuk unit kedua.
+
+```math
+v'+v=a(1-e^{-t}).
+```
+
+```math
+\frac{d}{dt}(e^tv)=a(e^t-1).
+```
+
+Setelah integrasi:
+
+```math
+e^tv(t)=a(e^t-1-t).
+```
+
+Sehingga:
+
+```math
+v(t)=a\left(1-(1+t)e^{-t}\right).
+```
+
+**Langkah 3.** Tentukan keadaan akhir ideal.
+
+Karena $e^{-t}\to0$ dan $te^{-t}\to0$ ketika $t\to\infty$:
+
+```math
+\lim_{t\to\infty}u(t)=a,\qquad
+\lim_{t\to\infty}v(t)=a.
+```
+
+Verifikasi dengan substitusi turunan untuk unit kedua:
+
+```math
+v'(t)=at e^{-t}.
+```
+
+```math
+u(t)-v(t)=a(1-e^{-t})-
+a(1-(1+t)e^{-t})=at e^{-t}.
+```
+
+Cocok dengan persamaan. Kondisi awal juga benar.
+
+Ini sebuah model diferensial abstrak. Kita menunjukkan dinamika yang didefinisikan memiliki solusi tersebut, bukan bahwa jaringan biologis tertentu mengikuti persamaan itu.
+
+##### Antarmuka digital dengan dinamika kontinu
+
+Misalkan model dua unit tadi menerima masukan $a$ berupa 0 atau 1. Definisikan cara membaca keluaran v pada waktu $t=3$:
+
+- Jika v berada pada interval $[0,0.2]$, baca 0.
+- Jika v berada pada interval $[0.8,1]$, baca 1.
+- Nilai lain dianggap belum memenuhi syarat.
+
+Untuk $a=0$, solusi $u=v=0$ untuk semua waktu. Keluaran 0 terbaca langsung.
+
+Untuk $a=1$, pada saat $t=3$:
+
+```math
+v(3)=1-4e^{-3}\approx0.80085.
+```
+
+Dalam aritmetika model ideal, hasil ini sedikit melebihi ambang 0.8 dan masuk kelas digit 1.
+
+Jika kita membaca pada $t=2$:
+
+```math
+v(2)=1-3e^{-2}\approx0.59399.
+```
+
+Nilai itu berada pada daerah tak sah.
+
+Jadi klasifikasi digital perlu konvensi waktu, batas tipe, dan kondisi awal. Nilai yang akhirnya mendekati 1 tidak otomatis sudah menjadi keluaran 1 pada setiap waktu.
+
+Perhatikan pula margin pada pembacaan $t=3$ sangat kecil. Sebuah realisasi dengan kesalahan pengukuran atau dinamika yang sedikit berbeda mungkin gagal memenuhi ambang. Klaim keberhasilan fisik membutuhkan pemeriksaan toleransi. Kita hanya membuktikan hasil untuk model ideal.
+
+Kita dapat memilih $t=4$, dengan:
+
+```math
+v(4)=1-5e^{-4}\approx0.90842.
+```
+
+Jarak terhadap batas 0.8 lebih besar dalam model, tetapi belum mengukur ketahanan perangkat nyata.
+
+##### Komputasi nondigital
+
+Buat konvensi yang berbeda. Masukan model bukan hanya dua tipe digit, melainkan setiap nilai real $a$ dalam interval $[0,1]$. Seluruh lintasan $v(t)$ dianggap hasil, dan nilai berbeda dipertahankan sebagai besaran kontinu, bukan dikelompokkan ke tipe digit tertentu.
+
+Mekanisme yang memenuhi fungsi ini, menurut kerangka mekanistik, dapat menjadi komputasi nondigital. Ia mengolah kendaraan kontinu sesuai aturan, tanpa harus melakukan transformasi string digit.
+
+Ini tidak berarti setiap perangkat kontinu pasti menjadi komputer analog. Fungsi pengolahan kendaraan dan organisasi mekanisme tetap harus dijelaskan. Ada fenomena fisik yang dapat dimodelkan menggunakan persamaan tetapi tidak mempunyai peran fungsional pengolah representasi atau kendaraan komputasi.
+
+Sebaliknya, fakta bahwa kita menghitung solusi model di komputer digital tidak mengubah definisi dinamika target menjadi digital. Simulasi numerik di komputer adalah satu komputasi; mekanisme yang disimulasikan adalah hal lain.
+
+##### Dinamika dan dekomposisi mekanistik
+
+Pada jaringan klasik, penjelasan komputasi dapat sering dipecah menurut urutan transformasi diskret dan fungsi komponen.
+
+Pada jaringan kontinu kita, unit pertama dan kedua masih mempunyai peran yang dapat dijelaskan. Tetapi proses antara tidak harus mempunyai urutan string digit seperti daftar instruksi mesin digital.
+
+Misalnya, $v(t)$ pada semua waktu ditentukan oleh hubungan diferensial. Kita dapat memeriksanya pada beberapa waktu, tetapi pemilihan titik waktu untuk mencatat nilai bukan bukti bahwa mekanisme sendiri melakukan langkah digit pada waktu itu.
+
+Piccinini membedakan dekomposisi komputasional digital dari dekomposisi mekanistik. Kesulitan menjelaskan dinamika kontinu melalui urutan string bukan berarti jaringan tidak mempunyai penjelasan berbasis bagian.
+
+Ada tiga penggunaan istilah algoritma jaringan yang perlu dipisahkan (K17 hlm. 220–221):
+
+1. Prosedur untuk menyesuaikan bobot jaringan.
+2. Aturan dinamika yang menghasilkan keluaran setelah masukan diberikan.
+3. Urutan beberapa jaringan, dengan hasil jaringan satu menjadi masukan jaringan berikutnya.
+
+Prosedur pertama bisa berupa program klasik. Yang kedua tidak harus berupa urutan transformasi digit. Yang ketiga mungkin dapat didekomposisi sebagai urutan operasi digit jika pada setiap antarmuka memang terdapat jenis dan urutan digit.
+
+##### Keacakan tidak membatalkan komputasi dengan sendirinya
+
+K17 hlm. 221 memberikan contoh keluaran acak yang dianggap tidak mempunyai relasi aturan yang relevan dengan input. Pembedaan itu berguna, tetapi frasa “keluaran acak” saja terlalu luas: aturan probabilistik yang ditetapkan juga dapat merupakan fungsi komputasi.
+
+Misalkan sistem menerima bit x dan memakai bit acak R yang bernilai 1 dengan peluang 1/4. Ia memberikan:
+
+```math
+Y=X\oplus R.
+```
+
+Maka:
+
+```math
+P(Y=X\mid X)=\frac34.
+```
+
+Ada relasi distribusi keluaran yang eksplisit dan peka terhadap nilai masukan. Jika fungsi mekanisme memang menghasilkan keluaran sesuai aturan peluang tertentu, ketidakpastian tidak dengan sendirinya membatalkan komputasi.
+
+Berbeda dari itu, sebuah benda yang kebetulan mengeluarkan sinyal acak, tanpa bukti fungsi pengolahan kendaraan dan aturan relevan, belum dibuktikan sebagai mekanisme komputasi.
+
+Penyaring anti-pancomputasional adalah fungsi, organisasi dan jenis aturan, bukan sekadar determinisme.
+
+##### Contoh laju aktivitas, tanpa klaim digitalisasi otak
+
+Istilah *firing rate* dalam model saraf biasanya mengacu pada laju kejadian pulsa atau spike, yang diestimasi dari suatu jendela waktu atau cara pemodelan lainnya.
+
+Buat data ilustrasi. Dalam jendela satu detik, terdapat 4 kejadian pada jalur A dan 6 kejadian pada jalur B.
+
+Rata-rata laju pada jendela itu:
+
+```math
+r_A=\frac4{1}=4\text{ kejadian/s}.
+```
+
+```math
+r_B=\frac6{1}=6\text{ kejadian/s}.
+```
+
+Andaikan dua model perhitungan memakai laju yang sama tetapi kejadian tersebar berbeda dalam waktu.
+
+Model A mempunyai empat pulsa pada waktu 0.1, 0.2, 0.8, dan 0.9 detik. Model C mempunyai empat pulsa pada waktu 0.1, 0.35, 0.6, dan 0.85 detik.
+
+Keduanya mempunyai laju rata-rata 4 kejadian/s. Namun, jarak antarwaktu pulsa berbeda.
+
+Jika suatu mekanisme peka terhadap jarak waktu kejadian, rata-rata laju saja mungkin tidak cukup untuk menjelaskan keluarannya.
+
+Kalau mekanisme hanya peka terhadap hitungan dalam jendela tertentu, detail waktu yang lain mungkin boleh diabstraksikan. Pilihan itu perlu bukti empiris, bukan asumsi untuk memudahkan model.
+
+##### Hipotesis neurosains dan batas analogi
+
+K17 membahas pekerjaan sejarah Nicholas Rashevsky dan kelompoknya yang memakai persamaan diferensial dan integral, dengan perhatian terhadap frekuensi kejadian neural dalam model.
+
+Piccinini menilai bahwa sebagian komputasi neural mungkin bukan digital maupun analog pada pengertian arsitektur yang telah ditentukan, tetapi membentuk kelas yang khas. Ini hipotesis dan posisi filosofis tentang jenis dinamika serta bukti yang diperlukan, bukan fakta bahwa otak telah terbukti bukan komputasi digital.
+
+Istilah *sui generis* berasal dari Latin dan berarti dari jenisnya sendiri. Dalam konteks ini, ia mengatakan mungkin dibutuhkan kelas penjelasan khusus, bukan bahwa analisis matematika tidak mungkin.
+
+Untuk menilai klaim tentang sistem biologis, perlu mengamati kondisi fungsi aktual:
+
+- Apakah unit membedakan input menjadi tipe fungsional tertentu?
+- Apakah urutan ruang/waktu berperan dalam transformasi?
+- Apakah rentang nilai kontinu bermakna bagi aktivitas?
+- Bagaimana tahap dengan keluaran yang cukup stabil diidentifikasi?
+- Apakah komputasi target memang memerlukan organisasi program, atau fungsi yang berbeda?
+
+Tipe masukan dan keluaran pada jaringan buatan bisa ditetapkan oleh perancang. Pada sistem biologis, kita tidak boleh menetapkan tipe hanya karena nyaman bagi teori komputasi.
+
+**Epistemologi.** Bukti model dapat berupa solusi persamaan atau kecocokan input-output. Bukti bahwa jaringan nyata melakukan komputasi dengan kelas kendaraan tertentu membutuhkan identifikasi mekanisme, fungsi, kondisi dan batasnya. Tidak satu pun persamaan contoh ini merupakan eksperimen biologis.
+
+**Sumber.** K17 Bab 13 §§6–8 hlm. 217–224: tipe digit dan urutan, trainabilitas, dinamika kontinu, dekomposisi, ragam jaringan nondigital dan relevansi bagi hipotesis saraf. Persamaan diferensial dua unit, ambang pembacaan, peluang dan contoh pulsa adalah elaborasi pedagogis baru. Hiperkomputabilitas jaringan kontinu dialokasikan ke bagian teori komputasi fisik selanjutnya.
+
+
+#### Latihan bertahap
+
+##### A. Unit, koneksi dan fungsi
+
+**1.** Definisikan unit masukan, tersembunyi dan keluaran pada sebuah jaringan.
+
+**2.** Jaringan mempunyai $h=x_1-x_2$, $y=3h$. Hitung h dan y untuk $(x_1,x_2)=(7,2)$.
+
+**3.** Tuliskan fungsi keseluruhan jaringan latihan 2 dalam bentuk langsung dari kedua masukan.
+
+**4.** Apakah diagram hubungan unit sendiri cukup untuk membuktikan adanya komputasi fungsional? Jelaskan.
+
+**5.** Jika sebuah komputer tersusun dari unit yang terhubung, mengapa “jaringan” belum cukup untuk membedakan sistem klasik dari sistem lainnya?
+
+**6.** Fungsi ambang T seperti pada pelajaran, hitung $T(-2),T(0),T(0.2)$.
+
+**7.** Unit $y=T(2x_1+2x_2-3)$ menerima bit. Susun hasil untuk empat kombinasi masukan.
+
+**8.** Unit $y=T(x_1+x_2-0.25)$ menerima bit. Apa fungsi Boolean yang terwujud?
+
+**9.** Nilai sebelum ambang pada unit adalah $z=2x-1$. Hitung keluaran untuk $x=0$ dan $x=1$.
+
+**10.** Jika dua nilai internal berbeda tetapi diklasifikasikan sebagai digit yang sama oleh mekanisme, apakah nilai fisiknya wajib identik?
+
+##### B. XOR, pelatihan dan instruksi
+
+**11.** Tuliskan empat hasil XOR pada pasangan 00, 01, 10, 11.
+
+**12.** Dalam bukti kemustahilan XOR satu unit ambang linear, mengapa kondisi untuk pasangan 00 memberi $b<0$?
+
+**13.** Dengan $w_1+b\ge0$, $w_2+b\ge0$ dan $b<0$, tunjukkan mengapa pasangan 11 tidak mungkin menghasilkan nol.
+
+**14.** Untuk jaringan XOR dua unit tersembunyi pada pelajaran, tentukan $h_1,h_2,y$ pada masukan $(0,1)$.
+
+**15.** Lakukan hal yang sama untuk masukan $(1,1)$.
+
+**16.** Unit $T(wx+b)$ memiliki $w=0$, $b=-0.5$; target saat $x=1$ adalah 1. Dengan laju koreksi $\eta=0.25$ dan aturan pada pelajaran, tentukan $w',b'$ dan prediksi setelah koreksi.
+
+**17.** Ulangi proses latihan 16 satu kali lagi menggunakan contoh yang sama dan keadaan yang telah diperbarui. Periksa apakah perubahan bobot masih diperlukan.
+
+**18.** Sebuah jaringan selesai dilatih dan memiliki bobot tetap. Saat penggunaan, ia menghasilkan fungsi kuadrat. Apakah keberadaan tahap pelatihan membuktikan jaringan sendiri menyimpan daftar instruksi prosedur kuadrat?
+
+**19.** Apa perbedaan prosedur pelatihan dari inferensi dengan bobot tetap?
+
+**20.** Sebuah jaringan fisik dengan bobot tertanam dan program digital terpisah mempunyai tabel masukan-keluaran sama. Apakah ini membuktikan kedua organisasi menjalankan program dengan cara sama?
+
+##### C. Tipe, urutan dan dinamika
+
+**21.** Gunakan klasifikasi tipe pada Bab 10.2 B: $[0,0.2]$ menjadi 0 dan $[0.8,1]$ menjadi 1. Tentukan klasifikasi 0.05, 0.5, 0.9 dan 0.8.
+
+**22.** Dua unit masukan di posisi 1 dan 2 memberi nilai 0.85 dan 0.1. Apa string yang dihasilkan? Bagaimana jika urutan unit dibalik?
+
+**23.** Jaringan memiliki masukan dan keluaran digit, tetapi setiap unit tersembunyi membawa nilai kontinu. Apakah antarmuka digital menuntut setiap unit tersembunyi memiliki keadaan berupa digit?
+
+**24.** Mesin $q_{k+1}=q_k\oplus x_k$ mulai dengan $q_0=0$. Tulis keadaan baru untuk masukan $1,1,0,1$.
+
+**25.** Mesin keadaan pada latihan 24 mempunyai masukan $0,0,0$. Tentukan jejak jika keadaan awal 1.
+
+**26.** Dalam model dua unit kontinu, ambil $a=0.5$, $u(0)=v(0)=0$. Tentukan $u(0)$ dari solusi, dan nilai batas u saat waktu menuju tak berhingga.
+
+**27.** Untuk model kontinu dan nilai a pada latihan 26, tentukan $v(0)$ serta nilai batas v.
+
+**28.** Untuk $a=1$, hitung kira-kira nilai $u(1)$ dan $v(1)$ dengan $e^{-1}\approx0.367879$.
+
+**29.** Dengan klasifikasi pada latihan 21, apakah $v(1)$ dari latihan 28 sudah merupakan digit sah? Mengapa?
+
+**30.** Untuk $a=1$, tentukan klasifikasi $v(4)=1-5e^{-4}$ menggunakan $e^{-4}\approx0.018316$.
+
+##### D. Nondigital, bukti dan hipotesis biologis
+
+**31.** Dalam model dua unit, masukan real a boleh mengambil semua nilai 0 sampai 1 dan keluaran berupa lintasan kontinu. Apakah kita sudah mendefinisikan string digit keluaran?
+
+**32.** Bila komputer digital menyimulasikan persamaan diferensial jaringan kontinu, apakah ini membuktikan bahwa sistem target melakukan langkah digit yang sama?
+
+**33.** Suatu jaringan dengan input bit x menghasilkan $Y=X\oplus R$, dengan $P(R=1)=1/5$ dan R independen. Hitung peluang Y sama dengan X.
+
+**34.** Apakah probabilitas keluaran dalam latihan 33 membuat fungsi pengolahan yang ditetapkan lenyap?
+
+**35.** Enam pulsa terhitung pada jendela 2 detik. Berapa laju rata-rata?
+
+**36.** Pada jendela 2 detik, jalur A memberi pulsa pada waktu 0.1, 0.2, 1.9 detik; jalur B pada 0.3, 1, 1.7. Hitung kedua laju rata-rata dan jelaskan perbedaan yang masih ada.
+
+**37.** Mengapa tidak boleh menetapkan sewenang-wenang setiap pulsa biologis sebagai digit 1 tanpa penjelasan empiris?
+
+**38.** Bedakan dekomposisi komputasi dalam langkah-langkah digit dari penjelasan mekanistik dinamika kontinu.
+
+**39.** Sebutkan tiga arti “algoritma jaringan” yang dibedakan K17, beserta apa yang berubah atau diolah pada tiap-tiapnya.
+
+**40.** Apakah posisi Piccinini bahwa komputasi neural mungkin membentuk kelas khusus merupakan teorema bahwa otak bukan digital dan bukan analog? Jelaskan.
+
+#### Kunci latihan
+
+##### A. Unit, koneksi dan fungsi
+
+**1.** Unit masukan mengambil kendaraan dari lingkungan yang relevan. Unit tersembunyi menjadi bagian proses internal. Unit keluaran memberikan hasil pada antarmuka keluaran. Istilah tersebut bergantung peran dalam model.
+
+**2.**
+
+```math
+h=7-2=5,\qquad y=3\cdot5=15.
+```
+
+**3.** Substitusikan definisi h:
+
+```math
+y=3(x_1-x_2).
+```
+
+**4.** Belum. Perlu menentukan aktivitas dan fungsi bagian, jenis kendaraan serta aturan yang diikuti. Diagram hubungan sendiri hanya memberi sebagian struktur.
+
+**5.** Komputer klasik dapat tersusun dari jaringan unit. Bentuk jaringan tidak menetapkan apakah dinamika dan antarmukanya digital, nondigital, klasik atau tidak.
+
+**6.** Karena ambang inklusif pada nol, hasil berturut-turut 0, 1, 1.
+
+**7.** Nilai sebelum ambang untuk 00, 01, 10 dan 11 adalah -3, -1, -1, 1. Hasil 0, 0, 0, 1; fungsi AND.
+
+**8.** Hasil 0 hanya pada 00 karena nilai -0.25. Kombinasi lain memberi 0.75 atau 1.75, sehingga hasil 1. Fungsi OR.
+
+**9.** Untuk 0, $z=-1$ sehingga hasil 0. Untuk 1, $z=1$ sehingga hasil 1.
+
+**10.** Tidak. Fungsi pengklasifikasian dapat menganggap beberapa nilai fisik ekuivalen bagi peran relevan.
+
+##### B. XOR, pelatihan dan instruksi
+
+**11.** XOR memberi 0, 1, 1, 0.
+
+**12.** Untuk kedua input nol, $z=b$. Karena XOR harus memberi 0 dan T memberi nol tepat untuk nilai negatif, $b<0$.
+
+**13.** Jumlah kedua sisi memberi $w_1+w_2+2b\ge0$. Maka $w_1+w_2+b\ge-b>0$. Jadi unit ambang akan memberi 1 pada masukan 11, padahal XOR memerlukan 0. Terjadi kontradiksi.
+
+**14.** Jumlah kedua masukan satu. Unit OR memberi 1; unit AND memberi 0. Keluaran $T(1-0-0.5)=1$. Maka $(h_1,h_2,y)=(1,0,1)$.
+
+**15.** Jumlah dua. Kedua unit tersembunyi memberi 1. Keluaran $T(1-1-0.5)=0$.
+
+**16.** Prediksi awal $T(-0.5)=0$, sehingga $e=1$. Koreksi:
+
+```math
+w'=0+0.25=0.25,\qquad b'=-0.5+0.25=-0.25.
+```
+
+Prediksi baru $T(0.25-0.25)=T(0)=1$.
+
+**17.** Kini kesalahan $e=1-1=0$. Bobot tidak berubah, sehingga $w''=0.25$ dan $b''=-0.25$. Prediksi tetap 1. Ini hanya menyatakan contoh tunggal tidak meminta koreksi lanjutan.
+
+**18.** Tidak. Pelatihan dapat mengatur hubungan yang menentukan fungsi jaringan. Keberadaan instruksi pada proses pelatihan tidak membuktikan jaringan itu sendiri menyimpan dan mengambil instruksi kuadrat.
+
+**19.** Pelatihan mengubah parameter sesuai prosedur yang dipilih. Inferensi dengan parameter tetap menghitung keluaran untuk masukan. Kedua proses dapat dijalankan dengan organisasi fisik atau perangkat lunak yang berbeda.
+
+**20.** Tidak. Kesetaraan fungsi masukan-keluaran tidak menetapkan urutan operasi internal, keberadaan program tersimpan atau cara pelaksanaan yang sama.
+
+##### C. Tipe, urutan dan dinamika
+
+**21.** 0.05 menghasilkan digit 0; 0.5 tidak sah; 0.9 dan 0.8 menghasilkan digit 1.
+
+**22.** 0.85 menjadi 1 dan 0.1 menjadi 0. Dalam urutan awal string 10, dibalik menjadi 01.
+
+**23.** Tidak. Tipe digit dapat didefinisikan pada antarmuka relevan walaupun dinamika internal memakai besaran kontinu.
+
+**24.** Keadaan baru berturut-turut $1,0,0,1$.
+
+**25.** Karena XOR dengan 0 mempertahankan bit, setiap keadaan baru 1. Jejak $1,1,1$.
+
+**26.** Solusi $u(t)=0.5(1-e^{-t})$. Maka $u(0)=0.5(1-1)=0$, batasnya 0.5.
+
+**27.** Solusi $v(t)=0.5(1-(1+t)e^{-t})$. Pada t=0, nilainya nol; jika waktu menuju tak berhingga, $(1+t)e^{-t}$ menuju nol, sehingga batas v adalah 0.5.
+
+**28.**
+
+```math
+u(1)=1-e^{-1}\approx0.632121.
+```
+
+```math
+v(1)=1-2e^{-1}\approx0.264242.
+```
+
+**29.** Tidak. Nilai 0.264242 berada antara 0.2 dan 0.8, daerah yang tidak ditetapkan sebagai digit sah.
+
+**30.**
+
+```math
+v(4)\approx1-5(0.018316)=0.90842.
+```
+
+Karena nilai berada pada $[0.8,1]$, klasifikasinya 1 dalam model ideal.
+
+##### D. Nondigital, bukti dan hipotesis biologis
+
+**31.** Tidak. Keluaran ditetapkan sebagai lintasan kontinu, tanpa klasifikasi berhingga dan urutan token digit. Jika aktivitas itu merupakan fungsi pengolahan kendaraan, komputasinya dapat nondigital.
+
+**32.** Tidak. Komputer host menjalankan simulasi diskret. Penjelasan dinamika target masih harus mengikuti kendaraan dan aktivitas yang diklaim nyata pada sistem target.
+
+**33.** Y sama dengan X jika $R=0$:
+
+```math
+P(Y=X\mid X)=1-\frac15=\frac45.
+```
+
+**34.** Tidak. Terdapat relasi peluang yang eksplisit antara masukan dan keluaran. Jika mekanisme berfungsi mengikuti aturan probabilistik tersebut, ia tetap melakukan pengolahan menurut aturan.
+
+**35.**
+
+```math
+r=\frac62=3\text{ kejadian/s}.
+```
+
+**36.** Keduanya memberi $3/2=1.5$ kejadian/s. Jarak waktu pulsa A adalah 0.1 dan 1.7 detik; jarak waktu pulsa B adalah 0.7 dan 0.7 detik. Laju rata-rata sama, distribusi waktu aktivitas berbeda.
+
+**37.** Tipe digit harus relevan bagi fungsi target, bukan hanya penamaan peneliti. Dibutuhkan bukti mekanisme membedakan tipe dan menggunakannya menurut aturan yang diklaim; mungkin waktu atau hubungan lain justru penting.
+
+**38.** Langkah digital mempunyai keadaan digit terurut dan aturan transisi yang terdefinisi. Dinamika kontinu bisa dijelaskan melalui pengaruh dan perubahan variabel komponen tanpa memecahnya menjadi urutan transformasi string digit.
+
+**39.** Pertama, prosedur pelatihan untuk mengubah parameter. Kedua, dinamika yang menghasilkan keluaran jaringan dari masukan. Ketiga, urutan beberapa jaringan yang meneruskan hasil antarunit atau antarmodul. Hanya jika antarmuka dan aturan memenuhi kondisi yang tepat, urutan terakhir dapat dipahami sebagai transformasi klasik string digit.
+
+**40.** Tidak. Posisi tersebut merupakan hipotesis dan evaluasi filosofis mengenai cara menjelaskan dinamika biologis. Diperlukan bukti mengenai unit, kendaraan, waktu dan fungsi aktual. Bentuk model matematis saja tidak menetapkan klasifikasi target.
+
+#### Evaluasi mandiri
+
+Berikan empat poin untuk setiap jawaban lengkap. Target 32/40, termasuk E3, E7 dan E10 karena memeriksa batas fungsi, antarmuka, dan bukti biologis.
+
+**E1.** Jaringan mempunyai $h_1=2x_1+x_2$, $h_2=x_1-x_2$, dan $y=h_1+h_2$. Tentukan fungsi keseluruhan serta hasil untuk $(x_1,x_2)=(3,4)$.
+
+**E2.** Tentukan tabel fungsi $y=T(1-x_1-x_2-0.5)$ pada dua masukan bit. Identifikasi operasi Boolean.
+
+**E3.** Andaikan satu unit ambang $T(w_1x_1+w_2x_2+b)$ menghitung XOR. Dari tiga pasangan masukan 00, 01 dan 10, turunkan kontradiksi untuk pasangan 11.
+
+**E4.** Unit model mempunyai $w=-1$, $b=0$, masukan $x=1$ dan target 1. Gunakan aturan koreksi bab ini dengan $\eta=1/2$. Hitung prediksi awal, kesalahan, bobot dan bias baru, lalu prediksi baru.
+
+**E5.** Jaringan XOR dari bagian pelajaran memiliki dua unit tersembunyi. Berikan seluruh jejak $h_1,h_2,y$ untuk empat input dan jelaskan mengapa penentuan bobot melalui analisis tabel bukan bukti adanya pelaksanaan program.
+
+**E6.** Untuk model dua unit kontinu $u'=a-u$, $v'=u-v$ dan solusi pada pelajaran, buktikan dengan diferensiasi bahwa kedua solusi memenuhi persamaan serta kondisi awal nol.
+
+**E7.** Pada $a=1$, bandingkan keluaran $v(t)$ untuk $t=2$ dan $t=4$ memakai klasifikasi tipe 0 dan 1 pada pelajaran: $e^{-2}\approx0.135335$, $e^{-4}\approx0.018316$. Jelaskan mengapa dinamika internal kontinu dapat menghasilkan keluaran digital dengan kontrak pembacaan tertentu.
+
+**E8.** Jaringan menghasilkan bit X yang dibalik dengan peluang 1/10 memakai sumber acak independen. Berapa peluang hasil 1 bila masukan 0? Bila masukan 1? Mengapa pemetaan peluang ini merupakan aturan tetapi bukan hasil deterministik?
+
+**E9.** Dua rangkaian kejadian pada jendela satu detik: A pada waktu 0.05, 0.10, 0.15, 0.2; B pada 0.1, 0.3, 0.5, 0.7. Hitung rata-rata laju dan interval antar kejadian. Apakah persamaan laju membuktikan kedua rangkaian identik bagi semua model pengolah?
+
+**E10.** Seorang peneliti menjalankan jaringan diskret yang memprediksi perilaku sebagian sistem biologis. Ia menyimpulkan seluruh otak merupakan mekanisme digital klasik yang mengeksekusi program tersebut. Jelaskan tiga syarat bukti yang belum dibenarkan, perbedaan simulasi dan target, serta satu alternatif kategori komputasi.
+
+#### Pembahasan evaluasi
+
+**E1.** Substitusikan dua hasil tersembunyi:
+
+```math
+y=(2x_1+x_2)+(x_1-x_2)=3x_1.
+```
+
+Pada $x_1=3$, hasil 9. Variabel $x_2$ dibatalkan dalam fungsi keseluruhan; hal itu tidak menghapus aktivitas bagian pada model internal.
+
+**E2.** Ekspresi sebelum ambang adalah $0.5-x_1-x_2$. Untuk 00, nilainya 0.5; untuk 01 dan 10 nilainya -0.5; untuk 11 nilainya -1.5. Keluaran 1, 0, 0, 0. Fungsi NOR (negasi OR).
+
+**E3.** Pasangan 00 mensyaratkan $b<0$. Pasangan 10 dan 01 mensyaratkan $w_1+b\ge0$ dan $w_2+b\ge0$. Jumlah keduanya memberi $w_1+w_2+2b\ge0$ sehingga $w_1+w_2+b\ge-b>0$. Hasil 11 akan 1, berlawanan dengan XOR. Bukti berlaku bagi unit ambang linear yang diberikan.
+
+**E4.** Awal $T(-1)=0$, maka $e=1-0=1$. Koreksi:
+
+```math
+w'=-1+\frac12=-\frac12,\qquad
+b'=0+\frac12=\frac12.
+```
+
+Prediksi baru:
+
+```math
+T\left(-\frac12+\frac12\right)=T(0)=1.
+```
+
+Ini perbaikan terhadap contoh tersebut, bukan bukti seluruh data berhasil dipelajari.
+
+**E5.**
+
+| Input | $h_1$ | $h_2$ | $y$ |
+| --- | --- | --- | --- |
+| 00 | 0 | 0 | 0 |
+| 01 | 1 | 0 | 1 |
+| 10 | 1 | 0 | 1 |
+| 11 | 1 | 1 | 0 |
+
+Penentuan bobot berdasarkan logika menetapkan hubungan fungsi. Tidak ada kesimpulan bahwa jaringan mempunyai daftar instruksi internal yang diambil pemroses. Pelaksanaan program yang mungkin digunakan komputer untuk mensimulasikan jaringan berbeda dari fungsi jaringan sendiri.
+
+**E6.** Solusi pertama $u(t)=a(1-e^{-t})$. Turunannya $ae^{-t}=a-u$. Saat $t=0$, u bernilai nol.
+
+Solusi kedua $v(t)=a(1-(1+t)e^{-t})$. Turunannya $at e^{-t}$. Selisih:
+
+```math
+u-v=a(1-e^{-t})-a(1-(1+t)e^{-t})
+=at e^{-t}.
+```
+
+Maka $v'=u-v$ dan $v(0)=a(1-1)=0$. Kedua persamaan dan kondisi awal terpenuhi secara matematis.
+
+**E7.**
+
+```math
+v(2)=1-3e^{-2}\approx0.593995.
+```
+
+```math
+v(4)=1-5e^{-4}\approx0.90842.
+```
+
+Pada waktu 2, keluaran masih di luar kelas digit yang sah; waktu 4 sudah berada dalam kelas 1. Dengan $a=0$, keluaran v tetap 0, sehingga pembacaan yang dipilih pada waktu 4 membedakan dua input model. Tetapi pemilihan waktu dan toleransi harus bagian kontrak; tidak berarti seluruh waktu internal menerima nilai digit.
+
+**E8.** Jika masukan 0, hasil 1 terjadi saat pembalikan, peluang 1/10. Jika masukan 1, hasil 1 terjadi saat tidak dibalik, peluang 9/10. Distribusi keluaran bergantung pada masukan dan aturan acak, tetapi keluaran satu kejadian tidak ditentukan hanya oleh X.
+
+**E9.** Laju keduanya $4/1=4$ kejadian/s. Jarak antarpulsa A adalah 0.05, 0.05, 0.05 detik; B adalah 0.2, 0.2, 0.2 detik. Pengolah yang peka terhadap interval dapat merespons berbeda walaupun hitungan total pada jendela sama.
+
+**E10.** Prediksi perilaku belum menjelaskan kendaraan digital aktual (termasuk tipe dan urutan). Ia juga belum mengidentifikasi organisasi langkah diskret, dan tidak membuktikan adanya program sebagai kendaraan instruksi yang disimpan serta dikendalikan pemroses.
+
+Komputer host dapat menjalankan simulasi diskret walaupun sistem target mempunyai dinamika lain. Alternatifnya antara lain komputasi nondigital kontinu atau jenis aktivitas komputasi neural yang membutuhkan klasifikasi khusus, jika bukti mekanistik mendukung. Klaim tentang seluruh otak tidak ditetapkan oleh keberhasilan model pada sebagian perilaku.
+
+#### Rangkuman
+
+- Jaringan adalah bentuk organisasi unit; jaringan tidak otomatis menentukan jenis komputasi.
+- Unit ambang dapat mewujudkan operasi Boolean. XOR tidak dapat dinyatakan dengan satu unit ambang linear dua masukan tetapi dapat dibentuk dengan dua unit tersembunyi yang sesuai.
+- Pelatihan, dinamika setelah pelatihan, dan eksekusi program adalah tiga peran berbeda. Kesetaraan input-output tidak membuktikan organisasi program sama.
+- Antarmuka digit dapat diwujudkan dengan dinamika internal kontinu apabila klasifikasi tipe, urutan, waktu pembacaan, dan fungsi pengolahan ditetapkan serta dipenuhi.
+- Komputasi generik nondigital dapat melibatkan kendaraan yang tidak berupa string digit. Keacakan saja tidak menghilangkan komputasi yang mengikuti aturan probabilistik fungsional.
+- Model tentang otak bukan bukti bahwa otak memiliki kelas organisasi yang sama. Pilihan kendaraan dan dinamika biologis membutuhkan bukti empiris.
+
+##### Kredit sumber
+
+K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press (2015), Bab 13 hlm. 206–215 dan 217–224, dibaca dari edisi pengguna. Atribusi perdebatan McCulloch–Pitts, Rosenblatt, Widrow–Hoff, Roth dan Rashevsky mengikuti pembahasan K17; tidak mengklaim pembacaan seluruh karya primer mereka. Seluruh contoh persamaan, tabel, pembuktian, latihan dan pembahasan orisinal. Model dan hitungan tidak diklaim sebagai pengukuran biologis.
 
 ### Bab 11.1 A — Komputasi yang menggunakan pilihan dan peluang
 
@@ -208450,6 +214814,1374 @@ Independensi membuat probabilitas pola galat merupakan hasil kali. Tanpa itu, ga
 E9. (1) Konstanta real informasi tak hingga harus dapat dipersiapkan dan dibaca sampai presisi yang diminta, belum ditunjukkan. (2) Perlu fungsi target yang ditentukan sebelum proses, bukan nilai yang sekadar dikodekan tak diketahui dalam konstanta. (3) Proses harus dapat diulang. (4) Input yang diminta harus dapat dipilih. (5) Operasi tak hingga seketika dan penyediaan konstanta memerlukan realisasi fisik yang belum dibuktikan. (6) Tidak ada bukti bahwa perangkat bekerja benar dalam kondisi nyata, termasuk noise dan pengukuran. Teorema di atas model bermakna tetapi tidak menunjukkan perangkat yang memenuhi enam sub-kriteria; kesimpulan mengenai modest tidak mengikuti.
 
 E10. Periksa apakah input/output terbaca termasuk tanda hasil akhir dan toleransi, target fungsi dan domain dinyatakan independen, pengulangan benar-benar memakai kondisi relevan yang sama, input dapat dipilih, perangkat dan kondisi fisik dapat direalisasikan, dan reliabilitas dibanding target dibuktikan atau diukur secara layak. Keluaran digital dan pengulangan mendukung sebagian kriteria, tetapi tidak membuktikan target benar, seluruh domain, atau nilai di luar domain. Bedakan pengujian yang sudah dilakukan dari ketidakpastian yang masih ada.
+
+### Bab 11.1 E — Hiperkalkulasi dan batas klaim fisik
+
+Jika suatu model memiliki aturan lebih kuat daripada mesin Turing, model tersebut dapat menyelesaikan persoalan yang tidak dapat diputus oleh mesin Turing standar. Tetapi kesimpulan itu masih dapat berupa matematika bersyarat. Untuk menyatakan bahwa alam atau perangkat nyata menyediakan kemampuan tersebut, dibutuhkan evidence tambahan.
+
+Dalam bagian ini kita mengikuti studi kasus Gualterio Piccinini, *Physical Computation: A Mechanistic Account* (2015), Ch. 15–16. Proposal yang dibahas adalah proposal dalam sumber tersebut; bukan laporan bahwa perangkat tertentu telah dibuat atau status riset terkini.
+
+#### PCO11.13 — Bilangan real, ketaktentuan dan hiperkalkulasi semu
+
+##### Arti hiperkalkulasi
+
+Awalan *hyper-* berasal dari Yunani *hyper*, melampaui. Hiperkalkulasi (*hypercomputation*) menunjuk pada kemampuan memperoleh nilai fungsi yang tidak dapat dihitung mesin Turing biasa.
+
+Piccinini membedakan hiperkalkulator genuine dan spurious (asli dalam pengertian fungsional yang dimaksud, dan semu). Dalam kerangkanya, sistem yang bahkan tidak memenuhi empat kriteria awal usability (input-output terbaca, target independen, repeatability, settability) tidak menunjukkan hiperkalkulasi yang dapat dipakai. Sebuah model genuine secara konseptual masih harus diuji apakah dapat dibangun secara fisik dan andal.
+
+Kita tidak menjadikan kata "genuine" sebagai sertifikat perangkat nyata. Itu klasifikasi awal menurut rancangan dan fungsi. Untuk refutasi modest Physical CT, seluruh syarat harus didukung.
+
+##### Bilangan real komputabel
+
+Bilangan real $x$ disebut komputabel jika ada algoritme yang, diberi bilangan asli $n$, menghasilkan rasional $q_n$ dengan jaminan
+
+```math
+|x-q_n|\le 2^{-n}.
+```
+
+Ini satu formulasi standar menggunakan aproksimasi efektif. Pengguna tidak memerlukan seluruh ekspansi tak hingga sekaligus. Ia dapat meminta presisi yang lebih tinggi sesuai kebutuhan.
+
+Sebagai contoh, untuk $x=1/3$, algoritme dapat selalu mengeluarkan $q_n=1/3$ tepat. Untuk $\sqrt2$, kita dapat melakukan bagi dua pada interval awal $[1,2]$ dengan membandingkan kuadrat titik tengah rasional terhadap 2. Setelah $n$ pembagian, lebar interval $2^{-n}$. Ambil salah satu ujung atau titik tengah; diperoleh galat paling banyak $2^{-n}$. Semua perbandingan bisa dilakukan dengan aritmetika rasional efektif.
+
+Definisi tidak mengatakan semua real komputabel rasional, atau bahwa semua bilangan irasional tidak dapat dihitung. Yang penting adalah adanya aturan aproksimasi dengan batas kesalahan efektif.
+
+Ada hanya terhitung banyak string program berhingga dari alfabet berhingga. Setiap program yang benar-benar memberikan aproksimasi seperti di atas menentukan paling banyak satu real: jika dua real $x,y$ memenuhi jaminan untuk output yang sama, maka $|x-y|\le 2^{1-n}$ untuk setiap $n$, sehingga $x=y$.
+
+Jadi real komputabel paling banyak terhitung. Sementara $\mathbb R$ tak terhitung. Maka terdapat real yang tidak komputabel; bahkan sebanyak tak terhitung.
+
+Dalam interval berhingga dengan ukuran Lebesgue (model distribusi kontinu tanpa atom), setiap titik memiliki peluang nol. Gabungan terhitung titik tetap memiliki peluang nol. Oleh karena itu real yang dipilih mengikuti distribusi absolut kontinu, misalnya seragam pada $[0,1]$, dengan peluang satu bukan real komputabel. Kita harus menyatakan distribusinya; jika pembangkit selalu memberikan $1/3$, probabilitas komputabel satu, bukan nol.
+
+##### Bagaimana sebuah konstanta bisa menyembunyikan jawaban tak terkomputasi
+
+Ambil bahasa $A\subseteq\mathbb N$ yang karakteristiknya tak komputabel, contohnya himpunan kode mesin yang berhenti pada masukan tertentu. Definisikan $b_i=1$ jika $i\in A$ dan $b_i=0$ jika tidak.
+
+Secara matematis kita dapat menyimpan seluruh urutan tersebut dalam bilangan real
+
+```math
+r=\sum_{i=0}^{\infty} \frac{2b_i}{3^{i+1}}.
+```
+
+Deret konvergen karena dibatasi oleh $\sum_{i=0}^\infty 2/3^{i+1}=1$. Bentuk digit ternary (basis tiga) memakai digit 0 atau 2. Pengodean ini satu-satu untuk urutan bit: jika dua urutan pertama berbeda pada indeks $k$, selisih suku pertama berbeda $2/3^{k+1}$, sedangkan seluruh selisih ekor tidak lebih dari $1/3^{k+1}$. Jadi hasil berbeda sedikitnya $1/3^{k+1}$.
+
+Jika diberikan $r$ dalam model real eksak, kita dapat menguji digit pertama: dengan $t=3r$, bila $b_0=0$ maka $0\le t\le1$, bila $b_0=1$ maka $2\le t\le3$. Bandingkan dengan $3/2$, keluarkan bit yang sesuai, lalu ganti $r\leftarrow 3r-2b_0$ untuk menggeser digit. Ulangi sampai indeks yang diminta.
+
+Di sini setiap operasi merupakan aritmetika/perbandingan real eksak. Dalam model yang mengizinkan konstanta $r$ tak komputabel sebagai input bawaan, kita bisa membaca jawaban tentang $A$. Tetapi ini bukan algoritme Turing yang menciptakan informasi tersebut dari nol: informasi sudah terdapat dalam konstanta. Model telah diberikan sumber daya baru, setara informasi oracle pada pengodean ini.
+
+Jika $r$ komputabel dalam pengertian aproksimasi efektif, kita bahkan dapat menemukan setiap bit $b_i$ melalui pendekatan dengan presisi yang cukup tinggi. Setelah $i$ penggeseran eksak, kesalahan pendekatan mula-mula diperbesar $3^i$, tetapi dua kelas digit mempunyai celah. Ambil galat awal kurang dari $3^{-(i+2)}/4$, maka selama tahap sampai $i$ pemilihan digit melalui ambang tetap dapat dilakukan benar. Dengan demikian komputabilitas $r$ akan mengimplikasikan komputabilitas karakteristik $A$, kontradiksi. Jadi konstanta yang diperlukan dalam contoh memang tidak komputabel.
+
+##### Mengapa presisi tidak boleh menjadi biaya gratis
+
+Pertimbangkan dua real yang digitnya sama hingga indeks $k-1$, berbeda pada indeks $k$. Jaraknya dapat berorde $3^{-k}$. Untuk membedakan dua real semacam itu secara andal dari pengukuran yang memiliki resolusi tetap, semakin besar $k$, semakin sulit.
+
+Perangkat yang diklaim membaca $b_i$ dari konstanta tak komputabel harus mempertahankan konstanta bersesuaian, dapat memilih indeks input, melakukan pembacaan dengan presisi yang dibutuhkan, dan mendeteksi kegagalan. Tidak ada jaminan konstruksi fisik demikian hanya dari definisi deret.
+
+Piccinini (Ch. 15 pp. 257–259) membahas model Blum–Cucker–Shub–Smale yang memberi akses terhadap aritmetika eksak real dan konstanta tertentu. Itu dapat menjadi teori matematis yang sah dengan model biaya sendiri. Tetapi menggunakannya untuk membuktikan keberadaan alat nyata membutuhkan argumen tambahan tentang representasi, persiapan, kontrol dan presisi.
+
+Jangan menganggap semua komputasi real eksak tidak berguna. Fungsi seperti $x\mapsto x+1$ adalah operasi yang dapat dihitung dalam analisis komputabel ketika diberikan informasi aproksimasi input yang tepat. Jika input diberikan sebagai oracle real yang tidak komputabel, operasi relatif terhadap oracle juga dapat dilakukan. Yang tidak sah ialah menyimpulkan bahwa nilai input tak komputabel dapat dibuat dari prosedur efektif hanya karena kita mampu mendefinisikan transformasi.
+
+##### Ketaktentuan: keluaran acak bukan fungsi yang ditargetkan
+
+Pada komputasi probabilistik sebelumnya, kita menggunakan bit acak adil untuk menyelesaikan pertanyaan yang sudah ditetapkan. Di sini kita membedakan sumber bit acak dari mesin yang menghitung suatu fungsi.
+
+Misalkan $X=(X_0,X_1,\ldots)$ adalah urutan bit independen adil yang tak hingga. Untuk suatu urutan tetap $s$, peluang bahwa $k$ bit awal persis sama dengan $s$ adalah $2^{-k}$. Kejadian bahwa seluruh urutan sama dengan $s$ merupakan irisan semua kejadian prefiks itu. Dengan kontinuitas ukuran peluang untuk kejadian menurun,
+
+```math
+\Pr[X=s]=\lim_{k\to\infty}2^{-k}=0.
+```
+
+Ada paling banyak terhitung urutan tak hingga komputabel, karena tiap urutan komputabel memiliki program berhingga yang menghasilkan bit ke-$n$ bila diberi $n$. Gabungan kejadian terhitung dengan peluang nol mempunyai peluang nol. Maka dengan peluang satu, urutan bit acak ideal tidak komputabel.
+
+Ini bukan klaim bahwa semua urutan acak konkret ada hingga tak hingga, atau bahwa setiap string acak berhingga tidak dapat dihitung. Setiap string berhingga dapat disimpan dan dibaca oleh program berhingga. Hasil matematis di atas adalah mengenai distribusi urutan tak hingga ideal dan mengandaikan independensi dan keadilan bit.
+
+Lebih penting, urutan tak komputabel hampir pasti bukan berarti kita memperoleh nilai sebuah fungsi nonkomputabel tertentu yang ditargetkan. Peluang bahwa urutan ideal sama dengan karakteristik masalah berhenti tertentu juga nol. Bahkan bila beberapa prefiks kebetulan sama, itu tidak memberikan metode memilih indeks dan mengetahui bit benar untuk target.
+
+Piccinini pp. 260–261 menggunakan contoh deret kejadian acak untuk menunjukkan kelemahan bold Physical CT: jika semua proses acak direduksi menjadi satu urutan yang harus dapat dihitung mesin Turing deterministik, klaim terlalu luas. Namun sumber acak tidak otomatis memenuhi aturan target independen, kemampuan memilih indeks output yang diinginkan, dan keterulangan riwayat.
+
+Kita tetap bisa membangun model probabilistik yang memiliki fungsi target independen dan distribusi hasil berulang, seperti RP atau BPP. Penggunaan bit acak sebagai sumber daya dalam algoritme berbeda dengan menamai seluruh urutan acak sebagai fungsi yang dihitung.
+
+##### Pisahkan empat pertanyaan
+
+Ketika membaca klaim "model real atau acak melampaui Turing", tanyakan:
+
+1. Apakah yang dibuktikan adalah adanya objek tak komputabel, atau algoritme yang dapat menghasilkan nilai target?
+2. Apakah model memperoleh oracle, konstanta tak komputabel, atau pengukuran eksak sebagai asumsi?
+3. Apakah sumber daya itu tersedia secara fisik dan dapat dibaca sesuai presisi yang dibutuhkan?
+4. Apakah input-output dan kriteria keberhasilan ditentukan sebelum proses?
+
+Jawaban pada pertanyaan pertama adalah fakta matematika; pertanyaan ketiga memerlukan evidence fisik. Jangan mengganti evidence tersebut dengan sekadar menyebut kardinalitas real.
+
+#### PCO11.14 — Supertask, relativitas dan kendala hiperkalkulasi
+
+##### Deret geometri dan supertask
+
+*Supertask* adalah gagasan menyelesaikan tak hingga banyak tindakan dalam waktu berhingga. Awalan *super-* menekankan melampaui tugas biasa. Secara matematis, jumlah tak hingga durasi positif dapat berhingga.
+
+Ambil durasi langkah ke-$j$ sebesar $\tau/2^{j-1}$, untuk $j=1,2,\ldots$ dan $\tau>0$. Jumlah waktu $N$ langkah adalah
+
+```math
+\sum_{j=1}^N\frac{\tau}{2^{j-1}}
+=2\tau(1-2^{-N}).
+```
+
+Limitnya $2\tau$. Tidak terdapat indeks langkah terakhir: untuk setiap indeks berhingga, masih ada langkah sesudahnya. "Sampai limit" bukan langkah biasa dengan nomor natural terbesar.
+
+Secara aritmetis, deret ini benar. Namun aturan durasi tidak membuktikan sebuah mesin dapat memperpendek operasi secara tidak terbatas. Kita harus membedakan kebenaran deret konvergen dari klaim kendali fisik.
+
+##### Mesin Turing dipercepat sebagai model kondisional
+
+Ambil program $M$ dan masukan $w$. Bayangkan model ideal yang mensimulasikan langkah $M$ dengan durasi berurutan seperti di atas. Penanda $b$ disiapkan 0; jika $M$ berhenti pada langkah berhingga, ubah penanda ke 1 dan biarkan tetap.
+
+Jika model menjamin bahwa pengamat dapat membaca penanda final sesudah waktu batas $2\tau$ serta bahwa semua langkah yang diperlukan dapat dilaksanakan tanpa kegagalan, maka jawaban 1 tepat bila $M$ berhenti. Jika $M$ tidak pernah berhenti, tak ada perubahan penanda sehingga jawaban 0.
+
+Ini adalah deduksi kondisional: kita telah menambahkan operasi supertask dan pembacaan sesudah limit. Deduksi tidak melanggar teorema ketakterputusan karena mesin Turing biasa tidak memiliki operasi tersebut.
+
+Menariknya, tidak semua deret langkah memberi keadaan limit yang jelas. Misalnya penanda berganti 0,1,0,1 terus-menerus; keadaan penanda tidak mempunyai limit unik. Karena itu kemampuan membaca keadaan final perlu dibuktikan atau dinyatakan sebagai asumsi, bukan diambil dari konvergensi waktu saja.
+
+Piccinini membahas mesin berakselerasi pada pp. 265–266. Salah satu proposal matematis melibatkan mesin yang membuat salinan lebih kecil dan lebih cepat, lalu melanjutkan rantai tersebut. Sumber menyoroti masalah realisasi pembagian materi tak terbatas. Kita tidak perlu merancang teknologi itu untuk memahami batas klaim: pembuktian bahwa jumlah waktu konvergen tidak menyelesaikan ukuran komponen, kebutuhan energi, penyimpanan, sinyal dan reliabilitas.
+
+##### Gagasan relativistik Malament–Hogarth
+
+Dalam fisika relativitas, waktu yang diukur sepanjang lintasan pengamat disebut waktu wajar (*proper time*). Lintasan berbeda dapat memiliki waktu wajar yang berbeda.
+
+Suatu ruangwaktu Malament–Hogarth secara ideal memiliki titik $p$ pada lintasan pengamat berdurasi wajar berhingga, dan lintasan waktu lain dengan durasi wajar tak hingga yang seluruhnya berada dalam masa lalu kausal $p$ dalam pengertian yang relevan. Model ini memungkinkan pertanyaan matematis berikut: jika sebuah mesin berjalan sepanjang lintasan tak hingga dan mengirim sinyal bila berhenti, dapatkah pengamat menerima hasil sebelum mencapai $p$?
+
+Sketsa kondisional dari Ch. 16 pp. 266–268:
+
+- Tentukan input dan program $M$.
+- Pada lintasan dengan waktu wajar tak hingga, tempatkan mesin yang menjalankan $M$ dan memancarkan sinyal jika berhenti.
+- Pengamat berada pada lintasan berhingga menuju peristiwa $p$.
+- Jika suatu sinyal sah diterima, jawab ya; bila tiba di titik baca tanpa sinyal dan seluruh syarat model terpenuhi, jawab tidak.
+
+Jika semua asumsi komunikasi dan ketersediaan sumber daya terpenuhi, mesin berhenti pada suatu tahap berhingga tepat bila pengamat dapat menerima sinyal dalam jangka wajar berhingga pengamat. Ini menyerupai pemutus HALT dalam model yang lebih kuat.
+
+Tidak boleh menyimpulkan bahwa sekadar gravitasi atau dilatasi waktu biasa sudah menyediakan operasi demikian. Properti geometris khusus, hubungan kausal, dan kemampuan pengamat mengidentifikasi peristiwa batas adalah asumsi inti.
+
+##### Uji usability proposal relativistik
+
+Piccinini §3 pp. 267–270 menguraikan kendala.
+
+**Keterbacaan.** Ketiadaan sinyal bisa berarti program tidak berhenti, tetapi juga pemancar rusak, sinyal tidak sampai, atau penerima gagal membaca. Untuk memastikan bahwa ketiadaan sinyal benar berarti tidak berhenti, dibutuhkan bukti keandalan keseluruhan jalur dan adanya peristiwa batas yang dikenali.
+
+**Target independen.** HALT ditentukan sebelum proses, jadi syarat ini dapat dipenuhi oleh rancangan matematis.
+
+**Repeatability.** Jika hanya ada satu peristiwa ruangwaktu yang dapat dipakai satu kali, penggunaan ulang atau pemeriksaan input lain belum tersedia. Proposal dengan beberapa peristiwa akses dapat mencoba mengatasi ini, tetapi aksesnya masih asumsi fisik.
+
+**Settability.** Menyiapkan mesin dengan input pilihan memenuhi syarat secara konseptual. Mengambil kembali mesin tidak harus mungkin; input baru dapat memakai perangkat lain jika tersedia.
+
+**Constructibility.** Adanya solusi persamaan relativitas dengan properti tertentu tidak sama dengan bukti bahwa kondisi yang diperlukan dapat dicapai secara fisik. Akses lokasi, persediaan penyimpanan untuk proses tak berhenti, energi, dan kontrol lintasan adalah persoalan yang harus dipenuhi. Sumber membahas hipotesis lingkungan lubang hitam, sinyal dan penyimpanan tidak terbatas sebagai proposal, bukan perangkat nyata yang dapat digunakan.
+
+**Reliability.** Mesin, pemancar dan penerima perlu beroperasi dalam kondisi yang dijanjikan. Pada model yang menuntut waktu operasi mesin tak hingga, kegagalan perangkat bisa merusak interpretasi "tidak ada sinyal". Selain itu, distorsi sinyal dan kebutuhan presisi waktu pengukuran dapat membuat hasil tidak dapat dibaca. Sumber membahas tantangan tersebut sebagai hambatan terhadap realisasi.
+
+Hasil analisis tidak membuktikan semua ruangwaktu hipotetis mustahil. Ia menunjukkan kesenjangan antara konsistensi model matematika, hukum fisika yang dilaporkan, dan kemampuan membangun alat terpercaya. Piccinini menilai kandidat tersebut belum memenuhi evidence yang dibutuhkan pada pembahasan tahun 2015.
+
+#### PCO11.15 — Jaringan analog dan kuantum dalam tesis fisik sederhana
+
+##### Pisahkan tiga jenis jaringan
+
+Dalam Ch. 16 §4 pp. 270–272, Piccinini membahas jaringan saraf sebagai salah satu kandidat komputasi yang diklaim dapat melampaui Turing. Kita harus membedakan struktur, variabel yang terkait, dan domain masukan-keluaran.
+
+**Jaringan feedforward berhingga dengan input-output digital berhingga.** Jaringan tetap memetakan sejumlah bit masukan menuju sejumlah bit output. Secara ekstensional, jika relasi tersebut merupakan fungsi deterministik total pada domain berhingga, ada rangkaian Boolean berhingga yang menghitung fungsi sama. Bukti melalui tabel kebenaran: setiap masukan ya dapat diwakili konjungsi literal yang benar tepat untuk masukan itu, gabungkan semuanya dengan OR.
+
+Misalnya jaringan tiga input mengeluarkan satu jika input adalah 001 atau 111. Fungsi yang setara:
+
+```math
+(\neg x\land\neg y\land z)\lor(x\land y\land z).
+```
+
+Keberadaan rangkaian berhingga tidak menjamin efisiensi; tabel dapat eksponensial dalam jumlah bit input. Juga untuk keluarga jaringan dengan panjang berubah, kita memerlukan uniformitas efektif. Jangan menganggap rangkaian luar yang eksis untuk setiap panjang pasti memiliki pembuat yang komputabel.
+
+**Jaringan recurrent dengan keadaan internal berhingga.** Recurrent berarti keluaran/input keadaan sebelumnya dapat memberi pengaruh pada langkah berikutnya. Jika jumlah unit tetap dan setiap unit hanya punya himpunan keadaan relevan berhingga, keadaan gabungan juga berhingga. Sebagai contoh, lima unit biner memiliki paling banyak $2^5$ kombinasi internal. Jika aturan transisi bergantung pada input dan keadaan gabungan, kita dapat membangun automaton berhingga yang memodelkannya.
+
+Syarat keadaan berhingga penting. Jumlah unit berhingga yang masing-masing memiliki keadaan kontinu eksak tidak berarti jumlah keadaan gabungan berhingga. Jadi kita tidak memperluas pernyataan sumber tentang kelas jaringan praktis menjadi klaim terhadap seluruh sistem dinamika real yang mungkin.
+
+**Jaringan dengan memori tak dibatasi atau unit yang dapat diperluas.** Jika jaringan mampu menyimulasikan operasi tape dan kendali Turing melalui aturan efektif, ia dapat mencapai universalitas Turing dalam batas ideal. Itu memerlukan konstruksi aktual, bukan hanya kata recurrent. Keberadaan memori yang dapat berkembang tidak otomatis berarti kekuatan melebihi Turing.
+
+##### Analog ideal dan bobot real eksak
+
+Piccinini membedakan komputer analog konvensional dari Analog Recurrent Neural Network (ARNN) tertentu yang secara matematis diberi bobot real eksak, termasuk bobot tak komputabel.
+
+Pada komputer analog konvensional, variabel kontinu dapat merepresentasikan besaran matematika seperti posisi atau tegangan dan hasil dibaca hingga toleransi tertentu. Kita menganalisis hubungan antara dinamika dan persamaan yang ingin diselesaikan. Tidak perlu beranggapan setiap digit besaran kontinu diketahui tepat.
+
+Pada model ARNN ideal yang mempunyai bobot tak komputabel, banyak informasi tak hingga dapat disandikan dalam satu parameter seperti $r$ dari bagian sebelumnya. Jika dinamika eksak dapat mengekstrak bit parameter tersebut, model bisa memberikan output yang tidak komputabel Turing. Namun informasi tak komputabel telah diberikan pada bobot, dan keberhasilan fisik memerlukan persiapan serta pengukuran yang sangat presisi.
+
+Contoh kondisional sederhana dari ide tersebut: fungsi simbolik $z\mapsto3z-2b$ untuk menggeser angka ternary, dengan $b$ ditentukan dari ambang $3z$. Sebuah sistem dinamika yang secara ideal mewujudkannya dapat mengekstrak urutan bit dari konstanta. Jika setiap langkah mempunyai galat, kesalahan awal dan galat berulang bisa diperbesar oleh faktor tiga. Dengan model galat $e_{j+1}\le 3e_j+\eta$,
+
+```math
+e_j\le3^j e_0+\eta\frac{3^j-1}{2}.
+```
+
+Bukti dengan induksi: jika benar pada $j$, kalikan tiga dan tambah $\eta$, lalu sederhanakan menjadi bentuk untuk $j+1$. Ketaksamaan ini berlaku selama pembacaan bit tetap berada pada cabang yang tepat; bila ambang salah dilintasi, galat bisa menjadi lebih buruk. Karena itu memilih kondisi awal yang akurat dan menjaga error merupakan prasyarat untuk ekstraksi banyak digit yang diklaim.
+
+Ini bukan rancangan ARNN tertentu, melainkan ilustrasi matematis mengapa presisi diperlukan dalam model yang memperlakukan bobot sebagai penyimpan informasi tak terbatas. Tidak semua sistem analog tidak stabil atau tidak komputabel; analisis bergantung pada domain, persamaan dan model error yang spesifik.
+
+##### Kuantum biasa dan proposal hiperkalkulasi kuantum
+
+Kita sudah melihat bahwa komputasi kuantum sirkuit standar, dengan keluarga efektif dan gerbang yang diperbolehkan, dapat disimulasikan klasik dalam ruang polinomial; efisiensi umum tetap menjadi pertanyaan. Maka superposisi dan entanglement sendiri tidak menunjukkan kemampuan memutus fungsi di luar Turing.
+
+Piccinini membahas contoh historis proposal lain: Kieu mengusulkan menggunakan sistem kuantum dengan Hamiltonian yang terkait suatu persamaan Diophantine, sehingga keadaan energi dasar mengodekan keberadaan solusi bulat. Persamaan Diophantine adalah persamaan polinomial berkoefisien bulat yang menanyakan solusi bilangan bulat. Problem ke-10 Hilbert menanyakan algoritme umum untuk memutus keberadaan solusi. Teorema Matiyasevich–Robinson–Davis–Putnam menyatakan masalah itu tidak dapat diputus Turing. Kita menyatakan hasil teorema tersebut, bukan membuktikannya atau membangun perangkat fisik.
+
+Sketsa klaim model: jika konstruksi sistem dapat dipersiapkan untuk setiap input persamaan dan evolusinya mencapai keadaan yang benar dengan cara dapat dideteksi serta dibaca, perangkat akan menjawab masalah tak terputus tersebut. Itu akan memerlukan lebih dari model sirkuit kuantum efektif standar.
+
+Pada pembahasan pp. 271–272, Piccinini menyoroti dua kendala: kebutuhan presisi dalam persiapan/pemeliharaan sistem, dan tidak adanya kriteria penghentian/keadaan solusi yang telah terbukti dapat dipakai untuk semua input. Jika untuk menentukan kapan evolusi mencapai jawabannya kita sudah membutuhkan kemampuan menyelesaikan persoalan tak terkomputasi, perangkat tidak membantu pengamat memperoleh pengetahuan yang baru. Ini adalah kritik yang dikemukakan dalam buku 2015, bukan penilaian eksperimen baru.
+
+##### Status bukti: model vs alat
+
+Pada contoh hiperkalkulasi real, model memberi informasi tidak komputabel dalam parameter eksak. Pada supertask, model memberi kemampuan menyelesaikan operasi tak hingga dalam waktu terukur berhingga. Pada model relativistik, asumsi ruangwaktu dan komunikasi memungkinkan membaca sinyal dari lintasan tak hingga. Pada proposal kuantum historis, asumsi persiapan, evolusi dan pengukuran keadaan tertentu menjadi titik kunci.
+
+Setiap contoh berguna untuk memahami apa yang harus berubah pada model untuk melampaui Turing. Tidak satu pun boleh dianggap sebagai bukti fisik hanya karena dapat dirumuskan sebagai persamaan.
+
+Menurut Piccinini, modest Physical CT menyatakan semua fungsi yang dapat dihitung secara fisik dengan pengertian penggunaan yang tepat berada dalam kelas Turing-computable. Ia menilai bukti yang ditinjau pada tahun 2015 mendukung tesis tersebut, tetapi menegaskan bahwa kebenarannya adalah pertanyaan empiris terbuka. Tesis matematis tetap terpisah: jika terdapat hiperkalkulator fisik yang memenuhi syarat, ia tidak dapat menjalankan fungsi tak komputabel dengan prosedur efektif biasa, karena teorema batas Turing pada model tetap berlaku.
+
+Tidak perlu menyamakan "tidak terbukti dapat dibangun" dengan "terbukti mustahil". Sikap yang bertanggung jawab memisahkan apa yang ditunjukkan, asumsi yang diberikan, dan bukti yang masih diperlukan.
+
+#### Kredit dan batas sumber
+
+- Gualterio Piccinini, *Physical Computation: A Mechanistic Account*, Oxford University Press, 2015, Ch. 15 §3–4 (pp. 256–262): berbagai bold CT, real komputabel, aritmetika real eksak dan keluaran acak, peralihan ke modest.
+- Buku yang sama, Ch. 16 §§1–2 (pp. 263–266): modus empiris modest, genuine/spurious hypercomputation, model akselerasi.
+- Ch. 16 §3 (pp. 266–270): proposal Malament–Hogarth dan kendala realisasi/reliabilitas.
+- Ch. 16 §§4–5 (pp. 270–273): kelas jaringan neural, ARNN bobot eksak, kuantum standar dan proposal Kieu, status empiris tesis. Juga Ch. 13 pp. 217–223 dan Ch. 15 pp. 249–256 untuk perbedaan variabel serta usability.
+
+Seluruh pembahasan sumber aktual dibaca dari dokumen pengguna, halaman cetak sesuai locator tersebut. Contoh ternary, pembuktian ukuran peluang, deret geometri dan rekurensi galat adalah derivasi pedagogis mandiri untuk memahami batas model, bukan implementasi perangkat. Klaim fisik historis disajikan sebagai argumen dalam sumber; kita tidak mengubahnya menjadi pengumuman keberhasilan atau ketidakmungkinan empiris kontemporer.
+
+#### Latihan bertingkat
+
+##### Real, pengodean dan presisi
+
+1. Apakah bilangan rasional $7/9$ merupakan real komputabel? Beri algoritme aproksimasi.
+2. Apakah definisi real komputabel mengharuskan seluruh ekspansinya dikeluarkan sekaligus?
+3. Jika dua real $x,y$ memiliki aproksimasi $q_n$ yang sama dengan galat maksimal $2^{-n}$ untuk semua $n$, apa yang dapat dibuktikan?
+4. Setelah lima pembagian interval awal $[1,2]$ untuk $\sqrt2$, berapa lebar interval?
+5. Mengapa hanya terhitung banyak real komputabel?
+6. Apakah semua bilangan tak rasional tidak komputabel?
+7. Jika variabel acak selalu bernilai $1/3$, berapa probabilitas bahwa nilai yang dihasilkan komputabel?
+8. Untuk distribusi seragam ideal pada $[0,1]$, berapa probabilitas memilih suatu real komputabel?
+9. Jika $b_0=1,b_1=0,b_i=0$ untuk $i\ge2$, hitung $r=\sum_i2b_i/3^{i+1}$.
+10. Jika $b_0=0,b_1=1$ dan semua bit berikutnya nol, hitung $r$.
+11. Jika semua bit satu, hitung $r$.
+12. Jika $r=2/9$, terapkan pembacaan digit pertama dengan membandingkan $3r$ terhadap $3/2$.
+13. Setelah digit pada soal 12 dibaca dan dikurangi, apa nilai sisa $r$?
+14. Baca digit berikutnya dari sisa soal 13.
+15. Bila dua urutan bit berbeda pertama kali pada indeks 4, berapa batas bawah jarak pengodean ternary dari argumen ekor?
+16. Mengapa konstanta yang menyandikan karakteristik himpunan nonkomputabel tidak dapat diasumsikan tersedia melalui algoritme biasa?
+17. Apa perbedaan biaya pada model real eksak dan model bit?
+18. Jika suatu alat hanya dapat mengukur sampai galat $0{,}01$, apakah alat itu otomatis dapat membaca digit ternary ke-100 secara tepat?
+
+##### Urutan acak
+
+19. Berapa probabilitas delapan bit independen adil cocok dengan prefiks delapan bit yang telah ditentukan?
+20. Berapa probabilitas urutan tak hingga cocok dengan satu urutan tetap?
+21. Mengapa distribusi ideal urutan independen adil hampir pasti menghasilkan urutan tak komputabel?
+22. Apakah setiap string biner berhingga dapat ditulis oleh program berhingga?
+23. Apakah urutan tak komputabel hampir pasti sama dengan karakteristik HALT tertentu?
+24. Jika sumber acak selalu mengeluarkan nol, apakah bukti hampir pasti tak komputabel berlaku?
+25. Bedakan sumber bit acak dengan pemeriksa RP untuk target independen.
+26. Apa syarat usability yang tidak dipenuhi dengan sekadar menerima riwayat unik bit dan mendefinisikan target setelahnya?
+
+##### Supertask dan relasi relativistik
+
+27. Untuk $\tau=1$, hitung jumlah empat durasi pertama $1,1/2,1/4,1/8$.
+28. Untuk $\tau=3$, hitung batas waktu ideal supertask.
+29. Berapa waktu enam langkah pertama untuk $\tau=2$?
+30. Adakah indeks natural terakhir pada urutan semua langkah?
+31. Jika penanda berganti 0 dan 1 pada tiap langkah, apakah penanda mempunyai limit?
+32. Jika penanda dari awal nol dan sekali diubah ke satu ketika program berhenti, apa nilai limit jika program berhenti pada langkah ke-50?
+33. Jika program tidak berhenti dan model menjamin semua langkah dijalankan, apa nilai limit penanda soal 32?
+34. Mengapa kedatangan di deadline ideal saja belum cukup membuktikan penanda terbaca dalam dunia nyata?
+35. Apakah bukti deret geometri konvergen merupakan bukti mesin fisik dapat menyelesaikan operasi tak hingga?
+36. Mengapa model supertask tidak langsung membatalkan pembuktian formal ketakterputusan HALT untuk mesin Turing biasa?
+37. Dalam sketsa Malament–Hogarth, lintasan mana memiliki waktu wajar berhingga dan mana yang tak hingga?
+38. Klaim "tidak ada sinyal berarti mesin tidak berhenti" bergantung pada asumsi apa?
+39. Jika hanya satu peristiwa batas dapat diakses pada seluruh sejarah, kriteria mana terancam?
+40. Mengapa adanya solusi persamaan relativitas tidak identik dengan keterbangunan perangkat?
+41. Jika mesin fisik rusak sebelum sempat mengirim sinyal, apakah ketiadaan sinyal reliabel sebagai jawaban tidak?
+42. Apakah model relativistik yang mengizinkan memilih input mesin tetapi tidak mengembalikan mesin otomatis gagal settability?
+
+##### Jaringan dan kuantum
+
+43. Jaringan feedforward menerima tiga bit. Jika outputnya deterministik total, berapa banyak masukan yang diperlukan untuk tabel kebenarannya?
+44. Empat unit dengan masing-masing tiga keadaan diskret. Berapa konfigurasi gabungan paling banyak?
+45. Apakah empat unit dengan keadaan real kontinu otomatis hanya memiliki empat atau $2^4$ keadaan?
+46. Apakah keberadaan rangkaian Boolean untuk fungsi domain berhingga menjamin ukuran rangkaian polinomial terhadap panjang input?
+47. Apakah model recurrent dengan memori berkembang otomatis lebih kuat dari Turing?
+48. Hitung batas $e_1$ dari $e_0=0{,}001,\eta=0{,}002$ pada rekurensi $e_{j+1}\le3e_j+\eta$.
+49. Ulangi untuk $e_2$ dengan nilai batas pada soal 48.
+50. Hitung batas $e_3$ menggunakan rumus tertutup.
+51. Jika $\eta=0$, berapa batas $e_j$?
+52. Mengapa argumen ekstraksi bit dari bobot real eksak tidak sama dengan menggunakan output analog pada toleransi tertentu?
+53. Apakah kuantum standar dengan himpunan gerbang efektif diketahui dapat menyelesaikan HALT?
+54. Dalam proposal Kieu yang dibahas secara historis, mengapa mengetahui kapan keadaan solusi tercapai merupakan syarat penting?
+55. Apakah Piccinini menyatakan modest Physical CT telah terbukti secara matematis untuk segala kemungkinan hukum fisika?
+
+#### Evaluasi mandiri
+
+Target 32/40. Tiap soal empat poin, tuliskan asumsi yang diperlukan.
+
+E1. Buktikan jumlah real komputabel terhitung dan jelaskan mengapa dengan distribusi seragam ideal pada $[0,1]$, peluang memilih real komputabel nol. Beri contoh distribusi lain yang tidak memiliki sifat itu.
+
+E2. Ambil deret ternary $r=\sum_{i\ge0}2b_i/3^{i+1}$. Buktikan dua urutan bit berbeda memiliki kode berbeda, lalu uraikan algoritme pembacaan dalam model real eksak.
+
+E3. Jika karakteristik $A$ tak komputabel, dan bilangan $r$ mengodekannya seperti E2, jelaskan mengapa $r$ juga tak komputabel. Mengapa menyediakan $r$ sebagai konstanta tidak membuktikan konstruksi fisik?
+
+E4. Buktikan urutan tak hingga bit independen adil hampir pasti nonkomputabel. Bedakan hasil ini dari klaim menghitung HALT secara tepat.
+
+E5. Mesin hipotetis menjalankan langkah ke-$j$ dalam waktu $5/2^{j-1}$ detik. Hitung jumlah waktu 4 langkah pertama dan limit total. Jelaskan syarat tambahan agar konstruksi penanda HALT menjadi pemutus dalam model ideal.
+
+E6. Penanda supertask berganti tanda $(-1)^j$ pada langkah ke-$j$. Tunjukkan durasi dapat konvergen tetapi penanda tidak memiliki limit. Apa maknanya bagi usability?
+
+E7. Uji proposal relativistik yang menafsirkan ketiadaan sinyal setelah peristiwa $p$ sebagai program tidak berhenti. Sebutkan syarat geometri yang diasumsikan dan sedikitnya empat kendala penggunaan dari bagian ini.
+
+E8. Jaringan berhingga menerima enam bit dan mempunyai output satu bit total deterministik. Tunjukkan fungsi input-output dapat diwujudkan oleh rangkaian Boolean berhingga. Jelaskan mengapa ini tidak cukup bagi keluarga jaringan untuk semua panjang input, atau membuktikan ukuran polinomial.
+
+E9. Model ekstraksi digit mempunyai batas $e_{j+1}\le3e_j+\eta$. Turunkan rumus batas melalui induksi dan hitung batas $e_4$ untuk $e_0=0{,}0001,\eta=0{,}0002$. Kaitkan dengan kebutuhan pembacaan beberapa digit tanpa mengklaim galat selalu tumbuh tepat menurut rumus.
+
+E10. Bandingkan tiga klaim: "komputer kuantum standar dapat mempercepat beberapa tugas", "model ideal dengan ground state mengodekan jawaban Hilbert ke-10", "perangkat fisik yang dapat digunakan memutus Hilbert ke-10". Jelaskan jenis evidence yang diperlukan untuk berpindah dari satu klaim ke klaim lain, dan pengaruh klaim terakhir bila benar terhadap modest CT dan tesis matematis.
+
+#### Kunci latihan
+
+##### Real, pengodean dan presisi
+
+1. Ya. Untuk input $n$, keluarkan rasional $7/9$ tepat. Galat nol memenuhi $2^{-n}$.
+2. Tidak. Ia memerlukan prosedur yang menghasilkan aproksimasi rasional dengan galat efektif untuk setiap permintaan presisi.
+3. $|x-y|\le |x-q_n|+|q_n-y|\le2^{1-n}$ untuk semua $n$, sehingga $x=y$.
+4. $1/2^5=1/32$.
+5. Program berhingga hanya terhitung banyak, dan setiap program aproksimasi benar menentukan paling banyak satu real.
+6. Tidak. $\sqrt2$ dapat diaproksimasi efektif melalui bagi dua.
+7. Satu.
+8. Nol, karena himpunannya terhitung dan setiap titik berpeluang nol.
+9. $2/3$.
+10. $2/9$.
+11. Deret geometri $\sum_{i=0}^\infty2/3^{i+1}=1$.
+12. $3r=2/3<3/2$, sehingga $b_0=0$.
+13. $r'=3r-0=2/3$.
+14. $3r'=2>3/2$, sehingga $b_1=1$.
+15. $3^{-(4+1)}=1/243$.
+16. Jika konstanta itu komputabel, bit yang disandikannya dapat diekstrak dengan presisi efektif, menghasilkan karakteristik $A$ yang komputabel; kontradiksi.
+17. Model real eksak dapat mengizinkan satu operasi pada konstanta tak komputabel secara ideal. Model bit harus merepresentasikan data dan menghitung jumlah bit/operasi. Biaya satu pada model pertama tidak otomatis tersedia pada perangkat.
+18. Tidak. Digit jauh dapat tersandi pada perbedaan jauh di bawah resolusi tersebut; tidak ada jaminan membaca secara tepat.
+
+##### Urutan acak
+
+19. $2^{-8}=1/256$.
+20. Nol, limit peluang kesesuaian setiap prefiks panjang $k$ adalah $2^{-k}\to0$.
+21. Urutan komputabel terhitung banyak dan setiap urutan tetap berpeluang nol, maka gabungannya berpeluang nol.
+22. Ya. Program dapat menyimpan dan mengeluarkan string berhingga yang ditentukan.
+23. Tidak; urutan HALT tertentu adalah satu urutan tetap sehingga peluang cocok dengannya nol dalam model acak ideal.
+24. Tidak. Distribusinya terkonsentrasi pada urutan komputabel semua nol; asumsi bit adil independen gagal.
+25. Sumber bit menghasilkan data acak. RP menggunakan data itu untuk mengerjakan target yang sudah didefinisikan dan mempunyai jaminan arah galat.
+26. Process-independent rule: target tidak ditetapkan independen dari riwayat. Keterulangan dan kemampuan memilih nilai tertentu juga belum ditunjukkan.
+
+##### Supertask dan relasi relativistik
+
+27. $1+1/2+1/4+1/8=15/8$.
+28. $2\tau=6$ satuan waktu.
+29. $2\tau(1-2^{-6})=4(63/64)=63/16$ satuan waktu.
+30. Tidak.
+31. Tidak; subsekuens indeks genap dan ganjil memiliki limit berbeda.
+32. Satu; setelah berhenti penanda tetap satu.
+33. Nol.
+34. Model perlu menjamin mekanisme baca tepat sesudah limit, keadaan penanda yang dapat dikenali, dan tidak ada gangguan. Konvergensi durasi tidak menjamin semua itu.
+35. Tidak; kebutuhan kecepatan, komponen dan sumber daya memerlukan evidence fisik tersendiri.
+36. Model menambahkan operasi supertask yang tidak tersedia pada mesin Turing standar; teorema HALT tetap benar di dalam model standarnya.
+37. Lintasan pengamat menuju peristiwa $p$ berhingga, sedangkan lintasan mesin yang diasumsikan berada dalam masa lalu relevan $p$ memiliki waktu wajar tak hingga.
+38. Mesin, transmisi dan penerima harus andal, sinyal dari setiap penghentian dapat mencapai pengamat di waktu yang relevan, dan pengamat dapat mengenali batas.
+39. Repeatability.
+40. Konsistensi solusi matematis belum menunjukkan bahwa keadaan fisik itu ada, dapat diakses, dikendalikan dan berfungsi dengan sumber daya tersedia.
+41. Tidak. Ketiadaan sinyal menjadi ambigu antara tidak berhenti dan kerusakan.
+42. Tidak. Settability memerlukan kemampuan memilih input, bukan selalu memulihkan mesin yang sama.
+
+##### Jaringan dan kuantum
+
+43. $2^3=8$.
+44. $3^4=81$ keadaan gabungan.
+45. Tidak. Setiap unit kontinu dapat memiliki tak terhitung banyak nilai; harus ada pengelompokan keadaan relevan berhingga untuk argumen automaton berhingga.
+46. Tidak. Tabel kebenaran eksplisit mungkin eksponensial.
+47. Tidak. Jika mampu menyimulasikan tape dan kontrol secara efektif, dapat mencapai Turing dalam idealisasi; kekuatan lebih besar tidak otomatis mengikuti.
+48. $e_1\le3(0{,}001)+0{,}002=0{,}005$.
+49. $e_2\le3(0{,}005)+0{,}002=0{,}017$.
+50. $3^3(0{,}001)+0{,}002(27-1)/2=0{,}027+0{,}026=0{,}053$.
+51. $e_j\le3^j e_0$.
+52. Ekstraksi digit eksak dapat membutuhkan presisi yang bertambah tanpa batas dan informasi yang memang tersimpan di konstanta. Toleransi tertentu memerlukan hanya derajat aproksimasi yang dijanjikan.
+53. Tidak. Model sirkuit standar efektif dapat disimulasikan mesin Turing; HALT bukan bahasa yang dapat diputus model tersebut.
+54. Tanpa kriteria mengenali akhir/proyeksi ke keadaan solusi, pengguna tidak dapat mengetahui bahwa output yang dibaca adalah jawaban yang dimaksud. Ini tantangan keterbacaan dan reliabilitas.
+55. Tidak. Penulis memperlakukan modest sebagai klaim empiris yang dinilai masuk akal tetapi terbuka, bukan teorema atas seluruh fisika.
+
+#### Kunci evaluasi
+
+E1. Setiap real komputabel memiliki minimal satu program berhingga yang menghasilkan aproksimasi rasional dengan galat terikat $2^{-n}$ pada input $n$. Satu program valid menentukan paling banyak satu real melalui batas jarak $2^{1-n}$. String program terhitung, jadi real komputabel terhitung. Pada distribusi seragam ideal di $[0,1]$, singleton memiliki peluang nol; gabungan terhitung masih peluang nol. Sebaliknya distribusi yang menempatkan semua peluang pada $1/3$ memberikan real komputabel dengan probabilitas satu.
+
+E2. Bila urutan berbeda pertama kali pada $k$, besar selisih suku pertama berbeda $2/3^{k+1}$. Ekor terbesar memiliki besar $1/3^{k+1}$, sehingga selisih total tidak dapat nol dan minimal $1/3^{k+1}$. Untuk membaca awal, kalikan $r$ dengan 3. Jika di bawah $3/2$, bit 0; jika di atas $3/2$, bit 1. Dua interval yang mungkin adalah $[0,1]$ dan $[2,3]$, jadi tak terjadi kesamaan dengan ambang. Kurangi dua kali bit dari hasil perkalian untuk mendapatkan kode ekor. Ulangi pada indeks yang diinginkan. Ini memakai aritmetika dan perbandingan real eksak yang diasumsikan.
+
+E3. Jika $r$ punya aproksimasi efektif untuk setiap presisi, untuk membaca bit indeks $i$ pilih presisi awal yang jauh lebih kecil dari $3^{-(i+2)}$. Setelah tiap penggeseran, galat dikalikan tiga selama digit dipilih tepat. Celah antara interval bit nol dan bit satu tetap cukup untuk memutus melalui ambang; induksi memberi seluruh bit awal sampai $i$ benar. Ini menghasilkan algoritme karakteristik $A$, kontradiksi. Maka $r$ nonkomputabel. Menyediakan $r$ sebagai konstanta eksak hanyalah sumber daya pada model; belum menunjukkan cara fisik mempersiapkan nilai itu, menjaga presisi dan membaca bit target.
+
+E4. Untuk setiap string tetap $s$ tak hingga, peluang cocok pada prefiks panjang $n$ adalah $2^{-n}$. Kejadian seluruh cocok adalah irisan kejadian menurun, sehingga peluang nol. Himpunan semua string tak hingga komputabel terhitung, maka peluang memilih salah satunya nol. Jadi hampir pasti urutan tak komputabel. HALT adalah satu fungsi target tertentu yang telah didefinisikan. Ketidakkomputabelan urutan acak tidak menjamin urutan itu sesuai HALT, malah peluang cocok seluruhnya dengan HALT tertentu nol. Tidak ada jaminan cara memilih indeks dan memperoleh bit HALT yang benar.
+
+E5. Empat langkah pertama berdurasi $5(1+1/2+1/4+1/8)=75/8$ detik. Limit $2\cdot5=10$ detik. Model tambahan harus mengizinkan menjalankan semua langkah program, penyimpanan cukup, penanda berubah bila program berhenti dan tidak berubah lagi, pembacaan setelah batas tepat dikenali serta bebas kerusakan. Dalam model ideal dengan syarat tersebut, penanda membedakan berhenti dan tidak berhenti pada waktu batas. Realisasi fisik masih masalah tersendiri.
+
+E6. Durasi geometri mempunyai limit hingga, tetapi subsekuens penanda indeks genap selalu satu dan indeks ganjil selalu minus satu. Tidak ada limit tunggal. Maka "setelah semua langkah" tidak selalu mendefinisikan keadaan output yang terbaca. Proses membutuhkan semantik limit dan mekanisme pembacaan yang sah; tidak cukup menyebut waktu konvergen.
+
+E7. Asumsi geometri adalah lintasan mesin dengan waktu wajar tak hingga berada dalam masa lalu kausal suatu peristiwa $p$ yang dicapai pengamat sepanjang lintasan berdurasi wajar berhingga. Kendala: (1) memastikan lokasi bifurkasi dan lintasannya dapat diakses serta dikenali; (2) mesin dapat disiapkan dan bekerja cukup lama dengan memori/energi yang diperlukan; (3) sinyal dari setiap penghentian dapat sampai, dikenali, dan didekode; (4) ketiadaan sinyal dapat dibedakan dari kerusakan; (5) penggunaan dapat diulang untuk input berbeda; (6) titik batas dapat diidentifikasi. Jika syarat belum didukung, tidak ada pembuktian pemutus HALT fisik.
+
+E8. Ada $2^6=64$ masukan. Untuk setiap masukan yang outputnya satu, tulis konjungsi enam literal yang benar hanya pada masukan itu. OR seluruh konjungsi menghasilkan fungsi tepat; jika tidak ada masukan ya gunakan konstanta nol. Rangkaian berhingga karena tabel berhingga. Tetapi jumlah minterm dapat eksponensial dalam panjang input. Untuk keluarga semua panjang, perlu cara seragam menghitung deskripsi rangkaian; pemilihan tabel per panjang bisa menyembunyikan informasi tidak komputabel.
+
+E9. Basis $j=0$: batas memberi $e_0$. Andaikan benar untuk $j$:
+
+```math
+\begin{aligned}
+e_{j+1}&\le3e_j+\eta\\
+&\le3^{j+1}e_0+3\eta(3^j-1)/2+\eta\\
+&=3^{j+1}e_0+\eta(3^{j+1}-1)/2.
+\end{aligned}
+```
+
+Dengan $j=4$, $3^4=81$, maka batas $0{,}0001\cdot81+0{,}0002\cdot80/2=0{,}0081+0{,}008=0{,}0161$. Ini batas atas di model galat yang diberikan dengan cabang pembacaan tepat; tidak menyatakan kesalahan setiap pelaksanaan harus sama dengan nilai itu. Untuk banyak digit, toleransi awal dan operasi perlu cukup kecil agar ambang digit tidak salah dibaca.
+
+E10. Klaim pertama memerlukan algoritme kuantum dan analisis biaya dengan gerbang efektif serta pembanding klasik; keunggulan atas algoritme yang diketahui bukan selalu bukti pemisahan kelas. Klaim kedua adalah pernyataan tentang model matematis, memerlukan pembuktian hubungan energi dasar dengan solusi persamaan, tetapi belum memberi prosedur persiapan, terminal dan pembacaan. Klaim ketiga memerlukan evidence keterbacaan, target independen, repeatability, settability, constructibility dan reliability sehingga nilai fungsi tak Turing-computable benar-benar diperoleh pada masukan yang dipilih. Bila klaim terakhir benar, ia mematahkan modest CT sesuai formulasi Piccinini. Tesis matematis tentang prosedur efektif standar tidak langsung dipatahkan, sebab perangkat itu harus memanfaatkan operasi fisik di luar prosedur efektif model klasik atau asumsi yang belum tertangkap.
+
+### Bab 12.1 A — Sintesis perancangan dan pemeriksaan mesin
+
+Kita telah mengenal bahasa formal, mesin berhingga, mesin Turing, kompleksitas, serta keterkaitan model dan mekanisme fisik. Sekarang kita menyatukannya dalam satu tugas: merancang mesin kecil, membuktikan perilakunya, dan menilai klaim tentang implementasinya.
+
+Mesin berikut adalah rancangan abstrak orisinal. Tidak dibutuhkan bahasa pemrograman. Kebenaran model dibuktikan di kertas; klaim keberhasilan alat nyata memerlukan pengukuran tersendiri.
+
+#### PCO12.01 — Sintesis: spesifikasi, representasi dan kemampuan mesin
+
+##### Tentukan masalah sebelum memilih alat
+
+Kita hendak memeriksa pesan berisi bit data dan satu bit pemeriksa paritas. Tiga lapis harus dipisah: objek pesan, representasi berupa urutan simbol, dan fungsi keluaran.
+
+Alfabet masukan:
+
+```math
+\Sigma=\{s,0,1,c,e\}.
+```
+
+Simbol $s$ menandai awal, $c$ pemisah data dan pemeriksa, serta $e$ penutup bingkai. Masukan yang formatnya sah adalah
+
+```math
+s\,w\,c\,b\,e,
+\qquad w\in\{0,1\}^+,\quad b\in\{0,1\}.
+```
+
+Tanda $+$ berarti data sekurang-kurangnya satu bit. Definisikan paritas
+
+```math
+p(w)=\left(\sum_{i=1}^{|w|}w_i\right)\bmod2.
+```
+
+Target keluaran terdiri atas tiga token: $\operatorname{OK}_0$, $\operatorname{OK}_1$, dan $\operatorname{ERR}$. Bila format sah dan $b=p(w)$, hasilkan $\operatorname{OK}_b$. Semua masukan lain menghasilkan ERR.
+
+Akhir masukan adalah peristiwa terpisah dari simbol $e$. Jika simbol tambahan muncul setelah $e$, kata bukan satu bingkai lengkap yang sah. Jadi $s0c0es$ ditolak. Protokol banyak bingkai beruntun memerlukan spesifikasi lain.
+
+Contoh $s101c0e$ menghasilkan OK0, sebab data 101 memiliki dua angka satu. Kata $s1101c1e$ menghasilkan OK1, sebab tiga angka satu. Kata $s11c1e$ formatnya benar tetapi pemeriksa salah, maka ERR. Kata $sc0e$ (data kosong), $s1c1$ (penutup hilang), dan $s0c00e$ (pemeriksa ganda) semuanya ERR.
+
+Ini hasil yang dituntut spesifikasi, belum bukti mesin menghasilkan hasil tersebut.
+
+##### Representasi berbeda, fungsi sama
+
+Lima simbol dapat diwakili oleh lima kartu berlabel, atau kita dapat memakai tepat tiga bit per simbol:
+
+| Simbol | Kode |
+|---|---|
+| s | 000 |
+| 0 | 001 |
+| 1 | 010 |
+| c | 011 |
+| e | 100 |
+
+Setiap blok berbeda dan berukuran tiga. Bila awal stream dikenali, decoder membaca blok demi blok. Blok 101, 110, 111 tidak sah. Jumlah bit yang tidak kelipatan tiga berarti blok akhir tidak lengkap dan harus ditolak.
+
+Contoh pengodean $s10c1e$:
+
+```math
+000\ 010\ 001\ 011\ 010\ 100.
+```
+
+Spasi membantu pembaca, bukan bagian pesan. Jika semua bit asli tersedia dan pembacaan dimulai tepat pada awal, $\operatorname{decode}(\operatorname{encode}(w))=w$ bagi setiap kata simbol sah; bukti induksi menambah satu blok tiga bit yang memetakan satu simbol asal.
+
+Jika satu bit hilang, batas blok berikut bisa bergeser; skema ini tidak menjanjikan sinkronisasi ulang. Kita tidak boleh mengklaim fault recovery yang tidak dispesifikasikan.
+
+Komposisi decoder dan validator perlu mempertahankan operasi target. Jika simbol langsung diwakili kartu, decoder tidak diperlukan pada lapisan yang sama. Kesetaraan fungsi abstrak tidak otomatis berarti dua realisasi mempunyai waktu dan energi yang sama.
+
+##### Pilih kemampuan mesin yang sesuai
+
+Format dapat diperiksa dengan mengetahui tahap pembacaan saat ini, tanpa menyimpan seluruh kata. Paritas juga hanya memerlukan satu bit keadaan, dibalik jika membaca angka satu, bukan pencacah jumlah angka satu tanpa batas. Ini alasan memilih automaton berhingga, bukan mesin Turing yang lebih kuat daripada kebutuhan target.
+
+Ubah target menjadi memeriksa apakah data sama persis dengan salinannya setelah $c$:
+
+```math
+L_{\mathrm{copy}}=\{swcwe:w\in\{0,1\}^+\}.
+```
+
+Bahasa ini tidak reguler. Buktikan dengan prefiks. Ambil seluruh $2^m$ kata biner panjang $m$. Jika DFA memiliki kurang dari $2^m$ keadaan, dua kata berbeda $u,v$ menyebabkan keadaan sama setelah prefiks $su,sv$. Tambahkan kelanjutan $cue$. Kata $sucue$ anggota, sedangkan $svcue$ bukan. Karena sebelumnya keadaan sama dan kelanjutannya sama, mesin memberi keputusan sama. Kontradiksi. Pilih $m$ cukup besar untuk mengalahkan jumlah keadaan tetap.
+
+Jika data dibatasi $m\le M$ dengan $M$ tetap, bahasa menjadi berhingga dan reguler. Namun argumen tadi menunjukkan banyak keadaan dapat tumbuh eksponensial terhadap batas $M$ pada keluarga masalah. Maka kemampuan untuk panjang terbatas berbeda dari kemampuan untuk panjang tak dibatasi, dan keberadaan alat bukan jaminan efisiensi.
+
+Data $00$ dan $11$ memiliki paritas sama tetapi berbeda. Satu bit paritas bukan pemeriksa kesamaan isi lengkap. Kita tidak boleh mengubah tujuan validator tanpa mengubah invarian, model dan bukti.
+
+#### PCO12.02 — Perancangan mesin kecil, bukti dan uji masukan
+
+##### Transduser keluaran akhir
+
+Transduser (transducer) mengubah suatu bentuk input menjadi output. Gunakan transduser deterministik berhingga yang membaca kata masukan, lalu mengeluarkan tepat satu token berdasarkan keadaan terakhir.
+
+Keadaan rancangan:
+
+- $Q_0$: belum membaca simbol awal.
+- $Q_N$: sudah membaca $s$, belum ada data.
+- $Q_E$, $Q_O$: data nonkosong dengan paritas genap/ganjil.
+- $Q_{CE}$, $Q_{CO}$: telah membaca pemisah $c$ dan menunggu pemeriksa.
+- $Q_{PE}$, $Q_{PO}$: pemeriksa cocok, menunggu $e$.
+- $Q_{FE}$, $Q_{FO}$: bingkai lengkap sah, menunggu akhir masukan.
+- $Q_D$: keadaan gagal menyerap semua masukan berikut.
+
+E dan O berasal dari even dan odd. Nama membantu pembaca; tabel menentukan perilaku.
+
+| Keadaan | s | 0 | 1 | c | e |
+|---|---|---|---|---|---|
+| Q0 | QN | QD | QD | QD | QD |
+| QN | QD | QE | QO | QD | QD |
+| QE | QD | QE | QO | QCE | QD |
+| QO | QD | QO | QE | QCO | QD |
+| QCE | QD | QPE | QD | QD | QD |
+| QCO | QD | QD | QPO | QD | QD |
+| QPE | QD | QD | QD | QD | QFE |
+| QPO | QD | QD | QD | QD | QFO |
+| QFE | QD | QD | QD | QD | QD |
+| QFO | QD | QD | QD | QD | QD |
+| QD | QD | QD | QD | QD | QD |
+
+Mulai di $Q_0$. Fungsi keluaran akhir:
+
+```math
+\lambda(q)=
+\begin{cases}
+\operatorname{OK}_0,&q=Q_{FE},\\
+\operatorname{OK}_1,&q=Q_{FO},\\
+\operatorname{ERR},&\text{selain itu}.
+\end{cases}
+```
+
+Semua pasangan keadaan dan simbol memiliki transisi. Keluaran hanya saat akhir masukan, bukan saat pertama masuk keadaan bingkai lengkap.
+
+##### Invarian prefiks dan bukti kebenaran total
+
+Tulis $u$ untuk prefiks yang telah dibaca. Klaim bahwa keadaan tepat mencerminkan kelas prefiks berikut.
+
+- $Q_0$ jika dan hanya jika $u=\epsilon$.
+- $Q_N$ jika dan hanya jika $u=s$.
+- $Q_E$ atau $Q_O$ jika dan hanya jika $u=sw$, data nonkosong, masing-masing paritas 0 atau 1.
+- $Q_{CE}$ atau $Q_{CO}$ jika dan hanya jika $u=swc$, data nonkosong, masing-masing paritas 0 atau 1.
+- $Q_{PE}$ atau $Q_{PO}$ jika dan hanya jika $u=swcb$ dengan $b=p(w)$, masing-masing paritas 0 atau 1.
+- $Q_{FE}$ atau $Q_{FO}$ jika dan hanya jika $u=swcbe$ dengan seluruh syarat target, masing-masing pemeriksa 0 atau 1.
+- $Q_D$ jika dan hanya jika kata tidak termasuk kelas di atas.
+
+**Basis:** prefiks kosong, keadaan $Q_0$.
+
+**Induksi:** anggap klaim benar setelah $u$. Baca simbol $a$. Di $Q_0$ hanya $s$ membentuk prefiks sah; di $Q_N$ hanya bit memulai data. Di $Q_E,Q_O$, baca nol mempertahankan paritas, baca satu menukar paritas, sebab
+
+```math
+p(wa)=(p(w)+a)\bmod2
+```
+
+untuk bit $a$. Pemisah $c$ mengakhiri data. Di $Q_{CE},Q_{CO}$ hanya bit pemeriksa yang cocok tetap sah. Di $Q_{PE},Q_{PO}$ hanya $e$ menutup bingkai. Di $Q_{FE},Q_{FO}$ simbol tambahan membuat format salah. Semua transisi ini tepat seperti tabel.
+
+Mengapa $Q_D$ menyerap? Gabungan kelas bukan-error adalah semua prefiks dari suatu bingkai sah, karena setiap kelas parsial dapat diperpanjang menjadi suatu bingkai sah. Jika $u$ bukan prefiks bingkai sah mana pun, maka $ua$ juga bukan. Andaikan $ua$ prefiks, maka $u$ prefiks dari bingkai yang sama, kontradiksi.
+
+Klaim dipertahankan oleh setiap simbol. Induksi berlaku untuk semua kata berhingga. Ketika masukan selesai, keadaan $Q_{FE},Q_{FO}$ tepat bagi bingkai sah dan keluaran sesuai paritas. Semua keadaan lain menghasilkan ERR. Mesin membaca tepat satu simbol per langkah, sehingga berhenti setelah semua simbol. Ini membuktikan kebenaran total, bukan hanya contoh berhasil.
+
+##### Jejak dan tes negatif
+
+Untuk $s101c0e$:
+
+```math
+Q_0\xrightarrow{s}Q_N\xrightarrow{1}Q_O
+\xrightarrow{0}Q_O\xrightarrow{1}Q_E
+\xrightarrow{c}Q_{CE}\xrightarrow{0}Q_{PE}
+\xrightarrow{e}Q_{FE}.
+```
+
+Hasil OK0. Untuk $s11c1e$:
+
+```math
+Q_0\xrightarrow{s}Q_N\xrightarrow{1}Q_O
+\xrightarrow{1}Q_E\xrightarrow{c}Q_{CE}
+\xrightarrow{1}Q_D\xrightarrow{e}Q_D.
+```
+
+Hasil ERR. Untuk $s1c1$:
+
+```math
+Q_0\xrightarrow{s}Q_N\xrightarrow{1}Q_O
+\xrightarrow{c}Q_{CO}\xrightarrow{1}Q_{PO}.
+```
+
+Karena penutup hilang, hasil ERR. Untuk $s0c0es$, prefiks $s0c0e$ sempat membawa ke $Q_{FE}$, kemudian $s$ terakhir membawa $Q_D$. Maka ERR.
+
+| Masukan | Hasil target |
+|---|---|
+| kata kosong | ERR |
+| s | ERR |
+| sc0e | ERR |
+| s0c0e | OK0 |
+| s1c1e | OK1 |
+| s111c1e | OK1 |
+| s010c0e | ERR |
+| s010c1e | OK1 |
+| s0c00e | ERR |
+| s1c1 | ERR |
+| s0c0es | ERR |
+| e | ERR |
+
+Ini kasus uji matematis yang bisa ditelusuri dari tabel. Kasus positif minimum panjang lima. Sebagai audit penulisan, tabel abstrak juga diperiksa terhadap spesifikasi melalui enumerasi seluruh 97.656 kata berpanjang 0 sampai 7; ada 14 kata sah dan tidak ada ketidaksesuaian. Hitungan itu adalah uji model, bukan bukti tambahan yang diperlukan bagi induksi maupun klaim alat nyata telah diuji.
+
+Verifikasi menanyakan apakah rancangan memenuhi spesifikasi yang ditulis. Validasi menanyakan apakah spesifikasi tersebut cocok dengan tujuan pengguna. Dalam contoh ini targetnya hanya format dan paritas. Bila tujuan sebenarnya mengautentikasi pengirim, target tidak cukup meski tabel terbukti benar.
+
+##### Uji transisi, keterjangkauan dan pemeriksaan ekuivalensi
+
+Ada 11 keadaan dan lima simbol, sehingga 55 pasangan keadaan-simbol. Jika penguji dapat menetapkan keadaan internal, setiap pasangan dapat dipersiapkan dan transisi diperiksa. Tanpa akses internal, kita dapat memakai prefiks saksi.
+
+| Keadaan | Prefiks pencapai |
+|---|---|
+| Q0 | kata kosong |
+| QN | s |
+| QE | s0 |
+| QO | s1 |
+| QCE | s0c |
+| QCO | s1c |
+| QPE | s0c0 |
+| QPO | s1c1 |
+| QFE | s0c0e |
+| QFO | s1c1e |
+| QD | e |
+
+Setelah prefiks, uji satu simbol tambahan. Bila hanya keluaran akhir dapat diamati, beberapa keadaan tampak sama. Misalnya $Q_E$ dan $Q_O$ sama-sama menghasilkan ERR jika berhenti saat itu, tetapi kelanjutan $c0e$ membedakan keduanya. Ini alasan pengujian black-box membutuhkan kelanjutan yang dapat membedakan efek keadaan internal, bukan hanya memasukkan satu simbol.
+
+Untuk membandingkan dua transduser deterministik abstrak berhingga, bentuk graf produk keadaan. Telusuri semua pasangan yang dapat dicapai dari pasangan awal dengan simbol sama. Jika ada pasangan dengan keluaran akhir berbeda, prefiks yang mencapainya merupakan kontra-contoh. Jika semua pasangan terjangkau memiliki keluaran sama, setiap kata membawa pasangan ke salah satu keadaan terjangkau tersebut, maka keluaran sama untuk semua kata. Ini metode keputusan ekuivalensi dalam kelas mesin berhingga, bukan algoritme untuk ekuivalensi semua mesin Turing.
+
+Jika kedua mesin masing-masing 11 dan 8 keadaan dengan alfabet lima simbol, ada paling banyak 88 pasangan dan 440 transisi yang perlu diperiksa. Batas ini berbeda dari jumlah kata masukan, yang tak terbatas.
+
+##### Sumber daya dan pemetaan fisik
+
+Untuk $n$ simbol, mesin abstrak menjalankan tepat $n$ transisi lalu membaca output akhir. Waktu $O(n)$ dan keadaan tersimpan konstan terhadap $n$. Untuk 11 keadaan berbeda, pengodean biner membutuhkan sekurang-kurangnya empat bit agar kode berbeda, sebab
+
+```math
+2^3=8<11\le16=2^4.
+```
+
+Ini bukan bukti mesin minimum memiliki 11 keadaan; hanya ukuran pengodean keadaan bagi rancangan ini.
+
+Decoder tiga bit juga berhingga: simpan fase blok dan bit yang telah dibaca. Komposisi decoder-validator berbiaya linear terhadap panjang bit input. Kode tak sah mengaktifkan keadaan gagal.
+
+Pengodean one-hot memakai sebelas penanda dengan tepat satu aktif. Ketika satu simbol diterima, mekanisme harus berpindah ke penanda keadaan baru sesuai tabel. Jika dua penanda aktif akibat gangguan, keadaan konkret tidak lagi sesuai abstraksi. Kebijakan deteksi/pemulihan diperlukan.
+
+Pengodean empat bit memberi lima kode tak terpakai. Representasi dan fungsi transisi perlu menentukan bagaimana mendeteksi kondisi itu atau masuk error-state jika klaim sistem mencakup gangguan tersebut. Bukti logika terhadap abstraksi sehat tidak otomatis membuktikan mekanisme fisik bebas gangguan.
+
+##### Batas paritas sebagai pemeriksa kesalahan
+
+Paritas mendeteksi setiap perubahan satu bit data jika bit pemeriksa tetap. Dua perubahan bit dapat meninggalkan paritas sama; $00$ dan $11$ keduanya genap. Perubahan data sekaligus pemeriksa juga dapat lolos. Karena itu validator bukan koreksi semua kerusakan atau autentikasi.
+
+Anggap format sempurna dan $N=m+1$ bit terdiri dari $m$ bit data dan satu pemeriksa. Tiap bit dibalik independen dengan peluang $p$. Masukan semula sah tetap lolos jika jumlah flip genap.
+
+Definisikan indikator flip $B_i$. Karena independen,
+
+```math
+\mathbb E[(-1)^{\sum_i B_i}]
+=\prod_i\mathbb E[(-1)^{B_i}]
+=(1-2p)^N.
+```
+
+Tanda bernilai satu jika genap dan minus satu jika ganjil. Karena total peluang kedua kejadian satu,
+
+```math
+\Pr[\text{genap}]=\frac{1+(1-2p)^N}{2}.
+```
+
+Peluang bingkai rusak tetapi lolos adalah
+
+```math
+\frac{1+(1-2p)^N}{2}-(1-p)^N.
+```
+
+Untuk dua bit data dan satu pemeriksa, $p=0{,}1$, peluang genap $[1+0{,}8^3]/2=0{,}756$. Peluang tidak ada flip $0{,}9^3=0{,}729$. Rusak tetapi lolos $0{,}027$, tepat peluang dua flip $\binom32 0{,}1^2 0{,}9$.
+
+Ini hasil matematis dengan asumsi flip independen dan simbol format tidak rusak, bukan pengukuran kanal nyata. Jika bit hilang atau noise berkorelasi, model harus diubah.
+
+##### Bukti dan pengujian saling melengkapi
+
+Bukti induksi meliputi kata berhingga sepanjang apa pun. Uji berhingga dapat menemukan kesalahan penyalinan tabel atau implementasi keadaan, tetapi uji positif saja tidak membuktikan semua sifat. Sebelum membuat klaim device, kita perlu representasi konkret yang benar, timing, stimulus, hasil pengamatan, dan cakupan gangguan. Rancangan formal ini bukan perangkat yang sudah dibangun.
+
+#### PCO12.03 — Audit hipotesis, klaim komputabilitas dan batas fisik
+
+##### Empat tingkat pernyataan
+
+**Spesifikasi:** validator harus mengeluarkan ERR bila format atau paritas salah. Ini syarat target, bukan laporan hasil.
+
+**Teorema di dalam model:** tabel 11 keadaan memenuhi target pada semua kata berhingga. Ini klaim formal dengan bukti induksi di atas.
+
+**Evidence implementasi:** alat fisik memberikan jejak yang sama pada stimulus yang diuji. Klaim membutuhkan alat, data uji, kondisi, dan observasi. Tidak diberikan hanya karena tabel formal benar.
+
+**Hipotesis umum:** semua komputasi fisik yang dapat digunakan menghitung fungsi dalam batas Turing. Ini modest Physical CT menurut Piccinini, yang bersifat empiris. Contoh validator tidak memutus hipotesis universal tersebut.
+
+Bentuk evidence harus sesuai bentuk klaim. Bukti matematika sah dalam model tanpa eksperimen fisik, tetapi keberadaan perangkat nyata tidak dapat disimpulkan dari simbol matematika saja.
+
+##### Audit target dan representasi
+
+Tentukan apakah target sebuah bahasa keputusan, fungsi total/parsial, atau relasi hasil yang ditoleransi. Validator adalah fungsi total dari kata simbol berhingga ke tiga token. Jika tujuan diubah menjadi "tolak semua pesan berbahaya", kita belum punya spesifikasi formal tentang berbahaya. Tidak ada pembuktian yang dapat diterapkan tanpa definisi target.
+
+Jika media diubah, buktikan diagram encode-decode dan jalannya operasi. Kode tidak sah perlu perilaku yang ditetapkan. Untuk calon perangkat, pemetaan keadaan konkret ke keadaan abstrak harus benar pada transisi yang relevan, bukan hanya cocok dengan satu riwayat. Inilah alasan kajian implementasi Chalmers dan Piccinini menekankan organisasi dan keadaan kontrafaktual.
+
+Sebagai contoh, pengamat dapat menamai urutan lampu suatu alat dengan nama $Q_E,Q_O$ sesudah melihat satu input. Namun jika saat input diubah lampu tidak mengikuti tabel, pemetaan itu tidak mendukung implementasi mesin. Satu jejak yang cocok belum menunjukkan aturan yang diklaim.
+
+##### Audit komputabilitas dan biaya
+
+Jika klaim berbunyi "mesin berhingga mampu membandingkan dua salinan data berpanjang tak terbatas tanpa memori tambahan", periksa tugasnya. Bukti prefiks pada bagian sebelumnya menolak klaim untuk bahasa salinan tersebut. Untuk batas input tetap, masalah berubah.
+
+Jika klaim "mesin Turing tak dapat menghitung sesuatu karena pencarian saya eksponensial", pisahkan waktu dan komputabilitas. Prosedur eksponensial yang selalu berhenti tetap pemutus efektif. Membuktikan ketakterputusan memerlukan argumentasi terhadap semua pemutus (diagonalisasi atau reduksi). Membuktikan di luar P memerlukan batas semua algoritme polinomial, bukan biaya satu prosedur.
+
+Jika memakai reduksi polinomial $L\le_p M$, periksa dua arah ekuivalensi $x\in L\iff f(x)\in M$, waktu, dan panjang keluaran. Dari $M\in P$ mengikuti $L\in P$, bukan sebaliknya. Kesulitan $L$ dapat ditransfer ke $M$ hanya jika arah dan tipe reduksi tepat.
+
+Jika menggunakan bit acak, periksa distribusi, independensi, galat satu atau dua sisi, serta waktu terburuk atau harapan. Kode paritas tidak menjamin keamanan, dan menebak sertifikat acak tidak otomatis memecahkan NP.
+
+Jika menggunakan prosesor paralel, bandingkan work/span dalam model yang sama. Menurunkan waktu berlalu dengan lebih banyak pelaksana tidak otomatis menurunkan kerja. Jika memakai model kuantum, sebutkan himpunan gerbang, uniformitas, dan kesalahan. Simulasi klasik lambat tidak menunjukkan fungsi baru di luar Turing.
+
+##### Audit informasi, mekanisme dan batas fisik
+
+Informasi Shannon mengukur distribusi, bukan otomatis makna. Token pesan dapat tidak mewakili kalimat manusia dan operasi paritas tetap terdefinisi. Jika pesan mewakili sensor, pemeriksa paritas tidak menjamin sensor mengukur keadaan dunia dengan benar.
+
+Jika medium menggunakan sakelar, cahaya atau gerak mekanik, bukti logika dapat dipertahankan setelah kesetaraan representasi dan transisi aktual diperlihatkan. Namun energi, latensi dan noise tidak otomatis sama. Pembahasan Landauer membedakan batas ideal penghapusan informasi logis dari total energi alat. Jumlah gerbang bukan pengukuran konsumsi energi.
+
+Jika diklaim hiperkalkulator fisik, periksa target nonkomputabel, input-output terbaca, aturan independen, repeatability, settability, constructibility dan reliability. Bila model memasukkan oracle HALT atau konstanta real tak komputabel, itu perubahan asumsi sumber daya, bukan bukti alat dapat disiapkan dan dibaca.
+
+##### Matriks klaim dan pemeriksaan
+
+| Klaim | Bukti relevan | Belum otomatis |
+|---|---|---|
+| Bahasa validator reguler | DFA dan bukti transisi | prototype fisik |
+| Dua alat memakai kode berbeda | pemetaan encode-decode | energi/noise sama |
+| Masalah berada di NP | sertifikat pendek dan verifikasi | masalah di luar P |
+| DAG punya speedup ideal | hitung W dan S, asumsi model | detik pada perangkat nyata |
+| BPP galat kecil | bukti probabilitas dan biaya | bit fisik ideal |
+| Kuantum standar dapat disimulasikan Turing | konstruksi simulasi efektif | waktu polinomial klasik |
+| Proses fisik komputasional | mekanisme, fungsi, representasi | seluruh alam menghitung |
+| Hiperkalkulator dapat digunakan | target tak komputabel dan usability | cukup dari asumsi persamaan |
+
+Kita harus mencatat apa yang benar-benar diperiksa. Bila masalah, pengodean, model, atau perangkat pengukuran berubah, metrik lama dan baru tidak langsung sebanding.
+
+##### Jembatan menuju domain berikutnya
+
+Dari model validator kita mengetahui mengapa bit perlu aturan format, batas domain, decoder, arti abstrak, dan pemeriksaan. Domain Representation of Information akan memperdalam radix, byte, representasi signed, floating point, serta pengodean teks. Detail itu belum dihitung selesai hanya karena kita merancang paritas.
+
+Arsitektur komputer kemudian memperdalam implementasi gerbang, memori, unit kendali, instruksi, dan timing. Bahasa pemrograman, compiler, dan grafik memakai fondasi tersebut. Tujuan sintesis bukan melompat ke implementasi kompleks, melainkan membawa cara berpikir yang sama ke tiap tingkat.
+
+#### Kredit dan batas sumber
+
+Bab ini merupakan sintesis atas unit PCO yang memakai sumber K1–K18, bukan klaim pembacaan semua referensi secara utuh.
+
+- K1 Turing, *On Computable Numbers*, §§1–3,5–6,8–9 (pp.231–234,239–242,247–252); K2/K2a Chalmers, *On Implementing a Computation*, pp.391–402 dan §2 teks penulis; K3 Piccinini, *Computers*, pp.32–40,46–53: model, implementasi, representasi.
+- K4 Shannon, *A Mathematical Theory of Communication*, actual §§1,6,12–13; K5 Computer History Museum, *Principle of the Difference Engines*: informasi/pengodean dan alat hitung; K6 Lehman–Leighton–Meyer, *Mathematics for Computer Science*, §§3.3–3.6,5.4,9.2–9.4: logika, invarian dan graf.
+- K7 MIT 18.404J 2020 L1–7 dan L8–24 sesuai peta PCO: automata, komputabilitas, reduksi, biaya dan peluang; K8 Pitts & Kohn, *Computation Theory*, Ch2,6,9–10: model register dan lambda.
+- K9–K12 Shannon 1938, Landauer 1961, Bennett 1973 dan von Neumann 1956 (bagian terpetakan): logika, reversibilitas, noise, energi; K13–K16 CMU Scheduling, Arora–Barak §6.5, IBM Quantum Learning, MIT6.845 L1/L4: work-span, NC dan kuantum.
+- K17 Piccinini 2015, Ch7 pp.134–151, Ch14 pp.225–243, Ch15 pp.244–262, Ch16 pp.263–273, epilog pp.274–276, Appendix pp.277–286: fungsi, informasi, usability dan tesis; K18 Petzold *Code*, edisi pertama, hanya sampel Preface iv–v dan Ch3 pp.15–21: kode berkonteks.
+
+Lihat [peta cakupan](books/principles-of-computation/COVERAGE.md) dan [register sumber](REFERENCES.md) untuk akses dan locator terperinci. Tidak ada klaim seluruh buku Sipser atau scan Petzold telah dibaca. Validator, tabel transisi, bukti invarian dan contoh di bab ini adalah rancangan orisinal.
+
+#### Latihan bertingkat
+
+##### Spesifikasi dan representasi
+
+1. Tentukan hasil target untuk $s00c0e$.
+2. Tentukan hasil target untuk $s01c0e$.
+3. Tentukan hasil target untuk $s1110c1e$.
+4. Tentukan hasil target untuk $s1110c0e$.
+5. Apakah $sc0e$ sah? Mengapa?
+6. Apakah $s0c0ee$ sah? Mengapa?
+7. Berapa panjang minimum bingkai yang sah?
+8. Nyatakan kode biner tiga-bit per simbol untuk $s1c1e$.
+9. Decode urutan blok $000\ 001\ 010\ 011\ 010\ 100$ dan periksa hasil validator.
+10. Blok 111 muncul sebagai simbol ketiga. Apakah decoder mempunyai simbol yang cocok?
+11. Input biner panjang 14 bit memakai kode tiga bit. Apakah panjang tersebut cocok untuk kata simbol lengkap?
+12. Dua pesan $11$ dan $00$ memiliki paritas sama. Apakah ini membuktikan keduanya sama?
+13. Untuk pemeriksa kesamaan salinan semua kata data panjang tepat empat, berapa prefiks berbeda yang perlu dibedakan oleh argumen salinan?
+14. Jika panjang data dibatasi paling banyak satu, sebutkan semua anggota $L_{\mathrm{copy}}$.
+15. Mengapa perubahan representasi dari kartu ke kode biner tidak otomatis mengubah fungsi target?
+
+##### Rancangan, jejak, dan bukti
+
+16. Apa keadaan awal?
+17. Setelah membaca $s$ saja, apa keadaan dan keluaran jika masukan berhenti?
+18. Setelah $s101$, apa keadaan?
+19. Setelah $s101c$, apa keadaan?
+20. Lanjutkan soal 19 dengan bit satu. Apa keadaan?
+21. Lanjutkan soal 19 dengan bit nol. Apa keadaan?
+22. Lanjutkan soal 21 dengan $e$ dan akhir masukan. Apa hasil?
+23. Apa keadaan setelah $s11c0$?
+24. Apa keluaran setelah $s11c0$ berakhir tanpa $e$?
+25. Apa keadaan setelah $s0c0e1$?
+26. Mengapa keadaan $Q_D$ tidak boleh kembali ke $Q_0$ ketika membaca $s$ pada spesifikasi satu bingkai?
+27. Jelaskan invarian $Q_{CO}$ dengan bentuk prefiks.
+28. Jelaskan alasan simbol 1 pada $Q_E$ menuju $Q_O$.
+29. Mengapa keluaran tidak diberikan ketika pertama kali masuk $Q_{FE}$?
+30. Berapa banyak pasangan keadaan-simbol tabel?
+31. Berikan prefiks yang mencapai $Q_{PO}$.
+32. Berikan kelanjutan yang membedakan $Q_E$ dari $Q_O$ pada keluaran akhir.
+33. Dua transduser berhingga memiliki masing-masing 7 dan 9 keadaan, alfabet lima. Berapa batas jumlah pasangan yang dapat ditelusuri dan transisi produk?
+34. Apakah keluaran sama pada 100 kata uji membuktikan ekuivalensi dua mesin Turing umum?
+35. Dalam model biaya satu langkah per simbol, berapa transisi untuk kata $s101c0e$?
+36. Berapa minimal bit kode berbeda bagi sebelas keadaan rancangan?
+37. Berapa kode empat bit yang tidak dipakai bila hanya sebelas keadaan dikodekan?
+38. Jika pengodean one-hot sebelas keadaan menyalakan dua penanda, apakah keadaan konkret tersebut mewakili tepat satu keadaan abstrak?
+
+##### Peluang dan audit
+
+39. Untuk data dua bit dan satu pemeriksa, peluang flip independen $p=0$, berapa peluang bingkai rusak tetapi lolos?
+40. Untuk tiga bit itu dengan $p=1$, semua bit flip. Apakah paritas pemeriksaan tetap cocok?
+41. Untuk tiga bit dan $p=1/2$, berapa probabilitas bingkai yang semula sah tetap lolos?
+42. Dalam soal 41, berapa peluang bingkai rusak tetapi lolos?
+43. Jika seseorang melaporkan "validator selalu benar karena berhasil pada lima input", apa yang kurang secara formal?
+44. Jika seseorang melaporkan "model tabel terbukti, jadi prototype saya pasti hemat energi", apa kesalahannya?
+45. Jika perangkat memiliki hasil salah pada input tertentu meski tabel abstrak benar, sebutkan dua penyebab yang berbeda yang perlu diselidiki.
+
+#### Evaluasi
+
+Tiap soal empat poin, target 32/40. Gunakan bukti dan asumsi, bukan hanya angka.
+
+E1. Definisikan fungsi target untuk validator dan hitung hasil untuk $s10110c1e$, $s10110c0e$, $s10110c1ee$, serta $sc1e$. Jelaskan pembeda kesalahan format dan paritas.
+
+E2. Encode masukan $s01c1e$ dengan kode tabel, lalu berikan keadaan transduser untuk setiap simbol setelah decoding. Jika bit terakhir hilang, bagaimana pipeline decoder-validator harus merespons menurut spesifikasi?
+
+E3. Buktikan invarian saat data nonkosong dibaca, meliputi basis setelah simbol data pertama dan penambahan nol/satu. Jelaskan perannya ketika pemisah $c$ muncul.
+
+E4. Buktikan keadaan error menyerap melalui sifat prefiks bingkai sah. Mengapa desain ini bukan decoder yang sanggup memulihkan sinkronisasi untuk beberapa bingkai berturut-turut?
+
+E5. Jelaskan metode pemeriksaan kesamaan kata data tak terbatas dengan salinan setelah pemisah tidak dapat diwujudkan DFA berhingga. Buktikan menggunakan $2^m$ prefiks dan kelanjutan pembeda.
+
+E6. Transduser A punya 13 keadaan, B 17, alfabet lima. Rancang audit ekuivalensi produk; hitung batas pasangan/transisi dan jelaskan bila terdapat pasangan dengan keluaran berbeda.
+
+E7. Sistem memakai pengodean one-hot. Satu penanda keadaan sah sebelum transisi, tetapi sesudah gangguan dua penanda aktif. Pisahkan klaim formal yang masih benar, kondisi fisik yang dilanggar, dan tindakan audit yang relevan.
+
+E8. Untuk tiga bit data ditambah satu pemeriksa, peluang flip independen 0,2, hitung probabilitas lolos setelah gangguan, peluang tidak ada flip, dan peluang rusak tetapi lolos. Jelaskan batas model.
+
+E9. Seorang rekan berkata "karena validator bisa berjalan pada komputer kuantum, ia harus lebih cepat daripada mesin berhingga klasik; jika diuji 1.000 kata, hasilnya membuktikan model fisik dan tesis CT." Audit klaim dengan memisahkan fungsi, biaya, uji berhingga dan hipotesis.
+
+E10. Rancang checklist bukti untuk implementasi validator pada medium fisik yang dipilih dengan bebas. Sertakan target, representasi, aturan, tes negatif, penerimaan output akhir, sumber daya, gangguan dan batas apa yang akan dilaporkan sebagai belum diuji.
+
+#### Kunci latihan
+
+##### Spesifikasi dan representasi
+
+1. OK0; dua bit nol memberi paritas nol.
+2. ERR; data 01 punya satu angka satu.
+3. OK1; tiga angka satu.
+4. ERR; tiga angka satu tetapi pemeriksa nol.
+5. Tidak; data kosong dilarang.
+6. Tidak; penutup tambahan setelah bingkai sah melanggar format satu bingkai.
+7. Lima simbol ($s$, minimal satu bit, $c$, satu pemeriksa, $e$).
+8. $000\ 010\ 011\ 010\ 100$.
+9. Kata $s01c1e$, data satu angka satu, jadi OK1.
+10. Tidak; 111 termasuk tiga blok tidak sah.
+11. Tidak, sisa $14\bmod3=2$, maka blok akhir tidak lengkap.
+12. Tidak; paritas hanya meringkas jumlah satu modulo dua.
+13. $2^4=16$ prefiks $sw$, masing-masing untuk kata panjang empat berbeda.
+14. $s0c0e$ dan $s1c1e$ (pada bahasa salinan dengan data panjang satu).
+15. Kode berbeda dapat dibaca kembali ke simbol asal. Selama decoding dan transisi melestarikan target, fungsi abstrak sama.
+
+##### Rancangan, jejak, dan bukti
+
+16. $Q_0$.
+17. $Q_N$, keluaran ERR jika langsung selesai.
+18. $Q_E$.
+19. $Q_{CE}$.
+20. $Q_D$ karena pemeriksa tak cocok.
+21. $Q_{PE}$.
+22. OK0 setelah keadaan $Q_{FE}$.
+23. $Q_{PE}$; data 11 berparitas nol dan pemeriksa nol.
+24. ERR; masih menunggu penutup.
+25. $Q_D$; simbol setelah bingkai lengkap tidak sah.
+26. Prefiks yang bukan prefiks bingkai sah tidak dapat dipulihkan hanya dengan menambahkan simbol. Target satu bingkai tidak memiliki aturan reset/cari-awal-baru.
+27. $u=swc$ dengan data $w$ nonkosong dan paritas satu.
+28. Menambahkan satu mengubah $(0+1)\bmod2$ menjadi satu.
+29. Penutup $e$ bukan EOF; simbol tambahan dapat merusak format. Keluaran final harus menunggu akhir input.
+30. $11\cdot5=55$.
+31. $s1c1$.
+32. $c0e$: dari $Q_E$ mencapai OK0, dari $Q_O$ pemeriksa nol ditolak.
+33. Maksimum 63 pasangan dan $63\cdot5=315$ transisi produk.
+34. Tidak. Kata lain mungkin membedakan kedua mesin, dan ekuivalensi umum mesin Turing tidak dapat diputus.
+35. Tujuh transisi; ada tujuh simbol.
+36. Empat, karena $2^3<11\le2^4$.
+37. Lima.
+38. Tidak, one-hot mengharuskan tepat satu aktif; itu pelanggaran invarian representasi.
+
+##### Peluang dan audit
+
+39. Nol, sebab tidak ada flip.
+40. Tidak. Jumlah tiga flip ganjil sehingga paritas pemeriksaan tidak cocok.
+41. $[1+(1-1)^3]/2=1/2$.
+42. $1/2-(1/2)^3=3/8$.
+43. Bukti terhadap semua kata berhingga, misalnya invarian prefiks. Uji contoh tidak cukup menggeneralisasi.
+44. Kebenaran tabel bukan pengukuran energi atau bukti mekanisme fisik. Energi bergantung realisasi, kondisi dan biaya operasi.
+45. Misalnya salah pemetaan kode masukan, atau transisi fisik tidak sesuai tabel karena timing/noise. Selidiki juga pembacaan EOF, output decoder dan data uji.
+
+#### Kunci evaluasi
+
+E1. Target $f(sw c b e)=\operatorname{OK}_b$ tepat bila $w$ nonkosong, format tepat dan $b=p(w)$; selain itu ERR. Data 10110 mempunyai tiga angka satu. $s10110c1e$ menghasilkan OK1, $s10110c0e$ ERR karena pemeriksa salah. $s10110c1ee$ ERR karena penutup ganda, $sc1e$ ERR karena data kosong. Format mengatur susunan simbol, paritas mengatur hubungan nilai pemeriksa dengan data.
+
+E2. Blok $000\ 001\ 010\ 011\ 010\ 100$ memberi $s01c1e$. Jejak keadaan $Q_0,Q_N,Q_E,Q_O,Q_{CO},Q_{PO},Q_{FO}$, hasil OK1. Jika bit terakhir hilang, panjang bukan kelipatan tiga dan blok terakhir tidak lengkap. Decoder harus menghasilkan kegagalan global, sehingga validator tidak memberi OK meskipun telah menerima beberapa simbol benar.
+
+E3. Setelah data pertama, dari $Q_N$ angka nol menuju $Q_E$ dan angka satu menuju $Q_O$, sesuai jumlah satu modulo dua. Jika klaim benar pada data $w$, penambahan bit $a$ memberi $p(wa)=(p(w)+a)\bmod2$. Nol mempertahankan keadaan, satu menukarnya. Induksi membuktikan keadaan E/O selalu mewakili paritas data yang dibaca. Pemisah $c$ mengalihkan mesin ke keadaan menunggu pemeriksa sesuai paritas yang dipertahankan; hanya bit itu boleh lolos.
+
+E4. Gabungan prefiks bukan-error merupakan himpunan semua prefiks dari beberapa bingkai sah. Andaikan $u$ di luar himpunan, tetapi $ua$ masuk; maka $u$ prefiks dari bingkai yang sama, kontradiksi. Jadi setelah salah, menambah simbol tidak dapat memperbaikinya dalam target satu bingkai. Decoder dengan sinkronisasi ulang membutuhkan aturan lain, misalnya mencari awal bingkai baru dan melaporkan kegagalan bingkai lama; itu bukan fungsi target saat ini.
+
+E5. Andaikan DFA memiliki $N$ keadaan. Pilih $m\ge1$ dengan $2^m>N$. Ada $2^m$ prefiks $sw$ untuk semua kata biner panjang $m$. Prinsip kotak-merpati memberi dua kata berbeda $u,v$ yang membawa mesin ke keadaan sama. Kelanjutan $cue$ membuat $sucue$ diterima dan $svcue$ ditolak menurut bahasa salinan. Karena keadaan dan kelanjutan sama, DFA harus membuat keputusan sama, kontradiksi. Jadi bahasa tak reguler.
+
+E6. Graf produk memiliki paling banyak $13\cdot17=221$ pasangan, dan lima transisi per pasangan: paling banyak 1105 pemeriksaan. Mulai dari pasangan keadaan awal, telusuri semua yang terjangkau melalui simbol yang sama. Jika keluaran akhir berbeda, catat kata yang membawa ke pasangan itu sebagai kontra-contoh. Jika semuanya sama, untuk setiap kata pasangan hasilnya terjangkau dan mempunyai keluaran sama, sehingga mesin ekuivalen.
+
+E7. Teorema tabel tetap benar untuk keadaan abstrak sah. Dua penanda aktif melanggar syarat pengodean one-hot, sehingga mekanisme konkret tidak lagi mewakili tepat satu keadaan dan bukti tabel tidak langsung berlaku. Audit: periksa sumber gangguan, waktu penghapusan/pengaktifan penanda, deteksi keadaan ganda, perilaku error/reset, dan pembacaan keluaran. Jangan menandai keberhasilan sebelum pemulihan diuji.
+
+E8. Empat bit berarti $N=4$. Dengan $p=0{,}2$, peluang genap $(1+0{,}6^4)/2=0{,}5648$. Peluang tidak ada flip $0{,}8^4=0{,}4096$. Rusak tetapi lolos $0{,}1552$; juga sama dengan $\binom42(0{,}2)^2(0{,}8)^2+(0{,}2)^4=0{,}1536+0{,}0016$. Asumsi format tidak rusak dan flip independen serta peluang sama. Kanal nyata dengan kerusakan blok, kehilangan simbol atau noise berkorelasi membutuhkan model lain.
+
+E9. Kemampuan menjalankan fungsi pada komputer kuantum tidak berarti selalu lebih cepat; validator sudah dapat dijalankan dengan keadaan konstan dan $O(n)$ transisi dalam format simbol. Bandingkan biaya pengodean, himpunan gerbang, sumber daya dan model yang sama. Seribu kata uji dapat menunjukkan hasil untuk kata-kata itu, tetapi bukti formal meliputi seluruh domain. Bukti prototype membutuhkan pengukuran aktual, dan satu contoh mesin tidak membuktikan atau membantah tesis universal CT. Pisahkan fungsi target, model biaya, observasi, dan hipotesis fisik.
+
+E10. Nyatakan target dan domain; tetapkan kode simbol serta decoder, termasuk kode salah dan EOF; buat pemetaan keadaan konkret ke abstrak; periksa seluruh 55 transisi dan output akhir atau gunakan pengujian ekuivalensi yang sesuai; uji positif minimum dan panjang lebih besar, data kosong, checksum salah, penutup hilang, data tambahan; uji reset/settability dan repeatability; nyatakan model waktu, banyak simbol memori dan kondisi pengukuran; tentukan gangguan yang boleh/tidak boleh ditangani, periksa kode keadaan tidak sah serta pemulihan; laporkan bukti yang sudah ada dan tandai timing fisik, energi, noise atau kriteria lain yang belum diuji. Jangan mengganti daftar uji yang direncanakan menjadi hasil pengukuran.
+
+### Bab 12.2 — Memeriksa klaim komputasi dan batas suatu metode
+
+Kita sudah memiliki bahasa untuk mendeskripsikan mesin, bukti untuk memeriksa suatu algoritma dan model untuk membandingkan kemampuan komputasi.
+
+Bab terakhir ini mengajak kita melakukan hal yang berbeda: menilai apakah sebuah klaim mengenai komputasi benar-benar didukung oleh jenis bukti yang sesuai.
+
+Tujuan kita bukan menghafal bahwa suatu benda "komputer" atau "bukan komputer". Tujuannya ialah memahami apa yang perlu diketahui sebelum memilih klasifikasi dan metode.
+
+#### PCO12.05 — Evaluasi mekanisme dan batas konsep komputasi
+
+##### 1. Pertanyaan tentang model dan benda
+
+Sebuah model komputer dapat mensimulasikan hujan, rotasi roda, gerakan bola atau proses biologis.
+
+Dari fakta bahwa model tersebut dapat dihitung, tidak otomatis mengikuti bahwa objek yang dimodelkan menghitung menggunakan mekanisme yang sama.
+
+Pisahkan tiga pertanyaan:
+
+1. Apakah model matematisnya menghitung suatu fungsi dengan aturan tertentu?
+2. Apakah benda konkret memiliki komponen yang menjalankan aturan tersebut menurut peran fungsionalnya?
+3. Apakah deskripsi itu membantu menjelaskan perilaku benda?
+
+Sebagai contoh, bayangkan suatu aplikasi yang memperkirakan jumlah air dalam tangki setiap detik. Aplikasi mempunyai data, memori dan transisi. Tangki mempunyai air, katup dan aliran fisik.
+
+Model aliran dapat diprogram. Tetapi sifat bahwa aplikasi menjalankan persamaan laju aliran tidak menjadikan tangki tersebut sebuah CPU.
+
+Sebaliknya, suatu perangkat analog yang dirancang agar besaran alirannya mewakili solusi persamaan tertentu mungkin benar-benar merupakan mekanisme komputasi analog. Perbedaannya terletak pada fungsi, organisasi, kendaraan dan kondisi operasi.
+
+##### 2. Tolok ukur evaluasi mekanistik
+
+Piccinini dalam K17 mengusulkan pendekatan mekanistik terhadap komputasi fisik. Pada epilog hlm.274–276 ia menekankan dua karakteristik paradigma: sistem merupakan mekanisme fungsional, dan fungsi tersebut mengolah kendaraan menurut aturan yang ditentukan melalui perbedaan bagian kendaraan, bukan semata efek material spesifik.
+
+Ini adalah posisi filosofis, bukan definisi yang diterima dengan satu suara oleh semua peneliti. Penulis sendiri memberi ruang bagi kasus perbatasan.
+
+Kita dapat mengubah pendekatan itu menjadi daftar analisis:
+
+| Pertanyaan | Bukti yang dibutuhkan |
+|---|---|
+| Fungsi | Spesifikasi, peran komponen, tujuan operasi, atau data biologis yang relevan |
+| Kendaraan | Jenis input/output, keadaan internal, kelas keadaan dan cara dibedakan |
+| Aturan | Tabel, persamaan atau prosedur yang menghubungkan keadaan dan input dengan hasil |
+| Organisasi | Komponen dan relasi kausal, sinkronisasi atau kondisi material |
+| Alternatif | Hasil ketika input atau kondisi yang relevan diubah |
+| Kegagalan | Batas operasi, penyimpangan terhadap fungsi, dan perbedaan hasil aktual dari yang diharapkan |
+
+Daftar ini bukan teorema bahwa enam kotak tercentang menjamin segala sesuatu benar. Ia adalah cara mengumpulkan bukti dan mengenali informasi yang masih kurang.
+
+##### 3. Kasus A: sebuah pengendali kipas
+
+Bayangkan pengendali dengan dua masukan: bit S untuk suhu tinggi dan bit E untuk izin operasi.
+
+Fungsi yang direncanakan:
+
+```math
+Y=S\land E.
+```
+
+Tabel kebenarannya:
+
+| S | E | Y |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 0 |
+| 1 | 0 | 0 |
+| 1 | 1 | 1 |
+
+Sistem mempunyai dua bagian yang perlu dibedakan.
+
+Bagian sensor mengubah kondisi material (suhu) menjadi bit menurut suatu ambang. Bagian pengendali memproses bit sesuai konjungsi, dan keluaran mengendalikan kipas.
+
+Suhu itu sendiri bukan bit. Jika sensor rusak dan mengeluarkan S=0 ketika suhu tinggi, bagian pengendali masih dapat menghitung AND dengan benar terhadap bit yang diterimanya. Tetapi sistem total gagal memenuhi tugas menjaga suhu.
+
+Sebaliknya, jika sensor dan izin memberi (1,1) namun pengendali mengeluarkan 0 padahal daya dan kondisi operasi normal, fungsi gerbang menyimpang dari spesifikasi.
+
+Ini contoh penting tentang miskomputasi: kesalahan hasil sistem tidak selalu menunjukkan bahwa subkomponen aritmetika salah. Kita perlu menentukan batas sistem yang dinilai.
+
+Model di atas hanya rancangan latihan. Tidak ada perangkat fisik yang dibangun atau diuji dalam bab ini.
+
+##### 4. Bukti bahwa sebuah jejak saja tidak cukup
+
+Misalkan kita mengamati tiga input pertama pada tabel AND dan seluruh keluarannya nol. Satu kandidat implementasi adalah gerbang AND. Kandidat lain adalah perangkat yang selalu mengeluarkan nol.
+
+Keduanya cocok dengan semua observasi yang telah dilakukan.
+
+Jika kita menguji (1,1), kedua kandidat memprediksi hasil berbeda:
+
+```math
+\begin{aligned}
+f_{\mathrm{AND}}(1,1)&=1,\\
+f_{\mathrm{zero}}(1,1)&=0.
+\end{aligned}
+```
+
+Satu pengamatan tambahan membedakan dua hipotesis dalam model ideal. Namun bahkan setelah semua empat pasangan input diuji, kita hanya membuktikan kebenaran tabel untuk peristiwa itu, bukan ketahanan suhu, beban atau perubahan seiring waktu.
+
+Bukti universal tentang tabel digital yang secara matematis didefinisikan berbeda dari verifikasi empiris terhadap perangkat konkret.
+
+Pada perangkat konkret, diperlukan juga pengetahuan organisasi kausal dan kondisi yang memungkinkan transisi. Menamai hasil setelah mengamati jejak tidak cukup untuk menunjukkan mekanisme benar-benar menjalankan aturan yang diajukan.
+
+##### 5. Kasus B: mesin penghitung berjendela
+
+Ambil roda dengan delapan posisi, masing-masing terlihat lewat jendela. Posisi dilabeli 0 sampai 7. Setelah satu tekanan, roda bergerak ke posisi berikutnya.
+
+Model bilangan:
+
+```math
+q_{t+1}=(q_t+1)\bmod8.
+```
+
+Jika mula-mula q=6, jejak tiga tekanan menghasilkan 7,0,1.
+
+Perangkat ini bisa menjadi penghitung residu modulo delapan. Ia tidak memenuhi tugas menyimpan banyak tekanan tanpa batas jika hanya menggunakan posisi roda; delapan tekanan dan nol tekanan menghasilkan posisi yang sama dari keadaan awal yang sama.
+
+Bukti:
+
+```math
+(q+8)\bmod8=q.
+```
+
+Satu perubahan interpretasi dapat membedakan penggunaan. Bila roda dipakai sebagai indikator hari dalam siklus delapan tahap, operasi cocok. Bila dipakai sebagai pencatat jumlah produk yang tidak pernah melupakan hitungan lengkap, fungsi itu tidak cukup.
+
+Kita tidak perlu mengganti bahan roda untuk membuat perbedaan tersebut. Peran dan kondisi penggunaan penting bagi pertanyaan yang sedang dijawab.
+
+##### 6. Kasus C: program, mekanisme dan representasi
+
+Bayangkan mesin dengan pita instruksi yang menentukan kapan cetakan digerakkan. Mesin membuat pola pada lembaran.
+
+Keberadaan instruksi fisik menunjukkan program dapat mengarahkan tindakan. Tetapi bukan dengan sendirinya bukti bahwa mesin itu menjalankan komputasi umum atau memiliki kapasitas universal.
+
+Pertanyaannya: apakah mesin memproses kendaraan sesuai aturan yang sensitif terhadap input dan urutan, dan dapatkah hasil dari satu bagian digunakan oleh bagian lain? Atau semua gerakan sudah ditentukan program terlepas dari isi bahan yang diolah?
+
+K17 membedakan eksekusi program dari komputasi. Menurut akun mekanistiknya, mesin tenun otomatis bisa menjalankan urutan instruksi tanpa memproses data input dalam arti komputasi digital yang dimaksud. Ini tidak menyangkal bahwa sistem tenun modern dapat memiliki pengendali komputer tersendiri.
+
+Satu alat bisa memiliki fungsi material dan submekanisme komputasi sekaligus.
+
+##### 7. Kasus D: sumber acak dan proses yang memakai acak
+
+Misalkan sumber menghasilkan simbol 0 atau 1 dengan peluang seimbang. Tidak ada input yang kita pilih untuk memperoleh nilai suatu fungsi tertentu.
+
+Kehadiran sumber acak dalam komputer tidak menjadikan perangkat itu hiperkalkulator. Kita harus menentukan fungsi target sebelum melihat hasil.
+
+Sebuah algoritma probabilistik, sebaliknya, memiliki aturan untuk memproses input dan bit acak, serta dapat disertai bukti batas peluang galat.
+
+Contoh: pilih r satu kali secara seragam dari {0,1}; jika r=0, evaluasi fungsi yang diinginkan dengan jalur pertama; jika r=1, gunakan jalur kedua. Jika kedua jalur terbukti benar pada semua input, pilihan acak tidak merusak kebenaran. Jika hanya satu jalur benar pada input tertentu, peluang benar berada pada 1/2.
+
+Sumber acak murni dan algoritma dengan bit acak bukan klaim yang identik. Piccinini epilog memberi contoh sumber acak untuk membatasi konsep komputasi, dan Bab 11 menunjukkan mengapa tidak tepat menggeneralisasi batas itu menjadi "komputasi tidak boleh menggunakan acak".
+
+##### 8. Taksonomi memiliki beberapa sumbu
+
+Kategori yang berbeda tidak selalu saling mengecualikan. Sebuah perangkat dapat digital, terprogram, paralel dan tujuan umum sekaligus.
+
+Perhatikan sumbu berikut:
+
+- **Kendaraan:** diskret/digital, kontinu/analog, hibrida.
+- **Kontrol:** aturan tertanam tetap, konfigurasi dapat diubah, instruksi tersimpan.
+- **Kemampuan:** fungsi digit, fungsi domain terbatas, algoritma domain ideal tak terbatas.
+- **Organisasi:** serial, komposisi paralel, pipeline.
+- **Fungsi dan batas:** tujuan khusus, tujuan umum, universal dalam abstraksi yang ditentukan.
+
+Taksonomi bukan urutan satu dimensi dari buruk menuju baik. Gerbang khusus dapat lebih tepat bagi suatu pekerjaan daripada komputer universal. Komputer universal adalah sifat kemampuan ideal, bukan janji lebih cepat, lebih hemat energi, atau lebih mudah dirancang.
+
+##### 9. Apa yang dapat kita simpulkan?
+
+K17 mengajukan objektivitas, penjelasan, ketepatan kasus positif dan negatif, miskomputasi, serta taksonomi sebagai desiderata (tujuan yang diharapkan). Posisi itu juga tidak mengharuskan representasi semantik untuk setiap komputasi.
+
+Kita telah melihat alasan mengapa klaim komputasi perlu menetapkan tingkat dan fungsi. Jika data tidak cukup untuk memutuskan, simpulan yang tepat dapat berupa "belum diketahui".
+
+Ini bukan kegagalan berpikir. Ia merupakan bentuk disiplin epistemik: membedakan kesimpulan yang dibuktikan dari kemungkinan yang masih perlu diuji.
+
+#### PCO12.06 — Prosedur efektif, heuristik dan tesis yang bukan teorema
+
+##### 1. Dua tujuan berbeda dalam matematika
+
+Pada awal abad kedua puluh, para matematikawan mempertanyakan dasar pembuktian dan keberadaan objek.
+
+L. E. J. Brouwer mengembangkan pendekatan intuisionis yang menekankan konstruksi. David Hilbert mengembangkan program formalisasi serta teori bukti. Dari formalisasi itu muncul pertanyaan apakah ada prosedur yang memutuskan pernyataan logika tingkat pertama secara umum.
+
+*Entscheidungsproblem* adalah kata Jerman untuk masalah keputusan. Ia bukan pertanyaan apakah sebuah mesin dapat memberikan jawaban bagi beberapa contoh. Ia meminta metode umum yang menangani setiap masukan yang sah.
+
+Turing dan Church menggunakan model formal berbeda untuk menunjukkan batas metode tersebut.
+
+Kita sudah mempelajari bukti ketakterputusan dalam Bab 7. Sekarang kita menempatkan bukti itu dalam konteks pertanyaan awal.
+
+##### 2. Prosedur efektif
+
+Piccinini Appendix §1 memberikan ciri informal prosedur efektif:
+
+- Instruksi berhingga dan langkah elementer yang ditentukan dengan jelas.
+- Tidak membutuhkan tebakan atau kreativitas manusia untuk menentukan tindakan yang semestinya.
+- Aturan yang sama berlaku pada setiap input.
+- Ketika menghasilkan nilai, nilai itu harus merupakan jawaban yang benar menurut spesifikasi.
+
+Untuk sebuah masalah keputusan yang total, tambahkan kewajiban berhenti pada setiap masukan yang sah. Untuk fungsi parsial, perilaku tak berhenti dapat menjadi bagian semantiknya.
+
+Istilah efektif pada konteks ini tidak berarti cepat menurut standar perangkat. Algoritma yang memerlukan satu miliar langkah masih dapat efektif, jika masalahnya terselesaikan dengan langkah berhingga yang terdefinisi dan benar.
+
+##### 3. Fungsi perilaku suatu program dan fungsi target
+
+Bayangkan kita ingin menghitung fungsi target:
+
+```math
+F(n)=n^2.
+```
+
+Kita membuat prosedur P: ambil n, hasilkan $3n$.
+
+Fungsi yang benar-benar dihitung P:
+
+```math
+G(n)=3n.
+```
+
+P sendiri memiliki definisi operasional jelas, dan G dapat dihitung. Tetapi P tidak memenuhi spesifikasi F untuk semua input.
+
+Keduanya sama pada n=0 dan n=3.
+
+Bukti:
+
+```math
+n^2=3n
+\Longleftrightarrow
+n(n-3)=0.
+```
+
+Pada bilangan asli, solusi hanya 0 atau 3.
+
+Apabila kita menguji program pada dua nilai itu saja, ia lolos. Tetapi algoritma kuadrat yang benar harus memenuhi semua n dalam domain.
+
+Perangkat dapat menghitung suatu fungsi dengan benar sebagai perilaku aktual namun gagal menghitung fungsi target yang kita maksudkan.
+
+##### 4. Heuristik: aturan yang berguna tanpa jaminan target
+
+Kata *heuristik* berasal dari bahasa Yunani yang berkaitan dengan menemukan. Dalam komputasi, heuristik adalah metode pencarian, pendekatan atau keputusan praktis yang tidak selalu dijamin memenuhi target secara tepat.
+
+Misalkan kita ingin memilih dua angka berbeda dari suatu daftar yang jumlahnya sedekat mungkin dengan 10.
+
+Heuristik sederhana: pilih angka terbesar yang tidak melebihi 10, lalu pilih angka berikutnya yang paling mendekatkan hasil ke 10.
+
+Contoh daftar [1,4,6,9]. Pilih 9 dan 1, hasil 10. Heuristik bekerja tepat.
+
+Namun pada daftar [2,4,6,9], pilih 9 lalu 2, hasil 11 dengan selisih 1. Pasangan (4,6) memberi tepat 10. Heuristik gagal mendapatkan solusi optimal.
+
+Metode itu tetap melakukan langkah-langkah deterministik dan menghasilkan pasangan. Ia efektif untuk fungsi keluarannya sendiri, yaitu "pasangan yang dipilih aturan greedy". Ia hanya heuristik terhadap masalah optimasi yang didefinisikan secara independen.
+
+Kita dapat membuat algoritma eksak dengan memeriksa semua pasangan.
+
+Banyak pasangan bagi daftar n angka dengan posisi berbeda:
+
+```math
+\binom n2=\frac{n(n-1)}2.
+```
+
+Untuk setiap pasangan hitung selisih absolut terhadap 10. Pertahankan pasangan dengan selisih terkecil yang sudah diperiksa.
+
+Invarian: setelah setiap tahap, pasangan tersimpan memiliki selisih minimal di antara seluruh pasangan yang telah diperiksa.
+
+Setelah semua pasangan diperiksa, invarian berlaku bagi semua kandidat. Jadi metode eksak selalu menemukan pasangan optimal bila n≥2.
+
+Heuristik dapat menghemat waktu, namun perbandingan perlu menyebutkan apakah hasil harus optimal, diperbolehkan perkiraan, atau hanya memerlukan solusi yang biasanya baik.
+
+##### 5. Algoritma aproksimasi bukan sembarang heuristik
+
+Andaikan kita ingin mengaproksimasi $\sqrt2$ dengan selisih paling banyak $\varepsilon>0$.
+
+Mulai dengan interval [1,2]. Nilai kuadrat 1 lebih kecil dari 2 dan 4 lebih besar dari 2.
+
+Belah interval di tengah. Jika kuadrat titik tengah terlalu kecil, simpan setengah kanan. Jika terlalu besar, simpan setengah kiri. Bila tepat, selesai.
+
+Setelah k langkah, lebar interval menjadi:
+
+```math
+2^{-k}.
+```
+
+Invarian: $\sqrt2$ berada dalam interval yang disimpan. Jika kita mengembalikan titik tengah, kesalahan tidak lebih dari setengah lebar:
+
+```math
+|m-\sqrt2|\le 2^{-(k+1)}.
+```
+
+Pilih k dengan $2^{-(k+1)}\le\varepsilon$. Algoritma ini memenuhi target aproksimasi yang telah didefinisikan, walaupun tidak menghasilkan ekspansi desimal tak berhingga dari akar.
+
+Dengan demikian "tidak memberi nilai eksak" tidak selalu berarti "heuristik tanpa jaminan". Jika kontrak target meminta aproksimasi dengan batas galat tertentu dan metode terbukti memenuhi batas itu, ia algoritma yang benar bagi kontrak tersebut.
+
+##### 6. Tesis bukan teorema formal biasa
+
+Kita telah membuktikan atau menggunakan teorema kesetaraan beberapa model: mesin Turing, mesin register, fungsi parsial rekursif dan kalkulus lambda.
+
+Kesetaraan ini dapat didasarkan pada pemetaan formal dan bukti preservasi hasil dan terminasi. Kedua sisi sudah didefinisikan secara matematis.
+
+Tesis Church–Turing berbeda. Ia menghubungkan gagasan informal prosedur efektif dengan kelas fungsi yang dihitung model Turing.
+
+Kita tidak dapat membuktikan keanggotaan informal dengan hanya menggunakan definisi formal mesin Turing. Sisi informal harus diberi isi melalui analisis prosedur, pengalaman dan argumen mengapa setiap langkah efektif dapat dimodelkan.
+
+Ada bukti pendukung yang kuat: sejumlah model yang berbeda secara intuitif memberikan kelas fungsi yang sama, dan berbagai variasi model tidak memperluas kelas fungsi efektif yang dihitung.
+
+Tetapi menyebut tesis sebagai hipotesis empiris tentang semua fenomena fisik juga tidak tepat. Tesis matematis dan tesis fisik mempunyai domain serta jenis bukti berbeda.
+
+Tesis efisiensi yang diperluas adalah pertanyaan ketiga: apakah model tertentu mensimulasikan model lain dengan overhead polinomial yang sesuai. Kesetaraan komputabilitas tidak menetapkan biaya itu.
+
+##### 7. Menyusun laporan klaim
+
+Ambil pernyataan: "Komputer kami pasti paling cepat karena model kami Turing-complete."
+
+Ada tiga masalah.
+
+Pertama, Turing-complete tidak menyatakan latensi. Kedua, "paling cepat" membutuhkan definisi pembanding, tugas dan model biaya. Ketiga, kata "pasti" memerlukan bukti universal atau lingkup pengukuran yang tepat.
+
+Pernyataan yang lebih dapat diuji:
+
+> Dalam model abstrak ini, mesin dapat menyimulasikan mesin Turing. Pada perangkat yang diuji, untuk daftar input dan konfigurasi tertentu, waktu terukur dibandingkan dengan implementasi referensi menggunakan prosedur yang disebutkan.
+
+Kalimat pertama membutuhkan bukti konstruktif. Kalimat kedua membutuhkan eksperimen nyata. Bab ini tidak memberikan hasil benchmark karena kita belum menjalankan perangkat tersebut.
+
+Epistemologi komputasi bukan sekadar menambahkan kata "mungkin". Ia adalah pemilihan jenis bukti yang tepat untuk klaim yang sedang diajukan.
+
+#### Latihan berjenjang
+
+##### Klasifikasi mekanisme
+
+1. Sebuah simulator komputer menampilkan posisi planet. Apakah dari output itu planet terbukti menghitung orbitnya?
+2. Sebutkan bukti yang membedakan gerbang AND dari keluaran selalu nol setelah diuji tiga pasangan yang tidak sama dengan (1,1).
+3. Pada pengendali kipas, sensor memberi S=0 secara keliru dan E=1. Pengendali memberi 0. Apakah AND salah terhadap input aktualnya?
+4. Jika sensor benar S=1 dan E=1 tetapi output pengendali 0 pada kondisi normal, fungsi apa yang dilanggar?
+5. Hitung posisi roda modulo delapan setelah lima tekanan dari posisi 6.
+6. Hitung posisi setelah delapan belas tekanan dari posisi 2.
+7. Berapa jumlah keadaan pada dua roda modulo delapan jika keduanya dapat diatur secara independen?
+8. Apakah jumlah keadaan itu berarti dua roda selalu menyimpan hitungan lengkap sampai 63?
+9. Berikan satu alasan menjalankan instruksi tidak otomatis membuktikan universalitas.
+10. Apakah generator acak murni menjawab fungsi halting yang dipilih?
+11. Bila dua jalur khusus sama-sama benar, bagaimana pilihan acak antarjalur mempengaruhi benar/salah?
+12. Apa yang perlu diperiksa sebelum menganggap jaringan analog dapat menghitung nilai dengan presisi arbitrer?
+13. Sebuah pencampur mengolah bahan material menjadi produk. Apakah ini otomatis berarti komputasi digital?
+14. Mengapa satu alat dapat memiliki submekanisme komputasi dan bagian fisik yang tidak menghitung?
+15. Beri contoh klaim kategori yang membutuhkan bukti empiris, bukan tabel model saja.
+
+##### Prosedur, heuristik dan epistemologi
+
+16. Apakah $3n=n^2$ benar untuk n=1?
+17. Untuk n=3, apakah pengujian P(n)=3n terhadap target kuadrat mendeteksi kesalahan?
+18. Temukan seluruh n asli dengan $3n=n^2$.
+19. Untuk daftar [3,4,6,8], heuristik memilih terbesar 8 lalu kandidat terdekat. Berapa selisih hasil? Apakah optimal?
+20. Untuk daftar [1,4,6,12], aturan heuristik memilih angka terbesar tidak melebihi 10 lalu yang mendekatkan. Berapa hasil? Apakah optimal?
+21. Berapa pasangan berbeda dari 6 posisi daftar?
+22. Berapa pasangan dari 2 posisi? Dari 1 posisi?
+23. Berapa lebar interval bisection [1,2] setelah 5 langkah?
+24. Berapa batas galat jika mengembalikan titik tengah saat lebar $1/32$?
+25. Minimal k berapa agar $2^{-(k+1)}\le1/100$?
+26. Apa beda hasil eksak dan algoritma dengan kontrak galat?
+27. Apakah algoritma Turing dengan 100 juta langkah masih bisa efektif?
+28. Apa yang kurang pada klaim "program ini optimal" ketika hanya tiga input diuji?
+29. Apakah ekuivalensi model Turing dengan register merupakan teorema matematika?
+30. Apakah dari teorema itu terbukti semua proses fisik Turing-computable?
+31. Apakah universalitas menyiratkan overhead polinomial untuk semua simulasi?
+32. Bedakan tidak ditemukan bukti dengan terbukti tidak ada prosedur.
+
+#### Evaluasi
+
+E1. Sebuah mesin mempunyai dua kandidat fungsi $f(A,B)=A$ dan $g(A,B)=A\lor B$. Rancang pengujian yang membedakannya dan sebutkan batas empiris pengujian tersebut.
+
+E2. Sistem penghitung satu roda modulo delapan mengaku menyimpan jumlah input dari awal tanpa batas. Berikan kontra-contoh formal dan perubahan spesifikasi yang membuat roda cocok.
+
+E3. Beri analisis mekanistik hipotesis pengendali kipas: kendaraan, aturan, fungsi, kondisi operasi, miskomputasi dan bukti tambahan yang diperlukan. Jangan mengklaim perangkat dibangun.
+
+E4. Buktikan bahwa prosedur P(n)=3n benar untuk tepat dua input asli terhadap target kuadrat, dan jelaskan perbedaan fungsi perilaku dan target.
+
+E5. Untuk daftar [2,4,6,9], tunjukkan kegagalan heuristik dan buktikan metode pemeriksaan seluruh pasangan menemukan selisih minimal.
+
+E6. Berapa langkah bisection diperlukan agar batas galat titik tengah ≤1/1000 untuk interval awal lebar 1? Tuliskan invarian.
+
+E7. Jelaskan mengapa klasifikasi "algoritma" atau "heuristik" bergantung pada target. Beri contoh satu program yang algoritma untuk satu fungsi dan heuristik untuk fungsi lain.
+
+E8. Pisahkan tiga klaim: kesetaraan model formal, tesis Church–Turing matematis, dan tesis fisik. Sebutkan jenis bukti yang diperlukan untuk masing-masing.
+
+#### Pembahasan latihan
+
+1. Tidak. Simulator menghitung model; orbit planet sendiri membutuhkan analisis mekanisme terpisah.
+2. Uji (1,1): AND memberi 1, konstanta nol memberi 0.
+3. Tidak terhadap bit aktual (0,1); pengendali memberi AND=0. Sistem sensor atau spesifikasi total gagal.
+4. Konjungsi: AND(1,1)=1.
+5. $(6+5)\bmod8=3$.
+6. $(2+18)\bmod8=4$.
+7. $8^2=64$.
+8. Tidak. Dibutuhkan aturan carry dan mapping keadaan yang benar; bahkan dengan basis 64, hitungan tanpa batas masih tidak dapat ditampung.
+9. Instruksi dapat hanya mengatur urutan kegiatan terbatas. Universalitas membutuhkan simulasi seluruh kelas program formal yang dimaksud, berikut memori ideal dan kontrol yang cukup.
+10. Tidak. Keluaran acak bukan jawaban fungsi halting yang ditentukan, tanpa konstruksi perhitungan yang sah.
+11. Tidak mengubah benar/salah; setiap jalur benar.
+12. Input, output, noise, rentang, sensitivitas, akurasi baca dan kondisi terminasi/galat; model real ideal bukan bukti presisi fisik.
+13. Tidak. Perubahan material bisa menjadi fungsi utama tanpa transformasi kendaraan yang medium-independent.
+14. Bagian pengendali mengolah informasi sementara pompa, motor, sensor atau komponen lain mempunyai peran material yang berbeda.
+15. Misal pengendali nyata memenuhi fungsi tabel untuk tegangan/panas tertentu. Dibutuhkan pengujian kondisi dan pengetahuan struktur, bukan logika tabel saja.
+16. Tidak: 3 bukan 1.
+17. Tidak. 9=9, contoh itu kebetulan benar.
+18. 0 dan 3.
+19. Pilih 8 dan 3, jumlah 11, selisih 1. (4,6) tepat 10, jadi tidak optimal.
+20. Pilih 6 dan 4, jumlah 10 dan optimal. 12 di luar pilihan awal karena melebihi 10; aturan berikutnya di antara semua kandidat tersisa.
+21. $\binom62=15$.
+22. Satu dan nol.
+23. $2^{-5}=1/32$.
+24. Paling banyak $1/64$.
+25. k=6 karena $2^{-7}=1/128\le1/100$, sedangkan $2^{-6}=1/64>1/100$.
+26. Kontrak eksak meminta nilai sebenarnya; kontrak aproksimasi meminta nilai dalam batas tertentu. Keduanya dapat memiliki algoritma dengan bukti.
+27. Ya bila aturan jelas, benar, dan selesai pada setiap masukan yang termasuk kontrak.
+28. Definisi optimal, pembanding, domain masukan, bukti seluruh kandidat atau bukti batas kualitas. Uji terbatas saja tidak menjamin optimalitas universal.
+29. Ya, kesetaraan antara dua model yang didefinisikan formal.
+30. Tidak. Klaim fisik membutuhkan asumsi dan bukti tambahan.
+31. Tidak. Komputabilitas tidak menetapkan biaya simulasi.
+32. Belum ditemukan bukti bisa terjadi karena usaha pencarian terbatas. Terbukti tidak ada prosedur memerlukan teorema yang mengecualikan seluruh prosedur dari kelas model tertentu.
+
+#### Pembahasan evaluasi
+
+E1. Uji A=0,B=1. f memberi 0 dan g memberi 1. Ini memisahkan dua kandidat pada model yang ditentukan. Pengujian nyata harus memastikan masukan dapat disetel, keluaran dibaca, dan kondisi operasi sah. Satu pengujian tidak memisahkan semua fungsi lain yang mungkin, bahkan bila dua kandidat telah dibedakan.
+
+E2. Ambil keadaan awal q. Nol input memberi q. Delapan input memberi $(q+8)\bmod8=q$. Dua riwayat berbeda menghasilkan keadaan sama. Dari satu keadaan roda, decoder tidak dapat menentukan jumlah mana yang benar tanpa informasi tambahan. Spesifikasi yang cocok adalah menyimpan jumlah input modulo delapan, bukan jumlah penuh tanpa batas.
+
+E3. Kendaraan adalah bit S dan E, keluaran Y. Aturan $S\land E$ menentukan fungsi abstrak. Bagian sensor dan pengendali mempunyai fungsi berbeda, dan kondisi operasi misalnya sinyal input valid serta daya stabil harus dipastikan. Sensor keliru bisa membuat sistem tujuan gagal tanpa kesalahan gerbang. Gerbang memberi 0 pada (1,1) dalam kondisi normal menunjukkan penyimpangan gerbang. Bukti tambahan meliputi seluruh pasangan input, respons ulang, intervensi kondisi dan struktur kausal. Ini rancangan, bukan hasil eksperimen nyata.
+
+E4. Persamaan $3n=n^2$ memberi $n(n-3)=0$. Karena bilangan asli bagian dari integral domain, hasil kali nol mengharuskan n=0 atau n=3. Pemeriksaan kedua nilai memberi kesamaan. Fungsi perilaku G=3n total dan deterministik, tetapi target F adalah kuadrat dan berbeda pada seluruh nilai lain.
+
+E5. Aturan memilih 9 lalu 2, hasil 11 dan selisih 1. Pasangan (4,6) menghasilkan 10 dan selisih 0. Karena selisih absolut tidak negatif, 0 adalah minimum global. Secara umum metode semua pasangan menyimpan kandidat dengan selisih minimal atas pasangan yang telah diperiksa; setelah kandidat baru, bandingkan dan perbarui bila lebih kecil. Invarian berlaku dari pasangan pertama. Setelah semua pasangan selesai, minimumnya global.
+
+E6. Butuh $2^{-(k+1)}\le1/1000$. $2^{10}=1024\ge1000$, sedangkan $2^9=512<1000$. Jadi k=9, berdasarkan batas galat titik tengah. Invarian: akar berada di interval dan lebar setelah k langkah ialah $2^{-k}$; nilai kuadrat titik tengah menentukan setengah interval yang masih memiliki akar.
+
+E7. Pada greedily memilih angka, program menentukan pasangan melalui aturan yang dapat dijalankan, sehingga algoritma bagi fungsi "pasangan greedy dengan aturan tersebut". Tetapi jika target adalah pasangan yang meminimalkan selisih dari 10, program tidak selalu benar (contoh E5). Ia heuristik terhadap target kedua. Menamai output sebagai solusi tidak membuktikan optimalitas sesuai target independen.
+
+E8. Kesetaraan formal dibuktikan melalui simulasi, representasi dan preservasi hasil. Tesis matematis mengidentifikasi prosedur efektif informal dengan model formal; argumen teoretis dan konvergensi beberapa definisi mendukungnya, tetapi ia bukan teorema tanpa formalisasi sisi informal. Tesis fisik menyangkut kapasitas mekanisme yang dapat direalisasikan; memerlukan asumsi fisik, analisis usability dan bukti empiris. Tidak ada satu bukti simulasi abstrak yang otomatis menyelesaikan seluruh pertanyaan fisik.
+
+#### Daftar periksa
+
+- Saya bisa membedakan model komputasi dari mekanisme fisik.
+- Saya mengerti mengapa kontrol program, representasi, universalitas dan fungsi adalah sumbu yang berbeda.
+- Saya bisa menguraikan klaim berdasarkan jenis bukti yang diperlukan.
+- Saya dapat membedakan fungsi perilaku program dan target independen.
+- Saya mengerti tesis Church–Turing, teorema kesetaraan model dan pertanyaan fisik/efisiensi tidak identik.
+
+#### Rujukan dan batas cakupan
+
+- K17 Gualtiero Piccinini, *Physical Computation: A Mechanistic Account* (2015), Ch7 pp141–151, Epilogue pp274–276, Appendix §§1 dan 3 pp277–278,286 (PDF unggahan +11) actual. Pendekatan mekanistik, desiderata dan batas paradigma; sejarah efektif kalkulabilitas; kontras prosedur dan heuristik relatif target; status epistemik tesis. Posisi filosofis penulis diberi atribusi secara eksplisit.
+- Seluruh kasus kipas, roda, program kuadrat palsu, pencarian pasangan serta bukti bisection dan evaluasi merupakan konstruksi pedagogis orisinal. Contoh hipotetis tidak dilaporkan sebagai desain yang sudah dibuat atau perangkat yang sudah diuji.
 
 ## Referensi
 

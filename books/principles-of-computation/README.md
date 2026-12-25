@@ -18,6 +18,9 @@ Tidak ada prasyarat bahasa C. Gunakan konsep fungsi, relasi, bilangan, induksi, 
 - [Bab 6.1 A — Mesin Turing, algoritma pada pita, dan simulasi](ch06-01a-turing-machines.md): 4 unit, latihan dan evaluasi terpisah.
 - [Bab 6.1 B — Pencarian nondeterministik, enumerasi, dan mesin universal](ch06-01b-variants-universality.md): tiga unit, 50 latihan dan 10 evaluasi.
 - [Bab 6.2 A — Mesin register dan kalkulus lambda](ch06-02a-register-lambda.md): 3 unit, latihan dan evaluasi terpisah.
+- [Bab 6.2 B — Rekursi primitif dan pencarian minimal](ch06-02b-primitive-recursion.md): 2 unit, latihan dan evaluasi terpisah.
+- [Bab 7.1 A — Ketakterputusan, diagonal, dan reduksi](ch07-01a-decidability-reductions.md): 5 unit, latihan dan evaluasi terpisah.
+- [Bab 7.1 B — Kesetaraan mesin, riwayat komputasi, PCP, dan refleksi](ch07-01b-undecidable-problems.md): lima unit, 50+10 soal berjawab.
 - [Bab 8.1 A — Mengukur biaya komputasi](ch08-01a-time-complexity.md): 4 unit dengan latihan dan evaluasi terpisah.
 - [Bab 8.1 B — Sertifikat, reduksi dan ruang komputasi](ch08-01b-complexity-classes.md): 5 unit dengan latihan dan evaluasi terpisah.
 - [Bab 9.1 A — Dari aturan abstrak menuju mekanisme fisik](ch09-01a-physical-implementation.md): 3 unit dengan latihan dan evaluasi terpisah.
@@ -25,10 +28,18 @@ Tidak ada prasyarat bahasa C. Gunakan konsep fungsi, relasi, bilangan, induksi, 
 - [Bab 9.2 A — Bagaimana kita mengetahui bahwa suatu sistem menghitung?](ch09-02a-computation-accounts.md): 6 unit, latihan dan evaluasi terpisah.
 - [Bab 9.2 B — Fungsi, kendaraan komputasi dan kesalahan mekanisme](ch09-02b-functional-mechanisms.md): 6 unit, latihan dan evaluasi terpisah.
 - [Bab 9.3 A — Bagaimana komponen fisik membentuk mesin komputasi](ch09-03a-components.md): 6 unit, latihan dan evaluasi terpisah.
+- [Bab 9.3 B — Komputasi analog sebagai pemecahan persamaan](ch09-03b-gpac-and-accuracy.md): 1 unit, latihan dan evaluasi terpisah.
+- [Bab 10.1 A — Sakelar, informasi dan kanal bising](ch10-01a-information-circuits.md): 3 unit, latihan dan evaluasi terpisah.
+- [Bab 10.1 B — Penghapusan, reversibilitas dan reliabilitas fisik](ch10-01b-reversibility-noise.md): 3 unit, latihan dan evaluasi terpisah.
+- [Bab 10.2 A — Informasi, makna dan komputasi](ch10-02a-information-and-meaning.md): 2 unit, latihan dan evaluasi terpisah.
+- [Bab 10.2 B — Jaringan saraf dan mekanisme komputasi](ch10-02b-neural-mechanisms.md): 2 unit, latihan dan evaluasi terpisah.
 - [Bab 11.1 A — Komputasi yang menggunakan pilihan dan peluang](ch11-01a-probabilistic-computation.md): 4 unit dengan latihan dan evaluasi terpisah.
 - [Bab 11.1 B — Mengukur komputasi paralel](ch11-01b-parallel-computation.md): 2 unit, latihan dan evaluasi terpisah.
 - [Bab 11.1 C — Model kuantum dan batas simulasi klasik](ch11-01c-quantum-computation.md): 3 unit, latihan dan evaluasi terpisah.
 - [Bab 11.1 D — Dari model paralel ke komputasi fisik](ch11-01d-physical-computation-theses.md): 3 unit, latihan dan evaluasi terpisah.
+- [Bab 11.1 E — Hiperkalkulasi dan batas klaim fisik](ch11-01e-hypercomputation-limits.md): 3 unit, latihan dan evaluasi terpisah.
+- [Bab 12.1 A — Sintesis perancangan dan pemeriksaan mesin](ch12-01a-synthesis-design-audit.md): tiga unit, 45+10 soal berjawab dan simulasi matematis.
+- [Bab 12.2 — Memeriksa klaim komputasi dan batas suatu metode](ch12-02-mechanism-and-heuristics.md): 2 unit, latihan dan evaluasi terpisah.
 - [Peta dan bukti cakupan](COVERAGE.md): unit terbit, sumber aktual dan batas akses.
 
 ## Rencana domain
@@ -50,7 +61,7 @@ Tidak ada prasyarat bahasa C. Gunakan konsep fungsi, relasi, bilangan, induksi, 
 
 Bab 2 memberi fondasi representasi agar model komputasi bermakna. Representasi bilangan mesin, bit/byte, signed integers, IEEE 754, encoding teks, material digital dan encoding data lebih dalam ditangani domain berikutnya. Bab medium fisik memperkenalkan relasi abstraksi dan syarat operasi, sedangkan detail transistor CMOS, gate, register, ISA, CPU dan microarchitecture menjadi domain From Transistor to Computer Architecture. Jangan menghitung ulang fondasi.
 
-Peta PCO-v1 dibekukan pada **129 unit**, 95 memiliki naskah dan audit. Peta diperluas berdasarkan Piccinini 2015 dan sampel resmi Petzold 2000; batas akses buku dan pembagian bab tercatat di [cakupan](COVERAGE.md). Tidak ada klaim membaca semua halaman Petzold atau Sipser. Bagian yang belum memiliki bukti tetap rencana.
+Peta PCO-v1 dibekukan pada **129 unit**, 126 memiliki naskah dan audit. Peta diperluas berdasarkan Piccinini 2015 dan sampel resmi Petzold 2000; batas akses buku dan pembagian bab tercatat di [cakupan](COVERAGE.md). Tidak ada klaim membaca semua halaman Petzold atau Sipser. Bagian yang belum memiliki bukti tetap rencana.
 
 ## Standar pedagogi
 

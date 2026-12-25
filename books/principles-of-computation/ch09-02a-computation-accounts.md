@@ -10,6 +10,16 @@ Pertanyaan seperti ini muncul dalam ilmu komputer, filsafat ilmu, dan penelitian
 
 ## PCO09.07 — Enam tolok ukur teori komputasi
 
+### Mengapa teori mekanistis memerlukan argumen?
+
+Dalam pengantar K17 hlm. 1–3, Piccinini memulai dari dua tanggapan yang berlawanan terhadap pendekatannya. Sebagian orang menilai bahwa komputer jelas memproses bentuk simbol sehingga penjelasan mekanistis seolah tidak menambahkan apa-apa. Sebagian lain menilai bahwa pengolahan informasi selalu harus melibatkan representasi bermakna, sehingga teori yang tidak memakai makna sebagai dasar dianggap salah.
+
+K17 menanggapi keberatan pertama dengan pertanyaan: apa yang membuat suatu keadaan fisik menjadi pembawa simbol? Kita tidak boleh memakai kata sintaks sebagai jawaban lengkap apabila sintaks fisiknya sendiri belum diterangkan. Ia mengusulkan bahwa identitas pembawa, perbedaan keadaannya dan aturan pengolahan dapat dijelaskan melalui organisasi mekanisme.
+
+Terhadap keberatan kedua, ia membedakan pengolahan suatu pembawa dari atribusi makna eksternal kepadanya. Penjelasan yang tidak melingkar tidak boleh mendefinisikan komputasi melalui sintaks atau makna jika pengertian sintaks atau makna yang digunakan sudah mengandaikan komputasi.
+
+Kita telah mempelajari fungsi dan algoritma pada Bab 1–2 serta model komputasi abstrak pada Bab 7. Kerangka di sini melengkapi pembahasan itu: spesifikasi formal perlu dihubungkan dengan realisasi konkret tanpa menganggap seluruh persoalan filsafat selesai oleh definisi formal.
+
 ### Apa yang sedang kita nilai?
 
 Sebuah teori komputasi fisik berusaha menjelaskan kapan proses nyata merupakan proses komputasi dan komputasi apa yang dilakukan.
@@ -29,6 +39,14 @@ Tetapi jika seseorang menunjuk sebuah perangkat lalu berkata "perangkat ini meng
 Piccinini, dalam Bab 1 buku tahun 2015, mengusulkan enam kriteria untuk menilai teori tentang komputasi konkret.
 
 Istilah *desideratum* berasal dari Latin *desiderare*, menginginkan atau mengharapkan. Bentuk jamaknya *desiderata*. Kita akan menyebutnya tolok ukur yang diharapkan dari sebuah teori.
+
+### Apakah model abstrak harus dianggap objek yang ada tersendiri?
+
+Ada dua cara filosofis untuk memahami model matematika. Platonisme matematis memperlakukan bilangan, fungsi, dan entitas matematis lain sebagai objek abstrak yang tidak mempunyai lokasi fisik. Fiksionalisme matematis mempertanyakan keberadaan objek abstrak tersebut, sambil tetap menggunakan deskripsi matematika.
+
+K17 hlm. 7–10 mengambil posisi netral terhadap persoalan itu untuk tujuan teori komputasi konkret. Kita dapat menanyakan apakah perangkat memenuhi deskripsi matematika tanpa harus menyelesaikan terlebih dahulu perdebatan ontologi matematika.
+
+Dengan kata lain, deskripsi abstrak mengabaikan detail fisik yang tidak diperlukan bagi pertanyaan tertentu. Itu tidak dengan sendirinya menetapkan bahwa objek matematika merupakan benda fisik, atau sebaliknya bahwa dunia fisik merupakan objek abstrak.
 
 ### Tolok ukur pertama: objektivitas
 
@@ -374,6 +392,12 @@ Piccinini menilai beberapa pendekatan makna ketika dipakai sebagai landasan defi
 
 Keberatan tersebut tidak menyatakan bahwa semua teori makna salah. Ia menyatakan bahwa teori makna belum tentu dapat dijadikan definisi tunggal untuk semua komputasi.
 
+Satu pendekatan tambahan menganggap isi semantik sebagai sifat primitif, yakni tidak perlu terlebih dahulu didefinisikan melalui sifat lain.
+
+K17 mengajukan keberatan epistemologis: meskipun kita berkenan mengakui bahwa sebuah sistem menghasilkan representasi tertentu, penetapan representasi itu sendiri belum menjelaskan bagaimana bagian perangkat membentuk, menyimpan dan mengubah pembawa representasi. Sebuah model yang dapat diperiksa masih memerlukan deskripsi operasi.
+
+Keberatan ini tidak membuktikan bahwa semua sifat semantik pasti dapat direduksi ke sifat fisik tertentu. Ia menjelaskan mengapa penjelasan cara kerja komputasi tidak lengkap apabila hanya menunjuk isi semantik tanpa menunjukkan mekanisme yang relevan.
+
 ### Fungsi atas kendaraan dan fungsi atas objek
 
 K17 menggunakan gagasan *vehicle*, pembawa tanda atau keadaan yang diproses.
@@ -461,6 +485,69 @@ Kita tidak boleh menganggap bahwa setiap pengelompokan menurunkan aturan abstrak
 Dalam contoh berbeda yang dibahas oleh Piccinini, suatu tabel tiga nilai dapat memenuhi pola AND atau OR melalui pengelompokan yang berbeda. Persoalannya adalah bagaimana menjelaskan pengelompokan yang benar-benar relevan dengan tugas mekanisme dalam konteks.
 
 Contoh kita menambahkan batas penting: pilihan pengelompokan harus memiliki kesesuaian terhadap perpindahan, bukan semata pilihan nama.
+
+### Satu tabel yang benar-benar menurunkan dua operasi
+
+Kita sekarang membangun contoh orisinal kedua. Tujuannya adalah memperlihatkan kemungkinan dua pengelompokan yang keduanya sah, bukan sekadar memberi nama berbeda pada data yang sama.
+
+Definisikan fungsi g pada himpunan tiga nilai $\{0,1,2\}$:
+
+```math
+g(a,b)=
+\begin{cases}
+0,&a=b=0,\\
+2,&a=b=2,\\
+1,&\text{selain itu}.
+\end{cases}
+```
+
+Tabel lengkapnya:
+
+| a | b | g(a,b) |
+|---:|---:|---:|
+| 0 | 0 | 0 |
+| 0 | 1 | 1 |
+| 0 | 2 | 1 |
+| 1 | 0 | 1 |
+| 1 | 1 | 1 |
+| 1 | 2 | 1 |
+| 2 | 0 | 1 |
+| 2 | 1 | 1 |
+| 2 | 2 | 2 |
+
+Mula-mula pakai pengelompokan tinggi:
+
+```math
+\alpha(0)=\alpha(1)=0,\qquad \alpha(2)=1.
+```
+
+Keluaran $\alpha(g(a,b))$ bernilai 1 tepat ketika $g(a,b)=2$. Dari definisi, hal itu terjadi tepat ketika $a=b=2$.
+
+Jadi keluaran tersebut 1 jika dan hanya jika $\alpha(a)=\alpha(b)=1$.
+
+```math
+\alpha(g(a,b))=\alpha(a)\land\alpha(b).
+```
+
+Sekarang pakai pengelompokan rendah:
+
+```math
+\beta(0)=0,\qquad\beta(1)=\beta(2)=1.
+```
+
+Keluaran $\beta(g(a,b))$ bernilai 0 tepat ketika $g(a,b)=0$. Hal itu terjadi tepat ketika $a=b=0$.
+
+Dengan demikian, keluaran bernilai 0 tepat ketika kedua masukan terkelompok bernilai 0; pada seluruh kasus lain keluarannya 1.
+
+```math
+\beta(g(a,b))=\beta(a)\lor\beta(b).
+```
+
+Tabel tiga nilai yang sama menurunkan AND dan OR dalam dua pengelompokan berbeda. Kedua identitas terbukti untuk semua sembilan pasangan masukan, bukan hanya satu jejak.
+
+Jika suatu bagian nyata memiliki tabel tersebut, bagaimana menentukan operasi mana yang relevan bagi fungsi sistem keseluruhan? Kita perlu melihat bagian penerimanya. Apakah penerima membedakan nilai 2 dari 0 dan 1, atau justru membedakan nilai 0 dari 1 dan 2?
+
+Inilah inti persoalan yang K17 bahas pada hlm. 40–44 melalui contoh perangkat tiga nilai dan tugas maksimalnya. Fungsi g di atas adalah konstruksi pedagogis baru, berbeda dari tabel sumber.
 
 ### Makna internal instruksi dan makna eksternal
 

@@ -66,8 +66,7 @@
   },
   "PCO02.02": {
     "source_pages": [
-      "K1 §§1–2 hlm. 231–233",
-      "K4 Pendahuluan dan §1, reprint hlm. 1–4"
+      "K1 §§1–2 hlm. 231–233; K4 Pendahuluan dan §1, reprint hlm. 1–4; K17 Appendix §2.1 pp279–280 (audit lintas sumber)"
     ],
     "manuscript": [
       {
@@ -103,7 +102,7 @@
   },
   "PCO02.05": {
     "source_pages": [
-      "K4 Pendahuluan dan §6, reprint hlm. 1–2, 10–12"
+      "K4 Pendahuluan dan §6, reprint hlm. 1–2, 10–12; K17 Ch14 pp225–228 (audit lintas sumber)"
     ],
     "manuscript": [
       {
@@ -199,7 +198,7 @@
   },
   "PCO04.01": {
     "source_pages": [
-      "K7 L1 pp6–8"
+      "K7 L1 pp6–8; K17 Appendix §2.1 pp279–280 (audit lintas sumber)"
     ],
     "manuscript": [
       {
@@ -643,7 +642,7 @@
   },
   "PCO09.07": {
     "source_pages": [
-      "K17 Ch1 pp4–15"
+      "K17 Intro pp1–3; Ch1 pp4–15; cross-reference PCO01/02/07"
     ],
     "manuscript": [
       {
@@ -651,7 +650,7 @@
         "heading": "PCO09.07 — Enam tolok ukur teori komputasi"
       }
     ],
-    "audit": "Enam desiderata dan evaluasi klasifikasi kasus dengan batas data. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+    "audit": "Enam desiderata dan evaluasi klasifikasi kasus dengan batas data. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa. Audit sumber lanjutan memperdalam keluarga argumen yang sebelumnya diringkas, tanpa tambahan unit."
   },
   "PCO09.08": {
     "source_pages": [
@@ -667,7 +666,7 @@
   },
   "PCO09.09": {
     "source_pages": [
-      "K17 Ch3 pp26–36"
+      "K17 Ch3 pp26–36, termasuk keberatan primitivisme pp35–36"
     ],
     "manuscript": [
       {
@@ -675,11 +674,11 @@
         "heading": "PCO09.09 — Makna semantik dan individuasi komputasi"
       }
     ],
-    "audit": "Semantik kuat/lemah, individuation, eksternal/narrow content, keberatan sirkularitas dan objektivitas. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+    "audit": "Semantik kuat/lemah, individuation, eksternal/narrow content, keberatan sirkularitas dan objektivitas. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa. Audit sumber lanjutan memperdalam keluarga argumen yang sebelumnya diringkas, tanpa tambahan unit."
   },
   "PCO09.10": {
     "source_pages": [
-      "K17 Ch3 pp36–50"
+      "K17 Ch3 pp36–50; pembuktian gerbang ternary orisinal pp40–44"
     ],
     "manuscript": [
       {
@@ -687,7 +686,7 @@
         "heading": "PCO09.10 — Sintaks, fungsi dan keberatan terhadap semantisisme"
       }
     ],
-    "audit": "Sintaks, algoritma vs fungsi, pengelompokan nilai gate dan internal/external meaning. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+    "audit": "Sintaks, algoritma vs fungsi, pengelompokan nilai gate dan internal/external meaning. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa. Audit sumber lanjutan memperdalam keluarga argumen yang sebelumnya diringkas, tanpa tambahan unit."
   },
   "PCO09.11": {
     "source_pages": [
@@ -787,7 +786,7 @@
   },
   "PCO11.05": {
     "source_pages": [
-      "K13 CMU15-210 Scheduling §§1–4 pp1–7; MIT 6.854 pp3–5 (Brent); K17 Ch13 §5 pp215–217"
+      "K13 CMU15-210 Scheduling §§1–4 pp1–7; MIT 6.854 pp3–5 (Brent); K17 Ch13 §5 pp215–217 (konteks, analisis penuh pada PCO11.10)"
     ],
     "manuscript": [
       {
@@ -931,7 +930,7 @@
   },
   "PCO09.15": {
     "source_pages": [
-      "K17 Ch6 pp100–105"
+      "K17 Ch6 pp100–105, pp108–117 (rival history/goal accounts)"
     ],
     "manuscript": [
       {
@@ -939,7 +938,7 @@
         "heading": "PCO09.15 — Fungsi teleologis dan teori fungsi pembanding"
       }
     ],
-    "audit": "Teleology, teori fungsi etiologis/intensi/propensity/causal role, counterexamples. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa."
+    "audit": "Teleology, teori fungsi etiologis/intensi/propensity/causal role, counterexamples. Latihan orisinal dan evaluasi dengan solusi terpisah diperiksa. Audit sumber lanjutan memperdalam keluarga argumen yang sebelumnya diringkas, tanpa tambahan unit."
   },
   "PCO09.16": {
     "source_pages": [
@@ -1051,7 +1050,7 @@
   },
   "PCO11.11": {
     "source_pages": [
-      "K17 Ch15 pp244–249,256–262; Ch16 pp263–273"
+      "K17 Ch15 pp244–249; Ch16 pp263–265; klasifikasi ragam pp256–273 pada PCO11.13–15"
     ],
     "manuscript": [
       {
@@ -1144,5 +1143,377 @@
       }
     ],
     "audit": "Reversible machine code, invalid input, universal simulation, A_TM recognizability and CT distinctions. Latihan dan evaluasi orisinal, solusi diperiksa."
+  },
+  "PCO09.25": {
+    "source_pages": [
+      "K17 Ch12 pp198–205; Rubel primary extract; Bournez et al. 2007 abstract/introduction actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch09-03b-gpac-and-accuracy.md",
+        "heading": "PCO09.25 — Program analog, GPAC dan batas aproksimasi"
+      }
+    ],
+    "audit": "GPAC equations and generation vs approximation, Rubel analyticity assumptions, Bournez convergence, compact effective error and singularity boundaries. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.01": {
+    "source_pages": [
+      "K9 Shannon 1938 §II reprint pp472–476 (orig. hlm.713–723); two convention and SOP/POS expansion"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-01a-information-circuits.md",
+        "heading": "PCO10.01 — Relai dan aljabar sakelar dalam dua konvensi"
+      }
+    ],
+    "audit": "Shannon obstruction vs conductivity conventions, series/parallel logic table and duality, abstract no circuit claims. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa. Audit sumber lanjutan memperdalam keluarga argumen yang sebelumnya diringkas, tanpa tambahan unit."
+  },
+  "PCO10.02": {
+    "source_pages": [
+      "K4 §6, §§11–13 reprint pp19–22; K17 Ch14 pp225–229 (grouping axioms and Tukey/Scarantino credit)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-01a-information-circuits.md",
+        "heading": "PCO10.02 — Entropi gabungan, bersyarat dan informasi fisik"
+      }
+    ],
+    "audit": "Joint and conditional entropy, mutual information chain rule and exact equality/injectivity scope. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa. Audit sumber lanjutan memperdalam keluarga argumen yang sebelumnya diringkas, tanpa tambahan unit."
+  },
+  "PCO10.03": {
+    "source_pages": [
+      "K4 §§12–13 reprint pp19–22; K12 §§VII–VIII; K17 Ch14 pp228–229,235–239"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-01a-information-circuits.md",
+        "heading": "PCO10.03 — Kanal bising, redundansi dan batas pengodean"
+      }
+    ],
+    "audit": "BSC capacity derivation, code theorem asymptotic boundary, majority independent and noisy voter. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.04": {
+    "source_pages": [
+      "K10 Landauer §§1,3–4 reprint hlm.261–265 (orig.183–187)"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-01b-reversibility-noise.md",
+        "heading": "PCO10.04 — Penghapusan logis dan batas energi Landauer"
+      }
+    ],
+    "audit": "Fair/symmetric/isothermal Landauer assumptions, biased and side information, no universal per gate cost. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.05": {
+    "source_pages": [
+      "K10 §§3–4 reprint pp263–265; K11 Bennett 1973 pp525–528"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-01b-reversibility-noise.md",
+        "heading": "PCO10.05 — Reversibilitas, informasi tambahan dan uncomputation"
+      }
+    ],
+    "audit": "Toffoli reversibility, copy/uncompute preserving input and output, ancilla/HALT/storage limits. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.06": {
+    "source_pages": [
+      "K10 §§5–6 reprint pp266–268; K12 von Neumann 1956 §§VII–VIII reprint pp10–13; K17 Ch14 pp237–239"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-01b-reversibility-noise.md",
+        "heading": "PCO10.06 — Galat fisik, pemulihan dan pertukaran waktu–energi"
+      }
+    ],
+    "audit": "Noise activation, relaxation/retention illustrative, union bounds and final error vs independence/causal effects. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.07": {
+    "source_pages": [
+      "K17 Ch14 pp229–235"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-02a-information-and-meaning.md",
+        "heading": "PCO10.07 — Informasi natural, konvensional dan representasi"
+      }
+    ],
+    "audit": "Grice natural vs conventional information, Dretske, reliability, truth and context, Shannon distinction. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.08": {
+    "source_pages": [
+      "K17 Ch14 pp235–243"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-02a-information-and-meaning.md",
+        "heading": "PCO10.08 — Informasi instruksional dan enam relasi implikasi"
+      }
+    ],
+    "audit": "Instructional information and six directional relations K17, explicit counterexamples, entropy equality iff injective support and noise vs knowledge. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO11.13": {
+    "source_pages": [
+      "K17 Ch15 pp256–262"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01e-hypercomputation-limits.md",
+        "heading": "PCO11.13 — Bilangan real, ketaktentuan dan hiperkalkulasi semu"
+      }
+    ],
+    "audit": "Countable computable reals, measure-zero, exact encoded nonrecursive real, infinite random vs desired rule. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO11.14": {
+    "source_pages": [
+      "K17 Ch16 pp263–270"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01e-hypercomputation-limits.md",
+        "heading": "PCO11.14 — Supertask, relativitas dan kendala hiperkalkulasi"
+      }
+    ],
+    "audit": "Supertask geometric sum, recognizable halting, Malament–Hogarth conditional and usability limit. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO11.15": {
+    "source_pages": [
+      "K17 Ch16 pp270–273"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch11-01e-hypercomputation-limits.md",
+        "heading": "PCO11.15 — Jaringan analog dan kuantum dalam tesis fisik sederhana"
+      }
+    ],
+    "audit": "Analog recurrent nets exact weights/finite precision, quantum vs hypercomputation, Kieu historical proposal not present proof. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO07.01": {
+    "source_pages": [
+      "K7 L7 pp3–9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01a-decidability-reductions.md",
+        "heading": "PCO07.01 — Masalah keputusan untuk automata dan tata bahasa"
+      }
+    ],
+    "audit": "Deciders automata/CFG (membership/emptiness/equivalence scope), finite searches and grammar mark proof. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO07.02": {
+    "source_pages": [
+      "K1 §8 pp246–248; K7 L8 pp3–7; K17 Appendix §§2.5–2.6 pp285–286"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01a-decidability-reductions.md",
+        "heading": "PCO07.02 — Diagonal, enumerabilitas dan ketakterputusan A_TM"
+      }
+    ],
+    "audit": "Countability vs languages and A_TM diagonal, invalid encodings and self-input, contradiction. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO07.03": {
+    "source_pages": [
+      "K7 L8 pp8–9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01a-decidability-reductions.md",
+        "heading": "PCO07.03 — Pengenalan komplemen dan kelas bahasa"
+      }
+    ],
+    "audit": "Recognizer/co-recognizer equivalence with decider via dovetail and complements. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO07.04": {
+    "source_pages": [
+      "K7 L9 pp2–7"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01a-decidability-reductions.md",
+        "heading": "PCO07.04 — Reduksi pemetaan dan arah pembuktian"
+      }
+    ],
+    "audit": "Mapping reduction totality, iff, polarity, complement, invalid code, correct proof direction. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO07.05": {
+    "source_pages": [
+      "K7 L8 p10; L9 pp2–9; K17 Appendix §§2.5–2.6 pp285–286"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01a-decidability-reductions.md",
+        "heading": "PCO07.05 — Masalah berhenti dan bahasa kosong mesin Turing"
+      }
+    ],
+    "audit": "HALT both directions/direct diagonal, E_TM nonrecognizable and co-recognizable proof. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO06.11": {
+    "source_pages": [
+      "K17 Appendix §2.2 p280; K8 Ch7 pp43–45, Ch8 pp47–50"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-02b-primitive-recursion.md",
+        "heading": "PCO06.11 — Rekursi primitif dan totalitas"
+      }
+    ],
+    "audit": "Zero/successor/projection, strict comp, primitive recursion existence uniqueness and totality, examples, PRIM and register implementation. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO06.12": {
+    "source_pages": [
+      "K17 Appendix §2.2 p281; K8 Ch8 pp50–54"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch06-02b-primitive-recursion.md",
+        "heading": "PCO06.12 — Minimalisasi tak berbatas dan fungsi parsial"
+      }
+    ],
+    "audit": "Predicate vs zero-search μ, partial-prefix correctness, bounded search, diagonal total nonPRIM, Ackermann and equivalence limits. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO12.05": {
+    "source_pages": [
+      "K17 Epilogue pp274–276; Ch7 pp141–151"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch12-02-mechanism-and-heuristics.md",
+        "heading": "PCO12.05 — Evaluasi mekanisme dan batas konsep komputasi"
+      }
+    ],
+    "audit": "Source-defined mechanistic paradigms/gray boundaries, original controller/rotor tests, causal evidence and taxonomy, random source vs computation. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO12.06": {
+    "source_pages": [
+      "K17 Appendix §§1,3 pp277–278,286"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch12-02-mechanism-and-heuristics.md",
+        "heading": "PCO12.06 — Prosedur efektif, heuristik dan tesis yang bukan teorema"
+      }
+    ],
+    "audit": "Historical effective procedure, target vs actual output, exact greedy counterexample, bisection contract, theorem/thesis/physics evidence. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.09": {
+    "source_pages": [
+      "K17 Ch13 pp206–215,217–221"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-02b-neural-mechanisms.md",
+        "heading": "PCO10.09 — Jaringan saraf, komputasi tanpa program dan dinamika digital"
+      }
+    ],
+    "audit": "Network mechanistic decomposition and XOR threshold impossibility, train/inference and program vs dynamics. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO10.10": {
+    "source_pages": [
+      "K17 Ch13 pp221–224"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch10-02b-neural-mechanisms.md",
+        "heading": "PCO10.10 — Jaringan nondigital, kontinu dan hipotesis biologis"
+      }
+    ],
+    "audit": "Continuous vs discrete IO, stochastic qualification, ODE and temporal margin, empirical neuroscience boundary. Latihan dan evaluasi orisinal dengan solusi terpisah diperiksa."
+  },
+  "PCO12.01": {
+    "source_pages": [
+      "K1–K18 selected sections referenced PCO01–11; synthesis"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch12-01a-synthesis-design-audit.md",
+        "heading": "PCO12.01 — Sintesis: spesifikasi, representasi dan kemampuan mesin"
+      }
+    ],
+    "audit": "Synthesis function/representation/model/ability, bounded and unbounded copy indistinguishability proof, contract levels. Original 45+10 package; solutions checked."
+  },
+  "PCO12.02": {
+    "source_pages": [
+      "K2a §2; K5; K6 §5.4; K7 L1–7; K18 Ch3 pp15–21; synthesis"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch12-01a-synthesis-design-audit.md",
+        "heading": "PCO12.02 — Perancangan mesin kecil, bukti dan uji masukan"
+      }
+    ],
+    "audit": "Original framed parity transducer 11 states, exact 55 transitions and witnesses, induction, 97656 words length0–7 independently tested, zero mismatch. Original 45+10 package; solutions checked."
+  },
+  "PCO12.03": {
+    "source_pages": [
+      "K1 §9; K2/K3; K4/K9/K10; K7 L8–24; K17 Ch15–16; audit"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch12-01a-synthesis-design-audit.md",
+        "heading": "PCO12.03 — Audit hipotesis, klaim komputabilitas dan batas fisik"
+      }
+    ],
+    "audit": "Audit hypotheses/causal evidence, model vs physical constraints, parity independent fault probability and claim limits. Original 45+10 package; solutions checked."
+  },
+  "PCO07.06": {
+    "source_pages": [
+      "K7 L9 pp9–10; K7 L10 pp4–5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01b-undecidable-problems.md",
+        "heading": "PCO07.06 — Ekuivalensi mesin dan ketakterkenalan"
+      }
+    ],
+    "audit": "EQ TM nonrecognizability both sides via reductions, malformed codes. 50+10 solved package and proof checked."
+  },
+  "PCO07.07": {
+    "source_pages": [
+      "K7 L10 pp4–8; finite configuration proof"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01b-undecidable-problems.md",
+        "heading": "PCO07.07 — Riwayat komputasi dan mesin pita terbatas"
+      }
+    ],
+    "audit": "LBA deterministic/nondeterministic bounds, finite configuration graph and decider, linear history tracks. 50+10 solved package and proof checked."
+  },
+  "PCO07.08": {
+    "source_pages": [
+      "K7 L10 pp9–14; local rewrite proof and MPCP→PCP enrichment"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01b-undecidable-problems.md",
+        "heading": "PCO07.08 — Post Correspondence Problem"
+      }
+    ],
+    "audit": "PCP machine local rewrites, one-block pending invariant, unique state and exact closing marker, desynchronizing MPCP→PCP. 50+10 solved package and proof checked."
+  },
+  "PCO07.09": {
+    "source_pages": [
+      "K7 L10 pp11–14; K7 L11 pp3–5; history validator enrichment"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01b-undecidable-problems.md",
+        "heading": "PCO07.09 — Universalitas tata bahasa dan transfer ketakterputusan"
+      }
+    ],
+    "audit": "CFG universality invalid machine histories, regular formatting/alternating reverse PDA compare, polarity and equivalence. 50+10 solved package and proof checked."
+  },
+  "PCO07.10": {
+    "source_pages": [
+      "K7 L11 pp3–12; K1 §§8–11 pp246–248,259–263; K17 Appendix pp284–285"
+    ],
+    "manuscript": [
+      {
+        "path": "books/principles-of-computation/ch07-01b-undecidable-problems.md",
+        "heading": "PCO07.10 — Teorema rekursi dan batas logika formal"
+      }
+    ],
+    "audit": "Recursion theorem fixed point construction, MIN_TM proof, sound effective representable incompleteness and distinction from Gödel completeness. 50+10 solved package and proof checked."
   }
 }

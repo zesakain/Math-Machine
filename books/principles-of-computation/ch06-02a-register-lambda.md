@@ -176,7 +176,7 @@ Ketika U nol, $C=xy$. Semua loop dalam selesai karena nilai awal register mereka
 Pengurangan biasa pada bilangan asli bisa menghasilkan nilai di luar $\mathbb N$. Karena itu kita definisikan pengurangan terpotong:
 
 ```math
-x\ominusy=\max(x-y,0).
+x\ominus{}y=\max(x-y,0).
 ```
 
 Untuk menghitungnya, salin x dan y ke dua register sementara. Selama keduanya positif, kurangi keduanya satu. Jika salinan x nol terlebih dulu, hasil nol. Jika salinan y nol dulu, sisa salinan x adalah hasil.

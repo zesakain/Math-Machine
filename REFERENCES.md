@@ -578,3 +578,13 @@ PCO-v1 mempunyai 129 unit (peta awal 88 ditambah 41 berdasarkan sumber baru; bel
 ### PCO-v1 — tambahan sumber dan naskah
 
 PCO01.05–09 (K17 Ch10–11 pp176–197, K18 Preface), PCO02.07 (K18 Ch3 pp15–21), PCO06.01–10 (K1 §§1–3, K7 L5/L6, K8 Ch2/6/9/10, K17 Appendix), PCO09.07–24 (K17 Ch1–9 pp4–175), PCO11.05–12 (K13, K14, K15, K16 dan K17 Ch13/15). MIT 6.854 scheduling notes (Brent) digunakan untuk batas work/span yang dibuktikan ulang. PCO02.07 original decoder: 29 jejak sah, 3 tidak sah, 7381 kasus pesan pendek roundtrip diperiksa independen. Tesis, teorema formal, model material dan batas empiris dinyatakan terpisah; pastikan locator unit di ledger. **95/129** unit telah memiliki naskah dan bukti; semua latihan dan evaluasi orisinal.
+
+### PCO-v1 — rekursi, teori keputusan, fisika informasi dan tesis
+
+PCO06.11–12 (K17 Appendix pp279–281, K8 Ch7–8 actual), PCO07.01–05 (K7 L7–9, K1 §8, K17 Appendix §§2.5–2.6), PCO09.25 (K17 Ch12 pp198–205, Rubel dan Bournez et al. actual excerpt/intro), PCO10.01–10 (K9 relay §II, K4 §§6,11–13, K10 §§1,3–6, K11 Bennett 1973 pp525–528, K12 §§VII–VIII, K17 Ch13–14), PCO11.13–15 (K17 Ch15–16 actual), PCO12.05–06 (K17 Ch7/Epilogue/Appendix) menambah naskah orisinal; 126/129 unit memiliki bukti. Catat kebutuhan bukti empiris, koreksi p169 dan p189, p284–285 serta ketatnya fungsi parsial. Penutupan seluruh PCO menunggu pembuktian ketakterputusan lanjutan, riwayat dan evaluasi integratif.
+
+PCO12.01–03: 11-state framed parity transducer and original source-based synthesis. 55 defined transitions and 97,656 input words length 0–7 were independently evaluated, zero mismatch against regex/parity specification. Mathematical table test only, not physical execution.
+
+PCO07.06–10: K7 L9 pp9–10, L10 pp4–14, L11 pp3–12, K1 §§8–11 relevant pp246–248/259–263, K17 Appendix pp284–285. Exact reduction for EQ_TM, bounded tape, PCP, CFG universality, recursion theorem and formal logic limits. Original exercises and separate solutions; no claim full theorem of Gödel beyond stated assumptions.
+
+QA sumber K17 Intro/Ch1/3/6 dan K9 §II memperdalam netralitas ontologis, keberatan primitivisme konten, gerbang ternary dua partisi AND/OR, history vs causal power dan konflik tujuan; ekspansi Shannon SOP/POS dan grouping entropy tiga desiderata, termasuk credit Tukey/Scarantino, tanpa menambah penyebut. Unit 09.07–18 tidak mengklaim bahwa semua paragraf/footnote Ch1–7 dibaca sequential; locators and argument families actual ditinjau, pembuktian naskah diuji.

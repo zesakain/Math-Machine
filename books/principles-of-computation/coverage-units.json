@@ -130,8 +130,7 @@
       "id": "PCO02.02",
       "heading": "PCO02.02 — Simbol, alfabet, kata dan makna",
       "source_pages": [
-        "K1 §§1–2 hlm. 231–233",
-        "K4 Pendahuluan dan §1, reprint hlm. 1–4"
+        "K1 §§1–2 hlm. 231–233; K4 Pendahuluan dan §1, reprint hlm. 1–4; K17 Appendix §2.1 pp279–280 (audit lintas sumber)"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -155,7 +154,7 @@
       "id": "PCO02.05",
       "heading": "PCO02.05 — Informasi sebagai jumlah kemungkinan dan ketidakpastian",
       "source_pages": [
-        "K4 Pendahuluan dan §6, reprint hlm. 1–2, 10–12"
+        "K4 Pendahuluan dan §6, reprint hlm. 1–2, 10–12; K17 Ch14 pp225–228 (audit lintas sumber)"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -227,7 +226,7 @@
       "id": "PCO04.01",
       "heading": "PCO04.01 — Alfabet, kata dan bahasa formal",
       "source_pages": [
-        "K7 L1 pp6–8"
+        "K7 L1 pp6–8; K17 Appendix §2.1 pp279–280 (audit lintas sumber)"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -451,17 +450,17 @@
       "id": "PCO06.11",
       "heading": "PCO06.11 — Rekursi primitif dan totalitas",
       "source_pages": [
-        "K17 Appendix §2 pp279–280"
+        "K17 Appendix §2.2 p280; K8 Ch7 pp43–45, Ch8 pp47–50"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO06.12",
       "heading": "PCO06.12 — Minimalisasi tak berbatas dan fungsi parsial",
       "source_pages": [
-        "K17 Appendix §2 pp280–281"
+        "K17 Appendix §2.2 p281; K8 Ch8 pp50–54"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.01",
@@ -469,15 +468,15 @@
       "source_pages": [
         "K7 L7 pp3–9"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.02",
       "heading": "PCO07.02 — Diagonal, enumerabilitas dan ketakterputusan A_TM",
       "source_pages": [
-        "K1 §8 hlm.247–250; K7 L8 pp3–7"
+        "K1 §8 pp246–248; K7 L8 pp3–7; K17 Appendix §§2.5–2.6 pp285–286"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.03",
@@ -485,7 +484,7 @@
       "source_pages": [
         "K7 L8 pp8–9"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.04",
@@ -493,55 +492,55 @@
       "source_pages": [
         "K7 L9 pp2–7"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.05",
       "heading": "PCO07.05 — Masalah berhenti dan bahasa kosong mesin Turing",
       "source_pages": [
-        "K7 L8 p10; L9 pp2–6"
+        "K7 L8 p10; L9 pp2–9; K17 Appendix §§2.5–2.6 pp285–286"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.06",
       "heading": "PCO07.06 — Ekuivalensi mesin dan ketakterkenalan",
       "source_pages": [
-        "K7 L9 pp7–10"
+        "K7 L9 pp9–10; K7 L10 pp4–5"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.07",
       "heading": "PCO07.07 — Riwayat komputasi dan mesin pita terbatas",
       "source_pages": [
-        "K7 L10 pp3–8"
+        "K7 L10 pp4–8; finite configuration proof"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.08",
       "heading": "PCO07.08 — Post Correspondence Problem",
       "source_pages": [
-        "K7 L10 pp8–13"
+        "K7 L10 pp9–14; local rewrite proof and MPCP→PCP enrichment"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.09",
       "heading": "PCO07.09 — Universalitas tata bahasa dan transfer ketakterputusan",
       "source_pages": [
-        "K7 L10 pp13–14"
+        "K7 L10 pp11–14; K7 L11 pp3–5; history validator enrichment"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.10",
       "heading": "PCO07.10 — Teorema rekursi dan batas logika formal",
       "source_pages": [
-        "K7 L11 pp3–12; K1 §11 hlm.259–263"
+        "K7 L11 pp3–12; K1 §§8–11 pp246–248,259–263; K17 Appendix pp284–285"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO07.11",
@@ -683,7 +682,7 @@
       "id": "PCO09.07",
       "heading": "PCO09.07 — Enam tolok ukur teori komputasi",
       "source_pages": [
-        "K17 Ch1 pp4–15"
+        "K17 Intro pp1–3; Ch1 pp4–15; cross-reference PCO01/02/07"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -699,7 +698,7 @@
       "id": "PCO09.09",
       "heading": "PCO09.09 — Makna semantik dan individuasi komputasi",
       "source_pages": [
-        "K17 Ch3 pp26–36"
+        "K17 Ch3 pp26–36, termasuk keberatan primitivisme pp35–36"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -707,7 +706,7 @@
       "id": "PCO09.10",
       "heading": "PCO09.10 — Sintaks, fungsi dan keberatan terhadap semantisisme",
       "source_pages": [
-        "K17 Ch3 pp36–50"
+        "K17 Ch3 pp36–50; pembuktian gerbang ternary orisinal pp40–44"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -747,7 +746,7 @@
       "id": "PCO09.15",
       "heading": "PCO09.15 — Fungsi teleologis dan teori fungsi pembanding",
       "source_pages": [
-        "K17 Ch6 pp100–105"
+        "K17 Ch6 pp100–105, pp108–117 (rival history/goal accounts)"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -827,33 +826,33 @@
       "id": "PCO09.25",
       "heading": "PCO09.25 — Program analog, GPAC dan batas aproksimasi",
       "source_pages": [
-        "K17 Ch12 pp198–205"
+        "K17 Ch12 pp198–205; Rubel primary extract; Bournez et al. 2007 abstract/introduction actual"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.01",
       "heading": "PCO10.01 — Relai dan aljabar sakelar dalam dua konvensi",
       "source_pages": [
-        "K9 Shannon 1938 §II reprint pp471–473 (orig. hlm.713–723)"
+        "K9 Shannon 1938 §II reprint pp472–476 (orig. hlm.713–723); two convention and SOP/POS expansion"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.02",
       "heading": "PCO10.02 — Entropi gabungan, bersyarat dan informasi fisik",
       "source_pages": [
-        "K4 1948 §6 reprint hlm.10–12; pendalaman dari PCO02.05"
+        "K4 §6, §§11–13 reprint pp19–22; K17 Ch14 pp225–229 (grouping axioms and Tukey/Scarantino credit)"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.03",
       "heading": "PCO10.03 — Kanal bising, redundansi dan batas pengodean",
       "source_pages": [
-        "K4 1948 §§12–13; K10 §6 reprint hlm.267–268"
+        "K4 §§12–13 reprint pp19–22; K12 §§VII–VIII; K17 Ch14 pp228–229,235–239"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.04",
@@ -861,23 +860,23 @@
       "source_pages": [
         "K10 Landauer §§1,3–4 reprint hlm.261–265 (orig.183–187)"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.05",
       "heading": "PCO10.05 — Reversibilitas, informasi tambahan dan uncomputation",
       "source_pages": [
-        "K10 Landauer §3 reprint hlm.263–264; K11 Bennett 1973 jika teks aktual terverifikasi"
+        "K10 §§3–4 reprint pp263–265; K11 Bennett 1973 pp525–528"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.06",
       "heading": "PCO10.06 — Galat fisik, pemulihan dan pertukaran waktu–energi",
       "source_pages": [
-        "K10 §§5–6 reprint hlm.266–268 (orig.188–190); K12 von Neumann 1956 bagian reliabilitas terpilih"
+        "K10 §§5–6 reprint pp266–268; K12 von Neumann 1956 §§VII–VIII reprint pp10–13; K17 Ch14 pp237–239"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.07",
@@ -885,7 +884,7 @@
       "source_pages": [
         "K17 Ch14 pp229–235"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.08",
@@ -893,7 +892,7 @@
       "source_pages": [
         "K17 Ch14 pp235–243"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.09",
@@ -901,7 +900,7 @@
       "source_pages": [
         "K17 Ch13 pp206–215,217–221"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO10.10",
@@ -909,7 +908,7 @@
       "source_pages": [
         "K17 Ch13 pp221–224"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO11.01",
@@ -947,7 +946,7 @@
       "id": "PCO11.05",
       "heading": "PCO11.05 — Graf dependensi, work dan span paralel",
       "source_pages": [
-        "K13 CMU15-210 Scheduling §§1–4 pp1–7; MIT 6.854 pp3–5 (Brent); K17 Ch13 §5 pp215–217"
+        "K13 CMU15-210 Scheduling §§1–4 pp1–7; MIT 6.854 pp3–5 (Brent); K17 Ch13 §5 pp215–217 (konteks, analisis penuh pada PCO11.10)"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -995,7 +994,7 @@
       "id": "PCO11.11",
       "heading": "PCO11.11 — Tesis matematis, fisik berani dan fisik sederhana",
       "source_pages": [
-        "K17 Ch15 pp244–249,256–262; Ch16 pp263–273"
+        "K17 Ch15 pp244–249; Ch16 pp263–265; klasifikasi ragam pp256–273 pada PCO11.13–15"
       ],
       "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
@@ -1013,7 +1012,7 @@
       "source_pages": [
         "K17 Ch15 pp256–262"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO11.14",
@@ -1021,7 +1020,7 @@
       "source_pages": [
         "K17 Ch16 pp263–270"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO11.15",
@@ -1029,37 +1028,37 @@
       "source_pages": [
         "K17 Ch16 pp270–273"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO12.01",
       "heading": "PCO12.01 — Sintesis: spesifikasi, representasi dan kemampuan mesin",
       "source_pages": [
-        "K1–K16 bagian yang dirujuk PCO01–11; sintesis"
+        "K1–K18 selected sections referenced PCO01–11; synthesis"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO12.02",
       "heading": "PCO12.02 — Perancangan mesin kecil, bukti dan uji masukan",
       "source_pages": [
-        "K2a §2; K5; K6 §5.4; K7 L1–7; sintesis"
+        "K2a §2; K5; K6 §5.4; K7 L1–7; K18 Ch3 pp15–21; synthesis"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO12.03",
       "heading": "PCO12.03 — Audit hipotesis, klaim komputabilitas dan batas fisik",
       "source_pages": [
-        "K1 §9; K2/K3; K4/K9/K10; K7 L8–24; audit"
+        "K1 §9; K2/K3; K4/K9/K10; K7 L8–24; K17 Ch15–16; audit"
       ],
-      "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO12.04",
       "heading": "PCO12.04 — Evaluasi akhir Principles of Computation",
       "source_pages": [
-        "K1–K16 bagian actual yang diajarkan; asesmen orisinal"
+        "K1–K18 bagian aktual dipetakan; final assessment orisinal"
       ],
       "source_status": "peta pedagogis dari bagian sumber aktual; baca ulang teks dan keluarga bukti yang relevan sebelum unit ditutup"
     },
@@ -1069,7 +1068,7 @@
       "source_pages": [
         "K17 Epilogue pp274–276; Ch7 pp141–151"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     },
     {
       "id": "PCO12.06",
@@ -1077,7 +1076,7 @@
       "source_pages": [
         "K17 Appendix §§1,3 pp277–278,286"
       ],
-      "source_status": "locator aktual ditinjau untuk pemetaan; baca ulang lengkap sebelum penutupan"
+      "source_status": "locator aktual dibaca; naskah dan audit tercatat"
     }
   ]
 }
