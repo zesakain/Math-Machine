@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika, PCO, RDI, TCA dan CSP selesai sesuai peta. Fase komputasi berlanjut dengan teori dan engineering compiler.*
+*Lima domain matematika, PCO, RDI, TCA, CSP dan CTE selesai sesuai peta. Fase komputasi berlanjut dengan desain bahasa pemrograman.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering → Programming Language Design. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -262765,6 +262765,5573 @@ Bagian A: 60×2=120 poin; satu untuk konsep/kondisi, satu untuk hasil/alasan. Ba
 #### Kredit dan batas
 
 Evaluasi merupakan soal orisinal berdasarkan naskah CTE01–12 dan locator K39 MIT6.035 actual, K40 LLVM release pinned 21.1.8 LangRef/CodeGenerator/Passes/TestingGuide sesuai bagian yang dibaca, K41 Cornell CS4120 notes actual, K42 SSA research sesuai bab, K43 official contribution policy. Tidak ada klaim membaca penuh Dragon Book, Cooper/Torczon, Appel atau semua sumber LLVM. Ini soal/pembahasan dan contoh konseptual; program executable MiniExpr dan fixture lain menjalani gate terpisah.
+
+## Programming Language Design
+
+[Peta domain](books/programming-language-design/README.md)
+
+### Bab 1.1 A — Merancang bahasa sebagai kontrak yang dapat diuji
+
+Domain ini tidak mengulang cara membentuk token, membangun parser, atau menurunkan SSA. Kita berpindah dari pertanyaan *bagaimana menerjemahkan program?* menuju pertanyaan *program apa yang dapat kita tulis, dan apa maknanya?*
+
+Kita akan menggunakan bahasa kecil orisinal bernama **Teras** pada beberapa percobaan. Teras bukan Lox dan bukan Python. Python hanya bahasa implementasi model.
+
+#### PLD01.01 — Bahasa dan implementasinya
+
+Bahasa adalah seperangkat aturan yang membuat rangkaian simbol menjadi program. Implementasi adalah proses atau mesin yang merealisasikan aturan tersebut.
+
+Istilah *language* berakar pada Latin *lingua*, lidah atau bahasa. *Implementation* berarti tindakan mewujudkan sesuatu yang telah direncanakan. Nama itu menegaskan bahwa spesifikasi dapat mendahului program yang mengimplementasikannya.
+
+Bayangkan Teras mengizinkan ekspresi `3 + 4`. Spesifikasinya menyatakan hasilnya bilangan bulat 7.
+
+Sebuah interpreter dapat langsung menjumlahkan bilangan. Compiler lain dapat menghasilkan instruksi mesin yang menempatkan 7 pada register. Keduanya boleh benar, bahkan jika mekanisme kerjanya berbeda.
+
+**Bagaimana kita mengetahui kebenarannya?** Kita membandingkan perilaku teramati dengan kontrak. Kita tidak menyimpulkan bahwa pengguna wajib memakai interpreter tertentu.
+
+Kontrak yang kurang rinci menghasilkan ruang konflik. Jika satu implementasi menganggap `2 + "3"` menjadi 5 dan yang lain menjadi teks "23", keduanya tidak dapat disebut kompatibel kecuali spesifikasi memang izinkan nondeterminisme itu.
+
+#### PLD01.02 — Kebutuhan pengguna dan tujuan desain
+
+Bahasa khusus bidang (*domain-specific language*, DSL) adalah bahasa yang ditujukan untuk domain tugas terbatas. Bahasa tujuan umum tidak berarti dapat menyelesaikan masalah yang secara matematis mustahil; artinya cakupan aplikasi yang dituju lebih luas.
+
+Ambil kebutuhan sistem konfigurasi pencahayaan. Pengguna hanya ingin mendefinisikan intensitas, warna, dan waktu. Mereka tidak memerlukan akses bebas ke sistem operasi.
+
+Pilihan desain:
+
+1. Definisikan tipe intensitas sebagai bilangan bulat 0 sampai 100.
+2. Tolak nilai di luar rentang dengan diagnostic.
+3. Hindari perintah I/O bebas pada konteks konfigurasi.
+4. Sediakan bentuk pengulangan hanya jika konsumen benar-benar memerlukannya.
+
+Pembatasan bukan kelemahan apabila memenuhi tujuan. Etymologi *domain* berasal dari Latin *dominium*, wilayah kekuasaan; istilah DSL menekankan batas wilayah masalah.
+
+Bukti desain yang baik bukan banyaknya kata kunci. Bukti yang lebih kuat adalah kemampuan mengekspresikan tugas pengguna, memahami akibatnya, dan menguji implementasi.
+
+#### PLD01.03 — Sintaks, semantik statis dan semantik dinamis
+
+Sintaks menentukan bentuk kalimat yang mungkin. Semantik menentukan arti; kata ini berasal dari Yunani *sēmantikos*, berkaitan dengan tanda atau pemberian arti.
+
+Ada pemisahan berguna:
+
+| Lapisan | Contoh |
+|---|---|
+| Sintaks | Bentuk penjumlahan mempunyai dua operand |
+| Semantik statis | Nama harus memiliki deklarasi yang valid |
+| Semantik dinamis | Penjumlahan dua integer menghasilkan integer |
+| Kebijakan runtime | Eksekusi dibatasi kuota langkah |
+
+Pertimbangkan `unknown + 1`. Bentuk sintaks dapat sah. Akan tetapi apabila aturan Teras mengharuskan nama terikat sebelum eksekusi, pemeriksaan statis menolaknya.
+
+Pertimbangkan pembagian dengan operand yang baru diketahui setelah input. Pemeriksa statis sederhana dapat menerima bentuk yang benar tetapi runtime tetap perlu menolak penyebut nol.
+
+Semantik statis bukan sinonim optimisasi; ia dapat menentukan apakah program legal. Semantik dinamis bukan sinonim tipe dinamis; bahasa dengan tipe statis juga mempunyai aturan eksekusi.
+
+#### PLD01.04 — Model abstrak dan representasi dari program
+
+Model abstrak adalah penyederhanaan yang menyisakan sifat yang sedang dipelajari. Istilah *abstract* berasal dari Latin *abstrahere*, menarik keluar dari konteks.
+
+Ambil penulisan permukaan `(2 + 3) * 4`. Kita tidak akan mengulang algoritma parsing CTE. Kita mulai dari pohon yang telah dibentuk:
+
+```text
+mul
+├── add
+│   ├── int 2
+│   └── int 3
+└── int 4
+```
+
+Pohon menonjolkan struktur yang diperlukan oleh aturan evaluasi. Ia tidak menyimpan semua informasi seperti komentar atau spasi.
+
+Untuk memperlihatkan diagnostic pada teks asli, implementasi sebaiknya mempertahankan lokasi sumber secara terpisah. Mengabaikan spasi tidak sama dengan menghapus seluruh metadata.
+
+Representasi AST adalah pilihan implementasi. Jika dua pohon atau dua representasi menyatakan struktur dan akibat yang sama, implementasi dapat memprosesnya dengan struktur data berbeda.
+
+#### PLD01.05 — Pilihan nilai, operator dan presisi
+
+Nilai adalah objek semantik yang diperoleh dari evaluasi ekspresi. Tipe adalah klasifikasi yang membatasi operasi atau menjelaskan sifat nilai.
+
+Pada Teras versi awal, kita memilih integer matematis tak terbatas, boolean yang berbeda dari integer, dan teks Unicode. Integer tak terbatas adalah abstraksi; mesin nyata masih memiliki memori terbatas.
+
+Teras harus menentukan apakah `true + 1` legal. Kita memilih tidak. Ini bukan akibat matematika: bahasa lain dapat memilih konversi implicit. Ini keputusan kontrak.
+
+Untuk bilangan pecahan, perancang mesti memilih model, misalnya floating point dengan aturan pembulatan tertentu, rasional eksak, atau desimal terbatas. RDI sudah membahas representasi; PLD menanyakan arti operator yang dapat diandalkan pengguna.
+
+Satu aturan penjumlahan integer:
+
+```math
+\operatorname{add}(a,b)=a+b,\qquad a,b\in\mathbb Z.
+```
+
+Jangan terapkan persamaan tersebut secara otomatis untuk boolean atau string.
+
+#### PLD01.06 — Observasi, determinisme dan kesetaraan perilaku
+
+Observasi adalah hasil yang dapat dilihat pada batas yang telah ditetapkan. *Determinism* berasal dari gagasan penetapan hasil: satu kondisi awal dan aturan tetap memberikan hasil yang sama.
+
+Jika sebuah fungsi hanya menghitung integer, observasi dapat berupa nilai kembali atau kategori error. Jika program menulis output, observasi menyertakan urutan output.
+
+Contoh dua implementasi menghitung 12. Implementasi kedua juga mengeluarkan tulisan ke layar. Jika teks adalah observasi, keduanya tidak setara.
+
+Kita dapat merumuskan kontrak untuk masukan dari himpunan yang sah:
+
+```math
+\forall x\in D,\quad O_A(x)=O_B(x).
+```
+
+Persamaan membatasi klaim pada domain $D$ dan observasi $O$. Ia tidak mengatakan waktu, penggunaan memori, atau efek eksternal identik jika hal itu tidak termasuk dalam $O$.
+
+#### PLD01.07 — Bahasa host, bahasa objek dan cara implementasi
+
+Bahasa host adalah bahasa tempat interpreter atau compiler dituliskan. Bahasa objek adalah bahasa yang dimodelkan oleh implementasi tersebut. Dalam pembahasan ini Python adalah host dan Teras adalah objek.
+
+Jika Python membuat `bool` turunan `int`, kita tetap tidak boleh membawa perilaku tersebut begitu saja ke Teras. Kebocoran semantik host terjadi apabila implementor tanpa sengaja meminjam aturan host yang bertentangan dengan kontrak bahasa objek.
+
+Interpreter langsung cocok untuk mencoba semantik. VM atau compiler dapat berguna untuk eksekusi berulang. Ini keputusan implementasi, bukan definisi kebenaran bahasa.
+
+Sebelum memilih strategi, tulis spesifikasi yang dapat dijalankan pada program kecil, termasuk jenis error.
+
+#### PLD01.08 — Spesifikasi contoh dan uji regresi pertama
+
+*Regression* dari Latin *regredi*, kembali atau mundur. Uji regresi menangkap perilaku yang benar sebelumnya tetapi rusak oleh perubahan.
+
+Buat AST kecil Teras yang menerima integer, boolean, penjumlahan dan pembandingan integer. Kita menetapkan evaluasi kiri ke kanan serta kategori error untuk operand salah.
+
+Fixture ini utuh dan diberi gerbang eksekusi Python. Ia bukan parser, bukan implementasi lengkap Teras, dan tidak mengklaim kinerja.
+
+<!-- python-test: teras-language-contract -->
+```python
+class LangError(Exception):
+    pass
+
+def run(node):
+    match node:
+        case ("int", v) if type(v) is int:
+            return v
+        case ("bool", v) if type(v) is bool:
+            return v
+        case (op, a, b) if op in ("add", "lt"):
+            x, y = run(a), run(b)
+            if type(x) is not int or type(y) is not int:
+                raise LangError("operand")
+            return x + y if op == "add" else x < y
+        case _:
+            raise LangError("representation")
+
+def observe(tree):
+    try:
+        value = run(tree)
+        return ("value", type(value).__name__, value)
+    except LangError as error:
+        return ("error", str(error))
+
+assert observe(("add", ("int", 4), ("int", 9))) == ("value", "int", 13)
+assert observe(("lt", ("int", -4), ("int", 9))) == ("value", "bool", True)
+assert observe(("add", ("bool", True), ("int", 9))) == ("error", "operand")
+assert observe(("int", True)) == ("error", "representation")
+print("language contract: 4 observations")
+```
+
+Perhatikan bahwa oracle memeriksa jenis hasil selain nilainya. Jika pengujian hanya menulis `True == 1` dalam Python, bug representasi boolean dapat lolos.
+
+##### Latihan bertahap
+
+1. Sebutkan perbedaan bahasa Teras dan interpreter Python.
+2. Tuliskan satu observasi yang bukan nilai kembali.
+3. Tentukan legalitas sintaks dan semantik untuk nama tak dikenal.
+4. Mengapa pembagian oleh nol tidak selalu terdeteksi saat membaca kode?
+5. Gambarkan bentuk abstrak ekspresi `(7 - 1) + 5`.
+6. Berikan satu contoh keperluan DSL untuk editor game.
+7. Apa konsekuensi membolehkan akses file di DSL konfigurasi?
+8. Apa arti integer matematis tak terbatas untuk implementasi dengan RAM terbatas?
+9. Rancang kategori error untuk operand teks pada operasi kurang.
+10. Apakah bahasa statis pasti tidak memiliki aturan dinamis?
+11. Bandingkan dua interpreter yang mengembalikan 8, tetapi hanya satu mencetak 8.
+12. Tentukan satu invariant yang harus sama pada interpreter dan compiler.
+13. Buat satu AST input yang menguji perbedaan boolean dan integer.
+14. Tentukan arti operator equality untuk boolean dan integer berbeda.
+15. Tunjukkan bagaimana host dapat membuat kontrak bahasa objek bocor.
+16. Buat spesifikasi operator tambah untuk teks dan jelaskan apakah coercion diizinkan.
+17. Mengapa tes dengan masukan $D$ terbatas tidak membuktikan kesetaraan universal?
+18. Berikan counterexample terhadap klaim bahwa implementasi cepat selalu lebih benar.
+19. Buat satu aturan formal hasil perbandingan integer.
+20. Tentukan kebijakan diagnostic untuk AST yang tidak dikenal.
+21. Pilih tiga fitur DSL yang diperlukan dan tiga yang sengaja dikecualikan untuk data material.
+22. Tentukan apakah waktu eksekusi merupakan observasi dan pada keadaan apa.
+23. Tambahkan kasus integer nol pada oracle.
+24. Apa akibat jika evaluasi kiri-ke-kanan tidak dinyatakan?
+25. Rancang satu tabel masukan, nilai, tipe dan error untuk operasi perkalian integer.
+
+##### Jawaban latihan
+
+1. Teras menentukan program dan artinya; interpreter Python mewujudkan aturan itu.
+2. Jejak output, kategori error, atau perubahan store yang dapat dibaca.
+3. Bentuk dapat benar, namun aturan nama terikat menolak program.
+4. Nilai penyebut dapat bergantung pada input runtime.
+5. Akar add, anak kiri sub dengan leaf 7 dan 1, anak kanan 5.
+6. Misalnya pengaturan transisi material dengan parameter terbatas.
+7. Pengguna atau mod dapat membaca/menulis data di luar kontrak; izin perlu dirancang eksplisit.
+8. Semantik eksak sampai sumber daya habis; kegagalan resource perlu kebijakan, bukan silent wrap.
+9. Misalnya kategori operand; pesan sebaiknya menunjukkan operator dan tipe aktual.
+10. Tidak. Semantik runtime mengenai perilaku tetap diperlukan.
+11. Setara jika hanya return diperhatikan; berbeda jika output termasuk observasi.
+12. Contohnya hasil integer dan jenis error sama untuk program yang terdefinisi.
+13. `("add", ("bool", True), ("int", 9))` harus ditolak sebagai operand.
+14. Salah karena tipe berbeda, jika itu aturan yang dipilih; pilihan harus ditulis.
+15. Menggunakan `isinstance(True, int)` pada Python menerima boolean tanpa disengaja.
+16. Contoh: teks + teks memberi konkatenasi; teks + integer error, tanpa coercion.
+17. Masih ada input di luar sampel; pembuktian memerlukan alasan umum atau batas domain lengkap.
+18. Interpreter yang mengembalikan konstanta 0 selalu cepat tetapi salah untuk 4+9.
+19. Untuk integer $a,b$, hasil benar tepat ketika $a<b$.
+20. Tolak dengan kategori representation dan lokasi sumber bila tersedia.
+21. Warna, roughness, metallic; tolak jaringan, penghapusan file, proses arbitrer.
+22. Jika persyaratan menetapkan batas waktu atau perilaku realtime, waktu relevan; dapat di luar model fungsi murni.
+23. Penjumlahan 0 dan -2 memberi tuple nilai integer -2.
+24. Efek pada operand dapat terjadi dalam urutan berbeda, menghasilkan output atau error berbeda.
+25. Contoh: 3,4 → integer 12; -1,7 → integer -7; true,2 → error operand.
+
+##### Evaluasi mandiri
+
+**E1.** Buat kontrak operator minimum untuk DSL warna dengan domain jelas. **E2.** Pisahkan bentuk sintaks, pemeriksaan nama dan evaluasi pada contoh `x+5`. **E3.** Jelaskan kesetaraan dua program terhadap observasi return dan output. **E4.** Perbaiki fixture bila tipe host bocor. **E5.** Rancang lima uji positif dan lima uji negatif untuk integer literal dan penjumlahan.
+
+##### Solusi evaluasi
+
+E1. Misalnya komponen integer 0–255, pembentukan warna menolak di luar rentang; apakah saturasi diizinkan harus dinyatakan. E2. Parser menghasilkan add dengan variable x dan literal 5; resolver memastikan x terikat, lalu evaluator mengambil nilai dan menambah jika keduanya integer. E3. Kesetaraan return saja tidak menjamin setara jika salah satu mencetak sesuatu. E4. Pakai pemeriksaan tipe eksak, bukan coercion host. E5. Positif: 0, -1, 4+9, -8+8, 7+0. Negatif: literal bool yang ditandai int, literal teks yang ditandai int, bool+int, int+bool, opcode tak dikenal.
+
+Penilaian: 4 poin per soal, target 16/20. Jangan lanjut jika belum mampu membedakan sintaks dan makna.
+
+**Kredit dan lingkup sumber.** K44 Robert Nystrom, *Crafting Interpreters*, naskah resmi bab 1, 2, 3 dan 11 aktual: desain bahasa vs implementasi, tujuan DSL, seluruh lintasan implementasi, tipe/fungsi/control Lox, serta analisis binding. Contoh Teras, kontrak nilai, fixture, dan latihan adalah orisinal; tidak menyalin contoh Lox. Sumber: [repository resmi penulis](https://github.com/munificent/craftinginterpreters/tree/master/book).
+
+### Bab 2.1 A — Semantik operasional dan evaluasi
+
+Sebelum bab ini, parser sudah menghasilkan AST. Namun pohon belum menjelaskan akibat menjalankan program. Bab ini menentukan arti program melalui aturan yang dapat diikuti dengan tangan, lalu membandingkannya dengan interpreter. Kita memakai bahasa kecil Rasa, bukan Lox, Python, atau C.
+
+#### PLD02.01 — Nilai dan representasi
+
+Nilai adalah hasil yang dapat dipakai operasi bahasa. Bedakan teks "17", node literal integer 17, dan nilai bilangan 17. Ketiganya berkaitan tetapi bukan benda yang sama.
+
+Semantik berasal dari bahasa Yunani semantikos, berkaitan dengan makna. Ketika merancang bahasa, pertanyaannya bukan hanya apakah suatu kalimat benar secara tata bahasa, tetapi apa yang dijamin ketika kalimat itu dijalankan.
+
+Rasa memiliki integer tak berbatas secara matematis (implementasi terbatas memori), Boolean, teks, dan nil. Nil berbeda dari teks kosong, bilangan nol, serta Boolean false. Operator tambah menerima dua integer atau dua teks; kombinasi lain gagal. Integer negatif sah sebagai nilai, walaupun sintaks literal boleh memerlukan operasi negasi.
+
+Interpreter di Python tidak boleh begitu saja menggunakan semua aturan host. Python memperlakukan bool sebagai subkelas int; Rasa tidak. Python dapat menggabungkan daftar menggunakan tambah; Rasa belum memiliki daftar. Representasi yang dipilih boleh menggunakan object Python, tetapi kontrak bahasa berasal dari spesifikasi Rasa.
+
+Nilai adalah domain keluaran. AST adalah domain masukan. Suatu ekspresi yang benar secara sintaks dapat gagal ketika dievaluasi; tidak semua pemetaan dari AST ke nilai total.
+
+#### PLD02.02 — Aturan evaluasi
+
+Notasi e ⇓ v berarti ekspresi e selesai dengan nilai v. Ini adalah semantik operasional big-step: kita menghubungkan ekspresi awal dengan hasil akhir, tanpa memuat semua langkah mesin satu per satu.
+
+Untuk literalisme dan tambah integer:
+
+```math
+\frac{}{n\Downarrow n}
+\qquad
+\frac{e_1\Downarrow n_1\quad e_2\Downarrow n_2}
+{e_1+e_2\Downarrow n_1+n_2}
+```
+
+Garis horizontal memisahkan premis (yang harus terbukti) dari kesimpulan. Aturan tambah di sini hanya untuk operand integer; teks memiliki aturan lain. Premis tidak berarti parser menambahkan dua AST. Evaluasi masing-masing AST terlebih dahulu.
+
+Contoh pohon (3+4)*2 mempunyai hasil 14: 3 ⇓ 3, 4 ⇓ 4, jumlah ⇓ 7, 2 ⇓ 2, lalu perkalian ⇓ 14.
+
+Secara small-step, operasi mengganti subekspresi yang siap dengan nilainya. Dengan urutan kiri dahulu:
+
+```math
+(3+4)\cdot2\longrightarrow7\cdot2\longrightarrow14
+```
+
+Big-step nyaman untuk hasil, small-step nyaman untuk jejak, divergensi dan interleaving. Dalam bahasa deterministik, setiap konfigurasi nonfinal mempunyai paling banyak satu langkah sah. Tidak adanya derivasi big-step tidak membedakan divergensi dari kegagalan kecuali kegagalan diberi aturan hasil sendiri.
+
+Epistemologi: bukti hasil menggunakan aturan, bukan kesan bahwa kode "kelihatannya" menghitung angka. Implementasi diuji melawan aturan itu.
+
+#### PLD02.03 — Urutan evaluasi
+
+Urutan evaluasi berbeda dari precedence. Precedence menentukan struktur AST. Urutan menentukan anak mana yang dikerjakan dahulu.
+
+Rasa menambahkan operasi pengamatan tap(label,e): evaluasi e, catat label dan hasil, kembalikan nilai. Ini bukan bagian dari aritmetika murni.
+
+Ekspresi tap(A,3)+tap(B,4) memiliki hasil 7 dan jejak A:3, B:4. Jika evaluasi kanan lebih dahulu, hasil numerik tetap 7 tetapi observasi berbeda. Karena Rasa menetapkan kiri-ke-kanan, interpreter kedua salah.
+
+Untuk jejak t, notasi e ⇓ (v,t) memisahkan hasil dengan observasi:
+
+```math
+\frac{e_1\Downarrow(n_1,t_1)\quad e_2\Downarrow(n_2,t_2)}
+{e_1+e_2\Downarrow(n_1+n_2,t_1\mathbin{+\!\!+}t_2)}
+```
+
+Operator gabung jejak di sini berarti konkatenasi, bukan tambah bilangan. Evaluasi kiri harus selesai sebelum awal kanan. Jika kiri gagal, kanan tidak berjalan. Jika kanan gagal, efek kiri tidak diputar balik secara otomatis.
+
+Transformasi 0*e menjadi 0 tidak sah secara umum: e dapat mencatat jejak atau gagal. Untuk bahasa total dan murni, transformasi itu sah. Syarat optimasi berasal dari arti, bukan dari pola aljabar saja.
+
+#### PLD02.04 — Short-circuit
+
+Short-circuit berarti jalur evaluasi dipendekkan ketika hasil sudah diketahui. Dalam Rasa, and/or mengembalikan nilai operand, bukan selalu bool.
+
+Untuk a and b, evaluasi a sekali. Jika nil atau false, kembalikan a; jika tidak, evaluasi dan kembalikan b. Untuk a or b, jika a truthy kembalikan a, jika tidak evaluasi b.
+
+Contoh false and fail("boom") menghasilkan false, tanpa menjalankan fail. Sebaliknya true and fail("boom") gagal. Kedua program masih perlu lolos parsing sebelum runtime.
+
+Aturan ini tidak identik dengan evaluasi eager dua operand diikuti penggabungan. Evaluasi eager menghasilkan error pada contoh pertama yang seharusnya berhasil.
+
+Jika operator logika ingin selalu Boolean, bahasa bisa menentukan konversi hasil eksplisit. Kita tidak boleh secara diam-diam mengubah desain tersebut.
+
+#### PLD02.05 — Truthiness
+
+Truthiness adalah kebijakan menentukan apakah nilai dianggap benar dalam konteks kondisi. Istilah ini menggabungkan truth dan akhiran -iness, sifat dianggap benar. Pada Rasa, hanya nil dan false yang falsy. Nol, teks kosong, dan bilangan negatif truthy. Kebijakan ini menyerupai Lox, bukan Python.
+
+Truthiness bukan kesetaraan dengan true: 0 truthy tetapi 0 tidak sama dengan true. Rasa memilih kesetaraan jenis-nilai ketat: nilai atom berjenis berbeda tidak sama; dua nil sama; integer dibandingkan integer dan seterusnya.
+
+Desainer juga bisa memilih kondisi Boolean saja. Aturan itu mengurangi konversi implisit tetapi menuntut ekspresi kondisi yang menghasilkan Boolean. Tidak ada kewajiban universal untuk memakai truthiness.
+
+Pada Rasa, not e selalu mengembalikan Boolean kebalikan dari truthiness e. Maka not 0 menghasilkan false; not nil menghasilkan true. Ini berbeda dari konversi angka ke Boolean di Python.
+
+#### PLD02.06 — Kesalahan dinamis
+
+Dynamic berasal dari Yunani dynamis, kekuatan atau kemampuan; dalam konteks bahasa, keputusan dinamis dibuat saat program berjalan. Error dinamis terjadi ketika operasi tertentu benar secara sintaks tetapi operand/kondisinya tidak memenuhi kontrak.
+
+Contoh: tambah integer dengan Boolean ditolak, pembagian nol ditolak, dan fail mempunyai error eksplisit. Rasa menggunakan pembagian integer yang dibulatkan menuju negatif tak hingga, bukan menuju nol; kebijakan ini harus ditulis karena bahasa lain memilih berbeda.
+
+Divisi −7/3 menghasilkan −3, bukan −2. Karena Rasa membatasi bilangan pada integer, operasi ini berbeda dari pembagian rasional matematika.
+
+Error memiliki kategori dan lokasi atau konteks. Parser melaporkan struktur tak sah; evaluator melaporkan operasi runtime tak sah. Implementasi tidak boleh menyamakan semua error dengan nil, sebab nil merupakan nilai sah.
+
+Divergensi seperti loop tanpa akhir bukan error pembagian. Interpreter pendidikan memakai batas langkah; laporan budget exhausted adalah pengamatan keterbatasan alat, bukan bukti program tidak pernah selesai.
+
+#### PLD02.07 — Pernyataan dan kontrol
+
+Statement berasal dari statement, tindakan menyatakan sesuatu. Dalam Rasa, ekspresi mengembalikan nilai, sedangkan statement mengubah state atau observasi. Bahasa lain bisa memilih seluruh konstruksi sebagai ekspresi.
+
+Keadaan terdiri dari pemetaan nama ke nilai dan jejak output. Assignment pada model bab ini menulis nama (deklarasi formal dibahas bab berikutnya). emit mengevaluasi ekspresi lalu menambahkan nilainya ke output. Seq menjalankan statement dari awal sampai akhir, kecuali ada error.
+
+If mengevaluasi kondisi sekali dan memilih tepat satu cabang. While mengevaluasi kondisi sebelum setiap iterasi; bila falsy, selesai. Jika kondisi mula-mula falsy, badan berjalan nol kali.
+
+Contoh state x=3, total=0:
+- Selama x lebih besar dari 0, tambahkan x ke total.
+- Kurangi x dengan 1.
+- Saat x=0, emit total.
+
+Jejak state: (3,0), (2,3), (1,5), (0,6). Invariant jumlah total dan penjumlahan integer 1 sampai x selalu 6. Varian x menurun menuju nol, sehingga terminasi terbukti untuk x awal nonnegatif.
+
+Desugaring for menjadi inisialisasi; while kondisi { badan; update } sah dalam subset tanpa break/continue/return dan dengan scope yang sesuai. Jika continue melewatkan update pada terjemahan, makna berbeda. Sintaks sugar tidak memberi izin menghapus perilaku.
+
+#### PLD02.08 — Pengujian semantik
+
+Cara mengetahui interpreter benar pada contoh: simpan kontrak, pilih observasi, tulis expected value secara mandiri, lalu jalankan implementasi. Jangan menggunakan interpreter itu sendiri untuk menghasilkan expected value.
+
+Fixture Python berikut menggunakan AST tuple buatan tangan. Tidak ada parser, file, jaringan, atau eval host. Tag tuple adalah konstruksi bahasa; tap menyimpan jejak; assignment dan loop memiliki state lokal. Budget dihitung pada setiap pemanggilan evaluator/pelaksana statement untuk menghindari loop tak terbatas pada fixture.
+
+<!-- python-test: rasa-evaluation-observations -->
+```python
+class RasaError(Exception):
+    pass
+
+def truth(v):
+    return v is not None and v is not False
+
+def atom(v):
+    return v is None or type(v) in (int, bool, str)
+
+class Machine:
+    def __init__(self, budget=300):
+        self.env = {}
+        self.trace = []
+        self.out = []
+        self.budget = budget
+
+    def tick(self):
+        self.budget -= 1
+        if self.budget < 0:
+            raise RasaError("budget")
+
+    def ev(self, e):
+        self.tick()
+        tag, *args = e
+        if tag == "lit":
+            if not atom(args[0]):
+                raise RasaError("invalid literal")
+            return args[0]
+        if tag == "var":
+            if args[0] not in self.env:
+                raise RasaError("unbound")
+            return self.env[args[0]]
+        if tag == "fail":
+            raise RasaError(args[0])
+        if tag == "tap":
+            v = self.ev(args[1])
+            self.trace.append((args[0], v))
+            return v
+        if tag == "not":
+            return not truth(self.ev(args[0]))
+        a = self.ev(args[0])
+        if tag == "and":
+            return self.ev(args[1]) if truth(a) else a
+        if tag == "or":
+            return a if truth(a) else self.ev(args[1])
+        b = self.ev(args[1])
+        if tag == "eq":
+            return type(a) is type(b) and a == b
+        if tag == "add":
+            if type(a) is type(b) and type(a) in (int, str):
+                return a + b
+            raise RasaError("add types")
+        if type(a) is not int or type(b) is not int:
+            raise RasaError("integer operands")
+        if tag == "sub":
+            return a - b
+        if tag == "mul":
+            return a * b
+        if tag == "div":
+            if b == 0:
+                raise RasaError("division zero")
+            return a // b
+        if tag == "gt":
+            return a > b
+        raise RasaError("unknown binary operator")
+
+    def run(self, s):
+        self.tick()
+        tag, *args = s
+        if tag == "set":
+            self.env[args[0]] = self.ev(args[1])
+        elif tag == "emit":
+            self.out.append(self.ev(args[0]))
+        elif tag == "seq":
+            for child in args:
+                self.run(child)
+        elif tag == "if":
+            self.run(args[1] if truth(self.ev(args[0])) else args[2])
+        elif tag == "while":
+            while truth(self.ev(args[0])):
+                self.run(args[1])
+        else:
+            raise RasaError("unknown statement")
+
+def L(v):
+    return ("lit", v)
+
+def V(name):
+    return ("var", name)
+
+def reject(action, message):
+    try:
+        action()
+    except RasaError as exc:
+        assert str(exc) == message
+    else:
+        raise AssertionError("expected failure")
+
+m = Machine()
+assert m.ev(("add", ("tap", "left", L(3)), ("tap", "right", L(4)))) == 7
+assert m.trace == [("left", 3), ("right", 4)]
+assert m.ev(("and", L(False), ("fail", "unreachable"))) is False
+assert m.ev(("or", L(0), ("fail", "unreachable"))) == 0
+assert m.ev(("not", L(""))) is False
+assert m.ev(("eq", L(True), L(1))) is False
+assert m.ev(("div", L(-7), L(3))) == -3
+assert m.ev(("add", L("a"), L("b"))) == "ab"
+reject(lambda: m.ev(("add", L(1), L(True))), "add types")
+reject(lambda: m.ev(("div", L(1), L(0))), "division zero")
+reject(lambda: m.ev(("add", ("fail", "first"), ("tap", "bad", L(9)))), "first")
+assert m.trace == [("left", 3), ("right", 4)]
+reject(lambda: m.ev(("add", ("tap", "before-error", L(9)), ("fail", "second"))), "second")
+assert m.trace[-1] == ("before-error", 9)
+m.run(("seq", ("set", "x", L(3)), ("set", "sum", L(0)),
+       ("while", ("gt", V("x"), L(0)),
+        ("seq", ("set", "sum", ("add", V("sum"), V("x"))),
+         ("set", "x", ("sub", V("x"), L(1))))),
+       ("emit", V("sum"))))
+assert m.out == [6] and m.env == {"x": 0, "sum": 6}
+m.run(("if", L(None), ("emit", ("fail", "bad")), ("emit", L("ok"))))
+assert m.out == [6, "ok"]
+limited = Machine(12)
+reject(lambda: limited.run(("while", L(True), ("seq",))), "budget")
+```
+
+Fixture sengaja tidak menilai seluruh grammar atau semua AST malformed. Kontrak masukannya AST sah. Pengujian terhadap semantik observasi membedakan urutan, short-circuit, jenis, state dan error. Hasil eksekusi aktual menjadi tanggung jawab CI; contoh dan expected values tidak mengklaim CI sudah lulus.
+
+##### Sumber dan batas
+
+K44 — Robert Nystrom, Crafting Interpreters, bagian Representing Values, Evaluating Expressions, Runtime Errors (Ch7), Statements, Assignment (Ch8), Conditional Execution, Logical Operators, While Loops, For Loops (Ch9). HTML resmi tidak dapat dibuka dalam pemeriksaan ini; naskah resmi penulis dapat diakses sebagai [Ch7](https://github.com/munificent/craftinginterpreters/blob/main/book/evaluating-expressions.md), [Ch8](https://github.com/munificent/craftinginterpreters/blob/main/book/statements-and-state.md), [Ch9](https://github.com/munificent/craftinginterpreters/blob/main/book/control-flow.md); blob 5970150c08d94f8be9ee4bcd9ad96df44d8ea05a, 503b445511d67dea38986e9a581eb817c4ae1a0f, 53e829db7779c05b37cd2f94fa3400e78f34f92a.
+
+K45 — Shriram Krishnamurthi, PLAI edisi 2, [§§3.1–3.4](https://cs.brown.edu/courses/cs173/2012/book/first-interp.html), pembentukan interpreter dari AST dan batas mengadopsi aturan host. Rasa, aturan formal, latihan, dan fixture adalah contoh asli, bukan implementasi Lox atau PLAI. Semantik formal di bab ini adalah pengayaan dari kontrak contoh; tidak mengklaim seluruh kedua buku tercakup.
+
+#### Latihan bertahap
+
+1. Bedakan teks "0", AST literal 0, dan nilai 0.
+2. Apakah nil sama dengan 0?
+3. Apakah True Python boleh dipakai sebagai integer Rasa?
+4. Tambah teks "la" dan "ut".
+5. Tambah 4 dengan true.
+6. Evaluasi (8−3)*2.
+7. Berikan big-step derivasi 2+(3*4).
+8. Berikan small-step (1+2)*(3+4).
+9. Apakah semua AST sah punya nilai?
+10. Apakah precedence menentukan efek kiri/kanan?
+11. Evaluasi tap(A,5)+tap(B,2), sebutkan jejak.
+12. Evaluasi tap(A,5)*fail(E), sebutkan jejak dan hasil.
+13. Evaluasi fail(E)+tap(B,5).
+14. Apakah mengganti 0*tap(A,7) dengan 0 aman?
+15. Evaluasi false and tap(A,7).
+16. Evaluasi nil or tap(A,7).
+17. Evaluasi 0 or 9.
+18. Evaluasi "" and "ada".
+19. Evaluasi not nil.
+20. Evaluasi not 0.
+21. Evaluasi eq(true,1).
+22. Evaluasi eq(nil,nil).
+23. Evaluasi 8/3.
+24. Evaluasi −8/3.
+25. Evaluasi 0/0.
+26. Evaluasi "2"*3.
+27. Kategori kesalahan dari AST pembagian nol.
+28. Kategori kesalahan tanda kurung hilang pada teks.
+29. Apakah kehabisan budget membuktikan loop tak berhenti?
+30. If nil memilih cabang mana?
+31. If "" memilih cabang mana?
+32. While false dengan emit 7 menghasilkan output apa?
+33. Mulai x=2, while x>0 emit x, x=x−1. Berikan output.
+34. Mulai x=3, total=0, tambah 2 setiap iterasi dan turunkan x. Berikan total akhir.
+35. Apa varian untuk soal 34?
+36. Jika update for melewatkan setelah continue, apa risiko terjemahan while?
+37. Mengapa expected value tidak sebaiknya dihitung dengan evaluator yang diuji?
+38. Susun uji yang membedakan truthiness Rasa dari Python.
+39. Susun uji yang membedakan eager dan short-circuit.
+40. Susun uji yang membedakan error dan nilai nil.
+
+#### Evaluasi mandiri
+
+1. Turunkan aturan big-step kali untuk dua integer dan contoh 4*(3+2).
+2. Langkah small-step dari (6−1)+(2*4) kiri dahulu.
+3. Tentukan hasil dan jejak tap(A,2) or tap(B,3).
+4. Tentukan hasil dan jejak (nil or tap(B,0)) and tap(C,9).
+5. Tentukan hasil serta jejak tap(A,2)+fail(X).
+6. Bandingkan Rasa dan kebijakan kondisi Boolean ketat pada if 0.
+7. Buktikan terminasi loop x=4, total=0; while x>0: total+=x; x−=1, lalu berikan hasil.
+8. Berikan counterexample pada optimasi e*0 menjadi 0 menggunakan error.
+9. Tulis dua expected hasil untuk div −9/2 dan not false.
+10. Jelaskan mengapa fixture belum membuktikan correctness universal.
+
+#### Pembahasan latihan
+
+1. Teks adalah data karakter, AST adalah struktur sintaks, nilai integer adalah hasil evaluasi.
+2. Tidak, jenis nil dan integer berbeda.
+3. Tidak, type harus int tepat; bool berbeda.
+4. "laut", dua teks disambungkan.
+5. Error add types.
+6. 10, kurangi dulu lalu kali.
+7. 3 ⇓ 3 dan 4 ⇓ 4 maka 3*4 ⇓ 12; 2 ⇓ 2 lalu jumlah ⇓ 14.
+8. (3)*(3+4) → 3*7 → 21.
+9. Tidak; dapat error atau divergen.
+10. Tidak; precedence memberi bentuk, aturan evaluasi memberi urutan.
+11. 7, A:5 lalu B:2.
+12. Error E, jejak A:5 tetap ada.
+13. Error E, tanpa jejak.
+14. Tidak, jejak A:7 hilang.
+15. false, jejak kosong.
+16. 7, jejak A:7.
+17. 0, karena nol truthy.
+18. "ada", teks kosong truthy.
+19. true.
+20. false.
+21. false, jenis berbeda.
+22. true.
+23. 2.
+24. −3, floor.
+25. Error division zero.
+26. Error integer operands.
+27. Runtime, bukan syntax.
+28. Syntax error.
+29. Tidak; program bisa selesai setelah budget.
+30. Else.
+31. Then, teks kosong truthy.
+32. Kosong, tubuh tidak berjalan.
+33. [2,1], kemudian x=0.
+34. 6, tiga kali tambah 2.
+35. x, integer nonnegatif yang setiap iterasi turun 1.
+36. Bisa berbeda hasil atau loop tidak selesai.
+37. Kesalahan yang sama dapat muncul pada actual dan expected, sehingga tes keliru lulus.
+38. not 0; Rasa false, truthiness Python menghasilkan true untuk not 0.
+39. false and fail(E); Rasa false, eager error.
+40. Evaluasi nil secara normal dan fail(E) secara terpisah; nilai pertama sah, kedua error.
+
+#### Pembahasan evaluasi
+
+1. Premis e1 ⇓ n1 dan e2 ⇓ n2, keduanya integer; kesimpulan e1*e2 ⇓ n1*n2. 3+2 ⇓ 5, 4 ⇓ 4, kali menghasilkan 20.
+2. 5+(2*4) → 5+8 → 13.
+3. Hasil 2, jejak A:2 saja; kiri truthy.
+4. Nil falsy, maka tap(B,0) berjalan; nol truthy sehingga tap(C,9) berjalan. Hasil 9, jejak B:0, C:9.
+5. Error X, jejak A:2 tetap tersimpan.
+6. Rasa menjalankan then. Kondisi Boolean ketat menolak nilai integer.
+7. x nonnegatif turun satu per iterasi sampai nol. Invariant total+x(x+1)/2=10; akhir total=10. Hasil tidak bergantung pada kesan visual code.
+8. fail(E)*0 menghasilkan error E, tetapi 0 menjadi nilai.
+9. −5 dan true.
+10. Fixture mencakup contoh terpilih, bukan seluruh AST tak terbatas; definisi formal, pembuktian struktural dan cakupan error perlu melengkapi pengujian.
+
+### Bab 3.1 A — Pengikatan nama, cakupan leksikal dan closure
+
+Kita sudah menentukan arti ekspresi dan kontrol. Sekarang satu nama dapat memiliki beberapa deklarasi. Tujuan bab ini adalah mengetahui deklarasi mana yang dipakai, bagaimana sebuah fungsi membawa lingkungannya, dan mengapa rekursi dapat bekerja tanpa mengubah aturan cakupan.
+
+#### PLD03.01 — Binding
+
+Binding adalah ikatan antara nama dan entitas. Kata bind berarti mengikat. Entitas bisa berupa nilai, lokasi penyimpanan, tipe, fungsi, atau deklarasi. Bab ini membahas binding variabel nilai.
+
+Deklarasi memperkenalkan nama, inisialisasi memberi nilai awal, assignment mengubah nilai yang sudah memiliki binding. Tidak semua bahasa menyatukan ketiganya.
+
+Rasa-lex memperluas Rasa. Let x=2 in e memperkenalkan x dengan nilai 2 selama e; initializer dievaluasi di lingkungan lama. Assignment hanya boleh mengubah binding yang ada. Kita memakai bentuk ekspresi let untuk memperjelas batas cakupan. Let merupakan pilihan baru bab ini, bukan aturan set sederhana dari bab sebelumnya.
+
+Contoh let x=4 in (x+3) menghasilkan 7. Nama x bukan angka 4; setiap eksekusi let dapat menghasilkan lokasi penyimpanan baru. Bila x kemudian diberi 9, binding tetap sama, isi lokasi berubah.
+
+Perbedaan penting: binding occurrence memperkenalkan nama; use occurrence menggunakan nama. Pada let n=3 in n*n, ada satu pengenalan n dan dua penggunaan yang merujuknya.
+
+#### PLD03.02 — Cakupan leksikal
+
+Scope berarti cakupan atau jangkauan. Leksikal berasal dari Yunani lexis, kata atau ungkapan. Cakupan leksikal ditentukan oleh struktur teks, bukan urutan fungsi dipanggil saat runtime.
+
+Dalam let x=2 in (let y=x+4 in x+y), x di initializer y merujuk let x. Hasil y=6, hasil tubuh 8.
+
+Dalam let x=2 in (let f=fun(y) x+y in (let x=40 in f(3))), fungsi f dibuat dalam cakupan x pertama. Pada panggilan, x di tubuh f tetap menunjuk binding yang berisi 2. Hasil 5, bukan 43.
+
+Jika fungsi memperoleh lingkungan pemanggil untuk mencari nama nonlokal, contoh itu menghasilkan 43. Strategi ini merupakan dynamic scope. Ada bahasa yang sengaja menyediakan dynamic binding; masalahnya adalah tanpa sengaja mengimplementasikannya ketika spesifikasi menjanjikan lexical scope.
+
+Epistemologi: sebelum memilih representasi hash map, pastikan dahulu aturan pemetaan setiap occurrence ke deklarasi. Kita dapat menunjuk binding dalam AST dan menguji hasil di bawah perubahan lingkungan pemanggil.
+
+#### PLD03.03 — Shadowing
+
+Shadowing, dari shadow (bayangan), berarti binding yang lebih dalam menutupi nama yang sama dari cakupan luar. Shadowing tidak berarti menghapus lokasi yang luar.
+
+Evaluasi let x=10 in (let x=x+1 in x*2). Initializer let dalam memakai x lama, menghasilkan 11, lalu tubuh memakai x baru. Hasil 22. Kebijakan ini disebut initializer-outside; bahasa lain dapat memilih error jika pembacaan nama terjadi sebelum inisialisasi binding baru.
+
+Contoh lain: let x=5 in seq(let x=8 in set x=9, x) menghasilkan 5. Assignment mengubah binding dalam, lalu scope dalam ditinggalkan.
+
+Untuk deklarasi berurutan, bahasa harus menjelaskan apakah nama berlaku sejak awal blok, sejak deklarasi, atau aturan hoisting lain. Rasa-lex menggunakan deklarasi yang berlaku hanya dalam tubuh let; dua deklarasi bersarang memberi dua binding berbeda. Ini bukan klaim aturan semua bahasa.
+
+Rename semua penggunaan terikat bersama binder dengan nama baru yang segar (alpha-renaming) menjaga makna. Jangan rename sembarang teks: jika nama baru sudah digunakan bebas di dalam tubuh, terjadi capture dan makna dapat berubah.
+
+#### PLD03.04 — Rantai lingkungan
+
+Environment adalah pemetaan yang memberi arti kepada nama. Dalam semantik murni, ia dapat memetakan nama ke nilai. Untuk bahasa mutable, lebih jelas memisahkan pemetaan nama ke lokasi dan store (penyimpanan) yang memetakan lokasi ke nilai.
+
+```math
+\rho:\mathrm{Name}\rightharpoonup\mathrm{Loc},
+\qquad
+\sigma:\mathrm{Loc}\rightharpoonup\mathrm{Value}
+```
+
+Panah parsial berarti tidak setiap nama atau lokasi harus terdefinisi. Lookup nama x mencari lokasi ℓ=ρ(x), lalu membaca σ(ℓ). Assignment mengubah σ(ℓ), bukan mengganti makna nama x ke lokasi baru. Let memperluas ρ dengan lokasi baru.
+
+Bayangkan lingkungan E2 punya y→loc3, parent E1 punya x→loc2, parent E0 punya x→loc1. Lookup x dari E2 memilih loc2. Assignment x juga memilih loc2. loc1 tidak ikut berubah.
+
+Implementasi sederhana memakai frame berisi satu atau lebih binding dan pointer parent. Lookup mengikuti chain sampai menemukan nama atau mencapai ujung (error). Untuk d frame dan pencarian dalam frame biaya konstan rata-rata, lookup terburuk O(d). Resolusi slot/distance dapat mengurangi pencarian hash, tetapi berjalan d link masih O(d).
+
+Lingkungan persisten adalah struktur yang tetap sama ketika binding baru dibuat: buat frame baru dan sambungkan ke yang lama. Ini tidak berarti nilai di lokasi tak dapat dimutasi. Rasa-lex memilih frame binding persisten dan cell mutable.
+
+#### PLD03.05 — Variabel bebas
+
+Free variable adalah nama yang muncul dalam ekspresi tetapi tidak diikat oleh binder di dalam ekspresi itu. Bebas sifat relatif terhadap subekspresi; nama tersebut mungkin diikat pada cakupan yang mengelilinginya.
+
+Untuk AST dengan variabel, literal, tambah, fungsi dan let, aturan himpunan:
+
+```math
+\begin{aligned}
+FV(x)&=\{x\},\\
+FV(n)&=\varnothing,\\
+FV(e_1+e_2)&=FV(e_1)\cup FV(e_2),\\
+FV(\operatorname{fun}(x).e)&=FV(e)\setminus\{x\},\\
+FV(\operatorname{let}\ x=e_1\ \operatorname{in}\ e_2)
+&=FV(e_1)\cup(FV(e_2)\setminus\{x\}).
+\end{aligned}
+```
+
+Pada fun(y) x+y, variabel bebas adalah x. Pada let x=3 in fun(y) x+y, himpunan bebas keseluruhan kosong.
+
+Perhatikan initializer. FV(let x=x+1 in x) = {x}, sebab x pada initializer berada di luar cakupan binder baru. Jika substitusi mengganti variabel bebas dengan ekspresi yang memiliki nama bebas sama dengan binder tubuh, perlu rename binder dengan nama segar agar tidak menangkap variabel itu.
+
+Untuk assignment set x=e, FV mencakup x dan FV(e), karena target membutuhkan lokasi yang telah diikat. Untuk fungsi atau letrec dua nama yang saling merujuk, seluruh binder rekursif berlaku di seluruh definisi kelompok; formula harus menyingkirkan semua nama yang diperkenalkan kelompok dari free set terkait.
+
+#### PLD03.06 — Closure capture
+
+Closure berarti penutupan atau penggenapan. Pada fungsi terbuka, beberapa nama bebas membutuhkan lingkungan tambahan. Closure menutup kebutuhan tersebut dengan menyimpan konteks definisi.
+
+Closure dapat dimodelkan sebagai pasangan (parameter, body, lingkungan definisi). Ketika dipanggil, argumen dievaluasi dalam lingkungan caller, lalu parameter mendapat lokasi baru di frame yang parent-nya adalah lingkungan definisi. Bukan lingkungan caller.
+
+Contoh:
+
+```text
+let make = fun(delta) fun(base) base + delta
+in let add4 = make(4)
+in add4(6)
+```
+
+Panggilan make(4) menciptakan frame delta=4. Fungsi dalam menangkap frame itu. Walau make telah selesai, closure add4 masih membutuhkan delta. add4(6) memberi 10.
+
+Closure boleh menangkap nilai immutable atau lokasi mutable, berdasarkan aturan bahasa. Rasa-lex menangkap binding lokasi: pembaruan isi dapat terlihat oleh semua closure yang berbagi cell. Dua panggilan make yang berbeda memperoleh cell argumen berbeda. Menyalin seluruh lingkungan setiap kali membuat fungsi akan mengubah perilaku jika bahasa menjanjikan cell bersama.
+
+Lebih halus: closure tidak boleh tiba-tiba mengubah deklarasi yang dirujuk ketika nama baru muncul sesudah definisinya. Contoh let x=7 in let f=fun(z) x+z in let x=90 in f(1) memberi 8. Snapshot binding persisten menjamin bahwa parent closure tetap frame x pertama; perubahan nilai x pertama masih dapat terlihat. Implementasi mutable map yang ditambahi nama baru dapat merusak lexical scope jika lookup dibiarkan dinamis.
+
+#### PLD03.07 — Rekursi
+
+Recur berarti terjadi kembali. Rekursi fungsi menggunakan fungsi yang sama, langsung atau tidak langsung, sebagai bagian dari tubuhnya. Kehadirannya tidak menjamin terminasi.
+
+Let biasa mengevaluasi initializer dalam konteks sebelumnya. Karena itu let f=fun(n) ... f ... in ... tidak otomatis membuat f terlihat di tubuh function. Desain letrec mengalokasikan lokasi f terlebih dahulu dengan penanda belum diinisialisasi, memperluas lingkungan, kemudian membuat closure yang menangkap konteks baru. Setelah itu isi cell f dengan closure.
+
+Untuk factorial, tubuh jika n=0 maka 1, selain itu n*fact(n−1). Pembuktian terminasi membutuhkan n integer nonnegatif yang turun satu per panggilan. Untuk n negatif perlu menolak input atau spesifikasi lain.
+
+Pada kelompok f,g yang saling rekursif, alokasikan kedua cell dahulu, buat kedua closure dengan lingkungan yang sama, isi kedua cell, baru eksekusi tubuh kelompok. Pembacaan cell sebelum siap harus terdeteksi. Rasa-lex membatasi initializer letrec ke node fun sehingga pembuatan closure tidak menjalankan isinya.
+
+Setiap pemanggilan fungsi punya cell parameter sendiri. Rekursi tidak menyimpan parameter terbaru ke satu slot global. Jika semua panggilan fact memakai slot n yang sama, perkalian setelah panggilan dalam dapat membaca n yang salah.
+
+#### PLD03.08 — Resolusi nama
+
+Name resolution adalah proses menentukan binding dari occurrence. Resolver statis mengunjungi AST, bukan menjalankan program. Pada if, ia memeriksa kedua cabang; pada while ia memeriksa satu struktur tubuh. Ia tidak mengeluarkan output atau menjalankan fungsi.
+
+Contoh lingkungan statis [scope-outer, scope-inner] dengan x di scope outer dan y di scope inner. Occurrence y memperoleh distance 0, x distance 1. Sebuah scope stack dapat memeriksa deklarasi ganda di frame yang sama; shadowing pada frame berbeda sah.
+
+Dalam let dengan initializer-outside, resolve initializer sebelum push nama baru, lalu resolve tubuh dalam scope baru. Pada fungsi, push parameter ke scope baru; body menggunakan chain definisi. Pada letrec, push semua nama sebelum resolve setiap initializer. Pada assignment, resolve target seperti variabel dan resolve ekspresi sumber.
+
+Representasi terkompilasi bisa mengganti nama dengan pasangan (distance,slot), misalnya x dalam fun(y) yang merujuk let luar memiliki (1,0). Jika tidak ada deklarasi dan bahasa tidak menyediakan global dinamis, resolver mengeluarkan error. Lox mempunyai aturan khusus fallback global; Rasa-lex tidak mengadopsi fallback tersebut.
+
+Algoritma secara struktural: scope yang dikunjungi oleh resolver harus sesuai frame yang dibuat evaluator. Bukti induksi pada AST menunjukkan lookup nama dan lookup alamat memberi cell yang sama: kasus variabel memakai jarak binding terdekat, let/fun menambah frame dengan urutan sama, kasus komposit mengikuti hipotesis induksi. Letrec menambah satu frame bersama. Syarat: tidak mengubah bentuk frame setelah alamat ditentukan, serta resolver dan evaluator menyepakati aturan shadowing dan initializer.
+
+##### Fixture Python
+
+Interpreter kecil ini sengaja memilih AST ekspresi, satu parameter per fungsi, lexical scope, closure cell, letrec untuk fungsi, serta resolver yang menghasilkan jarak. Frame merupakan record berisi nama, cell dan referensi parent. Kita menguji evaluator nama dan evaluator alamat terhadap expected values yang ditentukan mandiri.
+
+<!-- python-test: rasa-lexical-closures -->
+```python
+from dataclasses import dataclass
+
+class LangError(Exception):
+    pass
+
+UNINIT = object()
+
+@dataclass
+class Cell:
+    value: object
+
+@dataclass
+class Frame:
+    name: str
+    cell: Cell
+    parent: object
+
+@dataclass
+class Closure:
+    param: str
+    body: tuple
+    env: object
+
+def find(env, name):
+    while env is not None:
+        if env.name == name:
+            return env.cell
+        env = env.parent
+    raise LangError("unbound " + name)
+
+def at(env, distance):
+    for _ in range(distance):
+        if env is None:
+            raise LangError("bad address")
+        env = env.parent
+    if env is None:
+        raise LangError("bad address")
+    return env.cell
+
+def address(name, names):
+    try:
+        return names.index(name)
+    except ValueError:
+        raise LangError("unbound " + name) from None
+
+def resolve(e, names=()):
+    tag, *a = e
+    if tag == "lit":
+        return e
+    if tag == "var":
+        return ("ref", address(a[0], names))
+    if tag == "set":
+        return ("put", address(a[0], names), resolve(a[1], names))
+    if tag == "let":
+        return ("let", a[0], resolve(a[1], names),
+                resolve(a[2], (a[0],) + names))
+    if tag == "fun":
+        return ("fun", a[0], resolve(a[1], (a[0],) + names))
+    if tag == "letrec":
+        if a[1][0] != "fun":
+            raise LangError("letrec requires function")
+        ext = (a[0],) + names
+        return ("letrec", a[0], resolve(a[1], ext), resolve(a[2], ext))
+    if tag in ("add", "sub", "mul", "eq", "if", "seq", "call"):
+        return (tag, *(resolve(child, names) for child in a))
+    raise LangError("unknown node")
+
+def read(cell):
+    if cell.value is UNINIT:
+        raise LangError("uninitialized")
+    return cell.value
+
+def run(e, env=None):
+    tag, *a = e
+    if tag == "lit":
+        return a[0]
+    if tag == "var":
+        return read(find(env, a[0]))
+    if tag == "ref":
+        return read(at(env, a[0]))
+    if tag in ("set", "put"):
+        cell = find(env, a[0]) if tag == "set" else at(env, a[0])
+        v = run(a[1], env)
+        cell.value = v
+        return v
+    if tag == "let":
+        v = run(a[1], env)
+        return run(a[2], Frame(a[0], Cell(v), env))
+    if tag == "fun":
+        return Closure(a[0], a[1], env)
+    if tag == "letrec":
+        if a[1][0] != "fun":
+            raise LangError("letrec requires function")
+        cell = Cell(UNINIT)
+        ext = Frame(a[0], cell, env)
+        cell.value = run(a[1], ext)
+        return run(a[2], ext)
+    if tag == "call":
+        f = run(a[0], env)
+        v = run(a[1], env)
+        if not isinstance(f, Closure):
+            raise LangError("not callable")
+        return run(f.body, Frame(f.param, Cell(v), f.env))
+    if tag == "if":
+        v = run(a[0], env)
+        return run(a[1] if v is not None and v is not False else a[2], env)
+    if tag == "seq":
+        v = None
+        for child in a:
+            v = run(child, env)
+        return v
+    l, r = run(a[0], env), run(a[1], env)
+    if tag == "eq":
+        # Only scalar equality in this subset.
+        if isinstance(l, Closure) or isinstance(r, Closure):
+            raise LangError("function equality not supported")
+        return type(l) is type(r) and l == r
+    if type(l) is not int or type(r) is not int:
+        raise LangError("integer operands")
+    if tag == "add":
+        return l + r
+    if tag == "sub":
+        return l - r
+    if tag == "mul":
+        return l * r
+    raise LangError("unknown operator")
+
+def L(v): return ("lit", v)
+def V(n): return ("var", n)
+def let(n, v, body): return ("let", n, v, body)
+def fun(n, body): return ("fun", n, body)
+def call(f, x): return ("call", f, x)
+
+def both(e, expected):
+    assert run(e) == expected
+    assert run(resolve(e)) == expected
+
+both(let("x", L(2), let("f", fun("y", ("add", V("x"), V("y"))),
+                        let("x", L(40), call(V("f"), L(3))))), 5)
+both(let("x", L(10), let("x", ("add", V("x"), L(1)),
+                         ("mul", V("x"), L(2)))), 22)
+both(let("x", L(7), let("f", fun("z", ("add", V("x"), V("z"))),
+                        let("x", L(90), call(V("f"), L(1))))), 8)
+maker = fun("start", fun("step", ("set", "start",
+                                 ("add", V("start"), V("step")))))
+both(let("make", maker,
+         let("a", call(V("make"), L(10)),
+             let("b", call(V("make"), L(100)),
+                 ("seq", call(V("a"), L(3)), call(V("b"), L(7)),
+                  call(V("a"), L(2)))))), 15)
+both(let("x", L(7), let("a", fun("ignored", ("set", "x", L(12))),
+         let("b", fun("ignored", V("x")),
+             ("seq", call(V("a"), L(0)), call(V("b"), L(0)))))), 12)
+fact = fun("n", ("if", ("eq", V("n"), L(0)), L(1),
+                 ("mul", V("n"), call(V("f"), ("sub", V("n"), L(1))))))
+for n, expected in enumerate([1, 1, 2, 6, 24, 120, 720]):
+    both(("letrec", "f", fact, call(V("f"), L(n))), expected)
+
+assert resolve(let("x", L(3), fun("y", V("x")))) == (
+    "let", "x", L(3), ("fun", "y", ("ref", 1)))
+
+def reject(thunk, message):
+    try:
+        thunk()
+    except LangError as e:
+        assert str(e) == message
+    else:
+        raise AssertionError("expected failure")
+
+reject(lambda: resolve(("if", L(True), L(1), V("unknown"))), "unbound unknown")
+reject(lambda: run(V("missing")), "unbound missing")
+reject(lambda: run(call(L(4), L(1))), "not callable")
+reject(lambda: resolve(("letrec", "r", V("r"), V("r"))),
+       "letrec requires function")
+reject(lambda: read(Cell(UNINIT)), "uninitialized")
+```
+
+Fixture Rasa-lex berbeda dari subset statement sebelumnya: set hanya mengubah nama terikat; di sini set sekaligus mengembalikan nilai baru. Seq mengevaluasi kiri ke kanan dan mengembalikan nilai terakhir atau nil jika kosong. Untuk ringkas, fixture letrec hanya satu fungsi; generalisasi kelompok dijelaskan di atas, belum dieksekusi dalam fixture.
+
+Evaluasi nama tanpa resolve dapat melewatkan cabang mati yang memuat nama tak dikenal; mode statis sengaja menolak seluruh AST sebelum eksekusi jika ada nama bebas tak sah. Kesetaraan kedua evaluator dinyatakan untuk AST ter-resolve sah, bukan semua input gagal. Fixture bukan parser, pengelola memori, atau mesin tahan rekursi ekstrem.
+
+##### Sumber dan batas
+
+K44 — Robert Nystrom, Crafting Interpreters, Ch8 Environments, Assignment semantics, Scope; Ch10 Function Calls, Function Objects, Returning from calls, Local Functions and Closures; Ch11 Static Scope, Scopes and mutable environments, Persistent environments, Semantic Analysis, A Resolver Class, Interpreting Resolved Variables. Naskah resmi penulis: [Ch8](https://github.com/munificent/craftinginterpreters/blob/main/book/statements-and-state.md), [Ch10](https://github.com/munificent/craftinginterpreters/blob/main/book/functions.md), [Ch11](https://github.com/munificent/craftinginterpreters/blob/main/book/resolving-and-binding.md). Blob masing-masing 503b445511d67dea38986e9a581eb817c4ae1a0f, 6cfe769b333060b758abb51672d122bb55cf93e3, a663c38aad0796d0daa9841eb175d3d014c6dd4c. HTML resmi tidak tersedia dalam pemeriksaan, naskah sumber tersedia.
+
+K45 — Shriram Krishnamurthi, PLAI edisi 2, [Ch6 §§6.1–6.5](https://cs.brown.edu/courses/cs173/2012/book/From_Substitution_to_Environments.html), [Ch7 §§7.1–7.5](https://cs.brown.edu/courses/cs173/2012/book/higher-order-functions.html), [Ch9 §§9.2–9.3](https://cs.brown.edu/courses/cs173/2012/book/recursion.html). Batas: kita menggunakan model binding-cell dan aturan yang dinyatakan sendiri, bukan port interpreter sumber. Top-level redefinition, type inference, garbage collection dan desain continuation dibahas terpisah. Semua contoh, kontrak dan soal asli.
+
+#### Latihan bertahap
+
+1. Bedakan deklarasi dan assignment.
+2. Sebutkan binding dan use occurrence pada let t=3 in t+2.
+3. Apakah nilai 3 adalah nama t?
+4. Nilai let x=3 in x+5.
+5. Nilai let x=2 in let y=x*3 in y−x.
+6. Berikan hasil let x=1 in let x=8 in x.
+7. Berikan hasil let x=5 in let x=x+2 in x, dengan initializer-outside.
+8. Mengapa shadowing bukan assignment?
+9. Let x=4 in seq(let x=10 in set x=12, x). Hasil?
+10. Kapan alpha-renaming aman?
+11. Frame berisi x→loc5, parent x→loc2; lookup x menuju mana?
+12. Frame y→loc7, parent x→loc2; set x=9 mengubah cell mana?
+13. Jika lookup tidak menemukan nama, bagaimana konvensi Rasa-lex?
+14. Apakah cell baru selalu diperlukan ketika set?
+15. Biaya lookup chain dengan d frame satu binding?
+16. Apa perbedaan frame persisten dan nilai immutable?
+17. FV(x+3).
+18. FV(fun(x) x+y).
+19. FV(let y=7 in fun(x) x+y).
+20. FV(let x=x in x).
+21. FV(fun(a) fun(b) a+b+c).
+22. FV(set x=y+2).
+23. Mengapa substitution harus menghindari capture?
+24. Apa isi closure?
+25. Let a=2 in let f=fun(b) a+b in let a=10 in f(4). Hasil lexical?
+26. Hasil pada aturan dynamic yang menggunakan caller sebagai parent?
+27. Let make=fun(k) fun(x) k*x in make(3)(5). Hasil?
+28. Dua closure menangkap cell sama; salah satu set cell=16. Apa yang dibaca lainnya?
+29. Dua pemanggilan fungsi pembuat counter selalu berbagi parameter?
+30. Mengapa closure masih memerlukan frame setelah return?
+31. Bedakan let dan letrec.
+32. Nilai fact(0) pada kontrak contoh.
+33. Nilai fact(4), kontrak nonnegatif.
+34. Apakah fact(−2) pasti terminasi?
+35. Berikan alasan menolak pengamatan cell letrec sebelum inisialisasi.
+36. Apakah resolver harus menjalankan kondisi if?
+37. Scope [x,y,z] dari terdekat; distance z?
+38. Dalam fun(y) di dalam let x, distance x?
+39. Let x=x+2 in x tanpa outer x; bagaimana resolver?
+40. Mengapa alamat statis dan runtime harus mempunyai bentuk frame sama?
+
+#### Evaluasi mandiri
+
+1. Let k=7 in let f=fun(x) k*x in let k=4 in f(3). Berikan hasil lexical dan dynamic.
+2. Tentukan FV dari let p=q+1 in fun(q) p+q+r.
+3. Rename binder x menjadi y pada fun(x) x+y. Apakah aman? Perbaiki.
+4. Let x=1 in let f=fun(n) x+n in seq(set x=8, f(2)). Hasil jika capture lokasi?
+5. Pada soal 4, apa hasil jika capture salinan nilai saat definisi?
+6. Buat contoh closure escaped yang menghasilkan faktor dua kali berbeda dan jelaskan cell terpisah.
+7. Beri urutan proses untuk letrec f,g saling memanggil tanpa pembacaan belum siap.
+8. Tentukan distance tiap occurrence pada let x=2 in fun(y) let z=x+y in z*x.
+9. Mengapa resolver menolak if true then 7 else missing, sementara evaluator nama mungkin memberi 7?
+10. Uraikan syarat induksi kesetaraan lookup nama dan alamat; beri satu cara melanggar syarat.
+
+#### Pembahasan latihan
+
+1. Deklarasi memperkenalkan binding; assignment mengubah isi binding yang ada.
+2. t pada let adalah binding occurrence; t sebelum tambah adalah use.
+3. Tidak, t adalah nama yang menunjuk lokasi dengan isi 3.
+4. 8.
+5. 4, karena y=6 dan x=2.
+6. 8, binding paling dalam.
+7. 7, initializer membaca x luar.
+8. Shadowing menyembunyikan binding lama melalui binding baru; assignment menjaga lokasi.
+9. 4, cell dalam berubah sendiri.
+10. Bila nama pengganti segar dan seluruh penggunaan yang terikat binder itu direnamakan, tanpa capture.
+11. loc5.
+12. loc2.
+13. Error unbound.
+14. Tidak; cell target sudah ada.
+15. O(d).
+16. Pemetaan frame tidak berubah, tetapi cell dapat memiliki isi mutable.
+17. {x}.
+18. {y}.
+19. Himpunan kosong.
+20. {x}, initializer di luar binder.
+21. {c}.
+22. {x,y}; target set harus terikat.
+23. Agar nama bebas tidak berubah menjadi rujukan binder lain.
+24. Parameter, tubuh fungsi, lingkungan definisi.
+25. 6.
+26. 14.
+27. 15.
+28. 16 jika benar-benar berbagi lokasi dan pembacaan setelah assignment.
+29. Tidak, tiap call membuat frame parameter baru.
+30. Closure dapat menggunakannya sesudah caller keluar; lifetime ditentukan kebutuhan runtime.
+31. Let initializer di lokasi lama; letrec memberi lingkungan dengan nama rekursif sebelum closure dibentuk.
+32. 1.
+33. 24.
+34. Tidak; n−1 menjauh dari 0.
+35. Isi belum merupakan Value yang sah, sehingga perlu error eksplisit, bukan nil.
+36. Tidak; ia mengunjungi kedua cabang secara sintaktis.
+37. 2.
+38. 1, jika frame function satu parameter dan let tepat di luar.
+39. Menolak x dalam initializer karena outer tidak ada.
+40. Alamat distance/slot hanya menunjuk lokasi benar jika chain runtime cocok dengan model statis.
+
+#### Pembahasan evaluasi
+
+1. Lexical 21 (k definisi=7), dynamic 12 (k caller=4).
+2. q bebas di initializer; p di tubuh function diikat let, q tubuh diikat parameter, r bebas. Hasil {q,r}.
+3. Tidak; y bebas akan tertangkap. Pilih segar z: fun(z) z+y.
+4. 10, x menunjuk cell berisi 8 ketika f dipanggil.
+5. 3, jika benar-benar capture nilai 1 tanpa update bersama.
+6. make(k)=fun(x) k*x. make(2) dan make(5) masing-masing menangkap frame panggilan berbeda; panggil dengan 3, hasil 6 dan 15. Cell k masing-masing terpisah.
+7. Alokasikan cell f,g dengan penanda uninitialized, perluas environment; buat closure f,g tanpa menjalankan tubuh; isi kedua cell; baru panggil fungsi. Ini menghindari membaca placeholder sebagai nilai.
+8. Pada initializer z di function: x distance1, y distance0. Pada tubuh let z: z distance0 dan x distance2.
+9. Mode resolver menuntut semua nama sah sebelum runtime; pemeriksaan struktur memeriksa kedua cabang. Evaluator nama memilih cabang true dan tidak menyentuh missing.
+10. Setiap binder memperluas static dan runtime chain dengan urutan dan frame yang sama; untuk variable, alamat jarak mencari binding yang sama dengan lookup. Komposit memakai hipotesis induksi. Jika runtime call memakai parent caller alih-alih definisi, alamat statis dapat menunjuk cell lain atau tidak ada.
+
+### Bab 4.1 A — Perubahan keadaan, efek dan kendali
+
+Pada bab sebelumnya kita melihat bagaimana ekspresi menghasilkan nilai dan bagaimana pengikatan nama bekerja. Sekarang kita akan mengizinkan program mengubah keadaan yang digunakan oleh langkah berikutnya.
+
+Tujuan kita adalah dapat memprediksi nilai, keadaan dan urutan kejadian dalam program kecil, lalu menjelaskan mengapa rancangan bahasa harus menentukan ketiganya.
+
+#### PLD04.01 — Store dan lokasi
+
+##### Tiga hal yang berbeda
+
+*Store* berarti tempat penyimpanan. Dalam model semantik, store bukan harus berupa RAM fisik. Ia adalah fungsi parsial berhingga dari lokasi abstrak menuju nilai.
+
+Tulis $\rho$ untuk environment, yakni pemetaan nama ke nilai, dan $\sigma$ untuk store.
+
+```math
+\rho:\mathrm{Name}\rightharpoonup\mathrm{Value},
+\qquad
+\sigma:\mathrm{Loc}\rightharpoonup\mathrm{Value}.
+```
+
+Simbol panah parsial menyatakan tidak semua nama atau lokasi harus memiliki pasangan.
+
+Lokasi $\ell$ adalah identitas abstrak sel penyimpanan. Nilai referensi menunjuk lokasi, bukan otomatis isi sel. Kita dapat mempunyai $\rho(r)=\ell_0$ dan $\sigma(\ell_0)=5$.
+
+Ekspresi `r` menghasilkan referensi. Ekspresi `read(r)` menghasilkan 5.
+
+##### Membawa keadaan ke langkah berikut
+
+Dalam bahasa kecil kita, evaluasi yang normal memiliki bentuk:
+
+```math
+\langle e,\rho,\sigma\rangle\Downarrow(v,\sigma').
+```
+
+Dibaca: ekspresi $e$ pada environment dan store awal menghasilkan nilai $v$ serta store akhir $\sigma'$.
+
+Operasi alokasi `new(7)` memilih lokasi segar $\ell$ yang belum terdapat di store, kemudian menghasilkan referensi $\ell$ dan memperluas store dengan pasangan $\ell\mapsto7$.
+
+Lokasi segar bukan berarti nomor alamat tertentu seperti 100. Dua pilihan nomor yang berbeda tetapi mempertahankan identitas dan hubungan referensi bisa merepresentasikan keadaan abstrak yang sama.
+
+Kita sengaja tidak menyediakan deallocation, pointer arithmetic atau konkurensi dalam model ini. Lokasi akan tetap valid selama eksekusi model.
+
+#### PLD04.02 — Mutasi dan pembaruan keadaan
+
+*Mutation* berasal dari Latin *mutare*, mengubah. Mutasi dalam bab ini mengganti nilai pada lokasi yang sudah ada.
+
+Misalkan store awal berisi $\ell_0\mapsto9$.
+
+```text
+r = reference(l0)
+old = read(r)
+write(r, 14)
+new = read(r)
+```
+
+Nilai `old` adalah 9 dan `new` adalah 14. Nama `r` tetap terkait dengan lokasi yang sama.
+
+Notasi pembaruan store:
+
+```math
+\sigma_1=\sigma[\ell_0\mapsto14].
+```
+
+Untuk lokasi lain, nilainya tidak berubah.
+
+Perbedaan pengikatan ulang dan mutasi terlihat ketika seseorang masih memegang referensi lama. `r = new(14)` dapat mengganti ikatan r dalam bahasa yang mengizinkannya, tanpa mengubah isi sel sebelumnya. `write(r,14)` mengubah sel yang ditunjuk r.
+
+##### Mengapa substitusi tidak lagi cukup?
+
+Dalam bahasa murni, mengganti suatu ekspresi dengan nilai yang dihasilkannya dapat sah di bawah syarat kesetaraan yang tepat.
+
+Tetapi jika `next()` menaikkan penghitung dan mengembalikan nilai barunya, dua kemunculan `next()` tidak boleh serta-merta dihitung sekali saja.
+
+Dari keadaan penghitung 0, `next() + next()` menghasilkan 1 + 2 = 3 pada evaluasi kiri-ke-kanan, dengan penghitung akhir 2. Menyimpan hasil pertama lalu menggunakannya dua kali menghasilkan 2 dan penghitung akhir 1. Program berubah.
+
+#### PLD04.03 — Aliasing dan identitas objek
+
+Dua referensi adalah alias dalam model sel kita apabila keduanya menunjuk lokasi yang sama.
+
+Misalkan `a` menunjuk $\ell_3$ dan `b` juga menunjuk $\ell_3$. Jika awalnya isi sel 20 dan kita menulis 31 melalui `b`, pembacaan melalui `a` juga menghasilkan 31.
+
+Sebaliknya, apabila `a` dan `b` menunjuk dua lokasi berbeda dengan isi sama-sama 20, kesamaan nilai awal tidak berarti mutasi diteruskan dari satu sel ke yang lain.
+
+| Bentuk | Makna |
+|---|---|
+| lokasi sama | alias |
+| lokasi berbeda, isi sama | nilai sel kebetulan sama |
+| lokasi berbeda, isi berbeda | dua sel berbeda dengan pembacaan berbeda |
+
+Dalam bahasa dengan struktur objek, menyalin referensi bukan menyalin seluruh objek. Menyalin wadah luar juga belum menjamin bahwa seluruh subobjeknya terpisah.
+
+##### Enkapsulasi dan alias
+
+*Encapsulation* berasal dari gagasan memasukkan sesuatu ke dalam kapsul. Suatu API dapat menyembunyikan lokasi internal dengan hanya menyediakan operasi baca dan mutasi terbatas.
+
+Namun jika API mengembalikan referensi mentah ke sel internal, pemanggil bisa menyimpan alias. Menyembunyikan nama internal tidak otomatis menghapus jalur akses lainnya.
+
+Kontrak yang lebih kuat harus menyatakan apakah pelanggan menerima nilai salinan, akses baca saja, atau referensi yang boleh mengubah keadaan.
+
+#### PLD04.04 — Efek dan urutan evaluasi
+
+Efek adalah dampak komputasi yang relevan di luar nilai hasil sederhana. Mutasi, output, input, dan perpindahan kendali dapat menjadi efek.
+
+Urutan evaluasi harus dibedakan dari prioritas operator. Prioritas menentukan struktur pohon ekspresi. Urutan evaluasi menentukan subekspresi yang dikerjakan terlebih dahulu.
+
+##### Contoh yang membedakan urutan
+
+Tetapkan fungsi `take()` yang membaca isi penghitung, lalu menambahnya satu, kemudian mengembalikan isi lama.
+
+Dari penghitung 2, `take() - take()` pada evaluasi kiri-ke-kanan menghasilkan $2-3=-1$. Store akhir berisi 4.
+
+Pada aturan kanan-ke-kiri, operand kanan memperoleh 2 dan operand kiri memperoleh 3. Hasilnya $3-2=1$, store akhir tetap 4.
+
+Kesamaan store akhir tidak membuktikan kesamaan hasil. Bahkan jika hasil sama, jejak output dapat berbeda.
+
+Dalam model kiri-ke-kanan, evaluasi operasi biner menggunakan store keluaran kiri sebagai store masukan kanan:
+
+```math
+\frac{\langle e_1,\rho,\sigma_0\rangle\Downarrow(v_1,\sigma_1)
+\qquad
+\langle e_2,\rho,\sigma_1\rangle\Downarrow(v_2,\sigma_2)}
+{\langle e_1+e_2,\rho,\sigma_0\rangle\Downarrow(v_1+v_2,\sigma_2)}.
+```
+
+Aturan itu berlaku untuk penyelesaian normal dengan operand bilangan. Kita akan menambahkan jalur exception terpisah.
+
+Apabila subekspresi kiri menimbulkan exception, aturan normal tidak dapat diterapkan. Dalam model kita, bagian kanan tidak dievaluasi.
+
+#### PLD04.05 — Sequencing dan komposisi keadaan
+
+*Sequence* berakar pada Latin *sequi*, mengikuti. Sequencing menyatakan satu tindakan mendahului tindakan lain.
+
+Model kita mempunyai ekspresi `seq(a,b)`, yang pertama mengevaluasi a, mengabaikan nilai normalnya, lalu mengevaluasi b dalam store hasil a. Nilai akhir adalah hasil b.
+
+```math
+\frac{\langle a,\rho,\sigma\rangle\Downarrow(v_a,\sigma_1)
+\qquad
+\langle b,\rho,\sigma_1\rangle\Downarrow(v_b,\sigma_2)}
+{\langle \mathrm{seq}(a,b),\rho,\sigma\rangle\Downarrow(v_b,\sigma_2)}.
+```
+
+Pada model ini, `write` menghasilkan nilai unit, yaitu satu nilai khusus sebagai tanda bahwa operasi tidak mengembalikan informasi selain penyelesaian normal. Ini bukan angka nol, referensi null, maupun exception.
+
+Untuk tiga tindakan yang berakhir normal, `seq(seq(a,b),c)` dan `seq(a,seq(b,c))` membawa store melalui urutan a, b, c yang sama.
+
+Pengelompokan ulang di atas berbeda dengan pertukaran urutan. `seq(write(r,3),write(r,4))` berakhir pada 4; pertukaran kedua write berakhir pada 3.
+
+Pada model dengan exception yang merambat tanpa handler di dalam sequence, pengelompokan ulang juga mempertahankan prefiks tindakan sebelum kegagalan. Tambahan bahasa seperti blok cleanup atau handler terlokalisasi perlu dianalisis tersendiri.
+
+#### PLD04.06 — Exception, handler dan perambatan kendali
+
+*Exception* berasal dari Latin *excipere*, mengambil keluar. Exception adalah bentuk perpindahan kendali yang melewati jalur hasil normal.
+
+Kita perlu membedakan tiga keadaan:
+
+- Evaluasi selesai dengan nilai biasa.
+- Evaluasi berhenti secara exceptional dengan nilai kesalahan.
+- Evaluasi tidak selesai, misalnya karena loop tanpa akhir.
+
+Jangan menggunakan hasil kosong untuk menyamakan ketiganya.
+
+Dalam model effectful kita, outcome exceptional ditulis:
+
+```math
+\langle e,\rho,\sigma\rangle\Downarrow\mathrm{Raise}(q,\sigma').
+```
+
+Store akhir mungkin berbeda dari store awal. Melempar exception bukan perintah rollback.
+
+Contoh:
+
+```text
+try:
+    write(r, 8)
+    raise("invalid")
+    write(r, 90)
+catch q:
+    read(r)
+```
+
+Dengan isi awal 2, handler memperoleh nilai 8. Penulisan terakhir tidak dijalankan. Penulisan pertama tetap berlaku.
+
+Exception dicari oleh handler yang cocok dan aktif sesuai aturan bahasa; ia tidak selalu ditangkap oleh handler statis paling dekat dalam teks. Dalam model sederhana kita, handler menangkap semua token exception, dan exception yang muncul dalam handler dapat merambat keluar.
+
+Nilai exception adalah data yang dibawa ke handler. Handler sendiri menentukan tindakan pemulihan yang dilakukan.
+
+Penting pula membedakan cleanup (*finally*, misalnya) dari penangkapan exception dan transaksi. Cleanup mengerjakan tindakan tertentu pada jalan keluar yang ditetapkan. Transaksi mempunyai kontrak rollback atau commit tersendiri. Tidak semua efek eksternal dapat dibatalkan.
+
+#### PLD04.07 — Continuation dan perbedaannya dari exception
+
+*Continuation* berasal dari kata *continue*, meneruskan. Ia mewakili bagian komputasi yang masih perlu dilakukan setelah suatu hasil antara tersedia.
+
+Untuk ekspresi $3\times(7+4)$, ketika komputasi berada pada bagian dalam yang menghasilkan 11, sisa tugasnya mengalikan hasil tersebut dengan 3.
+
+Sisa tugas itu dapat dimodelkan sebagai fungsi $k$:
+
+```math
+k(v)=3v.
+```
+
+Jika hasil pada bagian dalam adalah 11, maka $k(11)=33$.
+
+##### Continuation-passing style
+
+Alih-alih selalu mengembalikan hasil kepada pemanggil, fungsi dapat menerima argumen tambahan k yang menentukan apa yang akan dilakukan terhadap hasil. Gaya ini dinamakan CPS (*continuation-passing style*).
+
+Contoh ilustratif:
+
+```text
+double_cps(x, k):
+    k(2*x)
+
+double_cps(5, value => value + 7)
+```
+
+Hasil akhir 17. Fungsi meneruskan 10 ke komputasi yang menambah 7.
+
+CPS secara eksplisit menyampaikan sisa komputasi. Ini tidak membuktikan bahwa sebuah bahasa host memiliki primitive yang dapat menangkap seluruh call stack.
+
+Ada bahasa yang menyediakan continuation sebagai nilai yang bisa dipanggil kembali. Cakupan yang ditangkap, apakah satu kali atau berkali-kali, serta dampaknya terhadap cleanup semuanya bergantung pada kontrak bahasa.
+
+Exception biasa melepaskan jalur normal dan memindahkan kendali ke handler. Ia tidak dengan sendirinya memungkinkan kelanjutan dari titik yang ditinggalkan.
+
+Continuation juga tidak otomatis menyalin store. Memanggil kembali suatu continuation dapat melihat keadaan yang telah berubah bila store dibagi. Menyimpan kontrol dan menyimpan seluruh keadaan adalah dua kemampuan berbeda.
+
+#### PLD04.08 — Kontrak efek dan batas klaim kemurnian
+
+Kontrak efek memberi informasi tentang tindakan yang mungkin dilakukan suatu komputasi. Kita dapat mendefinisikan label pendek:
+
+- R: membaca store.
+- W: memperbarui store.
+- A: alokasi.
+- E: perpindahan exceptional.
+- O: output.
+
+Untuk komposisi sequence, perkiraan konservatif himpunan efeknya dapat diambil sebagai gabungan:
+
+```math
+\mathrm{Eff}(\mathrm{seq}(a,b))
+\subseteq\mathrm{Eff}(a)\cup\mathrm{Eff}(b).
+```
+
+Di sini kita mengasumsikan Eff adalah himpunan efek yang mungkin terjadi untuk komputasi pada keadaan legal. Jika a pasti melempar, efek b mungkin tidak terjadi. Gabungan tetap perkiraan atas yang sah, asalkan tidak ada label efek tambahan dari sequence itu sendiri.
+
+Bukti efek juga perlu menyatakan lingkup pengamatan: apakah alokasi dapat diamati, apakah urutan log penting, dan apakah pembacaan mutable state diizinkan.
+
+Fungsi yang hanya membaca store tidak otomatis referentially transparent. Pemanggilan dengan argumen sama dapat memberi nilai berbeda jika store berubah.
+
+Fungsi yang tidak melakukan mutasi juga belum tentu berhenti atau bebas exception. Himpunan efek yang tidak mengandung W hanya membatasi mutasi dalam model yang didefinisikan.
+
+##### Model evaluator kecil
+
+Pengujian berikut mengimplementasikan bagian inti model. Store berupa dictionary yang disalin saat ada perubahan. Referensi memiliki identitas nomor lokasi; bukan pointer mesin.
+
+Exception memuat token dan store saat terjadi. Kita menggunakan exception host sebagai sarana implementasi hasil exceptional bahasa model, bukan menyatakan semua desain exception harus mengikuti Python.
+
+<!-- python-test: pld04-store-exception-order -->
+```python
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Ref:
+    index: int
+
+class Raised(Exception):
+    def __init__(self, token, store):
+        self.token = token
+        self.store = store
+
+UNIT = ("unit",)
+
+def run(expr, env, store):
+    tag, *args = expr
+    if tag == "lit":
+        return args[0], store
+    if tag == "var":
+        return env[args[0]], store
+    if tag == "new":
+        value, s = run(args[0], env, store)
+        loc = Ref(len(s))
+        assert loc not in s
+        return loc, {**s, loc: value}
+    if tag == "read":
+        loc, s = run(args[0], env, store)
+        return s[loc], s
+    if tag == "write":
+        loc, s = run(args[0], env, store)
+        value, s = run(args[1], env, s)
+        assert loc in s
+        return UNIT, {**s, loc: value}
+    if tag == "seq":
+        _, s = run(args[0], env, store)
+        return run(args[1], env, s)
+    if tag == "sub":
+        a, s = run(args[0], env, store)
+        b, s = run(args[1], env, s)
+        return a - b, s
+    if tag == "take":
+        loc = env[args[0]]
+        n = store[loc]
+        return n, {**store, loc: n + 1}
+    if tag == "raise":
+        raise Raised(args[0], store)
+    if tag == "try":
+        try:
+            return run(args[0], env, store)
+        except Raised as err:
+            return run(args[1], {**env, "error": err.token}, err.store)
+    raise ValueError("unknown syntax")
+
+r, s0 = run(("new", ("lit", 2)), {}, {})
+env = {"r": r, "alias": r}
+result, s1 = run(("sub", ("take", "r"), ("take", "alias")), env, s0)
+assert result == -1 and s1[r] == 4 and s0[r] == 2
+program = ("try",
+           ("seq", ("write", ("var", "r"), ("lit", 8)),
+            ("seq", ("raise", "invalid"),
+             ("write", ("var", "r"), ("lit", 90)))),
+           ("read", ("var", "alias")))
+assert run(program, env, s0) == (8, {r: 8})
+other, s2 = run(("new", ("lit", 2)), env, s0)
+assert other != r and len(s2) == 2
+assert run(("try", ("raise", "note"), ("var", "error")), env, s2) == ("note", s2)
+
+def double_cps(x, k):
+    return k(2 * x)
+
+assert double_cps(5, lambda v: v + 7) == 17
+```
+
+Kode ini hanya menerima AST yang valid secara struktur, dan tidak melakukan pemeriksaan tipe untuk seluruh input. Kesalahan dictionary atau assertion host bukan exception bahasa model. Pemisahan ini sengaja dibuat jelas; bab berikutnya memperkenalkan pembuktian jenis operasi melalui tipe.
+
+
+#### Latihan bertahap
+
+Gunakan model sel, urutan kiri-ke-kanan dan exception di atas.
+
+1. Apa perbedaan environment dan store?
+2. Jika $\rho(x)=\ell$ dan $\sigma(\ell)=17$, apa hasil x?
+3. Pada keadaan soal 2, apa hasil read(x)?
+4. Apakah alokasi dua kali dengan isi 17 memberikan lokasi yang sama?
+5. Apa arti lokasi segar?
+6. Store mempunyai a:3 dan b:7. Tulis a menjadi 11; tentukan store akhir.
+7. Apakah penulisan ke a mengubah b pada soal 6?
+8. Jika nilai lama disalin dari a sebelum penulisan, apakah nilai salinan mengikuti perubahan?
+9. Bedakan rebinding dan mutation.
+10. Dari satu lokasi berisi 0, dua increment menghasilkan isi akhir berapa?
+11. a dan b menunjuk sel sama berisi 6. Write melalui a menjadi 10; read b berapa?
+12. a dan b menunjuk sel berbeda berisi 6. Write melalui a menjadi 10; read b berapa?
+13. Apakah dua referensi yang menunjukkan isi sama harus merupakan alias?
+14. Mengapa menyembunyikan nama bidang tidak cukup mencegah akses melalui alias?
+15. Sebutkan cara API mengembalikan informasi tanpa memberi mutasi langsung terhadap sel.
+16. take dari 9 mengembalikan nilai lama. Apa hasil pertama dan store baru?
+17. Hitung take() - take() dari 9, kiri-ke-kanan.
+18. Hitung ekspresi soal 17 pada urutan kanan-ke-kiri.
+19. Apakah store akhir kedua urutan sama?
+20. Sebutkan satu efek nonmutasi.
+21. Hitung seq(write(r,12),read(r)) dari r berisi 4.
+22. Hitung nilai dan store seq(write(r,3),write(r,9)).
+23. Tukar kedua tindakan soal 22. Apa yang berubah?
+24. Apakah unit sama dengan bilangan 0?
+25. Mengapa pengelompokan ulang sequence normal sah dalam model ini?
+26. Dari r berisi 2, eval seq(raise(q),write(r,5)). Apa outcome?
+27. Dari keadaan sama, eval seq(write(r,5),raise(q)). Apa outcome?
+28. Handler membaca r pada exception soal 27. Berapa hasil?
+29. Apakah handler otomatis membatalkan write terdahulu?
+30. Apa perbedaan exception dengan nonterminasi?
+31. Tentukan continuation yang tersisa di $7+(2\times3)$ ketika bagian perkalian selesai.
+32. Hitung k(11) untuk $k(v)=v-4$.
+33. Fungsi triple_cps meneruskan 3x ke k. Hitung triple_cps(4, k) dengan $k(v)=v+1$.
+34. Apakah CPS pada Python membuktikan Python dapat menangkap seluruh continuation?
+35. Apakah exception biasa dapat dilanjutkan otomatis dari titik yang gagal?
+36. Sebutkan label efek untuk membaca, memperbarui, dan alokasi.
+37. Fungsi membuat output tanpa mutation store. Apakah ia pasti murni?
+38. Mengapa fungsi pembaca mutable store dapat menghasilkan nilai berbeda pada argumen sama?
+39. Jika a selalu raise, bolehkah gabungan efek seq(a,b) masih memuat W dari b dalam perkiraan konservatif?
+40. Apakah tiadanya label W menjamin terminasi?
+
+#### Pembahasan latihan
+
+1. Environment menghubungkan nama dengan nilai; store menghubungkan lokasi dengan nilai isi.
+2. Referensi $\ell$.
+3. 17.
+4. Tidak. Setiap alokasi memilih lokasi baru.
+5. Identitas lokasi yang belum ada dalam domain store saat itu.
+6. a:11, b:7.
+7. Tidak, keduanya lokasi berbeda.
+8. Tidak. Salinan angka lama tetap 3.
+9. Rebinding mengubah pasangan nama dan nilai; mutasi mengubah isi lokasi.
+10. 2.
+11. 10, karena keduanya menunjuk sel yang sama.
+12. 6.
+13. Tidak; kesamaan isi tidak membuktikan kesamaan lokasi.
+14. Ada kemungkinan akses melalui nilai referensi lain yang mencapai lokasi tersebut.
+15. Misalnya mengembalikan salinan bilangan atau menyediakan operasi pembacaan.
+16. Hasil 9, store baru 10.
+17. $9-10=-1$.
+18. $10-9=1$.
+19. Ya, nilainya 11 pada keduanya.
+20. Output, input, atau perpindahan exceptional.
+21. Hasil 12 dan isi r 12.
+22. Nilai unit, isi r 9.
+23. Nilai masih unit, isi r menjadi 3.
+24. Tidak. Unit adalah satu nilai tersendiri.
+25. Urutan aktual a, b, c sama; setiap store hasil tindakan menjadi masukan tindakan berikutnya.
+26. Raise(q) dengan isi r tetap 2.
+27. Raise(q) dengan isi r 5.
+28. 5.
+29. Tidak, rollback memerlukan kontrak terpisah.
+30. Exception menghasilkan outcome exceptional yang dapat ditangani; nonterminasi tidak menghasilkan penyelesaian dalam model ini.
+31. $k(v)=7+v$.
+32. $11-4=7$.
+33. $3(4)+1=13$.
+34. Tidak. CPS eksplisit dapat ditulis memakai fungsi biasa tanpa primitive menangkap kontrol host.
+35. Tidak. Handler merupakan jalur pengganti, bukan otomatis resume.
+36. R, W, A berturut-turut.
+37. Tidak. Output adalah efek yang dapat diamati.
+38. Isi store yang dibaca dapat berubah di antara pemanggilan.
+39. Ya. Itu perkiraan atas, bukan pernyataan W pasti terjadi.
+40. Tidak; fungsi tak bermutasipun dapat tidak selesai.
+
+#### Evaluasi mandiri
+
+Setiap soal 4 poin, target 32 dari 40.
+
+1. Environment p dan q menunjuk sel 0; r menunjuk sel 1. Kedua sel awal berisi 5. Jalankan write(q,8), lalu read(p) dan read(r). Nyatakan store akhir dan alasan.
+2. Bedakan dua skenario: mengganti nama p menjadi referensi baru berisi 11, dan menulis 11 ke sel lama. Pada awalnya q alias p. Jelaskan nilai read(q).
+3. Fungsi step mengembalikan isi lama dan menambahnya 2. Dari penghitung 4 hitung step()-step() untuk kedua urutan evaluasi. Nyatakan store akhir.
+4. Buat argumen mengapa mengganti kedua panggilan dalam soal 3 dengan satu hasil bersama melanggar kontrak.
+5. Buktikan aturan seq(seq(a,b),c) setara dengan seq(a,seq(b,c)) bila semua tindakan selesai normal dan tidak ada mekanisme lain yang mengamati pengelompokan.
+6. Dari r=10, jalankan try seq(write(r,15),seq(raise("bad"),write(r,18))) catch read(r). Tentukan nilai, store, dan tindakan yang dilewati.
+7. Jika handler soal 6 justru raise("new"), apa outcome? Apakah penulisan sebelumnya dibatalkan?
+8. Pada ekspresi $(8+6)\times 2$, modelkan continuation bagi hasil penjumlahan. Jelaskan mengapa menyimpan continuation tidak otomatis menyimpan snapshot store.
+9. Buat kontrak efek konservatif untuk seq(write(r,6),read(r)), dan untuk seq(raise(q),read(r)). Bedakan efek yang mungkin dari pasti.
+10. Sebuah API memberi pemanggil referensi internal yang mutable. Jelaskan bagaimana alias melanggar harapan bahwa hanya metode API boleh mengubah objek, dan usulkan dua rancangan berbeda.
+
+#### Pembahasan evaluasi
+
+**1.** Mutasi q mengubah lokasi 0 menjadi 8. Karena p dan q alias, pembacaan p menghasilkan 8. Pembacaan r menghasilkan 5. Store akhir berisi 0:8 dan 1:5.
+
+**2.** Pada rebinding, p menunjuk sel baru; q masih membaca isi lama. Pada mutasi, p dan q tetap menunjuk sel lama yang telah berisi 11; q membaca 11.
+
+**3.** Kiri dahulu: hasil kiri 4, kanan 6, sel akhir 8. Selisih -2. Kanan dahulu: hasil kanan 4, kiri 6, sel akhir 8. Selisih 2.
+
+**4.** Satu panggilan menghasilkan 4 dan isi akhir 6. Menggunakan nilai 4 dua kali menghasilkan 0, sedangkan dua panggilan menghasilkan -2 dan isi akhir 8 menurut urutan kiri-ke-kanan. Jadi baik hasil maupun store salah.
+
+**5.** Definisikan store hasil a sebagai $\sigma_1$, hasil b dari $\sigma_1$ sebagai $\sigma_2$, dan hasil c dari $\sigma_2$ sebagai $(v_c,\sigma_3)$. Kedua pengelompokan menghasilkan urutan keadaan tersebut dan nilai akhir $v_c$. Tidak ada tindakan tambahan dalam definisi seq.
+
+**6.** Write pertama dijalankan, isi menjadi 15. Raise meneruskan store itu ke handler; write kedua dilewati. Handler membaca 15, hasil normal 15 dan isi akhir tetap 15.
+
+**7.** Outcome Raise("new") dengan isi r tetap 15. Handler tidak menangkap exception yang dilempar oleh dirinya sendiri pada aturan model; exception merambat keluar. Tidak ada rollback.
+
+**8.** $k(v)=2v$ dan $k(14)=28$. Continuation menentukan sisa aktivitas. Jika aktivitas itu membaca sel mutable, nilainya dapat berasal dari store saat pemanggilan kembali. Snapshot memerlukan mekanisme lain.
+
+**9.** Pertama: $\{W,R\}$, keduanya terjadi pada penyelesaian normal yang diberikan. Kedua: $\{E,R\}$ merupakan perkiraan konservatif berdasarkan gabungan label; pada evaluator yang didefinisikan, hanya E terjadi karena bagian kedua dilewati.
+
+**10.** Referensi yang keluar menjadi jalur kedua ke sel internal. Pemanggil dapat mengubahnya tanpa memanggil metode yang memeriksa invariant. API bisa mengembalikan salinan nilai, atau menawarkan operasi baca dan mutasi terkontrol tanpa menyerahkan referensi mutable. Keduanya memiliki konsekuensi penggunaan yang harus didokumentasikan.
+
+#### Jejak sumber dan batas
+
+- Shriram Krishnamurthi, [Programming Languages: Application and Interpretation, 3.2.5](https://www.plai.org/3/5/plai-v325.pdf), printed pp42–45 (evaluasi operand dan kondisi), 88–91 (state, private dan alias), 204–210 (pengendalian yang tersisa, CPS, continuation). Bagian yang disebut dibaca untuk konsep, bukan seluruh buku.
+- Robert Nystrom, [Crafting Interpreters, Ch8 Statements and State](https://www.craftinginterpreters.com/statements-and-state.html), §8.1 awal pembedaan statement/ekspresi dan efek; [Ch10 Functions](https://www.craftinginterpreters.com/functions.html), §10.1 awal aplikasi. Model sel eksplisit dalam bab ini berbeda dari implementasi Lox.
+- *Software Foundations, Programming Language Foundations*, [References](https://softwarefoundations.cis.upenn.edu/plf-current/References.html), bagian pembuka Definitions, Syntax, Types, dan Values. Sumber menyediakan model referensi mutable dengan store eksplisit; kontrak efek, aturan outcome exceptional dan contoh evaluator bab ini merupakan pengembangan pembelajaran orisinal.
+
+Naskah membatasi model pada store sel berhingga tanpa deallocation, evaluasi sekuensial, dan handler sederhana. Tidak mengklaim implementasi capture continuation umum, transaksi atomik, effect handler algebraik, atau bukti sistem tipe lengkap bagi bahasa effectful. Pengujian kode hanya memeriksa kasus yang dinyatakan.
+
+### Bab 5.1 A — Sistem tipe statis dan jaminan semantik
+
+Sebuah bahasa tidak hanya membutuhkan aturan yang menjelaskan bagaimana menghitung. Kita juga dapat mendefinisikan aturan untuk memeriksa apakah bagian-bagian program dapat digunakan bersama secara sah.
+
+Bab ini membangun aturan tipe sederhana dari nol. Setelah aturan jelas, barulah kita membuat type checker dan membahas apa yang dapat dibuktikannya.
+
+#### PLD05.01 — Tipe dan nilai
+
+*Tipe* berasal dari Yunani *typos*, cetakan atau bentuk. Di sini tipe adalah kategori formal yang memungkinkan kita meninjau operasi yang diperbolehkan terhadap ekspresi.
+
+Nilai 12 dan 24 berbeda, tetapi keduanya dapat mempunyai tipe Int. Nilai true mempunyai tipe Bool. Fungsi yang mengubah Bool menjadi Int mempunyai tipe sendiri, bukan Int, walaupun hasil pemanggilan fungsi itu dapat berupa bilangan.
+
+Kita pilih bahasa kecil dengan bilangan bulat matematika, Boolean, penjumlahan, kondisional, variabel, fungsi beranotasi, dan aplikasi fungsi.
+
+```text
+T ::= Int | Bool | Arrow(T,T)
+
+e ::= integer | true | false | variable
+    | add(e,e) | if(e,e,e) | lambda(variable,T,e)
+    | app(e,e)
+```
+
+Tipe Int di sini adalah bilangan bulat tanpa batas besar tetap. Kita tidak memodelkan overflow mesin. Tipe Bool hanya mempunyai dua nilai.
+
+Notasi panah untuk tipe fungsi:
+
+```math
+T\to U.
+```
+
+Ini berarti fungsi menerima argumen bertipe T dan menghasilkan nilai bertipe U apabila selesai dengan nilai.
+
+Kita tidak memasukkan mutasi atau exception bab sebelumnya ke kalkulus pembuktian ini. Pembatasan tersebut diperlukan agar aturan dapat ditinjau sampai tuntas.
+
+#### PLD05.02 — Typing judgment
+
+*Judgment* berarti penetapan berdasarkan aturan. Dalam matematika, simbol $\vdash$ dibaca sebagai "menurunkan" atau "membuktikan menurut aturan".
+
+```math
+\Gamma\vdash e:T.
+```
+
+Baca: dengan asumsi tipe nama yang tercatat di konteks $\Gamma$, ekspresi $e$ memiliki tipe $T$ menurut sistem ini.
+
+Kita menggunakan konteks kosong $\varnothing$ bila tidak ada asumsi nama bebas.
+
+```math
+\varnothing\vdash 31:\mathrm{Int}.
+```
+
+Ini bukan hasil eksekusi 31. Ini adalah pernyataan tentang kategori formal ekspresi.
+
+Sebaliknya:
+
+```math
+\varnothing\vdash 19+7:\mathrm{Int}.
+```
+
+Kita dapat mengetahui tipe Int tanpa menghitung bahwa hasilnya 26.
+
+##### Derivasi
+
+Sebuah derivasi menunjukkan mengapa judgment berlaku. Ia adalah pohon berhingga yang daunnya berupa aksioma yang sah. Aksioma adalah aturan tanpa premis.
+
+Tidak berhasil membangun derivasi belum tentu karena nilai salah saat runtime. Sistem tipe ini melakukan pembatasan yang lebih sederhana daripada mengeksekusi semua kemungkinan masukan.
+
+#### PLD05.03 — Aturan tipe dan derivasi
+
+Aturan literal:
+
+```math
+\frac{}{\Gamma\vdash n:\mathrm{Int}}
+\qquad(n\in\mathbb Z).
+```
+
+```math
+\frac{}{\Gamma\vdash b:\mathrm{Bool}}
+\qquad(b\in\{\mathrm{true},\mathrm{false}\}).
+```
+
+Aturan penjumlahan:
+
+```math
+\frac{\Gamma\vdash e_1:\mathrm{Int}\qquad
+      \Gamma\vdash e_2:\mathrm{Int}}
+     {\Gamma\vdash e_1+e_2:\mathrm{Int}}.
+```
+
+Untuk $3+(8+5)$, pertama turunkan tipe literal 8 dan 5. Aturan penjumlahan memberi tipe Int kepada $8+5$. Gabungkan dengan tipe literal 3. Hasilnya Int untuk seluruh ekspresi.
+
+Aturan kondisional:
+
+```math
+\frac{\Gamma\vdash c:\mathrm{Bool}\qquad
+      \Gamma\vdash a:T\qquad
+      \Gamma\vdash b:T}
+     {\Gamma\vdash\mathrm{if}(c,a,b):T}.
+```
+
+Dua cabang harus bertipe sama dalam bahasa ini. Ini keputusan desain, bukan hukum yang harus berlaku untuk semua bahasa. Bahasa lain dapat memiliki union type atau aturan konversi.
+
+Eksekusi kondisional hanya memilih satu cabang. Pemeriksaan tipe aturan ini memeriksa keduanya.
+
+Misalkan `if(true,18,false)`. Evaluator yang tidak memeriksa tipe statis dapat menghasilkan 18. Aturan kita menolak ekspresi itu, sebab satu cabang Int dan satu cabang Bool.
+
+Type checker tidak harus menjalankan semua kode untuk membuktikan tipe. Penolakan ini sesuai kontrak bahasa yang kita tetapkan.
+
+#### PLD05.04 — Konteks, variabel dan scope
+
+Konteks $\Gamma$ adalah fungsi parsial dari nama ke tipe. Ini berbeda dari environment runtime yang menghubungkan nama dengan nilai.
+
+Misal:
+
+```math
+\Gamma=\{a:\mathrm{Int},\ p:\mathrm{Bool}\}.
+```
+
+Aturan variabel:
+
+```math
+\frac{\Gamma(x)=T}{\Gamma\vdash x:T}.
+```
+
+Dengan konteks di atas, tipe $a+7$ adalah Int, dan p dapat digunakan sebagai kondisi. Nama z tidak ada dalam konteks, sehingga tidak mempunyai derivasi tipe variabel.
+
+##### Lingkup leksikal dan shadowing
+
+Tambahkan parameter q yang bertipe Int ketika memeriksa suatu fungsi. Kita menulis $\Gamma[q\mapsto\mathrm{Int}]$.
+
+Perpanjangan konteks ini berlaku pada tubuh fungsi, tidak mengubah konteks luar.
+
+Jika konteks awal telah berisi $q:\mathrm{Bool}$, binding parameter yang baru menyembunyikan binding lama selama pemeriksaan tubuh. Ketika keluar dari tubuh, asumsi Bool di konteks awal tetap ada.
+
+*Shadowing* berasal dari kata bayangan; pengikatan yang lebih dekat menutup pengikatan nama yang sama.
+
+Contoh berikut telah menggunakan sintaks lambda:
+
+```text
+lambda(q: Bool,
+    app(lambda(q: Int, add(q, 2)), 9))
+```
+
+Di tubuh lambda bagian dalam, q bertipe Int. Parameter q bagian luar bertipe Bool tidak menentukan tipe q yang muncul dalam penjumlahan.
+
+#### PLD05.05 — Type checking sebagai algoritma
+
+Sistem tipe adalah hubungan formal. Type checker adalah prosedur yang berusaha menghasilkan tipe yang diizinkan hubungan tersebut atau melaporkan kegagalan.
+
+Pada bahasa beranotasi kita, struktur AST dan aturan dapat menentukan prosedur rekursif sederhana.
+
+Untuk node penjumlahan:
+
+1. Jalankan checker pada anak kiri.
+2. Jalankan checker pada anak kanan.
+3. Jika keduanya Int, hasil checker adalah Int.
+4. Jika tidak, laporkan pelanggaran kontrak tipe.
+
+Mengembalikan sekadar true dari pemeriksaan anak tidak cukup. Anak kiri dan kanan masing-masing mungkin well-typed namun tidak dapat dijumlahkan, misalnya true dan false.
+
+Checker mengembalikan kategori tipe, bukan nilai hasil ekspresi. Dengan demikian tipe program dapat diperiksa tanpa mengetahui nilai parameter yang baru akan tersedia ketika pemanggilan berlangsung.
+
+##### Hubungan dengan aturan
+
+Untuk model ini, setiap node memiliki bentuk sintaks yang menentukan aturan terakhir. Premis aturan sesuai pemeriksaan rekursif.
+
+Dua sifat yang ingin kita buktikan tentang algoritma:
+
+- Jika checker berhasil dengan tipe T, aturan memberi derivasi $\Gamma\vdash e:T$.
+- Jika ada derivasi $\Gamma\vdash e:T$, checker berhasil dan menghasilkan T.
+
+Dengan induksi terhadap AST, sifat pertama mengikuti karena setiap keberhasilan pada node dibangun dari keberhasilan anak dan syarat aturan yang sesuai. Sifat kedua mengikuti dengan melihat aturan terakhir derivasi, lalu menerapkan hipotesis induksi pada premisnya. Untuk fungsi, anotasi parameter menyediakan jenis konteks yang diperpanjang.
+
+Ini merupakan soundness dan completeness algoritma terhadap hubungan tipe yang telah ditentukan. **Beda** dari soundness sistem tipe terhadap evaluasi, yang dibuktikan kemudian.
+
+#### PLD05.06 — Tipe fungsi, abstraksi dan aplikasi
+
+Aturan abstraksi:
+
+```math
+\frac{\Gamma[x\mapsto A]\vdash e:B}
+     {\Gamma\vdash(\lambda x:A.e):A\to B}.
+```
+
+Nama x bukan ekspresi yang harus dievaluasi oleh checker. Ia memperkenalkan binding. Anotasi A merupakan asumsi bagi tubuh e.
+
+Aturan aplikasi:
+
+```math
+\frac{\Gamma\vdash f:A\to B\qquad
+      \Gamma\vdash a:A}
+     {\Gamma\vdash f(a):B}.
+```
+
+Jadi, untuk fungsi $f=\lambda x:\mathrm{Int}.(x+3)$, tipe f adalah $\mathrm{Int}\to\mathrm{Int}$.
+
+Aplikasi $f(8)$ mempunyai tipe Int. Aplikasi $f(\mathrm{true})$ ditolak karena argumen bukan Int. Pada tahap ini tidak ada konversi otomatis.
+
+##### Fungsi bertingkat
+
+Tanda kurung penting. Tipe $A\to B\to C$ biasanya berasosiasi ke kanan, yaitu $A\to(B\to C)$.
+
+Sebuah fungsi yang menerima bilangan lalu mengembalikan fungsi Boolean-ke-bilangan dapat bertipe:
+
+```math
+\mathrm{Int}\to(\mathrm{Bool}\to\mathrm{Int}).
+```
+
+Berikut contoh:
+
+```math
+f=\lambda n:\mathrm{Int}.\lambda d:\mathrm{Bool}.
+\mathrm{if}(d,n,0).
+```
+
+Dalam konteks yang memuat n:Int dan d:Bool, kondisi benar bertipe Bool, kedua cabang Int. Tubuh terdalam bertipe Int.
+
+Abstraksi terhadap d menghasilkan Bool menuju Int. Abstraksi terhadap n menghasilkan Int menuju tipe fungsi tersebut.
+
+Aplikasi $f(9)$ bertipe $\mathrm{Bool}\to\mathrm{Int}$. Aplikasi $f(9)(\mathrm{true})$ bertipe Int dan menghasilkan 9 dalam evaluasi model.
+
+##### Checker dan evaluator
+
+Fixture berikut mengimplementasikan aturan tipe dan small-step call-by-value untuk ekspresi tertutup. Aplikasi mengevaluasi fungsi terlebih dahulu, lalu argumen sebelum substitusi. Lambda tidak dievaluasi bagian tubuhnya hingga aplikasi.
+
+Substitusi di sini hanya mengganti dengan ekspresi tertutup. Ini kondisi yang penting untuk menghindari variable capture tanpa algoritma penggantian nama yang lebih rumit.
+
+<!-- python-test: pld05-stlc-type-safety -->
+```python
+I, B = "Int", "Bool"
+
+def arrow(a, b):
+    return ("->", a, b)
+
+def tc(e, ctx):
+    tag, *a = e
+    if tag == "int":
+        if type(a[0]) is not int:
+            raise TypeError("not a modeled integer")
+        return I
+    if tag == "bool":
+        if type(a[0]) is not bool:
+            raise TypeError("not a modeled boolean")
+        return B
+    if tag == "var":
+        if a[0] not in ctx:
+            raise TypeError("unbound variable")
+        return ctx[a[0]]
+    if tag == "add":
+        if tc(a[0], ctx) != I or tc(a[1], ctx) != I:
+            raise TypeError("add expects integers")
+        return I
+    if tag == "if":
+        if tc(a[0], ctx) != B:
+            raise TypeError("if expects Bool")
+        t, u = tc(a[1], ctx), tc(a[2], ctx)
+        if t != u:
+            raise TypeError("branch mismatch")
+        return t
+    if tag == "lam":
+        x, t, body = a
+        return arrow(t, tc(body, {**ctx, x: t}))
+    if tag == "app":
+        f, arg = tc(a[0], ctx), tc(a[1], ctx)
+        if not isinstance(f, tuple) or f[0] != "->" or f[1] != arg:
+            raise TypeError("application mismatch")
+        return f[2]
+    raise TypeError("unknown syntax")
+
+def value(e):
+    return e[0] in ("int", "bool", "lam")
+
+def substitute(e, x, v):
+    tag, *a = e
+    if tag == "var":
+        return v if a[0] == x else e
+    if tag in ("int", "bool"):
+        return e
+    if tag == "lam":
+        y, t, body = a
+        return e if y == x else ("lam", y, t, substitute(body, x, v))
+    return (tag, *(substitute(child, x, v) for child in a))
+
+def step(e):
+    tag, *a = e
+    if tag == "add":
+        l, r = a
+        if not value(l):
+            return ("add", step(l), r)
+        if not value(r):
+            return ("add", l, step(r))
+        assert l[0] == r[0] == "int"
+        return ("int", l[1] + r[1])
+    if tag == "if":
+        c, t, f = a
+        if not value(c):
+            return ("if", step(c), t, f)
+        assert c[0] == "bool"
+        return t if c[1] else f
+    if tag == "app":
+        f, arg = a
+        if not value(f):
+            return ("app", step(f), arg)
+        if not value(arg):
+            return ("app", f, step(arg))
+        assert f[0] == "lam"
+        return substitute(f[3], f[1], arg)
+    raise AssertionError("no step")
+
+fun = ("lam", "n", I, ("lam", "d", B,
+       ("if", ("var", "d"), ("var", "n"), ("int", 0))))
+assert tc(fun, {}) == arrow(I, arrow(B, I))
+for flag, expected in [(True, 9), (False, 0)]:
+    e = ("app", ("app", fun, ("int", 9)), ("bool", flag))
+    t = tc(e, {})
+    for _ in range(20):
+        assert tc(e, {}) == t
+        if value(e):
+            break
+        e = step(e)
+    assert e == ("int", expected)
+
+shadow = ("app", ("lam", "x", B,
+          ("app", ("lam", "x", I, ("add", ("var", "x"), ("int", 2))),
+           ("int", 9))), ("bool", True))
+assert tc(shadow, {}) == I
+while not value(shadow):
+    shadow = step(shadow)
+    assert tc(shadow, {}) == I
+assert shadow == ("int", 11)
+
+bad = [("add", ("int", 1), ("bool", False)),
+       ("if", ("bool", True), ("int", 2), ("bool", False)),
+       ("app", fun, ("bool", True)),
+       ("var", "missing")]
+for e in bad:
+    try:
+        tc(e, {})
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("invalid program accepted")
+```
+
+Python bool memiliki hubungan implementasi dengan int yang berbeda dari semantik bahasa kita. Karena itu fixture memeriksa tipe literal dengan tepat, bukan mengandalkan semua koersi Python.
+
+Fixture hanya menguji AST khusus dan tidak menjadi pemeriksa parser, anotasi tipe sewenang-wenang, atau pembukti Rocq.
+
+#### PLD05.07 — Type soundness: progress dan preservation
+
+*Soundness* berarti kekokohan jaminan terhadap aturan yang dijanjikan. Untuk model ini, kita membuktikan bahwa ekspresi tertutup well-typed tidak dapat mencapai keadaan stuck.
+
+Stuck berarti bukan nilai dan tidak tersedia langkah evaluasi. Istilah ini berbeda dari program yang masih terus mengambil langkah untuk selamanya.
+
+Kita pakai $e\longrightarrow e'$ untuk satu langkah. Nilai adalah literal Int, literal Bool, dan lambda. Aturan langkah sesuai fixture: operasi aritmetika dan kondisional bekerja pada bentuk nilai yang sesuai; aplikasi menggunakan substitusi argumen bernilai, dengan urutan kiri-ke-kanan; tidak ada langkah dalam lambda.
+
+##### Bentuk kanonik
+
+Jika nilai tertutup mempunyai tipe Int, bentuknya literal bilangan. Jika ia bertipe Bool, bentuknya literal true atau false. Jika bertipe $A\to B$, bentuknya lambda.
+
+Alasannya sederhana: dari seluruh aksioma dan aturan yang menghasilkan nilai, hanya literal dan lambda dapat menjadi bentuk nilai, dan masing-masing memperoleh tipe sesuai konstruksinya.
+
+##### Progress
+
+Teorema: jika $\varnothing\vdash e:T$, maka e adalah nilai, atau ada $e'$ dengan $e\longrightarrow e'$.
+
+Bukti menggunakan induksi pada derivasi tipe.
+
+- Literal dan lambda sudah merupakan nilai.
+- Variabel bebas tidak dapat bertipe dalam konteks kosong.
+- Penjumlahan: jika anak kiri dapat melangkah, lanjutkan di kiri. Jika kiri sudah nilai, lakukan hal serupa di kanan. Jika keduanya nilai, bentuk kanonik Int menjamin penjumlahan tersedia.
+- Kondisional: kondisi melangkah atau menjadi nilai Bool. Pada kasus kedua, aturan pemilihan cabang tersedia.
+- Aplikasi: fungsi melangkah terlebih dahulu; jika sudah nilai, argumen melangkah. Jika keduanya nilai, bentuk kanonik tipe panah menjamin fungsi berbentuk lambda. Substitusi merupakan langkah berikut.
+
+Semua bentuk ekspresi tercakup.
+
+##### Substitusi yang menjaga tipe
+
+Sebelum preservation, kita membutuhkan lemma:
+
+```math
+\Gamma[x\mapsto A]\vdash e:B,\quad
+\varnothing\vdash v:A
+\quad\Longrightarrow\quad
+\Gamma\vdash e[x:=v]:B.
+```
+
+Syarat v tertutup penting: penggantian tidak memperkenalkan variabel bebas yang tanpa sengaja terikat oleh lambda di dalam e.
+
+Bukti ringkas: jika ekspresi tertutup bertipe dalam konteks kosong, ia bertipe sama dalam konteks lain. Ini mengikuti induksi aturan tipe, karena asumsi nama bebas yang dibutuhkan tidak berubah. Pada kasus lambda, konteks untuk tubuh diperpanjang dengan tipe parameter yang sama.
+
+Sekarang induksi pada bentuk e. Literal tidak berubah. Untuk variabel x, ekspresi pengganti v bertipe A di konteks $\Gamma$ sesuai sifat sebelumnya. Untuk nama lain, lookup tetap sama.
+
+Pada lambda dengan parameter x sendiri, substitusi berhenti di binder itu; binding parameter menutupi binding yang akan diganti. Jika parameter y berbeda, lanjutkan substitusi ke tubuh: pembaruan konteks untuk x dan y dapat dipertukarkan karena namanya berbeda. v tertutup sehingga tidak terjadi capture.
+
+Pada penjumlahan, if, dan aplikasi, terapkan hipotesis induksi kepada anak-anak, kemudian gunakan lagi aturan semula. Tipe keseluruhan tidak berubah.
+
+##### Preservation
+
+Teorema:
+
+```math
+\varnothing\vdash e:T,\quad e\longrightarrow e'
+\quad\Longrightarrow\quad
+\varnothing\vdash e':T.
+```
+
+Bukti: induksi pada derivasi dan tinjau aturan langkah. Jika penjumlahan melangkah pada salah satu operand, hipotesis induksi mempertahankan tipe Int; jika menjumlahkan literal, hasil literal Int. Jika kondisi melangkah, Bool tetap Bool; jika memilih cabang, cabang tersebut telah bertipe T.
+
+Pada aplikasi, langkah fungsi atau argumen mempertahankan tipe masing-masing sehingga aturan aplikasi tetap berlaku. Pada pengurangan beta, lambda bertipe $A\to B$ berarti tubuhnya bertipe B di bawah asumsi parameter A, dan argumen merupakan nilai tertutup bertipe A. Lemma substitusi menjamin hasil substitusi bertipe B. Tidak ada kasus langkah bagi nilai atau variabel tertutup.
+
+##### Kesimpulan
+
+Untuk sejumlah berhingga langkah, preservation mempertahankan tipe semula melalui induksi pada panjang rangkaian langkah. Di setiap tahap, progress memastikan nilai atau langkah berikutnya. Jadi tidak tercapai stuck.
+
+Teorema ini bukan bukti bahwa semua bahasa bertipe statis aman terhadap seluruh kegagalan. Ia berlaku bagi kalkulus yang tepat dan definisi stuck yang tepat.
+
+Progress dan preservation saja tidak membuktikan terminasi. STLC murni mempunyai teorema normalisasi kuat tersendiri; kita tidak membuktikannya di sini. Menambahkan rekursi umum dapat mengizinkan nonterminasi tanpa melanggar jaminan no-stuck.
+
+Bahkan preservation tidak menjamin kebalikannya: ekspresi `if(true,4,false)` dapat melangkah menjadi 4 walau ditolak checker. Derivasi dari hasil akhir tidak selalu membenarkan program asal.
+
+#### PLD05.08 — Batas tipe dinamis dan statis
+
+Pemeriksaan statis berlangsung berdasarkan representasi program sebelum eksekusi yang diperiksa. Pemeriksaan dinamis bergantung pada nilai yang hadir saat eksekusi.
+
+Pada evaluator dinamis dengan kontrak ketat, operasi add dapat melihat kedua nilai dan menolak jika salah satunya Bool. Checker statis dalam model kita menolak add dengan operand Bool sebelum evaluator dipanggil.
+
+Bahasa dinamis bukan bahasa tanpa tipe. Nilai dapat mempunyai kategori dan implementasi memeriksa kategori saat operasi dijalankan. Bahasa statis juga tidak selalu menghapus semua pemeriksaan runtime.
+
+Misalnya bahasa yang mempunyai tipe bilangan dan pembagian mungkin masih harus memeriksa pembagi nol. Tipe Int tidak berarti Int bukan nol. Agar jaminan lebih kuat, diperlukan aturan tambahan, tipe yang lebih rinci, atau pemeriksaan runtime terdefinisi.
+
+Sistem tipe yang konservatif mungkin menolak program yang akan berhasil pada masukan tertentu. Hal ini dapat merupakan konsekuensi desain, bukan bug.
+
+##### Perluasan ke state
+
+Bab sebelumnya mempunyai alokasi dan mutasi. Untuk memperluas bukti ke store tersebut, kita perlu menyatakan tipe lokasi: misalnya $\Sigma(\ell)=T$.
+
+Tipe referensi terhadap lokasi itu adalah $\mathrm{Ref}(T)$. Store yang sesuai $\Sigma$ harus tetap memuat nilai bertipe T pada $\ell$.
+
+Alokasi memperluas typing store dengan lokasi baru. Mutasi harus mempertahankan tipe isi. Jika lokasi Int ditulis Bool, referensi alias yang mengharapkan Int tidak lagi aman.
+
+Maka preservation pada bahasa mutable umumnya melibatkan term dan store yang sesuai, serta kemungkinan perluasan typing store untuk alokasi.
+
+Kita belum membuktikan sistem extended itu di sini. Bukti STLC murni tidak otomatis berlaku pada pengecualian, operasi referensi, konversi, I/O, FFI, atau konkurensi.
+
+
+#### Latihan bertahap
+
+Gunakan kalkulus beranotasi dan aturan tipe bab ini.
+
+1. Apa perbedaan nilai 5 dan tipe Int?
+2. Apa tipe true?
+3. Apakah fungsi berjenis Int hanya karena hasil aplikasinya Int?
+4. Sebutkan dua tipe dasar.
+5. Apa perbedaan tipe Int dan model integer mesin 8-bit?
+6. Baca $\Gamma\vdash x:\mathrm{Int}$ dengan kata-kata.
+7. Apa makna konteks kosong?
+8. Apakah judgment $3+4:\mathrm{Int}$ menghitung nilai 7?
+9. Apa yang harus terbukti pada daun derivasi?
+10. Apakah aturan tipe merupakan aturan substitusi saat evaluasi?
+11. Tentukan tipe $5+6$.
+12. Tentukan tipe $4+(7+8)$.
+13. Apakah true + 1 bertipe menurut model?
+14. Tentukan tipe if(false,7,9).
+15. Tentukan tipe if(true,false,true).
+16. Apakah if(true,7,false) diterima?
+17. Apakah checker perlu mengetahui cabang yang benar-benar dijalankan untuk soal 16?
+18. Jika $\Gamma=\{a:\mathrm{Int}\}$, berapa tipe a+2?
+19. Apakah b dapat ditentukan tipenya dari konteks soal 18?
+20. Jika b ditambahkan sebagai Bool pada konteks, apa tipe b?
+21. Jika konteks luar a:Bool dan parameter dalam a:Int, apa tipe a di dalam?
+22. Sesudah keluar dari parameter soal 21, apa tipe a di konteks luar?
+23. Mengapa checker seharusnya menghasilkan tipe, bukan hanya ya/tidak untuk setiap anak?
+24. Untuk tipe fungsi $\mathrm{Int}\to\mathrm{Bool}$, tipe hasil apabila dipanggil dengan 4?
+25. Apakah fungsi soal 24 dapat dipanggil dengan false?
+26. Tentukan tipe $\lambda x:\mathrm{Int}.(x+2)$.
+27. Tentukan tipe $\lambda x:\mathrm{Bool}.x$.
+28. Tentukan tipe $\lambda x:\mathrm{Int}.\lambda y:\mathrm{Bool}.x$.
+29. Berapa tipe hasil aplikasi fungsi soal 28 pada 6?
+30. Berapa nilai dan tipe hasil apabila fungsi hasil soal 29 diaplikasi pada true?
+31. Apa bentuk kanonik nilai Bool?
+32. Apa bentuk kanonik nilai dengan tipe panah?
+33. Apa pernyataan progress?
+34. Apa pernyataan preservation?
+35. Apakah progress sendiri memberi tipe hasil setelah satu langkah?
+36. Mengapa substitusi pada fungsi memerlukan perhatian terhadap binder?
+37. Apakah dua teorema no-stuck membuktikan bahwa setiap program berhenti?
+38. Mengapa pembagian dengan pembagi nol dapat masih memerlukan pemeriksaan runtime dalam bahasa bertipe statis?
+39. Apakah bahasa dinamis tidak mempunyai tipe sama sekali?
+40. Dalam perluasan state, mengapa store typing perlu dipertahankan sesudah write?
+
+#### Pembahasan latihan
+
+1. 5 adalah nilai tertentu; Int merupakan kategori tipe yang memuatnya.
+2. Bool.
+3. Tidak. Fungsinya mempunyai tipe panah dengan Int sebagai hasil.
+4. Int dan Bool.
+5. Int model tidak dibatasi lebar bit; model 8-bit mempunyai representasi dan batas yang harus diperhitungkan.
+6. Di bawah asumsi tipe dalam $\Gamma$, x memiliki tipe Int.
+7. Tidak ada binding untuk nama bebas yang diasumsikan.
+8. Tidak. Ia menentukan tipe tanpa menjalankan operasi.
+9. Aksioma yang diizinkan oleh sistem.
+10. Tidak. Aturan tipe memeriksa klasifikasi; substitusi merupakan mekanisme lain.
+11. Int.
+12. Int.
+13. Tidak, true bukan Int.
+14. Int.
+15. Bool.
+16. Tidak, tipe cabangnya berbeda.
+17. Tidak. Aturan kita memeriksa kedua cabang.
+18. Int.
+19. Tidak, b tidak terikat.
+20. Bool.
+21. Int.
+22. Bool.
+23. Penjumlahan menuntut kategori tertentu. Dua anak yang masing-masing well-typed dapat memiliki kategori yang tidak sesuai.
+24. Bool.
+25. Tidak, parameter menghendaki Int.
+26. $\mathrm{Int}\to\mathrm{Int}$.
+27. $\mathrm{Bool}\to\mathrm{Bool}$.
+28. $\mathrm{Int}\to(\mathrm{Bool}\to\mathrm{Int})$.
+29. $\mathrm{Bool}\to\mathrm{Int}$.
+30. Nilai 6 dengan tipe Int.
+31. Literal true atau false.
+32. Lambda.
+33. Ekspresi tertutup well-typed adalah nilai atau dapat mengambil satu langkah.
+34. Satu langkah dari ekspresi tertutup well-typed menjaga tipe semula.
+35. Tidak. Progress memberi keberadaan langkah, preservation yang menjaga tipe.
+36. Nama yang terikat pada lambda tidak boleh diganti seolah-olah nama bebas. Penggantian dengan term terbuka juga dapat menyebabkan capture.
+37. Tidak; no-stuck tidak sama dengan terminasi.
+38. Tipe Int tidak menyingkirkan nol.
+39. Tidak. Bahasa dinamis dapat mempunyai tipe nilai yang diperiksa ketika operasi berlangsung.
+40. Alias yang mengharapkan isi bertipe tertentu harus tetap memperoleh nilai dengan tipe yang dijanjikan.
+
+#### Evaluasi mandiri
+
+Setiap soal bernilai 4. Target 32/40 dengan perhatian khusus pada bukti.
+
+1. Dalam konteks $\Gamma=\{m:\mathrm{Int},c:\mathrm{Bool}\}$, turunkan tipe if(c, m+5, 3). Tuliskan semua premis.
+2. Apakah if(c,m,false) pada konteks soal 1 diterima? Jika c kebetulan true, mengapa keputusan checker tidak berubah?
+3. Berikan tipe dan alasan untuk $\lambda m:\mathrm{Int}.\lambda c:\mathrm{Bool}.\mathrm{if}(c,m,10)$.
+4. Aplikasikan fungsi soal 3 terhadap argumen 6 dan kemudian false. Berikan dua tipe setelah masing-masing aplikasi dan nilai akhir.
+5. Dengan konteks luar x:Bool, periksa $\lambda x:\mathrm{Int}.(x+4)$. Apa tipe fungsi, tipe x dalam tubuh, dan tipe x setelah keluar?
+6. Checker hanya menerima bit valid/tidak-valid dari anak dan mengizinkan add apabila keduanya valid. Berikan dua masukan pembeda dan usulkan perbaikan.
+7. Untuk ekspresi $(\lambda x:\mathrm{Int}.x+4)(3+6)$, tulis seluruh langkah evaluasi kecil hingga nilai dan jelaskan tipe setiap tahap.
+8. Pada langkah beta, mengapa lemma substitusi berperan dalam preservation? Terangkan kasus apabila tubuh mengandung lambda lain yang mengikat nama parameter lama.
+9. Jelaskan kesalahan klaim: "Program yang well-typed pasti berhenti, memiliki hasil sesuai seluruh kebutuhan bisnis, dan tidak pernah membagi nol." Pisahkan jaminan yang diberikan dari yang tidak diberikan.
+10. Suatu sel memiliki store typing Int. Dua referensi menunjuk sel itu, lalu sebuah write menyimpan false. Jelaskan bagaimana hal ini melanggar kontrak, dan nyatakan perubahan tambahan yang diperlukan ketika memperluas bukti ke store.
+
+#### Pembahasan evaluasi
+
+**1.** Konteks memberi c:Bool dan m:Int. Literal 5 dan 3 bertipe Int. Aturan add memberi $m+5:\mathrm{Int}$. Ketiga premis aturan if terpenuhi:
+
+```math
+\frac{\Gamma\vdash c:\mathrm{Bool}\quad
+\Gamma\vdash m+5:\mathrm{Int}\quad
+\Gamma\vdash3:\mathrm{Int}}
+{\Gamma\vdash\mathrm{if}(c,m+5,3):\mathrm{Int}}.
+```
+
+**2.** Tidak. Premis kondisional memerlukan kedua cabang memiliki T yang sama, sedangkan m Int dan false Bool. Tidak ada satu T yang memenuhi keduanya dalam sistem ini. Checker tidak menjalankan kondisional untuk memilih cabang berdasarkan masukan runtime.
+
+**3.** Tubuh if mendapat Int sebab c:Bool, m:Int dan 10:Int. Lambda dalam bertipe $\mathrm{Bool}\to\mathrm{Int}$, sehingga lambda luar bertipe $\mathrm{Int}\to(\mathrm{Bool}\to\mathrm{Int})$.
+
+**4.** Setelah argumen 6, tipe fungsi yang tersisa Bool menuju Int. Setelah false, tipe Int. Cabang false memilih 10; hasil akhir 10.
+
+**5.** Binding parameter menyembunyikan x luar. Dalam tubuh, x:Int, sehingga add bertipe Int. Fungsi bertipe $\mathrm{Int}\to\mathrm{Int}$. Konteks luar tetap x:Bool.
+
+**6.** Contoh 2+3 dan true+false. Kedua literal di masing-masing ekspresi valid sebagai ekspresi mandiri, tetapi operasi kedua tidak sah. Checker anak perlu mengembalikan tipe yang tepat. Node add mengizinkan hanya dua kategori Int.
+
+**7.** Fungsi sudah nilai. Argumen menjadi 9, kemudian substitusi:
+
+```math
+(\lambda x:\mathrm{Int}.x+4)(3+6)
+\longrightarrow(\lambda x:\mathrm{Int}.x+4)(9)
+\longrightarrow9+4
+\longrightarrow13.
+```
+
+Seluruh ekspresi bertipe Int pada keempat tahap. Langkah pertama mempertahankan tipe argumen; langkah kedua menggunakan substitusi nilai Int bagi x:Int; langkah terakhir menghasilkan literal Int.
+
+**8.** Sebelum aplikasi, tubuh diperiksa dengan asumsi parameter A. Sesudah beta, parameter itu diganti dengan nilai tertutup bertipe A. Lemma menjamin tipe tubuh semula tetap. Jika suatu lambda di dalam tubuh mengikat nama parameter yang sama, substitusi berhenti pada binder tersebut karena kemunculan di dalamnya milik binding yang lebih dekat.
+
+**9.** Progress dan preservation membatasi stuck untuk kalkulus yang didefinisikan. Tidak sendirian membuktikan terminasi, dan tidak menyatakan kebutuhan bisnis. Pembagian bahkan belum masuk kalkulus kita. Bila ditambahkan, aturan baru harus menangani pembagi nol, misalnya melalui outcome exceptional eksplisit atau batas tipe yang lebih kuat.
+
+**10.** Store kini memuat Bool di lokasi yang berjanji menyimpan Int. Referensi kedua masih mempunyai harapan Int, sehingga pembacaan dapat merusak kontrak. Definisikan typing store, hubungan store konkret dengan typing store, aturan read/write sesuai tipe, dan perluasan typing store pada alokasi. Bukti preservation harus mempertahankan hubungan baru tersebut, tidak hanya tipe term.
+
+#### Jejak sumber dan batas
+
+- Shriram Krishnamurthi, [PLAI 3.2.5](https://www.plai.org/3/5/plai-v325.pdf), pp110–112 (checker menghasilkan tipe, bukan Boolean semata), 118–122 (derivasi dan kondisional), 123–126 (fungsi, konteks, aplikasi), 139–143 (pemeriksaan dinamis dan soundness). Bagian yang disebut merupakan bagian yang dibaca. Uraian soundness di p142 menyatakan kesesuaian hasil apabila evaluasi selesai; bab ini menambahkan rumusan progress untuk mencegah stuck, bukan mengasumsikan kesesuaian hasil saja cukup.
+- *Software Foundations, Programming Language Foundations*, [The Simply Typed Lambda-Calculus](https://softwarefoundations.cis.upenn.edu/plf-current/Stlc.html), bagian Overview dan Typing, terutama Contexts dan Typing Relation; [Properties of STLC](https://softwarefoundations.cis.upenn.edu/plf-current/StlcProp.html), Canonical Forms, Progress, Preservation (Weakening, Substitution, Main Theorem), Type Soundness dan Context Invariance. Pembuktian bab ini disajikan ulang sebagai argumen orisinal dalam kalkulus dengan Int dan add, bukan menyalin kode Rocq sumber.
+- [Typing Mutable References](https://softwarefoundations.cis.upenn.edu/plf-current/References.html), pembuka dan Syntax/Typing Preview, menjadi konteks perluasan store. Bukti lengkap store typing bukan bagian yang diklaim selesai di sini.
+- Robert Nystrom, [Crafting Interpreters, Functions](https://www.craftinginterpreters.com/functions.html), awal §10.1, dipakai sebagai konteks aplikasi pada bahasa nyata. Model kita sengaja berbeda dari Lox yang memiliki tipe dinamis.
+
+Semua contoh, fixture, soal dan solusi ditulis orisinal. Bukti berlaku untuk grammar, tipe dan small-step tertutup yang ditentukan di bab ini. Tidak ada klaim bahwa seluruh buku referensi telah diaudit, bahwa fixture Python merupakan pembuktian formal, atau bahwa bukti STLC sudah mencakup seluruh jenis bahasa nyata.
+
+### Bab 6.1 A — Inferensi tipe dan unifikasi
+
+Kita sudah memiliki aturan yang menentukan apakah suatu ekspresi bertipe. Kini kita membalik pertanyaan: jika anotasinya tidak ditulis, bagaimana menemukan tipe yang memenuhi aturan itu?
+
+Kita bekerja pada bahasa kecil dengan fungsi satu argumen, bilangan bulat, Boolean, pasangan, dan binding leksikal. Tipe berhingga, tidak ada subtyping atau overloading dalam bagian inferensi ini. Efek mutasi akan diperkenalkan kemudian untuk melihat mengapa pembatasan diperlukan.
+
+#### PLD06.01 — Variabel tipe
+
+Variabel tipe adalah simbol yang menyatakan suatu tipe, bukan nilai program. Kata *variable* berasal dari Latin *variabilis*, berarti dapat berubah; di sini yang dapat dipilih ialah tipe dalam model.
+
+Tulis $\alpha$ untuk tipe yang belum diketahui. Jika lingkungan menyatakan $x:\alpha$, semua penggunaan binding monomorfik yang sama harus konsisten dengan tipe tersebut. Nama $x$ sendiri bukan tipe, dan nilai aktualnya bukan variabel tipe.
+
+Misalnya, dalam fungsi anonim berikut, parameter belum diberi anotasi.
+
+```text
+fun item -> (item, item)
+```
+
+Kita buat $\alpha$ untuk parameter. Kedua posisi pasangan mengambil binding yang sama. Maka tipe fungsi:
+
+```math
+\alpha\to(\alpha\times\alpha)
+```
+
+Tanda kali menandakan tipe pasangan, bukan perkalian numerik. Tidak perlu menyimpulkan bahwa $\alpha$ adalah bilangan.
+
+Nama yang sama bisa mengacu pada binding berbeda akibat shadowing. Untuk `fun x -> (fun x -> x)`, gunakan dua variabel tipe berbeda, misalnya $\alpha,\beta$. Tipe luarnya $\alpha\to(\beta\to\beta)$, bukan $\alpha\to\alpha$.
+
+**Dasar pengetahuan.** Ini adalah objek sintaks dalam sistem tipe. Algoritme dapat mengganti simbol tipe dengan tipe lain; perubahan itu bukan perubahan nilai program ketika dieksekusi. Sumber: Krishnamurthi, PLAI v3.2.5 (2025), hlm. 146–149, khususnya Unique Variable Names; Cornell CS3110 Fall 2016, Type Inference.
+
+#### PLD06.02 — Kendala tipe
+
+Kendala (*constraint*, dari Latin *constringere*, mengikat bersama) adalah persyaratan yang harus dipenuhi oleh solusi. Kita tidak menebak semua tipe sekaligus. Kita mengumpulkan persamaan dari aturan lokal.
+
+Untuk aplikasi `f x`, bila tipe sementara fungsi $\tau_f$, argumen $\tau_x$, dan hasil $\rho$, aturannya menghasilkan:
+
+```math
+\tau_f=\tau_x\to\rho
+```
+
+Untuk `if c then t else e` dalam bahasa ini, kondisinya Bool dan kedua cabangnya memiliki tipe yang sama. Tipe hasil sama dengan tipe cabang.
+
+Ambil contoh orisinal `fun g -> fun p -> if p then g 4 else 9`. Beri parameter $g:\alpha$ dan $p:\beta$. Tetapkan $\gamma$ sebagai hasil `g 4`.
+
+1. Kondisi memberi $\beta=\mathrm{Bool}$.
+2. Aplikasi memberi $\alpha=\mathrm{Int}\to\gamma$.
+3. Cabang kedua bertipe Int, sehingga $\gamma=\mathrm{Int}$.
+4. Hasil fungsi dalam bertipe $\mathrm{Bool}\to\mathrm{Int}$.
+
+```math
+(\mathrm{Int}\to\mathrm{Int})\to(\mathrm{Bool}\to\mathrm{Int})
+```
+
+Jika ekspresinya `fun p -> if p then p + 2 else 0`, kondisi mengharuskan Bool dan operasi tambah mengharuskan Int. Tidak terdapat tipe parameter yang memenuhi keduanya dalam model kita.
+
+**Diagnosis.** Simpan lokasi sumber bersama setiap kendala. Ketika dua penggunaan bertentangan, tampilkan keduanya. Tanpa anotasi, inferensi tidak tahu penggunaan mana yang sesungguhnya dimaksudkan programmer.
+
+Sumber: PLAI hlm. 147–150; Cornell CS3110 Fall 2016, Type Inference, bagian pembentukan kendala.
+
+#### PLD06.03 — Unifikasi dan occurs check
+
+*Unification* berarti penyatuan; algoritme ini mencari substitusi agar dua ekspresi tipe menjadi identik. Substitusi adalah pemetaan variabel tipe ke tipe. Misalnya $S=\{\alpha\mapsto\mathrm{Bool}\}$.
+
+Terapkan substitusi ke seluruh struktur, termasuk tipe di dalam panah. Untuk persamaan:
+
+```math
+\alpha\to\mathrm{Int}
+=
+\mathrm{Bool}\to\beta
+```
+
+Pisahkan kedua sisi berdasarkan konstruktor fungsi. Maka $\alpha=\mathrm{Bool}$ dan $\beta=\mathrm{Int}$.
+
+Aturan kerja:
+
+1. Hapus persamaan identik.
+2. Jika salah satu sisi variabel, coba ikat ke sisi lainnya.
+3. Jika kedua sisi memiliki konstruktor dan aritas yang sama, uraikan komponennya.
+4. Jika konstruktor berbeda, tidak ada solusi.
+5. Sebelum mengikat variabel, lakukan *occurs check*: pastikan variabel tidak muncul di dalam tipe penggantinya, setelah substitusi terdahulu diterapkan.
+
+Contoh penolakan:
+
+```math
+\alpha=\alpha\to\mathrm{Int}
+```
+
+Andaikan kedua sisi pohon tipe berhingga sama. Sisi kanan memiliki setidaknya satu simpul panah tambahan dibanding sisi kiri. Ukuran keduanya tidak mungkin sama. Jadi tidak ada pohon tipe berhingga yang memuaskan persamaan tersebut.
+
+Ini bukan larangan universal terhadap tipe rekursif yang didefinisikan secara eksplisit. Model kita memang tidak memasukkannya.
+
+##### Substitusi majemuk
+
+Jika kendala menyatakan $\alpha=\beta$ dan $\beta=\mathrm{Int}$, terapkan ikatan kedua juga saat mencari tipe $\alpha$. Jawaban keduanya Int. Mengganti hanya satu langkah dapat meninggalkan simbol yang seharusnya sudah diketahui.
+
+*Most general unifier* (MGU) adalah penyatu paling umum: setiap penyatu lain dapat diperoleh dengan komposisi MGU dan substitusi tambahan. Contoh $\alpha=\beta$ tidak mengharuskan salah satu menjadi Int. Mengikat keduanya ke Int memenuhi kendala, tetapi lebih spesifik daripada menyamakan kedua variabel.
+
+**Dasar pengetahuan.** Kebenaran algoritme diperoleh dengan menunjukkan bahwa tiap transformasi menjaga himpunan solusi (dengan ikatan tercatat). Terminasi dapat ditunjukkan menggunakan ukuran leksikografis: jumlah variabel belum tereliminasi, lalu ukuran struktur kendala. Eliminasi mengurangi variabel; dekomposisi mengurangi struktur jika jumlah variabel tidak berkurang. Uji program bukan pengganti argumen tersebut.
+
+Sumber: Cornell CS3110 Fall 2016, Type Inference, Solving constraints: Algorithm; Cornell CS4120 Spring 2022, Type Inference, bagian unification.
+
+#### PLD06.04 — Algoritme inferensi
+
+*Inference* berasal dari Latin *inferre*, membawa kesimpulan dari premis. Tipe tidak diambil dari nama fungsi atau hasil contoh eksekusi. Ia diturunkan dari aturan bahasa.
+
+Pada fragmen monomorfik, prosedurnya:
+
+1. Baca AST dan buat simbol baru pada parameter yang belum beranotasi.
+2. Cari tipe binding dari lingkungan.
+3. Kumpulkan kendala menurut aturan konsep sebelumnya.
+4. Selesaikan dengan unifikasi.
+5. Terapkan substitusi akhir pada tipe hasil.
+
+Contoh `fun h -> fun z -> h (h z)`.
+
+- Parameter $h:\alpha$, $z:\beta$.
+- Aplikasi dalam menghasilkan $\gamma$, sehingga $\alpha=\beta\to\gamma$.
+- Aplikasi luar menghasilkan $\delta$, sehingga $\alpha=\gamma\to\delta$.
+- Menyamakan kedua panah memberi $\beta=\gamma=\delta$.
+- Maka hasil paling umum adalah $(\beta\to\beta)\to(\beta\to\beta)$.
+
+Bila kita memilih $\beta=\mathrm{Int}$, kita memperoleh satu instans valid, tetapi bukan satu-satunya.
+
+##### Praktikum: inferensi monomorfik
+
+Kode Python berikut adalah model orisinal. Tipe variabel berupa string yang dimulai dengan tanda tanya. Tipe fungsi berupa tuple dengan label "arrow". AST menggunakan tuple juga, tetapi kedua jenis struktur diproses oleh fungsi berbeda.
+
+Algoritme menangani literal, variabel, lambda, aplikasi, pasangan dan kondisi. Ia belum menangani let-polymorphism, anotasi, overload, atau tipe rekursif. Setiap objek Infer baru menyimpan substitusi dan nomor variabel untuk satu pemeriksaan.
+
+<!-- python-test: pld06-unify-infer -->
+```python
+class Infer:
+    def __init__(self):
+        self.n = 0
+        self.s = {}
+
+    def fresh(self):
+        self.n += 1
+        return "?" + str(self.n)
+
+    @staticmethod
+    def var(t):
+        return isinstance(t, str) and t.startswith("?")
+
+    def norm(self, t):
+        if self.var(t) and t in self.s:
+            return self.norm(self.s[t])
+        if isinstance(t, tuple):
+            return (t[0], *(self.norm(x) for x in t[1:]))
+        return t
+
+    def occurs(self, a, t):
+        t = self.norm(t)
+        return a == t or (isinstance(t, tuple) and
+                          any(self.occurs(a, x) for x in t[1:]))
+
+    def unify(self, a, b):
+        a, b = self.norm(a), self.norm(b)
+        if a == b:
+            return
+        if self.var(a):
+            if self.occurs(a, b):
+                raise TypeError("occurs check")
+            self.s[a] = b
+        elif self.var(b):
+            self.unify(b, a)
+        elif (isinstance(a, tuple) and isinstance(b, tuple)
+              and a[0] == b[0] and len(a) == len(b)):
+            for x, y in zip(a[1:], b[1:]):
+                self.unify(x, y)
+        else:
+            raise TypeError("incompatible types")
+
+    def infer(self, e, env):
+        tag = e[0]
+        if tag == "int":
+            return "Int"
+        if tag == "bool":
+            return "Bool"
+        if tag == "name":
+            return env[e[1]]
+        if tag == "lambda":
+            a = self.fresh()
+            b = self.infer(e[2], {**env, e[1]: a})
+            return ("arrow", a, b)
+        if tag == "call":
+            f = self.infer(e[1], env)
+            a = self.infer(e[2], env)
+            b = self.fresh()
+            self.unify(f, ("arrow", a, b))
+            return b
+        if tag == "pair":
+            return ("pair", self.infer(e[1], env), self.infer(e[2], env))
+        if tag == "if":
+            self.unify(self.infer(e[1], env), "Bool")
+            a, b = self.infer(e[2], env), self.infer(e[3], env)
+            self.unify(a, b)
+            return a
+        raise ValueError(tag)
+
+    def check(self, e):
+        return self.norm(self.infer(e, {}))
+
+n = lambda x: ("name", x)
+call = lambda f, x: ("call", f, x)
+lam = lambda x, b: ("lambda", x, b)
+i = Infer()
+t = i.check(lam("g", lam("p", ("if", n("p"),
+                                call(n("g"), ("int", 4)), ("int", 9)))))
+assert t == ("arrow", ("arrow", "Int", "Int"), ("arrow", "Bool", "Int"))
+t = Infer().check(lam("x", lam("x", n("x"))))
+assert t[2][1] == t[2][2] and t[1] != t[2][1]
+for invalid in (lam("x", call(n("x"), n("x"))),
+                ("if", ("int", 1), ("bool", True), ("bool", False)),
+                ("if", ("bool", True), ("bool", True), ("int", 0))):
+    try:
+        Infer().check(invalid)
+    except TypeError:
+        pass
+    else:
+        raise AssertionError("invalid accepted")
+i = Infer()
+a, b = i.fresh(), i.fresh()
+i.unify(a, b)
+i.unify(b, "Int")
+assert i.norm(a) == i.norm(b) == "Int"
+```
+
+Pengujian ini mengecek hasil struktural, shadowing, substitusi transitif, penolakan siklus, serta kondisi dan cabang yang salah. Ia tidak membuktikan kelengkapan model seluruh bahasa. Dalam pemeriksa produksi, kesalahan perlu lokasi sumber, dan state inferensi parsial harus dibuang atau di-rollback jika ingin meneruskan setelah kegagalan.
+
+Sumber: Cornell CS3110 Fall 2016, Type Inference; PLAI hlm. 146–150 (edisi ini merujuk pembaca ke edisi sebelumnya untuk rincian algoritme Hindley–Milner; kode di atas bukan salinan implementasi buku).
+
+
+#### Latihan bertahap
+
+**L1.** Apakah α mewakili nilai 4?
+
+**L2.** Tipe sementara parameter asing?
+
+**L3.** Dua penggunaan satu binding monomorfik memiliki tipe bagaimana?
+
+**L4.** Tipe `fun a -> a`?
+
+**L5.** Tipe `fun a -> fun b -> b`?
+
+**L6.** Tipe `fun a -> (a, a)`?
+
+**L7.** Tipe `fun a -> fun a -> a`?
+
+**L8.** Apakah mengganti nama α menjadi β yang masih segar mengubah makna?
+
+**L9.** Tipe `fun a -> 5`?
+
+**L10.** Tipe `fun a -> true`?
+
+**L11.** Aplikasi dengan f:α, argumen Bool dan hasil β?
+
+**L12.** Aplikasi f bertipe Int → Bool pada argumen α?
+
+**L13.** Kondisi bertipe α harus bagaimana?
+
+**L14.** Cabang bertipe β dan Int?
+
+**L15.** Cabang Bool dan Int pada model ini?
+
+**L16.** Tipe `fun p -> if p then 6 else 8`?
+
+**L17.** Tipe `fun p -> if p then true else p`?
+
+**L18.** Tipe `fun h -> h false`?
+
+**L19.** Tipe `fun k -> k 7`?
+
+**L20.** Tipe `fun p -> if p then p else 3`?
+
+**L21.** Satukan α=Int.
+
+**L22.** Satukan α=β, β=Bool.
+
+**L23.** Satukan α → Int = Bool → β.
+
+**L24.** Satukan α → β = Int → Bool.
+
+**L25.** Satukan α × Bool = Int × β.
+
+**L26.** Satukan Int → Int dan Int × Int.
+
+**L27.** Satukan α=α.
+
+**L28.** Satukan α=α × Int.
+
+**L29.** Satukan α=β dan β=α → Bool.
+
+**L30.** Apakah α=β paling umum diselesaikan dengan keduanya Bool?
+
+**L31.** Tipe `fun f -> f 2`?
+
+**L32.** Tipe `fun f -> fun x -> f x`?
+
+**L33.** Tipe `fun x -> x x`?
+
+**L34.** Tipe `fun f -> (f 3, f 5)`?
+
+**L35.** Tipe `fun f -> (f 3, f false)`?
+
+**L36.** Tipe `fun a -> fun b -> (b,a)`?
+
+**L37.** Tipe `fun h -> if h 1 then 4 else 9`?
+
+**L38.** Tipe `fun x -> if true then x else x`?
+
+**L39.** Apakah pemeriksaan lima contoh membuktikan kelengkapan inferensi?
+
+**L40.** Mengapa lokasi sumber kendala perlu disimpan?
+
+#### Evaluasi mandiri
+
+**E1.** Turunkan tipe `fun f -> fun q -> if q then f 8 else f 9`.
+
+**E2.** Turunkan tipe `fun f -> fun x -> f (f (f x))`.
+
+**E3.** Satukan (α × β) → γ = (Int × Bool) → (β × α).
+
+**E4.** Tentukan jika α=β→Int, β=α memiliki solusi berhingga.
+
+**E5.** Buktikan mengapa Int=Bool tak dapat disatukan.
+
+**E6.** Tipe `fun a -> (fun a -> a, a)`?
+
+**E7.** Apakah penyatu α↦Int, β↦Int untuk α=β merupakan MGU? Beri penyatu lain.
+
+**E8.** Mengapa inferensi `fun f -> (f true, f 1)` gagal meski ada bahasa berpolimorfisme lebih lanjut?
+
+**E9.** Nyatakan batas terminasi occurs check.
+
+**E10.** Jika inferensi gagal setelah sebuah ikatan disimpan, bolehkah objek yang sama dipakai untuk ekspresi independen?
+
+#### Solusi latihan
+
+**L1.** Tidak; ia menyatakan tipe yang belum dipilih.
+
+**L2.** Buat satu variabel tipe baru per binding.
+
+**L3.** Sama, karena keduanya membaca tipe dari lingkungan.
+
+**L4.** α → α.
+
+**L5.** α → (β → β).
+
+**L6.** α → (α × α).
+
+**L7.** α → (β → β), karena binding dalam membayangi luar.
+
+**L8.** Tidak, jika konsisten dan tanpa capture.
+
+**L9.** α → Int.
+
+**L10.** α → Bool.
+
+**L11.** α = Bool → β.
+
+**L12.** α = Int; hasil Bool.
+
+**L13.** α = Bool.
+
+**L14.** β = Int.
+
+**L15.** Ditolak; aturan memerlukan tipe sama.
+
+**L16.** Bool → Int.
+
+**L17.** Bool → Bool.
+
+**L18.** (Bool → α) → α.
+
+**L19.** (Int → α) → α.
+
+**L20.** Ditolak; p Bool, tetapi cabang harus Int.
+
+**L21.** Ikat α ke Int.
+
+**L22.** Kedua variabel akhirnya Bool.
+
+**L23.** α=Bool; β=Int.
+
+**L24.** α=Int; β=Bool.
+
+**L25.** α=Int; β=Bool.
+
+**L26.** Gagal; konstruktor berbeda.
+
+**L27.** Sederhanakan tanpa ikatan.
+
+**L28.** Tolak melalui occurs check.
+
+**L29.** Setelah normalisasi timbul β=β → Bool; gagal.
+
+**L30.** Tidak; α↦β saja sudah menyatukan, tanpa memaksa tipe konkret.
+
+**L31.** (Int → α) → α.
+
+**L32.** (α → β) → (α → β).
+
+**L33.** Gagal; α = α → β.
+
+**L34.** (Int → α) → (α × α).
+
+**L35.** Gagal pada binding monomorfik: argumen harus Int dan Bool.
+
+**L36.** α → (β → (β × α)).
+
+**L37.** (Int → Bool) → Int.
+
+**L38.** α → α.
+
+**L39.** Tidak. Perlu bukti kesesuaian algoritme dan aturan.
+
+**L40.** Agar konflik dapat dilacak ke penggunaan yang memaksakan persamaan bertentangan.
+
+#### Solusi evaluasi
+
+**E1.** q Bool; kedua aplikasi memaksa f:Int→α, hasil sama. Tipe (Int→α)→(Bool→α).
+
+**E2.** Tiga aplikasi satu f: α→β, β→γ, γ→δ; α=β=γ=δ. Hasil (α→α)→(α→α).
+
+**E3.** α=Int, β=Bool, γ=Bool×Int.
+
+**E4.** Substitusi kedua memberi β=β→Int. Occurs check menolak.
+
+**E5.** Substitusi hanya mengganti variabel; kedua konstanta tipe tidak berubah.
+
+**E6.** α→((β→β)×α), dua binding berbeda.
+
+**E7.** Bukan. α↦Bool, β↦Bool tidak dapat diperoleh melalui substitusi tambahan pada konstanta Int.
+
+**E8.** Parameter model monomorfik; domain f harus Bool dan Int. Bahasa lain mungkin mendukung tipe argumen polimorfik eksplisit.
+
+**E9.** Pemeriksaan berjalan pada pohon berhingga yang sudah dinormalisasi terhadap substitusi asiklik; tipe rekursif eksplisit memerlukan model lain.
+
+**E10.** Tidak tanpa reset atau rollback; state parsial bisa memengaruhi inferensi berikutnya.
+
+### Bab 6.1 B — Polimorfisme, subtipe dan batas abstraksi
+
+Inferensi monomorfik menghasilkan sebuah tipe yang dapat memiliki variabel belum terpecahkan. Kita sekarang memisahkan dua cara membuat program fleksibel: mengizinkan beragam instans dari satu skema tipe dan mengizinkan nilai bertipe lebih khusus pada konteks yang lebih umum.
+
+#### PLD06.05 — Polimorfisme parametrik
+
+*Polymorphism* berasal dari Yunani *polys* (banyak) dan *morphē* (bentuk). Polimorfisme parametrik berarti suatu definisi dapat dinyatakan terhadap parameter tipe yang abstrak.
+
+Skema berikut mengkuantifikasi tipe yang belum dikenal secara universal:
+
+```math
+\forall\alpha.\ \alpha\to(\alpha\times\alpha)
+```
+
+Artinya definisi dapat didayagunakan untuk tipe konkret apa pun yang diizinkan sistem ini. Dalam model murni, fungsi pengganda pasangan tidak perlu membedakan apakah inputnya Bool atau Int.
+
+Bandingkan tiga bentuk.
+
+- Parametrik: fungsi yang sama menerima nilai bertipe abstrak.
+- Ad hoc: operasi bernama sama memilih implementasi sesuai tipe (overloading).
+- Subtipe: konteks menerima tipe yang lebih khusus menurut relasi substitusi.
+
+Tidak semua fungsi yang berlaku pada beberapa tipe bersifat parametrik. Fungsi yang meneliti tag tipe dan menjalankan cabang berbeda tidak otomatis memiliki sifat uniform dari kalkulus polimorfik murni.
+
+#### PLD06.06 — Generalisasi let dan value restriction
+
+Jika variabel tipe hanyalah tanda tipe yang belum diketahui, satu variabel tidak boleh berganti dari Int ke Bool sekehendaknya. Skema tipe adalah informasi tambahan yang mengizinkan instansiasi baru.
+
+Dalam Hindley–Milner murni, untuk `let x = e in b`:
+
+1. Inferensi tipe ekspresi e sekaligus menyelesaikan kendalanya.
+2. Terapkan substitusi hasil pada tipe dan lingkungan $\Gamma$.
+3. Hitung variabel tipe bebas dalam tipe yang tidak bebas pada lingkungan tersebut.
+4. Kuantifikasi tepat himpunan ini.
+5. Saat nama x digunakan, instansiasi variabel terkuantifikasi dengan simbol segar.
+
+```math
+\operatorname{Gen}(\Gamma,\tau)
+=\forall(\operatorname{FTV}(\tau)\setminus\operatorname{FTV}(\Gamma)).\ \tau
+```
+
+FTV adalah himpunan *free type variables*, variabel tipe yang tidak berada di bawah kuantifikasi pengikatnya.
+
+Contoh `let dup = fun x -> (x,x) in (dup 8, dup false)`. Definisinya memiliki tipe $\alpha\to(\alpha\times\alpha)$ dan lingkungan kosong. Kita kuantifikasi $\alpha$, sehingga tiap penggunaan dapat menggantinya dengan Int dan Bool secara terpisah.
+
+```math
+(\mathrm{Int}\times\mathrm{Int})\times
+(\mathrm{Bool}\times\mathrm{Bool})
+```
+
+Variabel bebas lingkungan tidak boleh ikut dikuantifikasi. Misalnya saat menginferensi `fun a -> let wrap = fun b -> (a,b) in wrap`, tipe a adalah variabel bebas lingkungan. Skema untuk wrap hanya mengkuantifikasi tipe b. Dua pemanggilan wrap dapat mempunyai argumen berbeda, tetapi keduanya tetap menggunakan tipe a yang sama.
+
+##### Mengapa mutasi mengubah aturan?
+
+Bayangkan tipe referensi $\operatorname{Ref}(T)$, sel yang dapat dibaca dan ditulis. Jika sel menyimpan fungsi dengan skema universal yang salah, tindakan berikut akan diterima:
+
+```text
+let cell = ref (fun x -> (x,x))
+cell := (fun n -> (n + 1, n + 2))
+(!cell)(false)
+```
+
+Langkah kedua memperlakukan sel sebagai referensi fungsi atas Int. Langkah ketiga seakan-akan sel yang sama berisi fungsi atas Bool. Tetapi lokasi penyimpanan tidak berlipat ganda saat skema diinstansiasi.
+
+*Value restriction* membatasi generalisasi ekspresi yang mungkin menghasilkan efek penyimpanan seperti alokasi referensi. Satu rancangan konservatif hanya menggeneralisasi bentuk nilai non-ekspansif, seperti lambda. Variabel yang belum digeneralisasi tetap monomorfik dan kelak diselesaikan menjadi tipe tertentu.
+
+Ini rancangan konservatif, bukan uraian lengkap relaxed value restriction OCaml, yang juga memperhitungkan varians. Sel dengan lokasi bersama harus menjaga satu tipe konsisten. Membungkus alokasi dalam fungsi dapat menghasilkan sel baru setiap panggilan, tetapi tidak membuat satu sel lama aman untuk segala tipe.
+
+Sumber teori: Cornell CS3110 *Functional Programming in OCaml*, §10.5.4 (2021), Type schemes, Instantiation and generalization, Mutability; pembahasan ini membedakan generalisasi skema dari mutasi fisik.
+
+#### PLD06.07 — Subtipe dan varians
+
+Subtipe, dengan notasi $S<:T$, berarti nilai S dapat diterima pada konteks yang mengharapkan T menurut aturan sistem. Sistem nominal mendasarkan hubungan pada deklarasi bernama, sedangkan sistem struktural menilai bentuk yang tersedia.
+
+Dalam model record immutable:
+
+```math
+\{u:\mathrm{Int},v:\mathrm{Bool}\}<:\{u:\mathrm{Int}\}
+```
+
+Penerima membutuhkan u saja; keberadaan v tidak merusak operasi. Hubungan disebut *width subtyping* karena record dengan lebih banyak anggota justru lebih khusus. Untuk anggota yang hanya dibaca, tipe nilai anggota boleh lebih khusus (*depth*).
+
+*Variance* berkaitan dengan arah hubungan subtipe ketika konstruktor tipe dipakai. Kovarian mempertahankan arah, kontravarian membalik arah, dan invarian tidak memberikan kebebasan substitusi tersebut.
+
+Untuk fungsi:
+
+```math
+\frac{T_1<:S_1\qquad S_2<:T_2}
+{S_1\to S_2<:T_1\to T_2}
+```
+
+Mengapa arah input terbalik? Konteks mengirim nilai T1. Fungsi pengganti menerima semua S1. Jika T1 merupakan subtipe S1, semua nilai yang dikirim konteks dapat diterima.
+
+Mengapa arah output tetap? Fungsi menghasilkan nilai S2, sedangkan konteks membutuhkan T2. Jika S2 subtipe T2, keluaran cocok.
+
+Tetapkan Sparrow <: Bird. Fungsi Bird → Sparrow dapat menggantikan fungsi Sparrow → Bird. Kebalikannya tidak aman: fungsi yang hanya menerima Sparrow mungkin tidak menerima jenis Bird lain.
+
+##### Sel mutable
+
+Jika Ref(Sparrow) dianggap subtipe Ref(Bird), pemakai Ref(Bird) boleh menulis seekor Penguin ke dalamnya. Pemilik asli kemudian membaca lokasi yang semestinya hanya berisi Sparrow. Kontradiksi.
+
+Model referensi baca-tulis umumnya invarian. Antarmuka baca saja dapat kovarian; antarmuka tulis saja kontravarian. Bahasa tertentu menyediakan pemeriksaan runtime atau aturan khusus; jangan menerapkan tabel varians tanpa memeriksa semantik konstruktor.
+
+#### PLD06.08 — Koersi dan subsumsi
+
+*Coercion* berasal dari Latin *coercere*, menahan atau mengarahkan. Dalam bahasa pemrograman, koersi adalah konversi implisit yang ditentukan bahasa, misalnya bilangan bulat menuju representasi floating-point. Konversi dapat mengubah representasi, kehilangan presisi pada batas tertentu atau memerlukan operasi runtime.
+
+*Subsumption* berarti memasukkan satu kasus ke kategori lebih umum. Aturan dalam kalkulus subtipe:
+
+```math
+\frac{\Gamma\vdash e:S\qquad S<:T}{\Gamma\vdash e:T}
+```
+
+Aturan ini tidak perlu mengubah nilai dalam semantik kalkulus yang kita pakai. Kita hanya mengizinkan konteks mengetahui lebih sedikit tentang e. Implementasi nyata mungkin memerlukan penyesuaian referensi atau pembuatan wrapper, bergantung ABI.
+
+Contoh record `{x=3, color=true}` diterima oleh pemakai yang menuntut `{x:Int}`. Warna tidak berubah menjadi representasi lain; hanya tidak diketahui oleh tipe penerima.
+
+Contoh koersi berbeda: jika bahasa mengubah 16,777,217 dari bilangan bulat ke binary32 IEEE 754 dengan pembulatan ke terdekat ties-to-even, hasilnya 16,777,216. Ini bukan sekadar menyembunyikan anggota.
+
+Sumber: Software Foundations, Programming Language Foundations, Subtyping, bagian Subsumption Rule, Arrow dan Records; PLAI v3.2.5 hlm. 166–171, Nominal Types, Structural Types, and Subtyping. Pada Java, aturan pemilihan tipe ekspresi bersyarat lebih rinci daripada model least upper bound sederhana. Jangan menyimpulkan bahwa pengambilan field selalu dynamic dispatch.
+
+#### PLD06.09 — Batas abstraksi
+
+*Abstraction* dari Latin *abstrahere*, menarik keluar atau menjauhkan; kita mempertahankan informasi yang diperlukan dan menyembunyikan detail lain. Sistem tipe abstrak hanya membuktikan sifat yang dapat dinyatakan oleh tipe dan aturannya.
+
+Dalam kalkulus murni total tanpa pemeriksaan tipe atau konstanta khusus atas $\alpha$, fungsi bertipe $\forall\alpha.\alpha\to\alpha$ harus mengembalikan argumen secara ekstensional. Ia tak punya cara membuat nilai $\alpha$ lain.
+
+Batas premis penting. Bila bahasa memungkinkan nonterminasi, fungsi bertipe sama boleh tidak selesai. Bila efek pencetakan tersedia, dua fungsi yang mengembalikan argumen dapat dibedakan melalui efek. Bila ada refleksi tipe, cast tak aman, exception, atau akses memori tak terkontrol, argumen uniformitas tadi tidak berlaku begitu saja.
+
+Kesesuaian tanda tangan juga tidak menjamin perilaku yang dimaksud. Sebuah fungsi Int→Int untuk menghitung biaya dapat mengembalikan nilai negatif walau matematika biaya menuntut hasil nonnegatif. Tipe saja tidak mengungkap kontrak tambahan tersebut.
+
+##### Praktikum: generalisasi dan subtyping
+
+Model Python ini memeriksa skema dari tipe yang sudah terselesaikan, bukan inferensi lengkap. Ia juga memeriksa subtyping struktural terbatas pada tipe atom nominal Bird/Sparrow/Penguin, fungsi, record immutable dan referensi invarian.
+
+<!-- python-test: pld06-schemes-subtyping -->
+```python
+def ftv(t):
+    if isinstance(t, str):
+        return {t} if t.startswith("?") else set()
+    return set().union(*(ftv(x) for x in t[1:]))
+
+def gen(t, env, is_value=True):
+    bound = set().union(*(ftv(u) for u in env))
+    return (tuple(sorted(ftv(t)-bound)) if is_value else (), t)
+
+def subst(t, s):
+    if isinstance(t, str):
+        return s.get(t, t)
+    return (t[0], *(subst(x, s) for x in t[1:]))
+
+def inst(scheme, serial):
+    names, t = scheme
+    # This fixture reserves ?new... names, distinct across serials.
+    return subst(t, {a: "?new" + str(serial) + "_" + str(i)
+                     for i, a in enumerate(names)})
+
+def sub(s, t):
+    if s == t or t == "Top":
+        return True
+    if isinstance(s, str) and isinstance(t, str):
+        return (s, t) in {("Sparrow", "Bird"), ("Penguin", "Bird")}
+    if not isinstance(s, tuple) or not isinstance(t, tuple):
+        return False
+    if s[0] != t[0]:
+        return False
+    if s[0] == "arr":
+        return sub(t[1], s[1]) and sub(s[2], t[2])
+    if s[0] == "record":
+        ds = dict(s[1:])
+        return all(k in ds and sub(ds[k], v) for k, v in t[1:])
+    # Ref: equality already checked above.
+    return False
+
+scheme = gen(("arr", "?a", ("pair", "?a", "?b")), ["?b"])
+assert scheme[0] == ("?a",)
+x, y = inst(scheme, 1), inst(scheme, 2)
+assert x[1] != y[1] and x[1] == x[2][1]
+assert x[2][2] == y[2][2] == "?b"
+assert gen(("ref", "?a"), [], False)[0] == ()
+assert sub(("arr", "Bird", "Sparrow"), ("arr", "Sparrow", "Bird"))
+assert not sub(("arr", "Sparrow", "Bird"), ("arr", "Bird", "Sparrow"))
+assert sub(("record", ("x", "Sparrow"), ("y", "Int")),
+           ("record", ("x", "Bird")))
+assert not sub(("ref", "Sparrow"), ("ref", "Bird"))
+```
+
+Model membedakan himpunan variabel yang akan dikuantifikasi dari variabel lingkungan. Daftar env berisi monotype dalam contoh ini; pemeriksa lengkap harus menghitung variabel bebas semua skema lingkungan. Uji subtyping tidak mendefinisikan tipe gabungan, recursive types atau constraint inequality.
+
+Sumber teori tambahan: Robert Harper, *Practical Foundations for Programming Languages*, second edition (2016), halaman resmi dan catatan kuliah CMU tentang polymorphism; untuk langkah algoritmik eksplisit dipakai catatan Cornell dan SF yang dibaca langsung. Tidak mengklaim membaca buku Pierce penuh.
+
+
+#### Latihan bertahap
+
+**L1.** Apa arti ∀α pada skema?
+
+**L2.** Skema `fun x -> (x, false)`?
+
+**L3.** Skema `fun x -> fun y -> x` dalam lingkungan kosong?
+
+**L4.** Overload memilih fungsi berdasarkan tipe; apakah sama dengan parametrik?
+
+**L5.** Jika τ = α→β dan FTV(Γ)={α}, apa yang dikuantifikasi?
+
+**L6.** Jika tipe Int, berapa variabel terkuantifikasi?
+
+**L7.** Jika τ=α×α dan lingkungan kosong?
+
+**L8.** Instansiasi ∀α.α→α dua kali?
+
+**L9.** Mengapa lingkungan ikut disubstitusi sebelum generalisasi?
+
+**L10.** Tipe dua hasil dup untuk Int dan Bool?
+
+**L11.** Apakah `let r = ref []` harus otomatis digeneralisasi?
+
+**L12.** Apa efek alokasi referensi baru di dalam fungsi?
+
+**L13.** Apa arti nilai non-ekspansif dalam pembatasan konservatif?
+
+**L14.** Apakah value restriction berarti semua fungsi dilarang polimorfik?
+
+**L15.** Apakah relaxed value restriction identik dengan aturan nilai sederhana?
+
+**L16.** Sparrow <: Bird. Record immutable {bird:Sparrow} <: {bird:Bird}?
+
+**L17.** Record {x:Int,y:Bool} <: {x:Int}?
+
+**L18.** Record {x:Int} <: {x:Int,y:Bool}?
+
+**L19.** Jika label record dipertukarkan posisinya?
+
+**L20.** Jika Bird <: Top dan Sparrow <: Bird, Sparrow <: Top?
+
+**L21.** Sparrow→Int <: Bird→Int?
+
+**L22.** Bird→Int <: Sparrow→Int?
+
+**L23.** Int→Sparrow <: Int→Bird?
+
+**L24.** Bird→Sparrow <: Sparrow→Bird?
+
+**L25.** Penguin→Bird <: Sparrow→Bird?
+
+**L26.** Ref(Sparrow) <: Ref(Bird)?
+
+**L27.** ReadOnly(Sparrow) <: ReadOnly(Bird)?
+
+**L28.** WriteOnly(Bird) <: WriteOnly(Sparrow)?
+
+**L29.** Nominal vs struktural: dua nama berbeda dengan anggota sama?
+
+**L30.** Apakah subtyping otomatis akibat pewarisan kode?
+
+**L31.** Konversi integer ke float selalu tepat?
+
+**L32.** Subsumsi record memerlukan penghapusan field secara semantik?
+
+**L33.** Apa perbedaan konversi dan cast tak aman?
+
+**L34.** Apa makna premise Γ⊢e:S?
+
+**L35.** Jika S <: T, bolehkah semua T menjadi S?
+
+**L36.** Apakah ∀α.α→α menjamin fungsi selesai?
+
+**L37.** Fungsi identitas bertipe sama tetapi mencetak log; setara observasional?
+
+**L38.** Int→Int menjamin keluaran positif?
+
+**L39.** Apa yang harus diuji selain tipe API?
+
+**L40.** Apa batas fixture subtype?
+
+#### Evaluasi mandiri
+
+**E1.** Generalisasi tipe α→(β×α) dalam FTV(Γ)={β}. Instansiasi dua kali.
+
+**E2.** Tunjukkan konflik jika skema ∀α.Ref(α→α) diberikan pada sel mutable bersama.
+
+**E3.** Berikan arah subtyping fungsi dari Bird→Sparrow dan Penguin→Bird.
+
+**E4.** Mengapa kovariansi parameter fungsi salah?
+
+**E5.** Record immutable {x:Sparrow,y:Int} dibanding {x:Bird}.
+
+**E6.** Apa yang salah jika record dengan field mutable Sparrow dapat ditulis lewat tampilan Bird?
+
+**E7.** Bedakan koersi Int ke Float dan subsumsi record dalam satu contoh.
+
+**E8.** Apakah semua subtype memiliki least upper bound dalam semua sistem?
+
+**E9.** Buat dua fungsi Int→Int yang memenuhi tipe tetapi berbeda kontrak biaya nonnegatif.
+
+**E10.** Mengapa argumen parametrisitas identitas tidak berlaku otomatis pada bahasa reflektif dengan efek?
+
+#### Solusi latihan
+
+**L1.** Kuantifikasi universal atas tipe yang diizinkan.
+
+**L2.** ∀α. α→(α×Bool).
+
+**L3.** ∀αβ. α→(β→α).
+
+**L4.** Tidak; overload dapat memilih perilaku berbeda.
+
+**L5.** β saja.
+
+**L6.** Nol.
+
+**L7.** Kuantifikasi α sekali.
+
+**L8.** Dua simbol segar berbeda, masing-masing konsisten pada input dan output.
+
+**L9.** Agar variabel yang sudah diselesaikan atau terikat oleh konteks tidak salah dikuantifikasi.
+
+**L10.** (Int×Int)×(Bool×Bool).
+
+**L11.** Tidak; referensi mutable bersama menuntut konsistensi tipe isi.
+
+**L12.** Setiap pemanggilan dapat memperoleh lokasi terpisah; tidak otomatis mengamankan sel bersama.
+
+**L13.** Bentuk sintaks yang memenuhi aturan nilai, misalnya lambda.
+
+**L14.** Tidak.
+
+**L15.** Tidak; ia menggunakan informasi varians lebih lanjut.
+
+**L16.** Ya, aturan depth.
+
+**L17.** Ya, aturan width.
+
+**L18.** Tidak pada model ini.
+
+**L19.** Tipe record berdasarkan label, sehingga permutasi diperbolehkan.
+
+**L20.** Ya, transitivitas.
+
+**L21.** Tidak; parameter kontravarian.
+
+**L22.** Ya.
+
+**L23.** Ya, keluaran kovarian.
+
+**L24.** Ya, kedua syarat terpenuhi.
+
+**L25.** Tidak, tidak tersedia hubungan Sparrow <: Penguin.
+
+**L26.** Tidak untuk referensi baca-tulis invarian.
+
+**L27.** Ya pada model antarmuka baca saja.
+
+**L28.** Ya pada model antarmuka tulis saja.
+
+**L29.** Nominal tidak otomatis menyamakan keduanya; struktural dapat menerima.
+
+**L30.** Tidak. Aturan bahasa dan kontrak harus diperiksa.
+
+**L31.** Tidak; contoh binary32 di luar representasi presisi berurutan.
+
+**L32.** Tidak pada kalkulus ini.
+
+**L33.** Konversi mengikuti operasi dan aturan bahasa; cast tak aman dapat membuat asumsi tipe tidak sah.
+
+**L34.** e dapat diberi tipe S dalam lingkungan Γ.
+
+**L35.** Tidak secara umum.
+
+**L36.** Hanya pada model total; bahasa dengan divergensi tidak.
+
+**L37.** Tidak jika pencetakan dapat diamati.
+
+**L38.** Tidak.
+
+**L39.** Kontrak perilaku, efek, error, dan invariant.
+
+**L40.** Atom terbatas, fungsi, record immutable, referensi invarian; bukan solver subtyping lengkap.
+
+#### Solusi evaluasi
+
+**E1.** Skema ∀α.α→(β×α). Instan α1→(β×α1) dan α2→(β×α2).
+
+**E2.** Tulis fungsi Int→Int melalui instans Int, lalu baca melalui instans Bool dan terapkan ke true. Nilai di satu lokasi tidak berubah menjadi fungsi Bool.
+
+**E3.** Bird→Sparrow <: Penguin→Bird karena Penguin <: Bird dan Sparrow <: Bird.
+
+**E4.** Jika Sparrow→Int <: Bird→Int, konteks dapat mengirim Penguin pada fungsi yang hanya dirancang untuk Sparrow.
+
+**E5.** Yang pertama subtipe yang kedua: width dan depth.
+
+**E6.** Nilai Penguin dapat masuk, lalu pembaca awal mendapatkan nilai bukan Sparrow.
+
+**E7.** Konversi 16.777.217 ke binary32 dapat dibulatkan; record dengan field ekstra diterima tanpa mengubah nilai pada model subsumsi.
+
+**E8.** Tidak. Harus dibuktikan atau ditentukan oleh struktur tipe yang tersedia.
+
+**E9.** f(n)=0 memenuhi nonnegatif; g(n)=-1 melanggar. Keduanya bertipe sama.
+
+**E10.** Premis ketertutupan tipe dan ketidakmampuan mengamati/menciptakan nilai bertipe abstrak tidak dijamin; efek dapat membedakan perilaku.
+
+### Bab 7.1 A — Objek, receiver, keadaan dan kelas
+
+Setelah belajar tipe, kita akan membangun satu cara mengorganisasikan data serta operasi. Objek bukan sekadar sintaks titik, dan kelas bukan satu-satunya cara untuk memperoleh objek.
+
+#### PLD07.01 — Record dan identitas objek
+
+Record adalah kumpulan pasangan label dengan nilai. Pada model record immutable, dua record yang berisi nilai sama dapat dianggap sama secara struktural. Namun objek yang memiliki identitas dan keadaan mutable dapat dibedakan walau semua field saat ini sama.
+
+Istilah *identity* berasal dari Latin *idem*, sama. Identitas objek berarti hubungan bahwa dua referensi merujuk pada objek yang sama, bukan sekadar bahwa isinya sekarang identik.
+
+Bayangkan dua pengukur temperatur dengan nilai awal 20. Pengukur A dan B mungkin punya keadaan identik tetapi merupakan dua objek. Jika A diperbarui ke 25, B tidak harus berubah. Sebaliknya, nama C yang merujuk A adalah alias A; pembaruan lewat C akan tampak lewat A.
+
+Di model heap, misalkan referensi $a$ dan $c$ berisi alamat abstrak $\ell_1$, sedangkan $b$ berisi $\ell_2$.
+
+```math
+H(\ell_1)=\{temp:20\},\quad H(\ell_2)=\{temp:20\}
+```
+
+Setelah data pada $\ell_1$ berubah menjadi 25, pembacaan a dan c menghasilkan 25, b tetap 20.
+
+Alamat abstrak bukan janji tentang alamat fisik; garbage collector boleh memindahkan representasi selama identitas yang dapat diamati tetap dipertahankan. Tidak semua bahasa mendefinisikan identitas untuk seluruh nilai, misalnya immutable value types dapat memiliki aturan tersendiri.
+
+**Dasar pengetahuan.** Kesamaan struktural, kesamaan referensi dan kesamaan observasional adalah tiga konsep berbeda. Desain bahasa menentukan operasi mana yang tersedia dan bagaimana hasilnya.
+
+#### PLD07.02 — Metode dan receiver
+
+*Method* berasal dari Yunani *methodos*, jalan penyelidikan atau cara. Metode adalah operasi yang dikaitkan dengan objek atau tipe. *Receiver* adalah objek penerima pemanggilan.
+
+Dalam model sederhana, `g.adjust(3)` dapat dipahami sebagai pencarian metode adjust lalu aplikasi fungsi tersebut terhadap g dan angka 3. Kita tidak mengganti urutan evaluasi asli secara sembarangan: receiver dievaluasi satu kali, argumen dievaluasi sesuai aturan bahasa.
+
+Receiver dapat ditulis sebagai parameter self eksplisit pada representasi internal. Bahasa permukaan bisa menyediakan `this` atau `self`. Metode yang diambil lalu disimpan dapat menjadi *bound method*, sebuah fungsi yang mengingat receiver. Contoh dalam model kita:
+
+```text
+f = g.adjust
+f(3)
+```
+
+Ini memiliki perilaku yang sama seperti memanggil adjust pada g, selama lookup dan binding mengikuti kontrak model tersebut. Jangan menggeneralisasikannya ke semua bahasa; ada aturan binding berbeda, terutama pada objek berbasis prototype.
+
+Jika metode memanggil receiver untuk metode lain, pemanggilan kedua harus tetap mengikuti aturan dispatch. Menyimpan method implementations dalam satu tabel dan memberi receiver sebagai argumen memperbolehkan banyak instance menggunakan kode yang sama.
+
+#### PLD07.03 — Enkapsulasi dan invariant
+
+*Encapsulation* berasal dari *capsula*, kotak kecil dalam Latin. Kita membuat batas agar pengguna objek tidak perlu memanipulasi seluruh representasi internal. *Invariant* berarti sifat yang tetap benar sepanjang titik observasi yang ditentukan.
+
+Misalkan objek penakar menyimpan isi $n$ dan kapasitas $k$, keduanya bilangan bulat nonnegatif.
+
+```math
+0\le n\le k
+```
+
+Konstruktor harus memastikan keadaan awal sah. Operasi tambah dengan jumlah d hanya sukses jika $d\ge0$ dan $n+d\le k$. Jika tidak sukses, keadaan tidak berubah.
+
+Bukti operasi:
+
+1. Asumsikan invariant benar sebelum panggilan.
+2. Bila operasi ditolak, n tetap; invariant tetap benar.
+3. Bila diterima, syarat memberi batas atas.
+4. Karena n dan d nonnegatif, keadaan baru juga nonnegatif.
+
+Dengan induksi atas jumlah panggilan, setiap rangkaian yang hanya memakai operasi sah menjaga invariant, selama tidak ada alias eksternal yang mengubah representasi dan tidak ada interleaving tak terdefinisi.
+
+Privasi nama saja tidak cukup. Misalkan objek mengembalikan referensi langsung ke list internal. Pemakai dapat mengubah list lewat alias tanpa memanggil metode. Solusi bisa berupa pengembalian salinan, view yang benar-benar read-only, atau aturan ownership.
+
+Tidak setiap kata kunci private memberikan jaminan keamanan keras. Refleksi, debug API, FFI atau kode host bisa memiliki kewenangan lain. Enkapsulasi pada model ini bertujuan melindungi kontrak desain.
+
+#### PLD07.04 — Kelas dan instance
+
+*Class* berakar pada Latin *classis*, golongan. Kelas mengelompokkan struktur dan operasi umum untuk instance. *Instance* adalah kejadian konkret dari kelas dalam sistem objek berbasis kelas.
+
+Konstruktor membuat atau menginisialisasi keadaan instance. Anggota instance terkait tiap objek; anggota static berkaitan kelas atau definisi bersama. Memanggil konstruktor dua kali dapat menghasilkan dua lokasi independen, meskipun kode metode berasal dari tabel bersama.
+
+Objek dapat dibuat tanpa kelas eksplisit, misalnya dengan closure yang mengingat data lokal. Prototype dapat mendelegasikan lookup ke objek lain. Kelas merupakan salah satu pilihan desain, bukan definisi universal OOP.
+
+##### Praktikum: model objek penakar
+
+Kode berikut mengenkapsulasi keadaan lewat closure. Factory menghasilkan setiap instance, sementara pencacah instances disimpan di lingkungan factory bersama. Fungsi dispatch menerima nama metode dan mengembalikan callable yang memegang state.
+
+<!-- python-test: pld07-objects-encapsulation -->
+```python
+def factory():
+    created = 0
+    def create(capacity, initial=0):
+        nonlocal created
+        if not (0 <= initial <= capacity):
+            raise ValueError("invalid initial state")
+        created += 1
+        amount = initial
+        def status():
+            return (amount, capacity)
+        def fill(delta):
+            nonlocal amount
+            if delta < 0 or amount + delta > capacity:
+                return False
+            amount += delta
+            return True
+        def draw(delta):
+            nonlocal amount
+            if delta < 0 or delta > amount:
+                return False
+            amount -= delta
+            return True
+        def dispatch(name):
+            return {"status": status, "fill": fill, "draw": draw}[name]
+        return dispatch
+    return create, lambda: created
+
+new, count = factory()
+a = new(9, 4)
+b = new(9, 4)
+c = a
+assert a is c and a is not b
+assert a("status")() == b("status")() == (4, 9)
+f = a("fill")
+assert f(5)
+assert c("status")() == (9, 9)
+assert b("status")() == (4, 9)
+assert not f(1) and not a("draw")(-1)
+assert a("status")() == (9, 9)
+assert a("draw")(9) and a("status")() == (0, 9)
+try:
+    new(2, 3)
+except ValueError:
+    pass
+else:
+    raise AssertionError("bad initial state")
+assert count() == 2
+for cap in range(8):
+    for start in range(cap + 1):
+        for delta in range(-2, cap + 3):
+            t = new(cap, start)
+            ok = t("fill")(delta)
+            expected = 0 <= delta <= cap - start
+            assert ok == expected
+            assert t("status")() == (start + delta if expected else start, cap)
+            t = new(cap, start)
+            ok = t("draw")(delta)
+            expected = 0 <= delta <= start
+            assert ok == expected
+            assert t("status")() == (start - delta if expected else start, cap)
+```
+
+Tipe parameter domain latihan adalah bilangan bulat; model belum memeriksa tipe host Python di batas API. Closure membatasi API biasa, bukan mekanisme keamanan terhadap introspeksi Python. Kode murni serial, tidak mengklaim keamanan concurrency.
+
+**Pelacakan:** a dan b awal (4, 9); setelah f(5), a dan c menjadi (9, 9) tetapi b tetap (4, 9); dua operasi invalid tidak mengubah keadaan. Kunci expected pada loop diturunkan dari interval perubahan yang valid, bukan dari nilai hasil operasi.
+
+Sumber: K45 Krishnamurthi, PLAI v3.2.5, hlm. 85–94 (object pattern, constructor, state, private dan static members, self-reference); K44 Nystrom, *Crafting Interpreters*, Ch12 Classes, OOP and Classes, Creating Instances, Properties on Instances, Methods on Classes, This, Constructors and Initializers, sumber penulis https://github.com/munificent/craftinginterpreters/blob/master/book/classes.md. Implementasi di atas orisinal dan bukan Lox.
+
+
+#### Latihan bertahap
+
+**L1.** Apa itu record?
+
+**L2.** Dua record berisi sama selalu objek sama?
+
+**L3.** a dan b merujuk objek berbeda dengan temperatur sama. Ubah a; b?
+
+**L4.** c=a; ubah c. Apa yang a amati?
+
+**L5.** Apa alamat abstrak?
+
+**L6.** GC memindahkan objek; apakah identitas semantik harus berubah?
+
+**L7.** Apa bedanya equality struktural dan referensi?
+
+**L8.** Apa yang dimaksud object identity?
+
+**L9.** Apakah semua nilai immutable memiliki identitas teramati?
+
+**L10.** Jika list dibagi dua variabel, salinan variabel adalah salinan list?
+
+**L11.** Apa receiver pada `sensor.read()`?
+
+**L12.** Apa method pada `sensor.read()`?
+
+**L13.** Mengapa desugaring perlu mengevaluasi receiver sekali?
+
+**L14.** Bound method menyimpan apa?
+
+**L15.** Bila `f=a.fill`, lalu f(2), objek mana berubah di model?
+
+**L16.** Apa fungsi self dalam representasi method?
+
+**L17.** Apakah semua bahasa mengikat metode ketika akses field?
+
+**L18.** Apa perbedaan kode metode dan keadaan instance?
+
+**L19.** Metode memanggil metode lain pada self; apa yang perlu dijaga?
+
+**L20.** Apakah pemanggilan method otomatis menjamin validasi argumen?
+
+**L21.** Invariant penakar?
+
+**L22.** Kapasitas 9, isi 4, fill(5)?
+
+**L23.** Kapasitas 9, isi 4, fill(6)?
+
+**L24.** Isi 4, draw(4)?
+
+**L25.** Isi 4, draw(5)?
+
+**L26.** Isi 4, fill(-2)?
+
+**L27.** Kapasitas 0, isi 0, fill(0)?
+
+**L28.** Kapasitas 2, initial=3?
+
+**L29.** Apa masalah mengembalikan mutable list internal?
+
+**L30.** Apakah private menjamin tidak ada alias?
+
+**L31.** Mengapa bukti invariant menggunakan induksi?
+
+**L32.** Apakah bukti serial otomatis berlaku pada thread paralel?
+
+**L33.** Apa kelas?
+
+**L34.** Apa instance?
+
+**L35.** Apa tujuan konstruktor?
+
+**L36.** Anggota static vs instance?
+
+**L37.** Factory berhasil membuat a dan b. Count?
+
+**L38.** Setelah pemanggilan konstruktor gagal, count di model?
+
+**L39.** Apakah closure dapat membuat objek tanpa keyword class?
+
+**L40.** Apakah kode di bab adalah implementasi Lox?
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan trace a=new(7,2), b=new(7,2), c=a, c.fill(5), b.draw(1).
+
+**E2.** Buktikan draw(d) menjaga invariant.
+
+**E3.** Jika penakar mengembalikan list [n,k] internal yang mutable, buat pelanggaran.
+
+**E4.** Mengapa return tuple status lebih aman dalam contoh?
+
+**E5.** Desugar `make().adjust(2)` tanpa menggandakan make.
+
+**E6.** Kapan dua method implementations dapat memakai state berbeda walau kodenya sama?
+
+**E7.** Kapasitas 5 isi 3. Urutan draw(1), fill(4), fill(3), draw(5).
+
+**E8.** Apa asumsi bukti invariant selain kondisi d?
+
+**E9.** Mengapa count ditempatkan di luar create?
+
+**E10.** Dua nama class berbeda tetapi metode dan field sama, apakah pasti interchangeable?
+
+#### Solusi latihan
+
+**L1.** Pemetaan label ke nilai.
+
+**L2.** Tidak, kesamaan isi bukan identitas.
+
+**L3.** Tidak berubah jika keadaan independen.
+
+**L4.** Keadaan objek yang sama ikut terlihat berubah.
+
+**L5.** Identitas lokasi dalam model, tidak harus alamat fisik.
+
+**L6.** Tidak; implementasi menjaga referensi yang dapat diamati.
+
+**L7.** Yang pertama membandingkan isi menurut aturan, yang kedua objek yang dirujuk.
+
+**L8.** Hubungan bahwa dua referensi merujuk objek yang sama.
+
+**L9.** Tidak; bergantung desain bahasa.
+
+**L10.** Tidak jika assignment menyalin referensi.
+
+**L11.** sensor.
+
+**L12.** read.
+
+**L13.** Mengulang evaluasi dapat menggandakan efek atau memperoleh objek lain.
+
+**L14.** Receiver bersama metode yang akan dipanggil.
+
+**L15.** a.
+
+**L16.** Menyediakan referensi ke receiver yang benar.
+
+**L17.** Tidak; semantik tiap bahasa berbeda.
+
+**L18.** Kode dapat dibagi bersama, state spesifik instance.
+
+**L19.** Receiver tetap sama; lookup mengikuti aturan dispatch.
+
+**L20.** Tidak; periksa kontrak implementasi.
+
+**L21.** 0 ≤ isi ≤ kapasitas.
+
+**L22.** Sukses, isi 9.
+
+**L23.** Ditolak, isi tetap 4.
+
+**L24.** Sukses, isi 0.
+
+**L25.** Ditolak, isi tetap 4.
+
+**L26.** Ditolak; delta harus nonnegatif.
+
+**L27.** Sukses, isi 0.
+
+**L28.** Konstruktor menolak.
+
+**L29.** Alias luar dapat mengubah state tanpa validasi.
+
+**L30.** Tidak.
+
+**L31.** Konstruktor membentuk basis dan setiap operasi valid menjaga invariant.
+
+**L32.** Tidak, interleaving dapat merusak pemeriksaan.
+
+**L33.** Pengelompokan deskripsi dan operasi instance pada model berbasis kelas.
+
+**L34.** Objek konkret yang dibuat dari kelas.
+
+**L35.** Menginisialisasi keadaan sah atau membentuk objek baru menurut semantik.
+
+**L36.** Static milik definisi bersama, instance terkait objek.
+
+**L37.** 2.
+
+**L38.** Tidak bertambah.
+
+**L39.** Ya, closure dapat menyimpan state dan menyediakan operasi.
+
+**L40.** Tidak; model Python orisinal.
+
+#### Solusi evaluasi
+
+**E1.** a dan c isi 7; b isi 1; kapasitas ketiganya 7.
+
+**E2.** Jika sukses 0≤d≤n, maka 0≤n-d≤n≤k. Jika ditolak n tetap.
+
+**E3.** Pemakai menetapkan n=k+1 melalui alias; invariant gagal tanpa memanggil API.
+
+**E4.** Tuple baru immutable berisi int; perubahan tidak dapat menulis ulang state penakar.
+
+**E5.** Simpan hasil make() sekali sebagai r, cari dan bind adjust pada r, lalu panggil dengan 2.
+
+**E6.** Saat receiver berbeda atau closure menangkap lokasi berbeda.
+
+**E7.** 2; fill4 ditolak karena 6>5, tetap2; fill3 sukses5; draw5 sukses0.
+
+**E8.** State awal sah, tidak ada modifikasi eksternal/alias dan operasi serial.
+
+**E9.** Agar semua instance satu factory memperbarui satu state bersama.
+
+**E10.** Tidak; nominal typing, kontrak perilaku dan invariant mungkin berbeda.
+
+### Bab 7.1 B — Pewarisan, dispatch dan substitusi perilaku
+
+Saat beberapa tipe objek memiliki operasi serupa, kita ingin menggunakan kembali fungsi atau kontraknya. Pewarisan, delegasi dan komposisi menawarkan cara berbeda untuk melakukan hal ini. Kesamaan nama metode belum cukup untuk membuktikan bahwa objek dapat saling menggantikan.
+
+#### PLD07.05 — Delegasi dan pewarisan
+
+*Delegation* dari Latin *delegare*, menugaskan kepada pihak lain. Delegasi berarti objek menyerahkan sebagian pekerjaan atau pencarian anggota kepada entitas lain. Pewarisan (*inheritance*) memakai definisi induk sebagai sumber anggota yang dapat digunakan oleh definisi turunan.
+
+Dalam model kelas tunggal, lookup metode dimulai dari kelas receiver dan naik melalui superclass hingga nama ditemukan. Kelas turunan dapat mempunyai metode baru atau menggantikan metode dengan nama yang sama (*override*).
+
+Model prototipe dapat mencari anggota pada objek induk langsung. Jika dua objek memakai prototype mutable yang sama, perubahan pada prototype dapat teramati pada keduanya. Pada model kelas, implementasi metode dapat dibagi, tetapi data instance biasanya dibentuk secara independen oleh konstruktor.
+
+##### Receiver asli atau objek delegate?
+
+Bedakan dua cara meneruskan pesan:
+
+- Forwarding: panggil metode pada objek target dan gunakan target sebagai receiver.
+- Delegasi dengan receiver asli: cari implementasi lewat target tetapi pertahankan receiver asal.
+
+Pilihan ini dapat memengaruhi metode yang memanggil self. Contoh metode induk `report()` memanggil self.label(). Jika receiver turunan membentuk label baru, report harus menggunakan label turunan ketika semantik menghendaki *open recursion*, yaitu rekursi yang dapat dijangkau oleh override. Jika forwarding ke objek induk terpisah, hasil bisa menjadi label induk.
+
+##### Multiple inheritance
+
+Jika A mewarisi B dan C, sedangkan B dan C sama-sama mewarisi D, terbentuk diamond. Bahasa mesti menentukan apakah keadaan D satu atau terpisah dan urutan pencarian anggota. Tanpa aturan itu, nama metode yang sama mungkin ambigu.
+
+Mixin dapat dimodelkan sebagai transformasi kelas yang dapat diterapkan pada beberapa kelas dasar. Trait merupakan cara menggabungkan potongan perilaku; desain trait perlu aturan resolusi konflik. Detail keduanya berbeda antarbahasa.
+
+Sumber: PLAI v3.2.5 hlm. 97–107, Extending Classes, Extending Prototypes, Multiple Inheritance, Class Extensions. Model desugaring buku memisahkan objek parent dan child; jangan menyimpulkan bahwa Java mengalokasikan objek induk terpisah untuk setiap new. JLS SE21 §12.5 menjelaskan satu instance dengan ruang untuk field deklarasi kelas dan superclass, termasuk field tersembunyi; §15.11.1 menjelaskan akses field statis menurut tipe ekspresi.
+
+#### PLD07.06 — Dynamic dispatch
+
+*Dispatch* adalah pengiriman atau pemilihan penangan. Dynamic dispatch memilih implementasi pada runtime berdasarkan receiver (dan pada multiple dispatch, berdasarkan kombinasi argumen menurut aturan bahasa).
+
+Model kita memakai single dispatch, satu superclass, metode bernama unik dalam tiap kelas, tanpa overloading. Pencarian untuk `shape.area()` berawal dari kelas runtime shape. Jika kelas Square mendefinisikan area, implementasi itu menang. Jika tidak, naik ke induk. Bila tidak ditemukan, laporkan kesalahan.
+
+Jangan campuradukkan dengan overload resolution. Bahasa seperti Java dapat memilih tanda tangan metode saat compile time dan kemudian memilih override instance pada runtime. Field yang disembunyikan bukan override metode. Pada Java SE21, tipe statis ekspresi menentukan field mana yang diakses, bukan kelas runtime referensi (JLS §15.11.1).
+
+##### Super dan konteks leksikal
+
+Pada model kita, A mendefinisikan label menjadi "A"; B merupakan subclass A dan mendefinisikannya menjadi "B". B mempunyai report yang meminta metode label mulai dari superclass B. C adalah subclass B.
+
+Ketika C.report() dipanggil, report berasal dari B. Receiver tetap objek C. Tetapi pencarian label untuk super dimulai dari induk B, yakni A, bukan induk C. Jadi hasil "A".
+
+Jika report biasa memanggil self.label(), pencarian dimulai dari kelas C dan dapat menemukan override C atau B. Semantik super dan self tidak identik.
+
+Sumber K44 Nystrom, *Crafting Interpreters*, Ch13 Inheritance, Inheriting Methods, Calling Superclass Methods (Semantics), Invalid uses of super, sumber penulis https://github.com/munificent/craftinginterpreters/blob/master/book/inheritance.md; PLAI hlm. 94–96 dan 103–104; JLS SE21 §15.12.1 dan §15.12.4.4. Lox mendeteksi super yang digunakan di luar kelas turunan dan superclass tidak valid sesuai aturannya. Kelas kita berbeda; hanya konsep pencarian yang dimodelkan.
+
+#### PLD07.07 — Antarmuka
+
+*Interface* berakar dari gagasan permukaan antara dua entitas. Antarmuka mendefinisikan operasi yang dapat diandalkan oleh pemakai, tanpa harus mengenal representasi atau kelas pembuatnya.
+
+Misalnya kontrak sebuah sumber daya hanya menuntut dua operasi:
+
+```text
+available() -> Int
+consume(Int) -> Bool
+```
+
+Kelas Reservoir dengan kapasitas air dan kelas EnergyBank dengan isi energi dapat mengimplementasikan kontrak yang sama. Pemakai cukup meminta available dan consume; tidak perlu tahu penyimpanan aktual.
+
+Dalam sistem nominal, hubungan implementasi dapat dinyatakan melalui deklarasi interface. Dalam sistem struktural, pemeriksa dapat membandingkan anggota yang diperlukan. Duck typing dinamis biasanya mencoba operasi pada runtime; jangan menyamakannya begitu saja dengan bukti static structural typing.
+
+Tanda tangan menerangkan tipe argumen dan hasil. Antarmuka semantik yang lebih kuat juga perlu:
+
+- Precondition, syarat pemanggilan sah.
+- Postcondition, sifat hasil dan perubahan keadaan.
+- Invariant, keadaan yang wajib tetap sah.
+- Efek dan kegagalan yang bisa diamati.
+
+Semua ini membentuk contract. Tipe tertentu bisa mengekspresikan sebagian kontrak; pemeriksa biasa belum tentu membuktikan keseluruhannya.
+
+#### PLD07.08 — Komposisi dan substitusi perilaku
+
+*Composition* berasal dari Latin *componere*, menyusun bersama. Komposisi menyimpan komponen dan memakai operasinya, tanpa harus mengklaim bahwa objek luar adalah subtipe komponen.
+
+Sebuah pemindai dokumen bisa berisi encoder dan penyimpanan. Mengganti encoder tidak membutuhkan hirarki pemindai untuk setiap format. Sebaliknya, pewarisan dapat sesuai jika objek turunan memang harus memenuhi kontrak kelas dasar dan berbagi perilaku dengan perluasan yang disengaja.
+
+*Behavioral substitutability* berkaitan dengan prinsip substitusi Liskov: pengganti harus mempertahankan jaminan yang diandalkan klien. Jangan menyempitkan precondition dan jangan melemahkan postcondition dasar; jaga invariant serta aturan efek yang relevan.
+
+Misalkan antarmuka consume(n) menerima semua n nonnegatif. Jika n tidak melebihi isi, ia sukses dan mengurangi isi sebesar n. Bila n terlalu besar, ia menolak tanpa mutasi.
+
+Kelas BrokenBank memiliki metode sama tetapi hanya sukses ketika n genap. Klien yang meminta n=1 saat isi cukup akan gagal walau kontrak mewajibkan sukses. Tanda tangan cocok, perilaku tidak.
+
+Kelas lain selalu sukses tetapi mengurangi isi dua kali n. Ini melanggar postcondition. Kompatibilitas tipe tidak cukup untuk keduanya.
+
+Bila implementasi secara internal memakai satuan berbeda, misalnya menyimpan unit dua kali skala publik, ia tetap dapat memenuhi kontrak selama hasil dan perubahan yang diamati konsisten. Substitusi perilaku tidak mewajibkan representasi internal sama.
+
+##### Praktikum: model dispatch dan kontrak
+
+Fixture memakai tabel metode dan rantai kelas sederhana. Setiap pencarian mengembalikan kelas pemilik serta metode. Untuk super, pemilik leksikal metode menentukan titik awal lookup; receiver tidak diganti.
+
+<!-- python-test: pld07-dispatch-contract -->
+```python
+class Klass:
+    def __init__(self, methods, parent=None):
+        self.methods = dict(methods)
+        self.parent = parent
+
+def lookup(cls, name):
+    visited = set()
+    while cls is not None:
+        if cls in visited:
+            raise ValueError("cyclic superclass")
+        visited.add(cls)
+        if name in cls.methods:
+            return cls, cls.methods[name]
+        cls = cls.parent
+    raise AttributeError(name)
+
+class Obj:
+    def __init__(self, cls, amount):
+        self.cls, self.amount = cls, amount
+
+def invoke(obj, name, *args, start=None):
+    owner, method = lookup(obj.cls if start is None else start, name)
+    return method(obj, owner, *args)
+
+def super_invoke(obj, lexical_owner, name, *args):
+    if lexical_owner.parent is None:
+        raise AttributeError("no superclass")
+    return invoke(obj, name, *args, start=lexical_owner.parent)
+
+def consume(obj, owner, n):
+    if n < 0 or n > obj.amount:
+        return False
+    obj.amount -= n
+    return True
+
+base = Klass({
+    "label": lambda o, k: "base",
+    "available": lambda o, k: o.amount,
+    "consume": consume,
+})
+mid = Klass({
+    "label": lambda o, k: "middle",
+    "parent_label": lambda o, k: super_invoke(o, k, "label"),
+    "self_label": lambda o, k: invoke(o, "label"),
+}, base)
+leaf = Klass({"label": lambda o, k: "leaf"}, mid)
+o = Obj(leaf, 7)
+assert invoke(o, "label") == "leaf"
+assert invoke(o, "parent_label") == "base"
+assert invoke(o, "self_label") == "leaf"
+assert invoke(o, "consume", 3) and o.amount == 4
+assert not invoke(o, "consume", 5) and o.amount == 4
+def bad_consume(o, k, n):
+    if n % 2:
+        return False
+    return consume(o, k, n)
+bad = Klass({"consume": bad_consume}, base)
+
+def contract(cls):
+    for initial in range(8):
+        for n in range(10):
+            o = Obj(cls, initial)
+            answer = invoke(o, "consume", n)
+            expect = n <= initial
+            if answer != expect:
+                return False
+            if invoke(o, "available") != (initial-n if expect else initial):
+                return False
+    return True
+assert contract(base) and contract(leaf)
+assert not contract(bad)
+try:
+    invoke(o, "unknown")
+except AttributeError:
+    pass
+else:
+    raise AssertionError("unknown accepted")
+root = Klass({})
+root.parent = root
+try:
+    lookup(root, "unknown")
+except ValueError:
+    pass
+else:
+    raise AssertionError("cycle accepted")
+```
+
+Pengujian kontrak membandingkan hasil dan keadaan 80 kombinasi untuk tiap kelas sah. Kelas bad harus ditolak oleh oracle. Pada kasus isi 1, n=1, kontrak menuntut True dan isi 0, tetapi bad mengembalikan False.
+
+Ini bukan pemeriksa tipe lengkap atau perlindungan terhadap modifikasi internal Python. Konstruksi class graph semestinya menolak siklus sejak deklarasi; fixture mendeteksinya saat traversal bila nama belum ditemukan. Tidak ada multiple dispatch, akses field, overloading atau resolusi default interface.
+
+**Dasar pengetahuan.** Pengujian memberikan bukti contoh konkret; kontrak formal menuntut semua input dan riwayat yang relevan. Model mutasi serial ini tidak membuktikan thread safety, waktu operasi atau liveness. Sumber: K45 PLAI pp. 98–107; K46 Software Foundations PLF Sub, Concepts / Safe substitution principle, aturan subtyping struktural; K44 Crafting Interpreters Ch13. Pembatasan semantik kontrak adalah perluasan pedagogis orisinal dari prinsip, bukan klaim Lox memiliki interface statis.
+
+
+#### Latihan bertahap
+
+**L1.** Apa delegasi?
+
+**L2.** Apa pewarisan?
+
+**L3.** Apa override?
+
+**L4.** Lookup single inheritance mulai di mana?
+
+**L5.** Jika metode tidak ditemukan di kelas lokal?
+
+**L6.** Jika tidak ditemukan di semua kelas?
+
+**L7.** Prototype bersama mutable diubah; apa dampaknya?
+
+**L8.** Forwarding menggunakan receiver mana?
+
+**L9.** Delegasi receiver asli menggunakan receiver mana?
+
+**L10.** Apa open recursion?
+
+**L11.** Apa diamond?
+
+**L12.** Apa yang harus diputuskan pada diamond?
+
+**L13.** Mixin dapat dimodelkan sebagai apa?
+
+**L14.** Trait dengan konflik nama butuh apa?
+
+**L15.** Apakah subclass Java selalu memiliki alokasi parent object independen?
+
+**L16.** Apa dynamic dispatch?
+
+**L17.** Apa perbedaan overload resolution dan override dispatch?
+
+**L18.** Field disembunyikan pada Java dipilih berdasarkan apa?
+
+**L19.** A memberi label A; B override B; C override C. C.label()?
+
+**L20.** B mendefinisikan report sebagai super.label(). C.report()?
+
+**L21.** B mendefinisikan report sebagai self.label(). C.report()?
+
+**L22.** Receiver C berubah menjadi A saat super?
+
+**L23.** Super pada kelas tanpa superclass?
+
+**L24.** Apa interface?
+
+**L25.** Apakah implementasi storage diketahui pemakai interface?
+
+**L26.** Nominal interface memerlukan apa?
+
+**L27.** Structural interface diperiksa bagaimana?
+
+**L28.** Duck typing dinamis identik static structural typing?
+
+**L29.** Precondition consume n?
+
+**L30.** Jika n lebih besar dari isi, postcondition?
+
+**L31.** Jika n=0 dan isi=0?
+
+**L32.** Apa invariant sumber daya?
+
+**L33.** Apa komposisi?
+
+**L34.** Apakah memakai encoder otomatis membuat scanner subtipe encoder?
+
+**L35.** Apa masalah implementasi consume hanya menerima n genap?
+
+**L36.** Implementasi consume mengurangi dua kali n?
+
+**L37.** Jika isi 4, consume(3) sukses, sisa?
+
+**L38.** Jika isi 4, consume(5), sisa?
+
+**L39.** Apakah tanda tangan sama membuktikan kontrak?
+
+**L40.** Apakah tes 80 pasangan membuktikan seluruh integer?
+
+#### Evaluasi mandiri
+
+**E1.** Buat trace kelas Base, Mid, Leaf untuk parent_label dan self_label pada fixture.
+
+**E2.** Jelaskan perbedaan delegasi receiver asli dan forwarding dengan report yang memanggil label.
+
+**E3.** Diamond E→B,C; B→A, C→A. Apa dua keputusan desain minimum?
+
+**E4.** Mengapa field Java tidak dapat diajarkan sebagai virtual method?
+
+**E5.** Rancang interface penyimpanan dokumen yang dapat diimplementasikan dua backend.
+
+**E6.** Berikan contoh spesifik kontrak bad_consume gagal.
+
+**E7.** Implementasi baru menyimpan isi internal sebagai 2×nilai publik. Kapan tetap substitutable?
+
+**E8.** Mengapa callback dari metode superclass dapat memanggil override secara tidak terduga?
+
+**E9.** Rancang komposisi scanner dengan encoder plug-in, tanpa subclass per format.
+
+**E10.** Apa batas bukti fixture kontrak, dan bagaimana tingkatkan?
+
+#### Solusi latihan
+
+**L1.** Menyerahkan pekerjaan atau lookup kepada objek lain.
+
+**L2.** Memanfaatkan definisi induk dalam definisi turunan.
+
+**L3.** Penyediaan metode turunan yang menggantikan implementasi induk menurut lookup.
+
+**L4.** Kelas runtime receiver.
+
+**L5.** Cari superclass menurut aturan model.
+
+**L6.** Laporkan kesalahan.
+
+**L7.** Objek yang mendelegasikan lookup padanya dapat mengamati perubahan.
+
+**L8.** Target forwarding.
+
+**L9.** Receiver asal walaupun implementasi ditemukan pada delegate.
+
+**L10.** Panggilan melalui self tetap dapat memilih override yang lebih spesifik.
+
+**L11.** Dua jalur pewarisan yang bertemu ancestor bersama.
+
+**L12.** Pembagian state ancestor dan urutan atau konflik lookup.
+
+**L13.** Transformasi kelas.
+
+**L14.** Aturan resolusi konflik.
+
+**L15.** Tidak; satu instance dengan field kelas dan superclass.
+
+**L16.** Pemilihan implementasi ketika program berjalan menurut receiver/argumen yang ditentukan.
+
+**L17.** Overload memilih tanda tangan sesuai aturan; dispatch memilih implementasi runtime.
+
+**L18.** Tipe statis ekspresi, JLS §15.11.1.
+
+**L19.** C.
+
+**L20.** A, karena titik awal induk B.
+
+**L21.** C.
+
+**L22.** Tidak pada model ini.
+
+**L23.** Ditolak.
+
+**L24.** Kontrak anggota yang dapat digunakan klien.
+
+**L25.** Tidak harus.
+
+**L26.** Hubungan deklaratif menurut aturan bahasa.
+
+**L27.** Bandingkan anggota dan tipe yang disyaratkan.
+
+**L28.** Tidak; waktu dan dasar pemeriksaan berbeda.
+
+**L29.** n nonnegatif pada kontrak yang dibahas.
+
+**L30.** Penolakan dan isi tetap.
+
+**L31.** Sukses, isi tetap 0.
+
+**L32.** Isi tidak negatif, dengan batas lain bila didefinisikan.
+
+**L33.** Objek menyusun komponen dan memakai operasinya.
+
+**L34.** Tidak.
+
+**L35.** Memperkuat precondition atau melanggar postcondition sukses.
+
+**L36.** Melanggar postcondition.
+
+**L37.** 1.
+
+**L38.** 4 dan False.
+
+**L39.** Tidak.
+
+**L40.** Tidak; hanya domain sampel, bukti umum masih diperlukan.
+
+#### Solusi evaluasi
+
+**E1.** parent_label ditemukan di Mid; super memulai Base, receiver Leaf, hasil base. self_label memanggil lookup dari Leaf, hasil leaf.
+
+**E2.** Delegasi receiver asli dapat menemukan label override receiver; forwarding memakai target sebagai receiver sehingga mungkin menemukan label target.
+
+**E3.** Satu/dua state A dan prioritas lookup atau konflik nama.
+
+**E4.** JLS menentukan field dari tipe statis ekspresi; virtual instance method dapat memakai kelas runtime.
+
+**E5.** Misalnya save(key,bytes)→Bool dan load(key)→optional bytes; kontrak keberhasilan/keadaan saat gagal harus dijelaskan.
+
+**E6.** initial=1, n=1: expected True dan 0, actual False dan 1.
+
+**E7.** Saat available mengembalikan setengahnya, consume n mengurangi 2n pada keberhasilan, dan seluruh jaminan lain dipertahankan.
+
+**E8.** Open recursion: self mengacu receiver paling khusus; lookup ulang dari kelas runtime.
+
+**E9.** Scanner memegang encoder yang memenuhi encode(data) dan storage yang memenuhi save; pilih komponen saat konstruksi.
+
+**E10.** Domain 0–7 dan 0–9 serial; tambahkan bukti aljabar untuk semua nilai valid, state-machine trace, error dan concurrency sesuai kontrak.
+
+### Bab 8.1 A — Mesin virtual bytecode
+
+Dalam bab sebelumnya, program dibaca sebagai struktur bahasa. Sekarang kita menentukan sebuah mesin yang menafsirkan instruksi yang sudah dikompilasi. Kita tidak sedang membuat CPU fisik.
+
+#### PLD08.01 — Encoding instruksi bytecode
+
+*Bytecode* berasal dari byte dan code: urutan instruksi yang disimpan, lazimnya dalam satuan byte. Opcode menyatakan operasi; operand instruksi menyatakan parameter yang diperlukan operasi tersebut.
+
+Kita tentukan protokol sendiri, bukan format Lox atau JVM:
+
+- 1, i: CONST, mendorong konstanta indeks i.
+- 2: ADD, menjumlahkan dua integer.
+- 3: SUB, mengurangkan dua integer.
+- 4, t: JUMP, melompat ke offset byte absolut t.
+- 5, t: JZ, mengeluarkan satu integer dan melompat bila nol.
+- 6: HALT, menyelesaikan fungsi utama dengan satu nilai.
+
+Konstanta disimpan terpisah. Jika pool adalah [6, 11], bytecode [1,1,1,0,3,6] berarti memuat 11, memuat 6, mengurangi, lalu selesai. Byte pada offset 1 adalah operand, bukan opcode berikutnya.
+
+Disassembler memecahkan urutan menjadi instruksi. Panjang instruksi ditentukan opcode; jika operand terpotong, format harus ditolak. Indeks satu byte hanya memuat 0–255. Encoding dua lebar atau format variabel memungkinkan tabel lebih besar, dengan kompleksitas decoding tambahan. Untuk format multibyte, tentukan byte order secara eksplisit.
+
+Pemetaan offset instruksi ke baris sumber membantu diagnosis. Metadata dapat disimpan terpisah dari jalur decoding dan dikompresi sebagai rentang offset dengan baris sama.
+
+#### PLD08.02 — Stack effect dan disiplin operand
+
+Stack merupakan tumpukan LIFO (*last in, first out*). Kita tulis bagian bawah di kiri, pucuk di kanan.
+
+```math
+S=[\,],\quad [11],\quad [11,6],\quad [5].
+```
+
+SUB mengeluarkan kanan dahulu, lalu kiri. Jika urutannya terbalik, hasil menjadi −5, bukan 5.
+
+Stack effect adalah perubahan jumlah elemen. CONST memiliki efek +1; ADD dan SUB membutuhkan minimal dua nilai dan berefek −1; JZ membutuhkan satu nilai dan berefek −1. Perubahan bersih saja belum mencukupi: operasi dengan efek −1 mungkin memerlukan dua nilai.
+
+Pada setiap titik yang dicapai, kedalaman harus nonnegatif. Untuk model kita, HALT membutuhkan tepat satu nilai. Mesin lain mungkin mempunyai kontrak berbeda.
+
+#### PLD08.03 — Dispatch loop dan keadaan mesin
+
+*Dispatch* berarti mengarahkan pekerjaan sesuai opcode. VM menyimpan instruction pointer (IP), stack nilai, konstanta, kode dan status eksekusi.
+
+Satu langkah:
+
+1. Baca opcode pada IP.
+2. Decode operand yang diperlukan.
+3. Tentukan IP penerus normal.
+4. Jalankan efek operasi. Cabang dapat mengganti IP penerus.
+5. Berhenti atau ulangi.
+
+Tracing merekam offset dan stack untuk diagnosis. Logging bisa memengaruhi biaya runtime. Angka waktu dari suatu interpreter tidak membuktikan kinerja semua VM.
+
+#### PLD08.04 — Mesin stack dan mesin register
+
+VM register menyebut slot virtual eksplisit, misalnya SUB r2,r0,r1, sedangkan VM stack menggunakan dua nilai di puncak.
+
+Misalkan r0=11, r1=6. Bentuk register menyimpan 5 di r2. Bentuk stack mendorong 11,6 lalu SUB. Register virtual bukan register CPU sungguhan.
+
+VM stack bisa memakai encoding pendek tetapi membutuhkan lebih banyak instruksi pemindahan nilai. Mesin register sering memakai operand lebih lebar dan mengurangi dispatch. Keduanya tetap membutuhkan kebijakan penyimpanan nilai dan compiler yang benar. Tidak ada jaminan pemenang universal.
+
+#### PLD08.05 — Jump dan verifikasi bytecode
+
+Cabang tak bersyarat memilih target langsung. Cabang bersyarat memilih target berdasarkan nilai. Dalam mesin kita, JZ mengonsumsi kondisi; mesin lain seperti clox dapat mempertahankan kondisi sampai instruksi POP eksplisit.
+
+Jump target harus merupakan awal instruksi, bukan byte operand. Untuk offset relatif, tetapkan apakah basisnya awal atau akhir instruksi. Jika basis akhir instruksi offset 10 dan displacement −6, targetnya 4.
+
+Verifier menjalankan analisis tinggi stack pada graf kendali. Mulai tinggi nol. Propagasi tinggi melalui setiap instruksi. Pada join, tinggi datang harus sama menurut kontrak VM kita. Loop yang menaikkan stack setiap iterasi harus ditolak karena tinggi header tidak konsisten.
+
+Verifier berikut memeriksa seluruh encoding, target dan fallthrough, lalu tinggi stack node reachable. Mesin membatasi langkah agar tes program tak berhingga tidak menggantung. Ini VM integer kecil, bukan sandbox produksi, bukan Lox.
+
+<!-- python-test: pld08-bytecode-vm -->
+```python
+from collections import deque
+WIDTH = {1:2, 2:1, 3:1, 4:2, 5:2, 6:1}
+def verify(code, constants):
+    if not code or any(type(b) is not int or not 0 <= b <= 255 for b in code):
+        raise ValueError("byte format")
+    if any(type(v) is not int for v in constants):
+        raise ValueError("integer constants")
+    ins, p = {}, 0
+    while p < len(code):
+        op = code[p]
+        if op not in WIDTH or p+WIDTH[op] > len(code):
+            raise ValueError("decode")
+        n = p+WIDTH[op]
+        arg = code[p+1] if WIDTH[op] == 2 else None
+        if op == 1 and arg >= len(constants):
+            raise ValueError("constant")
+        ins[p] = (op,arg,n)
+        p = n
+    def targets(op,a,n):
+        return [] if op == 6 else [a] if op == 4 else [a,n] if op == 5 else [n]
+    for op,a,n in ins.values():
+        if any(t not in ins for t in targets(op,a,n)):
+            raise ValueError("target")
+    heights, q = {0:0}, deque([0])
+    while q:
+        p=q.popleft()
+        h=heights[p]
+        op,a,n=ins[p]
+        need={1:0,2:2,3:2,4:0,5:1,6:1}[op]
+        delta={1:1,2:-1,3:-1,4:0,5:-1,6:0}[op]
+        if h < need or (op == 6 and h != 1):
+            raise ValueError("stack")
+        for t in targets(op,a,n):
+            nxt=h+delta
+            if t in heights:
+                if heights[t] != nxt:
+                    raise ValueError("join")
+            else:
+                heights[t]=nxt
+                q.append(t)
+    return ins
+def run(code, constants, fuel=100):
+    ins=verify(code,constants)
+    p,s=0,[]
+    for _ in range(fuel):
+        op,a,n=ins[p]
+        p=n
+        if op == 1:
+            s.append(constants[a])
+        elif op in (2,3):
+            b,x=s.pop(),s.pop()
+            s.append(x+b if op==2 else x-b)
+        elif op == 4:
+            p=a
+        elif op == 5:
+            if s.pop()==0:
+                p=a
+        elif op == 6:
+            return s[0]
+    raise RuntimeError("step limit")
+assert run([1,1,1,0,3,6],[6,11]) == 5
+# if zero choose 99, otherwise choose 17
+code=[1,0,5,8,1,1,4,10,1,2,6]
+assert run(code,[0,17,99])==99
+assert run(code,[1,17,99])==17
+for bad in ([1], [255], [2,6], [4,1], [1,8,6], [1,0,4,0],
+            [1,0,5,6,1,0,6]):
+    try:
+        run(bad,[0])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError(bad)
+try:
+    run([4,0],[])
+except RuntimeError:
+    pass
+else:
+    raise AssertionError("fuel")
+```
+
+#### PLD08.06 — Call frame dan pengembalian fungsi
+
+Satu fungsi memiliki kode dan konstanta; satu pemanggilan memiliki keadaan tersendiri. *Frame* adalah rekaman aktivasi: fungsi yang dipanggil, IP penerus, dasar slot lokal, argument, dan informasi lain sesuai implementasi.
+
+Misalkan f(3) memanggil g(8). Frame f masih perlu disimpan saat g bekerja. Ketika g mengembalikan 20, mesin memulihkan frame f dan menempatkan hasil sesuai konvensi. Pemanggilan rekursif membuat frame tambahan sekalipun fungsi sama.
+
+Arity adalah banyak argumen yang diterima. VM memeriksanya sebelum membentuk frame. Stack trace menampilkan urutan pemanggilan; kode sumber dan offset harus dipetakan untuk diagnosis. Batas stack/frame mencegah pertumbuhan tak terkendali, tetapi batas itu tidak sama dengan bukti terminasi.
+
+#### PLD08.07 — Upvalue dan penangkapan leksikal
+
+Leksikal berarti nama diselesaikan berdasarkan susunan teks lingkup, bukan fungsi mana yang kebetulan memanggil. Closure menggabungkan kode dan lingkungan yang dibutuhkan.
+
+Upvalue merupakan representasi variabel dari lingkup luar yang ditangkap. Misalkan dua closure membaca dan menulis sel x yang sama. Jika x mula-mula 2 lalu closure penulis mengubah 9, closure pembaca harus melihat 9 pada bahasa yang menangkap variabel.
+
+Open upvalue dapat menunjuk slot frame yang masih hidup. Ketika slot akan dibuang, closed upvalue menyimpan nilai dalam sel heap yang tetap hidup. Semua closure yang menangkap variabel sama harus berbagi sel. Menyalin nilai ke masing-masing closure akan mengubah kontrak mutasi.
+
+Untuk penangkapan lintas lebih dari satu lingkup, compiler dapat menghubungkan deskriptor upvalue melalui lingkungan antara. Binding berbeda dari nilai; penangkapan variabel loop bergantung pada kapan binding baru dibuat menurut bahasa, bukan sekadar nama yang sama.
+
+#### PLD08.08 — Dynamic values dan tag
+
+Tag adalah penanda jenis yang menyertai payload. Misalnya tag INT membawa bilangan, BOOL membawa Boolean, OBJ membawa referensi. Operasi ADD memeriksa jenis sebelum membaca payload; salah tipe menghasilkan kesalahan runtime sesuai kontrak.
+
+Tagged union C memungkinkan payload berbagi ruang penyimpanan. Tag tidak membuktikan nilai valid bila rusak atau belum diinisialisasi. NaN boxing menggunakan representasi bit tertentu dengan asumsi platform; implementasi harus menjaga NaN, pointer, alignment dan aturan aliasing, tidak menganggap setiap NaN dapat dipakai sembarang.
+
+Truthiness dan equality adalah aturan bahasa, bukan aturan host otomatis. Di Lox, nol tidak falsey; di Python nol falsey. Interpreter host harus menerapkan bahasa target, bukan tanpa sengaja mewarisi Python.
+
+##### Referensi dan pengujian
+
+Robert Nystrom, *Crafting Interpreters*, [Chunks of Bytecode](https://craftinginterpreters.com/chunks-of-bytecode.html), Chunks, Disassembling, Constants, Line Information; [A Virtual Machine](https://craftinginterpreters.com/a-virtual-machine.html), Instruction Execution, Value Stack, Arithmetic, Register-Based Bytecode; [Types of Values](https://craftinginterpreters.com/types-of-values.html), Tagged Unions, runtime errors, equality; [Jumping Back and Forth](https://craftinginterpreters.com/jumping-back-and-forth.html), if/else, short circuit, while/for; [Calls and Functions](https://craftinginterpreters.com/calls-and-functions.html), Call Frames, Binding arguments, Returning; [Closures](https://craftinginterpreters.com/closures.html), Flattening, Open/Closed Upvalues; [Optimization](https://craftinginterpreters.com/optimization.html), NaN Boxing. Actual manuscript repository [book](https://github.com/munificent/craftinginterpreters/tree/main/book). Semua format dan tes bab ini contoh baru.
+
+#### Latihan
+
+1. Apa beda opcode dan operand?
+2. Dalam [1,0,6], offset operand?
+3. Berapa indeks yang dapat disimpan satu byte unsigned?
+4. Pool berisi [12,8], [1,0,1,1,3,6] menghasilkan?
+5. Disassembler mendapat [1] saja. Apa diagnosis?
+6. Apa manfaat metadata baris terpisah?
+7. Stack [5,3,2], ADD menghasilkan?
+8. Stack [5,3,2], SUB menghasilkan?
+9. Efek CONST dua kali kemudian ADD?
+10. ADD dari stack satu elemen?
+11. IP 2 membaca instruksi lebar dua, successor biasa?
+12. JZ nilai 0 menuju 12; IP berikutnya?
+13. JZ nilai 7 dan successor biasa 4; IP?
+14. Termasuk apakah IP dalam keadaan VM?
+15. Mengapa tracing bukan benchmark murni?
+16. VM register SUB r2,r0,r1, r0=15 r1=4. Hasil?
+17. Apakah register virtual harus berjumlah sama dengan register hardware?
+18. Sebutkan tradeoff stack encoding.
+19. JUMP target offset operand. Boleh?
+20. Offset basis 14, displacement −3. Target?
+21. Join incoming tinggi 3 dan 2. Valid bagi model?
+22. Loop tinggi header 1 lalu backedge 2. Valid?
+23. Apakah verifikasi tinggi stack membuktikan terminasi?
+24. Apa arti fuel dalam test?
+25. Satu fungsi dipanggil rekursif tiga kali. Apakah satu frame cukup?
+26. Arity fungsi 2, diberi 1 argumen. Tindakan?
+27. Apa manfaat frame menyimpan return address?
+28. Apa beda kode fungsi dan frame?
+29. Apakah lexical scope tergantung fungsi pemanggil aktual?
+30. Dua closure menangkap x yang sama, satu menulis 13. Yang lain membaca?
+31. Open upvalue menunjuk apa?
+32. Closed upvalue diperlukan kapan?
+33. Dua binding x berbeda harus berbagi sel?
+34. Apa risiko menangkap salinan jika bahasa menangkap variabel?
+35. Apa fungsi tag?
+36. ADD integer menerima BOOL. Lanjut membaca payload integer?
+37. Apakah payload NaN selalu tersedia buat pointer?
+38. Apakah truthiness Python sama dengan Lox?
+39. Verifikasi seluruh decoding meski blok unreachable?
+40. Jika pengujian model sukses, apakah clox terverifikasi?
+
+#### Evaluasi
+
+1. Decode [1,1,1,0,3,6] pool [4,10], sertakan offset.
+2. Tunjukkan underflow dari [1,0,2,6].
+3. Rancang representasi indeks konstanta 16-bit dan batasnya.
+4. Mengapa join tinggi berbeda berbahaya?
+5. Bandingkan stack dan register untuk a−b.
+6. Call f→g→h selesai h. Apa dipulihkan?
+7. Buktikan penangkapan satu sel diperlukan untuk mutasi bersama.
+8. Mengapa tag dan payload harus konsisten?
+9. Apa test negatif utama untuk jump?
+10. Apa batas klaim laboratorium?
+
+#### Kunci latihan
+
+1. Opcode memilih operasi; operand memparameterkannya.
+2. 1.
+3. 256 indeks, 0–255.
+4. 4.
+5. Operand CONST terpotong.
+6. Diagnosis sumber tanpa memasukkan metadata ke stream opcode.
+7. [5,5].
+8. [5,1].
+9. +1 keseluruhan; membutuhkan dua nilai sebelum ADD.
+10. Underflow.
+11. 4.
+12. 12.
+13. 4.
+14. Ya.
+15. Logging menambah overhead.
+16. r2=11.
+17. Tidak.
+18. Operand implisit memperpendek instruksi tetapi mungkin menambah dispatch.
+19. Tidak.
+20. 11.
+21. Tidak.
+22. Tidak.
+23. Tidak.
+24. Batas langkah eksekusi.
+25. Tidak, tiap aktivasi memiliki keadaan tersendiri.
+26. Tolak sesuai kontrak sebelum frame baru.
+27. Memulihkan posisi pemanggil setelah return.
+28. Kode dibagi; keadaan setiap panggilan terpisah.
+29. Tidak, berdasarkan posisi deklarasi teks.
+30. 13 dalam semantik penangkapan variabel.
+31. Slot stack yang masih hidup.
+32. Ketika slot asal dibuang tetapi closure masih dapat mengakses.
+33. Tidak.
+34. Perubahan satu closure tidak tampak pada closure lain.
+35. Membedakan cara menafsirkan payload.
+36. Tidak; tangani sesuai kontrak jenis.
+37. Tidak, bergantung representasi dan kontrak.
+38. Tidak; nol berbeda.
+39. Ya dalam model format ini, agar semua bytecode struktural valid.
+40. Tidak.
+
+#### Kunci evaluasi
+
+1. 0 CONST1, 2 CONST0, 4 SUB, 5 HALT; hasil 6.
+2. CONST meninggalkan satu nilai, ADD membutuhkan dua.
+3. Dua byte dengan urutan eksplisit; 0–65535.
+4. Instruksi berikutnya tidak memiliki invarian posisi dan jumlah operand yang tunggal.
+5. Stack push a,b lalu SUB; register menyebut dest dan dua sumber.
+6. Frame g, IP penerus dan hasil h sesuai konvensi.
+7. Jika sel disalin, penulisan oleh satu closure tidak memengaruhi salinan lainnya; kontrak pembacaan terbaru dilanggar.
+8. Tag menentukan interpretasi payload; mismatch menyebabkan operasi salah.
+9. Target ke byte operand/out of range serta join tinggi berbeda.
+10. Hanya protokol VM kecil dan kasus diuji, bukan bukti keselamatan interpreter umum.
+
+Ketuntasan: 8/10, tanpa salah pada underflow, target jump, dan masa hidup upvalue.
+
+### Bab 9.1 A — Runtime dan pengelolaan memori
+
+#### PLD09.01 — Graf objek dan referensi
+
+Runtime adalah mekanisme yang bekerja saat program dieksekusi. Heap adalah wilayah penyimpanan untuk objek yang masa hidupnya tidak harus mengikuti frame fungsi.
+
+Modelkan heap sebagai graf terarah $G=(V,E)$. Vertex adalah identitas objek. Tepi $u\to v$ berarti objek u menyimpan referensi kuat kepada v. Dua referensi ke satu objek bukan dua objek baru.
+
+Misalkan A menunjuk B dan C, B menunjuk D, C juga menunjuk D. Ada empat objek dan empat tepi. Menghapus satu tepi B→D tidak membuat D tak terjangkau jika jalur A→C→D masih ada.
+
+Graf ini merupakan model abstrak referensi; alamat memori fisik, layout, dan header objek adalah detail implementasi. Identitas bahasa tidak harus sama dengan alamat jika collector boleh memindahkan objek.
+
+#### PLD09.02 — Alokasi, ownership dan umur objek
+
+Alokasi berarti menyediakan ruang untuk objek. Ownership adalah kontrak siapa yang bertanggung jawab atas masa hidup atau pelepasan sumber daya. Bahasa dapat memakai ownership statis, pelepasan eksplisit, reference counting atau tracing garbage collection; kombinasi mungkin.
+
+RAII dan scope cleanup untuk file/lock dapat memberi waktu pelepasan lebih deterministik daripada GC heap. Garbage collector tidak otomatis menggantikan semua pengelolaan sumber daya eksternal.
+
+Contoh: fungsi membuat objek H dan mengembalikannya. Jika masa hidup H semestinya melampaui frame, menghapusnya saat return membuat referensi hasil usang. Sebaliknya membiarkan semua alokasi hidup selamanya menyebabkan pertumbuhan penyimpanan.
+
+Allocator harus menangani kegagalan dan ukuran yang valid, sedangkan collector menentukan objek yang boleh direklamasi menurut modelnya. Fragmentasi dan metadata menambah biaya; jumlah objek bukan satu-satunya ukuran penggunaan memori.
+
+#### PLD09.03 — Reachability dan root set
+
+Root adalah referensi yang dapat diakses runtime tanpa menelusuri objek lain. Misalnya stack nilai, global, closure frame aktif, upvalue terbuka, serta objek sementara yang dipakai compiler/runtime.
+
+Reachable berarti ada lintasan dari salah satu root, termasuk root itu sendiri. Kita tuliskan:
+
+```math
+R=\{v\in V:\exists r\in Roots,\ r\leadsto v\}.
+```
+
+Jika root A dan tepi A→B, B→C, serta D→D, maka $R=\{A,B,C\}$; D tidak terjangkau meskipun menunjuk dirinya.
+
+Reachability adalah aproksimasi penggunaan masa depan: objek reachable mungkin tidak dibaca lagi, tetapi collector konservatif terhadap kontrak tersebut tidak membebaskannya hanya berdasarkan dugaan. Root yang salah terlewat dapat membuat objek aktif dibebaskan; root berlebih menahan objek lebih lama.
+
+Untuk weak reference, tepi lemah tidak dianggap tepi kuat. Kolektor perlu membersihkan atau memperbarui referensi lemah sesuai kontrak setelah target diketahui tidak hidup. Tabel intern string tidak menjadi root kuat sekadar karena menyimpan semua string, jika tujuan tabel adalah berbagi representasi tanpa mempertahankan semua string selamanya.
+
+#### PLD09.04 — Mark dan sweep
+
+Mark-sweep mempunyai dua tahap utama. Mark menandai semua objek reachable. Sweep menyusuri alokasi dan membebaskan objek yang tidak ditandai.
+
+Untuk graf tetap, buat worklist root. Setiap kali menemukan objek baru, tandai dan tambahkan ke worklist. Ambil objek, telusuri seluruh tepi kuatnya, lalu ulangi. Tanda mencegah kunjungan tanpa akhir pada siklus.
+
+Setelah worklist habis, sweep membuang objek tanpa tanda. Tanda objek yang bertahan disetel ulang atau epoch tanda diperbarui dengan benar untuk koleksi berikutnya.
+
+Jika $n$ banyak alokasi dan $m_R$ banyak tepi yang diperiksa saat mark, waktu model ialah $O(n+m_R)$ ditambah biaya pelepasan sebenarnya. Ruang worklist dapat bertumbuh proporsional jumlah objek yang ditemukan. Ini bukan prediksi pause fisik.
+
+#### PLD09.05 — Siklus dan reference counting
+
+Reference counting mencatat jumlah referensi kuat yang masuk, termasuk root. Ketika count menjadi nol, objek dapat dilepas dan count target berkurang.
+
+Misalkan A→B dan B→A. Jika tidak ada root, kedua objek masih memiliki count 1. Reference counting sederhana tidak dapat menemukan siklus tak terjangkau ini. Collector tracing menemukan keduanya tanpa tanda dan dapat mereklamasi keduanya.
+
+Reference counting dapat dipadukan dengan penanganan siklus, weak reference atau struktur ownership. Jangan mengatakan semua implementasi reference counting selalu membocorkan semua siklus.
+
+Pelepasan terakhir dapat memicu rentetan pelepasan objek lain; pekerjaan dapat menumpuk pada satu titik. Atomic count lintas thread juga memiliki biaya dan aturan sinkronisasi. Tidak semua GC lebih lambat atau lebih cepat dari metode lain secara universal.
+
+#### PLD09.06 — Invarian tracing dan bukti ketepatan
+
+Abstraksi tiga warna: putih belum ditemukan, abu-abu sudah ditemukan tetapi referensinya belum diperiksa lengkap, hitam sudah diperiksa lengkap.
+
+Pada graf tetap:
+
+1. Semua root ditandai abu-abu.
+2. Pilih satu abu-abu, ubah setiap tetangga putih menjadi abu-abu.
+3. Warnai objek yang selesai diperiksa menjadi hitam.
+
+Invarian penting: tidak ada tepi kuat hitam→putih. Selain itu, tiap objek nonputih reachable. Buktikan induktif: root reachable, dan penandaan tetangga dari objek reachable memperpanjang lintasan.
+
+Ketika tidak ada abu-abu, andaikan suatu objek reachable masih putih. Ambil lintasan dari root ke objek putih tersebut. Ada tepi pertama dari objek nonputih ke putih; objek nonputih itu hitam. Ini bertentangan dengan invarian. Jadi seluruh reachable telah ditemukan.
+
+Graf berhingga menjamin terminasi karena setiap vertex masuk antrean paling banyak sekali. Pembuktian ini mengasumsikan root dan tepi kuat tidak berubah selama tracing; collector incremental/concurrent membutuhkan aturan tambahan.
+
+#### PLD09.07 — Generasi, relokasi dan write barrier
+
+Collector generasional memisahkan objek menurut umur. Observasi empiris bahwa banyak objek muda cepat mati memotivasi pengumpulan muda yang lebih sering, bukan hukum universal.
+
+Jika objek tua O menunjuk objek muda Y tetapi minor GC hanya menelusuri root langsung dan objek muda, Y dapat terlewat. *Write barrier* adalah tindakan runtime tambahan saat referensi ditulis, misalnya mencatat O pada remembered set agar tepi tua→muda diperiksa. Barrier harus meliputi semua penulisan relevan, termasuk jalur native yang diizinkan.
+
+Untuk incremental tracing, jika mutator menulis referensi hitam→putih, salah satu strategi ialah mengarsir target putih menjadi abu-abu (insertion barrier); strategi lain mempertahankan snapshot dengan aturan berbeda. Tidak cukup mencatat sembarang write tanpa invarian yang jelas.
+
+Moving collector memindahkan objek untuk memperoleh layout yang lebih padat. Semua referensi yang relevan perlu diperbarui atau menggunakan handle yang dapat diterjemahkan. Pointer raw yang tidak diketahui collector mempersulit relokasi; pinning dapat mencegah perpindahan objek tertentu, dengan tradeoff fragmentasi.
+
+#### PLD09.08 — Keselamatan GC dan finalisasi teramati
+
+Safepoint adalah lokasi eksekusi yang memenuhi syarat collector untuk menemukan referensi relevan dan mengkoordinasikan kerja. Dalam model stop-the-world, mutator berhenti selama koleksi. Dalam collector concurrent/incremental, sinkronisasi dan barrier menjaga klaim tracing ketika graf berubah.
+
+Contoh bug: runtime membuat string S, menyimpannya hanya pada variabel native sementara, lalu memperbesar tabel konstanta. Pembesaran dapat memicu GC sebelum S tercatat sebagai root. Solusinya termasuk mendaftarkan temporary root sebelum operasi pemicu koleksi dan melepaskannya setelah publikasi yang aman.
+
+Finalizer adalah aksi yang mungkin dipanggil ketika objek memenuhi kondisi tertentu untuk finalisasi. Semantik waktu, ordering, thread dan kemungkinan resurrection bergantung bahasa. Tidak selalu dipanggil segera, bahkan tidak selalu dijamin dipanggil sebelum proses selesai. Gunakan cleanup eksplisit untuk resource yang perlu pelepasan tepat waktu. Finalizer bukan sekadar free memori: efek yang teramati dapat menambah aturan collector.
+
+Stress GC memicu koleksi pada titik alokasi yang diizinkan untuk menemukan bug root sementara. Ukur latency pause serta throughput dan peak memory secara terpisah. Tidak ada angka performa fisik dari model berikut.
+
+##### Laboratorium tracing dan remembered set
+
+<!-- python-test: pld09-tracing-model -->
+```python
+def mark(graph, roots):
+    seen, todo = set(), list(roots)
+    while todo:
+        x = todo.pop()
+        if x in seen:
+            continue
+        if x not in graph:
+            raise ValueError("dangling strong reference")
+        seen.add(x)
+        todo.extend(graph[x])
+    return seen
+
+def sweep(graph, roots):
+    live = mark(graph, roots)
+    return {x: list(graph[x]) for x in live}
+
+# Shared object and unreachable cycle.
+g = {"a":["b","c"], "b":["d"], "c":["d"], "d":[],
+     "u":["v"], "v":["u"]}
+assert mark(g, ["a"]) == {"a","b","c","d"}
+assert set(sweep(g, ["a"])) == {"a","b","c","d"}
+assert sweep(g, []) == {}
+# Naive reference counts retain disconnected cycle.
+counts = {x:0 for x in g}
+for children in g.values():
+    for x in children:
+        counts[x] += 1
+assert counts["u"] == counts["v"] == 1
+# Root omission: temporary is lost during collection.
+assert "tmp" not in sweep({"tmp":[]}, [])
+assert "tmp" in sweep({"tmp":[]}, ["tmp"])
+# Minor collection assumes all old objects survive this cycle.
+def young_live(graph, young, roots, remembered):
+    seeds = set(roots) & young
+    for x in remembered:
+        seeds.update(set(graph[x]) & young)
+    restricted = {x:[y for y in graph[x] if y in young] for x in young}
+    return mark(restricted, seeds)
+g2={"old":["child"], "child":["grand"], "grand":[], "dead":[]}
+young={"child","grand","dead"}
+assert young_live(g2,young,["old"],set()) == set()
+assert young_live(g2,young,["old"],{"old"}) == {"child","grand"}
+# Compare reachability to repeated closure, independent of worklist order.
+for roots in [[],["a"],["u"],["a","u"],["d"]]:
+    closure=set(roots)
+    while True:
+        nxt=closure | {y for x in closure for y in g[x]}
+        if nxt==closure:
+            break
+        closure=nxt
+    assert mark(g,roots)==closure
+```
+
+Model minor GC di atas sengaja hanya mendemonstrasikan tepi tua→muda dan tidak berpura-pura menangani promotion, weak references, relokasi, concurrency atau finalization. Remembered set adalah syarat kontrak model, bukan hasil analisis otomatis Python.
+
+##### Referensi
+
+Robert Nystrom, *Crafting Interpreters*, [Garbage Collection](https://craftinginterpreters.com/garbage-collection.html), Reachability, Mark-Sweep, Marking the Roots, Tracing Object References, Tricolor, Sweeping Unused Objects, Weak References, When to Collect, Garbage Collection Bugs dan Design Note Generational Collectors; [Closures](https://craftinginterpreters.com/closures.html), Upvalue Objects dan Closed Upvalues. Naskah aktual [garbage-collection.md](https://github.com/munificent/craftinginterpreters/blob/main/book/garbage-collection.md), blob 8496e2d83e154e0aba2845e54fc90e29c46dedd9. Bagian barrier, relokasi dan finalizer diperluas sebagai model konseptual dengan asumsi eksplisit; clox dalam buku menggunakan mark-sweep nonmoving, bukan collector concurrent produksi.
+
+#### Latihan
+
+1. Apa arti vertex pada graf heap?
+2. Apa arti tepi kuat A→B?
+3. Dua pointer menunjuk B. Jumlah objek B?
+4. A→B,A→C,C→B. Hapus A→B, root A. B hidup?
+5. Mengapa alamat bukan definisi universal identitas?
+6. Apa beda alokasi dan koleksi?
+7. Objek dikembalikan dari fungsi. Boleh otomatis hapus saat return?
+8. Apa beda ownership dan GC?
+9. GC menjamin file handle ditutup tepat waktu?
+10. Sebutkan dua biaya selain payload objek.
+11. Root A, A→B→C. R?
+12. Root B, A→B→C. R?
+13. Root kosong, A→A. R?
+14. Root A, A→B dan B→A. R?
+15. Apakah semua objek reachable dibaca di masa depan?
+16. Apa risiko root terlupa?
+17. Apa risiko root berlebih?
+18. Tepi weak A→B saja, root A. B dipertahankan oleh tepi itu?
+19. Mengapa string intern table tidak selalu root kuat?
+20. Apa dua tahap mark-sweep?
+21. Mengapa marker mencegah loop siklus?
+22. Setelah sweep, apa yang terjadi pada tanda survivor?
+23. n=100,mR=80. Apa orde model pekerjaan?
+24. Siklus A↔B tanpa root. Count kuat sederhana?
+25. Tracing membebaskan siklus itu?
+26. Apakah semua reference counting selalu bocor siklus?
+27. Warna putih berarti?
+28. Warna abu-abu?
+29. Warna hitam?
+30. Apa invarian hitam→putih?
+31. Apa pelanggaran jika mutator menambah tepi hitam→putih?
+32. Barrier insertion dapat melakukan apa?
+33. Objek tua O menunjuk muda Y. Minor GC perlu info apa?
+34. Apakah semua objek muda mati cepat?
+35. Mengapa pointer raw menyulitkan moving GC?
+36. Apa fungsi pinning?
+37. Apa kegunaan temporary root?
+38. Finalizer pasti jalan sebelum proses keluar?
+39. Apa fungsi stress GC?
+40. Apa beda latency pause dan throughput?
+
+#### Evaluasi
+
+1. Root A, A→B,C→B,D→D. Objek yang direklamasi?
+2. Buktikan objek nonputih reachable dalam mark graf tetap.
+3. Buktikan tidak ada reachable putih ketika gray kosong.
+4. Jelaskan kegagalan reference counting pada tiga objek A→B→C→A tanpa root.
+5. Mengapa collector tidak menganggap semua tepi weak sebagai kuat?
+6. Tunjukkan bug minor GC tanpa remembered set.
+7. Apa syarat relokasi agar identitas tetap?
+8. Buat urutan alokasi yang kehilangan temporary root.
+9. Mengapa cleanup lock tidak bergantung finalizer?
+10. Jelaskan batas uji Python.
+
+#### Kunci latihan
+
+1. Identitas objek.
+2. A menyimpan referensi kuat ke B.
+3. Satu.
+4. Ya melalui C.
+5. Objek dapat direlokasi tanpa mengubah identitas bahasa.
+6. Alokasi menyediakan ruang; koleksi menentukan objek yang boleh direklamasi.
+7. Tidak jika referensi hasil masih valid.
+8. Ownership kontrak tanggung jawab; GC mencari objek yang boleh dilepas menurut model.
+9. Tidak.
+10. Metadata dan fragmentasi.
+11. {A,B,C}.
+12. {B,C}.
+13. Kosong.
+14. {A,B}.
+15. Tidak; reachability aproksimasi aman.
+16. Objek aktif dapat dibebaskan.
+17. Memori dipertahankan lebih lama.
+18. Tidak.
+19. Agar string yang tidak digunakan lagi dapat dikoleksi.
+20. Menandai reachable dan mereklamasi yang tak ditandai.
+21. Objek ditemukan paling banyak sekali.
+22. Reset atau kelola epoch secara sah.
+23. O(180) untuk instans ini, secara umum O(n+mR), tanpa klaim waktu nyata.
+24. Masing-masing 1.
+25. Ya jika tidak reachable melalui root.
+26. Tidak; algoritme tambahan mungkin menangani siklus.
+27. Belum ditemukan.
+28. Ditemukan tetapi belum selesai diperiksa.
+29. Referensi kuat telah diperiksa.
+30. Tidak ada tepi kuat seperti itu dalam algoritme graf tetap.
+31. Invarian rusak; objek putih reachable bisa terlewat.
+32. Menandai target putih menjadi abu-abu.
+33. Tepi tua→muda, misalnya remembered set O.
+34. Tidak; observasi statistik bukan hukum.
+35. Collector mungkin tidak mengetahui lokasi yang perlu diperbarui.
+36. Mencegah relokasi objek tertentu selama kontrak pin.
+37. Menjaga objek selama operasi yang dapat memicu koleksi sebelum publikasi.
+38. Tidak secara universal.
+39. Mengekspos kesalahan root dan lifetime pada banyak titik alokasi.
+40. Durasi jeda individual vs laju pekerjaan keseluruhan.
+
+#### Kunci evaluasi
+
+1. C dan D; A dan B reachable.
+2. Basis root reachable; langkah menandai tetangga objek reachable memperpanjang lintasan.
+3. Lintasan root ke putih mesti memiliki tepi pertama hitam→putih, kontradiksi.
+4. Setiap count tetap 1; tidak ada pelepasan nol untuk memulai.
+5. Semantik weak mengizinkan target dikoleksi tanpa kehilangan strong reachability.
+6. Root tua→objek muda tunggal, jika tua tak diperiksa, muda tak ditemukan.
+7. Semua referensi/handle diperbarui atau pinning sah; identitas bahasa tidak berubah.
+8. Buat objek baru, belum pasang root, lakukan alokasi pemicu GC, objek baru tak ditemukan; daftarkan root sebelum alokasi kedua.
+9. Waktu finalizer bukan jaminan deterministik dan lock dapat menahan progress.
+10. Graf tetap dan minor sederhana; tidak menguji concurrency, relocation, weak ref runtime atau finalization.
+
+Ketuntasan: 8/10, dengan bukti reachability dan bug temporary root benar.
+
+### Bab 10.1 A — Diagnosis, modul dan pengalaman memakai bahasa
+
+Sebuah bahasa tidak cukup hanya dapat menjalankan program yang benar. Ketika pengguna salah mengetik, memecah program ke beberapa file, atau menjalankannya secara interaktif, bahasa harus memberikan aturan yang bisa dipahami dan diuji.
+
+Di sini kita merancang perilaku yang terlihat oleh programmer. Detail algoritme lexer dan parser telah dibahas dalam teori compiler; fokus kita sekarang adalah kontrak bahasa, kegagalan, organisasi program, dan pengalaman penggunaan.
+
+#### PLD10.01 — Diagnosis leksikal, sintaksis, semantik dan runtime
+
+*Diagnosis* berasal dari gagasan membedakan atau mengenali keadaan melalui pemeriksaan. Dalam bahasa pemrograman, diagnostic membantu pengguna mengetahui aturan mana yang tidak terpenuhi, di mana, dan apa yang dapat dilakukan.
+
+Misalkan bahasa belajar Nusa menetapkan identifier huruf ASCII kecil diikuti huruf/digit, pernyataan let dan emit, nilai integer dan boolean, serta operasi tambah khusus integer. Ini bukan Lox, Python, atau JavaScript; aturannya ditulis sendiri.
+
+| Kategori | Input contoh Nusa | Penyebab |
+| --- | --- | --- |
+| Leksikal | let @ = 3; | @ bukan token sah menurut aturan ini |
+| Sintaksis | let x = ; | Setelah "=" harus ada ekspresi |
+| Semantik statis | emit y; tanpa deklarasi y | Nama belum tersedia menurut kontrak scope |
+| Runtime | emit 8 / 0; | Pembagian nol pada input aktual ditolak |
+
+*Leksikal* berkaitan dengan kata atau token. *Sintaksis* berkaitan dengan susunan yang diizinkan. *Semantik* berkaitan dengan makna. *Runtime* adalah saat eksekusi. Satu bahasa dapat memilih mendeteksi kasus tertentu lebih awal atau lebih akhir; kategori bergantung aturan bahasa, bukan hanya bentuk pesan.
+
+Misalkan tipe x diketahui integer secara statis. Pada x+"hi", checker dapat menolak sebelum eksekusi jika operasi tambah tidak menerima string. Pada bahasa dinamis, tipe aktual baru diperiksa ketika operasi dijalankan. Keduanya sah sebagai desain berbeda; pengguna harus mengetahui kontraknya.
+
+Diagnostic ideal memiliki minimal kode stabil, tahap, tingkat keparahan, lokasi utama, dan pesan pendek. Misal:
+
+```text
+E_NAME_UNBOUND [static]
+file.nusa:2:6
+Nama "y" belum terikat.
+Bila yang dimaksud nama "x", periksa deklarasi pada baris 1.
+```
+
+Jangan menyatakan tebakan perbaikan sebagai kepastian. Pesan utama harus membedakan kesalahan user, keterbatasan implementasi, dan bug internal. Stack trace internal dapat berguna untuk pengembang interpreter, tetapi bukan pengganti lokasi/konteks source bagi pengguna bahasa.
+
+Warning bukan error yang selalu membuat program ditolak. Desain juga perlu menyatakan status exit, apakah warning-as-error merupakan opsi, dan apakah satu error menghentikan seluruh program. Pemisahan pelaporan dari deteksi memudahkan CLI, editor, dan test mengakses diagnosis yang sama.
+
+**Landasan pengetahuan.** Diagnosis yang benar menautkan pesan pada aturan semantik yang dilanggar, bukan tebakan berdasarkan satu implementasi. Perbedaan kapan error diperiksa adalah bagian dari spesifikasi.
+
+#### PLD10.02 — Source span dan provenance diagnostic
+
+*Span* berarti rentang. Source span menunjuk potongan source, biasanya dengan file/identitas dokumen serta offset awal dan akhir. Kita pilih interval setengah terbuka [start,end): start termasuk, end tidak.
+
+Misal source:
+
+```text
+let x = 12;
+```
+
+Dengan offset berbasis nol untuk karakter ASCII, "x" membentang [4,5), "12" membentang [8,10). Panjang token terakhir dua. Source span yang menyertakan akhir eksklusif memudahkan slicing dan representasi posisi kosong, misalnya token yang diharapkan hilang.
+
+Satuan offset harus dinyatakan. UTF-8 offset byte tidak sama dengan indeks skalar Unicode atau unit UTF-16. Pada source a-é, skalar é pada indeks 2, tetapi memerlukan dua byte UTF-8, sehingga span byte [2,4). Jika sebelum é ada karakter tambahan yang multibyte, offset byte semakin berbeda. Kolom yang dilihat pengguna juga dapat dipengaruhi tab, combining marks dan lebar font.
+
+Jangan memakai jumlah byte sebagai kolom tampilan tanpa konversi. Editor yang memakai posisi UTF-16, misalnya, membutuhkan adaptasi eksplisit. Desain model berikut memakai offset byte UTF-8, lalu mengembalikan posisi baris/kolom skalar satu-based untuk boundary yang sah. Ia tidak mengukur piksel atau grapheme.
+
+<!-- python-test: pld10-source-span -->
+```python
+def position(text, offset):
+    raw = text.encode("utf-8")
+    if not 0 <= offset <= len(raw):
+        raise ValueError("offset out of range")
+    prefix = raw[:offset].decode("utf-8")  # strict, rejects middle bytes
+    line = prefix.count("\n") + 1
+    column = len(prefix.rsplit("\n",1)[-1]) + 1
+    return line, column
+
+sample = "a\u00e9\nx"
+assert position(sample,0)==(1,1)
+assert position(sample,1)==(1,2)
+assert position(sample,3)==(1,3)
+assert position(sample,4)==(2,1)
+assert position(sample,5)==(2,2)
+for bad in (-1,2,6):
+    try:
+        position(sample,bad)
+    except (ValueError,UnicodeDecodeError):
+        pass
+    else:
+        raise AssertionError("invalid boundary accepted")
+```
+
+Spans harus mengikuti node AST, termasuk node yang dihasilkan dari desugaring. *Provenance* berarti asal-usul. Jika expresi surface diubah menjadi core yang lebih panjang, error pada node core harus tetap dapat ditautkan ke source asal. Satu node hasil sintesis mungkin memiliki lokasi virtual dan jejak macro expansion, bukan lokasi literal yang pernah ditulis.
+
+Primary span menandai lokasi gejala utama; secondary span dapat menandai deklarasi atau alasan lain. Misalnya kesalahan re-deklarasi dapat menunjuk deklarasi kedua dan menyertakan span deklarasi pertama. Catat source revision ketika file dapat berubah setelah diagnostic dibuat.
+
+**Landasan pengetahuan.** Lokasi yang ditampilkan adalah hasil pemetaan melalui unit posisi tertentu. Test posisi Unicode, EOF dan source berubah; jangan menyimpulkan byte offset sama dengan kolom visual.
+
+#### PLD10.03 — Recovery dan pengendalian diagnostic cascade
+
+*Recovery* berarti memulihkan kemampuan menganalisis setelah kesalahan. Dalam bahasa, recovery dapat memungkinkan pengguna melihat lebih dari satu diagnostic pada satu run. Ini berbeda dari mengizinkan program salah dieksekusi.
+
+Misal Nusa terdiri dari pernyataan yang ditutup semicolon. Input:
+
+```text
+let x = ;
+emit 4;
+let y = ;
+emit 6;
+```
+
+Jika parser melaporkan error pada pernyataan pertama dan melanjutkan dari batas pernyataan, ia dapat mengenali emit 4 dan menemukan kesalahan let y. Tetapi interpreter tidak boleh menjalankan program lengkap yang dinyatakan tidak sah hanya karena recovery menemukan beberapa statement valid.
+
+Salah satu pendekatan ialah panic-mode recovery: hentikan pemrosesan konstruksi yang rusak dan cari titik sinkronisasi seperti semicolon atau keyword awal pernyataan. Ini teknik terbatas; jika ada semicolon di dalam string atau struktur bersarang, jangan memakai pencarian karakter mentah sembarang. Gunakan token dan konteks grammar.
+
+Cascading diagnostic adalah rantai error palsu atau sekunder akibat satu error awal. Jika deklarasi x gagal dibuat, banyak penggunaan x berikut dapat ikut memicu nama tak dikenal. Desainer perlu membedakan diagnostic root-cause dan efek follow-up, membatasi jumlah spam, serta menjaga invariant progress: recovery tidak boleh berputar terus tanpa mengonsumsi token atau berpindah state.
+
+*Error node* dapat disimpan di AST parsial untuk IDE (integrated development environment). Ia memungkinkan highlighting dan navigasi bagian yang sehat, tetapi evaluator/compiler final harus mengetahui bahwa node tersebut tidak sah untuk eksekusi.
+
+Contoh fixture sederhana memproses urutan token model dengan synchronization pada semicolon. Ia sengaja bukan lexer/parser produksi, tidak memiliki nested/string, dan hanya mendemonstrasikan progress.
+
+<!-- python-test: pld10-recovery-model -->
+```python
+def recover_statements(tokens):
+    pos = 0
+    accepted, errors = [], []
+    while pos < len(tokens):
+        start = pos
+        while pos < len(tokens) and tokens[pos] != ";":
+            pos += 1
+        statement = tokens[start:pos]
+        if pos == len(tokens):
+            errors.append((start,"missing-semicolon"))
+            break
+        pos += 1
+        if (len(statement)==2 and statement[0]=="emit"
+                and statement[1].isascii() and statement[1].isdigit()):
+            accepted.append(int(statement[1]))
+        else:
+            errors.append((start,"bad-statement"))
+        assert pos > start
+    return accepted, errors
+
+xs = ["emit",";","emit","4",";","let",";","emit","6",";"]
+assert recover_statements(xs)==([4,6],[(0,"bad-statement"),(5,"bad-statement")])
+assert recover_statements(["emit","9"]) == ([],[(0,"missing-semicolon")])
+assert recover_statements([";",";"]) == ([],[(0,"bad-statement"),(1,"bad-statement")])
+assert recover_statements([])==([],[])
+```
+
+Daftar accepted hanya node yang dapat dikenali. Jika errors tidak kosong, hasil analisis parsial tidak diberi izin eksekusi. Pemisahan recovery dari run policy adalah keputusan penting.
+
+**Landasan pengetahuan.** Kualitas recovery dievaluasi dengan lokasi dan jumlah kesalahan yang relevan serta progress, bukan dengan memaksakan parse sukses pada semua input.
+
+#### PLD10.04 — Module, namespace, export dan import
+
+*Module* adalah satuan organisasi program yang memiliki batas nama dan kontrak. *Namespace* adalah ruang pemetaan nama ke entity. *Export* berarti mengumumkan nama yang boleh digunakan dari luar; *import* berarti memperoleh akses atau binding dari modul lain sesuai aturan.
+
+Module tidak harus sama dengan file. Satu modul dapat disusun dari beberapa file, atau disediakan secara built-in. Desain harus menentukan identitas modul, resolusi nama, versi, dan hubungan package/modul.
+
+Contoh Nusa:
+
+```text
+module math;
+export twice;
+fn twice(x) = x + x;
+fn helper(x) = x + 1;
+```
+
+```text
+module app;
+import math as m;
+emit m.twice(4);
+```
+
+Aturan hipotetis: import m memberi akses ke export math. Jadi m.twice legal, m.helper tidak legal dari app. helper tetap boleh dipakai dalam math. Jika app juga memiliki fungsi twice, qualified name m.twice mencegah benturan.
+
+Import tidak mesti menyalin nilai. Pilihan desain: binding live ke export yang dapat berubah, snapshot nilai saat import, module object, atau simbol yang diselesaikan saat compile/link. Kesetaraan observasi berbeda. Misal modul counter mengubah export count dari 1 ke 2. Import live melihat 2, snapshot tetap 1. Ini pilihan semantik yang harus dinyatakan.
+
+Module design juga perlu menentukan shadowing dan import wildcard. Jika A dan B sama-sama mengekspor reset, import keduanya tanpa kualifikasi dapat menghasilkan ambiguity, error, atau aturan prioritas. Untuk model Nusa, konflik nama eksplisit ditolak kecuali programmer memberi alias berbeda.
+
+Lox dalam Crafting Interpreters memberikan lexical scope dan global/local name rules, tetapi bukan contoh modul Nusa. Sebagai desain pembanding yang konkret, Python 3.14 memisahkan pencarian module, loading, dan name binding; package dapat memiliki submodule dan namespace. Jangan mengasumsikan aturan export/private Python identik dengan model Nusa.
+
+**Landasan pengetahuan.** Module boundary ditentukan spesifikasi akses, bukan hanya folder. Test nama sama dari modul berbeda, export tak dikenal, import tidak ditemukan, dan perubahan state sesuai kebijakan live/snapshot.
+
+#### PLD10.05 — Inisialisasi modul, dependence graph dan siklus
+
+*Initialization* berarti membentuk state awal yang memenuhi kontrak. Import dapat memerlukan module siap, bukan sekadar nama ditemukan. Jika modul menjalankan kode pada initialization, urutan efek menjadi bagian semantik.
+
+Misal Dashboard mengimpor Format dan Format mengimpor Locale. Dengan aturan inisialisasi dependency dahulu, urutan legal ialah Locale, Format, Dashboard. Jika Logger independen dari semuanya, beberapa urutan mungkin sama-sama legal; bila efek observable bergantung urutan, spesifikasi harus menetapkan prioritas deterministik atau membolehkan variasi.
+
+Siklus terjadi bila A memerlukan B dan B memerlukan A. Tidak semua siklus graph impor harus dilarang universal. Beberapa desain mengizinkan deklarasi fungsi mutual recursion dengan memisahkan fase deklarasi dan eksekusi initializer. Akses nilai yang belum terinisialisasi perlu aturan tersendiri.
+
+Model kecil ini memilih aturan ketat: tolak semua siklus eager-dependency dan referensi modul tidak dikenal; hitung rencana topologis sebelum melakukan efek. Tidak ada aktivitas eksternal, hanya list nama modul.
+
+<!-- python-test: pld10-module-order -->
+```python
+def init_plan(deps, roots):
+    state, out = {}, []
+    def visit(m):
+        if m not in deps:
+            raise ValueError("unknown-module:"+m)
+        if state.get(m)=="active":
+            raise ValueError("cycle:"+m)
+        if state.get(m)=="done":
+            return
+        state[m]="active"
+        for d in deps[m]:
+            visit(d)
+        state[m]="done"
+        out.append(m)
+    for r in roots:
+        visit(r)
+    return out
+
+graph = {"locale": [], "format":["locale"],
+         "app":["format","locale"], "logger":[]}
+assert init_plan(graph,["app","logger"]) == ["locale","format","app","logger"]
+assert init_plan(graph,["app","format"]) == ["locale","format","app"]
+for g, expected in [
+    ({"a":["b"],"b":["a"]},"cycle:a"),
+    ({"a":["missing"]},"unknown-module:missing"),
+    ({"a":["a"]},"cycle:a")
+]:
+    try:
+        init_plan(g,["a"])
+    except ValueError as exc:
+        assert str(exc)==expected
+    else:
+        raise AssertionError("invalid graph accepted")
+```
+
+Model memakai state active ketika node sedang dikunjungi, done ketika dependensi selesai. Edge menuju active berarti cycle pada DFS model. Hasil rencana bebas duplikasi. Ia tidak memodelkan actual runtime initializer atau rollback efek; setelah rencana disahkan, eksekutor terpisah harus menangani gagal sebagian.
+
+Python 3.14 mengambil pilihan berbeda: module object dipasang pada sys.modules sebelum kode module dieksekusi, sehingga impor rekursif tidak mesti mengakibatkan pemuatan tak berbatas. Namun module object yang ada belum berarti semua export atau atribut telah tersedia. Jika loading gagal, aturan cache Python menghapus modul yang gagal, sementara modul lain yang telah berhasil dimuat dapat tetap ada. Inilah contoh mengapa kontrak initialization dan error penting.
+
+Untuk model Nusa, tentukan state unloaded, initializing, ready, failed. Apakah import berikut mencoba ulang failed? Apakah failure disimpan? Bolehkah pengguna melihat partial state? Kita pilih hanya ready boleh dipublikasikan ke pengguna; saat initializer gagal, laporkan failure. Jika initializer sebelumnya sudah melakukan efek eksternal, menyembunyikan modul tidak berarti efek berhasil dirollback.
+
+**Landasan pengetahuan.** Graph order membuktikan urutan dependency pada model eager-DAG. Perilaku module nyata juga bergantung side effect, binding, concurrency, caching dan kontrak initialization.
+
+#### PLD10.06 — Interface contract dan batas abstraksi
+
+Interface adalah bentuk interaksi yang dijanjikan suatu komponen. Contract adalah aturan pemanggil dan penyedia: tipe arity argumen, nilai hasil, kondisi awal (precondition), kondisi akhir (postcondition), error dan efek.
+
+Misal modul Pool menyediakan:
+
+```text
+new(capacity) -> Pool
+put(pool, item) -> Result
+take(pool) -> Result
+size(pool) -> Int
+```
+
+Kontrak: kapasitas bilangan positif; put pada pool penuh mengembalikan error Full tanpa mutasi; take pada pool kosong mengembalikan Empty tanpa mutasi; size antara 0 dan capacity. Programmer tidak perlu tahu penyimpanan memakai array, linked list atau ring.
+
+Invariant adalah kondisi yang harus benar pada batas operasi; untuk Pool:
+
+```math
+0\le \operatorname{size}(p)\le \operatorname{capacity}(p)
+```
+
+Dua implementasi yang mengembalikan tipe sama belum tentu kompatibel. Jika versi pertama take mempertahankan FIFO sementara versi kedua LIFO, perubahan hasil melanggar contract walaupun signatures identik.
+
+Abstract type memisahkan jenis/operasi yang terlihat dari representasi konkret yang disembunyikan. Jika programmer luar boleh menciptakan keadaan internal sembarang, invariant tidak terjamin. Pengekangan akses module mendukung representational independence (independensi representasi), tetapi tidak otomatis membuktikan semua efek observable identik.
+
+Interface juga dapat menyatakan efek: pure function tidak mengubah state yang dapat diamati; fungsi allocation dapat gagal; fungsi yang meminjam resource memiliki batas lifetime. Contract dinamis dapat diperiksa saat runtime, contract statis melalui type/proof tertentu, dan sebagian aturan hanya teruji/didokumentasikan.
+
+**Landasan pengetahuan.** Signature bukan seluruh semantik. Perubahan implementasi sah terhadap client hanya apabila operasi dan observasi yang dijanjikan tetap berlaku pada domain precondition.
+
+#### PLD10.07 — REPL, batch execution dan parity
+
+REPL berarti read-eval-print loop: baca program kecil dari pengguna, evaluasi, tampilkan hasil, ulangi. *Batch* adalah memproses unit program sebagai satu pekerjaan. Parity berarti kesesuaian perilaku yang memang diharapkan di antara mode.
+
+REPL sering mempertahankan environment antarsubmission, misalnya let x=3 pada input pertama, emit x pada berikutnya. Batch memulai dengan state awal sesuai kontrak file/program. Maka mode berbeda dapat memiliki lifetime context berbeda, tanpa berarti evaluator memiliki aturan aritmetika berbeda.
+
+Contoh kontrak Nusa: mode batch melakukan analisis statis seluruh program sebelum eksekusi. REPL melakukan analisis per submission, dan menyimpan deklarasi dari submission sukses sebelumnya. Jika ada error statis, submission itu tidak berjalan. Jika runtime error setelah sebagian efek yang diizinkan, kebijakan error harus jelas: rollback state internal atau mempertahankan efek yang sudah terjadi. Tidak boleh menjanjikan atomicity bila ada I/O yang tidak dapat dibatalkan.
+
+REPL juga butuh membedakan input tidak lengkap dari input invalid. Ekspresi dengan tanda kurung belum ditutup mungkin memerlukan baris lanjutan, bukan error segera. Jika EOF nyata tercapai, input tidak lengkap dapat dilaporkan. Prompt/result rendering bukan bagian semantik nilai, kecuali bahasa menjanjikan output tertentu.
+
+Mode interaktif dapat mengizinkan redeclaration untuk kenyamanan, sementara batch menolaknya, atau keduanya mengikuti aturan sama. Pilihan harus terdokumentasi; parity berarti perilaku sama pada input yang seharusnya setara menurut kontrak, bukan semua output terminal identik.
+
+Fixture berbasis AST model berikut membandingkan satu batch valid terhadap tiga submission REPL dengan environment yang sama. Tidak ada parsing, I/O, atau module sungguhan. Satu statement let memasukkan nilai integer; emit mengeluarkan nilai nama. Error tidak mengubah state statement.
+
+<!-- python-test: pld10-repl-parity -->
+```python
+class Session:
+    def __init__(self):
+        self.env, self.output = {}, []
+    def submit(self, stmt):
+        op = stmt[0]
+        if op=="let":
+            _,name,value = stmt
+            if name in self.env or type(value) is not int:
+                raise ValueError("bad-binding")
+            self.env[name] = value
+        elif op=="emit":
+            _,name = stmt
+            if name not in self.env:
+                raise ValueError("unbound")
+            self.output.append(self.env[name])
+        else:
+            raise ValueError("bad-statement")
+
+program = [("let","x",5),("let","y",8),("emit","x"),("emit","y")]
+batch = Session()
+for stmt in program:
+    batch.submit(stmt)
+repl = Session()
+for part in (program[:1],program[1:3],program[3:]):
+    for stmt in part:
+        repl.submit(stmt)
+assert repl.env==batch.env=={"x":5,"y":8}
+assert repl.output==batch.output==[5,8]
+before = (dict(repl.env),list(repl.output))
+try:
+    repl.submit(("emit","absent"))
+except ValueError as exc:
+    assert str(exc)=="unbound"
+else:
+    raise AssertionError("error not reported")
+assert (repl.env,repl.output)==before
+```
+
+Fixture hanya menyamakan urutan statement sukses; tidak mengimplementasikan analisis statis seluruh batch atau atomicity satu submission multi-statement. Pada interpreter produksi, test terpisah perlu menguji difference yang disengaja tersebut.
+
+Crafting Interpreters mendemonstrasikan pemisahan run-file dan run-prompt; interpreter dapat mempertahankan state interaktif, dan penanda kesalahan perlu ditangani untuk input berikut. Kita tidak mengadopsi kode atau status exit Lox secara langsung.
+
+**Landasan pengetahuan.** Parity adalah properti pada scope, state awal dan input yang dinyatakan. Jangan membandingkan REPL yang telah berisi binding dengan batch baru tanpa menyebut perbedaan environment.
+
+#### PLD10.08 — Strategi pengujian semantik dan tooling
+
+Testing semantik menguji arti program, bukan hanya struktur token atau AST. Tooling adalah alat bantu programmer: formatter, editor diagnostic, debugger, REPL, documentation generator atau test runner. Semua perlu konsisten dengan kontrak bahasa.
+
+Mulai dengan conformance cases kecil: satu kasus per aturan, satu kasus batas, dan satu kontra contoh. Jika kondisi if wajib boolean, test true, false, dan integer sebagai kondisi yang salah. Jika evaluasi short-circuit, test cabang yang tidak boleh dijalankan dengan efek yang dapat diamati pada model.
+
+Beberapa tipe test:
+
+- Golden semantic test: input dengan nilai, urutan efek atau error yang diharapkan secara independen.
+- Negative test: program invalid ditolak dengan tahap/kode diagnostic yang tepat.
+- Differential test: evaluator referensi dan implementasi lain dibandingkan pada program yang mengikuti aturan. Hati-hati: kedua implementasi dapat memiliki bug sama.
+- Metamorphic test: transformasi program yang terbukti mempertahankan semantik harus memberi hasil sesuai, misal alpha-renaming variabel lokal dengan nama fresh.
+- Stateful test: rangkaian import, redeclaration atau REPL untuk memeriksa perubahan state.
+- Resource-bound test: memastikan batas yang dijanjikan dilaporkan secara terstruktur, bukan hang atau error host yang bocor.
+
+Formatter sebaiknya memenuhi roundtrip parse pada program valid: parse(render(AST)) menghasilkan representasi ekuivalen yang sesuai aturan. Komentar, macro, literal formatting atau layout-sensitive grammar membutuhkan kontrak tambahan; jangan membuang perbedaan yang bermakna.
+
+Debugger memerlukan mapping source span ke keadaan eksekusi. IDE dapat tetap bekerja pada AST parsial, tetapi hasil semantic analysis harus menandai bagian yang tidak diketahui atau stale. Jika versi source berubah, diagnostic lama tidak boleh disajikan sebagai fakta versi baru.
+
+Untuk reporting, simpan nama tes, versi spesifikasi/implementasi, mode, source, expected result dan actual. Regression test yang gagal sebelumnya dan lulus setelah fix memberi bukti terarah. Test finite tidak membuktikan seluruh bahasa benar; proof terhadap subset formal dan audit specification diperlukan bila tuntutan keandalan lebih tinggi.
+
+**Landasan pengetahuan.** Test adalah pertanyaan yang dapat diulang tentang kontrak tertentu. Jangan menyamakan "tool berjalan" dengan "semantik benar". Evaluasi pengguna juga penting: pesan error tepat secara formal tetapi terlalu kabur bagi pemula masih dapat memerlukan perbaikan desain.
+
+
+#### Latihan bertahap (40 soal)
+
+Lima soal per unit. Nyatakan desain yang berlaku pada contoh, bukan aturan universal semua bahasa.
+
+1. Karakter @ dilarang lexer Nusa. Tahap error?
+2. let x=; melanggar aturan apa?
+3. Nama y tidak terikat pada model statis. Tahap?
+4. Pembagian nol diketahui saat menjalankan input. Tahap?
+5. Apa beda warning dan error?
+6. Source 'let x = 12;' span x berbasis nol?
+7. Span 12 pada source yang sama?
+8. Apa arti [3,3)?
+9. Pada 'aé', offset byte é?
+10. Apakah byte offset selalu kolom tampilan?
+11. Apa tujuan recovery?
+12. Apakah recovery berarti program invalid boleh otomatis dijalankan?
+13. Apa risiko mencari semicolon sebagai karakter mentah?
+14. Apa invariant progress?
+15. Apa cascade diagnostic?
+16. Apa namespace?
+17. Apakah module harus satu file?
+18. Nusa math export twice tetapi tidak helper. app boleh m.helper?
+19. Dua modul export reset. Bagaimana menghindari konflik?
+20. Counter berubah 1→2. Live binding melihat apa, snapshot apa?
+21. app depends format, format depends locale. Urutan?
+22. A depends B, B depends A. Model eager ketat?
+23. Bagaimana DFS membedakan active dan done?
+24. Apa tujuan cache module sebelum init dalam Python?
+25. Apakah module gagal dapat merollback semua efek dengan hapus cache?
+26. Apa precondition?
+27. Apa postcondition?
+28. Pool FIFO diganti LIFO tanpa perubahan signature. Kompatibel?
+29. Pool capacity4 size3. Put sah menambah jadi?
+30. Apa abstract type?
+31. Kepanjangan REPL?
+32. Mengapa REPL dapat emit nama yang didefinisikan input sebelumnya?
+33. Apakah batch fresh sama state REPL yang lama?
+34. Input '(' belum ditutup. REPL dapat melakukan apa?
+35. Apa parity yang benar?
+36. Apa golden semantic test?
+37. Apa negative test?
+38. Apa metamorphic test?
+39. Dua evaluator salah dengan cara sama. Differential test pasti deteksi?
+40. Apakah parse/render roundtrip selalu menjaga komentar/whitespace bermakna?
+
+#### Evaluasi (10 soal)
+
+Target 32/40; 1 konsep, 2 penjelasan/metode, 1 batas/hasil setiap soal.
+
+1. Desain diagnostic re-deklarasi x dengan dua deklarasi. Field penting?
+2. Hitung posisi skalar dan byte untuk é pada 'aé\nx'.
+3. Input model emit ; emit 4; let ; emit 6;. Apa recovery hasil dan boleh eksekusi?
+4. Nusa math private helper, app import math as m. Jelaskan m.twice vs m.helper.
+5. Graph a→b,c; b→d; c→d; d kosong. Dengan daftar dep [b,c], urutan DFS?
+6. Modul A dan B saling merujuk fungsi tapi tidak membaca initializer nilai. Apakah harus dilarang universal?
+7. Interface pool mengembalikan Error Full saat penuh tanpa mutasi. Uji negative?
+8. REPL error pada submission setelah efek I/O. Bolehkah menjanjikan rollback?
+9. Strategi semantic test short-circuit if/and?
+10. Formatter mengubah nama lokal tanpa memperhitungkan binding dan menyebabkan capture. Apa bukti kesalahan?
+
+#### Solusi latihan
+
+1. Leksikal.
+2. Sintaks, ekspresi hilang.
+3. Semantik statis.
+4. Runtime.
+5. Warning tidak otomatis menolak program; error mengikuti kebijakan penolakan.
+6. [4,5).
+7. [8,10).
+8. Rentang kosong pada posisi 3.
+9. [1,3).
+10. Tidak, Unicode/tab/font dan unit posisi berbeda.
+11. Menganalisis bagian lain setelah error.
+12. Tidak.
+13. Dapat berada di string atau konstruksi bersarang.
+14. Recovery harus mengonsumsi input atau berpindah state, tidak loop tanpa perubahan.
+15. Error sekunder/beruntun akibat root-cause sebelumnya.
+16. Pemetaan nama dalam lingkup.
+17. Tidak selalu.
+18. Tidak menurut kontrak.
+19. Qualified name/alias berbeda.
+20. 2 dan 1 menurut model.
+21. locale, format, app.
+22. Tolak cycle.
+23. Active ada di jalur saat ini; done sudah selesai semua dependency.
+24. Menghindari recursion loading tak berbatas/reload duplikat; object dapat belum siap.
+25. Tidak.
+26. Syarat sebelum operasi.
+27. Syarat sesudah operasi sesuai kontrak.
+28. Tidak jika FIFO dijanjikan.
+29. 4.
+30. Tipe/operasi publik dengan representasi tersembunyi.
+31. Read-eval-print loop.
+32. Environment dapat dipertahankan antarsubmission.
+33. Tidak.
+34. Meminta input lanjutan sesuai grammar.
+35. Sama semantik untuk program/state awal yang dipersamakan menurut kontrak.
+36. Bandingkan hasil/efek/error dengan acuan independen.
+37. Input salah ditolak sesuai kontrak.
+38. Transformasi semantik-preserving dibandingkan hasilnya.
+39. Tidak.
+40. Tidak tanpa kontrak yang juga menjaga unsur tersebut.
+
+#### Solusi evaluasi
+
+1. Kode/tahap static, primary span deklarasi kedua, secondary span pertama, pesan dan severity; jangan tebakan solusi dianggap benar.
+2. é skalar index1, byte span [1,3); baris1 kolom2. Byte2 tengah UTF-8 bukan boundary.
+3. Node emit4,emit6; dua diagnostic bad-statement. Tidak menjalankan program invalid.
+4. twice publik dan helper tidak diekspor; hanya yang pertama diizinkan dari app.
+5. d,b,c,a; d sekali.
+6. Tidak; desain dapat memisahkan deklarasi dan init. Model ketat menolak siklus eager, bahasa lain dapat mengizinkan dengan kontrak.
+7. Buat pool cap1, isi satu, put kedua -> Full; size dan item tetap.
+8. Tidak tanpa mekanisme rollback nyata; dokumentasikan efek yang sudah terjadi dan state.
+9. Cabang yang tidak dipilih berisi operasi yang akan error/efek teramati; pastikan tidak terjadi, serta branch terpilih memberi hasil benar.
+10. Test equivalence AST/binding atau evaluasi sebelum-sesudah; alpha-renaming hanya sah apabila nama fresh dan menghindari capture.
+
+#### Kredit dan batas sumber
+
+- K44 Robert Nystrom, Crafting Interpreters, author source [Scanning](https://github.com/munificent/craftinginterpreters/blob/master/book/scanning.md), [Parsing Expressions](https://github.com/munificent/craftinginterpreters/blob/master/book/parsing-expressions.md), [Evaluating Expressions](https://github.com/munificent/craftinginterpreters/blob/master/book/evaluating-expressions.md), [Resolving and Binding](https://github.com/munificent/craftinginterpreters/blob/master/book/resolving-and-binding.md). Actual blobs masing-masing 8fb9418ca82e32d19f7b13bd6dab5c95ecd45b71, e895372cacc88d0158d6f5f254c579d20b394c0b, 5970150c08d94f8be9ee4bcd9ad96df44d8ea05a, a663c38aad0796d0daa9841eb175d3d014c6dd4c. Materi diagnostic, panic recovery, semantic binding, REPL; tidak mengatribusikan module system Nusa pada Lox.
+- K45 Shriram Krishnamurthi, [PLAI v3.2.5 (2025-07-14)](https://www.plai.org/3/5/plai-v325.pdf), pp.26–29 (source metadata dan evaluator testing), pp.117–118 (failed judgments/diagnostic semantik). Sumber CC BY-NC-SA; tidak mereproduksi prosa/kode sumber, contoh dan soal original.
+- K46 Robert Harper, [PFPL Supplement: Types for Program Modules](https://www.cs.cmu.edu/~rwh/pfpl/supplements/modules.pdf), pp.1–3 fragments tersedia pada indeks publik penulis: pemisahan interface/implementation, abstract types dan hierarchy. PDF lengkap tidak dapat dibuka melalui pembacaan ini; jangan menafsirkan sebagai cakupan seluruh PFPL.
+- K47 [Python 3.14 Language Reference §§5.3–5.4](https://docs.python.org/3.14/reference/import.html), pembanding import search, module initialization, cache/cycle failure; tidak menyamakan Python dengan Nusa.
+
+Kode model Python dan seluruh latihan original; gate CI menjalankan fixture yang ditandai. Tidak mengklaim implementasi lengkap lexer/parser, module runtime, editor/IDE, atau seluruh perilaku bahasa nyata.
+
+### Bab 11.1 A — Mengevaluasi keputusan desain bahasa
+
+Sebelumnya kita mengembangkan komponen semantik: nilai, binding, fungsi, tipe, efek, kontrol, runtime, diagnostic dan modul. Sekarang kita melihat bagaimana seorang perancang memilih di antara alternatif tersebut. Bahasa yang baik bukan daftar fitur sebanyak mungkin; ia adalah seperangkat kontrak yang cocok untuk kebutuhan tertentu.
+
+Kita akan memakai Nusa-Rules, sebuah DSL (domain-specific language, bahasa khusus domain) orisinal untuk aturan klasifikasi angka dan event lokal. Contoh ini bukan produk yang sudah dibuat, bukan bahasa keamanan dunia nyata, dan bukan compiler lengkap. Ia membantu mengevaluasi keputusan sebelum menulis banyak implementasi.
+
+#### PLD11.01 — Use case, sasaran dan kriteria desain bahasa
+
+*Use case* berarti bentuk kebutuhan atau cara penggunaan. Kriteria desain adalah ukuran yang dipakai untuk menilai pilihan. Kita mulai dari pekerjaan yang ingin dilakukan pengguna, bukan dari daftar keyword.
+
+Bayangkan pengguna ingin menulis aturan sederhana: jika skor risiko melebihi batas, keluarkan tag warning; jika tidak, tag normal. Mereka ingin menjalankan ribuan aturan yang dapat dijelaskan, direproduksi, dan dibatasi waktu/akses. Mereka tidak membutuhkan akses filesystem, jaringan, pointer atau plugin native.
+
+Nusa-Rules menetapkan tujuan:
+
+- Semantik deterministik untuk input dan capability model yang sama.
+- Syntax kecil, aturan tipe jelas, diagnostic yang menunjuk lokasi.
+- Operasi angka integer dalam rentang −32768..32767; overflow menjadi error, bukan wrap.
+- Boolean hanya true/false; if hanya mengevaluasi cabang terpilih.
+- Tidak memiliki akses I/O ambient; efek melalui capability yang diberikan.
+- Model eksekusi memiliki kuota langkah dan batas output.
+
+Non-goal (hal yang sengaja tidak dikejar): bahasa serbaguna, optimisasi native CPU maksimum, akses arbitrary host, penggunaan sebagai sandbox produksi tanpa audit, dan kompatibilitas langsung dengan sintaks bahasa lain.
+
+Bandingkan tiga pengguna hipotetis:
+
+| Kebutuhan | Pilihan desain yang mungkin |
+| --- | --- |
+| Aturan keputusan terkontrol | DSL kecil, efek terbatas, unit test semantik |
+| Script aplikasi umum | Library luas, module system, ergonomi dinamis |
+| Sistem low-level | Kontrol layout/lifetime, interop ABI, biaya runtime yang dapat diukur |
+
+Tidak ada satu tabel ranking yang membuktikan semua pilihan universal. Fitur yang membantu aplikasi umum, misalnya runtime reflection penuh, bisa menyulitkan audit DSL terbatas. Sebaliknya bahasa terlalu sempit menambah biaya jika pengguna perlu ekspresi di luar domain.
+
+Untuk memilih, tulis contoh alur kerja dan kriteria yang dapat diuji: ketepatan diagnosis, jumlah konsep yang harus dipahami, reproducibility, keamanan, interop, biaya runtime/memori, dan biaya implementasi. Pisahkan sasaran kualitas seperti "mudah dipahami" dari metrik yang harus diukur, misalnya waktu pengguna menemukan error.
+
+**Landasan pengetahuan.** Desain dibenarkan melalui kebutuhan, aturan semantik, prototipe dan bukti penggunaan. Bahasa tidak menjadi lebih baik hanya karena memiliki fitur lebih banyak.
+
+#### PLD11.02 — Pilihan semantik dan spesifikasi yang dapat diuji
+
+*Specification* adalah dokumen atau sistem aturan yang menyatakan perilaku yang wajib dipenuhi. Semantik dapat dinyatakan melalui aturan operasional, denotasional atau aksiomatis, bergantung pertanyaan. Untuk model kecil, kita tulis perilaku evaluator secara langsung.
+
+Tipe Nusa-Rules: Int16, Bool, Tag. Int16 adalah bilangan bulat dalam rentang yang disebut. Operasi tambah menerima dua Int16 dan menghasilkan Int16 bila jumlah dalam rentang; jika tidak, error Overflow. Bool tidak dianggap integer. Tag adalah simbol keluaran dari himpunan yang disepakati.
+
+Contoh:
+
+```math
+32767+1=32768
+```
+
+Karena 32768 di luar rentang, hasil Nusa-Rules adalah error Overflow. Bahasa lain mungkin memakai integer arbitrary precision atau wrap. Tidak ada pilihan yang otomatis benar untuk semua bahasa.
+
+Untuk if, spesifikasi: evaluasi condition; bila bukan Bool, error; bila true evaluasi hanya then; bila false evaluasi hanya else. Dengan demikian:
+
+```text
+if true then 4 else (32767 + 1)
+```
+
+berhasil menghasilkan 4: cabang overflow tidak dievaluasi. Bila language type checker tetap menganalisis kedua cabang secara statis, itu berbeda dari menjalankan kedua cabang; keduanya harus well-typed tetapi efek runtime hanya cabang terpilih.
+
+Evaluasi operator juga membutuhkan urutan. Misal kedua operand menghasilkan event, bahasa harus menyatakan apakah kiri dahulu, kanan dahulu, atau urutan tidak ditetapkan. Jika memilih kiri dahulu, efek dapat diuji melalui trace.
+
+Tiga versi semantics yang berbeda dapat berbagi syntax if. Desain bukan "pakai if seperti bahasa X" melainkan keputusan: tipe test, jumlah cabang, langkah evaluasi, nilai hasil dan error.
+
+Fixture evaluator Python berikut mengimplementasikan subset Int16/Bool/add/if. Kita sengaja tidak meneruskan perilaku bool Python sebagai subclass int; pengecekan type(v) is int penting untuk menjaga desain.
+
+<!-- python-test: pld11-semantic-choices -->
+```python
+LO, HI = -32768, 32767
+
+def checked_int(x):
+    if type(x) is not int:
+        raise ValueError("Type")
+    if not LO <= x <= HI:
+        raise ValueError("Overflow")
+    return x
+
+def eval_expr(e):
+    op = e[0]
+    if op=="int":
+        return checked_int(e[1])
+    if op=="bool":
+        if type(e[1]) is not bool:
+            raise ValueError("Type")
+        return e[1]
+    if op=="add":
+        a=checked_int(eval_expr(e[1]))
+        b=checked_int(eval_expr(e[2]))
+        return checked_int(a+b)
+    if op=="if":
+        c=eval_expr(e[1])
+        if type(c) is not bool:
+            raise ValueError("Type")
+        return eval_expr(e[2] if c else e[3])
+    raise ValueError("BadAST")
+
+overflow = ("add",("int",32767),("int",1))
+assert eval_expr(("if",("bool",True),("int",4),overflow))==4
+assert eval_expr(("add",("int",-10),("int",6)))==-4
+for expr, message in [
+    (overflow,"Overflow"),
+    (("add",("bool",True),("int",1)),"Type"),
+    (("if",("int",0),("int",1),("int",2)),"Type"),
+    (("int",-32769),"Overflow")
+]:
+    try:
+        eval_expr(expr)
+    except ValueError as err:
+        assert str(err)==message
+    else:
+        raise AssertionError("invalid program accepted")
+```
+
+Fixture mengevaluasi AST yang dipersiapkan; ia tidak memvalidasi syntax/jenis node malformed arbitrer atau melakukan type checking statis. Program di atas mendemonstrasikan beberapa pilihan semantik yang berbeda dari host Python.
+
+**Landasan pengetahuan.** Sumber kebenaran adalah spesifikasi yang dinyatakan. Jika implementasi host membantu aritmetika atau boolean, pastikan aturan host tidak menyelinap tanpa sadar ke bahasa yang dirancang.
+
+#### PLD11.03 — Surface syntax, core language dan desugaring
+
+*Surface syntax* adalah bentuk yang ditulis programmer. *Core language* adalah himpunan konstruk inti yang memberi dasar semantik. Desugaring mengubah kemudahan syntax menjadi bentuk core yang lebih sederhana.
+
+Misalkan surface memiliki unless c then a else b. Kita definisikan desugaring:
+
+```text
+unless c then a else b
+    -> if c then b else a
+```
+
+Dengan guard bool dan evaluasi satu cabang, transformasi ini mempertahankan efek dan hasil. Jika c=true, kedua bentuk memilih b; jika c=false, memilih a; jika c error, kedua bentuk propagasi error yang sama.
+
+Counterexample: syntax twice(e) dimaksudkan mengevaluasi e sekali lalu menggandakan hasil. Transformasi e+e mengeksekusi e dua kali. Jika e menghasilkan event, jumlah event berubah; jika e mengonsumsi input, nilainya mungkin berbeda. Desugaring yang lebih tepat membentuk let fresh = e in fresh+fresh, dengan nama fresh yang tak menangkap nama program.
+
+*Hygiene* berarti menjaga binding dan scope dalam ekspansi macro sehingga identifier baru tidak secara tak sengaja merujuk atau menutupi binding lain. Nama "__temp" tidak otomatis fresh jika pengguna boleh memakai nama itu. Implementasi dapat memakai identitas simbol unik atau mekanisme macro hygienic.
+
+Tidak semua fitur harus sugar. Jika fitur membutuhkan semantik baru, misalnya concurrency yang tidak bisa direduksi ke operasi core tanpa memperluas state/scheduling, tambahkan konstruk dan aturan yang sesuai. Menyebut fitur "hanya syntax sugar" membutuhkan bukti transformasi preserving semantics.
+
+Kode model berikut membandingkan meaning surface twice dengan desugaring let yang memakai binder fresh. Event direpresentasikan daftar lokal, bukan I/O nyata.
+
+<!-- python-test: pld11-desugar-effects -->
+```python
+def run(e, env, trace):
+    op=e[0]
+    if op=="num":
+        return e[1]
+    if op=="var":
+        return env[e[1]]
+    if op=="event":
+        trace.append(e[1])
+        return e[2]
+    if op=="add":
+        return run(e[1],env,trace)+run(e[2],env,trace)
+    if op=="let":
+        _,name,expr,body=e
+        value=run(expr,env,trace)
+        return run(body,{**env,name:value},trace)
+    if op=="twice":
+        v=run(e[1],env,trace)
+        return v+v
+    raise ValueError("unknown AST")
+
+def lower_twice(expr):
+    fresh = object()  # unique binder identity, not a user spelling
+    return ("let",fresh,expr,("add",("var",fresh),("var",fresh)))
+
+surface=("twice",("event","read-model",3))
+a,b,c=[],[],[]
+assert run(surface,{},a)==6 and a==["read-model"]
+assert run(lower_twice(surface[1]),{},b)==6 and b==a
+naive=("add",surface[1],surface[1])
+assert run(naive,{},c)==6 and c==["read-model","read-model"]
+assert run(lower_twice(("var","tmp")),{"tmp":9},[])==18
+```
+
+Model menggunakan integer Python pada bab ini hanya untuk demonstrasi event kecil (bukan model overflow Int16 sebelumnya). Binder object fresh dipakai sebagai key environment model; ia tidak menjadi nama literal dalam program pengguna.
+
+**Landasan pengetahuan.** Kesetaraan desugaring harus mencakup nilai, error, efek, scope dan urutan evaluasi yang dimiliki fitur. Test hasil angka saja dapat melewatkan perbedaan efek.
+
+#### PLD11.04 — Extensibility, abstraction dan reification
+
+*Extensibility* berarti kemampuan memperluas sistem tanpa perubahan yang tidak terkontrol. Abstraction menyembunyikan detail tertentu di balik interface. *Reification* berasal dari gagasan menjadikan sesuatu sebagai objek: aspek yang sebelumnya implisit menjadi nilai yang dapat diproses program.
+
+Misal Nusa-Rules awalnya memiliki operasi add dan compare. Kita ingin menambah tag rule buatan pengguna. Pilihan:
+
+1. Tambah syntax dan constructor AST baru beserta aturan evaluator/type checker.
+2. Gunakan fungsi/library jika core sudah cukup.
+3. Gunakan macro/desugaring jika perilaku dapat dipetakan secara sah.
+4. Gunakan extension mechanism yang menerima AST atau metadata, dengan batasan validasi.
+
+Pilihan library mengurangi perubahan core dan parser. Macro membantu mengurangi repetisi tapi memperkenalkan persoalan hygiene, diagnostics dan ekspansi. Reflection (introspeksi struktur saat runtime) dapat meningkatkan kemampuan plugin tetapi mengurangi kepastian static analysis dan kompatibilitas representasi internal.
+
+Sebagai reification, aturan internal "apakah evaluasi sukses" dapat diwujudkan sebagai Result(value,error). Programmer dapat meneruskan Result ke fungsi, memeriksa dan menggabungkannya. Jika error awalnya exception yang mengubah control flow, mengubahnya menjadi Result mengubah interface dan cara propagasi; tidak boleh disamakan tanpa aturan.
+
+Contoh reification lain: AST menjadi data yang dapat dianalisis tool. Ini mendukung formatter atau analyzer. Tetapi memberi hak menjalankan sembarang AST dari input luar merupakan keputusan authority; representasi syntax tidak sama dengan izin eksekusi.
+
+Pikirkan dua dimensi extensibility: menambah bentuk data (variasi baru AST) dan menambah operasi atas data (evaluator, printer, type checker). Model fungsi dengan pattern matching mudah menambah operasi baru jika semua constructor stabil, namun menambah constructor dapat memerlukan memperbarui tiap operasi. Model object dengan dispatch dapat membantu menambah variasi baru tetapi operasi baru atas semua variasi bisa lebih sulit. Ini dikenal sebagai trade-off yang berkaitan dengan expression problem.
+
+**Landasan pengetahuan.** Pilihan extension mechanism dinilai dengan contoh perubahan yang nyata: berapa bagian yang harus diubah, aturan mana tetap sah, apakah error lama masih jelas, dan apakah interface internal bocor menjadi kontrak publik yang sulit diubah.
+
+#### PLD11.05 — Efek, lifetime dan interoperability trade-off
+
+*Effect* adalah konsekuensi komputasi selain menghasilkan nilai biasa, misalnya mutation, exception, I/O atau control transfer. *Lifetime* adalah rentang ketika suatu nilai/resource sah dipakai. *Interoperability* berarti dua sistem bisa bertukar data atau melakukan panggilan dengan kontrak yang dipahami bersama.
+
+Nusa-Rules memilih fungsi matematika murni sebagai default. Tag emit adalah efek yang dibatasi dan dapat ditelusuri. Kita tidak memilih pure semata karena dianggap "selalu cepat"; alasannya ialah lebih mudah menjelaskan, mengulang dan menguji aturan domain.
+
+Bahasa lain dapat memakai exception, Result, state monad, effect handler atau akses mutasi biasa. Effect handler memungkinkan program menyerahkan efek ke handler yang sesuai, dengan semantik tertentu tentang continuation. Contoh OCaml 5.3 mendokumentasikan effect handlers; bahasa tersebut tidak menjamin secara statis seluruh efek yang dilakukan pasti ditangani. Desain effect safety berbeda dari sekadar memiliki mekanisme handler.
+
+Pengelolaan memori juga pilihan desain:
+
+| Pilihan | Manfaat | Biaya / batas |
+| --- | --- | --- |
+| Garbage collection | Lifetime banyak objek otomatis | Overhead memory/collector dan kemungkinan pause |
+| Manual ownership | Kontrol eksplisit atas alokasi/release | Risiko leak/use-after-free jika kontrak salah |
+| Ownership/borrow terverifikasi | Banyak kesalahan lifetime ditolak sebelum runtime | Pembatasan dan kompleksitas model ownership |
+| Region/arena | Pelepasan kelompok resource sederhana | Objek tidak boleh melampaui lifetime region tanpa aturan |
+
+Garbage collection menangani keterjangkauan memori menurut model, bukan otomatis menutup file/socket tepat saat diperlukan. Resource eksternal memerlukan kontrak close/RAII/using atau mekanisme yang sesuai.
+
+Rust menjadi contoh bahasa yang memeriksa ownership/borrow dan lifetime reference sejak compile time dalam bagian bahasa aman; penggunaan unsafe dan FFI mempunyai kewajiban tambahan. Lifetime annotation tidak memperpanjang objek yang sudah mati, melainkan menyatakan hubungan validitas reference.
+
+FFI (foreign function interface) memungkinkan memanggil kode dari bahasa lain. Tentukan layout data, calling convention, ownership buffer, siapa mengalokasi/melepas, aturan panic/exception lintas boundary, encoding teks dan concurrency. FFI cepat tidak berarti aman jika pointer atau lifetime dilanggar.
+
+Untuk Nusa-Rules yang sengaja terbatas, kita memilih adapter host menerima nilai Int16/Bool/Tag yang sudah divalidasi dan mengembalikan Result dengan error yang jelas, bukan pointer host raw. Ini membatasi fleksibilitas tetapi memudahkan audit domain.
+
+**Landasan pengetahuan.** Trade-off harus terikat pada workload dan kemampuan yang dibutuhkan. Pembahasan teori lifetime tidak membuktikan implementasi produksi aman; test batas, proof/protocol dan audit FFI tetap diperlukan.
+
+#### PLD11.06 — Compatibility, versioning dan evolution
+
+*Compatibility* berarti kemampuan perubahan mempertahankan kontrak yang relevan bagi pengguna lama. *Versioning* memberi identitas versi. *Evolution* adalah perubahan bahasa dari waktu ke waktu.
+
+Pisahkan beberapa jenis kompatibilitas:
+
+- Source compatibility: source lama tetap diterima.
+- Semantic compatibility: arti/perilaku yang dijanjikan pada program lama tetap berlaku.
+- Binary compatibility: artefak/ABI lama dapat dipakai pada lingkungan baru yang relevan.
+- Tooling compatibility: editor, debug info dan format tooling tetap dapat bekerja menurut versi.
+
+Misal Nusa-Rules v1 memakai checked Int16. V2 menambah operator saturating_add yang hanya berlaku saat eksplisit digunakan. Program lama yang memakai add masih mendapat Overflow pada 32767+1. Perubahan ini dapat kompatibel secara semantik bagi program lama, bila keyword/operator baru tidak berbenturan dengan identifier lama dan aturan parser/type checker tetap konsisten.
+
+Sebaliknya v2 diam-diam mengubah add menjadi saturasi (32767+1 menghasilkan 32767) akan mengubah semantik. Source lama tetap parse, tetapi hasil/error berubah. Maka source-compatible tidak otomatis semantic-compatible.
+
+Untuk evolusi terencana, tulis versi bahasa (misalnya file header), migration guide, feature flag/edition bila cocok, deprecation warning yang jelas dan test corpus program lama. Jangan memakai flag tersembunyi yang membuat behavior tanpa versi tidak dapat ditentukan.
+
+Contoh jika fitur baru merupakan keyword "rule". Dalam v1, rule mungkin identifier sah. Jika v2 menjadikannya keyword global, source lama let rule=... gagal parse. Pilihan mitigasi: contextual keyword, versi/edition baru atau migrasi eksplisit. Setiap pilihan punya biaya grammar dan tooling.
+
+Metamorphic compatibility test dapat menjalankan corpus v1 melalui v2 dengan mode v1 dan membandingkan observasi yang dijanjikan. Program baru menggunakan fitur v2 punya test sendiri. Jangan menganggap hasil kompatibel hanya karena corpus tidak error; periksa nilai, efek dan diagnostic yang merupakan bagian kontrak.
+
+**Landasan pengetahuan.** Kompatibilitas adalah relasi terhadap versi, domain program dan observasi tertentu. Tidak ada label universal "backward compatible" tanpa menyebut apa yang dipertahankan.
+
+#### PLD11.07 — Determinism, observability dan semantic trace
+
+*Determinism* berarti hasil/langkah yang relevan ditentukan oleh input dan keadaan awal menurut model, tanpa pilihan tak ditetapkan. *Observability* berarti apa yang dapat dikenali pengguna dari luar, misalnya nilai akhir, event, error, urutan efek, atau waktu jika kontrak menyatakannya.
+
+Dua interpreter dapat menghasilkan nilai yang sama tetapi event berbeda. Jika event merupakan bagian kontrak, dua hasil tidak ekuivalen. Pada model Nusa-Rules, observasi adalah nilai akhir atau error terstruktur, serta urutan tag yang dipublikasikan; bukan waktu dinding atau alamat memori host.
+
+Misal add(e1,e2) mengevaluasi dua operand dalam urutan kiri-ke-kanan. e1 menghasilkan tag A dan nilai 1, e2 tag B dan nilai 2. Hasil nilai 3, trace [A,B]. Evaluator kanan-ke-kiri menghasilkan 3, trace [B,A]; berbeda menurut definisi observasi.
+
+Jika bahasa hanya mengizinkan efek tag ketika emit berjalan, dan expression arithmetic pure, reorder beberapa expression pure mungkin tidak berbeda secara observable, dengan syarat error/termination dan numeric rounding juga dipertahankan.
+
+Pseudo-random dapat deterministik jika algoritme, seed, state, dan urutan pemanggilan ditetapkan. Waktu aktual atau input perangkat berasal dari lingkungan; agar reproducible, berikan input tersebut secara eksplisit atau rekam trace. Jangan mencampur determinisme model dengan determinisme hardware/OS universal.
+
+Concurrency menambah pilihan scheduling. Sebuah bahasa dapat menetapkan deterministic scheduler pada subset atau mengizinkan beberapa trace sesuai memory model. Jangan menjanjikan bahwa all concurrent program deterministik hanya karena interpreter satu thread.
+
+Untuk Nusa-Rules kita mulai dengan execution step deterministik. State terdiri dari environment, nilai sementara, event log dan budget. Test membandingkan trace serta nilai akhir, bukan hanya exit code. Jika dua state memiliki hasil sama namun jumlah langkah berbeda, apakah dianggap ekuivalen? Itu tergantung kontrak resource; karena model menjanjikan budget, jumlah langkah dapat relevan ketika satu program mencapai batas lebih cepat.
+
+**Landasan pengetahuan.** Kesetaraan semantik harus menyatakan observasi yang dibandingkan. Klaim deterministik perlu mencakup semua input/efek yang diizinkan, bukan hanya ulang satu run.
+
+#### PLD11.08 — Security capability dan pembatasan resource
+
+*Capability* berarti kemampuan/hak yang diberikan melalui suatu handle atau mekanisme eksplisit, bukan otoritas yang otomatis dimiliki program. *Sandbox* adalah lingkungan yang membatasi akses program. *Resource bound* adalah batas konsumsi sumber daya seperti langkah, heap, recursion depth, ukuran output atau waktu.
+
+Nusa-Rules tidak memberikan API filesystem atau jaringan secara default. Program hanya dapat menggunakan capability yang host berikan untuk tugas. Contoh capability emit_tag menerima Tag dari himpunan yang dibolehkan dan menambah event pada daftar lokal dengan kuota. Tidak ada API eval host, pointer bebas, dynamic library loading atau ambient path.
+
+Prinsip least privilege berarti berikan hanya kemampuan yang diperlukan. Jika suatu script hanya butuh menilai input angka, jangan memberinya kemampuan menulis file. Jika suatu capability mempunyai batas resource, ini harus ditegakkan oleh host, bukan sekadar janji dokumentasi.
+
+Sebagai pembanding, spesifikasi WebAssembly Core menjelaskan bahwa interaksi lingkungan dilakukan melalui fungsi yang disediakan embedder dan diimpor module; embedder menentukan kebijakan akses. Memory safety core tidak sama dengan jaminan semua embedding/policy aman. Host function yang memperluas authority dapat mengubah risiko. WebAssembly juga tidak memberi klaim bahwa side channel hardware atau bug implementasi mustahil.
+
+Fuel adalah budget langkah abstrak. Jika program mulai dengan budget B, setiap langkah sah menggunakan satu unit, langkah berikut ditolak saat nol. Untuk B=3, tiga instruksi selesai; instruksi keempat tidak dieksekusi. Ini bukan jaminan latency dunia nyata: satu langkah dapat punya biaya berbeda, host function dapat memerlukan batas waktu sendiri, alokasi/resource terpisah juga harus dibatasi.
+
+Kode Python berikut model VM sekuensial kecil dengan authority allowlist dan kuota fuel/output. Hanya mempunyai opcode dummy tick dan emit. Input adalah list tuple yang sudah disediakan oleh test, efeknya list lokal. Ia bukan sandbox Python: jangan menjalankan kode tidak dikenal dengan interpreter host ini atau memberi objek callable dari pihak bebas.
+
+<!-- python-test: pld11-capability-budget -->
+```python
+def run(program, fuel, allow_emit, max_output):
+    if type(fuel) is not int or fuel<0:
+        raise ValueError("bad fuel")
+    if type(max_output) is not int or max_output<0:
+        raise ValueError("bad output limit")
+    if type(allow_emit) is not bool:
+        raise ValueError("bad capability")
+    events = []
+    for ins in program:
+        if fuel==0:
+            return "Fuel",events,fuel
+        fuel-=1
+        if ins==("tick",):
+            continue
+        if (len(ins)==2 and ins[0]=="emit"
+                and ins[1] in ("normal","warning")):
+            if not allow_emit:
+                return "Denied",events,fuel
+            if len(events)>=max_output:
+                return "OutputLimit",events,fuel
+            events.append(ins[1])
+        else:
+            return "BadInstruction",events,fuel
+    return "OK",events,fuel
+
+assert run([("tick",),("emit","normal")],2,True,1)==("OK",["normal"],0)
+assert run([("tick",),("emit","normal")],1,True,1)==("Fuel",[],0)
+assert run([("emit","warning")],1,False,1)==("Denied",[],0)
+assert run([("emit","normal"),("emit","warning")],2,True,1)==("OutputLimit",["normal"],0)
+assert run([("read-file",)],1,True,1)==("BadInstruction",[],0)
+assert run([],0,False,0)==("OK",[],0)
+```
+
+Kebijakan model mempertahankan event yang sudah dipublikasikan ketika terjadi error berikut. Ini membuat trace failure eksplisit, bukan menjanjikan rollback. Budget didecrement untuk setiap instruction yang dicoba sebelum validasi opcode; instruksi tidak sah mengonsumsi fuel satu pada model ini. Pilihan lain mungkin menolak program sebelum eksekusi; tetapkan dengan jelas.
+
+Resource safety nyata mencakup stack/depth, memory, decoding input, output accumulation, biaya host callback dan concurrency. Test fuel untuk list finite tidak membuktikan untrusted code aman atau termination universal. Threat model harus menyatakan aset, pihak penyerang, kemampuan dan trust boundary. Sandbox produksi memerlukan validasi vertikal, isolasi sistem, audit implementasi, batas memori/CPU, dan kebijakan host yang ditegakkan.
+
+**Landasan pengetahuan.** Klaim keamanan adalah klaim tentang model ancaman yang jelas dan bukti bahwa kontrak akses benar-benar ditegakkan. Fitur bahasa, type checker, atau satu pengujian saja bukan sertifikat keamanan.
+
+
+#### Latihan bertahap (40 soal)
+
+Lima soal per unit. Tulis alasan desain dan kontrak yang dipakai.
+
+1. Apa use case?
+2. Mengapa Nusa-Rules tidak memberi API file default?
+3. Apa non-goal?
+4. Apa metrik praktis usability diagnostic?
+5. Apakah fitur lebih banyak otomatis lebih baik?
+6. Nusa-Rules add 32766+1. Hasil?
+7. 32767+1?
+8. Bool true ditambah Int16 1?
+9. If false then overflow else 8. Hasil runtime?
+10. Apa beda check tipe dua cabang dan eval dua cabang?
+11. Desugar unless c then a else b?
+12. Unless false then 5 else 8. Hasil?
+13. twice(event 3) yang didefinisikan satu evaluasi menghasilkan nilai/trace?
+14. Mengapa e+e salah sebagai twice jika e berefek?
+15. Apa hygiene?
+16. Kapan library lebih cocok daripada tambah syntax?
+17. Apa reification?
+18. Apa risiko reflection penuh pada DSL terbatas?
+19. Apa expression problem trade-off?
+20. Apakah AST sebagai data otomatis izin menjalankannya?
+21. Apa effect?
+22. Garbage collector selalu menutup socket tepat waktu?
+23. Apa lifetime reference?
+24. Lifetime annotation memperpanjang resource mati?
+25. Sebutkan tiga kontrak FFI.
+26. Apa source compatibility?
+27. Apa semantic compatibility?
+28. Int16 add checked diubah saturating. Source kompatibel, semantik?
+29. Keyword baru rule menabrak identifier lama. Risiko?
+30. Apa fungsi version pin pada corpus lama?
+31. Apa determinism?
+32. Nilai sama, trace [A,B] vs [B,A]. Setara jika event observable?
+33. Apakah seed tanpa algoritme dan state cukup untuk reproducibility random?
+34. Waktu dinding berasal dari mana?
+35. Apakah interpreter single-thread membuktikan seluruh concurrency deterministik?
+36. Apa capability?
+37. Apa least privilege?
+38. Fuel=3, empat instruksi sah. Berapa dapat selesai?
+39. Apakah fuel steps sama dengan batas wall clock?
+40. Apakah sandbox model Python merupakan sandbox produksi?
+
+#### Evaluasi (10 soal)
+
+Target 32/40. 1 konsep, 2 analisis/kontrak, 1 jawaban dan batas bukti.
+
+1. Buat tiga kriteria dan dua non-goal DSL aturan yang terbatas.
+2. Bandingkan Int16 checked, wrapping dan arbitrary precision untuk 32767+1.
+3. Buktikan desugar unless dengan dua nilai Bool dan kondisi error.
+4. twice(e) dengan e menghasilkan satu event E dan nilai7. Bandingkan let fresh vs e+e.
+5. Kapan extension harus menambah core, bukan sugar?
+6. Desain FFI yang menerima buffer pinjaman dan mengembalikan error.
+7. V2 menambah saturating_add tanpa mengubah add. Apa yang harus diuji untuk compatibility?
+8. Nilai hasil sama, evaluator menghabiskan 3 vs 5 step, budget 4. Apakah keduanya setara?
+9. Nusa model fuel2, emit normal lalu emit warning, max output1. Hasil?
+10. Mengapa memory-safe core/VM tidak membuktikan embedding aman?
+
+#### Solusi latihan
+
+1. Kebutuhan/cara penggunaan yang ingin dipenuhi.
+2. Domain aturan tidak membutuhkannya; mengurangi authority.
+3. Hal yang sengaja di luar ruang lingkup.
+4. Contoh waktu pengguna menemukan dan memperbaiki error; perlu ukur.
+5. Tidak, trade-off terhadap kebutuhan.
+6. 32767.
+7. Overflow.
+8. Type error.
+9. 8, cabang then tidak dievaluasi; diasumsikan statically valid.
+10. Checker menganalisis potensi tipe; evaluator menjalankan cabang terpilih.
+11. if c then b else a.
+12. 5.
+13. 6, satu event.
+14. Evaluasi dua kali mengubah trace.
+15. Menjaga binding agar ekspansi tidak mengalami capture tak sengaja.
+16. Jika core sudah dapat menyatakan perilaku dan fitur bisa dikemas sebagai fungsi.
+17. Aspek implisit dijadikan objek/nilai yang dapat diproses.
+18. Meningkatkan authority/ketidakpastian analisis dan kebocoran representasi.
+19. Mempermudah tambah variasi data vs tambah operasi tanpa mengubah banyak kode.
+20. Tidak.
+21. Konsekuensi seperti mutasi, I/O, exception, control transfer selain nilai.
+22. Tidak, resource eksternal perlu kontrak pelepasan.
+23. Rentang ketika reference sah digunakan.
+24. Tidak, menyatakan hubungan validitas.
+25. ABI/layout, ownership/lifetime, encoding/error/threading.
+26. Source lama tetap diterima.
+27. Perilaku program lama yang dijanjikan tetap sama.
+28. Tidak pada overflow.
+29. Source break, mitigasi contextual keyword/edition/migrasi.
+30. Mengikat aturan dan observasi yang diharapkan.
+31. Perilaku relevan ditentukan oleh input/state/model yang sama.
+32. Tidak.
+33. Tidak.
+34. Lingkungan; masukkan eksplisit bila perlu reproducible.
+35. Tidak.
+36. Hak/kemampuan yang diberikan eksplisit.
+37. Hanya memberikan authority yang dibutuhkan.
+38. Tiga, keempat ditolak.
+39. Tidak; biaya langkah/host bisa berbeda.
+40. Tidak, hanya fixture dengan state lokal.
+
+#### Solusi evaluasi
+
+1. Contoh deterministic trace, diagnostics jelas, fuel/capability enforced; non-goal native arbitrary pointers dan full filesystem/network. Sesuaikan domain.
+2. Checked Overflow; wrap signed 16-bit menjadi −32768; arbitrary precision 32768. Ini tiga kontrak berbeda.
+3. true memilih b, false memilih a, error condition propagasi sebelum branch; sama dengan if c then b else a.
+4. Keduanya nilai14 pada model, let fresh trace [E], e+e [E,E]. Hanya bentuk let mempertahankan evaluasi sekali.
+5. Jika perilaku baru tidak dapat diekspresikan preserving nilai/efek/error dengan konstruk core yang tersedia, misal perlu scheduler/model state baru.
+6. Nyatakan encoding/length/bounds, lifetime hingga panggilan selesai, ownership/free oleh siapa, tidak retain tanpa kontrak, error/exception crossing, ABI.
+7. Corpus v1 hasil/error/effects tetap; keyword/operator baru tidak merusak source lama; test fitur v2 dan version resolution.
+8. Tidak menurut observasi resource model, satu sukses dan satu kehabisan fuel.
+9. OutputLimit, trace [normal], fuel0; hasil mengikuti kebijakan attempt mengonsumsi fuel.
+10. Capability/host function, resource bounds, implementation bug dan side channel perlu threat model, enforcement serta audit sendiri.
+
+#### Kredit dan batas sumber
+
+- K44 Robert Nystrom, Crafting Interpreters author source [A Map of the Territory](https://github.com/munificent/craftinginterpreters/blob/master/book/a-map-of-the-territory.md), blob 038145ad98ff63036cd3c613e73bc76c4715b3ca, bahasa vs implementasi; [Evaluating Expressions](https://github.com/munificent/craftinginterpreters/blob/master/book/evaluating-expressions.md), blob 5970150c08d94f8be9ee4bcd9ad96df44d8ea05a untuk keputusan representasi nilai/evaluasi.
+- K45 Shriram Krishnamurthi [PLAI v3.2.5 (2025-07-14)](https://www.plai.org/3/5/plai-v325.pdf), pp.38–45 (design space conditionals, host-language choices); pp.70–82 (desugaring/macro hygiene); pp.96–97 (extensibility/member name); pp.141–142 (runtime checks, safety, cost). Konsep dipakai dengan contoh dan test asli, tanpa reproduksi narasi/kode sumber.
+- K46 [OCaml 5.3 manual: Effect handlers](https://ocaml.org/manual/5.3/effects.html), sumber primer contoh efek dan batas effect safety; tidak mengklaim implementasi handler OCaml.
+- Tambahan primer resmi [Rust Book §4.1 Ownership](https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html), [§10.3 Lifetimes](https://doc.rust-lang.org/book/ch10-03-lifetime-syntax.html), pembanding pilihan lifetime. [WebAssembly Core specification introduction](https://webassembly.github.io/spec/core/intro/introduction.html) (host imports, embedding policy dan batas keamanan), pembanding capability; tidak mengklaim audit seluruh standar, runtime/policy atau keamanan Wasm.
+
+Nusa-Rules adalah rancangan pedagogis original. Fixture Python menguji subset sempit, tidak membuktikan bahasa lengkap, runtime sandbox, compatibility seluruh ekosistem, performance atau keamanan produksi. Tidak mengakses resource eksternal.
+
+### Bab 12.1 A — Merancang dan menguji Teras Mini
+
+Kita menyelesaikan bahasa ekspresi dengan spesifikasi kecil. Tujuannya bukan menandingi Python, tetapi memastikan arti program sama antara evaluator pohon dan VM.
+
+Proyek ini sengaja tidak membawa parser, GC, efek I/O, atau tipe polimorfik. Semua itu mempunyai desain sendiri. Ia menutup hubungan antara spesifikasi, scope, subekspresi, control flow, dan implementasi. Jangan mengubah fitur selama pengujian tanpa mengubah versi kontrak.
+
+#### PLD12.01 — Spesifikasi bahasa mini yang dapat dilaksanakan
+
+Suatu spesifikasi (*specification*, dari Latin *specificare*) menyatakan batas secara rinci.
+
+Teras Mini mempunyai empat bentuk AST: literal integer, variabel, penjumlahan, dan let. Bentuk kelima yaitu ifzero memilih satu dari dua cabang. Semua nilai integer matematis; boolean dari host tidak sah.
+
+Aturan let: evaluasi initializer pada lingkungan lama; perpanjang lingkungan dengan nama baru; evaluasi body dalam lingkungan baru. Nama lama tetap dapat dipakai di luar body.
+
+Aturan ifzero: hitung kondisi; bila nilainya nol, pilih cabang pertama, jika tidak pilih cabang kedua. Cabang yang tidak dipilih tidak dievaluasi.
+
+Uji penting: ifzero dengan cabang lain memakai variabel tak dikenal tidak error bila cabang lain tidak diambil. Ini berarti kita menggunakan pemeriksaan nama runtime pada model ini, berbeda dari bahasa dengan resolver statis Bab 3. Jangan menduga model campuran mempunyai aturan implisit.
+
+#### PLD12.02 — Evaluator referensi sebagai oracle
+
+*Oracle* (Latin *oraculum*) dalam testing berarti sumber jawaban yang diharapkan. Ia bukan otoritas mutlak; spesifikasi tetap sumber kebenaran.
+
+Evaluator referensi menginterpretasi pohon secara rekursif.
+
+Untuk let x=7 in x+2, langkahnya:
+
+1. Evaluasi initializer 7.
+2. Buat lingkungan baru dengan x=7.
+3. Cari x pada lingkungan baru sehingga didapat 7.
+4. Evaluasi 2, lalu jumlahkan hasil menjadi 9.
+
+Simpan contoh perhitungan tangan sebagai oracle independen. Dua implementasi dapat mempunyai bug sama jika hanya dibandingkan satu sama lain.
+
+#### PLD12.03 — VM dan kompilasi sebagai realisasi semantik
+
+VM adalah mesin abstrak. Pada desain ini nilai ekspresi dikembalikan tepat satu slot di stack. Lingkungan berupa daftar kamus scope yang dicari dari dalam ke luar.
+
+Compiler menurunkan literal menjadi PUSH, nama menjadi LOAD, penjumlahan menjadi ADD. Let menurunkan initializer, lalu ENTER untuk membuat scope dan mengonsumsi initializer. Body menghasilkan nilai, LEAVE membuang scope tanpa membuang nilai body.
+
+Ifzero mempunyai JNZ yang mengonsumsi kondisi. Jika kondisi tidak nol, program counter menuju cabang else. Cabang pertama diakhiri JMP ke titik gabung. Kedua cabang harus meninggalkan satu nilai.
+
+Invariant untuk setiap ekspresi berhasil: tinggi stack akhir bertambah satu, jumlah scope aktif tidak berubah dari awal, dan nilai di atas stack sesuai evaluator referensi.
+
+#### PLD12.04 — Pengujian diferensial, negatif dan batas sumber daya
+
+*Differential testing* berarti menguji dua realisasi terhadap masukan sama dan membandingkan observasi. Kita juga memerlukan contoh dengan jawaban tangan dan uji error.
+
+Program lengkap berikut adalah proyek orisinal dengan bahasa host Python. Jalankan dengan Python 3.10 atau lebih baru. Test marker mengaitkan naskah ini dengan hasil CI sesungguhnya.
+
+<!-- python-test: teras-mini-capstone -->
+```python
+from itertools import product
+
+class LangError(Exception):
+    pass
+
+def integer(n):
+    if type(n) is not int:
+        raise LangError("literal")
+    return n
+
+def lookup(env, name):
+    for scope in reversed(env):
+        if name in scope:
+            return scope[name]
+    raise LangError("unbound")
+
+def ref(node, env=()):
+    match node:
+        case ("int", n):
+            return integer(n)
+        case ("var", n):
+            return lookup(env, n)
+        case ("add", a, b):
+            return ref(a, env) + ref(b, env)
+        case ("let", name, init, body):
+            v = ref(init, env)
+            return ref(body, (*env, {name: v}))
+        case ("ifzero", cond, yes, no):
+            return ref(yes if ref(cond, env) == 0 else no, env)
+        case _:
+            raise LangError("form")
+
+def compile_program(node):
+    code = []
+    def emit(op, arg=None):
+        code.append((op, arg))
+        return len(code) - 1
+    def patch(index, target):
+        code[index] = (code[index][0], target)
+    def go(n):
+        match n:
+            case ("int", v):
+                # Delay literal checking to the selected runtime branch.
+                emit("PUSH", v)
+            case ("var", name):
+                emit("LOAD", name)
+            case ("add", a, b):
+                go(a)
+                go(b)
+                emit("ADD")
+            case ("let", name, init, body):
+                go(init)
+                emit("ENTER", name)
+                go(body)
+                emit("LEAVE")
+            case ("ifzero", cond, yes, no):
+                go(cond)
+                jnz = emit("JNZ")
+                go(yes)
+                jmp = emit("JMP")
+                patch(jnz, len(code))
+                go(no)
+                patch(jmp, len(code))
+            case _:
+                emit("FAIL")
+    go(node)
+    emit("HALT")
+    return code
+
+def vm(code, fuel=10000):
+    st, env, pc = [], [], 0
+    for _ in range(fuel):
+        if not 0 <= pc < len(code):
+            raise LangError("invalid-pc")
+        op, arg = code[pc]
+        pc += 1
+        match op:
+            case "PUSH":
+                st.append(integer(arg))
+            case "LOAD":
+                st.append(lookup(env, arg))
+            case "ADD":
+                if len(st) < 2:
+                    raise LangError("underflow")
+                b, a = st.pop(), st.pop()
+                st.append(a + b)
+            case "ENTER":
+                if not st:
+                    raise LangError("underflow")
+                env.append({arg: st.pop()})
+            case "LEAVE":
+                if not env:
+                    raise LangError("scope")
+                env.pop()
+            case "JNZ":
+                if not st:
+                    raise LangError("underflow")
+                if st.pop() != 0:
+                    pc = arg
+            case "JMP":
+                pc = arg
+            case "FAIL":
+                raise LangError("form")
+            case "HALT":
+                if len(st) != 1 or env:
+                    raise LangError("invariant")
+                return st[0]
+            case _:
+                raise LangError("opcode")
+    raise LangError("fuel")
+
+def obs(fn):
+    try:
+        v = fn()
+        return ("ok", v)
+    except LangError as e:
+        return ("error", str(e))
+
+def compare(tree, expected):
+    a, b = obs(lambda: ref(tree)), obs(lambda: vm(compile_program(tree)))
+    assert a == b == expected, (tree, a, b, expected)
+
+for a, b, c in product(range(-3, 4), repeat=3):
+    t = ("let", "x", ("int", a),
+         ("add", ("var", "x"),
+          ("let", "x", ("int", b),
+           ("ifzero", ("int", c), ("var", "x"), ("int", 9)))))
+    compare(t, ("ok", a + (b if c == 0 else 9)))
+compare(("ifzero", ("int", 0), ("int", 5), ("var", "missing")), ("ok",5))
+compare(("ifzero", ("int", 1), ("int", True), ("int", 8)), ("ok",8))
+compare(("ifzero", ("int", 1), ("int", 5), ("var", "missing")), ("error","unbound"))
+compare(("let", "x", ("var", "x"), ("int", 1)), ("error","unbound"))
+compare(("int", True), ("error","literal"))
+compare(("add", ("int", 1), ("bad",)), ("error","form"))
+assert obs(lambda: vm([("JMP",0)], fuel=10)) == ("error","fuel")
+assert obs(lambda: vm([("ADD",None)])) == ("error","underflow")
+assert obs(lambda: vm([("JMP",99)])) == ("error","invalid-pc")
+print("343 nested cases, 6 boundary cases, 3 malformed VM cases")
+```
+
+**Mengapa hasilnya relevan?** Oracle independen menggunakan rumus $a+(b\text{ jika }c=0\text{, selain itu }9)$. Dalam setiap kasus, checker membandingkan dua jalur dengan hasil harapan.
+
+Batas uji: generator menghasilkan AST berbentuk benar dan cukup kecil. Interpreter referensi masih rekursif dan bukan sandbox. VM bukan penerima bytecode dari pihak tidak dipercaya: kode rusak tertentu masih dapat menghasilkan exception host. Tidak ada klaim verifikasi program arbitrer atau keamanan production.
+
+#### PLD12.05 — Ekstensi bahasa dan kompatibilitas
+
+*Compatibility* mengacu pada kemampuan bekerja bersama tanpa melanggar kontrak yang sudah berlaku. Sebelum menambah operator, tulis aturan dan kategori error, kemudian jalankan ulang seluruh tes lama.
+
+Usulan: tambahkan `mul` untuk integer. Untuk evaluator, tambahkan aturan yang mengevaluasi operand kiri kemudian kanan. Untuk compiler, hasilkan kedua operand dan MUL. Untuk VM, MUL mengonsumsi dua slot dan menghasilkan satu.
+
+Tetapi perubahan yang mengubah `ifzero` menjadi kondisi boolean ketat bukan sekadar fitur baru. Itu mengubah program lama yang memakai integer sebagai kondisi. Memerlukan versi atau migrasi.
+
+Untuk menambah fungsi, kita harus memutuskan scope, arity, nilai fungsi, frame, return, dan kapan closure ditangkap. GC akan memerlukan representasi graph serta root set. Jangan menambahkan fitur hanya pada salah satu backend.
+
+##### Praktik
+
+1. Prediksi hasil let x=4 in let x=8 in x+1.
+2. Prediksi let x=4 in (let x=8 in x)+x.
+3. Prediksi ifzero(0, 7, unknown).
+4. Prediksi let x=x in 8 pada lingkungan kosong.
+5. Prediksi PUSH 1, ADD.
+6. Tulis urutan instruksi untuk 2+4.
+7. Bagaimana jika LEAVE menghapus nilai body?
+8. Apa akibat patch alamat JNZ keliru?
+9. Tambah kasus nested ifzero dengan cabang error tak dipilih.
+10. Mengapa compiler menurunkan node malformed menjadi FAIL daripada menolak langsung?
+11. Tambahkan aturan MUL dan tiga kasus positif/negatif.
+12. Apa risiko lingkungan yang dipakai ulang lintas run?
+13. Mengapa fuel VM saja tidak membatasi semua sumber daya?
+14. Sebutkan satu kesalahan yang tidak ditangkap oleh evaluasi diferensial bila kedua backend sama-sama salah.
+15. Rancang test terpisah terhadap jawaban tangan untuk kasus itu.
+
+##### Jawaban praktik
+
+1. 9; binding dalam menutupi luar.
+2. 12; scope luar dipulihkan.
+3. 7; cabang lain tidak dievaluasi.
+4. unbound.
+5. underflow.
+6. PUSH 2, PUSH 4, ADD, HALT.
+7. invariant stack gagal; scope dan operand stack berbeda.
+8. cabang salah atau PC invalid, terdeteksi dengan kondisi nol dan nonnol.
+9. ifzero(0, ifzero(1, unknown, 9), unknown) menghasilkan 9.
+10. mengikuti semantik model yang hanya mengevaluasi cabang dipilih; ini keputusan eksplisit.
+11. stack effect -1; 4×3=12; -2×8=-16; bool sebagai literal error.
+12. kebocoran binding; lingkungan awal harus baru atau immutable.
+13. integer besar, alokasi, dan biaya tiap instruksi tidak seragam.
+14. keduanya memilih cabang else saat nol.
+15. ifzero(0, 21, 99) → 21, bukan hanya membandingkan backend.
+
+##### Pemeriksaan proyek
+
+Simpan naskah, kontrak, fixture, versi Python, dan hasil CI. Ubah satu aturan, lakukan tes negatif yang benar-benar gagal dengan mutasi, kembalikan perubahan, lalu lakukan tes positif.
+
+Nilai proyek berdasarkan kebenaran hasil, identifikasi jenis error, tidak adanya state bocor, dan kemampuan menjelaskan batas implementasi.
+
+**Kredit.** K44 Nystrom, *Crafting Interpreters*, bab 2, 3, 7–11 dan bab VM sebagai model sumber pembelajaran. Teras Mini, AST, instruksi, fixture, dan evaluasi adalah karya orisinal. Bab ini tidak menyatakan kompatibilitas Lox.
+
+### Bab 12.2 A — Evaluasi akhir Programming Language Design
+
+#### PLD12.06 — Evaluasi lintas domain dan gerbang penguasaan
+
+Kerjakan tanpa solusi. Enam puluh soal masing-masing bernilai 3 poin. Empat studi kasus masing-masing 15 poin. Total 240; target 192/240 dan minimal 10/15 pada setiap kasus. Bila belum lulus, kembali ke unit sumber yang belum dipahami.
+
+##### Soal
+
+1. Apa perbedaan bahasa dan implementasi?
+2. DSL valid untuk material tanpa I/O. Apakah larangan I/O membuat DSL gagal?
+3. Mengapa bool host tidak selalu integer bahasa objek?
+4. Berikan perbedaan sintaks statis dan dinamis.
+5. Dalam observasi return+output, apakah dua program return 1 tetapi output berbeda setara?
+6. Tentukan hasil evaluasi kiri ke kanan x+(3) jika x tak terikat.
+7. Apa bedanya short-circuit dan evaluasi eager?
+8. Bolehkah 0 selalu dianggap false?
+9. Tentukan observasi ekspresi yang menghasilkan 9 lalu membuang nilainya.
+10. Kenapa uji urutan harus memakai efek atau error berbeda?
+11. Dalam lexical scope, fungsi ditulis dengan x=4, dipanggil dari scope x=8. Nilai x mana?
+12. Apa beda shadowing dan assignment?
+13. Apa arti variabel bebas?
+14. Dua closure menangkap cell sama; A menaikkan dari 0 ke 1. Apa yang B baca?
+15. Kenapa resolver boleh menelusuri semua cabang?
+16. Bila dua nama menunjuk lokasi sama, apa akibat mutasi via satu nama?
+17. Apa yang dibedakan environment dan store?
+18. Apakah exception dan continuation identik?
+19. Jelaskan invariant efek untuk fungsi murni.
+20. Apakah sebuah efek bisa sah tetapi tidak deterministik?
+21. Apa peran konteks tipe?
+22. Jika fungsi menerima Int dan menghasilkan Bool, argumen string sah?
+23. Apa perbedaan type checker dan interpreter?
+24. Apa makna preservation?
+25. Apakah progress menjamin terminasi?
+26. Mengapa unifikasi menolak alpha = alpha → Int pada tipe hingga?
+27. Apa perbedaan polimorfisme parametris dan subtyping?
+28. Mengapa generalisasi let mutable perlu pembatasan?
+29. Apa akibat apabila input fungsi subtype justru lebih sempit?
+30. Jelaskan subsumption vs coercion.
+31. Apa beda class dan instance?
+32. Mengapa dispatch dinamis belum tentu sama dengan lookup field statis?
+33. Apa tujuan enkapsulasi?
+34. Mengapa inheritance struktur tidak otomatis menjamin substitusi perilaku?
+35. Komposisi atau inheritance untuk menggabungkan dua perilaku tanpa hubungan is-a?
+36. Stack awal [4,6], ADD mengubahnya menjadi apa?
+37. Apa tugas program counter?
+38. Mengapa jump ke tengah operand encoding salah?
+39. Apa yang harus dipulihkan saat fungsi kembali?
+40. Apa yang membedakan upvalue terbuka dan tertutup?
+41. Graf A→B, C→C, root A. Mana reachable?
+42. Mengapa reference counting saja gagal pada C→C?
+43. Apa tugas write barrier?
+44. Mengapa temporary value perlu root saat alokasi yang memicu GC?
+45. Apa yang membatasi klaim GC model reachability?
+46. Diagnostic nama tak terikat sebaiknya melaporkan apa?
+47. Mengapa module import order harus ditentukan?
+48. Apa beda recovery parser dan menganggap program valid?
+49. Bagaimana mendeteksi perbedaan REPL dan batch yang tidak diinginkan?
+50. Apa yang harus ditetapkan saat grammar desugar mengubah urutan efek?
+51. Apakah menambah akses file ke DSL selalu kompatibel?
+52. Mengapa execution fuel bukan pengukur waktu universal?
+53. Teras Mini let x=6 in let x=8 in x+2 menghasilkan?
+54. Teras Mini ifzero(0,4,unknown) menghasilkan?
+55. Apa invariant hasil ekspresi VM?
+56. Jika dua backend salah dengan cara sama, apakah differential testing cukup?
+57. Sebutkan batas Teras Mini yang bukan sekadar bug kode.
+58. Perubahan dari integer condition ke boolean ketat, apakah kompatibel?
+59. Apa alasan tidak boleh mengklaim produksi aman hanya karena fixture pass?
+60. Bagaimana menambah opcode baru tanpa merusak dua backend?
+
+##### Studi kasus
+
+**Kasus 1 — Model binding.** Rancang lingkungan singleton x=1 dan dua closure yang berbagi cell. Uji shadowing, assignment, dan closure yang selamat setelah scope keluar.
+
+**Kasus 2 — Model tipe.** Buat judgment untuk add integer dan fungsi identitas; uji aplikasi bool dan int; pisahkan monomorfik/polimorfik.
+
+**Kasus 3 — VM dan GC.** Rancang instruksi PUSH, ADD, JNZ, HALT dan graf root. Sertakan underflow, jump invalid, siklus garbage.
+
+**Kasus 4 — Perubahan bahasa.** Tambahkan operator perkalian pada Teras Mini. Tentukan spesifikasi, dua backend, tes dan batas jaminan.
+
+##### Jawaban soal
+
+1. Bahasa adalah kontrak bentuk dan arti; implementasi mewujudkannya.
+2. Tidak jika perannya memang konfigurasi; pembatasan memenuhi kontrak domain.
+3. Tipe host dan tipe objek berbeda; aturan bahasa objek menentukan legalitas.
+4. Sintaks bentuk, semantik statis legalitas tanpa eksekusi, dinamis hasil dan efek.
+5. Tidak.
+6. Error unbound sebelum evaluasi kanan.
+7. Short-circuit melewati operand kedua bila hasil ditentukan oleh pertama; eager tidak.
+8. Hanya bila definisi truthiness bahasa menyatakan demikian.
+9. Efek samping, jika ada; hasil ekspresi tidak digunakan oleh konteks.
+10. Nilai murni dapat sama meski urutan berubah.
+11. Binding dari lingkungan definisi, yaitu 4 jika binding tidak dimutasi.
+12. Shadowing membuat binding lain, assignment mengubah nilai binding yang ada.
+13. Occurrence yang tidak terikat di dalam ekspresi; bisa terikat lingkungan luar.
+14. 1 jika bahasa menangkap cell yang sama.
+15. Ia memeriksa struktur statis, bukan melaksanakan efek cabang.
+16. Pembacaan melalui nama lain melihat nilai baru.
+17. Environment memetakan nama ke lokasi atau nilai; store memetakan lokasi ke nilai yang mutable.
+18. Tidak. Exception mengalihkan kendali menurut penanganan error; continuation merepresentasikan kelanjutan komputasi.
+19. Output bergantung input; tidak memodifikasi state teramati atau I/O.
+20. Ya, misalnya pembacaan waktu, bila kontrak mengizinkan.
+21. Menetapkan asumsi tipe nama dalam judgment.
+22. Tidak tanpa konversi atau aturan lain yang dinyatakan.
+23. Checker menentukan legalitas tipe; interpreter menghitung perilaku runtime.
+24. Dalam model yang diteoremakan, satu langkah evaluasi mempertahankan tipe.
+25. Tidak; langkah berikutnya dapat selalu tersedia tanpa selesai.
+26. Occurs check mencegah tipe yang mengandung dirinya sendiri secara tak hingga.
+27. Parametris mengabstraksi tipe melalui parameter; subtyping mengizinkan nilai subtype di konteks supertype.
+28. Akses dengan instansiasi tipe berbeda dapat membaca/menulis cell sama secara tak aman.
+29. Substitusi pada konteks yang mengirim seluruh input supertype dapat gagal.
+30. Subsumption menilai tipe lebih umum tanpa harus mengubah nilai; coercion mengubah/memetakan representasi atau nilai.
+31. Class menetapkan struktur/perilaku; instance adalah objek yang memiliki state/identitas.
+32. Metode dipilih berdasarkan receiver runtime dan aturan bahasa.
+33. Menjaga invariant lewat interface akses yang terkendali.
+34. Subclass bisa melanggar kontrak pre/postcondition atau observasi superclass.
+35. Komposisi biasanya lebih cocok; jelaskan kontrak tiap komponen.
+36. [10], stack effect -1.
+37. Menunjuk instruksi selanjutnya menurut increment/jump.
+38. Tidak menuju batas instruksi legal; perlu validasi target.
+39. Frame caller, return address, stack sesuai calling convention, kecuali hasil yang dikembalikan.
+40. Yang terbuka mengacu slot frame aktif; yang tertutup menyimpan cell/representasi yang bertahan setelah frame keluar.
+41. A,B. C tidak reachable.
+42. Siklus memiliki hitungan reference nonnol walau unreachable.
+43. Menjaga invariant kolektor ketika graf mutasi, misalnya merekam old→young edge.
+44. Nilai mungkin belum terhubung dalam graf root tetap; kolektor dapat membebaskannya prematur.
+45. Model tidak membuktikan thread safety, latency, resource release, atau implementasi moving collector lengkap.
+46. Nama, span sumber, jenis kesalahan dan konteks yang relevan.
+47. Inisialisasi dapat mengubah state; siklus dan urutan menentukan observasi.
+48. Recovery mencoba melanjutkan pengumpulan diagnostic; program masih invalid.
+49. Jalankan kontrak yang sama pada input ekuivalen dan bandingkan state/output yang seharusnya identik.
+50. Semantik konstruksi permukaan, urutan efek dan kesetaraan dengan bentuk inti.
+51. Tidak; dapat mengubah keamanan/kapabilitas dan sumber daya.
+52. Biaya instruksi bervariasi dan representasi/resource berbeda.
+53. 10.
+54. 4.
+55. Stack bertambah satu, jumlah scope tetap, nilai sesuai spesifikasi.
+56. Tidak; perlukan oracle tangan atau independen.
+57. Tak ada parser, GC, fungsi, tipe lengkap, sandbox; ruang lingkup sengaja kecil.
+58. Tidak bagi program lama yang menggunakan integer; perlu versi/migrasi.
+59. Fixture menguji scope input terbatas dan tidak mencakup keamanan/platform/resource lengkap.
+60. Tulis semantik, stack effect, aturan error, implementasi masing-masing dan tes positif-negatif lama/baru.
+
+##### Rubrik studi kasus
+
+**Kasus 1.** Satu cell awal; shadowing mencipta cell berbeda; assignment luar mengubah cell yang ditangkap; keduanya mengamati nilai baru; scope berakhir tidak menghapus cell reachable. Beri 5 poin kontrak, 5 poin penalaran, 5 poin tes dan batas model.
+
+**Kasus 2.** Untuk add: kedua operand Int, hasil Int; identitas memiliki tipe α→α, generalisasi sah dalam konteks murni; instansiasi Bool dan Int terpisah. Beri 5 poin kontrak, 5 poin penalaran, 5 poin tes dan batas model.
+
+**Kasus 3.** PUSH +1, ADD -1 dan mensyaratkan 2; JNZ -1; HALT tepat satu hasil; root traversal menahan reachable; siklus tak reachable dapat diambil tracing. Beri 5 poin kontrak, 5 poin penalaran, 5 poin tes dan batas model.
+
+**Kasus 4.** Integer×integer eksak; oracle tangan dan kedua backend; stack effect -1; bool error, cabang nonaktif tidak dievaluasi; tidak mengklaim parser, resource, keamanan atau performa production. Beri 5 poin kontrak, 5 poin penalaran, 5 poin tes dan batas model.
+
+**Kriteria penguasaan.** Jangan hanya menghafal istilah. Jelaskan mengapa perubahan spesifikasi menghasilkan perubahan implementasi, tunjukkan observasi konkret, dan gunakan uji negatif. K44–K47 merupakan rujukan section-scope yang diaudit, bukan klaim pembacaan setiap halaman buku Pierce dan Harper. Soal serta jawaban merupakan karya orisinal.
 
 ## Referensi
 

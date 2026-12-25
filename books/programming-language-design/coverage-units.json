@@ -1,0 +1,817 @@
+{
+  "version": "PLD-v1",
+  "status": "frozen",
+  "unit_count": 95,
+  "chapters": {
+    "PLD01": {
+      "title": "Kontrak dan tujuan desain bahasa",
+      "count": 8
+    },
+    "PLD02": {
+      "title": "Semantik operasional",
+      "count": 8
+    },
+    "PLD03": {
+      "title": "Binding, scope dan closure",
+      "count": 8
+    },
+    "PLD04": {
+      "title": "Mutasi, efek dan kendali",
+      "count": 8
+    },
+    "PLD05": {
+      "title": "Sistem tipe statis",
+      "count": 8
+    },
+    "PLD06": {
+      "title": "Inferensi, polimorfisme dan subtyping",
+      "count": 9
+    },
+    "PLD07": {
+      "title": "Objek, kelas dan interface",
+      "count": 8
+    },
+    "PLD08": {
+      "title": "Bytecode dan VM",
+      "count": 8
+    },
+    "PLD09": {
+      "title": "Runtime dan garbage collection",
+      "count": 8
+    },
+    "PLD10": {
+      "title": "Diagnostic, module dan tooling",
+      "count": 8
+    },
+    "PLD11": {
+      "title": "Evaluasi desain bahasa",
+      "count": 8
+    },
+    "PLD12": {
+      "title": "Proyek Teras Mini dan evaluasi akhir",
+      "count": 6
+    }
+  },
+  "units": [
+    {
+      "id": "PLD01.01",
+      "heading": "PLD01.01 — Bahasa dan implementasinya",
+      "source_pages": [
+        "K44 Ch1–2 actual language vs implementation"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD01.02",
+      "heading": "PLD01.02 — Kebutuhan pengguna dan tujuan desain",
+      "source_pages": [
+        "K44 Ch1 actual Why Learn This Stuff / DSL and Design Notes"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD01.03",
+      "heading": "PLD01.03 — Sintaks, semantik statis dan semantik dinamis",
+      "source_pages": [
+        "K44 Ch2 actual static analysis, Ch3 language elements"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD01.04",
+      "heading": "PLD01.04 — Model abstrak dan representasi dari program",
+      "source_pages": [
+        "K44 Ch2 actual Parsing and IR; original AST"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD01.05",
+      "heading": "PLD01.05 — Pilihan nilai, operator dan presisi",
+      "source_pages": [
+        "K44 Ch3 actual Data Types/Expressions; original Teras contract"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD01.06",
+      "heading": "PLD01.06 — Observasi, determinisme dan kesetaraan perilaku",
+      "source_pages": [
+        "K44 Ch2 actual implementation vs language; original observation relation"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD01.07",
+      "heading": "PLD01.07 — Bahasa host, bahasa objek dan cara implementasi",
+      "source_pages": [
+        "K44 Ch1 actual first and second interpreter, Ch2 implementation alternatives"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD01.08",
+      "heading": "PLD01.08 — Spesifikasi contoh dan uji regresi pertama",
+      "source_pages": [
+        "K44 Ch3 actual Data Types/Expressions; original typed observation fixture"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.01",
+      "heading": "PLD02.01 — Nilai dan representasi",
+      "source_pages": [
+        "K44 Ch7 actual Representing Values; K45 2e §3.1–3.4"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.02",
+      "heading": "PLD02.02 — Aturan evaluasi",
+      "source_pages": [
+        "K44 Ch7 actual Evaluating Expressions; K45 2e §3.1–3.4"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.03",
+      "heading": "PLD02.03 — Urutan evaluasi",
+      "source_pages": [
+        "K44 Ch7 actual evaluating operators; K45 2e §3.1–3.4"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.04",
+      "heading": "PLD02.04 — Short-circuit",
+      "source_pages": [
+        "K44 Ch9 actual Logical Operators"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.05",
+      "heading": "PLD02.05 — Truthiness",
+      "source_pages": [
+        "K44 Ch7 actual Truthiness"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.06",
+      "heading": "PLD02.06 — Kesalahan dinamis",
+      "source_pages": [
+        "K44 Ch7 actual Runtime Errors"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.07",
+      "heading": "PLD02.07 — Pernyataan dan kontrol",
+      "source_pages": [
+        "K44 Ch8–9 actual statements and control"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD02.08",
+      "heading": "PLD02.08 — Pengujian semantik",
+      "source_pages": [
+        "K44 Ch7–9 actual; original evaluation observation fixture"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.01",
+      "heading": "PLD03.01 — Binding",
+      "source_pages": [
+        "K44 Ch8/11 actual variable declarations; K45 2e §6.1–6.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.02",
+      "heading": "PLD03.02 — Cakupan leksikal",
+      "source_pages": [
+        "K44 Ch8, Ch11 Static Scope; K45 2e §6.1–6.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.03",
+      "heading": "PLD03.03 — Shadowing",
+      "source_pages": [
+        "K44 Ch11 Static Scope; K45 2e §6.1–6.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.04",
+      "heading": "PLD03.04 — Rantai lingkungan",
+      "source_pages": [
+        "K44 Ch8/11 actual environment; K45 2e §6.1–6.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.05",
+      "heading": "PLD03.05 — Variabel bebas",
+      "source_pages": [
+        "K44 Ch10–11 actual closures/resolution; K45 2e §7.1–7.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.06",
+      "heading": "PLD03.06 — Closure capture",
+      "source_pages": [
+        "K44 Ch10–11 actual Functions and Resolving; K45 2e §7.1–7.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.07",
+      "heading": "PLD03.07 — Rekursi",
+      "source_pages": [
+        "K44 Ch10 actual function calls; K45 2e §9.2–9.3"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD03.08",
+      "heading": "PLD03.08 — Resolusi nama",
+      "source_pages": [
+        "K44 Ch11 actual resolution pass; K45 2e §6.1–6.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.01",
+      "heading": "PLD04.01 — Store dan lokasi",
+      "source_pages": [
+        "K45 v3.2.5 pp88–91; K46 SF References Definitions"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.02",
+      "heading": "PLD04.02 — Mutasi dan pembaruan keadaan",
+      "source_pages": [
+        "K45 v3.2.5 pp88–91; K46 SF References Syntax/Values"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.03",
+      "heading": "PLD04.03 — Aliasing dan identitas objek",
+      "source_pages": [
+        "K45 v3.2.5 pp88–91 alias/private"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.04",
+      "heading": "PLD04.04 — Efek dan urutan evaluasi",
+      "source_pages": [
+        "K45 v3.2.5 pp42–45; K44 Ch8 §8.1"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.05",
+      "heading": "PLD04.05 — Sequencing dan komposisi keadaan",
+      "source_pages": [
+        "K44 Ch8 §8.1, K45 v3.2.5 pp42–45,88–91"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.06",
+      "heading": "PLD04.06 — Exception, handler dan perambatan kendali",
+      "source_pages": [
+        "K45 v3.2.5 pp204–210; original handler model"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.07",
+      "heading": "PLD04.07 — Continuation dan perbedaannya dari exception",
+      "source_pages": [
+        "K45 v3.2.5 pp204–210 CPS/continuation"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD04.08",
+      "heading": "PLD04.08 — Kontrak efek dan batas klaim kemurnian",
+      "source_pages": [
+        "K45 v3.2.5 pp42–45,88–91,204–210; original effect contract"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.01",
+      "heading": "PLD05.01 — Tipe dan nilai",
+      "source_pages": [
+        "K45 v3.2.5 pp110–112,118–126; K46 SF Stlc Types"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.02",
+      "heading": "PLD05.02 — Typing judgment",
+      "source_pages": [
+        "K46 SF Stlc Typing; K45 v3.2.5 pp118–126"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.03",
+      "heading": "PLD05.03 — Aturan tipe dan derivasi",
+      "source_pages": [
+        "K46 SF Stlc Typing"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.04",
+      "heading": "PLD05.04 — Konteks, variabel dan scope",
+      "source_pages": [
+        "K46 SF Stlc Typing and StlcProp context invariance"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.05",
+      "heading": "PLD05.05 — Type checking sebagai algoritma",
+      "source_pages": [
+        "K45 v3.2.5 pp118–126,139–143; K46 SF Stlc rules"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.06",
+      "heading": "PLD05.06 — Tipe fungsi, abstraksi dan aplikasi",
+      "source_pages": [
+        "K44 Ch10 §10.1, K46 SF Stlc arrow/abstraction/application"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.07",
+      "heading": "PLD05.07 — Type soundness: progress dan preservation",
+      "source_pages": [
+        "K46 SF StlcProp canonical forms/progress/weakening/substitution/preservation/soundness"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD05.08",
+      "heading": "PLD05.08 — Batas tipe dinamis dan statis",
+      "source_pages": [
+        "K45 v3.2.5 pp110–112,139–143; K46 SF References scope"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.01",
+      "heading": "PLD06.01 — Variabel tipe",
+      "source_pages": [
+        "K45 v3.2.5 pp146–149; K46 Cornell 2016 Type Inference"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.02",
+      "heading": "PLD06.02 — Kendala tipe",
+      "source_pages": [
+        "K45 v3.2.5 pp147–150; K46 Cornell 2016 constraint generation"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.03",
+      "heading": "PLD06.03 — Unifikasi dan occurs check",
+      "source_pages": [
+        "K46 Cornell 2016 Type Inference; K45 v3.2.5 pp146–150"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.04",
+      "heading": "PLD06.04 — Algoritme inferensi",
+      "source_pages": [
+        "K46 Cornell 2016 inference; K45 v3.2.5 pp146–150"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.05",
+      "heading": "PLD06.05 — Polimorfisme parametrik",
+      "source_pages": [
+        "K45 v3.2.5 pp146–150; K46 Cornell let polymorphism"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.06",
+      "heading": "PLD06.06 — Generalisasi let dan value restriction",
+      "source_pages": [
+        "K46 Cornell 2021 §10.5.4 value restriction"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.07",
+      "heading": "PLD06.07 — Subtipe dan varians",
+      "source_pages": [
+        "K46 SF Sub Arrow/Records; K45 v3.2.5 pp166–171"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.08",
+      "heading": "PLD06.08 — Koersi dan subsumsi",
+      "source_pages": [
+        "K46 SF Sub Subsumption Rule; K45 v3.2.5 pp166–171"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD06.09",
+      "heading": "PLD06.09 — Batas abstraksi",
+      "source_pages": [
+        "K46 SF Sub; K45 v3.2.5 pp166–171; original limits"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.01",
+      "heading": "PLD07.01 — Record dan identitas objek",
+      "source_pages": [
+        "K44 Classes actual; K45 v3.2.5 pp85–107; K46 JLS SE21 §12.5"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.02",
+      "heading": "PLD07.02 — Metode dan receiver",
+      "source_pages": [
+        "K44 Classes actual methods/receiver"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.03",
+      "heading": "PLD07.03 — Enkapsulasi dan invariant",
+      "source_pages": [
+        "K45 v3.2.5 pp85–105 private/state; K44 Classes"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.04",
+      "heading": "PLD07.04 — Kelas dan instance",
+      "source_pages": [
+        "K44 Classes actual instantiation/initialization"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.05",
+      "heading": "PLD07.05 — Delegasi dan pewarisan",
+      "source_pages": [
+        "K44 Inheritance actual; K45 v3.2.5 pp96–107 delegation/prototypes/mixins"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.06",
+      "heading": "PLD07.06 — Dynamic dispatch",
+      "source_pages": [
+        "K44 Classes and Inheritance actual; K46 JLS SE21 §§15.11.1,15.12.1,15.12.4.4"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.07",
+      "heading": "PLD07.07 — Antarmuka",
+      "source_pages": [
+        "K45 v3.2.5 pp166–171 nominal/structural; K46 SF Sub"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD07.08",
+      "heading": "PLD07.08 — Komposisi dan substitusi perilaku",
+      "source_pages": [
+        "K44 Inheritance actual; K45 v3.2.5 pp85–105,166–171; original contracts"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.01",
+      "heading": "PLD08.01 — Encoding instruksi bytecode",
+      "source_pages": [
+        "K44 Chunks of Bytecode actual encoding"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.02",
+      "heading": "PLD08.02 — Stack effect dan disiplin operand",
+      "source_pages": [
+        "K44 A Virtual Machine actual stack"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.03",
+      "heading": "PLD08.03 — Dispatch loop dan keadaan mesin",
+      "source_pages": [
+        "K44 A Virtual Machine actual dispatch"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.04",
+      "heading": "PLD08.04 — Mesin stack dan mesin register",
+      "source_pages": [
+        "K44 A Virtual Machine / Optimization actual; original register comparison"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.05",
+      "heading": "PLD08.05 — Jump dan verifikasi bytecode",
+      "source_pages": [
+        "K44 Jumping Back and Forth actual; original verifier"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.06",
+      "heading": "PLD08.06 — Call frame dan pengembalian fungsi",
+      "source_pages": [
+        "K44 Calls and Functions actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.07",
+      "heading": "PLD08.07 — Upvalue dan penangkapan leksikal",
+      "source_pages": [
+        "K44 Closures actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD08.08",
+      "heading": "PLD08.08 — Dynamic values dan tag",
+      "source_pages": [
+        "K44 Types of Values actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.01",
+      "heading": "PLD09.01 — Graf objek dan referensi",
+      "source_pages": [
+        "K44 Garbage Collection actual object graph"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.02",
+      "heading": "PLD09.02 — Alokasi, ownership dan umur objek",
+      "source_pages": [
+        "K44 Garbage Collection actual allocation; CSP prerequisite"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.03",
+      "heading": "PLD09.03 — Reachability dan root set",
+      "source_pages": [
+        "K44 Garbage Collection actual roots"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.04",
+      "heading": "PLD09.04 — Mark dan sweep",
+      "source_pages": [
+        "K44 Garbage Collection actual mark/sweep"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.05",
+      "heading": "PLD09.05 — Siklus dan reference counting",
+      "source_pages": [
+        "K44 Garbage Collection actual cycles discussion; original example"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.06",
+      "heading": "PLD09.06 — Invarian tracing dan bukti ketepatan",
+      "source_pages": [
+        "K44 Garbage Collection actual; original proof"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.07",
+      "heading": "PLD09.07 — Generasi, relokasi dan write barrier",
+      "source_pages": [
+        "K44 Garbage Collection actual tri-color; original generational/relocation extension"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD09.08",
+      "heading": "PLD09.08 — Keselamatan GC dan finalisasi teramati",
+      "source_pages": [
+        "K44 Garbage Collection + Closures actual; original limits/finalization extension"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.01",
+      "heading": "PLD10.01 — Diagnosis leksikal, sintaksis, semantik dan runtime",
+      "source_pages": [
+        "K44 Scanning, Parsing Expressions, Evaluating Expressions, Resolving and Binding actual"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.02",
+      "heading": "PLD10.02 — Source span dan provenance diagnostic",
+      "source_pages": [
+        "K44 Scanning actual; K45 v3.2.5 pp26–29"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.03",
+      "heading": "PLD10.03 — Recovery dan pengendalian diagnostic cascade",
+      "source_pages": [
+        "K44 Parsing Expressions actual recovery"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.04",
+      "heading": "PLD10.04 — Module, namespace, export dan import",
+      "source_pages": [
+        "K47 Python 3.14 §§5.3–5.4; K46 Harper supplement pp1–3 fragments"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.05",
+      "heading": "PLD10.05 — Inisialisasi modul, dependence graph dan siklus",
+      "source_pages": [
+        "K47 Python 3.14 §§5.3–5.4; original module graph"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.06",
+      "heading": "PLD10.06 — Interface contract dan batas abstraksi",
+      "source_pages": [
+        "K46 Harper supplementary pp1–3 fragments; K45 v3.2.5 pp117–118"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.07",
+      "heading": "PLD10.07 — REPL, batch execution dan parity",
+      "source_pages": [
+        "K44 Scanning actual run-file/run-prompt"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD10.08",
+      "heading": "PLD10.08 — Strategi pengujian semantik dan tooling",
+      "source_pages": [
+        "K45 v3.2.5 pp26–29; K44 actual; original semantic tests"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.01",
+      "heading": "PLD11.01 — Use case, sasaran dan kriteria desain bahasa",
+      "source_pages": [
+        "K44 Ch1 Design Notes; K45 v3.2.5 pp38–45"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.02",
+      "heading": "PLD11.02 — Pilihan semantik dan spesifikasi yang dapat diuji",
+      "source_pages": [
+        "K44 Ch2 language vs implementation; K45 v3.2.5 pp38–45"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.03",
+      "heading": "PLD11.03 — Surface syntax, core language dan desugaring",
+      "source_pages": [
+        "K45 v3.2.5 pp70–82 desugaring; original core"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.04",
+      "heading": "PLD11.04 — Extensibility, abstraction dan reification",
+      "source_pages": [
+        "K45 v3.2.5 pp70–82,96–97 macro/member names; original extensibility"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.05",
+      "heading": "PLD11.05 — Efek, lifetime dan interoperability trade-off",
+      "source_pages": [
+        "K45 v3.2.5 pp141–142; K46 OCaml 5.3 Effects; K48 Rust Book §§4.1/10.3"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.06",
+      "heading": "PLD11.06 — Compatibility, versioning dan evolution",
+      "source_pages": [
+        "K44 design notes; original version compatibility"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.07",
+      "heading": "PLD11.07 — Determinism, observability dan semantic trace",
+      "source_pages": [
+        "K45 v3.2.5 pp38–45; original observations"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD11.08",
+      "heading": "PLD11.08 — Security capability dan pembatasan resource",
+      "source_pages": [
+        "K48 WebAssembly Core intro host embedding actual; original capability/fuel model"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD12.01",
+      "heading": "PLD12.01 — Spesifikasi bahasa mini yang dapat dilaksanakan",
+      "source_pages": [
+        "K44 Ch1–3,7–11 actual; original Teras Mini contract"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD12.02",
+      "heading": "PLD12.02 — Evaluator referensi sebagai oracle",
+      "source_pages": [
+        "K44 Ch7–11 actual; original evaluator oracle"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD12.03",
+      "heading": "PLD12.03 — VM dan kompilasi sebagai realisasi semantik",
+      "source_pages": [
+        "K44 actual VM manuscript selected; original compiler/VM"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD12.04",
+      "heading": "PLD12.04 — Pengujian diferensial, negatif dan batas sumber daya",
+      "source_pages": [
+        "K44 implementation approach; original 343-case oracle + error/fuel fixtures"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD12.05",
+      "heading": "PLD12.05 — Ekstensi bahasa dan kompatibilitas",
+      "source_pages": [
+        "K44 design/implementation distinction; original compatibility exercise"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    },
+    {
+      "id": "PLD12.06",
+      "heading": "PLD12.06 — Evaluasi lintas domain dan gerbang penguasaan",
+      "source_pages": [
+        "Integrative PLD01–PLD12.05 original 60 questions + four case rubrics"
+      ],
+      "source_status": "Locator primer aktual atau pengembangan orisinal yang ditandai; bukan klaim seluruh buku, runtime/production atau bukti di luar model."
+    }
+  ]
+}

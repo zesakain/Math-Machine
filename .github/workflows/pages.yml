@@ -59,6 +59,15 @@ jobs:
         with:
           name: cte-example-evidence
           path: cte-example-evidence.json
+      - name: Check Programming Language Design evidence
+        run: python tools/check_pld.py --require-complete
+      - name: Execute marked language design examples
+        run: python tools/check_language_examples.py
+      - name: Preserve language design example evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: pld-example-evidence
+          path: pld-example-evidence.json
       - name: Assemble and check manuscript
         run: python tools/prepare_site.py --check-book
       - name: Build documentation

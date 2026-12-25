@@ -1,0 +1,1142 @@
+{
+  "PLD01.01": {
+    "source_pages": [
+      "K44 Ch1–2 actual language vs implementation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.01 — Bahasa dan implementasinya"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD01.02": {
+    "source_pages": [
+      "K44 Ch1 actual Why Learn This Stuff / DSL and Design Notes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.02 — Kebutuhan pengguna dan tujuan desain"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD01.03": {
+    "source_pages": [
+      "K44 Ch2 actual static analysis, Ch3 language elements"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.03 — Sintaks, semantik statis dan semantik dinamis"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD01.04": {
+    "source_pages": [
+      "K44 Ch2 actual Parsing and IR; original AST"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.04 — Model abstrak dan representasi dari program"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD01.05": {
+    "source_pages": [
+      "K44 Ch3 actual Data Types/Expressions; original Teras contract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.05 — Pilihan nilai, operator dan presisi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD01.06": {
+    "source_pages": [
+      "K44 Ch2 actual implementation vs language; original observation relation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.06 — Observasi, determinisme dan kesetaraan perilaku"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD01.07": {
+    "source_pages": [
+      "K44 Ch1 actual first and second interpreter, Ch2 implementation alternatives"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.07 — Bahasa host, bahasa objek dan cara implementasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD01.08": {
+    "source_pages": [
+      "K44 Ch3 actual Data Types/Expressions; original typed observation fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch01-01-language-contract.md",
+        "heading": "PLD01.08 — Spesifikasi contoh dan uji regresi pertama"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.01": {
+    "source_pages": [
+      "K44 Ch7 actual Representing Values; K45 2e §3.1–3.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.01 — Nilai dan representasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.02": {
+    "source_pages": [
+      "K44 Ch7 actual Evaluating Expressions; K45 2e §3.1–3.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.02 — Aturan evaluasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.03": {
+    "source_pages": [
+      "K44 Ch7 actual evaluating operators; K45 2e §3.1–3.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.03 — Urutan evaluasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.04": {
+    "source_pages": [
+      "K44 Ch9 actual Logical Operators"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.04 — Short-circuit"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.05": {
+    "source_pages": [
+      "K44 Ch7 actual Truthiness"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.05 — Truthiness"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.06": {
+    "source_pages": [
+      "K44 Ch7 actual Runtime Errors"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.06 — Kesalahan dinamis"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.07": {
+    "source_pages": [
+      "K44 Ch8–9 actual statements and control"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.07 — Pernyataan dan kontrol"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD02.08": {
+    "source_pages": [
+      "K44 Ch7–9 actual; original evaluation observation fixture"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch02-01-operational-semantics.md",
+        "heading": "PLD02.08 — Pengujian semantik"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.01": {
+    "source_pages": [
+      "K44 Ch8/11 actual variable declarations; K45 2e §6.1–6.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.01 — Binding"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.02": {
+    "source_pages": [
+      "K44 Ch8, Ch11 Static Scope; K45 2e §6.1–6.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.02 — Cakupan leksikal"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.03": {
+    "source_pages": [
+      "K44 Ch11 Static Scope; K45 2e §6.1–6.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.03 — Shadowing"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.04": {
+    "source_pages": [
+      "K44 Ch8/11 actual environment; K45 2e §6.1–6.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.04 — Rantai lingkungan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.05": {
+    "source_pages": [
+      "K44 Ch10–11 actual closures/resolution; K45 2e §7.1–7.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.05 — Variabel bebas"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.06": {
+    "source_pages": [
+      "K44 Ch10–11 actual Functions and Resolving; K45 2e §7.1–7.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.06 — Closure capture"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.07": {
+    "source_pages": [
+      "K44 Ch10 actual function calls; K45 2e §9.2–9.3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.07 — Rekursi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD03.08": {
+    "source_pages": [
+      "K44 Ch11 actual resolution pass; K45 2e §6.1–6.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch03-01-lexical-binding-closures.md",
+        "heading": "PLD03.08 — Resolusi nama"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.01": {
+    "source_pages": [
+      "K45 v3.2.5 pp88–91; K46 SF References Definitions"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.01 — Store dan lokasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.02": {
+    "source_pages": [
+      "K45 v3.2.5 pp88–91; K46 SF References Syntax/Values"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.02 — Mutasi dan pembaruan keadaan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.03": {
+    "source_pages": [
+      "K45 v3.2.5 pp88–91 alias/private"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.03 — Aliasing dan identitas objek"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.04": {
+    "source_pages": [
+      "K45 v3.2.5 pp42–45; K44 Ch8 §8.1"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.04 — Efek dan urutan evaluasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.05": {
+    "source_pages": [
+      "K44 Ch8 §8.1, K45 v3.2.5 pp42–45,88–91"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.05 — Sequencing dan komposisi keadaan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.06": {
+    "source_pages": [
+      "K45 v3.2.5 pp204–210; original handler model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.06 — Exception, handler dan perambatan kendali"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.07": {
+    "source_pages": [
+      "K45 v3.2.5 pp204–210 CPS/continuation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.07 — Continuation dan perbedaannya dari exception"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD04.08": {
+    "source_pages": [
+      "K45 v3.2.5 pp42–45,88–91,204–210; original effect contract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch04-01-effects-control.md",
+        "heading": "PLD04.08 — Kontrak efek dan batas klaim kemurnian"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.01": {
+    "source_pages": [
+      "K45 v3.2.5 pp110–112,118–126; K46 SF Stlc Types"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.01 — Tipe dan nilai"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.02": {
+    "source_pages": [
+      "K46 SF Stlc Typing; K45 v3.2.5 pp118–126"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.02 — Typing judgment"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.03": {
+    "source_pages": [
+      "K46 SF Stlc Typing"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.03 — Aturan tipe dan derivasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.04": {
+    "source_pages": [
+      "K46 SF Stlc Typing and StlcProp context invariance"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.04 — Konteks, variabel dan scope"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.05": {
+    "source_pages": [
+      "K45 v3.2.5 pp118–126,139–143; K46 SF Stlc rules"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.05 — Type checking sebagai algoritma"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.06": {
+    "source_pages": [
+      "K44 Ch10 §10.1, K46 SF Stlc arrow/abstraction/application"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.06 — Tipe fungsi, abstraksi dan aplikasi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.07": {
+    "source_pages": [
+      "K46 SF StlcProp canonical forms/progress/weakening/substitution/preservation/soundness"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.07 — Type soundness: progress dan preservation"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD05.08": {
+    "source_pages": [
+      "K45 v3.2.5 pp110–112,139–143; K46 SF References scope"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch05-01-static-types.md",
+        "heading": "PLD05.08 — Batas tipe dinamis dan statis"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.01": {
+    "source_pages": [
+      "K45 v3.2.5 pp146–149; K46 Cornell 2016 Type Inference"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01a-inference-unification.md",
+        "heading": "PLD06.01 — Variabel tipe"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.02": {
+    "source_pages": [
+      "K45 v3.2.5 pp147–150; K46 Cornell 2016 constraint generation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01a-inference-unification.md",
+        "heading": "PLD06.02 — Kendala tipe"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.03": {
+    "source_pages": [
+      "K46 Cornell 2016 Type Inference; K45 v3.2.5 pp146–150"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01a-inference-unification.md",
+        "heading": "PLD06.03 — Unifikasi dan occurs check"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.04": {
+    "source_pages": [
+      "K46 Cornell 2016 inference; K45 v3.2.5 pp146–150"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01a-inference-unification.md",
+        "heading": "PLD06.04 — Algoritme inferensi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.05": {
+    "source_pages": [
+      "K45 v3.2.5 pp146–150; K46 Cornell let polymorphism"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01b-polymorphism-subtyping.md",
+        "heading": "PLD06.05 — Polimorfisme parametrik"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.06": {
+    "source_pages": [
+      "K46 Cornell 2021 §10.5.4 value restriction"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01b-polymorphism-subtyping.md",
+        "heading": "PLD06.06 — Generalisasi let dan value restriction"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.07": {
+    "source_pages": [
+      "K46 SF Sub Arrow/Records; K45 v3.2.5 pp166–171"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01b-polymorphism-subtyping.md",
+        "heading": "PLD06.07 — Subtipe dan varians"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.08": {
+    "source_pages": [
+      "K46 SF Sub Subsumption Rule; K45 v3.2.5 pp166–171"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01b-polymorphism-subtyping.md",
+        "heading": "PLD06.08 — Koersi dan subsumsi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD06.09": {
+    "source_pages": [
+      "K46 SF Sub; K45 v3.2.5 pp166–171; original limits"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch06-01b-polymorphism-subtyping.md",
+        "heading": "PLD06.09 — Batas abstraksi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.01": {
+    "source_pages": [
+      "K44 Classes actual; K45 v3.2.5 pp85–107; K46 JLS SE21 §12.5"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01a-object-state-class.md",
+        "heading": "PLD07.01 — Record dan identitas objek"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.02": {
+    "source_pages": [
+      "K44 Classes actual methods/receiver"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01a-object-state-class.md",
+        "heading": "PLD07.02 — Metode dan receiver"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.03": {
+    "source_pages": [
+      "K45 v3.2.5 pp85–105 private/state; K44 Classes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01a-object-state-class.md",
+        "heading": "PLD07.03 — Enkapsulasi dan invariant"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.04": {
+    "source_pages": [
+      "K44 Classes actual instantiation/initialization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01a-object-state-class.md",
+        "heading": "PLD07.04 — Kelas dan instance"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.05": {
+    "source_pages": [
+      "K44 Inheritance actual; K45 v3.2.5 pp96–107 delegation/prototypes/mixins"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01b-dispatch-interfaces.md",
+        "heading": "PLD07.05 — Delegasi dan pewarisan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.06": {
+    "source_pages": [
+      "K44 Classes and Inheritance actual; K46 JLS SE21 §§15.11.1,15.12.1,15.12.4.4"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01b-dispatch-interfaces.md",
+        "heading": "PLD07.06 — Dynamic dispatch"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.07": {
+    "source_pages": [
+      "K45 v3.2.5 pp166–171 nominal/structural; K46 SF Sub"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01b-dispatch-interfaces.md",
+        "heading": "PLD07.07 — Antarmuka"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD07.08": {
+    "source_pages": [
+      "K44 Inheritance actual; K45 v3.2.5 pp85–105,166–171; original contracts"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch07-01b-dispatch-interfaces.md",
+        "heading": "PLD07.08 — Komposisi dan substitusi perilaku"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.01": {
+    "source_pages": [
+      "K44 Chunks of Bytecode actual encoding"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.01 — Encoding instruksi bytecode"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.02": {
+    "source_pages": [
+      "K44 A Virtual Machine actual stack"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.02 — Stack effect dan disiplin operand"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.03": {
+    "source_pages": [
+      "K44 A Virtual Machine actual dispatch"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.03 — Dispatch loop dan keadaan mesin"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.04": {
+    "source_pages": [
+      "K44 A Virtual Machine / Optimization actual; original register comparison"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.04 — Mesin stack dan mesin register"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.05": {
+    "source_pages": [
+      "K44 Jumping Back and Forth actual; original verifier"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.05 — Jump dan verifikasi bytecode"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.06": {
+    "source_pages": [
+      "K44 Calls and Functions actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.06 — Call frame dan pengembalian fungsi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.07": {
+    "source_pages": [
+      "K44 Closures actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.07 — Upvalue dan penangkapan leksikal"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD08.08": {
+    "source_pages": [
+      "K44 Types of Values actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch08-01-bytecode-vm.md",
+        "heading": "PLD08.08 — Dynamic values dan tag"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.01": {
+    "source_pages": [
+      "K44 Garbage Collection actual object graph"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.01 — Graf objek dan referensi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.02": {
+    "source_pages": [
+      "K44 Garbage Collection actual allocation; CSP prerequisite"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.02 — Alokasi, ownership dan umur objek"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.03": {
+    "source_pages": [
+      "K44 Garbage Collection actual roots"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.03 — Reachability dan root set"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.04": {
+    "source_pages": [
+      "K44 Garbage Collection actual mark/sweep"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.04 — Mark dan sweep"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.05": {
+    "source_pages": [
+      "K44 Garbage Collection actual cycles discussion; original example"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.05 — Siklus dan reference counting"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.06": {
+    "source_pages": [
+      "K44 Garbage Collection actual; original proof"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.06 — Invarian tracing dan bukti ketepatan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.07": {
+    "source_pages": [
+      "K44 Garbage Collection actual tri-color; original generational/relocation extension"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.07 — Generasi, relokasi dan write barrier"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD09.08": {
+    "source_pages": [
+      "K44 Garbage Collection + Closures actual; original limits/finalization extension"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch09-01-runtime-gc.md",
+        "heading": "PLD09.08 — Keselamatan GC dan finalisasi teramati"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.01": {
+    "source_pages": [
+      "K44 Scanning, Parsing Expressions, Evaluating Expressions, Resolving and Binding actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.01 — Diagnosis leksikal, sintaksis, semantik dan runtime"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.02": {
+    "source_pages": [
+      "K44 Scanning actual; K45 v3.2.5 pp26–29"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.02 — Source span dan provenance diagnostic"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.03": {
+    "source_pages": [
+      "K44 Parsing Expressions actual recovery"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.03 — Recovery dan pengendalian diagnostic cascade"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.04": {
+    "source_pages": [
+      "K47 Python 3.14 §§5.3–5.4; K46 Harper supplement pp1–3 fragments"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.04 — Module, namespace, export dan import"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.05": {
+    "source_pages": [
+      "K47 Python 3.14 §§5.3–5.4; original module graph"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.05 — Inisialisasi modul, dependence graph dan siklus"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.06": {
+    "source_pages": [
+      "K46 Harper supplementary pp1–3 fragments; K45 v3.2.5 pp117–118"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.06 — Interface contract dan batas abstraksi"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.07": {
+    "source_pages": [
+      "K44 Scanning actual run-file/run-prompt"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.07 — REPL, batch execution dan parity"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD10.08": {
+    "source_pages": [
+      "K45 v3.2.5 pp26–29; K44 actual; original semantic tests"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch10-01-diagnostics-modules-tooling.md",
+        "heading": "PLD10.08 — Strategi pengujian semantik dan tooling"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.01": {
+    "source_pages": [
+      "K44 Ch1 Design Notes; K45 v3.2.5 pp38–45"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.01 — Use case, sasaran dan kriteria desain bahasa"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.02": {
+    "source_pages": [
+      "K44 Ch2 language vs implementation; K45 v3.2.5 pp38–45"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.02 — Pilihan semantik dan spesifikasi yang dapat diuji"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.03": {
+    "source_pages": [
+      "K45 v3.2.5 pp70–82 desugaring; original core"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.03 — Surface syntax, core language dan desugaring"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.04": {
+    "source_pages": [
+      "K45 v3.2.5 pp70–82,96–97 macro/member names; original extensibility"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.04 — Extensibility, abstraction dan reification"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.05": {
+    "source_pages": [
+      "K45 v3.2.5 pp141–142; K46 OCaml 5.3 Effects; K48 Rust Book §§4.1/10.3"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.05 — Efek, lifetime dan interoperability trade-off"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.06": {
+    "source_pages": [
+      "K44 design notes; original version compatibility"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.06 — Compatibility, versioning dan evolution"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.07": {
+    "source_pages": [
+      "K45 v3.2.5 pp38–45; original observations"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.07 — Determinism, observability dan semantic trace"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD11.08": {
+    "source_pages": [
+      "K48 WebAssembly Core intro host embedding actual; original capability/fuel model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch11-01-language-design-tradeoffs.md",
+        "heading": "PLD11.08 — Security capability dan pembatasan resource"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD12.01": {
+    "source_pages": [
+      "K44 Ch1–3,7–11 actual; original Teras Mini contract"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch12-01-implementation-capstone.md",
+        "heading": "PLD12.01 — Spesifikasi bahasa mini yang dapat dilaksanakan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD12.02": {
+    "source_pages": [
+      "K44 Ch7–11 actual; original evaluator oracle"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch12-01-implementation-capstone.md",
+        "heading": "PLD12.02 — Evaluator referensi sebagai oracle"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD12.03": {
+    "source_pages": [
+      "K44 actual VM manuscript selected; original compiler/VM"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch12-01-implementation-capstone.md",
+        "heading": "PLD12.03 — VM dan kompilasi sebagai realisasi semantik"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD12.04": {
+    "source_pages": [
+      "K44 implementation approach; original 343-case oracle + error/fuel fixtures"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch12-01-implementation-capstone.md",
+        "heading": "PLD12.04 — Pengujian diferensial, negatif dan batas sumber daya"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD12.05": {
+    "source_pages": [
+      "K44 design/implementation distinction; original compatibility exercise"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch12-01-implementation-capstone.md",
+        "heading": "PLD12.05 — Ekstensi bahasa dan kompatibilitas"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  },
+  "PLD12.06": {
+    "source_pages": [
+      "Integrative PLD01–PLD12.05 original 60 questions + four case rubrics"
+    ],
+    "manuscript": [
+      {
+        "path": "books/programming-language-design/ch12-02-final-assessment.md",
+        "heading": "PLD12.06 — Evaluasi lintas domain dan gerbang penguasaan"
+      }
+    ],
+    "audit": "Definisi, asal istilah, dasar pengetahuan, model dan contoh berurutan; latihan/pembahasan orisinal, batas klaim; pemeriksaan unit/heading dan fixture terkait pada gerbang CI."
+  }
+}
