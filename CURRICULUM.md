@@ -2,7 +2,7 @@
 
 ## Tujuan fase aktif
 
-Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Representation of Information & Discrete Mathematics RDI-v1 129/129 unit dalam 14 bab berdasarkan peta cakupan terpilih; RDI strict CI/Pages sukses. TCA-v1 selesai 101/101 unit dalam 12 bab; TCA strict CI/Pages sukses; CSP-v1 119/119 unit dalam 13 bab; berikutnya Compiler Theory & Engineering setelah gate compiler/CI/Pages sukses.
+Lima domain matematika selesai sesuai peta cakupannya. Fase baru membangun komputasi dari prinsip pertama, tetap dengan satu naskah terintegrasi dan batas domain yang jelas. Principles of Computation PCO-v1 selesai sesuai peta 129/129 unit. Pemilik mengizinkan semua delapan domain hingga Mesa pada 25 Desember 10:42 WIB. Representation of Information & Discrete Mathematics RDI-v1 129/129 unit dalam 14 bab berdasarkan peta cakupan terpilih; RDI strict CI/Pages sukses. TCA-v1 selesai 101/101 unit dalam 12 bab; TCA strict CI/Pages sukses; CSP-v1 119/119 unit dalam 13 bab; CSP compiler gate 164/164 dan strict CI/Pages sukses; CTE-v1 selesai naskah 104/104 unit dalam 12 bab; setelah gate runtime/CI/Pages sukses, Programming Language Design.
 
 | Urutan | Domain | Batas materi |
 |---|---|---|
@@ -54,7 +54,7 @@ Kelengkapan naskah tidak berarti pembaca sudah lulus, dan pemeriksaan otomatis t
 | 7 | [Representation of Information & Discrete Mathematics](books/representation-and-discrete-math/README.md) | 129/129: encoding bilangan/simbol/data, logika dan struktur diskret lanjutan |
 | 8 | [From Transistor to Computer Architecture](books/from-transistor-to-computer-architecture/README.md) | 101/101: CMOS, gate, rangkaian, memori, CPU, ISA dan abstraksi perangkat keras |
 | 9 | [C Basic to Systems Programming](books/c-basic-to-systems-programming/README.md) | 119/119: object representation, pointer, algoritma, memory, OS/ABI, C17/POSIX fixtures |
-| 10 | Compiler Theory & Engineering | Rencana: parsing, semantik, IR/SSA, analisis, code generation, LLVM |
+| 10 | [Compiler Theory & Engineering](books/compiler-theory-and-engineering/README.md) | 104/104: parsing, semantik, IR/SSA, analisis, code generation, LLVM |
 | 11 | Programming Language Design | Rencana: semantics, VM, type systems, desain dan implementasi bahasa |
 | 12 | C++ Basic → Wizard | Rencana: modern C++, lifetime, templates, concurrency, performance |
 | 13 | Graphics Engineering & Vulkan | Rencana: rendering, GPU, shader, sinkronisasi, PBR dan optimasi |

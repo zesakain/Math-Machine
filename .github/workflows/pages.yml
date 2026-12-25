@@ -50,6 +50,15 @@ jobs:
         with:
           name: csp-example-evidence
           path: csp-example-evidence.json
+      - name: Check Compiler Theory and Engineering evidence
+        run: python tools/check_cte.py --require-complete
+      - name: Execute marked compiler examples
+        run: python tools/check_compiler_examples.py
+      - name: Preserve compiler example evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: cte-example-evidence
+          path: cte-example-evidence.json
       - name: Assemble and check manuscript
         run: python tools/prepare_site.py --check-book
       - name: Build documentation

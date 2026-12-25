@@ -1,10 +1,10 @@
 # Math-Machine — Naskah matematika dan komputasi monolitik
 
-*Lima domain matematika, PCO, RDI dan TCA selesai sesuai peta. Fase komputasi berlanjut dari C dasar ke pemrograman sistem.*
+*Lima domain matematika, PCO, RDI, TCA dan CSP selesai sesuai peta. Fase komputasi berlanjut dengan teori dan engineering compiler.*
 
 [Kurikulum](CURRICULUM.md) · [Register referensi](REFERENCES.md)
 
-Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming. Bagian yang belum ditulis diberi status yang eksplisit.
+Urutan: Basic Math → Precalculus → Calculus I → Linear Algebra → Calculus II → Principles of Computation → Representation of Information & Discrete Mathematics → From Transistor to Computer Architecture → C Basic to Systems Programming → Compiler Theory & Engineering. Bagian yang belum ditulis diberi status yang eksplisit.
 
 ## Basic Math
 
@@ -253669,6 +253669,9102 @@ Soal, angka, trace, kasus dan pembahasannya asli, dirancang dari cakupan kurikul
 K33 Jens Gustedt, Modern C edisi ketiga, [preview Ch3](https://livebook.manning.com/book/modern-c-third-edition/chapter-3/8), [Ch4](https://livebook.manning.com/book/modern-c-third-edition/chapter-4), [Ch6](https://livebook.manning.com/book/modern-c-third-edition/chapter-6) dan [Ch7](https://livebook.manning.com/book/modern-c-third-edition/chapter-7): pengantar yang dapat diakses, bukan pembacaan lengkap buku. Ruang lingkup OS/Linux diperiksa terhadap [read(2)](https://man7.org/linux/man-pages/man2/read.2.html), [fsync(2)](https://man7.org/linux/man-pages/man2/fsync.2.html), [fork(2)](https://man7.org/linux/man-pages/man2/fork.2.html) [waitpid(2)](https://man7.org/linux/man-pages/man2/waitpid.2.html), [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html) dan [pipe(7)](https://man7.org/linux/man-pages/man7/pipe.7.html), bagian Description/Return Value. Rujukan bab CSP10–12 sebelumnya untuk VM, pipe, rename, threads, atomics dan profiling tetap berlaku; tidak memperluas jaminan Linux menjadi jaminan portable ISO C atau semua storage.
 
 Evaluasi adalah pengukuran pemahaman oleh pembelajar, bukan klaim bahwa kode yang belum ditulis telah lolos compiler, sanitizer, concurrency stress atau crash recovery. Program dan project aktual memerlukan verifikasi terpisah.
+
+## Compiler Theory & Engineering
+
+[Peta domain](books/compiler-theory-and-engineering/README.md)
+
+### Bab 1.1 A — Apa yang dilakukan compiler
+
+Kita telah belajar cara program C diterjemahkan dan dijalankan. Selanjutnya kita masuk ke bagian dalam penerjemah: bagaimana teks program diubah menjadi representasi yang dapat dipahami, diperiksa dan dieksekusi oleh mesin.
+
+Tujuan akhir bukan sekadar berhasil menjalankan perintah clang. Kita ingin mampu menelusuri suatu perubahan compiler, menulis test yang menguji kontrak, dan memahami ketika suatu optimisasi salah.
+
+#### CTE01.01 — Bahasa sumber, bahasa target dan compiler
+
+Kata compiler berasal dari gagasan menghimpun atau menyusun. Dalam ilmu komputer, compiler adalah alat yang mentransformasikan program dari satu representasi ke representasi lain dengan kontrak semantik.
+
+Bahasa sumber adalah representasi yang diterima. Bahasa target adalah representasi yang dihasilkan. Contoh: sumber C dapat diterjemahkan menjadi LLVM IR, kemudian instruksi mesin RISC-V atau x86-64. Tidak semua compiler langsung menghasilkan kode mesin.
+
+Definisikan secara abstrak compiler parsial C sebagai fungsi dari program sumber ke program target, atau diagnosis jika sumber tidak diterima. Kita tidak mengasumsikan bahwa setiap teks acak merupakan program sah.
+
+Semantik program menyatakan kemungkinan hasil dari eksekusi dengan input tertentu. Untuk model deterministik murni, jika program P menghasilkan nilai v untuk input x, compiler yang benar harus menghasilkan Q yang menghasilkan v dengan input bersesuaian.
+
+```math
+\operatorname{Eval}_S(P,x)=\operatorname{Eval}_T(C(P),x).
+```
+
+S dan T menunjukkan semantik bahasa sumber dan target. Persamaan ini belum lengkap untuk efek I/O, exception, concurrency, kondisi tak terdefinisi atau program yang tidak berhenti. Kita akan memperluasnya.
+
+##### Translator tidak selalu satu arah
+
+Assembler menerjemahkan representasi assembly ke kode objek untuk arsitektur tertentu. Transpiler menerjemahkan program tingkat sumber ke bahasa sumber lain. Compiler memiliki makna lebih luas daripada sekadar "membuat executable".
+
+Bahasa dan cara implementasi tidak sama. Banyak bahasa dapat mempunyai interpreter sekaligus compiler. LLVM IR dapat dipakai sebagai target frontend maupun input optimizer/backend.
+
+**Epistemologi.** Untuk menentukan kebenaran compiler, perlu spesifikasi program sumber dan bahasa target yang dipin. Tes output saja tidak dapat membuktikan semua translasi benar, tetapi bisa mendeteksi kontradiksi konkret.
+
+#### CTE01.02 — Interpreter, AOT, JIT dan trade-off
+
+Interpreter menjalankan representasi program dengan proses evaluasi pada saat eksekusi. Interpreter tidak harus selalu membaca teks mentah; dapat mengeksekusi AST, bytecode atau bentuk lain.
+
+AOT berarti *ahead of time*: translasi ke representasi eksekusi dilakukan sebelum menjalankan workload. JIT (*just in time*) melakukan sebagian translasi selama eksekusi atau ketika dibutuhkan.
+
+Kita tidak akan menyatakan compiler selalu lebih cepat daripada interpreter. Interpreter dapat mempunyai biaya setup rendah. JIT dapat memanfaatkan informasi runtime. AOT dapat menghasilkan code yang mudah dipaketkan dan memiliki biaya setup berbeda.
+
+Gunakan model:
+- waktu menjalankan sekali dengan interpreter = I,
+- biaya compile sekali = C,
+- waktu menjalankan sekali sesudah kompilasi = R.
+
+Untuk N eksekusi:
+
+```math
+T_{\mathrm{interp}}=NI,\qquad T_{\mathrm{compiled}}=C+NR.
+```
+
+Jika I>R, compiled lebih cepat pada total model ketika:
+
+```math
+N>\frac{C}{I-R}.
+```
+
+Jika I≤R dan C≥0, penghematan yang diasumsikan tidak terjadi.
+
+**Contoh.** Biaya compile 120 ms, interpreter 8 ms per tugas, compiled 2 ms per tugas. Titik seri $120/(8-2)=20$. Pada 20 tugas, kedua total 160 ms. Mulai tugas ke-21, model compiled unggul. Angka ini hipotesis, bukan pengukuran LLVM atau interpreter nyata.
+
+JIT memiliki komponen biaya lain seperti profiling, warm-up, optimisasi ulang, deoptimisasi dan code cache. Kita belum merinci strategi runtime ini; domain Programming Language Design mengembangkan VM dan GC.
+
+#### CTE01.03 — Frontend, middle-end, backend dan toolchain boundaries
+
+Frontend memahami struktur serta makna sumber. Lazimnya terdiri atas:
+- lexical analysis: mengubah karakter menjadi token;
+- syntax analysis: membangun struktur grammar;
+- semantic analysis: resolusi nama, pemeriksaan tipe dan aturan bahasa;
+- lowering: mengubah representasi ke IR yang sesuai.
+
+Middle-end menganalisis dan memodifikasi IR. Tujuannya bisa correctness, canonical form, pengurangan instruksi, memori, ukuran atau performa. Tidak setiap pass adalah optimisasi.
+
+Backend memilih instruksi target, mengelola register, stack frame, ABI, jadwal instruksi dan pembentukan kode mesin/objek.
+
+Gambarkan batas model:
+
+```text
+source text
+    -> tokens
+    -> parsed AST
+    -> checked / typed AST
+    -> IR
+    -> verified + transformed IR
+    -> target machine representation
+    -> object code
+    -> executable (linker)
+```
+
+LLVM memiliki komponen di beberapa tahap ini, sedangkan Clang adalah frontend C/C++/Objective-C beserta tooling terkait. LLD adalah linker dalam proyek LLVM. Tidak semua aspek compiler ada dalam satu executable atau library.
+
+DataLayout dan target triple menunjukkan bahwa "IR machine-independent" bukan berarti setiap IR otomatis portable tanpa memperhatikan target. Layout objek, ABI, semantik sumber dan intrinsic target dapat membuat IR bergantung platform.
+
+#### CTE01.04 — Syntax, static semantics dan dynamic semantics
+
+Syntax menentukan bentuk program. Sebuah grammar kecil dapat menerima ekspresi integer dan operator plus. Namun bentuk yang sah belum menjamin program bermakna sesuai aturan tipe.
+
+Contoh bahasa pengajaran:
+- literal integer berisi bilangan.
+- literal bool berisi true atau false.
+- plus hanya menerima dua integer dan menghasilkan integer.
+
+Ekspresi 3+4 sah secara syntax dan static semantics. Ekspresi true+4 bisa sah secara syntax apabila grammar menerima semua literal pada posisi operand, tetapi melanggar static semantics bahasa kecil ini.
+
+Dynamic semantics menentukan hasil ketika program benar-benar dievaluasi. Contohnya 3+4 menghasilkan 7.
+
+Perhatikan C memiliki aturan yang berbeda untuk bool dan integer; contoh bahasa kecil tidak harus meniru C.
+
+Static semantic check tidak membuktikan seluruh program akan berjalan benar. Hal seperti pembagian nol dapat tergantung input runtime, dan memutuskan semua properti program umum memiliki batas computability. Kita mengembangkan checker sesuai aturan bahasa, bukan alat ramal sempurna.
+
+##### Model yang dapat diuji
+
+Kode Python berikut merupakan contoh lexical/syntax/semantic separation yang sangat kecil. Ia menerima tepat tiga token dalam bentuk "literal + literal", bukan parser umum.
+
+<!-- python-test: cte-phase-contract -->
+```python
+def lex(source):
+    out = []
+    for token in source.split():
+        if token == "+":
+            out.append(("plus", None))
+        elif token in ("true", "false"):
+            out.append(("bool", token == "true"))
+        elif token.isascii() and token.isdecimal():
+            out.append(("int", int(token)))
+        else:
+            raise ValueError("lex")
+    return out
+
+def parse(tokens):
+    if len(tokens) != 3 or tokens[1][0] != "plus":
+        raise ValueError("syntax")
+    return ("add", tokens[0], tokens[2])
+
+def check_and_eval(tree):
+    op, left, right = tree
+    if op != "add" or left[0] != "int" or right[0] != "int":
+        raise ValueError("type")
+    return left[1] + right[1]
+
+def run(source):
+    return check_and_eval(parse(lex(source)))
+
+assert run("3 + 4") == 7
+assert run("0 + 20") == 20
+for source, category in [
+    ("3 # 4", "lex"),
+    ("3 +", "syntax"),
+    ("true + 4", "type"),
+]:
+    try:
+        run(source)
+    except ValueError as e:
+        assert str(e) == category
+    else:
+        raise AssertionError("expected rejection")
+```
+
+Marker ini berarti program lengkap ditargetkan untuk gate Python; hasil aktual ditunjukkan CI. Model memiliki batas yang disengaja: token harus terpisah spasi, tak ada unary minus, hanya satu operasi, bilangan Python berbeda dari integer fixed-width bahasa mesin. Jangan menilai program ini sebagai lexer lengkap.
+
+#### Latihan berjenjang
+
+1. Compile 100 ms, interpreter 10 ms/eksekusi, compiled 5 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+2. Compile 120 ms, interpreter 8 ms/eksekusi, compiled 2 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+3. Compile 75 ms, interpreter 7 ms/eksekusi, compiled 2 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+4. Compile 300 ms, interpreter 12 ms/eksekusi, compiled 3 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+5. Compile 50 ms, interpreter 6 ms/eksekusi, compiled 4 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+6. Compile 90 ms, interpreter 10 ms/eksekusi, compiled 1 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+7. Compile 40 ms, interpreter 5 ms/eksekusi, compiled 3 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+8. Compile 200 ms, interpreter 20 ms/eksekusi, compiled 4 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+9. Compile 99 ms, interpreter 9 ms/eksekusi, compiled 6 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+10. Compile 18 ms, interpreter 6 ms/eksekusi, compiled 4 ms. Berapa N integer terkecil sehingga compiled unggul pada total?
+11. Model run menerima "1 + 2". Beri hasil.
+12. Model run menerima "7 + 8". Beri hasil.
+13. Model run menerima "0 + 9". Beri hasil.
+14. Model run menerima "5 + 3". Beri hasil.
+15. Model run menerima "18 + 1". Beri hasil.
+16. Model run menerima "20 + 30". Beri hasil.
+17. Model run menerima "10 + 10". Beri hasil.
+18. Model run menerima "14 + 7". Beri hasil.
+19. Model run menerima "2 + 17". Beri hasil.
+20. Model run menerima "19 + 0". Beri hasil.
+21. Apa definisi compiler?
+22. Apakah target harus kode mesin?
+23. Apa beda interpreter dan compiler?
+24. Apakah bahasa tertentu hanya dapat diinterpretasi?
+25. Apa itu AOT?
+26. Apa itu JIT?
+27. Apakah compiled otomatis lebih cepat pada satu eksekusi?
+28. Apa tugas lexer?
+29. Apa tugas parser?
+30. Apa tugas semantic checker?
+31. Apa itu IR?
+32. Apa tugas middle-end?
+33. Apa tugas backend?
+34. Apa perbedaan assembler dengan linker?
+35. Apakah IR sama portabel untuk semua target?
+36. Model 'true + 4' salah di tahap mana?
+37. Model '3 #' salah di tahap mana?
+38. Model '3 +' salah di tahap mana?
+39. Apakah static checker menjamin semua input aman?
+40. Mengapa source span penting?
+
+#### Pembahasan latihan
+
+1. N>100/(10-5)=20, jadi 21.
+2. N>120/(8-2)=20, jadi 21.
+3. N>75/(7-2)=15, jadi 16.
+4. N>300/(12-3)=33.333333333333336, jadi 34.
+5. N>50/(6-4)=25, jadi 26.
+6. N>90/(10-1)=10, jadi 11.
+7. N>40/(5-3)=20, jadi 21.
+8. N>200/(20-4)=12.5, jadi 13.
+9. N>99/(9-6)=33, jadi 34.
+10. N>18/(6-4)=9, jadi 10.
+11. 3, kedua operand bertipe int.
+12. 15, kedua operand bertipe int.
+13. 9, kedua operand bertipe int.
+14. 8, kedua operand bertipe int.
+15. 19, kedua operand bertipe int.
+16. 50, kedua operand bertipe int.
+17. 20, kedua operand bertipe int.
+18. 21, kedua operand bertipe int.
+19. 19, kedua operand bertipe int.
+20. 19, kedua operand bertipe int.
+21. Translator antar representasi program dengan kontrak semantik.
+22. Tidak, dapat berupa IR, bytecode atau bahasa sumber lain.
+23. Interpreter mengevaluasi pada eksekusi; compiler menerjemahkan representasi untuk dieksekusi kemudian.
+24. Tidak selalu; strategi implementasi berbeda dari spesifikasi bahasa.
+25. Ahead-of-time compilation.
+26. Just-in-time compilation, sebagian translasi dilakukan saat runtime.
+27. Tidak; biaya kompilasi dan runtime harus dihitung.
+28. Mengenali token dari sumber.
+29. Membangun struktur grammar dari token.
+30. Memeriksa aturan makna seperti nama dan tipe.
+31. Intermediate representation.
+32. Analisis dan transformasi IR, termasuk optimisasi/canonicalization.
+33. Lowering ke target instructions/register/ABI/object.
+34. Assembler menghasilkan objek dari assembly; linker menyelesaikan simbol dan menyusun keluaran.
+35. Tidak; data layout, target, intrinsic dan semantik sumber dapat bergantung target.
+36. Static semantics checker, karena plus memerlukan int.
+37. Lexer karena # tidak dikenali.
+38. Parser karena pola token tidak lengkap.
+39. Tidak, ada kondisi dynamic dan batas computability.
+40. Untuk mengaitkan diagnosis dengan lokasi input asal.
+
+#### Evaluasi mandiri
+
+1. Jelaskan kontrak compiler dalam model nilai deterministic.
+2. C=90 ms, I=5 ms, R=2 ms. Bandingkan total 20 dan 40 eksekusi.
+3. Beri kasus JIT dapat berbeda dari AOT.
+4. Urutkan frontend, IR, middle-end, backend, linker.
+5. Beda syntax tree dan type validity?
+6. Untuk grammar yang menerima bool dan int, jelaskan true+4.
+7. Mengapa lexical grammar tidak selalu langsung menentukan error '3x'?
+8. Apakah mensyaratkan program hasil lebih cepat bagian dari semua compiler correctness?
+9. Jelaskan batas model Python.
+10. Bagaimana melakukan test negatif tiap fase?
+
+#### Pembahasan evaluasi
+
+1. Untuk sumber valid P dan input x, semantik target C(P) pada x menghasilkan nilai sama dengan semantik sumber P.
+2. N20: interp100, comp130; N40: interp200, comp170. Seri N30.
+3. JIT bisa mengoptimasi berdasarkan tipe/nilai runtime dan melakukan deoptimisasi, dengan ketambahan warm-up; AOT mengkompilasi sebelumnya.
+4. Frontend lex/parse/check/lower; IR; middle-end transforms; backend codegen; linker menyusun objek.
+5. Tree membuktikan struktur grammar teridentifikasi; type validity memerlukan aturan tipe.
+6. Bisa terparse, tetapi semantic check bahasa kecil menolak operand bool.
+7. Aturan token tergantung bahasa. C preprocessing numbers dan lexer syntactic contexts berbeda; model toy harus menjelaskan aturan eksplisit.
+8. Tidak, correctness semantik berbeda dari sasaran kinerja.
+9. Tiga token terpisah spasi, int tanpa tanda, satu plus, integer Python, bukan produksi lexer/parser lengkap.
+10. Teks token ilegal, urutan token salah, operand tipe salah, dan expected diagnosis fase; jangan hanya assert bahwa gagal.
+
+Target 24/30. Tiga poin setiap soal: kontrak, derivasi, interpretasi. Jangan menganggap implementasi compiler atau interpreter ditentukan hanya oleh nama bahasa.
+
+#### Kredit sumber
+
+- K39 Saman Amarasinghe/Martin Rinard, MIT6.035 S10 [Lecture 1 Introduction](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/8dc4035e5495150d4c45b150c9196c01_MIT6_035S10_lec01.pdf) actual pp4–39 (PDF indexes3–36) tentang tahap dan anatomy compiler; [K29 MIT6.004 L11](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c11/c11s1/) actual interpreter/compile, templates dan CFG. Pernyataan umum lebih cepat/tipenya runtime tidak universal; contoh AOT/JIT dibatasi model.
+- K40 LLVM 21.1.8 pinned tag signed commit 2078da43e25a4623cab2d0d60decddf709aaea28, dokumentasi resmi source GitHub sesuai locator pada bab berikutnya. Dragon Book, Cooper/Torczon dan Appel belum dibaca penuh; jangan menyamakan daftar pustaka kuliah dengan audit buku. Kode test Python dan semua soal original.
+
+### Bab 1.1 B — Kebenaran translasi, optimisasi dan pengujian
+
+Sebuah compiler dapat menghasilkan kode yang berjalan. Tetapi bagaimana kita mengetahui kode tersebut sesuai program sumber? Kita membutuhkan arti "sama" yang jelas, serta cara menunjukkan batas suatu pembuktian.
+
+#### CTE01.05 — Observational equivalence dan correctness relation
+
+*Observation* adalah hal yang dapat diamati dari program menurut model. *Equivalence* berarti kesetaraan berdasarkan kriteria tertentu.
+
+Pada program murni yang selalu berhenti, hasil return dapat menjadi seluruh observasi. Pada program dengan I/O, return saja tidak cukup. Dua program sama-sama mengembalikan nol namun salah satunya mencetak pesan berbeda, berarti tidak setara jika output merupakan bagian kontrak.
+
+Misalkan observasi model terdiri atas hasil dan jejak event:
+
+```math
+\operatorname{obs}(P,x)=(r,[e_1,\ldots,e_k]).
+```
+
+Compiler yang memelihara observasi harus memenuhi:
+
+```math
+\operatorname{obs}_S(P,x)=\operatorname{obs}_T(C(P),x).
+```
+
+Jika model memiliki error dan divergence, perlu memasukkan jenis outcome dan aturan termination. Dengan nondeterminisme, program mungkin memiliki himpunan jejak yang diizinkan. Compiler correctness dapat dinyatakan sebagai refinement, yakni target tidak memperkenalkan observasi yang dilarang oleh kontrak sumber, dengan asumsi input dan semantik yang tepat.
+
+Jangan menyamakan refinement sederhana ini dengan keseluruhan definisi correctness untuk setiap bahasa concurrent. Pada C, undefined behavior dan unspecified behavior harus dibedakan. Pada LLVM IR, poison dan undef mempunyai aturan berbeda yang akan dipelajari.
+
+**Contoh.** Bahasa aritmetika integer modulo 256. Ekspresi x+0 selalu sama dengan x karena hasil modulo tetap x. Transformasi tersebut sah pada model.
+
+Namun bila ekspresi pengganti membuang pemanggilan yang memiliki efek I/O, kesetaraan nilai bukan keseluruhan observasi. Misalnya (emit(x),x) tidak dapat diganti hanya x apabila emit menghasilkan event wajib.
+
+#### CTE01.06 — Soundness, completeness dan batas analisis
+
+*Soundness* menyatakan bahwa klaim positif oleh metode analisis benar sesuai spesifikasi. Contoh: analisis "pasti konstanta" tidak boleh memberi nilai 3 jika program sebenarnya bisa menghasilkan 7.
+
+*Completeness* menyatakan bahwa metode mampu mengenali semua kasus yang memenuhi properti yang dimaksud. Analisis konservatif dapat sound tetapi tidak complete: ia boleh menjawab tidak tahu pada kasus yang sebenarnya konstanta.
+
+Buat contoh CFG dengan satu percabangan input:
+- bila kondisi benar: a=5,
+- bila salah: a=5,
+- setelah keduanya bergabung: gunakan a.
+
+Analisis konstanta yang menggabung nilai dua jalur menyimpulkan a pasti 5.
+
+Ubah cabang salah menjadi a=6. Analisis yang masih menyimpulkan 5 tidak sound. Analisis yang mengembalikan unknown untuk kedua contoh sound terhadap klaim konstanta (tidak membuat klaim palsu), tetapi tidak complete karena gagal menemukan 5 pada contoh pertama.
+
+Dalam compiler, informasi konservatif penting karena transformasi ilegal dapat mengubah hasil program. Oleh karena itu biaya analisis, ketepatan dan batas pembuktian diseimbangkan. Kita masih dapat memakai informasi "unknown" untuk memilih codegen aman tanpa optimisasi tersebut.
+
+Pada domain PCO, kita telah belajar batas computability. Hal itu tidak membuat seluruh analisis program mustahil, tetapi menunjukkan mengapa tidak ada analisis umum yang bisa selalu memutuskan semua properti nontrivial. Algoritma dataflow memanfaatkan representasi terbatas untuk menjamin terminasi analisis dengan ketepatan tertentu.
+
+#### CTE01.07 — Pass, invariant, verifier dan regression test
+
+*Pass* adalah satu tahap analisis atau transformasi pada representasi program. Suatu pass dapat memeriksa fakta tanpa mengubah IR atau mengganti IR sesuai aturan.
+
+*Invariant* adalah properti yang harus dipertahankan; misalnya setiap pemakaian nilai SSA didominasi definisinya dalam struktur yang sesuai.
+
+*Verifier* memeriksa well-formedness representasi. Lolos verifier bukan jaminan bahwa optimisasi memelihara makna sumber. Contoh transformasi mengganti add menjadi sub mungkin masih memiliki IR yang sintaks dan tipe sah, tetapi hasil berbeda.
+
+Kita membedakan tiga pengujian:
+1. Verifier struktural: representation well-formed.
+2. Test unit/analisis: hasil fakta atau transformasi tepat pada contoh.
+3. Differential test: program asli dan program hasil transformasi dibandingkan melalui oracle yang sesuai.
+
+##### Model pass dan differential checking
+
+Gunakan ekspresi pohon yang terdiri atas integer modulo 256, variabel x, add dan mul. Pass menyederhanakan identitas add 0, mul 1 dan constant folding.
+
+<!-- python-test: cte-modular-optimization -->
+```python
+import itertools
+
+M = 256
+
+def evaluate(expr, x):
+    op = expr[0]
+    if op == "int":
+        return expr[1] % M
+    if op == "var":
+        return x % M
+    a = evaluate(expr[1], x)
+    b = evaluate(expr[2], x)
+    if op == "add":
+        return (a + b) % M
+    if op == "mul":
+        return (a * b) % M
+    raise AssertionError("unknown op")
+
+def simplify(expr):
+    op = expr[0]
+    if op in ("int", "var"):
+        return expr
+    a, b = simplify(expr[1]), simplify(expr[2])
+    if a[0] == b[0] == "int":
+        return ("int", evaluate((op, a, b), 0))
+    if op == "add":
+        if b == ("int", 0):
+            return a
+        if a == ("int", 0):
+            return b
+    if op == "mul":
+        if b == ("int", 1):
+            return a
+        if a == ("int", 1):
+            return b
+    return (op, a, b)
+
+leaves = [("var",), ("int", 0), ("int", 1), ("int", 255)]
+trees = [(op, a, b) for op, a, b
+         in itertools.product(("add", "mul"), leaves, leaves)]
+for tree in trees:
+    new = simplify(tree)
+    for value in range(M):
+        assert evaluate(tree, value) == evaluate(new, value)
+assert simplify(("add", ("var",), ("int", 0))) == ("var",)
+```
+
+Test ini mencakup 32 pohon dua operand ×256 input =8192 perbandingan hasil. Kita juga dapat membuktikan aturan dengan aljabar modular dan induksi struktur. Karena grammar model berisi pohon lebih besar daripada dua operand, test terhingga bukan bukti semua pohon.
+
+Model ini tidak mempunyai efek samping, memory, poison atau flags. Transformasi pada LLVM dengan efek tambahan harus mengikuti aturan LangRef. Jangan memindahkan identitas secara membabi buta dari model integer murni ke semua ekspresi C/LLVM.
+
+#### CTE01.08 — LLVM ecosystem, versi pin dan evidence
+
+LLVM bukan satu bahasa sumber baru. Proyek ini menyediakan infrastruktur IR, analisis, transformasi, target codegen dan tool, serta frontend/runtime/linker pada subproyek.
+
+LLVM LangRef adalah referensi semantik IR. Naskah ini mematok tag llvmorg-21.1.8, commit:
+
+```text
+2078da43e25a4623cab2d0d60decddf709aaea28
+```
+
+Tag yang merujuk pada commit tersebut diverifikasi melalui signed tag GitHub. Halaman HTML release 21.1.8 tidak dapat diakses oleh alat penelitian; kita menggunakan file resmi Git pada commit tepat. Ini tidak berarti branch main LLVM saat ini identik.
+
+IR tersedia sebagai representasi dalam memori, bitcode dan bentuk teks. LangRef membedakan syntax yang diterima parser dengan program yang well-formed menurut verifier.
+
+Contoh berikut menunjukkan fungsi integer yang menambah dua. Instruksi add tidak diberi flags tambahan. Program main mengecek hasil sederhana dan mengembalikan status 0 ketika benar.
+
+<!-- llvm-ir-test: cte-first-ir -->
+```llvm
+define i32 @plus_two(i32 %x) {
+entry:
+  %result = add i32 %x, 2
+  ret i32 %result
+}
+
+define i32 @main() {
+entry:
+  %r = call i32 @plus_two(i32 5)
+  %ok = icmp eq i32 %r, 7
+  %status = select i1 %ok, i32 0, i32 1
+  ret i32 %status
+}
+```
+
+%r adalah nama lokal nilai SSA; @plus_two simbol fungsi global. Kita akan memahami instruksi dan tipe tersebut secara rinci di Bab 6–7. Untuk sekarang, periksa arti dan oracle: plus_two(5) = 7, main return 0. Gate CI Clang menjalankan file IR lengkap ini dengan mode optimisasi yang tercatat. Ia bukan bukti semua backend LLVM atau API C++ pass telah dieksekusi.
+
+Jika ingin menyelidiki LLVM upstream, mulailah dari source revision yang jelas, reproduksi masalah, test gagal yang minimal, perbaiki hanya bagian relevan, dan tunjukkan test lulus. Pengiriman PR membutuhkan peninjauan dan pemahaman pemilik akun, bukan sekadar output AI. Bab 11 menguraikan panduan upstream aktual.
+
+#### Latihan bertingkat
+
+1. Dalam aritmetika modulo 256 hitung 255+1. Apakah menyederhanakan tambah 0 mengubah hasil?
+2. Dalam aritmetika modulo 256 hitung 251+5. Apakah menyederhanakan tambah 0 mengubah hasil?
+3. Dalam aritmetika modulo 256 hitung 200+100. Apakah menyederhanakan tambah 0 mengubah hasil?
+4. Dalam aritmetika modulo 256 hitung 0+255. Apakah menyederhanakan tambah 0 mengubah hasil?
+5. Dalam aritmetika modulo 256 hitung 128+128. Apakah menyederhanakan tambah 0 mengubah hasil?
+6. Dalam aritmetika modulo 256 hitung 111+1. Apakah menyederhanakan tambah 0 mengubah hasil?
+7. Dalam aritmetika modulo 256 hitung 17+99. Apakah menyederhanakan tambah 0 mengubah hasil?
+8. Dalam aritmetika modulo 256 hitung 250+7. Apakah menyederhanakan tambah 0 mengubah hasil?
+9. Dalam aritmetika modulo 256 hitung 15+241. Apakah menyederhanakan tambah 0 mengubah hasil?
+10. Dalam aritmetika modulo 256 hitung 3+8. Apakah menyederhanakan tambah 0 mengubah hasil?
+11. Di join, cabang satu memberi a=1, cabang lain a=2. Apakah analisis pasti konstanta boleh memberi satu nilai?
+12. Di join, cabang satu memberi a=10, cabang lain a=10. Apakah analisis pasti konstanta boleh memberi satu nilai?
+13. Di join, cabang satu memberi a=15, cabang lain a=15. Apakah analisis pasti konstanta boleh memberi satu nilai?
+14. Di join, cabang satu memberi a=0, cabang lain a=1. Apakah analisis pasti konstanta boleh memberi satu nilai?
+15. Di join, cabang satu memberi a=7, cabang lain a=7. Apakah analisis pasti konstanta boleh memberi satu nilai?
+16. Di join, cabang satu memberi a=4, cabang lain a=9. Apakah analisis pasti konstanta boleh memberi satu nilai?
+17. Di join, cabang satu memberi a=13, cabang lain a=13. Apakah analisis pasti konstanta boleh memberi satu nilai?
+18. Di join, cabang satu memberi a=255, cabang lain a=0. Apakah analisis pasti konstanta boleh memberi satu nilai?
+19. Di join, cabang satu memberi a=1, cabang lain a=1. Apakah analisis pasti konstanta boleh memberi satu nilai?
+20. Di join, cabang satu memberi a=5, cabang lain a=4. Apakah analisis pasti konstanta boleh memberi satu nilai?
+21. Apa yang dimaksud observational equivalence?
+22. Beri contoh return sama namun observasi berbeda.
+23. Apa arti soundness analisis?
+24. Apa arti completeness?
+25. Bisakah selalu unknown tetap sound?
+26. Apa beda verifier dan equivalence test?
+27. Apakah verifier lulus menjamin perubahan add→sub benar?
+28. Apa arti pass?
+29. Apa arti invariant SSA?
+30. Apa dasar penyederhanaan x+0 modulo?
+31. Apakah boleh menghapus operasi dengan I/O hanya karena nilai hasil tak dipakai?
+32. Berapa pohon yang diuji model Python?
+33. Berapa perbandingan hasil?
+34. Apakah model membuktikan semua pohon bertingkat?
+35. Apa perbedaan branch main LLVM dan release tag?
+36. Apakah bitcode dan textual IR dua bahasa berbeda?
+37. Apa fungsi @ pada IR contoh?
+38. Apa fungsi % pada IR contoh?
+39. Hasil main dari contoh plus_two(5)?
+40. Mengapa upstream PR membutuhkan revisi dan test?
+
+#### Pembahasan latihan
+
+1. 0; tidak mengubah hasil pada model murni.
+2. 0; tidak mengubah hasil pada model murni.
+3. 44; tidak mengubah hasil pada model murni.
+4. 255; tidak mengubah hasil pada model murni.
+5. 0; tidak mengubah hasil pada model murni.
+6. 112; tidak mengubah hasil pada model murni.
+7. 116; tidak mengubah hasil pada model murni.
+8. 1; tidak mengubah hasil pada model murni.
+9. 0; tidak mengubah hasil pada model murni.
+10. 11; tidak mengubah hasil pada model murni.
+11. Tidak, unknown karena berbeda.
+12. Ya, 10 bila kedua cabang adalah semua jalur.
+13. Ya, 15 bila kedua cabang adalah semua jalur.
+14. Tidak, unknown karena berbeda.
+15. Ya, 7 bila kedua cabang adalah semua jalur.
+16. Tidak, unknown karena berbeda.
+17. Ya, 13 bila kedua cabang adalah semua jalur.
+18. Tidak, unknown karena berbeda.
+19. Ya, 1 bila kedua cabang adalah semua jalur.
+20. Tidak, unknown karena berbeda.
+21. Kesamaan observasi yang ditentukan model, bukan harus instruksi sama.
+22. Dua fungsi return 0, salah satunya mencetak event berbeda.
+23. Klaim fakta yang dihasilkan benar sesuai semantik.
+24. Semua fakta yang berlaku menurut properti dapat ditemukan.
+25. Ya untuk analisis yang hanya menyatakan fakta yang terbukti; tetapi tidak complete.
+26. Verifier struktur/aturan IR; equivalence test membandingkan behavior.
+27. Tidak, kedua instruksi bisa well-formed namun hasil berbeda.
+28. Tahap analisis/transformasi pada IR.
+29. Properti definisi/pemakaian dan dominance yang harus dijaga.
+30. Identitas aditif modulo.
+31. Tidak tanpa membuktikan efek tidak diperlukan.
+32. 2 operator ×4×4 daun=32.
+33. 32×256=8192.
+34. Tidak; perlu pembuktian struktur atau test tambahan.
+35. Main bergerak; tag mematok revisi tertentu.
+36. Keduanya representasi IR yang bersesuaian dalam model LLVM.
+37. Nama global seperti fungsi.
+38. Nama lokal nilai/parameter/label sesuai sintaks.
+39. 0 jika hasil add 7 dan comparison benar.
+40. Agar perbaikan dapat diperiksa, direproduksi dan tidak memperkenalkan regresi.
+
+#### Evaluasi mandiri
+
+1. Definisikan semantik observasional untuk bahasa dengan return dan emit.
+2. Berikan contoh analisis sound tidak complete.
+3. Mengapa compiler tidak harus mengenali semua optimisasi legal?
+4. Buktikan identitas tambah nol modulo 256.
+5. Buktikan folding pohon dua konstanta di model.
+6. Apa risiko mereplikasi model ke LLVM IR flags?
+7. Rancang mutation test untuk model simplify.
+8. Apa perbedaan well-formed dan semantically equivalent?
+9. Jelaskan mengapa satu test Clang IR bukan bukti LLVM seluruhnya benar.
+10. Tulis minimal ledger regresi compiler.
+
+#### Pembahasan evaluasi
+
+1. Pasangan return serta urutan event emit pada input tertentu; tambahkan failure/divergence jika bahasa memasukkannya.
+2. Selalu unknown untuk fakta konstanta; tidak membuat klaim palsu tetapi melewatkan a=5 dari dua cabang sama.
+3. Analisis konservatif dapat melewatkan kesempatan tanpa mengubah correctness; biaya dan batas decidability relevan.
+4. (x+0) mod 256 = x mod256, jadi nilai sama untuk setiap integer.
+5. Evaluate kedua konstanta, lakukan op lalu mod; mengganti dengan literal sisa mempertahankan nilai untuk seluruh x karena tidak bergantung x.
+6. Flags dan poison mengubah semantik operasi; perlu peraturan LangRef untuk transformasi legal.
+7. Ganti identitas add 0 dengan literal 0, lalu uji x nonnol; hasil berbeda sehingga oracle mendeteksi.
+8. Well-formed memastikan aturan struktur/tipe; equivalence menjamin observasi yang sama.
+9. Uji satu program/versi/target/flags dan oracle; tidak mencakup semua passes, backend, input.
+10. Source revision, command, tool version/target, input IR, expected check, outcome sebelumnya dan sesudah; batas test.
+
+Target 24/30. Pastikan memahami batas bukti verifier dan differential test sebelum membuat pass sendiri.
+
+#### Kredit sumber
+
+- K39 MIT6.035 S10 [L1 actual](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/8dc4035e5495150d4c45b150c9196c01_MIT6_035S10_lec01.pdf), K29 L11 bagian actual CFG dan optimization passes; model observasi dan soundness/complete pengayaan formal orisinal.
+- K40 official LLVM [LangRef.rst pada commit 2078da43](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst), lines1–140 actual Introduction/Well-Formedness/Identifiers. Signed tag llvmorg-21.1.8 dipin; tidak mengklaim versi main terkini. Contoh LLVM IR baru, bukan reproduksi contoh source. Contoh marked Python/IR diuji melalui CI kampanye ini; detail compiler dan hash disimpan oleh gate.
+
+### Bab 2.1 A — Dari spesifikasi token ke automaton scanner
+
+Prasyarat PCO04: bahasa reguler dan automata. Di sana kita membuktikan ekuivalensi kelas bahasa. Di sini kita membangun lexer yang menghasilkan jenis token, lokasi dan aksi, bukan sekadar menerima atau menolak kata.
+
+#### CTE02.01 — Token, lexeme, source span dan scanner
+
+Lexical berasal dari lexicon, perbendaharaan kata. Lexer, scanner, atau tokenizer memecah teks sumber menjadi unit yang dikenali tata bahasa. **Lexeme** adalah teks aktual; **token** adalah rekaman yang diberi jenis, lokasi dan secara opsional nilai.
+
+Contoh bahasa mini untuk latihan, Luma:
+
+```text
+let total = 31 + count;
+```
+
+Token LET, ID total, EQ, INT 31, PLUS, ID count, SEMI, EOF. Identifier dikenali secara lexical, tetapi lexer tidak membuktikan nama itu telah dideklarasikan. Parsing dan semantic analysis merupakan tahap berbeda.
+
+**Source span** adalah rentang lokasi sumber. Kita memilih half-open [start,end), indeks mulai 0. Panjang=end−start. Rentang kosong [i,i) dapat menandai EOF atau posisi penyisipan.
+
+| kind | lexeme | span |
+|---|---|---|
+| LET | let | [0,3) |
+| ID | total | [4,9) |
+| EQ | = | [10,11) |
+| INT | 31 | [12,14) |
+| PLUS | + | [15,16) |
+| ID | count | [17,22) |
+| SEMI | ; | [22,23) |
+| EOF | kosong | [23,23) |
+
+Spasi tidak muncul sebagai token biasa, tetapi rentang token tetap merujuk teks asli. EOF bukan karakter yang dibaca dengan pola regex kosong, melainkan token sentinel di akhir input.
+
+Model Python kita memakai indeks code point pada str. Compiler nyata bisa memakai offset byte UTF-8. Karakter "é" biasanya dua oktet UTF-8 dan satu code point, sehingga offset byte dan kolom tampilan berbeda. Tab, newline CRLF, grapheme, dan karakter lebar juga memengaruhi diagnostic. Simpan identitas file, rentang, dan source manager yang memetakan offset ke tampilan; macro expansion dapat membutuhkan origin serta expansion location.
+
+Kontrak scanner:
+
+- Setiap token non-EOF mengonsumsi sedikitnya satu unit input.
+- Rentang maju monoton dan tidak overlap.
+- Trivia (spasi, comment) dapat dilewatkan atau dipertahankan untuk formatter.
+- Input ilegal menghasilkan diagnostic/error token dan tetap maju.
+- EOF tepat sekali di akhir keluaran.
+
+#### CTE02.02 — Pola regular sebagai spesifikasi token
+
+Regex di sini adalah regular expression matematis (union, concatenation, repetisi), bukan seluruh fitur pustaka regex yang mungkin mempunyai backreference atau teknik pencarian lain.
+
+| kind | pola |
+|---|---|
+| LET | literal let |
+| ID | [A-Za-z_][A-Za-z_0-9]* |
+| INT | [0-9]+ |
+| EQ | literal = |
+| EQEQ | literal == |
+| PLUS | literal + |
+| SEMI | literal ; |
+| WS | satu atau lebih spasi/tab/newline |
+
+Plus literal perlu di-escape bila plus dipakai sebagai operator repetisi. Class [0-9] adalah digit ASCII dalam grammar ini, berbeda dari shorthand digit Unicode beberapa engine. ID tidak boleh mulai digit. Untuk -42, bahasa dapat memilih MINUS lalu INT42 dan membiarkan grammar ekspresi menangani unary minus.
+
+Token biasa wajib non-nullable: tidak menerima string kosong. [0-9]* buruk untuk rule INT mandiri karena dapat mengeluarkan token tanpa kemajuan. Gunakan + (satu atau lebih) untuk INT.
+
+Contoh spesifikasi decimal:
+
+```text
+D = [0-9]
+FRAC = D+ "." D* | "." D+
+EXP = [eE] [+-]? D+
+FLOAT = FRAC EXP? | D+ EXP
+INT = D+
+DOT = "."
+```
+
+Tanda titik diapit kutip untuk literal. FLOAT menerima 1.2, .3, 4., 5e6 dan 3.7e-2. Ia tidak menerima "." atau "1e" sebagai satu token FLOAT lengkap. Akan tetapi scanner lengkap dapat memecah "1e" menjadi INT1 dan ID e; kontrak malformed literal tersendiri dapat menolaknya sebagai satu error. Pengenalan pola dan konversi nilai/range adalah dua tugas berbeda.
+
+MIT L2 memberi pola pecahan sederhana dengan digit nol-atau-lebih pada kedua sisi titik; jika titik literal, pola itu menerima ".". Di sini kita mensyaratkan minimal satu digit supaya DOT terpisah. LLVM Kaleidoscope tutorial juga mencatat sendiri bahwa scanner angka tutorial menerima susunan titik berulang secara keliru; jangan anggap contoh tutorial sebagai lexer produksi.
+
+Untuk n rule, alternasi seluruh bahasa rule cukup untuk mengenali apakah string adalah token legal. Scanner butuh informasi tambahan: pertahankan exit state masing-masing rule dengan kind, prioritas dan action emit/skip. Jika "let" diterima dua rule, pilihan deterministik pada panjang sama adalah rule prioritas; jika "letter", ID lebih panjang daripada LET. Kita akan menerapkan maximal munch di B.
+
+#### CTE02.03 — Thompson NFA dan epsilon closure untuk lexer
+
+Thompson construction mengubah struktur regex menjadi fragmen NFA. Fragmen memiliki entry dan exit. Edge epsilon berarti tidak mengonsumsi input; bukan byte nol atau EOF.
+
+- literal a: s →[a] t.
+- epsilon: s →[ε] t.
+- concatenation A B: edge epsilon dari exit A ke entry B.
+- alternation A atau B: entry baru bercabang via epsilon ke kedua entry, kedua exit menuju exit baru.
+- star A*: entry baru langsung menuju exit baru (nol repetisi) atau entry A; exit A dapat kembali ke entry A atau menuju exit baru.
+
+Tiap subekspresi dibangun sebagai fragmen terpisah. Bukti induksi struktur: literal memerlukan satu edge a, epsilon nol karakter, concatenation mengikuti A lalu B, alternation memilih cabang, star memilih nol atau sejumlah lintasan A. Maka bahasa fragmen sama dengan pola. Jika ukuran AST regex m, jumlah state/edge konstruksi O(m) pada label karakter tunggal; representasi class harus diperhitungkan tersendiri.
+
+Contoh pola (xy|z)*w menerima xyzxyw: jalur xy, z, xy, keluar star, w. Tidak menerima xzw karena x harus disusul y.
+
+**Epsilon closure** dari himpunan state S berisi semua state reachable melalui nol atau lebih edge epsilon. Sertakan S sendiri.
+
+```math
+E(S)=\{q:\exists p\in S,\ p\xrightarrow{\varepsilon *}q\}.
+```
+
+Algoritma: mulai seen=S, taruh S dalam worklist. Ambil satu state, ikuti edge epsilon ke state baru, masukkan state baru ke seen dan worklist. Cycle epsilon tidak membuat loop tak terbatas karena tiap state diproses sekali. Closure idempotent: E(E(S))=E(S), karena menggabungkan dua lintasan epsilon tetap menghasilkan lintasan epsilon.
+
+Untuk membaca satu karakter c dari S yang telah ditutup epsilon:
+
+```math
+\delta(S,c)=E\left(\bigcup_{q\in S}\operatorname{move}(q,c)\right).
+```
+
+S harus ditutup sebelum membaca karakter pertama. Closure setelah move wajib, sebab setelah konsumsi terakhir mungkin perlu edge epsilon menuju exit. Ini membuat konstruksi NFA-to-DFA MIT L2 menjadi algoritma eksplisit.
+
+Gabungkan semua fragmen token melalui root ber-edge epsilon ke entry masing-masing. Hanya exit rule lengkap menjadi accept token; pertahankan label rule berbeda. Jika root closure memuat accept, tolak rule nullable (untuk token normal).
+
+#### CTE02.04 — Subset construction dan DFA scanner
+
+DFA hanya memiliki satu state aktif pada satu waktu, tetapi state hasil subset construction mewakili himpunan state NFA. Mulai $D_0=E(\{s_0\})$. Untuk setiap subset reachable D, hitung δ(D,c) untuk semua simbol alphabet. Jika hasil baru, masukkan worklist. Subset kosong adalah dead state (semua transisi tetap kosong) atau dapat diwakili failed transition pada tabel partial.
+
+Invariant: setelah prefix w diproses, subset aktif berisi seluruh dan hanya state NFA reachable dengan label w. Awalnya closure root memberikan basis. Untuk satu simbol lanjutan c, ambil semua edge c dari semua state kandidat, kemudian seluruh edge epsilon. Hasil tepat state reachable oleh wc. Induksi membuktikan ekuivalensi. Label accept dipilih berdasarkan prioritas rule dalam subset, bukan berdasarkan urutan set Python.
+
+Paling banyak $2^m$ subset dari m state; sering lebih sedikit reachable. Minimisasi lexer tidak cukup membedakan accepting dan nonaccepting: dua accept berbeda kind/action tidak boleh digabung hanya karena keduanya menerima. Observasi label final dan perilaku seluruh suffix harus sama. Pengelompokan alphabet dapat memakai kelas karakter yang memiliki transisi identik dari setiap state, sehingga tabel tidak harus punya kolom setiap code point Unicode.
+
+##### Model Python orisinal
+
+Fixture berikut menerima regex AST kecil; tidak memakai library regex untuk matcher. Alphabet dibatasi a,b,c. Rule KEY dan WORD tumpang tindih.
+
+<!-- python-test: thompson-subset-tagged -->
+```python
+from collections import defaultdict, deque
+from itertools import product
+
+class Builder:
+    def __init__(self):
+        self.next_state = 0
+        self.edges = defaultdict(set)
+
+    def state(self):
+        q = self.next_state
+        self.next_state += 1
+        return q
+
+    def edge(self, a, label, b):
+        self.edges[a, label].add(b)
+
+    def fragment(self, tree):
+        tag = tree[0]
+        if tag in ("lit", "eps"):
+            s, t = self.state(), self.state()
+            label = tree[1] if tag == "lit" else None
+            self.edge(s, label, t)
+            return s, t
+        if tag == "cat":
+            s, t = self.fragment(tree[1])
+            u, v = self.fragment(tree[2])
+            self.edge(t, None, u)
+            return s, v
+        if tag == "alt":
+            s, t = self.state(), self.state()
+            for child in tree[1:]:
+                u, v = self.fragment(child)
+                self.edge(s, None, u)
+                self.edge(v, None, t)
+            return s, t
+        if tag == "star":
+            s, t = self.state(), self.state()
+            u, v = self.fragment(tree[1])
+            self.edge(s, None, t)
+            self.edge(s, None, u)
+            self.edge(v, None, t)
+            self.edge(v, None, u)
+            return s, t
+        raise ValueError(tag)
+
+def closure(edges, states):
+    reached = set(states)
+    todo = list(reached)
+    while todo:
+        q = todo.pop()
+        for dest in edges.get((q, None), ()):
+            if dest not in reached:
+                reached.add(dest)
+                todo.append(dest)
+    return frozenset(reached)
+
+def advance(edges, states, char):
+    direct = set()
+    for q in states:
+        direct.update(edges.get((q, char), ()))
+    return closure(edges, direct)
+
+def chosen(states, finals):
+    hits = [finals[q] for q in states if q in finals]
+    return min(hits)[1] if hits else None
+
+def compile_rules(rules, alphabet):
+    nfa = Builder()
+    root = nfa.state()
+    finals = {}
+    for priority, (kind, tree) in enumerate(rules):
+        s, t = nfa.fragment(tree)
+        nfa.edge(root, None, s)
+        finals[t] = (priority, kind)
+    initial = closure(nfa.edges, (root,))
+    if chosen(initial, finals) is not None:
+        raise ValueError("nullable token")
+    transitions = {}
+    labels = {}
+    queue = deque([initial])
+    seen = {initial}
+    while queue:
+        states = queue.popleft()
+        labels[states] = chosen(states, finals)
+        for c in alphabet:
+            dest = advance(nfa.edges, states, c)
+            transitions[states, c] = dest
+            if dest not in seen:
+                seen.add(dest)
+                queue.append(dest)
+    return nfa.edges, initial, finals, transitions, labels
+
+rules = [
+    ("KEY", ("cat", ("lit", "a"), ("lit", "b"))),
+    ("WORD", ("cat", ("lit", "a"),
+               ("star", ("alt", ("lit", "a"), ("lit", "b"))))),
+    ("C", ("lit", "c")),
+]
+alphabet = "abc"
+edges, initial, finals, transitions, labels = compile_rules(rules, alphabet)
+
+def nfa_kind(word):
+    states = initial
+    for c in word:
+        states = advance(edges, states, c)
+    return chosen(states, finals)
+
+def dfa_kind(word):
+    states = initial
+    for c in word:
+        states = transitions[states, c]
+    return labels[states]
+
+def independent(word):
+    if word == "ab":
+        return "KEY"
+    if word and word[0] == "a" and all(c in "ab" for c in word):
+        return "WORD"
+    if word == "c":
+        return "C"
+    return None
+
+checked = 0
+for length in range(6):
+    for chars in product(alphabet, repeat=length):
+        word = "".join(chars)
+        assert nfa_kind(word) == dfa_kind(word) == independent(word)
+        checked += 1
+assert checked == 364
+assert frozenset() in labels
+assert labels[frozenset()] is None
+assert closure(edges, initial) == initial
+try:
+    compile_rules([("BAD", ("star", ("lit", "a")))], alphabet)
+except ValueError:
+    pass
+else:
+    raise AssertionError("nullable rule accepted")
+```
+
+DFA membayar biaya closure ketika membangun tabel, bukan ketika membaca simbol. NFA dan DFA berbagi fragmen, sehingga oracle independent memeriksa keduanya terhadap deskripsi bahasa yang berbeda. 364 string dari length 0..5 adalah 1+3+9+27+81+243. Fixture juga menguji rule nullable. Eksekusi aktual akan dilaporkan CI. Ini masih recognizer kata tunggal, bukan scanner beberapa token; bagian B menambahkan last accepting span.
+
+##### Kredit sumber
+
+K39 Martin Rinard, MIT 6.035 S10 [Lecture 2](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/c6ce16f57edc535c1d0e425095be68e9_MIT6_035S10_lec02.pdf), halaman PDF 2–39 actual. K40 LLVM 21.1.8 commit 2078da43e25a4623cab2d0d60decddf709aaea28, [LangImpl01.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/tutorial/MyFirstLanguageFrontend/LangImpl01.rst), The Lexer (blob 71ba9322817e090268da20e60c2aa35f99248a6a). K41 Cornell CS4120 S23 [Automating Lexical Analysis](https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/leximpl/), DFA, NFA, RE to NFA, NFA to DFA dan efficient lexer; pseudocode length n dengan indeks sampai n harus diperbaiki ke kondisi i kurang dari n untuk indeks 0-based tanpa sentinel. Tidak mengklaim full Dragon/Cooper/Appel. Proof, grammar, example dan kode baru.
+
+#### Latihan bertahap
+
+1. Bedakan token ID dan lexeme count.
+2. INT lexeme 0042 dan 42 punya nilai sama, apakah lexeme sama?
+3. Untuk `x=12;` span INT?
+4. Untuk `x=12;` span EOF?
+5. Berapa panjang span [8,12)?
+6. Apakah span EOF harus nonempty?
+7. Apakah lexer memutuskan nama x sudah dideklarasikan?
+8. Apakah trivia harus selalu dibuang?
+9. UTF-8 é satu code point; berapa oktet lazim?
+10. Mengapa token error harus maju?
+11. Pola ID Luma menerima `_a9`?
+12. Pola ID menerima `9a` sebagai kata penuh?
+13. Pola INT `[0-9]+` menerima kosong?
+14. Apa beda star dan plus?
+15. Rule INT `[0-9]*` bermasalah?
+16. Pola FLOAT menerima `.8`?
+17. Pola FLOAT menerima `8.`?
+18. Pola FLOAT menerima `.`?
+19. Pola FLOAT menerima `1e+2`?
+20. Pola FLOAT menerima `2e`?
+21. Apa simbol epsilon dalam NFA?
+22. Closure dari {s} jika s epsilon→t dan t epsilon→u?
+23. Jika u epsilon→s tambahan, closure berubah?
+24. State 0 epsilon→1, 1 a→2, 2 epsilon→3 accept. Mengapa post-closure wajib?
+25. Fragmen literal dengan satu entry dan exit perlu berapa state?
+26. Alternation dua literal menambah berapa state baru selain dua fragmen?
+27. Star A mengapa ada edge entry→exit?
+28. Concatenation A B mengapa sambungkan exit A ke entry B?
+29. `(ab|c)*d` menerima `abcabd`?
+30. `(ab|c)*d` menerima `acd`?
+31. DFA subset awal?
+32. NFA 5 state, batas banyak subset?
+33. Dead subset kosong membaca karakter legal. Hasil?
+34. Jika subset mengandung accept rule prioritas0 dan3, pilih?
+35. Apakah prioritas harus mengandalkan iteration order set?
+36. Dua state accept jenis ID dan INT, boleh gabung pada minimisasi hanya karena accept?
+37. Subset yang tak reachable harus disimpan?
+38. Model NFA dan DFA berbagi Builder; kenapa oracle terpisah?
+39. Berapa string alphabet 3, panjang 0..3?
+40. Rule KEY ab prioritas0, WORD a(a|b)*. Kind untuk abb sebagai whole-word recognizer?
+
+#### Evaluasi mandiri
+
+1. Tulis token dan span `let x=9;` menurut subset Luma.
+2. Apa metadata tambahan jika lexer mendukung source yang dimacro-expand?
+3. Tulis pola untuk identifier lower-case ASCII diikuti digit opsional, minimal satu huruf awal.
+4. Rule DOT dan FLOAT; tentukan penerimaan kata `.`, `..`, `.7e2`, dan `7e-` sebagai FLOAT utuh.
+5. Buktikan bahwa star construction benar untuk kata kosong dan kata yang terdiri dari k bagian dalam bahasa A.
+6. NFA q0 epsilon→q1,q2; q1 a→q3; q2 a→q4; q4 epsilon→q5 accept. Hitung subset awal dan setelah a.
+7. Jika dua token menerima `ab` dengan prioritas 2 dan 5, lalu hanya token 5 menerima `aba`, kind untuk whole words?
+8. Buktikan subset construction dengan induksi prefix, termasuk epsilon akhir.
+9. Hitung jumlah string alphabet 3 panjang0..5 dan makna assertion fixture.
+10. Usulkan satu mutasi implementasi yang tes harus tangkap.
+
+#### Pembahasan latihan
+
+1. ID adalah kind; count teks aktual.
+
+2. Tidak; string berbeda tetapi nilai matematis dapat sama.
+
+3. [2,4).
+
+4. [5,5).
+
+5. 4 unit indeks.
+
+6. Tidak, EOF sentinel di akhir.
+
+7. Tidak, semantic analysis.
+
+8. Tidak; formatter/documentation mungkin memerlukannya.
+
+9. 2; offset byte dan code point berbeda.
+
+10. Mencegah loop pada lokasi sama.
+
+11. Ya.
+
+12. Tidak; digit pertama dilarang.
+
+13. Tidak.
+
+14. Star nol-atau-lebih; plus satu-atau-lebih.
+
+15. Nullable, token nol panjang.
+
+16. Ya, FRAC kedua.
+
+17. Ya, FRAC pertama.
+
+18. Tidak; DOT terpisah.
+
+19. Ya, digit+ EXP.
+
+20. Tidak sebagai FLOAT lengkap; scanner mungkin tokenize INT dan ID.
+
+21. Edge tanpa konsumsi input.
+
+22. {s,t,u}.
+
+23. Tidak; cycle tidak menambah state baru.
+
+24. Sesudah a, move memberi {2}; closure menambah 3 agar accept dikenali.
+
+25. Dua pada konstruksi ini.
+
+26. Dua: entry dan exit.
+
+27. Menerima epsilon, nol pengulangan.
+
+28. Memastikan lintasan terlebih dahulu mengonsumsi kata A lalu B.
+
+29. Ya: ab, c, ab, d.
+
+30. Tidak, a harus disusul b.
+
+31. Closure root NFA.
+
+32. 32.
+
+33. Tetap kosong.
+
+34. Rule 0 bila angka kecil berarti prioritas tinggi.
+
+35. Tidak; pilih metadata eksplisit.
+
+36. Tidak; keluaran kind berbeda.
+
+37. Tidak, worklist reachable cukup.
+
+38. Mengurangi kemungkinan bug fragmen yang sama lolos dua model.
+
+39. 1+3+9+27=40.
+
+40. WORD; KEY tidak menerima seluruh abb.
+
+#### Pembahasan evaluasi
+
+1. LET[0,3), ID[4,5), EQ[5,6), INT[6,7), SEMI[7,8), EOF[8,8).
+
+2. Identitas file, spelling/source span asal, expansion span/trace sesuai kebutuhan diagnostic.
+
+3. `[a-z][a-z0-9]*`; sesuai kontrak, aksara non-ASCII tidak diterima.
+
+4. Tidak, tidak, ya, tidak. DOT menerima . saja; pemisahan multi-token perlu aturan B.
+
+5. Entry→exit untuk k=0; untuk k positif, masuk A, ulang exit→entry k−1 kali, keluar. Sebaliknya setiap lintasan menerima melalui sejumlah putaran A; concatenation berada dalam A*.
+
+6. {q0,q1,q2}; move={q3,q4}, closure={q3,q4,q5}, accept.
+
+7. ab→2; aba→5. Scanner maximal munch depan aba harus memilih 5 walau prioritas lebih rendah.
+
+8. Basis root closure; langkah w→wc mengikuti semua edge c dari seluruh state reachable w lalu seluruh epsilon; path reachable sama persis; accept iff exit rule terjangkau.
+
+9. 364; exhaustively membandingkan NFA, DFA dan oracle independent pada domain terbatas, bukan bukti semua bahasa tanpa induksi.
+
+10. Hilangkan closure sesudah move; kata ab/word yang perlu edge epsilon ke exit dapat gagal. Atau pilih prioritas maksimum sehingga KEY ab menjadi WORD dan assertion gagal.
+
+### Bab 2.1 B — Manajemen prefiks, literal dan diagnostic lexer
+
+Recognizer pada bagian A menjawab jenis suatu kata. Scanner produksi perlu memecah seluruh file menjadi token tanpa kehilangan data, memakai aturan konflik, memberi lokasi error, dan bertahan terhadap input yang buruk.
+
+#### CTE02.05 — Maximal munch, prioritas dan error recovery
+
+**Maximal munch** berarti mengonsumsi prefiks legal terpanjang mulai dari posisi sekarang. Jika dua rule menerima panjang yang sama, gunakan prioritas lexical yang ditetapkan. Prioritas tidak boleh mengalahkan panjang yang lebih besar.
+
+Contoh lexer memiliki token EQ "=" dan EQEQ "==". Input "===" menghasilkan EQEQ "==" lalu EQ "=", bukan tiga EQ. Untuk rule LET "let" dan ID [A-Za-z_][A-Za-z_0-9]*, "let" dapat menjadi LET karena prioritas; "letdown" adalah ID karena panjang 7 melebihi panjang keyword 3.
+
+Jangan berhenti ketika menemukan accepting state pertama, sebab state menerima masih mungkin diperpanjang. Jangan juga mengonsumsi semua karakter yang dilihat saat mencari token. Simpan last_accept berupa (end,kind/action). Saat transisi gagal atau EOF, kembalikan posisi commit ke end itu.
+
+Contoh pola A="a", LONG="abc". Input "abx". Setelah a, state menerima A; b memperpanjang kandidat LONG tetapi belum menerima; x gagal. Commit A span [0,1), bukan "ab". Mulai scan lagi dari b. Karena b tidak bisa memulai token menurut dua rule ini, error b lalu x. Tidak ada karakter yang hilang.
+
+Algoritma scanner tabel partial, posisi begin:
+
+1. q = start, j = begin, last = absent.
+2. Pada j kurang dari panjang sumber, cari transisi untuk karakter j. Jika tidak ada/dead, berhenti; jika ada, maju j dan q.
+3. Jika q memiliki label accept, catat last=(j,label).
+4. Jika last ada, emit/skip sesuai label, set begin=end(last). Jika tidak ada, emit ERROR satu unit input dan begin naik satu.
+5. Saat begin mencapai panjang input, emit satu EOF.
+
+Invariant inner scan: q mewakili state DFA untuk prefix sumber [begin,j); last menyimpan accepting prefix terpanjang yang telah terlihat. Ketika dead tercapai, tidak ada extension yang dapat menjadi accept (semua suffix masih dead). Jika EOF tercapai, tidak ada karakter lagi. Maka last secara kontrak adalah prefiks legal terpanjang; jika tidak ada, recover. Invariant outer: seluruh prefix sebelum begin telah diklasifikasikan sebagai token, trivia, atau error; begin selalu naik. EOF berhenti.
+
+Lexer dapat memilih coalescing error span daripada satu karakter. Misalnya unterminated string sampai newline menjadi satu error, lalu newline sebagai sync. Namun aturan recovery tidak boleh membuang awal token sah tanpa keputusan dan diagnostic. Recovery bukan menganggap program pasti valid; hasil yang berisi error digunakan untuk laporan lanjutan.
+
+##### Batas biaya
+
+DFA mengenali kata panjang n dengan n transisi, tetapi lexer maximal munch yang memindai mundur bisa kuadratik. Contoh orisinal rule X="xy", BIG=(xy)*"z", input "xy" berulang k tanpa z. Dari posisi pertama, scanner menyusuri seluruh suffix, lalu kembali ke accept X panjang2. Hal sama di suffix berikutnya. Total kerja sekitar 2k+2(k−1)+...+2 = O(k²).
+
+Solusi praktis: rancang rule yang tidak menimbulkan rewind panjang untuk workload, gunakan buffering yang benar, atau memoize pasangan state dan posisi yang terbukti hopeless (tidak ada accepting suffix lagi dari pasangan itu). Cornell mencatat teknik Reps ini. Dengan DFA tetap dan sumber finite, paling banyak |Q|·n pasangan; penanganan worklist/cache dan implementasi rewind harus benar sebelum mengklaim linear. Jangan mengganti dengan first-match yang mengubah kontrak.
+
+Alternatif NFA simulation mempertahankan set state per karakter; menghindari exponential backtracking internal pada regex regular, tetapi tetap perlu longest-prefix dan biaya rescan. Bedakan biaya satu matching dari membagi seluruh teks.
+
+#### CTE02.06 — Literal, keyword, identifier dan preprocessing boundary
+
+Literal adalah representasi nilai langsung dalam sumber. Identifier adalah nama yang digunakan grammar; keyword adalah lexeme yang dipesan bahasa. **Keyword boundary** harus diperiksa pada akhir kandidat identifier. Karena itu lookup keyword setelah matching ID penuh sering lebih mudah daripada percabangan karakter keyword satu per satu.
+
+Pada bahasa contoh, huruf ASCII/underscore sebagai awal dan digit boleh sesudahnya. Jangan diam-diam memakai metode isalpha() Python karena menerima lebih banyak Unicode daripada grammar. Jika bahasa mengizinkan Unicode identifier, tentukan normalisasi, property Unicode versi tertentu, dan kebijakan confusable; jangan menganggap semua huruf Unicode setara dengan ASCII.
+
+Literal integer bisa memiliki tanda, radix, suffix, separator menurut bahasa. Dalam desain Luma, minus merupakan token terpisah dan INT hanya digit ASCII. Lexeme panjang masih legal secara pola, tetapi konversi angka punya range. Contoh batas signed 16 bit, literal 40000 tidak muat; keputusan memberi error saat lexing atau memakai integer exact hingga semantic checking adalah kontrak berbeda.
+
+Untuk string literal, delimiter quote bukan bagian data hasil decode. Escape sequence berarti karakter berikut mempunyai interpretasi khusus. Tentukan list escape; jangan menghapus backslash sebelum mengetahui aturan.
+
+Contoh bentuk teks string:
+
+```text
+"ab\n"
+```
+
+Lexeme berisi quote, a,b, backslash,n, quote (enam code point); decode menjadi tiga unit a,b,newline pada model kita. Invalid escape seperti \q harus ditolak jika grammar tidak mengizinkannya. EOF sebelum quote penutup menghasilkan diagnostic pada span sejak pembuka. Newline yang tidak diizinkan dapat menjadi titik recovery.
+
+Comment satu baris dapat dilompati sampai tetapi tidak termasuk newline; comment nested tanpa batas bukan regular language sederhana karena butuh kedalaman. Untuk quote/comment, **lexer mode** atau start condition mengubah rule aktif: slash di string bukan pembuka comment, misalnya. Mode stack dapat mengelola interpolasi/nesting menurut bahasa, tetapi kapasitas/depth harus dipikirkan.
+
+##### Preprocessing boundary
+
+C bukan sekadar menjalankan lexer biasa pada file mentah dan langsung mengirim parser. WG14 N3096 menjelaskan translation phases: line splicing, preprocessing tokenization/whitespace/comment, directive dan macro expansion, kemudian token bahasa dan syntax/semantics. Preprocessing number (pp-number) lebih permisif daripada token numeric akhir. Contoh 1e+ dapat menjadi pp-number tetapi gagal sebagai konstanta C jika tidak memenuhi grammar token setelah preprocessing. Jangan menyimpulkan lexical grammar C final dari preprocessor lexer saja.
+
+Macro menghasilkan token dan dapat memiliki lokasi spelling dan lokasi ekspansi berbeda. ## melakukan token concatenation sesuai constraint; bukan sekadar menggabungkan string arbitrer yang selalu valid. String literal adjacent dapat dikombinasikan pada fase yang ditetapkan standar. Full C preprocessor dibahas sebagai subsistem compiler tersendiri, tidak diimplementasikan dalam fixture.
+
+Kontrak Luma berikut sengaja tidak mengimplementasikan preprocessing, comments, Unicode identifiers, atau string literals. Kita menguji subset kecil secara menyeluruh terlebih dahulu. Penambahan mode string atau comment perlu tes baru, tidak boleh disebut supported hanya dari exposition.
+
+#### CTE02.07 — Implementasi lexer deterministik dan tests
+
+Kita tulis DFA kecil secara eksplisit. State START, WORD, NUMBER, ONE_EQ, TWO_EQ, PLUS, SEMI, SPACE. WORD loop untuk huruf/underscore/digit; NUMBER loop digit; ONE_EQ menerima EQ dan dapat memperpanjang menjadi TWO_EQ. SPACE menerima kelompok whitespace; action skip.
+
+Metadata Token menggunakan dataclass frozen; immutable record mengurangi perubahan implisit setelah emit. kind, lexeme, start,end. ERROR satu karakter; EOF span kosong.
+
+<!-- python-test: maximal-munch-spans -->
+```python
+from dataclasses import dataclass
+from itertools import product
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    text: str
+    start: int
+    end: int
+
+def is_letter(c):
+    return "a" <= c <= "z" or "A" <= c <= "Z" or c == "_"
+
+def is_digit(c):
+    return "0" <= c <= "9"
+
+def step(q, c):
+    if q == "START":
+        if is_letter(c):
+            return "WORD"
+        if is_digit(c):
+            return "NUMBER"
+        if c in " \t\n":
+            return "SPACE"
+        return {"=": "ONE_EQ", "+": "PLUS",
+                ";": "SEMI"}.get(c)
+    if q == "WORD" and (is_letter(c) or is_digit(c)):
+        return q
+    if q == "NUMBER" and is_digit(c):
+        return q
+    if q == "SPACE" and c in " \t\n":
+        return q
+    if q == "ONE_EQ" and c == "=":
+        return "TWO_EQ"
+    return None
+
+ACCEPT = {
+    "WORD": "ID", "NUMBER": "INT", "SPACE": "WS",
+    "ONE_EQ": "EQ", "TWO_EQ": "EQEQ",
+    "PLUS": "PLUS", "SEMI": "SEMI",
+}
+
+def scan(text, transition=step, accept=ACCEPT, keywords=True):
+    out = []
+    begin = 0
+    while begin < len(text):
+        q, j, last = "START", begin, None
+        while j < len(text):
+            dest = transition(q, text[j])
+            if dest is None:
+                break
+            q = dest
+            j += 1
+            if q in accept:
+                last = (j, accept[q])
+        if last is None:
+            end, kind = begin + 1, "ERROR"
+        else:
+            end, kind = last
+        assert begin < end <= len(text)
+        lexeme = text[begin:end]
+        if keywords and kind == "ID" and lexeme == "let":
+            kind = "LET"
+        if kind != "WS":
+            out.append(Token(kind, lexeme, begin, end))
+        begin = end
+    out.append(Token("EOF", "", begin, begin))
+    return out
+
+def kinds(text):
+    return [(t.kind, t.text) for t in scan(text)]
+
+assert kinds("let total = 31 + count;") == [
+    ("LET", "let"), ("ID", "total"), ("EQ", "="),
+    ("INT", "31"), ("PLUS", "+"), ("ID", "count"),
+    ("SEMI", ";"), ("EOF", ""),
+]
+assert kinds("letdown===_p2") == [
+    ("ID", "letdown"), ("EQEQ", "=="), ("EQ", "="),
+    ("ID", "_p2"), ("EOF", ""),
+]
+assert kinds("é 1@") == [
+    ("ERROR", "é"), ("INT", "1"), ("ERROR", "@"),
+    ("EOF", ""),
+]
+assert scan("") == [Token("EOF", "", 0, 0)]
+assert scan("a \t==")[1] == Token("EQEQ", "==", 3, 5)
+
+# Independent rule oracle: enumerate every prefix, check
+# the lexical shape directly, then choose maximum length.
+def oracle_kind(word):
+    if word == "let":
+        return "LET"
+    if word and is_letter(word[0]) and all(
+            is_letter(c) or is_digit(c) for c in word):
+        return "ID"
+    if word and all(is_digit(c) for c in word):
+        return "INT"
+    if word and all(c in " \t\n" for c in word):
+        return "WS"
+    return {"=":"EQ", "==":"EQEQ", "+":"PLUS",
+            ";":"SEMI"}.get(word)
+
+def oracle(text):
+    tokens = []
+    i = 0
+    while i < len(text):
+        matches = [(j, oracle_kind(text[i:j]))
+                   for j in range(i+1, len(text)+1)]
+        legal = [(j,k) for j,k in matches if k is not None]
+        end, kind = max(legal) if legal else (i+1,"ERROR")
+        if kind != "WS":
+            tokens.append(Token(kind,text[i:end],i,end))
+        i = end
+    return tokens+[Token("EOF","",i,i)]
+
+for n in range(5):
+    for letters in product("a1= @", repeat=n):
+        text = "".join(letters)
+        assert scan(text) == oracle(text)
+
+# A="a", LONG="abc": after consuming b the DFA is not
+# accepting. When x fails, rewind to position after a.
+edges = {("START","a"):"A", ("A","b"):"AB",
+         ("AB","c"):"ABC"}
+special = scan("abx", lambda q,c: edges.get((q,c)),
+               {"A":"SHORT", "ABC":"LONG"}, False)
+assert special == [
+    Token("SHORT","a",0,1), Token("ERROR","b",1,2),
+    Token("ERROR","x",2,3), Token("EOF","",3,3),
+]
+```
+
+Oracle memakai enumerasi semua prefix (lambat tetapi sederhana untuk input kecil), tidak menyalin transition table. Alphabet uji "a1= @" memiliki 5 karakter dan length 0..4, total 1+5+25+125+625=781 string. Kasus keyword, span, empty, invalid Unicode dan rewind diuji terpisah. Ini rancangan fixture CI Python, bukan klaim sudah dieksekusi.
+
+##### Rencana pengujian produksi
+
+Golden test membandingkan jenis, lexeme, span, dan diagnostic, bukan hanya jumlah token. Tambahkan:
+
+- Keyword tepat dan keyword-prefix identifier.
+- Operator prefix berkompetisi; EOF tepat setelah setiap state.
+- Empty source, whitespace panjang, comment ends-at-EOF.
+- Invalid character dan recovery tetap maju.
+- Decimal malformed, batas angka, invalid escape, unterminated literal.
+- CRLF/tab/Unicode sesuai unit offset bahasa.
+- Input besar dan rule rewind panjang untuk profil; ukur waktu dengan sumber tetap, bukan menjanjikan setiap regex linear.
+
+Property test: token span valid dan monoton; merge token/trivia/error menurut kebijakan dapat merekonstruksi source. Jangan menyebut reconstruction jika trivia dibuang dan tidak ada mekanisme menyimpan gap. Model scanner di sini tidak menyimpan trivia, tetapi source asli tetap ada dan gap dapat diperiksa.
+
+K40 Kaleidoscope memakai token lookahead global agar tutorial singkat. Pada lexer nyata, state sebaiknya milik instance (atau konteks eksplisit), sehingga dua sumber dapat diproses tanpa saling menimpa metadata. Lexer dan parser dapat dihubungkan melalui token buffer/pull iterator; pilih kontrak EOF yang jelas. Jangan menggunakan recursion per comment-line untuk file besar tanpa memikirkan stack.
+
+##### Kredit sumber
+
+K41 Cornell CS4120 S23 [Automating Lexical Analysis](https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/leximpl/), Building an efficient lexer, backtracking dan Reps memoization actual. K39 MIT6.035 S10 [Lecture 2](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/c6ce16f57edc535c1d0e425095be68e9_MIT6_035S10_lec02.pdf), PDF pp37–39 lexical categories; K40 LLVM21.1.8 pinned [LangImpl01.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/tutorial/MyFirstLanguageFrontend/LangImpl01.rst) actual bagian The Lexer, keterbatasan number checking/global state. K23 [WG14 N3096](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3096.pdf), 5.1.1.2 translation phases, 6.4.8 preprocessing numbers, 6.10.4 macro replacement. Fixture, grammar dan contoh asli; full preprocessor/Dragon/Cooper/Appel bukan cakupan klaim.
+
+#### Latihan bertahap
+
+1. EQ dan EQEQ, input `==`?
+2. Input `===`?
+3. LET dan ID menerima sama panjang let. Apa penentu?
+4. Input `let2`?
+5. Input A='a', LONG='abc', `abx`, commit pertama?
+6. Kapan last_accept diperbarui?
+7. Apa dilakukan jika tidak ada last_accept?
+8. EOF saat state nonaccept tetapi last_accept ada?
+9. Mengapa kembali ke terakhir accepting bukan posisi dead?
+10. Apakah maximal munch menjamin scanner seluruh file linear?
+11. Pada rule xy dan (xy)*z, input xy berulang tanpa z, apa lexing yang benar?
+12. Apa pasangan memoization hopeless?
+13. Lexer ASCII memakai Python isalpha, apa masalah?
+14. Token ID `_q3` valid?
+15. Apakah nilai -42 harus satu token literal?
+16. Mengapa lexer boleh menunda konversi integer literal?
+17. String teks `"ab\n"` memiliki berapa unit decoded pada grammar contoh?
+18. Invalid escape \q jika tidak dikenal?
+19. Comment slash di dalam string harus dipahami sebagai comment?
+20. Nested comment tak terbatas cukup regex regular sederhana?
+21. Apa beda pp-number dan numeric token C akhir?
+22. Output macro perlu source metadata apa?
+23. Apakah token concatenation ## selalu menghasilkan token legal?
+24. Apakah fixture mengimplementasikan string literal dan preprocessor?
+25. DFA WORD menerima setelah karakter awal. Digit berikutnya?
+26. DFA NUMBER membaca huruf. Apa tindakan?
+27. Fixture input `a1=9` kind?
+28. Fixture input `123abc` kind?
+29. Fixture input `a @ b`?
+30. Fixture input kosong?
+31. Fixture input whitespace saja '  '?
+32. Fixture span EQEQ pada `a ==b`?
+33. Fixture span ERROR pada `a@`?
+34. Apakah Token frozen membuat seluruh compiler thread-safe?
+35. Golden test perlu bandingkan apa?
+36. Mengapa oracle enumerasi prefix berguna?
+37. Berapa string alphabet 5 length0..4?
+38. Jika lexer discard whitespace, apakah output token sendiri merekonstruksi seluruh source?
+39. Mengapa last_accept disimpan sebagai end index?
+40. Global state lexer tutorial kelemahannya?
+
+#### Evaluasi mandiri
+
+1. Trace scanner `let===a`, sertakan span.
+2. Dengan rule A='a', LONG='abc', input `ab` berakhir EOF. Apa token?
+3. Buktikan maximal munch dari invariant last_accept dan dead transition.
+4. Jelaskan kuadratik pada xy berulang k tanpa z dan strategi menghindarinya.
+5. Spesifikasi string literal mengizinkan \n, \t, \\, \"; input quote terbuka tanpa penutup saat EOF. Diagnostic?
+6. Pola identifier ASCII: bandingkan `let`, `letx`, `_1`, `é`.
+7. Jelaskan mengapa 1e+ sebagai pp-number belum pasti numeric literal C.
+8. Rancang tes untuk bug lexer berhenti di accepting pertama.
+9. Sumber `x\t@` dalam Python code-point offsets. Token dan diagnostic range?
+10. Beri tiga klaim yang tidak sah hanya karena fixture 781 kombinasi lulus.
+
+#### Pembahasan latihan
+
+1. EQEQ, panjang dua.
+
+2. EQEQ lalu EQ.
+
+3. Prioritas atau klasifikasi keyword setelah ID.
+
+4. ID utuh, panjang lebih besar.
+
+5. SHORT 'a', bukan ab.
+
+6. Setiap mencapai state berlabel accept setelah konsumsi simbol.
+
+7. Laporkan error dan konsumsi setidaknya satu unit.
+
+8. Commit sampai last_accept, rescan sisa.
+
+9. Hanya accepting prefix terbukti legal, suffix lookahead harus diproses.
+
+10. Tidak; rewind bisa mengulang suffix kuadratik.
+
+11. Serangkaian token XY; naive scan membaca jauh lalu rewind.
+
+12. State DFA dan posisi sumber yang tidak memiliki accepting extension.
+
+13. Mengizinkan huruf Unicode di luar grammar jika tidak dibatasi.
+
+14. Ya.
+
+15. Tergantung grammar; di Luma MINUS terpisah (subset fixture belum mengimplementasikan).
+
+16. Pola benar tidak menjamin representable; semantic type/range mungkin ditentukan kemudian.
+
+17. 3: a,b,newline.
+
+18. Diagnostic dan recovery sesuai kontrak.
+
+19. Tidak; mode string menentukan rule aktif.
+
+20. Tidak; butuh mekanisme kedalaman.
+
+21. Preprocessing number lebih permisif; belum menjamin konstanta legal.
+
+22. Spelling span dan expansion location/trace.
+
+23. Tidak; constraint preprocessing harus dipenuhi.
+
+24. Tidak, secara eksplisit di luar subset.
+
+25. Loop WORD.
+
+26. Tidak ada transisi; commit NUMBER terakhir, mulai token berikut.
+
+27. ID, EQ, INT, EOF.
+
+28. INT 123, ID abc, EOF; grammar dapat memilih kebijakan lain.
+
+29. ID a, ERROR @, ID b, EOF.
+
+30. EOF span [0,0).
+
+31. EOF span [2,2), whitespace di-skip.
+
+32. [2,4).
+
+33. [1,2).
+
+34. Tidak; hanya record token immutable, konteks lain mungkin shared.
+
+35. Kind, lexeme, lokasi dan diagnostic sesuai kontrak.
+
+36. Sederhana secara logika dan independen dari transition table untuk input kecil.
+
+37. 781.
+
+38. Tidak; butuh trivia/source dan gap.
+
+39. Memungkinkan commit tepat tanpa kehilangan lookahead.
+
+40. Sumber/instance bersamaan dapat saling menimpa state dan metadata; context eksplisit lebih jelas.
+
+#### Pembahasan evaluasi
+
+1. LET[0,3), EQEQ[3,5), EQ[5,6), ID[6,7), EOF[7,7).
+
+2. A a span[0,1), ERROR b span[1,2), EOF[2,2), karena state AB belum accept.
+
+3. last menyimpan accepting prefix terpanjang selama scan; jika dead, semua kelanjutan gagal, jika EOF tak ada kelanjutan. Maka pilihan terakhir maksimal; tie diputus metadata.
+
+4. Panjang suffix yang dicoba 2k,2(k−1),...,2; total k(k+1). Memoize hopeless state-position atau rancang rule yang membatasi rewind; jangan mengubah maximal munch secara diam-diam.
+
+5. Unterminated string dari opening quote sampai EOF, jangan commit STRING valid, hasil error dan berhenti/recover sesuai kontrak.
+
+6. LET, ID, ID, error Unicode pada subset ini. Keyword lookup setelah identifier lengkap.
+
+7. Pp-number adalah unit token preprocessing yang grammar lebih luas; setelah fase ekspansi dan konversi token, bentuk final harus memenuhi constant grammar atau mendapat diagnostic.
+
+8. Pakai `===` expected EQEQ+EQ dan `letdown` expected ID utuh. Bug first-accept akan memecah menjadi EQ/EQ/EQ atau ID pendek.
+
+9. ID x [0,1), tab dilewati, ERROR @ [2,3), EOF [3,3). Kolom visual tab bisa berbeda.
+
+10. Tidak membuktikan support full C preprocessing, semua Unicode/string literals, atau jaminan linear/performance semua workload. Ia hanya menguji subset dan input domain tertentu.
+
+### Bab 3.1 A — Grammar, ambiguity dan parser prediktif
+
+Prasyarat PCO05: grammar bebas konteks, derivasi, pohon parse. Sekarang tujuannya membangun keputusan parser dari token lookahead, menulis tabel dan membuktikan pilihan grammar sah.
+
+#### CTE03.01 — Context-free grammar dan parse tree
+
+Grammar bebas konteks (CFG) adalah spesifikasi bentuk: nonterminal, terminal, produksi, simbol awal. Terminal parser biasanya jenis token, bukan karakter mentah. Nonterminal menyatakan kategori sintaks. Produksi A→α mengatakan A dapat diperluas menjadi urutan simbol α tanpa syarat tetangga kiri/kanan.
+
+Contoh grammar pernyataan sederhana:
+
+```text
+Stmt -> LET ID EQ Expr SEMI
+Expr -> INT | ID
+```
+
+Token stream LET ID("size") EQ INT("12") SEMI sesuai bentuk. Derivasi kiri:
+
+```text
+Stmt
+=> LET ID EQ Expr SEMI
+=> LET ID EQ INT SEMI
+```
+
+Concrete parse tree (CST) mempertahankan unsur grammar seperti simbol Expr, tanda baca, dan keyword. AST (abstract syntax tree) dapat menyimpan node declaration(name="size", value=int(12)) dan span. AST tidak harus mencatat setiap semicolon sebagai node terpisah, tetapi source span tetap penting. AST belum membuktikan nama size sah (misalnya redeclaration dilarang); semantic analysis menyelesaikan aturan itu.
+
+Parse tree berbeda dari urutan derivasi: leftmost derivation memperluas nonterminal paling kiri; rightmost paling kanan. Pohon yang sama dapat memiliki kedua urutan derivasi. Ambiguitas berarti dua pohon berbeda untuk string yang sama, bukan sekadar dua cara traversal pohon yang sama.
+
+Untuk grammar dengan nesting, parser harus menuntaskan struktur pasangan delimiter. Misalnya:
+
+```text
+Box -> "[" Box "]" | ID
+```
+
+Derivasi Box⇒[Box]⇒[[Box]]⇒[[ID]]. Tidak mungkin mengenali nesting arbitrer dengan DFA finite biasa (dibuktikan PCO). Parser dapat memakai stack atau recursion.
+
+Kontrak parser lengkap harus memastikan seluruh token dipakai. Fungsi parse_expr yang hanya mengonsumsi satu prefix (dan meninggalkan lookahead) bisa benar sebagai subroutine. Namun entry parse_program harus memeriksa EOF; jika tidak, token trailing yang ilegal diam-diam diabaikan.
+
+#### CTE03.02 — Ambiguity, precedence dan associativity
+
+**Ambiguity** berarti satu kalimat memiliki dua parse tree berbeda. Misalkan grammar E→E "+" E | E "*" E | INT. Input 1+2*3 menghasilkan dua grouping: (1+2)*3 =9 dan 1+(2*3)=7. Parser tidak boleh memilih sekehendak karena bahasa harus menjelaskan makna.
+
+**Precedence** (prioritas ikatan) menentukan operator yang mengikat kuat. **Associativity** menentukan grouping pada tingkat sama. Subtraction kiri: 9-3-2 = (9-3)-2=4, bukan 9-(3-2)=8. Exponentiation sering kanan: 2^3^2=2^(3^2)=512. Simbol ^ dalam bahasa C bermakna XOR, tetapi di bahasa contoh boleh didefinisikan exponent; jangan campur bahasa.
+
+Grammar berikut menyatakan +,- lebih lemah daripada * dan left-associative:
+
+```text
+E -> E "+" T | E "-" T | T
+T -> T "*" F | F
+F -> INT | "(" E ")"
+```
+
+Setiap E top-level memuat deretan term; setiap T memuat deretan factor. Operator * tidak dapat muncul di root E kecuali struktur melalui T. Untuk input tanpa kurung, pisahkan pada operator +/− paling kanan tingkat luar, sehingga subtree kiri E menampung deret sebelumnya dan subtree kanan T tidak punya +/− luar. Ini membentuk left-associative tree. Parenthesis menjadi F dan memulai E baru, mengizinkan override grouping.
+
+Bukti unambiguity untuk grammar kecil: token stream legal dapat dibagi secara unik pada operator +/− di kedalaman kurung nol. Pemisahan paling kanan menentukan produksi E. Jika tidak ada, E→T; pemisahan * terdalam nol menentukan T secara serupa. F hanya INT atau satu pasangan kurung mengelilingi E. Induksi pada panjang input memberi parse tree unik. Bukti bergantung grammar ini, bukan semua grammar bertingkat.
+
+Dangling else adalah ambiguity terkenal. Grammar:
+
+```text
+S -> IF E THEN S | IF E THEN S ELSE S | OTHER
+```
+
+Pada IF a THEN IF b THEN OTHER ELSE OTHER, ELSE dapat menempel pada if dalam atau luar. Banyak bahasa memilih if terdekat yang belum mendapat else. Grammar disambiguasi melalui matched/unmatched statements:
+
+```text
+S -> M | U
+M -> OTHER | IF E THEN M ELSE M
+U -> IF E THEN S | IF E THEN M ELSE U
+```
+
+M semua if yang perlu else sudah dipasangkan; U memiliki if belum dipasangkan. Di U alternatif kedua, cabang then wajib M, sehingga else tidak dapat "melompati" if tak berpasangan. Alternatif grammar lain memakai delimiter eksplisit ENDIF atau braces dan aturan wajib block. Precedence directive generator dapat menyelesaikan konflik parser, tetapi sebut kebijakan bahasa dan uji AST; jangan sekadar menonaktifkan warning.
+
+#### CTE03.03 — Nullable, FIRST dan FOLLOW
+
+Parser prediktif melihat token mendatang (lookahead) dan memilih produksi tanpa backtracking. Untuk membangun keputusan, hitung tiga fakta grammar.
+
+Nullable(A) benar jika A⇒*ε. ε tidak mengonsumsi token dan bukan EOF. Terminal biasa non-nullable. Untuk rangkaian simbol, nullable jika seluruh simbol nullable, termasuk sequence kosong.
+
+FIRST(α) adalah himpunan terminal yang dapat menjadi awal derivasi α. Kita memakai konvensi Cornell: ε tidak dimasukkan ke FIRST, nullable disimpan terpisah. FIRST(ε)=∅. Untuk rangkaian X1...Xk, masukkan FIRST(X1); jika X1 nullable, lanjut FIRST(X2), dst hingga simbol non-nullable. Terminal a mempunyai FIRST={a}.
+
+FOLLOW(A) berisi terminal yang dapat muncul tepat setelah derivasi A dalam sentential form yang reachable dari simbol awal, ditambah marker EOF jika A dapat berada pada akhir. Untuk grammar sehat yang seluruh nonterminal reachable, aturan propagasi:
+
+- EOF masuk FOLLOW(start).
+- Pada B→α A β, masukkan FIRST(β) ke FOLLOW(A).
+- Jika β nullable, masukkan FOLLOW(B) ke FOLLOW(A).
+
+Untuk grammar dengan nonterminal tak reachable atau tidak produktif, aturan produksi mentah dapat menghasilkan overapprox relative ke derivasi terminal sukses. Buang unreachable/unproductive sebelum menafsirkan FOLLOW sebagai persis konteks program sukses; grammar contoh semuanya reachable/productive.
+
+Hitung fixed point (titik tetap), bukan satu pass:
+
+1. Nullable awal kosong; tambah A jika ada RHS seluruhnya nullable.
+2. FIRST awal semua himpunan kosong; tambah terminal yang dapat berasal dari RHS dengan nullable yang sudah fixed.
+3. FOLLOW awal EOF pada start; propagasikan dua aturan sampai tidak ada tambahan.
+
+Operasi monotone (hanya menambah). Himpunan state terbatas; terminasi pasti. Soundness: setiap tambahan punya bukti produksi/nullable yang memadai. Completeness: setiap derivasi terhingga menuju ε atau token pertama memiliki pohon terhingga; induksi tinggi pohon menghasilkan fakta nullable/FIRST. Follow diturunkan sepanjang jalur ancestor yang suffix-nya nullable atau dari FIRST sibling; propagasi berulang mencapai setiap jalur finite. Karena mulai himpunan kosong, yang dihasilkan least fixed point; cycle A→B→A tanpa basis tidak menciptakan fakta sendiri.
+
+Contoh grammar setelah menghilangkan left recursion:
+
+```text
+E -> T R
+R -> "+" T R | "-" T R | ε
+T -> F U
+U -> "*" F U | ε
+F -> INT | "(" E ")"
+```
+
+| Nonterminal | nullable | FIRST | FOLLOW |
+|---|---|---|---|
+| E | no | INT, ( | ), EOF |
+| R | yes | +, - | ), EOF |
+| T | no | INT, ( | +, -, ), EOF |
+| U | yes | * | +, -, ), EOF |
+| F | no | INT, ( | *, +, -, ), EOF |
+
+Penjelasan FOLLOW T: pada E→TR, FIRST(R)={+,-}; R nullable, maka FOLLOW(E)={),EOF} ikut masuk. Pada R→+TR aturan sama. FOLLOW F: FIRST(U)={*}, U nullable membawa FOLLOW(T). R dan U berada di akhir produksi masing-masing, menerima FOLLOW induknya.
+
+#### CTE03.04 — LL(1) table dan predictive parsing
+
+LL(1): membaca token Left-to-right, membangun Leftmost derivation, memakai satu token lookahead. Bukan berarti parser hanya melihat satu karakter atau satu token total.
+
+Untuk tiap A→α, bentuk SELECT:
+
+```math
+\operatorname{Select}(A\to\alpha)=
+\operatorname{FIRST}(\alpha)\cup
+\begin{cases}
+\operatorname{FOLLOW}(A),&\alpha\text{ nullable},\\
+\varnothing,&\text{lainnya}.
+\end{cases}
+```
+
+Masukkan produksi di setiap cell (A,t) untuk t di SELECT. Jika dua produksi berbeda masuk cell sama, parser LL(1) grammar ini tidak dapat memilih keduanya dari satu lookahead. Simpan konflik dan laporkan, jangan overwrite diam-diam. Empty cell = syntax error.
+
+| Stack nonterminal | INT | ( | + | - | * | ) | EOF |
+|---|---|---|---|---|---|---|---|
+| E | T R | T R | error | error | error | error | error |
+| R | error | error | + T R | - T R | error | ε | ε |
+| T | F U | F U | error | error | error | error | error |
+| U | error | error | ε | ε | * F U | ε | ε |
+| F | INT | ( E ) | error | error | error | error | error |
+
+Parser stack mulai [EOF,E] (top paling kanan). Jika top terminal cocok lookahead, pop dan konsumsi. Jika top nonterminal, cari table entry dan push RHS terbalik. Jika ε, push tidak ada. Kesalahan jika entry kosong atau terminal mismatch. Ketika stack kosong dan input tepat habis setelah sentinel, accept.
+
+Trace singkat INT + INT * INT EOF: E→TR, T→FU, F→INT lalu match; U→ε pada +; R→+TR, match+; T→FU, match INT; U→*FU, match*, match INT; U→ε EOF, R→ε EOF, match EOF. Tidak ada backtracking.
+
+Invariant: token yang sudah dikonsumsi adalah prefix derivasi kiri, dan stack memuat urutan simbol yang tersisa untuk dipenuhi dari derivasi tersebut. Setiap expand merupakan produksi sah, setiap match mengonsumsi terminal sama. Accept membuktikan derivasi untuk seluruh input. Untuk grammar LL(1) yang telah dianalisis dan tanpa cycle non-consuming, table deterministik memastikan tidak membuang pilihan derivasi benar. Implementasi defensif juga perlu batas resource untuk grammar/input ekstrem.
+
+##### Fixture Python: nullable, FIRST, FOLLOW dan table
+
+Kode menggunakan tuple kosong untuk ε dan marker akhir EOF. Terminal berbeda dari nama nonterminal.
+
+<!-- python-test: predictive-table-fixed-point -->
+```python
+grammar = {
+    "E": [("T", "R")],
+    "R": [("+", "T", "R"), ("-", "T", "R"), ()],
+    "T": [("F", "U")],
+    "U": [("*", "F", "U"), ()],
+    "F": [("INT",), ("(", "E", ")")],
+}
+
+def analyze(g, start):
+    nt = set(g)
+    nullable = set()
+    changed = True
+    while changed:
+        changed = False
+        for a, bodies in g.items():
+            if a not in nullable and any(
+                    all(x in nullable for x in rhs)
+                    for rhs in bodies):
+                nullable.add(a)
+                changed = True
+    first = {a:set() for a in nt}
+
+    def first_seq(seq):
+        ans = set()
+        for x in seq:
+            if x not in nt:
+                ans.add(x)
+                return ans
+            ans.update(first[x])
+            if x not in nullable:
+                return ans
+        return ans
+
+    changed = True
+    while changed:
+        changed = False
+        for a,bodies in g.items():
+            for rhs in bodies:
+                old = len(first[a])
+                first[a].update(first_seq(rhs))
+                changed |= len(first[a]) != old
+
+    follow = {a:set() for a in nt}
+    follow[start].add("$")
+    changed = True
+    while changed:
+        changed = False
+        for a,bodies in g.items():
+            for rhs in bodies:
+                for i,x in enumerate(rhs):
+                    if x not in nt:
+                        continue
+                    suffix = rhs[i+1:]
+                    old = len(follow[x])
+                    follow[x].update(first_seq(suffix))
+                    if all(s in nullable for s in suffix):
+                        follow[x].update(follow[a])
+                    changed |= len(follow[x]) != old
+
+    table = {}
+    conflicts = []
+    for a,bodies in g.items():
+        for rhs in bodies:
+            select = first_seq(rhs)
+            if all(x in nullable for x in rhs):
+                select.update(follow[a])
+            for look in select:
+                key = a, look
+                if key in table and table[key] != rhs:
+                    conflicts.append((key, table[key], rhs))
+                else:
+                    table[key] = rhs
+    return nullable,first,follow,table,conflicts
+
+nullable,first,follow,table,conflicts = analyze(grammar,"E")
+assert nullable == {"R","U"}
+assert first["E"] == {"INT","("}
+assert first["R"] == {"+","-"}
+assert follow["T"] == {"+","-",")","$"}
+assert follow["F"] == {"*","+","-",")","$"}
+assert not conflicts
+
+def parse(tokens):
+    stream = list(tokens)+["$"]
+    stack = ["$","E"]
+    i = 0
+    while stack:
+        if i == len(stream):
+            return False
+        sym = stack.pop()
+        if sym not in grammar:
+            if sym != stream[i]:
+                return False
+            i += 1
+        else:
+            rhs = table.get((sym,stream[i]))
+            if rhs is None:
+                return False
+            stack.extend(reversed(rhs))
+    return i == len(stream)
+
+for good in [
+    ["INT"], ["INT","+","INT","*","INT"],
+    ["(","INT","-","INT",")","*","INT"],
+    ["(","(","INT",")",")"],
+]:
+    assert parse(good)
+for bad in [
+    [], ["INT","INT"], ["INT","+"], ["(","INT"],
+    ["INT",")"], ["*","INT"], ["(","INT",")","("],
+]:
+    assert not parse(bad)
+# An explicit first-set conflict in a factored-prefix case.
+bad_grammar = {"S":[("ID",),("ID","(","first",")")]}
+assert analyze(bad_grammar,"S")[4]
+# Nullable cycle alone has no witness for epsilon.
+cycle = {"S":[("A",)], "A":[("S",)]}
+assert analyze(cycle,"S")[0] == set()
+```
+
+Parser ini hanya recognizer token kinds; belum membangun AST. Token EOF internal ditambahkan oleh parser; caller tidak menyisipkan marker tersebut di tengah input. Fixture menguji fixed-point, konflik dan beberapa acceptance/rejection. Tidak mengklaim CI lulus sebelum hasil aktual.
+
+#### CTE03.05 — Left recursion, left factoring dan batas
+
+Left recursion terjadi saat A⇒+Aα tanpa memakan input sebelum A muncul kembali. Recursive descent naif untuk E→E+T memanggil parse_E dari posisi sama tanpa kemajuan; recursion tak berakhir.
+
+Eliminasi direct left recursion untuk bentuk:
+
+```text
+A -> A alpha1 | ... | A alpham | beta1 | ... | betak
+```
+
+dengan alpha_i nonempty dan beta_j tidak dimulai A, minimal satu beta produktif. Transformasi:
+
+```text
+A -> beta1 R | ... | betak R
+R -> alpha1 R | ... | alpham R | ε
+```
+
+Bukti: setiap finite derivation A yang akhirnya memilih beta meninggalkan deret alpha yang dihasilkan oleh pengembangan recursive sebelumnya. Karena seluruh urutan alpha diizinkan, bentuk bahasa beta concatenated dengan (alpha1|...|alpham)* sama. Namun parse tree berubah; untuk operator kiri, kumpulkan operand dalam loop dan fold-left pada AST. Jangan langsung memakai subtree kanan sebagai makna operasi.
+
+Jika alpha nullable, transformasi dapat tetap menghasilkan cycle non-consuming, sehingga perlu menangani nullable dan indirect recursion tambahan. Jika seluruh produksi A mulai A dan tak ada basis lain, A mungkin unproductive; jangan menambah epsilon sembarang karena mengubah bahasa.
+
+Indirect recursion, misal A→B x, B→A y | z. Substitusi B alternatives memberi A→A y x | z x; baru hilangkan left recursion menjadi A→z x R, R→y x R|ε. Untuk grammar banyak nonterminal, urutkan dan substitusi produksi awal dari nonterminal terdahulu kemudian hapus direct recursion; langkah ini membutuhkan analisis nullable dan cyclic grammar yang lebih teliti, tidak selalu menghasilkan LL(1).
+
+Left factoring menyisihkan prefix sama:
+
+```text
+Atom -> ID | ID "(" Args ")"
+```
+
+menjadi:
+
+```text
+Atom -> ID Tail
+Tail -> "(" Args ")" | ε
+```
+
+Kini parser consume ID kemudian menentukan tail dari lookahead berikut. Bahasa sama, tetapi tidak otomatis bebas konflik: jika "(" bisa berada dalam FOLLOW(Tail) sekaligus FIRST cabang call, konflik nullable masih ada. Hitung tabel ulang. Jangan menyatakan semua grammar dapat difaktorkan menjadi LL(1); beberapa bahasa memiliki struktur yang memerlukan parser lebih kuat atau aturan disambiguasi.
+
+Contoh grammar unambiguous tetapi bukan LL(1): S→a b | a c karena FIRST dua alternatif keduanya a. Left factoring S→a T, T→b|c memperbaikinya. Contoh yang tetap konflik pada nullable: S→A a, A→a|ε; cell A,a memuat kedua produksi, karena FIRST cabang pertama a dan FOLLOW(A) a untuk epsilon. String a dan aa berbeda dan grammar unambiguous, tetapi satu lookahead pada A tidak cukup untuk menentukan produksi. Bisa redesign grammar berbeda untuk bahasa sama. Konsep kelas grammar dan kelas bahasa jangan dicampur.
+
+##### Kredit sumber
+
+K39 MIT6.035 S10 [Lecture 2](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/c6ce16f57edc535c1d0e425095be68e9_MIT6_035S10_lec02.pdf), PDF pp40–53 grammar/ambiguity/precedence; [Lecture 4](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/94e807f043d66b1429301fa20e1ba234_MIT6_035S10_lec04.pdf), PDF pp35–62 left recursion, fixed-point FIRST dan parse/AST. K41 Cornell CS4120 S23 [Context-Free Grammars](https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/grammars/) dan [Top-down (LL) parsing](https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/topdown/), actual derivasi/ambiguity, nullable/FIRST/FOLLOW/table/left factoring. Pembuktian least fixed-point, contoh grammar/token dan fixture baru. K40 LLVM21.1.8 pinned LangImpl02 bagian AST/Parser Basics, digunakan untuk membedakan parse prefix dan driver. Tidak mengklaim penuh isi buku yang tidak tersedia.
+
+#### Latihan bertahap
+
+1. Terminal parser biasanya apa?
+2. Nonterminal Expr mewakili apa?
+3. Apa simbol awal grammar?
+4. CST dan AST beda?
+5. Apakah parsing LET ID EQ INT SEMI membuktikan ID unik?
+6. Leftmost dan rightmost derivation dari pohon sama membuktikan ambiguous?
+7. Parser subroutine boleh berhenti sebelum EOF?
+8. Grammar Box→[Box]|ID menerima [ [ ID ] ]?
+9. Grammar E→E+E|E*E|INT menerima 1+2*3 ambigu?
+10. Operator * precedence lebih tinggi +, grouping?
+11. Subtraction left associative: 10−4−1?
+12. Exponent right associative: 2^2^3 dalam bahasa contoh?
+13. Apa peran matched/nonmatched grammar dangling else?
+14. Apakah precedence menentukan waktu evaluasi operand dalam C?
+15. Grammar bertingkat E/T/F membantu apa?
+16. Jika parser generator warning conflict diabaikan tanpa aturan bahasa, risikonya?
+17. Nullable terminal INT?
+18. Nullable epsilon?
+19. A→B C, B,C nullable. A nullable?
+20. A→A saja, nullable?
+21. Konvensi FIRST epsilon dipakai di sini?
+22. Jika B nullable, FIRST(B C)?
+23. FOLLOW simbol start mengandung?
+24. B→A '+' C, apa pasti masuk FOLLOW(A)?
+25. B→x A C, C nullable, FOLLOW(B) masuk FOLLOW(A)?
+26. Mengapa fixed-point perlu beberapa pass?
+27. Nullable grammar ETRU?
+28. FIRST(F)?
+29. FOLLOW(F)?
+30. FOLLOW(R)?
+31. LL(1) singkatan?
+32. SELECT produksi nonnullable?
+33. SELECT epsilon produksi A?
+34. R dengan lookahead +, produksi?
+35. U dengan lookahead -, produksi?
+36. F dengan lookahead EOF?
+37. Push RHS ke stack top kanan bagaimana?
+38. S→a b|a c, konflik lookahead?
+39. Transformasi E→E '+' T|T?
+40. Eliminasi left recursion otomatis mempertahankan CST dan associativity?
+
+#### Evaluasi mandiri
+
+1. Tulis derivasi kiri LET ID EQ INT SEMI dengan grammar Stmt/Expr dan bentuk AST yang wajar.
+2. Tunjukkan dua pohon berbeda untuk 8−3−1 pada grammar E→E−E|INT dan hasil masing-masing.
+3. S→A B, A→x|ε, B→y|ε. Nullable,FIRST,FOLLOW A,B dan S.
+4. Buat SELECT untuk A→x|ε pada grammar E3.
+5. Trace parser untuk INT '*' '(' INT '+' INT ')' memakai ETRU.
+6. Buktikan bahwa FIRST monotone dan least fixed point terhingga.
+7. Transformasi A→A x|A y|z. Bahasa sebelum/sesudah?
+8. Transformasi indirect recursion A→B x, B→A y|z, lalu jelaskan batas.
+9. Left factor S→ID ':' INT | ID '(' INT ')' ; berikan produksi.
+10. S→A a, A→a|ε. Mengapa unambiguous namun Konflik LL(1)?
+
+#### Pembahasan latihan
+
+1. Token kind, bukan karakter mentah.
+
+2. Kategori sintaks/derivasi ekspresi.
+
+3. Nonterminal tempat derivasi seluruh input dimulai.
+
+4. CST menyimpan struktur grammar/tanda baca; AST struktur yang relevan secara semantik.
+
+5. Tidak; semantic analysis memeriksa nama.
+
+6. Tidak; ambiguity butuh dua pohon berbeda.
+
+7. Ya jika kontraknya parse prefix; entry program harus memastikan EOF.
+
+8. Ya, dua expansion nesting.
+
+9. Ya, grouping 1+(2*3) dan (1+2)*3.
+
+10. Subtree * dibentuk dahulu dalam grammar.
+
+11. (10−4)−1=5.
+
+12. 2^(2^3)=256.
+
+13. Memastikan ELSE tidak menempel melewati IF tak berpasangan di then.
+
+14. Tidak, grouping syntax berbeda dari sequencing.
+
+15. Memisahkan precedence dan dapat mengatur associativity.
+
+16. AST salah atau keputusan parser implisit; perlu diagnosis/tes.
+
+17. Tidak.
+
+18. Ya, sequence kosong.
+
+19. Ya.
+
+20. Tidak, tidak ada witness finite.
+
+21. Himpunan kosong; nullable terpisah.
+
+22. FIRST(B) union FIRST(C); untuk sequence lanjutan lanjut jika C juga nullable.
+
+23. EOF.
+
+24. Token +, karena suffix dimulai terminal +.
+
+25. Ya.
+
+26. Fakta bergantung fakta lain/transitif/cycle; satu urutan traversal bisa belum lengkap.
+
+27. R dan U saja.
+
+28. INT dan (.
+
+29. *, +, -, ), EOF.
+
+30. ) dan EOF.
+
+31. Left-to-right, Leftmost derivation, 1 token lookahead.
+
+32. FIRST(rhs).
+
+33. FOLLOW(A).
+
+34. + T R.
+
+35. epsilon.
+
+36. Error.
+
+37. Urutan dibalik agar simbol paling kiri diproses dahulu.
+
+38. Pada (S,a); dua produksi.
+
+39. E→T R; R→'+' T R|ε.
+
+40. Bahasa dipertahankan dalam kondisi metode, CST berubah; AST perlu fold-left jika kontrak demikian.
+
+#### Pembahasan evaluasi
+
+1. Stmt⇒LET ID EQ Expr SEMI⇒LET ID EQ INT SEMI. AST Declaration(ID lexeme, Int value) plus span.
+
+2. Node −(−(8,3),1)=4; node −(8,−(3,1))=6. Grammar ambiguous; pilih left-assoc secara eksplisit.
+
+3. Nullable {A,B,S}. FIRST(A)={x}, FIRST(B)={y}, FIRST(S)={x,y}. FOLLOW(S)={EOF}; FOLLOW(A)={y,EOF}; FOLLOW(B)={EOF}.
+
+4. x production SELECT{x}; ε SELECT{y,EOF}; tidak konflik.
+
+5. E→TR,T→FU,F→INT match; U→*FU match*; F→(E) match(; inner E→TR,T→FU,F→INT, U→ε pada+, R→+TR match+,T→FU,F→INT,U→ε pada),R→ε match); outer U→ε EOF,R→ε, EOF.
+
+6. Tambah fakta dari RHS yang telah diketahui; tidak menghapus. Ada |N|×|T| kandidat terminal. Setiap fakta punya witness; induction finite derivation menambahkan semua fakta yang mungkin. Mulai kosong menjamin least solution.
+
+7. A→z R, R→x R|y R|ε. Setiap kata z diikuti deretan x/y; derivasi lama membangun pengulangan sampai basis z.
+
+8. Substitusi A→A y x|z x; transform A→z x R, R→y x R|ε. A menerima z x diikuti deretan y x. Grammar lain perlu nullable/reachability analysis.
+
+9. S→ID T; T→':' INT| '(' INT ')'. FIRST alternatif suffix berbeda.
+
+10. Bahasa {a,aa}; masing-masing satu bentuk A. FIRST(A→a)={a}, FOLLOW(A)={a}; epsilon SELECT{a}; cell (A,a) konflik. Butuh lookahead lebih atau redesign grammar.
+
+### Bab 3.1 B — Pratt, parser LR dan diagnostic
+
+#### CTE03.06 — Recursive descent dan Pratt parser
+
+Recursive descent adalah parser top-down dengan fungsi untuk kategori grammar. parse_atom membaca INT/kurung, parse_term menangani faktor, parse_expr menangani operator. Kontrak setiap fungsi: konsumsi token milik kategori, return AST atau error, tinggalkan token setelah kategori untuk pemanggil. Entry program memastikan EOF.
+
+Setelah eliminasi left recursion, pakai loop untuk deret operator kiri: mula-mula left=parse_term(), lalu selama lookahead +/−, konsumsi operator dan right=parse_term(), bentuk node Binary(op,left,right), simpan sebagai left. Ini fold-left, bukan grouping kanan.
+
+Pratt parser (dinamai Vaughan Pratt) variasi top-down dengan binding power. Prefix handler menangani awal ekspresi, infix handler menangani operator setelah ekspresi kiri. Model:
+
+| op | left binding power | right binding power |
+|---|---:|---:|
+| +,- | 10 | 11 |
+| * | 20 | 21 |
+| ^ | 40 | 40 |
+
+parse_expr(minimum) membaca prefix, lalu mengambil operator selama left binding power sekurang-kurangnya minimum. Panggil parse_expr dengan right binding power untuk RHS. Jika rbp=lbp+1, operator setingkat tidak masuk RHS; hasil left-associative. Jika rbp=lbp, operator sama kuat masuk RHS; hasil right-associative. Tidak mencampur ^ bahasa contoh (pangkat) dengan ^ C (XOR).
+
+Unary minus binding 35, jadi -2^2 berarti -(2^2). Parenthesis membuka parse_expr(0) dan wajib delimiter penutup. Trace 2+3*4: prefix2, + meminta RHS minimum11, * level20 diterima ketika memproses 3; hasil 2+(3*4). 8−3−1: RHS minimum11 pada minus pertama tidak memakan minus level10 berikut, lalu root loop membentuk (8−3)−1. 2^3^2: RHS minimum40 menerima ^ berikut, sehingga 2^(3^2).
+
+LLVM Kaleidoscope tutorial memakai recursive descent dan precedence parsing untuk binary expressions; bukan implementasi Pratt general. Berikut model baru dengan AST/span dan unary sendiri.
+
+<!-- python-test: pratt-spans-recovery -->
+```python
+from dataclasses import dataclass, replace
+import re
+
+@dataclass(frozen=True)
+class Token:
+    kind: str
+    text: str
+    start: int
+    end: int
+
+@dataclass(frozen=True)
+class Node:
+    kind: str
+    value: object
+    children: tuple
+    start: int
+    end: int
+
+class ParseError(Exception):
+    def __init__(self, token, expected):
+        self.token = token
+        self.expected = expected
+        super().__init__(f"expected {expected} at {token.start}:{token.end}")
+
+def lex(text):
+    out = []
+    for m in re.finditer(r"[0-9]+|[+*^();-]|[ \t\n]+|.", text,
+                        flags=re.DOTALL):
+        s = m.group()
+        if s[0] in " \t\n":
+            continue
+        kind = "INT" if "0" <= s[0] <= "9" else (
+            s if s in "+*^();-" else "BAD")
+        out.append(Token(kind,s,m.start(),m.end()))
+    out.append(Token("EOF","",len(text),len(text)))
+    return out
+
+class Parser:
+    infix = {"+":(10,11), "-":(10,11), "*":(20,21), "^":(40,40)}
+    def __init__(self, text):
+        self.tokens = lex(text)
+        self.i = 0
+
+    def peek(self):
+        return self.tokens[self.i]
+
+    def take(self):
+        t = self.peek()
+        if t.kind != "EOF":
+            self.i += 1
+        return t
+
+    def expect(self, kind):
+        if self.peek().kind != kind:
+            raise ParseError(self.peek(),kind)
+        return self.take()
+
+    def expr(self, minimum=0):
+        t = self.take()
+        if t.kind == "INT":
+            lhs = Node("int",int(t.text),(),t.start,t.end)
+        elif t.kind == "-":
+            child = self.expr(35)
+            lhs = Node("neg",None,(child,),t.start,child.end)
+        elif t.kind == "(":
+            lhs = self.expr()
+            close = self.expect(")")
+            lhs = replace(lhs,start=t.start,end=close.end)
+        else:
+            raise ParseError(t,"expression")
+
+        while self.peek().kind in self.infix:
+            op = self.peek()
+            left_bp,right_bp = self.infix[op.kind]
+            if left_bp < minimum:
+                break
+            self.take()
+            right = self.expr(right_bp)
+            lhs = Node("bin",op.kind,(lhs,right),lhs.start,right.end)
+        return lhs
+
+    def full(self):
+        result = self.expr()
+        self.expect("EOF")
+        return result
+
+    def program(self):
+        nodes, errors = [], []
+        while self.peek().kind != "EOF":
+            before = self.i
+            try:
+                n = self.expr()
+                self.expect(";")
+                nodes.append(n)
+            except ParseError as err:
+                errors.append(err)
+                while self.peek().kind not in (";","EOF"):
+                    self.take()
+                if self.peek().kind == ";":
+                    self.take()
+            assert self.i > before or self.peek().kind == "EOF"
+        return nodes, errors
+
+def shape(n):
+    if n.kind == "int":
+        return n.value
+    if n.kind == "neg":
+        return ("neg",shape(n.children[0]))
+    return (n.value,*map(shape,n.children))
+
+assert shape(Parser("2+3*4").full()) == ("+",2,("*",3,4))
+assert shape(Parser("8-3-1").full()) == ("-",("-",8,3),1)
+assert shape(Parser("2^3^2").full()) == ("^",2,("^",3,2))
+assert shape(Parser("-2^2").full()) == ("neg",("^",2,2))
+assert shape(Parser("(-2)^2").full()) == ("^",("neg",2),2)
+group = Parser(" (4+1) ").full()
+assert (group.start,group.end) == (1,6)
+for bad in ("", "1 2", "3+", "(5", "2@+4"):
+    try:
+        Parser(bad).full()
+    except ParseError:
+        pass
+    else:
+        raise AssertionError(bad)
+nodes, errors = Parser("1+2; 5+@; 7*8;").program()
+assert list(map(shape,nodes)) == [("+",1,2),("*",7,8)]
+assert len(errors) == 1 and errors[0].token.text == "@"
+```
+
+Kode tidak mengevaluasi source menggunakan eval, hanya membuat tree. Node immutable, span half-open, parentheses memperluas span tanpa membuat node terpisah. Ini subset kecil; tidak menjanjikan tahan nesting ekstrem, literal tak terbatas atau semua syntax bahasa. Pemeriksaan resource dan error conversion perlu ditambahkan pada produk. Hasil CI Python dilaporkan terpisah.
+
+#### CTE03.07 — Shift/reduce, LR(0) item dan closure/goto
+
+LR membaca token left-to-right dan membangun reverse rightmost derivation. Shift menumpuk token dan memajukan input. Reduce mengganti handle RHS di puncak stack dengan LHS; tidak mengurangi input. Handle bukan sembarang substring yang cocok RHS, melainkan bagian dari reverse rightmost derivation sah.
+
+Item LR(0) adalah produksi bertitik. A→x·B y berarti x telah dibaca dalam prefix RHS, menunggu B y. Dot akhir berarti produksi lengkap. LR(0) item tidak mempunyai lookahead khusus.
+
+Augment grammar dengan simbol awal baru S'→S. Initial item S'→·S. Closure(I) menambahkan semua B→·γ jika ada A→α·Bβ, B nonterminal, sampai fixed point. Goto(I,X) memajukan dot melewati X pada semua item yang menunggu X, kemudian closure. Subset kosong tidak mempunyai transition. Worklist membangun semua state reachable.
+
+Contoh:
+
+```text
+S' -> S
+S -> a S | b
+```
+
+| state | item set |
+|---|---|
+| I0 | S'→·S; S→·a S; S→·b |
+| I1 | S'→S· |
+| I2 | S→a·S; S→·a S; S→·b |
+| I3 | S→b· |
+| I4 | S→a S· |
+
+Transition I0 S→I1,a→I2,b→I3; I2 S→I4,a→I2,b→I3. State lainnya tidak punya transition. Nomor state bersifat label, yang penting item set.
+
+ACTION terminal: transition terminal memberi shift; item produksi lengkap selain augmented memberi reduce untuk semua lookahead pada LR(0); S'→S· menerima EOF. GOTO nonterminal: state sesudah reduction. Parser buatan nyata juga menumpuk semantic values dan locations.
+
+Trace input a a b EOF:
+
+```text
+[0]       shift a -> 2
+[0,2]     shift a -> 2
+[0,2,2]   shift b -> 3
+[0,2,2,3] reduce S->b, pop1, goto(2,S)=4
+[0,2,2,4] reduce S->a S, pop2, goto(2,S)=4
+[0,2,4]   reduce S->a S, pop2, goto(0,S)=1
+[0,1]     accept EOF
+```
+
+Stack state satu lebih panjang daripada stack simbol. Reduce RHS panjang k mem-pop k state/simbol, bukan k+1; goto dari state bawah. Epsilon k=0: jangan menghapus stack dengan slice Python dari indeks negatif nol, karena itu berarti seluruh list.
+
+Invariant stack: stack simbol adalah viable prefix dari bentuk kanan suatu derivasi, state stack melacak automaton item. Shift memperpanjang; reduce handle sah lalu goto memulihkan state. Accept hanya setelah augmented production selesai dan EOF. Viable-prefix theorem lengkap tidak dibuktikan di fixture, tetapi algoritma mengikuti konstruksi tabel standar.
+
+#### CTE03.08 — SLR/LR(1), LALR dan konflik
+
+LR(0) mengusulkan reduce semua terminal, sering terlalu luas. SLR(1) memakai LR(0) states tetapi reduce A→α hanya pada FOLLOW(A). Contoh S→a S|ε: initial state mempunyai shift a dan complete epsilon. LR0 konflik pada a, SLR mengurangi epsilon hanya ketika EOF karena FOLLOW(S)={EOF}. Grammar menerima a*.
+
+Canonical LR(1) item [A→α·β,t] mempunyai lookahead t: token yang sah sesudah **seluruh A** selesai, bukan tepat sesudah dot. Closure dari [A→α·Bβ,t] menambah [B→·γ,b] untuk setiap B→γ dan b∈FIRST(βt). Jika β nullable maka t ikut. Goto memajukan dot dan mempertahankan lookahead; complete item mengusulkan reduce hanya pada lookahead tersebut. Initial [S'→·S,EOF], accept complete augmented pada EOF. MIT 3b juga membahas konvensi EOF dalam RHS augmented; jangan mencampur konvensi.
+
+LALR(1) menggabungkan canonical LR1 states dengan LR0 core identik dan union lookahead tiap item. Menghemat state, tetapi dapat menciptakan reduce/reduce conflict. Contoh:
+
+```text
+S -> a A d | b A e | a B e | b B d
+A -> c
+B -> c
+```
+
+Sesudah ac: [A→c·,d], [B→c·,e]. Sesudah bc: [A→c·,e], [B→c·,d]. Canonical memisahkan kedua konteks. LALR merge membuat A dan B masing-masing complete dengan look d,e, sehingga dua reduce pada d atau e. Grammar canonical LR(1) tapi bukan LALR(1) dengan konstruksi tersebut.
+
+Shift/reduce conflict berarti cell berisi shift dan reduce; reduce/reduce berarti dua reduction. Bisa berasal ambiguity atau keterbatasan metode walau grammar unambiguous. Precedence pada generator dapat memilih shift untuk token lebih kuat, reduce untuk produksi lebih kuat; sama level left assoc → reduce, right assoc → shift, nonassoc → error (kontrak generator). Jangan menutupi semua konflik tanpa witness/tes AST. RR tidak otomatis selesai dengan precedence. CFG ambiguity umum undecidable; bukan satu prosedur sederhana untuk setiap grammar.
+
+##### Fixture konstruksi LR
+
+Model berikut membangun LR0, SLR, LR1 dan LALR dengan FIRST/FOLLOW least fixed-point. Menyimpan set aksi supaya conflict tidak terhapus.
+
+<!-- python-test: lr-closures-and-lalr-conflicts -->
+```python
+from collections import defaultdict, deque
+
+def build(g, start, mode):
+    prod = [("@",(start,))]
+    prod += [(a,tuple(rhs)) for a,rows in g.items() for rhs in rows]
+    nt = set(g)|{"@"}
+    terminal = {x for a,r in prod for x in r if x not in nt}|{"$"}
+    by_lhs = defaultdict(list)
+    for p,(a,r) in enumerate(prod):
+        by_lhs[a].append(p)
+
+    nullable = set()
+    while True:
+        old = len(nullable)
+        for a,r in prod:
+            if all(x in nullable for x in r):
+                nullable.add(a)
+        if len(nullable)==old:
+            break
+
+    first = {a:set() for a in nt}
+    def first_seq(seq):
+        ans = set()
+        for x in seq:
+            if x not in nt:
+                ans.add(x)
+                break
+            ans.update(first[x])
+            if x not in nullable:
+                break
+        return ans
+    while True:
+        old = sum(map(len,first.values()))
+        for a,r in prod:
+            first[a].update(first_seq(r))
+        if sum(map(len,first.values()))==old:
+            break
+
+    follow = {a:set() for a in nt}
+    follow["@"].add("$")
+    while True:
+        old = sum(map(len,follow.values()))
+        for a,r in prod:
+            for i,x in enumerate(r):
+                if x in nt:
+                    suffix = r[i+1:]
+                    follow[x].update(first_seq(suffix))
+                    if all(y in nullable for y in suffix):
+                        follow[x].update(follow[a])
+        if sum(map(len,follow.values()))==old:
+            break
+
+    lr1 = mode in ("LR1","LALR")
+    def close(items):
+        reached = set(items)
+        queue = deque(reached)
+        while queue:
+            p,d,look = queue.popleft()
+            a,r = prod[p]
+            if d == len(r) or r[d] not in nt:
+                continue
+            looks = first_seq(r[d+1:]+(look,)) if lr1 else {None}
+            for newp in by_lhs[r[d]]:
+                for token in looks:
+                    item = newp,0,token
+                    if item not in reached:
+                        reached.add(item)
+                        queue.append(item)
+        return frozenset(reached)
+
+    initial = close([(0,0,"$" if lr1 else None)])
+    states = [initial]
+    ids = {initial:0}
+    steps = {}
+    i = 0
+    while i < len(states):
+        state = states[i]
+        symbols = sorted({prod[p][1][d] for p,d,l in state
+                          if d < len(prod[p][1])})
+        for x in symbols:
+            dest = close((p,d+1,l) for p,d,l in state
+                         if d < len(prod[p][1]) and prod[p][1][d]==x)
+            if dest not in ids:
+                ids[dest]=len(states)
+                states.append(dest)
+            steps[i,x]=ids[dest]
+        i += 1
+
+    if mode == "LALR":
+        core_id, group, old_to_new = {},[],[]
+        for state in states:
+            core = frozenset((p,d) for p,d,l in state)
+            if core not in core_id:
+                core_id[core]=len(group)
+                group.append(set())
+            idx = core_id[core]
+            group[idx].update(state)
+            old_to_new.append(idx)
+        newsteps = {}
+        for (i,x),j in steps.items():
+            key = old_to_new[i],x
+            dest = old_to_new[j]
+            assert key not in newsteps or newsteps[key]==dest
+            newsteps[key]=dest
+        states = list(map(frozenset,group))
+        steps = newsteps
+
+    action = defaultdict(set)
+    goto = {}
+    for (i,x),j in steps.items():
+        if x in nt:
+            goto[i,x] = j
+        else:
+            action[i,x].add(("shift",j))
+    for i,state in enumerate(states):
+        for p,d,l in state:
+            a,r = prod[p]
+            if d != len(r):
+                continue
+            if p==0:
+                action[i,"$"].add(("accept",0))
+            else:
+                looks = {l} if lr1 else (
+                    follow[a] if mode=="SLR" else terminal)
+                for token in looks:
+                    action[i,token].add(("reduce",p))
+    return prod,states,action,goto
+
+def conflicts(model):
+    return {key:acts for key,acts in model[2].items()
+            if len(acts)>1}
+
+def recognize(model, tokens):
+    prod,states,actions,go = model
+    stream = list(tokens)+["$"]
+    stack,i = [0],0
+    for _ in range(10000):
+        acts = actions.get((stack[-1],stream[i]),set())
+        if len(acts)!=1:
+            return False
+        kind,v = next(iter(acts))
+        if kind=="accept":
+            return i == len(stream)-1
+        if kind=="shift":
+            stack.append(v)
+            i+=1
+        else:
+            a,r=prod[v]
+            k=len(r)
+            if k:
+                del stack[-k:]
+            stack.append(go[stack[-1],a])
+    raise AssertionError("parser did not progress")
+
+g1={"S":[("a","S"),("b",)]}
+lr0=build(g1,"S","LR0")
+assert len(lr0[1])==5 and not conflicts(lr0)
+assert recognize(lr0,["a","a","b"])
+assert not recognize(lr0,["a","a"])
+g2={"S":[("a","S"),()]}
+assert conflicts(build(g2,"S","LR0"))
+slr=build(g2,"S","SLR")
+assert not conflicts(slr)
+assert recognize(slr,[])
+assert recognize(slr,["a","a","a"])
+assert not recognize(slr,["b"])
+g3={"S":[("a","A","d"),("b","A","e"),
+         ("a","B","e"),("b","B","d")],
+    "A":[("c",)],"B":[("c",)]}
+canonical=build(g3,"S","LR1")
+merged=build(g3,"S","LALR")
+assert not conflicts(canonical)
+assert conflicts(merged)
+assert len(merged[1]) < len(canonical[1])
+for word in ("acd","bce","ace","bcd"):
+    assert recognize(canonical,list(word))
+for word in ("ac","accd","ccd","bad"):
+    assert not recognize(canonical,list(word))
+```
+
+Fixture menguji empat mode, konflik LR0 dan LALR yang memang muncul, epsilon reduction dan acceptance/rejection. Grammar disyaratkan memakai simbol augmented dan EOF yang belum digunakan. Recognizer tidak membangun AST, menolak cell ambigu; guard langkah finite bukan jaminan semua grammar produksi. CI akan mengeksekusi kode.
+
+#### CTE03.09 — Parser recovery, diagnostics dan source span
+
+Diagnostic mencatat actual token, expected token/kategori, dan span. Error di EOF dapat menunjukkan delimiter tak ditutup; span [n,n) adalah insertion point, dan note dapat menunjuk opening delimiter. Jangan otomatis menyalahkan token terakhir karena penyebab mungkin lebih awal.
+
+AST binary span dari start anak kiri sampai end anak kanan. Prefix node minus mulai token operator. Parenthesis dapat memperluas span atau menyimpan metadata grouping belakangan. Diagnostic BAD mempunyai lokasi lexer. Source manager menjaga file identity, line/column dan unit offset (byte/code point).
+
+Panic-mode: buang token sampai synchronization point yang masuk akal, seperti semicolon/brace, lalu lanjut. Setiap loop harus mengonsumsi token, menurunkan stack atau mengurangi budget; EOF harus menghentikan recovery. Jangan menaruh AST legal palsu pada error atau meneruskan codegen seolah valid. Simpan error node/status dan cegah build jika fatal errors.
+
+Fixture Pratt commit node hanya setelah semicolon. Untuk "1+2; 5+@; 7*8;" ia melaporkan expected expression pada @ dan mempertahankan dua statement legal. Namun "1+;2;" bisa memakan delimiter sebagai prefix invalid dan ikut membuang statement kedua saat sync; ini keterbatasan nyata recovery naif. Perbaikan: peek prefix dahulu, consume hanya saat legal, atau recovery mempertimbangkan delimiter yang sudah dikonsumsi. Uji kasus khusus itu saat membuat parser produksi.
+
+Synchronization di grammar nested perlu memperhatikan depth/scope; semicolon di lokasi berbeda tidak selalu batas aman. FOLLOW sets dan expected terminals membantu diagnosis. Insertion/deletion heuristics dapat mengurangi cascade, tetapi wajib diagnostic dan progress. Jangan membuat parser looping ketika input malformed.
+
+#### CTE03.10 — Parser generator vs hand-written dan test
+
+Parser generator menghasilkan code/table dari grammar dan directive. Kelebihan: grammar eksplisit, conflict reports, mudah membandingkan perubahan. Kekurangan: AST actions dan recovery harus diurus, table state dapat besar, contextual syntax memerlukan desain tambahan. Hand-written recursive descent/Pratt memberi kontrol langsung terhadap diagnostics dan contextual disambiguation, tetapi mudah menyimpang dari grammar, precedence atau progress invariants.
+
+MIT L4 menyatakan preferensi hand-coded dalam beberapa situasi; bukan bukti bahwa generator tidak dapat menangani grammar rumit. Pilih berdasarkan kebutuhan grammar, maintenance, diagnostics, ukuran, kinerja yang terukur; dua metode dapat dipakai di compiler sama.
+
+Rencana tests:
+
+- Golden AST precedence/associativity/unary/parenthesis, dangling else.
+- Positive dan negative acceptance, trailing token dan EOF.
+- Source spans dan diagnostic recovery; actual/expected.
+- Conflict report dengan witness, bukan suppression.
+- Differential test dua implementasi dengan bahasa/semantik sama.
+- Property test grammar-generated inputs dan mutasi; input yang dimutasi tidak otomatis invalid.
+- Stress nesting, panjang token, state count, recovery limits dengan workload yang jelas.
+
+Pin versi generator/grammar/options, simpan expected conflicts yang disengaja dan kebijakan disambiguasi; rerun regression saat grammar berubah. Uji scanner terpisah: salah split EQEQ menjadi EQ/EQ bukan kesalahan grammar parser.
+
+##### Kredit sumber
+
+K39 MIT6.035 S10 [Lecture 3](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/5e52815ef894b1842e678e6eb5c0a7b9_MIT6_035S10_lec03.pdf), PDF pp37–59 actual conflict/shift-reduce; [Lecture 3b](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/c86c6ebce6973a6f8441f200a3b34fbd_MIT6_035S10_lec03b.pdf), PDF pp13–14 closure, pp43–51 LR(1)/closure/goto/table/LALR; [Lecture 4](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/94e807f043d66b1429301fa20e1ba234_MIT6_035S10_lec04.pdf), PDF pp59–63 parse tree dan hand-coded tradeoff. K41 Cornell CS4120 S23 [LR(1) and LALR Parsing](https://www.cs.cornell.edu/courses/cs4120/2023sp/notes/lr/) actual. K40 LLVM 21.1.8 pinned commit 2078da43e25a4623cab2d0d60decddf709aaea28 [LangImpl02.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/tutorial/MyFirstLanguageFrontend/LangImpl02.rst) blob 6aec05f29329ae788f70333654fd2f3526654032 actual AST, Parser Basics, Basic/Binary Expression Parsing, Parsing the Rest/Driver; tutorial sendiri menyatakan recovery sederhana. Kode, grammar, proof sub-model, examples dan soal asli. Tidak mengklaim isi penuh Dragon/Cooper/Appel.
+
+#### Latihan bertahap
+
+1. Recursive descent satu fungsi per apa?
+2. Parse subroutine boleh berhenti sebelum token berikut?
+3. Pratt lbp dan rbp artinya?
+4. Tabel + lbp10 rbp11, associativity?
+5. Tabel ^ lbp40 rbp40, associativity?
+6. AST 3+4*5?
+7. AST 9-4-1?
+8. AST 2^3^4?
+9. Unary minus bp35 dan ^ bp40: AST -3^2?
+10. Mengapa Parser.full memeriksa EOF?
+11. LR membaca dari arah mana dan membentuk derivasi apa?
+12. Arti shift?
+13. Arti reduce?
+14. Item A→x·B y berarti apa?
+15. Jika closure memuat A→·B z, B→q, item tambahan?
+16. Goto pada symbol B dari A→x·B y?
+17. Complete item ditandai dot di mana?
+18. Saat reduce RHS panjang3, pop berapa state?
+19. Saat reduce epsilon, pop berapa state?
+20. Augmented item S'→S· dengan EOF?
+21. LR0 reduce complete item usul pada terminal mana?
+22. SLR membatasi reduce menurut apa?
+23. S→a S|ε: LR0 konflik di state awal dengan a?
+24. SLR grammar tersebut menghapus konflik bagaimana?
+25. LR1 item [A→α·β,t] arti t?
+26. Closure LR1 dari A→α·Bβ,t memilih lookahead B dari mana?
+27. LALR merge state berdasarkan apa?
+28. Merge dapat menghasilkan konflik apa?
+29. Shift/reduce conflict membuktikan grammar ambiguous selalu?
+30. Nonassoc precedence pada level sama umumnya pilih apa?
+31. Diagnostic syntax minimal memuat apa?
+32. EOF source span berbentuk?
+33. Node binary span normal?
+34. Panic-mode sync ke semicolon; mengapa consume semicolon?
+35. Apakah recovery membuat program valid untuk codegen otomatis?
+36. Parser generator selalu lebih cepat dari hand-written?
+37. Golden parser test mesti membandingkan AST atau hanya accept?
+38. Mutasi satu token pada input valid selalu invalid?
+39. Kapan differential test LL vs Pratt bermakna?
+40. Kenapa pin versi generator?
+
+#### Evaluasi mandiri
+
+1. Trace Pratt `2*3+4` menurut table; bentuk AST.
+2. Trace `2^3^2` dan jelaskan beda rbp41.
+3. Untuk source `(2+5)*8`, hitung span AST grouping dan root.
+4. Hitung state LR0 awal dan goto I0 pada a untuk S'→S,S→aS|b.
+5. Trace input a b EOF dengan tabel state contoh dan reduction counts.
+6. Jelaskan SLR tepat untuk S→aS|ε dengan FOLLOW.
+7. Canonical grammar S→aAd|bAe|aBe|bBd,A/B→c. Jelaskan conflict setelah merge.
+8. Untuk parser fixture `1+2; 5+@; 7*8;`, output node dan diagnostic.
+9. Kasus `1+;2;` bisa menghilangkan pernyataan kedua pada recovery naif. Usul perbaikan.
+10. Rancang quality gate sebelum memakai parser compiler produksi.
+
+#### Pembahasan latihan
+
+1. Kategori grammar atau kelompok sintaks yang jelas.
+
+2. Ya, meninggalkan lookahead di batas produksi.
+
+3. Left/right binding power; lbp menentukan boleh mengambil op, rbp batas parsing RHS.
+
+4. Kiri.
+
+5. Kanan.
+
+6. +(3,*(4,5)).
+
+7. -(-(9,4),1).
+
+8. ^(2,^(3,4)).
+
+9. neg(^(3,2)).
+
+10. Menolak trailing tokens, misalnya 1 2.
+
+11. Kiri ke kanan; reverse rightmost derivation.
+
+12. Push token dan state, konsumsi token.
+
+13. Ganti RHS handle di stack dengan LHS dan goto state baru.
+
+14. Prefix x sudah dikenali; masih mengharapkan B y.
+
+15. B→·q.
+
+16. A→x B·y kemudian closure.
+
+17. Di akhir RHS.
+
+18. 3, lalu push goto.
+
+19. 0.
+
+20. Accept.
+
+21. Semua terminal termasuk EOF kecuali augmented khusus.
+
+22. FOLLOW global dari LHS.
+
+23. Ya, shift a versus reduce epsilon.
+
+24. FOLLOW(S)={EOF}; reduce epsilon hanya EOF.
+
+25. Token setelah seluruh A selesai, bukan tepat setelah dot.
+
+26. FIRST(βt).
+
+27. LR0 core sama, union lookaheads.
+
+28. Reduce/reduce baru akibat kehilangan konteks.
+
+29. Tidak, bisa batas metode parser.
+
+30. Error, sesuai konfigurasi generator.
+
+31. Jenis/expected vs actual dan span.
+
+32. [n,n), zero-length insertion point.
+
+33. start child kiri sampai end child kanan.
+
+34. Agar loop berikut maju dan tidak melaporkan error sama.
+
+35. Tidak; error node/diagnostic tetap ada, codegen harus cek fatal errors.
+
+36. Tidak, tergantung algorithm/layout/workload.
+
+37. AST structure, span dan diagnostic selain accept.
+
+38. Tidak, bisa menghasilkan program valid berbeda.
+
+39. Keduanya merealisasikan subset grammar dan semantik yang sama.
+
+40. Reproducible table, defaults dan conflict behavior; verifikasi perubahan.
+
+#### Pembahasan evaluasi
+
+1. Prefix2, * RHS min21 baca3 lalu +10 terlalu lemah, gabung *(2,3); + RHS 11 baca4, AST +(*(2,3),4).
+
+2. rbp40 menerima operator level40 di RHS, sehingga ^(2,^(3,2)); rbp41 menolak ^ berikut di RHS, lalu root loop mengaitkannya ke kiri: ^(^(2,3),2).
+
+3. Grouping [0,5), meliputi (2+5). Root [0,7), meliputi seluruh source.
+
+4. I0={S'→·S,S→·aS,S→·b}. Goto(I0,a)={S→a·S,S→·aS,S→·b}; closure menunggu S.
+
+5. [0] shift a→[0,2], shift b→[0,2,3], reduce S→b pop1 goto(2,S)=4 →[0,2,4], reduce S→aS pop2 goto(0,S)=1 →[0,1], accept EOF.
+
+6. Initial complete epsilon usul reduce hanya EOF; a shift. Dari state setelah a sama pola. EOF memicu epsilon lalu reduction setiap aS; hasil a*.
+
+7. State ac: A complete look d,B complete look e; bc sebaliknya. Core sama; merge A dan B punya d,e, dua reduce per cell d/e. Canonical tidak konflik.
+
+8. AST + 1 2 dan * 7 8; diagnostic expected expression pada @, recover hingga semicolon; tidak commit statement 5+@.
+
+9. Prefix handler peek dan hanya consume token sah, sehingga semicolon yang salah tetap menjadi sync; atau ingat delimiter sudah terbaca dan berhenti recovery di sana. Uji statement kedua tetap ditemukan dan loop maju.
+
+10. Pin grammar/generator version, report konflik dengan witness/kebijakan, golden AST precedence/dangling else, negative/trailing/EOF span, differential/property, bounded resource/depth/recovery, rerun regression dan cek codegen dihentikan pada fatal errors.
+
+### Bab 4.1 A — Dari bentuk program menuju identitas dan tipe
+
+Parser berhasil membaca struktur program, tetapi struktur yang dikenal bukan jaminan makna program valid. Ekspresi penjumlahan mungkin sesuai grammar meski salah satu operand adalah Boolean. Sebuah nama mungkin memenuhi aturan identifier tetapi tidak pernah dideklarasikan.
+
+Semantic analysis memeriksa aturan bahasa yang membutuhkan konteks. Dalam bab ini kita memakai bahasa mini yang didefinisikan sendiri: tipe dasar Int dan Bool, blok bersarang, deklarasi let dengan initializer, assignment legal hanya ke var yang mutable, serta penjumlahan Int dengan Int. Aturan pilihan ini bukan klaim tentang seluruh bahasa C, Python, atau LLVM.
+
+#### CTE04.01 — AST, concrete syntax tree dan source span
+
+CST (*concrete syntax tree*) merepresentasikan struktur derivasi grammar, termasuk simbol yang penting bagi tata bahasa, misalnya tanda kurung dan separator. AST (*abstract syntax tree*) merangkum struktur semantik yang diperlukan tahap berikutnya. Abstrak dari Latin *abstrahere*, menarik keluar informasi penting.
+
+Contoh masukan bahasa mini:
+
+```text
+let score: Int = (2 + 3) * 4;
+```
+
+CST dapat memiliki nonterminal Expr, Term, Factor, token "(" dan ")" serta ";". AST dapat meringkasnya menjadi Let("score",Int,Mul(Add(Int(2),Int(3)),Int(4))). Kurung tidak lagi perlu sebagai simpul tersendiri karena pohon menyatakan pengelompokan yang sebenarnya.
+
+Namun jangan menghapus informasi lokasi. Source span adalah interval lokasi teks yang berkaitan dengan token atau simpul. Konvensi yang baik ialah indeks awal inklusif dan akhir eksklusif, [start,end). Teks pada rentang itu memiliki panjang end-start.
+
+Untuk sumber ASCII "x + true" (tanpa kutip), indeks 0 adalah x, indeks 2 adalah +, dan indeks 4–7 membentuk true. Span x [0,1), true [4,8), ekspresi penuh [0,8). Ketika type checker mendeteksi operand Boolean tidak cocok, ia dapat menunjuk rentang true, bukan seluruh file secara tidak spesifik.
+
+Unit offset harus jelas. Byte offset UTF-8 berbeda dari indeks code point Unicode; editor terkadang memakai unit UTF-16. Jangan menukar representasi tanpa konversi. Simpan juga identitas file. Untuk diagnostic kolom tampilan, tab dan lebar karakter dapat memerlukan kebijakan lain.
+
+AST menyimpan data yang diperlukan lowering. Node deklarasi memiliki identifier, tipe yang dinyatakan, initializer dan span. Node nama yang ditulis pengguna kemudian dapat diberi binding id. Node operasi mempunyai operator dan operand; setelah pemeriksaan, hasil tipe dan konversi semantik direkam.
+
+Ada pilihan menggunakan AST immutable plus side table yang berindeks node ID, atau node dengan field annotation. Keduanya sah jika informasi konsisten. Mutable field memudahkan satu pass mengisi data, tetapi jika AST dibagi atau diperbarui incremental, annotation lama dapat kedaluwarsa. Side table memerlukan identitas node yang stabil untuk revisi yang sesuai. Tidak ada satu desain universal.
+
+**Epistemologi.** CST dan AST adalah representasi, bukan eksekusi. AST yang valid secara grammar belum membuktikan validitas tipe, maksud pengguna, atau termination program.
+
+#### CTE04.02 — Symbol table, scope, binding dan shadowing
+
+Symbol table adalah struktur data yang memetakan nama ke deskriptor deklarasi. Deskriptor berisi informasi yang compiler perlukan, misalnya tipe, mutability, lokasi deklarasi, ID unik, level scope, dan nantinya lokasi penyimpanan bila relevan.
+
+*Scope* adalah wilayah program tempat nama tertentu dapat dirujuk. *Binding* adalah hubungan dari identifier occurrence ke deklarasi/entitas. Nama yang sama dapat menjadi binding berbeda pada scope berbeda.
+
+Bahasa mini kita memiliki lexical scope (ditentukan struktur teks, bukan urutan pemanggilan runtime). Aturan:
+- deklarasi di suatu blok tidak boleh memakai nama yang sudah dideklarasikan dalam scope blok sama;
+- deklarasi di blok dalam boleh menutupi nama luar, disebut shadowing;
+- initializer diperiksa dalam scope sebelumnya, sebelum nama baru dideklarasikan;
+- keluar dari blok mengakhiri visibilitas binding lokal.
+
+Contoh:
+
+```text
+let x: Int = 5;       // x#1
+{
+    let x: Bool = true; // x#2
+    use(x);             // binds x#2
+}
+use(x);                 // binds x#1
+```
+
+Komentar ID bersifat penjelasan, bukan sintaks wajib. Nama x pertama dan kedua berbeda identitas, meski spelling sama. Setelah keluar blok, lookup x kembali ke x#1.
+
+Tabel simbol dengan stack map: push map kosong ketika masuk blok; insert ke map teratas jika nama belum ada pada map itu; lookup mulai dari teratas menuju luar; pop saat keluar. Karena lookup mencari scope terdalam, shadowing bekerja dengan sendirinya.
+
+Jika kedalaman scope d dan setiap lookup hash map memiliki biaya rata-rata konstan dalam kondisi biasa, pencarian naïf mengunjungi paling banyak d map. Worst-case hashing dan desain string interning dapat mengubah biaya. Jangan menjamin O(1) seluruh lookup hanya karena masing-masing map hash table.
+
+Pilihan persistent environment membuat setiap perpanjangan menghasilkan representasi lingkungan baru yang berbagi bagian lama. Ini bermanfaat jika compiler butuh snapshot dan traversal bercabang, tetapi memiliki biaya implementasi. Untuk compiler pertama, stack map sederhana sudah mencukupi.
+
+Scope berbeda dari lifetime. Semantic pass menentukan deklarasi simbolik; storage runtime dan lifetime ditentukan semantik bahasa dan lowering, bukan oleh umur entri dictionary compiler.
+
+#### CTE04.03 — Name resolution dan lexical environment
+
+Name resolution (resolusi nama) menemukan deklarasi yang sebenarnya dirujuk oleh penggunaan identifier. Lexical environment adalah kumpulan binding yang tersedia pada posisi program menurut aturan lexical scope.
+
+Untuk bahasa mini, lingkungan $\Gamma$ dapat berupa urutan map. Definisikan lookup dari scope terakhir ke pertama. Jika nama ditemukan, hasil adalah deskriptor pertama. Jika tidak ditemukan, diagnostic undefined name.
+
+Pertimbangkan program:
+
+```text
+let count: Int = 2;
+{
+    let count: Int = count + 1;
+    let ready: Bool = true;
+}
+```
+
+Initializer count dalam scope sebelumnya merujuk binding luar, sesuai aturan yang kita pilih. Setelah initializer benar, buat binding count dalam blok. Bahasa lain dapat memberi aturan berbeda (contoh deklarasi di scope mulai sebelum initializer). Maka tahap resolve harus mengikuti spesifikasi bahasa yang sedang diimplementasikan, bukan kebiasaan dari satu bahasa.
+
+Nama fungsi, tipe dan nilai dapat memiliki name space berbeda atau bersama. Desain bahasa mini menetapkan satu namespace untuk nilai lokal. Jika diperluas dengan function declaration dan tipe nominal, tetapkan aturan visibility, overload, forward declaration dan import secara eksplisit. Untuk fungsi yang mengizinkan mutual recursion, satu pass dapat mengumpulkan semua signature sebelum memeriksa body. Ini berbeda dengan local variable sequential yang dideklarasikan hanya pada posisinya.
+
+Jangan membuat binding global otomatis untuk setiap nama yang tidak ditemukan. Ini menyembunyikan typo dan dapat merusak tipe. Buat diagnostic dengan span penggunaan; jika tersedia, beri saran nama yang mirip, tetapi jangan mengubah program secara diam-diam.
+
+Setelah resolve, node Name dapat menyimpan symbol ID. Downstream tidak perlu mengulangi pencarian berdasarkan teks ketika menggunakan variabel; ia mendapat identitas deklarasi yang unik. Hal ini penting saat ada shadowing. ID internal compiler tidak harus sama dengan alamat runtime atau register target.
+
+Secara induksi pada traversal blok, invarian stack berikut berlaku: stack berisi tepat scope ancestor aktif dan map tertinggi ialah scope sekarang. Push sebelum isi blok, pop setelah selesai bahkan jika diagnostic dibuat. Invarian ini memastikan lookup sesuai struktur scope dan tidak bocor dari blok saudara.
+
+#### CTE04.04 — Type checking, typing judgment dan error
+
+Type checking adalah pemeriksaan apakah operasi dan penggunaan nilai memenuhi aturan tipe bahasa. Kita dapat menuliskan aturan matematika sebelum kode.
+
+Typing judgment:
+
+```math
+\Gamma\vdash e:T
+```
+
+dibaca "dalam lingkungan tipe $\Gamma$, ekspresi e mempunyai tipe T". Tanda $\vdash$ memisahkan asumsi dari kesimpulan, bukan operator runtime.
+
+Literal integer memiliki tipe Int; literal Boolean tipe Bool. Nama x memiliki tipe yang terdapat pada binding hasil resolusi. Aturan tambah bahasa mini:
+
+```math
+\frac{\Gamma\vdash e_1:\mathrm{Int}\qquad
+      \Gamma\vdash e_2:\mathrm{Int}}
+     {\Gamma\vdash \mathrm{Add}(e_1,e_2):\mathrm{Int}}.
+```
+
+Bagian atas adalah premis; bagian bawah kesimpulan. Jika salah satu premis tidak dapat diturunkan, aturan ini tidak bisa digunakan. Ini bukan larangan universal terhadap operator + untuk tipe lain; itu pilihan bahasa mini.
+
+Jika $\Gamma=\{n:\mathrm{Int}\}$, ekspresi n+2 dapat diturunkan: lookup n memberi Int, literal 2 memberi Int, aturan Add memberi Int.
+
+Jika $\Gamma=\{ready:\mathrm{Bool}\}$, ready+2 gagal karena tidak ada aturan Add(Bool,Int) dalam bahasa ini. Parser mungkin menerima keduanya.
+
+Statement assignment juga memiliki constraint lain: target harus binding mutable, tipe ekspresi harus cocok atau ada konversi yang sah. Tipe benar saja tidak membolehkan assignment ke let immutable. Untuk call, periksa signature, jumlah argumen, tipe tiap argumen dan return type yang diharapkan. Jika bahasa mempunyai array, periksa indeks tipe integer dan bahwa base adalah array; batas index runtime tidak otomatis terbukti oleh tipe.
+
+Type equivalence dapat nominal atau structural. Nominal berarti identitas deklarasi tipe menentukan kesamaan; structural berarti konstruksi dan bagian tipe yang bersesuaian menentukan kesamaan. Dua record dengan field sama dapat berbeda pada bahasa nominal. Pilih aturan dan representasikan tipe dengan tepat; tidak cukup hanya membandingkan string yang kebetulan mirip.
+
+Checker rekursif mengikuti bentuk AST. Pada Add, periksa kedua anak dengan environment sama; bila keduanya Int, hasil Int. Ini fungsi yang dapat dihubungkan ke aturan inferensi melalui induksi struktur ekspresi:
+- basis literal dan nama memakai aturan langsung;
+- untuk Add, hipotesis induksi memberikan kebenaran tipe kedua anak; aturan Add menentukan hasil.
+Untuk grammar mini tanpa overloading atau inferensi kompleks, langkah ini menunjukkan soundness dan completeness terhadap aturan yang didefinisikan. Tidak membuktikan safety runtime secara universal untuk bahasa besar.
+
+##### Contoh uji Python mandiri
+
+Kode berikut hanya checker resolusi nama dan tipe ekspresi mini yang didefinisikan, bukan parser lengkap atau compiler production. Span berupa indeks source ASCII, symbol id numerik berbeda untuk tiap declaration. Test tidak bergantung input luar.
+
+<!-- python-test: cte04-binding-type-check -->
+```python
+from dataclasses import dataclass
+
+INT, BOOL = "Int", "Bool"
+
+@dataclass(frozen=True)
+class Span:
+    start: int
+    end: int
+
+@dataclass(frozen=True)
+class Symbol:
+    ident: int
+    name: str
+    typ: str
+    mutable: bool
+    span: Span
+
+class SemanticError(Exception):
+    pass
+
+class Env:
+    def __init__(self):
+        self.scopes = [{}]
+        self.next_id = 0
+
+    def push(self):
+        self.scopes.append({})
+
+    def pop(self):
+        if len(self.scopes) == 1:
+            raise ValueError("cannot pop root")
+        self.scopes.pop()
+
+    def declare(self, name, typ, mutable, span):
+        scope = self.scopes[-1]
+        if name in scope:
+            raise SemanticError(("duplicate", span))
+        sym = Symbol(self.next_id, name, typ, mutable, span)
+        self.next_id += 1
+        scope[name] = sym
+        return sym
+
+    def resolve(self, name, span):
+        for scope in reversed(self.scopes):
+            if name in scope:
+                return scope[name]
+        raise SemanticError(("undefined", span))
+
+@dataclass(frozen=True)
+class Lit:
+    value: object
+    span: Span
+
+@dataclass(frozen=True)
+class Name:
+    name: str
+    span: Span
+
+@dataclass(frozen=True)
+class Add:
+    left: object
+    right: object
+    span: Span
+
+def check(expr, env):
+    if isinstance(expr, Lit):
+        # Python bool subclasses int: use exact type.
+        if type(expr.value) is bool:
+            return BOOL, None
+        if type(expr.value) is int:
+            return INT, None
+        raise SemanticError(("literal", expr.span))
+    if isinstance(expr, Name):
+        sym = env.resolve(expr.name, expr.span)
+        return sym.typ, sym.ident
+    if isinstance(expr, Add):
+        lt, _ = check(expr.left, env)
+        rt, _ = check(expr.right, env)
+        if lt != INT or rt != INT:
+            raise SemanticError(("add requires Int", expr.span))
+        return INT, None
+    raise TypeError("unsupported AST node")
+
+env = Env()
+s = Span(0, 1)
+outer = env.declare("x", INT, False, s)
+assert check(Name("x", s), env) == (INT, outer.ident)
+env.push()
+inner = env.declare("x", BOOL, False, s)
+assert inner.ident != outer.ident
+assert check(Name("x", s), env) == (BOOL, inner.ident)
+try:
+    check(Add(Name("x", s), Lit(2, s), Span(0, 5)), env)
+except SemanticError as exc:
+    assert exc.args[0][0] == "add requires Int"
+else:
+    raise AssertionError("Bool + Int was accepted")
+env.pop()
+assert check(Add(Name("x", s), Lit(2, s), Span(0, 5)), env)[0] == INT
+try:
+    env.resolve("missing", s)
+except SemanticError as exc:
+    assert exc.args[0] == ("undefined", s)
+else:
+    raise AssertionError("unknown name was accepted")
+```
+
+Kita tidak menggunakan Python isinstance(value,int) untuk literal karena bool merupakan subclass int pada Python. Bahasa mini menetapkan Int dan Bool berbeda, sehingga implementasi memakai exact type. Diagnostic memakai span ekspresi. Checker ini menguji beberapa kontrak, tetapi belum melakukan recovery multi-error, statement flow, atau lowering.
+
+#### Latihan bertahap
+
+1. Apa kepanjangan CST?
+2. Apa kepanjangan AST?
+3. Mengapa separator grammar bisa dihilangkan dari AST?
+4. AST penjumlahan 2 dan perkalian 3*4 berbentuk apa?
+5. Pada teks ASCII "a+12", span angka 12 apa?
+6. Berapa panjang span [2,5)?
+7. Mengapa byte offset UTF-8 berbeda dari indeks karakter?
+8. Apa kegunaan source span saat diagnostic?
+9. Apakah AST sah secara grammar pasti valid tipe?
+10. Mengapa annotation incremental perlu memerhatikan revisi AST?
+11. Apa symbol table?
+12. Apa binding?
+13. Apa shadowing?
+14. Apakah lexical scope dipilih berdasarkan caller runtime?
+15. Jika x dideklarasikan dua kali dalam scope sama pada mini, apa terjadi?
+16. Jika x luar Int dan x dalam Bool, di dalam x bertipe apa?
+17. Setelah scope dalam keluar, x kembali bertipe apa?
+18. Apa tindakan push saat masuk blok?
+19. Apa tindakan pop saat keluar?
+20. Lookup harus mulai map mana?
+21. Jika nama tidak ditemukan, apakah membuat global baru?
+22. Apa bedanya ID binding dengan alamat runtime?
+23. Depth scope 4, maksimal berapa map dikunjungi lookup naïf?
+24. Mengapa lookup hash map tidak menjamin seluruh pencarian O(1)?
+25. Apa maksud initializer diperiksa sebelum deklarasi baru?
+26. Pada mini, let x=2 lalu blok let x=x+1; initializer memakai binding mana?
+27. Jika bahasa mendukung mutual recursion, pass awal dapat mengumpulkan apa?
+28. Apa fungsi name space terpisah?
+29. Bacalah $\Gamma\vdash e:T$.
+30. Apa premis aturan Add mini?
+31. Tipe 3+4?
+32. Tipe true+4?
+33. Apakah parser pasti menolak true+4?
+34. Apa arti structural type equality?
+35. Apa arti nominal type equality?
+36. Apakah tipe Int pada target dan ekspresi cukup untuk assignment ke let immutable?
+37. Sebut tiga hal diperiksa saat call.
+38. Apakah indeks bertipe Int membuktikan indeks dalam batas runtime?
+39. Mengapa type checker mini memakai exact type untuk bool dan int dalam Python?
+40. Apakah checker test sudah merupakan compiler lengkap?
+
+#### Pembahasan latihan
+
+**1.** Concrete syntax tree.
+
+**2.** Abstract syntax tree.
+
+**3.** Struktur AST sendiri menyatakan grouping dan operator, sehingga separator yang hanya mengarahkan parser bisa dibuang, dengan informasi span tetap dipertahankan.
+
+**4.** Add(Int(2),Mul(Int(3),Int(4))).
+
+**5.** [2,4), dua karakter.
+
+**6.** $5-2=3$.
+
+**7.** Satu code point dapat dienkode oleh lebih dari satu byte UTF-8.
+
+**8.** Menunjuk bagian teks yang berkaitan dengan error.
+
+**9.** Tidak. Grammar dan aturan semantik berbeda.
+
+**10.** Annotation lama bisa merujuk node atau lingkungan revisi yang berbeda.
+
+**11.** Pemetaan nama ke deskriptor deklarasi/binding.
+
+**12.** Hubungan penggunaan identifier dengan deklarasi/entitas yang dirujuk.
+
+**13.** Nama pada scope lebih dalam menutupi nama yang sama pada scope luar.
+
+**14.** Tidak. Ditentukan struktur lexical program menurut bahasa.
+
+**15.** Diagnostic duplicate.
+
+**16.** Bool, karena lookup terdalam.
+
+**17.** Int.
+
+**18.** Menambah map kosong untuk scope baru.
+
+**19.** Menghapus map scope paling dalam.
+
+**20.** Map teratas/terdalam.
+
+**21.** Tidak. Diagnostic undefined name.
+
+**22.** Symbol ID adalah identitas compiler; alamat runtime dipilih oleh representasi/lowering dan eksekusi.
+
+**23.** Paling banyak empat map jika dihitung dari map aktif termasuk root.
+
+**24.** Bisa mencari beberapa map; biaya hashing juga tidak selalu konstan di worst case.
+
+**25.** Nama baru belum tersedia saat initializer di-resolve menurut kontrak mini.
+
+**26.** Binding luar x.
+
+**27.** Signature fungsi agar body dapat merujuk fungsi lain yang diumumkan.
+
+**28.** Memisahkan kategori nama, misalnya nama tipe dan nama nilai, bila bahasa mengaturnya.
+
+**29.** Dalam lingkungan $\Gamma$, e mempunyai tipe T.
+
+**30.** Kedua operand bertipe Int.
+
+**31.** Int.
+
+**32.** Error, Bool + Int tidak punya aturan Add.
+
+**33.** Tidak. Grammar dapat menerima dua ekspresi sebagai operand.
+
+**34.** Kesamaan ditentukan konstruksi dan bagian tipe yang sesuai.
+
+**35.** Kesamaan bergantung identitas deklarasi tipe.
+
+**36.** Tidak. Target harus mutable.
+
+**37.** Signature/fungsi tersedia, jumlah argumen, tipe tiap argumen (serta return sesuai konteks).
+
+**38.** Tidak.
+
+**39.** Python bool adalah subclass int, tetapi bahasa mini membedakan keduanya; exact type mengikuti aturan mini.
+
+**40.** Tidak, hanya subset checker resolusi dan tipe ekspresi.
+
+#### Evaluasi mandiri
+
+Empat poin per soal, target 32 dari 40.
+
+1. Pada teks ASCII "let n=3+4;", tentukan span n, 3, 4 dan ekspresi 3+4. Jelaskan kegunaan span terpisah.
+2. Bandingkan AST dan CST untuk "(a+b)*c", serta alasan precedence tercermin pada AST.
+3. Trace symbol table untuk let x:Int=1; {let x:Bool=true; {let y:Int=2;} use(x);} use(x);. Tunjukkan binding setiap use.
+4. Buktikan invarian stack lexical environment yang mengikuti ancestor blok aktif.
+5. Dalam mini, let x:Int=1; {let x:Int=x+2;}. Mengapa initializer tidak merujuk binding baru?
+6. Tunjukkan derivasi tipe untuk Add(Add(Name(n),Lit(3)),Lit(4)) jika n:Int.
+7. Jelaskan mengapa Add(Name(b),Lit(1)) dengan b:Bool gagal meskipun grammar benar.
+8. Beri contoh perbedaan tipe nominal dan structural serta konsekuensi checker.
+9. Mengapa menerima assignment ke let immutable karena tipe sama merupakan bug semantic checker?
+10. Apa tiga batas test Python ini sebagai bukti compiler benar? Beri usulan test tambahan.
+
+#### Pembahasan evaluasi
+
+**1.** Indeks teks: l=0,e=1,t=2,spasi=3,n=4,equals=5,3=6,plus=7,4=8,semicolon=9. Span n [4,5), 3 [6,7), 4 [8,9), ekspresi [6,9). Span terpisah memungkinkan diagnostic menunjuk operand tertentu atau seluruh ekspresi.
+
+**2.** CST dapat memuat token kurung dan nonterminal grammar. AST adalah Mul(Add(Name(a),Name(b)),Name(c)), bukan Add(a,Mul(b,c)). Relasi anak menyatakan evaluasi ekspresi menurut grouping. Span dapat menyimpan lokasi kurung jika diperlukan untuk diagnostic.
+
+**3.** Root memiliki x#1:Int. Push scope pertama; deklarasi x#2:Bool menutupi x#1. Push kedua; y#3:Int lokal. Pop kedua menghapus y. Use(x) di scope pertama merujuk x#2. Pop pertama menghapus x#2. Use terakhir merujuk x#1. ID unik mempertahankan perbedaan.
+
+**4.** Basis awal root tersedia. Ketika masuk blok, push satu map untuk scope baru, ancestor lama tetap. Saat deklarasi, hanya map aktif diperbarui. Saat masuk/keluar blok bersarang, induksi menjaga map ancestor. Pop menghapus tepat map paling dalam, mengembalikan environment ke parent. Maka lookup dari map teratas ke root mengikuti aturan shadowing.
+
+**5.** Kontrak bahasa mini memeriksa initializer sebelum menambahkan deklarasi. Pada saat check, map scope dalam belum memiliki x baru. Lookup menemukan x:Int luar. Setelah initializer sah, simbol baru ditambahkan. Bahasa lain dapat memiliki aturan berbeda.
+
+**6.** Dari lookup, $\Gamma\vdash n:\mathrm{Int}$. Literal 3 dan 4 masing-masing Int. Aturan Add pertama menggabungkan n dan 3 menjadi Int; Add luar menggabungkan hasil itu dengan 4 menjadi Int. Derivasi mengikuti postorder AST.
+
+**7.** Lookup b memberi Bool. Literal 1 memberi Int. Aturan Add hanya menerima dua Int, sehingga premis pertama gagal. Kesalahan semantik, bukan parser.
+
+**8.** Dua record A{x:Int} dan B{x:Int} dapat memiliki struktur field sama tetapi deklarasi tipe berbeda. Bahasa nominal menyatakan A dan B berbeda; structural dapat menganggap ekuivalen jika semua konstruksi cocok. Checker perlu menggunakan aturan yang ditetapkan, bukan sekadar string.
+
+**9.** Typing compatibility hanya salah satu constraint. Let immutable melarang penulisan assignment setelah inisialisasi. Checker harus memeriksa mutability descriptor dan target lvalue selain tipe.
+
+**10.** Test hanya mencakup beberapa ekspresi (tidak parser, statement flow, runtime/lowering). Tidak menguji semua environment dan error paths. Tambahkan test duplicate declaration, nested block sibling agar binding tidak bocor, serta assignment ke immutable dan wrong type pada checker statement. Bukti umum membutuhkan spesifikasi aturan dan argumen correctness, bukan hasil satu test.
+
+#### Kredit dan batas cakupan sumber
+
+K39: Martin Rinard dan Saman Amarasinghe, MIT 6.035 Computer Language Engineering, Spring 2010, [Lecture 5 Intermediate formats](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/9cf8420476f3f673410b3b11e2bf029b_MIT6_035S10_lec05.pdf), halaman PDF 34–62 untuk symbol table, descriptor dan AST; [Lecture 6 Semantic analysis](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/275980aad79ddb35c3872f07019d3278_MIT6_035S10_lec06.pdf), slide 10–23,29–36,45–59 untuk pemeriksaan semantik dan tipe.
+
+K41: Cornell CS4120 Spring 2022, [Semantic Analysis and Symbol Tables](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/semantic/) dan [Type Systems](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/typesystems/), bagian typing contexts, inference rules, recursive checking. Span, bahasa mini, ID binding, implementasi Python dan latihan disusun orisinal. Tidak mengklaim semua program lolos tipe pasti bebas error runtime, atau bahwa kode contoh merupakan frontend LLVM lengkap. Pengujian program diserahkan ke gate CI.
+
+### Bab 4.1 B — Konversi, aliran kontrol, diagnostic dan test semantik
+
+Semantic analysis tidak berhenti pada lookup nama. Kita perlu menjawab bagaimana tipe yang berbeda bertemu, apakah nilai sudah diinisialisasi pada semua jalur yang relevan, dan bagaimana compiler melaporkan kesalahan tanpa menghasilkan IR yang tidak sah.
+
+#### CTE04.05 — Implicit conversion, coercion dan overload boundary
+
+Konversi mengubah representasi atau makna nilai dari satu tipe ke tipe lain sesuai spesifikasi. Coercion adalah konversi implisit yang disisipkan oleh aturan bahasa. Cast biasanya sintaks konversi eksplisit yang ditulis programmer. Ketiga istilah ini digunakan berbeda oleh bahasa tertentu; jangan menganggap setiap cast aman.
+
+Perluas mini dengan tipe I16 dan I32 sebagai integer bertanda dengan rentang masing-masing 16 dan 32 bit, serta Bool. Tetapkan satu konversi implisit yang lossless: I16 ke I32. Setiap nilai I16 dapat direpresentasikan I32. Sebaliknya, konversi I32 ke I16 memerlukan aturan eksplisit (misalnya pemeriksaan rentang dan error), bukan coercion otomatis.
+
+Widening berarti menuju domain tipe yang dianggap lebih luas oleh aturan. Namun "wider" tidak universal berarti setiap nilai tepat: integer 32 bit ke floating-point biner 32-bit (precision 24 bit) tidak dapat merepresentasikan semua integer secara eksak. Contohnya $2^{24}+1$ tidak terwakili persis oleh format tersebut. Maka contoh hierarki numerik dalam materi pengantar harus disertai spesifikasi loss, rounding, dan platform/tipe.
+
+Overloading berarti satu nama operasi memiliki beberapa signature. Pada mini ini tentukan:
+- add16(I16,I16) -> I16;
+- add32(I32,I32) -> I32.
+
+Untuk operand I16 dan I32, kandidat pertama invalid karena butuh penyempitan implisit yang dilarang. Kandidat kedua valid setelah konversi I16 ke I32. Type checker memilih add32 dan menyisipkan node Convert(I32,arg pertama).
+
+Untuk dua I16, kedua kandidat secara umum dapat berlaku (kedua I16 bisa diperlebar ke I32). Tetapkan aturan ranking: biaya exact match 0, coercion yang sah 1, kandidat tidak sah ditolak. Kandidat total biaya terkecil dipilih; jika terjadi seri, diagnostic ambiguous overload. Ini aturan mini ilustratif, bukan ranking overload C++ yang lengkap.
+
+Contoh ambigu: fungsi f punya signature (I16,I32) dan (I32,I16). Argumen (I16,I16) memberi biaya satu untuk keduanya. Jangan memilih kandidat pertama hanya karena urutan dictionary; itu membuat semantik bergantung detail implementasi. Bahasa dapat menetapkan tie-break khusus, tetapi harus eksplisit.
+
+Sisipkan konversi sekali di AST bertipe. Lowering tidak perlu menebak kembali dari spelling operator. Evaluator reference harus memakai semantik overflow yang didefinisikan; di bab ini contoh numerik hanya membuktikan pemilihan tipe, bukan menetapkan overflow seluruh operasi.
+
+#### CTE04.06 — Definite assignment, control transfer dan semantic constraints
+
+Definite assignment berarti sebelum sebuah nilai dibaca, checker membuktikan bahwa binding tersebut sudah diinisialisasi pada setiap jalur normal yang mungkin mencapai pembacaan, menurut model analisis. Ini lebih kuat daripada sekadar nama ada dan tipe cocok.
+
+Tambahkan statement var tanpa initializer pada mini, yang hanya boleh dibaca setelah assignment. Binding memiliki ID unik dari bab sebelumnya. Lacak himpunan $D$ berisi ID yang pasti terinisialisasi.
+
+Untuk statement assignment ke ID x, periksa ekspresi RHS memakai $D$ lama. Jika sah, hasil state normal $D'=D\cup\{x\}$. Urutan penting: x=x+1 tidak sah jika x belum terinisialisasi sebelumnya.
+
+Pada if dengan dua cabang, periksa kondisi Bool. Kedua cabang berawal dari state pasti yang sama. Jika keduanya dapat mencapai gabungan, state keluar ialah irisan:
+
+```math
+D_{\rm out}=D_{\rm then}\cap D_{\rm else}.
+```
+
+Mengapa irisan? Anggota yang ada hanya pada then mungkin tidak diinisialisasi ketika else terjadi. Definite adalah klaim untuk semua jalur, bukan setidaknya satu.
+
+Contoh:
+
+```text
+var x: Int;
+if (b) { x = 1; } else { x = 2; }
+return x;
+```
+
+X masuk kedua hasil cabang, jadi aman secara definite assignment. Jika else kosong, x tidak pasti pada gabungan.
+
+Return adalah transfer kontrol yang tidak jatuh lanjut ke statement berikut pada fungsi. Cabang yang return tidak perlu dimasukkan ke irisan state normal: ia tidak mencapai lokasi gabungan. Contoh if (b) { return 0; } else { x = 1; } return x; dapat sah karena hanya cabang else mencapai return terakhir.
+
+Model pisahkan state "tidak ada flow normal" dari himpunan kosong (flow ada tetapi tidak ada simbol pasti). Jika menyamakan keduanya, checker bisa salah menghapus fakta atau menerima penggunaan tak aman.
+
+While umum dapat mengalami nol iterasi. Karena itu setelah while (b) { x=1; }, x belum pasti kecuali sudah pasti sebelum loop, atau analisis tambahan membuktikan jalur yang relevan. Break dan continue perlu ditangani sebagai transfer ke target loop yang sesuai, bukan selalu return fungsi. Untuk nested loop, binder dapat melacak stack target kontrol. Break di luar loop (dalam mini tanpa switch) merupakan error semantik. Return harus berada dalam fungsi dan tipe ekspresinya cocok dengan return signature.
+
+Untuk nonvoid function yang mensyaratkan return pada semua jalan selesai normal, checker menolak body yang mungkin jatuh sampai akhir tanpa menghasilkan nilai. Ini tidak berarti membuktikan program pasti berhenti. Loop tak berhingga dapat tidak pernah mencapai akhir. Analisis sederhana biasanya konservatif, tidak mencoba menyelesaikan termination umum.
+
+Jika loop umum dianalisis dengan CFG, state pasti di header bergantung pertemuan entry dan back edge. Fixed point dataflow dan perlakuan unreachable dipelajari lebih lanjut pada bab dataflow. Di sini kita menggunakan model terstruktur yang aman dan terbatas.
+
+#### CTE04.07 — Typed AST, diagnostic dan recovery
+
+Typed AST adalah AST yang dilengkapi informasi tipe dan binding yang telah diperiksa. Contoh node Add yang semula hanya dua operand dapat diubah menjadi TypedAddI32(ConvertI32(Name#7:I16),Literal:I32). Simpul conversion eksplisit membuat semantik coercion terlihat.
+
+Diagnostic (dari bahasa Yunani *diagnōsis*, mengenali/membedakan) perlu memberi:
+- kode/kategori error yang stabil;
+- pesan yang menjelaskan penyebab;
+- span utama dan file;
+- bila relevan, span deklarasi yang berkaitan atau harapan tipe;
+- severity (error/warning/info) yang mengikuti kontrak.
+
+Contoh original:
+
+```text
+E101: assignment to immutable binding 'count'
+  use:  line 4, column 3
+  declared immutable: line 1, column 5
+```
+
+Nomor line/column hanyalah contoh konvensi. Di dalam compiler, span byte dan identitas file dapat menjadi representasi utama; formatter kemudian mengubah ke baris/kolom.
+
+Error recovery adalah melanjutkan analisis setelah error tertentu agar pengguna mendapat diagnostic lain yang independen dalam satu run. Jangan sekadar menebak tipe benar untuk nama tidak diketahui dan membiarkan artifact output seolah valid.
+
+Gunakan tipe internal Error yang bukan tipe program biasa. Bila lookup gagal, catat undefined name dan beri node Error. Parent Add yang menerima Error dapat mengembalikan Error tanpa diagnostic operand tambahan yang hanya akibat error anak. Checker masih boleh memeriksa operand saudara dan statement berikut untuk error independen.
+
+Contoh (unknown + true) + 3: undefined name merupakan error utama, type mismatch Boolean mungkin juga independen sesuai kebijakan, tetapi menambahkan dua diagnostic Add dari Error dapat menjadi noise. Definisikan policy untuk menghindari cascade sambil tetap menangkap kesalahan lainnya.
+
+Jangan mengubah scope state secara sembarang ketika deklarasi invalid. Bisa memilih memasukkan placeholder Error binding supaya penggunaan berikut tidak memunculkan puluhan undefined name; tetap jangan mengganti binding lama jika duplicate. Scope harus kembali benar saat keluar blok. Gunakan finally atau context manager pada implementasi traversal sehingga exception/error handling tidak meninggalkan push tanpa pop.
+
+Pemulihan hanya untuk meneruskan diagnostic. Jika ada error fatal semantik, jangan berikan modul IR executable sebagai hasil sukses. IDE dapat meminta hasil parsial bertanda tidak valid untuk analisis editor, tetapi pipeline codegen yang menghasilkan artifact harus memeriksa status dan invariant.
+
+#### CTE04.08 — Semantic checker tests dan contract
+
+Kontrak antarmuka semantic checker: menerima AST yang sesuai struktur parser dan konteks modul, menghasilkan typed AST bila seluruh aturan statis yang diwajibkan lulus, atau daftar diagnostic dan status gagal. Jangan mengklaim semua input yang lolos bebas crash, UB bahasa rendah, error I/O atau nontermination.
+
+Test positif: program penggunaan nama sah, shadowing sesuai lexical scope, kombinasi tipe valid, dan semua jalur normal menginisialisasi variabel.
+
+Test negatif: duplicate, undefined name, wrong operand, immutable assignment, ambiguous overload, missing return, break di luar loop, baca sebelum assignment. Assert kategori error, span, dan kondisi output gagal, bukan hanya apakah compiler crash.
+
+Boundary test: branch satu return, loop nol iterasi mungkin, overload dua kandidat biaya sama, deklarasi salah dalam scope bersarang, nama sama di dua blok saudara.
+
+Metamorphic test memakai transformasi yang diketahui harus mempertahankan sifat tertentu, misalnya mengganti nama binding dan semua penggunaan yang benar secara konsisten tanpa collision. Program dengan shadowing membutuhkan rename berdasarkan binding ID, bukan search-replace teks global. Jika tipe berubah hanya karena nama diganti tanpa collision, checker mungkin memiliki bug.
+
+Test tidak sama dengan proof. Daftar kasus mendeteksi regresi yang dipilih; aturan inferensi dan induksi struktur menunjukkan hubungan implementasi dengan spesifikasi pada subset yang dapat dipahami. Untuk compiler besar, differential test terhadap compiler/reference yang sesuai versi dapat menambah bukti, tetapi hasil berbeda harus dianalisis sesuai semantik, bukan voting.
+
+##### Contoh uji Python mandiri
+
+Model berikut hanya definite assignment pada CFG terstruktur mini yang sudah di-resolve dan typed. Statement memiliki binding ID berupa string untuk ringkas. None menandai tidak ada flow normal. Fungsi memeriksa kedua cabang dari state independen. Flow loop konservatif mengasumsikan nol iterasi mungkin.
+
+<!-- python-test: cte04-definite-assignment -->
+```python
+def expr_reads(names, definite, errors):
+    for name in sorted(names):
+        if name not in definite:
+            errors.append(("unassigned", name))
+
+def analyze(stmt, definite, errors):
+    if definite is None:
+        return None
+    kind = stmt[0]
+    if kind == "read":
+        expr_reads(stmt[1], definite, errors)
+        return definite
+    if kind == "assign":
+        _, name, rhs_reads = stmt
+        expr_reads(rhs_reads, definite, errors)
+        return definite | {name}
+    if kind == "seq":
+        state = definite
+        for child in stmt[1]:
+            state = analyze(child, state, errors)
+        return state
+    if kind == "if":
+        _, guard_reads, then, other = stmt
+        expr_reads(guard_reads, definite, errors)
+        left = analyze(then, definite.copy(), errors)
+        right = analyze(other, definite.copy(), errors)
+        if left is None:
+            return right
+        if right is None:
+            return left
+        return left & right
+    if kind == "while":
+        _, guard_reads, body = stmt
+        expr_reads(guard_reads, definite, errors)
+        analyze(body, definite.copy(), errors)
+        return definite  # zero iterations may happen
+    if kind == "return":
+        expr_reads(stmt[1], definite, errors)
+        return None
+    raise ValueError("unknown statement")
+
+def check(body, initialized):
+    errors = []
+    state = analyze(body, set(initialized), errors)
+    return state, errors
+
+empty = ("seq", [])
+put_x = ("assign", "x#1", [])
+read_x = ("read", ["x#1"])
+ret = ("return", [])
+guard = ["b#0"]
+
+both = ("seq", [
+    ("if", guard, put_x, put_x),
+    read_x
+])
+state, errors = check(both, {"b#0"})
+assert errors == [] and "x#1" in state
+
+partial = ("seq", [
+    ("if", guard, put_x, empty),
+    read_x
+])
+assert check(partial, {"b#0"})[1] == [("unassigned", "x#1")]
+
+one_returns = ("seq", [
+    ("if", guard, ret, put_x), read_x
+])
+assert check(one_returns, {"b#0"})[1] == []
+
+zero_loop = ("seq", [
+    ("while", guard, put_x), read_x
+])
+assert check(zero_loop, {"b#0"})[1] == [("unassigned", "x#1")]
+
+self_read = ("assign", "x#1", ["x#1"])
+assert check(self_read, set())[1] == [("unassigned", "x#1")]
+assert check(ret, set())[0] is None
+```
+
+Kode ini mengasumsikan binding, tipe dan mutability sudah sah; tidak menganalisis break/continue maupun efek alias. State assignment tetap diperbarui setelah diagnostic RHS untuk mengurangi error cascade, tetapi seluruh program berstatus gagal bila errors tidak kosong. Tidak boleh memakai state hasil error untuk mengklaim artifact valid. Test positive dan negative memeriksa pertemuan cabang, cabang return, loop mungkin nol, dan RHS sebelum update.
+
+#### Latihan bertahap
+
+1. Apa arti coercion?
+2. Apa beda cast eksplisit dengan coercion?
+3. Apakah semua widening ke float lossless?
+4. Mengapa I16 ke I32 lossless dalam model?
+5. Apakah I32 ke I16 otomatis sah dalam mini?
+6. Operand I16,I32 memilih add16 atau add32?
+7. Apa konversi yang disisipkan pada soal 6?
+8. Dua operand I16: kandidat mana dipilih dengan biaya exact 0?
+9. Kandidat f(I16,I32), f(I32,I16), argumen I16,I16. Apa hasil?
+10. Mengapa urutan dictionary tidak boleh memutus ambiguity sembarang?
+11. Apa definite assignment?
+12. State D berisi apa?
+13. Apakah nama ada dan tipe benar menjamin nilai terinisialisasi?
+14. X belum terinisialisasi; x=x+1 sah?
+15. Mengapa RHS diperiksa sebelum update D?
+16. Pada if, state then {x,y}, else {y,z}. Gabungan?
+17. Mengapa union bukan operasi yang tepat untuk definite assignment?
+18. Jika then return, else menginisialisasi x, apakah x pasti pada gabungan normal?
+19. Apa beda state None dan set kosong?
+20. While umum menginisialisasi x dalam body, x belum pasti sebelum loop. Apakah pasti setelah loop?
+21. Mengapa break tidak sama dengan return?
+22. Break di luar loop mini: error apa?
+23. Apa pemeriksaan dasar nonvoid function terhadap fall-through?
+24. Apakah checker ini membuktikan semua program berhenti?
+25. Apa typed AST?
+26. Mengapa konversi dibuat eksplisit pada node?
+27. Sebut tiga komponen diagnostic yang berguna.
+28. Apa tujuan recovery?
+29. Apakah Error merupakan tipe program yang sah untuk artifact sukses?
+30. Mengapa cascading diagnostics bisa membingungkan?
+31. Mengapa pop block harus tetap terjadi saat exception?
+32. Apakah hasil parsial boleh dianggap executable sukses?
+33. Apa target positive test?
+34. Apa target negative test?
+35. Mengapa assert kategori error, bukan hanya crash?
+36. Beri boundary test pada if dengan return.
+37. Apa arti metamorphic test?
+38. Mengapa rename harus berdasarkan binding ID ketika shadowing?
+39. Apakah satu test runtime cukup membuktikan semua aturan semantik?
+40. Apa asumsi model Python definite assignment terkait tipe?
+
+#### Pembahasan latihan
+
+**1.** Konversi implisit yang diizinkan aturan bahasa.
+
+**2.** Cast ditulis eksplisit programmer; coercion disisipkan checker berdasarkan aturan.
+
+**3.** Tidak. Float dengan precision terbatas tidak mewakili seluruh integer besar secara tepat.
+
+**4.** Semua nilai integer signed 16 bit terdapat dalam domain signed 32 bit.
+
+**5.** Tidak, butuh aturan/pemeriksaan eksplisit.
+
+**6.** Add32.
+
+**7.** Konversi operand pertama dari I16 ke I32.
+
+**8.** Add16 biaya nol, lebih kecil dari add32 biaya dua.
+
+**9.** Ambiguous, kedua biaya satu.
+
+**10.** Semantik harus ditentukan spesifikasi, bukan kebetulan detail hash/order implementasi.
+
+**11.** Bukti analisis bahwa nilai pasti terinisialisasi sebelum dibaca pada semua jalur normal relevan.
+
+**12.** ID binding yang pasti terinisialisasi.
+
+**13.** Tidak.
+
+**14.** Tidak, RHS mencoba membaca nilai lama.
+
+**15.** Assignment baru belum terjadi ketika RHS dievaluasi.
+
+**16.** $\{y\}$.
+
+**17.** Union hanya menyatakan ada pada salah satu jalur, tidak pada semua.
+
+**18.** Ya pada jalur normal yang mencapai gabungan, karena then tidak mencapai.
+
+**19.** None tidak ada flow normal; set kosong flow ada tapi tidak ada nilai pasti.
+
+**20.** Tidak, loop dapat nol iterasi.
+
+**21.** Break keluar dari target loop, return mengakhiri fungsi.
+
+**22.** Semantic constraint violation tanpa target loop.
+
+**23.** Tolak jalur yang mungkin selesai normal tanpa nilai return sesuai tipe.
+
+**24.** Tidak, termination umum bukan hasil analisis sederhana.
+
+**25.** AST dengan tipe, binding dan annotation semantik yang relevan.
+
+**26.** Downstream mengetahui semantik yang dipilih tanpa menebak ulang.
+
+**27.** Kode error, pesan, span utama; lokasi deklarasi terkait bila relevan.
+
+**28.** Melanjutkan analisis untuk menemukan error independen tanpa berpura-pura program valid.
+
+**29.** Tidak, placeholder internal.
+
+**30.** Satu kesalahan akar dapat menghasilkan banyak pesan turunan tanpa informasi baru.
+
+**31.** Agar lexical environment kembali ke ancestor dan nama scope invalid tidak bocor.
+
+**32.** Tidak bila status semantic gagal.
+
+**33.** Program legal memenuhi kontrak diterima.
+
+**34.** Program ilegal ditolak dengan diagnostic sesuai.
+
+**35.** Crash bisa menandai bug compiler, bukan penolakan yang benar.
+
+**36.** Then return, else menginisialisasi x, pembacaan x setelah if harus diterima.
+
+**37.** Uji sifat yang harus tetap benar setelah transformasi input yang ditentukan.
+
+**38.** Spelling sama dapat mewakili beberapa binding berbeda.
+
+**39.** Tidak.
+
+**40.** Binding telah di-resolve, tipe/mutability telah diperiksa; model hanya state inisialisasi terstruktur.
+
+#### Evaluasi mandiri
+
+Empat poin per soal, target 32 dari 40.
+
+1. Dengan coercion I16->I32 biaya 1 dan exact biaya 0, hitung biaya kandidat add16 dan add32 untuk argumen I16,I16 serta I32,I16. Jelaskan hasil.
+2. Beri contoh overload ambiguity dua signature berbeda, dan jelaskan mengapa memilih kandidat pertama salah tanpa aturan tie-break.
+3. Buktikan bahwa definite assignment pada dua cabang normal memerlukan irisan.
+4. Pada var x; if(b){x=1;} else{return 0;} return x;, jelaskan state normal dan mengapa pembacaan sah.
+5. Pada var x; while(b){x=1;} return x;, mengapa checker konservatif menolak?
+6. Jelaskan perbedaan missing return pada nonvoid dan pembuktian termination.
+7. Untuk unknown + true + 2, jelaskan strategi Error placeholder serta diagnostic yang dilaporkan.
+8. Rancang kontrak artifact ketika semantic checker memiliki error, termasuk hasil parsial IDE.
+9. Rancang tiga negative/boundary tests untuk checker mini (nama, tipe, flow) dan kondisi assert yang diharapkan.
+10. Jelaskan apa yang terjadi pada program uji self_read dan one_returns serta mengapa keduanya menguji bug berbeda.
+
+#### Pembahasan evaluasi
+
+**1.** I16,I16: add16 biaya 0+0=0; add32 1+1=2; pilih add16. I32,I16: add16 invalid karena I32->I16 dilarang; add32 biaya 0+1=1, pilih add32 dengan coercion argumen kedua.
+
+**2.** F(I16,I32) dan F(I32,I16), argumen I16,I16. Masing-masing membutuhkan satu coercion sehingga seri. Kontrak mini memberi diagnostic ambiguous. Memilih berdasarkan urutan insertion membuat keputusan bukan fungsi aturan bahasa; perubahan nonsemantik struktur tabel bisa mengubah hasil.
+
+**3.** Untuk nilai x pasti setelah gabungan, setiap jalur normal dari masing-masing cabang harus menginisialisasi x. Berarti x pasti pada then dan pada else. Secara himpunan ini $x\in D_{\rm then}\cap D_{\rm else}$. Jika x hanya pada salah satu, cabang lain memberi kemungkinan belum diinisialisasi. Maka union tidak sound untuk klaim pasti.
+
+**4.** Then mempunyai state normal dengan x. Else return menghasilkan None, tidak ada flow normal. Gabungan menggunakan state then saja, bukan irisan dengan set kosong. Maka setiap jalur yang mencapai pembacaan terakhir sudah menginisialisasi x.
+
+**5.** Ada jalur kondisi b false sejak awal, sehingga body tidak pernah dijalankan. Pada jalur tersebut x belum terinisialisasi. Tanpa bukti bahwa loop harus dieksekusi dan mencapai exit tertentu, state setelah loop tidak boleh menambahkan x hanya karena assignment dalam body.
+
+**6.** Missing return memeriksa kemungkinan body mencapai akhir normal tanpa nilai yang diwajibkan. Termination bertanya apakah eksekusi berakhir untuk input tertentu atau semua input. Loop tak berhingga tidak jatuh ke akhir, tetapi juga tidak berhenti. Checker konservatif ini tidak menyelesaikan termination umum.
+
+**7.** Lookup unknown gagal: catat undefined name dengan span. Beri node Error. Checker dapat tetap memeriksa literal true dan menemukan mismatch independen sesuai policy, tetapi tidak melaporkan diagnostic berulang di parent hanya karena menerima Error child. Hasil semantic gagal.
+
+**8.** Bila error fatal ada, codegen executable tidak dipanggil sebagai hasil sukses; return status gagal dan diagnostic. IDE boleh menerima AST parsial dengan Error node untuk fitur editor, ditandai tidak valid sebagai artifact program. Pemakai tidak boleh mencampur hasil parsial dan typed AST final.
+
+**9.** Nama: Name(missing) pada env tanpa binding, assert code undefined dan span tepat. Tipe: Add(Bool,Int), assert wrong operand dan output gagal. Flow: if b then x=1 else kosong; read x, assert unassigned x. Tambahkan kasus cabang return agar checker tidak salah menolak jalur normal yang sah.
+
+**10.** Self_read memeriksa RHS x sebelum x masuk state definite, jadi harus menghasilkan diagnostic unassigned. One_returns menggabungkan satu cabang tanpa flow normal dan cabang assignment x; pembacaan harus sah. Kasus pertama menguji urutan transfer state; kedua menguji merge dan state None berbeda dari empty set.
+
+#### Kredit dan batas cakupan sumber
+
+K39: Saman Amarasinghe, MIT 6.035 Spring 2010, [Lecture 6 Semantic analysis](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/275980aad79ddb35c3872f07019d3278_MIT6_035S10_lec06.pdf), slide 14–19 (static checks), 35–43 (equivalence, coercion, cast, overload), 45–59 (descriptor, load/store, return dan conditional checking). Catatan: contoh widening integer ke float tidak menjamin ketepatan setiap nilai pada format finite precision; naskah menjelaskan batas tersebut.
+
+K41: Cornell CS4120 Spring 2022, [Type Systems](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/typesystems/) (statement rules, top-level context, return/non-fall-through) dan [Semantic Analysis and Symbol Tables](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/semantic/). Algoritme definite assignment terstruktur, recovery policy, ranking overload mini dan test merupakan pengembangan original. Tidak mengklaim algoritme ini menangani seluruh aturan C/C++, inferensi kompleks, exception, ataupun CFG dataflow umum.
+
+### Bab 5.1 A — IR dan penurunan aliran kontrol
+
+Frontend telah menghasilkan typed AST. Sekarang compiler perlu representasi yang lebih mudah dianalisis dan diterjemahkan. Kita mulai dari bahasa intermediate sederhana, kemudian memberi contoh LLVM IR yang ditautkan ke revisi tertentu.
+
+Lowering bukan optimisasi bebas: ia harus mempertahankan makna program menurut kontrak bahasa, termasuk urutan efek dan bentuk error yang teramati.
+
+#### CTE05.01 — Intermediate representation, tree IR dan three-address code
+
+IR (*intermediate representation*) ialah representasi program di antara sumber dan keluaran target. Intermediate berarti perantara. Compiler dapat memakai lebih dari satu tingkat:
+- HIR dekat dengan struktur bahasa, misalnya blok, loop, record dan tipe sumber.
+- MIR menyederhanakan operasi untuk analisis, misalnya graph aliran kontrol.
+- LIR mendekati operasi target, register dan akses memori.
+
+Nama HIR/MIR/LIR bukan standar universal. Masing-masing compiler memilih abstraksi, invariants dan tahap yang berbeda.
+
+Tree IR menyatakan operasi sebagai pohon. Ekspresi m*(n+2) dapat berupa Mul(Temp(m),Add(Temp(n),Const(2))). Hubungan antara hasil anak dan input parent implisit di sisi pohon.
+
+Three-address code (TAC) memecah ekspresi menjadi instruksi yang biasanya mempunyai maksimal dua sumber dan satu tujuan. Contoh:
+
+```text
+t0 = add n, 2
+t1 = mul m, t0
+```
+
+Temp disebut temporary, nilai sementara internal compiler. TAC mempermudah melihat definisi dan penggunaan. Satu TAC instruksi tidak harus menjadi satu mesin instruksi target. Tree IR dapat lebih mudah dibangun rekursif; TAC bisa mempermudah analisis dan transformasi, tetapi harus membuat nilai antara eksplisit.
+
+Representasi stack-machine alternatif menggunakan push operand, operasi terhadap top of stack, lalu push hasil. Cocok untuk interpreter sederhana. Namun pemindahan operasi perlu menjaga stack state dan dependency.
+
+LLVM IR adalah typed SSA-based IR dengan representasi tekstual, bitcode dan in-memory yang berkorespondensi. SSA (*static single assignment*) berarti setiap nilai bernama hasil instruksi mempunyai satu definisi statis; satu instruksi dalam loop dapat dieksekusi berkali-kali secara dinamis. SSA detail dan konstruksi menjadi materi berikutnya. IR berikut hanya contoh arithmetic kecil:
+
+```llvm
+define i32 @calc(i32 %m, i32 %n) {
+entry:
+  %t0 = add i32 %n, 2
+  %t1 = mul i32 %m, %t0
+  ret i32 %t1
+}
+```
+
+Global/function identifier diawali @, local value identifier diawali %. i32 ialah integer bit-vector 32 bit, bukan secara intrinsik tipe signed C; interpretasi signed/unsigned bergantung operasi dan flags. Add dan mul i32 biasa menghitung hasil modulo $2^{32}$. Jika bahasa sumber membutuhkan integer tak terbatas atau checked overflow, lowering semacam ini tanpa check belum cukup. Prototype dan contoh harus cocok semantik sumber.
+
+**Epistemologi.** IR menyimpan informasi yang dibutuhkan tahap berikutnya. Makin rendah abstraksi bukan berarti makin benar. Setiap pass harus memiliki kontrak representasi yang sah.
+
+#### CTE05.02 — Basic block, leader dan terminator
+
+Basic block adalah urutan instruksi dengan satu titik masuk di awal, tanpa transfer kontrol di tengah, yang diakhiri transfer atau aturan successor. Dalam CFG kanonik suatu block biasanya maksimal terhadap urutan linier yang memenuhi sifat ini. Pemecahan block lebih kecil masih bisa valid IR, walau bukan partisi maksimal.
+
+Untuk TAC linear dengan label dan jump eksplisit/implisit, algoritme leader:
+1. Instruksi pertama adalah leader.
+2. Instruksi target jump adalah leader.
+3. Instruksi setelah jump atau return juga leader jika ada, meskipun mungkin unreachable.
+4. Setiap leader memulai block hingga sebelum leader berikutnya.
+
+Contoh:
+
+```text
+1: t = cmp_lt x, 0
+2: if t goto Lneg
+3: a = 4
+4: goto Ljoin
+5: Lneg: a = 7
+6: Ljoin: ret a
+```
+
+Leader 1 (awal), 3 (setelah conditional), 5 (target dan setelah goto), 6 (target). Block B1=[1,2], B2=[3,4], B3=[5], B4=[6]. Instruksi 5 jatuh lanjut ke block berikut menurut model TAC linear ini.
+
+Terminator adalah instruksi yang menentukan bagaimana block selesai. Contoh branch, return dan switch. LLVM mensyaratkan setiap basic block berakhir dengan terminator eksplisit; tidak ada fall-through tekstual hanya karena label berikutnya ditulis setelah block. Maka contoh TAC B3 harus diberi jump eksplisit jika diterjemahkan ke LLVM.
+
+LLVM entry block adalah block pertama yang dieksekusi pada masuk fungsi, dan tidak boleh memiliki predecessor; tidak boleh ada branch ke entry, juga tidak dapat mempunyai phi node. Loop menggunakan block header terpisah.
+
+Aturan fundamental perlu divalidasi: label unik dalam domain, target successor ada, terminator terakhir, tidak ada instruksi setelah terminator dalam block. Untuk LLVM, tipe branch condition i1, return type cocok signature, definisi SSA mendominasi penggunaan, phi sesuai predecessor dan aturan tambahan lainnya. Memeriksa sekadar label/terminator belum menjadi verifier LLVM lengkap.
+
+#### CTE05.03 — Control-flow graph dan reachability
+
+CFG (*control-flow graph*) adalah graf berarah dengan node basic block dan edge kemungkinan transfer kontrol. Untuk hasil contoh sebelumnya:
+- B1 -> B3 jika t benar; B1 -> B2 jika salah.
+- B2 -> B4.
+- B3 -> B4.
+- B4 return, tidak memiliki successor intraprocedural normal.
+
+Predecessor adalah node dengan sisi masuk menuju block. Successor adalah target sisi keluar. Join point adalah block dengan beberapa aliran masuk; misalnya B4 memiliki dua predecessor.
+
+Reachability dari entry berarti ada lintasan dalam CFG menuju block. Untuk representasi yang memuat seluruh kemungkinan edge yang sesuai semantik, block yang tidak reachable dari entry tidak dapat dieksekusi oleh jalur normal fungsi pada model tersebut. Namun reachable secara graf belum membuktikan lintasan feasible pada nilai runtime. Sebuah cabang yang selalu false masih memiliki edge di CFG sebelum analisis konstanta.
+
+Traversal stack/queue mengunjungi block yang dapat dicapai. Konstruksi predecessor dari successor berguna bagi analisis dataflow. Dalam graf berhingga, jika setiap node diproses sekali dan setiap edge dicek sekali, biaya O(V+E) untuk adjacency list, dengan asumsi akses struktur data yang sesuai.
+
+Selain edge normal, IR dapat memiliki exceptional edge, indirect branch, atau bentuk transfer lain. Jangan membuang block hanya karena algoritme tidak mengenali jenis terminator. Implementasi mini harus menolak jenis yang belum didukung atau membangun edge konservatif. LLVM invoke memiliki aliran normal dan unwind, berbeda dari call biasa yang bukan terminator.
+
+Untuk call intraprocedural sederhana, graph satu fungsi tidak selalu memuat edge ke tubuh callee; kembali melanjutkan instruksi setelah call biasa bila call kembali. Analisis interprocedural memerlukan model call graph, exception, recursion dan side effects.
+
+#### CTE05.04 — Lowering expression, branch, loop dan short-circuit
+
+Lowering berarti menurunkan abstraksi. Prosedur recursive lowering ekspresi membangun operasi operand dahulu sesuai urutan evaluasi bahasa sumber, kemudian operasi node induk. Bila ekspresi memiliki efek, urutan evaluasi tidak boleh diubah arbitrer.
+
+Untuk bahasa mini, tetapkan evaluasi kiri-ke-kanan dan operator && serta || short-circuit. Untuk if, lower condition menjadi branch ke block then atau else. Kedua branch yang selesai normal menuju join; branch return tidak perlu diberi jump tambahan.
+
+Konsep lower_cond(e,T,F) menghasilkan aliran kontrol yang ketika e benar menuju T, jika salah menuju F. Aturan:
+- Atom boolean: evaluasi atom sekali, conditional branch ke T atau F.
+- And(a,b): buat block R untuk b; lower b dengan target T,F; lower a dengan target R,F.
+- Or(a,b): lower b ke T,F; lower a ke T,R.
+- Not(a): lower a dengan target F,T.
+
+Contoh source A && (B || C). A false langsung F; A true mengevaluasi B. B true langsung T; B false mengevaluasi C. Ini mempertahankan short-circuit dan urutan efek.
+
+Jika mengganti semua dengan satu bitwise and setelah menghitung kedua operand, B atau C dapat dievaluasi lebih awal meski tidak seharusnya. Ini berbahaya bila operand menghasilkan efek, exception, akses di luar batas, atau nontermination. LLVM select memilih nilai yang sudah tersedia tanpa IR-level branch; ia tidak membatalkan instruksi pembuat operand yang sudah dieksekusi. Gunakan select hanya jika semantic preservation telah dibuktikan untuk operasi terkait.
+
+Lowering while:
+- entry/preheader menuju header.
+- header mengevaluasi kondisi. Jika true ke body, jika false ke exit.
+- body yang selesai normal melompat kembali ke header.
+- break menuju exit, continue menuju header dalam while ini.
+- return mengakhiri fungsi langsung.
+
+Kondisi dijalankan sebelum tiap iterasi; loop dapat tidak menjalankan body sekalipun. Untuk do-while, body didahulukan, sehingga minimal satu eksekusi normal jika masuk loop. Jangan menyalin skeleton while begitu saja.
+
+Contoh LLVM function original yang menerima bool dan menghasilkan nilai branch:
+
+```llvm
+define i32 @choose(i1 %flag) {
+entry:
+  br i1 %flag, label %yes, label %no
+yes:
+  ret i32 9
+no:
+  ret i32 4
+}
+```
+
+Tidak diperlukan phi karena kedua block langsung return. Jika hasil digunakan di join, phi dapat memilih berdasarkan predecessor yang sebenarnya; lihat bab SSA. Jika lowering branch bersarang membuat block tambahan, predecessor phi harus memakai block akhir yang benar-benar menuju join, bukan sekadar nama awal then.
+
+#### CTE05.05 — Calling convention boundary dan explicit effects
+
+Calling convention ialah kesepakatan bagaimana caller dan callee bertukar argumen, hasil, kontrol serta state yang perlu dipertahankan. ABI (*application binary interface*) dapat menetapkan register argumen, stack alignment, register caller-saved/callee-saved, layout tipe dan mekanisme return.
+
+Di IR, function signature menyatakan tipe argumen dan return. Backend memetakan ke mesin target sesuai calling convention dan atribut relevan. Jangan menetapkan register fisik berdasarkan dugaan saat masih di frontend. Target berbeda dapat mempunyai aturan berbeda.
+
+Contoh LLVM original:
+
+```llvm
+define i32 @twice(i32 %x) {
+entry:
+  %y = add i32 %x, %x
+  ret i32 %y
+}
+define i32 @caller() {
+entry:
+  %r = call i32 @twice(i32 5)
+  ret i32 %r
+}
+```
+
+Default calling convention ccc mengikuti target C convention pada LLVM. Jangan mencampur caller dan callee conventions yang tidak cocok: LangRef pada revisi yang dirujuk menyatakan mismatch dynamic caller/callee undefined behavior. Signature sama belum menjamin semua atribut, calling convention, ABI eksternal cocok.
+
+Activation record adalah state penyimpanan satu call runtime, dapat berisi parameter yang disimpan, lokal, return metadata dan saved registers. Tidak berarti stack frame fisik selalu persis berisi semua variabel lokal; optimisasi dapat menjaga nilai di register, eliminate frame, inline fungsi atau menggunakan struktur lain sesuai ABI.
+
+Explicit effects berarti IR memperlihatkan operasi memori, call, branch dan efek lain agar compiler dapat menganalisisnya. Jangan berasumsi call murni hanya karena mengembalikan nilai. Ia mungkin menulis global, membaca memori, melakukan I/O, trap, atau tidak kembali. Atribut seperti memory effects dan kondisi no-return memberikan semantik khusus apabila terbukti; atribut yang tidak benar bisa membuat optimisasi menghapus atau mengatur ulang operasi yang semestinya dipertahankan.
+
+Contoh f()+g() pada bahasa evaluasi kiri-ke-kanan: lower call f dahulu, lalu g, lalu add hasil. Mengganti urutan call tanpa bukti purity/independence dapat mengubah efek. Jika semantics sumber membolehkan beberapa urutan, lowering boleh memilih yang sah sesuai kontrak, tetapi tidak membuat perilaku sembarang.
+
+##### Contoh uji Python mandiri
+
+Compiler mini berikut menerjemahkan tree boolean berisi atom, and, or, not menjadi CFG dengan terminator branch atom atau return. Interpreter mencatat urutan evaluasi atom. Test membandingkan hasil dan trace dengan evaluator sumber untuk semua delapan assignment tiga atom.
+
+<!-- python-test: cte05-short-circuit-cfg -->
+```python
+from itertools import product
+
+def source(expr, values, trace):
+    kind = expr[0]
+    if kind == "atom":
+        name = expr[1]
+        trace.append(name)
+        return values[name]
+    if kind == "and":
+        return source(expr[1], values, trace) and source(expr[2], values, trace)
+    if kind == "or":
+        return source(expr[1], values, trace) or source(expr[2], values, trace)
+    if kind == "not":
+        return not source(expr[1], values, trace)
+    raise ValueError(kind)
+
+def lower(expr):
+    blocks = {"T": ("ret", True), "F": ("ret", False)}
+    counter = 0
+    def emit(node, yes, no):
+        nonlocal counter
+        kind = node[0]
+        if kind == "atom":
+            label = f"B{counter}"
+            counter += 1
+            blocks[label] = ("br", node[1], yes, no)
+            return label
+        if kind == "and":
+            rhs = emit(node[2], yes, no)
+            return emit(node[1], rhs, no)
+        if kind == "or":
+            rhs = emit(node[2], yes, no)
+            return emit(node[1], yes, rhs)
+        if kind == "not":
+            return emit(node[1], no, yes)
+        raise ValueError(kind)
+    entry = emit(expr, "T", "F")
+    return entry, blocks
+
+def run(entry, blocks, values):
+    trace = []
+    block = entry
+    while True:
+        inst = blocks[block]
+        if inst[0] == "ret":
+            return inst[1], trace
+        _, name, yes, no = inst
+        trace.append(name)
+        block = yes if values[name] else no
+
+tree = ("and", ("atom", "a"),
+        ("or", ("atom", "b"), ("not", ("atom", "c"))))
+entry, blocks = lower(tree)
+for bits in product((False, True), repeat=3):
+    values = dict(zip(("a", "b", "c"), bits))
+    trace = []
+    answer = source(tree, values, trace)
+    assert run(entry, blocks, values) == (answer, trace)
+assert run(entry, blocks, {"a": False, "b": True, "c": True}) == (False, ["a"])
+```
+
+Meskipun compiler membangun RHS lebih dahulu untuk mendapatkan label, ini adalah urutan konstruksi IR pada compile time. Urutan runtime ditentukan oleh edge dari entry. Test trace menangkap bug yang tidak terdeteksi bila hanya membandingkan nilai Boolean akhir. Model sengaja tidak mempunyai exception, loop atau call ABI; ia menguji semantics short-circuit pada subset yang jelas.
+
+#### Latihan bertahap
+
+1. Apa kepanjangan IR?
+2. Apa perbedaan HIR dan LIR secara umum?
+3. Apakah nama tingkat IR sama pada semua compiler?
+4. Apa bentuk tree IR dari (a+b)*c?
+5. Beri TAC untuk (a+b)*c.
+6. Apakah satu TAC selalu satu instruksi mesin?
+7. Apa beda stack IR dengan TAC?
+8. Apa arti SSA satu definisi statis?
+9. Apakah instruksi SSA dalam loop boleh dieksekusi berkali-kali?
+10. Apakah i32 LLVM selalu signed int C?
+11. Apa arti prefix @ dan %?
+12. Apakah add i32 biasa menangkap overflow aritmetika sebagai error?
+13. Apa basic block?
+14. Apa leader pertama dalam daftar instruksi?
+15. Mengapa target jump menjadi leader?
+16. Mengapa instruksi setelah jump dapat menjadi leader walau unreachable?
+17. Apa terminator?
+18. Apakah LLVM block boleh berakhir tanpa terminator eksplisit?
+19. Bolehkah branch menuju entry block LLVM?
+20. Apa arti predecessor?
+21. Apa arti successor?
+22. Apa join point?
+23. Apakah reachable secara graf berarti pasti dieksekusi?
+24. Jika CFG benar dan node unreachable dari entry, apakah normal execution mencapainya?
+25. Apa biaya graph traversal adjacency list pada V node dan E edge?
+26. Mengapa invoke berbeda dari call biasa dalam CFG LLVM?
+27. Apa arti lowering?
+28. Lowering left-to-right harus mempertahankan apa?
+29. Pada A&&B, kapan B dievaluasi?
+30. Pada A||B, kapan B dievaluasi?
+31. Lower_cond Not(a,T,F) menukar apa?
+32. Apakah select LLVM mencegah instruksi pembuat operand yang sudah dieksekusi?
+33. Pada while umum, apakah body pasti eksekusi minimal sekali?
+34. Apa beda do-while?
+35. Continue pada while mini menuju mana?
+36. Apa calling convention?
+37. Apa ABI?
+38. Apakah signature yang sama menjamin calling convention sama?
+39. Apakah semua call murni tanpa efek?
+40. Mengapa test short-circuit memeriksa trace selain nilai akhir?
+
+#### Pembahasan latihan
+
+**1.** Intermediate representation.
+
+**2.** HIR mempertahankan konsep tinggi bahasa; LIR mendekati operasi target.
+
+**3.** Tidak.
+
+**4.** Mul(Add(Temp(a),Temp(b)),Temp(c)).
+
+**5.** t0=add a,b; t1=mul t0,c.
+
+**6.** Tidak; target dan instruction selection menentukan instruksi aktual.
+
+**7.** Stack IR memakai stack operand implisit; TAC menamai nilai antara dan operand.
+
+**8.** Setiap nilai SSA bernama hasil instruksi memiliki satu definisi statis.
+
+**9.** Ya, instances runtime dari instruksi yang sama.
+
+**10.** Tidak, i32 bit-vector; interpretasi signedness bergantung operasi dan konteks.
+
+**11.** @ global/function, % local identifier.
+
+**12.** Tidak, hasil modulo lebar bit (flags dapat menambah semantik berbeda).
+
+**13.** Urutan instruksi linear dengan entry di awal dan transfer kontrol hanya di akhir.
+
+**14.** Instruksi pertama.
+
+**15.** Transfer kontrol dapat masuk di sana, sehingga harus menjadi awal block.
+
+**16.** Memisahkan instruksi pascatransfer dari block yang sudah terminated, terlepas dari apakah reachable.
+
+**17.** Instruksi akhir block yang menentukan transfer/penyelesaian kontrol.
+
+**18.** Tidak.
+
+**19.** Tidak; entry tidak punya predecessor.
+
+**20.** Node yang memiliki edge menuju node itu.
+
+**21.** Target edge keluar.
+
+**22.** Titik beberapa aliran masuk bertemu.
+
+**23.** Tidak, edge bisa tidak feasible pada nilai tertentu.
+
+**24.** Tidak dalam model CFG yang lengkap.
+
+**25.** O(V+E) pada asumsi struktur data yang disebut.
+
+**26.** Invoke terminator dengan normal dan unwind destinations; call biasa lanjut setelah instruksi jika kembali.
+
+**27.** Menurunkan representasi ke abstraksi lebih rendah dengan semantik dijaga.
+
+**28.** Urutan evaluasi dan efek yang diwajibkan bahasa sumber.
+
+**29.** Hanya jika A benar.
+
+**30.** Hanya jika A salah.
+
+**31.** Target true dan false.
+
+**32.** Tidak, select memilih nilai yang tersedia.
+
+**33.** Tidak, kondisi awal false dapat langsung exit.
+
+**34.** Body didahulukan sebelum pemeriksaan kondisi lanjut.
+
+**35.** Header pengecekan kondisi.
+
+**36.** Kesepakatan pertukaran argumen, hasil, kontrol dan penyimpanan antar caller/callee.
+
+**37.** Application binary interface, kontrak antar komponen biner termasuk layout dan convention.
+
+**38.** Tidak.
+
+**39.** Tidak; call mungkin membaca/menulis memori, I/O, trap atau nontermination.
+
+**40.** Nilai akhir bisa sama meski ranah efek berbeda, misalnya B dievaluasi ketika harus dilewati.
+
+#### Evaluasi mandiri
+
+Empat poin per soal, target 32 dari 40.
+
+1. Buat tree IR dan TAC untuk (x-2)*(y+3). Jelaskan mengapa temporary harus fresh.
+2. Daftar linear: 1 t=cmp; 2 if t goto L5; 3 x=8; 4 goto L6; 5 L5:x=9; 6 L6:ret x;. Tentukan leader dan block.
+3. Dari soal 2, tentukan successor/predecessor dan join.
+4. Jelaskan mengapa penambahan instruksi tidak reachable setelah ret masih memerlukan block/terminator sah di LLVM jika tetap ada di fungsi.
+5. Lower A||(B&&C) menjadi keputusan edge. Tunjukkan urutan evaluasi untuk A true dan untuk A false,B false.
+6. Jelaskan mengapa lowering A&&call() ke eval A, eval call, bitwise and tidak sah jika call berefek.
+7. Buat skeleton CFG while dengan break dan continue untuk mini. Tunjukkan jalur nol iterasi.
+8. Jelaskan kapan dua branches tidak memerlukan phi di join, menggunakan choose contoh.
+9. Jelaskan perbedaan signature IR, calling convention dan register fisik; mengapa mismatch tidak dapat diselesaikan dengan cast?
+10. Jelaskan correctness test Python dan batas test tersebut sebagai bukti lowering compiler lengkap.
+
+#### Pembahasan evaluasi
+
+**1.** Tree Mul(Sub(Temp(x),Const(2)),Add(Temp(y),Const(3))). TAC t0=sub x,2; t1=add y,3; t2=mul t0,t1. Temporary fresh mencegah collision dengan definisi lain atau penimpaan nilai yang masih diperlukan.
+
+**2.** Leader 1,3,5,6. B1=[1,2], B2=[3,4], B3=[5], B4=[6]. Instruksi 5 memiliki fall-through pada model TAC linear; LLVM akan membutuhkan branch eksplisit.
+
+**3.** Successor B1={B3,B2}, B2={B4}, B3={B4}, B4 kosong. Predecessor B1 kosong, B2={B1}, B3={B1}, B4={B2,B3}. B4 join dari dua cabang.
+
+**4.** Reachability bukan pengganti well-formedness. Jika block tak terjangkau tetap berada dalam function IR, ia harus memenuhi aturan struktur, terminator, tipe dan definisi yang berlaku. Hapus lewat transformasi yang menjaga references atau representasikan sah; jangan tinggalkan instruksi setelah terminator.
+
+**5.** Lower A dengan true target T, false target block B. Lower B dengan true target C, false target F. Lower C dengan target T,F. Jika A true, trace hanya A. Jika A false dan B false, trace A,B dan hasil false; C dilewati.
+
+**6.** Short-circuit sumber tidak mengevaluasi call ketika A false. Eager lowering selalu menjalankannya, berpotensi I/O, mutasi, trap atau nontermination. Nilai Boolean akhir saja tidak menjaga observable behavior.
+
+**7.** Entry menuju header; header true ke body dan false ke exit. Body normal dan continue ke header. Break ke exit. Return (jika ada) mengakhiri fungsi. Jika kondisi pertama false, jalur entry->header->exit, tidak ada body.
+
+**8.** Pada choose, yes dan no masing-masing ret, tidak ada join normal yang memerlukan hasil gabungan. Phi dibutuhkan untuk nilai SSA dari predecessor yang berbeda ketika mereka mengalir ke block gabungan yang menggunakan nilai pilihan. Phi bukan aturan wajib pada setiap if.
+
+**9.** Signature memberi tipe parameter/hasil. Calling convention memberi aturan bagaimana call/runtime bertukar state; backend mengalokasikan register/stack sesuai target ABI. Cast hanya mengubah tipe ekspresi, tidak memperbaiki convention/definisi fungsi aktual. Mismatch dynamic caller-callee dapat merupakan UB.
+
+**10.** Untuk semua assignment Boolean tiga atom, evaluator source dan interpreter CFG mengembalikan nilai serta trace atom yang sama pada tree uji. Trace memastikan efek atom terlihat dalam urutan benar. Namun model tidak menguji semua tree, arithmetic, loop, exception, lowering LLVM, call ABI atau semantics runtime lain. Bukti subset perlu induksi aturan lower_cond dan tambahan regression tests.
+
+#### Kredit dan batas cakupan sumber
+
+K39: MIT 6.035 Spring 2010, [Lecture 5 Intermediate formats](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/9cf8420476f3f673410b3b11e2bf029b_MIT6_035S10_lec05.pdf), PDF pp.2–3 dan 64–92; [Lecture 6](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/275980aad79ddb35c3872f07019d3278_MIT6_035S10_lec06.pdf) slide 5–9; [Lecture 7](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/7abb873e5a7174b94cb6370864d0b698_MIT6_035S10_lec07.pdf) PDF pp.21–29,48–60 (calls/layout dan lowering discipline); [Lecture 8](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/d721fd455e62d93610141e7c3f22186a_MIT6_035S10_lec08.pdf), slide 34–39,58–67 (CFG dan short-circuit).
+
+K40: LLVM 21.1.8, commit 2078da43e25a4623cab2d0d60decddf709aaea28, [LangRef.rst #L315-L375](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst#L315-L375) calling conventions, [#L865-L938](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst#L865-L938) functions/basic blocks, [#L9252-L9370](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst#L9252-L9370) terminators, [#L12942-L12999](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst#L12942-L12999) select, tutorial [LangImpl03.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/tutorial/MyFirstLanguageFrontend/LangImpl03.rst) dan [LangImpl05.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/tutorial/MyFirstLanguageFrontend/LangImpl05.rst) bagian expression codegen dan if/then/else. Revisi pinned dipakai, bukan dokumen rolling latest.
+
+K41: Cornell CS4120 Spring 2022, [Intermediate Representations](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/ir/), IR desiderata, tree IR dan syntax-directed translation. Contoh IR, tree boolean, interpreter dan latihan orisinal; tidak menyalin implementasi source. Contoh LLVM tekstual ilustratif belum dinyatakan hasil runtime. Test Python akan diperiksa melalui CI.
+
+### Bab 5.1 B — Memori, verifikasi dan analisis graf kendali
+
+**Tujuan.** Kita akan memeriksa sebuah program dari dua sisi. Pertama, apakah instruksinya mematuhi kontrak representasi? Kedua, apakah perubahan yang diusulkan tetap mempertahankan perilakunya?
+
+Graf kendali yang kecil sekalipun dapat memiliki jalur yang tidak pernah dijalankan, jalur yang bertemu kembali, dan putaran dengan beberapa pintu masuk. Nama blok saja tidak cukup untuk mengetahui hal-hal tersebut.
+
+Bagian ini merupakan fondasi bagi SSA dan optimasi berikutnya. Kita belajar analisis yang dapat diperiksa, bukan langsung memakai paket optimasi tanpa mengetahui prasyaratnya.
+
+#### CTE05.06 — Memory load/store, address dan alias
+
+##### Alamat bukan isi
+
+Kata *load* berarti memuat dan *store* berarti menyimpan. Alamat adalah informasi mengenai lokasi suatu objek. Nilai adalah data yang disimpan atau dihitung.
+
+Pada IR sederhana, kita dapat menulis urutan berikut:
+
+```text
+p = address(slotA)
+store p, 12
+x = load p
+store p, 18
+y = load p
+```
+
+Sesudah urutan ini, `x` tetap 12 dan `y` adalah 18. Nilai yang sudah dimuat tidak otomatis mengikuti perubahan memori.
+
+Kita perlu mengetahui ukuran akses, rentang lokasi, masa hidup objek, dan aturan penyelarasan alamat. Pada LLVM IR, tipe yang dibaca tersedia pada instruksi `load`; argumen `ptr` tidak menetapkan tipe elemen tersendiri.
+
+Operasi `getelementptr` (GEP) menghitung alamat berdasarkan tipe sumber dan indeks. Ia bukan operasi pembacaan memori.
+
+Berikut fungsi lengkap untuk mengilustrasikan perbedaan. Kita menyimpan pada elemen kedua suatu array lokal, lalu membaca kembali.
+
+<!-- llvm-ir-test: cte05-gep-load-store -->
+```llvm
+define i32 @main() {
+entry:
+  %a = alloca [2 x i32]
+  %p = getelementptr [2 x i32], ptr %a, i64 0, i64 1
+  store i32 37, ptr %p
+  %v = load i32, ptr %p
+  %ok = icmp eq i32 %v, 37
+  %code = select i1 %ok, i32 0, i32 1
+  ret i32 %code
+}
+```
+
+Indeks pertama, 0, memilih objek array yang menjadi dasar. Indeks kedua, 1, memilih elemen berikutnya. Offset sebenarnya mengikuti tata letak target.
+
+Instruksi `alloca` menyediakan ruang objek selama pemanggilan fungsi dalam contoh ini. Membaca elemen lain sebelum menulisnya bukan bagian dari kontrak contoh.
+
+##### Alias dan rentang akses
+
+*Alias* berasal dari Latin *alias*, yang bermakna "dengan cara atau nama lain". Dalam analisis memori, dua ekspresi alamat dapat merujuk kepada lokasi yang bertumpang tindih, walaupun nama sementara mereka berbeda.
+
+Misalkan suatu model menggunakan rentang byte setengah terbuka. Akses pertama menempati $[8,12)$, akses kedua $[11,15)$.
+
+Irisannya adalah $[11,12)$; jadi kedua akses beririsan pada byte 11. Sebaliknya $[8,12)$ dan $[12,16)$ tidak beririsan.
+
+Perhatikan bahwa membuktikan alamat awal tidak sama belum cukup untuk menyatakan seluruh rentang akses tidak beririsan.
+
+Sekarang amati:
+
+```text
+a = load p
+store q, 99
+b = load p
+```
+
+Bila operasi penyimpanan melalui `q` dapat mengubah isi yang dibaca melalui `p`, mengganti `b` dengan `a` belum tentu benar.
+
+Analisis alias dapat memberikan informasi pasti tidak beririsan, pasti merujuk sama pada kondisi yang relevan, atau informasi konservatif bahwa irisan belum dapat disangkal. Ada juga kasus irisan parsial.
+
+Keputusan konservatif bukanlah bukti bahwa irisan benar-benar terjadi. Ia adalah pengakuan bahwa bukti pemisahan belum tersedia.
+
+Bahkan bukti pemisahan lokasi tidak sendirian mencukupi untuk semua optimasi. Akses volatil, atomik, pemanggilan fungsi, dan perubahan masa hidup objek mempunyai aturan tambahan.
+
+LLVM mensyaratkan penyelarasan yang dinyatakan cocok dengan alamat yang digunakan. Menjanjikan penyelarasan yang terlalu besar dapat menyebabkan perilaku tak terdefinisi. Nilai penyelarasan bukan perintah bagi alamat agar memperbaiki dirinya.
+
+##### Apa yang harus diperiksa?
+
+Untuk menggantikan pembacaan kedua dengan nilai lama, mulailah dari pertanyaan berikut.
+
+1. Apakah kedua pembacaan berada pada jalur yang sesuai dan mengacu kepada lokasi serta tipe pembacaan yang sepadan?
+2. Adakah penyimpanan atau pemanggilan di antaranya yang dapat mengubah lokasi tersebut?
+3. Apakah akses valid dan objek masih hidup?
+4. Apakah aturan efek, volatil, dan atomik mengizinkan penggantian ini?
+
+Pertanyaan pertama berkaitan dengan graf kendali. Pertanyaan berikutnya berkaitan dengan memori dan kontrak efek. Keduanya diperlukan.
+
+#### CTE05.07 — IR verification, undefined/poison boundary
+
+##### Tiga lapisan pemeriksaan
+
+*Verify* berarti memastikan kebenaran terhadap suatu syarat. Pemeriksa IR tidak harus menyelesaikan semua pertanyaan tentang setiap eksekusi program.
+
+- Parser memeriksa apakah representasi tekstual dapat dibaca.
+- Verifier memeriksa aturan struktur IR, termasuk tipe dan hubungan definisi dengan penggunaan.
+- Analisis semantik memeriksa fakta tentang perilaku, misalnya apakah suatu alamat valid ketika dipakai.
+
+Misalkan suatu blok menuliskan nilai hanya pada cabang kiri, tetapi blok gabungan memakai nilai itu tanpa mekanisme pemilihan dari kedua cabang. Ini dapat melanggar aturan dominasi definisi dalam SSA.
+
+Namun program bertipe benar yang membaca pointer tidak valid dapat tetap melewati banyak pemeriksaan struktur. Keberhasilan verifier tidak membuktikan semua penggunaan pointer aman.
+
+##### Undef, poison dan freeze
+
+Dalam LLVM, *undefined behavior* (UB) adalah keadaan di luar kontrak semantik yang dijanjikan. Jangan menafsirkannya sebagai sekadar hasil acak yang aman diamati.
+
+`undef` menunjukkan ketidakpastian pola bit pada penggunaan nilai. Penggunaan berbeda tidak dijamin mengamati pilihan yang sama. Penggunaannya tidak dianjurkan bila representasi yang lebih tepat tersedia.
+
+`poison` adalah nilai yang dapat muncul sebagai akibat pelanggaran kontrak suatu operasi. Banyak operasi meneruskan poison. Jika poison digunakan dalam posisi tertentu, seperti kondisi branch atau alamat pembacaan memori, eksekusi mengalami UB segera.
+
+Perhatikan contoh ilustratif, tidak dimaksudkan dijalankan sebagai pengujian:
+
+```llvm
+%a = add i8 127, 1
+%b = add nsw i8 127, 1
+```
+
+Instruksi pertama menghasilkan pola bit untuk 128 modulo 256. Bila ditafsirkan sebagai bilangan bertanda 8-bit, pola itu menunjukkan -128.
+
+Pada instruksi kedua, `nsw` berarti *no signed wrap*. Rentang bilangan bertanda 8-bit adalah -128 hingga 127. Penjumlahan 127 dan 1 melanggar kontrak `nsw`, sehingga hasilnya poison.
+
+Penanda `nuw` berlaku untuk batas tak bertanda. Jangan menambah salah satu penanda jika prasyaratnya belum terbukti.
+
+`freeze` menghentikan ketidakpastian tertentu: untuk operand undef atau poison, ia memilih sebuah nilai tetap dalam satu eksekusi instruksi itu. Penggunaan hasil dinamis tersebut melihat pilihan yang sama. Pemanggilan instruksi freeze pada iterasi lain tidak harus memilih nilai yang sama.
+
+Jika operand telah terdefinisi, freeze tidak mengubah nilainya.
+
+Membekukan pointer poison tidak melegalkan dereferensi. Membekukan hasil penjumlahan poison juga tidak memulihkan hasil matematika yang diinginkan. Ini bukan teknik penanganan kesalahan aplikasi.
+
+Instruksi `select` merupakan salah satu pengecualian propagasi poison: operand nilai yang tidak dipilih tidak dengan sendirinya meracuni hasil. Jangan menggeneralisasikan pengecualian ini kepada semua instruksi.
+
+##### Kontrak yang benar
+
+Kita memisahkan fakta yang diberikan pemrogram, fakta yang telah dibuktikan analisis, dan fakta yang belum diketahui.
+
+Sebuah transformasi memperoleh kebebasan hanya dari kontrak yang benar-benar berlaku. Ia tidak boleh mengarang prasyarat agar optimasi tampak sah.
+
+#### CTE05.08 — Dominator, immediate dominator dan dominance frontier
+
+##### Semua jalur, bukan satu jalur
+
+*Dominate* berakar pada Latin *dominari*, menguasai. Dalam CFG, simpul $d$ mendominasi simpul $v$ apabila setiap jalur dari entry $s$ menuju $v$ melewati $d$.
+
+Kita batasi analisis pada himpunan simpul yang dapat dicapai dari $s$. Tanpa batas ini, pernyataan tentang semua jalur ke simpul yang tidak dapat dicapai menjadi benar secara kosong.
+
+Gunakan CFG berikut.
+
+```text
+       s
+      / \
+     a   b
+      \ /
+       j
+       |
+       h <---+
+      / \    |
+     x   t --+
+```
+
+Simpul `x` adalah exit. Panah dari `t` kembali ke `h`.
+
+Sebelum mencapai `j`, kita dapat melewati `a` atau `b`. Jadi keduanya tidak mendominasi `j`. Simpul `j` mendominasi `h`, `t`, dan `x` karena semua jalur tersebut melewatinya.
+
+##### Persamaan himpunan
+
+Tulis $D(v)$ untuk dominator simpul $v$ dan $P(v)$ untuk predecessor yang dapat dicapai.
+
+```math
+D(s)=\{s\}.
+```
+
+```math
+D(v)=\{v\}\cup\bigcap_{p\in P(v)}D(p),\qquad v\ne s.
+```
+
+Mengapa menggunakan irisan? Setiap jalur menuju $v$ harus masuk melalui salah satu predecessor. Syarat "setiap jalur" menuntut fakta yang berlaku pada semua kemungkinan predecessor tersebut.
+
+Buat tabel awal yang memasukkan seluruh simpul pada setiap himpunan selain entry. Ulangi persamaan, sambil mempertahankan $D(s)$, sampai tidak terjadi perubahan.
+
+Setiap pembaruan hanya dapat membuang kandidat dominator. Karena graf dan himpunannya berhingga, iterasi pasti berhenti.
+
+Bukti ketepatan dapat diperiksa dengan jalur yang menghindari suatu kandidat $d$. Jika ada jalur dari $s$ ke $v$ tanpa $d$, penolakan $d$ menyebar dari entry sepanjang jalur tersebut melalui irisan. Sebaliknya, dominator asli tidak pernah dibuang: selain simpul itu sendiri, dominator asli mendominasi setiap predecessor yang dapat dicapai. Invariant ini berlaku sejak inisialisasi.
+
+Hasil contoh:
+
+| Simpul | Himpunan dominator |
+|---|---|
+| s | s |
+| a | s, a |
+| b | s, b |
+| j | s, j |
+| h | s, j, h |
+| t | s, j, h, t |
+| x | s, j, h, x |
+
+##### Pohon dominator
+
+Dominasi merupakan urutan parsial pada simpul reachable. Refleksif karena setiap jalur ke $v$ berakhir di $v$. Transitif karena mendominasi dominator berarti turut dilewati. Antisimetris: bila dua simpul berbeda saling mendominasi, ambil jalur sederhana dari entry menuju salah satunya. Simpul lain harus muncul lebih dahulu. Prefiks jalan menuju simpul yang muncul lebih dahulu menghindari simpul yang belakangan, sehingga salah satu klaim dominasi gugur.
+
+Lebih kuat lagi, semua dominator suatu simpul membentuk rantai. Ambil jalur sederhana dari entry ke $v$. Misalkan dominator $a$ muncul sebelum dominator $b$. Bila ada jalur menuju $b$ yang menghindari $a$, sambungkan dengan ekor jalur sederhana dari $b$ ke $v$. Akan diperoleh jalur menuju $v$ yang menghindari $a$, sebuah kontradiksi.
+
+Karena itu terdapat tepat satu dominator ketat terdekat bagi setiap simpul selain entry. Inilah *immediate dominator* atau `idom`. Hubungan induknya membentuk pohon berakar pada entry.
+
+Pada contoh, induk `j` adalah `s`, bukan `a` atau `b`. Induk `h` adalah `j` dan induk `t` adalah `h`.
+
+Pohon dominator bukan CFG. Sisi `s -> j` dalam pohon dominator tidak berarti program memiliki branch langsung dari `s` ke `j`.
+
+##### Frontier
+
+*Frontier* adalah batas. Dominance frontier mengidentifikasi tempat dominasi mencapai predecessor tetapi tidak lagi secara ketat menguasai blok berikutnya.
+
+```math
+DF(d)=\{v:\exists p\in P(v),\ d\in D(p),\ (d\notin D(v)\ \lor\ d=v)\}.
+```
+
+Syarat terakhir penting: suatu simpul dapat berada dalam frontier dirinya sendiri jika ada sisi kembali yang sesuai.
+
+Pada contoh, $DF(a)=DF(b)=\{j\}$ dan $DF(t)=DF(h)=\{h\}$. Simpul `h` merupakan lokasi pertemuan jalur masuk dari `j` dan jalur kembali dari `t`.
+
+Di SSA, frontier membantu menentukan lokasi penggabungan definisi. Kita nanti juga perlu memperhitungkan definisi yang baru disisipkan dan kegunaan nilai. Frontier sendirian bukan algoritma SSA lengkap.
+
+#### CTE05.09 — Natural loop, back edge dan reducibility
+
+##### Putaran dengan kepala tunggal
+
+Dalam konteks dominator, sisi $u\to h$ disebut *back edge* bila $h$ mendominasi $u$. Nama ini tidak ditentukan oleh letak simpul pada gambar atau oleh nomor blok.
+
+Natural loop dari back edge tersebut memiliki header $h$. Mulai dari $\{h,u\}$, telusuri seluruh predecessor reachable dari $u$, berhenti ketika mencapai $h$. Jangan mengembangkan predecessor dari $h$.
+
+Hasilnya adalah himpunan terkecil yang memuat kedua ujung sisi dan tertutup terhadap predecessor selain header.
+
+Pada contoh sebelumnya, sisi $t\to h$ menghasilkan natural loop $\{h,t\}$. Simpul `j` adalah bagian yang mendahului loop, bukan anggota loop.
+
+Mengapa header menjadi pintu masuk tunggal? Setiap simpul anggota selain header mempunyai jalur menuju $u$ yang tidak melewati header sebelum tiba di $u$. Jika ada jalan masuk dari luar himpunan tanpa header, langkah mundur akan memasukkan predecessor itu. Lebih jauh, jalan masuk yang menghindari header akan bertentangan dengan dominasi header terhadap $u$.
+
+Untuk self-loop $h\to h$, loop alaminya cukup $\{h\}$. Jika beberapa back edge menuju header sama, kita dapat menggabungkan loop yang terkait untuk membentuk wilayah loop dengan header itu.
+
+Natural loop tidak harus merupakan SCC maksimal. Loop dapat bersarang di dalam daerah siklik yang lebih besar.
+
+##### Reducibility
+
+CFG yang dapat direduksi (*reducible*) dapat, pada graf reachable dengan satu entry, diuji dengan menghapus seluruh back edge menurut dominasi dan memeriksa bahwa graf sisanya asiklik.
+
+Contoh kontra:
+
+```text
+s -> a -> b -> x
+s -> b -> a -> x
+```
+
+Ada siklus $a\to b\to a$. Entry dapat masuk langsung ke `a` maupun `b`. Karena itu tidak satu pun mendominasi yang lain, sehingga kedua sisi siklus tersebut bukan back edge menurut definisi dominasi.
+
+Menghapus seluruh back edge dominasi tidak menghilangkan siklus ini. CFG tidak reducible. Ini tidak berarti representasinya otomatis salah; beberapa strategi analisis loop saja tidak dapat menggunakan asumsi satu header.
+
+Istilah back edge dalam DFS memiliki definisi lain, yakni sisi menuju leluhur yang masih aktif saat penelusuran, dan jangan disamakan secara umum dengan back edge dominasi.
+
+##### Program penguji analisis
+
+Kode berikut memakai himpunan Python dan graf kecil. Ia menguji hasil dengan cara kedua yang independen: menghapus satu simpul dan memeriksa ketercapaian. Ini merupakan model pembelajaran, bukan implementasi LLVM.
+
+<!-- python-test: cte05-dominators-cfg -->
+```python
+def reachable(graph, root, forbidden=None):
+    seen, todo = set(), [root]
+    while todo:
+        v = todo.pop()
+        if v == forbidden or v in seen:
+            continue
+        seen.add(v)
+        todo.extend(graph[v])
+    return seen
+
+def analyze(graph, root):
+    nodes = reachable(graph, root)
+    pred = {v: {u for u in nodes if v in graph[u]} for v in nodes}
+    dom = {v: set(nodes) for v in nodes}
+    dom[root] = {root}
+    while True:
+        new = {root: {root}}
+        for v in nodes - {root}:
+            new[v] = {v} | set.intersection(*(dom[p] for p in pred[v]))
+        if new == dom:
+            break
+        dom = new
+    idom = {}
+    for v in nodes - {root}:
+        strict = dom[v] - {v}
+        choices = [d for d in strict if strict <= dom[d]]
+        assert len(choices) == 1
+        idom[v] = choices[0]
+    frontier = {
+        d: {v for v in nodes
+            if any(d in dom[p] for p in pred[v])
+            and (d == v or d not in dom[v])}
+        for d in nodes
+    }
+    backs = [(u, h) for u in nodes for h in graph[u] if h in dom[u]]
+    loops = {}
+    for u, h in backs:
+        members, todo = {h}, [u]
+        while todo:
+            v = todo.pop()
+            if v in members:
+                continue
+            members.add(v)
+            todo.extend(pred[v])
+        loops[u, h] = members
+    for v in nodes:
+        assert dom[v] == {d for d in nodes if v not in reachable(graph, root, d)}
+    return dom, idom, frontier, loops
+
+g = {"s": ["a", "b"], "a": ["j"], "b": ["j"], "j": ["h"],
+     "h": ["t", "x"], "t": ["h"], "x": [], "dead": ["h"]}
+d, i, f, loops = analyze(g, "s")
+assert "dead" not in d
+assert d["t"] == {"s", "j", "h", "t"}
+assert i["j"] == "s" and i["h"] == "j"
+assert f["a"] == {"j"} and f["b"] == {"j"}
+assert f["t"] == {"h"} and f["h"] == {"h"}
+assert loops == {("t", "h"): {"t", "h"}}
+
+bad = {"s": ["a", "b"], "a": ["b", "x"],
+       "b": ["a", "x"], "x": []}
+d, i, f, loops = analyze(bad, "s")
+assert d["a"] == {"s", "a"} and d["b"] == {"s", "b"}
+assert not loops
+self_loop = {"s": ["h"], "h": ["h"]}
+assert analyze(self_loop, "s")[3] == {("h", "h"): {"h"}}
+```
+
+Algoritma ini sengaja mudah dibaca, bukan paling cepat. Untuk graf besar, implementasi industri menggunakan struktur dan algoritma yang lebih efisien. Pengujian penghapusan simpul tetap berguna sebagai pemeriksa lambat pada contoh kecil.
+
+#### CTE05.10 — CFG transformation dan preservation
+
+##### Perubahan graf yang dapat dipertanggungjawabkan
+
+*Preservation* berarti pemeliharaan: sesuatu yang relevan tetap berlaku setelah transformasi.
+
+Misalkan branch memiliki kondisi konstan benar yang terdefinisi. Kita dapat menghapus sisi menuju cabang salah. Sesudah itu, hitung kembali reachable. Blok yang tidak dapat dicapai dalam model CFG lengkap tidak berkontribusi pada eksekusi yang dimulai dari entry.
+
+Tetapi CFG baru harus tetap konsisten. Bila blok gabungan memiliki phi, hapus argumen yang berasal dari sisi yang dihapus sesuai aturan IR. Perbarui informasi predecessor, penggunaan nilai, serta hasil analisis lama yang tidak lagi sah.
+
+Penghapusan sebuah sisi tidak selalu membuat blok tujuan tidak dapat dicapai; mungkin masih ada sisi masuk lain.
+
+##### Pemisahan sisi
+
+Dalam CFG berikut, sebuah sisi dapat dipecah dengan blok kosong:
+
+```text
+a -> j
+a -> k -> j
+```
+
+Baris pertama adalah keadaan lama. Baris kedua adalah keadaan baru. Blok `k` hanya meneruskan kendali ke `j`.
+
+Untuk model sederhana, setiap eksekusi yang awalnya melalui sisi itu sekarang melakukan satu langkah administratif tambahan sebelum mencapai `j`. Nilai dan efek tidak berubah.
+
+Bila `j` mempunyai phi, sumber incoming untuk sisi ini perlu diganti dari `a` ke `k`, dengan nilai yang sama. Dalam CFG nyata, jumlah sisi dan aturan exceptional edge, alamat blok, serta metadata juga perlu diperhatikan.
+
+Jangan menghapus suatu instruksi hanya karena hasilnya tidak dipakai. Store, panggilan berefek, atau instruksi yang dapat memengaruhi perilaku teramati memerlukan analisis lain.
+
+##### Bukti lokal dan pengujian
+
+Untuk model sederhana, buktikan pemetaan langkah antara CFG lama dan CFG baru:
+
+1. Identifikasi sisi atau urutan instruksi yang diganti.
+2. Nyatakan prasyarat semantik dan struktural.
+3. Pastikan nilai, urutan efek yang teramati, dan kemungkinan berhenti atau tidak berhenti dipertahankan menurut kontrak.
+4. Verifikasi ulang struktur CFG/IR.
+5. Perbarui atau hitung kembali dominator dan informasi loop.
+6. Uji jalan normal dan kasus batas dengan pembanding perilaku.
+
+Misalnya, menghapus branch yang diketahui benar sah dalam model sederhana hanya apabila kondisinya bukan poison atau undef dan penghapusan tidak membuang efek evaluasi sebelumnya.
+
+Uji terbatas memberikan bukti untuk masukan yang diuji. Argumen preservation menentukan mengapa transformasi juga berlaku untuk masukan lain yang memenuhi prasyarat.
+
+
+#### Latihan bertahap
+
+**Alamat dan efek.**
+
+1. Setelah store 4, load, store 6, load pada alamat sama, tentukan dua hasil.
+2. Apakah dua nama pointer yang berbeda membuktikan pemisahan objek?
+3. Tentukan irisan byte $[5,9)$ dan $[8,10)$.
+4. Tentukan irisan byte $[5,9)$ dan $[9,13)$.
+5. Apakah GEP membaca isi memori?
+6. Sebutkan fakta selain alamat yang diperlukan untuk load valid.
+7. Dalam load p, store q, load p, kapan alias menghalangi penggantian?
+8. Mengapa bukti pemisahan pointer saja tidak cukup untuk memindahkan operasi volatil?
+
+**Verifikasi dan nilai.**
+
+9. Apakah IR yang berhasil diparse pasti well-formed?
+10. Apakah verifier menjamin pointer tidak dangling?
+11. Hitung pola bit hasil add 8-bit biasa dari 255 dan 2.
+12. Apakah add nuw 8-bit dari 255 dan 2 menghasilkan nilai terdefinisi?
+13. Apakah add nsw 8-bit dari 100 dan 25 overflow?
+14. Apakah add nsw 8-bit dari 100 dan 30 overflow?
+15. Dua penggunaan undef: apakah harus sama?
+16. Apa jaminan dua penggunaan hasil dinamis freeze yang sama?
+
+**Graf contoh.** Gunakan graf $s\to a,b$, $a,b\to j$, $j\to h$, $h\to t,x$, $t\to h$.
+
+17. Apakah s mendominasi t?
+18. Apakah a mendominasi j?
+19. Tentukan $D(a)$.
+20. Tentukan $D(h)$.
+21. Tentukan $D(x)$.
+22. Tentukan idom(j).
+23. Tentukan idom(x).
+24. Tentukan DF(b).
+25. Tentukan DF(h).
+26. Tentukan DF(s).
+27. Sebutkan back edge dominasi.
+28. Tentukan himpunan natural loop.
+
+**Variasi graf dan transformasi.**
+
+29. Tambahkan simpul mati z dengan sisi z ke h. Apakah dominator h berubah?
+30. Dalam graf $s\to a$, $a\to b$, $b\to a,x$, tentukan loop alamiah.
+31. Dalam graf $s\to a,b$, $a\to b$, $b\to a$, adakah back edge dominasi antara a dan b?
+32. Apakah graf pada soal 31 reducible?
+33. Dalam graf $s\to h$, $h\to h,x$, tentukan natural loop.
+34. Dalam graf $s\to a,b$, $a\to j$, $b\to j$, hapus sisi s ke b. Blok mana menjadi unreachable?
+35. Apakah j ikut menjadi unreachable pada soal 34?
+36. Bila sebuah phi di j sebelumnya memiliki incoming a dan b, apa penyesuaiannya setelah blok b dihapus?
+37. Pecah sisi a ke j memakai k. Apa label predecessor baru bagi incoming yang bersangkutan?
+38. Apakah store tanpa hasil yang digunakan otomatis dapat dibuang?
+39. Mengapa dominator perlu diperiksa kembali sesudah penghapusan sisi?
+40. Apakah hasil uji sepuluh input membuktikan ekuivalensi semua program?
+
+#### Pembahasan latihan
+
+1. Hasil pertama 4, berikutnya 6. Load mengambil nilai saat itu.
+2. Tidak; kedua nama dapat memuat alamat sama atau rentang beririsan.
+3. $[8,9)$, tepat satu byte.
+4. Kosong; ujung kanan rentang pertama tidak termasuk.
+5. Tidak. GEP hanya menghitung alamat.
+6. Misalnya ruang objek yang dapat diakses, ukuran, masa hidup dan penyelarasan.
+7. Jika store mungkin mengubah lokasi yang dibaca. Informasi belum pasti tidak cukup untuk mengabaikan store.
+8. Aturan volatil membatasi jumlah dan urutan akses sesama operasi volatil. Pemisahan lokasi bukan izin bebas.
+9. Tidak. Parser dan verifier memeriksa lapisan berbeda.
+10. Tidak. Masa hidup dapat bergantung pada eksekusi dan masukan.
+11. $257\bmod256=1$.
+12. Tidak. Kontrak tanpa unsigned wrap dilanggar dan hasil poison.
+13. Tidak. 125 masih dalam rentang bertanda.
+14. Ya. 130 melampaui 127; hasil poison.
+15. Tidak ada jaminan demikian.
+16. Keduanya mengamati nilai yang sama dari hasil eksekusi freeze tersebut.
+17. Ya, semua jalur dimulai dari s.
+18. Tidak; jalur s,b,j menghindari a.
+19. $\{s,a\}$.
+20. $\{s,j,h\}$.
+21. $\{s,j,h,x\}$.
+22. s, sebab hanya s mendominasi j secara ketat.
+23. h, dominator ketat terdekat.
+24. $\{j\}$, karena b mendominasi predecessor b tetapi bukan j.
+25. $\{h\}$, sisi t ke h memenuhi syarat frontier diri sendiri.
+26. Kosong; s mendominasi secara ketat semua simpul lain, dan tidak ada sisi kembali ke s.
+27. t ke h.
+28. $\{h,t\}$.
+29. Tidak. z tidak reachable, sehingga tidak ikut menjadi kandidat predecessor dalam persamaan.
+30. Back edge b ke a, loop $\{a,b\}$.
+31. Tidak; keduanya dapat dicapai langsung tanpa yang lain.
+32. Tidak, siklusnya tetap ada setelah semua back edge dominasi dibuang.
+33. $\{h\}$.
+34. b; sebelumnya satu-satunya jalan masuk berasal dari s.
+35. Tidak; s,a,j masih ada.
+36. Hapus incoming b, kemudian sederhanakan phi jika aturan IR dan penggunaan nilai mengizinkan.
+37. k. Nilai incoming yang semula diangkut tetap sama.
+38. Tidak; store dapat mengubah memori yang dibaca kemudian.
+39. Penghapusan sisi menghapus kemungkinan jalur, sehingga simpul lain dapat mulai mendominasi lokasi yang sebelumnya dapat dicapai dengan menghindarinya.
+40. Tidak. Itu bukti empiris terbatas, bukan bukti universal.
+
+#### Evaluasi mandiri
+
+Kerjakan tanpa melihat pembahasan. Setiap soal bernilai 4 (total 40). Target 32; ulangi bagian yang belum dipahami, terutama soal yang melibatkan kontrak.
+
+1. Dalam model byte, pembacaan pertama pada $[16,24)$, store pada $[22,26)$, dan pembacaan kedua pada $[16,24)$. Buktikan apakah pemisahan rentang cukup untuk menghapus pembacaan kedua.
+2. Sebuah frontend menuliskan align 16 pada alamat yang hanya diketahui berpenyelarasan 4. Jelaskan dua kemungkinan penilaian dan tindakan konservatif.
+3. Hitung hasil add biasa 8-bit dari 248 dan 15. Jelaskan pengaruh nuw. Jika operand dipahami sebagai bertanda, tentukan apakah nsw dilanggar.
+4. Jelaskan mengapa verifier tidak membuktikan keamanan pembacaan dan freeze tidak menyelesaikan dangling pointer.
+5. Gunakan graf $s\to a,b$, $a\to c$, $b\to c$, $c\to d$, $d\to c,x$. Hitung seluruh himpunan dominator.
+6. Dari graf soal 5 tentukan idom(c), idom(x), DF(a), DF(c), dan loop alamiah.
+7. Tambah sisi s ke d pada graf soal 5. Jelaskan dominasi c atas d, status sisi d ke c, dan reducibility.
+8. Pada graf $s\to p$, $p\to q,r$, $q\to j$, $r\to j$, buktikan p mendominasi j tetapi q tidak.
+9. Pecah sisi q ke j dengan blok k pada soal 8. Jika phi di j mempunyai nilai masuk u dari q dan v dari r, tuliskan nilai dan label sesudah perubahan. Jelaskan preservation.
+10. Dalam CFG yang menampilkan kondisi konstan salah, cabang benar memanggil fungsi dan cabang salah langsung kembali. Berikan prasyarat untuk membuang cabang benar dan tiga pemeriksaan setelah transformasi.
+
+#### Pembahasan evaluasi
+
+**1.** Irisan keduanya tidak kosong:
+
+```math
+[16,24)\cap[22,26)=[22,24).
+```
+
+Store dapat mengubah dua byte yang dibaca. Bukti pemisahan tidak tersedia. Dalam model ini, penghapusan pembacaan kedua hanya mungkin melalui fakta tambahan, misalnya nilai yang ditulis tidak mengubah hasil pembacaan. Tidak dapat menyimpulkan dari alamat saja.
+
+**2.** Alamat aktual mungkin kebetulan memenuhi align 16, tetapi mungkin hanya kelipatan 4. Apabila eksekusi melanggar align 16, kontrak LLVM dilanggar. Frontend hendaknya menyatakan 4 apabila itulah jaminan yang benar, bukan menebak 16 dari tipe atau harapan kinerja.
+
+**3.** Penjumlahan biasa menghasilkan:
+
+```math
+(248+15)\bmod256=7.
+```
+
+Untuk nuw, 263 di luar rentang 0 hingga 255, jadi hasil poison. Dalam penafsiran bertanda, 248 merupakan pola -8, sehingga $-8+15=7$ tidak overflow. nsw tidak dilanggar.
+
+**4.** Verifier memeriksa kontrak struktur IR, bukan semua fakta runtime. Pointer dapat menunjuk objek yang telah berakhir lifetime-nya. Freeze tidak menciptakan objek atau memulihkan masa hidup; bahkan pointer poison yang dibekukan tidak menjadi dereferenceable.
+
+**5.** Hasil persamaan irisan:
+
+| Simpul | Dominator |
+|---|---|
+| s | s |
+| a | s, a |
+| b | s, b |
+| c | s, c |
+| d | s, c, d |
+| x | s, c, d, x |
+
+Dua jalur ke c membantah dominasi a maupun b. Semua jalan menuju d melalui c dan semua jalan menuju x melalui d.
+
+**6.** idom(c) adalah s, idom(x) adalah d. $DF(a)=\{c\}$; $DF(c)=\{c\}$ karena sisi d ke c dan c mendominasi d. Loop alamiah $\{c,d\}$ dengan header c.
+
+**7.** Sisi baru s ke d menghindari c; c tidak lagi mendominasi d. Sisi d ke c bukan back edge dominasi. Sebaliknya c ke d tetap bukan back edge karena ada jalur s,a,c tanpa d. Siklus c,d tetap ada setelah penghapusan back edge dominasi. Graf irreducible.
+
+**8.** Satu-satunya jalan keluar s menuju p. Setiap jalur ke j melalui p. Tetapi jalur s,p,r,j menghindari q. Jadi p mendominasi j dan q tidak.
+
+**9.** Incoming menjadi u dari k dan v dari r. Jalur q,k,j mengangkut nilai u yang lama. Bila k benar-benar hanya meneruskan tanpa efek, pilihan phi dan seluruh hasil jalur tetap sesuai. Verifikasi ulang predecessor dan nilai yang tersedia pada sisi tersebut.
+
+**10.** Kondisi harus diketahui salah dan terdefinisi. Penghitungan ini tidak boleh menyingkirkan efek evaluasi yang sebelumnya wajib terjadi. Cabang benar boleh dibuang jika blok terkait memang tidak mempunyai jalan masuk lain dalam model graf lengkap. Periksa terminator dan predecessor, perbaiki phi/penggunaan nilai, lalu hitung ulang analisis serta uji hasil dan efek jalur yang tersisa.
+
+#### Jejak sumber dan batas
+
+- **K39** MIT 6.035, Spring 2010, [Lecture 5](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/9cf8420476f3f673410b3b11e2bf029b_MIT6_035S10_lec05.pdf) bagian IR memori, [Lecture 6](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/275980aad79ddb35c3872f07019d3278_MIT6_035S10_lec06.pdf) slide 49–55 untuk pembacaan/penyimpanan, [Lecture 8](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/d721fd455e62d93610141e7c3f22186a_MIT6_035S10_lec08.pdf) slide 34–39 dan 68–74 untuk CFG dan transformasi kecil.
+- **K40** LLVM 21.1.8, revisi tetap [LangRef.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst), bagian Well-Formedness (baris awal), Undefined Values dan Poison Values (4769–5030), add (9985–10042), load/store (11248 dan 11389), getelementptr (11747), select dan freeze (12943–13070). Periksa juga aturan target sebelum menggeneralisasikan contoh memori.
+- **K41** Cornell CS4120, [Reaching definitions and SSA](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes/reachdef/), bagian Dominators, Dominator dataflow analysis, dan dominance frontiers; [Lecture 26: Control Flow Analysis](https://www.cs.cornell.edu/courses/cs4120/2019sp/lectures/26cflow/lec26-sp19.pdf), hlm. 1–4 untuk dominance dan natural loop. Definisi frontier di catatan pertama memakai uraian informal yang perlu diperjelas untuk header loop. [Cornell CS6120, Lesson 5](https://www.cs.cornell.edu/courses/cs6120/2025fa/lesson/5/) menyatakan syarat dominasi *ketat* dengan eksplisit.
+
+Definisi, contoh, kode, argumentasi dan soal dalam bab ini ditulis baru sebagai bahan pembelajaran. Analisis program contoh dibatasi oleh model graf biasa dan instruksi yang dinyatakan. Tidak diklaim telah mengimplementasikan seluruh verifier LLVM, model konkurensi, alias analysis LLVM, penanganan exception, SSA construction atau algoritma loop optimization produksi. Pembahasan lanjutan akan membangun lapisan tersebut secara bertahap.
+
+### Bab 6.1 A — Membangun SSA dari graf kendali
+
+Pada bab sebelumnya, kita mempelajari control-flow graph (CFG) dan dataflow. Sekarang kita memilih bentuk representasi yang membuat hubungan antara definisi dan penggunaannya lebih eksplisit.
+
+#### CTE06.01 — SSA, definition-use chain dan single assignment
+
+Static Single Assignment (SSA) berarti setiap nama nilai mempunyai tepat satu definisi statis dalam IR. *Static* berasal dari Yunani *statikos*, berkaitan dengan keadaan tetap; *assign* melalui Latin *assignare* berarti menetapkan.
+
+Program asal mungkin menulis variabel yang sama beberapa kali.
+
+```text
+x = 4
+x = x + 3
+y = x * 2
+```
+
+Bila tidak ada cabang, konversi SSA sederhana:
+
+```text
+x0 = 4
+x1 = x0 + 3
+y0 = x1 * 2
+```
+
+Ada dua definisi source x tetapi setiap nama SSA x0 dan x1 memiliki satu definisi.
+
+*Definition-use chain* (DU-chain) menghubungkan sebuah definisi ke semua penggunaan nilai yang didefinisikannya. *Use-definition chain* berangkat dari penggunaan untuk mencari definisi yang dapat mencapai penggunaan itu.
+
+Pada SSA, penggunaan nilai lokal yang didefinisikan mempunyai satu definisi statis. Definisi tersebut harus mendominasi penggunaan sesuai semantik IR, dengan aturan khusus untuk phi.
+
+Dalam contoh di atas:
+- x0 dipakai pada definisi x1.
+- x1 dipakai pada definisi y0.
+- y0 mungkin dipakai oleh return pada bagian berikutnya.
+
+Jika x0 konstanta 4, propagasi mengganti x0 dengan 4. Compiler kemudian dapat menghitung 4+3. SSA mempermudah penelusuran perubahan ini; bukan berarti setiap transformasi legal hanya karena nama SSA unik.
+
+Definisi SSA boleh dieksekusi berkali-kali dinamis pada loop. Satu definisi statis bukan larangan menghitung nilai baru pada iterasi berikutnya. SSA juga tidak berarti seluruh memori immutable. Pointer SSA dapat menunjuk lokasi yang ditulis store berkali-kali.
+
+Epistemologi: bentuk IR merupakan model komputasi. Invariant nama unik dapat diperiksa secara struktural, tetapi kesetaraan dengan program asal memerlukan argumen semantik atau pengujian yang sesuai.
+
+#### CTE06.02 — Phi node dan edge semantics
+
+Huruf Yunani phi ($\phi$) dipakai sebagai nama operasi penggabungan nilai pada pertemuan jalur. Phi bukan penjumlahan nilai dari semua predecessor. Ia memilih nilai dari edge yang benar-benar dilalui.
+
+Misalkan CFG:
+
+```text
+E: if c then A else B
+A: x = 7; goto J
+B: x = 12; goto J
+J: return x - 2
+```
+
+SSA:
+
+```text
+A: x1 = 7
+B: x2 = 12
+J: x3 = phi([x1,A], [x2,B])
+   return x3 - 2
+```
+
+Jika E→A→J, x3=7 dan return 5. Jika E→B→J, x3=12 dan return 10.
+
+Nilai incoming phi merupakan penggunaan pada edge predecessor→block, bukan penggunaan biasa setelah semua predecessor dijalankan. x1 tidak perlu mendominasi J secara keseluruhan. Definisinya harus tersedia pada edge A→J. x2 harus tersedia pada B→J.
+
+Dalam LLVM, phi berada di awal block sebelum instruksi non-phi (debug record bukan instruksi). Incoming list harus cocok dengan predecessor CFG. Untuk kasus dengan beberapa edge dari predecessor yang sama, verifier LLVM memiliki aturan tambahan; kita memakai graf sederhana tanpa edge paralel untuk algoritme edukasional.
+
+Loop membutuhkan phi karena definisi dari iterasi sebelumnya kembali melalui back edge:
+
+```text
+E: i0 = 0; goto H
+H: i1 = phi([i0,E],[i2,L])
+   if i1 < 3 then L else X
+L: i2 = i1 + 1; goto H
+X: return i1
+```
+
+Trace nilai phi berturut-turut 0,1,2,3, sehingga hasil 3. Pada iterasi pertama, operand i2 belum tersedia tetapi tidak dipilih. Itu sebabnya phi bukan fungsi eager yang membaca seluruh incoming operand sebagai nilai runtime sekaligus.
+
+#### CTE06.03 — Dominance frontier dan penempatan phi
+
+*Dominate* berasal dari Latin *dominari*, menguasai. Dalam graf dengan entry E dan seluruh block terjangkau, X mendominasi Y bila setiap path dari E menuju Y melewati X. Dominasi bersifat refleksif: X mendominasi dirinya sendiri.
+
+Strict dominance berarti X mendominasi Y dan X tidak sama dengan Y.
+
+```math
+D(E)=\{E\},\qquad
+D(Y)=\{Y\}\cup\bigcap_{P\in\operatorname{Pred}(Y)}D(P).
+```
+
+Inisialisasi D(Y) untuk Y selain E sebagai semua block, kemudian iterasi sampai tidak berubah. Untuk graf terbatas yang terjangkau, setiap update menghapus kandidat yang tidak memenuhi kondisi sampai mencapai fixed point.
+
+Immediate dominator idom(Y) adalah strict dominator terdekat Y. Edge idom membentuk dominator tree yang berakar E.
+
+Dominance frontier (DF) adalah batas pengaruh dominasi. Definisi Cytron et al. menggunakan strict dominance pada kondisi kedua:
+
+```math
+DF(X)=\{Y\mid \exists P\in\operatorname{Pred}(Y):
+X\in D(P)\land\neg(X\ne Y\land X\in D(Y))\}.
+```
+
+Jadi X boleh berada di DF(X). Ini penting untuk loop header yang mendominasi predecessor back edge. Menggunakan nondominance biasa sebagai kondisi kedua akan salah menghilangkan kasus tersebut. Cornell 2026 catatan reachdef menyederhanakan kata dominates dalam definisi frontier; naskah ini memakai kondisi strict dari paper asli.
+
+##### Contoh graf lebih besar
+
+```text
+E -> A, B
+A -> J
+B -> J
+J -> H
+H -> L, X
+L -> H
+X -> (return)
+```
+
+| Block | Dominator set | idom | DF |
+| --- | --- | --- | --- |
+| E | E | - | kosong |
+| A | E,A | E | J |
+| B | E,B | E | J |
+| J | E,J | E | kosong |
+| H | E,J,H | J | H |
+| L | E,J,H,L | H | H |
+| X | E,J,H,X | H | kosong |
+
+Mengapa H berada pada DF(H)? Pred(H) mencakup L, H mendominasi L, tetapi H tidak secara strict mendominasi dirinya sendiri.
+
+Mengapa J tidak berada pada DF(E)? E mendominasi A/B, tetapi juga secara strict mendominasi J. Tidak ada batas yang dilewati pada kondisi ini.
+
+Untuk suatu variabel x, mulai dengan himpunan block yang mendefinisikan x. Tinjau DF setiap block. Tempatkan phi baru pada frontier yang belum mempunyai phi x. Karena phi juga sebuah definisi, tinjau DF block baru. Ulang sampai tidak ada block baru.
+
+Itulah iterated dominance frontier (IDF). Terminasi terjamin: kita hanya menambahkan paling banyak satu phi untuk setiap variabel pada setiap block.
+
+Pada graf contoh, definisi x di A,B,L → phi di J dan H. Karena DF(J) kosong dan DF(H)={H}, iterasi berhenti. Pruning berdasarkan live-in akan dibahas pada bagian berikutnya. IDF tanpa pruning dapat menempatkan phi yang tidak dipakai.
+
+##### Model Python yang dapat diuji
+
+Program berikut menghitung dominator dan frontier pada graf kecil, lalu menempatkan phi. Ia mensyaratkan seluruh block terjangkau dan tidak memakai edge paralel. Bukan algoritme optimal produksi.
+
+<!-- python-test: cte06-dominance-frontier -->
+```python
+def dominates_sets(succ, entry):
+    nodes = set(succ)
+    seen, work = {entry}, [entry]
+    while work:
+        for y in succ[work.pop()]:
+            if y not in seen:
+                seen.add(y)
+                work.append(y)
+    assert seen == nodes
+    pred = {y: {x for x in nodes if y in succ[x]}
+            for y in nodes}
+    dom = {x: ({entry} if x == entry else set(nodes))
+           for x in nodes}
+    while True:
+        updated = {entry: {entry}}
+        for y in nodes - {entry}:
+            updated[y] = {y} | set.intersection(
+                *(dom[p] for p in pred[y]))
+        if updated == dom:
+            break
+        dom = updated
+    return dom, pred
+
+def frontiers(dom, pred):
+    return {x: {y for y in dom if
+                any(x in dom[p] for p in pred[y])
+                and not (x != y and x in dom[y])}
+            for x in dom}
+
+def phi_blocks(defs, df):
+    work, phi = list(defs), set()
+    while work:
+        for y in df[work.pop()]:
+            if y not in phi:
+                phi.add(y)
+                work.append(y)
+    return phi
+
+g = {"E": ["A", "B"], "A": ["J"], "B": ["J"],
+     "J": ["H"], "H": ["L", "X"], "L": ["H"], "X": []}
+d, p = dominates_sets(g, "E")
+f = frontiers(d, p)
+assert d["H"] == {"E", "J", "H"}
+assert d["L"] == {"E", "J", "H", "L"}
+assert f == {"E": set(), "A": {"J"}, "B": {"J"},
+             "J": set(), "H": {"H"}, "L": {"H"}, "X": set()}
+assert phi_blocks({"A", "B", "L"}, f) == {"J", "H"}
+```
+
+#### CTE06.04 — Rename dengan dominator tree
+
+Setelah menempatkan phi, kita belum mempunyai SSA bila semua definisi masih bernama x. Rename berarti memberi identitas baru kepada definisi dan mengarahkan penggunaan ke definisi yang benar.
+
+Gunakan counter untuk setiap variabel, serta stack versi yang sedang berlaku pada traversal dominator tree.
+
+1. Masuk block. Beri nama baru untuk setiap hasil phi lalu push.
+2. Untuk instruksi biasa, ganti operand source dengan top stack variabel yang sesuai. Baru setelah membaca operand, beri nama baru untuk tujuan dan push.
+3. Untuk setiap successor, isi incoming operand phi yang berasal dari block sekarang memakai versi top stack saat keluar block.
+4. Kunjungi anak dominator tree secara rekursif.
+5. Pop semua versi yang diciptakan di block tadi saat kembali, agar sibling tidak melihat versi dari path yang bukan miliknya.
+
+Gunakan versi awal untuk argumen/definisi entry. Jika source membaca variabel belum diinisialisasi, frontend harus mengikuti aturan semantik bahasa asal. Jangan diam-diam menyisipkan konstanta nol untuk semua variabel tanpa alasan.
+
+##### Trace rename diamond
+
+Pada E, x0=2. E bercabang A/B. Pada A, x=x+5 → x1=x0+5. Pada B, x=x*3 → x2=x0*3. Pada J, return x.
+
+Traversal A mengisi incoming phi J dari A dengan x1 lalu pop x1. Ketika traversal B, stack x kembali memiliki x0; x2 menggunakan x0, bukan x1.
+
+Pada J, phi mendefinisikan x3. Return memakai x3.
+
+```text
+E: x0 = 2; branch c A B
+A: x1 = x0 + 5; goto J
+B: x2 = x0 * 3; goto J
+J: x3 = phi([x1,A],[x2,B])
+   return x3
+```
+
+Hasil pada c true 7, false 6.
+
+Kenapa mengunjungi dominator tree, bukan sembarang DFS CFG? Ancestor dominator menguasai seluruh jalur menuju block anak. Stack versi dari ancestor sesuai definisi yang tersedia. Phi mengatasi pertemuan jalur; incoming diisi oleh predecessor agar edge use tepat.
+
+Invariant rename: pada pemrosesan penggunaan biasa, top stack ialah definisi terbaru yang tersedia pada jalur dominator/current block. Setelah keluar, pop mengembalikan lingkungan ancestor. Incoming phi merekam top stack pada predecessor, bukan top stack ketika memproses merge.
+
+Proof sketch ini bergantung pada penempatan phi yang cukup, model reachable CFG dan semantik operand yang tepat. SSA biasa menjaga definisi sebelum penggunaan dalam block; pada loop phi, pemakaian incoming boleh merujuk definisi tekstual kemudian karena edge semantik berbeda.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa kepanjangan SSA?
+
+**L2.** Apa yang dihitung oleh single assignment: static atau dynamic assignment?
+
+**L3.** Apakah dua store ke pointer SSA dilarang?
+
+**L4.** Ubah x=2; x=x+5 ke SSA.
+
+**L5.** Pada x0=2; x1=x0+5, siapa definisi yang dipakai x1?
+
+**L6.** Apa DU-chain?
+
+**L7.** Apa UD-chain?
+
+**L8.** Apakah SSA sendiri membuktikan optimisasi semantik sah?
+
+**L9.** Mengapa phi dibutuhkan pada merge?
+
+**L10.** A→J memberi x1=8, B→J memberi x2=11; phi di J dari B?
+
+**L11.** Apakah phi menjumlahkan semua incoming?
+
+**L12.** Di mana use incoming phi secara semantik?
+
+**L13.** Apakah x1 dari A harus mendominasi J jika phi incoming A?
+
+**L14.** Phi loop init 1, step +2, lima header visits. Nilai?
+
+**L15.** Phi i1 dari E0 dan L i2, i2 belum dieksekusi saat awal; boleh?
+
+**L16.** Apa dominasi X terhadap Y?
+
+**L17.** Apakah setiap block mendominasi diri?
+
+**L18.** Apa strict dominance?
+
+**L19.** Apa idom?
+
+**L20.** Entry D(E)?
+
+**L21.** Dalam diamond E→A/B→J, apakah A mendominasi J?
+
+**L22.** Dalam diamond, D(J)?
+
+**L23.** Dalam diamond, idom(J)?
+
+**L24.** Dalam diamond, DF(A)?
+
+**L25.** Dalam diamond, DF(E)?
+
+**L26.** Dalam graf contoh bab, D(L)?
+
+**L27.** Dalam graf contoh, idom(X)?
+
+**L28.** Dalam graf contoh, DF(H)?
+
+**L29.** Dalam graf contoh, DF(L)?
+
+**L30.** Mengapa strict pada definisi frontier penting?
+
+**L31.** IDF defs A,B,L pada graf contoh?
+
+**L32.** Apakah phi yang baru dibuat ikut menjadi def?
+
+**L33.** Mengapa algoritme penempatan phi terminasi?
+
+**L34.** Apa kelemahan penempatan tanpa liveness?
+
+**L35.** Pada rename x=x+2, operand dibaca sebelum atau setelah push versi hasil?
+
+**L36.** Apa guna counter per variabel?
+
+**L37.** Apa guna stack versi?
+
+**L38.** Kapan operand incoming successor phi diisi?
+
+**L39.** Apa akibat tidak pop saat keluar sibling A?
+
+**L40.** Apakah source variabel uninitialized boleh selalu diisi nol saat SSA construction?
+
+#### Evaluasi mandiri
+
+4 poin per soal (2 metode, 2 hasil), target 32/40. Trace phi berdasarkan incoming edge, bukan urutan teks.
+
+**E1.** Ubah a=1; b=a+5; a=b*2; return a ke SSA.
+
+**E2.** Loop init 2, phi x; body x'=x+3, terus selama x<11. Trace hasil.
+
+**E3.** CFG E→H;H→L,X;L→H. Hitung D(H),D(L),DF(H),DF(L).
+
+**E4.** Tunjukkan kenapa memakai bukan-dominasi biasa menghilangkan DF(H) pada soal itu.
+
+**E5.** CFG E→A,B; A→C; B→C; C→D,F; D→G; F→G. Defs A,B,D. IDF?
+
+**E6.** Rename diamond E x0=3; A x=x−1; B x=x+4; J return x.
+
+**E7.** Bila phi x3 dari A dan B, setelah menghapus edge B→J, apa perbaikan IR?
+
+**E8.** Apakah definisi x1 dalam block A dapat dipakai langsung oleh instruksi biasa J dari diamond?
+
+**E9.** Buktikan stack sibling tidak mengotori rename dengan satu invariant.
+
+**E10.** Apa batas model Python?
+
+#### Kunci dan pembahasan
+
+**L1.** Static Single Assignment.
+
+**L2.** Definisi statis per nama; dapat dieksekusi berulang pada loop.
+
+**L3.** Tidak, SSA nama pointer berbeda dari mutasi memori.
+
+**L4.** x0=2; x1=x0+5.
+
+**L5.** x0.
+
+**L6.** Definisi menuju penggunaan yang terkait.
+
+**L7.** Penggunaan menuju definisi yang menyediakan nilai.
+
+**L8.** Tidak.
+
+**L9.** Dua incoming path dapat menyediakan definisi berbeda.
+
+**L10.** 11.
+
+**L11.** Tidak.
+
+**L12.** Pada edge predecessor menuju block phi.
+
+**L13.** Tidak, harus tersedia pada edge A→J.
+
+**L14.** 1,3,5,7,9.
+
+**L15.** Ya, edge E memilih 0.
+
+**L16.** Semua path entry→Y melewati X.
+
+**L17.** Ya.
+
+**L18.** Dominasi dengan node berbeda.
+
+**L19.** Strict dominator terdekat suatu block.
+
+**L20.** {E}.
+
+**L21.** Tidak.
+
+**L22.** {E,J}.
+
+**L23.** E.
+
+**L24.** {J}.
+
+**L25.** Kosong.
+
+**L26.** {E,J,H,L}.
+
+**L27.** H.
+
+**L28.** {H} karena back edge L→H.
+
+**L29.** {H}.
+
+**L30.** Memungkinkan self-frontier untuk loop header.
+
+**L31.** J,H.
+
+**L32.** Ya, tinjau frontier-nya.
+
+**L33.** Setiap block menerima paling banyak satu phi per variabel.
+
+**L34.** Phi yang tidak dipakai dapat muncul.
+
+**L35.** Sebelum.
+
+**L36.** Membuat nama definisi unik.
+
+**L37.** Menjaga definisi yang berlaku pada traversal.
+
+**L38.** Ketika memproses predecessor pada versi akhir block.
+
+**L39.** B bisa menggunakan versi A yang tidak tersedia.
+
+**L40.** Tidak, ikuti semantik bahasa sumber.
+
+**E1.** a0=1; b0=a0+5; a1=b0*2; return a1=12.
+
+**E2.** Header 2,5,8,11; return 11.
+
+**E3.** D(H)={E,H}; D(L)={E,H,L}; DF(H)={H}; DF(L)={H}.
+
+**E4.** H mendominasi dirinya, maka syarat nondominance false; strict tidak berlaku untuk node sama, sehingga H harus masuk DF(H).
+
+**E5.** DF(A)=DF(B)={C}, DF(D)={G}; DF(C) kosong, DF(G) kosong; phi C,G.
+
+**E6.** A x1=x0−1=2; B x2=x0+4=7; J x3=phi(x1,A;x2,B), return x3.
+
+**E7.** Hapus incoming B dan pastikan predecessor sesuai; phi satu incoming dapat disederhanakan jika valid.
+
+**E8.** Tidak karena A tidak mendominasi J; gunakan phi dengan incoming sesuai.
+
+**E9.** Push definisi hanya saat memasuki/memproses block, pop seluruh definisi block saat kembali; stack ancestor kembali identik sebelum sibling.
+
+**E10.** Graf reachable sederhana, menghitung dom/DF secara naif, bukan penempatan pruned atau compiler production; checks tidak membuktikan seluruh CFG.
+
+#### Kredit sumber
+
+- K42 Cytron, Ferrante, Rosen, Wegman dan Zadeck (1991), [Efficiently Computing Static Single Assignment Form and the Control Dependence Graph](https://www.cs.utexas.edu/~pingali/CS380C/2010/papers/ssaCytron.pdf), actual pp452–455 pengantar, §4.2 pp465–466 frontier strict, §§5.1–5.2 pp470–473 worklist/rename; tidak diklaim audit seluruh paper di sini.
+- K41 [Cornell CS4120 Spring 2026 Reaching definitions and SSA](https://courses.cs.cornell.edu/courses/cs4120/2026sp/notes/reachdef/index.html), actual bagian DU/UD, SSA, Dominators, converting; gunakan strict dominance dari paper untuk self-frontier.
+- K39 [MIT6.035 Spring2010 Lec10](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/be85c47286095ba746869450318469a7_MIT6_035S10_lec10.pdf), actual slides 15–20 reaching definitions/GEN/KILL/fixed point sebagai eksplisit konteks dataflow, bukan sumber phi LLVM.
+- K40 LLVM 21.1.8 pinned commit [LangRef Well-Formedness, phi instruction](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst); program graf edukasional ditulis sendiri, bukan kode internal LLVM.
+
+### Bab 6.1 B — SSA yang hemat dan keluar kembali dari SSA
+
+SSA yang benar belum tentu ringkas. Kita dapat menghindari phi yang tidak dibutuhkan, mengangkat local allocation ke SSA value, dan nanti menerjemahkan phi menjadi pemindahan nilai.
+
+#### CTE06.05 — Pruned SSA, liveness dan critical edge
+
+*Prune* berarti memangkas. Pruned SSA menghindari phi untuk variabel yang tidak live-in pada block frontier.
+
+Variabel live pada suatu titik jika terdapat path menuju penggunaan nilainya sebelum ia didefinisikan ulang. Ini analisis may, bukan prediksi pasti path runtime.
+
+Untuk basic block B, USE(B) berisi variabel yang dibaca sebelum definisi pertama di B; DEF(B) berisi variabel yang didefinisikan B.
+
+```math
+OUT(B)=\bigcup_{S\in\operatorname{Succ}(B)}IN(S).
+```
+
+```math
+IN(B)=USE(B)\cup(OUT(B)\setminus DEF(B)).
+```
+
+Mulai kosong, ulangi hingga fixed point. Ini persamaan liveness atas IR sebelum SSA. Setelah SSA, incoming phi use perlu diperlakukan di edge.
+
+Contoh:
+```text
+E -> A,B
+A: x=11; goto J
+B: x=22; goto J
+J: x=9; return x
+```
+
+DF(A) dan DF(B) berisi J. Namun J mendefinisikan x sebelum menggunakannya, sehingga nilai x masuk tidak live. Pruned SSA tidak membutuhkan phi x di J.
+
+Ubah J menjadi return x+9. Sekarang x live-in di J, phi diperlukan. Outcome A memberi 20 dan B memberi 31.
+
+Pruned penempatan IDF untuk suatu variabel memasukkan phi pada frontier yang live-in dan mengiterasikan frontier phi baru. Liveness harus dihitung dengan tepat; jangan menghapus phi hanya karena satu trace tidak menggunakan nilai.
+
+##### Critical edge
+
+Edge P→J disebut critical ketika P memiliki lebih dari satu successor dan J mempunyai lebih dari satu predecessor. Kata *critical* berarti titik yang menentukan keputusan.
+
+Misalkan P bercabang ke J atau X, Q juga mengalir ke J. Phi J memerlukan nilai dari P yang dipilih hanya jika P→J. Menempatkan copy di ujung P tanpa membedakan successor dapat mengubah jalur P→X. Menempatkannya di awal J tanpa membedakan predecessor juga salah.
+
+Solusinya pecah edge P→J dengan block baru K:
+
+```text
+P -> K -> J
+P -> X
+Q -> J
+```
+
+Pindahkan tindakan khusus edge P→J ke K dan ubah label incoming J dari P ke K. Transformasi CFG harus menjaga predecessor, successor, dominance, metadata relevan dan semantik cabang.
+
+Critical edge bukan kesalahan bentuk SSA. Ia menjadi perhatian saat menyisipkan tindakan yang harus terjadi khusus pada satu edge.
+
+#### CTE06.06 — Mem2reg, promotable alloca dan batas
+
+*Promote Memory to Register* (mem2reg) adalah pass LLVM yang mengganti penyimpanan lokal tertentu dengan SSA values. Nama register di sini adalah virtual SSA value, bukan janji register fisik.
+
+LLVM 21.1.8 source dipin pada commit 2078da43e25a4623cab2d0d60decddf709aaea28. Mem2Reg.cpp memeriksa alloca pada entry block dan memanggil isAllocaPromotable. PromoteMemoryToRegister.cpp berisi predicate dan mekanisme rename.
+
+Kasus mudah: alloca i32 di entry, semua akses load/store langsung dengan tipe yang cocok, tidak volatile, pointer tidak disimpan atau diberikan ke fungsi lain. Nilai setiap load dapat diganti dengan definisi SSA yang mencapai load tersebut.
+
+Contoh asli lengkap:
+
+<!-- llvm-ir-test: cte06-mem2reg-branch -->
+```llvm
+define i32 @from_memory(i1 %c) {
+entry:
+  %slot = alloca i32, align 4
+  br i1 %c, label %left, label %right
+left:
+  store i32 19, ptr %slot, align 4
+  br label %join
+right:
+  store i32 31, ptr %slot, align 4
+  br label %join
+join:
+  %v = load i32, ptr %slot, align 4
+  ret i32 %v
+}
+define i32 @from_ssa(i1 %c) {
+entry:
+  br i1 %c, label %left, label %right
+left:
+  br label %join
+right:
+  br label %join
+join:
+  %v = phi i32 [19, %left], [31, %right]
+  ret i32 %v
+}
+define i32 @main() {
+entry:
+  %a = call i32 @from_memory(i1 true)
+  %b = call i32 @from_ssa(i1 true)
+  %c = call i32 @from_memory(i1 false)
+  %d = call i32 @from_ssa(i1 false)
+  %p = icmp eq i32 %a, 19
+  %q = icmp eq i32 %b, 19
+  %r = icmp eq i32 %c, 31
+  %s = icmp eq i32 %d, 31
+  %pq = and i1 %p, %q
+  %rs = and i1 %r, %s
+  %ok = and i1 %pq, %rs
+  %result = select i1 %ok, i32 0, i32 1
+  ret i32 %result
+}
+```
+
+Ekspektasi clang 21.1.8 O0/O2 exit 0. Untuk melihat perubahan pass, simpan modul sebagai memory.ll; resep berikut belum dijalankan di lingkungan naskah:
+
+```sh
+opt -S -passes=mem2reg memory.ll -o promoted.ll
+opt -passes=verify -disable-output promoted.ll
+```
+
+Periksa from_memory setelah pass, bukan hanya fungsi from_ssa yang sudah berisi phi sejak awal. Prediksi promotable slot hilang dan join memuat phi yang setara; penamaan dapat berbeda.
+
+##### Batas predicate pada revisi yang dipin
+
+Baca source isAllocaPromotable, bukan hanya tutorial lama. Ia menerima direct load/store non-volatile dengan tipe nilai yang cocok. Store dari pointer alloca itu sendiri (escape) tidak diterima. Beberapa intrinsic lifetime/droppable dan fake_use diizinkan; bitcast dan zero-index GEP tertentu yang dipakai hanya untuk lifetime/droppable juga ditangani. Atomic local access tidak otomatis ditolak oleh predicate tersebut karena objek lokal yang tidak escape mempunyai konteks khusus.
+
+Pass wrapper mencari entry-block allocas; heap dan global bukan target pass itu. Untuk field aggregate dengan GEP penggunaan data, pola sering membutuhkan SROA (Scalar Replacement of Aggregates) lebih dulu.
+
+Tutorial Kaleidoscope memberi aturan sederhana untuk frontend dan sebagian contoh masih memakai typed pointer lama. Jangan mengubah aturan tutorial menjadi klaim blanket bahwa setiap aggregate atau setiap atomic local alloca mustahil dipromosikan. Source 21.1.8 predicate menjadi batas lebih presisi: kesesuaian tipe dan penggunaan aktual menentukan.
+
+Source ComputeLiveInBlocks menelusuri penggunaan dan predecessor, membedakan store-before-load dari load-before-store. Himpunan defining blocks dan live-in blocks diberikan pada IDF calculator. Versi runtime pass memakai worklist/undo state untuk rename, bukan salinan persis pseudocode dominator-tree buku.
+
+Jangan menggunakan load uninitialized untuk membuktikan kesetaraan nilai tertentu. Source promotion memiliki initial undef pada kasus tertentu serta penanganan poison/unreachable/metadata; hasil tidak dipilih menjadi nol secara universal. Bab 7 membahas semantiknya.
+
+#### CTE06.07 — Out-of-SSA, parallel copy dan cycle breaking
+
+Out-of-SSA mengubah SSA menjadi bentuk yang dapat diimplementasikan dengan assignment atau pemindahan lokasi konkret. Phi memberi daftar copy khusus setiap incoming edge.
+
+Jika satu edge mengandung dua phi:
+
+```text
+(a',b') = (b,a)
+```
+
+Makna ini adalah parallel copy. Semua source memakai nilai lama. Bila a=2,b=9, hasil a'=9,b'=2.
+
+Setelah register allocation atau pemetaan nama, copy dapat perlu menukar lokasi a/b. Implementasi salah:
+
+```text
+a = b
+b = a
+```
+
+Hasil a=9,b=9, kehilangan nilai lama 2. Perbaikan menggunakan temporary t:
+
+```text
+t = a
+a = b
+b = t
+```
+
+Cycle breaking berarti memutus siklus dependensi copy. Untuk himpunan assignment tujuan unik, buang identity copy dulu. Jika terdapat destination yang tidak muncul sebagai source pending, kita boleh menulis destination itu tanpa merusak nilai yang masih diperlukan. Jika tidak, simpan suatu destination lama ke temp baru, ganti seluruh pemakaian nilai lama dalam pending sources menjadi temp, kemudian lanjut.
+
+Critical edge dapat dipecah agar copy hanya dilaksanakan pada edge yang sesuai.
+
+##### Model Python scheduler
+
+Model ini bekerja pada lokasi bernama, tujuan unik dan source yang tersedia. Temporary punya namespace unik. Tes membandingkan hasil serial dengan snapshot parallel pada semua permutasi hingga lima lokasi dan chain yang memakai source berulang.
+
+<!-- python-test: cte06-parallel-copy -->
+```python
+from itertools import permutations
+
+def schedule(copies):
+    pending = {d: s for d, s in copies.items() if d != s}
+    reserved = set(copies) | set(copies.values())
+    result = []
+    counter = 0
+    while pending:
+        sources = set(pending.values())
+        done = next((d for d in pending if d not in sources), None)
+        if done is not None:
+            result.append((done, pending.pop(done)))
+            continue
+        saved = next(iter(pending))
+        temp = f"temporary{counter}"
+        while temp in reserved:
+            counter += 1
+            temp = f"temporary{counter}"
+        counter += 1
+        reserved.add(temp)
+        result.append((temp, saved))
+        pending = {d: (temp if s == saved else s)
+                   for d, s in pending.items()}
+    return result
+
+def verify(copies, initial):
+    expected = {d: initial[s] for d, s in copies.items()}
+    state = dict(initial)
+    for d, s in schedule(copies):
+        state[d] = state[s]
+    assert all(state[d] == v for d, v in expected.items())
+
+for size in range(1, 6):
+    names = [f"v{i}" for i in range(size)]
+    initial = {x: i for i, x in enumerate(names)}
+    for order in permutations(names):
+        verify(dict(zip(names, order)), initial)
+verify({"a":"b","b":"c","c":"b","d":"a"},
+       {"a":2,"b":5,"c":9,"d":10})
+```
+
+Argumen terminasi: copy yang aman mengurangi jumlah pending. Saat tidak ada tujuan aman, semua tujuan pending muncul dalam source pending. Menyelamatkan sebuah tujuan dan mengganti source yang memakai nilai lamanya menghilangkan ketergantungan pada nilai lama tujuan itu; setidaknya satu tujuan kini aman. Jadi setelah sejumlah langkah terbatas, semua copy selesai.
+
+Ini bukan register allocator LLVM dan tidak mengklaim meminimalkan copy. Coalescing dapat mengurangi copy yang tidak perlu bila liveness/interference memungkinkan.
+
+#### CTE06.08 — SSA invariants dan verifier examples
+
+Verifier memeriksa kontrak struktural IR. Ia tidak membuktikan bahwa fungsi memenuhi spesifikasi pengguna atau bebas dari UB pada input arbitrary.
+
+Beberapa invariant LLVM:
+
+- Nama local SSA didefinisikan unik; operand mempunyai tipe yang sesuai.
+- Definisi mendominasi use biasa; jika satu block, definisi sebelum penggunaan.
+- Phi muncul sebelum instruksi non-phi dan incoming list sesuai predecessor.
+- Setiap block dalam definisi fungsi mempunyai terminator di akhir.
+- Tipe operand ret sesuai return type fungsi.
+- Branch bersyarat memakai i1.
+
+Source Verifier.cpp pinned memperiksa jumlah incoming phi terhadap predecessor edge, termasuk bila beberapa edge dari block sama: repeated incoming label harus membawa nilai identik. Tutorial graf sederhana bab ini tidak memerlukan kasus paralel itu.
+
+Contoh INVALID, sengaja tidak menjadi test eksekusi:
+
+```llvm
+define i32 @bad_dominance(i1 %c) {
+entry:
+  br i1 %c, label %a, label %b
+a:
+  %v = add i32 2, 3
+  br label %j
+b:
+  br label %j
+j:
+  ret i32 %v
+}
+```
+
+Path entry→b→j tidak melalui definisi v. Verifier harus menolak IR walaupun nilai v selalu 5 bila jalur a dilalui.
+
+Perbaiki dengan phi incoming 5 dari a dan nilai yang didefinisikan program asal dari b, misalnya 8 bila kontrak memang demikian. Jangan memilih 8 sembarang pada compiler nyata.
+
+Contoh phi dengan hanya satu incoming sementara block mempunyai dua predecessor juga invalid. Menghapus predecessor edge dari CFG mewajibkan memperbarui phi.
+
+Reproduksi negatif (simpan contoh invalid sebagai bad.ll):
+
+```sh
+llvm-as bad.ll -o bad.bc
+```
+
+Ekspektasi nonzero dan diagnostic verifier, bukan log yang sudah dijalankan. Jangan menjalankan modul invalid sebagai eksperimen hasil nilai.
+
+Sebaliknya, IR yang structurally valid dapat memuat division by zero atau flag yang dilanggar saat runtime. Verifier tidak membuktikan semua input memenuhi precondition itu. Test correctness menjalankan contoh defined dengan oracle, dan test transformasi memeriksa bentuk/semantic preservation sesuai kebutuhan.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa arti pruned SSA?
+
+**L2.** Apa arti liveness may?
+
+**L3.** Block x=2; y=x. Apakah x live-in berdasarkan block ini?
+
+**L4.** Block y=x; x=2. Apakah x live-in?
+
+**L5.** Persamaan OUT liveness memakai predecessor atau successor?
+
+**L6.** Mengapa mulai liveness dengan himpunan kosong?
+
+**L7.** Diamond A/B mendefinisikan x, J x=4; return x. Phi needed?
+
+**L8.** Diamond A/B mendefinisikan x, J return x. Phi needed?
+
+**L9.** Apa critical edge?
+
+**L10.** P→J, P hanya satu successor, J dua predecessor. Critical?
+
+**L11.** P dua successor, J satu predecessor. Critical?
+
+**L12.** Kenapa copy di akhir P pada critical edge berisiko?
+
+**L13.** Bagaimana split edge P→J?
+
+**L14.** Apakah critical edge membuat SSA invalid?
+
+**L15.** Apa mem2reg?
+
+**L16.** Apakah SSA virtual register adalah register fisik?
+
+**L17.** Entry alloca i32 dengan direct nonvolatile load/store sesuai tipe: kandidat?
+
+**L18.** Alloca pointer dikirim ke fungsi biasa: kandidat mem2reg?
+
+**L19.** Volatile load dari alloca: kandidat?
+
+**L20.** Apakah semua atomic local load selalu ditolak?
+
+**L21.** Apakah pass wrapper memilih global variable?
+
+**L22.** Apa kegunaan SROA?
+
+**L23.** from_memory(true) contoh IR?
+
+**L24.** from_memory(false)?
+
+**L25.** Apakah load tanpa store pasti bernilai nol?
+
+**L26.** Apa parallel copy?
+
+**L27.** a=2,b=9, parallel a←b,b←a. Hasil?
+
+**L28.** Serial a=b;b=a. Hasil?
+
+**L29.** Apa temporary untuk cycle?
+
+**L30.** Identity copy a←a perlu dilaksanakan?
+
+**L31.** Pending a←b,c←a. Mana destination aman dahulu?
+
+**L32.** Mengapa temporary harus nama unik?
+
+**L33.** Apa register coalescing?
+
+**L34.** Apakah verifier mengecek tipe ret?
+
+**L35.** Apakah phi boleh setelah instruksi add biasa?
+
+**L36.** Phi dua predecessor, satu incoming. Valid?
+
+**L37.** Apakah branch condition i32 valid LLVM?
+
+**L38.** Definisi hanya di blok A, penggunaan biasa J juga dapat dicapai B. Valid?
+
+**L39.** Apakah verifier membuktikan division by zero tak mungkin?
+
+**L40.** Mengapa invalid IR diuji dengan verifier, bukan dijalankan?
+
+#### Evaluasi mandiri
+
+4 poin per soal, target 32/40. Gunakan semantics edge dan snapshot source untuk parallel copy.
+
+**E1.** Hitung IN/OUT x untuk A:x=11;B:x=22; keduanya ke J:return x+9.
+
+**E2.** Ubah J menjadi x=9;return x; hitung live-in J dan phi.
+
+**E3.** CFG P→J,X; Q→J. P incoming x1, Q x2. Tempatkan copy khusus P.
+
+**E4.** Jelaskan hasil mem2reg untuk diamond store 19/31 lalu load.
+
+**E5.** Mengapa pointer escape mencegah promosi umum?
+
+**E6.** Parallel a←b,b←c,c←a, awal 1,2,3. Jadwal benar.
+
+**E7.** Parallel a←b,b←c,d←a; awal a=1,b=2,c=3,d=4. Jadwal.
+
+**E8.** Apa yang salah pada LLVM phi yang punya dua incoming dari predecessor sama dengan nilai berbeda?
+
+**E9.** Berikan dua jenis pengujian pass selain verifier.
+
+**E10.** Bukti ringkas termination copy scheduler.
+
+#### Kunci dan pembahasan
+
+**L1.** SSA yang menghindari phi untuk variabel yang tidak live-in.
+
+**L2.** Ada path penggunaan sebelum definisi ulang, bukan semua path.
+
+**L3.** Tidak karena x didefinisikan sebelum use.
+
+**L4.** Ya.
+
+**L5.** Successor.
+
+**L6.** Untuk least fixed point may analysis yang tumbuh monoton.
+
+**L7.** Tidak untuk x di J, incoming x tidak live.
+
+**L8.** Ya bila definisi berbeda dan x live-in.
+
+**L9.** Source punya >1 successor dan destination >1 predecessor.
+
+**L10.** Tidak.
+
+**L11.** Tidak.
+
+**L12.** Copy terjadi pula ketika P memilih successor lain.
+
+**L13.** Ganti P→J dengan P→K→J, update phi incoming label P menjadi K.
+
+**L14.** Tidak.
+
+**L15.** Promosi local memory allocation yang memenuhi syarat menjadi SSA values.
+
+**L16.** Tidak.
+
+**L17.** Ya, jika semua penggunaan memenuhi predicate.
+
+**L18.** Tidak menurut direct-use predicate umum.
+
+**L19.** Ditolak predicate.
+
+**L20.** Tidak, pinned predicate mengizinkan direct local atomic load/store sesuai syarat.
+
+**L21.** Tidak, entry-block alloca.
+
+**L22.** Memecah/menangani aggregate storage sehingga scalar promotion mungkin.
+
+**L23.** 19.
+
+**L24.** 31.
+
+**L25.** Tidak; bukan kontrak mem2reg atau LLVM.
+
+**L26.** Assignment yang seluruh source dibaca dari state lama.
+
+**L27.** a=9,b=2.
+
+**L28.** a=9,b=9, salah.
+
+**L29.** Lokasi baru untuk menyimpan nilai lama yang akan ditimpa.
+
+**L30.** Tidak pada model copy.
+
+**L31.** c karena tidak muncul sebagai source pending.
+
+**L32.** Agar tidak menimpa lokasi source/destination yang sudah ada.
+
+**L33.** Menggabungkan lokasi nilai jika aman terhadap interference untuk mengurangi move.
+
+**L34.** Ya.
+
+**L35.** Tidak.
+
+**L36.** Tidak.
+
+**L37.** Tidak, conditional branch memerlukan i1.
+
+**L38.** Tidak, definisi tidak mendominasi use.
+
+**L39.** Tidak.
+
+**L40.** Tidak memenuhi kontrak struktural; hasil eksekusi bukan oracle sah.
+
+**E1.** IN(J)={x}, OUT(A)=OUT(B)={x}, IN(A)=IN(B)=kosong karena x dibunuh/defined, phi x diperlukan.
+
+**E2.** USE(J) kosong, IN(J) kosong bila exit; phi x tidak dibutuhkan.
+
+**E3.** Split P→K→J; copy x←x1 di K, update phi label K, Q incoming tetap.
+
+**E4.** Phi di join memilih 19 dari left atau31 dari right, alloca/load/store lokal yang memenuhi syarat dihapus.
+
+**E5.** Akses dari luar jalur direct dapat membaca/mengubah lokasi; predicate tidak memiliki dasar menghapus memory state.
+
+**E6.** t=a; a=b; b=c; c=t; hasil2,3,1.
+
+**E7.** d=a terlebih dahulu; a=b; b=c; hasil a2,b3,d1.
+
+**E8.** Pinned verifier menolak duplicate incoming block dengan operand berbeda; edge count dan label harus cocok.
+
+**E9.** FileCheck bentuk transformasi sesuai maksud dan differential execution defined inputs terhadap oracle.
+
+**E10.** Setiap langkah aman menghapus satu pending; bila siklus, simpan tujuan dan ganti source ke temp sehingga tujuan itu tidak lagi source pending, memungkinkan penghapusan. Pending finite.
+
+#### Kredit sumber
+
+- K40 LLVM 21.1.8 pinned commit 2078da43e25a4623cab2d0d60decddf709aaea28 actual [Mem2Reg.cpp](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/lib/Transforms/Utils/Mem2Reg.cpp), [PromoteMemoryToRegister.cpp](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/lib/Transforms/Utils/PromoteMemoryToRegister.cpp), fungsi isAllocaPromotable, ComputeLiveInBlocks, RenamePass dan IDF usage; [Verifier.cpp](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/lib/IR/Verifier.cpp) visitBasicBlock/visitBranchInst/visitReturnInst, [Kaleidoscope Ch7](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/tutorial/MyFirstLanguageFrontend/LangImpl07.rst) mutable variables and mem2reg (historical typed-pointer exposition contrasted with pinned actual code), LangRef phi/wellformedness. Semua contoh dibuat sendiri.
+- K41 [Cornell CS4120 Spring2026 Reaching definitions and SSA](https://courses.cs.cornell.edu/courses/cs4120/2026sp/notes/reachdef/index.html), actual converting to/from SSA, live-in criterion dan coalescing. K42 [Cytron et al. 1991](https://www.cs.utexas.edu/~pingali/CS380C/2010/papers/ssaCytron.pdf), §4–5 pp465–473, penempatan/rename; model copy scheduler mandiri.
+- K39 MIT6.035 [Lec10 dataflow](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/be85c47286095ba746869450318469a7_MIT6_035S10_lec10.pdf), analisis fixed point dan tradeoff informasi pada merge. Program Python/LLVM ditandai untuk CI; resep opt/as dan diagnostic adalah prediksi, bukan log yang telah dijalankan.
+
+Audit independen model parallel-copy melalui JavaScript: 723 perbandingan nilai pada seluruh permutasi lokasi 1–5 dan contoh chain/cycle. Python dan IR CI tetap terpisah.
+
+### Bab 7.1 A — Membaca LLVM IR dengan kontrak semantik
+
+LLVM IR merupakan intermediate representation bertipe dan berbasis SSA. Kita memakai LLVM 21.1.8, source commit 2078da43e25a4623cab2d0d60decddf709aaea28. Contoh lengkap ditandai untuk compile/run CI pada O0 dan O2. Listing ilustrasi bukan hasil tool yang sudah dijalankan.
+
+#### CTE07.01 — LLVM module, function, basic block dan types
+
+IR (*Intermediate Representation*) berarti bentuk perantara. Ia bukan bahasa source C dan bukan encoding ISA tertentu.
+
+LLVM menyediakan representasi dalam memori compiler, textual IR dan bitcode. Ketiganya merepresentasikan konsep IR yang sama, tetapi file binary bitcode bukan file object executable.
+
+Module adalah unit berisi fungsi, global dan informasi tingkat modul. Kata *module* dari Latin *modulus*, ukuran kecil atau bagian. Fungsi memiliki signature (tipe hasil, daftar parameter), attributes dan body dari basic blocks bila didefinisikan.
+
+```llvm
+define i32 @increment(i32 %x) {
+entry:
+  %y = add i32 %x, 1
+  ret i32 %y
+}
+```
+
+@increment ialah nama global fungsi. %x adalah parameter local SSA; %y ialah nilai hasil add. Label entry menamai basic block. ret adalah terminator.
+
+Declaration tidak memiliki body. Misal declare i32 @external_fn(i32) menjanjikan signature; untuk eksekusi, definisi harus tersedia jika fungsi dipanggil. Jangan menyimpulkan declaration berarti library sudah dilink.
+
+Tipe integer iN menyatakan bit width, bukan tanda signed. i1 satu bit, i8 delapan, i32 32. Floating-point LLVM mempunyai tipe tersendiri seperti float/double. ptr adalah pointer; [4 x i32] array; {i8,i32} struct; <4 x i32> vector. Ukuran layout agregat bergantung DataLayout.
+
+Basic block adalah urutan instruksi dengan control transfer pada terminator. Satu fungsi dapat memiliki banyak block. Entry tidak mempunyai predecessor. Phi di awal block menggabungkan nilai dari edge yang masuk.
+
+Epistemologi: parser dan verifier memastikan banyak syarat bentuk IR. Target code generation dan validitas input runtime adalah pertanyaan berikutnya.
+
+#### CTE07.02 — LLVM integer, poison, undef, freeze dan flags
+
+Integer iN memuat pola bit, dipakai menurut instruksi. Add biasa menghitung residu:
+
+```math
+y=(a+b)\bmod 2^N.
+```
+
+Misal add i8 255,2 memberi pola 0x01, yakni 1. Jika interpretasi signed, 0xff berarti -1.
+
+Flags nuw (*no unsigned wrap*) dan nsw (*no signed wrap*) adalah janji yang memengaruhi semantik. Add nsw i8 127,1 menghasilkan poison, karena 128 tidak masuk rentang signed i8. Add nuw i8 255,1 menghasilkan poison karena unsigned overflow. Tanpa flag, kedua operasi menghasilkan bit pattern sesuai modulo.
+
+Poison adalah deferred invalid value: banyak instruksi yang menerima poison menghasilkan poison lagi. Ia bukan bilangan spesifik, exception object atau trap yang selalu terjadi langsung ketika nilai dibuat. Penggunaan poison pada kondisi branch, pointer dereference atau posisi noundef, misalnya, dapat memicu immediate UB.
+
+Undef menyatakan nilai tipe tersebut yang tidak ditentukan; setiap penggunaan transitive dapat melihat nilai berbeda. Jangan memakai undef sebagai pengganti angka nol atau random generator. Manual UB LLVM merekomendasikan membatasi undef pada kebutuhan seperti load memori uninitialized.
+
+Freeze menghentikan propagation undef/poison. Ia menghasilkan suatu nilai arbitrer tetapi tetap untuk seluruh use dari eksekusi dinamis freeze yang sama. Freeze input yang sudah konkret menghasilkan input itu. Dua freeze terpisah dapat menghasilkan nilai berbeda. Freeze pointer poison/undef tidak mengubahnya menjadi pointer yang sah untuk dereference.
+
+Contoh thought experiment: x=freeze i8 poison. Kita tidak tahu x. Tetapi x+x modulo 256 selalu genap karena dua operand adalah nilai tetap yang sama. Ini berbeda dari dua use undef, yang bisa berbeda.
+
+##### Immediate UB berbeda dari poison
+
+sdiv i32 dengan divisor nol adalah immediate UB. Overflow pembagian signed terkecil oleh -1 juga UB. sdiv exact menghasilkan poison jika quotient perlu pembulatan pada operasi pembagian yang valid.
+
+Shift i8 dengan count 8 menghasilkan poison. Jumlah shift tidak otomatis di-mask seperti pada beberapa ISA. LLVM frontend yang mengimplementasikan bahasa dengan masked shift harus menyesuaikan operand.
+
+Branch dengan condition poison atau undef adalah UB; freeze pada condition deferred dapat membuat pilihan cabang nondeterministik tetapi konsisten dengan nilai freeze. Jangan menguji program UB untuk mengetahui hasil angka universal.
+
+Poison tidak selalu merambat melalui select pada arm yang tak dipilih. Contoh test berikut sengaja menggunakan poison hanya pada arm yang tidak dipilih dan freeze yang aman. Tidak ada immediate UB yang dieksekusi.
+
+<!-- llvm-ir-test: cte07-defined-integers-poison -->
+```llvm
+define i32 @main() {
+entry:
+  %wrap = add i8 255, 2
+  %w = icmp eq i8 %wrap, 1
+  %p = add nsw i8 127, 1
+  %v = select i1 false, i8 %p, i8 42
+  %s = icmp eq i8 %v, 42
+  %f = freeze i8 poison
+  %same = icmp eq i8 %f, %f
+  %double = add i8 %f, %f
+  %low = and i8 %double, 1
+  %even = icmp eq i8 %low, 0
+  %div = sdiv i8 -7, 2
+  %d = icmp eq i8 %div, -3
+  %a = and i1 %w, %s
+  %b = and i1 %same, %even
+  %c = and i1 %a, %b
+  %ok = and i1 %c, %d
+  %status = select i1 %ok, i32 0, i32 1
+  ret i32 %status
+}
+```
+
+Oracle tidak menebak nilai konkret freeze. Ia hanya memeriksa properti yang berlaku untuk setiap pilihannya. Expected exit 0, baik O0 maupun O2; gate compiler menjalankan test.
+
+#### CTE07.03 — Opaque pointer, alloca, load/store dan GEP
+
+*Opaque* dari Latin *opacus*, tidak tembus pandang. Opaque pointer ptr tidak menyimpan tipe pointee di dalam tipe pointer. Ia masih memiliki address space. Instruksi load/store/GEP menyatakan tipe operasinya sendiri.
+
+LLVM 17 dan setelahnya hanya mendukung opaque pointers. Dokumen OpaquePointers.rst 21.1.8 masih menyimpan bagian sejarah transisi LLVM15/16; jangan menerapkan flag typed-pointer lama pada LLVM21.
+
+Alloca membuat object penyimpanan lokal pada frame fungsi dan mengembalikan pointer. Isinya uninitialized sampai ditulis. Store menulis nilai; load membaca nilai dari lokasi yang sah sesuai tipe akses, ukuran, lifetime dan alignment.
+
+```llvm
+%p = alloca i32, align 4
+store i32 37, ptr %p, align 4
+%x = load i32, ptr %p, align 4
+```
+
+Hasil x=37. p hanya punya satu definisi SSA, tetapi objek yang ditunjuk dapat ditulis ulang.
+
+Alignment adalah syarat mengenai batas alamat. Menjanjikan align 8 ketika alamat hanya memiliki alignment 4 dapat menghasilkan UB. Alignment 1 tidak mengizinkan pointer invalid atau out-of-bounds; ia hanya tidak menambah syarat alignment yang lebih ketat.
+
+GEP (*getelementptr*) menghitung alamat, tidak membaca atau menulis memori. Ia membutuhkan source element type. Indeks pertama melangkah dalam object bertipe tersebut; indeks berikut memilih bagian dari aggregate. Indeks struct harus konstanta i32, sedangkan array/pointer indexing memakai integer yang diizinkan.
+
+Asumsikan array [3 x i32] dan target i32 allocation size 4 byte. GEP indeks 0,2 memberi offset:
+
+```math
+0\cdot 12+2\cdot4=8\ \text{byte}.
+```
+
+Indeks pertama 0 berarti object array yang sekarang. Indeks kedua 2 berarti elemennya yang ketiga. Indeks pertama 1 akan melangkah satu keseluruhan array ukuran 12.
+
+Inbounds merupakan janji tentang perhitungan pointer/objek dan no-wrap yang terikat aturan LangRef, bukan pemeriksaan batas runtime. Bila syarat nonzero-index inbounds dilanggar, GEP menghasilkan poison. Pointer one-past dapat dihitung dalam kondisi sah tetapi tidak boleh di-load sebagai objek biasa. GEP tanpa inbounds pun tidak menjadikan arbitrary address sah untuk dereference.
+
+Untuk struct yang menyimpan pointer sebagai field, satu GEP menghitung alamat field; load ptr memperoleh pointer isi field; GEP berikutnya menghitung alamat subelement. GEP tidak otomatis melakukan load pointer internal.
+
+Contoh:
+
+<!-- llvm-ir-test: cte07-gep-memory -->
+```llvm
+define i32 @main() {
+entry:
+  %arr = alloca [3 x i32], align 4
+  %p0 = getelementptr inbounds [3 x i32], ptr %arr, i32 0, i32 0
+  %p1 = getelementptr inbounds [3 x i32], ptr %arr, i32 0, i32 1
+  %p2 = getelementptr inbounds [3 x i32], ptr %arr, i32 0, i32 2
+  store i32 11, ptr %p0, align 4
+  store i32 17, ptr %p1, align 4
+  store i32 23, ptr %p2, align 4
+  %a = load i32, ptr %p0, align 4
+  %b = load i32, ptr %p1, align 4
+  %c = load i32, ptr %p2, align 4
+  %s1 = add i32 %a, %b
+  %s2 = add i32 %s1, %c
+  %ok = icmp eq i32 %s2, 51
+  %status = select i1 %ok, i32 0, i32 1
+  ret i32 %status
+}
+```
+
+Semua element diinisialisasi sebelum dibaca. Test menghitung hasil, bukan membandingkan alamat pointer secara integer.
+
+#### CTE07.04 — Arithmetic, comparison, branch, select dan PHI
+
+Add/sub/mul integer tanpa flags mempertahankan residu bit width. udiv dan sdiv memilih interpretasi quotient berbeda. Logical right shift lshr mengisi nol, arithmetic right shift ashr mempertahankan tanda.
+
+Icmp membandingkan integer atau pointer menurut predicate. Untuk integer i8 0xff dan 3, icmp slt benar, icmp ult salah, icmp eq salah. Hasil scalar icmp adalah i1.
+
+Branch br i1 condition,label true,label false memindahkan kontrol. Select mengambil nilai tanpa membuat CFG branch. Phi memilih incoming berdasarkan edge.
+
+Perbedaan penting: select bukan lazy evaluator bagi instruksi yang sudah didefinisikan sebelum select. Contoh berikut aman hanya jika d bukan nol pada semua input yang mencapai udiv, bukan hanya ketika c true:
+
+```llvm
+%q = udiv i32 20, %d
+%r = select i1 %c, i32 %q, i32 1
+```
+
+Ini potongan ilustratif, bukan test. Jika d=0 dan c=false, udiv telah melakukan immediate UB sebelum select. Agar semantik source short-circuit terjaga, buat branch yang menjalankan division hanya pada jalur yang membutuhkan dan membuktikan divisor tidak nol.
+
+Contoh CFG aman: compare d dengan nol, branch zero→return 1, nonzero→division. Jika ingin merge, gunakan phi 1 dari zero serta quotient dari nonzero.
+
+Untuk poison pada arm select yang tidak dipilih, situasinya berbeda karena poison ialah deferred value. Jangan menyamakan dua jenis UB.
+
+#### CTE07.05 — Call, calling convention, attributes dan linkage
+
+Call menggunakan signature fungsi dan argumen. Calling convention LLVM harus cocok antara caller dan callee yang benar-benar terpilih; default ccc mengikuti C ABI target. fastcc menggunakan kesepakatan LLVM/target sendiri, bukan ABI stabil untuk external C interface.
+
+Linkage memengaruhi identitas dan visibility symbol saat linking. Internal memberi lingkup module (dapat muncul sebagai local object symbol), private lebih terbatas pada module dan tidak muncul sebagai simbol object biasa. External declaration/definition dapat di-resolve lintas modul sesuai kontrak. Weak/linkonce/ODR semantics lebih kompleks; jangan menganggap semua definisi duplikat boleh digabung tanpa syarat.
+
+Attribute adalah janji yang dapat berpengaruh pada ABI atau optimisasi. Misal signext/zeroext memberi kebutuhan extension sesuai ABI, byval/sret memberi aturan passing terkait memori. Atribut ABI harus cocok pada deklarasi/definisi dan call-site ketika diperlukan.
+
+noundef menjanjikan representasi nilai tidak mengandung undef atau poison pada posisi yang ditandai. nonnull terkait pointer tidak null, bukan otomatis dereferenceable. memory(none) meniadakan efek memory yang teramati dari luar fungsi; alokasi lokal dan pembacaan konstanta global dapat tetap sah sesuai LangRef. nounwind tidak memberi jaminan fungsi kembali normal atau tidak trap; kontraknya tentang unwinding.
+
+Atribut noalias argumen adalah jaminan akses untuk lokasi yang dimodifikasi, mirip konsep restrict, bukan pernyataan semua pointer berbeda. Atribut yang lebih kuat daripada kenyataan membuat transformasi optimizer sah berdasarkan janji yang salah, sehingga program dapat rusak.
+
+Contoh fungsi internal murni penjumlahan:
+
+```llvm
+define internal i32 @sum(i32 %a, i32 %b) memory(none) {
+entry:
+  %v = add i32 %a, %b
+  ret i32 %v
+}
+```
+
+Call i32 @sum(i32 4,i32 9) menghasilkan 13. Tidak ada klaim optimizer harus inline. Jenis linkage internal membatasi akses simbol, bukan larangan memakai fungsi dalam module.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa tiga representasi LLVM IR?
+
+**L2.** Apakah bitcode sama dengan executable?
+
+**L3.** Apa prefix nama fungsi global?
+
+**L4.** Apa prefix nilai SSA local?
+
+**L5.** Apa beda declaration dan definition?
+
+**L6.** Apa tipe hasil icmp scalar?
+
+**L7.** Apakah i32 menyatakan signed secara otomatis?
+
+**L8.** Apa tipe [4 x i32]?
+
+**L9.** Apa tipe <4 x i32>?
+
+**L10.** Apa peran terminator?
+
+**L11.** add i8 250,10 tanpa flags?
+
+**L12.** add i8 127,1 tanpa flags, interpretasi signed?
+
+**L13.** add nsw i8 127,1?
+
+**L14.** add nuw i8 255,1?
+
+**L15.** Apakah poison berarti trap langsung saat dibuat?
+
+**L16.** Apa dua penggunaan yang dapat memicu UB dari poison?
+
+**L17.** Apakah dua use undef selalu sama?
+
+**L18.** Apakah dua use dari satu freeze yang sama selalu sama secara dinamis?
+
+**L19.** Apakah dua freeze berbeda pasti sama?
+
+**L20.** Freeze poison pointer membuat pointer dereferenceable?
+
+**L21.** sdiv i8 -7,2?
+
+**L22.** sdiv i8 -128,-1?
+
+**L23.** shl i8 1,8?
+
+**L24.** select false, poison, 9?
+
+**L25.** Apakah br i1 undef legal execution?
+
+**L26.** Apa arti ptr tanpa pointee type?
+
+**L27.** Apakah LLVM21 mendukung -opaque-pointers=0 sebagai mode typed pointer?
+
+**L28.** Apakah alloca selalu mengisi nol?
+
+**L29.** Apa beda load dan store?
+
+**L30.** Apakah GEP sendiri akses memori?
+
+**L31.** GEP [3 x i32], index0,2 pada layout size4. Offset?
+
+**L32.** GEP [3 x i32], index1 pada size4. Offset?
+
+**L33.** Apakah inbounds memeriksa batas runtime secara otomatis?
+
+**L34.** Apakah one-past pointer boleh dibaca sebagai element?
+
+**L35.** icmp slt i8 255,3?
+
+**L36.** icmp ult i8 255,3?
+
+**L37.** Apakah select menghilangkan immediate UB instruksi sebelum select?
+
+**L38.** Apa beda phi dan select?
+
+**L39.** Default LLVM calling convention?
+
+**L40.** Apakah nonnull berarti memory dereferenceable?
+
+#### Evaluasi mandiri
+
+4 poin per soal, target 32/40 (metode 2, hasil 2). Jangan membuat nilai konkret untuk poison/undef. Jelaskan deferred dan immediate UB terpisah.
+
+**E1.** Tentukan 3 kasus add i8 255,1: plain, nuw, nsw.
+
+**E2.** Tentukan add i8 120,10 plain/nsw/nuw.
+
+**E3.** Mengapa freeze lalu add x,x selalu genap i8?
+
+**E4.** Mengapa mengganti select false,poison,7 dengan and/or arbitrary bisa tidak sah?
+
+**E5.** Safe division function mengembalikan 1 saat d=0. Mengapa hoist udiv sebelum branch salah?
+
+**E6.** Perbaiki GEP struct {i32,ptr} untuk membaca int dari array pointer field.
+
+**E7.** Apakah load i64 dari ptr yang baru disimpan i32 selalu sah?
+
+**E8.** Beri contoh kontrak call yang tidak cocok di dua unit.
+
+**E9.** Apa maksud memory(none) secara presisi?
+
+**E10.** Mengapa verifier lulus bukan bukti atribut benar?
+
+#### Kunci dan pembahasan
+
+**L1.** In-memory IR, textual IR, bitcode.
+
+**L2.** Tidak, perlu toolchain codegen/link untuk native executable.
+
+**L3.** @.
+
+**L4.** %.
+
+**L5.** Declaration signature tanpa body; definition memuat body.
+
+**L6.** i1.
+
+**L7.** Tidak, interpretasi dari opcode/predicate.
+
+**L8.** Array empat elemen i32.
+
+**L9.** Vector empat lane i32.
+
+**L10.** Menentukan control flow atau terminasi block.
+
+**L11.** 4 modulo256.
+
+**L12.** Pola0x80, -128.
+
+**L13.** Poison.
+
+**L14.** Poison.
+
+**L15.** Tidak, deferred invalid value; penggunaan tertentu menyebabkan immediate UB.
+
+**L16.** Kondisi br dan pointer dereference; juga noundef posisi.
+
+**L17.** Tidak.
+
+**L18.** Ya, dalam satu eksekusi freeze.
+
+**L19.** Tidak.
+
+**L20.** Tidak.
+
+**L21.** -3.
+
+**L22.** Immediate UB, signed quotient overflow.
+
+**L23.** Poison, count >= width.
+
+**L24.** 9 (selama tipe dan condition valid).
+
+**L25.** Tidak, UB.
+
+**L26.** Tipe pointer opaque, tipe akses ada pada instruksi.
+
+**L27.** Tidak, sejarah flags LLVM15/16 tidak berlaku.
+
+**L28.** Tidak.
+
+**L29.** Load membaca nilai, store menulis memori.
+
+**L30.** Tidak, perhitungan alamat.
+
+**L31.** 8 byte.
+
+**L32.** 12 byte.
+
+**L33.** Tidak, janji semantik; pelanggaran menghasilkan poison.
+
+**L34.** Tidak, hanya perhitungan pointer dalam batas yang sah.
+
+**L35.** True (-1<3).
+
+**L36.** False.
+
+**L37.** Tidak.
+
+**L38.** Phi berdasarkan predecessor edge; select berdasarkan nilai condition tanpa branching.
+
+**L39.** ccc sesuai target C ABI.
+
+**L40.** Tidak.
+
+**E1.** Plain0; nuw poison; nsw 0 karena -1+1=0 signed tanpa overflow.
+
+**E2.** Plain130 (signed -126), nsw poison, nuw 130 karena unsigned masih muat.
+
+**E3.** Nilai sama dua use, 2x mod256 genap; tidak berlaku untuk dua use undef.
+
+**E4.** Select memblokir poison arm tidak dipilih, operasi biasa mungkin menyebarkannya.
+
+**E5.** Pada d=0 program source defined returns1, hoisting melakukan immediate UB bahkan bila select memilih1.
+
+**E6.** GEP struct index0,1; load ptr dari alamat field; GEP i32 dari pointer hasil load dengan indeks; load i32 bila valid.
+
+**E7.** Tidak. Pointer sama tidak menyatakan ukuran/provenance/init valid untuk 8 byte.
+
+**E8.** Caller ccc dan callee fastcc tanpa kesesuaian, atau ABI attributes yang diperlukan berbeda; dapat UB.
+
+**E9.** Tidak ada efek memory eksternal yang teramati; internal alloca dan baca global constant yang diizinkan tidak melanggar.
+
+**E10.** Verifier memeriksa bentuk dan tipe; janji dinamis seperti noundef/noalias serta validitas pointer memerlukan semantik dan input.
+
+#### Kredit sumber
+
+- K40 LLVM 21.1.8 commit 2078da43e25a4623cab2d0d60decddf709aaea28 actual [LangRef](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst): High Level Structure/Functions, Integer/Pointer Types, Undefined/Poison Values, add/shl/sdiv/freeze/load/store/alloca/getelementptr/icmp/br/select/phi/call, Linkage Types, Calling Conventions, Parameter and Function Attributes.
+- K40 actual [UndefinedBehavior.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/UndefinedBehavior.rst), immediate/deferred, undef, poison select, freeze, [OpaquePointers.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/OpaquePointers.rst), type and Version Support, [GetElementPtr.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/GetElementPtr.rst), first index and dereference. Contoh adalah original; test tidak menjalankan immediate UB dan tidak mengasumsikan nilai freeze.
+
+Audit matematika bit i8 melalui JavaScript/BigInt: 196.608 pemeriksaan terhadap semua pasangan operand, modulo dan kondisi overflow signed/unsigned. Semantik poison/freeze diuji oleh gate LLVM, bukan disimpulkan dari JS.
+
+### Bab 7.1 B — Target, metadata, toolchain dan verifikasi IR
+
+Setelah mengenal instruksi, kita mempelajari informasi yang diperlukan saat IR diproses dan diturunkan menuju kode mesin. Target dan metadata adalah bagian dari kontrak, bukan dekorasi yang boleh diabaikan.
+
+#### CTE07.06 — DataLayout, target triple dan address spaces
+
+*Layout* berarti susunan. DataLayout menjelaskan bagaimana tipe dan pointer direpresentasikan dalam memori target. Target triple menggambarkan arsitektur, vendor, OS dan sering environment. Dua konsep saling terkait tetapi bukan informasi yang identik.
+
+Contoh ilustratif string layout, bukan seluruh layout target nyata:
+
+```llvm
+target datalayout = "e-p:64:64:64:32-i32:32-S128"
+```
+
+Baca komponen:
+- e: little-endian.
+- p:64:64:64:32: pointer address space default mempunyai representation size 64 bit, ABI alignment 64 bit, preferred alignment 64 bit, index size 32 bit.
+- i32:32: tipe integer i32 memiliki ABI alignment 32 bit.
+- S128: stack natural alignment 128 bit.
+
+Jangan menganggap semua pointer memiliki ukuran dan index size sama. Di sini ukuran representasi 64 tidak berarti arithmetic indeks 64. Tampilan DataLayout harus konsisten dengan target backend.
+
+Target triple contoh x86_64-unknown-linux-gnu. x86_64 menyatakan arsitektur, unknown vendor, linux OS, gnu environment. Nama tidak dengan sendirinya memilih semua instruction extensions atau CPU model; compiler flags dan target machine menyediakan informasi tambahan.
+
+##### Menghitung layout sederhana
+
+Anggap layout little-endian dengan i8 size/alignment 1 byte, i32 size/alignment 4 byte, dan struct menggunakan padding minimum. Struct tidak packed {i8,i32,i8}:
+
+- field pertama offset 0.
+- field kedua offset 4 setelah padding 3.
+- field ketiga offset 8.
+- ukuran minimum sampai byte 8 adalah 9; ukuran total dibulatkan kelipatan alignment 4, menjadi 12 byte.
+
+```math
+\operatorname{alignUp}(x,a)
+=a\left\lceil\frac{x}{a}\right\rceil.
+```
+
+Packed struct LLVM <{i8,i32,i8}> pada model ini menyimpan field berturut-turut tanpa padding internal, total 6. Tetapi alignment akses aktual perlu disesuaikan. Jangan memakai load align4 tanpa bukti alamat memenuhi.
+
+Address space memberi kategori lokasi yang dibedakan target. ptr addrspace(3) bukan ptr addrspace(0). GEP mempertahankan address space. Addrspacecast memiliki semantik dan dukungan target; bukan izin menulis cast arbitrary.
+
+Non-integral pointer dapat mempunyai metadata eksternal atau representasi tidak stabil; ptrtoint/inttoptr tidak selalu bisa diperlakukan sebagai invers sempurna atau disisipkan sembarangan. Jangan mengimplementasikan seluruh pointer analysis dengan menganggap semua pointer adalah integer 64 bit.
+
+Epistemologi: untuk mengklaim layout, baca DataLayout aktual module dan target ABI; perhitungan contoh ini hanya konsekuensi asumsi yang dinyatakan. Jangan memaksakan string layout ilustratif ke test host tanpa alasan.
+
+#### CTE07.07 — Intrinsic, metadata dan debug information
+
+*Intrinsic* berasal dari Latin yang menunjuk sifat dari dalam. LLVM intrinsic merupakan operasi dengan nama dan semantik khusus yang dikenal compiler, memakai prefix llvm. Ia tidak sama dengan fungsi library biasa yang bebas kita definisikan.
+
+Contoh llvm.ctpop menghitung jumlah bit 1. Overflow intrinsic mengembalikan hasil residu sekaligus indikator overflow. Berbeda dari flag nuw, overflow pada uadd.with.overflow tidak menyebabkan poison hanya karena overflow; indikator memberi informasi untuk menangani hasil.
+
+Contoh uadd.with.overflow.i8 pada 250+10 memberi pasangan {4,true}. Ini berguna untuk implementasi checked arithmetic dari bahasa sumber.
+
+Metadata adalah informasi tambahan, ditulis dengan !identifier. Ia dapat memberi debug location atau properti semantik yang digunakan optimizer. Tidak semua metadata bebas dihapus atau dimodifikasi; LangRef menentukan kategori dan aturan preservasi.
+
+Contoh metadata range (potongan ilustratif):
+
+```llvm
+%v = load i8, ptr %p, align 1, !range !0
+!0 = !{i8 3, i8 9}
+```
+
+Interval [3,9) berisi 3,4,5,6,7,8. Bila hasil load di luar interval tersebut, LangRef menetapkan poison. Metadata bukan validasi range otomatis yang akan membuang nilai salah dengan status error. Pemberian range yang salah dapat mengubah perilaku program.
+
+Debug information mempertahankan pemetaan antara source language dan IR/native code. Metadata seperti DICompileUnit, DISubprogram dan DILocation membawa informasi unit, fungsi dan posisi source. Attachment !dbg menghubungkan instruksi dengan lokasi. Pinned LLVM 21.1.8 memakai debug records seperti #dbg_value untuk representasi informasi nilai, berdampingan dengan sejarah debug intrinsics. Debug record bukan instruksi komputasi; jangan menghitungnya sebagai pekerjaan CPU.
+
+SourceLevelDebugging menjelaskan format ini dan konsumen backend DWARF/CodeView. Optimizer harus menjaga informasi semantik debug yang dapat dipertahankan saat mengganti atau menghapus instruksi. Debugger mungkin menampilkan optimized-out variable; jangan menyamakan hilangnya storage dengan bug aritmetika.
+
+Contoh intrinsic lengkap tanpa metadata yang menyalahi kontrak:
+
+<!-- llvm-ir-test: cte07-intrinsic-overflow -->
+```llvm
+declare i8 @llvm.ctpop.i8(i8)
+declare {i8, i1} @llvm.uadd.with.overflow.i8(i8, i8)
+define i32 @main() {
+entry:
+  %count = call i8 @llvm.ctpop.i8(i8 181)
+  %cntok = icmp eq i8 %count, 5
+  %pair = call {i8, i1} @llvm.uadd.with.overflow.i8(i8 250, i8 10)
+  %s = extractvalue {i8, i1} %pair, 0
+  %carry = extractvalue {i8, i1} %pair, 1
+  %resok = icmp eq i8 %s, 4
+  %part = and i1 %cntok, %resok
+  %ok = and i1 %part, %carry
+  %status = select i1 %ok, i32 0, i32 1
+  ret i32 %status
+}
+```
+
+181 adalah biner 10110101 dengan lima bit satu. Kedua intrinsic generic tidak membutuhkan target khusus pada contoh ini; gate Clang menguji outcome.
+
+#### CTE07.08 — Bitcode, textual IR, llvm-as/dis dan verifier
+
+Bitcode ialah serialisasi representasi LLVM untuk penyimpanan/pertukaran. Textual IR dapat dibaca manusia dalam .ll. llvm-as menerjemahkan .ll menjadi .bc, sedangkan llvm-dis mengembalikannya menjadi bentuk textual. llvm-as bukan assembler native yang menghasilkan machine-code object.
+
+Reproduksi ilustratif dengan tool LLVM 21.1.8:
+
+```sh
+llvm-as --version
+llvm-as intrinsic.ll -o intrinsic.bc
+llvm-dis intrinsic.bc -o regenerated.ll
+opt -passes=verify -disable-output regenerated.ll
+```
+
+Simpan modul lengkap sebelumnya sebagai intrinsic.ll. Expected status sukses. Perbandingan byte-per-byte .ll tidak selalu relevan karena printer dapat mengubah whitespace, penamaan temporaries dan format. Bandingkan struktur/perilaku yang diperlukan.
+
+Verifier menolak ill-formed IR, bukan seluruh program yang mengandung dynamic UB. Pada IR yang invalid, tujuan test adalah diagnostic/exit nonzero. Pada IR valid yang berkontrak input tertentu, tujuan test adalah behavior. Jangan mencampurkan keduanya.
+
+Jika llvm-dis gagal pada bitcode dari versi lain, catat versi producer/consumer dan compatibility support. Jangan menganggap setiap versi bitcode dapat dibaca oleh semua tool tanpa syarat.
+
+#### CTE07.09 — Clang IR lowering dan correct use of opt/llc
+
+*Lowering* berarti menurunkan representasi abstrak menjadi operasi yang lebih dekat target. Frontend Clang menerjemahkan C/C++/ObjC ke LLVM IR setelah parsing dan semantic analysis, lalu pipeline optimizer dan backend menyiapkan codegen.
+
+Buat source increment.c:
+
+```c
+unsigned inc(unsigned x) { return x+1u; }
+```
+
+Perintah yang dapat diulang, belum dieksekusi pada lingkungan naskah:
+
+```sh
+clang --version
+clang -std=c17 -O0 -S -emit-llvm increment.c -o inc-O0.ll
+clang -std=c17 -O2 -S -emit-llvm increment.c -o inc-O2.ll
+clang -std=c17 -O2 -c -emit-llvm increment.c -o inc.bc
+```
+
+O0 sering menghasilkan alloca/load/store dan naskah yang lebih dekat source, tetapi bukan jaminan zero transformation. O2 dapat menghapus penyimpanan dan memberi IR ringkas. Jangan menulis expected literal naming berdasarkan tebakan.
+
+Jika ingin demonstrasi pass tunggal, gunakan modul manual from_memory pada bab 6 yang tidak memuat optnone. Output Clang -O0 dapat mempunyai attribute optnone; pass optimisasi mungkin dilewati. Jangan menyimpulkan mem2reg rusak hanya karena fungsi optnone tidak berubah.
+
+```sh
+opt -print-passes
+opt -S -passes=mem2reg -verify-each memory.ll -o promoted.ll
+opt -S -passes='default<O2>' memory.ll -o optimized.ll
+llc -filetype=asm optimized.ll -o optimized.s
+llc -filetype=obj optimized.ll -o optimized.o
+```
+
+opt menjalankan transformasi/analisis IR. llc menurunkan IR ke assembly atau object sesuai target (bila mode didukung). llc bukan linker; object membutuhkan linking dan runtime yang sesuai. Untuk module yang mempunyai main tanpa external reference tambahan, clang dapat menjadi driver link native.
+
+```sh
+clang -O0 memory.ll -o memory-O0
+clang -O2 memory.ll -o memory-O2
+./memory-O0
+./memory-O2
+```
+
+Catat versi seluruh tools; jangan mencampurkan clang21 dengan opt versi lain tanpa alasan. Hindari menjalankan cross-target executable sebagai native. New pass manager mendukung pipeline -passes; urutan, nesting module/function dan available passes penting. Jangan mengklaim pass O2 identik dengan Clang O2 yang mempunyai konfigurasi frontend/target sendiri.
+
+#### CTE07.10 — IR semantics differential tests dan regression
+
+Regression test menjaga agar perilaku bug yang pernah ditemukan tidak muncul kembali. Differential test membandingkan implementasi dengan oracle. Untuk compiler, kita juga ingin test bentuk transformasi dan validitas IR.
+
+LLVM TestingGuide membedakan unit tests, regression tests di llvm/test yang dijalankan lit, dan whole-program test-suite. lit membaca instruksi RUN dan melaporkan kegagalan. FileCheck memeriksa pola output, bukan eksekusi semantik program.
+
+Contoh mini regression test bentuk transformasi (belum dijalankan secara terpisah):
+
+```llvm
+; RUN: opt -S -passes=instcombine %s | FileCheck %s
+define i32 @identity(i32 %x) {
+entry:
+  %v = add i32 %x, 0
+  ret i32 %v
+}
+; CHECK-LABEL: define i32 @identity(
+; CHECK-NOT: add
+; CHECK: ret i32 %x
+```
+
+Prediksi test: instcombine menghapus add 0. CHECK-LABEL membatasi fungsi; CHECK-NOT berlaku pada daerah antara positive checks terkait. Cocokkan keluaran actual tool sebelum menyebut test lulus. Hindari pola terlalu rapuh seperti ID temporaries bila tidak penting.
+
+Differential test berikut memeriksa seluruh pasangan i8 unsigned dengan overflow intrinsic versus aritmetika i16 yang cukup lebar. Input 0..255, jumlah terbesar 510; i16 tidak overflow. Sum modulo dihitung berbeda melalui trunc, flag melalui compare >255. Seluruh 65536 pasangan diuji dengan satu loop.
+
+<!-- llvm-ir-test: cte07-uadd-differential -->
+```llvm
+declare {i8, i1} @llvm.uadd.with.overflow.i8(i8, i8)
+define i32 @main() {
+entry:
+  br label %loop
+loop:
+  %index = phi i32 [0, %entry], [%next, %advance]
+  %high = lshr i32 %index, 8
+  %a = trunc i32 %high to i8
+  %b = trunc i32 %index to i8
+  %pair = call {i8, i1} @llvm.uadd.with.overflow.i8(i8 %a, i8 %b)
+  %sum = extractvalue {i8, i1} %pair, 0
+  %carry = extractvalue {i8, i1} %pair, 1
+  %wa = zext i8 %a to i16
+  %wb = zext i8 %b to i16
+  %wide = add i16 %wa, %wb
+  %expected = trunc i16 %wide to i8
+  %expectedcarry = icmp ugt i16 %wide, 255
+  %sumok = icmp eq i8 %sum, %expected
+  %carryok = icmp eq i1 %carry, %expectedcarry
+  %ok = and i1 %sumok, %carryok
+  br i1 %ok, label %advance, label %failed
+advance:
+  %next = add i32 %index, 1
+  %finished = icmp eq i32 %next, 65536
+  br i1 %finished, label %passed, label %loop
+passed:
+  ret i32 0
+failed:
+  ret i32 1
+}
+```
+
+Loop mulai index0, berakhir ketika next65536. Pada iterasi terakhir index65535 menghasilkan a=255,b=255. Setiap iterasi membandingkan dua field. Expected exit 0 untuk O0/O2. Gate menguji hasil program; optimizer boleh menyederhanakan perhitungan selama kontrak sama.
+
+Pengujian ini jauh lebih kuat daripada satu contoh 250+10, tetapi bukan pembuktian semua operasi LLVM. Mencocokkan dua binary O0/O2 belum cukup jika oracle tidak independen atau source mempunyai UB. Gunakan oracle matematika untuk kasus defined, test verifier negatif untuk bentuk invalid, dan test transformasi untuk properti struktural.
+
+
+#### Latihan bertingkat
+
+**L1.** Apa beda DataLayout dan target triple?
+
+**L2.** Apa arti e pada layout?
+
+**L3.** Apa arti E?
+
+**L4.** p:64:64:64:32, apa size pointer representation dan index size?
+
+**L5.** i32:32, alignment ABI?
+
+**L6.** S128, natural stack alignment?
+
+**L7.** alignUp(9,4)?
+
+**L8.** Struct {i8,i32,i8} model, field kedua offset?
+
+**L9.** Field ketiga offset?
+
+**L10.** Ukuran total model struct?
+
+**L11.** Packed <{i8,i32,i8}> model size?
+
+**L12.** Apakah packed selalu mengizinkan load align4?
+
+**L13.** Apakah address space3 sama dengan default?
+
+**L14.** Apakah GEP mengubah address space?
+
+**L15.** Apakah semua pointer integral 64 bit?
+
+**L16.** Apa prefix intrinsic LLVM?
+
+**L17.** Apakah intrinsic biasa didefinisikan body oleh user IR?
+
+**L18.** ctpop i8 181?
+
+**L19.** uadd.with.overflow i8 250+10?
+
+**L20.** Apa bedanya overflow intrinsic vs add nuw?
+
+**L21.** Metadata range [3,9), apakah 9 termasuk?
+
+**L22.** Metadata range salah pada load, apa konsekuensi?
+
+**L23.** Apakah debug record #dbg_value instruksi komputasi?
+
+**L24.** Apa fungsi !dbg?
+
+**L25.** Apakah optimized-out variable pasti bug compiler?
+
+**L26.** Apa input dan output llvm-as?
+
+**L27.** Apa input/output llvm-dis?
+
+**L28.** Apakah llvm-as assembler native?
+
+**L29.** Apa fungsi opt -passes=verify?
+
+**L30.** Apa fungsi -verify-each?
+
+**L31.** Perintah Clang untuk textual IR C?
+
+**L32.** Perintah Clang untuk bitcode?
+
+**L33.** Apa output llc -filetype=obj?
+
+**L34.** Apakah llc melakukan link final?
+
+**L35.** Apa fungsi opt -print-passes?
+
+**L36.** Apa risiko optnone pada demonstrasi mem2reg?
+
+**L37.** Apa beda lit dengan FileCheck?
+
+**L38.** Apakah FileCheck membuktikan program hasil berjalan benar?
+
+**L39.** Berapa pasangan unsigned i8?
+
+**L40.** Berapa maksimum penjumlahan dua unsigned i8 dalam widened i16?
+
+#### Evaluasi mandiri
+
+4 poin per soal, target 32/40. Nyatakan asumsi target/layout dan batas bukti tool. Jangan mengklaim benchmark atau codegen yang belum dijalankan.
+
+**E1.** Layout asumsi {i8,i32,i8}; hitung padding dan offset packed.
+
+**E2.** Target triple x86_64-unknown-linux-gnu, apakah AVX2 otomatis tersedia?
+
+**E3.** Address space5 pointer size128 indexsize64. Mengapa tidak memakai ptrtoint i64 sebagai model universal?
+
+**E4.** uadd.with.overflow.i8(255,255), oracle widened?
+
+**E5.** ctpop i8 0xf0?
+
+**E6.** Range [3,9) pada load 10. Mengapa branch berdasarkan hasil berisiko?
+
+**E7.** Buat pipeline dari source C menuju native object dengan IR intermediate.
+
+**E8.** Mengapa jangan membandingkan .ll sebelum/after bitcode roundtrip byte-identical sebagai correctness utama?
+
+**E9.** Differential loop index65535, uraikan pasangan dan hasil.
+
+**E10.** Rancang regression compiler untuk bug menghapus branch penjaga division.
+
+#### Kunci dan pembahasan
+
+**L1.** DataLayout aturan susunan tipe/pointer; triple identitas target architecture/vendor/OS/environment.
+
+**L2.** Little-endian.
+
+**L3.** Big-endian.
+
+**L4.** 64 dan32 bit.
+
+**L5.** 32 bit (4 byte pada model contoh).
+
+**L6.** 128 bit (16 byte).
+
+**L7.** 12.
+
+**L8.** 4.
+
+**L9.** 8.
+
+**L10.** 12.
+
+**L11.** 6.
+
+**L12.** Tidak, alamat aktual mungkin tidak selaras.
+
+**L13.** Tidak, semantik spesifik target.
+
+**L14.** Tidak.
+
+**L15.** Tidak.
+
+**L16.** llvm.
+
+**L17.** Tidak, reserved dan semantiknya ditentukan LLVM.
+
+**L18.** 5.
+
+**L19.** {4,true}.
+
+**L20.** Intrinsic mengembalikan flag+residu defined; add nuw overflow memberi poison.
+
+**L21.** Tidak.
+
+**L22.** Nilai di luar range menghasilkan poison; bukan runtime validation.
+
+**L23.** Bukan.
+
+**L24.** Attachment lokasi debug/source.
+
+**L25.** Tidak.
+
+**L26.** Textual IR ke bitcode.
+
+**L27.** Bitcode ke textual IR.
+
+**L28.** Tidak.
+
+**L29.** Memeriksa well-formedness IR.
+
+**L30.** Verifikasi setelah tiap pass yang dijadwalkan untuk menemukan IR invalid.
+
+**L31.** clang -S -emit-llvm file.c -o file.ll (tambahkan mode/flags).
+
+**L32.** clang -c -emit-llvm file.c -o file.bc.
+
+**L33.** Native object bila target mode didukung.
+
+**L34.** Tidak.
+
+**L35.** Daftar pass/analyses yang tersedia.
+
+**L36.** Pass optimisasi tertentu dapat dianggap skip.
+
+**L37.** lit menjalankan suite/RUN; FileCheck mencocokkan pola output.
+
+**L38.** Tidak, memeriksa bentuk teks yang diminta.
+
+**L39.** 256×256=65536.
+
+**L40.** 510.
+
+**E1.** Unpacked offset0,4,8 dan size12 (padding internal3/akhir3). Packed offset0,1,5 size6.
+
+**E2.** Tidak; CPU feature dan environment perlu dicek.
+
+**E3.** Representasi lebih besar dari address/index, dapat membawa metadata; trunc dan nonintegral semantics dapat hilang.
+
+**E4.** Wide510, trunc254, carrytrue.
+
+**E5.** 4.
+
+**E6.** Hasil poison, pemakaian pada condition br dapat immediate UB.
+
+**E7.** clang -S -emit-llvm; opt pipeline jika diperlukan; llc -filetype=obj; link driver terpisah untuk executable sesuai target.
+
+**E8.** Printer dapat menormalisasi nama/format; cek struktur dan semantik yang diperlukan.
+
+**E9.** high=255, trunc a=255,b=255, widened510, expected254, carrytrue.
+
+**E10.** Buat IR valid dengan divisor0 jalur nol tak melakukan division; oracle defined result; test transformasi/verifier dan jalankan defined cases O0/O2. Jangan menjalankan IR division-by-zero yang memang UB.
+
+#### Kredit sumber
+
+- K40 LLVM21.1.8 pinned 2078da43e25a4623cab2d0d60decddf709aaea28 actual [LangRef](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst) Data Layout/Target Triple, Pointer Type/address spaces, Intrinsic Functions/uadd.with.overflow/ctpop, Metadata/range/!dbg, Debug Records; [SourceLevelDebugging.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/SourceLevelDebugging.rst) Introduction, debugging philosophy, consumers and optimizations.
+- K40 actual pinned command guides [llvm-as](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/llvm-as.rst), [llvm-dis](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/llvm-dis.rst), [opt](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/opt.rst), [llc](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/llc.rst), [NewPassManager Invoking opt](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/NewPassManager.rst), [Clang -emit-llvm](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/clang/docs/CommandGuide/clang.rst).
+- K40 actual [TestingGuide.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/TestingGuide.rst), tests organization/quick start, [FileCheck](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/FileCheck.rst), [lit](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/lit.rst). Contoh dan oracle mandiri, resep tool/diagnostic belum dieksekusi saat authoring. Gated IR hanya test runtime defined.
+
+Audit independen model BigInt: seluruh 65.536 pasangan i8 dan 131.072 pembandingan hasil/flag, serta popcount181=5. Test LLVM terpisah memeriksa eksekusi actual O0/O2.
+
+### Bab 8.1 A — Kerangka dataflow, lattice dan analisis fakta
+
+#### CTE08.01 — Dataflow facts, transfer function dan meet/join
+
+Compiler perlu menjawab pertanyaan tanpa menjalankan seluruh program untuk semua input. Contohnya: definisi mana yang mungkin menghasilkan nilai pada suatu penggunaan? Apakah hasil perhitungan akan digunakan lagi? Apakah ekspresi sudah dihitung pada setiap jalur menuju titik ini?
+
+**Dataflow analysis** adalah analisis aliran informasi abstrak melalui control-flow graph (CFG). Ia tidak mengalirkan nilai runtime yang sebenarnya. Ia mengalirkan **fact** (fakta abstrak) yang menyatakan pengetahuan yang cukup untuk pembuktian transformasi.
+
+Misalkan CFG sederhana:
+
+```text
+E: x = 1
+   /    \
+A: x=2   B: y=x+3
+   \    /
+J: z=x+3
+R: return z
+```
+
+Sisi E→A,E→B,A→J,B→J,J→R. Kondisi cabang tidak ditunjukkan; anggap kedua sisi mungkin. Jika jalur A dipilih, nilai x di J adalah 2. Jika B dipilih, nilai x adalah 1. Informasi di J harus mempertimbangkan keduanya.
+
+Untuk setiap node n, definisikan IN[n] sebagai fakta tepat sebelum node dan OUT[n] sesudahnya. **Transfer function** (fungsi transfer) memetakan fakta saat memasuki node ke fakta setelah efek node, atau arah terbalik tergantung analisis.
+
+Forward:
+
+```math
+IN[n]=\mathop{\bigvee}_{p\in pred(n)} OUT[p],\qquad
+OUT[n]=F_n(IN[n]).
+```
+
+Backward:
+
+```math
+OUT[n]=\mathop{\bigvee}_{s\in succ(n)}IN[s],\qquad
+IN[n]=F_n(OUT[n]).
+```
+
+Simbol join di sini mengikuti urutan informasi yang kita definisikan nanti. Sebagian buku memakai meet dengan urutan terbalik; jangan menilai rumus salah hanya karena nama simbol berbeda. Yang menentukan hasil adalah domain fakta, makna order, operasi merge dan boundary.
+
+Boundary harus dinyatakan terpisah. Reaching definitions biasanya memulai entry tanpa definisi lokal terdahulu, ditambah pseudo-definition parameter bila dimodelkan. Liveness memulai exit dengan himpunan kosong bila return sudah dimasukkan dalam USE node terakhir. Fakta tidak boleh diinisialisasi seragam tanpa mengetahui makna analisis.
+
+#### CTE08.02 — Lattice, partial order dan finite-height convergence
+
+Kata **lattice** berasal dari gambaran kisi. Dalam matematika, lattice adalah poset dengan least upper bound (join) dan greatest lower bound (meet) bagi setiap pasangan elemen.
+
+Partial order $\preceq$ memenuhi refleksivitas, antisimetri dan transitivitas. Tidak semua pasangan harus dapat dibandingkan. Untuk himpunan bagian dari D, pilih order inklusi.
+
+```math
+A\preceq B \iff A\subseteq B.
+```
+
+Join adalah union; meet adalah intersection. Bukti join: A dan B subset dari gabungannya, serta setiap upper bound yang memuat keduanya harus memuat gabungan. Meet dibuktikan simetris.
+
+Top $\top$ pada lattice inklusi adalah D, bottom $\bot$ adalah himpunan kosong. Pada D={a,b,c}, rantai ketat terpanjang dapat berupa
+
+```math
+\varnothing\subset\{a\}\subset\{a,b\}\subset D.
+```
+
+Ada empat elemen dalam rantai, tiga kenaikan ketat. **Finite height** berarti ada batas berhingga terhadap panjang rantai ketat, meskipun sebuah domain secara keseluruhan bisa memiliki tak hingga banyak elemen.
+
+Fungsi monoton memenuhi
+
+```math
+x\preceq y\implies F(x)\preceq F(y).
+```
+
+Transfer gen/kill $F(S)=GEN\cup(S\setminus KILL)$ monoton terhadap inklusi: jika S subset T, mengurangi KILL tetap mempertahankan inklusi, lalu menambah GEN juga demikian.
+
+Jika sistem persamaan global monoton pada produk lattice dengan bottom dan finite height, mulai seluruh komponen dari bottom (dengan boundary terpasang) dan iterasikan. Setiap perubahan mengikuti rantai naik; karena tidak dapat naik tak hingga, akhirnya konvergen. Untuk analisis yang memakai top dan rantai turun, argumen dual berlaku. Monotonicity tanpa finite height tidak cukup: pada integer nonnegatif, F(x)=x+1 monoton tetapi iterasi dari nol tidak konvergen.
+
+Untuk lattice himpunan n fakta, setiap komponen dapat menambah paling banyak n fakta sepanjang iterasi naik. Jumlah perubahan ketat terbatas jumlah node dikalikan n (tergantung komponen yang disimpan). Jumlah evaluasi transfer dan biaya operasi bitset merupakan metrik terpisah, bukan semata jumlah perubahan.
+
+#### CTE08.03 — Forward reaching definitions dan gen/kill
+
+Satu definisi adalah peristiwa assignment tertentu, bukan nama variabel saja. Beri identitas d1 pada x=1 di E, d2 pada x=2 di A, d3 pada y=x+3 di B, d4 pada z=x+3 di J.
+
+Definisi d **reaches** titik bila ada jalur dari d ke titik tersebut tanpa assignment lain terhadap variabel sama di antaranya. Ini fakta may: keberadaan jalur sudah cukup.
+
+Definisikan GEN[n] sebagai definisi dari node yang bertahan sampai keluaran node; KILL[n] adalah definisi lain terhadap variabel yang ditimpa. Untuk satu assignment x, GEN berisi ID assignment itu, KILL berisi semua definisi x lain. Di basic block dengan beberapa assignment ke x, hanya assignment x terakhir dapat mencapai OUT melalui block itu; hitung transfer dengan urutan instruksi atau rangkum secara tepat.
+
+```math
+IN[n]=\bigcup_{p\in pred(n)}OUT[p],\quad
+OUT[n]=GEN[n]\cup(IN[n]\setminus KILL[n]).
+```
+
+Entry IN kosong pada model ini. Hitung:
+
+- OUT E={d1}.
+- IN A={d1}; OUT A={d2}, sebab d2 membunuh d1.
+- IN B={d1}; OUT B={d1,d3}.
+- IN J={d1,d2,d3}; OUT J ditambah d4.
+- IN R={d1,d2,d3,d4}.
+
+d1 dan d2 sama-sama mungkin menghasilkan x pada J. Tidak boleh mengganti x di J dengan 1 atau 2 tanpa informasi tambahan. Jika kedua definisi ternyata menetapkan konstanta sama, informasi RD bisa membantu membuktikan konstanta.
+
+Satu jalur CFG secara sintaktis belum tentu dapat dieksekusi karena kondisi yang saling bertentangan. Analisis RD path-insensitive boleh mencakup definisi dari jalur tidak mungkin. Ia harus menghindari false negative yang membuat transformasi tidak aman.
+
+#### CTE08.04 — Backward liveness dan use/def
+
+**Liveness** menyatakan apakah nilai yang sekarang berada pada variabel mungkin akan dibaca sebelum ditimpa pada jalur menuju masa depan. Ini may analysis backward. Kata "live" berarti nilai saat ini masih diperlukan, bukan bahwa storage objek C masih berada dalam lifetime bahasa.
+
+Untuk node n, USE mencakup variabel yang dibaca sebelum definisi lokal relevan, DEF mencakup variabel yang nilainya ditulis. Pada assignment x=x+1, x masuk USE sekaligus DEF: nilai lama dibaca sebelum diganti.
+
+```math
+OUT[n]=\bigcup_{s\in succ(n)}IN[s],\quad
+IN[n]=USE[n]\cup(OUT[n]\setminus DEF[n]).
+```
+
+Hitung contoh CFG sebelumnya dengan return z sebagai R dan cabang E dianggap memiliki kondisi eksternal yang tidak dimodelkan sebagai variabel. Exit OUT R kosong. IN R={z}. J memakai x dan mendefinisikan z; OUT J={z}, IN J={x}. A mendefinisikan x tanpa USE, sehingga IN A kosong. B memakai x dan mendefinisikan y; OUT B={x}, IN B={x}. OUT E={x}; IN E kosong karena E mendefinisikan x. Jika kondisi cabang memakai c, tambahkan c pada USE E sesuai struktur statement/CFG.
+
+y tidak live-out B; assignment y=x+3 menghasilkan nilai yang tidak digunakan setelah B dalam model ini. Namun menghapus assignment membutuhkan syarat bahwa evaluasi RHS bebas efek yang relevan dan tidak menghilangkan perilaku yang diwajibkan. Nilai mati tidak sama dengan seluruh instruksi aman dihapus.
+
+Liveness pada SSA memiliki detail edge untuk phi: operand incoming phi dipakai pada edge pendahulu masing-masing, bukan semua operand dianggap digunakan bersama di awal block. Analisis instruction/CFG SSA harus menjaga semantik phi. Model mutable-variable di sini bukan implementasi LLVM live interval.
+
+#### CTE08.05 — Available expressions dan anticipability
+
+Dua ekspresi sintaktik sama belum tentu memberikan nilai sama jika operand berubah. **Available expression** (ekspresi tersedia) pada titik berarti ekspresi telah dievaluasi pada setiap jalur menuju titik, dan sejak evaluasi relevan operandnya tidak berubah.
+
+Ambil domain finite seluruh ekspresi yang kita lacak, misalnya a+b dan x+3. Untuk node dengan assignment x=e, KILL mencakup ekspresi yang membaca x. GEN memuat ekspresi yang dihitung dan nilai operandnya masih sesuai sesudah assignment. Pada x=x+1, ekspresi x+1 yang baru dihitung menggunakan nilai x lama; sesudah assignment tidak menjadi available untuk arti x baru, maka jangan memasukkannya ke GEN dalam analisis ekspresi mutable tanpa versi nilai.
+
+Rumus forward must:
+
+```math
+IN[n]=\bigcap_{p\in pred(n)}OUT[p],\quad
+OUT[n]=GEN[n]\cup(IN[n]\setminus KILL[n]).
+```
+
+Entry IN kosong karena belum ada ekspresi yang dihitung. Untuk block lain, mulai dari universe lalu turunkan fakta melalui intersection. Pada contoh CFG, x+3 dihasilkan di B, tetapi A tidak menghasilkannya dan mengubah x. Di J, IN tidak mencakup x+3 karena tidak tersedia pada setiap jalur. Sesudah J, ekspresi available (z tidak menjadi operandnya).
+
+**Anticipability** atau very busy expressions membalik arah: ekspresi anticipable di titik jika pada setiap jalur relevan menuju exit ia akan dievaluasi sebelum salah satu operand ditimpa. Model standard mempertimbangkan jalur hingga menuju exit, dengan asumsi boundary/terminasi yang dinyatakan; loop tak berujung memerlukan kehati-hatian bila definisi menuntut evaluasi akhirnya terjadi.
+
+```math
+OUT[n]=\bigcap_{s\in succ(n)}IN[s],\quad
+IN[n]=GEN_{\rm ant}[n]\cup(OUT[n]\setminus KILL[n]).
+```
+
+Exit OUT kosong. GEN ant adalah ekspresi yang dievaluasi di node sebelum perubahan operand; pada x=x+1, ekspresi x+1 anticipable sebelum assignment karena langsung dihitung, berbeda dari GEN available sesudah node.
+
+Anticipability dapat mendukung partial redundancy elimination atau code motion, tetapi fakta bahwa ekspresi akan dievaluasi pada semua jalur hingga exit tidak otomatis membenarkan hoisting: ekspresi bisa trap, mengakses memory berubah, atau punya efek. Analisis dan legality transform merupakan dua tahap.
+
+##### Uji Python mandiri
+
+Program berikut memeriksa persamaan RD, live, available dan anticipable pada CFG contoh lima node. Universe expression terbatas pada x+3. Semua node reachable dan mencapai exit dalam CFG acyclic ini. Kode ini bukan pass LLVM; ia memverifikasi contoh aljabar.
+
+<!-- python-test: cte08-dataflow-sets -->
+```python
+nodes = ("E", "A", "B", "J", "R")
+succ = {"E": ("A","B"), "A": ("J",), "B": ("J",),
+        "J": ("R",), "R": ()}
+pred = {n: tuple(p for p in nodes if n in succ[p]) for n in nodes}
+rd_gen = dict(zip(nodes, map(set, [("d1",),("d2",),("d3",),("d4",),()])))
+rd_kill = {n:set() for n in nodes}
+rd_kill["E"]={"d2"}; rd_kill["A"]={"d1"}
+use = {"E":set(),"A":set(),"B":{"x"},"J":{"x"},"R":{"z"}}
+defs={"E":{"x"},"A":{"x"},"B":{"y"},"J":{"z"},"R":set()}
+expr={"x+3"}
+gen={"E":set(),"A":set(),"B":expr.copy(),"J":expr.copy(),"R":set()}
+kill={"E":expr.copy(),"A":expr.copy(),"B":set(),"J":set(),"R":set()}
+def solve(forward, must, universe, generated, killed):
+    boundary = "E" if forward else "R"
+    neighbors = pred if forward else succ
+    values={n:set(universe) if must else set() for n in nodes}
+    while True:
+        changed=False
+        for n in nodes:
+            if n==boundary:
+                incoming=set()
+            else:
+                groups=[values[p] for p in neighbors[n]]
+                incoming=(set.intersection(*groups) if must
+                          else set.union(set(), *groups))
+            out=generated[n] | (incoming-killed[n])
+            if out!=values[n]:
+                values[n]=out;changed=True
+        if not changed:
+            break
+    incoming={}
+    for n in nodes:
+        groups=[values[p] for p in neighbors[n]]
+        incoming[n]=(set() if n==boundary else
+          (set.intersection(*groups) if must else set.union(set(), *groups)))
+        assert values[n]==generated[n] | (incoming[n]-killed[n])
+    return (incoming,values) if forward else (values,incoming)
+rin,rout=solve(True,False,set(),rd_gen,rd_kill)
+assert rin["J"]=={"d1","d2","d3"}
+lin,lout=solve(False,False,set(),use,defs)
+assert lin["J"]=={"x"} and lout["B"]=={"x"}
+assert lin["A"]==set() and lin["E"]==set()
+ain,aout=solve(True,True,expr,gen,kill)
+assert ain["J"]==set() and aout["J"]==expr
+bin_,bout=solve(False,True,expr,gen,kill)
+assert bin_["J"]==expr and bin_["B"]==expr
+assert bin_["E"]==set() and bin_["A"]==set()
+```
+
+Fungsi solve menggunakan round-robin sampai stabil; tanda changed berhenti hanya setelah seluruh sweep tidak berubah. Pada contoh ini tidak ada node unreachable, sehingga operasi intersection dari predecessor nonempty terdefinisi selain boundary yang ditangani khusus. Kasus graf umum/unreachable dan worklist dibahas bagian berikutnya.
+
+#### Latihan berjenjang
+
+**1.** Apakah dataflow menjalankan program untuk semua nilai input?
+
+**2.** Apa perbedaan IN dan OUT?
+
+**3.** Untuk analisis forward, merge mengambil fakta dari node mana?
+
+**4.** Untuk backward, merge mengambil fakta dari node mana?
+
+**5.** Mengapa boundary perlu aturan eksplisit?
+
+**6.** Apakah meet harus selalu intersection?
+
+**7.** Pada lattice subset D={p,q}, cari bottom dan top.
+
+**8.** Cari join {p} dan {q} dalam order inklusi.
+
+**9.** Cari meet {p} dan {p,q}.
+
+**10.** Apakah {p} dan {q} sebanding dalam order inklusi?
+
+**11.** Pada universe 5 fakta, maksimal berapa kenaikan ketat dari kosong ke universe?
+
+**12.** Apakah monoton berarti setiap aplikasi F selalu menaikkan nilainya?
+
+**13.** Beri contoh fungsi monoton yang tidak konvergen dari nol pada domain tak terbatas.
+
+**14.** GEN={d2}, KILL={d1}, IN={d1,d3}. OUT?
+
+**15.** Apakah transfer gen/kill monoton terhadap inklusi?
+
+**16.** Dua definisi berbeda x=1 dengan ID d1,d2. Apakah ID sama karena nilainya sama?
+
+**17.** RD adalah may atau must?
+
+**18.** Mengapa merge RD memakai union?
+
+**19.** A→J OUT {d1}, B→J OUT {d2}. IN J?
+
+**20.** Node d3:x=9 menimpa x dari d1,d2. OUT J jika IN {d1,d2}?
+
+**21.** Block x=1; x=2; x=3. Definisi x mana mencapai OUT dari block?
+
+**22.** Jika RD menemukan dua definisi x=5 pada jalur berbeda, apakah mungkin membantu constant propagation?
+
+**23.** Apakah semua jalur CFG sintaktis executable?
+
+**24.** Liveness menentukan apakah nilai saat ini mungkin akan digunakan atau apakah variabel pernah dideklarasikan?
+
+**25.** Pada x=x+1, USE dan DEF?
+
+**26.** OUT={x,y}, USE={z}, DEF={x}. IN?
+
+**27.** Dua successor IN={a},{b}. OUT liveness?
+
+**28.** return z. USE, DEF dan OUT exit sederhana?
+
+**29.** x=1; return 0. Apakah x live-out assignment?
+
+**30.** Apakah x mati membuat RHS call dengan efek otomatis aman dihapus?
+
+**31.** Mengapa phi incoming operands perlu penanganan edge?
+
+**32.** Available expressions memakai forward atau backward?
+
+**33.** Available expressions menggunakan union atau intersection pada merge must biasa?
+
+**34.** Pred A OUT={x+3}, Pred B OUT kosong. IN available J?
+
+**35.** Mengapa x=x+1 tidak menghasilkan expression x+1 available untuk arti x baru?
+
+**36.** Boundary entry available expressions?
+
+**37.** Anticipability forward atau backward?
+
+**38.** Pada x=x+1, apakah x+1 anticipable sebelum assignment?
+
+**39.** Apakah anticipability menjamin hoisting pembagian aman pada semua program?
+
+**40.** Sebutkan syarat ekstra yang dibutuhkan sebelum mengganti dua load memory menjadi satu.
+
+#### Kunci latihan
+
+**1.** Tidak, fakta abstrak dievaluasi pada CFG.
+
+**2.** IN sebelum node, OUT sesudah node.
+
+**3.** OUT predecessor.
+
+**4.** IN successor.
+
+**5.** Entry/exit memiliki kondisi semantik yang tidak boleh ditentukan dari merge kosong sembarang.
+
+**6.** Tidak, tergantung order; di reverse inclusion, union dapat menjadi meet.
+
+**7.** Kosong dan {p,q}.
+
+**8.** {p,q}.
+
+**9.** {p}.
+
+**10.** Tidak.
+
+**11.** Lima kenaikan.
+
+**12.** Tidak. Monotonicity membandingkan F(x) dan F(y) ketika x≤y, bukan x≤F(x) untuk setiap x.
+
+**13.** F(x)=x+1 pada integer nonnegatif.
+
+**14.** {d2,d3}.
+
+**15.** Ya, subtraction terhadap set tetap dan union set tetap mempertahankan inklusi.
+
+**16.** Tidak, ID mengidentifikasi lokasi assignment, bukan nilainya.
+
+**17.** May.
+
+**18.** Sebuah definisi mungkin mencapai titik jika mencapai dari setidaknya satu predecessor.
+
+**19.** {d1,d2}.
+
+**20.** {d3}.
+
+**21.** Assignment terakhir (x=3).
+
+**22.** Ya, jika semua definisi yang mungkin menetapkan konstanta sama beserta kondisi semantik yang sesuai.
+
+**23.** Tidak, kondisi jalur dapat saling bertentangan.
+
+**24.** Nilai saat ini mungkin akan dibaca sebelum ditimpa.
+
+**25.** USE={x}, DEF={x}.
+
+**26.** {y,z}.
+
+**27.** {a,b}.
+
+**28.** USE={z}, DEF kosong, OUT kosong.
+
+**29.** Tidak.
+
+**30.** Tidak; side effect atau exception tetap berpengaruh.
+
+**31.** Phi memilih nilai berdasarkan predecessor yang sebenarnya; setiap operand incoming hanya digunakan pada edge terkait.
+
+**32.** Forward.
+
+**33.** Intersection.
+
+**34.** Kosong.
+
+**35.** Ekspresi yang dihitung menggunakan x lama, tetapi fakta sesudah assignment mengacu x baru.
+
+**36.** Kosong (belum ada perhitungan), kecuali boundary menyediakan fakta yang dibuktikan.
+
+**37.** Backward.
+
+**38.** Ya, RHS langsung dievaluasi memakai x lama.
+
+**39.** Tidak, evaluasi baru mungkin terjadi lebih dini/pada jalur yang tidak membutuhkannya; pembagian memiliki syarat definedness.
+
+**40.** Pastikan alamat/object identity sesuai, tidak ada clobber melalui alias, memory effect, volatile/atomic atau ordering yang melarang, dan data valid pada titik reuse.
+
+#### Evaluasi mandiri
+
+**E1.** Jelaskan dataflow sebagai empat komponen (arah, domain, transfer, merge), plus boundary. Beri contoh untuk RD.
+
+**E2.** Universe {a,b,c,d}. Order inklusi. Hitung join/meet {a,b} dengan {b,c}, tinggi maksimal dalam jumlah kenaikan, dan buktikan sifat join.
+
+**E3.** Buktikan F(S)=G union (S minus K) monoton terhadap inklusi.
+
+**E4.** CFG E:d1 x=0→A/B; A:d2 x=4; B:d3 y=7; keduanya→J:d4 x=x+y. Hitung IN/OUT RD di setiap block (abaikan definisi external y yang tidak ditunjukkan; catat apakah program mungkin membaca y yang belum didefinisikan).
+
+**E5.** Straight line a=2; b=a+1; c=b+3; return c. Hitung liveness IN/OUT per statement.
+
+**E6.** CFG E→A,B→J dengan A mengevaluasi a+b, B juga a+b, tidak ada operand diubah; J membaca a+b. Apakah available? Apa berubah bila B menulis a sesudah evaluasi?
+
+**E7.** x=x+1; y=x+1. Bandingkan ketersediaan x+1 tepat setelah assignment pertama dengan anticipability sebelum assignment itu.
+
+**E8.** Node dengan successor L dan R; L akan menghitung p+q sebelum perubahan operand, R mencapai exit tanpa menghitung p+q. Apakah p+q anticipable di exit node?
+
+**E9.** Jelaskan mengapa mulai top pada available expression nonentry membantu analisis loop, sedangkan boundary entry tetap kosong.
+
+**E10.** Analisis liveness mengatakan hasil suatu load tidak dipakai. Beri dua alasan mengapa penghapusan load masih harus diperiksa. Bedakan proof transfer dan test pass.
+
+#### Pembahasan evaluasi
+
+**E1.** RD forward, domain himpunan ID definisi, transfer GEN union (IN minus KILL), merge union predecessor, entry IN diisi definisi awal/pseudo-definition jika didefinisikan atau kosong untuk contoh lokal. Boundary menentukan fakta pada titik masuk.
+
+**E2.** Join {a,b,c}; meet {b}. Kenaikan maksimal empat. Join memuat kedua set, dan setiap upper bound menurut inklusi wajib memuat semua anggota kedua set, maka memuat union; ia least upper bound.
+
+**E3.** Misalkan S⊆T. Setiap elemen S minus K juga berada T minus K. Menambah G yang sama mempertahankan inklusi, sehingga F(S)⊆F(T).
+
+**E4.** IN E kosong, OUT E {d1}; IN A {d1}, OUT A {d2}; IN B {d1}, OUT B {d1,d3}; IN J {d1,d2,d3}; OUT J {d3,d4}, karena d4 membunuh d1,d2. Jalur A tidak menulis y sehingga mungkin membaca nilai yang tidak didefinisikan dalam contoh. RD kosong untuk y pada jalur itu bukan bukti nilai runtime nol; butuh analisis definite assignment/semantik bahasa sebagai fakta terpisah.
+
+**E5.** Return c: IN{c}, OUT kosong. c=b+3: IN{b}, OUT{c}. b=a+1: IN{a}, OUT{b}. a=2: IN kosong, OUT{a}. Ini mengikuti USE union (OUT minus DEF).
+
+**E6.** Available di J karena setiap predecessor menghasilkan ekspresi dan tidak mengubah operand. Jika B menulis a berikutnya, fakta a+b pada B dibunuh; intersection di J kosong.
+
+**E7.** Sebelum x=x+1, x+1 anticipable karena langsung dihitung. Sesudahnya, nilai x telah diganti; hasil lama tidak menjamin ekspresi x+1 pada nilai baru tersedia.
+
+**E8.** Tidak. Anticipability must memerlukan fakta pada semua successor; jalur R tidak menghitung ekspresi.
+
+**E9.** Must analysis mulai dari fakta maksimal sebagai kandidat hipotesis, lalu menghapus yang tidak didukung setiap jalur. Entry memaksa fakta awal nyata; loop akan kehilangan kandidat yang tidak dapat dipertahankan melalui jalur dari entry. Memakai kosong di seluruh node menghasilkan solusi yang bisa terlalu lemah, walaupun suatu persamaan tampak stabil.
+
+**E10.** Load volatile atau atomic dapat memiliki efek/ordering yang harus dipertahankan; load juga dapat memiliki syarat legality/exception atau dependensi memory lain dalam model bahasa. Transfer membuktikan sifat live value pada CFG; test pass memeriksa apakah implementasi mempertahankan kontrak semantik dan IR valid. Proof dan test saling melengkapi.
+
+#### Sumber
+
+K39 MIT 6.035 Spring 2010, [L10 Introduction to Dataflow Analysis](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/be85c47286095ba746869450318469a7_MIT6_035S10_lec10.pdf), bagian reaching definitions, available expressions dan liveness; [L11–12 Foundations](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/33e32fb76d8c4189826ae843a4602ca3_MIT6_035S10_lec11_12.pdf), bagian partial order, lattice, transfer, monotonicity dan fixed point. K41 Cornell CS4120 [Dataflow analysis](https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/dataflow/), persamaan dan worklist; [Live Variable Analysis](https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/livevar/). Pada pembahasan Cornell terdapat konvensi order dengan top lebih informatif (kosong untuk may liveness); di sini order inklusi dinyatakan eksplisit, union sebagai join. Liveness tetap may, bukan semua variabel pasti dibaca. K40 LLVM [LangRef pinned 21.1.8](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst), bagian phi untuk operand berdasarkan predecessor; model set klasik bukan pass LLVM. Seluruh CFG, proof langkah, latihan dan tes Python orisinal.
+
+### Analisis dataflow global: informasi yang belum diketahui dan yang mungkin berubah
+
+**Prasyarat:** Bab 8.1 A. Kita sekarang memperhatikan nilai, bukan hanya kumpulan definisi, dan menguji asumsi tentang memori.
+
+#### CTE08.06 — Constant propagation, lattice TOP/BOTTOM dan executable edge
+
+*Propagation* berarti penyebaran. Analisis propagasi konstanta bertanya apakah suatu nilai sama pada semua eksekusi yang relevan.
+
+Misalkan tipe nilai adalah bilangan bulat matematis. Kita gunakan kisi datar berikut:
+
+```math
+L=\{\bot\}\cup\{\mathrm{Const}(n):n\in\mathbb Z\}\cup\{\top\}.
+```
+
+BOTTOM ($\bot$) berarti belum ada bukti dari lintasan yang telah diperiksa. TOP ($\top$) berarti kita tidak dapat membuktikan satu konstanta. Keduanya bukan nilai masukan program. Khususnya, keduanya bukan nilai undef atau poison LLVM.
+
+Urutannya adalah $\bot\preceq\mathrm{Const}(n)\preceq\top$. Dua konstanta berbeda tidak dapat diperbandingkan.
+
+Gabungan dua fakta mengikuti aturan:
+
+```math
+\bot\vee a=a,\qquad
+\top\vee a=\top,\qquad
+\mathrm{Const}(a)\vee\mathrm{Const}(b)=
+\begin{cases}\mathrm{Const}(a)&a=b,\\\top&a\ne b.\end{cases}
+```
+
+Meskipun bilangan bulat tidak berhingga, rantai naik pada satu komponen memiliki paling banyak dua kenaikan ketat. Ini disebut *finite height*, bukan himpunan berhingga.
+
+##### Menyaring tepi graf
+
+Bayangkan blok E menetapkan kondisi benar, T menghasilkan 7, F menghasilkan 9, dan J menggabungkan kedua nilai dengan phi. Propagasi yang memasukkan semua tepi sintaktis mendapatkan TOP.
+
+Jika E membuktikan bahwa hanya E→T mungkin dijalankan, phi di J hanya menggabungkan operand yang berasal dari tepi yang mungkin dilalui. Hasilnya 7.
+
+Analisis *sparse conditional constant propagation* (SCCP) menghubungkan informasi nilai SSA dengan keterlaksanaan tepi. Kata *conditional* mengacu pada kondisi cabang; *sparse* mengacu pada pemanfaatan hubungan definisi-penggunaan.
+
+Tetapkan parameter tak diketahui sebagai TOP. Jangan menyimpulkan cabang mustahil hanya karena kondisi masih BOTTOM pada iterasi awal. Pada penutupan, tepi yang ditemukan mungkin merupakan pendekatan atas tepi konkret, bukan sertifikat bahwa setiap tepi tersebut dapat tercapai.
+
+Contoh berulang: phi awal 0 menerima 1 pada putaran berikutnya. Hasil gabungan berubah dari BOTTOM ke 0 lalu TOP. Fakta sebelumnya tidak boleh dipertahankan setelah bukti baru membatalkannya.
+
+LLVM SCCP sungguhan jauh lebih kaya daripada kisi datar ini: ia mengenal rentang nilai dan penanganan undef. Jangan menggunakan penyederhanaan berikut sebagai deskripsi lengkap implementasinya.
+
+#### CTE08.07 — Worklist, monotonicity dan fixed point
+
+*Worklist* adalah daftar pekerjaan yang belum selesai. *Monoton* berarti fungsi mempertahankan urutan: jika $a\preceq b$, maka $f(a)\preceq f(b)$.
+
+Algoritme untuk analisis naik:
+
+1. Inisialisasi nilai internal pada titik terbawah dan pasang fakta batas.
+2. Masukkan node yang perlu diproses ke antrean.
+3. Hitung fakta baru berdasarkan persamaannya.
+4. Jika berubah, masukkan seluruh node dependen ke antrean.
+5. Berhenti saat antrean kosong.
+
+Invarian: setiap node yang tidak menunggu pekerjaan memenuhi persamaan terhadap nilai yang sudah tersedia. Setelah satu perubahan, semua persamaan yang mungkin terganggu harus dijadwalkan kembali.
+
+Dengan fungsi transfer monoton, permulaan yang tepat dan kisi produk berhingga tinggi, perubahan ketat tidak berlanjut tanpa batas. Ketika tidak ada pekerjaan tersisa, semua persamaan terpenuhi: itulah titik tetap.
+
+Untuk sistem naik pada batas tetap, induksi menunjukkan setiap aproksimasi tidak melampaui setiap solusi tetap lain. Jadi hasilnya titik tetap terkecil menurut urutan yang kita pilih.
+
+Contoh: jika tiga variabel memiliki kisi datar, paling banyak enam kenaikan ketat terjadi pada ketiga komponen. Jumlah pemanggilan transfer bisa lebih besar karena pemanggilan yang tidak mengubah fakta.
+
+Monoton saja tidak cukup pada tinggi tak berhingga. Fungsi $f(n)=n+1$ pada bilangan asli dengan urutan biasa tak pernah berhenti dari 0.
+
+#### CTE08.08 — Must vs may, intersection/union dan soundness
+
+*May* berarti mungkin. *Must* berarti wajib terjadi. Untuk definisi yang mungkin mencapai titik, kita mencari pendekatan atas: semua kemungkinan nyata harus masuk dalam hasil.
+
+Untuk ekspresi yang tersedia pada semua lintasan, kita mencari pendekatan bawah terhadap fakta yang benar-benar terjamin. Satu ekspresi tambahan yang keliru bisa menyebabkan transformasi berbahaya. Satu ekspresi yang belum ditemukan hanya mengurangi peluang optimasi.
+
+Kedua analisis dapat memakai urutan inklusi himpunan; gabungan jalur untuk yang pertama berupa union dan untuk yang kedua berupa intersection. Buku lain membalik urutan informasi sehingga nama TOP dan BOTTOM berubah; makna semantis tidak boleh berubah.
+
+Misalkan satu lintasan mempunyai $x=1,y=2$, lintasan lain $x=2,y=1$. Keduanya menghasilkan $x+y=3$. Analisis masing-masing variabel secara terpisah menggabungkan x serta y menjadi TOP sebelum menjumlahkan.
+
+Mengevaluasi tiap lintasan baru menggabungkan hasil disebut *meet over paths*, sesuai konvensi kisi buku yang dipakai. Menyelesaikan persamaan lokal menghasilkan *fixed-point solution*. Fungsi monoton yang belum distributif tidak menjamin kedua hasil sama. Hasil TOP dalam contoh ini aman, tetapi kurang presisi.
+
+#### CTE08.09 — Alias analysis, memory effects dan interprocedural boundary
+
+Alias berarti dua nama dapat menunjuk lokasi memori yang beririsan. Pertanyaan alias harus mencakup alamat awal dan ukuran akses. Dalam satu objek hidup, interval byte $[0,4)$ dan $[4,8)$ tidak beririsan, sedangkan $[0,4)$ dan $[2,6)$ beririsan.
+
+LLVM membedakan NoAlias, MayAlias, PartialAlias dan MustAlias pada kueri tertentu. MayAlias bukan bukti bahwa konflik pasti terjadi. MustAlias menyatakan alamat awal sama pada kueri yang relevan; ukuran berbeda masih perlu diperhitungkan.
+
+Mod/Ref menanyakan apakah operasi dapat menulis atau membaca lokasi terkait. Mengetahui fungsi tidak membaca memori tidak otomatis membuktikan bahwa ia tidak menulis.
+
+##### Mengapa SSA skalar belum cukup
+
+Satu load membaca nilai dari alamat p. Store berikutnya melalui q mungkin mengubah lokasi p. Load kedua hanya dapat memakai nilai load pertama jika efek pertengahan tidak merusak bukti (serta syarat akses, volatilitas, atomik dan legalitas lainnya terpenuhi).
+
+MemorySSA LLVM menyusun informasi memori secara intraprosedural. MemoryDef dapat mengubah memori atau memberlakukan pengurutan; MemoryUse memakai keadaan memori; MemoryPhi menggabungkan versi yang mungkin mencapai titik. Walker dapat memakai analisis alias untuk mencari pengubah yang relevan. Ini bukan pengganti semantik memori.
+
+Ringkasan efek fungsi dapat menyatakan bahwa pemanggilan hanya membaca memori atau hanya menyentuh daerah tertentu. Atribut memory(none) membatasi akses memori, tetapi tidak dengan sendirinya membuktikan terminasi, tiadanya exception atau legalitas spekulasi.
+
+Analisis antarprosedur memakai graf panggilan dan ringkasan. Rekursi dapat membentuk komponen siklik sehingga ringkasan perlu mencapai titik tetap. Pemanggilan eksternal atau target tidak diketahui perlu aproksimasi konservatif kecuali ada kontrak sah. Analisis peka konteks membedakan konteks panggilan; analisis tidak peka konteks menggabungkannya.
+
+#### CTE08.10 — Dataflow verification dan counterexample
+
+*Soundness* berarti setiap fakta yang kita pakai sesuai klaim semantisnya. Uji berikut bukan bukti soundness produksi: ini menguji solver mainan terhadap persamaan dan lintasan konkret kecil. Nilai None menyatakan BOTTOM, string "?" menyatakan TOP. Bilangan bulat menyatakan konstanta.
+
+<!-- python-test: cte08-worklist-sccp -->
+```python
+def join(a, b):
+    if a is None:
+        return b
+    if b is None or a == b:
+        return a
+    return "?"
+
+def diamond(cond):
+    edges, value = set(), None
+    while True:
+        old = (edges.copy(), value)
+        if cond in (1, "?"):
+            edges.update({("E", "T"), ("T", "J")})
+        if cond in (0, "?"):
+            edges.update({("E", "F"), ("F", "J")})
+        for block, const in [("T", 7), ("F", 9)]:
+            if (block, "J") in edges:
+                value = join(value, const)
+        if old == (edges, value):
+            return edges, value
+
+for c, concrete in [(0, {9}), (1, {7}), ("?", {7, 9})]:
+    _, v = diamond(c)
+    expected = next(iter(concrete)) if len(concrete) == 1 else "?"
+    assert v == expected
+assert diamond(None) == (set(), None)
+assert join(join(None, 0), 1) == "?"
+from collections import deque
+def reaching(order):
+    succ = {0: [1], 1: [2], 2: [1, 3], 3: []}
+    pred = {i: [j for j in succ if i in succ[j]] for i in succ}
+    out = {i: set() for i in succ}
+    q = deque(order)
+    while q:
+        i = q.popleft()
+        incoming = set().union(*(out[j] for j in pred[i]))
+        new = incoming | ({i} if i in (0, 2) else set())
+        if new != out[i]:
+            out[i] = new
+            q.extend(succ[i])
+    for i in succ:
+        assert out[i] == set().union(*(out[j] for j in pred[i])) | (
+            {i} if i in (0, 2) else set())
+    return out
+assert reaching([0, 1, 2, 3]) == reaching([3, 2, 1, 0])
+assert reaching([0, 1, 2, 3])[3] == {0, 2}
+```
+
+Uji solver dengan menghapus pembaruan tepi cabang, mengubah union menjadi intersection, atau lupa menjadwalkan ulang successor. Uji negatif semestinya menangkap perubahan yang salah pada contoh yang dirancang tepat. Tidak semua perubahan salah akan terdeteksi oleh kumpulan kecil ini.
+
+##### Referensi dan batas materi
+
+- K39 MIT 6.035 Spring 2010, [L10](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/be85c47286095ba746869450318469a7_MIT6_035S10_lec10.pdf), [L11–12](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/33e32fb76d8c4189826ae843a4602ca3_MIT6_035S10_lec11_12.pdf), lattice, monotonicity, penyelesaian analisis dan ketelitian.
+- K41 Cornell CS4120, [Dataflow](https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/dataflow/), persamaan, worklist dan available copies.
+- K40 LLVM 21.1.8 (2078da43e25a4623cab2d0d60decddf709aaea28), [SCCPSolver.cpp](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/lib/Transforms/Utils/SCCPSolver.cpp), markEdgeExecutable, visitPHINode dan solveWhileResolvedUndefs; [AliasAnalysis](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/AliasAnalysis.rst); [MemorySSA](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/MemorySSA.rst); [LangRef](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst), memory effects dan undef/poison.
+
+#### Latihan
+
+1. Gabungkan BOTTOM dengan konstanta 8.
+2. Gabungkan Const(4) dengan Const(4).
+3. Gabungkan Const(4) dengan Const(5).
+4. Gabungkan TOP dengan BOTTOM.
+5. Berapa tinggi maksimum rantai ketat satu komponen kisi datar?
+6. Cabang kondisi salah menghasilkan nilai 12, benar 4. Kondisi diketahui salah; hasil phi?
+7. Pada soal sebelumnya kondisi TOP; hasil phi?
+8. Pada soal sebelumnya kedua hasil 4; kondisi TOP. Hasil phi?
+9. Apakah BOTTOM pada kondisi membuktikan blok tidak dapat dicapai?
+10. Phi loop menerima 5 mula-mula dan 5 dari backedge. Hasil?
+11. Phi loop menerima 5 mula-mula dan 6 dari backedge. Hasil?
+12. Berapa maksimum kenaikan ketat empat komponen kisi datar?
+13. Transfer $f(S)=S\cup\{a\}$ monoton?
+14. Transfer komplemen pada semesta dua elemen monoton menurut inklusi?
+15. Jika definisi di node berubah, node mana harus dijadwalkan?
+16. Apakah antrean kosong cukup bila ada persamaan yang tidak pernah dijadwalkan?
+17. Titik tetap $f(S)=S\cup\{b\}$ dari kosong?
+18. Titik tetap fungsi identitas dari kosong?
+19. Apakah jumlah transfer selalu sama dengan jumlah perubahan fakta?
+20. Mengapa $f(n)=n+1$ tidak berhenti dari 0?
+21. Dua jalur membawa definisi {a,b} dan {b,c}. May join?
+22. Dua jalur membawa ekspresi tersedia {a,b} dan {b,c}. Must join?
+23. May analysis kehilangan satu definisi yang benar-benar mungkin. Aman?
+24. Must analysis kehilangan satu fakta yang sungguh terjamin. Aman?
+25. Jalur 1 menghasilkan $(x,y)=(2,5)$, jalur 2 $(5,2)$. Nilai jumlah tiap jalur? Hasil analisis komponen?
+26. Mengapa membedakan tepi sintaktis dan tepi mungkin?
+27. Apakah interval [8,12) dan [12,16) beririsan?
+28. Interval [8,16) dan [11,15) beririsan berapa byte?
+29. Dua akses beralamat awal sama berukuran 2 dan 8. Sama ukuran?
+30. MayAlias membuktikan dua alamat sama?
+31. Mod tanpa Ref berarti apa?
+32. Apakah readonly membuktikan pemanggilan pasti terminasi?
+33. Store q di antara dua load p, overlap belum diketahui. Boleh hapus load kedua?
+34. Apakah MemoryPhi membuktikan setiap versi incoming benar-benar terjadi?
+35. Graf panggilan A→B→A memerlukan apa dalam ringkasan?
+36. Dua panggilan fungsi mendapat konstanta berbeda. Ringkasan context-insensitive bisa kehilangan apa?
+37. Mutasi tes: join konstanta berbeda menjadi konstanta pertama. Kasus pembeda?
+38. Mutasi tes: abaikan cabang salah. Kasus pembeda?
+39. Mutasi tes: hilangkan penjadwalan kembali. Mengapa urutan balik membantu?
+40. Apakah 40 pengujian membuktikan semua CFG LLVM benar?
+
+#### Evaluasi
+
+1. Jelaskan kisi dengan tiga komponen dan batas kenaikannya.
+2. Phi dari dua tepi berisi 11 dan 23. Tepi kedua belum diketahui, lalu mungkin. Tunjukkan perubahannya.
+3. Buktikan union dengan himpunan tetap monoton.
+4. Sebuah worklist selesai tetapi satu persamaan gagal. Kesimpulan?
+5. Buat contoh must yang tidak sound.
+6. Jelaskan contoh korelasi yang meleset dari propagasi per variabel.
+7. Tentukan overlap [0,9),[6,13).
+8. Sebutkan dua alasan independen mengapa memory(none) tidak cukup untuk spekulasi.
+9. Apa pemeriksaan minimal jika ringkasan fungsi eksternal belum tersedia?
+10. Bedakan pembuktian soundness dan uji mutasi.
+
+#### Kunci latihan
+
+1. Konstanta 8; belum ada bukti lain.
+2. Const(4).
+3. TOP.
+4. TOP.
+5. Dua kenaikan: BOTTOM menuju konstanta menuju TOP.
+6. 12; hanya tepi salah yang relevan.
+7. TOP, karena 12 dan 4 berbeda.
+8. Const(4).
+9. Tidak; fakta belum cukup dan bisa berkembang.
+10. Const(5) jika kedua tepi terlaksana.
+11. TOP.
+12. Delapan.
+13. Ya, inklusi tetap terpelihara.
+14. Tidak; himpunan kosong berada di bawah himpunan penuh, hasilnya terbalik.
+15. Seluruh node yang bergantung pada fakta tersebut, langsung atau melalui propagasi.
+16. Tidak. Invarian penjadwalan harus dipenuhi.
+17. Himpunan {b}.
+18. Kosong; bukan satu-satunya solusi.
+19. Tidak; pemanggilan tanpa perubahan juga terjadi.
+20. Rantai kenaikan tak berhingga; tinggi domain tidak terbatas.
+21. {a,b,c}.
+22. {b}.
+23. Tidak, aproksimasi atas dilanggar.
+24. Ya terhadap klaim fakta yang tersisa, tetapi kurang presisi.
+25. Kedua jumlah 7, analisis komponen menghasilkan TOP.
+26. Salah satu tepi sintaktis bisa mustahil sehingga menggabungkannya mengurangi presisi.
+27. Tidak.
+28. Empat byte: offset 11,12,13,14.
+29. Tidak; alamat sama bukan identitas seluruh cakupan.
+30. Tidak; kemungkinan konflik belum dapat dihapus.
+31. Operasi mungkin menulis tetapi tidak membaca lokasi kueri.
+32. Tidak.
+33. Belum, bukti efek memori tidak cukup.
+34. Tidak, ia menggabungkan versi yang mungkin mencapai blok.
+35. Penyelesaian siklik sampai titik tetap yang aman.
+36. Hubungan nilai masuk dengan hasil dari masing-masing konteks.
+37. diamond('?') semestinya TOP.
+38. diamond(0) semestinya 9.
+39. Node diolah sebelum masukan tersedia dan perlu diproses kembali.
+40. Tidak, pengujian terbatas bukan bukti universal.
+
+#### Kunci evaluasi
+
+1. Setiap komponen bisa naik dua kali; total enam perubahan ketat komponen.
+2. BOTTOM menuju 11 lalu TOP setelah tepi kedua mendapat bukti.
+3. Jika $A\subseteq B$, setiap elemen $A\cup C$ berada di $B\cup C$.
+4. Invarian penjadwalan atau transfer rusak, bukan bukti fixed point.
+5. Pada jalur A ekspresi tersedia, jalur B tidak; memakai union membuat klaim keliru.
+6. Pasangan (3,8) dan (8,3) selalu berjumlah 11, tetapi penggabungan variabel memberi TOP.
+7. [6,9), panjang 3.
+8. Terminasi dan exception belum dijamin.
+9. Gunakan efek konservatif; jangan optimalkan berdasarkan kontrak yang tidak diketahui.
+10. Pembuktian menjamin klaim dalam model; uji mutasi menilai apakah kasus tertentu mendeteksi perubahan salah.
+
+**Ketuntasan:** minimal 8/10 evaluasi dan perbaiki setiap kesalahan soundness sebelum lanjut.
+
+### Optimasi skalar tanpa mengubah kontrak program
+
+#### CTE09.01 — Optimization legality, as-if dan observable behavior
+
+Optimasi bukan sekadar mengganti instruksi menjadi bentuk lebih pendek. Kata legal berarti transformasi mempertahankan kontrak semantis yang berlaku.
+
+Prinsip *as-if* berarti implementasi dapat memakai cara lain selama perilaku teramati yang wajib dipertahankan tidak berubah. Pada bahasa atau IR tertentu, kontrak tersebut mencakup hasil yang ditentukan, efek I/O, akses volatile yang teramati, perilaku atomik dan pengurutan yang diwajibkan.
+
+Jika suatu program memiliki perilaku tak terdefinisi (UB), kontraknya berbeda dari program yang seluruh operasinya terdefinisi. Jangan menggunakan UB sebagai izin untuk menghapus jaminan eksekusi yang seharusnya tetap terdefinisi.
+
+Dalam LLVM, poison adalah nilai yang dapat merambat melalui banyak operasi dan menimbulkan UB ketika dipakai dalam konteks tertentu. Undef memiliki aturan pemilihan nilai tersendiri; freeze memberikan satu pilihan stabil bila operand undef/poison. Kedua istilah bukan sinonim bilangan sewenang-wenang pada setiap operasi.
+
+Contoh: dalam model bilangan bulat matematis, $x+0=x$. Untuk i32 add LLVM tanpa flag, operasi menggunakan aritmetika modulo. Identitas ini tetap berlaku bagi operand konkret. Namun pembenaran transformasi LLVM juga perlu memperhitungkan semantik operand nonkonkret dan flag.
+
+##### Legalitas berbeda dari keuntungan
+
+Mengganti fungsi yang sama hasilnya dengan kode berukuran dua kali lipat bisa legal tetapi merugikan. Ukur biaya dengan model yang jelas. Jangan menduga waktu fisik dari jumlah instruksi IR saja.
+
+#### CTE09.02 — Constant folding/propagation dan algebraic simplification
+
+*Folding* berarti menghitung operasi yang operandnya sudah konstanta; propagasi mencari konstanta di titik penggunaan. Penyederhanaan aljabar memakai identitas yang sah pada tipe dan semantik yang ditentukan.
+
+Contoh:
+
+```math
+a=6,\quad b=a+4,\quad c=3b
+```
+
+Propagasi a lalu folding b memperoleh 10. Propagasi b lalu folding c memperoleh 30.
+
+Pada i8 tanpa flag aritmetika, $250+10$ menghasilkan 4 karena modulo 256. Jika add memiliki nsw atau nuw, syarat flag harus dipenuhi; contoh nuw menimbulkan poison karena overflow unsigned. Ini tidak boleh dilipat menjadi 4 dengan alasan modulo biasa jika flag menjanjikan sebaliknya.
+
+Penyederhanaan $x/x=1$ memerlukan setidaknya jaminan pembagi tidak nol dalam model biasa. Pada pembagian signed lebar tetap, nilai signed minimum dibagi −1 juga bermasalah; pada floating point, infinity dan NaN menuntut analisis lain.
+
+Untuk IEEE floating point, mengganti $(a+b)+c$ dengan $a+(b+c)$ tidak otomatis sah: pembulatan dapat berbeda. Fast-math flags LLVM mengubah kontrak tertentu; setiap flag harus dinilai secara individual, bukan dipakai sebagai izin semua transformasi.
+
+#### CTE09.03 — Dead code elimination dan dead store boundary
+
+Instruksi mati adalah instruksi yang dapat dihilangkan karena tidak dibutuhkan untuk perilaku yang harus dijaga. Nilai SSA tidak dipakai belum membuktikan instruksi boleh dihapus.
+
+Misalkan tiga instruksi aritmetika total tanpa efek menghasilkan a dan b, tetapi hanya a yang dipakai untuk return. Instruksi yang menghasilkan b boleh membuangnya dalam model ini. Jika b menggunakan c yang juga menjadi tak terpakai, eliminasi dapat berantai.
+
+Store mati berbeda. Store pertama mungkin tertimpa seluruhnya oleh store kedua sebelum ada pengamatan yang relevan. Perlu bukti tentang lokasi, ukuran, ketercapaian, jalur exception dan efek lain.
+
+Contoh: store empat byte pada offset nol diikuti store empat byte pada offset nol. Jika tidak ada pembacaan di antaranya, kedua operasi nonvolatile/nonatomic valid dan hasil pertama tidak dapat diamati di jalur lain, store pertama berpotensi mati. Jika store kedua hanya dua byte, dua byte lain masih dapat diperlukan.
+
+#### CTE09.04 — CSE/GVN dan dominance
+
+*Common subexpression elimination* (CSE) berarti memakai kembali hasil ekspresi yang sama. *Global value numbering* (GVN) mencoba membuktikan kesetaraan nilai melampaui persamaan sintaktis sederhana.
+
+Misalkan a dan b nilai SSA konkret. Dua penjumlahan a+b dengan tipe, flag dan semantik yang sama dapat diberi nomor nilai sama dalam model aritmetika total. Penggunaan kembali juga harus tersedia di titik penggunaan.
+
+Dominasi: node D mendominasi N bila setiap lintasan dari entry ke N melalui D. Definisi hasil di D dapat dipakai di N jika syarat definisi dan semantik dipenuhi.
+
+Pada CFG berlian, ekspresi yang hanya dihitung di cabang kiri tidak mendominasi join. Kita tidak boleh langsung mengganti kalkulasi di join dengan definisi cabang kiri. Bila kedua cabang menghitung hasil sama, phi atau transformasi penempatan lain mungkin memberi jalan, tetapi bukan substitusi langsung tanpa bukti.
+
+Load bergantung pada keadaan memori. Kesamaan alamat dan tipe saja belum cukup untuk GVN melewati store yang mungkin mengubah isi.
+
+#### CTE09.05 — Copy propagation, CFG simplification dan jump threading
+
+Propagasi salinan mengganti penggunaan hasil salinan dengan nilai asal yang sah. Dalam SSA, pertimbangkan tipe, dominasi, dan penggunaan phi pada tepi tertentu. Dalam program variabel mutable, salinan sebelumnya dapat menjadi usang ketika sumber diubah.
+
+CFG simplification menyederhanakan graf aliran kendali. Jika kondisi cabang terbukti konstan, tepi lain dapat dilepas dan operand phi harus diperbarui. Blok yang hanya berisi lompatan bisa digabung sesuai syarat pendahulu dan penerus.
+
+*Jump threading* memakai fakta yang diketahui pada lintasan tertentu untuk melewati pengujian yang hasilnya sudah diketahui. Contoh: dari cabang benar pada kondisi SSA p, blok berikutnya kembali menguji p; jika nilai p sama dan kondisi terdefinisi, jalur tersebut tidak memerlukan pengujian kedua. Pada cabang lain pengujian mungkin tetap diperlukan.
+
+Jangan menghapus komputasi efek samping yang dilakukan sebelum pengujian kedua. Pada phi, pemetaan tepi harus dijaga.
+
+##### Uji model aritmetika total dan DCE
+
+Uji berikut menggunakan model ekspresi bilangan bulat tak terbatas, tanpa pemanggilan, memori, poison atau exception. Ia membandingkan hasil untuk masukan kecil, bukan membuktikan pass LLVM.
+
+<!-- python-test: cte09-scalar-model -->
+```python
+def ev(t, env):
+    if isinstance(t, int):
+        return t
+    if isinstance(t, str):
+        return env[t]
+    op, a, b = t
+    a, b = ev(a, env), ev(b, env)
+    return a+b if op == "+" else a*b
+
+def fold(t):
+    if not isinstance(t, tuple):
+        return t
+    op, a, b = t
+    a, b = fold(a), fold(b)
+    if isinstance(a, int) and isinstance(b, int):
+        return ev((op,a,b), {})
+    if op == "+" and b == 0:
+        return a
+    if op == "*" and b == 1:
+        return a
+    return op,a,b
+
+trees = [("+", ("*", "x", 1), ("+", 4, 6)),
+         ("*", ("+", "x", 0), ("*", 2, 3))]
+for t in trees:
+    for x in range(-12, 13):
+        assert ev(t, {"x": x}) == ev(fold(t), {"x": x})
+assert fold(trees[0]) == ("+", "x", 10)
+# signed/unsigned modulo model differs from mathematical int
+assert (250+10) % 256 == 4
+assert 250+10 != 4
+```
+
+##### Referensi
+
+K39 [MIT 6.035 L9](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/646551e794a46c21a5e504a4a15fe52a_MIT6_035S10_lec09.pdf) dan [L10](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/be85c47286095ba746869450318469a7_MIT6_035S10_lec10.pdf), optimasi blok, nomor nilai dan dataflow. K40 LLVM 21.1.8, [LangRef](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst), Poison Values, Undefined Values, freeze, add, sdiv, Fast-Math Flags, volatile/atomic memory dan phi; [Passes](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/Passes.rst), dce, adce, instcombine, gvn, simplifycfg dan jump-threading. Daftar dokumentasi pass bukan jaminan lengkap setiap versi.
+
+#### Latihan
+
+1. Sebutkan perbedaan legal dan profitable.
+2. Program menghitung hasil benar tetapi kehilangan output I/O. Legal?
+3. Apakah jumlah instruksi IR merupakan bukti latency?
+4. Apa fungsi freeze untuk operand poison/undef?
+5. Apakah UB sama dengan hasil numerik tak diketahui?
+6. Hitung hasil a=8,b=a+7,c=2b.
+7. Hitung i8 add 249+12 tanpa flag.
+8. Hitung i8 add nuw 249+12.
+9. Apakah x/x=1 sah untuk x=0?
+10. Apakah asosiasi ulang floating point selalu sah?
+11. Lipat $3(7+4)$ pada integer matematis.
+12. Lipat $(-4+1)\cdot 2$.
+13. Apa beda folding dan propagation?
+14. Nilai instruksi hasil panggilan tidak dipakai tetapi panggilan menulis file. Hapus?
+15. Nilai total aritmetika tanpa efek tak dipakai. Hapus?
+16. a hanya dipakai b, b tidak dipakai. Apa akibat DCE b?
+17. Store pertama offset 0 ukuran 8, kedua offset 0 ukuran 4. Berapa byte pertama tidak ditimpa?
+18. Store pertama sebelum load yang membacanya. Mati?
+19. Volatile store tertimpa. Hapus karena mati?
+20. Apa yang perlu dibuktikan pada store dengan dua jalur keluar?
+21. Ekspresi a+b dihitung dua kali dengan SSA sama. Faktor lain?
+22. Definisi di entry dan penggunaan di blok reachable. Mendominasi?
+23. Definisi hanya di cabang kiri, join memiliki cabang kanan juga. Mendominasi join?
+24. Apa peran phi untuk join?
+25. Dua add sama tetapi satu nsw, satu tanpa flag. Boleh identifikasi tanpa syarat?
+26. Dua load alamat sama dengan store unknown di antaranya. Kesetaraan?
+27. CSE menyamakan ekspresi apa?
+28. GVN hanya mengenali sintaks sama?
+29. a=x; x=5; gunakan a. Ganti dengan x sekarang?
+30. a adalah salinan dari SSA x. Penggunaan a bisa diganti x?
+31. Branch konstan true. Apa tepi yang tersisa?
+32. Setelah menghapus tepi phi, apa yang harus diperbarui?
+33. Cabang pertama true pada p dan pengujian kedua p SSA. Hasil kedua?
+34. Apakah fakta p di jalur true berlaku pada jalur false?
+35. Boleh melewati store di antara pengujian p berulang?
+36. Uji model pohon ekspresi menghasilkan nilai sama semua x −12..12. Bukti universal?
+37. Ubah folding x+0 menjadi 0. Masukan pembeda?
+38. Ubah modulo i8 menjadi modulo 128. Kasus pembeda?
+39. Apa risiko menyalin nilai load lama setelah pemanggilan eksternal?
+40. Sebutkan urutan tindakan saat branch dihapus.
+
+#### Evaluasi
+
+1. Rancang alasan menolak optimasi aritmetika yang menghapus output.
+2. Hitung i8 254+7 dengan dan tanpa nuw.
+3. Berikan counterexample x/x menjadi 1.
+4. Jelaskan beda DCE dan DSE.
+5. Jika store kedua menimpa semua byte tetapi jalur exception keluar sebelum store kedua, apa masalah?
+6. Buktikan definisi satu cabang tidak mendominasi join berlian.
+7. Apakah memori SSA skalar memastikan load sama?
+8. Tunjukkan transformasi copy propagation tidak sah pada variabel mutable.
+9. Branch khusus p=true mengarah blok yang menguji p lagi. Apa syarat threading?
+10. Mengapa verifier dan pengujian diferensial saling melengkapi?
+
+#### Kunci latihan
+
+1. Legal menjaga kontrak; profitable berarti menguntungkan model biaya.
+2. Tidak bila output itu wajib teramati.
+3. Tidak, perlu model/ukur target.
+4. Menghasilkan pilihan stabil sesuai semantik LLVM.
+5. Tidak; kontraknya berbeda.
+6. a=8,b=15,c=30.
+7. 5.
+8. Poison karena overflow unsigned.
+9. Tidak dalam model pembagian biasa.
+10. Tidak, pembulatan dan nilai khusus.
+11. 33.
+12. −6.
+13. Folding menghitung operasi konstanta, propagation menyebarkan fakta konstanta.
+14. Tidak dari fakta tersebut.
+15. Ya pada model yang diberikan.
+16. a dapat menjadi kandidat bila tidak ada efek lain.
+17. 4.
+18. Tidak dari alasan overwrite setelah load.
+19. Tidak hanya karena nilai tertimpa.
+20. Tidak ada pengamatan relevan pada seluruh jalur yang membutuhkan bukti.
+21. Tipe, flags, dominasi dan semantik yang sama.
+22. Ya.
+23. Tidak.
+24. Mengambil operand sesuai tepi masuk.
+25. Tidak; semantik overflow dapat berbeda.
+26. Belum terbukti.
+27. Ekspresi yang terbukti memberi nilai sama dan tersedia.
+28. Tidak, bertujuan menyimpulkan kesetaraan nilai yang lebih umum.
+29. Tidak secara umum karena x mutable.
+30. Jika tipe dan dominasi sesuai, ya.
+31. Tepi true.
+32. Operand incoming yang terkait tepi tersebut.
+33. True pada jalur tersebut jika p terdefinisi.
+34. Tidak.
+35. Tidak semata karena p sudah diketahui.
+36. Bukan; hanya kasus yang diuji.
+37. x=1.
+38. 250+0: hasil benar 250, salah 122.
+39. Pemanggilan mungkin mengubah memori.
+40. Perbarui CFG, phi dan analisis yang perlu dibatalkan; verifikasi IR.
+
+#### Kunci evaluasi
+
+1. Kontrak I/O wajib dipertahankan; kesamaan return tidak memadai.
+2. Tanpa flag 5; nuw poison.
+3. x=0; floating infinity juga bukan 1.
+4. DCE menghapus komputasi mati; DSE membuktikan efek store tidak lagi dapat diamati.
+5. Store pertama mungkin masih dapat diamati pada jalur tersebut.
+6. Ada lintasan entry melalui cabang lain ke join tanpa melewati definisi.
+7. Tidak, perlu bukti efek alias/pengurutan/akses.
+8. a=x; x=x+1; return a, mengganti a dengan x mengubah hasil.
+9. p sama, semantik cabang sah, efek pertengahan dan phi dipertahankan.
+10. Verifier memeriksa struktur/aturan IR; tes membandingkan perilaku kasus model, tidak membuktikan seluruh semantik.
+
+**Ketuntasan:** 8/10 dan seluruh kesalahan legalitas diperbaiki.
+
+### Optimasi loop dan antarfungsi
+
+#### CTE09.06 — LICM, loop preheader dan speculation
+
+LICM (*loop-invariant code motion*) memindahkan komputasi yang nilainya tetap selama putaran loop. *Invariant* ialah sifat yang tetap berlaku. Preheader ialah blok di luar loop yang mengarah ke header melalui satu tepi; biasanya dibentuk agar penempatan operasi sebelum loop lebih mudah.
+
+Misalkan f dan g adalah bilangan integer matematis yang tetap. Loop menambahkan $f+g$ ke total setiap iterasi. Memindahkan $f+g$ sebelum loop mempertahankan hasil dan dapat mengurangi pengulangan. Namun ada dua pertanyaan yang berbeda:
+
+1. Apakah nilainya memang invariant?
+2. Apakah legal mengeksekusinya lebih awal, termasuk ketika loop tidak pernah masuk?
+
+Jika komputasi berupa $a/b$ dan loop tidak dijalankan saat b nol, pemindahan tak bersyarat dapat memperkenalkan operasi tak terdefinisi. Ini masalah spekulasi. Kita dapat mempertahankan pelindung, atau membuktikan kondisi aman, bukan hanya memeriksa operand invariant.
+
+Load yang beralamat tetap belum tentu menghasilkan nilai tetap jika loop menulis lokasi alias. Atribut pemanggilan juga harus cukup untuk legalitas, bukan sekadar tidak adanya modifikasi memori.
+
+Analisis LLVM tentang loop safety dan MemorySSA membantu keputusan itu; LICM bukan sekadar pemindahan teks.
+
+#### CTE09.07 — Loop induction, strength reduction dan canonicalization
+
+Variabel induksi mengikuti pola sepanjang putaran. Misalnya $i_0=0$ dan $i_{k+1}=i_k+1$. Maka $i_k=k$, terbukti dengan induksi.
+
+Ekspresi afin $v_k=6i_k+11$ memenuhi:
+
+```math
+v_{k+1}=6(i_k+1)+11=v_k+6.
+```
+
+Kita dapat menjaga nilai v dan memperbaruinya dengan penambahan. Ini *strength reduction*: mengganti bentuk operasi dengan bentuk lain yang diperkirakan lebih murah. Ia tidak menjamin operasi penambahan selalu lebih cepat pada target nyata.
+
+Contoh dengan indeks mulai 3 dan langkah 2:
+
+```math
+i_k=3+2k,\qquad 7i_k-4=17+14k.
+```
+
+Nilai awal 17, increment 14. Menggunakan increment 7 akan keliru karena langkah i adalah 2.
+
+Untuk IR lebar tetap, overflow, poison flag dan fakta no-wrap menentukan apakah identitas aljabar tetap legal. Pointer bukan integer bebas: provenance, batas objek dan atribut inbounds GEP perlu dijaga. Jangan mengasumsikan ukuran elemen tanpa layout target.
+
+Canonicalization mengubah struktur menjadi bentuk standar yang memudahkan analisis, misalnya loop preheader dan bentuk latch tertentu jika syarat transformasinya terpenuhi. Loop-simplify, LCSSA dan indvars adalah nama pass atau konsep terkait LLVM; mereka tidak identik dengan semua optimasi loop.
+
+#### CTE09.08 — Loop unroll, vectorization dan cost model
+
+Unroll menyalin badan loop beberapa kali dalam satu iterasi baru. Untuk n nonnegatif dan faktor u positif:
+
+```math
+n=u\lfloor n/u\rfloor +(n\bmod u).
+```
+
+Bagian utama melaksanakan u operasi per putaran; bagian sisa menangani $n\bmod u$. Dengan n=11 dan u=4, dua putaran utama memproses delapan elemen, tiga elemen diproses pada tail.
+
+Vectorization mengubah beberapa operasi menjadi operasi vektor bila semantiknya kompatibel. *SIMD* berarti satu instruksi melayani beberapa data. Legalitas memerlukan analisis ketergantungan, akses memori, alias, dan pengurutan operasi. Reduksi floating point membutuhkan perhatian terhadap asosiasi ulang; tail tidak boleh mengakses elemen di luar batas.
+
+Contoh kontra: $A[i]=A[i-1]+1$. Setiap iterasi membutuhkan hasil putaran sebelumnya. Menganggap semua lane independen menghasilkan nilai salah. Algoritme prefix khusus dapat memproses ketergantungan dengan cara lain, tetapi bukan vectorization langsung.
+
+##### Model biaya kecil
+
+Anggap badan loop memiliki biaya model 5 per iterasi dan pengujian/pembaruan loop biaya 2 per iterasi. Untuk n=12 dan faktor 4:
+
+```math
+C_{\rm scalar}=12(5+2)=84,\qquad
+C_{\rm unroll}=12(5)+3(2)=66.
+```
+
+Ini mengabaikan setup, tail, register pressure, code size dan cache. Jika spill menghabiskan 25, biaya model menjadi 91, lebih besar daripada scalar. Model hanya ilustrasi, bukan hasil benchmark.
+
+Loop interchange/tiling mengubah urutan iterasi atau membagi domain menjadi blok. Tujuannya dapat meningkatkan pemakaian kembali data, tetapi ketergantungan harus diuji; mengubah nesting bisa mengubah urutan efek atau solusi recurrence.
+
+#### CTE09.09 — Inlining, interprocedural summaries dan LTO
+
+Inlining mengganti pemanggilan dengan versi tubuh fungsi yang sesuai. Ini membuka peluang konstanta, DCE dan simplifikasi; overhead panggilan mungkin berkurang. Namun ukuran kode dapat tumbuh, register pressure dapat berubah, dan exception handling, lifetime, ABI, atribut serta kontrak lain tetap harus dijaga.
+
+Contoh model fungsi total $g(x)=2x+3$. Pada panggilan g(4), inlining menghasilkan $2(4)+3$ kemudian folding menjadikannya 11. Dalam tubuh fungsi nyata, pemanggilan mungkin memiliki efek selain return; jangan menghapusnya berdasarkan contoh ini.
+
+Analisis interprocedural menggunakan ringkasan mod/ref, kemungkinan target panggilan, atau fakta argumen/return. Ringkasan dapat kehilangan presisi ketika semua panggilan disatukan. Rekursi tidak dapat di-inline tak terbatas; diperlukan batas dan pemilihan biaya.
+
+LTO (*link-time optimization*) memanfaatkan informasi lintas unit yang tersedia pada tahap link. LLVM ThinLTO memakai ringkasan dan impor fungsi untuk skalabilitas; ini bukan berarti semua kode eksternal selalu tersedia. Simbol yang dapat diinterposisi atau kontrak link tertentu membatasi kesimpulan.
+
+#### CTE09.10 — Optimization pipeline, phase order dan differential verification
+
+Pipeline ialah urutan pass. Urutan dapat memengaruhi hasil: inlining membuka peluang folding, folding cabang dapat membuka CFG simplification, DCE membersihkan hasil yang tak diperlukan. Satu pass dapat memunculkan pekerjaan baru untuk pass lain.
+
+Analisis yang tersimpan harus dibatalkan atau diperbarui bila transformasi merusak validitasnya. Pass manager mengatur hubungan ini sesuai kontrak pass. Pengulangan pass harus memiliki strategi berhenti, bukan asumsi bahwa setiap perubahan selalu menuju ukuran kode terkecil.
+
+Verifikasi diferensial membandingkan observasi yang didefinisikan pada program asli dan transformasi untuk masukan yang dipilih. Jangan menjadikan hasil UB sebagai oracle nilai tertentu. Verifier LLVM juga tidak membuktikan dua program ekuivalen; ia memeriksa aturan IR.
+
+##### Laboratorium loop
+
+Pengujian Python berikut memakai bilangan bulat matematis dan list biasa. Pengujian menguji tail, n=0, recurrence afin, serta contoh ketergantungan loop. Ia tidak menjalankan LICM, vectorizer atau unroller LLVM.
+
+<!-- python-test: cte09-loop-model -->
+```python
+def baseline(a):
+    out = []
+    for i in range(len(a)):
+        out.append(a[i]+(7*(3+2*i)-4))
+    return out
+
+def reduced_unrolled(a, u):
+    assert u > 0
+    out, v = [], 17
+    n = len(a)
+    for start in range(0, n-n%u, u):
+        for j in range(u):
+            out.append(a[start+j]+v)
+            v += 14
+    for i in range(n-n%u, n):
+        out.append(a[i]+v)
+        v += 14
+    return out
+
+for n in range(24):
+    a = [i*i-3*i for i in range(n)]
+    for u in range(1, 9):
+        assert baseline(a) == reduced_unrolled(a,u)
+
+def dependent(a):
+    b=a.copy()
+    for i in range(1,len(b)):
+        b[i]=b[i-1]+1
+    return b
+def wrong_independent(a):
+    return a[:1]+[v+1 for v in a[:-1]] if a else []
+assert dependent([3,0,0]) == [3,4,5]
+assert wrong_independent([3,0,0]) == [3,4,1]
+```
+
+##### Referensi
+
+- K39 MIT 6.035 [L13](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/57e66cfc08c1211c4220eb322768f338_MIT6_035S10_lec13.pdf), dependensi dan scheduling; [L14](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/bbb58e097b8692298fcd4bfce4622b11_MIT6_035S10_lec14.pdf), unrolling; [L15](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/4bbcb8256a8065813db6a876da096352_MIT6_035S10_lec15.pdf), strength reduction, induction variable, LICM/SIMD; [L18](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/30e968e7054ce5538e8515126a61967e_MIT6_035S10_lec18.pdf), optimasi memori dan reuse. Contoh loop di L15 perlu memeriksa kondisi awal dan langkah berdasarkan ukuran elemen; contoh kita memakai indeks abstrak yang benar.
+- K41 Cornell CS4120 [Control flow](https://www.cs.cornell.edu/courses/cs4120/2026sp/notes/cflow/), dominance, loop dan LICM.
+- K40 LLVM 21.1.8 [Passes](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/Passes.rst), licm, indvars, loop-unroll, loop-vectorize, inline, loop-simplify, lcssa; [LangRef](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst), GEP, arithmetic flags dan linkage. Nama pass dan pipeline tepat perlu diverifikasi pada versi yang dipakai.
+
+#### Latihan
+
+1. Apa itu invariant loop?
+2. Apa fungsi preheader?
+3. Loop kosong dan pembagi nol. Boleh hoist pembagian tanpa bukti?
+4. Load p alamat tetap, loop menulis q unknown. Invariant?
+5. Apakah memory(none) membuktikan call aman dispekulasikan?
+6. Jika i mulai 0 langkah 1, hitung 5i+9 pada k=3.
+7. i mulai 4 langkah 3, v=2i+7. Awal dan increment?
+8. i mulai 2 langkah −1, v=9i−3. Awal dan increment?
+9. v awal 10 increment 8, k=4. Nilai?
+10. Buktikan v=ai+b untuk increment i=d.
+11. Apa masalah menganggap pointer integer bebas?
+12. Apakah strength reduction selalu lebih cepat?
+13. Apa tujuan canonicalization?
+14. n=13,u=4. Putaran utama dan tail?
+15. n=3,u=8. Putaran utama dan tail?
+16. n=0,u=5. Putaran utama dan tail?
+17. n=32,u=8. Putaran utama dan tail?
+18. Buktikan jumlah elemen utama+tail sama n.
+19. Loop A[i]=A[i−1]+2 independen?
+20. A[i]=2B[i] pada array berbeda. Apakah bukti independensi cukup tanpa info alias?
+21. n=20 biaya badan 3, kontrol 2. Scalar?
+22. Soal sebelumnya unroll 5, abaikan overhead tail/setup. Biaya?
+23. Tambah overhead spill 40 pada biaya unroll tadi. Lebih murah?
+24. Mengapa tail SIMD diperlukan?
+25. Apakah interchange loop selalu sah untuk write-dependent?
+26. g(x)=3x−2. Inlining g(5) dan fold?
+27. Satu fungsi dipanggil 100 kali. Apakah harus inline semuanya?
+28. Rekursi tak terbatas di-inline menghasilkan?
+29. Ringkasan context-insensitive bisa kehilangan apa?
+30. LTO menjamin seluruh dynamic library tersedia?
+31. ThinLTO berbeda dari menggabungkan semua tubuh secara naif karena?
+32. Apakah linkage/interposition dapat menghambat inlining?
+33. Urutkan peluang: inline, folding, DCE.
+34. CFG berubah, dominator tree lama dipakai. Risiko?
+35. Apakah verifier membuktikan hasil program sama?
+36. Apakah pengujian UB memberi oracle numerik tetap?
+37. n=9,u=4, berapa iterasi badan dalam tes utama?
+38. Input [3,0,0] recurrence +1 dari sebelumnya menghasilkan?
+39. Mengapa input panjang 0 penting pada tes?
+40. Python model lolos; klaim LLVM vectorizer lolos?
+
+#### Evaluasi
+
+1. Tunjukkan syarat legal hoist pembagian a/b.
+2. i mulai −2 langkah 4, v=5i+6. Awal, delta, nilai k=3?
+3. n=17,u=6. Utama dan tail?
+4. n=16 badan 4 kontrol 3, faktor 4. Scalar, unroll?
+5. Berikan counterexample dependensi SIMD langsung.
+6. Mengapa asosiasi ulang reduksi float tidak bebas?
+7. Sebutkan dua hambatan inlining selain cost.
+8. Bedakan LTO dan ringkasan intraprogram biasa.
+9. Mengapa fase ordering memengaruhi peluang?
+10. Jelaskan audit untuk pipeline loop baru.
+
+#### Kunci latihan
+
+1. Fakta yang tetap berlaku sepanjang putaran yang relevan.
+2. Titik penempatan sebelum header di luar loop dengan struktur tepi yang sesuai.
+3. Tidak; operasi berbahaya bisa dieksekusi untuk pertama kali.
+4. Belum terbukti.
+5. Tidak, terminasi dan exception juga penting.
+6. 24.
+7. 15 dan 6.
+8. 15 dan −9.
+9. 42.
+10. v baru =a(i+d)+b=v+ad.
+11. Provenance, batas objek, aturan GEP dan layout target.
+12. Tidak; target dan biaya aktual menentukan.
+13. Bentuk standar agar analisis/transformasi lebih mudah.
+14. 3 dan 1.
+15. 0 dan 3.
+16. 0 dan 0.
+17. 4 dan 0.
+18. Algoritme pembagian: n=u floor(n/u)+n mod u.
+19. Tidak, dependensi antariterasi.
+20. Belum, perlu bukti akses tidak berkonflik dan batas.
+21. 100.
+22. 68.
+23. Tidak; 108 melebihi 100.
+24. Agar sisa elemen diproses tanpa akses di luar batas.
+25. Tidak; harus melestarikan ketergantungan.
+26. 13.
+27. Tidak; pertimbangkan legalitas dan biaya.
+28. Ekspansi kode tak terbatas; strategi perlu batas.
+29. Korelasi argumen/hasil pada tiap panggilan.
+30. Tidak.
+31. Ia memakai ringkasan/impor terpilih untuk skalabilitas.
+32. Ya, target aktual tidak selalu terbukti tetap.
+33. Inline membuka folding, DCE membersihkan hasil yang mati; bukan satu-satunya urutan.
+34. Fakta dominasi bisa tidak valid; perlu pembaruan/invalidation.
+35. Tidak, ia memeriksa legalitas struktural/aturan IR.
+36. Tidak.
+37. 8, sisanya satu.
+38. [3,4,5].
+39. Menangkap operasi tambahan dan tail/batas yang salah.
+40. Tidak, perlu test pass LLVM nyata.
+
+#### Kunci evaluasi
+
+1. Operand invariant dan operasi dijamin aman pada titik baru, atau penjagaan tetap dipelihara.
+2. −4, 20, 56.
+3. 2 putaran, 5 elemen tail.
+4. 112 dan 76, dengan asumsi model sederhana.
+5. A=[2,0,0], A[i]=A[i−1]+1 memberi [2,3,4], snapshot independen [2,3,1].
+6. Pembulatan, NaN dan infinity dapat memengaruhi kontrak.
+7. Target panggilan belum pasti dan kontrak exception/ABI.
+8. LTO melibatkan informasi lintas unit pada link; ringkasan biasa dapat terbatas pada unit tersedia.
+9. Pass mengubah bentuk program/fakta; peluang berikutnya bisa muncul atau hilang.
+10. Verifikasi struktur, pastikan analisis terjaga, uji n=0/tail/dependensi terhadap oracle terdefinisi, ukur biaya target terpisah.
+
+**Ketuntasan:** 8/10 dan benar pada seluruh pertanyaan batas legalitas dan dependensi.
+
+### Bab 10.1 A — Instruction selection dan alokasi register
+
+Frontend menyusun representasi program, optimizer berusaha memperbaikinya dengan mempertahankan semantik, lalu backend harus menghasilkan instruksi yang benar pada target. Backend adalah bagian compiler yang mengubah representasi menengah menjadi bentuk untuk mesin tujuan.
+
+Kita memakai model mesin kecil yang sengaja dibuat untuk belajar. Instruksinya bukan encoding RISC-V atau X86. Penjelasan LLVM merujuk dokumentasi pada llvmorg-21.1.8, commit 2078da43e25a4623cab2d0d60decddf709aaea28. Dokumentasi code generator merupakan panduan dengan sejumlah bagian historis, bukan kontrak bahwa setiap backend memakai urutan internal identik.
+
+#### CTE10.01 — Instruction selection, pattern matching dan legalization
+
+*Instruction selection* berarti memilih instruksi mesin yang mewujudkan operasi IR. *Pattern matching* berarti mencocokkan bentuk data dengan pola yang ditentukan. *Legalization* berarti membuat tipe/operasi yang akan dipilih memenuhi kemampuan target.
+
+Misalkan IR menghitung nilai unsigned i32 berikut (modulo 2 pangkat 32): t=x+7, lalu r=t+y. Mesin hipotetis punya ADD rd,ra,rb dan ADDI rd,ra,k untuk k pada rentang −16 sampai 15. Pemilihan instruksi pertama ADDI t,x,7; kedua ADD r,t,y. Tidak perlu memuat konstanta 7 melalui register tambahan.
+
+Jika konstanta 100 tidak muat pada ADDI, selector tidak boleh diam-diam mengambil lima bit bawah. Ia harus memilih bentuk lain, misalnya materialisasi konstanta lalu ADD. Jika ISA hanya mempunyai operasi tertentu, legalizer menyusun operasi yang sah.
+
+Contoh operasi i64 pada target yang hanya punya penjumlahan word i32. Representasikan masing-masing nilai dengan bagian tinggi dan rendah.
+
+```math
+x=2^{32}x_H+x_L
+```
+
+Hitung jumlah rendah modulo 2 pangkat 32 dan carry, lalu tambahkan carry pada jumlah tinggi. Untuk penjumlahan unsigned:
+
+```math
+s_L=(x_L+y_L)\bmod 2^{32}
+```
+
+```math
+c=\left\lfloor\frac{x_L+y_L}{2^{32}}\right\rfloor
+```
+
+```math
+s_H=(x_H+y_H+c)\bmod2^{32}
+```
+
+Dengan x_L=0xFFFFFFFF dan y_L=1, hasil rendah nol dan carry 1. Jika target tidak memperbolehkan operasi i64, bentuk dua word tetap mempertahankan hasil modular.
+
+Tipe kecil bisa dipromosikan (dinaikkan lebar) dan kemudian dipotong jika diperlukan; perhatikan sign extension dan zero extension. Operasi float tidak boleh diganti hanya berdasarkan identitas aljabar bila perbedaan rounding, NaN atau signed zero melanggar semantik. Memory operation dengan atomicity, volatile atau alignment tertentu memiliki kontrak tambahan.
+
+Pada LLVM, SelectionDAG menggunakan DAG dari SDNode dan hasil/output SDValue; node dapat mempunyai beberapa hasil. Dependensi efek samping seperti memory dapat direpresentasikan dengan chain, tidak boleh diabaikan. LegalizeTypes menangani tipe yang tidak didukung, legalization operasi menangani operasi yang tidak sah. GlobalISel merupakan framework lain: IRTranslator menghasilkan Generic MIR, kemudian legalizer, register-bank selection dan instruction selection. Dukungan/pipeline ditentukan target dan konfigurasi.
+
+**Landasan pengetahuan.** Pemilihan yang sah dinilai terhadap semantik IR, batas operand dan instruksimu. Instruksi paling pendek belum tentu sah, atau paling cepat. Ketahui juga kondisi UB/poison IR sebelum menyederhanakan operasi.
+
+#### CTE10.02 — DAG/tree covering dan dynamic programming
+
+*Covering* (penutupan) berarti menutupi node IR dengan tile pola instruksi, tanpa meninggalkan operasi yang wajib diwujudkan. Tree memodelkan satu induk per node selain akar; DAG dapat berbagi subekspresi. DAG adalah *directed acyclic graph*, graph berarah yang tidak memiliki siklus.
+
+Kita mulai tree tanpa efek samping. Leaf adalah register yang sudah tersedia (biaya 0). Instruksi ADD dan MUL masing-masing biaya 2 dan 3 unit. Instruksi gabungan MADD menghitung hasil perkalian lalu tambah (modular) dengan biaya 4. Target juga memiliki ADDI(k) biaya 1 jika konstanta kecil tersedia langsung; materialisasi konstanta biaya 1.
+
+Tree r=(a*b)+c:
+
+```text
+      ADD
+     /   \
+   MUL    c
+  /   \
+ a     b
+```
+
+Penutupan dengan MUL terpisah dan ADD berbiaya 3+2=5. MADD menutupi ADD dengan anak MUL sekaligus, biaya 4. Jika biaya benar, MADD lebih murah pada model ini.
+
+Dynamic programming (pemrograman dinamis) menyimpan optimum untuk submasalah. Definisikan C(t) sebagai biaya minimum menutup subtree t untuk menghasilkan register. Jika tile p dapat mencocokkan akar dan menyisakan frontier F(p,t), rumus:
+
+```math
+C(t)=\min_p\left(w(p)+\sum_{u\in F(p,t)}C(u)\right)
+```
+
+Untuk leaf register, C=0. Untuk tile ADD biasa, frontier kedua anak. Untuk MADD, frontier a,b,c. Karena subtree lebih kecil dan tidak tumpang tindih, hitung dari daun ke akar.
+
+Bukti induksi: untuk tree ukuran satu, pilih tile leaf yang sah dengan biaya minimum. Untuk tree lebih besar, setiap penutupan sah memiliki satu tile pada akar dan penutupan sah untuk frontier. Berdasarkan hipotesis induksi, biaya frontier minimal diketahui. Memilih biaya terkecil dari seluruh tile akar memberi optimum pada asumsi biaya aditif dan subtree independen.
+
+Greedy memilih pola terbesar tanpa melihat biaya. Jika MADD berbiaya 6 alih-alih 4, tile terbesar justru kalah dari MUL+ADD yang biaya 5. DP membandingkan kedua pilihan.
+
+Pada DAG, subekspresi seperti a*b bisa dipakai dua kali. Menutup tree yang diperoleh dengan menggandakan DAG dapat menduplikasi pekerjaan, mengubah register pressure, atau tidak sah untuk efek samping. DP tree sederhana tidak lagi otomatis optimal untuk DAG umum; diperlukan aturan berbagi, penggunaan, dan model biaya yang lebih kaya. SelectionDAG aktual bukan sekadar tree covering ini.
+
+Kode Python berikut model DP dengan biaya eksplisit. Leaf register/konstanta berformat tuple. Fungsi oracle membangkitkan seluruh penutupan pada tree kecil, lalu membandingkan dengan hasil DP.
+
+<!-- python-test: cte10-tree-cover -->
+```python
+from functools import lru_cache
+from itertools import product
+
+REG = ("reg", "x")
+K = ("imm", 7)
+
+def tiles(t, fused_cost):
+    op = t[0]
+    if op == "reg":
+        return [(0, ())]
+    if op == "imm":
+        return [(1, ())]
+    a, b = t[1:]
+    if op == "mul":
+        return [(3, (a,b))]
+    assert op == "add"
+    result = [(2, (a,b))]
+    if b[0] == "imm" and -16 <= b[1] <= 15:
+        result.append((1, (a,)))
+    if a[0] == "mul":
+        result.append((fused_cost, (a[1],a[2],b)))
+    return result
+
+def solve(t, fused_cost):
+    @lru_cache(None)
+    def best(node):
+        return min(w + sum(best(u) for u in children)
+                   for w, children in tiles(node, fused_cost))
+    return best(t)
+
+def exhaustive(t, fused_cost):
+    costs = []
+    for w, children in tiles(t, fused_cost):
+        for xs in product(*(exhaustive(u, fused_cost) for u in children)):
+            costs.append(w + sum(xs))
+    return costs
+
+fused = ("add", ("mul", REG, REG), REG)
+assert solve(fused, 4) == 4
+assert solve(fused, 6) == 5
+assert solve(("add", REG, K), 4) == 1
+assert solve(("add", REG, ("imm", 20)), 4) == 3
+trees = [REG, K]
+for _ in range(2):
+    trees = trees + [(op,a,b) for op in ("add","mul")
+                     for a in trees for b in trees]
+for t in trees:
+    for fused_cost in (4,6):
+        assert solve(t, fused_cost) == min(exhaustive(t, fused_cost))
+```
+
+Algoritme menyimpan hasil berdasarkan struktur tuple. Walau struktur identik dapat berbagi hasil komputasi analisis, biaya setiap frontier tetap dihitung untuk setiap kemunculan tree, bukan menganggap runtime subexpression otomatis berbagi.
+
+**Landasan pengetahuan.** Kita membuktikan optimum terhadap model biaya yang dipilih. Biaya nyata dapat mencakup throughput, dependency latency, ukuran encoding, register pressure, cache atau microarchitecture. Jangan menyebut hasil optimum model sebagai assembly tercepat universal.
+
+#### CTE10.03 — Machine IR, register class dan target description
+
+Machine IR (MIR) adalah representasi yang lebih dekat ke instruksi target daripada LLVM IR tingkat menengah. LLVM mempunyai MachineFunction, MachineBasicBlock, MachineInstr dan MachineOperand sebagai abstraksi code generation. MIR tekstual adalah format yang dapat dipakai untuk pengujian/debug, bukan sama dengan assembly final.
+
+Register virtual adalah pengenal nilai sementara yang belum diberi lokasi register fisik. Register fisik adalah lokasi/mekanisme register yang didefinisikan target. Register class mendeskripsikan himpunan register yang cocok dengan jenis operand dan batasan instruksi.
+
+Misalkan target hipotetis punya r0,r1 untuk integer, v0,v1 untuk vektor. Instruksi integer ADD tidak bisa memakai v1 hanya karena belum dipakai. Sebaliknya, operand tertentu mungkin menuntut register fisik tetap atau pasangan tertentu.
+
+Register alias berarti dua nama register merujuk bagian storage yang tumpang tindih. Pada suatu ISA, register kecil dapat merupakan bagian register besar. Mengalokasikan dua nilai hidup pada alias yang sama dapat merusak nilai. Allocator harus memodelkan unit/alias, reserved register dan call-clobber.
+
+Target description menyatakan kemampuan instruksi, format, register, subtarget dan batasan. TableGen adalah alat LLVM yang mengolah deskripsi deklaratif dalam file .td menjadi bagian kode/data yang dipakai compiler. Ia bukan compiler C biasa: pola dan struktur deskripsi bergantung domain TableGen. CodeGen juga memakai implementasi C++ target-specific seperti TargetInstrInfo, TargetRegisterInfo, TargetLowering, TargetFrameLowering dan TargetMachine.
+
+Jalur backend konseptual:
+
+1. LLVM IR dengan tipe dan operasi tingkat menengah.
+2. Pemilihan/legality menuju machine instruction dengan register virtual/fisik tertentu.
+3. Optimisasi machine instruction dan alokasi register.
+4. Pembentukan frame, penggantian frame index, prologue/epilogue.
+5. Emisi assembly atau object.
+
+GlobalISel dapat mempunyai generic virtual register dan informasi register bank sebelum selected instruction final. Register bank bukan sama dengan register class konkret. Pipeline tiap target/tingkat optimisasi dapat berbeda.
+
+**Landasan pengetahuan.** Ketika memberi klaim mengenai LLVM, periksa source pada revisi yang dipakai, bukan hanya nama kelas di tutorial lama. Diagram ini menjelaskan pembagian tanggung jawab, bukan urutan semua pass yang pasti.
+
+#### CTE10.04 — Register allocation, interference graph dan coloring
+
+*Register allocation* berarti memilih register fisik atau storage untuk nilai temporer. Register fisik terbatas. Jika dua nilai perlu hidup bersamaan dan berbeda, keduanya umumnya tidak dapat memakai lokasi yang sama pada saat itu.
+
+Liveness analysis menentukan nilai yang mungkin dibutuhkan di masa depan sebelum didefinisikan ulang. Untuk setiap instruction atau basic block dengan successor, liveness backward dapat dihitung melalui:
+
+```math
+\operatorname{Out}(b)=\bigcup_{s\in\operatorname{Succ}(b)}\operatorname{In}(s)
+```
+
+```math
+\operatorname{In}(b)=\operatorname{Use}(b)\cup
+(\operatorname{Out}(b)\setminus\operatorname{Def}(b))
+```
+
+Untuk phi dan edge-specific use, model harus menangani penggunaan pada edge yang sesuai. Di sini kita memakai program lurus tanpa phi.
+
+Misal t1 dan t2 hidup bersama pada titik P, t2 dan t3 hidup bersama pada Q, tetapi t1 dan t3 tidak pernah hidup bersama. Interference graph memiliki simpul t1,t2,t3 dan sisi (t1,t2),(t2,t3). Sisi berarti tidak boleh memberi register sama (dengan asumsi class sama, tidak ada alias tambahan).
+
+Graph coloring memberi warna pada simpul sehingga sisi menghubungkan warna berbeda. Warna mewakili register fisik. Dua register cukup: t1 dan t3 warna R0, t2 R1. Jika semua tiga pasang bertetangga, triangle membutuhkan tiga warna; dua register tidak cukup tanpa spill atau transformasi lain.
+
+Algoritme heuristik sederhana untuk K warna:
+
+1. Cari simpul degree kurang dari K, hapus sementara dan tumpuk.
+2. Bila tidak ada, pilih kandidat spill (biaya/perkiraan liveness).
+3. Pulihkan simpul dari stack dan pilih warna yang tidak dipakai tetangga.
+4. Jika gagal, masukkan spill dan ulangi analisis.
+
+Simpul degree tinggi tidak otomatis mustahil diwarnai; keputusan spill heuristik. Graph coloring umum untuk K>=3 adalah masalah sulit secara komputasi. Allocator nyata harus mempertimbangkan register class, precolored register, alias, constraint instruksi, loop frequency dan call.
+
+Liveness juga membantu memahami bahwa jumlah variabel di source bukan register pressure. Dua puluh variabel yang dipakai satu demi satu mungkin memakai sedikit register, sementara tiga nilai hidup bersama dapat memaksa spill pada target dua register.
+
+#### CTE10.05 — Linear scan, spill/reload dan coalescing
+
+Linear scan menyusun live interval menurut awal interval, lalu memilih register ketika nilai menjadi aktif. *Spill* berarti memindahkan nilai yang perlu disimpan ke memori (misalnya slot stack); *reload* berarti membacanya kembali. *Coalescing* berarti menggabungkan penempatan dua temporary (misalnya sumber dan tujuan copy) menjadi register yang sama bila sah.
+
+Gunakan interval setengah terbuka [start,end). Dua interval bertemu pada batas tetapi tidak beririsan bila yang satu berakhir tepat saat yang lain mulai.
+
+Misal:
+
+| Nilai | Awal | Akhir |
+| --- | --- | --- |
+| a | 0 | 4 |
+| b | 1 | 3 |
+| c | 3 | 6 |
+
+Target memiliki dua register. a memakai R0, b R1. Saat c mulai 3, b berakhir sehingga R1 bebas. Tidak perlu spill. Jika c mulai 2, ketiganya aktif, perlu spill atau split interval, kecuali target memiliki lokasi lain yang sah.
+
+Linear scan biasanya memproses expired interval dan mengembalikan register ke pool. Jika tidak ada register, heuristik dapat memilih interval dengan akhir paling jauh untuk spill jika menguntungkan, atau spill interval baru. Alokasi nyata bisa melakukan split interval (menempatkan segmen live range berbeda), menambahkan store/reload, serta rematerialization (menghitung kembali nilai murah) alih-alih reload.
+
+Kode berikut model sederhana tanpa split. Interval yang sudah diberi register dilepas bila end<=start; jika semua penuh, spill interval baru. Ini deterministik dan aman untuk model, tetapi bukan optimizer spill-cost terbaik.
+
+<!-- python-test: cte10-linear-scan -->
+```python
+def allocate(intervals, nregs):
+    slots = {}
+    active = []
+    for name, start, end in sorted(intervals, key=lambda x:(x[1],x[0])):
+        assert start < end
+        active = [(e,r) for e,r in active if e > start]
+        used = {r for _,r in active}
+        free = [r for r in range(nregs) if r not in used]
+        if free:
+            r = free[0]
+            slots[name] = r
+            active.append((end,r))
+        else:
+            slots[name] = None
+    return slots
+
+def verify(intervals, slots, nregs):
+    for a, sa, ea in intervals:
+        assert slots[a] is None or 0 <= slots[a] < nregs
+        for b, sb, eb in intervals:
+            if a != b and max(sa,sb) < min(ea,eb):
+                assert slots[a] is None or slots[b] is None or slots[a] != slots[b]
+
+base = [("a",0,4),("b",1,3),("c",3,6)]
+assert allocate(base,2) == {"a":0,"b":1,"c":1}
+hard = [("a",0,4),("b",1,3),("c",2,6)]
+assert allocate(hard,2)["c"] is None
+for mask in range(1,64):
+    allints = [("a",0,3),("b",1,4),("c",2,5),
+               ("d",3,6),("e",4,7),("f",1,7)]
+    xs = [t for i,t in enumerate(allints) if mask & (1 << i)]
+    for k in range(1,4):
+        verify(xs, allocate(xs,k), k)
+```
+
+Model memberi None sebagai keputusan spill, tetapi tidak menyisipkan store/reload sehingga tidak menjadi compiler eksekutabel. Penyisipan nyata harus mempertahankan semantik, frame alignment dan liveness dari temporary reload.
+
+Copy x=y dapat dihapus bila x dan y boleh diberi register sama dan live range/constraint memungkinkan; jika y masih hidup dengan nilai berbeda ketika x diubah, menggabungkan secara buta merusak nilai. Coalescing dapat meningkatkan degree graph sehingga trade-off diperlukan.
+
+**Landasan pengetahuan.** Validasi alokasi dengan memeriksa semua overlap terhadap register fisik, bukan hanya jumlah register. Test model interval sederhana belum membuktikan allocator LLVM sebenarnya, terutama terhadap control flow, class/alias, call dan efek spill.
+
+
+#### Latihan (40 soal)
+
+1. ADDI legal −16..15; apakah +15 sah?
+2. Apakah +16 sah sebagai immediate model?
+3. i64 split xL=FFFFFFFF, yL=2, carry?
+4. xH=4,yH=2,carry=1. High?
+5. Apa beda legalize type dan operation?
+6. Apakah f32 selalu boleh dihitung sebagai f64 lalu dipotong?
+7. Mengapa memory chain perlu?
+8. Apa beda SelectionDAG dan GlobalISel?
+9. Biaya MUL 3, ADD 2, tanpa MADD. Total tree a*b+c?
+10. MADD biaya 4. Pilihan optimum?
+11. MADD biaya 6. Pilihan?
+12. ADD r,7 dengan ADDI biaya 1. Biaya minimum?
+13. ADD r,20, konstanta biaya 1, ADD 2. Total?
+14. Apa frontier tile MADD yang menutup ADD(MUL(a,b),c)?
+15. Mengapa DP tree optimal dalam model?
+16. Apakah DP tree membuktikan DAG optimum?
+17. Apa MachineFunction?
+18. Apa perbedaan virtual dan physical register?
+19. r0,r1 integer, v0 vektor, ADD integer. v0 legal?
+20. Apa register alias?
+21. Reserved SP boleh dialokasikan sembarang?
+22. Apa fungsi TableGen .td?
+23. Apa perbedaan MIR dan assembly akhir?
+24. Apakah semua backend memakai pipeline yang sama?
+25. Use={a}, Def={b}, Out={b,c}. Hitung In.
+26. Out block dengan successor In={q} dan {r,s}.
+27. Graph path a-b-c, 2 warna. Beri warna.
+28. Triangle tiga simpul, 2 warna. Bisa?
+29. Degree simpul=1, K=2. Bisa simplify?
+30. Degree≥K berarti pasti spill?
+31. Mengapa phi butuh penangan edge use?
+32. Apakah 20 variabel source berarti 20 register?
+33. Interval a[0,3), b[3,5) overlap?
+34. a[0,4), b[3,5) overlap?
+35. a[0,4), b[1,3), c[3,6), K=2. Spill?
+36. Jika c mulai 2, K=2. Apa keputusan allocator model?
+37. Apa reload?
+38. Apa rematerialization?
+39. Kapan copy dapat di-coalesce?
+40. Apakah allocator contoh menghasilkan store/reload?
+
+#### Evaluasi (10 soal)
+
+Nilai 4/soal; target 32/40. Jelaskan aturan, langkah dan batas klaim.
+
+1. Legalize penjumlahan unsigned i64 xH=2,xL=FFFFFFFF; yH=3,yL=1.
+2. Jelaskan mengapa penggantian operasi IR menjadi satu instruksi perlu memeriksa overflow/flag.
+3. Model ADD cost2, MUL cost3, MADD cost6. Hitung minimum dan mengapa greedy terbesar gagal.
+4. Tree shared DAG a*b dipakai dua kali. Apa batas DP tree?
+5. r0,r1 alias penyimpanan sama. Dua nilai hidup class integer. Apa konflik?
+6. Graph cycle a-b-c-d-a. Beri 2-coloring.
+7. Use={x}, Def={y}, Out={y,z}. Hitung In.
+8. Interval a[0,2), b[1,4), c[2,5), K=2. Trace.
+9. Tiga interval semua overlap dan dua register. Mengapa None bukan program final?
+10. Rancang tiga validasi sebuah alokasi nyata.
+
+#### Solusi latihan
+
+1. Ya.
+2. Tidak; materialisasi atau bentuk lain.
+3. Low=1, carry=1.
+4. 7.
+5. Tipe vs operasi pada tipe/target yang didukung.
+6. Tidak, rounding/semantik dapat berbeda.
+7. Efek samping dan dependensi memori tidak boleh hilang.
+8. Representasi/framework seleksi berbeda; GlobalISel memakai Generic MIR dan pipeline target.
+9. 5.
+10. MADD.
+11. MUL+ADD biaya 5.
+12. 1.
+13. 3.
+14. a,b,c.
+15. Setiap tile akar menyisakan subtree independen, biaya aditif.
+16. Tidak, shared node dan efek samping mengubah masalah.
+17. Representasi fungsi pada tingkat machine code LLVM.
+18. Nama sementara vs lokasi target nyata.
+19. Tidak pada model.
+20. Nama register dengan storage yang tumpang tindih.
+21. Tidak, constraint target.
+22. Mendeskripsikan pola/format/register untuk menghasilkan data/kode target.
+23. MIR masih dapat memuat abstraksi/virtual register; assembly sudah target textual.
+24. Tidak.
+25. {a,c}.
+26. {q,r,s}.
+27. a,c R0; b R1.
+28. Tidak.
+29. Ya, `degree<K`.
+30. Tidak, graph mungkin tetap K-colorable.
+31. Operand phi berlaku pada edge predecessor tertentu.
+32. Tidak, ditentukan liveness.
+33. Tidak.
+34. Ya.
+35. Tidak, b expire saat c mulai.
+36. Spill c.
+37. Membaca nilai yang sebelumnya disimpan ke slot.
+38. Hitung kembali nilai murah alih-alih load dari stack.
+39. Jika register class/constraint cocok dan nilai hidup tidak konflik.
+40. Tidak, hanya peta dan keputusan spill.
+
+#### Solusi evaluasi
+
+1. sL=0, carry=1, sH=6.
+2. Semantik modular/poison/flag/tipe harus sesuai, bukan algebra angka bebas.
+3. 5 dengan MUL+ADD, bukan tile terbesar biaya6.
+4. Tree unfolding menghitung kemunculan terpisah; DAG perlu model reuse/register pressure; efek samping tak boleh diduplikasi.
+5. Tidak boleh menempatkan keduanya pada alias sama saat overlap.
+6. a,c R0; b,d R1.
+7. {x,z}, karena y dibunuh oleh definisi.
+8. a R0,b R1; saat c start2 a expired, c R0.
+9. Butuh store/reload atau rematerialization yang mempertahankan data, frame dan liveness.
+10. No overlap pada register/alias, operand class/ABI sah, spill/reload preserve nilai dan stack alignment, test jalur CFG.
+
+#### Kredit dan batas sumber
+
+- K40 LLVM commit 2078da43e25a4623cab2d0d60decddf709aaea28, [CodeGenerator.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CodeGenerator.rst) (Instruction Selection, LegalizeTypes/Ops, Machine Representation, Register Allocation), [GlobalISel/index.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/GlobalISel/index.rst), [WritingAnLLVMBackend.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/WritingAnLLVMBackend.rst) (target description/TableGen). Ketiganya diakses pada commit tersebut; sebagian dokumentasi historis, jangan gunakan nomor register lama sebagai fakta LLVM terkini.
+- K41 Cornell CS4120, [Tiling notes](https://www.cs.cornell.edu/courses/cs4120/2022sp/notes.html?id=tiles), [Calling Conventions and simple allocation](https://www.cs.cornell.edu/courses/cs4120/2021sp/notes/callconv/), [Live variable analysis](https://courses.cs.cornell.edu/cs4120/2021sp/notes/livevar/index.html), [Register Allocation notes](https://www.cs.cornell.edu/courses/cs4120/2026sp/notes.html?id=regalloc).
+- K39 MIT6.035 S10 [Project 5 Optimizer](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/7939f2626dbb3cbc8ff688c51e5b6cb1_MIT6_035S10_proj05.pdf): instruction selection, list scheduling, register allocation sebagai optimasi yang mempertahankan semantik.
+
+Model mesin, kode Python dan soal original. Python test memeriksa model sempit, bukan membangun atau menguji backend LLVM yang sebenarnya.
+
+### Bab 10.1 B — Scheduling, ABI, object dan validasi backend
+
+Sebuah sequence instruksi yang menerapkan operasi IR dengan benar masih perlu diurutkan, disesuaikan dengan ABI, lalu dikodekan menjadi object atau assembly. Kita akan memisahkan kontrak perilaku, perkiraan biaya dan bukti pengujian.
+
+#### CTE10.06 — Instruction scheduling, dependence dan latency model
+
+*Scheduling* berarti penjadwalan. Compiler menentukan urutan instruksi yang legal sehingga sumber daya mesin dapat dimanfaatkan dengan lebih baik. Dependence berarti suatu tindakan bergantung pada tindakan lain.
+
+Tiga dependensi data klasik:
+
+- RAW, read after write: pembaca membutuhkan nilai hasil penulis. Dependensi ini sejati.
+- WAR, write after read: penulis baru tidak boleh menghancurkan nilai sebelum pembaca lama memakai. Dapat muncul akibat reuse register.
+- WAW, write after write: urutan dua write ke lokasi sama dapat memengaruhi hasil akhir.
+
+Register renaming dapat menghilangkan sebagian WAR/WAW jika sumber daya dan semantik memungkinkan. RAW masih harus dihormati. Untuk memory operation, alias analysis menentukan apakah alamat mungkin bertumpang tindih; jika tidak dapat membuktikan independensi, scheduler perlu menjaga urutan yang relevan. Atomik, volatile, barrier, exception yang observable dan call mempunyai aturan tambahan.
+
+Misal DAG dengan latensi instruksi hasil:
+
+| Instruksi | Pred | Latensi hasil (siklus) |
+| --- | --- | --- |
+| L | tidak ada | 3 |
+| P | tidak ada | 1 |
+| Q | P | 1 |
+| U | L | 1 |
+| V | Q,U | 1 |
+
+Model satu issue per siklus, hasil instruksi tersedia pada waktu issue+latensi. Setiap dep u→v mensyaratkan:
+
+```math
+t_v\ge t_u+L_u
+```
+
+Jadwal legal: L pada 0, P pada 1, Q pada 2, U pada 3, V pada 4. Hasil terakhir pada 5. Jika memilih P pada 0, Q pada 1, L baru pada 2, maka U paling cepat 5 dan V paling cepat 6. Hasil selesai 7. Kedua urutan menghasilkan nilai sama pada model, tetapi perkiraan waktu berbeda.
+
+Latency adalah jarak waktu sampai hasil tersedia. Throughput adalah laju memulai/menyelesaikan banyak operasi. Unit pipeline bisa memiliki latency 4 tetapi initiation interval 1. Jadi jangan mengasumsikan latensi sama dengan okupansi resource.
+
+List scheduling memelihara daftar node siap. Node siap ketika semua predecessor selesai menurut constraint latency, dan sumber daya tersedia. Prioritas dapat memakai jalur kritis ke output, register pressure, atau model target. Critical path adalah rantai dependensi berbobot yang membatasi waktu penyelesaian.
+
+Dengan latensi positif, batas bawah waktu selesai adalah maksimum panjang jalur dan batas resource. Untuk satu issue per siklus dengan instruksi n, penyelesaian tidak lebih cepat dari n siklus jika latensi setiap instruksi paling sedikit satu. Ini bukan jaminan jadwal yang mencapai batas.
+
+Contoh Python menghitung jalur kritis, memilih node siap dengan prioritas jalur kritis dan memverifikasi jadwal. Oracle mencoba semua permutasi instruksi yang topologis pada graph kecil; tiap urutan dijadwalkan sedini mungkin. Model hanya satu issue tanpa constraint resource lain.
+
+<!-- python-test: cte10-scheduling -->
+```python
+from itertools import permutations
+from functools import lru_cache
+
+pred = {"L": (), "P": (), "Q": ("P",),
+        "U": ("L",), "V": ("Q","U")}
+lat = {"L":3,"P":1,"Q":1,"U":1,"V":1}
+succ = {v: tuple(w for w in pred if v in pred[w]) for v in pred}
+
+@lru_cache(None)
+def priority(v):
+    return lat[v] + max((priority(w) for w in succ[v]), default=0)
+
+def schedule_greedy():
+    issue = {}
+    t = 0
+    while len(issue) != len(pred):
+        ready = [v for v in pred if v not in issue and
+                 all(p in issue and issue[p]+lat[p]<=t for p in pred[v])]
+        if ready:
+            chosen = min(ready, key=lambda v:(-priority(v),v))
+            issue[chosen] = t
+        t += 1
+    return issue
+
+def schedule_order(order):
+    issue = {}
+    t = 0
+    for v in order:
+        if any(p not in issue for p in pred[v]):
+            return None
+        t = max([t] + [issue[p]+lat[p] for p in pred[v]])
+        issue[v] = t
+        t += 1
+    return issue
+
+def verify(issue):
+    assert set(issue) == set(pred)
+    assert len(set(issue.values())) == len(issue)
+    for v in pred:
+        for p in pred[v]:
+            assert issue[v] >= issue[p] + lat[p]
+
+def finish(issue):
+    return max(issue[v] + lat[v] for v in issue)
+
+g = schedule_greedy()
+verify(g)
+assert g == {"L":0,"P":1,"Q":2,"U":3,"V":4}
+oracle = []
+for order in permutations(pred):
+    s = schedule_order(order)
+    if s is not None:
+        verify(s)
+        oracle.append(finish(s))
+assert finish(g) == min(oracle) == 5
+assert finish(schedule_order(("P","Q","L","U","V"))) == 7
+```
+
+LLVM backend aktual dapat menjadwalkan tahap sebelum atau sesudah alokasi. Sebelum alokasi, kebebasan virtual register lebih besar, tetapi jadwal bisa meningkatkan banyaknya live value. Sesudah alokasi, constraint alias dan WAR/WAW fisik bisa lebih kuat. Tidak semua scheduling memakai algoritme identik.
+
+**Landasan pengetahuan.** Jadwal legal dibuktikan dari dependence dan resource model; manfaat performa harus diukur pada target nyata. llvm-mca dapat memberi estimasi model mikroarsitektur yang didukung, bukan angka benchmark universal.
+
+#### CTE10.07 — ABI lowering, stack frame dan calling convention
+
+ABI (Application Binary Interface) adalah kontrak tingkat biner yang memungkinkan fungsi dan kode dari modul berbeda saling berkomunikasi. Calling convention adalah aturan pemanggilan: lokasi argumen dan hasil, register yang boleh diubah atau harus dipertahankan, alignment stack, serta aturan khusus seperti varargs dan agregat.
+
+*Lowering* berarti menerjemahkan konstruk abstrak menjadi langkah representasi lebih rendah yang memenuhi kontrak. Pemanggilan fungsi IR harus dipetakan ke register, stack, call instruction dan pemindahan hasil sesuai ABI.
+
+Sebagai contoh belajar, System V AMD64 biasa menempatkan enam argumen integer/pointer sederhana pada rdi,rsi,rdx,rcx,r8,r9. Hasil integer sederhana umumnya rax. Argumen tambahan dapat lewat stack. Ini bukan aturan lengkap agregat, vektor, varargs, Microsoft x64 atau target lain.
+
+Register caller-saved boleh berubah selama call. Jika caller masih membutuhkan nilainya, caller harus menjaganya, misalnya memilih callee-saved atau menyimpan ke stack. Register callee-saved yang dipakai callee harus dikembalikan nilainya sesuai ABI. Jangan menggunakan perbedaan caller/callee-saved sebagai kesimpulan bahwa semua register selalu disimpan.
+
+Stack frame adalah wilayah/struktur penyimpanan yang menyertai pemanggilan fungsi. Dapat memuat return address (atau disimpan di register link pada ISA lain), saved register, local object, spill slot, dan outgoing argument area. Prologue menyiapkan frame, epilogue melepas/memulihkan sesuai kontrak. Frame pointer tidak selalu perlu; compiler dapat mengakses frame relatif SP jika aturan mengizinkan.
+
+Model frame sederhana: spill 12 byte, saved register 8 byte, lokal 5 byte. Dengan asumsi layout awal dapat dikemas tanpa padding antara bagian, raw 25 byte. Alignment total 16 byte memberi:
+
+```math
+F=16\left\lceil\frac{25}{16}\right\rceil=32
+```
+
+Tetapi perhitungan ini bukan layout System V nyata. Setiap objek punya alignment sendiri; return address, lokasi SP saat masuk, red zone dan aturan call dapat mengubah jumlah yang harus disisihkan. Compiler target memiliki frame lowering untuk menangani kondisi tersebut.
+
+Pada AMD64 System V, call biasa harus memenuhi alignment stack sesuai ABI; masuk fungsi mengalami efek return address yang dipush. Jangan sekadar menambahkan 32 byte tanpa mempertimbangkan SP awal dan saved register. Unwind/debug info juga memerlukan deskripsi prologue/epilogue yang benar.
+
+Dalam LLVM, IR dapat memiliki calling convention dan atribut argumen seperti byval atau sret. DataLayout menjelaskan aspek layout dan ukuran target, tetapi tidak cukup menggantikan aturan calling convention. Backend lowering dan frame lowering harus menggunakan ABI yang tepat.
+
+**Landasan pengetahuan.** Fungsi yang menghasilkan nilai benar ketika diuji sendirian belum tentu interoperabel dengan caller lain. Uji panggilan lintas modul, live-across-call, alignment, register preservation dan bentuk hasil yang digunakan target.
+
+#### CTE10.08 — Assembly, MC layer, object format dan relocation
+
+Assembly adalah representasi tekstual instruksi dan directive untuk assembler. Assembler mengubahnya menjadi representasi mesin/object. Object file berisi section, symbol, data/instruction bytes dan informasi relocation yang dibutuhkan linker.
+
+MC (Machine Code) layer LLVM merepresentasikan konstruksi rendah seperti MCInst, MCSymbol, MCSection, assembler, emitter dan streamer. Pada tingkat MC, konsep MachineInstr seperti virtual register, constant pool tingkat MachineFunction atau jump table abstrak tidak lagi sama bentuknya. MC layer mendukung emisi object/assembly serta alat assembler/disassembler.
+
+Relocation berarti menyesuaikan field alamat ketika alamat akhir belum diketahui. Misal sebuah program mereferensikan symbol S pada section lain. Assembler mungkin belum mengetahui posisi akhir S. Object menyimpan jenis relocation yang memberi aturan linker untuk menyelesaikan field.
+
+Model relocation hipotetis:
+
+```math
+R=S+A-P
+```
+
+S adalah alamat symbol, A addend, dan P alamat field relocation menurut kontrak. Misal S=0x1040, P=0x1000, A=-4. Maka:
+
+```math
+R=64-4=60=\mathrm{3C}_{16}
+```
+
+Jika field signed 8-bit, rentang representasi adalah −128..127. Nilai 60 muat. Nilai 128 tidak muat; linker tidak boleh sekadar memotong bila relocation menuntut range tertentu. Model ini menyerupai bentuk relocation PC-relative, tetapi semantik A/P, scale dan encoding bit sebenarnya harus diambil dari relocation target/object yang tepat.
+
+ELF, COFF dan Mach-O adalah format object berbeda. Target triple memberi konteks arsitektur, vendor dan environment/system; format object serta ABI tidak boleh ditentukan hanya dari nama CPU. Simbol dan section mempunyai aturan visibility/alignment/linkage spesifik.
+
+Perhatikan beda absolute dan PC-relative. Absolute dapat menghitung S+A; PC-relative menghitung terhadap P. Jika suatu relocation scale 4 (contoh branch word-aligned), selisih harus memenuhi alignment sebelum dibagi. Tidak semua relocation memakai rumus yang sama, dan pasangan relocation tertentu memecah bit alamat secara khusus.
+
+Kode model berikut menguji field signed PC-relative. Mengodekan hasil menjadi byte rendah sesuai target hipotetis 8-bit; decoder menafsirkan tanda dan menghitung alamat kembali. Ini bukan linker ELF.
+
+<!-- python-test: cte10-relocation-model -->
+```python
+def reloc(symbol, addend, place):
+    r = symbol + addend - place
+    if not -128 <= r <= 127:
+        raise ValueError("relocation out of range")
+    return r % 256
+
+def recover(encoded, addend, place):
+    assert 0 <= encoded < 256
+    signed = encoded if encoded < 128 else encoded - 256
+    return signed + place - addend
+
+assert reloc(0x1040,-4,0x1000) == 0x3c
+for place in (0,0x1000,0x2000):
+    for addend in (-4,0,4):
+        for r in range(-128,128):
+            symbol = place + r - addend
+            assert recover(reloc(symbol,addend,place),addend,place)==symbol
+        for r in (-129,128):
+            try:
+                reloc(place+r-addend,addend,place)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("overflow accepted")
+```
+
+**Landasan pengetahuan.** Disassembly yang tampak benar bukan bukti object mempunyai relocation/linkage benar. Periksa object dan symbol/relocation serta uji link sesuai target. Jangan mengasumsikan object target asing dapat dijalankan pada host.
+
+#### CTE10.09 — Target backend testing dan correctness boundary
+
+Backend mengubah program dengan semantik IR menjadi instruksi target. Correctness berarti perilaku yang dijanjikan untuk input terdefinisi tetap dipenuhi. Instruksi yang tampak cepat dapat salah untuk satu subtarget, constraint register, alias, relocation atau ABI.
+
+Pisahkan jenis bukti:
+
+- IR verifier: memeriksa aturan well-formedness tertentu, bukan kesetaraan semantik tiap transformasi.
+- Machine verifier: memeriksa invariant representasi machine code pada konfigurasi yang sesuai.
+- Codegen regression: periksa pola output assembly/MIR yang relevan bagi bug, dengan target dan feature eksplisit.
+- Object/link check: periksa symbol, relocation, section, alignment dan link pada target.
+- Execution test: jalankan hasil pada hardware target atau emulator yang sesuai, bandingkan oracle.
+- Performance: ukur workload, versi, target/feature dan lingkungan. Ini terpisah dari correctness.
+
+Test backend unsigned add i32 dengan nilai batas perlu mencakup 0, 1, maksimum 32-bit dan carry. Jika IR memiliki nsw/nuw, interpretasi overflow berbeda: jangan memasukkan overflow sebagai kasus yang mengharapkan hasil defined padahal flag membuat poison. Test input harus memenuhi premis semantik.
+
+Untuk pengujian CodeGen, llc dapat menerima target triple/CPU/feature. FileCheck memeriksa output menurut pola, sehingga lebih baik menargetkan properti yang ingin dijamin daripada semua whitespace atau urutan tidak penting. Namun pengecekan FileCheck tidak membuktikan output menjalankan program dengan benar.
+
+Contoh rencana diagnosis diferensial: IR yang sama diterjemahkan dua konfigurasi (misal optimisasi default dan terisolasi). Bedakan first mismatch pada IR/MIR/object/runtime. Bila hasil berbeda, periksa semantik input, flag target, ABI, dan kemungkinan bug pada oracle atau harness. Jangan langsung menyimpulkan salah satu compiler salah hanya karena output assembly berbeda.
+
+Pada LLVM, TestingGuide membedakan unit/regression/whole-program tests. Regression CodeGen kecil dapat tinggal dalam folder target terkait di llvm/test. Test MIR dapat menargetkan pass tingkat mesin bila setup dan invariant benar. Build penuh, target tertentu dan eksekusi memerlukan toolchain yang tersedia; bab ini tidak menjalankan LLVM build atau mengklaim dukungan target tertentu.
+
+**Landasan pengetahuan.** Bukti dibatasi apa yang diobservasi. Model Python menguji algoritme pengajaran; verifier menguji bentuk; check pattern menguji properti output; execution oracle menguji perilaku contoh. Jangan menggabungkan semua sebagai satu label lulus universal.
+
+
+#### Latihan (40 soal)
+
+1. Def x lalu use x. Dependensi apa?
+2. Use x lalu def x. Dependensi apa?
+3. Dua write x berurutan. Dependensi?
+4. Producer issue 2, latensi 3. Consumer paling cepat?
+5. Node X lat3→Y lat2. Jalur kritis?
+6. Unit latency 4 dan initiation interval 1. Apakah issue harus setiap 4?
+7. Mengapa alias memori menghambat reorder?
+8. List scheduling pilih node sebelum pred siap?
+9. Apa efek scheduling terlalu dini terhadap register pressure?
+10. Apakah llvm-mca sama benchmark fisik?
+11. Apa kepanjangan ABI?
+12. Apa calling convention?
+13. System V AMD64 integer sederhana argumen pertama di mana?
+14. Hasil integer sederhana AMD64 SysV?
+15. Nilai caller-saved masih diperlukan setelah call. Apa lakukan?
+16. Callee mengubah callee-saved register. Kewajiban?
+17. Frame raw 17 byte align 16. Model total?
+18. Apakah frame pointer selalu diperlukan?
+19. Apa peran prologue/epilogue?
+20. Apakah DataLayout menetapkan semua calling convention?
+21. Apa isi object file?
+22. Apa beda assembly dan MCInst?
+23. R=S+A−P, S=0x2000,A=0,P=0x1FF0. R?
+24. S=100,A=−4,P=110. R?
+25. Signed 8-bit nilai 127 legal?
+26. Signed 8-bit nilai −129 legal?
+27. R=−1 encoded modulo 256?
+28. Relocation scale4, selisih 10. Sah pada asumsi wajib aligned?
+29. Apakah ELF sama dengan COFF?
+30. Mengapa object asing tidak otomatis berjalan host?
+31. IR verifier lulus. Apakah semantik pasti benar?
+32. Machine verifier memeriksa apa?
+33. Kapan FileCheck tepat?
+34. Mengapa output assembly berbeda tidak langsung bug?
+35. Apa target triple membantu tentukan?
+36. Apa beda codegen check dan execution test?
+37. Fungsi add nsw overflow. Bolehkah mengharapkan wrap biasa?
+38. Apa pentingnya feature target eksplisit?
+39. Kapan klaim benchmark sah?
+40. Apa unit test model Python membuktikan?
+
+#### Evaluasi (10 soal)
+
+4 poin per soal, target 32/40; aturan 1, metode 2, hasil/batas 1.
+
+1. Instruksi A latency 4 pada issue0, B depends A latency1, C independen latency1. Beri jadwal single issue tercepat sederhana.
+2. L0 lat3, U bergantung L issue2. Mengapa tidak legal?
+3. Scheduling load keluar dari branch yang mungkin tidak dieksekusi. Risiko?
+4. Frame raw 35 byte align 16 dalam model tanpa internal padding. Total?
+5. Caller memerlukan register temp setelah call, register clobbered. Sebutkan dua opsi.
+6. Symbol 0x1F00, place 0x1F80, A=0. R signed8?
+7. Symbol 0x1F00, place 0x1F81, A=0. R?
+8. Mengapa relocation PC-relative tidak bisa dipotong buta?
+9. Rancang test backend ABI yang lebih kuat dari satu fungsi mandiri.
+10. Codegen output check lulus tetapi executable gagal. Bagaimana diagnosis?
+
+#### Solusi latihan
+
+1. RAW.
+2. WAR.
+3. WAW.
+4. 5.
+5. 5 siklus.
+6. Tidak, dapat mulai per siklus pada model.
+7. Akses mungkin merujuk lokasi yang sama dan mengubah hasil.
+8. Tidak, melanggar dependency.
+9. Nilai dapat hidup lebih lama, memperbesar pressure.
+10. Tidak, estimasi model.
+11. Application Binary Interface.
+12. Aturan lokasi argumen/hasil, preserved register, stack dan kontrak call.
+13. rdi.
+14. rax.
+15. Simpan/pilih lokasi preserved sesuai kontrak.
+16. Pulihkan sesuai ABI.
+17. 32 byte.
+18. Tidak.
+19. Menyiapkan/memulihkan frame dan state sesuai ABI.
+20. Tidak.
+21. Section, bytes, symbols, relocation dan metadata terkait.
+22. Assembly teks; MCInst representasi konstruk instruksi rendah.
+23. 16.
+24. −14.
+25. Ya.
+26. Tidak.
+27. 255=FF.
+28. Tidak, 10 bukan kelipatan 4.
+29. Tidak.
+30. ISA/ABI/format/runtime dapat berbeda.
+31. Tidak.
+32. Invariant machine representation sesuai pass/config.
+33. Untuk sifat output yang relevan dan stabil bagi regresi.
+34. Banyak instruksi dapat mewujudkan semantik sama.
+35. Arsitektur/environment/format dan konteks target.
+36. Satu periksa output, lain menjalankan dan membandingkan perilaku.
+37. Tidak; overflow signed menghasilkan poison pada premis flag.
+38. Instruksi yang tersedia dan legality dapat bergantung feature.
+39. Ada pengukuran nyata, workload, versi, target dan lingkungan.
+40. Model sempit dan input teruji, bukan LLVM backend nyata.
+
+#### Solusi evaluasi
+
+1. A0,C1,B4, selesai5; B tidak boleh issue sebelum4.
+2. Hasil L siap3; 2<3.
+3. Load dapat fault/efek observable; perlu bukti legal speculation, bukan sekadar independence data.
+4. 48 byte; actual ABI perlu alignment objek/SP masuk.
+5. Spill/save value atau alokasikan register preserved dengan aturan callee/caller benar.
+6. −128, legal, encode 80 hex.
+7. −129, reject dengan model signed8.
+8. Field range/scale/encoding menentukan legalitas; pemotongan dapat menunjuk lokasi lain.
+9. Caller/callee terpisah, argumen/hasil nilai batas, register live-across-call, stack alignment/preserved, target execution oracle.
+10. Cari pertama mismatch IR/MIR/assembly/object/link/run; verifikasi target/ABI, oracle dan premis UB; buat regresi yang mereproduksi.
+
+#### Kredit dan batas sumber
+
+- K39 MIT6.035 S10 [Lecture 13 Instruction Scheduling](https://ocw.mit.edu/courses/6-035-computer-language-engineering-spring-2010/57e66cfc08c1211c4220eb322768f338_MIT6_035S10_lec13.pdf), slides 9–25 (dependence, latency, list scheduling, priority), Project5 untuk correctness/performance distinction.
+- K41 Cornell CS4120 [Calling Conventions](https://www.cs.cornell.edu/courses/cs4120/2021sp/notes/callconv/) (System V contoh simplified, stack, caller/callee contract).
+- K40 LLVM commit 2078da43e25a4623cab2d0d60decddf709aaea28, [CodeGenerator.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CodeGenerator.rst) (Scheduling, Prologue/Epilogue, MC), [WritingAnLLVMBackend.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/WritingAnLLVMBackend.rst), [TestingGuide.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/TestingGuide.rst) (unit, regression, whole program).
+
+Semua model, latihan dan kode Python original. Tidak menguji LLVM target nyata, linker, machine verifier, atau performa perangkat fisik; target dan versi diperlukan untuk klaim actual codegen.
+
+### Bab 11.1 A — Membaca source LLVM dan membangun reproduksi kecil
+
+Tujuan belajar LLVM bukan sekadar mengetahui nama tools. Kamu perlu bisa menemukan implementasi, mengikat percobaan pada revisi, mengenali representasi yang sedang diproses, dan menjelaskan batas suatu perubahan. Kita mulai dari praktik lokal yang tidak membuat kontribusi publik.
+
+Versi rujukan teknis adalah tag llvmorg-21.1.8, commit 2078da43e25a4623cab2d0d60decddf709aaea28. Kebijakan kontribusi upstream dapat berubah dan dibahas secara terpisah menurut dokumen resmi yang berlaku.
+
+#### CTE11.01 — Struktur repository LLVM dan commit pin
+
+LLVM adalah kumpulan proyek compiler/toolchain. Proyek upstream memakai monorepo llvm/llvm-project. Monorepo berarti beberapa komponen terkait disimpan dalam satu repositori dengan sejarah commit bersama. Ini berbeda dari anggapan semua kode adalah satu executable.
+
+| Bagian | Tanggung jawab umum |
+| --- | --- |
+| llvm/include/llvm/IR dan llvm/lib/IR | API serta implementasi IR inti |
+| llvm/lib/Analysis | Analisis IR |
+| llvm/lib/Transforms | Transformasi/optimisasi |
+| llvm/lib/CodeGen | Infrastruktur code generation |
+| llvm/lib/Target | Backend target |
+| llvm/tools | Berbagai program command line |
+| llvm/test | Regression test LLVM |
+| llvm/unittests | Unit test LLVM |
+| clang | Frontend C-family, driver, diagnostic |
+| lld | Linker |
+| mlir | Infrastruktur IR modular |
+| compiler-rt | Runtime library dan komponen pendukung compiler |
+
+Nama folder adalah petunjuk awal, bukan jaminan sebuah bug hanya berada pada satu komponen. Misalnya pesan diagnosis dari Clang mungkin berkaitan dengan parser, Sema (semantic analysis), driver, lexer, diagnostic metadata atau target. Sebelum mengedit, reproduksi dan ikuti call path yang relevan.
+
+Commit pin adalah pengaitan eksperimen dengan identitas commit persis. Tag memberi nama release, branch dapat bergerak, commit hash memberi identitas snapshot. Untuk reproduksi, simpan commit, konfigurasi, compiler/pustaka host, target, flag dan input.
+
+Langkah contoh untuk repositori lokal baru. Perintah berikut ditujukan latihan di folder milikmu sendiri, bukan tindakan yang dilakukan bab ini.
+
+```text
+git clone --branch llvmorg-21.1.8 --depth 1 https://github.com/llvm/llvm-project.git llvm-study
+cd llvm-study
+git rev-parse HEAD
+git describe --tags --exact-match
+git status --short
+```
+
+Periksa SHA 2078da43e25a4623cab2d0d60decddf709aaea28. Shallow clone dapat menghemat unduhan sejarah, tetapi kurang cocok untuk bisect jauh ke commit lama. Jangan menghapus atau menimpa checkout yang sudah berisi pekerjaan sendiri. Jika ingin kontribusi upstream, gunakan clone/fork kerja terpisah dan ikuti kebijakan saat itu.
+
+Cari sumber dengan git grep atau rg jika tersedia. Sebelum mengikuti path sumber, pastikan git rev-parse HEAD menunjukkan revisi yang dokumentasinya dibaca. Baca test yang berkaitan, komentar invariant, dan commit terdahulu (bila sejarah tersedia).
+
+**Landasan pengetahuan.** Versi tool, source checkout, dan hasil build adalah identitas berbeda. Executable bernama opt di PATH bisa berasal dari instalasi lama meskipun source checkout baru. Catat path executable dan output --version saat menguji.
+
+#### CTE11.02 — LLVMContext, Module, Value dan IRBuilder concepts
+
+LLVMContext adalah konteks penyimpanan internal LLVM untuk struktur seperti tipe dan konstanta yang dimiliki konteks tertentu. Module adalah kumpulan entity IR seperti fungsi dan global, bersama informasi target. Value adalah abstraksi nilai IR bertipe yang diproduksi atau digunakan oleh operasi.
+
+Perhatikan hubungan konseptual (module menggunakan context dan memiliki entity IR; context bukan dengan sendirinya pemilik lifetime setiap module):
+
+```text
+LLVMContext
+  └─ Module
+      ├─ GlobalVariable
+      └─ Function
+          ├─ Argument
+          └─ BasicBlock
+              └─ Instruction
+```
+
+Tidak semua Value merupakan Instruction. Konstanta, argument, global/function dan instruction tertentu adalah contoh. Tidak semua instruction menghasilkan nilai yang bisa dipakai (misalnya store/terminator void), walaupun Instruction berada dalam hierarki Value. User adalah Value yang menggunakan operand Value lain. Use menghubungkan operand dengan nilai sumber; mengganti operand bisa memengaruhi def-use graph.
+
+IRBuilder adalah helper untuk membuat IR pada insertion point. Ia membantu memilih tipe dan membuat instruction, tetapi bukan jaminan program well-formed atau benar secara semantik. Sebagian operasi IRBuilder mungkin mengembalikan konstanta karena constant folding, sehingga hasilnya Value*, tidak harus Instruction*.
+
+Contoh IR original:
+
+<!-- llvm-ir-test: cte11-basic-ir -->
+```llvm
+define i32 @twice_plus(i32 %x, i32 %y) {
+entry:
+  %a = add i32 %x, %x
+  %b = add i32 %a, %y
+  ret i32 %b
+}
+
+define i32 @main() {
+entry:
+  %r = call i32 @twice_plus(i32 9, i32 5)
+  %ok = icmp eq i32 %r, 23
+  %exit = select i1 %ok, i32 0, i32 1
+  ret i32 %exit
+}
+```
+
+IR ini memiliki module dengan dua function. %x dan %y arguments, %a dan %b instruction results, i32 dan i1 tipe, ret adalah terminator. Tidak ada nsw/nuw; add i32 mengikuti aritmetika modulo 2 pangkat 32. Input 9 dan 5 menghasilkan 23, main exit 0 bila benar.
+
+Jika memakai IRBuilder C++ dalam versi LLVM yang sama, langkah konseptualnya: siapkan context, buat module, buat FunctionType, tambahkan Function, buat BasicBlock, atur insertion point, gunakan CreateAdd untuk membentuk nilai, gunakan CreateRet, lalu verifyModule/verifyFunction. Periksa ownership dan lifetime; jangan mengembalikan pointer ke entity yang telah dihapus dari module.
+
+Opaque pointer IR memakai ptr, dengan tipe akses pada load/store/GEP dan konteks semantik terkait. Jangan mencampur tutorial era typed pointer tanpa mengecek versi. Contoh bab ini sengaja tidak membutuhkan pointer.
+
+**Landasan pengetahuan.** IR verifier memberi pemeriksaan struktur yang disyaratkan; ia tidak selalu bisa membuktikan bahwa IR merepresentasikan maksud source. API membuat IR; bukti correctness tetap berasal dari aturan semantik dan oracle.
+
+#### CTE11.03 — Analysis/pass manager, preserved analyses dan invalidation
+
+*Analysis* adalah perhitungan fakta tentang IR tanpa tujuan utama mengubah IR, misalnya dominator tree dan loop information. *Transform pass* adalah operasi yang mengubah IR. Pass manager mengatur eksekusi pass dan akses hasil analisis.
+
+New Pass Manager (NPM) LLVM memiliki hierarchy unit IR: Module, CGSCC (strongly connected component pada call graph yang digunakan pipeline), Function, dan Loop. Analysis manager yang sesuai menyimpan atau membangun analisis berdasarkan unit tersebut. Adaptor membantu menjalankan pass unit lebih kecil dari manager unit lebih besar.
+
+Analisis dapat di-cache agar tidak dihitung ulang. Tetapi hasil menjadi tidak sah bila fakta yang digunakan berubah. *Invalidation* berarti menyatakan hasil cache tidak lagi dapat dipakai setelah perubahan. PreservedAnalyses adalah mekanisme menyatakan analisis mana yang masih berlaku. Pass tidak boleh mengembalikan all jika perubahan merusak analisis yang masih di-cache.
+
+Contoh sederhana: jumlah block fungsi. Pass menambahkan satu block. Jika analisis cached menyatakan count=2, setelah transform count=3. Mempertahankan hasil count lama dapat membuat keputusan salah. Sebaliknya pass yang hanya mengubah nilai konstanta mungkin mempertahankan jenis analisis CFG tertentu jika benar-benar tidak mengubah fakta yang diperlukan.
+
+Pada NPM, API analysis manager dan preserved analysis memiliki dependency/invalidation semantics lebih kompleks. Pass dapat melakukan update analisis tertentu agar tetap valid. Analisis lintas level perlu proxy dan kehati-hatian; jangan meniru model cache Python sebagai implementasi NPM.
+
+Kode Python berikut hanya model sempit. Cache menyimpan count_blocks serta count_ops. Transform pass mengembalikan set nama analisis yang aman dipertahankan. Buat oracle menghitung ulang state agar test mendeteksi cache stale.
+
+<!-- python-test: cte11-analysis-invalidation -->
+```python
+def count_blocks(f):
+    return len(f)
+
+def count_ops(f):
+    return sum(len(block) for block in f)
+
+class Cache:
+    def __init__(self):
+        self.functions = {"blocks":count_blocks, "ops":count_ops}
+        self.values = {}
+    def get(self, name, f):
+        if name not in self.values:
+            self.values[name] = self.functions[name](f)
+        return self.values[name]
+    def invalidate(self, preserved):
+        self.values = {key:value for key,value in self.values.items()
+                       if key in preserved}
+
+def append_op(f):
+    f[0].append("add")
+    return {"blocks"}
+
+def append_block(f):
+    f.append(["ret"])
+    return set()
+
+f = [["add"],["ret"]]
+c = Cache()
+assert c.get("blocks",f)==2 and c.get("ops",f)==2
+c.invalidate(append_op(f))
+assert c.get("blocks",f)==2 and c.get("ops",f)==3
+c.invalidate(append_block(f))
+assert c.get("blocks",f)==3 and c.get("ops",f)==4
+
+bad_f = [["ret"]]
+bad_c = Cache()
+assert bad_c.get("blocks",bad_f)==1
+append_block(bad_f)
+bad_c.invalidate({"blocks","ops"})  # deliberately wrong model preservation
+assert bad_c.get("blocks",bad_f) != count_blocks(bad_f)
+```
+
+Model cache ini hanya memuat satu fungsi per instance, bukan cache multientity. Test negatif secara sengaja menunjukkan ketidaksesuaian fakta, tanpa menjalankan IR invalid. Dalam compiler nyata, penghapusan Function/Loop juga memerlukan penangan lifetime dan cache key yang sesuai.
+
+**Landasan pengetahuan.** Preserving a result berarti membuktikan bahwa hasil itu masih sah setelah transformasi, bukan sekadar memilih untuk tidak menghitung ulang. Untuk memperbaiki bug LLVM, lihat analisis apa yang tersedia, apa yang berubah, dan bagaimana pass menyatakan invalidation.
+
+#### CTE11.04 — Build LLVM, CMake/Ninja, target selection dan assertions
+
+CMake adalah generator build system dan alat konfigurasi. Ninja adalah build executor yang membaca aturan hasil konfigurasi. Compiler menerjemahkan source C++ menjadi object; linker menggabungkannya menjadi executable/library. Build LLVM membutuhkan beberapa tools dan ruang yang cukup, bukan satu command ajaib.
+
+Dokumentasi CMake pada revisi rujukan menyebut minimum CMake 3.20.0, tetapi persyaratan compiler/platform/subproject harus dibaca pada versi target. Contoh di bawah ditujukan shell Linux dengan source checkout llvm-study, compiler host C/C++, Python dan Ninja yang memenuhi syarat. Jangan menjalankan build baru bila masih ada proses build yang menggunakan folder sama.
+
+```text
+cmake -S llvm-study/llvm -B llvm-build-study -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DLLVM_ENABLE_ASSERTIONS=ON \
+  -DLLVM_ENABLE_PROJECTS=clang \
+  -DLLVM_TARGETS_TO_BUILD=X86
+cmake --build llvm-build-study --target opt llc llvm-as llvm-dis FileCheck clang -j 2
+```
+
+CMAKE_BUILD_TYPE=Release mengaktifkan konfigurasi release pada generator single-config. LLVM_ENABLE_ASSERTIONS=ON mempertahankan assertion LLVM untuk menemukan banyak pelanggaran invariant internal. Assertion berbeda dari sanitizer, tidak membuktikan semua bug terdeteksi.
+
+LLVM_TARGETS_TO_BUILD=X86 membatasi backend yang dibangun. Jika ingin AArch64, tambahkan target yang tepat (dengan quoting shell untuk daftar CMake); bukan berarti otomatis executable AArch64 dapat berjalan pada host X86. Target selection memengaruhi waktu/ruang build.
+
+LLVM_ENABLE_PROJECTS=clang mengaktifkan subproject Clang. Tidak semua proyek dibangun otomatis. Jika hanya tertarik pass LLVM, build target opt mungkin cukup untuk eksperimen kecil; untuk reproduksi diagnostic Clang, clang diperlukan. Untuk test, target check-llvm atau check-clang membangun ketergantungan yang diperlukan dan menjalankan suite terkait.
+
+Jumlah job -j 2 pada contoh adalah pilihan konservatif, bukan angka optimal universal. Build paralel membutuhkan RAM dan penyimpanan. Periksa kapasitas sistem, catat konfigurasi, gunakan build directory terpisah bila ingin membedakan versi/flag. Jangan mengganti global toolchain tanpa kebutuhan.
+
+Pada Windows, generator dan compiler host dapat berbeda, misalnya Ninja pada Developer Command Prompt atau generator Visual Studio. Jangan menyalin command Linux beserta path atau continuation backslash tanpa menyesuaikan lingkungan.
+
+Setelah konfigurasi/build sukses, periksa versi aktual:
+
+```text
+llvm-build-study/bin/opt --version
+llvm-build-study/bin/llc --version
+llvm-build-study/bin/clang --version
+```
+
+Perintah ini belum dijalankan dalam materi. Build yang gagal harus dilaporkan dengan error CMake/compile/link aktual. Jangan menyatakan check-llvm berhasil hanya karena executable opt berhasil dibuat.
+
+#### CTE11.05 — llvm-as/dis, opt, llc dan Clang diagnostics
+
+Toolchain terdiri dari alat berbeda dengan kontrak berbeda. llvm-as membaca LLVM textual IR (.ll) dan menghasilkan bitcode (.bc). llvm-dis mengubah bitcode kembali menjadi IR tekstual. Bitcode bukan opcode native CPU.
+
+opt menjalankan pass analisis/transformasi pada IR. llc menghasilkan assembly atau object machine code untuk target. Clang driver mengatur tahapan compile dan link, sekaligus frontend yang melakukan parsing dan semantic diagnostic untuk source C-family.
+
+Contoh perintah latihan, dengan file cte11.ll berisi IR lengkap sebelumnya, pada folder temporer:
+
+```text
+llvm-as cte11.ll -o cte11.bc
+llvm-dis cte11.bc -o roundtrip.ll
+opt -passes=verify -disable-output roundtrip.ll
+opt -passes=instcombine -S cte11.ll -o simplified.ll
+llc -mtriple=x86_64-unknown-linux-gnu -filetype=asm simplified.ll -o example.s
+llc -mtriple=x86_64-unknown-linux-gnu -filetype=obj simplified.ll -o example.o
+```
+
+Nama llvm-as, llvm-dis, opt, llc perlu diganti dengan path binary build yang dipin jika ada versi lain di PATH. -passes= menunjukkan pipeline NPM opt pada LLVM 21; -S mengeluarkan IR tekstual; -disable-output meminta tidak menghasilkan file output. llvm-dis bukan disassembler machine code; untuk object native gunakan alat seperti llvm-objdump sesuai target.
+
+Clang diagnostic dapat diisolasi menggunakan clang -fsyntax-only agar tidak menjalankan tahap codegen/link. Untuk membuat IR dari source C, contoh clang -S -emit-llvm -O0 input.c -o input.ll. Untuk melihat invocation driver tanpa menjalankannya, Clang menyediakan -###. Periksa --version dan target.
+
+Jika diagnostic muncul, catat command lengkap, source minimal, pesan, exit code, line/column, dan expected behavior yang bersumber standar/kontrak LLVM. Perbedaan diagnostic bukan otomatis bug jika invalid input tidak memiliki wording wajib atau flag yang berbeda. Test Clang sering memakai -verify dengan annotated expected diagnostic sesuai guide, bukan membandingkan seluruh output terminal secara brittle.
+
+**Epistemologi.** Tool yang sukses membaca bitcode, verifier, optimization, native codegen dan runtime execution adalah tahap berbeda. Tidak ada klaim semua command manual di atas pernah dijalankan. Kode IR bertanda test dan model Python dipersiapkan untuk gate CI yang harus melaporkan hasil aktualnya.
+
+
+#### Latihan (40 soal)
+
+1. Apa monorepo?
+2. Folder backend target?
+3. Folder regression test LLVM?
+4. Folder frontend C-family?
+5. Apa beda tag dan branch?
+6. Apa fungsi git rev-parse HEAD?
+7. Mengapa shallow clone terbatas untuk bisect?
+8. Apakah source checkout baru membuktikan opt PATH baru?
+9. LLVMContext berperan apa?
+10. Module memuat apa?
+11. Apakah argument termasuk Value?
+12. Store menghasilkan nilai yang bisa dipakai?
+13. Apa fungsi User?
+14. Apa insertion point?
+15. Mengapa CreateAdd bisa memberi Constant?
+16. Untuk twice_plus(3,4), hasil?
+17. Apa beda analysis dan transform pass?
+18. Sebut hierarchy NPM ringkas.
+19. Apa fungsi adaptor?
+20. Count block cached 2, append block. Valid?
+21. Apa invalidation?
+22. Kapan preserve analysis benar?
+23. Apakah all selalu aman?
+24. Model Python append_op mengubah count_ops tetapi bukan count_blocks. Preserve?
+25. Apa fungsi CMake?
+26. Apa fungsi Ninja?
+27. CMAKE_BUILD_TYPE=Release berarti apa?
+28. Apa guna LLVM_ENABLE_ASSERTIONS?
+29. LLVM_TARGETS_TO_BUILD=X86 membangun AArch64 juga?
+30. LLVM_ENABLE_PROJECTS=clang mengaktifkan apa?
+31. Apa arti -j2?
+32. opt berhasil dibangun; check-llvm pasti lulus?
+33. llvm-as input .ll menghasilkan apa?
+34. llvm-dis input .bc menghasilkan apa?
+35. opt -S memberi apa?
+36. llc -filetype=obj memberi apa?
+37. clang -fsyntax-only melewati codegen/link?
+38. clang -S -emit-llvm menghasilkan bentuk apa?
+39. Apa guna clang -###?
+40. Apakah llvm-dis membaca object ELF native?
+
+#### Evaluasi (10 soal)
+
+Target 32/40; setiap soal bernilai 4, konsep 1, metode 2, batas 1.
+
+1. Rancang metadata minimal reproduksi LLVM.
+2. Mengapa pin source dan executable penting ketika mereproduksi bug?
+3. IR twice_plus(2147483648,1) dengan add i32 no flags menghasilkan pola berapa?
+4. Apakah IRBuilder dan verifier menjamin maksud program source benar?
+5. Cache dominator lama sesudah CFG berubah. Apa strategi?
+6. NPM FunctionPass dimasukkan langsung ke ModulePassManager. Masalah?
+7. Butuh opt dan llc X86, tidak membutuhkan Clang. Bagaimana batasi build?
+8. Konfigurasi CMake sukses, link gagal. Bagaimana lapor?
+9. Urutkan alat untuk .ll ke .bc lalu kembali ke IR dan menjalankan pass.
+10. Diagnostic Clang bug yang diduga hanya frontend. Langkah awal?
+
+#### Solusi latihan
+
+1. Beberapa komponen satu repo/sejarah commit.
+2. llvm/lib/Target.
+3. llvm/test.
+4. clang.
+5. Tag nama snapshot/release; branch referensi bergerak.
+6. Menampilkan identitas commit checkout.
+7. Sejarah lama mungkin tak tersedia.
+8. Tidak.
+9. Konteks struktur IR seperti tipe/konstanta.
+10. Function, global, info target dan entity IR.
+11. Ya.
+12. Tidak, void.
+13. Representasi Value yang mempunyai operand Value lain.
+14. Lokasi IRBuilder memasukkan instruksi.
+15. Constant folding.
+16. 10.
+17. Analysis menghitung fakta; transform mengubah IR.
+18. Module, CGSCC (opsional dalam jalur tertentu), Function, Loop.
+19. Menjalankan pass unit berbeda di hierarchy sesuai aturan.
+20. Tidak, hasil baru3.
+21. Menghilangkan/memperbarui fakta cache yang sudah tidak sah.
+22. Jika fakta dipertahankan atau hasil di-update sah.
+23. Tidak.
+24. blocks saja.
+25. Mengonfigurasi dan menghasilkan aturan build.
+26. Menjalankan aturan build.
+27. Konfigurasi release untuk generator single-config.
+28. Mengaktifkan assertion internal LLVM.
+29. Tidak pada konfigurasi tersebut.
+30. Subproject Clang.
+31. Batas job paralel 2 pada invocation.
+32. Tidak.
+33. .bc bitcode.
+34. IR tekstual.
+35. IR tekstual.
+36. Object target.
+37. Ya, fokus frontend.
+38. LLVM IR tekstual.
+39. Menampilkan invocation driver tanpa menjalankannya.
+40. Tidak, membaca LLVM bitcode.
+
+#### Solusi evaluasi
+
+1. Commit SHA, build/tool path dan --version, target/CPU/features, flag, input, output/expected, lingkungan.
+2. Source baru belum tentu sesuai binary PATH; bukti harus mengikat executable ke versi/build.
+3. (2×2147483648+1) mod2^32=1.
+4. Tidak. Builder membantu membuat IR; verifier memeriksa struktur, bukan semua semantik.
+5. Invalidate/recompute atau update analisis secara benar, jangan preserve tanpa bukti.
+6. Unit tidak cocok; gunakan adaptor yang tepat.
+7. Target X86, tidak mengaktifkan proyek clang, build executable opt/llc; sesuaikan dependensi nyata.
+8. Sebut tahap configure lulus, link gagal, log/linker/version; jangan klaim LLVM build sukses.
+9. llvm-as, llvm-dis, opt sesuai format/pipeline; verify terpisah.
+10. Reproduksi -fsyntax-only dengan versi/target/flags dan source minimal; bandingkan expected sesuai aturan, simpan pesan/exit.
+
+#### Kredit dan batas sumber
+
+- K40 LLVM commit 2078da43e25a4623cab2d0d60decddf709aaea28: [GettingStarted.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/GettingStarted.rst), [CMake.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CMake.rst) (Quick Start, options); [ProgrammersManual.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/ProgrammersManual.rst), [Kaleidoscope Ch3](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/tutorial/MyFirstLanguageFrontend/LangImpl03.rst), [NewPassManager.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/NewPassManager.rst) (IR unit hierarchy dan invalidation).
+- K40 [CommandGuide/llvm-as](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/llvm-as.rst), [llvm-dis](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/llvm-dis.rst), [opt](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/opt.rst), [llc](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/llc.rst), fungsi tool dan output.
+
+Contoh IR, model cache dan latihan asli. Perintah build/tool adalah panduan yang belum dijalankan dalam penulisan; test bertanda harus divalidasi oleh gate CI. Tidak mengklaim build LLVM lengkap, hasil target lain, atau kontribusi upstream.
+
+### Bab 11.1 B — Regression test, diagnosis compiler dan kontribusi yang bertanggung jawab
+
+Setelah mengenal alat dan struktur source LLVM, kamu perlu melatih cara menyempitkan masalah. Tujuan kontribusi bukan sekadar memperoleh status merged. Tujuannya adalah memahami perubahan, membuktikan masalah dan memperbaikinya dengan biaya review yang wajar.
+
+Kita akan memakai contoh original yang tidak menyentuh issue atau PR upstream.
+
+#### CTE11.06 — lit/FileCheck, regression test dan verifier
+
+*Regression* adalah kemunculan kembali masalah yang seharusnya tidak terjadi. Regression test mendokumentasikan properti atau kasus gagal agar perubahan mendatang tidak mengulangnya.
+
+LLVM Testing Infrastructure Guide membedakan beberapa level: unit test terutama untuk library/data structure, regression test kecil yang didorong lit, dan whole-program tests untuk hasil eksekusi/performa. Lit berarti LLVM Integrated Tester, menjalankan test menurut konfigurasi dan memberi status. FileCheck mencocokkan output terhadap pola yang ditulis dalam file test.
+
+Pada LLVM test berbasis shell, komentar RUN menentukan command. %s merujuk file test, %t jalur output sementara, dan substitusi tool seperti %clang ditentukan konfigurasi suite. Jangan mengasumsikan substitution yang tersedia sama di setiap folder/toolchain.
+
+FileCheck dapat memakai CHECK-LABEL untuk menandai awal fungsi/kelompok, CHECK untuk mencari pola berikutnya, CHECK-NEXT untuk mengharuskan baris berikutnya, CHECK-NOT untuk melarang pola dalam wilayah yang ditentukan, dan CHECK-DAG untuk kelompok pola yang dapat muncul tidak berurutan menurut aturan. CHECK-NOT bukan larangan global yang otomatis berlaku di semua bagian output; pahami wilayah pencocokan.
+
+Berikut contoh regresi pedagogis: identitas integer x+0 pada IR tanpa flag khusus. Ini bukan klaim bug LLVM nyata, hanya latihan expected property. Test bertanda juga memuat main agar dapat dijalankan sebagai program IR untuk mengecek contoh semantik. RUN/FileCheck sendiri membutuhkan tools dan konfigurasi lit; klaim jalannya harus dipisahkan dari hasil kompilasi/eksekusi IR.
+
+<!-- llvm-ir-test: cte11-regression-identity -->
+```llvm
+; RUN: opt -passes=instcombine -S < %s | FileCheck %s
+
+define i32 @identity(i32 %x) {
+entry:
+; CHECK-LABEL: define i32 @identity(
+; CHECK-NOT: add i32
+; CHECK: ret i32 %x
+  %v = add i32 %x, 0
+  ret i32 %v
+}
+
+define i32 @main() {
+entry:
+  %r = call i32 @identity(i32 71)
+  %ok = icmp eq i32 %r, 71
+  %exit = select i1 %ok, i32 0, i32 1
+  ret i32 %exit
+}
+```
+
+CHECK-LABEL mencari fungsi identity, CHECK-NOT menolak kemunculan add i32 antara label dan CHECK berikut (ret). Ini memeriksa sifat spesifik yang diharapkan dari instcombine pada versi rujukan. Run native main memeriksa hasil satu input, bukan membuktikan instcombine telah menghapus add.
+
+Perubahan nyata perlu test sebelum dan sesudah. Bila bug masih muncul pada baseline, regression check yang benar seharusnya gagal karena alasan yang sesuai. Setelah perbaikan, test harus lulus. Jika test sudah lulus sebelumnya, ia tidak membuktikan perubahan memperbaiki bug tersebut, walaupun dapat menjadi coverage tambahan.
+
+Untuk diagnostics Clang, test suite dapat memakai expected-error/expected-warning dengan -verify untuk mencocokkan diagnosis tertentu. Gunakan test path dan format suite yang sudah ada. Jangan menambahkan output clang lengkap yang berubah akibat path lokal atau warna terminal tanpa kebutuhan.
+
+Verifier LLVM memeriksa struktur legal IR, misalnya tipe dan dominasi pada pola yang diwajibkan. Verifier tidak membuktikan optimisasi semantik benar. Perintah latihan jika tool tersedia:
+
+```text
+opt -passes=verify -disable-output test.ll
+opt -passes=instcombine -verify-each -S test.ll -o result.ll
+```
+
+Untuk menjalankan regression test melalui lit, gunakan executable llvm-lit dari build yang sudah dikonfigurasi, path test terkait atau suite. Contoh:
+
+```text
+llvm-build-study/bin/llvm-lit -v llvm-build-study/test/Transforms/InstCombine
+```
+
+Path test di build tree biasanya terkait konfigurasi test source; periksa layout build sebenarnya. REQUIRES atau UNSUPPORTED dapat membuat test tidak dijalankan pada konfigurasi tertentu; jangan menghitung skipped sebagai pass. XFAIL menyatakan expected failure, XPASS kejadian tidak sesuai harapan yang perlu ditinjau. PASS berarti test yang didefinisikan oleh harness lulus, bukan semua aspek LLVM aman.
+
+**Landasan pengetahuan.** Test yang baik memiliki oracle yang berhubungan dengan bug, bukan sekadar memeriksa program tidak crash. Uji hasil dan bentuk bila keduanya penting; jaga pernyataan sesuai lapisan yang diuji.
+
+#### CTE11.07 — Bug reproduction, minimalization dan differential diagnosis
+
+*Reproduction* berarti menunjukkan masalah dapat dipicu dengan input dan konfigurasi yang dicatat. *Minimalization* berarti mengurangi kasus sampai fokus pada bagian yang perlu, sambil menjaga predicate bug (kondisi yang membuktikan masalah masih muncul). Differential diagnosis mencari tahap pertama yang menyimpang dari expected behavior.
+
+Mulai dari gejala:
+
+- Crash compiler: tool berhenti secara tidak sah/assertion; catat stack/exit code dan command.
+- Miscompilation: compiler menghasilkan executable, tetapi perilaku untuk input terdefinisi tidak sesuai semantik.
+- Diagnostic issue: compiler menerima/menolak atau menampilkan diagnosis yang keliru menurut aturan bahasa/tool.
+- Performance regression: waktu compile atau runtime berubah pada beban terukur; ini tidak sama dengan miscompilation.
+
+Pastikan sumber yang diuji tidak bergantung pada undefined behavior. Jika overflow signed, out-of-bounds, uninitialized value, data race atau poison membuat perilaku tidak terdefinisi, jangan memakai hasil reference sebagai expected hasil wajib.
+
+Untuk mengisolasi tahap, gunakan frontend-only (misalnya clang -fsyntax-only), IR emission, pipeline opt terisolasi, llc, object/link, lalu runtime sesuai kasus. Catat di mana masalah mulai terjadi. Untuk transform IR, minimalkan pass pipeline; untuk codegen perlu mempertahankan target triple, datalayout, CPU/features yang penting.
+
+LLVM menyediakan llvm-reduce untuk mengurangi testcase. Ia memanggil script test dan mempertahankan hasil yang menurut script masih interesting. Script perlu mendefinisikan kegagalan spesifik, bukan menerima sembarang exit nonzero. Contoh, compiler crash dengan pesan khusus tidak sama dengan script gagal karena file tidak ada.
+
+Simpan original testcase, bekerja pada copy dan tulis output baru. Hindari opsi in-place bila tidak bermaksud mengganti source. Periksa versi dan bantuan tool untuk sintaks. Pada pinned docs, test program dapat diberikan melalui --test dan argumen melalui opsi terkait.
+
+Berikut model reducer Python original. Program toy berisi add/mul modulo 16. Interpreter reference benar; implementasi sengaja salah memperlakukan mul 0 sebagai identitas. Predicate mencari minimal satu input dengan hasil berbeda. Reducer menghapus satu instruction jika perbedaan tetap ada; bukan llvm-reduce.
+
+<!-- python-test: cte11-reducer-model -->
+```python
+def execute(program, initial, faulty):
+    x = initial
+    for op, k in program:
+        if op == "add":
+            x = (x+k) % 16
+        elif op == "mul":
+            if not (faulty and k==0):
+                x = (x*k) % 16
+        else:
+            raise ValueError("unknown op")
+    return x
+
+def interesting(program):
+    return any(execute(program,x,False)!=execute(program,x,True)
+               for x in range(16))
+
+def reduce_one(program):
+    items = list(program)
+    assert interesting(items)
+    changed = True
+    while changed:
+        changed = False
+        for i in range(len(items)):
+            candidate = items[:i] + items[i+1:]
+            if interesting(candidate):
+                items = candidate
+                changed = True
+                break
+    return items
+
+original = [("add",3),("mul",0),("add",2),("mul",1)]
+reduced = reduce_one(original)
+assert reduced == [("mul",0)]
+assert interesting(reduced)
+assert not interesting([])
+for i in range(len(reduced)):
+    assert not interesting(reduced[:i]+reduced[i+1:])
+assert execute(reduced,7,False)==0
+assert execute(reduced,7,True)==7
+```
+
+Predicate asli mencakup 16 input (domain lengkap model). Reducer berhenti saat tidak ada penghapusan satu instruction yang masih menarik. Ini minimal terhadap langkah penghapusan tertentu, bukan bukti minimum global untuk semua representasi program. Bug model sengaja ditanam, bukan temuan upstream.
+
+Bisect dapat membantu menemukan commit pertama yang mengubah perilaku apabila sejarah dan build tersedia, predicate stabil, dan tipologi sejarah cocok. Catat good/bad revisions, build config, skipped commits yang tidak bisa dibangun, dan hasil. Jangan menyimpulkan commit terakhir yang diuji adalah akar sebab jika predicate berubah atau ada skipped range.
+
+**Landasan pengetahuan.** Reproduksi yang dapat diulang lebih kuat daripada gejala samar. Testcase yang kecil membantu reviewer memahami kontrak yang dilanggar. Namun tidak setiap perilaku berbeda adalah bug; periksa standar, flags, target, oracle dan UB.
+
+#### CTE11.08 — Contribution workflow, review, formatting dan AI disclosure
+
+Contribution adalah pekerjaan yang diterima proyek bersama. PR (pull request) adalah permintaan agar perubahan di-review dan diintegrasikan. Reviewer menilai correctness, arsitektur, maintainability, test dan kesesuaian proyek. Persetujuan review tidak sama dengan izin merge dari siapa saja.
+
+Untuk belajar kontribusi LLVM, gunakan urutan:
+
+1. Pelajari area kecil yang benar-benar ingin dipahami. Cari issue/PR terkait dan diskusi agar tidak menduplikasi pekerjaan.
+2. Reproduksi masalah pada revisi yang relevan, lalu verifikasi apakah masih terjadi pada upstream yang menjadi sasaran. Release yang dipin untuk buku tidak otomatis base branch kontribusi.
+3. Baca source dan test yang terkait; siapkan perubahan kecil dan test yang membuktikan masalah.
+4. Jalankan test yang ditargetkan, lalu suite yang relevan jika kemampuan lingkungan memungkinkan. Catat hasil yang tidak bisa diuji, jangan mengganti pending menjadi pass.
+5. Review sendiri seluruh diff, pahami invariant yang berubah, pastikan hak lisensi kontribusi, dan mengikuti Coding Standards serta gaya file setempat.
+6. Kamu sendiri menulis PR description, menjelaskan motivasi, implementasi, dampak, test dan batas yang tersisa dengan kata-katamu sendiri.
+7. Jika kamu memutuskan mengirim PR, gunakan fork branch dan target upstream yang tepat, setelah memahami kebijakan yang berlaku. Tanggapi reviewer dengan pengetahuanmu sendiri.
+
+Kebijakan resmi LLVM AI Tool Use Policy, dibaca pada saat penyusunan bab ini, memiliki syarat yang lebih ketat daripada sekadar menambahkan tulisan co-author. Ada manusia yang wajib memeriksa seluruh hasil AI dan bertanggung jawab. AI usage wajib diungkap dalam konteks kontribusi yang dibantu AI; untuk PR, di deskripsi PR. PR description harus ditulis manusia, bukan dibuat AI. Komunikasi tekstual lain yang substantially AI-assisted perlu diberi label jelas dan dipisahkan dari bagian manusia, dan pada RFC bagian AI tidak boleh menjadi inti yang diperlukan untuk memahami RFC.
+
+Kebijakan juga melarang penggunaan AI untuk memperbaiki issue yang berlabel good first issue. Issue itu merupakan kesempatan belajar; lakukan perbaikan sendiri, jangan meminta agen menulis fix. Agen juga tidak boleh mengambil tindakan di ruang digital LLVM tanpa human approval, atau menerbitkan review otomatis tanpa peninjauan manusia. Bahkan bila pengguna telah belajar dari materi AI, tanggung jawab atas kontribusi dan pemahaman patch tetap pada manusia.
+
+Kebijakan merupakan dokumen hidup. Sebelum membuat PR, baca versi resmi terbaru, jangan mengandalkan ringkasan buku atau versi release lama. Tidak ada PR, issue comment, fork push, atau merge upstream dilakukan dalam bab ini. Jangan menggunakan AI untuk menggantikan kemampuan menjawab reviewer.
+
+LLVM GitHub Guide meminta perubahan self-contained, umumnya satu commit awal. Selama review, tambahan fixup commit dapat menjaga konteks komentar, daripada force-push sembarang. Periksa kebijakan rebase/squash saat landing dan siapa yang berwenang merge. Jangan mengubah unrelated formatting massal; gunakan gaya sekitar, lalu format bagian yang memang berubah. clang-format dapat membantu, tetapi hasil harus direview.
+
+Untuk mahasiswa yang baru mulai, ukuran perubahan terbaik sering sangat kecil tetapi dapat diterangkan dari invariant source sampai oracle. Kamu harus mampu menjawab mengapa test gagal sebelum patch dan lulus setelahnya, serta mengapa patch tidak mematahkan kasus tetangga.
+
+**Landasan pengetahuan dan etika.** Review meminta waktu orang lain. Kebenaran dan ownership kontribusi adalah tanggung jawabmu, bukan sebuah label otomatis. Hasil yang dibantu AI harus dipahami dan ditinjau oleh penulis manusia, dan kebijakan upstream harus dihormati.
+
+#### CTE11.09 — Cross-target, codegen test dan reproducible CI
+
+Cross-target berarti menghasilkan kode untuk target berbeda dari mesin host tempat compiler berjalan. CPU host bisa X86 dan target AArch64, misalnya. Compiler yang dibangun dengan backend target dapat menghasilkan object asing tanpa otomatis bisa menjalankannya.
+
+Uji cross-target harus membedakan konfigurasi target triple, CPU, ISA feature dan ABI. Jika test bertujuan legalize instruksi tertentu, buat input yang mempertahankan kondisi tersebut. Jika test mengharapkan relocation jenis tertentu, periksa object, bukan hanya assembly.
+
+LLVM FileCheck sering memakai beberapa prefix untuk pemeriksaan target/feature berbeda pada file input yang sama. Contoh konseptual:
+
+```text
+; RUN: llc -mtriple=x86_64-unknown-linux-gnu < %s | FileCheck %s --check-prefix=X64
+; RUN: llc -mtriple=aarch64-unknown-linux-gnu < %s | FileCheck %s --check-prefix=A64
+```
+
+Ini hanya ilustrasi run line, tanpa pola target spesifik dan tanpa klaim executable target kedua tersedia. Jangan memasukkan RUN tersebut ke suite sebagai test lengkap tanpa CHECK serta target requirement yang tepat.
+
+CI (continuous integration) berarti test otomatis yang dijalankan terhadap revisi tertentu. Reproducible CI menyimpan identity commit, target/toolchain version, konfigurasi, input test, command, exit status dan log. Jangan mengambil log lama dari SHA lain untuk menyatakan versi baru lulus.
+
+Contoh matriks validasi:
+
+| Gate | Konfigurasi | Bukti yang diharapkan |
+| --- | --- | --- |
+| IR verifier | pinned opt | exit 0 untuk input valid |
+| Regression | test suite dan target terkait | PASS pada baseline yang dibetulkan dan bukti negative sebelumnya |
+| Target codegen | X86 atau AArch64 yang dibangun | assembly/object dengan properti yang ditentukan |
+| Runtime | target execution/emulator yang sesuai | output oracle |
+| Perf | konfigurasi mesin/workload diketahui | metrik dan statistik yang benar |
+
+Label status secara jelas: PASS, FAIL, SKIP, BLOCKED, NOT RUN. Bila target backend tidak dibangun, test AArch64 bisa blocked atau unsupported sesuai harness; bukan pass. Bila compiler terpasang tetapi runtime target tidak tersedia, hanya codegen dapat diperiksa. Bila unit test lulus pada compiler host, hasil itu tidak membuktikan target lain.
+
+Contoh schema sederhana untuk test manifest: commit, tool version, test name, target, expected status, actual status, log identifier. Simpan source testcase exact, jangan mengubah input sesudah test tanpa mencatat revisi. Reproduksi membutuhkan tidak hanya nama tag, tetapi juga konfigurasi aktual.
+
+Untuk menguji PR LLVM yang sungguh, gunakan scope yang relevan dan ikuti instruksi maintainer. Jika hasil CI gagal, periksa konfigurasi dan reproduksi error; jangan menutupi error dengan menghapus assertion atau test. Tambah test yang menunjukkan perbaikan, bukan test yang bergantung kebetulan schedule/output.
+
+**Epistemologi.** Bukti tidak dapat dipindahkan bebas antar-target atau antar-revisi. Klaim harus mengikat perubahan, lingkungan, input, alat dan apa yang benar-benar diuji. Bab ini tidak mengklaim build penuh LLVM, eksekusi cross-target, hasil benchmark, atau kontribusi upstream.
+
+
+#### Latihan (40 soal)
+
+1. Apa regression test?
+2. Apa lit?
+3. Apa FileCheck?
+4. CHECK-LABEL memisahkan apa?
+5. CHECK-NEXT berarti apa?
+6. CHECK-NOT berlaku otomatis semua output?
+7. Apakah run main exit0 membuktikan instcombine menghapus add?
+8. Test sudah pass sebelum fix. Apakah reproduksi bug terbukti?
+9. Apa XFAIL?
+10. Verifier pass berarti semantik pasti benar?
+11. Apa reproduction?
+12. Miscompilation berbeda dari crash compiler bagaimana?
+13. Apa risiko input UB dalam differential test?
+14. Frontend-only command apa berguna?
+15. Apa predicate interesting?
+16. Mengapa sembarang exit nonzero bukan predicate baik?
+17. Apa fungsi llvm-reduce?
+18. Apa risiko --in-place?
+19. Reducer toy mul0 untuk x=7: reference vs faulty?
+20. Minimal penghapusan satu langkah berarti minimum global?
+21. Apa PR?
+22. Mengapa satu perubahan kecil lebih baik bagi reviewer?
+23. Apakah tag release buku otomatis base upstream PR?
+24. Apa yang dilakukan sebelum menulis patch?
+25. Bolehkah AI memperbaiki good first issue LLVM?
+26. Siapa menulis PR description LLVM?
+27. AI membantu code patch, disclosure?
+28. Bolehkah agen otomatis menerbitkan review tanpa manusia?
+29. Mengapa tidak reformat seluruh file saat bug fix kecil?
+30. Apakah kebijakan release lama cukup untuk PR hari ini?
+31. Host X86, target AArch64. Apakah object target otomatis runnable host?
+32. Apa target triple membantu tentukan?
+33. FileCheck --check-prefix=A64 untuk apa?
+34. Backend tidak dibangun. Status yang benar?
+35. Object test lulus, runtime emulator tidak tersedia. Apa bukti?
+36. Apa CI?
+37. Apa yang direkam log CI?
+38. Log SHA A boleh menyatakan SHA B lulus?
+39. Apakah performance benchmark menutupi correctness failure?
+40. Apa yang dilakukan jika CI gagal?
+
+#### Evaluasi (10 soal)
+
+Tiap soal 4 poin, target 32/40. Hargai batas bukti dan ownership manusia.
+
+1. Tuliskan urutan untuk membuat regression test semantik yang kuat.
+2. CHECK-LABEL lalu CHECK-NOT add lalu CHECK ret. Apa properti dan batasnya?
+3. Compiler optimized output berbeda dari reference pada C signed overflow. Kesimpulan?
+4. Reducer model program [add3,mul0,add2] menarik. Candidate [mul0] menarik pada x=7?
+5. Mengapa predicate llvm-reduce harus membedakan crash spesifik dan error harness?
+6. Owner ingin saya AI memperbaiki issue good first issue dan membuka PR. Apa batas?
+7. Patch dibantu AI sebagian. Apa yang perlu manusia lakukan sebelum meminta review?
+8. X86 CodeGen pass dan AArch64 tidak dibangun. Rilis laporan bagaimana?
+9. Buat lima field wajib manifest CI untuk reproduksi.
+10. PR source SHA berubah setelah test. Apa langkah sebelum menyebut RC verified?
+
+#### Solusi latihan
+
+1. Test yang menjaga properti/bug agar tidak kembali.
+2. LLVM Integrated Tester, menjalankan suite dan melapor.
+3. Pemeriksa pola output menurut directive.
+4. Awal kelompok/fungsi yang relevan.
+5. Pola pada baris berikut sesuai aturan.
+6. Tidak, wilayah pencocokan tertentu.
+7. Tidak, butuh check output.
+8. Tidak.
+9. Expected failure menurut harness.
+10. Tidak.
+11. Memicu masalah dengan input/konfigurasi tercatat.
+12. Compiler menghasilkan code tapi perilaku salah untuk input defined; crash alat berhenti.
+13. Output tidak menjadi expected wajib.
+14. clang -fsyntax-only dengan flags yang relevan.
+15. Syarat spesifik bahwa bug masih terpicu.
+16. Error lain seperti file tak ada bisa dianggap bug.
+17. Mengurangi testcase sambil mempertahankan predicate.
+18. Mengganti file input.
+19. 0 vs7.
+20. Tidak.
+21. Permintaan review/integrasi perubahan.
+22. Scope dan test lebih mudah dipahami.
+23. Tidak.
+24. Reproduksi, periksa issue/PR terkait, baca source/test.
+25. Tidak menurut kebijakan resmi aktual.
+26. Kontributor manusia dalam kata sendiri.
+27. Ungkapkan sesuai kebijakan, untuk PR dalam deskripsi PR; manusia review dan tanggung jawab.
+28. Tidak.
+29. Menambah noise review dan unrelated diff; ikuti gaya setempat.
+30. Tidak; cek versi resmi terkini.
+31. Tidak.
+32. Arsitektur dan konteks sistem/environment target.
+33. Memeriksa directive prefix khusus A64.
+34. BLOCKED/SKIP/UNSUPPORTED sesuai harness, bukan pass.
+35. Codegen/object tested; runtime not run.
+36. Continuous integration, test otomatis pada revisi.
+37. Commit, tools/versions, flags, target, input, status/log.
+38. Tidak.
+39. Tidak.
+40. Reproduksi sebab, periksa lingkungan/test, perbaiki tanpa menyembunyikan kegagalan.
+
+#### Solusi evaluasi
+
+1. Reproduksi baseline, buat oracle, minimalisasi, pastikan gagal karena bug sebelum fix, lulus sesudah, uji input tetangga.
+2. Tidak ada add pada wilayah antara label dan ret yang cocok; bukan jaminan semantik seluruh function/program.
+3. Belum bukti bug; input bisa UB. Pilih input defined dan oracle sesuai standar.
+4. Ya ref=0 faulty=7. Tidak perlu operasi lain pada model.
+5. Agar hasil reduced tetap mereproduksi bug, bukan kegagalan lingkungan baru.
+6. Jangan gunakan AI untuk memperbaiki issue itu; manusia belajar/mengerjakan sendiri. PR description wajib manusia, ikuti kebijakan resmi; tidak melakukan tindakan publik otomatis.
+7. Baca/review seluruh output, pahami kontrak dan test, bertanggung jawab, disclose sesuai kebijakan, tulis deskripsi sendiri.
+8. X86 codegen PASS pada revisi/config, AArch64 BLOCKED/NOT RUN; tidak klaim cross-target universal.
+9. Contoh commit SHA, tool/version/path, target/feature, input/command, actual status+log; sertakan expected.
+10. Ulangi gate terkait pada revisi baru, simpan atribusi hasil exact; jangan memakai log lama sebagai bukti baru.
+
+#### Kredit dan batas sumber
+
+- K40 LLVM commit 2078da43e25a4623cab2d0d60decddf709aaea28: [TestingGuide.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/TestingGuide.rst), [CommandGuide/lit.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/lit.rst), [FileCheck.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/FileCheck.rst), [llvm-reduce.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CommandGuide/llvm-reduce.rst), [HowToSubmitABug.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/HowToSubmitABug.rst), [CodingStandards.rst](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/CodingStandards.rst). Fungsi alat, regression, reduction dan style dibaca pada snapshot tersebut.
+- K43 [LLVM AI Tool Use Policy resmi](https://llvm.org/docs/AIToolPolicy.html), bagian Summary, General policy, Policy for textual communication, Details: sumber hidup dibaca pada audit, termasuk larangan AI untuk good first issue, PR description manusia dan disclosure. [LLVM GitHub User Guide resmi](https://llvm.org/docs/GitHub.html), Before your first PR, Pull Requests, Updating, Approvals dan Landing; cek ulang sebelum kontribusi nyata. Kebijakan terkini berbeda dari sebagian docs release lama.
+
+Model reducer, IR dan contoh latihan original. Tidak melakukan kontribusi upstream, tidak mengklaim build/test suite LLVM atau cross-target execution; marked tests untuk gate CI yang melaporkan hasil aktual.
+
+### Bab 12.1 A — Proyek akhir: compiler ekspresi modular ke LLVM IR
+
+Kita menyatukan tahap compiler dalam lingkup kecil yang dapat diuji: menerima ekspresi integer dengan satu parameter, memeriksa syntax/nama, membentuk AST, menyederhanakan ekspresi murni, lalu menghasilkan LLVM IR yang benar-benar dapat diterjemahkan Clang.
+
+Ini bukan bahasa produksi. Tidak mempunyai heap, exception, concurrency atau deklarasi fungsi pengguna. Keberhasilan proyek berarti kontrak kecil dipenuhi, bukan semua bahasa dapat dikompilasi.
+
+#### CTE12.01 — Kontrak bahasa dan oracle semantik
+
+MiniExpr memakai program yang terdiri atas kata return, ekspresi dan titik koma. Ekspresi mengizinkan literal unsigned desimal, parameter x, tanda kurung, tambah, kurang dan kali. Operator biner bersifat left-associative; kali lebih kuat daripada tambah/kurang.
+
+```text
+program := "return" expression ";"
+expression := product { ("+" | "-") product }
+product := primary { "*" primary }
+primary := NUMBER | "x" | "(" expression ")"
+```
+
+Semua nilai adalah residue modulo $2^{32}$. Literal dibatasi 0 sampai $2^{32}-1$; parameter x diterima sebagai pola i32. Nilai -1 tidak mempunyai unary literal, tetapi ekspresi 0-1 valid.
+
+```math
+\operatorname{add}(a,b)=[a+b]_{2^{32}},
+\quad
+\operatorname{sub}(a,b)=[a-b]_{2^{32}},
+\quad
+\operatorname{mul}(a,b)=[ab]_{2^{32}}.
+```
+
+Semantik rekursif: literal menghasilkan nilai, variabel menghasilkan input, operator mengevaluasi dua operand dan melakukan aritmetika modulo. Compiler menghasilkan fungsi i32 @compiled(i32 %arg), menggunakan add/sub/mul tanpa flag nsw/nuw yang memaksakan janji overflow berbeda.
+
+Contoh: return x+2*3; untuk x=1 menghasilkan 7; return (x+2)*3; menghasilkan 9. return 0-1; menghasilkan 4294967295 sebagai interpretasi unsigned pola.
+
+**Epistemologi.** Oracle terpisah menghitung semantik sumber menggunakan Python modulo, bukan hasil codegen sebagai nilai expected. Test native membandingkan target dengan oracle pada input yang ditetapkan.
+
+#### CTE12.02 — Lexer, parser, AST, folding dan code emission
+
+Lexer regex memindai dari posisi saat ini dan menolak karakter yang tidak cocok. Parser recursive descent mengikuti grammar. Semantic check menolak nama selain x dan literal terlalu besar. Optimizer hanya constant folding dan identitas add 0/mul 1, sah sebab semua ekspresi murni.
+
+Codegen memberi nama temporer unik untuk setiap operator. Tidak ada phi karena ekspresi lurus tanpa control branch.
+
+Program berikut menghasilkan dan menjalankan LLVM IR dari compiler Python. Subprocess hanya memanggil Clang lokal dengan argumen array tetap, tanpa shell, tanpa jaringan. Berkas berada di area sementara sendiri. Ini berbeda dari hanya menguji AST.
+
+<!-- python-test: cte-miniexpr-end-to-end -->
+```python
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+
+M = 2**32
+MASK = M - 1
+TOKEN = re.compile(
+    r"(?P<ws>[ \t\r\n]+)|"
+    r"(?P<num>[0-9]+)|"
+    r"(?P<name>[A-Za-z_][A-Za-z0-9_]*)|"
+    r"(?P<sym>[+*();-])", flags=re.ASCII
+)
+
+def scan(source):
+    tokens = []
+    pos = 0
+    while pos < len(source):
+        match = TOKEN.match(source, pos)
+        if not match:
+            raise ValueError("lex")
+        if match.lastgroup != "ws":
+            tokens.append((match.lastgroup, match.group(), pos))
+        pos = match.end()
+    tokens.append(("end", "", pos))
+    return tokens
+
+class Parser:
+    def __init__(self, source):
+        self.tokens = scan(source)
+        self.pos = 0
+    def peek(self):
+        return self.tokens[self.pos]
+    def eat(self, value):
+        if self.peek()[1] != value:
+            raise ValueError("syntax")
+        self.pos += 1
+    def program(self):
+        self.eat("return")
+        tree = self.expression()
+        self.eat(";")
+        if self.peek()[0] != "end":
+            raise ValueError("syntax")
+        return tree
+    def expression(self):
+        left = self.product()
+        while self.peek()[1] in ("+", "-"):
+            op = self.peek()[1]
+            self.pos += 1
+            left = (op, left, self.product())
+        return left
+    def product(self):
+        left = self.primary()
+        while self.peek()[1] == "*":
+            self.pos += 1
+            left = ("*", left, self.primary())
+        return left
+    def primary(self):
+        kind, value, _ = self.peek()
+        if kind == "num":
+            self.pos += 1
+            significant = value.lstrip("0") or "0"
+            if len(significant) > 10:
+                raise ValueError("range")
+            number = int(significant)
+            if number >= M:
+                raise ValueError("range")
+            return ("num", number)
+        if kind == "name":
+            self.pos += 1
+            if value != "x":
+                raise ValueError("name")
+            return ("var",)
+        if value == "(":
+            self.pos += 1
+            tree = self.expression()
+            self.eat(")")
+            return tree
+        raise ValueError("syntax")
+
+def combine(op, a, b):
+    if op == "+":
+        return (a + b) & MASK
+    if op == "-":
+        return (a - b) & MASK
+    if op == "*":
+        return (a * b) & MASK
+    raise AssertionError("operator")
+
+def eval_tree(tree, x):
+    if tree[0] == "num":
+        return tree[1]
+    if tree[0] == "var":
+        return x & MASK
+    return combine(tree[0],
+                   eval_tree(tree[1], x),
+                   eval_tree(tree[2], x))
+
+def fold(tree):
+    op = tree[0]
+    if op in ("num", "var"):
+        return tree
+    a, b = fold(tree[1]), fold(tree[2])
+    if a[0] == b[0] == "num":
+        return ("num", combine(op, a[1], b[1]))
+    if op == "+" and b == ("num", 0):
+        return a
+    if op == "*" and b == ("num", 1):
+        return a
+    return (op, a, b)
+
+def emit_function(tree, name):
+    code = []
+    def expression(node):
+        op = node[0]
+        if op == "num":
+            return str(node[1])
+        if op == "var":
+            return "%arg"
+        a = expression(node[1])
+        b = expression(node[2])
+        reg = f"%t{len(code)}"
+        opcode = {"+": "add", "-": "sub", "*": "mul"}[op]
+        code.append(f"  {reg} = {opcode} i32 {a}, {b}")
+        return reg
+    result = expression(tree)
+    lines = [f"define i32 @{name}(i32 %arg) {{",
+             "entry:", *code, f"  ret i32 {result}", "}"]
+    return "\n".join(lines)
+
+programs = [
+    ("return x + 2 * 3;", lambda x: (x + 6) & MASK),
+    ("return (x + 2) * 3;", lambda x: ((x + 2)*3) & MASK),
+    ("return x - 5 - 2;", lambda x: (x - 7) & MASK),
+    ("return 0 - 1;", lambda x: MASK),
+    ("return (x + 0) * 1;", lambda x: x & MASK),
+    ("return 4294967295 + x;", lambda x: (MASK + x) & MASK),
+]
+values = [0, 1, 2, 7, 127, 255, 65535, 2**31, MASK]
+functions, checks = [], []
+for i, (source, oracle) in enumerate(programs):
+    parsed = Parser(source).program()
+    optimized = fold(parsed)
+    for value in values:
+        want = oracle(value)
+        assert eval_tree(parsed, value) == want
+        assert eval_tree(optimized, value) == want
+        checks.append((f"f{i}", value, want))
+    functions.append(emit_function(optimized, f"f{i}"))
+
+for source, category in [
+    ("return x # 2;", "lex"),
+    ("return (x + 2;", "syntax"),
+    ("return y;", "name"),
+    ("return 4294967296;", "range"),
+    ("return x", "syntax"),
+    ("return 1; 2", "syntax"),
+]:
+    try:
+        Parser(source).program()
+    except ValueError as e:
+        assert str(e) == category
+    else:
+        raise AssertionError("expected rejection")
+
+body = ["define i32 @main() {", "entry:"]
+ok = "true"
+for i, (name, value, want) in enumerate(checks):
+    body.append(f"  %r{i} = call i32 @{name}(i32 {value})")
+    body.append(f"  %ok{i} = icmp eq i32 %r{i}, {want}")
+    body.append(f"  %all{i} = and i1 {ok}, %ok{i}")
+    ok = f"%all{i}"
+body += [f"  %status = select i1 {ok}, i32 0, i32 1",
+         "  ret i32 %status", "}"]
+ir = "\n\n".join(functions + ["\n".join(body)]) + "\n"
+with tempfile.TemporaryDirectory(prefix="miniexpr-") as temp:
+    folder = Path(temp)
+    source_file = folder / "case.ll"
+    source_file.write_text(ir, encoding="utf-8")
+    for mode in ("-O0", "-O2"):
+        binary = folder / ("out" + mode[-1])
+        subprocess.run(
+            ["clang", "-x", "ir", "-Wno-override-module",
+             mode, str(source_file), "-o", str(binary)],
+            check=True, timeout=30,
+        )
+        subprocess.run([str(binary)], check=True, timeout=10)
+print(f"MiniExpr: {len(checks)} target checks per optimization mode")
+```
+
+Enam program ×sembilan input memberikan 54 perbandingan target per mode native dan enam kasus reject. Setiap input memiliki oracle lambda independen; tree asli dan hasil folding juga dibandingkan. CI akan melaporkan hasil nyata.
+
+Batas: source span belum dipakai pada pesan diagnosis lengkap, parser dapat menghabiskan recursion stack untuk sumber ekstrem, dan belum ada batas panjang input keseluruhan. Jangan memakai parser model ini sebagai layanan publik tanpa kebijakan sumber daya. Lexer tidak memanggil eval; IR hanya dibangun dari operator, literal tervalidasi, simbol internal, dan nama register internal.
+
+#### CTE12.03 — Validasi transformation dan negative regression
+
+Test compiler harus memilih input yang membedakan perilaku. Misalnya compiler salah menerjemahkan pengurangan sebagai tambah; x-0 tetap sama dengan x+0, sehingga test tersebut tidak membuktikan operasi benar.
+
+Tes contoh:
+- precedence: x+2*3 vs (x+2)*3;
+- associativity: x-5-2 harus (x-5)-2;
+- folding: 0-1 harus membungkus;
+- identity: (x+0)*1 harus menghasilkan x;
+- rejection: nama salah, literal terlalu besar, syntax kurang, trailing tokens;
+- IR: definisi nama temporer unik dan sebelum penggunaan.
+
+Jika parser salah precedence, perbaiki expression/product dan buat regression yang sebelumnya gagal, kemudian lulus. Jangan menghapus test hanya agar build hijau.
+
+Tidak ada flag nsw/nuw pada operasi. Menambahkan flag tanpa bukti range mengubah kontrak. Bahasa sumber membolehkan wrap. Penambahan nsw pada batas signed yang overflow dapat menghasilkan poison di LLVM. Jangan menjalankan poison sebagai oracle hasil tertentu.
+
+#### CTE12.04 — Membawa metode ini menuju LLVM upstream
+
+Langkah engineering:
+1. Pin revision tool.
+2. Reproduksi masalah dengan input kecil.
+3. Nyatakan kontrak bahasa sumber/IR.
+4. Pisahkan syntax/verifier dari makna program, serta dari codegen target.
+5. Buat regression yang benar-benar membedakan bug dari expected behavior.
+6. Terapkan perbaikan fokus lalu jalankan test relevan.
+7. Simpan perintah, versi, source SHA dan hasil sebelum/sesudah.
+
+Kita belum membangun seluruh LLVM atau mengirim patch upstream. Keberhasilan MiniExpr bukan kontribusi LLVM. Panduan upstream Bab 11 harus diikuti; pemilik PR bertanggung jawab atas tinjauan, pemahaman, informasi bantuan AI, dan keputusan submit.
+
+Domain berikutnya Programming Language Design memperluas semantics, environment, variables, types, closures, VM dan runtime. MiniExpr sengaja membatasi ruang itu untuk memusatkan perhatian pada pipeline compiler.
+
+#### Latihan berjenjang
+
+1. Hitung return x + 2 * 3; untuk x=0.
+2. Hitung return x + 2 * 3; untuk x=1.
+3. Hitung return x + 2 * 3; untuk x=2.
+4. Hitung return x + 2 * 3; untuk x=5.
+5. Hitung return x + 2 * 3; untuk x=9.
+6. Hitung return x + 2 * 3; untuk x=127.
+7. Hitung return x + 2 * 3; untuk x=255.
+8. Hitung return x + 2 * 3; untuk x=65535.
+9. Hitung return x + 2 * 3; untuk x=2147483648.
+10. Hitung return x + 2 * 3; untuk x=4294967295.
+11. Hitung return (x+2)*3; untuk x=0.
+12. Hitung return (x+2)*3; untuk x=1.
+13. Hitung return (x+2)*3; untuk x=2.
+14. Hitung return (x+2)*3; untuk x=3.
+15. Hitung return (x+2)*3; untuk x=4.
+16. Hitung return (x+2)*3; untuk x=5.
+17. Hitung return (x+2)*3; untuk x=10.
+18. Hitung return (x+2)*3; untuk x=127.
+19. Hitung return (x+2)*3; untuk x=255.
+20. Hitung return (x+2)*3; untuk x=4294967295.
+21. Apa precedence * terhadap + pada MiniExpr?
+22. Apakah pengurangan left associative?
+23. Apa hasil return 0-1;?
+24. Apa hasil return 4294967296;?
+25. Apa kategori error x # 2?
+26. Apa kategori return y;?
+27. Apa kategori return (x+1;?
+28. Mengapa codegen memakai i32?
+29. Mengapa tidak diberi nsw?
+30. Mengapa tidak ada phi node?
+31. Apakah eval_tree memakai signed C overflow?
+32. Berapa program sukses?
+33. Berapa native perbandingan per mode?
+34. Berapa kasus reject?
+35. Mengapa tidak memakai Python eval untuk source?
+36. Apa arti %t0?
+37. Mengapa folding x+0 aman?
+38. Apakah input panjang sudah dibatasi penuh?
+39. Apakah native run membuktikan semua LLVM targets?
+40. Apakah MiniExpr menjadi PR LLVM?
+
+#### Pembahasan latihan
+
+1. 6, modulo 2^32.
+2. 7, modulo 2^32.
+3. 8, modulo 2^32.
+4. 11, modulo 2^32.
+5. 15, modulo 2^32.
+6. 133, modulo 2^32.
+7. 261, modulo 2^32.
+8. 65541, modulo 2^32.
+9. 2147483654, modulo 2^32.
+10. 5, modulo 2^32.
+11. 6, modulo 2^32.
+12. 9, modulo 2^32.
+13. 12, modulo 2^32.
+14. 15, modulo 2^32.
+15. 18, modulo 2^32.
+16. 21, modulo 2^32.
+17. 36, modulo 2^32.
+18. 387, modulo 2^32.
+19. 771, modulo 2^32.
+20. 3, modulo 2^32.
+21. * lebih tinggi.
+22. Ya, x-5-2 dibaca (x-5)-2.
+23. 4294967295 sebagai residue unsigned.
+24. Ditolak range.
+25. Lex karena # tidak dikenali.
+26. Name, hanya x tersedia.
+27. Syntax, kurung tutup hilang.
+28. Model bahasa residue 32 bit.
+29. Wrap diizinkan, flag menjanjikan tidak overflow signed.
+30. Ekspresi lurus tanpa CFG branch.
+31. Tidak, Python dengan mask residue.
+32. Enam.
+33. 54, enam × sembilan.
+34. Enam.
+35. Grammar dibatasi eksplisit, tidak menginterpretasi source sebagai Python bebas.
+36. Hasil instruksi unik dalam satu fungsi.
+37. Operasi murni dan identitas aditif modulo.
+38. Belum; proyek pengajaran.
+39. Tidak, target runner teruji saja.
+40. Tidak, latihan compiler independen.
+
+#### Evaluasi proyek
+
+1. Gambar struktur return x+2*3; secara deskriptif.
+2. Gambar struktur return x-5-2;.
+3. Fold return (x+0)*1;.
+4. Untuk x=0, apa hasil return x-5-2;?
+5. Buat test pembeda associativity x-(5-2).
+6. Mengapa nuw tidak otomatis legal?
+7. Beri pseudocode register untuk (x+2)*3.
+8. Diagnosis return x; extra?
+9. Apa batas test native dua mode?
+10. Rancang bug report minimal.
+
+#### Pembahasan evaluasi
+
+1. Add(Var(x),Mul(Num(2),Num(3))).
+2. Sub(Sub(Var(x),Num(5)),Num(2)).
+3. Fold x+0 menjadi x, lalu mul 1 menjadi x.
+4. -7 residue 4294967289.
+5. Untuk x=0, benar 4294967289, salah 4294967293.
+6. Wrap unsigned dibolehkan, nuw menjanjikan tidak ada unsigned wrap.
+7. %t0 = add i32 %arg, 2; %t1 = mul i32 %t0, 3; ret i32 %t1.
+8. Parser menolak trailing tokens.
+9. Program/input/mode/target/versi teruji saja.
+10. Pin revision, command, input minimal, expected/actual, source/reference relevan, test gagal lalu lulus.
+
+Target 24/30. Ulangi proyek bila belum dapat menjelaskan source → AST → IR, oracle dan batas.
+
+#### Kredit sumber
+
+- K39 MIT6.035 S10 actual L1–L8 sesuai locator per bab, K29 L11 actual template ekspresi/branch, K40 LLVM [LangRef pinned 21.1.8](https://github.com/llvm/llvm-project/blob/2078da43e25a4623cab2d0d60decddf709aaea28/llvm/docs/LangRef.rst), Introduction dan bagian instruksi add/sub/mul/ret/call/icmp/select yang diaudit pada Bab 7. MiniExpr ditulis original bukan salinan Kaleidoscope; oracle independen. CI menguji codegen asli dengan Clang lokal. Tidak mengklaim full LLVM build, upstream patch, hardware benchmark atau bahasa produksi.
+
+### Bab 12.1 B — Evaluasi akhir Compiler Theory & Engineering
+
+#### CTE12.05 — Evaluasi akhir Compiler Theory & Engineering
+
+Gunakan 60 soal pendek: lima soal per bab. Kemudian empat studi kasus, masing-masing lima subsoal. Jawab sebelum membuka solusi. Bukti penalaran lebih penting dari menghafal istilah.
+
+#### Bagian A: Soal per bab
+
+##### Bab 1
+
+1. Apa kontrak compiler murni?
+2. Apa beda AOT dan JIT?
+3. Apakah verifier membuktikan equivalence?
+4. Dalam model C=80,I=10,R=2 ms, kapan AOT unggul?
+5. Apa contoh analisis sound tetapi tidak complete?
+
+##### Bab 2
+
+1. Apa beda token dan lexeme?
+2. Apa epsilon closure?
+3. Apa subset construction?
+4. Aturan maximal munch?
+5. Mengapa token kosong berbahaya untuk scanner?
+
+##### Bab 3
+
+1. Apa beda parse tree dan AST?
+2. Apa arti grammar ambiguous?
+3. Apa peran FOLLOW A?
+4. Mengapa left recursion bermasalah recursive descent biasa?
+5. Apa beda shift dan reduce?
+
+##### Bab 4
+
+1. Apa shadowing?
+2. Apa typing judgment?
+3. Bagaimana membedakan syntax error dan tipe salah?
+4. Mengapa definite assignment dapat memakai must analysis?
+5. Apa tujuan source span di AST?
+
+##### Bab 5
+
+1. Apa basic block?
+2. Apa CFG?
+3. Apa definisi dominator?
+4. Kapan edge u→v adalah back edge natural loop?
+5. Mengapa load/store diperlakukan berbeda dari arithmetic murni?
+
+##### Bab 6
+
+1. Apa invariant SSA?
+2. Apa maksud phi?
+3. Apa peran dominance frontier?
+4. Mengapa pruned SSA memakai liveness?
+5. Mengapa out-of-SSA memakai parallel copy?
+
+##### Bab 7
+
+1. Apa i32?
+2. Apa beda undef, poison dan freeze?
+3. Apakah GEP membaca memory?
+4. Mengapa DataLayout perlu dipin?
+5. Apakah menambah nsw selalu safe?
+
+##### Bab 8
+
+1. Apa transfer function?
+2. Arah liveness?
+3. May reaching definitions memakai join apa untuk set fakta?
+4. Must available expressions biasanya gabung bagaimana?
+5. Mengapa worklist termina pada finite-height monotone framework?
+
+##### Bab 9
+
+1. Kapan DCE tidak boleh menghapus instruksi yang return-nya tak dipakai?
+2. Apa CSE?
+3. Apa syarat LICM untuk load?
+4. Mengapa loop unroll tidak selalu optimal?
+5. Apa masalah phase order?
+
+##### Bab 10
+
+1. Apa legalization backend?
+2. Apa interference graph pada regalloc?
+3. Apa spill?
+4. Apa scheduling dependence?
+5. Apa MC layer?
+
+##### Bab 11
+
+1. Apa peran preserved analyses?
+2. Apa FileCheck?
+3. Apa langkah setelah menemukan bug LLVM?
+4. Mengapa build LLVM settings direkam?
+5. Apakah pengguna dapat mengirim PR hasil AI tanpa review?
+
+##### Bab 12
+
+1. Apa semantik MiniExpr?
+2. Hasil x=1, return x+2*3;?
+3. Hasil x=0, return x-5-2;?
+4. Mengapa `return y;` ditolak?
+5. Apa batas test MiniExpr?
+
+#### Bagian B: Empat studi kasus
+
+##### Kasus 1: Lexer–parser–semantics
+
+1. Tokenize input bahasa kecil: return x + 12 * 3; (abaikan whitespace).
+2. Berikan AST menurut precedence MiniExpr.
+3. Jika x=2, evaluasi.
+4. Input return y+1; harus gagal pada tahap apa?
+5. Apa test pembeda bila parser salah precedence?
+
+##### Kasus 2: CFG, SSA, dataflow
+
+1. CFG entry bercabang ke B/C, keduanya ke J, J return a. B memberi a=4, C a=7. Siapa predecessor J?
+2. Siapa immediate dominator J?
+3. Tulis phi SSA di J.
+4. Apakah konstanta pasti di J?
+5. Jika satu cabang terbukti infeasible dan hanya B, apa fakta?
+
+##### Kasus 3: Optimization correctness dan backend
+
+1. IR model menambah x+0, kemudian return. Kapan boleh menghapus instruksi add?
+2. Pindahkan load dari dalam loop keluar. Apa bukti yang dibutuhkan?
+3. Tiga temporer hidup bersamaan, hanya dua register. Apa akibat model?
+4. Mengapa compare P99 runtime bukan bukti correctness?
+5. Berikan contoh pass ordering.
+
+##### Kasus 4: LLVM test dan PR
+
+1. Untuk mini compiler, beri nilai oracle x=4294967295, return x+2;
+2. Apakah add i32 nsw untuk ekspresi modular itu legal tanpa bukti tambahan?
+3. Verifier menerima IR salah semantic; test apa yang ditambahkan?
+4. Tuliskan ledger minimum saat issue ditemukan pada LLVM 21.1.8.
+5. Sebelum mengirim patch upstream, apa kriteria personal?
+
+#### Solusi bagian A
+
+##### Bab 1
+
+1. Hasil target dan sumber sama untuk input yang memenuhi syarat.
+2. AOT menerjemahkan sebelum eksekusi; JIT ketika runtime membutuhkan.
+3. Tidak, ia memeriksa struktur/constraint IR.
+4. N>10; mulai 11 eksekusi.
+5. Analisis selalu unknown untuk fakta konstanta.
+
+##### Bab 2
+
+1. Token kategori serta atribut, lexeme teks input konkret.
+2. Himpunan state yang dapat dicapai tanpa konsumsi karakter dari set awal.
+3. State DFA mewakili himpunan state NFA dengan transisi dan epsilon closure.
+4. Ambil prefix accepted terpanjang, pecahkan panjang sama dengan prioritas.
+5. Tidak ada progress input, dapat mengulang tanpa akhir.
+
+##### Bab 3
+
+1. Parse tree memuat struktur derivasi grammar; AST menyimpan struktur semantik yang relevan.
+2. Satu string memiliki lebih dari satu parse tree/leftmost derivation.
+3. Terminal yang dapat mengikuti nonterminal A, termasuk EOF bila relevan.
+4. Memanggil ulang nonterminal tanpa mengonsumsi input.
+5. Shift mengonsumsi token ke stack; reduce mengganti handle dengan nonterminal.
+
+##### Bab 4
+
+1. Binding inner scope menutupi nama outer scope pada lokasi tertentu.
+2. Pernyataan tipe ekspresi berdasarkan environment dan aturan.
+3. Parser menerima bentuk yang sah; semantic checker menolak aturan makna.
+4. Variabel harus telah ditetapkan pada semua path yang mungkin menuju use.
+5. Menunjukkan lokasi sumber untuk diagnostics dan debugging.
+
+##### Bab 5
+
+1. Sekuen instruksi dengan batas entry dan terminator/control flow sesuai IR.
+2. Graf blok dan edge kemungkinan transfer kontrol.
+3. d mendominasi b jika setiap path dari entry ke b melewati d.
+4. v mendominasi u pada CFG reachable.
+5. Dapat mengakses memory/alias dan memiliki efek yang harus dipertahankan.
+
+##### Bab 6
+
+1. Setiap nama SSA didefinisikan satu kali dan use mematuhi dominance/edge semantics.
+2. Memilih nilai dari edge predecessor yang benar, bukan sekadar evaluasi if expression umum.
+3. Menentukan titik join tempat definisi memerlukan penggabungan phi.
+4. Menghindari phi pada join ketika variabel tidak hidup di entry.
+5. Phi incoming terjadi bersamaan; sequential copy sembarang dapat menimpa nilai yang diperlukan.
+
+##### Bab 7
+
+1. Tipe integer 32 bit LLVM IR, signedness ditentukan operasi/flags.
+2. Undef dapat memilih nilai tak ditentukan sesuai aturan use; poison menyebar/menimbulkan UB pada penggunaan tertentu; freeze memilih nilai nonpoison konsisten untuk hasil itu.
+3. Tidak, menghitung address; load/store melakukan akses.
+4. Ukuran/alignment/address space dan layout target dapat bergantung padanya.
+5. Tidak, harus membuktikan no signed overflow pada semua eksekusi yang relevan.
+
+##### Bab 8
+
+1. Fungsi yang memetakan fakta masuk blok ke fakta keluar.
+2. Backward.
+3. Union pada konvensi inclusion-order.
+4. Intersection fakta yang ada pada semua predecessor.
+5. Setiap update bergerak monoton dalam urutan dengan panjang rantai terbatas, menuju fixed point.
+
+##### Bab 9
+
+1. Bila punya efek yang harus diamati, seperti I/O/store yang masih observable.
+2. Menggunakan hasil ekspresi ekuivalen alih-alih menghitung ulang, jika operands/effects/dominance sah.
+3. Invariance alamat/nilai dan memory alias/effect serta speculation safety.
+4. Code size, pressure register, cache, tail, profil dan biaya berubah.
+5. Urutan pass dapat membuka atau menutup kesempatan transformasi.
+
+##### Bab 10
+
+1. Mengubah operasi/tipe ke bentuk yang didukung target.
+2. Node virtual register, edge konflik ketika keduanya harus hidup bersamaan menurut model.
+3. Menyimpan nilai yang tidak mendapat register ke lokasi stack/memory.
+4. Batas urutan dari data/control/memory/resource effects yang relevan.
+5. Representasi/alat target assembly/object encoding, symbols dan relocations dalam LLVM.
+
+##### Bab 11
+
+1. Menyatakan hasil analisis yang tetap valid setelah pass; lainnya invalidated.
+2. Alat pola terarah untuk memeriksa output teks dalam regression tests, bukan oracle semantik universal.
+3. Pin versi, reproduksi minimal, expected/actual, regression test, patch fokus, run tests.
+4. Target, assertions, compiler, configuration dan revision memengaruhi hasil.
+5. Tidak semestinya; ikuti policy upstream aktual, pemilik bertanggung jawab memahami dan mengungkap bantuan sesuai kebijakan.
+
+##### Bab 12
+
+1. Residue modulo 2^32, satu parameter x, +,-,*, grammar terdefinisi.
+2. 7.
+3. 4294967289.
+4. Name resolution: hanya x yang diizinkan.
+5. Enam program, sembilan input per program, dua mode native dan enam rejection; bukan bahasa produksi atau bukti LLVM universal.
+
+#### Solusi bagian B
+
+##### Kasus 1
+
+1. RETURN, ID(x), PLUS, NUMBER(12), STAR, NUMBER(3), SEMI.
+2. Add(Var(x),Mul(Num(12),Num(3))).
+3. 38.
+4. Name resolution ketika y bukan binding yang diizinkan; syntax valid.
+5. x=2: benar 38, salah (2+12)*3=42; assert hasil38.
+
+##### Kasus 2
+
+1. B dan C.
+2. Entry karena path lewat B atau C; tidak B/C individually.
+3. Phi aJ dari aB=4 pada B dan aC=7 pada C.
+4. Tidak, jika kedua edge feasible, nilainya bisa 4 atau 7.
+5. A=4; dapat transform setelah bukti edge dan update CFG/phi benar.
+
+##### Kasus 3
+
+1. Jika operand dan flags/semantics memastikan observasi sama, nilai x sudah tersedia/dominates uses; rewrite uses.
+2. Alamat/value invariant, tidak ada alias write/effect yang mengubah, speculative execution aman atau loop guaranteed.
+3. Setidaknya satu tidak bisa ditempatkan serentak; spill atau recomputation/transform jika legal.
+4. Performance tidak menentukan hasil/efek; perlukan semantic oracle/test tambahan.
+5. Constant propagation memungkinkan branch menjadi literal, CFG simplification lalu DCE menghapus blok unreachable; urutan lain mungkin melewatkan kesempatan sampai iterasi berikut.
+
+##### Kasus 4
+
+1. 1 modulo 2^32.
+2. Tidak untuk seluruh domain, signed overflow dapat poison misalnya x=2147483647.
+3. Differential test original/source oracle terhadap target, dengan input yang membedakan bug.
+4. Exact SHA/tag, version, input .ll/source, command/flags/target, expected/actual, regression, before/after outcomes.
+5. Pahami perubahan, review sendiri, ikuti contribution/AI policy, bukti test dan draft yang tepat; MiniExpr bukan kontribusi upstream.
+
+#### Rubrik dan penguasaan
+
+Bagian A: 60×2=120 poin; satu untuk konsep/kondisi, satu untuk hasil/alasan. Bagian B: 20×6=120 poin; dua untuk kontrak, dua untuk langkah, dua untuk interpretasi. Total 240. Target 192/240; minimal 6/10 setiap kelompok bab, minimal 18/30 setiap kasus. Untuk kesalahan poison/undefined, dominance, efek memori, pemeriksaan input atau claim PR, ulangi materi walaupun nilai cukup. Jangan menganggap lulus rubrik sebagai jaminan bisa mengubah LLVM tanpa review.
+
+#### Kredit dan batas
+
+Evaluasi merupakan soal orisinal berdasarkan naskah CTE01–12 dan locator K39 MIT6.035 actual, K40 LLVM release pinned 21.1.8 LangRef/CodeGenerator/Passes/TestingGuide sesuai bagian yang dibaca, K41 Cornell CS4120 notes actual, K42 SSA research sesuai bab, K43 official contribution policy. Tidak ada klaim membaca penuh Dragon Book, Cooper/Torczon, Appel atau semua sumber LLVM. Ini soal/pembahasan dan contoh konseptual; program executable MiniExpr dan fixture lain menjalani gate terpisah.
 
 ## Referensi
 

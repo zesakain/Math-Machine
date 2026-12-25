@@ -1,0 +1,1250 @@
+{
+  "CTE01.01": {
+    "source_pages": [
+      "K39 MIT6.035 S10 L1 PDF pp13–25 actual; K29 L11 compiler overview"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01a-compiler-pipeline.md",
+        "heading": "CTE01.01 — Bahasa sumber, bahasa target dan compiler"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE01.02": {
+    "source_pages": [
+      "K39 L1 PDF p25, K29 L11 interpreter/compile; original break-even model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01a-compiler-pipeline.md",
+        "heading": "CTE01.02 — Interpreter, AOT, JIT dan trade-off"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE01.03": {
+    "source_pages": [
+      "K39 L1 PDF pp26–39; K29 L11 actual pipeline"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01a-compiler-pipeline.md",
+        "heading": "CTE01.03 — Frontend, middle-end, backend dan toolchain boundaries"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE01.04": {
+    "source_pages": [
+      "K39 L1 PDF pp27–35; K29 L11 lexical/syntax/semantic; marked Python"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01a-compiler-pipeline.md",
+        "heading": "CTE01.04 — Syntax, static semantics dan dynamic semantics"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE01.05": {
+    "source_pages": [
+      "K39 L1 translation meaning; K29 L11 actual; observation model original"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01b-correctness-llvm.md",
+        "heading": "CTE01.05 — Observational equivalence dan correctness relation"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE01.06": {
+    "source_pages": [
+      "K39 L1/L9 general analysis; PCO computational limits prerequisite"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01b-correctness-llvm.md",
+        "heading": "CTE01.06 — Soundness, completeness dan batas analisis"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE01.07": {
+    "source_pages": [
+      "K29 L11 actual passes; K40 LangRef lines1–140 verifier; marked Python"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01b-correctness-llvm.md",
+        "heading": "CTE01.07 — Pass, invariant, verifier dan regression test"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE01.08": {
+    "source_pages": [
+      "K40 LangRef.rst pinned21.1.8 lines1–140 actual; signed tag commit; marked LLVM IR"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch01-01b-correctness-llvm.md",
+        "heading": "CTE01.08 — LLVM ecosystem, versi pin dan evidence"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE02.01": {
+    "source_pages": [
+      "K39 L2 pp2–39; K40 LangImpl01 actual; K41 Cornell 2023sp leximpl"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch02-01a-lexer-automata.md",
+        "heading": "CTE02.01 — Token, lexeme, source span dan scanner"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE02.02": {
+    "source_pages": [
+      "K39 L2 pp2–39 regular token spec; K41 leximpl"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch02-01a-lexer-automata.md",
+        "heading": "CTE02.02 — Pola regular sebagai spesifikasi token"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE02.03": {
+    "source_pages": [
+      "K39 L2 pp2–39 NFA closure; original tagged Thompson model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch02-01a-lexer-automata.md",
+        "heading": "CTE02.03 — Thompson NFA dan epsilon closure untuk lexer"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE02.04": {
+    "source_pages": [
+      "K39 L2 pp2–39 subset construction; K41 leximpl"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch02-01a-lexer-automata.md",
+        "heading": "CTE02.04 — Subset construction dan DFA scanner"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE02.05": {
+    "source_pages": [
+      "K41 Cornell static leximpl actual rewind/Reps; K39 L2 lexical categories"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch02-01b-lexer-maximal-munch.md",
+        "heading": "CTE02.05 — Maximal munch, prioritas dan error recovery"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE02.06": {
+    "source_pages": [
+      "K40 LangImpl01 actual; K23 WG14 translation phases/pp-number"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch02-01b-lexer-maximal-munch.md",
+        "heading": "CTE02.06 — Literal, keyword, identifier dan preprocessing boundary"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE02.07": {
+    "source_pages": [
+      "K41 leximpl actual; original DFA scanner test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch02-01b-lexer-maximal-munch.md",
+        "heading": "CTE02.07 — Implementasi lexer deterministik dan tests"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.01": {
+    "source_pages": [
+      "K39 L2 pp40–53; K41 Cornell grammars/topdown; K40 LangImpl02 actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01a-ll-grammar-prediction.md",
+        "heading": "CTE03.01 — Context-free grammar dan parse tree"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.02": {
+    "source_pages": [
+      "K39 L2 pp40–53; K41 grammars/topdown ambiguity"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01a-ll-grammar-prediction.md",
+        "heading": "CTE03.02 — Ambiguity, precedence dan associativity"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.03": {
+    "source_pages": [
+      "K39 L4 pp35–62; K41 topdown fixed-point"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01a-ll-grammar-prediction.md",
+        "heading": "CTE03.03 — Nullable, FIRST dan FOLLOW"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.04": {
+    "source_pages": [
+      "K39 L4 pp35–62; original SELECT-table model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01a-ll-grammar-prediction.md",
+        "heading": "CTE03.04 — LL(1) table dan predictive parsing"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.05": {
+    "source_pages": [
+      "K39 L4 pp35–62; K41 topdown factoring"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01a-ll-grammar-prediction.md",
+        "heading": "CTE03.05 — Left recursion, left factoring dan batas"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.06": {
+    "source_pages": [
+      "K40 LangImpl02 actual; K39 L4 pp59–63; Pratt model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01b-pratt-lr-recovery.md",
+        "heading": "CTE03.06 — Recursive descent dan Pratt parser"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.07": {
+    "source_pages": [
+      "K39 L3 pp37–59/L3b pp13–14,43–51; K41 Cornell LR notes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01b-pratt-lr-recovery.md",
+        "heading": "CTE03.07 — Shift/reduce, LR(0) item dan closure/goto"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.08": {
+    "source_pages": [
+      "K39 L3/L3b actual; K41 LR notes; original LALR counterexample"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01b-pratt-lr-recovery.md",
+        "heading": "CTE03.08 — SLR/LR(1), LALR dan konflik"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.09": {
+    "source_pages": [
+      "K39 L4 pp59–63; K40 LangImpl02 and original spans/recovery"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01b-pratt-lr-recovery.md",
+        "heading": "CTE03.09 — Parser recovery, diagnostics dan source span"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE03.10": {
+    "source_pages": [
+      "K39 L3/L4; K41 LR/topdown; original Python test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch03-01b-pratt-lr-recovery.md",
+        "heading": "CTE03.10 — Parser generator vs hand-written dan test"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.01": {
+    "source_pages": [
+      "K39 L5 PDF pp34–62, L6 slides10–23; K41 Cornell 2022 semantic notes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01a-names-types.md",
+        "heading": "CTE04.01 — AST, concrete syntax tree dan source span"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.02": {
+    "source_pages": [
+      "K39 L6 slides10–23; K41 semantic"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01a-names-types.md",
+        "heading": "CTE04.02 — Symbol table, scope, binding dan shadowing"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.03": {
+    "source_pages": [
+      "K39 L6 slides29–36; K41 semantic"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01a-names-types.md",
+        "heading": "CTE04.03 — Name resolution dan lexical environment"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.04": {
+    "source_pages": [
+      "K39 L6 slides45–59; K41 typesystems"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01a-names-types.md",
+        "heading": "CTE04.04 — Type checking, typing judgment dan error"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.05": {
+    "source_pages": [
+      "K39 L6 slides14–19,35–43; K41 typesystems"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01b-semantic-flow.md",
+        "heading": "CTE04.05 — Implicit conversion, coercion dan overload boundary"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.06": {
+    "source_pages": [
+      "K39 L6 slides35–43,45–59; K41 semantic; definite assignment model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01b-semantic-flow.md",
+        "heading": "CTE04.06 — Definite assignment, control transfer dan semantic constraints"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.07": {
+    "source_pages": [
+      "K39 L6 slides45–59; K41 typesystems; diagnostic recovery"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01b-semantic-flow.md",
+        "heading": "CTE04.07 — Typed AST, diagnostic dan recovery"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE04.08": {
+    "source_pages": [
+      "K39 L6; K41 semantics; marked checker"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch04-01b-semantic-flow.md",
+        "heading": "CTE04.08 — Semantic checker tests dan contract"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.01": {
+    "source_pages": [
+      "K39 L5/L7 actual intermediate formats; K40 LangRef and tutorial"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01a-ir-lowering.md",
+        "heading": "CTE05.01 — Intermediate representation, tree IR dan three-address code"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.02": {
+    "source_pages": [
+      "K39 L5/L7 actual basic block; K41 cflow"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01a-ir-lowering.md",
+        "heading": "CTE05.02 — Basic block, leader dan terminator"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.03": {
+    "source_pages": [
+      "K39 L5/L7 actual control flow; K41 cflow"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01a-ir-lowering.md",
+        "heading": "CTE05.03 — Control-flow graph dan reachability"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.04": {
+    "source_pages": [
+      "K39 L7/8 actual lowering; K40 LangRef"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01a-ir-lowering.md",
+        "heading": "CTE05.04 — Lowering expression, branch, loop dan short-circuit"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.05": {
+    "source_pages": [
+      "K39 L7/8 actual; K40 LangRef call/effects"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01a-ir-lowering.md",
+        "heading": "CTE05.05 — Calling convention boundary dan explicit effects"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.06": {
+    "source_pages": [
+      "K40 LangRef memory; K39 L5/7; K41 alias boundary"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01b-memory-cfg-analysis.md",
+        "heading": "CTE05.06 — Memory load/store, address dan alias"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.07": {
+    "source_pages": [
+      "K40 pinned LangRef well-formedness/poison/undef; K41 verification"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01b-memory-cfg-analysis.md",
+        "heading": "CTE05.07 — IR verification, undefined/poison boundary"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.08": {
+    "source_pages": [
+      "K41 Cornell reachdef static 2022, 2019 L26 pp1–4 and CS6120 lesson5 actual; strict DF"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01b-memory-cfg-analysis.md",
+        "heading": "CTE05.08 — Dominator, immediate dominator dan dominance frontier"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.09": {
+    "source_pages": [
+      "K41 Cornell 2019 L26 pp1–4 actual natural loop/irreducibility"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01b-memory-cfg-analysis.md",
+        "heading": "CTE05.09 — Natural loop, back edge dan reducibility"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE05.10": {
+    "source_pages": [
+      "K41 cflow/reachdef, K40 LangRef; original deletion-reachability tests"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch05-01b-memory-cfg-analysis.md",
+        "heading": "CTE05.10 — CFG transformation dan preservation"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.01": {
+    "source_pages": [
+      "K42 Cytron et al pp452–455, K41 Reachdef; K40 LangRef SSA"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01a-ssa-construction.md",
+        "heading": "CTE06.01 — SSA, definition-use chain dan single assignment"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.02": {
+    "source_pages": [
+      "K40 pinned LangRef phi edge semantics; K42 Cytron"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01a-ssa-construction.md",
+        "heading": "CTE06.02 — Phi node dan edge semantics"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.03": {
+    "source_pages": [
+      "K42 Cytron pp465–466,470–473; K41 Reachdef strict dominance"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01a-ssa-construction.md",
+        "heading": "CTE06.03 — Dominance frontier dan penempatan phi"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.04": {
+    "source_pages": [
+      "K42 Cytron pp470–473; K39 L10; original renaming"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01a-ssa-construction.md",
+        "heading": "CTE06.04 — Rename dengan dominator tree"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.05": {
+    "source_pages": [
+      "K40 pinned PromoteMemoryToRegister ComputeLiveInBlocks/IDF; K42"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01b-ssa-promotion-verification.md",
+        "heading": "CTE06.05 — Pruned SSA, liveness dan critical edge"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.06": {
+    "source_pages": [
+      "K40 actual Mem2Reg/PromoteMemoryToRegister predicate; original IR test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01b-ssa-promotion-verification.md",
+        "heading": "CTE06.06 — Mem2reg, promotable alloca dan batas"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.07": {
+    "source_pages": [
+      "K40 pinned SSA/phi; original parallel-copy cycle model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01b-ssa-promotion-verification.md",
+        "heading": "CTE06.07 — Out-of-SSA, parallel copy dan cycle breaking"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE06.08": {
+    "source_pages": [
+      "K40 pinned Verifier source duplicate-edge check; actual LangRef; marked tests"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch06-01b-ssa-promotion-verification.md",
+        "heading": "CTE06.08 — SSA invariants dan verifier examples"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.01": {
+    "source_pages": [
+      "K40 pinned LangRef module/function/basic block/types"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01a-llvm-values-semantics.md",
+        "heading": "CTE07.01 — LLVM module, function, basic block dan types"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.02": {
+    "source_pages": [
+      "K40 pinned LangRef poison/undef/freeze/integer flags"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01a-llvm-values-semantics.md",
+        "heading": "CTE07.02 — LLVM integer, poison, undef, freeze dan flags"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.03": {
+    "source_pages": [
+      "K40 pinned LangRef opaque pointer, getelementptr/alloca/load/store"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01a-llvm-values-semantics.md",
+        "heading": "CTE07.03 — Opaque pointer, alloca, load/store dan GEP"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.04": {
+    "source_pages": [
+      "K40 pinned LangRef arithmetic/icmp/br/select/phi"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01a-llvm-values-semantics.md",
+        "heading": "CTE07.04 — Arithmetic, comparison, branch, select dan PHI"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.05": {
+    "source_pages": [
+      "K40 pinned LangRef call/calling convention/attrs/linkage"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01a-llvm-values-semantics.md",
+        "heading": "CTE07.05 — Call, calling convention, attributes dan linkage"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.06": {
+    "source_pages": [
+      "K40 pinned LangRef DataLayout, target triple, address space"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01b-llvm-target-toolchain-tests.md",
+        "heading": "CTE07.06 — DataLayout, target triple dan address spaces"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.07": {
+    "source_pages": [
+      "K40 pinned LangRef intrinsics/metadata, SourceLevelDebugging.rst actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01b-llvm-target-toolchain-tests.md",
+        "heading": "CTE07.07 — Intrinsic, metadata dan debug information"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.08": {
+    "source_pages": [
+      "K40 pinned llvm-as/dis, verifier, FileCheck/lit actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01b-llvm-target-toolchain-tests.md",
+        "heading": "CTE07.08 — Bitcode, textual IR, llvm-as/dis dan verifier"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.09": {
+    "source_pages": [
+      "K40 pinned Clang/llc/opt/NewPM documentation actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01b-llvm-target-toolchain-tests.md",
+        "heading": "CTE07.09 — Clang IR lowering dan correct use of opt/llc"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE07.10": {
+    "source_pages": [
+      "K40 LangRef actual, complete 65,536 i8-pair loop marked test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch07-01b-llvm-target-toolchain-tests.md",
+        "heading": "CTE07.10 — IR semantics differential tests dan regression"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.01": {
+    "source_pages": [
+      "K39 L10/11–12 actual; K41 Cornell dataflow"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01a-dataflow-sets.md",
+        "heading": "CTE08.01 — Dataflow facts, transfer function dan meet/join"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.02": {
+    "source_pages": [
+      "K39 L11–12 partial order/lattice; K41 dataflow"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01a-dataflow-sets.md",
+        "heading": "CTE08.02 — Lattice, partial order dan finite-height convergence"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.03": {
+    "source_pages": [
+      "K39 L10/11–12 reaching definitions; K41 dataflow"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01a-dataflow-sets.md",
+        "heading": "CTE08.03 — Forward reaching definitions dan gen/kill"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.04": {
+    "source_pages": [
+      "K39 L10/11–12 liveness; K41 livevar"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01a-dataflow-sets.md",
+        "heading": "CTE08.04 — Backward liveness dan use/def"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.05": {
+    "source_pages": [
+      "K39 L10/11–12 available expressions; anticipability"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01a-dataflow-sets.md",
+        "heading": "CTE08.05 — Available expressions dan anticipability"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.06": {
+    "source_pages": [
+      "K39 L10/L11–12; K40 pinned SCCPSolver actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01b-global-dataflow.md",
+        "heading": "CTE08.06 — Constant propagation, lattice TOP/BOTTOM dan executable edge"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.07": {
+    "source_pages": [
+      "K39 L11–12; K41 dataflow worklist"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01b-global-dataflow.md",
+        "heading": "CTE08.07 — Worklist, monotonicity dan fixed point"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.08": {
+    "source_pages": [
+      "K39 L10/L11–12; must/may"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01b-global-dataflow.md",
+        "heading": "CTE08.08 — Must vs may, intersection/union dan soundness"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.09": {
+    "source_pages": [
+      "K40 pinned AliasAnalysis/MemorySSA/LangRef actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01b-global-dataflow.md",
+        "heading": "CTE08.09 — Alias analysis, memory effects dan interprocedural boundary"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE08.10": {
+    "source_pages": [
+      "K39 L10/11–12; original worklist/SCCP marker"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch08-01b-global-dataflow.md",
+        "heading": "CTE08.10 — Dataflow verification dan counterexample"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.01": {
+    "source_pages": [
+      "K39 L9/L10 actual; K40 pinned LangRef semantics"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01a-scalar-optimizations.md",
+        "heading": "CTE09.01 — Optimization legality, as-if dan observable behavior"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.02": {
+    "source_pages": [
+      "K39 L9/L10; K40 Passes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01a-scalar-optimizations.md",
+        "heading": "CTE09.02 — Constant folding/propagation dan algebraic simplification"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.03": {
+    "source_pages": [
+      "K39 L9/L10; K40 LangRef/Passes DCE/DSE"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01a-scalar-optimizations.md",
+        "heading": "CTE09.03 — Dead code elimination dan dead store boundary"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.04": {
+    "source_pages": [
+      "K39 L9/L10; K40 Passes GVN and dominance"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01a-scalar-optimizations.md",
+        "heading": "CTE09.04 — CSE/GVN dan dominance"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.05": {
+    "source_pages": [
+      "K40 pinned Passes CFG/copy/jump-threading; model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01a-scalar-optimizations.md",
+        "heading": "CTE09.05 — Copy propagation, CFG simplification dan jump threading"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.06": {
+    "source_pages": [
+      "K39 L13/14/15/18 actual; K41 cflow; K40 Passes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01b-loop-interprocedural.md",
+        "heading": "CTE09.06 — LICM, loop preheader dan speculation"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.07": {
+    "source_pages": [
+      "K39 L14/15 actual induction; K40 Passes"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01b-loop-interprocedural.md",
+        "heading": "CTE09.07 — Loop induction, strength reduction dan canonicalization"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.08": {
+    "source_pages": [
+      "K39 L13/14/15/18 actual; K40 Passes vectorization/unroll"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01b-loop-interprocedural.md",
+        "heading": "CTE09.08 — Loop unroll, vectorization dan cost model"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.09": {
+    "source_pages": [
+      "K40 pinned Passes inlining/LTO; K39 L9"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01b-loop-interprocedural.md",
+        "heading": "CTE09.09 — Inlining, interprocedural summaries dan LTO"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE09.10": {
+    "source_pages": [
+      "K40 pinned Passes; original Python unroll test"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch09-01b-loop-interprocedural.md",
+        "heading": "CTE09.10 — Optimization pipeline, phase order dan differential verification"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.01": {
+    "source_pages": [
+      "K40 pinned CodeGenerator, GlobalISel, WritingAnLLVMBackend; K41 tiling"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01a-selection-register-allocation.md",
+        "heading": "CTE10.01 — Instruction selection, pattern matching dan legalization"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.02": {
+    "source_pages": [
+      "K41 Cornell tiling; K40 CodeGenerator; original tree DP"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01a-selection-register-allocation.md",
+        "heading": "CTE10.02 — DAG/tree covering dan dynamic programming"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.03": {
+    "source_pages": [
+      "K40 pinned CodeGenerator, GlobalISel, WritingAnLLVMBackend"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01a-selection-register-allocation.md",
+        "heading": "CTE10.03 — Machine IR, register class dan target description"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.04": {
+    "source_pages": [
+      "K41 liveness/regalloc; K39 Project5 actual; K40 CodeGenerator"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01a-selection-register-allocation.md",
+        "heading": "CTE10.04 — Register allocation, interference graph dan coloring"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.05": {
+    "source_pages": [
+      "K41 regalloc, K40 CodeGenerator; linear scan model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01a-selection-register-allocation.md",
+        "heading": "CTE10.05 — Linear scan, spill/reload dan coalescing"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.06": {
+    "source_pages": [
+      "K39 MIT L13 pp9–25; K40 CodeGenerator; marked scheduling"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01b-scheduling-abi-emission.md",
+        "heading": "CTE10.06 — Instruction scheduling, dependence dan latency model"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.07": {
+    "source_pages": [
+      "K41 actual Calling Conventions; K40 CodeGenerator"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01b-scheduling-abi-emission.md",
+        "heading": "CTE10.07 — ABI lowering, stack frame dan calling convention"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.08": {
+    "source_pages": [
+      "K40 pinned CodeGenerator/WritingBackend; original relocation model"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01b-scheduling-abi-emission.md",
+        "heading": "CTE10.08 — Assembly, MC layer, object format dan relocation"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE10.09": {
+    "source_pages": [
+      "K40 pinned TestingGuide; K39 L13; target correctness caveat"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch10-01b-scheduling-abi-emission.md",
+        "heading": "CTE10.09 — Target backend testing dan correctness boundary"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.01": {
+    "source_pages": [
+      "K40 pinned release tag/repo; actual GettingStarted"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01a-llvm-workbench.md",
+        "heading": "CTE11.01 — Struktur repository LLVM dan commit pin"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.02": {
+    "source_pages": [
+      "K40 pinned tutorial IRBuilder, Module, Value"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01a-llvm-workbench.md",
+        "heading": "CTE11.02 — LLVMContext, Module, Value dan IRBuilder concepts"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.03": {
+    "source_pages": [
+      "K40 pinned NewPassManager actual preserved analyses"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01a-llvm-workbench.md",
+        "heading": "CTE11.03 — Analysis/pass manager, preserved analyses dan invalidation"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.04": {
+    "source_pages": [
+      "K40 GettingStarted/CMake docs actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01a-llvm-workbench.md",
+        "heading": "CTE11.04 — Build LLVM, CMake/Ninja, target selection dan assertions"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.05": {
+    "source_pages": [
+      "K40 CommandGuide llvm-as/dis,opt,llc,Clang"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01a-llvm-workbench.md",
+        "heading": "CTE11.05 — llvm-as/dis, opt, llc dan Clang diagnostics"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.06": {
+    "source_pages": [
+      "K40 TestingGuide/lit/FileCheck actual"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01b-llvm-testing-contribution.md",
+        "heading": "CTE11.06 — lit/FileCheck, regression test dan verifier"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.07": {
+    "source_pages": [
+      "K40 TestingGuide/debugging; original bug minimalization"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01b-llvm-testing-contribution.md",
+        "heading": "CTE11.07 — Bug reproduction, minimalization dan differential diagnosis"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.08": {
+    "source_pages": [
+      "K43 official LLVM contribution/AI policy actual current"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01b-llvm-testing-contribution.md",
+        "heading": "CTE11.08 — Contribution workflow, review, formatting dan AI disclosure"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE11.09": {
+    "source_pages": [
+      "K40 TestingGuide actual cross-target tests; K43 workflow"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch11-01b-llvm-testing-contribution.md",
+        "heading": "CTE11.09 — Cross-target, codegen test dan reproducible CI"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE12.01": {
+    "source_pages": [
+      "K39 L2–L7 actual via chapters; K40 LangRef arithmetic; MiniExpr spec original"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch12-01a-miniexpr-compiler.md",
+        "heading": "CTE12.01 — Kontrak bahasa dan oracle semantik"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE12.02": {
+    "source_pages": [
+      "K40 LangRef actual; original MiniExpr generates native-tested IR"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch12-01a-miniexpr-compiler.md",
+        "heading": "CTE12.02 — Lexer, parser, AST, folding dan code emission"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE12.03": {
+    "source_pages": [
+      "K40 LangRef flags; original regression and negative checks"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch12-01a-miniexpr-compiler.md",
+        "heading": "CTE12.03 — Validasi transformation dan negative regression"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE12.04": {
+    "source_pages": [
+      "K43 official LLVM contribution/AI policy; original method"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch12-01a-miniexpr-compiler.md",
+        "heading": "CTE12.04 — Membawa metode ini menuju LLVM upstream"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  },
+  "CTE12.05": {
+    "source_pages": [
+      "Synthesis CTE01–12, K39–K43 original evaluation"
+    ],
+    "manuscript": [
+      {
+        "path": "books/compiler-theory-and-engineering/ch12-01b-final-assessment.md",
+        "heading": "CTE12.05 — Evaluasi akhir Compiler Theory & Engineering"
+      }
+    ],
+    "audit": "Definisi dan proof/model orisinal, latihan/solusi ditinjau; fixture Python/LLVM IR chapter harus lulus gate, bukan klaim LLVM source build, opt/lit suite atau upstream contribution."
+  }
+}
